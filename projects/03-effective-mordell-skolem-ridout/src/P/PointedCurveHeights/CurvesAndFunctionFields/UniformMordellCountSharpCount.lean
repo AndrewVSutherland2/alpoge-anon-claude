@@ -1,5 +1,5 @@
-import P.DiophantineApplications.CurveAndDistanceBounds.UniformBounds
-import P.PointedCurveHeights.CurvesAndFunctionFields.SzpiroCount
+import P.DiophantineApplications.CurveAndDistanceBounds.UniformPointAndDistanceBounds
+import P.PointedCurveHeights.CurvesAndFunctionFields.CurveFunctionFieldFacts
 
 namespace Arithmetic.SmoothCurve
 open Corollaries.Curves Module NumberField Polynomial
@@ -10,9 +10,9 @@ theorem fieldEqCorollaries_2 {F : Type} [Field F] [NumberField F] (C : SmoothCur
   exact ⟨h, congrArg (fun N : Submodule F _ => finrank F N) formsImpl, ENat.card_congr e⟩
 
 theorem uniformPoints_224 {G : ℕ → ℕ} (h : NumberFieldGenusCondition_2 G) : UniformPoints G := fun F _ _ C two => by
-  obtain ⟨aevalEqAlgebraMap, gen, card⟩ := fieldEqCorollaries_2 C
+  obtain ⟨argumentInProof_446, gen, card⟩ := fieldEqCorollaries_2 C
   rw [gen] at two ⊢
-  exact card ▸ h F _ aevalEqAlgebraMap two
+  exact card ▸ h F _ argumentInProof_446 two
 
 theorem uniformPoints_ack : UniformPoints fun b => ack 11 (b + 5) := uniformPoints_224 CurveAndDistanceBounds.ackGt_7
 

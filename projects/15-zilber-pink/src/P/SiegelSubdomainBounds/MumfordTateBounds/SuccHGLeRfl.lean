@@ -10,11 +10,11 @@ namespace PureShimura.AdelicGaloisAction.CountGeneralPositionCondition
 open Matrix Module PureShimura.L PureShimura.Dt
 open SiegelModularVarieties (IdealIndRenameBindData)
 attribute [local irreducible] PureShimuraBounds.A SiegelOptimalBounds.E
-theorem existsSubmodule_29 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) {D : Dt} (z : PureShimuraBounds.ValInvImpTheory.TotalDegreeCondition D submoduleInProof_30) {t : MatrixMvPolynomialCondition D.n ℤ} (l : ∀ i, |t i| ≤ submoduleInProof_30) : ∃ B ≤ PureShimuraBounds.A 9 submoduleInProof_30, ∀ (v : FlipCondition D.n ℤ) (s : ℕ), (∀ i j, |v i j| ≤ s) →
+theorem existsSubmodule_29 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) {D : Dt} (z : PureShimuraBounds.ValInvImpTheory.TotalDegreeCondition D submoduleInProof_30) {t : MatrixMvPolynomialCondition D.n ℤ} (l : ∀ i, |t i| ≤ submoduleInProof_30) : ∃ B ≤ PureShimuraBounds.A 9 submoduleInProof_30, ∀ (v : FlipCondition D.n ℤ) (s : ℕ), (∀ i j, |v i j| ≤ s) →
     |lamNeZero_2 D (v *ᵥ t) (v *ᵥ t)| ≤ (B * s ^ 2 : ℕ) := by
   obtain ⟨T, hT⟩ := Int.eq_ofNat_of_zero_le (Finset.sum_nonneg (s := .univ) fun i _ => abs_nonneg (t i))
   obtain ⟨K, hK⟩ := Int.eq_ofNat_of_zero_le (Finset.sum_nonneg (s := .univ) fun i _ =>
-    Finset.sum_nonneg (s := .univ) fun j _ => abs_nonneg (isKillingDistinct D.L ℤ i j))
+    Finset.sum_nonneg (s := .univ) fun j _ => abs_nonneg (killingMatrix D.L ℤ i j))
   have u : ∀ {f : Fin D.n → ℤ} {a : ℕ}, (∀ i, f i ≤ a) → ∑ i, f i ≤ (D.n * a : ℕ) := fun h =>
     (Finset.sum_le_card_nsmul _ _ _ fun i _ => h i).trans_eq (by simp)
   have := z.1
@@ -24,17 +24,17 @@ theorem existsSubmodule_29 {submoduleInProof_30 : ℕ} (factorialBoundIdentity :
   refine ⟨T ^ 2 * K, by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity, fun v s h => ?_⟩
   have a : ∀ i, |(v *ᵥ t) i| ≤ s * T := fun i => hT ▸ normBoundInProof_4 (v i) t (h i)
   generalize v *ᵥ t = w at a
-  have b : ∑ i, |(isKillingDistinct D.L ℤ *ᵥ w) i| ≤ s * T * K := by
+  have b : ∑ i, |(killingMatrix D.L ℤ *ᵥ w) i| ≤ s * T * K := by
     rw [← hK, Finset.mul_sum]
     exact Finset.sum_le_sum fun i _ => (congrArg abs (dotProduct_comm _ w)).trans_le (normBoundInProof_4 w _ a)
   refine (normBoundInProof_4 w _ a).trans ((mul_le_mul_of_nonneg_left b (by positivity)).trans_eq ?_)
   push_cast
   ring
-theorem addBound_354 (lv : F.CanonicalHeightsImpl) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (oneLtLog : MvPolynomialSubgroupCondition) (m0 : modelInProof_2) (t1 : LieCastCondition) (t2 : T2Impl) (univPiFinset : ArithmeticActionSpanBoundCondition)
-    (ltOfLeOfNeSubAddCancel : PrimesIntegralIdentityCondition) : PureShimuraBounds.MatrixNatCastNatAbsTheory.ContainsSpecialLinearCondition_10 := by
+theorem addBound_354 (lv : F.MemCongruenceSubgroupIff) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (oneLtLog : MvPolynomialSubgroupCondition) (m0 : modelInProof_2) (t1 : LieCastCondition) (t2 : T2Impl) (univPiFinset : ArithmeticActionSpanBoundCondition)
+    (argumentInProof_482 : PrimesIntegralIdentityCondition) : PureShimuraBounds.MatrixNatCastNatAbsTheory.ContainsSpecialLinearCondition_10 := by
   classical
   intro D addSubgroupLam A factorialBoundIdentity s fractionRingAlgebraMap ⟨t, tb, pt⟩
-  have powBoundInProof_10 := LeAddOneMapMonoTheory.submoduleInProof_512 factorialBoundIdentity lv dimInProof_3 mulVecLinArithmeticAction ltOfLeOfNeSubAddCancel s fractionRingAlgebraMap
+  have powBoundInProof_10 := LeAddOneMapMonoTheory.submoduleInProof_512 factorialBoundIdentity lv dimInProof_3 mulVecLinArithmeticAction argumentInProof_482 s fractionRingAlgebraMap
   obtain ⟨c, PP, ⟨c0, re⟩, _, leCiSupBddAboveRangeLe⟩ := fractionRingAlgebraMap
   have t3Impl := fun P a P' b => LeAddOneMapMonoTheory.submoduleInProof_299 factorialBoundIdentity lv addBound_3 dimInProof_3 dimInProof_2 mulVecLinArithmeticAction oneLtLog s (leCiSupBddAboveRangeLe P a).1 (leCiSupBddAboveRangeLe P' b).1 ((leCiSupBddAboveRangeLe P a).2 P' b) ((leCiSupBddAboveRangeLe P' b).2 P' b)
   obtain ⟨B, _, hB⟩ := existsSubmodule_29 factorialBoundIdentity s tb
@@ -57,14 +57,14 @@ theorem addBound_354 (lv : F.CanonicalHeightsImpl) (addBound_3 : F.LieSubmoduleC
     rw [← one_mulVec a, ← (idealIdentityIdentity γ).2, ← mulVec_mulVec, z, mulVec_zero]
     exact zero_mem _)
   have back : ∀ N, D.EncArrTopEncData (arithmeticAction γ y₀) N → D.EncArrTopEncData y₀ N := fun N h => by
-    have := (((ltOfLeOfNeSubAddCancel D).2 _ hr.1).2 N h).1 γ⁻¹ (inv_mem hγ)
+    have := (((argumentInProof_482 D).2 _ hr.1).2 N h).1 γ⁻¹ (inv_mem hγ)
     rwa [← TorCondition.arithmeticActionIdentity, inv_mul_cancel, TorCondition.arithmeticActionEqEval] at this
   generalize U₀.map (algebraMapIffMul γ).mulVecLin = U at tiImpl de le ne
   clear cm
   generalize arithmeticAction γ y₀ = y at hr hk tiImpl le isHomogeneousIdentity back
   obtain ⟨v, hvImpl, idealSpan⟩ := (leCiSupBddAboveRangeLe P hP).1 U y X hr tiImpl.1 de
   obtain ⟨y₁, w, fullEqSingle⟩ := t1 D t U y X v pt tiImpl.1 ⟨de.1, idealSpan⟩
-  choose! Q countableAlgebraicNumbers hQ using fun P' b => t3Impl P hP P' b y U X (B * (A * X ^ 2) ^ 2) hr tiImpl de
+  choose! Q argumentInProof_456 hQ using fun P' b => t3Impl P hP P' b y U X (B * (A * X ^ 2) ^ 2) hr tiImpl de
   have tr := hB v (A * X ^ 2) fun p q => by
     exact_mod_cast hvImpl p q
   obtain ⟨k₁, i₁, d₁⟩ := (univPiFinset D _ k y hk).2.2 y₁ (PP.biUnion Q) fun σ hσ => by
@@ -74,10 +74,10 @@ theorem addBound_354 (lv : F.CanonicalHeightsImpl) (addBound_3 : F.LieSubmoduleC
     exact ⟨_, Finset.mem_biUnion.2 ⟨P', hP', hQ P' hP' t' x a1 δ hδ a3 (a4Impl ▸ tr) r'⟩, _,
       ((m0 D (linExpSym addSubgroupLam) σ y₁ x u' a2).2.2.1 δ hδ).1⟩
   have cd : (PP.biUnion Q).card ≤ PP.card * (X + B * (A * X ^ 2) ^ 2 + 2) ^ K := Finset.card_biUnion_le_card_mul _ _ _
-    countableAlgebraicNumbers
+    argumentInProof_456
   refine ⟨y₁, k₁, i₁, d₁.trans (Nat.mul_le_mul_left _ (cd.trans ((finrankLeNcard le_rfl).trans
     (Nat.pow_le_pow_right (by omega) (by omega))))),
-      (Submodule.finrank_lt_finrank_of_lt ((ltOfLeOfNeSubAddCancel D).1 U _ y y₁ tiImpl le ne w fullEqSingle)).trans_le isHomogeneousIdentity, fun N₁ h => ?_⟩
+      (Submodule.finrank_lt_finrank_of_lt ((argumentInProof_482 D).1 U _ y y₁ tiImpl le ne w fullEqSingle)).trans_le isHomogeneousIdentity, fun N₁ h => ?_⟩
   obtain ⟨N, cN, hN⟩ := powBoundInProof_10 U y y₁ X N₁ tiImpl.1 le w de h
   exact ⟨N, back N cN, hN.trans (Nat.pow_le_pow_right (by omega) (by omega))⟩
 open IntermediateField in
@@ -93,9 +93,9 @@ theorem intermediateFieldPos_3 {κ : Type} {ζ : ℂ} (hζ : IsAlgebraic ℚ ζ)
   have := adjoin.finiteDimensional hζ.isIntegral
   exact ⟨ℚ⟮ζ⟯ ⊔ k, inferInstance, le_sup_left (b := k) (mem_adjoin_simple_self _ _),
     fun i j => le_sup_right (b := k) (hL j i), (finrank_sup_le _ _).trans (Nat.mul_le_mul le_rfl (e ▸ matrixIdentityToLieHom))⟩
-theorem replaceKey (t0 : F.LieArithmeticActionCondition) (ltOfLeOfNeSubAddCancel : PrimesIntegralIdentityCondition) : PureShimuraBounds.MatrixNatCastNatAbsTheory.ContainsSpecialLinearCondition_3 := by
+theorem replaceKey (t0 : F.LieArithmeticActionCondition) (argumentInProof_482 : PrimesIntegralIdentityCondition) : PureShimuraBounds.MatrixNatCastNatAbsTheory.ContainsSpecialLinearCondition_3 := by
   intro D C c₁ factorialBoundIdentity nb az evalMemMul ht lt
-  replace ltOfLeOfNeSubAddCancel := (ltOfLeOfNeSubAddCancel D).2
+  replace argumentInProof_482 := (argumentInProof_482 D).2
   have key : ∀ r : ℕ, ∃ b ≤ SiegelOptimalBounds.iteratedTower (99 * r) c₁, ∀ y k, C.subalgebraInProof k y → finrank ℚ (D.subDep y) < r →
       ∃ N, D.EncArrTopEncData y N ∧ N ≤ (finrank ℚ k + 2) ^ b := by
     classical
@@ -108,10 +108,10 @@ theorem replaceKey (t0 : F.LieArithmeticActionCondition) (ltOfLeOfNeSubAddCancel
       have hb := SiegelModularVarieties.MumfordTateBounds.nLePow_5 a
       refine ⟨(2 + (2 * (a + 1) + 1) * (a + 1)) * 2, SiegelOptimalBounds.aLeAdd_2 factorialBoundIdentity (by
         rw [singleIdentity]; have := SiegelOptimalBounds.xBound (99 * r) c₁
-        repeat' first | exact .subInProof_2 (by with_reducible assumption) | exact .mvPolynomialOfNat (by decide) | with_reducible first | apply SiegelOptimalBounds.Le.add | apply SiegelOptimalBounds.Le.mul),
+        repeat' first | exact .subInProof_2 (by with_reducible assumption) | exact .of_le_65536' (by decide) | with_reducible first | apply SiegelOptimalBounds.Le.add | apply SiegelOptimalBounds.Le.mul),
         fun y k hk hr => ?_⟩
       clear β
-      have e := (ltOfLeOfNeSubAddCancel y hk.1).1
+      have e := (argumentInProof_482 y hk.1).1
       have hN := Nat.find_spec e
       refine ⟨_, hN, hb _ _ ?_⟩
       have h0 : (1 : ℝ) ≤ Nat.find e := by exact_mod_cast hN.choose_spec.2.2.1
@@ -143,7 +143,7 @@ theorem replaceKey (t0 : F.LieArithmeticActionCondition) (ltOfLeOfNeSubAddCancel
           (addLePow_3 p2 (addLePow_3 p2 hX e2) p1) _).trans (pow_le_pow_right₀ (by linarith) (by omega))))
   obtain ⟨b, β, key⟩ := key (finrank ℚ (MatrixMvPolynomialCondition D.n ℚ) + 1)
   replace β := PureShimuraBounds.MatrixNatCastNatAbsTheory.submoduleSubfield_2 factorialBoundIdentity (β.trans (SiegelOptimalBounds.valuationConditionContainsSpecialLe (SiegelOptimalBounds.integralBoundEqMin factorialBoundIdentity (by
-    rw [finrank_fin_fun]; exact .mul .ackBound (.add (.subInProof_2 nb) .ackBound)))))
+    rw [finrank_fin_fun]; exact .mul .of_le_65536 (.add (.subInProof_2 nb) .of_le_65536)))))
   obtain ⟨B, hζ⟩ := C.base 3 three_pos dvd_rfl
   have fl := intermediateFieldPos_3 (κ := Fin (C.r 3)) hζ
   have := PureShimuraBounds.MatrixNatCastNatAbsTheory.finrankLeR az
@@ -152,12 +152,12 @@ theorem replaceKey (t0 : F.LieArithmeticActionCondition) (ltOfLeOfNeSubAddCancel
   intro d y hy hd
   obtain ⟨d0, k, k1Impl, k2Impl, k3, derivationMvPolynomial⟩ := fl d _ hd
   obtain ⟨N, cN, hN⟩ := key y k ⟨hy, k1Impl, k2Impl, k3⟩ (Nat.lt_succ_of_le (Submodule.finrank_le (D.subDep y)))
-  refine ⟨N, hN.trans (le_trans ?_ (Nat.mul_le_mul u (Nat.pow_le_pow_right d0 (PureShimuraBounds.ValInvImpTheory.up β)))), (((t0 D 3 _ _ _ three_pos dvd_rfl B rfl).2 y hy).2.2 N).2 ((ltOfLeOfNeSubAddCancel y hy).2 N cN).2⟩
+  refine ⟨N, hN.trans (le_trans ?_ (Nat.mul_le_mul u (Nat.pow_le_pow_right d0 (PureShimuraBounds.ValInvImpTheory.up β)))), (((t0 D 3 _ _ _ three_pos dvd_rfl B rfl).2 y hy).2.2 N).2 ((argumentInProof_482 y hy).2 N cN).2⟩
   rw [← mul_pow]
   exact Nat.pow_le_pow_left (by nlinarith) b
 theorem containsSpecialLinearSuccHG (f1 : ThetaFunctions.hcoordEach) (t0 : PureShimuraBounds.F.SubMembershipIsLeastCondition) (ofRealIdentity : PureShimuraBounds.MatrixNatCastNatAbsTheory.ContainsSpecialLinearCondition_3) : PureShimuraBounds.FrameIntermediateFieldCondition := fun F g ar D C M R s n l => by
   obtain ⟨S, nm, rfl, -⟩ := n.linearIndependentEqInl n
-  have factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl (F R) := s.1.trans (PureShimuraBounds.MatrixNatCastNatAbsTheory.succHG g.tosubmoduleCompletion R)
+  have factorialBoundIdentity : PureShimuraBounds.IsLarge (F R) := s.1.trans (PureShimuraBounds.MatrixNatCastNatAbsTheory.succHG g.tosubmoduleCompletion R)
   have z := fun M l => PureShimuraBounds.ValInvImpTheory.coeffGtLePow (nm.nm D M R s l).ζ (g.pairIdentity R)
   have powMemAddSubmonoid := z 3 ⟨three_pos, dvd_rfl, le_trans (by decide) s.1⟩
   obtain ⟨a, b, c⟩ := ar D _ M R s n l

@@ -8,10 +8,10 @@ open NumberField
 
 def NumberFieldFinitePlaceCondition_49 : Prop :=
   ∀ (K : Type) [Field K] [NumberField K] (n R : ℕ) (L : Fin R → Fin n → K) (T : Finset (FinitePlace K))
-    (infinitePlaceInProof_42 : InfinitePlace K → Fin n → Fin R) (submoduleZMod_2 : FinitePlace K → Fin n → Fin R) (x : Fin n → K), x ≠ 0 →
-    (∀ w i, L (infinitePlaceInProof_42 w i) ⬝ᵥ x ≠ 0) → (∀ v ∈ T, ∀ i, L (submoduleZMod_2 v i) ⬝ᵥ x ≠ 0) →
-      0 < lhs L T infinitePlaceInProof_42 submoduleZMod_2 x ∧
-        Real.log (lhs L T infinitePlaceInProof_42 submoduleZMod_2 x) = -((Module.finrank ℚ K : ℝ) * infinitePlaceMult_4 L T infinitePlaceInProof_42 submoduleZMod_2 x)
+    (infinitePlaceInProof_42 : InfinitePlace K → Fin n → Fin R) (argumentInProof_439 : FinitePlace K → Fin n → Fin R) (x : Fin n → K), x ≠ 0 →
+    (∀ w i, L (infinitePlaceInProof_42 w i) ⬝ᵥ x ≠ 0) → (∀ v ∈ T, ∀ i, L (argumentInProof_439 v i) ⬝ᵥ x ≠ 0) →
+      0 < lhs L T infinitePlaceInProof_42 argumentInProof_439 x ∧
+        Real.log (lhs L T infinitePlaceInProof_42 argumentInProof_439 x) = -((Module.finrank ℚ K : ℝ) * infinitePlaceMult_4 L T infinitePlaceInProof_42 argumentInProof_439 x)
 
 def NumberFieldRelativeLogHeight : Prop :=
   ∀ (K : Type) [Field K] [NumberField K] (n : ℕ) (x : Fin n → K), x ≠ 0 → 0 < relativeLogHeight x
@@ -23,9 +23,9 @@ def NumberFieldFinitePlaceCondition_8 : Prop :=
 def NumberFieldUnivConditionCondition : Prop :=
   ∀ (K : Type) [Field K] [NumberField K] (n : ℕ), 2 ≤ n → ∀ x : Fin (n + 1) → K, ∑ i, x i = 0 →
     NoVanishingSubsum x → ∃ (T : Finset (FinitePlace K)) (infinitePlaceInProof_42 : InfinitePlace K → Fin n → Fin (n + 1))
-      (submoduleZMod_2 : FinitePlace K → Fin n → Fin (n + 1)), Frames (succInProof n) T infinitePlaceInProof_42 submoduleZMod_2 ∧
+      (argumentInProof_439 : FinitePlace K → Fin n → Fin (n + 1)), Frames (succInProof n) T infinitePlaceInProof_42 argumentInProof_439 ∧
       Real.log (idealAbsNorm T) / (Module.finrank ℚ K : ℝ) = logRadical x ∧
-      ((n : ℝ) + 1) * affineHeight x - n * Real.log n ≤ infinitePlaceMult_4 (succInProof n) T infinitePlaceInProof_42 submoduleZMod_2 (fun j : Fin n => x j.succ)
+      ((n : ℝ) + 1) * affineHeight x - n * Real.log n ≤ infinitePlaceMult_4 (succInProof n) T infinitePlaceInProof_42 argumentInProof_439 (fun j : Fin n => x j.succ)
 
 def NumberFieldUnivConditionCondition_2 : Prop :=
   ∀ (K : Type) [Field K] [NumberField K] (n : ℕ), 1 ≤ n → ∀ x : Fin (n + 1) → K, ∑ i, x i = 0 →

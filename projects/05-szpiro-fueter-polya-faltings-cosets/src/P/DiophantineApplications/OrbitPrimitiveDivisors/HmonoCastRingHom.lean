@@ -141,7 +141,7 @@ private theorem primeIffValuation (v : HeightOneSpectrum (𝓞 ℚ)) :
     Ideal.mem_comap, ← v.valuation_lt_one_iff_mem (K := ℚ)]
   simp
 
-private theorem abcStatementLeLog (hR : NumberFieldCondition_16) {g : ℕ} (hg : 1 ≤ g) {n : ℤ}
+private theorem ht_intCast_le_of_abs_le (hR : NumberFieldCondition_16) {g : ℕ} (hg : 1 ≤ g) {n : ℤ}
     (hn : |n| ≤ g) : ht (n : ℚ) ≤ g := by
   have hb : NaiveHeightLE g (n : ℚ) := by
     refine ⟨?_, by simpa using hg⟩
@@ -150,8 +150,8 @@ private theorem abcStatementLeLog (hR : NumberFieldCondition_16) {g : ℕ} (hg :
   simpa using (hR ℚ n g).1 hb
 
 private theorem formConditionNatDegree (hR : NumberFieldCondition_16) {g : ℕ} {f : ℤ[X]}
-    (hf : NatDegreeCoeffCondition_3 g f) (rEqZero : (f.map (Int.castRingHom ℚ)).natDegree ≠ 0) :
-    FormCondition_2 g (natDegreeInProof_22 _ rEqZero) := by
+    (hf : NatDegreeCoeffCondition_3 g f) (argumentInProof_438 : (f.map (Int.castRingHom ℚ)).natDegree ≠ 0) :
+    FormCondition_2 g (natDegreeInProof_22 _ argumentInProof_438) := by
   have hdegImpl : (f.map (Int.castRingHom ℚ)).natDegree ≤ g :=
     (natDegree_map_le).trans hf.1
   have hg : 1 ≤ g := by omega
@@ -163,7 +163,7 @@ private theorem formConditionNatDegree (hR : NumberFieldCondition_16) {g : ℕ} 
   · change ht (((f.map _).homogenize (f.map (Int.castRingHom ℚ)).natDegree).coeff m) ≤ g
     rw [coeff_homogenize]
     split_ifs
-    · simpa using abcStatementLeLog hR hg (hf.2 (m 0))
+    · simpa using ht_intCast_le_of_abs_le hR hg (hf.2 (m 0))
     · exact h0
   · change ht ((MvPolynomial.X 1 ^ (f.map (Int.castRingHom ℚ)).natDegree).coeff m) ≤ g
     rw [MvPolynomial.coeff_X_pow]

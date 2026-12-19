@@ -80,7 +80,7 @@ theorem distBound_87 (s : Finset ι) {w : ι → ℝ} (hw : ∀ a ∈ s, 0 < w a
       ∑ a ∈ s, w a * dist (p a) (x a) ^ 2 ≤ 2 * ∑ a ∈ s, w a * dist (g₀ • x a) (x a) ^ 2 := by
   classical
   let f : G → ℝ := fun g => ∑ a ∈ s, w a * dist (g • x a) (x a) ^ 2
-  have rEqZero : ∀ g, 0 ≤ f g := fun g => Finset.sum_nonneg fun a ha => mul_nonneg (hw a ha).le (sq_nonneg _)
+  have argumentInProof_438 : ∀ g, 0 ≤ f g := fun g => Finset.sum_nonneg fun a ha => mul_nonneg (hw a ha).le (sq_nonneg _)
   have hbdd : BddAbove (Set.range f) := by
     refine ⟨∑ a ∈ s, w a * (2 * dist (x a) (o a)) ^ 2, ?_⟩
     rintro _ ⟨g, rfl⟩
@@ -93,7 +93,7 @@ theorem distBound_87 (s : Finset ι) {w : ι → ℝ} (hw : ∀ a ∈ s, 0 < w a
     by_cases hM : 0 < sSup (Set.range f)
     · obtain ⟨_, ⟨g₀, rfl⟩, hlt⟩ := exists_lt_of_lt_csSup (Set.range_nonempty f) (half_lt_self hM)
       exact ⟨g₀, fun g => by linarith [le_csSup hbdd ⟨g, rfl⟩]⟩
-    · exact ⟨1, fun g => by linarith [le_csSup hbdd ⟨g, rfl⟩, rEqZero 1]⟩
+    · exact ⟨1, fun g => by linarith [le_csSup hbdd ⟨g, rfl⟩, argumentInProof_438 1]⟩
   obtain ⟨q, hIrreducibleIdentity, hPiLp, hNatDegreeStrictBound⟩ := distLeR_6 (ι := s) (X := fun a : s => X a) (w := fun a => w a)
     (fun a => hw a a.2) (K := fun a => K a) (fun a => hK a) (fun a => x a) (fun g a => hx g a)
     (r := 2 * f g₀) fun g => (Finset.sum_coe_sort s _).trans_le (hg₀ g)

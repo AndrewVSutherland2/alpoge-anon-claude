@@ -7,12 +7,12 @@ namespace PureShimura.FixedLocusForms.SignMulSelfEqNatAbsSubsetConnectedTheory
 open Matrix PureShimura.L PureShimura.GaloisActionOnPoints.TraceZeroMulVecInjectiveTheory PureShimura.InvariantKernel PureShimura.InvariantKernel.A PureShimura.FixedLocusForms.Bc
 open W (TrdegOverCondition_2 matrixInProof_6 aevalIff_2 IsStarProjectionCondition PrimeMatrixCondition DenMatrixCondition)
 theorem subMembershipEqMul (D D' : Dt) (p : Matrix (Fin D.n) (Fin D'.n) ℚ) (N : ℕ) (s : IsStarProjectionCondition D) (s' : IsStarProjectionCondition D') (b : PrimeMatrixCondition D' D p N N)
-    (k' : |(isKillingDistinct D'.L ℤ).det| ≤ N) :
+    (k' : |(killingMatrix D'.L ℤ).det| ≤ N) :
     ∃ q, 0 < q ∧ q ≤ (N + 2) ^ 5 ∧ ∀ M, ∀ γ' ∈ D'.subMembership (M * q), ∃ γ ∈ D.subMembership (3 * M), isAlgebraicIff γ * p = p * isAlgebraicIff γ' := by
   obtain ⟨q, q0, q1Impl, hq⟩ := denIffCastRingHom.1 b.1
   choose P ePImpl using fun i j => Subring.mem_bot.1 (hq i j)
-  have d0 : ∀ D : Dt, (isKillingDistinct D.L ℤ).det ≠ 0 := fun D z => detNeZero (R := ℚ) D.mem (((Int.castRingHom ℚ).map_det (isKillingDistinct D.L ℤ)).symm.trans (by rw [z, map_zero]))
-  obtain ⟨d, mvPolynomialInProof_20⟩ : ∃ d, d = (isKillingDistinct D.L ℤ).det * (isKillingDistinct D'.L ℤ).det * q ^ 2 := ⟨_, rfl⟩
+  have d0 : ∀ D : Dt, (killingMatrix D.L ℤ).det ≠ 0 := fun D z => detNeZero (R := ℚ) D.mem (((Int.castRingHom ℚ).map_det (killingMatrix D.L ℤ)).symm.trans (by rw [z, map_zero]))
+  obtain ⟨d, mvPolynomialInProof_20⟩ : ∃ d, d = (killingMatrix D.L ℤ).det * (killingMatrix D'.L ℤ).det * q ^ 2 := ⟨_, rfl⟩
   refine ⟨3 * d.natAbs, mul_pos three_pos (Int.natAbs_pos.2 (mvPolynomialInProof_20 ▸ mul_ne_zero (mul_ne_zero (d0 D) (d0 D')) (by positivity))), ?_, fun M => ?_⟩
   · have a : ∀ x : ℤ, |x| ≤ N → x.natAbs ≤ N + 2 := fun x h => by rw [Int.abs_eq_natAbs] at h; omega
     rw [mvPolynomialInProof_20, Int.natAbs_mul, Int.natAbs_mul, Int.natAbs_pow, Int.natAbs_natCast, show (N + 2) ^ 5 = (N + 2) * ((N + 2) * (N + 2) * (N + 2) ^ 2) by ring]
@@ -67,7 +67,7 @@ theorem subMembershipEqMul (D D' : Dt) (p : Matrix (Fin D.n) (Fin D'.n) ℚ) (N 
     have u : arithmeticAction g (aevalIff_2 p D'.y₀) = aevalIff_2 p (arithmeticAction g' D'.y₀) := (mulVec_mulVec ..).trans (Eq.trans (congrArg (· *ᵥ _) (show idealIdentity ℝ g * matrixInProof_4 p = matrixInProof_4 p * idealIdentity ℝ g' by
       simpa only [mulIdentity_4, r] using congrArg matrixInProof_4 e)) (mulVec_mulVec ..).symm)
     refine ((isPreconnected_connectedComponentIn.image (idealIdentity ℝ g *ᵥ ·) (by fun_prop)).subset_connectedComponentIn
-      ⟨_, b.2.2.2.1 _ y0Impl, u⟩ (Set.forall_mem_image.2 fun _ c => L.MvPolynomialIsHomogeneousCondition.pts (fun x => ?_) (idealIdentityIdentity g).1 (yMemPts c))).trans_eq
+      ⟨_, b.2.2.2.1 _ y0Impl, u⟩ (Set.forall_mem_image.2 fun _ c => L.MvPolynomialIsHomogeneousCondition.mulVec_mem_periodPoints (fun x => ?_) (idealIdentityIdentity g).1 (yMemPts c))).trans_eq
         (connectedComponentIn_eq (b.2.2.2.1 _ ((((canonicalHeights D' _).1 g').1 m).1.2.le ⟨_, y0Impl, rfl⟩))).symm
     rw [matrixIdentity_13, matrixIdentity_13, pi_eq_sum_univ' x]
     simp only [map_sum, map_smul, mulVec_sum, mulVec_smul, Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_smul, Matrix.smul_mul]
@@ -108,11 +108,11 @@ theorem existsSubringSubMembership (cn : BasisAevalIdentityCondition) (k : Model
       H.subringInProof_4 M' (e * w) fun y => u y ^ w * f (aevalIff_2 φ y) := fun M M' w f d l a => ⟨AutomorphicForms.P.powGtMem ((AutomorphicForms.P.subalgebraInProof_6 H).mul_mem (pow_mem u1 w)
         (h.castGtDet k a.1)) fun y _ => by simp [aevalIff_2, matrixInProof_4], fun γ' g' y m => let ⟨γ, g, t⟩ := l γ' g'; law M w f d a γ g M' γ' g' t y m⟩
   refine ⟨u, fun y m => (wittVector y m).1, law, isHomogeneousIdentity, fun M w r z Δ M' k f E M0 F => ?_⟩
-  obtain ⟨-, M1Impl, M3Impl, finsuppStrictBound, -⟩ := E.pos
+  obtain ⟨-, M1Impl, M3Impl, argumentInProof_399, -⟩ := E.pos
   obtain ⟨c, existsInjectiveIdealSpan⟩ := existsInjectiveIdealSpan D.n
-  obtain ⟨q, q0, -, existsInjectiveIdealSpan⟩ := existsInjectiveIdealSpan D H φ (N + X + (isKillingDistinct H.L ℤ).det.natAbs) le_rfl s s' ⟨Bc.impDenIdentity b.1 (by omega), b.2.1, b.2.2.1,
+  obtain ⟨q, q0, -, existsInjectiveIdealSpan⟩ := existsInjectiveIdealSpan D H φ (N + X + (killingMatrix H.L ℤ).det.natAbs) le_rfl s s' ⟨Bc.impDenIdentity b.1 (by omega), b.2.1, b.2.2.1,
     b.2.2.2.1, b.2.2.2.2.1.trans (by omega), b.2.2.2.2.2⟩ (by rw [Int.abs_eq_natAbs]; omega)
-  refine (fg H _ _ (e * w) _ _ s' (onePoint_31.maxIdentity (mul_pos M1Impl q0) (M3Impl.mul_right q)) (mul_pos e0 finsuppStrictBound) (fun i => ModCastBetaReduceTheory.arithmeticActionIff.2 (isHomogeneousIdentity M _ w _ M3Impl
+  refine (fg H _ _ (e * w) _ _ s' (onePoint_31.maxIdentity (mul_pos M1Impl q0) (M3Impl.mul_right q)) (mul_pos e0 argumentInProof_399) (fun i => ModCastBetaReduceTheory.arithmeticActionIff.2 (isHomogeneousIdentity M _ w _ M3Impl
     (fun γ' g => (existsInjectiveIdealSpan M γ' g).imp fun _ p => ⟨lm (dvd_mul_left _ _) p.1, p.2⟩) (E.isHomogeneousIdentity i))) fun k f F => ?_).2 _ _ k f
       (onePoint_31.maxIdentity (mul_pos three_pos M0) (dvd_mul_right _ _)) (ModCastBetaReduceTheory.arithmeticActionIff.2 (AlgebraicCoordinates.K.subringInProof_38 F (dvd_mul_left _ _)))
   obtain ⟨K, K0, hK⟩ := mulIdentity_44 s' b.2.1 b.2.2.1

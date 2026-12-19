@@ -117,7 +117,7 @@ private theorem logBound_9 (hN : L.FieldIdentitySubmatrixCondition) :
   set lam : ℝ := (L.S.lam : ℝ) with lamInProof_115
   set R : ℝ := (L.S.ratFuncSubmodule : ℝ) with maxInProof_118
   have minimalPeriodInProof : 0 < u := by linarith
-  have differentiableOnEqExp : Real.log (2 * u ^ 13 * (u ^ 13 * ρ)) ≤ 2 * u ^ 13 * (u ^ 13 * ρ) :=
+  have argumentInProof_397 : Real.log (2 * u ^ 13 * (u ^ 13 * ρ)) ≤ 2 * u ^ 13 * (u ^ 13 * ρ) :=
     Real.log_le_self (by positivity)
   have h₁ : L.S.c₀ * (u ^ 13 * ρ) ^ 2 * Real.log (2 * u ^ 13 * (u ^ 13 * ρ)) ≤
       2 * (L.S.c₀ * u ^ 52 * ρ ^ 3) := by

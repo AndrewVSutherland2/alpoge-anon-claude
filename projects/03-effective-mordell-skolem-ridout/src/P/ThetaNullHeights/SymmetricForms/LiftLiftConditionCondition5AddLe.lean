@@ -10,22 +10,22 @@ open scoped Nat
 
 variable {g M s D : ℕ}
 
-section CoeffCondition
+section Auxiliary
 variable {G : ℕ → ℕ} {b : ℕ}
 
-private theorem add_le' (h : ValuationCondition G) {i j x y : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[j] b) :
+private theorem add_le' (h : IsGrowthFunction G) {i j x y : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[j] b) :
     x + y ≤ G^[max i j + 1] b :=
-  h.add_memInProof (h.up hx (le_max_left i j)) (h.up hy (le_max_right i j))
+  h.add_le_iterate_succ (h.up hx (le_max_left i j)) (h.up hy (le_max_right i j))
 
-private theorem mul_le' (h : ValuationCondition G) {i j x y : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[j] b) :
+private theorem mul_le' (h : IsGrowthFunction G) {i j x y : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[j] b) :
     x * y ≤ G^[max i j + 1] b :=
-  h.mulLeMax (h.up hx (le_max_left i j)) (h.up hy (le_max_right i j))
+  h.mul_le_iterate_succ (h.up hx (le_max_left i j)) (h.up hy (le_max_right i j))
 
-private theorem powLeMax_56 (h : ValuationCondition G) {i j x y : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[j] b) :
+private theorem powLeMax_56 (h : IsGrowthFunction G) {i j x y : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[j] b) :
     x ^ y ≤ G^[max i j + 1] b :=
-  h.derivIdealSheafIterate_pow_le (h.up hx (le_max_left i j)) (h.up hy (le_max_right i j))
+  h.pow_le_iterate_succ (h.up hx (le_max_left i j)) (h.up hy (le_max_right i j))
 
-theorem powBoundInProof_1830 (h : ValuationCondition G) (hg : g ≤ b) (hM : M ≤ b) :
+theorem powBoundInProof_1830 (h : IsGrowthFunction G) (hg : g ≤ b) (hM : M ≤ b) :
     (M ^ g * M ^ g) ^ g ≤ G^[99] b ∧ cardInProof_29 g ≤ G^[99] b ∧
       g ! * (M * 12 ^ (4 * (g + 1)! * g)) ^ g ≤ G^[99] b := by
   have hg0 : g ≤ G^[0] b := by rw [Function.iterate_zero_apply]; exact hg
@@ -33,15 +33,15 @@ theorem powBoundInProof_1830 (h : ValuationCondition G) (hg : g ≤ b) (hM : M �
   have hc : ∀ c ≤ 1000, c ≤ G^[2] b := fun c hc => hc.trans (h.powBoundInProof_7 b)
   have hσ := (cardLeMul_10 g).trans (mul_le' h hg0 hg0)
   have hMg := powLeMax_56 h hM0Impl hg0
-  have hK := mul_le' h (hc 4 (by norm_num)) (h.factorialLeExp (add_le' h hg0 (hc 1 (by norm_num))))
+  have hK := mul_le' h (hc 4 (by norm_num)) (h.factorial_le_iterate_succ (add_le' h hg0 (hc 1 (by norm_num))))
   have h12 := powLeMax_56 h (hc 12 (by norm_num)) (mul_le' h hK hg0)
   have ha := powLeMax_56 h (mul_le' h hMg hMg) hg0
   have hb : cardInProof_29 g ≤ _ := add_le' h (mul_le' h hg0 (add_le' h (add_le' h (hc 1 (by norm_num))
-    (mul_le' h (hc 2 (by norm_num)) hg0)) hσ)) (h.factorialLeExp hg0)
-  have hd := mul_le' h (h.factorialLeExp hg0) (powLeMax_56 h (mul_le' h hM0Impl h12) hg0)
+    (mul_le' h (hc 2 (by norm_num)) hg0)) hσ)) (h.factorial_le_iterate_succ hg0)
+  have hd := mul_le' h (h.factorial_le_iterate_succ hg0) (powLeMax_56 h (mul_le' h hM0Impl h12) hg0)
   exact ⟨h.up ha (by norm_num), h.up hb (by norm_num), h.up hd (by norm_num)⟩
 
-theorem powLeCard_18 (h : ValuationCondition G) (hg : g ≤ b) (hM : M ≤ b) (hs : s ≤ b) (hD : D ≤ b) :
+theorem powLeCard_18 (h : IsGrowthFunction G) (hg : g ≤ b) (hM : M ≤ b) (hs : s ≤ b) (hD : D ≤ b) :
     ((M ^ g * M ^ g) * (M ^ g * M ^ g)) ^ s * (s * (M ^ g * M ^ g) ^ g * g) ^ D ≤ G^[99] b ∧
       s * (cardInProof_41 g D + Fintype.card (Sym2 (Fin g))) ≤ G^[99] b ∧
       ((g + 1) ^ D * ((g ! * (M * 12 ^ (4 * (g + 1)! * g)) ^ g) ^ D *
@@ -54,13 +54,13 @@ theorem powLeCard_18 (h : ValuationCondition G) (hg : g ≤ b) (hM : M ≤ b) (h
   have hσ := (cardLeMul_10 g).trans (mul_le' h hg0 hg0)
   have hMg := powLeMax_56 h hM0Impl hg0
   have hMulEqOne_2 := mul_le' h hMg hMg
-  have hK := mul_le' h (hc 4 (by norm_num)) (h.factorialLeExp (add_le' h hg0 (hc 1 (by norm_num))))
+  have hK := mul_le' h (hc 4 (by norm_num)) (h.factorial_le_iterate_succ (add_le' h hg0 (hc 1 (by norm_num))))
   have h12 := powLeMax_56 h (hc 12 (by norm_num)) (mul_le' h hK hg0)
   have hIdealEqTop_4 : cardInProof_29 g ≤ G^[7] b := by
     exact add_le' h (mul_le' h hg0 (add_le' h (add_le' h (hc 1 (by norm_num)) (mul_le' h (hc 2 (by norm_num)) hg0))
-      hσ)) (h.factorialLeExp hg0)
+      hσ)) (h.factorial_le_iterate_succ hg0)
   have hg1 := add_le' h hg0 (hc 1 (by norm_num))
-  have hNBound_5 := mul_le' h (h.factorialLeExp hg0) (powLeMax_56 h (mul_le' h hM0Impl h12) hg0)
+  have hNBound_5 := mul_le' h (h.factorial_le_iterate_succ hg0) (powLeMax_56 h (mul_le' h hM0Impl h12) hg0)
   have ha := mul_le' h (powLeMax_56 h (mul_le' h hMulEqOne_2 hMulEqOne_2) hs0) (powLeMax_56 h (mul_le' h (mul_le' h hs0
     (powLeMax_56 h hMulEqOne_2 hg0)) hg0) hD0)
   have hf : cardInProof_41 g D ≤ _ := add_le' h (add_le' h (add_le' h (mul_le' h hD0 (add_le' h hIdealEqTop_4 hσ))
@@ -72,7 +72,7 @@ theorem powLeCard_18 (h : ValuationCondition G) (hg : g ≤ b) (hM : M ≤ b) (h
         (hc 1 (by norm_num))) hD0) h12) (hc 2 (by norm_num)))))) hs0
   exact ⟨h.up ha (by norm_num), h.up hb (by norm_num), h.up hd (by norm_num)⟩
 
-end CoeffCondition
+end Auxiliary
 
 theorem powBoundInProof_1660 : Fintype.card (Fin g → EvenCarrier g M) ≤ (M ^ g * M ^ g) ^ g := by
   rw [Fintype.card_fun, Fintype.card_fin]
@@ -111,7 +111,7 @@ theorem powBoundLeAddRight {G G' : ℕ → ℕ} (hG : Lift G G') (hM : 0 < M) :
     refine (matrixLeFactorial _ fun i k => normLePow_20 (K := 4 * (g + 1)!) (by positivity) mvPowerSeriesPderiv _ _).trans ?_
     exact_mod_cast h3.trans (hG.2 _)
 
-theorem powPosCardCongrGt (hH : MatrixSiegelCondition_96) {G G' : ℕ → ℕ} (hG : Lift G G') (hM : 0 < M) :
+theorem powPosCardCongrGt (hH : ThetaProductDerivativeExpansion) {G G' : ℕ → ℕ} (hG : Lift G G') (hM : 0 < M) :
     PosCardLeCardVectorData M (fun τ => evalCexpMvPolynomial (g := g) (M := M) (s := s) (D := D) τ) (M ^ (g * D))
       (G' (g + M + s + D)) := by
   obtain ⟨h1, h2, h3⟩ := powLeCard_18 hG.1 (g := g) (M := M) (s := s) (D := D) (b := g + M + s + D) (by omega) (by omega) (by omega) (by omega)

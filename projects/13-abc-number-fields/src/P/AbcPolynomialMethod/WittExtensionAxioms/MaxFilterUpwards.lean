@@ -3,15 +3,15 @@ import P.AbcPolynomialMethod.WittExtensionAxioms.NeZeroPowNeZero
 
 open Filter
 noncomputable section
-namespace Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepFactTheory_2
+namespace Arithmetic.AllDegreesForm.VariableDepthComparison.DepFactTheory_2
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules ArithmeticProofFramework.ResidueGeometry RadialMetricAction
 
 variable {p : ℕ} [Fact p.Prime] {Ω M : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)}
 
-private theorem existsIsHomogeneousUnits {n D : ℕ} {c : ℝ} (L : ZMod (p ^ n) → MatrixZModCondition Ω) (hL : ∀ z, (L z).totalDegreeIffEval = (L 0).totalDegreeIffEval)
+private theorem existsIsHomogeneousUnits {n D : ℕ} {c : ℝ} (L : ZMod (p ^ n) → OppositeFiltrationPair Ω) (hL : ∀ z, (L z).down = (L 0).down)
     {Φ : Ω.toSubmoduleSystem.Hom M.toSubmoduleSystem} (h : FiniteMassSubmoduleSystem.SubAppCondition Φ)
-    (castGtDistinct : ∀ ξ ε, CondSuccCondition (subgroupSub ((ofFnTorUnits L D ε)⁻¹ * (ofFnTorUnits L D ξ)⁻¹ * ofFnTorUnits L D (ξ + ε)) • (L 0).up) (L 0).up (c / (p : ℝ) ^ D))
-    (pt : ∀ z : ℤ, CondSuccCondition (subgroupSub (ofFnTorUnits L D z) • (L 0).up) (L z).up (c / (p : ℝ) ^ D)) :
+    (castGtDistinct : ∀ ξ ε, ShiftClose (subgroupSub ((ofFnTorUnits L D ε)⁻¹ * (ofFnTorUnits L D ξ)⁻¹ * ofFnTorUnits L D (ξ + ε)) • (L 0).up) (L 0).up (c / (p : ℝ) ^ D))
+    (pt : ∀ z : ℤ, ShiftClose (subgroupSub (ofFnTorUnits L D z) • (L 0).up) (L z).up (c / (p : ℝ) ^ D)) :
     ∃ u : PrimeZModWittVectorStabData (fun z => (L z).map h) D c, ∀ ξ, u.U ξ = ofFnTorUnits (fun z => (L z).map h) D ξ := by
   obtain ⟨co, optionEquivLeftCoeff, g, g', mvPolynomialNeAeval, adjoinLeSubmodule⟩ := existsCommuteStab (fun z => (L z).map h) D fun z => congrArg (isHomogeneousInProof h) (hL z)
   refine ⟨⟨ofFnTorUnits _ D, oneIdentity_35 _ D, co, optionEquivLeftCoeff, g, g', mvPolynomialNeAeval, adjoinLeSubmodule, fun ξ ε => ?_, fun z => ?_⟩, fun _ => rfl⟩
@@ -32,4 +32,4 @@ theorem maxFilterUpwards : PrimeSubfieldCondition_29 := by
   · exact (castGtDistinct (ξ, ε)).mono (by gcongr; exact le_max_left _ _)
   · exact (pt z).mono (by gcongr; exact le_max_right _ _)
 
-end Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepFactTheory_2
+end Arithmetic.AllDegreesForm.VariableDepthComparison.DepFactTheory_2

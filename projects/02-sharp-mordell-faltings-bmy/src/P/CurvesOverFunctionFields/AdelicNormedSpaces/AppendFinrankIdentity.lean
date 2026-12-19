@@ -44,10 +44,10 @@ theorem integralIdentityEqDet_3 {m : ℕ} (comonInProof : ValuationMatrixConditi
     logLeNatAbs (integralIdentity Ω ν u) - logLeNatAbs (integralIdentity Ω ν' u) + logLeNatAbs (b N.det) = 0 ∧ N.det ≠ 0 := by
   have hgEImpl : ∀ i, ∃ a : Fin m → Ω, u i = ∑ j, a j • E j := fun i =>
     UnivSupCondition.yMemSubmodule_2 (u i) (submoduleSpanInProof_53 ▸ hu i)
-  have constantHImpl : ∀ i, ∃ a : Fin m → Ω, u i = ∑ j, a j • F j := fun i =>
+  have argumentInProof_140 : ∀ i, ∃ a : Fin m → Ω, u i = ∑ j, a j • F j := fun i =>
     UnivSupCondition.yMemSubmodule_2 (u i) (hFs ▸ hu i)
   choose g hg using hgEImpl
-  choose h hh using constantHImpl
+  choose h hh using argumentInProof_140
   have hMulEqOne_3 : Matrix.of h = Matrix.of g * N := by
     funext i
     apply eIdentity_8 hF.linearIndependentGtPow

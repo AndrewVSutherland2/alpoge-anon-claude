@@ -120,7 +120,7 @@ theorem supportBiUnion_2 : ModelSequenceOfBlowupsCondition_2 := by
   have hfd : FiniteDimensional k W := FiniteDimensional.span_finset k cs
   let rootsInProof_2 := Module.finBasis k W
   let f : ℕ → ℕ → Fin (Module.finrank k W) → k := fun i l j => rootsInProof_2.repr ⟨_, hmem i l⟩ j
-  have rEqZero : ∀ i l j, (Φ.coeff i).coeff l = 0 → f i l j = 0 := by
+  have argumentInProof_438 : ∀ i l j, (Φ.coeff i).coeff l = 0 → f i l j = 0 := by
     intro i l j h
     have h0 : (⟨_, hmem i l⟩ : W) = 0 := Subtype.ext h
     simp only [f, h0, map_zero, Finsupp.zero_apply]
@@ -136,9 +136,9 @@ theorem supportBiUnion_2 : ModelSequenceOfBlowupsCondition_2 := by
     · simp only [finsetSum_coeff, coeff_monomial, Finset.sum_ite_eq']
       split_ifs with hl
       · rfl
-      · exact (rEqZero i l j (notMem_support_iff.1 hl)).symm
+      · exact (argumentInProof_438 i l j (notMem_support_iff.1 hl)).symm
     · rw [coeff_zero]
-      refine (rEqZero i l j ?_).symm
+      refine (argumentInProof_438 i l j ?_).symm
       rw [notMem_support_iff.1 hi, coeff_zero]
   refine ⟨Module.finrank k W, fun j => (rootsInProof_2 j : ℂ), Ψ, ?_, ?_⟩
   · exact rootsInProof_2.linearIndependent.map' W.subtype (Submodule.ker_subtype W)

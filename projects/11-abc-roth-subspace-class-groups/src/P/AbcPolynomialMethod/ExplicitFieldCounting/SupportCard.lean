@@ -46,7 +46,7 @@ theorem pNeTotalDegree_6 {m E k : ℕ} {J : ℝ} (hm : 0 < m) {t : Fin k → ℚ
     (h : LogCondition_16 m E J t) :
     ∃ P ∈ CycleTypeRingOfIntegersTheory.Choice.mvPolynomialInProof_530 k E (supportCard m E J), P ≠ 0 ∧ P.totalDegree ≤ E ∧ aeval
         t P = 0 := by
-  obtain ⟨X, hX, differentiableOnEqExp, H, hH0, ⟨hdegImpl, hl1Impl⟩, hzeroImpl⟩ := h
+  obtain ⟨X, hX, argumentInProof_397, H, hH0, ⟨hdegImpl, hl1Impl⟩, hzeroImpl⟩ := h
   refine ⟨H, CycleTypeRingOfIntegersTheory.Choice.pMemMvPolynomial hdegImpl fun s => ?_, hH0, hdegImpl, hzeroImpl⟩
   have hClosedBallMembership : (0 : ℝ) < X := by exact_mod_cast (by omega : 0 < X)
   have hMultiplicityEqBy : (0 : ℝ) < m := by exact_mod_cast hm

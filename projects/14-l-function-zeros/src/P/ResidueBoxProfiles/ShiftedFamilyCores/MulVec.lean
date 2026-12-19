@@ -35,7 +35,7 @@ def mulVecInProof (ρ₀ : ℝ≥0) (g : Φ × Fin (r + 1) → ℕ → ℝ → �
 
 def famZMod {sc : UltrafilterTendstoAtTopRepData} (ρ₀ : ℝ≥0) {g : Φ × Fin (r + 1) → ℕ → ℝ → ℝ≥0} (J : ∀ α, w.AtTopMeasureCondition sc (Q α) (g α)) :
     FamImpl w (∀ α, ZMod (Q α)) :=
-  FamImpl.productSubmodules fun α => FamImpl.smul (((r - (α.2 : ℕ) : ℕ) : ℝ≥0) + ρ₀) (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl
+  FamImpl.pi fun α => FamImpl.smul (((r - (α.2 : ℕ) : ℕ) : ℝ≥0) + ρ₀) (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl
 
 def coreInProof_5 (P : Nat.Primes) (n : ℕ) (a : Φ → FinSignTypeAttributeData r) (E : MixedSampleSpace → Φ × Fin (r + 1) → ZMod ((P : ℕ) ^ n))
     (v : SpecAlgebraicClosureCarrier) : (w.core P).W'.M.F :=
@@ -47,12 +47,12 @@ theorem fullGtCore_2 {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFam
     (J : ∀ α, w.AtTopMeasureCondition sc (Q α) (g α))
     (hst : ∀ α, MeasurableCondition sc.n (g α)) (hg : ∀ α m μ, g α m μ ≤ 1) (hQ : ∀ α β, 3 ^ r * (r + 1) * (Q' β : ℝ) * sc.T ^ 10 ≤ Q α)
     (hQ' : ∀ α, 10 * sc.Y ^ sc.n * sc.T ≤ sc.τ * Q' α)
-    (differentiableOnEqExp : ∀ α, Real.log (Q α) ≤ sc.T ^ (1 / 1000 : ℝ))
+    (argumentInProof_397 : ∀ α, Real.log (Q α) ≤ sc.T ^ (1 / 1000 : ℝ))
     (hnm : (Fintype.card (Φ × Fin (r + 1)) : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ)) :
-    FullImpl.ArithmeticSearchHeightsCondition sc (sc.τ / sc.T) (evalIdentity_2 Q' v ρ₀ (famZMod ρ₀ J))
+    CoreApproximation.ArithmeticSearchHeightsCondition sc (sc.τ / sc.T) (evalIdentity_2 Q' v ρ₀ (famZMod ρ₀ J))
       (fun P E => coreInProof_5 P sc.n (mulVecInProof ρ₀ g) E v) (ResidueFamilyEstimates.oneInProof sc 5) := by
-  show FullImpl.ArithmeticSearchHeightsCondition sc (sc.τ / sc.T) (evalIdentity_2 Q' v ρ₀ (famZMod_11 ρ₀ J))
-    (fun P E => coreInProof_24 P sc.n (artinLSeriesMatrix ρ₀ g) E v) (ResidueFamilyEstimates.oneInProof sc 5)
+  show CoreApproximation.ArithmeticSearchHeightsCondition sc (sc.τ / sc.T) (evalIdentity_2 Q' v ρ₀ (famZMod_11 ρ₀ J))
+    (fun P E => coreInProof_24 P sc.n (weightedProfile ρ₀ g) E v) (ResidueFamilyEstimates.oneInProof sc 5)
   obtain ⟨frameInProof_10, hExpIdentity_2, hExpIdentity_6, hB, hMatrixIdentity_4⟩ := logEqExp_2 hscImpl
   have hExpPosIdentity_2 : 0 ≤ ResidueFamilyEstimates.oneInProof sc 5 := by rw [hExpIdentity_6]; exact (Real.exp_pos _).le
   have hε0 : 0 ≤ ResidueFamilyEstimates.oneInProof sc 3 := by rw [hExpIdentity_2]; exact (Real.exp_pos _).le
@@ -68,8 +68,8 @@ theorem fullGtCore_2 {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFam
   have hI₁ : DependsOn A₂ (I₁ : Set MixedAlphabetIndex) := ExportDependsOnTheory.dependsOnInProof_2 hFinsuppIdentityZMod_5
   have h₂ : IsUniformLocal (pairVariables X A₂) :=
     indepIff.2 ⟨hX, hA₂, indepInProof hIX hI₁ (Finset.disjoint_union_left.1 hd).1⟩
-  have hG := DependsOnCoreTheory.zModLeSqrt hscImpl v hvImpl ρ₀ hρ J hst hg hQ hQ' differentiableOnEqExp hnm X A₁ A₂ h₁ h₂ hd hI hI₁
-  have hPa := RpowSubLeMulInvIffTheory.zModBound_21 hscImpl v hvImpl ρ₀ hρ J hst hg hQ hQ' differentiableOnEqExp hnm X A₁ h₁
+  have hG := DependsOnCoreTheory.zModLeSqrt hscImpl v hvImpl ρ₀ hρ J hst hg hQ hQ' argumentInProof_397 hnm X A₁ A₂ h₁ h₂ hd hI hI₁
+  have hPa := RpowSubLeMulInvIffTheory.zModBound_21 hscImpl v hvImpl ρ₀ hρ J hst hg hQ hQ' argumentInProof_397 hnm X A₁ h₁
   have hpushImpl := DependsOnDisjointTheory.distBound_227 v ρ₀ (famZMod_11 ρ₀ J) X A₁ A₂ h₁ h₂ hd hI hI₁
   have hAlgebraicClosure := (evalIdentity_2 Q' v ρ₀ (famZMod_11 ρ₀ J)).fix X hX
   generalize (evalIdentity_2 Q' v ρ₀ (famZMod_11 ρ₀ J)).Y X = z at hpushImpl hAlgebraicClosure ⊢
@@ -82,9 +82,9 @@ theorem fullGtCore_2 {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFam
   have hpa := coreInProof_111 E hE hEX
   have hpr := CoreRpowAddTheory.distBound_239 (w := w) hscImpl v hvImpl ρ₀ hρ hst hg hQ' hnm X A₁ h₁ P errInProof_14 E hE hEX
   obtain ⟨subIff_4, hSumMemRange, hip⟩ :=
-    SqrtMulSelfRevTheory.coreInProof_73 (w := w) hscImpl v hvImpl ρ₀ hρ hst hg hQ' differentiableOnEqExp hnm X A₁ h₁ P errInProof_14 E hE hEX
+    SqrtMulSelfRevTheory.coreInProof_73 (w := w) hscImpl v hvImpl ρ₀ hρ hst hg hQ' argumentInProof_397 hnm X A₁ h₁ P errInProof_14 E hE hEX
   clear errInProof_16 coreInProof_111 hG hPa
-  generalize coreInProof_24 (w := w) P sc.n (artinLSeriesMatrix ρ₀ g) E v = t at hpa hpr subIff_4 hip ⊢
+  generalize coreInProof_24 (w := w) P sc.n (weightedProfile ρ₀ g) E v = t at hpa hpr subIff_4 hip ⊢
   generalize coreInProof_27 (w := w) P ρ₀ A₁ = Pa at hMatrixBound hpa hpr hSumMemRange hip
   have sqrtLog_7 : ∀ u, radius ((w.core P).evalEqZero_2 u) = radius u := fun u => by
     show dist _ 0 = dist _ 0
@@ -120,7 +120,7 @@ theorem coeffConditionFam {sc : UltrafilterTendstoAtTopRepData} (hscImpl : Resid
     (ρ₀ c : ℝ≥0) (hρ : (c : ℝ) + r + ρ₀ ≤ sc.T ^ (1 / 1000 : ℝ)) {g : Φ × Fin (r + 1) → ℕ → ℝ → ℝ≥0}
     (J : ∀ α, w.AtTopMeasureCondition sc (Q α) (g α))
     (hQ' : ∀ α, 10 * sc.Y ^ sc.n * sc.T ≤ sc.τ * Q' α)
-    (differentiableOnEqExp : ∀ α, Real.log (Q α) + Real.log (Q' α) ≤ sc.T ^ (1 / 1000 : ℝ))
+    (argumentInProof_397 : ∀ α, Real.log (Q α) + Real.log (Q' α) ≤ sc.T ^ (1 / 1000 : ℝ))
     (hnm : (Fintype.card (Φ × Fin (r + 1)) : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ)) :
     CoeffCondition_3 (FamImpl.smul c (evalIdentity_2 Q' v ρ₀ (famZMod ρ₀ J))) (sc.G ^ 2) (ResidueFamilyEstimates.oneInProof sc 5) := by
   have coefficientNormInProof_3 : (10 : ℝ) ^ 5000 ≤ sc.T := hscImpl.1
@@ -172,7 +172,7 @@ theorem coeffConditionFam {sc : UltrafilterTendstoAtTopRepData} (hscImpl : Resid
     rw [Real.log_prod (fun α _ => by exact_mod_cast (NeZero.ne (Q α)))]
     have hle : ∀ α ∈ (Finset.univ : Finset (Φ × Fin (r + 1))), Real.log (Q α) ≤ a := by
       intro α _
-      have h1 := differentiableOnEqExp α
+      have h1 := argumentInProof_397 α
       have h2 : 0 ≤ Real.log (Q' α : ℝ) := Real.log_natCast_nonneg _
       linarith
     calc ∑ α, Real.log (Q α : ℝ) ≤ ∑ _α : Φ × Fin (r + 1), a := Finset.sum_le_sum hle

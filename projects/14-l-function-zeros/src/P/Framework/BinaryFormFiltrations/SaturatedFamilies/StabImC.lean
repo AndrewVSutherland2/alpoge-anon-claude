@@ -156,7 +156,7 @@ theorem existsSpanUniv (a : ℤ → M.toSubmoduleSystem.subalgebraEnd) : ∃ u :
   filter_upwards [Filter.eventually_ge_atTop {i}] with s hs
   have : u * G.π i - a i * G.π i = -((∑ j ∈ s, a j * G.π j - u) * G.π i) := by
     rw [sub_mul, G.sumEqMul_3 a (hs (Finset.mem_singleton_self i))]; abel
-  rw [this, FiniteMassSubmoduleSystem.subBoundSubmoduleSystemEq]; exact (FiniteMassSubmoduleSystem.mulBoundInProof_19 _ _).1
+  rw [this, FiniteMassSubmoduleSystem.rank_image_top_neg]; exact (FiniteMassSubmoduleSystem.mulBoundInProof_19 _ _).1
 def instMulIdentityCard (f : ℤ → K) : M.toSubmoduleSystem.subalgebraEnd := (G.existsSpanUniv fun i => f i • 1).choose
 theorem mulIdentity_39 (f : ℤ → K) (i : ℤ) : G.instMulIdentityCard f * G.π i = f i • G.π i := by
   have := (G.existsSpanUniv fun i => f i • (1 : M.toSubmoduleSystem.subalgebraEnd)).choose_spec i

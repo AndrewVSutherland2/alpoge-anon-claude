@@ -55,7 +55,7 @@ theorem existsNumberFieldSubalgebra (hC : SubringNumberFieldCondition) (hH : Con
     MatrixDerivationCondition τ (P ^ c) ∨ ∑ p ∈ 𝒬, Real.log p ≤ H / P + P ^ c := by
   obtain ⟨m, I, hI⟩ := comapDistinct g M
   obtain ⟨c, hw⟩ := aMemT hC hH g M m lv
-  refine ⟨c, fun τ k _ c₀ u 𝔥 N P v T φ c₁ 𝒬 H hinImpl n0 hu sumBound hpr BinaryPolynomialImpl hk hN H0 hh ⟨p₁, hp₁⟩ hQ => ?_⟩
+  refine ⟨c, fun τ k _ c₀ u 𝔥 N P v T φ c₁ 𝒬 H hinImpl n0 hu sumBound hpr argumentInProof_136 hk hN H0 hh ⟨p₁, hp₁⟩ hQ => ?_⟩
   have M0 := mPos_2 lv
   obtain ⟨z1Impl, finCasesExacts⟩ := zModEqOne_5 M0
   have hMulEqLeTrans : 8 * M ^ 2 ≠ 0 := by positivity
@@ -72,7 +72,7 @@ theorem existsNumberFieldSubalgebra (hC : SubringNumberFieldCondition) (hH : Con
     (fun c => (ι (u c) - ι' (u c)) / (ι (u c₁) - ι' (u c₁))) fun _ => 0
   have u0 : ∀ c ∈ T, u c ≠ 0 := fun c hc e => by simpa [e] using un₁ c hc
   have z0 : ι (u c₁) - ι' (u c₁) ≠ 0 := sub_ne_zero.2 fun e => hNeInProof (by rw [← hι, ← hι', e])
-  have hat : RelativeInequalityAt I c₀ τ τ' fun i => y i :=
+  have hat : EncodesThetaRatios I c₀ τ τ' fun i => y i :=
     ⟨hinImpl.1, hτ', n0, by rw [hs']; exact mul_ne_zero s0 ((map_ne_zero σ₁).2 n0), by simp only [hOrd_3, hι],
       fun c => ⟨by simp only [hLogBound_4, hι, hu], by simp only [hOrd_7, hι', hu']⟩⟩
   have his : Is I P y (.inl (T, c₁)) := by
@@ -107,7 +107,7 @@ theorem existsNumberFieldSubalgebra (hC : SubringNumberFieldCondition) (hH : Con
   have q2Impl : (0 : ℝ) ≤ 4 ^ g * (P ^ 2 * H) := by positivity
   have q3Impl : (0 : ℝ) ≤ P ^ 2 := by positivity
   have hZeroGe_4 : ι ⟨_, hinImpl.2.2.1⟩ ^ (8 * M ^ 2) = 1 := by rw [← map_pow, ← map_one ι]; congr 1; exact Subtype.ext z1Impl
-  refine hw I c₀ _ τ τ' k' y 𝔥 N P v v' 𝒬 H H0 hat his (by rwa [yz]) sumBound hpr BinaryPolynomialImpl
+  refine hw I c₀ _ τ τ' k' y 𝔥 N P v v' 𝒬 H H0 hat his (by rwa [yz]) sumBound hpr argumentInProof_136
     (hk'.trans (Nat.pow_le_pow_left hk 2)) hN (hallImpl (fun x => Height.logHeight₁ x ≤ _) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_) ?_
   · linarith [hd c₁]
   · rw [heightEqZero hMulEqLeTrans hZeroGe_4]; linarith
@@ -122,17 +122,17 @@ theorem existsNumberFieldSubalgebra (hC : SubringNumberFieldCondition) (hH : Con
   have lt : ∀ c, O.valuation ((u c : ℂ) - φ (u c)) < 1 := fun c => by
     rw [Valuation.map_sub_swap, ← hφ]
     exact valuationLtOne_6 _ (hι _ ▸ alg (ι (u c))) (mem c)
-  have zilberPinkConjectureEqToL : ∀ c, (u c : ℂ) - φ (u c) ∈ O := fun c => (O.valuation_le_one_iff _).1 (lt c).le
+  have argumentInProof_167 : ∀ c, (u c : ℂ) - φ (u c) ∈ O := fun c => (O.valuation_le_one_iff _).1 (lt c).le
   have subfieldIdentity_3 : ∀ c ∈ T, O.valuation (φ (u c)) = 1 := fun c hc => by
     rw [← sub_sub_cancel (u c : ℂ) (φ (u c)), Valuation.map_sub_eq_of_lt_left _ (by rw [un c hc]; exact lt c), un c hc]
   have wyImpl : ∀ i, (y i : ℂ) ∈ O := by
     refine hallImpl (fun x => (x : ℂ) ∈ O) ?_ ?_ ?_ ?_ (fun c => ?_) (fun c => ?_) (fun c => ?_) fun _ => zero_mem O
-    · simpa [hι, hι'] using zilberPinkConjectureEqToL c₁
+    · simpa [hι, hι'] using argumentInProof_167 c₁
     · rw [hι]; exact (O.valuation_le_one_iff _).1 (valuationEqOne_18 O hMulEqLeTrans z1Impl).le
     · rw [← O.valuation_le_one_iff]; simp [hι, Finset.prod_eq_one un]
     · rw [← O.valuation_le_one_iff]; simp [hι', Finset.prod_eq_one subfieldIdentity_3]
     · rw [hι]; exact mem c
-    · rw [hι']; simpa using sub_mem (mem c) (zilberPinkConjectureEqToL c)
+    · rw [hι']; simpa using sub_mem (mem c) (argumentInProof_167 c)
     · rw [← O.valuation_le_one_iff]
       simpa [hι, hι'] using div_le_one_of_le₀ (valuationBound c) zero_le
   refine ⟨pp, pDistinct lv pM, O.comap (algebraMap k' ℂ), (comapIffValuation_6 _ O _).2 (by simpa using vp), wyImpl,
@@ -157,14 +157,14 @@ theorem addPos (hC : SubringNumberFieldCondition) (hH : ContainsSpecialLinearCar
   classical
   obtain ⟨m, I, hI⟩ := comapDistinct g M
   obtain ⟨c, hw⟩ := aMemT hC hH g M m lv
-  refine ⟨c, fun τ k _ c₀ u 𝔥 N P v a c₁ 𝒬 H hinImpl n0 hu sumBound hpr BinaryPolynomialImpl hk hN H0 hh ⟨T, hT, powerSeries⟩ ha ⟨p₁, hp₁⟩ hQ => ?_⟩
+  refine ⟨c, fun τ k _ c₀ u 𝔥 N P v a c₁ 𝒬 H hinImpl n0 hu sumBound hpr argumentInProof_136 hk hN H0 hh ⟨T, hT, powerSeries⟩ ha ⟨p₁, hp₁⟩ hQ => ?_⟩
   have M0 := mPos_2 lv
   obtain ⟨z1Impl, -⟩ := zModEqOne_5 M0
   have hMulEqLeTrans : 8 * M ^ 2 ≠ 0 := by positivity
   obtain ⟨z0, a0, ⟨b, hb⟩, -⟩ := hQ p₁ hp₁
   obtain ⟨y, yz, hOrd_3, -, -, hLogBound_4, hOrd_7, hOrd_5, hOrd_8, hallImpl⟩ := hI k (u c₁) ⟨_, hinImpl.2.2.1⟩ 0 0 u u
     (fun c => u c ^ a c₁ / u c₁ ^ a c) fun c => (u c ^ a c₁ / u c₁ ^ a c)⁻¹
-  have hat : RelativeInequalityAt I c₀ τ τ fun i => y i :=
+  have hat : EncodesThetaRatios I c₀ τ τ fun i => y i :=
     ⟨hinImpl.1, hinImpl.1, n0, n0, by simp only [hOrd_3], fun c => ⟨by simp only [hLogBound_4, hu], by simp only [hOrd_7, hu]⟩⟩
   have his : Is I P y (.inr (Finset.univ.filter fun c => u c = 0, a, c₁)) := by
     refine ⟨by simpa using z0, a0, ha, by rw [yz, hLogBound_4], fun c => by rw [hLogBound_4, hOrd_7], fun c hc => by simpa [hLogBound_4] using hc,
@@ -182,7 +182,7 @@ theorem addPos (hC : SubringNumberFieldCondition) (hH : ContainsSpecialLinearCar
     rw [Height.logHeight₁_pow]
     exact mul_le_mul (Nat.cast_le.2 (ha c')) (hh c) (Height.zero_le_logHeight₁ _) (Nat.cast_nonneg _)
   have hZeroGe_4 : (⟨_, hinImpl.2.2.1⟩ : k) ^ (8 * M ^ 2) = 1 := Subtype.ext z1Impl
-  refine hw I c₀ _ τ τ k y 𝔥 N P v (fun _ => 0) 𝒬 H H0 hat his (by rwa [yz]) sumBound hpr BinaryPolynomialImpl
+  refine hw I c₀ _ τ τ k y 𝔥 N P v (fun _ => 0) 𝒬 H H0 hat his (by rwa [yz]) sumBound hpr argumentInProof_136
     (hk.trans (Nat.le_self_pow two_ne_zero P)) hN (hallImpl (fun x => Height.logHeight₁ x ≤ _) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_) ?_
   · linarith [hh c₁]
   · rw [heightEqZero hMulEqLeTrans hZeroGe_4]; linarith
@@ -193,7 +193,7 @@ theorem addPos (hC : SubringNumberFieldCondition) (hH : ContainsSpecialLinearCar
   · intro c; linarith [hp c c₁, hp c₁ c, heightBound_4 (u c ^ a c₁) (u c₁ ^ a c)]
   · intro c; rw [Height.logHeight₁_inv]; linarith [hp c c₁, hp c₁ c, heightBound_4 (u c ^ a c₁) (u c₁ ^ a c)]
   intro p hp
-  obtain ⟨-, -, -, pp, pM, w, π, vp, hAlgebraMapNeZero_2, isUnitInProof_122, valuationBound, ord⟩ := hQ p hp
+  obtain ⟨-, -, -, pp, pM, w, π, vp, argumentInProof_406, isUnitInProof_122, valuationBound, ord⟩ := hQ p hp
   have mem : ∀ c, u c ∈ w := fun c => by
     rcases eq_or_ne (u c) 0 with e | e
     · rw [e]; exact zero_mem w
@@ -203,7 +203,7 @@ theorem addPos (hC : SubringNumberFieldCondition) (hH : ContainsSpecialLinearCar
     · left; rw [e, zero_pow a0.ne', zero_div]
     · right
       rw [map_div₀, map_pow, map_pow, ord c e, ord c₁ z0, ← pow_mul, ← pow_mul, mul_comm]
-      exact div_self (pow_ne_zero _ ((map_ne_zero _).2 hAlgebraMapNeZero_2))
+      exact div_self (pow_ne_zero _ ((map_ne_zero _).2 argumentInProof_406))
   refine ⟨pp, pDistinct lv pM, w, vp, hallImpl (· ∈ w) (mem c₁) ((w.valuation_le_one_iff _).1 (valuationEqOne_18 w hMulEqLeTrans hZeroGe_4).le)
     (zero_mem w) (zero_mem w) mem mem (fun c => ?_) fun c => ?_,
     by rw [yz, ord c₁ z0]; exact pow_lt_one' isUnitInProof_122 a0.ne', fun O e l lp Pl LowGenExceptionalUncurryData hl => ?_⟩
@@ -217,7 +217,7 @@ theorem addPos (hC : SubringNumberFieldCondition) (hH : ContainsSpecialLinearCar
   have e1 := ord c₁ z0
   rw [← map_pow] at e1
   refine h2 g M lv c₀ τ k 𝔥 N v l (a c₁) O _ π hinImpl n0 sumBound hpr lp LowGenExceptionalUncurryData
-    (valuationEqOne_101 pp lp pM hl (by simpa using (comapIffValuation_6 _ O _).1 vp)) π.2 (fun e => hAlgebraMapNeZero_2 (Subtype.ext e))
+    (valuationEqOne_101 pp lp pM hl (by simpa using (comapIffValuation_6 _ O _).1 vp)) π.2 (fun e => argumentInProof_406 (Subtype.ext e))
     ((comapIffValuation_6 _ O _).1 isUnitInProof_122) (fun x hx h => (finrankLeDegree _ O ⟨x, hx⟩ π).1 (valuationBound _ ((comapIffValuation_6 _ O _).2 h))) ?_
     fun h => absurd (Nat.le_of_dvd a0 h) (not_le.2 (lt_of_le_of_lt (ha c₁) Pl))
   rw [yz, ← map_pow]

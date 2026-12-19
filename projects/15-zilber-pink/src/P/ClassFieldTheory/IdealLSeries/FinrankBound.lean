@@ -4,7 +4,7 @@ import P.ClassFieldTheory.KummerIndexBounds.NumberFieldCondition
 import P.ClassFieldTheory.IdealLSeries.MvPolynomial
 import P.ClassFieldTheory.IdealLSeries.LogBound
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace IicPrimeCardCondition
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
@@ -19,8 +19,8 @@ private lemma finrankLeHeightOneSpectrum_2 (K M : Type) [Field K] [NumberField K
     (Module.finrank K M : ℝ) * ∑ᶠ v ∈ T, F (Ideal.absNorm v.asIdeal) ≤
       ∑ᶠ w : HeightOneSpectrum (𝓞 M), F (Ideal.absNorm w.asIdeal) := by
   classical
-  have hFiniteDimensionalIdentity_2 := InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumBound (K := K) n
-  have hByIdentity_104 := InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumBound (K := M) n
+  have hFiniteDimensionalIdentity_2 := DedekindZetaLogDeriv.heightOneSpectrumBound (K := K) n
+  have hByIdentity_104 := DedekindZetaLogDeriv.heightOneSpectrumBound (K := M) n
   set toFinsetInProof_3 := hFiniteDimensionalIdentity_2.toFinset with hSK
   set MatrixCondition_3 := hByIdentity_104.toFinset with hSM
   set A := toFinsetInProof_3.filter (· ∈ T) with hA
@@ -106,7 +106,7 @@ theorem finrankBound_71 (K M : Type) [Field K] [NumberField K] [Field M] [Number
       ∀ w ∈ v.asIdeal.primesOver (𝓞 M), Ideal.absNorm w = Ideal.absNorm v.asIdeal) (n : ℕ) :
     (Module.finrank K M : ℝ) * ∑ᶠ v ∈ T, ∑ k ∈ Finset.Icc 1 n,
         (if Ideal.absNorm v.asIdeal ^ k = n then Real.log (Ideal.absNorm v.asIdeal) else 0) ≤
-      InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumIcc_2 M n := by
+      DedekindZetaLogDeriv.heightOneSpectrumIcc_2 M n := by
   have h0 : ∀ N : ℕ, n < N →
       (∑ k ∈ Finset.Icc 1 n, (if N ^ k = n then Real.log (N : ℝ) else 0)) = 0 := by
     intro N hN
@@ -134,4 +134,4 @@ theorem finrankBound_71 (K M : Type) [Field K] [NumberField K] [Field M] [Number
 end
 
 end IicPrimeCardCondition
-end DeductionImpl
+end ClassFieldTheory

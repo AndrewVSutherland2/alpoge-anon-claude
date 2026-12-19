@@ -99,7 +99,7 @@ open Classical in
 def mapDomainEqDegree {l : ℕ} (c₀ : toLexInProof g M) (T : Pt (g + r)) (d : matrixInProof_16 g r M l) (a : LtImpl (g + r)) : ℂ := ThetaGaloisOrbits.mvPolynomialInProof_7 M ^ d.1.1 *
   mulNotMemNonunits l c₀ T fun i => if ∃ j, i = .inr (Fin.natAdd g j) then a i else ((Matrix.of fun i j => ((d.2 (i, j)).1 : ℤ)) *ᵥ a) i
 theorem existsElimPowBound (uniformPoints_3 : MvPolynomialCondition_4) (subIsSymm : MatrixCoreConditionCondition) {l : ℕ} (lv : Lw g M) (analyticAtInProof : 0 < l) {c₀ : toLexInProof g M} {T : Pt (g + r)}
-    (h : T ∈ detEqUniv g r) (n0 : OptimalSubvarieties.co M T (none, c₀) ≠ 0) {σ : ℂ ≃+* ℂ} (z : σ (ThetaGaloisOrbits.mvPolynomialInProof_7 M) = ThetaGaloisOrbits.mvPolynomialInProof_7 M)
+    (h : T ∈ upperLeftSiegelDomain g r) (n0 : OptimalSubvarieties.co M T (none, c₀) ≠ 0) {σ : ℂ ≃+* ℂ} (z : σ (ThetaGaloisOrbits.mvPolynomialInProof_7 M) = ThetaGaloisOrbits.mvPolynomialInProof_7 M)
     (hr : ∀ c, σ (F.totalDegreeEqAeval (OptimalSubvarieties.co M) (none, c₀) T c) = F.totalDegreeEqAeval (OptimalSubvarieties.co M) (none, c₀) T c) :
     ∃ d : matrixInProof_16 g r M l, ∀ a, σ (mulNotMemNonunits l c₀ T a) = mapDomainEqDegree c₀ T d a := by
   classical
@@ -150,17 +150,17 @@ theorem submoduleZModCard (subIsSymm : MatrixCoreConditionCondition) (tr : FlipC
   have analyticAtInProof := odd.pos
   obtain ⟨rtImpl, sU⟩ := ok l odd
   let w : L := cond t.isLeft 1 (T 0)
-  have finsuppStrictBound : w ≠ 0 ∧ HsImpl T w 1 1 := by
+  have argumentInProof_399 : w ≠ 0 ∧ HsImpl T w 1 1 := by
     simp only [w]; cases t.isLeft
     exacts [⟨finsuppAntidiagIffDegree.basis.1.ne_zero 0, HsImpl.existsArithmeticAbelianHeights 0⟩, ⟨one_ne_zero, HsImpl.ackMembership.mono zero_le_one le_rfl⟩]
   let U : Bool → LtImpl (g + r) → L := fun b => cond b (G.U' l) (G.U l)
-  have constantCoeffEqAdd : ∀ b, cond b G.T' G.T ∈ detEqUniv g r ∧ OptimalSubvarieties.co M (cond b G.T' G.T) (none, c₀) ≠ 0 ∧
+  have constantCoeffEqAdd : ∀ b, cond b G.T' G.T ∈ upperLeftSiegelDomain g r ∧ OptimalSubvarieties.co M (cond b G.T' G.T) (none, c₀) ≠ 0 ∧
       (∀ c, G.j (ξ (cond b I.u' I.u c)) = F.totalDegreeEqAeval (OptimalSubvarieties.co M) (none, c₀) (cond b G.T' G.T) c) ∧
       ∀ a, G.j (U b a) = mulNotMemNonunits l c₀ (cond b G.T' G.T) a := fun b => by
     cases b
     exacts [⟨s1, n1, fun c => (euImpl c).1, fun a => (sU a).1⟩, ⟨s2, n2Impl, fun c => (euImpl c).2, fun a => (sU a).2⟩]
   have hU := fun b a (ha : submoduleInProof_39 l a) => hE g M m c₀ (Dvd.dvd.trans ⟨16, rfl⟩ lv.1) M0 _ (constantCoeffEqAdd b).1 (constantCoeffEqAdd b).2.1 _ L T ξ G.j
-    _ w N X _ (submoduleZMod_11 X) (constantCoeffEqAdd b).2.2.1 finsuppAntidiagIffDegree.pos finsuppAntidiagIffDegree.le finsuppAntidiagIffDegree.hs finsuppStrictBound.1 finsuppStrictBound.2 (by omega)
+    _ w N X _ (submoduleZMod_11 X) (constantCoeffEqAdd b).2.2.1 finsuppAntidiagIffDegree.pos finsuppAntidiagIffDegree.le finsuppAntidiagIffDegree.hs argumentInProof_399.1 argumentInProof_399.2 (by omega)
     (by simpa only [← eQImpl] using submoduleEqCond ty sQ le_rfl b) le_rfl l a _ analyticAtInProof (inrLeMul_2 ha) ((constantCoeffEqAdd b).2.2.2 a)
   generalize submoduleZMod_11 X = Y at hU c1
   have subringInProof_80 : ∀ k, G.ζ l k ∈ subringInProof_15 T := fun k => IntegralClosureBounds.aMemO.2 fun O _ => by
@@ -204,8 +204,8 @@ theorem submoduleZModCard (subIsSymm : MatrixCoreConditionCondition) (tr : FlipC
         have := hx (.inr (b, p))
         simp only [x, Sum.elim_inr, if_pos h1, ← mul_assoc w] at this
         rw [G.j.injective h2]
-        exact mul_mem (a1 k) (d _ _ (mul_ne_zero (mul_ne_zero finsuppStrictBound.1 (pow_ne_zero _ (mul_ne_zero two_ne_zero inlInr_2)))
-          (pow_ne_zero _ finsuppStrictBound.1)) (mul_assoc w _ _ ▸ toXInProof E) this)
+        exact mul_mem (a1 k) (d _ _ (mul_ne_zero (mul_ne_zero argumentInProof_399.1 (pow_ne_zero _ (mul_ne_zero two_ne_zero inlInr_2)))
+          (pow_ne_zero _ argumentInProof_399.1)) (mul_assoc w _ _ ▸ toXInProof E) this)
       refine IntermediateField.adjoin_le_iff.2 ?_
       rintro _ (((⟨i, rfl⟩ | ⟨k, rfl⟩) | ⟨a, ha, rfl⟩) | ⟨a, ha, rfl⟩)
       exacts [d N _ inlInr_2 (natCast_mem E N) (hx (.inl (.inl i))), a1 k, a2 false a ha, a2 true a ha]

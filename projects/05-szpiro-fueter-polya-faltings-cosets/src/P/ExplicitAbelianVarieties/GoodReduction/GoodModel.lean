@@ -3,7 +3,7 @@ import P.ExplicitAbelianVarieties.GoodReduction.LeOfNsmulLeNsmulRightAdjoint
 import P.ExplicitAbelianVarieties.ThetaFunctions.MatrixLinearIndependentConditionConst
 import P.ExplicitAbelianVarieties.TorsionGaloisAction.GoodIsAlgebraicNe
 import P.ExplicitAbelianVarieties.GoodReduction.EvalIff
-import P.ExplicitAbelianVarieties.GoodReduction.ComapSubmodule
+import P.ExplicitAbelianVarieties.GoodReduction.Comap
 import P.ExplicitAbelianVarieties.ThetaHeightBounds.Preimage
 import P.ExplicitAbelianVarieties.Polarizations.DegLin
 
@@ -115,10 +115,10 @@ theorem contNeZero (hr : 2 ≤ r) : NumberFieldAlgebraicNumbersCondition_12 r :=
   have ratio (a) :
     (expInProof_6 X.Ω (explicitBounds_6 a₁))⁻¹ * expInProof_6 X.Ω (explicitBounds_6 a) = e (θ a / θ a₁) := by
     rw [value a, value a₁, inv_mul_eq_div, mul_div_mul_left _ _ c₀, map_div₀]
-  refine ⟨(expInProof_6 X.Ω (explicitBounds_6 a₁))⁻¹, ⟨(r : AlgebraicClosureCarrier)⁻¹, abcAndLogarithmicRadicalBoundIffIs.2 (by
+  refine ⟨(expInProof_6 X.Ω (explicitBounds_6 a₁))⁻¹, ⟨(r : AlgebraicClosureCarrier)⁻¹, mem_padicEmbeddingValuationSubring_iff.2 (by
     simp [padicAlgClEqOne_2 nd]), by simp⟩,
-    fun t => ⟨E t, abcAndLogarithmicRadicalBoundIffIs.2 (normEqOne_9 matrixInProof_21 t).le, hE t⟩, fun a =>
-      ⟨one_ne_zero, fun b => ⟨_, abcAndLogarithmicRadicalBoundIffIs.2 ?_,
+    fun t => ⟨E t, mem_padicEmbeddingValuationSubring_iff.2 (normEqOne_9 matrixInProof_21 t).le, hE t⟩, fun a =>
+      ⟨one_ne_zero, fun b => ⟨_, mem_padicEmbeddingValuationSubring_iff.2 ?_,
       ((div_one _).trans (ratio _)).symm⟩, ?_⟩⟩
   · rw [map_div₀, norm_div]
     exact div_le_one_of_le₀ (top _).1 pos.le
@@ -128,7 +128,7 @@ theorem contNeZero (hr : 2 ≤ r) : NumberFieldAlgebraicNumbersCondition_12 r :=
   rw [add_add_sub_cancel, norm_mul, normEqOne_9 matrixInProof_21, one_mul, eq] at this
   have one : ‖ι (θ (a + explicitBounds_9 c) / θ a₁)‖ = 1 := by
     rw [map_div₀, norm_div, ← this, div_self pos.ne']
-  refine ⟨c, fun z => ?_, (θ (a + explicitBounds_9 c) / θ a₁)⁻¹, abcAndLogarithmicRadicalBoundIffIs.2 ?_, by
+  refine ⟨c, fun z => ?_, (θ (a + explicitBounds_9 c) / θ a₁)⁻¹, mem_padicEmbeddingValuationSubring_iff.2 ?_, by
     simp only [ratio, map_inv₀, one_div]⟩
   · simp [(map_eq_zero e).1 ((ratio _).symm.trans z)] at one
   · rw [map_inv₀, norm_inv, one, inv_one]
@@ -297,7 +297,7 @@ private theorem monoDvdMulLeftEq (hq : Even q) (h' : ActionCondition X.Ω X.latt
       (h : MatrixAlgCondition (X.action σ) n a a') :
     σ.1 (F (explicitBounds_6 a)) = F' (explicitBounds_6 a') := by
   have n₁ : 2 * n ≠ 0 := by positivity
-  obtain ⟨x, hx⟩ := X.relativeInequalityAtGtInl σ n₁ a
+  obtain ⟨x, hx⟩ := X.exists_matrixAlgCondition σ n₁ a
   obtain ⟨l, hl, rfl⟩ := h.aEqAdd (hx.mono n₁ (dvd_mul_left _ _)) n₀
   obtain ⟨z, hz⟩ := X.zIdentity_9 hl (h.lMembership n₀ ha)
   obtain ⟨q, rfl⟩ := hq
@@ -333,11 +333,11 @@ variable {K : intermediateFieldInProof_5} [NumberField K] {e : AlgebraicClosureC
 
 private theorem latticeLeSubmodule (s₀ : s ≠ 0) (hs : Even s) (cont : X.AlgebraicNumbersActionCondition e) {κ : ℂ}
     (infinitePlaceInProof : κ ≠ 0)
-    (hκ : ∀ a, κ * expInProof_6 X.Ω (explicitBounds_6 a) ∈ (abc_and_logarithmicRadicalBound ι).toSubring.map e) :
+    (hκ : ∀ a, κ * expInProof_6 X.Ω (explicitBounds_6 a) ∈ (padicEmbeddingValuationSubring ι).toSubring.map e) :
       ∃ (n : ℕ) (Φ : Fin n → FinInProof (Fin g) → ℂ),
       (∀ i, ActionCondition X.Ω X.lattice (s ^ 2) (Φ i) ∧
         (∀ σ, ActionCondition_2 σ.1 (X.action σ) (Φ i) (Φ i)) ∧
-        ∀ a, Φ i (explicitBounds_6 a) ∈ (abc_and_logarithmicRadicalBound ι).toSubring.map e) ∧
+        ∀ a, Φ i (explicitBounds_6 a) ∈ (padicEmbeddingValuationSubring ι).toSubring.map e) ∧
       submoduleInProof_79 X.Ω X.lattice (s ^ 2) ≤ Submodule.span ℂ (Set.range Φ) := by
   classical
   obtain ⟨ρ, conj, heightConjectureIffRoot⟩ := X.actionIdentity s₀ hs
@@ -354,7 +354,7 @@ private theorem latticeLeSubmodule (s₀ : s ≠ 0) (hs : Even s) (cont : X.Alge
         rfl⟩))
     · rw [c₀ b d, zero_smul]
       exact zero_mem _
-  have root (t : ℚ) : ε t ∈ abc_and_logarithmicRadicalBound ι :=
+  have root (t : ℚ) : ε t ∈ padicEmbeddingValuationSubring ι :=
     ((pow_eq_one_iff_of_nonneg (norm_nonneg _) (n := 2 * t.den) (by
     positivity)).1 (by
       rw [← norm_pow, ← map_pow, show ε t ^ _ = 1 from e.injective (by
@@ -363,7 +363,7 @@ private theorem latticeLeSubmodule (s₀ : s ≠ 0) (hs : Even s) (cont : X.Alge
           rw [Rat.cast_def]
           field_simp
           ring), expEqOne]), map_one, norm_one])).le
-  choose y y₁ y₂ using fun b a => show (G b).1 (explicitBounds_6 a) ∈ (abc_and_logarithmicRadicalBound ι).toSubring.map e by
+  choose y y₁ y₂ using fun b a => show (G b).1 (explicitBounds_6 a) ∈ (padicEmbeddingValuationSubring ι).toSubring.map e by
     convert mul_mem (show _ ∈ Subring.map e _ from ⟨_,
       root (explicitBounds_7 (explicitBounds_9 b.1) (s • a)),
       rfl⟩) (hκ (s • a + explicitBounds_9 b.1)) using 1
@@ -402,7 +402,7 @@ private theorem latticeLeSubmodule (s₀ : s ≠ 0) (hs : Even s) (cont : X.Alge
     exact q.trans (by rw [(mul_eq_right₀ (a₂ b)).1 v.symm, one_smul])
   have scale (Ψ : submoduleInProof_79 X.Ω X.lattice (s ^ 2)) (h : ∀ a,
     IsAlgebraic ℚ (Ψ.1 (explicitBounds_6 a))) :
-      ∃ N : ℕ, N ≠ 0 ∧ ∀ a, N * Ψ.1 (explicitBounds_6 a) ∈ (abc_and_logarithmicRadicalBound ι).toSubring.map e := by
+      ∃ N : ℕ, N ≠ 0 ∧ ∀ a, N * Ψ.1 (explicitBounds_6 a) ∈ (padicEmbeddingValuationSubring ι).toSubring.map e := by
     choose z hz using fun a => GroundNumberFieldCondition.xIdentity_10 e (h a)
     have : z ∈ Submodule.span AlgebraicClosureCarrier (Set.range y) := by
       refine vMemSubmodule e ?_
@@ -416,11 +416,11 @@ private theorem latticeLeSubmodule (s₀ : s ≠ 0) (hs : Even s) (cont : X.Alge
     refine ⟨p ^ j, pow_ne_zero _ (Fact.out : p.Prime).ne_zero, fun a =>
       ⟨(p ^ j : ℕ) * (∑ b, c b • y b) a, ?_, by
       rw [map_mul, map_natCast, hz]⟩⟩
-    change _ ∈ abc_and_logarithmicRadicalBound ι
+    change _ ∈ padicEmbeddingValuationSubring ι
     rw [Finset.sum_apply, Finset.mul_sum]
     refine sum_mem fun b _ => ?_
     rw [Pi.smul_apply, smul_eq_mul, ← mul_assoc]
-    refine mul_mem (abcAndLogarithmicRadicalBoundIffIs.2 ?_) (y₁ b a)
+    refine mul_mem (mem_padicEmbeddingValuationSubring_iff.2 ?_) (y₁ b a)
     rw [map_mul, map_natCast, norm_mul, Nat.cast_pow, norm_pow, EmbeddingInProof.padicAlgClIdentity_3,
       inv_pow,
       inv_mul_le_one₀ (pow_pos (one_pos.trans EmbeddingInProof.pStrictBound_2) _)]
@@ -468,9 +468,9 @@ theorem contInfinitePlace : NumberFieldAlgebraicNumbersCondition_11 := by
   · obtain ⟨n, Φ, hΦ, span⟩ := latticeLeSubmodule s₀ hs cont infinitePlaceInProof hκ
     have ev := hs.pow_of_ne_zero two_ne_zero
     choose v v₁ v₂ using fun (t : {a // ∃ j, r ^ j • a ∈ X.lattice}) i => (hΦ i).2.2 t
-    obtain ⟨m, A, B, rat, back, dual⟩ := abcAndLogarithmicRadicalBound E e v₁ (fun γ ⟨a, j, ha⟩ => by
+    obtain ⟨m, A, B, rat, back, dual⟩ := exists_rational_coords_of_unramified E e v₁ (fun γ ⟨a, j, ha⟩ => by
       obtain ⟨σ, hσ⟩ := lift γ
-      obtain ⟨a', h⟩ := X.relativeInequalityAtGtInl σ (r₀ j) a
+      obtain ⟨a', h⟩ := X.exists_matrixAlgCondition σ (r₀ j) a
       exact ⟨⟨a', j, h.lMembership (r₀ j) ha⟩, funext fun i => e.injective (by
         rw [Function.comp_apply, ← hσ, v₂, v₂,
           monoDvdMulLeftEq ev (hΦ i).1 ((hΦ i).2.1 σ) (r₀ j) ha h])⟩)
@@ -509,7 +509,7 @@ theorem contInfinitePlace : NumberFieldAlgebraicNumbersCondition_11 := by
     rw [hu, ← norm_mul, ← map_mul, show (u : AlgebraicClosureCarrier) * _ = 1 from congrArg (fun x : localRingImpl w =>
       ((x : K) : AlgebraicClosureCarrier)) hb,
       map_one, norm_one]
-  refine ⟨z / (π : K), abcAndLogarithmicRadicalBoundIffIs.2 ?_, by rw [map_div₀, hz]⟩
+  refine ⟨z / (π : K), mem_padicEmbeddingValuationSubring_iff.2 ?_, by rw [map_div₀, hz]⟩
   rw [map_div₀, norm_div, hu, show (u : AlgebraicClosureCarrier) = (π : K) * (b : K) from congrArg
     (fun x : localRingImpl w => ((x : K) : AlgebraicClosureCarrier)) hb,
     map_mul, norm_mul]

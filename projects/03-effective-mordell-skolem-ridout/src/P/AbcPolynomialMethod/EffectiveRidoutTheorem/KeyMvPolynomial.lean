@@ -28,19 +28,19 @@ theorem powBoundInProof_911 {d : ℕ} {F : MvPolynomial (Fin 2) ℤ} (hF : F.IsH
   · simpa using hy
 
 theorem leTransMulNonneg_3 {d k Q R : ℕ} {J : ℝ} {F : MvPolynomial (Fin 2) ℤ} (hF : F.IsHomogeneous d) (hdk : d ≤ k)
-    (aevalCoeff_5 : R ≤ k) (hk : 2 ≤ k) (hL : 1 ≤ IsOpenIsConnectedCondition F) (hQ : (Q : ℝ) * Real.log (IsOpenIsConnectedCondition F) ≤ J) (j : ArithmeticRothCarrier_2 R) :
+    (aevalCoeff_5 : R ≤ k) (hk : 2 ≤ k) (hL : 1 ≤ IsOpenIsConnectedCondition F) (hQ : (Q : ℝ) * Real.log (IsOpenIsConnectedCondition F) ≤ J) (j : RadicalSystemRel R) :
     CharZeroCondition k Q J (mvPolynomialInProof_121 F R j) := by
   have hJImpl : 0 ≤ J := le_trans (mul_nonneg (Nat.cast_nonneg _) (Real.log_nonneg hL)) hQ
-  have small : ∀ P : MvPolynomial (ArithmeticRothCarrier R) ℤ, P.totalDegree ≤ k → (∀ a, |P.coeff a| ≤ 1) →
+  have small : ∀ P : MvPolynomial (RadicalSystemVar R) ℤ, P.totalDegree ≤ k → (∀ a, |P.coeff a| ≤ 1) →
       CharZeroCondition k Q J P := fun P hP hc => ⟨hP, fun a => by
         rw [Liouville.valueEqZero_125 (hc a), mul_zero]
         exact hJImpl⟩
-  have diff : ∀ s t : ArithmeticRothCarrier R →₀ ℕ, s ≠ t → ∀ a,
+  have diff : ∀ s t : RadicalSystemVar R →₀ ℕ, s ≠ t → ∀ a,
       |(monomial s (1 : ℤ) - monomial t 1).coeff a| ≤ 1 := by
     intro s t hst a
     rw [coeff_sub, coeff_monomial, coeff_monomial]
     split_ifs with h1 h2 <;> first | exact absurd (h1.trans h2.symm) hst | simp
-  have hXm : ∀ i : ArithmeticRothCarrier R, (X i : MvPolynomial (ArithmeticRothCarrier R) ℤ) = monomial (Finsupp.single i 1) 1 :=
+  have hXm : ∀ i : RadicalSystemVar R, (X i : MvPolynomial (RadicalSystemVar R) ℤ) = monomial (Finsupp.single i 1) 1 :=
     fun _ => rfl
   rcases j with j | e
   · obtain rfl | rfl : j = 0 ∨ j = 1 := by fin_cases j <;> simp
@@ -51,16 +51,16 @@ theorem leTransMulNonneg_3 {d k Q R : ℕ} {J : ℝ} {F : MvPolynomial (Fin 2) �
       have hinj : Function.Injective (inlCastSucc R) := by
         intro i i' h
         simpa [inlCastSucc] using h
-      have hc : |(((X (Sum.inl 2) - rename (inlCastSucc R) F : MvPolynomial (ArithmeticRothCarrier R) ℤ).coeff a : ℤ) : ℝ)|
+      have hc : |(((X (Sum.inl 2) - rename (inlCastSucc R) F : MvPolynomial (RadicalSystemVar R) ℤ).coeff a : ℤ) : ℝ)|
           ≤ IsOpenIsConnectedCondition F := by
         rw [coeff_sub, coeff_X]
         by_cases h : ∃ u : Fin 2 →₀ ℕ, u.mapDomain (inlCastSucc R) = a
         · obtain ⟨u, rfl⟩ := h
           rw [coeff_rename_mapDomain _ hinj]
-          have hr : (Sum.inl 2 : ArithmeticRothCarrier R) ∉ Set.range (inlCastSucc R) := by
+          have hr : (Sum.inl 2 : RadicalSystemVar R) ∉ Set.range (inlCastSucc R) := by
             rintro ⟨i, hi⟩
             fin_cases i <;> simp [inlCastSucc] at hi
-          have hNeInProof : Finsupp.single (Sum.inl 2 : ArithmeticRothCarrier R) 1 ≠ u.mapDomain (inlCastSucc R) := by
+          have hNeInProof : Finsupp.single (Sum.inl 2 : RadicalSystemVar R) 1 ≠ u.mapDomain (inlCastSucc R) := by
             intro h'
             have := congrArg (fun f => f (Sum.inl 2)) h'
             simp [Finsupp.mapDomain_of_notMem_range _ _ hr] at this
@@ -72,7 +72,7 @@ theorem leTransMulNonneg_3 {d k Q R : ℕ} {J : ℝ} {F : MvPolynomial (Fin 2) �
           · simpa using hL
           · simpa using Liouville.valueNonneg_156 F
       have h1 := Liouville.logBound_153 hL hc
-      calc (Q : ℝ) * intLogHeight ((X (Sum.inl 2) - rename (inlCastSucc R) F : MvPolynomial (ArithmeticRothCarrier R) ℤ).coeff a)
+      calc (Q : ℝ) * intLogHeight ((X (Sum.inl 2) - rename (inlCastSucc R) F : MvPolynomial (RadicalSystemVar R) ℤ).coeff a)
           ≤ Q * Real.log (IsOpenIsConnectedCondition F) := mul_le_mul_of_nonneg_left h1 (Nat.cast_nonneg _)
         _ ≤ J := hQ
     · have h0 : mvPolynomialInProof_121 F R (Sum.inl 1) = X (Sum.inl 1) - X (Sum.inl 3) * X (Sum.inl 4) := rfl
@@ -99,17 +99,17 @@ theorem leTransMulNonneg_3 {d k Q R : ℕ} {J : ℝ} {F : MvPolynomial (Fin 2) �
       have := congrArg (fun f => f (Sum.inl 2)) h'
       simp at this
 
-theorem keyMvPolynomial_6 {k Q R : ℕ} {J : ℝ} (hk : 1 ≤ k) (hJImpl : 0 ≤ J) (j : ℕ) (f : ArithmeticRothCarrier_3 R) :
+theorem keyMvPolynomial_6 {k Q R : ℕ} {J : ℝ} (hk : 1 ≤ k) (hJImpl : 0 ≤ J) (j : ℕ) (f : RadicalSystemFactor R) :
     CharZeroCondition k Q J (mvPolynomialInProof_185 R j f) := by
-  have key : ∀ P : MvPolynomial (ArithmeticRothCarrier R) ℤ, P.totalDegree ≤ 1 → (∀ a, |P.coeff a| ≤ 1) →
+  have key : ∀ P : MvPolynomial (RadicalSystemVar R) ℤ, P.totalDegree ≤ 1 → (∀ a, |P.coeff a| ≤ 1) →
       CharZeroCondition k Q J P := fun P hP hc => ⟨hP.trans hk, fun a => by
         rw [Liouville.valueEqZero_125 (hc a), mul_zero]
         exact hJImpl⟩
-  have hX : ∀ i : ArithmeticRothCarrier R, CharZeroCondition k Q J (X i) := fun i =>
+  have hX : ∀ i : RadicalSystemVar R, CharZeroCondition k Q J (X i) := fun i =>
     key _ (totalDegree_X i).le fun a => by
       rw [coeff_X]
       split_ifs <;> simp
-  have h1 : CharZeroCondition k Q J (1 : MvPolynomial (ArithmeticRothCarrier R) ℤ) :=
+  have h1 : CharZeroCondition k Q J (1 : MvPolynomial (RadicalSystemVar R) ℤ) :=
     key _ (by rw [totalDegree_one]; omega) fun a => by
       rw [coeff_one]
       split_ifs <;> simp

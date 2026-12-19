@@ -227,7 +227,7 @@ theorem adjoinIntegralClosure [IsDedekindDomain A] [IsFractionRing A K] (f : K) 
     {W : ValuationSubring K | (A : Set K) ⊆ W ∧ f ∉ W}.Finite := by
   obtain ⟨a, b, hb, rfl⟩ := IsFractionRing.div_surjective A f
   have hb0Impl : b ≠ 0 := nonZeroDivisors.ne_zero hb
-  have hValueEqZero_18 : (b : K) ≠ 0 := fun e => hb0Impl (Subtype.ext e)
+  have argumentInProof_421 : (b : K) ≠ 0 := fun e => hb0Impl (Subtype.ext e)
   let g : ValuationSubring K → Set A := fun W => {x : A | W.valuation (x : K) < 1}
   refine Set.Finite.of_finite_image (f := g) ?_ ?_
   · refine ((Ideal.finite_factors (I := Ideal.span {b}) ?_).image

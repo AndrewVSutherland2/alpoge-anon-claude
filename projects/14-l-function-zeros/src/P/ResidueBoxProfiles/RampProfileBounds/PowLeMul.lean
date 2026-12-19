@@ -8,9 +8,9 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.EnvBoxTheory_3
+namespace ArtinLSeries.ProductFamilyEstimates.EnvBoxTheory_3
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.CutOutInWeightImpl
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.ProductFamilyEstimates
 
 theorem powLeMul_22 {sc : UltrafilterTendstoAtTopRepData} (hT : ResidueFamilyEstimates.TendstoNhdsCondition sc) {M t : ℝ} (hM₁ : 1 ≤ M) (hM : M ≤ sc.T ^ (1 / 1000 : ℝ))
     (ht : sc.T ≤ t) :
@@ -62,4 +62,4 @@ theorem powLeMul_22 {sc : UltrafilterTendstoAtTopRepData} (hT : ResidueFamilyEst
   have : 2 / T = 2 * T ^ (-1 : ℝ) := by rw [hinv]; ring
   nlinarith [hk, h3, htT, hfin, this]
 
-end ArtinLSeries.CutOutInWeightImpl.EnvBoxTheory_3
+end ArtinLSeries.ProductFamilyEstimates.EnvBoxTheory_3

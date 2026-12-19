@@ -53,14 +53,14 @@ theorem distBound_92 {Z : MixedSampleSpace → Γ} (hZImpl : Loc Z) {y : Fin 3 �
   exact distBound_42 hp (hZImpl.locInProof g) hZImpl (fun v => (hy v).smul g) hy θ
 
 omit hp [W.IsDense] in
-theorem exactsDiffHj [NeZero p] {n : ℕ} {lam η : ℝ} {T : TowerConstantsImpl W n lam η} {j : ℕ} (hj : j < n)
+theorem exactsDiffHj [NeZero p] {n : ℕ} {lam η : ℝ} {T : DigitLevelRules W n lam η} {j : ℕ} (hj : j < n)
     {r : (MixedSampleSpace → ZMod (p ^ n)) → W.M.F} (hr : r = T.f j ∨ r = T.G (j + 1)) : IsCenteredEquivariant r ∧ Le r (entropyFiltration W) := by
   rcases hr with rfl | rfl
   exacts [⟨T.eqvReflInd j hj, T.valuationLeOne_2 j hj⟩, ⟨T.eqvReflSubmoduleMatrix _ hj, T.diffHj _ hj⟩]
 end ShareDistSmulTheory
 open ShareDistSmulTheory
 
-variable [NeZero p] [W.IsDense] {n : ℕ} {lam η : ℝ} {T : TowerConstantsImpl W n lam η}
+variable [NeZero p] [W.IsDense] {n : ℕ} {lam η : ℝ} {T : DigitLevelRules W n lam η}
 theorem lamToNNReal (hp : 7 ≤ p) {j : ℕ} (hj : j < n) {r : (MixedSampleSpace → ZMod (p ^ n)) → W.M.F} (hr : r = T.f j ∨ r = T.G (j + 1))
     {E₁ E₂ : MixedSampleSpace → ZMod (p ^ n)} (hE : IsUniformLocal (pairVariables E₁ E₂)) {Z : MixedSampleSpace → Δ} (hi : Indep (pairVariables E₁ E₂) Z)
     {y : Fin 3 → W.M.F} (hy : ∀ v, IsFixedByStabilizer Z (y v)) (σ : mixedRenamingGroup) {δ : ℝ} :
@@ -81,11 +81,11 @@ theorem lamToNNReal (hp : 7 ≤ p) {j : ℕ} (hj : j < n) {r : (MixedSampleSpace
     (((T.eqvReflSubmoduleMatrix j hj.le).isCentered _ hIndepIffIdentity_4).smul _)
   have move := (distBound_92 hp (hE.1.evalEqZero hi.2.1) (y := fun v => x v ⊞₂ y v)
     (fun v => submoduleMatrixGt ((fx v).mono (submoduleInjective _ _)) ((hy v).mono (submoduleInjective_2 _ _))) (toNNRealSubmodule_3 η lam) σ).trans hδ
-  have isOpenMemTarget := distLeLamSubmodule hE hi (injectiveAlgebraicClosure (injectiveGtAlgebraicClosure hp) fx 6) (injectiveAlgebraicClosure (injectiveGtAlgebraicClosure hp) hy 6) (toNNRealSubmodule_3 η lam) nu (aevalEqZero_78 ▸ resInProof_6)
-  rw [← add Z y hi hy, aevalEqZero_78] at isOpenMemTarget
+  have argumentInProof_479 := distLeLamSubmodule hE hi (injectiveAlgebraicClosure (injectiveGtAlgebraicClosure hp) fx 6) (injectiveAlgebraicClosure (injectiveGtAlgebraicClosure hp) hy 6) (toNNRealSubmodule_3 η lam) nu (aevalEqZero_78 ▸ resInProof_6)
+  rw [← add Z y hi hy, aevalEqZero_78] at argumentInProof_479
   set w := isDenseSubmodule (toNNRealSubmodule_3 η lam) fun v => x v ⊞₂ y v
   have valuationIff_2 : dist w (Φ ⊞₂ spanUniv_3) ≤ √(2 * (∑ v, radius (x v) + toNNRealSubmodule_3 η lam * √(H (pairVariables E₁ E₂))) * radius (polynomialIff spanUniv_3)) := by
-    refine Real.le_sqrt_of_sq_le (isOpenMemTarget.trans ?_)
+    refine Real.le_sqrt_of_sq_le (argumentInProof_479.trans ?_)
     gcongr
     exacts [valueNonneg _, sumBound_9 p (injectiveGtAlgebraicClosure hp) x 6]
   have triImpl := dist_triangle4 (σ • (Φ ⊞₂ spanUniv_3)) (σ • w) w (Φ ⊞₂ spanUniv_3)
@@ -143,7 +143,7 @@ theorem distLeLam_6 {r : (MixedSampleSpace → ZMod (p ^ n)) → W.M.F} (hr : r 
       fun v => by
         have h₁ := (logBound_37 hr₁ hr₂ (indepIff.1 (shiftZMod hA (toNNRealSubmodule v))).1).trans ok.normLeN
         have h₂ := (logBound_37 hG (T.diffHj j hj.le) hIndepIffIdentity_3).trans ok.normLeN
-        refine (spanLeCard _ _).trans ?_
+        refine (radius_box_le_add _ _).trans ?_
         rw [valuationIdentity_3, valuationIdentity_3, ok.lamIdentity_12]
         nlinarith
     have existsNeZeroInjective : √(H (pairVariables A₁ A₂)) ≤ 2 * ℓ := by

@@ -6,8 +6,8 @@ public import P.GaloisReductionEstimates.AlgebraicWitnessBounds.MeasurableCondit
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory_4
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory_4
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -23,8 +23,8 @@ def submoduleExpIdentity_14 (w : PairMemDomUpperData L) {κ : Type} [DecidableEq
     ∀ α, MixedSampleSpace → expIdentity w.D (quantitativeInProof_12 S N N' α) :=
   fun α => if h : α ∈ S then cast (by simp [quantitativeInProof_12, h]) (Y' α) else cast (by simp [quantitativeInProof_12, h]) (Y α)
 
-def submoduleExpIdentity_15 (w : PairMemDomUpperData L) {κ ν : Type} {AlgebraicNumbersImpl : ν → ℕ} (X : ∀ γ, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ)) (pos : κ → ν) {ω : ℕ}
-    (W : κ → MixedSampleSpace → expIdentity w.D ω) (α : κ) : MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl (pos α)) :=
+def submoduleExpIdentity_15 (w : PairMemDomUpperData L) {κ ν : Type} {argumentInProof_130 : ν → ℕ} (X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)) (pos : κ → ν) {ω : ℕ}
+    (W : κ → MixedSampleSpace → expIdentity w.D ω) (α : κ) : MixedSampleSpace → expIdentity w.D (argumentInProof_130 (pos α)) :=
   w.submoduleSubfieldZMod 1 (X (pos α)) fun o => -w.submoduleInProof_5 1 (W α) o
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory_4
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory_4

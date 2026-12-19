@@ -19,12 +19,12 @@ variable {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K} {g g' : Matr
 def freeAlgebraLePow (g : Matrix (Fin 2) (Fin 2) K) (X : ℕ → M.Sub Unit) (e : ℕ) : M.Sub (Fin e) :=
   (piSubspace fun j : Fin e => X j).map (symPowMatrix g e)
 
-theorem matrixEqComapSubmodule (hg : g.det ≠ 0) {e : ℕ} (A : M.Sub (Fin e)) :
+theorem matrixEqComap (hg : g.det ≠ 0) {e : ℕ} (A : M.Sub (Fin e)) :
     A.map (symPowMatrix g e) = A.comap (symPowMatrix g⁻¹ e) := by
-  refine SubmoduleSystem.Sub.comapSubmoduleIdentity ?_ ?_ A <;> simp [← matrixIdentity_16, hg, matrixEqOne_3]
+  refine SubmoduleSystem.Sub.comapIdentity ?_ ?_ A <;> simp [← matrixIdentity_16, hg, matrixEqOne_3]
 
 theorem topIdentity_24 (hg : g.det ≠ 0) (hX : ∀ j, X j = ⊤) (e : ℕ) : freeAlgebraLePow g X e = ⊤ := by
-  simp only [freeAlgebraLePow, hX, subEqTop, matrixEqComapSubmodule hg, SubmoduleSystem.Sub.subEqTop_2]
+  simp only [freeAlgebraLePow, hX, subEqTop, matrixEqComap hg, SubmoduleSystem.Sub.subEqTop_2]
 
 private theorem matrixEqZero_57 {u : Matrix (Fin 2) (Fin 2) K} (hu : u 0 1 = 0) {e : ℕ} {i j : Fin e} (h : i < j) :
     symPowMatrix u e i j = 0 := by
@@ -77,7 +77,7 @@ private theorem addIdentity_593 (h₀ : X' 0 = ⊥) (h : ∀ j, X' (j + 1) = X j
       rfl
     · simpa [h] using (iffEquivIdentity _ _).1 hy j
 
-private theorem comapSubmoduleIdentity_67 (X : ℕ → M.Sub Unit) (e : ℕ) :
+private theorem comapIdentity_67 (X : ℕ → M.Sub Unit) (e : ℕ) :
     (piSubspace fun j : Fin (e + 1) => X j).comap (linearMulMatrix 0 1 e) = piSubspace fun j : Fin e => X j := by
   ext y
   rw [SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, arithmeticActionEqSnoc, iffEquivIdentity, iffEquivIdentity, Fin.forall_fin_succ']
@@ -88,20 +88,20 @@ theorem addIdentity_199 (h₀ : X' 0 = ⊥) (h : ∀ j, X' (j + 1) = X j) (e : �
     freeAlgebraLePow g X' (e + 1) = (freeAlgebraLePow g X e).map (linearMulMatrix (g 0 0) (g 0 1) e) := by
   simp [freeAlgebraLePow, addIdentity_593 h₀ h, SubmoduleSystem.Sub.hIdentity, ValCastSuccValSuccTheory.addIdentity_104]
 
-private theorem comapSubmoduleIdentity_53 (hg : g.det ≠ 0) (e : ℕ) :
+private theorem comapIdentity_53 (hg : g.det ≠ 0) (e : ℕ) :
     (freeAlgebraLePow g X (e + 1)).comap (linearMulMatrix (g 1 0) (g 1 1) e) = freeAlgebraLePow g X e := by
   have hu := isUnit_iff_ne_zero.2 hg
   have hm : symPowMatrix g⁻¹ (e + 1) * linearMulMatrix (g 1 0) (g 1 1) e = linearMulMatrix (0 : K) 1 e * symPowMatrix g⁻¹ e := by
     have h1 := congrFun (congrFun (Matrix.mul_nonsing_inv g hu) 1)
     simp only [Matrix.mul_apply, Fin.sum_univ_two] at h1
     simp [ValCastSuccValSuccTheory.addIdentity_104, h1]
-  rw [freeAlgebraLePow, freeAlgebraLePow, matrixEqComapSubmodule hg, matrixEqComapSubmodule hg, SubmoduleSystem.Sub.comapEqV, hm, ← SubmoduleSystem.Sub.comapEqV, comapSubmoduleIdentity_67]
+  rw [freeAlgebraLePow, freeAlgebraLePow, matrixEqComap hg, matrixEqComap hg, SubmoduleSystem.Sub.comapEqV, hm, ← SubmoduleSystem.Sub.comapEqV, comapIdentity_67]
 
-theorem comapSubmoduleIdentity_41 (hg : g.det ≠ 0) {α β : K} (h : g 0 0 * β ≠ g 0 1 * α) (hX : Monotone X) (e : ℕ) :
+theorem comapIdentity_41 (hg : g.det ≠ 0) {α β : K} (h : g 0 0 * β ≠ g 0 1 * α) (hX : Monotone X) (e : ℕ) :
     (freeAlgebraLePow g X (e + 1)).comap (linearMulMatrix α β e) = freeAlgebraLePow g X e := by
   have hg₁ : (!![g 0 0, g 0 1; α, β]).det ≠ 0 := by rw [Matrix.det_fin_two_of]; exact sub_ne_zero.2 h
   have mulLeAdd : (!![g 0 0, g 0 1; α, β]) 0 = (1 : K) • g 0 := by ext k; fin_cases k <;> simp
-  simpa [hgMatrixEq_2 hg hg₁ mulLeAdd hX] using comapSubmoduleIdentity_53 (X := X) hg₁ e
+  simpa [hgMatrixEq_2 hg hg₁ mulLeAdd hX] using comapIdentity_53 (X := X) hg₁ e
 
 end SubSatTheory
 end BinaryForms

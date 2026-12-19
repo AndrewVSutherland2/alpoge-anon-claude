@@ -181,8 +181,8 @@ theorem expSymEqMatrix_2 (D₁ : BaseRedAlgebraMapOnFunData Ω χ J Θ) (D₁' :
       smul_mul_assoc, mul_smul_comm, one_mul, mul_one, eq_neg_of_add_eq_zero_left ht]
     module
   have countablePolynomial : matrixInProof_6 P * J = J * matrixInProof_6 P := by simp only [hP, map_add, matrixIdentity_619, map_one, add_mul, mul_add, hJImpl]; simp
-  have countableAlgebraicNumbers : matrixInProof_6 Q * J = J * matrixInProof_6 Q := by simp only [hQ, map_sub, matrixIdentity_619, map_one, sub_mul, mul_sub, hJImpl]; simp
-  obtain ⟨B, -, hB, hBLeSubmoduleSystem⟩ := centerInvariant D₁ D₁ D₁' D₁' h h (A := A) hD (by
+  have argumentInProof_456 : matrixInProof_6 Q * J = J * matrixInProof_6 Q := by simp only [hQ, map_sub, matrixIdentity_619, map_one, sub_mul, mul_sub, hJImpl]; simp
+  obtain ⟨B, -, hB, argumentInProof_276⟩ := centerInvariant D₁ D₁ D₁' D₁' h h (A := A) hD (by
       calc Aᵀ * Ω * A = (Q.det * Q.det) • (Q.adjugateᵀ * (Pᵀ * Ω * P) * Q.adjugate) := by
             simp only [hA, transpose_smul, transpose_mul, smul_mul_assoc, mul_smul_comm, smul_smul, mul_assoc]
         _ = (Q.det * Q.det) • ((Q * Q.adjugate)ᵀ * Ω * (Q * Q.adjugate)) := by
@@ -191,7 +191,7 @@ theorem expSymEqMatrix_2 (D₁ : BaseRedAlgebraMapOnFunData Ω χ J Θ) (D₁' :
             simp only [mul_adjugate, transpose_smul, transpose_one, smul_mul_assoc, mul_smul_comm, smul_smul, one_mul,
               mul_one, hD', sq])
     ((isUnitMatrix_15 hδ).mul_right_cancel (by
-      rw [mul_assoc, ← countableAlgebraicNumbers, ← mul_assoc, mul_assoc J, ← map_mul, aevalInProof_86, matrixIdentity_619, smul_mul_assoc, mul_smul_comm, countablePolynomial]))
+      rw [mul_assoc, ← argumentInProof_456, ← mul_assoc, mul_assoc J, ← map_mul, aevalInProof_86, matrixIdentity_619, smul_mul_assoc, mul_smul_comm, countablePolynomial]))
   set S := (D : ℤ) • (1 : Matrix ι ι ℤ) + B with hS
   have hE : ∀ N, 0 < N → ((D : ℤ) : ZMod N) • (matrixZMod N (u N) * ((c : ZMod N) • 1 + matrixZMod N t)) =
       matrixZMod N B * matrixZMod N (u N) * ((c : ZMod N) • 1 - matrixZMod N t) := fun N hN => by
@@ -223,10 +223,10 @@ theorem expSymEqMatrix_2 (D₁ : BaseRedAlgebraMapOnFunData Ω χ J Θ) (D₁' :
       linear_combination (norm := module) this
     rw [map_mul, map_mul, map_mul, mul_assoc, ← e1, ← mul_assoc, ← map_mul _ S.adjugate, adjugate_mul, matrixZModEqZMod,
       matrixZModEqZMod, map_one, smul_mul_assoc, mul_smul_comm, one_mul]
-  · have cS : matrixInProof_6 S * J' = J' * matrixInProof_6 S := by simp only [hS, map_add, matrixIdentity_619, map_one, add_mul, mul_add, hBLeSubmoduleSystem]; simp
+  · have cS : matrixInProof_6 S * J' = J' * matrixInProof_6 S := by simp only [hS, map_add, matrixIdentity_619, map_one, add_mul, mul_add, argumentInProof_276]; simp
     rw [← mul_assoc, ← mul_assoc _ J', cS,           mul_assoc J', ← map_mul, ← mul_assoc, mul_adjugate]
     simp only [map_mul, matrixIdentity_619, map_sub, map_one,   smul_mul_assoc, mul_smul_comm, one_mul, mul_one, mul_sub, sub_mul,
-      hBLeSubmoduleSystem]
+      argumentInProof_276]
 theorem MatrixExpSymHNData.inlMemInr (h : MatrixExpSymHNData Ω σ Θ carrierInProof u) : MatrixExpSymHNData (fromBlocks Ω 0 0 Ω) σ (fun y => Θ (y ∘ .inl) * Θ (y ∘ .inr))
     (fun y => carrierInProof (y ∘ .inl) * carrierInProof (y ∘ .inr)) fun N => fromBlocks (u N) 0 0 (u N) := by
   obtain ⟨κ, hκ, hvImpl⟩ := h.val

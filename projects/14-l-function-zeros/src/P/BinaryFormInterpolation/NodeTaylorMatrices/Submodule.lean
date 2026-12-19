@@ -256,7 +256,7 @@ theorem pullEqZMod (hinj : Function.Injective node) (b : ℕ) (z : Fin k → A.M
 
 theorem pullNode (b : ℕ) {z : Fin k → A.M.F} (hz : ∀ v, A.IsFiniteStepGenerated (z v)) :
     A.IsStepGenerated (pull node b (subInProof_64 z b)) :=
-  comapSubmoduleSub _ (submoduleSystemSub_3 fun v => submoduleSystem fun m => (hz v).2 _)
+  comapSub _ (submoduleSystemSub_3 fun v => submoduleSystem fun m => (hz v).2 _)
 
 theorem degIdentity_17 (d : ArakelovDegree A) (b : ℕ) (z : A.M.F) :
     ∑ m : Fin (2 * (2 * b)), d.deg (subInProof_186 z b m) = ∑ n : Fin (2 * b), d.deg (z.step ((b : ℝ) - n)) := by

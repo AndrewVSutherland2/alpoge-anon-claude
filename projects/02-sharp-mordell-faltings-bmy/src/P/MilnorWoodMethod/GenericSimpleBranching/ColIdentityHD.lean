@@ -6,11 +6,11 @@ open Set Filter Topology Metric Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PointedCurveAlgebra
-open GenusImpl
+open PointedCurveNormalForms
 
 theorem colIdentityHD : ArithmeticCondition_560 := by
-  intro existsCastSubmatrix dl colIdentity A γ k d φ f u hA hk ⟨hφ, hf, he, hD⟩
-  obtain ⟨B, γ', -, i, hγ, hn, hiff⟩ := (existsCastSubmatrix.2 A γ hA).2.2.2
+  intro argumentInProof_466 dl colIdentity A γ k d φ f u hA hk ⟨hφ, hf, he, hD⟩
+  obtain ⟨B, γ', -, i, hγ, hn, hiff⟩ := (argumentInProof_466.2 A γ hA).2.2.2
   obtain ⟨D', η, hD', hd', hη, hmul, -, hmem⟩ := dl.monicEqNatDegree_2 hA hγ i hk hφ hf (monicInProof_2 _) hD
   have hnormal : IsIntegrallyClosed A → u.SubMatrixLowRelEqCases := fun h β =>
     let ⟨hb, hm, _⟩ := colIdentity A γ k d φ f u _ β hA hk hφ hf he h hD

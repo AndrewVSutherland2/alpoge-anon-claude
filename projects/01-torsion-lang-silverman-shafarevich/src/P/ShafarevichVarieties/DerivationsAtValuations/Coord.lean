@@ -110,11 +110,11 @@ theorem derivationCondition_15 : CramerGeneratesSolutionsGlobalData → CharZero
     split_ifs <;> rfl)
   have evalIdentity_4 := aIdentity lp smImpl st ln ι (fun i x => Subtype.ext (by rw [hLe_2, hι, hι, hδ])) un un.ne_zero du
   have := hr'.mvPolynomialEqEval
-  obtain ⟨k, π, hAlgebraMapNeZero_2, hπ⟩ := mvPolynomialIdentity o.globalInProof_8 A' (fun i => ι (τ i)) δ' _ (fun I => ι (f I)) (fun h i c => ι (M h i c)) (fun h β => ι (a h β))
+  obtain ⟨k, π, argumentInProof_406, hπ⟩ := mvPolynomialIdentity o.globalInProof_8 A' (fun i => ι (τ i)) δ' _ (fun I => ι (f I)) (fun h i c => ι (M h i c)) (fun h β => ι (a h β))
     (fun h => ι (b h)) p0 (Subalgebra.fg_def.2 ⟨_, Set.finite_range _, hr'.gen.symm⟩) (by simpa only [hι] using hb.basis) du (fun i => ⟨_, hLe_2 i⟩) evalIdentity_4
     (I₀ := I₀) (by rwa [hι, hI]) fun h I => (valuationLePow h I).imp fun B' q φ => q (φ.comp ι) (un.map φ).ne_zero
   simp only [hι] at hπ
-  refine ⟨k, π, hAlgebraMapNeZero_2, fun O pMemIdeal h ha hvImpl i I => ?_⟩
+  refine ⟨k, π, argumentInProof_406, fun O pMemIdeal h ha hvImpl i I => ?_⟩
   have e : ((ackMembership (fun i => ι (τ i)) i : A') : E) = (ackMembership τ i : A) := by
     cases i using Fin.cases with
     | zero => rfl

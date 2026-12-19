@@ -307,7 +307,7 @@ theorem existsIsRelPrimePderiv (j : K →ₐ[F] F⸨X⸩) (t : K) (m : ℕ) (R :
   constructor
   · rintro ⟨hcoefImpl, N, hN⟩
     let pairIdentity : R := ∏ i, (⟨y, hyR⟩ - algebraMap F R (κ i ⟨y, hyR⟩))
-    have rEqZero : ∀ i, χ i (ι pairIdentity) = 0 := fun i => by
+    have argumentInProof_438 : ∀ i, χ i (ι pairIdentity) = 0 := fun i => by
       show κ i pairIdentity = 0
       simp only [pairIdentity, map_prod, map_sub, AlgHom.commutes]
       exact Finset.prod_eq_zero (Finset.mem_univ i) (by simp [Algebra.algebraMap_self])
@@ -317,7 +317,7 @@ theorem existsIsRelPrimePderiv (j : K →ₐ[F] F⸨X⸩) (t : K) (m : ℕ) (R :
       exact Finset.prod_ne_zero_iff.2 fun i _ => by simpa using hyc (κ i ⟨y, hyR⟩)
     obtain ⟨g, hg, -⟩ :=
       laurentSeriesIdentity_12 j t m R hsurj hsep hch hpowImpl ⊤ (fun _ _ => ValuationSubring.mem_top _)
-      _ (hN (ι pairIdentity) rEqZero)
+      _ (hN (ι pairIdentity) argumentInProof_438)
     rw [hι] at hg
     have hHahnSeriesDistinct_2 : j (pairIdentity : K) ≠ 0 := (map_ne_zero_iff _ hInjectiveEqToRingHom).2 hPairIdentityDistinct_2
     have hη : η = j (g / (pairIdentity : K) ^ N) * dt ^ m := by
@@ -347,9 +347,9 @@ theorem existsIsRelPrimePderiv (j : K →ₐ[F] F⸨X⸩) (t : K) (m : ℕ) (R :
       rw [hι, hη, ← mul_assoc, ← map_pow, ← map_mul] at hg'
       have hAlgebraicIndependentEqBy : g' = (f : K) ^ N * s :=
         hInjectiveEqToRingHom (mul_right_cancel₀ (pow_ne_zero _ hdt) hg'.symm)
-      have hValueEqZero_26 : (f : K) ≠ 0 := by intro h; rw [h] at hf1; simp at hf1
+      have argumentInProof_425 : (f : K) ≠ 0 := by intro h; rw [h] at hf1; simp at hf1
       have hs : s • power F m (D F K t) = ((f : K) ^ N)⁻¹ • (g' • power F m (D F K t)) := by
-        rw [hAlgebraicIndependentEqBy, smul_smul, inv_mul_cancel_left₀ (pow_ne_zero _ hValueEqZero_26)]
+        rw [hAlgebraicIndependentEqBy, smul_smul, inv_mul_cancel_left₀ (pow_ne_zero _ argumentInProof_425)]
       rw [hs]
       refine cardEqPow W (wMembership_20 W ?_) hMkQIdentity
       rw [map_pow, hf1, one_pow]
@@ -402,28 +402,28 @@ theorem existsIsRelPrimePderiv (j : K →ₐ[F] F⸨X⸩) (t : K) (m : ℕ) (R :
       by_cases hJ0Impl : J = ⊥
       · exact absurd (eq_bot_iff.2 (hJ0Impl ▸ hIJ)) hI0
       let v : HeightOneSpectrum R := ⟨J, hJImpl, hJ0Impl⟩
-      let arithmeticRoth := (v.valuation K).valuationSubring
-      have hArithmeticRothIdentity_6 : (R : Set K) ⊆ arithmeticRoth := fun x hx =>
+      let argumentInProof_131 := (v.valuation K).valuationSubring
+      have argumentInProof_235 : (R : Set K) ⊆ argumentInProof_131 := fun x hx =>
         (Valuation.mem_valuationSubring_iff _ _).2 (v.valuation_le_one (K := K) ⟨x, hx⟩)
       have hequiv := Valuation.isEquiv_valuation_valuationSubring (v.valuation K)
-      have hJ1 : ∀ x : R, arithmeticRoth.valuation (x : K) < 1 → x ∈ J := fun x hx => by
+      have hJ1 : ∀ x : R, argumentInProof_131.valuation (x : K) < 1 → x ∈ J := fun x hx => by
         change x ∈ v.asIdeal
         rw [← HeightOneSpectrum.valuation_lt_one_iff_mem (K := K)]
         refine lt_of_le_of_ne (v.valuation_le_one (K := K) x) fun h1 => ?_
         have := (hequiv.eq_one_iff_eq_one).1 h1
         exact absurd this (ne_of_lt hx)
-      have hJ2 : ∀ x : R, arithmeticRoth.valuation (x : K) = 1 → x ∉ J := fun x hx => by
+      have hJ2 : ∀ x : R, argumentInProof_131.valuation (x : K) = 1 → x ∉ J := fun x hx => by
         change x ∉ v.asIdeal
         rw [← HeightOneSpectrum.valuation_eq_one_iff_notMem (K := K)]
         exact (hequiv.eq_one_iff_eq_one).2 hx
-      by_cases hRangeMembership_5 : arithmeticRoth ∈ Set.range P
+      by_cases hRangeMembership_5 : argumentInProof_131 ∈ Set.range P
       · obtain ⟨i, hi⟩ := hRangeMembership_5
         refine (Ideal.prod_le_inf.trans (Finset.inf_le (Finset.mem_univ i))).trans
           fun x hx => hJ1 x ?_
         have h := dualNumber_38 i x
         rw [RingHom.mem_ker.1 hx, map_zero, sub_zero, hi] at h
         exact h
-      · obtain ⟨b, finiteIndexInProof_16, hbv, hb⟩ := hlocal arithmeticRoth hArithmeticRothIdentity_6 hRangeMembership_5
+      · obtain ⟨b, finiteIndexInProof_16, hbv, hb⟩ := hlocal argumentInProof_131 argumentInProof_235 hRangeMembership_5
         exact absurd (hIJ (show (⟨b, finiteIndexInProof_16⟩ : R) ∈ I from hb)) (hJ2 ⟨b, finiteIndexInProof_16⟩ hbv)
     obtain ⟨N, hN⟩ := Ideal.exists_pow_le_of_le_radical_of_fg hq (IsNoetherian.noetherian _)
     refine ⟨n * N, fun c hc => ?_⟩

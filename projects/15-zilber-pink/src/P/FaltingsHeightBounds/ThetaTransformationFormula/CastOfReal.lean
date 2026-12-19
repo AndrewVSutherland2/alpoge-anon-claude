@@ -32,7 +32,7 @@ private def toFunInvFun_10 {g : ℕ} (U : Matrix (Fin g) (Fin g) ℤ) (hU : IsUn
     show Uᵀ *ᵥ ((U⁻¹)ᵀ *ᵥ m) = m
     rw [mulVec_mulVec, ← transpose_mul, nonsing_inv_mul U hU, transpose_one, one_mulVec]
 
-theorem castOfReal : MatrixSiegelCondition_93 := by
+theorem castOfReal : ThetaUnimodularFormula := by
   intro g τ _ U hU α β
   set chartAsIdeal := U.map (Int.cast : ℤ → ℝ) with hUInclusion
   set PointwiseStopTheory := U.map (Int.cast : ℤ → ℂ) with boundInProof_9

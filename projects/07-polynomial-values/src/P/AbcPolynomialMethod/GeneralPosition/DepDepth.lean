@@ -10,7 +10,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits
 open ArithmeticProofFramework.PrimePowerModules (submoduleInProof_6 matrixInProof_7 UltrafilterTendstoAtTopRepData MatrixIndepConditionFilterPrimesData onePosLeRfl_2)
 
 namespace PosMulAtTopSingleInductionTheory
-open ArithmeticProofFramework.PrimePowerModules hiding IntegralIdentityLogCondition DepTightData FamElimInrDepNilData matrixInProof_2 finrankIdentity wt finrankBound TightValInvCornerData DataImpl existsFiniteDimensionalFinrank submatrixIdentity_2 zMembership_2 prodGt_2 subgroupEquivEval submoduleInProof_3 Pt TightCondition SubmoduleForAllDataCondition_2
+open ArithmeticProofFramework.PrimePowerModules hiding IntegralIdentityLogCondition DepTightData FamElimInrDepNilData matrixInProof_2 finrankIdentity wt finrankBound TightValInvCornerData DataImpl existsFiniteDimensionalFinrank submatrixIdentity_2 zMembership_2 prodGt_2 coordIndexCountOver submoduleInProof_3 Pt TightCondition SubmoduleForAllDataCondition_2
 open Ultralimits.IndepCondition RealValuedLattice
 
 section Frames
@@ -18,7 +18,7 @@ variable {ι : Type} [Fintype ι] [DecidableEq ι] (dep : ι → ℕ)
 
 variable {R : UltrafilterFilterAtTopUniformOnData} {a b c : ℕ → ℕ}
 
-structure MatrixDepFinrankIdentityDepData (R : UltrafilterFilterAtTopUniformOnData) (τ : ι → ℝ≥0) (W : DistGtValuationSubringFilterDepth R a b c) (Z : matrixInProof_2 dep → submoduleProjectiveVarieties) : Prop where
+structure MatrixDepFinrankIdentityDepData (R : UltrafilterFilterAtTopUniformOnData) (τ : ι → ℝ≥0) (W : DistGtValuationSubringFilterDepth R a b c) (Z : matrixInProof_2 dep → IntVariableSeq) : Prop where
   hElimGt : R.LocMeasureCondition_2 Z (matrixDep_10 dep R τ)
   finrankIdentityDep_2 : ∀ y, NatAbsMinCondition R τ y → R.LocMeasureCondition_2 (finrankIdentity dep y Z) (matrixDep_10 dep R τ)
   finrankIdentityGt_2 : ∀ y E, R.FilterPrimesPrimesCondition Z E → R.FilterPrimesPrimesCondition (finrankIdentity dep y Z) fun p => finrankIdentity dep (residueFieldValuationSubring p.1 ((p.2 : ℕ) ^ R.n) y) (E p)
@@ -33,7 +33,7 @@ structure MatrixDepFinrankIdentityDepData (R : UltrafilterFilterAtTopUniformOnDa
   depInProof_44 : ∀ y, NatAbsMinCondition R τ y → ∀ 𝔭 : valuationSubringInProof, 𝔭.SubringLamCondition R → 0 < 𝔭.depth R → ∀ s s' t t',
     W.toConeActMulActionDepthData.SubmoduleMatrixCondition_3 𝔭 (finrankIdentityDep dep W Z y s t) (finrankIdentityDep dep W Z y s' t')
   finIdentity_2 : ∀ y, NatAbsMinCondition R τ y → ∀ (u : ℕ → ℕ) (l : ι), dep l = 1 → (valuationSubringInProof.fin u).SubringLamCondition R → 0 < (valuationSubringInProof.fin u).depth R →
-    2 * (valuationSubringInProof.fin u).depth R < τ l → y l = coeffEqSupport u → ∀ s : FamElimInrDepNilData dep → ℝ≥0, (∀ β, s β = if FamElimInrDepNilData.submatrixIdentity β = l then 1 else 0) →
+    2 * (valuationSubringInProof.fin u).depth R < τ l → y l = castNatSeq u → ∀ s : FamElimInrDepNilData dep → ℝ≥0, (∀ β, s β = if FamElimInrDepNilData.submatrixIdentity β = l then 1 else 0) →
     W.ν (.fin u) (finrankIdentityDep dep W Z y s 0) = W.ν (.fin u) (finrankIdentityDep dep W Z 0 s 0)
   infIdentity_2 : W.toConeActMulActionDepthData.UltrafilterTendstoAtTopRepData → ∀ u : ℕ → ℕ, (valuationSubringInProof.inf u).SubringLamCondition R → (valuationSubringInProof.inf u).depth R = 1 → ∀ y, LogMaxCondition R y →
     W.ν (.inf u) (depSubmatrixIdentity dep W τ Z y) = W.ν (.inf u) (depSubmatrixIdentity dep W τ Z 0)
@@ -42,7 +42,7 @@ end Frames
 def DepMatrixCondition_2 : Prop :=
   ∀ (R : UltrafilterFilterAtTopUniformOnData) {ι : Type} [Fintype ι] [DecidableEq ι] (dep : ι → ℕ) (τ : ι → ℝ≥0), 0 < R.n →
     (∀ l, 0 < dep l ∧ dep l ≤ R.n) → (∀ l, 0 < τ l ∧ τ l < 2) →
-    ∃ Z : matrixInProof_2 dep → submoduleProjectiveVarieties, ∀ {a b c : ℕ → ℕ} (W : DistGtValuationSubringFilterDepth R a b c), MatrixDepFinrankIdentityDepData dep R τ W Z
+    ∃ Z : matrixInProof_2 dep → IntVariableSeq, ∀ {a b c : ℕ → ℕ} (W : DistGtValuationSubringFilterDepth R a b c), MatrixDepFinrankIdentityDepData dep R τ W Z
 
 section PairMemDomUpperData
 variable {ι : Type} [Fintype ι] [DecidableEq ι] (dep : ι → ℕ) {R : UltrafilterFilterAtTopUniformOnData}
@@ -51,7 +51,7 @@ structure DataImpl (X : matrixInProof_7) (R : UltrafilterFilterAtTopUniformOnDat
   S : MatrixIndepConditionFilterPrimesData X R
   hn : 0 < R.n
   hτ : ∀ l, 0 < τ l ∧ τ l < 2
-  Z : matrixInProof_2 dep → submoduleProjectiveVarieties
+  Z : matrixInProof_2 dep → IntVariableSeq
   vEqZero : MatrixDepFinrankIdentityDepData dep R τ (onePosLeRfl_2 S.toIndepCondition hn) Z
   E : ∀ p : ℕ × Nat.Primes, matrixInProof_2 dep → ResidueGeometry.MixedSampleSpace → ZMod ((p.2 : ℕ) ^ R.n)
   hat : R.FilterPrimesPrimesCondition Z E
@@ -61,17 +61,17 @@ variable {dep} {X : matrixInProof_7} {τ : ι → ℝ≥0} (d : DataImpl dep X R
 
 abbrev T : IndepCondition R := d.S.toIndepCondition
 def s : ℝ := √d.T.κ
-def mvPolynomialEqAeval (y : ι → uniformOnInProof) (s t : FamElimInrDepNilData dep → ℝ≥0) : d.T.X := finrankIdentityDep dep (onePosLeRfl_2 d.T d.hn) d.Z y s t
-def valuationInProof_2 (y : ι → uniformOnInProof) : d.T.X := d.mvPolynomialEqAeval y (fun β => τ (FamElimInrDepNilData.submatrixIdentity β)) 0
-def val (x : DepTightData dep (ι → uniformOnInProof)) : d.T.SubGtCarrier := (d.T.supIdentity (d.mvPolynomialEqAeval x.y x.s x.t)).step (x.β * d.s)
-def valuationPrimes (z : ι → uniformOnInProof) : Set d.T.SubGtCarrier := {U | ∃ V, d.T.idealInclusion V = U ∧ d.T.valuationPrimes (d.valuationInProof_2 z) V}
+def mvPolynomialEqAeval (y : ι → IntSeq) (s t : FamElimInrDepNilData dep → ℝ≥0) : d.T.X := finrankIdentityDep dep (onePosLeRfl_2 d.T d.hn) d.Z y s t
+def valuationInProof_2 (y : ι → IntSeq) : d.T.X := d.mvPolynomialEqAeval y (fun β => τ (FamElimInrDepNilData.submatrixIdentity β)) 0
+def val (x : DepTightData dep (ι → IntSeq)) : d.T.SubGtCarrier := (d.T.supIdentity (d.mvPolynomialEqAeval x.y x.s x.t)).step (x.β * d.s)
+def valuationPrimes (z : ι → IntSeq) : Set d.T.SubGtCarrier := {U | ∃ V, d.T.idealInclusion V = U ∧ d.T.valuationPrimes (d.valuationInProof_2 z) V}
 def ixImpl (u : ℕ → ℕ) (g : ℝ) (U U' : d.T.SubGtCarrier) : ℝ := d.T.lengthInProof u (g * d.s) (d.T.matrixAckMembership U) (d.T.matrixAckMembership U') / d.s
 def σ (p : ℕ × Nat.Primes) : ℝ := √(d.T.mvPolynomialIff p.1)
 
 theorem valuePos_57 : 0 < d.s := Real.sqrt_pos.2 d.T.hValuePos_7
 
 include d in
-theorem transLt_3 {y : ι → uniformOnInProof} (hy : LogMaxCondition R y) : NatAbsMinCondition R τ y :=
+theorem transLt_3 {y : ι → IntSeq} (hy : LogMaxCondition R y) : NatAbsMinCondition R τ y :=
   fun l => ⟨(hy l).1, (hy l).2.trans_lt (by exact_mod_cast (d.hτ l).1)⟩
 
 include d in
@@ -80,7 +80,7 @@ theorem depthInProof_15 : NatAbsMinCondition R τ 0 := by
   have := (UltrafilterFilterAtTopUniformOnData.limsupENNRealIdentity (R := R) (ArithmeticProofFramework.PrimePowerModules.FramesWeightsTheory.tendstoGtLog_5 (R := R) (0 : ℤ))).trans_lt (d.hτ l).1
   exact this
 
-variable {y z : ι → uniformOnInProof} {u : ℕ → ℕ} {g : ℝ}
+variable {y z : ι → IntSeq} {u : ℕ → ℕ} {g : ℝ}
 
 theorem top (hy : NatAbsMinCondition R τ y) : d.T.valuationLePow_3.Top (P₀ R) (d.valuationInProof_2 y) :=
   d.vEqZero.topDep y hy _ valuationSubringEqOne.1 valuationSubringEqOne.2
@@ -109,20 +109,20 @@ theorem finrankIdentityGt (hy : NatAbsMinCondition R τ y) (s t : FamElimInrDepN
     d.T.KillingFormToSubmoduleCondition (d.mvPolynomialEqAeval y s t) fun p => d.T.ζ p (finrankIdentity dep (residueFieldValuationSubring p.1 ((p.2 : ℕ) ^ R.n) y) (d.E p)) (wt dep s t) :=
   d.T.overIdentityUnfoldGt (fun α => ⟨_, (d.vEqZero.finrankIdentityDep_2 y hy).addGtLog α⟩) (d.vEqZero.finrankIdentityGt_2 y _ d.hat) _
 
-theorem mvPolynomialEqSubtype {x : DepTightData dep (ι → uniformOnInProof)} (hy : NatAbsMinCondition R τ x.y) (hx : x.ElimInrCondition_2) :
+theorem mvPolynomialEqSubtype {x : DepTightData dep (ι → IntSeq)} (hy : NatAbsMinCondition R τ x.y) (hx : x.ElimInrCondition_2) :
     Continuous fun c => ArithmeticProofFramework.val ((d.T.supIdentity (d.mvPolynomialEqAeval x.y x.s x.t)).step c) := by
   refine (d.finrankIdentityGt hy _ _).continuousGtSupIdentity (fun e => ?_) ?_
   · have := (d.vEqZero.depIff_2 x.y hy x.s x.t).1 e
     exact hx.elim (· this.1) (· this.2)
   · filter_upwards [d.S.normal, (d.vEqZero.finrankIdentityGt_2 x.y _ d.hat).1] with p hp hu using hp _ _ hu
 
-theorem valuationPrimesMembership (x : DepTightData dep (ι → uniformOnInProof)) (hy : NatAbsMinCondition R τ x.y) (hx : x.ElimInrCondition_2) : d.val x ∈ d.valuationPrimes x.y := by
+theorem valuationPrimesMembership (x : DepTightData dep (ι → IntSeq)) (hy : NatAbsMinCondition R τ x.y) (hx : x.ElimInrCondition_2) : d.val x ∈ d.valuationPrimes x.y := by
   have e : d.T.indepCondition (d.mvPolynomialEqAeval x.y x.s x.t) (d.valuationInProof_2 x.y) = d.T.D (d.mvPolynomialEqAeval x.y x.s x.t) :=
     le_antisymm (d.top hy _) ((d.valuationIdentity_59 hy _ _).trans_le (d.T.valuationLePow_3.matrixBound_9 _ _ _ valuationSubringEqOne.1))
   obtain ⟨V, hV, h⟩ := finrankEqSpan _ (d.mvPolynomialEqSubtype hy hx).continuousAt (d.top hy) e
   exact ⟨V, hV, h _ (d.top hy) e⟩
 
-theorem valuationPrimesMembership_2 (x : DepTightData dep (ι → uniformOnInProof)) (hy : LogMaxCondition R x.y) (hx : x.ElimInrCondition_2) : d.val x ∈ d.valuationPrimes 0 := by
+theorem valuationPrimesMembership_2 (x : DepTightData dep (ι → IntSeq)) (hy : LogMaxCondition R x.y) (hx : x.ElimInrCondition_2) : d.val x ∈ d.valuationPrimes 0 := by
   have e : d.T.valuationLePow_3.ν (P₀ R) (d.valuationInProof_2 x.y) = d.T.valuationLePow_3.ν (P₀ R) (d.valuationInProof_2 0) :=
     d.vEqZero.infIdentity_2 d.T.evalIff _ valuationSubringEqOne.1 valuationSubringEqOne.2 x.y hy
   have h := d.valuationPrimesMembership x (d.transLt_3 hy) hx
@@ -185,7 +185,7 @@ theorem valuationPrimesLeAdd (U' : d.T.SubGtCarrier) (hu : (valuationSubringInPr
 
 theorem isIntegralToSubring (s : FamElimInrDepNilData dep → ℝ≥0) (β : ℝ) (l : ι) (hl : dep l = 1) (hu : (valuationSubringInProof.fin u).SubringLamCondition R)
     (hd : 0 < (valuationSubringInProof.fin u).depth R) (h2 : 2 * (valuationSubringInProof.fin u).depth R < τ l) (hg : 0 ≤ g) (hz : NatAbsMinCondition R τ z)
-    (e : z l = coeffEqSupport u) (hs : ∀ b, s b = if FamElimInrDepNilData.submatrixIdentity b = l then 1 else 0) :
+    (e : z l = castNatSeq u) (hs : ∀ b, s b = if FamElimInrDepNilData.submatrixIdentity b = l then 1 else 0) :
     d.ixImpl u g (d.val ⟨z, s, 0, β⟩) (d.val ⟨0, s, 0, β - g⟩) ≤ 0 := by
   refine div_nonpos_of_nonpos_of_nonneg (valueNonpos_5 (x := d.mvPolynomialEqAeval z s 0) (x' := d.mvPolynomialEqAeval 0 s 0) (β := β * d.s) hu
     (mul_nonneg hg d.valuePos_57.le) (d.vEqZero.finIdentity_2 z hz u l hl hu hd h2 e s hs)
@@ -217,7 +217,7 @@ theorem tendstoGtLam_24 : Tendsto (fun p : ℕ × Nat.Primes => d.σ p / d.T.lam
   refine (d.T.hTendstoGtLam.sqrt.comp R.tendstoFilterPrimes).congr fun p => ?_
   simp [σ, Real.sqrt_div']
 
-theorem evalIdentity_145 {x : submoduleInProof_6 (DepTightData dep (ι → uniformOnInProof))} (hx : x.ForAllDataInProof fun a => NatAbsMinCondition R τ a.y ∧ a.ElimInrCondition_2) :
+theorem evalIdentity_145 {x : submoduleInProof_6 (DepTightData dep (ι → IntSeq))} (hx : x.ForAllDataInProof fun a => NatAbsMinCondition R τ a.y ∧ a.ElimInrCondition_2) :
     ∃ V, d.T.idealInclusion V = x.eval d.val ∧
       d.T.SubalgebraMatrixTendstoLamData V fun p => (x.map (DepTightData.map (residueFieldValuationSubring p.1 _))).eval (prodGt_2 (d.T.ζ p) (d.E p) (d.σ p)) := by
   induction x with

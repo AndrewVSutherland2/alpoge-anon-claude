@@ -49,8 +49,8 @@ theorem elimBound_5 {a : ι → C} {a' : ι' → C} {c : κ → R} {c' : κ' →
   refine (r.block _ c' a a' _ p' (fromRows 0 m)).2.trans (le_of_le_of_eq ?_ (r.block c _ a a' p _ 0).1)
   refine mulLeMax r (fromBlocks (fromRows 1 0) (fromBlocks 0 0 0 1) (-g) (fromCols 1 0)) (fromBlocks 1 0 f 1)
     ?_ ?_ ?_
-  · rintro ((k | k) | k) (l | l | l) existsDenCast <;> simp [one_apply] at existsDenCast ⊢
-    exacts [existsDenCast ▸ le_rfl, existsDenCast ▸ le_rfl, hg _ _ existsDenCast, existsDenCast ▸ le_rfl]
+  · rintro ((k | k) | k) (l | l | l) argumentInProof_398 <;> simp [one_apply] at argumentInProof_398 ⊢
+    exacts [argumentInProof_398 ▸ le_rfl, argumentInProof_398 ▸ le_rfl, hg _ _ argumentInProof_398, argumentInProof_398 ▸ le_rfl]
   · rintro (i | i) (j | j) hij <;> simp [one_apply] at hij ⊢
     exacts [hij ▸ le_rfl, hf _ _ hij, hij ▸ le_rfl]
   · simp only [fromBlocks_multiply, Matrix.mul_one, Matrix.mul_zero, Matrix.zero_mul, add_zero, zero_add,

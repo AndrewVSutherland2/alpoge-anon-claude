@@ -6,7 +6,7 @@ namespace PureShimura.GaloisRepresentations.MvPowerSeriesMonomialCondition
 open Matrix NumberField Module L AdicIndexBounds.NormNatCastEqOneIffPadicTheory B Filter Topology
 open SubgroupZModCondition (MatrixSubmoduleArithmeticAction isAlgebraicIff MvPolynomialIsHomogeneousCondition_2 subringInProof MatrixTranslateIsSymmPhaseCases)
 open E (snocLast PushLamCondition canonicalHeights_3 CoreConditionGeneralPosition SubalgebraNumberFieldCondition ModelSequenceOfBlowupsCondition_2)
-open SpecialClosureComplexity hiding valuationSubringInProof GeneralPositionImpl InjInjectivePadicValNatData
+open SpecialClosureComplexity hiding valuationSubringInProof BoundedStabilizers InjInjectivePadicValNatData
 open SpecialClosureComplexity.R (valuationLeOne_6 normLeHeight coeffLeCard integralBoundLeLinearMap integralBoundBound integralBoundMembership qParamIff matrixIdentity_62 colIdentity_2 matrixIdentity_94)
 open AdicIndexBounds (Val matrixInProof_25 valuationSubringInProof subIffIdeal)
 open PureShimura.LT (linearMapCompLeft algebraMapIdentity_14 algebraMapMapMulVecEq)
@@ -106,9 +106,9 @@ theorem residueIffSub (continuousLinearMapProj : MatrixContainsSpecialLinearCond
   obtain ⟨p', v', d', d₂, σ', -, -, -, valuationIdentity_7, -, hValuationIdentityMulLeft, -, bp'⟩ := f 1 p (finrank ℚ k + η + 2 + p) 1 (one_mem _) one_pos v.hp.1.pos (one_dvd _)
     (by linarith) (valuationEqOne_3 (by linarith)) (by push_cast; linarith) (valuationEqOne_3 ((Real.log_le_self p0).trans (by linarith)))
   have t := (commuteRefl D U y e.1).1
-  obtain ⟨⟨N, totalDegreeIffEval⟩, dp, -⟩ := addBound_3 D _ y t.1
-  obtain ⟨P, hP⟩ := (dp N).1 totalDegreeIffEval
-  have inlInr_2 : (N : ℚ) ≠ 0 := Nat.cast_ne_zero.2 totalDegreeIffEval.1.ne'
+  obtain ⟨⟨N, argumentInProof_518⟩, dp, -⟩ := addBound_3 D _ y t.1
+  obtain ⟨P, hP⟩ := (dp N).1 argumentInProof_518
+  have inlInr_2 : (N : ℚ) ≠ 0 := Nat.cast_ne_zero.2 argumentInProof_518.1.ne'
   have key : ∀ {p d : ℕ} (d' : ℕ) {σ} (l : ℕ) [Fact l.Prime], R.SmoothSmoothBijContDiffOnData σ p d → l ≠ p → matrixInProof_25 (subIffIdeal l) ‖((N : ℚ) : ℚ_[l])‖
       ((((b * d ^ 2 * d' ^ 2 : ℕ) : ℚ) • isAlgebraicIff P).map (Rat.castHom _)) := fun {p d} d' σ l _ subringInProof_24 a i j => by
     obtain ⟨w⟩ := (pxImpl l).1
@@ -146,21 +146,21 @@ theorem idealSpanIdentity_13 {n n' l : ℕ} [Fact l.Prime] {g : FlipCondition n 
   exact (congrArg (g' *ᵥ ·) (AdicIndexBounds.NormNatCastEqOneIffPadicTheory.mapMatrixIdentity_10 (Rat.castHom ℚ_[l]) β a)).trans
     (smul_right_injective _ (Nat.cast_ne_zero (R := ℚ_[l]).2 d0.ne') this)
 theorem absoluteValueEqNorm {S : EvenAevalIdentityValuationData} (memSupportIffCoeffSum : SubalgebraNumberFieldCondition S) (fullCondition_65 : NumberFieldMatrixCondition) (mk : SubalgebraPrimeCondition_3) (pxImpl : AdicIndexBounds.MatrixSubalgebraCondition) (morSubalgebraEndGt : ModelSequenceOfBlowupsCondition_2) : ExtSubalgebraCondition_3 S := by
-  intro polynomialIdentityLog factorialBoundFactorial_2 factorialBoundCut uniformBoundsArtinLSeries valuationBound_5 out f D U₀ D' factInProof_3 s cr s'
+  intro polynomialIdentityLog factorialBoundFactorial_2 factorialBoundCut argumentInProof_164 valuationBound_5 out f D U₀ D' factInProof_3 s cr s'
   obtain ⟨a, n₀, n0, prodEqZero⟩ := factorialBoundCut D U₀ s cr
   obtain ⟨N₀, inlInr_2, natDegreeBound, c, h⟩ := existsSubmoduleSubalgebra memSupportIffCoeffSum fullCondition_65 mk pxImpl polynomialIdentityLog factorialBoundFactorial_2 s s' (1 * a + (1 + 1 + 1) + 1) n0
-  obtain ⟨_, st⟩ := uniformBoundsArtinLSeries D
+  obtain ⟨_, st⟩ := argumentInProof_164 D
   obtain ⟨b, supportEqUpdate⟩ := valuationBound_5 f D
   obtain ⟨o, addBoundMinpolyIdentity⟩ := out D' D
   obtain ⟨g, hg⟩ : ∃ g, g = c + (1 + c + 1) * a + 1 := ⟨_, rfl⟩
   obtain ⟨e₀, de⟩ := morSubalgebraEndGt ((1 + (g + 1) + 1) * b)
   constructor
-  intro y hy y' hy' k η U U' t B β e e' ψ i q i' q' gp ex _ mapDomainEqDegree lo F _ r submoduleZMod_2 tendstoGtAtTop
+  intro y hy y' hy' k η U U' t B β e e' ψ i q i' q' gp ex _ argumentInProof_483 lo F _ r argumentInProof_439 tendstoGtAtTop
   obtain ⟨r₁, k₁, r1, colIdentity, f1, fkImpl, u, pl⟩ := prodEqZero y hy k η U t B i q gp
   obtain ⟨k', R, R', l, j, subringInProof_24⟩ := h y hy y' hy' k η k₁ r₁ i q i' q' f1 u
   have hValuePos_3 := q.1
   have d0 : (0 : ℝ) ≤ finrank ℚ k := Nat.cast_nonneg _
-  have constantZeroImpl : (0 : ℝ) ≤ B := B.cast_nonneg
+  have argumentInProof_141 : (0 : ℝ) ≤ B := B.cast_nonneg
   have l1 := Real.log_natCast_nonneg r
   have l2Impl : 0 ≤ Real.log |(discr F : ℝ)| := (Real.log_intCast_nonneg _).trans_eq (Real.log_abs _).symm
   generalize hY : finrank ℚ k + η + B + 2 + Real.log |(discr F : ℝ)| + Real.log r = Y
@@ -180,10 +180,10 @@ theorem absoluteValueEqNorm {S : EvenAevalIdentityValuationData} (memSupportIffC
     exact ⟨p, v, d', E, σ, G, x, w, 𝔱, δ₀, e, fun a => valuationIdentity_7 ((a.mul_right _).mul_left _), mulIdentity_5,
       cl.2 p v σ E x w 𝔱 δ₀ e (fun a => valuationIdentity_7 ((a.mul_left _).mul_left _)) cn mulIdentity_5, n2Impl, le_trans (by linarith)
         (hg ▸ addLePow_6 Z bp (cardFactorial_2.trans (powMulPowLePowLeft (addLePow_6 Z X ((le_add_of_nonneg_right (by positivity)).trans bp)) a)))⟩
-  obtain ⟨N, ⟨τ, m, cl⟩, bN⟩ := de (fun N => ∃ τ ∈ K R N₀ ⊓ K R' N₀, MvPolynomialSubringCondition R U t e F N τ) Y hMap_6 (st k' y R U t B j gp e F _ mapDomainEqDegree.fac.1
+  obtain ⟨N, ⟨τ, m, cl⟩, bN⟩ := de (fun N => ∃ τ ∈ K R N₀ ⊓ K R' N₀, MvPolynomialSubringCondition R U t e F N τ) Y hMap_6 (st k' y R U t B j gp e F _ argumentInProof_483.fac.1
     inferInstance (Subgroup.index_inf_ne_zero (indexDistinct R inlInr_2).1 (indexDistinct R' inlInr_2).1)) fun N ⟨τ, m, cl⟩ => by
     obtain ⟨p, v, d, E, σ, G, x, w, 𝔱, δ₀, ev, -, mulIdentity_5, primeInProof, -, bp⟩ := specialisesElim N τ m cl
-    obtain ⟨N', hContinuousEqContinuousOfFinite, bN⟩ := supportEqUpdate k' y R U t B j gp e F p v σ E x w 𝔱 δ₀ mapDomainEqDegree.fac.1 submoduleZMod_2 ev mulIdentity_5 primeInProof
+    obtain ⟨N', hContinuousEqContinuousOfFinite, bN⟩ := supportEqUpdate k' y R U t B j gp e F p v σ E x w 𝔱 δ₀ argumentInProof_483.fac.1 argumentInProof_439 ev mulIdentity_5 primeInProof
     have n : (1 : ℝ) ≤ N := by exact_mod_cast cl.1
     have expLeNorm := Real.log_natCast_nonneg N
     have logLeMul := Nat.cast_add (R := ℝ) p E ▸ Real.log_natCast_nonneg (p + E)
@@ -200,7 +200,7 @@ theorem absoluteValueEqNorm {S : EvenAevalIdentityValuationData} (memSupportIffC
   have := existsNumberFieldFinrank k
   obtain ⟨m, m0, -, hm⟩ := Subgroup.exists_pow_mem_of_index_ne_zero ((fullCondition_65 k).1.trans_ne finrank_pos.ne') σ.1
   replace bp := bp.trans (powMulPowLePowLeft (addLePow_6 hMap_6 (valuationEqOne_3 le_rfl) bN) g)
-  refine ⟨p, v, (E + d) ^ o, minpoly ℚ δ₀, valuationIdentity_7, ?_, addBoundMinpolyIdentity k' y R U t B j gp y' R' U' β e e' ψ F p v σ E d m x w 𝔱 δ₀ ex mapDomainEqDegree ev mulIdentity_5 primeInProof n2Impl m0
+  refine ⟨p, v, (E + d) ^ o, minpoly ℚ δ₀, valuationIdentity_7, ?_, addBoundMinpolyIdentity k' y R U t B j gp y' R' U' β e e' ψ F p v σ E d m x w 𝔱 δ₀ ex argumentInProof_483 ev mulIdentity_5 primeInProof n2Impl m0
     fun l _ z => ?_⟩
   · push_cast
     exact addLePow_6 hMap_6 ((le_add_of_nonneg_right (by positivity)).trans bp) (powMulPowLePowLeft ((le_add_of_nonneg_left p.cast_nonneg).trans bp) o)

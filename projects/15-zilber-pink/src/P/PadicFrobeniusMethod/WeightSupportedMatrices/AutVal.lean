@@ -1,5 +1,5 @@
 import P.PadicFrobeniusMethod.WeightSupportedMatrices.InvLeOneSubLeAdd
-import P.PadicFrobeniusMethod.SenTheory.ProveClosedDistanceConstraints
+import P.PadicFrobeniusMethod.SenTheory.MemOfForallFinsetExistsEqOn
 import P.PadicFrobeniusMethod.WeightSupportedMatrices.ArithmeticAction
 import P.PadicFrobeniusMethod.WeightSupportedMatrices.PadicIntNormSumLeOfForallLeOfNonneg
 
@@ -120,8 +120,8 @@ theorem InsertRangeCondition.pts (elimMono : UnivImageCondition u u') (x : b.R �
   exact (congrArg Subtype.val this).trans ((elimMono β (e.symm ▸ al)).trans e)
 variable (aut : SiegelModularVarieties.F.SubfieldCountableCondition) (padDom : SubmoduleIsDomainCondition) (fn : YUCondition) {α : ℤ_[p]} (X : EncArrTopEncData C S Q (u.j α)) {φ : b.R →+* b.R} {δ : FlipCondition D.n ℚ} {n : ℕ}
   (natDegreeEqQ : Lift b φ) (hk : DenEqvCondition D D (p ^ n) δ) (nonunitsCondition_3 : NonunitsCondition D δ)
-  (primrecSucc : ∀ x y E, b.subringInProof_3 x y E → ∃ γ ∈ D.subMembership 3, ∃ E', b.subringInProof_3 (x.comp φ) (algebraicIndependentEqZero δ (arithmeticAction γ y)) E')
-include aut padDom fn X hk nonunitsCondition_3 primrecSucc
+  (argumentInProof_497 : ∀ x y E, b.subringInProof_3 x y E → ∃ γ ∈ D.subMembership 3, ∃ E', b.subringInProof_3 (x.comp φ) (algebraicIndependentEqZero δ (arithmeticAction γ y)) E')
+include aut padDom fn X hk nonunitsCondition_3 argumentInProof_497
 omit hK in
 theorem InsertRangeCondition.qIdentity (elimMono : UnivImageCondition u u') (x : b.R →+* u'.W) (ijImpl : ∀ r, (p : u'.W) ∣ x r → (p : b.R) ∣ r) {q q'}
     (a : subringInProof_34 C S Q u' (fun l => x (ι (g.f l))) q) (a' : subringInProof_34 C S Q u' (fun l => x (φ (ι (g.f l)))) q') : q' = q := by
@@ -145,7 +145,7 @@ theorem InsertRangeCondition.qIdentity (elimMono : UnivImageCondition u u') (x :
   have tendstoGtAtTop_2 : τ (u.j α) = u.j α := (congrArg (fun a : u.W => τ a) (coeffEqSupport (isAdicCompleteIdeal_6 u) (jW u) h₀ ξ)).symm.trans ((t none).trans
     ((congrArg Subtype.val (coeffEqSupport (isAdicCompleteIdeal_6 u') (jW u') h₀ x)).trans (elimMono _ X.al)))
   obtain ⟨y₀, E, o⟩ := A.all b hb ((iVImpl finrankEqSubmodule).comp ξ)
-  obtain ⟨γ, hγ, E', o'⟩ := primrecSucc _ _ _ o
+  obtain ⟨γ, hγ, E', o'⟩ := argumentInProof_497 _ _ _ o
   obtain ⟨c, m, un, k⟩ := X.pm tendstoGtAtTop_2 ((existsValuationSubringAlgebraMap inrLeValuation.isTranscendenceBasisEqTrdeg o).arithmeticActionImpl hγ) a fun l => t (some (.inl l))
   obtain ⟨c', m', -, k'⟩ := X.pm tendstoGtAtTop_2 (existsValuationSubringAlgebraMap inrLeValuation.isTranscendenceBasisEqTrdeg o') a' fun l => t (some (.inr l))
   obtain ⟨β, h1, h2, rfl⟩ := existsDenCast fn hk nonunitsCondition_3 m m' un k k'
@@ -169,7 +169,7 @@ theorem InsertRangeCondition.overEqLift (elimMono : UnivImageCondition u u') (x�
     (fun f => Ideal.mem_span_singleton.1 (natDegreeEqQ f)) u'.v.ν u'.v.σ fractionRingMvPolynomial_13.1 a x₀ (fun x h => (X.valuationStrictBound fractionRingMvPolynomial_13 wittVector_4
       (fun l => congrArg Subtype.val ((restrictSubsemiringDep fractionRingMvPolynomial_13).apply_symm_apply (x (φ (ι (g.f l))))))
       (ha (((restrictSubsemiringDep fractionRingMvPolynomial_13).symm.toRingHom.comp x).comp φ)) (ha (x.comp φ))).symm.trans
-      (A.qIdentity finrankEqSubmodule hb inrLeValuation aut padDom fn X hk nonunitsCondition_3 primrecSucc elimMono x (fun r d => ijImpl r (by simpa using d.sub (h r))) (ha x) (ha (x.comp φ))))
+      (A.qIdentity finrankEqSubmodule hb inrLeValuation aut padDom fn X hk nonunitsCondition_3 argumentInProof_497 elimMono x (fun r d => ijImpl r (by simpa using d.sub (h r))) (ha x) (ha (x.comp φ))))
     fun x η h => by
       obtain ⟨y, θ, pt, v, e⟩ := ha x
       obtain ⟨ε, e0, H⟩ := X.maxLeMaxRightMap u' y θ g.i η v (fun n => by simpa [rtImpl, n, one] using pt.evalLePow g.i g.i) h
@@ -194,7 +194,7 @@ theorem InsertRangeCondition.aevalIdentity (uSInProof : UMvPolynomialCondition) 
   swap
   · exact ⟨0, fun u' s' x _ a b c => absurd ⟨u', s', x, a, b, c⟩ h⟩
   obtain ⟨u₁, s₁, x₁, g₁, a₁, i₁⟩ := h
-  obtain ⟨q, hq⟩ := A.overEqLift finrankEqSubmodule hK hb inrLeValuation aut padDom fn X natDegreeEqQ hk nonunitsCondition_3 primrecSucc a₁ x₁ i₁
+  obtain ⟨q, hq⟩ := A.overEqLift finrankEqSubmodule hK hb inrLeValuation aut padDom fn X natDegreeEqQ hk nonunitsCondition_3 argumentInProof_497 a₁ x₁ i₁
   refine ⟨q, fun lamSubmodule s₂ x₂ q' g₂ a₂ i₂ v => ?_⟩
   obtain ⟨_, etaleLam, -⟩ := b.etaleLam
   obtain ⟨m, t, ht⟩ := rangeEqTop etaleLam

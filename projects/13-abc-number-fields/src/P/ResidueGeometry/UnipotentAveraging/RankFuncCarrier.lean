@@ -47,7 +47,7 @@ theorem dLeLam (hA : NumberFieldAlgebraMapCondition d C) (h₀ : 10 ≤ C₀) (c
   have height : (hiN s.subringMembership s.lam : ℝ) * s.lam ^ c ≤ 2 * s.lam ^ (c + 1) := by
     rw [pow_succ', ← mul_assoc]
     gcongr
-  obtain ⟨w, hw, isOpenMemTarget, red⟩ := box y _ R _ D _ hy (hG.smul hA (hiN s.subringMembership s.lam)) (hR.trans (finrankEqSubmodule (by norm_num)))
+  obtain ⟨w, hw, argumentInProof_479, red⟩ := box y _ R _ D _ hy (hG.smul hA (hiN s.subringMembership s.lam)) (hR.trans (finrankEqSubmodule (by norm_num)))
     (range.trans (expIdentity.trans (finrankEqSubmodule (by norm_num)))) (hD.trans submoduleMvPolynomial) (height.trans (hJImpl.trans submoduleMvPolynomial))
   have pos : 0 < s.tiImpl 16 := anti.2.2.1 16
   have one : s.tiImpl 16 ≤ 1 := anti.2.2.2 (Nat.zero_le 16)
@@ -96,7 +96,7 @@ theorem injectiveBound (hA : NumberFieldAlgebraMapCondition d C) (h₀ : 10 ≤ 
       _ = s.lam ^ 42 := by ring
   obtain ⟨h₁, h₂⟩ := labIdentity_3 g (σ := σ) hA pos fin cellInProof
   obtain ⟨E, hE, hH, hg⟩ := dataIdentity h h₁
-  have dEqAdd : E.sumR = 2 * r := by simp [hE, BinaryForms.Data.sumR, dataInProof_2]
+  have argumentInProof_457 : E.sumR = 2 * r := by simp [hE, BinaryForms.Data.sumR, dataInProof_2]
   have sum : ∑ v, d.D (E.z v) ≤ s.J ^ 4 := by
     have e : ∑ v, d.D (E.z v) = d.D z₀ * s.lam ^ 16 := by
       have inv : (s.polynomialMvPolynomial 16 : ℝ) * s.lam ^ 16 = 1 := by rw [lamIdentity_5 l₀.le]; exact lamIdentity_8 l₀ 0 16
@@ -106,10 +106,10 @@ theorem injectiveBound (hA : NumberFieldAlgebraMapCondition d C) (h₀ : 10 ≤ 
       _ ≤ s.J ^ 2 * s.J := by gcongr; linarith
       _ ≤ s.J ^ 4 := by rw [← pow_succ]; exact pow_le_pow_right₀ hJ₁ (by norm_num)
   refine (fib E ?_ ?_ sum).mono le_rfl fun p hp h' x hx => (distLeMul_18 g p.1 h h' hE hg hp x hx).trans ?_
-  · rw [dEqAdd, pow_succ']
+  · rw [argumentInProof_457, pow_succ']
     push_cast
     gcongr
-  · rw [dEqAdd, hH]
+  · rw [argumentInProof_457, hH]
     push_cast
     exact log.trans (le_self_pow₀ (by linarith) (by norm_num))
   · exact mul_le_of_le_one_left (anti.2.2.1 21).le one
@@ -132,15 +132,15 @@ theorem distBound_56 (P : Nat.Primes) {m k : ℕ} (hk : 8 * k ≤ (P : ℕ)) (hm
       3 * √(𝔼 i : Fin (m + 1), dist (g (i + 1) • z₀) (ξ (boxSubmoduleZMod_2 ℚ i)) ^ 2) + 2 * δ := by
   obtain ⟨i, i', off, e, sum⟩ := addEqPow_4 (K := AlgebraicClosureZMod P) P P.2.pos hk hm c
     fun i => dist (g (i + 1) • z₀) (ξ (boxSubmoduleZMod_2 ℚ i))
-  have statement_eq_proof_type : (((i' : ℕ) + 1 : ℕ) : AlgebraicClosureZMod P) = (((i : ℕ) + 1 : ℕ) : AlgebraicClosureZMod P) := by
+  have argumentInProof_159 : (((i' : ℕ) + 1 : ℕ) : AlgebraicClosureZMod P) = (((i : ℕ) + 1 : ℕ) : AlgebraicClosureZMod P) := by
     rw [e, add_right_comm, Nat.cast_add _ (P : ℕ), CharP.cast_eq_zero (AlgebraicClosureZMod P) P, add_zero]
   have h₁ : dist (A.reduceFiltration P (ξ (boxSubmoduleZMod_2 ℚ i))) (finiteIndexInProof _) ≤ δ := h _ off
-  have h₂ : dist (A.reduceFiltration P (ξ (boxSubmoduleZMod_2 ℚ i'))) (finiteIndexInProof _) ≤ δ := h _ (statement_eq_proof_type ▸ off)
+  have h₂ : dist (A.reduceFiltration P (ξ (boxSubmoduleZMod_2 ℚ i'))) (finiteIndexInProof _) ≤ δ := h _ (argumentInProof_159 ▸ off)
   have d₁ := distBound_3 P (ξ (boxSubmoduleZMod_2 ℚ i)) (g (i + 1) • z₀)
   have d₂ := distBound_3 P (g (i' + 1) • z₀) (ξ (boxSubmoduleZMod_2 ℚ i'))
   have shift : dist (g (i' + 1) • A.reduceFiltration P z₀) (g (i + 1) • A.reduceFiltration P z₀) = dist (g P • A.reduceFiltration P z₀) (A.reduceFiltration P z₀) := by
     rw [e, add_right_comm, hg, mul_smul, _root_.dist_smul]
-  rw [statement_eq_proof_type] at h₂
+  rw [argumentInProof_159] at h₂
   rw [resIdentity_7, dist_comm (ξ _)] at d₁
   rw [resIdentity_7] at d₂
   have t₁ := dist_triangle4 (g (i' + 1) • A.reduceFiltration P z₀) (A.reduceFiltration P (ξ (boxSubmoduleZMod_2 ℚ i'))) (finiteIndexInProof ((i : ℕ) + 1 : ℕ))

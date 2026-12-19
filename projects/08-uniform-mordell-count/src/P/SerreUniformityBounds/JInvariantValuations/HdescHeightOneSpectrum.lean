@@ -64,8 +64,8 @@ open ArithmeticVariantsCondition_82 in
 theorem inlInProof_35 : ArithmeticVariantsCondition_82 := by
   intro hdescInProof_27 hOrdNonneg hconstInProof_3 hAlg wittVector_117 hunitInProof_6 dvdRefl hNO F _ _ W p hΔ hp hFieldTermLeMul hdegImpl hN
   have := Fact.mk hp
-  have memComplSingletonIff : 20 ≤ p := pBound_11 hFieldTermLeMul
-  obtain ⟨valuationWithZero_4, hdivImpl⟩ := hNO F W p hΔ hp memComplSingletonIff hN
+  have argumentInProof_436 : 20 ≤ p := pBound_11 hFieldTermLeMul
+  obtain ⟨valuationWithZero_4, hdivImpl⟩ := hNO F W p hΔ hp argumentInProof_436 hN
   rcases dvdRefl F W p hΔ hp hFieldTermLeMul hdegImpl hN with finsuppSingle_53 | hvalImpl
   · exact Or.inl finsuppSingle_53
   right
@@ -104,7 +104,7 @@ theorem inlInProof_35 : ArithmeticVariantsCondition_82 := by
     · obtain ⟨valuationInProof_87, hj0⟩ := hc
       have hAevalEqPow : vAdd w (p : L) = 0 := vAddEqZero_7 w _ (valuationEqOne_150 w p valuationInProof_87)
       have hminImpl : min 0 (vAdd w j) = 0 := min_eq_left hj0
-      have hConstantCoeffEqZero : 0 ≤ vAdd w φ := by simpa [hminImpl, hAevalEqPow] using hlowImpl w
+      have argumentInProof_407 : 0 ≤ vAdd w φ := by simpa [hminImpl, hAevalEqPow] using hlowImpl w
       have complexInProof_8 : k = 2 ∨ k = 10 ∧ (3 : ℤ) ∣ vAdd w (algebraMap F L W.Δ) := by
         by_cases h2 : p % 3 = 2
         · exact Or.inl (by simp [hk, h2])
@@ -121,7 +121,7 @@ theorem inlInProof_35 : ArithmeticVariantsCondition_82 := by
         rw [hAevalIdentity_24]
         exact hdivImpl (by omega) v (by simpa using hValuationIdentity_55) hOneBound_32
       have := hOrdNonneg L w (algebraMap F L W.c₄) (algebraMap F L W.c₆) (algebraMap F L W.Δ) y k hrel hBaseChangeEqAlgebraMap hy
-        (valuationEqOne_162 w p valuationInProof_87) (hjL ▸ hj0) complexInProof_8 hConstantCoeffEqZero
+        (valuationEqOne_162 w p valuationInProof_87) (hjL ▸ hj0) complexInProof_8 argumentInProof_407
       rw [hminImpl, hAevalEqPow, hjL]
       simpa using this
     · simp at hg

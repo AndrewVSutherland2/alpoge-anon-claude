@@ -136,7 +136,7 @@ theorem cardLePow_13 (h1 : submoduleMatrix_9) (h2aImpl : NormedAddCommGroupNorme
       · by_contra hcon
         push Not at hcon
         obtain ⟨p, v0, v1, v2⟩ := rEPred_3 j g t ht
-        obtain ⟨p', finsuppStrictBound, w1Impl, w2Impl⟩ := rEPred_3 j g t' ht'
+        obtain ⟨p', argumentInProof_399, w1Impl, w2Impl⟩ := rEPred_3 j g t' ht'
         have hsub : Icc t t' ⊆ Icc (a j) (a' j) := Icc_subset_Icc v1.1.le w1Impl.2.le
         obtain ⟨s', q1Impl, q2Impl, q3Impl⟩ := hsecImpl _ (hELeK (p, g))
         have hball : ∀ x ∈ Icc t t', (F (s j x), c (s j x)) ∈ ball (F (e (p, g)), c (e (p, g))) ε := by
@@ -151,7 +151,7 @@ theorem cardLePow_13 (h1 : submoduleMatrix_9) (h2aImpl : NormedAddCommGroupNorme
           ⟨t, ⟨le_rfl, hlt.le⟩, by show s j t = s' _; rw [v2]; exact q2Impl.symm⟩ t' ⟨hlt.le, le_rfl⟩
         have hpp := hsep p p' g s' q1Impl q2Impl q3Impl (by rw [← w2Impl]; exact hball t' ⟨hlt.le, le_rfl⟩)
           (by rw [← w2Impl]; exact this)
-        rw [← v0, ← finsuppStrictBound, hpp] at hlt
+        rw [← v0, ← argumentInProof_399, hpp] at hlt
         exact lt_irrefl _ hlt
     calc (G : ℝ) * Z.card = ∑ g : Fin G, ∑ j, ((E j g).card : ℝ) := by
           simp only [← Nat.cast_sum, hcard]; simp

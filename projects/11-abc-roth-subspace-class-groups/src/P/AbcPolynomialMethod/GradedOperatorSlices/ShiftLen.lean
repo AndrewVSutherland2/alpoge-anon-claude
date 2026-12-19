@@ -136,12 +136,12 @@ theorem shiftLen : LiftConditionCondition_23 := by
   have mE' : MeasurableSet E' := measurableSetBound_2 _ _ _
   have hCellIdentity_6 := (S.Z.L.length (S.X.C.cell E')).1
   have hMEIdentity := cellEqReal S.X.toMatrixMvPolynomialMatrixZeroLocus P mE'
-  have sumsImpl : ∀ ω : subringInProof (PrimePowerModules.WittCoordinatePolynomials.elimInr dep), natDegreeNeEval (aevalIdentity_3 U) 0 ω = ∑ β ∈ U, (ω β).1 :=
+  have argumentInProof_160 : ∀ ω : subringInProof (PrimePowerModules.WittCoordinatePolynomials.elimInr dep), natDegreeNeEval (aevalIdentity_3 U) 0 ω = ∑ β ∈ U, (ω β).1 :=
     fun ω => by rw [sumIdentity_175, aevalIdentityEqSum]
   have hsub : S.Z.L.lift (S.X.C.cell E') ≤ S.Z.G.intermediateFieldGt H := by
     refine (S.Z.L.lift_le E' mE').trans (S.Z.G.sBoundSubLe fun t ht _ => ?_)
     obtain ⟨ω, ⟨hω, -⟩, aevalInProof_80⟩ := ht
-    have hlinImpl : c + 9 * U.card ≤ ∑ β ∈ U, (ω β).1 := by rw [← sumsImpl]; exact hω
+    have hlinImpl : c + 9 * U.card ≤ ∑ β ∈ U, (ω β).1 := by rw [← argumentInProof_160]; exact hω
     have powNeZero : ∀ β ∈ U, elimInrDep_5 p t β - P.Δ + 6 ≤ P.A + 9 - (ω β).1 := fun β _ => by
       have := (abs_le.1 (aevalInProof_80 β)).1
       simp only [IdealIndRenameBindData.y] at this
@@ -160,7 +160,7 @@ theorem shiftLen : LiftConditionCondition_23 := by
     by_cases deep : c + 9 * U.card ≤ natDegreeNeEval (aevalIdentity_3 U) 0 ω
     · exact .inl ⟨deep, hg⟩
     · have hScIdentity_4 : c ≤ natDegreeNeEval (aevalIdentity_3 U) 0 ω := hω
-      rw [sumsImpl] at hScIdentity_4 deep
+      rw [argumentInProof_160] at hScIdentity_4 deep
       exact .inr ⟨hScIdentity_4, (not_le.1 deep).le⟩
   have mass := (measureReal_mono (μ := existsCastSubmatrix (fIff dep) (σ ^ 2)) cover (measure_ne_top _ _)).trans
     (measureReal_union_le _ _)

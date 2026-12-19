@@ -185,11 +185,11 @@ theorem heightIdentity_11 : NumberFieldStarRingEndCondition_2 := by
     rw [sub_mul, one_mul, div_mul_cancel₀ _ (by positivity)] at h'
     rw [sub_mul, one_mul]
     linarith
-  have hgoal : (1 - 1 / (arithmeticRoth_25 d h : ℝ)) = 1 - t / 2 := by
-    rw [htdef, arithmeticRoth_25]
+  have hgoal : (1 - 1 / (modulusGapDenom d h : ℝ)) = 1 - t / 2 := by
+    rw [htdef, modulusGapDenom]
     push_cast
     ring
-  change A ≤ (1 - 1 / (arithmeticRoth_25 d h : ℝ)) * B
+  change A ≤ (1 - 1 / (modulusGapDenom d h : ℝ)) * B
   rw [hgoal]
   by_contra hcon
   push Not at hcon

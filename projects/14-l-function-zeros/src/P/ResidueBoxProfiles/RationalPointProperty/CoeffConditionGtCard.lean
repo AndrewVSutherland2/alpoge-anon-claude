@@ -21,7 +21,7 @@ theorem coeffConditionGtCard {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : U
     {Q : σ → ℕ} [∀ α, NeZero (Q α)] {st : σ → ℕ → ℝ → ℝ≥0} (J : ∀ α, w.AtTopMeasureCondition sc (Q α) (st α))
     (g : Γ → Box Q) (hg : SubmoduleCondition_3 g) {t : ℝ≥0} (ht : 0 < t) {R : ℕ}
     (hR : (Fintype.card σ : ℝ) * ((t : ℝ) * sc.G + 2) ≤ R) :
-    CoeffCondition_3 (comapSubmodule g hg (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)) (R / t) (Fintype.card σ * sc.e) := by
+    CoeffCondition_3 (comap g hg (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)) (R / t) (Fintype.card σ * sc.e) := by
   intro X hX
   have hGDivisibility : IsUniformLocal fun o => g (X o) := comapGt hg X hX
   have hHyx_2 : ∀ α, IsUniformLocal fun o => g (X o) α := ZeroFreeHalfPlane.volumeIco (X := fun α o => g (X o) α) hGDivisibility
@@ -34,7 +34,7 @@ theorem coeffConditionGtCard {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : U
     rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, le_div_iff₀ (by exact_mod_cast ht)]
     have hσ : (0 : ℝ) ≤ Fintype.card σ := Nat.cast_nonneg _
     nlinarith
-  · calc dist (boxSum Finset.univ u) ((comapSubmodule g hg (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y X)
+  · calc dist (boxSum Finset.univ u) ((comap g hg (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y X)
         ≤ ∑ α : σ, dist (u α) ((J α).Y fun o => g (X o) α) := distBound_7 _ _ _
       _ ≤ ∑ _α : σ, sc.e := Finset.sum_le_sum fun α _ => hd α
       _ = Fintype.card σ * sc.e := by rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]

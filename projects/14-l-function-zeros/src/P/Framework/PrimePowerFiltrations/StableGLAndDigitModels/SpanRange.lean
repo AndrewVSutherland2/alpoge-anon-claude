@@ -78,7 +78,7 @@ theorem spanRangeIdentity_10 {γ : ℕ → ℝ → ℝ≥0} (h : ∀ i, IsBounde
   (spanRangeIdentity h h c hE).2.1
 theorem valueEqZero_78 : digitFiltration D n 0 E = 0 := by
   simpa [RadialMetricAction.valueEqZero_3] using spanRangeIdentity_10 (D := D) hE (fun _ => constMeasure) 0
-theorem spanRange_9 : SmulBoxMatrixInfixlData (spanRange_7 D E) := by
+theorem spanRange_9 : IsPairingAdditiveCone (spanRange_7 D E) := by
   obtain ⟨𝒦, spanInProof_19, mem, -⟩ :=
     D.flat (E := fun i : Fin n => digitAt p i ∘ E)
       (hE.comp (uniqueApplySymmApply (.ofBijective _ (bijectiveGtZMod n))))

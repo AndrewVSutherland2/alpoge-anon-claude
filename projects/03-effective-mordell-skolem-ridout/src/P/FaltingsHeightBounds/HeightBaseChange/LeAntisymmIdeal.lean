@@ -234,7 +234,7 @@ private lemma evalGt_5 {ι L : Type} [Field L] (i : L →+* ℂ) {r : ι → ℂ
   | add p q hp hq => simp only [eval₂_add]; exact hp.add hq
   | mul_X p c hp => simp only [eval₂_mul, eval₂_X]; exact hp.mul (hr c)
 
-private lemma evalEqZero_114 (hLogBound_36 : MatrixSiegelCondition_22) {L : Type} [Field L]
+private lemma evalEqZero_114 (hLogBound_36 : ThetaDifferentiableOnLines) {L : Type} [Field L]
     (i : L →+* ℂ) {τ : Matrix (Fin g) (Fin g) ℂ} (hτ : SiegelImpl τ)
     (Q : MvPolynomial (CharZeroDerivationRankGermData g M) L) {V : Set (Fin g → ℂ)} (hV : IsOpen V) {z₀ : Fin g → ℂ}
     (hz₀ : z₀ ∈ V) (h0 : ∀ z ∈ V, eval₂ i (fun c => expInProof_2 M τ z c) Q = 0)
@@ -358,7 +358,7 @@ private lemma toAlgebraLinearIndependent_2 {F : Type} [Field F] {A : AbelianVari
     {ψ : (Fin A.dim → ℂ) → A.points σ} {L : Type} [Field L] [Algebra F L] {i : L →+* ℂ}
     (hσ : i.comp (algebraMap F L) = σ) {d : ℕ} {b : Module.Basis (Fin d) F L} {M : ℕ}
     (hM : 0 < M) {Ω : Matrix (Fin A.dim) (Fin A.dim) ℂ} (mvPowerSeriesPderiv : SiegelImpl Ω)
-    (hLogBound_36 : MatrixSiegelCondition_22)
+    (hLogBound_36 : ThetaDifferentiableOnLines)
     (hdisj : ∀ (n : ℕ) (c : Fin n → ℂ) (f : Fin n → A.functionField)
       (h : Fin n → (Fin A.dim → ℂ) → ℂ) (V : Set (Fin A.dim → ℂ)), IsOpen V → V.Nonempty →
       (letI := σ.toAlgebra; LinearIndependent F c) → (∀ k, A.ToOverOpensCondition ψ (f k) (h k) V) →

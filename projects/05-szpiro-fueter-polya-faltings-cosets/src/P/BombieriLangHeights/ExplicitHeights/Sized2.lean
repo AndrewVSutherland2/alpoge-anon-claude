@@ -23,7 +23,7 @@ private theorem addBound_6 (hP : AlgebraicIndependentAlgOfSize g P T) : P.n ≤ 
   have h3 := j.pos
   omega
 
-theorem algOfSize_107 (hG : ValuationCondition G) (hS : SizeCalculus.ModelCondition G) (hD : HeightBounds.ArithmeticEffectiveFormCondition P T) {m k N : ℕ}
+theorem algOfSize_107 (hG : IsGrowthFunction G) (hS : SizeCalculus.ModelCondition G) (hD : HeightBounds.ArithmeticEffectiveFormCondition P T) {m k N : ℕ}
     {f : Fin N → P.K} (hf : QuotOfSizeMatrixDetCondition g P T m k f) :
     (∀ i, AlgOfSize (G^[6] g) (P.x ∘ T) (f i) ∧ AlgOfSize (G^[6] g) (P.x ∘ T) (f i)⁻¹) ∧
     ∀ J : P.K, AlgOfSize (G^[6] g) (P.x ∘ T) J → ∀ i b,
@@ -31,7 +31,7 @@ theorem algOfSize_107 (hG : ValuationCondition G) (hS : SizeCalculus.ModelCondit
   classical
   obtain ⟨phiInProof_4, toSInProof, -⟩ := hS
   obtain ⟨hP, hmkImpl, hq⟩ := hf
-  have hmono : ∀ {i j : ℕ}, i ≤ j → G^[i] g ≤ G^[j] g := fun hij => hG.powLeSize hij le_rfl
+  have hmono : ∀ {i j : ℕ}, i ≤ j → G^[i] g ≤ G^[j] g := fun hij => hG.iterate_mono hij le_rfl
   have hs : ∀ i, G (G^[i] g) = G^[i + 1] g := fun i => (Function.iterate_succ_apply' G i g).symm
   have hind : AlgebraicIndependent ℚ (P.x ∘ T) := hP.2.1
   let E := indepInProof_9 P T hind
@@ -76,7 +76,7 @@ theorem algOfSize_107 (hG : ValuationCondition G) (hS : SizeCalculus.ModelCondit
     rw [hJLeIsLocalRing]
     refine diag 0 _ ?_ fun p => ?_
     · rw [Fintype.card_prod, Fintype.card_fin, Fintype.card_fin]
-      exact hG.mulLeMax (i := 0) (addBound_6 hP) (by simp; omega)
+      exact hG.mul_le_iterate_succ (i := 0) (addBound_6 hP) (by simp; omega)
     · exact inv (i := 0) (hx _)
   have hf1 : ∀ i, AlgOfSize (G^[3] g) (P.x ∘ T) (f i) := fun i => by
     have hDegreeOfNeZero : AlgOfSize (G^[1] g) (P.x ∘ T) (f i / P.matrixDet (P.x ∘ T) ^ m) := by
@@ -93,21 +93,21 @@ theorem algOfSize_107 (hG : ValuationCondition G) (hS : SizeCalculus.ModelCondit
   rw [hprodImpl]
   refine up (diag 5 _ ?_ fun a => ?_) (by norm_num)
   · simp only [Fintype.card_sum, Fintype.card_fin, Fintype.card_unit]
-    have := hG.addLeMax (5 + 1) g
+    have := hG.add_le_iterate (5 + 1) g
     omega
   · rcases a with a | a | a
     · exact hxi _ b
     · exact diagInProof
     · exact (hf i).2
 
-theorem sizedInProof_19 (hG : ValuationCondition G) (hS : SizeCalculus.ModelCondition G) (hD : HeightBounds.ArithmeticEffectiveFormCondition P T) {m k N t : ℕ}
+theorem sizedInProof_19 (hG : IsGrowthFunction G) (hS : SizeCalculus.ModelCondition G) (hD : HeightBounds.ArithmeticEffectiveFormCondition P T) {m k N t : ℕ}
     {f : Fin N → P.K} (hf : QuotOfSizeMatrixDetCondition g P T m k f) (ht : t ≤ g) {u : Fin t → P.K}
     (hu : ∀ l, QuotOfSize g P.x (u l)) :
     SizedImpl P T (G^[8] g) m k u f := by
   obtain ⟨hc, hr, hu', hj, hform⟩ := algOfSizeGt_2 hG hS hf.1 hD u hu
   obtain ⟨hsecImpl, hquot⟩ := algOfSize_107 hG hS hD hf
   have up : ∀ {a : P.K}, AlgOfSize (G^[6] g) (P.x ∘ T) a → AlgOfSize (G^[8] g) (P.x ∘ T) a :=
-    fun h => algOfSize h (hG.powLeSize (by norm_num) le_rfl)
+    fun h => algOfSize h (hG.iterate_mono (by norm_num) le_rfl)
   have hM : P.M ≤ g := by have := hf.1.1; omega
   exact {
     card := powBoundInProof_727 hG (addBound_6 hf.1) hM ht

@@ -1,5 +1,5 @@
 module
-public import P.ThetaNullHeights.SiegelMatrices.MatrixSiegelCondition
+public import P.ThetaNullHeights.SiegelMatrices.ThetaNullBoundFromFrames
 public import P.ThetaIntegralModels.ThetaConstants.PermMax
 public import P.ThetaIntegralModels.ThetaConstants.ValueNeZero
 public import P.ThetaNullHeights.SymmetricForms.WNeRange

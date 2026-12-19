@@ -15,14 +15,14 @@ private theorem xLePow_50 {G G₁ H G' : ℕ → ℕ} (hA : LiftCondition_17 G G
     (hi : i ≤ 99) : x ≤ H b ∧ x ≤ H^[99] b ∧ x ≤ G' b := by
   have h₁ : x ≤ H b := (hA.1.le hx hi).trans (hA.2.1 b)
   have h₂ : x ≤ H^[99] b :=
-    h₁.trans (by simpa using hA.2.2.1.powLeSize (i := 1) (j := 99) (by norm_num) (le_refl b))
+    h₁.trans (by simpa using hA.2.2.1.iterate_mono (i := 1) (j := 99) (by norm_num) (le_refl b))
   exact ⟨h₁, h₂, h₂.trans (hA.2.2.2 b)⟩
 
 private theorem jBound_5 {G G₁ H G' : ℕ → ℕ} (hA : LiftCondition_17 G G₁ H G') {X : EtaleCoordinates} {g : ℕ} {J : ℝ}
     (hd : X.DisjointSubgroupEquivCondition G' g J) {i x : ℕ} (hx : x ≤ G^[i] g) (hi : i ≤ 99) : (x : ℝ) ≤ J := by
   obtain ⟨-, -, g', hg', toNatInProof_17, -⟩ := hd
   have h₁ : x ≤ H^[99] g := (xLePow_50 hA hx hi).2.1
-  have h₂ : H^[99] g ≤ H^[99] g' := hA.2.2.1.powLeSize le_rfl hg'
+  have h₂ : H^[99] g ≤ H^[99] g' := hA.2.2.1.iterate_mono le_rfl hg'
   exact (Nat.cast_le.mpr (h₁.trans (h₂.trans (hA.2.2.2 g')))).trans toNatInProof_17.1
 
 private theorem rBound_38 (X : EtaleCoordinates) {g r : ℕ} {v : Fin r → Derivation ℚ X.K X.K} (hvImpl : X.LinearIndependentCondition g v) :
@@ -38,18 +38,18 @@ private theorem rBound_38 (X : EtaleCoordinates) {g r : ℕ} {v : Fin r → Deri
   simp only [Fintype.card_fin, Finset.coe_sort_coe, Fintype.card_coe] at h
   exact h.trans (Finset.card_image_le.trans (by simp))
 
-private theorem powLeLog {G : ℕ → ℕ} (hG : ValuationCondition G) (g : ℕ) :
+private theorem powLeLog {G : ℕ → ℕ} (hG : IsGrowthFunction G) (g : ℕ) :
     8 * (g + 1) ^ 2 ≤ G^[3] g ∧ 8 * (g + 1) ^ 2 + 1 ≤ G^[4] g ∧ G (8 * (g + 1) ^ 2) ≤ G^[4] g ∧
       (8 * (g + 1) ^ 2 + 1) * G (G (8 * (g + 1) ^ 2)) ≤ G^[6] g := by
-  have a₁ : g + 1 ≤ G^[1] g := by simpa using hG.valuationStrictBound_2 g
+  have a₁ : g + 1 ≤ G^[1] g := by simpa using hG.lt_apply g
   have a₂ : 8 ≤ G^[2] g := le_trans (by norm_num) (hG.powBoundInProof_7 g)
   have a₃ : 8 * (g + 1) ^ 2 ≤ G^[3] g := by
-    rw [sq]; exact hG.mulLeMax a₂ (hG.mulLeMax a₁ a₁)
+    rw [sq]; exact hG.mul_le_iterate_succ a₂ (hG.mul_le_iterate_succ a₁ a₁)
   have a₄ : 8 * (g + 1) ^ 2 + 1 ≤ G^[4] g :=
-    hG.add_memInProof a₃ (le_trans (by norm_num) (hG.up a₂ (by norm_num)))
+    hG.add_le_iterate_succ a₃ (le_trans (by norm_num) (hG.up a₂ (by norm_num)))
   have a₅ : G (8 * (g + 1) ^ 2) ≤ G^[4] g := hG.powBoundInProof_4 a₃
   have a₆ : G (G (8 * (g + 1) ^ 2)) ≤ G^[5] g := hG.powBoundInProof_4 a₅
-  exact ⟨a₃, a₄, a₅, hG.mulLeMax (hG.up a₄ (by norm_num)) a₆⟩
+  exact ⟨a₃, a₄, a₅, hG.mul_le_iterate_succ (hG.up a₄ (by norm_num)) a₆⟩
 
 private theorem midBound (g : ℕ) {J : ℝ} (hJImpl : 0 ≤ J) :
     (2 * g + 5) * (J / ((8 * (g + 1) ^ 2 : ℕ) + 1)) ≤ J / (g + 1) := by
@@ -62,8 +62,8 @@ private theorem midBound (g : ℕ) {J : ℝ} (hJImpl : 0 ≤ J) :
 
 theorem monoValues : LiftConditionSubmoduleCondition_2 := by
   intro mono n G G₁ H G' hA values mvPolynomialNeZero_4 exceptionalInProof_2 cardMembership space step below X E Φ r g v J hr algebraMapInProof_156 hΦ hvImpl
-  have hG : ValuationCondition G := hA.1.1
-  have hH : ValuationCondition H := hA.2.2.1
+  have hG : IsGrowthFunction G := hA.1.1
+  have hH : IsGrowthFunction H := hA.2.2.1
   have hGG' : ∀ i ≤ 99, ∀ b, G^[i] b ≤ G' b := fun i hi b => (xLePow_50 hA le_rfl hi).2.2
   have hJImpl : 0 ≤ J := by
     obtain ⟨-, -, g', -, toNatInProof_17, -⟩ := algebraMapInProof_156
@@ -77,7 +77,7 @@ theorem monoValues : LiftConditionSubmoduleCondition_2 := by
   set g₂ := 8 * (g + 1) ^ 2 with hg₂
   set g₃ := G g₂ with hg₃
   have hHGG_9 : g ≤ g₂ := by rw [hg₂]; nlinarith
-  have hHGG : g₂ ≤ g₃ := (hG.valuationStrictBound_2 g₂).le
+  have hHGG : g₂ ≤ g₃ := (hG.lt_apply g₂).le
   have hHGG_3 : g ≤ g₃ := hHGG_9.trans hHGG
   have hHGG_14 : X.IntermediateFieldValMaskMaskData g₂ (G g₂) J :=
     EtaleCoordinates.valuationConditionHk X mono values hG (k := 3) hHGG_9 b₃ (fun b _ => hGG' _ (by norm_num) b) algebraMapInProof_156
@@ -86,7 +86,7 @@ theorem monoValues : LiftConditionSubmoduleCondition_2 := by
   have hPowIdentity_192 : X.DisjointSubgroupEquivCondition H g₃ J := by
     refine mono H G' X g g₃ 1 J hH hHGG_3 (by simpa using (xLePow_50 hA hLe_60 (by norm_num)).1) ?_ algebraMapInProof_156
     intro b _
-    exact (hH.powLeSize (i := 1 + 3) (j := 99) (by norm_num) le_rfl).trans (hA.2.2.2 b)
+    exact (hH.iterate_mono (i := 1 + 3) (j := 99) (by norm_num) le_rfl).trans (hA.2.2.2 b)
   have hHGG_7 : X.DisjointSubgroupEquivCondition G g₃ J :=
     mono G G' X g g₃ 4 J hG hHGG_3 hLe_60 (fun b _ => hGG' _ (by norm_num) b) algebraMapInProof_156
   have hrgImpl : r ≤ g := by

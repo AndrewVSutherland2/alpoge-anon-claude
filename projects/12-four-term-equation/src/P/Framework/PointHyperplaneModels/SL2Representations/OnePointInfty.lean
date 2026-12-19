@@ -156,13 +156,13 @@ theorem vAddIdentity_2 (b : OnePoint k) {D E : ℕ} {p q : k[X]} (dp : p.natDegr
 
 theorem AevalNormCondition.existsCoeffHp {b : OnePoint k} {D m : ℕ} {p q : k[X]} (hp : AevalNormCondition b D m p) (hq : AevalNormCondition b D m q)
     (hp' : ¬ AevalNormCondition b D (m + 1) p) : ∃ a : k, AevalNormCondition b D (m + 1) (q - C a * p) := by
-  obtain ⟨p₁, maxWronskianRatio⟩ := hp
+  obtain ⟨p₁, epImpl⟩ := hp
   obtain ⟨q₁, eq⟩ := hq
   have h1 : p₁.coeff 0 ≠ 0 := fun h => hp' (by
-    rw [AevalNormCondition, maxWronskianRatio, pow_succ]
+    rw [AevalNormCondition, epImpl, pow_succ]
     exact mul_dvd_mul_left _ (X_dvd_iff.2 h))
   refine ⟨q₁.coeff 0 / p₁.coeff 0, ?_⟩
-  rw [AevalNormCondition, detLogIdentity, detLogIdentity_4, maxWronskianRatio, eq, pow_succ, mul_left_comm, ← mul_sub]
+  rw [AevalNormCondition, detLogIdentity, detLogIdentity_4, epImpl, eq, pow_succ, mul_left_comm, ← mul_sub]
   refine mul_dvd_mul_left _ (X_dvd_iff.2 ?_)
   rw [coeff_sub, coeff_C_mul, div_mul_cancel₀ _ h1, sub_self]
 

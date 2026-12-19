@@ -123,7 +123,7 @@ theorem _root_.PureShimuraBounds.subalgebraInProof_2.idealEqLog (w : SubringCoun
     fun i j => ⟨(e.ι _).2, (e.ι _).2⟩
   exact ⟨θ, v, t2, t3Impl, by rw [t1, toExtInProof_22, nonsing_inv_mul_cancel_right _ _ u]; rfl, fun k => ChevalleyGroups.Decompositions.singleIdentity_13 v k ▸ v1 _,
     fun x => ⟨(pow_dvd_pow _ k.le_succ).trans (v3 x).1, fun b => (v3 x).2 fun σ => b σ _ (sigmaInProof σ)⟩⟩
-theorem _root_.PureShimuraBounds.subalgebraInProof_2.subalgebraSubmodule (w : SubringCountableCondition) : PureShimuraBounds.subalgebraInProof_2.SubgroupTopCondition_3 (PureShimuraBounds.subalgebraInProof_2.submoduleInProof_12 · 33) SubmoduleSystemLogBoundCondition rfl := fun D C g s R₀ rootSubalgebra_2 => by
+theorem _root_.PureShimuraBounds.subalgebraInProof_2.subalgebraSubmodule (w : SubringCountableCondition) : PureShimuraBounds.subalgebraInProof_2.SubgroupTopCondition_3 (PureShimuraBounds.subalgebraInProof_2.submoduleInProof_12 · 33) RationalTorusDensity rfl := fun D C g s R₀ rootSubalgebra_2 => by
   have hT := analyticAtEqSum rootSubalgebra_2.1
   have minpolyIdentity := mulNonsingInvIsUnitIffIsUnitDet
   obtain ⟨c, _ : c ≤ PureShimuraBounds.subalgebraInProof_2.submoduleInProof_12 R₀ 32, c0, finrankEqProd⟩ := PureShimuraBounds.subalgebraInProof_2.idealEqLog w D C g s R₀ rootSubalgebra_2
@@ -151,7 +151,7 @@ theorem _root_.PureShimuraBounds.subalgebraInProof_2.subalgebraSubmodule (w : Su
       rintro _ ⟨a, b, rfl⟩
       exact Set.mem_of_eq_of_mem (funext fun i => (Complex.ofReal_ratCast (a i)).symm : _ = comapIdentity (isAdicCompleteIdeal a)) (etaleLam.fr.2.2 a b)⟩
   obtain ⟨V, sigmaInProof⟩ := q.sigmaInProof
-  have one : ∀ k ν (z : e.Wˣ), e.toRingHomSubtype z = z → ∃ θ v, (∀ k, e.toRingHomSubtype (v k).1 = v k) ∧ SubmoduleSystem D p θ ∧ algebraicIndependentEqZero θ D.y₀ = D.y₀ ∧
+  have one : ∀ k ν (z : e.Wˣ), e.toRingHomSubtype z = z → ∃ θ v, (∀ k, e.toRingHomSubtype (v k).1 = v k) ∧ PIntegralAutomorphism D p θ ∧ algebraicIndependentEqZero θ D.y₀ = D.y₀ ∧
       padicIntDistinct e F * idealEqFinrank θ = padicIntDistinct e (logBound_4 e.H v * F) ∧ ∀ i, (p : e.W) ^ k ∣ (subMemSubmodule v (e.H.wt i)).1 - (z ^ (e.H.wt i ⬝ᵥ ν)).1 := fun k ν z f => by
     obtain ⟨ν, rfl, -⟩ := q.lift sigmaInProof ν
     obtain ⟨θ, v, a1, a2, a3, a4Impl, ackBound_2⟩ := finrankEqProd ν z k f
@@ -165,7 +165,7 @@ theorem _root_.PureShimuraBounds.subalgebraInProof_2.subalgebraSubmodule (w : Su
   refine ⟨fun k t ⟨a, b⟩ => ?_, ?_⟩
   · obtain ⟨v, -, rfl⟩ := ChevalleyGroups.Decompositions.coeffIff.1 a
     rw [← Finset.univ_prod_mulSingle v]
-    refine Finset.prod_induction _ (fun v => ∃ θ, ∃ t' ∈ EvalMeasurableSetCondition e, SubmoduleSystem D p θ ∧ algebraicIndependentEqZero θ D.y₀ = D.y₀ ∧ padicIntDistinct e F * idealEqFinrank θ = padicIntDistinct e (t' * F) ∧
+    refine Finset.prod_induction _ (fun v => ∃ θ, ∃ t' ∈ EvalMeasurableSetCondition e, PIntegralAutomorphism D p θ ∧ algebraicIndependentEqZero θ D.y₀ = D.y₀ ∧ padicIntDistinct e F * idealEqFinrank θ = padicIntDistinct e (t' * F) ∧
       affineHeightIdeal p k t' (logBound_4 e.H v)) (fun v v' ⟨θ, t, a1, ⟨d, a2, a3⟩, a4Impl, ackBound_2, ackBound_3⟩ ⟨θ', t', b1Impl, ⟨d', b2Impl, b3Impl⟩, b4Impl, pointSubmoduleLePow, phiInProof⟩ =>
         ⟨θ * θ', t * t', ⟨mul_mem a1.1 b1Impl.1, by rw [Matrix.map_mul, a1.2, b1Impl.2]⟩, ⟨_, a2.mul_left b2Impl, K.mulApplyOfRealAdd a3 b3Impl⟩,
           by rw [mulIdentity_6, b4Impl, a4Impl], by rw [K.castEqMatrix, ← Matrix.mul_assoc, ackBound_2, cm, Matrix.mul_assoc, pointSubmoduleLePow, ← cm, Matrix.mul_assoc],

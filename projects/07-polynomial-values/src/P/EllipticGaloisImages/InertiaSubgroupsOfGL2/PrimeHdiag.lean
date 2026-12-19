@@ -272,8 +272,8 @@ theorem primeHdiag (typCondition_2 : NumberFieldMatrixInfinitePlaceData) (clsInP
   have hcov := logIdeal_9 (L := L) S (unionSubset_2 M p _) m γ
     (2 * 10 ^ 30 * (ht (jInv (Wf 0)) + ht (jInv (Wf 0)) + log p ^ 3)) hγ good hcover (fun k => by convert hrunImpl k)
   rw [← logIdentity_39] at hcov
-  have differentiableOnEqExp : 0 ≤ log (p : ℝ) := Real.log_nonneg (by exact_mod_cast (by omega : 1 ≤ p))
-  have hl : 0 ≤ log (p : ℝ) ^ 3 := pow_nonneg differentiableOnEqExp 3
+  have argumentInProof_397 : 0 ≤ log (p : ℝ) := Real.log_nonneg (by exact_mod_cast (by omega : 1 ≤ p))
+  have hl : 0 ≤ log (p : ℝ) ^ 3 := pow_nonneg argumentInProof_397 3
   have hh : 0 ≤ ht (jInv (Wf 0)) := by unfold ht; positivity
   have hm : (m : ℝ) ≤ 60 := by exact_mod_cast hMulEqDivLeIff
   have pointsInProof_13 : (10 : ℝ) ^ 36 = 10 ^ 30 * 10 ^ 6 := by norm_num

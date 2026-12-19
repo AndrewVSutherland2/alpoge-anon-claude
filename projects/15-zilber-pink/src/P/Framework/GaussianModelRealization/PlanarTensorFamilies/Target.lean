@@ -31,7 +31,7 @@ theorem DualNumberFilterCondition.inrExtendCond (hF : F.IsPositivelyHomogeneous)
   TagMatrixCondition_3.inrExtendCond F one_pos @h dualNumberFilter (.of_forall fun z => (extendCondAevalIff z).2) (inrNonpos hF p)
 
 theorem DualNumberFilterCondition.tendstoGtLog_2 (h : DualNumberFilterCondition F F' I r) (p : MatrixMatrixCarrierCarrier I) (hx : TagCondition I x) :
-    Tendsto (fun z : ℕ × ValuationBoundUltrafilterCarrier => (evalEqZero 1 (evalEqZero_3 F I (.inr p) z) (cMFieldProperties_2 I z.2.2.2 x)).ex F 1)
+    Tendsto (fun z : ℕ × ValuationBoundUltrafilterCarrier => (normalizedDiagPairing 1 (evalEqZero_3 F I (.inr p) z) (sampleFamily I z.2.2.2 x)).ex F 1)
       dualNumber_2 (𝓝 (r.ackMembership ⟨.inr p, 0⟩ ⟨extendCond I x, 0⟩)) :=
   (TagMatrixCondition_3.ackMembership F @h _ _).congr fun z => leAntisymmMatrixEq one_pos (eqvInProof_2 _) (extendCondEqv hx z)
 
@@ -69,9 +69,9 @@ theorem belowKill {C R : Type} {r : CardMonoCondition C R} {c₀ u : C} {pr : �
     fun y hy => by simpa only [ackMembershipIdentity, mul_neg] using h.kill y hy,
     (subBound_20 hσ b).trans (h.mass.trans_eq (ackMembershipIdentity r _ _))⟩
 
-def cMFieldProperties_11 (F : Flat) (I : Finset BinaryIndex) : Option (MatrixMatrixCarrierCarrier I) → ∀ σ : ValuationBoundUltrafilterCarrier, mvPolynomialMatrix (UniformDyadicSample I σ.2.2)
-  | none, _ => mvPolynomialMatrix.subInProof_9 _
-  | some p, σ => (cMFieldProperties_6 F I p σ).matrixGeneralLinearGroup
+def cMFieldProperties_11 (F : Flat) (I : Finset BinaryIndex) : Option (MatrixMatrixCarrierCarrier I) → ∀ σ : ValuationBoundUltrafilterCarrier, PlanarTensorFamily (UniformDyadicSample I σ.2.2)
+  | none, _ => PlanarTensorFamily.subInProof_9 _
+  | some p, σ => (cMFieldProperties_6 F I p σ).reflectLabels
 
 def elimExtendCond (I : Finset BinaryIndex) (o : Option (MatrixMatrixCarrierCarrier I)) : SubmoduleFinrankBoundCondition_2 I := o.elim (extendCond I PartitionPath.zero) .inr
 
@@ -80,30 +80,30 @@ theorem valuationBoundFilter (I : Finset BinaryIndex) :
   (tendstoGtValuationBound_2.eventually_ge_atTop #I).mono fun _ => UniformDyadicSample.nonempty_of_isPushforward
 
 theorem valuationBoundFilter_4 : IdealMembershipCondition (valuationBound_6 : Filter ValuationBoundUltrafilterCarrier) (cMFieldProperties_11 F I)
-  | none => ⟨0, .of_forall fun _ => by simp [cMFieldProperties_11, mvPolynomialMatrix.idealMembership, mvPolynomialMatrix.subInProof_9]⟩
-  | some p => by simpa only [cMFieldProperties_11, mvPolynomialMatrix.iSupCongrEuclideanSpaceEq] using valuationBoundFilter_2 p
+  | none => ⟨0, .of_forall fun _ => by simp [cMFieldProperties_11, PlanarTensorFamily.labelRadius, PlanarTensorFamily.subInProof_9]⟩
+  | some p => by simpa only [cMFieldProperties_11, PlanarTensorFamily.iSupCongrEuclideanSpaceEq] using valuationBoundFilter_2 p
 
 theorem valuationBoundGtCMFieldProperties (hm : ExpMulCondition F F') (hF' : F'.IsPositivelyHomogeneous) :
     IocEvalIffCondition F (valuationBound_6 : Filter ValuationBoundUltrafilterCarrier) (cMFieldProperties_11 F' I)
-      fun (_ : Unit) σ => mvPolynomialMatrix.subInProof_9 (UniformDyadicSample I σ.2.2) := by
+      fun (_ : Unit) σ => PlanarTensorFamily.subInProof_9 (UniformDyadicSample I σ.2.2) := by
   intro c _
   refine ⟨1, fun η hη => ?_⟩
   filter_upwards [tendstoGtValuationBound_2.eventually_ge_atTop #I] with σ hσ
   have := UniformDyadicSample.nonempty_of_isPushforward hσ
   cases c with
   | none =>
-    exact (leAntisymmMatrixEq one_pos (mvPolynomialMatrix.evalIff_14 η) (mvPolynomialMatrix.evalIff_14 η)).trans_le
+    exact (leAntisymmMatrixEq one_pos (PlanarTensorFamily.evalIff_14 η) (PlanarTensorFamily.evalIff_14 η)).trans_le
       (oneIdentity_13 F zero_le_one 1).le
   | some p =>
     rw [cMFieldProperties_11, ← evalIffIdentity_10, transposeIdentityMatrixEq hm]
     refine (shiftUnfoldLe one_pos (evalIffEqZero hF' hη.1.le _ hσ).le _).trans ?_
-    exact (leAntisymmMatrixEq one_pos (eqvInProof_2 _) (eqvEEqv (mvPolynomialMatrix.evalIff_14 η))).trans_le
+    exact (leAntisymmMatrixEq one_pos (eqvInProof_2 _) (eqvEEqv (PlanarTensorFamily.evalIff_14 η))).trans_le
       (oneIdentity_13 F' zero_le_one 1).le
 
 theorem eqvInProof_31 (c : Option (MatrixMatrixCarrierCarrier I)) (z : ℕ × ValuationBoundUltrafilterCarrier) :
     (cMFieldProperties_4 F I (elimExtendCond I c) z).Eqv (injectiveEqAlgebraMap (cMFieldProperties_11 F I) c z) := by
   cases c with
-  | none => exact eqvE (extendCondAevalIff_4 z) (eqvInProof (mvPolynomialMatrix.evalIff_14 _))
+  | none => exact eqvE (extendCondAevalIff_4 z) (eqvInProof (PlanarTensorFamily.evalIff_14 _))
   | some p => rw [injectiveEqAlgebraMap, cMFieldProperties_11, ← evalIffIdentity_10]; exact eqvInProof_2 _
 
 private theorem DualNumberFilterCondition.inrExtendCond_3 (hm : ExpMulCondition F F') (hF' : F'.IsPositivelyHomogeneous) (h : DualNumberFilterCondition F F' I r)
@@ -123,7 +123,7 @@ theorem DualNumberFilterCondition.extendCondEqExp (hm : ExpMulCondition F F') (h
   let r' : CardMonoCondition (Option (MatrixMatrixCarrierCarrier I)) Unit :=
     r.pull (Tag.tagInProof (elimExtendCond I)) (Tag.tagInProof fun _ => extendCond I PartitionPath.zero)
   have hrk : TagMatrixCondition_3 F (A := fun z : ℕ × ValuationBoundUltrafilterCarrier => UniformDyadicSample I z.2.2.2) dualNumber_2 1
-      (injectiveEqAlgebraMap (cMFieldProperties_11 F' I)) (fun _ _ => mvPolynomialMatrix.subInProof_9 _) r' :=
+      (injectiveEqAlgebraMap (cMFieldProperties_11 F' I)) (fun _ _ => PlanarTensorFamily.subInProof_9 _) r' :=
     TagMatrixCondition_3.congr F one_pos (TagMatrixCondition_3.pull F @h (elimExtendCond I) fun _ : Unit => extendCond I PartitionPath.zero)
       (fun c => .of_forall (eqvInProof_31 c)) fun _ => .of_forall extendCondAevalIff
   have below : ∀ c, r'.TagMatrixCondition c none := by
@@ -153,7 +153,7 @@ theorem elimEqExp_2 {C R κ ρ : Type} [Fintype κ] [Fintype ρ] [DecidableEq ρ
         + Fintype.card ρ := by
   rw [r.tagIdentity, r.tagIdentity, Sum.comp_elim, Matrix.transpose_fromCols, Matrix.transpose_transpose,
     Matrix.transpose_one] at h
-  simpa only [Function.comp_def, Tag.existsCharZeroIsAlgClosed, neg_zero] using h
+  simpa only [Function.comp_def, Tag.neg, neg_zero] using h
 
 theorem cIdentity_30 {c : SubmoduleFinrankBoundCondition_2 I} {g : ℝ → ℝ}
     (h : c = extendCond I PartitionPath.zero ∨ ∃ x b, TagCondition I x ∧ 0 < valuationBound_22 I x ∧ c = inrExtendCond_2 I x (g b)) :

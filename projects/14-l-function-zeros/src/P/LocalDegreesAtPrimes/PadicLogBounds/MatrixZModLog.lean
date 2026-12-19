@@ -2,7 +2,7 @@ module
 
 public import P.BinaryFormInterpolation.NodeTaylorMatrices.SumIdentity
 public import P.LocalDegreesAtPrimes.PadicLogBounds.RangeFilter
-public import P.RationalPointApproximation.TruncationBounds.ZilberPinkHeightsIdentity
+public import P.RationalPointApproximation.TruncationBounds.NodeInjInjectiveNodeDataNodeRank
 public import P.LocalDegreesAtPrimes.FinrankAndSaturationBounds.IsSaturatedLeMatrix
 
 @[expose] public section
@@ -43,7 +43,7 @@ theorem matrixZModBound_9 (d : ArakelovDegree A) {a : ℕ} (ha : 1 ≤ a) (hu : 
     ((2 * (n : ℕ) + 1 - (n : ℕ) / k : ℕ) : ℝ) * F.E.matrixZMod (k * (2 * F.intermediateFieldFrame) - n) * Real.log a +
         F.E.matrixZMod (k * (2 * F.intermediateFieldFrame) - n) * ∑ m ∈ (Finset.range n).filter (fun m => F.mvPolynomialNeZero_3 c m ≠ F.mvPolynomialNeZero_3 c n),
           Real.log |((F.node (F.mvPolynomialNeZero_3 c n) - F.node (F.mvPolynomialNeZero_3 c m) : ℤ) : ℝ)| -
-        ∑ v, Real.log |((F.u a (F.mvPolynomialNeZero_3 c n) v : ℤ) : ℝ)| * F.zilberPinkHeightsIdentity v n ≤
+        ∑ v, Real.log |((F.u a (F.mvPolynomialNeZero_3 c n) v : ℤ) : ℝ)| * F.nodeRank v n ≤
       F.E.matrixZMod (k * (2 * F.intermediateFieldFrame) - n) * Real.log (F.rangeFilter_28 a c n) +
         A.globalImageDefect (monomialRow (F.mvPolynomialEqAeval a (F.mvPolynomialNeZero_3 c n)) (k * (2 * F.intermediateFieldFrame) - n)) (F.E.sections (k * (2 * F.intermediateFieldFrame) - n)) := by
   have he1 : 1 ≤ k * (2 * F.intermediateFieldFrame) - (n : ℕ) := by have := n.2; omega
@@ -56,22 +56,22 @@ theorem matrixZModBound_9 (d : ArakelovDegree A) {a : ℕ} (ha : 1 ≤ a) (hu : 
     F.E.toData.isSaturatedEqMatrixZMod _
   have hlu : ∀ v, 0 ≤ Real.log |((F.u a (F.mvPolynomialNeZero_3 c n) v : ℤ) : ℝ)| := fun v =>
     Real.log_nonneg (by exact_mod_cast Int.one_le_abs (hu _ v))
-  have hcvImpl : ∀ v, ((2 * F.intermediateFieldFrame : ℕ) : ℝ) * F.E.matrixZMod (k * (2 * F.intermediateFieldFrame) - n) - F.zilberPinkHeightsIdentity v n ≤ cc v := fun v => by
+  have hcvImpl : ∀ v, ((2 * F.intermediateFieldFrame : ℕ) : ℝ) * F.E.matrixZMod (k * (2 * F.intermediateFieldFrame) - n) - F.nodeRank v n ≤ cc v := fun v => by
     have h := hc1 v
     rw [F.arrIdentityIdentity v, hρ] at h
-    simp only [NodeInjInjectiveNodeData.zilberPinkHeightsIdentity]
+    simp only [NodeInjInjectiveNodeData.nodeRank]
     rw [hρ]
     push_cast
     linarith
   have hsum : ∑ v, Real.log |((F.u a (F.mvPolynomialNeZero_3 c n) v : ℤ) : ℝ)| *
-      (((2 * F.intermediateFieldFrame : ℕ) : ℝ) * F.E.matrixZMod (k * (2 * F.intermediateFieldFrame) - n) - F.zilberPinkHeightsIdentity v n) ≤
+      (((2 * F.intermediateFieldFrame : ℕ) : ℝ) * F.E.matrixZMod (k * (2 * F.intermediateFieldFrame) - n) - F.nodeRank v n) ≤
       A.globalImageDefect (monomialRow (F.mvPolynomialEqAeval a (F.mvPolynomialNeZero_3 c n)) (k * (2 * F.intermediateFieldFrame) - n)) (F.E.sections (k * (2 * F.intermediateFieldFrame) - n)) := by
     refine le_trans (Finset.sum_le_sum fun v _ => mul_le_mul_of_nonneg_left (hcvImpl v) (hlu v)) ?_
     simpa only [nodeZModEq] using hc3
   have hsplit : ∑ v, Real.log |((F.u a (F.mvPolynomialNeZero_3 c n) v : ℤ) : ℝ)| *
-      (((2 * F.intermediateFieldFrame : ℕ) : ℝ) * F.E.matrixZMod (k * (2 * F.intermediateFieldFrame) - n) - F.zilberPinkHeightsIdentity v n) =
+      (((2 * F.intermediateFieldFrame : ℕ) : ℝ) * F.E.matrixZMod (k * (2 * F.intermediateFieldFrame) - n) - F.nodeRank v n) =
       ((2 * F.intermediateFieldFrame : ℕ) : ℝ) * F.E.matrixZMod (k * (2 * F.intermediateFieldFrame) - n) * ∑ v, Real.log |((F.u a (F.mvPolynomialNeZero_3 c n) v : ℤ) : ℝ)| -
-        ∑ v, Real.log |((F.u a (F.mvPolynomialNeZero_3 c n) v : ℤ) : ℝ)| * F.zilberPinkHeightsIdentity v n := by
+        ∑ v, Real.log |((F.u a (F.mvPolynomialNeZero_3 c n) v : ℤ) : ℝ)| * F.nodeRank v n := by
     rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
     exact Finset.sum_congr rfl fun v _ => by ring
   rw [logIdentity_154 F ha hu c n]
@@ -82,7 +82,7 @@ def matrixZModLog (a n : ℕ) (w : Fin k) : ℝ :=
   ((2 * n + 1 - n / k : ℕ) : ℝ) * F.E.matrixZMod (k * (2 * F.intermediateFieldFrame) - n) * Real.log a +
     ((n : ℝ) / k - 1) * F.E.matrixZMod (k * (2 * F.intermediateFieldFrame) - n) * F.submoduleRatFunc w -
     ∑ v ∈ Finset.univ.erase w, (Real.log a + Real.log |((F.node w - F.node v : ℤ) : ℝ)| +
-      1 / |((F.node w - F.node v : ℤ) : ℝ)|) * F.zilberPinkHeightsIdentity v n
+      1 / |((F.node w - F.node v : ℤ) : ℝ)|) * F.nodeRank v n
 
 theorem matrixZModBound_5 (d : ArakelovDegree A) {a : ℕ} (ha : 1 ≤ a) (hu : ∀ w v, F.u a w v ≠ 0) (c : Fin k)
     (n : Fin (k * (2 * F.intermediateFieldFrame))) :
@@ -115,9 +115,9 @@ theorem matrixZModBound_5 (d : ArakelovDegree A) {a : ℕ} (ha : 1 ≤ a) (hu : 
         exact ⟨⟨h1, fun e => hyw (h3.symm.trans e)⟩, h3⟩
     rw [hcard]
     exact mul_le_mul_of_nonneg_right (F.subLeRange c n y) hl
-  have hii : ∑ v, Real.log |((F.u a w v : ℤ) : ℝ)| * F.zilberPinkHeightsIdentity v n ≤
+  have hii : ∑ v, Real.log |((F.u a w v : ℤ) : ℝ)| * F.nodeRank v n ≤
       ∑ v ∈ Finset.univ.erase w, (Real.log a + Real.log |((F.node w - F.node v : ℤ) : ℝ)| +
-        1 / |((F.node w - F.node v : ℤ) : ℝ)|) * F.zilberPinkHeightsIdentity v n := by
+        1 / |((F.node w - F.node v : ℤ) : ℝ)|) * F.nodeRank v n := by
     rw [← Finset.add_sum_erase _ _ (Finset.mem_univ w)]
     have h1 : F.u a w w = 1 := by simp [NodeInjInjectiveNodeData.u]
     rw [h1]

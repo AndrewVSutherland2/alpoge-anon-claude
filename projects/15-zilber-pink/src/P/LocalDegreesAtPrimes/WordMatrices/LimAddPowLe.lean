@@ -68,7 +68,7 @@ theorem tendstoGtMatrix_13 (h : l.WordCondition) (hS : ∀ J, A.IsStepGenerated 
   have e : R.U (mvPolynomialPolynomial_2 φ (intermediateFieldGt S hS)) = R.C.scale (-φ) (R.U (intermediateFieldGt S hS)) := R.hEqInProof_6 φ _
   rw [supLeMonoEq R, e] at lim
   refine lim.congr fun J => congrArg (· / σ.u J) ((equivFinEquivEq d J).trans ?_)
-  refine submoduleSystemSubEq d ((Equiv.refl _).sumCongr (Fintype.equivFin Unit))
+  refine rationalMapDegreeDefect_reindex d ((Equiv.refl _).sumCongr (Fintype.equivFin Unit))
     (submoduleSystemDirectSumSubmodules (l.word J) (hS J)) (fun x => ?_) ?_
   · change _ ∧ _ ↔ _ ∧ _
     exact and_congr Iff.rfl iffSub

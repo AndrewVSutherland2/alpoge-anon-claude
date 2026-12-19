@@ -46,14 +46,14 @@ theorem selCon (ballLtDim : PrimeMvPolynomialCondition_5) (tor : H.TorsionPoints
       1 + (u.j z.1.1 ^ ε.1 - 1) • D.natDegreeNeEval_2 D.y₀ + (u.j z.1.1 ^ (-ε.1) - 1) • D.pm D.y₀ := ⟨-1, fun σ h z a c m => by
     simpa using cyc p u (Nat.not_dvd_of_pos_of_lt c0 (by omega)) (matrixInProof_113 ▸ one.mono (hTopDualNumber.trans expLeNorm)) σ h z a c m⟩
   have e₀ : realInProof_3 = (-ε) • I • comapIdentity D.y₀ := by
-    obtain ⟨-, ρ, mk, residueEqZero, a⟩ := t₀
+    obtain ⟨-, ρ, mk, argumentInProof_503, a⟩ := t₀
     obtain ⟨p1, p2, p3Impl, primrecGtPair, primrecGt⟩ := continuousLinearMapProj h₀.1
     have f := fun σ h => cyc σ h _ _ (aevalIdentity_207 σ) (mk σ h)
     have m1 := fun i j => coeffIffRange _ (expLeNorm (hK i j).1)
     have prodEqMul := fun i j => coeffIffRange _ (expLeNorm (hK i j).2)
-    have w1Impl := wt starIdentity_2 u residueEqZero _ ε m1 fun σ h => by simp only [f σ h, mul_add, mul_smul_comm, p1, p2, mul_one]; module
-    have w2Impl := wt starIdentity_2 u residueEqZero _ (-ε) prodEqMul fun σ h => by simp only [f σ h, mul_add, mul_smul_comm, p3Impl, primrecGtPair, mul_one]; module
-    have submoduleExpSym := wt starIdentity_2 u residueEqZero (1 - D.natDegreeNeEval_2 D.y₀ - D.pm D.y₀) 0 (fun i j => sub_mem (sub_mem (by
+    have w1Impl := wt starIdentity_2 u argumentInProof_503 _ ε m1 fun σ h => by simp only [f σ h, mul_add, mul_smul_comm, p1, p2, mul_one]; module
+    have w2Impl := wt starIdentity_2 u argumentInProof_503 _ (-ε) prodEqMul fun σ h => by simp only [f σ h, mul_add, mul_smul_comm, p3Impl, primrecGtPair, mul_one]; module
+    have submoduleExpSym := wt starIdentity_2 u argumentInProof_503 (1 - D.natDegreeNeEval_2 D.y₀ - D.pm D.y₀) 0 (fun i j => sub_mem (sub_mem (by
       rw [one_apply]; split_ifs; exacts [one_mem _, zero_mem _]) (m1 i j)) (prodEqMul i j)) fun σ h => by
         simp only [f σ h, mul_add, mul_smul_comm, sub_mul, p1, p2, p3Impl, primrecGtPair, mul_one, one_mul, zpow_zero]; module
     apply L.injectiveLieAlgebra (connectedComponentIn_subset _ _ h₀.1)
@@ -67,12 +67,12 @@ theorem selCon (ballLtDim : PrimeMvPolynomialCondition_5) (tor : H.TorsionPoints
   · rw [← e₀]
     exact con p u e.w AevalIffMatrixCondition Q _ y realInProof_3 θ (by omega) (by rw [matrixInProof_113]; exact one.1) (coeffIffRange _ (idealMvPolynomial _ (.inr rfl))) finrankEqSubmodule starIdentity_2 q ⟨i, ch⟩
       (evalEqZero_7 finrankEqSubmodule (by rw [matrixInProof_113]; exact valuationLtOne p _ (fun d => nd ((d.mul_left _).mul_right _)) ⟨one.1, fun a h => one.2 a (l1 h)⟩)) t₀ t
-  · obtain ⟨-, ρ, mk, residueEqZero, a⟩ := t
+  · obtain ⟨-, ρ, mk, argumentInProof_503, a⟩ := t
     obtain ⟨x, x1, x2Impl⟩ := PadicFrobenius.coeffEqOne k'
     have s : u.G {x} ⊆ u.G ∅ := fun σ h => ⟨h.1, h.2.1, fun _ h => absurd h (Finset.notMem_empty _)⟩
     rw [← a]
-    exact starIdentity_2.loc u {x} ρ Q ⟨vanishingIdealIff u x1, residueEqZero.2.1, fun σ h τ h' => residueEqZero.2.2.1 σ (s h) τ (s h'), fun η h =>
-      let ⟨b, b1Impl, b2Impl⟩ := residueEqZero.2.2.2 η h; ⟨b, b1Impl, fun σ h => b2Impl σ (s h)⟩⟩
+    exact starIdentity_2.loc u {x} ρ Q ⟨vanishingIdealIff u x1, argumentInProof_503.2.1, fun σ h τ h' => argumentInProof_503.2.2.1 σ (s h) τ (s h'), fun η h =>
+      let ⟨b, b1Impl, b2Impl⟩ := argumentInProof_503.2.2.2 η h; ⟨b, b1Impl, fun σ h => b2Impl σ (s h)⟩⟩
       fun σ h => v σ _ (x2Impl σ (h.2.2 x (Finset.mem_singleton_self _))) (mk σ (s h))
 
 end PureShimura.PadicPlaces.A

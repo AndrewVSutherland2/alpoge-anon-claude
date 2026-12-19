@@ -2,7 +2,7 @@ import Mathlib
 import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.ExplicitFormulaBounds.IsGreatestIsSquare
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace IicPrimeCardCondition
 
 open NumberField IsDedekindDomain
@@ -57,4 +57,4 @@ theorem iicLeLog_5 (a N : ℕ) (ha : 2 ≤ a) :
 end
 
 end IicPrimeCardCondition
-end DeductionImpl
+end ClassFieldTheory

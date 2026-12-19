@@ -18,7 +18,7 @@ theorem fMembership_47 (h : D.OpensDifferentiableAtToMulData f) (m : ∀ i, (θ 
     ((pi_norm_le_iff_of_nonneg (by positivity)).2 fun i => (e i x hx).trans (mul_le_mul ((le_abs_self _).trans
       (Finset.single_le_sum (f := fun i => |B i|) (fun _ _ => abs_nonneg _) (Finset.mem_univ i))) (pow_le_pow_right₀ (logBound_2 x)
         (Finset.single_le_sum (fun _ _ => Nat.zero_le _) (Finset.mem_univ i))) (by positivity) (by positivity)))) j) c0
-theorem uniformMordellCountSharpEqRoot {r₀ l : ℝ} {𝒜 : Set (FlipCondition D.n ℚ)} (tendstoGtAtTop : 0 < r₀) (l1 : 1 < l)
+theorem eventually_exists_pow_mulVec_eq {r₀ l : ℝ} {𝒜 : Set (FlipCondition D.n ℚ)} (tendstoGtAtTop : 0 < r₀) (l1 : 1 < l)
     (comapIffValuation : ∀ r ≥ r₀, fromBlocksIdentity D p (l * r) ⊆ ⋃ a ∈ 𝒜, (matrixInProof_4 a).mulVec '' fromBlocksIdentity D p r) :
     ∀ y ∈ D.X, ∀ᶠ m : ℕ in atTop, ∃ w ∈ 𝒜 ^ m, ∃ x ∈ fromBlocksIdentity D p r₀, matrixInProof_4 w *ᵥ x = y := by
   have k : ∀ m : ℕ, ∀ y ∈ fromBlocksIdentity D p (l ^ m * r₀), ∃ w ∈ 𝒜 ^ m, ∃ x ∈ fromBlocksIdentity D p r₀, matrixInProof_4 w *ᵥ x = y := fun m => by
@@ -49,7 +49,7 @@ theorem expBound_7 (cn : AutomorphicForms.BasisAevalIdentityCondition) (matrixId
   have aevalMemSubmodule := fun g (h : SubsemiringDepSubringCondition D g) => GaloisActionOnPoints.K.comapIdentity_6 h.1
   have lieLeNorm : ∀ g, SubsemiringDepSubringCondition D g → ∀ x, matrixInProof_4 g⁻¹ *ᵥ matrixInProof_4 g *ᵥ x = x := fun g h x => by
     rw [mulVec_mulVec, mul_eq_one_comm.1 (GaloisActionOnPoints.K.matrixEqOne_35 h.1), one_mulVec]
-  have wd := uniformMordellCountSharpEqRoot ((Nat.cast_nonneg _).trans_lt n) l1 comapIffValuation
+  have wd := eventually_exists_pow_mulVec_eq ((Nat.cast_nonneg _).trans_lt n) l1 comapIffValuation
   obtain ⟨m, h1, h2⟩ := (((eventually_all_finite g1).2 fun g q => wd _ ((aevalMemSubmodule g (g2 g q)).2 p hp.1)).and
     ((eventually_all_finite q1Impl).2 fun q h => wd q (q2Impl q h).1)).exists
   choose! w w1Impl x x1 x2Impl using h1
@@ -90,7 +90,7 @@ theorem expBound_7 (cn : AutomorphicForms.BasisAevalIdentityCondition) (matrixId
   obtain ⟨c, ⟨rfl, rfl, c3Impl⟩, -, ofNatCond, ofNatCond_2⟩ := h p (sub p0)
   obtain ⟨θ₁, t1, t2, t3Impl⟩ := e1 D K k r θ B c θ' r₀ l 𝒜 n l1 a1 a2 c3Impl (fun a q => ⟨(a3 a q).1, (a3 a q).2,
     (ofNatCond_2 rfl a (s1 q)).1⟩) comapIffValuation fun x q => (h x (sub q)).imp fun d a => a.1
-  obtain ⟨Φ, mvPolynomialAeval_74, mvPolynomialInProof_1022⟩ := natDegreeEqQ D K k r θ B c θ₁ D.X _ _ _ submoduleInProof_117 (boundedDegreePolynomial D _ hp.1).2.1 t3Impl hp.1 (RelativeInequalityAt.continuousAtGt matrixIdentityEqToP ⟨rfl, rfl, c3Impl⟩ op p0 t1).2.2 r2
+  obtain ⟨Φ, mvPolynomialAeval_74, mvPolynomialInProof_1022⟩ := natDegreeEqQ D K k r θ B c θ₁ D.X _ _ _ submoduleInProof_117 (boundedDegreePolynomial D _ hp.1).2.1 t3Impl hp.1 (ConjugatesJetsAt.continuousAtGt matrixIdentityEqToP ⟨rfl, rfl, c3Impl⟩ op p0 t1).2.2 r2
   have hΦ : ∀ a, ∀ x ∈ D.X, AnalyticAtCondition_2 D (Φ a) x := fun a x q => (mvPolynomialInProof_1022 x q).elim fun d e => e.1.2.1 ▸ differentiableAtGtTop matrixIdentityEqToP (e.2 a)
   have e0 : ∀ a, EqOn (F' a) (Φ a) (fromBlocksIdentity D c.y' r₀) := fun a => (vanishingIdealEqIdeal_2 D _).2.2 _ _ op
     (inter_self (fromBlocksIdentity D c.y' r₀) ▸ (boundedDegreePolynomial D _ hp.1).2.2.1 _ hp.1 r₀) (fun y q => ⟨(h y (sub q)).elim fun d e =>
@@ -126,10 +126,10 @@ theorem expBound_7 (cn : AutomorphicForms.BasisAevalIdentityCondition) (matrixId
   · by_cases q : y ∈ Q
     · obtain ⟨d, ⟨b1Impl, b2Impl, -⟩, b3Impl, b4Impl, -⟩ := h _ (sub (z1Impl y q))
       have hvImpl := up m m.le_succ (pow_subset_pow_left s1 (v1 y q))
-      have zMod_7 := aevalMemSubmodule _ (univIdentityMemSpan _ _ hvImpl)
-      obtain ⟨e, u1, primrecGtUnpair, wittVector, u4⟩ := lamGt_3 (K := K) cn matrixIdentityEqToP ofRealIdentity zMod_7 d
+      have argumentInProof_525 := aevalMemSubmodule _ (univIdentityMemSpan _ _ hvImpl)
+      obtain ⟨e, u1, primrecGtUnpair, wittVector, u4⟩ := lamGt_3 (K := K) cn matrixIdentityEqToP ofRealIdentity argumentInProof_525 d
       have := A e fun a => mvPolynomialInProof_22 matrixIdentityEqToP (u4 _ _ _ (mvPolynomialInProof_22 matrixIdentityEqToP (b4Impl (⟨_, hvImpl⟩, a)) op (b2Impl.symm ▸ z1Impl y q) fun x t =>
-        (e0 _ t).trans (E a _ le_rfl _ hvImpl hvImpl t.1))) submoduleInProof_117 e.ok.2.1 (overEqLift cn zMod_7)
+        (e0 _ t).trans (E a _ le_rfl _ hvImpl hvImpl t.1))) submoduleInProof_117 e.ok.2.1 (overEqLift cn argumentInProof_525)
       exact ⟨e, ⟨u1.trans b1Impl, by rw [wittVector, b2Impl, z2Impl y q], this.1⟩, fun _ => by rw [primrecGtUnpair, b3Impl ⟨y, q, rfl⟩, z2Impl y q], this.2⟩
     · exact ⟨d, ⟨d1.1, d1.2.1, d3.1⟩, fun t => (q t).elim, d3.2⟩
   · have := fun a => mvPolynomialInProof_22 matrixIdentityEqToP (d2 (⟨g, s2 q⟩, a)) submoduleInProof_117 d.ok.2.1 (E a _ le_rfl g (s2 q) _)

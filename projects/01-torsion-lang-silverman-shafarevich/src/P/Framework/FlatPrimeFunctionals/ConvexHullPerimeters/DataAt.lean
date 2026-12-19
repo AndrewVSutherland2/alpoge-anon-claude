@@ -77,13 +77,13 @@ private theorem dataAtBound_2 [Nonempty Ω] [Nonempty A] {u : V} (hu : u ∈ B) 
   obtain ⟨ρ, hρ, hLamBound_4, hCStrictBound_2⟩ := univIff hs hσ' ht h
   let D := B.filter fun v => s v ≤ s u
   have hD : D.Nonempty := ⟨u, mem_filter.2 ⟨hu, le_rfl⟩⟩
-  let toLexIdentity : Finset (A ⊕ C) := univ.map Function.Embedding.inl
-  have elimPos : toLexIdentity.Nonempty := univ_nonempty.map
+  let argumentInProof_514 : Finset (A ⊕ C) := univ.map Function.Embedding.inl
+  have elimPos : argumentInProof_514.Nonempty := univ_nonempty.map
   have tell := integralIdentityBound_2 G w (fun p => y p.1 + k p.2) (κ := dataAt s B σ') (σ := ρ) (hD.product elimPos)
     (fun p hp => ?_) (D ×ˢ univ)
-  · have hvol : integralIdentity k toLexIdentity = Vleft (k ∘ .inl) := by
+  · have hvol : integralIdentity k argumentInProof_514 = Vleft (k ∘ .inl) := by
       rw [vleftEqRange, integralIdentity, Set.range_comp]
-      simp [toLexIdentity]
+      simp [argumentInProof_514]
     have hIntegralIdentityEqVleft : integralIdentity k univ = Vleft k := by rw [vleftEqRange, integralIdentity, coe_univ, Set.image_univ]
     rw [union_eq_left.2 (product_subset_product_right (subset_univ _)), integralIdentityIdentity_18 y k hD elimPos,
       integralIdentityIdentity_18 y k hD (elimPos.mono (subset_univ _)), hvol, hIntegralIdentityEqVleft] at tell

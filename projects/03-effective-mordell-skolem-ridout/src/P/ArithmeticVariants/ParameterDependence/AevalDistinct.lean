@@ -8,7 +8,7 @@ public import P.ArithmeticVariants.EtaleCoordinateSystems.SupportCoeff
 
 noncomputable section
 namespace Arithmetic.Variants.Toolkit.ParameterDependence.SystemValuationCondition
-open MvPolynomial Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.GrowthSteps Arithmetic.Variants.Toolkit.ParameterDependence.SmulModByMonicModByMonicHomApplyTheory Arithmetic.Variants.Toolkit.ParameterDependence.ConstantHAbcStatementCondition
+open MvPolynomial Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.GrowthSteps Arithmetic.Variants.Toolkit.ParameterDependence.SmulModByMonicModByMonicHomApplyTheory Arithmetic.Variants.Toolkit.ParameterDependence.Homogenization
   Arithmetic.Variants.Toolkit.ParameterDependence.LocLocalTensorTensorData
 open Fintype (card)
 

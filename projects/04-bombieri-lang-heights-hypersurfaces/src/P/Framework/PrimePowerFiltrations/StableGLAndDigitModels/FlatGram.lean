@@ -78,7 +78,7 @@ end flatInProof_16
 
 variable {W : ResidueGaussianGeometry p} {D : PrimeDigitModel W} [W.IsDense] (S : PrimePowerFiltrationSystem D) {γ γ' : ℝ → ℝ≥0} {n : ℕ}
 
-theorem iciBound {A B : MixedSampleSpace → ZMod (p ^ n)} (hE : IsUniformLocal (pairVariables A B)) : ∃ ℒ : Set W.M.F, SmulBoxMatrixInfixlData ℒ ∧
+theorem iciBound {A B : MixedSampleSpace → ZMod (p ^ n)} (hE : IsUniformLocal (pairVariables A B)) : ∃ ℒ : Set W.M.F, IsPairingAdditiveCone ℒ ∧
     (∀ {γ j}, IsWindowRangeWeight p γ → j ≤ n → S.G γ n j A ∈ ℒ ∧ S.G γ n j B ∈ ℒ) ∧
     ∀ {γ γ' j j'}, IsWindowRangeWeight p γ → IsWindowRangeWeight p γ' → j ≤ n → j' ≤ n → conePairing (S.G γ n j A) (S.G γ' n j' B) = 0 := by
   have two : IsUniformLocal fun ω α => ![A, B] α ω := by

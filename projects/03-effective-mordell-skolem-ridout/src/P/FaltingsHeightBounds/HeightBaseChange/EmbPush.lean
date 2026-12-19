@@ -233,24 +233,24 @@ private lemma additiveIdentity_2 (A : AbelianVariety F) {W : A.toOver.left.Opens
   rfl
 
 private lemma hasDerivAtGtSectionValue (A : AbelianVariety F) {emb : F →+* ℂ}
-    {W : A.toOver.left.Opens} (hW : IsAffineOpen W) (P : A.points emb) (aevalEqAlgebraMap : ℂ → A.points emb)
+    {W : A.toOver.left.Opens} (hW : IsAffineOpen W) (P : A.points emb) (argumentInProof_446 : ℂ → A.points emb)
     (hP : ⊤ ≤ (Additive.toMul P).left ⁻¹ᵁ W)
-    (hPolynomialMembership : ∀ᶠ x in 𝓝 (0 : ℂ), ⊤ ≤ (Additive.toMul (aevalEqAlgebraMap x)).left ⁻¹ᵁ W)
+    (hPolynomialMembership : ∀ᶠ x in 𝓝 (0 : ℂ), ⊤ ≤ (Additive.toMul (argumentInProof_446 x)).left ⁻¹ᵁ W)
     (hflatImpl : ∀ c : Γ(A.toOver.left, W),
-      HasDerivAt (fun x => sectionValue (Additive.toMul (aevalEqAlgebraMap x)).left W c) 0 0)
+      HasDerivAt (fun x => sectionValue (Additive.toMul (argumentInProof_446 x)).left W c) 0 0)
     {U : A.toOver.left.Opens} (s : Γ(A.toOver.left, U))
-    (hU : ⊤ ≤ (Additive.toMul (aevalEqAlgebraMap 0 - P)).left ⁻¹ᵁ U) :
-    HasDerivAt (fun x => sectionValue (Additive.toMul (aevalEqAlgebraMap x - P)).left U s) 0 0 := by
+    (hU : ⊤ ≤ (Additive.toMul (argumentInProof_446 0 - P)).left ⁻¹ᵁ U) :
+    HasDerivAt (fun x => sectionValue (Additive.toMul (argumentInProof_446 x - P)).left U s) 0 0 := by
   classical
   let Φ : PrimeSubfieldCondition_3 A hW ⊗[F] PrimeSubfieldCondition_3 A hW → ℂ → ℂ := fun y x =>
-    if hq : ⊤ ≤ (Additive.toMul (aevalEqAlgebraMap x)).left ⁻¹ᵁ W then
-      letIEmb A hW (Additive.toMul P) hP (Additive.toMul (aevalEqAlgebraMap x)) hq y else 0
+    if hq : ⊤ ≤ (Additive.toMul (argumentInProof_446 x)).left ⁻¹ᵁ W then
+      letIEmb A hW (Additive.toMul P) hP (Additive.toMul (argumentInProof_446 x)) hq y else 0
   have hΦ : ∀ y, HasDerivAt (Φ y) 0 0 := by
     intro y
     induction y using TensorProduct.inductionOn with
     | tmul a c =>
       have e : Φ (a ⊗ₜ c) =ᶠ[𝓝 0] fun x => polynomialMvPolynomial_19 A hW (Additive.toMul P) hP a *
-          sectionValue (Additive.toMul (aevalEqAlgebraMap x)).left W c := by
+          sectionValue (Additive.toMul (argumentInProof_446 x)).left W c := by
         filter_upwards [hPolynomialMembership] with x hx
         simp only [Φ, hx, ↓reduceDIte, letIEmbEqMul]
         congr 1
@@ -262,8 +262,8 @@ private lemma hasDerivAtGtSectionValue (A : AbelianVariety F) {emb : F →+* ℂ
         filter_upwards [hPolynomialMembership] with x hx
         simp only [Φ, hx, ↓reduceDIte, map_add]
       simpa using (hy.add hz).congr_of_eventuallyEq e
-  have hq0Impl : ⊤ ≤ (Additive.toMul (aevalEqAlgebraMap 0)).left ⁻¹ᵁ W := hPolynomialMembership.self_of_nhds
-  have hd0Impl := additiveIdentity_2 A hW P (aevalEqAlgebraMap 0) hP hq0Impl
+  have hq0Impl : ⊤ ≤ (Additive.toMul (argumentInProof_446 0)).left ⁻¹ᵁ W := hPolynomialMembership.self_of_nhds
+  have hd0Impl := additiveIdentity_2 A hW P (argumentInProof_446 0) hP hq0Impl
   have hz0Impl : (specOverEmb A hW _ hP _ hq0Impl).left.base (default : Spec (.of ℂ)) ∈
       (overSpecToOver_3 A hW).left ⁻¹ᵁ U := by
     have := hU (show (default : Spec (.of ℂ)) ∈ (⊤ : (Spec (.of ℂ)).Opens) from trivial)
@@ -271,7 +271,7 @@ private lemma hasDerivAtGtSectionValue (A : AbelianVariety F) {emb : F →+* ℂ
     exact this
   obtain ⟨r, hIsIntegralEqPolynomial, hr0⟩ := (isAffineOpen_top (Spec (.of (PrimeSubfieldCondition_3 A hW ⊗[F] PrimeSubfieldCondition_3 A hW))))
     |>.exists_basicOpen_le (V := (overSpecToOver_3 A hW).left ⁻¹ᵁ U) ⟨_, hz0Impl⟩ trivial
-  have hvalImpl : ∀ x (hq : ⊤ ≤ (Additive.toMul (aevalEqAlgebraMap x)).left ⁻¹ᵁ W)
+  have hvalImpl : ∀ x (hq : ⊤ ≤ (Additive.toMul (argumentInProof_446 x)).left ⁻¹ᵁ W)
       (y : Γ(Spec (.of (PrimeSubfieldCondition_3 A hW ⊗[F] PrimeSubfieldCondition_3 A hW)), ⊤)),
       sectionValue (specOverEmb A hW _ hP _ hq).left ⊤ y =
         Φ ((Scheme.ΓSpecIso _).hom y) x := by
@@ -280,7 +280,7 @@ private lemma hasDerivAtGtSectionValue (A : AbelianVariety F) {emb : F →+* ℂ
     rw [sectionValueEqScheme]
     simp only [Φ, hq, ↓reduceDIte]
     rfl
-  have hmem : ∀ x (hq : ⊤ ≤ (Additive.toMul (aevalEqAlgebraMap x)).left ⁻¹ᵁ W),
+  have hmem : ∀ x (hq : ⊤ ≤ (Additive.toMul (argumentInProof_446 x)).left ⁻¹ᵁ W),
       (⊤ ≤ (specOverEmb A hW _ hP _ hq).left ⁻¹ᵁ (Spec _).basicOpen r ↔
         Φ ((Scheme.ΓSpecIso _).hom r) x ≠ 0) := by
     intro x hq
@@ -299,11 +299,11 @@ private lemma hasDerivAtGtSectionValue (A : AbelianVariety F) {emb : F →+* ℂ
     (Spec _).basicOpen r)) b m
   dsimp only at hb
   rw [hb, ← hn, map_pow] at key
-  have e : (fun x => sectionValue (Additive.toMul (aevalEqAlgebraMap x - P)).left U s) =ᶠ[𝓝 0]
+  have e : (fun x => sectionValue (Additive.toMul (argumentInProof_446 x - P)).left U s) =ᶠ[𝓝 0]
       fun x => Φ ((Scheme.ΓSpecIso _).hom b) x / Φ ((Scheme.ΓSpecIso _).hom r) x ^ n := by
     filter_upwards [hPolynomialMembership, hNeInProof] with x hq hx
     have hm := (hmem x hq).mpr hx
-    have hd := additiveIdentity_2 A hW P (aevalEqAlgebraMap x) hP hq
+    have hd := additiveIdentity_2 A hW P (argumentInProof_446 x) hP hq
     have halg : ∀ y, sectionValue (specOverEmb A hW _ hP _ hq).left ((Spec _).basicOpen r)
         (algebraMap Γ(Spec (.of (PrimeSubfieldCondition_3 A hW ⊗[F] PrimeSubfieldCondition_3 A hW)), ⊤)
           Γ(Spec (.of (PrimeSubfieldCondition_3 A hW ⊗[F] PrimeSubfieldCondition_3 A hW)),
@@ -314,7 +314,7 @@ private lemma hasDerivAtGtSectionValue (A : AbelianVariety F) {emb : F →+* ℂ
       exact sectionValueIdentity _ (Scheme.basicOpen_le _ r) hm y
     have hs : sectionValue (specOverEmb A hW _ hP _ hq).left ((Spec _).basicOpen r)
         ((Spec _).presheaf.map (homOfLE hIsIntegralEqPolynomial).op ((overSpecToOver_3 A hW).left.app U s)) =
-        sectionValue (Additive.toMul (aevalEqAlgebraMap x - P)).left U s := by
+        sectionValue (Additive.toMul (argumentInProof_446 x - P)).left U s := by
       rw [sectionValueIdentity _ hIsIntegralEqPolynomial hm,
         sectionValueIdentity_19 _ _ _ (hm.trans (Scheme.Hom.preimage_mono _ hIsIntegralEqPolynomial)), ← hd]
       rfl
@@ -336,14 +336,14 @@ theorem embPush : AbelianVarietyToOverCondition_4 := by
   push Not at hcon
   let v' : Fin A.dim → ℂ := N.mulVec ((M : ℂ)⁻¹ • v)
   let P : A.points emb := A.levelMapImpl u N M z₀
-  let aevalEqAlgebraMap : ℂ → A.points emb := fun x => A.levelMapImpl u N M (z₀ + x • v)
-  have hSubIdentity_28 : ∀ x, aevalEqAlgebraMap x - P = u (x • v') := by
+  let argumentInProof_446 : ℂ → A.points emb := fun x => A.levelMapImpl u N M (z₀ + x • v)
+  have hSubIdentity_28 : ∀ x, argumentInProof_446 x - P = u (x • v') := by
     intro x
     change u _ - u _ = u _
     rw [smul_add, Matrix.mulVec_add, map_add, add_sub_cancel_left, smul_comm,
       Matrix.mulVec_smul]
   have hP : ⊤ ≤ (Additive.toMul P).left ⁻¹ᵁ W := hz₀.self_of_nhds
-  have hPolynomialMembership : ∀ᶠ x in 𝓝 (0 : ℂ), ⊤ ≤ (Additive.toMul (aevalEqAlgebraMap x)).left ⁻¹ᵁ W := by
+  have hPolynomialMembership : ∀ᶠ x in 𝓝 (0 : ℂ), ⊤ ≤ (Additive.toMul (argumentInProof_446 x)).left ⁻¹ᵁ W := by
     have hl : Tendsto (fun x : ℂ => z₀ + x • v) (𝓝 0) (𝓝 z₀) := by
       have : Continuous (fun x : ℂ => z₀ + x • v) := by fun_prop
       simpa using this.tendsto 0
@@ -353,7 +353,7 @@ theorem embPush : AbelianVarietyToOverCondition_4 := by
   have hL : ∀ z, L z = N.mulVec ((M : ℂ)⁻¹ • z) := fun z => by
     simp [L, Matrix.toLin'_apply, Matrix.mulVec_smul]
   have hflatImpl : ∀ c : Γ(A.toOver.left, W),
-      HasDerivAt (fun x => sectionValue (Additive.toMul (aevalEqAlgebraMap x)).left W c) 0 0 := by
+      HasDerivAt (fun x => sectionValue (Additive.toMul (argumentInProof_446 x)).left W c) 0 0 := by
     intro c
     obtain ⟨hopen, hdiff⟩ := hexpImpl.subalgebraBall W c
     have hmemS : L z₀ ∈ {z | ⊤ ≤ (Additive.toMul (u z)).left ⁻¹ᵁ W} := by
@@ -376,13 +376,13 @@ theorem embPush : AbelianVarietyToOverCondition_4 := by
     have := hg.comp_hasDerivAt_of_eq (0 : ℂ) hLogBound_36 (by simp)
     rw [hcon c] at this
     exact this
-  have hU0Impl : ⊤ ≤ (Additive.toMul (aevalEqAlgebraMap 0 - P)).left ⁻¹ᵁ U := by
+  have hU0Impl : ⊤ ≤ (Additive.toMul (argumentInProof_446 0 - P)).left ⁻¹ᵁ U := by
     rw [hSubIdentity_28, zero_smul]
     exact hexpImpl.zero_mem
   have hi : ∀ i,
       HasDerivAt (fun x : ℂ => sectionValue (Additive.toMul (u (x • v'))).left U (t i)) 0 0 := by
     intro i
-    have := hasDerivAtGtSectionValue A hW P aevalEqAlgebraMap hP hPolynomialMembership hflatImpl (t i) hU0Impl
+    have := hasDerivAtGtSectionValue A hW P argumentInProof_446 hP hPolynomialMembership hflatImpl (t i) hU0Impl
     simpa only [hSubIdentity_28] using this
   have hs : HasDerivAt (fun x : ℂ => x • v') v' 0 := by
     simpa using (hasDerivAt_id (0 : ℂ)).smul_const v'

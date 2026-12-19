@@ -151,7 +151,7 @@ theorem arrGt [IsAlgClosed k] [Algebra (ZMod p) k] [Algebra.IsAlgebraic (ZMod p)
       add_mem' := fun a b => ⟨add_mem a.1 b.1, fun t z g g' q => (congrArg₂ (· + ·) (a.2 t z g g' q) (b.2 t z g g' q)).trans (mul_add _ _ _).symm⟩
       smul_mem' := fun c f a => ⟨(R.restrictScalars k).smul_mem a.1 c, fun t z g g' q =>
         (congrArg (c * ·) (a.2 t z g g' q)).trans (mul_left_comm _ _ _)⟩ }
-  have mapDomainEqDegree : ∀ f ∈ W, T.toLinearMap f ∈ W := fun f h => ⟨⟨fun g => by
+  have argumentInProof_483 : ∀ f ∈ W, T.toLinearMap f ∈ W := fun f h => ⟨⟨fun g => by
       obtain ⟨e, a, b, c⟩ := h.1.1 (κ g)
       obtain ⟨e₁, a₁, b₁, c₁⟩ := (algebraMapIdentity_3 a).1 g
       obtain ⟨e₂, a₂, b₂, c₂⟩ := (algebraMapIdentity_3 c).1 g
@@ -182,14 +182,14 @@ theorem arrGt [IsAlgClosed k] [Algebra (ZMod p) k] [Algebra.IsAlgebraic (ZMod p)
       map_zero, zero_smul, eq_comm, sub_eq_zero] at this
     rw [← this, Finset.sum_apply]
     rfl
-  obtain ⟨N, n0, e⟩ := powEqOne_73 p (T.toLinearMap.restrict mapDomainEqDegree)
+  obtain ⟨N, n0, e⟩ := powEqOne_73 p (T.toLinearMap.restrict argumentInProof_483)
     ((fun f h => Subtype.ext (funext fun g => (coeffIffRange.ge ⟨g, rfl⟩).elim fun g₁ x =>
       (dp _ f.2.1.1 _ _ (x.symm.trans (hκ g₁).symm)).trans (congrFun (congrArg Subtype.val h) g₁))))
   refine ⟨N, n0, fun g h => du _ _ (funext fun i => ?_)⟩
-  have v : ∀ (n : ℕ) (f : W), ((T.toLinearMap.restrict mapDomainEqDegree ^ n) f).1 (g n) = f.1 (g 0) := fun n f => by
+  have v : ∀ (n : ℕ) (f : W), ((T.toLinearMap.restrict argumentInProof_483 ^ n) f).1 (g n) = f.1 (g 0) := fun n f => by
     induction n with
     | zero => rfl
-    | succ n ih => rw [pow_succ']; exact (dp _ ((T.toLinearMap.restrict mapDomainEqDegree ^ n) f).2.1.1 _ _ ((hκ _).trans (h n))).trans ih
+    | succ n ih => rw [pow_succ']; exact (dp _ ((T.toLinearMap.restrict argumentInProof_483 ^ n) f).2.1.1 _ _ ((hκ _).trans (h n))).trans ih
   have := v N ⟨(u' · i), R.algebraMap_mem ⟨_, (maxInProof_6 _).2 ⟨X i, fun _ => (aeval_X _ i).symm⟩⟩, fun t _ g g' q => congrFun q i⟩
   rwa [e] at this
 

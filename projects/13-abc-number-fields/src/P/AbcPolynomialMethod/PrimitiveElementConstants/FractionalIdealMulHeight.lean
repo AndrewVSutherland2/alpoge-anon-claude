@@ -11,7 +11,7 @@ namespace Arithmetic.Variants.MemSingletonMulMulHeightFunProdEqTheory
 open NumberField Module Height
 open scoped nonZeroDivisors
 
-namespace NumberFieldAbcStatementCondition
+namespace CommonDenominator
 
 variable {F : Type} [Field F] [NumberField F]
 
@@ -44,14 +44,14 @@ theorem isIntegralPos {ι : Type} (s : Finset ι) (x : ι → F) :
   | empty => exact ⟨1, one_ne_zero, by simp⟩
   | insert a s ha ih =>
     obtain ⟨n, hn, h⟩ := ih
-    obtain ⟨m, hm, -, charZeroSubEqZero⟩ := NumberField.exists_nat_le_mulHeight₁ (x a)
+    obtain ⟨m, hm, -, argumentInProof_395⟩ := NumberField.exists_nat_le_mulHeight₁ (x a)
     have hnatImpl : ∀ k : ℕ, IsIntegral ℤ (k : F) := fun k => by
       simpa using (isIntegral_algebraMap : IsIntegral ℤ (algebraMap ℤ F k))
     refine ⟨m * n, mul_ne_zero hm hn, fun i hi => ?_⟩
     rcases Finset.mem_insert.mp hi with rfl | hi
     · have e : ((m * n : ℕ) : F) * x i = (n : F) * ((m : F) * x i) := by push_cast; ring
       rw [e]
-      exact (hnatImpl n).mul charZeroSubEqZero
+      exact (hnatImpl n).mul argumentInProof_395
     · have e : ((m * n : ℕ) : F) * x i = (m : F) * ((n : F) * x i) := by push_cast; ring
       rw [e]
       exact (hnatImpl m).mul (h i hi)
@@ -132,9 +132,9 @@ theorem fractionalIdealEqFinrank (n : ℕ) (A : Ideal (𝓞 F)) :
   push_cast
   rw [mul_inv, inv_pow, inv_inv, div_eq_mul_inv]
 
-end NumberFieldAbcStatementCondition
+end CommonDenominator
 
-open NumberFieldAbcStatementCondition in
+open CommonDenominator in
 theorem hnElim : AllDegreesFormCondition := by
   intro hE F _ _ ι s x
   classical
@@ -208,7 +208,7 @@ theorem hnElim : AllDegreesFormCondition := by
       _ = 3 * AllDegreesForm.finrankExp F * Real.exp H := by rw [hN]; field_simp
   have hB1 : 1 ≤ 3 * AllDegreesForm.finrankExp F * Real.exp H := by
     nlinarith [Real.one_le_exp hH]
-  have differentiableOnEqExp : Real.log (3 * AllDegreesForm.finrankExp F * Real.exp H) ≤
+  have argumentInProof_397 : Real.log (3 * AllDegreesForm.finrankExp F * Real.exp H) ≤
       H + 2 * AllDegreesForm.cfInProof_2 F := by
     rw [Real.log_mul (by positivity) (by positivity), Real.log_exp]
     linarith [logLeMul_8 (F := F)]
@@ -220,13 +220,13 @@ theorem hnElim : AllDegreesFormCondition := by
     have := (hbdImpl w).1
     rw [hu0, map_zero] at this
     exact absurd this (not_le.2 (mul_pos (by linarith) (hNpos w)))
-  · refine (logBound_74 hB1 fun w => ?_).trans differentiableOnEqExp
+  · refine (logBound_74 hB1 fun w => ?_).trans argumentInProof_397
     rw [hb0Impl]
     exact (le_mul_of_one_le_right (by positivity) (hM1 w)).trans (hwu w)
   · intro i hi
     simp only [hi, dite_true]
     have hxi : (b (some ⟨i, hi⟩) : F) = u * x i := by rw [hb]; simp [z, elimInProof_116]
-    refine ⟨by rw [hxi, hb0Impl], (logBound_74 hB1 fun w => ?_).trans differentiableOnEqExp⟩
+    refine ⟨by rw [hxi, hb0Impl], (logBound_74 hB1 fun w => ?_).trans argumentInProof_397⟩
     rw [hxi, map_mul]
     have := hMle w (some ⟨i, hi⟩)
     simp only [z, elimInProof_116, Option.elim_some] at this

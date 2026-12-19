@@ -8,13 +8,13 @@ namespace MixedSiegelBounds.G
 open SiegelModularVarieties SiegelOptimalBounds SiegelOptimalBounds.G
 
 theorem arithmeticPoints_3 (p1 : IntegralClosureBounds.colIdentityMemValuationSubring) : H.MvPolynomialContainsSpecialLinear_2 (iteratedTower 20) :=
-  leMulOfPosRight p1 (Arithmetic.PointsImpl.hcardHv Arithmetic.AllDegreesForm.UniformVojtaSteps.valueNonnegUnfold _ Arithmetic.PointsImpl.towerCondition) fun Z hZImpl => by
+  leMulOfPosRight p1 (Arithmetic.ExplicitTowerBounds.hcardHv Arithmetic.AllDegreesForm.UniformVojtaSteps.valueNonnegUnfold _ Arithmetic.ExplicitTowerBounds.towerCondition) fun Z hZImpl => by
     have e : ∀ x, AbcStatement.tower 3 x = 2 ^ 2 ^ 2 ^ x := fun _ => rfl
     have hn := le_refl Z
     refine (?_ : Le 20 Z _) hZImpl
     beta_reduce
     rw [e]
-    repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.primrecGtFactorial | apply Le.max | apply Le.intermediateFieldGt | apply lamDivLeSelf) | exact Le.ackBound
+    repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.factorial | apply Le.max | apply Le.sub | apply lamDivLeSelf) | exact Le.of_le_65536
 
 theorem rBoundCardNe (h0 : OptimalSubvarieties.ThetaGaloisOrbits.submoduleField) : H.SubringNumberFieldCondition_6 := fun g M l R f =>
   have hM : M ≤ R := (rBound 95 M).trans f.1

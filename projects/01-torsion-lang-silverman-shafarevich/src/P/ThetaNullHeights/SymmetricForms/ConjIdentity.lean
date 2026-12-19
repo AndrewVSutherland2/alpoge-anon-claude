@@ -109,9 +109,9 @@ public theorem conjIdentity_16 : ValuationConditionConeCondition_2 := by
   by_cases hx0 : matrixGt rangeIoiDivisorsImage_2 col hNeIff = 0
   · left
     have hnum := hS.addLtCard
-    have he1 : e ≤ G e := (hG.valuationStrictBound_2 e).le
-    have he2Impl : e ≤ G^[2] e := hG.bLePow 2 e
-    have hPowEqLeRfl_9 : G e ≤ G^[2] e := hG.powLeSize (i := 1) (by norm_num) le_rfl
+    have he1 : e ≤ G e := (hG.lt_apply e).le
+    have he2Impl : e ≤ G^[2] e := hG.le_iterate 2 e
+    have hPowEqLeRfl_9 : G e ≤ G^[2] e := hG.iterate_mono (i := 1) (by norm_num) le_rfl
     have hz : ∀ l, AlgOfSize (G^[2] e) E.y
         ((Sum.elim w fun q : E.τ × (𝒞.θ ⊕ 𝒞.η) => aevalEqPolynomial q.1 (w q.2)) l) := by
       rintro (l | ⟨t, l⟩)
@@ -133,7 +133,7 @@ public theorem conjIdentity_16 : ValuationConditionConeCondition_2 := by
       have h2 : (e + 2) ^ 2 ≤ (e + 2) ^ (e + 2) := Nat.pow_le_pow_right (by omega) (by omega)
       nlinarith
     have hsize : k * (s + 1 + card 𝒞.θ + k) ≤ G^[2] e :=
-      hG.mulLeMax (i := 1) (x := k) (y := s + 1 + card 𝒞.θ + k) (by show k ≤ G e; omega)
+      hG.mul_le_iterate_succ (i := 1) (x := k) (y := s + 1 + card 𝒞.θ + k) (by show k ≤ G e; omega)
         (by show s + 1 + card 𝒞.θ + k ≤ G e; omega)
     have hb := boundedDegree hsize (boundedDegreeCard_27 𝓗 hS a₀ col hNeIff)
     have hNeInProof : aeval (Sum.elim w fun q : E.τ × (𝒞.θ ⊕ 𝒞.η) => aevalEqPolynomial q.1 (w q.2)) (polynomialMvPolynomial_23 𝓗 a₀ col hNeIff) ≠ 0 := by
@@ -143,7 +143,7 @@ public theorem conjIdentity_16 : ValuationConditionConeCondition_2 := by
       (funext fun t => congrFun hgen.free t) hz hb hNeInProof
     have hG3 : G (G^[2] e) ≤ G^[9] e := by
       rw [← Function.iterate_succ_apply' G 2 e]
-      exact hG.powLeSize (by norm_num) le_rfl
+      exact hG.iterate_mono (by norm_num) le_rfl
     refine ⟨H, hH0, boundedDegree hG3 boundedDegree_138, ?_⟩
     have hzeroImpl : aeval (Sum.elim x fun q : E.τ × (𝒞.θ ⊕ 𝒞.η) => v q.1 q.2) (polynomialMvPolynomial_23 𝓗 a₀ col hNeIff) = 0 :=
       (aevalEqMatrixGt 𝓗 a₀ x v col hNeIff).trans hx0

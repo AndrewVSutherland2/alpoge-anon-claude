@@ -86,7 +86,7 @@ theorem powEqAdd_8 (a t : ZmultiplesCarrier (Fin g)) : algebraicIndependentEqZer
 theorem fIdentity_15 (mvPowerSeriesPderiv : subringMvPolynomial Ω) (r₀ : r ≠ 0) (h : OpensDifferentiableAtToMulData Ω (r ^ 2 : ℕ) F) (e : ∀ a, r • a ∈ submoduleInProof_19 _ →
     algebraicIndependentEqZero (r ^ 2 : ℕ) (existsEncArr a) F = ex ((r • a).1 ⬝ᵥ (r • a).2 : ℚ) • F) : ∃ d : ℂ, F = d • isOfFinOrderEqValuationIdentity Ω r 0 := by
   obtain ⟨G, hG, rfl⟩ := existsCastNeZeroInvSmulSmul r₀ h
-  refine (mvPowerSeriesPderiv.isomorphicImpl hG fun l => fEqG_15 r₀ ?_).imp fun d hd => funext fun x => by
+  refine (mvPowerSeriesPderiv.exists_eq_smul_theta hG fun l => fEqG_15 r₀ ?_).imp fun d hd => funext fun x => by
     simp [hd, isOfFinOrderEqValuationIdentity, algebraicIndependentEqZero, valueEqZero_101, sym, ex]
   have := e ((r : ℚ)⁻¹ • zmultiplesCarrier l) ((aIdentity_9 r₀ _).symm ▸ submoduleMembership_12 l)
   rw [powIdentity_396, aIdentity_9 r₀, zmultiplesCarrierIdentity] at this

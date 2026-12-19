@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.TensorValuations.LabelSpaceGeometry.ComapSubmodule
+public import P.Framework.TensorValuations.LabelSpaceGeometry.TensorValuationComap
 import Q.WittVectorsAndTensors.TensorValuationMetrics.Module
 
 @[expose] public section
@@ -62,13 +62,13 @@ theorem matrixBound_171 [Inhabited V] {S : (∀ v, X v) → ℚ} {T : (∀ v, Y 
     (h : ∀ F : TensorValuation V, F.val (labelledTensor S id) ≤ F.val (labelledTensor T id)) {φ : MulUnusedSectionVarsTheory.DerivationConstLinOrdCases ℚ V → ℝ} (hφ : MulUnusedSectionVarsTheory.submoduleAddSubmonoid φ) :
     φ (MulUnusedSectionVarsTheory.matrixInProof_26 (push id S)) ≤ φ (MulUnusedSectionVarsTheory.matrixInProof_26 (push id T)) := by
   obtain ⟨F, hF⟩ := TensorValuation.logIdentity_8 hφ
-  have differentiableOnEqExp := h F
-  rw [hF, hF] at differentiableOnEqExp
+  have argumentInProof_397 := h F
+  rw [hF, hF] at argumentInProof_397
   obtain ⟨t, ht⟩ := Function.ne_iff.1 (pushNeZero h0 (id : V → V))
   have hT := hφ.logBound_2 _ t ht
   rcases (hφ.valueNonneg_3 (MulUnusedSectionVarsTheory.matrixInProof_26 (push id S))).eq_or_lt with hS | hS
   · linarith
-  · exact (Real.log_le_log_iff hS (by linarith)).1 differentiableOnEqExp
+  · exact (Real.log_le_log_iff hS (by linarith)).1 argumentInProof_397
 
 theorem subLeRexp [Nonempty V] {S : (∀ v, X v) → ℚ} {T : (∀ v, Y v) → ℚ} (h0 : T ≠ 0)
     (h : ∀ F : TensorValuation V, F.val (labelledTensor S id) ≤ F.val (labelledTensor T id)) (k : ℕ) :
@@ -80,11 +80,11 @@ theorem subLeRexp [Nonempty V] {S : (∀ v, X v) → ℚ} {T : (∀ v, Y v) → 
       rw [hφ.pow, hφ.pow]
       exact pow_le_pow_left₀ (hφ.valueNonneg_3 _) (matrixBound_171 h0 h hφ) k
   refine ⟨m, J, hm, hJImpl, ?_⟩
-  have evalEqFderiv : MvPolynomialSubmoduleSubgroupData J (tensorPower m (tensorPower k (push id S))) (tensorPower m (tensorPower k (push id T))) := by
+  have argumentInProof_463 : MvPolynomialSubmoduleSubgroupData J (tensorPower m (tensorPower k (push id S))) (tensorPower m (tensorPower k (push id T))) := by
     have := IsRationalTensorRestriction.mprInProof (S := R) (T := tensorPower m (tensorPower k (push id T))) hR
     rw [← hsum] at this
     exact this
-  exact (evalEqFderiv.left ((ofIsomorphicEquiv S m k).1.finrankBound.trans (((pushInProof_6 S).finrankEqSubmodule k).finrankEqSubmodule m))).right
+  exact (argumentInProof_463.left ((ofIsomorphicEquiv S m k).1.finrankBound.trans (((pushInProof_6 S).finrankEqSubmodule k).finrankEqSubmodule m))).right
     ((((pushInProof_9 T).finrankEqSubmodule k).finrankEqSubmodule m).trans (ofIsomorphicEquiv T m k).2.finrankBound)
 
 theorem MvPolynomialSubmoduleSubgroupData.detGtFromBlocks [Nonempty V] {S : (∀ v, X v) → ℚ} {T : (∀ v, Y v) → ℚ} (h0 : T ≠ 0) {N J : ℕ}

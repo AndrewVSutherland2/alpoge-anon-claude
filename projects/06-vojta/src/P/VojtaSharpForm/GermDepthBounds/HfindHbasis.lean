@@ -71,7 +71,7 @@ theorem hfindHbasis : GermCondition_14 := by
     fun L' _ _ h hg hg' => hc1 ▸ dimInProof_12 𝒢 (updateInProof_19 F 𝒢 a' X L').2.2.2.1 hHbasis hSubtypeDistinct h hX hg hg'
   have hfA : ∀ m, f m ∈ 𝒢.z.A ∧ 𝒢.z.val (f m) ≠ 0 := fun m => ⟨(hfU.2 m).1.1, (hfU.2 m).2⟩
   have hAMembership_2 : ∀ l, ξ l ∈ 𝒢.z.A ∧ 𝒢.z.val (ξ l) ≠ 0 := fun l => ⟨(hTopologicalSpaceIdentity.2 l).1.1, (hTopologicalSpaceIdentity.2 l).2⟩
-  have hValueNeZero_17 : ∀ l, ξ l ≠ 0 := fun l h => (hAMembership_2 l).2 (by rw [h]; exact valueEqZero_2 _)
+  have argumentInProof_430 : ∀ l, ξ l ≠ 0 := fun l h => (hAMembership_2 l).2 (by rw [h]; exact valueEqZero_2 _)
   have hfR : ∀ m, 𝒢.CoeffEvalCondition X hLNonneg (f m) := fun m => primesCondition_5 (by omega) ((hfU.2 m).1)
   have rationalPoint_11 : ∀ l, 𝒢.CoeffEvalCondition X hLNonneg (ξ l) := fun l => primesCondition_5 (by omega) (hTopologicalSpaceIdentity.2 l).1
   have hIsLocal_3 : ∀ b m, 𝒢.CoeffEvalCondition X L1 (u b (f m)) := fun b m =>
@@ -105,7 +105,7 @@ theorem hfindHbasis : GermCondition_14 := by
   set h : β → ι → 𝒢.K := fun b l =>
     u' b (ξ l) / ξ l - ∑ k, u' b (ξ (hMap_311 k)) / ξ (hMap_311 k) * W k l with isLocalInProof
   have hW : ∀ i l, v i (ξ l) / ξ l = ∑ k, v i (ξ (hMap_311 k)) / ξ (hMap_311 k) * W k l :=
-    fun i l => sumIdentity_283 v elimInProof_6 ξ hMap_311 hValueNeZero_17 hIsLocal_8 i l
+    fun i l => sumIdentity_283 v elimInProof_6 ξ hMap_311 argumentInProof_430 hIsLocal_8 i l
   have hIsLocal : ∀ b m, 𝒢.CoeffEvalCondition X L1 (u' b (f m)) := fun b m =>
     hL1Impl ▸ hD hLNonneg _ _ (by omega) (by omega) (hfR m) fun i => hL0Impl ▸ hSubmoduleMatrixEqBy_6.2 b i
   have hIsLocal_4 : ∀ b l, 𝒢.CoeffEvalCondition X L1 (u' b (ξ l)) := fun b l =>
@@ -195,7 +195,7 @@ theorem hfindHbasis : GermCondition_14 := by
         Sum.elim (fun m => u' b (f m) / f m) (fun p => W p.1 p.2) with hy'
       have hint : IsIntegral (Algebra.adjoin ℚ (Set.range y')) (h b l) :=
         isIntegralAdjoin_35 y' (h b l) fun O hQ hO =>
-          algebraMapMemO_7 𝒢 hsatImpl hValueNeZero_17 extInProof_5 (u' b) hMap_311 W hW O (hValuationSubringAlgebraic_2 O hQ)
+          algebraMapMemO_7 𝒢 hsatImpl argumentInProof_430 extInProof_5 (u' b) hMap_311 W hW O (hValuationSubringAlgebraic_2 O hQ)
             (fun m => hO (Sum.inl m)) (fun k l' => hO (Sum.inr (k, l'))) l
       have hμ : card (Fin N ⊕ (Fin r × ι)) ≤ a' := by
         simp only [Fintype.card_sum, Fintype.card_prod, Fintype.card_fin]
@@ -237,7 +237,7 @@ theorem hfindHbasis : GermCondition_14 := by
     have hAlgebraMapIdentity_112 : ∀ g ∈ 𝒢.z.A, (w (𝒢.z.val g) ≤ 1 ↔ algebraMap 𝒢.K (AlgebraicClosure 𝒢.K) g ∈ O) :=
       fun g hg => (hO g hg).1
     have hh1Impl : ∀ b, w (𝒢.z.val (h b l)) ≤ 1 := fun b =>
-      (hAlgebraMapIdentity_112 _ (hHMemR b l).1).mpr (algebraMapMemO_7 𝒢 hsatImpl hValueNeZero_17 extInProof_5 (u' b) hMap_311 W hW O 𝒲.nat
+      (hAlgebraMapIdentity_112 _ (hHMemR b l).1).mpr (algebraMapMemO_7 𝒢 hsatImpl argumentInProof_430 extInProof_5 (u' b) hMap_311 W hW O 𝒲.nat
         (fun m => (hAlgebraMapIdentity_112 _ (hMulBound_24 b m).1).mp (hgb b m)) (fun k l' => (hAlgebraMapIdentity_112 _ (extInProof_6 k l').1).mp (hsizeInProof_2 k l'))
         l)
     rw [hGInProof_3]

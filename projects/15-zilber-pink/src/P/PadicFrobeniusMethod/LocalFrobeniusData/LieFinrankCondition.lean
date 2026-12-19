@@ -1,4 +1,4 @@
-import P.PadicFrobeniusMethod.LocalFrobeniusData.OverSubringCondition
+import P.PadicFrobeniusMethod.LocalFrobeniusData.IsCongruenceStep
 
 set_option autoImplicit false
 noncomputable section

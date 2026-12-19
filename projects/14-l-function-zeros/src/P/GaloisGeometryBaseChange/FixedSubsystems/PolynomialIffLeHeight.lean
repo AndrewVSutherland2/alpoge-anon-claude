@@ -212,7 +212,7 @@ theorem powLeLog_20 {R δ : ℝ} (hR : 1 ≤ R) (hδ : 0 < δ) (hLe_58 : δ ≤ 
     have h3 : Real.log 3 ≤ ℓ := by
       rw [← hℓ]
       exact Real.log_le_log (by norm_num) (by linarith)
-    have existsDenCast : (k : ℝ) * Real.log 2 ≤ 3 * ℓ := by nlinarith
+    have argumentInProof_398 : (k : ℝ) * Real.log 2 ≤ 3 * ℓ := by nlinarith
     linarith
   refine ⟨hAddLePmin, hCoeffEqNormPosIff, ?_⟩
   have := mul_le_mul hk2Impl hPowBound_81 hCoeffEqNormPosIff (by linarith)

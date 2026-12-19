@@ -71,7 +71,7 @@ theorem finrankEqSubmodule (normedFieldEqNorm : cardOnePoint) (a : f ∈ T.aeval
   simp only [map_mul, map_pow, map_natCast, div_pow, pow_mul]; field_simp
 theorem mvPolynomialEqAeval (k : m.Pt V y) (u : V.valuation (T.ev y e) = 1) (l : γ ∈ m.Γ) (n : γ ∉ A) : V.valuation (T.ev y (T.ρ γ e)) < 1 := by
   rw [← valuationIdentity_26 u, ← map_mul]
-  refine aevalEqZero_2 G S.valuationLtIsAlgebraic (mul_mem (constantZeroImpl S.mem) (mvPowerSeries_11 l S.mem)) (fun a b => ?_) k
+  refine aevalEqZero_2 G S.valuationLtIsAlgebraic (mul_mem (mem_B_bot_of_mem_B S.mem) (mvPowerSeries_11 l S.mem)) (fun a b => ?_) k
   rw [map_mul, map_mul, ← mulIdentity_26]
   by_cases c : a ∈ A
   exacts [qNeAeval (wMembership_2 S.valuationLtIsAlgebraic (mvPowerSeries_11 b S.mem)) (S.off _ (mul_mem b l) fun z => n ((A.mul_mem_cancel_left c).1 z)),
@@ -143,10 +143,10 @@ theorem aevalDistinct_2 (finrankEqProd : PtsTailGtCondition) (c : OverValuationC
   obtain ⟨l, l1, l2Impl⟩ := c.2.1
   obtain ⟨N, h, k⟩ := finrankEqProd T m m V p _ _ r r G G R R l l1 I ⟨_, arithmeticMemR G l I⟩ rfl (r ⟨u, u1⟩ / r ⟨v, v1⟩) fun O o _ _ => by
     letI := r.toAlgebra
-    obtain ⟨P, colIdentityMemValuationSubring, BinaryPolynomialImpl⟩ := (m.valuationBound_12.1 a).2
+    obtain ⟨P, colIdentityMemValuationSubring, argumentInProof_136⟩ := (m.valuationBound_12.1 a).2
     refine distLeAdd.T.fMemO (R := m.A V ⊤) ⟨P, colIdentityMemValuationSubring, (map_eq_zero i).1 ((Polynomial.hom_eval₂ P r i _).trans ?_)⟩ O o
     rw [z, e1, ← Polynomial.hom_eval₂, realInProof_37, RingHom.comp_apply, Polynomial.hom_eval₂]
-    exact (congrArg (fun y => w.valuation (T.ι y)) BinaryPolynomialImpl).trans_lt (by simp)
+    exact (congrArg (fun y => w.valuation (T.ι y)) argumentInProof_136).trans_lt (by simp)
   have b := pow_mem (arithmeticMemR G l I) (N + 1)
   obtain ⟨n, t⟩ := valuationEqOne_100 (T.ev x : T.R →+* ℂ) (fun n => m.vMembership c.1.1 _ (m.gamMemTop b n)) (by simp [l2Impl])
   refine ⟨_, _, m.gamMemTop h.2 (n + j), _, m.gamMemTop b n, matrixGam _ _, t, ?_⟩

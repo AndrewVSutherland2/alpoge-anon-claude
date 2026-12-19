@@ -24,10 +24,10 @@ def zMod_8 : (((∀ v, X₀ v) × (B → Z₀) × (B → W₀)) × (∀ v, X v) 
   right_inv _ := rfl
 
 theorem arithmeticActionGt :
-    IsRationalTensorRestriction (tensorKroneckerProduct (tensorKroneckerProduct (mvPolynomialIffAeval_2 T₀ fun _ => True) (arithmeticActionImpl t T))
+    IsRationalTensorRestriction (tensorKroneckerProduct (tensorKroneckerProduct (mvPolynomialIffAeval_2 T₀ fun _ => True) (liftedTensor t T))
             (integralInProof (X := fun (_ : Z₀) _ => PriorityBleLeOfBleEqTrueBleClass t × PostCarrier t) fun _ => evalIdentity_2 t V ∅))
       (tensorKroneckerProduct (evalIdentity_2 t V ∅) (submoduleMembership_2 t T T₀)) := by
-  unfold mvPolynomialIffAeval_2 arithmeticActionImpl evalIdentity_2 submoduleMembership_2
+  unfold mvPolynomialIffAeval_2 liftedTensor evalIdentity_2 submoduleMembership_2
   rw [integralEqProd (fun (_ : Z₀) => elimElimCondition t V ∅)]
   simp only [mulIdentity_84]
   refine mulSumSumComm ((zMod_8 t).trans (toFunInvFun_5 t

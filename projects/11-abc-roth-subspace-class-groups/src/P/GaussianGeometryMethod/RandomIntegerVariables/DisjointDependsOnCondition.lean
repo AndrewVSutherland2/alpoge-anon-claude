@@ -54,7 +54,7 @@ theorem disjointCondition : DisjointCondition_2 := by
 private theorem measureLeExp_8 {α τ : Type} [MeasurableSpace α] [DiscreteMeasurableSpace α]
     [Countable α] [Fintype τ] (μ : Measure (α × (τ → ℤ))) [IsProbabilityMeasure μ] (w N : τ → ℝ)
     (hN : ∀ β, 0 ≤ N β) :
-    fderivEqAdd (((Measure.pi fun β => measureInProof_4 (w β)).prod μ).map fun c => (c.1 + c.2.2, c.2))
+    tvDist (((Measure.pi fun β => measureInProof_4 (w β)).prod μ).map fun c => (c.1 + c.2.2, c.2))
              ((Measure.pi fun β => measureInProof_4 (w β)).prod μ) ≤
       (∑ β, 2 * N β / Real.exp (w β)) + μ.real {v | ∃ β, N β < |(v.2 β : ℝ)|} := by
   refine prodLeReal (Measure.pi fun β => measureInProof_4 (w β)) (Measure.pi fun β => measureInProof_4 (w β)) μ

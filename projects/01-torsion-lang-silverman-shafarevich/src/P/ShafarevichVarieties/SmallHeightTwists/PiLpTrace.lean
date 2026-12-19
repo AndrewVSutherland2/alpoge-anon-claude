@@ -16,7 +16,7 @@ theorem weierstrassPIdentity : Module.Finite ℤ (M K g) ∧ finrank ℤ (M K g)
   obtain ⟨i, hi⟩ := Function.ne_iff.1 ((map_ne_zero_iff j inj).2 x0)
   obtain ⟨σ, h⟩ := exists_conjugate_one_le_norm hi
   exact h.trans (PiLp.norm_apply_le (Q K g x) (σ, i))
-theorem up (φ : Fin n → K) {B : ℝ} (constantZeroImpl : 0 ≤ B) (h : ∀ (ι : L →+* ℂ) i, ‖ι (G K g φ i)‖ ≤ B) : ‖Q K g φ‖ ≤ (finrank ℚ L * n : ℕ) * B := by
+theorem up (φ : Fin n → K) {B : ℝ} (argumentInProof_141 : 0 ≤ B) (h : ∀ (ι : L →+* ℂ) i, ‖ι (G K g φ i)‖ ≤ B) : ‖Q K g φ‖ ≤ (finrank ℚ L * n : ℕ) * B := by
   refine (pow_le_pow_iff_left₀ (norm_nonneg _) (by positivity) two_ne_zero).1 ?_
   rw [PiLp.norm_sq_eq_of_L2, mul_pow]
   refine (Finset.sum_le_card_nsmul _ _ (B ^ 2) fun q _ => pow_le_pow_left₀ (norm_nonneg _) (h q.1 q.2) 2).trans ?_
@@ -69,9 +69,9 @@ theorem fin {r : ℕ} (c : ℕ → ℝ) (l : finrank ℚ L ≤ r) (b : Basis (Fi
       ∀ B : ℝ, (∀ (ι : L →+* ℂ) i, ‖ι (G K g φ i)‖ ≤ B) → |(Algebra.trace ℚ K (∑ l, φ l * γ.val l j) : ℝ)| ≤ ((∑ m ∈ Finset.range (n * r + 1), ⌈c m⌉₊) * (r * n) : ℕ) * B := by
   obtain ⟨γ, h⟩ := evalIdentity_3 K g b hb
   refine ⟨γ, fun φ j => ⟨(h φ j).1, fun B k => (h φ j).2.trans ?_⟩⟩
-  have constantZeroImpl : 0 ≤ B := (norm_nonneg _).trans (k (Classical.arbitrary _) j)
+  have argumentInProof_141 : 0 ≤ B := (norm_nonneg _).trans (k (Classical.arbitrary _) j)
   rw [Nat.cast_mul, mul_assoc]
   exact mul_le_mul ((Nat.le_ceil _).trans (Nat.cast_le.2 (Finset.single_le_sum (f := fun m => ⌈c m⌉₊) (fun _ _ => Nat.zero_le _)
     (Finset.mem_range.2 (Nat.lt_succ_of_le ((weierstrassPIdentity K g).2.1.trans (Nat.mul_le_mul_left n l)))))))
-    ((up K g φ constantZeroImpl k).trans (mul_le_mul_of_nonneg_right (Nat.cast_le.2 (Nat.mul_le_mul_right n l)) constantZeroImpl)) (norm_nonneg _) (Nat.cast_nonneg _)
+    ((up K g φ argumentInProof_141 k).trans (mul_le_mul_of_nonneg_right (Nat.cast_le.2 (Nat.mul_le_mul_right n l)) argumentInProof_141)) (norm_nonneg _) (Nat.cast_nonneg _)
 end SmoothHypersurfaces.NormZsmulApplyToDualSymmApplyTheory

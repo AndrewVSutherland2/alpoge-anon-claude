@@ -14,7 +14,7 @@ open ArithmeticProofFramework.ZerosVariant
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 namespace MulInvOfUnitValCoeUnitCoprimeTheory
@@ -77,7 +77,7 @@ theorem derivationEqCore {P : Nat.Primes} (h7 : 7 ≤ (P : ℕ)) {n : ℕ} (hIn 
     w.derivationInProof.lNeCard P n ![a, c] E =
       (w.core P).evalEqZero_2 (spanRange (w.sys P h7) n a (E 0)) ⊞₂ (w.core P).evalEqZero_2 (spanRange (w.sys P h7) n c (T.submoduleZMod_23 P n (E 1))) := by
   have hu : IsUnit (ZMod.castHom (pow_dvd_pow (P : ℕ) (Nat.le_succ n)) (ZMod ((P : ℕ) ^ n))
-      (T.zilberPinkHeightsIdentity P n * (T.prodMemF P n)⁻¹)) := by
+      (T.residueDivP P n * (T.prodMemF P n)⁻¹)) := by
     apply IsUnit.map
     refine (T.isUnitEqZMod hIn hP hn).1.mul ?_
     have h := T.isUnitInProof_25 (n := n) hIn hP
@@ -85,9 +85,9 @@ theorem derivationEqCore {P : Nat.Primes} (h7 : 7 ≤ (P : ℕ)) {n : ℕ} (hIn 
   obtain ⟨u, hu'⟩ := hu
   have h2 : T.submoduleZMod_23 P n (E 1) = fun o => (u : ZMod ((P : ℕ) ^ n)) * E 1 o := by
     funext o
-    simp only [ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.IdealPrimesAlgebraMapAbsNormEqData.submoduleZMod_23, hu']
+    simp only [ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.IdealPrimesAlgebraMapAbsNormEqData.submoduleZMod_23, hu']
   rw [h2, ZeroFreeHalfPlane.Cone.spanRangeIdentity_8 (w.sys P h7) hc u (IsUniformLocal.snd hE)]
-  simp only [ZeroFreeHalfPlane.PairMemDomUpperData.lNeCard, LevelLift.spanIdentity_6, ZeroFreeHalfPlane.PairMemDomUpperData.coneImpl, dif_pos h7, Matrix.cons_val_zero,
+  simp only [ZeroFreeHalfPlane.PairMemDomUpperData.lNeCard, LevelLift.spanIdentity_6, ZeroFreeHalfPlane.PairMemDomUpperData.localDigitFiltration, dif_pos h7, Matrix.cons_val_zero,
     Matrix.cons_val_one, Matrix.head_cons]
   first | done | rfl
 
@@ -102,14 +102,14 @@ theorem toNNRealValuationCondition (β : L ≃ₐ[ℚ] L) {N' : ℕ} [NeZero Y] 
     (T.sqrtCard (G := G) β N' t (1 / 2 + e.toNNReal) hY hN hD hk hθ hθ₁ logMax_18 flagInProof x).logSqrt P (w.A.res P)
         (w.derivationInProof.lNeCard P n ![om, om] E) =
       (w.core P).evalEqZero_2 (((k : ℝ) * t).toNNReal⁻¹ •
-        (submoduleUniv (P : ℕ) (GeneralPositionImpl.onePointSubfield_3 (P : ℕ) (T.idealInProof P n ∘ w.subfieldInProof_6 β) G)
-          (GeneralPositionImpl.toNNRealInProof_8 (w.sys P h7) n om (E 0) (T.submoduleZMod_23 P n (E 1)) t e (w.cardInProof_6 Y N') G (T.subringInProof β N' ∘ w.subfieldInProof_6 β))
+        (submoduleUniv (P : ℕ) (ProjectiveLinePointBounds.onePointSubfield_3 (P : ℕ) (T.idealInProof P n ∘ w.subfieldInProof_6 β) G)
+          (ProjectiveLinePointBounds.toNNRealInProof_8 (w.sys P h7) n om (E 0) (T.submoduleZMod_23 P n (E 1)) t e (w.cardInProof_6 Y N') G (T.subringInProof β N' ∘ w.subfieldInProof_6 β))
           (T.injectiveSubfield β hk x)).ringHomBound ((0 : PrimeFieldClosure (P : ℕ)) : OnePoint (PrimeFieldClosure (P : ℕ)))) := by
   set D := T.sqrtCard (G := G) β N' t (1 / 2 + e.toNNReal) hY hN hD hk hθ hθ₁ logMax_18 flagInProof x with denInProof_12
   set x' := T.injectiveSubfield β hk x with hx'
   have errInProof_14 : P ∈ w.submoduleAddSubmonoid := hIn hP
   set c : Fin k → ℤ := fun j => T.idealInProof P n (w.subfieldInProof_6 β (x' j).1) with hc
-  set onePoint_39 : AlgebraicClosureZMod P := (((T.zilberPinkHeightsIdentity P n).val : ℕ) : AlgebraicClosureZMod P) with hAlgebraMapIdentity_47
+  set onePoint_39 : AlgebraicClosureZMod P := (((T.residueDivP P n).val : ℕ) : AlgebraicClosureZMod P) with hAlgebraMapIdentity_47
   have hgzImpl : ∀ j, D.existsIsUnitFactorial j = !![1, -T.existsIdealMvPolynomial (w.subfieldInProof_6 β (x' j).1); 0, 1] := fun j => rfl
   have elimNode : ∀ j, D.existsIdealMvPolynomial P j = ((onePoint_39 * ((c j : ℤ) : AlgebraicClosureZMod P) : AlgebraicClosureZMod P) : OnePoint (AlgebraicClosureZMod P)) := by
     intro j
@@ -120,7 +120,7 @@ theorem toNNRealValuationCondition (β : L ≃ₐ[ℚ] L) {N' : ℕ} [NeZero Y] 
     rw [hu] at hcop
     intro h0
     rw [hAlgebraMapIdentity_47, CharP.cast_eq_zero_iff (AlgebraicClosureZMod P) (P : ℕ)] at h0
-    have hcP : Nat.Coprime (T.zilberPinkHeightsIdentity P n).val (P : ℕ) :=
+    have hcP : Nat.Coprime (T.residueDivP P n).val (P : ℕ) :=
       Nat.Coprime.coprime_dvd_right (dvd_pow_self _ (Nat.succ_ne_zero n)) hcop
     exact P.2.ne_one (Nat.Coprime.eq_one_of_dvd hcP.symm h0)
   have hinj : Function.Injective fun j => ((c j : ℤ) : AlgebraicClosure (ZMod (P : ℕ))) := by
@@ -128,10 +128,10 @@ theorem toNNRealValuationCondition (β : L ≃ₐ[ℚ] L) {N' : ℕ} [NeZero Y] 
     apply hgood.1
     rw [elimNode a, elimNode b]
     exact congrArg (fun y : AlgebraicClosureZMod P => ((onePoint_39 * y : AlgebraicClosureZMod P) : OnePoint (AlgebraicClosureZMod P))) hab
-  have hAevalIdentity_7 : ∀ j, GeneralPositionImpl.onePointSubfield_3 (P : ℕ) (T.idealInProof P n ∘ w.subfieldInProof_6 β) G (x' j) =
+  have hAevalIdentity_7 : ∀ j, ProjectiveLinePointBounds.onePointSubfield_3 (P : ℕ) (T.idealInProof P n ∘ w.subfieldInProof_6 β) G (x' j) =
       (((c j : ℤ) : PrimeFieldClosure (P : ℕ)) : OnePoint (PrimeFieldClosure (P : ℕ))) := by
     intro j
-    simp [GeneralPositionImpl.onePointSubfield_3, onePointEmbedding, hc]
+    simp [ProjectiveLinePointBounds.onePointSubfield_3, onePointEmbedding, hc]
   have hu := T.derivationEqCore h7 hIn hP hn hom hom hE
   have hToNNRealEqNNReal : (0 : ℝ) < ((1 / 2 + e.toNNReal : ℝ≥0) : ℝ) := NNReal.coe_pos.2 hθ
   have hResIdentity_6 : ∀ j, (w.A.res P).F (D.finiteIndexInProof_2 j) =
@@ -157,11 +157,11 @@ theorem toNNRealValuationCondition (β : L ≃ₐ[ℚ] L) {N' : ℕ} [NeZero Y] 
   have hpj : ∀ j, D.filterLocal j = PartitionPath.F (Setoid.ker (T.IntermediateFieldFiniteDimensional_2 β N' (w.subfieldInProof_6 β (x' j).1))) := fun j => rfl
   have hlab : (fun j => t.toNNReal • ((w.derivationInProof.lNeCard P n ![om, om] E ⊞₂ (w.A.res P).F (D.filterLocal j)) ⊞₂
       (w.A.res P).F (D.finiteIndexInProof_2 j))) = fun j => (w.core P).evalEqZero_2
-        (GeneralPositionImpl.toNNRealInProof_8 (w.sys P h7) n om (E 0) (T.submoduleZMod_23 P n (E 1)) t e (w.cardInProof_6 Y N') G (T.subringInProof β N' ∘ w.subfieldInProof_6 β)
+        (ProjectiveLinePointBounds.toNNRealInProof_8 (w.sys P h7) n om (E 0) (T.submoduleZMod_23 P n (E 1)) t e (w.cardInProof_6 Y N') G (T.subringInProof β N' ∘ w.subfieldInProof_6 β)
           (x' j)) := by
     funext j
     rw [hResIdentity_6 j, hu, hpj j, ← logHeightInProof_10]
-    simp only [GeneralPositionImpl.toNNRealInProof_8, spanRange_8, Core.isometryDistEqEq, Core.coneIdentityMatrixEq, Core.submoduleLocEq, submoduleIdentity_10, Function.comp]
+    simp only [ProjectiveLinePointBounds.toNNRealInProof_8, spanRange_8, Core.isometryDistEqEq, Core.coneIdentityMatrixEq, Core.submoduleLocEq, submoduleIdentity_10, Function.comp]
     rfl
   have hOnePointIdentity_6 : D.existsIdealMvPolynomial P = fun j => ((onePoint_39 * ((c j : ℤ) : AlgebraicClosureZMod P) : AlgebraicClosureZMod P) : OnePoint (AlgebraicClosureZMod P)) := funext elimNode
   unfold LamMatrixDetEqToNNRealData.logSqrt submoduleUniv
@@ -175,12 +175,12 @@ theorem toNNRealValuationCondition (β : L ≃ₐ[ℚ] L) {N' : ℕ} [NeZero Y] 
     (fun j => t.toNNReal • ((w.derivationInProof.lNeCard P n ![om, om] E ⊞₂ (w.A.res P).F (D.filterLocal j)) ⊞₂
       (w.A.res P).F (D.finiteIndexInProof_2 j)))).trans ?_
   refine Eq.trans ?_ (congrArg (w.core P).evalEqZero_2 (ZeroFreeHalfPlane.univIdentity_20 (P : ℕ)
-    (fun j => GeneralPositionImpl.onePointSubfield_3 (P : ℕ) (T.idealInProof P n ∘ w.subfieldInProof_6 β) G (x' j)) c hAevalIdentity_7 fun j =>
-      GeneralPositionImpl.toNNRealInProof_8 (w.sys P h7) n om (E 0) (T.submoduleZMod_23 P n (E 1)) t e (w.cardInProof_6 Y N') G (T.subringInProof β N' ∘ w.subfieldInProof_6 β)
+    (fun j => ProjectiveLinePointBounds.onePointSubfield_3 (P : ℕ) (T.idealInProof P n ∘ w.subfieldInProof_6 β) G (x' j)) c hAevalIdentity_7 fun j =>
+      ProjectiveLinePointBounds.toNNRealInProof_8 (w.sys P h7) n om (E 0) (T.submoduleZMod_23 P n (E 1)) t e (w.cardInProof_6 Y N') G (T.subringInProof β N' ∘ w.subfieldInProof_6 β)
         (x' j))).symm
   rw [appIncGt (w.core P) c hinj]
   exact congrArg (fun z => hZImpl (P : ℕ) c z 0) hlab
 
 end PairMemDomUpperData.IdealPrimesAlgebraMapAbsNormEqData
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

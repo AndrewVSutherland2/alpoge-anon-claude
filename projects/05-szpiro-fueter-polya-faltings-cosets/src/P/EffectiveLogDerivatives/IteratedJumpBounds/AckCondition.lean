@@ -18,7 +18,7 @@ theorem ackCondition_9 : ValuationConditionAckCondition → AckCondition_8 := by
   obtain ⟨h₀, hc⟩ := blockSizeAddLeAdd constantZero blockSize constantZeroInProof blockSizeInProof
   have hA := jumpLeAck_6
   generalize baseBound constantZero blockSize = G at h₀ hc hA
-  have existsLift : ChainLiftValidData (jump^[4] G) SectionsConesFramesSeparatesData := fun _ h => jumpValuationCondition jumpLiftMvPolynomial _ _ ⟨h₀, h⟩ hc
+  have existsLift : HoldsAbove (jump^[4] G) SectionsConesFramesSeparatesData := fun _ h => jumpValuationCondition jumpLiftMvPolynomial _ _ ⟨h₀, h⟩ hc
   have valuationConditionIff := jumpLocal locInProof_2 monoHGHsize (h₀.valuationConditionEffectiveForm 4) (arithmeticInProof_93 existsLift)
   have h₈ := (h₀.valuationConditionEffectiveForm 4).valuationConditionEffectiveForm 4
   obtain ⟨hC, hle, -⟩ := levelAdjoin.lLeSubring monoHGHsize.mono _ h₈

@@ -9,7 +9,7 @@ import P.ClassFieldTheory.HerbrandQuotients.UnitsMemSubgroup
 import P.ClassFieldTheory.HerbrandQuotients.FinrankEqCard
 import P.ClassFieldTheory.HerbrandQuotients.FinrankIdentity
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -106,4 +106,4 @@ end NormIndex
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

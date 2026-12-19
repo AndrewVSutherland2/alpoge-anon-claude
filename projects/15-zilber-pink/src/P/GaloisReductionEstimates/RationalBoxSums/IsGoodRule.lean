@@ -5,7 +5,7 @@ public import P.Framework.PrimePowerFiltrations.EquivariantRules.ShiftProj
 import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.VarInsertSubsetIff
 
 namespace ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.ResidueGeometry.FamElimInrDepNilData
-export _root_.ArithmeticProofFramework.ResidueGeometry.FamElimInrDepNilData (topInProof_3)
+export _root_.ArithmeticProofFramework.ResidueGeometry.RenamedBlock (topInProof_3)
 end ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.ResidueGeometry.FamElimInrDepNilData
 namespace ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.ResidueGeometry.IndepIsDenseTheory
 export _root_.ArithmeticProofFramework.ResidueGeometry.IndepIsDenseTheory (coneGen)
@@ -20,7 +20,7 @@ namespace ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.Residue
 export _root_.ArithmeticProofFramework.ResidueGeometry.Le (trans)
 end ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.ResidueGeometry.Le
 namespace ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.ResidueGeometry
-export _root_.ArithmeticProofFramework.ResidueGeometry (StepIntegrableCondition polynomialIffMatrixCondition distIdentity_3 distIdentity_2 matrixEqZero_3 IsAsymptotic)
+export _root_.ArithmeticProofFramework.ResidueGeometry (StepsMemDisjointStepClosure polynomialIffMatrixCondition distIdentity_3 distIdentity_2 matrixEqZero_3 IsAsymptotic)
 export _root_.ArithmeticProofFramework.ResidueGeometry (IntegrableDoubleFactorialCondition addMonoidHomZMod polynomialIdentityZMod bijectiveGtZMod_2 aevalIdentity_5 submoduleMatrixIsClosed)
 export _root_.ArithmeticProofFramework.ResidueGeometry (digitAt zModIdentity_27 zModIdentity_7 zModIdentity_5 zModIdentity_6 eqvSubmodule)
 export _root_.ArithmeticProofFramework.ResidueGeometry (spanIdentity_2 down zModIdentity_20 addEqZMod zModEqPolynomialIdentity matrixNonneg)
@@ -50,8 +50,8 @@ variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p}
 abbrev PrimePowerFiltrationRule (W : ResidueGaussianGeometry p) (j : ℕ) : Type := (MixedSampleSpace → ZMod (p ^ j)) → W.M.F
 def truncEntropySum (W : ResidueGaussianGeometry p) (j : ℕ) : PrimePowerFiltrationRule W j := fun E => boxSum (Finset.range j) fun i => entropyFiltration W (lowDigits p i ∘
     E)
-def spanRange_15 (W : ResidueGaussianGeometry p) (j : ℕ) (B : FamElimInrDepNilData) : PrimePowerFiltrationRule W j := fun E =>
-  boxSum (Finset.range j) fun i => entropyFiltration W (fun ω => (E ω).val / p ^ i) ⊞₂ B.existsCharZeroIsAlgClosed W
+def spanRange_15 (W : ResidueGaussianGeometry p) (j : ℕ) (B : RenamedBlock) : PrimePowerFiltrationRule W j := fun E =>
+  boxSum (Finset.range j) fun i => entropyFiltration W (fun ω => (E ω).val / p ^ i) ⊞₂ B.smulNegCoordinateFiltration W
 def digitFiltration (D : PrimeDigitModel W) (j : ℕ) (γ : ℕ → ℝ → ℝ≥0) : PrimePowerFiltrationRule W j := fun E =>
   boxSum (Finset.range j) fun i => D.weightedFiltration (γ i) (digitAt p i ∘ E)
 abbrev PrimePowerFiltrationRule.up {j : ℕ} (n : ℕ) (x : PrimePowerFiltrationRule W j) : PrimePowerFiltrationRule W n := fun E => x (lowDigits p j ∘ E)
@@ -83,14 +83,14 @@ private theorem submoduleMatrixGtIndicatorIdentity {j i : ℕ} {E : MixedSampleS
   (D.eqv γ hγ).aevalEqU (zMod_17 hE hi)
 private theorem submoduleMatrixMatrix {j : ℕ} {E : MixedSampleSpace → ZMod (p ^ j)} (hE : IsUniformLocal E) : IsFixedByStabilizer E (truncEntropySum W j E) :=
   (submoduleMatrixIsClosed E).1.spanInProof fun i _ ↦ (submoduleMatrix_3 (hE.1.comp _)).mono fun _ _ e ↦ congrArg (lowDigits p i) e
-theorem matrixSpanRange {j : ℕ} {B : FamElimInrDepNilData} {E : MixedSampleSpace → ZMod (p ^ j)} (hE : IsUniformLocal E) (hB : B.Is E) :
+theorem matrixSpanRange {j : ℕ} {B : RenamedBlock} {E : MixedSampleSpace → ZMod (p ^ j)} (hE : IsUniformLocal E) (hB : B.Is E) :
     L2Filtration.IsOpposite (truncEntropySum W j E) (spanRange_15 W j B E) ∧ (IsPolarToInvariants (truncEntropySum W j E) ∧ IsFixedByStabilizer E (truncEntropySum W j E)) ∧
       (IsPolarToInvariants (spanRange_15 W j B E) ∧ B.subringInProof_3 (spanRange_15 W j B E)) ∧
       (∀ γ : ℕ → ℝ → ℝ≥0, (∀ i, IsBoundedWeight p (γ i)) → L2Filtration.PairingsCancelOnSteps (truncEntropySum W j E) (spanRange_15 W j B E) (digitFiltration D j
           γ E)) ∧
-      ∀ y, B.subalgebraMvPolynomial W y → L2Filtration.PairingsCancelOnSteps (truncEntropySum W j E) (spanRange_15 W j B E) y := by
+      ∀ y, B.InvSmulStepsMemDisjointStepClosure W y → L2Filtration.PairingsCancelOnSteps (truncEntropySum W j E) (spanRange_15 W j B E) y := by
   have grImpl := fun i (hi : i ∈ Finset.range j) ↦ matrixConditionSubmoduleMatrix_4 (W := W) hE hB (rangeIdentity_30 hi)
-    (polynomialIdentityEqZMod_2 (Finset.mem_range.1 hi).le) (congrArg (· ⊞₂ B.existsCharZeroIsAlgClosed W) (powEqZMod (Finset.mem_range.1
+    (polynomialIdentityEqZMod_2 (Finset.mem_range.1 hi).le) (congrArg (· ⊞₂ B.smulNegCoordinateFiltration W) (powEqZMod (Finset.mem_range.1
         hi).le))
   have pc := fun i hi ↦ evalIffSmul_6 (grImpl i hi).1
   have pm := fun i hi s (hs : s ⊆ Finset.range j) ↦ zModMembership_3 hE (pc i hi)
@@ -151,7 +151,7 @@ theorem matrixEqZMod_2 {j : ℕ} {L : MixedSampleSpace → ZMod (p ^ (j + 1))} (
     exact congrArg (· ⊞₂ _) (spanIdentity fun i hi ↦ congrArg (entropyFiltration W)
       (funext fun ω ↦ (polynomialIdentityIdentity_5 (Finset.mem_range.1 hi).le (Nat.le_succ j) (L ω)).symm))
 private theorem indicatorIdentityMemMatrix (D : PrimeDigitModel W) {j : ℕ} {E : MixedSampleSpace → ZMod (p ^ j)} (hE : IsUniformLocal E) :
-    ∃ 𝒦 : Set W.M.F, SmulBoxMatrixInfixlData 𝒦 ∧ (∀ γ, IsBoundedWeight p γ → ∀ i < j, D.weightedFiltration γ (digitAt p i ∘ E) ∈ 𝒦) ∧ ∀ x
+    ∃ 𝒦 : Set W.M.F, IsPairingAdditiveCone 𝒦 ∧ (∀ γ, IsBoundedWeight p γ → ∀ i < j, D.weightedFiltration γ (digitAt p i ∘ E) ∈ 𝒦) ∧ ∀ x
         ∈ 𝒦, IsPolarToInvariants x := by
   obtain ⟨𝒦, spanInProof_19, hb, hN, -⟩ := D.flat (σ := Fin j) (E := fun i ↦ digitAt p i ∘ E) (zModGt hE)
   exact ⟨𝒦, spanInProof_19, fun γ hγ i hi ↦ hb γ ⟨i, hi⟩ hγ, fun x hx ↦ (hN x hx).1⟩
@@ -222,12 +222,12 @@ theorem matrixLow {j n : ℕ} (h : j ≤ n) {E : MixedSampleSpace → ZMod (p ^ 
       obtain ⟨B', hB'⟩ := existsIndRangeIdentity (hE.comp (polynomialIdentityZMod hm))
       have isHomogeneousIdentity : IsDeterminedBy (lowDigits p j ∘ E) (lowDigits p m ∘ E) := fun ω ω' e ↦ by
         simpa [polynomialIdentityIdentity_5 hjm hm] using congrArg (lowDigits p j) e
-      have k3 := FamElimInrDepNilData.topInProof_3 ((submoduleMatrixMatrix (W := W) (hE.comp (polynomialIdentityZMod hm))).on hB'.ge)
+      have k3 := RenamedBlock.topInProof_3 ((submoduleMatrixMatrix (W := W) (hE.comp (polynomialIdentityZMod hm))).on hB'.ge)
       rw [(matrixEqZMod_2 (hE.comp (polynomialIdentityZMod hmn))).2, show lowDigits p m ∘ lowDigits p (m + 1) ∘ E = lowDigits
           p m ∘ E from
         funext fun ω ↦ polynomialIdentityIdentity_5 (Nat.le_succ m) hmn (E ω), ← hB'.top]
-      exact leAntisymmLeOfLeOfEq (ih hm) B'.topInProof B'.topInProof (FamElimInrDepNilData.topInProof_3 ((hx.mono isHomogeneousIdentity).on hB'.ge)) k3
-        (FamElimInrDepNilData.topInProof_3 ((hx'.mono isHomogeneousIdentity).on hB'.ge)) k3
+      exact leAntisymmLeOfLeOfEq (ih hm) B'.topInProof B'.topInProof (RenamedBlock.topInProof_3 ((hx.mono isHomogeneousIdentity).on hB'.ge)) k3
+        (RenamedBlock.topInProof_3 ((hx'.mono isHomogeneousIdentity).on hB'.ge)) k3
   simpa [Function.comp_def, polynomialIdentityEqX] using key n h le_rfl
 theorem IsAsymptotic.zMod_3 {j : ℕ} {E : MixedSampleSpace → ZMod (p ^ j)} (hE : IsUniformLocal E) (hp : 3 ≤ p) {γ : ℕ → ℝ → ℝ≥0}
     (hγ : ∀ i, IsBoundedWeight p (γ i)) {x : W.M.F} (h : IsAsymptotic (truncEntropySum W j E) x (digitFiltration D j γ E)) :
@@ -237,7 +237,7 @@ theorem IsAsymptotic.zMod_3 {j : ℕ} {E : MixedSampleSpace → ZMod (p ^ j)} (h
   obtain ⟨𝒦, spanInProof_19, hb, -⟩ := indicatorIdentityMemMatrix D hE
   refine ⟨IsAsymptotic.topInProof_2 ho (hk γ hγ) h ((spanRange_5 hγ).isCentered E hE)
     fun q hq ↦ ⟨hoff q ?_, toExtInProof.matrixEqZero_10 (xMembership_2.monoSubsetUnionLeft hE.1) hq⟩, ?_⟩
-  · show StepIntegrableCondition W B.I (B.g⁻¹ • q)
+  · show StepsMemDisjointStepClosure W B.I (B.g⁻¹ • q)
     rw [hq]; exact RenamingDisjointCondition.existsMvPolynomialAeval (fun g _ _ _ ↦ hq g) (Finset.disjoint_empty_right _)
   have hy : IntegrableDoubleFactorialCondition (digitFiltration D j γ E) :=
     (show digitFiltration D j γ E = _ from spanIdentity_31 spanInProof_19 fun i hi ↦ hb _ (hγ i) i hi) ▸
@@ -356,18 +356,18 @@ private theorem zModIdentity_115 {L L' : MixedSampleSpace → ZMod (p ^ (j + 1))
     (equivOfBijective hL ((e.prodCongr e).trans (Equiv.prodProdProdComm _ _ _ _)).bijective)
   have hdd := (indepIff.1 hd).2.2
   have fx := hx.mono (submoduleInjective _ (down p j ∘ L'))
-  have xEqZero := hy.mono (submoduleInjective_2 (down p j ∘ L) _)
+  have argumentInProof_444 := hy.mono (submoduleInjective_2 (down p j ∘ L) _)
   refine ⟨?_, hh, hi⟩
   rw [(entropyFiltration_pair_and_orthogonal_of_indep hdd).1]
   exact (distIdentity_2 hi (matrixCondition hdd.1) (matrixCondition hdd.2.1) ((entropyFiltration_pair_and_orthogonal_of_indep (W := W) hdd).1 ▸ matrixCondition hd.1)
-    ((submoduleMatrix_3 hdd.1).mono (submoduleInjective _ _)) ((submoduleMatrix_3 hdd.2.1).mono (submoduleInjective_2 _ _)) fx xEqZero).2.2
+    ((submoduleMatrix_3 hdd.1).mono (submoduleInjective _ _)) ((submoduleMatrix_3 hdd.2.1).mono (submoduleInjective_2 _ _)) fx argumentInProof_444).2.2
 private theorem addGtSubmodule (hA : Eqv A) (hF : Le A (entropyFiltration W)) (hA' : Eqv A') (h : Le A A') : Le (lowDigitExtension A)
     (lowDigitExtension A') := by
   intro L L' hlength
   obtain ⟨κ, hκ⟩ := zModIdentity_20 (p := p) j
   have u := indepInProof_10 (indepIff.1 hlength).1
-  have xEqZero := hA'.aevalEqU (indepInProof_10 (indepIff.1 hlength).2.1).2.1
-  have linearMapFstAdd := zModIdentity_115 hlength (hA.aevalEqU u.2.1) xEqZero
+  have argumentInProof_444 := hA'.aevalEqU (indepInProof_10 (indepIff.1 hlength).2.1).2.1
+  have linearMapFstAdd := zModIdentity_115 hlength (hA.aevalEqU u.2.1) argumentInProof_444
   have hUV := indepIff.1 linearMapFstAdd.2.1
   have hU := (linearMapFstAdd.2.2.elimInProof hUV.2.2).2
   obtain ⟨h1, h2⟩ := Indep.mvPolynomialDvdAeval hUV.1 hU fun w ↦ Equiv.addRight (κ w.1.1 w.1.2)
@@ -375,7 +375,7 @@ private theorem addGtSubmodule (hA : Eqv A) (hF : Le A (entropyFiltration W)) (h
   have hZImpl := linearMapFstAdd.2.2.mono (fun _ _ ↦ id) (submoduleInjective_2 _ (down p j ∘ L'))
   unfold lowDigitExtension
   rw [(zModIdentity_115 (addGt_2 hlength) (hA.aevalEqU (indepInProof_10 (indepIff.1 (addGt_2 hlength)).1).2.1)
-      xEqZero).1, linearMapFstAdd.1,
+      argumentInProof_444).1, linearMapFstAdd.1,
     leAntisymmSetoidBoundEq (Z := pairVariables (digitAt p 0 ∘ fun ω ↦ L ω + L' ω) (digitAt p 0 ∘ L')) (Z' := pairVariables (digitAt p 0 ∘ L)
         (digitAt p 0 ∘ L'))
       (fun _ _ e ↦ by simp_all [pairVariables, zModIdentity_5]) fun _ _ e ↦ by
@@ -386,8 +386,8 @@ private theorem addGtSubmodule (hA : Eqv A) (hF : Le A (entropyFiltration W)) (h
       (down p j ∘ L') ω from funext fun ω ↦ (hκ _ _).trans (add_right_comm _ _ _),
     h _ _ (indepIff.2 ⟨h1, hUV.2.1, h2.mono (fun _ _ ↦ id) (submoduleInjective_2 _ _)⟩),
     (distIdentity_3 (h2.elimInProof hZImpl).2 (matrixCondition hZImpl.1) (submoduleMatrix_3 hZImpl.1) ((hA.aevalEqU h1).mono (submoduleInjective _ _))
-      (xEqZero.mono (submoduleInjective_2 _ _))).2,
-    (distIdentity_3 linearMapFstAdd.2.2 (matrixCondition hZImpl.1) (submoduleMatrix_3 hZImpl.1) ((hA.aevalEqU u.2.1).mono (submoduleInjective _ _)) (xEqZero.mono
+      (argumentInProof_444.mono (submoduleInjective_2 _ _))).2,
+    (distIdentity_3 linearMapFstAdd.2.2 (matrixCondition hZImpl.1) (submoduleMatrix_3 hZImpl.1) ((hA.aevalEqU u.2.1).mono (submoduleInjective _ _)) (argumentInProof_444.mono
         (submoduleInjective_2 _ _))).2]
   exact congrArg (· ⊞₂ _) (addIdentity_163 hA hF u.2.1 (hU.mono (fun _ _ ↦ id) (submoduleInjective _ _)) fun z ↦ κ
       z.1 z.2)

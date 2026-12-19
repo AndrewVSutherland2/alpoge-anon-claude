@@ -213,7 +213,7 @@ theorem vanishingIdealEqIdeal (minimalPrimesInProof : UncountableLogDetCondition
   rw [← Nat.card_coe_set_eq, Nat.card_eq_fintype_card] at c1
   obtain ⟨M, e, d, he⟩ := box f f2
   have countableMvPolynomial : card M ≤ (U 9 s + 1) ^ s := (finrankLeNcard fun m hm => (d m hm).1).trans (Nat.pow_le_pow_right (by omega) (by omega))
-  have countableAlgebraicNumbers : card (I.minimalPrimes × (M ⊕ ν)) ≤ U 9 s * ((U 9 s + 1) ^ s + s) := by
+  have argumentInProof_456 : card (I.minimalPrimes × (M ⊕ ν)) ≤ U 9 s * ((U 9 s + 1) ^ s + s) := by
     rw [Fintype.card_prod, Fintype.card_sum]
     exact Nat.mul_le_mul c1 (by omega)
   have g0Impl := xBound_3 9 s

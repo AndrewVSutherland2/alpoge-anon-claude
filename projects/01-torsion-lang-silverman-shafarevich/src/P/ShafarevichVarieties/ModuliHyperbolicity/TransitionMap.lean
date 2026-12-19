@@ -57,12 +57,12 @@ theorem rangeEqIdeal {S : Type} [AddCommGroup S] [Module ℂ S] [FiniteDimension
     (∀ i, ∃ X : Module.End ℂ S, ∀ u α, co (X u) α = ((Real.sqrt ((α i : ℝ) + 1) : ℝ) : ℂ) • co u (α + Pi.single i 1)) ∧
     (∀ i, ∃ X : Module.End ℂ S, ∀ u α, co (X u) α = ((Real.sqrt (α i : ℝ) : ℝ) : ℂ) • co u (α - Pi.single i 1)) ∧
     (∀ k : ℕ, ∃ X : Module.End ℂ S, ∀ u α, co (X u) α = if ∑ i, α i < k then co u α else 0) ∧ ∀ T : Module.End ℂ V, ∃ X : Module.End ℂ S, ∀ u α, co (X u) α = T (co u α) := by
-  have residueEqZero (u) : submoduleInProof_463 (co u) := (coeffIffRange _).1 ⟨u, rfl⟩
-  refine ⟨fun i => lift co inj (fun α v => ((Real.sqrt ((α i : ℝ) + 1) : ℝ) : ℂ) • v) (fun _ => IsLinearMap.isLinearMap_smul _) (· + Pi.single i 1) fun u => (coeffIffRange _).2 (transitionMapImpl (residueEqZero u) i),
-    fun i => lift co inj (fun α v => ((Real.sqrt (α i : ℝ) : ℝ) : ℂ) • v) (fun _ => IsLinearMap.isLinearMap_smul _) (· - Pi.single i 1) fun u => (coeffIffRange _).2 (up (residueEqZero u) i),
+  have argumentInProof_503 (u) : submoduleInProof_463 (co u) := (coeffIffRange _).1 ⟨u, rfl⟩
+  refine ⟨fun i => lift co inj (fun α v => ((Real.sqrt ((α i : ℝ) + 1) : ℝ) : ℂ) • v) (fun _ => IsLinearMap.isLinearMap_smul _) (· + Pi.single i 1) fun u => (coeffIffRange _).2 (transitionMapImpl (argumentInProof_503 u) i),
+    fun i => lift co inj (fun α v => ((Real.sqrt (α i : ℝ) : ℝ) : ℂ) • v) (fun _ => IsLinearMap.isLinearMap_smul _) (· - Pi.single i 1) fun u => (coeffIffRange _).2 (up (argumentInProof_503 u) i),
     fun k => lift co inj (fun α v => if ∑ i, α i < k then v else 0) (fun α => ⟨fun _ _ => by split_ifs <;> simp, fun _ _ => by split_ifs <;> simp⟩) (fun α => α) fun u =>
-      (coeffIffRange _).2 (isBoundedAtImInftyGtModularForm 1 (residueEqZero u) fun α => by split_ifs <;> simp),
-    fun T => lift co inj (fun _ => T) (fun _ => T.isLinear) (fun α => α) fun u => (coeffIffRange _).2 (isBoundedAtImInftyGtModularForm _ (residueEqZero u) fun α => (LinearMap.toContinuousLinearMap T).le_opNorm _)⟩
+      (coeffIffRange _).2 (isBoundedAtImInftyGtModularForm 1 (argumentInProof_503 u) fun α => by split_ifs <;> simp),
+    fun T => lift co inj (fun _ => T) (fun _ => T.isLinear) (fun α => α) fun u => (coeffIffRange _).2 (isBoundedAtImInftyGtModularForm _ (argumentInProof_503 u) fun α => (LinearMap.toContinuousLinearMap T).le_opNorm _)⟩
 end SmoothHypersurfaces.Hodge.NumberFieldLamCondition
 
 namespace SmoothHypersurfaces.Hodge

@@ -41,7 +41,7 @@ theorem mulIdentity_359 (h : IsAdmissibleWindow p η l) : (aevalIdentity_4 η l 
 omit [Fact p.Prime] in
 theorem addIdentity_86 (h : IsAdmissibleWindow p η l) : (hiEndNNReal η l : ℝ) = l * (1 + η / 2) :=
   Real.coe_toNNReal _ (mul_nonneg (by linarith [h.two_le_l]) (by linarith [h.eta_pos]))
-theorem vojtaConjectureEqArithmetic (h : IsAdmissibleWindow p η l) : aevalIdentity_8 p l = hiEndNNReal η l + aevalIdentity_4 η l := by
+theorem card_mul_eq_hiEndNNReal_add (h : IsAdmissibleWindow p η l) : aevalIdentity_8 p l = hiEndNNReal η l + aevalIdentity_4 η l := by
   refine NNReal.eq ?_
   rw [aevalIdentity_8, cardIdentity_4 h, NNReal.coe_add, mulIdentity_359 h, addIdentity_86 h, NNReal.coe_mul,
     Real.coe_toNNReal _ (by linarith [h.two_le_l])]
@@ -57,8 +57,8 @@ structure PrimeIcoLinearIndependentIndicator (p : ℕ) [Fact p.Prime] (η l : �
       fibZMod p (onePointZMod_5 p) (fun v => B.F (S.indicator fun _ => l.toNNReal) (onePointZMod_9 p d d' v)) (6 : ZMod p) =
         B.F (S.indicator primeInProof_36) (onePointZMod_9 p d d' (6 : ZMod p)) ⊞₂ B.F (S.indicator primeInProof_37) (onePointZMod_9 p d d' (2 : ZMod p))
 theorem existsIndicator (h : IsAdmissibleWindow p η l) : ∃ primeInProof_36 primeInProof_37, PrimeIcoLinearIndependentIndicator p η l primeInProof_36 primeInProof_37 :=
-  let ⟨primeInProof_36, primeInProof_37, hp, hm, val, aevalEqAlgebraMap⟩ := icoEqIndicator h
-  ⟨primeInProof_36, primeInProof_37, hp, hm, fun μ hμ => ⟨(val μ hμ).1, (val μ hμ).2.1⟩, aevalEqAlgebraMap⟩
+  let ⟨primeInProof_36, primeInProof_37, hp, hm, val, argumentInProof_446⟩ := icoEqIndicator h
+  ⟨primeInProof_36, primeInProof_37, hp, hm, fun μ hμ => ⟨(val μ hμ).1, (val μ hμ).2.1⟩, argumentInProof_446⟩
 
 theorem indicatorIdentity_5 (S : Set ℝ) (γ : ℝ → ℝ≥0) :
     S.indicator γ * windowIndicator η l = (S ∩ window η l).indicator γ ∧
@@ -72,7 +72,7 @@ theorem PrimeIcoLinearIndependentIndicator.aIdentity (hb : PrimeIcoLinearIndepen
       liftDigitWeight η l j (aevalIdentity_8 p l) (S.indicator primeInProof_37) i μ - aevalIdentity_4 η l = liftDigitWeight η l j (hiEndNNReal η l) 0 i μ := by
   obtain ⟨v₁, v₂⟩ := hb.val μ hμ
   have v₃ := tsub_eq_zero_of_le v₁
-  rw [vojtaConjectureEqArithmetic h]
+  rw [card_mul_eq_hiEndNNReal_add h]
   by_cases hw : μ ∈ window η l
   · rcases (Nat.lt_succ_iff.1 hi).eq_or_lt with rfl | lt
     · simp [liftDigitWeight, windowIndicator, ite_apply, hw, hA hw, v₂, v₃]
@@ -115,11 +115,11 @@ theorem PrimeIcoLinearIndependentIndicator.indicatorIdentity (hb : PrimeIcoLinea
 theorem PrimeIcoLinearIndependentIndicator.indicatorIdentity_2 (hb : PrimeIcoLinearIndependentIndicator p η l primeInProof_36 primeInProof_37) (h : IsAdmissibleWindow p η l) (hS : MeasurableSet S) (c : ℝ≥0)
     {X Y : MixedSampleSpace → ZMod (p ^ (j + 1))} (hE : IsUniformLocal (pairVariables X Y)) :
     c • onePointZMod_13 D η l j X Y ⊞₂ indicatorIdentityZMod D η l j (S.indicator fun _ => l.toNNReal) (onePointZMod_5 p) X Y (6 : ZMod p) =
-      liftDigitFiltration D η l j c (S.indicator primeInProof_36) (coordinateWronskian 1 6 X Y) ⊞₂ liftDigitFiltration D η l j c (S.indicator primeInProof_37) (coordinateWronskian 1 2 X Y) := by
+      liftDigitFiltration D η l j c (S.indicator primeInProof_36) (digitwiseLinearCombination 1 6 X Y) ⊞₂ liftDigitFiltration D η l j c (S.indicator primeInProof_37) (digitwiseLinearCombination 1 2 X Y) := by
   have hw : MeasurableSet (window η l) := measurableSet_Ioo
   have powMemMem := zModInjectiveIffBijective one_ne_zero 6 hE
-  have e : coordinateWronskian (-4) 1 Y (coordinateWronskian 1 6 X Y) = coordinateWronskian 1 2 X Y := funext fun ω => by
-    simp only [coordinateWronskian, Equiv.apply_symm_apply]
+  have e : digitwiseLinearCombination (-4) 1 Y (digitwiseLinearCombination 1 6 X Y) = digitwiseLinearCombination 1 2 X Y := funext fun ω => by
+    simp only [digitwiseLinearCombination, Equiv.apply_symm_apply]
     congr 1
     module
   have hNegNeZeroIdentity := zModInjectiveIffBijective (neg_ne_zero.2 (zModNeZero_6 h)) 1 (submoduleHA powMemMem)
@@ -139,10 +139,10 @@ theorem PrimeIcoLinearIndependentIndicator.indicatorIdentity_2 (hb : PrimeIcoLin
     funext i
     rw [liftDigitWeight, add_assoc]
     simp [ω]
-  have V : onePointZMod_13 D η l j X Y = digitFiltration D (j + 1) ω (coordinateWronskian 1 6 X Y) ⊞₂ digitFiltration D (j + 1) ω (coordinateWronskian 1 2 X Y) := by
+  have V : onePointZMod_13 D η l j X Y = digitFiltration D (j + 1) ω (digitwiseLinearCombination 1 6 X Y) ⊞₂ digitFiltration D (j + 1) ω (digitwiseLinearCombination 1 2 X Y) := by
     rw [onePointZMod_13, windowDigitFiltration, spanRangeIdentity_5 j.le_succ (fun _ => indicatorBase_2 η l) (indepIff.1 hE).1,
       spanRangeIdentity_5 j.le_succ (fun _ => indicatorBase_2 η l) (indepIff.1 hE).2.1,
-      ← spanIdentityMemRangeEq_2 D hω hω (fun _ _ _ => le_rfl) hE one_ne_zero 6, boxMidIdentityEq, boxMidIdentityEq (digitFiltration D _ ω (coordinateWronskian 1 6 X Y)),
+      ← spanIdentityMemRangeEq_2 D hω hω (fun _ _ _ => le_rfl) hE one_ne_zero 6, boxMidIdentityEq, boxMidIdentityEq (digitFiltration D _ ω (digitwiseLinearCombination 1 6 X Y)),
       ← e, spanIdentityMemRangeEq_2 D hω hω (fun _ _ _ => le_rfl) (submoduleHA powMemMem) (neg_ne_zero.2 (zModNeZero_6 h)) 1]
   have p₁ := hb.hp.indicatorInProof (hS.diff hw)
   have p₂ := hb.hm.indicatorInProof (hS.diff hw)

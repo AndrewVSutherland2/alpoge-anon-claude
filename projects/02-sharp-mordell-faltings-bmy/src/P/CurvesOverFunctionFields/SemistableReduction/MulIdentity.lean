@@ -50,17 +50,17 @@ theorem mulIdentity_389 : TowerConstantsCondition := by
   have tendstoGtAtTop := fun i => (hV.redIff (ha i).le).1 (ha i)
   have q1Impl : q ≠ 0 := fun h => q0 ((mulIdentity_5.size _ _ hq).2.2 (by simp [(mulIdentity_5.zero q).2 h]))
   have up := hF Ω F f a p q ((hG L Ω F b hb _ f).2 (g S.pos.some)).2.2.1 a0 q1Impl n1
-  have totalDegreeIffEval := fun i => hF L (S.K i) _ _ _ _ ((k.algebraicIndependentIdentity i f).1 (g i)).2 (tendstoGtAtTop i) (n2Impl i).1 (n2Impl i).2
-  have e0 : q' * ∏ i, P i ≠ 0 := mul_ne_zero q0 (Finset.prod_ne_zero_iff.2 fun i _ => (totalDegreeIffEval i).1)
+  have argumentInProof_518 := fun i => hF L (S.K i) _ _ _ _ ((k.algebraicIndependentIdentity i f).1 (g i)).2 (tendstoGtAtTop i) (n2Impl i).1 (n2Impl i).2
+  have e0 : q' * ∏ i, P i ≠ 0 := mul_ne_zero q0 (Finset.prod_ne_zero_iff.2 fun i _ => (argumentInProof_518 i).1)
   have e1 := congrArg (fun u => (rootMultiplicity l u : ℤ)) e
-  simp only [rootMultiplicity_mul e0, rootMultiplicity_mul (e ▸ e0), rootMultiplicityIdentity_5 _ _ fun i => (totalDegreeIffEval i).1,
+  simp only [rootMultiplicity_mul e0, rootMultiplicity_mul (e ▸ e0), rootMultiplicityIdentity_5 _ _ fun i => (argumentInProof_518 i).1,
     rootMultiplicityIdentity_5 _ _ fun i => (n2Impl i).1, Nat.cast_add, Nat.cast_sum] at e1
   have fin : ∀ u : Polynomial Ω, u ≠ 0 → {c | b (c - algebraMap L Ω l) < 1 ∧ (u.rootMultiplicity c : ℤ) ≠ 0}.Finite :=
     fun u hu => (finite_setOf_isRoot hu).subset fun c h => by_contra fun hh =>
       h.2 (by simp [rootMultiplicity_eq_zero hh])
   rw [subringInProof_68 _ (fun c => b (c - algebraMap L Ω l) < 1) _ _ (hC.ratFunc_4 Ω F a a0),
     matrixGt_2 _ (fun β : S.endInProof => β.2.valuationIdentity (V.red β.1 a)) fun i => hC.ratFunc_4 L (S.K i) _ (tendstoGtAtTop i)]
-  simp only [up.2, ValuationRedRedData.CoeffEvalCondition, ValuationRedRedData.ev, fun i => (totalDegreeIffEval i).2, Finset.sum_sub_distrib]
+  simp only [up.2, ValuationRedRedData.CoeffEvalCondition, ValuationRedRedData.ev, fun i => (argumentInProof_518 i).2, Finset.sum_sub_distrib]
   have h1 := sumIdentity_115 (fun c => b (c - algebraMap L Ω l) < 1)
     (φ := fun c => (p.rootMultiplicity c : ℤ) - q.rootMultiplicity c)
     (((fin p up.1).union (fin q q1Impl)).subset fun c h => by

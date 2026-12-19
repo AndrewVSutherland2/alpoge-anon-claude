@@ -176,9 +176,9 @@ public theorem hrootsIsIntegralMap : AlgebraicIndependentAlgebraMap → GroundDe
       simp [f, hu i, Algebra.smul_def]
     have h0 : (MvPolynomial.bind₁ f P).coeff 0 = derivationInProof_2 u₀ P := by
       have h := MvPolynomial.eval₂Hom_bind₁ (RingHom.id AlgebraicClosureCarrier) 0 f P
-      have rEqZero : (fun i => MvPolynomial.eval₂Hom (RingHom.id AlgebraicClosureCarrier) 0 (f i)) = fun i => (u₀ i : AlgebraicClosureCarrier) := by
+      have argumentInProof_438 : (fun i => MvPolynomial.eval₂Hom (RingHom.id AlgebraicClosureCarrier) 0 (f i)) = fun i => (u₀ i : AlgebraicClosureCarrier) := by
         funext i; simp [f]
-      rw [rEqZero] at h
+      rw [argumentInProof_438] at h
       refine Eq.trans ?_ h
       change _ = MvPolynomial.eval 0 _
       rw [MvPolynomial.eval_zero]; rfl
@@ -196,7 +196,7 @@ public theorem hrootsIsIntegralMap : AlgebraicIndependentAlgebraMap → GroundDe
   set ev : MvPolynomial (Fin G) AlgebraicClosureCarrier →+* ℂ := (MvPolynomial.aeval u).toRingHom with logHeightLeFinrank
   have hcoefImpl : ∀ (x : Fin G → ℂ), (∀ i, w (x i) ≤ 1) → ∀ k,
       w (MvPolynomial.aeval x (Φ.coeff k)) ≤ 1 := fun x hx k =>
-    mvPolynomialLeOne_11 w (fun d => hC _ (hE.fueterPolyaConjectureStatement.2 k d).2) hx
+    mvPolynomialLeOne_11 w (fun d => hC _ (hE.integral.2 k d).2) hx
   have monotoneInProof_93 : (Φ.map ev).Monic := hE.monic.map _
   have hCardEqBy_22 : ∀ k, w ((Φ.map ev).coeff k) ≤ 1 := fun k => by
     rw [coeff_map]; exact hcoefImpl u hule k
@@ -223,7 +223,7 @@ public theorem hrootsIsIntegralMap : AlgebraicIndependentAlgebraMap → GroundDe
       eval_eq_sum_range' (hlt _ natDegree_map_le), ← Finset.sum_sub_distrib]
     refine w.map_sum_le fun k _ => ?_
     rw [← sub_mul, map_mul, map_pow, coeff_map, coeff_map, coeff_map, he₀]
-    refine (mul_le_mul' (mvPolynomialLeSupport_3 w (fun d => hC _ (hE.fueterPolyaConjectureStatement.2 k d).2) minimalPeriodInProof hule fun i => by
+    refine (mul_le_mul' (mvPolynomialLeSupport_3 w (fun d => hC _ (hE.integral.2 k d).2) minimalPeriodInProof hule fun i => by
       rw [w.map_sub_swap]; exact hdiff i) (pow_le_one' hy1 k)).trans_eq (mul_one _)
   have hbc : ∀ (e : MvPolynomial (Fin G) AlgebraicClosureCarrier →+* ℂ) (x : Fin G → ℂ), (∀ i, w (x i) ≤ 1) →
       (∀ P, e P = MvPolynomial.aeval x P) → ∀ k, w ((b.map e).coeff k) ≤ 1 := fun e x hx hex k => by
@@ -262,7 +262,7 @@ public theorem hrootsIsIntegralMap : AlgebraicIndependentAlgebraMap → GroundDe
       rw [eval_eq_sum_range, eval_eq_sum_range, map_sum]
       refine Finset.sum_congr rfl fun k _ => ?_
       rw [map_mul, map_pow, coeff_map, logHeightLeFinrank, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
-        mvPolynomialIdentity_108 hτ hSupportedEqBy fun d => hCardinalIdentity_2 (hE.fueterPolyaConjectureStatement.2 k d).1]
+        mvPolynomialIdentity_108 hτ hSupportedEqBy fun d => hCardinalIdentity_2 (hE.integral.2 k d).1]
     rw [IsRoot, h, hyr.eq_zero, map_zero]
   have hIsUnitIdentity_2 := (derivativeLeSub_2 w monotoneInProof_93 hCardEqBy_22 hyr hAevalEqAlgebraMap_5 hNeInProof).trans_lt
     ((w.map_sub_swap y (τ y)).trans_lt hSubgroupIdentity)

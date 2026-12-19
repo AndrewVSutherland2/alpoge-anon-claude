@@ -1,5 +1,5 @@
 import P.PureShimuraVarieties.AdelicGaloisAction.ArithmeticAction
-import P.PureShimuraVarieties.HermitianSymmetricDomains.ScalarColumnImage
+import P.PureShimuraVarieties.HermitianSymmetricDomains.MulVecMemOfMulVecSingleMem
 import P.PureShimuraVarieties.GeneralPosition.UnivPiFinset
 import P.PureShimuraVarieties.AdelicGaloisAction.DenMapMulVec
 import P.PureShimuraVarieties.HermitianSymmetricDomains.HasSubstOfConstantCoeffZeroLeOrderMul
@@ -59,7 +59,7 @@ theorem toPIdentity (c2 : F.C2Impl) (m0 : modelInProof_2) {σ u u'} (a : C.SrcTg
   obtain ⟨β, b1Impl, b2Impl, b3Impl⟩ := matrixEqExp m0 a b
   simpa [vEqAlgebraicIndependent c2 (C.wf _ _ _ _ a).1 b1Impl b2Impl.symm] using b3Impl N p
 theorem subMembershipLePow {M M' : ℕ} (d : M ∣ M') : D.subMembership M' ≤ D.subMembership M := Subgroup.closure_mono fun _ h => ⟨h.1, expSym_4 d h.2⟩
-theorem idealMembership_2 (lv : F.CanonicalHeightsImpl) (c2 : F.C2Impl) (m0 : modelInProof_2) (univPiFinset : ArithmeticActionSpanBoundCondition) (h : C.subalgebraInProof k y) {M : ℕ} (p : 0 < M) (d : 3 ∣ M) : ∃ k₂ : snocLast,
+theorem idealMembership_2 (lv : F.MemCongruenceSubgroupIff) (c2 : F.C2Impl) (m0 : modelInProof_2) (univPiFinset : ArithmeticActionSpanBoundCondition) (h : C.subalgebraInProof k y) {M : ℕ} (p : 0 < M) (d : 3 ∣ M) : ∃ k₂ : snocLast,
     FiniteDimensional ℚ k₂ ∧ ∀ σ ∈ matrixInProof_61 k₂, ∀ u, C.SrcTgtCoreConditionToRData σ y y u → expSym M (u M) 1 := by
   obtain ⟨B, z⟩ := C.base M p d
   haveI := h.2.1
@@ -111,7 +111,7 @@ theorem coeffLeCard {p E E' M M' : ℕ} {v : MatrixSubmoduleArithmeticAction p} 
     (mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_le (Nat.one_le_cast.2 v.hp.1.pos) (by gcongr))
       (pow_nonneg (Real.iSup_nonneg fun _ => v.ν.nonneg _) κ))⟩
 variable (S : EvenAevalIdentityValuationData)
-theorem existsFiniteDimensionalFinrank (f1 : ThetaFunctions.hcoordEach) (lv : F.CanonicalHeightsImpl) (c2 : F.C2Impl) (m0 : modelInProof_2) (univPiFinset : ArithmeticActionSpanBoundCondition) (tendstoGtAtTop_2 : ExpSymSubgroupCondition) {M Y : ℕ} {𝒢 : subalgebraInProof_8 D M} {η : ℝ}
+theorem existsFiniteDimensionalFinrank (f1 : ThetaFunctions.hcoordEach) (lv : F.MemCongruenceSubgroupIff) (c2 : F.C2Impl) (m0 : modelInProof_2) (univPiFinset : ArithmeticActionSpanBoundCondition) (tendstoGtAtTop_2 : ExpSymSubgroupCondition) {M Y : ℕ} {𝒢 : subalgebraInProof_8 D M} {η : ℝ}
     (h : (S.C D).subalgebraInProof k y) (h' : (S.C D).DerivationMvPolynomialCondition k y η) (p : 0 < M) (d : 3 ∣ M) (g : ∀ ρ : matrixInProof_61 k → _, (∀ g, (S.C D).SrcTgtCoreConditionToRData g.1 y y (ρ g)) →
       InlCondition D ρ → ∃ G₁ : Subgroup (matrixInProof_61 k), G₁.index ≠ 0 ∧ G₁.index ≤ Y ∧ ∀ g ∈ G₁, (ρ g (M ^ 3)).map (Int.cast : ℤ → ZMod (M ^ 3)) ∈ 𝒢) :
     ∃ k' : snocLast, FiniteDimensional ℚ k' ∧ finrank ℚ k' ≤ finrank ℚ k * Y ∧ ∀ (k'' : snocLast) (X : ℝ), FiniteDimensional ℚ k'' → k' ≤ k'' →
@@ -151,7 +151,7 @@ theorem powDivisibility_3 {q : ℕ} (h : q.Coprime 3) (B : ℕ) : ∃ M₀, 0 < 
       (Finset.mem_filter.1 u).2.pow_left 3), fun _ a b c => (Finset.dvd_prod_of_mem _ (Finset.mem_filter.2
         ⟨Finset.mem_Icc.2 ⟨b, a⟩, c⟩)).mul_left 3⟩
 
-theorem isoCore (f1 : ThetaFunctions.hcoordEach) (lv : F.CanonicalHeightsImpl) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (c2 : F.C2Impl) (m0 : modelInProof_2) (univPiFinset : ArithmeticActionSpanBoundCondition) (t1 : CoreConditionSpanInsertCondition) (submoduleInProof_36 : ValuationPrimesExpSymCondition)
+theorem isoCore (f1 : ThetaFunctions.hcoordEach) (lv : F.MemCongruenceSubgroupIff) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (c2 : F.C2Impl) (m0 : modelInProof_2) (univPiFinset : ArithmeticActionSpanBoundCondition) (t1 : CoreConditionSpanInsertCondition) (submoduleInProof_36 : ValuationPrimesExpSymCondition)
     (tendstoGtAtTop_2 : ExpSymSubgroupCondition) (S : EvenAevalIdentityValuationData) : ExtSubalgebraCondition_2 S := by
   intro iso absoluteValueEqNorm core engelBound D U₀ D' factInProof_3 s1 cr s2
   obtain ⟨n, core⟩ := core D D' cr
@@ -164,8 +164,8 @@ theorem isoCore (f1 : ThetaFunctions.hcoordEach) (lv : F.CanonicalHeightsImpl) (
   obtain ⟨c₂, b2Impl⟩ : PbImpl fun W => (3 * ((W + W ^ c₁ + 2) ^ c + W * W ^ c₁ + W)) ^ countablePolynomial := by pb
   obtain ⟨c₃, b3Impl⟩ : PbImpl fun W => (W + W ^ c₁ + W ^ c₂ + 2) ^ c + W ^ c₁ * W ^ c₂ := by pb
   obtain ⟨c₄, b4Impl⟩ : PbImpl fun W => W ^ c₃ * (3 * W ^ c₃ + W) ^ c₃ := by pb
-  refine ⟨2 * c₄, fun y hy y' hy' k η U U' t B β e e' ψ i1Impl h1 i2Impl h2 gp ex totalDegreeIffEval mapDomainEqDegree prodEqZero => ?_⟩
-  specialize absoluteValueEqNorm y hy y' hy' k η U U' t B β e e' ψ i1Impl h1 i2Impl h2 gp ex totalDegreeIffEval mapDomainEqDegree prodEqZero
+  refine ⟨2 * c₄, fun y hy y' hy' k η U U' t B β e e' ψ i1Impl h1 i2Impl h2 gp ex argumentInProof_518 argumentInProof_483 prodEqZero => ?_⟩
+  specialize absoluteValueEqNorm y hy y' hy' k η U U' t B β e e' ψ i1Impl h1 i2Impl h2 gp ex argumentInProof_518 argumentInProof_483 prodEqZero
   have x0 : ∀ W : ℕ, finrank ℚ k + η + B + 2 ≤ W → finrank ℚ k ≤ W ∧ B ≤ W ∧ 2 ≤ W ∧ η ≤ W := fun W w => by
     have := h1.1
     have : (0 : ℝ) ≤ B := B.cast_nonneg
@@ -189,7 +189,7 @@ theorem isoCore (f1 : ThetaFunctions.hcoordEach) (lv : F.CanonicalHeightsImpl) (
     obtain ⟨p, v, E₁, P, p1, p2, p3Impl⟩ := absoluteValueEqNorm ⊥ r (by simp) tendstoGtAtTop
     replace p2 := (valuationLePow _ r W _ (p + E₁) w1Impl le_self_add le_add_self (w2Impl.trans le_self_add) (by exact_mod_cast p2)).trans (b1Impl W hValuationEqMax)
     obtain ⟨K, _, k1Impl, k2Impl⟩ := core y y' U U' t W β e e' ψ P ⟨⟨gp.evalInProof_2.1, gp.evalInProof_2.2.imp fun _ u => ⟨u.1.trans submoduleInProof_20, u.2⟩⟩, gp.fullEqSingle.1,
-      fun i => (gp.fullEqSingle.2.1 i).trans (Int.ofNat_le.2 submoduleInProof_20), gp.fullEqSingle.2.2⟩ ex (totalDegreeIffEval.imp fun _ u => ⟨u.1.trans submoduleInProof_20, u.2⟩) mapDomainEqDegree
+      fun i => (gp.fullEqSingle.2.1 i).trans (Int.ofNat_le.2 submoduleInProof_20), gp.fullEqSingle.2.2⟩ ex (argumentInProof_518.imp fun _ u => ⟨u.1.trans submoduleInProof_20, u.2⟩) argumentInProof_483
     have c1 := v.hp.1.coprime_iff_not_dvd.2 p1
     obtain ⟨x, 𝔱, δ, q1Impl, q2Impl, q3Impl, -⟩ := p3Impl 3 ⟨three_pos, dvd_rfl, (c1.coprime_dvd_right addBound).symm⟩
     have k3 := (k2Impl p E₁ x 𝔱 δ v.hp.1 q1Impl q2Impl q3Impl).1.trans (Nat.pow_le_pow_left (show _ ≤ W + W ^ c₁ + 2 by omega) c)
@@ -198,7 +198,7 @@ theorem isoCore (f1 : ThetaFunctions.hcoordEach) (lv : F.CanonicalHeightsImpl) (
       (le_self_add.trans p2)).trans (le_add_self.trans le_self_add)) (by exact_mod_cast primrecGt)).trans (b2Impl W hValuationEqMax)
     have c3Impl := c1.mul_left (v'.hp.1.coprime_iff_not_dvd.2 primrecGtPair).coprime_mul_right_right
     have ne : p ≠ p' := fun e => primrecGtPair (e ▸ dvd_mul_left p r)
-    have nlImpl := isLeast_csInf (s := {N | MatrixSubmoduleCondition_6 ψ (p * p') N}) (existsFinMatrix dimInProof_2 gp.evalInProof_2.1.1 ex.1 mapDomainEqDegree _)
+    have nlImpl := isLeast_csInf (s := {N | MatrixSubmoduleCondition_6 ψ (p * p') N}) (existsFinMatrix dimInProof_2 gp.evalInProof_2.1.1 ex.1 argumentInProof_483 _)
     generalize sInf {N | MatrixSubmoduleCondition_6 ψ (p * p') N} = N at nlImpl
     obtain ⟨M₀, m1, prodEqMul, maxLeMaxRightMap, modelInProof⟩ := powDivisibility_3 (c3Impl.coprime_dvd_right addBound) (N ^ c)
     obtain ⟨x, 𝔱, δ, q1Impl, q2Impl, q3Impl, -, q4Impl, -⟩ := p3Impl M₀ ⟨m1, prodEqMul, maxLeMaxRightMap.coprime_mul_right_right⟩

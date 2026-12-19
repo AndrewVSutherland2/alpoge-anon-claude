@@ -57,13 +57,13 @@ theorem submoduleSize_9 (hg : moveVar g (submoduleSize I₀) = submoduleSize I�
   rw [← e, ← isometrySmulLipschitzWithEq, h, valueEqZero_4]
 
 theorem submoduleSize_8 (hg : moveVar g (submoduleSize I₀) = submoduleSize I₀) {u : W.M.F} (hu : IsFixedByStabilizer (submoduleSize I₀) u) :
-    IdealIndRenameBindData (entropyFiltration W (submoduleSize I₀)) (g • negCoordinateFiltration W I₀) u := by
+    ConePairingsCancelAt (entropyFiltration W (submoduleSize I₀)) (g • negCoordinateFiltration W I₀) u := by
   have hl : RenamingDisjointCondition I₀ u := hu.renamingZIdentity (ExportDependsOnTheory.dependsOnSubmoduleSize I₀)
-  have hp : RadialMetricAction.IdealIndRenameBindData (entropyFiltration W (submoduleSize I₀)) (negCoordinateFiltration W I₀) u := submoduleSize_12 hl
+  have hp : RadialMetricAction.ConePairingsCancelAt (entropyFiltration W (submoduleSize I₀)) (negCoordinateFiltration W I₀) u := submoduleSize_12 hl
   have hu' : g • u = u := hu g hg
   have h2 : conePairing u (negCoordinateFiltration W I₀) = conePairing (g • u) (g • negCoordinateFiltration W I₀) := (matrixIdentity_11 g _ _).symm
   rw [hu'] at h2
-  unfold RadialMetricAction.IdealIndRenameBindData at hp ⊢
+  unfold RadialMetricAction.ConePairingsCancelAt at hp ⊢
   rw [← h2]
   exact hp
 
@@ -75,13 +75,13 @@ theorem submoduleSizeIdentity_9 (hg : moveVar g (submoduleSize I₀) = submodule
     (u ⊞₂ (1 / 2 : ℝ≥0) • entropyFiltration W (submoduleSize I₀)) ⊞₂ (1 / 2 + e) • (g • negCoordinateFiltration W I₀) = u ⊞₂ e • (g • negCoordinateFiltration W I₀) := by
   have h : entropyFiltration W (submoduleSize I₀) ⊞₂ g • negCoordinateFiltration W I₀ = 0 := submoduleSize_9 hg
   have hpu := submoduleSize_8 hg hu
-  have hF : RadialMetricAction.IdealIndRenameBindData (entropyFiltration W (submoduleSize I₀)) (g • negCoordinateFiltration W I₀) (entropyFiltration W (submoduleSize I₀)) := submoduleSize_8 hg (submoduleMatrix_3 (ExportDependsOnTheory.locSubmoduleSize I₀))
-  have hx : RadialMetricAction.IdealIndRenameBindData (entropyFiltration W (submoduleSize I₀)) (g • negCoordinateFiltration W I₀) (u ⊞₂ (1 / 2 : ℝ≥0) • entropyFiltration W (submoduleSize I₀)) :=
-    IdealIndRenameBindData.box h hpu (hF.smul _)
-  have h1 := (IdealIndRenameBindData.addIdentity_25 h hpu 0 (1 / 2)).2
+  have hF : RadialMetricAction.ConePairingsCancelAt (entropyFiltration W (submoduleSize I₀)) (g • negCoordinateFiltration W I₀) (entropyFiltration W (submoduleSize I₀)) := submoduleSize_8 hg (submoduleMatrix_3 (ExportDependsOnTheory.locSubmoduleSize I₀))
+  have hx : RadialMetricAction.ConePairingsCancelAt (entropyFiltration W (submoduleSize I₀)) (g • negCoordinateFiltration W I₀) (u ⊞₂ (1 / 2 : ℝ≥0) • entropyFiltration W (submoduleSize I₀)) :=
+    ConePairingsCancelAt.box h hpu (hF.smul _)
+  have h1 := (ConePairingsCancelAt.addIdentity_25 h hpu 0 (1 / 2)).2
   rw [zero_add, RadialMetricAction.valueEqZero_3, RadialMetricAction.boxEqTop] at h1
   have h' : g • negCoordinateFiltration W I₀ ⊞₂ entropyFiltration W (submoduleSize I₀) = 0 := by rw [RadialMetricAction.boxMidIdentityEq]; exact h
-  have h2 := (IdealIndRenameBindData.addIdentity_25 h' hx.symm (1 / 2) e).1
+  have h2 := (ConePairingsCancelAt.addIdentity_25 h' hx.symm (1 / 2) e).1
   rw [← h2, h1]
 
 end ZeroFreeHalfPlane

@@ -29,10 +29,10 @@ theorem mvPolynomialBoundedDegree_6 (σ : Type) [Finite σ] (e : ℕ) : {H : MvP
     refine abs_le.1 ?_
     rw [← Int.natCast_natAbs]
     exact_mod_cast small hH _
-  · intro H hH H' hHImpl statement_eq_proof_type
+  · intro H hH H' hHImpl argumentInProof_159
     ext s
     by_cases hs : s ∈ H.support ∨ s ∈ H'.support
-    · have h := congrFun statement_eq_proof_type fun i => ⟨s i, hs.elim (low hH · i) (low hHImpl · i)⟩
+    · have h := congrFun argumentInProof_159 fun i => ⟨s i, hs.elim (low hH · i) (low hHImpl · i)⟩
       simpa only [Fin.val_mk, Finsupp.equivFunOnFinite_symm_coe] using h
     · rw [not_or, MvPolynomial.mem_support_iff, MvPolynomial.mem_support_iff, not_not, not_not] at hs
       rw [hs.1, hs.2]
@@ -124,7 +124,7 @@ theorem normEqLog (S : Finset (Place k)) : ∃ R : ℕ+, (∀ v ∈ S, v.norm ((
 namespace Data
 variable (Δ : Data K D A g)
 
-theorem isClosedImpl (e : ℕ) : IsClosed (Δ.exceptionalDivisor e) := by
+theorem isClosed_exceptionalDivisor (e : ℕ) : IsClosed (Δ.exceptionalDivisor e) := by
   refine (((isClosedSupportIdentity K).union (isClosedSupportIdentity D)).union (isClosedSupportIdentity A)).union
     ((IsClosed.union ?_ (isOpenInProof_22 _).isClosed_compl).union ?_)
   · rw [Set.setOf_exists]
@@ -177,7 +177,7 @@ theorem monicIffSum {G : ℕ → ℕ} (powMemO : NumberFieldPointCondition G) (�
   have small := (powMemO g k V _ _ Δ.atlas Δ.size F P all).resolve_left (specIdentity _ le_rfl)
   choose c hc using ArithmeticCondition_9.exists_isMaxOrderIndexSet Δ.atlas P ⟨0, all 0⟩
   obtain ⟨finite, low⟩ := hM F P c (fun w => all _) hRangeEmbedding unit fun w => small w _ (hc w)
-  have isOpenMemTarget := (abs_le.1 (ArithmeticCondition_9.supportLeFinrank normIdentityNormNonneg MulIdentityElimBoundCondition (submoduleSubfield_3 F P) _ finite fun w => by
+  have argumentInProof_479 := (abs_le.1 (ArithmeticCondition_9.supportLeFinrank normIdentityNormNonneg MulIdentityElimBoundCondition (submoduleSubfield_3 F P) _ finite fun w => by
     rw [sub_neg_eq_add]
     simpa only [mul_one] using iterateAttributeLe 1 F P w (c w) (all _) hRangeEmbedding (small w _ (hc w))).2).1
   have nonneg (N : ℕ+) : 0 ≤ Real.log (N : ℕ) := Real.log_natCast_nonneg _
@@ -185,7 +185,7 @@ theorem monicIffSum {G : ℕ → ℕ} (powMemO : NumberFieldPointCondition G) (�
     rw [PNat.mul_coe, Nat.cast_mul, Real.log_mul (Nat.cast_ne_zero.2 N.ne_zero) (Nat.cast_ne_zero.2 N'.ne_zero)]
   have pos : (0 : ℝ) < finrank ℚ F := Nat.cast_pos.2 finrank_pos
   have one : (1 : ℝ) ≤ Δ.m := Nat.one_le_cast.2 Δ.sections.1.1
-  generalize ∑ᶠ w : Place F, -Real.log (w.norm (P.value (Δ.a (c w)))) = x at low isOpenMemTarget
+  generalize ∑ᶠ w : Place F, -Real.log (w.norm (P.value (Δ.a (c w)))) = x at low argumentInProof_479
   have optionEquivLeftNeAeval : -(2 * finrank ℚ F * Real.log (M : ℕ)) ≤ x := by
     rcases le_total 0 x with h | h
     · exact (neg_nonpos.2 (mul_nonneg (by positivity) (nonneg M))).trans h
@@ -261,7 +261,7 @@ theorem atlasFactorialBound (atlas : NumberFieldEqnConditionCondition) (factoria
     (all : NumberFieldDimCondition_7 G (fun g j _ => T g j) fun g j d L => T g j * (d * (1 + Real.log d) ^ T g j + L)) :
     VojtaExplicitWith G T := by
   intro k _ _ V K D A hK hD hA
-  refine ⟨equivFinIdentity atlas factorialBound dual rank form hK hA, fun g Δ => ⟨fun e => ⟨Δ.isClosedImpl e, Δ.exceptionalDivisorNeUniv e⟩,
+  refine ⟨equivFinIdentity atlas factorialBound dual rank form hK hA, fun g Δ => ⟨fun e => ⟨Δ.isClosed_exceptionalDivisor e, Δ.exceptionalDivisorNeUniv e⟩,
     fun ε pos hXIdentity_3 logDiscr submoduleSubfield_3 => ⟨Δ.monicIffSum powMemO ε, fun N hN S F _ _ _ P B off => ?_⟩⟩⟩
   have one : (1 : ℝ) ≤ finrank ℚ F := Nat.one_le_cast.2 finrank_pos
   have L : 0 ≤ Real.log |(discr F : ℝ)| := by
@@ -298,12 +298,12 @@ theorem posClosed_2 {G : ℕ → ℕ} {T : ℕ → ℕ → ℕ} (h : VojtaExplic
 
 open Arithmetic.V.SharpForm
 
-theorem towerAbcStatementLe (b b' j j' : ℕ) (hb : b ≤ b') (hj : j ≤ j') : threeFold b j ≤ threeFold b' j' := by
-  have towerImpl (h : ℕ) {x y : ℕ} (le : x ≤ y) : AbcStatement.tower h x ≤ AbcStatement.tower h y := by
+theorem threeFold_mono (b b' j j' : ℕ) (hb : b ≤ b') (hj : j ≤ j') : threeFold b j ≤ threeFold b' j' := by
+  have argumentInProof_163 (h : ℕ) {x y : ℕ} (le : x ≤ y) : AbcStatement.tower h x ≤ AbcStatement.tower h y := by
     induction h with
     | zero => exact le
     | succ h ih => exact Nat.pow_le_pow_right two_pos ih
-  exact towerImpl 3 ((Nat.pow_le_pow_left (Nat.add_le_add_right hj 2) _).trans (Nat.pow_le_pow_right (Nat.succ_pos _)
+  exact argumentInProof_163 3 ((Nat.pow_le_pow_left (Nat.add_le_add_right hj 2) _).trans (Nat.pow_le_pow_right (Nat.succ_pos _)
     (Nat.pow_le_pow_right two_pos (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left (Nat.add_le_add_right hb 1) 5)))))
 
 open Arithmetic.V.SchemeSetting in
@@ -311,7 +311,7 @@ theorem vojtaExplicit : VojtaExplicitWith fiveExponentials threeFold :=
   have atlas := hprimHcoord existsPrimitiveElementOneNeZero constantsToAlgebra rangeFromSpec
     (adjoinRange_2 rangeFromSpec)
   atlasFactorialBound atlas (isAlgebraicIsAlgebraicDef (finiteDimensionalIntermediateField ofFiniteIsAlgebraic valuationSubringValuation_2) atlas
-    basisAdjoinRange.dual hOScheme) basisAdjoinRange.dual smoothExistsIsStandardSmoothOf exteriorPowerAlternatingMapLinear towerAbcStatementLe
+    basisAdjoinRange.dual hOScheme) basisAdjoinRange.dual smoothExistsIsStandardSmoothOf exteriorPowerAlternatingMapLinear threeFold_mono
     adjoinRange.2 addGt_81 logGt_11
 
 theorem vojtaBothDegrees : VojtaBothDegrees := posClosed_2 vojtaExplicit

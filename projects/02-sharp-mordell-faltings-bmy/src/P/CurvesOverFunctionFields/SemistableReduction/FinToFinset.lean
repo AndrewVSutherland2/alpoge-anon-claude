@@ -30,9 +30,9 @@ theorem finToFinset : ModelConditionGenusCondition := by
     exact ((mem _ _).1 h4).1 (hap _ hβ _ h1 ((mem _ _).1 h4).2).symm).1
   rw [Finset.card_biUnion fun β hβ β' hβ' hNeInProof => Finset.disjoint_left.2 fun γ h h' =>
     hNeInProof (hap _ hβ _ hβ' (arithmeticInProof_117 ((mem _ _).1 h).2 (arithmeticInProof_67 ((mem _ _).1 h').2)))] at this
-  have e : ∑ β ∈ R, ((V.subgroupEquivEval Ω f β : ℤ) - 1) = ∑ β ∈ R, ((T β).card : ℤ) := Finset.sum_congr rfl fun β hβ => by
+  have e : ∑ β ∈ R, ((V.agreeingCount Ω f β : ℤ) - 1) = ∑ β ∈ R, ((T β).card : ℤ) := Finset.sum_congr rfl fun β hβ => by
     have := Finset.card_erase_add_one ((K.fin β).mem_toFinset.2 (arithmeticInProof_75 V (hreg β hβ)))
-    rw [ValuationRedRedData.subgroupEquivEval, Set.ncard_eq_toFinset_card _ (K.fin β), ← this]
+    rw [ValuationRedRedData.agreeingCount, Set.ncard_eq_toFinset_card _ (K.fin β), ← this]
     push_cast
     ring
   rw [e]

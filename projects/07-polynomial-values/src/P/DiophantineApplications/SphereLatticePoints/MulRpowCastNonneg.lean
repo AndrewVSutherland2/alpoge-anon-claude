@@ -128,7 +128,7 @@ theorem mulRpowCastNonneg (hS : MatrixCastAddCondition) (hO : ArithmeticConditio
       exact powNonneg_13 hP hL hε hn hr
     have he := (hL 4 (s - r) 0).2.2.1 hsr
     have heB := le_trans (hL 4 (s - r) 0).2.2.2.2.2.2 (addLeMul_18 hs hr).2
-    refine ncardLePow_7 hP hε hB he.2 heB (addLeMul_18 hr hs).1 (fun natDegreeEqEval => natDegreeEqEval.1 + r) ?_ ?_
+    refine ncardLePow_7 hP hε hB he.2 heB (addLeMul_18 hr hs).1 (fun argumentInProof_493 => argumentInProof_493.1 + r) ?_ ?_
     · rintro ⟨p, q⟩ h1 ⟨p', q'⟩ h2 heq
       have hp : p = p' := add_right_cancel heq
       subst hp

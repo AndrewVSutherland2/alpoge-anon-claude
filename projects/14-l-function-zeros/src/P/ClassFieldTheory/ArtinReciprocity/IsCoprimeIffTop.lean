@@ -6,7 +6,7 @@ import P.ClassFieldTheory.ArtinReciprocity.SubgroupEqTop
 import P.ClassFieldTheory.ArtinReciprocity.IsMaximalEqPow
 import P.ClassFieldTheory.ArtinReciprocity.GalMulIdentity
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -139,4 +139,4 @@ end
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

@@ -19,14 +19,14 @@ theorem mulIdentity_426 (N : ℕ) (y : A.M.F) : d.D ((N : ℝ≥0) • y) = N * 
   rw [L2Filtration.natAbsEqX] at e
   rw [e, NNReal.coe_natCast]
 
-theorem degBoundInProof_13 {y : A.M.F} {R : ℕ} (xEqZero : A.IsFiniteStepGenerated y) (hy : BinaryForms.IsIntegerStepWithin y R) (l : ℤ) :
+theorem degBoundInProof_13 {y : A.M.F} {R : ℕ} (argumentInProof_444 : A.IsFiniteStepGenerated y) (hy : BinaryForms.IsIntegerStepWithin y R) (l : ℤ) :
     -d.deg (y.step l) ≤ d.D y := by
-  have sum := d.iocIdentity_2 (ArithmeticGaussianGeometry.CharZeroInjectiveCondition.triv A) xEqZero hy
+  have sum := d.iocIdentity_2 (ArithmeticGaussianGeometry.CharZeroInjectiveCondition.triv A) argumentInProof_444 hy
   simp only [d.trivIdentity, d.trivEqDeg] at sum
   rw [sum, ← Finset.sum_neg_distrib]
   by_cases hl : l ∈ Finset.Ioc (-(R : ℤ)) R
   · exact Finset.single_le_sum (f := fun i : ℤ => -d.deg (y.step i))
-      (fun i _ => neg_nonneg.2 (d.nonpos _ (xEqZero.2 _))) hl
+      (fun i _ => neg_nonneg.2 (d.nonpos _ (argumentInProof_444.2 _))) hl
   · have zero : -d.deg (y.step l) = 0 := by
       rcases le_or_gt l (-(R : ℤ)) with hle | hgt
       · have mono := y.anti (show ((l : ℤ) : ℝ) ≤ -(R : ℝ) by exact_mod_cast hle)
@@ -39,12 +39,12 @@ theorem degBoundInProof_13 {y : A.M.F} {R : ℕ} (xEqZero : A.IsFiniteStepGenera
         rw [hy.2.2] at mono
         rw [le_bot_iff.1 mono, d.degEqZero, neg_zero]
     rw [zero]
-    exact Finset.sum_nonneg fun i _ => neg_nonneg.2 (d.nonpos _ (xEqZero.2 _))
+    exact Finset.sum_nonneg fun i _ => neg_nonneg.2 (d.nonpos _ (argumentInProof_444.2 _))
 
-theorem logBound_70 {C : ℝ} (hC : d.LogPrimesLogCondition C) {y z : A.M.F} {R : ℕ} (hR : 1 ≤ R) (xEqZero : A.IsFiniteStepGenerated y) (subringInProof_8 : A.IsFiniteStepGenerated z)
+theorem logBound_70 {C : ℝ} (hC : d.LogPrimesLogCondition C) {y z : A.M.F} {R : ℕ} (hR : 1 ≤ R) (argumentInProof_444 : A.IsFiniteStepGenerated y) (subringInProof_8 : A.IsFiniteStepGenerated z)
     (hy : BinaryForms.IsIntegerStepWithin y R) (hz : BinaryForms.IsIntegerStepWithin z R) :
     d.D (y ⊞₂ z) ≤ d.D y + d.D z + C * R * Real.log (2 * R / 1) := by
-  have h := d.logBound_30 (ArithmeticGaussianGeometry.CharZeroInjectiveCondition.triv A) hC one_pos (by exact_mod_cast hR) xEqZero subringInProof_8 (supportMonomialIff.2 hy)
+  have h := d.logBound_30 (ArithmeticGaussianGeometry.CharZeroInjectiveCondition.triv A) hC one_pos (by exact_mod_cast hR) argumentInProof_444 subringInProof_8 (supportMonomialIff.2 hy)
     (supportMonomialIff.2 hz)
   simpa only [d.trivIdentity] using h
 
@@ -55,12 +55,12 @@ include h
 theorem logBound_9 : K.S.c₀ * K.S.ratFuncSubmodule * Real.log (2 * K.S.ratFuncSubmodule / 1) ≤ K.D₀ := by
   have c0 : 0 ≤ K.S.c₀ := K.S.hA.nonneg
   have R1Impl : (1 : ℝ) ≤ K.S.ratFuncSubmodule := by exact_mod_cast K.S.one_le
-  have logLeNatAbs : Real.log (2 * K.S.ratFuncSubmodule / 1) ≤ 2 * K.S.ratFuncSubmodule := by
+  have argumentInProof_481 : Real.log (2 * K.S.ratFuncSubmodule / 1) ≤ 2 * K.S.ratFuncSubmodule := by
     rw [div_one]
     exact (Real.log_le_sub_one_of_pos (by linarith)).trans (by linarith)
   have hPowEqDivLeSelf_2 : K.J / (K.Q : ℝ) ^ 60 ≤ K.J := div_le_self h.valuePos_3.le (h.oneLeLam 60)
   calc K.S.c₀ * K.S.ratFuncSubmodule * Real.log (2 * K.S.ratFuncSubmodule / 1) ≤ K.S.c₀ * K.S.ratFuncSubmodule * (2 * K.S.ratFuncSubmodule) :=
-        mul_le_mul_of_nonneg_left logLeNatAbs (mul_nonneg c0 (Nat.cast_nonneg _))
+        mul_le_mul_of_nonneg_left argumentInProof_481 (mul_nonneg c0 (Nat.cast_nonneg _))
     _ = 2 * K.S.c₀ * (K.S.ratFuncSubmodule : ℝ) ^ 2 := by ring
     _ ≤ K.D₀ := h.lamBinEntropy.trans (hPowEqDivLeSelf_2.trans h.low.2.2.1)
 
@@ -82,66 +82,66 @@ theorem valuePosAckBound : LowMidMonoBotData K := by
   refine ⟨?low, ?mid, ?hGt_56, ?mono, ?mv, ?box, ?smul, ?cardGt_2, ?step, ?ind, ?zero⟩
   case low =>
     intro c y hy hc
-    obtain ⟨xEqZero, hI, hD⟩ := hy
-    exact ⟨xEqZero, h.supportMonomialLevel hI hc, hD.trans (h.mulBoundInProof_291 hc)⟩
+    obtain ⟨argumentInProof_444, hI, hD⟩ := hy
+    exact ⟨argumentInProof_444, h.supportMonomialLevel hI hc, hD.trans (h.mulBoundInProof_291 hc)⟩
   case mid =>
     intro c y hy hc
-    obtain ⟨xEqZero, hI, hD⟩ := hy
+    obtain ⟨argumentInProof_444, hI, hD⟩ := hy
     have hc' : (c : ℝ) ≤ (K.Q : ℝ) ^ 10 := by exact_mod_cast hc
-    refine ⟨xEqZero, hI.mono (Nat.mul_le_mul_right _ hc), hD.trans ?_⟩
+    refine ⟨argumentInProof_444, hI.mono (Nat.mul_le_mul_right _ hc), hD.trans ?_⟩
     calc (c : ℝ) * K.D₀ ≤ (K.Q : ℝ) ^ 10 * K.D₀ := mul_le_mul_of_nonneg_right hc' D0Impl.le
       _ ≤ (K.Q : ℝ) ^ 10 * K.ρ * K.D₀ :=
           mul_le_mul_of_nonneg_right (le_mul_of_one_le_right (h.powStrictBound_2 10).le realInProof_37) D0Impl.le
   case hGt_56 =>
     intro y hy
-    obtain ⟨xEqZero, hI, hD⟩ := hy
+    obtain ⟨argumentInProof_444, hI, hD⟩ := hy
     have q : K.Q ^ 10 ≤ K.Q ^ 60 := Nat.pow_le_pow_right (by have := h.hLe_4; omega) (by norm_num)
-    refine ⟨xEqZero, h.supportMonomialLevel hI q, hD.trans ?_⟩
+    refine ⟨argumentInProof_444, h.supportMonomialLevel hI q, hD.trans ?_⟩
     calc (K.Q : ℝ) ^ 10 * K.ρ * K.D₀ ≤ (K.Q : ℝ) ^ 60 * K.ρ * K.D₀ :=
           mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (h.relLe (by norm_num)) ackBound_4) D0Impl.le
       _ ≤ K.S.TrdegOverCondition := h.low.2.1
   case mono =>
     intro c c' y hy hcc
-    obtain ⟨xEqZero, hI, hD⟩ := hy
-    exact ⟨xEqZero, hI.mono (Nat.mul_le_mul_right _ hcc),
+    obtain ⟨argumentInProof_444, hI, hD⟩ := hy
+    exact ⟨argumentInProof_444, hI.mono (Nat.mul_le_mul_right _ hcc),
       hD.trans (mul_le_mul_of_nonneg_right (by exact_mod_cast hcc) D0Impl.le)⟩
   case mv =>
-    intro g y xEqZero
-    have hD : d.D (g • y) = d.D y := d.actNatAbsEq g xEqZero
+    intro g y argumentInProof_444
+    have hD : d.D (g • y) = d.D y := d.actNatAbsEq g argumentInProof_444
     refine ⟨hD, CastRingHomSeparableCondition.isometryDistEqEq_3 g y, fun c hy => ?_, fun hy => ?_, fun hy => ?_⟩
     · obtain ⟨-, hI, hDy⟩ := hy
-      exact ⟨xEqZero.valuationStrictBound g, TransIsBigOCeilLtAddOneTheory.mapTopMapBot hI g, hD ▸ hDy⟩
+      exact ⟨argumentInProof_444.valuationStrictBound g, TransIsBigOCeilLtAddOneTheory.mapTopMapBot hI g, hD ▸ hDy⟩
     · obtain ⟨hI, hDy⟩ := hy
       exact ⟨TransIsBigOCeilLtAddOneTheory.mapTopMapBot hI g, hD ▸ hDy⟩
     · obtain ⟨-, hI, hDy⟩ := hy
-      exact ⟨xEqZero.valuationStrictBound g, TransIsBigOCeilLtAddOneTheory.mapTopMapBot hI g, hD ▸ hDy⟩
+      exact ⟨argumentInProof_444.valuationStrictBound g, TransIsBigOCeilLtAddOneTheory.mapTopMapBot hI g, hD ▸ hDy⟩
   case box =>
     intro c c' y y' hy hy' hcc
-    obtain ⟨xEqZero, hI, hD⟩ := hy
+    obtain ⟨argumentInProof_444, hI, hD⟩ := hy
     obtain ⟨closeInProof, hI', hD'⟩ := hy'
     have hc : c ≤ K.Q ^ 60 := le_trans (Nat.le_add_right _ _) hcc
     have hc' : c' ≤ K.Q ^ 60 := le_trans (Nat.le_add_left _ _) hcc
-    have hB := logBound_70 K.S.hA.box K.S.one_le xEqZero closeInProof (h.supportMonomialLevel hI hc) (h.supportMonomialLevel hI' hc')
-    refine ⟨xEqZero.box closeInProof, (hI.box hI').mono (by rw [← add_mul]; exact Nat.mul_le_mul_right _ (Nat.le_succ _)), ?_⟩
+    have hB := logBound_70 K.S.hA.box K.S.one_le argumentInProof_444 closeInProof (h.supportMonomialLevel hI hc) (h.supportMonomialLevel hI' hc')
+    refine ⟨argumentInProof_444.box closeInProof, (hI.box hI').mono (by rw [← add_mul]; exact Nat.mul_le_mul_right _ (Nat.le_succ _)), ?_⟩
     have lamBinEntropy := h.logBound_9
     push_cast
     linarith
   case smul =>
     intro N c y hy
-    obtain ⟨xEqZero, hI, hD⟩ := hy
-    refine ⟨xEqZero.smul _, by rw [mul_assoc]; exact hI.smul N, ?_⟩
+    obtain ⟨argumentInProof_444, hI, hD⟩ := hy
+    refine ⟨argumentInProof_444.smul _, by rw [mul_assoc]; exact hI.smul N, ?_⟩
     rw [mulIdentity_426, Nat.cast_mul, mul_assoc]
     exact mul_le_mul_of_nonneg_left hD (Nat.cast_nonneg N)
   case cardGt_2 =>
-    intro y xEqZero hy
+    intro y argumentInProof_444 hy
     obtain ⟨hI, hD⟩ := hy
-    refine ⟨xEqZero.smul _, (hI.smul K.k).mono (by rw [one_mul]; exact h.nodes.2.1), ?_⟩
+    refine ⟨argumentInProof_444.smul _, (hI.smul K.k).mono (by rw [one_mul]; exact h.nodes.2.1), ?_⟩
     rw [Nat.cast_one, one_mul, mulIdentity_426]
     exact (mul_le_mul_of_nonneg_left hD (Nat.cast_nonneg _)).trans h.nodes.2.2
   case step =>
     intro c y l hy
-    obtain ⟨xEqZero, hI, hD⟩ := hy
-    exact ⟨xEqZero.2 l, (degBoundInProof_13 xEqZero hI l).trans hD⟩
+    obtain ⟨argumentInProof_444, hI, hD⟩ := hy
+    exact ⟨argumentInProof_444.2 l, (degBoundInProof_13 argumentInProof_444 hI l).trans hD⟩
   case ind =>
     intro N T x hT hdegImpl hN hx
     obtain ⟨fx, hIdealDistinct, hDx⟩ := hx

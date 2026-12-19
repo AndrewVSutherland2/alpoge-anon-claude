@@ -1,5 +1,5 @@
 import P.GaussianGeometryEstimates.LevelPackages.ExplicitBoundsCondition
-import P.AbcPolynomialMethod.AtomRules.RelativeInequalityAt
+import P.AbcPolynomialMethod.AtomRules.Atom
 
 noncomputable section
 namespace Arithmetic.AbcPolynomialMethod
@@ -11,7 +11,7 @@ theorem explicitBounds_69 (h : AtomRulesTheory.OrderReductionHypotheses T s m) :
   ⟨h.wf, h.tau, h.k, h.A, h.e, h.N, h.subsetAdjoinInlMem⟩
 
 def carrierValue {dp : T.V → T.ι → ℝ} {w : ℕ} {ε : ℝ}
-    (L : ExplicitBounds.DepSmallCondition.NumberFieldOrderReductionCondition T s m dp w ε) : AtomRulesTheory.RelativeInequalityAtArithmeticData T s m dp w ε where
+    (L : ExplicitBounds.DepSmallCondition.NumberFieldOrderReductionCondition T s m dp w ε) : AtomRulesTheory.AtomArithmeticData T s m dp w ε where
   𝔏 := L.carrier
   rk := L.liouvilleInProof_86
   val := L.value
@@ -30,7 +30,7 @@ def carrierValue {dp : T.V → T.ι → ℝ} {w : ℕ} {ε : ℝ}
   bLeFinrank := L.liouville
 
 def explicitBounds_85 {dp : T.V → T.ι → ℝ} {w : ℕ} {ε : ℝ}
-    (L : AtomRulesTheory.RelativeInequalityAtArithmeticData T s m dp w ε) : ExplicitBounds.DepSmallCondition.NumberFieldOrderReductionCondition T s m dp w ε where
+    (L : AtomRulesTheory.AtomArithmeticData T s m dp w ε) : ExplicitBounds.DepSmallCondition.NumberFieldOrderReductionCondition T s m dp w ε where
   carrier := L.𝔏
   liouvilleInProof_86 := L.rk
   value := L.val

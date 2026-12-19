@@ -1,7 +1,7 @@
 import P.SerreUniformityBounds.WeilRepresentationForms.ModularForm4
 import P.SzpiroConjecture.MinimalDiscriminants.GcdGcdPosOfNeZeroLeft
 
-namespace Arithmetic.SubTranscendentalCondition.ToBlocksCondition
+namespace Arithmetic.EllipticCurveBounds.GaloisImageBounds
 
 open AbcStatement Corollaries IsDedekindDomain NumberField Module Real Rat.HeightOneSpectrum
 
@@ -74,8 +74,8 @@ theorem numNumNeZero {ε : ℝ} {A : ℕ} (hε : 0 ≤ ε) (h : NaturalInequalit
   have hmax : ((max x.num.natAbs x.den : ℕ) : ℝ) ≤ ((max (max |x.num| |x.den - x.num|) |(x.den : ℤ)| : ℤ) : ℝ) := by
     rw [← Int.cast_natCast, Int.cast_le, Nat.cast_max, Int.natCast_natAbs]
     exact max_le_max (le_max_left _ _) (le_abs_self _)
-  have differentiableOnEqExp := log_le_log (Nat.cast_pos.2 (lt_max_of_lt_right x.den_pos)) (hmax.trans hb)
-  rw [log_mul (by positivity) (by positivity), log_rpow hR, Nat.cast_pow, log_pow] at differentiableOnEqExp
+  have argumentInProof_397 := log_le_log (Nat.cast_pos.2 (lt_max_of_lt_right x.den_pos)) (hmax.trans hb)
+  rw [log_mul (by positivity) (by positivity), log_rpow hR, Nat.cast_pow, log_pow] at argumentInProof_397
   have h2 : log ((2 : ℕ) : ℝ) ≤ 1 := by
     have := log_two_lt_d9
     push_cast
@@ -112,8 +112,8 @@ theorem weierstrassCurvePrime {k l : ℕ} (hk : 12 * 5 + 90 = k) (hl : k + 11 = 
   refine ⟨fun W p hΔ hValueNonneg_31 hp hB => ?_, fun W₁ W₂ p h₁ h₂ hp hB hC =>
     hclosureHpModularForm ℚ _ _ (by norm_num) (by norm_num) (Nat.cast_nonneg _) habc W₁ W₂ p h₁ h₂ hp
       (hle.trans_lt (Nat.cast_lt.2 hB)) hC⟩
-  have memComplSingletonIff : 2 ^ 2 ^ 3 ≤ 2 ^ 2 ^ l := Nat.pow_le_pow_right two_pos (Nat.pow_le_pow_right two_pos (by omega))
-  refine evenZModArithmeticVariants ℚ W p hΔ hp (le_trans (by norm_num) (memComplSingletonIff.trans hB.le)) (fun h => ?_)
+  have argumentInProof_436 : 2 ^ 2 ^ 3 ≤ 2 ^ 2 ^ l := Nat.pow_le_pow_right two_pos (Nat.pow_le_pow_right two_pos (by omega))
+  refine evenZModArithmeticVariants ℚ W p hΔ hp (le_trans (by norm_num) (argumentInProof_436.trans hB.le)) (fun h => ?_)
     (modularFormInProof_8 ℚ _ _ (by norm_num) (by norm_num) (Nat.cast_nonneg _) habc W
       (Rat.castHom ℂ) p hΔ (hValueNonneg_31 _) hp (hle.trans_lt (Nat.cast_lt.2 hB)))
   rw [discr_rat] at h
@@ -126,4 +126,4 @@ theorem weierstrassCurvePrime_2 : ∀ (W₁ W₂ : WeierstrassCurve ℚ) (p : �
     p.Prime → 2 ^ 2 ^ 161 < p → IhCondition W₁ W₂ p → PolynomialKerCondition W₁ W₂ :=
   (weierstrassCurvePrime (k := 150) (l := 161) (by norm_num) (by norm_num)).2
 
-end Arithmetic.SubTranscendentalCondition.ToBlocksCondition
+end Arithmetic.EllipticCurveBounds.GaloisImageBounds

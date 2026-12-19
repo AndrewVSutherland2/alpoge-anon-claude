@@ -251,7 +251,7 @@ theorem toRingEquivEqDistBound (T : subgroupInProof) {s : ℂˣ} {g : T.G} {Φ :
   rw [hcomp, ← hvol]
   simp only [subgroupInProof.integralIdentity]
   rw [map_mul (T.ext Ψ), isFractionRingRingEquivOfRingEquivEq_5, hfix _ (RingHom.mem_range_self T.φ _),
-    algebraMapIdentity_613 T Ψ hΨ ha T.hNeInProof_2.2, pow_one, map_mul T.ι]
+    algebraMapIdentity_613 T Ψ hΨ ha T.nu_ne_zero_and_weight_one.2, pow_one, map_mul T.ι]
   exact mul_assoc _ _ _
 
 theorem intermediateFieldAdjoin_2 : CharZeroMvPolynomialCondition_3 := by

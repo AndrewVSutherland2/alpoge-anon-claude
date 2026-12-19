@@ -1,5 +1,5 @@
 import Mathlib
-import P.EllipticTranscendence.IsogenyEstimates.DerivIdealSheafIteratePowLe
+import P.EllipticTranscendence.IsogenyEstimates.LegendreTorsionIntegrality
 import P.EllipticTranscendence.IsogenyEstimates.SubmodulePointSubmodule
 
 set_option autoImplicit false

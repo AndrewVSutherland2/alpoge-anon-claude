@@ -4,7 +4,7 @@ namespace ComputableAlgebraicNumbers.ToReREPredTheory
 
 set_option linter.unusedSimpArgs false in
 theorem isAdicCompleteIdeal_3 {axImpl : ℕ → BaseIntNotPairCases} {φ : BaseIntNotPairCases} {τ : U → Prop}
-    (h : ∀ k, submoduleResidueField (fun n => (axImpl n).encodeBound_2) φ.encodeBound_2 k → IsSaturatedImpl τ k) :
+    (h : ∀ k, submoduleResidueField (fun n => (axImpl n).encodeBound_2) φ.encodeBound_2 k → SatisfiesClause τ k) :
     ∃ (Ω : Type) (_ : Field Ω) (P O : Set Ω), (∀ n v, (axImpl n).ValuationConditionConjCondition P O v) ∧
       ¬ φ.ValuationConditionConjCondition P O fun _ => 0 := by
   have : Nonempty VarNatNegPairCases := ⟨.nat 0⟩
@@ -13,7 +13,7 @@ theorem isAdicCompleteIdeal_3 {axImpl : ℕ → BaseIntNotPairCases} {φ : BaseI
   simp only [baseVarIntVar, pairGetD, pairInProof_7, List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true, and_true,
       iffIsSaturated, isSaturatedIffFalse, isSaturatedIff_2, iffIsSaturated_2, mvPolynomialInProof, k1Impl, k2Impl, k3, k4, k5, pairIdentity, pairEqBase, pairEqInt, f3Impl, f4, f5, pairIdentity_2, forall_and, forall_const] at h1 h2 h3
   obtain ⟨e1, e2, e3Impl, c1, c2, c3Impl, ofNatCond, ofNatCond_2, dvdRflAlg, r1, r2, addBound, zMod_4, hboundaryEq, hideal, baseInProof_2, baseInProof_4, hENNRealIdentity_3, hENNRealIdentity_11⟩ := h1
-  obtain ⟨t1, t2, t3Impl, univPiFinset, ltOfLeOfNeSubAddCancel, powBoundInProof_10, submoduleIffSubalgebra, b1Impl, b2Impl, b3Impl, b4Impl, pointSubmoduleLePow, phiInProof⟩ := h2
+  obtain ⟨t1, t2, t3Impl, univPiFinset, argumentInProof_482, powBoundInProof_10, submoduleIffSubalgebra, b1Impl, b2Impl, b3Impl, b4Impl, pointSubmoduleLePow, phiInProof⟩ := h2
   obtain ⟨g1, g2, continuousLinearMapInProof, subgroupInProof_2, decayLog, liftExistsNatGe, impLieMem, subDep_3, finrankPosTransLe⟩ := h3
   let S : Setoid ℕ := ⟨fun x y => τ (Q x y), e1, e2 _ _, e3Impl _ _ _⟩
   let Ω := Quotient S
@@ -53,7 +53,7 @@ theorem isAdicCompleteIdeal_3 {axImpl : ℕ → BaseIntNotPairCases} {φ : BaseI
       exact (q _ _).2 (univPiFinset a b e)
     | mul a b ha hb =>
       rw [VarNatNegPairCases.eval, ← ha, ← hb]
-      exact (q _ _).2 (ltOfLeOfNeSubAddCancel a b e)
+      exact (q _ _).2 (argumentInProof_482 a b e)
     | neg a ha =>
       rw [VarNatNegPairCases.eval, ← ha]
       exact (q _ _).2 (powBoundInProof_10 a e)

@@ -5,7 +5,7 @@ public import P.EffectiveVojtaInequality.FunctionFieldDerivations.Arithmetic2
 @[expose] public section
 
 noncomputable section
-namespace Arithmetic.ExplicitHeights.LiftLangCondition
+namespace Arithmetic.ExplicitHeights.LiftFormValueInequality
 open AbcStatement MvPolynomial Module Arithmetic.V Arithmetic.V.EffectiveForm
 
 section Helpers
@@ -141,4 +141,4 @@ theorem pairGtPow_2 {g m k N : ℕ} {P : Pair} {f : Fin N → P.K}
   rw [e]
   exact hmem i
 
-end Arithmetic.ExplicitHeights.LiftLangCondition
+end Arithmetic.ExplicitHeights.LiftFormValueInequality

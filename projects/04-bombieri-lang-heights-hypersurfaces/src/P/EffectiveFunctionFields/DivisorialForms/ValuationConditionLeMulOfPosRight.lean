@@ -51,8 +51,8 @@ end valuationConditionLeMulOfPosRight
 theorem valuationConditionLeMulOfPosRight : LiftCutOutInWeightCondition_3 := by
   intro hPL G G' liftInProof_39 logHeightInProof_12 existsMemOfMeasureNeZeroOfAe argumentInProof_10 g d m X hy hm
   obtain ⟨H, hH0, boundedDegree_138, hRangeEqBy_9⟩ := existsMemOfMeasureNeZeroOfAe g d X hy
-  have hG : ValuationCondition G := liftInProof_39.1
-  have hg₁ : g ≤ g * G g := Nat.le_mul_of_pos_right g (by have := hG.valuationStrictBound_2 g; omega)
+  have hG : IsGrowthFunction G := liftInProof_39.1
+  have hg₁ : g ≤ g * G g := Nat.le_mul_of_pos_right g (by have := hG.lt_apply g; omega)
   have hy₁ : X.FamImpl (g * G g) X.y :=
     ⟨hy.1.trans hg₁, fun i => valuationConditionLeMulOfPosRight.algOfSize hg₁ (hy.2 i)⟩
   obtain ⟨N, e, he, hspanImpl⟩ := argumentInProof_10 (g * G g) d X hy₁
@@ -63,13 +63,13 @@ theorem valuationConditionLeMulOfPosRight : LiftCutOutInWeightCondition_3 := by
     apply hH0
     have := (injective_iff_map_eq_zero _).1 X.basis.1 _ h0
     exact MvPolynomial.map_injective _ (algebraMap ℤ ℚ).injective_int (by simpa using this)
-  have key : ∀ f, X.IsFormImpl m f → ∀ l O, UpdateCondition_2 X.τ l O →
+  have key : ∀ f, X.IsRegularLogPluriform m f → ∀ l O, UpdateCondition_2 X.τ l O →
       aeval X.τ H ^ m * f / X.τ l ^ (g * G g) ∈ O := by
     intro f hf l O hO
-    obtain ⟨hdivImpl, differentiableOnEqExp⟩ := (hPL d X O).2 l hO
+    obtain ⟨hdivImpl, argumentInProof_397⟩ := (hPL d X O).2 l hO
     obtain ⟨u, -, hu⟩ := hf O hdivImpl
     have hf1 : O.valuation f ≤ 1 :=
-      hu.trans (pow_le_one' ((O.valuation_le_one_iff _).2 (differentiableOnEqExp u)) m)
+      hu.trans (pow_le_one' ((O.valuation_le_one_iff _).2 (argumentInProof_397 u)) m)
     obtain ⟨⟨-, hz⟩, hzlImpl, -⟩ := hO 0
     have hFixingSubgroupEqMemFixingSubgroup : ∀ k, k ≠ l → X.τ k ∈ O := fun k hk => by
       simpa [Function.update_of_ne hk] using hz k
@@ -96,17 +96,17 @@ theorem valuationConditionLeMulOfPosRight : LiftCutOutInWeightCondition_3 := by
   have tendstoAtTop_25 : ∀ k, AlgOfSize (G (g * G g)) X.τ (X.τ k) := fun k =>
     (phiInProof_4 E (g * G g) (X.y 0) (X.y 0) (hy₁.2 0) (hy₁.2 0)).2.2.2.2.1 k
   have b1Impl : G g ≤ G^[1] g := le_rfl
-  have b0Impl : g ≤ G^[1] g := hG.bLePow 1 g
-  have b2Impl : g * G g ≤ G^[2] g := hG.mulLeMax b0Impl b1Impl
+  have b0Impl : g ≤ G^[1] g := hG.le_iterate 1 g
+  have b2Impl : g * G g ≤ G^[2] g := hG.mul_le_iterate_succ b0Impl b1Impl
   have b3Impl : G (g * G g) ≤ G^[3] g := hG.powBoundInProof_4 b2Impl
   have b4Impl : G (G (g * G g)) ≤ G^[4] g := hG.powBoundInProof_4 b3Impl
   have hMatrixBound_2 : Bounded (G (g * G g)) (H ^ m) := by
     have := (boundedDegree_2 _ Empty (G g) 0 H H).2.2.2.2.2.2.2.1 boundedDegree_138 m
     refine (boundedDegree_2 _ Empty _ _ (H ^ m) (H ^ m)).1 ?_ this
     calc m * G g ≤ g * G g := Nat.mul_le_mul_right _ hm
-      _ ≤ G (g * G g) := (hG.valuationStrictBound_2 _).le
+      _ ≤ G (g * G g) := (hG.lt_apply _).le
   refine ⟨N, fun i => e i * c⁻¹,
-    ⟨he.1.trans ((hG.bLePow 0 _).trans ?_), fun i => ?_⟩, ?_⟩
+    ⟨he.1.trans ((hG.le_iterate 0 _).trans ?_), fun i => ?_⟩, ?_⟩
   · exact liftInProof_39.le (i := 3) b3Impl (by norm_num)
   · let w : Option (Fin X.n) → X.K := fun o => o.elim (e i) X.τ
     have hw : ∀ o, AlgOfSize (G (g * G g)) E.y (w o) := by
@@ -121,7 +121,7 @@ theorem valuationConditionLeMulOfPosRight : LiftCutOutInWeightCondition_3 := by
         ?_, ?_⟩
       · have h1 := (boundedDegree_2 (Option (Fin X.n)) Empty 0 0 0 0).2.2.1 none
         exact (boundedDegree_2 _ Empty 1 _ (MvPolynomial.X none) (MvPolynomial.X none)).1
-          (by have := hG.valuationStrictBound_2 (g * G g); omega) h1
+          (by have := hG.lt_apply (g * G g); omega) h1
       · rw [aeval_rename]; simpa [w, Function.comp_def, hCEqAdd] using hc'
       · rw [aeval_rename, MvPolynomial.aeval_X]
         have : aeval (w ∘ some) (H ^ m) = c := by simp [w, Function.comp_def, hCEqAdd]

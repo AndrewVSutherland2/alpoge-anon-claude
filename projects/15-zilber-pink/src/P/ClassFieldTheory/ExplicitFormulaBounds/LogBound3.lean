@@ -2,7 +2,7 @@ import Mathlib
 import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.ExplicitFormulaBounds.IsGreatestIsSquare
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace VonMangoldtArithmeticFunctionTheory
 
 open Complex
@@ -52,7 +52,7 @@ private lemma addLeLog_26 (M : ℝ) (a b : ℕ) (hab : (2 : ℝ) ^ a * 3 ^ b ≤
   have l2Impl := Real.log_two_gt_d9
   have expLeNorm := logBound_176
   have hpos : (0 : ℝ) < 2 ^ a * 3 ^ b := by positivity
-  have differentiableOnEqExp : Real.log ((2 : ℝ) ^ a * 3 ^ b) = a * Real.log 2 + b * Real.log 3 := by
+  have argumentInProof_397 : Real.log ((2 : ℝ) ^ a * 3 ^ b) = a * Real.log 2 + b * Real.log 3 := by
     rw [Real.log_mul (by positivity) (by positivity), Real.log_pow, Real.log_pow]
   have h1 := Real.log_le_log hpos hab
   have ha : (0 : ℝ) ≤ a := by positivity
@@ -60,7 +60,7 @@ private lemma addLeLog_26 (M : ℝ) (a b : ℕ) (hab : (2 : ℝ) ^ a * 3 ^ b ≤
   nlinarith [mul_le_mul_of_nonneg_left l2Impl.le ha, mul_le_mul_of_nonneg_left expLeNorm hb]
 
 private lemma iicLeLog_8 (x M : ℝ) (B c a b : ℕ) (r : ℝ) (hB : B ≤ 3000)
-    (hxB : x < (B : ℝ) + 1) (hAevalEqZero : M ≤ x) (hab : (2 : ℝ) ^ a * 3 ^ b ≤ M) (hr0 : 0 ≤ r)
+    (hxB : x < (B : ℝ) + 1) (argumentInProof_403 : M ≤ x) (hab : (2 : ℝ) ^ a * 3 ^ b ≤ M) (hr0 : 0 ≤ r)
     (hr : r ^ 2 ≤ M)
     (hcountImpl : ((Finset.range (B + 1)).filter (fun k => allRange_2 k = true)).card ≤ c)
     (hc : (c : ℝ) ≤ 3 / 2 * r * ((a : ℝ) * 0.6931471803 + b)) :
@@ -68,7 +68,7 @@ private lemma iicLeLog_8 (x M : ℝ) (B c a b : ℕ) (r : ℝ) (hB : B ≤ 3000)
   have hM : 0 < M := lt_of_lt_of_le (by positivity) hab
   have hL := addLeLog_26 M a b hab
   have hL0Impl : (0 : ℝ) ≤ (a : ℝ) * 0.6931471803 + b := by positivity
-  have hx0 : 0 ≤ x := hM.le.trans hAevalEqZero
+  have hx0 : 0 ≤ x := hM.le.trans argumentInProof_403
   have hfl : ⌊x⌋₊ ≤ B := by
     have : ⌊x⌋₊ < B + 1 := (Nat.floor_lt hx0).2 (by exact_mod_cast hxB)
     omega
@@ -80,9 +80,9 @@ private lemma iicLeLog_8 (x M : ℝ) (B c a b : ℕ) (r : ℝ) (hB : B ≤ 3000)
   have h1 : (((Finset.Iic ⌊x⌋₊).filter IsPrimePow).card : ℝ) ≤ c := by
     exact_mod_cast (Finset.card_le_card hsub).trans hcountImpl
   have hrs : r ≤ √x := by
-    have := Real.sqrt_le_sqrt (hr.trans hAevalEqZero)
+    have := Real.sqrt_le_sqrt (hr.trans argumentInProof_403)
     rwa [Real.sqrt_sq hr0] at this
-  have hLLeLam := hL.trans (Real.log_le_log hM hAevalEqZero)
+  have hLLeLam := hL.trans (Real.log_le_log hM argumentInProof_403)
   calc (((Finset.Iic ⌊x⌋₊).filter IsPrimePow).card : ℝ) ≤ c := h1
     _ ≤ 3 / 2 * r * ((a : ℝ) * 0.6931471803 + b) := hc
     _ ≤ 3 / 2 * √x * Real.log x := by
@@ -268,4 +268,4 @@ theorem logBound_204 (x : ℝ) (hx : 2 ≤ x) (hx' : x ≤ 3000) :
   linarith
 
 end VonMangoldtArithmeticFunctionTheory
-end DeductionImpl
+end ClassFieldTheory

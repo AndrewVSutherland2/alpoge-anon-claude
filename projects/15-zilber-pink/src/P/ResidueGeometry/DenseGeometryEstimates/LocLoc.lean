@@ -1,5 +1,5 @@
 import P.ResidueGeometry.DenseGeometryEstimates.PrimeNeZeroCondition
-import P.Framework.PrimePowerFiltrations.EquivariantRules.ZilberPinkHeightsIdentity
+import P.Framework.PrimePowerFiltrations.EquivariantRules.EntropyDistBound
 
 open scoped NNReal BigOperators
 noncomputable section
@@ -27,7 +27,7 @@ private theorem distLeOne_4 {n j Q : ℕ} [NeZero Q] {l θ R : ℝ≥0} {t J : �
     have : J⁻¹ ≤ 1 / 16 := by rw [inv_eq_one_div]; exact one_div_le_one_div_of_le (by norm_num) hJImpl
     calc J⁻¹ ^ 3 ≤ J⁻¹ := pow_le_of_le_one (by positivity) (this.trans (by norm_num)) (by norm_num)
       _ ≤ 1 / 16 := this
-  have isOpenMemTarget := distLeBinEntropy_2 (x := entropyFiltration W) eqvSubmodule (ENNRealIsDenseTheory.oneSmulGe submoduleInProof_68) hU hU' hpr (by linarith)
+  have argumentInProof_479 := distLeBinEntropy_2 (x := entropyFiltration W) eqvSubmodule (ENNRealIsDenseTheory.oneSmulGe submoduleInProof_68) hU hU' hpr (by linarith)
   have hp : (0 : ℝ) ≤ Real.log p := Real.log_natCast_nonneg p
   have card : Real.log (Fintype.card (ZMod (p ^ j) × ZMod Q)) ≤ 2 * J := by
     rw [Fintype.card_prod, ZMod.card, ZMod.card, Nat.cast_mul, Real.log_mul (by exact_mod_cast pow_ne_zero j (NeZero.ne p)) (by
@@ -42,7 +42,7 @@ private theorem distLeOne_4 {n j Q : ℕ} [NeZero Q] {l θ R : ℝ≥0} {t J : �
   have hl : (0 : ℝ) ≤ l := l.coe_nonneg
   have hs := Real.sqrt_nonneg (Real.binEntropy (2 * J⁻¹ ^ 3) + 2 * J⁻¹ ^ 3 * J)
   calc (l : ℝ) * dist (entropyFiltration W U) (entropyFiltration W U') ≤ l * (4 * √(Real.binEntropy (2 * J⁻¹ ^ 3) + 2 * J⁻¹ ^ 3 * J)) := by
-        refine mul_le_mul_of_nonneg_left (isOpenMemTarget.trans ?_) hl
+        refine mul_le_mul_of_nonneg_left (argumentInProof_479.trans ?_) hl
         simp only [NNReal.coe_one, mul_zero, zero_add, mul_one]
         linarith
     _ ≤ 1 := by nlinarith
@@ -54,7 +54,7 @@ private theorem zMod_8 {j : ℕ} {Δ Γ : Type} {q : PrimePowerFiltrationRule W 
   obtain ⟨powMemMem, hComapEqHB, hHBIdentity⟩ := indepIff.1 hAB
   obtain ⟨uS, algebraMapIdeal⟩ := ENNRealIsDenseTheory.shift powMemMem hHBIdentity (ENNRealIsDenseTheory.submoduleInjectiveSubmodule B)
   have hK' : Indep (pairVariables (fun ω => A ω + B ω) B) K := hK.mono (by traceDivisibilityY) (ENNRealIsDenseTheory.submoduleInjectiveSubmodule K)
-  have locFinrankCondition : Loc V := hK.2.1.rootSharpMordellConjecture hV
+  have locFinrankCondition : Loc V := hK.2.1.of_isDeterminedBy hV
   rw [boxMidIdentityEq (q B) (l • entropyFiltration W _), boxMidIdentityEq a (l • entropyFiltration W V),
     indepIndepGtEq algebraMapIdeal hK' ((matrixCondition uS.1).smul l) (submoduleMatrix_7 (submoduleMatrix_3 uS.1) l) (hq.isCentered B hComapEqHB) (hq.eqv.aevalEqU hComapEqHB)
       (submoduleMatrix_7 ((submoduleMatrix_3 locFinrankCondition).mono hV) l) ha, ← boxIdentity, ← (entropyFiltration_pair_and_orthogonal_of_indep (hK'.mono (ENNRealIsDenseTheory.submoduleInjective _ _) hV)).1]
@@ -87,7 +87,7 @@ theorem locLoc_2 : PrimeNeZeroCondition_46 := by
     have h₁ := hqnImpl B hComapEqHB
     have h₂ := sqrtBound_7 (W := W) hN hj submoduleInProof_74
     have hl : (0 : ℝ) ≤ l := l.coe_nonneg
-    refine (spanLeCard _ _).trans ?_
+    refine (radius_box_le_add _ _).trans ?_
     rw [valuationIdentity_3]
     nlinarith [mul_le_mul_of_nonneg_left h₂ hl, mul_le_mul_of_nonneg_right hLamBound_4 (mul_nonneg hl ht)]
   have toSubmoduleInProof_2 : shiftProj W l q A = projFixedByStabilizer A matrixLog := addIdentity_17 hq.eqv l spanUniv_9
@@ -97,7 +97,7 @@ theorem locLoc_2 : PrimeNeZeroCondition_46 := by
     intro E' u' i' h'
     have fVImpl : IsDeterminedBy (mvPolynomialPolynomial_2 (x ∘ Z) (lieLeNorm E')) (pairVariables Z E') := by traceDivisibilityY
     have hy : IsFixedByStabilizer (pairVariables Z E') (a ⊞₂ l • entropyFiltration W (mvPolynomialPolynomial_2 (x ∘ Z) (lieLeNorm E'))) :=
-      submoduleMatrixGt (hS.fix.mono (ENNRealIsDenseTheory.submoduleInjective _ _)) (submoduleMatrix_7 ((submoduleMatrix_3 ((hZImpl.evalEqZero u'.1).rootSharpMordellConjecture fVImpl)).mono fVImpl) l)
+      submoduleMatrixGt (hS.fix.mono (ENNRealIsDenseTheory.submoduleInjective _ _)) (submoduleMatrix_7 ((submoduleMatrix_3 ((hZImpl.evalEqZero u'.1).of_isDeterminedBy fVImpl)).mono fVImpl) l)
     have ye : Y E' = projFixedByStabilizer E' (a ⊞₂ l • entropyFiltration W (mvPolynomialPolynomial_2 (x ∘ Z) (lieLeNorm E'))) := by
       rw [hY.2 E' u' i', eqvIndep, projMonoEq (fun ω ω' e => by simp [lieLeNorm, e]) (ENNRealIsDenseTheory.zModValInjective E')]
     have := ENNRealIsDenseTheory.distLeMul_17 h' (ENNRealIsDenseTheory.submoduleInjective A B) (ENNRealIsDenseTheory.submoduleInjective_2 Z E') fx hy casesZero (D := 3 * ρ * l * t) (ν := ν)

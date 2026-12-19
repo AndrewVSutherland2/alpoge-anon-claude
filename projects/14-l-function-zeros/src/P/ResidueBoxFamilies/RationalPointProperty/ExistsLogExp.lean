@@ -14,7 +14,7 @@ open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
 
-namespace ArtinLSeries.FullImpl.RpowSubOneOneDivMulCancelTheory
+namespace ArtinLSeries.CoreApproximation.RpowSubOneOneDivMulCancelTheory
 
 theorem aLePow_5 {a T : ℝ} (ha : 0 ≤ a) (hT : 0 ≤ T) {N : ℕ} (hN : N ≠ 0) (h : a ^ N ≤ T) :
     a ≤ T ^ (1 / (N : ℝ)) := by
@@ -70,9 +70,9 @@ theorem powBoundInProof_204 {T β ϖ : ℝ} (hT : 1 ≤ T) (hx : 100 ≤ T ^ (1 
   generalize 750 / T = B at h2 h3
   linarith
 
-end ArtinLSeries.FullImpl.RpowSubOneOneDivMulCancelTheory
+end ArtinLSeries.CoreApproximation.RpowSubOneOneDivMulCancelTheory
 
-namespace ArtinLSeries.FullImpl.RpowNonnegRpowSubOneTheory
+namespace ArtinLSeries.CoreApproximation.RpowNonnegRpowSubOneTheory
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter ArtinLSeries.FamilyOperations
 
 set_option maxHeartbeats 800000 in
@@ -126,7 +126,7 @@ theorem matrixGt_96 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultrafilte
     (S := (r + 1) * Real.log Q) (by rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, hcard])
   have hS : Real.log (∏ _α : Unit × Fin (r + 1), (Q : ℝ)) ≤ (r + 1) * Real.log Q := by
     rw [Finset.prod_const, Finset.card_univ, Real.log_pow, hcard]
-  have differentiableOnEqExp : Real.log (∏ _α : Unit × Fin (r + 1), (Q' : ℝ)) + Real.log (∏ _α : Unit × Fin (r + 1), (Q : ℝ)) ≤
+  have argumentInProof_397 : Real.log (∏ _α : Unit × Fin (r + 1), (Q' : ℝ)) + Real.log (∏ _α : Unit × Fin (r + 1), (Q : ℝ)) ≤
       sc.T ^ (1 / 100 : ℝ) := by
     rw [Finset.prod_const, Finset.prod_const, Finset.card_univ, Real.log_pow, Real.log_pow, hcard]
     have h2 : ((r : ℝ) + 1) * (Real.log Q + Real.log Q') ≤ sc.T ^ (1 / 1000 : ℝ) * sc.T ^ (1 / 1000 : ℝ) :=
@@ -142,7 +142,7 @@ theorem matrixGt_96 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultrafilte
       _ ≤ q := realInProof_54
   have hNormLeX := ShiftedCoefficientFamilies.zModEvalIdentity (Q := fun _ => Q) (q := fun _ => q) (Q' := fun _ => Q') (q' := fun _ => q')
     hT v hvImpl 0 (by simp only [NNReal.coe_zero, add_zero]; linarith) _ _ (FamilyOperations.actInProof hpi hsq) hmodImpl hS
-    (fun _ => le_trans (mul_le_mul_of_nonneg_left hcoordEach_2 (Nat.cast_nonneg _)) realInProof_164) hq differentiableOnEqExp hnm
+    (fun _ => le_trans (mul_le_mul_of_nonneg_left hcoordEach_2 (Nat.cast_nonneg _)) realInProof_164) hq argumentInProof_397 hnm
   refine FamilyOperations.actInProof hNormLeX ?_
   have hSLeMul : ((r : ℝ) + 1) * Real.log Q ≤ sc.T := by
     have : ((r : ℝ) + 1) * Real.log Q ≤ sc.T ^ (1 / 1000 : ℝ) * sc.T ^ (1 / 1000 : ℝ) :=
@@ -179,9 +179,9 @@ theorem matrixGt_96 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultrafilte
     mul_le_mul_of_nonneg_left hk (by positivity)
   nlinarith [mul_nonneg (mul_nonneg hr0 hr0) hLogEqBy_7, mul_nonneg hr0 hLogEqBy_7]
 
-end ArtinLSeries.FullImpl.RpowNonnegRpowSubOneTheory
+end ArtinLSeries.CoreApproximation.RpowNonnegRpowSubOneTheory
 
-namespace ArtinLSeries.FullImpl
+namespace ArtinLSeries.CoreApproximation
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter
 
 set_option maxHeartbeats 800000 in
@@ -227,13 +227,13 @@ theorem existsLogExp_2 : ∃ c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpper
   have hPowEqLeTrans_79 : 10 * sc.Y ^ sc.n * sc.T ≤ sc.τ * Q' := le_trans hτ (mul_le_mul_of_nonneg_left hLeTransIdentity_42 sc.valuePos_2.le)
   have hnm : (Fintype.card (Unit × Fin (r + 1)) : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ) := by simp; linarith
   have algebraMapInProof_149 : ∀ v : SpecAlgebraicClosureCarrier, ((padicIntDistinct v : ℝ≥0) : ℝ) ≤ 4 := fun v => by cases v <;> norm_num [padicIntDistinct]
-  have h0 : ∀ v : SpecAlgebraicClosureCarrier, artinLSeriesFull 0 v = 0 := fun v => by cases v <;> simp [artinLSeriesFull]
+  have h0 : ∀ v : SpecAlgebraicClosureCarrier, infinityWeight 0 v = 0 := fun v => by cases v <;> simp [infinityWeight]
   have hExpIdentity_6 : 0 ≤ ResidueFamilyEstimates.oneInProof sc 5 := Real.rpow_nonneg hT0Impl.le _
   have hE : ∀ v : SpecAlgebraicClosureCarrier, (∀ u : ℤ, v = some u → |u| ≤ 2) → ∀ {g' : Unit × Fin (r + 1) → ℕ → ℝ → ℝ≥0},
       (∀ α m μ, g' α m μ ≤ rangeIndicator_2 g f m μ) → ∀ submoduleSubmoduleZMod : ∀ α, w.AtTopMeasureCondition sc Q (g' α),
       Le zMod_2 (FamImpl.smul (padicIntDistinct v) (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : Unit × Fin (r + 1) => Q') v 0 (ShiftedCoefficientFamilies.famZMod (Q := fun _ => Q) 0 submoduleSubmoduleZMod)))
-        (FamImpl.smul (padicIntDistinct v) (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : Unit × Fin (r + 1) => q') v (artinLSeriesFull 0 v)
-          (ShiftedCoefficientFamilies.famZMod (Q := fun _ => q) (artinLSeriesFull 0 v) fun _ => J))) (4 * (2 * ResidueFamilyEstimates.oneInProof sc 5)) := by
+        (FamImpl.smul (padicIntDistinct v) (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : Unit × Fin (r + 1) => q') v (infinityWeight 0 v)
+          (ShiftedCoefficientFamilies.famZMod (Q := fun _ => q) (infinityWeight 0 v) fun _ => J))) (4 * (2 * ResidueFamilyEstimates.oneInProof sc 5)) := by
     intro v hvImpl g' hab submoduleSubmoduleZMod
     rw [h0 v]
     refine FamilyOperations.actInProof (FamilyOperations.actSmul (RpowNonnegRpowSubOneTheory.matrixGt_96 hT hx realInProof_164 hqQ realInProof_54 hLogLePow_12 hab submoduleSubmoduleZMod J v hvImpl) _) ?_
@@ -243,17 +243,17 @@ theorem existsLogExp_2 : ∃ c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpper
       FamilyOperations.CoeffCondition_3 (FamImpl.smul (padicIntDistinct v) (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : Unit × Fin (r + 1) => Q') v 0 (ShiftedCoefficientFamilies.famZMod (Q := fun _ => Q) 0 submoduleSubmoduleZMod)))
         ((R : ℝ) / (ϖ : ℝ)) (ResidueFamilyEstimates.oneInProof sc 5) := by
     intro v hvImpl g' submoduleSubmoduleZMod
-    refine CutOutInWeightImpl.MeasureTheoryMonoTheory.coeffCondition_4 (ShiftedCoefficientFamilies.coeffConditionFam (Q' := fun _ => Q') hT v hvImpl 0 (padicIntDistinct v) ?_ submoduleSubmoduleZMod (fun _ => hPowEqLeTrans_79)
+    refine ProductFamilyEstimates.MeasureTheoryMonoTheory.coeffCondition_4 (ShiftedCoefficientFamilies.coeffConditionFam (Q' := fun _ => Q') hT v hvImpl 0 (padicIntDistinct v) ?_ submoduleSubmoduleZMod (fun _ => hPowEqLeTrans_79)
       (fun _ => hLogLePow_12) hnm) isOfFinAddOrderInProof_5
     have := algebraMapInProof_149 v
     simp only [NNReal.coe_zero, add_zero]
     linarith
   have hCardEqPowMem : ∀ v : SpecAlgebraicClosureCarrier, (∀ u : ℤ, v = some u → |u| ≤ 2) →
-      FamilyOperations.CoeffCondition_3 (FamImpl.smul (padicIntDistinct v) (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : Unit × Fin (r + 1) => q') v (artinLSeriesFull 0 v)
-          (ShiftedCoefficientFamilies.famZMod (Q := fun _ => q) (artinLSeriesFull 0 v) fun _ => J))) ((R : ℝ) / (ϖ : ℝ)) (ResidueFamilyEstimates.oneInProof sc 5) := by
+      FamilyOperations.CoeffCondition_3 (FamImpl.smul (padicIntDistinct v) (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : Unit × Fin (r + 1) => q') v (infinityWeight 0 v)
+          (ShiftedCoefficientFamilies.famZMod (Q := fun _ => q) (infinityWeight 0 v) fun _ => J))) ((R : ℝ) / (ϖ : ℝ)) (ResidueFamilyEstimates.oneInProof sc 5) := by
     intro v hvImpl
     rw [h0 v]
-    refine CutOutInWeightImpl.MeasureTheoryMonoTheory.coeffCondition_4 (ShiftedCoefficientFamilies.coeffConditionFam (Q' := fun _ => q') hT v hvImpl 0 (padicIntDistinct v) ?_ (fun _ => J)
+    refine ProductFamilyEstimates.MeasureTheoryMonoTheory.coeffCondition_4 (ShiftedCoefficientFamilies.coeffConditionFam (Q' := fun _ => q') hT v hvImpl 0 (padicIntDistinct v) ?_ (fun _ => J)
       (fun _ => hτ) (fun _ => logInProof_150) hnm) isOfFinAddOrderInProof_5
     have := algebraMapInProof_149 v
     simp only [NNReal.coe_zero, add_zero]
@@ -293,5 +293,5 @@ theorem existsLogExp_2 : ∃ c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpper
     push_cast
     linarith
 
-end ArtinLSeries.FullImpl
+end ArtinLSeries.CoreApproximation
 

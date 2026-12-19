@@ -128,18 +128,18 @@ structure Flat (L : Type*) [CompleteRankLattice L] {Ω : Type} [MeasurableSpace 
 theorem TopComapBoundConstData.isFiniteMeasureGtIndicatorIdentity {J : Type} [Fintype J] {x x' : J → L2Filtration L} (h : TopComapBoundConstData x x') :
     ∃ (ν : Measure (J → ℝ)) (_ : IsFiniteMeasure ν) (Φ : Flat L ν),
       ∀ j, Φ.Rep (fun ω => ω j) (x j) := by
-  obtain ⟨ν, fin, subMembership, iso, haddImpl, hsmulImpl, hcoord, hPowEqMatrix, -⟩ := h.strictMonoEqUniv
-  have subringDvdFactorial : subMembership 0 = 0 := by simpa using hsmulImpl 0 0
-  have hSubMembershipEqNorm : ∀ F, radius (subMembership F) = ‖F‖ := fun F => by
+  obtain ⟨ν, fin, argumentInProof_508, iso, haddImpl, hsmulImpl, hcoord, hPowEqMatrix, -⟩ := h.strictMonoEqUniv
+  have subringDvdFactorial : argumentInProof_508 0 = 0 := by simpa using hsmulImpl 0 0
+  have hSubMembershipEqNorm : ∀ F, radius (argumentInProof_508 F) = ‖F‖ := fun F => by
     rw [RadialMetricAction.radius, ← subringDvdFactorial, iso.dist_eq, dist_zero_right]
-  have matrixEqInner : ∀ F G : Lp ℝ 2 ν, conePairing (subMembership F) (subMembership G) = ∫ ω, F ω * G ω ∂ν := fun F G => by
+  have matrixEqInner : ∀ F G : Lp ℝ 2 ν, conePairing (argumentInProof_508 F) (argumentInProof_508 G) = ∫ ω, F ω * G ω ∂ν := fun F G => by
     have hi : inner ℝ F G = ∫ ω, F ω * G ω ∂ν := by simp [L2.inner_def, mul_comm]
     rw [RadialMetricAction.conePairing, hSubMembershipEqNorm, hSubMembershipEqNorm, iso.dist_eq, dist_eq_norm, norm_sub_sq_real, ← hi]; ring
   have toLp_eq : ∀ {g : (J → ℝ) → ℝ} (hg : MemLp g 2 ν) (F : Lp ℝ 2 ν),
       (F : (J → ℝ) → ℝ) =ᵐ[ν] g → hg.toLp g = F := fun hg F hF =>
     Lp.ext (hg.coeFn_toLp.trans hF.symm)
   refine ⟨ν, fin,
-    { Rep := fun f z => Measurable f ∧ ∃ hf : MemLp f 2 ν, subMembership (hf.toLp f) = z
+    { Rep := fun f z => Measurable f ∧ ∃ hf : MemLp f 2 ν, argumentInProof_508 (hf.toLp f) = z
       measurableGtENNReal := fun hz => hz.1
       memLp := fun hz => hz.2.1
       ex := fun memSupportIffCoeffSum hf => ⟨_, memSupportIffCoeffSum, hf, rfl⟩

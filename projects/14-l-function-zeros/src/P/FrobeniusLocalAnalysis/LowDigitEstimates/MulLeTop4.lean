@@ -82,12 +82,12 @@ theorem mulLeTop_10 : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L
       push_cast
       rw [abs_neg, abs_of_nonneg (by positivity)]
       exact_mod_cast this.le
-    have hp := ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.TEqSumEmptyTheory.addLeCard_2 (E.w.linearIndependentMemSubmodule 1)
+    have hp := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.TEqSumEmptyTheory.addLeCard_2 (E.w.linearIndependentMemSubmodule 1)
       (ExportDependsOnTheory.submoduleSubmoduleHA (hEvalAddMonoidHom i)) hind hB
     refine le_trans (le_of_eq ?_) (hp.trans (ReprSumSelfPowLeTheory.cardBound_48 E (hPosIdentity i) hc hZT))
     congr 1
     funext ω
-    simp only [ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.submoduleInProof_5, one_mul, ReprSumSelfPowLeTheory.zModEqExpIdentity (E.w.linearIndependentMemSubmodule 1), ← sub_eq_add_neg]
+    simp only [ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.submoduleInProof_5, one_mul, ReprSumSelfPowLeTheory.zModEqExpIdentity (E.w.linearIndependentMemSubmodule 1), ← sub_eq_add_neg]
   have hν : (Fintype.card ι : ℝ) ≤ E.sc.T :=
     le_trans hι (le_trans (pow_le_pow_right₀ hZ1 (by omega : κ ≤ κ + k + 6)) hZc)
   have key := ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.distLePow_15 E.ℛ hν hc

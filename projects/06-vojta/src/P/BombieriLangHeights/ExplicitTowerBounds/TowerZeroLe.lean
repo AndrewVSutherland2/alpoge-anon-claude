@@ -6,7 +6,7 @@ namespace Arithmetic.TowerFactorials
 open AbcStatement NumberField MvPolynomial Module Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.SharpForm Arithmetic.ExplicitHeights Arithmetic.DivisorialModels
 open PowLtPowRightAddRightCommTheory
 
-namespace AbcStatementTowerCondition
+namespace TowerComparisonsOfMonotone
 
 variable {g x : ℕ}
 
@@ -126,10 +126,10 @@ theorem towerBoundInProof_24 (hF : GrowthSteps.MonotoneConditionCondition) (hX :
       _ ≤ tower 5 (x + 13) := mulLeTower (nLeTower depInProof_131) hPowEqLeSelfPow_4 (by omega) (by omega)
   exact (towerBoundInProof 3 h6Impl).trans_eq (towerIdentity_4 5 (x + 13) 3)
 
-end AbcStatementTowerCondition
+end TowerComparisonsOfMonotone
 
-open AbcStatementTowerCondition in
-theorem towerZeroLe : TowerFactorials.AbcStatementTowerCondition := by
+open TowerComparisonsOfMonotone in
+theorem towerZeroLe : TowerFactorials.TowerComparisonsOfMonotone := by
   intro hF g d c
   obtain ⟨x, hX⟩ : ∃ x, 10 ^ 24 * (g + 2) ^ 2 = x := ⟨_, rfl⟩
   have hc : c ≤ tower 8 (x + 12) := sizeLeTower hX
@@ -161,9 +161,9 @@ theorem towerZeroLe : TowerFactorials.AbcStatementTowerCondition := by
         _ ≤ tower 2 (m + 3) := mulLeTower (nLeTower       h4) h2 (by omega) (by omega)
     have hpowImpl : 2 ^ (10 ^ 4 * n ^ 3) ≤ tower 4 (m + 3) :=
       aLeTower (powLeTower toIntegerInProof) (by norm_num) le_rfl
-    have differentiableOnEqExp : sizeDepth_2 g + 1 ≤ tower 4 (m + 3) := addLeTower_2 (towerBoundInProof_28 hX) (by omega)
+    have argumentInProof_397 : sizeDepth_2 g + 1 ≤ tower 4 (m + 3) := addLeTower_2 (towerBoundInProof_28 hX) (by omega)
     have hA : 2 ^ (10 ^ 4 * n ^ 3) * (sizeDepth_2 g + 1) ≤ tower 4 (m + 4) :=
-      mulLeTower hpowImpl differentiableOnEqExp (by omega) (by omega)
+      mulLeTower hpowImpl argumentInProof_397 (by omega) (by omega)
     have himageInProof : tower 4 (2 ^ (10 ^ 4 * n ^ 3) * (sizeDepth_2 g + 1)) ≤ tower 8 (m + 12) :=
       aLeTower ((towerBoundInProof 4 hA).trans_eq (towerIdentity_4 4 (m + 4) 4)) (by norm_num) (by omega)
     have hc' : c ≤ tower 8 (m + 12) := aLeTower hc le_rfl (by omega)

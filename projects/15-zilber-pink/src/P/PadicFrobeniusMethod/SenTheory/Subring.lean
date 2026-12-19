@@ -22,7 +22,7 @@ def subringInProof_5 (O : Subring ℂ) {N : ℕ → Subgroup (subgroupInProof_8 
     mul_mem' := fun ⟨m, a⟩ ⟨m', a'⟩ => ⟨max m m', fun g v => by rw [map_mul, a g (h le_sup_left v), a' g (h le_sup_right v)]⟩
     add_mem' := fun ⟨m, a⟩ ⟨m', a'⟩ => ⟨max m m', fun g v => by rw [map_add, a g (h le_sup_left v), a' g (h le_sup_right v)]⟩ }
 
-theorem finrankIdentitySubIdentity : SubmoduleConditionCondition_48 := fun cp existsCastSubmatrix fr finrankIdentity_2 finrankEqProd natDegreeEqQ sp subIdentity_4 p _ u e t O h2 a h n ρ u' s r g1 g2 => by
+theorem finrankIdentitySubIdentity : SubmoduleConditionCondition_48 := fun cp argumentInProof_466 fr finrankIdentity_2 finrankEqProd natDegreeEqQ sp subIdentity_4 p _ u e t O h2 a h n ρ u' s r g1 g2 => by
   classical
   have q1Impl : (1 : ℝ) < p := Nat.one_lt_cast.2 (Fact.out : p.Prime).one_lt
   have q0 := one_pos.trans q1Impl
@@ -67,7 +67,7 @@ theorem finrankIdentitySubIdentity : SubmoduleConditionCondition_48 := fun cp ex
       rw [← subringInProof_22, k x m v, k x' m (y' ▸ oMembership_8 a g.2.1 v)]
       exact w _ _ y')
   have on : ∀ z, ∃ g : subgroupInProof_8 u e t, z = ofRealIdentity u e t g ∧ ∀ x ∈ submoduleInProof_28 p O, u'.v.ν (s (g.1 x)) = u'.v.ν (s x) := fun z => by
-    obtain ⟨τ, m, c⟩ := (existsCastSubmatrix p u').2.1 z
+    obtain ⟨τ, m, c⟩ := (argumentInProof_466 p u').2.1 z
     obtain ⟨g, c1, c2⟩ := supportEqUpdate u' (s.comp O.subtype) (fun x v => (u'.hW _).2 ⟨v.elim (fun ⟨f, y⟩ => (congrArg s y ▸ ((u'.hW _).1 (g1 f).1).1 :))
       fun ⟨j, y⟩ => (congrArg s y ▸ g2 j :), sLeCard a g1 x.2⟩) τ m
     exact ⟨g, c1 z c, fun x v => (congrArg _ (ext _ (s.comp (submoduleInProof_28 p O).subtype) (fun x m _ => by simp) τ g c2 ⟨x, v⟩
@@ -111,7 +111,7 @@ theorem finrankIdentitySubIdentity : SubmoduleConditionCondition_48 := fun cp ex
         rintro z (w | rfl | rfl)
         exacts [⟨.C ⟨z, Subring.subset_closure (.inl w)⟩, Polynomial.eval₂_C _ _⟩, ⟨.C ⟨_, Subring.subset_closure (.inr (.inl rfl))⟩,
           Polynomial.eval₂_C _ _⟩, ⟨.X, Polynomial.eval₂_X _ _⟩])
-        (subEqSubmoduleSystem finrankIdentity_2 fr h2 a h j (isPrimitiveRootMvPolynomial j).pow_eq_one ((n1 x).1 l) (by simpa only [coe_empty, Set.union_empty, Subfield.closure_eq] using v))
+        (mem_closure_of_mem_fieldClosure finrankIdentity_2 fr h2 a h j (isPrimitiveRootMvPolynomial j).pow_eq_one ((n1 x).1 l) (by simpa only [coe_empty, Set.union_empty, Subfield.closure_eq] using v))
       have c0 : ∀ (c : subringInProof_71 e (t j) 1) (g : subgroupInProof_8 u e t), g.1 c = c := fun c g =>
         (Subring.closure_le (t := g.1.toRingHom.eqLocus (RingHom.id ℂ))).2 (by
           rintro _ (⟨f, rfl⟩ | rfl | rfl)

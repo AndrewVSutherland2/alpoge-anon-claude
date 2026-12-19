@@ -52,7 +52,7 @@ theorem hcposDivNeZero : AbcStatementRelativeInequalityAt_6 := by
   set R : ℝ := (AbcStatement.naturalRadical (a * b * c) : ℝ) with hR
   have hR1 : (1 : ℝ) ≤ R := by rw [hR]; exact_mod_cast oneLeAbcStatement _
   have hIdealEqPosOfNeZero : 0 < R := by linarith
-  have differentiableOnEqExp : Real.log c ≤ (1 + ε) * Real.log R + A := by
+  have argumentInProof_397 : Real.log c ≤ (1 + ε) * Real.log R + A := by
     have := mul_le_mul_of_nonneg_left hN (by linarith : (0 : ℝ) ≤ 1 + ε)
     linarith
   have hexpImpl : (c : ℝ) ≤ Real.exp (A : ℝ) * R ^ (1 + ε) := by

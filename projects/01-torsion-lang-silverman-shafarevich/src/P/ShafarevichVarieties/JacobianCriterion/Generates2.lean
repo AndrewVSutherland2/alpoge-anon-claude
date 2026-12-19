@@ -6,7 +6,7 @@ open MvPolynomial
 namespace ProjectiveVarieties
 
 theorem generatesInProof_5 : IdealInrBoundCondition → SubringGenCondition → IdealAlgebraMapCondition → MatrixMvPolynomialCondition_2 → ExpSymSubmoduleValuationSubringData → GeneratesInProof := by
-  intro constantCoeffEqAdd gb fb cr jt N c k J _ _ _ G rk aevalEqZero L _ φ x on
+  intro constantCoeffEqAdd gb fb cr jt N c k J _ _ _ G rk argumentInProof_447 L _ φ x on
   classical
   obtain ⟨ι, κ, hΔ⟩ := rk L φ x on
   haveI : CharZero L := charZero_of_injective_ringHom φ.injective
@@ -33,7 +33,7 @@ theorem generatesInProof_5 : IdealInrBoundCondition → SubringGenCondition → 
             adjugateEqPerm (toAffinePoint φ G) (Fin.cons l ι : Fin (c + 1) → J) (Fin.cons j κ : Fin (c + 1) → Fin N) :=
           congrArg Matrix.det (Matrix.ext fun a b => Fin.cases rfl (fun _ => rfl) a)
         rw [← (cr N c L _ κ j).1, e, b2Impl, b1Impl]
-        exact (valuationSubringMembership L φ).1 (Ideal.mem_map_of_mem _ (aevalEqZero _ _))
+        exact (valuationSubringMembership L φ).1 (Ideal.mem_map_of_mem _ (argumentInProof_447 _ _))
       · simp only [map_add, add_mul, Finset.sum_add_distrib]
         exact Ideal.add_mem _ ha hb
       · rw [smul_eq_mul, AddEqZeroIffOneSubDvdOneSubPowTheory.coeffIdentity_21]
@@ -55,12 +55,12 @@ theorem generatesInProof_5 : IdealInrBoundCondition → SubringGenCondition → 
     rwa [this, map_zero, sub_zero] at q2Impl
   choose h h1 h2 using kroneckerMapEqTrace
   letI := φ.toAlgebra
-  have totalDegreeIffEval := fun π => (fb N k L (gen (G ∘ ι))).2.2 Unit J (fun j _ => G j) (fun _ => ∏ l, h l) π fun j => by
+  have argumentInProof_518 := fun π => (fb N k L (gen (G ∘ ι))).2.2 Unit J (fun j _ => G j) (fun _ => ∏ l, h l) π fun j => by
     rw [Fintype.sum_unique]
     show toAffinePoint φ G j * ∏ l, h l ∈ (gen (G ∘ ι)).map (map φ)
     rw [← Finset.prod_erase_mul _ _ (Finset.mem_univ j), mul_comm, mul_assoc]
     exact b3Impl.le (Ideal.mul_mem_left _ _ (h2 j))
-  choose g g1 g2 using totalDegreeIffEval
+  choose g g1 g2 using argumentInProof_518
   obtain ⟨π, hπ⟩ := AddEqZeroIffOneSubDvdOneSubPowTheory.transitionMapImpl x (∏ l, h l) (by
     rw [map_prod]
     exact Finset.prod_ne_zero_iff.2 fun l _ => h1 l) (fun π => g π ()) fun π => g1 π ()

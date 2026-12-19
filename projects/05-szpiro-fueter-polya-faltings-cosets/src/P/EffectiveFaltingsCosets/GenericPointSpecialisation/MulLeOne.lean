@@ -76,7 +76,7 @@ private theorem algebraicClosureLePow {F : Type} [Field F] [Algebra F K] [Algebr
     rw [p.eq_C_content_mul_primPart, map_mul, aeval_C] at hpy
     exact (mul_eq_zero.mp hpy).resolve_left hc
   set f := q.map (evalRingHom 0) with eNNReal_17
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     intro hf
     have hdvd : C X ∣ q := by
       rw [C_dvd_iff_dvd_coeff]
@@ -85,7 +85,7 @@ private theorem algebraicClosureLePow {F : Type} [Field F] [Algebra F K] [Algebr
       have := congrArg (fun g => g.coeff k) hf
       simpa [eNNReal_17, coeff_map] using this
     exact not_isUnit_X (p.isPrimitive_primPart X hdvd)
-  refine ⟨f, rEqZero, ?_⟩
+  refine ⟨f, argumentInProof_438, ?_⟩
   have hsplit : ∀ a : F[X], algebraMap F[X] K a = algebraMap F K (a.coeff 0) + u * algebraMap F[X] K (divX a) := by
     intro a
     conv_lhs => rw [← divX_mul_X_add a]

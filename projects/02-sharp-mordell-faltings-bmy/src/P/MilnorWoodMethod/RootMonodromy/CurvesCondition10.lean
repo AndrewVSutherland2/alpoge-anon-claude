@@ -1,4 +1,4 @@
-import P.MilnorWoodMethod.RootMonodromy.Curves
+import P.MilnorWoodMethod.RootMonodromy.RootMonodromyInputs
 
 open Set Filter Topology Metric Equiv Arithmetic.MilnorWood.Order Arithmetic.MilnorWood.TranspositionSystems Arithmetic.MilnorWood.RootMonodromy
 
@@ -154,13 +154,13 @@ private theorem allIdentity_4 (cross : FrameIccCondition) (edges : ContinuousAll
     _ = Q.S.M u.1.1 a b h v := by rw [h3.2]
     _ = subalgebraMatrixInl (Q.ε' u) v (cardLeAdd P) := edgeInProof_7 u a b h v hadm
 
-private theorem allEqGen (cardEqPos : ForAllDataGenCondition) (finsuppEqAdd : TopBotFinrankBoundBotData) (cross : FrameIccCondition) (edges : ContinuousAllCondition)
+private theorem allEqGen (cardEqPos : ForAllDataGenCondition) (argumentInProof_472 : TopBotFinrankBoundBotData) (cross : FrameIccCondition) (edges : ContinuousAllCondition)
     (Q : AllAllEqColData k d n) (u : AtTopMeasureCondition k (d + 2) n) (i : Fin (d + n + 2)) :
     ∀ᶠ u' in 𝓝 u, ∀ v, subalgebraMatrixInl (Q.ε' u') v (Q.R'.K (Q.all u) (Q.all u') (gen i)) = subalgebraMatrixInl (Q.ε' u) v (gen i) := by
   classical
   set y := Q.R'.y (Q.all u) with hy
   set Z : Set ℂ := {T | ¬(u.1.1.F T).Separable} ∪ range y with spaceInProof_38
-  have hZImpl : Z.Finite := (((finsuppEqAdd k (d + 2) Q.pos).2.2 u.1.1).2.1).union (finite_range y)
+  have hZImpl : Z.Finite := (((argumentInProof_472 k (d + 2) Q.pos).2.2 u.1.1).2.1).union (finite_range y)
   have hyZ : ∀ j, y j ∈ Z := fun j => Or.inr ⟨j, rfl⟩
   have hinj : Function.Injective y := fun j j' e =>
     (Q.R'.sorted (Q.all u)).injective (by simp only [hy] at e; simp only [e])
@@ -429,7 +429,7 @@ private theorem allNeOne (cardEqPos : ForAllDataGenCondition) (vertex : FrameUni
   have L := cardEqPos (d + n) (Fin k) (Q.ε' u') v'
   rw [← hab v' hv', ← ((L.2.2.2.2 _).1 _).1, mul_inv_cancel, L.2.1]
 
-private theorem nullConditionAll (fieldEqCorollaries : CurvesImpl) (filterTop_3 : TranspositionSystemsProof.EraseEraseData) (vertex : FrameUnivCondition)
+private theorem nullConditionAll (fieldEqCorollaries : RootMonodromyInputs) (filterTop_3 : TranspositionSystemsProof.EraseEraseData) (vertex : FrameUnivCondition)
     (edges : ContinuousAllCondition) (Q : AllAllEqColData k d n) (u : AtTopMeasureCondition k (d + 2) n) :
     ∀ᶠ u' in 𝓝 u, NullCondition (Q.R'.K (Q.all u) (Q.all u')) (Q.ε' u) (Q.ε' u') := by
   have cardEqPos := fieldEqCorollaries.orderFilter.cardEqPos
@@ -455,14 +455,14 @@ private theorem nullConditionAll (fieldEqCorollaries : CurvesImpl) (filterTop_3 
   rw [h1 i v, ((cardEqPos (d + n) (Fin k) (Q.ε' u) v).2.2.2.1 i).1]
 
 private theorem nullCondition_13 (carry : PrimeDepCondition_2) (Q : AllAllEqColData k d n)
-    (isOpenMemTarget : ∀ u, ∀ᶠ u' in 𝓝 u, NullCondition (Q.R'.K (Q.all u) (Q.all u')) (Q.ε' u) (Q.ε' u'))
+    (argumentInProof_479 : ∀ u, ∀ᶠ u' in 𝓝 u, NullCondition (Q.R'.K (Q.all u) (Q.all u')) (Q.ε' u) (Q.ε' u'))
     (x : ℝ → AtTopMeasureCondition k (d + 2) n) (φ : MulAut (Order.DualNumberInProof (d + n + 2))) (hx : Continuous x)
     (hφ : OpensDifferentiableAtToMulData Q.R'.K (Q.all ∘ x) φ) : NullCondition φ (Q.ε' (x 0)) (Q.ε' (x (2 * Real.pi))) := by
-  obtain ⟨f, hf, rEqZero, hf2⟩ := hφ
+  obtain ⟨f, hf, argumentInProof_438, hf2⟩ := hφ
   have L := carry (d + n) (Fin k)
   have valuationIff_2 : ∀ θ, ∀ᶠ θ' in 𝓝 θ, f θ' = Q.R'.K (Q.all (x θ)) (Q.all (x θ')) * f θ ∧
       NullCondition (Q.R'.K (Q.all (x θ)) (Q.all (x θ'))) (Q.ε' (x θ)) (Q.ε' (x θ')) := fun θ =>
-    (hf θ).and ((hx.tendsto θ).eventually (isOpenMemTarget (x θ)))
+    (hf θ).and ((hx.tendsto θ).eventually (argumentInProof_479 (x θ)))
   set A := {θ : ℝ | NullCondition (f θ) (Q.ε' (x 0)) (Q.ε' (x θ))} with hA
   have hopen : IsOpen A := isOpen_iff_mem_nhds.2 fun θ hθ => by
     filter_upwards [valuationIff_2 θ] with θ' ⟨h1, h2⟩
@@ -478,7 +478,7 @@ private theorem nullCondition_13 (carry : PrimeDepCondition_2) (Q : AllAllEqColD
     rwa [h1, inv_mul_cancel_left] at h4)
   have h0 : (0 : ℝ) ∈ A := by
     show NullCondition _ _ _
-    rw [rEqZero]
+    rw [argumentInProof_438]
     exact (L _).1
   have h2π : 2 * Real.pi ∈ A := (IsClopen.eq_univ ⟨hclosed, hopen⟩ ⟨0, h0⟩).symm ▸ mem_univ _
   rw [← hf2]
@@ -486,7 +486,7 @@ private theorem nullCondition_13 (carry : PrimeDepCondition_2) (Q : AllAllEqColD
 
 theorem curvesCondition_26 : CurvesCondition_6 := by
   intro fieldEqCorollaries filterTop_3 vertex edges k d n Q
-  have isOpenMemTarget := fun u => nullConditionAll fieldEqCorollaries filterTop_3 vertex edges Q u
-  exact ⟨isOpenMemTarget, nullCondition_13 fieldEqCorollaries.orderFilter.carry Q isOpenMemTarget⟩
+  have argumentInProof_479 := fun u => nullConditionAll fieldEqCorollaries filterTop_3 vertex edges Q u
+  exact ⟨argumentInProof_479, nullCondition_13 fieldEqCorollaries.orderFilter.carry Q argumentInProof_479⟩
 
 end Arithmetic.MilnorWood.MarkedCurves.InjectiveElimCondition

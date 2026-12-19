@@ -1,6 +1,6 @@
 module
 
-public import P.FaltingsHeightBounds.RelativeFaltingsHeight.MatrixSiegelCondition
+public import P.FaltingsHeightBounds.RelativeFaltingsHeight.ThetaTopFormModelRegularity
 import P.FaltingsHeightBounds.ThetaMapInjectivity.CexpIdentityTsumMulLeft
 
 noncomputable section
@@ -57,7 +57,7 @@ namespace Arithmetic.AbelianHeights
 
 open Matrix Complex
 
-theorem expExpNeZero : MatrixSiegelCondition_68 := by
+theorem expExpNeZero : ThetaVectorLatticeTranslateSmul := by
   intro g M τ σ ε hM hτ u p q
   refine ⟨exp (-(Real.pi * I * ((fun j => (((M : ℤ) * q j : ℤ) : ℂ)) ⬝ᵥ
       τ *ᵥ fun j => (((M : ℤ) * q j : ℤ) : ℂ))) -

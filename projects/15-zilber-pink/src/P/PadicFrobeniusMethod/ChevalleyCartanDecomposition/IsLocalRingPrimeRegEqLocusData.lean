@@ -13,17 +13,17 @@ open Decompositions (ProjectiveVarietiesCondition diagonalFMembershipDiagonal St
 open IsLocalRing
 variable {i j : Fin n} {m : ℤ} {ν : Fin l → ℤ} {Λ : LtImpl l}
 
-theorem sMembership_35 {F : Type} [Field F] [Finite F] (existsCastSubmatrix : SubgroupIsDiagCondition F) {u : Fˣ} (hu : 16 < orderOf u) (γ : StdIsUnitSepData H F) (δ : StdIsUnitSepKaData H F) {k : Type} [Field k] (χ : F →+* k)
+theorem sMembership_35 {F : Type} [Field F] [Finite F] (argumentInProof_466 : SubgroupIsDiagCondition F) {u : Fˣ} (hu : 16 < orderOf u) (γ : StdIsUnitSepData H F) (δ : StdIsUnitSepKaData H F) {k : Type} [Field k] (χ : F →+* k)
     {S : Submonoid (FlipCondition n F)} (h1 : S ≤ G H Λ ⊤) (h2 : T H ⊤ ≤ S) (hi : H.wt i ≠ 0) {π : FlipCondition n k} (pc : ∀ y, Commute π (ad H.L k y))
-    (pi : π *ᵥ Pi.single i 1 = Pi.single i 1) {subalgebraMvPolynomial : Set (Fin n)} (oneMemPow : ∀ b ∈ subalgebraMvPolynomial, π *ᵥ Pi.single b 1 = 0)
-    (powBoundInProof : ∀ b, H.wt b ≠ 0 → b ∉ subalgebraMvPolynomial → π *ᵥ Pi.single b 1 = Pi.single b 1) {g} (hg : g ∈ S)
-    (cm : ∀ ν u, H.wt i ⬝ᵥ ν = 0 → (∀ b ∈ subalgebraMvPolynomial, H.wt b ⬝ᵥ ν = 0) → g * H.finrankEqSubmodule ν u = H.finrankEqSubmodule ν u * g)
+    (pi : π *ᵥ Pi.single i 1 = Pi.single i 1) {argumentInProof_504 : Set (Fin n)} (oneMemPow : ∀ b ∈ argumentInProof_504, π *ᵥ Pi.single b 1 = 0)
+    (powBoundInProof : ∀ b, H.wt b ≠ 0 → b ∉ argumentInProof_504 → π *ᵥ Pi.single b 1 = Pi.single b 1) {g} (hg : g ∈ S)
+    (cm : ∀ ν u, H.wt i ⬝ᵥ ν = 0 → (∀ b ∈ argumentInProof_504, H.wt b ⬝ᵥ ν = 0) → g * H.finrankEqSubmodule ν u = H.finrankEqSubmodule ν u * g)
     {v : MatrixMvPolynomialCondition n k} {z : k} (v0 : v ≠ 0) (idealSpan : π *ᵥ v = v) (hvImpl : χ.mapMatrix g *ᵥ v = z • v) (hz : ¬∃ y : Fˣ, χ y = z ^ 2) (a) : x H i a ∈ S := by
   classical
   have γ' := γ.map χ
   have pa : ∀ y, ad H.L k (π *ᵥ y) = π * ad H.L k y := fun y => Matrix.ext_of_mulVec_single fun b => by
     rw [mulVecDotProductEq, mulVec_mulVec, ← (pc _).eq, ← mulVec_mulVec, ← mulVec_mulVec, mulVecDotProductEq y, mulVec_neg]
-  have z0 : ∀ {a a' m ν}, EvalDistinctExpSymCondition H a a' m ν → π *ᵥ Pi.single a 1 = Pi.single a 1 → ∀ b ∈ subalgebraMvPolynomial, H.wt b ⬝ᵥ ν = 0 := fun {a a' m ν} c e b f => by
+  have z0 : ∀ {a a' m ν}, EvalDistinctExpSymCondition H a a' m ν → π *ᵥ Pi.single a 1 = Pi.single a 1 → ∀ b ∈ argumentInProof_504, H.wt b ⬝ᵥ ν = 0 := fun {a a' m ν} c e b f => by
     obtain ⟨q, hq, submoduleEqM⟩ := γ'.relIndexIdentity (γ'.arithmeticActionIdentity_3 c)
     have e1 := pa (Pi.single a 1)
     have e2 := c.singleIdentity_5 γ'.toTwoFamGenSymData hq (singleMemSubmodule_4 b)
@@ -40,8 +40,8 @@ theorem sMembership_35 {F : Type} [Field F] [Finite F] (existsCastSubmatrix : Su
     obtain rfl | rfl | rfl : s = 1 ∨ s = -1 ∨ s = 0 := by omega
     exacts [.inl (H.one _ _ (by simp [← e]) f), .inr (H.one _ _ (by simp [← e, c.existsCharZeroIsAlgClosed]) f), (f (by simp [← e])).elim],
     by rintro (rfl | rfl); exacts [AddSubgroup.mem_zmultiples _, c.existsCharZeroIsAlgClosed ▸ neg_mem (AddSubgroup.mem_zmultiples _)]⟩
-  let B := U H (⊤ : Subring F) (H.wt '' subalgebraMvPolynomial)
-  have bi : ∀ {P : FlipCondition n F → Prop}, P 1 → (∀ b ∈ subalgebraMvPolynomial, ∀ s, P (x H b s)) → (∀ a b, P a → P b → P (a * b)) → ∀ y ∈ B, P y :=
+  let B := U H (⊤ : Subring F) (H.wt '' argumentInProof_504)
+  have bi : ∀ {P : FlipCondition n F → Prop}, P 1 → (∀ b ∈ argumentInProof_504, ∀ s, P (x H b s)) → (∀ a b, P a → P b → P (a * b)) → ∀ y ∈ B, P y :=
     fun a b d y => Decompositions.submonoidClosureLe a (fun e f ⟨q, r, s⟩ t _ => b e (H.one _ _ s.symm f ▸ r) t) d
   have finrankEqProd : ∀ a ∈ G H A ⊤, ∀ y ∈ B, ∃ y' ∈ B, y * a = a * y' := fun a => Decompositions.submonoidOneIdentity (P := fun a => ∀ y ∈ B, ∃ y' ∈ B, y * a = a * y')
     (fun u _ y f => (Decompositions.mulIdentity_81 (Decompositions.logBoundMemSubring u⁻¹) f).imp fun y' e => ⟨e.1, by
@@ -62,10 +62,10 @@ theorem sMembership_35 {F : Type} [Field F] [Finite F] (existsCastSubmatrix : Su
     let ⟨r, r1, r2⟩ := finrankEqProd _ b1Impl s s1; ⟨_, mul_mem r1 t1, by rw [mul_assoc, ← mul_assoc s, r2]; simp only [mul_assoc]⟩
   have evalEqSuccAbove := (Subring.topEquiv (R := F)).symm
   have := evalEqSuccAbove.isLocalRing
-  obtain ⟨Λ', l1, l2Impl⟩ : ∃ Λ', g ∈ G H Λ' ⊤ ∧ ∀ b ∈ Finset.univ, H.wt b ≠ 0 → H.wt b ∈ Λ' → b ∈ subalgebraMvPolynomial ∨ b = i ∨ b = j := by
+  obtain ⟨Λ', l1, l2Impl⟩ : ∃ Λ', g ∈ G H Λ' ⊤ ∧ ∀ b ∈ Finset.univ, H.wt b ≠ 0 → H.wt b ∈ Λ' → b ∈ argumentInProof_504 ∨ b = i ∨ b = j := by
     generalize (Finset.univ : Finset (Fin n)) = s
     refine Finset.induction_on s ⟨Λ, h1 hg, by simp⟩ fun b s _ ⟨Λ', l1, l2Impl⟩ => ?_
-    by_cases f : H.wt b ≠ 0 → b ∈ subalgebraMvPolynomial
+    by_cases f : H.wt b ≠ 0 → b ∈ argumentInProof_504
     · exact ⟨Λ', l1, Finset.forall_mem_insert _ _ _ |>.2 ⟨fun a _ => .inl (f a), l2Impl⟩⟩
     obtain ⟨f1, f2⟩ := Classical.not_imp.1 f
     obtain ⟨_, _, η, d⟩ := γ.hasFDerivAtIdentity.existsTop_2 f1
@@ -99,7 +99,7 @@ theorem sMembership_35 {F : Type} [Field F] [Finite F] (existsCastSubmatrix : Su
     rw [mapMatrixIdentity_3 _ γ.two]
     simp only [x, add_mulVec, smul_mulVec, pow_two (ad _ _ _), ← mulVec_mulVec, this, mulVec_zero, smul_zero, add_zero, one_mulVec])
     (fun a b p q => by rw [map_mul, ← mulVec_mulVec, q, p]) y y1Impl] at hvImpl
-  obtain ⟨-, r, r1, s1⟩ := rNeDistBound γ δ c hA existsCastSubmatrix (S := ⟨⟨{a | a ∈ G H A ⊤ ∧ ∃ y ∈ B, a * y ∈ S}, fun {a b} ⟨a1, s, s1, s2⟩ ⟨b1Impl, t, t1, t2⟩ =>
+  obtain ⟨-, r, r1, s1⟩ := rNeDistBound γ δ c hA argumentInProof_466 (S := ⟨⟨{a | a ∈ G H A ⊤ ∧ ∃ y ∈ B, a * y ∈ S}, fun {a b} ⟨a1, s, s1, s2⟩ ⟨b1Impl, t, t1, t2⟩ =>
       let ⟨r, r1, r2⟩ := matrixIdentity_5 (a := a) b1Impl s1 t1; ⟨mul_mem a1 b1Impl, r, r1, r2 ▸ mul_mem s2 t2⟩⟩, one_mem _, 1, one_mem _, mul_mem (one_mem S) (one_mem S)⟩)
     (fun _ a => a.1) (fun t a => ⟨gMembership a, 1, one_mem _, mul_mem (h2 a) (one_mem S)⟩) χ ⟨a1, y, y1Impl, hg⟩ v0 hvImpl hz (a / 3)
   obtain ⟨r', -, addBound, -⟩ := γ.invInv r1
@@ -175,14 +175,14 @@ theorem evalConditionIdentity [IsDomain W] (w : IsLocalRingPrimeRegEqLocusData p
     have sg : ∀ b, (residue W).mapMatrix π *ᵥ Pi.single b 1 = residue W ∘ (π *ᵥ Pi.single b 1) := fun b => by ext; simp
     have leAddSelf : ∀ b : Fin n, residue W ∘ Pi.single b 1 = Pi.single b 1 := fun b => by ext; simp [Pi.single_apply, apply_ite (residue W)]
     refine sMembership_35 (MulFinTwoEtaFinTwoTheory.zModLeOfDvd p (by omega)) (by rw [hu, Nat.card_eq_fintype_card, ZMod.card_units]; omega) (γ.map ψ) (δ.map ψ) χ (by rintro _ ⟨g, a, rfl⟩; exact mapMatrixMemTop ψ γ.two (s1 a)) s3Impl hi (π := (residue W).mapMatrix π)
-      (fun y => ?_) (by rw [sg, p3Impl, leAddSelf]) (subalgebraMvPolynomial := {b | π *ᵥ Pi.single b 1 = 0}) (fun b f => by rw [sg, f]; ext; simp) (fun b f t => ?_) ⟨h, a1, rfl⟩
+      (fun y => ?_) (by rw [sg, p3Impl, leAddSelf]) (argumentInProof_504 := {b | π *ᵥ Pi.single b 1 = 0}) (fun b f => by rw [sg, f]; ext; simp) (fun b f t => ?_) ⟨h, a1, rfl⟩
       (fun ν u f t => ?_) (v := residue W ∘ v) (z := residue W z) (fun f => (z2Impl.map (residue W)).ne_zero (congrFun f t)) (by rw [mapMatrixIdentity_7, powMemAddSubmonoid])
       (funext fun b => ?_) (fun ⟨y, f⟩ => (z1Impl.map (residue W)).ne_zero (by
         rw [map_sub, map_pow, pow_mul, ← f, ← map_pow, ZMod.pow_card_sub_one_eq_one y.ne_zero, map_one, map_one, sub_self])) a
     · obtain ⟨y, rfl⟩ := (residue_surjective (R := W)).comp_left y
       exact algebraMapIdentity_2 (H := H) (residue W) y ▸ (p2 y).map (residue W).mapMatrix
     · obtain ⟨y, d, hd, -, -, d2⟩ := (γ.map ι).idealMemAdjoin
-      have c1 := Decompositions.scalarColumnImage (g := π) (i := b) (j := b) fun r o => (d2 r b fun u => o (H.one _ _ u.symm f).symm).mul_right_eq_zero.1 (by
+      have c1 := Decompositions.mulVec_single_eq_smul_single (g := π) (i := b) (j := b) fun r o => (d2 r b fun u => o (H.one _ _ u.symm f).symm).mul_right_eq_zero.1 (by
         have := congrFun₂ (p2 y).eq r b
         rw [hd, mul_diagonal, diagonal_mul] at this
         linear_combination -this)

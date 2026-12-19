@@ -34,7 +34,7 @@ theorem logBound_11 {F : Type} [Field F] [NumberField F] (x y : F) : ht (x / y) 
 theorem derivationLeAdd_2 {γ ι : Type} (P : MvPolynomial (γ ⊕ ι) ℤ) : ∃ A : ℝ, 0 ≤ A ∧
     ∀ (F : Type) [Field F] [NumberField F] (c : γ → F) (x : ι → F) (L : ℝ), 0 ≤ L →
       (∀ g, ht (c g) ≤ L) → (∀ l, ht (x l) ≤ L) → ht (mvPolynomialInProof_13 c x P) ≤ A * (L + 1) := by
-  have differentiableOnEqExp : 0 ≤ Real.log 2 := Real.log_nonneg one_le_two
+  have argumentInProof_397 : 0 ≤ Real.log 2 := Real.log_nonneg one_le_two
   induction P using MvPolynomial.induction_on with
   | C a =>
     refine ⟨a.natAbs * Real.log 2, by positivity, fun F _ _ c x L hL _ _ => ?_⟩
@@ -48,7 +48,7 @@ theorem derivationLeAdd_2 {γ ι : Type} (P : MvPolynomial (γ ⊕ ι) ℤ) : �
     have := hp F c x L hL hc hx
     have := hq F c x L hL hc hx
     rw [map_add]
-    nlinarith [mul_nonneg differentiableOnEqExp hL]
+    nlinarith [mul_nonneg argumentInProof_397 hL]
   | mul_X p v hp =>
     obtain ⟨A, hA, hp⟩ := hp
     refine ⟨A + 1, by positivity, fun F _ _ c x L hL hc hx => ?_⟩
@@ -62,7 +62,7 @@ theorem addBound_239 {γ ι : Type} (P : Polynomial (MvPolynomial (γ ⊕ ι) �
     ∃ A : ℝ, 0 ≤ A ∧ ∀ (F : Type) [Field F] [NumberField F] (c : γ → F) (x : ι → F) (ϑ : F) (L : ℝ),
       0 ≤ L → (∀ g, ht (c g) ≤ L) → (∀ l, ht (x l) ≤ L) → ht ϑ ≤ L →
         ht (evalMvPolynomial c x ϑ P) ≤ A * (L + 1) := by
-  have differentiableOnEqExp : 0 ≤ Real.log 2 := Real.log_nonneg one_le_two
+  have argumentInProof_397 : 0 ≤ Real.log 2 := Real.log_nonneg one_le_two
   induction P using Polynomial.induction_on with
   | C a =>
     obtain ⟨A, hA, ha⟩ := derivationLeAdd_2 a
@@ -76,7 +76,7 @@ theorem addBound_239 {γ ι : Type} (P : Polynomial (MvPolynomial (γ ⊕ ι) �
     have := hp F c x ϑ L hL hc hx hValuePos_4
     have := hq F c x ϑ L hL hc hx hValuePos_4
     simp only [evalMvPolynomial, Polynomial.eval₂_add] at *
-    nlinarith [mul_nonneg differentiableOnEqExp hL]
+    nlinarith [mul_nonneg argumentInProof_397 hL]
   | monomial n a hp =>
     obtain ⟨A, hA, hp⟩ := hp
     refine ⟨A + 1, by positivity, fun F _ _ c x ϑ L hL hc hx hValuePos_4 => ?_⟩

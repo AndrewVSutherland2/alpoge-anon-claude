@@ -1,7 +1,7 @@
 module
 
 public import P.FrobeniusLocalAnalysis.IteratedBoxSums.Spec
-public import P.Framework.GaussianModelRealization.PartitionPaths.ProductSubmodules
+public import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 public import P.Framework.GaussianModelRealization.PartitionPaths.IsUniformLocalComp
 public import P.GaloisPrimeEstimates.ResidueMeasureConditions.AttachDifNeg
 
@@ -79,13 +79,13 @@ theorem aMemT (F : E.LocalLogConditionRLeTopLeData) {k : ℕ} (hk : k < F.r)
         omega
       have e : F.X.X' k o c =
           (((F.X.X k o c).val + F.S.P * (F.X.X (k + 1) o c).val : ℕ) : ZMod (F.S.N k)) := by
-        simp only [LocalImpl.ZeroEmodSubEmodTheory.RedData.X']
+        simp only [ResidueTowers.ZeroEmodSubEmodTheory.RedData.X']
         push_cast
         rw [ZMod.natCast_zmod_val]
       rw [e, ZMod.val_natCast, Nat.mod_eq_of_lt h3]
       push_cast
       ring
-    simp only [ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.submoduleInProof_5, ZeroFreeHalfPlane.Field.lieLeNorm, hvalImpl, add_smul, Finset.sum_add_distrib, Finset.mul_sum]
+    simp only [ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.submoduleInProof_5, ZeroFreeHalfPlane.Field.lieLeNorm, hvalImpl, add_smul, Finset.sum_add_distrib, Finset.mul_sum]
     congr 1
     refine Finset.sum_congr rfl fun c _ => ?_
     rw [zsmul_eq_mul, zsmul_eq_mul]

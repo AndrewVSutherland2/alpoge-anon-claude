@@ -59,19 +59,19 @@ theorem addBound_668 (m d : ℕ) (C C' L : ℝ) (hL : 0 ≤ L) :
 theorem countForms : UniformConditionCondition_4 := by
   intro count formsImpl
   refine ⟨fun 𝒟 frames P m k N f hf ε hε => ?_, fun frames P m k N f hf d ε hε => ?_⟩
-  · by_cases rEqZero : f = 0
-    · subst rEqZero
+  · by_cases argumentInProof_438 : f = 0
+    · subst argumentInProof_438
       exact ⟨adjoinRange_25 P N, fun d _ => ⟨0, adjoinRangeErr count P m k N d hε.le fun L _ => by simp⟩⟩
-    · obtain ⟨U, hU⟩ := formsImpl 𝒟 _ frames P m k N f hf rEqZero ε hε
+    · obtain ⟨U, hU⟩ := formsImpl 𝒟 _ frames P m k N f hf argumentInProof_438 ε hε
       refine ⟨U, fun d hd => ?_⟩
       obtain ⟨C, C', h⟩ := hU d hd
       exact ⟨m * |C| + |C'|, errInProof_11 h fun L hL => addBound_668 m d C C' L hL⟩
-  · by_cases rEqZero : f = 0
-    · subst rEqZero
+  · by_cases argumentInProof_438 : f = 0
+    · subst argumentInProof_438
       refine ⟨adjoinRange_25 P N, 0, adjoinRangeErr count P m k N d hε.le fun L hL => ?_⟩
       show 0 ≤ (m : ℝ) * (L / d) + 0
       exact add_nonneg (mul_nonneg (Nat.cast_nonneg m) (div_nonneg hL (Nat.cast_nonneg d))) le_rfl
-    · obtain ⟨U, hU⟩ := formsImpl {d} _ (frames d) P m k N f hf rEqZero ε hε
+    · obtain ⟨U, hU⟩ := formsImpl {d} _ (frames d) P m k N f hf argumentInProof_438 ε hε
       obtain ⟨C, C', h⟩ := hU d (Set.mem_singleton d)
       refine ⟨U, m * (C / d) + C', errInProof_11 h fun L _ => le_of_eq ?_⟩
       show (m : ℝ) * ((L + C) / d) + C' = m * (L / d) + (m * (C / d) + C')

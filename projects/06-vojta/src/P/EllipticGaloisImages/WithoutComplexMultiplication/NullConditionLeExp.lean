@@ -1,6 +1,6 @@
 module
 public import P.EllipticGaloisImages.WithoutComplexMultiplication.JacobiSymModRight
-public import P.EllipticGaloisImages.WithoutComplexMultiplication.StatementEqProofType
+public import P.EllipticGaloisImages.WithoutComplexMultiplication.MulAdjugateEqZeroOfMulEqZero
 
 @[expose] public section
 

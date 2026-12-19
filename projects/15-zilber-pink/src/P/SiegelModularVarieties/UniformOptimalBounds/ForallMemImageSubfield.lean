@@ -1,5 +1,5 @@
 import P.SiegelModularVarieties.UniformOptimalBounds.UnivDimCondition
-import P.SiegelModularVarieties.UniformOptimalBounds.GeneralPosition
+import P.SiegelModularVarieties.UniformOptimalBounds.InExtensionOfDegreeLe
 import P.SiegelModularVarieties.UniformOptimalBounds.AMemAlgebraicClosure
 import P.SiegelModularVarieties.UniformOptimalBounds.TermSubfieldInProof
 import P.SiegelModularVarieties.UniformOptimalBounds.MulVecIdentity
@@ -11,7 +11,7 @@ open SiegelModularVarieties.F SiegelOptimalBounds.IntermediateFieldAdjoinConditi
 open SiegelModularVarieties (IdealIndRenameBindData)
 
 def AlgebraicIndependentGeneralCondition (D : ℕ) (K : Subfield ℂ) : Prop := ∃ (r : ℕ) (t : Fin r → ℂ), AlgebraicIndependent ℚ t ∧ (∀ i, t i ∈ K) ∧
-  GeneralPositionImpl (adjoin ℚ (Set.range t)) D K
+  InExtensionOfDegreeLe (adjoin ℚ (Set.range t)) D K
 def subfieldInProof (K : Subfield ℂ) : Subfield ℂ := (algebraicClosure K ℂ).toSubfield
 def EsImpl (K : Subfield ℂ) (ζ : ℂ) {w : ℕ} (s : Fin w → ℂ) : Subfield ℂ := Subfield.closure (K ∪ {ζ} ∪ Set.range s)
 
@@ -37,17 +37,17 @@ theorem algebraicIndependentIff_6 {s : Fin w → ℂ} : AlgebraicIndependent (su
     (show AlgebraicIndependent (algebraicClosure K ℂ) s from h), fun h => h.algebraicClosure⟩
 
 theorem generalPosition_5 (hz : 0 < z) (hζ : ζ ^ z = 1) (A : Type) [Field A] [Algebra A ℂ] (s : Fin w → ℂ)
-    (h : ∀ L : IntermediateField A ℂ, (K : Set ℂ) ⊆ L ∧ ∀ i, s i ∈ L) : GeneralPositionImpl A z (EsImpl K ζ s) := by
+    (h : ∀ L : IntermediateField A ℂ, (K : Set ℂ) ⊆ L ∧ ∀ i, s i ∈ L) : InExtensionOfDegreeLe A z (EsImpl K ζ s) := by
   obtain ⟨L, h1, h2, h3⟩ := generalPosition (A := A) hz hζ
   refine ⟨L, h1, h2, (Subfield.closure_le (t := L.toSubfield)).2 (Set.union_subset (Set.union_subset (h L).1 h3) ?_)⟩
   rintro _ ⟨i, rfl⟩
   exact (h L).2 i
 
-theorem generalPosition_7 {A : Type} [Field A] [Algebra A ℂ] {E : Subfield ℂ} {n d : ℕ} {B : Set ℂ} (h : GeneralPositionImpl A n E) (h' : GeneralPositionImpl E d B) :
-    GeneralPositionImpl A (n * d) B := h.trans fun _ hL => h'.over fun a => ⟨⟨a, hL a.2⟩, rfl⟩
+theorem generalPosition_7 {A : Type} [Field A] [Algebra A ℂ] {E : Subfield ℂ} {n d : ℕ} {B : Set ℂ} (h : InExtensionOfDegreeLe A n E) (h' : InExtensionOfDegreeLe E d B) :
+    InExtensionOfDegreeLe A (n * d) B := h.trans fun _ hL => h'.over fun a => ⟨⟨a, hL a.2⟩, rfl⟩
 
 theorem existsAlgebraicIndependentGeneral (hK : AlgebraicIndependentGeneralCondition D K) (hz : 0 < z) (hζ : ζ ^ z = 1) {s : Fin w → ℂ} (hs : AlgebraicIndependent K s) :
-    ∃ (r : ℕ) (b : Fin r → ℂ), AlgebraicIndependent ℚ b ∧ GeneralPositionImpl (adjoin ℚ (Set.range b)) (D * z) (EsImpl K ζ s) := by
+    ∃ (r : ℕ) (b : Fin r → ℂ), AlgebraicIndependent ℚ b ∧ InExtensionOfDegreeLe (adjoin ℚ (Set.range b)) (D * z) (EsImpl K ζ s) := by
   obtain ⟨r, t, ht, htKImpl, hG⟩ := hK
   have hle : Algebra.adjoin ℚ (Set.range t) ≤ (K.toIntermediateField fun q => by simp).toSubalgebra :=
     Algebra.adjoin_le (by rintro _ ⟨i, rfl⟩; exact htKImpl i)

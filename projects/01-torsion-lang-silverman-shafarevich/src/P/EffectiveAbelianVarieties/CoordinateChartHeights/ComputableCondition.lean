@@ -20,8 +20,8 @@ def ComputableCondition_136 : Prop := ∃ (M : ℕ → ℕ) (D A : ℕ × ℕ ×
   ∀ g, M g ≠ 0 ∧ 8 ∣ M g ∧ ∀ d k, k ≠ 0 → NumberFieldDimCondition_3 g (M g) d k (D (g, d, k)) (A (g, d, k))
 
 theorem computableCondition_20 (h : ComputableCondition) : ComputableCondition_136 := by
-  obtain ⟨e, C, he, hC, algebraicIndependentIdentity⟩ := h
-  obtain ⟨M, C, hM, hC, h⟩ := (soundGood e C algebraicIndependentIdentity).2 he hC
+  obtain ⟨e, C, he, hC, argumentInProof_448⟩ := h
+  obtain ⟨M, C, hM, hC, h⟩ := (soundGood e C argumentInProof_448).2 he hC
   obtain ⟨D, hD, p⟩ := computableCondition_3
   have add := Primrec.nat_add.to_comp
   have n : Computable fun x : ℕ × ℕ × ℕ => D (x.1 + M x.1 + x.2.1 + x.2.2) :=

@@ -5,8 +5,8 @@ noncomputable section
 
 namespace Arithmetic.MilnorWood.MarkedCurves.SubmoduleMvPolynomialCondition_3
 
-open GenusImpl.MetricBallCondition
-open GenusImpl.MetricBallCondition Set Cone GenusImpl
+open PointedCurveNormalForms.MetricBallCondition
+open PointedCurveNormalForms.MetricBallCondition Set Cone PointedCurveNormalForms
 open scoped LaurentSeries
 
 namespace cellHform_2
@@ -94,7 +94,7 @@ theorem expBoundDvdSmall (g : ℕ) (k : ℕ) (h1 : 0 < k) (h2 : k ≤ (4 * g + 2
 theorem iccSubsetRangeIcc {g n : ℕ} (hg : 0 < g) : icc_3 g n ⊆ rangeIccInProof g n := by
   intro q hq
   rcases q with q | q
-  · simp only [icc_3, rangeIccInProof, Finset.inl_mem_disjSum, GenusImpl.icc_3, GenusImpl.rangeIccInProof,
+  · simp only [icc_3, rangeIccInProof, Finset.inl_mem_disjSum, PointedCurveNormalForms.icc_3, PointedCurveNormalForms.rangeIccInProof,
       Finset.mem_product, Finset.mem_Icc, Finset.mem_range] at hq ⊢
     omega
   · simp only [icc_3, rangeIccInProof, Finset.inr_mem_disjSum, Finset.mem_product, Finset.mem_Icc,
@@ -105,7 +105,7 @@ theorem expBoundPos {g n : ℕ} (hg : 0 < g) :
     ∀ q ∈ icc_3 g n, 0 < q.expBound ∧ q.expBound ∣ ((small g : ℕ) : ℤ) := by
   intro q hq
   rcases q with q | q
-  · simp only [icc_3, Finset.inl_mem_disjSum, GenusImpl.icc_3, Finset.mem_product,
+  · simp only [icc_3, Finset.inl_mem_disjSum, PointedCurveNormalForms.icc_3, Finset.mem_product,
       Finset.mem_Icc] at hq
     obtain ⟨-, h1, h2⟩ := hq
     have hw : CardCarrier.expBound (Sum.inl q : CardCarrier n) = q.2 := rfl

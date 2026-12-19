@@ -7,8 +7,8 @@ open AbcStatement Arithmetic.V.SharpForm PowLtPowRightAddRightCommTheory
 
 namespace SizeDepthCondition_3
 
-theorem logLePow_9 {a b L : ℕ} (hb : b + 2 ≤ size L) : rankLePow a b + 2 ≤ size (L + (10 ^ 5 * (a + 1) + 1)) := by
-  rw [rankLePow]
+theorem logLePow_9 {a b L : ℕ} (hb : b + 2 ≤ size L) : explicitGrowth a b + 2 ≤ size (L + (10 ^ 5 * (a + 1) + 1)) := by
+  rw [explicitGrowth]
   generalize 10 ^ 5 * (a + 1) = E
   change b + 2 ≤ 2 ^ 2 ^ L at hb
   change (b + 2) ^ 2 ^ E + 2 ≤ 2 ^ 2 ^ (L + (E + 1))
@@ -38,10 +38,10 @@ theorem addLeSize (g : ℕ) : g + 2 ≤ size g := by
 end SizeDepthCondition_3
 
 open SizeDepthCondition_3 in
-/-- `sizeDepth_3` for an arbitrary function `f` in place of `rankLePow (g + 1)`, with the one property of it the proof uses.
-Stated for `rankLePow (g + 1)` itself, whose values are towers of exponentials, the same proof makes con-leche and con-ron
+/-- `iterate_le_size_depth` for an arbitrary function `f` in place of `explicitGrowth (g + 1)`, with the one property of it the proof uses.
+Stated for `explicitGrowth (g + 1)` itself, whose values are towers of exponentials, the same proof makes con-leche and con-ron
 exhaust their reduction budget ("fuel exhausted: whnfCore"). -/
-theorem sizeDepth_3_gen (g K s : ℕ) (f : ℕ → ℕ) (hK : 99 ^ 9 * (2 * (g + 1) + 1) = K)
+theorem iterate_le_size_depth_gen (g K s : ℕ) (f : ℕ → ℕ) (hK : 99 ^ 9 * (2 * (g + 1) + 1) = K)
     (hs : 10 ^ 5 * (g + 1 + 1) + 1 = s) (hstepImpl : ∀ b L, b + 2 ≤ size L → f b + 2 ≤ size (L + s)) :
     (f^[K])^[(2 * f^[K] (f^[K] g) + 1) * f^[K] g] g ≤ size (depth g) := by
   rw [← Function.iterate_add_apply, ← Function.iterate_mul]
@@ -74,14 +74,14 @@ theorem sizeDepth_3_gen (g K s : ℕ) (f : ℕ → ℕ) (hK : 99 ^ 9 * (2 * (g +
 
 
 open SizeDepthCondition_3 in
-theorem sizeDepth_3 : TowerFactorials.SizeDepthCondition_3 := by
+theorem iterate_le_size_depth : TowerFactorials.SizeDepthCondition_3 := by
   intro g
   generalize hK : 99 ^ 9 * (2 * (g + 1) + 1) = K
   intro G
-  show ((rankLePow (g + 1))^[K])^[(2 * (rankLePow (g + 1))^[K] ((rankLePow (g + 1))^[K] g) + 1) *
-    (rankLePow (g + 1))^[K] g] g ≤ size (depth g)
+  show ((explicitGrowth (g + 1))^[K])^[(2 * (explicitGrowth (g + 1))^[K] ((explicitGrowth (g + 1))^[K] g) + 1) *
+    (explicitGrowth (g + 1))^[K] g] g ≤ size (depth g)
   obtain ⟨s, hs⟩ : ∃ s, 10 ^ 5 * (g + 1 + 1) + 1 = s := ⟨_, rfl⟩
-  exact sizeDepth_3_gen g K s (rankLePow (g + 1)) hK hs fun b L hb => by
+  exact iterate_le_size_depth_gen g K s (explicitGrowth (g + 1)) hK hs fun b L hb => by
     rw [← hs]
     exact logLePow_9 hb
 end Arithmetic.TowerFactorials

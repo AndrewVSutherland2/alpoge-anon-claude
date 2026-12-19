@@ -7,7 +7,7 @@ open Set Filter Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.FormsL2Norm
-open GenusImpl PointedCurveAlgebra
+open PointedCurveNormalForms PointedCurveAlgebra
 open Hyperbolic (Space)
 
 def derivationInProof_2 {P : Type} (S : Subalgebra ℂ (P → ℂ)) (p : P) : S →+* ℂ :=

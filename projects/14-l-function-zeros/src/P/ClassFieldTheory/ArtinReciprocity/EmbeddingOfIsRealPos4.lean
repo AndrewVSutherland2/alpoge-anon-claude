@@ -1,7 +1,7 @@
 import Mathlib
 import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -85,4 +85,4 @@ theorem embeddingOfIsRealPos {K E : Type} [Field K] [NumberField K] [Field E] [N
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

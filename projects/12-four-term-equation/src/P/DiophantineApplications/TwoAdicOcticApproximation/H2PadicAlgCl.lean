@@ -2,7 +2,7 @@ import P.DiophantineApplications.TwoAdicOcticApproximation.ChoiceOne
 
 noncomputable section
 namespace Arithmetic.TwoAdicEighthPowers
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Polynomial IntermediateField
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Polynomial IntermediateField
 
 namespace DegreeCMulXLeAddOfLeftTheory
 variable {K F : Type} [Field K] [IsAlgClosed K] [Field F] [Algebra K F]

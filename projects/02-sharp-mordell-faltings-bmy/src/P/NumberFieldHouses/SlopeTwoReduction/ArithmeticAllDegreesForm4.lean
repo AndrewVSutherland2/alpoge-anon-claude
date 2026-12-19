@@ -8,7 +8,7 @@ noncomputable section
 namespace Arithmetic.Flat
 namespace ArithmeticFlatCondition_5
 open NumberField IsDedekindDomain Module MvPolynomial Arithmetic.modularFormCard Arithmetic.AllDegreesForm
-open Arithmetic.AllDegreesForm.BinaryForms.DataImpl (logInProof_25)
+open Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates (logInProof_25)
 open scoped nonZeroDivisors
 
 variable {F : Type} [Field F] [NumberField F]
@@ -19,7 +19,7 @@ theorem uNeIdeal_4 (hB : NumberFieldFractionalIdealCondition) (I : Ideal (𝓞 F
       varLocalHeight u ≤ logInProof_25 F + Real.log (Ideal.absNorm I : ℝ) / finrank ℚ F ∧ 0 < Ideal.absNorm m ∧
       Real.log (Ideal.absNorm m : ℝ) ≤ finrank ℚ F * logInProof_25 F := by
   have hd : (0 : ℝ) < finrank ℚ F := by exact_mod_cast Module.finrank_pos
-  have hμ : 2 ≤ finrankExp F := (Arithmetic.AllDegreesForm.BinaryForms.DataImpl.finrankBoundValueNonneg F).2.1
+  have hμ : 2 ≤ finrankExp F := (Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates.finrankBoundValueNonneg F).2.1
   have hIdealEqPosOfNeZero_2 : 0 < Ideal.absNorm I := Nat.pos_of_ne_zero (by rwa [ne_eq, Ideal.absNorm_eq_zero_iff])
   have hN : (0 : ℝ) < Ideal.absNorm I := Nat.cast_pos.2 hIdealEqPosOfNeZero_2
   have hN1 : (1 : ℝ) ≤ Ideal.absNorm I := Nat.one_le_cast.2 hIdealEqPosOfNeZero_2
@@ -41,7 +41,7 @@ theorem uNeIdeal_4 (hB : NumberFieldFractionalIdealCondition) (I : Ideal (𝓞 F
   have hupImpl : ∀ w : InfinitePlace F, w (u : F) ≤ 3 * finrankExp F * t := fun w => (hw w).2
   have hB1 : 1 ≤ 3 * finrankExp F * t := by nlinarith
   have hLogIdentity_5 : Real.log (3 * finrankExp F * t) = logInProof_25 F + Real.log (Ideal.absNorm I : ℝ) / finrank ℚ F := by
-    rw [Real.log_mul (by positivity) ht.ne', adicAbvAddLeMax_2, Real.log_rpow hN, Arithmetic.AllDegreesForm.BinaryForms.DataImpl.logInProof_25]
+    rw [Real.log_mul (by positivity) ht.ne', adicAbvAddLeMax_2, Real.log_rpow hN, Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates.logInProof_25]
     ring
   have hh : house (u : F) ≤ 3 * finrankExp F * t := by
     refine (pi_norm_le_iff_of_nonneg (by positivity)).2 fun φ => ?_
@@ -56,22 +56,22 @@ theorem uNeIdeal_4 (hB : NumberFieldFractionalIdealCondition) (I : Ideal (𝓞 F
     rintro rfl
     exact hubImpl (by rw [hm, Ideal.mul_bot])
   have hMatrixBound_9 : 0 < Ideal.absNorm m := Nat.pos_of_ne_zero (by rwa [ne_eq, Ideal.absNorm_eq_zero_iff])
-  refine ⟨u, m, hu0, hm, fun w => ?_, hLogIdentity_5 ▸ Arithmetic.AllDegreesForm.BinaryForms.DataImpl.NumberFieldLogCondition_4.logBound_238 u hB1 hupImpl, hMatrixBound_9, ?_⟩
+  refine ⟨u, m, hu0, hm, fun w => ?_, hLogIdentity_5 ▸ Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates.NumberFieldLogCondition_4.logBound_238 u hB1 hupImpl, hMatrixBound_9, ?_⟩
   · have := (hw w).1
     nlinarith
-  have hnorm := Arithmetic.AllDegreesForm.BinaryForms.DataImpl.NumberFieldLogCondition_4.idealLeFinrank u hupImpl
+  have hnorm := Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates.NumberFieldLogCondition_4.idealLeFinrank u hupImpl
   rw [hm, map_mul, Nat.cast_mul, mul_pow, htd] at hnorm
   have hm' : (Ideal.absNorm m : ℝ) ≤ (3 * finrankExp F) ^ finrank ℚ F := by
     rw [mul_comm] at hnorm
     exact le_of_mul_le_mul_right (by linarith) hN
   calc Real.log (Ideal.absNorm m : ℝ) ≤ Real.log ((3 * finrankExp F) ^ finrank ℚ F) :=
         Real.log_le_log (Nat.cast_pos.2 hMatrixBound_9) hm'
-    _ = finrank ℚ F * logInProof_25 F := by rw [Real.log_pow, Arithmetic.AllDegreesForm.BinaryForms.DataImpl.logInProof_25]
+    _ = finrank ℚ F * logInProof_25 F := by rw [Real.log_pow, Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates.logInProof_25]
 
 theorem logIdentity_33 (x : 𝓞 F) (hx : x ≠ 0) :
     Real.log (Ideal.absNorm (Ideal.span {x}) : ℝ) = finrank ℚ F * normFinrank x := by
   rw [Ideal.absNorm_span_singleton, Nat.cast_natAbs, Int.cast_abs]
-  exact Arithmetic.AllDegreesForm.BinaryForms.DataImpl.NumberFieldNormFinrankCondition.logEqFinrank x hx
+  exact Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates.NumberFieldNormFinrankCondition.logEqFinrank x hx
 
 theorem idealStrictBound_2 (x : 𝓞 F) (hx : x ≠ 0) : (0 : ℝ) < Ideal.absNorm (Ideal.span {x}) := by
   refine Nat.cast_pos.2 (Nat.pos_of_ne_zero ?_)
@@ -104,20 +104,20 @@ theorem heightOneSpectrumEqFilter {n k : ℕ} {ι κ Φ Ψ : Type} (c : Uniforml
 end ArithmeticFlatCondition_5
 
 open NumberField IsDedekindDomain Module MvPolynomial Arithmetic.modularFormCard Arithmetic.AllDegreesForm
-open Arithmetic.AllDegreesForm.BinaryForms.DataImpl (logInProof_25)
+open Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates (logInProof_25)
 
 open ArithmeticFlatCondition_5 in
 theorem arithmeticAllDegreesForm_64 : ArithmeticFlatCondition_5 := by
   intro hB hR F _ _ ι κ Φ Ψ _ n k c Δ Θ hΔ hΘ hθ hdivImpl
   classical
-  have hC := Arithmetic.AllDegreesForm.BinaryForms.DataImpl.finrankBoundValueNonneg F
+  have hC := Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates.finrankBoundValueNonneg F
   have hd : (0 : ℝ) < finrank ℚ F := by exact_mod_cast Module.finrank_pos
   have hμ : 2 ≤ finrankExp F := hC.2.1
   have hclImpl : 0 ≤ logInProof_25 F := by
-    unfold Arithmetic.AllDegreesForm.BinaryForms.DataImpl.logInProof_25; exact Real.log_nonneg (by linarith)
+    unfold Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates.logInProof_25; exact Real.log_nonneg (by linarith)
   have hLogNonnegIdentity_2 : 0 ≤ varLocalHeight Δ := Real.log_nonneg (le_max_left _ _)
   have hLe_81 : logInProof_25 F + varLocalHeight Δ ≤ c.θ / 4 := by
-    unfold Arithmetic.AllDegreesForm.BinaryForms.DataImpl.logInProof_25; linarith
+    unfold Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates.logInProof_25; linarith
   have hValuePos_26 : 0 ≤ c.θ := by linarith
   have hΛ : ∀ f, aeval c.z (c.Λ f) ≠ 0 := fun f => (c.lead f).2.1
   have hENNRealGt : ∀ v : HeightOneSpectrum (𝓞 F), 0 ≤ eNNRealLeMetric v := fun v => Real.log_natCast_nonneg _
@@ -154,8 +154,8 @@ theorem arithmeticAllDegreesForm_64 : ArithmeticFlatCondition_5 := by
   have hIdealIdentity_44 : Δ ∣ U := Ideal.mem_span_singleton.1 hUmemImpl
   have hIdealIdentity_13 : Δ ∣ M := Ideal.mem_span_singleton.1 ((Ideal.mul_le_left.trans (Ideal.pow_le_self two_ne_zero)) hIdealIdentity_11)
   have hZeroEqBot_2 := logEqHeightOneSpectrum S' e hΔ hΘ
-  have hArithmeticIdentity_22 := Arithmetic.AllDegreesForm.BinaryForms.DataImpl.finrankFinrankPos_5 F Δ Δ hΔ hΔ
-  have hArithmeticIdentity_33 := Arithmetic.AllDegreesForm.BinaryForms.DataImpl.finrankFinrankPos_5 F Θ Θ hΘ hΘ
+  have hArithmeticIdentity_22 := Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates.finrankFinrankPos_5 F Δ Δ hΔ hΔ
+  have hArithmeticIdentity_33 := Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates.finrankFinrankPos_5 F Θ Θ hΘ hΘ
   have hLogBound_59 : Real.log (Ideal.absNorm (Ideal.span {Δ} * (Ideal.span {Θ} * ∏ w ∈ S', w.asIdeal ^ e w)) : ℝ) ≤
       finrank ℚ F * normFinrank U := by
     have hsplit : (Ideal.absNorm (Ideal.span {Δ} * (Ideal.span {Θ} * ∏ w ∈ S', w.asIdeal ^ e w) * m) : ℝ) =
@@ -270,12 +270,12 @@ theorem arithmeticAllDegreesForm_64 : ArithmeticFlatCondition_5 := by
           finrankExp F * Real.exp (varLocalHeight Δ + varLocalHeight U) := by
         intro w
         refine (hcf f w).trans (mul_le_mul_of_nonneg_left ?_ (by linarith))
-        refine (Arithmetic.AllDegreesForm.BinaryForms.DataImpl.NumberFieldLogCondition_4.expBound_26 w (Δ * U)).trans ?_
+        refine (Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates.NumberFieldLogCondition_4.expBound_26 w (Δ * U)).trans ?_
         exact Real.exp_le_exp.2 ((Arithmetic.AllDegreesForm.BinaryForms.arithmeticAllDegreesForm_7 F Δ U).1)
-      have h1 := Arithmetic.AllDegreesForm.BinaryForms.DataImpl.NumberFieldLogCondition_4.logBound_238 _ hb1 hplImpl
+      have h1 := Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates.NumberFieldLogCondition_4.logBound_238 _ hb1 hplImpl
       rw [Real.log_mul (by linarith) (Real.exp_pos _).ne', Real.log_exp] at h1
       have h2 : Real.log (finrankExp F) ≤ logInProof_25 F := by
-        unfold Arithmetic.AllDegreesForm.BinaryForms.DataImpl.logInProof_25
+        unfold Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates.logInProof_25
         exact Real.log_le_log (by linarith) (by linarith)
       linarith
     · intro ψ hψ

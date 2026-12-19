@@ -9,8 +9,8 @@ public import P.ResidueBoxFamilies.FamilyClosenessBounds.DistBound8
 public import P.GaloisPrimeEstimates.ScaleParameters.SpanIdentity
 public import P.GaloisReductionEstimates.EquivariantFamilies.SubmoduleMatrix2
 public import P.ResidueGeometry.UnipotentAveraging.DistBound
-public import P.ResidueGeometry.ScaleRegimes.DerivIdealSheafIteratePowLe
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.ZilberPinkHeightsIdentity
+public import P.ResidueGeometry.ScaleRegimes.ScaleInequalitiesAndSampling
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.EntropyDistBound
 
 @[expose] public section
 
@@ -42,7 +42,7 @@ theorem restrictGtCard_2 {q q' Q : σ → ℕ} [∀ α, NeZero (q α)] [∀ α, 
     (hLogLePow_11 : ∀ α, Real.log (Q α) ≤ sc.T ^ (1 / 1000 : ℝ)) (hT : TendstoNhdsCondition sc) (hσ : (Fintype.card σ : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ)) (_J : ∀ α, w.AtTopMeasureCondition sc (Q α) (a α))
     {ζ : ∀ α, NeZeroFamZModCellData w sc (q α) (a α)} {ζ' : ∀ α, NeZeroFamZModCellData w sc (q' α) (a α)} (hζ : ∀ α, NeZeroSubmoduleZModData (ζ α))
     (hζ' : ∀ α, NeZeroSubmoduleZModData (ζ' α)) :
-    CondSuccCondition (restrictImpl 1 q' (FamImpl.productSubmodules fun α => (ζ α).toFamImpl)) (FamImpl.productSubmodules fun α => (ζ' α).toFamImpl)
+    CondSuccCondition (restrictImpl 1 q' (FamImpl.pi fun α => (ζ α).toFamImpl)) (FamImpl.pi fun α => (ζ' α).toFamImpl)
       (oneInProof sc 2 * √(Fintype.card σ)) := by
   intro X hX
   obtain ⟨A, hA, modInProof⟩ := isRatLeSqrt (∀ α, ZMod (q α)) hX.1
@@ -51,12 +51,12 @@ theorem restrictGtCard_2 {q q' Q : σ → ℕ} [∀ α, NeZero (q α)] [∀ α, 
   obtain ⟨hcu, hci⟩ := toFunInvFunGt_2 hIndepIffIdentity_11
   have hXs := (iffCardSubmoduleIndep (E := fun α o => X o α)).1 hX
   have hAs := (iffCardSubmoduleIndep (E := fun α o => A o α)).1 hA
-  have hSubmoduleMatrixEqFam_2 : IsFixedByStabilizer X ((FamImpl.productSubmodules fun α => (ζ' α).toFamImpl).Y X) := (FamImpl.productSubmodules fun α => (ζ' α).toFamImpl).fix X hX
-  have hNMembership : IsPolarToInvariants ((FamImpl.productSubmodules fun α => (ζ' α).toFamImpl).Y X) := matrixCondition_2 ((FamImpl.productSubmodules fun α => (ζ' α).toFamImpl).mean X hX)
-  have hcancelImpl : projFixedByStabilizer X ((FamImpl.productSubmodules fun α => (ζ' α).toFamImpl).Y X ⊞₂ (1 : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry A) =
-      (FamImpl.productSubmodules fun α => (ζ' α).toFamImpl).Y X :=
+  have hSubmoduleMatrixEqFam_2 : IsFixedByStabilizer X ((FamImpl.pi fun α => (ζ' α).toFamImpl).Y X) := (FamImpl.pi fun α => (ζ' α).toFamImpl).fix X hX
+  have hNMembership : IsPolarToInvariants ((FamImpl.pi fun α => (ζ' α).toFamImpl).Y X) := matrixCondition_2 ((FamImpl.pi fun α => (ζ' α).toFamImpl).mean X hX)
+  have hcancelImpl : projFixedByStabilizer X ((FamImpl.pi fun α => (ζ' α).toFamImpl).Y X ⊞₂ (1 : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry A) =
+      (FamImpl.pi fun α => (ζ' α).toFamImpl).Y X :=
     ArtinLSeries.MatrixDimDimData.xIdentity_27 w.A.toGaussianGeometry hX.1 hA.1 modInProof.symm hNMembership hSubmoduleMatrixEqFam_2 1
-  show dist ((push (famZMod_5 1 q' (FamImpl.productSubmodules fun α => (ζ α).toFamImpl))).Y X) _ ≤ _
+  show dist ((push (famZMod_5 1 q' (FamImpl.pi fun α => (ζ α).toFamImpl))).Y X) _ ≤ _
   rw [pushIdentity _ X A eqvInProof_52, ← hcancelImpl]
   refine (MatrixTranslateIsSymmPhaseCases.distBound_34 X _ _).trans ?_
   show dist (FamImpl.spanUniv_5 (fun α => (ζ α).toFamImpl) (fun o => zMod_2 (A o) (X o)) ⊞₂

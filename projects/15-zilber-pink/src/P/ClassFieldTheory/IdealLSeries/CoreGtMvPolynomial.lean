@@ -5,7 +5,7 @@ import P.ClassFieldTheory.IdealLSeries.MvPolynomial
 import P.ClassFieldTheory.IdealLSeries.CoreMvPolynomial
 import P.ClassFieldTheory.ExplicitFormulaBounds.CardValuationSubringCondition
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace IicPrimeCardCondition
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
@@ -15,7 +15,7 @@ noncomputable section
 private lemma coreGtPow (F : ℂ → ℂ) (c : ℕ → ℂ) (m a b : ℕ) (Q A : ℝ)
     (hF : Core.DifferentiableExpCondition_3 F c m a b Q) (hA : 0 < A) (hOneLeMul_3 : 1 ≤ Q * A) :
     Core.DifferentiableExpCondition_3 (fun s => F s * ((A : ℝ) : ℂ) ^ (s / 2)) c m a b (Q * A) := by
-  obtain ⟨hdiff, ⟨C, hC⟩, hzeroImpl, hQ, hcoefImpl, differentiableOnEqExp⟩ := hF
+  obtain ⟨hdiff, ⟨C, hC⟩, hzeroImpl, hQ, hcoefImpl, argumentInProof_397⟩ := hF
   have hE : ∀ s : ℂ, ((A : ℝ) : ℂ) ^ (s / 2) = Complex.exp ((Real.log A : ℂ) * (s / 2)) := by
     intro s
     rw [Complex.cpow_def_of_ne_zero (by exact_mod_cast hA.ne'), Complex.ofReal_log hA.le]
@@ -93,7 +93,7 @@ private lemma coreGtPow (F : ℂ → ℂ) (c : ℕ → ℂ) (m a b : ℕ) (Q A :
     have hExpIdentity_104 : (fun s => F s * Complex.exp ((Real.log A : ℂ) * (s / 2))) =
         F * (fun s : ℂ => Complex.exp ((Real.log A : ℂ) * (s / 2))) := rfl
     rw [hExpIdentity_104, logDeriv_mul (f := F) (g := fun s : ℂ => Complex.exp ((Real.log A : ℂ) * (s / 2))) s hFs
-      (Complex.exp_ne_zero _) (hdiff s) (hDifferentiableIdentity_7 s), differentiableOnEqExp s hs, logDeriv_apply, (detFinThree_13 s).deriv]
+      (Complex.exp_ne_zero _) (hdiff s) (hDifferentiableIdentity_7 s), argumentInProof_397 s hs, logDeriv_apply, (detFinThree_13 s).deriv]
     have hAevalGtElim : Q ≠ 0 := by linarith
     unfold Core.logLogDeriv
     rw [Real.log_mul hAevalGtElim hA.ne']
@@ -104,8 +104,8 @@ private lemma coreGtPow (F : ℂ → ℂ) (c : ℕ → ℂ) (m a b : ℕ) (Q A :
 theorem coreGtMvPolynomial (hL : NumberFieldDifferentiableCondition_3) (hFE : NumberFieldDifferentiableCondition_2) (hO : NumberFieldDifferentiableCondition_4) (K L : Type)
     [Field K] [NumberField K] [Field L] [NumberField L] :
     Core.DifferentiableExpCondition_3
-      (fun s => InfinitePlaceIsDedekindDomainTheory.mvPolynomialInProof_38 hFE K s * (((|(discr L : ℝ)| / |(discr K : ℝ)| : ℝ)) : ℂ) ^ (s / 2))
-      (fun n => (InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumIcc_2 K n : ℂ)) 1 (nrRealPlaces K + nrComplexPlaces K)
+      (fun s => DedekindZetaLogDeriv.mvPolynomialInProof_38 hFE K s * (((|(discr L : ℝ)| / |(discr K : ℝ)| : ℝ)) : ℂ) ^ (s / 2))
+      (fun n => (DedekindZetaLogDeriv.heightOneSpectrumIcc_2 K n : ℂ)) 1 (nrRealPlaces K + nrComplexPlaces K)
       (nrComplexPlaces K) |(discr L : ℝ)| := by
   have hK0 : (discr K : ℝ) ≠ 0 := by exact_mod_cast discr_ne_zero K
   have hL0Impl : (discr L : ℝ) ≠ 0 := by exact_mod_cast discr_ne_zero L
@@ -118,11 +118,11 @@ theorem coreGtMvPolynomial (hL : NumberFieldDifferentiableCondition_3) (hFE : Nu
     have h2 : ((|discr L| : ℤ) : ℝ) = |(discr L : ℝ)| := by push_cast; rfl
     rw [← h2]; exact_mod_cast h
   have key := coreGtPow _ _ _ _ _ _ _
-    (InfinitePlaceIsDedekindDomainTheory.coreMvPolynomial hL hFE hO K) (div_pos hAbsPosIdentity hCoefficientNormEqMulPos) (by rw [hOneLeMul_3]; exact hL1Impl)
+    (DedekindZetaLogDeriv.coreMvPolynomial hL hFE hO K) (div_pos hAbsPosIdentity hCoefficientNormEqMulPos) (by rw [hOneLeMul_3]; exact hL1Impl)
   rw [hOneLeMul_3] at key
   exact key
 
 end
 
 end IicPrimeCardCondition
-end DeductionImpl
+end ClassFieldTheory

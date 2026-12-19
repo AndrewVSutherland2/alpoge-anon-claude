@@ -32,7 +32,7 @@ theorem meanZeroLe : GroundCondition_25 := by
     rintro a ⟨e, h1, h2⟩ j
     have e1 : e ^ j • a ^ j = (e • a) ^ j := by rw [Algebra.smul_def, Algebra.smul_def, mul_zpow, map_zpow₀]
     exact ⟨e ^ j, by rw [e1, map_zpow₀, h1, one_zpow], by rw [e1, hW.redIdentity_6 h1]; exact zpow_mem h2 j⟩
-  have isOpenMemTarget : ∀ (e : Ω) a, V.v i (e • a - 1) < 1 → a ∈ A := fun e a h =>
+  have argumentInProof_479 : ∀ (e : Ω) a, V.v i (e • a - 1) < 1 → a ∈ A := fun e a h =>
     have h1 := hOneIdentity_29.oneIdentity_44 _ h
     ⟨e, h1, by rw [(hW.polynomialIdentityIffCoeff h1.le (map_one _).le).mpr h, hW.redEqOne]; exact one_mem E⟩
   have lin : ∀ ξ, M.par β - algebraMap Ω F ξ ∈ A := fun ξ => by
@@ -45,7 +45,7 @@ theorem meanZeroLe : GroundCondition_25 := by
       rw [e1, hW.redIdentity hm.1.oneIdentity_21.le ((hW.ext i _).le.trans h), z2Impl, hW.redEqAlgebraMap (b.algebraMapLeOne_2 l) hl]
       exact sub_mem (IntermediateField.mem_adjoin_simple_self L _) (E.algebraMap_mem l)
     · have hOneIdentity_16 : algebraMap Ω F ξ ≠ 0 := (map_ne_zero _).mpr fun e => by simp [e] at h
-      refine isOpenMemTarget (-ξ⁻¹) _ ?_
+      refine argumentInProof_479 (-ξ⁻¹) _ ?_
       rw [show (-ξ⁻¹) • (M.par β - algebraMap Ω F ξ) - 1 = (-(ξ / c)⁻¹) •     (M.par β / algebraMap Ω F c) by
         simp only [Algebra.smul_def, map_neg, map_inv₀, map_div₀]
         field_simp
@@ -62,8 +62,8 @@ theorem meanZeroLe : GroundCondition_25 := by
       map_one, map_one] at u1
     obtain ⟨d, h1, h2⟩ : f ∈ A := by
       rw [singleIdentity, Algebra.smul_def]
-      exact A.mul_mem (isOpenMemTarget e⁻¹ _ (by simp [Algebra.smul_def, he])) (A.mul_mem (A.mul_mem
-        (zp _ (by simpa using lin 0) k) (A.prod_mem fun ξ _ => zp _ (lin ξ) _)) (isOpenMemTarget 1 u (by rwa [one_smul])))
+      exact A.mul_mem (argumentInProof_479 e⁻¹ _ (by simp [Algebra.smul_def, he])) (A.mul_mem (A.mul_mem
+        (zp _ (by simpa using lin 0) k) (A.prod_mem fun ξ _ => zp _ (lin ξ) _)) (argumentInProof_479 1 u (by rwa [one_smul])))
     obtain ⟨l, analyticAtInProof, -, hl⟩ := hW.lNeAlgebraMap_2 hR (e := d) (by rwa [hW.mulIdentity_27, h, mul_one] at h1) hf
     simpa [hl, analyticAtInProof] using mul_mem (E.algebraMap_mem l⁻¹) h2)
   choose! r hr using hR.residue b

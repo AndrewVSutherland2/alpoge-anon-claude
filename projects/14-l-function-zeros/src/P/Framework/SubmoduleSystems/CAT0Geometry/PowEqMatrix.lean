@@ -47,7 +47,7 @@ theorem continuousGe : Continuous fun p : ℝ≥0 × X => p.1 • p.2 := by
   refine continuous_iff_continuousAt.2 fun ⟨a, x⟩ => ?_
   rw [ContinuousAt, tendsto_iff_dist_tendsto_zero]
   refine squeeze_zero (fun _ => dist_nonneg) (fun p => (dist_triangle _ (p.1 • x) _).trans_eq
-    (by rw [RadialMetricAction.dist_smul_eq_mul, RadialMetricAction.dist_smul_smul_eq_abs_sub])) ?_
+    (by rw [RadialMetricAction.dist_smul_eq_mul, RadialMetricAction.dist_smul_smul_eq_abs_sub_mul])) ?_
   exact Continuous.tendsto' (by fun_prop) _ _ (by simp)
 
 theorem matrixIdentity_758 (a : ℝ≥0) (x y : X) : conePairing (a • x) (a • y) = a ^ 2 * conePairing x y := by
@@ -68,7 +68,7 @@ theorem pIdentityLeOfEqEq (x : X) {a b c : ℝ≥0} {t : ℝ} (ht : t ∈ Set.Ic
     (hc : (c : ℝ) = (1 - t) * a + t * b) :
     geodesicPoint (a • x) (b • x) t = c • x := by
   symm
-  apply pIdentity ht <;> rw [RadialMetricAction.dist_smul_smul_eq_abs_sub, RadialMetricAction.dist_smul_smul_eq_abs_sub, hc] <;> apply le_of_eq
+  apply pIdentity ht <;> rw [RadialMetricAction.dist_smul_smul_eq_abs_sub_mul, RadialMetricAction.dist_smul_smul_eq_abs_sub_mul, hc] <;> apply le_of_eq
   · rw [show (a : ℝ) - ((1 - t) * a + t * b) = t * (a - b) by ring, abs_mul, abs_of_nonneg ht.1]
     ring
   · rw [show (1 - t) * (a : ℝ) + t * b - b = (1 - t) * (a - b) by ring, abs_mul,

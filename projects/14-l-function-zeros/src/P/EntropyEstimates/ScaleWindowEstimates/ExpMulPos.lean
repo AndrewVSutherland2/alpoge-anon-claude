@@ -29,14 +29,14 @@ theorem matrixIdentity_729 {Γ : Type} [Fintype Γ] (u v : FamImpl w Γ) (X X' :
   rw [e1, e2, e3Impl] at h1
   linarith
 
-theorem icoIdentity_4 {g : TendstoFinsetSumCondition} {κ m : ℕ} (i₀ kl hMap : ℕ) (α : matrixInProof_2 κ m) (j i' : ℕ) {μ : ℝ} (hμ : μ ∈ g.tendstoGtElimDistinct i') :
-    icoIndicator_2 g i₀ kl hMap α j μ = if i' ∈ Finset.Ico (i₀ - kl) (i₀ + hMap) ∧
+theorem icoIdentity_4 {g : TendstoFinsetSumCondition} {κ m : ℕ} (i₀ kl argumentInProof_413 : ℕ) (α : matrixInProof_2 κ m) (j i' : ℕ) {μ : ℝ} (hμ : μ ∈ g.tendstoGtElimDistinct i') :
+    icoIndicator_2 g i₀ kl argumentInProof_413 α j μ = if i' ∈ Finset.Ico (i₀ - kl) (i₀ + argumentInProof_413) ∧
       ((i₀ ≤ i' ∧ (α.2 : ℕ) + j < m) ∨ (i' < i₀ ∧ j < m)) then 1 else 0 := by
   unfold icoIndicator_2
   rw [Finset.sum_congr rfl (g := fun i => if i' = i then
       (if (i₀ ≤ i ∧ (α.2 : ℕ) + j < m) ∨ (i < i₀ ∧ j < m) then (1 : ℝ≥0) else 0) else 0)]
   · rw [Finset.sum_ite_eq]
-    by_cases h1 : i' ∈ Finset.Ico (i₀ - kl) (i₀ + hMap) <;>
+    by_cases h1 : i' ∈ Finset.Ico (i₀ - kl) (i₀ + argumentInProof_413) <;>
       by_cases h2 : (i₀ ≤ i' ∧ (α.2 : ℕ) + j < m) ∨ (i' < i₀ ∧ j < m) <;> simp [h1, h2]
   · intro i _
     by_cases hi : i' = i
@@ -45,14 +45,14 @@ theorem icoIdentity_4 {g : TendstoFinsetSumCondition} {κ m : ℕ} (i₀ kl hMap
     · have hn : μ ∉ g.tendstoGtElimDistinct i := fun h => Set.disjoint_left.1 (g.disjointInProof_2 hi) hμ h
       simp [hi, Set.indicator_of_notMem hn]
 
-theorem oneBound_103 {g : TendstoFinsetSumCondition} {κ m : ℕ} (i₀ kl hMap : ℕ) (α : matrixInProof_2 κ m) (j : ℕ) (μ : ℝ) :
-    icoIndicator_2 g i₀ kl hMap α j μ ≤ 1 := by
+theorem oneBound_103 {g : TendstoFinsetSumCondition} {κ m : ℕ} (i₀ kl argumentInProof_413 : ℕ) (α : matrixInProof_2 κ m) (j : ℕ) (μ : ℝ) :
+    icoIndicator_2 g i₀ kl argumentInProof_413 α j μ ≤ 1 := by
   by_cases hμ : ∃ i', μ ∈ g.tendstoGtElimDistinct i'
   · obtain ⟨i', h⟩ := hμ
-    rw [icoIdentity_4 i₀ kl hMap α j i' h]
+    rw [icoIdentity_4 i₀ kl argumentInProof_413 α j i' h]
     split_ifs <;> simp
   · push_neg at hμ
-    have h0 : icoIndicator_2 g i₀ kl hMap α j μ = 0 := by
+    have h0 : icoIndicator_2 g i₀ kl argumentInProof_413 α j μ = 0 := by
       unfold icoIndicator_2
       refine Finset.sum_eq_zero fun i _ => ?_
       split_ifs
@@ -61,29 +61,29 @@ theorem oneBound_103 {g : TendstoFinsetSumCondition} {κ m : ℕ} (i₀ kl hMap 
     rw [h0]
     exact zero_le_one
 
-theorem valueEqZero_654 {g : TendstoFinsetSumCondition} {κ m : ℕ} (i₀ kl hMap : ℕ) (α : matrixInProof_2 κ m) {j : ℕ} (hj : m ≤ j) (μ : ℝ) :
-    icoIndicator_2 g i₀ kl hMap α j μ = 0 := by
+theorem valueEqZero_654 {g : TendstoFinsetSumCondition} {κ m : ℕ} (i₀ kl argumentInProof_413 : ℕ) (α : matrixInProof_2 κ m) {j : ℕ} (hj : m ≤ j) (μ : ℝ) :
+    icoIndicator_2 g i₀ kl argumentInProof_413 α j μ = 0 := by
   unfold icoIndicator_2
   refine Finset.sum_eq_zero fun i _ => ?_
   rw [if_neg]
   omega
 
-theorem measurableInProof_18 {g : TendstoFinsetSumCondition} {κ m : ℕ} (i₀ kl hMap : ℕ) (α : matrixInProof_2 κ m) (j : ℕ) :
-    Measurable (icoIndicator_2 g i₀ kl hMap α j) := by
+theorem measurableInProof_18 {g : TendstoFinsetSumCondition} {κ m : ℕ} (i₀ kl argumentInProof_413 : ℕ) (α : matrixInProof_2 κ m) (j : ℕ) :
+    Measurable (icoIndicator_2 g i₀ kl argumentInProof_413 α j) := by
   unfold icoIndicator_2
   refine Finset.measurable_sum _ fun i _ => ?_
   exact Measurable.ite (MeasurableSet.const _) (measurable_const.indicator measurableSet_Ioc) measurable_const
 
-def expMulPos_2 (g : TendstoFinsetSumCondition) (i₀ kl hMap : ℕ) : TendstoFinsetSumCondition where
+def expMulPos_2 (g : TendstoFinsetSumCondition) (i₀ kl argumentInProof_413 : ℕ) : TendstoFinsetSumCondition where
   β := g.β * Real.exp (((i₀ - kl : ℕ) : ℝ) * g.η)
   η := g.η
-  K := kl + hMap
+  K := kl + argumentInProof_413
   hValuePos := mul_pos g.hValuePos (Real.exp_pos _)
   hValuePos_2 := g.hValuePos_2
   hLe_3 := g.hLe_3
 
-theorem addIdentity_434 (g : TendstoFinsetSumCondition) (i₀ kl hMap i : ℕ) :
-    (expMulPos_2 g i₀ kl hMap).tendstoGtElimDistinct i = g.tendstoGtElimDistinct (i + (i₀ - kl)) := by
+theorem addIdentity_434 (g : TendstoFinsetSumCondition) (i₀ kl argumentInProof_413 i : ℕ) :
+    (expMulPos_2 g i₀ kl argumentInProof_413).tendstoGtElimDistinct i = g.tendstoGtElimDistinct (i + (i₀ - kl)) := by
   unfold TendstoFinsetSumCondition.tendstoGtElimDistinct expMulPos_2
   dsimp only
   congr 1
@@ -96,53 +96,53 @@ theorem addIdentity_434 (g : TendstoFinsetSumCondition) (i₀ kl hMap i : ℕ) :
     push_cast
     ring
 
-theorem addIdentityIcoIdentity {g : TendstoFinsetSumCondition} {κ m : ℕ} (i₀ kl hMap : ℕ) (existsDenCast : kl ≤ i₀) (α : matrixInProof_2 κ m) :
-    (expMulPos_2 g i₀ kl hMap).LamCondition (icoIndicator_2 g i₀ kl hMap α) := by
+theorem addIdentityIcoIdentity {g : TendstoFinsetSumCondition} {κ m : ℕ} (i₀ kl argumentInProof_413 : ℕ) (argumentInProof_398 : kl ≤ i₀) (α : matrixInProof_2 κ m) :
+    (expMulPos_2 g i₀ kl argumentInProof_413).LamCondition (icoIndicator_2 g i₀ kl argumentInProof_413 α) := by
   refine ⟨fun j i _ μ hμ μ' hμ' => ?_, fun j μ hμ => ?_⟩
   · rw [addIdentity_434] at hμ hμ'
-    rw [icoIdentity_4 i₀ kl hMap α j _ hμ, icoIdentity_4 i₀ kl hMap α j _ hμ']
+    rw [icoIdentity_4 i₀ kl argumentInProof_413 α j _ hμ, icoIdentity_4 i₀ kl argumentInProof_413 α j _ hμ']
   · unfold icoIndicator_2
     refine Finset.sum_eq_zero fun i hi => ?_
     split_ifs
     · refine Set.indicator_of_notMem ?_ _
       have hi' := Finset.mem_Ico.1 hi
       have h := hμ (i - (i₀ - kl)) (by
-        show i - (i₀ - kl) < kl + hMap
+        show i - (i₀ - kl) < kl + argumentInProof_413
         omega)
       rwa [addIdentity_434, Nat.sub_add_cancel (by omega)] at h
     · rfl
 
-theorem mulBoundInProof_267 {g : TendstoFinsetSumCondition} {κ m n : ℕ} {i₀ kl hMap : ℕ} {ε : ℝ} (α : matrixInProof_2 κ m) (hmn : m ≤ n)
-    (existsDenCast : kl ≤ i₀) (hε : 0 < ε) (hSubMemPow : ε ≤ 1 / 10) (hLogIdentity_7 : hMap = ⌈Real.log 2 / g.η⌉₊)
+theorem mulBoundInProof_267 {g : TendstoFinsetSumCondition} {κ m n : ℕ} {i₀ kl argumentInProof_413 : ℕ} {ε : ℝ} (α : matrixInProof_2 κ m) (hmn : m ≤ n)
+    (argumentInProof_398 : kl ≤ i₀) (hε : 0 < ε) (hSubMemPow : ε ≤ 1 / 10) (hLogIdentity_7 : argumentInProof_413 = ⌈Real.log 2 / g.η⌉₊)
     (hKlEqLog : kl = ⌈Real.log ε⁻¹ / g.η⌉₊) :
-    rangeIoi n (icoIndicator_2 g i₀ kl hMap α) (icoIndicator_2 g i₀ kl hMap α) ≤ m * ε⁻¹ := by
-  have htrImpl : rangeIoi n (icoIndicator_2 g i₀ kl hMap α) (icoIndicator_2 g i₀ kl hMap α) =
-      rangeIoi m (icoIndicator_2 g i₀ kl hMap α) (icoIndicator_2 g i₀ kl hMap α) := by
+    rangeIoi n (icoIndicator_2 g i₀ kl argumentInProof_413 α) (icoIndicator_2 g i₀ kl argumentInProof_413 α) ≤ m * ε⁻¹ := by
+  have htrImpl : rangeIoi n (icoIndicator_2 g i₀ kl argumentInProof_413 α) (icoIndicator_2 g i₀ kl argumentInProof_413 α) =
+      rangeIoi m (icoIndicator_2 g i₀ kl argumentInProof_413 α) (icoIndicator_2 g i₀ kl argumentInProof_413 α) := by
     unfold rangeIoi
     symm
     refine Finset.sum_subset (Finset.range_mono hmn) fun j _ hj => ?_
     have hj' : m ≤ j := by simpa using hj
-    simp [valueEqZero_654 i₀ kl hMap α hj']
+    simp [valueEqZero_654 i₀ kl argumentInProof_413 α hj']
   rw [htrImpl]
-  refine (rangeIoiLeMul_2 (addIdentityIcoIdentity i₀ kl hMap existsDenCast α) (oneBound_103 i₀ kl hMap α)
-    (measurableInProof_18 i₀ kl hMap α)).trans ?_
+  refine (rangeIoiLeMul_2 (addIdentityIcoIdentity i₀ kl argumentInProof_413 argumentInProof_398 α) (oneBound_103 i₀ kl argumentInProof_413 α)
+    (measurableInProof_18 i₀ kl argumentInProof_413 α)).trans ?_
   have hη := g.hValuePos_2
   have hOneBound_22 := g.hLe_3
   have hOneDivIdentity_3 : (10 : ℝ) ≤ ε⁻¹ := by
     rw [le_inv_comm₀ (by norm_num) hε]
     linarith
-  have hAlgebraMapNeZero : 0 ≤ Real.log ε⁻¹ := Real.log_nonneg (by linarith)
+  have argumentInProof_405 : 0 ≤ Real.log ε⁻¹ := Real.log_nonneg (by linarith)
   have hl1Impl : Real.log ε⁻¹ ≤ ε⁻¹ - 1 := Real.log_le_sub_one_of_pos (by linarith)
   have hl2Impl : Real.log 2 < 0.6931471808 := Real.log_two_lt_d9
   have hLogEqLogNonneg_6 : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)
   have hc1 : (kl : ℝ) < Real.log ε⁻¹ / g.η + 1 := by
     rw [hKlEqLog]
-    exact Nat.ceil_lt_add_one (div_nonneg hAlgebraMapNeZero hη.le)
-  have hc2Impl : (hMap : ℝ) < Real.log 2 / g.η + 1 := by
+    exact Nat.ceil_lt_add_one (div_nonneg argumentInProof_405 hη.le)
+  have hc2Impl : (argumentInProof_413 : ℝ) < Real.log 2 / g.η + 1 := by
     rw [hLogIdentity_7]
     exact Nat.ceil_lt_add_one (div_nonneg hLogEqLogNonneg_6 hη.le)
-  have hK : ((expMulPos_2 g i₀ kl hMap).K : ℝ) * (expMulPos_2 g i₀ kl hMap).η ≤ ε⁻¹ := by
-    show ((kl + hMap : ℕ) : ℝ) * g.η ≤ ε⁻¹
+  have hK : ((expMulPos_2 g i₀ kl argumentInProof_413).K : ℝ) * (expMulPos_2 g i₀ kl argumentInProof_413).η ≤ ε⁻¹ := by
+    show ((kl + argumentInProof_413 : ℕ) : ℝ) * g.η ≤ ε⁻¹
     push_cast
     have e1 : Real.log ε⁻¹ / g.η * g.η = Real.log ε⁻¹ := div_mul_cancel₀ _ hη.ne'
     have e2 : Real.log 2 / g.η * g.η = Real.log 2 := div_mul_cancel₀ _ hη.ne'
@@ -150,18 +150,18 @@ theorem mulBoundInProof_267 {g : TendstoFinsetSumCondition} {κ m n : ℕ} {i₀
   have hm0 : (0 : ℝ) ≤ m := Nat.cast_nonneg m
   exact mul_le_mul_of_nonneg_left hK hm0
 
-theorem famProductSubmodules_2 {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {C c : ℕ} {ε Θ : ℝ} {r κ m N : ℕ} {ϖ : ℝ≥0} {i₀ kl hMap : ℕ}
-    (hT : ResidueFamilyEstimates.TendstoNhdsCondition sc) (hS : PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl hMap) {Q : Fin (m + 1) → ℕ}
-    [∀ i, NeZero (Q i)] (J : ∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc (Q α.2) (icoIndicator_2 g i₀ kl hMap α))
+theorem radius_pi_le_pow_four {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {C c : ℕ} {ε Θ : ℝ} {r κ m N : ℕ} {ϖ : ℝ≥0} {i₀ kl argumentInProof_413 : ℕ}
+    (hT : ResidueFamilyEstimates.TendstoNhdsCondition sc) (hS : PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl argumentInProof_413) {Q : Fin (m + 1) → ℕ}
+    [∀ i, NeZero (Q i)] (J : ∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc (Q α.2) (icoIndicator_2 g i₀ kl argumentInProof_413 α))
     (B : MixedSampleSpace → AffineHeightSubfieldCondition (κ := κ) Q) (hB : IsUniformLocal B) :
-    radius ((FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B) ≤ Θ ^ 4 := by
+    radius ((FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B) ≤ Θ ^ 4 := by
   classical
   obtain ⟨hPowEqBy, -, hEBound⟩ := hT
   have hsmImpl := (ResidueFamilyEstimates.InvLeInvMulLtMulTheory.small sc.T sc.e hPowEqBy hEBound).1
   have hBc := (iffCardSubmoduleIndep (E := fun α ω => B ω α)).1 hB
   have prodApply : ∀ α, (J α).Y (fun o => B o α) ∈ submoduleMatrix_14 w.A (fun o => B o α) :=
     fun α => ⟨(J α).fix _ (hBc.1 α), (J α).mean _ (hBc.1 α)⟩
-  have P : radius ((FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B) ^ 2 =
+  have P : radius ((FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B) ^ 2 =
       ∑ α, radius ((J α).Y fun o => B o α) ^ 2 := by
     rw [← matrixEqPow]
     simp only [← matrixEqPow]
@@ -197,10 +197,10 @@ theorem famProductSubmodules_2 {sc : UltrafilterTendstoAtTopRepData} {g : Tendst
       _ = 4 * Θ ^ 4 := by ring
       _ ≤ Θ ^ 4 * Θ ^ 4 := ackBound_3
       _ = (Θ ^ 4) ^ 2 := by ring
-  have hsq : radius ((FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B) ^ 2 ≤ (Θ ^ 4) ^ 2 := by
+  have hsq : radius ((FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B) ^ 2 ≤ (Θ ^ 4) ^ 2 := by
     rw [P]
     refine hsum.trans ((mul_le_mul_of_nonneg_right realInProof_62 (by positivity)).trans hbig)
-  have h0 := valueNonneg ((FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B)
+  have h0 := valueNonneg ((FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B)
   have h4 : (0 : ℝ) ≤ Θ ^ 4 := by positivity
   nlinarith
 

@@ -135,9 +135,9 @@ private lemma powBoundInProof_1257 {G G' : ℕ → ℕ} (hG : Lift G G') (g : �
   have h₁ : G g ≤ G^[1] g := le_rfl
   have h₂ : g + 1 ≤ G^[1] g := by rw [Function.iterate_one]; omega
   have h₃ : 2 ≤ G^[1] g := by rw [Function.iterate_one]; omega
-  have h₄ : G g + G g ≤ G^[2] g := hG.1.add_memInProof h₁ h₁
-  have h₅ : (g + 1) ^ 2 ≤ G^[2] g := hG.1.derivIdealSheafIterate_pow_le h₂ h₃
-  have : G g + G g + (g + 1) ^ 2 ≤ G^[3] g := hG.1.add_memInProof h₄ h₅
+  have h₄ : G g + G g ≤ G^[2] g := hG.1.add_le_iterate_succ h₁ h₁
+  have h₅ : (g + 1) ^ 2 ≤ G^[2] g := hG.1.pow_le_iterate_succ h₂ h₃
+  have : G g + G g + (g + 1) ^ 2 ≤ G^[3] g := hG.1.add_le_iterate_succ h₄ h₅
   rw [two_mul]
   exact Lift.le hG this (by norm_num)
 

@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.ScalarColumnImage
+public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.LocalBoxSumDefect
 public import P.LocalDegreesAtPrimes.PrimeWeightedDegrees.ArithmeticBox
 public import P.LocalDegreesAtPrimes.PrimeWeightedDegrees.ArithmeticFinRange
 

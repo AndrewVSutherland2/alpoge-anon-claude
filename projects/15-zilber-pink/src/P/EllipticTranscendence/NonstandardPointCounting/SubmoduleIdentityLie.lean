@@ -10,7 +10,7 @@ noncomputable section
 
 open Filter Topology UnlikelyIntersections.F UnlikelyIntersections.GL
 
-theorem filterInProof_21 {α : Type} {T : ℕ → ℝ} {S : ArgCarrier α} (hT : submoduleInProof_26 T) (hB : ContainsSpecialLinearImpl T S) :
+theorem filterInProof_21 {α : Type} {T : ℕ → ℝ} {S : ArgCarrier α} (hT : submoduleInProof_26 T) (hB : PolynomiallyLarge T S) :
     ∀ᶠ m in filterInProof_5, (S m).Nonempty := by
   obtain ⟨η, -, h⟩ := hB
   refine h.mono fun m hm => ?_
@@ -54,7 +54,7 @@ theorem subringInProof_335 {D : CardSubMembershipCondition} {T : ℕ → ℝ} {S
     DisjointSubgroupEquivCondition D T S' g I aaImpl ddImpl :=
   ⟨h.1, h.2.1, subringInProof_58 h.2.2 hs⟩
 
-theorem andFilter {n : ℕ} {T : ℕ → ℝ} {S : SequenceOfBlowups_2 n 0} {g : ZetaCarrier_2 n} (hT : submoduleInProof_26 T) (hB : ContainsSpecialLinearImpl T S)
+theorem andFilter {n : ℕ} {T : ℕ → ℝ} {S : SequenceOfBlowups_2 n 0} {g : ZetaCarrier_2 n} (hT : submoduleInProof_26 T) (hB : PolynomiallyLarge T S)
     (h : ZetaCondition S g ∅) : False := by
   obtain ⟨δ, hδ⟩ := h
   obtain ⟨m, ⟨G, hG0Impl, hEqInProof_36, -, mvPolynomialEval_42⟩, ⟨x, hx⟩⟩ := (hδ.and (filterInProof_21 hT hB)).exists
@@ -66,7 +66,7 @@ theorem andFilter {n : ℕ} {T : ℕ → ℝ} {S : SequenceOfBlowups_2 n 0} {g :
   rw [hC, hz, map_zero]
 
 theorem decayLogSubgroup : UnlikelyIntersections.GL.SubgroupModelCondition_4 := by
-  intro mapDomainEqDegree decayLog pf pc decayLogSubgroup_3 decayLogSubgroup_5 decayLogSubgroup_4 decayLogSubgroup_6 n1 toNNRealSubmodule continuousLinearMapInProof zetaInProof_11 zetaInProof_9 subgroupInProof_2 zetaInProof_7 zetaInProof_12 zetaInProof_6 zetaInProof_8 zetaInProof_10 D T N S g k J0Impl hT hR hB hK hk
+  intro argumentInProof_483 decayLog pf pc decayLogSubgroup_3 decayLogSubgroup_5 decayLogSubgroup_4 decayLogSubgroup_6 n1 toNNRealSubmodule continuousLinearMapInProof zetaInProof_11 zetaInProof_9 subgroupInProof_2 zetaInProof_7 zetaInProof_12 zetaInProof_6 zetaInProof_8 zetaInProof_10 D T N S g k J0Impl hT hR hB hK hk
   subst hk
   classical
   obtain ⟨S1, hs1, hB1, hc1⟩ := zetaInProof_6 pf D T N S g J0Impl.card J0Impl hT hR hB hK rfl
@@ -132,7 +132,7 @@ theorem decayLogSubgroup : UnlikelyIntersections.GL.SubgroupModelCondition_4 := 
     rw [hUnivIdentity_17]
     exact monoInProof_13 hlc hEmb_3
   obtain ⟨hordle, hInt, hpullImpl⟩ := zetaInProof_11 D T N CharZeroSubmoduleCondition g (Loc T NumberFieldFinrankCondition_7) Pm frameInProof hT hF
-  obtain ⟨S', hs', hB', hex⟩ := mapDomainEqDegree frameInProof.PrimrecPredEncCondition frameInProof.ℓ frameInProof.sumLeMul frameInProof.naturalInProof_11 J0Impl.card T hT.1 (frameInProof.toRingHomInProof CharZeroSubmoduleCondition) (hordle integerInProof_24)
+  obtain ⟨S', hs', hB', hex⟩ := argumentInProof_483 frameInProof.PrimrecPredEncCondition frameInProof.ℓ frameInProof.sumLeMul frameInProof.naturalInProof_11 J0Impl.card T hT.1 (frameInProof.toRingHomInProof CharZeroSubmoduleCondition) (hordle integerInProof_24)
     hF.base frameInProof.f hF.frameInProof_30 hF.hSubringIdentity frameInProof.h hF.hFrameBound (frameInProof.eg ∘ finiteIndexInProof_26) (hF.injectiveFrame.comp hJi)
     (hInt J0Impl.card finiteIndexInProof_26)
   obtain ⟨hps, hpB⟩ := hpullImpl S' hs' hB'
@@ -141,7 +141,7 @@ theorem decayLogSubgroup : UnlikelyIntersections.GL.SubgroupModelCondition_4 := 
     intro v hvImpl submoduleZMod_125
     rw [varsX_3 _ (hRInProof hps hSumUnivSixIdentity) hpB] at hvImpl
     exact submoduleZMod_125 hvImpl
-  rcases hex with hw | ⟨hk1Impl, hrel⟩ | ⟨hAlgebraMapNeZero, hl1Impl, hclImpl⟩ | h4 | ⟨hk1Impl, h5⟩
+  rcases hex with hw | ⟨hk1Impl, hrel⟩ | ⟨argumentInProof_405, hl1Impl, hclImpl⟩ | h4 | ⟨hk1Impl, h5⟩
   ·
     obtain ⟨v, submoduleZMod_125, hvImpl⟩ := zetaInProof_9 D T N CharZeroSubmoduleCondition g (Loc T NumberFieldFinrankCondition_7) Pm frameInProof hT hF S' hs' hw
     exact (hmax v hvImpl submoduleZMod_125).elim
@@ -150,7 +150,7 @@ theorem decayLogSubgroup : UnlikelyIntersections.GL.SubgroupModelCondition_4 := 
     have h2 := zetaInProof_8 D T N CharZeroSubmoduleCondition g (Loc T NumberFieldFinrankCondition_7) Pm frameInProof hT hF J0Impl.card finiteIndexInProof_26 hJi S' hs' hrel
     rwa [hUnivIdentity_17] at h2
   ·
-    obtain ⟨v, submoduleZMod_125, hvImpl⟩ := zetaInProof_10 D T N CharZeroSubmoduleCondition g (Loc T NumberFieldFinrankCondition_7) Pm frameInProof hT hF hl1Impl.symm hAlgebraMapNeZero S' hs' hclImpl
+    obtain ⟨v, submoduleZMod_125, hvImpl⟩ := zetaInProof_10 D T N CharZeroSubmoduleCondition g (Loc T NumberFieldFinrankCondition_7) Pm frameInProof hT hF hl1Impl.symm argumentInProof_405 S' hs' hclImpl
     exact (hmax v hvImpl submoduleZMod_125).elim
   ·
     exact (zetaInProof_7 subgroupInProof_2 D T N CharZeroSubmoduleCondition g (Loc T NumberFieldFinrankCondition_7) Pm frameInProof J0Impl.card finiteIndexInProof_26 hT hDimEqAdd hF hUnivEqBy_4 S' hs' hB' h4).elim
@@ -164,11 +164,11 @@ theorem hRInProof_2 : UnlikelyIntersections.GL.SubgroupModelCondition_4 := decay
 theorem submoduleIdentityLie : UnlikelyIntersections.GL.ModelSequenceOfBlowupsCondition := by
   intro hL D T N S g hT hR hB
   classical
-  have h0 : ∀ (S : SequenceOfBlowups_2 D.n 0) (g : ZetaCarrier_2 D.n), SubringCondition_2 D T N S g → ContainsSpecialLinearImpl T S → CardCondition_29 S g 0 → False := by
+  have h0 : ∀ (S : SequenceOfBlowups_2 D.n 0) (g : ZetaCarrier_2 D.n), SubringCondition_2 D T N S g → PolynomiallyLarge T S → CardCondition_29 S g 0 → False := by
     intro S g hR hB hK
     obtain ⟨_, _, _, h1, _⟩ := hL D T N S g 0 ∅ hT hR hB hK Finset.card_empty
     omega
-  have key : ∀ (k : ℕ) (S : SequenceOfBlowups_2 D.n 0) (g : ZetaCarrier_2 D.n), SubringCondition_2 D T N S g → ContainsSpecialLinearImpl T S →
+  have key : ∀ (k : ℕ) (S : SequenceOfBlowups_2 D.n 0) (g : ZetaCarrier_2 D.n), SubringCondition_2 D T N S g → PolynomiallyLarge T S →
       CardCondition_29 S g k → False := by
     intro k
     induction k with
@@ -176,7 +176,7 @@ theorem submoduleIdentityLie : UnlikelyIntersections.GL.ModelSequenceOfBlowupsCo
     | succ k ih =>
       intro S g hR hB hK
       have step : ∀ 𝒥 : Finset (Finset (ContinuousDifferentiableCondition D.n)), (∀ J ∈ 𝒥, J.card = k + 1) →
-          ∃ (S' : SequenceOfBlowups_2 D.n 0) (δ : ℕ), ArgCondition_2 S' S ∧ ContainsSpecialLinearImpl T S' ∧ 1 ≤ δ ∧
+          ∃ (S' : SequenceOfBlowups_2 D.n 0) (δ : ℕ), ArgCondition_2 S' S ∧ PolynomiallyLarge T S' ∧ 1 ≤ δ ∧
             ∀ J ∈ 𝒥, FilterMvPolynomialCondition δ S' g J := by
         intro 𝒥
         refine Finset.induction_on 𝒥 ?_ ?_

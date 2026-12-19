@@ -1,10 +1,10 @@
 module
 
 public import P.Framework.TensorValuations.LabelSpaceGeometry.FlatAndLiouvilleCertificate
-public import P.Framework.TensorValuations.LabelSpaceGeometry.EvalLePow
+public import P.Framework.TensorValuations.LabelSpaceGeometry.ExistsExtensionLeWeightedSum
 public import P.Framework.TensorValuations.LabelSpaceGeometry.TensorValuationSpec
 public import P.Framework.TensorValuations.LabelledTensors.MulLeAdd
-import P.Framework.TensorValuations.LabelSpaceGeometry.ExistsBetweenMulPos
+import P.Framework.TensorValuations.LabelSpaceGeometry.CenteredComap
 
 @[expose] public section
 
@@ -20,7 +20,7 @@ theorem TensorValuation.existsFlat_2 {P : Type} (G : TensorValuation P) (ι : Eu
     ∃ F : Flat, F.IsPositivelyHomogeneous ∧ (∀ O, G.distLeAdd O → F.distLeAdd O) ∧
       ∀ x : LabelledTensor EuclideanPlane, (∀ v, c + x.y v ∈ H) →
         F.val x ≤ G.val { x with y := fun v => ι (c + x.y v) } := by
-  exact AddSmulMemDistAddLeftTheory.comapSubmoduleBound_5 G hH hc hι
+  exact AddSmulMemDistAddLeftTheory.exists_homogeneous_flat_le G hH hc hι
 
 private theorem tendstoContinuousLe {f : EuclideanPlane → ℝ} (hf : ConvexOn ℝ Set.univ f) {B : ℝ}
     (hB : ∀ p, f p ≤ B)     (a b : EuclideanPlane) : f a ≤ f b := by
@@ -84,12 +84,12 @@ theorem compactSpaceFlat : CompactSpace Flat := by
 
 instance : CompactSpace Flat := compactSpaceFlat
 
-theorem existsFlatComapSubmodule (f : EuclideanPlane → EuclideanPlane) {c : ℝ} (hc : 0 < c)
+theorem existsFlatComap (f : EuclideanPlane → EuclideanPlane) {c : ℝ} (hc : 0 < c)
     (hf : ∀ p q, dist (f p) (f q) = c * dist p q) :
-    ∃ G : Flat, (∀ x : LabelledTensor EuclideanPlane, c * G.val x = (F.comapSubmodule f).val x) ∧ ∀ O, F.distLeAdd O → G.distLeAdd O := by
-  refine ⟨⟨(F.comapSubmodule f).evalIff c⁻¹ (inv_nonneg.2 hc.le), fun p q => ?_⟩, fun x => ?_,
-    fun O h => TensorValuation.distLeAdd.evalIff (h.comapSubmodule f) c⁻¹ (inv_nonneg.2 hc.le)⟩
-  · rw [TensorValuation.evalIffEqMul, TensorValuation.comapSubmoduleIdentity_4, F.d_eq_dist, hf, inv_mul_cancel_left₀ hc.ne']
+    ∃ G : Flat, (∀ x : LabelledTensor EuclideanPlane, c * G.val x = (F.comap f).val x) ∧ ∀ O, F.distLeAdd O → G.distLeAdd O := by
+  refine ⟨⟨(F.comap f).evalIff c⁻¹ (inv_nonneg.2 hc.le), fun p q => ?_⟩, fun x => ?_,
+    fun O h => TensorValuation.distLeAdd.evalIff (h.comap f) c⁻¹ (inv_nonneg.2 hc.le)⟩
+  · rw [TensorValuation.evalIffEqMul, TensorValuation.comapIdentity_4, F.d_eq_dist, hf, inv_mul_cancel_left₀ hc.ne']
   · exact mul_inv_cancel_left₀ hc.ne' _
 
 theorem idealIdentity_6 : ∃ G : Flat, G.IsPositivelyHomogeneous ∧ G.PointwiseLE F.toTensorValuation ∧ ∀ O, F.distLeAdd O → G.distLeAdd O := by
@@ -154,8 +154,8 @@ theorem LiouvilleFlatCertificate.subBound_25 (C : LiouvilleFlatCertificate) (x :
       simp only [t, Set.setOf_forall]
       exact isClosed_iInter fun l => isClosed_iInter fun _ =>
         isClosed_le (Flat.continuousGt_2 l) continuous_const)
-    (Set.disjoint_left.2 fun G ⟨hG, hEvalNeZero⟩ hallImpl => by
-      have hAevalIdentity_72 : G.val x ≤ C.F.val x - ε := hEvalNeZero
+    (Set.disjoint_left.2 fun G ⟨hG, argumentInProof_412⟩ hallImpl => by
+      have hAevalIdentity_72 : G.val x ≤ C.F.val x - ε := argumentInProof_412
       rw [Set.mem_iInter] at hallImpl
       rw [C.minimal G hG (belowInProof_21 (C.homogeneous _ C.mem) (C.homogeneous _ hG) fun l hl =>
         le_of_forall_pos_le_add fun δ hδ =>

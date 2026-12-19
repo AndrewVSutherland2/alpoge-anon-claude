@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.EvalDistinctElim
+public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.StepGeneratedClosure
 public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.ToFunElim
 
 @[expose] public section
@@ -91,12 +91,12 @@ theorem shift (α : ℝ) {a' : ι → ℝ} (hb : ∀ i, a' i = a i + α) :
   obtain rfl : a' = fun i => a i + α := funext hb
   exact fun X y hc => ⟨X, _, le_rfl, le_rfl, hc.shift α⟩
 
-theorem evalDistinctElim {g : Matrix κ ι ℤ} (hg : Function.Injective g.mulVec)
+theorem of_rationalImage {g : Matrix κ ι ℤ} (hg : Function.Injective g.mulVec)
     (hab : ∀ k i, g k i ≠ 0 → Real.log |(g k i : ℝ)| ≤ a i - b k) :
     A.AbsoluteValueCastCondition (directSumSubspace (rationalImage g S) V) (Sum.elim b c) (directSumSubspace (directSumSubspace S ⊥) V) (Sum.elim (Sum.elim a b) c)
       (-logRowSupportCost g) := by
   intro X y hc
-  obtain ⟨X', y', h1, h2, h3⟩ := SubNilIsEmptyNilCases.evalDistinctElim hg hab hc
+  obtain ⟨X', y', h1, h2, h3⟩ := SubNilIsEmptyNilCases.of_rationalImage hg hab hc
   exact ⟨X', y', le_self_add.trans h1, by linarith, h3⟩
 
 private theorem cardSub {ι κ : Type} [Fintype ι] [Fintype κ] (S : A.M.Sub (ι ⊕ κ)) :

@@ -108,24 +108,24 @@ structure SpacePtsConditionCondition (s' : ℕ) (M : ModelInProof s ρ w θ u v 
     aeval (z ∘ M.base ∘ Fin.succ) res ≠ 0 → CardMatrixCondition_2 (n + 2) rel z (· ≠ 0)
 end
 
-def ArithmeticAbelianHeightsCondition_55 : Prop := ∀ G, ValuationCondition G → Arithmetic.AbelianHeights.ThetaNullHeight.BallEtaleSizedIteratesData G → ∀ (E : FieldCharZeroCharZeroQuotData) (s ρ : ℕ) (ι α β : Type) [Fintype ι]
+def ArithmeticAbelianHeightsCondition_55 : Prop := ∀ G, IsGrowthFunction G → Arithmetic.AbelianHeights.ThetaNullHeight.BallEtaleSizedIteratesData G → ∀ (E : FieldCharZeroCharZeroQuotData) (s ρ : ℕ) (ι α β : Type) [Fintype ι]
   [Fintype α] [Fintype β] [Nonempty E.τ] (w : ι → E.K) (θ : α → ι) (u : β → ι) (T : E.τ → α), E.FamImpl s w →
   card α + card β + ρ ≤ s → w ∘ θ ∘ T = E.y → (∃ a, w (θ a) = 1) → w ∘ u ≠ 0 →
     ∃ (L : Type) (_ : Field L) (_ : CharZero L) (_ : Algebra E.K L) (X : L) (n : ℕ), Transcendental E.K X ∧
       Nonempty (Cone (G^[99 ^ 2] s) ρ w θ u X n)
 
-def ValuationConditionArithmetic : Prop := ∀ G, ValuationCondition G → Arithmetic.AbelianHeights.ThetaNullHeight.BallEtaleSizedIteratesData G → ∀ (E : FieldCharZeroCharZeroQuotData) (s ρ n : ℕ) (ι α β γ L : Type)
+def ValuationConditionArithmetic : Prop := ∀ G, IsGrowthFunction G → Arithmetic.AbelianHeights.ThetaNullHeight.BallEtaleSizedIteratesData G → ∀ (E : FieldCharZeroCharZeroQuotData) (s ρ n : ℕ) (ι α β γ L : Type)
   [Fintype ι] [Fintype α] [Fintype β] [Field L] [CharZero L] [Algebra E.K L] (w : ι → E.K) (θ : α → ι)
   (u : β → ι) (v : γ → ι) (X : L), E.FamImpl s w → card α + card β + ρ ≤ s → w ∘ u ≠ 0 → w ∘ v ≠ 0 →
     Transcendental E.K X →
     Cone s ρ w θ u X n → Nonempty (ModelInProof (G^[99 ^ 2] s) ρ w θ u v X n)
 
-def ValuationConditionCharZeroCondition : Prop := ∀ G, ValuationCondition G → ∀ (s ρ n : ℕ) (ι α β γ K L : Type) [Fintype α] [Fintype β] [Field K]
+def ValuationConditionCharZeroCondition : Prop := ∀ G, IsGrowthFunction G → ∀ (s ρ n : ℕ) (ι α β γ K L : Type) [Fintype α] [Fintype β] [Field K]
   [Field L] [CharZero L] [Algebra K L] (w : ι → K) (θ : α → ι) (u : β → ι) (v : γ → ι) (X : L),
     ModelInProof s ρ w θ u v X n → ∃ M : ModelInProof (G^[99 ^ 2] s) ρ w θ u v X n,
       M.Δ.coeff (Finsupp.single 0 M.Δ.totalDegree) ≠ 0
 
-def CardConditionCondition : Prop := CharZeroRelCondition → ∀ G, ValuationCondition G → Arithmetic.AbelianHeights.ThetaNullHeight.BallEtaleSizedIteratesData G → ∀ (s ρ n : ℕ) (ι α β γ K L : Type)
+def CardConditionCondition : Prop := CharZeroRelCondition → ∀ G, IsGrowthFunction G → Arithmetic.AbelianHeights.ThetaNullHeight.BallEtaleSizedIteratesData G → ∀ (s ρ n : ℕ) (ι α β γ K L : Type)
   [Fintype α] [Fintype β] [Field K] [Field L] [CharZero L] [Algebra K L] (w : ι → K) (θ : α → ι) (u : β → ι)
   (v : γ → ι) (X : L) (M : ModelInProof s ρ w θ u v X n), M.Δ.coeff (Finsupp.single 0 M.Δ.totalDegree) ≠ 0 →
     Nonempty (SpacePtsConditionCondition (G^[99 ^ 2] s) M)

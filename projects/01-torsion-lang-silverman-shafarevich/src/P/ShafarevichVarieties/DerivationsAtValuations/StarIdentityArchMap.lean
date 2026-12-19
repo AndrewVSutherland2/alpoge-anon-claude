@@ -19,7 +19,7 @@ theorem starIdentityArchMap : CramerGeneratesSolutionsGlobalData → FieldRangeS
   obtain ⟨B₂, e₂, b0Impl, ha⟩ := e.arch
   obtain ⟨ε, -, hε⟩ := (o.valueEqZero_11 s N d).1
   refine ⟨u + e₂ * u', ?_⟩
-  intro k E _ _ _ _ p m A τ δ₀ δ y hb hr hδ N' d' r q e' l S J' _ θ ϑ ν F G' P g st mu evalEqZero_3
+  intro k E _ _ _ _ p m A τ δ₀ δ y hb hr hδ N' d' r q e' l S J' _ θ ϑ ν F G' P g st mu argumentInProof_464
   obtain ⟨B₁, hl⟩ := st.iter.link
   obtain ⟨B₀, c₀, B1Impl, hs⟩ := starIdentity_2 k E p m A τ δ₀ δ y hb hr hδ
   refine ⟨B₁ * B₂ ^ u', fun φ t j v R ρ R1Impl ackBound_4 hc => ?_⟩
@@ -34,7 +34,7 @@ theorem starIdentityArchMap : CramerGeneratesSolutionsGlobalData → FieldRangeS
   subst e0
   have aevalEqPolynomial := (sl k E p m A τ δ₀ δ y hb hr hδ U Φ sh).1 w mem
   obtain ⟨c1, c2⟩ := co p k A (CardZModCondition s N d) J' U Φ sh.1 sh.2.1
-  obtain ⟨-, f1, f2⟩ := c1 N n d 0 0 _ evalEqZero_3
+  obtain ⟨-, f1, f2⟩ := c1 N n d 0 0 _ argumentInProof_464
   have f3Impl := ((co p k A J' J' U Φ sh.1 sh.2.1).1 N' (r * n) d' 0 0 G' st.top).2.2
   have condInr : ∀ (j : ℕ) (v : Fin j → Fin p → ℂ), valuationBound_10 ϑ (fun w => toAffinePoint (Φ w : A →+* ℂ) G') (fun w => P.toAffinePoint (Φ w : A →+* ℂ)) w v =
       powGt_2 ϑ δ G' P (Φ w) v := fun j v => congrArg _ (_root_.funext fun i => f3Impl p δ (v i) w (v i) fun x => aevalEqPolynomial x _)

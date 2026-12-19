@@ -312,15 +312,15 @@ theorem algebraMapMvPolynomial_5 : ArithmeticAllDegreesFormCondition_47 := by
   set pure : Prop := μ.degree = μ i₁ with hpure
   set Q : MvPolynomial (Fin r) ℤ :=
     if pure then 0 else X i₁ ^ μ i₁ * ∏ i ∈ univ.erase i₁, PrImpl i ^ μ i with hQ
-  set countableAlgebraicNumbers := aeval Φ' (map ι (mvPolynomialInProof_25 s Q)) with hBoundedDegreeIdentity_3
-  have hPure : pure → countableAlgebraicNumbers = 0 := by
-    intro h; simp [countableAlgebraicNumbers, Q, h, mvPolynomialInProof_25]
+  set argumentInProof_456 := aeval Φ' (map ι (mvPolynomialInProof_25 s Q)) with hBoundedDegreeIdentity_3
+  have hPure : pure → argumentInProof_456 = 0 := by
+    intro h; simp [argumentInProof_456, Q, h, mvPolynomialInProof_25]
   have hDegreeStrictBound : ¬ pure → ∀ ν : Fin r →₀ ℕ, ν.degree < m →
-      (ν = μ → countableAlgebraicNumbers.coeff ν = 1) ∧ (ν ≠ μ → ¬ DegreeMvPolynomialCondition i₁ i₂ ν μ → countableAlgebraicNumbers.coeff ν = 0) := by
+      (ν = μ → argumentInProof_456.coeff ν = 1) ∧ (ν ≠ μ → ¬ DegreeMvPolynomialCondition i₁ i₂ ν μ → argumentInProof_456.coeff ν = 0) := by
     intro hp ν hν
     set Ψ : MvPolynomial (Fin r) ℤ →+* MvPolynomial (Fin r) F :=
       (aeval Φ').toRingHom.comp ((map ι).comp (aeval fun i => C (s i) + X i).toRingHom) with hΨ
-    have hUnivIdentity_25 : countableAlgebraicNumbers = Ψ (X i₁) ^ μ i₁ * ∏ i ∈ univ.erase i₁, Ψ (PrImpl i) ^ μ i := by
+    have hUnivIdentity_25 : argumentInProof_456 = Ψ (X i₁) ^ μ i₁ * ∏ i ∈ univ.erase i₁, Ψ (PrImpl i) ^ μ i := by
       rw [hBoundedDegreeIdentity_3, hQ, ite_eq_right hp]
       change Ψ (X i₁ ^ μ i₁ * ∏ i ∈ univ.erase i₁, PrImpl i ^ μ i) = _
       rw [map_mul, map_pow, map_prod]
@@ -334,7 +334,7 @@ theorem algebraMapMvPolynomial_5 : ArithmeticAllDegreesFormCondition_47 := by
       have hi' : i ≠ i₁ := ne_of_mem_erase hi
       refine succPowSucc_6 (arithmeticAllDegreesForm_34 ?_ (hSingleEqHahnSeries i)) _
       exact aevalInProof_6 mvPowerSeriesConstantCoeff_4 (coeffMap ι (primeInProof_32 i hi'))
-    have hJImpl : DegreeCoeffCondition m countableAlgebraicNumbers ((C (ι (s i₁)) + X i₁) ^ μ i₁ * ∏ i ∈ univ.erase i₁, X i ^ μ i) := by
+    have hJImpl : DegreeCoeffCondition m argumentInProof_456 ((C (ι (s i₁)) + X i₁) ^ μ i₁ * ∏ i ∈ univ.erase i₁, X i ^ μ i) := by
       rw [hUnivIdentity_25]; exact coeffMulSumCongr (succPowSucc_6 hAddEqBy_13 _) (prodMembership_4 _ hPowEqBy_98)
     obtain ⟨h1, h2⟩ := univIdentity_31 i₁ i₂ hNeInProof (ι (s i₁)) μ ν
     exact ⟨fun e => (hJImpl ν hν).trans (h1 e), fun e hE => (hJImpl ν hν).trans (h2 e hE)⟩
@@ -347,7 +347,7 @@ theorem algebraMapMvPolynomial_5 : ArithmeticAllDegreesFormCondition_47 := by
     rw [hcWImpl, hW, map_mul, aeval_C, algebraMap_eq, coeff_C_mul, hMon ν hν hD]
     split_ifs <;> simp
   choose cardIdentity_2 hzr using fun ν : Fin r →₀ ℕ =>
-    houseBound_16 γ hValueNonneg_24 (cW.coeff ν - (M : F) * countableAlgebraicNumbers.coeff ν)
+    houseBound_16 γ hValueNonneg_24 (cW.coeff ν - (M : F) * argumentInProof_456.coeff ν)
   set S := (addSubmonoidIffCoeff r m).filter fun ν => DegreeMvPolynomialCondition i₁ i₂ ν μ with hS
   have algebraMapInProof_178 : μ ∉ S := fun h => notUnfold_2 i₁ i₂ μ (mem_filter.1 h).2
   obtain ⟨z, hz⟩ : ∃ z : MvPolynomial (Fin r) (𝓞 F),
@@ -370,7 +370,7 @@ theorem algebraMapMvPolynomial_5 : ArithmeticAllDegreesFormCondition_47 := by
   have hSpanIdentity_6 : T = C (M : F) * map ι (mvPolynomialInProof_25 s Q) + map ι (mvPolynomialInProof_25 s P') := by
     simp [T, P, mvPolynomialInProof_25]
   have hcoord : ∀ ν : Fin r →₀ ℕ, ν.degree < m →
-      (aeval Φ' T).coeff ν = (M : F) * countableAlgebraicNumbers.coeff ν + ι γ * ι (z.coeff ν) := by
+      (aeval Φ' T).coeff ν = (M : F) * argumentInProof_456.coeff ν + ι γ * ι (z.coeff ν) := by
     have h1 : DegreeCoeffCondition m (map ι (mvPolynomialInProof_25 s P')) (C (ι γ) * aeval G' (map ι z)) := by
       have := coeffMap ι hP'
       rwa [map_mul, map_C, polynomialIdentity_10] at this
@@ -382,10 +382,10 @@ theorem algebraMapMvPolynomial_5 : ArithmeticAllDegreesFormCondition_47 := by
     rw [hSpanIdentity_6, map_add, map_mul, aeval_C, algebraMap_eq, coeff_add', coeff_C_mul, h2 ν hν,
       coeff_C_mul, coeff_map]
   obtain ⟨e, he⟩ : ∃ e : (Fin r →₀ ℕ) → F,
-      e = fun ν => ι γ * ι (cardIdentity_2 ν) + (M : F) * countableAlgebraicNumbers.coeff ν - cW.coeff ν := ⟨_, rfl⟩
+      e = fun ν => ι γ * ι (cardIdentity_2 ν) + (M : F) * argumentInProof_456.coeff ν - cW.coeff ν := ⟨_, rfl⟩
   have hHouseEqBy_3 : ∀ ν, house (e ν) ≤ Real.exp β := by
     intro ν
-    have h : e ν = -((cW.coeff ν - (M : F) * countableAlgebraicNumbers.coeff ν) - (γ : F) * (cardIdentity_2 ν : F)) := by
+    have h : e ν = -((cW.coeff ν - (M : F) * argumentInProof_456.coeff ν) - (γ : F) * (cardIdentity_2 ν : F)) := by
       rw [he]; ring
     rw [h, houseIdentity]; exact (hzr ν).trans hcov
   obtain ⟨E, hE⟩ : ∃ E : MvPolynomial (Fin r) F, E = ∑ ν ∈ S, monomial ν (e ν) := ⟨_, rfl⟩
@@ -401,7 +401,7 @@ theorem algebraMapMvPolynomial_5 : ArithmeticAllDegreesFormCondition_47 := by
     by_cases h0 : κ.degree = 0
     · rw [(Finsupp.degree_eq_zero_iff κ).1 h0] at hEImpl; exact hp (degreeIdentity_10 hEImpl)
     · exact hS' (mem_filter.2 ⟨(degreeIff_3 κ).2 ⟨by omega, hκ⟩, hEImpl⟩)
-  have hCoeffIdentity_46 : ∀ κ : Fin r →₀ ℕ, κ.degree < m → κ ∉ S → κ ≠ μ → countableAlgebraicNumbers.coeff κ = 0 := by
+  have hCoeffIdentity_46 : ∀ κ : Fin r →₀ ℕ, κ.degree < m → κ ∉ S → κ ≠ μ → argumentInProof_456.coeff κ = 0 := by
     intro κ hκ hS' hne'
     by_cases hp : pure
     · rw [hPure hp, mvPolynomialEqZero_19]

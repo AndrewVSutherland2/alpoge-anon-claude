@@ -6,7 +6,7 @@ open Set Filter Topology Metric Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PointedCurveAlgebra
-open GenusImpl
+open PointedCurveNormalForms
 
 section General
 variable {k : ℕ} {S : Type} [CommRing S] [Algebra ℂ S] {φ : S} {b : Fin k → S}

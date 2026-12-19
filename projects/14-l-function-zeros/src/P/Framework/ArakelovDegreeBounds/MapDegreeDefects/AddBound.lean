@@ -1,5 +1,5 @@
 module
-public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.ScalarColumnImage
+public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.LocalBoxSumDefect
 public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.RedBound
 import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.DegBound2
 import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.Matrix
@@ -98,7 +98,7 @@ theorem huSubmoduleSystemEq (hS : A.IsStepGenerated S) {t t' : Matrix κ ι ℚ}
     d.rationalMapDegreeDefect S t = d.rationalMapDegreeDefect S t' := by
   obtain ⟨q, u, u', hq, hu, hu'⟩ := MatrixDegreeCalculus.qNeMatrix t t'
   rw [d.integralIdentityIdentity_26 hS hq hu, d.integralIdentityIdentity_26 hS hq hu', MatrixDegreeCalculus.coeInjectiveImageCongrEq h, MatrixDegreeCalculus.integralIdentityIdentity_7 d (t := u) (t' := u')]
-  rwa [hu, hu', ← smul_sub, SubmoduleSystem.Sub.comapSubmoduleIdentity_6 (Ne.isUnit (by exact_mod_cast hq))]
+  rwa [hu, hu', ← smul_sub, SubmoduleSystem.Sub.comapIdentity_6 (Ne.isUnit (by exact_mod_cast hq))]
 theorem matrixEqAdd_5 {ι' κ' : Type} [Fintype ι'] [Fintype κ'] {S' : A.M.Sub ι'} (hS : A.IsStepGenerated S) (hS' : A.IsStepGenerated S')
     (t : Matrix κ ι ℚ) (t' : Matrix κ' ι' ℚ) :
     d.rationalMapDegreeDefect (directSumSubspace S S') (Matrix.fromBlocks t 0 0 t') = d.rationalMapDegreeDefect S t + d.rationalMapDegreeDefect S' t' := by
@@ -106,7 +106,7 @@ theorem matrixEqAdd_5 {ι' κ' : Type} [Fintype ι'] [Fintype κ'] {S' : A.M.Sub
   have hb : intMatrixCast ℚ (Matrix.fromBlocks u 0 0 u') = (q : ℚ) • Matrix.fromBlocks t 0 0 t' := by
     rw [MatrixDegreeCalculus.matrixIdentity_140, hu, hu', Matrix.fromBlocks_smul, _root_.smul_zero, _root_.smul_zero]
   rw [d.integralIdentityIdentity_26 (ArithmeticGaussianGeometry.submoduleSystemDirectSumSubmodules hS hS') hq hb, d.integralIdentityIdentity_26 hS hq hu, d.integralIdentityIdentity_26 hS' hq hu',
-    MatrixDegreeCalculus.integralIdentityIdentity_14 d hS hS', ArithmeticGaussianGeometry.directSumSubspace, SubmoduleSystem.Sub.directSumSubmodulesIdentity_6, FiniteMassSubmoduleSystem.rank_directSum]
+    MatrixDegreeCalculus.integralIdentityIdentity_14 d hS hS', ArithmeticGaussianGeometry.directSumSubspace, SubmoduleSystem.Sub.directSumIdentity_6, FiniteMassSubmoduleSystem.rank_directSum]
   ring
 theorem submatrixIdentity_6 {ι' κ' : Type} [Fintype ι'] [Fintype κ'] (e : ι ≃ ι') (f : κ ≃ κ') (hS : A.IsStepGenerated S)
     (t : Matrix κ ι ℚ) : d.rationalMapDegreeDefect (reindexSubspace e S) (t.submatrix f.symm e.symm) = d.rationalMapDegreeDefect S t := by
@@ -146,24 +146,24 @@ theorem mulEqLog [DecidableEq κ] (hS : A.IsStepGenerated S) {t : Matrix κ ι �
   rw [Real.log_mul hEImpl (by exact_mod_cast denMatrixNeZero t),
     Real.log_mul (pow_ne_zero _ hEImpl) (abs_ne_zero.2 (by exact_mod_cast hp)), Real.log_pow]
   ring
-theorem submoduleSystemEqSub_2 (hS : A.IsStepGenerated S) (s : Matrix μ κ ℚ) (t : Matrix κ ι ℚ) :
+theorem rationalMapDegreeDefect_mul (hS : A.IsStepGenerated S) (s : Matrix μ κ ℚ) (t : Matrix κ ι ℚ) :
     d.rationalMapDegreeDefect S (s * t) + d.rationalMapDegreeDefect (S ⊓ SubmoduleSystem.Sub.comap (s * t) ⊥) t = d.rationalMapDegreeDefect S t + d.rationalMapDegreeDefect (S.map t : A.M.Sub κ) s := by
   have hc := matrixEqDenMatrix_2 s t
   have hWittVectorGt := mul_ne_zero (denMatrixNeZero_2 s) (denMatrixNeZero_2 t)
   have v := MatrixDegreeCalculus.integralIdentityEqDet d hS (matrixInProof_195 s) (matrixInProof_195 t)
   rw [MatrixDegreeCalculus.idealEqRingHom (by exact_mod_cast hWittVectorGt) hc S, MatrixDegreeCalculus.supportMonomialEqStep (denMatrixNeZero t) (MatrixDegreeCalculus.matrixEqDenMatrix t)] at v
-  rw [d.integralIdentityIdentity_26 hS hWittVectorGt hc, d.integralIdentityIdentity_26 (ArithmeticGaussianGeometry.submoduleSystemInf hS (ArithmeticGaussianGeometry.comapSubmoduleSub _ ArithmeticGaussianGeometry.subInProof_21)) (denMatrixNeZero_2 t)
+  rw [d.integralIdentityIdentity_26 hS hWittVectorGt hc, d.integralIdentityIdentity_26 (ArithmeticGaussianGeometry.submoduleSystemInf hS (ArithmeticGaussianGeometry.comapSub _ ArithmeticGaussianGeometry.subInProof_21)) (denMatrixNeZero_2 t)
     (MatrixDegreeCalculus.matrixEqDenMatrix t), d.integralIdentityIdentity_26 hS (denMatrixNeZero_2 t) (MatrixDegreeCalculus.matrixEqDenMatrix t),
     d.integralIdentityIdentity_26 (ArithmeticGaussianGeometry.subInProof_16 _ hS) (denMatrixNeZero_2 s) (MatrixDegreeCalculus.matrixEqDenMatrix s)]
   have hl := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker s (S.map t : A.M.Sub κ)
-  rw [SubmoduleSystem.Sub.hIdentity, ← SubmoduleSystem.Sub.comapSubmoduleIdentity_2, SubmoduleSystem.Sub.comapEqV] at hl
+  rw [SubmoduleSystem.Sub.hIdentity, ← SubmoduleSystem.Sub.comapIdentity_2, SubmoduleSystem.Sub.comapEqV] at hl
   rw [← SubmoduleSystem.Sub.hIdentity]
   rw [← SubmoduleSystem.Sub.hIdentity] at hl
   push_cast
   rw [abs_mul, Nat.abs_cast, Nat.abs_cast,
     Real.log_mul (by exact_mod_cast denMatrixNeZero s) (by exact_mod_cast denMatrixNeZero t)]
   linear_combination v + Real.log (denMatrix t) * hl
-theorem matrixEqSubmoduleSystem [DecidableEq μ] {S' : A.M.Sub μ} (hS : A.IsStepGenerated S) (hS' : A.IsStepGenerated S') (t : Matrix κ ι ℚ)
+theorem rationalMapDegreeDefect_fromCols [DecidableEq μ] {S' : A.M.Sub μ} (hS : A.IsStepGenerated S) (hS' : A.IsStepGenerated S') (t : Matrix κ ι ℚ)
     (t' : Matrix κ μ ℚ) (h : (S'.map t' : A.M.Sub κ) ≤ S.map t) :
     d.rationalMapDegreeDefect (directSumSubspace S S') (Matrix.fromCols t t') = d.rationalMapDegreeDefect S t -
       d.rationalMapDegreeDefect (directSumSubspace S S' ⊓ SubmoduleSystem.Sub.comap (Matrix.fromCols t t') ⊥)
@@ -180,8 +180,8 @@ theorem matrixEqSubmoduleSystem [DecidableEq μ] {S' : A.M.Sub μ} (hS : A.IsSte
   rw [MatrixDegreeCalculus.idealEqRingHom hq' hc] at v
   rw [show Matrix.fromCols (0 : Matrix μ ι ℚ) (1 : Matrix μ μ ℚ) = intMatrixCast ℚ (Matrix.fromCols 0 1) by
       rw [MatrixDegreeCalculus.matrixIdentity_118, MatrixDegreeCalculus.matrixEqZero_27, MatrixDegreeCalculus.oneIdentity_8],
-    d.integralIdentityIdentity_4 (ArithmeticGaussianGeometry.submoduleSystemInf hWO (ArithmeticGaussianGeometry.comapSubmoduleSub _ ArithmeticGaussianGeometry.subInProof_21)), d.integralIdentityIdentity_26 hWO hq hc,
-    d.integralIdentityIdentity_26 hS hq hu, v, ArithmeticGaussianGeometry.directSumSubspace, SubmoduleSystem.Sub.directSumSubmodulesIdentity, sup_eq_left.2 h]
+    d.integralIdentityIdentity_4 (ArithmeticGaussianGeometry.submoduleSystemInf hWO (ArithmeticGaussianGeometry.comapSub _ ArithmeticGaussianGeometry.subInProof_21)), d.integralIdentityIdentity_26 hWO hq hc,
+    d.integralIdentityIdentity_26 hS hq hu, v, ArithmeticGaussianGeometry.directSumSubspace, SubmoduleSystem.Sub.directSumIdentity, sup_eq_left.2 h]
   ring
 
 theorem logCardLe (hS : A.IsStepGenerated S) {t : Matrix κ ι ℚ} {N : ℝ} (hN : 0 < N) (ht : StepLogCondition_2 t N) :
@@ -207,11 +207,11 @@ theorem logCardLe (hS : A.IsStepGenerated S) {t : Matrix κ ι ℚ} {N : ℝ} (h
     exact SubmoduleSystem.Sub.matrixEqBot S
   have hle := MatrixDegreeCalculus.integralIdentityLeEvalDistinct d hS hq (t := matrixInProof_195 t) fun k i => Nat.le_floor (hNormLeX k i)
   rw [MatrixDegreeCalculus.supportMonomialEqStep (denMatrixNeZero t) (MatrixDegreeCalculus.matrixEqDenMatrix t)] at hle
-  have differentiableOnEqExp : Real.log ⌊(denMatrix t : ℝ) * N⌋₊ ≤ Real.log (denMatrix t) + Real.log N := by
+  have argumentInProof_397 : Real.log ⌊(denMatrix t : ℝ) * N⌋₊ ≤ Real.log (denMatrix t) + Real.log N := by
     rw [← Real.log_mul hD.ne' hN.ne']
     exact Real.log_le_log (by exact_mod_cast Nat.pos_of_ne_zero hq) (Nat.floor_le (by positivity))
   unfold rationalMapDegreeDefect
-  nlinarith [mul_le_mul_of_nonneg_left differentiableOnEqExp (FiniteMassSubmoduleSystem.valueNonneg_5 (M := A.M) (S.map t : A.M.Sub κ))]
+  nlinarith [mul_le_mul_of_nonneg_left argumentInProof_397 (FiniteMassSubmoduleSystem.valueNonneg_5 (M := A.M) (S.map t : A.M.Sub κ))]
 theorem degBoundInProof (hS : A.IsStepGenerated S) (hS' : A.IsStepGenerated S') :
     d.deg S + d.deg S' + ∑' ℓ : Nat.Primes, Real.log ℓ * A.localJoinDefect ℓ S S' - 4 * Fintype.card ι ≤
       d.deg (S ⊔ S') + d.deg (S ⊓ S') := by
@@ -224,8 +224,8 @@ private theorem logBound_355 [DecidableEq ι] (hS : A.IsStepGenerated S) {l : Ma
     (hc : c ≠ 0) {e : ℕ} (h : t * l = c ^ (e + 1) • 1) (ht : StepLogCondition_2 t (|(c : ℝ)| ^ e)) :
     FiniteMassSubmoduleSystem.rank S * Real.log |(c : ℝ)| - 2 * lamBinEntropy (Fintype.card κ + Fintype.card ι) ≤ d.rationalMapDegreeDefect S l := by
   have hce : c ^ (e + 1) ≠ 0 := pow_ne_zero _ hc
-  have hm := d.submoduleSystemEqSub_2 hS t l
-  rw [h, d.addIdentity_31 hS _ hce, d.matrixEqZero_11 hS, SubmoduleSystem.Sub.matrixEqS, SubmoduleSystem.Sub.comapSubmoduleIdentity_6 (Ne.isUnit hce),
+  have hm := d.rationalMapDegreeDefect_mul hS t l
+  rw [h, d.addIdentity_31 hS _ hce, d.matrixEqZero_11 hS, SubmoduleSystem.Sub.matrixEqS, SubmoduleSystem.Sub.comapIdentity_6 (Ne.isUnit hce),
     SubmoduleSystem.Sub.comapIffValuation_4, inf_bot_eq, d.valueEqZero_62 ArithmeticGaussianGeometry.subInProof_21 (SubmoduleSystem.Sub.subEqBot_2 _), Rat.cast_pow, abs_pow,
     Real.log_pow] at hm
   have hle := d.logCardLe (ArithmeticGaussianGeometry.subInProof_16 l hS) (pow_pos (abs_pos.2 (by exact_mod_cast hc)) e) ht

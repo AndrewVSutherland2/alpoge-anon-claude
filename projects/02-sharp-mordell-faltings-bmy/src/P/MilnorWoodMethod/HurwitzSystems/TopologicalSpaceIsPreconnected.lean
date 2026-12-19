@@ -36,6 +36,6 @@ def LogConditionCondition_15 {X : Type} [TopologicalSpace X] {m k d n : ℕ} (U 
 
 def TopologicalSpaceIsPreconnected : Prop := ∀ (m k d n : ℕ) (X : Type) [TopologicalSpace X] (U : SpaceMvPolynomialIsCoveringMapOnData X m)
   (y : X → TopologicalSpaceCarrier k (d + 2) n) (ψ θ : X → ℝ), 0 < k → k ≤ d + 2 → IsPreconnected U.Ω → Continuous y →
-  (∀ x, (y x).ValuationCondition) → LogConditionCondition_15 U y ψ θ → ∃ A : TowerConstantsImpl X, A.PlaceIsOfFinOrderCondition U ψ ∧ A.LogConditionCondition_2 U θ
+  (∀ x, (y x).ValuationCondition) → LogConditionCondition_15 U y ψ θ → ∃ A : CoveringTower X, A.PlaceIsOfFinOrderCondition U ψ ∧ A.LogConditionCondition_2 U θ
 
 end Arithmetic.MilnorWood.MarkedCurves

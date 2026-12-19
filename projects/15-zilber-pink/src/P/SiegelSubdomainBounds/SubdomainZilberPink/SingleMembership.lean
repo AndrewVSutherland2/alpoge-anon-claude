@@ -11,11 +11,11 @@ theorem countableLie_2 (g : ℕ) : Countable (Lie g) := by
     (f := fun s : Finset (matrixSymplecticGroup g ℚ) => Submodule.span ℚ (s : Set (matrixSymplecticGroup g ℚ))) fun U => IsNoetherian.noetherian U
   exact LieSubalgebra.toSubmodule_injective.countable
 
-theorem singleMembership (o : Top.subgroupRingAut) (hF : SiegelModularVarieties.IdealMvPolynomialCondition_4) (H : subringConditionYPairCondition_2.filterInProof_5) (mod : SiegelModularVarieties.CharZeroCardCondition) (p2 : SiegelModularVarieties.F.BinaryPolynomialImpl) (del : LieCoreConditionCondition) (cl : IsDomainHenselianLocalRingCondition) (dom : IsAlgClosedDenCondition)
-    (main : QuantitativeImpl) (g : ℕ) (𝔥 : Lie g) (G : Type) [Group G] (a : G → Pt g → Pt g) (j : G → Pt g → ℂ) (w : ℕ)
+theorem singleMembership (o : Top.subgroupRingAut) (hF : SiegelModularVarieties.IdealMvPolynomialCondition_4) (H : subringConditionYPairCondition_2.filterInProof_5) (mod : SiegelModularVarieties.CharZeroCardCondition) (p2 : SiegelModularVarieties.F.GenericPointDimEqTrdeg) (del : LieCoreConditionCondition) (cl : IsDomainHenselianLocalRingCondition) (dom : IsAlgClosedDenCondition)
+    (main : ZilberPinkOnSubdomains) (g : ℕ) (𝔥 : Lie g) (G : Type) [Group G] (a : G → Pt g → Pt g) (j : G → Pt g → ℂ) (w : ℕ)
     (d : BaseRedAlgebraMapOnFunData 𝔥 a j w) (Λ : Subgroup G) (fin : Λ.FiniteIndex) : SiegelModularVarieties.F.EmptyClosedUnionDimData (existsSurjectiveMapRingHom 𝔥) (formsImpl 𝔥 a j w Λ) ∧
     ∀ τ ∈ existsSurjectiveMapRingHom 𝔥, ZilberPinkHolds (existsSurjectiveMapRingHom 𝔥) (formsImpl 𝔥 a j w Λ) (ArithmeticActionCondition 𝔥 a Λ) (fun p q => ∃ γ ∈ Λ, q = a γ p) (minpolyIdentity 𝔥 τ) := by
-  obtain ⟨M, m0, hM⟩ := (o.zp g).depGt (Top.isDedekindDomainNeIsIntegral o.l1 o.l2Impl del d)
+  obtain ⟨M, m0, hM⟩ := (o.zp g).depGt (Top.exists_levelSubgroup_of_dvd o.l1 o.l2Impl del d)
   obtain ⟨⟨𝒯, l, hN, hS, -⟩, hs⟩ := hM M m0 dvd_rfl
   obtain ⟨G₀, st⟩ := hs 𝒯 l
   obtain ⟨Λ₀, le, Δ, P⟩ := comapEqValuation st fin
@@ -51,7 +51,7 @@ theorem singleMembership (o : Top.subgroupRingAut) (hF : SiegelModularVarieties.
   obtain ⟨q1Impl, q2Impl, q3Impl, q4Impl, q5⟩ := o.q _ G a Λ (existsSurjectiveMapRingHom 𝔥) (formsImpl 𝔥 a j w Λ₀) (formsImpl 𝔥 a j w Λ) _ (ArithmeticActionCondition 𝔥 a Λ) n
     (valuationIdentityNormal d Λ) (fun W h => ⟨(c.arrGt W h).1.subset fun _ ⟨γ, _, e⟩ => ⟨γ, trivial, e⟩, fun γ _ => c.mv W h γ⟩)
     (impMvPolynomial d P.inlEqMvPolynomial P.fin le) (fun S h γ _ => domTop d dom P.inlEqMvPolynomial h γ) (isSymmPowBound d le) s3Impl
-  have hu : ∀ W, isGaloisLeFinrank (fun p q => ∃ γ ∈ Λ, q = a γ p) W = inrBound a Λ W := fun W => Set.ext fun _ =>
+  have hu : ∀ W, hull (fun p q => ∃ γ ∈ Λ, q = a γ p) W = inrBound a Λ W := fun W => Set.ext fun _ =>
     ⟨fun ⟨x, u, γ, v, e⟩ => ⟨γ, v, x, u, e⟩, fun ⟨γ, v, x, u, e⟩ => ⟨x, u, γ, v, e⟩⟩
   refine ⟨q1Impl, fun τ t => ⟨⟨fun x u => ?_, fun W h => (hu W).trans ((impMvPolynomial d P.inlEqMvPolynomial P.fin le W).1 h).2, q4Impl.1, ?_, q4Impl.2⟩,
     q5 op, o.n2Impl _ _ _ _ q1Impl q4Impl (q5 op)⟩⟩

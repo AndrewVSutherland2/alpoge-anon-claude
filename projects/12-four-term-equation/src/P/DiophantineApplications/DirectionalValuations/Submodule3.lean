@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.FourTermEighthPowers
 
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs IntermediateField
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs IntermediateField
 
 namespace genSubmodule
 
@@ -15,7 +15,7 @@ structure submoduleInProof_66 (w : Valuation F Γ) (δ : F → F) : Prop where
   mul : ∀ g h, w (δ (g * h) - g * δ h - h * δ g) ≤ w 2 * (w g * w h)
   prime : w (δ 2 - 2) ≤ w 2 * w 2
 
-theorem submoduleRange_2 (h : IsHomogeneousSubalgebraCondition 2 w δ) : submoduleInProof_66 w δ where
+theorem submoduleRange_2 (h : IsApproximateDerivation 2 w δ) : submoduleInProof_66 w δ where
   add g k := by simpa using h.add g k
   mul g k := by simpa using h.mul g k
   prime := by simpa using h.prime
@@ -104,8 +104,8 @@ theorem sMemEval (h : submoduleInProof_66 w δ) (hc : w 2 ≤ 1) (x0 x1 x2Impl p
   rw [← hV] at e8
   have intermediateFieldIndepConditionMap := addLeMax_29 h y z
   rw [← hW] at intermediateFieldIndepConditionMap
-  have subNeZero := h.mul x0 powBoundInProof_2
-  rw [← hy] at subNeZero
+  have argumentInProof_440 := h.mul x0 powBoundInProof_2
+  rw [← hy] at argumentInProof_440
   have e11 := h.mul x1 x2Impl
   rw [← hz] at e11
   have key : 2 * (x0 * δ x0 + powBoundInProof_2 * δ powBoundInProof_2 - x1 * δ x1 - x2Impl * δ x2Impl) + (x0 + powBoundInProof_2 - x1 - x2Impl) ^ 2 =
@@ -150,7 +150,7 @@ theorem sMemEval (h : submoduleInProof_66 w δ) (hc : w 2 ≤ 1) (x0 x1 x2Impl p
   generalize δ P - δ x0 - δ powBoundInProof_2 = E7 at e7Impl ⊢
   generalize δ V - δ x1 - δ x2Impl = E8 at e8 ⊢
   generalize δ W - δ y + δ z = NumberFieldIndepConditionCondition_4 at intermediateFieldIndepConditionMap ⊢
-  generalize δ y - x0 * δ powBoundInProof_2 - powBoundInProof_2 * δ x0 = hAdjugate at subNeZero ⊢
+  generalize δ y - x0 * δ powBoundInProof_2 - powBoundInProof_2 * δ x0 = hAdjugate at argumentInProof_440 ⊢
   generalize δ z - x1 * δ x2Impl - x2Impl * δ x1 = mulLeMul at e11 ⊢
   have countableMvPolynomial : c * max (w x0) (w powBoundInProof_2) ≤ c * M := mul_le_mul' le_rfl (max_le h0 h3)
   have cM' : c * max (w x1) (w x2Impl) ≤ c * M := mul_le_mul' le_rfl (max_le h1 h2)
@@ -158,8 +158,8 @@ theorem sMemEval (h : submoduleInProof_66 w δ) (hc : w 2 ≤ 1) (x0 x1 x2Impl p
   have phiInProof_2 : w E7 ≤ c * M := e7Impl.trans countableMvPolynomial
   have aclInProof : w E8 ≤ c * M := e8.trans cM'
   have reindexFromBlocks : w NumberFieldIndepConditionCondition_4 ≤ c * (M * M) := intermediateFieldIndepConditionMap.trans (mul_le_mul' le_rfl (max_le hyb hzb))
-  have hMulEqMulLeMul_2 : w hAdjugate ≤ c * (M * M) := subNeZero.trans (mul_le_mul' le_rfl (mul_le_mul' h0 h3))
-  have artinLSeriesFilter_4 : w mulLeMul ≤ c * (M * M) := e11.trans (mul_le_mul' le_rfl (mul_le_mul' h1 h2))
+  have hMulEqMulLeMul_2 : w hAdjugate ≤ c * (M * M) := argumentInProof_440.trans (mul_le_mul' le_rfl (mul_le_mul' h0 h3))
+  have argumentInProof_173 : w mulLeMul ≤ c * (M * M) := e11.trans (mul_le_mul' le_rfl (mul_le_mul' h1 h2))
   refine w.map_add_le (w.map_sub_le (w.map_sub_le (w.map_add_le (w.map_add_le (w.map_sub_le
     (w.map_sub_le (w.map_sub_le (w.map_sub_le ?_ ?_) ?_) ?_) ?_) ?_) ?_) ?_) ?_) ?_
   · rw [Valuation.map_mul, Valuation.map_pow, pow_two]
@@ -196,7 +196,7 @@ theorem sMemEval (h : submoduleInProof_66 w δ) (hc : w 2 ≤ 1) (x0 x1 x2Impl p
       _ = c * c * (M * M) := by ac_rfl
   · rw [Valuation.map_mul]
     calc c * w (NumberFieldIndepConditionCondition_4 + hAdjugate - mulLeMul) ≤ c * (c * (M * M)) :=
-          mul_le_mul' le_rfl (w.map_sub_le (w.map_add_le reindexFromBlocks hMulEqMulLeMul_2) artinLSeriesFilter_4)
+          mul_le_mul' le_rfl (w.map_sub_le (w.map_add_le reindexFromBlocks hMulEqMulLeMul_2) argumentInProof_173)
       _ = c * c * (M * M) := (mul_assoc _ _ _).symm
 
 theorem cardInProof_30 (h : submoduleInProof_66 w δ) (hc : w 2 ≤ 1) (a : F) :
@@ -305,10 +305,10 @@ theorem genSubmodule : ValuationSubmonoidCondition := by
     set Bd := max (w (2 * q)) (max (w 4) (w (Q * (Q + 2)))) with hBd
     have hMulEqLeMaxOfLeRight : c * c ≤ Bd := h4 ▸ le_max_of_le_right (le_max_left _ _)
     have hMulEqValuation : c * w q ≤ Bd := by rw [← Valuation.map_mul]; exact le_max_left _ _
-    have mapDomainEqDegree : ∀ Y : F, w Y ≤ Bd → w (2 * Y) ≤ c * Bd := fun Y hY => by
+    have argumentInProof_483 : ∀ Y : F, w Y ≤ Bd → w (2 * Y) ≤ c * Bd := fun Y hY => by
       rw [Valuation.map_mul]; exact mul_le_mul' le_rfl hY
     refine w.map_add_le (w.map_add_le (w.map_add_le (w.map_add_le (w.map_add_le (w.map_sub_le
-      (mapDomainEqDegree _ ?_) (mapDomainEqDegree _ ?_)) (mapDomainEqDegree _ ?_)) (mapDomainEqDegree _ ?_)) (mapDomainEqDegree _ ?_)) (mapDomainEqDegree _ ?_)) ?_
+      (argumentInProof_483 _ ?_) (argumentInProof_483 _ ?_)) (argumentInProof_483 _ ?_)) (argumentInProof_483 _ ?_)) (argumentInProof_483 _ ?_)) (argumentInProof_483 _ ?_)) ?_
     · rw [Valuation.map_mul]
       exact (mul_le_of_le_one_right' (subalgebraInProof_4.trans hc)).trans (hOneBound_37.trans hMulEqLeMaxOfLeRight)
     · rw [Valuation.map_mul]

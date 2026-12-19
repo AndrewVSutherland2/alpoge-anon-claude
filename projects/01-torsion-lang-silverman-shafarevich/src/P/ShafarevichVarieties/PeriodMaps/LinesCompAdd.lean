@@ -125,7 +125,7 @@ theorem addGtCard (fs : PosDefMatrixCondition) (pt : TopologicalSpaceAddSubmonoi
 end hMap_33
 open hMap_33 in
 theorem instFamElimMonoMap : PosDefMatrixCondition → TopologicalSpaceAddSubmonoid → AddSubmonoidProjectiveVarieties → AddSubmonoidIsOpenCondition → EtaleCoordinatesSourceCondition → AddSubmonoidIsHomogeneousCondition → AddSubmonoidDetCondition → AddSubmonoidProjectiveVarieties_4 := by
-  intro fs pt ge gc co _ li n N k d a b J _ U G Z ε evalEqZero_3 pr G' g t v Z' ε' μ μ' instFam elimMono hg nInProof_4 pderivCMul hvImpl hv'
+  intro fs pt ge gc co _ li n N k d a b J _ U G Z ε argumentInProof_464 pr G' g t v Z' ε' μ μ' instFam elimMono hg nInProof_4 pderivCMul hvImpl hv'
   obtain ⟨Φ, discriminantDeriv, sc, hΦ⟩ := li n N d J _ _ Z' (Z t) ε' (ε t) (g t) pderivCMul (pr t nInProof_4) (hg t nInProof_4).1 (hg t nInProof_4).2
   let L : FlipCondition N → E N →L[ℂ] E N := fun A => LinearMap.toContinuousLinearMap A.mulVecLin
   let g' : FlipCondition N := Matrix.of fun i j => fderiv ℂ (fun y => g y i j) t v
@@ -151,7 +151,7 @@ theorem instFamElimMonoMap : PosDefMatrixCondition → TopologicalSpaceAddSubmon
     refine ⟨c, fun y => P (y, t), _, ⟨hc, (h x xs).2.2, rangeInclusionDep, mem_of_superset nb fun y w => evalEqZero_118 instFam nInProof_4 (γ := fun t => P (y, t)) (derivationSubmodule y w)
       ((isOpenMemTarget grImpl.opensImpl.2.2 evalAtomInProof v).mono fun τ o => (grImpl.mem y w _ o).1.1)⟩, (hΦ c).1.2 hc, ((hΦ c).2 _ x).1 (h x xs).2.2,
       (((L g').analyticAt _).comp (depInProof_5.comp₂ analyticAt_id analyticAt_const)).add (((L (g t)).analyticAt _).comp rangeInclusionDep), mem_of_superset nb fun y w =>
-        evalEqZero_118 evalEqZero_3 nInProof_4 (γ := fun t => g t *ᵥ P (y, t)) (hasDerivAt_pi.2 fun i => ?_) ((isOpenMemTarget grImpl.opensImpl.2.2 evalAtomInProof v).mono fun τ o => ((hg _ (hEvalIdentity_4 o)).2 _).1 (grImpl.mem y w _ o).1.1)⟩
+        evalEqZero_118 argumentInProof_464 nInProof_4 (γ := fun t => g t *ᵥ P (y, t)) (hasDerivAt_pi.2 fun i => ?_) ((isOpenMemTarget grImpl.opensImpl.2.2 evalAtomInProof v).mono fun τ o => ((hg _ (hEvalIdentity_4 o)).2 _).1 (grImpl.mem y w _ o).1.1)⟩
     refine (HasDerivAt.fun_sum (u := Finset.univ) fun j _ => (matrixIdentity_10 (elimMono i j t nInProof_4).differentiableAt v).fun_mul (hasDerivAt_pi.1 (derivationSubmodule y w) j)).congr_deriv ?_
     simp only [zero_smul, add_zero, Finset.sum_add_distrib]
     rfl

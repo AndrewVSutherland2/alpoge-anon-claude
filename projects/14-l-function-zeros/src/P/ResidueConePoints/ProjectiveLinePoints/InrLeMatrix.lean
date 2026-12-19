@@ -22,14 +22,14 @@ open scoped NNReal
 namespace ZeroFreeHalfPlane.SysCoreTheory_2
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms
 
-private theorem resIdentity_38 (w : PairMemDomUpperData) (P : Nat.Primes) (evalFinrankIdentity : FamElimInrDepNilData) :
-    w.A.reduceFiltration P (evalFinrankIdentity.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) = evalFinrankIdentity.existsCharZeroIsAlgClosed (w.A.res P) := by
-  unfold FamElimInrDepNilData.existsCharZeroIsAlgClosed negCoordinateFiltration
+private theorem resIdentity_38 (w : PairMemDomUpperData) (P : Nat.Primes) (evalFinrankIdentity : RenamedBlock) :
+    w.A.reduceFiltration P (evalFinrankIdentity.smulNegCoordinateFiltration w.A.toGaussianGeometry) = evalFinrankIdentity.smulNegCoordinateFiltration (w.A.res P) := by
+  unfold RenamedBlock.smulNegCoordinateFiltration negCoordinateFiltration
   rw [resIdentity_7, ArithmeticGaussianGeometry.resIdentity_8 _ _ (submoduleCondition _)]
 
-private theorem coreEqRes (w : PairMemDomUpperData) (P : Nat.Primes) (evalFinrankIdentity : FamElimInrDepNilData) :
-    (w.core P).evalEqZero_2 (evalFinrankIdentity.existsCharZeroIsAlgClosed (w.core P).W') = evalFinrankIdentity.existsCharZeroIsAlgClosed (w.A.res P) := by
-  unfold FamElimInrDepNilData.existsCharZeroIsAlgClosed negCoordinateFiltration
+private theorem coreEqRes (w : PairMemDomUpperData) (P : Nat.Primes) (evalFinrankIdentity : RenamedBlock) :
+    (w.core P).evalEqZero_2 (evalFinrankIdentity.smulNegCoordinateFiltration (w.core P).W') = evalFinrankIdentity.smulNegCoordinateFiltration (w.A.res P) := by
+  unfold RenamedBlock.smulNegCoordinateFiltration negCoordinateFiltration
   rw [Core.submoduleLocEq]
   congr 1
   exact (w.core P).F _ (submoduleCondition _)
@@ -80,16 +80,16 @@ private theorem zModToFunGt {σ : Type} [Fintype σ] [DecidableEq σ] {m : ℕ} 
   have h := ArithmeticProofFramework.Ultralimits.CombToNNRealTheory.updateGt hE hij (isUnit_one (M := ZMod m)) s
   simpa only [submoduleZMod_3, one_mul] using h
 
-private theorem topIdentity_51 {K : Type} [Field K] (W : GaussianGeometry K) (evalFinrankIdentity : FamElimInrDepNilData) :
-    radius (evalFinrankIdentity.existsCharZeroIsAlgClosed W) = radius (evalFinrankIdentity.top W) := by
-  have hnt : evalFinrankIdentity.existsCharZeroIsAlgClosed W ⊞₂ evalFinrankIdentity.top W = 0 := LevelLift.topEqZero (W := W) evalFinrankIdentity
-  have hsq : radius (evalFinrankIdentity.existsCharZeroIsAlgClosed W) ^ 2 + radius (evalFinrankIdentity.top W) ^ 2 + 2 * conePairing (evalFinrankIdentity.existsCharZeroIsAlgClosed W) (evalFinrankIdentity.top W) = 0 := by
+private theorem topIdentity_51 {K : Type} [Field K] (W : GaussianGeometry K) (evalFinrankIdentity : RenamedBlock) :
+    radius (evalFinrankIdentity.smulNegCoordinateFiltration W) = radius (evalFinrankIdentity.top W) := by
+  have hnt : evalFinrankIdentity.smulNegCoordinateFiltration W ⊞₂ evalFinrankIdentity.top W = 0 := LevelLift.topEqZero (W := W) evalFinrankIdentity
+  have hsq : radius (evalFinrankIdentity.smulNegCoordinateFiltration W) ^ 2 + radius (evalFinrankIdentity.top W) ^ 2 + 2 * conePairing (evalFinrankIdentity.smulNegCoordinateFiltration W) (evalFinrankIdentity.top W) = 0 := by
     rw [← powEqMatrix, hnt, valueEqZero_8]; ring
-  have hip := matrixLeMul (evalFinrankIdentity.existsCharZeroIsAlgClosed W) (evalFinrankIdentity.top W)
-  have hgeImpl : -(radius (evalFinrankIdentity.existsCharZeroIsAlgClosed W) * radius (evalFinrankIdentity.top W)) ≤ conePairing (evalFinrankIdentity.existsCharZeroIsAlgClosed W) (evalFinrankIdentity.top W) := by
-    linarith [neg_abs_le (conePairing (evalFinrankIdentity.existsCharZeroIsAlgClosed W) (evalFinrankIdentity.top W))]
-  have h1 : (radius (evalFinrankIdentity.existsCharZeroIsAlgClosed W) - radius (evalFinrankIdentity.top W)) ^ 2 ≤ 0 := by nlinarith
-  have h2 : radius (evalFinrankIdentity.existsCharZeroIsAlgClosed W) - radius (evalFinrankIdentity.top W) = 0 :=
+  have hip := matrixLeMul (evalFinrankIdentity.smulNegCoordinateFiltration W) (evalFinrankIdentity.top W)
+  have hgeImpl : -(radius (evalFinrankIdentity.smulNegCoordinateFiltration W) * radius (evalFinrankIdentity.top W)) ≤ conePairing (evalFinrankIdentity.smulNegCoordinateFiltration W) (evalFinrankIdentity.top W) := by
+    linarith [neg_abs_le (conePairing (evalFinrankIdentity.smulNegCoordinateFiltration W) (evalFinrankIdentity.top W))]
+  have h1 : (radius (evalFinrankIdentity.smulNegCoordinateFiltration W) - radius (evalFinrankIdentity.top W)) ^ 2 ≤ 0 := by nlinarith
+  have h2 : radius (evalFinrankIdentity.smulNegCoordinateFiltration W) - radius (evalFinrankIdentity.top W) = 0 :=
     pow_eq_zero_iff (n := 2) (by norm_num) |>.1 (le_antisymm h1 (sq_nonneg _))
   linarith
 
@@ -123,12 +123,12 @@ private theorem logLePow_54 {X S B T SizedSubringUnivDescPochhammerClass algebra
   have hClosedBallMembership : 0 ≤ X := by linarith only [hX]
   have hS0 : 0 < S := by rw [hS]; positivity
   have hm0 : 0 < m := by linarith only [hm1]
-  have differentiableOnEqExp : Real.log (2 * S / (1 / m)) ≤ 2 * S * m := by
+  have argumentInProof_397 : Real.log (2 * S / (1 / m)) ≤ 2 * S * m := by
     have : 2 * S / (1 / m) = 2 * S * m := by field_simp
     rw [this]; exact (Real.log_le_sub_one_of_pos (by positivity)).trans (by linarith only)
   have h1 : 2000 * S * Real.log (2 * S / (1 / m)) ≤ 2000 * S * (2 * S * (17 * X)) := by
     apply mul_le_mul_of_nonneg_left _ (by positivity)
-    exact differentiableOnEqExp.trans (mul_le_mul_of_nonneg_left hm (by positivity))
+    exact argumentInProof_397.trans (mul_le_mul_of_nonneg_left hm (by positivity))
   have h2 : 2000 * S * (2 * S * (17 * X)) = 2720 * 10 ^ 6 * X ^ 7 := by rw [hS]; ring
   have hX1 : X ≤ X ^ 7 := by
     have : (1 : ℝ) ≤ X ^ 6 := one_le_pow₀ (by linarith only [hX])
@@ -149,17 +149,17 @@ theorem inrLeMatrix (hT : 100 ≤ T) (hn : ∀ P ∈ ω.S, n * Real.log P ≤ T)
     (hlo : 0 < lo) (hlh : lo ≤ hi) (hhi : hi ≤ matrixInProof_20) (hV : ∀ α, Loc (V α))
     (submoduleZMod_7 : ∀ P ∈ ω.S, ∃ E : Option (σ₀ ⊕ σ₁) → MixedSampleSpace → ZMod ((P : ℕ) ^ n), SubmoduleCondition_2 τ E V)
     (hτ : 0 ≤ τ) (hLe_10 : τ ≤ matrixInProof_981) (hCardBound_5 : 8 * Fintype.card (Option (σ₀ ⊕ σ₁)) * matrixInProof_981 ≤ 1 / 2)
-    (hc : Function.Injective c) (differentiableOnEqExp : ∀ v, Real.log (1 + |(c v : ℝ)|) ≤ T ^ 2)
+    (hc : Function.Injective c) (argumentInProof_397 : ∀ v, Real.log (1 + |(c v : ℝ)|) ≤ T ^ 2)
     (hInjectiveGt : ω.EvalGtNcardCondition ε fun P => Function.Injective fun v => (c v : ZMod P))
     (hg : ∀ v, D.g v = zMod_9 (c v)) (hR : ∀ v, (D.R v : ℝ) ≤ R) (hfin : ∀ v, w.A.IsFiniteStepGenerated (D.z v))
     (hD : ∀ v, w.d.D (D.z v) ≤ B)
     (hlab : ∀ v, ω.EvalGtNcardCondition ε fun P => ∀ E : Option (σ₀ ⊕ σ₁) → MixedSampleSpace → ZMod ((P : ℕ) ^ n), SubmoduleCondition_2 τ E V →
       dist (w.A.reduceFiltration P (D.z v)) (w.lNeCard P n b (submoduleZMod_3 E none (some (.inr j)) (c v : ZMod ((P : ℕ) ^ n)))) ≤ e₁)
     (hε : (k + 2) * ε ≤ 1 / 2) (hΛ : ((k + 2) * (R + B + T + 100)) ^ 80 ≤ ω.Λ) :
-    ∀ evalFinrankIdentity : FamElimInrDepNilData, radius (evalFinrankIdentity.top w.A.toGaussianGeometry) ^ 2 ≤ 3 * T → ∀ v,
+    ∀ evalFinrankIdentity : RenamedBlock, radius (evalFinrankIdentity.top w.A.toGaussianGeometry) ^ 2 ≤ 3 * T → ∀ v,
       -(rangeIoi_3 n (fun b' : σ₁ => b (some (.inr b'))) + (rangeIoi_2 n (b none) +
         rangeIoi_3 n (fun a : σ₀ => b (some (.inl a))))) - 10 * (e₁ + 3) * T ≤
-        conePairing (D.z v) (evalFinrankIdentity.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) := by
+        conePairing (D.z v) (evalFinrankIdentity.smulNegCoordinateFiltration w.A.toGaussianGeometry) := by
   intro evalFinrankIdentity htop v
   have coefficientNormInProof : (1 : ℝ) ≤ T := by linarith only [hT]
   have hk3 : (3 : ℝ) ≤ k := by exact_mod_cast hk
@@ -171,10 +171,10 @@ theorem inrLeMatrix (hT : 100 ≤ T) (hn : ∀ P ∈ ω.S, n * Real.log P ≤ T)
       linarith only [h5, hε]
   have hOneLeMatrix : 1 ≤ matrixInProof_20 := by linarith only [hMatrixBound_4]
   have hR1 : 1 ≤ R := by linarith only [hMatrixLeR, show 0 ≤ matrixInProof_20 ^ 2 * T ^ 2 by positivity]
-  have hnN : radius (evalFinrankIdentity.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) = radius (evalFinrankIdentity.top w.A.toGaussianGeometry) := topIdentity_51 _ evalFinrankIdentity
-  have hValueNonnegIdentity_4 : 0 ≤ radius (evalFinrankIdentity.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) := valueNonneg _
-  have hPowIdentity_142 : radius (evalFinrankIdentity.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) ^ 2 ≤ 3 * T := by rw [hnN]; exact htop
-  have hByIdentity_56 : radius (evalFinrankIdentity.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) ≤ T := by
+  have hnN : radius (evalFinrankIdentity.smulNegCoordinateFiltration w.A.toGaussianGeometry) = radius (evalFinrankIdentity.top w.A.toGaussianGeometry) := topIdentity_51 _ evalFinrankIdentity
+  have hValueNonnegIdentity_4 : 0 ≤ radius (evalFinrankIdentity.smulNegCoordinateFiltration w.A.toGaussianGeometry) := valueNonneg _
+  have hPowIdentity_142 : radius (evalFinrankIdentity.smulNegCoordinateFiltration w.A.toGaussianGeometry) ^ 2 ≤ 3 * T := by rw [hnN]; exact htop
+  have hByIdentity_56 : radius (evalFinrankIdentity.smulNegCoordinateFiltration w.A.toGaussianGeometry) ≤ T := by
     have realInProof_81 : 3 * T ≤ T ^ 2 := by
       rw [pow_two]; exact mul_le_mul_of_nonneg_right (by linarith only [hT]) (by linarith only [hT])
     exact (pow_le_pow_iff_left₀ hValueNonnegIdentity_4 (by linarith only [hT]) two_ne_zero).1 (hPowIdentity_142.trans realInProof_81)
@@ -192,11 +192,11 @@ theorem inrLeMatrix (hT : 100 ≤ T) (hn : ∀ P ∈ ω.S, n * Real.log P ≤ T)
     have hnl := w.sqrtBound_2 P₀ h7 hb (ϱ := matrixInProof_20.toNNReal)
       (fun α μ _ => by simpa using Real.toNNReal_le_toNNReal (hMatrixBound_2 α 0 μ)) hU
     have hsq : Real.sqrt (Fintype.card (Option (σ₀ ⊕ σ₁)) * n * Real.log P₀) ≤ T := by
-      have hAlgebraMapNeZero : 0 ≤ (n : ℝ) * Real.log P₀ :=
+      have argumentInProof_405 : 0 ≤ (n : ℝ) * Real.log P₀ :=
         mul_nonneg (Nat.cast_nonneg _) (Real.log_nonneg (by exact_mod_cast P₀.2.one_lt.le))
       have hprodImpl : (Fintype.card (Option (σ₀ ⊕ σ₁)) : ℝ) * n * Real.log P₀ ≤ T * T := by
         rw [mul_assoc]
-        exact mul_le_mul hcard (hn P₀ hConj_17) hAlgebraMapNeZero (by linarith only [hT])
+        exact mul_le_mul hcard (hn P₀ hConj_17) argumentInProof_405 (by linarith only [hT])
       calc Real.sqrt _ ≤ Real.sqrt (T * T) := Real.sqrt_le_sqrt hprodImpl
         _ = T := Real.sqrt_mul_self (by linarith only [hT])
     have hMatrixIdentity_27 : ((matrixInProof_20.toNNReal : ℝ≥0) : ℝ) = matrixInProof_20 := Real.coe_toNNReal _ (by linarith only [hOneLeMatrix])
@@ -236,7 +236,7 @@ theorem inrLeMatrix (hT : 100 ≤ T) (hn : ∀ P ∈ ω.S, n * Real.log P ≤ T)
     have : (1 : ℝ) ≤ X ^ 2 := one_le_pow₀ (by linarith only [hPowLtPowIffRight])
     nlinarith only [this, hClosedBallMembership]
   have hLamMembership := algebraMapInProof_14 w evalFinrankIdentity coefficientNormInProof he'0 cardInProof_134 hByIdentity_56
-  obtain ⟨y, xEqZero, subringIdentity_57, hDy, hdy, -⟩ := w.heightLeDist hLamMembership hValueNonneg
+  obtain ⟨y, argumentInProof_444, subringIdentity_57, hDy, hdy, -⟩ := w.heightLeDist hLamMembership hValueNonneg
   have hyS : 10 * T ^ 2 / e' + 2 * δ ≤ S := by
     have h1 : 10 * T ^ 2 / e' = 160 * X * T ^ 2 := by rw [castSuccInProof_5]; field_simp; ring
     have isometryInProof_8 : T ≤ X := by linarith only [hAlgebraMapEqEval, hR1, hB0]
@@ -254,10 +254,10 @@ theorem inrLeMatrix (hT : 100 ≤ T) (hn : ∀ P ∈ ω.S, n * Real.log P ≤ T)
     have h3 : δ ≤ 1 := hδ1.trans (by rw [div_le_one (by positivity)]; linarith only [hPowLtPowIffRight])
     have h4 : (1 : ℝ) ≤ X ^ 3 := one_le_pow₀ (by linarith only [hPowLtPowIffRight])
     linarith only [h3, h4, hSdef]
-  obtain ⟨-, hMatrixZModDet, -⟩ := w.logBound_41 hValueNonneg hSBound_5 (hfin v) xEqZero mulRightInProof hRes
+  obtain ⟨-, hMatrixZModDet, -⟩ := w.logBound_41 hValueNonneg hSBound_5 (hfin v) argumentInProof_444 mulRightInProof hRes
   set CoeffWeightedHomogeneousComponent : ℝ := w.d.D (D.z v) + w.d.D y + 2000 * S * Real.log (2 * S / δ) with renameInl_11
   have hK0 : 0 < T / (4 * S) := by positivity
-  have hmkImpl := ω.mulGt (fun P => w.A.scalarColumnImage P (D.z v) y) (fun P => ArithmeticGaussianGeometry.scalarColumnImageNonneg P _ _) hK0 (hMatrixZModDet ω.S)
+  have hmkImpl := ω.mulGt (fun P => w.A.localBoxSumDefect P (D.z v) y) (fun P => ArithmeticGaussianGeometry.localBoxSumDefectNonneg P _ _) hK0 (hMatrixZModDet ω.S)
   have boundedDegree_138 : CoeffWeightedHomogeneousComponent ≤ 3 * 10 ^ 9 * X ^ 7 := by
     have isometryInProof_8 : T ≤ X := by linarith only [hAlgebraMapEqEval, hR1, hB0]
     have hBX : B ≤ X := by linarith only [hAlgebraMapEqEval, hR1, hT]
@@ -282,43 +282,43 @@ theorem inrLeMatrix (hT : 100 ≤ T) (hn : ∀ P ∈ ω.S, n * Real.log P ≤ T)
   have hU := zModToFunGt hE.1 (Option.some_ne_none (Sum.inr j)).symm ((c v : ℤ) : ZMod ((P : ℕ) ^ n))
   have hneg := Cone.sumLeMatrix (w.sys P h7) hb hU evalFinrankIdentity
   have hENNRealGt : ∑ α, Cone.eNNRealLeMetric P n (b α) = rangeIoi_3 n b := by
-    have := (rangeIoiIdentity w.fueterPolyaConjectureStatement b hb (fun α m μ h =>
+    have := (rangeIoiIdentity w.window_spec b hb (fun α m μ h =>
       ⟨(hsupp α m μ h).1, lt_of_lt_of_le (hsupp α m μ h).2 (realInProof_4 P errInProof_14)⟩)).2
     exact this
   have hMatrixInr : conePairing (w.lNeCard P n b (submoduleZMod_3 E none (some (.inr j)) ((c v : ℤ) : ZMod ((P : ℕ) ^ n))))
-      (evalFinrankIdentity.existsCharZeroIsAlgClosed (w.A.res P)) ≥ -rangeIoi_3 n b := by
+      (evalFinrankIdentity.smulNegCoordinateFiltration (w.A.res P)) ≥ -rangeIoi_3 n b := by
     rw [w.coreIdentity P h7, ← coreEqRes w P evalFinrankIdentity, ((w.core P).isometryDistEqEq_2 _ _).1, ← hENNRealGt]
     exact hneg
   generalize w.lNeCard P n b (submoduleZMod_3 E none (some (.inr j)) ((c v : ℤ) : ZMod ((P : ℕ) ^ n))) = L at hd hMatrixInr
-  have hResIdentity_5 : radius (evalFinrankIdentity.existsCharZeroIsAlgClosed (w.A.res P)) = radius (evalFinrankIdentity.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) := by
+  have hResIdentity_5 : radius (evalFinrankIdentity.smulNegCoordinateFiltration (w.A.res P)) = radius (evalFinrankIdentity.smulNegCoordinateFiltration w.A.toGaussianGeometry) := by
     rw [← resIdentity_38, ArithmeticGaussianGeometry.resIdentity_3]
   have hnz : radius (w.A.reduceFiltration P (D.z v)) = radius (D.z v) := ArithmeticGaussianGeometry.resIdentity_3 _ _
-  have h2 := matrixLeDist_2 (evalFinrankIdentity.existsCharZeroIsAlgClosed (w.A.res P)) (w.A.reduceFiltration P (D.z v)) L
-  have h3 := (ArakelovDegree.distLeScalarColumnImage w.d hValueNonneg (hfin v) xEqZero mulRightInProof hRes P).2
-  have h4 := matrixLeDist_2 (w.A.reduceFiltration P (D.z v)) (w.A.reduceFiltration P y) (evalFinrankIdentity.existsCharZeroIsAlgClosed (w.A.res P))
-  have h5 := matrixLeDist_2 (D.z v) (evalFinrankIdentity.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) y
-  have hdr : dist (w.A.reduceFiltration P y) (evalFinrankIdentity.existsCharZeroIsAlgClosed (w.A.res P)) ≤ dist y (evalFinrankIdentity.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) := by
+  have h2 := matrixLeDist_2 (evalFinrankIdentity.smulNegCoordinateFiltration (w.A.res P)) (w.A.reduceFiltration P (D.z v)) L
+  have h3 := (ArakelovDegree.distLeLocalBoxSumDefect w.d hValueNonneg (hfin v) argumentInProof_444 mulRightInProof hRes P).2
+  have h4 := matrixLeDist_2 (w.A.reduceFiltration P (D.z v)) (w.A.reduceFiltration P y) (evalFinrankIdentity.smulNegCoordinateFiltration (w.A.res P))
+  have h5 := matrixLeDist_2 (D.z v) (evalFinrankIdentity.smulNegCoordinateFiltration w.A.toGaussianGeometry) y
+  have hdr : dist (w.A.reduceFiltration P y) (evalFinrankIdentity.smulNegCoordinateFiltration (w.A.res P)) ≤ dist y (evalFinrankIdentity.smulNegCoordinateFiltration w.A.toGaussianGeometry) := by
     rw [← resIdentity_38]; exact w.distBound_9 P _ _
-  have hdist : dist y (evalFinrankIdentity.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) ≤ 3 / (16 * X) := by
+  have hdist : dist y (evalFinrankIdentity.smulNegCoordinateFiltration w.A.toGaussianGeometry) ≤ 3 / (16 * X) := by
     have : 3 / (16 * X) = 1 / (16 * X) + 2 * (1 / (16 * X)) := by ring
     rw [this]; linarith only [hdy, hδ1, castSuccInProof_5]
   have maxNonnegative_9 : radius (D.z v) ≤ 2 * X := by linarith only [hLogLeR_2, hAlgebraMapEqEval, hB0, hT]
-  have hA : radius (D.z v) * dist y (evalFinrankIdentity.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) ≤ 3 / 8 := by
+  have hA : radius (D.z v) * dist y (evalFinrankIdentity.smulNegCoordinateFiltration w.A.toGaussianGeometry) ≤ 3 / 8 := by
     have := mul_le_mul maxNonnegative_9 hdist dist_nonneg (by linarith only [hClosedBallMembership])
     have e : 2 * X * (3 / (16 * X)) = 3 / 8 := by field_simp; ring
     linarith only [this, e]
-  have hB : e₁ * radius (evalFinrankIdentity.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) ≤ e₁ * T := mul_le_mul_of_nonneg_left hByIdentity_56 hLeTransIdentity_2
-  have hC : 4 * S * w.A.scalarColumnImage P (D.z v) y < T := by
+  have hB : e₁ * radius (evalFinrankIdentity.smulNegCoordinateFiltration w.A.toGaussianGeometry) ≤ e₁ * T := mul_le_mul_of_nonneg_left hByIdentity_56 hLeTransIdentity_2
+  have hC : 4 * S * w.A.localBoxSumDefect P (D.z v) y < T := by
     have hS0 : 0 < 4 * S := by positivity
     have := (lt_div_iff₀ hS0).1 (by simpa [mul_comm] using hColIdentity)
-    linarith only [this, show w.A.scalarColumnImage P (D.z v) y * (4 * S) = 4 * S * w.A.scalarColumnImage P (D.z v) y by ring]
+    linarith only [this, show w.A.localBoxSumDefect P (D.z v) y * (4 * S) = 4 * S * w.A.localBoxSumDefect P (D.z v) y by ring]
   have hD1 : dist (w.A.reduceFiltration P (D.z v)) L ≤ e₁ := hd
-  have hB' : radius (evalFinrankIdentity.existsCharZeroIsAlgClosed (w.A.res P)) * dist (w.A.reduceFiltration P (D.z v)) L ≤ e₁ * radius (evalFinrankIdentity.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) := by
+  have hB' : radius (evalFinrankIdentity.smulNegCoordinateFiltration (w.A.res P)) * dist (w.A.reduceFiltration P (D.z v)) L ≤ e₁ * radius (evalFinrankIdentity.smulNegCoordinateFiltration w.A.toGaussianGeometry) := by
     rw [hResIdentity_5, mul_comm]; exact mul_le_mul_of_nonneg_right hD1 hValueNonnegIdentity_4
-  have hA' : radius (w.A.reduceFiltration P (D.z v)) * dist (w.A.reduceFiltration P y) (evalFinrankIdentity.existsCharZeroIsAlgClosed (w.A.res P)) ≤ 3 / 8 := by
+  have hA' : radius (w.A.reduceFiltration P (D.z v)) * dist (w.A.reduceFiltration P y) (evalFinrankIdentity.smulNegCoordinateFiltration (w.A.res P)) ≤ 3 / 8 := by
     rw [hnz]; exact (mul_le_mul_of_nonneg_left hdr (valueNonneg _)).trans hA
-  have hAEqLeTrans : radius (D.z v) * dist (evalFinrankIdentity.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) y ≤ 3 / 8 := by rw [dist_comm]; exact hA
-  rw [matrixIdentity (evalFinrankIdentity.existsCharZeroIsAlgClosed (w.A.res P)) (w.A.reduceFiltration P (D.z v)), matrixIdentity (evalFinrankIdentity.existsCharZeroIsAlgClosed (w.A.res P)) L] at h2
+  have hAEqLeTrans : radius (D.z v) * dist (evalFinrankIdentity.smulNegCoordinateFiltration w.A.toGaussianGeometry) y ≤ 3 / 8 := by rw [dist_comm]; exact hA
+  rw [matrixIdentity (evalFinrankIdentity.smulNegCoordinateFiltration (w.A.res P)) (w.A.reduceFiltration P (D.z v)), matrixIdentity (evalFinrankIdentity.smulNegCoordinateFiltration (w.A.res P)) L] at h2
   rw [← inrIdentity_38]
   have h2' := (abs_le.1 h2).1
   have h4Impl := (abs_le.1 h4).1

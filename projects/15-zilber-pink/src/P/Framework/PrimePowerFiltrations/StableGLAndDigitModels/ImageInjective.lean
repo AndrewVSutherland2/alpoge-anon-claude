@@ -39,19 +39,19 @@ theorem submoduleSize_2 {Γ : Type} {Z : MixedSampleSpace → Γ} {I : Finset Mi
 theorem dependsOnSubmoduleSize (I : Finset MixedAlphabetIndex) : DependsOn (submoduleSize I) (I : Set MixedAlphabetIndex) :=
   fun _ _ e => funext fun n => e n n.2
 
-theorem topEqSubmoduleSize_2 (I : Finset MixedAlphabetIndex) : (FamElimInrDepNilData.cardLeMul I).top W = entropyFiltration W (submoduleSize I) := rfl
+theorem topEqSubmoduleSize_2 (I : Finset MixedAlphabetIndex) : (RenamedBlock.ofFinset I).top W = entropyFiltration W (submoduleSize I) := rfl
 
-theorem oneSmulSubringEq (I : Finset MixedAlphabetIndex) : (FamElimInrDepNilData.cardLeMul I).existsCharZeroIsAlgClosed W = negCoordinateFiltration W I :=
+theorem oneSmulSubringEq (I : Finset MixedAlphabetIndex) : (RenamedBlock.ofFinset I).smulNegCoordinateFiltration W = negCoordinateFiltration W I :=
   one_smul _ _
 
-theorem subringIff_3 {I : Finset MixedAlphabetIndex} {y : W.M.F} : (FamElimInrDepNilData.cardLeMul I).subringInProof_3 y ↔ RenamingDisjointCondition I y := by
+theorem subringIff_3 {I : Finset MixedAlphabetIndex} {y : W.M.F} : (RenamedBlock.ofFinset I).subringInProof_3 y ↔ RenamingDisjointCondition I y := by
   show RenamingDisjointCondition I ((1 : mixedRenamingGroup)⁻¹ • y) ↔ _
   rw [inv_one, one_smul]
 
 theorem submoduleSizeIdentity_7 {γ : mixedRenamingGroup} {I : Finset MixedAlphabetIndex} (h : Renaming γ.1 I) :
     γ • entropyFiltration W (submoduleSize I) = entropyFiltration W (submoduleSize I) ∧ γ • negCoordinateFiltration W I = negCoordinateFiltration W I :=
-  ⟨(FamElimInrDepNilData.topEqSubmoduleSize ⟨γ, I⟩).symm.trans (congrArg (fun Y => W.F (PartitionPath.F Y)) h.valuationBoundIdentity.1),
-    (FamElimInrDepNilData.subIdentityBackEq (B := ⟨γ, I⟩) (B' := FamElimInrDepNilData.cardLeMul I) h.valuationBoundIdentity.2).trans (one_smul _ _)⟩
+  ⟨(RenamedBlock.topEqSubmoduleSize ⟨γ, I⟩).symm.trans (congrArg (fun Y => W.F (PartitionPath.F Y)) h.valuationBoundIdentity.1),
+    (RenamedBlock.subIdentityBackEq (B := ⟨γ, I⟩) (B' := RenamedBlock.ofFinset I) h.valuationBoundIdentity.2).trans (one_smul _ _)⟩
 
 theorem matrixZModIdentity_21 {x : PrimePowerFiltrationRule W (j + 1)} (hx : Eqv x) (ι : ℕ ↪ ℕ) (g : stableGLModPow p j) {a : VectorModPow p j}
     (ha : IsUniformLocal (linearForm _ ι a)) : stableGLToRenaming _ ι g • x (linearForm _ ι a) = x (linearForm _ ι (g.1 a)) := by
@@ -64,8 +64,8 @@ theorem finrankIdentity_8 (ι : ℕ ↪ ℕ) (g : stableGLModPow p j) (l : ℕ) 
 theorem topEqFinrankIdentity_2 (ι : ℕ ↪ ℕ) (g : stableGLModPow p j) (l : ℕ) :
     (matrixZModSubgroupZMod ι g l).top W = entropyFiltration W (linearForm _ ι (column g l)) := by
   have hc := coordInProof (logHeightLeLog p j) (ι l)
-  rw [FamElimInrDepNilData.topEqSubmoduleSize]; show stableGLToRenaming _ ι g • entropyFiltration W (submoduleSize {coordIndex (p ^ (j + 1)) (ι l)}) = _
-  rw [(topEqSubmoduleSize_2 (W := W) _).symm.trans (FamElimInrDepNilData.Is.top hc), locIdentity _ (FamElimInrDepNilData.Is.detLog hc),
+  rw [RenamedBlock.topEqSubmoduleSize]; show stableGLToRenaming _ ι g • entropyFiltration W (submoduleSize {coordIndex (p ^ (j + 1)) (ι l)}) = _
+  rw [(topEqSubmoduleSize_2 (W := W) _).symm.trans (RenamedBlock.Is.top hc), locIdentity _ (RenamedBlock.Is.detLog hc),
     ← finsuppEqCoord, matrixZModIdentity_2 ι (logHeightLeLog p j)]
 
 private theorem submoduleSizeIdentity_16 {K : Type} [Field K] {W : GaussianGeometry K} (q : ℕ) (ι : ℕ ↪ ℕ) :
@@ -91,7 +91,7 @@ theorem submoduleSizeEqSpan_2 (q : ℕ) (ι : ℕ ↪ ℕ) (s : Finset ℕ) :
 theorem matrixZModEqSpan (ι : ℕ ↪ ℕ) (g : stableGLModPow p j) (s : Finset ℕ) :
     stableGLToRenaming _ ι g • entropyFiltration W (submoduleSize (imageInjective (p ^ (j + 1)) ι s)) = boxSum s fun l => entropyFiltration W (linearForm _ ι (column g l)) := by
   rw [submoduleSizeEqSpan_2, spanIdentity_2]
-  exact spanIdentity fun l _ => by rw [← topEqFinrankIdentity_2, FamElimInrDepNilData.topEqSubmoduleSize]; rfl
+  exact spanIdentity fun l _ => by rw [← topEqFinrankIdentity_2, RenamedBlock.topEqSubmoduleSize]; rfl
 
 theorem submoduleSizeEqSpan (ι : ℕ ↪ ℕ) {g : stableGLModPow p j} {d : ℕ} (hg : stableGL.ActsBelow g d) :
     entropyFiltration W (submoduleSize (coordIndices (p ^ (j + 1)) ι d)) =
@@ -115,11 +115,11 @@ theorem indRangeIdentity {Γ : Type} [Fintype Γ] {E : MixedSampleSpace → Γ} 
     (hx : IsPolarToInvariants x ∧ IsFixedByStabilizer E x) : SubmoduleTopMatrixConditionFixData E x (entropyFiltration W E) := by
   obtain ⟨_, -, ind⟩ := isRatLeSqrt Unit hE.1
   obtain ⟨B, hB, -⟩ := hE.rangeIdentity ind.symm
-  have htop : FamElimInrDepNilData.top W B = entropyFiltration W E := FamElimInrDepNilData.Is.top hB
+  have htop : RenamedBlock.top W B = entropyFiltration W E := RenamedBlock.Is.top hB
   rw [← htop]
-  refine ⟨hx.1, (FamElimInrDepNilData.topInProof_2 B).1, ?_, hx.2, htop ▸ submoduleMatrix_3 (FamElimInrDepNilData.Is.detLog hB)⟩
-  simpa using (matrixCondition_5 (FamElimInrDepNilData.topInProof B) ⟨(FamElimInrDepNilData.topInProof_2 B).1, (FamElimInrDepNilData.subringTop B).1.monoSubsetUnionLeft⟩
-    ⟨(FamElimInrDepNilData.topInProof_2 B).2, (FamElimInrDepNilData.subringTop B).2.monoSubsetUnionLeft⟩ hx.1 (FamElimInrDepNilData.topInProof_3 (hx.2.on (le_of_eq hB.symm))) 1).1
+  refine ⟨hx.1, (RenamedBlock.topInProof_2 B).1, ?_, hx.2, htop ▸ submoduleMatrix_3 (RenamedBlock.Is.detLog hB)⟩
+  simpa using (matrixCondition_5 (RenamedBlock.topInProof B) ⟨(RenamedBlock.topInProof_2 B).1, (RenamedBlock.subringTop B).1.monoSubsetUnionLeft⟩
+    ⟨(RenamedBlock.topInProof_2 B).2, (RenamedBlock.subringTop B).2.monoSubsetUnionLeft⟩ hx.1 (RenamedBlock.topInProof_3 (hx.2.on (le_of_eq hB.symm))) 1).1
 
 variable {D : PrimeDigitModel W} {η l : ℝ} (h : IsAdmissibleWindow p η l) {G : PrimePowerFiltrationRule W j} (hG : IsGoodRule D η l j G)
   {c c' : Prop} [Decidable c] [Decidable c'] {L : MixedSampleSpace → ZMod (p ^ (j + 1))}

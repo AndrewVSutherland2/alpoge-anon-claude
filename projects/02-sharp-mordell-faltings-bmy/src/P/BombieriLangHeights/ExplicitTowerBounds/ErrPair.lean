@@ -88,7 +88,7 @@ def LiftCondition_38 : Prop := NumberFieldPlaceCondition → ∀ a G G', MatrixT
 def ErrCoreCondition : Prop := NumberFieldPlaceCondition → PairForm.PairNumberFieldCondition → ∀ a G G', MatrixTranslateIsSymmPhaseCases a G G' → PairAlgOfSizeCondition_4 a G →
   PairNumberFieldCondition_6 a G → PairNumberFieldCondition_9 a G'
 def CardCarrierCondition : Prop := ∀ a G G', MatrixTranslateIsSymmPhaseCases a G G' → SubgroupEquivBoxPminData a G'
-def LiftLangCondition : Prop := PairFilterLogUpdateCommData → ∀ s N e err, (∀ g, Core g (s g)) → (∀ g d L, 0 ≤ L → 0 ≤ err g d L) →
+def FormValueInequalityOfCore : Prop := PairFilterLogUpdateCommData → ∀ s N e err, (∀ g, Core g (s g)) → (∀ g d L, 0 ≤ L → 0 ≤ err g d L) →
   SpaceBallCondition s N e err → IsCMConditionIsAlgebraicCondition e fun g m d L => m * err g d L / d + (4 * g + 2) * log (N g : ℕ) + 1
 def LiftLangCondition_2 : Prop := PairFilterLogUpdateCommData → ∀ s N e err, (∀ g, Core g (s g)) → (∀ g d L, 0 ≤ L → 0 ≤ err g d L) →
   SpaceBallCondition s N e err → PairAlgebraicIndependentCondition (fun _ P m f => ∀ i, ValuationSubringIsDivisorial P m 0 (f i)) s e

@@ -29,12 +29,12 @@ def rangeMeasurePrime_2 (p n : ℕ) [Fact p.Prime] (a c : ℕ → ℝ → ℝ≥
   ∑ m ∈ Finset.range n, weightInner p (ZeroFreeHalfPlane.aevalEqRange p (a (m + 1) - c m)) (ZeroFreeHalfPlane.aevalEqRange p (a (m + 1) - c m))
 
 private theorem measurableConditionMin_2 (ha : MeasurableCondition (n + 1) a) (hc : MeasurableCondition n c) : MeasurableCondition (n + 1) (minInProof_4 a c) := by
-  obtain ⟨measureInProof_2, ⟨A, hA⟩, aaImpl, matrixInProof_62⟩ := ha
+  obtain ⟨argumentInProof_487, ⟨A, hA⟩, aaImpl, matrixInProof_62⟩ := ha
   obtain ⟨matrixInProof_8, -, ac, zc⟩ := hc
   refine ⟨fun m => ?_, ⟨A, fun m μ => ?_⟩, fun m μ => ?_, fun m hm => ?_⟩
   · cases m with
-    | zero => exact measureInProof_2 0
-    | succ m => exact (measureInProof_2 (m + 1)).min (((measureInProof_2 (m + 1)).add (matrixInProof_8 m)).div_const 2)
+    | zero => exact argumentInProof_487 0
+    | succ m => exact (argumentInProof_487 (m + 1)).min (((argumentInProof_487 (m + 1)).add (matrixInProof_8 m)).div_const 2)
   · cases m with
     | zero => exact hA 0 μ
     | succ m => exact (min_le_left _ _).trans (hA (m + 1) μ)
@@ -49,9 +49,9 @@ private theorem measurableConditionMin_2 (ha : MeasurableCondition (n + 1) a) (h
       simp [minInProof_4, matrixInProof_62 (m + 1) hm]
 
 private theorem measurableConditionMax (ha : MeasurableCondition (n + 1) a) (hc : MeasurableCondition n c) : MeasurableCondition (n + 1) (maxInProof_33 a c) := by
-  obtain ⟨measureInProof_2, ⟨A, hA⟩, aaImpl, matrixInProof_62⟩ := ha
+  obtain ⟨argumentInProof_487, ⟨A, hA⟩, aaImpl, matrixInProof_62⟩ := ha
   obtain ⟨matrixInProof_8, ⟨C, hC⟩, ac, zc⟩ := hc
-  refine ⟨fun m => (matrixInProof_8 m).max (((measureInProof_2 (m + 1)).add (matrixInProof_8 m)).div_const 2), ⟨A + C, fun m μ => ?_⟩,
+  refine ⟨fun m => (matrixInProof_8 m).max (((argumentInProof_487 (m + 1)).add (matrixInProof_8 m)).div_const 2), ⟨A + C, fun m μ => ?_⟩,
     fun m μ => ?_, fun m hm => ?_⟩
   · refine max_le ((hC m μ).trans le_add_self) ?_
     calc (a (m + 1) μ + c m μ) / 2 ≤ a (m + 1) μ + c m μ := half_le_self (by positivity)
@@ -210,12 +210,12 @@ private theorem exists_liftImpl {F₁ F₂ : MixedSampleSpace → ZMod (p ^ n)} 
     exact polynomialIdentityEqF n _ _
 
 private theorem measurableConditionMin (ha : MeasurableCondition n a) (hc : MeasurableCondition n c) : MeasurableCondition n (minInProof_4 a c) := by
-  obtain ⟨measureInProof_2, ⟨A, hA⟩, aaImpl, matrixInProof_62⟩ := ha
+  obtain ⟨argumentInProof_487, ⟨A, hA⟩, aaImpl, matrixInProof_62⟩ := ha
   obtain ⟨matrixInProof_8, -, ac, zc⟩ := hc
   refine ⟨fun m => ?_, ⟨A, fun m μ => ?_⟩, fun m μ => ?_, fun m hm => ?_⟩
   · cases m with
-    | zero => exact measureInProof_2 0
-    | succ m => exact (measureInProof_2 (m + 1)).min (((measureInProof_2 (m + 1)).add (matrixInProof_8 m)).div_const 2)
+    | zero => exact argumentInProof_487 0
+    | succ m => exact (argumentInProof_487 (m + 1)).min (((argumentInProof_487 (m + 1)).add (matrixInProof_8 m)).div_const 2)
   · cases m with
     | zero => exact hA 0 μ
     | succ m => exact (min_le_left _ _).trans (hA (m + 1) μ)
@@ -230,9 +230,9 @@ private theorem measurableConditionMin (ha : MeasurableCondition n a) (hc : Meas
       simp [minInProof_4, matrixInProof_62 (m + 1) hm]
 
 private theorem measurableConditionMax_2 (ha : MeasurableCondition n a) (hc : MeasurableCondition n c) : MeasurableCondition n (maxInProof_33 a c) := by
-  obtain ⟨measureInProof_2, ⟨A, hA⟩, aaImpl, matrixInProof_62⟩ := ha
+  obtain ⟨argumentInProof_487, ⟨A, hA⟩, aaImpl, matrixInProof_62⟩ := ha
   obtain ⟨matrixInProof_8, ⟨C, hC⟩, ac, zc⟩ := hc
-  refine ⟨fun m => (matrixInProof_8 m).max (((measureInProof_2 (m + 1)).add (matrixInProof_8 m)).div_const 2), ⟨A + C, fun m μ => ?_⟩,
+  refine ⟨fun m => (matrixInProof_8 m).max (((argumentInProof_487 (m + 1)).add (matrixInProof_8 m)).div_const 2), ⟨A + C, fun m μ => ?_⟩,
     fun m μ => ?_, fun m hm => ?_⟩
   · refine max_le ((hC m μ).trans le_add_self) ?_
     calc (a (m + 1) μ + c m μ) / 2 ≤ a (m + 1) μ + c m μ := half_le_self (by positivity)

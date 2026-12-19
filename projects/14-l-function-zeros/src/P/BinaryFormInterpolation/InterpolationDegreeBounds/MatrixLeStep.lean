@@ -1,6 +1,6 @@
 module
 public import P.BinaryFormInterpolation.InterpolationDegreeBounds.SubStep
-public import P.Framework.SubmoduleSystems.MeasuredSystems.ComapSubmodule2
+public import P.Framework.SubmoduleSystems.MeasuredSystems.ActionCompHom
 public import P.Framework.SubmoduleSystems.L2Filtrations.TopComapBoundConstData
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.IntegralFinsetSumMeasureBotUnique
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.IntegrableOnLim

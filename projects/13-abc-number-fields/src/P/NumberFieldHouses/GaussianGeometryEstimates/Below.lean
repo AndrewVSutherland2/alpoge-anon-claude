@@ -36,10 +36,10 @@ def logInProof_6 (c : ℝ) (k R H : ℕ) : ℝ := c * (k * R : ℝ) ^ 2 * Real.l
 variable (A : SubmoduleMaskElimMaskData) (c : ℝ)
 structure BoxSupportMonomialScalarColumnData : Prop where
   box : ∀ (y z : A.M.F) (R : ℕ), 1 ≤ R → A.RangeStepCondition y → A.RangeStepCondition z → BinaryForms.IsIntegerStepWithin y R → BinaryForms.IsIntegerStepWithin z R →
-    PrimePadicValNatCondition (fun ℓ => A.B.scalarColumnImage ℓ y z) (A.D y + A.D z - A.D (y ⊞₂ z) + c * R * Real.log (2 * R)) ∧
+    PrimePadicValNatCondition (fun ℓ => A.B.localBoxSumDefect ℓ y z) (A.D y + A.D z - A.D (y ⊞₂ z) + c * R * Real.log (2 * R)) ∧
     A.BelowInProof (fun P => dist (A.resInProof P (y ⊞₂ z)) (A.resInProof P y ⊞₂ A.resInProof P z) ^ 2)
-        (fun ℓ => 8 * R * A.B.scalarColumnImage ℓ y z) ∧
-    A.BelowInProof (fun P => conePairing (A.resInProof P y) (A.resInProof P z) - conePairing y z) (fun ℓ => 4 * R * A.B.scalarColumnImage ℓ y z)
+        (fun ℓ => 8 * R * A.B.localBoxSumDefect ℓ y z) ∧
+    A.BelowInProof (fun P => conePairing (A.resInProof P y) (A.resInProof P z) - conePairing y z) (fun ℓ => 4 * R * A.B.localBoxSumDefect ℓ y z)
   sup : ∀ U U' : A.M.Sub Unit, A.SubGenBotBotMemCases U → A.SubGenBotBotMemCases U' →
     PrimePadicValNatCondition (fun ℓ => A.B.relGrpOver_2 ℓ U U') (4 - A.asIdealEqP U - A.asIdealEqP U') ∧
     A.asIdealEqP U + A.asIdealEqP U' - 4 ≤ A.asIdealEqP (U ⊔ U') ∧ A.asIdealEqP U + A.asIdealEqP U' - 4 ≤ A.asIdealEqP (U ⊓ U') ∧
@@ -51,7 +51,7 @@ structure BoxSupportMonomialScalarColumnData : Prop where
   ext : ∀ (y : A.A₀.M.F) (R : ℕ), A.A₀.IsFiniteStepGenerated y → BinaryForms.IsIntegerStepWithin y R → A.FamIsClosedIInterData R (A.d₀.D y) (A.B.derivationInProof_8 y)
 
 structure PrimesSubgroupEquivPolynomialData : Prop where
-  inv : ∀ (q : Nat.Primes) (g : subgroupEquiv) (n : A.X q),
+  inv : ∀ (q : Nat.Primes) (g : mixedRenamingGroup) (n : A.X q),
       (∀ T, A.SubGenBotBotMemCases T → A.polynomialInProof_2 q (g • n) (A.cardPos_2 g T) = A.polynomialInProof_2 q n T) ∧
     ∀ y, A.RangeStepCondition y → A.logInProof_2 q (g • n) (g • y) = A.logInProof_2 q n y
   evalBoundInProof : ∀ (q : Nat.Primes) (n n' : A.X q), (A.natDegreeNeEval_2 q).integralIdentity n = 0 → (A.natDegreeNeEval_2 q).integralIdentity n' = 0 →
@@ -80,7 +80,7 @@ structure PrimesSubgroupEquivPolynomialData : Prop where
   cross : ∀ (q : Nat.Primes) (w Θ : A.M.F) (R N : ℕ) (m : ℝ≥0), A.RangeStepCondition w → A.RangeStepCondition Θ →
       BinaryForms.IsIntegerStepWithin w R → BinaryForms.IsIntegerStepWithin Θ R →
     0 < N → A.B.matrixSupportMonomial q (m • Θ) (m • w) ≤
-        m * (A.B.scalarColumnImage q ((N : ℝ≥0) • w) Θ + m * radius Θ.shiftByNegFirstMoment ^ 2 / (2 * N))
+        m * (A.B.localBoxSumDefect q ((N : ℝ≥0) • w) Θ + m * radius Θ.shiftByNegFirstMoment ^ 2 / (2 * N))
 
 structure PrimesSubNormFinrankData : Prop where
   le : ∀ (q : Nat.Primes) (a : A.idealMvPowerSeries) (U U' : A.M.Sub Unit), a ≠ 0 →

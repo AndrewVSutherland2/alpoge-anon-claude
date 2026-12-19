@@ -13,7 +13,7 @@ theorem MulIdentityElimBoundCondition (b : ℕ) (h : y ∈ r.A d) : N r (d * b) 
   | succ b ih =>
     obtain ⟨s, y', m, rfl⟩ := matrixAckMembership r h
     obtain ⟨s', z, q⟩ := ih m
-    refine ⟨X 0 ^ (d * (b + 1)) * s + (p : SubmoduleSystemMatrixCondition 1 e.W) * s', z, ?_⟩
+    refine ⟨X 0 ^ (d * (b + 1)) * s + (p : FinMvPowerSeries 1 e.W) * s', z, ?_⟩
     rw [map_add, map_mul, map_mul, map_pow, map_natCast, ← r.finrankEqSubmodule.2.2]
     linear_combination p * q + r.τ.1 ^ (d * b) * y' * up r d
 theorem inrBoundLinearCombination {a b : ℕ} (h : N r a (b + 1) (p * y)) : N r a b y := by
@@ -59,7 +59,7 @@ theorem succIdeal (wt : SubringCountableCondition) {a b : ℕ} (h : N r a b (r.�
       simp only [pow_add] at this
       rw [map_sub, map_mul, map_pow, ← r.finrankEqSubmodule.2.2]
       linear_combination q - r.τ.1 ^ (a % p) * t' + (r.φ y - p * r.φ w) * this⟩)
-    exact ⟨s' + (p : SubmoduleSystemMatrixCondition 1 e.W) * s₁, z₁, by rw [map_add, map_mul, map_natCast]; linear_combination t + p * k⟩
+    exact ⟨s' + (p : FinMvPowerSeries 1 e.W) * s₁, z₁, by rw [map_add, map_mul, map_natCast]; linear_combination t + p * k⟩
 theorem ext (psImpl : PrimeLiftCondition) (wt : SubringCountableCondition) : PtsMatrixCondition := fun _ => ⟨1, one_pos, fun p e _ p1 r n c B B' d j m h => by
   have st : ∀ a b, (∀ i k, N r a (b + 2) (c i k)) → ∀ i k, N r (a / p) b (c i k) := fun a b x i k => by
     choose s z q using x

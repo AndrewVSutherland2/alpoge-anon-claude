@@ -1,7 +1,7 @@
 import P.PointedCurveHeights.CurvesDiscsAndForms.PlaneModel
 
 namespace Arithmetic.MilnorWood.PlaneCurves
-open GenusImpl.NormalForms
+open PointedCurveNormalForms.NormalForms
 
 def ArithmeticCondition_83 : Prop := IsAlgClosedIsHomogeneousCondition → MatrixDetCondition_8 → NumberFieldFinrankCondition_15
 
@@ -62,7 +62,7 @@ structure BirationalData : Prop where
   grpProper_2 : ArithmeticCondition_362
   pointed : PlaneModelCondition_3
   pointedInProof_8 : CellDataCondition_3
-  szpiroCount : LiftPairConditionCondition
+  plane_bounds_of_transfer : LiftPairConditionCondition
 
 theorem BirationalData.top (s : BirationalData)
     (restrictInProof_7 : CoversAndRothBounds.NumberFieldLogHeightCondition_7)
@@ -91,7 +91,7 @@ theorem BirationalData.top (s : BirationalData)
     cells pointedInProof_2 position pointedInProof_3 pointedInProof_4 pointedInProof powOneAlgebraMap
   have pointedInProof_8 : GenusMaxCondition := s.pointedInProof_8
     restrictInProof_7 maximalInProof_5 discriminant pointedInProof_7 nodal pointedInProof_5 pointedInProof_6 pointed
-  have szpiroCount : EffectiveCaseTorsionCondition := s.szpiroCount pointedInProof_8
-  exact ⟨szpiroCount, grpProper_2⟩
+  have argumentInProof_161 : EffectiveCaseTorsionCondition := s.plane_bounds_of_transfer pointedInProof_8
+  exact ⟨argumentInProof_161, grpProper_2⟩
 
 end Arithmetic.MilnorWood.PlaneCurves

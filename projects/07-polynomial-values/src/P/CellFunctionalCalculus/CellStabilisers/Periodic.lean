@@ -29,9 +29,9 @@ theorem rangeIdentity_71 (p : ℕ) [Fact p.Prime] [CharP K p] (k : ℕ) {g : ℤ
     omega
   have h₂ : ∀ i ∈ Finset.range (p ^ k), stabInProof_2 K (-1) (-1) i H = r.choose i := by
     intro i hi
-    have mapsToIdentity : Function.Periodic (fun m : ℤ => ((Ring.choose m i : ℤ) : K)) (p ^ k : ℕ) :=
+    have argumentInProof_484 : Function.Periodic (fun m : ℤ => ((Ring.choose m i : ℤ) : K)) (p ^ k : ℕ) :=
       fun m => SubAddChooseEqTheory.powIdentity_88 K p m (Finset.mem_range.1 hi)
-    have := mapsToIdentity.int_mul ((-H - 1) / (p ^ k : ℕ)) r
+    have := argumentInProof_484.int_mul ((-H - 1) / (p ^ k : ℕ)) r
     simp only [Int.cast_id] at this
     rw [stabInProof_2, show -1 * H + -1 = -H - 1 by ring, hH, this, Ring.choose_natCast, Int.cast_natCast]
   have h₃ := shift_eq_sum_fwdDiff_iter 1 G r 0

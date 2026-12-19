@@ -6,8 +6,8 @@ public import P.GaloisReductionEstimates.AlgebraicWitnessBounds.MeasurableCondit
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.KerNeTopDvdPrimePowTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.KerNeTopDvdPrimePowTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 variable {w : PairMemDomUpperData L} {c c₂ cF : ℕ} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {σ : L ≃ₐ[ℚ] L} {κ : Type} [Fintype κ] [DecidableEq κ]
@@ -51,4 +51,4 @@ theorem logIdentity_12 (p : valuationSubringInProof L) :
     push_cast
     rfl
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.KerNeTopDvdPrimePowTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.KerNeTopDvdPrimePowTheory

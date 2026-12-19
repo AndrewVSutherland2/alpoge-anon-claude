@@ -34,30 +34,30 @@ omit [IsAlgClosed K] in
 private theorem ConstXIdentityCondition.topBoxCondition {σ : SubringGenEvalCanData K p} {G} (h : σ.ConstXIdentityCondition G) : Compatible σ.X G :=
   let ⟨_, _, hasImpl, _⟩ := h
   hasImpl.compat
-private theorem existsSubgroupZModExt_3 {l : ℝ≥0} (hl : LogbPrimePrimeCondition p σ.B.m l) :
+private theorem existsSubgroupZModExt_3 {l : ℝ≥0} (hl : IsRoundingGeneric p σ.B.m l) :
     ∃ (T : MetricSpaceCountablePolynomialDep K (eventuallyFixingGL p)) (E : Ext σ.S T) (Φ : ZModTailDistSigData (l • σ.X.topNullCondition E.i) 0), Φ.ValuationCondition E.i ∧
-      T.d.linearMapIff Φ.fromBlocksIdentity = (σ.push E).B.subMembership (BoundedWeight.const l).smulLogbPrime (BoundedWeight.const l).logbPrimeSmul 0 ∧
+      T.d.linearMapIff Φ.fromBlocksIdentity = (σ.push E).B.pointHyperplaneBoxSum (BoundedWeight.const l).roundingDeficit (BoundedWeight.const l).roundingExcess 0 ∧
       ∀ G, σ.ConstXIdentityCondition G → Φ.AtTopCondition_3 (G.topNullCondition E.i) 0 := by
-  obtain ⟨T, E, Φ, good, subMembership⟩ := σ.valuationConditionEqPush hl
+  obtain ⟨T, E, Φ, good, argumentInProof_508⟩ := σ.valuationConditionEqPush hl
   refine ⟨T, E, ?_⟩
   rw [← evalIdentityFinrankBoundEq_2]
-  exact ⟨Φ, good, subMembership, fun G ⟨_, _, hasImpl, le⟩ => σ.finSrc hl hasImpl le E.i Φ good⟩
-theorem matrixBound_221 {l : ℝ≥0} (hl : LogbPrimePrimeCondition p σ.B.m l) :
+  exact ⟨Φ, good, argumentInProof_508, fun G ⟨_, _, hasImpl, le⟩ => σ.finSrc hl hasImpl le E.i Φ good⟩
+theorem matrixBound_221 {l : ℝ≥0} (hl : IsRoundingGeneric p σ.B.m l) :
     ∃ (T : MetricSpaceCountablePolynomialDep K (eventuallyFixingGL p)) (E : Ext σ.S T) (u : T.src.M.F),
-      T.d.linearMapIff u = (σ.push E).B.subMembership (BoundedWeight.const l).logbPrimeSmul (BoundedWeight.const l).smulLogbPrime 0 ∧
+      T.d.linearMapIff u = (σ.push E).B.pointHyperplaneBoxSum (BoundedWeight.const l).roundingExcess (BoundedWeight.const l).roundingDeficit 0 ∧
       (∀ g, T.src.a.smul (valuationEqOne_7 p succSuccInjective g) u = u) ∧ (σ.X.topNullCondition E.i).IsBalancedAt 0 u ∧
       (∀ G, σ.ConstXIdentityCondition G → (G.topNullCondition E.i).IsBalancedAt 1 u) ∧
       ∀ A : σ.S.src.M.Sub Unit,
         (∀ v ψ, coordFunctional p 2 v = 0 → IsNonzeroFinitelySupported p ψ → ψ v ≠ 0 → L2Filtration.PairingsCancelAt (σ.X.F v) (σ.X.H ψ) A) →
         0 ≤ conePairing (L2Filtration.ofLatticeElement (E.i.hom.app Unit A)) u := by
-  obtain ⟨T, E, Φ, good, subMembership, comapBoundZeroLeOneLe⟩ := σ.evalIdentity_3.existsSubgroupZModExt_3 (l := l) (by rwa [SpectralRepresentation.evalIdentityIdentity_19])
+  obtain ⟨T, E, Φ, good, argumentInProof_508, comapBoundZeroLeOneLe⟩ := σ.evalIdentity_3.existsSubgroupZModExt_3 (l := l) (by rwa [SpectralRepresentation.evalIdentityIdentity_19])
   have f_eq : ∀ (G : PointHyperplaneModel σ.S.src.a) i, (G.evalIdentity_3.topNullCondition E.i).f i = (G.topNullCondition E.extFinrankBound.i).h i :=
     fun G i => congrArg E.i.linearMapIff (G.evalIdentityIdentity i)
   have h_eq : ∀ (G : PointHyperplaneModel σ.S.src.a) i, (G.evalIdentity_3.topNullCondition E.i).h i = (G.topNullCondition E.extFinrankBound.i).f i :=
     fun G i => congrArg E.i.linearMapIff (G.evalIdentityIdentity_3 i)
   refine ⟨T.finrankBound (rankLeMinpoly p), E.extFinrankBound, Φ.fromBlocksIdentity, ?_, fun g => ?_, ?_, fun G hG => ?_, fun A hA => ?_⟩
-  · refine subMembership.trans ((boxMidIdentityEq _ _).trans ?_)
-    simp only [SpectralRepresentation.subMembership, SpectralRepresentation.evalIdentityFinrankBoundEq, SpectralRepresentation.evalIdentityIdentity_9]
+  · refine argumentInProof_508.trans ((boxMidIdentityEq _ _).trans ?_)
+    simp only [SpectralRepresentation.pointHyperplaneBoxSum, SpectralRepresentation.evalIdentityFinrankBoundEq, SpectralRepresentation.evalIdentityIdentity_9]
     exact congrArg₂ _ (congrArg E.i'.linearMapIff (evalIdentityIdentity_3 _ 0)) (congrArg E.i'.linearMapIff (evalIdentityIdentity _ 0))
   · exact (congrArg (T.src.a.smul · Φ.fromBlocksIdentity) (rangeEq succSuccInjective g)).trans (Φ.isAlgClosedUnusedSectionVarsEq _)
   · have o := PerfectRingInfiniteTheory.eqOrNeElim (σ.X.evalIdentity_3.topNullCondition E.i) 0
@@ -75,9 +75,9 @@ theorem matrixBound_221 {l : ℝ≥0} (hl : LogbPrimePrimeCondition p σ.B.m l) 
         (PerfectRingSrcTheory.matrixIdentity_268 σ.X hA (valueNeZero_3 0) (by simp)).1, mul_zero]
     · rw [nullConditionEq, matrixIdentity_2, nullConditionEq_3, SubAppZModLeComapData.linearMapIff, SubAppZModLeComapData.linearMapIff, matrixIdentity_20, evalIdentityIdentity_12, (PerfectRingSrcTheory.matrixIdentity_268 σ.X hA hvImpl h₂).2,
         mul_zero]
-theorem appBound {l : ℝ≥0} (hl : LogbPrimePrimeCondition p σ.B.m l) :
+theorem appBound {l : ℝ≥0} (hl : IsRoundingGeneric p σ.B.m l) :
     ∃ (T : MetricSpaceCountablePolynomialDep K (eventuallyFixingGL p)) (E : Ext σ.S T) (Q : SubDegLowFlagData T.src.a),
-      (∀ v ≠ 0, T.d.linearMapIff (Q.F v) = ((σ.push E).B.ofWeight (BoundedWeight.const l).primeLogbPrime).F v) ∧
+      (∀ v ≠ 0, T.d.linearMapIff (Q.F v) = ((σ.push E).B.ofWeight (BoundedWeight.const l).roundUp).F v) ∧
       (p ^ 2 + 1) * radius (Q.F (e p 0)) ^ 2 ≤ matrixInProof_54 (fun s => Q.F (pointVector s)) ^ 2 ∧
       (∀ G, σ.ConstXIdentityCondition G → Q.AtTopCondition_3 (G.topNullCondition E.i)) ∧
       ∀ A : σ.S.src.M.Sub Unit,
@@ -85,13 +85,13 @@ theorem appBound {l : ℝ≥0} (hl : LogbPrimePrimeCondition p σ.B.m l) :
         0 ≤ conePairing (L2Filtration.ofLatticeElement (E.i.hom.app Unit A)) (Q.F (e p 0)) := by
   obtain ⟨T₀, ⟨sh⟩⟩ := logBound_8 succSuccInjective σ.S
   obtain ⟨T₁, E₁, u, mulSumProdUnivTwo, fixed, kX, coverInProof_2, pos⟩ := (σ.push sh.E).matrixBound_221 (l := l) (by rwa [SpectralRepresentation.evalIdentityEq])
-  obtain ⟨T₂, E₂, Φ, good, fromBlocksIdentity, comapBoundZeroLeOneLe⟩ := ((σ.push sh.E).push E₁).existsSubgroupZModExt_3 (l := l)
+  obtain ⟨T₂, E₂, Φ, good, argumentInProof_473, comapBoundZeroLeOneLe⟩ := ((σ.push sh.E).push E₁).existsSubgroupZModExt_3 (l := l)
     (by rwa [SpectralRepresentation.evalIdentityEq, SpectralRepresentation.evalIdentityEq])
   have link : PerfectRingSrcTheory.SrcSubMembershipConstSrcData (((σ.push sh.E).push E₁).push E₂) l Φ (E₂.i.linearMapIff u) := by
-    refine ⟨by rwa [SpectralRepresentation.evalIdentityEq, SpectralRepresentation.evalIdentityEq, SpectralRepresentation.evalIdentityEq], fromBlocksIdentity, ?_, fun g => ?_,
+    refine ⟨by rwa [SpectralRepresentation.evalIdentityEq, SpectralRepresentation.evalIdentityEq, SpectralRepresentation.evalIdentityEq], argumentInProof_473, ?_, fun g => ?_,
       (coneInProof_4 _ _).2 kX⟩
     · refine (E₂.comm u).trans ((congrArg _ mulSumProdUnivTwo).trans ((coneIdentity _ _ _ _).trans ?_))
-      simp only [SpectralRepresentation.subMembership, SpectralRepresentation.evalIdentityFinrankBoundEq]
+      simp only [SpectralRepresentation.pointHyperplaneBoxSum, SpectralRepresentation.evalIdentityFinrankBoundEq]
       rfl
     · exact (E₂.i.zModEq _ u).symm.trans (congrArg _ (fixed g))
   obtain ⟨T, E₃, Q, line, star, hG, hz⟩ := link.appBound
@@ -104,7 +104,7 @@ theorem appBound {l : ℝ≥0} (hl : LogbPrimePrimeCondition p σ.B.m l) :
     have h := hG _ (hPushIdentity_2.push E₂).topBoxCondition (comapBoundZeroLeOneLe _ hPushIdentity_2) ((coneInProof_4 _ _).2 (coverInProof_2 _ (succLeOfLtLtOfNeMem.push sh.E)))
     let j (x : T₀.src.M.F) : T.src.M.F := E₃.i.linearMapIff (E₂.i.linearMapIff (E₁.i.linearMapIff x))
     have move (z) : L2Filtration.PairingsCancelOnSteps (j ((G.topNullCondition sh.E'.i).f 0)) (j ((G.topNullCondition sh.E'.i).h 0)) z =
-        L2Filtration.PairingsCancelOnSteps (j (((G.topNullCondition sh.E.i).finrankBound succSuccInjective).f 0)) (j (((G.topNullCondition sh.E.i).finrankBound succSuccInjective).h 0)) z := by
+        L2Filtration.PairingsCancelOnSteps (j (((G.topNullCondition sh.E.i).reindex succSuccInjective).f 0)) (j (((G.topNullCondition sh.E.i).reindex succSuccInjective).h 0)) z := by
       rw [(sh.comapAlgebraMap_2 G).1, (sh.comapAlgebraMap_2 G).2]
     exact ⟨(move _).mpr h.1, (move _).mpr h.2⟩
   · have hA₀ := sh.appInProof_2 σ.X 1 A hA
@@ -123,10 +123,10 @@ theorem appBound {l : ℝ≥0} (hl : LogbPrimePrimeCondition p σ.B.m l) :
       ((pos A₀ hA₀).trans_eq ((matrixIdentity_20 _ _ _ _).trans (congrArg (conePairing · u) (coneEqApp_2 _ _ A₀))).symm)
     simp only [SubAppZModLeComapData.linearMapIff, coneEqApp_2] at h
     exact h
-theorem existsSubgroupZModExt_2 {l : ℝ≥0} (hl : LogbPrimePrimeCondition p σ.B.m l) :
-    ∃ (T : MetricSpaceCountablePolynomialDep K (eventuallyFixingGL p)) (E : Ext σ.S T) (P : PointHyperplaneModel T.src.a), (σ.push E).SrcCompatAevalIffTgtData P (BoundedWeight.const l).primeLogbPrime ∧
+theorem existsSubgroupZModExt_2 {l : ℝ≥0} (hl : IsRoundingGeneric p σ.B.m l) :
+    ∃ (T : MetricSpaceCountablePolynomialDep K (eventuallyFixingGL p)) (E : Ext σ.S T) (P : PointHyperplaneModel T.src.a), (σ.push E).SrcCompatAevalIffTgtData P (BoundedWeight.const l).roundUp ∧
       ExpSymCondition (l • σ.X.topNullCondition E.i) P ∧ ∀ G, σ.ConstXIdentityCondition G → Compatible (G.topNullCondition E.i) P := by
-  set c : BoundedWeight (p := p) := (BoundedWeight.const l).primeLogbPrime
+  set c : BoundedWeight (p := p) := (BoundedWeight.const l).roundUp
   obtain ⟨T₁, E₁, R, hEvalIdentityAppBound_2, -, hEvalIdentityAppBound, -⟩ := σ.evalIdentity_3.appBound (l := l) (by rwa [SpectralRepresentation.evalIdentityIdentity_19])
   obtain ⟨T, E₂, Q, hStarPos, star, hStarPos_2, pos⟩ := (σ.push E₁.extFinrankBound).appBound (l := l) (by rwa [SpectralRepresentation.evalIdentityEq])
   obtain ⟨Q', hQ'⟩ := PerfectRingSrcTheory.existsSmulEqMean R E₂.i.extFinrankBound
@@ -145,7 +145,7 @@ theorem existsSubgroupZModExt_2 {l : ℝ≥0} (hl : LogbPrimePrimeCondition p σ
     rw [SubDegLowFlagData.AtTopCondition_3, IsBalancedAt, IsBalancedAt, f, PointHyperplaneModel.h, nullConditionEq_3, nullConditionEq_2, ← f, ← PointHyperplaneModel.h, evalIdentityIdentity, evalIdentityIdentity_3] at h
     interval_cases i
     exacts [h.1.symm, h.2.symm]
-  have topInProof : L2Filtration.IsOpposite (Q.F (e p 0)) (Q'.F (e p 0)) :=
+  have argumentInProof_516 : L2Filtration.IsOpposite (Q.F (e p 0)) (Q'.F (e p 0)) :=
     matrixIdentityMatrixBound T.d.toLaxHom (x := Q.F _) (y := Q'.F _)
       ((congrArg₂ L2Filtration.IsOpposite hSrc (hSrc_2 0)).mpr (τ.B.ofWeight c).antipodal)
   have supportIdentity : conePairing (Q.F (e p 0)) (Q'.F (e p 1)) = 0 := by
@@ -154,7 +154,7 @@ theorem existsSubgroupZModExt_2 {l : ℝ≥0} (hl : LogbPrimePrimeCondition p σ
     · rw [matrixIdentity, hQ']
       exact PerfectRingSrcTheory.matrixNonneg_11 Q.mean fun t => pos ((R.F (e p 1)).step t) fun v ψ hvImpl hψ h =>
         PerfectRingSrcTheory.actionSmulEq _ (PerfectRingSrcTheory.subgroupZModEq_2 R) (hSrc_3 _ σ.constXIdentity 1 le_rfl) hvImpl hψ h t
-  obtain ⟨P, hF, hH⟩ := existsIteEqLeft Q Q' topInProof supportIdentity
+  obtain ⟨P, hF, hH⟩ := existsIteEqLeft Q Q' argumentInProof_516 supportIdentity
   have hh : ∀ i, P.h i = Q'.F (e p i) := fun i => by rw [PointHyperplaneModel.h, hH _ (eventuallyGtAtTopMono i), injectiveMonoIdentity]
   have compat : ∀ G, σ.ConstXIdentityCondition G → Compatible (G.topNullCondition (E₁.extFinrankBound.trans E₂).i) P := fun G hG => by
     refine (hQInProof (fun i => hF _) hh (hStarPos_2 _ (hG.push E₁.extFinrankBound)) ?_).symm
@@ -170,17 +170,17 @@ private theorem ConstXIdentityCondition.over {σ τ : SubringGenEvalCanData K p}
     τ.ConstXIdentityCondition (G.topNullCondition E.i) :=
   let ⟨γ, C, hasImpl, le⟩ := h
   ⟨γ, C, o.hasImpl hasImpl, o.X ▸ evalIdentityFinrankBoundEq_2 E.i C σ.X ▸ le.topNullCondition E.i⟩
-private theorem existsExtSrc_2 (l : ℕ → ℝ≥0) (hl : ∀ n, LogbPrimePrimeCondition p σ.B.m (l n)) :
+private theorem existsExtSrc_2 (l : ℕ → ℝ≥0) (hl : ∀ n, IsRoundingGeneric p σ.B.m (l n)) :
     ∃ (s : ℕ → SubringGenEvalCanData K p) (E : ∀ n, Ext (s n).S (s (n + 1)).S) (P : ∀ n, PointHyperplaneModel (s (n + 1)).S.src.a),
-      s 0 = σ ∧ ∀ n, PerfectRingSrcTheory.Over (s n) (s (n + 1)) (E n) ∧ (s (n + 1)).SrcCompatAevalIffTgtData (P n) (BoundedWeight.const (l n)).primeLogbPrime ∧
+      s 0 = σ ∧ ∀ n, PerfectRingSrcTheory.Over (s n) (s (n + 1)) (E n) ∧ (s (n + 1)).SrcCompatAevalIffTgtData (P n) (BoundedWeight.const (l n)).roundUp ∧
         ExpSymCondition (l n • (s (n + 1)).X) (P n) ∧ ∀ G, (s n).ConstXIdentityCondition G → Compatible (G.topNullCondition (E n).i) (P n) := by
   choose T E P hP using fun (n : ℕ) (τ : {τ : SubringGenEvalCanData K p // τ.B.m = σ.B.m}) => τ.1.existsSubgroupZModExt_2 (τ.2 ▸ hl n)
   let s : ℕ → {τ : SubringGenEvalCanData K p // τ.B.m = σ.B.m} :=
     Nat.rec ⟨σ, rfl⟩ fun n τ => ⟨τ.1.push (E n τ), (τ.1.B.evalIdentityEq τ.1.S.tgt.one _).trans τ.2⟩
   exact ⟨fun n => (s n).1, fun n => E n (s n), fun n => P n (s n), rfl, fun n => ⟨PerfectRingSrcTheory.overPush _ _, hP n (s n)⟩⟩
-private theorem existsExtSrc_3 (l : ℕ → ℝ≥0) (hl : ∀ n, LogbPrimePrimeCondition p σ.B.m (l n)) :
+private theorem existsExtSrc_3 (l : ℕ → ℝ≥0) (hl : ∀ n, IsRoundingGeneric p σ.B.m (l n)) :
     ∃ (Ω : SubringGenEvalCanData K p) (E : Ext σ.S Ω.S) (P : ℕ → PointHyperplaneModel Ω.S.src.a), PerfectRingSrcTheory.Over σ Ω E ∧
-      (∀ n, Ω.SrcCompatAevalIffTgtData (P n) (BoundedWeight.const (l n)).primeLogbPrime ∧ ExpSymCondition (l n • Ω.X) (P n)) ∧ ∀ m n, Compatible (P m) (P n) := by
+      (∀ n, Ω.SrcCompatAevalIffTgtData (P n) (BoundedWeight.const (l n)).roundUp ∧ ExpSymCondition (l n • Ω.X) (P n)) ∧ ∀ m n, Compatible (P m) (P n) := by
   obtain ⟨s, E, P, rfl, h⟩ := σ.existsExtSrc_2 l hl
   obtain ⟨Ω, L, lim, comm⟩ := PerfectRingSrcTheory.extIdentity s E fun n => (h n).1
   have succLeOfLtLtOfNeMem : ∀ m n, m + 1 ≤ n → ∃ G, (s n).ConstXIdentityCondition G ∧ G.topNullCondition (L n).i = (P m).topNullCondition (L (m + 1)).i := fun m n hn => by

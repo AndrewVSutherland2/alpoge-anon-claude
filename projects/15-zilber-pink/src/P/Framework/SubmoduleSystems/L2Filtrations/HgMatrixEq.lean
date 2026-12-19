@@ -17,7 +17,7 @@ theorem iSupMonoInfLeInfRightLe {𝔟 limInProof_3 : SaturatedFamily M} (h : �
     𝔟.subInProof_12 g c ≤ limInProof_3.subInProof_12 g c := by
   unfold SaturatedFamily.subInProof_12 SaturatedFamily.oneLeValuation
   exact iSup_mono fun j => inf_le_inf_right _ <| sup_le_sup_right
-    (SubmoduleSystem.Sub.monoIdentity _ (inf_le_inf_right _ (SaturatedFamily.iSupMonoSubmoduleSystemLe_2 h g _))) _
+    (SubmoduleSystem.Sub.monoIdentity _ (inf_le_inf_right _ (SaturatedFamily.truncComap_mono h g _))) _
 
 private theorem coordIdentity_22 {n : ℕ} (A : Fin n → M.Sub Unit) (j : Fin n) :
     (piSubspace A).map (coordImpl K n j) = A j := by
@@ -93,7 +93,7 @@ theorem hzEq_2 (hg : g.det ≠ 0) (𝔟 : SaturatedFamily M) {c c' : TopIntSmulS
   hzSwapIdentityEq (m := 0) (by simp [hz]) (by simp [hz']) hg 𝔟
 
 theorem submonoidEndAevalIffEq (hg : g.det ≠ 0) (𝔟 : SaturatedFamily M) {c : TopIntSmulSubData M} (hz : c.z = 0) : 𝔟.subInProof_12 g c =
-    𝔟.fiber (onePointMatrix g) := by
+    𝔟.fiber (firstRowKernelVector g) := by
   obtain ⟨c₀, h₁, h₂, h₃⟩ : ∃ c₀ : TopIntSmulSubData M, c₀.z = c.z ∧ c₀.z' = c.z' ∧ c₀.R = 0 :=
     ⟨⟨c.z, c.z', 0, c.topInProof, by rw [hz]; exact IsIntegerStepWithin.aevalIff⟩, rfl, rfl, rfl⟩
   rw [hzEq_2 hg 𝔟 (c := c₀) (c' := c) h₁.symm h₂.symm]
@@ -103,7 +103,7 @@ theorem submonoidEndAevalIffEq (hg : g.det ≠ 0) (𝔟 : SaturatedFamily M) {c 
   have t₀' : z'.step 0 = ⊤ := by simpa using hi'.2.1
   have e₀ := arithmeticActionIdentity_23 (M := M) (0 : Fin 1)
   simp only [Fin.val_zero] at e₀
-  have hcell : 𝔟.oneLeValuation g z 0 0 = 𝔟.fiber (onePointMatrix g) := by
+  have hcell : 𝔟.oneLeValuation g z 0 0 = 𝔟.fiber (firstRowKernelVector g) := by
     rw [← SaturatedFamily.coordIdentity 𝔟 hg]
     refine le_antisymm (uLeV fun w hw => ?_) (uLeV fun w hw => ?_)
     · obtain ⟨x, hx, -, hw⟩ := (stepIffAdd (j := ⟨0, by omega⟩)).1 hw
@@ -150,8 +150,8 @@ private theorem existsNeZeroLog_2 {τ : Matrix (Fin 2) (Fin 2) K} (h : τ 0 1 = 
   simp [Matrix.det_fin_two, h] at hτ
   conv_lhs => unfold SaturatedFamily.oneLeValuation
   refine sup_le ?_ le_sup_right
-  have hmono := SaturatedFamily.monotoneGtComapSubmodule 𝔟 ltAddIffPosRight (2 * R + 1)
-  rw [SaturatedFamily.supportMemIdeal, inf_comm, CompleteRankLattice.infLeInfLeftRelBoundEq hmono.directed_le, FiniteMassSubmoduleSystem.submoduleSystemEqSub]
+  have hmono := SaturatedFamily.monotoneGtComap 𝔟 ltAddIffPosRight (2 * R + 1)
+  rw [SaturatedFamily.truncComap, inf_comm, CompleteRankLattice.infLeInfLeftRelBoundEq hmono.directed_le, FiniteMassSubmoduleSystem.submoduleSystemEqSub]
   refine iSup_le fun e => (SubmoduleSystem.Sub.monoIdentity _
       (inf_le_inf_left _ (hmono (Nat.le_add_right e (2 * R + 1))))).trans ?_
   have hE : 2 * R + 1 ≤ e + (2 * R + 1) := Nat.le_add_left _ _
@@ -170,7 +170,7 @@ private theorem existsNeZeroLog_2 {τ : Matrix (Fin 2) (Fin 2) K} (h : τ 0 1 = 
   have hxDImpl : ∀ i :
       Fin (2 * R + 1), a (Fin.castLE hE i) ∈ (z.step (R - i + if (i : ℕ) < j then 1 else 0)).analyticAtIdentity :=
     fun i => by rw [← hx]; exact (iffEquivIdentity _ _).1 hxD i
-  have subMembership : ∀ k i : ℕ, k ≤ i → (R - i + if i < (j : ℕ) then 1 else 0 : ℝ) ≤ R - k + if k <
+  have argumentInProof_508 : ∀ k i : ℕ, k ≤ i → (R - i + if i < (j : ℕ) then 1 else 0 : ℝ) ≤ R - k + if k <
       (j : ℕ) then 1 else 0 := by
     intro k i hki; have : (k : ℝ) ≤ i := Nat.cast_le.2 hki
     split_ifs <;> linarith
@@ -178,15 +178,15 @@ private theorem existsNeZeroLog_2 {τ : Matrix (Fin 2) (Fin 2) K} (h : τ 0 1 = 
       (z.step (R - i + if (i : ℕ) < j then 1 else 0)).analyticAtIdentity := fun i => by
     rw [arithmeticActionEqCastLE hE]; beta_reduce
     refine arithmeticActionMemU_2 hT fun k hk => ?_
-    exact hALe (z.anti (subMembership k i hk)) (hxDImpl ⟨k, lt_of_le_of_lt hk i.2⟩)
+    exact hALe (z.anti (argumentInProof_508 k i hk)) (hxDImpl ⟨k, lt_of_le_of_lt hk i.2⟩)
   have hB : arithmeticAction M.W T a J - c • a J ∈ (z.step (R - j + 1)).analyticAtIdentity := by
     refine arithmeticActionMemU hT fun k hk => ?_
     have hk' : (k : ℕ) < j := hk
     have := hxDImpl ⟨k, by have := j.2; omega⟩
     simp only [hk', ↓reduceIte] at this
     exact hALe (z.anti (by have : (k : ℝ) < j := Nat.cast_lt.2 hk'; linarith)) this
-  have hy : arithmeticAction M.W (trunc K _ _) (arithmeticAction M.W T a) ∈ (𝔟.supportMemIdeal g (2 * R + 1)).1 := by
-    rw [SaturatedFamily.supportMemIdeal]
+  have hy : arithmeticAction M.W (trunc K _ _) (arithmeticAction M.W T a) ∈ (𝔟.truncComap g (2 * R + 1)).1 := by
+    rw [SaturatedFamily.truncComap]
     exact SubmoduleSystem.Sub.iffIffConst.1 (le_iSup (fun e' => ((𝔟.b e').comap (symPowMatrix g e')).map (trunc K _ e'))
       (e + (2 * R + 1))) (SubmoduleSystem.Sub.specIffTop.2 ⟨_, SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction.2 ha, rfl⟩)
   unfold SaturatedFamily.oneLeValuation

@@ -62,11 +62,11 @@ private theorem exists_etaleChart [Fintype Γ] {T₁ : MixedSampleSpace → Γ} 
       entropyFiltration W T₁ = g • entropyFiltration W (submoduleSize I) ∧ (∀ u : W.M.F, IsFixedByStabilizer T₁ u → IsFixedByStabilizer (submoduleSize I) (g⁻¹ • u)) ∧
       ∀ u : W.M.F, IsFixedByStabilizer Z u → IsFixedByStabilizer (submoduleSize J) (g⁻¹ • u) := by
   obtain ⟨B, hB, hZImpl⟩ := IsUniformLocal.rangeIdentity hT h
-  have hZ' : (FamElimInrDepNilData.cardLeMul B.I).LocSetoidCondition (moveVar B.g⁻¹ Z) := by
+  have hZ' : (RenamedBlock.ofFinset B.I).LocSetoidCondition (moveVar B.g⁻¹ Z) := by
     rw [← ExportDependsOnTheory.moveIdentity_10 B]
     exact ExportDependsOnTheory.moveLoc_3 hZImpl _
   obtain ⟨J, hJImpl⟩ := hZ'.1
-  refine ⟨B.g, B.I, J \ B.I, Finset.disjoint_sdiff, by rw [← FamElimInrDepNilData.Is.top hB, FamElimInrDepNilData.topEqSubmoduleSize],
+  refine ⟨B.g, B.I, J \ B.I, Finset.disjoint_sdiff, by rw [← RenamedBlock.Is.top hB, RenamedBlock.topEqSubmoduleSize],
     fun u hu => IsFixedByStabilizer.mono (IsFixedByStabilizer.smul hu _)
       (UnionSdiffOfSubsetDisjointSdiffTheory.submoduleSize_7 (ExportDependsOnTheory.dependsOnInProof_2 ?_)),
     fun u hu => IsFixedByStabilizer.mono (IsFixedByStabilizer.smul hu _) (UnionSdiffOfSubsetDisjointSdiffTheory.submoduleSize_7 (dependsOnIffElimInr.2 ?_))⟩
@@ -109,8 +109,8 @@ theorem monoSubsetUnionRightEq (g : mixedRenamingGroup) {u : W.M.F} (hu : Submod
   rw [submoduleSizeIdentity_19 huJ, submoduleSizeIdentity_19 ((submoduleMatrixIff_4 hkerImpl).1 (IsFixedByStabilizer.smul huJ g)),
     locIdentity_3, isometrySmulLipschitzWithEq, smul_comm g θ, UnionSdiffOfSubsetDisjointSdiffTheory.oneSmulEq_3 hgJ, projEqInProof hkerImpl]
 
-theorem iocIdentity {B : FamElimInrDepNilData} {T : MixedSampleSpace → Γ} (hB : B.Is T) {u : W.M.F} (hu : IsFixedByStabilizer T u) (θ : ℝ≥0) :
-    aevalEqRange W θ u = projFixedByStabilizer T (u ⊞₂ θ • B.existsCharZeroIsAlgClosed W) := by
+theorem iocIdentity {B : RenamedBlock} {T : MixedSampleSpace → Γ} (hB : B.Is T) {u : W.M.F} (hu : IsFixedByStabilizer T u) (θ : ℝ≥0) :
+    aevalEqRange W θ u = projFixedByStabilizer T (u ⊞₂ θ • B.smulNegCoordinateFiltration W) := by
   have hkerImpl : Setoid.ker (moveVar B.g (submoduleSize B.I)) = Setoid.ker T := hB.symm
   have hvImpl : IsFixedByStabilizer (submoduleSize B.I) (B.g⁻¹ • u) := by
     simpa [moveVar, Equiv.Perm.inv_def, Function.comp_assoc] using
@@ -172,8 +172,8 @@ theorem lamSubmoduleIdentity [Fintype Γ] {T₁ : MixedSampleSpace → Γ} {Z : 
   have t₂ : IsFixedByStabilizer (submoduleSize J) v₂ := by simpa only [inv_smul_smul] using hJImpl _ h₂
   have t := submoduleMatrixSubmoduleSize_5 (hfix (d + θ)) t₂
   have hw : (d + θ) • entropyFiltration W (submoduleSize I) ⊞₂ θ • negCoordinateFiltration W I = d • entropyFiltration W (submoduleSize I) := by
-    have e := (IdealIndRenameBindData.addIdentity_25 (submoduleSize_3 I)
-      (show IdealIndRenameBindData (entropyFiltration W (submoduleSize I)) (negCoordinateFiltration W I) 0 by simp [RadialMetricAction.IdealIndRenameBindData]) d θ).2
+    have e := (ConePairingsCancelAt.addIdentity_25 (submoduleSize_3 I)
+      (show ConePairingsCancelAt (entropyFiltration W (submoduleSize I)) (negCoordinateFiltration W I) 0 by simp [RadialMetricAction.ConePairingsCancelAt]) d θ).2
     simpa only [boxMidIdentityEq (0 : W.M.F), boxEqTop] using e
   have hw' : projFixedByStabilizer (submoduleSize I) ((d + θ) • entropyFiltration W (submoduleSize I) ⊞₂ θ • negCoordinateFiltration W I) = d • entropyFiltration W (submoduleSize I) := by
     rw [hw]; exact projEqX (mulActionFixedPoints_2 (submoduleSize I)) (hfix d)

@@ -50,7 +50,7 @@ theorem castSuccEqLast {A : ArithmeticGaussianGeometry} {k : ℕ} (D : BinaryFor
     | cast u => simpa using D.int u
   all_goals first | (intro u; simp) | simp
 
-theorem existsLocSubmodule {Γ : Type} [Fintype Γ] {Z : MixedSampleSpace → Γ} (hZImpl : IsUniformLocal Z) : ∃ B : FamElimInrDepNilData, B.Is Z := by
+theorem existsLocSubmodule {Γ : Type} [Fintype Γ] {Z : MixedSampleSpace → Γ} (hZImpl : IsUniformLocal Z) : ∃ B : RenamedBlock, B.Is Z := by
   have hloc : Loc (fun _ : MixedSampleSpace => ()) := ⟨∅, fun _ _ _ => rfl⟩
   have hind : Indep Z (fun _ : MixedSampleSpace => ()) := by
     refine ⟨hZImpl.1, hloc, fun c z => ?_⟩

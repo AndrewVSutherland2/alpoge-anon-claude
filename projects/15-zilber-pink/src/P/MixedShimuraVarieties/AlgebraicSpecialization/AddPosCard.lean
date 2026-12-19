@@ -27,10 +27,10 @@ theorem condExacts (prodImage : OptimalSubvarieties.ThetaGaloisOrbits.ContainsSp
     (SiegelZilberPink.subgroupRel ⟨⟩) (forAllDataStar ⟨⟩)) (GaloisOrbitLemmas.CardBallCondition.leTransMulIdentity) (impInProof_15) (hcAddBound) (hcSubalgebra) (OptimalSubvarieties.ThetaGaloisOrbits.gramCardAIdentity) (submoduleCondition_4) (prodImage)
 
 theorem addPosCard (n : OptimalSubvarieties.ThetaGaloisOrbits.ContainsSpecialLinearSubCondition) {j : ℕ} (hj : j ≤ 55)
-    (evalEqFderiv : ∀ g M, subringInProof 8 g M → ∀ r R, repEqTop g r M R → OptimalSubvarieties.ThetaGaloisOrbits.ContainsSpecialLinearCharZero_6 g r M (SiegelOptimalBounds.E j R)) :
+    (argumentInProof_463 : ∀ g M, subringInProof 8 g M → ∀ r R, repEqTop g r M R → OptimalSubvarieties.ThetaGaloisOrbits.ContainsSpecialLinearCharZero_6 g r M (SiegelOptimalBounds.E j R)) :
     SubringSubCondition_5 :=
   OptimalSubvarieties.EffectiveLieBounds.rBoundContainsSpecialLinear_2 (submoduleExt_2 ⟨⟩) (submoduleField_4 ⟨⟩) (hscalarSubmoduleField ⟨⟩) (coefficientNormSubgroup_2 ⟨⟩) (boundBoundCoefficientNorm ⟨⟩) (condExacts n).1
     (condExacts n).2.1 (condExacts n).2.2 (OptimalSubvarieties.EffectiveLieBounds.prodIdentityExtTUCondition (submoduleExt_2 ⟨⟩) (coefficientNormIdeal ⟨⟩) (boundBoundCoefficientNorm ⟨⟩) (tUCondition_2 ⟨⟩)
-    (submoduleField_4 ⟨⟩) (submoduleInProof_385 ⟨⟩) (submoduleInProof_444 ⟨⟩) (submoduleInProof_354 ⟨⟩)) hj prodIdentity_5 evalEqFderiv
+    (submoduleField_4 ⟨⟩) (submoduleInProof_385 ⟨⟩) (submoduleInProof_444 ⟨⟩) (submoduleInProof_354 ⟨⟩)) hj prodIdentity_5 argumentInProof_463
 
 end MixedSiegelBounds.J

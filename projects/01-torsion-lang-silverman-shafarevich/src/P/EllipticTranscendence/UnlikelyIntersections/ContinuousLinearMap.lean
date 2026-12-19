@@ -396,7 +396,7 @@ theorem cDistinct_29 (c : ℂ) : ∃ τ : ℍ, JInvariantUnlikelyIntersections.d
   have h4 := tendsto_nhds_unique h1 h2
   norm_num at h4
 
-theorem cDistinct_14 (finsuppStrictBound : ℂ) (hw0 : 0 < finsuppStrictBound.im) (c : ℂ) : ∀ᶠ w in 𝓝[≠] finsuppStrictBound, UnlikelyIntersections.upperHalfPlaneOfComplex w ≠ c := by
+theorem cDistinct_14 (argumentInProof_399 : ℂ) (hw0 : 0 < argumentInProof_399.im) (c : ℂ) : ∀ᶠ w in 𝓝[≠] argumentInProof_399, UnlikelyIntersections.upperHalfPlaneOfComplex w ≠ c := by
   by_contra h
   rw [Filter.not_eventually] at h
   simp only [ne_eq, not_not] at h

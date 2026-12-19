@@ -14,34 +14,34 @@ open scoped Polynomial.Bivariate
 namespace Arithmetic.CurveReduction
 
 section Size
-variable {G : ℕ → ℕ} (hG : ValuationCondition G) {i b g r m : ℕ}
+variable {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b g r m : ℕ}
 include hG
 
 private theorem arithmeticPos (hr : r ≤ G^[i] b) (hm : m ≤ G^[i] b) : r * m + 1 ≤ G^[i + 2] b :=
-  hG.succLeCastSucc (hG.mulLeMax hr hm)
+  hG.succLeCastSucc (hG.mul_le_iterate_succ hr hm)
 
 private theorem powBoundInProof_966 (hr : r ≤ G^[i] b) (hm : m ≤ G^[i] b) : arithmeticInProof_226 r m ≤ G^[i + 3] b :=
-  hG.coordLeWithZero (hG.mulLeMax (hG.subalgebraBound (i := i) (by norm_num)) (arithmeticPos hG hr hm))
+  hG.coordLeWithZero (hG.mul_le_iterate_succ (hG.subalgebraBound (i := i) (by norm_num)) (arithmeticPos hG hr hm))
 
 private theorem powBoundInProof_1319 (hm : m ≤ G^[i] b) : arithmeticInProof_190 m ≤ G^[i + 4] b :=
-  hG.add_memInProof (hG.mulLeMax (hG.subalgebraBound (i := i) (x := 4) (by norm_num)) (hG.up hm (by omega)))
+  hG.add_le_iterate_succ (hG.mul_le_iterate_succ (hG.subalgebraBound (i := i) (x := 4) (by norm_num)) (hG.up hm (by omega)))
     (hG.subalgebraBound (i := i + 1) (x := 2) (by norm_num))
 
 private theorem mulLePow_93 (hg : g ≤ G^[i] b) (hm : m ≤ G^[i] b) : (8 * g - 8) * m ≤ G^[i + 4] b :=
-  hG.mulLeMax (mulLePow_19 hG hg) (hG.up hm (by omega))
+  hG.mul_le_iterate_succ (mulLePow_19 hG hg) (hG.up hm (by omega))
 
 private theorem powBoundInProof_1097 (hg : g ≤ G^[i] b) (hr : r ≤ G^[i] b) (hm : m ≤ G^[i] b) :
     arithmeticInProof_239 g r m ≤ G^[i + 6] b := by
   have h₃ : 3 * m + 2 ≤ G^[i + 4] b :=
-    hG.add_memInProof (hG.mulLeMax (hG.subalgebraBound (i := i) (x := 3) (by norm_num)) (hG.up hm (by omega)))
+    hG.add_le_iterate_succ (hG.mul_le_iterate_succ (hG.subalgebraBound (i := i) (x := 3) (by norm_num)) (hG.up hm (by omega)))
       (hG.subalgebraBound (i := i + 1) (x := 2) (by norm_num))
   have hp : (8 * g - 8) * m * (r * m + 1) ≤ G^[i + 5] b :=
-    hG.mulLeMax (mulLePow_93 hG hg hm) (hG.up (arithmeticPos hG hr hm) (by omega))
-  exact hG.add_memInProof (hG.up h₃ (by omega)) hp
+    hG.mul_le_iterate_succ (mulLePow_93 hG hg hm) (hG.up (arithmeticPos hG hr hm) (by omega))
+  exact hG.add_le_iterate_succ (hG.up h₃ (by omega)) hp
 
 private theorem mulLePow_101 (hg : g ≤ G^[i] b) (hr : r ≤ G^[i] b) (hm : m ≤ G^[i] b) :
     4 * arithmeticInProof_239 g r m ≤ G^[i + 7] b :=
-  hG.mulLeMax (hG.subalgebraBound (i := i + 4) (by norm_num)) (powBoundInProof_1097 hG hg hr hm)
+  hG.mul_le_iterate_succ (hG.subalgebraBound (i := i + 4) (by norm_num)) (powBoundInProof_1097 hG hg hr hm)
 
 private theorem inlInrLePow_3 {Γ : Type} (hg : g ≤ G^[i] b) (hr : r ≤ G^[i] b) (hm : m ≤ G^[i] b)
     (t : ArithmeticCarrier_9 g Γ r m) : inlInr_97 t ≤ G^[i + 7] b := by
@@ -61,8 +61,8 @@ private theorem inlInrLePow_3 {Γ : Type} (hg : g ≤ G^[i] b) (hr : r ≤ G^[i]
     · show arithmeticInProof_190 m ≤ G^[i + 7] b
       exact hG.up (powBoundInProof_1319 hG hm) (by omega)
     · show arithmeticInProof_190 m + (e.1 + 1) * arithmeticInProof_226 r m ≤ G^[i + 7] b
-      exact hG.up (hG.add_memInProof (hG.up (powBoundInProof_1319 hG hm) (by omega))
-        (hG.mulLeMax he (hG.up (powBoundInProof_966 hG hr hm) (by omega)))) (by omega)
+      exact hG.up (hG.add_le_iterate_succ (hG.up (powBoundInProof_1319 hG hm) (by omega))
+        (hG.mul_le_iterate_succ he (hG.up (powBoundInProof_966 hG hr hm) (by omega)))) (by omega)
     · show arithmeticInProof_230 g r m e.1 ≤ G^[i + 7] b
       exact hG.coordLeWithZero (hG.coordLeWithZero (mulLePow_101 hG hg hr hm))
 
@@ -86,7 +86,7 @@ private theorem cardLePow_88 {Γ : Type} (hg : g ≤ G^[i] b) (hΓ : Nat.card Γ
   exact hG.cardLePow_16 (hG.up hA (by omega)) hB
 
 end Size
-theorem basisEqBase {G : ℕ → ℕ} (hG : ValuationCondition G) {i b g : ℕ} (hg : 2 ≤ g) (Γ : Type) [Fintype Γ]
+theorem basisEqBase {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b g : ℕ} (hg : 2 ≤ g) (Γ : Type) [Fintype Γ]
     (base : Fin 2 → Γ) (r m : ℕ) (hm : 0 < m) (hg' : g ≤ G^[i] b) (hΓ : Nat.card Γ ≤ G^[i] b) (hr : r ≤ G^[i] b)
     (hm' : m ≤ G^[i] b) :
     ∃ (mvPowerSeries_2 : Type) (_ : Fintype mvPowerSeries_2) (wt : mvPowerSeries_2 → ℕ) (valuePos_27 : ∀ t, 0 < wt t) (sec : Γ → Fin 3 → mvPowerSeries_2)

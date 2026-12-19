@@ -174,7 +174,7 @@ theorem NumberFieldSizeCondition_3.cardLeFinrank {de c : ℕ} (hde : 2 ≤ de) (
   have maxLeMaxRightMap := bGt hde
   refine h K f T fun x hx => ?_
   obtain ⟨m, n, hmn, a, ha, e⟩ := hT x hx
-  have it : ∀ n, f.arithmeticActionImpl^[n] (homogeneousCoords x) ≠ 0 ∧ hvImpl f (f.arithmeticActionImpl^[n] (homogeneousCoords x)) = (de : ℝ) ^ n * hvImpl f (homogeneousCoords x) := by
+  have it : ∀ n, f.evalVec^[n] (homogeneousCoords x) ≠ 0 ∧ hvImpl f (f.evalVec^[n] (homogeneousCoords x)) = (de : ℝ) ^ n * hvImpl f (homogeneousCoords x) := by
     intro n
     induction n with
     | zero => exact ⟨Pt.valueNeZero_10 x, by simp⟩

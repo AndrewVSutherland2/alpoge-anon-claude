@@ -4,7 +4,7 @@ import P.AbcPolynomialMethod.NullSpaceVanishing.IteratedPreimage
 
 open scoped NNReal BigOperators
 noncomputable section
-namespace Arithmetic.E.ConstantHAbcStatementCondition
+namespace Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial ConstantTuple ConstantTuple.ContainsSpecialLinearNumberField
 
 section Degrees
@@ -46,10 +46,10 @@ private theorem powBoundInProof_390 {n k : ℕ} (hk : 1 ≤ k) {γ : ℕ → ℝ
   omega
 
 theorem powNeZeroCastNeZero_2 : ArithmeticCondition_330 := by
-  intro hH hΦ hR hP h1 hB hN ι κ φ _ _ _ n s k hn _ _ c3Impl ofNatCond _ AevalIdentitySubmoduleSystem J z ρ u g τ γ hJImpl hyp p _
+  intro hH hΦ hR hP h1 hB hN ι κ φ _ _ _ n s k hn _ _ c3Impl ofNatCond _ argumentInProof_169 J z ρ u g τ γ hJImpl hyp p _
   have hk : 1 ≤ k := by omega
   have hp : ((p : ℝ) ^ (n - 1)) ≠ 0 := pow_ne_zero _ (Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero)
-  obtain ⟨hFlag, cardInProof_147, oneLeMulOfOneLeOfOneLe_2⟩ := hN ι κ φ n s k c3Impl hn ofNatCond AevalIdentitySubmoduleSystem J z ρ u g τ γ hJImpl hyp
+  obtain ⟨hFlag, cardInProof_147, oneLeMulOfOneLeOfOneLe_2⟩ := hN ι κ φ n s k c3Impl hn ofNatCond argumentInProof_169 J z ρ u g τ γ hJImpl hyp
   have hτ : ∀ l, 0 ≤ τ l ∧ τ l ≤ 1 / 4 := fun l => ⟨(hFlag l).1, (hyp.1 l).2⟩
   have law := hH ι φ n s k hn τ p (ResidueGeometry.PrimeFieldClosure p)
   have phi := hΦ ι φ n s k hn τ p (ResidueGeometry.PrimeFieldClosure p)
@@ -120,7 +120,7 @@ theorem powNeZeroCastNeZero_2 : ArithmeticCondition_330 := by
       map_add' := fun F G => (law _ 0 F G).2.2.1
       map_smul' := fun c F => (law _ 0 F F).2.2.2.1 c } : _ →ₗ[ResidueGeometry.PrimeFieldClosure p] _) ∘ₗ Φ.toLinearMap), fun _ => Iff.rfl⟩
   obtain ⟨⟨du, -⟩, matrixValuationSubring, -⟩ := (hyp.2.2 i hi).1 f
-  have toLexIdentity : ∀ j ≤ i, null p _ n k (subfieldInProof_49 p n ρ) τ γ (subfieldInProof_33 p n u g) j * submoduleDep p _ _ 1 k ≤ Z := by
+  have argumentInProof_514 : ∀ j ≤ i, null p _ n k (subfieldInProof_49 p n ρ) τ γ (subfieldInProof_33 p n u g) j * submoduleDep p _ _ 1 k ≤ Z := by
     intro j hj
     induction j with
     | zero => exact (Submodule.bot_mul _).le.trans bot_le
@@ -138,7 +138,7 @@ theorem powNeZeroCastNeZero_2 : ArithmeticCondition_330 := by
   have factorialBound : P ∈ Z := by
     refine (?_ : _ ≤ Z) ((Submodule.mem_iInf _).1 hSumMemRange.2 f)
     rw [Submodule.sup_mul, Submodule.sup_mul]
-    refine sup_le (sup_le ?_ ?_) (toLexIdentity i le_rfl) <;> refine Submodule.mul_le.2 fun c hc A hA => ?_
+    refine sup_le (sup_le ?_ ?_) (argumentInProof_514 i le_rfl) <;> refine Submodule.mul_le.2 fun c hc A hA => ?_
     · obtain ⟨t, rfl⟩ := Submodule.mem_span_singleton.1 hc
       rw [smul_mul_assoc]
       exact Z.smul_mem t ((hZImpl _).2 (mul_le_mul' s1 le_rfl (mvPolynomialIffValuation i hi f du matrixValuationSubring A hA).2))
@@ -167,4 +167,4 @@ theorem powNeZeroCastNeZero_2 : ArithmeticCondition_330 := by
       (depBound_3 (by linarith) (mulMemDep derivationSubmodule hβ))
   · exact Submodule.mul_mem_mul (s1 (Submodule.mem_sup_right hb)) (depBound_3 (by linarith) (mulMemDep derivationSubmodule hγ))
 
-end Arithmetic.E.ConstantHAbcStatementCondition
+end Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget

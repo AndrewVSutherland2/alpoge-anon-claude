@@ -20,7 +20,7 @@ theorem algebraMapIdentity_62 {z : C.R →+* AlgebraicNumbers} (h : P.left = aev
     exact Over.w P
   exact ⟨⟨z, RingHom.congr_fun (fEqG_5 h1)⟩, h, fun _ => rfl⟩
 
-theorem InlCondition.isomorphicImpl (h : InlCondition C P w) (h' : InlCondition C P w') : w = w' :=
+theorem InlCondition.unique (h : InlCondition C P w) (h' : InlCondition C P w') : w = w' :=
   AlgHom.coe_ringHom_injective (wIdentity_12 C.ι (h.symm.trans h'))
 
 theorem InlCondition.eq (h : InlCondition C P w) (h' : InlCondition C P' w') (e : ∀ l, w (C.x l) = w' (C.x l)) : P = P' := by

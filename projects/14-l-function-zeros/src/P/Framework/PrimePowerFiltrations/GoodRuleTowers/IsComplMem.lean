@@ -19,7 +19,7 @@ private theorem addIdentity_358 {a b : L} (h : Disjoint a b) : val (a ⊔ b) = v
   have := RealValuedLattice.val_sup_add_val_inf a b
   rwa [h.eq_bot, CompleteRankLattice.val_bot, add_zero] at this
 
-private theorem bMemK (closed : RealValuedLattice.isAlgClosedIsLocalRing (K : Set L) ⊆ K) {a : ℕ → L} {b : L}
+private theorem bMemK (closed : RealValuedLattice.rankClosure (K : Set L) ⊆ K) {a : ℕ → L} {b : L}
     (ha : ∀ n, a n ∈ K) (hd : ∀ n, RealValuedLattice.rankDistance b (a n) ≤ |val (a n) - val b|)
     (t : Tendsto (fun n => val (a n)) atTop (𝓝 (val b))) : b ∈ K :=
   closed fun ε hε =>
@@ -77,7 +77,7 @@ theorem degreeOfLeN (h : SublatticeMemMemIsComplData K e e') (g : SublatticeMemM
 theorem submoduleEqTop (h : SublatticeMemMemIsComplData K e e') (g : SublatticeMemMemIsComplData K f f') : SublatticeMemMemIsComplData K (e ⊔ f) (e' ⊓ f') :=
   (h.symm.degreeOfLeN g.symm).symm
 
-theorem antiAntitone (closed : RealValuedLattice.isAlgClosedIsLocalRing (K : Set L) ⊆ K) {e e' : ℕ → L} (h : ∀ n, SublatticeMemMemIsComplData K (e n) (e' n))
+theorem antiAntitone (closed : RealValuedLattice.rankClosure (K : Set L) ⊆ K) {e e' : ℕ → L} (h : ∀ n, SublatticeMemMemIsComplData K (e n) (e' n))
     (mono : Monotone e) : SublatticeMemMemIsComplData K (⨆ n, e n) (⨅ n, e' n) := by
   have hAddEqZero : Antitone e' := fun m n hmn => (h m).normLeSingle (h n) (mono hmn)
   have disjointSpan : Disjoint (⨆ n, e n) (⨅ n, e' n) := by
@@ -104,14 +104,14 @@ def sublatticeInProof (K : Sublattice L) : Sublattice L where
   supClosed' := fun _ ⟨_, ha⟩ _ ⟨_, hb⟩ => ⟨_, ha.submoduleEqTop hb⟩
   infClosed' := fun _ ⟨_, ha⟩ _ ⟨_, hb⟩ => ⟨_, ha.degreeOfLeN hb⟩
 
-theorem sublatticeMembership (closed : RealValuedLattice.isAlgClosedIsLocalRing (K : Set L) ⊆ K) {e : ℕ → L} (h : ∀ n, e n ∈ sublatticeInProof K)
+theorem sublatticeMembership (closed : RealValuedLattice.rankClosure (K : Set L) ⊆ K) {e : ℕ → L} (h : ∀ n, e n ∈ sublatticeInProof K)
     (anti : Antitone e) : ⨅ n, e n ∈ sublatticeInProof K := by
   choose c hc using h
   exact ⟨_, (SublatticeMemMemIsComplData.antiAntitone closed (fun n => (hc n).symm)
     fun m n hmn => (hc n).normLeSingle (hc m) (anti hmn)).symm⟩
 
 theorem sublatticeInProof_3.{u} {L : Type u} [CompleteRankLattice L] {K : Sublattice L} (hb : ⊥ ∈ K)
-    (ht : ⊤ ∈ K) (closed : RealValuedLattice.isAlgClosedIsLocalRing (K : Set L) ⊆ K) :
+    (ht : ⊤ ∈ K) (closed : RealValuedLattice.rankClosure (K : Set L) ⊆ K) :
     ∃ (Ω : Type u) (_ : MeasurableSpace Ω) (C : MeasurableSpaceMeasureFinCellData Ω L),
       (∀ e ∈ sublatticeInProof K, ∃ E, MeasurableSet E ∧ C.cell E = e) ∧ ∀ S ∈ K, C.MeasurableSetCellCondition S := by
   let _ : BoundedOrder (sublatticeInProof K) :=

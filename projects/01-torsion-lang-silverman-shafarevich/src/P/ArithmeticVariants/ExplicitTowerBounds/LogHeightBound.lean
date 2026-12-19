@@ -1,7 +1,7 @@
 import P.ArithmeticVariants.ExplicitTowerBounds.MvPolynomial
 
 noncomputable section
-namespace Arithmetic.PointsImpl.MvPolynomialCardCondition_8
+namespace Arithmetic.ExplicitTowerBounds.MvPolynomialCardCondition_8
 open AbcStatement NumberField Height MvPolynomial Module Arithmetic.V.EffectiveForm
 open Arithmetic.V.BoundedDegreeImpl (mvPolynomialInProof_150 mvPolynomialIsHomogeneous_4 evalIdentity_43
   maxLeFinrank)
@@ -68,7 +68,7 @@ theorem logHeightBound_60 {τ : Type} [Fintype τ] (w : τ → F) {g : ℕ}
     · exact mvPolynomialLePow_6 ha
     · exact mvPolynomialLePow_6 hb
   have hB := maxLeFinrank (F := F) h (one_le_pow₀ one_le_two) hsum
-  have differentiableOnEqExp : Real.log (max (mulHeightBound fun j => map (Int.castRingHom F) (h j)) 1) ≤
+  have argumentInProof_397 : Real.log (max (mulHeightBound fun j => map (Int.castRingHom F) (h j)) 1) ≤
       finrank ℚ F * (g * Real.log 2) := by
     calc _ ≤ Real.log (((2 : ℝ) ^ g) ^ finrank ℚ F) := Real.log_le_log (by positivity) hB
       _ = finrank ℚ F * (g * Real.log 2) := by rw [Real.log_pow, Real.log_pow]
@@ -78,4 +78,4 @@ theorem logHeightBound_60 {τ : Type} [Fintype τ] (w : τ → F) {g : ℕ}
 
 end HyperbolicUniformPointsCondition
 
-end Arithmetic.PointsImpl.MvPolynomialCardCondition_8
+end Arithmetic.ExplicitTowerBounds.MvPolynomialCardCondition_8

@@ -55,7 +55,7 @@ theorem mEqPowIdentity {R : Type} [Zero R] {m n : ℕ} {M : Matrix (Fin (m + m))
   exacts [h false false a b, h false true a b, h true false a b, h true true a b]
 theorem submatrixIdentityEq (A B : Pt (g + r)) : rankLeMinpoly (boundedDegreeMembership A B) = powIdentity_2 (rankLeMinpoly A) (rankLeMinpoly B) := mEqPowIdentity fun i j a b => by
   rw [rankLeMinpoly, submatrix_apply, ← castAddIdentity_3, ← castAddIdentity_3, condIdentity_3]; cases j <;> rfl
-theorem morGtToRowsEq {A B : Pt (g + r)} (hA : A ∈ detEqUniv g r) (hB : B ∈ detEqUniv g r) : ssImpl (boundedDegreeMembership A B) = powIdentity_2 (ssImpl A) (ssImpl B) := by
+theorem morGtToRowsEq {A B : Pt (g + r)} (hA : A ∈ upperLeftSiegelDomain g r) (hB : B ∈ upperLeftSiegelDomain g r) : ssImpl (boundedDegreeMembership A B) = powIdentity_2 (ssImpl A) (ssImpl B) := by
   have e1 : zzImpl (boundedDegreeMembership A B) = powIdentity_2 (zzImpl A) (zzImpl B) := mEqPowIdentity fun i j a b => by
     rw [zzImpl, submatrix_apply, ← castAddIdentity_3, ← natAddIdentity_7, condIdentity_3]; cases j <;> rfl
   have e2 : (boundedDegreeMembership A B).submatrix (Fin.natAdd (g + g)) (Fin.natAdd (g + g)) =
@@ -109,7 +109,7 @@ theorem analyticAtMatrixGt {G G' : ℕ} (ι : Fin G' → Fin G) (w : submoduleIn
 theorem mapsToMatrixGt {G G' : ℕ} {ι : Fin G' → Fin G} (hι : Function.Injective ι) : Set.MapsTo (matrixGt_13 ι) (submoduleInProof_11 G) (submoduleInProof_11 G') :=
   fun w hw => by show sym _ ∈ pNeEval G'; rw [symIdentity_24]; exact submatrixMembership hι hw
 theorem continuousSym {G : ℕ} : Continuous (sym : submoduleInProof_9 G → Pt G) := (submoduleInProof_100 G).continuous_of_finiteDimensional
-def zMod_14 (lam : ℝ) (w : submoduleInProof_9 (g + r)) : submoduleInProof_9 (g + r) := w + isTranscendenceBasisEqTrdeg (distBound_6 g (((lam : ℂ) * I) • (1 : Pt r)))
+def zMod_14 (lam : ℝ) (w : submoduleInProof_9 (g + r)) : submoduleInProof_9 (g + r) := w + isTranscendenceBasisEqTrdeg (lowerRightBlock g (((lam : ℂ) * I) • (1 : Pt r)))
 theorem symEqLam (lam : ℝ) (w : submoduleInProof_9 (g + r)) : sym (zMod_14 lam w) = up lam (sym w) :=
   ((submoduleInProof_100 _).map_add _ _).trans (congrArg (sym w + ·) (symIdentity_2 (distBoundIsSymm (isSymmInProof_6 _))))
 

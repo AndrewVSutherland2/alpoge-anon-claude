@@ -21,7 +21,7 @@ private theorem powBoundInProof_1229 (hS : MatrixCastAddCondition) (d n : ℕ)
     arithmeticInProof_49 d n R a ≤ arithmeticInProof_42 d n a ^ 2 := by
   have hbound := hS d n R 1 a
     (fun p _ q _ => ncardLeOne (forward p q) fun submoduleInProof_2 h => hMap_320 p q submoduleInProof_2.1 submoduleInProof_2.2 h.2.2)
-    (fun r _ s _ => ncardLeOne (backward r s) fun natDegreeEqEval h => hMap_319 natDegreeEqEval.1 natDegreeEqEval.2 r s h.2.2)
+    (fun r _ s _ => ncardLeOne (backward r s) fun argumentInProof_493 h => hMap_319 argumentInProof_493.1 argumentInProof_493.2 r s h.2.2)
   simpa using hbound
 
 end SubalgebraIsIntegrallyClosed

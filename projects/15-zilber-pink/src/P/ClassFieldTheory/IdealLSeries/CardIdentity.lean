@@ -6,7 +6,7 @@ import P.ClassFieldTheory.IdealLSeries.IdealAbsNorm
 import P.ClassFieldTheory.IdealLSeries.HeightOneSpectrum
 import P.ClassFieldTheory.IdealLSeries.FiniteUnivEqCard2
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace IicPrimeCardCondition
 
 open NumberField IsDedekindDomain
@@ -116,4 +116,4 @@ theorem cardIdentity_114 (hr : NumberFieldIsGaloisCondition) (hab : ∀ a b : Ga
 end
 
 end IicPrimeCardCondition
-end DeductionImpl
+end ClassFieldTheory

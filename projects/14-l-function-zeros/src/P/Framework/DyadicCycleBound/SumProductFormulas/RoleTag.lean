@@ -44,8 +44,8 @@ def submoduleInProof_110 (role : Q × N → J ⊕ (submoduleSubmonoidEnd → F))
   (role (p.1, p.2.1)).elim (fun j => Sum.elim (tag j) (val j) p.2.2) fun t => Sum.elim t (tb t) p.2.2
 
 lemma deductionEqTag [Fintype J] [Fintype Q] (h : RoleSubmoduleInlRoleData role) (tb : (submoduleSubmonoidEnd → F) → Kv → F) (tag : J → submoduleSubmonoidEnd → F)
-    (val : J → Kv → F) : ∏ q, DeductionImpl (fun p => submoduleInProof_110 role tb tag val (q, p)) = ∏ j, adjoinEqTop (val j = tb (tag j)) := by
-  simp only [DeductionImpl, prodIdentity]
+    (val : J → Kv → F) : ∏ q, functionalDependenceIndicator (fun p => submoduleInProof_110 role tb tag val (q, p)) = ∏ j, adjoinEqTop (val j = tb (tag j)) := by
+  simp only [functionalDependenceIndicator, prodIdentity]
   refine propextExactsEq ⟨fun hc j => ?_, fun hvImpl q n n' ht k => ?_⟩
   · obtain ⟨⟨q, n⟩, hn⟩ := h.subInProof j
     obtain ⟨n', hn'⟩ := h.matrixEqAeval q (tag j)
@@ -143,9 +143,9 @@ def rangeBiUnion (role : Q × N → J ⊕ (submoduleSubmonoidEnd → F)) (e : su
   submoduleInProof_110 role (mvPolynomialEqAeval_3 e β) (subInProof_69 e y) fun j k => y (.inr (.inr (j, .inr k)))
 
 lemma inlGtEqSubmodule (h : RoleSubmoduleInlRoleData role) (e : submoduleInProof_38 ⊕ snocLast i d ↪ submoduleSubmonoidEnd) (β : (submoduleInProof_38 → F) → (snocLast i d → F) → SignType) (x : J × submoduleInProof_38 → F) :
-    ∑ u : roleInProof J i d → F, inlGt (Sum.elim x u) * ∏ q, DeductionImpl (fun p => rangeBiUnion role e β (Sum.elim x u) (q, p)) =
+    ∑ u : roleInProof J i d → F, inlGt (Sum.elim x u) * ∏ q, functionalDependenceIndicator (fun p => rangeBiUnion role e β (Sum.elim x u) (q, p)) =
       ∏ j, ∑ φ, submoduleInProof_37 φ * (β (fun k => x (j, k)) φ : submoduleInProof_3) := by
-  have hc : ∀ y : (J × submoduleInProof_38) ⊕ roleInProof J i d → F, ∏ q, DeductionImpl (fun p => rangeBiUnion role e β y (q, p)) =
+  have hc : ∀ y : (J × submoduleInProof_38) ⊕ roleInProof J i d → F, ∏ q, functionalDependenceIndicator (fun p => rangeBiUnion role e β y (q, p)) =
       ∏ j, adjoinEqTop ((fun k => y (.inr (.inr (j, .inr k)))) =
         encodeBound_2 (β (fun k => y (.inl (j, k))) fun a => y (.inr (.inr (j, .inl a))))) := by
     intro y
@@ -213,7 +213,7 @@ theorem pre [V : Val] {frameInProof : Frame} {T i c h D₁ m d k W : ℕ} {J sub
     intro z
     simp only [submoduleInProof_148, ← Finset.prod_mul_distrib]
     rw [sumIdentity_8 (fun g (u : roleInProof J i d → F) =>
-      inlGt (Sum.elim (z g) u) * ∏ q, DeductionImpl fun p => rangeBiUnion role e β (Sum.elim (z g) u) (q, p))]
+      inlGt (Sum.elim (z g) u) * ∏ q, functionalDependenceIndicator fun p => rangeBiUnion role e β (Sum.elim (z g) u) (q, p))]
     exact Finset.prod_congr rfl fun g _ => inlGtEqSubmodule hTwoIdentity e β (z g)
   refine ⟨roleInProof J i d, inferInstance, fun y => ∏ g, inlGt (y g), fun y => rangeBiUnion role e β y, hS,
     (StarCastGtCondition.detLog (I := Unit) (T := T) (submoduleGtInlGt (J := J) (submoduleInProof_38 := submoduleInProof_38) hV)).mono ?_ le_rfl fun _ _ => rfl, hL,

@@ -47,7 +47,7 @@ private theorem natDegreeLeCoeff_6 {p : F[X]} {a k : ℕ} {h : ℝ} (hh : 0 ≤ 
 
 end PairFilterLogUpdateCommData
 
-private theorem powBoundInProof_1942 {G : ℕ → ℕ} (hAlgebraMapIdentity_8 : ValuationConditionJumpCondition) (hG : ValuationCondition G) (g : ℕ) :
+private theorem powBoundInProof_1942 {G : ℕ → ℕ} (hAlgebraMapIdentity_8 : GrowthIterationLaws) (hG : IsGrowthFunction G) (g : ℕ) :
     (g + 2) ^ 50 ≤ G^[3] g := by
   obtain ⟨hlt, -, -, -, hclos, -⟩ := hAlgebraMapIdentity_8 G hG
   have h2 : G^[2] g = G (G g) := by simp [Function.iterate_succ_apply']

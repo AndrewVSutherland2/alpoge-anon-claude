@@ -39,21 +39,21 @@ theorem existsCharZeroIsAlgClosed_4 (h1 : colIdentityMemValuationSubring) (hS : 
   have mvPolynomialBound_4 : ∀ i, c i ≤ 2 ^ X := fun i => boundedDegree_13 (hc i).2 (by omega)
   have c0 : (c 0 : L) ≠ 0 := Nat.cast_ne_zero.2 (hc 0).1.ne'
   have hValueNonneg_32 : (c 0 : F) ≠ 0 := Nat.cast_ne_zero.2 (hc 0).1.ne'
-  obtain ⟨w, finsuppStrictBound, w1Impl⟩ : ∃ w : Fin (m + 1) → L, w 0 = 0 ∧ ∀ j : Fin m, c 0 * w j.succ = finiteIndexInProof j :=
+  obtain ⟨w, argumentInProof_399, w1Impl⟩ : ∃ w : Fin (m + 1) → L, w 0 = 0 ∧ ∀ j : Fin m, c 0 * w j.succ = finiteIndexInProof j :=
     ⟨Fin.cons 0 fun j => finiteIndexInProof j / c 0, rfl, fun j => mul_div_cancel₀ _ c0⟩
   have hValuePos_28 : 0 < N * c 0 := Nat.mul_pos M.pos (hc 0).1
   have hν := spanLeCard_2 M.le (mvPolynomialBound_4 0)
-  have hw : ∀ i, PowLePowRightOneLeTwoCondition T ((N * c 0 : ℕ) * w i) (X + X) := Fin.cases (by rw [finsuppStrictBound, mul_zero]; exact zeroLeSubringClass) fun j => by
+  have hw : ∀ i, PowLePowRightOneLeTwoCondition T ((N * c 0 : ℕ) * w i) (X + X) := Fin.cases (by rw [argumentInProof_399, mul_zero]; exact zeroLeSubringClass) fun j => by
     rw [Nat.cast_mul, mul_assoc, w1Impl]; exact monoLeRfl (M.hs j) (Nat.le_add_right _ _)
   have mvPolynomialEqEval_3 : ∀ i, w i ∈ subringInProof_12 T := fun i => aMembership_10 hValuePos_28 (hw i).aMembership
-  have valuationLePow_2 : ∀ i, val ev (w i) + c i * (S 0 / c 0) = S i := Fin.cases (by rw [finsuppStrictBound, valueEqZero_2]; field_simp; simp) fun j => by
+  have valuationLePow_2 : ∀ i, val ev (w i) + c i * (S 0 / c 0) = S i := Fin.cases (by rw [argumentInProof_399, valueEqZero_2]; field_simp; simp) fun j => by
     have := M.optionEquivLeftEqAeval j
     rw [← w1Impl, algebraMapInProof_2 ev (natCast_mem _ _) (mvPolynomialEqEval_3 _), padicValNatIdentity] at this
     field_simp
     linear_combination this
   obtain ⟨p, pm, pd, pc, valuationLtOne_3⟩ := monicIffEval w (s := 0) nd lc inlInr_2 (by simp)
   simp only [map_zero, Polynomial.coeff_zero, sub_zero] at pc
-  obtain ⟨t, logBound_4, ht, wittVector_6⟩ := (h0 σ L T M.basis F).2 ev p (S 0 / c 0) pm
+  obtain ⟨t, logBound_4, ht, argumentInProof_524⟩ := (h0 σ L T M.basis F).2 ev p (S 0 / c 0) pm
     (fun k => pc k ▸ mul_mem (aevalMemAdjoin _ mvPolynomialEqEval_3 _) (subringMembership_4 T _)) (by
       have a := hInlInrDetLaw F (fun i => val ev (w i)) (S 0 / c 0)
       simp only [valuationLePow_2] at a
@@ -76,19 +76,19 @@ theorem existsCharZeroIsAlgClosed_4 (h1 : colIdentityMemValuationSubring) (hS : 
     rw [e1]
     exact monoLeRfl (monoLeSucc_2 (Y := rtImpl (X + X) + (X + X) * (X + X) + 4 * X) (monoLeRfl (monoLeRfl_2 (natCastMono hA) (hw i)) (by omega))
       (monoLeRfl (monoLeRfl_2 (natCastMono (spanLeCard_2 hν (mvPolynomialBound_4 i))) hr) (by omega))) (by omega)
-  · rw [addNePadicValRat ev (mvPolynomialEqEval_3 i) (mul_mem (natCast_mem _ _) logBound_4), algebraMapInProof_2 ev (natCast_mem _ _) logBound_4, padicValNatIdentity, wittVector_6, valuationLePow_2]
+  · rw [addNePadicValRat ev (mvPolynomialEqEval_3 i) (mul_mem (natCast_mem _ _) logBound_4), algebraMapInProof_2 ev (natCast_mem _ _) logBound_4, padicValNatIdentity, argumentInProof_524, valuationLePow_2]
   · obtain ⟨G, hG, hDLeG⟩ := M.poly j
     have x2Impl : (X + 1 + 1) * X = X * X + 2 * X := by ring
     refine ⟨_, matrixInProof_46 (matrixAeval_6 hG fun i => matrixEqAeval_3 (mvPolynomialBound_4 0) (mvPolynomialBound_4 i.succ) i.succ 0) (by omega), ?_⟩
     rw [comp_aeval_apply, ← hDLeG]
     congr 2
     funext i
-    simp [finsuppStrictBound, ← w1Impl]
+    simp [argumentInProof_399, ← w1Impl]
     ring
   · have al : Algebra.IsAlgebraic (submoduleMatrix_5 T) L := M.basis.isAlgebraic_field
     have := finiteDimensionalIntermediateField_2 (K := submoduleMatrix_5 T) finiteIndexInProof
     have heightOneSpectrum_37 : ∀ i, w i ∈ IntermediateField.adjoin (submoduleMatrix_5 T) (Set.range finiteIndexInProof) :=
-      Fin.cases (finsuppStrictBound ▸ zero_mem _) fun j => by
+      Fin.cases (argumentInProof_399 ▸ zero_mem _) fun j => by
         rw [eq_div_of_mul_eq c0 ((mul_comm _ _).trans (w1Impl j))]
         exact div_mem (IntermediateField.subset_adjoin _ _ ⟨j, rfl⟩) (natCast_mem _ _)
     have r1 := finiteDimensionalLePow (K := IntermediateField.adjoin (submoduleMatrix_5 T) (Set.range finiteIndexInProof)) pm.ne_zero (fun k => by
@@ -108,8 +108,8 @@ theorem subringLeModel_2 (h1 : colIdentityMemValuationSubring) (hS : MvPolynomia
   intro m
   induction m with
   | zero =>
-    refine fun C => ⟨1, by simp, fun F _ _ _ S P BinaryPolynomialImpl => ?_⟩
-    obtain ⟨L, _, _, _, T, ev, M⟩ := specIdentity h0 S (Z := P ^ C) BinaryPolynomialImpl fun f _ hf => by
+    refine fun C => ⟨1, by simp, fun F _ _ _ S P argumentInProof_136 => ?_⟩
+    obtain ⟨L, _, _, _, T, ev, M⟩ := specIdentity h0 S (Z := P ^ C) argumentInProof_136 fun f _ hf => by
       rw [eq_C_of_isEmpty f] at hf ⊢
       rw [show f.coeff 0 = 0 by simpa using hf, map_zero]
     exact ⟨0, P, L, _, _, inferInstance, T, T, ev, 1, le_rfl, le_rfl, by simp, M⟩
@@ -118,16 +118,16 @@ theorem subringLeModel_2 (h1 : colIdentityMemValuationSubring) (hS : MvPolynomia
     obtain ⟨C', b₁, ih⟩ := ih (e * C)
     have toKInProof : SiegelOptimalBounds.addSubgroupInProof_6 C fun P => P ^ C := fun _ _ => le_rfl
     obtain ⟨a, e₁, ha⟩ := SiegelOptimalBounds.addSubgroupInProof_6.ex <| (((toKInProof.add (SiegelOptimalBounds.addSubgroupInProof_6.const 2)).mul toKInProof).add toKInProof).add SiegelOptimalBounds.addSubgroupInProof_6.idImpl
-    refine ⟨a * C' * e + 1, addLePow_201 b₀ (by omega) b₁, fun F _ _ _ S P BinaryPolynomialImpl => ?_⟩
+    refine ⟨a * C' * e + 1, addLePow_201 b₀ (by omega) b₁, fun F _ _ _ S P argumentInProof_136 => ?_⟩
     clear e₁ b₁
     by_cases h : Indep S (P ^ C)
-    · obtain ⟨L, _, _, _, T, ev, M⟩ := specIdentity h0 S BinaryPolynomialImpl h
+    · obtain ⟨L, _, _, _, T, ev, M⟩ := specIdentity h0 S argumentInProof_136 h
       exact ⟨m + 1, P, L, _, _, inferInstance, T, T, ev, 1, le_rfl, le_rfl, Nat.le_self_pow (by omega) P, M⟩
     unfold Indep at h
     push Not at h
     obtain ⟨f, hf, e0, pairIdentity⟩ := h
     obtain ⟨S', st⟩ := st m F S f _ pairIdentity hf e0
-    have ha : (P ^ C + 2) * P ^ C + P ^ C + P ≤ P ^ a := ha P BinaryPolynomialImpl
+    have ha : (P ^ C + 2) * P ^ C + P ^ C + P ≤ P ^ a := ha P argumentInProof_136
     obtain ⟨r, X, L, _, _, _, T, finiteIndexInProof, ev, N, zMod_10, argInProof_3, hMulEqZero_9, M⟩ := ih F S' (P ^ a) (by omega)
     obtain ⟨hInterOfIsOpenLeft, ξ, N', M'⟩ := st _ L T finiteIndexInProof ev N X _ (by omega) (by omega) M
     rw [pow_mul] at M'
@@ -147,9 +147,9 @@ theorem polynomialIdentityRepeat_2 (h1 : colIdentityMemValuationSubring) (hS : M
       | with_reducible apply SiegelOptimalBounds.Le.add
       | with_reducible apply SiegelOptimalBounds.Le.mul
       | with_reducible apply SiegelOptimalBounds.Le.pow
-      | with_reducible apply SiegelOptimalBounds.Le.primrecGtFactorial
+      | with_reducible apply SiegelOptimalBounds.Le.factorial
       | with_reducible apply SiegelOptimalBounds.Le.max
-      | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.primeLogbPrime
+      | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.natCeil
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.ofRealIdentity_3
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.add
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mul
@@ -157,8 +157,8 @@ theorem polynomialIdentityRepeat_2 (h1 : colIdentityMemValuationSubring) (hS : M
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.max
       | with_reducible apply SiegelOptimalBounds.Le.cardInProof_31
       | with_reducible apply SiegelOptimalBounds.Le.cardInProof_26
-      | (apply SiegelOptimalBounds.Le.mvPolynomialOfNat; decide)
-      | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mvPolynomialOfNat; norm_num; done)), h⟩
+      | (apply SiegelOptimalBounds.Le.of_le_65536'; decide)
+      | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.of_abs_le_65536'; norm_num; done)), h⟩
 end SiegelModularVarieties.IntegralClosureBounds.hMap_9
 end
 
@@ -187,9 +187,9 @@ theorem specMatrixLog (p1 : colIdentityMemValuationSubring) (sh : MvPolynomialTo
       | with_reducible apply SiegelOptimalBounds.Le.add
       | with_reducible apply SiegelOptimalBounds.Le.mul
       | with_reducible apply SiegelOptimalBounds.Le.pow
-      | with_reducible apply SiegelOptimalBounds.Le.primrecGtFactorial
+      | with_reducible apply SiegelOptimalBounds.Le.factorial
       | with_reducible apply SiegelOptimalBounds.Le.max
-      | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.primeLogbPrime
+      | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.natCeil
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.ofRealIdentity_3
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.add
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mul
@@ -197,8 +197,8 @@ theorem specMatrixLog (p1 : colIdentityMemValuationSubring) (sh : MvPolynomialTo
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.max
       | with_reducible apply SiegelOptimalBounds.Le.cardInProof_31
       | with_reducible apply SiegelOptimalBounds.Le.cardInProof_26
-      | (apply SiegelOptimalBounds.Le.mvPolynomialOfNat; decide)
-      | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mvPolynomialOfNat; norm_num; done))
+      | (apply SiegelOptimalBounds.Le.of_le_65536'; decide)
+      | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.of_abs_le_65536'; norm_num; done))
   rw [SiegelOptimalBounds.addIdentity_3] at b₁
   refine ⟨C' * c, (by
     have b0Impl := fun j => SiegelOptimalBounds.Le.subInProof_2 (j := j) (SiegelOptimalBounds.cardLeMinpoly 4 b₀)
@@ -210,9 +210,9 @@ theorem specMatrixLog (p1 : colIdentityMemValuationSubring) (sh : MvPolynomialTo
       | with_reducible apply SiegelOptimalBounds.Le.add
       | with_reducible apply SiegelOptimalBounds.Le.mul
       | with_reducible apply SiegelOptimalBounds.Le.pow
-      | with_reducible apply SiegelOptimalBounds.Le.primrecGtFactorial
+      | with_reducible apply SiegelOptimalBounds.Le.factorial
       | with_reducible apply SiegelOptimalBounds.Le.max
-      | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.primeLogbPrime
+      | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.natCeil
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.ofRealIdentity_3
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.add
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mul
@@ -220,8 +220,8 @@ theorem specMatrixLog (p1 : colIdentityMemValuationSubring) (sh : MvPolynomialTo
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.max
       | with_reducible apply SiegelOptimalBounds.Le.cardInProof_31
       | with_reducible apply SiegelOptimalBounds.Le.cardInProof_26
-      | (apply SiegelOptimalBounds.Le.mvPolynomialOfNat; decide)
-      | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mvPolynomialOfNat; norm_num; done)), ?_⟩
+      | (apply SiegelOptimalBounds.Le.of_le_65536'; decide)
+      | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.of_abs_le_65536'; norm_num; done)), ?_⟩
   clear b₁
   intro F _ _ _ S i₀ P hS hP
   obtain ⟨r, X, L, _, _, _, T, ξ, ev, N, zMod_10, argInProof_3, hMulEqZero_9, M⟩ := semiconjByMatrix F S P hP

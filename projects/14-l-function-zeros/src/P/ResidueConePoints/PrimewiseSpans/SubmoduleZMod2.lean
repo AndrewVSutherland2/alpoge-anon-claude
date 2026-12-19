@@ -3,7 +3,7 @@ module
 public import P.WittLinearExtension.TeichmullerWords.EvalEqZero
 public import P.ResidueConePoints.ProfileSpans.ValuePos
 public import P.ResidueConePoints.ProfileLinks.InsertUnionFoldr
-public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.LowLam
+public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.SpanGenerator2
 public import P.Framework.GaussianModelRealization.PartitionPaths.IsUniformLocalComp
 public import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.ProjectionToBaseCongr
 
@@ -51,7 +51,7 @@ theorem submoduleZMod_111 {n r : ℕ} {𝔅 : Type} [Fintype 𝔅] [DecidableEq 
 
 theorem existsSubmoduleZModImpMono (S : PrimePowerFiltrationSystem D) {n r : ℕ} {𝔅 : Type} [Fintype 𝔅] [DecidableEq 𝔅]
     {Z : MixedSampleSpace → 𝔅 → Fin (r + 1) → ZMod (p ^ n)} (hZImpl : IsUniformLocal Z) (T : 𝔅 → FinSignTypeAttributeData r) (hT : ∀ β, MeasurableConditionCondition n (T β))
-    (t : ℤ) : ∃ ℒ : Set W.M.F, SmulBoxMatrixInfixlData ℒ ∧ (∀ β, coneAevalIdentity S n (T β) (fun ω => Z ω β) t ∈ ℒ) ∧
+    (t : ℤ) : ∃ ℒ : Set W.M.F, IsPairingAdditiveCone ℒ ∧ (∀ β, coneAevalIdentity S n (T β) (fun ω => Z ω β) t ∈ ℒ) ∧
       ∀ x ∈ ℒ, SubmoduleMatrixSubmoduleSize x := by
   have hF := submoduleZMod_111 hZImpl t
   obtain ⟨ℒ, coneInProof_45, hmem, hN, -⟩ := S.matrixEqZero_5 (n := n) (E := fun q ω => submoduleZMod_115 Z t ω q) hF

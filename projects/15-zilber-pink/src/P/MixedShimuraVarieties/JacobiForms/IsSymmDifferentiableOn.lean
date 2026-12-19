@@ -50,8 +50,8 @@ theorem derivationMemSymplecticGroup (γ : submoduleAddSubmonoid g) : derivation
 theorem coeffMembershipEqToBlocks {γ : submoduleAddSubmonoid (g + r)} {γ₀ b c} (d : ProjectiveVarietiesCondition_5 γ γ₀ b c) : coeffMembership γ.1 = γ₀.1 :=
   colIdentityMemValuationSubring.injectiveInProof_6 ((congrArg coeffMembership d.eq).trans (((H.prodEqMul g r).1 ℚ).2.2 _ (H.derivationMemSymplecticGroup γ₀) _ _).1)
 theorem mulEqSubring {γ : submoduleAddSubmonoid (g + r)} (h : baseVarInProof γ) : ∃ γ₀ b c, ProjectiveVarietiesCondition_5 γ γ₀ b c := by
-  obtain ⟨natDegreeEqEval, γ₀, b, c, -, e⟩ := (H.prodEqMul g r).2.2.1 γ h
-  obtain ⟨γ', -, b', c', subIsSymm, e'⟩ := (((H.prodEqMul g r).1 ℚ).1 _).1 natDegreeEqEval
+  obtain ⟨argumentInProof_493, γ₀, b, c, -, e⟩ := (H.prodEqMul g r).2.2.1 γ h
+  obtain ⟨γ', -, b', c', subIsSymm, e'⟩ := (((H.prodEqMul g r).1 ℚ).1 _).1 argumentInProof_493
   have k := e.symm.trans e'
   have evalIdentity : b.map (Int.cast : ℤ → ℚ) = b' := by
     ext i j; exact (mulMembershipIdentity _ _ _ i j).symm.trans ((congrFun (congrFun k _) _).trans (mulMembershipIdentity _ _ _ i j))
@@ -76,35 +76,35 @@ theorem intermediateFieldEqTrdeg (γ₀ : submoduleAddSubmonoid g) (b : subringI
   rw [e1, z, Int.cast_zero, add_zero]
 theorem isSymmInProof_5 (γ₀ : matrixSymplecticGroup g ℚ) (b : subringInProof_9 g r ℚ) {c : subalgebraInProof_3 r ℚ} (subIsSymm : c.IsSymm) (v : subringInProof_9 g r ℝ) : (mvPolynomialPolynomial_2 γ₀ b c v).IsSymm :=
   Matrix.IsSymm.add (subIsSymm.map _) ((((H.m1 g r).1 ℝ 0 0 0 0 0 _ _ 0 0).2.2.2.1).smul _)
-theorem rep {T : Pt (g + r)} (h : T ∈ detEqUniv g r) : ∃ τ ∈ pNeEval g, ∃ (v : subringInProof_9 g r ℝ) (s : Pt r), s.IsSymm ∧ T = mvPolynomialEqAeval τ v s :=
+theorem rep {T : Pt (g + r)} (h : T ∈ upperLeftSiegelDomain g r) : ∃ τ ∈ pNeEval g, ∃ (v : subringInProof_9 g r ℝ) (s : Pt r), s.IsSymm ∧ T = mvPolynomialEqAeval τ v s :=
   ⟨_, h.2, _, _, ((H.maxLeMaxRightMap g r).1 T h).2.1, ((H.maxLeMaxRightMap g r).1 T h).1.symm⟩
 section
 variable {τ : Pt g} (hτ : τ ∈ pNeEval g) (v : subringInProof_9 g r ℝ) {s : Pt r} (hs : s.IsSymm)
 include hτ hs
-theorem zModIff : mvPolynomialEqAeval τ v s ∈ detEqUniv g r := ((H.maxLeMaxRightMap g r).2.1 τ hτ v s hs).1
+theorem zModIff : mvPolynomialEqAeval τ v s ∈ upperLeftSiegelDomain g r := ((H.maxLeMaxRightMap g r).2.1 τ hτ v s hs).1
 theorem subIsSymmEq : rankLeMinpoly (mvPolynomialEqAeval τ v s) = τ := ((H.maxLeMaxRightMap g r).2.1 τ hτ v s hs).2.1
 theorem morGtEqV : morGt (mvPolynomialEqAeval τ v s) = v := ((H.maxLeMaxRightMap g r).2.1 τ hτ v s hs).2.2.1
 theorem sIdentity_12 : ssImpl (mvPolynomialEqAeval τ v s) = s := ((H.maxLeMaxRightMap g r).2.1 τ hτ v s hs).2.2.2.1
-theorem addIdentity_49 (S : Pt r) : mvPolynomialEqAeval τ v (s + S) = mvPolynomialEqAeval τ v s + distBound_6 g S := by
+theorem addIdentity_49 (S : Pt r) : mvPolynomialEqAeval τ v (s + S) = mvPolynomialEqAeval τ v s + lowerRightBlock g S := by
   rw [((H.maxLeMaxRightMap g r).1 _ (H.zModIff hτ v hs)).2.2.2 S, H.subIsSymmEq hτ v hs, H.morGtEqV hτ v hs, H.sIdentity_12 hτ v hs]
 theorem mulMembershipEqToR {γ : submoduleAddSubmonoid (g + r)} {γ₀ b c} (d : ProjectiveVarietiesCondition_5 γ γ₀ b c) : arithmeticActionImpl γ.1 (mvPolynomialEqAeval τ v s) =
     mvPolynomialEqAeval (arithmeticActionImpl γ₀.1 τ) (toR (derivationInProof γ₀.1) * v + matrixInProof_4 (matrixInProof_81 b)) (s + matrixInProof_12 (mvPolynomialPolynomial_2 (derivationInProof γ₀.1) (matrixInProof_81 b) c v)) := by
   rw [arithmeticActionIdentity_9, arithmeticActionIdentity_9, d.eq]; exact ((H.maxLeMaxRightMap g r).2.1 τ hτ v s hs).2.2.2.2 _ (H.derivationMemSymplecticGroup γ₀) _ _ d.subIsSymm
 end
 variable {γ δ : submoduleAddSubmonoid (g + r)} {T : Pt (g + r)}
-theorem aevalMemO (h : baseVarInProof γ) (hT : T ∈ detEqUniv g r) : arithmeticActionImpl γ.1 T ∈ detEqUniv g r := by
+theorem aevalMemO (h : baseVarInProof γ) (hT : T ∈ upperLeftSiegelDomain g r) : arithmeticActionImpl γ.1 T ∈ upperLeftSiegelDomain g r := by
   rw [arithmeticActionIdentity_9]; exact ((H.modelInProof g r T hT).2.2.2 _ ((H.prodEqMul g r).2.2.1 γ h).1).1
-theorem addMemIsUnitNonsingInvIff (h : baseVarInProof γ) (h' : baseVarInProof δ) (hT : T ∈ detEqUniv g r) : arithmeticActionImpl (δ * γ).1 T = arithmeticActionImpl δ.1 (arithmeticActionImpl γ.1 T) := by
+theorem addMemIsUnitNonsingInvIff (h : baseVarInProof γ) (h' : baseVarInProof δ) (hT : T ∈ upperLeftSiegelDomain g r) : arithmeticActionImpl (δ * γ).1 T = arithmeticActionImpl δ.1 (arithmeticActionImpl γ.1 T) := by
   simp only [arithmeticActionIdentity_9]
   rw [show derivationInProof (δ * γ).1 = derivationInProof δ.1 * derivationInProof γ.1 from colIdentityMemValuationSubring.mulIdentity_12 _ _]
   exact ((H.modelInProof g r T hT).2.2.2 _ ((H.prodEqMul g r).2.2.1 γ h).1).2.2 _ ((H.prodEqMul g r).2.2.1 δ h').1
-theorem actIdentity_3 {γ₀ b c} (d : ProjectiveVarietiesCondition_5 γ γ₀ b c) (hT : T ∈ detEqUniv g r) : rankLeMinpoly (arithmeticActionImpl γ.1 T) = arithmeticActionImpl γ₀.1 (rankLeMinpoly T) := by
+theorem actIdentity_3 {γ₀ b c} (d : ProjectiveVarietiesCondition_5 γ γ₀ b c) (hT : T ∈ upperLeftSiegelDomain g r) : rankLeMinpoly (arithmeticActionImpl γ.1 T) = arithmeticActionImpl γ₀.1 (rankLeMinpoly T) := by
   obtain ⟨τ, hτ, v, s, hs, rfl⟩ := H.rep hT
   rw [H.mulMembershipEqToR hτ v hs d, H.subIsSymmEq hτ v hs,
     H.subIsSymmEq (colIdentityMemValuationSubring.arithmeticActionMembership H.l2Impl γ₀ hτ) _ (hs.add (matrixIsSymm_3 (H.isSymmInProof_5 _ _ d.subIsSymm v)))]
 theorem intermediateFieldIdentity_4 {γ₀ b c} (d : ProjectiveVarietiesCondition_5 γ γ₀ b c) (T : Pt (g + r)) : (den γ.1 T).det = (den γ₀.1 (rankLeMinpoly T)).det := by
   rw [(H.maxLeMaxRightMap g r).2.2.1 γ d.baseVarInProof_4, H.coeffMembershipEqToBlocks d]
-theorem matrixNeZero_3 (h : baseVarInProof γ) (hT : T ∈ detEqUniv g r) : (den γ.1 T).det ≠ 0 := by
+theorem matrixNeZero_3 (h : baseVarInProof γ) (hT : T ∈ upperLeftSiegelDomain g r) : (den γ.1 T).det ≠ 0 := by
   obtain ⟨γ₀, b, c, d⟩ := H.mulEqSubring h
   rw [H.intermediateFieldIdentity_4 d]; exact (((H.l2Impl g).2.1 γ₀).2 _ hT.2).1
 theorem coeffMembershipIdentity_7 (h : baseVarInProof γ) (h' : baseVarInProof δ) : coeffMembership (δ * γ).1 = coeffMembership δ.1 * coeffMembership γ.1 := by
@@ -114,27 +114,27 @@ theorem coeffMembershipIdentity_7 (h : baseVarInProof γ) (h' : baseVarInProof �
   change coeffMembership (derivationInProof (δ.1 * γ.1)) = _
   rw [H.coeffMembershipEqToBlocks d, H.coeffMembershipEqToBlocks d', colIdentityMemValuationSubring.mulIdentity_12, colIdentityMemValuationSubring.mulIdentity_12, d.eq, d'.eq, (((H.prodEqMul g r).1 ℚ).2.2 _ (H.derivationMemSymplecticGroup δ₀) _ _).2.1]
   exact (((H.prodEqMul g r).1 ℚ).2.2 _ (mul_mem (H.derivationMemSymplecticGroup δ₀) (H.derivationMemSymplecticGroup γ₀)) _ _).1
-theorem denIdentity_3 (h : baseVarInProof γ) (h' : baseVarInProof δ) (hT : T ∈ detEqUniv g r) :
+theorem denIdentity_3 (h : baseVarInProof γ) (h' : baseVarInProof δ) (hT : T ∈ upperLeftSiegelDomain g r) :
     (den (δ * γ).1 T).det = (den δ.1 (arithmeticActionImpl γ.1 T)).det * (den γ.1 T).det := by
   obtain ⟨γ₀, b, c, d⟩ := H.mulEqSubring h
   obtain ⟨δ₀, b', c', d'⟩ := H.mulEqSubring h'
   rw [(H.maxLeMaxRightMap g r).2.2.1 _ (baseVarInProof.mul h' h), H.coeffMembershipIdentity_7 h h', H.coeffMembershipEqToBlocks d, H.coeffMembershipEqToBlocks d', H.intermediateFieldIdentity_4 d, H.intermediateFieldIdentity_4 d',
     H.actIdentity_3 d hT, ← Matrix.det_mul]
   exact congrArg _ ((((H.l2Impl g).2.1 γ₀).2 _ hT.2).2 δ₀)
-theorem spanBoundEqDen {M : ℕ} {𝒯 : Finset (Finset (toLexInProof g M))} (l : MatrixZModCondition g M 𝒯) (h : baseVarInProof γ) (hT : T ∈ detEqUniv g r) (k : ℕ) :
+theorem spanBoundEqDen {M : ℕ} {𝒯 : Finset (Finset (toLexInProof g M))} (l : MatrixZModCondition g M 𝒯) (h : baseVarInProof γ) (hT : T ∈ upperLeftSiegelDomain g r) (k : ℕ) :
     ‖spanBound M (rankLeMinpoly (arithmeticActionImpl γ.1 T))‖ ^ (2 * k) = ‖(den γ.1 T).det‖ ^ k * ‖spanBound M (rankLeMinpoly T)‖ ^ (2 * k) := by
   obtain ⟨γ₀, b, c, d⟩ := H.mulEqSubring h
   rw [H.actIdentity_3 d hT, H.intermediateFieldIdentity_4 d, pow_mul, pow_mul, (H.a2 g M 𝒯 l).2.2.2.2.2.2.1 γ₀ (rankLeMinpoly T) hT.2, mul_pow]
-theorem addIdentity_165 (h : baseVarInProof γ) (hT : T ∈ detEqUniv g r) : (ssImpl (arithmeticActionImpl γ.1 T)).map im = (ssImpl T).map im := by
+theorem addIdentity_165 (h : baseVarInProof γ) (hT : T ∈ upperLeftSiegelDomain g r) : (ssImpl (arithmeticActionImpl γ.1 T)).map im = (ssImpl T).map im := by
   obtain ⟨γ₀, b, c, d⟩ := H.mulEqSubring h
   obtain ⟨τ, hτ, v, s, hs, rfl⟩ := H.rep hT
   rw [H.mulMembershipEqToR hτ v hs d, H.sIdentity_12 hτ v hs,
     H.sIdentity_12 (colIdentityMemValuationSubring.arithmeticActionMembership H.l2Impl γ₀ hτ) _ (hs.add (matrixIsSymm_3 (H.isSymmInProof_5 _ _ d.subIsSymm v)))]
   ext i j; simp [matrixInProof_12]
-theorem arithmeticActionIdentity_3 (hT : T ∈ detEqUniv g r) {S : Pt r} (hS : S.IsSymm) : T + distBound_6 g S ∈ detEqUniv g r ∧
-    rankLeMinpoly (T + distBound_6 g S) = rankLeMinpoly T ∧ ssImpl (T + distBound_6 g S) = ssImpl T + S ∧
-    ∀ γ : submoduleAddSubmonoid (g + r), baseVarInProof γ → arithmeticActionImpl γ.1 (T + distBound_6 g S) = arithmeticActionImpl γ.1 T + distBound_6 g S ∧
-      (den γ.1 (T + distBound_6 g S)).det = (den γ.1 T).det := by
+theorem arithmeticActionIdentity_3 (hT : T ∈ upperLeftSiegelDomain g r) {S : Pt r} (hS : S.IsSymm) : T + lowerRightBlock g S ∈ upperLeftSiegelDomain g r ∧
+    rankLeMinpoly (T + lowerRightBlock g S) = rankLeMinpoly T ∧ ssImpl (T + lowerRightBlock g S) = ssImpl T + S ∧
+    ∀ γ : submoduleAddSubmonoid (g + r), baseVarInProof γ → arithmeticActionImpl γ.1 (T + lowerRightBlock g S) = arithmeticActionImpl γ.1 T + lowerRightBlock g S ∧
+      (den γ.1 (T + lowerRightBlock g S)).det = (den γ.1 T).det := by
   obtain ⟨τ, hτ, v, s, hs, rfl⟩ := H.rep hT
   rw [← H.addIdentity_49 hτ v hs]
   have e : rankLeMinpoly (mvPolynomialEqAeval τ v (s + S)) = rankLeMinpoly (mvPolynomialEqAeval τ v s) := by rw [H.subIsSymmEq hτ v hs, H.subIsSymmEq hτ v (hs.add hS)]

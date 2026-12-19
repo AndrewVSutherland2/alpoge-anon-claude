@@ -37,19 +37,19 @@ theorem univSup_20 : SubmoduleSpanCondition_2 (univSup_21 (L := L) (t := t) (s :
   rw [finsuppIdentity_7, finsuppIdentity_7]
   exact Finset.sup_congr rfl fun j _ => hm (a j)
 
-theorem univSup_18 (aevalEqZero : BothOffVData L t) {v : Fin s → Ω} (h0 : v ≠ 0) (hs : SubmoduleColIdentityCondition fun b : FieldPointAbsoluteValueStrictData L t => logLeNatAbs (univSup_21 b v)) : arithmeticInProof_9 (univSup_21 (L := L) (t := t)) v ≤ 0 := by
+theorem univSup_18 (argumentInProof_447 : BothOffVData L t) {v : Fin s → Ω} (h0 : v ≠ 0) (hs : SubmoduleColIdentityCondition fun b : FieldPointAbsoluteValueStrictData L t => logLeNatAbs (univSup_21 b v)) : arithmeticInProof_9 (univSup_21 (L := L) (t := t)) v ≤ 0 := by
   obtain ⟨a, ha⟩ : ∃ a, v a ≠ 0 := by simpa using Function.ne_iff.1 h0
-  obtain ⟨hsa, charZeroSubEqZero⟩ := aevalEqZero.product (v a) ha
+  obtain ⟨hsa, argumentInProof_395⟩ := argumentInProof_447.product (v a) ha
   have hle : (fun b : FieldPointAbsoluteValueStrictData L t => logLeNatAbs (univSup_21 b v)) ≤ fun b => logLeNatAbs (b.1 (v a)) := fun b =>
     negLeNegIffLogLeLogLe (zero_lt_iff.2 ((map_ne_zero b.1).2 ha))
       (Finset.le_sup (f := fun a => b.1 (v a)) (Finset.mem_univ a))
-  have := aevalEqZero.vInProof.mono aevalEqZero.both hs hsa hle
+  have := argumentInProof_447.vInProof.mono argumentInProof_447.both hs hsa hle
   unfold arithmeticInProof_9
   linarith
 
 theorem finrankBound_22 (k : SchemeBranchSmoothCurveIntegralData) (hB : ElimInrCondition L t) {U : Submodule Ω (Fin s → Ω)} :
     integralIdentity_2 (univSup_21 (L := L) (t := t)) U ≤ 0 := by
-  have aevalEqZero := k.meanInProof hB
+  have argumentInProof_447 := k.meanInProof hB
   have dl := k.spanRange_3.degree L Ω t hB (Fin s → Ω) (Fin s → Ω) (Fin s → Ω)
   have hU : SubmoduleSpanCondition_2 univSup_21 U := dl.sub _ ⊤ U univSup_20 le_top
   by_cases hb : U = ⊥
@@ -61,14 +61,14 @@ theorem finrankBound_22 (k : SchemeBranchSmoothCurveIntegralData) (hB : ElimInrC
       simp [integralIdentity, valueEqZero_15]
     unfold integralIdentity_2
     simp only [h1]
-    exact (aevalEqZero.vInProof.aevalIff).le
+    exact (argumentInProof_447.vInProof.aevalIff).le
   have : FiniteDimensional Ω U := inferInstance
   have hn : (0 : ℝ) < finrank Ω U := by
     have := (Submodule.finrank_eq_zero (S := U)).not.2 hb
     positivity
   have key : ∀ ε : ℝ, 0 < ε → integralIdentity_2 (univSup_21 (L := L) (t := t)) U / finrank Ω U - ε ≤ 0 := fun ε hε => by
     obtain ⟨v, hvImpl, h0, hle⟩ := dl.small _ U ε hU hb hε
-    exact hle.trans (univSup_18 aevalEqZero h0 (dl.line _ U v hU hvImpl h0).1)
+    exact hle.trans (univSup_18 argumentInProof_447 h0 (dl.line _ U v hU hvImpl h0).1)
   have hq : integralIdentity_2 (univSup_21 (L := L) (t := t)) U / finrank Ω U ≤ 0 := by
     by_contra h
     push Not at h
@@ -82,7 +82,7 @@ end AddLeMaxMulLeMulLeData
 open AddLeMaxMulLeMulLeData in
 theorem meanSpanRange : GroundConditionCondition_2 := by
   intro k gInProof_3 L Ω _ _ _ t hB r ν hν s Ξ U hU
-  have aevalEqZero := k.meanInProof hB
+  have argumentInProof_447 := k.meanInProof hB
   have dl := k.spanRange_3.degree L Ω t hB (Fin r → Ω) (Fin s → Ω) (Fin s → Ω)
   obtain ⟨hLine_5, hDslopeIdentity, -⟩ := gInProof_3 L Ω t hB r ν hν s Ξ
   set f := Ξ.mulVecLin with hf
@@ -111,7 +111,7 @@ theorem meanSpanRange : GroundConditionCondition_2 := by
       exact le_sup_right (a := ν b v))
   have hm1 : eNNRealLeBall (fun _ : FieldPointAbsoluteValueStrictData L t => logLeNatAbs 1) = 0 := by
     simp only [valueEqZero_15]
-    exact aevalEqZero.vInProof.aevalIff
+    exact argumentInProof_447.vInProof.aevalIff
   rw [hm1, mul_zero, add_zero, hAddGt] at h3
   have h4 := finrankBound_22 (L := L) (t := t) k hB (U := U)
   have h5 : integralIdentity_2 hZeroGe_7 (U' ⊓ LinearMap.ker f) = integralIdentity_2 ν (U' ⊓ LinearMap.ker f) := by
@@ -128,7 +128,7 @@ theorem meanSpanRange : GroundConditionCondition_2 := by
     show drop (ν b) (hZeroGe_7 b) U' ≤ drop (ν b) (hZeroGe_7 b) ⊤
     unfold drop at this ⊢
     linarith
-  have h7 := aevalEqZero.vInProof.mono aevalEqZero.both hsdImpl hDslopeIdentity h6Impl
+  have h7 := argumentInProof_447.vInProof.mono argumentInProof_447.both hsdImpl hDslopeIdentity h6Impl
   rw [h1, h2]
   linarith
 

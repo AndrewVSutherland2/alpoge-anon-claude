@@ -15,7 +15,7 @@ open ArithmeticProofFramework.ResidueGeometry (PrimeFieldClosure)
 
 namespace PrimeSubfieldCondition_9
 
-section NumberFieldLogHeightCondition
+section Auxiliary
 
 theorem subBound_2 {r : ℕ} (f : FrameTopSideSideData r) (s l m : ℕ) (hg : 0 < f.mvPolynomialInProof_4 s l m) :
     (f.mvPolynomialInProof_4 s l m : ℝ) ≤ (submoduleInProof_26 m : ℝ) * (((f.e : ℝ) - 1) * l - s * f.e) - (f.e + m + 1) := by
@@ -40,7 +40,7 @@ theorem oneLePow_45 {r : ℕ} (hr : 1 ≤ r) (f : FrameTopSideSideData r) : 1 �
   · simp only [FrameTopSideSideData.e, Option.elim]
     exact ⟨by omega, i.2⟩
 
-end NumberFieldLogHeightCondition
+end Auxiliary
 
 section Ring
 variable {p : ℕ} [Fact p.Prime] {ι : Type} {m : ℕ}
@@ -103,7 +103,7 @@ theorem expBoundGtInr (hr : 1 ≤ r) (f : FrameTopSideSideData r) (hk : 4 * (r ^
     have h := (Submodule.mem_inf.1 hP).2
     simp only [Submodule.mem_iInf] at h
     exact h f.1 f.e he1 torsionPoints_2
-  obtain ⟨hMvPolynomialEqZero_2, hdInProof⟩ := Arithmetic.AllDegreesForm.BinaryForms.WittVectorWeights.PrimeCharPCondition_22.powBoundInProof_138 hhom
+  obtain ⟨argumentInProof_415, hdInProof⟩ := Arithmetic.AllDegreesForm.BinaryForms.WittVectorWeights.PrimeCharPCondition_22.powBoundInProof_138 hhom
   have hN : N₀ ≤ p ^ m * totalDegreeNatDegree s l m := hdInProof _ hP0 hPdeg
   have hW := Arithmetic.BinaryForms.WittVectorWeights.depLam
   obtain ⟨w, hw1, hw2Impl⟩ := existsWittVectorTruncate (K := PrimeFieldClosure p) (ι := IhCases r) (m := m) Arithmetic.BinaryForms.WittVectorWeights.depArithmetic
@@ -207,7 +207,7 @@ theorem expBoundGtInr (hr : 1 ≤ r) (f : FrameTopSideSideData r) (hk : 4 * (r ^
       c ^ (p ^ m * totalDegreeNatDegree s l m - N₀) * supportFilter p (PrimeFieldClosure p) m P x e ∈ submoduleDep p (truncateInProof (IhCases r) m) (PrimeFieldClosure p) ω
         ((p ^ m * totalDegreeNatDegree s l m - N₀ : ℕ) * ((m + 1) * ω (.inr (f, 2)) / p ^ m) + Λ * ((N₀ : ℝ) / p ^ m)) := by
     intro ω hω Λ hΛ hc hL hx1 he1
-    have hlowImpl := Arithmetic.BinaryForms.WittVectorWeights.depSubmodule p (PrimeFieldClosure p) (truncateInProof (IhCases r) m) m ω P x e Λ _ hΛ hω ?_ hMvPolynomialEqZero_2
+    have hlowImpl := Arithmetic.BinaryForms.WittVectorWeights.depSubmodule p (PrimeFieldClosure p) (truncateInProof (IhCases r) m) m ω P x e Λ _ hΛ hω ?_ argumentInProof_415
     · exact mulMemDep (powMemDep hc _) hlowImpl
     · intro i j hj
       fin_cases i
@@ -290,7 +290,7 @@ theorem expBoundGtInr (hr : 1 ≤ r) (f : FrameTopSideSideData r) (hk : 4 * (r ^
     · exact hL1Impl
     · exact hPowEqLeTrans_31
   have hH := subfieldMemSubmodule_2 (p := p) (ι := IhCases r) (κ := FrameTopSideSideData r) (m := m) (k := k) FrameTopSideSideData.hNeBoundedDegree f P x w
-    ((N₀ : ℝ) / p ^ m) ((f.e : ℝ) + m + 2) (m : ℝ) hMvPolynomialEqZero_2 hValueEqZero_19 (by positivity) (by positivity) hCoeffBound_3 hw1Impl
+    ((N₀ : ℝ) / p ^ m) ((f.e : ℝ) + m + 2) (m : ℝ) argumentInProof_415 hValueEqZero_19 (by positivity) (by positivity) hCoeffBound_3 hw1Impl
   have hPart_4 : c ^ (p ^ m * totalDegreeNatDegree s l m - N₀) *
       (ev (PrimeFieldClosure p) (depInProof 2 (m + 1)) (x + e) P - supportFilter p (PrimeFieldClosure p) m P x e) ∈
         submoduleInProof_57 p (m + 1) k FrameTopSideSideData.hNeBoundedDegree := by

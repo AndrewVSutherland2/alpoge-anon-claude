@@ -18,7 +18,7 @@ private theorem eqOnInProof_7 (hπ : MatrixSquareAlternatingBlockData G π Ω) {
     (he : ∀ θ ∈ s, π (γ₁ θ) = π (γ₂ θ)) {realInProof_3 : ℝ} (h₀ : realInProof_3 ∈ s) (h : γ₁ realInProof_3 = γ₂ realInProof_3) :
     EqOn γ₁ γ₂ s := by
   have : PreconnectedSpace s := isPreconnected_iff_preconnectedSpace.mp hs
-  have evalEqFderiv := hπ.covering.isCoveringMap_restrictPreimage
+  have argumentInProof_463 := hπ.covering.isCoveringMap_restrictPreimage
   let f₁ : s → π ⁻¹' Ω := fun θ => ⟨γ₁ θ, mvPowerSeriesPderiv θ θ.2⟩
   let f₂ : s → π ⁻¹' Ω := fun θ => ⟨γ₂ θ, by
     show π (γ₂ θ) ∈ Ω
@@ -28,7 +28,7 @@ private theorem eqOnInProof_7 (hπ : MatrixSquareAlternatingBlockData G π Ω) {
   have hcomp : Ω.restrictPreimage π ∘ f₁ = Ω.restrictPreimage π ∘ f₂ := by
     funext θ
     exact Subtype.ext (he θ θ.2)
-  have := evalEqFderiv.eq_of_comp_eq hf₁ hf₂ hcomp ⟨realInProof_3, h₀⟩ (Subtype.ext h)
+  have := argumentInProof_463.eq_of_comp_eq hf₁ hf₂ hcomp ⟨realInProof_3, h₀⟩ (Subtype.ext h)
   intro θ hθ
   exact congrArg Subtype.val (congrFun this ⟨θ, hθ⟩)
 

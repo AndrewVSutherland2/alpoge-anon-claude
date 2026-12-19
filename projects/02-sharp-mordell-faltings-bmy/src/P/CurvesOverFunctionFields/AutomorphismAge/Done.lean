@@ -37,7 +37,7 @@ import P.CurvesOverFunctionFields.AutomorphismAge.LamTopIdentity
 import P.CurvesOverFunctionFields.AutomorphismAge.PushNot
 import P.CurvesOverFunctionFields.AutomorphismAge.MatrixMean3
 import P.CurvesOverFunctionFields.AutomorphismAge.PNeNatDegree
-import P.CurvesOverFunctionFields.AutomorphismAge.RangeBoundRelativeInequalityAt
+import P.CurvesOverFunctionFields.AutomorphismAge.RangeBoundPowRestrictsTo
 import P.CurvesOverFunctionFields.AutomorphismAge.Conj2
 import P.CurvesOverFunctionFields.AutomorphismAge.MulIdentityPos
 import P.CurvesOverFunctionFields.AutomorphismAge.SuccPowSucc
@@ -58,12 +58,12 @@ import P.CurvesOverFunctionFields.AutomorphismAge.MatrixMean2
 namespace Arithmetic.FunctionFieldCurves.AutomorphismAge
 
 theorem done : CardInjectiveSupportMonomialPrimes → NormValuationMeanVData → SkelGaussSumVertexParData → MvPolynomialIsPreconnectedCondition → GenusConditionEtaleCoordinates → SubgroupCoreConditionCondition → GenusConditionSubmoduleCondition → FrameDerivationCondition →
-    GenusConditionDerivationCondition → DerivativeCondition → GenusConditionDeltaCondition → PositivityImpl → SubgroupEquivBoxPminData → CountImpl :=
+    GenusConditionDerivationCondition → DerivativeCondition → GenusConditionDeltaCondition → PositivityImpl → SubgroupEquivBoxPminData → DerivationEstimates :=
   valDual finPos finFinrankIdentity indFin_3 indFin indFin_2 signIdentityPrim boundRangeSum
     finrankIdentityCard tendstoBound_17 pullIdentity_21 fieldIdentityPowOrderOfEqOne curIsAlgebraicAlgebraMap arithmeticActionSucc isOfFinOrderIsOfFinOrderIffPowEq_4 isOfFinOrderIsOfFinOrderIffPowEq_2
     isOfFinOrderIsOfFinOrderIffPowEq toFinsetInProof pullUnfold hordBoundTorsionPoints_2 cardCondition_36 hordBoundTorsionPoints hordBoundPull isOfFinOrderIsOfFinOrderIffPowEq_3
     ratFunc_59 placeConditionUnfoldVAdd lamColIdentity lamInProof_51 fIdentityAlgebraMap lamAddBound lamMemFilter lamTopIdentity_2
-    lamTopIdentity_3 connTopIdentity topIdentityRangeBound lamTopIdentity pushNotInProof_25 matrixMean_2 injectiveInj rangeBoundRelativeInequalityAt
+    lamTopIdentity_3 connTopIdentity topIdentityRangeBound lamTopIdentity pushNotInProof_25 matrixMean_2 injectiveInj rangeBoundPowRestrictsTo
     surjectiveVertex mulIdentityPos succPowSucc_18 neZeroZeroSmul matrixMean_4 hspanLeRfl sumBoundLeRfl meanAlgebraMapMem
     spanCondition_6 inrMapZero hderivLiftLift hliftMatrix meanValuationIdentity gamMean matrixMean matrixMean_3
 

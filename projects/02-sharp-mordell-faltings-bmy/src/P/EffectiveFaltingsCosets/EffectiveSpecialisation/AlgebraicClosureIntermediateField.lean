@@ -59,13 +59,13 @@ private theorem mLeGeneratedCotangent (w : ℕ → ℕ) (j m : ℕ) :
     m ≤ (GeneratedCotangent.EffectiveFormImpl.maxInProof_17 w)^[j] m :=
   Function.id_le_iterate_of_id_le (fun m => le_max_left m _) j m
 
-theorem addBound_4 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b + 2 ≤ G b :=
+theorem addBound_4 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b + 2 ≤ G b :=
   le_trans (Nat.le_self_pow (by omega) (b + 2)) (hG.2 b)
 
-theorem indicatorIdentity_4 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b ≤ G b :=
+theorem indicatorIdentity_4 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b :=
   le_trans (by omega) (addBound_4 hG b)
 
-theorem generatedCotangentLePow {G : ℕ → ℕ} (hG : ValuationCondition G) (j b : ℕ) :
+theorem generatedCotangentLePow {G : ℕ → ℕ} (hG : IsGrowthFunction G) (j b : ℕ) :
     (GeneratedCotangent.EffectiveFormImpl.maxInProof_17 fun M => G (max (G^[51] M) (G (G^[51] M))))^[j] b ≤ G^[54 * j] b := by
   have hidImpl := indicatorIdentity_4 hG
   have hpowImpl : ∀ b, (b + 1) ^ (b + 1) ≤ G b := fun b =>
@@ -85,7 +85,7 @@ theorem generatedCotangentLePow {G : ℕ → ℕ} (hG : ValuationCondition G) (j
     rw [Function.iterate_succ_apply', show 54 * (j + 1) = 54 + 54 * j by ring, Function.iterate_add_apply]
     exact (weierstrassCurve_31 _).trans ((hG.1.iterate 54) ih)
 
-theorem generatedCotangentBound {G G' : ℕ → ℕ} (hJImpl : ClosedConditionDimCondition 1 G G') (g j : ℕ) (hj : j ≤ g + 1) :
+theorem generatedCotangentBound {G G' : ℕ → ℕ} (hJImpl : JumpLift 1 G G') (g j : ℕ) (hj : j ≤ g + 1) :
     G^[50] (G ((GeneratedCotangent.EffectiveFormImpl.maxInProof_17 fun M => G (max (G^[51] M) (G (G^[51] M))))^[j] (g + 1))) ≤
       G' g := by
   have hG := hJImpl.1
@@ -189,7 +189,7 @@ end CharZeroCardCondition_2
 theorem hcardValuationCondition : LiftConditionValuationCondition := by
   classical
   intro G G' hJImpl hT g ι E _ _ _ x hcard
-  have hG : ValuationCondition G := hJImpl.1
+  have hG : IsGrowthFunction G := hJImpl.1
   have hL : SizeCalculus.ModelCondition G := hT.1
   have arithmeticEffectiveForm_61 : Field.MvPolynomialSpecialisesCondition := hT.2.1
   have hUnivIdentity_15 : AevalPderivCondition (Finset.univ : Finset ι) (fun _ => (0 : MvPolynomial ι ℤ)) x :=

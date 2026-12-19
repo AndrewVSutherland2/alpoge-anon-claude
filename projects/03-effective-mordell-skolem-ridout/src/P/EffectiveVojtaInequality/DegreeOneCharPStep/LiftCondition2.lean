@@ -106,8 +106,8 @@ def IdealMvPolynomialCondition_117 : Prop := ∀ (γ σ ν ζ φ ψ : Type) [Fin
       (∀ α, ∃ q : Polynomial X.κ, q ≠ 0 ∧ (q.map X.κ.subtype).aeval (H.coeff α) = 0) →
       eval (fun l => t (.inl l)) H = 0 → H = 0) →
     ∀ κ : ψ → EtaleCoordinates X.K L d fun f i => evalDerivation c' t ϑ (𝒜.z f i) / derivationInProof_2 c' t 𝒜.D, (∀ j, (κ j).expBound β (n * k) ≠ 0) →
-      (∀ j i, AlgOfSize g y ((κ j).towerImpl i)) → ∃ k' ≤ G g, ∃ S 𝒢, FormsNcardCondition (G g) y S ∧ FormsNcardCondition (G g) y 𝒢 ∧
-        PrimeWittVectorCondition_43 X S 𝒢 (fun j => (κ j).mvPolynomialInProof_4 β (n * k) (n ^ 3 * k)) (fun j => (κ j).towerImpl) n k'
+      (∀ j i, AlgOfSize g y ((κ j).coeffs i)) → ∃ k' ≤ G g, ∃ S 𝒢, FormsNcardCondition (G g) y S ∧ FormsNcardCondition (G g) y 𝒢 ∧
+        PrimeWittVectorCondition_43 X S 𝒢 (fun j => (κ j).mvPolynomialInProof_4 β (n * k) (n ^ 3 * k)) (fun j => (κ j).coeffs) n k'
 
 def NumberFieldFinrankCondition_103 : Prop := ∀ d : ℕ, ∃ C ≤ (G d : ℝ), ∀ (F : Type) [Field F] [NumberField F], finrank ℚ F = d →
   (∀ (x : 𝓞 F) (m : ℕ), m ≠ 0 → ∃ y : 𝓞 F, (m : 𝓞 F) ∣ x - y ∧
@@ -124,7 +124,7 @@ def CardNumberFieldCondition_13 : Prop := ∀ (φ ζ : Type) [Fintype φ] [Finty
     (∀ (w : InfinitePlace F) i, w (z (a w) i) ≤ 1) →
     ∃ (κ : Fin 3 → EtaleCoordinates E F (finrank E F) z) (b' : FinitePlace E → Fin 3),
       (∀ j, (κ j).expBound β N ≠ 0 ∧ ht (κ j).θ ≤ C' * J ∧ ∀ f, ht ((κ j).ε f) ≤ C' * J) ∧
-      (∀ (v : FinitePlace E) i, v ((κ (b' v)).towerImpl i) ≤ 1) ∧ (∀ (v : InfinitePlace E) i, v ((κ 0).towerImpl i) ≤ 1) ∧
+      (∀ (v : FinitePlace E) i, v ((κ (b' v)).coeffs i) ≤ 1) ∧ (∀ (v : InfinitePlace E) i, v ((κ 0).coeffs i) ≤ 1) ∧
       infinitePlaceMult_2 β a b - M * Real.log |(discr F : ℝ)| - C' ≤ infinitePlaceMult_2 (fun j => (κ j).mvPolynomialInProof_4 β N M) (fun _ => 0) b'
 
 def NumberFieldFinrankCondition_349 : Prop := ∀ d₀ : ℕ, ∃ C ≤ (G d₀ : ℝ), ∀ (E F : Type) [Field E] [NumberField E] [Field F] [NumberField F]
@@ -135,16 +135,16 @@ def NumberFieldFinrankCondition_349 : Prop := ∀ d₀ : ℕ, ∃ C ≤ (G d₀ 
       Real.log |(discr E : ℝ)| ≤ C * (1 + L)
 
 def NumberFieldCardCondition_39 : Prop := ∀ (g : ℕ) (σ F : Type) [Fintype σ] [Field F] [NumberField F] (S : MvPolynomialSmallAevalIsLeftData σ)
-  (c : S.γ → F) (t : σ → F), card σ ≤ g → S.CardNatAbsCondition g → S.RelativeInequalityAt c t →
-  (Exceptional g (S.vEqAlgebraicIndependent c t) → ∃ (S' : MvPolynomialSmallAevalIsLeftData σ) (c' : S'.γ → F), S'.CardNatAbsCondition (G g) ∧ S'.RelativeInequalityAt c' t ∧
+  (c : S.γ → F) (t : σ → F), card σ ≤ g → S.CardNatAbsCondition g → S.IsEtalePoint c t →
+  (Exceptional g (S.vEqAlgebraicIndependent c t) → ∃ (S' : MvPolynomialSmallAevalIsLeftData σ) (c' : S'.γ → F), S'.CardNatAbsCondition (G g) ∧ S'.IsEtalePoint c' t ∧
     Set.range c' = Set.range c ∧ (S'.T.card < S.T.card ∨ S'.T = S.T ∧ S'.U.card < S.U.card)) ∧
-  ∀ r : ℝ, (MvPolynomialAevalCondition_2 g r fun i : S.T => t i) → ∃ (S' : MvPolynomialSmallAevalIsLeftData σ) (c' : S'.γ → F), S'.CardNatAbsCondition (G g) ∧ S'.RelativeInequalityAt c' t ∧
+  ∀ r : ℝ, (MvPolynomialAevalCondition_2 g r fun i : S.T => t i) → ∃ (S' : MvPolynomialSmallAevalIsLeftData σ) (c' : S'.γ → F), S'.CardNatAbsCondition (G g) ∧ S'.IsEtalePoint c' t ∧
     (∀ j, ∃ j', c' j' = c j) ∧ (∀ j', (∃ j, c' j' = c j) ∨ ht (c' j') ≤ r) ∧ S'.T.card < S.T.card
 
-def ArithmeticSubmoduleMatrixCondition_2 : Prop := ∀ G G', ClosedConditionDimCondition 2 G G' → NumberFieldCardCondition_39 G → ∀ (g₀ : ℕ) (γ τ E : Type) [Fintype γ] [Fintype τ]
+def ArithmeticSubmoduleMatrixCondition_2 : Prop := ∀ G G', JumpLift 2 G G' → NumberFieldCardCondition_39 G → ∀ (g₀ : ℕ) (γ τ E : Type) [Fintype γ] [Fintype τ]
   [Field E] [NumberField E] (J : ℝ) (c : γ → E) (y : τ → E), card γ + card τ ≤ g₀ → (∀ j, G' g₀ * ht (c j) ≤ J) → 0 ≤ J →
     ¬ ∀ (g g' : ℕ) (r : ℝ) (S : MvPolynomialSmallAevalIsLeftData τ) (c' : S.γ → E), g₀ ≤ g → g ≤ g' → G g' ≤ G' g₀ → 1 ≤ g' * r → S.CardNatAbsCondition g →
-      S.RelativeInequalityAt c' y → (∀ j, ∃ j', c' j' = c j) → (∀ j', G g' * ht (c' j') ≤ J) →
+      S.IsEtalePoint c' y → (∀ j, ∃ j', c' j' = c j) → (∀ j', G g' * ht (c' j') ≤ J) →
       Exceptional (G g) (S.vEqAlgebraicIndependent c' y) ∨ MvPolynomialAevalCondition_2 (G g) (r * J) fun i : S.T => y i
 
 def NumberFieldFinrankCondition_292 {γ σ ν ζ φ : Type} (𝒜 : UniformlyEncardCondition γ (σ ⊕ ν) ζ φ) (I : Ideal (MvPolynomial γ ℤ)) (d e B : ℕ) (δ C r ρ : ℝ)
@@ -176,15 +176,15 @@ def LiftCondition_242 : Prop := ∀ G G', Lift G G' → PrimeCharPCondition_120 
 def LiftCondition_241 : Prop := ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → SizedPolynomialCondition G → SizedModelCondition G'
 def LiftCondition_248 : Prop := ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → FamGenCondition_2 G → SizedModelCondition G →
   ModelIdealCondition_20 G → (IdealMvPolynomialCondition_106 G fun _ => True) → SizedCardCondition_3 G'
-def LiftCondition_253 : Prop := ∀ G G', ClosedConditionDimCondition 1 G G' → NumberFieldFinrankCondition_36 G → SizeCalculus.ModelCondition G → DerivationSizedCondition G →
+def LiftCondition_253 : Prop := ∀ G G', JumpLift 1 G G' → NumberFieldFinrankCondition_36 G → SizeCalculus.ModelCondition G → DerivationSizedCondition G →
   PrimeCharPCondition_209 G' ∧ PrimeSubfieldCondition_42 G' ∧ FiniteDimensionalSizedCondition_2 G' ∧ FiniteDimensionalSizedCondition G' ∧ NumberFieldFinrankCondition_103 G' ∧ CardNumberFieldCondition_13 G' ∧
     NumberFieldFinrankCondition_349 G' ∧ NumberFieldCardCondition_39 G'
 def LiftHeightTransferCondition_12 : Prop := ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → PrimeSubfieldCondition_42 G → FiniteDimensionalSizedCondition_2 G →
   FiniteDimensionalSizedCondition G → IdealMvPolynomialCondition_117 G'
-def HeightTransferLiftCondition : Prop := ArithmeticSubmoduleMatrixCondition_2 → ∀ G G', ClosedConditionDimCondition 3 G G' → SizeCalculus.ModelCondition G →
+def HeightTransferLiftCondition : Prop := ArithmeticSubmoduleMatrixCondition_2 → ∀ G G', JumpLift 3 G G' → SizeCalculus.ModelCondition G →
   V.EffectiveLogDerivatives.HeightTransferImpl.PolynomialCardCondition G → CharZeroMvPolynomialCondition_17 G → FamGenCondition G →
   FamGenCondition_2 G → NumberFieldQuotOfSizeCondition G → SizedCardCondition_3 G → IdealMvPolynomialCondition_117 G → FiniteDimensionalSizedCondition_2 G →
-  FiniteDimensionalSizedCondition G → CardNumberFieldCondition_13 G → NumberFieldFinrankCondition_349 G → ChainLiftValidData G NumberFieldCardCondition_39 → IdealMvPolynomialCondition_102 G' ValuationEvalCondition
+  FiniteDimensionalSizedCondition G → CardNumberFieldCondition_13 G → NumberFieldFinrankCondition_349 G → HoldsAbove G NumberFieldCardCondition_39 → IdealMvPolynomialCondition_102 G' ValuationEvalCondition
 def LiftCondition_249 : Prop := ∀ G G', Lift G G' → IdealMvPolynomialCondition_102 G ValuationEvalCondition → IdealMvPolynomialCondition_102 G' fun _ _ _ => True
 
 end Arithmetic.LeadInlCarrier.ArithmeticCondition_3

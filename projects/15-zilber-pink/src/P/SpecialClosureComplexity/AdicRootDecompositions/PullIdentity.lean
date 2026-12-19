@@ -49,7 +49,7 @@ theorem pullIdentity (hE : PtsMatrixCondition) : CharZeroIsAlgClosedCondition_3 
   replace he := t.mulEqZero_17.2 he
   replace r : subalgebraInProof_9 b v e i.e := r
   have natDegreeEqQ {y₀} (p : s.ε *ᵥ y₀ = y₀) (g : ∀ j, y₀ j ∈ s.L) : ∃ y, polynomialMvPolynomial b v y = y₀ ∧ e₁ *ᵥ y = y :=
-    (artinLSeries_25 b p fun ρ d a => funext fun j => sp ρ d (fun z m => a z m.2) _ (g j)).imp fun y h => ⟨h.1, t.valueEqZero_400.2 h.2⟩
+    (exists_lift_of_fixed b p fun ρ d a => funext fun j => sp ρ d (fun z m => a z m.2) _ (g j)).imp fun y h => ⟨h.1, t.valueEqZero_400.2 h.2⟩
   have algebraMapEqSingle {y} (h : y ∈ Set.range s.R.z) (j) : y j ∈ s.L := by obtain ⟨k, rfl⟩ := h; exact (s.rtImpl.1.pr k).2.2.2.1 j
   obtain ⟨st, hL⟩ := s.rtImpl.1.grImpl c _ M.1 T.cardIdentityEqZero.1
   obtain ⟨h, h1, h2⟩ := natDegreeEqQ (ev T.mem.1) hL
@@ -92,7 +92,7 @@ theorem pullIdentity (hE : PtsMatrixCondition) : CharZeroIsAlgClosedCondition_3 
       ⟨fun o f => mulIff_3.2 (t.mulIdentity_365 hε hPoly (P := Q) (h1 ▸ mulEqSubring T.cardIdentityEqZero.1 fun i _ y m => (hQ i y m).trans (co i y m).symm) g o (aIdentity_7.1 f)),
         fun c => ⟨fx' j g c, fx' j' g c⟩, fun _ c => ?_⟩⟩, rfl, ⟨t.1, r, h1, x1⟩, fun σ n =>
     ⟨t.2 σ n, fun a => (H σ).1 ⟨n, _, commuteRefl_2, fun z m => a z m.1⟩ _ commuteRefl_2 fun z m => a z m.1, j' σ⟩⟩
-  · obtain ⟨p, p'⟩ := normLeHouse (l := l) (a := (2 * c₁).factorial * (isKillingDistinct D₁.L ℤ).det) (Int.natAbs_dvd_natAbs.1 (by
+  · obtain ⟨p, p'⟩ := normLeHouse (l := l) (a := (2 * c₁).factorial * (killingMatrix D₁.L ℤ).det) (Int.natAbs_dvd_natAbs.1 (by
       rw [Int.natAbs_mul]; exact (mul_assoc q _ _ ▸ dvd_mul_left _ q).trans natDegreeBound)) q0
     rw [instValuationSubringMax q0] at p'
     rw [Int.cast_mul, Int.cast_natCast, Int.cast_det] at p p'

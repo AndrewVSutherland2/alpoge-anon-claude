@@ -27,7 +27,7 @@ theorem diteEqLeftEq_5 (B : WeightedProjectiveModel p M) {γ : ℝ → ℝ≥0} 
 
 theorem subgroupEquivEqApp (B : WeightedProjectiveModel p M) (ι : ℕ ↪ ℕ) : ∃ B' : WeightedProjectiveModel p M, ∀ γ, IsBoundedWeight p γ →
     (∀ d, B'.F γ d = B.F γ (zMod_14 ι d)) ∧ ∀ φ, B'.H γ φ = B.H γ (finsuppLcomapDomain ι φ) := by
-  refine ⟨⟨B.M₀, B.mass, _, _, B.B.finrankBound B.mass ι, B.φ, B.rank_app⟩, fun γ hγ => ⟨fun d => ?_, fun φ => ?_⟩⟩
+  refine ⟨⟨B.M₀, B.mass, _, _, B.B.reindex B.mass ι, B.φ, B.rank_app⟩, fun γ hγ => ⟨fun d => ?_, fun φ => ?_⟩⟩
   · rw [diteEqLeftEq_7 _ hγ, diteEqLeftEq_7 _ hγ]
     exact congrArg (fun X : PointHyperplaneModel _ => FiniteMassSubmoduleSystem.mapFiltration B.φ _ (X.F d)) (B.B.finrankBoundIdentity_3 B.mass ι ⟨γ, hγ⟩)
   · rw [diteEqLeftEq_5 _ hγ, diteEqLeftEq_5 _ hγ]
@@ -90,6 +90,6 @@ theorem spanIdentity_40 (B : WeightedProjectiveModel p M) [Fintype L] [Nonempty 
       simp only [prod, Finset.sum_ite_eq', Finset.mem_univ, ite_true, mul_comm]
     rw [(hV γ _ (mulMemOfReal γ γ')).2, measureAevalIdentity hc]
     simp only [one, Finset.sum_const, Finset.card_univ, nsmul_eq_mul, NNReal.coe_natCast]
-  · exact (B.B.limIcc B.mass _ fun μ => indicatorToNNReal_4 hc hγ).finrankBound B.mass (t l)
+  · exact (B.B.limIcc B.mass _ fun μ => indicatorToNNReal_4 hc hγ).reindex B.mass (t l)
 
 end ArithmeticProofFramework.ResidueGeometry.DisjointLeftFactTheory

@@ -23,7 +23,7 @@ private theorem measurableSetMeasurableIndicator {γ : ℝ → ℝ≥0} (hγ : I
   exact (Set.indicator_le_self _ _ μ).trans (hB ⟨μ, hμ, rfl⟩)
 
 omit [W.IsDense] in
-private theorem spanMembership {𝒦 : Set W.M.F} (h : SmulBoxMatrixInfixlData 𝒦) {σ : Type} (s : Finset σ) (u : σ → W.M.F)
+private theorem spanMembership {𝒦 : Set W.M.F} (h : IsPairingAdditiveCone 𝒦) {σ : Type} (s : Finset σ) (u : σ → W.M.F)
     (hu : ∀ i ∈ s, u i ∈ 𝒦) : boxSum s u ∈ 𝒦 := by
   unfold boxSum
   have hl : ∀ i ∈ s.toList, u i ∈ 𝒦 := fun i hi => hu i (Finset.mem_toList.mp hi)
@@ -36,7 +36,7 @@ private theorem spanMembership {𝒦 : Set W.M.F} (h : SmulBoxMatrixInfixlData �
 
 private theorem indicatorIdentityMemMatrix_2 {Γ σ : Type} [Fintype Γ] [Fintype σ] [DecidableEq σ] {X : MixedSampleSpace → Γ}
     (hX : IsUniformLocal X) (T : Γ ≃ (σ → ZMod p)) :
-    ∃ 𝒦 : Set W.M.F, SmulBoxMatrixInfixlData 𝒦 ∧ (∀ γ α, IsBoundedWeight p γ → D.weightedFiltration γ (fun ω => T (X ω) α) ∈ 𝒦) ∧
+    ∃ 𝒦 : Set W.M.F, IsPairingAdditiveCone 𝒦 ∧ (∀ γ α, IsBoundedWeight p γ → D.weightedFiltration γ (fun ω => T (X ω) α) ∈ 𝒦) ∧
       ∀ x ∈ 𝒦, IsPolarToInvariants x ∧ IsFixedByStabilizer X x := by
   have hU : IsUniformLocal fun ω => T (X ω) := ExportDependsOnTheory.submoduleIndep hX T
   obtain ⟨𝒦, hflatImpl, hAddBound_23, hfix, -⟩ := D.flat (E := fun α ω => T (X ω) α) hU
@@ -71,7 +71,7 @@ private def zMod_236 (r n : ℕ) (s : ZMod p) :
     exact congrFun (aevalIdentityEqZ_3 s fun α => x (α, a.2)) a.1
 
 theorem spanUnivMemMatrixCondition {Z : MixedSampleSpace → Fin (r + 1) → ZMod (p ^ n)} (hZImpl : IsUniformLocal Z) (w : SpecAlgebraicClosureCarrier) :
-    ∃ 𝒦 : Set W.M.F, SmulBoxMatrixInfixlData 𝒦 ∧
+    ∃ 𝒦 : Set W.M.F, IsPairingAdditiveCone 𝒦 ∧
       (∀ γ : Fin (r + 1) → ℝ → ℝ≥0, (∀ i, IsBoundedWeight p (γ i)) → ∀ j < n, spanUniv_26 D γ (submoduleZMod_78 Z j) w ∈ 𝒦) ∧
       ∀ x ∈ 𝒦, IsPolarToInvariants x ∧ IsFixedByStabilizer Z x := by
   have hG : IsUniformLocal fun ω (a : Fin (r + 1) × Fin n) => digitAt p a.2 (Z ω a.1) :=

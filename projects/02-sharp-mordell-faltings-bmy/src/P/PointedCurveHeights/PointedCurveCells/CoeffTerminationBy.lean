@@ -5,7 +5,7 @@ noncomputable section
 open MvPolynomial
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.PointedCurveCells.DecreasingByTerminationByTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells.DecreasingByTerminationByTheory
 open HahnSeries (single)
 
 variable {R : Type} [CommRing R]
@@ -145,4 +145,4 @@ theorem rangeIdentity_131 {g j : ℕ} (b : ℕ → R⸨X⸩) (hg : 0 < g) (hj : 
 
 end Basic
 
-end Arithmetic.MilnorWood.GenusImpl.PointedCurveCells.DecreasingByTerminationByTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells.DecreasingByTerminationByTheory

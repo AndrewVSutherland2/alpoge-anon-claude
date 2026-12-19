@@ -1,4 +1,4 @@
-import P.PadicFrobeniusMethod.EtaleChartHenselLifting.ProveClosedDistanceConstraints
+import P.PadicFrobeniusMethod.EtaleChartHenselLifting.ExistsOfMemZariskiClosure
 import P.PadicFrobeniusMethod.EffectiveSizeLevels.AnalyticAtFderivCondition
 import P.PadicFrobeniusMethod.LocalFrobeniusData.MvPolynomialTopCondition7
 set_option synthInstance.maxSize 9999
@@ -24,7 +24,7 @@ variable {a a' : MvPolynomialTotalDegreeCondition e (3 * M)} (countableMvPolynom
 include countableMvPolynomial m m'
 omit countableMvPolynomial m m' in
 theorem onePosProveClosedDistance : MvPolynomialTopCondition_59 := fun _ _ _ _ => ⟨1, one_pos, fun _ _ _ _ _ _ countableMvPolynomial _ m _ m' _ _ => ⟨fun _ _ _ => ⟨fun h =>
-    let ⟨α, y, _, t⟩ := proveClosedDistanceConstraints countableMvPolynomial m m' False fun f u => h f fun α y ζ ζ' Γ' => u α y ζ ζ' Γ' False.elim; ⟨α, y, t⟩, fun h =>
-    let ⟨α, y, v, t⟩ := proveClosedDistanceConstraints countableMvPolynomial m m' True fun f u => h f fun α y ζ ζ' Γ' v => u α y ζ ζ' Γ' fun _ => v; ⟨α, y, v trivial, t⟩⟩,
+    let ⟨α, y, _, t⟩ := exists_of_mem_zariskiClosure countableMvPolynomial m m' False fun f u => h f fun α y ζ ζ' Γ' => u α y ζ ζ' Γ' False.elim; ⟨α, y, t⟩, fun h =>
+    let ⟨α, y, v, t⟩ := exists_of_mem_zariskiClosure countableMvPolynomial m m' True fun f u => h f fun α y ζ ζ' Γ' v => u α y ζ ζ' Γ' fun _ => v; ⟨α, y, v trivial, t⟩⟩,
     vanishingIdealIff countableMvPolynomial m m'⟩⟩
 end PureShimura.PadicEtaleCharts.MatrixDetCondition

@@ -14,29 +14,29 @@ namespace DependentEqnMvPolynomialDependent
 variable {ι : Type} [DecidableEq ι] (V : DependentEqnMvPolynomialDependent ι)
 
 structure TowerDependentDegreeDependentData where
-  towerImpl : ι
-  zMembership_3 : towerImpl ∈ V.dependent
+  primitive : ι
+  zMembership_3 : primitive ∈ V.dependent
   degree : ℕ
   degree_pos : 0 < degree
   leading : MvPolynomial ι ℤ
   remainder : MvPolynomial ι ℤ
-  hEqnEqLeading : V.eqn ⟨towerImpl, zMembership_3⟩ = leading * X towerImpl ^ degree + remainder
-  hRemainderLtDegree : remainder.degreeOf towerImpl < degree
-  hVarsEqTower : ∀ v ∈ (V.eqn ⟨towerImpl, zMembership_3⟩).vars, v ∉ V.dependent ∨ v = towerImpl
+  hEqnEqLeading : V.eqn ⟨primitive, zMembership_3⟩ = leading * X primitive ^ degree + remainder
+  hRemainderLtDegree : remainder.degreeOf primitive < degree
+  hVarsEqTower : ∀ v ∈ (V.eqn ⟨primitive, zMembership_3⟩).vars, v ∉ V.dependent ∨ v = primitive
   hVNotMemDependent : ∀ v ∈ leading.vars, v ∉ V.dependent
   denominator : MvPolynomial ι ℤ
   hVNotMemDependent_2 : ∀ v ∈ denominator.vars, v ∉ V.dependent
   aevalDistinct_3 : ι → MvPolynomial ι ℤ
-  dependentTower : ∀ x ∈ V.dependent, x ≠ towerImpl → ∀ v ∈ (aevalDistinct_3 x).vars,
-    v ∉ V.dependent ∨ v = towerImpl
-  hTowerDistinct : ∀ x : V.dependent, (x : ι) ≠ towerImpl →
+  dependentTower : ∀ x ∈ V.dependent, x ≠ primitive → ∀ v ∈ (aevalDistinct_3 x).vars,
+    v ∉ V.dependent ∨ v = primitive
+  hTowerDistinct : ∀ x : V.dependent, (x : ι) ≠ primitive →
     V.eqn x = denominator * X (x : ι) - aevalDistinct_3 x
   discriminant : MvPolynomial ι ℤ
   hVNotMemDependent_3 : ∀ v ∈ discriminant.vars, v ∉ V.dependent
   gcdAInProof : MvPolynomial ι ℤ
   gcdBGcdA : MvPolynomial ι ℤ
-  normIdentity_2 : gcdAInProof * V.eqn ⟨towerImpl, zMembership_3⟩ +
-    gcdBGcdA * pderiv towerImpl (V.eqn ⟨towerImpl, zMembership_3⟩) = discriminant
+  normIdentity_2 : gcdAInProof * V.eqn ⟨primitive, zMembership_3⟩ +
+    gcdBGcdA * pderiv primitive (V.eqn ⟨primitive, zMembership_3⟩) = discriminant
   hLeadingDivisibility : leading ∣ V.Δ
   hDenominatorDivisibility : denominator ∣ V.Δ
   hDiscriminantDivisibility : discriminant ∣ V.Δ

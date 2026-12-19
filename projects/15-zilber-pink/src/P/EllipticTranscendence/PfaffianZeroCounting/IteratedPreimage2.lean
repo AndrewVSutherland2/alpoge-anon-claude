@@ -160,7 +160,7 @@ theorem iteratedPreimage (h0 : J0Impl) (hd : NormedAddCommGroupNormedSpace_14) {
       fin_cases i
       exacts [pr.mono (by norm_num), pi.mono (by norm_num), coeffEqSupport 2 0]
     have subringInProof_19 := constantCoeffEqAdd (hClosedBallEqBallSubsetClosedBall z hz)
-    obtain ⟨-, s2, P, G2, -, dEqAdd⟩ := sqrtBound h0 (im z subringInProof_19).1 (im z subringInProof_19).2
+    obtain ⟨-, s2, P, G2, -, argumentInProof_457⟩ := sqrtBound h0 (im z subringInProof_19).1 (im z subringInProof_19).2
     obtain ⟨-, -, -, -, morSubalgebraEndGt, -, -, comapInProof, -⟩ := h0.1 z (hc z subringInProof_19)
     have r1 : ‖rangeInclusion z - rangeInclusion z₀‖ ≤ 1 / 2 := (normLePow_2
       (fun w hw => (h0.1 w (hc w hw)).2.2.2.2.2.2.2.1.differentiableAt.differentiableWithinAt)
@@ -176,10 +176,10 @@ theorem iteratedPreimage (h0 : J0Impl) (hd : NormedAddCommGroupNormedSpace_14) {
     have k1Impl := (mvPolynomialInProof.mul_const 1).deriv
     have k2Impl := (mvPolynomialInProof.fun_mul (comapInProof.sub_const (rangeInclusion z₀))).deriv
     have mulLePow_4 : ‖modularFormEta z * rangeInclusion z / 6‖ ≤ 2 * 10 ^ 12 := by
-      have := normLeMul_2 s2 dEqAdd
+      have := normLeMul_2 s2 argumentInProof_457
       rw [norm_div]; simp only [Complex.norm_ofNat]; linarith
     have hNeInProof_7 : ‖-(rangeInclusion z ^ 2 + univIdentity_2 z) / 12‖ ≤ 10 ^ 24 := by
-      have := addLeMax_4 (normLeMul_2 dEqAdd dEqAdd) G2
+      have := addLeMax_4 (normLeMul_2 argumentInProof_457 argumentInProof_457) G2
       rw [norm_div, norm_neg, sq]; simp only [Complex.norm_ofNat]; linarith
     have b0Impl := addLeMax_4 (normLeMul_2 o s2) (normLeMul_2 z1Impl (normLeMul_2 (normLeMul_2 normBoundInProof_20 s2) mulLePow_4))
     have b1Impl := normLeMul_2 b0Impl o

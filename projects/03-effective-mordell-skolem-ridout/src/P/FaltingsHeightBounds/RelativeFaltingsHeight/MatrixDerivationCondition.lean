@@ -1,7 +1,7 @@
 module
 public import P.FaltingsHeightBounds.RelativeFaltingsHeight.TopFormModelCoeffCondition
 public import P.EffectiveAbelianVarieties.AbelianVarietyFoundations.IntermediateFieldAlgebraicClosure
-public import P.FaltingsHeightBounds.RelativeFaltingsHeight.IntermediateFieldAlgebraicClosure
+public import P.FaltingsHeightBounds.RelativeFaltingsHeight.IsThetaUniformization
 
 @[expose] public section
 
@@ -110,7 +110,7 @@ def haveINeZero_5 (hM : 0 < M) (n : Fin g ⊕ Fin g → ℤ) : CharZeroDerivatio
   haveI := NeZero.of_pos hM
   (fun i => Fin.intCast (n (.inl i)), fun i => Fin.intCast (n (.inr i)))
 
-def MatrixSiegelCondition_74 : Prop := ∀ (g M : ℕ) (hM : 0 < M) (τ : Matrix (Fin g) (Fin g) ℂ), SiegelImpl τ →
+def ThetaCharTranslateMul : Prop := ∀ (g M : ℕ) (hM : 0 < M) (τ : Matrix (Fin g) (Fin g) ℂ), SiegelImpl τ →
   ∀ n n' : Fin g ⊕ Fin g → ℤ, ∃ q : ℚ, (∀ z, expInProof_2 M τ (z + mapsToIdentity τ fun j => n' j / M) (haveINeZero_5 hM n) *
       expInProof_2 M τ z (haveINeZero_5 hM n') = Complex.exp (2 * Real.pi * Complex.I * q) *
         expInProof_2 M τ z (haveINeZero_5 hM (n + n')) *

@@ -4,8 +4,8 @@ set_option autoImplicit false
 noncomputable section
 namespace SymplecticEmbeddingZilberPink.VecDotProductVecVecEqZeroIffTheory
 open Matrix Complex SubdomainZilberPink Finset SymplecticEmbeddingZilberPink.B
-open SiegelModularVarieties (Pt matrixSymplecticGroup submoduleAddSubmonoid Lie idealMvPowerSeries_2 arithmeticActionImpl den OfRealFromRowsCondition existsSurjectiveMapRingHom pNeEval ofRealIdentity toR derivationInProof IntegralIdentityLogCondition minpolyIdentity submoduleInProof_2 normLeSingle SubringIsHomogeneousOneData coefficientNormImpl TendstoFilterCondition SubmoduleFinrankCondition ModelSequenceOfBlowupsCondition LieSubmoduleSubmoduleCondition LieSubmoduleSubmoduleCondition_3 BallEncardCondition matrixInProof_17 SubSubmoduleCondition submoduleSubmodule)
-open PureShimura (LieLattice ad isKillingDistinct pts hermitianDomain complexDimension FrameMatrix IsFrame ArithmeticActionCondition_2 DimCondition)
+open SiegelModularVarieties (Pt matrixSymplecticGroup submoduleAddSubmonoid Lie idealMvPowerSeries_2 arithmeticActionImpl den OfRealFromRowsCondition existsSurjectiveMapRingHom pNeEval ofRealIdentity toR derivationInProof IntegralIdentityLogCondition minpolyIdentity submoduleInProof_2 normLeSingle SubringIsHomogeneousOneData ComplexStructureFacts TendstoFilterCondition SubmoduleFinrankCondition ModelSequenceOfBlowupsCondition LieSubmoduleSubmoduleCondition LieSubmoduleSubmoduleCondition_3 BallEncardCondition matrixInProof_17 SubSubmoduleCondition submoduleSubmodule)
+open PureShimura (LieLattice ad killingMatrix periodPoints hermitianDomain complexDimension FrameMatrix IsFrame IsAut Arithmetic)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g n m : ℕ} {L : LieLattice n} {J₀ : Fin n → ℝ}
 
@@ -16,7 +16,7 @@ theorem tracePos {κ : Type} [Fintype κ] [DecidableEq κ] {G A A' : Matrix κ �
     ← Matrix.mul_assoc, e, trace_mul_comm, ← mul_assoc, ← mul_assoc, nonsing_inv_mul _ p.det_pos.ne'.isUnit, one_mul,
     trace_mul_comm] at this
 
-theorem tracePos_7 (l1 : coefficientNormImpl) {τ : Pt g} (h : τ ∈ pNeEval g) {A : matrixSymplecticGroup g ℝ} (a : SubringIsHomogeneousOneData A) (n : A ≠ 0) :
+theorem tracePos_7 (l1 : ComplexStructureFacts) {τ : Pt g} (h : τ ∈ pNeEval g) {A : matrixSymplecticGroup g ℝ} (a : SubringIsHomogeneousOneData A) (n : A ≠ 0) :
     0 < (A * (ofRealIdentity τ * A * ofRealIdentity τ)).trace := by
   obtain ⟨s, -, p, -⟩ := (l1 g).1 τ h
   refine tracePos p ?_ n
@@ -36,7 +36,7 @@ theorem wIdentity_2 {T : Matrix (Fin n) (Fin n) ℝ} {x : Fin n → ℝ} (s : T�
 
 variable (c : UniformlyEncardCondition L J₀ g m)
 
-theorem productSubmodulesEqProd_2 {R : Type} [Field R] [CharZero R] (h₀ : J₀ ∈ pts L) :
+theorem exists_linear_left_inverse_mod_range {R : Type} [Field R] [CharZero R] (h₀ : J₀ ∈ periodPoints L) :
     ∃ π : matrixSymplecticGroup g R →ₗ[R] Fin n → R, ∀ x w, π (continuousLinearMapProj_2 R c x + lowOnePoint R c w) = x := by
   obtain ⟨p, hp⟩ := ((lowOnePoint R c).range.mkQ ∘ₗ continuousLinearMapProj_2 R c).exists_leftInverse_of_injective (LinearMap.ker_eq_bot'.2 fun x e => by
     obtain ⟨w, hw⟩ := (Submodule.Quotient.mk_eq_zero _).1 e
@@ -100,16 +100,16 @@ theorem matrixIdentity_316 (y : Fin n → ℝ) : ad L ℝ y * polynomialMvPolyno
 end
 
 variable {c}
-theorem matrixIdentity_453 (l1 : coefficientNormImpl) {τ : Pt g} {x : Fin n → ℝ} (h : c.subringMvPolynomial_3 τ x) : c.matrixInProof_73 x * c.matrixInProof_73 x = -1 :=
+theorem matrixIdentity_453 (l1 : ComplexStructureFacts) {τ : Pt g} {x : Fin n → ℝ} (h : c.subringMvPolynomial_3 τ x) : c.matrixInProof_73 x * c.matrixInProof_73 x = -1 :=
   h.2 ▸ ((l1 g).1 τ h.1.1).1
 
-theorem posDefInProof_10 (l1 : coefficientNormImpl) (logLeMul : ModelSequenceOfBlowupsCondition) {τ : Pt g} {x : Fin n → ℝ} (h : c.subringMvPolynomial_3 τ x) : (-(aevalMemSubmodule_2 c ℝ * polynomialMvPolynomial L x)).PosDef :=
+theorem posDefInProof_10 (l1 : ComplexStructureFacts) (logLeMul : ModelSequenceOfBlowupsCondition) {τ : Pt g} {x : Fin n → ℝ} (h : c.subringMvPolynomial_3 τ x) : (-(aevalMemSubmodule_2 c ℝ * polynomialMvPolynomial L x)).PosDef :=
   .of_dotProduct_mulVec_pos (wIdentity_2 (matrixTransposeApplyEq_3 c) (addEqZero_5 c x)) fun y y0Impl => by
     rw [star_trivial, neg_mulVec, dotProduct_neg, ← mulVec_mulVec, coeffIdentity_73, inrIdentity_2 c (matrixIdentity_453 l1 h), mul_neg, trace_neg, neg_neg,
       ← h.2]
     exact tracePos_7 l1 h.1.1 (aEqZero_14 c logLeMul y) fun e => y0Impl (injectiveInProof_30 c (e.trans (map_zero _).symm))
 
-theorem ptsIff (l1 : coefficientNormImpl) (logLeMul : ModelSequenceOfBlowupsCondition) (h₀ : J₀ ∈ pts L) {τ : Pt g} {x : Fin n → ℝ} (h : c.subringMvPolynomial_3 τ x) : x ∈ pts L :=
+theorem ptsIff (l1 : ComplexStructureFacts) (logLeMul : ModelSequenceOfBlowupsCondition) (h₀ : J₀ ∈ periodPoints L) {τ : Pt g} {x : Fin n → ℝ} (h : c.subringMvPolynomial_3 τ x) : x ∈ periodPoints L :=
   ⟨expIdentity c (matrixIdentity_453 l1 h), .of_dotProduct_mulVec_pos (wIdentity_2 matrixCastEq (addEqZero x)) fun y y0Impl => by
     rw [star_trivial, neg_mulVec, dotProduct_neg, ← mulVec_mulVec, traceIdentity, ← trace_neg, ← mul_neg]
     refine tracePos (posDefInProof_10 l1 logLeMul h) ?_ fun e => y0Impl (xEqZero_2 h₀ e)
@@ -138,7 +138,7 @@ theorem submoduleIff_83 (Y : matrixSymplecticGroup g ℝ) : Y ∈ submoduleInPro
   · rintro ⟨x, rfl⟩
     exact submoduleMembership_89 (instNoIndexOfNat c) c.ρ (fun i => ⟨Pi.single i 1, (Fintype.linearCombination_apply_single _ _ _ _).trans (one_smul _ _)⟩) x
 
-theorem existsSubIffMem (l1 : coefficientNormImpl) (logLeMul : ModelSequenceOfBlowupsCondition) (dimInProof_3 : LieSubmoduleSubmoduleCondition) (dimInProof_5 : LieSubmoduleSubmoduleCondition_3) {τ : Pt g} (h : τ ∈ existsSurjectiveMapRingHom c.prodMemF) : ∃ x, c.subringMvPolynomial_3 τ x := by
+theorem existsSubIffMem (l1 : ComplexStructureFacts) (logLeMul : ModelSequenceOfBlowupsCondition) (dimInProof_3 : LieSubmoduleSubmoduleCondition) (dimInProof_5 : LieSubmoduleSubmoduleCondition_3) {τ : Pt g} (h : τ ∈ existsSurjectiveMapRingHom c.prodMemF) : ∃ x, c.subringMvPolynomial_3 τ x := by
   have o := memMatrixMembership c l1
   obtain ⟨N, e, -⟩ := (dimInProof_5 g c.τ₀).2.1 _ (subIff_2 logLeMul o)
   have N' : SubSubmoduleCondition (instNoIndexOfNat c) c.τ₀ := ⟨c.mem, fun A ⟨x, a⟩ => toSubringInProof_3 c logLeMul A ((addIff_7 c A).2 ⟨x, 0, by rw [map_zero, add_zero, a]⟩),
@@ -151,8 +151,8 @@ theorem existsSubIffMem (l1 : coefficientNormImpl) (logLeMul : ModelSequenceOfBl
   rw [cardEqAdd, map_add, map_smul, hy, o.2, cardEqAdd]
   module
 
-theorem cardEqMinpoly (l1 : coefficientNormImpl) (logLeMul : ModelSequenceOfBlowupsCondition) (dimInProof_3 : LieSubmoduleSubmoduleCondition) (dimInProof_5 : LieSubmoduleSubmoduleCondition_3) (a3 : BallEncardCondition) : FamIsAlgClosedCondition := fun g n m L J₀ c h₀ τ h => by
-  obtain ⟨π, hπ⟩ := productSubmodulesEqProd_2 (R := ℝ) c h₀
+theorem cardEqMinpoly (l1 : ComplexStructureFacts) (logLeMul : ModelSequenceOfBlowupsCondition) (dimInProof_3 : LieSubmoduleSubmoduleCondition) (dimInProof_5 : LieSubmoduleSubmoduleCondition_3) (a3 : BallEncardCondition) : FamIsAlgClosedCondition := fun g n m L J₀ c h₀ τ h => by
+  obtain ⟨π, hπ⟩ := exists_linear_left_inverse_mod_range (R := ℝ) c h₀
   have finiteIndexInProof_14 := memMatrixMembership c l1
   have e : ∀ τ x, c.subringMvPolynomial_3 τ x → (1 / 2 : ℝ) • π (ofRealIdentity τ) = x := fun τ x o => by
     rw [o.2, cardEqAdd, ← map_smul (continuousLinearMapProj_2 ℝ c), hπ, smul_smul]
@@ -167,10 +167,10 @@ theorem cardEqMinpoly (l1 : coefficientNormImpl) (logLeMul : ModelSequenceOfBlow
     ((l1 g).2.2.1.mono (t := existsSurjectiveMapRingHom c.prodMemF) fun _ h => h.1)).const_smul (1 / 2 : ℝ))).subset_connectedComponentIn ⟨_, finiteIndexInProof_14.1, e _ _ finiteIndexInProof_14⟩ ?_ ⟨τ, h, e _ _ o⟩, o⟩
   rintro _ ⟨τ, h, rfl⟩
   obtain ⟨x, o⟩ := existsSubIffMem c l1 logLeMul dimInProof_3 dimInProof_5 h
-  exact (congrArg (· ∈ pts L) (e _ _ o)).mpr (ptsIff l1 logLeMul h₀ o)
+  exact (congrArg (· ∈ periodPoints L) (e _ _ o)).mpr (ptsIff l1 logLeMul h₀ o)
 
 variable {c}
-theorem xMembership_13 (p : FamIsAlgClosedCondition) (h₀ : J₀ ∈ pts L) {τ : Pt g} {x : Fin n → ℝ} (h : c.subringMvPolynomial_3 τ x) : x ∈ hermitianDomain L J₀ :=
+theorem xMembership_13 (p : FamIsAlgClosedCondition) (h₀ : J₀ ∈ periodPoints L) {τ : Pt g} {x : Fin n → ℝ} (h : c.subringMvPolynomial_3 τ x) : x ∈ hermitianDomain L J₀ :=
   let ⟨_, d, o⟩ := p g n m L J₀ c h₀ τ h.1
   injectiveMatrix_4 c (o.2.symm.trans h.2) ▸ d
 

@@ -11,7 +11,7 @@ set_option linter.all false
 noncomputable section
 namespace PureShimura.E
 open Pointwise
-theorem existsSubmodulePrime {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) {c : ℕ} (_ : c ≤ submoduleInProof_30) : ∃ e ≤ PureShimuraBounds.A 9 submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.primeInProof_24 c e := ⟨2 * c + 2 * ((c + 1).factorial * 2 ^ c) * c, by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity, fun P X hX h0 h => by
+theorem existsSubmodulePrime {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) {c : ℕ} (_ : c ≤ submoduleInProof_30) : ∃ e ≤ PureShimuraBounds.A 9 submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.primeInProof_24 c e := ⟨2 * c + 2 * ((c + 1).factorial * 2 ^ c) * c, by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity, fun P X hX h0 h => by
   classical
   obtain ⟨y', p, b⟩ := h _ (Nat.find_spec h0)
   refine ⟨_, Nat.find_spec h0, ?_⟩
@@ -80,7 +80,7 @@ namespace PureShimura.E.SquarefreeCondition
 open Polynomial
 open W (PowLePowRightOneLeTwoCondition)
 open SubgroupZModCondition (MatrixSubmoduleArithmeticAction)
-theorem existsDetNatAbs_2 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) (S : EvenAevalIdentityValuationData) (D : Dt) (_ : (S.C D).r 3 ≤ submoduleInProof_30) : ∃ c ≤ PureShimuraBounds.A 9 submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.primeInProof_7 S D c := ⟨(S.C D).r 3 + 4, by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity, fun y k η ⟨hy, fd, _, _⟩ ⟨hValuePos_3, s, s0, hs⟩ => by
+theorem existsDetNatAbs_2 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) (S : EvenAevalIdentityValuationData) (D : Dt) (_ : (S.C D).r 3 ≤ submoduleInProof_30) : ∃ c ≤ PureShimuraBounds.A 9 submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.primeInProof_7 S D c := ⟨(S.C D).r 3 + 4, by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity, fun y k η ⟨hy, fd, _, _⟩ ⟨hValuePos_3, s, s0, hs⟩ => by
   choose N inlInr_2 b hN using fun i => ackMembership (hs i).1 (hs i).2 hValuePos_3
   have minpolyIdentity := ((S.C D).base 3 three_pos dvd_rfl).1.model
   refine ⟨∏ i, N i, Finset.prod_pos fun i _ => inlInr_2 i, ?_, fun p v d f => ?_⟩
@@ -125,7 +125,7 @@ end PureShimura.E.SquarefreeCondition
 namespace PureShimura.E.SquarefreeCondition
 open Polynomial NumberField Module
 open W (PowLePowRightOneLeTwoCondition)
-theorem existsSubmodulePrime_2 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) (S : EvenAevalIdentityValuationData) (D : Dt) (az : PureShimuraBounds.IsAlgebraicSubringCondition submoduleInProof_30 ((S.C D).ζ 3)) : ∃ c ≤ PureShimuraBounds.A 9 submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.primeInProof_6 S D c := by
+theorem existsSubmodulePrime_2 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) (S : EvenAevalIdentityValuationData) (D : Dt) (az : PureShimuraBounds.IsAlgebraicSubringCondition submoduleInProof_30 ((S.C D).ζ 3)) : ∃ c ≤ PureShimuraBounds.A 9 submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.primeInProof_6 S D c := by
   obtain ⟨bs, al⟩ := (S.C D).base 3 three_pos dvd_rfl
   obtain ⟨m, c, cl, m0, hm⟩ := PureShimuraBounds.ValInvImpTheory.addNeMul az
   have : submoduleInProof_30 ≤ submoduleInProof_30 := le_rfl
@@ -133,7 +133,7 @@ theorem existsSubmodulePrime_2 {submoduleInProof_30 : ℕ} (factorialBoundIdenti
   refine ⟨c + 7, by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity, fun y k η ⟨hy, fd, aevalIdentity_14, rk⟩ ⟨hValuePos_3, s, s0, hs⟩ => ?_⟩
   obtain ⟨j, z⟩ := Function.ne_iff.1 (bs.model.ne y hy)
   obtain ⟨N, w, inlInr_2, e, hw, -⟩ := idealEqLog (hs j).1 (hs j).2 (mul_ne_zero s0 z)
-  have finsuppStrictBound : w * s ≠ 0 := mul_ne_zero (by rintro rfl; exact Int.cast_ne_zero.2 inlInr_2 (e.symm.trans (mul_zero _))) s0
+  have argumentInProof_399 : w * s ≠ 0 := mul_ne_zero (by rintro rfl; exact Int.cast_ne_zero.2 inlInr_2 (e.symm.trans (mul_zero _))) s0
   have hb : ∀ i, PowLePowRightOneLeTwoCondition (finrank ℚ k * η) (w * s * (S.C D).θ 3 y i) := fun i =>
     (mul_assoc w s _).symm ▸ W.ConsInjectiveIffLinearIndependentTheory.mono (W.ConsInjectiveIffLinearIndependentTheory.mul hw (hs i).2) (le_of_eq (by ring))
   obtain ⟨G, hG⟩ : ∃ G : Set ℂ, G = insert (m * (S.C D).ζ 3) (Set.range fun i => w * s * (S.C D).θ 3 y i) := ⟨_, rfl⟩
@@ -147,11 +147,11 @@ theorem existsSubmodulePrime_2 {submoduleInProof_30 : ℕ} (factorialBoundIdenti
       rwa [show s * (S.C D).θ 3 y j * w * ((S.C D).θ 3 y i / (S.C D).θ 3 y j) = w * s * (S.C D).θ 3 y i by field_simp] at this)
   haveI := FiniteDimensional.of_injective (IntermediateField.inclusion le).toLinearMap (IntermediateField.inclusion_injective le)
   haveI : NumberField (IntermediateField.adjoin ℚ G) := ⟨⟩
-  have submoduleInProof_8 : ∀ i, w * s * (S.C D).θ 3 y i ∈ IntermediateField.adjoin ℚ G := fun i =>
+  have argumentInProof_510 : ∀ i, w * s * (S.C D).θ 3 y i ∈ IntermediateField.adjoin ℚ G := fun i =>
     IntermediateField.subset_adjoin _ _ (hG ▸ Or.inr ⟨i, rfl⟩)
   have p0 : 0 ≤ finrank ℚ k * η := by positivity
-  refine ⟨_, inferInstance, le, ⟨hy, inferInstance, ?_, fun i i' => mul_div_mul_left _ _ finsuppStrictBound ▸ div_mem (submoduleInProof_8 i) (submoduleInProof_8 i')⟩,
-    ⟨p0, _, finsuppStrictBound, fun i => ⟨submoduleInProof_8 i, hb i⟩⟩, (discrLeFinrank_2 (submoduleEqTop_2 (B := finrank ℚ k * η + c) (by positivity) ?_)).trans ?_⟩
+  refine ⟨_, inferInstance, le, ⟨hy, inferInstance, ?_, fun i i' => mul_div_mul_left _ _ argumentInProof_399 ▸ div_mem (argumentInProof_510 i) (argumentInProof_510 i')⟩,
+    ⟨p0, _, argumentInProof_399, fun i => ⟨argumentInProof_510 i, hb i⟩⟩, (discrLeFinrank_2 (submoduleEqTop_2 (B := finrank ℚ k * η + c) (by positivity) ?_)).trans ?_⟩
   · have := div_mem (IntermediateField.subset_adjoin ℚ G (hG.ge (Or.inl rfl))) (intCast_mem _ m)
     rwa [mul_div_cancel_left₀ _ (Int.cast_ne_zero.2 m0)] at this
   · rw [hG]
@@ -185,7 +185,7 @@ theorem existsSubmodulePrime_2 {submoduleInProof_30 : ℕ} (factorialBoundIdenti
 end PureShimura.E.SquarefreeCondition
 namespace PureShimura.GaloisRepresentations
 open NumberField Module
-open E (snocLast EqvSymCondition)
+open E (snocLast ChebotarevBound)
 open Cardinal
 theorem powBoundInProof_1545 (c₁ e : ℕ) : ∃ C ≤ 4 ^ (2 * c₁ + e + 3), 5 ≤ C ∧ ∀ A : ℝ, 2 ≤ A → ((5 + C : ℕ) : ℝ) ^ c₁ * A ^ e ≤ A ^ C := by
   obtain ⟨t, ht⟩ : ∃ t, t = 2 * c₁ + e + 3 := ⟨_, rfl⟩
@@ -204,7 +204,7 @@ theorem powBoundInProof_1545 (c₁ e : ℕ) : ∃ C ≤ 4 ^ (2 * c₁ + e + 3), 
     _ ≤ (A ^ (2 * t + 1)) ^ c₁ * A ^ e := by gcongr
     _ = A ^ ((2 * t + 1) * c₁ + e) := by rw [← pow_mul, ← pow_add]
     _ ≤ A ^ (4 ^ t) := pow_le_pow_right₀ hA1 hC
-theorem existsSubmodule_6 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) (hCLeH_2 : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.subgroupSubalgebraSubmonoid c) (fixedFieldInProof : ToMonoidHomUnderTheory.ValuationSubringComapCondition) (hD : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.addBoundEvalGt_2 c) (hR : _root_.SiegelModularVarieties.GaloisOrbitLemmas.NumberFieldPrimeCondition) : ∃ c ≤ PureShimuraBounds.A 9 submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.primeSizedMatrix c := by
+theorem existsSubmodule_6 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) (hCLeH_2 : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.subgroupSubalgebraSubmonoid c) (fixedFieldInProof : ToMonoidHomUnderTheory.ValuationSubringComapCondition) (hD : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.addBoundEvalGt_2 c) (hR : _root_.SiegelModularVarieties.GaloisOrbitLemmas.NumberFieldPrimeCondition) : ∃ c ≤ PureShimuraBounds.A 9 submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.primeSizedMatrix c := by
   classical
   obtain ⟨c₁, _, hc₁⟩ := hCLeH_2
   obtain ⟨c₂, _, hc₂⟩ := hD
@@ -273,7 +273,7 @@ theorem existsSubmodule_6 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : 
     have e' : v.σ x = τ x := (hvImpl ⟨x, hxL⟩).trans (hValuationGt ⟨x, hxL⟩)
     change τ.symm (v.σ x) = x
     rw [e', τ.symm_apply_apply]
-  have isDedekindDomainHeightOneSpectrum_8 : ∀ ℓ ∈ (discr L).natAbs.primeFactors, ℓ ∈ r.primeFactors := by
+  have argumentInProof_385 : ∀ ℓ ∈ (discr L).natAbs.primeFactors, ℓ ∈ r.primeFactors := by
     intro ℓ hℓ
     rw [Nat.mem_primeFactors] at hℓ ⊢
     obtain ⟨hPrimeFactorsEqMemPrimeFactors, hHasDerivAtIdentity, -⟩ := hℓ
@@ -284,7 +284,7 @@ theorem existsSubmodule_6 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : 
   have hS : ∑ ℓ ∈ (discr L).natAbs.primeFactors, Real.log ℓ ≤ Real.log r := by
     have hPrNePolynomial : ∀ ℓ ∈ r.primeFactors, ℓ ≠ 0 := fun ℓ hℓ => (Nat.prime_of_mem_primeFactors hℓ).ne_zero
     calc _ ≤ ∑ ℓ ∈ r.primeFactors, Real.log ℓ :=
-          Finset.sum_le_sum_of_subset_of_nonneg isDedekindDomainHeightOneSpectrum_8 fun ℓ _ _ => Real.log_natCast_nonneg ℓ
+          Finset.sum_le_sum_of_subset_of_nonneg argumentInProof_385 fun ℓ _ _ => Real.log_natCast_nonneg ℓ
       _ = Real.log ((∏ ℓ ∈ r.primeFactors, ℓ : ℕ) : ℝ) := by
           rw [Nat.cast_prod, Real.log_prod]
           intro ℓ hℓ
@@ -368,7 +368,7 @@ theorem existsLeRflFin (n : ℕ) : ∃ c ≤ n ^ n, PureShimuraBounds.ValInvImpT
 end PureShimura.GaloisRepresentations
 namespace PureShimura.GaloisRepresentations
 open Matrix
-theorem mulEqZero_10 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (commuteRefl : ValuationConditionLieCondition) (D : Dt) (smImpl : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.submoduleMvPolynomial_6 D c) : ∃ c ≤ PureShimuraBounds.A 9 submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.evalGtLogBound D c := by
+theorem mulEqZero_10 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (commuteRefl : ValuationConditionLieCondition) (D : Dt) (smImpl : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.submoduleMvPolynomial_6 D c) : ∃ c ≤ PureShimuraBounds.A 9 submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.evalGtLogBound D c := by
   obtain ⟨c, _, hc⟩ := smImpl
   refine ⟨((c + 1) * c + 1) * c + 1, by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity, fun y U t B h hMLeR_2 => ?_⟩
   have r := aevalIdentityIdentity_83 addBound_3 dimInProof_2 commuteRefl y U t B h

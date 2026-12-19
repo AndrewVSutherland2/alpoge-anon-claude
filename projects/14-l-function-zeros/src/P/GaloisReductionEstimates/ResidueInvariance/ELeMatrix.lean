@@ -70,8 +70,8 @@ theorem eLeMatrix_3 (V : Finset (OnePoint K)) (hV : (OnePoint.infty : OnePoint K
   rw [← linearMapCharpoly, matrixIdentity_2, matrixIdentity (submonoidEnd.coeffEqSupport _ T') ξ, matrixIdentity (submonoidEnd.coeffEqSupport _ T') η, matrixIdentity (submonoidEnd.coeffEqSupport _ T') χ] at hE
   have hB := submonoidEnd.matrixBound_3 χ w (IntermediateFieldFiniteDimensional_2 • Fs w)
   rw [matrixIdentity_4, matrixIdentity (Fs w)] at hB
-  have hEvalEqZero := (hzzImpl w).1
-  rw [hg] at hEvalEqZero
+  have argumentInProof_411 := (hzzImpl w).1
+  rw [hg] at argumentInProof_411
   have j2Impl := mul_le_mul_of_nonneg_left (hMXLeSubmonoidEnd w hw) hd.le
   have hLogBound_49 : IntermediateFieldFiniteDimensional_2 * gMemIdeal - o + δ * (IntermediateFieldFiniteDimensional_2 * mX' - o) - g w (zzImpl w) ≤ IntermediateFieldFiniteDimensional_2 * conePairing (χ.ringHomBound w) (Fs w) := by
     linarith [hMulLeSubmonoidEnd_2 w hw]

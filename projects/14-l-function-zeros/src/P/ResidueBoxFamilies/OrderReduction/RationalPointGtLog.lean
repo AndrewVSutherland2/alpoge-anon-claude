@@ -28,12 +28,12 @@ theorem distBound_44 {X : Type} [MetricSpace X] [RadialMetricAction X] [IsComple
 theorem rationalPointGtLog {S S₁ δ : ℝ} (hS : 100 ≤ S) (hS₁ : 10 ^ 9 ≤ S₁) (hSBound_8 : S₁ ≤ S) (hδ : 1 / S₁ ≤ δ)
     (hδ₁ : δ ≤ 1) (ω : TotalDegreeRegularCondition) (hΛ : S ^ 140 ≤ ω.Λ) {N : ℕ} (hN : 1 ≤ N) {y : FamImpl w Γ} {R D o : ℝ}
     (hR : N * (R + 1) ≤ S₁) (hD : N * D + N * S₁ ^ 6 * Real.log S ≤ S) (h : RationalPointInProof y R D o) :
-    RationalPointInProof (FamImpl.productSubmodules fun _ : Fin N => y) (N * (R + δ)) (N * D + N * S₁ ^ 6 * Real.log S) (N * (o + δ)) := by
+    RationalPointInProof (FamImpl.pi fun _ : Fin N => y) (N * (R + δ)) (N * D + N * S₁ ^ 6 * Real.log S) (N * (o + δ)) := by
   have hS0 : (0 : ℝ) < S := by linarith
   have hMulNonnegIdentity : (0 : ℝ) < S₁ := by linarith
   have hN1 : (1 : ℝ) ≤ N := by exact_mod_cast hN
   have hValueNonneg : 0 ≤ δ := le_trans (by positivity) hδ
-  have differentiableOnEqExp : 0 ≤ Real.log S := Real.log_nonneg (by linarith)
+  have argumentInProof_397 : 0 ≤ Real.log S := Real.log_nonneg (by linarith)
   intro X hX
   have singleInProof_50 : ∀ i : Fin N, IsUniformLocal fun o => X o i := fun i =>
     ((iffCardSubmoduleIndep (E := fun i o => X o i)).1 hX).1 i
@@ -62,7 +62,7 @@ theorem rationalPointGtLog {S S₁ δ : ℝ} (hS : 100 ≤ S) (hS₁ : 10 ^ 9 �
       _ = S₁ ^ 6 := by ring
   refine ⟨v, hvImpl.mono ?_ ?_, ?_⟩
   · nlinarith
-  · have := mul_le_mul_of_nonneg_left hFinrankIdentity (mul_nonneg (by positivity : (0 : ℝ) ≤ N) differentiableOnEqExp)
+  · have := mul_le_mul_of_nonneg_left hFinrankIdentity (mul_nonneg (by positivity : (0 : ℝ) ≤ N) argumentInProof_397)
     nlinarith
   · have hsum : dist (boxSum Finset.univ u) (boxSum Finset.univ fun i : Fin N => y.Y fun o => X o i) ≤ N * o := by
       refine (distBound_44 _ _ _).trans ?_

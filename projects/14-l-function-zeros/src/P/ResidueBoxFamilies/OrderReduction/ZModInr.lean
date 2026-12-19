@@ -6,7 +6,7 @@ public import P.ResidueBoxFamilies.OrderReduction.BoxNatCastZmodVal
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.SumPiEquivProdPiMinLeMinRightTheory
+namespace ArtinLSeries.ProductFamilyEstimates.SumPiEquivProdPiMinLeMinRightTheory
 
 variable {σ : Type}
 
@@ -17,4 +17,4 @@ def zMod_174 {P : σ ⊕ σ → ℕ} {Q : σ → ℕ} (a : ∀ s, ZMod (P s)) (d
   | Sum.inl i => a (Sum.inl i)
   | Sum.inr i => a (Sum.inr i) + ((d i).val : ZMod _)
 
-end ArtinLSeries.CutOutInWeightImpl.SumPiEquivProdPiMinLeMinRightTheory
+end ArtinLSeries.ProductFamilyEstimates.SumPiEquivProdPiMinLeMinRightTheory

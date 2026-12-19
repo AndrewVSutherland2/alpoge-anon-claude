@@ -59,7 +59,7 @@ theorem toAffineIdentity {Z₀} (h₀ : SpanBoundArithmeticActionCondition D₀ 
       (Units.continuous_val.comp (continuousEqOne (h₀.aevalEqZero_2 d)).1).continuousOn
     exact (pow_unbounded_of_one_lt C one_lt_two).imp fun c l _ t m => (h t (mem_closedBall_zero_iff.2 m)).trans l.le
   choose c2 h2 using this
-  refine ⟨Finset.univ.sup c1 + Finset.univ.sup c2, fun D ι X ⟨⟨q, q0, mvPolynomialGt_2, totalDegreeIffEval⟩, _, hm, _, _, sp⟩ => ?_⟩
+  refine ⟨Finset.univ.sup c1 + Finset.univ.sup c2, fun D ι X ⟨⟨q, q0, mvPolynomialGt_2, argumentInProof_518⟩, _, hm, _, _, sp⟩ => ?_⟩
   replace hm := castHomIdentity_3 (K := ℚ_[r]) hm
   replace sp : ∀ W : Submodule ℚ_[r] (MatrixMvPolynomialCondition D.n ℚ_[r]), (∀ (ω : FlipCondition D.n ℚ_[r]) x, (∀ z, ω * ad D.L _ z = ad D.L _ z * ω) →
       ω *ᵥ ι.map (Rat.castHom ℚ_[r]) *ᵥ x ∈ W) → W = ⊤ := fun W h => adjoinEqTop_3 fun i =>
@@ -75,11 +75,11 @@ theorem toAffineIdentity {Z₀} (h₀ : SpanBoundArithmeticActionCondition D₀ 
   have matrixCons : ∀ a, ‖ad D.L ℚ_[r] (ι.map (Rat.castHom ℚ_[r]) *ᵥ Pi.single a 1)‖ ≤ X + 2 := fun a =>
     norm_sum_le_of_forall_le_of_nonneg (by positivity) fun i _ => by
       rw [norm_smul, mulVec_single_one]
-      exact (mul_le_of_le_one_right (norm_nonneg _) (nz _)).trans ((mulLeOne_4 q0 (totalDegreeIffEval i a)).trans (by exact_mod_cast mvPolynomialGt_2.trans (by omega)))
+      exact (mul_le_of_le_one_right (norm_nonneg _) (nz _)).trans ((mulLeOne_4 q0 (argumentInProof_518 i a)).trans (by exact_mod_cast mvPolynomialGt_2.trans (by omega)))
   generalize ι.map (Rat.castHom ℚ_[r]) = j at hm sp matrixCons
   have colIdentity : ∀ x y, ad D.L _ (j *ᵥ x) *ᵥ j *ᵥ y = j *ᵥ ad D₀.L _ x *ᵥ y := fun x y => by rw [mulVec_mulVec, ← hm, mulVec_mulVec]
   let π := FreeAlgebra.lift ℚ_[r] fun a => ad D.L ℚ_[r] (j *ᵥ Pi.single a 1)
-  have mapDomainEqDegree : ∀ p, j * π₀ p = π p * j ∧ ∀ ω, (∀ z, ω * ad D.L _ z = ad D.L _ z * ω) → ω * π p = π p * ω := fun p => by
+  have argumentInProof_483 : ∀ p, j * π₀ p = π p * j ∧ ∀ ω, (∀ z, ω * ad D.L _ z = ad D.L _ z * ω) → ω * π p = π p * ω := fun p => by
     induction p using FreeAlgebra.induction with
     | grade0 a => simp [Algebra.algebraMap_eq_smul_one]
     | grade1 a => simp only [π, π₀, FreeAlgebra.lift_ι_apply]; exact ⟨hm _, fun ω h => h _⟩
@@ -88,7 +88,7 @@ theorem toAffineIdentity {Z₀} (h₀ : SpanBoundArithmeticActionCondition D₀ 
     | add p q a b => exact ⟨by rw [map_add, map_add, Matrix.mul_add, Matrix.add_mul, a.1, b.1], fun ω h => by
         rw [map_add, mul_add, add_mul, a.2 ω h, b.2 ω h]⟩
   have kroneckerMapEqTrace : ∀ p, π₀ p = 0 → π p = 0 := fun p e => toLin'.injective ((LinearMap.ker_eq_top.1 (sp _ fun ω x h => by
-    rw [LinearMap.mem_ker, toLin'_apply, mulVec_mulVec, ← (mapDomainEqDegree p).2 ω h, ← mulVec_mulVec, mulVec_mulVec x, ← (mapDomainEqDegree p).1, e]
+    rw [LinearMap.mem_ker, toLin'_apply, mulVec_mulVec, ← (argumentInProof_483 p).2 ω h, ← mulVec_mulVec, mulVec_mulVec x, ← (argumentInProof_483 p).1, e]
     simp)).trans (map_zero _).symm)
   have T : SpanBoundArithmeticActionCondition D fun p q => j *ᵥ Z₀ p q := ⟨h₀.rel.map j.mulVecLin.toAddMonoidHom (P := fun _ => True) (fun _ _ => trivial)
     fun x y _ _ => ⟨trivial, colIdentity x y⟩, fun W w id => sp W fun ω x h => by

@@ -31,7 +31,7 @@ theorem asIdealLeFinrank_2 {K : Type} [Field K] [NumberField K] (x : K) (hx : x 
       (∀ v : HeightOneSpectrum (𝓞 K), vAdd v x ≠ 0 → ∃ l ∈ S, (l : 𝓞 K) ∈ v.asIdeal) ∧
       ∑ l ∈ S, Real.log l ≤ 2 * finrank ℚ K * ht x := by
   classical
-  choose p hp hpvImpl differentiableOnEqExp using primeLeLog (K := K)
+  choose p hp hpvImpl argumentInProof_397 using primeLeLog (K := K)
   refine ⟨(heightOneSpectrum x).image p, ?_, ?_, ?_⟩
   · intro l hl
     obtain ⟨v, -, rfl⟩ := Finset.mem_image.mp hl
@@ -44,7 +44,7 @@ theorem asIdealLeFinrank_2 {K : Type} [Field K] [NumberField K] (x : K) (hx : x 
         ≤ ∑ v ∈ heightOneSpectrum x, Real.log (p v) :=
           Finset.sum_image_le_of_nonneg fun _ _ ↦ Real.log_natCast_nonneg _
       _ ≤ ∑ v ∈ heightOneSpectrum x, Real.log (Ideal.absNorm v.asIdeal : ℝ) :=
-          Finset.sum_le_sum fun v _ ↦ differentiableOnEqExp v
+          Finset.sum_le_sum fun v _ ↦ argumentInProof_397 v
       _ = finrank ℚ K * logIdeal_2 (heightOneSpectrum x) := by
           rw [logIdeal_2, mul_div_cancel₀ _ hd.ne']
       _ ≤ finrank ℚ K * (2 * ht x) :=

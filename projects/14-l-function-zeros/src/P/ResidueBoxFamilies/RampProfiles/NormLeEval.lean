@@ -144,7 +144,7 @@ theorem normLeEval (C₀ T h Θ Λ r M L R D o unpairPair measureInProof_22 ch :
       have aclInProof : 70 * Q ^ 3 * T ^ 6 ≤ Q ^ 4 * T ^ 6 :=
         mul_le_mul_of_nonneg_right (hQs 3 70 (by norm_num)) subgroupInProof_18.le
       have reindexFromBlocks : Q ^ 4 * T ^ 6 ≤ T * T ^ 6 := mul_le_mul_of_nonneg_right (hQp 4 (by norm_num)) subgroupInProof_18.le
-      have artinLSeriesFilter_4 : 0 ≤ Q ^ 3 * T ^ 6 := (mul_pos (pow_pos hAevalGtElim 3) subgroupInProof_18).le
+      have argumentInProof_173 : 0 ≤ Q ^ 3 * T ^ 6 := (mul_pos (pow_pos hAevalGtElim 3) subgroupInProof_18).le
       have hMulEqMulLeMul_2 : T * T ^ 6 ≤ T ^ (10000 * K) := by
         rw [← pow_succ']; exact pow_le_pow_right₀ coefficientNormInProof (by omega)
       linarith

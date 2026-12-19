@@ -3,7 +3,7 @@ import P.AbcRelativeForms.TowerExponentBounds.BlockSizeAddLeAdd
 import P.AbcRelativeForms.TowerExponentBounds.MaxFieldWideLeafData
 
 namespace Arithmetic.RelativeForm
-open E E.LamIdentityAbcStatementCondition AllDegreesForm AllDegreesForm.KeepKeepData AllDegreesForm.UniformVojtaSteps V.GrowthSteps
+open E E.ConstantTowerBounds AllDegreesForm AllDegreesForm.KeepKeepData AllDegreesForm.UniformVojtaSteps V.GrowthSteps
 open SubIffFamCondition_2 (belowInProof_4)
 open TowerConstantsImpl (belowInProof_3)
 

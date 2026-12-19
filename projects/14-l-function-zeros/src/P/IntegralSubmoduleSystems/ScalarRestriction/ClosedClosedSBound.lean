@@ -108,7 +108,7 @@ theorem closedSBound {ε : ℕ → O} {u : ∀ (κ : Type) [Fintype κ], T.Sub (
   rw [(hu κ).2 n]
   have h1 : subInProof_36 T ω a (u κ) ≤ subInProof_36 T ω a (subInProof_36 T ω (ε n) (T.o.pow (κ × D))) ⊔
       subInProof_36 T ω a (T.scale (n : ℝ) (T.o.pow (κ × D))) :=
-    (SubmoduleSystem.Sub.monoIdentity _ (leSupLeftLe T ω hu n)).trans (SubmoduleSystem.Sub.subDirectSumSubmodules _ _ _).le
+    (SubmoduleSystem.Sub.monoIdentity _ (leSupLeftLe T ω hu n)).trans (SubmoduleSystem.Sub.map_sup _ _ _).le
   refine h1.trans (sup_le_sup ?_ (closedSubmoduleSystemLe T ω a _))
   rw [mulIdentity_1100, mul_comm, ← mulIdentity_1100]
   exact SubmoduleSystem.Sub.monoIdentity _ (submoduleSystemSubLe_11 T _)
@@ -134,7 +134,7 @@ theorem closedClosedSBound {P : Nat.Primes} (hT : T.SubmoduleSystemSubCondition 
     exact neg_mem (hε n).1
   have hB : subInProof_36 T ω (1 - ε n) S ≤ T.scale (n : ℝ) (T.o.pow (κ × D)) := by
     refine (SubmoduleSystem.Sub.monoIdentity _ (inf_le_left.trans (leSupLeftLe T ω hu n))).trans ?_
-    refine (SubmoduleSystem.Sub.subDirectSumSubmodules _ _ _).le.trans (sup_le ?_ (closedSubmoduleSystemLe T ω _ _))
+    refine (SubmoduleSystem.Sub.map_sup _ _ _).le.trans (sup_le ?_ (closedSubmoduleSystemLe T ω _ _))
     show subInProof_36 T ω (1 - ε n) (subInProof_36 T ω (ε n) (T.o.pow (κ × D))) ≤ _
     rw [mulIdentity_1100, mul_comm]
     exact idealMemSpanSingletonLe_3 T ω P.prop hT n hPowIdentity_9

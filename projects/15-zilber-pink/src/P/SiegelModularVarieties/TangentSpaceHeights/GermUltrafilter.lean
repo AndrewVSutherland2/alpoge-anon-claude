@@ -58,7 +58,7 @@ theorem subringMembership_107 {𝒰 : Ultrafilter ℕ} {F : Subfield (Germ (𝒰
 
 variable {S : UltrafilterNumberFieldPosGermData} [Fintype X]
 structure SubmoduleParSubalgebraMatrixBindData (D : CardSubMembershipCondition S (Ox r) (toLexInProof g M) X) (T : ℕ → Pt (g + r)) (𝒟 : toLexInProof g M → toLexInProof g M → toLexInProof g M → MvPolynomialMulIdentityCondition g M) : Prop where
-  mem : ∀ m, T m ∈ detEqUniv g r
+  mem : ∀ m, T m ∈ upperLeftSiegelDomain g r
   ne : ∀ m o, OptimalSubvarieties.co M (T m) (o, D.c₀ o) ≠ 0
   x : ∀ o c m, (D.x o c m : ℂ) = genIdentity D.c₀ D.e (T m) (.inl (o, c))
   l : ∀ χ m, (D.l χ m : ℂ) = genIdentity D.c₀ D.e (T m) (.inr χ)
@@ -72,19 +72,19 @@ def submoduleInProof_49 {D : CardSubMembershipCondition S (Ox r) (toLexInProof g
   (∀ m, (Δ m).IsSymm ∧ rankLeMinpoly (Δ m) = 0) ∧ ∀ j j' : elimAddCases g r M, (∀ m, OptimalSubvarieties.co M (T m) j' ≠ 0) →
     (fun s m => OptimalSubvarieties.co M (constantCoeffEqAlgebraMap (T m) (Δ m) 0 s) j / OptimalSubvarieties.co M (constantCoeffEqAlgebraMap (T m) (Δ m) 0 s) j') ∈ subringInProof_7 δ
 def UltrafilterDerivationCondition_3 (g M : ℕ) : Prop := ∀ r (𝒰 : Ultrafilter ℕ) (T : ℕ → Pt (g + r)) (finiteIndexInProof_24 : ℕ → elimAddCases g r M × elimAddCases g r M → ℂ)
-  (δ : Derivation ℤ (Germ (𝒰 : Filter ℕ) ℂ) (Germ (𝒰 : Filter ℕ) ℂ)), (∀ m, T m ∈ detEqUniv g r) →
+  (δ : Derivation ℤ (Germ (𝒰 : Filter ℕ) ℂ) (Germ (𝒰 : Filter ℕ) ℂ)), (∀ m, T m ∈ upperLeftSiegelDomain g r) →
   (∀ j, δ (fun m => rtImpl (OptimalSubvarieties.co M (T m)) j : ℕ → ℂ) = (fun m => finiteIndexInProof_24 m j : ℕ → ℂ)) →
   (∀ c c' m, finiteIndexInProof_24 m ((none, c), (none, c')) = 0) → ∀ᶠ m in (𝒰 : Filter ℕ), ∃ Δ : Pt (g + r), Δ.IsSymm ∧ rankLeMinpoly Δ = 0 ∧
     ∀ j, OptimalSubvarieties.co M (T m) j.2 ≠ 0 → HasDerivAt (fun s : ℂ => rtImpl (OptimalSubvarieties.co M (T m + s • Δ)) j) (finiteIndexInProof_24 m j) 0
 theorem aevalIdentityIdentity_6 {z : dEqAdd S} {f : ℕ → ℂ} (h : ∀ m, (z m : ℂ) = f m) : toFunInvFun_3 S z = germFilter S.𝒰 f := congrArg (germFilter S.𝒰) (funext h)
 def pImpl (M : ℕ) (T Δ : Pt (g + r)) (c : toLexInProof g M) (o : Ox r) (a s : ℂ) : ℂ :=
   MatrixPosDefCondition M (rankLeMinpoly T) c (valueNonpos T o) (valueNonpos Δ o) s + 2 * Real.pi * I * (oneIdentity_25 Δ o + 2 * s * a)
-theorem hasDerivAtGtMul_3 {T Δ : Pt (g + r)} {S : Pt r} (hT : T ∈ detEqUniv g r) (hΔ : Δ.IsSymm ∧ rankLeMinpoly Δ = 0) (hS : S.IsSymm) {s : ℂ}
+theorem hasDerivAtGtMul_3 {T Δ : Pt (g + r)} {S : Pt r} (hT : T ∈ upperLeftSiegelDomain g r) (hΔ : Δ.IsSymm ∧ rankLeMinpoly Δ = 0) (hS : S.IsSymm) {s : ℂ}
     {o : Ox r} {c : toLexInProof g M} (h : tendstoGtAtTop_2 M (rankLeMinpoly T) c (valueNonpos T o + s • valueNonpos Δ o) ≠ 0) :
     HasDerivAt (fun s => OptimalSubvarieties.co M (constantCoeffEqAlgebraMap T Δ S s) (o, c)) (OptimalSubvarieties.co M (constantCoeffEqAlgebraMap T Δ S s) (o, c) * pImpl M T Δ c o (atTopElim S o) s) s := by
   simp only [fun s => (differentiableOnGtBall (M := M) hT hΔ.1 hΔ.2 hS s).2]
   exact hasDerivAtGtPow hT.2 _ _ h _ _ _
-theorem valueNonposIdentity {T Δ : Pt (g + r)} {S : Pt r} (hT : T ∈ detEqUniv g r) (hΔ : Δ.IsSymm ∧ rankLeMinpoly Δ = 0) (hS : S.IsSymm) (s : ℂ)
+theorem valueNonposIdentity {T Δ : Pt (g + r)} {S : Pt r} (hT : T ∈ upperLeftSiegelDomain g r) (hΔ : Δ.IsSymm ∧ rankLeMinpoly Δ = 0) (hS : S.IsSymm) (s : ℂ)
     (o : Ox r) (c c' : toLexInProof g M) : OptimalSubvarieties.co M (constantCoeffEqAlgebraMap T Δ S s) (o, c) / OptimalSubvarieties.co M (constantCoeffEqAlgebraMap T Δ S s) (o, c') =
       tendstoGtAtTop_2 M (rankLeMinpoly T) c (valueNonpos T o + s • valueNonpos Δ o) / tendstoGtAtTop_2 M (rankLeMinpoly T) c' (valueNonpos T o + s • valueNonpos Δ o) := by
   rw [(differentiableOnGtBall hT hΔ.1 hΔ.2 hS s).2, (differentiableOnGtBall hT hΔ.1 hΔ.2 hS s).2, mul_div_mul_right _ _ (ThetaGaloisAction.valueNeZero _)]

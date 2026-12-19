@@ -13,10 +13,10 @@ theorem groupInProof : EtaleCoordinatesCoordConstPrimesData := (L2Extension.filt
 
 theorem filterTopBGt : TopologicalSpaceCharpolyIdentity := (L2Extension.filterInProof_2.topBGt bGt).2
 
-theorem cardEqGenus : GeneratorsCondition := CountImpl.filterInProof_2.top bGt groupInProof filterTopBGt
+theorem l2RiemannRochFormulas : GeneratorsCondition := L2RiemannRoch.filterInProof_2.top bGt groupInProof filterTopBGt
 
 theorem orderFilter_2 : EtaleCoordinatesCharZeroCondition := Order.bGtNormalForm Order.filterInProof_2 bGt
 
-theorem positivity : PositivityImpl := VolumePositivity.filterInProof_2.top bGt cardEqGenus groupInProof filterTopBGt orderFilter_2
+theorem positivity : PositivityImpl := VolumePositivity.filterInProof_2.top bGt l2RiemannRochFormulas groupInProof filterTopBGt orderFilter_2
 
 end Arithmetic.MilnorWood

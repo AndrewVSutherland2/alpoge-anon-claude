@@ -59,7 +59,7 @@ theorem toNNRealHH (w : PairMemDomUpperData) {P : Nat.Primes} (h7 : 7 ≤ (P : �
     exact (elimNode a).trans ((congrArg _ hab).trans (elimNode b).symm)
   have hu : w.lNeCard P n ![om, om] Ê = (w.core P).evalEqZero_2 (spanRange (w.sys P h7) n om (Ê 0)) ⊞₂
       (w.core P).evalEqZero_2 (spanRange (w.sys P h7) n om (Ê 1)) := by
-    simp only [PairMemDomUpperData.lNeCard, LevelLift.spanIdentity_6, PairMemDomUpperData.coneImpl, dif_pos h7, Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [PairMemDomUpperData.lNeCard, LevelLift.spanIdentity_6, PairMemDomUpperData.localDigitFiltration, dif_pos h7, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.head_cons]
   have hToNNRealEqNNReal : (0 : ℝ) < ((1 / 2 + e.toNNReal : ℝ≥0) : ℝ) := NNReal.coe_pos.2 hθ
   have hResIdentity_6 : ∀ j, (w.A.res P).F (D.finiteIndexInProof_2 j) =

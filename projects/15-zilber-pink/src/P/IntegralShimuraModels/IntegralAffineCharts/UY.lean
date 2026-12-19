@@ -1,4 +1,4 @@
-import P.IntegralShimuraModels.IntegralAffineCharts.RelativeInequalityAt
+import P.IntegralShimuraModels.IntegralAffineCharts.IsEvalAt
 import P.IntegralShimuraModels.AutomorphicGradedModel.MvPolynomialAevalCondition
 
 set_option autoImplicit false
@@ -59,11 +59,11 @@ def SubringSubMembershipCondition : Prop := UniformBoundsCondition fun {D C _ _}
 def ValuationSubringIsTranscendenc (Q : ∀ {D : Dt} {C : D.BaseBaseIsAlgebraicYData} {s : DepTauCardDepData} {K : dualNumber} (W : DetIdentityAlgAlgebraicNumbersToData D C s K) {p : ℕ} [Fact p.Prime] (v : valuationSubringInProof p) {M : ℕ} {R : Type}
     [CommRing R], W.CardSubMembershipCondition v M R → Prop) : Prop := UniformBoundsCondition fun W _ _ _ _ _ v => ∀ M (R : Type) [CommRing R] (δ : W.CardSubMembershipCondition v M R), Q W v δ
 def StdHomogeneousCondition : Prop := ValuationSubringIsTranscendenc fun {_ C _ _} W p _ v M R _ δ => (∃ δ' : W.CardSubMembershipCondition v 3 R, δ.subringInProof_5 δ' (.id R) ∧ δ'.S = W.S δ.j ∧
-    ∀ x y, δ'.RelativeInequalityAt x y ↔ W.Pt y ((comapIffValuation_3 v x).comp δ.φ)) ∧ (∀ x, (M = 3 → ∃ y, δ.RelativeInequalityAt x y) ∧ ∀ y, W.Pt y ((comapIffValuation_3 v x).comp δ.φ) →
-      HasDerivAtCondition v C (W.i δ.j) y ∧ ∃ δ' : W.CardSubMembershipCondition v M R, δ.subringInProof_5 δ' (.id R) ∧ δ'.RelativeInequalityAt x y) ∧
-  (∀ σ y₀ subtypeInProof_4 u₀, commuteInProof v.V σ → C.SrcTgtCoreConditionToRData σ y₀ subtypeInProof_4 u₀ → ∃ δ' : W.CardSubMembershipCondition v M R, δ.subringInProof_5 δ' (.id R) ∧ ∀ (x x' : R →+* v.V) y y' u, δ.RelativeInequalityAt x y →
-    (∀ r, (x' r : ℂ) = σ (x r)) → C.SrcTgtCoreConditionToRData σ y y' u → expSym M (u M) (u₀ M) → δ'.RelativeInequalityAt x' y') ∧
-  ∀ (Q : Type) [CommRing Q] (η : R →+* Q), submoduleCompletion p (η.comp δ.φ ∘ (W.P δ.j).t) → ∀ r, ¬ (p : Q) ∣ r → ∃ (x : Q →+* v.V) (y : _), δ.RelativeInequalityAt (x.comp η) y ∧ IsUnit (x r)
+    ∀ x y, δ'.IsEvalAt x y ↔ W.Pt y ((comapIffValuation_3 v x).comp δ.φ)) ∧ (∀ x, (M = 3 → ∃ y, δ.IsEvalAt x y) ∧ ∀ y, W.Pt y ((comapIffValuation_3 v x).comp δ.φ) →
+      HasDerivAtCondition v C (W.i δ.j) y ∧ ∃ δ' : W.CardSubMembershipCondition v M R, δ.subringInProof_5 δ' (.id R) ∧ δ'.IsEvalAt x y) ∧
+  (∀ σ y₀ subtypeInProof_4 u₀, commuteInProof v.V σ → C.SrcTgtCoreConditionToRData σ y₀ subtypeInProof_4 u₀ → ∃ δ' : W.CardSubMembershipCondition v M R, δ.subringInProof_5 δ' (.id R) ∧ ∀ (x x' : R →+* v.V) y y' u, δ.IsEvalAt x y →
+    (∀ r, (x' r : ℂ) = σ (x r)) → C.SrcTgtCoreConditionToRData σ y y' u → expSym M (u M) (u₀ M) → δ'.IsEvalAt x' y') ∧
+  ∀ (Q : Type) [CommRing Q] (η : R →+* Q), submoduleCompletion p (η.comp δ.φ ∘ (W.P δ.j).t) → ∀ r, ¬ (p : Q) ∣ r → ∃ (x : Q →+* v.V) (y : _), δ.IsEvalAt (x.comp η) y ∧ IsUnit (x r)
 def IdealMvPolynomialCondition_3 : Prop := ValuationSubringIsTranscendenc fun {D _ _ _} W p _ v M R _ δ => ∀ M' (R' : Type) [CommRing R'] (δ' : W.CardSubMembershipCondition v M' R'),
   (∀ (A : Type) [CommRing A] (I : Ideal A) (ξ : R →+* A) (finiteIndexInProof : R' →+* A), I.IsPrime → (p : A) ∈ I → (∀ a ∈ I, IsUnit (1 + a)) →
     IsHausdorff (Ideal.span {(p : A)}) A → (∀ l l' (a b : W.S δ.j) (a' b' : W.S δ'.j), a.1 = W.f (W.i δ.j) l → b.1 = W.f (W.i δ.j) l' → a'.1 = W.f (W.i δ'.j) l →
@@ -71,15 +71,15 @@ def IdealMvPolynomialCondition_3 : Prop := ValuationSubringIsTranscendenc fun {D
     ∃ (Q : Type) (_ : CommRing Q) (δ₁ : W.CardSubMembershipCondition v M Q) (η : R →+* Q) (η' : R' →+* Q) (ζ : Q →+* A), δ₁.EncPrimrecCondition δ 1 η ∧ δ₁.j = δ.j ∧
       δ₁.S = δ.S ⊔ W.S δ'.j ∧ (∀ (a : W.S δ'.j) (b : δ₁.S), a.1 = b.1 → η' (δ'.φ a) = δ₁.lam b) ∧ ζ.comp η = ξ ∧ ζ.comp η' = finiteIndexInProof) ∧
   ∀ d α (η' : R' →+* R) (x : R →+* v.V) y, DenEqvCondition D D d α → M' * d ^ 2 ∣ M → CsImpl W δ.j δ'.j α δ.S → (∀ (a : W.S δ'.j) (b : δ.S), W.π α a.1 = b.1 → η' (δ'.φ a) = δ.lam b) →
-    δ.RelativeInequalityAt x y → δ'.RelativeInequalityAt (x.comp η') (algebraicIndependentEqZero α y) → ∃ δ₁ : W.CardSubMembershipCondition v M R, δ₁.EncPrimrecCondition δ' α η' ∧ δ₁.RelativeInequalityAt x y ∧
+    δ.IsEvalAt x y → δ'.IsEvalAt (x.comp η') (algebraicIndependentEqZero α y) → ∃ δ₁ : W.CardSubMembershipCondition v M R, δ₁.EncPrimrecCondition δ' α η' ∧ δ₁.IsEvalAt x y ∧
       ∀ M₀ (R₀ : Type) [CommRing R₀] (δ₀ : W.CardSubMembershipCondition v M₀ R₀) β η, δ.EncPrimrecCondition δ₀ β η → δ₁.EncPrimrecCondition δ₀ β η
 def SubringCoprimeCondition : Prop := UniformBoundsCondition fun {_ C _ K} W _ _ N p _ v => (∀ y, MvPolynomialIsHomogeneousCondition_4 v C y → ∃ j, ∃ ε : W.S j →+* v.V, W.Pt y (comapIffValuation_3 v ε)) ∧
   (∀ M j S (h : W.subringInProof_54 v.V M j S) (ε : S →+* v.V) y (R : Type) [CommRing R] (φ : W.S j →+* R) g (x : R →+* v.V), M.Coprime p → W.Pt y (comapIffValuation_3 v ε) →
     φ.Etale → subsemiringDep (W.P j) W.𝒬 φ g → x.comp φ = ε.comp (inclusion h.le) → ∃ (Q : Type) (_ : CommRing Q) (δ : W.CardSubMembershipCondition v M Q) (η : R →+* Q)
-      (x' : Q →+* v.V) (e : j = δ.j), δ.S = S ∧ δ.g = g.map η ∧ (∀ a, η (φ a) = δ.φ ⟨a.1, e ▸ a.2⟩) ∧ x'.comp η = x ∧ δ.RelativeInequalityAt x' y ∧
+      (x' : Q →+* v.V) (e : j = δ.j), δ.S = S ∧ δ.g = g.map η ∧ (∀ a, η (φ a) = δ.φ ⟨a.1, e ▸ a.2⟩) ∧ x'.comp η = x ∧ δ.IsEvalAt x' y ∧
         ∀ q, ∃ a ∈ η.range ⊔ δ.lam.range, (p : Q) ∣ q - a) ∧
   ∀ 𝒢, W.IsAlgClosedSubringCondition_2 N 𝒢 → ∀ M, PrimesPminLogPminData M → M.Coprime p → ∃ (n : ℕ) (R : Fin n → Type) (_ : ∀ a, CommRing (R a)) (δ : ∀ a, W.CardSubMembershipCondition v M (R a)),
-    (∀ y, MvPolynomialIsHomogeneousCondition_4 v C y → ∃ a x, (δ a).RelativeInequalityAt x y) ∧ ∀ j (k : Type) [Field k] [IsAlgClosed k] (ξ : W.S j →+* k),
+    (∀ y, MvPolynomialIsHomogeneousCondition_4 v C y → ∃ a x, (δ a).IsEvalAt x y) ∧ ∀ j (k : Type) [Field k] [IsAlgClosed k] (ξ : W.S j →+* k),
       (∀ (b : W.S j) (a : 𝓞 K), b.1 = W.κ a → v.V.valuation (a : K) < 1 → ξ b = 0) →
         ∃ a, ∃ (e : j = (δ a).j) (x : R a →+* k), ∀ b, ξ b = x ((δ a).φ ⟨b.1, e ▸ b.2⟩)
 def EtaleCoordinatesToRingHomCondition : Prop := ValuationSubringIsTranscendenc fun {_ C s _} _ p _ v M R _ δ => ∀ (R' : Type) [CommRing R'] (ι : R →+* R'), affineHeightIdeal p ι →
@@ -89,7 +89,7 @@ def FinrankConditionDimCondition (Q : ∀ {D : Dt} {C : D.BaseBaseIsAlgebraicYDa
   ValuationSubringIsTranscendenc fun W _ _ v _ _ _ δ => ∀ a ι, SrcCompatAevalIffTgtData a δ ι → Q W v δ a ι
 def EtaleCoordinatesOverCondition : Prop := FinrankConditionDimCondition fun W _ _ v _ R _ δ a ι => ∀ M' (R' : Type) [CommRing R'] (δ' : W.CardSubMembershipCondition v M' R') (b : EtaleCoordinates v _ _ M') ι' (specCommRingCat_9 : R' →+* R), SrcCompatAevalIffTgtData b δ' ι' →
   (∃! η : b.R →+* a.R, η.comp ι' = ι.comp specCommRingCat_9) ∧ ∀ η : b.R →+* a.R, η.comp ι' = ι.comp specCommRingCat_9 → (∀ α, δ.EncPrimrecCondition δ' α specCommRingCat_9 → ∃ c, Over a b η c α) ∧
-    (δ.subringInProof_5 δ' specCommRingCat_9 → (∀ x y, δ.RelativeInequalityAt x y → δ'.RelativeInequalityAt (x.comp specCommRingCat_9) y) → ReadCondition a b η)
+    (δ.subringInProof_5 δ' specCommRingCat_9 → (∀ x y, δ.IsEvalAt x y → δ'.IsEvalAt (x.comp specCommRingCat_9) y) → ReadCondition a b η)
 def IsAlgClosedIntermediateField : Prop := FinrankConditionDimCondition fun W p _ v _ _ _ δ a ι => (∀ r, ¬ (p : a.R) ∣ r → ∃ x y E, a.subringInProof_3 x y E ∧ IsUnit (x r)) ∧
   (∀ r, (∀ x y E, a.subringInProof_3 x y E → x r = 0) → r = 0) ∧ (∀ f₀ : _ → W.S δ.j, (∀ l, (f₀ l).1 = W.f (W.i δ.j) l) →
     OverSpecOpensData a (W.i δ.j) (fun l => ι (δ.φ (f₀ l))) ∧ ∀ i f, OverSpecOpensData a i f → ∀ l, f l * ι (δ.φ (f₀ i)) = ι (δ.φ (f₀ l))) ∧
@@ -128,10 +128,10 @@ def hcoordEachInl (S : EvenAevalIdentityValuationData) : Prop := MulSemiringActi
     W.FinFiniteDimensionalAlgebraicData H N₀ ∧ W.PrimeValuationSubringCondition_4 N₀ ∧ W.SubmoduleParSubalgebraMatrixBindData o m ε.symm ∧ ∀ p : ℕ, p.Prime → ¬ p ∣ N₀ → ∀ (v : valuationSubringInProof p) r m₀ δ,
       MulSemiringActionCarrier.SubgroupValuationSubringCoprimePhi (S.C D) 𝔱 o m x v K r m₀ δ → W.PrimeSubgroupEquivEtaleLamToData N₀ v
 
-theorem evalEqZero_3 (S : EvenAevalIdentityValuationData) (rangeIdentity_3 : hcoordEachInl S) (existsCastSubmatrix : PlaceMaxPrimeCondition) (c1 : MvPolynomialAlgebraicNumbers) (c2 : C2Impl) (c3Impl : fEqFinrank) (ofNatCond : logHeightDistinct) (ofNatCond_2 : matrixLeSubmodule) (dvdRflAlg : evalNeEvalEval) (dvdRflMk : xMemCard) (htFinrankBound : derivativeEqSubmodule)
+theorem evalEqZero_3 (S : EvenAevalIdentityValuationData) (argumentInProof_500 : hcoordEachInl S) (argumentInProof_466 : PlaceMaxPrimeCondition) (c1 : MvPolynomialAlgebraicNumbers) (c2 : C2Impl) (c3Impl : fEqFinrank) (ofNatCond : logHeightDistinct) (ofNatCond_2 : matrixLeSubmodule) (dvdRflAlg : evalNeEvalEval) (dvdRflMk : xMemCard) (htFinrankBound : derivativeEqSubmodule)
     (mkHu : CardMvPolynomialCondition) (inj : IntegralExpansions.ValuationSubringAevalCondition) : MulSemiringActionCarrier.MvPolynomialSubgroupCondition_3 S := fun D 𝔱 T o m x b hm hx ε li N K₁ n0 fd => by
-  obtain ⟨s, l, H, μ, N₀, K, W, sh, h1, h2, A, g, prodEqZero, h⟩ := rangeIdentity_3 D 𝔱 T o m x b hm hx ε li N K₁ n0 fd
-  obtain ⟨𝒢, ok, G⟩ := existsCastSubmatrix _ _ _ _ W _ H _ A g
+  obtain ⟨s, l, H, μ, N₀, K, W, sh, h1, h2, A, g, prodEqZero, h⟩ := argumentInProof_500 D 𝔱 T o m x b hm hx ε li N K₁ n0 fd
+  obtain ⟨𝒢, ok, G⟩ := argumentInProof_466 _ _ _ _ W _ H _ A g
   refine ⟨s, l, H, μ, N₀, K, 𝒢, sh, A.fin.2.2.1, h1, h2, G, fun p hp n v r m₀ δ inrLeValuation => ⟨W.etaleCoordinates_2 v, ?_⟩⟩
   have h := h p hp.out n v r m₀ δ inrLeValuation
   obtain ⟨a1, a2, a3, a4Impl, ackBound_2, ackBound_3, a7⟩ := c1 _ _ _ _ W _ H _ A p v h 𝒢 ok

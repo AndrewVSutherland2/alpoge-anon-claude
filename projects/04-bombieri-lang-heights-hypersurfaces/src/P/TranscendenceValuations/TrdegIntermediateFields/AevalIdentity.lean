@@ -66,7 +66,7 @@ theorem aevalIdentity_46 (mul : UniformPoints.P.SubringSubalgebraCondition_2) (t
   have mu := fun a => (L a).2.1
   obtain ⟨c, c0, hc⟩ := (L 0).2.2.1 _ z D f
   let ν := Module.finBasis K N
-  obtain ⟨w, finsuppStrictBound, θ, valueNeZero_6, hθ⟩ := (factorialBound k N gt.1 _ z' D' f' _ ν).1 gt
+  obtain ⟨w, argumentInProof_399, θ, valueNeZero_6, hθ⟩ := (factorialBound k N gt.1 _ z' D' f' _ ν).1 gt
   have t := mulMembership_82 hθ
   obtain ⟨J, hJImpl⟩ := Filter.eventually_atTop.1 ev
   have l₀ : Fin (finrank K N) := ⟨0, finrank_pos⟩
@@ -74,5 +74,5 @@ theorem aevalIdentity_46 (mul : UniformPoints.P.SubringSubalgebraCondition_2) (t
   have := logLeFinrank mu K ν (g := fun a => K.val (g a)) (g' := fun a => K.val (g' a)) (by simpa only [Function.comp_def, map_div₀] using ty.1.map' (f := K.val) Subtype.val_injective)
     (fun a => div_mem (g a).2 (g' a).2) (fun a => ⟨s2 _ _ (r a), s2 _ _ (r' a)⟩) (mul_ne_zero valueNeZero_6 (pow_ne_zero J (mul_ne_zero valueNeZero_6 (ν.ne_zero l₀)))) (pow_ne_zero _ c0)
     (fun l => by rw [mul_right_comm]; exact powMemAdd_2 mu (t l) (t l₀) J) (w + w * J) (uniformBounds_3 k N gt.1 _ z D f _).1 fun x => (hc _ x).1
-  exact ackBound finrank_pos ((Nat.cast_le.2 this).trans (sp _ ▸ hJImpl _ (((Nat.le_mul_of_pos_left J finsuppStrictBound).trans (Nat.le_add_left _ _)).trans (Nat.le_add_right _ _))))
+  exact ackBound finrank_pos ((Nat.cast_le.2 this).trans (sp _ ▸ hJImpl _ (((Nat.le_mul_of_pos_left J argumentInProof_399).trans (Nat.le_add_left _ _)).trans (Nat.le_add_right _ _))))
 end UniformPoints.ValuationLeOneIffFacTheory.C

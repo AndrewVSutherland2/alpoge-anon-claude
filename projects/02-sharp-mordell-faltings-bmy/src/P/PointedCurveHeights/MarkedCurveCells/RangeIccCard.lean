@@ -6,7 +6,7 @@ open MvPolynomial Arithmetic.V.EffectiveForm
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.MarkedCurves.ProofTable
-open Cone GenusImpl
+open Cone PointedCurveNormalForms
 
 private theorem sStrictBound (n : ℕ) : n < ex n := by
   have : n + 2 ≤ (n + 2) ^ (n + 2) := Nat.le_self_pow (by omega) _
@@ -31,14 +31,14 @@ private theorem yLeGenus (g k : ℕ) : k ≤ ex^[k] g := by
   | zero => exact Nat.zero_le _
   | succ k ih => rw [Function.iterate_succ_apply']; exact Nat.succ_le_of_lt (ih.trans_lt (sStrictBound _))
 
-private theorem genusBound_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (k b : ℕ) : ex^[k] b ≤ G^[k] b := by
+private theorem genusBound_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (k b : ℕ) : ex^[k] b ≤ G^[k] b := by
   induction k with
   | zero => exact le_rfl
   | succ k ih =>
     rw [Function.iterate_succ_apply', Function.iterate_succ_apply']
     exact (monotoneInProof_8 ih).trans (hG.2 _)
 
-private theorem monotoneGtPow_5 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : Monotone fun k => G^[k] b :=
+private theorem monotoneGtPow_5 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : Monotone fun k => G^[k] b :=
   monotone_nat_of_le_succ fun k => by
     rw [Function.iterate_succ_apply']; exact (sStrictBound _).le.trans (hG.2 _)
 
@@ -47,7 +47,7 @@ private theorem monotoneInProof_87 : Monotone powLeAck_2 := fun a b h => by
   calc ex^[ex^[9] a] a ≤ ex^[ex^[9] a] b := monotoneInProof_8.iterate _ h
     _ ≤ ex^[ex^[9] b] b := monotoneGtPow_4 b (monotoneInProof_8.iterate 9 h)
 
-private theorem addBound_566 {G G' : ℕ → ℕ} (h : ClosedConditionDimCondition 1 G G') (g n : ℕ) : ex (arithmeticGeneratorsCondition g n) ≤ G' (g + n) := by
+private theorem addBound_566 {G G' : ℕ → ℕ} (h : JumpLift 1 G G') (g n : ℕ) : ex (arithmeticGeneratorsCondition g n) ≤ G' (g + n) := by
   set b := g + n
   have h10Impl : ex^[9] b + 4 ≤ ex^[10] b := by
     rw [show ex^[10] b = ex (ex^[9] b) from Function.iterate_succ_apply' ex 9 b]
@@ -63,7 +63,7 @@ private theorem addBound_566 {G G' : ℕ → ℕ} (h : ClosedConditionDimConditi
     _ ≤ G' b := h.2 b
 
 private theorem cardBound_18 (g r : ℕ) (S₀ : Finset ℕ) (hCardIdentity_4 : CardCondition_8 g S₀) (hr : r ≤ 2 ^ (2 * g)) :
-    2 * (GenusImpl.rangeIccInProof g).card + (2 * g + 3) + r + powLeAck_2 g + small g + small g * (1 + ∑ i ∈ S₀, i) ≤
+    2 * (PointedCurveNormalForms.rangeIccInProof g).card + (2 * g + 3) + r + powLeAck_2 g + small g + small g * (1 + ∑ i ∈ S₀, i) ≤
       ex (powLeAck_2 g) := by
   have hpowImpl : ∀ n, n ^ n ≤ ex n := fun n =>
     (Nat.pow_le_pow_left (by omega) n).trans (Nat.pow_le_pow_right (by omega) (by omega))
@@ -73,13 +73,13 @@ private theorem cardBound_18 (g r : ℕ) (S₀ : Finset ℕ) (hCardIdentity_4 : 
   have ltTransPolynomialIdentityLt : ex (ex (ex g)) ≤ ex (ex (ex (ex g))) := (sStrictBound _).le
   have h4 : ex (ex (ex (ex g))) ≤ powLeAck_2 g :=
     monotoneGtPow_4 g ((by norm_num : 4 ≤ 9).trans (yLeGenus g 9))
-  have hcard : (GenusImpl.rangeIccInProof g).card = (4 * g + 2) * ((4 * g + 2) ^ 2 + 2 * g + 1) := by
+  have hcard : (PointedCurveNormalForms.rangeIccInProof g).card = (4 * g + 2) * ((4 * g + 2) ^ 2 + 2 * g + 1) := by
     have h1 : ((4 * (g : ℤ) + 2) ^ 2 + 1 - -(2 * (g : ℤ))).toNat = (4 * g + 2) ^ 2 + 2 * g + 1 := by
       have : (4 * (g : ℤ) + 2) ^ 2 + 1 - -(2 * (g : ℤ)) = (((4 * g + 2) ^ 2 + 2 * g + 1 : ℕ) : ℤ) := by
         push_cast; ring
       rw [this, Int.toNat_natCast]
-    rw [GenusImpl.rangeIccInProof, Finset.card_product, Finset.card_range, Int.card_Icc, h1]
-  have hN : 2 * (GenusImpl.rangeIccInProof g).card ≤ ex (ex g) := by
+    rw [PointedCurveNormalForms.rangeIccInProof, Finset.card_product, Finset.card_range, Int.card_Icc, h1]
+  have hN : 2 * (PointedCurveNormalForms.rangeIccInProof g).card ≤ ex (ex g) := by
     rw [hcard]
     have h5 := powBoundInProof_900 (n := ex g) (by omega)
     have hb : 4 * g + 2 ≤ ex g := by omega
@@ -116,10 +116,10 @@ private theorem cardBound_18 (g r : ℕ) (S₀ : Finset ℕ) (hCardIdentity_4 : 
   omega
 
 private theorem rangeIccEqGenus (g n : ℕ) :
-    (rangeIccInProof g n).card = (GenusImpl.rangeIccInProof g).card + n * (4 * g + 1) := by
+    (rangeIccInProof g n).card = (PointedCurveNormalForms.rangeIccInProof g).card + n * (4 * g + 1) := by
   simp [rangeIccInProof, Finset.card_disjSum, Finset.card_product]
 
-private theorem cardLePow {G G' : ℕ → ℕ} (h : ClosedConditionDimCondition 1 G G') (g n r : ℕ) (S₀ : Finset ℕ) (hg : 0 < g)
+private theorem cardLePow {G G' : ℕ → ℕ} (h : JumpLift 1 G G') (g n r : ℕ) (S₀ : Finset ℕ) (hg : 0 < g)
     (hCardIdentity_4 : CardCondition_8 g S₀) (hr : r ≤ 2 ^ (2 * g)) :
     2 * (rangeIccInProof g n).card + (2 * g + 3) + r + arithmeticGeneratorsCondition g n + small g + small g * (1 + ∑ i ∈ S₀, i) ≤ G' (g + n) := by
   rw [rangeIccEqGenus]
@@ -202,14 +202,14 @@ variable {g n N q : ℕ} {S₀ S : Finset ℕ} {co : Fin N → CardCarrier n}
 
 private def CharZeroIsFormCondition (g n : ℕ) (S₀ S : Finset ℕ) (co : Fin N → CardCarrier n)
     (P : Fin q → MvPolynomial (Fin N ⊕ Fin N ⊕ Fin (2 * g + 3)) ℤ) : Prop :=
-  ∀ (L R : Type) [Field L] [CharZero L] [CommRing R] (ρ : L →+* R) (M : CellData L g n), M.IsFormImpl S₀ →
+  ∀ (L R : Type) [Field L] [CharZero L] [CommRing R] (ρ : L →+* R) (M : CellData L g n), M.IsNormalForm S₀ →
     ∀ (z : Fin N → R) (b : Fin (2 * g) → R),
       ((∃ D, (M.map ρ).SmoothMatrixMembershipCondition S b D ∧ D.evalIdentity_2 ∘ co = z) ↔
         ∃ u : Fin 3 → R, ∀ i, aeval (Sum.elim (ρ ∘ M.evalIdentity_2 ∘ co) (Sum.elim z (Fin.append b u))) (P i) = 0) ∧
       {u : Fin 3 → R | ∀ i, aeval (Sum.elim (ρ ∘ M.evalIdentity_2 ∘ co) (Sum.elim z (Fin.append b u))) (P i) = 0}.Subsingleton
 
 private theorem aevalIff_47 (hP : CharZeroIsFormCondition g n S₀ S co P) {L : Type} [Field L] [CharZero L]
-    (M : CellData L g n) (hM : M.IsFormImpl S₀) (z : Fin N → L) :
+    (M : CellData L g n) (hM : M.IsNormalForm S₀) (z : Fin N → L) :
     (∃ w : Fin (2 * g + 3) → L, ∀ i, aeval (Sum.elim (M.evalIdentity_2 ∘ co) (Sum.elim z w)) (P i) = 0) ↔
       ∃ b D, M.SmoothMatrixMembershipCondition S b D ∧ D.evalIdentity_2 ∘ co = z := by
   have hidImpl : ∀ b : Fin (2 * g) → L, (∃ D, M.SmoothMatrixMembershipCondition S b D ∧ D.evalIdentity_2 ∘ co = z) ↔
@@ -223,8 +223,8 @@ private theorem aevalIff_47 (hP : CharZeroIsFormCondition g n S₀ S co P) {L : 
     obtain ⟨u, hu⟩ := (hidImpl b).1 hb
     exact ⟨Fin.append b u, hu⟩
 
-private theorem vEqZero_23 (hg : 0 < g) (hSLImpl : GenusImpl.IsUnitSmallCondition) (dualNumber_36 : GenusImpl.CoeffFrameCondition) (hML : IsAdmissibleSubsemiringDepCondition)
-    (hP : CharZeroIsFormCondition g n S₀ S co P) {L : Type} [Field L] [CharZero L] (M : CellData L g n) (hM : M.IsFormImpl S₀)
+private theorem vEqZero_23 (hg : 0 < g) (hSLImpl : PointedCurveNormalForms.IsUnitSmallCondition) (dualNumber_36 : PointedCurveNormalForms.CoeffFrameCondition) (hML : IsAdmissibleSubsemiringDepCondition)
+    (hP : CharZeroIsFormCondition g n S₀ S co P) {L : Type} [Field L] [CharZero L] (M : CellData L g n) (hM : M.IsNormalForm S₀)
     (w : Fin N ⊕ Fin (2 * g + 3) → L) (hw : ∀ i, aeval (Sum.elim (M.evalIdentity_2 ∘ co) w) (P i) = 0)
     (v : Fin N ⊕ Fin (2 * g + 3) → L)
     (hvImpl : ∀ i, ∑ l, v l * aeval (Sum.elim (M.evalIdentity_2 ∘ co) w) (pderiv (Sum.inr l) (P i)) = 0) : v = 0 := by

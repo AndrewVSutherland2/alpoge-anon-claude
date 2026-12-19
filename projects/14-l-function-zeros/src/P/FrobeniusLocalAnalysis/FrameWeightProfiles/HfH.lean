@@ -32,9 +32,9 @@ theorem unfoldGe_2 (τ : L ≃ₐ[ℚ] L) (i F k : ℕ) :
   by_cases hk : k < F <;> simp [hk]
 
 theorem idealInclusionIdentity_36 (E : LocalResolutionData L) (τ : L ≃ₐ[ℚ] L) (i F : ℕ) :
-    E.coneAckMembershipNe (hfInProof_7 τ i F) = E.idealInclusion (artinLSeriesLocalResolutionData τ i F) := by
+    E.coneAckMembershipNe (hfInProof_7 τ i F) = E.idealInclusion (singleAt τ i F) := by
   funext τ' k μ
-  simp only [coneAckMembershipNe, idealInclusion, hfInProof_7, artinLSeriesLocalResolutionData]
+  simp only [coneAckMembershipNe, idealInclusion, hfInProof_7, singleAt]
   refine Finset.sum_congr rfl fun j _ => ?_
   by_cases h : τ' = τ ∧ j = i
   · obtain ⟨rfl, rfl⟩ := h
@@ -83,7 +83,7 @@ end ToNNRealZeroToNNRealOfNonposTheory
 
 open ToNNRealZeroToNNRealOfNonposTheory CoeToNNRealPowLeTheory
 
-theorem sumMemRange_12 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem sumMemRange_12 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ (n r q : ℕ) [NeZero q] (f : MvPolynomialSubringCondition L) (t : ℝ) (X : MixedSampleSpace → expIdentity E.w.D q),
       1 ≤ n → n ≤ r → (r : ℝ) ≤ E.Z → (∀ τ j, f τ j ≤ n) →
       (∀ x y : (L ≃ₐ[ℚ] L) × ℕ, x.2 < E.intermediateFieldAlgebraicClosure → y.2 < E.intermediateFieldAlgebraicClosure → f x.1 x.2 ≠ 0 → f y.1 y.2 ≠ 0 →
@@ -161,9 +161,9 @@ theorem sumMemRange_12 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition
     topInProof_65 hScEqHn hHf_3 hX hvol hdist
   rw [hAevalIdentity_7] at hsum
   have he : ∀ τ, ∑ j ∈ Finset.range E.intermediateFieldAlgebraicClosure,
-      E.S.b (E.ℛ.fractionRingAlgebraMap (E.idealInclusion (artinLSeriesLocalResolutionData τ j (f' τ j))) q X) (E.S.isUnitIffEval (t.toNNReal • entropyFiltration E.w.W (E.finrankBound r X))) =
+      E.S.b (E.ℛ.fractionRingAlgebraMap (E.idealInclusion (singleAt τ j (f' τ j))) q X) (E.S.isUnitIffEval (t.toNNReal • entropyFiltration E.w.W (E.finrankBound r X))) =
       ∑ j ∈ Finset.range E.intermediateFieldAlgebraicClosure,
-      E.S.b (E.ℛ.fractionRingAlgebraMap (E.idealInclusion (artinLSeriesLocalResolutionData τ j (f τ j))) q X) (E.S.isUnitIffEval (t.toNNReal • entropyFiltration E.w.W (E.finrankBound r X))) := by
+      E.S.b (E.ℛ.fractionRingAlgebraMap (E.idealInclusion (singleAt τ j (f τ j))) q X) (E.S.isUnitIffEval (t.toNNReal • entropyFiltration E.w.W (E.finrankBound r X))) := by
     intro τ
     refine Finset.sum_congr rfl fun j hj => ?_
     rw [hf']
@@ -172,7 +172,7 @@ theorem sumMemRange_12 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition
   have hpiece : ∀ τ, ∀ j ∈ Finset.range E.intermediateFieldAlgebraicClosure,
       E.localResolutionData_2 * E.expInProof_12 j * ((r : ℝ) * f τ j - (f τ j : ℝ) * ((f τ j : ℝ) - 1) / 2) -
           E.g.β * (E.Z ^ (k + 3))⁻¹ ≤
-        E.S.b (E.ℛ.fractionRingAlgebraMap (E.idealInclusion (artinLSeriesLocalResolutionData τ j (f τ j))) q X)
+        E.S.b (E.ℛ.fractionRingAlgebraMap (E.idealInclusion (singleAt τ j (f τ j))) q X)
           (E.S.isUnitIffEval (t.toNNReal • entropyFiltration E.w.W (E.finrankBound r X))) := by
     intro τ j hj
     have hJLeK := Finset.mem_range.mp hj
@@ -259,11 +259,11 @@ theorem sumMemRange_12 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition
             simp only [h0, hi, hOneBound_48, ↓reduceIte]
             left
             ring
-    have hopImpl : ∀ x : (L ≃ₐ[ℚ] L) × ℕ, artinLSeriesLocalResolutionData τ j (f τ j) x.1 x.2 ≠ 0 → x = (τ, j) := by
+    have hopImpl : ∀ x : (L ≃ₐ[ℚ] L) × ℕ, singleAt τ j (f τ j) x.1 x.2 ≠ 0 → x = (τ, j) := by
       intro x hx
       by_contra hc
       apply hx
-      simp only [artinLSeriesLocalResolutionData]
+      simp only [singleAt]
       rw [if_neg]
       intro h
       exact hc (Prod.ext h.1 h.2)
@@ -272,9 +272,9 @@ theorem sumMemRange_12 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition
       obtain ⟨h1, h2, h3, h4, h5⟩ := elimSym_2
       exact ⟨h1, h2, h3, subringIdealInclusion_3 E h4 τ j, h5⟩
     have hPowEqBy_384 : E.NeZeroSubmoduleCondition n r (E.Z ^ k')⁻¹ (E.coneAckMembershipNe (hfInProof_7 τ j (f τ j))) := by
-      refine hc2Impl E hE2Impl n r (hfInProof_7 τ j (f τ j)) (artinLSeriesLocalResolutionData τ j (f τ j)) hn hZModDistinct hByIdentity_120 hPowEqLeSelfPow_35 ?_ ?_ ?_ ?_
+      refine hc2Impl E hE2Impl n r (hfInProof_7 τ j (f τ j)) (singleAt τ j (f τ j)) hn hZModDistinct hByIdentity_120 hPowEqLeSelfPow_35 ?_ ?_ ?_ ?_
       · intro τ' j'
-        simp only [artinLSeriesLocalResolutionData]
+        simp only [singleAt]
         split_ifs
         exacts [hfnImpl τ j, Nat.zero_le _]
       · rw [idealInclusionIdentity_36]
@@ -284,7 +284,7 @@ theorem sumMemRange_12 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition
       · intro V
         unfold univRange
         refine sumLeM_3 _ _ r (fun x _ => ?_) fun x _ y _ hx hy => (hopImpl x hx).trans (hopImpl y hy).symm
-        simp only [artinLSeriesLocalResolutionData]
+        simp only [singleAt]
         split_ifs
         exacts [(hfnImpl τ j).trans hnr, Nat.zero_le _]
     have key := hc1 E hE1 n r r q σ α τ j (hfInProof_7 τ j (f τ j)) X hn hnr le_rfl realInProof_42 hByIdentity_605 hJLeK hanti

@@ -54,7 +54,7 @@ theorem huHcard : SchemeSettingIsCMConditionCondition := by
   obtain ⟨τ, hτ⟩ := ex n hn r e he
   obtain ⟨τ', hτ'⟩ := ex 2 le_rfl r' e' heImpl
   refine ⟨13 * τ - ofSupportFiniteCoe n * τ', fun b S M hM hB => ?_⟩
-  obtain ⟨u, differentiableOnEqExp, logHeightLeNum, hres⟩ := hd b
+  obtain ⟨u, argumentInProof_397, logHeightLeNum, hres⟩ := hd b
   have wd : ∀ β, ∃ ρ : ℚ, β ∈ S.rangeBound → M.lengthInProof β = ρ ∧ ∃ c, ParTopCondition_2 M β c ∧ CondSuccCondition b.1 ((u • d) c / c) (ρ : L) := by
     intro β
     by_cases hβ : β ∈ S.rangeBound
@@ -65,7 +65,7 @@ theorem huHcard : SchemeSettingIsCMConditionCondition := by
       rw [← h1, ← hM.ext (S.topInProof β).1, ← hc, map_mul, h3, mul_one, EtaleCoordinates.lengthInProof]
     · exact ⟨0, fun h => absurd h hβ⟩
   choose ρ hρ using wd
-  obtain ⟨a, D, N, σ, ha, hNeInProof, hdis, hp, hl⟩ := lt L Ω F t ht hg C.X b S M hM hB (u • d) D₀ (fun β => ρ β) differentiableOnEqExp
+  obtain ⟨a, D, N, σ, ha, hNeInProof, hdis, hp, hl⟩ := lt L Ω F t ht hg C.X b S M hM hB (u • d) D₀ (fun β => ρ β) argumentInProof_397
     (fun c => by simp [algebraMapInProof_150]) fun β hβ => (hρ β hβ).2
   obtain ⟨σ', hσ⟩ := cp Ω F C.X d u a₀ a D₀ D _ _ N₀ N ha₀ ha hp₀ hp hdis hNeInProof
   have small : ∀ (m : ℚ) (x : Ω), b.1 x < 1 → b.1 (m * x) < 1 := fun m x hx => by

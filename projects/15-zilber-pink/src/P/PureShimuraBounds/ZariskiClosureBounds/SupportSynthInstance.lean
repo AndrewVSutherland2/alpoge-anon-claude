@@ -9,7 +9,7 @@ noncomputable section
 namespace PureShimuraBounds.K.R
 open MvPolynomial Matrix Function AckLeAckLtAckRightTheory P
 variable {R n : ℕ} {β σ τ : Type} [LstSubgroupCondition ℂ β] [Fintype σ] [Fintype τ]
-instance {b : ContainsSpecialLinearImpl R} : FInProof intermediateFieldInProof_21 (sAImpl b) := subringInProof_34.intermediateFieldValuationSubring.sAImpl b
+instance {b : IsLarge R} : FInProof intermediateFieldInProof_21 (sAImpl b) := subringInProof_34.intermediateFieldValuationSubring.sAImpl b
 theorem liftMatrixIff {a : σ → ℂ} {c : β} (h : SubmoduleMatrixCondition ℂ n a c) (x) : subsemiringMvPolynomial n a (LstSubgroupCondition.e (K := ℂ) c x) := by
   obtain ⟨P, s, z, t, o⟩ := h x
   obtain ⟨Q, -, rfl⟩ := lift s
@@ -26,7 +26,7 @@ theorem impMatrix_3 (h : subsemiringMvPolynomial n a c) (l : n ≤ R) : subsemir
 theorem subMembershipIff_4 {ψ : B →ₐ[AlgebraicNumbersImpl] C} (i : Injective ψ) : subsemiringMvPolynomial n (ψ ∘ a) (ψ c) ↔ subsemiringMvPolynomial n a c := exists_congr fun p => by
   rw [(evalEqAeval_9 ψ a p).1, (evalEqAeval_9 ψ a p).2, map_eq_zero_iff ψ i, Polynomial.map_ne_zero_iff i]
 end
-variable (b : ContainsSpecialLinearImpl R) (s : Fintype.card σ ≤ R)
+variable (b : IsLarge R) (s : Fintype.card σ ≤ R)
 include b s
 theorem detLog (colLeSpan : ContainsSpecialLinearCardCondition) (t : Fintype.card τ ≤ R) {S : (σ → ℂ) → Prop} (h : ElimCardValuationSubringCondition R S) {a} (m : S a)
     (l : ∀ w, S w → ∀ P : MvPolynomial σ AlgebraicNumbersImpl, aeval a P = 0 → aeval w P = 0) {c : τ → ℂ} (u : ∀ x, subsemiringMvPolynomial R a (c x)) (P : MvPolynomial (σ ⊕ τ) AlgebraicNumbersImpl)
@@ -40,7 +40,7 @@ theorem detLog (colLeSpan : ContainsSpecialLinearCardCondition) (t : Fintype.car
     aMembership_2 (sAImpl b) 12
   obtain ⟨J, g, le, k⟩ := algebraMapMemJ (Z := {w | S (w ∘ .inl) ∧ ∀ x, (p x).eval₂ (aeval (w ∘ .inl) : _ →ₐ[AlgebraicNumbersImpl] ℂ) (w (.inr x)) = 0}) (c := c)
     ⟨m, e⟩ (fun w y => l _ y.1) (fun w y => y.2) o
-  have := (((colLeSpan Unit (σ ⊕ τ) _ _ () (bAImpl b 12) (subgroupEquivEval (sAImpl b) _ 12) (subgroupEquivEval (sAImpl b) _ 12) D).2 J (.inr g)).2 nofun).le (k P z)
+  have := (((colLeSpan Unit (σ ⊕ τ) _ _ () (bAImpl b 12) (le_seq_of_le (sAImpl b) _ 12) (le_seq_of_le (sAImpl b) _ 12) D).2 J (.inr g)).2 nofun).le (k P z)
   refine pMemIdeal_2 (L := ℂ) (Ideal.span_mono ?_ this)
   rintro f ⟨v, y⟩
   obtain ⟨Q, y', rfl⟩ := lift y
@@ -49,7 +49,7 @@ theorem rep {S : (σ → ℂ) × ℂ → Prop} (h : ElimCardValuationSubringCond
     ∃ Q : MvPolynomial σ AlgebraicNumbersImpl, matrixInProof_9 (A 19 R) Q ∧ Q.support ⊆ P.support ∧ ∀ w, S w → w.2 = aeval w.1 Q := by
   classical
   have : mulIdentity (sAImpl b) _ 0 := ⟨s⟩
-  have c : mulIdentity (sAImpl b) (Fintype.card P.support) 2 := ⟨(cardBound_8 d).1.trans (subgroupEquivEval (sAImpl b) _ 2)⟩
+  have c : mulIdentity (sAImpl b) (Fintype.card P.support) 2 := ⟨(cardBound_8 d).1.trans (le_seq_of_le (sAImpl b) _ 2)⟩
   have := fun m x => (⟨(cardBound_8 d).2 m x⟩ : mulIdentity (sAImpl b) _ 0)
   have := (logDet.subringLinearMap (s := sAImpl b) h).comp
   obtain ⟨κ, u, v⟩ := (ncardBound_2 (bAImpl b 2) (instMulIdentityMax c.le) (j := 12) (c := fun m => P.coeff m.1)

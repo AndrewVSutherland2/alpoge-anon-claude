@@ -2,7 +2,7 @@ import P.MixedShimuraVarieties.ThetaFormComparison.ComputableGt
 import P.MixedShimuraVarieties.ThetaFormComparison.FreeAlgebraLePow2
 import P.MixedShimuraVarieties.ThetaFormComparison.SSupInsert
 import P.MixedShimuraVarieties.ThetaFormComparison.NeZeroPowLaw
-import P.MixedShimuraVarieties.ThetaFormComparison.SubmoduleSystemMatrixConditionMono
+import P.MixedShimuraVarieties.ThetaFormComparison.RhoSizeBoundMono
 
 set_option autoImplicit false
 namespace MixedShimuraBounds.commuteInProof

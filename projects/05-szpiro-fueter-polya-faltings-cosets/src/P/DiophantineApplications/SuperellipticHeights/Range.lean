@@ -1,7 +1,7 @@
 module
 public import P.DiophantineApplications.SuperellipticHeights.MaxCondition
 public import P.DiophantineApplications.SuperellipticHeights.HeightOneSpectrum2
-public import P.DiophantineApplications.SuperellipticHeights.TowerConst
+public import P.DiophantineApplications.SuperellipticHeights.ThreeRootsDiscrConst
 public import P.DiophantineApplications.SuperellipticHeights.HnormFinrank
 public import P.DiophantineApplications.SuperellipticHeights.NumberFieldExistsNatLeMulHeight
 
@@ -66,8 +66,8 @@ open NumberField IsDedekindDomain Module Corollaries.NumberFieldPolynomialCondit
 private theorem rangeIdentity_261 (c : ℕ → ℕ) (d k : ℕ) :
     (rangeInProof_70 c d k : ℝ) =
       (1 + ∑ j ∈ Finset.range (d * k * k * k + 1), (c j : ℝ)) *
-        (10 + 5 * towerConstImpl d k + 4 * (6 * (k : ℝ) ^ 2 + 3 * k + 12)) := by
-  simp only [rangeInProof_70, towerConstImpl]
+        (10 + 5 * threeRootsDiscrConst d k + 4 * (6 * (k : ℝ) ^ 2 + 3 * k + 12)) := by
+  simp only [rangeInProof_70, threeRootsDiscrConst]
   push_cast
   ring
 
@@ -80,7 +80,7 @@ theorem rangeInProof_75 {c : ℕ → ℕ} (hc : MaxCondition_29 c) :
   set H := rangeNatDegree_4 f with hPInProof_3
   set Q := 1 + H + Real.log |(discr F : ℝ)| + logIdeal_2 S with hQEqAdd
   set clsInProof_21 := ∑ j ∈ Finset.range (d * k * k * k + 1), (c j : ℝ) with hValueNonneg_126
-  set K : ℝ := 10 + 5 * towerConstImpl d k + 4 * (6 * (k : ℝ) ^ 2 + 3 * k + 12) with hK
+  set K : ℝ := 10 + 5 * threeRootsDiscrConst d k + 4 * (6 * (k : ℝ) ^ 2 + 3 * k + 12) with hK
   have hH0 : 0 ≤ H := Finset.sum_nonneg fun i _ => valueNonneg_2 _
   have hValueNonneg_26 := logNonneg F
   have algebraMapInProof_146 := logIdealNonneg S
@@ -88,8 +88,8 @@ theorem rangeInProof_75 {c : ℕ → ℕ} (hc : MaxCondition_29 c) :
   have hl2Impl : Real.log 2 ≤ 1 := by
     have := Real.log_le_sub_one_of_pos (x := 2) two_pos; linarith
   have hSumNonnegIdentity_30 : 0 ≤ clsInProof_21 := Finset.sum_nonneg fun j _ => Nat.cast_nonneg _
-  have htow : 0 ≤ towerConstImpl d k := by
-    simp only [towerConstImpl]
+  have htow : 0 ≤ threeRootsDiscrConst d k := by
+    simp only [threeRootsDiscrConst]
     positivity
   have hK1 : 10 ≤ K := by
     have : (0 : ℝ) ≤ 4 * (6 * (k : ℝ) ^ 2 + 3 * k + 12) := by positivity
@@ -214,7 +214,7 @@ theorem rangeInProof_75 {c : ℕ → ℕ} (hc : MaxCondition_29 c) :
     linarith [valueNonneg_2 a, valueNonneg_2 e₁, valueNonneg_2 e₂, valueNonneg_2 e₃]
   have hB : 1 + ht a + ht e₁ + ht e₂ + ht e₃ + Real.log |(discr L : ℝ)| + logIdeal_2 T ≤
       K * Q := by
-    have hKQ : K * Q = 10 * Q + 5 * (towerConstImpl d k * Q) + 4 * (K₁ * Q) := by
+    have hKQ : K * Q = 10 * Q + 5 * (threeRootsDiscrConst d k * Q) + 4 * (K₁ * Q) := by
       rw [hK, hK₁]; ring
     linarith only [hte hr₁, hte hr₂, hte hr₃, hLogIdealEqBy_2, hPrimrec_16, hEqInProof_35, hMinLeRightIdentity, hQEqAdd, hH0, hValueNonneg_26, hQ1Impl, hKQ]
   have hc' : (c (finrank ℚ L) : ℝ) ≤ clsInProof_21 :=

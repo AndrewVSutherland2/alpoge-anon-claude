@@ -91,7 +91,7 @@ end PerfectFieldIsFunctionFieldCondition_2
 theorem neZeroTranscendental : BirationalCMFieldPropertiesCondition_2 := by
   intro hE iSupConstZero aevalSubalgebraCoe_3 hSR errInProof_16 hIMembership F K _ _ _ _ φ G hK hφ
   have hV : TranscendentalFiniteDimensional F K := hK.1
-  have hConstantCoeffEqZero : φ ≠ 0 := hφ.ne_zero
+  have argumentInProof_407 : φ ≠ 0 := hφ.ne_zero
   have hInjectiveEqMvPolynomial : Transcendental F φ⁻¹ := fun h => hφ (by simpa using h.inv)
   have hcov := (aevalSubalgebraCoe_3 F K hV φ hφ).1
   have hfin : ∀ ψ ∈ ({φ, φ⁻¹} : Set K), Module.Finite (Algebra.adjoin F {ψ})
@@ -99,7 +99,7 @@ theorem neZeroTranscendental : BirationalCMFieldPropertiesCondition_2 := by
     rintro ψ (rfl | rfl)
     · exact (hE.closure F K _ hφ ((iSupConstZero F K hV).1 _ hφ)).1
     · exact (hE.closure F K _ hInjectiveEqMvPolynomial ((iSupConstZero F K hV).1 _ hInjectiveEqMvPolynomial)).1
-  have : AlgebraicGeometry.IsProper G.t := (errInProof_16 F K φ G hConstantCoeffEqZero).1 hfin
+  have : AlgebraicGeometry.IsProper G.t := (errInProof_16 F K φ G argumentInProof_407).1 hfin
   have : AlgebraicGeometry.SmoothOfRelativeDimension 1 G.t :=
     PerfectFieldIsFunctionFieldCondition_2.algebraMapLocalization G (hSR F K hV _ hcov.1).2 (hSR F K hV _ hcov.2.1).2
   have : AlgebraicGeometry.GeometricallyIntegral G.t := hIMembership F K φ G hK hφ

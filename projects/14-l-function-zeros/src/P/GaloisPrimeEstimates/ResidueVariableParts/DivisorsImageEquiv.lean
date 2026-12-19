@@ -6,26 +6,26 @@ public import P.GaloisPrimeEstimates.ResidueVariableParts.DivisorsImageMatrixCon
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory.HasFDerivAtFderivCondition
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory.HasFDerivAtFderivCondition
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 variable {ν : Type} [Fintype ν] [DecidableEq ν]
 
-variable {w : PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {AlgebraicNumbersImpl : ν → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)]
+variable {w : PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {argumentInProof_130 : ν → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)]
 
 variable {c₂ cF : ℕ} {realInProof : ℝ} {σ : L ≃ₐ[ℚ] L} {p : valuationSubringInProof L} {κ : Type} [Fintype κ] [DecidableEq κ]
 
-variable {c : ℕ} {a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} {X : ∀ γ, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ)} {x y : ν} {hxy : x ≠ y}
+variable {c : ℕ} {a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} {X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)} {x y : ν} {hxy : x ≠ y}
   {τ : L ≃ₐ[ℚ] L} {matrixInProof_19 : ℝ}
-  {divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c (TopGoodCutEqnData x y) Unit (ExpIdentityAlgebraicNumbersCarrier w AlgebraicNumbersImpl x y) (expIdentity w.D (AlgebraicNumbersImpl y)) (AlgebraicNumbersImpl x) (rowIdealSpan AlgebraicNumbersImpl x y)}
+  {divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c (TopGoodCutEqnData x y) Unit (ExpIdentityAlgebraicNumbersCarrier w argumentInProof_130 x y) (expIdentity w.D (argumentInProof_130 y)) (argumentInProof_130 x) (rowIdealSpan argumentInProof_130 x y)}
 
 variable {lo hi : ℝ}
 
 variable {lo hi : ℝ}
 
-theorem divisorsImageGtElim (K : ValuationSubringLogBoundTEqTEqData w c₂ cF sc g realInProof σ p κ) (hK : K.MeasurableConditionAlgebraic AlgebraicNumbersImpl a) (hX : IsUniformLocal fun o γ => X γ o)
-    (numInProof_5 : DivisorsImageMatrixCondition x y hxy X a τ matrixInProof_19 divisorsImage) {o : ℝ} (Λ : w.FamImpl sc ν AlgebraicNumbersImpl a o) (X' : MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl x)) (hX' : IsUniformLocal X') :
+theorem divisorsImageGtElim (K : ValuationSubringLogBoundTEqTEqData w c₂ cF sc g realInProof σ p κ) (hK : K.MeasurableConditionAlgebraic argumentInProof_130 a) (hX : IsUniformLocal fun o γ => X γ o)
+    (numInProof_5 : DivisorsImageMatrixCondition x y hxy X a τ matrixInProof_19 divisorsImage) {o : ℝ} (Λ : w.FamImpl sc ν argumentInProof_130 a o) (X' : MixedSampleSpace → expIdentity w.D (argumentInProof_130 x)) (hX' : IsUniformLocal X') :
     w.SubmoduleZModCondition sc divisorsImage.a (fun α => α.elim (w.submoduleInProof_5 1 X') fun γ => w.submoduleInProof_5 1 (divisorsImage.U γ))
       (Λ.mvPolynomialEqAeval (Function.update X x X')) := by
   have hω : w.subalgebraInProof sc.ω := K.logBound.2.2.1.subalgebraInProof_10
@@ -36,7 +36,7 @@ theorem divisorsImageGtElim (K : ValuationSubringLogBoundTEqTEqData w c₂ cF sc
     by_cases h : γ = x
     · subst h; simpa using hX'
     · rw [Function.update_of_ne h]; exact hXm γ
-  have h2 := ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.SubmoduleZModCondition.reindexImpl w hω (matrixInProof_57 x y hxy).symm (fun i => (hK.1 i).1)
+  have h2 := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.SubmoduleZModCondition.reindexImpl w hω (matrixInProof_57 x y hxy).symm (fun i => (hK.1 i).1)
     (Λ.submoduleGt_14 hU)
   simp only [Equiv.symm_symm] at h2
   have ha : divisorsImage.a = fun i => a (matrixInProof_57 x y hxy i.1, i.2) := funext hIsRatBound
@@ -51,16 +51,16 @@ theorem divisorsImageGtElim (K : ValuationSubringLogBoundTEqTEqData w c₂ cF sc
   exact h2
 
 open scoped Classical in
-theorem divisorsImageEquiv (K : ValuationSubringLogBoundTEqTEqData w c₂ cF sc g realInProof σ p κ) (hK : K.MeasurableConditionAlgebraic AlgebraicNumbersImpl a) (hX : IsUniformLocal fun o γ => X γ o)
+theorem divisorsImageEquiv (K : ValuationSubringLogBoundTEqTEqData w c₂ cF sc g realInProof σ p κ) (hK : K.MeasurableConditionAlgebraic argumentInProof_130 a) (hX : IsUniformLocal fun o γ => X γ o)
     (numInProof_5 : DivisorsImageMatrixCondition x y hxy X a τ matrixInProof_19 divisorsImage) {a' : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0}
-    (ha' : a' = a ∘ Equiv.swap (x, τ) (y, τ)) {o' : ℝ} (Λ' : w.FamImpl sc ν AlgebraicNumbersImpl a' o') :
+    (ha' : a' = a ∘ Equiv.swap (x, τ) (y, τ)) {o' : ℝ} (Λ' : w.FamImpl sc ν argumentInProof_130 a' o') :
     w.SubmoduleZModCondition sc (divisorsImage.a ∘ Equiv.swap (none, τ) (some (.inr ()), τ)) divisorsImage.V (Λ'.mvPolynomialEqAeval X) := by
   have hω : w.subalgebraInProof sc.ω := K.logBound.2.2.1.subalgebraInProof_10
   obtain ⟨-, -, hPowerSeries, -, -, unitInProof_4, hAlgebraMapBound_8, hIsRatBound⟩ := numInProof_5
   have hXm : ∀ γ, IsUniformLocal (X γ) := (iffCardSubmoduleIndep.mp hX).1
   have hs : ∀ i, MeasurableCondition sc.n (a' i) := by
     subst ha'; intro i; exact (hK.1 _).1
-  have h2 := ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.SubmoduleZModCondition.reindexImpl w hω (matrixInProof_57 x y hxy).symm hs (Λ'.submoduleGt_14 hXm)
+  have h2 := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.SubmoduleZModCondition.reindexImpl w hω (matrixInProof_57 x y hxy).symm hs (Λ'.submoduleGt_14 hXm)
   simp only [Equiv.symm_symm] at h2
   have hV : divisorsImage.V = fun β => w.submoduleInProof_5 1 (X (matrixInProof_57 x y hxy β)) := by
     funext α
@@ -84,4 +84,4 @@ theorem divisorsImageEquiv (K : ValuationSubringLogBoundTEqTEqData w c₂ cF sc 
   rw [ha, hV]
   exact h2
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory.HasFDerivAtFderivCondition
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory.HasFDerivAtFderivCondition

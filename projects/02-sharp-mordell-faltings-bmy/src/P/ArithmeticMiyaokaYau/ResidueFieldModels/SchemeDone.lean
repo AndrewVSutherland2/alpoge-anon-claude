@@ -38,7 +38,7 @@ structure ClsPrimesCondition : Prop where
   schemeInProof_4 : SubfieldValuationSubringCondition
   schemeInProof_9 : NumberFieldSmoothCurveCondition_15
   schemeInProof_6 : MvPolynomialFinrankCondition
-  towerImpl : TowerConstantsImpl
+  common_extension : CommonFrameOverQbar
   valuationConditionIff : MatrixLinearIndependentCondition
   schemeInProof_11 : FinitePlaceValuationSubringCondition
   schemeInProof_7 : NumberFieldSmoothCurveCondition_5
@@ -52,7 +52,7 @@ theorem evalEqUniv_2 (k : CMFieldPropertiesCentreSmoothCurve) (c : FunctionField
   have hScheme : ModelSubmoduleCondition := isDiscreteValuationRingLinear hClosedConditionIdentity hHdiscConstIdentity
   have hClosedConditionIdentity_11 : SubgroupSubalgebraCondition := closedCondition_15
   have hClosedConditionIdentity_3 : ProjectivizationInfiniteCondition := closedCondition_7
-  have hClosedIdentity_5 : ClosedImpl := closedCondition_8 hClosedConditionIdentity hClosedConditionIdentity_3
+  have hClosedIdentity_5 : AlmostAllCentersClosed := closedCondition_8 hClosedConditionIdentity hClosedConditionIdentity_3
   have hRootArithmeticIdentity : ModelValuationSubringFieldAdjoinData := rootArithmetic
   have hScheme_4 : SmoothCurveValuationSubringCondition_2 := hrangeToAlgebra k
   have hGenDataIdentity : GenData := isDiscreteValuationRingHrest k hClosedConditionIdentity hClosedConditionIdentity_7 hClosedConditionIdentity_4 hRootArithmeticIdentity hScheme_4
@@ -69,7 +69,7 @@ theorem evalEqUniv_2 (k : CMFieldPropertiesCentreSmoothCurve) (c : FunctionField
   have hScheme_8 : AlgebraMapRationalPointCondition := isAlgClosedHt c k hScheme_2
   have hScheme_7 : MvPolynomialFinrankCondition := injectiveAlgebraMap_16 hClosedConditionIdentity_5
   have hScheme_3 : NumberFieldSmoothCurveCondition_15 := htIsFunctionField k
-  have hTowerConstantsIdentity_2 : TowerConstantsImpl := isAlgClosedLift c k
+  have hTowerConstantsIdentity_2 : CommonFrameOverQbar := isAlgClosedLift c k
   ⟨hScheme_9, hScheme_8, hClosedConditionIdentity_5, hClosedConditionIdentity_9, hClosedConditionIdentity_10, hClosedConditionIdentity_6, hScheme_3,
     hScheme_7, hTowerConstantsIdentity_2, hScheme_5, hGamSubmoduleIdentity, hScheme_6⟩
 

@@ -85,7 +85,7 @@ theorem valuationConditionIff (hK : CMFieldPropertiesCentreSmoothCurve) (hc : Ca
   rintro F _ _ C O μ hO ⟨ν, 𝒳, _, t, i, m, U, ω, c, hN, hch, hA, k, _, o, T, hT, hμ⟩
   have ⟨hprop, emptyInProof_10, logHeightInProof_8, _⟩ := hN
   have := (closedCondition F O hO).1
-  have hF := (hK.uniformMordellCountSharpEqRoot F C).1
+  have hF := (hK.functionFieldGenusAndPoints F C).1
   obtain ⟨x₀, hx₀, -⟩ := hF.1
   obtain ⟨d, hdt, -⟩ := mvPolynomialField hK F C x₀ hx₀
   have hd : d ≠ 0 := fun h => by simp [h] at hdt
@@ -109,8 +109,8 @@ theorem valuationConditionIff (hK : CMFieldPropertiesCentreSmoothCurve) (hc : Ca
       have := (hB y).mvPolynomialEqEval
       refine hd (Derivation.ext fun z => ?_)
       obtain ⟨x, w, hw, rfl⟩ := IsFractionRing.div_surjective (A := B y) z
-      have finsuppStrictBound : algebraMap (B y) C.field w ≠ 0 := IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors hw
-      exact isDiscreteValuationRingHrest.valueEqZero_165 d finsuppStrictBound (div_mul_cancel₀ _ finsuppStrictBound) (h _ x.2) (h _ w.2)
+      have argumentInProof_399 : algebraMap (B y) C.field w ≠ 0 := IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors hw
+      exact isDiscreteValuationRingHrest.valueEqZero_165 d argumentInProof_399 (div_mul_cancel₀ _ argumentInProof_399) (h _ x.2) (h _ w.2)
     have := congrArg (fun x => e (L x)) (b3Impl y _ ((sec y b).1 hb))
     simp only [hL, map_smul, smul_eq_mul, map_mul, RingEquiv.apply_symm_apply] at this
     rw [div_mul_eq_mul_div, eq_div_iff (hB y).ne] at this
@@ -134,7 +134,7 @@ theorem valuationConditionIff (hK : CMFieldPropertiesCentreSmoothCurve) (hc : Ca
     (fun x => (U x).isOpen) (fun x _ => Set.mem_iUnion.2 ⟨x, (hch x).1⟩)
   obtain ⟨n, pt, hptImpl⟩ : ∃ (n : ℕ) (pt : Fin n → 𝒳), ∀ x ∈ S₀ ∪ Finset.univ.image fun j => p j (closedPoint k),
       ∃ l, pt l = x := ⟨_, fun l => ((Finset.equivFin _).symm l).1, fun x hx => ⟨Finset.equivFin _ ⟨x, hx⟩, by simp⟩⟩
-  have evalEqFderiv : ∀ x, ∃ l, x ∈ U (pt l) := fun x => by
+  have argumentInProof_463 : ∀ x, ∃ l, x ∈ U (pt l) := fun x => by
     obtain ⟨y, hy, hxy⟩ := Set.mem_iUnion₂.1 (hCardIdentity_4 (Set.mem_univ x))
     obtain ⟨l, rfl⟩ := hptImpl y (Finset.mem_union_left _ hy)
     exact ⟨l, hxy⟩
@@ -142,7 +142,7 @@ theorem valuationConditionIff (hK : CMFieldPropertiesCentreSmoothCurve) (hc : Ca
     refine ⟨fun l => hB _, fun W hW => ?_, fun _ _ => rfl, fun l Q => ?_, fun l W hW hBMemW => ?_, fun l l' => ⟨?_,
       fun W h h' => ?_⟩, fun W hW => ?_⟩
     · obtain ⟨x, -, hx⟩ := cenImpl W fun a => (hW a).2 a.2
-      exact (evalEqFderiv x).imp fun l hl => b1Impl _ ▸ (hx _ (existsDifferentiableOnMetric _)).2 hl
+      exact (argumentInProof_463 x).imp fun l hl => b1Impl _ ▸ (hx _ (existsDifferentiableOnMetric _)).2 hl
     · obtain ⟨V, hUV, g, hPowLeQ_3, hVa, hrestImpl⟩ := (hch (pt l)).2.1
       let _ := (t.appLE V _ hUV).hom.toAlgebra
       obtain ⟨δ, hNormLeD, hPowBound_86, hδ⟩ := hrestImpl
@@ -217,7 +217,7 @@ theorem valuationConditionIff (hK : CMFieldPropertiesCentreSmoothCurve) (hc : Ca
       (fun j => (Scheme.stalkClosedPointTo (p j)).hom.comp (ψ j))
       (fun j => ⟨⟨fun a h => by_contra fun hu => (hp j).2 ?_⟩, fun a => ?_, fun b => by_contra fun h => (hp j).2 ?_⟩)
       fun j j' h => pi ?_, hμ⟩
-  · obtain ⟨l, hl⟩ := evalEqFderiv z
+  · obtain ⟨l, hl⟩ := argumentInProof_463 z
     rw [lamGt_3 _ (pt l), ← hs]
     exact mul_mem (hloc _ _ hl _ (g l j).2) (univInProof_5 ((hch _).2.2.2 z hl) 2).2.1
   · rw [← (hp j).1, ← schemeIdentity] at h

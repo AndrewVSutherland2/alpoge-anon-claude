@@ -18,11 +18,11 @@ private lemma logNonneg_23 (F : Type) [Field F] [NumberField F] : 0 ≤ Real.log
     rw [← Int.cast_abs]
     exact_mod_cast Int.one_le_abs (discr_ne_zero F))
 
-private lemma xLePow_49 {G : ℕ → ℕ} (hG : ValuationCondition G) {x i : ℕ} (b j : ℕ) (hx : x ≤ G^[i] b) (hij : i ≤ j) :
+private lemma xLePow_49 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {x i : ℕ} (b j : ℕ) (hx : x ≤ G^[i] b) (hij : i ≤ j) :
     x ≤ G^[j] b :=
   hx.trans ((iterateSuccPos G hG).2.2.2.1 i j b b hij le_rfl)
 
-private lemma maxLePow_19 {G : ℕ → ℕ} (hG : ValuationCondition G) (d H X B₀ B₁ CoeffWeightedHomogeneousComponent : ℕ) (hX : X = G (2 * 10 ^ 6 + d))
+private lemma maxLePow_19 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (d H X B₀ B₁ CoeffWeightedHomogeneousComponent : ℕ) (hX : X = G (2 * 10 ^ 6 + d))
     (hB₀ : B₀ = H + 2400 + 400 * X * (1 + H)) (hB₁ : B₁ = B₀ + H + 2 * X * (1 + H) + 10)
     (boundedDegree_138 : CoeffWeightedHomogeneousComponent = 100 * (1 + B₀ + B₁)) :
     max (2 * G (2 * 10 ^ 6) + 25) (2 * G (2 * 10 ^ 6) + 20 + (G (d + CoeffWeightedHomogeneousComponent) + G (d + CoeffWeightedHomogeneousComponent))) ≤ G^[99] (d + H) := by
@@ -85,7 +85,7 @@ private lemma encardLeMax (rootInProof : NumberFieldCondition_10) (idxInProof : 
     linarith
   obtain ⟨HasDerivAtCondition, -, hh⟩ := rootInProof
   have hAevalIdentity_43 : 4 * (u ^ 4 * a) ^ 3 + 27 * (u ^ 6 * b) ^ 2 = u ^ 12 * (4 * a ^ 3 + 27 * b ^ 2) := by ring
-  have hValueNeZero_15 : 4 * (u ^ 4 * a) ^ 3 + 27 * (u ^ 6 * b) ^ 2 ≠ 0 := by
+  have argumentInProof_429 : 4 * (u ^ 4 * a) ^ 3 + 27 * (u ^ 6 * b) ^ 2 ≠ 0 := by
     rw [hAevalIdentity_43]; exact mul_ne_zero (pow_ne_zero _ hu) hΔ
   have homogeneousComponentMemMove : ∀ p ∈ goodPlaceIntegralPoints a b c, (u ^ 3 * p.2) ^ 2 = (u ^ 2 * p.1) ^ 3 + u ^ 4 * a * (u ^ 2 * p.1) +
       u ^ 6 * b ∧ logHeightFinrank_2 (u ^ 4 * a) (u ^ 6 * b) (u ^ 2 * p.1) = logHeightFinrank_2 a b p.1 := by
@@ -107,7 +107,7 @@ private lemma encardLeMax (rootInProof : NumberFieldCondition_10) (idxInProof : 
     have hk : 10 ^ 4 * (199 + 1) = 2 * 10 ^ 6 := by norm_num
     obtain ⟨p, hpT, hp⟩ := sum G (fun _ _ => True) (fun g d L => G (g + d) * (1 + L)) fibre 199 F
       (u ^ 4 * a) (u ^ 6 * b) c ((fun p : F × F => (u ^ 2 * p.1, u ^ 3 * p.2)) ''
-        {p ∈ goodPlaceIntegralPoints a b c | (B₁ : ℝ) < logHeightFinrank_2 a b p.1}) trivial hc hValueNeZero_15 (by
+        {p ∈ goodPlaceIntegralPoints a b c | (B₁ : ℝ) < logHeightFinrank_2 a b p.1}) trivial hc argumentInProof_429 (by
         rintro _ ⟨q, hq, rfl⟩
         refine ⟨(homogeneousComponentMemMove q hq.1).1, fun w h6Impl hc' ha hb hw => hq.1.2 w u h6Impl hc' ha hb ?_⟩
         rwa [← hAevalIdentity_43])
@@ -126,7 +126,7 @@ private lemma encardLeMax (rootInProof : NumberFieldCondition_10) (idxInProof : 
     refine (encardBound_5 _ (fun x => x ^ 3 + a * x + b) {x : F | ht x ≤ CoeffWeightedHomogeneousComponent}
       (pow_ne_zero 2 hu) fun p hp => ⟨hp.1.1, ?_⟩).trans (add_le_add hN hN)
     obtain ⟨hPolynomialMembership, hw⟩ := homogeneousComponentMemMove p hp.1
-    have h2 := (idxInProof F _ _ _ _ hPolynomialMembership hValueNeZero_15).1
+    have h2 := (idxInProof F _ _ _ _ hPolynomialMembership argumentInProof_429).1
     rw [hw] at h2
     have h3 := hp.2
     have h4 : 0 ≤ ht (u ^ 3 * p.2) := div_nonneg (zero_le_logHeight₁ _) (Nat.cast_nonneg _)

@@ -284,7 +284,7 @@ theorem icoLeLog (hR : MGeLogTopLeData κ ω g L m h k Y ℓ S G wd)
     have hPowEqBy_34 := hHyx.2.2.1
     nlinarith
   have hMaxNonnegativeLeM : 0 < (m : ℝ) * wd / g.expInProof_8 L := div_pos (by positivity) hj
-  have differentiableOnEqExp : Real.log (g.β * Real.exp (iA α * g.η) / g.expInProof_8 L) ≤
+  have argumentInProof_397 : Real.log (g.β * Real.exp (iA α * g.η) / g.expInProof_8 L) ≤
       Real.log ((m : ℝ) * wd / g.expInProof_8 L) + 1 := by
     have he : 1.3 * Real.exp g.η ≤ Real.exp 1 := by
       have h1 : Real.exp 1 = Real.exp (1 - g.η) * Real.exp g.η := by
@@ -310,7 +310,7 @@ theorem icoLeLog (hR : MGeLogTopLeData κ ω g L m h k Y ℓ S G wd)
     rw [Fin.sum_univ_eq_sum_range (fun a => ∑ d ∈ Finset.Ico 1 (2 * m), ∫ μ in Set.Ioi (0 : ℝ),
       iocIndicator (mGe m) (2 ^ h) (g.expInProof_8 L) (g.β * Real.exp (iA α * g.η)) (r α * wd) a d μ)]
     exact (rangeLeLog_10 hj hjuImpl hw hLe_96 _).trans
-      (mul_le_mul_of_nonneg_left differentiableOnEqExp (Nat.cast_nonneg _))
+      (mul_le_mul_of_nonneg_left argumentInProof_397 (Nat.cast_nonneg _))
   have hOneBound_31 : ∑ a : Fin (2 ^ h), ∑ d ∈ Finset.Ico 1 (2 * m), ∫ μ in Set.Ioi (0 : ℝ),
       icoIndicator_4 g (mGe m) (2 ^ h) (r α * wd) L (iA α) a d μ ≤
       (2 : ℝ) ^ h * g.η * ((m : ℝ) / 8 + 3) := by

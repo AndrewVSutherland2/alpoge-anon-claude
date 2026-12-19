@@ -104,10 +104,10 @@ theorem expSymEqLogBound {g : ℕ} {h : ℤ} {ζ : ℤ → ℂ} {u : LtImpl g �
   ring
 
 theorem haveIConn (hC : SequenceOfBlowupsCondition.AddSubgroupCardCondition) (hJImpl : SequenceOfBlowupsCondition.IdealCondition) (hA : AnalyticOnNhdSymCondition) (hS : MatrixSubmoduleCondition_2) (hE : PtsMatrixCondition) : SubringCharZeroCondition_3 := by
-  intro g M m n basisInProof_18 L _ _ _ I c₀ T ξ Y J 𝒮 Γ ρ l hT hξ evalEqFderiv hl p₀ hp₀ hind
+  intro g M m n basisInProof_18 L _ _ _ I c₀ T ξ Y J 𝒮 Γ ρ l hT hξ argumentInProof_463 hl p₀ hp₀ hind
   classical
-  haveI := isDomainSubring_2 hC hJImpl evalEqFderiv.evalEqFderiv evalEqFderiv.hs evalEqFderiv.conn
-  have hAlgebraMapNeZero : 0 < 2 * l := by have := hl.pos; omega
+  haveI := isDomainSubring_2 hC hJImpl argumentInProof_463.evalEqFderiv argumentInProof_463.hs argumentInProof_463.conn
+  have argumentInProof_405 : 0 < 2 * l := by have := hl.pos; omega
   obtain ⟨⟨M', hM'⟩, ⟨_, ⟨hM, -⟩, -⟩, -⟩ := basisInProof_18
   let W : Fin (n + 1) → subringInProof_2 𝒮 := fun i => subringInProof_180 (fun p => p.1 (finSuccEquiv n i)) fun p _ =>
     ((ContinuousLinearMap.proj (finSuccEquiv n i)).comp (ContinuousLinearMap.fst ℂ _ _)).analyticAt p
@@ -127,13 +127,13 @@ theorem haveIConn (hC : SequenceOfBlowupsCondition.AddSubgroupCardCondition) (hJ
   have iX : ∀ i, mvPowerSeriesDegree.IsIntegralElem (matrixInProof_32 i) := fun i => by
     obtain ⟨q, hq, e⟩ := mvPolynomialIff_7.1 (hξ i)
     refine ⟨q, hq, aEqB_27 fun p => ?_⟩
-    obtain ⟨-, φ, e1, e2⟩ := evalEqFderiv.pts p p.2
+    obtain ⟨-, φ, e1, e2⟩ := argumentInProof_463.pts p p.2
     rw [Polynomial.hom_eval₂, hValuationLeOne_2, map_zero, ← funext (finSuccEquivIff.1 e1), show mvPowerSeriesCoeff p (matrixInProof_32 i) = val φ (ξ i) from e2 i]
     exact evalEqZero_18 φ (hξ i) e
   have hτ : ∀ (b : Bool), ∀ p ∈ 𝒮, sym (symSubmatrix b p.2.1) ∈ pNeEval g ∧ spanBound M (sym (symSubmatrix b p.2.1)) c₀ ≠ 0 ∧
       ∀ c, p.2.2 (cond b (I.u' c) (I.u c)) = matrixIdentity_3 M c₀ (sym (symSubmatrix b p.2.1)) c := by
     intro b p hp
-    obtain ⟨a1, a2, a3, a4Impl, -, ackBound_3⟩ := (evalEqFderiv.pts p hp).1
+    obtain ⟨a1, a2, a3, a4Impl, -, ackBound_3⟩ := (argumentInProof_463.pts p hp).1
     cases b
     exacts [⟨a1, a3, fun c => (ackBound_3 c).1⟩, ⟨a2, a4Impl, fun c => (ackBound_3 c).2⟩]
   let U : Bool → LtImpl g → subringInProof_2 𝒮 := fun b a => subringInProof_180 (fun p => detNeAlgebraMap l c₀ (sym (symSubmatrix b p.2.1)) a) fun p hp =>
@@ -143,7 +143,7 @@ theorem haveIConn (hC : SequenceOfBlowupsCondition.AddSubgroupCardCondition) (hJ
     fun _ _ _ => rfl
   have iU : ∀ b a, mvPowerSeriesDegree.IsIntegralElem (U b a) := by
     intro b
-    have sys := fun p : 𝒮 => (hS g (2 * l) hAlgebraMapNeZero _ (hτ b p p.2).1).1
+    have sys := fun p : 𝒮 => (hS g (2 * l) argumentInProof_405 _ (hτ b p p.2).1).1
     have i2Impl : ∀ μ : idealMvPowerSeries_2 g → Fin 2, mvPowerSeriesDegree.IsIntegralElem (U b (((2 * l : ℕ) : ℤ) • relIndexIdentity μ)) := fun μ => by
       let c : toLexInProof g M := fun i => ⟨8 * M' * μ i, by
         have := Nat.mul_le_mul_left (8 * M') (Nat.lt_succ_iff.1 (μ i).2); omega⟩
@@ -174,23 +174,23 @@ theorem haveIConn (hC : SequenceOfBlowupsCondition.AddSubgroupCardCondition) (hJ
       obtain ⟨s, -, hs⟩ := Finset.prod_eq_zero_iff.1 h0
       refine ⟨c s, _, fun μ => (iC _ ?_).mul _ ?_, sub_eq_zero.1 hs⟩
       · rw [div_eq_mul_inv]
-        exact (isAlgebraicMatrix hAlgebraMapNeZero _).mul ((isAlgebraic_nat 2).pow g).inv
+        exact (isAlgebraicMatrix argumentInProof_405 _).mul ((isAlgebraic_nat 2).pow g).inv
       · rw [pow_three]; exact (i2Impl μ).mul _ ((i2Impl μ).mul _ (i2Impl μ))
-  obtain ⟨isIntegralInProof_181, φ₀, e1, e2⟩ := evalEqFderiv.pts p₀ hp₀
+  obtain ⟨isIntegralInProof_181, φ₀, e1, e2⟩ := argumentInProof_463.pts p₀ hp₀
   have linearIndependentInProof_55 : AlgebraicIndependent ℚ fun i => p₀.1 (finSuccEquiv n i) := hind.comp _ (finSuccEquiv n).injective
   obtain ⟨j, hj⟩ := intermediateFieldEqAlgebraMap hT φ₀ (by rw [funext (finSuccEquivIff.1 e1)]; exact linearIndependentInProof_55)
   have hjT : ∀ i, j (T i) = p₀.1 (finSuccEquiv n i) := fun i => (hj _ (aMembershipSubringMembershipMem T i)).trans (finSuccEquivIff.1 e1 i)
   have hSpecMapIdentity : ∀ i, j (ξ i) = p₀.2.2 i := fun i => (hj _ (hξ i)).trans (e2 i).symm
   obtain ⟨h1, h2⟩ := isIntegralElemInProof_2 hE hT.1 mvPowerSeriesDegree (mvPowerSeriesCoeff ⟨p₀, hp₀⟩) j (by
     rw [hValuationLeOne_2]; exact hom_ext_of_comp_eq fun i => by rw [mvPolynomialIdentity_55, RingHom.comp_apply, mvPolynomialIdentity_55, hjT])
-  choose Z z1Impl z2Impl using fun k => h1 _ (iC _ (isAlgebraicMatrix hAlgebraMapNeZero k))
+  choose Z z1Impl z2Impl using fun k => h1 _ (iC _ (isAlgebraicMatrix argumentInProof_405 k))
   choose V v1 v2 using fun b a => h1 _ (iU b a)
-  let G : GeneralPositionImpl g L := ⟨Z, V false, V true, j, linearIndependentIff p₀.2, spanIff p₀.2⟩
+  let G : ThetaRatioPair g L := ⟨Z, V false, V true, j, linearIndependentIff p₀.2, spanIff p₀.2⟩
   have h3 : ∀ p ∈ 𝒮, ∃ φ : subringInProof_12 T →+* ℂ, SpanIffSubringCondition G c₀ l T ξ (val φ) p ∧ ∀ a, IsAlgebraic ℚ a → val φ a = G.j a := by
     intro p hp
     obtain ⟨ψ, hψ⟩ := h2 (mvPowerSeriesCoeff ⟨p, hp⟩)
     exact ⟨ψ, ⟨finSuccEquivIff.2 fun i => hψ _ (subtypeRange i) _ (hjT i), fun i => (hψ _ (iX i) _ (hSpecMapIdentity i)).symm,
-      fun k => hψ _ (iC _ (isAlgebraicMatrix hAlgebraMapNeZero k)) _ (z2Impl k),
+      fun k => hψ _ (iC _ (isAlgebraicMatrix argumentInProof_405 k)) _ (z2Impl k),
       fun a => ⟨hψ _ (iU false a) _ (v2 false a), hψ _ (iU true a) _ (v2 true a)⟩⟩,
       fun a ha => hψ _ (iC (j a) (ha.algHom j.toRatAlgHom)) a rfl⟩
   refine ⟨G, ⟨?_, z2Impl, fun a => ⟨v2 false a, v2 true a⟩⟩,

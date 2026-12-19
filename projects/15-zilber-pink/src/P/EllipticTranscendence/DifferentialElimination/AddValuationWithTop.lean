@@ -11,52 +11,52 @@ namespace IsogenyEstimates.M.AddValuationWithTopTheory
 
 open Polynomial IntermediateField
 
-theorem transcendentalInProof_22 {zilberPinkHeightsIdentity K : Type*} [Field zilberPinkHeightsIdentity] [CharZero zilberPinkHeightsIdentity] [Field K] [Algebra zilberPinkHeightsIdentity K]
-    (ddImpl : Derivation zilberPinkHeightsIdentity K K) {x : K} (hx : ddImpl x ≠ 0) : Transcendental zilberPinkHeightsIdentity x := by
+theorem transcendentalInProof_22 {argumentInProof_168 K : Type*} [Field argumentInProof_168] [CharZero argumentInProof_168] [Field K] [Algebra argumentInProof_168 K]
+    (ddImpl : Derivation argumentInProof_168 K K) {x : K} (hx : ddImpl x ≠ 0) : Transcendental argumentInProof_168 x := by
   intro halg
-  have hint : IsIntegral zilberPinkHeightsIdentity x := halg.isIntegral
-  have hsep : (minpoly zilberPinkHeightsIdentity x).Separable := (minpoly.irreducible hint).separable
-  have h := ddImpl.map_aeval (minpoly zilberPinkHeightsIdentity x) x
+  have hint : IsIntegral argumentInProof_168 x := halg.isIntegral
+  have hsep : (minpoly argumentInProof_168 x).Separable := (minpoly.irreducible hint).separable
+  have h := ddImpl.map_aeval (minpoly argumentInProof_168 x) x
   rw [minpoly.aeval, map_zero] at h
   exact hx ((smul_eq_zero.1 h.symm).resolve_left
-    (hsep.aeval_derivative_ne_zero (minpoly.aeval zilberPinkHeightsIdentity x)))
+    (hsep.aeval_derivative_ne_zero (minpoly.aeval argumentInProof_168 x)))
 
-theorem finiteDimensionalInProof_35 {zilberPinkHeightsIdentity K : Type} [Field zilberPinkHeightsIdentity] [Field K] [Algebra zilberPinkHeightsIdentity K] {s x : K}
-    (hs : Transcendental zilberPinkHeightsIdentity s) (hK : FiniteDimensional zilberPinkHeightsIdentity⟮s⟯ K) (hx : Transcendental zilberPinkHeightsIdentity x) :
-    FiniteDimensional zilberPinkHeightsIdentity⟮x⟯ K := by
-  have hbs : IsTranscendenceBasis zilberPinkHeightsIdentity (fun _ : Unit => s) := by
+theorem finiteDimensionalInProof_35 {argumentInProof_168 K : Type} [Field argumentInProof_168] [Field K] [Algebra argumentInProof_168 K] {s x : K}
+    (hs : Transcendental argumentInProof_168 s) (hK : FiniteDimensional argumentInProof_168⟮s⟯ K) (hx : Transcendental argumentInProof_168 x) :
+    FiniteDimensional argumentInProof_168⟮x⟯ K := by
+  have hbs : IsTranscendenceBasis argumentInProof_168 (fun _ : Unit => s) := by
     rw [(algebraicIndependent_unique_type_iff.2 hs).isTranscendenceBasis_iff_isAlgebraic,
       Set.range_const]
     open IntermediateField.algebraAdjoinAdjoin in
-    exact Algebra.IsAlgebraic.trans (R := Algebra.adjoin zilberPinkHeightsIdentity {s}) (S := zilberPinkHeightsIdentity⟮s⟯) (A := K)
-  have hbx : IsTranscendenceBasis zilberPinkHeightsIdentity (fun _ : Unit => x) :=
+    exact Algebra.IsAlgebraic.trans (R := Algebra.adjoin argumentInProof_168 {s}) (S := argumentInProof_168⟮s⟯) (A := K)
+  have hbx : IsTranscendenceBasis argumentInProof_168 (fun _ : Unit => x) :=
     (algebraicIndependent_unique_type_iff.2 hx).isTranscendenceBasis_of_trdeg_le_of_finite
       (by rw [← hbs.cardinalMk_eq_trdeg])
   have halg := hbx.isAlgebraic_field
   rw [Set.range_const] at halg
-  have hsIImpl : IsIntegral zilberPinkHeightsIdentity⟮x⟯ s := (halg.isAlgebraic s).isIntegral
-  set E := IntermediateField.adjoin zilberPinkHeightsIdentity⟮x⟯ {s}
-  have h1 : FiniteDimensional zilberPinkHeightsIdentity⟮x⟯ E := IntermediateField.adjoin.finiteDimensional hsIImpl
-  have hle : zilberPinkHeightsIdentity⟮s⟯ ≤ E.restrictScalars zilberPinkHeightsIdentity :=
+  have hsIImpl : IsIntegral argumentInProof_168⟮x⟯ s := (halg.isAlgebraic s).isIntegral
+  set E := IntermediateField.adjoin argumentInProof_168⟮x⟯ {s}
+  have h1 : FiniteDimensional argumentInProof_168⟮x⟯ E := IntermediateField.adjoin.finiteDimensional hsIImpl
+  have hle : argumentInProof_168⟮s⟯ ≤ E.restrictScalars argumentInProof_168 :=
     IntermediateField.adjoin_simple_le_iff.2 (IntermediateField.mem_adjoin_simple_self _ s)
   let _ := (IntermediateField.inclusion hle).toAlgebra
-  have : IsScalarTower zilberPinkHeightsIdentity⟮s⟯ (E.restrictScalars zilberPinkHeightsIdentity) K := .of_algebraMap_eq' rfl
-  have h2 : FiniteDimensional (E.restrictScalars zilberPinkHeightsIdentity) K :=
-    Module.Finite.of_restrictScalars_finite zilberPinkHeightsIdentity⟮s⟯ _ K
+  have : IsScalarTower argumentInProof_168⟮s⟯ (E.restrictScalars argumentInProof_168) K := .of_algebraMap_eq' rfl
+  have h2 : FiniteDimensional (E.restrictScalars argumentInProof_168) K :=
+    Module.Finite.of_restrictScalars_finite argumentInProof_168⟮s⟯ _ K
   have h3 : FiniteDimensional E K := h2
   exact Module.Finite.trans E K
 
-theorem pEqZero_3 {zilberPinkHeightsIdentity K : Type*} [Field zilberPinkHeightsIdentity] [Field K] [Algebra zilberPinkHeightsIdentity K] {l : K}
-    (hl : Transcendental zilberPinkHeightsIdentity l) (hAlgebraMapNeZero : l ≠ 0) {n : ℕ} (hn : 0 < n) (p q : zilberPinkHeightsIdentity[X])
+theorem pEqZero_3 {argumentInProof_168 K : Type*} [Field argumentInProof_168] [Field K] [Algebra argumentInProof_168 K] {l : K}
+    (hl : Transcendental argumentInProof_168 l) (argumentInProof_405 : l ≠ 0) {n : ℕ} (hn : 0 < n) (p q : argumentInProof_168[X])
     (h : l ^ n * aeval l p = aeval l⁻¹ q) : p = 0 := by
-  letI : Invertible l⁻¹ := invertibleOfNonzero (inv_ne_zero hAlgebraMapNeZero)
+  letI : Invertible l⁻¹ := invertibleOfNonzero (inv_ne_zero argumentInProof_405)
   set d := q.natDegree
-  have hr := eval₂_reflect_mul_pow (algebraMap zilberPinkHeightsIdentity K) l⁻¹ d q le_rfl
+  have hr := eval₂_reflect_mul_pow (algebraMap argumentInProof_168 K) l⁻¹ d q le_rfl
   rw [invOf_eq_inv, inv_inv] at hr
   have key : aeval l (X ^ (n + d) * p) = aeval l (q.reflect d) := by
-    have hr' : eval₂ (algebraMap zilberPinkHeightsIdentity K) l (q.reflect d) = l ^ d * aeval l⁻¹ q := by
+    have hr' : eval₂ (algebraMap argumentInProof_168 K) l (q.reflect d) = l ^ d * aeval l⁻¹ q := by
       rw [aeval_def, ← hr, inv_pow]; field_simp
-    rw [map_mul, map_pow, aeval_X, aeval_def (R := zilberPinkHeightsIdentity) l (q.reflect d), hr', ← h]
+    rw [map_mul, map_pow, aeval_X, aeval_def (R := argumentInProof_168) l (q.reflect d), hr', ← h]
     ring
   have hinj := (transcendental_iff_injective.1 hl) key
   by_contra hp
@@ -117,27 +117,27 @@ end Conv
 
 open scoped IntermediateField.algebraAdjoinAdjoin in
 open IsDedekindDomain in
-theorem normAeval {zilberPinkHeightsIdentity K : Type} [Field zilberPinkHeightsIdentity] [CharZero zilberPinkHeightsIdentity] [Field K] [Algebra zilberPinkHeightsIdentity K] {s : K}
-    (hK : FiniteDimensional zilberPinkHeightsIdentity⟮s⟯ K) {y : K}
-    (hy : ∀ (v : AddValuation K (WithTop ℤ)) (π : K), IsogenyEstimates.G.AlgebraMapCondition_10 (κ := zilberPinkHeightsIdentity) s v π →
+theorem normAeval {argumentInProof_168 K : Type} [Field argumentInProof_168] [CharZero argumentInProof_168] [Field K] [Algebra argumentInProof_168 K] {s : K}
+    (hK : FiniteDimensional argumentInProof_168⟮s⟯ K) {y : K}
+    (hy : ∀ (v : AddValuation K (WithTop ℤ)) (π : K), IsogenyEstimates.G.AlgebraMapCondition_10 (κ := argumentInProof_168) s v π →
       0 ≤ v y) :
-    ∃ p : zilberPinkHeightsIdentity[X], ((Algebra.norm zilberPinkHeightsIdentity⟮s⟯ y : zilberPinkHeightsIdentity⟮s⟯) : K) = aeval s p := by
+    ∃ p : argumentInProof_168[X], ((Algebra.norm argumentInProof_168⟮s⟯ y : argumentInProof_168⟮s⟯) : K) = aeval s p := by
   classical
-  let A := Algebra.adjoin zilberPinkHeightsIdentity {s}
+  let A := Algebra.adjoin argumentInProof_168 {s}
   have hsurj : Function.Surjective
-      (aeval (⟨s, Algebra.self_mem_adjoin_singleton zilberPinkHeightsIdentity s⟩ : A) : zilberPinkHeightsIdentity[X] →ₐ[zilberPinkHeightsIdentity] A) := by
+      (aeval (⟨s, Algebra.self_mem_adjoin_singleton argumentInProof_168 s⟩ : A) : argumentInProof_168[X] →ₐ[argumentInProof_168] A) := by
     rintro ⟨a, ha⟩
-    have ha' : a ∈ Algebra.adjoin zilberPinkHeightsIdentity {s} := ha
+    have ha' : a ∈ Algebra.adjoin argumentInProof_168 {s} := ha
     rw [Algebra.adjoin_singleton_eq_range_aeval] at ha'
     obtain ⟨p, rfl⟩ := ha'
     exact ⟨p, Subtype.ext (by simp [Polynomial.aeval_subalgebra_coe])⟩
   have hByIdentity_823 : True := by
     trivial
   haveI : IsPrincipalIdealRing A := IsPrincipalIdealRing.of_surjective _ hsurj
-  haveI : CharZero K := charZero_of_injective_algebraMap (algebraMap zilberPinkHeightsIdentity K).injective
-  haveI : IsDedekindDomain (integralClosure A K) := integralClosure.isDedekindDomain A zilberPinkHeightsIdentity⟮s⟯ K
+  haveI : CharZero K := charZero_of_injective_algebraMap (algebraMap argumentInProof_168 K).injective
+  haveI : IsDedekindDomain (integralClosure A K) := integralClosure.isDedekindDomain A argumentInProof_168⟮s⟯ K
   haveI : IsFractionRing (integralClosure A K) K :=
-    integralClosure.isFractionRing_of_finite_extension zilberPinkHeightsIdentity⟮s⟯ K
+    integralClosure.isFractionRing_of_finite_extension argumentInProof_168⟮s⟯ K
   have hAle : ∀ (P : HeightOneSpectrum (integralClosure A K)) (a : A),
       P.valuation K (a : K) ≤ 1 := fun P a =>
     P.valuation_le_one (K := K) (⟨(a : K), isIntegral_algebraMap (R := A) (x := a)⟩ :
@@ -147,22 +147,22 @@ theorem normAeval {zilberPinkHeightsIdentity K : Type} [Field zilberPinkHeightsI
     obtain ⟨π, hπ⟩ := P.valuation_exists_uniformizer K
     rw [← iffUnfoldWithTop]
     refine hy (addValuationWithTop_2 (P.valuation K)) π ⟨fun c hc => ?_, ?_, ?_⟩
-    · have h1 := hAle P (algebraMap zilberPinkHeightsIdentity A c)
-      have h2 := hAle P (algebraMap zilberPinkHeightsIdentity A c⁻¹)
+    · have h1 := hAle P (algebraMap argumentInProof_168 A c)
+      have h2 := hAle P (algebraMap argumentInProof_168 A c⁻¹)
       simp only [Subalgebra.coe_algebraMap] at h1 h2
-      have hm : P.valuation K (algebraMap zilberPinkHeightsIdentity K c) * P.valuation K (algebraMap zilberPinkHeightsIdentity K c⁻¹) = 1 := by
+      have hm : P.valuation K (algebraMap argumentInProof_168 K c) * P.valuation K (algebraMap argumentInProof_168 K c⁻¹) = 1 := by
         rw [← map_mul, ← map_mul, mul_inv_cancel₀ hc, map_one, map_one]
-      have : P.valuation K (algebraMap zilberPinkHeightsIdentity K c) = 1 :=
+      have : P.valuation K (algebraMap argumentInProof_168 K c) = 1 :=
         le_antisymm h1 (hm ▸ mul_le_of_le_one_right' h2)
       rw [withTopIdentity, withTopInProof_2, this]; simp
     · rw [iffUnfoldWithTop]
-      exact hAle P ⟨s, Algebra.self_mem_adjoin_singleton zilberPinkHeightsIdentity s⟩
+      exact hAle P ⟨s, Algebra.self_mem_adjoin_singleton argumentInProof_168 s⟩
     · rw [withTopIdentity, withTopInProof_2, hπ]; simp
   obtain ⟨r, hr⟩ := hmem
   have hint : IsIntegral A y := hr ▸ r.2
-  have hn := Algebra.isIntegral_norm zilberPinkHeightsIdentity⟮s⟯ hint
+  have hn := Algebra.isIntegral_norm argumentInProof_168⟮s⟯ hint
   obtain ⟨a, ha⟩ := IsIntegrallyClosed.isIntegral_iff.1 hn
-  have hamem : (a : K) ∈ Algebra.adjoin zilberPinkHeightsIdentity {s} := a.2
+  have hamem : (a : K) ∈ Algebra.adjoin argumentInProof_168 {s} := a.2
   rw [Algebra.adjoin_singleton_eq_range_aeval] at hamem
   obtain ⟨p, hp⟩ := hamem
   exact ⟨p, by rw [← ha]; exact hp.symm⟩
@@ -184,37 +184,37 @@ theorem gamNonpos {K : Type*} [Field K] (v : AddValuation K (WithTop ℤ)) (x : 
   · simp
 
 theorem hfinFiniteDimensional (hG : IsogenyEstimates.G.CharZeroTranscendentalCondition_12) : IsogenyEstimates.M.AlgebraicNumbersIsCMCondition := by
-  intro zilberPinkHeightsIdentity K _ _ _ _ s ddImpl l l' hsetImpl hValueNeZero_41 hOneDistinct_3 Ψ hΨ
-  obtain ⟨hs, hfin, hdl, hAlgebraMapNeZero, hl1Impl⟩ := hsetImpl
-  have hfin' : FiniteDimensional zilberPinkHeightsIdentity⟮s⟯ K := hfin
-  have htlImpl : Transcendental zilberPinkHeightsIdentity l := transcendentalInProof_22 ddImpl hdl
+  intro argumentInProof_168 K _ _ _ _ s ddImpl l l' hsetImpl hValueNeZero_41 hOneDistinct_3 Ψ hΨ
+  obtain ⟨hs, hfin, hdl, argumentInProof_405, hl1Impl⟩ := hsetImpl
+  have hfin' : FiniteDimensional argumentInProof_168⟮s⟯ K := hfin
+  have htlImpl : Transcendental argumentInProof_168 l := transcendentalInProof_22 ddImpl hdl
   have hLinearIndependentGtAeval : ddImpl l⁻¹ ≠ 0 := by
     rw [Derivation.leibniz_inv, smul_eq_mul]
-    exact mul_ne_zero (neg_ne_zero.2 (pow_ne_zero _ (inv_ne_zero hAlgebraMapNeZero))) hdl
+    exact mul_ne_zero (neg_ne_zero.2 (pow_ne_zero _ (inv_ne_zero argumentInProof_405))) hdl
   have hLinearIndependentEqSubtype := transcendentalInProof_22 ddImpl hLinearIndependentGtAeval
-  have depInProof_134 : FiniteDimensional zilberPinkHeightsIdentity⟮l⟯ K := finiteDimensionalInProof_35 hs hfin' htlImpl
-  have hFiniteDimensionalIdentity_8 : FiniteDimensional zilberPinkHeightsIdentity⟮l⁻¹⟯ K := finiteDimensionalInProof_35 hs hfin' hLinearIndependentEqSubtype
-  have loc : ∀ t : K, Transcendental zilberPinkHeightsIdentity t → FiniteDimensional zilberPinkHeightsIdentity⟮t⟯ K →
-      ∀ (v : AddValuation K (WithTop ℤ)) (π : K), IsogenyEstimates.G.AlgebraMapCondition_10 (κ := zilberPinkHeightsIdentity) t v π →
+  have depInProof_134 : FiniteDimensional argumentInProof_168⟮l⟯ K := finiteDimensionalInProof_35 hs hfin' htlImpl
+  have hFiniteDimensionalIdentity_8 : FiniteDimensional argumentInProof_168⟮l⁻¹⟯ K := finiteDimensionalInProof_35 hs hfin' hLinearIndependentEqSubtype
+  have loc : ∀ t : K, Transcendental argumentInProof_168 t → FiniteDimensional argumentInProof_168⟮t⟯ K →
+      ∀ (v : AddValuation K (WithTop ℤ)) (π : K), IsogenyEstimates.G.AlgebraMapCondition_10 (κ := argumentInProof_168) t v π →
         0 ≤ v (gam v l' 0 * Ψ 0 2 * (gam v l 2)⁻¹) := by
     intro t ht htKImpl v π hvImpl
-    obtain ⟨h1, h2⟩ := hG zilberPinkHeightsIdentity K t ht htKImpl v π hvImpl (ddImpl.restrictScalars ℤ)
+    obtain ⟨h1, h2⟩ := hG argumentInProof_168 K t ht htKImpl v π hvImpl (ddImpl.restrictScalars ℤ)
       (fun c => by simp [Derivation.coe_restrictScalars])
       (fun h => hdl (by simpa [Derivation.coe_restrictScalars] using DFunLike.congr_fun h l))
     simp only [Derivation.coe_restrictScalars] at h1 h2
-    refine gamNonneg ((π / ddImpl π) • ddImpl) (v := v) (π := π) ?_ hvImpl.2.2 ?_ ?_ hAlgebraMapNeZero hl1Impl hValueNeZero_41 hOneDistinct_3
+    refine gamNonneg ((π / ddImpl π) • ddImpl) (v := v) (π := π) ?_ hvImpl.2.2 ?_ ?_ argumentInProof_405 hl1Impl hValueNeZero_41 hOneDistinct_3
       Ψ ?_
     · simpa using h1
     · intro g hg; simpa using h2 g hg
     · intro n hn
-      have := hvImpl.1 (n : zilberPinkHeightsIdentity) (Nat.cast_ne_zero.2 hn)
+      have := hvImpl.1 (n : argumentInProof_168) (Nat.cast_ne_zero.2 hn)
       simpa using this
     · ext i j
       have := congrFun (congrFun hΨ i) j
       simp only [Matrix.map_apply, Derivation.smul_apply, smul_eq_mul, Matrix.sub_apply,
         Matrix.smul_apply] at this ⊢
       rw [this]; ring
-  have hA : ∀ (v : AddValuation K (WithTop ℤ)) (π : K), IsogenyEstimates.G.AlgebraMapCondition_10 (κ := zilberPinkHeightsIdentity) l v π →
+  have hA : ∀ (v : AddValuation K (WithTop ℤ)) (π : K), IsogenyEstimates.G.AlgebraMapCondition_10 (κ := argumentInProof_168) l v π →
       0 ≤ v (Ψ 0 2) := by
     intro v π hvImpl
     have h := loc l htlImpl depInProof_134 v π hvImpl
@@ -222,7 +222,7 @@ theorem hfinFiniteDimensional (hG : IsogenyEstimates.G.CharZeroTranscendentalCon
     have e : gam v l 2 = 1 := by simp [gam, hl]
     rw [e, inv_one, mul_one] at h
     exact orderNonneg (gamNonpos v l') h
-  have hB : ∀ (v : AddValuation K (WithTop ℤ)) (π : K), IsogenyEstimates.G.AlgebraMapCondition_10 (κ := zilberPinkHeightsIdentity) l⁻¹ v π →
+  have hB : ∀ (v : AddValuation K (WithTop ℤ)) (π : K), IsogenyEstimates.G.AlgebraMapCondition_10 (κ := argumentInProof_168) l⁻¹ v π →
       0 ≤ v (l * Ψ 0 2) := by
     intro v π hvImpl
     have h := loc l⁻¹ hLinearIndependentEqSubtype hFiniteDimensionalIdentity_8 v π hvImpl
@@ -236,22 +236,22 @@ theorem hfinFiniteDimensional (hG : IsogenyEstimates.G.CharZeroTranscendentalCon
       exact add_nonneg (not_lt.1 hl)    (orderNonneg (gamNonpos v l') h)
   obtain ⟨p, hp⟩ := normAeval depInProof_134 hA
   obtain ⟨q, hq⟩ := normAeval hFiniteDimensionalIdentity_8 hB
-  have hCoeffIdentity_10 : zilberPinkHeightsIdentity⟮l⁻¹⟯ = zilberPinkHeightsIdentity⟮l⟯ := le_antisymm
-    (adjoin_simple_le_iff.2 (inv_mem (mem_adjoin_simple_self zilberPinkHeightsIdentity l)))
-    (adjoin_simple_le_iff.2 (by simpa using inv_mem (mem_adjoin_simple_self zilberPinkHeightsIdentity l⁻¹)))
-  have hHcoordEachIntermediateField : ∀ (hcoordEach NumberFieldLamCondition : IntermediateField zilberPinkHeightsIdentity K), hcoordEach = NumberFieldLamCondition → ∀ z : K,
+  have hCoeffIdentity_10 : argumentInProof_168⟮l⁻¹⟯ = argumentInProof_168⟮l⟯ := le_antisymm
+    (adjoin_simple_le_iff.2 (inv_mem (mem_adjoin_simple_self argumentInProof_168 l)))
+    (adjoin_simple_le_iff.2 (by simpa using inv_mem (mem_adjoin_simple_self argumentInProof_168 l⁻¹)))
+  have hHcoordEachIntermediateField : ∀ (hcoordEach NumberFieldLamCondition : IntermediateField argumentInProof_168 K), hcoordEach = NumberFieldLamCondition → ∀ z : K,
       ((Algebra.norm hcoordEach z : hcoordEach) : K) = ((Algebra.norm NumberFieldLamCondition z : NumberFieldLamCondition) : K) := by
     rintro hcoordEach NumberFieldLamCondition rfl z; rfl
   rw [hHcoordEachIntermediateField _ _ hCoeffIdentity_10] at hq
-  have hmul : ((Algebra.norm zilberPinkHeightsIdentity⟮l⟯ (l * Ψ 0 2) : zilberPinkHeightsIdentity⟮l⟯) : K) =
-      l ^ Module.finrank zilberPinkHeightsIdentity⟮l⟯ K * aeval l p := by
-    rw [show l * Ψ 0 2 = algebraMap zilberPinkHeightsIdentity⟮l⟯ K (AdjoinSimple.gen zilberPinkHeightsIdentity l) * Ψ 0 2 from rfl, map_mul,
+  have hmul : ((Algebra.norm argumentInProof_168⟮l⟯ (l * Ψ 0 2) : argumentInProof_168⟮l⟯) : K) =
+      l ^ Module.finrank argumentInProof_168⟮l⟯ K * aeval l p := by
+    rw [show l * Ψ 0 2 = algebraMap argumentInProof_168⟮l⟯ K (AdjoinSimple.gen argumentInProof_168 l) * Ψ 0 2 from rfl, map_mul,
       Algebra.norm_algebraMap, IntermediateField.coe_mul, IntermediateField.coe_pow,
       AdjoinSimple.coe_gen, hp]
   rw [hmul] at hq
-  have hp0 := pEqZero_3 htlImpl hAlgebraMapNeZero Module.finrank_pos p q hq
+  have hp0 := pEqZero_3 htlImpl argumentInProof_405 Module.finrank_pos p q hq
   rw [hp0, map_zero] at hp
-  have hn0Impl : Algebra.norm zilberPinkHeightsIdentity⟮l⟯ (Ψ 0 2) = 0 := by exact_mod_cast hp
+  have hn0Impl : Algebra.norm argumentInProof_168⟮l⟯ (Ψ 0 2) = 0 := by exact_mod_cast hp
   exact Algebra.norm_eq_zero_iff.1 hn0Impl
 
 end IsogenyEstimates.M.AddValuationWithTopTheory

@@ -89,7 +89,7 @@ private theorem injectiveMvPolynomial_9 {ι : Type} [Fintype ι] {d : ℕ} {E : 
       rw [Matrix.one_apply]
       rw [Finsupp.single_apply] at hk
       rw [show (if k = l then (1 : ℂ) else 0) = if l = k then 1 else 0 from by
-        by_cases existsDenCast : k = l <;> simp [existsDenCast, eq_comm], hk]
+        by_cases argumentInProof_398 : k = l <;> simp [argumentInProof_398, eq_comm], hk]
       refine Finset.sum_congr rfl fun i _ => ?_
       simp [mul_comm]
     rw [honeImpl, Matrix.det_one]

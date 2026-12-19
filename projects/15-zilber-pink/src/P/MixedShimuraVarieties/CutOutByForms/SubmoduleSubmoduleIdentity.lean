@@ -10,7 +10,7 @@ open SiegelModularVarieties (IdealIndRenameBindData PrimesPminLogPminData MvPoly
 namespace TorCondition
 open SiegelModularVarieties.F
 
-theorem wSubsetZ (p2 : BinaryPolynomialImpl) {A κ : Type} [Fintype κ] {X W : Set A} {θ : A → κ → ℂ} {𝒯} (finsuppAntidiagIffDegree : ModelInProof X θ 𝒯)
+theorem wSubsetZ (p2 : GenericPointDimEqTrdeg) {A κ : Type} [Fintype κ] {X W : Set A} {θ : A → κ → ℂ} {𝒯} (finsuppAntidiagIffDegree : ModelInProof X θ 𝒯)
     {𝒞 : Set (Set A)} (w : SiegelModularVarieties.F.Subvariety X (isHomogeneousIdentity θ) W) (c : 𝒞.Countable) (cl : ∀ Z ∈ 𝒞, SiegelModularVarieties.F.ClosedImpl X (isHomogeneousIdentity θ) Z)
     (s : W ⊆ ⋃₀ 𝒞) : ∃ Z ∈ 𝒞, W ⊆ Z := by
   by_contra ne
@@ -29,7 +29,7 @@ theorem wSubsetZ (p2 : BinaryPolynomialImpl) {A κ : Type} [Fintype κ] {X W : S
   obtain ⟨Z, a, b⟩ := s hp
   exact nz ⟨Z, a⟩ ((l (hvImpl ⟨Z, a⟩)).2 _ ⟨_, _, hP ⟨Z, a⟩, fun m => ⟨(_, m), rfl⟩, rfl⟩ (z _ p b))
 
-theorem submoduleSubmoduleIdentity_3 (p2 : BinaryPolynomialImpl) (lv : F.CanonicalHeightsImpl) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (alg : CharZeroFamCondition) : G.BaseConditionSubmoduleCondition := by
+theorem submoduleSubmoduleIdentity_3 (p2 : GenericPointDimEqTrdeg) (lv : F.MemCongruenceSubgroupIff) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (alg : CharZeroFamCondition) : G.BaseConditionSubmoduleCondition := by
   classical
   intro D M κ _ θ 𝒯 m0 maxLeMaxRightMap b
   have mvPolynomialInProof_9 := fun U y o => (alg D M κ θ 𝒯 m0 maxLeMaxRightMap b U y o).1

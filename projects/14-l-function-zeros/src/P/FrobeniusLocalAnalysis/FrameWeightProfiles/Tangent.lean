@@ -14,7 +14,7 @@ public import P.FrobeniusLocalAnalysis.FrameWeightProfiles.MaxIdentity
 noncomputable section
 open scoped BigOperators
 
-namespace ArtinLSeries.LocalImpl.StarCondition
+namespace ArtinLSeries.ResidueTowers.StarCondition
 
 def rangeInProof_59 (f : ℕ → ℕ) (i : ℕ) : ℕ := ∑ k ∈ Finset.range i, f k
 
@@ -221,7 +221,7 @@ theorem tangentNonneg {i : ℕ} (hValuePos_29 : 0 ≤ μ i) (j : ℕ) :
     unfold tangentImpl; congr 1; push_cast; ring
   rw [e]
   unfold tangentImpl
-  exact ArtinLSeries.LocalImpl.FloorAddFractCastChooseTwoTheory.maxNonneg_2 hValuePos_29
+  exact ArtinLSeries.ResidueTowers.FloorAddFractCastChooseTwoTheory.maxNonneg_2 hValuePos_29
 
 theorem tangentIdentity_4 {i : ℕ} (hValuePos_29 : 0 ≤ μ i) (j : ℕ) :
     tangentImpl h f μ i j - tangentImpl h f μ i (j + 1) = μ i ∨ tangentImpl h f μ i (j + 1) = 0 := by
@@ -229,7 +229,7 @@ theorem tangentIdentity_4 {i : ℕ} (hValuePos_29 : 0 ≤ μ i) (j : ℕ) :
     unfold tangentImpl; congr 1; push_cast; ring
   rw [e]
   unfold tangentImpl
-  exact ArtinLSeries.LocalImpl.FloorAddFractCastChooseTwoTheory.maxIdentity_35 hValuePos_29
+  exact ArtinLSeries.ResidueTowers.FloorAddFractCastChooseTwoTheory.maxIdentity_35 hValuePos_29
 
 theorem rangeEqMul_15 (hμ : ∀ i < h, 0 ≤ μ i) {i : ℕ} (hi : i < h) :
     ∑ j ∈ Finset.range (f i), tangentImpl h f μ i j =
@@ -238,7 +238,7 @@ theorem rangeEqMul_15 (hμ : ∀ i < h, 0 ≤ μ i) {i : ℕ} (hi : i < h) :
     fun j hj => tangentEqMul hμ hi (Finset.mem_range.1 hj)
   rw [Finset.sum_congr rfl e,
     Finset.sum_sub_distrib, Finset.sum_const, Finset.card_range, nsmul_eq_mul, ← Finset.sum_mul,
-    ArtinLSeries.LocalImpl.FloorAddFractCastChooseTwoTheory.rangeEqMul_2]
+    ArtinLSeries.ResidueTowers.FloorAddFractCastChooseTwoTheory.rangeEqMul_2]
   ring
 
 theorem icoEqMatrixGt {i : ℕ} (hi : i < h) :
@@ -255,7 +255,7 @@ theorem icoEqMatrixGt {i : ℕ} (hi : i < h) :
     rw [hc]
     push_cast; ring
   rw [Finset.sum_congr rfl e, Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.sum_const,
-    Finset.sum_const, Finset.card_range, nsmul_eq_mul, nsmul_eq_mul, ← Finset.sum_mul, ArtinLSeries.LocalImpl.FloorAddFractCastChooseTwoTheory.rangeEqMul_2,
+    Finset.sum_const, Finset.card_range, nsmul_eq_mul, nsmul_eq_mul, ← Finset.sum_mul, ArtinLSeries.ResidueTowers.FloorAddFractCastChooseTwoTheory.rangeEqMul_2,
     Nat.cast_choose_two ℝ, Nat.cast_choose_two ℝ]
   push_cast; ring
 
@@ -331,7 +331,7 @@ theorem maxDropIdentity (hμ : ∀ i < h, 0 ≤ μ i) {t : ℝ} (ht : 0 < t) {i 
       max 0 (matrixGtRange_2 h f μ i - (j : ℝ) * μ i - drop h f μ t i - μ i) := by
     unfold maxDrop; congr 1; push_cast; ring
   rw [hl1Impl]
-  exact ArtinLSeries.LocalImpl.FloorAddFractCastChooseTwoTheory.maxIdentity_42 ht htμ j _ rfl
+  exact ArtinLSeries.ResidueTowers.FloorAddFractCastChooseTwoTheory.maxIdentity_42 ht htμ j _ rfl
 
 theorem rangeBound_50 {t : ℝ} (ht : 0 < t) {i : ℕ} (hValuePos_29 : 0 ≤ μ i) :
     ∑ j ∈ Finset.range (f i), tangentImpl h f μ i j - (f i : ℝ) * t ≤
@@ -340,5 +340,5 @@ theorem rangeBound_50 {t : ℝ} (ht : 0 < t) {i : ℕ} (hValuePos_29 : 0 ≤ μ 
     (tangentLtMaxDrop (h := h) (f := f) (μ := μ) ht hValuePos_29 j).le
   rwa [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_range, nsmul_eq_mul] at this
 
-end ArtinLSeries.LocalImpl.StarCondition
+end ArtinLSeries.ResidueTowers.StarCondition
 

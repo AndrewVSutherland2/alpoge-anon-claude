@@ -12,7 +12,7 @@ open scoped BigOperators NumberField NNReal
 namespace ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.ToListSingletonFoldrNilTheory
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field
 
-variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {c : ℕ} {B : ℝ}
+variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {c : ℕ} {B : ℝ}
 
 theorem spanIdentity_121 {X : Type} [MetricSpace X] [RadialMetricAction X] [IsCompleteCAT0 X] (u : Unit → X) :
     boxSum Finset.univ u = u () := by

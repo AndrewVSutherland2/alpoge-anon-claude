@@ -1,4 +1,4 @@
-import P.SpecialClosureComplexity.AdicCongruenceSubgroups.DerivIdealSheafIteratePowLe
+import P.SpecialClosureComplexity.AdicCongruenceSubgroups.PowLePowMulOfLe
 import P.SpecialClosureComplexity.AdicCongruenceSubgroups.PsiSl
 import P.SpecialClosureComplexity.AdicCongruenceSubgroups.UniformPointsMax
 import P.SpecialClosureComplexity.AdicRootDecompositions.Mono

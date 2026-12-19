@@ -23,9 +23,9 @@ theorem unfoldHgood_3 (hC : NumberFieldMvPolynomialCondition_95) (hK : MvPolynom
   obtain ⟨E₀, distInProof_12⟩ := Function.ne_iff.mp logMax_19.1
   simp only [Pi.zero_apply] at distInProof_12
   obtain ⟨infinitePlaceInProof, hInfinitePlaceNonneg⟩ := hy
-  obtain ⟨-, -, ⟨f₀, hf₀⟩, hArithmeticRothEqAdd⟩ := T.cardBoundBGt τ hτ
+  obtain ⟨-, -, ⟨f₀, hf₀⟩, argumentInProof_226⟩ := T.cardBoundBGt τ hτ
   have loopInProof : genFinsuppMembership M τ (T.hConeEquivFrame f₀) ≠ 0 := by
-    intro h; apply hf₀; rw [hArithmeticRothEqAdd, h, mul_zero]
+    intro h; apply hf₀; rw [argumentInProof_226, h, mul_zero]
   have hθ : expInProof M τ ≠ 0 := by
     intro h0
     apply loopInProof
@@ -225,7 +225,7 @@ theorem unfoldHgood_3 (hC : NumberFieldMvPolynomialCondition_95) (hK : MvPolynom
       | some b => simp [x, Cone.elimAlgebraMap]
     rw [heq, hxh]
     have hsS : (s : ℝ) ≤ S := by
-      have : s ≤ S := le_trans (by omega : s ≤ s + N) ((hL.1.valuationStrictBound_2 (s + N)).le.trans hS1)
+      have : s ≤ S := le_trans (by omega : s ≤ s + N) ((hL.1.lt_apply (s + N)).le.trans hS1)
       exact_mod_cast this
     have hfacInProof : (0 : ℝ) ≤ finrank ℚ L' := by positivity
     nlinarith [mul_le_mul_of_nonneg_right hsS hfacInProof]

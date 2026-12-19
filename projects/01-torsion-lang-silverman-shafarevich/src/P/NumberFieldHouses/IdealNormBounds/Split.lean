@@ -166,13 +166,13 @@ theorem splitInProof : ArithmeticConditionCondition_4 := by
   refine ⟨u, n, y₂, ?_, ?_, ?_, ?_, ?_⟩
   · rw [hn]
     exact Finset.prod_ne_zero_iff.2 fun j _ => pow_ne_zero _ (by exact_mod_cast (hm0 j).ne')
-  · have differentiableOnEqExp : Real.log |(n : ℝ)| = ∑ j, (ex r j : ℝ) * Real.log (Ideal.absNorm (m j) : ℝ) := by
+  · have argumentInProof_397 : Real.log |(n : ℝ)| = ∑ j, (ex r j : ℝ) * Real.log (Ideal.absNorm (m j) : ℝ) := by
       rw [hn]
       push_cast
       rw [abs_of_nonneg (by positivity),
         Real.log_prod (fun j _ => pow_ne_zero _ (by exact_mod_cast (hm0 j).ne'))]
       simp only [Real.log_pow]
-    rw [differentiableOnEqExp]
+    rw [argumentInProof_397]
     calc ∑ j, (ex r j : ℝ) * Real.log (Ideal.absNorm (m j) : ℝ)
         ≤ ∑ j, (ex r j : ℝ) * (finrank ℚ F * logDiscr F) :=
           Finset.sum_le_sum fun j _ => mul_le_mul_of_nonneg_left (hmdImpl j) (Nat.cast_nonneg _)
@@ -187,11 +187,11 @@ theorem splitInProof : ArithmeticConditionCondition_4 := by
     have hj : ∀ j, (k j : ℝ) * varLocalHeight (u j) ≤
         (ex r j : ℝ) * (logDiscr F + Real.log (Ideal.absNorm (U j) : ℝ) / finrank ℚ F) := by
       intro j
-      have hAlgebraMapNeZero : 0 ≤ Real.log (Ideal.absNorm (U j) : ℝ) := Real.log_nonneg (Nat.one_le_cast.2 (hInfinitePlaceIdentity_2 j))
+      have argumentInProof_405 : 0 ≤ Real.log (Ideal.absNorm (U j) : ℝ) := Real.log_nonneg (Nat.one_le_cast.2 (hInfinitePlaceIdentity_2 j))
       calc (k j : ℝ) * varLocalHeight (u j)
           ≤ k j * (logDiscr F + Real.log (Ideal.absNorm (U j) : ℝ) / finrank ℚ F) :=
             mul_le_mul_of_nonneg_left (hlh j) (Nat.cast_nonneg _)
-        _ ≤ _ := mul_le_mul_of_nonneg_right (by exact_mod_cast hk j) (add_nonneg hOneLeLogDiscr (div_nonneg hAlgebraMapNeZero hd.le))
+        _ ≤ _ := mul_le_mul_of_nonneg_right (by exact_mod_cast hk j) (add_nonneg hOneLeLogDiscr (div_nonneg argumentInProof_405 hd.le))
     have hq : normFinrank y / finrank ℚ F ≤ varLocalHeight y := by rw [div_le_iff₀ hd]; linarith
     calc ∑ j, (k j : ℝ) * varLocalHeight (u j)
         ≤ ∑ j, (ex r j : ℝ) * (logDiscr F + Real.log (Ideal.absNorm (U j) : ℝ) / finrank ℚ F) :=

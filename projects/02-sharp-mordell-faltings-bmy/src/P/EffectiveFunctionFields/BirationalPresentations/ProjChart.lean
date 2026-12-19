@@ -16,7 +16,7 @@ private theorem boundedDegree {σ : Type} {g g' : ℕ} {P : MvPolynomial σ ℤ}
 private theorem boundedDegreeMvPolynomial_2 {σ : Type} (g : ℕ) : Bounded g (1 : MvPolynomial σ ℤ) :=
   ⟨by simp, by simpa [support_one] using Nat.one_le_two_pow⟩
 
-private theorem addBound_518 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b + b ≤ G b := by
+private theorem addBound_518 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b + b ≤ G b := by
   have h : (b + 2) ^ 2 ≤ (b + 2) ^ (b + 2) := Nat.pow_le_pow_right (by omega) (by omega)
   nlinarith [hG.2 b]
 

@@ -5,7 +5,7 @@ section
 open Filter Topology MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace Arithmetic.E.DenseGeometryEstimates.CutOutInWeightImpl
+namespace Arithmetic.E.DenseGeometryEstimates.WindowTentLift
 open ArithmeticProofFramework RadialMetricAction IsCompleteCAT0 ResidueGeometry ResidueGeometry.LevelLift
 variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} {j : ℕ} {η l η' l' : ℝ} {D : PrimeDigitModel W} {G : PrimePowerFiltrationRule W j}
 
@@ -29,7 +29,7 @@ theorem aevalIdentityIdentity_17 (hb : PrimeIcoLinearIndependentIndicator p η' 
     by_cases hS : μ ∈ K.S <;> simp [maxLeRange, hS, v₂]
   have minus : K.S.indicator primeInProof_37 μ - aevalIdentity_4 η' l' = 0 := by
     by_cases hS : μ ∈ K.S <;> simp [hS, tsub_eq_zero_of_le v₁]
-  rw [vojtaConjectureEqArithmetic h']
+  rw [card_mul_eq_hiEndNNReal_add h']
   by_cases hw : μ ∈ window η l
   · rcases lt_trichotomy i j with lt | rfl | gt
     · simp [liftDigitWeight, windowIndicator, ite_apply, hw, lt, lt.ne]
@@ -77,7 +77,7 @@ theorem finsuppSingleAevalIdentity (hu : AtTopMatrixCondition G 1 (finsuppSingle
   refine finsuppSingle_5 h hG (finsuppSingleEq i) ?_
   have e : finsuppSingle_6 {0, 1} (hiEndNNReal η' l') = finsuppSingle_6 {0, 1} (aevalIdentity_8 p l') +
       (aevalIdentity_4 η' l' : ℝ) • (Finsupp.single 0 (-1) + Finsupp.single 1 (-1)) := by
-    rw [finsuppSingleEqFinsupp zero_ne_one, finsuppSingleEqFinsupp zero_ne_one, vojtaConjectureEqArithmetic h', smul_add, add_add_add_comm]
+    rw [finsuppSingleEqFinsupp zero_ne_one, finsuppSingleEqFinsupp zero_ne_one, card_mul_eq_hiEndNNReal_add h', smul_add, add_add_add_comm]
     simp
   rw [e]
   exact (finsuppSingle_5 h hG (finsuppSingleEq i).symm hu).box h hG ((finsuppSingle_10 h hG i).smul h hG (aevalIdentity_4 η' l'))
@@ -153,7 +153,7 @@ theorem finitePlaceLeInfinitePlace (hb : PrimeIcoLinearIndependentIndicator p η
   rw [matrixIdentity_2] at b₁ b₂
   rw [matrixIdentity_2, zModSubmoduleZMod, ← hV, ← hEvalEqZero_2, matrixIdentity _ (O.embed u), matrixIdentity _ (O.embed n)]
   rw [matrixIdentity] at c₁ c₂
-  rw [vojtaConjectureEqArithmetic h', NNReal.coe_add] at c₁
+  rw [card_mul_eq_hiEndNNReal_add h', NNReal.coe_add] at c₁
   have r := (hiEndNNReal η' l').coe_nonneg
   have t := (aevalIdentity_4 η' l').coe_nonneg
   linarith [mul_le_mul_of_nonneg_left c₁ r, mul_le_mul_of_nonneg_left b₂ t,
@@ -247,7 +247,7 @@ theorem existsLimSig (hb : PrimeIcoLinearIndependentIndicator p η' l' primeInPr
     exact (dist_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1
         (le_antisymm (by linarith) (sq_nonneg _)))).symm
 
-end Arithmetic.E.DenseGeometryEstimates.CutOutInWeightImpl
+end Arithmetic.E.DenseGeometryEstimates.WindowTentLift
 
 end
 
@@ -258,7 +258,7 @@ section
 open Filter Topology MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace Arithmetic.E.DenseGeometryEstimates.CutOutInWeightImpl
+namespace Arithmetic.E.DenseGeometryEstimates.WindowTentLift
 open ArithmeticProofFramework RadialMetricAction IsCompleteCAT0 ResidueGeometry ResidueGeometry.LevelLift
 variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} {j : ℕ} {η l η' l' : ℝ} {D : PrimeDigitModel W} {G : PrimePowerFiltrationRule W j}
 variable [K : MeasurableSetIndicatorIndicatorClass]
@@ -271,16 +271,16 @@ theorem subfieldInProof_3.topInProof_2 (hΦ : subfieldInProof_3 O η' l' u Φ) :
   have p₁ := exactsConst (η := η) (l := l) (j := j) (ϱ := hiEndNNReal η' l') (unfoldFunProp (p := p) η' l')
   have p₂ := exactsConst (η := η) (l := l) (j := j) (ϱ := hiEndNNReal η' l') (IsBoundedWeight.const (p := p) 0)
   have g₀ := generalPositionSubmoduleZMod (p := p) (j := j) zero_ne_one
-  have isOpenMemTarget : IsAsymptotic Ξ Φ (submoduleZMod_27 D η l j η' l') := (R.two 0 two_pos 1 one_lt_two zero_ne_one _ _ hΦ.on
+  have argumentInProof_479 : IsAsymptotic Ξ Φ (submoduleZMod_27 D η l j η' l') := (R.two 0 two_pos 1 one_lt_two zero_ne_one _ _ hΦ.on
     (g₀.renamingZIdentity (submoduleMatrix_18 (spanRange_5 p₁).eqv (spanRange_5 p₂).eqv g₀.valuationIdentity_2))).trans hΦ.isOpenMemTarget
-  simpa using isOpenMemTarget.topInProof_2 R.topInProof ((evalIffSmul R.topInProof).box _ (R.submoduleZMod_35 D p₁ two_pos) _
+  simpa using argumentInProof_479.topInProof_2 R.topInProof ((evalIffSmul R.topInProof).box _ (R.submoduleZMod_35 D p₁ two_pos) _
       (R.submoduleZMod_35 D p₂ one_lt_two))
     (matrixCondition_12 (spanRange_5 p₁) (spanRange_5 p₂) g₀.valuationIdentity_2) R.inv 0
 
 include h hG
 theorem subfieldInProof_3.move (hΦ : subfieldInProof_3 O η' l' u Φ) (g : stableGLModPow p j) : stableGLToRenaming _ evenEmbedding g • Φ ∈ prodMapInProof G g {0, 1} (hiEndNNReal η' l') ∧
     O.embed (stableGLToRenaming _ evenEmbedding g • Φ) = zModSubmoduleZMod O η' l' (column g 0) (column g 1) ∧ (matrixZModSubgroupZMod_2 g 0 1).subringInProof_3 (stableGLToRenaming _ evenEmbedding g • Φ) := by
-  refine ⟨by simpa using prodMapInProof.move h hG hΦ.isUnitComap g, ?_, by simpa [FamElimInrDepNilData.subringInProof_3, matrixZModSubgroupZMod_2] using hΦ.on⟩
+  refine ⟨by simpa using prodMapInProof.move h hG hΦ.isUnitComap g, ?_, by simpa [RenamedBlock.subringInProof_3, matrixZModSubgroupZMod_2] using hΦ.on⟩
   rw [LiftingModel.embed, ← subgroupZModEqMatrixZMod, ← O.T.stepEq, ← LiftingModel.embed, hΦ.grImpl, zModSubmoduleZMod, zModSubmoduleZMod,
       ← eqvSubfieldEq h hG g (zModNeZero_2 0),
     ← eqvSubfieldEq h hG g (zModNeZero_2 1), ← O.actEqMove h hG (unfoldFunProp η' l') g (zModNeZero_2 0)]
@@ -364,7 +364,7 @@ theorem subfieldInProof_3.aevalEqU (hΦ : subfieldInProof_3 O η' l' u Φ) : IsF
     simpa using (congrFun e (γ.1 ω)).symm
   have k₀ := keep hγ
   have k₁ := keep (Renaming.zIdentity_2 hI signIdentity.symm minSqrt.mvPolynomialEqZero)
-  have evalEqFderiv := subgroupPowBoundEq (g := subgroupZMod_13 p j i) (by omega) c₂ c₃ c₄
+  have argumentInProof_463 := subgroupPowBoundEq (g := subgroupZMod_13 p j i) (by omega) c₂ c₃ c₄
   have cov' := subgroupPowBoundEq (g := subgroupZMod_7 p j i * subgroupZMod_13 p j i) (m := 2 * i + 2) (m' := 2 * i + 3) (by omega)
     (by rw [finrankIdentityIdentity, c₂]; exact a₂ 0 (by omega) (by omega))
         (by rw [finrankIdentityIdentity, c₃]; exact a₂ 1 (by omega) (by omega))
@@ -374,7 +374,7 @@ theorem subfieldInProof_3.aevalEqU (hΦ : subfieldInProof_3 O η' l' u Φ) : IsF
   rw [c₀, c₁] at is
   rw [finrankIdentityIdentity, finrankIdentityIdentity, c₀, c₁, ← column, ← column, a₀, a₁, evenForm, evenForm, formEqSym, formEqSym] at is'
   have on : RenamingDisjointCondition (flatInProof p j (2 * i + 2) (2 * i + 3)) (stableGLToRenaming _ evenEmbedding (subgroupZMod_13 p j i) • Φ) :=
-    subringIff.1 ((FamElimInrDepNilData.subringIff_2 (is.symm.trans minSqrt.is) evalEqFderiv _).1 (hΦ.move h hG _).2.2)
+    subringIff.1 ((RenamedBlock.subringIff_2 (is.symm.trans minSqrt.is) argumentInProof_463 _).1 (hΦ.move h hG _).2.2)
   have fixed : γ • stableGLToRenaming _ evenEmbedding (subgroupZMod_7 p j i * subgroupZMod_13 p j i) • Φ = stableGLToRenaming _ evenEmbedding (subgroupZMod_7 p j i * subgroupZMod_13 p j i) • Φ :=
     yIdentity_8 (hΦ.move h hG _).2.2 (fun ω => is' ▸ Prod.ext
         (congrArg₂ (· + ·) (congrArg Prod.fst (k₀ ω)) (congrArg Prod.fst (k₁ ω)))
@@ -388,7 +388,7 @@ theorem subfieldInProof_3.aevalEqU (hΦ : subfieldInProof_3 O η' l' u Φ) : IsF
       (iffInvOneOneSmul.2 off)).1,
     boxMidIdentityEq, ← e, boxMidIdentityEq, dist_self]
 
-end Arithmetic.E.DenseGeometryEstimates.CutOutInWeightImpl
+end Arithmetic.E.DenseGeometryEstimates.WindowTentLift
 
 end
 

@@ -174,7 +174,7 @@ theorem powDivisibility_47 {f : E} (hf : ∀ Q, m.finrankBound Q = P → Q.1 f �
   have ev : ∀ x, p.eval x = m.dNotMemAdjoin (m.φ x - f) := fun x => by
     rw [LinearMap.eval_charpoly, ← (Algebra.lmul F E).commutes, ← map_sub]
     rfl
-  have coeffEqSupport : ∀ c, P.1 (algebraMap k F c) ≤ 1 := fun c => (P.vAddIffValuation _).1 (P.algebraMapEqZero _).ge
+  have argumentInProof_455 : ∀ c, P.1 (algebraMap k F c) ≤ 1 := fun c => (P.vAddIffValuation _).1 (P.algebraMapEqZero _).ge
   obtain ⟨q, q1Impl, q2Impl, q3Impl⟩ := lifts_and_natDegree_eq_and_monic
     (f := P.1.valuationSubring.subtype) ((lifts_iff_coeff_lifts p).2 fun j => ⟨⟨_, show P.1 (p.coeff j) ≤ 1 by
       simpa only [one_pow, mul_one] using coeffBound_42 P p 1 (fun c => by
@@ -182,16 +182,16 @@ theorem powDivisibility_47 {f : E} (hf : ∀ Q, m.finrankBound Q = P → Q.1 f �
         exact (oneStrictBound_90 m fun Q h => Q.1.map_sub_le ((Q.vAddIffValuation _).1 (Q.algebraMapEqZero _).ge)
           (hf Q h)).1) j⟩, rfl⟩) (LinearMap.charpoly_monic _)
   obtain ⟨ρ, hρ⟩ := P.homogeneousSubmoduleEqPow
-  have r : ∀ c, ρ ⟨_, coeffEqSupport c⟩ = c := fun c => (hρ _).trans (P.optionEquivLeftEqAeval (by simp))
+  have r : ∀ c, ρ ⟨_, argumentInProof_455 c⟩ = c := fun c => (hρ _).trans (P.optionEquivLeftEqAeval (by simp))
   refine ⟨q.map ρ, q3Impl.map ρ, by rw [q3Impl.natDegree_map, q2Impl, LinearMap.charpoly_natDegree, letIInProof_17],
     fun c => ?_, fun c n h => X_sub_C_pow_dvd_iff.2 (X_pow_dvd_iff.2 fun j hj => ?_)⟩
   · rw [← ev, ← q1Impl]
     conv_lhs => rw [← r c, eval_map_apply, hρ]
-    exact congrArg _ (eval_map_apply P.1.valuationSubring.subtype ⟨_, coeffEqSupport c⟩).symm
+    exact congrArg _ (eval_map_apply P.1.valuationSubring.subtype ⟨_, argumentInProof_455 c⟩).symm
   · have := coeffBound_42 P (p.comp (X + C (algebraMap k F c))) P.u (fun c' => by simpa [ev] using h c') j
     have e : p.comp (X + C (algebraMap k F c)) =
-        (q.comp (X + C ⟨_, coeffEqSupport c⟩)).map P.1.valuationSubring.subtype := by simp [map_comp, q1Impl]
-    have e' : (q.map ρ).comp (X + C c) = (q.comp (X + C ⟨_, coeffEqSupport c⟩)).map ρ := by simp [map_comp, r]
+        (q.comp (X + C ⟨_, argumentInProof_455 c⟩)).map P.1.valuationSubring.subtype := by simp [map_comp, q1Impl]
+    have e' : (q.map ρ).comp (X + C c) = (q.comp (X + C ⟨_, argumentInProof_455 c⟩)).map ρ := by simp [map_comp, r]
     rw [e, coeff_map, map_mul, map_pow, P.withZeroIdentity.1, ← WithZero.exp_nsmul,
       ← le_div_iff₀ WithZero.exp_pos, ← WithZero.exp_sub] at this
     rw [e', coeff_map, hρ]
@@ -220,11 +220,11 @@ theorem sMembershipIdentity_2 {f : E} (hf : ∀ Q, m.finrankBound Q = P → Q.1 
     · let _ := m.φ.toAlgebra
       have := letIInProof_8 m
       simp [z, EncPrimrecCondition.dNotMemAdjoin]
-    have coeffEqSupport : ∀ (Q : valuationSubringInProof k' E) a, Q.1 (algebraMap k' E a) ≤ 1 := fun Q a =>
+    have argumentInProof_455 : ∀ (Q : valuationSubringInProof k' E) a, Q.1 (algebraMap k' E a) ≤ 1 := fun Q a =>
       (Q.vAddIffValuation _).1 (Q.algebraMapEqZero _).ge
     have u : ∀ Q ∈ S, Q.1 (m.φ (algebraMap k F c' * P.u)) ≤ WithZero.exp (-m.e Q) := fun Q k => by
       rw [map_mul, map_mul, m.comm, Q.subtypeIdentity ((_root_.map_ne_zero m.φ).2 P.withZeroIdentity.2.2), ← hS.1 k]
-      exact mul_le_of_le_one_left' (coeffEqSupport Q _)
+      exact mul_le_of_le_one_left' (argumentInProof_455 Q _)
     rw [P.subtypeIdentity (valueNeZero_74 m g0Impl), WithZero.exp_le_exp, neg_le_neg_iff, valuationIdentityEqSMembership, Nat.cast_sum,
       Finset.sum_filter]
     refine Finset.sum_le_sum fun Q k => ?_
@@ -233,7 +233,7 @@ theorem sMembershipIdentity_2 {f : E} (hf : ∀ Q, m.finrankBound Q = P → Q.1 
         map_neg, RingEquiv.apply_symm_apply, map_neg, sub_neg_eq_add, add_assoc, neg_add_eq_sub]
       exact Q.1.map_add_le (u Q k) (h Q (hS.1 k))
     · rw [Q.vAddIffValuation, hg, map_add, m.comm a]
-      refine Q.1.map_sub_le (Q.1.map_add_le ((u Q k).trans ?_) (coeffEqSupport Q _)) (by simpa using hf Q (hS.1 k))
+      refine Q.1.map_sub_le (Q.1.map_add_le ((u Q k).trans ?_) (argumentInProof_455 Q _)) (by simpa using hf Q (hS.1 k))
       rw [← WithZero.exp_zero, WithZero.exp_le_exp, neg_nonpos]
       exact (m.valuePos Q).le
   have := congrArg (eval 0) (eq_of_monic_of_dvd_of_natDegree_le

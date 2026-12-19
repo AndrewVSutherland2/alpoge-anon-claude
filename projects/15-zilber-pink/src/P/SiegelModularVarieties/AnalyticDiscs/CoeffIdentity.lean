@@ -21,7 +21,7 @@ theorem divEqInvMulNormDiv {m n : Type} {q N : ℕ} {z : Matrix m n ℤ} (hq : 0
   refine (div_le_self (abs_nonneg _) (by exact_mod_cast hq)).trans (le_trans ?_ hX)
   exact_mod_cast h i j
 
-theorem coeffIdentity_3 (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (adm : SubringSubalgebraCondition_7) (logLeFinrank : BinaryPolynomialTopCondition) (singleSubmoduleIdentity : LieSubmoduleCondition_3) : C2Impl := by
+theorem coeffIdentity_3 (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (adm : SubringSubalgebraCondition_7) (logLeFinrank : BinaryPolynomialTopCondition) (singleSubmoduleIdentity : LieSubmoduleCondition_3) : C2Impl := by
   intro g r
   obtain ⟨e₁, h₁⟩ := singleSubmoduleIdentity g r
   obtain ⟨e₂, h₂⟩ := logLeFinrank (idealMvPowerSeries_2 g) (Fin r)
@@ -66,7 +66,7 @@ theorem coeffIdentity_3 (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondit
     exact subalgebraInProof.map v₀
   generalize algebraMapIdentity_5 q v₀ = b₀ at ad hfb hem hI
   generalize algebraMapIdentity_5 q s₀ = c₀ at ad hfb hem
-  have ge := fun T (hT : T ∈ detEqUniv g r) (h : SiegelModularVarieties.IntegralIdentityLogCondition 𝔥 (rankLeMinpoly T)) =>
+  have ge := fun T (hT : T ∈ upperLeftSiegelDomain g r) (h : SiegelModularVarieties.IntegralIdentityLogCondition 𝔥 (rankLeMinpoly T)) =>
     aMemIntermediateField l1 maxLeMaxRightMap hT P (fun j k => mulIdentity_32 (p3Impl j k).2 h.2.2) (idealEqFinrank b₀) (idealEqFinrank c₀)
   have aMembership : ∀ x, subringInProof_161 (fun j k => idealEqFinrank (P j k)) (idealEqFinrank x) = idealEqFinrank (matrixInProof_44 P x) := fun x => (matrixIdentity_157 (Rat.castHom ℂ) P x).symm
   have fix : ∀ y ∈ submoduleMatrix_6 ℂ U, subringInProof_161 (fun j k => idealEqFinrank (P j k)) y = y := fun y hy => sub_eq_zero.1

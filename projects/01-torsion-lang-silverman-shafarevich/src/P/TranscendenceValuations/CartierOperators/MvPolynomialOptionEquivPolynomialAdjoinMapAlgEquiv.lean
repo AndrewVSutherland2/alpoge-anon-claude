@@ -76,8 +76,8 @@ theorem PrimeValuationSubringCondition_3.idealInProof_6 {σ : Type} (P : MvPolyn
   · exact hd _ V p hp (fun h => hpd (h.trans (Finset.dvd_prod_of_mem _ hm))) hvImpl
   · rw [MvPolynomial.notMem_support_iff.1 hm]; exact V.zero_mem
 theorem PrimeValuationSubringCondition_3.factorialBound (N : ℕ) : PrimeValuationSubringCondition_3 fun V => ∀ p : ℕ, p.Prime → (p : ratFuncAlgebraicClosure V) = 0 → N < p := by
-  refine ⟨N.factorial, Nat.factorial_pos N, fun p hp hd V hvImpl l hl hAlgebraMapNeZero => ?_⟩
-  have h1 : IsLocalRing.residue V (l : V) = 0 := by rw [map_natCast]; exact hAlgebraMapNeZero
+  refine ⟨N.factorial, Nat.factorial_pos N, fun p hp hd V hvImpl l hl argumentInProof_405 => ?_⟩
+  have h1 : IsLocalRing.residue V (l : V) = 0 := by rw [map_natCast]; exact argumentInProof_405
   rw [IsLocalRing.residue_eq_zero_iff, ValuationSubring.valuation_lt_one_iff] at h1
   have h2 : V.valuation (l : AlgebraicClosureCarrier) < 1 := by simpa using h1
   rw [lEqP V p l hp hl hvImpl h2]
@@ -422,13 +422,13 @@ theorem degreeBoundInProof_14 (finsuppAntidiagIffDegree : MonomialOrder σ) (J :
   let M : Set (σ →₀ ℕ) := {μ | Minimal (· ∈ S) μ}
   have hM : M.Finite := WellQuasiOrderedLE.finite_of_isAntichain (setOfPred_minimal_antichain _)
   have hch : ∀ μ : M, ∃ f ∈ J, f ≠ 0 ∧ finsuppAntidiagIffDegree.degree f = μ.1 := fun μ => μ.2.prop
-  choose f loopInProof rEqZero hfd using hch
+  choose f loopInProof argumentInProof_438 hfd using hch
   have hreg : ∀ μ : M, IsRegular (finsuppAntidiagIffDegree.leadingCoeff (f μ))⁻¹ := fun μ =>
-    IsRegular.of_ne_zero (inv_ne_zero (finsuppAntidiagIffDegree.leadingCoeff_ne_zero_iff.2 (rEqZero μ)))
+    IsRegular.of_ne_zero (inv_ne_zero (finsuppAntidiagIffDegree.leadingCoeff_ne_zero_iff.2 (argumentInProof_438 μ)))
   refine ⟨M, hM.to_subtype, fun μ => (finsuppAntidiagIffDegree.leadingCoeff (f μ))⁻¹ • f μ, fun μ => ?_, fun μ => ?_, ?_⟩
   · exact Submodule.smul_of_tower_mem J _ (loopInProof μ)
   · rw [MonomialOrder.leadingCoeff, MonomialOrder.degree_smul_of_isRegular (hreg μ), coeff_smul, smul_eq_mul]
-    exact inv_mul_cancel₀ (finsuppAntidiagIffDegree.leadingCoeff_ne_zero_iff.2 (rEqZero μ))
+    exact inv_mul_cancel₀ (finsuppAntidiagIffDegree.leadingCoeff_ne_zero_iff.2 (argumentInProof_438 μ))
   · intro F matrixInProof_959 hF0
     have hS : finsuppAntidiagIffDegree.degree F ∈ S := ⟨F, matrixInProof_959, hF0, rfl⟩
     obtain ⟨b, hb, hSubEqMultiset⟩ := (Set.isPWO_of_wellQuasiOrderedLE S).exists_le_minimal hS
@@ -556,13 +556,13 @@ theorem isNoetherianNoetherianNotMem {J : Ideal (MvPolynomial σ AlgebraicClosur
     exact realInProof_73
   obtain ⟨m0, hm0, hmax⟩ := (a - Q).support.exists_max_image (fun m' => V.valuation ((a - Q).coeff m'))
     (MvPolynomial.support_nonempty.mpr hb0Impl)
-  have hValueNeZero : (a - Q).coeff m0 ≠ 0 := MvPolynomial.mem_support_iff.mp hm0
+  have argumentInProof_428 : (a - Q).coeff m0 ≠ 0 := MvPolynomial.mem_support_iff.mp hm0
   have he : CoeffValuationSubringCondition V (MvPolynomial.C ((a - Q).coeff m0)⁻¹ * (a - Q)) := by
     intro m'
     rw [MvPolynomial.coeff_C_mul]
     by_cases hm' : m' ∈ (a - Q).support
     · rw [← ValuationSubring.valuation_le_one_iff, map_mul, map_inv₀]
-      have hvImpl : 0 < V.valuation ((a - Q).coeff m0) := (Valuation.pos_iff _).mpr hValueNeZero
+      have hvImpl : 0 < V.valuation ((a - Q).coeff m0) := (Valuation.pos_iff _).mpr argumentInProof_428
       rw [inv_mul_le_one₀ hvImpl]
       exact hmax m' hm'
     · rw [MvPolynomial.notMem_support_iff.mp hm', mul_zero]
@@ -572,7 +572,7 @@ theorem isNoetherianNoetherianNotMem {J : Ideal (MvPolynomial σ AlgebraicClosur
   obtain ⟨c, hc, hce⟩ := hf _ hMvPolynomialIdentity_147 he
   have hu : (1 - MvPolynomial.C ((a - Q).coeff m0) * c none) * a ∈ J := by
     have hbe : a - Q = MvPolynomial.C ((a - Q).coeff m0) * (MvPolynomial.C ((a - Q).coeff m0)⁻¹ * (a - Q)) := by
-      rw [← mul_assoc, ← MvPolynomial.C_mul, mul_inv_cancel₀ hValueNeZero, MvPolynomial.C_1, one_mul]
+      rw [← mul_assoc, ← MvPolynomial.C_mul, mul_inv_cancel₀ argumentInProof_428, MvPolynomial.C_1, one_mul]
     rw [hce, Fintype.sum_option] at hbe
     have hSubEqMvPolynomial : a - Q = MvPolynomial.C ((a - Q).coeff m0) * (c none * a + ∑ x : s, c (some x) * x.1) := hbe
     have hidImpl : (1 - MvPolynomial.C ((a - Q).coeff m0) * c none) * a
@@ -949,8 +949,8 @@ theorem mulDistinct_17 (χ : MvPolynomial σ AlgebraicClosureCarrier) (hχ : Irr
   exact zero_ne_one hfin
 
 theorem irreducibleGt {χ : MvPolynomial σ AlgebraicClosureCarrier} (h : Irreducible χ) : PrimeValuationSubringCondition_3 fun V => Irreducible (mvPolynomialInProof_256 V χ) := by
-  have hValueEqZero_20 : χ ≠ 0 := h.ne_zero
-  have hd1Impl : 1 ≤ χ.totalDegree := oneLeTotalDegree_4 hValueEqZero_20 h.not_isUnit
+  have argumentInProof_422 : χ ≠ 0 := h.ne_zero
+  have hd1Impl : 1 ≤ χ.totalDegree := oneLeTotalDegree_4 argumentInProof_422 h.not_isUnit
   obtain ⟨m0, hm0, hSupportDegree⟩ : ∃ m0 ∈ χ.support, m0.degree = χ.totalDegree := by
     by_contra hno
     simp only [not_exists, not_and] at hno
@@ -1358,7 +1358,7 @@ theorem intermediateFieldIdentity_78 (h : EtaleCoordinates I u θ Δ N) {Ω : Ty
       · rw [← ht]; exact hmemB θ
     exact hle2 key
 
-theorem EtaleCoordinates.condImpl (h : EtaleCoordinates I u θ Δ N) {Ω : Type} [Field Ω] [Algebra k Ω] {y : σ → Ω} (hy : colLeSpan k y = I) :
+theorem EtaleCoordinates.relfinrank_eq_and_mul_mem (h : EtaleCoordinates I u θ Δ N) {Ω : Type} [Field Ω] [Algebra k Ω] {y : σ → Ω} (hy : colLeSpan k y = I) :
     (adjoin k (Set.range fun a => aeval y (u a))).relfinrank (adjoin k (Set.range y)) = N ∧
     ∀ c ∈ adjoin k (Set.range y), IsIntegral (Algebra.adjoin k (Set.range y)) c →
       aeval y Δ * c ∈ Algebra.adjoin k (Set.range y) :=
@@ -1789,10 +1789,10 @@ theorem isIntegrallyClosedInProof_12 {B K : Type} [CommRing B] [IsDomain B] [Fie
     ring
   obtain ⟨a, ha⟩ := h b1Impl ⟨b2Impl, key⟩
   refine ⟨a, ?_⟩
-  have rEqZero : algebraMap B K f ≠ 0 := by
+  have argumentInProof_438 : algebraMap B K f ≠ 0 := by
     intro h1
     exact h0 (hinj (by rw [h1, map_zero]))
-  apply mul_left_cancel₀ rEqZero
+  apply mul_left_cancel₀ argumentInProof_438
   rw [← map_mul, ← ha, hb1]
 end
 
@@ -2325,7 +2325,7 @@ theorem exists_etaleChart [CharZero k] (S : EvenAevalIdentityValuationData k) (l
   obtain ⟨Δ, N, hch⟩ := existsEtaleCoordinates S.toTwoLeIdealMvPolynomialTrdegData hy u θ hi hθ
   obtain ⟨χ, hirr, hmonImpl, hdegImpl, hdivImpl, hΔ⟩ := hch.out
   set ev : Option (Fin S.n) → S.R := fun o => Option.elim o θ u with logHeightLeFinrank
-  set Δ' := aeval ev (pderiv none χ) with hValueNeZero_15
+  set Δ' := aeval ev (pderiv none χ) with argumentInProof_429
   have hch' : EtaleCoordinates S.I u θ Δ' N := by
     refine ⟨⟨χ, hirr, hmonImpl, hdegImpl, hdivImpl, by rw [sub_self]; exact S.I.zero_mem⟩, ?_, hch.int, ?_⟩
     · intro h
@@ -2734,7 +2734,7 @@ theorem finiteDimensionalGtAlgebraMap (S : TwoLeIdealMvPolynomialTrdegData k) [S
 
 theorem aevalInProof_38 (S : TwoLeIdealMvPolynomialTrdegData k) {f g : S.R} (h : ∀ D, S.IsPrimeTrdegCondition D → f ∈ D → g ∉ D) (a r : S.R)
     (K : Type) [Field K] [Algebra k K] (y : S.ι → K) (hI : ∀ P ∈ S.I, aeval y P = 0)
-    (htrImpl : Algebra.trdeg k K = S.n) (hr : g * a - r * f ∈ S.I) (rEqZero : aeval y f ≠ 0) (v : PlaceImpl k K)
+    (htrImpl : Algebra.trdeg k K = S.n) (hr : g * a - r * f ∈ S.I) (argumentInProof_438 : aeval y f ≠ 0) (v : PlaceImpl k K)
     (hvImpl : RangePolynomialIdentityCondition (fun i => y (Sum.inl i)) v) : v.WithTopCondition (aeval y a / aeval y f) 0 := by
   have hyv : ∀ i, v.WithTopCondition (y i) 0 := by
     intro i
@@ -2789,7 +2789,7 @@ theorem aevalInProof_38 (S : TwoLeIdealMvPolynomialTrdegData k) {f g : S.R} (h :
     have hg0 : aeval y g ≠ 0 := by
       intro h0; rw [h0, map_zero] at hg1; exact zero_ne_one hg1
     have he : aeval y a / aeval y f = aeval y r / aeval y g := by
-      rw [div_eq_div_iff rEqZero hg0]; linear_combination hrel
+      rw [div_eq_div_iff argumentInProof_438 hg0]; linear_combination hrel
     rw [he, map_div₀, hg1, div_one]
     exact v.valuationIff_10.1 (hyP r)
   · have hf1 : v.val (aeval y f) = 1 := le_antisymm (v.valuationIff_10.1 (hyP f)) (not_lt.1 hlt)
@@ -2807,10 +2807,10 @@ theorem aMemIdeal_4 (S : TwoLeIdealMvPolynomialTrdegData k) {f g : S.R} (hf : f 
     intro P
     rw [logHeightLeFinrank, map_eq_zero_iff _ (IsFractionRing.injective _ _), Ideal.Quotient.eq_zero_iff_mem]
   have hfd := finiteDimensionalGtAlgebraMap S
-  have rEqZero := fun h0 => hf ((hzeroImpl f).1 h0)
+  have argumentInProof_438 := fun h0 => hf ((hzeroImpl f).1 h0)
   have hc := isIntegralAdjoin_10 (k := k) (fun i : Fin S.n => algebraMap (S.R ⧸ S.I) (FractionRing (S.R ⧸ S.I))
       (Ideal.Quotient.mk S.I (X (Sum.inl i)))) (fun v hvImpl => aevalInProof_38 S h a r _ _
-      (fun P hP => (hzeroImpl P).2 hP) (trdegIdentity_33 S) hr rEqZero v hvImpl)
+      (fun P hP => (hzeroImpl P).2 hP) (trdegIdentity_33 S) hr argumentInProof_438 v hvImpl)
   let e := AlgEquiv.ofInjective (IsScalarTower.toAlgHom k (S.R ⧸ S.I) (FractionRing (S.R ⧸ S.I)))
     (IsFractionRing.injective _ _)
   have hle : ∀ b ∈ Algebra.adjoin k (Set.range fun i : Fin S.n => algebraMap (S.R ⧸ S.I)
@@ -2838,7 +2838,7 @@ theorem aMemIdeal_4 (S : TwoLeIdealMvPolynomialTrdegData k) {f g : S.R} (hf : f 
   have hn : IsIntegrallyClosed (S.R ⧸ S.I) := S.normal
   obtain ⟨q, hq⟩ := (IsIntegrallyClosed.isIntegral_iff (K := FractionRing (S.R ⧸ S.I))).1 hCNotMemAdjoin
   obtain ⟨Q, rfl⟩ := Ideal.Quotient.mk_surjective q
-  rw [← logHeightLeFinrank, eq_div_iff rEqZero] at hq
+  rw [← logHeightLeFinrank, eq_div_iff argumentInProof_438] at hq
   have hQ : a - Q * f ∈ S.I := by
     rw [← hzeroImpl, map_sub, map_mul, hq, sub_self]
   exact Submodule.mem_sup.2 ⟨a - Q * f, hQ, Q * f, Ideal.mem_span_singleton'.2 ⟨Q, rfl⟩, by ring⟩
@@ -3399,14 +3399,14 @@ theorem polynomialIdentityLtFinrank {K : Type} [Field K] [Algebra k K] {n e : �
   obtain ⟨hsepImpl, hrk⟩ := key (adjoin k (Set.range s)).val.fieldRange (fieldRange_val _)
   have hpos : 0 < finrankLeMinpoly (adjoin k (Set.range s)).val := by
     unfold finrankLeMinpoly; rw [hrk]; exact Module.finrank_pos
-  obtain ⟨S, eeImpl, rangeIdentity_3, hS1, hS2, frameInProof_2, mvPolynomialInProof_11⟩ := sumIdentity_102 (adjoin k (Set.range s)).val hpos v₀
+  obtain ⟨S, eeImpl, argumentInProof_500, hS1, hS2, frameInProof_2, mvPolynomialInProof_11⟩ := sumIdentity_102 (adjoin k (Set.range s)).val hpos v₀
   obtain ⟨hvSImpl, hee⟩ := (hS1 v e).1 h
   obtain ⟨ψ, hψ⟩ := polynomialIdentityIdentity_15 (adjoin k (Set.range s)).val h
   refine ⟨ψ, hψ, ?_, ?_⟩
   · rw [hS2 v hvSImpl ψ hψ]; exact frameInProof_2 v hvSImpl
   · rw [hS2 v hvSImpl ψ hψ, hee]
-    have : eeImpl v * rangeIdentity_3 v ≤ ∑ w ∈ S, eeImpl w * rangeIdentity_3 w :=
-      Finset.single_le_sum (f := fun w => eeImpl w * rangeIdentity_3 w) (fun _ _ => Nat.zero_le _) hvSImpl
+    have : eeImpl v * argumentInProof_500 v ≤ ∑ w ∈ S, eeImpl w * argumentInProof_500 w :=
+      Finset.single_le_sum (f := fun w => eeImpl w * argumentInProof_500 w) (fun _ _ => Nat.zero_le _) hvSImpl
     rw [mvPolynomialInProof_11] at this
     unfold finrankLeMinpoly at this; rw [hrk] at this; exact this
 
@@ -3583,7 +3583,7 @@ theorem powIdentityValuationIdentity {K : Type} [Field K] [Algebra k K] (v : Pla
     v.WithTopCondition (D b) ((e : ℤ) - 1) := by
   obtain ⟨hw, -, hw0, -, hb⟩ := valuationIdentityDistinct_14 v h0 hordImpl
   rw [hb, powIdentity_666]
-  have hValueNeZero : v.WithTopCondition v.valuationIdentity_2 0 := (v.valuationIff_3 v.valuationIdentityNeZero_2).2 (by simp)
+  have argumentInProof_428 : v.WithTopCondition v.valuationIdentity_2 0 := (v.valuationIff_3 v.valuationIdentityNeZero_2).2 (by simp)
   have primrecSuccPolynomial : v.WithTopCondition v.valuationIdentity_2 1 := (v.valuationIff_3 v.valuationIdentityNeZero_2).2 (by simp)
   refine PlaceImpl.WithTopCondition.add ?_ ?_
   · have := (primrecSuccPolynomial.pow e).mul (hD _ hw0)
@@ -3591,7 +3591,7 @@ theorem powIdentityValuationIdentity {K : Type} [Field K] [Algebra k K] (v : Pla
   · have h1 : v.WithTopCondition ((e : K) * (b / v.valuationIdentity_2 ^ e)) 0 := by
       have := (v.algebraMapInProof_4 (e : k)).mul hw0
       simpa using this
-    have h2 := (h1.mul (primrecSuccPolynomial.pow (e - 1))).mul (hD _ hValueNeZero)
+    have h2 := (h1.mul (primrecSuccPolynomial.pow (e - 1))).mul (hD _ argumentInProof_428)
     exact h2.mono (by push_cast [Nat.cast_sub (show 1 ≤ e by omega)]; omega)
 
 theorem valuationIdentity_158 {K : Type} [Field K] [Algebra k K] (v : PlaceImpl k K) (D : Derivation k K K) {b : K} {e : ℕ}
@@ -3627,7 +3627,7 @@ theorem placeAbsurdMap {K : Type} [Field K] [Algebra k K] (v : PlaceImpl k K) (D
       ¬ v.WithTopCondition (f.derivative.eval x) 1)
     (hπ : ∀ c : ℕ, 1 ≤ c → (∀ g, v.WithTopCondition g 0 → v.WithTopCondition (D g) (-c)) → v.WithTopCondition (D π) (1 - c))
     (hfin : ∃ c : ℕ, ∀ g, v.WithTopCondition g 0 → v.WithTopCondition (D g) (-c)) : ∀ g, v.WithTopCondition g 0 → v.WithTopCondition (D g) 0 := by
-  have hValueNeZero : π ≠ 0 := by
+  have argumentInProof_428 : π ≠ 0 := by
     intro h; rw [h, PlaceImpl.valuationEqWithZero] at primrecSuccPolynomial; exact absurd primrecSuccPolynomial (by decide)
   have step : ∀ c : ℕ, (∀ g, v.WithTopCondition g 0 → v.WithTopCondition (D g) (-((c + 1 : ℕ) : ℤ))) → ∀ g, v.WithTopCondition g 0 → v.WithTopCondition (D g) (-c) := by
     intro c hb x hx
@@ -3638,13 +3638,13 @@ theorem placeAbsurdMap {K : Type} [Field K] [Algebra k K] (v : PlaceImpl k K) (D
       by_cases h : f.eval x = 0
       · simp [y, h]
       rw [v.valuationIff_3 h] at hfx
-      rw [v.valuationIff_3 (div_ne_zero h hValueNeZero), v.valuationIdentityIdentity_2 h hValueNeZero, primrecSuccPolynomial]; omega
+      rw [v.valuationIff_3 (div_ne_zero h argumentInProof_428), v.valuationIdentityIdentity_2 h argumentInProof_428, primrecSuccPolynomial]; omega
     have hfy : f.eval x = π * y := by simp only [y]; field_simp
     have hsum : v.WithTopCondition (f.sum (fun i a => D a * x ^ i)) 0 := by
       rw [Polynomial.sum_def]
       refine PlaceImpl.WithTopCondition.mprInProof fun i _ => ?_
       simpa using (hf i).2.mul (hx.pow i)
-    have hValuationIffIdentity : v.WithTopCondition π 1 := (v.valuationIff_3 hValueNeZero).2 primrecSuccPolynomial.ge
+    have hValuationIffIdentity : v.WithTopCondition π 1 := (v.valuationIff_3 argumentInProof_428).2 primrecSuccPolynomial.ge
     have hEvalEqBy_4 : v.WithTopCondition (D (f.eval x)) (-c) := by
       rw [hfy, Derivation.leibniz, smul_eq_mul, smul_eq_mul]
       refine PlaceImpl.WithTopCondition.add ?_ ?_
@@ -4841,8 +4841,8 @@ theorem addLeRange_6 (p : ℕ → Prop) [DecidablePred p] (n c L l : ℕ)
   set f : ℕ → ℤ := fun i => 2 * n * (V i : ℤ) - i with hfdefImpl
   obtain ⟨m, hm, hminImpl⟩ := Finset.exists_min_image (Finset.range (l + 1)) f ⟨0, by simp⟩
   have hm' : m ≤ l := by simpa [Finset.mem_range, Nat.lt_succ_iff] using hm
-  have rEqZero : f 0 = 0 := by simp [hfdefImpl, hVdef]
-  have hfm : f m ≤ 0 := rEqZero ▸ hminImpl 0 (by simp)
+  have argumentInProof_438 : f 0 = 0 := by simp [hfdefImpl, hVdef]
+  have hfm : f m ≤ 0 := argumentInProof_438 ▸ hminImpl 0 (by simp)
   have hSliceEqBy : 2 * (n : ℤ) * (V m : ℤ) - m ≤ 0 := by simpa [hfdefImpl] using hfm
   have hVl : l ≤ n * V l + c := by rw [hcard0] at hV; exact hV
   refine ⟨m, ?_, ?_⟩
@@ -5142,7 +5142,7 @@ theorem toMvPolynomialEqCoeff {K : Type} [Field K] (p : Polynomial K) (n : ℕ) 
     simp only [(Finsupp.single_injective ()).eq_iff]
 
 theorem coeffMemO_7 {K : Type} [Field K] (O : ValuationSubring K) (F Q G : Polynomial K)
-    (hF : F.Monic) (hG : G = F * Q) (hCoeffMemSubring : ∀ n, G.coeff n ∈ O) (hAlgebraMapNeZero : G.leadingCoeff ≠ 0)
+    (hF : F.Monic) (hG : G = F * Q) (hCoeffMemSubring : ∀ n, G.coeff n ∈ O) (argumentInProof_405 : G.leadingCoeff ≠ 0)
     (hl : G.leadingCoeff⁻¹ ∈ O) (n : ℕ) : F.coeff n ∈ O := by
   classical
   let L := FractionRing (MvPolynomial Unit K)
@@ -5181,7 +5181,7 @@ theorem coeffMemO_7 {K : Type} [Field K] (O : ValuationSubring K) (F Q G : Polyn
     rw [e1]
     have h2 : (algebraMap K L G.leadingCoeff)⁻¹ ∈ O' := by rw [← map_inv₀, hmem]; exact hl
     have h3 := O'.valuation.map_mul (algebraMap K L G.leadingCoeff) (algebraMap K L G.leadingCoeff)⁻¹
-    rw [mul_inv_cancel₀ ((map_ne_zero _).2 hAlgebraMapNeZero), map_one] at h3
+    rw [mul_inv_cancel₀ ((map_ne_zero _).2 argumentInProof_405), map_one] at h3
     calc (1 : O'.ValueGroup) = _ := h3
       _ ≤ _ := mul_le_of_le_one_right' ((ValuationSubring.valuation_le_one_iff _ _).2 h2)
   have hF1Impl : ν F ≤ 1 := by
@@ -5222,7 +5222,7 @@ theorem isIntegralSubring_2 {Ω ι : Type} [Field Ω] [Algebra AlgebraicClosureC
     (hvalImpl : ∀ P : MvPolynomial ι AlgebraicClosureCarrier,
       O.valuation (aeval t P) = P.support.sup fun α => O.valuation (algebraMap AlgebraicClosureCarrier Ω (P.coeff α)))
     (G : Polynomial Ω) (hCoeffMemSubring : ∀ n, G.coeff n ∈ Subring.closure (algebraMap AlgebraicClosureCarrier Ω '' V ∪ Set.range t))
-    (hPolynomialEqZero_2 : Polynomial.eval a G = 0) (hAlgebraMapNeZero : G.leadingCoeff ≠ 0) (hl : G.leadingCoeff⁻¹ ∈ O) :
+    (argumentInProof_417 : Polynomial.eval a G = 0) (argumentInProof_405 : G.leadingCoeff ≠ 0) (hl : G.leadingCoeff⁻¹ ∈ O) :
     IsIntegral (Subring.closure (algebraMap AlgebraicClosureCarrier Ω '' V ∪ Set.range t)) a := by
   classical
   set B := Subring.closure (algebraMap AlgebraicClosureCarrier Ω '' V ∪ Set.range t) with hB
@@ -5252,12 +5252,12 @@ theorem isIntegralSubring_2 {Ω ι : Type} [Field Ω] [Algebra AlgebraicClosureC
   obtain ⟨subalgebraInProof_2, emptyInProof_10⟩ := (Polynomial.mem_lifts G).1 ((Polynomial.lifts_iff_coeff_lifts G).2 fun n => integerInProof_17 _ (hCoeffMemSubring n))
   have hPolynomialIdentity_30 : Polynomial.aeval a subalgebraInProof_2 = 0 := by
     rw [Polynomial.aeval_def, ← Polynomial.eval_map, emptyInProof_10]
-    exact hPolynomialEqZero_2
+    exact argumentInProof_417
   obtain ⟨Q, hQ⟩ := minpoly.isIntegrallyClosed_dvd haR hPolynomialIdentity_30
   have hBSubsetO := yMemO_6 V O hO t hvalImpl
   have hFc : ∀ n, ((minpoly (MvPolynomial ι AlgebraicClosureCarrier) a).map (algebraMap (MvPolynomial ι AlgebraicClosureCarrier) Ω)).coeff n ∈ O :=
     fun n => coeffMemO_7 O _ (Q.map (algebraMap (MvPolynomial ι AlgebraicClosureCarrier) Ω)) G
-      ((minpoly.monic haR).map _) (by rw [← emptyInProof_10, hQ, Polynomial.map_mul]) (fun n => hBSubsetO _ (hCoeffMemSubring n)) hAlgebraMapNeZero hl n
+      ((minpoly.monic haR).map _) (by rw [← emptyInProof_10, hQ, Polynomial.map_mul]) (fun n => hBSubsetO _ (hCoeffMemSubring n)) argumentInProof_405 hl n
   have distCone : ∀ n, ((minpoly (MvPolynomial ι AlgebraicClosureCarrier) a).map (algebraMap (MvPolynomial ι AlgebraicClosureCarrier) Ω)).coeff n ∈ B := by
     intro n
     have h1 := hFc n
@@ -5338,7 +5338,7 @@ theorem isIntegralSubring_3 {Ω ι : Type} [Field Ω] [Algebra AlgebraicClosureC
     have hpe : Polynomial.eval a (p.map intermediateFieldFrame.toSubring.subtype) = Polynomial.aeval a p := by
       rw [Polynomial.eval_map, Polynomial.aeval_def]
       rfl
-    have hPolynomialEqZero_2 : Polynomial.eval a G = 0 := by
+    have argumentInProof_417 : Polynomial.eval a G = 0 := by
       rw [logSc, Polynomial.eval_mul, Polynomial.eval_C, hpe, hpa, mul_zero]
     have hlc : G.leadingCoeff = (b : Ω) * (p.leadingCoeff : Ω) := by
       rw [logSc, Polynomial.leadingCoeff_mul, Polynomial.leadingCoeff_C,
@@ -5350,7 +5350,7 @@ theorem isIntegralSubring_3 {Ω ι : Type} [Field Ω] [Algebra AlgebraicClosureC
     obtain ⟨sp, hspImpl⟩ := hinv _ H
     have hb0Impl : (b : Ω) ≠ 0 := left_ne_zero_of_mul_eq_one hsbImpl
     have hp0 : (p.leadingCoeff : Ω) ≠ 0 := left_ne_zero_of_mul_eq_one hspImpl
-    refine hni (isIntegralSubring_2 V ht ha O hO hvalImpl G hCoeffMemSubring hPolynomialEqZero_2 ?_ ?_)
+    refine hni (isIntegralSubring_2 V ht ha O hO hvalImpl G hCoeffMemSubring argumentInProof_417 ?_ ?_)
     · rw [hlc]; exact mul_ne_zero hb0Impl hp0
     · rw [hlc, mul_inv]
       exact O.mul_mem _ _ (hByIdentity_498 _ hbu) (hByIdentity_498 _ H)
@@ -5647,7 +5647,7 @@ theorem idealMemAlgebraMap {κ σ : Type} [Field κ] [Fintype σ] (J : Ideal (Mv
       (algebraMap (MvPolynomial σ κ ⧸ J) (FractionRing (MvPolynomial σ κ ⧸ J))).codRestrict (Algebra.adjoin κ (Set.range y)) (fun b => (hadj _).mpr ⟨b, rfl⟩)
     exact IsIntegral.map_of_comp_eq φ (RingHom.id (FractionRing (MvPolynomial σ κ ⧸ J))) (RingHom.ext fun b => rfl) hc
   obtain ⟨n, u, θ, N, hC⟩ := h
-  have key := (hC.condImpl hidl).2 c hcF hCIdentity_3
+  have key := (hC.relfinrank_eq_and_mul_mem hidl).2 c hcF hCIdentity_3
   rw [hyP] at key
   obtain ⟨b, hb⟩ := (hadj _).mp key
   exact ⟨b, by rw [hb, Algebra.smul_def]⟩
@@ -5723,7 +5723,7 @@ theorem lamGt_31 : PrimeValuationSubringCondition_3 fun V => ∀ h : ValuationSu
   refine ⟨m, hm, fun p hp hpmImpl V hV hg => ?_⟩
   obtain ⟨hC, hB⟩ := hallImpl p hp hpmImpl V hV
   intro q hq hq0Impl Ω _ _ (y : S.ι → Ω) hy
-  have hcondImpl := (hC.condImpl (Ω := Ω) (y := y) hy).1
+  have hcondImpl := (hC.relfinrank_eq_and_mul_mem (Ω := Ω) (y := y) hy).1
   have hfunImpl : (fun a : Fin S.n => aeval y (mvPolynomialInProof_256 V ((bind₁ S.F)^[0] (X (Sum.inl a) : MvPolynomial S.ι AlgebraicClosureCarrier)))) =
       fun a => y (Sum.inl a) := by
     funext a

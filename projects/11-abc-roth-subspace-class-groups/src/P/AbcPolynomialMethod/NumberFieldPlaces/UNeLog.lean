@@ -93,8 +93,8 @@ theorem uNeLog_2 (F : Type) [Field F] [NumberField F] (n : FinitePlace F → ℝ
     · simp only [k, ite_eq_right hc]
       push_cast
       linarith [hLogEqMulLeMulOfNonnegLeft p hp, hSumNonnegIdentity_11 p]
-  set AevalIdentitySubmoduleSystem := Q.filter multiplicityLeMul
-  have hPrimeEqMemFilter : ∀ p ∈ AevalIdentitySubmoduleSystem, p.Prime := fun p hp => hQp p (Finset.mem_filter.1 hp).1
+  set argumentInProof_169 := Q.filter multiplicityLeMul
+  have hPrimeEqMemFilter : ∀ p ∈ argumentInProof_169, p.Prime := fun p hp => hQp p (Finset.mem_filter.1 hp).1
   have hvalImpl := fun w => prodEqPow_3 (F := F) w (q w) (hq w).2.2.2.1
   refine ⟨∏ p ∈ Q, p ^ k p, T.filter (fun w => multiplicityLeMul (q w)), ?_, ?_, ?_, ?_, ?_⟩
   · exact Finset.prod_ne_zero_iff.2 fun p hp => pow_ne_zero _ (hQp p hp).ne_zero
@@ -133,23 +133,23 @@ theorem uNeLog_2 (F : Type) [Field F] [NumberField F] (n : FinitePlace F → ℝ
     exact ⟨(hq w).2.2.2.2 hc.1,
       (hDiscr w hwTImpl).trans (hc.2.trans (mul_le_mul_of_nonneg_left (hLogIdentity_163 w) hA0Impl.le))⟩
   ·
-    have hm0 : (∏ p ∈ AevalIdentitySubmoduleSystem, p ^ k p) ≠ 0 :=
+    have hm0 : (∏ p ∈ argumentInProof_169, p ^ k p) ≠ 0 :=
       Finset.prod_ne_zero_iff.2 fun p hp => pow_ne_zero _ (hPrimeEqMemFilter p hp).ne_zero
     have heq : ∀ w ∈ T.filter (fun w => multiplicityLeMul (q w)),
-        w ((∏ p ∈ Q, p ^ k p : ℕ) : F) = w ((∏ p ∈ AevalIdentitySubmoduleSystem, p ^ k p : ℕ) : F) := by
+        w ((∏ p ∈ Q, p ^ k p : ℕ) : F) = w ((∏ p ∈ argumentInProof_169, p ^ k p : ℕ) : F) := by
       intro w hw
       obtain ⟨hwTImpl, hc⟩ := Finset.mem_filter.1 hw
-      rw [hvalImpl w Q hQp k, hvalImpl w AevalIdentitySubmoduleSystem hPrimeEqMemFilter k, ite_eq_left (Finset.mem_image_of_mem q hwTImpl),
+      rw [hvalImpl w Q hQp k, hvalImpl w argumentInProof_169 hPrimeEqMemFilter k, ite_eq_left (Finset.mem_image_of_mem q hwTImpl),
         ite_eq_left (Finset.mem_filter.2 ⟨Finset.mem_image_of_mem q hwTImpl, hc⟩)]
     rw [Finset.sum_congr rfl fun w hw => congrArg (fun x => -Real.log x) (heq w hw)]
     refine (hsum _ _ hm0).trans (mul_le_mul_of_nonneg_left ?_ (Nat.cast_nonneg _))
     rw [Nat.cast_prod,
       Real.log_prod fun p hp => by exact_mod_cast pow_ne_zero _ (hPrimeEqMemFilter p hp).ne_zero]
     simp_rw [Nat.cast_pow, Real.log_pow]
-    have hdisc := logBound_439 F (AevalIdentitySubmoduleSystem.filter fun p : ℕ => (p : ℤ) ∣ discr F)
+    have hdisc := logBound_439 F (argumentInProof_169.filter fun p : ℕ => (p : ℤ) ∣ discr F)
       (fun p hp => hPrimeEqMemFilter p (Finset.mem_filter.1 hp).1) fun p hp => (Finset.mem_filter.1 hp).2
-    have hrestImpl : ∑ p ∈ AevalIdentitySubmoduleSystem with ¬ ((p : ℕ) : ℤ) ∣ discr F, Real.log p ≤ ∑ p ∈ Q, instValuationSubringMax p / A :=
-      calc _ ≤ ∑ p ∈ AevalIdentitySubmoduleSystem with ¬ ((p : ℕ) : ℤ) ∣ discr F, instValuationSubringMax p / A := by
+    have hrestImpl : ∑ p ∈ argumentInProof_169 with ¬ ((p : ℕ) : ℤ) ∣ discr F, Real.log p ≤ ∑ p ∈ Q, instValuationSubringMax p / A :=
+      calc _ ≤ ∑ p ∈ argumentInProof_169 with ¬ ((p : ℕ) : ℤ) ∣ discr F, instValuationSubringMax p / A := by
             refine Finset.sum_le_sum fun p hp => ?_
             obtain ⟨hpc, hnd⟩ := Finset.mem_filter.1 hp
             rw [le_div_iff₀ hA0Impl]
@@ -157,15 +157,15 @@ theorem uNeLog_2 (F : Type) [Field F] [NumberField F] (n : FinitePlace F → ℝ
         _ ≤ _ := Finset.sum_le_sum_of_subset_of_nonneg
             ((Finset.filter_subset _ _).trans (Finset.filter_subset _ _))
             fun p _ _ => div_nonneg (hSumNonnegIdentity_11 p) hA0Impl.le
-    have hcrImpl : ∑ p ∈ AevalIdentitySubmoduleSystem, instValuationSubringMax p / A ≤ ∑ p ∈ Q, instValuationSubringMax p / A :=
+    have hcrImpl : ∑ p ∈ argumentInProof_169, instValuationSubringMax p / A ≤ ∑ p ∈ Q, instValuationSubringMax p / A :=
       Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _)
         fun p _ _ => div_nonneg (hSumNonnegIdentity_11 p) hA0Impl.le
     have hOneLeMul_3 : ∑ p ∈ Q, instValuationSubringMax p / A = (∑ᶠ w, n w) / A := by rw [hSumMemUniv, Finset.sum_div]
-    calc ∑ p ∈ AevalIdentitySubmoduleSystem, (k p : ℝ) * Real.log p ≤ ∑ p ∈ AevalIdentitySubmoduleSystem, (instValuationSubringMax p / A + Real.log p) :=
+    calc ∑ p ∈ argumentInProof_169, (k p : ℝ) * Real.log p ≤ ∑ p ∈ argumentInProof_169, (instValuationSubringMax p / A + Real.log p) :=
           Finset.sum_le_sum fun p hp =>
             realInProof_40 p (Finset.mem_filter.1 hp).1 (Finset.mem_filter.1 hp).2
-      _ = ∑ p ∈ AevalIdentitySubmoduleSystem, instValuationSubringMax p / A + (∑ p ∈ AevalIdentitySubmoduleSystem with ((p : ℕ) : ℤ) ∣ discr F, Real.log p +
-            ∑ p ∈ AevalIdentitySubmoduleSystem with ¬ ((p : ℕ) : ℤ) ∣ discr F, Real.log p) := by
+      _ = ∑ p ∈ argumentInProof_169, instValuationSubringMax p / A + (∑ p ∈ argumentInProof_169 with ((p : ℕ) : ℤ) ∣ discr F, Real.log p +
+            ∑ p ∈ argumentInProof_169 with ¬ ((p : ℕ) : ℤ) ∣ discr F, Real.log p) := by
           rw [Finset.sum_add_distrib, Finset.sum_filter_add_sum_filter_not]
       _ ≤ 2 * (∑ᶠ w, n w) / A + Real.log |(discr F : ℝ)| := by
           rw [mul_div_assoc]

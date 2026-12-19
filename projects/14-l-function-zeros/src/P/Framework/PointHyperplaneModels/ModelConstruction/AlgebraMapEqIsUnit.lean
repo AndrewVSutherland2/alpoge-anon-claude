@@ -38,26 +38,26 @@ theorem powBoundInProof_565 {valuationSubringRatFunc_4 O₁ : FamIsClosedIInterD
   have t0 := (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).mono_left Nat.hyperfilter_le_atTop
   obtain ⟨Φ', ⟨submoduleInProof_36, hu⟩, ⟨existsSubalgebraIsAlgebraic, hs⟩, hk, -⟩ :=
     ZModTailDistSigData.existsLimSig E t0 fun n => (Φ n).map valuationSubringRatFunc_4.one j
-  obtain ⟨toAffinePoint_50, ⟨fderivEqAdd, hvImpl⟩, ⟨mapDomainEqDegree, hw⟩, -⟩ :=
+  obtain ⟨toAffinePoint_50, ⟨argumentInProof_470, hvImpl⟩, ⟨argumentInProof_483, hw⟩, -⟩ :=
     ZModTailDistSigData.existsLimSig (E.finrankBound (rankLeMinpoly p)) t0 fun n => (Ψ n).map valuationSubringRatFunc_4.one (j.finrankBound (rankLeMinpoly p))
   refine ⟨T.src, E.i, Φ', fun k => hk _ fun n => (Φ n).valuationConditionElimInr valuationSubringRatFunc_4.one j (hLeadDistinct n k), ?_⟩
   set g := subgroupZMod_5 p 0 1
   have tg : valuationPrimes (hyperfilter ℕ) fun n => O₁.a.smul g ((Ψ n).map valuationSubringRatFunc_4.one (j.finrankBound (rankLeMinpoly p))).fromBlocksIdentity :=
-    valuationPrimes.valuationToNNRealCoe fderivEqAdd fun n => FiniteMassSubmoduleSystem.coneIdentity_3 _ _ _
-  have hSrcEqLim : T.src.a.smul g toAffinePoint_50.fromBlocksIdentity = E.U.lim _ := hvImpl ▸ E.srcEqLim g fderivEqAdd
+    valuationPrimes.valuationToNNRealCoe argumentInProof_470 fun n => FiniteMassSubmoduleSystem.coneIdentity_3 _ _ _
+  have hSrcEqLim : T.src.a.smul g toAffinePoint_50.fromBlocksIdentity = E.U.lim _ := hvImpl ▸ E.srcEqLim g argumentInProof_470
   have pr : ∀ n, conePairing ((Φ n).map valuationSubringRatFunc_4.one j).fromBlocksIdentity (O₁.a.smul g ((Ψ n).map valuationSubringRatFunc_4.one (j.finrankBound (rankLeMinpoly p))).fromBlocksIdentity) =
       conePairing (Φ n).fromBlocksIdentity (valuationSubringRatFunc_4.a.smul g (Ψ n).fromBlocksIdentity) := fun n => by
     rw [ZModTailDistSigData.sigEqSigEq, ZModTailDistSigData.sigEqSigEq]
     exact (congrArg _ (j.zModEq g _).symm).trans (matrixIdentity_146 j _ _)
   have hip : conePairing Φ'.fromBlocksIdentity (T.src.a.smul g toAffinePoint_50.fromBlocksIdentity) ≤ 0 := by
     refine le_of_tendsto_of_tendsto' (hu ▸ hSrcEqLim ▸ E.U.tendstoGtLim (fun _ => O₁.one) submoduleInProof_36 tg)
-      (by have := t0.mul (E.U.tendstoGtLam (fun _ => O₁.one) fderivEqAdd); rwa [zero_mul] at this) fun n => ?_
+      (by have := t0.mul (E.U.tendstoGtLam (fun _ => O₁.one) argumentInProof_470); rwa [zero_mul] at this) fun n => ?_
     rw [pr, ZModTailDistSigData.sigEqSigEq, coneIdentityDistEqEq_2]
     exact (Φ n).matrixLeMul_5 valuationSubringRatFunc_4.one hc (hst n) (Ψ n)
   have hMulMemAdjoin : radius (T.src.a.smul g toAffinePoint_50.fromBlocksIdentity) ^ 2 ≤ conePairing Φ'.sig (T.src.a.smul g toAffinePoint_50.fromBlocksIdentity) := by
     rw [PerfectRingInfiniteTheory.coneIdentityActIdentityEq_2, ← toAffinePoint_50.matrixEqPow_9]
     refine le_of_tendsto_of_tendsto'
-      (by have := (hw ▸ hvImpl ▸ E.U.tendstoGtLim (fun _ => O₁.one) mapDomainEqDegree fderivEqAdd).sub t0; rwa [sub_zero] at this)
+      (by have := (hw ▸ hvImpl ▸ E.U.tendstoGtLim (fun _ => O₁.one) argumentInProof_483 argumentInProof_470).sub t0; rwa [sub_zero] at this)
       (hs ▸ hSrcEqLim ▸ E.U.tendstoGtLim (fun _ => O₁.one) existsSubalgebraIsAlgebraic tg) fun n => ?_
     simp only [ZModTailDistSigData.sigIdentity, ZModTailDistSigData.sigEqSigEq]
     change conePairing (j.linearMapIff _) (j.linearMapIff _) - _ ≤ conePairing (j.linearMapIff _) (O₁.a.smul g (j.linearMapIff _))

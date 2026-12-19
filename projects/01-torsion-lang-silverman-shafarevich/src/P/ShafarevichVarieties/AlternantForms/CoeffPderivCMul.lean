@@ -101,7 +101,7 @@ theorem rangeEqIdeal : ElimInrCoeffCondition := by
   · rintro _ ⟨β, rfl⟩
     have := coeffMemU (g⁻¹).val (aevalIdentity_2 (F := aevalInProof g.val F) (d := d) (aevalIdentity_520 g.val F ▸ isHomogeneousInProof_79 _ ((hom h).map _)) (AlgHom.id _ _)) β.1
     rwa [aevalIdentity_520, qIdentity_42 g.mul_inv, coeff_map] at this
-  · simp only [coeffIdentity_179, instMulActionInProof, arithmeticActionImpl, Fin.sum_univ_succ, map_add, map_sum, map_mul, aevalCElimInrEq, aevalXSuccIdentityEq, succIdentity_5, MvPolynomial.coeff_add, coeff_sum, coeff_C_mul, pderivEqZero_2,
+  · simp only [coeffIdentity_179, instMulActionInProof, lieAction, Fin.sum_univ_succ, map_add, map_sum, map_mul, aevalCElimInrEq, aevalXSuccIdentityEq, succIdentity_5, MvPolynomial.coeff_add, coeff_sum, coeff_C_mul, pderivEqZero_2,
       add_sub_cancel_left]
     refine sum_mem fun l _ => sum_mem fun i _ => sum_mem fun j _ => ?_
     rw [C_mul', coeff_X_mul']

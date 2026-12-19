@@ -67,9 +67,9 @@ theorem aevalEqRange {a b t : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (ht : 0 ≤ t) 
     rw [Real.log_mul (Real.exp_pos _).ne' e.ne', Real.log_exp] at l
     constructor <;> linarith
 
-theorem measurableGtLog {Y : Type} [MeasurableSpace Y] {n : ℕ} {a b : Y → Fin n → ℂ} (measureInProof_2 : Measurable a) (submoduleInProof_8 : Measurable b) (c : ℝ) :
+theorem measurableGtLog {Y : Type} [MeasurableSpace Y] {n : ℕ} {a b : Y → Fin n → ℂ} (argumentInProof_487 : Measurable a) (argumentInProof_510 : Measurable b) (c : ℝ) :
     Measurable fun y => Real.log (max ‖a y‖ ‖b y‖) - Real.log (max (c * ‖a y‖) ‖b y‖) :=
-  (measureInProof_2.norm.max submoduleInProof_8.norm).log.sub ((measureInProof_2.norm.const_mul c).max submoduleInProof_8.norm).log
+  (argumentInProof_487.norm.max argumentInProof_510.norm).log.sub ((argumentInProof_487.norm.const_mul c).max argumentInProof_510.norm).log
 
 theorem measurableGt_21 {κ : Type} (v : κ → ℂ) : Measurable fun τ : IsUnitCondition => τ ∘ v :=
   Measurable.of_eval fun k => (measurable_pi_apply (v k)).comp (comap_measurable fun (τ : IsUnitCondition) a => τ a)

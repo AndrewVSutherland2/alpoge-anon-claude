@@ -13,7 +13,7 @@ open NumberField Height Module MvPolynomial Finset
 
 variable {n : ℕ}
 
-section UnivGcdCondition
+section Auxiliary
 
 variable {R : Type} [CommRing R]
 
@@ -70,7 +70,7 @@ private theorem mapSumEq {S : Type} [CommRing S] (f : R →+* S) (y : Fin n → 
     f (algebraMapIff y j) = algebraMapIff (f ∘ y) j := by
   induction j using schemeSetting_5 <;> simp [map_sum]
 
-end UnivGcdCondition
+end Auxiliary
 
 private def mvPolynomialEmpty_2 (n : ℕ) : Fin (n + 2) → MvPolynomial (Fin n ⊕ Empty) ℤ :=
   algebraMapIff fun i => X (.inl i)
@@ -243,17 +243,17 @@ private theorem exceptionalInProof_20 {F : Type} [Field F] {e : ℕ} (he : n + 1
     · rw [lastEqSum, neg_eq_zero] at hj
       simpa [map_sum] using hj
 
-private theorem bStrictBound {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b < G b :=
+private theorem bStrictBound {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b < G b :=
   lt_of_lt_of_le (by have := Nat.le_self_pow (n := b + 2) (by omega) (b + 2); omega) (hG.2 b)
 
-private theorem powBoundInProof_49 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : (b + 2) ^ 2 ≤ G b :=
+private theorem powBoundInProof_49 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : (b + 2) ^ 2 ≤ G b :=
   (Nat.pow_le_pow_right (by omega) (by omega)).trans (hG.2 b)
 
-private theorem mulBoundInProof_35 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : 2 * b ≤ G b := by
+private theorem mulBoundInProof_35 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : 2 * b ≤ G b := by
   have := powBoundInProof_49 hG b
   nlinarith
 
-private theorem powLeAdd_26 {G : ℕ → ℕ} (hG : ValuationCondition G) (g d : ℕ) :
+private theorem powLeAdd_26 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (g d : ℕ) :
     (g + 3) ^ 2 + d ≤ G (G (g + d)) := by
   have h1 := bStrictBound hG (g + d)
   have h2 := powBoundInProof_49 hG (G (g + d))

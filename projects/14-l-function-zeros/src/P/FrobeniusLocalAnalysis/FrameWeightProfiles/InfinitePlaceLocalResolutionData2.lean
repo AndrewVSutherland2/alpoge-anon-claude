@@ -20,32 +20,32 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMet
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem infinitePlaceLocalResolutionData (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ infinitePlaceInProof k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
-    ∀ {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] (detEqFromCols : κ → ι) (m q q' : ℕ)
+theorem infinitePlaceLocalResolutionData (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ infinitePlaceInProof k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+    ∀ {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] (argumentInProof_458 : κ → ι) (m q q' : ℕ)
       [NeZero q] [NeZero q'] (X : κ → MixedSampleSpace → expIdentity E.w.D q) (Xb : ι → MixedSampleSpace → expIdentity E.w.D q'),
-      E.CardInfinitePlaceCondition infinitePlaceInProof detEqFromCols m q q' X Xb →
+      E.CardInfinitePlaceCondition infinitePlaceInProof argumentInProof_458 m q q' X Xb →
     ∀ (r : ℕ) (Θ : ι → MeasurableBddAboveCarrier L) (s : ℝ), (∀ b, MeasurableBddAboveCarrier.subringInProof_3 E.g m (Θ b)) → (∀ b, E.NeZeroSubmoduleCondition m r (E.Z ^ k')⁻¹ (Θ b)) →
       E.NumberFieldCloseLogHeightSetupData m r q → E.NumberFieldCloseLogHeightSetupData m r q' → (r : ℝ) ≤ E.Z ^ 3 → (∀ b τ j μ, (E.A : ℝ) * (Θ b τ j μ : ℝ) ≤ s) →
       s ≤ E.A → E.g.β ≤ s →
     ∀ (a : MeasurableBddAboveCarrier L) (k₁ : κ), E.MatrixPosCardBitsData m a q →
-      E.S.b (E.ℛ.fractionRingAlgebraMap a q (X k₁)) (E.S.isUnitIffEval (E.A • E.ℛ.fractionRingAlgebraMap (Θ (detEqFromCols k₁)) q (X k₁))) - E.g.β * (E.Z ^ k)⁻¹ ≤
-        E.S.b (E.ℛ.fractionRingAlgebraMap a q (X k₁)) (E.S.isUnitIffEval (E.spanUniv_23 detEqFromCols Θ s X Xb)) := by
+      E.S.b (E.ℛ.fractionRingAlgebraMap a q (X k₁)) (E.S.isUnitIffEval (E.A • E.ℛ.fractionRingAlgebraMap (Θ (argumentInProof_458 k₁)) q (X k₁))) - E.g.β * (E.Z ^ k)⁻¹ ≤
+        E.S.b (E.ℛ.fractionRingAlgebraMap a q (X k₁)) (E.S.isUnitIffEval (E.spanUniv_23 argumentInProof_458 Θ s X Xb)) := by
   intro infinitePlaceInProof k
   obtain ⟨kroneckerMapEqTrace, cr, hr⟩ := matrixBound_51 (L := L) (infinitePlaceInProof + 2) (k + 1)
   obtain ⟨valueEqZero_48, co, ho⟩ := ArtinLSeries.IsGaloisProdCongrTheory.ToNNRealCoeToNNRealTheory.supportIdentity hH infinitePlaceInProof (kroneckerMapEqTrace + k + 3)
   obtain ⟨cs, hs⟩ := ArtinLSeries.IsGaloisProdCongrTheory.ToNNRealCoeToNNRealTheory.cNePolynomial (L := L) infinitePlaceInProof
   obtain ⟨cm, hm⟩ := ArtinLSeries.IsGaloisProdCongrTheory.move (L := L) infinitePlaceInProof
   refine ⟨valueEqZero_48, max (max cr co) (max cs cm) + infinitePlaceInProof + k + 10, ?_⟩
-  intro E hE ι κ _ _ _ _ detEqFromCols m q q' _ _ X Xb hF r Θ s hdiscInProof_2 hInsertNotMem hSqImpl hcardHf hr3Impl hbEq hsA hSStrictBound a k₁ elimSym_2
+  intro E hE ι κ _ _ _ _ argumentInProof_458 m q q' _ _ X Xb hF r Θ s hdiscInProof_2 hInsertNotMem hSqImpl hcardHf hr3Impl hbEq hsA hSStrictBound a k₁ elimSym_2
   have hM1 : cr ≤ max (max cr co) (max cs cm) := le_trans (le_max_left _ _) (le_max_left _ _)
   have hM2 : co ≤ max (max cr co) (max cs cm) := le_trans (le_max_right _ _) (le_max_left _ _)
   have hM3 : cs ≤ max (max cr co) (max cs cm) := le_trans (le_max_left _ _) (le_max_right _ _)
   have varsX_2 : cm ≤ max (max cr co) (max cs cm) := le_trans (le_max_right _ _) (le_max_right _ _)
   obtain ⟨hy0, hynImpl, hu0, hunImpl, hw0, hwn⟩ :=
-    hs E (hE.mono (by omega)) detEqFromCols m q q' X Xb hF Θ s hdiscInProof_2 hsA a k₁ elimSym_2
+    hs E (hE.mono (by omega)) argumentInProof_458 m q q' X Xb hF Θ s hdiscInProof_2 hsA a k₁ elimSym_2
   obtain ⟨hMatrixEqBy, hMatrixEqBy_9⟩ :=
-    ho E (hE.mono (by omega)) detEqFromCols m q q' X Xb hF r Θ s hdiscInProof_2 hInsertNotMem hSqImpl hcardHf hr3Impl hsA hSStrictBound a k₁ elimSym_2
-  have algebraMapInProof_147 := hm E (hE.mono (by omega)) detEqFromCols m q q' X Xb hF Θ s hdiscInProof_2 hbEq hsA hSStrictBound k₁
+    ho E (hE.mono (by omega)) argumentInProof_458 m q q' X Xb hF r Θ s hdiscInProof_2 hInsertNotMem hSqImpl hcardHf hr3Impl hsA hSStrictBound a k₁ elimSym_2
+  have algebraMapInProof_147 := hm E (hE.mono (by omega)) argumentInProof_458 m q q' X Xb hF Θ s hdiscInProof_2 hbEq hsA hSStrictBound k₁
   have hZ1 : (1 : ℝ) ≤ E.Z := le_trans (by norm_num) E.hZBound
   have hZ0 : (0 : ℝ) < E.Z := lt_of_lt_of_le one_pos hZ1
   have hZne : E.Z ≠ 0 := hZ0.ne'
@@ -54,20 +54,20 @@ theorem infinitePlaceLocalResolutionData (hH : QuantitativeImpl.NeZeroMeasurable
   have filterInProof_54 : 0 ≤ E.g.β := le_trans (pow_nonneg hT0Impl.le _) E.logBound.1.2.2.2.1
   have hA : (E.A : ℝ) = E.g.β * E.Z := by
     rw [LocalResolutionData.A, Real.coe_toNNReal _ (mul_nonneg filterInProof_54 hZ0.le)]
-  have hMatrixPolynomialIdentity : conePairing (E.S.polynomialIdentity (E.ℛ.fractionRingAlgebraMap (Θ (detEqFromCols k₁)) q (X k₁)))
-        (E.S.polynomialIdentity (boxSum (Finset.univ.filter fun b => b ≠ detEqFromCols k₁) (fun b => E.ℛ.fractionRingAlgebraMap (Θ b) q' (Xb b)) ⊞₂
-          (s / E.A).toNNReal • E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb)) -
-      conePairing (E.ℛ.fractionRingAlgebraMap (Θ (detEqFromCols k₁)) q (X k₁))
-        (boxSum (Finset.univ.filter fun b => b ≠ detEqFromCols k₁) (fun b => E.ℛ.fractionRingAlgebraMap (Θ b) q' (Xb b)) ⊞₂
-          (s / E.A).toNNReal • E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb) ≤ (E.Z ^ kroneckerMapEqTrace)⁻¹ :=
+  have hMatrixPolynomialIdentity : conePairing (E.S.polynomialIdentity (E.ℛ.fractionRingAlgebraMap (Θ (argumentInProof_458 k₁)) q (X k₁)))
+        (E.S.polynomialIdentity (boxSum (Finset.univ.filter fun b => b ≠ argumentInProof_458 k₁) (fun b => E.ℛ.fractionRingAlgebraMap (Θ b) q' (Xb b)) ⊞₂
+          (s / E.A).toNNReal • E.shiftedEntropyFiltration argumentInProof_458 X Xb)) -
+      conePairing (E.ℛ.fractionRingAlgebraMap (Θ (argumentInProof_458 k₁)) q (X k₁))
+        (boxSum (Finset.univ.filter fun b => b ≠ argumentInProof_458 k₁) (fun b => E.ℛ.fractionRingAlgebraMap (Θ b) q' (Xb b)) ⊞₂
+          (s / E.A).toNNReal • E.shiftedEntropyFiltration argumentInProof_458 X Xb) ≤ (E.Z ^ kroneckerMapEqTrace)⁻¹ :=
     hMatrixEqBy.trans (inv_anti₀ (pow_pos hZ0 _) (pow_le_pow_right₀ hZ1 (by omega)))
   have logInProof_154 := hr E (hE.mono (by omega)) _ _ _ hy0 hu0 hw0 hynImpl hunImpl hwn hMatrixPolynomialIdentity
   have hlip := E.S.surjectiveIffValuation.distH0 (E.ℛ.fractionRingAlgebraMap a q (X k₁))
-    (ZeroFreeHalfPlane.Field.QuantitativeImpl.LeTopExfalsoTheory.integralIdentityEqZero_2 E.S.surjectiveIffValuation (E.spanUniv_23 detEqFromCols Θ s X Xb))
-    (ZeroFreeHalfPlane.Field.QuantitativeImpl.LeTopExfalsoTheory.integralIdentityEqZero_2 E.S.surjectiveIffValuation (E.A • (E.ℛ.fractionRingAlgebraMap (Θ (detEqFromCols k₁)) q (X k₁) ⊞₂
-          (boxSum (Finset.univ.filter fun b => b ≠ detEqFromCols k₁) (fun b => E.ℛ.fractionRingAlgebraMap (Θ b) q' (Xb b)) ⊞₂
-            (s / E.A).toNNReal • E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb))))
-  have hdist := (ZeroFreeHalfPlane.Field.QuantitativeImpl.LeTopExfalsoTheory.distBound_26 E.S.surjectiveIffValuation _ _).trans algebraMapInProof_147
+    (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.LeTopExfalsoTheory.integralIdentityEqZero_2 E.S.surjectiveIffValuation (E.spanUniv_23 argumentInProof_458 Θ s X Xb))
+    (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.LeTopExfalsoTheory.integralIdentityEqZero_2 E.S.surjectiveIffValuation (E.A • (E.ℛ.fractionRingAlgebraMap (Θ (argumentInProof_458 k₁)) q (X k₁) ⊞₂
+          (boxSum (Finset.univ.filter fun b => b ≠ argumentInProof_458 k₁) (fun b => E.ℛ.fractionRingAlgebraMap (Θ b) q' (Xb b)) ⊞₂
+            (s / E.A).toNNReal • E.shiftedEntropyFiltration argumentInProof_458 X Xb))))
+  have hdist := (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.LeTopExfalsoTheory.distBound_26 E.S.surjectiveIffValuation _ _).trans algebraMapInProof_147
   have hL := mul_le_mul (mul_le_mul_of_nonneg_left hynImpl (by norm_num : (0 : ℝ) ≤ 2)) hdist dist_nonneg
     (by positivity)
   have hMulLeMulOfNonnegLeftIdentity_23 := mul_le_mul_of_nonneg_left hMatrixEqBy_9 E.A.coe_nonneg
@@ -121,19 +121,19 @@ theorem infinitePlaceLocalResolutionData (hH : QuantitativeImpl.NeZeroMeasurable
           E.g.β * (6 * E.Z ^ (infinitePlaceInProof + 2) * E.Z * (E.sc.e * E.sc.T ^ 2)) := by rw [hA]; ring
       _ ≤ E.g.β * ((2 : ℝ)⁻¹ * (E.Z ^ k)⁻¹) := mul_le_mul_of_nonneg_left hX filterInProof_54
       _ = E.g.β * (E.Z ^ k)⁻¹ / 2 := by ring
-  have hAbsLeIdentity : E.S.b (E.ℛ.fractionRingAlgebraMap a q (X k₁)) (E.S.isUnitIffEval (E.A • (E.ℛ.fractionRingAlgebraMap (Θ (detEqFromCols k₁)) q (X k₁) ⊞₂
-          (boxSum (Finset.univ.filter fun b => b ≠ detEqFromCols k₁) (fun b => E.ℛ.fractionRingAlgebraMap (Θ b) q' (Xb b)) ⊞₂
-            (s / E.A).toNNReal • E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb)))) -
+  have hAbsLeIdentity : E.S.b (E.ℛ.fractionRingAlgebraMap a q (X k₁)) (E.S.isUnitIffEval (E.A • (E.ℛ.fractionRingAlgebraMap (Θ (argumentInProof_458 k₁)) q (X k₁) ⊞₂
+          (boxSum (Finset.univ.filter fun b => b ≠ argumentInProof_458 k₁) (fun b => E.ℛ.fractionRingAlgebraMap (Θ b) q' (Xb b)) ⊞₂
+            (s / E.A).toNNReal • E.shiftedEntropyFiltration argumentInProof_458 X Xb)))) -
       2 * E.Z ^ (infinitePlaceInProof + 2) * (3 * (E.A : ℝ) * (E.sc.e * E.sc.T ^ 2)) ≤
-      E.S.b (E.ℛ.fractionRingAlgebraMap a q (X k₁)) (E.S.isUnitIffEval (E.spanUniv_23 detEqFromCols Θ s X Xb)) := by
+      E.S.b (E.ℛ.fractionRingAlgebraMap a q (X k₁)) (E.S.isUnitIffEval (E.spanUniv_23 argumentInProof_458 Θ s X Xb)) := by
     have h1 := (abs_le.mp hlip).1
     have h2 := hL
     linarith
-  have hMatrix_10 : E.S.b (E.ℛ.fractionRingAlgebraMap a q (X k₁)) (E.S.isUnitIffEval (E.A • E.ℛ.fractionRingAlgebraMap (Θ (detEqFromCols k₁)) q (X k₁))) -
+  have hMatrix_10 : E.S.b (E.ℛ.fractionRingAlgebraMap a q (X k₁)) (E.S.isUnitIffEval (E.A • E.ℛ.fractionRingAlgebraMap (Θ (argumentInProof_458 k₁)) q (X k₁))) -
       (E.A : ℝ) * (E.Z ^ (kroneckerMapEqTrace + k + 3))⁻¹ - E.g.β * (E.Z ^ (k + 1))⁻¹ ≤
-      E.S.b (E.ℛ.fractionRingAlgebraMap a q (X k₁)) (E.S.isUnitIffEval (E.A • (E.ℛ.fractionRingAlgebraMap (Θ (detEqFromCols k₁)) q (X k₁) ⊞₂
-          (boxSum (Finset.univ.filter fun b => b ≠ detEqFromCols k₁) (fun b => E.ℛ.fractionRingAlgebraMap (Θ b) q' (Xb b)) ⊞₂
-            (s / E.A).toNNReal • E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb)))) := by
+      E.S.b (E.ℛ.fractionRingAlgebraMap a q (X k₁)) (E.S.isUnitIffEval (E.A • (E.ℛ.fractionRingAlgebraMap (Θ (argumentInProof_458 k₁)) q (X k₁) ⊞₂
+          (boxSum (Finset.univ.filter fun b => b ≠ argumentInProof_458 k₁) (fun b => E.ℛ.fractionRingAlgebraMap (Θ b) q' (Xb b)) ⊞₂
+            (s / E.A).toNNReal • E.shiftedEntropyFiltration argumentInProof_458 X Xb)))) := by
     linarith
   have hnn : 0 ≤ E.g.β * (E.Z ^ k)⁻¹ := mul_nonneg filterInProof_54 hzkImpl
   linarith

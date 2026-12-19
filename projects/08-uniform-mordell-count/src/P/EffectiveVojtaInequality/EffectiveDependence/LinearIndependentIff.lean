@@ -15,12 +15,12 @@ private theorem algOfSize {τ K : Type} [CommRing K] {y : τ → K} {x : K} {e e
   obtain ⟨H, hH, hb, hz⟩ := hx
   exact ⟨H, hH, boundedDegree hee hb, hz⟩
 
-private theorem mulLePow_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b ≤ G b := by
+private theorem mulLePow_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b := by
   have hpowImpl : b + 2 < (b + 2) ^ (b + 2) := Nat.lt_pow_self (by omega)
   have hgood := hG.2 b
   omega
 
-private theorem addBound_613 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : 2 * b + 1 ≤ G b := by
+private theorem addBound_613 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : 2 * b + 1 ≤ G b := by
   have hsq : (b + 2) ^ 2 ≤ (b + 2) ^ (b + 2) := Nat.pow_le_pow_right (by omega) (by omega)
   have hgood := hG.2 b
   nlinarith

@@ -6,7 +6,7 @@ open Set Filter Topology Metric Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PointedCurveAlgebra
-open GenusImpl
+open PointedCurveNormalForms
 
 variable {g k d : ℕ}
 
@@ -35,7 +35,7 @@ theorem existsAnalyticAtBall (pf : SubalgebraIsAdmissibleCondition) (hk : 0 < k)
     exact (separableIffDiscr _).1 hsep ((han _ h₃).eqOn_zero_of_preconnected_of_frequently_eq_zero
       (convex_ball 0 r).isPreconnected (mem_ball_self hr) hfr hs₀)
 
-theorem analyticAtNeSeparable (cl : CardInjectiveSupportMonomialPrimes) (existsCastSubmatrix : IsAdmissibleSubalgebraCondition) (pf : SubalgebraIsAdmissibleCondition) (sp : EvenLatticeCondition) (isUnitComap : IsCompactIndLinearIndependentYData)
+theorem analyticAtNeSeparable (cl : CardInjectiveSupportMonomialPrimes) (argumentInProof_466 : IsAdmissibleSubalgebraCondition) (pf : SubalgebraIsAdmissibleCondition) (sp : EvenLatticeCondition) (isUnitComap : IsCompactIndLinearIndependentYData)
     (hg : 2 * g + 2 ≤ k) (hd : d + 1 = 2 * g + k) {C : ℂ → MvPolynomialPolynomialConstBallData ℂ g} {r : ℝ} (hr : 0 < r)
     (hc : ∀ j w, DifferentiableOn ℂ (fun s => (C s).c j w) (ball 0 r))
     (hC : ∀ s ∈ ball (0 : ℂ) r, (C s).cardLeDistBound = (C 0).cardLeDistBound ∧ (C s).IsAdmissibleImpl) (hb : ¬ (C 0).notInPrime) {s₀ : ℂ}
@@ -45,7 +45,7 @@ theorem analyticAtNeSeparable (cl : CardInjectiveSupportMonomialPrimes) (existsC
   have hk : 0 < k := by omega
   have hg' : 2 * g ≤ k := by omega
   have h₀ := (hC 0 (mem_ball_self hr)).2
-  obtain ⟨B, -, hB, -⟩ := (existsCastSubmatrix.2 _ g (existsCastSubmatrix.1 g _ h₀)).2.2.2
+  obtain ⟨B, -, hB, -⟩ := (argumentInProof_466.2 _ g (argumentInProof_466.1 g _ h₀)).2.2.2
   obtain ⟨Q₂, hQ₂, hinj⟩ := sp g k (C 0) B h₀ hB hg
   obtain ⟨Q₁, hQ₁⟩ := separableIffMvPolynomial cl pf (hC s₀ hs₀).2 hk hg' hd
   have hNeInProof : Q₁ ≠ 0 := by

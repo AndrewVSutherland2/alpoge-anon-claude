@@ -40,10 +40,10 @@ private lemma powLeAdd_52 {m h J s : ℝ} (hm : 10200 ≤ m) (hh : 0 ≤ h) (hJI
   nlinarith [mul_nonneg (sub_nonneg.2 hm) (add_nonneg hh hJImpl)]
 
 theorem hPdegNotLe : CorollariesCondition_282 := by
-  intro hSiegelEqBy_2 hAevalGtElim_2 spanUniv_33 hOneGt B m t R C hB hm hLogExp naturalInProof_79 K _ _ σ S e J hK hS valuationCondition_94 he triMapIntCastEq
+  intro argumentInProof_351 hAevalGtElim_2 spanUniv_33 hOneGt B m t R C hB hm hLogExp naturalInProof_79 K _ _ σ S e J hK hS valuationCondition_94 he triMapIntCastEq
     hJImpl hSubIdentity_4
   obtain ⟨P, hP0, hPdeg, hPe, hCoeffEqBy_9⟩ :=
-    hSiegelEqBy_2 (2 * m) (m ^ 2) (by nlinarith) K σ e J hK (by linarith) hSubIdentity_4
+    argumentInProof_351 (2 * m) (m ^ 2) (by nlinarith) K σ e J hK (by linarith) hSubIdentity_4
   refine ⟨P, hP0, hPdeg, ?_⟩
   by_contra hX
   rw [not_le] at hX

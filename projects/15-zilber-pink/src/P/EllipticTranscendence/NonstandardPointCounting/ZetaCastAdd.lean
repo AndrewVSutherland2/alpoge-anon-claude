@@ -14,7 +14,7 @@ theorem oneLeM : ∀ᶠ m in filterInProof_5, 1 ≤ m :=
   Filter.Eventually.filter_mono (hyperfilter_le_cofinite.trans_eq Nat.cofinite_eq_atTop)
     (eventually_ge_atTop 1)
 
-theorem xMembership_33 {α : Type} {T : ℕ → ℝ} (hT : UnlikelyIntersections.GL.submoduleInProof_26 T) {S : ArgCarrier α} (hB : ContainsSpecialLinearImpl T S)
+theorem xMembership_33 {α : Type} {T : ℕ → ℝ} (hT : UnlikelyIntersections.GL.submoduleInProof_26 T) {S : ArgCarrier α} (hB : PolynomiallyLarge T S)
     {P : ℕ → α → Prop} (hP : subringInProof_3 S P) : ∃ m x, x ∈ S m ∧ P m x := by
   obtain ⟨η, -, hb⟩ := hB
   obtain ⟨m, hm1, hm2Impl⟩ := (hb.and hP).exists
@@ -90,7 +90,7 @@ theorem xEqY_37 {n k : ℕ} {x y : Fin (n + k) → ℂ} (h : finSumFinEquivInPro
 
 theorem subgroupInProof_89 {n k c c' : ℕ} {pr : Fin c → Fin n × Fin n}
     {subgroupInProof_8 : Finset (MvPolynomial (ZetaCarrier n k) ℂ)} {T : ℕ → ℝ} {a : ℕ → Fin c' → Fin k → ℤ} {m : ℕ}
-    {p : Fin (n + k) → ℂ} (h : AnalyticAtMvPolynomialCondition (zilberPinkHeightsIffToL pr subgroupInProof_8 T a) m p) : AnalyticAtSubgroupCondition pr subgroupInProof_8 (a m) (finSumFinEquivInProof p) := by
+    {p : Fin (n + k) → ℂ} (h : AnalyticAtMvPolynomialCondition (modularRelationModel pr subgroupInProof_8 T a) m p) : AnalyticAtSubgroupCondition pr subgroupInProof_8 (a m) (finSumFinEquivInProof p) := by
   obtain ⟨d, ζ, hd, hζ, h0, hNeInProof, hR, hH⟩ := h
   refine ⟨d, fun s => finSumFinEquivInProof (ζ s), hd, ?_, ?_, ?_, hR, hH⟩
   · rw [analyticAt_pi_iff]
@@ -700,7 +700,7 @@ def subgroupInProof_16 : SubgroupCarrier_2 c c' cd.subgroupInProof_8 → ℕ →
   | Sum.inr (Sum.inr (Sum.inr l)), m, y =>
       ∑ j, ((cd.a m l j : ℤ) : ℂ) * cd.succPosInr m y.1 (Fin.natAdd n j) - cd.inlInProof_38 m y (Sum.inr l)
 
-def frameInProof : ModelEmbZetaZetaData (zilberPinkHeightsIffToL cd.pr cd.subgroupInProof_8 cd.T cd.a) where
+def frameInProof : ModelEmbZetaZetaData (modularRelationModel cd.pr cd.subgroupInProof_8 cd.T cd.a) where
   PrimrecPredEncCondition := cd.PrimrecPredEncCondition
   ℓ := cd.ℓ
   naturalInProof_11 := cd.ℓ
@@ -1162,7 +1162,7 @@ theorem frameIdentity_11 (hT : ∀ m, 1 ≤ cd.T m)
     (hptImpl : ∀ᶠ m in filterInProof_5, cd.Pt S' m) :
     ∀ᶠ m in filterInProof_5, ∀ x₀ ∈ cd.frameInProof.toRingHomInProof S' m, ∀ᶠ x in 𝓝 x₀, (∀ i, cd.frameInProof.f i m x = 0) →
       cd.frameInProof.h m x = cd.frameInProof.h m x₀ →
-        (zilberPinkHeightsIffToL cd.pr cd.subgroupInProof_8 cd.T cd.a).subalgebraInProof_9 m (cd.frameInProof.galInProof_2 m x) (cd.frameInProof.zeta m x) := by
+        (modularRelationModel cd.pr cd.subgroupInProof_8 cd.T cd.a).subalgebraInProof_9 m (cd.frameInProof.galInProof_2 m x) (cd.frameInProof.zeta m x) := by
   filter_upwards [hptImpl] with m hm y₀ hy₀
   obtain ⟨x, hx, rfl⟩ := cd.frameIff_3.1 hy₀
   obtain ⟨hZImpl, -⟩ := hm.2 x hx

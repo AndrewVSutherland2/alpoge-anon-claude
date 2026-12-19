@@ -5,7 +5,7 @@ noncomputable section
 namespace PureShimura.PadicFrobenius.hInlGt
 open Matrix
 
-section TotalDegreeTopCondition
+section Auxiliary
 variable {W : Type} [CommRing W]
 open Polynomial
 def jjImpl (W : Type) [CommRing W] : W[X] →+* MvPowerSeries (Fin 1) W := eval₂RingHom MvPowerSeries.C (MvPowerSeries.X 0)
@@ -84,7 +84,7 @@ theorem matrixAdjugate (a : ∀ i j, matrixInProof_16 d (M i j)) (i j) : matrixI
   exacts [by simpa using matrixMvPowerSeries 1, by simpa using matrixMvPowerSeries 0, a u v]
 theorem matrixIffNatDegree_2 {q : W[X]} : matrixInProof_16 d (jjImpl W q) ↔ q.natDegree ≤ d := ⟨fun h => natDegree_le_iff_coeff_eq_zero.2 fun j a => by
   simpa [mvPowerSeriesEqCoeff] using botIffIntermediateField.1 h (Finsupp.single 0 j) (by simpa using a), fun h => ⟨q, h, rfl⟩⟩
-end TotalDegreeTopCondition
+end Auxiliary
 
 theorem mvPolynomialDistinct_4 {k : Type} [Field k] {n : ℕ} (S : Fin n → Prop) [DecidablePred S] {d : Fin n → k} {P g κ κ' : Matrix (Fin n) (Fin n) k}
     (hP : P = diagonal fun i => if S i then 1 else 0) (hg : IsUnit g.det) (h : IsUnit κ.det) (h' : IsUnit κ'.det)
@@ -140,7 +140,7 @@ theorem mulMembership {G P : Type} [Group G] [Group P] (c : G →* P) (e0 e1 : P
     (m : g ∈ K ∧ k₁ ∈ K ∧ k₂ ∈ K) (m₀ : k₀ ∈ K ∧ ν⁻¹ * k₀ * ν ∈ K) (mk : k ∈ K ∧ (ν * μ')⁻¹ * k * (ν * μ') ∈ K)
     (measurableGtMvPolynomial : j ∈ K ∧ ν⁻¹ * j * ν ∈ K) (mU : U ∈ L ∧ (c ν)⁻¹ * U * c ν ∈ L) (rangeIff_2 : V ∈ L ∧ (c (ν * μ'))⁻¹ * V * c (ν * μ') ∈ L)
     (t : ν ∈ T ∧ μ' ∈ T ∧ e1 U ∈ T ∧ e1 V ∈ T) (subalgebraInProof_4 : η = k₁ * ν * k₂) (E1Impl : η⁻¹ * (g⁻¹ * μ) * σ η = g'⁻¹ * μ)
-    (E2 : k₁⁻¹ * (g⁻¹ * μ) * σ k₁ = k₀ * σ k * μ' * σ j) (U0Impl : e0 U = (j * k₀)⁻¹) (valueEqZero_27 : e0 V = k) :
+    (E2 : k₁⁻¹ * (g⁻¹ * μ) * σ k₁ = k₀ * σ k * μ' * σ j) (U0Impl : e0 U = (j * k₀)⁻¹) (argumentInProof_442 : e0 V = k) :
     ∃ α ∈ L, ∃ β ∈ L, ∃ α' ∈ L, ∃ β' ∈ L, e0 α = 1 ∧ e0 β = 1 ∧ α' = (c η)⁻¹ * α * c η ∧ β' = (c (μ * η))⁻¹ * β * c (μ * η) ∧
       (∃ a b, α = c a * U * c b) ∧ (∃ a b, β = c a * V * c b) ∧ (∃ κ ∈ K, ∃ D ∈ T, μ⁻¹ * ((σ (e1 β))⁻¹ * g * e1 α) * κ = σ κ * D) ∧
       ∃ κ ∈ K, ∃ D ∈ T, μ⁻¹ * (g' * e1 α' * (e1 β')⁻¹) * κ = σ κ * D := by
@@ -161,7 +161,7 @@ theorem mulMembership {G P : Type} [Group G] [Group P] (c : G →* P) (e0 e1 : P
   · convert mul_mem (mul_mem (toXInProof _ (mul_mem (inv_mem m.2.2) m₀.2)) mU.2) (toXInProof _ (mul_mem measurableGtMvPolynomial.2 m.2.2)) using 1
     simp only [subalgebraInProof_4, map_mul, map_inv]; group
   · simp only [map_mul, map_inv, h0, U0Impl]; group
-  · simp only [map_mul, map_inv, h0, valueEqZero_27]; group
+  · simp only [map_mul, map_inv, h0, argumentInProof_442]; group
   · simp only [map_mul, map_inv, h1, s1, s3Impl, eg]; group
   · simp only [map_mul, map_inv, h1, s1, s2, s3Impl, hSubEqGam, eg, subalgebraInProof_4]; group
 
@@ -237,7 +237,7 @@ theorem sMemEval {φ : MvPowerSeries (Fin 1) W →+* MvPowerSeries (Fin 1) W} (h
     (measurableGtMvPolynomial : j ∈ 𝒦 ∧ ν⁻¹ * j * ν ∈ 𝒦) (mU : U ∈ L ∧ (mulNotMemNonunits C ν)⁻¹ * U * mulNotMemNonunits C ν ∈ L) (rangeIff_2 : V ∈ L ∧ (mulNotMemNonunits C (ν * μ'))⁻¹ * V * mulNotMemNonunits C (ν * μ') ∈ L)
     (t : ν ∈ T ∧ μ' ∈ T ∧ mulNotMemNonunits (evalRingHom 1) U ∈ T ∧ mulNotMemNonunits (evalRingHom 1) V ∈ T) (subalgebraInProof_4 : η = k₁ * ν * k₂)
     (E1Impl : η⁻¹ * ((mulNotMemNonunits ι g)⁻¹ * μ) * mulNotMemNonunits σ η = (mulNotMemNonunits ι g')⁻¹ * μ) (E2 : k₁⁻¹ * ((mulNotMemNonunits ι g)⁻¹ * μ) * mulNotMemNonunits σ k₁ = k₀ * mulNotMemNonunits σ k * μ' * mulNotMemNonunits σ j)
-    (U0Impl : mulNotMemNonunits (evalRingHom 0) U = (j * k₀)⁻¹) (valueEqZero_27 : mulNotMemNonunits (evalRingHom 0) V = k) (logDetGt : matrixInProof_3 c U.1) (mvPolynomialInProof_44 : matrixInProof_3 c V.1)
+    (U0Impl : mulNotMemNonunits (evalRingHom 0) U = (j * k₀)⁻¹) (argumentInProof_442 : mulNotMemNonunits (evalRingHom 0) V = k) (logDetGt : matrixInProof_3 c U.1) (mvPolynomialInProof_44 : matrixInProof_3 c V.1)
     {Δ : IntermediateFieldBaseSubmoduleSum n (MvPowerSeries (Fin 1) W)} (hΔ : (diagonal u).map MvPowerSeries.C = Δ) :
     ∃ α α' β β' G G' : IntermediateFieldBaseSubmoduleSum n (MvPowerSeries (Fin 1) W), (∀ x ∈ ({α, α', β, β'} : Set _), 𝒜 x ∧ x.map MvPowerSeries.constantCoeff = 1) ∧
       α' * γ.map MvPowerSeries.C = γ.map MvPowerSeries.C * α ∧ β' * (γ.map MvPowerSeries.C * Δ) = γ.map MvPowerSeries.C * Δ * β ∧
@@ -246,7 +246,7 @@ theorem sMemEval {φ : MvPowerSeries (Fin 1) W →+* MvPowerSeries (Fin 1) W} (h
       (¬ (p : MvPowerSeries (Fin 1) W) ∣ (G'.submatrix (fun i : {i // Q i} => i.1) fun i => i.1).det) ∧
       (∀ i j, matrixInProof_16 (n * c * p + c) (G i j)) ∧ ∀ i j, matrixInProof_16 c ((β' * γ.map MvPowerSeries.C : IntermediateFieldBaseSubmoduleSum n _) i j) := by
   obtain ⟨α, a1, β, b1Impl, α', a2, β', b2Impl, a3, b3Impl, a4Impl, b4Impl, ⟨x1, x2Impl, ackBound_2⟩, ⟨y1Impl, y2, pointSubmoduleLePow⟩, ⟨κ, k1Impl, D, d1, h1⟩, κ', k2Impl, D', d2, h2⟩ :=
-    mulMembership (mulNotMemNonunits C) _ _ (evalRingHomEqX 0) (evalRingHomEqX 1) 𝒦 T L toXInProof eL (mulNotMemNonunits σ) submoduleMatrix_6 hTMembership s cm m m₀ mk measurableGtMvPolynomial mU rangeIff_2 t subalgebraInProof_4 E1Impl E2 U0Impl valueEqZero_27
+    mulMembership (mulNotMemNonunits C) _ _ (evalRingHomEqX 0) (evalRingHomEqX 1) 𝒦 T L toXInProof eL (mulNotMemNonunits σ) submoduleMatrix_6 hTMembership s cm m m₀ mk measurableGtMvPolynomial mU rangeIff_2 t subalgebraInProof_4 E1Impl E2 U0Impl argumentInProof_442
   obtain ⟨α, ackBound_3, rfl⟩ := lL _ a1
   obtain ⟨β, phiInProof_2, rfl⟩ := lL _ b1Impl
   obtain ⟨α', a7, rfl⟩ := lL _ a2

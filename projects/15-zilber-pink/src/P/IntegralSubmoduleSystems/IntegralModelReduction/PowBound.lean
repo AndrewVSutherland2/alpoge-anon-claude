@@ -7,7 +7,7 @@ import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.OfApply
 
 noncomputable section
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.MetricSpaceCountablePolynomialDep
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.MetricSpaceCountablePolynomialDep
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {𝔏 : Type} [CompleteRankLattice 𝔏] (v : GeometryPlace 𝔏)
@@ -51,4 +51,4 @@ theorem powBoundInProof_235 {F : L2Filtration 𝔏} (hF : F.firstMoment = 0) (ρ
   rw [L2Filtration.matrixIdentity_23 hm, matrixIdentity_9, matrixEqPow, L2Filtration.mulIdentity_2, L2Filtration.mulIdentity_2, hF] at h
   nlinarith [h]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.MetricSpaceCountablePolynomialDep
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.MetricSpaceCountablePolynomialDep

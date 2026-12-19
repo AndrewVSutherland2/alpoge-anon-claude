@@ -141,9 +141,9 @@ theorem sqrtInProof_15 {sc : UltrafilterTendstoAtTopRepData} (hT : ResidueFamily
   have hc2Impl : 10000 ≤ c ^ 2 := by nlinarith
   have hcTImpl : c ≤ T := by rw [← hc3]; nlinarith
   have hEBound : e * T ^ 20 ≤ 1 := by
-    have memComplSingletonIff : T ^ (-20 : ℝ) = (T ^ 20)⁻¹ := by
+    have argumentInProof_436 : T ^ (-20 : ℝ) = (T ^ 20)⁻¹ := by
       rw [Real.rpow_neg hLtOfLtOfLeIdentity.le, show (20 : ℝ) = ((20 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
-    rw [memComplSingletonIff] at he
+    rw [argumentInProof_436] at he
     have hp : 0 < T ^ 20 := by positivity
     calc e * T ^ 20 ≤ (T ^ 20)⁻¹ * T ^ 20 := mul_le_mul_of_nonneg_right he hp.le
       _ = 1 := inv_mul_cancel₀ hp.ne'

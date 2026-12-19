@@ -8,20 +8,20 @@ noncomputable section
 namespace Arithmetic.E.RuleSystemTransfer
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricAction Arithmetic.E.InlCondition Arithmetic.E.ValuationSubringMvPolynomial
 
-private theorem cardPosIdentity_2 {A : ArithmeticGaussianGeometry} (g : subgroupEquiv) (T : A.M.Sub Unit) :
+private theorem cardPosIdentity_2 {A : ArithmeticGaussianGeometry} (g : mixedRenamingGroup) (T : A.M.Sub Unit) :
     A.toGaussianGeometry.actFiltration g (L2Filtration.ofLatticeElement T) = L2Filtration.ofLatticeElement (cardPos_2 A g T) := by
   refine L2Filtration.ext (funext fun a => ?_)
   rw [A.toGaussianGeometry.stepEqAct]
   simp only [L2Filtration.stepEqBot_2]
   split_ifs <;> simp [cardPos_2]
 
-private theorem natAbsEq {A : ArithmeticGaussianGeometry} (g : subgroupEquiv) (y : A.M.F) :
+private theorem natAbsEq {A : ArithmeticGaussianGeometry} (g : mixedRenamingGroup) (y : A.M.F) :
     A.toGaussianGeometry.actFiltration g y.shiftByNegFirstMoment = (A.toGaussianGeometry.actFiltration g y).shiftByNegFirstMoment := by
   show A.toGaussianGeometry.actFiltration g (y.shift (-y.firstMoment)) =
     (A.toGaussianGeometry.actFiltration g y).shift (-(A.toGaussianGeometry.actFiltration g y).firstMoment)
   rw [A.toGaussianGeometry.natAbsIdentity_3, A.toGaussianGeometry.subgroupEquivMatrixEq]
 
-private theorem sIdentity_38 {A : ArithmeticGaussianGeometry} (g : subgroupEquiv) (S : A.M.Sub Unit) : cardPos_2 A g (cardPos_2 A g⁻¹ S) = S := by
+private theorem sIdentity_38 {A : ArithmeticGaussianGeometry} (g : mixedRenamingGroup) (S : A.M.Sub Unit) : cardPos_2 A g (cardPos_2 A g⁻¹ S) = S := by
   simp only [cardPos_2]
   rw [← A.act.mul g g⁻¹ Unit S, mul_inv_cancel, A.act.one]
 
@@ -29,7 +29,7 @@ theorem hxSub : DepConditionHeightTransferCondition_7 := by
   intro varArithmetic A d J c toFunFinsupp eL eg q Λ p g x x' S K hS hK hp hJImpl hc hx' hU hL hg
   have hm : ArithmeticProofFramework.totalRank (A.M.Sub Unit) = 1 := A.mass
   have extInProof_4 : cardPos_2 A g (cardPos_2 A g⁻¹ S) = S := sIdentity_38 g S
-  have hArithmeticActionIdentity_2 : A.IsStepGenerated (cardPos_2 A g⁻¹ S) := hS.arithmeticActionImpl g⁻¹
+  have hArithmeticActionIdentity_2 : A.IsStepGenerated (cardPos_2 A g⁻¹ S) := hS.act_app g⁻¹
   have univPiFinset := (varArithmetic.exact.univPiFinset A d q p S K hS hK).2
   have hInlIdentity_22 := hU (S ⊔ K) (Or.inl rfl)
   have hInrIdentity_27 := hU (S ⊓ K) (Or.inr rfl)

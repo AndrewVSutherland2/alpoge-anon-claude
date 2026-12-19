@@ -5,9 +5,9 @@ set_option linter.all false
 noncomputable section
 namespace MixedShimura.ComapIdentityIsGaloisCondition
 open Matrix Complex PureShimura
-open SiegelModularVarieties (idealMvPowerSeries_2 matrixSymplecticGroup Pt SubringIsHomogeneousOneData pNeEval ofRealIdentity coefficientNormImpl matrixInProof_36 matrixInProof_37)
+open SiegelModularVarieties (idealMvPowerSeries_2 matrixSymplecticGroup Pt SubringIsHomogeneousOneData pNeEval ofRealIdentity ComplexStructureFacts matrixInProof_36 matrixInProof_37)
 open SiegelModularVarieties.SequenceOfBlowupsCondition (isTranscendenceBasisEqTrdeg sym)
-open OptimalSubvarieties (analyticAtIdentity bkImpl SubringSubalgebraCondition MorGtIsSymmCondition DetMatrixCondition matrixInProof_12 rankLeMinpoly morGt ssImpl detEqUniv subringInProof_9 subalgebraInProof_3 e3Impl)
+open OptimalSubvarieties (analyticAtIdentity bkImpl SubringSubalgebraCondition MorGtIsSymmCondition DetMatrixCondition matrixInProof_12 rankLeMinpoly morGt ssImpl upperLeftSiegelDomain subringInProof_9 subalgebraInProof_3 e3Impl)
 variable {ι a b c d : Type} {z : ι → ℝ} {R : Subalgebra ℂ (ι → ℂ)} {g r : ℕ}
 theorem up {C X : ℝ} {N N' : ℕ} (h : N ≤ N') : C * (1 + |X|) ^ N ≤ |C| * (1 + |X|) ^ N' :=
   mul_le_mul (le_abs_self C) (pow_le_pow_right₀ (by simp) h) (by positivity) (abs_nonneg C)
@@ -82,7 +82,7 @@ theorem matrixInl_3 {τ : ι → Pt g} (m : ∀ t, τ t ∈ pNeEval g) (h : ∀ 
   change _ = (matrixInProof_12 _ * matrixInProof_12 _ : Pt g) i j + _
   rw [← zMod_10, nonsing_inv_mul_cancel_right _ _ (m t).2.det_pos.ne'.isUnit]
   simp [matrixInProof_12, mul_comm I]
-theorem matrixEqFinitePlace (M : SubringSubalgebraCondition) (M3Impl : MorGtIsSymmCondition) (NumberFieldValuationCondition : DetMatrixCondition) {T : ι → Pt (g + r)} (m : ∀ t, T t ∈ detEqUniv g r) (h : PrimrecConstCondition (PbImpl z) fun t => OptimalSubvarieties.grImpl (T t))
+theorem matrixEqFinitePlace (M : SubringSubalgebraCondition) (M3Impl : MorGtIsSymmCondition) (NumberFieldValuationCondition : DetMatrixCondition) {T : ι → Pt (g + r)} (m : ∀ t, T t ∈ upperLeftSiegelDomain g r) (h : PrimrecConstCondition (PbImpl z) fun t => OptimalSubvarieties.grImpl (T t))
     {S : subalgebraInProof_3 r ℝ} (s : ∀ t, (ssImpl (T t)).map im = S) {F} (hF : OptimalSubvarieties.UniformizingMaps.AnalyticOnNhdCondition_2 F) : (fun t => F (isTranscendenceBasisEqTrdeg (T t))) ∈ PbImpl z := by
   have k := h.relIndexNeZero
   simp only [fun t => (morGtIdentity_8 M NumberFieldValuationCondition (m t)).1, fun t => (morGtIdentity_8 M NumberFieldValuationCondition (m t)).2] at k

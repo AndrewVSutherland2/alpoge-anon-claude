@@ -369,8 +369,8 @@ theorem aLeMvPowerSeries (ha : MvPowerSeriesCondition_2) (hb : MvPowerSeriesCond
       have hα' : MvPowerSeries.coeff α (pick a : MvPowerSeries σ ℂ) ≠ 0 := right_ne_zero_of_mul hα
       have := submoduleStrictBound_3 hNeInProof hα' (by rw [hMvPowerSeries_14]; exact hαa)
       rwa [hMvPowerSeries_14] at this
-  · intro f hf rEqZero
-    have hE : mvPowerSeriesCoeff_4 (f : MvPowerSeries σ ℂ) ∈ E := ⟨f, hf, rEqZero, rfl⟩
+  · intro f hf argumentInProof_438
+    have hE : mvPowerSeriesCoeff_4 (f : MvPowerSeries σ ℂ) ∈ E := ⟨f, hf, argumentInProof_438, rfl⟩
     obtain ⟨m, hm, hminImpl⟩ := hIsPWOEqIsPWOOfWellQuasiOrderedLE.exists_le_minimal hE
     exact ⟨m, (Set.Finite.mem_toFinset hByIdentity_104).2 hminImpl, hm⟩
 
@@ -516,7 +516,7 @@ theorem mvPowerSeriesIdeal (ha : MvPowerSeriesCondition_2) (hb : MvPowerSeriesCo
       (⟨g e, (iffIff_5 ha hb hc).2 (hgIImpl e e.2).1⟩ : subringMvPowerSeries_6 ha hb hc σ) ∈
         Submodule.span (subringMvPowerSeries_6 ha hb hc σ) (↑T : Set (subringMvPowerSeries_6 ha hb hc σ)) :=
     fun e => Submodule.mem_span_finite_of_mem_span (hgIImpl e e.2).2
-  choose T hTS hIsDedekindDomainIff using hT
+  choose T hTS argumentInProof_289 using hT
   let EtaleCoordinatesCondition_2 : Finset (subringMvPowerSeries_6 ha hb hc σ) := Finset.univ.biUnion T
   refine ⟨EtaleCoordinatesCondition_2.image Subtype.val, ?_, ?_⟩
   · intro x hx
@@ -541,7 +541,7 @@ theorem mvPowerSeriesIdeal (ha : MvPowerSeriesCondition_2) (hb : MvPowerSeriesCo
       rw [this]
       refine Submodule.sum_mem _ fun e _ => Submodule.smul_mem _ _ ?_
       exact Submodule.span_mono
-        (Finset.coe_subset.2 (Finset.subset_biUnion_of_mem T (Finset.mem_univ e))) (hIsDedekindDomainIff e)
+        (Finset.coe_subset.2 (Finset.subset_biUnion_of_mem T (Finset.mem_univ e))) (argumentInProof_289 e)
     obtain ⟨cf, -, hcf⟩ := Submodule.mem_span_finset.1 hspanImpl
     refine ⟨fun x => if hx : (x : MvPowerSeries σ ℂ) ∈ mvPowerSeries_15 σ then
       ((cf ⟨x, (iffIff_5 ha hb hc).2 hx⟩ : subringMvPowerSeries_6 ha hb hc σ) : MvPowerSeries σ ℂ) else 0, ?_, ?_⟩

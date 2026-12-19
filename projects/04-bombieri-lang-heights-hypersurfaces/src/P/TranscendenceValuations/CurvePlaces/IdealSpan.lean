@@ -4,8 +4,8 @@ import P.TranscendenceValuations.CurvePlaces.DownForallMemRange
 set_option autoImplicit false
 namespace UniformPoints.ValuationLeOneIffPowLePowLeftTheory.Y
 open UniformPoints.W
-theorem idealSpan_4 (evalEqFderiv : UniformPoints.Y.SubringCharZeroCondition) (valuationSubringGtMax : UniformPoints.Y.SubmoduleCutOutInWeightCondition) (sub : UniformBounds.GeneralTypeIsAlgebraicCondition) : UniformPoints.Y.PointsUniformCondition := fun va wp => by
-  obtain ⟨C, c, hC⟩ := evalEqFderiv va wp
+theorem idealSpan_4 (argumentInProof_463 : UniformPoints.Y.SubringCharZeroCondition) (valuationSubringGtMax : UniformPoints.Y.SubmoduleCutOutInWeightCondition) (sub : UniformBounds.GeneralTypeIsAlgebraicCondition) : UniformPoints.Y.PointsUniformCondition := fun va wp => by
+  obtain ⟨C, c, hC⟩ := argumentInProof_463 va wp
   obtain ⟨D, d, hD⟩ := valuationSubringGtMax
   have key : UniformPoints.PointBounds.Uniformly fun B K X => ∃ a b, a * b + a + b ≤ B ∧ submonoidEnd_2 a b (UniformBounds.GeneralPosition.points K X) X := fun k _ _ _ σ N l t i K r X x => by
     have m := Nat.mul_le_mul_right σ l

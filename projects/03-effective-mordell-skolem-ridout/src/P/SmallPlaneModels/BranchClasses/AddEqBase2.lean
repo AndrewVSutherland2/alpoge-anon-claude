@@ -13,7 +13,7 @@ open scoped WithZero Polynomial.Bivariate
 namespace Arithmetic.CurveReduction
 
 variable {s : BasisBranchData} {ψ φ A : Type} [CommRing A] {t : BaseClassesPairLcInvData s ψ φ A} {c : PivotSecondPowerLcInvData s ψ φ}
-  {G : ℕ → ℕ} (hG : ValuationCondition G) {i b : ℕ}
+  {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b : ℕ}
 include hG
 
 theorem BaseClassesPairLcInvData.LeadingDenominatorCondition.baseMemSubmodule_2 (h : t.LeadingDenominatorCondition c) (hT : LogConditionLeafData) (hs : s.SizePolyCentreClassesData (G^[i] b))
@@ -27,15 +27,15 @@ theorem BaseClassesPairLcInvData.LeadingDenominatorCondition.baseMemSubmodule_2 
   obtain ⟨D, hDle, hD⟩ := PadicValNatData.LeadingDenominatorCondition.submoduleEqAeval_2 hG h.base h.classes hdegImpl.classes
   have hr : Fintype.card (Fin s.β.r) ≤ G^[i] b := by rw [Fintype.card_fin]; exact hs.branch.values
   have hpd : s.σ.irredInProof * s.β.d ≤ G^[i + 4] b :=
-    hG.mulLeMax (hs.model.powBoundInProof_39 hG) (hG.up hs.branch.degree (by omega))
+    hG.mul_le_iterate_succ (hs.model.powBoundInProof_39 hG) (hG.up hs.branch.degree (by omega))
   have hsq : 20 * Fintype.card (Fin s.β.r) ^ 2 ≤ G^[i + 4] b := by
-    have h2 : Fintype.card (Fin s.β.r) ^ 2 ≤ G^[i + 3] b := by rw [sq]; exact hG.up (hG.mulLeMax hr hr) (by omega)
-    exact hG.mulLeMax (hG.subalgebraBound (i := i + 1) (by norm_num)) h2
-  have hPowEqSubalgebraBound : 4 * D ≤ G^[i + 6] b := hG.mulLeMax (hG.subalgebraBound (i := i + 3) (by norm_num)) hDle
+    have h2 : Fintype.card (Fin s.β.r) ^ 2 ≤ G^[i + 3] b := by rw [sq]; exact hG.up (hG.mul_le_iterate_succ hr hr) (by omega)
+    exact hG.mul_le_iterate_succ (hG.subalgebraBound (i := i + 1) (by norm_num)) h2
+  have hPowEqSubalgebraBound : 4 * D ≤ G^[i + 6] b := hG.mul_le_iterate_succ (hG.subalgebraBound (i := i + 3) (by norm_num)) hDle
   have hk : s.σ.irredInProof * s.β.d + 20 * Fintype.card (Fin s.β.r) ^ 2 + 3 + 4 * D + 1 ≤ G^[i + 15] b := by
-    have e1 := hG.add_memInProof hpd hsq
-    have e2 := hG.add_memInProof e1 (hG.subalgebraBound (i := i + 3) (by norm_num : 3 ≤ 1000))
-    have e3Impl := hG.add_memInProof e2 (hG.up hPowEqSubalgebraBound (by omega))
+    have e1 := hG.add_le_iterate_succ hpd hsq
+    have e2 := hG.add_le_iterate_succ e1 (hG.subalgebraBound (i := i + 3) (by norm_num : 3 ≤ 1000))
+    have e3Impl := hG.add_le_iterate_succ e2 (hG.up hPowEqSubalgebraBound (by omega))
     exact hG.up (hG.succLeCastSucc e3Impl) (by omega)
   refine ⟨s.σ.irredInProof * s.β.d + 20 * Fintype.card (Fin s.β.r) ^ 2 + 3 + 4 * D + 1, hk,
     fun p _ hkp f j₁ j₂ m hm C => ?_⟩
@@ -133,11 +133,11 @@ theorem BaseClassesPairLcInvData.LeadingDenominatorCondition.addEqBase_2 (h : t.
   classical
   obtain ⟨k₀, hFinrankIdentity_29, hk₀⟩ := h.baseMemSubmodule_2 hG hT hs hdegImpl
   have hSubDepLtOne : 16 * (8 * s.σ.g - 8) ≤ G^[i + 4] b :=
-    hG.mulLeMax (hG.subalgebraBound (i := i + 1) (by norm_num)) (mulLePow_19 hG hs.model.genusImpl)
+    hG.mul_le_iterate_succ (hG.subalgebraBound (i := i + 1) (by norm_num)) (mulLePow_19 hG hs.model.genusImpl)
   have hk : k₀ + 16 * (8 * s.σ.g - 8) + c.A + 3 ≤ G^[i + 20] b := by
-    have e1 := hG.add_memInProof hFinrankIdentity_29 (hG.up hSubDepLtOne (by omega))
-    have e2 := hG.add_memInProof e1 (hG.up hc.toAlgebraSubtype (by omega))
-    exact hG.up (hG.add_memInProof e2 (hG.subalgebraBound (i := i + 15) (by norm_num : 3 ≤ 1000))) (by omega)
+    have e1 := hG.add_le_iterate_succ hFinrankIdentity_29 (hG.up hSubDepLtOne (by omega))
+    have e2 := hG.add_le_iterate_succ e1 (hG.up hc.toAlgebraSubtype (by omega))
+    exact hG.up (hG.add_le_iterate_succ e2 (hG.subalgebraBound (i := i + 15) (by norm_num : 3 ≤ 1000))) (by omega)
   refine ⟨k₀ + 16 * (8 * s.σ.g - 8) + c.A + 3, hk, fun p _ hkp f j m hj hm C => ?_⟩
   have hjle : j.1.1 ≤ 8 * (8 * s.σ.g - 8) + 2 := (Finset.mem_Icc.1 j.1.2).2
   have hS := hk₀ p (by omega) f c.twoLePivot j m hm C

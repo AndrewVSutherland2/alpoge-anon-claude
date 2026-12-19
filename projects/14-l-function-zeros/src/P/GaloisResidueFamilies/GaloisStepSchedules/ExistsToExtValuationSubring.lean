@@ -14,7 +14,7 @@ public import P.GaloisPrimeEstimates.PrimeDigitElements.DNotMemAdjoin
 noncomputable section
 open scoped NNReal BigOperators NumberField
 namespace ArtinLSeries.ResidueInvariance
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -58,7 +58,7 @@ theorem existsToExtValuationSubring_2 (c₀ : ℕ) : ∃ c : ℕ, ∀ (w : PairM
     intro h y
     show S.isUnitIffEval (g.β.toNNReal • h • y) = h • S.isUnitIffEval (g.β.toNNReal • y)
     rw [GaussianGeometry.arithmeticActionLeftMulMatrix, ← GaussianGeometry.subgroupEquivNatAbsEq]
-    exact ArtinLSeries.LamDenseIsDenseLamData.artinLSeriesEq S h (g.β.toNNReal • y)
+    exact ArtinLSeries.LamDenseIsDenseLamData.realizeCentered_equivariant S h (g.β.toNNReal • y)
   let x₀ := spanRange_14 ℛ G C.coneAckMembershipNe
   let S₀ := CardLeToExtTheory.spanRange_21 ℛ G C.coneAckMembershipNe G.submoduleInProof_18 (G.small (CardLeToExtTheory.zMod_18 w 0 ConstAlgebraMapMemCondition)) 0
   let S₁ := CardLeToExtTheory.spanRange_21 ℛ G C.coneAckMembershipNe G.submoduleInProof_18 (G.small (CardLeToExtTheory.zMod_18 w 1 ConstAlgebraMapMemCondition)) 0

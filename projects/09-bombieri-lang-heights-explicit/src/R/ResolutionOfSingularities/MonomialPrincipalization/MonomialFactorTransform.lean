@@ -207,13 +207,13 @@ private theorem isMonomialIn_of_forall_mem {Y : Scheme.{u}} {L1 L2 : List Y.Idea
   rw [isMonomialIn_iff_forall_exists_mem_closure] at hP ⊢
   intro x
   obtain ⟨U, hxU, hU⟩ := hP x
-  obtain ⟨valueEqZero_27, hxWImpl, hV0⟩ := exists_opens_forall_comap_mem_closure L2 L1 h x
-  refine ⟨U ⊓ valueEqZero_27, ⟨hxU, hxWImpl⟩, ?_⟩
-  have h1 := comap_homOfLE_mem_closure_comap (E := L1) (inf_le_left : U ⊓ valueEqZero_27 ≤ U) _ hU
+  obtain ⟨argumentInProof_442, hxWImpl, hV0⟩ := exists_opens_forall_comap_mem_closure L2 L1 h x
+  refine ⟨U ⊓ argumentInProof_442, ⟨hxU, hxWImpl⟩, ?_⟩
+  have h1 := comap_homOfLE_mem_closure_comap (E := L1) (inf_le_left : U ⊓ argumentInProof_442 ≤ U) _ hU
   rw [comap_homOfLE] at h1
   refine Submonoid.closure_le.2 ?_ h1
   rintro y ⟨D, hD, rfl⟩
-  have h2 := comap_homOfLE_mem_closure_comap (E := L2) (inf_le_right : U ⊓ valueEqZero_27 ≤ valueEqZero_27) _ (hV0 D hD)
+  have h2 := comap_homOfLE_mem_closure_comap (E := L2) (inf_le_right : U ⊓ argumentInProof_442 ≤ argumentInProof_442) _ (hV0 D hD)
   rwa [comap_homOfLE] at h2
 
 private theorem support_subset_union_of_locally_eq_mul_pow {Y : Scheme.{u}} (D' A' B' : Y.IdealSheafData)

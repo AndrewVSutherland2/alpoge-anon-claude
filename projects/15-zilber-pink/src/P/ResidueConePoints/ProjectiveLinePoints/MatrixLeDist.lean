@@ -26,14 +26,14 @@ theorem matrixLeDist_6 (w : PairMemDomUpperData) {T matrixInProof_20 lo : ℝ} (
   have hHImpl : H Z ≤ T ^ 2 := by nlinarith
   have hLogBound_37 : Real.log T ≤ T := (Real.log_le_sub_one_of_pos (by linarith)).trans (by linarith)
   have hLogEqBy_59 : Real.log lo ≤ matrixInProof_20 := (Real.log_le_sub_one_of_pos (by linarith)).trans (by linarith)
-  have differentiableOnEqExp : Real.log (T * lo) ≤ T + matrixInProof_20 := by
+  have argumentInProof_397 : Real.log (T * lo) ≤ T + matrixInProof_20 := by
     rw [Real.log_mul (by linarith) (by linarith)]; linarith
   have hR₀ : lo * 20 * T * (1 + Real.log (T * lo)) + 3 ≤ (matrixInProof_105 matrixInProof_20 T : ℝ) := by
     have h1 : lo * 20 * T * (1 + Real.log (T * lo)) ≤ matrixInProof_20 * 20 * T * (1 + T + matrixInProof_20) := by
-      have hAlgebraMapNeZero : 0 ≤ 1 + Real.log (T * lo) := by
+      have argumentInProof_405 : 0 ≤ 1 + Real.log (T * lo) := by
         have := Real.log_nonneg (by nlinarith : (1 : ℝ) ≤ T * lo); linarith
       calc lo * 20 * T * (1 + Real.log (T * lo)) ≤ matrixInProof_20 * 20 * T * (1 + Real.log (T * lo)) := by
-            apply mul_le_mul_of_nonneg_right _ hAlgebraMapNeZero
+            apply mul_le_mul_of_nonneg_right _ argumentInProof_405
             nlinarith
         _ ≤ matrixInProof_20 * 20 * T * (1 + T + matrixInProof_20) := by
             apply mul_le_mul_of_nonneg_left _ (by positivity)

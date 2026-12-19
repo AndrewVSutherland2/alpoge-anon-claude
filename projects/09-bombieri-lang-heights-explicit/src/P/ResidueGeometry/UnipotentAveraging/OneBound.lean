@@ -1,7 +1,7 @@
 module
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.Box
 public import P.ResidueGeometry.ScaleRegimes.SitesLam
-public import P.ResidueGeometry.ScaleRegimes.DerivIdealSheafIteratePowLe
+public import P.ResidueGeometry.ScaleRegimes.ScaleInequalitiesAndSampling
 
 @[expose] public section
 open Filter Topology MeasureTheory

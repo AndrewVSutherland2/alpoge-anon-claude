@@ -1,4 +1,4 @@
-import P.MilnorWoodMethod.HurwitzSystems.OrderAndNormalFormInputs
+import P.MilnorWoodMethod.HurwitzSystems.TranspositionSystemFacts
 import P.MilnorWoodMethod.HurwitzSystems.RangeEqMul
 import P.MilnorWoodMethod.HurwitzSystems.RangeEqMinimalPeriod
 
@@ -55,7 +55,7 @@ private lemma rangeIdentity_113 {a : ℕ → ℤ} {p : ℕ} (ha : ∀ j, a (p + 
 
 private lemma minimalPeriodEqUniv (hN : MvPolynomialHouseExpHouseData) (hB : AnalyticOnNhdSubfieldCondition) (hW : ForAllDataGenCondition) (hBC : ForAllDataIccCondition)
     {d : ℕ} {V : Type} [DecidableEq V] [Fintype V] (ε : Fin (d + 2) → Sym2 V) (hε : ∀ i, ¬(ε i).IsDiag)
-    (S : Finset (Fin (d + 2))) (v : V) (hvImpl : ClosedImpl ε S v) :
+    (S : Finset (Fin (d + 2))) (v : V) (hvImpl : HasTrivialCocyclePower ε S v) :
     0 < minimalPeriod (fun w => subalgebraMatrixInl ε w (cardLeAdd S)) v ∧
       endInProof_2 ε v (cardLeAdd S ^ minimalPeriod (fun w => subalgebraMatrixInl ε w (cardLeAdd S)) v) = 1 := by
   classical

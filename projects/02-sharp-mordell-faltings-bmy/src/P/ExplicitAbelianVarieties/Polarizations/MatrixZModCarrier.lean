@@ -190,12 +190,12 @@ theorem MatrixAlternatingPosDefComplexData.cEqOne (h : MatrixAlternatingPosDefCo
   have hd' : c - 1 = n • of d := by
     ext i l
     rw [hd, Matrix.smul_apply, of_apply, nsmul_eq_mul]
-  have zilberPinkConjectureEqToL : of d ∈ subringMatrix j :=
+  have argumentInProof_167 : of d ∈ subringMatrix j :=
     aMembership_21 (n := n) (by omega) (hd' ▸ sub_mem hc (one_mem _))
   have := xIdentity_85 B (fun x y => h.traceIdentity_32 k₀ hE _ _)
     (fun x x₀ => h.tracePos_2 k₀ hE x.2 fun e => x₀ (Subtype.ext e)) (AddMonoidHom.mulLeft ⟨c,
       hc⟩) (fun x y => ?_) hn
-    (fun x => ⟨⟨_, zilberPinkConjectureEqToL⟩ * x, Subtype.ext ?_⟩) 1
+    (fun x => ⟨⟨_, argumentInProof_167⟩ * x, Subtype.ext ?_⟩) 1
   · simpa using congrArg Subtype.val this
   · rw [hB, hB]
     conv_rhs => rw [← keep]

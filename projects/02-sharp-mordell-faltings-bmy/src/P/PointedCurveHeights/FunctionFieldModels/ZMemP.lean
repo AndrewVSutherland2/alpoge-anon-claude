@@ -33,7 +33,7 @@ theorem zMemP [PerfectField k] (c : ValuationSubringIdealCondition_2) (j : K →
   have hvImpl : ∀ f, f ≠ 0 → v f = ((j f).order : ℤ) := fun f hf =>
     (HahnSeries.order_eq_orderTop_of_ne_zero ((map_ne_zero j).2 hf)).symm
   have t0 : t ≠ 0 := by rintro rfl; simp at h
-  have wittVector_6 : v t = 1 := by rw [hvImpl t t0, h]; rfl
+  have argumentInProof_524 : v t = 1 := by rw [hvImpl t t0, h]; rfl
   obtain ⟨Q, hQ⟩ := orderIff j
   have hR : ∀ r : integralClosure (Algebra.adjoin k {t}) K, 0 ≤ v r := fun r =>
     HahnSeries.zero_le_orderTop_iff.2 ((hQ _).1 ((fMemP t _).1 r.2 Q
@@ -45,13 +45,13 @@ theorem zMemP [PerfectField k] (c : ValuationSubringIdealCondition_2) (j : K →
       smul_mem' := fun r s hs => (v.map_mul r.1 s.1).ge.trans' (le_add_of_nonneg_of_le (hR r) hs) }
   let T : integralClosure (Algebra.adjoin k {t}) K :=
     ⟨t, isIntegral_algebraMap (x := (⟨t, Algebra.self_mem_adjoin_singleton k t⟩ : Algebra.adjoin k {t}))⟩
-  obtain ⟨a, ha⟩ := Ideal.dvd_iff_le.2 ((Ideal.span_singleton_le_iff_mem p).2 (show T ∈ p from wittVector_6.ge))
+  obtain ⟨a, ha⟩ := Ideal.dvd_iff_le.2 ((Ideal.span_singleton_le_iff_mem p).2 (show T ∈ p from argumentInProof_524.ge))
   obtain ⟨e, he, epImpl⟩ : ∃ e ∈ a, e ∉ p := by
     by_contra! H
     have : 1 + 1 ≤ v T.1 := Submodule.mul_induction_on (C := fun x => 1 + 1 ≤ v x.1)
       (ha.le (Ideal.mem_span_singleton_self T))
       (fun r hr s hs => (v.map_mul r.1 s.1).ge.trans' (add_le_add hr (H s hs))) fun _ _ => v.map_le_add
-    exact absurd (this.trans wittVector_6.le) (by decide)
+    exact absurd (this.trans argumentInProof_524.le) (by decide)
   have e0 : e.1 ≠ 0 := fun e0 => epImpl (by rw [show e = 0 from Subtype.ext e0]; exact p.zero_mem)
   have h1 : (0 : ℤ) ≤ (j e).order := by exact_mod_cast hvImpl _ e0 ▸ hR e
   have h2 : (j e).order < (1 : ℤ) := by exact_mod_cast hvImpl _ e0 ▸ not_le.1 (show ¬ 1 ≤ v e.1 from epImpl)

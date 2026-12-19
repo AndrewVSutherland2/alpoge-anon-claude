@@ -24,7 +24,7 @@ theorem subDvdIoi {d : ℕ} (y : Fin d → ℤ) {i j : Fin d} (h : i ≠ j) :
 end sumsPoints
 
 theorem sumsPoints : SubmoduleMatrixCoreCondition_3 := by
-  intro sumsImpl points d ε hε
+  intro argumentInProof_160 points d ε hε
   obtain ⟨B, hB⟩ := points d 1 ε hε
   refine ⟨Real.exp B, fun y hy hg a b => ?_⟩
   have hd : Nonempty (Fin d × Fin d) := by
@@ -46,9 +46,9 @@ theorem sumsPoints : SubmoduleMatrixCoreCondition_3 := by
     ext p
     simp
   have hS : primeSum (finitePlace fun i => (y i : ℚ)) ≤ Real.log (idealMembership P) := by
-    obtain ⟨hfin, hsum⟩ := sumsImpl.2.2.2 P hP
+    obtain ⟨hfin, hsum⟩ := argumentInProof_160.2.2.2 P hP
     rw [← hsum]
-    refine (sumsImpl.1 ℚ _ _).2 hfin ?_
+    refine (argumentInProof_160.1 ℚ _ _).2 hfin ?_
     intro w hw
     obtain ⟨i, j, a', b', hij, hlt⟩ := hw
     obtain ⟨c, hc⟩ := sumsPoints.subDvdIoi y hij

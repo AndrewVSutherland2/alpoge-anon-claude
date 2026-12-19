@@ -229,7 +229,7 @@ theorem depSubmodule_2 {Q : (WittCoordinatePolynomials.elimInr dep → ℕ) → 
 private theorem lead (a : WittCoordinatePolynomials.ProjectiveVarietiesCondition dep) {U : Submodule (intermediateFieldAlgebraicClosure S.p) S.m.N.toSubmoduleSystem.subalgebraEnd}
     (hU : ∀ s : WittCoordinatePolynomials.ProjectiveVarietiesCondition dep,
       (∀ ω, WittCoordinatePolynomials.finsuppWeight S.p ω s = WittCoordinatePolynomials.finsuppWeight S.p ω a) →
-      WittCoordinatePolynomials.affineHeightImpl S.p a < WittCoordinatePolynomials.affineHeightImpl S.p s → ∀ f, S.MatrixAlgCondition s f → f ∈ U) :
+      WittCoordinatePolynomials.coordIndexWeight S.p a < WittCoordinatePolynomials.coordIndexWeight S.p s → ∀ f, S.MatrixAlgCondition s f → f ∈ U) :
     S.h.ϱ (MvPolynomial.monomial a 1) - S.h.μ (MvPolynomial.monomial a 1) ∈ U := by
   have h := S.h.lift.lead a Finset.univ.toList (Finset.nodup_toList _)
     fun β => Finset.mem_toList.2 (Finset.mem_univ β)
@@ -252,17 +252,17 @@ theorem integralBoundEqMvPolynomial (a : WittCoordinatePolynomials.ProjectiveVar
       S.h.μ (MvPolynomial.monomial a 1) * S.m.a.G.degreeOfEqMinpoly (S.integralBound t) := by
   have h := S.lead a (U := RestrictSupportUnivSpanRightTheory.submoduleInProof_89 (S.m.a.G.degreeOfEqMinpoly (S.integralBound (t + a))) (S.m.a.G.degreeOfEqMinpoly (S.integralBound t)))
     fun s _ hh f hf => RestrictSupportUnivSpanRightTheory.submoduleIffMul_2.2 (hf.integralBoundEqZero (fun e =>
-      hh.ne' (congrArg (WittCoordinatePolynomials.affineHeightImpl S.p) (DFunLike.coe_injective e))) t)
+      hh.ne' (congrArg (WittCoordinatePolynomials.coordIndexWeight S.p) (DFunLike.coe_injective e))) t)
   rw [RestrictSupportUnivSpanRightTheory.submoduleIffMul_2, mul_sub, sub_mul, sub_eq_zero] at h
   rw [h]
   exact RestrictSupportUnivSpanRightTheory.mulIdentity_224 S.m.a.G (S.mvPolynomialMonomial_2 a) fun _ hi => (S.integralBoundIff_8 a).2 hi
 theorem integralBoundEqZero_3 {a a' : WittCoordinatePolynomials.ProjectiveVarietiesCondition dep} (hNeInProof : a' ≠ a)
-    (h : WittCoordinatePolynomials.affineHeightImpl S.p a ≤ WittCoordinatePolynomials.affineHeightImpl S.p a') (t : WittCoordinatePolynomials.elimInr dep → ℕ) :
+    (h : WittCoordinatePolynomials.coordIndexWeight S.p a ≤ WittCoordinatePolynomials.coordIndexWeight S.p a') (t : WittCoordinatePolynomials.elimInr dep → ℕ) :
     S.m.a.G.degreeOfEqMinpoly (S.integralBound (t + a)) * S.h.ϱ (MvPolynomial.monomial a' 1) * S.m.a.G.degreeOfEqMinpoly (S.integralBound t) = 0 := by
   show S.h.ϱ _ ∈ RestrictSupportUnivSpanRightTheory.submoduleInProof_89 _ _
   rw [← sub_add_cancel (S.h.ϱ _) (S.h.μ (MvPolynomial.monomial a' 1))]
   exact add_mem (S.lead a' fun s _ hh f hf => hf.integralBoundEqZero (fun e => (h.trans_lt hh).ne'
-    (congrArg (WittCoordinatePolynomials.affineHeightImpl S.p) (DFunLike.coe_injective e))) t)
+    (congrArg (WittCoordinatePolynomials.coordIndexWeight S.p) (DFunLike.coe_injective e))) t)
     ((S.mvPolynomialMonomial_2 a').integralBoundEqZero (fun e => hNeInProof (DFunLike.coe_injective e)) t)
 private def top : WittCoordinatePolynomials.ProjectiveVarietiesCondition dep :=
   Finsupp.equivFunOnFinite.symm fun β => S.p ^ β.1.2 * S.submoduleInProof_35

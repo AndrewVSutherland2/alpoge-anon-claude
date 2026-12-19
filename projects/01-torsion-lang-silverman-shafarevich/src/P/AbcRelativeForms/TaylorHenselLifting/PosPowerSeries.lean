@@ -179,10 +179,10 @@ theorem posPowerSeries : ArithmeticVariantsCondition_4 := by
   have hq0Impl : (0 : ℝ) < q := by exact_mod_cast hq.pos
   have heightLeFinrank : ∀ s ∈ rangeCoeff_2 (n + 1) g, PowerSeries.coeff 0 s = 0 → s = 0 := fun s hs => (hsbImpl s hs).1
   obtain ⟨a, ha, hy, hyx, hyb, hcz, hcvImpl⟩ := hP L w n g x hg hd heightLeFinrank hx
-  have charZeroSubEqZero := monicEqN hg hd
+  have argumentInProof_395 := monicEqN hg hd
   have hA : a ≠ 0 → ∃ e : ℚ, ¬ q ∣ e.den ∧ w (PowerSeries.coeff 0 a) = (q : ℝ) ^ (-(e : ℝ)) ∧
       w (powerSeriesCoeff a - ρ * e) < 1 := fun ha0 =>
-    ih _ charZeroSubEqZero.1 charZeroSubEqZero.2 (fun s hs => hsbImpl s (sMemAdd_2 hs))
+    ih _ argumentInProof_395.1 argumentInProof_395.2 (fun s hs => hsbImpl s (sMemAdd_2 hs))
       (fun s hs => hscImpl s (sMemAdd_2 hs)) a (ha.resolve_left ha0) ha0
   have hC : ∀ k ≤ n + 1, (hasseDeriv k g).eval a ≠ 0 → ∃ e : ℚ, ¬ q ∣ e.den ∧
       w (PowerSeries.coeff 0 ((hasseDeriv k g).eval a)) = (q : ℝ) ^ (-(e : ℝ)) ∧

@@ -73,7 +73,7 @@ theorem Dv.gramEqDet {F₁ F₂ A₁ A₂ : frameInProof → ℂ} (h₁ : Dv O �
   simp only [Pi.mul_apply, Pi.add_apply]
   linear_combination G₁ R * G₂ R * e R r + A₁ R * G₂ R * primrecGtPair R r + A₂ R * G₁ R * q4Impl R r
 theorem valueEqZero_133 (e : ∀ R, F R = 0) : Dv O θ c P Q F := ⟨1, one_mem _, 0, zero_mem _, primrecGtUnpair_3, by simp [e]⟩
-theorem subGt_31 {θ' : frameInProof → ℂ} (l : subringPadicAlgCl O θ' ≤ subringPadicAlgCl O θ) (gLePow : Q.c₄ ∈ O) (wittVector_6 : θ Q ∈ O)
+theorem subGt_31 {θ' : frameInProof → ℂ} (l : subringPadicAlgCl O θ' ≤ subringPadicAlgCl O θ) (gLePow : Q.c₄ ∈ O) (argumentInProof_524 : θ Q ∈ O)
     (h4 : Dv O θ c P Q fun R => R.c₄ - Q.c₄) (h6Impl : Dv O θ c P Q fun R => R.c₆ - Q.c₆)
     (ht : Dv O θ c P Q fun R => θ' R - θ' Q) (h : F ∈ subringPadicAlgCl O θ') : Dv O θ c P Q fun R => F R - F Q := by
   induction h using Subring.closure_induction with
@@ -84,7 +84,7 @@ theorem subGt_31 {θ' : frameInProof → ℂ} (l : subringPadicAlgCl O θ' ≤ s
   | one => exact valueEqZero_133 (by simp)
   | add _ _ _ _ a b => exact a.gramEqDet b (one_mem _) (one_mem _) (one_mem _) primrecGtUnpair_3 fun R _ => by simp; ring
   | neg _ _ a => exact a.gramEqDet a (neg_mem (one_mem _)) (zero_mem _) (one_mem _) primrecGtUnpair_3 fun R _ => by simp; ring
-  | mul _ _ p q a b => exact a.gramEqDet b (subringSubsetClosureMem_2 (oMembership_19 (l q) gLePow wittVector_6)) (l p) (one_mem _) primrecGtUnpair_3 fun R _ => by simp; ring
+  | mul _ _ p q a b => exact a.gramEqDet b (subringSubsetClosureMem_2 (oMembership_19 (l q) gLePow argumentInProof_524)) (l p) (one_mem _) primrecGtUnpair_3 fun R _ => by simp; ring
 
 theorem mvPolynomialEqTotalDegree (T : Finset frameInProof) (l : frameInProof → Filter frameInProof) (ne : ∀ Q, (l Q).NeBot) (hc : c ∈ subringPadicAlgCl O θ)
     (addBound_2 : ∀ F ∈ subringPadicAlgCl O θ, ∀ Q, Tendsto F (l Q) (𝓝 (F Q))) (ev : ∀ Q ∈ T, ∀ᶠ R in l Q, TwoFamGenSymData R ∧ c R ≠ c Q)

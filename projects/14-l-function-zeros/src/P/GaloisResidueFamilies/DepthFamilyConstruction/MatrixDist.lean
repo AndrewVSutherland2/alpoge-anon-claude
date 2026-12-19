@@ -14,7 +14,7 @@ noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
 namespace ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.HZSqrtPosTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -50,16 +50,16 @@ theorem powBoundInProof_804 (w : PairMemDomUpperData L) {sc : UltrafilterTendsto
 
 theorem derivationLeSqrt (w : PairMemDomUpperData L) (P : Nat.Primes) {n : ℕ} {a : ℕ → ℝ → ℝ≥0} (ha : MeasurableCondition n a)
     (ha1Impl : ∀ j μ, a j μ ≤ 1) {E : MixedSampleSpace → ZMod ((P : ℕ) ^ n)} (hE : IsUniformLocal E) :
-    radius (w.derivationInProof.coneImpl P n a E) ≤ Real.sqrt (n * Real.log ((P : ℕ) : ℝ)) := by
+    radius (w.derivationInProof.localDigitFiltration P n a E) ≤ Real.sqrt (n * Real.log ((P : ℕ) : ℝ)) := by
   by_cases h7 : 7 ≤ (P : ℕ)
   · haveI : Fact (P : ℕ).Prime := ⟨P.2⟩
-    rw [← Real.sqrt_sq (valueNonneg (w.derivationInProof.coneImpl P n a E)), ← matrixEqPow, w.matrixEqCone P h7 ha ha hE]
+    rw [← Real.sqrt_sq (valueNonneg (w.derivationInProof.localDigitFiltration P n a E)), ← matrixEqPow, w.matrixEqCone P h7 ha ha hE]
     refine Real.sqrt_le_sqrt ?_
     have h := logBound_237 (p := (P : ℕ)) (n := n) (B := 1) zero_le_one (a := a)
       (fun j μ => by exact_mod_cast ha1Impl j μ)
     simpa using h
-  · have h0 : w.derivationInProof.coneImpl P n a E = 0 := by
-      unfold ZeroFreeHalfPlane.PairMemDomUpperData.coneImpl
+  · have h0 : w.derivationInProof.localDigitFiltration P n a E = 0 := by
+      unfold ZeroFreeHalfPlane.PairMemDomUpperData.localDigitFiltration
       rw [dif_neg h7]
     rw [h0]
     show dist (0 : (w.A.res P).M.F) 0 ≤ _
@@ -69,10 +69,10 @@ theorem derivationLeSqrt (w : PairMemDomUpperData L) (P : Nat.Primes) {n : ℕ} 
 theorem spanLeCard (w : PairMemDomUpperData L) (P : Nat.Primes) {n : ℕ} {ν : Type} [Fintype ν] [DecidableEq ν]
     (a : ν → ℕ → ℝ → ℝ≥0) (ha : ∀ i, MeasurableCondition n (a i)) (ha1Impl : ∀ i j μ, a i j μ ≤ 1)
     (E : ν → MixedSampleSpace → ZMod ((P : ℕ) ^ n)) (hE : IsUniformLocal fun o i => E i o) :
-    radius (boxSum Finset.univ fun i => w.derivationInProof.coneImpl P n (a i) (E i)) ≤
+    radius (boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P n (a i) (E i)) ≤
       Fintype.card ν * Real.sqrt (n * Real.log ((P : ℕ) : ℝ)) := by
   refine (FrobeniusPrimeWitnesses.CardCoeSetEqSumMapToListTheory.spanLeSum _ _).trans ?_
-  calc ∑ i ∈ Finset.univ, radius (w.derivationInProof.coneImpl P n (a i) (E i))
+  calc ∑ i ∈ Finset.univ, radius (w.derivationInProof.localDigitFiltration P n (a i) (E i))
       ≤ ∑ _i ∈ (Finset.univ : Finset ν), Real.sqrt (n * Real.log ((P : ℕ) : ℝ)) :=
         Finset.sum_le_sum fun i _ => derivationLeSqrt w P (ha i) (ha1Impl i) (evalAddMonoidHomZMod hE i)
     _ = Fintype.card ν * Real.sqrt (n * Real.log ((P : ℕ) : ℝ)) := by simp
@@ -139,7 +139,7 @@ theorem addGtSubmodule_2 (w : PairMemDomUpperData L) {ν : Type} [Fintype ν] {P
   rw [hvImpl, hB]
   exact fun h' => h' rfl
 
-theorem orderLeAbcStatement {T k d c : ℝ} (hT : 100 ≤ T) (hk1Impl : 1 ≤ k) (hPowLeT_2 : k ^ 4 ≤ T) (hd1Impl : 1 ≤ d) (hdc : d ≤ c)
+theorem eight_mul_mul_le_of_pow_le {T k d c : ℝ} (hT : 100 ≤ T) (hk1Impl : 1 ≤ k) (hPowLeT_2 : k ^ 4 ≤ T) (hd1Impl : 1 ≤ d) (hdc : d ≤ c)
     (hAlgebraMapLeT : c ^ 10 ≤ T) : 8 * k * d ≤ T := by
   have hT0Impl : 0 < T := by linarith
   have hc1 : 1 ≤ c := hd1Impl.trans hdc

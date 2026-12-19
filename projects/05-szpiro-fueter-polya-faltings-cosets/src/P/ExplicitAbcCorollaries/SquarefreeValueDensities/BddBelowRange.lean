@@ -207,13 +207,13 @@ theorem bddBelowRange_2 (hS : CardTotientRangeCondition) (hA : FilterTendstoCond
     CastRingHomSeparableCondition_31 := by
   intro hP f η hsep hdegImpl hη hAlgebraMapEqMapPow_2 hUnivGtGood
   obtain ⟨z₀, K, hK⟩ := hB f η hsep hdegImpl hη hAlgebraMapEqMapPow_2 hUnivGtGood
-  have rEqZero : f ≠ 0 := by rintro rfl; simp at hdegImpl
+  have argumentInProof_438 : f ≠ 0 := by rintro rfl; simp at hdegImpl
   have hbdd : BddBelow (Set.range (cardTotient f)) :=
     ⟨0, by rintro _ ⟨z, rfl⟩; exact cardTotientNonneg f z⟩
   have hc := tendsto_atTop_ciInf (antitoneCardTotient hS f) hbdd
   refine ⟨_, hc, ?_⟩
   set c := ⨅ z, cardTotient f z
-  have differentiableOnEqExp : ∀ X : ℕ, 0 ≤ Real.log X / X := fun X =>
+  have argumentInProof_397 : ∀ X : ℕ, 0 ≤ Real.log X / X := fun X =>
     div_nonneg (Real.log_natCast_nonneg X) (Nat.cast_nonneg X)
   have hupImpl : ∀ z X : ℕ, (rangePrime f X : ℝ) * Real.log X / X ≤
       ({p ∈ Finset.range (X + 1) | p.Prime ∧ p % primorialInProof z ∈ linearMapGt f z}.card : ℝ) * Real.log X / X +
@@ -223,7 +223,7 @@ theorem bddBelowRange_2 (hS : CardTotientRangeCondition) (hA : FilterTendstoCond
         ({p ∈ Finset.range (X + 1) | p.Prime ∧ p % primorialInProof z ∈ linearMapGt f z}.card : ℝ) + ((z : ℝ) + 1) := by
       exact_mod_cast finsuppLeCard f z X
     rw [mul_div_assoc, mul_div_assoc, ← add_mul]
-    exact mul_le_mul_of_nonneg_right h (differentiableOnEqExp X)
+    exact mul_le_mul_of_nonneg_right h (argumentInProof_397 X)
   have hlowImpl : ∀ z : ℕ, z₀ ≤ z → ∃ C : ℝ, ∀ X : ℕ, 1 ≤ X →
       ({p ∈ Finset.range (X + 1) | p.Prime ∧ p % primorialInProof z ∈ linearMapGt f z}.card : ℝ) * Real.log X / X -
           (f.roots.toFinset.card : ℝ) * (Real.log X / X) - (Real.sqrt X + 1) * Real.log X / X -
@@ -239,7 +239,7 @@ theorem bddBelowRange_2 (hS : CardTotientRangeCondition) (hA : FilterTendstoCond
           ({p ∈ Finset.range (X + 1) | (p : ℕ).Prime ∧ f.eval ((p : ℕ) : ℤ) ≠ 0 ∧
             ∃ l : ℕ, l.Prime ∧ z < l ∧ (l : ℤ) ^ 2 ∣ f.eval ((p : ℕ) : ℤ)}.card : ℝ) := by
       have h4 := Nat.cast_le (α := ℝ) |>.2 ((rangeLeRangePrime f z X).trans
-        (Nat.add_le_add_right (Nat.add_le_add_left (rangeLeRoots f rEqZero X) _) _))
+        (Nat.add_le_add_right (Nat.add_le_add_left (rangeLeRoots f argumentInProof_438 X) _) _))
       rw [Nat.cast_add, Nat.cast_add] at h4
       exact h4
     have hRangeIdentity_22 := (cardLeSqrt_2 {p ∈ Finset.range (X + 1) | (p : ℕ).Prime ∧ f.eval ((p : ℕ) : ℤ) ≠ 0 ∧

@@ -15,8 +15,8 @@ open ArithmeticProofFramework.ZerosVariant
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.CoeffCondition.InvEqOneDivCardAutEqFinrankTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.CoeffCondition.InvEqOneDivCardAutEqFinrankTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -113,10 +113,10 @@ theorem spanInProof_8 (w : PairMemDomUpperData L) {ι : Type} (s : Finset ι) {N
   simp only [one_smul] at h
   exact PairMemDomUpperData.IsHomogeneousSubalgebraCondition.mono w h hS2 hAlgebraMapEqBy_29 le_rfl
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.CoeffCondition.InvEqOneDivCardAutEqFinrankTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.CoeffCondition.InvEqOneDivCardAutEqFinrankTheory
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.CoeffCondition
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.CoeffCondition
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -206,7 +206,7 @@ theorem cardLeMatrixCondition (cH c₂ : ℕ) : ∃ c₀ : ℕ, ∀ c : ℕ, c�
     have p3Impl : T ^ 5 ≤ T ^ (M * 3) := pow_le_pow_right₀ coefficientNormInProof (by omega)
     rw [hPowMulIdentity]; linarith
   have hPowBound_89 : 1 ≤ X₁ ^ 3 := one_le_pow₀ hLeAddLeftIdentity_4
-  have memComplSingletonIff : (1 : ℝ) ≤ 20 * N₁ := by
+  have argumentInProof_436 : (1 : ℝ) ≤ 20 * N₁ := by
     have : (1 : ℝ) ≤ N₁ := by exact_mod_cast hOneLeIffNeZeroIdentity_5
     linarith
   have hbEq_2 : 0 < 20 * N₁ * (sc₂.T ^ (c₂ + 10))⁻¹ := by positivity
@@ -218,7 +218,7 @@ theorem cardLeMatrixCondition (cH c₂ : ℕ) : ∃ c₀ : ℕ, ∀ c : ℕ, c�
     rw [← div_eq_mul_inv, div_le_one p3Impl]
     linarith
   have hPowEqBy_226 : (20 * N₁ * (sc₂.T ^ (c₂ + 10))⁻¹)⁻¹ ≤ X₂ := by
-    have p1 : (sc₂.T ^ (c₂ + 10))⁻¹ ≤ 20 * N₁ * (sc₂.T ^ (c₂ + 10))⁻¹ := le_mul_of_one_le_left he₀.le memComplSingletonIff
+    have p1 : (sc₂.T ^ (c₂ + 10))⁻¹ ≤ 20 * N₁ * (sc₂.T ^ (c₂ + 10))⁻¹ := le_mul_of_one_le_left he₀.le argumentInProof_436
     exact ((inv_anti₀ he₀ p1).trans hXBound_5).trans hLeSelfPowIdentity_14
   have hValueNeZero_53 : 0 ≤ g.β * X₁ ^ 10 := mul_nonneg (by linarith) (by positivity)
   have hPowEqBy_173 : g.β * X₁ ^ 10 ≤ g.β * X₂ ^ 8 := by
@@ -249,4 +249,4 @@ theorem cardLeMatrixCondition (cH c₂ : ℕ) : ∃ c₀ : ℕ, ∀ c : ℕ, c�
     linarith
   exact PairMemDomUpperData.IsHomogeneousSubalgebraCondition.mono w hout sqrtInProof_24 hRootInProof_5 realInProof_64
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.CoeffCondition
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.CoeffCondition

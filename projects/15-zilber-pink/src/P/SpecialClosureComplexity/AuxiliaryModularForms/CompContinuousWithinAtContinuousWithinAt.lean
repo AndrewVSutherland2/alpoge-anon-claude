@@ -5,7 +5,7 @@ import P.SpecialClosureComplexity.AuxiliaryModularForms.BijNormNorm
 import P.SpecialClosureComplexity.AuxiliaryModularForms.ZeroMemClassCondition
 import P.PureShimuraVarieties.HermitianSymmetricDomains.ConnectedComponentInSubsetReplace
 import P.PureShimuraVarieties.HermitianSymmetricDomains.ContinuousContinuous
-import P.PureShimuraVarieties.HermitianSymmetricDomains.StatementEqProofType2
+import P.PureShimuraVarieties.HermitianSymmetricDomains.IffOfSubMem
 
 set_option autoImplicit false
 noncomputable section

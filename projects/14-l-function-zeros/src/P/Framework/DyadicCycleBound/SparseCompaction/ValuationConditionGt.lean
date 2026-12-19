@@ -1,5 +1,5 @@
 module
-public import P.Framework.DyadicCycleBound.SparseCompaction.ScalarColumnImage
+public import P.Framework.DyadicCycleBound.SparseCompaction.CollisionSet
 public import P.Framework.DyadicCycleBound.SumProductFormulas.StarCastGtConditionMono
 public import P.Framework.DyadicCycleBound.SparseCompaction.Shift
 import P.Framework.DyadicCycleBound.SparseCompaction.DataAt
@@ -84,11 +84,11 @@ private lemma cardLeN {c c' C j κ W q₃ p' a' : ℕ} (hκ : κ ≤ j) (hp' : p
 
 theorem valuationConditionGt : ∃ c, ∀ (T W j κ : ℕ) (Q Kv : Type) [Fintype Q] [Fintype Kv], card Q ≤ W → κ ≤ j →
     2 ^ (T / 2 + 1 + j) ≤ W → W ≤ 2 ^ T →
-    ∃ (Q' : Type) (_ : Fintype Q') (ValuationCondition : (zMod T × Q → F) → Prop) (ν : (zMod T × Q → F) → zMod T × Q → zMod T × Q'),
-      2 ^ κ * card Q' ≤ c * (j + 1) ^ 3 * W ∧ (∀ S, 2 ^ κ * wt S ≤ 2 * W * 2 ^ T → ValuationCondition S) ∧
-      (∀ S, ValuationCondition S → Set.InjOn (ν S) {p | S p = 1}) ∧
+    ∃ (Q' : Type) (_ : Fintype Q') (argumentInProof_520 : (zMod T × Q → F) → Prop) (ν : (zMod T × Q → F) → zMod T × Q → zMod T × Q'),
+      2 ^ κ * card Q' ≤ c * (j + 1) ^ 3 * W ∧ (∀ S, 2 ^ κ * wt S ≤ 2 * W * 2 ^ T → argumentInProof_520 S) ∧
+      (∀ S, argumentInProof_520 S → Set.InjOn (ν S) {p | S p = 1}) ∧
       subalgebraInProof_7 (c * (j + 1) ^ 4 * W * (card Kv + T + 1)) fun x : zMod T → Q ⊕ (Q ⊕ Q') × Kv → F =>
-        adjoinEqTop (ValuationCondition (fun p => x p.1 (.inl p.2)) ∧ ∀ g q k, x g (.inr (.inr q, k)) =
+        adjoinEqTop (argumentInProof_520 (fun p => x p.1 (.inl p.2)) ∧ ∀ g q k, x g (.inr (.inr q, k)) =
           existsMatrixFull (fun p => x p.1 (.inl p.2)) (ν fun p => x p.1 (.inl p.2))
             (fun p => x p.1 (.inr (.inl p.2, k))) (g, q)) := by
   obtain ⟨c, c0, hst⟩ := CompColTheory.dataAt

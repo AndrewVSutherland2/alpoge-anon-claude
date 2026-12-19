@@ -31,8 +31,8 @@ def NumberFieldMvPolynomialCondition_131 (A : ℕ → ℕ) : Prop :=
         (∀ c ∈ s, ∀ b ∈ c.2, (c.1 + b).subringInProof_3 σ) ∧ ∀ (P : G.Point E) (n : ℕ) (z : Fin (r + 1) → F), P.subringInProof_3 σ → n ≠ 0 →
           (n • P).SrcCompatAevalIffTgtData (fun l => algebraMap F E (z l)) → ∃ c ∈ s, P - c.1 ∈ c.2
 
-def CorollariesLogCotangentCondition_29 : Prop := ∀ G G', ClosedConditionDimCondition 1 G G' → CosetListWith G (atSum G) → NumberFieldMvPolynomialCondition_125 G'
+def CorollariesLogCotangentCondition_29 : Prop := ∀ G G', JumpLift 1 G G' → CosetListWith G (atSum G) → NumberFieldMvPolynomialCondition_125 G'
 
-def CorollariesLogCotangentCondition_30 : Prop := ∀ G G', ClosedConditionDimCondition 1 G G' → NumberFieldMvPolynomialCondition_45 G → NumberFieldMvPolynomialCondition_131 G'
+def CorollariesLogCotangentCondition_30 : Prop := ∀ G G', JumpLift 1 G G' → NumberFieldMvPolynomialCondition_45 G → NumberFieldMvPolynomialCondition_131 G'
 
 end Corollaries.LogCotangent

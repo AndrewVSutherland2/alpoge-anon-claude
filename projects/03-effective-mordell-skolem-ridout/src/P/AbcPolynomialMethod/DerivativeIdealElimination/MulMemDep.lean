@@ -1,5 +1,5 @@
 module
-public import P.AbcPolynomialMethod.DerivativeIdealElimination.FactorialConditionCondition
+public import P.AbcPolynomialMethod.DerivativeIdealElimination.PairDep
 public import P.AbcPolynomialMethod.EffectiveSubspaceTheorem.ElimInrDep
 
 @[expose] public section
@@ -25,19 +25,19 @@ private theorem depBound_17 {ι : Type} {p : ℕ} [Fact p.Prime] {K : Type} [Fie
     depIffSupport_3.2 fun a ha => h.trans (depIffSupport_3.1 hQ a ha)))
 
 theorem grpOverIdentity_33 {p : ℕ} [Fact p.Prime] (n : ℕ) (f : MvPolynomial (Fin 2) (ResidueGeometry.PrimeFieldClosure p)) :
-    subfieldInProof_59 p n (grpOver p (arithmeticRoth_2 n) (ResidueGeometry.PrimeFieldClosure p) f) =
+    subfieldInProof_59 p n (grpOver p (pairDep n) (ResidueGeometry.PrimeFieldClosure p) f) =
       grpOver p (fun _ : Fin 3 => n) (ResidueGeometry.PrimeFieldClosure p) (rename Fin.castSucc f) := by
-  have he : (subfieldInProof_59 p n).comp (grpOver p (arithmeticRoth_2 n) (ResidueGeometry.PrimeFieldClosure p)) =
+  have he : (subfieldInProof_59 p n).comp (grpOver p (pairDep n) (ResidueGeometry.PrimeFieldClosure p)) =
       (grpOver p (fun _ : Fin 3 => n) (ResidueGeometry.PrimeFieldClosure p)).comp (rename Fin.castSucc) := by
     refine MvPolynomial.algHom_ext fun i => ?_
     by_cases hn : 0 < n
-    · simp only [AlgHom.comp_apply, grpOver, aeval_X, rename_X, aevalIdentity, WittVector.coeff_mk, arithmeticRoth_2, dif_pos hn, map_pow, subfieldInProof_59]
+    · simp only [AlgHom.comp_apply, grpOver, aeval_X, rename_X, aevalIdentity, WittVector.coeff_mk, pairDep, dif_pos hn, map_pow, subfieldInProof_59]
       exact congrArg (· ^ p ^ (n - 1)) (rename_X _ _)
-    · simp [grpOver, aevalIdentity, WittVector.coeff_mk, arithmeticRoth_2, hn]
+    · simp [grpOver, aevalIdentity, WittVector.coeff_mk, pairDep, hn]
   exact DFunLike.congr_fun he f
 
-theorem submoduleDepMembership_30 {p : ℕ} [Fact p.Prime] {n : ℕ} {ω : Fin 3 → ℝ} {γ : ℝ} {P : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n)}
-    (h : P ∈ submoduleDep p (arithmeticRoth_2 n) (ResidueGeometry.PrimeFieldClosure p) (fun i => ω (Fin.castSucc i)) γ) :
+theorem submoduleDepMembership_30 {p : ℕ} [Fact p.Prime] {n : ℕ} {ω : Fin 3 → ℝ} {γ : ℝ} {P : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n)}
+    (h : P ∈ submoduleDep p (pairDep n) (ResidueGeometry.PrimeFieldClosure p) (fun i => ω (Fin.castSucc i)) γ) :
     subfieldInProof_59 p n P ∈ submoduleDep p (fun _ : Fin 3 => n) (ResidueGeometry.PrimeFieldClosure p) ω γ := by
   exact SigDepTheory.renameMemSubmoduleDep (φ := Fin.castSucc) (fun _ => rfl) h
 

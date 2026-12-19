@@ -20,7 +20,7 @@ theorem hSHD_2 : MvPolynomialTopCondition_154 := by
   obtain ⟨continuousGtFderiv, hD'⟩ := hD n
   refine ⟨(2 * cS + 10) * (continuousGtFderiv + 2) * (cS + 1), (), trivial, ?_⟩
   intro D ι X t boundedContinuousFunctionInProof_3 hn hBC hEx Γ Y B hstabInProof k k₀ κ f u₀ hk₀ hB hT hLe minimalPeriodInProof hBoundedContinuousFunction_3
-  have hdetImpl : |(isKillingDistinct D.L ℤ).det| ≤ (X : ℤ) := by unfold PrimeMatrixCondition at hBC; exact hBC.2.2.2.2.1
+  have hdetImpl : |(killingMatrix D.L ℤ).det| ≤ (X : ℤ) := by unfold PrimeMatrixCondition at hBC; exact hBC.2.2.2.2.1
   have hDrestrict := hD' D X hn boundedContinuousFunctionInProof_3 hdetImpl
   have hSc := hS' D ι X t boundedContinuousFunctionInProof_3 hn hBC hEx Γ Y B hstabInProof
   have hCNotMemAdjoin : cS + 1 ≤ (2 * cS + 10) * (continuousGtFderiv + 2) * (cS + 1) := Nat.le_mul_of_pos_left _ (by positivity)
@@ -74,7 +74,7 @@ theorem hSHD_2 : MvPolynomialTopCondition_154 := by
   have hBZ : (X + Y + (k₀ + k) + (X + Y + 1 + (k₀ + k) + (2 * κ + 2 * cS + 3) + 2) ^ continuousGtFderiv + 2) ^ cS ≤ B :=
     le_trans (powBoundInProof_934 (X + Y) k k₀ κ cS continuousGtFderiv) hB
   obtain ⟨E, hE⟩ : ∃ E : ℝ, E = ((cS : ℝ) + 1) * Real.exp (-((2 * κ + 2 * cS + 3 : ℕ) : ℝ)) := ⟨_, rfl⟩
-  try have hRelativeInequalityAtIdentity := PureShimuraBounds.SizeBounds.RelativeInequalityAt.eq hE
+  try have argumentInProof_314 := PureShimuraBounds.SizeBounds.SizeBoundAt.eq hE
   have subalgebraInProof_4 : 0 ≤ E := by rw [hE]; positivity
   have hnum : Real.exp (-((2 * κ + 2 * cS + 3 : ℕ) : ℝ)) + 2 * E ≤ (2⁻¹ : ℝ) ^ (2 * κ) := by
     rw [hE]; exact expLePow_15 cS κ

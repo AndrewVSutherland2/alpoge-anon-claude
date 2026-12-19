@@ -20,7 +20,7 @@ theorem add {m k : ℕ} {f g : X.K} (hf : X.WittVectorMvPolynomialCondition B m 
     X.WittVectorMvPolynomialCondition B m k (f + g) := by
   intro O b hO hb hi
   obtain ⟨u, hu, hfu, hunit⟩ := hf O b hO hb hi
-  obtain ⟨w, hw, hEvalEqZero, hHf'g⟩ := hg O b hO hb hi
+  obtain ⟨w, hw, argumentInProof_411, hHf'g⟩ := hg O b hO hb hi
   have hxb : X.x b ^ k ≠ 0 := pow_ne_zero _ hb
   rcases O.mem_or_inv_mem (X.addLeCard u / X.addLeCard w) with h | h
   · refine ⟨w, hw, ?_, hHf'g⟩
@@ -28,13 +28,13 @@ theorem add {m k : ℕ} {f g : X.K} (hf : X.WittVectorMvPolynomialCondition B m 
         f / (X.x b ^ k * X.addLeCard u ^ m) * (X.addLeCard u / X.addLeCard w) ^ m := by
       rw [div_pow]; field_simp
     rw [add_div, e]
-    exact O.add_mem _ _ (O.mul_mem _ _ hfu (pow_mem h m)) hEvalEqZero
+    exact O.add_mem _ _ (O.mul_mem _ _ hfu (pow_mem h m)) argumentInProof_411
   · refine ⟨u, hu, ?_, hunit⟩
     have e : g / (X.x b ^ k * X.addLeCard u ^ m) =
         g / (X.x b ^ k * X.addLeCard w ^ m) * (X.addLeCard u / X.addLeCard w)⁻¹ ^ m := by
       rw [inv_div, div_pow]; field_simp
     rw [add_div, e]
-    exact O.add_mem _ _ hfu (O.mul_mem _ _ hEvalEqZero (pow_mem h m))
+    exact O.add_mem _ _ hfu (O.mul_mem _ _ argumentInProof_411 (pow_mem h m))
 
 theorem smul {m k : ℕ} {f : X.K} (c : ℚ) (hf : X.WittVectorMvPolynomialCondition B m k f) :
     X.WittVectorMvPolynomialCondition B m k (c • f) := by

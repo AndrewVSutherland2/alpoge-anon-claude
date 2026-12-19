@@ -2,7 +2,7 @@ import P.MilnorWoodMethod.L2RiemannRoch.SaturationPointCount
 
 noncomputable section
 
-namespace Arithmetic.MilnorWood.CountImpl
+namespace Arithmetic.MilnorWood.L2RiemannRoch
 
 open MeasureTheory Metric Set Filter Topology
 open scoped ENNReal NNReal
@@ -435,4 +435,4 @@ theorem hmonoFiniteDimensional : NormedAddCommGroupInnerProduct_5 := by
     · rintro ⟨i, j, h, rfl⟩
       exact ⟨e.symm i, j, h, rfl⟩
 
-end Arithmetic.MilnorWood.CountImpl
+end Arithmetic.MilnorWood.L2RiemannRoch

@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.DerivativeValuationBounds.RelativeInequalityAt
+import P.TranscendenceValuations.DerivativeValuationBounds.BoundedByJacobianPow
 
 set_option autoImplicit false
 noncomputable section
@@ -11,18 +11,18 @@ theorem princ {A : Type} [CommRing A] [IsDomain A] [UniqueFactorizationMonoid A]
     (h : Function.Injective (χ.comp Polynomial.C)) : ∃ q, ¬ IsUnit q ∧ ∀ p, χ p = 0 → q ∣ p := by
   by_cases b : RingHom.ker χ = ⊥
   · exact ⟨0, not_isUnit_zero, fun p e => by rw [Ideal.mem_bot.1 (b.le e)]⟩
-  obtain ⟨q, m, natDegreeEqEval⟩ := (RingHom.ker_isPrime χ).exists_mem_prime_of_ne_bot b
-  refine ⟨q, natDegreeEqEval.not_isUnit, fun p e => ?_⟩
-  have d : q.natDegree ≠ 0 := fun z => natDegreeEqEval.ne_zero (by
+  obtain ⟨q, m, argumentInProof_493⟩ := (RingHom.ker_isPrime χ).exists_mem_prime_of_ne_bot b
+  refine ⟨q, argumentInProof_493.not_isUnit, fun p e => ?_⟩
+  have d : q.natDegree ≠ 0 := fun z => argumentInProof_493.ne_zero (by
     rw [Polynomial.eq_C_of_natDegree_eq_zero z] at m ⊢
     rw [h (m.trans (map_zero _).symm), map_zero])
-  have pr := natDegreeEqEval.irreducible.isPrimitive d
+  have pr := argumentInProof_493.irreducible.isPrimitive d
   let _ : Algebra (FractionRing A) S := (IsFractionRing.lift h).toAlgebra
   have ev : ∀ p : Polynomial A, Polynomial.aeval (χ Polynomial.X) (p.map (algebraMap A (FractionRing A))) = χ p := fun p => by
     rw [Polynomial.aeval_def, Polynomial.eval₂_map, show (algebraMap (FractionRing A) S).comp (algebraMap A _) = χ.comp Polynomial.C from
       RingHom.ext (IsFractionRing.lift_algebraMap h), ← Polynomial.hom_eval₂, Polynomial.eval₂_C_X]
   refine pr.dvd_of_fraction_map_dvd_fraction_map (K := FractionRing A) (by_contra fun n => ?_)
-  obtain ⟨a, b, c⟩ := (pr.irreducible_iff_irreducible_map_fraction_map (K := FractionRing A)).1 natDegreeEqEval.irreducible |>.coprime_iff_not_dvd.2 n
+  obtain ⟨a, b, c⟩ := (pr.irreducible_iff_irreducible_map_fraction_map (K := FractionRing A)).1 argumentInProof_493.irreducible |>.coprime_iff_not_dvd.2 n
   have := congrArg (Polynomial.aeval (χ Polynomial.X)) c
   rw [map_add, map_mul, map_mul, ev, ev, e, show χ q = 0 from m, mul_zero, mul_zero, add_zero, map_one] at this
   exact zero_ne_one this
@@ -159,7 +159,7 @@ theorem sMemEval (natDegreeBound : UpdateSubringCondition) (fg : IntermediateFie
     (h : ∀ O : ValuationSubring K, Over k O → (∀ j, t j ∈ O) → ∀ l, x l / Y ∈ O) :
     ∃ j₁ : κ, (∀ Q : MvPolynomial {j // j ≠ j₁} k, Q ≠ 0 → O.valuation (aeval (fun j : {j // j ≠ j₁} => t j) Q) = 1) ∧
       ∃ q : MvPolynomial κ k, ¬ IsUnit q ∧ ∀ p, O.valuation (aeval t p) < 1 → q ∣ p := by
-  obtain ⟨A, S, _, _, _, _, ψ, φ, w, inj, mem, z, hw, mapDomainEqDegree⟩ := injectiveGt natDegreeBound fg d
+  obtain ⟨A, S, _, _, _, _, ψ, φ, w, inj, mem, z, hw, argumentInProof_483⟩ := injectiveGt natDegreeBound fg d
   choose a ha using fun l => (mem _).1 (h O (natDegreeBound k K fg σ O u i d).1.2 t0 l)
   choose t' ht using fun j => (mem _).1 (t0 j)
   obtain rfl := funext ht
@@ -167,7 +167,7 @@ theorem sMemEval (natDegreeBound : UpdateSubringCondition) (fg : IntermediateFie
     rw [ha]
     exact h O' o' m l
   have b0Impl : x b ≠ 0 := fun e => by simp [e] at v
-  obtain ⟨j₁, algebraicIndependentElim⟩ := intermediateFieldGt (r := fun j => φ (t' j)) mapDomainEqDegree (by
+  obtain ⟨j₁, algebraicIndependentElim⟩ := intermediateFieldGt (r := fun j => φ (t' j)) argumentInProof_483 (by
       have : Fintype.card κ = Fintype.card σ := by simpa using tb.cardinalMk_eq d.1
       have : 0 < Fintype.card σ := Fintype.card_pos_iff.2 ⟨i⟩
       rw [Fintype.card_subtype_compl, Fintype.card_subtype_eq]

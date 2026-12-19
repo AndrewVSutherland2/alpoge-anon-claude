@@ -33,7 +33,7 @@ theorem matrixIdentity_891 (S S' : Matrix ι ι ℚ) (z : EvalElimCondition S) (
       EvalElimCondition Q' ∧ EvalElimCondition (Q' * isAlgClosedIsLocalRing ι v) ∧ EvalElimCondition ((isAlgClosedIsLocalRing ι w)ᵀ * Q) ∧ (isAlgClosedIsLocalRing ι w)ᵀ * isAlgClosedIsLocalRing ι v = (1 : Matrix ι ι ℚ) := by
   obtain ⟨n, hn, instMaxInProof_2⟩ := valuePos_45 S'
   obtain ⟨s, rfl⟩ : ∃ s, n = s + 1 := ⟨n - 1, by omega⟩
-  obtain ⟨p₁, p₂, q₁, q₂, ⟨z1Impl, z2Impl, powMemAddSubmonoid, finCasesExacts⟩, t1, t2, t3Impl, univPiFinset, ltOfLeOfNeSubAddCancel, powBoundInProof_10, submoduleIffSubalgebra, -, t9⟩ := mulEqInr s
+  obtain ⟨p₁, p₂, q₁, q₂, ⟨z1Impl, z2Impl, powMemAddSubmonoid, finCasesExacts⟩, t1, t2, t3Impl, univPiFinset, argumentInProof_482, powBoundInProof_10, submoduleIffSubalgebra, -, t9⟩ := mulEqInr s
   generalize ((s + 1 : ℕ) : ℚ) = n at instMaxInProof_2 powBoundInProof_10 submoduleIffSubalgebra
   have hi' : S * S' = 1 := mul_eq_one_comm.1 hi
   have a2 : S'ᵀ * S = -1 := by
@@ -46,7 +46,7 @@ theorem matrixIdentity_891 (S S' : Matrix ι ι ℚ) (z : EvalElimCondition S) (
       add_zero, zero_add]
   have d1 : P' * P = 1 := by
     have := d 1
-    rwa [one_kronecker_one, mul_one, mul_one, hi', ← kronecker_add, ltOfLeOfNeSubAddCancel, one_kronecker_one] at this
+    rwa [one_kronecker_one, mul_one, mul_one, hi', ← kronecker_add, argumentInProof_482, one_kronecker_one] at this
   have d2 : P * P' = 1 := mul_eq_one_comm.1 d1
   have e1 : Pᵀ * (S ⊗ₖ (1 : Matrix NormedAddCommGroupNormedSpace_8 NormedAddCommGroupNormedSpace_8 ℚ)) * P = (-1 * (n • S')) ⊗ₖ q₁ + (-1 : Matrix ι ι ℚ) ⊗ₖ (p₁ᵀ * p₂) +
       (1 : Matrix ι ι ℚ) ⊗ₖ (p₂ᵀ * p₁) + S ⊗ₖ (p₂ᵀ * p₂) := by

@@ -26,7 +26,7 @@ open PureShimura.AutomorphicForms (adjoinEqA kroneckerMapEqTrace cardEqT BasisAe
 open PureShimura.AutomorphicForms.P (subalgebraInProof_6 arithmeticActionIdentity arithmeticActionEqEval arithmeticActionMembership castGtMembership mvPolynomialEqSum continuousOnGtFderiv)
 open Z.idealMvPolynomial_2 (subgroupEquiv_2)
 attribute [local irreducible] matrixZMod derivLogDeriv AutomorphicForms.cardEqT Dt.castGt
-theorem existsSubmodule_31 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) (cn : BasisAevalIdentityCondition) (normLeR : ModelClosedConditionCondition) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) {n c₀ c₁ c₂ : ℕ} (_ : c₀ ≤ submoduleInProof_30) (_ : c₁ ≤ submoduleInProof_30) (_ : c₂ ≤ submoduleInProof_30)
+theorem existsSubmodule_31 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) (cn : BasisAevalIdentityCondition) (normLeR : ModelClosedConditionCondition) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) {n c₀ c₁ c₂ : ℕ} (_ : c₀ ≤ submoduleInProof_30) (_ : c₁ ≤ submoduleInProof_30) (_ : c₂ ≤ submoduleInProof_30)
     (nu : PureShimuraBounds.NumberFieldFullCondition.C.algMatrixCondition n c₀) (uniformPoints_6 : PureShimuraBounds.NumberFieldFullCondition.C.algInProof_6 n c₁) (ta : PureShimuraBounds.NumberFieldFullCondition.C.algInProof_5 n c₂) : ∃ c ≤ PureShimuraBounds.A 12 submoduleInProof_30, PureShimuraBounds.NumberFieldFullCondition.C.cardConditionAlg_3 n c := by
   classical
   obtain ⟨p0, nu⟩ := nu

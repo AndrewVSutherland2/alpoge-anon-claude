@@ -1,7 +1,7 @@
 import Mathlib
 import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -59,4 +59,4 @@ end
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

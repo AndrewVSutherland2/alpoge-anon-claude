@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.TensorValuations.LabelSpaceGeometry.CutAndInteriorCoordinates
+public import P.Framework.TensorValuations.LabelSpaceGeometry.CellIndicator
 public import P.Framework.TensorValuations.LiouvilleFlats.DistNonneg
 import P.Framework.TensorValuations.LabelSpaceGeometry.EvalNeTop
 
@@ -52,7 +52,7 @@ private theorem addBound_322 {P : Type} (G : IccMaxData P) (z c p : P) {t η ρ 
 private theorem targetLePow {P : Type} (G : IccMaxData P) {m h : ℕ} {ι : TendstoFinsetSumCondition m → P} {Φ : EuclideanPlane → P}
     {κ η : ℝ} (hm : 2 ≤ m) (hh : 0 < h) (hκ : κ ≤ 1) (hη : 0 < η) (hΦ : DivNatRevTheory.ElimExpCondition G.toTensorValuation Φ)
     (hι : DivNatRevTheory.CondSuccCondition G.toTensorValuation ι Φ κ) :
-    ∑ s : LamDenseIsDenseLamData (2 * m * h), ∑ l, G.d (G.aMemIntermediateField (Φ (withLpToLp_3 s)) (ι (target (oneLeValuation s) l))
+    ∑ s : GridCell (2 * m * h), ∑ l, G.d (G.aMemIntermediateField (Φ (withLpToLp_3 s)) (ι (target (oneLeValuation s) l))
         (1 / (2 * m * h : ℕ))) (Φ (withLpToLp_2 (succCastSucc s l))) ≤
       (4 * (κ + 2 / m + η / 2) + 3 / η * (8 * m * (1 / m ^ 2 + 2 * κ))) * (2 * m * h : ℕ) := by
   have hg : (1 : ℝ) ≤ (2 * m * h : ℕ) := Nat.one_le_cast.2 (Nat.mul_pos (by omega) hh)
@@ -77,9 +77,9 @@ theorem distLeTarget {ε : ℝ} (hε : 0 < ε) : ∀ᶠ m : ℕ in atTop, ∃ κ
       (∀ a a' : EuclideanPlane, (∀ i, |a i| ≤ 2) → (∀ i, |a' i| ≤ 2) →
         G.d (Φ a) (Φ a') ≤ |a 0 - a' 0| + |a 1 - a' 1|) →
       (∀ a : EuclideanPlane, (∀ i, |a i| ≤ 2) → ∀ p, |G.d (Φ a) (ι p) - dist a (withLpToLp p)| ≤ κ) →
-      ∑ s : LamDenseIsDenseLamData (2 * m * h), ∑ l, G.d (G.aMemIntermediateField (Φ (withLpToLp_3 s)) (ι (target (oneLeValuation s) l))
+      ∑ s : GridCell (2 * m * h), ∑ l, G.d (G.aMemIntermediateField (Φ (withLpToLp_3 s)) (ι (target (oneLeValuation s) l))
           (1 / (2 * m * h : ℕ))) (Φ (withLpToLp_2 (succCastSucc s l))) ≤ ε * (2 * m * h : ℕ) ∧
-        ∀ e : mvPolynomialMatrix (2 * m * h), G.d (Φ (withLpToLp_2 (lastInProof e))) (ι (elimCenterInvariant (existsTop e))) ≤ ε := by
+        ∀ e : BoundaryEdge (2 * m * h), G.d (Φ (withLpToLp_2 (lastInProof e))) (ι (elimCenterInvariant (existsTop e))) ≤ ε := by
   filter_upwards [(tendsto_const_div_atTop_nhds_zero_nat (12 + 288 / ε)).eventually
     (gt_mem_nhds (half_pos hε)), eventually_ge_atTop 2] with m hc hm
   have hm' : (2 : ℝ) ≤ m := by exact_mod_cast hm

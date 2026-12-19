@@ -19,7 +19,7 @@ private theorem matrixBound_194 (z : OnePoint (ZMod p) → M.F) (s : OnePoint (Z
   rw [Finset.sum_map] at h
   simpa only [OnePointMeasurableRealToNNRealTheory.invFunEqU, fibZMod] using h
 
-private theorem foldrEqMatrix {X : Type} [MetricSpace X] [RadialMetricAction X] [IsCompleteCAT0 X] {𝒦 : Set X} (spanInProof_19 : SmulBoxMatrixInfixlData 𝒦)
+private theorem foldrEqMatrix {X : Type} [MetricSpace X] [RadialMetricAction X] [IsCompleteCAT0 X] {𝒦 : Set X} (spanInProof_19 : IsPairingAdditiveCone 𝒦)
     {x : X} (hx : x ∈ 𝒦) : ∀ l : List X, (∀ y ∈ l, y ∈ 𝒦) →
       l.foldr (· ⊞₂ ·) 0 ∈ 𝒦 ∧ conePairing x (l.foldr (· ⊞₂ ·) 0) = (l.map (conePairing x)).sum
   | [], _ => ⟨spanInProof_19.zero, by simp⟩
@@ -102,7 +102,7 @@ private theorem valueEqZero_123 (s : OnePoint (PrimeFieldClosure p)) : (0 : Mono
   simpa using submonoidEnd.matrixMatrixIdentityEq (0 : MonotoneCharZeroCondition p M) s 0
 
 private theorem foldrIdentity_13 {ι : Type} (t : Finset ι) (ξ : ι → MonotoneCharZeroCondition p M) (s : OnePoint (PrimeFieldClosure p)) {𝒦 : Set M.F}
-    (spanInProof_19 : SmulBoxMatrixInfixlData 𝒦) (hK : ∀ i ∈ t, (ξ i).ringHomBound s ∈ 𝒦)
+    (spanInProof_19 : IsPairingAdditiveCone 𝒦) (hK : ∀ i ∈ t, (ξ i).ringHomBound s ∈ 𝒦)
     (h : ∀ i ∈ t, ∀ j ∈ t, i ≠ j → conePairing ((ξ i).ringHomBound s) ((ξ j).ringHomBound s) ≤ conePairing (ξ i) (ξ j)) :
     ∀ l : List ι, l.Nodup → (∀ i ∈ l, i ∈ t) →
       ((l.map ξ).foldr (· ⊞₂ ·) 0).ringHomBound s = (l.map fun i => (ξ i).ringHomBound s).foldr (· ⊞₂ ·) 0
@@ -126,7 +126,7 @@ private theorem foldrIdentity_13 {ι : Type} (t : Finset ι) (ξ : ι → Monoto
     exact h a ha i (hl' i hi) fun e => hna (by rw [e]; exact hi)
 
 theorem spanIdentity_71 {ι : Type} (t : Finset ι) (ξ : ι → MonotoneCharZeroCondition p M) (s : OnePoint (PrimeFieldClosure p))
-    (hflatImpl : ∃ 𝒦 : Set M.F, SmulBoxMatrixInfixlData 𝒦 ∧ ∀ i ∈ t, (ξ i).ringHomBound s ∈ 𝒦)
+    (hflatImpl : ∃ 𝒦 : Set M.F, IsPairingAdditiveCone 𝒦 ∧ ∀ i ∈ t, (ξ i).ringHomBound s ∈ 𝒦)
     (h : ∀ i ∈ t, ∀ j ∈ t, i ≠ j → conePairing ((ξ i).ringHomBound s) ((ξ j).ringHomBound s) ≤ conePairing (ξ i) (ξ j)) :
     (boxSum t ξ).ringHomBound s = boxSum t fun i => (ξ i).ringHomBound s := by
   obtain ⟨𝒦, spanInProof_19, hK⟩ := hflatImpl

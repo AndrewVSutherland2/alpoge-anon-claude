@@ -3,7 +3,7 @@ module
 public import P.PrimeDigitModels.GoodRuleTowers.LeShift
 
 namespace ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.ResidueGeometry.Loc
-export _root_.ArithmeticProofFramework.ResidueGeometry.Loc (productSubmodules)
+export _root_.ArithmeticProofFramework.ResidueGeometry.Loc (pi)
 end ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.ResidueGeometry.Loc
 namespace ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.ResidueGeometry.IsAsymptotic
 export _root_.ArithmeticProofFramework.ResidueGeometry.IsAsymptotic (reflImpl)
@@ -23,13 +23,13 @@ open RadialMetricAction
 
 theorem matrixIdentity_183 {K : Type} [Field K] {W : GaussianGeometry K} [W.IsDense] {σ : Type} [Fintype σ]
     {Γ : σ → Type} {Z : ∀ α, MixedSampleSpace → Γ α} (h : MutuallyIndependent Z) {𝒦 : σ → Set W.M.F}
-    (flat : ∀ α, SmulBoxMatrixInfixlData (𝒦 α)) (hN : ∀ α, ∀ x ∈ 𝒦 α, IsPolarToInvariants x ∧ IsFixedByStabilizer (Z α) x) :
-    ∃ ℒ : Set W.M.F, SmulBoxMatrixInfixlData ℒ ∧ (∀ α, 𝒦 α ⊆ ℒ) ∧
+    (flat : ∀ α, IsPairingAdditiveCone (𝒦 α)) (hN : ∀ α, ∀ x ∈ 𝒦 α, IsPolarToInvariants x ∧ IsFixedByStabilizer (Z α) x) :
+    ∃ ℒ : Set W.M.F, IsPairingAdditiveCone ℒ ∧ (∀ α, 𝒦 α ⊆ ℒ) ∧
       (∀ x ∈ ℒ, IsPolarToInvariants x ∧ IsFixedByStabilizer (fun ω α => Z α ω) x) ∧
       ∀ x x' : σ → W.M.F, (∀ α, x α ∈ 𝒦 α) → (∀ α, x' α ∈ 𝒦 α) →
         conePairing (boxSum Finset.univ x) (boxSum Finset.univ x') = ∑ α, conePairing (x α) (x' α) := by
   classical
-  obtain ⟨Z', -, ind⟩ := isRatLeSqrt Unit (Loc.productSubmodules h.1)
+  obtain ⟨Z', -, ind⟩ := isRatLeSqrt Unit (Loc.pi h.1)
   have z₀ : IsFixedByStabilizer Z' (0 : W.M.F) := (submoduleMatrixIsClosed Z').1.zero
   have P := fun {x x' : σ → W.M.F} (hx : ∀ α, x α ∈ 𝒦 α) (hx' : ∀ α, x' α ∈ 𝒦 α) =>
     matrixConditionEqDist h ind.symm (fun α => (flat α).coneGen) hN hx hx' z₀ z₀
@@ -68,7 +68,7 @@ variable [DecidableEq σ] [W.IsDense] (h : ParDisjointSpanSpanData p η Λ) {E :
   (hE : IsUniformLocal fun ω α => E α ω)
 include h hE
 
-theorem spanUnivEqMatrix : ∃ ℒ : Set W.M.F, SmulBoxMatrixInfixlData ℒ ∧ (∀ α a, spanUniv_10 T a (E α) ∈ ℒ) ∧
+theorem spanUnivEqMatrix : ∃ ℒ : Set W.M.F, IsPairingAdditiveCone ℒ ∧ (∀ α a, spanUniv_10 T a (E α) ∈ ℒ) ∧
     (∀ x ∈ ℒ, IsPolarToInvariants x ∧ IsFixedByStabilizer (fun ω α => E α ω) x) ∧
     ∀ a b, conePairing (gramEqDet T E a) (gramEqDet T E b) = ∑ α, conePairing (spanUniv_10 T (fun q => a (α, q)) (E α))
       (spanUniv_10 T (fun q => b (α, q)) (E α)) := by
@@ -163,11 +163,11 @@ private theorem spanGe (hp : 3 ≤ p) (a : σ × Λ × Fin n → ℝ≥0) :
     fun α i => funext fun ω => by
       simp [submoduleZMod_14, natDegreeNeEval, Matrix.one_apply, apply_ite (digitAt p 0 : ZMod (p ^ (m + 1)) → ZMod p),
         ConjMetricSpaceTheory.zModIdentity_8]
-  have isOpenMemTarget := chartImpl (D := D) hE 1 isUnit_one _ hγ (fun α => spanUniv_10 T (fun q => a (α, q)) (E α))
+  have argumentInProof_479 := chartImpl (D := D) hE 1 isUnit_one _ hγ (fun α => spanUniv_10 T (fun q => a (α, q)) (E α))
     (by simpa only [one] using fun α => (matrixConditionSubmoduleMatrix (hU α) h (addMemIcc T (E α) _)).2)
     (by simpa only [one] using fun α => matrixGtIndicatorBase_2 T (hU α) h fun q => a (α, q)) hp
-  simp only [digit] at isOpenMemTarget
-  exact ⟨_, _, hγ, isOpenMemTarget⟩
+  simp only [digit] at argumentInProof_479
+  exact ⟨_, _, hγ, argumentInProof_479⟩
 theorem integrableLeDoubleFactorial (hp : 3 ≤ p) (a : σ × Λ × Fin n → ℝ≥0) : IntegrableDoubleFactorialCondition (gramEqDet T E a) := by
   obtain ⟨Ξ, γ, hγ, hn⟩ := spanGe T h hE hp a
   obtain ⟨𝒦, flat, mem, -⟩ := D.flat (IsDenseHjTheory.zModGt hE)

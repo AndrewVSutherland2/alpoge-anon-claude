@@ -7,7 +7,7 @@ open NumberField Module IntermediateField
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.Field
-open GenusImpl GenusImpl.NormalForms
+open PointedCurveNormalForms PointedCurveNormalForms.NormalForms
 
 theorem NumberFieldFinrankCondition.swapInProof_7 {F K : Type} [Field F] [NumberField F] [Field K] [Algebra F K] {g : ℕ}
     (D : NumberFieldFinrankCondition F K g) {j : K →ₐ[F] F⸨X⸩} (ht : ∃ t, (j t).order = 1) : D.OrderCoeffCondition j ∨ D.swap.OrderCoeffCondition j := by

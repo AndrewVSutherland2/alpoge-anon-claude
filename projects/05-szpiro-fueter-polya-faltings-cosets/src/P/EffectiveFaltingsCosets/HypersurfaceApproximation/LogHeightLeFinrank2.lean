@@ -118,7 +118,7 @@ private theorem subEqZeroEq_2 {τ K L : Type} [CommRing K] [CommRing L] {w : τ 
 end DensGTheory
 
 open DensGTheory GPointConditionCondition_2 in
-theorem logHeightLeFinrank_38 {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : BallEtaleSizedIteratesData G) (hBallMembership_3 : PointCondition_2 G) (hTSubsetIcc : PointSupportMatrixCondition G)
+theorem logHeightLeFinrank_38 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hT : BallEtaleSizedIteratesData G) (hBallMembership_3 : PointCondition_2 G) (hTSubsetIcc : PointSupportMatrixCondition G)
     (hTsubH : CharZeroLamCondition G) (S : UltrafilterTendstoTendstoCharZero) (hΛ : ∀ b, S.ω.Λ b = ∅) {m : ℕ} {θ : S.k} (hS : S.GenCardCondition m θ)
     (K : Type) [Field K] [Algebra S.k K] (o₁ : Fin (S.r + 1)) (ζ : Fin (S.r + 1) → K)
     (hgen : S.ω.IntermediateFieldAdjoinCondition_4 o₁ ζ) {Ω : Type} [Field Ω] [CharZero Ω] [IsAlgClosed Ω] [Algebra S.k Ω]
@@ -351,7 +351,7 @@ theorem logHeightLeFinrank_38 {G : ℕ → ℕ} (hG : ValuationCondition G) (hT 
       (fun q => ((hy q.1).2.2.2.1 q.2).1.mono zModCastHom_3) (fun D hD => hDerivation_14 D fun j l => hD (j, l)) i
     have hExpIdentity_16 : G (G (G^[4] m)) ≤ G^[6] m := by
       rw [← Function.iterate_succ_apply' G 4 m, ← Function.iterate_succ_apply' G 5 m]
-    have hAbcStatementBound : AbcStatement.ht (arithmeticSearchHeights (some (Sum.inr i))) ≤
+    have argumentInProof_213 : AbcStatement.ht (arithmeticSearchHeights (some (Sum.inr i))) ≤
         G (G (G (G^[4] m))) * (1 + ∑ q, AbcStatement.ht (arithmeticSearchHeights (mvPolynomialInProof_12 q))) := by
       refine hT.2.2.2.2.2.2.1 _ F _ (fun q => arithmeticSearchHeights (mvPolynomialInProof_12 q)) _ carrierInProof_21 hDens ?_ ?_
       · obtain ⟨k, hk⟩ := hDens_2
@@ -400,7 +400,7 @@ theorem logHeightLeFinrank_38 {G : ℕ → ℕ} (hG : ValuationCondition G) (hT 
     have hCastNonnegIdentity_48 : 0 ≤ impLieMem := Nat.cast_nonneg _
     have hd0Impl : (0 : ℝ) ≤ d := Nat.cast_nonneg _
     calc logHeight₁ (arithmeticSearchHeights (some (Sum.inr i))) = (d : ℝ) * AbcStatement.ht (arithmeticSearchHeights (some (Sum.inr i))) := hdl _
-      _ ≤ (d : ℝ) * (impLieMem * (1 + ∑ q, AbcStatement.ht (arithmeticSearchHeights (mvPolynomialInProof_12 q)))) := mul_le_mul_of_nonneg_left hAbcStatementBound hd0Impl
+      _ ≤ (d : ℝ) * (impLieMem * (1 + ∑ q, AbcStatement.ht (arithmeticSearchHeights (mvPolynomialInProof_12 q)))) := mul_le_mul_of_nonneg_left argumentInProof_213 hd0Impl
       _ = impLieMem * ((d : ℝ) + (d : ℝ) * ∑ q, AbcStatement.ht (arithmeticSearchHeights (mvPolynomialInProof_12 q))) := by ring
       _ ≤ impLieMem * ((d : ℝ) * L + (G (G^[3] m + d) : ℝ) * L) := by
         refine mul_le_mul_of_nonneg_left (add_le_add ?_ hY) hCastNonnegIdentity_48

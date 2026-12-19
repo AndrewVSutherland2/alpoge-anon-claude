@@ -44,20 +44,20 @@ variable {K L E : Type} [Field K] [Field L] [Field E] [Algebra K L] [Algebra K E
 theorem up {H : ℝ} {x : L} (h : DerivationMvPolynomialCondition H x) (f : L →+* E) : DerivationMvPolynomialCondition H (f x) :=
   ⟨h.1.map f.toIntAlgHom, fun ι => h.2 (ι.comp f)⟩
 
-theorem aevalEquivEqMinpoly (submoduleInProof_8 : AevalCondition_4) (f : L →ₐ[K] E) (w : Matrix (Fin N) (Fin N) L) (F : LieSubmoduleSubmoduleCondition_2 s N K) :
+theorem aevalEquivEqMinpoly (argumentInProof_510 : AevalCondition_4) (f : L →ₐ[K] E) (w : Matrix (Fin N) (Fin N) L) (F : LieSubmoduleSubmoduleCondition_2 s N K) :
     map (f : L →+* E) (aevalInProof w (map (algebraMap K L) F)) = aevalInProof (w.map (f : L →+* E)) (map (algebraMap K E) F) := by
-  rw [((submoduleInProof_8 s N L _).2.2.2.2.2.1 E _).1, map_map, f.comp_algebraMap]
+  rw [((argumentInProof_510 s N L _).2.2.2.2.2.1 E _).1, map_map, f.comp_algebraMap]
 
-theorem cardIdentityEqZero (submoduleInProof_8 : AevalCondition_4) (ι τ : L →ₐ[K] E) (h : GL (Fin N) L) (F : LieSubmoduleSubmoduleCondition_2 s N K) {H B : ℝ} (h1 : 1 ≤ H)
+theorem cardIdentityEqZero (argumentInProof_510 : AevalCondition_4) (ι τ : L →ₐ[K] E) (h : GL (Fin N) L) (F : LieSubmoduleSubmoduleCondition_2 s N K) {H B : ℝ} (h1 : 1 ≤ H)
     (hT : ∀ α, DerivationMvPolynomialCondition H ((aevalInProof h.val (map (algebraMap K L) F)).coeff α))
     (z : ∀ g : GL (Fin N) E, (∀ α, CardNatAbsCondition H ((map (ι : L →+* E) (aevalInProof h.val (map (algebraMap K L) F))).coeff α) ∧
       CardNatAbsCondition H ((aevalInProof g.val (map (ι : L →+* E) (aevalInProof h.val (map (algebraMap K L) F)))).coeff α)) → ∀ i j, CardNatAbsCondition B (g.val i j))
     (i j : Fin N) : CardNatAbsCondition B (∑ k, ι ((h⁻¹).val i k) * τ (h.val k j)) := by
-  have e1 := NsmulGeneralLinearGroupTheory.aevalIdentity_201 submoduleInProof_8 (Matrix.GeneralLinearGroup.map (ι : L →+* E) h) (h.val.map (τ : L →+* E)) (map (algebraMap K E) F)
-  rw [← aevalEquivEqMinpoly submoduleInProof_8 τ] at e1
+  have e1 := NsmulGeneralLinearGroupTheory.aevalIdentity_201 argumentInProof_510 (Matrix.GeneralLinearGroup.map (ι : L →+* E) h) (h.val.map (τ : L →+* E)) (map (algebraMap K E) F)
+  rw [← aevalEquivEqMinpoly argumentInProof_510 τ] at e1
   have e2 : aevalInProof ((Matrix.GeneralLinearGroup.map (ι : L →+* E) h)⁻¹ * Matrix.GeneralLinearGroup.map (τ : L →+* E) h).val
       (map (ι : L →+* E) (aevalInProof h.val (map (algebraMap K L) F))) = map (τ : L →+* E) (aevalInProof h.val (map (algebraMap K L) F)) := by
-    rw [aevalEquivEqMinpoly submoduleInProof_8 ι]
+    rw [aevalEquivEqMinpoly argumentInProof_510 ι]
     exact e1
   exact z ((Matrix.GeneralLinearGroup.map (ι : L →+* E) h)⁻¹ * Matrix.GeneralLinearGroup.map (τ : L →+* E) h) (fun α => by
     rw [e2, coeff_map, coeff_map]

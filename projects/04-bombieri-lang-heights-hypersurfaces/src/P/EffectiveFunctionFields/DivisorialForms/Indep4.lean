@@ -83,12 +83,12 @@ theorem mulIffValuation {K : Type} [Field K] (O : ValuationSubring K) {x y : K} 
 
 variable {G : ℕ → ℕ}
 
-theorem algOfSizeENNReal_2 (hG : Arithmetic.V.EffectiveForm.ValuationCondition G) (hL : SizeCalculus.ModelCondition G) {n s : ℕ} (X : submoduleInProof_4 n)
+theorem algOfSizeENNReal_2 (hG : Arithmetic.V.EffectiveForm.IsGrowthFunction G) (hL : SizeCalculus.ModelCondition G) {n s : ℕ} (X : submoduleInProof_4 n)
     (hn : n ≤ s) (u : Fin n → X.K) (hu : ∀ i, AlgOfSize (G s) X.τ (u i)) :
     AlgOfSize (G^[4] s) X.τ (eNNReal_2 X.D u) := by
   obtain ⟨phiInProof_4, hR, -, -, -, -, -, hD, -⟩ := hL
   have h2 : 2 ≤ G s := le_trans (Nat.le_add_left 2 s) (hG.addBound_4 s)
-  have hn1 : n ≤ G s := hn.trans (hG.valuationStrictBound_2 s).le
+  have hn1 : n ≤ G s := hn.trans (hG.lt_apply s).le
   have hc : ∀ j i, AlgOfSize (G s) X.τ (X.D j (X.τ i)) := by
     intro j i
     rw [show X.D j (X.τ i) = if j = i then 1 else 0 from X.dual j i]
@@ -105,7 +105,7 @@ theorem algOfSizeENNReal_2 (hG : Arithmetic.V.EffectiveForm.ValuationCondition G
       (algOfSize (le_refl _) h1)).2.1
     rw [div_eq_mul_inv]
     exact h2
-  have hn3 : n ≤ G (G (G s)) := hn.trans (hG.bLePow 3 s)
+  have hn3 : n ≤ G (G (G s)) := hn.trans (hG.le_iterate 3 s)
   exact (hR (indepInProof_4 X) (G (G (G s))) (Fin n)).2 (Matrix.of fun a i => X.D a (u i) / u i)
     (by simpa using hn3) (fun a i => hNormLeX a i)
 
@@ -116,7 +116,7 @@ theorem monoMemIff : LiftCondition_158 := by
   have mono := @monoMemIff.algOfSize
   have mem_iff := @monoMemIff.mulIffValuation
   intro G G' hGG' hL hC hAlgebraMapIdentity_8 ratFuncRatFunc s n m N r X e t b hspImpl he ht hm hb
-  have hG : Arithmetic.V.EffectiveForm.ValuationCondition G := hGG'.1
+  have hG : Arithmetic.V.EffectiveForm.IsGrowthFunction G := hGG'.1
   obtain ⟨phiInProof_4, hR, -⟩ := id hL
   have hn : n ≤ s := hspImpl.2.1
   have h2 : 2 ≤ G s := le_trans (Nat.le_add_left 2 s) (hG.addBound_4 s)
@@ -125,14 +125,14 @@ theorem monoMemIff : LiftCondition_158 := by
     push_neg at hb
     exact hb
   obtain ⟨hfin, hcard⟩ := hC (monoMemIff.indepInProof_4 X) (G s)
-    (by show Fintype.card (Fin n) ≤ _; simpa using hn.trans (hG.valuationStrictBound_2 s).le)
+    (by show Fintype.card (Fin n) ≤ _; simpa using hn.trans (hG.lt_apply s).le)
   obtain ⟨frameInProof, hLinearIndependentGt, hFrame_83⟩ : ∃ frameInProof : Finset (Fin n → X.K),
       (∀ u, u ∈ frameInProof ↔ ∀ i, AlgOfSize (G s) X.τ (u i)) ∧ frameInProof.card ≤ G^[3] s := by
     refine ⟨Fintype.piFinset fun _ => hfin.toFinset, fun u => ?_, ?_⟩
     · simp only [Fintype.mem_piFinset, Set.Finite.mem_toFinset]
       rfl
     · rw [Fintype.card_piFinset_const, ← Set.ncard_eq_toFinset_card _ hfin]
-      exact hG.derivIdealSheafIterate_pow_le (i := 2) hcard (hn.trans (hG.bLePow 2 s))
+      exact hG.pow_le_iterate_succ (i := 2) hcard (hn.trans (hG.le_iterate 2 s))
   have tendstoAtTop_25 : ∀ i, AlgOfSize (G s) X.τ (X.τ i) := fun i =>
     monoMemIff.algOfSizeOfDigitsFin h2 i
   have hFrameIdentity_11 : X.τ ∈ frameInProof := (hLinearIndependentGt _).2 tendstoAtTop_25
@@ -153,7 +153,7 @@ theorem monoMemIff : LiftCondition_158 := by
         (boundedDegree_2 (Fin 1) PUnit 1 1 (MvPolynomial.X 0) (MvPolynomial.X 0)).2.2.2.2.2.2.2.1
         ((boundedDegree_2 (Fin 1) PUnit 1 1 (MvPolynomial.X 0) (MvPolynomial.X 0)).2.2.1 0) m
       exact (boundedDegree_2 (Fin 1) PUnit _ _ (MvPolynomial.X 0 ^ m) 0).1
-        (by rw [mul_one]; exact hm.trans (hG.bLePow 4 s)) h1
+        (by rw [mul_one]; exact hm.trans (hG.le_iterate 4 s)) h1
     have h1 : Bounded (G^[4] s) (1 : MvPolynomial (Fin 1) ℤ) := by
       have := (boundedDegree_2 (Fin 1) PUnit (G^[4] s) 0 0 0).2.2.2.1 1 (Nat.one_le_two_pow)
       simpa using this
@@ -190,24 +190,24 @@ theorem monoMemIff : LiftCondition_158 := by
     refine ⟨?_, fun k => ?_⟩
     · rw [Fintype.card_sum, Fintype.card_sum, Fintype.card_coe, Fintype.card_fin,
         Fintype.card_fin]
-      have hnr : n + r ≤ G^[1] s := hG.add_memInProof (i := 0) hn ht.1
-      exact hG.up (hG.add_memInProof (i := 3) hFrame_83 (hG.up hnr (by norm_num))) (by norm_num)
+      have hnr : n + r ≤ G^[1] s := hG.add_le_iterate_succ (i := 0) hn ht.1
+      exact hG.up (hG.add_le_iterate_succ (i := 3) hFrame_83 (hG.up hnr (by norm_num))) (by norm_num)
     · show AlgOfSize _ X.τ (wf (eqv.symm k))
       rcases eqv.symm k with u | i | j
       · have h1 := monoMemIff.algOfSizeENNReal_2 hG hL X hn u.1 ((hLinearIndependentGt _).1 u.2)
         have h2' := (phiInProof_4 (monoMemIff.indepInProof_4 X) (G^[4] s) J J hJs hJs).2.2.2.1
         exact (phiInProof_4 (monoMemIff.indepInProof_4 X) (G^[5] s) _ _
-          (mono (hG.powLeSize (by norm_num) le_rfl) h1) h2').2.1
+          (mono (hG.iterate_mono (by norm_num) le_rfl) h1) h2').2.1
       · have h2' := (phiInProof_4 (monoMemIff.indepInProof_4 X) (G s) _ _ (tendstoAtTop_25 i) (tendstoAtTop_25 i)).2.2.2.1
         show AlgOfSize _ X.τ (if X.τ i ∈ valuationSubringRatFunc_4 then X.τ i else (X.τ i)⁻¹)
         split_ifs
-        · exact mono (hG.powLeSize (i := 1) (by norm_num) le_rfl) (tendstoAtTop_25 i)
-        · exact mono (hG.powLeSize (i := 2) (by norm_num) le_rfl) h2'
-      · exact mono (hG.bLePow 6 s) (ht.2 j)
+        · exact mono (hG.iterate_mono (i := 1) (by norm_num) le_rfl) (tendstoAtTop_25 i)
+        · exact mono (hG.iterate_mono (i := 2) (by norm_num) le_rfl) h2'
+      · exact mono (hG.le_iterate 6 s) (ht.2 j)
   have hPowEqBy_500 : IndexMatrixCondition (G^[6] s) X.τ := by
     obtain ⟨k, hk, w', hw', hgen'⟩ := hspImpl.2.2
-    exact ⟨hspImpl.1, hn.trans (hG.bLePow 6 s), k, hk.trans (hG.bLePow 6 s), w',
-      fun l => mono (hG.bLePow 6 s) (hw' l), hgen'⟩
+    exact ⟨hspImpl.1, hn.trans (hG.le_iterate 6 s), k, hk.trans (hG.le_iterate 6 s), w',
+      fun l => mono (hG.le_iterate 6 s) (hw' l), hgen'⟩
   have hbl : b * (J ^ m)⁻¹ ∉ valuationSubringRatFunc_4 := fun h =>
     hIsDivisorial u₀ ((mem_iff valuationSubringRatFunc_4 (pow_ne_zero _ hJ0Impl)).1 h |>.trans_eq (map_pow _ _ _))
   obtain ⟨O', finsuppSingle_53, hcont', hbl'⟩ :=

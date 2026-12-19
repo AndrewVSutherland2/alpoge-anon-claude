@@ -72,7 +72,7 @@ omit [Fintype ι] [DecidableEq ι] in
 private theorem locGt_3 {σ : Type} [Finite σ] (Z : σ → submoduleInProof_63) (hZImpl : ∀ α, Loc (Z α))
     (f : (σ → ℤ) → ℤ) : Loc fun ω => f fun α => Z α ω :=
   have := Fintype.ofFinite σ
-  (ResidueGeometry.Loc.productSubmodules hZImpl).comp f
+  (ResidueGeometry.Loc.pi hZImpl).comp f
 
 omit [Fintype ι] [DecidableEq ι] in
 private theorem finrankIdentityIdentity_14 (z : ι → ℤ) (E : matrixInProof_2 dep → submoduleInProof_63) (α : matrixInProof_2 dep) (ω : MixedSampleSpace) :
@@ -85,7 +85,7 @@ private theorem depIdentity_6 (z : ι → ℤ) (E : matrixInProof_2 dep → subm
   funext₂ (finrankIdentityIdentity_14 z E)
 
 omit [Fintype ι] [DecidableEq ι] in
-private theorem submoduleEqFinrankIdentity (g : subgroupEquiv) (z : ι → ℤ) (E : matrixInProof_2 dep → submoduleInProof_63) :
+private theorem submoduleEqFinrankIdentity (g : mixedRenamingGroup) (z : ι → ℤ) (E : matrixInProof_2 dep → submoduleInProof_63) :
     submoduleInProof_91 g (G.finrankIdentity dep z E) = G.finrankIdentity dep z (submoduleInProof_91 g E) := by
   funext α
   rcases α with ⟨β, _ | _⟩ <;> rfl
@@ -96,8 +96,8 @@ variable {R : DepSubmoduleDisjointSpanDepData K dep τ} {q : Nat.Primes} {m : �
 theorem fieldIdentityDep (h : K.AddBoundPowBoundLevelLamLevelData) (hs : DepCardDepData K dep τ) (hg : ValuationCondition_4 R q m) :
     DepMatrixCondition_5 K q (R.iffLinearIndependentSubmodule q m) R.fieldIdentity (depInProof_35 K dep ∘ matrixDep_6 K dep τ) := by
   intro N s t y hN hst hy
-  have differentiableOnEqExp := Real.log_natCast_nonneg (q : ℕ)
-  have hℓ : 0 ≤ (m : ℝ) * Real.log (q : ℕ) := mul_nonneg m.cast_nonneg differentiableOnEqExp
+  have argumentInProof_397 := Real.log_natCast_nonneg (q : ℕ)
+  have hℓ : 0 ≤ (m : ℝ) * Real.log (q : ℕ) := mul_nonneg m.cast_nonneg argumentInProof_397
   have hLe_97 : (m : ℝ) * Real.log (q : ℕ) ≤ K.levelInProof_2 := hg.hi.trans (by linarith [h.powLeLog.1])
   obtain ⟨a, hDep_11, hDst_2, hDep_12, hDst_3⟩ :=
     levelIdentity h hs N s t (m * Real.log (q : ℕ)) hst hg.lo
@@ -117,7 +117,7 @@ theorem fieldIdentityDep (h : K.AddBoundPowBoundLevelLamLevelData) (hs : DepCard
     (Real.sqrt_nonneg _) (levelLeLevelLam_2 h hs) (dstInProof := SubalgebraDifferentiableOnCondition.extIffInProof
         K.level a 0)
     (Real.sqrt_nonneg _) hDep_12
-  have := mul_le_mul_of_nonneg_left hDistLeIdeal differentiableOnEqExp
+  have := mul_le_mul_of_nonneg_left hDistLeIdeal argumentInProof_397
   have := mul_le_mul_of_nonneg_left (neg_le_sub_iff_le_add.1 hip) hℓ
   unfold DepSubmoduleDisjointSpanDepData.iffLinearIndependentSubmodule
   linarith

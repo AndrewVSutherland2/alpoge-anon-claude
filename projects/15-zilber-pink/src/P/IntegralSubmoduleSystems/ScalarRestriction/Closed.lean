@@ -2,7 +2,7 @@ module
 public import P.IntegralSubmoduleSystems.ScalarRestriction.SublatticeSubEqENNReal
 public import P.IntegralSubmoduleSystems.ScalarRestriction.ExistsSublatticeSub
 public import P.IntegralSubmoduleSystems.ScalarRestriction.TendstoGtRel
-public import P.IntegralSubmoduleSystems.ScalarRestriction.SublatticeSubMembership
+public import P.IntegralSubmoduleSystems.ScalarRestriction.DirectSumIdentity28
 public import P.IntegralSubmoduleSystems.ScalarRestriction.InfMemSubringClosureEq
 public import P.IntegralSubmoduleSystems.ScalarRestriction.CardIdentity
 
@@ -25,9 +25,9 @@ def closedInProof_24 (hf : 0 < f) (isoInProof_2 : ClosedBasisSubIsoData T ω f) 
   L := sublatticeSub_2 isoInProof_2 B
   pow_mem := sublatticeSubMembership_2
   fin := relDistinct_29 hf
-  inf_comap_mem := comapSubmoduleMembership_5
+  inf_comap_mem := comapMembership_5
   map_sup_mem := hASublatticeSubMem
-  map_mem' t s h := by classical exact comapSubmoduleMembership_4 t s h
+  map_mem' t s h := by classical exact comapMembership_4 t s h
   directSum_mem := sublatticeSubMembership_7
   closed A A' hA h := tendstoRelMem hf A A' hA h
   shift := sublatticeSub_4 isoInProof_2 B
@@ -39,13 +39,13 @@ def closedInProof_24 (hf : 0 < f) (isoInProof_2 : ClosedBasisSubIsoData T ω f) 
     rw [injectiveSublatticeSubEq _ (sublatticeSubMembership_15 t _ A.2.1) A'.2.1, injectiveCastEqEq _ t A.2.1]
   shift_inf_comap s {ι κ} _ _ t A A' := by
     change subInProof_43 isoInProof_2 (-s) (A.1 ⊓ A'.1.comap t) = subInProof_43 isoInProof_2 (-s) A.1 ⊓ (subInProof_43 isoInProof_2 (-s) A'.1).comap t
-    exact comapSubmoduleIdentity_70 _ t A.2.1 A'.2.1
+    exact comapIdentity_70 _ t A.2.1 A'.2.1
   shift_map_and_comap r {ι κ} _ _ _ t s h A := by
     classical
-    exact ⟨injectiveCastEqEq _ t A.2.1, comapSubmoduleIdentity_83 _ h A.2.1⟩
+    exact ⟨injectiveCastEqEq _ t A.2.1, comapIdentity_83 _ h A.2.1⟩
   shift_directSum r {ι κ} _ _ A A' := by
     change subInProof_43 isoInProof_2 (-r) (A.1.directSum A'.1) = (subInProof_43 isoInProof_2 (-r) A.1).directSum (subInProof_43 isoInProof_2 (-r) A'.1)
-    exact directSumSubmodulesIdentity_18 _ A.2.1 A'.2.1
+    exact directSumIdentity_18 _ A.2.1 A'.2.1
   C := sublatticeSub isoInProof_2 B
   L_le_C := sublatticeSubBound
   bot_mem' _ _ := subMemSublatticeSub
@@ -99,7 +99,7 @@ theorem isoIdentity_5 (r : ℝ) (t : Matrix κ' κ O) {S : isoInProof_2.Q.toSubm
       subInProof_43 isoInProof_2 r S ⊓ isoInProof_2.iso κ (((isoInProof_2.iso κ').symm (subInProof_43 isoInProof_2 r S')).comap t) := by
   apply (isoInProof_2.J κ).injective
   rw [sIdentityEq_3 (sublatticeSubMembership_9 t S hS S' hS'), isoInProof_2.leAntisymmLeInfEq, isoInProof_2.leAntisymmLeInfEq, isoIdentity_2, isoIdentity_2, sIdentityEq_3 hS, sIdentityEq_3 hS']
-  exact ClosedSubmoduleSystem.comapSubmoduleIdentity_8 _ _ hS.1 hS'.1
+  exact ClosedSubmoduleSystem.comapIdentity_8 _ _ hS.1 hS'.1
 
 theorem isoBound (t : Matrix κ' κ O) :
     isoInProof_2.iso κ' (((isoInProof_2.iso κ).symm ((isoInProof_2.subInProof_41 B).pow κ)).map t) ≤ (isoInProof_2.subInProof_41 B).pow κ' := by

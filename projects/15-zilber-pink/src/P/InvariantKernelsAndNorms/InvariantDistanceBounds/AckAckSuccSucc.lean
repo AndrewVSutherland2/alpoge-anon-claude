@@ -25,8 +25,8 @@ variable [Sc] {c x : ℝ} {k R : ℕ}
 omit [Sc] in
 theorem lo (h : 0 < x) (l : x⁻¹ ≤ SiegelOptimalBounds.E k R) : (idealMvPolynomial_2 x).p (A k R) := (abs_of_pos (inv_pos.2 h)).trans_le (l.trans (Nat.cast_le.2 (ContainsSpecialLinearCharZero k R)))
 theorem s4Impl (o : SiegelModularVarieties.mvPolynomialInProof_18) (g : ℕ) (h : 0 < c) : matrixInProof_7 ((subringInProof_5 g).depGt (idealMvPolynomial_2 c)) 4 idealMvPolynomial_2 (valuationLePow fun _ : True => o g c h) :=
-  .langSilvermanConjectureArithmetic (j := 2) (o g c h) fun R b s => (SiegelModularVarieties.cardFactorial_3 g c h R b s.1 ((le_abs_self _).trans s.2)).imp fun _ t => ⟨lo t.2.1 t.1, t.2⟩
+  .of_A_bound (j := 2) (o g c h) fun R b s => (SiegelModularVarieties.cardFactorial_3 g c h R b s.1 ((le_abs_self _).trans s.2)).imp fun _ t => ⟨lo t.2.1 t.1, t.2⟩
 theorem intermediateFieldBound (o : SiegelModularVarieties.matrixInProof_59) (g : ℕ) (h : 0 < c) : matrixInProof_7 ((subringInProof_5 (g + g)).depGt (idealMvPolynomial_2 c)) 3 idealMvPolynomial_2 (valuationLePow fun _ : True => o (SiegelModularVarieties.idealMvPowerSeries_2 g) c h) :=
-  .langSilvermanConjectureArithmetic (j := 1) (o _ c h) fun R b s => (SiegelModularVarieties.cardFactorial_6 (SiegelModularVarieties.idealMvPowerSeries_2 g) c h R b (le_trans (by simp) s.1) ((le_abs_self _).trans s.2)).imp
+  .of_A_bound (j := 1) (o _ c h) fun R b s => (SiegelModularVarieties.cardFactorial_6 (SiegelModularVarieties.idealMvPowerSeries_2 g) c h R b (le_trans (by simp) s.1) ((le_abs_self _).trans s.2)).imp
     fun _ t => ⟨lo t.2.1 t.1, t.2⟩
 end PureShimuraBounds.SizeBounds.TotalDegreeCRawTheory

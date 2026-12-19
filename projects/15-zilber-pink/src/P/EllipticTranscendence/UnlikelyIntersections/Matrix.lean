@@ -621,8 +621,8 @@ theorem haveIFiniteDimensional_5 {L K : Type} [Field L] [Field K] [Algebra L K]
   exact Module.Finite.equiv
     ((IntermediateField.equivOfEq hT).trans IntermediateField.topEquiv).toLinearEquiv
 
-theorem isAlgebraicInProof_138 {C K : Type} [Field C] [Field K] [Algebra C K] {zilberPinkHeightsIdentity : IntermediateField C K}
-    (E1Impl : IntermediateField C K) (L' : IntermediateField zilberPinkHeightsIdentity K) (hle : ∀ y ∈ E1Impl, y ∈ L')
+theorem isAlgebraicInProof_138 {C K : Type} [Field C] [Field K] [Algebra C K] {argumentInProof_168 : IntermediateField C K}
+    (E1Impl : IntermediateField C K) (L' : IntermediateField argumentInProof_168 K) (hle : ∀ y ∈ E1Impl, y ∈ L')
     [Algebra.IsAlgebraic E1Impl K] : Algebra.IsAlgebraic L' K := by
   let f : E1Impl →+* L' :=
     { toFun := fun y => ⟨y.1, hle y.1 y.2⟩
@@ -638,8 +638,8 @@ theorem isAlgebraicInProof_138 {C K : Type} [Field C] [Field K] [Algebra C K] {z
 theorem transcendentalInclusion {C K : Type} [Field C] [Field K] [Algebra C K]
     (hfg : (⊤ : IntermediateField C K).FG) (A : Set K) (hA : AlgebraicIndepOn C id A) (x : K)
     (hx : x ∈ A) :
-    ∃ zilberPinkHeightsIdentity : IntermediateField C K, A \ {x} ⊆ zilberPinkHeightsIdentity ∧ Transcendental zilberPinkHeightsIdentity x ∧
-      Module.Finite (IntermediateField.adjoin zilberPinkHeightsIdentity {x}) K ∧ (⊤ : IntermediateField zilberPinkHeightsIdentity K).FG := by
+    ∃ argumentInProof_168 : IntermediateField C K, A \ {x} ⊆ argumentInProof_168 ∧ Transcendental argumentInProof_168 x ∧
+      Module.Finite (IntermediateField.adjoin argumentInProof_168 {x}) K ∧ (⊤ : IntermediateField argumentInProof_168 K).FG := by
   obtain ⟨B, hAB, hB⟩ := exists_isTranscendenceBasis_superset hA
   have hxB : x ∈ B := hAB hx
   refine ⟨IntermediateField.adjoin C (B \ {x}), ?_, ?_, ?_, intermediateFieldInProof_116 hfg⟩
@@ -653,8 +653,8 @@ theorem transcendentalInclusion {C K : Type} [Field C] [Field K] [Algebra C K]
       · rintro ⟨hyBImpl, hyx⟩; exact ⟨⟨y, hyBImpl⟩, hyx, rfl⟩
     rw [hsetImpl] at h1
     exact h1
-  · set zilberPinkHeightsIdentity := IntermediateField.adjoin C (B \ {x})
-    set L' := IntermediateField.adjoin zilberPinkHeightsIdentity ({x} : Set K)
+  · set argumentInProof_168 := IntermediateField.adjoin C (B \ {x})
+    set L' := IntermediateField.adjoin argumentInProof_168 ({x} : Set K)
     haveI : Algebra.IsAlgebraic (IntermediateField.adjoin C B) K := by
       have := hB.isAlgebraic_field
       rwa [Subtype.range_coe] at this
@@ -665,19 +665,19 @@ theorem transcendentalInclusion {C K : Type} [Field C] [Field K] [Algebra C K]
         exact IntermediateField.adjoin.mono C _ _ (Set.subset_sdiff_union _ _) hy
       exact this
     haveI := isAlgebraicInProof_138 (IntermediateField.adjoin C B) L' hle
-    exact haveIFiniteDimensional_5 (intermediateFieldInProof_116 (L := L') (intermediateFieldInProof_116 (L := zilberPinkHeightsIdentity) hfg)) inferInstance
+    exact haveIFiniteDimensional_5 (intermediateFieldInProof_116 (L := L') (intermediateFieldInProof_116 (L := argumentInProof_168) hfg)) inferInstance
 
 theorem existsIntermediateFieldCharZero (h1a : CharZeroIntermediateFieldCondition_34) {C K : Type} [Field C] [Field K] [CharZero K] [Algebra C K]
     (hfg : (⊤ : IntermediateField C K).FG) (A : Set K) (hA : AlgebraicIndepOn C id A) (x : K)
     (hx : x ∈ A) (h0 : x ≠ 0) (h1 : x ≠ 1) :
-    ∃ (zilberPinkHeightsIdentity : IntermediateField C K) (_ : CharZero zilberPinkHeightsIdentity) (ddImpl : Derivation zilberPinkHeightsIdentity K K),
+    ∃ (argumentInProof_168 : IntermediateField C K) (_ : CharZero argumentInProof_168) (ddImpl : Derivation argumentInProof_168 K K),
       (∀ y ∈ A, y ≠ x → ddImpl y = 0) ∧ ddImpl x = 1 ∧ IsogenyEstimates.M.UltrafilterTendstoTendstoCharZero x ddImpl x := by
-  obtain ⟨zilberPinkHeightsIdentity, hsub, htrImpl, hfin, hfg'⟩ := transcendentalInclusion hfg A hA x hx
-  haveI hcz : CharZero zilberPinkHeightsIdentity :=
+  obtain ⟨argumentInProof_168, hsub, htrImpl, hfin, hfg'⟩ := transcendentalInclusion hfg A hA x hx
+  haveI hcz : CharZero argumentInProof_168 :=
     ⟨fun a b hab => Nat.cast_injective (R := K) (by simpa using congrArg Subtype.val hab)⟩
-  obtain ⟨ddImpl, hdd⟩ := h1a zilberPinkHeightsIdentity K hfg' x htrImpl
-  refine ⟨zilberPinkHeightsIdentity, hcz, ddImpl, fun y hy hyx => ?_, hdd, htrImpl, hfin, by rw [hdd]; exact one_ne_zero, h0, h1⟩
-  have hyk : y ∈ zilberPinkHeightsIdentity := hsub ⟨hy, hyx⟩
+  obtain ⟨ddImpl, hdd⟩ := h1a argumentInProof_168 K hfg' x htrImpl
+  refine ⟨argumentInProof_168, hcz, ddImpl, fun y hy hyx => ?_, hdd, htrImpl, hfin, by rw [hdd]; exact one_ne_zero, h0, h1⟩
+  have hyk : y ∈ argumentInProof_168 := hsub ⟨hy, hyx⟩
   have := ddImpl.map_algebraMap ⟨y, hyk⟩
   simpa using this
 
@@ -784,7 +784,7 @@ theorem notAlgebraicIndepOnIdeal (θ : (Fin 3 → C) ≃ₗ[C] (Fin 3 → C)) (t
     simp [p, Polynomial.coeff_X_pow, Polynomial.coeff_X, Polynomial.coeff_C]
   have ha0 : a 0 ≠ 0 := by
     intro h0
-    have hConstantCoeffEqZero : φ 0 = 0 := congrArg Subtype.val h0
+    have argumentInProof_407 : φ 0 = 0 := congrArg Subtype.val h0
     set Θ := LinearMap.toMatrix' θ.toLinearMap with hΘ
     let q : Polynomial C := Polynomial.C (Θ 0 0) + Polynomial.C (Θ 1 0) * Polynomial.X +
       Polynomial.C (Θ 2 0) * Polynomial.X ^ 2
@@ -793,7 +793,7 @@ theorem notAlgebraicIndepOnIdeal (θ : (Fin 3 → C) ≃ₗ[C] (Fin 3 → C)) (t
       ring
     have hq0Impl : q = 0 := by
       by_contra hq0Impl
-      exact mulIdentity_19 ⟨q, hq0Impl, hq.trans hConstantCoeffEqZero⟩
+      exact mulIdentity_19 ⟨q, hq0Impl, hq.trans argumentInProof_407⟩
     have c0 : Θ 0 0 = 0 := by
       have := congrArg (fun f => Polynomial.coeff f 0) hq0Impl
       simpa [q, Polynomial.coeff_X_pow, Polynomial.coeff_X, Polynomial.coeff_C] using this
@@ -845,9 +845,9 @@ theorem matrixIdentityAlgebraicIndepOn (h1a : CharZeroIntermediateFieldCondition
   constructor
   · apply oneBound_381
     intro htne hind
-    obtain ⟨zilberPinkHeightsIdentity, _, ddImpl, _, _, hsetImpl⟩ :=
+    obtain ⟨argumentInProof_168, _, ddImpl, _, _, hsetImpl⟩ :=
       existsIntermediateFieldCharZero h1a hs.fg {l i} hAlgebraicIndepOnIdentity (l i) rfl (hs.hValueNeZero_13 i) (hs.hOneDistinct i)
-    have hM2 := IsogenyEstimates.M.adjoinInProof zilberPinkHeightsIdentity K (l i) ddImpl (l i) (l k) hsetImpl (hs.hValueNeZero_13 k) (hs.hOneDistinct k)
+    have hM2 := IsogenyEstimates.M.adjoinInProof argumentInProof_168 K (l i) ddImpl (l i) (l k) hsetImpl (hs.hValueNeZero_13 k) (hs.hOneDistinct k)
       (matrixInProof_829 θ t s r i k) (hderImpl (ddImpl.restrictScalars C))
     rw [matrixIdentity_947 lamInProof_81 lamInProof_82 θ t s r i k (hs.valueNeZero_33 i), matrixEqPow_33] at hM2
     have hrel := (mul_eq_zero.mp hM2).resolve_left (inv_ne_zero (hs.valueNeZero_33 i))
@@ -855,7 +855,7 @@ theorem matrixIdentityAlgebraicIndepOn (h1a : CharZeroIntermediateFieldCondition
     exact notAlgebraicIndepOnIdeal θ (t i) (t k) (hs.transcendentalInProof_33 k) htne hEvalIdentity_2 hind
   · apply oneBound_381
     intro hFinsuppDistinct_2 hind
-    obtain ⟨zilberPinkHeightsIdentity, _, ddImpl, hkill, hHkill, hsetImpl⟩ :=
+    obtain ⟨argumentInProof_168, _, ddImpl, hkill, hHkill, hsetImpl⟩ :=
       existsIntermediateFieldCharZero h1a hs.fg {l i, l k} hind (l k) (by simp) (hs.hValueNeZero_13 k) (hs.hOneDistinct k)
     have hli : ddImpl (l i) = 0 := hkill (l i) (by simp) hFinsuppDistinct_2
     have hE := hderImpl (ddImpl.restrictScalars C)
@@ -879,7 +879,7 @@ theorem matrixIdentityAlgebraicIndepOn (h1a : CharZeroIntermediateFieldCondition
         rw [matrixInProof_829, ← Matrix.mul_assoc, ← Matrix.mul_assoc, Matrix.nonsing_inv_mul _ hMk,
           Matrix.one_mul, Matrix.mul_assoc, Matrix.nonsing_inv_mul _ hLe_76, Matrix.mul_one]
       rw [← e, hXIdentity_4, Matrix.mul_zero, Matrix.zero_mul]
-    apply IsogenyEstimates.M.coeffXMulAdjoin zilberPinkHeightsIdentity K (l k) ddImpl (l k) hsetImpl _ hc
+    apply IsogenyEstimates.M.coeffXMulAdjoin argumentInProof_168 K (l k) ddImpl (l k) hsetImpl _ hc
     apply Matrix.det_eq_zero_of_column_eq_zero 1
     intro a
     have e := congrFun (congrFun hE a) c
@@ -1022,7 +1022,7 @@ theorem pushNegSubmodule (h1a : CharZeroIntermediateFieldCondition_34) (lamInPro
       exact ⟨a * c1, by rw [Pi.smul_apply, colIdentityIdentity_23, h1, smul_smul]⟩
   have hAlgebraicIndepOnIdentity : AlgebraicIndepOn C id ({l i} : Set K) :=
     (algebraicIndependent_singleton_iff (⟨l i, rfl⟩ : ({l i} : Set K))).mpr (hs.transcendentalInProof_29 i)
-  obtain ⟨zilberPinkHeightsIdentity, _, ddImpl, _, hHkill, hsetImpl⟩ :=
+  obtain ⟨argumentInProof_168, _, ddImpl, _, hHkill, hsetImpl⟩ :=
     existsIntermediateFieldCharZero h1a hs.fg {l i} hAlgebraicIndepOnIdentity (l i) rfl (hs.hValueNeZero_13 i) (hs.hOneDistinct i)
   set δ := ddImpl.restrictScalars C
   obtain ⟨c, hc⟩ := fIdentity (stdInProof_3 t l s r δ) (Submodule.subset_span ⟨δ, rfl⟩)
@@ -1055,7 +1055,7 @@ theorem pushNegSubmodule (h1a : CharZeroIntermediateFieldCondition_34) (lamInPro
     rw [congrFun hdn a, hHkill]
     simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
     ring
-  apply IsogenyEstimates.M.coeffXMulAdjoin zilberPinkHeightsIdentity K (l i) ddImpl (l i) hsetImpl n hn0Impl
+  apply IsogenyEstimates.M.coeffXMulAdjoin argumentInProof_168 K (l i) ddImpl (l i) hsetImpl n hn0Impl
   rw [Matrix.det_fin_three, hcol 0, hcol 1, hcol 2]
   ring
 

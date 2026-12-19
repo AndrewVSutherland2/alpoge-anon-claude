@@ -161,12 +161,12 @@ theorem bLeIsRat (c : ℕ) : ∃ C' : ℕ, ∀ᶠ s : Sc in subIff_2, ∀ (𝒮 
   obtain ⟨I, hI, hIp⟩ := ((Lift.distBound_27 hZImpl v (pos (c + 2))).and
     (Filter.eventually_all.2 fun p => Lift.distBound_27 hZImpl (existsAnalyticAtMulPos p) (pos (c + 2)))).exists
   have := Lift.subgroupInProof_26 Z I
-  obtain ⟨w, hw, d₁, algebraMapGt⟩ :=
+  obtain ⟨w, hw, d₁, argumentInProof_449⟩ :=
     mean (Lift.subgroupInProof_23 Z I) v R B hvImpl (hR.trans (pow_le_pow_right₀ hl (by omega))) hB
   simp only [pow_zero, mul_one, add_zero] at t3Impl
   have := anti (by omega : c + 1 ≤ c + 2)
   refine ⟨w, hw, by linarith [dist_triangle w (Lift.projInProof (Lift.subgroupInProof_23 Z I) v) (projFixedByStabilizer Z v)],
-    algebraMapGt.mono (by linarith [pos (c + 1)]) fun p hp => ?_⟩
+    argumentInProof_449.mono (by linarith [pos (c + 1)]) fun p hp => ?_⟩
   have := hIp p
   rw [← LamDenseIsDenseLamData.distIdentity_8 (𝒮 p), LamDenseIsDenseLamData.projIdentity_8] at this
   linarith [Lift.distBound_59 (Lift.subgroupInProof_23 Z I) (A.reduceFiltration p.1 v) ((𝒮 p).evalEqZero_2 (existsAnalyticAtMulPos p)),
@@ -181,11 +181,11 @@ theorem isRelPrimeBind (c : ℕ) : ∀ᶠ s : Sc in subIff_2, ∀ (𝒮 : FamImp
   filter_upwards [hC', cLeLam 1, lamBound_4 2 0 c, antitoneStrictBound] with
     s op hl t2 ⟨_, _, pos, _⟩ 𝒮 v R B existsAnalyticAtMulPos hvImpl hR hB
   simp only [pow_zero, mul_one, add_zero] at t2
-  obtain ⟨w, -, d₁, algebraMapGt⟩ := op 𝒮 (fun _ => ()) v R B existsAnalyticAtMulPos ⟨∅, fun _ _ _ => rfl⟩ hvImpl
+  obtain ⟨w, -, d₁, argumentInProof_449⟩ := op 𝒮 (fun _ => ()) v R B existsAnalyticAtMulPos ⟨∅, fun _ _ _ => rfl⟩ hvImpl
     (hR.trans (pow_le_pow_right₀ hl (by omega))) hB
-  simp only [polynomialIffIdentity_2] at d₁ algebraMapGt
+  simp only [polynomialIffIdentity_2] at d₁ argumentInProof_449
   rw [(matrixConditionIffPolynomialIff v).1 (matrixCondition_2 hvImpl.mean)] at d₁
-  refine algebraMapGt.mono (by linarith [pos (c + 1)]) fun p hp => ?_
+  refine argumentInProof_449.mono (by linarith [pos (c + 1)]) fun p hp => ?_
   have h1 := dist_triangle ((𝒮 p).evalEqZero_2 (polynomialIff (existsAnalyticAtMulPos p))) (A.reduceFiltration p.1 w) 0
   have h2 := (resIdentity_2 p.1 w).2
   rw [← ((𝒮 p).coneIdentityMatrixIdentityEq _).2]
@@ -200,7 +200,7 @@ theorem submoduleMatrixLeLam (c : ℕ) : ∃ C' : ℕ, ∀ᶠ s : Sc in subIff_2
       dist w (projFixedByStabilizer B.X w) ≤ s.tiImpl c ∧
       radius w ≤ 3 * radius z + 2 * s.lam * √(Real.log q + Real.log q') + 20 ∧ EvalGtNcardCondition (s.tiImpl c) fun p =>
         let e := 3 * dist (A.reduceFiltration p.1 z) ((𝒮 p).evalEqZero_2 (valueNonpos p)) + 20
-        let u := countableAlgebraicNumbers (toNNRealSubmodule_3 s.subringMembership s.lam) B (valueNonpos p)
+        let u := boxTranslateCombination (toNNRealSubmodule_3 s.subringMembership s.lam) B (valueNonpos p)
         dist (B.g 6 • A.reduceFiltration p.1 w) ((𝒮 p).evalEqZero_2 (projFixedByStabilizer B.submoduleZMod_5 u)) ≤ e ∧ radius (polynomialIff u) ≤ e ∧
           radius (polynomialIff (projFixedByStabilizer B.submoduleZMod_5 u)) ≤ e := by
   obtain ⟨C₁, powEqDet⟩ := Lift.existsSubIffIsRat hA h₀ (c + 4)
@@ -234,10 +234,10 @@ theorem submoduleMatrixLeLam (c : ℕ) : ∃ C' : ℕ, ∀ᶠ s : Sc in subIff_2
     (fun v => B.g (toNNRealSubmodule v) • valueNonpos p) 6 ⊞₂ toNNRealSubmodule_3 s.subringMembership s.lam • negCoordinateFiltration (𝒮 p).W B.I) (submoduleSize_4 B.I).1 r₀
     (by linarith) (by linarith)
   obtain ⟨w, r, d, m₃⟩ := proj 𝒮 B.X ((B.g 6)⁻¹ • w₂) _ _
-    (fun p => (B.g 6)⁻¹ • countableAlgebraicNumbers (toNNRealSubmodule_3 s.subringMembership s.lam) B (valueNonpos p))
+    (fun p => (B.g 6)⁻¹ • boxTranslateCombination (toNNRealSubmodule_3 s.subringMembership s.lam) B (valueNonpos p))
     ⟨_, dependsOnCoord _ _⟩ (r₂.g hA _) (by linarith) (by linarith)
-  have m₄ := co 𝒮 w₂ _ _ (fun p => countableAlgebraicNumbers (toNNRealSubmodule_3 s.subringMembership s.lam) B (valueNonpos p)) r₂ (by linarith) (by linarith)
-  have hMaxEqLeTrans := co 𝒮 (B.g 6 • w) _ _ (fun p => projFixedByStabilizer B.submoduleZMod_5 (countableAlgebraicNumbers (toNNRealSubmodule_3 s.subringMembership s.lam) B (valueNonpos p))) (r.g hA _)
+  have m₄ := co 𝒮 w₂ _ _ (fun p => boxTranslateCombination (toNNRealSubmodule_3 s.subringMembership s.lam) B (valueNonpos p)) r₂ (by linarith) (by linarith)
+  have hMaxEqLeTrans := co 𝒮 (B.g 6 • w) _ _ (fun p => projFixedByStabilizer B.submoduleZMod_5 (boxTranslateCombination (toNNRealSubmodule_3 s.subringMembership s.lam) B (valueNonpos p))) (r.g hA _)
     (by linarith) (by linarith)
   have valuationSubringInProof_2 : ∀ (g : mixedRenamingGroup) (u : A.M.F), radius (g • u) = radius u := fun g u => by
     rw [radius, radius, ← _root_.dist_smul g u 0, valueEqZero_4]

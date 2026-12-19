@@ -52,12 +52,12 @@ private lemma detIdentityIdentity_9 (hl : ModelCondition) {m : ℕ} {U V : Space
       fun ξ hξ => ?_
     simp [(hσ'.2.2 ξ hξ).2]
   let f : Fin (m + 1) → X → ℂ := Fin.cons h (fun i x => h x * V.p x i)
-  have rEqZero : f 0 = h := rfl
+  have argumentInProof_438 : f 0 = h := rfl
   have hfsImpl : ∀ i : Fin m, f i.succ = fun x => h x * V.p x i := fun i => rfl
   have hfb : ∀ i, ∀ x ∈ V.Ω, ‖f i x‖ ^ 2 ≤ ‖h x‖ ^ 2 * (1 + detIdentity (V.p x)) := by
     intro i x hx
     refine Fin.cases ?_ (fun j => ?_) i
-    · rw [rEqZero]
+    · rw [argumentInProof_438]
       nlinarith [hContDiffEqContDiffId x, sq_nonneg ‖h x‖]
     · rw [hfsImpl, norm_mul, mul_pow]
       have hj : ‖V.p x j‖ ^ 2 ≤ detIdentity (V.p x) :=
@@ -78,7 +78,7 @@ private lemma detIdentityIdentity_9 (hl : ModelCondition) {m : ℕ} {U V : Space
   choose σ hσ fIdentity_67 using fIdentity
   refine ⟨σ, fun i => hσ i, fun x hx => ?_⟩
   have hOneLeAlgebraMap : ∀ i, σ i x = f i x := fun i => fIdentity_67 i hx
-  simp only [sNeMass, detIdentity, hOneLeAlgebraMap, Fin.sum_univ_succ, rEqZero, hfsImpl, norm_mul, mul_pow]
+  simp only [sNeMass, detIdentity, hOneLeAlgebraMap, Fin.sum_univ_succ, argumentInProof_438, hfsImpl, norm_mul, mul_pow]
   rw [← Finset.mul_sum]
   ring
 
@@ -221,7 +221,7 @@ theorem hbelowHUV : ModelConditionCondition_19 := by
   obtain ⟨hSizeNonneg, -, hy, -, hcan⟩ := hD
   have hUs := hSizeNonneg.1
   obtain ⟨c₀, hex⟩ := hcan.exact
-  refine ⟨c₀ + 1, fun v V' l hAlgebraMapNeZero hbelow => ?_⟩
+  refine ⟨c₀ + 1, fun v V' l argumentInProof_405 hbelow => ?_⟩
   obtain ⟨⟨J', hUV'⟩, h', hh', hExpEqMulPos⟩ := hbelow
   have hCombIdentity := freeSubmodule hl elimInProof_171 hUs hy hcan v
   obtain ⟨-, -, -, -, -, -, hXIdentity_5, -, htc⟩ := hl.detIdentityZeroLeOne (n + 1) X U hUs
@@ -229,7 +229,7 @@ theorem hbelowHUV : ModelConditionCondition_19 := by
   have hSubmoduleIdentity_118 : U.ContinuousOnClosedBallCondition ((l : ℝ) • U.gramEqDet y κ v) := Submodule.smul_mem _ _ hCombIdentity
   obtain ⟨hHUV_16, hHUV_18, hHUV_15, -⟩ := hl.change (n + 1) X U V' J' hSizeNonneg hUV'
   obtain ⟨σ, hσ, hOneLeAlgebraMap⟩ := detIdentityIdentity_9 hl hSizeNonneg hUV' (htc _ hSubmoduleIdentity_118).1 hh'
-  obtain ⟨C, hC⟩ := hex v l (n + 2) σ hAlgebraMapNeZero hσ
+  obtain ⟨C, hC⟩ := hex v l (n + 2) σ argumentInProof_405 hσ
   have hφ₀ : U.ContinuousOnClosedBallCondition (U.gramEqDet y κ v + (c₀ : ℝ) • U.α) :=
     Submodule.add_mem _ hCombIdentity (Submodule.smul_mem _ _ (hSubmoduleIdentity_75 hXIdentity_5))
   obtain ⟨r, W, hW, hsizeInProof_2⟩ := (logHeightLeFinrank (n + 1) X U _ hUs hφ₀).2
@@ -315,7 +315,7 @@ theorem hbelowHUV : ModelConditionCondition_19 := by
     have h1Impl : (‖h' x‖ ^ 2 * (1 + detIdentity (V'.p x))) ^ (l : ℝ)⁻¹ * Real.exp (c₀ * Real.log (1 + detIdentity (U.p x))) ≤
         C * sNeMass W x := h1
     have key := aLeMax (c := c₀) (a := ‖h' x‖ ^ 2) (s := detIdentity (V'.p x)) (u := detIdentity (U.p x)) (w := sNeMass W x)
-      (q := ‖hM x‖ ^ 2) (t := detIdentity (V.p x)) hAlgebraMapNeZero (sq_nonneg _) (hn _) (hn _) (hn _) (sq_nonneg _) (hn _) h1Impl h2
+      (q := ‖hM x‖ ^ 2) (t := detIdentity (V.p x)) argumentInProof_405 (sq_nonneg _) (hn _) (hn _) (hn _) (sq_nonneg _) (hn _) h1Impl h2
     convert key using 3
     simp only [hφ, hHUV_5, hc, SpaceMvPolynomialIsCoveringMapOnData.α, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
     push_cast
@@ -323,7 +323,7 @@ theorem hbelowHUV : ModelConditionCondition_19 := by
   obtain ⟨g, hg, hg0⟩ := gNeZero hHUV_2.1 hHUV_3.1
     (fun x hx => ((hMb x (dvdRefl (hHUV_9 hx))).1)) hbound ⟨x₃, hx₃, hHUV_21⟩
   have hBelowIdentity_2 : T.BelowInProof T₂ ((l : ℝ) • φ) := ⟨⟨I₂, hPowEqPowLePowRight_45⟩, g, hg, hg0⟩
-  have integerInProof_23 : (0 : ℝ) < l := by exact_mod_cast hAlgebraMapNeZero
+  have integerInProof_23 : (0 : ℝ) < l := by exact_mod_cast argumentInProof_405
   have hHUV_4 := hsbImpl n X T T₂ φ U.α l (c : ℝ) hTvImpl hSubmoduleIdentity_7 hHUV_7 integerInProof_23 hBelowIdentity_2
   have hφc : φ + (c : ℝ) • U.α = V.α := by simp [hφ]
   rw [hφc] at hHUV_4

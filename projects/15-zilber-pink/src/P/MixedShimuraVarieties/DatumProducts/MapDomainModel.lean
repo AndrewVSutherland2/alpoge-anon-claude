@@ -18,7 +18,7 @@ variable {g r M : ℕ} {B : SubmoduleFinAttributeCandData g} {𝔲 : OptimalSubv
 theorem submoduleSubmoduleIff_4 (a : SubmoduleFrameSubalgebraEmbGraphData) (subIsSymm : ∀ S ∈ 𝔲, S.IsSymm) {x z : B.P r} (h : x ∈ B.X r) :
     z ∈ submoduleSubmodule (OptimalSubvarieties.detNeAlgebraMap g 𝔲, ⊥) x ↔ z.1 ∈ OptimalSubvarieties.submoduleSubmodule (OptimalSubvarieties.detNeAlgebraMap g 𝔲) x.1 ∧ z.2 = x.2 := and_congr_right fun w => by
   obtain ⟨S, -, e⟩ := (OptimalSubvarieties.C.submoduleSubmoduleEqSubmodule a.l subIsSymm h.1).le w
-  have e3Impl : OptimalSubvarieties.rankLeMinpoly z.1 = OptimalSubvarieties.rankLeMinpoly x.1 := by rw [e]; ext i j; simp [OptimalSubvarieties.rankLeMinpoly, OptimalSubvarieties.distBound_6]
+  have e3Impl : OptimalSubvarieties.rankLeMinpoly z.1 = OptimalSubvarieties.rankLeMinpoly x.1 := by rw [e]; ext i j; simp [OptimalSubvarieties.rankLeMinpoly, OptimalSubvarieties.lowerRightBlock]
   refine ⟨fun u => funext fun i => ?_, fun e => ?_⟩
   · exact (inrIdentity_3 i).symm.trans ((congrFun (sub_eq_zero.1 (xEqZero_3.le u.2)) _).trans (inrIdentity_3 i))
   · rw [show B.filterInProof_4 z = B.filterInProof_4 x from congrArg₂ (AdelicGaloisAction.degreeOfEqMinpoly B.e) (congrArg B.π e3Impl) e]; exact ⟨filterMembership h, by simp⟩
@@ -32,7 +32,7 @@ theorem onePosModel (a : SubmoduleFrameSubalgebraEmbGraphData) : ModelSubmoduleS
       ⟨δ, d, (congrArg Prod.snd e).trans (congrArg (arithmeticAction δ) ((submoduleSubmoduleIff_4 a D.symm u).1 t).2)⟩)⟩⟩⟩
 
 theorem algebraMapIdentity_4 {A ι : Type} {X W : Set A} {K : Subfield ℂ} (a : SubmoduleFrameSubalgebraEmbGraphData) (D : OptimalSubvarieties.distLeAdd g r M 𝔲) (t : A → Pt (g + r)) {ψ : A → ι → ℂ}
-    (ht : ∀ p ∈ X, t p ∈ OptimalSubvarieties.detEqUniv g r ∧ ψ p ≠ 0) (st : ∀ p ∈ W, ∀ T ∈ OptimalSubvarieties.submoduleSubmodule (OptimalSubvarieties.detNeAlgebraMap g 𝔲) (t p), ∃ q ∈ W, t q = T ∧ ψ q = ψ p)
+    (ht : ∀ p ∈ X, t p ∈ OptimalSubvarieties.upperLeftSiegelDomain g r ∧ ψ p ≠ 0) (st : ∀ p ∈ W, ∀ T ∈ OptimalSubvarieties.submoduleSubmodule (OptimalSubvarieties.detNeAlgebraMap g 𝔲) (t p), ∃ q ∈ W, t q = T ∧ ψ q = ψ p)
     (c : ClosedImpl X (mvPolynomialIsHomogeneous_3 (fun p => evalEqSuccAbove (co M (t p)) (ψ p)) K) W) :
     ClosedImpl X (mvPolynomialIsHomogeneous_3 (fun p => evalEqSuccAbove (D.θ (t p)) (ψ p)) K) W := by
   classical
@@ -77,7 +77,7 @@ theorem natDegreeNeEval (x : LieCanonicalHeightsAddBoundGraphData) {D : Dt} {κ 
   exact ⟨G, g1, fun y u => ⟨_, inv_ne_zero (pow_ne_zero (k * 1) (((mvPolynomialInProof_2.ackBound x.lv x.cone x.existsIdealSpan D).2 _ le_rfl).valueNeZero_11 ⟨_, inv_mem d⟩
     (mvPolynomialInProof_2.arithmeticActionMembership x.lv d u))), funext fun j => by rw [← g2 j _ (mvPolynomialInProof_2.arithmeticActionMembership x.lv d u), AutomorphicForms.idealInProof, mvPolynomialInProof_2.arithmeticActionIdentity_2]; exact div_eq_inv_mul _ _⟩⟩
 theorem mono (a : SubmoduleFrameSubalgebraEmbGraphData) {𝒯} (b : OptimalSubvarieties.OffMonoBaseVarTData g r M 𝒯) (D : OptimalSubvarieties.distLeAdd g r M 𝔲) {γ : SiegelModularVarieties.submoduleAddSubmonoid (g + r)} (h : OptimalSubvarieties.baseVarInProof γ) :
-    ∃ (c : Fin D.n → ℂ) (ι : Fin D.n → Fin D.n), ∀ T ∈ OptimalSubvarieties.detEqUniv g r, IdealIndRenameBindData (D.θ T) fun i => c i * D.θ (SiegelModularVarieties.arithmeticActionImpl γ.1 T) (ι i) := by
+    ∃ (c : Fin D.n → ℂ) (ι : Fin D.n → Fin D.n), ∀ T ∈ OptimalSubvarieties.upperLeftSiegelDomain g r, IdealIndRenameBindData (D.θ T) fun i => c i * D.θ (SiegelModularVarieties.arithmeticActionImpl γ.1 T) (ι i) := by
   obtain ⟨N, hN⟩ := OptimalSubvarieties.C.degreeEqN D
   obtain ⟨e, e0, m⟩ := b.mono
   obtain ⟨π, ζ, h1, h2, h3⟩ := m γ h
@@ -95,7 +95,7 @@ theorem mono (a : SubmoduleFrameSubalgebraEmbGraphData) {𝒯} (b : OptimalSubva
   exact (hs k).trans (by rw [Pi.smul_apply, smul_eq_mul]; ring)
 
 theorem monoBaseVar (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonicalHeightsAddBoundGraphData) : InfinitePlaceModelCondition := fun g => OptimalSubvarieties.PrimesPminLogPminData.mono (a.b.extInProof_13 g) fun M _ ⟨c, 𝒮, hg⟩ r 𝔲 D _ B κ _ θ 𝒯 b => by
-  have submoduleInProof_8 := a.b.extInProof_2 g r M c 𝒮 hg
+  have argumentInProof_510 := a.b.extInProof_2 g r M c 𝒮 hg
   obtain ⟨_, m⟩ := (a.b.conjInProof_5 g r M c 𝒮 hg).1
   obtain ⟨N, hN⟩ := OptimalSubvarieties.C.degreeEqN D
   have mm : ∀ {γ δ}, OptimalSubvarieties.baseVarInProof γ → δ ∈ B.D.subMembership 3 → ∀ p ∈ B.X r, valuationStrictBound γ δ p ∈ B.X r := fun u v p h =>
@@ -103,7 +103,7 @@ theorem monoBaseVar (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonical
   have fwd : ∀ {γ δ}, OptimalSubvarieties.baseVarInProof γ → δ ∈ B.D.subMembership 3 → ∀ f ∈ isHomogeneousIdentity (SubmoduleFinAttributeCandData.intermediateFieldIdentity D.θ θ), ∃ f' ∈ isHomogeneousIdentity (SubmoduleFinAttributeCandData.intermediateFieldIdentity D.θ θ), ∀ p ∈ B.X r,
       f p = 0 ↔ f' (valuationStrictBound γ δ p) = 0 := by
     rintro γ δ u v _ ⟨n, P, hP, -, rfl⟩
-    obtain ⟨c, ι, h⟩ := mono a submoduleInProof_8 D u
+    obtain ⟨c, ι, h⟩ := mono a argumentInProof_510 D u
     obtain ⟨G, g1, g2⟩ := natDegreeNeEval x b (mvPolynomialInProof_2.subMembershipMembership x.lv (mvPolynomialInProof_2.subgroupEquiv_2 x.lv v))
     refine ⟨_, ⟨_, bind₁ (fun i => C (c i.1) * rename (ι i.1, ·) (G i.2)) P,
       hP.aeval _ fun i => (g1 i.2).rename_isHomogeneous.C_mul _, fun _ => trivial, rfl⟩, fun p w => ?_⟩
@@ -113,7 +113,7 @@ theorem monoBaseVar (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonical
     exact congrArg _ ((evalIdentity_42 (g1 i.2) _ _ _).trans (by rw [pow_one]; rfl))
   refine ⟨(intermediateFieldIdentity _ _ _ _ _ _ _ _ _ _ m b.model).1, fun K => ⟨fun W => ⟨fun h => ⟨differentiableAtEqToP (φ := fun p : B.P r => co M p.1) (ψ := fun p => θ p.2)
     (φ' := fun p => D.θ p.1) (ψ' := fun p => θ p.2) (fun i => monomial (D.α i) 1) .X (fun _ => overMonomial K _) (overMvPolynomial K)
-      (fun p w => ⟨⟨finsuppSupportedIUnionNe submoduleInProof_8 w.1, b.model.ne _ w.2⟩, fun t t0 => ⟨?_, evalGt_13 _ t0⟩⟩) h, fun p w z u => ?_⟩, fun ⟨h, st⟩ =>
+      (fun p w => ⟨⟨finsuppSupportedIUnionNe argumentInProof_510 w.1, b.model.ne _ w.2⟩, fun t t0 => ⟨?_, evalGt_13 _ t0⟩⟩) h, fun p w z u => ?_⟩, fun ⟨h, st⟩ =>
       algebraMapIdentity_4 a D Prod.fst (ψ := fun p => θ p.2) (fun p w => ⟨w.1, b.model.ne _ w.2⟩) (fun p w T u =>
         ⟨(T, p.2), st p w ((submoduleSubmoduleIff_4 a D.symm ((aMemRange_2.1 h).1 w)).2 ⟨u, rfl⟩), rfl, rfl⟩) h⟩, fun p w => ?_⟩, fun γ u δ v =>
     ⟨fun p z h => ⟨h.1, h.2 ▸ mm u v p h.1⟩, fun p h => ⟨_, h, rfl⟩, fun p h => ⟨_, mm (OptimalSubvarieties.baseVarInProof_3 a.l u) (inv_mem v) p h, by
@@ -127,11 +127,11 @@ theorem monoBaseVar (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonical
     exact h z ⟨u1.1, primrecGtUnpair ▸ (s w).2⟩ fun f y e => (OptimalSubvarieties.evalIff_2 y (mulNeZeroMulMulMulCommMap ((D.sep _ (s w).1 _ u1.1).2 (OptimalSubvarieties.xMembership _ u1))
       ⟨1, one_ne_zero, by rw [primrecGtUnpair, one_smul]⟩)).2 (e p w)
   · have e1 : OptimalSubvarieties.finrankLeMinpoly K (SubmoduleFinAttributeCandData.intermediateFieldIdentity D.θ θ p) = _ := detIdentityIdentity_3 a.k.hRK (D.model.ne _ w.1) (b.model.ne _ w.2)
-    have e2 : OptimalSubvarieties.finrankLeMinpoly K (SubmoduleFinAttributeCandData.intermediateFieldIdentity (co M) θ p) = _ := detIdentityIdentity_3 a.k.hRK (finsuppSupportedIUnionNe submoduleInProof_8 w.1) (b.model.ne _ w.2)
+    have e2 : OptimalSubvarieties.finrankLeMinpoly K (SubmoduleFinAttributeCandData.intermediateFieldIdentity (co M) θ p) = _ := detIdentityIdentity_3 a.k.hRK (finsuppSupportedIUnionNe argumentInProof_510 w.1) (b.model.ne _ w.2)
     obtain ⟨q1Impl, q2Impl, -, q4Impl⟩ := ((a.b.conjInProof_4 g r M c 𝒮 hg 𝔲 D).2.1 (detIdentity_2 K (θ p.2))).2.2 _ w.1
     rw [e1, e2, add_assoc]
     refine ⟨Nat.add_le_add_left q1Impl _, Nat.add_le_add_left q2Impl _, fun s => congrArg _ (q4Impl fun T u => ⟨u.1, ?_⟩)⟩
     rintro _ ⟨n, P, hP, o, rfl⟩
     exact evalEqZero_60 (φ := fun p : B.P r => co M p.1) (ψ := fun p => θ p.2) (q := (T, p.2)) (s ((submoduleSubmoduleIff_4 a D.symm w).2 ⟨u, rfl⟩)) rfl
-      (valueNeZero_49 (finsuppSupportedIUnionNe submoduleInProof_8 u.1) (b.model.ne _ w.2)) hP o
+      (valueNeZero_49 (finsuppSupportedIUnionNe argumentInProof_510 u.1) (b.model.ne _ w.2)) hP o
 end MixedShimura.M

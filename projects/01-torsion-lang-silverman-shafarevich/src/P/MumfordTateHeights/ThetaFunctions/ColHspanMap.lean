@@ -38,12 +38,12 @@ private lemma cardBound_273 {m m' ρ : ℕ} {X : Type} [Nonempty X] (v : Fin m �
 
 private lemma castNonnegLtOfLeOfLt_2 {ρ ν d : ℕ} {G S L l : ℝ} (hG : 0 < G) (hl : 0 ≤ l)
     (hcountImpl : (ρ + 1) * G ≤ ν * S) (h4 : S * L ≤ d * G * ((2 * ρ + 1) * l))
-    (differentiableOnEqExp : 2 * ν * d * l < L) : False := by
+    (argumentInProof_397 : 2 * ν * d * l < L) : False := by
   have hν : (0 : ℝ) ≤ ν := Nat.cast_nonneg _
   have hd : (0 : ℝ) ≤ d := Nat.cast_nonneg _
   have hρ : (0 : ℝ) ≤ ρ := Nat.cast_nonneg _
   have hMulIdentity_206 : 0 ≤ 2 * ν * d * l := by positivity
-  have hL : 0 < L := lt_of_le_of_lt hMulIdentity_206 differentiableOnEqExp
+  have hL : 0 < L := lt_of_le_of_lt hMulIdentity_206 argumentInProof_397
   have h1 : (ρ + 1) * G * L ≤ ν * (S * L) := by
     have := mul_le_mul_of_nonneg_right hcountImpl hL.le
     linarith
@@ -56,7 +56,7 @@ private lemma castNonnegLtOfLeOfLt_2 {ρ ν d : ℕ} {G S L l : ℝ} (hG : 0 < G
   linarith
 
 theorem colHspanMap : B1Impl → B2Impl → MatrixDetCondition → MvPowerSeriesMonomialCondition → IntermediateFieldFiniteDimensional_3 := by
-  intro hB1 hB2 frameInProof_3 frameInProof_8 K _ _ T G R _ _ _ _ _ s S₀ w n ν d ρ Φ B ε y hCardIdentity_4 hw hν hd hB hε hint hbdImpl hγ hZImpl hP differentiableOnEqExp
+  intro hB1 hB2 frameInProof_3 frameInProof_8 K _ _ T G R _ _ _ _ _ s S₀ w n ν d ρ Φ B ε y hCardIdentity_4 hw hν hd hB hε hint hbdImpl hγ hZImpl hP argumentInProof_397
   classical
   obtain ⟨S, hS0, -, hSLeSubmoduleCompletion, hAddEqBy_15, hRootsIdentity, hCardEqBy_38⟩ := hB1 T G S₀ w n ν hCardIdentity_4 hw hν
   let col : T → Fin (2 * ρ + 1) → K := fun b i => Φ (y i) b
@@ -202,18 +202,18 @@ theorem colHspanMap : B1Impl → B2Impl → MatrixDetCondition → MvPowerSeries
     refine castNonnegLtOfLeOfLt_2 (ρ := ρ) (ν := ν) (d := d) (G := (Nat.card G : ℝ))
       (S := ∑ γ, ((good γ).card : ℝ)) (L := -Real.log ε) (l := Real.log ((2 * ρ + 1) * B))
       (by exact_mod_cast Nat.card_pos) (Real.log_nonneg (by push_cast at hcomapImpl; exact hcomapImpl))
-      (by exact_mod_cast hcountImpl) ?_ differentiableOnEqExp
+      (by exact_mod_cast hcountImpl) ?_ argumentInProof_397
     rw [Real.log_pow, Finset.sum_neg_distrib, ← Finset.sum_mul] at h4
     push_cast at h4
     linarith
-  · obtain ⟨f, rEqZero, hRingHomEqBy_2⟩ :=
+  · obtain ⟨f, argumentInProof_438, hRingHomEqBy_2⟩ :=
       (Submodule.span K (col '' ⋃ t, S t)).exists_le_ker_of_lt_top (lt_top_iff_ne_top.2 hspanImpl)
     let ξ : Fin (2 * ρ + 1) → K := fun i => f fun j => if i = j then 1 else 0
     have hf : ∀ v, f v = ∑ i, v i * ξ i := fun v => by
       rw [LinearMap.pi_apply_eq_sum_univ]; rfl
     refine ⟨fun i => ((ξ i : K) : ℂ), ?_, ?_⟩
     · intro h0
-      apply rEqZero
+      apply argumentInProof_438
       have hξ : ∀ i, ξ i = 0 := fun i => by
         have := congrFun h0 i
         simpa using this

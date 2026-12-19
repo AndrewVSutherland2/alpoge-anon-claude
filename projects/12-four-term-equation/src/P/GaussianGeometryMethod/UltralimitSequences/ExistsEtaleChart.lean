@@ -41,12 +41,12 @@ theorem flatLeCard (hQ : ∀ b α, 2 ≤ Q b α) (hc : ∀ α, Pairwise fun b b'
 
 theorem exists_etaleChart {Z : σ → MixedSampleSpace → ℤ} (l : ∀ α, Loc (Z α)) (hQ : ∀ b α, 2 ≤ Q b α)
     (hc : ∀ α, Pairwise fun b b' => Nat.Coprime (Q b α) (Q b' α)) (idx : κ × σ ↪ ℕ) :
-    ∃ g : subgroupEquiv, ∀ b α, ∀ h : subgroupEquiv,
-      (∀ ω, (g⁻¹ * h * g : subgroupEquiv).1 ω (coordIndex (Q b α) (idx (b, α))) = ω (coordIndex (Q b α) (idx (b, α)))) →
+    ∃ g : mixedRenamingGroup, ∀ b α, ∀ h : mixedRenamingGroup,
+      (∀ ω, (g⁻¹ * h * g : mixedRenamingGroup).1 ω (coordIndex (Q b α) (idx (b, α))) = ω (coordIndex (Q b α) (idx (b, α)))) →
       productUniformMeasure.real {ω | ¬ Z α ω ≡ moveVar h (Z α) ω [ZMOD Q b α]} ≤
-        2 * fderivEqAdd (productUniformMeasure.map fun ω α => Z α ω % (∏ b, Q b α : ℕ)) (Measure.pi fun α => measureInProof_6 (∏ b, Q b α : ℕ)) := by
+        2 * tvDist (productUniformMeasure.map fun ω α => Z α ω % (∏ b, Q b α : ℕ)) (Measure.pi fun α => measureInProof_6 (∏ b, Q b α : ℕ)) := by
   obtain ⟨F, lF, hF, hres⟩ := flatLeCard hQ hc idx
-  have locInProof_68 : Loc fun ω α => Z α ω % (∏ b, Q b α : ℕ) := (ResidueGeometry.Loc.productSubmodules l).comp fun x α => x α % (∏ b, Q b α : ℕ)
+  have locInProof_68 : Loc fun ω α => Z α ω % (∏ b, Q b α : ℕ) := (ResidueGeometry.Loc.pi l).comp fun x α => x α % (∏ b, Q b α : ℕ)
   obtain ⟨g, hg⟩ := realBound_2 lF locInProof_68
   rw [hF, absSubCommMeasureEq] at hg
   refine ⟨g, fun b α h hh => ?_⟩
@@ -67,11 +67,11 @@ theorem exists_etaleChart {Z : σ → MixedSampleSpace → ℤ} (l : ∀ α, Loc
   rw [homogeneousComponentMemMove, two_mul]
   exact add_le_add hg hg
 
-theorem projectiveVarietiesMemReal {R : UltrafilterFilterAtTopUniformOnData} {Z : σ → submoduleProjectiveVarieties} (l : ∀ α i, Loc (Z α i)) (Q : κ → σ → ℕ → ℕ)
+theorem projectiveVarietiesMemReal {R : UltrafilterFilterAtTopUniformOnData} {Z : σ → IntVariableSeq} (l : ∀ α i, Loc (Z α i)) (Q : κ → σ → ℕ → ℕ)
     (hQ : ∀ᶠ i in (R.U : Filter ℕ), (∀ b α, 2 ≤ Q b α i) ∧
       ∀ α, Pairwise fun b b' => Nat.Coprime (Q b α i) (Q b' α i))
     (hu : R.MeasureUniformOnCondition_3 Z fun α i => ∏ b, Q b α i) :
-    ∃ H : κ → Set ProjectiveVarietiesImpl, UltrafilterFilterAtTopUniformOnData.ProjectiveVarietiesPairwiseCondition H ∧ ∀ b, ∀ g ∈ H b, ∀ α, R.RealZMODCondition (Q b α) (Z α) (g • Z α) := by
+    ∃ H : κ → Set RenamingSeq, UltrafilterFilterAtTopUniformOnData.IsDisjointBlockStabilizerFamily H ∧ ∀ b, ∀ g ∈ H b, ∀ α, R.RealZMODCondition (Q b α) (Z α) (g • Z α) := by
   classical
   obtain ⟨idx⟩ := nonempty_embedding_nat (κ × σ)
   let I : κ → ℕ → Finset MixedAlphabetIndex := fun b i => Finset.univ.image fun α => coordIndex (Q b α i) (idx (b, α))

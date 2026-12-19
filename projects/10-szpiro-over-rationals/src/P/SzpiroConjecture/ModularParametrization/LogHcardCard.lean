@@ -29,8 +29,8 @@ theorem logHcardCard : InjectiveCountableCondition_3 := by
   have h := hCoeffInProof_12 M w hM hw hinv m γ hγ
   rw [logIdentityEq_2] at h
   have hM1 : (1 : ℝ) ≤ M := by exact_mod_cast hM
-  have differentiableOnEqExp : 0 ≤ log (2 * (M : ℝ)) := Real.log_nonneg (by linarith)
-  have hsq : 0 ≤ (M : ℝ) ^ 2 * log (2 * M) := mul_nonneg (by positivity) differentiableOnEqExp
+  have argumentInProof_397 : 0 ≤ log (2 * (M : ℝ)) := Real.log_nonneg (by linarith)
+  have hsq : 0 ≤ (M : ℝ) ^ 2 * log (2 * M) := mul_nonneg (by positivity) argumentInProof_397
   have : ((186 : ℕ) : ℝ) * (M : ℝ) ^ 2 * log (2 * M) ≤ 200 * (M : ℝ) ^ 2 * log (2 * M) := by
     rw [mul_assoc, mul_assoc]
     exact mul_le_mul_of_nonneg_right (by norm_num) hsq

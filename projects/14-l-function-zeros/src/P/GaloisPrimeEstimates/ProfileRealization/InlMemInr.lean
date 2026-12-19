@@ -10,7 +10,7 @@ public import P.GaloisPrimeEstimates.ResidueMeasureConditions.AttachDifNeg
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -68,11 +68,11 @@ theorem PairMemDomUpperData.SrcCompatAevalIffTgtData.inlMemInr {w : PairMemDomUp
       positivity
   have hnPImpl : ∀ P ∈ ω.S, (n : ℝ) * Real.log P ≤ S := by
     intro P hP
-    obtain ⟨differentiableOnEqExp, hq⟩ := elimSym_2 (⟨0, hToRealEqENNReal⟩, ⟨0, hToRealEqENNReal⟩)
+    obtain ⟨argumentInProof_397, hq⟩ := elimSym_2 (⟨0, hToRealEqENNReal⟩, ⟨0, hToRealEqENNReal⟩)
     have h4 := hq P hP
     have hP1 : (1 : ℝ) ≤ (P : ℝ) := by exact_mod_cast P.2.one_lt.le
     have hpos : (0 : ℝ) < (P : ℝ) ^ n := by positivity
-    have memComplSingletonIff : (1 : ℝ) ≤ S ^ 20 := one_le_pow₀ hS1
+    have argumentInProof_436 : (1 : ℝ) ≤ S ^ 20 := one_le_pow₀ hS1
     have hle' : (P : ℝ) ^ n ≤ (q ⟨0, hToRealEqENNReal⟩ ⟨0, hToRealEqENNReal⟩ : ℝ) := by nlinarith
     have hq1Impl : (1 : ℝ) ≤ (q ⟨0, hToRealEqENNReal⟩ ⟨0, hToRealEqENNReal⟩ : ℝ) := by
       have := NeZero.pos (q ⟨0, hToRealEqENNReal⟩ ⟨0, hToRealEqENNReal⟩)
@@ -82,7 +82,7 @@ theorem PairMemDomUpperData.SrcCompatAevalIffTgtData.inlMemInr {w : PairMemDomUp
     calc (n : ℝ) * Real.log P = Real.log ((P : ℝ) ^ n) := by rw [Real.log_pow]
       _ ≤ Real.log (q ⟨0, hToRealEqENNReal⟩ ⟨0, hToRealEqENNReal⟩ : ℝ) := Real.log_le_log hpos hle'
       _ ≤ (Fintype.card w.D : ℝ) * Real.log (q ⟨0, hToRealEqENNReal⟩ ⟨0, hToRealEqENNReal⟩ : ℝ) := by nlinarith
-      _ ≤ S := differentiableOnEqExp
+      _ ≤ S := argumentInProof_397
   have hASImpl : (A : ℝ) ≤ S := by
     have h1 : (1 : ℝ) ≤ A := by exact_mod_cast hToRealEqENNReal
     nlinarith
@@ -157,4 +157,4 @@ theorem PairMemDomUpperData.SrcCompatAevalIffTgtData.inlMemInr {w : PairMemDomUp
   intro X hX
   exact (hS X hX).mono (by linarith) le_rfl
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

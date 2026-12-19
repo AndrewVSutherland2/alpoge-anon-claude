@@ -1,6 +1,6 @@
 module
 public import P.ResidueBoxProfiles.RampProfileBounds.EnvRLe
-public import P.ResidueBoxProfiles.RampProfileBounds.SubalgebraEqTop
+public import P.ResidueBoxProfiles.RampProfileBounds.NormalizedWeight
 public import P.ResidueBoxProfiles.ScaleIndicatorProfiles.LeTransPushNeg
 public import P.ResidueBoxProfiles.ScaleIndicatorProfiles.NNRealCoeNonneg
 public import P.ResidueBoxFamilies.OrderReduction.MatrixInProofShift
@@ -14,9 +14,9 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.HPosMeasureTheoryTheory
+namespace ArtinLSeries.ProductFamilyEstimates.HPosMeasureTheoryTheory
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction ArtinLSeries.ProjectiveLineCones ArtinLSeries.CutOutInWeightImpl ArtinLSeries.IndicatorProfiles
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction ArtinLSeries.ProjectiveLineCones ArtinLSeries.ProductFamilyEstimates ArtinLSeries.IndicatorProfiles
 
 section ComputableFactorialCondition
 
@@ -131,10 +131,10 @@ theorem measurableConditionIdentity_2 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.
     [DecidableEq Φ] {k₀ : ℤ} {Θ z lo U envInProof US zc : ℝ} {finiteIndexInProof_18 : Φ × Fin (r + 1) → MatrixInProof},
     PowBoundAddBoundLamSqLeData h η β r k₀ → ParWidthFactorialBoundTestData c Θ w sc h η β r Φ k₀ z lo U envInProof US zc 0 0 0 0 0 →
     (∀ α j k, (finiteIndexInProof_18 α j k : ℝ) ≤ r * ((finiteIndexInProof_18 α j k : ℝ) - finiteIndexInProof_18 α (j + 1) k)) →
-    (∀ α j k, finiteIndexInProof_18 α j k ≤ RampProfiles.logbPrimeSmul r η k₀ α.2 j k) → (∀ α j k, ¬ RampProfiles.ExpCondition_6 η k → finiteIndexInProof_18 α j k = 0) →
+    (∀ α j k, finiteIndexInProof_18 α j k ≤ RampProfiles.rampMatrix r η k₀ α.2 j k) → (∀ α j k, ¬ RampProfiles.ExpCondition_6 η k → finiteIndexInProof_18 α j k = 0) →
     (∀ x : SubringOrderExponentTestData Φ β r, ZeroFreeHalfPlane.MeasurableCondition sc.n (SqrtMulEnvTheory.subalgebraEqTop h η β r finiteIndexInProof_18 x)) ∧
-    (∀ α, MeasurableConditionCondition sc.n (indicatorMatrixZMod (artinLSeriesCutOutInWeight β r) (artinLSeriesCutOutInWeight_3 h) ((finiteIndexInProof_18 α).of_applyInProof h η) (MatrixInProof.of_applyInProof (fun j k => (r : ℝ≥0) * finiteIndexInProof_18 α j k) h η))) ∧
-    (∀ α, MeasurableConditionCondition sc.n (fun l : Fin (artinLSeriesCutOutInWeight β r + 1) => (matrixInProof_144 (β := β) h η finiteIndexInProof_18 (α, l)).of_applyInProof h η)) := by
+    (∀ α, MeasurableConditionCondition sc.n (indicatorMatrixZMod (stepCount β r) (centerScale h) ((finiteIndexInProof_18 α).of_applyInProof h η) (MatrixInProof.of_applyInProof (fun j k => (r : ℝ≥0) * finiteIndexInProof_18 α j k) h η))) ∧
+    (∀ α, MeasurableConditionCondition sc.n (fun l : Fin (stepCount β r + 1) => (matrixInProof_144 (β := β) h η finiteIndexInProof_18 (α, l)).of_applyInProof h η)) := by
   refine ⟨0, ?_⟩
   intro w sc h η β r Φ _ _ k₀ Θ z lo U envInProof US zc finiteIndexInProof_18 hN hR hst hle hoff
   have hrn : r ≤ sc.n := hR.r_le
@@ -147,7 +147,7 @@ theorem measurableConditionIdentity_2 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.
       simp only [MatrixInProof.of_applyInProof, Pi.smul_apply, smul_eq_mul]
       split_ifs <;> simp
     rw [hc]
-    refine toNNRealMeasurable (by unfold artinLSeriesCutOutInWeight_3; linarith [hN.h_pos])
+    refine toNNRealMeasurable (by unfold centerScale; linarith [hN.h_pos])
       (measurableCondition_4 (MatrixInProof.measurableConditionOfApply (hok α) h η) hrn)
       (CoeZeroMeasurableSetTheory.measurableCondition_2 (MatrixInProof.measurableConditionOfApply (hok α) h η) hrn _) (fun m μ => ?_) (fun m μ => ?_)
     · simp only [MatrixInProof.of_applyInProof]
@@ -163,4 +163,4 @@ theorem measurableConditionIdentity_2 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.
       · simp
   · exact measurableCondition_4 (MatrixInProof.measurableConditionOfApply (submoduleMatrixLog hN (hok α) (Nat.lt_succ_iff.mp l.isLt)) h η) hrn
 
-end ArtinLSeries.CutOutInWeightImpl.HPosMeasureTheoryTheory
+end ArtinLSeries.ProductFamilyEstimates.HPosMeasureTheoryTheory

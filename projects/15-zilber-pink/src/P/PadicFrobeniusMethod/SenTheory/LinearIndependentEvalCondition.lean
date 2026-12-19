@@ -22,20 +22,20 @@ theorem existsSubalgebraIsAlgebraic [IsAlgClosed C] [CharZero C] (odd : 2 < p) (
     (g2 : ∀ z : ℤ_[p]ˣ, ∃ g : subgroupInProof_4 K, ∀ (i : ℕ) (ζ : C), ζ ^ p ^ i = 1 → g.1 ζ = ζ ^ z.1.appr i)
     (continuousLinearMapInProof : ∀ (j : ℕ) (ζ : C), ζ ^ p ^ j = 1 → ∀ x ∈ Subfield.closure (insert ζ K), ‖x‖ ≤ 1 → x ∈ Subring.closure (insert ζ W)) :
     ∃ (ζ : ℕ → C) (A : Subalgebra ℚ_[p] C), (mulPosIffOfPosLeft_2 K hj).subalgebraPowerSeries ζ A ∧ ∀ x : C, x ∈ A → IsAlgebraic K x := by
-  obtain ⟨ζ, hζ⟩ := towerImpl C p
+  obtain ⟨ζ, hζ⟩ := exists_compatible_primitiveRoots C p
   have isNonarchimedeanFactorial : ∀ a ∈ K, a ∈ algebraicClosure K C := fun a h => IntermediateField.algebraMap_mem _ (⟨a, h⟩ : K)
   let A : Subalgebra ℚ_[p] C := ⟨(algebraicClosure K C).toSubsemiring, fun c => isNonarchimedeanFactorial _ (hj c)⟩
-  have measureInProof_2 : ∀ x : C, x ∈ A ↔ IsAlgebraic K x := fun _ => mem_algebraicClosure_iff
-  have totalDegreeIffEval : Dense (A : Set C) := Metric.dense_iff.2 fun a ε e => (den a ε e).imp fun b h =>
-    ⟨mem_ball_iff_norm'.2 h.2, (measureInProof_2 b).2 h.1⟩
+  have argumentInProof_487 : ∀ x : C, x ∈ A ↔ IsAlgebraic K x := fun _ => mem_algebraicClosure_iff
+  have argumentInProof_518 : Dense (A : Set C) := Metric.dense_iff.2 fun a ε e => (den a ε e).imp fun b h =>
+    ⟨mem_ball_iff_norm'.2 h.2, (argumentInProof_487 b).2 h.1⟩
   have smImpl : ∀ y ∈ A, (∀ g : subgroupInProof_4 K, g.1 y ∈ A) ∧ ∃ N ∈ submoduleInProof_28 K, ∀ g ∈ N, g.1 y = y := fun y hy =>
-    ⟨fun g => (measureInProof_2 _).2 (((measureInProof_2 y).1 hy).algHom (subgroupInProof_4.vanishingIdealIff g).toAlgHom), (aevalIdentity_164 {y} fun a ha => by
-      rw [Finset.mem_singleton.1 ha]; exact (measureInProof_2 y).1 hy).imp fun N n => ⟨n.1, fun g hg => n.2 g hg y (Finset.mem_singleton_self _)⟩⟩
-  refine ⟨ζ, A, ⟨odd, fun g => g.2.1, fun N h => ?_, normBoundInProof_89, ⟨totalDegreeIffEval, smImpl⟩,
+    ⟨fun g => (argumentInProof_487 _).2 (((argumentInProof_487 y).1 hy).algHom (subgroupInProof_4.vanishingIdealIff g).toAlgHom), (aevalIdentity_164 {y} fun a ha => by
+      rw [Finset.mem_singleton.1 ha]; exact (argumentInProof_487 y).1 hy).imp fun N n => ⟨n.1, fun g hg => n.2 g hg y (Finset.mem_singleton_self _)⟩⟩
+  refine ⟨ζ, A, ⟨odd, fun g => g.2.1, fun N h => ?_, normBoundInProof_89, ⟨argumentInProof_518, smImpl⟩,
     fun N h => linearIndependentMemSubmodule lt (fun a ha => ⟨hK a ha, fun a1 => ?_⟩)
       (fun σ s a ha => (g1 σ s).elim fun τ t => (congrArg norm (t a ha)).symm.trans (τ.2.1 a)) h,
     ⟨IsPrimitiveRoot.one_right_iff.1 (hζ 0).1, ?_, fun j => ⟨(hζ j).2, ((hζ j).1.isOfFinOrder (pow_pos hp.1.pos j).ne').norm_eq_one.le,
-      fun g => primeIff g j _ (hζ j).1.pow_eq_one⟩⟩, fun x hx fx x1 => ?_⟩, fun x => (measureInProof_2 x).1⟩
+      fun g => primeIff g j _ (hζ j).1.pow_eq_one⟩⟩, fun x hx fx x1 => ?_⟩, fun x => (argumentInProof_487 x).1⟩
   · obtain ⟨n1, n2Impl, toNNRealSubmodule⟩ := normalBound h
     exact ⟨n1, n2Impl, toNNRealSubmodule, @uIdentity_21 p _ _ _ (subMemSubmodule K p) (fun z => (g2 z).imp fun g e => subIdentity_35 g z e) N n1 n2Impl⟩
   · obtain ⟨t, rfl⟩ := IsAlgClosed.exists_pow_nat_eq a hp.1.pos
@@ -47,7 +47,7 @@ theorem existsSubalgebraIsAlgebraic [IsAlgClosed C] [CharZero C] (odd : 2 < p) (
   · have := (hζ 1).1
     rw [pow_one] at this
     exact this.geom_sum_eq_zero hp.1.one_lt
-  · obtain ⟨j, e⟩ := xMemSubfield g1 (fun j => (hζ j).1) ((measureInProof_2 x).1 hx) fx
+  · obtain ⟨j, e⟩ := xMemSubfield g1 (fun j => (hζ j).1) ((argumentInProof_487 x).1 hx) fx
     refine AddSubgroup.closure_mono ?_ (xMemAddSubgroup_2 W _ (continuousLinearMapInProof j _ (hζ j).1.pow_eq_one x e x1))
     rintro _ ⟨c, c1, i, rfl⟩
     exact ⟨c, isNonarchimedeanFactorial c (hW c c1).1, j, i, fun g _ => g.2.2 c (hW c c1).1, (hW c c1).2.trans (Nat.one_le_cast.2 hp.1.pos), rfl⟩

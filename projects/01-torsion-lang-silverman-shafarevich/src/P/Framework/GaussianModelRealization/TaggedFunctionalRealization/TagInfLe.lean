@@ -19,7 +19,7 @@ def subInProof_129 (M : CompleteMeasuredSubmoduleSystem.{0} ℚ) : LatticeRelOfL
   add := M.rel_add
   strict := M.strict
 
-section uniformMordellCountSharpEqRoot
+section Auxiliary
 variable {C R : Type} [Preorder C] [Preorder R] {r r' : PreorderMatrixColTagData C R} {ι κ infinitePlaceInProof : Type}
   [Fintype ι] [Fintype κ] [Fintype infinitePlaceInProof]
 
@@ -109,11 +109,11 @@ theorem relIdentity_44 (k₀ k₁ k : R) (u : C) (a : ι → C) (i : ι) (hi : u
       (sup_le inf_le_right inf_le_right) (le_sup_of_le_left (inf_le_inf_right _ (inf_le (mem_univ ()))))
   rw [word, word, PreorderSubMonotoneTagData.SubInfinitePlaceBasicTagCases.idealIdentity_5 hN (lowInProof_8 ρ ρ' b _ k) ((lowInProof_8 ρ ρ' b a k₀).sup (lowInProof_8 ρ ρ' b a k₁)),
     ENNReal.coe_one, one_mul]
-end uniformMordellCountSharpEqRoot
+end Auxiliary
 
 def tagInProof_5 (C : Type) (c : ℝ) : Tag C →o Tag C := ⟨Tag.up c, fun _ _ h => ⟨h.1, add_le_add_left h.2 c⟩⟩
 
-theorem tagNegAddEq {C : Type} (c : ℝ) (t : Tag C) : (t.up c).existsCharZeroIsAlgClosed = t.existsCharZeroIsAlgClosed.up (-c) := Tag.ext rfl (neg_add _ _)
+theorem tagNegAddEq {C : Type} (c : ℝ) (t : Tag C) : (t.up c).neg = t.neg.up (-c) := Tag.ext rfl (neg_add _ _)
 
 variable {C R : Type} {r : CardMonoCondition C R} (h : r.LocSubmoduleCondition_2) (ρ : PreorderSubMonotoneTagData r) {ι κ : Type} [Fintype ι] [Fintype κ]
 include h

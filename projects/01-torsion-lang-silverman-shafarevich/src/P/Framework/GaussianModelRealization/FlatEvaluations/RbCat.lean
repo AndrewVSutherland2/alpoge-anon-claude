@@ -14,11 +14,11 @@ variable {A B N N' M Q ι κ : Type} [Fintype A] [Fintype B] [Fintype N] [Fintyp
 
 def rbInProof (φ : B × N → A × N') (β : B × N) : A × N' × Unit := ((φ β).1, (φ β).2, ())
 
-def evalEqZero_13 (N' M : Type) [Fintype N'] [Fintype M] (q : Q → EuclideanPlane) (δ : ℝ) : mvPolynomialMatrix (N' × Unit) :=
-  (mvPolynomialMatrix.subInProof_9 N').mul (elimInProof_75 M q δ)
+def evalEqZero_13 (N' M : Type) [Fintype N'] [Fintype M] (q : Q → EuclideanPlane) (δ : ℝ) : PlanarTensorFamily (N' × Unit) :=
+  (PlanarTensorFamily.subInProof_9 N').mul (elimInProof_75 M q δ)
 
-def ElimCondition_2 (φ : B × N → A × N') (M : Type) [Fintype M] (q : Q → EuclideanPlane) (δ : ℝ) (e' : mvPolynomialMatrix B) (e : mvPolynomialMatrix A) : Prop :=
-  (push (e'.mul (mvPolynomialMatrix.subInProof_9 N)) (rbInProof φ)).ZXCondition (e.mul (evalEqZero_13 N' M q δ))
+def ElimCondition_2 (φ : B × N → A × N') (M : Type) [Fintype M] (q : Q → EuclideanPlane) (δ : ℝ) (e' : PlanarTensorFamily B) (e : PlanarTensorFamily A) : Prop :=
+  (push (e'.mul (PlanarTensorFamily.subInProof_9 N)) (rbInProof φ)).ZXCondition (e.mul (evalEqZero_13 N' M q δ))
 
 omit [Fintype A] [Fintype B] [Fintype N] [Fintype N'] in
 theorem injectiveInProof_114 {φ : B × N → A × N'} (hφ : Function.Injective φ) : Function.Injective (rbInProof φ) :=
@@ -26,11 +26,11 @@ theorem injectiveInProof_114 {φ : B × N → A × N'} (hφ : Function.Injective
 
 omit [Fintype A] [Fintype B] in
 theorem elimCondition_7 {φ : B × N → A × N'} (hφ : Function.Injective φ) (c : B × N → M) (q : Q → EuclideanPlane) {δ : ℝ}
-    {e' : mvPolynomialMatrix B} {e : mvPolynomialMatrix A} {ψ' ψ} (heImpl : ImpCongrRightData e' ψ') (he : ImpCongrRightData e ψ)
+    {e' : PlanarTensorFamily B} {e : PlanarTensorFamily A} {ψ' ψ} (heImpl : ImpCongrRightData e' ψ') (he : ImpCongrRightData e ψ)
     (hInrBound : ∀ α α', (∀ l, e.d l = 0 → ψ α l = ψ α' l) → α = α')
     (hlab : ∀ l, e'.d l = 0 ∨ (∃ p, q p = e'.d l) ∧ ∀ β β', c β = c β' →
       (∀ l', e.d l' = e'.d l → ψ (φ β).1 l' = ψ (φ β').1 l') → ψ' β.1 l = ψ' β'.1 l)
-    (hw : e'.finsuppStrictBound ≤ e.finsuppStrictBound + δ) : ElimCondition_2 φ M q δ e' e := by
+    (hw : e'.weightOffset ≤ e.weightOffset + δ) : ElimCondition_2 φ M q δ e' e := by
   classical
   let χ : B × N → ∀ l, (e.mul (evalEqZero_13 N' M q δ)).X l := fun β =>
     Sum.rec (ψ (φ β).1) (Sum.rec (fun _ => (φ β).2) fun _ => c β)
@@ -62,60 +62,60 @@ theorem elimCondition_7 {φ : B × N → A × N'} (hφ : Function.Injective φ) 
       · rw [hRbInProof β β' fun l' hl' => h l' (hl'.trans h₀.symm)]
       · exact h₀ β β' (h (.inr (.inr (some p))) hp) fun l' hl' => h (.inl l') hl'
     · rw [hRbInProof β β' h]
-  · change e'.finsuppStrictBound + 0 ≤ e.finsuppStrictBound + (0 + δ)
+  · change e'.weightOffset + 0 ≤ e.weightOffset + (0 + δ)
     rwa [add_zero, zero_add]
 
-theorem idealMembershipEqZero (A : Type) [Fintype A] : (mvPolynomialMatrix.subInProof_9 A).idealMembership = 0 := by simp [mvPolynomialMatrix.idealMembership, mvPolynomialMatrix.subInProof_9]
+theorem idealMembershipEqZero (A : Type) [Fintype A] : (PlanarTensorFamily.subInProof_9 A).labelRadius = 0 := by simp [PlanarTensorFamily.labelRadius, PlanarTensorFamily.subInProof_9]
 
 private theorem idealMembershipLeR {q : Q → EuclideanPlane} {R : ℝ} (hR : 0 ≤ R) (hq : ∀ p, ‖q p‖ ≤ R) (δ : ℝ) :
-    (evalEqZero_13 N' M q δ).idealMembership ≤ R := by
-  rw [evalEqZero_13, mvPolynomialMatrix.maxIdentity_4, idealMembershipEqZero]
+    (evalEqZero_13 N' M q δ).labelRadius ≤ R := by
+  rw [evalEqZero_13, PlanarTensorFamily.maxIdentity_4, idealMembershipEqZero]
   exact max_le hR (Real.iSup_le (elimLeR hR hq δ) hR)
 
 theorem adjoinIdentityBound_13 (F : Flat) [Nonempty A] [Nonempty B] [Nonempty N] [Nonempty N'] [Nonempty M]
     {φ : B × N → A × N'} (hφ : Function.Injective φ) {q : Q → EuclideanPlane} {δ R : ℝ} (hR : 0 ≤ R) (hq : ∀ p, ‖q p‖ ≤ R)
-    {b' : κ → mvPolynomialMatrix B} {a' : ι → mvPolynomialMatrix B} {b : κ → mvPolynomialMatrix A} {a : ι → mvPolynomialMatrix A} (hb : ∀ k, ElimCondition_2 φ M q δ (b' k) (b k))
-    (ha : ∀ i, ElimCondition_2 φ M q δ (a' i) (a i)) (rb' : ∀ k, (b' k).idealMembership ≤ R) (ra' : ∀ i, (a' i).idealMembership ≤ R)
-    (normLeC : ∀ k, (b k).idealMembership ≤ R) (aevalMemSubmodule : ∀ i, (a i).idealMembership ≤ R) (m : Matrix κ ι ℚ) :
+    {b' : κ → PlanarTensorFamily B} {a' : ι → PlanarTensorFamily B} {b : κ → PlanarTensorFamily A} {a : ι → PlanarTensorFamily A} (hb : ∀ k, ElimCondition_2 φ M q δ (b' k) (b k))
+    (ha : ∀ i, ElimCondition_2 φ M q δ (a' i) (a i)) (rb' : ∀ k, (b' k).labelRadius ≤ R) (ra' : ∀ i, (a' i).labelRadius ≤ R)
+    (normLeC : ∀ k, (b k).labelRadius ≤ R) (aevalMemSubmodule : ∀ i, (a i).labelRadius ≤ R) (m : Matrix κ ι ℚ) :
     (adjoinIdentity 1 b' a' m).ex F 1 ≤ (adjoinIdentity 1 b a m).ex F 1 * Real.exp
       (Real.log (Fintype.card A * Fintype.card N') - Real.log (Fintype.card B * Fintype.card N) + 2 * δ +
         2 * Real.pi * R * Real.log (Fintype.card M) +
         7 * R * (Real.log (Fintype.card ι) + Real.log (Fintype.card κ))) := by
-  have up := (adjoinIdentityMatrix F (s := 1) one_pos b' a' m (fun _ : Unit => mvPolynomialMatrix.subInProof_9 N) (fun _ : Unit => mvPolynomialMatrix.subInProof_9 N) 1
+  have up := (adjoinIdentityMatrix F (s := 1) one_pos b' a' m (fun _ : Unit => PlanarTensorFamily.subInProof_9 N) (fun _ : Unit => PlanarTensorFamily.subInProof_9 N) 1
     hR rb' ra' (fun _ => (idealMembershipEqZero N).trans_le hR) fun _ => (idealMembershipEqZero N).trans_le hR).1
   have down := (adjoinIdentityMatrix F (s := 1) one_pos b a m (fun _ : Unit => evalEqZero_13 N' M q δ)
     (fun _ : Unit => evalEqZero_13 N' M q δ) 1 hR normLeC aevalMemSubmodule (fun _ => idealMembershipLeR hR hq δ) fun _ => idealMembershipLeR hR hq δ).2
-  have mid := kroneckerMapTraceEnd.ZXCondition.sumLeCard F (matrixComapSubmodule (s := 1) (fun k : κ × Unit => hb k.1) (fun i : ι × Unit => ha i.1)
+  have mid := WeightedLabelledTensor.ZXCondition.sumLeCard F (zXCondition_adjoinIdentity (s := 1) (fun k : κ × Unit => hb k.1) (fun i : ι × Unit => ha i.1)
     (Matrix.kroneckerMap (· * ·) m (1 : Matrix Unit Unit ℚ))) one_pos
-  have cat : (evalEqZero 1 (evalEqZero_13 N' M q δ) (evalEqZero_13 N' M q δ)).ex F 1 ≤
+  have cat : (normalizedDiagPairing 1 (evalEqZero_13 N' M q δ) (evalEqZero_13 N' M q δ)).ex F 1 ≤
       Real.exp ((2 * δ + 2 * Real.pi * R * Real.log (Fintype.card M)) / 1) := by
     rw [evalEqZero_13, mulIdentity_69, oneIdentity_13 F zero_le_one, one_mul]
     exact elimLeExp F hR hq δ one_pos
   rw [adjoinIdentityIdentity, oneIdentity_13 F zero_le_one, mul_one, adjoinIdentityEqExp_3 F (injectiveInProof_114 hφ)] at up
   rw [adjoinIdentityIdentity] at down
   refine up.trans ((mul_le_mul_of_nonneg_left (mid.trans (down.trans (mul_le_mul_of_nonneg_right
-    (mul_le_mul_of_nonneg_left cat (kroneckerMapTraceEnd.valueNonneg_16 _ _ _)) (Real.exp_pos _).le))) (Real.exp_pos _).le).trans_eq ?_)
+    (mul_le_mul_of_nonneg_left cat (WeightedLabelledTensor.valueNonneg_16 _ _ _)) (Real.exp_pos _).le))) (Real.exp_pos _).le).trans_eq ?_)
   simp only [Fintype.card_prod, Fintype.card_unique, mul_one, one_mul, div_one, Nat.cast_mul, Real.exp_add]
   ring
 
-def CondSuccCondition (R : ℝ) (e' e : mvPolynomialMatrix A) : Prop := ∃ f, e'.ZXConditionCondition R f ∧ f.LabConvexHullCondition e
+def CondSuccCondition (R : ℝ) (e' e : PlanarTensorFamily A) : Prop := ∃ f, e'.ZXConditionCondition R f ∧ f.LabConvexHullCondition e
 
-theorem CondSuccCondition.up {R : ℝ} {e' e : mvPolynomialMatrix A} (h : CondSuccCondition R e' e) (c : ℝ) : CondSuccCondition R (e'.up c) (e.up c) :=
+theorem CondSuccCondition.up {R : ℝ} {e' e : PlanarTensorFamily A} (h : CondSuccCondition R e' e) (c : ℝ) : CondSuccCondition R (e'.up c) (e.up c) :=
   let ⟨_, h₁, h₂⟩ := h
   ⟨_, h₁.up c, h₂.up c⟩
 
-theorem CondSuccCondition.mul {R : ℝ} {e' e : mvPolynomialMatrix A} {f' f : mvPolynomialMatrix B} (h : CondSuccCondition R e' e) (h' : CondSuccCondition R f' f) :
+theorem CondSuccCondition.mul {R : ℝ} {e' e : PlanarTensorFamily A} {f' f : PlanarTensorFamily B} (h : CondSuccCondition R e' e) (h' : CondSuccCondition R f' f) :
     CondSuccCondition R (e'.mul f') (e.mul f) :=
   let ⟨_, h₁, h₂⟩ := h
   let ⟨_, h₁', h₂'⟩ := h'
   ⟨_, h₁.mul h₁', h₂.mul h₂'⟩
 
-def ElimConditionIdealMembership (φ : B × N → A × N') (M : Type) [Fintype M] (q : Q → EuclideanPlane) (δ R : ℝ) (e' : mvPolynomialMatrix B) (e : mvPolynomialMatrix A) : Prop :=
-  ∃ f' f, e'.ZXCondition f' ∧ ElimCondition_2 φ M q δ f' f ∧ CondSuccCondition R f e ∧ f'.idealMembership ≤ R ∧ f.idealMembership ≤ R
+def ElimConditionIdealMembership (φ : B × N → A × N') (M : Type) [Fintype M] (q : Q → EuclideanPlane) (δ R : ℝ) (e' : PlanarTensorFamily B) (e : PlanarTensorFamily A) : Prop :=
+  ∃ f' f, e'.ZXCondition f' ∧ ElimCondition_2 φ M q δ f' f ∧ CondSuccCondition R f e ∧ f'.labelRadius ≤ R ∧ f.labelRadius ≤ R
 
 theorem adjoinIdentityLeExp (F : Flat) [Nonempty A] [Nonempty B] [Nonempty N] [Nonempty N'] [Nonempty M]
     {φ : B × N → A × N'} (hφ : Function.Injective φ) {q : Q → EuclideanPlane} {δ R : ℝ} (hR : 0 ≤ R) (hq : ∀ p, ‖q p‖ ≤ R)
-    {b' : κ → mvPolynomialMatrix B} {a' : ι → mvPolynomialMatrix B} {b : κ → mvPolynomialMatrix A} {a : ι → mvPolynomialMatrix A} (hb : ∀ k, ElimConditionIdealMembership φ M q δ R (b' k) (b k))
+    {b' : κ → PlanarTensorFamily B} {a' : ι → PlanarTensorFamily B} {b : κ → PlanarTensorFamily A} {a : ι → PlanarTensorFamily A} (hb : ∀ k, ElimConditionIdealMembership φ M q δ R (b' k) (b k))
     (ha : ∀ i, ElimConditionIdealMembership φ M q δ R (a' i) (a i)) (m : Matrix κ ι ℚ) {D μ : ℝ}
     (hD : Real.log (Fintype.card A * Fintype.card N') - Real.log (Fintype.card B * Fintype.card N) ≤ D)
     (hμ : Real.log (Fintype.card M) ≤ μ) :
@@ -125,14 +125,14 @@ theorem adjoinIdentityLeExp (F : Flat) [Nonempty A] [Nonempty B] [Nonempty N] [N
   choose a₁ a₂ ha₁ ha₂ ha₃ rbInProof_2 rbInProof_5 using ha
   choose b₃ hMulIdentity_15 hNormLtOne using hMulIdentity_15
   choose a₃ ha₃ hHahnSeriesIdentity_3 using ha₃
-  have h₁ := kroneckerMapTraceEnd.ZXCondition.sumLeCard F (matrixComapSubmodule (s := 1) hb₁ ha₁ m) one_pos
+  have h₁ := WeightedLabelledTensor.ZXCondition.sumLeCard F (zXCondition_adjoinIdentity (s := 1) hb₁ ha₁ m) one_pos
   have h₂ := adjoinIdentityBound_13 F hφ hR hq hb₂ ha₂ rbInProof_4 rbInProof_2 rbInProof_3 rbInProof_5 m
   have h₃ := expBound_35 F (s := 1) one_pos hR hMulIdentity_15 ha₃ m
   have h₄ := expIdentityMulLeMulOfNonnegLeftLe F (s := 1) one_pos hNormLtOne hHahnSeriesIdentity_3 m
   refine h₁.trans (h₂.trans ((mul_le_mul_of_nonneg_right (h₃.trans (mul_le_mul_of_nonneg_right h₄
     (Real.exp_pos _).le)) (Real.exp_pos _).le).trans ?_))
   rw [mul_assoc, mul_comm, ← Real.exp_add]
-  refine mul_le_mul_of_nonneg_right (Real.exp_le_exp.2 ?_) (kroneckerMapTraceEnd.valueNonneg_16 _ _ _)
+  refine mul_le_mul_of_nonneg_right (Real.exp_le_exp.2 ?_) (WeightedLabelledTensor.valueNonneg_16 _ _ _)
   have := mul_le_mul_of_nonneg_left hμ (by positivity : 0 ≤ 2 * Real.pi * R)
   linarith
 

@@ -1,4 +1,4 @@
-import P.EffectiveLogDerivatives.IteratedJumpBounds.LangCondition
+import P.EffectiveLogDerivatives.IteratedJumpBounds.StepBoundsAtIteratedJumps
 import P.EffectiveLogDerivatives.IteratedJumpBounds.ComputableFinrankBound
 import P.EffectiveVojtaInequality.ModelProximityRelations.VojtaConst
 
@@ -28,18 +28,18 @@ private theorem liftHeightDualCondition_2 : ModelConditionCondition_4 :=
 
 theorem hGJump_4 : ArithmeticVariantsCondition_13 := by
   intro G h₀ hc G' hG'
-  have up : ∀ i j, ClosedConditionDimCondition i G (jump^[i + j] G) := (iterateSuccPos _ h₀).2.2.2.2.2.2.2.2.2.1
-  have good : ∀ i, ValuationCondition (jump^[i] G) := fun i => by
+  have up : ∀ i j, JumpLift i G (jump^[i + j] G) := (iterateSuccPos _ h₀).2.2.2.2.2.2.2.2.2.1
+  have good : ∀ i, IsGrowthFunction (jump^[i] G) := fun i => by
     induction i with
     | zero => exact h₀
     | succ i ih => rw [Function.iterate_succ_apply']; exact (iterateSuccPos _ ih).2.2.1
-  have mid : ∀ i j, ClosedConditionDimCondition j (jump^[i] G) (jump^[j + i] G) := fun i j =>
+  have mid : ∀ i j, JumpLift j (jump^[i] G) (jump^[j + i] G) := fun i j =>
     ⟨good i, fun b => by rw [Function.iterate_add_apply]⟩
   have hs : MvPolynomialCardCondition_22 (jump^[4] G) :=
     liftHeightDualCondition _ _ (mid 3 1) (fun _ h => Arithmetic.VojtaEffective.liftConditionHmonoHG _ _ ⟨h₀, h⟩) fun _ h => WronskianSimpleTheory.jumpLiftMvPolynomial _ _ ⟨h₀, h⟩ hc
   have hn : NumberFieldCardCondition_2 (jump^[4] G) :=
     cutUniv _ _ ((iterateSuccPos _ h₀).2.2.2.2.2.2.2.2.2.2 0 _ (up 1 3)).1
-  have top : ClosedConditionDimCondition 1 (jump^[6] G) G' :=
+  have top : JumpLift 1 (jump^[6] G) G' :=
     ⟨good 6, fun b => by rw [← Function.iterate_add_apply]; exact hG' b⟩
   exact liftHeightDualCondition_2 _ _ top (fun _ h => Arithmetic.VojtaEffective.liftConditionHmonoHG _ _ ⟨h₀, fun b => ((up 3 3).2 b).trans (h b)⟩)
     fun _ h => stepFinal_2 _ _ ⟨good 4, fun b => ((mid 4 2).2 b).trans (h b)⟩ hn hs

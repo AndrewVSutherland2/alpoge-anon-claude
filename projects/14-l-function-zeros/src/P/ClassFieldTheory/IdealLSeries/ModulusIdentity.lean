@@ -2,7 +2,7 @@ import Mathlib
 import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.KummerIndexBounds.NumberFieldCondition
 
-namespace DeductionImpl.InfinitePlaceIsMaximalTheory
+namespace ClassFieldTheory.InfinitePlaceIsMaximalTheory
 
 open NumberField NumberField.InfinitePlace Complex
 
@@ -63,4 +63,4 @@ theorem modulusIdentity_2 (c d : NumberFieldToFunIdealModulusData K) :
 
 end
 
-end DeductionImpl.InfinitePlaceIsMaximalTheory
+end ClassFieldTheory.InfinitePlaceIsMaximalTheory

@@ -75,15 +75,15 @@ theorem hEHu : HeightTransferCondition_28 := by
   obtain ⟨hu, hpr⟩ := hE
   obtain ⟨hu', hpr'⟩ := hEImpl
   have hp0 : 0 ≤ p := le_trans (by exact MeasureTheory.measureReal_nonneg) hpr
-  have hConstantCoeffEqZero_3 : 0 ≤ p' := le_trans (by exact MeasureTheory.measureReal_nonneg) hpr'
-  have differentiableOnEqExp : Real.log (((P : ℕ) ^ n : ℕ) : ℝ) ≤ n * S.memOfValuationLeOne := by
+  have argumentInProof_409 : 0 ≤ p' := le_trans (by exact MeasureTheory.measureReal_nonneg) hpr'
+  have argumentInProof_397 : Real.log (((P : ℕ) ^ n : ℕ) : ℝ) ≤ n * S.memOfValuationLeOne := by
     rw [Nat.cast_pow, Real.log_pow]
     exact mul_le_mul_of_nonneg_left (S.hP P hP).2 (Nat.cast_nonneg n)
   have hH : ∀ α, ResidueGeometry.H (fun ω => E α ω - E' α ω) ≤
       Real.binEntropy (p + p') + (p + p') * (n * S.memOfValuationLeOne) := by
     intro α
     have h1 := hPInProof_6 _ Z E E' p p' ⟨hu, hpr⟩ ⟨hu', hpr'⟩ hpp α
-    have h2 := mul_le_mul_of_nonneg_left differentiableOnEqExp (add_nonneg hp0 hConstantCoeffEqZero_3)
+    have h2 := mul_le_mul_of_nonneg_left argumentInProof_397 (add_nonneg hp0 argumentInProof_409)
     linarith
   refine (distLeSum_7 (S.lamInProof_3 P hP) E E' a hu hu').trans ?_
   calc ∑ α, 4 * (S.lam * ∑ j, a (α, j)) * √(ResidueGeometry.H fun ω => E α ω - E' α ω)

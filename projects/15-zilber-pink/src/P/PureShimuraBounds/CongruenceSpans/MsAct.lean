@@ -20,7 +20,7 @@ theorem impImpLeft {f} (h : SubringMonoCondition m R f) (l : R ≤ R') : Subring
 theorem minpolyIdentityActEq (e : Ext m m') (y i) : inlEqPow m' y i = inlEqPow m (e.x y) (e.κ i) := (congrArg _ (e.minpolyIdentity.1 i)).trans ((e.act y).2.2 _)
 theorem notForallPts (e : Ext m m') (h : ModelElimCondition m R) : ModelElimCondition m' R := by
   obtain ⟨⟨h1, h2, h3, h4, h5, h6Impl⟩, h7⟩ := h
-  obtain ⟨x, -⟩ := not_forall.1 (mt gEqZero_2 T'.hNeInProof_2.1)
+  obtain ⟨x, -⟩ := not_forall.1 (mt gEqZero_2 T'.nu_ne_zero_and_weight_one.1)
   obtain ⟨c, k, -⟩ := ((m'.pts _).1 ⟨x, rfl⟩).1
   obtain ⟨I, n, -⟩ := m'.imm x
   have j := aevalEqDiagonal (IntegralExpansions.P.matrixInProof_181 I) (.mk0 2 two_ne_zero) x
@@ -54,7 +54,7 @@ theorem inrGt_3 {D : Dt} {o : SubgroupMatRangeMatData T D} {C : D.BaseBaseIsAlge
     exact ⟨fun z => let ⟨i, n⟩ := m.valueNeZero_12 x; n (by rw [q, z, zero_mul]), q⟩
 set_option synthInstance.maxSize 9999 in
 set_option synthInstance.maxHeartbeats 400000 in
-theorem matrixGt_84 (B : ContainsSpecialLinearImpl R) (L : matrixInProof_25 T T') {e : m.κ → ℕ} {Y : Type} {U : Set Y} {r r' a a' : ℕ} {θ : Y → Fin r → ℂ} {θ' : Y → Fin r' → ℂ}
+theorem matrixGt_84 (B : IsLarge R) (L : matrixInProof_25 T T') {e : m.κ → ℕ} {Y : Type} {U : Set Y} {r r' a a' : ℕ} {θ : Y → Fin r → ℂ} {θ' : Y → Fin r' → ℂ}
     {f : m.κ → Fin a → Fin r} {f' : m'.κ → Fin a' → Fin r'} {π : T'.X → Y} (p : ∀ x, π x ∈ U) (injectiveIdentity : ∀ y ∈ U, ∃ x, ∀ u : ℂˣ, π (u • x) = y)
     (v : ∀ x, ∃ s ≠ 0, ∀ i, inlEqPow m (L.l x) i = s * ∏ k, θ (π x) (f i k)) (v' : ∀ x, ∃ s ≠ 0, ∀ i, inlEqPow m' x i = s * ∏ k, θ' (π x) (f' i k))
     (g : ElimCardValuationSubringCondition R (MatrixCardCondition U θ' θ)) (l : r ≤ R ∧ r' ≤ R ∧ a ≤ R ∧ a' ≤ R ∧ Fintype.card m.κ ≤ R ∧ Fintype.card m'.κ ≤ R ∧ ∀ i, e i ≤ R) :
@@ -111,10 +111,10 @@ theorem finiteDimensionalEqFinrank (colLeSpan : ContainsSpecialLinearCardConditi
     fun a b z => W.injective (_root_.funext fun i => mvPolynomialInProof_10 (congrArg Subtype.val (congrFun z i)))
   rw [Nat.card_fun, Nat.card_eq_fintype_card (α := m.κ), Nat.card_eq_fintype_card (α := Fin N), Fintype.card_fin] at this
   exact this
-theorem canPowIdentity (toLexIdentity : HeckeFrobenius.SubalgebraTopCondition) (colLeSpan : ContainsSpecialLinearCardCondition) (g : submoduleCompletion F) {S : EvenAevalIdentityValuationData} (nm : ExplicitInequalitiesImpl F S) (mvPolynomialMemP : CardAlgebraicIndependentCondition F) (existsNeZeroInjective : GeneralPositionMatrixCondition F) : SubalgebraTopCondition_2 (casesZero F) S := by
+theorem canPowIdentity (argumentInProof_514 : HeckeFrobenius.SubalgebraTopCondition) (colLeSpan : ContainsSpecialLinearCardCondition) (g : submoduleCompletion F) {S : EvenAevalIdentityValuationData} (nm : ExplicitInequalitiesImpl F S) (mvPolynomialMemP : CardAlgebraicIndependentCondition F) (existsNeZeroInjective : GeneralPositionMatrixCondition F) : SubalgebraTopCondition_2 (casesZero F) S := by
   rintro D _ M T o m R ⟨I, rfl⟩ D₁ _ M₁ T₁ o₁ m₁ α z ⟨I₁, rfl⟩ s1 s2 natDegreeEqQ
   obtain ⟨⟨B, -, ⟨p, t, l⟩, ms, -⟩, B₁, -, ⟨p₁, t₁, l₁⟩, ms₁, -⟩ := And.intro I.sz I₁.sz
-  obtain ⟨T', m', e, L, can, pr, differentiableAtGtTop⟩ := toLexIdentity D _ M T o m p t I.is D₁ _ M₁ T₁ o₁ m₁ p₁ t₁ I₁.is α z natDegreeEqQ
+  obtain ⟨T', m', e, L, can, pr, differentiableAtGtTop⟩ := argumentInProof_514 D _ M T o m p t I.is D₁ _ M₁ T₁ o₁ m₁ p₁ t₁ I₁.is α z natDegreeEqQ
   have u : ∀ R, R ≤ F R := fun R => (powIdentity_2 le_rfl).trans (g.le R)
   have ms' := notForallPts e ms₁
   obtain ⟨⟨r1, a, a1, f, v⟩, r2, a', a2, f', v'⟩ := And.intro (inrGt_3 I.is (ms.1.2.1.trans (u R))) (inrGt_3 I₁.is (ms₁.1.2.1.trans (u R)))

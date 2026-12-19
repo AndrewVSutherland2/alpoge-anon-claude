@@ -20,18 +20,18 @@ namespace Arithmetic.CurveReduction
 
 variable {G : ℕ → ℕ} {hT : LogConditionLeafData} {s : BasisBranchData} {d b : ℕ} {Ω : Type}
 
-theorem LamLogCardBoundAdmissibleData.SizePolyCentreClassesData.mvPolynomialEqAeval_3 (hG : ValuationCondition G) (hs : s.SizePolyCentreClassesData b) (hd : d ≤ b) {V : LamLogCardBoundAdmissibleData hT s d Ω}
+theorem LamLogCardBoundAdmissibleData.SizePolyCentreClassesData.mvPolynomialEqAeval_3 (hG : IsGrowthFunction G) (hs : s.SizePolyCentreClassesData b) (hd : d ≤ b) {V : LamLogCardBoundAdmissibleData hT s d Ω}
     (hV : V.SizePolyCentreClassesData b) (o : Ω) (η : s.ArithmeticCarrierCarrier) {sc : BranchCarrierCarrier s.σ.g → (V.X o).F}
     (hscImpl : ∀ c, (sizeMax (V.X o).F (V.J o)).size (sc c) ≤ b)
     {t : NumData (BranchCarrierCarrier s.σ.g) s.branchInProof_2 (V.X o).F}
     (ht : t.IsHomogeneousEvalCondition ((V.C o).fieldIdentity η) fun c => sc c • (V.C o).jumpInProof (V.f o) η c) :
     t.SizePolyCentreClassesData (sizeMax (V.X o).F (V.J o)) (jump^[6] G b) := by
-  have hH : ValuationCondition (jump^[5] G) := hG.valuationConditionEffectiveForm 5
+  have hH : IsGrowthFunction (jump^[5] G) := hG.valuationConditionEffectiveForm 5
   have hC : (V.C o).ValuationFilterCondition_3 (V.J o) ((jump^[5] G)^[1] b) := by
     rw [Function.iterate_one]
     exact SizeLeSizeAdmissibleAdmissibleData.SizePolyCentreClassesData.jumpInProof_6 hG hs hd hV.aevalAevalInProof o
   have h1 : b ≤ (jump^[5] G)^[1] b := hH.lamInProof_2 1 le_rfl
-  have h12 : (jump^[5] G)^[1] b ≤ (jump^[5] G)^[12] b := hH.powLeSize (by norm_num) le_rfl
+  have h12 : (jump^[5] G)^[1] b ≤ (jump^[5] G)^[12] b := hH.iterate_mono (by norm_num) le_rfl
   have hL : ∀ c, (V.C o).PolyCondition (V.J o) (s.opensInProof_2 η) ((jump^[5] G)^[2] b)
       ((V.C o).jumpInProof (V.f o) η c) := fun c =>
     (PairHeightOneSpectrumRangeLaData.ValuationFilterCondition_3.jumpInProof hG (hs.mono h1) hC (s.opensInProof_2 η) η (fun a => (hV.basis o a).mono h1) c).mono

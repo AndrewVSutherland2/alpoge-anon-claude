@@ -27,9 +27,9 @@ theorem submoduleSystemIdentity_10 {A : ArithmeticGaussianGeometry} {k : ℕ} (E
   have inlInr : 0 < e + ∑ v, s v := by omega
   have hc := coeffNeZero_5 E h₀ (s := s)
   apply le_antisymm
-  · rw [← submoduleSystemEqSum_2 E h₀ hW n he, ArithmeticGaussianGeometry.rationalImage, SubmoduleSystem.Sub.hIdentity, SubmoduleSystem.Sub.comapSubmoduleIff, SubmoduleSystem.Sub.iffIffConst]
+  · rw [← submoduleSystemEqSum_2 E h₀ hW n he, ArithmeticGaussianGeometry.rationalImage, SubmoduleSystem.Sub.hIdentity, SubmoduleSystem.Sub.comapIff, SubmoduleSystem.Sub.iffIffConst]
     intro z hz
-    rw [SubmoduleSystem.Sub.directSumSubmodulesIffInl] at hz
+    rw [SubmoduleSystem.Sub.directSumIffInl] at hz
     rw [SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, arithmeticActionIdentity, arithmeticActionIdentity_29, map_add, map_sum]
     refine Submodule.add_mem _ ?_ (Submodule.sum_mem _ fun p _ => ?_)
     · rw [arithmeticActionIdentity_42 inlInr, arithmeticActionEqCoeff _ he0 inlInr]
@@ -44,7 +44,7 @@ theorem submoduleSystemIdentity_10 {A : ArithmeticGaussianGeometry} {k : ℕ} (E
       convert hm using 1
       funext u
       simp [coeffInProof]
-  · rw [SubmoduleSystem.Sub.comapSubmoduleIff, SubmoduleSystem.Sub.iffIffConst]
+  · rw [SubmoduleSystem.Sub.comapIff, SubmoduleSystem.Sub.iffIffConst]
     intro x hx
     rw [SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction]
     have h1 := hx

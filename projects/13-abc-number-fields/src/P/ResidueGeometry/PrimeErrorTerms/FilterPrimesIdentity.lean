@@ -20,7 +20,7 @@ theorem resLim {R : UltrafilterFilterAtTopUniformOnData} (S : IndepCondition R) 
     (lim : Tendsto (fun i => mvPolynomialIff i / (S.lam i : ℝ) ^ 2) (R.U : Filter ℕ) (𝓝 S.κ))
     (hTendstoGtLam_3 : Tendsto (fun i => naturalInProof_20 i / S.lam i) (R.U : Filter ℕ) (𝓝 S.κ₁))
     (zeta : ∀ᶠ p in R.filterPrimes, SubmoduleZModSmulOnePointData (ζ p) (mvPolynomialIff p.1) (naturalInProof_20 p.1) (S.lam p.1))
-    (isOpenMemTarget : ∀ ε > 0, ∀ᶠ p in R.filterPrimes, ∀ {σ : Type} [Fintype σ] [DecidableEq σ]
+    (argumentInProof_479 : ∀ ε > 0, ∀ᶠ p in R.filterPrimes, ∀ {σ : Type} [Fintype σ] [DecidableEq σ]
       (E : σ → MixedSampleSpace → ZMod ((p.2 : ℕ) ^ R.n)) (a : σ × Fin R.n → ℝ≥0), IsUniformLocal (fun ω α => E α ω) →
       dist (ζ p E a) (S.ζ p E a) ≤ ε * (∑ q, (a q : ℝ)) * S.lam p.1) :
     ∃ S' : IndepCondition R, S'.κ = S.κ ∧ S'.κ₁ = S.κ₁ ∧ S'.mvPolynomialIff = mvPolynomialIff ∧
@@ -33,10 +33,10 @@ theorem resLim {R : UltrafilterFilterAtTopUniformOnData} (S : IndepCondition R) 
       hTendstoGtLam_2 := hTendstoGtLam_3
       ζ := ζ
       lamInProof_3 := zeta
-      rangeInProof_3 := fun _ _ _ k _ hNeInProof ha hε => SideWindowsTheory.filterPrimesLam lim isOpenMemTarget k hNeInProof ha hε
+      rangeInProof_3 := fun _ _ _ k _ hNeInProof ha hε => SideWindowsTheory.filterPrimesLam lim argumentInProof_479 k hNeInProof ha hε
       lift := fun z hz j => by
         obtain ⟨L, y, E, size, adm, height, hat, red⟩ := S.lift z hz j
-        exact ⟨L, y, E, size, adm, height, hat, SideWindowsTheory.distEqFilterPrimes isOpenMemTarget hat.1 red⟩ },
+        exact ⟨L, y, E, size, adm, height, hat, SideWindowsTheory.distEqFilterPrimes argumentInProof_479 hat.1 red⟩ },
     rfl, rfl, rfl, fun _ h => h⟩
 
 theorem filterPrimesIdentity_2 {A : ArithmeticGaussianGeometry} (d : ArakelovDegree A) {C} (hA : d.NumberFieldAlgebraMapCondition C) {θ : ℝ} (h0 : 1 / 2 ≤ θ) (h1 : θ < 1)
@@ -59,7 +59,7 @@ theorem filterPrimesIdentity_2 {A : ArithmeticGaussianGeometry} (d : ArakelovDeg
     κ := (1 - θ ^ 2) / 2
     κ₁ := 1 - θ
     hValuePos_7 := by nlinarith
-    mvPolynomialIff := fun i => zilberPinkHeightsIdentity (R.J i) (Λ (R.J i))
+    mvPolynomialIff := fun i => windowSecondMoment (R.J i) (Λ (R.J i))
     naturalInProof_20 := fun i => subringMembership_3 (R.J i) (Λ (R.J i))
     hTendstoGtLam := hκ.comp R.tendstoFilter
     hTendstoGtLam_2 := hκ₁.comp R.tendstoFilter
@@ -73,19 +73,19 @@ theorem filterPrimesIdentity_2 {A : ArithmeticGaussianGeometry} (d : ArakelovDeg
     (hT.mono fun _ h => by
       simpa only [pow_one] using
         SideWindowsTheory.sumBound_56 (valueNonneg_19 h.largeImpl).1 (valueNonneg_19 h.largeImpl).2 fun l hl => (h.mem l hl).1)
-  have comapSubmodule_3 : ∀ᶠ p in R.filterPrimes, SideWindowsTheory.PrimeNeZeroLamSideData (subringMembership (R.J p.1)) (Λ (R.J p.1)) (leCeilPrimes b (R.J p.1))
+  have argumentInProof_175 : ∀ᶠ p in R.filterPrimes, SideWindowsTheory.PrimeNeZeroLamSideData (subringMembership (R.J p.1)) (Λ (R.J p.1)) (leCeilPrimes b (R.J p.1))
       (ζ' (R.J p.1) p.2) (ζ (R.J p.1) p.2) := by
     filter_upwards [powBoundInProof_316, R.tendstoFilterPrimes.eventually (filterInProof_3 both)] with p subInProof h using h.2 p.2 subInProof.1 subInProof.2
   have small := (tendstoSubringMembership.const_mul √(2 * R.n)).comp (R.tendstoFilter.comp R.tendstoFilterPrimes)
   rw [mul_zero] at small
   obtain ⟨S', e, e₁, mvPolynomialIff, keep⟩ := resLim S (fun i => zetaInProof (subringMembership (R.J i)) (Λ (R.J i)))
     (fun i => zetaInProof_2 (subringMembership (R.J i)) (Λ (R.J i))) (fun p => ζ' (R.J p.1) p.2) (lim.comp R.tendstoFilter)
-    (hTendstoGtLam_3.comp R.tendstoFilter) (comapSubmodule_3.mono fun _ h => h.lamInProof_3) fun ε hε => by
-      filter_upwards [comapSubmodule_3, small.eventually_le_const hε] with p h le σ _ _ E a hE
+    (hTendstoGtLam_3.comp R.tendstoFilter) (argumentInProof_175.mono fun _ h => h.lamInProof_3) fun ε hε => by
+      filter_upwards [argumentInProof_175, small.eventually_le_const hε] with p h le σ _ _ E a hE
       exact (h.isOpenMemTarget E a hE).trans (mul_le_mul_of_nonneg_right
         (mul_le_mul_of_nonneg_right le (by positivity)) (Nat.cast_nonneg _))
   refine ⟨S', e, e₁, ?_⟩
   rw [mvPolynomialIff]
-  exact keep (fun p _ ξ => ValuationSubringMvPolynomial ξ (zetaInProof (subringMembership (R.J p.1)) (Λ (R.J p.1)))) (comapSubmodule_3.mono fun _ h => h.exact)
+  exact keep (fun p _ ξ => ValuationSubringMvPolynomial ξ (zetaInProof (subringMembership (R.J p.1)) (Λ (R.J p.1)))) (argumentInProof_175.mono fun _ h => h.exact)
 
 end ArithmeticProofFramework.PrimePowerModules

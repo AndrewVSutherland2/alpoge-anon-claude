@@ -40,7 +40,7 @@ theorem expBound_141 {φ : G → ℕ → ℕ → ℕ → ℝ} {η β ε T Δ c1 
   have hT0Impl : 0 < T := by nlinarith
   have hr0 : (0 : ℝ) ≤ r * Δ := by positivity
   have realInProof_70 : (r : ℝ) * Δ ≤ T := by linarith
-  obtain ⟨hn1, hn2, hNeInProof, hLam_8, differentiableOnEqExp, hRangeEqBy_13, hlev, hRangeEqBy_16⟩ :=
+  obtain ⟨hn1, hn2, hNeInProof, hLam_8, argumentInProof_397, hRangeEqBy_13, hlev, hRangeEqBy_16⟩ :=
     expBound_55 (φ := φ) (c1 := c1) hη hLe_63 hLe_128 hε hLtInProof_15 hc1 hΔ hu0 logInProof_164 startInProof measurableInProof_43 realInProof_70 τ
   have finsuppSingle_54 : ∀ k, 0 ≤ expInProof_43 φ ε T Δ τ r k := fun k => (startInProof _ _ _ _).1
   have hDivNeZeroDistinct_2 : ∀ k : ℕ, β < ((k : ℝ) + 1) * η → expInProof_43 φ ε T Δ τ r k = 0 :=
@@ -54,7 +54,7 @@ theorem expBound_141 {φ : G → ℕ → ℕ → ℕ → ℝ} {η β ε T Δ c1 
     have h3 := le_abs_self (Real.exp (Δ / 2) - 1 - Δ / 2)
     nlinarith
   set n : ℝ := (expInProof_42 ε T Δ r : ℝ) with hn
-  set subMembership := rangeInProof_16 η β (expInProof_43 φ ε T Δ τ r) with subMembershipRange
+  set argumentInProof_508 := rangeInProof_16 η β (expInProof_43 φ ε T Δ τ r) with subMembershipRange
   set N := expInProof_60 ε T Δ c1 with hXIdentity_2
   set b := 2 * ε * T / (2 * ε * T + r * Δ) with hBEqMatrix
   set I := ∫ u in (r : ℝ) * Δ..(r : ℝ) * Δ + Δ, expRangeFilter η β ((r : ℝ) * Δ) Δ
@@ -90,16 +90,16 @@ theorem expBound_141 {φ : G → ℕ → ℕ → ℕ → ℝ} {η β ε T Δ c1 
   have hcc : targetExp φ η β ε T Δ γ ψ τ r = W / I := rfl
   set cc := targetExp φ η β ε T Δ γ ψ τ r with antidiagonalTupleInProof_7
   have hcc0 : 0 ≤ cc := by rw [hcc]; exact div_nonneg hPolynomialGtAlgebraMap hIdealEqPosOfNeZero_3.le
-  have hSubMembershipEqBy_3 : cc * subMembership ≤ 16 * b := by
-    have h1 : subMembership * Δ ≤ 8 * I := by linarith [hSubMembershipLeIntegral]
-    have h2 : cc * (subMembership * Δ) ≤ cc * (8 * I) := mul_le_mul_of_nonneg_left h1 hcc0
+  have hSubMembershipEqBy_3 : cc * argumentInProof_508 ≤ 16 * b := by
+    have h1 : argumentInProof_508 * Δ ≤ 8 * I := by linarith [hSubMembershipLeIntegral]
+    have h2 : cc * (argumentInProof_508 * Δ) ≤ cc * (8 * I) := mul_le_mul_of_nonneg_left h1 hcc0
     have h3 : cc * (8 * I) = 8 * W := by rw [hcc]; field_simp
-    have h4 : cc * subMembership * Δ ≤ 16 * b * Δ := by linarith [h2, h3, hW]
+    have h4 : cc * argumentInProof_508 * Δ ≤ 16 * b * Δ := by linarith [h2, h3, hW]
     exact le_of_mul_le_mul_right h4 hΔ
   have hMulEqBy_267 : cc * n * c1 ≤ 16 * b * η := by
-    have h1 : cc * (c1 * n) ≤ cc * (η * subMembership) := mul_le_mul_of_nonneg_left hlev hcc0
-    have h2 : cc * (η * subMembership) = η * (cc * subMembership) := by ring
-    have h3 : η * (cc * subMembership) ≤ η * (16 * b) := mul_le_mul_of_nonneg_left hSubMembershipEqBy_3 hη.le
+    have h1 : cc * (c1 * n) ≤ cc * (η * argumentInProof_508) := mul_le_mul_of_nonneg_left hlev hcc0
+    have h2 : cc * (η * argumentInProof_508) = η * (cc * argumentInProof_508) := by ring
+    have h3 : η * (cc * argumentInProof_508) ≤ η * (16 * b) := mul_le_mul_of_nonneg_left hSubMembershipEqBy_3 hη.le
     linarith
   have hw0 : ∀ s : ℕ, 0 ≤ cc * N * Real.exp ((s : ℝ) * η / 2) := fun s =>
     mul_nonneg (mul_nonneg hcc0 inlInr.le) (Real.exp_pos _).le
@@ -177,14 +177,14 @@ theorem expBound_141 {φ : G → ℕ → ℕ → ℕ → ℝ} {η β ε T Δ c1 
       intervalIntegral.integral_nonneg hT0Impl.le (fun u _ => hSumEqFinsumNonneg u)
     have hPolyIdentity_2 : 0 ≤ ∫ u in (0 : ℝ)..T, polyInProof η (expInProof_43 φ ε T Δ τ r) s u * Real.exp (-u) :=
       intervalIntegral.integral_nonneg hT0Impl.le (fun u _ => mul_nonneg (hSumEqFinsumNonneg u) (Real.exp_pos _).le)
-    have hAlgebraMapNeZero : 0 ≤ η * subMembership := by positivity
+    have argumentInProof_405 : 0 ≤ η * argumentInProof_508 := by positivity
     have uniformPoints : 0 < Real.exp (-((s : ℝ) * η)) := Real.exp_pos _
     have hdiag : (∫ u in (0 : ℝ)..T, polyInProof η (expInProof_43 φ ε T Δ τ r) s u * Real.exp (-u)) *
         (∫ u in (0 : ℝ)..T, polyInProof η (expInProof_43 φ ε T Δ τ r) s u) ≤
         n ^ 2 * Real.exp (-((s : ℝ) * η)) := by
-      calc _ ≤ (Real.exp (-((s : ℝ) * η)) * (η * subMembership)) * (η * subMembership) :=
+      calc _ ≤ (Real.exp (-((s : ℝ) * η)) * (η * argumentInProof_508)) * (η * argumentInProof_508) :=
             mul_le_mul hLcmPos hci hValuationDistinct_17 (by positivity)
-        _ = Real.exp (-((s : ℝ) * η)) * (η * subMembership) ^ 2 := by ring
+        _ = Real.exp (-((s : ℝ) * η)) * (η * argumentInProof_508) ^ 2 := by ring
         _ ≤ Real.exp (-((s : ℝ) * η)) * n ^ 2 := by
             gcongr
         _ = _ := by ring
@@ -195,7 +195,7 @@ theorem expBound_141 {φ : G → ℕ → ℕ → ℕ → ℝ} {η β ε T Δ c1 
       (div_le_self (mul_nonneg hPolyIdentity_2 hValuationDistinct_17) hcard1).trans hdiag
     have hErrBound : C1 * Real.log n ≤ |C1| * ((2 * ε * T + r * Δ) / 2 + Real.log (2 / ε)) :=
       (mul_le_mul_of_nonneg_right (le_abs_self C1) hLogEqLogNonneg_41).trans
-        (mul_le_mul_of_nonneg_left differentiableOnEqExp (abs_nonneg _))
+        (mul_le_mul_of_nonneg_left argumentInProof_397 (abs_nonneg _))
     have hne2 : 0 ≤ n ^ 2 * Real.exp (-((s : ℝ) * η)) := by positivity
     have := mul_le_mul_of_nonneg_left (show C1 * Real.log n + δ * T ≤
       |C1| * ((2 * ε * T + r * Δ) / 2 + Real.log (2 / ε)) + δ * T by linarith) hne2

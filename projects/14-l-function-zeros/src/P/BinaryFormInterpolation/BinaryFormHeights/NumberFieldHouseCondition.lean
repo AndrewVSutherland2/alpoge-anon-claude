@@ -57,7 +57,7 @@ theorem valuationStrictBound (k H : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ SupportMonom
   have hzI : ∀ v, ∃ R' : ℕ, BinaryForms.IsIntegerStepWithin (E.z v) R' := fun v => ⟨R, hz v⟩
   set T : ℕ → Fin k → ℝ := fun i v => ∑ a ∈ Finset.Ioc (2 ^ i : ℕ) (2 ^ (i + 1)),
     (FiniteMassSubmoduleSystem.rank ((E.z v).step (a : ℝ)) + 1 - FiniteMassSubmoduleSystem.rank ((E.z v).step (1 - (a : ℝ)))) with hT
-  set f : ℕ → ℝ := fun i => matrixIdentity_10 h E (artinLSeriesSubring h E.z (2 ^ i)) (2 ^ i) with hf
+  set f : ℕ → ℝ := fun i => matrixIdentity_10 h E (truncateFamily h E.z (2 ^ i)) (2 ^ i) with hf
   have hstepImpl : ∀ i, f i - CsImpl * (2 : ℝ) ^ i * ∑ v, T i v - CsImpl * (2 : ℝ) ^ i * Real.log (4 * (2 : ℝ) ^ i) ≤
       f (i + 1) := by
     intro i
@@ -77,8 +77,8 @@ theorem valuationStrictBound (k H : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ SupportMonom
   have hPrimrecIdentity : -Cb ≤ f 0 := by
     have := hbase E hH h₀ E.z hfin
     simpa [hf] using this
-  have hSupIdentity : subInProof_38 h (artinLSeriesSubring h E.z (2 ^ ν)) (2 ^ ν) = subInProof_38 h E.z (2 ^ ν) := by
-    unfold subInProof_38 artinLSeriesSubring
+  have hSupIdentity : subInProof_38 h (truncateFamily h E.z (2 ^ ν)) (2 ^ ν) = subInProof_38 h E.z (2 ^ ν) := by
+    unfold subInProof_38 truncateFamily
     congr 1
     funext p
     rw [L2Filtration.stepIdentity]
@@ -124,7 +124,7 @@ theorem valuationStrictBound (k H : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ SupportMonom
       _ ≤ 3 * Real.log (2 * R) := by linarith
   have hLogBound_90 : ∑ i ∈ Finset.range ν, (2 : ℝ) ^ i * Real.log (4 * (2 : ℝ) ^ i) ≤
       6 * ((R : ℝ) * Real.log (2 * R)) := by
-    have hAlgebraMapNeZero : 0 ≤ Real.log (4 * (2 : ℝ) ^ ν) := Real.log_nonneg (by nlinarith)
+    have argumentInProof_405 : 0 ≤ Real.log (4 * (2 : ℝ) ^ ν) := Real.log_nonneg (by nlinarith)
     calc ∑ i ∈ Finset.range ν, (2 : ℝ) ^ i * Real.log (4 * (2 : ℝ) ^ i)
         ≤ ∑ i ∈ Finset.range ν, (2 : ℝ) ^ i * Real.log (4 * (2 : ℝ) ^ ν) := by
           refine Finset.sum_le_sum fun i hi => mul_le_mul_of_nonneg_left ?_ (by positivity)
@@ -133,8 +133,8 @@ theorem valuationStrictBound (k H : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ SupportMonom
             pow_le_pow_right₀ (by norm_num) (Finset.mem_range.1 hi).le
           linarith
       _ = (∑ i ∈ Finset.range ν, (2 : ℝ) ^ i) * Real.log (4 * (2 : ℝ) ^ ν) := by rw [Finset.sum_mul]
-      _ ≤ (2 : ℝ) ^ ν * Real.log (4 * (2 : ℝ) ^ ν) := mul_le_mul_of_nonneg_right hgeom hAlgebraMapNeZero
-      _ ≤ (2 * R) * (3 * Real.log (2 * R)) := mul_le_mul hPowIdentity_903 hLogEqBy_4 hAlgebraMapNeZero (by linarith)
+      _ ≤ (2 : ℝ) ^ ν * Real.log (4 * (2 : ℝ) ^ ν) := mul_le_mul_of_nonneg_right hgeom argumentInProof_405
+      _ ≤ (2 * R) * (3 * Real.log (2 * R)) := mul_le_mul hPowIdentity_903 hLogEqBy_4 argumentInProof_405 (by linarith)
       _ = 6 * ((R : ℝ) * Real.log (2 * R)) := by ring
   have hcast : (((2 ^ ν : ℕ) : ℝ)) = (2 : ℝ) ^ ν := by push_cast; ring
   have hLastMap : MvPolynomialTotalDegreeCondition * ((2 ^ ν : ℕ) : ℝ) * Real.log (2 * ((2 ^ ν : ℕ) : ℝ)) ≤ 4 * MvPolynomialTotalDegreeCondition * ((R : ℝ) * Real.log (2 * R)) := by
@@ -144,10 +144,10 @@ theorem valuationStrictBound (k H : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ SupportMonom
             Real.log_le_log (by positivity) (by linarith)
         _ = Real.log 2 + Real.log (2 * R) := Real.log_mul (by norm_num) (by positivity)
         _ ≤ 2 * Real.log (2 * R) := by linarith
-    have hAlgebraMapNeZero : 0 ≤ Real.log (2 * (2 : ℝ) ^ ν) := Real.log_nonneg (by linarith)
+    have argumentInProof_405 : 0 ≤ Real.log (2 * (2 : ℝ) ^ ν) := Real.log_nonneg (by linarith)
     calc MvPolynomialTotalDegreeCondition * (2 : ℝ) ^ ν * Real.log (2 * (2 : ℝ) ^ ν) = MvPolynomialTotalDegreeCondition * ((2 : ℝ) ^ ν * Real.log (2 * (2 : ℝ) ^ ν)) := by ring
       _ ≤ MvPolynomialTotalDegreeCondition * ((2 * R) * (2 * Real.log (2 * R))) :=
-          mul_le_mul_of_nonneg_left (mul_le_mul hPowIdentity_903 hl hAlgebraMapNeZero (by linarith)) hCt
+          mul_le_mul_of_nonneg_left (mul_le_mul hPowIdentity_903 hl argumentInProof_405 (by linarith)) hCt
       _ = 4 * MvPolynomialTotalDegreeCondition * ((R : ℝ) * Real.log (2 * R)) := by ring
   have hbmImpl : Cb ≤ Cb / Real.log 2 * ((R : ℝ) * Real.log (2 * R)) := by
     have h1 : Real.log 2 ≤ (R : ℝ) * Real.log (2 * R) := by nlinarith

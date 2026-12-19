@@ -36,7 +36,7 @@ theorem _root_.ModSpecTheory.infinitePlaceInProof_6 {infinitePlaceInProof : ℕ}
       Set.Subset.antisymm (fun p u => xMembership ((((L2 _ _).1 (A _ m)).2 p).2 (A p u))) (hImageMonoIdentity (A _ m))⟩
   · rintro _ ⟨l, q, h, u, rfl⟩
     obtain ⟨N, hN⟩ := degreeEqN 𝒟
-    have cc : ∀ k, ContinuousOn (fun T => OptimalSubvarieties.co M T k) (OptimalSubvarieties.detEqUniv g r) := fun k T v =>
+    have cc : ∀ k, ContinuousOn (fun T => OptimalSubvarieties.co M T k) (OptimalSubvarieties.upperLeftSiegelDomain g r) := fun k T v =>
       (((a.b.hB1 g r).1 T v).2.2.1 _).continuousAt.continuousWithinAt
     refine ⟨(al l q (no h) u).1, algebraicNumbers_5 a.G.f.subgroupInProof_21 (fun i => ContinuousOn.mul (continuousOn_finset_prod _ fun k _ =>
       ((cc k).comp continuousOn_fst fun p v => (hImageMonoIdentity h v).1).pow _)
@@ -62,23 +62,23 @@ theorem _root_.ModSpecTheory.infinitePlaceInProof_6 {infinitePlaceInProof : ℕ}
     rw [(a.b.conjInProof_29 g r σ _ _ u 𝔲 m 𝒟.symm).1, (a.G.conj g σ _ _ _ m.pure).1, (cjImpl S B.E σ _ _ w n).1, ← k1Impl] at k2Impl
     exact ⟨_, c0, Nat.add_right_cancel ((al _ _ (no (L1 _ c0.2.1).1) le_sup_right).2.trans ((Nat.add_right_cancel k2Impl).trans
       (al _ p (no (L1 p hp).1) le_sup_right).2.symm))⟩
-  · obtain ⟨c', F, c0, submoduleZMod_2, fractionRingAlgebraMap⟩ := fractionRingAlgebraMap g r B
+  · obtain ⟨c', F, c0, argumentInProof_439, fractionRingAlgebraMap⟩ := fractionRingAlgebraMap g r B
     choose 𝒩 memPts_5 subringInProof_503 using fun p : memPts B.E.n × B.D.IsCompactIndLinearIndependentYData => (fx g r B).2 p.1 p.2 c' N c0
     obtain ⟨s, hs⟩ := b.fin
     have singleMembership := ((x.idx B.D).1 M M0).2
     refine ((s.finite_toSet.prod ((Set.finite_range fun k : _ ⧸ (B.D.subMembership M).subgroupOf (B.D.subMembership 1) => k.out.1).prod
-      (submoduleZMod_2.biUnion fun p _ => memPts_5 p))).image fun k => SubmoduleFinAttributeCandData.fixedFieldMemIcc M (valuationStrictBound k.1⁻¹ k.2.1⁻¹ '' {z | IntegralIdentityLogCondition k.2.2 z})).subset ?_
+      (argumentInProof_439.biUnion fun p _ => memPts_5 p))).image fun k => SubmoduleFinAttributeCandData.fixedFieldMemIcc M (valuationStrictBound k.1⁻¹ k.2.1⁻¹ '' {z | IntegralIdentityLogCondition k.2.2 z})).subset ?_
     rintro _ ⟨-, l, q, h, sz, rfl⟩
     obtain ⟨γ, g1, δ, g2, k, k1Impl, k2Impl⟩ := fractionRingAlgebraMap q (hFibIdentity h ((L2 _ _).2 (no h)).1)
     obtain ⟨η, -, -, -, t2⟩ := (t g r B).1 γ g1 δ g2
     obtain ⟨l', -, -, t3Impl, univPiFinset⟩ := t2 l
-    obtain ⟨-, ltOfLeOfNeSubAddCancel, powBoundInProof_10, -⟩ := univPiFinset q (no h)
+    obtain ⟨-, argumentInProof_482, powBoundInProof_10, -⟩ := univPiFinset q (no h)
     obtain ⟨γ', continuousLinearMapInProof, subgroupInProof_2, decayLog⟩ := (hs γ g1).2
     have liftExistsNatGe := QuotientGroup.eq.1 (QuotientGroup.out_eq' (s := (B.D.subMembership M).subgroupOf (B.D.subMembership 1))
       (QuotientGroup.mk ⟨δ, AdelicGaloisAction.subMembershipLePow (one_dvd 3) g2⟩))
-    refine ⟨(γ', _, l'), ⟨continuousLinearMapInProof, ⟨QuotientGroup.mk ⟨δ, AdelicGaloisAction.subMembershipLePow (one_dvd 3) g2⟩, rfl⟩, Set.mem_biUnion k1Impl ((subringInProof_503 k l' _ k2Impl (t3Impl N sz)).1 (ltOfLeOfNeSubAddCancel h))⟩,
+    refine ⟨(γ', _, l'), ⟨continuousLinearMapInProof, ⟨QuotientGroup.mk ⟨δ, AdelicGaloisAction.subMembershipLePow (one_dvd 3) g2⟩, rfl⟩, Set.mem_biUnion k1Impl ((subringInProof_503 k l' _ k2Impl (t3Impl N sz)).1 (argumentInProof_482 h))⟩,
       .trans (congrArg _ ?_) (arithmeticActionIdentity_20 a (hFibIdentity h) decayLog liftExistsNatGe)⟩
-    rw [show {z | IntegralIdentityLogCondition l' z} = valuationStrictBound γ δ '' submoduleSubmodule l q from powBoundInProof_10 ▸ Set.ext fun z => (((L2 _ _).1 (ltOfLeOfNeSubAddCancel h)).2 z).symm, Set.image_image]
+    rw [show {z | IntegralIdentityLogCondition l' z} = valuationStrictBound γ δ '' submoduleSubmodule l q from powBoundInProof_10 ▸ Set.ext fun z => (((L2 _ _).1 (argumentInProof_482 h)).2 z).symm, Set.image_image]
     exact Set.image_congr fun z u => mulIdentity_18 a g1 (OptimalSubvarieties.baseVarInProof_3 a.l subgroupInProof_2) _ _ (hFibIdentity h u)
 end MixedShimura.MatrixSpanBoundCondition
 end

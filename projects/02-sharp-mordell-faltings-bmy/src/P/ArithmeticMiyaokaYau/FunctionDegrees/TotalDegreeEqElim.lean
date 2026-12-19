@@ -31,8 +31,8 @@ theorem iffPlaceAlgebraMap (L : CardInjectiveSupportMonomialPrimes) (fd : Arithm
     obtain ⟨f, hfd, hf⟩ := (fd ℂ C.K).single P
     obtain ⟨y, rfl⟩ := (rep C n hn).2 f (totalDegreeEqElim g n)
       (Nat.add_le_add_right (hfd.trans (Nat.add_le_add_right hg 1)) _)
-    have rEqZero : C.analyticAtIdentity (totalDegreeEqElim g n) y ≠ 0 := fun h0 => hNeInProof ((hf Q).1 (Or.inl h0))
-    obtain ⟨h1, h2⟩ := h y rEqZero ⟨P, hAsIdealIff, (hf P).2 rfl⟩
+    have argumentInProof_438 : C.analyticAtIdentity (totalDegreeEqElim g n) y ≠ 0 := fun h0 => hNeInProof ((hf Q).1 (Or.inl h0))
+    obtain ⟨h1, h2⟩ := h y argumentInProof_438 ⟨P, hAsIdealIff, (hf P).2 rfl⟩
     have hQf : ¬Q.oneLeFinrank 1 (C.analyticAtIdentity (totalDegreeEqElim g n) y) := fun h' => hNeInProof ((hf Q).1 h')
     by_cases h0 : Q.oneLeFinrank 0 (C.analyticAtIdentity (totalDegreeEqElim g n) y)
     · have hvImpl := L.ratFunc_2 ℂ C.K Q _ h0
@@ -41,8 +41,8 @@ theorem iffPlaceAlgebraMap (L : CardInjectiveSupportMonomialPrimes) (fd : Arithm
         exact hQf hvImpl
       · exact h2 _ ha ⟨Q, hQ, hvImpl⟩
     · refine h1 ⟨Q, hQ, Or.inr ?_⟩
-      rw [orderIdentity L Q rEqZero]
-      rw [valuationIff_3 Q rEqZero] at h0
+      rw [orderIdentity L Q argumentInProof_438]
+      rw [valuationIff_3 Q argumentInProof_438] at h0
       omega
 
 theorem submoduleIff_45 (L : CardInjectiveSupportMonomialPrimes) (dl : PureEtaleCoordinatesSubmoduleData) (tendstoGtCoeff : GraphEtaleCoordinatesSubmoduleData) (fd : ArithmeticEffectiveFormCondition_4) (rep : InlCondition)

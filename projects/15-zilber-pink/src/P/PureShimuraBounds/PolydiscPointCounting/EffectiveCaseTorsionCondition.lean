@@ -1,10 +1,10 @@
 import P.PureShimuraBounds.PolydiscPointCounting.Over
-import P.PureShimuraBounds.PolydiscPointCounting.GeneratorsCondition
+import P.PureShimuraBounds.PolydiscPointCounting.MaximalSpecialAndExceptionalBounds
 
 structure PureShimuraBounds.J.EffectiveCaseTorsionCondition : Prop where
   ackCondition_3 : PureShimuraBounds.EffectiveBound
-  effectiveForm_2 : PureShimuraBounds.ComputableNumberFieldCondition
+  effectiveForm_2 : PureShimuraBounds.BoundedModelAndOptimalBounds
   existsSubalgebraDistCondition : PureShimuraBounds.ForAllDataFrameCondition_3
-  detIdentityLeM : PureShimuraBounds.GroundNumberFieldCondition
-  cardEqGenus : PureShimuraBounds.GeneratorsCondition
+  detIdentityLeM : PureShimuraBounds.ModelWithLieHullBounds
+  cardEqGenus : PureShimuraBounds.MaximalSpecialAndExceptionalBounds
   rootIff_3 : PureShimuraBounds.ExplicitConstantsFormImpl

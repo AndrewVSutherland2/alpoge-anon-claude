@@ -1,7 +1,7 @@
 import Mathlib
 import P.ClassFieldTheory.LSeriesContinuation.AevalIdentity
 
-namespace DeductionImpl.LSeriesContinuation.AddSubmonoidIsFormCondition
+namespace ClassFieldTheory.LSeriesContinuation.AddSubmonoidIsFormCondition
 
 open NumberField NumberField.InfinitePlace NumberField.mixedEmbedding Complex MeasureTheory
 
@@ -10,7 +10,7 @@ open scoped Classical nonZeroDivisors
 variable {K : Type*} [Field K] [NumberField K]
 
 theorem basisOfFractionalIdealIdentity (M : FractionalIdeal (𝓞 K)⁰ K) (hM : M ≠ 0) (x : K) :
-    x ∈ DeductionImpl.LSeriesContinuation.hspanLinearMap (M : Set K) ↔
+    x ∈ ClassFieldTheory.LSeriesContinuation.hspanLinearMap (M : Set K) ↔
       ∃ k : Module.Free.ChooseBasisIndex ℤ (Units.mk0 M hM) → ℤ,
         x = ∑ j, (k j : ℚ) • (basisOfFractionalIdeal K (Units.mk0 M hM)).traceDual j := by
   set I := Units.mk0 M hM with hI
@@ -42,4 +42,4 @@ theorem basisOfFractionalIdealIdentity (M : FractionalIdeal (𝓞 K)⁰ K) (hM :
     push_cast
     rfl
 
-end DeductionImpl.LSeriesContinuation.AddSubmonoidIsFormCondition
+end ClassFieldTheory.LSeriesContinuation.AddSubmonoidIsFormCondition

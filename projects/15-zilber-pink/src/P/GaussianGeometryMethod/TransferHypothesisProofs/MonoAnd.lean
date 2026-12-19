@@ -38,9 +38,9 @@ private theorem cardLeImage (B : Finset (Pair F)) (w : Nat.Primes → ℝ)
   rw [Finset.card_eq_sum_card_image Sigma.fst B, Nat.cast_sum, Finset.sum_mul]
   refine Finset.sum_le_sum fun P _ => ?_
   rw [← cardEqFilter]
-  have differentiableOnEqExp := ArithmeticProofFramework.Ultralimits.PrimesCardCondition_2.logBound_26 P.2
+  have argumentInProof_397 := ArithmeticProofFramework.Ultralimits.PrimesCardCondition_2.logBound_26 P.2
   calc ((detLogIff B P).card : ℝ) * (1 / 2) ≤ (detLogIff B P).card * Real.log (P : ℕ) :=
-        mul_le_mul_of_nonneg_left differentiableOnEqExp (Nat.cast_nonneg _)
+        mul_le_mul_of_nonneg_left argumentInProof_397 (Nat.cast_nonneg _)
     _ ≤ w P * Real.log (P : ℕ) := mul_le_mul_of_nonneg_right (hw P) (by linarith)
 
 private theorem logIdentity_17 {m : ℤ} (hm : m ≠ 0) : Arithmetic.intLogHeight m = Real.log (m.natAbs : ℝ) := by
@@ -231,11 +231,11 @@ theorem monoAnd : HeightTransferCondition_16 := by
     have hd : (0 : ℝ) < Module.finrank ℚ A.F := dimPos_2 A
     have hle : (padicValInt P.1 (Algebra.norm ℤ u) : ℝ) / Module.finrank ℚ A.F ≤ 1 :=
       (div_le_div_of_nonneg_right (by exact_mod_cast hvImpl) hd.le).trans hg
-    have differentiableOnEqExp : Real.log (P.1 : ℕ) ≤ S.memOfValuationLeOne := (S.hP P hP).2
+    have argumentInProof_397 : Real.log (P.1 : ℕ) ≤ S.memOfValuationLeOne := (S.hP P hP).2
     have hLogNonneg : 0 ≤ Real.log (P.1 : ℕ) := Real.log_natCast_nonneg _
     have key : (padicValInt P.1 (Algebra.norm ℤ u) : ℝ) / Module.finrank ℚ A.F *
         Real.log (P.1 : ℕ) ≤ S.memOfValuationLeOne :=
-      (mul_le_of_le_one_left hLogNonneg hle).trans differentiableOnEqExp
+      (mul_le_of_le_one_left hLogNonneg hle).trans argumentInProof_397
     rw [normFinrankPadicValInt, hpowImpl, map_pow, padicValIntIdentity_2]
     push_cast
     have hG : (0 : ℝ) ≤ G := Nat.cast_nonneg G

@@ -175,7 +175,7 @@ theorem aevalEqZero_72 {Q ι : Type} [Field Q] [Finite ι] [Finite σ] [Algebra 
         ∀ᶠ n in hyperfilter ℕ, ∀ P : MvPolynomial σ k, aeval (ξ n) P = 0 → aeval (x n) P = 0 := by
   have r (x : ℕ → σ → k) (i) : RingHom.id F (Sum.elim (fun i => π fun n => c n i) (fun i => π fun n => x n i) i) =
       π fun n => Sum.elim (c n) (x n) i := by cases i <;> rfl
-  have totalDegreeIffEval (x : ℕ → σ → k) (m : ∀ A ∈ maxLeRange (fun i => π fun n => c n i) '' T, aeval (fun i => π fun n => x n i) A = 0) :
+  have argumentInProof_518 (x : ℕ → σ → k) (m : ∀ A ∈ maxLeRange (fun i => π fun n => c n i) '' T, aeval (fun i => π fun n => x n i) A = 0) :
       ∀ᶠ n in hyperfilter ℕ, ∀ P : MvPolynomial σ k, aeval (ξ n) P = 0 → aeval (x n) P = 0 :=
     (l.fin (k := Q) (RingHom.id F) hq (r x)).mono fun n p P z => (g n P).1 z _ (forall_mem_image.2 fun A a =>
       (aevalIdentity_227 _ _ A).trans (p A ((aevalIdentity_227 _ _ A).symm.trans (m _ ⟨A, a, rfl⟩))))
@@ -186,11 +186,11 @@ theorem aevalEqZero_72 {Q ι : Type} [Field Q] [Finite ι] [Finite σ] [Algebra 
       obtain ⟨P, rfl⟩ := map_surjective π l.gEqInl P
       refine (aevalIdentity_199 (B := fun _ => k) (ϖ := π) (π := π) (RingHom.id F) (fun _ => rfl) (z := fun n i => x' i n)
         (y := fun i => π (x' i)) (fun _ => rfl) P).trans ((l.ker _).2 ?_)
-      filter_upwards [totalDegreeIffEval (fun n i => x' i n) m, (hPowLeG.ker _).1 ((aevalIdentity_199 ρ h hy P).symm.trans ((map_eq_zero ρ).2 z))] with n p q using p _ q
+      filter_upwards [argumentInProof_518 (fun n i => x' i n) m, (hPowLeG.ker _).1 ((aevalIdentity_199 ρ h hy P).symm.trans ((map_eq_zero ρ).2 z))] with n p q using p _ q
     · obtain ⟨x, x1, -, powBoundInProof_2⟩ := aevalIdentity_16 l hPowLeG ρ h (Y := fun n => {x | ∀ A ∈ maxLeRange (c n) '' T, aeval x A = 0}) g hy (fun _ => subset_rfl)
         (fun _ _ _ p => p) P z
       exact powBoundInProof_2 (m _ (forall_mem_image.2 fun A a => (aevalIdentity_227 _ _ A).trans ((l.starIffHyperfilter (RingHom.id F) (γ := algebraMap Q F) (g := fun _ => algebraMap Q k) hq (r x) A).2
         (x1.mono fun n p => (aevalIdentity_227 _ _ A).symm.trans (p _ ⟨A, a, rfl⟩)))))
-  exact ⟨gp, fun x m => totalDegreeIffEval x fun A a => m A ((gp A).2 fun _ p => p A a)⟩
+  exact ⟨gp, fun x m => argumentInProof_518 x fun A a => m A ((gp A).2 fun _ p => p A a)⟩
 
 end UniformBounds.SubsetAdjoinRangeSubsetIffTheory

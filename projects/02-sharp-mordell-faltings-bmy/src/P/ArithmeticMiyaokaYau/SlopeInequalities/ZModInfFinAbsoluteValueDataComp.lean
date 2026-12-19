@@ -17,7 +17,7 @@ private theorem ZModInfFinAbsoluteValueData.comp {F : Type} [Field F] [Algebra F
 
 private theorem polynomialIdentity_2 (hD : MvPolynomialFinrankCondition_3) (hV : CardFilterCardCondition) (hC : ArithmeticRelativeFormCarrier) (d s : ℕ) (ε : ℝ) (hε : 0 < ε) (k : ℕ) : ∀ n, n + k = s →
     ∀ Q : Finset (Fin n → MvPolynomial (Fin s) ℤ), ∃ P : Finset (Σ n, Fin n → MvPolynomial (Fin s) ℤ),
-      NumberFieldCondition_2 fun F _ _ _ => finrank ℚ F ≤ d → ∀ b : Fin s → AlgebraicClosureCarrier, PointsImpl F b → ∀ p ∈ Q, (∀ j, aeval b (p j) = 0) →
+      NumberFieldCondition_2 fun F _ _ _ => finrank ℚ F ≤ d → ∀ b : Fin s → AlgebraicClosureCarrier, GaloisStablePoints F b → ∀ p ∈ Q, (∀ j, aeval b (p j) = 0) →
         LinearIndependent AlgebraicClosureCarrier (fun j => evalLeUniv b (p j)) →
         ∃ p ∈ P, ∃ (r : ℕ) (u : Fin r → Fin s → AlgebraicClosureCarrier), IndexMatrixCondition p.2 b u ∧ ZModInfFinAbsoluteValueData F b u (ε * (ht b + 1)) := by
   induction k with

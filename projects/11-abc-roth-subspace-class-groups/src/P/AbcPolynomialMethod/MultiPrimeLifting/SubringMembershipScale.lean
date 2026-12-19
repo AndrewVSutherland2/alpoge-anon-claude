@@ -28,7 +28,7 @@ structure RootAckScaleLargeScaleData {A : ArithmeticGaussianGeometry} (d : Arake
   hResIdentity : ∀ P : Nat.Primes, BotStepLinesCases (p := P) (A.res P) n
   logInProof_11 : PrimesResLargeErrData d naturalInProof_14 naturalInProof_19 scale
     (cardFactorialLinearIndependent (1 / 2) (subringMembership scale) (Real.log scale ^ naturalInProof_14)) matrixNeZero
-  comapSubmodule_3 : ∀ P : Nat.Primes, scale ^ 10 ≤ (P : ℕ) → (P : ℕ) ≤ 2 * scale ^ 10 →
+  side_at_prime : ∀ P : Nat.Primes, scale ^ 10 ≤ (P : ℕ) → (P : ℕ) ≤ 2 * scale ^ 10 →
     PrimePowerModules.SideWindowsTheory.PrimeNeZeroLamSideData (subringMembership scale)
       (cardFactorialLinearIndependent (1 / 2) (subringMembership scale) (Real.log scale ^ naturalInProof_14))
       (leCeilPrimes naturalInProof_14 scale) (hResIdentity P) (matrixNeZero P)
@@ -69,7 +69,7 @@ def logScale_2 : ℝ := 2 * W.logScale_3 ^ 2 * (3 + 2 * W.logScale_3 ^ (W.natura
 
 def subringMembershipScale : ℝ := √(2 * n) * subringMembership W.scale * (leCeilPrimes W.naturalInProof_14 W.scale : ℝ)
 
-def subringMembershipScale_2 (k : ℕ) (s : ℝ) : ℝ := subringMembership W.scale * (n * zilberPinkHeightsIdentity W.scale W.subringMembershipScale_3) +
+def subringMembershipScale_2 (k : ℕ) (s : ℝ) : ℝ := subringMembership W.scale * (n * windowSecondMoment W.scale W.subringMembershipScale_3) +
   2 * n * k * (2 + 2 * n + n * s) * (W.subringMembershipScale_3.card + 1) ^ 2 *
     (leCeilPrimes W.naturalInProof_14 W.scale : ℝ) ^ 2 / ⌈W.scale ^ 10⌉₊
 

@@ -279,7 +279,7 @@ private theorem derivBound_5 {N : ℕ} {X : ℂ → Space N} {a : ℂ} {s ρ : �
 theorem logLogPos_8 : SpaceDifferentiableOnCondition := by
   intro N L
   set K : ℕ := ⌈32 * π * N * L / Real.log 2⌉₊ + 1 with hLogIdentity_4
-  have differentiableOnEqExp : 0 < Real.log 2 := Real.log_pos one_lt_two
+  have argumentInProof_397 : 0 < Real.log 2 := Real.log_pos one_lt_two
   have hK1 : (1 : ℝ) ≤ K := by simp [hLogIdentity_4]
   have hKL : 32 * π * N * L / Real.log 2 ≤ K := by
     rw [hLogIdentity_4]; push_cast; linarith [Nat.le_ceil (32 * π * N * L / Real.log 2)]
@@ -389,7 +389,7 @@ theorem logLogPos_8 : SpaceDifferentiableOnCondition := by
     have hE0 : E ≤ L := hL
     have : m * (K * Real.log 2) ≤ L := hAlgebraMapBound_7.trans hE0
     have hLogEqBy_97 : 32 * π * N * L ≤ K * Real.log 2 := by
-      rwa [div_le_iff₀ differentiableOnEqExp] at hKL
+      rwa [div_le_iff₀ argumentInProof_397] at hKL
     have hKLeL : 0 < K * Real.log 2 := by positivity
     have : 32 * π * N * (m * (K * Real.log 2)) ≤ K * Real.log 2 := by
       calc 32 * π * N * (m * (K * Real.log 2)) ≤ 32 * π * N * L :=

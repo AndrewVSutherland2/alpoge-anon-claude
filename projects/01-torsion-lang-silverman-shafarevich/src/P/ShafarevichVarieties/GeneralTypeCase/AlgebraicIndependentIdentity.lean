@@ -17,7 +17,7 @@ theorem algebraicIndependentIdentity {σ K R : Type} [Field K] [Field R] [Algebr
         f.IsHomogeneous m ∧ g.IsHomogeneous m ∧ f ∉ P ∧ g ∉ P ∧ w = algebraMap K R c * (ev f / ev g) := by
   obtain ⟨S, hS⟩ := fr
   have o : (1 : MvPolynomial σ O) ∉ P := (Ideal.ne_top_iff_one _).1 pr.ne_top
-  have existsNumberFieldFinrank : ∀ w : R, ∃ (c : K) (f g : MvPolynomial σ O) (m : ℕ), f.IsHomogeneous m ∧ g.IsHomogeneous m ∧ f ∉ P ∧ g ∉ P ∧
+  have argumentInProof_468 : ∀ w : R, ∃ (c : K) (f g : MvPolynomial σ O) (m : ℕ), f.IsHomogeneous m ∧ g.IsHomogeneous m ∧ f ∉ P ∧ g ∉ P ∧
       w = algebraMap K R c * (ev f / ev g) := fun w => by
     obtain ⟨f, g, m, a, b, g0Impl, rfl⟩ := al w
     obtain ⟨c', G, b1Impl, b2Impl, b3Impl⟩ := cn g m b g0Impl
@@ -26,7 +26,7 @@ theorem algebraicIndependentIdentity {σ K R : Type} [Field K] [Field R] [Algebr
     obtain ⟨c, F, a1, a2, a3⟩ := cn f m a pairIdentity
     exact ⟨c / c', F, G, _, a1, b1Impl, a2, b2Impl, by rw [map_div₀, div_mul_div_comm, ← a3, ← b3Impl, mul_div_mul_left _ _ u0]⟩
   obtain ⟨V, hV⟩ : ∃ V : ValuationSubring R, ∀ w, w ∈ V ↔ w ∈ S := ⟨⟨S, fun w => by
-    obtain ⟨c, f, g, m, a, b, pairIdentity, g0Impl, rfl⟩ := existsNumberFieldFinrank w
+    obtain ⟨c, f, g, m, a, b, pairIdentity, g0Impl, rfl⟩ := argumentInProof_468 w
     refine (O.mem_or_inv_mem c).imp (fun h => (hS _).2 ⟨_, g, m, a.C_mul ⟨c, h⟩, b, g0Impl, ?_⟩)
       fun h => (hS _).2 ⟨_, f, m, b.C_mul ⟨_, h⟩, a, pairIdentity, ?_⟩
     · rw [map_mul, eCImpl, mul_div_assoc]
@@ -46,7 +46,7 @@ theorem algebraicIndependentIdentity {σ K R : Type} [Field K] [Field R] [Algebr
     exact (pr.mem_or_mem this).elim c c'
   have comapIffValuation_3 : ∀ c : O, algebraMap K R c ∈ V ∧ (V.valuation (algebraMap K R c) < 1 ↔ C c ∈ P) := fun c => by
     simpa only [eCImpl, map_one, div_one] using polynomialMvPolynomial_3 _ _ 0 (isHomogeneous_C _ c) (isHomogeneous_one _ _) o
-  refine ⟨V, le_antisymm (fun c h => by_contra fun n => ?_) fun c h => (comapIffValuation_3 ⟨c, h⟩).1, polynomialMvPolynomial_3, existsNumberFieldFinrank⟩
+  refine ⟨V, le_antisymm (fun c h => by_contra fun n => ?_) fun c h => (comapIffValuation_3 ⟨c, h⟩).1, polynomialMvPolynomial_3, argumentInProof_468⟩
   have i := (O.mem_or_inv_mem c).resolve_left n
   rcases (lt _).1 ((comapIffValuation_3 ⟨_, i⟩).2.2 (endInProof_4 _ ((O.valuation_lt_one_iff _).2 (O.mem_nonunits_iff.1
     (O.mem_nonunits_iff_or.2 (.inr (by rwa [inv_inv]))))))) with z | z

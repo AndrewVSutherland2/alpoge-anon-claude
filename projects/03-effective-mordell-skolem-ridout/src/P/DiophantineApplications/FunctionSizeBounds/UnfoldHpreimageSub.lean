@@ -34,7 +34,7 @@ public theorem unfoldHpreimageSub : CorollariesCurvesCondition_14 := by
   intro F K _ _ _ _ 𝓑 P₀ y g k H₀ H q M _ _ P j hLogLeZ hH hq hpreimageSub_4 hIdx hM
   classical
   have hSizedIdentity_4 : SizedImpl 𝓑 P₀ y g H := sizedInProof hLogLeZ hH
-  have filterInProof_55 : ValuationCondition G := liftInProof_39.1
+  have filterInProof_55 : IsGrowthFunction G := liftInProof_39.1
   obtain ⟨hlt, -, -, -, -, -⟩ := hAlgebraMapIdentity_8 G filterInProof_55
   obtain ⟨PullBindCondition⟩ := hpreimageSub F K hLogLeZ.aevalEqAlgebraMap 𝓑.D (𝓑.CardCarrier ⊕ Empty)
   obtain ⟨instMaxInProof_2, hznImpl⟩ := hEE F K 𝓑.D (𝓑.CardCarrier ⊕ Empty) PullBindCondition (Sum.elim q Empty.elim) (by
@@ -70,7 +70,7 @@ public theorem unfoldHpreimageSub : CorollariesCurvesCondition_14 := by
   set lamIdentity : ℕ := G g'' with hGLeLamIdentity
   set N : ℕ := 2 ^ lamIdentity * L.factorial ^ lamIdentity with hN
   have cardInProof_137 : Fintype.card 𝓑.CardCarrier ≤ g := hLogLeZ.card_le
-  obtain ⟨constantZeroImpl, B1Impl, B2Impl, MatrixDetCondition, MvPowerSeriesMonomialCondition, IntermediateFieldFiniteDimensional_3⟩ := sqrtLeAdd hAlgebraMapIdentity_8 liftInProof_39 g k (Fintype.card 𝓑.CardCarrier) cardInProof_137
+  obtain ⟨argumentInProof_141, B1Impl, B2Impl, MatrixDetCondition, MvPowerSeriesMonomialCondition, IntermediateFieldFiniteDimensional_3⟩ := sqrtLeAdd hAlgebraMapIdentity_8 liftInProof_39 g k (Fintype.card 𝓑.CardCarrier) cardInProof_137
   have hAddIdentity_339 : G (g + D₁) + 2 * g + 1 ≤ G' (g + k) := MatrixDetCondition
   have hH0 : 0 ≤ H := by
     obtain ⟨b₀⟩ := hIdx
@@ -229,8 +229,8 @@ public theorem unfoldHpreimageSub : CorollariesCurvesCondition_14 := by
       simp [hWdef, hΦ]
     have hinj : ∀ i, Function.Injective (P.x (.inr i)) := fun i => (P.x (.inr i)).toRingHom.injective
     have hvar : ∀ i f (hf : f ∈ univImage_52), f ≠ 0 → P.x (.inr i) f ≠ 0 ∧
-        QuotOfSize (G' (g + k)) W (P.x (.inr i) f) := fun i f hf rEqZero => by
-      refine ⟨(map_ne_zero_iff _ (hinj i)).2 rEqZero, ?_⟩
+        QuotOfSize (G' (g + k)) W (P.x (.inr i) f) := fun i f hf argumentInProof_438 => by
+      refine ⟨(map_ne_zero_iff _ (hinj i)).2 argumentInProof_438, ?_⟩
       have h := quotOfSizeMvPolynomial W (MvPolynomial.X (i, univImage_52.equivFin ⟨f, hf⟩))
         ((addInProof _ Empty 1 0 0 0).2.2.1 (i, univImage_52.equivFin ⟨f, hf⟩))
       rw [MvPolynomial.aeval_X, hW] at h
@@ -243,8 +243,8 @@ public theorem unfoldHpreimageSub : CorollariesCurvesCondition_14 := by
     rcases hu with ((((hu | hu) | hu) | hu | hu) | hu)
     · obtain ⟨⟨i, f⟩, hif, rfl⟩ := Finset.mem_image.1 hu
       obtain ⟨-, hf⟩ := Finset.mem_product.1 hif
-      obtain ⟨hf, rEqZero⟩ := Finset.mem_filter.1 hf
-      exact hvar i f (by simp only [hCoeffIdentity_17, Finset.mem_union]; exact Or.inl (Or.inl (Or.inl hf))) rEqZero
+      obtain ⟨hf, argumentInProof_438⟩ := Finset.mem_filter.1 hf
+      exact hvar i f (by simp only [hCoeffIdentity_17, Finset.mem_union]; exact Or.inl (Or.inl (Or.inl hf))) argumentInProof_438
     · obtain ⟨⟨i, f⟩, hif, rfl⟩ := Finset.mem_image.1 hu
       obtain ⟨-, hf⟩ := Finset.mem_product.1 hif
       refine hvar i f (by simp only [hCoeffIdentity_17, Finset.mem_union]; exact Or.inl (Or.inl (Or.inr hf))) ?_
@@ -317,16 +317,16 @@ public theorem unfoldHpreimageSub : CorollariesCurvesCondition_14 := by
       simp only [P.hEqInProof, ↓reduceIte]
       rw [← Function.iterate_succ_apply' 𝓑.D m f]
       exact hmem (m + 1) hm hm1
-    · have hU2Impl : P.x (.inr i) f ∈ 𝒰 := by
+    · have argumentInProof_197 : P.x (.inr i) f ∈ 𝒰 := by
         have hinImpl : (i, f) ∈ (Finset.univ ×ˢ DifferentiableExpSubmoduleDimData) := Finset.mem_product.2 ⟨Finset.mem_univ _, hf⟩
         simp only [h𝒰, Finset.mem_union]
         exact Or.inl (Or.inl (Or.inl (Or.inr (Finset.mem_image.2 ⟨_, hinImpl, rfl⟩))))
-      refine ⟨hU2Impl, ?_, inlMemRange P _ _⟩
+      refine ⟨argumentInProof_197, ?_, inlMemRange P _ _⟩
       obtain ⟨c, -, rfl⟩ := Finset.mem_image.1 hf
       simp only [P.hEqInProof, ↓reduceIte, map_sub, 𝓑.hOneIdentity, Derivation.map_algebraMap, sub_zero, map_one]
       simp [h𝒰]
   · intro i; simp [h𝒰]
-  · exact constantZeroImpl
+  · exact argumentInProof_141
   ·
     intro x z hx hz hU
     haveI : Nonempty M := ⟨j (Classical.arbitrary _)⟩
@@ -400,12 +400,12 @@ public theorem unfoldHpreimageSub : CorollariesCurvesCondition_14 := by
         have e := hψ (⟨_, ht⟩ - ⟨_, hcmImpl⟩)
         rw [map_sub, hψ, hψ, hc'] at e
         exact e.symm
-      have hU2Impl : P.x (.inr i) (𝓑.t - algebraMap F K c) ∈ 𝒰 := by
+      have argumentInProof_197 : P.x (.inr i) (𝓑.t - algebraMap F K c) ∈ 𝒰 := by
         have hinImpl : (i, 𝓑.t - algebraMap F K c) ∈ (Finset.univ ×ˢ DifferentiableExpSubmoduleDimData) :=
           Finset.mem_product.2 ⟨Finset.mem_univ _, hmemT⟩
         simp only [h𝒰, Finset.mem_union]
         exact Or.inl (Or.inl (Or.inl (Or.inr (Finset.mem_image.2 ⟨_, hinImpl, rfl⟩))))
-      have hNeInProof := hDetDistinct i _ hmem hU2Impl
+      have hNeInProof := hDetDistinct i _ hmem argumentInProof_197
       have hne' := hNeInProof
       rw [hValueIdentity_14] at hne'
       refine ⟨sub_ne_zero.1 hne', ?_⟩

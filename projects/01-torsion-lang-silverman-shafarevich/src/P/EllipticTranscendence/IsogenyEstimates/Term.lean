@@ -75,17 +75,17 @@ noncomputable section
 
 variable {submoduleInProof : Type} [Field submoduleInProof]
 
-theorem squarefreeInProof_4 (l : submoduleInProof) (hAlgebraMapNeZero : l ≠ 0) (hl1Impl : l ≠ 1) : Squarefree (f l) := by
+theorem squarefreeInProof_4 (l : submoduleInProof) (argumentInProof_405 : l ≠ 0) (hl1Impl : l ≠ 1) : Squarefree (f l) := by
   have hf : f l = (X - C 0) * (X - C 1) * (X - C l) := by simp [f]
   rw [hf]
   refine Separable.squarefree ?_
   refine (separable_X_sub_C.mul separable_X_sub_C ?_).mul separable_X_sub_C ?_
   · exact isCoprime_X_sub_C_of_isUnit_sub (by simp)
   · refine IsCoprime.mul_left ?_ ?_
-    · exact isCoprime_X_sub_C_of_isUnit_sub (sub_ne_zero.mpr hAlgebraMapNeZero.symm).isUnit
+    · exact isCoprime_X_sub_C_of_isUnit_sub (sub_ne_zero.mpr argumentInProof_405.symm).isUnit
     · exact isCoprime_X_sub_C_of_isUnit_sub (sub_ne_zero.mpr hl1Impl.symm).isUnit
 
-theorem bEqOne_2 [CharZero submoduleInProof] (l : submoduleInProof) (hAlgebraMapNeZero : l ≠ 0) (hl1Impl : l ≠ 1) (A B γ : submoduleInProof[X])
+theorem bEqOne_2 [CharZero submoduleInProof] (l : submoduleInProof) (argumentInProof_405 : l ≠ 0) (hl1Impl : l ≠ 1) (A B γ : submoduleInProof[X])
     (hB : B.Monic) (hAB : IsCoprime A B)
     (I : derivative (f l) * A * B + 2 * f l * (derivative A * B - A * derivative B) =
       γ * B ^ 2) : B = 1 := by
@@ -132,7 +132,7 @@ theorem bEqOne_2 [CharZero submoduleInProof] (l : submoduleInProof) (hAlgebraMap
   obtain ⟨f1, hf1⟩ := s1
   have subringIdentity_10 : ¬ q ∣ f1 := by
     rintro ⟨g, hg⟩
-    exact hq.not_isUnit (squarefreeInProof_4 l hAlgebraMapNeZero hl1Impl q ⟨g, by rw [hf1, hg]; ring⟩)
+    exact hq.not_isUnit (squarefreeInProof_4 l argumentInProof_405 hl1Impl q ⟨g, by rw [hf1, hg]; ring⟩)
   rw [hf1, derivative_mul] at SubDegCondition
   have key2Impl : q ^ (j + 1) * (A * B1Impl * f1 * derivative q * (2 * C ((j : submoduleInProof) + 1) - 1)) =
       q ^ (j + 1) * (q * (derivative f1 * A * B1Impl + 2 * f1 * derivative A * B1Impl -
@@ -205,7 +205,7 @@ namespace IsogenyEstimates.V
 open Polynomial IsogenyEstimates IsogenyEstimates.V.DerivativePowSuccSeparableXSubCTheory
 
 theorem submoduleMonic : SubmoduleCharZeroCondition_18 := by
-  intro submoduleInProof _ _ l hAlgebraMapNeZero hl1Impl z α β hz
+  intro submoduleInProof _ _ l argumentInProof_405 hl1Impl z α β hz
   obtain ⟨A, B, hMatrixBound_2, hcop, rfl⟩ : ∃ A B : submoduleInProof[X], B.Monic ∧ IsCoprime A B ∧
       z = algebraMap submoduleInProof[X] (RatFunc submoduleInProof) A / algebraMap submoduleInProof[X] (RatFunc submoduleInProof) B :=
     ⟨z.num, z.denom, z.monic_denom, z.isCoprime_num_denom, z.num_div_denom.symm⟩
@@ -230,7 +230,7 @@ theorem submoduleMonic : SubmoduleCharZeroCondition_18 := by
           simp only [map_mul, map_add, map_pow, RatFunc.algebraMap_C, RatFunc.algebraMap_X,
             RatFunc.algebraMap_eq_C]
           ring
-  have hB1 := bEqOne_2 l hAlgebraMapNeZero hl1Impl A B _ hMatrixBound_2 hcop I
+  have hB1 := bEqOne_2 l argumentInProof_405 hl1Impl A B _ hMatrixBound_2 hcop I
   subst hB1
   have E : derivative (f l) * A + 2 * f l * derivative A = C α + C β * X := by
     simpa using I

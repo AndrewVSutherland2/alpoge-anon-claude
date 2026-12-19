@@ -23,7 +23,7 @@ structure PrimeNeZeroCondition_14 (n : ℕ) (E₁ E₂ : MixedSampleSpace → ZM
         δ * (√(cardEqT p n a a) + √(cardEqT p n c c)) ≤
       conePairing (submonoidEnd.coeffEqSupport _ (spanRange IsSymmSubCondition n a L ⊞₂ spanRange IsSymmSubCondition n c L')) η
   pos : ∀ u : W.M.F, SubmoduleMatrixSubmoduleSize u → 0 ≤ conePairing (submonoidEnd.coeffEqSupport _ u) η
-  neg : ∀ B : FamElimInrDepNilData, -eNNRealLeMetric p n A - eNNRealLeMetric p n C - δ ≤ conePairing (submonoidEnd.coeffEqSupport _ (B.existsCharZeroIsAlgClosed W)) η
+  neg : ∀ B : RenamedBlock, -eNNRealLeMetric p n A - eNNRealLeMetric p n C - δ ≤ conePairing (submonoidEnd.coeffEqSupport _ (B.smulNegCoordinateFiltration W)) η
   hRangeBound_2 : η.ringHomEqSupport ≤ ∑ m ∈ Finset.range n, ∫ μ in windowRange p, ((A m μ : ℝ) - C m μ) * μ ∂logMeasure p
 
 structure SubmoduleZModLamLamData (n : ℕ) (submoduleZMod_135 submoduleZMod_136 : MixedSampleSpace → ZMod (p ^ n)) (t lam e : ℝ) (k : ℕ) (om : ℕ → ℝ → ℝ≥0)

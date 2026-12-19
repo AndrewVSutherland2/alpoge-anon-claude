@@ -1,6 +1,6 @@
 import P.GaussianGeometryMethod.RandomIntegerVariables.ZModCondition
 import P.Framework.PrimePowerFiltrations.EquivariantRules.Box
-import P.Framework.GaussianModelRealization.PartitionPaths.ProductSubmodules
+import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 import P.GaussianGeometryMethod.RandomIntegerVariables.Measure
 import P.GaussianGeometryMethod.RandomIntegerVariables.Box
 import Mathlib.Analysis.Complex.Exponential
@@ -27,7 +27,7 @@ def SubmoduleExpCondition_13 : Prop := ∀ {σ : Type} [Fintype σ] [DecidableEq
 private theorem measureMapMapLe {A B : Type} [MeasurableSpace A] [MeasurableSpace B]
     [DiscreteMeasurableSpace A] [DiscreteMeasurableSpace B] (μ ν : Measure A)
     [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] (e : A ≃ B) :
-    fderivEqAdd μ ν ≤ fderivEqAdd (μ.map e) (ν.map e) := by
+    tvDist μ ν ≤ tvDist (μ.map e) (ν.map e) := by
   simpa [Measure.map_map Measurable.of_discrete Measurable.of_discrete] using
     ciSupLeMapMeasureRealApplyLe (μ.map e) (ν.map e) e.symm
 
@@ -61,7 +61,7 @@ theorem inlInrAbsNonneg_2 : SubmoduleDependsOnCondition_5 := by
   refine ⟨fun β => ?_, ?_⟩
   · rcases eq_or_ne β α with rfl | hβ
     · rw [Function.update_self]
-      exact (ResidueGeometry.Loc.productSubmodules h.1).comp fun v : σ → ℤ => v β + f v
+      exact (ResidueGeometry.Loc.pi h.1).comp fun v : σ → ℤ => v β + f v
     · rw [Function.update_of_ne hβ]
       exact h.1 β
   have hl := measurableGt_2 h.1
@@ -71,7 +71,7 @@ theorem inlInrAbsNonneg_2 : SubmoduleDependsOnCondition_5 := by
     congr 1
     funext ω β
     rcases eq_or_ne β α with rfl | hβ <;> simp [g, *]
-  have hshift : fderivEqAdd (P.map g) P ≤ 2 * N / Real.exp (z α) := by
+  have hshift : tvDist (P.map g) P ≤ 2 * N / Real.exp (z α) := by
     have hsg : (P.map g).map s = (P.map s).map fun c => (c.1 + f (s.symm (0, c.2)), c.2) := by
       rw [Measure.map_map Measurable.of_discrete Measurable.of_discrete,
         Measure.map_map Measurable.of_discrete Measurable.of_discrete]

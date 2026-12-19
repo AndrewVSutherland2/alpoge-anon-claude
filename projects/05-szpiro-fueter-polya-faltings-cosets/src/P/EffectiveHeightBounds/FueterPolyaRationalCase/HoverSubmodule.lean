@@ -20,7 +20,7 @@ theorem transcendentalInProof_51 (hz : LeadInlCarrier O z) : Transcendental ℚ 
 
 omit [CharZero K] in
 theorem valuationIdentity_45 {f : K[X]} (hf : f ≠ 0)
-    (hc : ∀ i ∈ f.support, O.valuation (f.coeff i) = 1) (hValueNeZero : π ≠ 0)
+    (hc : ∀ i ∈ f.support, O.valuation (f.coeff i) = 1) (argumentInProof_428 : π ≠ 0)
     (hπ : O.valuation π < 1) :
     O.valuation (f.eval π) = O.valuation π ^ f.natTrailingDegree := by
   classical
@@ -32,7 +32,7 @@ theorem valuationIdentity_45 {f : K[X]} (hf : f ≠ 0)
     rw [map_mul, map_mul, hc _ hi.1, hc _ hj, one_mul, one_mul, map_pow, map_pow]
     have hlt : f.natTrailingDegree < i :=
       lt_of_le_of_ne (natTrailingDegree_le_of_mem_supp _ hi.1) (Ne.symm hi.2)
-    exact pow_lt_pow_right_of_lt_one₀ (zero_lt_iff.2 ((Valuation.ne_zero_iff _).2 hValueNeZero)) hπ hlt
+    exact pow_lt_pow_right_of_lt_one₀ (zero_lt_iff.2 ((Valuation.ne_zero_iff _).2 argumentInProof_428)) hπ hlt
 
 theorem valuationIdentity_94 (hz : LeadInlCarrier O z) {c : K} (hc : c ∈ Algebra.adjoin ℚ {z})
     (hc0 : c ≠ 0) : O.valuation c = 1 := by
@@ -40,62 +40,62 @@ theorem valuationIdentity_94 (hz : LeadInlCarrier O z) {c : K} (hc : c ∈ Algeb
   obtain ⟨p, rfl⟩ := (AlgHom.mem_range _).1 hc
   exact hz p (by rintro rfl; exact hc0 (map_zero _))
 
-theorem valuationIdentity_196 (hz : LeadInlCarrier O z) (hValueNeZero : π ≠ 0) (hπ : O.valuation π < 1)
+theorem valuationIdentity_196 (hz : LeadInlCarrier O z) (argumentInProof_428 : π ≠ 0) (hπ : O.valuation π < 1)
     {f : (Algebra.adjoin ℚ {z})[X]} (hf : f ≠ 0) :
     ∃ t : ℕ, O.valuation (aeval π f) = O.valuation π ^ t := by
   refine ⟨(f.map (algebraMap _ K)).natTrailingDegree, ?_⟩
   rw [aeval_def, eval₂_eq_eval_map]
-  refine valuationIdentity_45 ?_ (fun i hi => ?_) hValueNeZero hπ
+  refine valuationIdentity_45 ?_ (fun i hi => ?_) argumentInProof_428 hπ
   · exact (Polynomial.map_ne_zero_iff Subtype.val_injective).2 hf
   · rw [mem_support_iff, coeff_map] at hi
     rw [coeff_map]
     exact valuationIdentity_94 hz (f.coeff i).2 hi
 
-theorem transcendentalAdjoin (hz : LeadInlCarrier O z) (hValueNeZero : π ≠ 0) (hπ : O.valuation π < 1) :
+theorem transcendentalAdjoin (hz : LeadInlCarrier O z) (argumentInProof_428 : π ≠ 0) (hπ : O.valuation π < 1) :
     Transcendental (Algebra.adjoin ℚ {z}) π := by
   rintro ⟨f, hf, h⟩
-  obtain ⟨t, ht⟩ := valuationIdentity_196 hz hValueNeZero hπ hf
+  obtain ⟨t, ht⟩ := valuationIdentity_196 hz argumentInProof_428 hπ hf
   rw [h, map_zero] at ht
-  exact pow_ne_zero t ((Valuation.ne_zero_iff _).2 hValueNeZero) ht.symm
+  exact pow_ne_zero t ((Valuation.ne_zero_iff _).2 argumentInProof_428) ht.symm
 
-theorem algebraicIndependent_3 (hz : LeadInlCarrier O z) (hValueNeZero : π ≠ 0) (hπ : O.valuation π < 1) :
+theorem algebraicIndependent_3 (hz : LeadInlCarrier O z) (argumentInProof_428 : π ≠ 0) (hπ : O.valuation π < 1) :
     AlgebraicIndependent ℚ ![π, z] := by
   have h1 : AlgebraicIndependent ℚ (fun _ : Fin 1 => z) :=
     algebraicIndependent_unique_type_iff.2 (transcendentalInProof_51 hz)
   have h2 : AlgebraicIndependent ℚ (fun o : Option (Fin 1) => o.elim π fun _ => z) :=
     (h1.option_iff_transcendental π).2 (by
-      rw [Set.range_const]; exact transcendentalAdjoin hz hValueNeZero hπ)
+      rw [Set.range_const]; exact transcendentalAdjoin hz argumentInProof_428 hπ)
   convert h2.comp _ (finSuccEquiv 1).injective using 1
   funext i
   fin_cases i <;> rfl
 
-theorem valuationIdentity_235 (hz : LeadInlCarrier O z) (hValueNeZero : π ≠ 0) (hπ : O.valuation π < 1)
+theorem valuationIdentity_235 (hz : LeadInlCarrier O z) (argumentInProof_428 : π ≠ 0) (hπ : O.valuation π < 1)
     {r : K} (hr : r ∈ Algebra.adjoin ℚ {π, z}) (hr0 : r ≠ 0) :
     ∃ t : ℕ, O.valuation r = O.valuation π ^ t := by
   rw [← Set.union_singleton, Algebra.adjoin_union_eq_adjoin_adjoin,
     Subalgebra.mem_restrictScalars,
     Algebra.adjoin_singleton_eq_range_aeval (Algebra.adjoin ℚ {z}) π] at hr
   obtain ⟨f, rfl⟩ := (AlgHom.mem_range _).1 hr
-  exact valuationIdentity_196 hz hValueNeZero hπ (by rintro rfl; exact hr0 (map_zero _))
+  exact valuationIdentity_196 hz argumentInProof_428 hπ (by rintro rfl; exact hr0 (map_zero _))
 
-theorem valuationIdentity_234 (hz : LeadInlCarrier O z) (hValueNeZero : π ≠ 0) (hπ : O.valuation π < 1)
+theorem valuationIdentity_234 (hz : LeadInlCarrier O z) (argumentInProof_428 : π ≠ 0) (hπ : O.valuation π < 1)
     {w : K} (hw : w ∈ ℚ⟮π, z⟯) (hw0 : w ≠ 0) :
     ∃ m : ℤ, O.valuation w = O.valuation π ^ m := by
   obtain ⟨r, hr, s, hs, rfl⟩ := mem_adjoin_iff_div.1 hw
   have hr0 : r ≠ 0 := by rintro rfl; simp at hw0
   have hs0 : s ≠ 0 := by rintro rfl; simp at hw0
-  obtain ⟨t, ht⟩ := valuationIdentity_235 hz hValueNeZero hπ hr hr0
-  obtain ⟨u, hu⟩ := valuationIdentity_235 hz hValueNeZero hπ hs hs0
+  obtain ⟨t, ht⟩ := valuationIdentity_235 hz argumentInProof_428 hπ hr hr0
+  obtain ⟨u, hu⟩ := valuationIdentity_235 hz argumentInProof_428 hπ hs hs0
   refine ⟨t - u, ?_⟩
-  rw [map_div₀, ht, hu, zpow_sub₀ ((Valuation.ne_zero_iff _).2 hValueNeZero), zpow_natCast, zpow_natCast]
+  rw [map_div₀, ht, hu, zpow_sub₀ ((Valuation.ne_zero_iff _).2 argumentInProof_428), zpow_natCast, zpow_natCast]
 
 omit [CharZero K] in
-theorem natDegreeEqZMod (hValueNeZero : π ≠ 0) {w : K} (hw0 : w ≠ 0) {p : K[X]} (hp : p.Monic)
+theorem natDegreeEqZMod (argumentInProof_428 : π ≠ 0) {w : K} (hw0 : w ≠ 0) {p : K[X]} (hp : p.Monic)
     (hAevalEqPow : p.eval w = 0)
     (hc : ∀ i ∈ p.support, ∃ m : ℤ, O.valuation (p.coeff i) = O.valuation π ^ m) :
     ∃ k, 0 < k ∧ k ≤ p.natDegree ∧ ∃ m : ℤ, O.valuation w ^ k = O.valuation π ^ m := by
   classical
-  have hγ : O.valuation π ≠ 0 := (Valuation.ne_zero_iff _).2 hValueNeZero
+  have hγ : O.valuation π ≠ 0 := (Valuation.ne_zero_iff _).2 argumentInProof_428
   have hW : O.valuation w ≠ 0 := (Valuation.ne_zero_iff _).2 hw0
   have hvImpl : ∀ i ∈ p.support, O.valuation (p.coeff i * w ^ i) ≠ 0 := fun i hi => by
     rw [map_mul, map_pow]
@@ -189,15 +189,15 @@ theorem hoverSubmodule : NumberFieldFinitePlaceCondition_2 := by
   have hN : 0 < n.factorial := Nat.factorial_pos n
   have hex : ∃ m : ℕ, 0 < m ∧ ∃ w : K, w ≠ 0 ∧ v w ^ n.factorial = v a⁻¹ ^ (m : ℤ) :=
     ⟨n.factorial, hN, a⁻¹, hInvNeZeroDistinct_3, by rw [zpow_natCast]⟩
-  obtain ⟨hpos, π, hValueNeZero, hSumAlgEquivIdentity⟩ := Nat.find_spec hex
+  obtain ⟨hpos, π, argumentInProof_428, hSumAlgEquivIdentity⟩ := Nat.find_spec hex
   have hlt : ∀ m : ℕ, 0 < m → v a⁻¹ ^ (m : ℤ) < 1 := fun m hm => by
     rw [zpow_natCast]
     exact pow_lt_one₀ zero_le hπ₀ hm.ne'
   have hπ : v π < 1 := by
     by_contra! h
     exact (one_le_pow₀ h).not_gt (hSumAlgEquivIdentity ▸ hlt _ hpos)
-  refine ⟨π, hValueNeZero, hπ, fun w hw => ?_, (isAlgebraicAdjoin_21 P
-    (algebraicIndependent_3 hz hValueNeZero hπ)).isAlgebraic⟩
+  refine ⟨π, argumentInProof_428, hπ, fun w hw => ?_, (isAlgebraicAdjoin_21 P
+    (algebraicIndependent_3 hz argumentInProof_428 hπ)).isAlgebraic⟩
   rcases eq_or_ne w 0 with rfl | hw0
   · rw [zero_div]
     exact O.zero_mem

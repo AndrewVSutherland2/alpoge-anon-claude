@@ -55,7 +55,7 @@ theorem hfAlgebraMap : CorollariesUpdateConditionCondition_3 := by
     have : algebraMap ℤ ℚ = Int.castRingHom ℚ := RingHom.ext_int _ _
     rwa [this]
   obtain ⟨u, v, D, hD, huv⟩ := hDerivativeIdentity_7 ℤ ℚ f hf'
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     rintro rfl
     exact not_separable_zero (by simpa using hf)
   obtain ⟨l, hl, hJImpl⟩ := cardCondition_62 f hf
@@ -90,7 +90,7 @@ theorem hfAlgebraMap : CorollariesUpdateConditionCondition_3 := by
         ((tendsto_rpow_atTop hη).eventually_ge_atTop _))))
   obtain ⟨X₀, hValuationIdentity_3⟩ := eventually_atTop.mp ev
   refine ⟨z, X₀, fun X hX a H ha haHImpl hH => ?_⟩
-  obtain ⟨hX1, hLogLeAbcStatement, hXC, hValueEqZero_22, hMvPolynomialNeMulNeZero_2⟩ := hValuationIdentity_3 X hX
+  obtain ⟨hX1, argumentInProof_292, hXC, argumentInProof_423, hMvPolynomialNeMulNeZero_2⟩ := hValuationIdentity_3 X hX
   set P : ℝ := H / z with hPdef
   have hPowEqRpowNonneg : X ^ η = X ^ (η / 2) * X ^ (η / 2) := by
     rw [← Real.rpow_add (by linarith)]
@@ -125,7 +125,7 @@ theorem hfAlgebraMap : CorollariesUpdateConditionCondition_3 := by
   have hE := argumentInProof_19 S a H l J j0Impl hl (filter_subset _ _)
   have hEle : #{m ∈ Ioc (a - ((J * l : ℕ) : ℤ)) (a + (H : ℤ)) |
       j0Impl < #{i ∈ range J | m + ((i * l : ℕ) : ℤ) ∈ S}} ≤ r * J := by
-    refine le_trans (card_le_card fun m hm => ?_) (evalLeNatDegree_2 f rEqZero
+    refine le_trans (card_le_card fun m hm => ?_) (evalLeNatDegree_2 f argumentInProof_438
       (Ioc (a - ((J * l : ℕ) : ℤ)) (a + (H : ℤ))) l J)
     obtain ⟨hmI, hmjImpl⟩ := mem_filter.mp hm
     refine mem_filter.mpr ⟨hmI, ?_⟩

@@ -26,7 +26,7 @@ omit [IsCompleteCAT0 X] in
 theorem distBound_15 (x y : X) : radius x ≤ radius y + dist x y := by
   unfold RadialMetricAction.radius
   linarith [dist_triangle x y 0]
-theorem spanLeCard (x y : X) : radius (x ⊞₂ y) ≤ radius x + radius y :=
+theorem radius_box_le_add (x y : X) : radius (x ⊞₂ y) ≤ radius x + radius y :=
   by nlinarith [powEqMatrix x y, (abs_le.1 (matrixLeMul x y)).2, valueNonneg x, valueNonneg y]
 theorem powLeProj (h : SmulBoxSpanDisjointUnionRightData 𝒦) (hc : IsClosed 𝒦) {u g : X} (hg : g ∈ 𝒦) {ϱ κ : ℝ}
     (hLamBound_3 : 0 ≤ ϱ) (hκ : 0 ≤ κ) (low : ϱ * radius g ^ 2 - κ * radius g ≤ conePairing u g) :

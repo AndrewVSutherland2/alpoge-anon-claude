@@ -3,7 +3,7 @@ import P.MixedShimuraVarieties.ThetaFormComparison.SymplecticGroupMulVecAdd
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 noncomputable section
-namespace MixedShimura.ProjectiveVarietiesImpl
+namespace MixedShimura.SymplecticEmbedding
 open Matrix Complex PureShimura PureShimura.L MixedShimura.S
 open SiegelModularVarieties (idealMvPowerSeries_2 SubringIsHomogeneousOneData matrixSymplecticGroup ofRealIdentity derivationInProof submoduleAddSubmonoid PrimesPminLogPminData)
 open OptimalSubvarieties (e3Impl rankLeMinpoly baseVarInProof mapMatrixIdentity_2)
@@ -18,8 +18,8 @@ theorem expSym_12 {N : ℕ} {γ γ' : memPts n} (h : idealIdentity (ZMod N) γ =
   rw [← h, (idealIdentityIdentity γ).2, ← idealIdentityEqOne] at this
   rw [← ZMod.intCast_zmod_eq_zero_iff_dvd, Matrix.sub_apply, Int.cast_sub, sub_eq_zero]
   exact congrFun (congrFun this i) j
-theorem castInProof_30 {γ γ' : memPts n} (h : ArithmeticActionCondition_2 D μ₀ (γ.1.map Int.cast)) (h' : ArithmeticActionCondition_2 D μ₀ (γ'.1.map Int.cast)) :
-    ArithmeticActionCondition_2 D μ₀ ((γ⁻¹ * γ').1.map Int.cast) := by
+theorem castInProof_30 {γ γ' : memPts n} (h : IsAut D μ₀ (γ.1.map Int.cast)) (h' : IsAut D μ₀ (γ'.1.map Int.cast)) :
+    IsAut D μ₀ ((γ⁻¹ * γ').1.map Int.cast) := by
   obtain ⟨i, i'⟩ := idealIdentityIdentity (R := ℝ) γ
   rw [show Matrix.map _ _ = _ from idealIdentityIdentity_2 γ⁻¹ γ']
   refine ⟨by rw [det_mul]; exact mul_ne_zero (isUnit_det_of_right_inverse i').ne_zero h'.1, (MvPolynomialIsHomogeneousCondition.fderivIdentity h.2.1 i).mul h'.2.1, fun s m => ?_, ?_⟩
@@ -36,7 +36,7 @@ def singleIdentityLeD (M : ℕ) : Subgroup (memPts n) where
     rw [logBoundIdentity, show algebraMapIffMul _ = _ from idealIdentityIdentity_2 _ _, show algebraMapIffMul _ = _ from idealIdentityIdentity_2 _ _]; exact h.mul h'⟩
   one_mem' := ⟨_, one_mem _, _, one_mem _, by rw [oneIdentity_18, show algebraMapIffMul _ = _ from idealIdentityEqOne, show algebraMapIffMul _ = _ from idealIdentityEqOne]; exact pMembership e⟩
   inv_mem' := fun ⟨β, p, δ, q, h⟩ => ⟨_, inv_mem p, _, inv_mem q, h.fderivIdentity (logBoundEqOne β).2 (invEqRightInvMemPtsEq δ).2 (invEqRightInvMemPtsEq _).1⟩
-variable (a : SubmoduleFrameSubalgebraEmbGraphData) (h₀ : μ₀ ∈ pts D)
+variable (a : SubmoduleFrameSubalgebraEmbGraphData) (h₀ : μ₀ ∈ periodPoints D)
 include a
 theorem submoduleSubmoduleIffSubmodule (m : μ ∈ hermitianDomain D μ₀) {z} : z ∈ SubmoduleFinAttributeCandData.submoduleSubmodule (OptimalSubvarieties.detNeAlgebraMap g 𝔲, ⊥) (e.σ μ) ↔
     ∃ s ∈ OptimalSubvarieties.submoduleInProof_88 ℂ (D.u : Set (MatrixMvPolynomialCondition n ℚ)), μ + s ∈ hermitianDomain D μ₀ ∧ z = e.σ (μ + s) := by
@@ -58,7 +58,7 @@ theorem submoduleSubmoduleIffSubmodule (m : μ ∈ hermitianDomain D μ₀) {z} 
     obtain ⟨S, -, hS⟩ := (((a.l.extInProof_3 g r).2.2 _ x.1).2.2.2.2.2 𝔲 e.subIsSymm.1).2.2.2.subset w
     refine ⟨w, (B.prodIdentity_2.2.1 _ _).2 ⟨B.singleIdentity_6.2.2.2.2.1.mapsTo x'.1.2, x'.2⟩, ?_⟩
     rw [SubmoduleFinAttributeCandData.filterInProof_4, SubmoduleFinAttributeCandData.filterInProof_4, show (e.σ (μ + s)).2 = (e.σ μ).2 from funext fun i => ofReal_injective (congrFun (u'.trans (k s o)) i),
-      show rankLeMinpoly (e.σ (μ + s)).1 = rankLeMinpoly (e.σ μ).1 by rw [hS]; ext; simp [rankLeMinpoly, OptimalSubvarieties.distBound_6], sub_self]
+      show rankLeMinpoly (e.σ (μ + s)).1 = rankLeMinpoly (e.σ μ).1 by rw [hS]; ext; simp [rankLeMinpoly, OptimalSubvarieties.lowerRightBlock], sub_self]
     exact zero_mem _
 theorem mulMembership (x : LieCanonicalHeightsAddBoundGraphData) : AddSubgroupMatrixCondition := by
   intro n D μ₀ h₀ g r B 𝔲 e
@@ -93,10 +93,10 @@ theorem mulMembership (x : LieCanonicalHeightsAddBoundGraphData) : AddSubgroupMa
     fun γ h => h, fun μ m μ' m' => ⟨(c1 μ m μ' m').trans (exists_congr fun γ => and_congr_right fun _ => ?_), ?_, ?_⟩⟩
   · have := NeZero.of_pos hN
     have := NeZero.of_pos hM
-    obtain ⟨T, f, h⟩ := valuationIdentity_6 (Q := fun γ => ∃ (β : submoduleAddSubmonoid (g + r)) (δ : memPts B.D.n), baseVarInProof β ∧ PureShimura.ArithmeticActionCondition_2 B.D.L B.D.y₀ δ ∧
+    obtain ⟨T, f, h⟩ := valuationIdentity_6 (Q := fun γ => ∃ (β : submoduleAddSubmonoid (g + r)) (δ : memPts B.D.n), baseVarInProof β ∧ PureShimura.IsAut B.D.L B.D.y₀ δ ∧
       ValuationSubmonoidCondition e (derivationInProof β.1) (algebraMapIffMul δ) (algebraMapIffMul γ)) (fun γ _ => idealIdentity (ZMod N) γ) fun γ i γ' i' h => l _ (castInProof_30 i i') (by simpa using castInProof_30 i' i) (expSym_12 h)
     obtain ⟨S, hS⟩ := b.fin
-    choose β δ p1 p2 p3Impl using fun (γ : memPts n) (h : ∃ (β : submoduleAddSubmonoid (g + r)) (δ : memPts B.D.n), baseVarInProof β ∧ PureShimura.ArithmeticActionCondition_2 B.D.L B.D.y₀ δ ∧
+    choose β δ p1 p2 p3Impl using fun (γ : memPts n) (h : ∃ (β : submoduleAddSubmonoid (g + r)) (δ : memPts B.D.n), baseVarInProof β ∧ PureShimura.IsAut B.D.L B.D.y₀ δ ∧
       ValuationSubmonoidCondition e (derivationInProof β.1) (algebraMapIffMul δ) (algebraMapIffMul γ)) => h
     choose t t1 _ t2 using fun β h => (hS β h).2
     have o := fun γ h => (lv 1 _).2 ⟨p2 γ h, fun _ _ => one_dvd _⟩
@@ -126,4 +126,4 @@ theorem mulMembership (x : LieCanonicalHeightsAddBoundGraphData) : AddSubgroupMa
     rw [h, mulVec_mulVec, ← mvPolynomialIdentity_15, (invEqRightInvMemPtsEq γ).2, mvPolynomialEqOne, one_mulVec] at m1
     obtain ⟨β, s, δ, t, _, rfl, k⟩ := (c1 _ m1 _ m').2 ⟨γ, i, h⟩
     exact ⟨β, s, δ, t, _, (submoduleSubmoduleIffSubmodule e a m).2 ⟨v, o, m1, rfl⟩, k⟩
-end MixedShimura.ProjectiveVarietiesImpl
+end MixedShimura.SymplecticEmbedding

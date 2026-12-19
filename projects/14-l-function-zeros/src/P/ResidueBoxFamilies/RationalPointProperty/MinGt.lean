@@ -134,9 +134,9 @@ theorem minGt_4 (hT : TendstoNhdsCondition sc) (hσ : (Fintype.card σ : ℝ) �
     (fun α => (minInProof_13 α).2) (fun α => (minInProof_15 α).2) minInProof_17 minInProof_18 minInProof_20 (fun α => (minInProof_16 α).2) (fun α => (minInProof_19 α).2)
     (fun α => (minInProof_21 α).2) hPowIdentity_372 hCoefficientNorm_5 hLogIdentity_177 (fun α => ⟨(E₁ α).1, (E₁ α).2.1, (E₁ α).2.2.1⟩)
     (fun α => ⟨(E₁ α).2.2.2.1, (E₁ α).2.2.2.2.1, (E₁ α).2.2.2.2.2⟩) Q₂ hCoefficientNorm_18 hLogLePow_18 (fun α => (E₂ α).2.1)
-  have hIsHomogeneousEqEventuallyAll : (FamImpl.productSubmodules fun α => (ζ α).toFamImpl) = FamImpl.productSubmodules fun α => (hGt_54 α).toNeZeroSubmoduleZModDigitsData.toFamImpl := by
+  have hIsHomogeneousEqEventuallyAll : (FamImpl.pi fun α => (ζ α).toFamImpl) = FamImpl.pi fun α => (hGt_54 α).toNeZeroSubmoduleZModDigitsData.toFamImpl := by
     congr 1; funext α; exact (hζ α).1
-  have em : (FamImpl.productSubmodules fun α => (hMinGt α).toFamImpl) = FamImpl.productSubmodules fun α => (minInProof_22 α).toNeZeroSubmoduleZModDigitsData.toFamImpl := by
+  have em : (FamImpl.pi fun α => (hMinGt α).toFamImpl) = FamImpl.pi fun α => (minInProof_22 α).toNeZeroSubmoduleZModDigitsData.toFamImpl := by
     congr 1; funext α; exact (hPowEqOne α).1
   rw [hIsHomogeneousEqEventuallyAll, em] at valuationAlgebraMap_5
   have hST : ∑ α, Real.log (Q₀ α) ≤ sc.T := by
@@ -173,7 +173,7 @@ theorem minGt_4 (hT : TendstoNhdsCondition sc) (hσ : (Fintype.card σ : ℝ) �
   have hB : 0 ≤ (Fintype.card σ : ℝ) * (50 * sc.e + 4 * binEntropyBound (2 * (sc.T ^ 4)⁻¹ + sc.τ) sc.T) :=
     mul_nonneg (Nat.cast_nonneg _) (add_nonneg (by linarith [sc.valuePos])
       (mul_nonneg (by norm_num) (Real.sqrt_nonneg _)))
-  have h₀ : Le zMod_2 (FamImpl.productSubmodules fun α => (minInProof_22 α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (famZMod_2 θ q' y)
+  have h₀ : Le zMod_2 (FamImpl.pi fun α => (minInProof_22 α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (famZMod_2 θ q' y)
       ((δ + oneInProof sc 1 + 2 * oneInProof sc 3) * √(Fintype.card σ)) := actInProof hle2 (by nlinarith)
   have hd := ArtinLSeries.ResidueFamilyEstimates.actInProof_5 hT hσ (famZMod_2 θ q' y) logInProof_167 minInProof_22 h₀ hPowIdentity_983 hPowIdentity_372 Jm
   refine actInProof hd ?_

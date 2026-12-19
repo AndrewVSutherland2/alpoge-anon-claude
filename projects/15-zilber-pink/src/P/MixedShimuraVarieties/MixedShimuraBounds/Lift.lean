@@ -10,11 +10,11 @@ set_option autoImplicit false
 noncomputable section
 namespace MixedShimuraBounds.H.OfNatLePowThreeTheory
 open Matrix PureShimura PureShimuraBounds.K PureShimuraBounds.K.P
-open PureShimuraBounds (ContainsSpecialLinearImpl A submoduleCompletion casesZero ElimCardValuationSubringCondition mvPowerSeries_3 ExplicitInequalitiesImpl MatrixCardCondition intermediateFieldInProof_2 LstSubgroupCondition)
+open PureShimuraBounds (IsLarge A submoduleCompletion casesZero ElimCardValuationSubringCondition mvPowerSeries_3 ExplicitInequalitiesImpl MatrixCardCondition intermediateFieldInProof_2 LstSubgroupCondition)
 open SiegelModularVarieties (IdealIndRenameBindData spanBound)
 open SiegelModularVarieties.F (isHomogeneousIdentity dim)
 
-theorem ackMembership {P κ ι : Type} [Fintype κ] [Countable ι] {X W : Set P} {θ : P → κ → ℂ} {𝒯} (p2 : SiegelModularVarieties.F.BinaryPolynomialImpl) (k3 : SiegelModularVarieties.F.subgroupInProof_7)
+theorem ackMembership {P κ ι : Type} [Fintype κ] [Countable ι] {X W : Set P} {θ : P → κ → ℂ} {𝒯} (p2 : SiegelModularVarieties.F.GenericPointDimEqTrdeg) (k3 : SiegelModularVarieties.F.subgroupInProof_7)
     (m : SiegelModularVarieties.F.ModelInProof X θ 𝒯) (w : SiegelModularVarieties.F.Subvariety X (isHomogeneousIdentity θ) W) (C : ι → Set P) {d : ℕ}
     (h : ∀ p ∈ W, ∃ i, p ∈ C i ∧ SiegelModularVarieties.F.ClosedImpl X (isHomogeneousIdentity θ) (C i) ∧ dim X (isHomogeneousIdentity θ) (C i) ≤ d) : ∃ i, W ⊆ C i ∧ dim X (isHomogeneousIdentity θ) (C i) ≤ d := by
   choose! s hs using fun i (c : SiegelModularVarieties.F.ClosedImpl X (isHomogeneousIdentity θ) (C i)) => ((k3 _ _ X θ).1 _ c).1
@@ -45,20 +45,20 @@ theorem lift {s : PureShimuraBounds.K.Sc} {β : Type} [LstSubgroupCondition ℂ 
     (j : ℕ) [MvPolynomialCarrier_3 ℂ s f j] : logDet intermediateFieldInProof_2 s (fun _ a => C (f a)) (max 9 j + 1) := logDet.comp (S := fun _ => C) ⟨c, eqvAddSubmonoid h s.up⟩ α f j
 set_option synthInstance.maxSize 4000 in
 set_option synthInstance.maxHeartbeats 400000 in
-theorem coneImpl {s : PureShimuraBounds.K.Sc} [FInProof intermediateFieldInProof_2 s] {κ infinitePlaceInProof μ ν ν' : Type} [Fintype κ] [Fintype infinitePlaceInProof] [Fintype μ] [Fintype ν] [Fintype ν']
+theorem outerProduct_complexity_le {s : PureShimuraBounds.K.Sc} [FInProof intermediateFieldInProof_2 s] {κ infinitePlaceInProof μ ν ν' : Type} [Fintype κ] [Fintype infinitePlaceInProof] [Fintype μ] [Fintype ν] [Fintype ν']
     [mulIdentity s (Fintype.card κ) 4] [mulIdentity s (Fintype.card infinitePlaceInProof) 4] [mulIdentity s (Fintype.card μ) 4] [mulIdentity s (Fintype.card ν) 4] [mulIdentity s (Fintype.card ν') 4]
     {C : (κ → ℂ) → Prop} {Q : (ν → ℂ) → Prop} {G₁ : (ν → ℂ) × (ν' → ℂ) → Prop} {G₂ : (ν → ℂ) × (μ → ℂ) → Prop}
     {G : (infinitePlaceInProof → ℂ) × (ν' → ℂ) → Prop} (ι : infinitePlaceInProof → κ) (c : ElimCardValuationSubringCondition (s.mvPolynomialInProof_3 4) C) (q : ElimCardValuationSubringCondition (s.mvPolynomialInProof_3 4) Q) (g₁ : ElimCardValuationSubringCondition (s.mvPolynomialInProof_3 4) G₁) (g₂ : ElimCardValuationSubringCondition (s.mvPolynomialInProof_3 4) G₂)
     (g : ElimCardValuationSubringCondition (s.mvPolynomialInProof_3 4) G) : ElimCardValuationSubringCondition (s.mvPolynomialInProof_3 40) fun z : κ × μ → ℂ =>
       ∃ u v w b, C u ∧ Q w ∧ G₁ (w, b) ∧ G₂ (w, v) ∧ G (u ∘ ι, b) ∧ ∀ i, z i = u i.1 * v i.2 := by
-  have c := lift c (subgroupEquivEval s _ _)
-  have q := lift q (subgroupEquivEval s _ _)
-  have g₁ := lift g₁ (subgroupEquivEval s _ _)
-  have g₂ := lift g₂ (subgroupEquivEval s _ _)
-  have g := lift g (subgroupEquivEval s _ _)
+  have c := lift c (le_seq_of_le s _ _)
+  have q := lift q (le_seq_of_le s _ _)
+  have g₁ := lift g₁ (le_seq_of_le s _ _)
+  have g₂ := lift g₂ (le_seq_of_le s _ _)
+  have g := lift g (le_seq_of_le s _ _)
   exact aMembership_2 s 40
 
-open MixedShimura MixedShimura.SubmoduleFinAttributeCandData PureShimura.AdelicGaloisAction.SubmoduleSystem
+open MixedShimura MixedShimura.SubmoduleFinAttributeCandData PureShimura.AdelicGaloisAction.ShimuraDatumOperations
 theorem cmpCon (a : SubmoduleFrameSubalgebraEmbGraphData) (xs : LieCanonicalHeightsAddBoundGraphData) (lp : AdelicGaloisAction.SubMembershipMemPtsCondition) : SubmoduleCompletionExplicitCondition_10 := by
   rintro cmp con aevalIdentityElim powDvdEval monoBaseVar F S g0Impl N subMembershipAddBound addBoundMinpolyIdentity_2 tgt g M lv ⟨r, 𝔲, 𝒟, B⟩ - R ⟨⟨finiteTypeEqSpec, -⟩, mulBoundInProof⟩ l x ad sz
   dsimp only at finiteTypeEqSpec mulBoundInProof l x ad sz ⊢
@@ -69,7 +69,7 @@ theorem cmpCon (a : SubmoduleFrameSubalgebraEmbGraphData) (xs : LieCanonicalHeig
   have b0Impl := ((S.C B.D).base M lv.1 maxLeMaxRightMap).1
   have b3Impl := ((S.C B.E).base 3 three_pos dvd_rfl).1
   have lm := aevalIdentityElim g M (lv.mono (by omega) le_rfl) r B _ _ _ b0Impl
-  obtain ⟨U, valueNeZero_26, submoduleInProof_166, totalDegreeIffEval, H⟩ := tgt g r B R l x mulBoundInProof finiteTypeEqSpec.2 ad sz
+  obtain ⟨U, valueNeZero_26, submoduleInProof_166, argumentInProof_518, H⟩ := tgt g r B R l x mulBoundInProof finiteTypeEqSpec.2 ad sz
   obtain ⟨G, instLogDetMax, hG⟩ := addBoundMinpolyIdentity_2 g B.DsImpl B.ρ B.π B.singleIdentity_6 M R lv finiteTypeEqSpec.1 matrixGeneralLinearGroup_2 mulBoundInProof.2.1 mulBoundInProof.2.2.2
   obtain ⟨𝒯, finsuppAntidiagIffDegree⟩ := lm.mod
   have n1 := a.G.f.submoduleMatrix_13 _ _ _ (a.G.f.coeffX_2 _ _ _ _ _ finsuppAntidiagIffDegree).1
@@ -77,7 +77,7 @@ theorem cmpCon (a : SubmoduleFrameSubalgebraEmbGraphData) (xs : LieCanonicalHeig
   have cW : AdelicGaloisAction.submoduleResidueField B.E 3 (PureShimura.fixedFieldMemIcc (B.E.subMembership 3) (B.E.submoduleSubmodule U (B.filterInProof_4 x))) := (xs.evalGt _ _ _ _ _ three_pos dvd_rfl b3Impl _).1
     (xs.alg _ _ _ _ _ three_pos dvd_rfl b3Impl U _ (PureShimura.L.submoduleSpanInduction valueNeZero_26.2)).1.1
   have nonnegativeStarIdentity : ∀ {P : Type} {X W : Set P} {𝓕}, SiegelModularVarieties.F.ClosedImpl X 𝓕 W → W ⊆ X := fun ⟨_, _, e⟩ => e ▸ Set.sep_subset _ _
-  have πX : ∀ T ∈ OptimalSubvarieties.detEqUniv g r, B.π (OptimalSubvarieties.rankLeMinpoly T) ∈ B.DsImpl.X := fun T h => B.singleIdentity_6.2.2.2.2.1.1 h.2
+  have πX : ∀ T ∈ OptimalSubvarieties.upperLeftSiegelDomain g r, B.π (OptimalSubvarieties.rankLeMinpoly T) ∈ B.DsImpl.X := fun T h => B.singleIdentity_6.2.2.2.2.1.1 h.2
   have xMembership_2 : ∀ z ∈ B.X r, B.filterInProof_4 z ∈ B.E.X := fun z h => (B.prodIdentity_2.2.1 _ _).2 ⟨πX _ h.1, h.2⟩
   have hFibIdentity : submoduleSubmodule l x ⊆ B.X r := fun z h => ⟨h.1.1, ((B.prodIdentity_2.2.1 _ _).1 h.2.1).2⟩
   have i1Impl : ∀ z ∈ B.X r, z ∈ SubmoduleFinAttributeCandData.fixedFieldMemIcc M (submoduleSubmodule (l.1, ⊤) x) ↔ z.1 ∈ SiegelModularVarieties.fixedFieldMemIcc (OptimalSubvarieties.subgroupInProof_5 g r M) (OptimalSubvarieties.submoduleSubmodule l.1 x.1) := fun z h =>
@@ -86,7 +86,7 @@ theorem cmpCon (a : SubmoduleFrameSubalgebraEmbGraphData) (xs : LieCanonicalHeig
   have ratFunc_6 := n1.1 _ _ (lm.alg (l.1, ⊤) x (finrankEqProd ⟨ad.1, ad.2.1, fun _ _ _ _ => trivial, PureShimura.L.yMemSubmodule⟩)).1.1
     ((((monoBaseVar g M lv r 𝔲 𝒟 maxLeMaxRightMap B _ _ _ b0Impl).2.1 ⊤).1 _).1 (powDvdEval g M lv r 𝔲 𝒟 maxLeMaxRightMap B _ _ _ b0Impl _ cW)).1
   have posOfNeZero := lm.alg l x (finrankEqProd ad)
-  have cn : ∀ T ∈ OptimalSubvarieties.detEqUniv g r, ∀ t : ℂ, t ≠ 0 → IdealIndRenameBindData (spanBound M (OptimalSubvarieties.rankLeMinpoly T)) ((t • OptimalSubvarieties.co M T) ∘ fun c => (none, c)) := fun T h t t0 =>
+  have cn : ∀ T ∈ OptimalSubvarieties.upperLeftSiegelDomain g r, ∀ t : ℂ, t ≠ 0 → IdealIndRenameBindData (spanBound M (OptimalSubvarieties.rankLeMinpoly T)) ((t • OptimalSubvarieties.co M T) ∘ fun c => (none, c)) := fun T h t t0 =>
     ⟨t, t0, funext fun c => congrArg (t * ·) (((a.b.hB1 g r).1 T h).2.2.2 M (none, c)).2⟩
   let s := monoMvPolynomial g0Impl mulBoundInProof.1.1
   have u0 : R ≤ F R := s.up (i := 0) (j := 1)
@@ -95,8 +95,8 @@ theorem cmpCon (a : SubmoduleFrameSubalgebraEmbGraphData) (xs : LieCanonicalHeig
   have : PureShimuraBounds.K.mulIdentity s g 0 := ⟨matrixGeneralLinearGroup_2⟩
   have : PureShimuraBounds.K.mulIdentity s r 0 := ⟨le_add_self.trans finiteTypeEqSpec.2⟩
   have : PureShimuraBounds.K.mulIdentity s M 0 := ⟨matrixInProof_60⟩
-  have k1Impl : PureShimuraBounds.K.mulIdentity s (Fintype.card (OptimalSubvarieties.elimAddCases g r M)) 4 := ⟨subgroupEquivEval s _ _⟩
-  have k2Impl : PureShimuraBounds.K.mulIdentity s (Fintype.card (SiegelModularVarieties.toLexInProof g M)) 4 := ⟨subgroupEquivEval s _ _⟩
+  have k1Impl : PureShimuraBounds.K.mulIdentity s (Fintype.card (OptimalSubvarieties.elimAddCases g r M)) 4 := ⟨le_seq_of_le s _ _⟩
+  have k2Impl : PureShimuraBounds.K.mulIdentity s (Fintype.card (SiegelModularVarieties.toLexInProof g M)) 4 := ⟨le_seq_of_le s _ _⟩
   have k3 := fun D M' (d : mvPowerSeries_3 D R) (v : PureShimuraBounds.subringInProof M' R) =>
     (⟨(Fintype.card_fin _).trans_le ((N.nm D M' R d v).r.trans u1)⟩ : PureShimuraBounds.K.mulIdentity s (Fintype.card (Fin ((S.C D).r M'))) 4)
   have := k3 _ _ mulBoundInProof.1 SubmoduleValuationConditionCondition
@@ -114,10 +114,10 @@ theorem cmpCon (a : SubmoduleFrameSubalgebraEmbGraphData) (xs : LieCanonicalHeig
     simp only [B.prodIdentity_2.1, surjectiveMulVecEq, inrIdentity_3]) fun z m => by
       obtain ⟨x, x', rfl⟩ := uIdentity_2 B.e z
       simpa only [inrIdentity_3] using ((B.prodIdentity_2.2.1 _ _).1 m).2
-  have detLaw := coneImpl (s := s) (fun c => (none, c)) (eqvAddSubmonoid (con g M lv r R finiteTypeEqSpec _ _ ad.1 sz.1) (powBoundInProof_5 g0Impl (n := 4) (by omega) R))
+  have detLaw := outerProduct_complexity_le (s := s) (fun c => (none, c)) (eqvAddSubmonoid (con g M lv r R finiteTypeEqSpec _ _ ad.1 sz.1) (powBoundInProof_5 g0Impl (n := 4) (by omega) R))
     (eqvAddSubmonoid (subMembershipAddBound B.E (F R) ⟨s.factorialBoundIdentity 1, ⟨mulBoundInProof.2.2.1.2.1.1.trans u0, fun i j k => (mulBoundInProof.2.2.1.2.1.2 i j k).trans (Int.ofNat_le.2 u0)⟩,
-      fun j => PureShimuraBounds.AckLeAckLtAckRightTheory.subringMono (mulBoundInProof.2.2.1.2.2 j) u0⟩ U _ valueNeZero_26.2 totalDegreeIffEval) (s.up (i := 2))) (eqvAddSubmonoid g1 u1) (eqvAddSubmonoid g2 u1) (eqvAddSubmonoid instLogDetMax u1)
-  refine eqvAddSubmonoid (cmp _ _ _ _ 𝒯 (s.mvPolynomialInProof_3 40) _ _ finsuppAntidiagIffDegree (s.factorialBoundIdentity 40) (subgroupEquivEval s _ _) ratFunc_6 ⟨⟨posOfNeZero.1, fun z h => ?_⟩, fun W ⟨w, intermediateFieldSubsetAdjoin_3⟩ inrEqPow => ?_⟩
+      fun j => PureShimuraBounds.AckLeAckLtAckRightTheory.subringMono (mulBoundInProof.2.2.1.2.2 j) u0⟩ U _ valueNeZero_26.2 argumentInProof_518) (s.up (i := 2))) (eqvAddSubmonoid g1 u1) (eqvAddSubmonoid g2 u1) (eqvAddSubmonoid instLogDetMax u1)
+  refine eqvAddSubmonoid (cmp _ _ _ _ 𝒯 (s.mvPolynomialInProof_3 40) _ _ finsuppAntidiagIffDegree (s.factorialBoundIdentity 40) (le_seq_of_le s _ _) ratFunc_6 ⟨⟨posOfNeZero.1, fun z h => ?_⟩, fun W ⟨w, intermediateFieldSubsetAdjoin_3⟩ inrEqPow => ?_⟩
     ((congrArg (ElimCardValuationSubringCondition _) (funext fun z => propext ⟨?_, ?_⟩)).mpr detLaw)) ((g0Impl.le _).trans ((s.succImpl 40).ge.trans (s.up (j := 99))))
   · have realInProof_2 := nonnegativeStarIdentity posOfNeZero.1.1 h
     obtain ⟨γ, u, δ, v, w, m, e⟩ := h
@@ -145,7 +145,7 @@ theorem cmpCon (a : SubmoduleFrameSubalgebraEmbGraphData) (xs : LieCanonicalHeig
       (hG _ pXImpl.1.2 _ (πX _ pXImpl.1) _ _ (cn _ pXImpl.1 t t0) ⟨1, one_ne_zero, (one_smul _ _).symm⟩).2 ⟨1, one_mem _, _, rfl, (arithmeticActionEqY_3 _).symm⟩,
       fun i => (mul_assoc _ _ _).symm⟩
   rintro ⟨_, v, w, b, ⟨T, hT, t, t0, rfl⟩, ⟨y, derivationGt, t', t1, p0⟩, ⟨y1Impl, m1, s1, s1', n1, hNeZeroIffDistinct, e1⟩, ⟨y2, prodEqMul, s2, s2', n2Impl, hNeZeroIffDistinct_2, e2⟩, hg, hz⟩
-  have hBaseVarIdentity : T ∈ OptimalSubvarieties.detEqUniv g r := let ⟨_, u, _, v, e⟩ := hT; e ▸ OptimalSubvarieties.arithmeticActionMembership a.G a.l (OptimalSubvarieties.baseVarInProof_2 a.l u) v.1
+  have hBaseVarIdentity : T ∈ OptimalSubvarieties.upperLeftSiegelDomain g r := let ⟨_, u, _, v, e⟩ := hT; e ▸ OptimalSubvarieties.arithmeticActionMembership a.G a.l (OptimalSubvarieties.baseVarInProof_2 a.l u) v.1
   obtain ⟨y, y', rfl⟩ := uIdentity_2 B.e y
   obtain ⟨l1, l2Impl, -⟩ := lp _ _ _ _ B.prodIdentity_2
   have k : ∀ z ∈ B.E.X, ∀ c : ℂ, c ≠ 0 → w = c • (S.C B.E).θ 3 z →

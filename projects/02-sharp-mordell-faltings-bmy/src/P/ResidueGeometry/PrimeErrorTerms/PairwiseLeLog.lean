@@ -34,7 +34,7 @@ theorem primeFactorsBound {u : ℤ} (h0 : u ≠ 0) {T : ℝ} (hu : (|u| : ℝ) �
     rwa [Nat.cast_natAbs, Int.cast_abs]
   have hNeInProof : ∀ P ∈ u.natAbs.primeFactors, (P : ℝ) ≠ 0 := fun P hP => by
     exact_mod_cast (Nat.prime_of_mem_primeFactors hP).ne_zero
-  have differentiableOnEqExp : ∑ P ∈ u.natAbs.primeFactors, Real.log P ≤ T := by
+  have argumentInProof_397 : ∑ P ∈ u.natAbs.primeFactors, Real.log P ≤ T := by
     rw [← Real.log_prod hNeInProof, Real.log_le_iff_le_exp (lt_of_le_of_ne (by positivity) (prod_ne_zero_iff.2 hNeInProof).symm)]
     rwa [Nat.cast_prod] at hprodImpl
   have hcard := card_nsmul_le_sum u.natAbs.primeFactors (fun P => Real.log P) (1 / 2)
@@ -68,7 +68,7 @@ theorem pairwiseEqK {α : Type*} [DecidableEq α] (S : Finset α) {m k : ℕ} (h
     simp
 
 theorem pairwiseLeLog (S : Finset ℕ) (hS : ∀ P ∈ S, P.Prime) {T L : ℝ} (hT : 0 ≤ T) (hL : 0 ≤ L)
-    (differentiableOnEqExp : ∀ P ∈ S, Real.log P ≤ L) (m : ℕ) (hcard : m * (2 * T + 1) ≤ S.card) :
+    (argumentInProof_397 : ∀ P ∈ S, Real.log P ≤ L) (m : ℕ) (hcard : m * (2 * T + 1) ≤ S.card) :
     ∃ B : Fin m → Finset ℕ, (∀ b, B b ⊆ S) ∧ (Pairwise fun b b' => Disjoint (B b) (B b')) ∧
       ∀ b, T - L ≤ Real.log (∏ P ∈ B b, P : ℕ) ∧ Real.log (∏ P ∈ B b, P : ℕ) ≤ T := by
   have hk : m * ⌈2 * T⌉₊ ≤ S.card := by
@@ -82,7 +82,7 @@ theorem pairwiseLeLog (S : Finset ℕ) (hS : ∀ P ∈ S, P.Prime) {T L : ℝ} (
     rw [hQ b, nsmul_eq_mul] at h1
     linarith [Nat.le_ceil (2 * T)]
   choose B hIsCoprimeEqOfMulLeftRight hB using fun b =>
-    subLeRexp (fun P : ℕ => Real.log P) hT hL (Q b) (fun P hP => differentiableOnEqExp P (hAddLeS b hP)) (hENNRealGt b)
+    subLeRexp (fun P : ℕ => Real.log P) hT hL (Q b) (fun P hP => argumentInProof_397 P (hAddLeS b hP)) (hENNRealGt b)
   refine ⟨B, fun b => (hIsCoprimeEqOfMulLeftRight b).trans (hAddLeS b), fun b b' hNeInProof => (hdisj hNeInProof).mono (hIsCoprimeEqOfMulLeftRight b) (hIsCoprimeEqOfMulLeftRight b'), fun b => ?_⟩
   rw [Nat.cast_prod, Real.log_prod fun P hP => by exact_mod_cast (hS P (hAddLeS b (hIsCoprimeEqOfMulLeftRight b hP))).ne_zero]
   exact hB b

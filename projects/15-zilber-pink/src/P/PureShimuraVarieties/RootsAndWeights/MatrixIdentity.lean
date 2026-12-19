@@ -35,13 +35,13 @@ theorem mulIffProd (a : ∀ m, m ∈ s ↔ SingleLieSubalgebraCases A ϖ m) (val
     · have e : m = m + Pi.single i (-1) + Pi.single i 1 := by rw [Pi.single_neg, neg_add_cancel_right]
       exact (v ⟨_, b⟩ ⟨m, q⟩ i e).symm.trans ((congrArg (· * c i) ((ih q).trans
         (congrArg (fun m : Fin r → ℤ => ∏ i, (c i)⁻¹ ^ m i) e))).trans (k _ i))
-theorem mulIff_32 (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤) (hJImpl : J ∈ pts L) (cm : FiniteDimensionalStarCondition E) (differentiableOnIdentity : Ab A (Set.range P.μ)) :
+theorem mulIff_32 (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤) (hJImpl : J ∈ periodPoints L) (cm : FiniteDimensionalStarCondition E) (differentiableOnIdentity : Ab A (Set.range P.μ)) :
     ∃ (s : Finset (Fin r → ℤ)) (o : 0 ∈ s), s.card ≤ 3 ^ r ∧ ∃ Q : InlCondition L J E s,
       (∀ i, Q.ρ (P.e i) = matrixInProof_97 s i ∧ Q.ρ (P.f i) = (matrixInProof_97 s i)ᵀ) ∧
       (∀ x, (∀ i, ad L ℂ x *ᵥ P.e i = 0 ∧ ad L ℂ x *ᵥ P.f i = 0) → Q.ρ x = 0) ∧ ∀ y : s → ℂ,
         (y ⟨0, o⟩ = 1 ∧ ∀ (m m' : s) i, m'.1 = m.1 + Pi.single i 1 → y m' * -P.c i = y m) ↔ y = Q.h := by
   have : LieAlgebra.IsKilling ℂ (G L) := letIInProof_2 L ℂ hJImpl
-  obtain ⟨ϖ, ⟨finsuppStrictBound, w⟩, mapDomainEqDegree⟩ := differentiableOnIdentity
+  obtain ⟨ϖ, ⟨argumentInProof_399, w⟩, argumentInProof_483⟩ := differentiableOnIdentity
   have d := detNeZero_3 P.aevalIff_3.1
   have t := P.aevalIff_3.1.two
   obtain ⟨s, a, ratFuncEqTop, valuationLePow⟩ := rangeLePow_2 d w
@@ -51,7 +51,7 @@ theorem mulIff_32 (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤) (hJImpl
   have ne := fun i => (P.mem i).1
   obtain ⟨ρ, lie, val, z⟩ := pderivGt.mulEqZero_4 d t ne r' matrixIdentity_163 top
   have o := (a 0).2 .z
-  have ne' : ∀ i, matrixInProof_97 s i ≠ 0 := fun i => (P.aevalIff_3.1.con {i | matrixInProof_97 s i ≠ 0} ((Function.ne_iff.1 finsuppStrictBound).imp fun i b q => b (by
+  have ne' : ∀ i, matrixInProof_97 s i ≠ 0 := fun i => (P.aevalIff_3.1.con {i | matrixInProof_97 s i ≠ 0} ((Function.ne_iff.1 argumentInProof_399).imp fun i b q => b (by
       simpa [q] using (congrFun₂ (matrixEqDiagonal t ratFuncEqTop valuationLePow i) ⟨0, o⟩ ⟨0, o⟩).symm)) fun i b j c q => b (by
       have := r'.he i j
       rw [q, zero_lie, zero_lie, ← Int.cast_smul_eq_zsmul ℂ] at this
@@ -74,7 +74,7 @@ theorem mulIff_32 (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤) (hJImpl
     ⟨(xIdentitySubgroupEq (P.torsionPoints σ i)).trans (congrArg (· • P.e i) (by rw [map_mul, map_intCast])),
       (xIdentitySubgroupEq (PullBindCondition.relIndexIdentity P cm σ i)).trans (congrArg (· • P.f i) (by rw [map_neg, map_mul, map_intCast]))⟩
   obtain ⟨j, hj⟩ := addIdentity_233 (ν := fun m : s => m.1 ⬝ᵥ P.μ σ) fun m m' =>
-    (sub_dotProduct _ _ _).symm.trans_le (mapDomainEqDegree _ ⟨σ, rfl⟩ _ _ ((a _).1 m.2) ((a _).1 m'.2))
+    (sub_dotProduct _ _ _).symm.trans_le (argumentInProof_483 _ ⟨σ, rfl⟩ _ _ ((a _).1 m.2) ((a _).1 m'.2))
   refine ⟨2 * q - 2 * j - 1, (-1) ^ j, fun m => 2 * j + 1 - 2 * (m.1 ⬝ᵥ P.μ σ : ℤ), zpow_ne_zero _ (by norm_num), fun m => ?_, ?_⟩
   · have u : 0 < ∏ i, ((-(σ (P.c i)).re)⁻¹ * (-1) ^ P.μ σ i) ^ m.1 i := Finset.prod_pos fun i _ => zpow_pos (PullBindCondition.mvPolynomialPolynomial_3 P hJImpl cm σ i) _
     have v : σ (∏ i, (-P.c i)⁻¹ ^ m.1 i) = (∏ i, (-(σ (P.c i)).re)⁻¹ ^ m.1 i : ℝ) := by
@@ -89,7 +89,7 @@ theorem mulIff_32 (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤) (hJImpl
     refine (congrArg _ (diagonal_map (map_zero σ))).trans ((diagonal_smul _ _).symm.trans (congrArg diagonal (funext fun m => ?_)))
     simp only [Pi.smul_apply, smul_eq_mul, map_mul, map_sub, map_ratCast, map_intCast, RingEquiv.apply_symm_apply]
     push_cast; ring
-theorem matrixZModEqCastRingHom (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤) (hJImpl : J ∈ pts L) (cm : FiniteDimensionalStarCondition E) {ρ ρ' : MatrixMvPolynomialCondition n ℂ →ₗ[ℂ] Matrix ι ι ℂ}
+theorem matrixZModEqCastRingHom (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤) (hJImpl : J ∈ periodPoints L) (cm : FiniteDimensionalStarCondition E) {ρ ρ' : MatrixMvPolynomialCondition n ℂ →ₗ[ℂ] Matrix ι ι ℂ}
     (l : ∀ x y, ρ (ad L ℂ x *ᵥ y) = ρ x * ρ y - ρ y * ρ x) (l' : ∀ x y, ρ' (ad L ℂ x *ᵥ y) = ρ' x * ρ' y - ρ' y * ρ' x)
     (v : ∀ i, ρ (P.e i) = ρ' (P.e i) ∧ ρ (P.f i) = ρ' (P.f i))
     (z : ∀ x, (∀ i, ad L ℂ x *ᵥ P.e i = 0 ∧ ad L ℂ x *ᵥ P.f i = 0) → ρ x = ρ' x) (x) : ρ x = ρ' x :=
@@ -145,8 +145,8 @@ theorem singleIdentity_76 {V : Type} [AddCommGroup V] [Module ℚ V] (B : V →�
     rw [← map_sum, b.sum_equivFun]
 open PureShimura.LT.M.InlCondition
 theorem InlCondition.matrixIdentity_818 {D : Dt} (R : InlCondition D.L D.y₀ E (Fin (r + 1))) (cm : FiniteDimensionalStarCondition E) (tendstoGtAtTop : 0 < r) (z : D.y₀ ≠ 0) (e : M.injectiveIdentity E R.h ≃ₗ[ℚ] MatrixMvPolynomialCondition n ℚ)
-    (he : ∀ x y, e ⁅x, y⁆ = ad L ℚ (e x) *ᵥ e y) : ∃ (α : Matrix (Fin n) (Fin D.n) ℚ) (pt : matrixInProof_4 α *ᵥ D.y₀ ∈ pts L),
-      KInProof D ⟨n, L, _, pt⟩ α 0 ∧ ∃ P : IntermediateFieldMatrixSubmoduleData L (matrixInProof_4 α *ᵥ D.y₀) E (CartanMatrix.A r) ⊤, (P.FullImpl ∧ ∃ σ, P.μ σ ≠ 0) ∧
+    (he : ∀ x y, e ⁅x, y⁆ = ad L ℚ (e x) *ᵥ e y) : ∃ (α : Matrix (Fin n) (Fin D.n) ℚ) (pt : matrixInProof_4 α *ᵥ D.y₀ ∈ periodPoints L),
+      KInProof D ⟨n, L, _, pt⟩ α 0 ∧ ∃ P : IntermediateFieldMatrixSubmoduleData L (matrixInProof_4 α *ᵥ D.y₀) E (CartanMatrix.A r) ⊤, (P.ConjugatesCommute ∧ ∃ σ, P.μ σ ≠ 0) ∧
         ∃ R' : InlCondition L (matrixInProof_4 α *ᵥ D.y₀) E (Fin (r + 1)), R'.h = R.h ∧ R'.ρ = matrixInProof_54 e ∧ (∀ x, R'.ρ (mvPolynomialInProof_5 ℂ α *ᵥ x) = R.ρ x) ∧
           ∀ i, R'.ρ (P.e i) = single i.castSucc i.succ 1 ∧ P.e i ∈ R'.subringInProof_3 := by
   have := cm.1

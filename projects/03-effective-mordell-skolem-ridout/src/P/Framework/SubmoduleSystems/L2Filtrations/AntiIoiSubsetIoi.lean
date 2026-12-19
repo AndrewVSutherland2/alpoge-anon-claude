@@ -46,7 +46,7 @@ theorem LimTendstoAtTopAntiData.integrableOnGtIoc {v w : ℝ → ℝ} (hw : LimT
   have hR : 0 ≤ R := le_max_left _ _
   have hrR : r ≤ R := (le_max_left _ _).trans (le_max_right _ _)
   have normAddLe : t ≤ R := (le_max_right _ _).trans (le_max_right _ _)
-  have isOpenMemTarget : IntegrableOn (fun a => a * v a) (Icc 0 R) :=
+  have argumentInProof_479 : IntegrableOn (fun a => a * v a) (Icc 0 R) :=
     ((anti.antitoneOn _).integrableOn_isCompact isCompact_Icc).continuousOn_mul continuousOn_id isCompact_Icc
   have signIdentity : IntegrableOn (fun a => a * v a) (Ioi R) := by
     refine Integrable.mono' (hr.mono_set (Ioi_subset_Ioi hrR))
@@ -55,7 +55,7 @@ theorem LimTendstoAtTopAntiData.integrableOnGtIoc {v w : ℝ → ℝ} (hw : LimT
     have ha₀ : 0 ≤ a := hR.trans (le_of_lt ha)
     rw [Real.norm_of_nonneg (mul_nonneg ha₀ (nonneg a))]
     exact mul_le_mul_of_nonneg_left (ht a (normAddLe.trans (le_of_lt ha))) ha₀
-  refine (isOpenMemTarget.union signIdentity).mono_set fun a ha => ?_
+  refine (argumentInProof_479.union signIdentity).mono_set fun a ha => ?_
   rcases le_or_gt a R with h | h
   · exact Or.inl ⟨le_of_lt ha, h⟩
   · exact Or.inr h

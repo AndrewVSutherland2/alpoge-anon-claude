@@ -318,7 +318,7 @@ theorem logBound_547 (d : ℕ) (k : ℕ) (θ : 𝓞 F) (Δ : ℤ) {ι : Type} (P
     refine mul_le_mul ?_ h3 (houseNonneg _) (by positivity)
     refine (houseBound_3 _ _).trans ?_
     exact mul_le_mul h1 h2 (houseNonneg _) (by positivity)
-  have differentiableOnEqExp : Real.log (max 1 (house (((P.coeff m * (Δ : 𝓞 F) ^ (k - m.sum fun _ t => t) * (mvPolynomialInProof_811 θ d m).coeff n : 𝓞 F)) : F))) ≤
+  have argumentInProof_397 : Real.log (max 1 (house (((P.coeff m * (Δ : 𝓞 F) ^ (k - m.sum fun _ t => t) * (mvPolynomialInProof_811 θ d m).coeff n : 𝓞 F)) : F))) ≤
       Real.log A + k * Real.log D + k * Real.log E := by
     have hpos : 0 < A * D ^ k * E ^ k := by positivity
     refine (Real.log_le_log (by positivity) (max_le (by nlinarith [one_le_pow₀ (n := k) hD1, one_le_pow₀ (n := k) hE1, mul_le_mul hA1 (one_le_pow₀ (n := k) hD1) zero_le_one (by linarith)]) hprodImpl)).trans (le_of_eq ?_)
@@ -332,7 +332,7 @@ theorem logBound_547 (d : ℕ) (k : ℕ) (θ : 𝓞 F) (Δ : ℤ) {ι : Type} (P
   have hOneLeLogDiscr : Real.log D = intLogHeight Δ := rfl
   have hk0Impl : (0 : ℝ) ≤ k := Nat.cast_nonneg _
   have := mul_le_mul_of_nonneg_left hLENeZero hk0Impl
-  rw [hOneLeLogDiscr] at differentiableOnEqExp
+  rw [hOneLeLogDiscr] at argumentInProof_397
   linarith
 
 end Final

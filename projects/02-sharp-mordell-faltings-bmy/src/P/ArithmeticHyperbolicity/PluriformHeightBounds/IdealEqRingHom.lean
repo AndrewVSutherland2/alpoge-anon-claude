@@ -80,11 +80,11 @@ theorem idealEqRingHom_2 {K : Type} [Field K] [Algebra K E] [FiniteDimensional K
         intro a ha x
         rw [← ha (a⁻¹ x), ← AlgEquiv.mul_apply, mul_inv_cancel, AlgEquiv.one_apply] }
   have hPowerSeriesIdentity_5 : φ ∈ O := (O.valuation_le_one_iff φ).1 hφ1.le
-  have hConstantCoeffEqZero : φ ≠ 0 := fun h0 => by rw [h0, map_zero] at hφ1; exact zero_ne_one hφ1
+  have argumentInProof_407 : φ ≠ 0 := fun h0 => by rw [h0, map_zero] at hφ1; exact zero_ne_one hφ1
   have hValuationLeOneIffIdentity_4 : φ⁻¹ ∈ O := (O.valuation_le_one_iff _).1 (by rw [map_inv₀, hφ1, inv_one])
   have hunit : ∀ δ : D, O.valuation ((δ : E ≃ₐ[K] E) φ) = 1 := by
     intro δ
-    refine valuationEqOne_10 ((map_ne_zero _).2 hConstantCoeffEqZero) (((δ.2 : ∀ x, _) φ).2 hPowerSeriesIdentity_5) ?_
+    refine valuationEqOne_10 ((map_ne_zero _).2 argumentInProof_407) (((δ.2 : ∀ x, _) φ).2 hPowerSeriesIdentity_5) ?_
     rw [← map_inv₀]
     exact ((δ.2 : ∀ x, _) _).2 hValuationLeOneIffIdentity_4
   refine ⟨∏ δ : D, (δ : E ≃ₐ[K] E) φ, ?_, fun ε hε => ?_, fun τ hτ => ?_⟩

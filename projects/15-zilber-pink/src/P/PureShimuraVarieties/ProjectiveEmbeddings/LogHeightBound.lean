@@ -9,7 +9,7 @@ theorem logHeightBound : GeneralPositionBoundedDegree := fun ap cl S grImpl la D
   classical
   obtain ⟨g1, g2, -⟩ := grImpl D ℓ y m
   obtain ⟨s', f⟩ := g2 _ (mvPolynomialPolynomial (ℓ := ℓ) c)
-  obtain ⟨𝒟, d1, d2⟩ := cl D.n (isKillingDistinct D.L ℤ).det
+  obtain ⟨𝒟, d1, d2⟩ := cl D.n (killingMatrix D.L ℤ).det
   choose! N n0 n1 using la D y m (s ∪ s')
   obtain ⟨B, hB⟩ := (d1.image fun p => ‖((N p.1 p.2 : ℚ_[ℓ]))⁻¹‖).bddAbove
   refine ⟨B, fun g a t x w => ?_⟩

@@ -1,5 +1,5 @@
 import P.AbcRelativeForms.EtaleCharts.BGtHc
-import P.AbcRelativeForms.EtaleCharts.Height
+import P.AbcRelativeForms.EtaleCharts.EtalePointTangentFrames
 
 noncomputable section
 namespace Arithmetic.RelativeForm
@@ -88,7 +88,7 @@ theorem bGtHc : ArithmeticRelativeFormCondition_7 := by
   obtain ⟨-, -, rep⟩ := mulEqCard F c _ ϑ v sat pt
   rw [hz] at rep
   have existsNeZeroInjective := fun f i => elimIdentity_32 ((rep f).2.2 i) u (denNeZero_2 (rep f).1 isIntegralInProof_181.ne_zero i)
-  have mvPolynomialInProof_4 := fun f => elimIdentity_32 (rep f).2.1 u (pow_ne_zero _ ((rep f).1.2.2 _).ne_zero)
+  have argumentInProof_490 := fun f => elimIdentity_32 (rep f).2.1 u (pow_ne_zero _ ((rep f).1.2.2 _).ne_zero)
   have le : G g ≤ g₂ := by omega
   have valuationLePow : ∀ {ι : Type} {P : MvPolynomial ι ℤ}, Bounded (G g) P → Bounded g₂ P := fun h =>
     ⟨h.1.trans le, h.2.trans (Nat.pow_le_pow_right two_pos le)⟩
@@ -118,7 +118,7 @@ theorem bGtHc : ArithmeticRelativeFormCondition_7 := by
   · exact_mod_cast (by omega : 6 * K + 1 ≤ g₂)
   · exact (congrArg w (existsNeZeroInjective _ i)).trans_le (hf₀ w ▸ u₃ w i)
   · exact (congrArg w (existsNeZeroInjective _ i)).trans_le (hf₁ w ▸ u₄ w i)
-  · have e : ∀ f, 𝒩.classes.mvPolynomialInProof_4 v u f = _ := mvPolynomialInProof_4
+  · have e : ∀ f, 𝒩.classes.mvPolynomialInProof_4 v u f = _ := argumentInProof_490
     have h : Module.finrank ℚ F * J ≤ infinitePlaceMult_2 (𝒩.classes.mvPolynomialInProof_4 v u) f₀ f₁ := by
       simpa only [infinitePlaceMult_2, e, hf₀, hf₁] using u₅
     exact h.trans (le_mul_of_one_le_left ((mul_nonneg (Nat.cast_nonneg _) J0Impl).trans h) (Nat.one_le_cast.2 (by omega)))

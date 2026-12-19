@@ -1,5 +1,5 @@
 module
-public import P.EllipticGaloisImages.WithoutComplexMultiplication.StatementEqProofType
+public import P.EllipticGaloisImages.WithoutComplexMultiplication.MulAdjugateEqZeroOfMulEqZero
 public import P.EllipticGaloisImages.WithoutComplexMultiplication.SumIdentityLog
 
 @[expose] public section
@@ -56,11 +56,11 @@ theorem polynomialIdentityIdentity_73 [Fact l.Prime] (c : WithoutComplexMultipli
     have k := polynomialIdentityEqZero_6 v
     rw [polynomialIdentityIdentity_9, adjugateEqA] at k
     rw [polynomialIdentityIdentity, ← adjugateEqA (polynomialIdentity l Z)]
-    exact statement_eq_proof_type (zeroDivNormZeroNe pr) this (by rw [polynomialIdentityIdentity, ← Matrix.mul_assoc, k, Matrix.zero_mul])
+    exact mul_adjugate_eq_zero_of_mul_eq_zero (zeroDivNormZeroNe pr) this (by rw [polynomialIdentityIdentity, ← Matrix.mul_assoc, k, Matrix.zero_mul])
   · obtain ⟨y, Y, a, pYImpl, ratFunc_6, rfl⟩ := w
     obtain ⟨Y', pY', hInlEqMem⟩ := existsSubgroupConditionNullCondition (ratFunc_6.aevalIdentity_5 (nullConditionAdjugate e))
     obtain ⟨k, f, h⟩ := yEqDet c pYImpl ratFunc_6 (hInlEqMem.aevalIdentity_5 e)
-    have := statement_eq_proof_type (V := polynomialIdentity l B * (polynomialIdentity l E).adjugate) (polynomialIdentityIdentity_9 l Y' ▸ zeroDivNormZeroNe (subgroupConditionAdjugate pY')) (g' _ _ (j.symm.trans a)
+    have := mul_adjugate_eq_zero_of_mul_eq_zero (V := polynomialIdentity l B * (polynomialIdentity l E).adjugate) (polynomialIdentityIdentity_9 l Y' ▸ zeroDivNormZeroNe (subgroupConditionAdjugate pY')) (g' _ _ (j.symm.trans a)
       pY' hInlEqMem (((mvPolynomialPolynomial l).dvd_or_dvd (by rw [← det_mul, h]; exact w'.mul_left _)).resolve_right u)) (by
         rw [Matrix.mul_assoc, ← adjugate_mul_distrib, ← polynomialIdentityIdentity, f, polynomialIdentityEqResidue, adjugate_smul, Matrix.mul_smul,
           g _ _ a pYImpl ratFunc_6 w', smul_zero])
@@ -99,7 +99,7 @@ theorem jLeFinrank [Fact l.Prime] (c : WithoutComplexMultiplicationImpl x) {N : 
     omega
   obtain ⟨B, d, -, e⟩ := polynomialIdentity_2 (A := (polynomialIdentity l Y).adjugate) (by
     rw [← polynomialIdentityIdentity_9, polynomialIdentityEqDet, adjugateEqDet_2, ZMod.intCast_zmod_eq_zero_iff_dvd]; exact (dvd_pow_self _ a.succ_ne_zero).trans u)
-  refine ⟨B, d, fun y' Y' j' pderivCMul hInlEqMem u' => statement_eq_proof_type (polynomialIdentityIdentity_9 l Y ▸ zeroDivNormZeroNe (subgroupConditionAdjugate pr)) e (by_contra fun f => v ?_)⟩
+  refine ⟨B, d, fun y' Y' j' pderivCMul hInlEqMem u' => mul_adjugate_eq_zero_of_mul_eq_zero (polynomialIdentityIdentity_9 l Y ▸ zeroDivNormZeroNe (subgroupConditionAdjugate pr)) e (by_contra fun f => v ?_)⟩
   have h := hInlEqMem.aevalIdentity_5 (nullConditionAdjugate ratFunc_6)
   obtain ⟨R, powBoundInProof_76, matrixInProof_11⟩ := existsSubgroupConditionNullCondition h
   obtain ⟨k, k1Impl, k2Impl⟩ := yEqDet (withoutComplexMultiplication_2 c ratFunc_6) powBoundInProof_76 matrixInProof_11 h
@@ -217,7 +217,7 @@ theorem evalIdentity_3 : Dual := fun p hp K _ _ ι x φ _ S d0 ce => by
     have U := (isUnit_iff_isUnit_det _).2 r.2.2.1
     obtain ⟨W, cW, -, weierstrassCurve_3⟩ := adjoinRootMaximalIdeal (l := p) (y.aevalIdentity_5 (a ▸ nullConditionAdjugate b)) (by
       rw [polynomialIdentityIdentity, polynomialIdentityIdentity_9]
-      refine statement_eq_proof_type (mt U.mul_right_eq_zero.1 S.ne) ?_ ?_
+      refine mul_adjugate_eq_zero_of_mul_eq_zero (mt U.mul_right_eq_zero.1 S.ne) ?_ ?_
       · rw [← smul_eq_zero_iff_right m0, ← Matrix.mul_assoc, ← Matrix.smul_mul, ← o, Matrix.mul_assoc, mvPolynomialInProof,
           Matrix.mul_zero]
       · rw [k, Matrix.mul_smul, ← Matrix.mul_assoc, mvPolynomialInProof, Matrix.zero_mul, smul_zero])

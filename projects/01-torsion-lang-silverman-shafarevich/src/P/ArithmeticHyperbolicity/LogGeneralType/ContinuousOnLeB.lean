@@ -67,7 +67,7 @@ private lemma expBound_169 {X : ℂ → E} {M : ℝ} (hd : DifferentiableOn ℂ 
   have hsub : ∀ s ∈ Icc (0 : ℝ) σ, s ∈ Ico (0 : ℝ) 1 := fun s hs => ⟨hs.1, hs.2.trans_lt hσ.2⟩
   have hderImpl : ∀ s ∈ Icc (0 : ℝ) σ, HasDerivAt f (f' s) s := fun s hs => hasDerivAtGtDeriv_5 hd hz (hsub s hs)
   have hbdImpl : ∀ s ∈ Icc (0 : ℝ) σ, ‖f' s‖ ≤ K * ‖f s‖ := fun s hs => derivLeSqrt hb hz (hsub s hs)
-  have rEqZero : f 0 = X 0 := by simp [f]
+  have argumentInProof_438 : f 0 = X 0 := by simp [f]
   have algebraMapInProof_146 : 0 ≤ σ := hσ.1
   have hσ1 : σ ≤ 1 := hσ.2.le
   constructor
@@ -83,7 +83,7 @@ private lemma expBound_169 {X : ℂ → E} {M : ℝ} (hd : DifferentiableOn ℂ 
         have h := hbdImpl (σ - τ) ⟨by linarith [hτ.2], by linarith [hτ.1]⟩
         simpa [g] using h) σ ⟨algebraMapInProof_146, le_rfl⟩
     rw [gronwallBound_ε0] at this
-    simp only [g, sub_self, sub_zero, rEqZero] at this
+    simp only [g, sub_self, sub_zero, argumentInProof_438] at this
     have he : Real.exp (K * σ) ≤ Real.exp K := Real.exp_le_exp.2 (by nlinarith)
     have h1 : ‖X 0‖ ≤ ‖f σ‖ * Real.exp K := this.trans (by gcongr)
     calc ‖X 0‖ * Real.exp (-K) ≤ ‖f σ‖ * Real.exp K * Real.exp (-K) := by gcongr
@@ -92,7 +92,7 @@ private lemma expBound_169 {X : ℂ → E} {M : ℝ} (hd : DifferentiableOn ℂ 
       (K := K) (ε := 0) (a := 0) (b := σ)
       (fun s hs => (hderImpl s hs).continuousAt.continuousWithinAt)
       (fun s hs => (hderImpl s (Ico_subset_Icc_self hs)).hasDerivWithinAt)
-      (by rw [rEqZero])
+      (by rw [argumentInProof_438])
       (fun s hs => by simpa using hbdImpl s (Ico_subset_Icc_self hs)) σ ⟨algebraMapInProof_146, le_rfl⟩
     rw [gronwallBound_ε0, sub_zero] at this
     refine this.trans ?_
@@ -176,8 +176,8 @@ theorem continuousOnLeB [CompleteSpace E] {X : ℂ → E} {M : ℝ} {S : Set E} 
       have h := (hc'.tendsto 1).comp htsImpl
       norm_num [Function.comp_def] at h
       simpa using h
-    have hValueEqZero_22 : ContinuousAt X z := (hd.differentiableAt (isOpen_ball.mem_nhds hz)).continuousAt
-    exact tendsto_nhds_unique (hlim z (ball_subset_closedBall hz)) (hValueEqZero_22.tendsto.comp hγ)
+    have argumentInProof_423 : ContinuousAt X z := (hd.differentiableAt (isOpen_ball.mem_nhds hz)).continuousAt
+    exact tendsto_nhds_unique (hlim z (ball_subset_closedBall hz)) (argumentInProof_423.tendsto.comp hγ)
   · exact hS.mem_of_tendsto (hlim z hz) (Eventually.of_forall fun k => hBallMembership_5 _ (ballLeNorm_2 hz (ht k)).1)
   · have hgeImpl : ‖X 0‖ * Real.exp (-K) ≤ ‖Y z‖ :=
       ge_of_tendsto' (hlim z hz).norm fun k => (expBound_169 hd hb hz (ht k)).1

@@ -66,23 +66,23 @@ theorem derivationValuationIdentity : InterCondition_4 := by
       have := hWittVectorGt.1.2 ((hC.placeCondition_2 k F P _).2 h0)
       exact (hC.placeCondition_2 k F P _).1 (this f ((hC.placeCondition_2 k F P f).2 hf))
     · intro hHouseEqBy hordImpl f hf
-      have rEqZero : f ≠ 0 := fun h => hf (by rw [h, P.valuationEqWithZero])
+      have argumentInProof_438 : f ≠ 0 := fun h => hf (by rw [h, P.valuationEqWithZero])
       have : CharZero k := IrreducibleSubmoduleCondition.charZeroInProof (k := k) (F := F)
       have hc : P.aevalEqZero_4 z (P.valuationIdentity f - 1) (a f) ≠ 0 := by
-        rw [hWittVectorGt.2 f (P.valuationIdentity f - 1), valueEqZero_412 hC P hz ((P.valuationIdentityIff rEqZero).2 le_rfl) (by omega), map_zero, zero_add,
+        rw [hWittVectorGt.2 f (P.valuationIdentity f - 1), valueEqZero_412 hC P hz ((P.valuationIdentityIff argumentInProof_438).2 le_rfl) (by omega), map_zero, zero_add,
           hordImpl, show P.valuationIdentity f - 1 + 1 - P.valuationIdentity f = 0 by ring, Finset.Icc_self, Finset.sum_singleton,
           show P.valuationIdentity f - 1 - 0 + 1 = P.valuationIdentity f by ring]
         refine mul_ne_zero (mul_ne_zero ?_ ?_) ?_
         · have := (hC.ratFunc_17 k F P z (a z) hz hHouseEqBy).2
           rwa [hordImpl] at this
         · exact_mod_cast hf
-        · exact (hC.ratFunc_17 k F P z f hz rEqZero).2
+        · exact (hC.ratFunc_17 k F P z f hz argumentInProof_438).2
       have hNeInProof : a f ≠ 0 := fun h => hc (by rw [h, valueEqZero_111 hC P])
       refine ⟨hNeInProof, le_antisymm ?_ ?_⟩
       · by_contra hlt
         push Not at hlt
         exact hc (valueEqZero_412 hC P hz ((P.valuationIdentityIff hNeInProof).2 le_rfl) hlt)
-      · have h1 := hi 0 (by norm_num) (Or.inr (by rw [hordImpl])) (P.valuationIdentity f) f ((P.valuationIdentityIff rEqZero).2 le_rfl)
+      · have h1 := hi 0 (by norm_num) (Or.inr (by rw [hordImpl])) (P.valuationIdentity f) f ((P.valuationIdentityIff argumentInProof_438).2 le_rfl)
         have := (P.valuationIdentityIff hNeInProof).1 h1
         omega
   refine ⟨subringLeCard, fun f hf => ?_⟩
@@ -124,16 +124,16 @@ theorem derivationValuationIdentity : InterCondition_4 := by
     | succ n ih =>
       intro h
       have hn : P.oneLeFinrank n f := ih f hf (fun j hj => h j (by omega))
-      by_cases rEqZero : f = 0
-      · exact Or.inl rEqZero
-      rw [P.valuationIdentityIff rEqZero] at hn ⊢
+      by_cases argumentInProof_438 : f = 0
+      · exact Or.inl argumentInProof_438
+      rw [P.valuationIdentityIff argumentInProof_438] at hn ⊢
       by_contra hlt
       push Not at hlt
       have heq : P.valuationIdentity f = n := by push_cast at hlt; omega
       rcases Nat.eq_zero_or_pos n with rfl | hpos
       · have hvImpl : P.val f = 0 := by simpa using h 0 (by omega)
         have := P.algebraMapInProof_8 hC.ratFunc_2      hf
-        rw [hvImpl, map_zero, sub_zero, P.valuationIdentityIff rEqZero] at this
+        rw [hvImpl, map_zero, sub_zero, P.valuationIdentityIff argumentInProof_438] at this
         omega
       · obtain ⟨hNeInProof, hordImpl⟩ := hexact f (by omega)
         have hSupportHouseEqBy := ih (δ f) (h2 hz0Impl f hf) (fun j hj => by

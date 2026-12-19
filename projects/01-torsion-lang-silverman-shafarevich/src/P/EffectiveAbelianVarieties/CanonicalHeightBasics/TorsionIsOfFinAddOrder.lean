@@ -64,13 +64,13 @@ theorem logLeFinrank (hp : ∀ a b, q (a + b) + q (a - b) = 2 * q a + 2 * q b) (
       exact Nat.zero_le _
     have e := (Set.encard_le_encard_of_injOn (s := (s.filter (g · = y) : Set T)) (f := (· - b)) (fun a ha => ?_) sub_left_injective.injOn).trans hB
     · rwa [Set.encard_coe_eq_coe_finsetCard, Nat.cast_le] at e
-    obtain ⟨measureInProof_2, singleIdentity⟩ := Finset.mem_filter.1 ha
-    obtain ⟨submoduleInProof_8, evalIdentity⟩ := Finset.mem_filter.1 hb
-    obtain ⟨c, hc⟩ := hg a measureInProof_2 b submoduleInProof_8 (singleIdentity.trans evalIdentity.symm)
+    obtain ⟨argumentInProof_487, singleIdentity⟩ := Finset.mem_filter.1 ha
+    obtain ⟨argumentInProof_510, evalIdentity⟩ := Finset.mem_filter.1 hb
+    obtain ⟨c, hc⟩ := hg a argumentInProof_487 b argumentInProof_510 (singleIdentity.trans evalIdentity.symm)
     have e := ht (((n + 1 : ℕ) : ℤ) • c) _ hc
     rw [add_sub_cancel, hz, Int.cast_natCast] at e
     have c0 : IsOfFinAddOrder c := by_contra fun z => by
-      have u : q (a - b) ≤ 4 * t := by linarith [hp a b, h0 (a + b), (hs measureInProof_2).2, (hs submoduleInProof_8).2]
+      have u : q (a - b) ≤ 4 * t := by linarith [hp a b, h0 (a + b), (hs argumentInProof_487).2, (hs argumentInProof_510).2]
       have v := mul_le_mul_of_nonneg_left (low h0 hz hB c z) (sq_nonneg ((n + 1 : ℕ) : ℝ))
       have w := mul_le_mul_of_nonneg_left u (pow_nonneg (Nat.cast_nonneg (α := ℝ) B) 3)
       rw [e] at w

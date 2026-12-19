@@ -181,8 +181,8 @@ theorem hsuppPoly : ArithmeticDeductionCondition_16 := by
   set γ := F.coeff mk with hγ
   have hValueNonneg_24 : γ ≠ 0 := mem_support_iff.1 hHsupp_4
   set e₁ := k * |γ| * (|δ| / 4) ^ k with he₁
-  set SmoothHypersurfacesImpl := ∑ m ∈ F.support, |F.coeff m| * ((m 0).choose (k - 1) : ℝ) with modMonomialInProof
-  set G := SmoothHypersurfacesImpl * icoInProof_12 ^ (k - 1) with hG
+  set argumentInProof_158 := ∑ m ∈ F.support, |F.coeff m| * ((m 0).choose (k - 1) : ℝ) with modMonomialInProof
+  set G := argumentInProof_158 * icoInProof_12 ^ (k - 1) with hG
   set absSub_3 := 2 * (mvPolynomialInProof_61 ^ (k - 1) + G) / e₁ with hValueNonneg_160
   set M := ∑ n ∈ Finset.range (2 * k + 1), ((n + i).choose i : ℝ) with hM
   set e₂ := e₀ * (|δ| / 4) ^ (i + 1) with he₂
@@ -202,13 +202,13 @@ theorem hsuppPoly : ArithmeticDeductionCondition_16 := by
   have hMvPolynomialEqMulNonneg : 0 ≤ mvPolynomialInProof_61 := mul_nonneg (mul_nonneg hValueNonneg_80 (by linarith)) hAbsNonnegIdentity_6
   have hByIdentity_688 : 1 ≤ icoInProof_12 := by
     have := abs_nonneg b; have := abs_nonneg b'; have := abs_nonneg δ; linarith
-  have hSmoothHypersurfacesEqSumNonneg : 0 ≤ SmoothHypersurfacesImpl := Finset.sum_nonneg fun m _ => by positivity
+  have hSmoothHypersurfacesEqSumNonneg : 0 ≤ argumentInProof_158 := Finset.sum_nonneg fun m _ => by positivity
   have hG0Impl : 0 ≤ G := mul_nonneg hSmoothHypersurfacesEqSumNonneg (pow_nonneg (by linarith) _)
   have hDivNonnegIdentity_10 : 0 ≤ absSub_3 := div_nonneg (by have := pow_nonneg hMvPolynomialEqMulNonneg (k - 1); linarith) hLeTransIdentity_2.le
   have hM0Impl : 0 ≤ M := Finset.sum_nonneg fun n _ => by positivity
   have hDivNonnegIdentity_13 : 0 ≤ absSub_2 := div_nonneg (mul_nonneg (mul_nonneg hM0Impl (pow_nonneg hMvPolynomialEqMulNonneg _))
     (pow_nonneg (by have := mul_nonneg hMvPolynomialEqMulNonneg hDivNonnegIdentity_10; linarith) _)) hMulPosIdentity.le
-  clear_value c absSub_2 e₂ M absSub_3 G SmoothHypersurfacesImpl e₁ γ icoInProof_12 mvPolynomialInProof_61 K₃ K₁ κ β α δ ε₀ L
+  clear_value c absSub_2 e₂ M absSub_3 G argumentInProof_158 e₁ γ icoInProof_12 mvPolynomialInProof_61 K₃ K₁ κ β α δ ε₀ L
   refine ⟨H, max (absSub_2 ^ 2) (absSub_3 * (absSub_2 ^ 2) ^ (ε₀ * (k - 1 : ℕ))), hH, κ, c, hValueNonneg_22, by linarith, ?_⟩
   intro z hz cardFinset
   obtain ⟨hz1Impl, hz2⟩ := hz
@@ -301,11 +301,11 @@ theorem hsuppPoly : ArithmeticDeductionCondition_16 := by
       rw [abs_mul, abs_mul, abs_mul, abs_pow, Nat.abs_cast]
       calc e₁ * |s| * y ^ k = k * |γ| * |s| * (|δ| / 4 * y) ^ k := by rw [he₁, mul_pow]; ring
         _ ≤ k * |γ| * |s| * |t| ^ k := by gcongr
-    have h2 : |k * γ * s * t ^ k| ≤ |φ.coeff (k - 1)| + SmoothHypersurfacesImpl * (icoInProof_12 * y) ^ (k - 1) * (1 + |s|) := by
+    have h2 : |k * γ * s * t ^ k| ≤ |φ.coeff (k - 1)| + argumentInProof_158 * (icoInProof_12 * y) ^ (k - 1) * (1 + |s|) := by
       have := abs_sub_abs_le_abs_sub (k * γ * s * t ^ k) (φ.coeff (k - 1))
       rw [abs_sub_comm] at this
       linarith
-    calc e₁ * |s| * y ^ k ≤ (mvPolynomialInProof_61 * y * w) ^ (k - 1) * V + SmoothHypersurfacesImpl * (icoInProof_12 * y) ^ (k - 1) * (1 + |s|) := by
+    calc e₁ * |s| * y ^ k ≤ (mvPolynomialInProof_61 * y * w) ^ (k - 1) * V + argumentInProof_158 * (icoInProof_12 * y) ^ (k - 1) * (1 + |s|) := by
           linarith [hcoefImpl (k - 1)]
       _ = _ := by rw [hG, mul_pow, mul_pow, mul_pow]; ring
   have hstep1 := powSuccDivLeIff k e₁ (mvPolynomialInProof_61 ^ (k - 1)) G y w V s hLeTransIdentity_2 (pow_nonneg hMvPolynomialEqMulNonneg _) hG0Impl

@@ -123,6 +123,6 @@ theorem theoremProved : SIntegralMultiples.Statement := by
   unfold SIntegralMultiples.Statement
   rw [SIntegralMultipleBound_agree, sIntegralMultipleConstant_agree, integerConstant_agree,
     rangeInProof_44_agree, lamIdentity_11_agree]
-  exact Arithmetic.AckermannBounds.NatCastFloorEqFloorLeFloorTheory.sIntegralMultiples_sq_le
+  exact Arithmetic.AckermannBounds.ExplicitConsequences.sIntegralMultiples_sq_le
 
 end SIntegralMultiplesProof

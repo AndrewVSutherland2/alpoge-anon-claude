@@ -213,10 +213,10 @@ theorem notExistsRenameEqOfVarsSubsetRange (D : ℕ) : ¬MvPolynomialIsHomogeneo
     fun a => by simpa only [eval_rename] using hvImpl a, map_zero]
 
 theorem kLeDegreeOf (common : ModelTranscendentalCondition.MvPolynomialIsHomogeneousCondition_12 q) {D k : ℕ}
-    (hk : ∀ j < k, ¬MvPolynomialIsHomogeneousCondition_92 q D j) {B : MvPolynomial (Option ν) ℂ} (constantZeroImpl : B ≠ 0)
+    (hk : ∀ j < k, ¬MvPolynomialIsHomogeneousCondition_92 q D j) {B : MvPolynomial (Option ν) ℂ} (argumentInProof_141 : B ≠ 0)
     (hB : B.totalDegree ≤ D) (hvImpl : EvalCondition q B) : k ≤ B.degreeOf none := by
   by_contra! h
-  exact hk _ h ⟨aevalIdentity_19 D B, fun e => constantZeroImpl (by rw [← aevalIdentityEqP hB, e, map_zero]),
+  exact hk _ h ⟨aevalIdentity_19 D B, fun e => argumentInProof_141 (by rw [← aevalIdentityEqP hB, e, map_zero]),
     aevalIdentityIsHomogeneous D B, aevalIdentityLeDegreeOf D B,
     evalEqZero_175 free common hB hvImpl⟩
 
@@ -282,9 +282,9 @@ theorem natDegreePos_6 {R K : Type*} [CommRing R] [IsDomain R] [IsGCDMonoid R] [
     · have := natDegree_eq_zero_of_isUnit hu
       omega
     · have A0Impl : A ≠ 0 := by rintro rfl; rw [zero_mul] at hAB; exact p0 hAB
-      have constantZeroImpl : B ≠ 0 := by rintro rfl; rw [mul_zero] at hAB; exact p0 hAB
-      have detFinThree_19 := ht _ _ A0Impl constantZeroImpl
-      have hNatDegreeMulIdentity := natDegree_mul A0Impl constantZeroImpl
+      have argumentInProof_141 : B ≠ 0 := by rintro rfl; rw [mul_zero] at hAB; exact p0 hAB
+      have detFinThree_19 := ht _ _ A0Impl argumentInProof_141
+      have hNatDegreeMulIdentity := natDegree_mul A0Impl argumentInProof_141
       rw [← hAB] at detFinThree_19 hNatDegreeMulIdentity
       have unit : ∀ E F : R[X], P.primPart = E * F → F.natDegree = 0 → IsUnit F :=
         fun E F h hF => by
@@ -296,7 +296,7 @@ theorem natDegreePos_6 {R K : Type*} [CommRing R] [IsDomain R] [IsGCDMonoid R] [
       rcases hV _ _ (hAB ▸ hPrimPartEqSubmodule) with h | h
       · have := least A A0Impl (by omega) h
         exact Or.inr (unit A B hAB (by omega))
-      · have := least B constantZeroImpl (by omega) h
+      · have := least B argumentInProof_141 (by omega) h
         exact Or.inl (unit B A (hAB.trans (mul_comm A B)) (by omega))
   refine ⟨mvPolynomialInProof.trans_le primeWittVector_2, ?_⟩
   have sep := ((prim.irreducible_iff_irreducible_map_fraction_map (K := K)).1 vanishingIdealEqIdeal).separable
@@ -334,8 +334,8 @@ theorem elimValuationIdentity : LogHeightFinrankCondition := by
   have mvPolynomialInProof : 0 < k := Nat.pos_of_ne_zero fun h =>
     notExistsRenameEqOfVarsSubsetRange free δ (h ▸ Nat.find_spec isHomogeneousIffClosure)
   have least : ∀ B : MvPolynomial (Option (Fin G)) ℂ, B ≠ 0 → B.totalDegree ≤ δ →
-      EvalCondition q B → k ≤ B.degreeOf none := fun B constantZeroImpl hB hvImpl =>
-    kLeDegreeOf free common (fun j hj => Nat.find_min isHomogeneousIffClosure hj) constantZeroImpl hB hvImpl
+      EvalCondition q B → k ≤ B.degreeOf none := fun B argumentInProof_141 hB hvImpl =>
+    kLeDegreeOf free common (fun j hj => Nat.find_min isHomogeneousIffClosure hj) argumentInProof_141 hB hvImpl
   obtain ⟨ρ, hElimIdentity_5, subalgebraInProof_270⟩ := finsuppMemSupport δ Q₀ inrInProof_38
   obtain ⟨y₀, hy₀⟩ : ∃ y, eval y Q₀ ≠ 0 := by
     by_contra! h
@@ -444,21 +444,21 @@ theorem elimValuationIdentity : LogHeightFinrankCondition := by
   have hBackBound : ∀ A : (MvPolynomial (Fin G) AlgebraicNumbers)[X], A ≠ 0 → (back A).totalDegree ≤ δ →
       EvalCondition q (map (algebraMap AlgebraicNumbers ℂ) (back A)) → k ≤ A.natDegree := by
     intro A A0Impl tA hvImpl
-    have constantZeroImpl : map (algebraMap AlgebraicNumbers ℂ) (back A) ≠ 0 := by
+    have argumentInProof_141 : map (algebraMap AlgebraicNumbers ℂ) (back A) ≠ 0 := by
       rw [Ne, ← map_zero (map (algebraMap AlgebraicNumbers ℂ)), (map_injective _ inj).eq_iff]
       simpa [back] using A0Impl
     have t : (map (algebraMap AlgebraicNumbers ℂ) (back A)).totalDegree ≤ δ :=
       le_trans (Finset.sup_mono (support_map_subset _ _)) tA
     have d : (map (algebraMap AlgebraicNumbers ℂ) (back A)).degreeOf none ≤ (back A).degreeOf none :=
       degreeOf_le_iff.2 fun m hm => monomial_le_degreeOf _ (support_map_subset _ _ hm)
-    have := (least _ constantZeroImpl t hvImpl).trans d
+    have := (least _ argumentInProof_141 t hvImpl).trans d
     rwa [← natDegree_optionEquivLeft, AlgEquiv.apply_symm_apply] at this
   have sep := natDegreePos_6 (K := FractionRing (MvPolynomial (Fin G) AlgebraicNumbers))
     (fun A => EvalCondition q (map (algebraMap AlgebraicNumbers ℂ) (back A))) (fun A => (back A).totalDegree) mvPolynomialInProof
     (fun A B h => evalCondition_3 common (by simpa only [map_mul] using h))
-    (fun A B A0Impl constantZeroImpl => by
+    (fun A B A0Impl argumentInProof_141 => by
       simp only [map_mul]
-      exact totalDegree_mul_of_isDomain (by simpa [back] using A0Impl) (by simpa [back] using constantZeroImpl))
+      exact totalDegree_mul_of_isDomain (by simpa [back] using A0Impl) (by simpa [back] using argumentInProof_141))
     hBackBound (P := hNeBoundedDegree v) (by rw [← hOptionEquivLeftIdentity_2]; simpa using hCommon)
     (by rw [← hOptionEquivLeftIdentity_2, AlgEquiv.symm_apply_apply]; exact hTotalDegreeEqBy_13)
     (by rw [← hOptionEquivLeftIdentity_2, AlgEquiv.symm_apply_apply]; exact hEvalConditionIdentity) derivationSubmodule

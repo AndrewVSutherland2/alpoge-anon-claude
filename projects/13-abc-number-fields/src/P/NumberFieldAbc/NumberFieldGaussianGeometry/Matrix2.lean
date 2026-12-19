@@ -56,15 +56,15 @@ variable {A : ArithmeticGaussianGeometry} {𝔽 n : Type} [Field 𝔽] [Algebra 
   {N : FiniteMassSubmoduleSystem.{0} 𝔽} (st : BasisBoundedLatticeHomSubActData b A.M N) {ι κ : Type} [Fintype ι] [Fintype κ]
 include st
 
-theorem directSumSubmodulesEqEquiv (S : N.Sub ι) (S' : N.Sub κ) :
+theorem directSumEqEquiv (S : N.Sub ι) (S' : N.Sub κ) :
     st.e (ι ⊕ κ) (S.directSum S') =
       ArithmeticGaussianGeometry.reindexSubspace (Equiv.sumProdDistrib ι κ n).symm (ArithmeticGaussianGeometry.directSumSubspace (st.e ι S) (st.e κ S')) := by
   have h : (S.directSum S' : N.Sub (ι ⊕ κ)) = S.comap (selImpl 𝔽 Sum.inl) ⊓ S'.comap (selImpl 𝔽 Sum.inr) :=
     SubmoduleSystem.Sub.aEqB fun x => by
-      simp only [SubmoduleSystem.Sub.directSumSubmodulesIffInl, SubmoduleSystem.Sub.iffIff, SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, arithmeticActionIdentity_7]; rfl
+      simp only [SubmoduleSystem.Sub.directSumIffInl, SubmoduleSystem.Sub.iffIff, SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, arithmeticActionIdentity_7]; rfl
   rw [h, map_inf, st.comap, st.comap, selIdentity_3, selIdentity_3]
   refine SubmoduleSystem.Sub.aEqB fun x => ?_
-  simp only [SubmoduleSystem.Sub.iffIff, SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, arithmeticActionIdentity_7, MatrixDegreeCalculus.iffSub, SubmoduleSystem.Sub.directSumSubmodulesIffInl]
+  simp only [SubmoduleSystem.Sub.iffIff, SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, arithmeticActionIdentity_7, MatrixDegreeCalculus.iffSub, SubmoduleSystem.Sub.directSumIffInl]
   rfl
 
 end Stable
@@ -81,7 +81,7 @@ theorem equivIdentity_11 {A : ArithmeticGaussianGeometry} {ι κ n : Type} [Fint
   rw [← h]
   exact WordSumSumSumCommTheory.submatrixIdentity_10 _ _ _ _
 
-section NumberFieldLogHeightCondition
+section Auxiliary
 variable {ι κ n : Type} [Fintype ι] [Fintype κ] [Fintype n] [DecidableEq n]
 
 theorem leAntisymmSupLeEq_3 [Nonempty n] (g : Matrix κ ι ℤ) : maxEntryNatAbs (matrixInProof_109 n g) = maxEntryNatAbs g := by
@@ -127,7 +127,7 @@ theorem cardIdentity_50 (g : Matrix κ ι ℤ) : logRowSupportCost (matrixInProo
   rw [Fintype.sum_prod_type, Finset.mul_sum]
   refine Finset.sum_congr rfl fun k _ => ?_
   simp only [hc, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
-end NumberFieldLogHeightCondition
+end Auxiliary
 
 section LamInsertRangeParData
 variable {A : ArithmeticGaussianGeometry} {𝔽 : Type} [Field 𝔽] [NumberField 𝔽] {ω : Basis (Fin (finrank ℚ 𝔽)) ℤ (𝓞 𝔽)}

@@ -179,7 +179,7 @@ theorem infinitePlaceInProof_32 (leMaxRight : IntermediateFieldAdjoinCondition_8
     have hsum := Finset.sum_le_sum htermImpl
     have hInfEqNormPosIff : 0 < ‖τ (𝒜.toSubmoduleAlg c t ϑ 𝒜.inf)‖ := norm_pos_iff.2 ((map_ne_zero τ).2 (hbv _))
     have hLamIdentity : 0 < |(DepMatrixCarrier (.inr (.inr 1)) : ℝ)| := abs_pos.2 (by exact_mod_cast hCls_7)
-    have differentiableOnEqExp : Real.log |(DepMatrixCarrier (.inr (.inr 1)) : ℝ)| ≤ Real.log 2 + Real.log ‖τ (𝒜.toSubmoduleAlg c t ϑ 𝒜.inf)‖ := by
+    have argumentInProof_397 : Real.log |(DepMatrixCarrier (.inr (.inr 1)) : ℝ)| ≤ Real.log 2 + Real.log ‖τ (𝒜.toSubmoduleAlg c t ϑ 𝒜.inf)‖ := by
       rw [← Real.log_mul two_ne_zero hInfEqNormPosIff.ne']
       exact Real.log_le_log hLamIdentity hCls_5
     have hl2Impl : Real.log 2 < 1 := by have := Real.log_two_lt_d9; linarith
@@ -291,7 +291,7 @@ theorem equivRefl_11 (leMaxRight : IntermediateFieldAdjoinCondition_8) (hP : ∀
     (hF : AlgMvPolynomialCondition_2 iooCarrier) (hI : AlgMvPolynomialCondition_4 equivRefl) (hC : MvPolynomialMonicCondition ce) :
     ArithmeticCondition_3.FinrankBoundLogCondition (equivReflIooCarrier isAdicCompleteIdeal_2) (factorialInProof_75 isAdicCompleteIdeal_2 iooCarrier equivRefl ce) := by
   classical
-  intro zilberPinkHeightsIdentity finrankBound_3 overInProof_24 δ n γ σ ν η ζ φ _ _ _ _ _ _ 𝒜 infinitePlaceInProof k g m hn hk hWEqPolynomial clsInProof_13 hg hA
+  intro argumentInProof_168 finrankBound_3 overInProof_24 δ n γ σ ν η ζ φ _ _ _ _ _ _ 𝒜 infinitePlaceInProof k g m hn hk hWEqPolynomial clsInProof_13 hg hA
   have c1 := hCNotMemAdjoin δ n g (by omega) (by omega)
   have c2 : isAdicCompleteIdeal_2 δ n * infinitePlaceInProof ≤ isAdicCompleteIdeal_2 g g * g := Nat.mul_le_mul c1 (by omega)
   have c3Impl : k2Impl (isAdicCompleteIdeal_2 δ n) infinitePlaceInProof k ≤ k2Impl (isAdicCompleteIdeal_2 g g) g g := by
@@ -315,7 +315,7 @@ theorem equivRefl_11 (leMaxRight : IntermediateFieldAdjoinCondition_8) (hP : ∀
   choose D' M N b' hcert hM hN hD hb using fun f : Option φ => hC _ η ζ (mvPolynomialInProof_151 𝒜 δ f) (isAdicCompleteIdeal_2 δ n * infinitePlaceInProof) (k2Impl (isAdicCompleteIdeal_2 δ n) infinitePlaceInProof k) G
     (𝒜.monic.1.map _) (fun i => (𝒜.monic.2 _ i).map _) (by omega) (mvPolynomialBoundedDegree_7 hA (by omega) (by omega) f)
   have twoInProof_2 : Fintype.card (Option φ) ≤ g + 1 := by rw [Fintype.card_option]; omega
-  have artinLSeries : 2 * K + 2 * K * g ≤ 2 * K * (g + 1) := le_of_eq (by ring)
+  have argumentInProof_132 : 2 * K + 2 * K * g ≤ 2 * K * (g + 1) := le_of_eq (by ring)
   have isIntegralInProof_181 := overInProof_24 σ (ArithmeticSubmoduleMatrixCarrier ν ζ φ δ) (LeadCarrier σ φ M) (Option φ) n K S m hn (by omega) (by
     have h₁ : ∑ f, M f ≤ (g + 1) * ce G :=
       (Finset.sum_le_card_nsmul _ _ _ fun f _ => hM f).trans (Nat.mul_le_mul_right _ twoInProof_2)

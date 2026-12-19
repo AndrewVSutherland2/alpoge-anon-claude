@@ -18,7 +18,7 @@ theorem divNeZeroMapNeZero (h : expAevalIdentity R a) (p : IdealIndRenameBindDat
 theorem mulNeZeroSmulApply_2 (h : IdealIndRenameBindData a a') (k : IdealIndRenameBindData b b') (l : IdealIndRenameBindData c c') : IdealIndRenameBindData (mvPolynomialPolynomial_3 a b c) (mvPolynomialPolynomial_3 a' b' c') := by
   obtain ⟨⟨s, s0, rfl⟩, ⟨t, t0, rfl⟩, u, u0, rfl⟩ := And.intro h (And.intro k l)
   exact ⟨s * (t * u), mul_ne_zero s0 (mul_ne_zero t0 u0), funext fun i => by simp only [mvPolynomialPolynomial_3, Pi.smul_apply, smul_eq_mul]; ring⟩
-theorem mulNeZeroUniv (g : ContainsSpecialLinearImpl R) (n : mvPolynomialPolynomial_3 a b c ≠ 0) (h : expAevalIdentity R a) (k : expAevalIdentity R b) (l : expAevalIdentity R c) : expAevalIdentity (A 1 R) (mvPolynomialPolynomial_3 a b c) := by
+theorem mulNeZeroUniv (g : IsLarge R) (n : mvPolynomialPolynomial_3 a b c ≠ 0) (h : expAevalIdentity R a) (k : expAevalIdentity R b) (l : expAevalIdentity R c) : expAevalIdentity (A 1 R) (mvPolynomialPolynomial_3 a b c) := by
   obtain ⟨⟨s, s0, h⟩, ⟨t, t0, k⟩, u, u0, l⟩ := And.intro h.2 (And.intro k.2 l.2)
   refine ⟨n, s * (t * u), mul_ne_zero s0 (mul_ne_zero t0 u0), fun i => ?_⟩
   have := prodIffFilter (s := Finset.univ) (f := ![s * a i.1, t * b i.2.1, u * c i.2.2]) (le_trans (by simp) g) fun j _ => by
@@ -33,7 +33,7 @@ theorem qEqP (n : a ≠ 0) : ∃ i p, IdealIndRenameBindData a p ∧ p i = 1 ∧
   refine ⟨i, _, ⟨_, inv_ne_zero h, rfl⟩, inv_mul_cancel₀ h, ?_⟩
   rintro _ ⟨t, -, rfl⟩ e
   rw [eq_inv_of_mul_eq_one_left e]
-variable [Fintype κ] [Fintype κ'] (g : ContainsSpecialLinearImpl R) (n : Fintype.card κ ≤ R) (n' : Fintype.card κ' ≤ R)
+variable [Fintype κ] [Fintype κ'] (g : IsLarge R) (n : Fintype.card κ ≤ R) (n' : Fintype.card κ' ≤ R)
 include g n n'
 theorem mulIdentityCardGt_3 (iso : ContainsSpecialLinearCardCondition_2) {T : (κ × κ' × κ' → ℂ) → Prop} (d : ElimCardValuationSubringCondition R T) (a0 : a ≠ 0) (b0Impl : b ≠ 0) (h : ∀ p₁ p, IdealIndRenameBindData a p₁ → IdealIndRenameBindData b p →
     T (mvPolynomialPolynomial_3 p₁ p p) ∧ ∀ᶠ q in 𝓝 (p₁, p), T (mvPolynomialPolynomial_3 q.1 q.2 q.2) → IdealIndRenameBindData a q.1 ∧ IdealIndRenameBindData b q.2) : expAevalIdentity (A 16 R) b := by
@@ -62,7 +62,7 @@ theorem lNeMul {S : Set Y} {z : Y → κ → ℂ} {z' : Y → κ' → ℂ} (h : 
   have k : ElimCardValuationSubringCondition (A 1 R) fun p : Unit × Matrix κ κ' ℂ => p.2 ≠ 0 ∧ ∀ y i j, (p.2 *ᵥ x' y) i * x y j = (p.2 *ᵥ x' y) j * x y i := addSubmonoidImp g
   have c1 : contDiffAtEqFderiv ℂ Unit ≤ A 1 R := containsSpecialLinearIntermediate g _
   have c2 : contDiffAtEqFderiv ℂ (Matrix κ κ' ℂ) ≤ A 1 R := containsSpecialLinearIntermediate g _
-  have b1Impl : ContainsSpecialLinearImpl (A 1 R) := g.trans (P.rBound_3 1 R)
+  have b1Impl : IsLarge (A 1 R) := g.trans (P.rBound_3 1 R)
   have l := P.rBound_3 2 (A 1 R)
   obtain ⟨L', ⟨l1, l2Impl⟩, expLeNorm⟩ := (ForAllDataInProof.intermediateFieldInProof_10 _ _ _ b1Impl c1 c2 _ k () () L ⟨hLNonneg, fun y i j => by
     simp only [hx, hx', mulVec_smul, ← e y y.2, Pi.smul_apply, smul_eq_mul]; ring⟩).1

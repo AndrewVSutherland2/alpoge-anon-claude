@@ -75,7 +75,7 @@ theorem addLeM {Z : ℝ} (hZImpl : 100 ≤ Z) (κ : ℕ) : 6 * Z ^ κ ≤ Z ^ (�
 
 end InvNonnegLeAddOfNonnegRightTheory
 
-theorem matrixBound_134 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.NeZeroSubmoduleExpIdentityMLeNData, (F.M : ℝ) ≤ E.Z ^ κ →
+theorem matrixBound_134 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.NeZeroSubmoduleExpIdentityMLeNData, (F.M : ℝ) ≤ E.Z ^ κ →
     ∀ j : Fin F.M, conePairing (E.S.polynomialIdentity F.C) (E.S.polynomialIdentity (F.matrixInProof_23 j)) ≤ F.distBound_5 ^ 2 + (E.Z ^ k)⁻¹ := by
   intro κ k
   obtain ⟨c₁, h₁⟩ := matrixIdentity_377 hH κ ((k + κ + 2) * 2)
@@ -161,7 +161,7 @@ theorem matrixBound_134 (hH : QuantitativeImpl.NeZeroMeasurableConditionConditio
   rw [matrixIdentity]
   linarith [hO.1]
 
-theorem distBound_250 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.NeZeroSubmoduleExpIdentityMLeNData, (F.M : ℝ) ≤ E.Z ^ κ →
+theorem distBound_250 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.NeZeroSubmoduleExpIdentityMLeNData, (F.M : ℝ) ≤ E.Z ^ κ →
     ∀ (j : Fin F.M) (t : ℝ≥0), 1 ≤ t → (t : ℝ) ≤ E.Z ^ κ →
       dist (E.S.polynomialIdentity F.C ⊞₂ t • E.S.polynomialIdentity (F.matrixInProof_23 j))
           ((1 + t) • E.S.polynomialIdentity (F.CastCharZeroIntegerData fun i => if i = j then 1 else (1 + t)⁻¹)) ≤ (E.Z ^ k)⁻¹ := by

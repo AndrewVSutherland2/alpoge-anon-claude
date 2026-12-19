@@ -17,7 +17,7 @@ open scoped Polynomial.Bivariate
 
 namespace Arithmetic.CurveReduction
 
-private theorem xLeJump_2 {G : ℕ → ℕ} (hG : ValuationCondition G) {b x : ℕ} (hx : x ≤ jump^[2] G (G^[35] b)) :
+private theorem xLeJump_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {b x : ℕ} (hx : x ≤ jump^[2] G (G^[35] b)) :
     x ≤ jump^[6] G b := by
   have h₁ : G^[35] b ≤ (jump^[2] G)^[1] b :=
     hG.xLeEffectiveForm_2 (k := 1) (hG.xLeEffectiveForm (n := 35) (by norm_num) le_rfl) (by norm_num)
@@ -29,7 +29,7 @@ private theorem xMemSubring_8 {F : Type} [Field F] [NumberField F] (J : ℝ) (x 
   subringInProof_31.ringHomIffBind.2 ⟨|ht (x ())|, fun ⟨⟩ =>
     (le_abs_self _).trans (le_mul_of_one_le_right (abs_nonneg _) (le_max_left _ _))⟩
 
-theorem BaseRedAlgebraMapOnFunData.laElimCondition {G : ℕ → ℕ} (hG : ValuationCondition G) {g d b : ℕ} (hg : 2 ≤ g) (hgb : g ≤ b)
+theorem BaseRedAlgebraMapOnFunData.laElimCondition {G : ℕ → ℕ} (hG : IsGrowthFunction G) {g d b : ℕ} (hg : 2 ≤ g) (hgb : g ≤ b)
     (hd : d ≤ b) {X : BaseRedAlgebraMapOnFunData g d} {J B : ℝ} {e : Fin (corollariesLogCotangent g d) → X.K} (hX : X.AsIdealCondition_2 (laInProof g))
     (hJImpl : X.size ≤ J) (he : X.SubmoduleReductionData J e)
     (h : ∀ s : BasisBranchData, s.LinearIndependentCondition → s.SizePolyCentreClassesData (jump^[6] G b) → ∀ V : SizeLeSizeAdmissibleAdmissibleData s d Unit,
@@ -71,15 +71,15 @@ theorem BaseRedAlgebraMapOnFunData.laElimCondition {G : ℕ → ℕ} (hG : Valua
   have hd₀ : d ≤ G^[0] b := hd
   have hn : 8 * g - 8 ≤ G^[3] b := mulLePow_19 hG hg₀
   have hsq : 2 * (8 * g - 8) ^ 2 ≤ G^[5] b :=
-    hG.mulLeMax (hG.subalgebraBound (x := 2) (i := 2) (by norm_num))
-      (hG.derivIdealSheafIterate_pow_le hn (hG.subalgebraBound (x := 2) (i := 1) (by norm_num)))
-  have hN : 2 * (8 * g - 8) ^ 2 + 2 ≤ G^[6] b := hG.add_memInProof hsq (hG.subalgebraBound (x := 2) (i := 3) (by norm_num))
+    hG.mul_le_iterate_succ (hG.subalgebraBound (x := 2) (i := 2) (by norm_num))
+      (hG.pow_le_iterate_succ hn (hG.subalgebraBound (x := 2) (i := 1) (by norm_num)))
+  have hN : 2 * (8 * g - 8) ^ 2 + 2 ≤ G^[6] b := hG.add_le_iterate_succ hsq (hG.subalgebraBound (x := 2) (i := 3) (by norm_num))
   have hΓ : Nat.card (Fin 2 ⊕ TendstoFinsetSumCondition g d) ≤ G^[9] b :=
     hG.cardLePow_16 (hG.cardLePow_4 (hG.subalgebraBound (x := 2) (i := 6) (by norm_num))) (cardLePow_29 hG hg₀ hd₀)
   obtain ⟨mvPowerSeries_2, _, wt, valuePos_27, sec, hEqInProof_3, inf, hInfIdentity, β, basis, hBasisIdentity, hIsRootEqMemRoots, hSqrtBound_3, transcendentalAlgebraMap_9, hsize⟩ :=
     basisEqBase hG (i := 9) hg (Fin 2 ⊕ TendstoFinsetSumCondition g d) Sum.inl r (2 * (8 * g - 8) ^ 2).factorial
       (Nat.factorial_pos _) (hG.up hg₀ (by omega)) hΓ (hG.up (hrN.trans hN) (by omega))
-      (hG.up (hG.factorialLeExp hsq) (by omega))
+      (hG.up (hG.factorial_le_iterate_succ hsq) (by omega))
   let s : BasisBranchData := ⟨⟨g, hg, Fin 2 ⊕ TendstoFinsetSumCondition g d, Sum.inl, mvPowerSeries_2, wt, valuePos_27, sec, hEqInProof_3, inf, hInfIdentity⟩, β, basis,
     hBasisIdentity⟩
   have hsize' : s.SizePolyCentreClassesData (jump^[6] G b) :=

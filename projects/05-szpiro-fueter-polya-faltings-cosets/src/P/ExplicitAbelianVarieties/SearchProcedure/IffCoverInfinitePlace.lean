@@ -217,7 +217,7 @@ theorem SpacePtsConditionCondition.IsAdmissibleImpl.derivationIdentity [NumberFi
 
 theorem SpacePtsConditionCondition.IsAdmissibleImpl.iffCoverInfinitePlace {K : intermediateFieldInProof_5} [NumberField K] {g k m n : ℕ}
     {c : SpacePtsConditionCondition g k m} (v : c.IsAdmissibleImpl K n)
-    (nine : 9 ∣ k) (mvPolynomialDistinct : ∀ B : OverSpecGrpData K, topologicalKrullDimUnbotD B = g → c.DenMinpolyCondition B →
+    (nine : 9 ∣ k) (argumentInProof_488 : ∀ B : OverSpecGrpData K, topologicalKrullDimUnbotD B = g → c.DenMinpolyCondition B →
       TableCondition B) {A : OverSpecGrpData K} (d : c.DenMinpolyCondition A)
     (x : 𝓞 K) : c.AlgebraicNumbersDistIdentityTable K ((3 * x : 𝓞 K) : K) ↔
       ∀ (w : heightOneSpectrum_2 K) (E : CharZeroIsAlgClosedCondition_7 w), ‖E.e ((3 * x : 𝓞 K) : K)‖ = 1 →
@@ -247,7 +247,7 @@ theorem SpacePtsConditionCondition.IsAdmissibleImpl.iffCoverInfinitePlace {K : i
       (isomorphicInProof a b (fun y => (ha y).trans (hb y).symm) a₀ b₀).mapNsmulMapZero⟩
   have good {w : heightOneSpectrum_2 K} (E : CharZeroIsAlgClosedCondition_7 w) (h : ‖E.e ((3 * x : 𝓞 K) : K)‖ = 1) :=
     (iso w).trans
-    (F.pIdentity_21 k₀ cover rep (mvPolynomialDistinct B F.dim_eq d') fun o =>
+    (F.pIdentity_21 k₀ cover rep (argumentInProof_488 B F.dim_eq d') fun o =>
       (normIffAsIdeal E _).1 h (w.asIdeal.mul_mem_right x (by simpa [AsIdealCondition] using o)))
   have three := xIdentity_26 3 (16 * denseInProof_2 g (9 * k) / 3) three_ne_zero
     (Nat.div_mul_cancel ⟨16 * (16 * (3 * k) * denseInProof g (16 * (9 * k))), by

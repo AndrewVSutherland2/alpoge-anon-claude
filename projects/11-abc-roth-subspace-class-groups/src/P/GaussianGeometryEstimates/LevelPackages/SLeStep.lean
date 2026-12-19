@@ -129,9 +129,9 @@ theorem sLeStep_6 (h : K.AddBoundPowBoundLevelLamLevelData) (hs : DepCardDepData
   refine ⟨(N : ℝ≥0)⁻¹ • y, ?_, fun S hS => sLeStep_4 _ _ (hstepImpl S fun b _ => ?_)⟩
   ·
     have isIntegralInProof_183 := (V.rep_spec 0 t fun β => ⟨by simp, ht β⟩).2.1.valuationLeSize h N
-    have evalEqZero_3 :=
+    have argumentInProof_464 :=
       (LevelLevelData.levelInProof_3 (Z' := a.frame) h 1 a.hElimGt (fun α => (a.size α).2) hMatrixBound_9).2.1
-    have hd := (abs_sub_le_iff.1 (isIntegralInProof_183.distLevel h evalEqZero_3 hy (by norm_num) (by norm_num)
+    have hd := (abs_sub_le_iff.1 (isIntegralInProof_183.distLevel h argumentInProof_464 hy (by norm_num) (by norm_num)
       (by nlinarith)).1).1
     set u := K.logFinrank_3 10
     have hlam : K.levelLam = (K.Q : ℝ) ^ 10 * u := by

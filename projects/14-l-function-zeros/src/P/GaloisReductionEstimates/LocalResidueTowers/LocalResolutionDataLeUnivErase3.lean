@@ -37,7 +37,7 @@ theorem submoduleMatrixSpan_7 (E : LocalResolutionData L) {Γ σ : Type} (Z : Mi
   · unfold boxSum
     generalize s.toList = l
     induction l with
-    | nil => exact (ZeroFreeHalfPlane.Field.QuantitativeImpl.ProdUniqueHunivTheory.zeroMembership E.w.toSubmoduleMaskElimMaskData Z).2
+    | nil => exact (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ProdUniqueHunivTheory.zeroMembership E.w.toSubmoduleMaskElimMaskData Z).2
     | cons i l ih =>
       simp only [List.map_cons, List.foldr_cons]
       exact (ZeroFreeHalfPlane.Field.Ext.isClosedMatrixCondition E.w.toSubmoduleMaskElimMaskData.toExt).2.1 _ _ (hu i).2 ih
@@ -45,11 +45,11 @@ theorem submoduleMatrixSpan_7 (E : LocalResolutionData L) {Γ σ : Type} (Z : Mi
 theorem icoEqSubmoduleMatrix (E : LocalResolutionData L) (σ : ℕ → ℝ) (r : ℕ) {q : ℕ} (X : MixedSampleSpace → expIdentity E.w.D q)
     (hres : ∀ j, Loc (E.finrankBound (j + 1) X) ∧ IsDeterminedBy (E.finrankBound (j + 1) X) X) :
     (E.icoInProof σ r X).firstMoment = 0 ∧ ArithmeticProofFramework.ResidueGeometry.IsFixedByStabilizer X (E.icoInProof σ r X) ∧ IsPolarToInvariants (E.icoInProof σ r X) := by
-  have hpp : ∀ j, ZeroFreeHalfPlane.Field.QuantitativeImpl.QuantitativeCondition E.w.toSubmoduleMaskElimMaskData ((σ j - σ (j + 1)).toNNReal • entropyFiltration E.w.W (E.finrankBound (j + 1) X)) :=
-    fun j => (ZeroFreeHalfPlane.Field.QuantitativeImpl.setoidKer_2 (hres j).1).smul _
+  have hpp : ∀ j, ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.QuantitativeCondition E.w.toSubmoduleMaskElimMaskData ((σ j - σ (j + 1)).toNNReal • entropyFiltration E.w.W (E.finrankBound (j + 1) X)) :=
+    fun j => (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.setoidKer_2 (hres j).1).smul _
   refine ⟨?_, submoduleMatrixSpan_7 E X _ _ fun j => ⟨?_, (hpp j).topInProof_2⟩⟩
   · unfold LocalResolutionData.icoInProof
-    rw [ZeroFreeHalfPlane.Field.QuantitativeImpl.spanEqZero_2]
+    rw [ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.spanEqZero_2]
     exact Finset.sum_eq_zero fun j _ => (hpp j).valueEqZero_6
   · intro g hg
     rw [smul_comm g, ((ArithmeticProofFramework.ResidueGeometry.submoduleMatrix_3 (hres j).1).mono (hres j).2) g hg]
@@ -79,7 +79,7 @@ theorem mulLeUnivErase_2 (E : LocalResolutionData L) (F : E.LocalLogConditionRLe
   set y := entropyFiltration E.w.W F.X.V with hy
   set x := E.icoInProof F.σ F.r F.X.submoduleExpIdentity_2 with hx
   obtain ⟨hxm, hSubmoduleMatrixIdentity_2, hxNImpl⟩ := icoEqSubmoduleMatrix E F.σ F.r F.X.submoduleExpIdentity_2 hres
-  have hQuantitativeIdentity_4 : ZeroFreeHalfPlane.Field.QuantitativeImpl.QuantitativeCondition E.w.toSubmoduleMaskElimMaskData y := ZeroFreeHalfPlane.Field.QuantitativeImpl.setoidKer_2 hLocIdentity_9
+  have hQuantitativeIdentity_4 : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.QuantitativeCondition E.w.toSubmoduleMaskElimMaskData y := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.setoidKer_2 hLocIdentity_9
   have hSubmoduleMatrixEqFix : ArithmeticProofFramework.ResidueGeometry.IsFixedByStabilizer F.X.V y := ArithmeticProofFramework.ResidueGeometry.submoduleMatrix_3 hLocIdentity_9
   obtain ⟨u', hu', ihInProof_2, hGenEqValuationLeOneIff, realInProof_48⟩ := ArtinLSeries.LamDenseIsDenseLamData.algebraMapMemCardIdentity (h := E.w.toSubmoduleMaskElimMaskData) hIntermediateFieldIdentity t
   have hkx : L2Filtration.PairingsCancelOnSteps (t • y) u' x := realInProof_48 x hxNImpl hSubmoduleMatrixIdentity_2
@@ -91,9 +91,9 @@ theorem mulLeUnivErase_2 (E : LocalResolutionData L) (F : E.LocalLogConditionRLe
     have := (E.S.surjectiveIffValuation.matrixEqDist y x).1
     rwa [ZeroFreeHalfPlane.xIdentity_3 hQuantitativeIdentity_4.valueEqZero_6, ZeroFreeHalfPlane.xIdentity_3 hxm] at this
   have hyx : conePairing y x = 0 := by
-    have h2 := ZeroFreeHalfPlane.Field.QuantitativeImpl.ProdUniqueHunivTheory.matrixIdentity_182 E.w.toSubmoduleMaskElimMaskData overIndep_2 (a := x) (a' := 0) (b := 0) (b' := y)
-      ⟨hSubmoduleMatrixIdentity_2, hxNImpl⟩ (ZeroFreeHalfPlane.Field.QuantitativeImpl.ProdUniqueHunivTheory.zeroMembership E.w.toSubmoduleMaskElimMaskData F.X.submoduleExpIdentity_2)
-      (ZeroFreeHalfPlane.Field.QuantitativeImpl.ProdUniqueHunivTheory.zeroMembership E.w.toSubmoduleMaskElimMaskData F.X.V) ⟨hSubmoduleMatrixEqFix, hQuantitativeIdentity_4.topInProof_2⟩
+    have h2 := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ProdUniqueHunivTheory.matrixIdentity_182 E.w.toSubmoduleMaskElimMaskData overIndep_2 (a := x) (a' := 0) (b := 0) (b' := y)
+      ⟨hSubmoduleMatrixIdentity_2, hxNImpl⟩ (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ProdUniqueHunivTheory.zeroMembership E.w.toSubmoduleMaskElimMaskData F.X.submoduleExpIdentity_2)
+      (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ProdUniqueHunivTheory.zeroMembership E.w.toSubmoduleMaskElimMaskData F.X.V) ⟨hSubmoduleMatrixEqFix, hQuantitativeIdentity_4.topInProof_2⟩
     rw [RadialMetricAction.matrixIdentity]
     simpa using h2
   have hyyImpl : conePairing y (t • y) = F.σ 0 * H F.X.V := by
@@ -102,7 +102,7 @@ theorem mulLeUnivErase_2 (E : LocalResolutionData L) (F : E.LocalLogConditionRLe
 
 end ToExtHbaseTheory
 
-theorem localResolutionDataLeUnivErase_2 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem localResolutionDataLeUnivErase_2 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ F : E.LocalLogConditionRLeTopLeData, E.NeZeroSubmoduleCondition F.m F.r (E.Z ^ k')⁻¹ (E.coneAckMembershipNe F.v) →
       F.σ 0 * H F.X.V - E.g.β * (E.Z ^ k)⁻¹ ≤ E.S.b (entropyFiltration E.w.W F.X.V) (E.S.isUnitIffEval F.univErase_2) := by
   intro k

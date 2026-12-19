@@ -7,7 +7,7 @@ public import P.ResidueBoxFamilies.OrderReduction.BoxValCastOfLt
 public import P.ResidueBoxFamilies.OrderReduction.BoxNatCastZmodVal
 public import P.ResidueBoxFamilies.ProductApproximation.ExistsMatrixNeZero
 public import P.ResidueBoxFamilies.ProductApproximation.ULeLog2
-public import P.ResidueBoxFamilies.ProductApproximation.HUSqrtNonneg
+public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
 public import P.ResidueBoxFamilies.RationalPointProperty.SubmoduleLeAdd
 public import P.GaloisPrimeEstimates.WitnessContexts.LogBound
 
@@ -36,10 +36,10 @@ theorem uLeMvPolynomial (hH : NeZeroMeasurableConditionCondition) : ∃ naturalI
       ResidueFamilyEstimates.AlgebraMapCondition_2 sc (fun p : Fin N × τ => (P p.2).of_applyInProof h η) s'.y (3 * sc.n * Real.log sc.Y)
         (U - 20 * Real.log sc.T) (δ + o₁ sc) := by
   obtain ⟨cm, MvPolynomialIsHomogeneousCondition⟩ := BoxShearEstimates.existsMatrixNeZero
-  obtain ⟨hSide_6, RelativeInequalityAtEquivCondition⟩ := NEqSqrtTheory.artinLSeriesGtOfApply 0
+  obtain ⟨hSide_6, argumentInProof_185⟩ := NEqSqrtTheory.frameConditions_of_regime 0
   obtain ⟨hHjj_5, submoduleInProof_11⟩ := BoxShearEstimates.uLeLog_2 hH
   refine ⟨max (max hSide_6 hHjj_5) cm, fun ce hce => ?_⟩
-  obtain ⟨matrixInProof_11, hMatrixLeMaxLeft⟩ := RelativeInequalityAtEquivCondition ce ((le_max_left _ _).trans ((le_max_left _ _).trans hce))
+  obtain ⟨matrixInProof_11, hMatrixLeMaxLeft⟩ := argumentInProof_185 ce ((le_max_left _ _).trans ((le_max_left _ _).trans hce))
   obtain ⟨cS, hSubmoduleLeMaxRight⟩ := submoduleInProof_11 ce ((le_max_right _ _).trans ((le_max_left _ _).trans hce))
   have hCardDistinct_2 : cm ≤ ce := (le_max_right _ _).trans hce
   refine ⟨max (max matrixInProof_11 cS) (1000 * (cm + 200)), fun c hc => ?_⟩
@@ -48,7 +48,7 @@ theorem uLeMvPolynomial (hH : NeZeroMeasurableConditionCondition) : ∃ naturalI
   have hcKImpl : 1000 * (cm + 200) ≤ c := (le_max_right _ _).trans hc
   intro Θ B x w sc h η n m τ _ _ _ M N e P U hN D R o ε δ hD0 transcendentalZMod hR0Impl hRBound_2 hONonneg_2 hOLePow hε0 hSubMemPow hValueNonneg hU s hMatrixGtOfApply
   have hst := hN.step
-  have constantZeroNumberField := hN.isDedekindDomainNeIsIntegral
+  have constantZeroNumberField := hN.scales
   have hLe_50 : (100 : ℝ) ≤ Θ := hst.ge
   have hOneStrictBound_2 : (1 : ℝ) ≤ Θ := by linarith
   have hFrameIdentity_4 : (0 : ℝ) ≤ Θ := by linarith
@@ -227,7 +227,7 @@ theorem uLeMvPolynomial (hH : NeZeroMeasurableConditionCondition) : ∃ naturalI
   have hHQQ : sc.T ^ (1 / 1000 : ℝ) / 10 ≤ U := hN.arithmeticAllDegreesFormLe
   have heImpl : sc.e ≤ (sc.T ^ cm)⁻¹ := by
     rw [constantZeroNumberField.fderivEqElim]; exact inv_anti₀ (pow_pos hT0Impl _) (pow_le_pow_right₀ coefficientNormInProof hCardDistinct_2)
-  have sqrtLog_7 : submoduleInProof_46 s.y ≤ R + o + 1 := (DiteEqRightIffIsRatTheory.submoduleLeAdd_2 hR0Impl hONonneg_2 s.rat).trans (by linarith)
+  have sqrtLog_7 : uniformRadius s.y ≤ R + o + 1 := (DiteEqRightIffIsRatTheory.submoduleLeAdd_2 hR0Impl hONonneg_2 s.rat).trans (by linarith)
   have hσ1 : 1 ≤ Fintype.card τ := Fintype.card_pos
   have hLogEqBy_15 : 3 * sc.n * Real.log sc.Y + ((cm : ℝ) + 30) * Real.log sc.T ≤ U - 10 * Real.log sc.T := by
     have h1 := mul_le_mul_of_nonneg_left hLBound_3 (by positivity : (0 : ℝ) ≤ (cm : ℝ) + 40)

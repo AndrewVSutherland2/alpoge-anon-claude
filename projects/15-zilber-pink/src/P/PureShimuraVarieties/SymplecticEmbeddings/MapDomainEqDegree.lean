@@ -5,7 +5,7 @@ import P.PureShimuraVarieties.ShimuraDatumOperations.Coord
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.SymplecticEmbeddings
-open Matrix Complex PureShimura.L PureShimura.BinaryPolynomialImpl
+open Matrix Complex PureShimura.L PureShimura.MatrixLieAlgebras
 open Lie (colIdentity)
 section
 variable {n : ℕ} {ι : Type} (ρ : MatrixMvPolynomialCondition n ℚ →ₗ[ℚ] Matrix ι ι ℚ) {U : CoeffConstantZeroCondition n} {L : LieLattice n}

@@ -7,9 +7,9 @@ namespace Arithmetic.MilnorWood.FormsL2Norm
 
 open MeasureTheory Set Filter Topology Metric Polynomial
 open scoped LaurentSeries ENNReal ComplexOrder
-open GenusImpl PointedCurveAlgebra
+open PointedCurveNormalForms PointedCurveAlgebra
 open Hyperbolic (Space detIdentity)
-open GenusImpl PointedCurveAlgebra
+open PointedCurveNormalForms PointedCurveAlgebra
 open Hyperbolic (Space detIdentity)
 
 namespace hdiscGenus_2
@@ -51,14 +51,14 @@ theorem powerSeriesExpand (extInProof_5 : CardInjectiveSupportMonomialPrimes) {g
   · rw [hk (-(q : ℤ)) (by simp at hq'; omega)]
     ring
 
-theorem subsemiringDepC (pderivInProof_11 : GenusImpl.CoeffConditionAlgEquivCondition) {g : ℕ} {C C' C'' : MvPolynomialPolynomialConstBallData ℂ g} {μ ν : ℂˣ}
+theorem subsemiringDepC (pderivInProof_11 : PointedCurveNormalForms.CoeffConditionAlgEquivCondition) {g : ℕ} {C C' C'' : MvPolynomialPolynomialConstBallData ℂ g} {μ ν : ℂˣ}
     {Φ Ψ : ℂ⸨X⸩ ≃ₐ[ℂ] ℂ⸨X⸩} (h1 : C.subsemiringDep C' μ Φ) (h2 : C'.subsemiringDep C'' ν Ψ) :
     C.subsemiringDep C'' (μ * ν) (Φ.trans Ψ) := by
   refine ⟨(((pderivInProof_11 ℂ).2 μ).2 Φ h1.1).2.1 ν Ψ h2.1, ?_⟩
   rw [← h2.2, ← h1.2, Subalgebra.map_map]
   rfl
 
-theorem nEq (pderivInProof_11 : GenusImpl.CoeffConditionAlgEquivCondition) {g : ℕ} {C C' : MvPolynomialPolynomialConstBallData ℂ g} {μ : ℂˣ}
+theorem nEq (pderivInProof_11 : PointedCurveNormalForms.CoeffConditionAlgEquivCondition) {g : ℕ} {C C' : MvPolynomialPolynomialConstBallData ℂ g} {μ : ℂˣ}
     {Φ : ℂ⸨X⸩ ≃ₐ[ℂ] ℂ⸨X⸩} (h1 : C.subsemiringDep C' μ Φ) : C'.subsemiringDep C μ⁻¹ Φ.symm := by
   refine ⟨(((pderivInProof_11 ℂ).2 μ).2 Φ h1.1).1, ?_⟩
   rw [← h1.2, Subalgebra.map_map]
@@ -92,7 +92,7 @@ theorem univIdentity_36 (hSubmoduleLeM : SpaceContinuousOnCondition) {g : ℕ} (
   simp only [Set.mem_range, Finset.mem_coe] at this
   simp [this]
 
-theorem hkHringEq (extInProof_5 : CardInjectiveSupportMonomialPrimes) (pderivInProof_11 : GenusImpl.CoeffConditionAlgEquivCondition) {g : ℕ} {C C' E : MvPolynomialPolynomialConstBallData ℂ g} {μ : ℂˣ}
+theorem hkHringEq (extInProof_5 : CardInjectiveSupportMonomialPrimes) (pderivInProof_11 : PointedCurveNormalForms.CoeffConditionAlgEquivCondition) {g : ℕ} {C C' E : MvPolynomialPolynomialConstBallData ℂ g} {μ : ℂˣ}
     {Φ : ℂ⸨X⸩ ≃ₐ[ℂ] ℂ⸨X⸩} (hcoverAdm : C.IsAdmissibleImpl) (hCe : C.ValuationSubringMvPolynomial) (hiso : C.subsemiringDep C' μ Φ)
     (hVolumeBound : E.IsAdmissibleImpl) (hOneLeMul_5 : E.ValuationSubringMvPolynomial) (hring : E.ring = C'.ring) : E.cardLeDistBound = C.cardLeDistBound := by
   have hsub : C.cardLeDistBound ⊆ E.cardLeDistBound := by
@@ -180,7 +180,7 @@ theorem matrixNeZero_3 (extInProof_5 : CardInjectiveSupportMonomialPrimes) (hSub
   have hHahnSeries_7 : ∀ b, ω (morMvPolynomialGt b) = 0 := fun b => by
     have := congrFun hcM b
     simpa [Matrix.vecMul, dotProduct, hω] using this
-  have hValueNeZero_18 : ∀ l, ω l = 0 := by
+  have argumentInProof_431 : ∀ l, ω l = 0 := by
     intro l
     by_cases hl : l ∈ E.cardLeDistBound
     · rw [hG] at hl
@@ -202,7 +202,7 @@ theorem matrixNeZero_3 (extInProof_5 : CardInjectiveSupportMonomialPrimes) (hSub
   funext a'
   have hMatrixBound : aIdentity C' a' ∈ C'.cardLeDistBound := by
     rw [(univIdentity_36 hSubmoduleLeM C' hC').1]; simp
-  have := hValueNeZero_18 (aIdentity C' a')
+  have := argumentInProof_431 (aIdentity C' a')
   simp only [hω, existsNeZeroInjective, hC'.zero _ hMatrixBound, HahnSeries.coeff_zero, sub_zero] at this
   have hinjImpl := (univIdentity_36 hSubmoduleLeM C' hC').2
   simpa [hinjImpl.eq_iff, eq_comm] using this
@@ -213,7 +213,7 @@ namespace hdiscGenus_2
 
 open scoped Matrix
 
-theorem valuationIdentity_4 (extInProof_5 : CardInjectiveSupportMonomialPrimes) (hSubmoduleLeM : SpaceContinuousOnCondition) (pderivInProof_11 : GenusImpl.CoeffConditionAlgEquivCondition) (hIspan : IsAdmissibleSmallCondition)
+theorem valuationIdentity_4 (extInProof_5 : CardInjectiveSupportMonomialPrimes) (hSubmoduleLeM : SpaceContinuousOnCondition) (pderivInProof_11 : PointedCurveNormalForms.CoeffConditionAlgEquivCondition) (hIspan : IsAdmissibleSmallCondition)
     (hAlgebraMapIdentity_8 : IsAdmissibleCoeffCondition) {g : ℕ} {C C' : MvPolynomialPolynomialConstBallData ℂ g} {μ : ℂˣ} {Φ : ℂ⸨X⸩ ≃ₐ[ℂ] ℂ⸨X⸩}
     (hcoverAdm : C.IsAdmissibleImpl) (hCe : C.ValuationSubringMvPolynomial) (hiso : C.subsemiringDep C' μ Φ) (isAdmissibleInProof_14 : C'.IsAdmissibleImpl)
     (q morMvPolynomialGt : Fin g → ℕ) (G : Finset ℕ) (hq : aIdentity C' = q) (hp : aIdentity C = morMvPolynomialGt) (logSc : C.cardLeDistBound = G) :
@@ -257,7 +257,7 @@ theorem valuationIdentity_4 (extInProof_5 : CardInjectiveSupportMonomialPrimes) 
     have hk0Impl : k ∉ subalgebraInProof_4.cardLeDistBound := hOrderDistinct ▸ hk
     set x : Fin g → ℂ := fun b => (subalgebraInProof_4.f k).coeff (-(aIdentity C b : ℤ)) with hx
     set u : Fin g → ℂ := fun a => existsNeZeroInjective C' (aIdentity C' a) k with hu
-    have hAevalEqZero : M *ᵥ x = -u := by
+    have argumentInProof_403 : M *ᵥ x = -u := by
       funext a
       have := coeffEqZero_33 extInProof_5 subalgebraInProof_4 C' hSubalgebraHIspan hSubalgebraHIspan_2 isAdmissibleInProof_14 hring (aIdentity C) hG hinj k hk0Impl (aIdentity C' a)
       simp only [Matrix.mulVec, dotProduct, hMdefImpl, Matrix.of_apply, Pi.neg_apply, hx, hu]
@@ -266,7 +266,7 @@ theorem valuationIdentity_4 (extInProof_5 : CardInjectiveSupportMonomialPrimes) 
       congr 1
       exact Finset.sum_congr rfl fun b _ => mul_comm _ _
     have hdx : M.det • x = -(M.adjugate *ᵥ u) := by
-      rw [← Matrix.mulVec_neg, ← hAevalEqZero, Matrix.mulVec_mulVec, Matrix.adjugate_mul,
+      rw [← Matrix.mulVec_neg, ← argumentInProof_403, Matrix.mulVec_mulVec, Matrix.adjugate_mul,
         Matrix.smul_mulVec, Matrix.one_mulVec]
     rw [hscImpl.2, MvPolynomialPolynomialConstBallData.c, coeffIdentity_203 extInProof_5 subalgebraInProof_4 C' hSubalgebraHIspan hSubalgebraHIspan_2 isAdmissibleInProof_14 hring (aIdentity C) hG hinj k hk0Impl]
     rw [Units.val_zpow_eq_zpow_val, zpow_natCast, Units.val_mk0]

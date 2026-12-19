@@ -206,7 +206,7 @@ theorem normLeLog_2 {M : ℕ} (f : CuspForm (Gamma0 M) 2) (a : ℕ → ℤ)
       _ ≤ _ := by gcongr; exact rangeLeLog_14 hY N
   have hsn : Summable fun n : ℕ => ‖(a n : ℂ) * Function.Periodic.qParam 1 (τ : ℂ) ^ n‖ :=
     summable_of_sum_range_le (fun _ => norm_nonneg _) nonnegativeLeMax
-  have differentiableOnEqExp : log (1 + 2 / (π * Y)) ≤ log (1 + 1 / Y) := by
+  have argumentInProof_397 : log (1 + 2 / (π * Y)) ≤ log (1 + 1 / Y) := by
     apply log_le_log (by positivity)
     have : 2 / (π * Y) ≤ 1 / Y := by
       rw [div_le_div_iff₀ hMulEqMulLeMulOfNonnegRight_11 hY]; nlinarith [pi_gt_three]

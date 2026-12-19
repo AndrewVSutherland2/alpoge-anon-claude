@@ -11,9 +11,9 @@ namespace ArithmeticProofFramework.ResidueGeometry
 open RadialMetricAction IsCompleteCAT0
 
 private theorem distIdentity_100 {X : Type} [MetricSpace X] [RadialMetricAction X] [IsCompleteCAT0 X] {n n' a b : X} (h : n ⊞₂ n' = 0)
-    (ha : RadialMetricAction.IdealIndRenameBindData n n' a) (hb : RadialMetricAction.IdealIndRenameBindData n n' b) :
+    (ha : RadialMetricAction.ConePairingsCancelAt n n' a) (hb : RadialMetricAction.ConePairingsCancelAt n n' b) :
     dist (a ⊞₂ n) b ^ 2 = dist a b ^ 2 + radius n ^ 2 + 2 * (conePairing n a - conePairing n b) := by
-  rw [integrableOnEqIoi, integrableOnEqIoi, powEqMatrix, matrixIdentity _ b, RadialMetricAction.IdealIndRenameBindData.matrixBound h ha hb, matrixIdentity b a, matrixIdentity n, matrixIdentity n]
+  rw [integrableOnEqIoi, integrableOnEqIoi, powEqMatrix, matrixIdentity _ b, RadialMetricAction.ConePairingsCancelAt.matrixBound h ha hb, matrixIdentity b a, matrixIdentity n, matrixIdentity n]
   ring
 
 variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} [W.IsDense] {D : PrimeDigitModel W} {η l : ℝ}
@@ -54,8 +54,8 @@ private theorem spanUnivIdentity_6 : spanUniv_4 W _ ![E, E'] = spanUniv_4 W _ ![
   rfl
 
 private theorem subalgebraMembership_10 {𝒦 : Set W.M.F} (spanInProof_19 : SubmoduleZModFlatFlatData D ![E, E'] 𝒦) : ∃ Y', windowDigitFiltration D η l _ E' ⊞₂ Y' = 0 ∧
-    (∀ x, IsFixedByStabilizer E x → RadialMetricAction.IdealIndRenameBindData (windowDigitFiltration D η l _ E') Y' x) ∧ (∀ x ∈ 𝒦, RadialMetricAction.IdealIndRenameBindData (windowDigitFiltration D η l _ E') Y' x) ∧
-    RadialMetricAction.IdealIndRenameBindData (windowDigitFiltration D η l _ E') Y' (offWindowDigitFiltration D η l _ (submoduleZMod_55 E E')) := by
+    (∀ x, IsFixedByStabilizer E x → RadialMetricAction.ConePairingsCancelAt (windowDigitFiltration D η l _ E') Y' x) ∧ (∀ x ∈ 𝒦, RadialMetricAction.ConePairingsCancelAt (windowDigitFiltration D η l _ E') Y' x) ∧
+    RadialMetricAction.ConePairingsCancelAt (windowDigitFiltration D η l _ E') Y' (offWindowDigitFiltration D η l _ (submoduleZMod_55 E E')) := by
   obtain ⟨T, -, ind⟩ := isRatLeSqrt Unit hE.1
   obtain ⟨B, hB, -⟩ := hE.rangeIdentity ind.symm
   obtain ⟨h₁, h₂, h₁₂⟩ := indepIff.1 hE
@@ -76,9 +76,9 @@ private theorem subalgebraMembership_10 {𝒦 : Set W.M.F} (spanInProof_19 : Sub
   have matrixInProof_8 := spanInProof_19.flat.box _ mF _ maxInProof_6.2
   have sum : windowDigitFiltration D η l _ E' ⊞₂ (entropyFiltration W E ⊞₂ offWindowDigitFiltration D η l _ E') = B.top W := by
     rw [boxMidIdentityEq, spanInProof_19.flat.elimInProof mF maxInProof_6.2 divisorsImageInr.2, (subalgebraEqMatrix_2 h₂).1, hB.top, (entropyFiltration_pair_and_orthogonal_of_indep h₁₂).1]
-  obtain ⟨topInProof, -, -, comapBound⟩ := aevalIdentity_5 (on _ divisorsImageInr.2) (on _ matrixInProof_8) sum
-  simp only [topInProof.sEqStep] at comapBound
-  refine ⟨_, topInProof, fun x hx => (comapBound x ((hx.mono fun _ _ => congrArg Prod.fst).on hB.ge)).2 ?_,
+  obtain ⟨argumentInProof_516, -, -, comapBound⟩ := aevalIdentity_5 (on _ divisorsImageInr.2) (on _ matrixInProof_8) sum
+  simp only [argumentInProof_516.sEqStep] at comapBound
+  refine ⟨_, argumentInProof_516, fun x hx => (comapBound x ((hx.mono fun _ _ => congrArg Prod.fst).on hB.ge)).2 ?_,
     fun x hx => (comapBound x (on x hx).2).2 ?_, (comapBound _ (((mulIdentityNatAbs_2.eqv.aevalEqU h₃).mono fun ω ω' e =>
       congrArg Prod.fst ((ker ω ω').1 e)).on hB.ge)).2 ?_⟩
   · have := matrixBound x (entropyFiltration W E) (offWindowDigitFiltration D η l _ E')
@@ -90,7 +90,7 @@ private theorem subalgebraMembership_10 {𝒦 : Set W.M.F} (spanInProof_19 : Sub
     obtain ⟨setInProof_5, h'⟩ := existsFlatIndicatorIdentity D (coordGt_2.2 (submoduleZMod_92 hE).1)
     have supportIdentity : ∀ {Z : MixedSampleSpace → ZMod (p ^ (n + 1))} {y : W.M.F}, Indep (submoduleZMod_55 E E') Z → IsFixedByStabilizer Z y →
         conePairing (offWindowDigitFiltration D η l _ (submoduleZMod_55 E E')) y = 0 := fun h => matrixEqZero_3 h (mulIdentityNatAbs_2.isCentered _ h₃) (mulIdentityNatAbs_2.eqv.aevalEqU h₃)
-    have finsuppEqAdd : offWindowDigitFiltration D η l _ (submoduleZMod_55 E E') ⊞₂ offWindowDigitFiltration D η l _ E' = offWindowDigitFiltration D η l _ E ⊞₂ offWindowDigitFiltration D η l _ E' := by
+    have argumentInProof_472 : offWindowDigitFiltration D η l _ (submoduleZMod_55 E E') ⊞₂ offWindowDigitFiltration D η l _ E' = offWindowDigitFiltration D η l _ E ⊞₂ offWindowDigitFiltration D η l _ E' := by
       rw [offWindowDigitFiltration, submoduleZMod_55]
       exact submoduleZModIdentity_3 _ hE (constInProof_9 η l)
     have e₁ : conePairing (offWindowDigitFiltration D η l _ (submoduleZMod_55 E E')) (B.top W) = radius (offWindowDigitFiltration D η l _ (submoduleZMod_55 E E')) ^ 2 := by
@@ -106,7 +106,7 @@ private theorem subalgebraMembership_10 {𝒦 : Set W.M.F} (spanInProof_19 : Sub
     rw [matrixEqPow, supportIdentity h₃₂ (mulIdentityNatAbs_2.eqv.aevalEqU h₂)] at e₃
     rw [supportIdentity h₃₁ (oneLeMulOfOneLeOfOneLe.eqv.aevalEqU h₁)] at e₂
     rw [e₁, supportIdentity h₃₂ (oneLeMulOfOneLeOfOneLe.eqv.aevalEqU h₂), ← (subalgebraEqMatrix_2 (D := D) (η := η) (l := l) h₁).1, boxMidIdentityEq (offWindowDigitFiltration D η l _ E),
-      spanInProof_19.flat.elimInProof divisorsImageInr.1 maxInProof_6.1 maxInProof_6.2, ← finsuppEqAdd]
+      spanInProof_19.flat.elimInProof divisorsImageInr.1 maxInProof_6.1 maxInProof_6.2, ← argumentInProof_472]
     linarith
 
 private theorem subalgebraLeDist (c ϱ t : ℝ≥0) {x : W.M.F} (hx : IsFixedByStabilizer E x) :
@@ -119,20 +119,20 @@ private theorem subalgebraLeDist (c ϱ t : ℝ≥0) {x : W.M.F} (hx : IsFixedByS
   have oneLeMulOfOneLeOfOneLe : IsCenteredEquivariant (windowDigitFiltration D η l (n + 1)) := spanRange_5 (constInProof_10 η l)
   have mulIdentityNatAbs_2 : IsCenteredEquivariant (offWindowDigitFiltration D η l (n + 1)) := spanRange_5 (constInProof_9 η l)
   obtain ⟨𝒦, spanInProof_19⟩ := existsFlatIndicatorIdentity D (coordGt_2.2 hE)
-  obtain ⟨Y', topInProof, cardMulNonneg, hTopInProof_44, hTopInProof_46⟩ := subalgebraMembership_10 (η := η) (l := l) hE spanInProof_19
-  have topInProof := valueEqZero_12 topInProof ϱ
+  obtain ⟨Y', argumentInProof_516, cardMulNonneg, hTopInProof_44, hTopInProof_46⟩ := subalgebraMembership_10 (η := η) (l := l) hE spanInProof_19
+  have argumentInProof_516 := valueEqZero_12 argumentInProof_516 ϱ
   have toKInProof := (hTopInProof_46.smul c).stepCondition ϱ
   have pYImpl := ((cardMulNonneg _ (oneLeMulOfOneLeOfOneLe.eqv.aevalEqU h₁)).smul c).stepCondition ϱ
   have hSubgroupIdentity_6 := ((hTopInProof_44 _ spanInProof_19.subgroupInProof_22).smul t).stepCondition ϱ
   have pxImpl := (cardMulNonneg x hx).stepCondition ϱ
-  have primrecGtEncode := toKInProof.box topInProof pYImpl
+  have primrecGtEncode := toKInProof.box argumentInProof_516 pYImpl
   have supportIdentity : ∀ {Z : MixedSampleSpace → ZMod (p ^ (n + 1))} {y : W.M.F}, Indep Z E' → IsFixedByStabilizer Z y → conePairing (ϱ • windowDigitFiltration D η l _ E') y = 0 :=
     fun h hy => by rw [matrixIdentity_4, matrixEqZero_3 h.symm (oneLeMulOfOneLeOfOneLe.isCentered _ h₂) (oneLeMulOfOneLeOfOneLe.eqv.aevalEqU h₂) hy, mul_zero]
   have subalgebraMatrixGt := (submoduleMatrixIsClosed _).1.smul c _ (mulIdentityNatAbs_2.eqv.aevalEqU h₃)
   have submoduleZMod_11 := (submoduleMatrixIsClosed _).1.smul c _ (oneLeMulOfOneLeOfOneLe.eqv.aevalEqU h₁)
-  rw [← RadialMetricAction.IdealIndRenameBindData.elimInProof topInProof toKInProof pYImpl, boxMidIdentityEq _ (t • _), ← RadialMetricAction.IdealIndRenameBindData.elimInProof topInProof hSubgroupIdentity_6 primrecGtEncode, boxMidIdentityEq (t • _),
-    distIdentity_100 topInProof (primrecGtEncode.box topInProof hSubgroupIdentity_6) (pxImpl.box topInProof hSubgroupIdentity_6), primrecGtEncode.matrixIdentity_15 topInProof hSubgroupIdentity_6, pxImpl.matrixIdentity_15 topInProof hSubgroupIdentity_6,
-    toKInProof.matrixIdentity_15 topInProof pYImpl, supportIdentity h₃₂ subalgebraMatrixGt, supportIdentity h₁₂ submoduleZMod_11, supportIdentity h₁₂ hx, add_zero, sub_self, mul_zero, add_zero,
+  rw [← RadialMetricAction.ConePairingsCancelAt.elimInProof argumentInProof_516 toKInProof pYImpl, boxMidIdentityEq _ (t • _), ← RadialMetricAction.ConePairingsCancelAt.elimInProof argumentInProof_516 hSubgroupIdentity_6 primrecGtEncode, boxMidIdentityEq (t • _),
+    distIdentity_100 argumentInProof_516 (primrecGtEncode.box argumentInProof_516 hSubgroupIdentity_6) (pxImpl.box argumentInProof_516 hSubgroupIdentity_6), primrecGtEncode.matrixIdentity_15 argumentInProof_516 hSubgroupIdentity_6, pxImpl.matrixIdentity_15 argumentInProof_516 hSubgroupIdentity_6,
+    toKInProof.matrixIdentity_15 argumentInProof_516 pYImpl, supportIdentity h₃₂ subalgebraMatrixGt, supportIdentity h₁₂ submoduleZMod_11, supportIdentity h₁₂ hx, add_zero, sub_self, mul_zero, add_zero,
     add_le_add_iff_right]
   obtain ⟨setInProof_5, h'⟩ := existsFlatIndicatorIdentity D (coordGt_2.2 (submoduleZMod_92 hE).2)
   have maxInProof_6 : c • offWindowDigitFiltration D η l _ (submoduleZMod_55 E E') ∈ setInProof_5 := h'.flat.smul c _ (h'.spanRange_2 (constInProof_9 η l) 0)
@@ -173,19 +173,19 @@ private theorem spanUnivGtSubalgebra : IsAsymptotic (spanUniv_4 W _ ![E, E']) (c
     (x := x) (y := y)
   specialize chartImpl (c • entropyFiltration W fun ω => E ω + E' ω) (ϱ • G E')
   rw [line, show onePointZMod_2 (p := p) E E' (1 : ZMod p) = E' from rfl, iooCarrier _ hL, mvPolynomialInProof_12, ← submoduleZMod_55, iooCarrier _ h₃] at chartImpl
-  have isOpenMemTarget := chartImpl ((submoduleMatrixIsClosed _).1.smul c _ (submoduleMatrix_3 hL.1)) ((submoduleMatrixIsClosed _).1.smul ϱ _ (hG.isCenteredEquivariant.eqv.aevalEqU h₂))
+  have argumentInProof_479 := chartImpl ((submoduleMatrixIsClosed _).1.smul c _ (submoduleMatrix_3 hL.1)) ((submoduleMatrixIsClosed _).1.smul ϱ _ (hG.isCenteredEquivariant.eqv.aevalEqU h₂))
     (IsAsymptotic.reflImpl _ _) ((hG.isAsymptotic_digitFiltration E' h₂).smul ϱ)
   obtain ⟨𝒦, spanInProof_19⟩ := existsFlatIndicatorIdentity D (coordGt_2.2 (submoduleZMod_92 hE).1)
   have divisorsImageInr : windowDigitFiltration D η l _ (submoduleZMod_55 E E') ∈ 𝒦 ∧ windowDigitFiltration D η l _ E' ∈ 𝒦 := spanInProof_19.onePointZModMem (constInProof_10 η l)
   have maxInProof_6 : offWindowDigitFiltration D η l _ (submoduleZMod_55 E E') ∈ 𝒦 := (spanInProof_19.onePointZModMem (constInProof_9 η l)).1
-  have finsuppEqAdd : windowDigitFiltration D η l _ (submoduleZMod_55 E E') ⊞₂ windowDigitFiltration D η l _ E' = windowDigitFiltration D η l _ E ⊞₂ windowDigitFiltration D η l _ E' := by
+  have argumentInProof_472 : windowDigitFiltration D η l _ (submoduleZMod_55 E E') ⊞₂ windowDigitFiltration D η l _ E' = windowDigitFiltration D η l _ E ⊞₂ windowDigitFiltration D η l _ E' := by
     rw [windowDigitFiltration, submoduleZMod_55]
     exact submoduleZModIdentity_3 _ hE (constInProof_10 η l)
   have flat : c • windowDigitFiltration D η l _ E ⊞₂ ϱ • windowDigitFiltration D η l _ E' = c • windowDigitFiltration D η l _ (submoduleZMod_55 E E') ⊞₂ ϱ • windowDigitFiltration D η l _ E' := by
-    rw [← add_tsub_cancel_of_le hLamBound_3, ← addIdentity_28, ← addIdentity_28, ← boxIdentity, ← boxIdentity, finsuppEqAdd]
+    rw [← add_tsub_cancel_of_le hLamBound_3, ← addIdentity_28, ← addIdentity_28, ← boxIdentity, ← boxIdentity, argumentInProof_472]
   rw [flat, ← spanInProof_19.flat.elimInProof (spanInProof_19.flat.smul c _ maxInProof_6) (spanInProof_19.flat.smul c _ divisorsImageInr.1) (spanInProof_19.flat.smul ϱ _ divisorsImageInr.2), ← boxIdentity,
     (subalgebraEqMatrix_2 h₃).1]
-  exact isOpenMemTarget
+  exact argumentInProof_479
 
 theorem IsGoodRule.matrixLeMul_3 {x : W.M.F} (hx : IsFixedByStabilizer E x) :
     conePairing (c • entropyFiltration W (fun ω => E ω + E' ω) ⊞₂ ϱ • G E') x ≤ radius (c • G E) * radius x := by

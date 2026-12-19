@@ -52,15 +52,15 @@ theorem distBound_216 (h : L2Filtration.IsOpposite b b') {N : FiniteMassSubmodul
 end StepLogCondition
 
 theorem topComapBound_2 {M N P : FiniteMassSubmoduleSystem.{0} K} {g : FiniteMassSubmoduleSystem.LaxHom M N} {D : FiniteMassSubmoduleSystem.LaxHom M P} {V : M.F} {V' : N.F} {W : P.F}
-    (hg : FiniteMassSubmoduleSystem.TopComapBoundLowIdentityCastSuccLe g V V') (topInProof : L2Filtration.IsOpposite (D.mapFiltration V) W) (comapBound : ∀ x, L2Filtration.PairingsCancelOnSteps (D.mapFiltration V) W (D.mapFiltration x))
+    (hg : FiniteMassSubmoduleSystem.TopComapBoundLowIdentityCastSuccLe g V V') (argumentInProof_516 : L2Filtration.IsOpposite (D.mapFiltration V) W) (comapBound : ∀ x, L2Filtration.PairingsCancelOnSteps (D.mapFiltration V) W (D.mapFiltration x))
     (lowIdentity : ∀ x, conePairing (D.mapFiltration x) (D.mapFiltration V) = conePairing x V)
     (le : ∀ x y, dist (g.mapFiltration x) (g.mapFiltration y) ≤ dist (D.mapFiltration x) (D.mapFiltration y)) : FiniteMassSubmoduleSystem.TopComapBoundLowIdentityCastSuccLe D V W := by
-  refine ⟨topInProof, comapBound, lowIdentity, fun x y => ?_⟩
+  refine ⟨argumentInProof_516, comapBound, lowIdentity, fun x y => ?_⟩
   have box : ∀ (r : ℝ≥0) w, D.mapFiltration (r • V ⊞₂ w) = D.mapFiltration w ⊞₂ r • D.mapFiltration V := fun r w => by
     rw [boxMidIdentityEq, D.continuousContinuousEq, D.continuousContinuousEq_2]
     rw [D.continuousContinuousEq_2, matrixIdentity_2, matrixIdentity_2, lowIdentity]
   have ge : dist (D.mapFiltration x) (D.mapFiltration y) ≤ dist (g.mapFiltration x) (g.mapFiltration y) := ge_of_tendsto' (hg.dist_eq x y) fun r => by
-    rw [← (topInProof.smul r).distBound (topInProof.smulStepCondition (comapBound x) r) (topInProof.smulStepCondition (comapBound y) r), ← box, ← box]
+    rw [← (argumentInProof_516.smul r).distBound (argumentInProof_516.smulStepCondition (comapBound x) r) (argumentInProof_516.smulStepCondition (comapBound y) r), ← box, ← box]
     simpa using D.lipschitzWithInProof_2.dist_le_mul _ _
   rw [le_antisymm ge (le x y)]
   exact hg.dist_eq x y
@@ -94,11 +94,11 @@ theorem existsExtSrc (S : MetricSpaceCountablePolynomialDep K G) (b b' : S.src.M
         ((tendstoGtAtTop_72 hc ho x).1.mono_left Nat.hyperfilter_le_atTop),
       tendsto_nhds_unique (E.U.tendstoGtLim one (valuationPrimesMulVecLin x) (valuationPrimes.const b'))
         ((tendstoGtAtTop_72 hc ho x).2.mono_left Nat.hyperfilter_le_atTop)⟩
-  have topInProof : L2Filtration.IsOpposite (E.i.linearMapIff b) (E.i.linearMapIff b') := (coneInProof_5 _ _).2 ho
-  rw [← fix b ho.constSmul] at prod topInProof
+  have argumentInProof_516 : L2Filtration.IsOpposite (E.i.linearMapIff b) (E.i.linearMapIff b') := (coneInProof_5 _ _).2 ho
+  rw [← fix b ho.constSmul] at prod argumentInProof_516
   obtain ⟨N, g, V', hg⟩ := S.src.M.existsExistsSubTriv b
   refine ⟨T, E.toExt, ⟨D, zMod_5⟩, ?_, fix, fun x hip hx => ?_⟩
-  · refine topComapBound_2 hg topInProof (fun x => (topInProof.sEqStep _).2 ?_) (fun x => (prod x).1) fun x y => ?_
+  · refine topComapBound_2 hg argumentInProof_516 (fun x => (argumentInProof_516.sEqStep _).2 ?_) (fun x => (prod x).1) fun x y => ?_
     · rw [(prod x).1, (prod x).2, add_neg_cancel]
     · rw [lim, lim]
       exact ge_of_tendsto' (E.U.tendstoGtDist one (valuationPrimesMulVecLin x) (valuationPrimesMulVecLin y)) fun n => distBound_216 hc ho hg n x y

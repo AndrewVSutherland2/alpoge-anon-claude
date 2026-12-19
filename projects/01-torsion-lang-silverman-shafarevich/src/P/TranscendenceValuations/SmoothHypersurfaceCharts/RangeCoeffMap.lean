@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.SmoothHypersurfaceCharts.ValuationLeIffIntegralClosure
+import P.TranscendenceValuations.SmoothHypersurfaceCharts.ValuationDetLeProd
 import P.TranscendenceValuations.SmoothHypersurfaceCharts.ValuationSubringIntegralClosure
 set_option autoImplicit false
 

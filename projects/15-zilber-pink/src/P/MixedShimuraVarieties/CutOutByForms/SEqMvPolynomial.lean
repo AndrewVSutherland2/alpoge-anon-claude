@@ -14,24 +14,24 @@ theorem subMembership {P Q : ℕ → Prop} (h : SiegelModularVarieties.PrimesPmi
   let ⟨a, a0, h⟩ := h; let ⟨b, b0Impl, k⟩ := k
   ⟨a * b, mul_pos a0 b0Impl, fun M m d => ⟨h M m (dvd_of_mul_right_dvd d), k M m (dvd_of_mul_left_dvd d)⟩⟩
 theorem mulEqDiagonal (n1 : SiegelModularVarieties.F.submoduleMatrix) (n2Impl : SiegelModularVarieties.F.submoduleMatrix_16) (aLePow : SiegelModularVarieties.F.SubgroupClosedCondition) (kroneckerMapEqTrace : SiegelModularVarieties.F.ModelClosedConditionCondition) (tr : OptimalSubvarieties.BijOnClosedCondition) (mu : OptimalSubvarieties.SubIsSymmCondition_2) : SubmoduleMatrixBinaryPolynomial := by
-  rintro - - l1 finsuppStrictBound emb autInProof aut psImpl grp valFderiv evalGt mvPolynomialEqAeval_2 elimEqZero_2 mod alg ⟨S, zp⟩ n D μ₀ Γ p a
+  rintro - - l1 argumentInProof_399 emb autInProof aut psImpl grp valFderiv argumentInProof_465 mvPolynomialEqAeval_2 elimEqZero_2 mod alg ⟨S, zp⟩ n D μ₀ Γ p a
   obtain ⟨g, r, B, 𝔲, ⟨e⟩⟩ := emb n D μ₀ p
-  obtain ⟨M, M0, h⟩ := subMembership (subMembership (subMembership (finsuppStrictBound g) (grp n D μ₀ p g r B 𝔲 e)) (subMembership (valFderiv g) (evalGt g)))
+  obtain ⟨M, M0, h⟩ := subMembership (subMembership (subMembership (argumentInProof_399 g) (grp n D μ₀ p g r B 𝔲 e)) (subMembership (valFderiv g) (argumentInProof_465 g)))
     (subMembership (subMembership (subMembership (elimEqZero_2 S g) (mod g)) (subMembership (alg g) (zp g))) (mu g))
   have maxLeMaxRightMap := dvd_mul_right 3 M
-  obtain ⟨⟨⟨finsuppStrictBound, Γ₀, gp⟩, valFderiv, evalGt⟩, ⟨⟨elimEqZero_2, mod⟩, alg, zp⟩, mu⟩ := h _ (mul_pos three_pos M0) (dvd_mul_left M 3)
+  obtain ⟨⟨⟨argumentInProof_399, Γ₀, gp⟩, valFderiv, argumentInProof_465⟩, ⟨⟨elimEqZero_2, mod⟩, alg, zp⟩, mu⟩ := h _ (mul_pos three_pos M0) (dvd_mul_left M 3)
   obtain ⟨𝒟⟩ := mu r 𝔲 e.subIsSymm.1
   have bs := ((S.C B.D).base _ (mul_pos three_pos M0) maxLeMaxRightMap).1
-  have gen := (finsuppStrictBound r 𝔲 𝒟 maxLeMaxRightMap B _ _ _ bs).2
+  have gen := (argumentInProof_399 r 𝔲 𝒟 maxLeMaxRightMap B _ _ _ bs).2
   replace valFderiv := valFderiv r 𝔲 𝒟 maxLeMaxRightMap B _ _ _ bs n D μ₀ e Γ₀ p gp
-  replace evalGt := evalGt r 𝔲 𝒟 maxLeMaxRightMap B _ _ _ bs n D μ₀ e Γ₀ p gp
+  replace argumentInProof_465 := argumentInProof_465 r 𝔲 𝒟 maxLeMaxRightMap B _ _ _ bs n D μ₀ e Γ₀ p gp
   obtain ⟨_, -, elimEqZero_2⟩ := elimEqZero_2 r 𝔲 𝒟 maxLeMaxRightMap B
   obtain ⟨⟨𝒯, minpolyIdentity⟩, par⟩ := mod r 𝔲 𝒟 maxLeMaxRightMap B _ _ _ bs
   replace alg := alg r 𝔲 𝒟 maxLeMaxRightMap B _ _ _ bs
   replace zp := zp r 𝔲 𝒟 maxLeMaxRightMap B
-  beta_reduce at valFderiv evalGt alg zp
-  generalize intermediateFieldIdentity 𝒟.θ ((S.C B.D).θ (3 * M)) = θ at gen valFderiv evalGt elimEqZero_2 minpolyIdentity par alg zp
-  clear finsuppStrictBound mod mu bs h
+  beta_reduce at valFderiv argumentInProof_465 alg zp
+  generalize intermediateFieldIdentity 𝒟.θ ((S.C B.D).θ (3 * M)) = θ at gen valFderiv argumentInProof_465 elimEqZero_2 minpolyIdentity par alg zp
+  clear argumentInProof_399 mod mu bs h
   obtain ⟨l1, l2Impl⟩ := l1 g r B
   replace l1 := l1 𝔲 e.subIsSymm.1
   obtain ⟨d1, d2, d3, mulLePow⟩ := autInProof n D μ₀ p g r B 𝔲 e
@@ -48,21 +48,21 @@ theorem mulEqDiagonal (n1 : SiegelModularVarieties.F.submoduleMatrix) (n2Impl : 
   have ul : ∀ {W Z}, W ⊆ hermitianDomain D μ₀ → SiegelModularVarieties.F.ClosedImpl (B.X r) (isHomogeneousIdentity θ) Z → (∀ x ∈ W, e.σ x ∈ Z) → up (B.X r) θ e.σ W ⊆ Z :=
     fun s c h T ⟨t, x, u, q⟩ => (ackMembershipMembership c (m x (s u)) t q).2 (h x u)
   have mulNotMemNonunits : ∀ {W W'}, W ⊆ W' → up (B.X r) θ e.σ W ⊆ up (B.X r) θ e.σ W' := fun s T ⟨t, x, u, q⟩ => ⟨t, x, s u, q⟩
-  have spanUniv_9 : ∀ U, EmbeddingDimAddSubgroupToOverData D U → ∀ μ ∈ existsSurjectiveMapRingHom D μ₀ U, up (B.X r) θ e.σ (existsSurjectiveMapRingHom D μ₀ U) = fixedFieldMemIcc (3 * M) (submoduleSubmodule (e.lieSubalgebraLieSpan U) (e.σ μ)) := fun U u μ v => by
+  have spanUniv_9 : ∀ U, EmbeddingDimAddSubgroupToOverData D U → ∀ μ ∈ domain D μ₀ U, up (B.X r) θ e.σ (domain D μ₀ U) = fixedFieldMemIcc (3 * M) (submoduleSubmodule (e.lieSubalgebraLieSpan U) (e.σ μ)) := fun U u μ v => by
     obtain ⟨k1Impl, k2Impl, k3⟩ := d3 U u.1 μ v
     have c := (elimEqZero_2.sub _ ⟨_, _, k1Impl, k2Impl u.2, rfl⟩).1.1
     refine Subset.antisymm (ul (fun _ x => x.1) c fun x t => xMembership (k3.ge ⟨x, t, rfl⟩)) fun T t => ?_
     obtain ⟨γ, b, δ, b', _, z, q⟩ := id t
     obtain ⟨x, y, rfl⟩ := k3.le z
     exact ⟨computableGtSub c t, x, y, (par _ (m x y.1) _ (computableGtSub c t)).2 ⟨γ, b, δ, b', _, ((l2Impl _ _).2 (l1 _ (m x y.1)).2.1).1, q⟩⟩
-  have sU : ∀ U, EmbeddingDimAddSubgroupToOverData D U → (existsSurjectiveMapRingHom D μ₀ U).Nonempty → subMembershipSubalgebra (3 * M) 𝔲 (up (B.X r) θ e.σ (existsSurjectiveMapRingHom D μ₀ U)) := fun U u ⟨μ, v⟩ =>
+  have sU : ∀ U, EmbeddingDimAddSubgroupToOverData D U → (domain D μ₀ U).Nonempty → subMembershipSubalgebra (3 * M) 𝔲 (up (B.X r) θ e.σ (domain D μ₀ U)) := fun U u ⟨μ, v⟩ =>
     ⟨_, _, (d3 U u.1 μ v).1, (d3 U u.1 μ v).2.1 u.2, spanUniv_9 U u μ v⟩
-  have evalEqSuccAbove : existsSurjectiveMapRingHom D μ₀ ⊤ = hermitianDomain D μ₀ := sep_eq_self_iff_mem_true.2 fun _ _ => PureShimura.L.submoduleIff_3.2 fun _ => trivial
+  have evalEqSuccAbove : domain D μ₀ ⊤ = hermitianDomain D μ₀ := sep_eq_self_iff_mem_true.2 fun _ _ => PureShimura.L.submoduleIff_3.2 fun _ => trivial
   have hTMembership : EmbeddingDimAddSubgroupToOverData D ⊤ := ⟨fun _ _ _ _ => trivial, le_top⟩
-  have m0 : μ₀ ∈ existsSurjectiveMapRingHom D μ₀ ⊤ := evalEqSuccAbove.ge (mem_connectedComponentIn p)
+  have m0 : μ₀ ∈ domain D μ₀ ⊤ := evalEqSuccAbove.ge (mem_connectedComponentIn p)
   have sY := evalEqSuccAbove ▸ sU ⊤ hTMembership ⟨_, m0⟩
-  have submoduleInProof_54 := fun {W} c => closedInProof_3 (elimEqZero_2.sub _ sY).1.1 (evalGt W c)
-  have mu := fun {W} c {x} => mvPolynomialIffEven m (evalGt W c) (p := x)
+  have submoduleInProof_54 := fun {W} c => closedInProof_3 (elimEqZero_2.sub _ sY).1.1 (argumentInProof_465 W c)
+  have mu := fun {W} c {x} => mvPolynomialIffEven m (argumentInProof_465 W c) (p := x)
   have isUnitDet : ∀ W, SiegelModularVarieties.F.ClosedImpl (hermitianDomain D μ₀) (forms D μ₀ Γ₀) W → {x ∈ hermitianDomain D μ₀ | e.σ x ∈ up (B.X r) θ e.σ W} = W := fun W c =>
     Set.ext fun x => ⟨fun h => (mu c h.1).1 h.2, fun h => ⟨computableGtSub c h, (mu c (computableGtSub c h)).2 h⟩⟩
   have := @logLeFinrank
@@ -87,8 +87,8 @@ theorem mulEqDiagonal (n1 : SiegelModularVarieties.F.submoduleMatrix) (n2Impl : 
       have s := sU U ⟨u, u'⟩ t
       rwa [Subset.antisymm (ul c (elimEqZero_2.sub _ s).1.1 fun x v => v.elim fun y q => ⟨m x (c v), y, q.1, (valuationLtOne_3 _ q.1.1 _ (c v)).2 q.2⟩)
         (mulNotMemNonunits fun x v => ⟨x, v, eqvInProof_20 x⟩)]⟩, fun ⟨c, s⟩ => by
-      obtain ⟨_, ⟨U, ⟨u, t, l⟩, rfl⟩, q⟩ := gen _ ((fun U => up (B.X r) θ e.σ (existsSurjectiveMapRingHom D μ₀ U)) ''
-        {U | EmbeddingDimAddSubgroupToOverData D U ∧ (existsSurjectiveMapRingHom D μ₀ U).Nonempty ∧ existsSurjectiveMapRingHom D μ₀ U ⊆ Z}) (elimEqZero_2.sub _ s).1 ((to_countable _).image _)
+      obtain ⟨_, ⟨U, ⟨u, t, l⟩, rfl⟩, q⟩ := gen _ ((fun U => up (B.X r) θ e.σ (domain D μ₀ U)) ''
+        {U | EmbeddingDimAddSubgroupToOverData D U ∧ (domain D μ₀ U).Nonempty ∧ domain D μ₀ U ⊆ Z}) (elimEqZero_2.sub _ s).1 ((to_countable _).image _)
         (forall_mem_image.2 fun U u => (elimEqZero_2.sub _ (sU U u.1 u.2.1)).1.1) fun T ⟨t, x, v, q⟩ => by
           have w := l1 _ (m x (computableGtSub c v))
           obtain ⟨U, u, u', k⟩ := mulLePow _ x (computableGtSub c v) w.1 le_sup_right

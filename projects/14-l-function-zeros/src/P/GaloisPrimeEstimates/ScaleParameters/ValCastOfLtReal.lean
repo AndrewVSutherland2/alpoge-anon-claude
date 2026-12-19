@@ -89,7 +89,7 @@ theorem zModLePow {q : ℕ} [NeZero q] {X : MixedSampleSpace → ZMod q} (hX : I
     rw [filterIdentityUnivGt hX (fun x => ¬ B x ∧ ((x.val : ZMod m) = c)), ContinuousDifferentiableCondition.degreeOfEqMinpoly, ZMod.card]
     congr 2
     convert hcountImpl c
-  have hloc : Loc E := (hX.1.evalEqZero hZImpl.1).rootSharpMordellConjecture fun ω ω' h => by
+  have hloc : Loc E := (hX.1.evalEqZero hZImpl.1).of_isDeterminedBy fun ω ω' h => by
     simp only [Prod.mk.injEq] at h
     simp only [E, h.1, h.2]
   refine ⟨E, ⟨hloc, fun c => ?_⟩, ?_⟩
@@ -102,7 +102,7 @@ theorem zModLePow {q : ℕ} [NeZero q] {X : MixedSampleSpace → ZMod q} (hX : I
       intro ω h1 h2
       exact h2.1 h1.1
     have hmeas : MeasurableSet {ω | ¬ B (X ω) ∧ ((X ω).val : ZMod m) = c} :=
-      measurableSetInProof_2 (hX.1.rootSharpMordellConjecture (dependsOnGt X fun x => ¬ B x ∧ ((x.val : ZMod m) = c)))
+      measurableSetInProof_2 (hX.1.of_isDeterminedBy (dependsOnGt X fun x => ¬ B x ∧ ((x.val : ZMod m) = c)))
     have hind := mulIdentity_56 hXZ B (fun z => z = c)
     have hZc := hZImpl.2 c
     calc eventProbability (fun ω => E ω = c) = productUniformMeasure.real {ω | E ω = c} := rfl

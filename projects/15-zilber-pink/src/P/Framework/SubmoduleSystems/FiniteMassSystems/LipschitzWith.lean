@@ -99,7 +99,7 @@ theorem injectiveSubAboveIdentityEq {S T : M.Sub ι} (hT : T ≤ a.pow ι) :
     sup_inf_assoc_of_le S hT, sup_comm T, sup_sup_distrib_right]
 theorem subIdentitySupLeLe (t : Matrix κ ι R) (S : M.Sub ι) :
     (subInProof_31 h ι S).map t ≤ subInProof_31 h κ (S.map t) := by
-  rw [← valuationLeOne_8, subIdentity_7, symmApplyEqSubEq, symmApplyEqSubEq, SubmoduleSystem.Sub.subDirectSumSubmodules]
+  rw [← valuationLeOne_8, subIdentity_7, symmApplyEqSubEq, symmApplyEqSubEq, SubmoduleSystem.Sub.map_sup]
   exact sup_le (sup_le (le_sup_of_le_left (le_inf (SubmoduleSystem.Sub.monoIdentity t inf_le_left)
     ((SubmoduleSystem.Sub.monoIdentity t inf_le_right).trans (SubmoduleSystem.Sub.arithmeticActionSumMemLe t a))))
     (le_sup_of_le_right (SubmoduleSystem.Sub.arithmeticActionSumMemLe t b))) le_sup_right

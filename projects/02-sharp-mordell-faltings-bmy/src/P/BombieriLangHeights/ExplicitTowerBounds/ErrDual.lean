@@ -8,7 +8,7 @@ noncomputable section
 namespace Arithmetic.TowerFactorials
 open AbcStatement NumberField Height MvPolynomial Module Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives Arithmetic.V.SchemeSetting Arithmetic.CompleteVarieties
   Arithmetic.ExplicitHeights Arithmetic.DivisorialModels
-open Arithmetic.ExplicitHeights.LiftLangCondition (pairInProof_3 algOfSize boundedDegree_9 pointEq logNonneg)
+open Arithmetic.ExplicitHeights.LiftFormValueInequality (pairInProof_3 algOfSize boundedDegree_9 pointEq logNonneg)
 
 namespace LiftLangCondition_2
 

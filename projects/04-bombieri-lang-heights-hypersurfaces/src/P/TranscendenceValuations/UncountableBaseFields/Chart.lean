@@ -20,13 +20,13 @@ theorem overComap {O : ValuationSubring K} (o : Over k O) : Over k (O.comap (alg
   exact o c
 
 theorem chartImpl (ht2Impl : IsAlgebraicAdjoinCondition) (subgroupInProof_5 : AddSubgroupRowCondition) (symGt : SubalgebraValuationCondition_3) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) {n : ℕ} {u w : K} {S T : Set F} {A : Finset F} {β : F} {h : Fin n → F} {A' : Finset K}
-    (mapDomainEqDegree : Transcendental F w) (top : adjoin F {w} = ⊤) (torZMod : u = w ∨ u = w⁻¹) (hS : ∀ b ∈ S, b ≠ 0 → b ∈ T) (addBound_2 : MvPolynomialTotalDegreeCondition k T A β h)
+    (argumentInProof_483 : Transcendental F w) (top : adjoin F {w} = ⊤) (torZMod : u = w ∨ u = w⁻¹) (hS : ∀ b ∈ S, b ≠ 0 → b ∈ T) (addBound_2 : MvPolynomialTotalDegreeCondition k T A β h)
     (hA : ∀ y, y ∈ A' ↔ y = w ∨ y = algebraMap F K β * w ∨ (∃ c ∈ A, algebraMap F K c = y) ∨ ∃ b ∈ S, u / (u - algebraMap F K b) = y) :
     MvPolynomialTotalDegreeCondition k (algebraMap F K '' T ∪ (fun b => u - algebraMap F K b) '' S) A' (algebraMap F K β * w) (Sum.elim (algebraMap F K ∘ h) fun _ : Fin 1 => w) := by
-  have finsuppStrictBound : w ≠ 0 := fun e => mapDomainEqDegree (e ▸ isAlgebraic_zero)
+  have argumentInProof_399 : w ≠ 0 := fun e => argumentInProof_483 (e ▸ isAlgebraic_zero)
   have submoduleInProof_36 : Transcendental F u := by
     rcases torZMod with rfl | rfl
-    exacts [mapDomainEqDegree, fun a => mapDomainEqDegree (IsAlgebraic.inv_iff.1 a)]
+    exacts [argumentInProof_483, fun a => argumentInProof_483 (IsAlgebraic.inv_iff.1 a)]
   have ub : ∀ b, u - algebraMap F K b ≠ 0 := fun b e => submoduleInProof_36 (sub_eq_zero.1 e ▸ isAlgebraic_algebraMap b)
   have hValuePos_27 : algebraMap F K β ≠ 0 := (map_ne_zero _).2 addBound_2.mem.2.1
   have m1 : w ∈ A' := (hA _).2 (.inl rfl)
@@ -37,7 +37,7 @@ theorem chartImpl (ht2Impl : IsAlgebraicAdjoinCondition) (subgroupInProof_5 : Ad
     | inl i => exact maxLeMaxRightMap _ (addBound_2.mem.2.2 i)
     | inr i => exact m1
   have up : ∀ c, subalgebraInProof k A c → subalgebraInProof k A' (algebraMap F K c) := fun c p O o m => p (O.comap (algebraMap F K)) (overComap o) fun b q => m _ (maxLeMaxRightMap b q)
-  refine ⟨⟨(hA _).2 (.inr (.inl rfl)), mul_ne_zero hValuePos_27 finsuppStrictBound, heightLeExp⟩, fun O o m b => ?_, ?_⟩
+  refine ⟨⟨(hA _).2 (.inr (.inl rfl)), mul_ne_zero hValuePos_27 argumentInProof_399, heightLeExp⟩, fun O o m b => ?_, ?_⟩
   · have valuationLePow_2 : O.valuation w = 1 := zModMatrix (m _ m1) (m _ (maxLeMaxRightMap _ addBound_2.mem.1)) (by rw [mul_comm]; exact b)
     have hValuationIdentity_15 : ∀ τ ∈ T ∪ range h, O.valuation (algebraMap F K τ) = 1 := fun τ p => (comapIffValuation_3 _).1
       (addBound_2.unit (O.comap (algebraMap F K)) (overComap o) (fun c q => m _ (maxLeMaxRightMap c q)) ((comapIffValuation_3 _).2 (zModMatrix (m _ (maxLeMaxRightMap _ addBound_2.mem.1)) (m _ m1) b)) τ p)
@@ -57,7 +57,7 @@ theorem chartImpl (ht2Impl : IsAlgebraicAdjoinCondition) (subgroupInProof_5 : Ad
     · exact valuationLePow_2
   obtain ⟨D, mvPolynomialLam, hD⟩ := addBound_2.aevalEqPolynomial
   have fg : IntermediateFieldCharZeroCondition k K := IntermediateFieldCharZeroCondition.trans mvPolynomialLam.fg ⟨{w}, by rw [Finset.coe_singleton]; exact top⟩
-  obtain ⟨D', hTopInProof_45, -⟩ := (vEqZero k K fg _ _ (isTranscendenceBasisElim mvPolynomialLam.tb (isTranscendenceBasisGtT mapDomainEqDegree top))).1
+  obtain ⟨D', hTopInProof_45, -⟩ := (vEqZero k K fg _ _ (isTranscendenceBasisElim mvPolynomialLam.tb (isTranscendenceBasisGtT argumentInProof_483 top))).1
   obtain ⟨s, hs⟩ : ∃ s : Set K, ∀ y, y ∈ s ↔ y = w ∨ (∃ c, subalgebraInProof k A c ∧ algebraMap F K c = y) ∨ ∃ b ∈ S, u / (u - algebraMap F K b) = y := ⟨_, fun _ => Iff.rfl⟩
   have r1 : w ∈ Algebra.adjoin k s := Algebra.subset_adjoin ((hs _).2 (.inl rfl))
   have r2 : ∀ c, subalgebraInProof k A c → algebraMap F K c ∈ Algebra.adjoin k s := fun c p => Algebra.subset_adjoin ((hs _).2 (.inr (.inl ⟨c, p, rfl⟩)))
@@ -80,12 +80,12 @@ theorem chartImpl (ht2Impl : IsAlgebraicAdjoinCondition) (subgroupInProof_5 : Ad
       rw [this]
       refine add_mem ?_ (up _ (q (.inl rfl)) O o m)
       rcases p1 with p | p
-      · rw [p, div_self finsuppStrictBound]
+      · rw [p, div_self argumentInProof_399]
         exact one_mem _
       · rw [p, zero_div]
         exact zero_mem _
     have o : Over k O := pa.2.elim fun _ q => q.elim fun _ q => elimBound_3 q.1
-    obtain ⟨e, he⟩ := mulIdentity_9 δ finsuppStrictBound torZMod p1
+    obtain ⟨e, he⟩ := mulIdentity_9 δ argumentInProof_399 torZMod p1
     refine (subgroupInProof_5 k K fg _ A' O δ pa).1 (Algebra.adjoin k s) submoduleValuationSubring hAdjoinEqTop_2 (fun x m => ⟨intermediateFieldGt o (fun y spanUniv_3 => ?_) m, adjoinLeSubmodule δ (fun y spanUniv_3 => ?_) m⟩) a trivial (ia O o pa.1)
     · rcases (hs y).1 spanUniv_3 with rfl | ⟨c, q, rfl⟩ | ⟨b, q, rfl⟩
       exacts [pa.1 _ m1, up c q O o pa.1, pa.1 _ (modelInProof b q)]
@@ -123,7 +123,7 @@ theorem chartImpl (ht2Impl : IsAlgebraicAdjoinCondition) (subgroupInProof_5 : Ad
 theorem uniformPoints_16 (ht2Impl : UniformPoints.W.IsAlgebraicAdjoinCondition) (subgroupInProof_5 : UniformPoints.W.AddSubgroupRowCondition) (symGt : UniformPoints.W.SubalgebraValuationCondition_3) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) : UniformPoints.W.AddSubgroupPreCondition := by
   intro k F K _ _ _ _ _ _ _ _ n t S T Ξ tt top ne hS comapIffValuation j G O o
   obtain ⟨A, β, h, hAddBoundComap, IdealMvPolynomialCondition_12, addBound_2⟩ := comapIffValuation (O.comap (algebraMap F K)) (overComap o)
-  obtain ⟨a₀, m₀, aevalEqZero⟩ := S.exists_min_image (fun a => O.valuation (t - algebraMap F K a)) ne
+  obtain ⟨a₀, m₀, argumentInProof_447⟩ := S.exists_min_image (fun a => O.valuation (t - algebraMap F K a)) ne
   obtain ⟨u, hu⟩ : ∃ u, u = t - algebraMap F K a₀ := ⟨_, rfl⟩
   have euImpl : ∀ a, u - algebraMap F K (a - a₀) = t - algebraMap F K a := fun a => by rw [hu, map_sub]; ring
   have submoduleInProof_36 : Transcendental F u := fun a => tt (by
@@ -134,7 +134,7 @@ theorem uniformPoints_16 (ht2Impl : UniformPoints.W.IsAlgebraicAdjoinCondition) 
     rcases O.mem_or_inv_mem u with m | m
     · exact ⟨u, m, .inl rfl, u, mvPolynomialInProof_1031, 1, .inl rfl, (div_one u).symm⟩
     · exact ⟨u⁻¹, m, .inr (inv_inv u).symm, 1, .inl rfl, u, mvPolynomialInProof_1031, (one_div u).symm⟩
-  have mapDomainEqDegree : Transcendental F w := fun a => submoduleInProof_36 (by
+  have argumentInProof_483 : Transcendental F w := fun a => submoduleInProof_36 (by
     rcases torZMod with e | e
     · exact e ▸ a
     · exact e ▸ a.inv)
@@ -150,7 +150,7 @@ theorem uniformPoints_16 (ht2Impl : UniformPoints.W.IsAlgebraicAdjoinCondition) 
       ∃ b ∈ (· - a₀) '' (S : Set F), u / (u - algebraMap F K b) = y :=
     ⟨insert w (insert (algebraMap F K β * w) (A.image (algebraMap F K) ∪ (S.image (· - a₀)).image fun b => u / (u - algebraMap F K b))), fun y => by
       simp only [Finset.mem_insert, Finset.mem_union, Finset.mem_image, mem_image, Finset.mem_coe]⟩
-  have c := valuationEqOne_7 (chartImpl ht2Impl subgroupInProof_5 symGt vEqZero mapDomainEqDegree top' torZMod (T := T) (by
+  have c := valuationEqOne_7 (chartImpl ht2Impl subgroupInProof_5 symGt vEqZero argumentInProof_483 top' torZMod (T := T) (by
     rintro _ ⟨a, m, rfl⟩ z
     exact hS a m a₀ m₀ (sub_ne_zero.1 z)) addBound_2 hA) (finSumFinEquiv (m := n) (n := 1)).symm
   rw [image_image, funext euImpl] at c
@@ -167,6 +167,6 @@ theorem uniformPoints_16 (ht2Impl : UniformPoints.W.IsAlgebraicAdjoinCondition) 
     · exact IdealMvPolynomialCondition_12 x r
     · beta_reduce
       rw [euImpl, ← O.valuation_le_one_iff, map_div₀, hu]
-      exact div_le_one_of_le₀ (aevalEqZero a r) zero_le
+      exact div_le_one_of_le₀ (argumentInProof_447 a r) zero_le
 
 end UniformPoints.IsAlgebraicAdjoinSimpleLeIffTheory.W

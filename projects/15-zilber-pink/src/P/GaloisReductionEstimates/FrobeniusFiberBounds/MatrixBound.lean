@@ -18,7 +18,7 @@ noncomputable section
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
 
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field
 
@@ -28,8 +28,8 @@ namespace XEqTsubPosOfLtTheory_2
 
 variable {w : PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {c : ℕ} {σ₀ : Type} [Fintype σ₀] [DecidableEq σ₀]
   {carrierInProof_13 carrierInProof_14 : Type} [Fintype carrierInProof_13] [DecidableEq carrierInProof_13] [Fintype carrierInProof_14] [DecidableEq carrierInProof_14] {N : ℕ} [NeZero N]
-  {AlgebraicNumbersImpl : σ₀ ⊕ Unit → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)] {C : Type} [Fintype C] [DecidableEq C] {p : valuationSubringInProof L}
-  (S : NeZeroAlgebraicNumbersResData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl C p)
+  {argumentInProof_130 : σ₀ ⊕ Unit → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)] {C : Type} [Fintype C] [DecidableEq C] {p : valuationSubringInProof L}
+  (S : NeZeroAlgebraicNumbersResData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N argumentInProof_130 C p)
 
 theorem logLePow_64 (v : C) :
     Real.log (1 + NumberField.house ((S.D.ul v : 𝓞 L) : L)) ≤ sc.T ^ 2 :=
@@ -50,8 +50,8 @@ namespace NeZeroAlgebraicNumbersResData
 
 variable {w : PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {c : ℕ} {σ₀ : Type} [Fintype σ₀] [DecidableEq σ₀]
   {carrierInProof_13 carrierInProof_14 : Type} [Fintype carrierInProof_13] [DecidableEq carrierInProof_13] [Fintype carrierInProof_14] [DecidableEq carrierInProof_14] {N : ℕ} [NeZero N]
-  {AlgebraicNumbersImpl : σ₀ ⊕ Unit → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)] {C : Type} [Fintype C] [DecidableEq C] {p : valuationSubringInProof L}
-  (S : NeZeroAlgebraicNumbersResData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl C p)
+  {argumentInProof_130 : σ₀ ⊕ Unit → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)] {C : Type} [Fintype C] [DecidableEq C] {p : valuationSubringInProof L}
+  (S : NeZeroAlgebraicNumbersResData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N argumentInProof_130 C p)
 
 theorem submoduleZModXEq (hτ : S.E.divisorsImage.τ = S.D.divisorsImage.τ) (IntermediateFieldFiniteDimensional_2 HI : ℝ≥0) (coeEvalRingHom : (IntermediateFieldFiniteDimensional_2 : ℝ) ≤ S.D.lo)
     (realInProof_109 : (IntermediateFieldFiniteDimensional_2 : ℝ) ≤ g.β * S.realInProof ^ 2) (hOneLeHI : 1 ≤ HI) (hHIBound_2 : S.D.hi ≤ HI)
@@ -191,12 +191,12 @@ theorem matrixBound_102 (hτ : S.E.divisorsImage.τ = S.D.divisorsImage.τ) (hη
   have hSphereMembership := ZeroFreeHalfPlane.Field.OrderLinearOrderCondition.mvPolynomialInProof_4 _ OnePoint.infty θ ε hValuePos_26 hNNRealIdentity_6 hε0 hg1 hg2 hg3 hToExtIdentity_2
   have hFEqRes : F = w.resInProof p (S.matrixInProof_129.top w.W) := by
     rw [resEqTop, finiteDimensionalInProof_43]; exact S.matrixInProof_88.top.symm
-  have hResEqBy : L2Filtration.IsOpposite (w.resInProof p (S.matrixInProof_129.top w.W)) (w.resInProof p (S.matrixInProof_129.existsCharZeroIsAlgClosed w.W)) := by
+  have hResEqBy : L2Filtration.IsOpposite (w.resInProof p (S.matrixInProof_129.top w.W)) (w.resInProof p (S.matrixInProof_129.smulNegCoordinateFiltration w.W)) := by
     have h := resTop w.toSubmoduleMaskElimMaskData p S.matrixInProof_129 1
     rwa [one_smul, one_smul] at h
-  have ihInProof_2 : L2Filtration.IsOpposite (t • F) (t • w.resInProof p (S.matrixInProof_129.existsCharZeroIsAlgClosed w.W)) := by
+  have ihInProof_2 : L2Filtration.IsOpposite (t • F) (t • w.resInProof p (S.matrixInProof_129.smulNegCoordinateFiltration w.W)) := by
     rw [hFEqRes]; exact hResEqBy.smul t
-  have hk : L2Filtration.PairingsCancelOnSteps (t • F) (t • w.resInProof p (S.matrixInProof_129.existsCharZeroIsAlgClosed w.W)) y := by
+  have hk : L2Filtration.PairingsCancelOnSteps (t • F) (t • w.resInProof p (S.matrixInProof_129.smulNegCoordinateFiltration w.W)) y := by
     rw [hFEqRes, distInProof_13]; exact L2Filtration.IsOpposite.smulStepCondition hResEqBy S.topInProof_13 t
   have hζ := S.E.powLeRes_2 S.u' S.toExtInProof_5
   rw [← distInProof_13] at hζ
@@ -205,7 +205,7 @@ theorem matrixBound_102 (hτ : S.E.divisorsImage.τ = S.D.divisorsImage.τ) (hη
   rw [← finiteDimensionalInProof_43] at hSStrictBound
   obtain ⟨V₀, locInl, hpr, htrImpl⟩ := S.toExtInProof_3 S.D.c₀
   have hSLeUniv := S.D.distBound_32 (S.D.ul S.D.c₀) (S.D.off S.D.c₀) (XEqTsubPosOfLtTheory_2.logLePow_64 S S.D.c₀) S.D.c₀ rfl V₀ locInl hpr _ htrImpl
-  have hβ' : -((t : ℝ) * (S.D.divisorsImageInr + S.bindInProof)) ≤ conePairing (S.Φ S.D.c₀) (t • w.resInProof p (S.matrixInProof_129.existsCharZeroIsAlgClosed w.W)) := by
+  have hβ' : -((t : ℝ) * (S.D.divisorsImageInr + S.bindInProof)) ≤ conePairing (S.Φ S.D.c₀) (t • w.resInProof p (S.matrixInProof_129.smulNegCoordinateFiltration w.W)) := by
     rw [matrixIdentity_2]
     have h := mul_le_mul_of_nonneg_left S.negY ht0Impl
     unfold NeZeroAlgebraicNumbersResData.Φ
@@ -239,4 +239,4 @@ theorem matrixBound_102 (hτ : S.E.divisorsImage.τ = S.D.divisorsImage.τ) (hη
 
 end NeZeroAlgebraicNumbersResData
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses

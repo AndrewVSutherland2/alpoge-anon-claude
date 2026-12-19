@@ -1,6 +1,6 @@
 import P.AbcPolynomialMethod.TowerConstants.MonicCondition
 import P.AbcPolynomialMethod.TowerConstants.SizeMax
-import P.AbcPolynomialMethod.TowerConstants.AbcStatementTowerCondition2
+import P.AbcPolynomialMethod.TowerConstants.CriterionBudgetAndTowerSteps
 
 namespace Arithmetic.Variants.ExplicitInequalities.LtTwoPowSelfSubLeTheory.SubfieldWittVectorCondition
 open Arithmetic.BinaryForms

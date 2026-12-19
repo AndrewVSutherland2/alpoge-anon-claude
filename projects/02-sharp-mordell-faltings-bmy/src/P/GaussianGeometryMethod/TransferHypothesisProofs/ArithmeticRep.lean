@@ -11,12 +11,12 @@ open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricA
 open Arithmetic.E (submoduleInProof_16 subalgebraMvPolynomial submoduleInProof_21 ZModCondition)
 open Arithmetic.E.RuleSystemTransfer (eNNRealIdentity)
 
-private theorem isometryDistEqEq_3 {K : Type} [Field K] (W : GaussianGeometry K) (g : subgroupEquiv) (z : W.M.F) :
+private theorem isometryDistEqEq_3 {K : Type} [Field K] (W : GaussianGeometry K) (g : mixedRenamingGroup) (z : W.M.F) :
     radius (W.actFiltration g z).shiftByNegFirstMoment = radius z.shiftByNegFirstMoment := by
   have e : (W.actFiltration g z).shiftByNegFirstMoment = W.actFiltration g z.shiftByNegFirstMoment := by rw [L2Filtration.shiftByNegFirstMoment, W.subgroupEquivMatrixEq]; rfl
   rw [e, RadialMetricAction.radius, RadialMetricAction.radius, ← (W.isometryInProof_2 g).dist_eq z.shiftByNegFirstMoment 0, W.existsFilter]
 
-private theorem distLeMul_52 {K : Type} [Field K] (W : GaussianGeometry K) (g : subgroupEquiv) (z : W.M.F) :
+private theorem distLeMul_52 {K : Type} [Field K] (W : GaussianGeometry K) (g : mixedRenamingGroup) (z : W.M.F) :
     dist z (W.actFiltration g z) ≤ 2 * radius z.shiftByNegFirstMoment := by
   have e : dist z (W.actFiltration g z) = dist z.shiftByNegFirstMoment (W.actFiltration g z.shiftByNegFirstMoment) := by
     rw [← L2Filtration.distIdentity_17 z (W.actFiltration g z) (-z.firstMoment)]

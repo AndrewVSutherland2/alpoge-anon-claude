@@ -87,7 +87,7 @@ theorem hliveMean : TopConditionCondition_2 := by
     rw [h0, finrank_bot] at hderivLift
     push_cast at hderivLift
     linarith
-  obtain ⟨f, hByIdentity_54, rEqZero⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hNeInProof
+  obtain ⟨f, hByIdentity_54, argumentInProof_438⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hNeInProof
   have hfo := (IsDomainHenselianLocalRingCondition.placeCondition L N.1 E f).1 hByIdentity_54
   have hint : ∀ (l i : Fin r) (e : ℕ), e ≤ 1 → x (2 * (l : ℕ) + 1) ≠ 0 →
       IsIntegral (Subring.closure (Set.range (algebraMap L Ω) ∪
@@ -138,14 +138,14 @@ theorem hliveMean : TopConditionCondition_2 := by
       · exact absurd h0 (div_ne_zero hj htl')
       · rw [valuationIdentityIdentity_2 IsDomainHenselianLocalRingCondition P hj htl'] at h0
         linarith
-    have hfsImpl : f * spanToList i ^ n ≠ 0 := mul_ne_zero rEqZero (pow_ne_zero _ hsi)
+    have hfsImpl : f * spanToList i ^ n ≠ 0 := mul_ne_zero argumentInProof_438 (pow_ne_zero _ hsi)
     have hnum : f * spanToList i ^ n * htlInProof ^ e ≠ 0 := mul_ne_zero hfsImpl (pow_ne_zero _ hHtl)
     rw [valuationIdentityIdentity_2 IsDomainHenselianLocalRingCondition P hnum (pow_ne_zero _ htl'), orderIdentity_2 IsDomainHenselianLocalRingCondition P hfsImpl (pow_ne_zero _ hHtl),
-      orderIdentity_2 IsDomainHenselianLocalRingCondition P rEqZero (pow_ne_zero _ hsi), orderIdentity_3 IsDomainHenselianLocalRingCondition P hsi, orderIdentity_3 IsDomainHenselianLocalRingCondition P hHtl, orderIdentity_3 IsDomainHenselianLocalRingCondition P htl']
+      orderIdentity_2 IsDomainHenselianLocalRingCondition P argumentInProof_438 (pow_ne_zero _ hsi), orderIdentity_3 IsDomainHenselianLocalRingCondition P hsi, orderIdentity_3 IsDomainHenselianLocalRingCondition P hHtl, orderIdentity_3 IsDomainHenselianLocalRingCondition P htl']
     have h1 := hfo P
     unfold PlaceImpl.oneLeFinrank at h1
     rcases h1 with h1 | h1
-    · exact absurd h1 rEqZero
+    · exact absurd h1 argumentInProof_438
     rw [hE, hDs, hDt, hPMemSubmoduleDep] at h1
     have h2 := valuationIdentityBound_9 spanToList hs P hsi
     have h3 : supValuationIdentity matrixGt_3 ht P ≤ -P.valuationIdentity (matrixGt_3 l) := mBound_15 matrixGt_3 ht P fun j hj => by
@@ -206,7 +206,7 @@ theorem hliveMean : TopConditionCondition_2 := by
   choose M hM using hcert
   refine ⟨n, Finset.univ.sup M, fun i => univImage_41.getD i 0, ?_⟩
   unfold MonicConditionCondition
-  refine ⟨(f : Ω), fun h0 => rEqZero (Subtype.ext h0), fun l hl i hi e he => ?_⟩
+  refine ⟨(f : Ω), fun h0 => argumentInProof_438 (Subtype.ext h0), fun l hl i hi e he => ?_⟩
   by_cases htlImpl : x (2 * l + 1) = 0
   · exact Or.inl htlImpl
   · exact Or.inr (hlive_2.mono (Finset.le_sup (Finset.mem_univ ((⟨l, hl⟩, ⟨i, hi⟩, ⟨e, by omega⟩) :

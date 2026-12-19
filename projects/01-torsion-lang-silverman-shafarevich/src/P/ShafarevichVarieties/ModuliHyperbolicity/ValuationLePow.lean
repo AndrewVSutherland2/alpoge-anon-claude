@@ -20,7 +20,7 @@ theorem nontrivialTensorProduct {G : Set (Module.End ℂ S)} (a : Module.End ℂ
   Submodule.span_le (p := (Submodule.span ℂ G).comap (LinearMap.mulLeft ℂ a - LinearMap.mulRight ℂ a)) |>.2 h
 theorem normBoundInProof_163 {x y : S} {b : ℝ} (e : ‖x‖ * ‖x‖ = ‖y‖ * ‖y‖ + b * b) : ‖y‖ ≤ ‖x‖ :=
   (mul_self_le_mul_self_iff (norm_nonneg _) (norm_nonneg _)).2 ((le_add_of_nonneg_right (mul_self_nonneg b)).trans_eq e.symm)
-theorem evalDistinctEqComapSubmodule {D D' X : Module.End ℂ S} (a : InrInlCondition_2 D D') (sq : D * D = 0) (h : X ∈ valuationLePow (valuationLeOne D D')) : ∃ C, ∀ u, ‖X u‖ ≤ C * (‖u‖ + ‖(D + D') u‖) := by
+theorem exists_le_norm_add_apply_of_mem {D D' X : Module.End ℂ S} (a : InrInlCondition_2 D D') (sq : D * D = 0) (h : X ∈ valuationLePow (valuationLeOne D D')) : ∃ C, ∀ u, ‖X u‖ ≤ C * (‖u‖ + ‖(D + D') u‖) := by
   obtain ⟨C, h⟩ := h
   refine ⟨|C| * 2, fun u => (h u).trans ?_⟩
   have z : ⟪D u, D' u⟫_ℂ = 0 := by rw [← a, ← Module.End.mul_apply, sq, LinearMap.zero_apply, inner_zero_left]
@@ -97,7 +97,7 @@ theorem haveICompleteSpaceMap : ModelCondition → AddSubmonoidCondition → Nor
       (B.sub_mem (B.sum_mem fun i _ => (be _ _ (q i).2).2) (B.sum_mem fun i _ => (be _ _ (yp i).1).2)))
     (fun i => Submodule.subset_span ⟨1, _, fun _ => ⟨Commute.one_left _, Commute.one_left _⟩, fun _ => le_rfl, (pointSubmodule_2 i).1, (one_mul _).symm⟩)
     (fun Z z i => ⟨cbImpl _ (fun _ e => (e i).1) (fun X x => (subIffAsIdeal i X x).1) Z z, cbImpl _ (fun _ e => (e i).2) (fun X x => (subIffAsIdeal i X x).2) Z z⟩)
-    fun Z z => evalDistinctEqComapSubmodule K.adj K.sq (logMax_2 z)
+    fun Z z => exists_le_norm_add_apply_of_mem K.adj K.sq (logMax_2 z)
   exact fr S _ _ _ C K.adj K.sq (M.alg.symm m) (M.alg.idem m m le_rfl).1 (M.top.fin m) h1 h2
 
 end SmoothHypersurfaces.Hodge

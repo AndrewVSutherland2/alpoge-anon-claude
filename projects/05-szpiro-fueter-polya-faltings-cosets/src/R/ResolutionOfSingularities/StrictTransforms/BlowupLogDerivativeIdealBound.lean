@@ -147,11 +147,11 @@ theorem exists_affineOpen_comap_logDerivIdealSheafIterate_le (k : Type u) [Field
     restrictIdeal_eq_restrict_coordIdeal_of_le hUU0 c0 Z S hZ0
   have hHxUIdentity : x₁ ∈ π ⁻¹ᵁ U := hxU
   obtain ⟨s, hsS, hExistsMemDomainBlowupChartOfIs_3⟩ := exists_mem_domain_blowupChart_of_isBlowupAlongIdealSheaf π c1 S hπ hZ1 x₁ hHxUIdentity
-  let constantZeroImpl : BlowupChart π c1 S s := blowupChartOfIsBlowup π c1 S hπ hZ1 s hsS
-  have hConstantZeroIdentity_8 : x₁ ∈ constantZeroImpl.domain := hExistsMemDomainBlowupChartOfIs_3
-  obtain ⟨valueEqZero_27, hHV0affConstantZero, hV0aff, hHV0affConstantZero_2⟩ := constantZeroImpl.exists_isAffineOpen_mem_le_domain x₁ hConstantZeroIdentity_8
-  let B : BlowupChart π c1 S s := constantZeroImpl.restrictImpl_2 valueEqZero_27 hHV0affConstantZero
-  have hdom : B.domain = valueEqZero_27 := BlowupChart.restrict_domainImpl constantZeroImpl valueEqZero_27 hHV0affConstantZero
+  let argumentInProof_141 : BlowupChart π c1 S s := blowupChartOfIsBlowup π c1 S hπ hZ1 s hsS
+  have hConstantZeroIdentity_8 : x₁ ∈ argumentInProof_141.domain := hExistsMemDomainBlowupChartOfIs_3
+  obtain ⟨argumentInProof_442, hHV0affConstantZero, hV0aff, hHV0affConstantZero_2⟩ := argumentInProof_141.exists_isAffineOpen_mem_le_domain x₁ hConstantZeroIdentity_8
+  let B : BlowupChart π c1 S s := argumentInProof_141.restrictImpl_2 argumentInProof_442 hHV0affConstantZero
+  have hdom : B.domain = argumentInProof_442 := BlowupChart.restrict_domainImpl argumentInProof_141 argumentInProof_442 hHV0affConstantZero
   have hBaff : IsAffineOpen B.domain := by rw [hdom]; exact hV0aff
   have hDomainIdentity : x₁ ∈ B.domain := by rw [hdom]; exact hHV0affConstantZero_2
   have hIndepGt_3 : restrictIdeal (idealSheafData π Z) B.domain = B.chartImpl.coordIdeal {s} :=

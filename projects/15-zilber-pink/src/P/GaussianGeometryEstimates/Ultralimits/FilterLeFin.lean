@@ -1,5 +1,5 @@
 module
-public import P.GaussianGeometryEstimates.Ultralimits.ProjectiveVarietiesRealConditionData
+public import P.GaussianGeometryEstimates.Ultralimits.ShearWitness
 public import P.GaussianGeometryEstimates.Ultralimits.FilterConditionGtFin
 import P.Framework.BinaryFormFiltrations.LocalConditionsAtPoints.ValuationBound
 import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.MidLeDist
@@ -33,8 +33,8 @@ theorem supportMonomialBound {A : ArithmeticGaussianGeometry} {d : ArakelovDegre
     neg_zero, NNReal.coe_natCast] at key hct hd ⊢
   nlinarith [mul_le_mul_of_nonneg_right hd (RadialMetricAction.valueNonneg (E.ringHomBound (0, 1)).shiftByNegFirstMoment)]
 
-variable {R : UltrafilterFilterAtTopUniformOnData} {S : IndepCondition R} {σ : Type} [Fintype σ] [DecidableEq σ] {Z : σ → submoduleProjectiveVarieties}
-  {α γ : σ} {w : σ × Fin R.n → ℝ≥0} {k : ℕ} {N : Fin k → ℤ} {a : ℝ≥0} (F : S.ProjectiveVarietiesRealConditionData Z α γ w k N a)
+variable {R : UltrafilterFilterAtTopUniformOnData} {S : IndepCondition R} {σ : Type} [Fintype σ] [DecidableEq σ] {Z : σ → IntVariableSeq}
+  {α γ : σ} {w : σ × Fin R.n → ℝ≥0} {k : ℕ} {N : Fin k → ℤ} {a : ℝ≥0} (F : S.ShearWitness Z α γ w k N a)
 
 theorem dataInProof_3 {s : ℤ} (hs : ∀ v, s ≠ N v) (i : ℕ) : (F.E i).subalgebraMvPolynomial (atTopElim (s, 1)) := by
   refine ⟨by simp [atTopElim], fun v h => hs v ?_⟩
@@ -70,13 +70,13 @@ theorem filterLeFin (hk : 2 ≤ k) (hN : ∀ v, N v < 0) {x₀ : S.X} {y₀ : �
     (by simpa [atTopElim] using dataInProof_3 F (fun v => (hN v).ne') i)
   have small := R.powBoundInProof_58 τ (.of_forall inlInProof_57) (by
     filter_upwards [logLePow_57 F] with i hi s using (tendstoAtTop_25 i s).trans hi)
-  obtain ⟨ρ, hint, hρ⟩ := F.rep.1.range; obtain ⟨y', hy', -, isOpenMemTarget, -⟩ := hy₀.smul (k : ℝ≥0)⁻¹
+  obtain ⟨ρ, hint, hρ⟩ := F.rep.1.range; obtain ⟨y', hy', -, argumentInProof_479, -⟩ := hy₀.smul (k : ℝ≥0)⁻¹
   have casesZero := hy₀.tendstoGtLam.2.1
   have totalDegreeEqElim : Tendsto (fun i => dist (F.mvPolynomialInProof_7 i) ((k : ℝ≥0)⁻¹ • y₀ i) / S.lam i) (R.U : Filter ℕ)
       (𝓝 (dist (S.inlConditionLeDist a (S.K Z w)).1 ((k : ℝ≥0)⁻¹ • x₀.1))) :=
     (F.rep.tendstoGtDist hy').congr_dist (squeeze_zero (fun _ => dist_nonneg) (fun i => by
       rw [Real.dist_eq, ← sub_div, abs_div, Nat.abs_cast, ← Real.dist_eq]
-      exact div_le_div_of_nonneg_right ((dist_dist_dist_le_right _ _ _).trans (isOpenMemTarget i)) (by simp))
+      exact div_le_div_of_nonneg_right ((dist_dist_dist_le_right _ _ _).trans (argumentInProof_479 i)) (by simp))
     (tendsto_const_nhds.div_atTop (TransIsBigOCeilLtAddOneTheory.tendstoGtLam_2 S) :
       Tendsto (fun i => (2 : ℝ) / S.lam i) _ _))
   refine ((UltrafilterFilterAtTopUniformOnData.primesIdentity small).depGt UltrafilterFilterAtTopUniformOnData.filterConditionGtFin).mono

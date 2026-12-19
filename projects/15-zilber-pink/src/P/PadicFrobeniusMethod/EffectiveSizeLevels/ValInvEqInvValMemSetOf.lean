@@ -102,7 +102,7 @@ theorem algebIdentity : PadicFrobenius.ToSubringCondition_2 := fun ext _ finrank
   obtain ⟨F, E, hasImpl⟩ := ext p e ε ε0 (by omega)
   obtain ⟨t, t1, realInProof_38, tendstoGtAtTop, r, sz, nn⟩ := finrankEqProd p e mvPolynomialSubring (by omega) F E hasImpl Λ ϱ B tor valuationLePow
   subst mvPolynomialSubring
-  obtain ⟨finsuppStrictBound, w1Impl, w2Impl, submoduleExpSym, submoduleInProof_20⟩ := hasImpl.base
+  obtain ⟨argumentInProof_399, w1Impl, w2Impl, submoduleExpSym, submoduleInProof_20⟩ := hasImpl.base
   have pr := E.isDiscreteValuationRingNeTop.2.2.2.2.1
   have u : ∀ c < p, IsUnit (c.factorial : E.W.toSubring) := fun c f => isRelPrimeBind E (pr.coprime_iff_not_dvd.2 fun z =>
     (pr.dvd_factorial.1 z).not_gt f).symm
@@ -113,14 +113,14 @@ theorem algebIdentity : PadicFrobenius.ToSubringCondition_2 := fun ext _ finrank
   have hEquivFinIdentity_2 := (equivFinInProof E γ).map F.subtype
   have φ := isUnitMemMaximalIdeal E.isDiscreteValuationRingNeTop.2.1
   have auxTerm : ∀ i, |e.H.wt i ⬝ᵥ e.μ| ≤ 1 := fun i => abs_le.2 (by have := e.hH.2.2 i; have := (e.s.w i).2; omega)
-  have cc : ∀ g, e.C g = (g.map E.ι).map F.subtype := fun g => Matrix.ext fun _ _ => (finsuppStrictBound _).symm
+  have cc : ∀ g, e.C g = (g.map E.ι).map F.subtype := fun g => Matrix.ext fun _ _ => (argumentInProof_399 _).symm
   obtain ⟨r1, r2, addBound⟩ := mulIdentity_117 finiteIndexInProof_23 tendstoGtAtTop
   obtain ⟨t', -, t2⟩ := Decompositions.mulEqOne_12 t1
-  have totalDegreeIffEval : ∀ j, e.DetTopCondition ϱ j → (realInProof_38⁻¹ * j.map E.ι * realInProof_38).map F.subtype = ϱ⁻¹ * e.C j * ϱ := fun j a => by
+  have argumentInProof_518 : ∀ j, e.DetTopCondition ϱ j → (realInProof_38⁻¹ * j.map E.ι * realInProof_38).map F.subtype = ϱ⁻¹ * e.C j * ϱ := fun j a => by
     rw [Matrix.map_mul, Matrix.map_mul, left_inv_eq_right_inv (oneIdentity_15 F.subtype addBound) (r.symm ▸ mulEqOne_6
       (mulIdentity_117 hEquivFinIdentity_2.d.toTwoFamGenSymData tor.1).2.1 t2), r, ← cc, ← mul_assoc, mul_assoc t', mul_assoc t', mul_assoc t', mulIdentity_144 a.2 t1,
       overEqLift (mul_eq_one_comm.1 t2)]
-  have natDegreeLeIffCoeffEqZeroCoeffEq : ∀ j, e.DetTopCondition ϱ j → realInProof_38⁻¹ * j.map E.ι * realInProof_38 ∈ T e.H ⊤ := fun j a => gMemTop_2 (equivFinInProof E γ) F.subtype ((totalDegreeIffEval j a).symm ▸ a.2)
+  have natDegreeLeIffCoeffEqZeroCoeffEq : ∀ j, e.DetTopCondition ϱ j → realInProof_38⁻¹ * j.map E.ι * realInProof_38 ∈ T e.H ⊤ := fun j a => gMemTop_2 (equivFinInProof E γ) F.subtype ((argumentInProof_518 j a).symm ▸ a.2)
   have instLogDetMax : ∀ j, e.DetTopCondition ϱ j → j ∈ G e.H Λ ⊤ := fun j a => subStrictBound (dotProductInProof E γ) E.ι (by
     have := mul_mem (mul_mem tendstoGtAtTop (Decompositions.gMembership (natDegreeLeIffCoeffEqZeroCoeffEq j a))) r1
     rwa [mul_assoc realInProof_38⁻¹, overEqLift r2, mul_assoc _ realInProof_38, r2, mul_one] at this)
@@ -132,7 +132,7 @@ theorem algebIdentity : PadicFrobenius.ToSubringCondition_2 := fun ext _ finrank
   have pp : ∀ j, e.DetTopCondition ϱ j → (∀ i, e.v.ν ((ϱ⁻¹ * e.C j * ϱ) i i - 1) < 1) → PadicFrobenius.colIdentityMemValuationSubring E.O E.v (realInProof_38⁻¹ * j.map E.ι * realInProof_38) := by
     intro j a q i i'
     obtain ⟨δ, f⟩ := tEqDiagonal (natDegreeLeIffCoeffEqZeroCoeffEq j a)
-    replace q : e.v.ν (δ i - 1 : F) < 1 := by simpa [← totalDegreeIffEval j a, f] using q i
+    replace q : e.v.ν (δ i - 1 : F) < 1 := by simpa [← argumentInProof_518 j a, f] using q i
     rw [f, ← diagonal_one, diagonal_sub, diagonal_apply]
     split_ifs
     · rw [div_eq_inv_mul, ← Units.val_inv_eq_inv_val]
@@ -149,7 +149,7 @@ theorem algebIdentity : PadicFrobenius.ToSubringCondition_2 := fun ext _ finrank
         (Finset.mem_Icc.2 ⟨d0, by omega⟩))), _, w1Impl ▸ biSupMonoComapLe le_top s3Impl, by rw [overEqLift h3, submoduleExpSym, hd]⟩,
     powMemTop hEquivFinIdentity_2 e.v.σ tor.1 (tor.2.2 _ fun a => (e.v.fr a).1) ((hd ▸ dvd_mul_right _ _ : _ ∣ d).trans b1Impl), fun N => ?_⟩
   · obtain ⟨q, hq⟩ := Nat.exists_eq_add_of_le (show c1 * B + 1 ≤ c * (B + 1) by nlinarith)
-    have := subringIff_6.1 (leAntisymmSubmoduleSystemEq (pow_mem (natCast_mem E.O.toSubring p) q) (mul_mem (subringIff_6 (M := (p : F) ^ (c1 * B) • realInProof_38).2 sz)
+    have := subringIff_6.1 (smul_mem_matrixSubring (pow_mem (natCast_mem E.O.toSubring p) q) (mul_mem (subringIff_6 (M := (p : F) ^ (c1 * B) • realInProof_38).2 sz)
       (subringIff_6 (M := (p : F) • (realInProof_38⁻¹ * h.map E.ι)).2 s1))) i j
     rw [smul_mul_smul_comm, overEqLift r2, smul_smul, ← pow_succ, ← pow_add, add_comm, ← hq] at this
     rw [← w1Impl, ← E.int, map_mul, map_pow, map_natCast]

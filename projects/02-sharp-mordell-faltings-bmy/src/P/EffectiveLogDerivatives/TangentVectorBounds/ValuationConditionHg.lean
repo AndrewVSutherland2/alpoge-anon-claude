@@ -20,18 +20,18 @@ open Fintype (card)
 theorem valuationConditionHg : LiftHeightTransferCondition_10 := by
   classical
   intro hclosedInProof_2 hMulLeExp_5 hEx G G' hL sz polynomialMvPolynomial_3 zeroRe hLE setInProof_2 hExpIdentity_3 X g J ι F _ _ _ x α hX hι hd hx0 hα
-  have hG : ValuationCondition G := hL.1
+  have hG : IsGrowthFunction G := hL.1
   obtain ⟨hXs, -, g', hg', toNatInProof_17, hswapInProof⟩ := id hX
   have hJImpl : (G' g' : ℝ) ≤ J := toNatInProof_17.1
   have hNeInProof : ¬ Exceptional (G' g) (X.z.val ∘ X.y) := fun h => hswapInProof (Or.inl h)
   have algebraMapInProof_156 : ∀ k g₀, k ≤ 96 → g ≤ g₀ → g₀ ≤ G^[k] g → X.DisjointSubgroupEquivCondition G g₀ J := fun k g₀ hk h1 h2 =>
-    hclosedInProof_2 G G' X g g₀ k J hG h1 h2 (fun b _ => (hG.powLeSize (by omega) le_rfl).trans (hL.2 b)) hX
+    hclosedInProof_2 G G' X g g₀ k J hG h1 h2 (fun b _ => (hG.iterate_mono (by omega) le_rfl).trans (hL.2 b)) hX
   have h0 : g ≤ G^[0] g := le_rfl
   have hl1Impl : G g ≤ G^[1] g := hG.powBoundInProof_4 h0
   have hl2Impl : G (G g) ≤ G^[2] g := hG.powBoundInProof_4 hl1Impl
   have realInProof_36 : G (G (G g)) ≤ G^[3] g := hG.powBoundInProof_4 hl2Impl
   have hltInProof : G (G (G (G g))) ≤ G^[4] g := hG.powBoundInProof_4 realInProof_36
-  have hDerivativeIdentity_2 : ∀ b, b ≤ G b := fun b => (hG.valuationStrictBound_2 b).le
+  have hDerivativeIdentity_2 : ∀ b, b ≤ G b := fun b => (hG.lt_apply b).le
   have h2g : 2 * g + 2 ≤ G g := by
     have h := hG.2 g
     have h' : (g + 2) ^ 2 ≤ (g + 2) ^ (g + 2) := Nat.pow_le_pow_right (by omega) (by omega)
@@ -73,12 +73,12 @@ theorem valuationConditionHg : LiftHeightTransferCondition_10 := by
     hYLeS.indep.map' (f := (algebraMap Y.K K₁).toRatAlgHom) (algebraMap Y.K K₁).injective
   let E₁ : FieldCharZeroCharZeroQuotData := ⟨K₁, Fin 0 ⊕ Fin (X.m + X.s), algebraMap Y.K K₁ ∘ Y.y, hyind⟩
   have hToNatIdentity : AlgOfSizeCondition (G^[4] g) E₁.y z :=
-    hAlgebraMapIdentity_283 _ (hG.up hl1Impl (by norm_num)) (hG.powLeSize (by norm_num) le_rfl)
+    hAlgebraMapIdentity_283 _ (hG.up hl1Impl (by norm_num)) (hG.iterate_mono (by norm_num) le_rfl)
   have hAlgebraMapMemSubfield : ∀ p e, e ≤ G^[4] g → AlgOfSize e E₁.y p → p ∈ z.A := fun p e he hp =>
     hToNatIdentity p (algOfSize hp he)
   have hxA : ∀ l, x' l ∈ z.A := fun l => hAlgebraMapMemSubfield _ _ (hG.up hl2Impl (by norm_num)) (hx' l).1
   have hSubmoduleSubfieldIdentity_2 : AlgOfSizeCondition (G^[7] g) X.y X.z :=
-    ((polynomialMvPolynomial_3 X (G^[7] g) J).1 (algebraMapInProof_156 7 _ (by norm_num) (hG.bLePow 7 g) le_rfl)).2.2.2
+    ((polynomialMvPolynomial_3 X (G^[7] g) J).1 (algebraMapInProof_156 7 _ (by norm_num) (hG.le_iterate 7 g) le_rfl)).2.2.2
   have hByIdentity_34 : ∀ p e, e ≤ G^[7] g → AlgOfSize e Y.y p → p ∈ X.z.A := fun p e he hp =>
     hSubmoduleSubfieldIdentity_2 p (algOfSize ((heightLeFinrank e p).1 hp) he)
   have hAlgOfSizeEqSize_2 : ∀ j, AlgOfSize (G g) Y.y (Y.w j) := fun j => algOfSize (hYLeS.size.2.1 j) (by omega)
@@ -90,15 +90,15 @@ theorem valuationConditionHg : LiftHeightTransferCondition_10 := by
   have hAlgOfSizeIdentity_30 : ∀ φ : Φ, AlgOfSize (G^[3] g) X.y φ := fun φ =>
     algOfSize ((heightLeFinrank _ _).1 (naturalInProof_44.2 φ φ.2)) realInProof_36
   have hAbsNormIdentity : ∀ φ : Φ, (φ : X.K) ∈ X.z.A := fun φ =>
-    hSubmoduleSubfieldIdentity_2 φ (algOfSize (hAlgOfSizeIdentity_30 φ) (hG.powLeSize (by norm_num) le_rfl))
+    hSubmoduleSubfieldIdentity_2 φ (algOfSize (hAlgOfSizeIdentity_30 φ) (hG.iterate_mono (by norm_num) le_rfl))
   have hLInProof_6 : ∀ (φ : Φ) a, Y.D a φ / φ ∈ X.z.A := fun φ a =>
     hByIdentity_34 _ _ (hG.powBoundInProof_32 4 realInProof_36) (algOfSize_20 sz hG (hSizeBoundIdentity _ (by omega)) a (naturalInProof_44.2 φ φ.2))
   have pNat_3 : X.IntermediateFieldValMaskMaskData (G^[3] g) (G (G^[3] g)) J :=
-    WronskianSimpleTheory.EtaleCoordinates.valuationConditionHk X hclosedInProof_2 polynomialMvPolynomial_3 hG (hG.bLePow 3 g) le_rfl
-      (fun b _ => (hG.powLeSize (by norm_num) le_rfl).trans (hL.2 b)) hX
+    WronskianSimpleTheory.EtaleCoordinates.valuationConditionHk X hclosedInProof_2 polynomialMvPolynomial_3 hG (hG.le_iterate 3 g) le_rfl
+      (fun b _ => (hG.iterate_mono (by norm_num) le_rfl).trans (hL.2 b)) hX
   have hfq : ∀ φ : Φ, X.z.val φ ≠ 0 := fun φ => ((polynomialMvPolynomial_3 X (G^[3] g) J).2 pNat_3 φ (hAlgOfSizeIdentity_30 φ)).1 (mvPowerSeriesConstantCoeff_4 φ φ.2)
   set E : Finset Nat.Primes := (Finset.range (N + 1)).subtype Nat.Prime
-  obtain ⟨e, hdetImpl, valuationWithZero_4⟩ := setInProof_2 X A E Φ (G^[3] g) J (algebraMapInProof_156 3 _ (by norm_num) (hG.bLePow 3 g) le_rfl)
+  obtain ⟨e, hdetImpl, valuationWithZero_4⟩ := setInProof_2 X A E Φ (G^[3] g) J (algebraMapInProof_156 3 _ (by norm_num) (hG.le_iterate 3 g) le_rfl)
     ⟨hCardIdentity_180, fun φ hφ => hAlgOfSizeIdentity_30 ⟨φ, hφ⟩⟩ mvPowerSeriesConstantCoeff_4
   have hv1 : ∀ φ : Φ, z.val (algebraMap Y.K K₁ φ) = ((X.z.val φ : ℚ) : F) := fun φ => (hvalImpl _ (hAbsNormIdentity φ)).2
   have hv2Impl : ∀ (φ : Φ) a, z.val (𝒯.D a (algebraMap Y.K K₁ φ) / algebraMap Y.K K₁ φ) =
@@ -139,7 +139,7 @@ theorem valuationConditionHg : LiftHeightTransferCondition_10 := by
     change card (Fin 0 ⊕ Fin (X.m + X.s)) ≤ _
     simp only [Fintype.card_sum, Fintype.card_fin]
     omega
-  obtain ⟨differentiableOnEqExp, htan, hspanImpl⟩ := hExpIdentity_3 E₁ (G (G g)) ι F x' D' z hIsTranscendenceBasisEqAlgebraMap hSpanGtWithLp
+  obtain ⟨argumentInProof_397, htan, hspanImpl⟩ := hExpIdentity_3 E₁ (G (G g)) ι F x' D' z hIsTranscendenceBasisEqAlgebraMap hSpanGtWithLp
     ⟨hCardinalEqCard, by omega, fun l => (hx' l).1⟩ (hAlgebraMapIdentity_283 _ (hG1Impl.trans hG2Impl) (hG.up realInProof_36 (by norm_num)))
   have hzx : z.val ∘ x' = x := funext fun l => (hx' l).2
   rw [hzx] at htan hspanImpl
@@ -163,9 +163,9 @@ theorem valuationConditionHg : LiftHeightTransferCondition_10 := by
         aeval (Sum.elim (fun j => ((X.z.val (Y.w j) : ℚ) : F)) fun _ => x l'') (pderiv (.inr ()) (f l)) *
           z.val (𝒯.D b (x' l'')) = 0 := by
     intro b l l'' hminImpl
-    set fderivEqAdd : Y.ι ⊕ Unit → F := Sum.elim (fun j => ((X.z.val (Y.w j) : ℚ) : F)) fun _ => x l''
+    set argumentInProof_470 : Y.ι ⊕ Unit → F := Sum.elim (fun j => ((X.z.val (Y.w j) : ℚ) : F)) fun _ => x l''
     let t₁ : Y.ι ⊕ Unit → K₁ := Sum.elim (fun j => algebraMap Y.K K₁ (Y.w j)) fun _ => x' l''
-    have ht₁ : ∀ i, t₁ i ∈ z.A ∧ z.val (t₁ i) = fderivEqAdd i := by
+    have ht₁ : ∀ i, t₁ i ∈ z.A ∧ z.val (t₁ i) = argumentInProof_470 i := by
       rintro (j | u)
       · exact hvalImpl _ (Y.mem.2.1 j)
       · exact ⟨hxA l'', (hx' l'').2⟩
@@ -177,7 +177,7 @@ theorem valuationConditionHg : LiftHeightTransferCondition_10 := by
       (sz.2.1 E₁ (G (G g)) (Y.ι ⊕ Unit)).1 t₁ _ htsImpl
         ⟨f l, 1, boundedDegree_18 (by omega) (boundedDegreeMvPolynomial_20 _ _), EtaleCoordinatesNumberFieldCondition.boundedDegreeMvPolynomial_2 _, by simp, by simp⟩
     have hPi := (sz.1 E₁ _ _ _ hP hP).2.2.2.1
-    have hv0Impl := CoeEtaCoeSubtypeTheory.mvPolynomialIdentity_16 z t₁ fderivEqAdd ht₁ (f l)
+    have hv0Impl := CoeEtaCoeSubtypeTheory.mvPolynomialIdentity_16 z t₁ argumentInProof_470 ht₁ (f l)
     have hzeroImpl : aeval t₁ (f l) = 0 :=
       xEqZero_10 z hv0Impl.1 (hAlgebraMapMemSubfield _ _ hltInProof hPi) (by
         rw [hv0Impl.2, (hfx l (x l'')).1, ← hminImpl]
@@ -193,9 +193,9 @@ theorem valuationConditionHg : LiftHeightTransferCondition_10 := by
       · exact ⟨hByIdentity_433 b l'', rfl⟩
     have h0 : z.val (∑ i, aeval t₁ (pderiv i (f l)) * 𝒯.D b (t₁ i)) =
         ∑ i, z.val (aeval t₁ (pderiv i (f l))) * z.val (𝒯.D b (t₁ i)) :=
-      EtaleCoordinatesNumberFieldCondition.sumIdentity_42 z _ _ (fun i => (CoeEtaCoeSubtypeTheory.mvPolynomialIdentity_16 z t₁ fderivEqAdd ht₁ _).1) fun i => (hdA i).1
+      EtaleCoordinatesNumberFieldCondition.sumIdentity_42 z _ _ (fun i => (CoeEtaCoeSubtypeTheory.mvPolynomialIdentity_16 z t₁ argumentInProof_470 ht₁ _).1) fun i => (hdA i).1
     rw [← hderImpl, EffectiveLogDerivatives.mvPolynomialMatrix.MvPolynomialCardCondition_13.valueEqZero_2] at h0
-    simp only [fun i => (CoeEtaCoeSubtypeTheory.mvPolynomialIdentity_16 z t₁ fderivEqAdd ht₁ (pderiv i (f l))).2, fun i => (hdA i).2,
+    simp only [fun i => (CoeEtaCoeSubtypeTheory.mvPolynomialIdentity_16 z t₁ argumentInProof_470 ht₁ (pderiv i (f l))).2, fun i => (hdA i).2,
       Fintype.sum_sum_type, Sum.elim_inl, Sum.elim_inr, Fintype.sum_unique, PUnit.default_eq_unit] at h0
     linear_combination -h0
   have hvImpl : ∀ (φ : F →+* F) l l', φ (x l) = x l' → ∀ b, φ (z.val (𝒯.D b (x' l))) = z.val (𝒯.D b (x' l')) := by
@@ -209,7 +209,7 @@ theorem valuationConditionHg : LiftHeightTransferCondition_10 := by
     exact hsep l _ (by rw [← hminImpl]; exact minpoly.aeval ℚ (x l'))
   have hℓ : ∀ l b, x l * z.val (𝒯.D b (x' l) / x' l) = z.val (𝒯.D b (x' l)) := by
     intro l b
-    have h := differentiableOnEqExp (.inr b) l
+    have h := argumentInProof_397 (.inr b) l
     change z.val (𝒯.D b (x' l) / x' l) = z.val (𝒯.D b (x' l)) / z.val (x' l) at h
     rw [h, (hx' l).2]
     field_simp [hx0 l]
@@ -238,7 +238,7 @@ theorem valuationConditionHg : LiftHeightTransferCondition_10 := by
     push_cast at h
     linarith
   have hAddLeFoldl := EtaleCoordinatesNumberFieldCondition.addBound_302 (J := J) (A := (N + 1) * N + 2 * N + card Φ) (g₂ := G^[3] g)
-    (by have := hG.addLeMax 3 g; omega) (by positivity) hA
+    (by have := hG.add_le_iterate 3 g; omega) (by positivity) hA
   have hENNRealGt : eNNRealLeMetric E ≤ (N + 1) * N := EtaleCoordinatesNumberFieldCondition.rangeLeAdd N
   refine ⟨X.m + X.s, hL.le (i := 1) (by simp only [Function.iterate_one]; omega) (by norm_num),
     fun a l => ∑ b, (((N : ℚ) * e a b : ℚ) : F) * z.val (𝒯.D b (x' l)), fun a => ?_, ?_, ?_, ?_⟩

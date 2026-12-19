@@ -8,7 +8,7 @@ import P.ResidueGeometry.WittVectorReduction.DisjointElimBind
 import P.ResidueGeometry.WittVectorReduction.LamAevalIdentity
 import P.ResidueGeometry.WittVectorReduction.LamHa
 import P.ResidueGeometry.WittVectorReduction.SupportToList
-import P.ResidueGeometry.WittVectorReduction.AddSubmonoidSubmoduleSubfield
+import P.ResidueGeometry.WittVectorReduction.TorPathProd
 import P.ResidueGeometry.WittVectorReduction.LimLam
 import P.ResidueGeometry.WittVectorReduction.LamInlInr
 import P.ResidueGeometry.WittVectorReduction.IsAlgClosedCharZeroConditionLemmas

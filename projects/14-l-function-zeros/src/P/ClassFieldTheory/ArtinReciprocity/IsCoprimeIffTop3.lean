@@ -5,7 +5,7 @@ import P.ClassFieldTheory.ArtinReciprocity.IsComplex
 import P.ClassFieldTheory.ArtinReciprocity.IsCoprimeIffTop2
 import P.ClassFieldTheory.ArtinReciprocity.SubgroupEqTop
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -83,4 +83,4 @@ end
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

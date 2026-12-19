@@ -68,7 +68,7 @@ theorem cardLeAdd_23 {m n D : ℕ} {I : Set (MvPolynomial (Fin m) ℚ)} {T : Fin
 
 theorem expBound_4 {X : ℝ} (hX : 1 ≤ X) (n : ℕ) :
     Real.exp (max 1 (Real.log X) / (n + 1)) ≤ 3 * X ^ (1 / (n + 1) : ℝ) := by
-  have differentiableOnEqExp : 0 ≤ Real.log X := Real.log_nonneg hX
+  have argumentInProof_397 : 0 ≤ Real.log X := Real.log_nonneg hX
   have hn : (0 : ℝ) < n + 1 := by positivity
   have hJImpl : max 1 (Real.log X) ≤ 1 + Real.log X := max_le (by linarith) (by linarith)
   have h1 : 1 / ((n : ℝ) + 1) ≤ 1 := by rw [div_le_one hn]; linarith
@@ -83,15 +83,15 @@ theorem expBound_4 {X : ℝ} (hX : 1 ≤ X) (n : ℕ) :
         linarith [Real.exp_one_lt_d9]
 
 theorem addLePow_10 {G G' : ℕ → ℕ} (hG : Lift G G') (n : ℕ) : 3 * G n ≤ G' n :=
-  hG.le (i := 3) (hG.1.mulLeMax (i := 2) ((by norm_num : 3 ≤ 1000).trans (hG.1.powBoundInProof_7 n))
+  hG.le (i := 3) (hG.1.mul_le_iterate_succ (i := 2) ((by norm_num : 3 ≤ 1000).trans (hG.1.powBoundInProof_7 n))
     (hG.1.up (i := 1) (by simp) (by norm_num))) (by norm_num)
 
 theorem addBound_476 {G G' : ℕ → ℕ} (hG : Lift G G') (n : ℕ) : G n * (n * G n + 1) ≤ G' n := by
   have h1 : G n ≤ G^[1] n := by simp
-  have h2 : n * G n ≤ G^[2] n := hG.1.mulLeMax (hG.1.bLePow 1 n) h1
+  have h2 : n * G n ≤ G^[2] n := hG.1.mul_le_iterate_succ (hG.1.le_iterate 1 n) h1
   have h3 : n * G n + 1 ≤ G^[3] n :=
-    hG.1.add_memInProof h2 ((by norm_num : 1 ≤ 1000).trans (hG.1.powBoundInProof_7 n))
-  exact hG.le (hG.1.mulLeMax (hG.1.up h1 (by norm_num)) h3) (by norm_num)
+    hG.1.add_le_iterate_succ h2 ((by norm_num : 1 ≤ 1000).trans (hG.1.powBoundInProof_7 n))
+  exact hG.le (hG.1.mul_le_iterate_succ (hG.1.up h1 (by norm_num)) h3) (by norm_num)
 
 end MvPolynomialTotalDegreeCondition_16
 
@@ -111,10 +111,10 @@ theorem oneLeRpowSubgroup (thin : MvPolynomialTotalDegreeCondition_41) (G G' : �
     have h2 : (2 : ℝ) ≤ G n := by exact_mod_cast (hG.1.addBound_4 n).trans' (by omega)
     exact key _ (by linarith)
   obtain ⟨I', h, hh, hAevalIdentity_14, consValFinOne, hzeroImpl⟩ := thin n (m + 1) I hI hdim
-  have hLogLeAbcStatement : X ≤ Real.exp (max 1 (Real.log X)) :=
+  have argumentInProof_292 : X ≤ Real.exp (max 1 (Real.log X)) :=
     (Real.exp_log (by linarith)).symm.le.trans (Real.exp_le_exp.2 (le_max_right _ _))
   rcases space n m (max 1 (Real.log X)) h I' T (by omega) (le_max_left _ _) hh hAevalIdentity_14 consValFinOne
-      (fun x hx => ⟨fun i => ((hT x hx).1 i).trans hLogLeAbcStatement, hzeroImpl x (hT x hx).2.1⟩) with
+      (fun x hx => ⟨fun i => ((hT x hx).1 i).trans argumentInProof_292, hzeroImpl x (hT x hx).2.1⟩) with
     valuationCondition_94 | ⟨p, T', hsub, hcard, hdegImpl, hparImpl⟩
   · calc (T.card : ℝ) ≤ G n * Real.exp (max 1 (Real.log X) / (n + 1)) := valuationCondition_94
       _ ≤ G n * (3 * X ^ (1 / (n + 1) : ℝ)) := mul_le_mul_of_nonneg_left (expBound_4 hX n) hG0Impl

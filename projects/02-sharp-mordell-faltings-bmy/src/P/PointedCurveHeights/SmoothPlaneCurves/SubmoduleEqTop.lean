@@ -274,7 +274,7 @@ theorem submoduleEqTop_14 (hB : IsHomogeneousEvalCondition_3) (hK : FamCardCondi
     (submoduleLeSubalgebra hP)
     (fun f hf q hq => mulMemSubalgebra hB hP hf hq)
     (fun f hf q hq => mulMemSubmodule_16 hB hP hE hf hq)
-    (fun f hf rEqZero q hq => mulMemSubmodule_15 hB hP hf rEqZero hq)
+    (fun f hf argumentInProof_438 q hq => mulMemSubmodule_15 hB hP hf argumentInProof_438 hq)
     (notLinearIndependentGenus h1)
   rw [eq_top_iff]
   intro v _

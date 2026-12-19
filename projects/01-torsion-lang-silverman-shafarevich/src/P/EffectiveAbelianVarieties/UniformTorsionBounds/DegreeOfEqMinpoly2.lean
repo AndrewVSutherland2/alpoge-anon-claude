@@ -26,7 +26,7 @@ theorem comapIffValuation_2 (e : Algebraic →+* ℂ) {k : snocLast} (r : subgro
 theorem inlIdentity {A : AbelianVariety K} {g : ℕ} (Φ : frameInProof A g) (e : Algebraic →+* ℂ) {k : snocLast} (r : subgroupRingAut k →* DualCondition K)
     (c : subgroupRingAut k →* subgroupRingAut k) (hr : MeasureSubgroupEquivCondition e r) (hc : StarRingEndContainsSpecialLinear c) (n : ℕ+) (p : idealMvPowerSeries_2 g → ZMod n)
     (hP : ∀ s : DualCondition K, (∀ x, IsCM x → s x = x) → arithmeticAction s (Φ.t n (ofAdd p)) = Φ.t n (ofAdd p)) (s : subgroupRingAut k) :
-    fractionRingAlgebraMap n ((Φ.L.comapSubmodule r).ρ (c s)) *ᵥ p = fractionRingAlgebraMap n ((Φ.L.comapSubmodule r).ρ s) *ᵥ p := by
+    fractionRingAlgebraMap n ((Φ.L.compHom r).ρ (c s)) *ᵥ p = fractionRingAlgebraMap n ((Φ.L.compHom r).ρ s) *ᵥ p := by
   have hu : ∀ x, IsCM x → ((r s)⁻¹ * r (c s)) x = x := fun x hx => by
     rw [AlgEquiv.mul_apply, comapIffValuation_2 e r c hr hc s x hx, AlgEquiv.aut_inv, AlgEquiv.symm_apply_apply]
   have h1 : fractionRingAlgebraMap n (Φ.L.ρ ((r s)⁻¹ * r (c s))) *ᵥ p = p := by
@@ -70,7 +70,7 @@ theorem TorsionPoints.P.torsionPoints_25 : TorsionPoints.ElimInrFrameCondition_5
   obtain ⟨N, inlInr, hNX, hN⟩ := ht m
   have key : ∀ P : TorsionPoints.GeometricPoint A, (∀ s : TorsionPoints.DualCondition K, (∀ x, TorsionPoints.IsCM x → s x = x) → TorsionPoints.arithmeticAction s P = P) → ∀ n : ℕ+,
       P ^ (n : ℕ) = 1 → ∃ p, Φ.t n (ofAdd p) = P ∧
-        ∀ s, TorsionPoints.fractionRingAlgebraMap n ((Φ.L.comapSubmodule r).ρ (c s)) *ᵥ p = TorsionPoints.fractionRingAlgebraMap n ((Φ.L.comapSubmodule r).ρ s) *ᵥ p := by
+        ∀ s, TorsionPoints.fractionRingAlgebraMap n ((Φ.L.compHom r).ρ (c s)) *ᵥ p = TorsionPoints.fractionRingAlgebraMap n ((Φ.L.compHom r).ρ s) *ᵥ p := by
     intro P hfix n hn
     obtain ⟨p, hp⟩ := MonoidHom.mem_range.1 (((Φ.mulEqIsOfFinOrder n).2 P).2 hn)
     have hp' : Φ.t n (ofAdd (toAdd p)) = P := by simpa using hp

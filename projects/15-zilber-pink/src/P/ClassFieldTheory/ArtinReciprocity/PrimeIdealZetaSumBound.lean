@@ -2,7 +2,7 @@ import Mathlib
 import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.ArtinReciprocity.HasSumGtIdeal
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -14,7 +14,7 @@ variable {K : Type*} [Field K] [NumberField K]
 
 theorem primeIdealZetaSumBound_2 {S T : Set (IsDedekindDomain.HeightOneSpectrum (𝓞 K))} (h : S ⊆ T) {s : ℝ} (hs : 1 < s) :
     S.primeIdealZetaSum s ≤ T.primeIdealZetaSum s := by
-  have hf := DeductionImpl.ArtinReciprocity.AlgebraMapCondition_5.summableGtIdeal K hs
+  have hf := ClassFieldTheory.ArtinReciprocity.AlgebraMapCondition_5.summableGtIdeal K hs
   have h0 : ∀ v : IsDedekindDomain.HeightOneSpectrum (𝓞 K),
       0 ≤ (Ideal.absNorm v.asIdeal : ℝ) ^ (-s) := fun v => Real.rpow_nonneg (Nat.cast_nonneg _) _
   simp only [NumberField.Set.primeIdealZetaSum]
@@ -24,7 +24,7 @@ theorem primeIdealZetaSumBound_2 {S T : Set (IsDedekindDomain.HeightOneSpectrum 
 
 theorem primeIdealZetaSumBound (S T : Set (IsDedekindDomain.HeightOneSpectrum (𝓞 K))) {s : ℝ} (hs : 1 < s) :
     (S ∪ T).primeIdealZetaSum s ≤ S.primeIdealZetaSum s + T.primeIdealZetaSum s := by
-  have hf := DeductionImpl.ArtinReciprocity.AlgebraMapCondition_5.summableGtIdeal K hs
+  have hf := ClassFieldTheory.ArtinReciprocity.AlgebraMapCondition_5.summableGtIdeal K hs
   have h0 : ∀ v : IsDedekindDomain.HeightOneSpectrum (𝓞 K),
       0 ≤ (Ideal.absNorm v.asIdeal : ℝ) ^ (-s) := fun v => Real.rpow_nonneg (Nat.cast_nonneg _) _
   simp only [NumberField.Set.primeIdealZetaSum]
@@ -41,4 +41,4 @@ end AlgebraMapCondition_5
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

@@ -146,33 +146,33 @@ theorem cardLePow_65 (CardBoxCondition : ArithmeticCondition_12) (submoduleInPro
         (T.card : ℝ) ≤ max C₁ 0 * K ^ ε * N ^ (1 / 2 : ℝ) := by
     intro N hN T hT
     have inlInr : (0 : ℝ) ≤ N := by linarith
-    choose! valuationSubringValuation hzf using fun r hr => (hT r hr).2
-    have hinj : Set.InjOn valuationSubringValuation T := by
+    choose! argumentInProof_521 hzf using fun r hr => (hT r hr).2
+    have hinj : Set.InjOn argumentInProof_521 T := by
       intro r₁ h₁ r₂ h₂ he
       rw [← (hzf r₁ h₁).2.1, ← (hzf r₂ h₂).2.1, he]
-    have hcard : (T.image valuationSubringValuation).card = T.card := Finset.card_image_of_injOn hinj
+    have hcard : (T.image argumentInProof_521).card = T.card := Finset.card_image_of_injOn hinj
     set Y : ℝ := K * N ^ A with hY
     have hHahnSeriesIdentity : 1 ≤ Y := one_le_mul_of_one_le_of_one_le hK1 (one_le_pow₀ hN)
-    have hpts : ∀ z ∈ T.image valuationSubringValuation, logHeightLeFinrank_2 z ≤ Y ∧ val G z = 0 ∧ ¬ ∃ p q : ℚ[X],
+    have hpts : ∀ z ∈ T.image argumentInProof_521, logHeightLeFinrank_2 z ≤ Y ∧ val G z = 0 ∧ ¬ ∃ p q : ℚ[X],
         (0 < p.natDegree ∨ 0 < q.natDegree) ∧ p.eval 0 = z.1 ∧ q.eval 0 = z.2 ∧
           MvPolynomial.aeval ![p, q] G = 0 := by
       intro z hz
       obtain ⟨r, hr, rfl⟩ := Finset.mem_image.mp hz
       obtain ⟨hG0Impl, hfr, hAevalIdentity_20⟩ := hzf r hr
       refine ⟨?_, hG0Impl, ?_⟩
-      · have h1 := hE (valuationSubringValuation r) hG0Impl (by rw [hfr]; exact hAevalIdentity_20)
-        have h2 : |(val f (valuationSubringValuation r) : ℝ)| ≤ N := by rw [hfr]; exact (hT r hr).1
-        have h3 : (1 + |(val f (valuationSubringValuation r) : ℝ)|) ^ A ≤ (2 * N) ^ A :=
+      · have h1 := hE (argumentInProof_521 r) hG0Impl (by rw [hfr]; exact hAevalIdentity_20)
+        have h2 : |(val f (argumentInProof_521 r) : ℝ)| ≤ N := by rw [hfr]; exact (hT r hr).1
+        have h3 : (1 + |(val f (argumentInProof_521 r) : ℝ)|) ^ A ≤ (2 * N) ^ A :=
           pow_le_pow_left₀ (by positivity) (by linarith) A
-        calc logHeightLeFinrank_2 (valuationSubringValuation r) ≤ C₀ * (1 + |(val f (valuationSubringValuation r) : ℝ)|) ^ A := h1
-          _ ≤ |C₀| * (1 + |(val f (valuationSubringValuation r) : ℝ)|) ^ A :=
+        calc logHeightLeFinrank_2 (argumentInProof_521 r) ≤ C₀ * (1 + |(val f (argumentInProof_521 r) : ℝ)|) ^ A := h1
+          _ ≤ |C₀| * (1 + |(val f (argumentInProof_521 r) : ℝ)|) ^ A :=
             mul_le_mul_of_nonneg_right (le_abs_self _) (by positivity)
           _ ≤ |C₀| * (2 * N) ^ A := mul_le_mul_of_nonneg_left h3 (abs_nonneg _)
           _ = |C₀| * 2 ^ A * N ^ A := by rw [mul_pow]; ring
           _ ≤ K * N ^ A := mul_le_mul_of_nonneg_right (le_max_right _ _) (by positivity)
       · rintro ⟨p, q, hpq, -, -, resInProof_17⟩
         exact hno ⟨p, q, hpq, resInProof_17⟩
-    have hbound := hC₁ Y hHahnSeriesIdentity (T.image valuationSubringValuation) hpts
+    have hbound := hC₁ Y hHahnSeriesIdentity (T.image argumentInProof_521) hpts
     rw [hcard] at hbound
     have hPowEqBy_91 : Y ^ ε ≤ K ^ ε * N ^ (1 / 2 : ℝ) := by
       rw [hY, Real.mul_rpow (by linarith) (by positivity), ← Real.rpow_natCast_mul inlInr]

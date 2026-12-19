@@ -47,7 +47,7 @@ private theorem lamLeMatrix_2 (m d : ℕ) : L2Filtration.IsOpposite (S.wittVecto
         conePairing u (boxSum (Finset.range d) fun l => S.co γ lam (m + 1) (isHomogeneousIdentity ι (basisVec l : VectorModPow p m))) →
       L2Filtration.PairingsCancelOnSteps (S.wittVector_4 γ ι (low p m d)) (S.spanRange_6 γ lam ι m d) u := by
   obtain ⟨hN, hF⟩ := matrixConditionSpan_2 (fun l => coneLam S ok.pf (submoduleZModSubmoduleSubfield (ι := ι) (m := m) l) lam) d
-  have c := pointSubmoduleMatrixCondition (B := FamElimInrDepNilData.cardLeMul (coordIndices (p ^ (m + 1)) ι d))
+  have c := pointSubmoduleMatrixCondition (B := RenamedBlock.ofFinset (coordIndices (p ^ (m + 1)) ι d))
     ⟨hN, subringIff_3.2 (hF.renamingZIdentity (dependsOnSubmoduleSize _))⟩ (subringIff_3.2 (rangeImageWittVector S ok.pf le_rfl))
     (wittVectorEqLam S ok.pf ok.le d)
   simp only [subringIff_3, oneSmulSubringEq] at c
@@ -74,7 +74,7 @@ private theorem wittVectorIdentity_58 (h : basisVec d ∈ C) :
   have e := rangeImageIdentity (ι := ι) (p ^ (m + 1)) d
   have sub : coordIndices (p ^ (m + 1)) ι d ⊆ coordIndices (p ^ (m + 1)) ι (d + 1) := e ▸ Finset.subset_union_left
   have hSubmoduleMatrixIdentity_8 : RenamingDisjointCondition (coordIndices (p ^ (m + 1)) ι (d + 1)) (entropyFiltration W (submoduleSize (imageInjective (p ^ (m + 1)) ι {d}))) :=
-    (subringIff_3.1 (FamElimInrDepNilData.subringTop (FamElimInrDepNilData.cardLeMul _)).1).mono (e ▸ Finset.subset_union_right)
+    (subringIff_3.1 (RenamedBlock.subringTop (RenamedBlock.ofFinset _)).1).mono (e ▸ Finset.subset_union_right)
   have hInfLeRightIdentity := rangeImageWittVector S hγ (ι := ι) (inf_le_right : C ⊓ low p m d ≤ _)
   have cbImpl := matrixConditionSpan_2 (fun l => coneLam S hγ (submoduleZModSubmoduleSubfield (ι := ι) (m := m) l) lam)
   have hLtSuccSelfIdentity := (cbImpl d).2.renamingZIdentity (dependsOnSubmoduleSize _)
@@ -115,8 +115,8 @@ theorem lamRangeImage (h : ModulesCondition N) :
     rw [S.lamEqWittVector h]
     exact ⟨(S.matrixConditionEqBot ok.pf h).1, d, rangeImageWittVector S ok.pf hd⟩
   obtain ⟨d, hd⟩ := eventually_atTop.1 h
-  obtain ⟨topInProof, topInProof_2, on⟩ := S.wittVectorLow_2 ok (ι := ι) m d
-  have s := matrixCondition_5 topInProof ⟨(S.matrixConditionEqBot ok.pf (lowInProof d)).1, _, rangeImageWittVector S ok.pf le_rfl⟩
+  obtain ⟨argumentInProof_516, topInProof_2, on⟩ := S.wittVectorLow_2 ok (ι := ι) m d
+  have s := matrixCondition_5 argumentInProof_516 ⟨(S.matrixConditionEqBot ok.pf (lowInProof d)).1, _, rangeImageWittVector S ok.pf le_rfl⟩
     ⟨topInProof_2, _, on⟩ (S.matrixConditionEqBot ok.pf (leLowIff (lowInProof d) inf_le_right)).1
     (S.wittVectorLow_3 ok (N := N ⊓ low p m d) inf_le_right) 1
   simp only [one_smul] at s
@@ -127,13 +127,13 @@ private theorem spanRangeEqZero (m d : ℕ) : S.spanRange_6 γ lam ι m d ⊞₂
   (boxMidIdentityEq _ _).trans (S.wittVectorLow_2 ok m d).1
 
 private theorem spanRangeLam_2 (h : N ≤ low p m d) :
-    RadialMetricAction.IdealIndRenameBindData (S.spanRange_6 γ lam ι m d) (S.wittVector_4 γ ι (low p m d)) (S.wittVector_4 γ ι N) :=
-  IdealIndRenameBindData.symm (((S.wittVectorLow_2 ok m d).1.sEqStep _).1 (S.wittVectorLow_3 ok h))
+    RadialMetricAction.ConePairingsCancelAt (S.spanRange_6 γ lam ι m d) (S.wittVector_4 γ ι (low p m d)) (S.wittVector_4 γ ι N) :=
+  ConePairingsCancelAt.symm (((S.wittVectorLow_2 ok m d).1.sEqStep _).1 (S.wittVectorLow_3 ok h))
 
 private theorem matrixEqBot_7 (h : N ≤ low p m d) :
     conePairing (S.wittVector_4 γ ι N) (S.spanRange_6 γ lam ι m d) = -(weightInner p γ γ * logbToAddSubgroup N ⊥) := by
   have := S.spanRangeLam_2 ok (ι := ι) h
-  rw [RadialMetricAction.IdealIndRenameBindData, matrixEqBot_2 S ok.pf ok.pf h] at this
+  rw [RadialMetricAction.ConePairingsCancelAt, matrixEqBot_2 S ok.pf ok.pf h] at this
   linarith
 
 omit ok [W.IsDense] in
@@ -159,9 +159,9 @@ private theorem lamIdentity_40 (hN : N.FG) (hC : AtTopCondition_4 C) :
   have e : N ⊓ (C ⊓ low p m d) = N ⊓ C := by
     rw [← inf_assoc, inf_eq_left.2 (inf_le_left.trans hNdImpl)]
   rw [S.lamEqWittVector hN, S.lamEqWittVector_2 ok carrierInProof_16, S.lamEqWittVector_2 ok fun l hl => le_sup_right (a := N) (carrierInProof_16 l hl),
-    S.lamEqWittVector (leLowIff hN inf_le_left), sup_inf_assoc_of_le _ hNdImpl, ← IdealIndRenameBindData.elimInProof o (par hNdImpl) (par hA),
+    S.lamEqWittVector (leLowIff hN inf_le_left), sup_inf_assoc_of_le _ hNdImpl, ← ConePairingsCancelAt.elimInProof o (par hNdImpl) (par hA),
     wittVectorIdentity_15 S ok.pf hN (leLowIff (lowInProof d) hA), e]
-  conv_rhs => rw [boxMidIdentityEq, ← IdealIndRenameBindData.elimInProof o (par (inf_le_left.trans hNdImpl)) (par (sup_le hNdImpl hA))]
+  conv_rhs => rw [boxMidIdentityEq, ← ConePairingsCancelAt.elimInProof o (par (inf_le_left.trans hNdImpl)) (par (sup_le hNdImpl hA))]
   rw [boxMidIdentityEq (S.wittVector_4 γ ι (N ⊓ C))]
 
 private theorem lamIdentity_57 {C' : subringInProof_5 p m} (hC : AtTopCondition_4 C) (hC' : AtTopCondition_4 C') :
@@ -182,17 +182,17 @@ private theorem matrixEqMul_10 (hN : N.FG) (hC : AtTopCondition_4 C) :
     conePairing (S.wittVectorLow γ lam ι N) (S.wittVectorLow γ lam ι C) = -(weightInner p γ γ * logbToAddSubgroup N C) := by
   obtain ⟨d, hNdImpl, carrierInProof_16⟩ := cMembership_6 hN hC
   have hA : C ⊓ low p m d ≤ low p m d := inf_le_right
-  rw [S.lamEqWittVector hN, S.lamEqWittVector_2 ok carrierInProof_16, IdealIndRenameBindData.matrixBound (S.spanRangeEqZero ok m d) (S.spanRangeLam_2 ok hA)
+  rw [S.lamEqWittVector hN, S.lamEqWittVector_2 ok carrierInProof_16, ConePairingsCancelAt.matrixBound (S.spanRangeEqZero ok m d) (S.spanRangeLam_2 ok hA)
       (S.spanRangeLam_2 ok hNdImpl), matrixEqMeasurePrime_2 S ok.pf hN (leLowIff (lowInProof d) hA), S.matrixEqBot_7 ok hNdImpl,
     botIdentity_24 hN C, ← inf_assoc,
     inf_eq_left.2 (inf_le_left.trans hNdImpl)]
   ring
 
 omit ok [W.IsDense] in
-private theorem matrixIdentity_934 {n n' x y : W.M.F} (o : n ⊞₂ n' = 0) (hx : IdealIndRenameBindData n n' x) (hy : IdealIndRenameBindData n n' y) :
+private theorem matrixIdentity_934 {n n' x y : W.M.F} (o : n ⊞₂ n' = 0) (hx : ConePairingsCancelAt n n' x) (hy : ConePairingsCancelAt n n' y) :
     conePairing (x ⊞₂ n) (y ⊞₂ n) = conePairing x y + conePairing x n + conePairing y n + conePairing n n := by
-  rw [IdealIndRenameBindData.matrixBound o hy (hx.box o (matrixIdentitySmul o)), matrixIdentity (x ⊞₂ n) y, IdealIndRenameBindData.matrixBound o hx hy,
-    matrixIdentity (x ⊞₂ n) n, IdealIndRenameBindData.matrixBound o hx (matrixIdentitySmul o), matrixIdentity n x, matrixIdentity y x]
+  rw [ConePairingsCancelAt.matrixBound o hy (hx.box o (matrixIdentitySmul o)), matrixIdentity (x ⊞₂ n) y, ConePairingsCancelAt.matrixBound o hx hy,
+    matrixIdentity (x ⊞₂ n) n, ConePairingsCancelAt.matrixBound o hx (matrixIdentitySmul o), matrixIdentity n x, matrixIdentity y x]
   ring
 
 private theorem matrixEqTop {C' : subringInProof_5 p m} (hC : AtTopCondition_4 C) (hC' : AtTopCondition_4 C') :

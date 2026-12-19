@@ -81,13 +81,13 @@ theorem actionGtDistBound {X : SubgroupRingAutMatrixActionData g k Γ} {σ : Γ}
     (ht : n • t ∈ X.lattice) (m : MatrixAlgCondition (X.action σ) (2 * n) t t') :
     ActionCondition_2 σ.1 (X.action σ) (fun x => distBound_4 F₁ F₂ G₁ G₂ x (existsEncArr t)) fun x => distBound_4 F₁' F₂' hScIdentity mkNegInProof x (existsEncArr t') := by
   have hn : n • (-t) ∈ X.lattice := by rw [smul_neg]; exact neg_mem ht
-  have aevalEqZero := smulNegQuotientAddGroup m
+  have argumentInProof_447 := smulNegQuotientAddGroup m
   have r : existsEncArr (-t) = -existsEncArr t := map_neg toFunMapAdd t
   have r' : existsEncArr (-t') = -existsEncArr t' := map_neg toFunMapAdd t'
   rw [distBoundEqMul_4 (q : ℝ) (existsEncArr t), distBoundEqMul_4 (q : ℝ) (existsEncArr t'), ← r, ← r']
   exact actionInProof_6 (actionInProof_6 (actionInProof_4 p₁.sumIdentity_21 p₁.conj n₀ ht m)
       (actionInProof_4 p₂.sumIdentity_21 p₂.conj n₀ ht m))
-    (actionInProof_6 (actionInProof_4 p₃.sumIdentity_21 p₃.conj n₀ hn aevalEqZero) (actionInProof_4 p₄.sumIdentity_21 p₄.conj n₀ hn aevalEqZero))
+    (actionInProof_6 (actionInProof_4 p₃.sumIdentity_21 p₃.conj n₀ hn argumentInProof_447) (actionInProof_4 p₄.sumIdentity_21 p₄.conj n₀ hn argumentInProof_447))
 
 theorem actionEqDistBound {X : SubgroupRingAutMatrixActionData g k Γ} {σ : Γ} {a a' : V (Fin g)} (h : X.ArithmeticAbelianHeightsCondition_4 σ a a') {r : ℕ} (r₀ : r ≠ 0) :
     ∃ κ : ℂ, κ ≠ 0 ∧ ∀ F₁ F₂ G₁ G₂ F₁' F₂' hScIdentity mkNegInProof (n : ℕ) (t t' : ZmultiplesCarrier (Fin g)),
@@ -117,8 +117,8 @@ theorem distBoundIdentity_21 {X : SubgroupRingAutMatrixActionData g k Γ} {σ : 
   rw [d] at hMulLeLam
   have z := fEqZero X.pNeEval (hMulLeLam.1.add (hP.1.smul (-κ))) fun t' => by
     obtain ⟨n, n₀, hn⟩ := X.nNeAddSubgroup t'
-    obtain ⟨t, m, totalDegreeIffEval⟩ := latticeMembership (X := X) σ (n := 2 * n) (by positivity) t'
-    have ht := totalDegreeIffEval n hn
+    obtain ⟨t, m, argumentInProof_518⟩ := latticeMembership (X := X) σ (n := 2 * n) (by positivity) t'
+    have ht := argumentInProof_518 n hn
     have e₁ := oneNeZeroOneSmulEq hMulLeLam c n₀ ht m
     have e₂ := hκ F₁ F₂ G₁ G₂ F₁' F₂' hScIdentity mkNegInProof n t t' p₁ p₂ p₃ p₄ n₀ ht m
     simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]

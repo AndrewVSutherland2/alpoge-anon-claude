@@ -65,7 +65,7 @@ theorem valueEqZero_11 : FinrankSubmoduleCondition := fun σ _ R t S E b n l hS 
     cases e : Nat.find ex with
     | zero => exact ⟨0, finZeroElim, finZeroElim⟩
     | succ s => simpa using Nat.find_min ex (e ▸ s.lt_succ_self)
-  have b1Impl : ContainsSpecialLinearImpl (A 1 R) := ValInvImpTheory.factorialBound b
+  have b1Impl : IsLarge (A 1 R) := ValInvImpTheory.factorialBound b
   have up : ∀ j, R ≤ A j R := fun j => K.P.rBound_3 j R
   have c0 : ∀ r, contDiffAtEqFderiv ℂ Unit ≤ r := fun r => by simp [contDiffAtEqFderiv, LstSubgroupCondition.ι]
   have c1 : contDiffAtEqFderiv ℂ (σ → ℂ) ≤ R := by simpa [contDiffAtEqFderiv, LstSubgroupCondition.ι] using n

@@ -342,7 +342,7 @@ theorem ltOfLtOfLeImPos : ArithmeticVariantsCondition_64 := by
         simp
       have hPowBound_74 : exp (-(30 * L ^ 2)) ≤ exp (-(20 * L)) := exp_le_exp.2 (by
         linarith [mul_le_mul_of_nonneg_left (by linarith : (1 : ℝ) ≤ L) hL0Impl])
-      have memComplSingletonIff : exp (-(20 * p)) ≤ exp (-(20 * L)) := exp_le_exp.2 (by linarith)
+      have argumentInProof_436 : exp (-(20 * p)) ≤ exp (-(20 * L)) := exp_le_exp.2 (by linarith)
       have h1r : 0 < 1 - r := by linarith
       have hG0Impl : 0 ≤ (1 - r)⁻¹ + r * (1 - r)⁻¹ := by positivity
       have hExpIdentity_4 : (1 - r)⁻¹ + r * (1 - r)⁻¹ ≤ 3 := by
@@ -353,7 +353,7 @@ theorem ltOfLtOfLeImPos : ArithmeticVariantsCondition_64 := by
       have hA : K * exp (-(30 * L ^ 2)) ≤ p * exp (-(20 * L)) :=
         mul_le_mul hKpImpl hPowBound_74 (exp_pos _).le hPPos.le
       have hB : K * exp (-(20 * p)) ≤ p * exp (-(20 * L)) :=
-        mul_le_mul hKpImpl memComplSingletonIff (exp_pos _).le hPPos.le
+        mul_le_mul hKpImpl argumentInProof_436 (exp_pos _).le hPPos.le
       have hpX : 0 ≤ (p : ℝ) * exp (-(20 * L)) := by positivity
       have hsum : K * exp (-(30 * L ^ 2)) * 1 + K * exp (-(20 * p)) * ((1 - r)⁻¹ + r * (1 - r)⁻¹)
           ≤ 4 * (p * exp (-(20 * L))) := by

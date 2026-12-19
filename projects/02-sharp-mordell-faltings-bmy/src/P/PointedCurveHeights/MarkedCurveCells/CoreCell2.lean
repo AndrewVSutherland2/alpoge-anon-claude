@@ -8,7 +8,7 @@ open IsLocalRing
 
 namespace Arithmetic.MilnorWood.MarkedCurves.ProofTable
 
-open Arithmetic.MilnorWood.GenusImpl (MvPolynomialPolynomialConstBallData small)
+open Arithmetic.MilnorWood.PointedCurveNormalForms (MvPolynomialPolynomialConstBallData small)
 
 variable {g n : ℕ}
 
@@ -52,7 +52,7 @@ private theorem rangeIccInProof_2 {N : ℕ} {co : Fin N → CardCarrier n} (h : 
   obtain ⟨i, rfl⟩ : p ∈ Set.range co := by rw [h]; exact hp
   exact hP i
 
-private theorem inlMemRangeIcc {p : ℕ × ℤ} (hp : p ∈ GenusImpl.rangeIccInProof g) : (Sum.inl p : CardCarrier n) ∈ rangeIccInProof g n :=
+private theorem inlMemRangeIcc {p : ℕ × ℤ} (hp : p ∈ PointedCurveNormalForms.rangeIccInProof g) : (Sum.inl p : CardCarrier n) ∈ rangeIccInProof g n :=
   Finset.inl_mem_disjSum.2 hp
 
 private theorem inrMemRangeIcc (i : Fin n) {j : ℕ} (hj : j ∈ Set.Icc 1 (4 * g + 1)) :
@@ -92,11 +92,11 @@ private theorem isUnitIff_8 {O : Type} [CommRing O] [IsLocalRing O] {M : CellDat
   · rintro ⟨l, hl⟩ K _ _ ρ
     exact ⟨l, (hl.map ρ).ne_zero⟩
 
-private theorem mIdentity_64 (cells : GenusImpl.NormalForms.TopIntSmulSubData) (freeRingFilterCondition : MetricDistPData) (hg : 0 < g) {L : Type} [Field L]
+private theorem mIdentity_64 (cells : PointedCurveNormalForms.NormalForms.TopIntSmulSubData) (freeRingFilterCondition : MetricDistPData) (hg : 0 < g) {L : Type} [Field L]
     [CharZero L] {M M' : CellData L g n} (hM : M.IsAdmissibleImpl) (hM' : M'.IsAdmissibleImpl) (hN : M.SubMatrixLowRelEqCases) (hN' : M'.SubMatrixLowRelEqCases)
     (hOrderDistinct : M.cardLeDistBound = M'.cardLeDistBound) (prodMulDistribHprod : ∀ p ∈ rangeIccInProof g n, M.evalIdentity_2 p = M'.evalIdentity_2 p) : M = M' := by
   have hc : M.toMvPolynomialPolynomialConstBallData = M'.toMvPolynomialPolynomialConstBallData :=
-    GenusImpl.CellHeightBounds.CoeffTruncLTOfLeCoeffTruncLTOfLtTheory.cIdentity_11 cells.rootIff.genusInProof cells.rootIff.relation hg hM.1 hM'.1 hN hN'
+    PointedCurveNormalForms.CellHeightBounds.CoeffTruncLTOfLeCoeffTruncLTOfLtTheory.cIdentity_11 cells.rootIff.genusInProof cells.rootIff.relation hg hM.1 hM'.1 hN hN'
       hOrderDistinct fun p hp => prodMulDistribHprod (Sum.inl p) (inlMemRangeIcc hp)
   refine mIdentity_46 hc (funext fun i => ?_)
   obtain ⟨-, hpts⟩ := freeRingFilterCondition L g M.toMvPolynomialPolynomialConstBallData hM.1
@@ -120,7 +120,7 @@ private theorem injectiveRingHom {R R' : Type} [CommRing R] [CommRing R'] {ρ : 
     exact hρ (congrArg (fun E : MvPolynomialPolynomialConstBallData R' g => (E.f j).coeff n) h)
   rw [hS, hf]
 
-private theorem cellsRootIff_2 (cells : GenusImpl.NormalForms.TopIntSmulSubData) {R R' : Type} [CommRing R] [CommRing R'] (ρ : R →+* R')
+private theorem cellsRootIff_2 (cells : PointedCurveNormalForms.NormalForms.TopIntSmulSubData) {R R' : Type} [CommRing R] [CommRing R'] (ρ : R →+* R')
     (hg : 0 < g) {C : MvPolynomialPolynomialConstBallData R g} (hs : IsUnit (small g : R)) (hC : C.IsAdmissibleImpl) {S : Finset ℕ} {b : Fin (2 * g) → R}
     {D : MvPolynomialPolynomialConstBallData R g} (h : C.SmoothMatrixMembershipCondition S b D) : (C.map ρ).SmoothMatrixMembershipCondition S (ρ ∘ b) (D.map ρ) := by
   obtain ⟨hst, hN, hj⟩ := h
@@ -129,7 +129,7 @@ private theorem cellsRootIff_2 (cells : GenusImpl.NormalForms.TopIntSmulSubData)
   rw [(hmapImpl R' ρ).2.1]
   exact hj.map ρ
 
-private theorem cellsAlgebraicClosure (cells : GenusImpl.NormalForms.TopIntSmulSubData) {L : Type} [Field L] (hg : 0 < g)
+private theorem cellsAlgebraicClosure (cells : PointedCurveNormalForms.NormalForms.TopIntSmulSubData) {L : Type} [Field L] (hg : 0 < g)
     (hs : IsUnit (small g : L)) {C : MvPolynomialPolynomialConstBallData L g} (hC : C.IsAdmissibleImpl) : {D : MvPolynomialPolynomialConstBallData L g | ∃ S b, C.SmoothMatrixMembershipCondition S b D}.Finite := by
   obtain ⟨T, hT⟩ := cells.extensionsInProof_6 L (AlgebraicClosure L) g C hg hs hC
   obtain ⟨r, C', hslImpl⟩ := hT ⊤ fun x _ => Algebra.mem_top
@@ -147,7 +147,7 @@ private theorem cellsAlgebraicClosure (cells : GenusImpl.NormalForms.TopIntSmulS
   obtain ⟨a, ha⟩ := hslImpl.2 (AlgebraicClosure L) σ S _ _ h
   exact ⟨a, ha.symm⟩
 
-private theorem ofFiniteImageCells (cells : GenusImpl.NormalForms.TopIntSmulSubData) (freeRingFilterCondition : MetricDistPData) {L : Type} [Field L]
+private theorem ofFiniteImageCells (cells : PointedCurveNormalForms.NormalForms.TopIntSmulSubData) (freeRingFilterCondition : MetricDistPData) {L : Type} [Field L]
     (hg : 0 < g) (hs : IsUnit (small g : L)) {M : CellData L g n} (hM : M.IsAdmissibleImpl) :
     {D : CellData L g n | ∃ S b, M.SmoothMatrixMembershipCondition S b D}.Finite := by
   refine Set.Finite.of_finite_image (f := CellData.toMvPolynomialPolynomialConstBallData) ((cellsAlgebraicClosure cells hg hs hM.1).subset ?_) ?_
@@ -165,15 +165,15 @@ private theorem ofFiniteImageCells (cells : GenusImpl.NormalForms.TopIntSmulSubD
     exact ((hpts (M.val i) (hM.2 i)).2.2.2.2.2 D₁.toMvPolynomialPolynomialConstBallData 1 Φ₁ h₁.2.1.1 hΦ₁.1).1.unique
       ⟨h₁.2.1.2 i, hΦ₁.2 i⟩ ⟨hp₂, hΦ₂.2 i⟩
 
-private theorem existsCharZeroCharZeroOfInjective_2 (cells : GenusImpl.NormalForms.TopIntSmulSubData) (freeRingFilterCondition : MetricDistPData) (tableInProof : IsAdmissibleSubsemiringDepCondition)
+private theorem existsCharZeroCharZeroOfInjective_2 (cells : PointedCurveNormalForms.NormalForms.TopIntSmulSubData) (freeRingFilterCondition : MetricDistPData) (tableInProof : IsAdmissibleSubsemiringDepCondition)
     {S₀ : Finset ℕ} {Q : Cone.System} {co : Fin Q.N → CardCarrier n} {cell : Fin Q.r → Finset ℕ} (hg : 0 < g)
-    (hD : DenMinpolyCondition g n S₀ Q co cell) {L : Type} [Field L] [CharZero L] {M : CellData L g n} (hM : M.IsFormImpl S₀)
+    (hD : DenMinpolyCondition g n S₀ Q co cell) {L : Type} [Field L] [CharZero L] {M : CellData L g n} (hM : M.IsNormalForm S₀)
     (hspImpl : Q.LowOrbitRangeActionData (M.evalIdentity_2 ∘ co)) {L' : Type} [Field L'] (ρ : L →+* L') {S : Finset ℕ} {b : Fin (2 * g) → L'}
     {D : CellData L' g n} (h : (M.map ρ).SmoothMatrixMembershipCondition S b D) :
     ∃ D' : CellData L g n, (∃ S' b', M.SmoothMatrixMembershipCondition S' b' D') ∧ D = D'.map ρ := by
   have : CharZero L' := charZero_of_injective_ringHom ρ.injective
   obtain ⟨-, -, -, -, -, hWittVectorEqToRingHom, -⟩ := cells.rootIff.genusInProof L g M.toMvPolynomialPolynomialConstBallData hM.1.1
-  have hLamEqBy_12 : (M.map ρ).IsFormImpl S₀ :=
+  have hLamEqBy_12 : (M.map ρ).IsNormalForm S₀ :=
     ⟨⟨(hWittVectorEqToRingHom L' ρ).1, fun j w hw => by show ρ (M.c j w) = 0; rw [hM.1.2.1 j w hw, map_zero],
       (hWittVectorEqToRingHom L' ρ).2.2.1 hM.1.2.2.1, hM.1.2.2.2⟩, ((tableInProof L g n M hg hM.2).2.2.2.2.2.2 L' ρ).1⟩
   have hDv : D.IsAdmissibleImpl := h.2.1

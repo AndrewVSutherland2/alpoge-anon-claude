@@ -34,7 +34,7 @@ theorem isIntegralInProof_101 (h : ∀ i, IsIntegral (m'.A V ⊤) (Φ (m.z i))) 
 
 theorem idealMemAdjoin (normedFieldEqNorm : cardOnePoint) (le : SubringSubCondition) : IsOfFinAddOrderLinearIndependent := by
   intro T m m' V p s g Φ ⟨⟨_, G, G', _⟩, ⟨b, _⟩, _⟩ int f hf H x I τ ⟨h, ⟨c, hc, u⟩, t⟩ h' μ
-  obtain ⟨Θ, θ⟩ := polynomialMvPolynomial T m V p G c hc I (hNeInProof u).2
+  obtain ⟨Θ, θ⟩ := polynomialMvPolynomial T m V p G c hc I (prodMemF_ne_zero_of_valuation_eq_one u).2
   obtain ⟨N, g₀, e, -⟩ := θ.reg f μ
   obtain ⟨j, hj⟩ := ((normedFieldEqNorm T m' V p G').2.1 (Φ.symm g₀)).1
   obtain ⟨M, hM⟩ := ((normedFieldEqNorm T m' V p G').2.1 _).2.2 (isIntegralInProof_101 int (arithmeticMemR G c I))
@@ -46,14 +46,14 @@ theorem idealMemAdjoin (normedFieldEqNorm : cardOnePoint) (le : SubringSubCondit
           exact small q (u'.int (isIntegralInProof_101 int (mul_mem (m.aevalMemDegree V c) (topMembership G I)))))))) j) (u'.int hj)
         simp only [map_mul, map_pow, map_natCast, div_pow, ← mul_assoc, pow_mul] at this ⊢
         rwa [div_mul_cancel₀ _ (pow_ne_zero j (Nat.cast_ne_zero.2 G.1.ne_zero))] at this
-      obtain ⟨v, submoduleInProof_37, logLeNatAbs⟩ := H (bkImpl Φ.symm w') ((wIdentity_22 (Φ := Φ.symm) (w := w')).symm ▸ u')
+      obtain ⟨v, submoduleInProof_37, argumentInProof_481⟩ := H (bkImpl Φ.symm w') ((wIdentity_22 (Φ := Φ.symm) (w := w')).symm ▸ u')
         ⟨_, (le1Impl (iffIffValuation.2 (u'.int (int _)))).eq_of_not_lt (mt valuationIff_17.1 q)⟩
       rw [← iffIffValuation, map_mul, ← e]
-      generalize bkImpl Φ.symm w' = w at v submoduleInProof_37 logLeNatAbs
+      generalize bkImpl Φ.symm w' = w at v submoduleInProof_37 argumentInProof_481
       have hw := fun n => (v ⟨_, pow_mem (arithmeticMemR G c I) n⟩).1
-      obtain ⟨K, π, ⟨⟨d, q⟩, logLeNatAbs⟩, submoduleZMod_8⟩ := le.1 T V p _ G.1 (inrLeValuation G) (submoduleGt_36 (le.2 T m V p G _ (comapMembership_3 (m' := m') g) (zzImpl m' Φ) (by
-        rintro _ ⟨i, rfl⟩ γ q; exact subEqZeroMatrixMembershipEq b q (m'.fMembership_2 i)) (Set.finite_range _)) logLeNatAbs) 1 _ _ fun _ => hf
-      refine mul_mem (hw _) (mul_mem (hw _) (mvPolynomialIffMatrix d (q w v).1 θ.c0 (θ.cs π) (fun ν y y1Impl y2 => ?_) logLeNatAbs μ _ (submoduleZMod_8 0) submoduleInProof_37))
+      obtain ⟨K, π, ⟨⟨d, q⟩, argumentInProof_481⟩, submoduleZMod_8⟩ := le.1 T V p _ G.1 (inrLeValuation G) (submoduleGt_36 (le.2 T m V p G _ (comapMembership_3 (m' := m') g) (zzImpl m' Φ) (by
+        rintro _ ⟨i, rfl⟩ γ q; exact subEqZeroMatrixMembershipEq b q (m'.fMembership_2 i)) (Set.finite_range _)) argumentInProof_481) 1 _ _ fun _ => hf
+      refine mul_mem (hw _) (mul_mem (hw _) (mvPolynomialIffMatrix d (q w v).1 θ.c0 (θ.cs π) (fun ν y y1Impl y2 => ?_) argumentInProof_481 μ _ (submoduleZMod_8 0) submoduleInProof_37))
       have uniformPointsSucc : ∀ ν (a : m.A V ⊤), coeff ν (Θ (T.ι a.1)) ∈ w := fun ν a => by
         obtain ⟨N, g, e, q⟩ := θ.reg a ν
         exact aInProof (a := T.ι (prodMemF m c I ^ N)) (by
@@ -66,7 +66,7 @@ theorem idealMemAdjoin (normedFieldEqNorm : cardOnePoint) (le : SubringSubCondit
         have := coeffIdentity_21 θ.c0 w.toSubring hValuePos_28 ih fun ν _ => uniformPointsSucc ν a'
         rw [b2Impl] at this
         exact aInProof (v.mvPolynomialIdentity b1Impl) (sub_sub_cancel _ (T.ι a'.1 * _) ▸ sub_mem (sub_mem (uniformPointsSucc ν a) (mul_mem y2 (uniformPointsSucc ν a'))) this))
-  rw [RingHom.coe_coe, ← b, Φ.apply_symm_apply, map_mul, ← coeffIdentity_91 G hc (hNeInProof u).1 θ t _ _ _ _ e, ← mul_assoc] at this
+  rw [RingHom.coe_coe, ← b, Φ.apply_symm_apply, map_mul, ← coeffIdentity_91 G hc (prodMemF_ne_zero_of_valuation_eq_one u).1 θ t _ _ _ _ e, ← mul_assoc] at this
   exact aInProof (by simp [u]) this
 
 end PureShimura.IntegralExpansions.P

@@ -51,11 +51,11 @@ private theorem cardLeG_2 (hX : X.OrderReductionHypotheses g) : Fintype.card (γ
   simp only [Fintype.card_sum, Fintype.card_fin]
   omega
 
-private theorem algOfSize_22 (hG : ValuationCondition G) {i j : ℕ} (hij : i ≤ j) {x : K}
+private theorem algOfSize_22 (hG : IsGrowthFunction G) {i j : ℕ} (hij : i ≤ j) {x : K}
     (h : AlgOfSize (G^[i] g) X.v x) : AlgOfSize (G^[j] g) X.v x :=
-  AlgOfSize.mono (hG.powLeSize hij le_rfl) h
+  AlgOfSize.mono (hG.iterate_mono hij le_rfl) h
 
-private theorem algOfSize_57 (hG : ValuationCondition G) (hX : X.OrderReductionHypotheses g) (k : ℕ) (i : γ ⊕ Fin (r + 1)) :
+private theorem algOfSize_57 (hG : IsGrowthFunction G) (hX : X.OrderReductionHypotheses g) (k : ℕ) (i : γ ⊕ Fin (r + 1)) :
     AlgOfSize (G^[k] g) X.v (X.W i) :=
   algOfSize_22 hG (Nat.zero_le k) (hX.size i)
 
@@ -77,11 +77,11 @@ private theorem algOfSize_55 (hL : SizeCalculus.ModelCondition G) (hX : X.OrderR
   rw [Function.iterate_succ_apply']
   exact ⟨h1, h2, h4⟩
 
-private theorem algOfSizeDet_3 (hG : ValuationCondition G) (hL : SizeCalculus.ModelCondition G) (hX : X.OrderReductionHypotheses g) {ι : Type} [Fintype ι]
+private theorem algOfSizeDet_3 (hG : IsGrowthFunction G) (hL : SizeCalculus.ModelCondition G) (hX : X.OrderReductionHypotheses g) {ι : Type} [Fintype ι]
     [DecidableEq ι] {k : ℕ} (M : Matrix ι ι K) (hc : Fintype.card ι ≤ g)
     (hM : ∀ i j, AlgOfSize (G^[k] g) X.v (M i j)) : AlgOfSize (G^[k + 1] g) X.v M.det := by
   rw [Function.iterate_succ_apply']
-  exact (hL.2.1 (indepInProof_4 hX) _ ι).2 M (hc.trans (hG.bLePow k g)) hM
+  exact (hL.2.1 (indepInProof_4 hX) _ ι).2 M (hc.trans (hG.le_iterate k g)) hM
 
 private theorem algOfSize_105 (hL : SizeCalculus.ModelCondition G) (hX : X.OrderReductionHypotheses g) {ι : Type} {k : ℕ} (w : ι → K) {x : K}
     (hw : ∀ l, AlgOfSize (G^[k] g) X.v (w l)) (hx : QuotOfSize (G^[k] g) w x) :
@@ -89,10 +89,10 @@ private theorem algOfSize_105 (hL : SizeCalculus.ModelCondition G) (hX : X.Order
   rw [Function.iterate_succ_apply']
   exact (hL.2.1 (indepInProof_4 hX) _ ι).1 w x hw hx
 
-private theorem algOfSize_42 (hG : ValuationCondition G) (hL : SizeCalculus.ModelCondition G) (hX : X.OrderReductionHypotheses g) (D : Derivation ℚ K K)
+private theorem algOfSize_42 (hG : IsGrowthFunction G) (hL : SizeCalculus.ModelCondition G) (hX : X.OrderReductionHypotheses g) (D : Derivation ℚ K K)
     (hD : ∀ a, D (X.v a) = 0 ∨ D (X.v a) = 1) {k : ℕ} (hk : 1 ≤ k) {x : K}
     (hx : AlgOfSize (G^[k] g) X.v x) : AlgOfSize (G^[k + 1] g) X.v (D x) := by
-  have hg : g ≤ G^[k] g := hG.bLePow k g
+  have hg : g ≤ G^[k] g := hG.le_iterate k g
   have hfam : (indepInProof_4 hX).FamImpl (G^[k] g) fun a => D ((indepInProof_4 hX).y a) :=
     ⟨(cardLeG hX).trans hg, (cardLeG hX).trans hg,
       fun a => algOfSize_22 hG hk (algOfSize_18 hL hX (hD a))⟩
@@ -114,14 +114,14 @@ private theorem inrIdentityEq (hX : X.OrderReductionHypotheses g) {aevalEqPolyno
   · rw [hderImpl.2 t]
     exact inrIdentity_34 hX t c
 
-private theorem algOfSizeEffectiveForm (hG : ValuationCondition G) (hL : SizeCalculus.ModelCondition G) (hX : X.OrderReductionHypotheses g) (b l : Fin (r + 1)) :
+private theorem algOfSizeEffectiveForm (hG : IsGrowthFunction G) (hL : SizeCalculus.ModelCondition G) (hX : X.OrderReductionHypotheses g) (b l : Fin (r + 1)) :
     AlgOfSize (G^[2] g) X.v (X.matrixIdentity_3 b l) := by
   have hb : AlgOfSize (G^[1] g) X.v (X.W (.inr b))⁻¹ :=
     (algOfSize_55 hL hX (algOfSize_57 hG hX 0 (.inr b)) (algOfSize_57 hG hX 0 (.inr b))).2.2
   rw [matrixIdentity_3, div_eq_mul_inv]
   exact (algOfSize_55 hL hX (algOfSize_57 hG hX 1 (.inr l)) hb).2.1
 
-private theorem algOfSizeSizeZMod (hG : ValuationCondition G) (hL : SizeCalculus.ModelCondition G) (hX : X.OrderReductionHypotheses g) (b : Fin (r + 1))
+private theorem algOfSizeSizeZMod (hG : IsGrowthFunction G) (hL : SizeCalculus.ModelCondition G) (hX : X.OrderReductionHypotheses g) (b : Fin (r + 1))
     (ε : Fin (r + 1) → Bool) (l : Fin (r + 1)) : AlgOfSize (G^[3] g) X.v (X.sizeZMod b ε l) := by
   have h1 : AlgOfSize (G^[2] g) X.v 1 :=
     algOfSize_22 hG (show 1 ≤ 2 by norm_num) (algOfSize_18 hL hX (Or.inr rfl))
@@ -130,14 +130,14 @@ private theorem algOfSizeSizeZMod (hG : ValuationCondition G) (hL : SizeCalculus
   · exact (algOfSize_55 hL hX h1 (algOfSizeEffectiveForm hG hL hX b l)).1
   · exact algOfSize_22 hG (show 2 ≤ 3 by norm_num) (algOfSizeEffectiveForm hG hL hX b l)
 
-private theorem algOfSizeFieldIdentity (hG : ValuationCondition G) (hL : SizeCalculus.ModelCondition G) (hX : X.OrderReductionHypotheses g) (b : Fin (r + 1))
+private theorem algOfSizeFieldIdentity (hG : IsGrowthFunction G) (hL : SizeCalculus.ModelCondition G) (hX : X.OrderReductionHypotheses g) (b : Fin (r + 1))
     (ε : Fin (r + 1) → Bool) (φ : X.T → Fin (r + 1)) (a : X.U ⊕ X.T) :
     AlgOfSize (G^[3] g) X.v (X.fieldIdentity b ε φ a) := by
   rcases a with j | t
   · exact algOfSize_57 hG hX 3 _
   · exact algOfSizeSizeZMod hG hL hX b ε _
 
-private theorem algOfSizeGtFieldIdentity (hG : ValuationCondition G) (hL : SizeCalculus.ModelCondition G) (hX : X.OrderReductionHypotheses g)
+private theorem algOfSizeGtFieldIdentity (hG : IsGrowthFunction G) (hL : SizeCalculus.ModelCondition G) (hX : X.OrderReductionHypotheses g)
     {aevalEqPolynomial : Basis (X.U ⊕ X.T) K (Derivation ℚ K K)} (hderImpl : X.NumberFieldDimCondition aevalEqPolynomial) {inst : DecidableEq (X.U ⊕ X.T)}
     (b : Fin (r + 1)) (ε : Fin (r + 1) → Bool) (φ : X.T → Fin (r + 1)) :
     AlgOfSize (G^[6] g) X.v (Arithmetic.V.matrixDet_2 (fun a => aevalEqPolynomial a) (X.fieldIdentity b ε φ)) := by
@@ -151,7 +151,7 @@ private theorem algOfSizeGtFieldIdentity (hG : ValuationCondition G) (hL : SizeC
   unfold Arithmetic.V.matrixDet_2
   exact algOfSizeDet_3 hG hL hX _ (cardLeG hX) fun a i => hNormLeX a i
 
-private theorem algOfSizeValuation (hG : ValuationCondition G) (hL : SizeCalculus.ModelCondition G) (hX : X.OrderReductionHypotheses g) (i : Fin p) (t : X.T) :
+private theorem algOfSizeValuation (hG : IsGrowthFunction G) (hL : SizeCalculus.ModelCondition G) (hX : X.OrderReductionHypotheses g) (i : Fin p) (t : X.T) :
     AlgOfSize (G^[3] g) X.v (X.valuationInProof_2 i t) := by
   have hD : ∀ l, AlgOfSize (G^[2] g) X.v (X.D t (X.submonoidEndRes l)) := fun l =>
     algOfSize_42 hG hL hX (X.D t) (inrIdentity_34 hX t) le_rfl (algOfSize_57 hG hX 1 (.inr l))
@@ -166,18 +166,18 @@ private theorem algOfSizeValuation (hG : ValuationCondition G) (hL : SizeCalculu
       fun l _ => ((hX.bounded i X.o l).rename Sum.inl).mul (boundedDegreeMvPolynomial _)
     refine (Bounded.mprInProof _ _ hb).mono ?_
     have h1 := hX.card_le
-    have h2 : g + g ≤ G^[1] g := hG.add_memInProof (i := 0) le_rfl le_rfl
-    have h3 : 1 ≤ G^[1] g := by have := hG.bLePow 1 g; omega
-    have h4 : g + g + 1 ≤ G^[2] g := hG.add_memInProof (i := 1) h2 h3
+    have h2 : g + g ≤ G^[1] g := hG.add_le_iterate_succ (i := 0) le_rfl le_rfl
+    have h3 : 1 ≤ G^[1] g := by have := hG.le_iterate 1 g; omega
+    have h4 : g + g + 1 ≤ G^[2] g := hG.add_le_iterate_succ (i := 1) h2 h3
     simp only [Finset.card_univ, Fintype.card_fin]
     omega
   · simp [valuationInProof_2, aeval_rename, map_sum]
 
-private theorem algOfSize_71 (hG : ValuationCondition G) (hL : SizeCalculus.ModelCondition G) (hX : X.OrderReductionHypotheses g) (s : Option X.T) :
+private theorem algOfSize_71 (hG : IsGrowthFunction G) (hL : SizeCalculus.ModelCondition G) (hX : X.OrderReductionHypotheses g) (s : Option X.T) :
     AlgOfSize (G^[4] g) X.v (X.f s) :=
   algOfSizeDet_3 hG hL hX _ (cardLeG_3 hX) fun t t' => algOfSizeValuation hG hL hX _ _
 
-private theorem algOfSize_36 (hG : ValuationCondition G) (hL : SizeCalculus.ModelCondition G) (hX : X.OrderReductionHypotheses g)
+private theorem algOfSize_36 (hG : IsGrowthFunction G) (hL : SizeCalculus.ModelCondition G) (hX : X.OrderReductionHypotheses g)
     (b : Fin (Fintype.card (γ ⊕ Fin (r + 1)) + 1)) : AlgOfSize (G^[1] g) X.v (X.imLmEqReLm b) := by
   induction b using Fin.cases with
   | zero => exact algOfSize_18 hL hX (Or.inr (by simp [GPointConditionCondition.cardInProof_20]))
@@ -189,12 +189,12 @@ private theorem algOfSize_36 (hG : ValuationCondition G) (hL : SizeCalculus.Mode
     · exact algOfSize_18 hL hX (Or.inr rfl)
     · exact algOfSize_57 hG hX 1 _
 
-private theorem quotOfSize_19 (hG : ValuationCondition G) (hL : SizeCalculus.ModelCondition G) (hX : X.OrderReductionHypotheses g) {k : ℕ} (hk : 1 ≤ k) {x : K}
+private theorem quotOfSize_19 (hG : IsGrowthFunction G) (hL : SizeCalculus.ModelCondition G) (hX : X.OrderReductionHypotheses g) {k : ℕ} (hk : 1 ≤ k) {x : K}
     (hx : AlgOfSize (G^[k] g) X.v x) : QuotOfSize (G^[k + 1] g) X.imLmEqReLm x := by
-  have hlt : g < G^[1] g := hG.valuationStrictBound_2 g
-  have hPowEqOneLePow_4 : G^[1] g ≤ G^[k] g := hG.powLeSize hk le_rfl
+  have hlt : g < G^[1] g := hG.lt_apply g
+  have hPowEqOneLePow_4 : G^[1] g ≤ G^[k] g := hG.iterate_mono hk le_rfl
   have hfam : (indepInProof_4 hX).FamImpl (G^[k] g) X.imLmEqReLm :=
-    ⟨(cardLeG hX).trans (hG.bLePow k g), by have := cardLeG_2 hX; simp only [Fintype.card_fin]; omega,
+    ⟨(cardLeG hX).trans (hG.le_iterate k g), by have := cardLeG_2 hX; simp only [Fintype.card_fin]; omega,
       fun b => algOfSize_22 hG hk (algOfSize_36 hG hL hX b)⟩
   have htop : IntermediateField.adjoin ℚ (Set.range X.imLmEqReLm) = ⊤ :=
     (GPointConditionCondition.intermediateFieldEqGen X.W).trans hX.genEqAdjoin
@@ -221,22 +221,22 @@ private theorem algOfSize_100 {τ τ' : Type} (e : τ ≃ τ') {y : τ → K} {x
     rw [aeval_rename, hc]
     exact hH
 
-private theorem cardLePow_73 (hG : ValuationCondition G) (hX : X.OrderReductionHypotheses g) : Fintype.card X.CorollariesLogCotangentCarrier_3 ≤ G^[3] g := by
+private theorem cardLePow_73 (hG : IsGrowthFunction G) (hX : X.OrderReductionHypotheses g) : Fintype.card X.CorollariesLogCotangentCarrier_3 ≤ G^[3] g := by
   have h1 := hX.card_le
   have hT : X.T.card ≤ r + 1 := by simpa using Finset.card_le_univ X.T
   have hg : 1 ≤ g := by omega
   have hr : r + 1 ≤ g := by omega
-  have hgg : g ^ g ≤ G^[1] g := hG.derivIdealSheafIterate_pow_le (i := 0) le_rfl le_rfl
+  have hgg : g ^ g ≤ G^[1] g := hG.pow_le_iterate_succ (i := 0) le_rfl le_rfl
   have hpowImpl : (r + 1) ^ X.T.card ≤ G^[1] g :=
     (Nat.pow_le_pow_left hr _).trans ((Nat.pow_le_pow_right hg (hT.trans hr)).trans hgg)
   have h2g : 2 ^ g ≤ G^[1] g := hG.powLeExp (i := 0) le_rfl
   have htwo : 2 ^ (r + 1) ≤ G^[1] g := (Nat.pow_le_pow_right (by norm_num) hr).trans h2g
-  have hprodImpl : 2 ^ (r + 1) * (r + 1) ^ X.T.card ≤ G^[2] g := hG.mulLeMax htwo hpowImpl
-  have hr2Impl : r + 1 ≤ G^[2] g := hr.trans (hG.bLePow 2 g)
+  have hprodImpl : 2 ^ (r + 1) * (r + 1) ^ X.T.card ≤ G^[2] g := hG.mul_le_iterate_succ htwo hpowImpl
+  have hr2Impl : r + 1 ≤ G^[2] g := hr.trans (hG.le_iterate 2 g)
   have hc : Fintype.card X.CorollariesLogCotangentCarrier_3 = (r + 1) * (2 ^ (r + 1) * (r + 1) ^ X.T.card) := by
     simp [CorollariesLogCotangentCarrier_3, Fintype.card_prod, Fintype.card_fun, Fintype.card_bool, Fintype.card_coe]
   rw [hc]
-  exact hG.mulLeMax hr2Impl hprodImpl
+  exact hG.mul_le_iterate_succ hr2Impl hprodImpl
 
 private theorem univLeCard_26 {α ι₁ ι₂ ι₃ ι₄ : Type} [Fintype ι₁] [Fintype ι₂] [Fintype ι₃] [Fintype ι₄]
     {inst : DecidableEq α} (f₁ : ι₁ → α) (f₂ : ι₂ → α) (f₃ : ι₃ → α) (f₄ : ι₄ → α) (e : α) :
@@ -257,19 +257,19 @@ private theorem univLeCard_26 {α ι₁ ι₂ ι₃ ι₄ : Type} [Fintype ι₁
 
 end Helpers
 
-variable {G : ℕ → ℕ} (hG : ValuationCondition G) (hL : SizeCalculus.ModelCondition G) (hX : X.OrderReductionHypotheses g)
+variable {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hL : SizeCalculus.ModelCondition G) (hX : X.OrderReductionHypotheses g)
   {aevalEqPolynomial : Basis (X.U ⊕ X.T) K (Derivation ℚ K K)} (hderImpl : X.NumberFieldDimCondition aevalEqPolynomial)
 include hG hL hX hderImpl
 
 theorem cardInProof_87 : Field.FormsNcardCondition (cardInProof G g) X.v (X.aevalMatrixDependent aevalEqPolynomial) := by
-  have hOrderBound : ∀ {k}, k ≤ 40 → G^[k] g ≤ cardInProof G g := fun hk => hG.powLeSize hk le_rfl
+  have hOrderBound : ∀ {k}, k ≤ 40 → G^[k] g ≤ cardInProof G g := fun hk => hG.iterate_mono hk le_rfl
   refine And.intro ?_ fun x hx => AlgOfSize.mono (hOrderBound (show 6 ≤ 40 by norm_num)) ?_
   · have hF := cardLePow_73 hG hX
     have hV := cardLeG_2 hX
     have hT := cardLeG_3 hX
-    have hg3 : g + 1 ≤ G^[3] g := by have : g < G^[1] g := hG.valuationStrictBound_2 g; have := hG.powLeSize (show 1 ≤ 3 by norm_num) (le_refl g); omega
+    have hg3 : g + 1 ≤ G^[3] g := by have : g < G^[1] g := hG.lt_apply g; have := hG.iterate_mono (show 1 ≤ 3 by norm_num) (le_refl g); omega
     have h5 : 5 ≤ G^[3] g := le_trans (by norm_num) (hG.up (hG.powBoundInProof_7 g) (show 2 ≤ 3 by norm_num))
-    have hm : 5 * G^[3] g ≤ G^[4] g := hG.mulLeMax h5 le_rfl
+    have hm : 5 * G^[3] g ≤ G^[4] g := hG.mul_le_iterate_succ h5 le_rfl
     have hc : (X.aevalMatrixDependent aevalEqPolynomial).card ≤ Fintype.card (γ ⊕ Fin (r + 1)) + Fintype.card (γ ⊕ Fin (r + 1)) +
         Fintype.card X.CorollariesLogCotangentCarrier_3 + Fintype.card (Option X.T) + 1 := univLeCard_26 X.W (fun i => (X.W i)⁻¹)
       (fun β : X.CorollariesLogCotangentCarrier_3 => Arithmetic.V.matrixDet_2 (fun a => aevalEqPolynomial a) (X.fieldIdentity β.1 β.2.1 β.2.2)) X.f (X.f none)⁻¹
@@ -289,17 +289,17 @@ theorem cardInProof_87 : Field.FormsNcardCondition (cardInProof G g) X.v (X.aeva
 
 theorem quotOfSizeCard_8 (b : Fin (r + 1)) (ε : Fin (r + 1) → Bool) (φ : X.T → Fin (r + 1))
     (i : Fin (X.evalEqZero hX aevalEqPolynomial).n) : QuotOfSize (cardInProof G g) (X.evalEqZero hX aevalEqPolynomial).x (X.botTop hX aevalEqPolynomial b ε φ i) :=
-  QuotOfSize.mono (hG.powLeSize (show 4 ≤ 40 by norm_num) le_rfl)
+  QuotOfSize.mono (hG.iterate_mono (show 4 ≤ 40 by norm_num) le_rfl)
     (quotOfSize_19 hG hL hX (show 1 ≤ 3 by norm_num) (algOfSizeFieldIdentity hG hL hX b ε φ _))
 
 theorem indexInProof : AlgebraicIndependentAlgOfSize (cardInProof G g) (X.evalEqZero hX aevalEqPolynomial) (X.cardInProof_19 hX aevalEqPolynomial) := by
   have hx : (X.evalEqZero hX aevalEqPolynomial).x ∘ X.cardInProof_19 hX aevalEqPolynomial = X.v ∘ (Fintype.equivFin (X.U ⊕ X.T)).symm :=
     funext fun i => indexIdentity_4 hX _
-  have hCardEqLeRfl : G^[1] g ≤ cardInProof G g := hG.powLeSize (show 1 ≤ 40 by norm_num) le_rfl
+  have hCardEqLeRfl : G^[1] g ≤ cardInProof G g := hG.iterate_mono (show 1 ≤ 40 by norm_num) le_rfl
   refine And.intro ?_ (And.intro ?_ (And.intro (fun b => ?_) fun _ => boundedDegreeMvPolynomial_2 _))
   · show Fintype.card (γ ⊕ Fin (r + 1)) + 1 ≤ cardInProof G g
     have := cardLeG_2 hX
-    have : g < G^[1] g := hG.valuationStrictBound_2 g
+    have : g < G^[1] g := hG.lt_apply g
     omega
   · rw [hx]
     exact hX.indep.comp _ (Fintype.equivFin _).symm.injective
@@ -310,7 +310,7 @@ theorem quotOfSizeCard_9 (i : Fin ((X.evalEqZero hX aevalEqPolynomial).n + 1)) :
     QuotOfSize (cardInProof G g) (X.evalEqZero hX aevalEqPolynomial).x (X.specialisesLeLogHeight hX aevalEqPolynomial i / X.specialisesLeLogHeight hX aevalEqPolynomial 0) := by
   have h0 : X.specialisesLeLogHeight hX aevalEqPolynomial 0 = 1 := by simp [specialisesLeLogHeight]
   rw [h0, div_one]
-  refine QuotOfSize.mono (hG.powLeSize (show 7 ≤ 40 by norm_num) le_rfl)
+  refine QuotOfSize.mono (hG.iterate_mono (show 7 ≤ 40 by norm_num) le_rfl)
     (quotOfSize_19 hG hL hX (show 1 ≤ 6 by norm_num) ?_)
   induction i using Fin.cases with
   | zero => exact algOfSize_22 hG (show 1 ≤ 6 by norm_num) (algOfSize_18 hL hX (Or.inr h0))
@@ -325,6 +325,6 @@ theorem quotOfSizeCard_9 (i : Fin ((X.evalEqZero hX aevalEqPolynomial).n + 1)) :
       exact (algOfSize_55 hL hX (algOfSize_22 hG (show 4 ≤ 5 by norm_num) (algOfSize_71 hG hL hX (some s))) hi).2.1
 
 theorem cardBound_147 : Fintype.card X.CorollariesLogCotangentCarrier_3 ≤ cardInProof G g :=
-  (cardLePow_73 hG hX).trans (hG.powLeSize (show 3 ≤ 40 by norm_num) le_rfl)
+  (cardLePow_73 hG hX).trans (hG.iterate_mono (show 3 ≤ 40 by norm_num) le_rfl)
 
 end Corollaries.LogCotangent.FramesCondition_2.MvPolynomialDenCondition

@@ -12,9 +12,9 @@ noncomputable section
 
 open scoped NNReal NumberField
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.CurToNNRealTheory.PowAbsReprSumSelfTheory_2
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.CurToNNRealTheory.PowAbsReprSumSelfTheory_2
 
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.CurToNNRealTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.CurToNNRealTheory
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -59,8 +59,8 @@ theorem reprLeAlgebraMap_4 (w : PairMemDomUpperData L) {q : ℕ} [NeZero q] (u :
 
 variable {w : PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {c : ℕ} {σ₀ : Type} [Fintype σ₀] [DecidableEq σ₀]
   {carrierInProof_13 carrierInProof_14 : Type} [Fintype carrierInProof_13] [DecidableEq carrierInProof_13] [Fintype carrierInProof_14] [DecidableEq carrierInProof_14] {N : ℕ} [NeZero N]
-  {AlgebraicNumbersImpl : σ₀ ⊕ Unit → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)] {C : Type} [Fintype C] [DecidableEq C] {p : valuationSubringInProof L}
-  (D : DataImpl w sc g c σ₀ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl C p)
+  {argumentInProof_130 : σ₀ ⊕ Unit → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)] {C : Type} [Fintype C] [DecidableEq C] {p : valuationSubringInProof L}
+  (D : DataImpl w sc g c σ₀ carrierInProof_13 carrierInProof_14 N argumentInProof_130 C p)
 
 theorem aMemT (v : C) :
     eventProbability (fun o => w.submoduleInProof_5 1 (D.submoduleZMod_4 v) o ≠ w.submoduleInProof_5 1 D.divisorsImage.X o + D.ul v * w.submoduleInProof_5 1 D.Y o) ≤ (sc.T ^ 901)⁻¹ := by
@@ -86,7 +86,7 @@ theorem aMemT (v : C) :
         _ ≤ |w.algebraMapInProof| ^ 10 := pow_le_pow_right₀ h (by norm_num)
         _ = w.algebraMapInProof ^ 10 := by rw [pow_abs, abs_of_nonneg (by positivity)]
         _ ≤ sc.T := hAlgebraMapLeT
-  set q : ℕ := AlgebraicNumbersImpl (.inr D.divisorsImage.j) with hq
+  set q : ℕ := argumentInProof_130 (.inr D.divisorsImage.j) with hq
   set r : ℝ := w.algebraMapInProof ^ 2 * Fintype.card w.D * sc.T ^ 62 * q with hr
   have hr0 : 0 ≤ r := by positivity
   have hB : ∀ o, univSup_2 (w.linearIndependentMemSubmodule 1) (u * w.submoduleInProof_5 1 (D.divisorsImage.U (.inr D.divisorsImage.j)) o) ≤ ⌈r⌉₊ := by
@@ -132,4 +132,4 @@ theorem aMemT (v : C) :
     _ = q * sc.T ^ c := by ring
     _ ≤ N := hN
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.CurToNNRealTheory.PowAbsReprSumSelfTheory_2
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.CurToNNRealTheory.PowAbsReprSumSelfTheory_2

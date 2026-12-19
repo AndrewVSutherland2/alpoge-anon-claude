@@ -214,13 +214,13 @@ theorem dualLiftInProof_4 : ArithmeticCondition_449 := by
   let x : Fin t → Fin s → M := fun a j => D'' a (algebraMap K M (ξ j)) / algebraMap K M (ξ j)
   have hxB : ∀ a j, ValuationStrictCondition O (O.valuation (τ a) ≠ 1) (D'' a) (algebraMap K M (ξ j)) :=
     fun a j => dInProof_3 a _ (Finset.mem_image_of_mem _ (Finset.mem_univ j))
-  have hValueNeZero_17 : ∀ j, ξ j ≠ 0 := hξ.1.ne_zero
+  have argumentInProof_430 : ∀ j, ξ j ≠ 0 := hξ.1.ne_zero
   have hHbasis_5 : ∀ j k, E j (ξ k) = if j = k then ξ k else 0 := by
     intro j k
     have h := hE.2 j k
     split_ifs at h ⊢ with hjk
-    · exact (div_eq_one_iff_eq (hValueNeZero_17 k)).1 h
-    · exact (div_eq_zero_iff.1 h).resolve_right (hValueNeZero_17 k)
+    · exact (div_eq_one_iff_eq (argumentInProof_430 k)).1 h
+    · exact (div_eq_zero_iff.1 h).resolve_right (argumentInProof_430 k)
   have hDerivationEqSum : ∀ (f : Fin s → Derivation ℚ K M) (y : K), (∑ j, f j) y = ∑ j, f j y := fun f y => by
     rw [← Derivation.coeFnAddMonoidHom_apply, map_sum, Finset.sum_apply]
     rfl
@@ -243,7 +243,7 @@ theorem dualLiftInProof_4 : ArithmeticCondition_449 := by
     · intro k
       rw [happ]
       simp only [hHbasis_5, apply_ite, map_zero, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true, x]
-      rw [div_mul_cancel₀ _ ((map_ne_zero _).2 (hValueNeZero_17 k)), sub_self]
+      rw [div_mul_cancel₀ _ ((map_ne_zero _).2 (argumentInProof_430 k)), sub_self]
   let C : Matrix (Fin s) (Fin t) M := Matrix.of fun j i => algebraMap K M (E j (finiteIndexInProof_31 i) / finiteIndexInProof_31 i)
   have hXC : Matrix.of x * C = 1 := by
     ext a i
@@ -283,9 +283,9 @@ theorem dualLiftInProof_4 : ArithmeticCondition_449 := by
     have h := hUnivGtGood q finiteIndexInProof_31 (hq.1 (Finset.mem_singleton_self _)) toFilterInProof B₁
     have hle := oneLeSize_4 (σ q) h1 h2 hc₁ h3 hq.2.2.2
     by_contra hn
-    exact h ⟨hle, fun hμ hValueEqZero_25 => Or.inr fun a => by
+    exact h ⟨hle, fun hμ argumentInProof_424 => Or.inr fun a => by
       by_contra ha
-      exact hn ⟨hμ, hValueEqZero_25, a, ha⟩⟩
+      exact hn ⟨hμ, argumentInProof_424, a, ha⟩⟩
   have hμ1 : ∀ᶠ q in U.toFilter, (σ q).μ = 1 := hbig.mono fun q h => h.1
   have hValuationIdentity_72 : ∀ j, O.valuation (algebraMap K M (ξ j)) = 1 := by
     intro j

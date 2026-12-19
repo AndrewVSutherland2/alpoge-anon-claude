@@ -14,7 +14,7 @@ open ArithmeticProofFramework.ZerosVariant
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.GeneralPositionImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ProjectiveLinePointBounds
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction IsCompleteCAT0 BinaryForms ZeroFreeHalfPlane.Cone ZeroFreeHalfPlane.ToNNRealZeroKPosTheory ZeroFreeHalfPlane.AeOfAllMinLtIffTheory
 
 variable {p : ℕ} [Fact p.Prime]
@@ -149,7 +149,7 @@ theorem submoduleSizeLog (W : ResidueGaussianGeometry p) {n : ℕ} {I₀ : Finse
   have hτ' : 0 ≤ 4 * τ₀ + 2 * eventProbability (fun o => submoduleSize I₀ o ∉ TwoFamGenSymData) := by
     have := AbsSubLeExpectEqSumDivCardTheory.valueNonneg_6 (fun o => submoduleSize I₀ o ∉ TwoFamGenSymData)
     linarith
-  have differentiableOnEqExp : ∀ k : ℕ, k ≤ Fintype.card ((m : I₀) → Fin (CoordinateAlphabet.size (m : MixedAlphabetIndex))) →
+  have argumentInProof_397 : ∀ k : ℕ, k ≤ Fintype.card ((m : I₀) → Fin (CoordinateAlphabet.size (m : MixedAlphabetIndex))) →
       Real.log k ≤ Real.log (Fintype.card ((m : I₀) → Fin (CoordinateAlphabet.size (m : MixedAlphabetIndex)))) + 2 := by
     intro k hk
     have h0Impl : 0 ≤ Real.log (Fintype.card ((m : I₀) → Fin (CoordinateAlphabet.size (m : MixedAlphabetIndex)))) :=
@@ -170,7 +170,7 @@ theorem submoduleSizeLog (W : ResidueGaussianGeometry p) {n : ℕ} {I₀ : Finse
   have hMulEqInvMulCancel : ∀ f : ((m : I₀) → Fin (CoordinateAlphabet.size (m : MixedAlphabetIndex))) → ℤ,
       Real.log (Finset.univ.image f).card ≤
         Real.log (Fintype.card ((m : I₀) → Fin (CoordinateAlphabet.size (m : MixedAlphabetIndex)))) + 2 :=
-    fun f => differentiableOnEqExp _ (Finset.card_image_le.trans (by rw [Finset.card_univ]))
+    fun f => argumentInProof_397 _ (Finset.card_image_le.trans (by rw [Finset.card_univ]))
   refine ⟨{
     ρ := ρ'
     E₁ := fun o => zMod_45 p n (submoduleZMod_135 o + (v : ZMod (p ^ n)) * submoduleZMod_136 o) (Z o).1
@@ -189,7 +189,7 @@ theorem submoduleSizeLog (W : ResidueGaussianGeometry p) {n : ℕ} {I₀ : Finse
       (show Loc (pairVariables (fun o => zMod_45 p n (submoduleZMod_135 o + (v : ZMod (p ^ n)) * submoduleZMod_136 o) (Z o).1) fun o => (Z o).2.1) from AbsSubLeExpectEqSumDivCardTheory.locGt hMinGt_2.1 (AbsSubLeExpectEqSumDivCardTheory.locGtC ()) fun t _ => (zMod_45 p n t.1.1.1 t.1.2.1, t.1.2.2.1))
       dec (Function.invFun dec) (Finset.univ.image ℓ) Finset.univ
       (fun o => Finset.mem_image_of_mem ℓ (Finset.mem_univ _)) (fun _ => Finset.mem_univ _) hτ'
-      (key _ ?_) (key _ ?_) (hMulEqInvMulCancel ℓ) (differentiableOnEqExp _ (by rw [Finset.card_univ]; exact hcard2))
+      (key _ ?_) (key _ ?_) (hMulEqInvMulCancel ℓ) (argumentInProof_397 _ (by rw [Finset.card_univ]; exact hcard2))
     · intro o hA hB hG hNeInProof
       apply hNeInProof
       rw [hℓ _ hG, ← hZModEqSubmoduleSize o hA hB]
@@ -205,7 +205,7 @@ theorem submoduleSizeLog (W : ResidueGaussianGeometry p) {n : ℕ} {I₀ : Finse
         (p : ZMod (p ^ (n + 1))) * zMod_45 p n t.1.1.2 t.2, t.1.2.2.2))
       dec (Function.invFun dec) (Finset.univ.image hMap_8) Finset.univ
       (fun o => Finset.mem_image_of_mem hMap_8 (Finset.mem_univ _)) (fun _ => Finset.mem_univ _) hτ'
-      (key _ ?_) (key _ ?_) (hMulEqInvMulCancel hMap_8) (differentiableOnEqExp _ (by rw [Finset.card_univ]; exact hcard2))
+      (key _ ?_) (key _ ?_) (hMulEqInvMulCancel hMap_8) (argumentInProof_397 _ (by rw [Finset.card_univ]; exact hcard2))
     all_goals
       intro o hA hB hG
       have hm : (p : ZMod (p ^ (n + 1))) * zMod_45 p n (submoduleZMod_136 o) (e o) =
@@ -226,7 +226,7 @@ theorem submoduleSizeLog (W : ResidueGaussianGeometry p) {n : ℕ} {I₀ : Finse
         AbsSubLeExpectEqSumDivCardTheory.locGt hMinGt_2.1 toNNRealInProof_27.1 fun t e' => (zMod_45 p n t.1.1.1 t.1.2.1, e'.2, t.1.2.2.1, t.1.2.2.2))
       (Function.invFunOn φ TwoFamGenSymData) φ Finset.univ Finset.univ
       (fun _ => Finset.mem_univ _) (fun _ => Finset.mem_univ _) hτ'
-      (key _ ?_) (key _ ?_) (differentiableOnEqExp _ (by rw [Finset.card_univ])) (differentiableOnEqExp _ (by rw [Finset.card_univ]; exact hc))
+      (key _ ?_) (key _ ?_) (argumentInProof_397 _ (by rw [Finset.card_univ])) (argumentInProof_397 _ (by rw [Finset.card_univ]; exact hc))
     · intro o hA hB hG hNeInProof
       apply hNeInProof
       have hx := hZModEqSubmoduleSize o hA hB
@@ -237,4 +237,4 @@ theorem submoduleSizeLog (W : ResidueGaussianGeometry p) {n : ℕ} {I₀ : Finse
     · intro o hA hB hG hNeInProof
       exact hNeInProof (hZModEqSubmoduleSize o hA hB)
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.GeneralPositionImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ProjectiveLinePointBounds

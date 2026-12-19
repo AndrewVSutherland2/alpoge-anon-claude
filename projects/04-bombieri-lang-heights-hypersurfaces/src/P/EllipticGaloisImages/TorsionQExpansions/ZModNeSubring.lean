@@ -91,7 +91,7 @@ theorem zModNeSubring (hS : SubringMulActionCondition) (hJImpl : CorollariesCond
   have h2 : HasSumPowerSeriesCondition p B (fun _ => c) (PowerSeries.X ^ B * PowerSeries.C c) := by
     have H := (powerSeriesGt p c).powerSeries_6 B
     rwa [zero_add] at H
-  have heq := h1.isomorphicImpl hp h2
+  have heq := h1.unique hp h2
   rw [hFG] at heq
   have hcoefImpl := congrArg (PowerSeries.coeff R) heq
   rw [PowerSeries.coeff_X_pow_mul', PowerSeries.coeff_X_pow_mul', PowerSeries.coeff_C] at hcoefImpl

@@ -28,8 +28,8 @@ theorem distIdentity_139 {X Y : Type*} [MetricSpace X] [RadialMetricAction X] [M
 
 theorem PairMemDomUpperData.matrixEqCone_12 (P : Nat.Primes) (h7 : 7 ≤ (P : ℕ)) {n : ℕ} {a b : ℕ → ℝ → ℝ≥0} (ha : MeasurableCondition n a)
     (hb : MeasurableCondition n b) {E : MixedSampleSpace → ZMod ((P : ℕ) ^ n)} (hE : IsUniformLocal E) :
-    conePairing (w.coneImpl P n a E) (w.coneImpl P n b E) = Cone.cardEqT P n a b := by
-  unfold PairMemDomUpperData.coneImpl
+    conePairing (w.localDigitFiltration P n a E) (w.localDigitFiltration P n b E) = Cone.cardEqT P n a b := by
+  unfold PairMemDomUpperData.localDigitFiltration
   rw [dif_pos h7, dif_pos h7, ((w.core P).isometryDistEqEq_2 _ _).1]
   exact Cone.matrixIdentity_47 (w.sys P h7) ha hb hE
 
@@ -77,8 +77,8 @@ theorem coneIdentity_61 {p : ℕ} [Fact p.Prime] (hW : IooCondition) {lo : ℝ} 
 
 theorem PairMemDomUpperData.matrixNonneg_46 (P : Nat.Primes) {n : ℕ} {a : ℕ → ℝ → ℝ≥0} (ha : MeasurableCondition n a)
     {E : MixedSampleSpace → ZMod ((P : ℕ) ^ n)} (hE : IsUniformLocal E) {Γ : Type} {Z : MixedSampleSpace → Γ} (hZImpl : Loc Z) :
-    0 ≤ conePairing (w.coneImpl P n a E) (entropyFiltration (w.A.res P) Z) := by
-  unfold PairMemDomUpperData.coneImpl
+    0 ≤ conePairing (w.localDigitFiltration P n a E) (entropyFiltration (w.A.res P) Z) := by
+  unfold PairMemDomUpperData.localDigitFiltration
   split_ifs with h
   · rw [← (w.core P).rangeStepEq hZImpl, ((w.core P).isometryDistEqEq_2 _ _).1]
     exact ZeroFreeHalfPlane.Cone.valuePos_11 (w.sys P h) ha hE ((submoduleMatrix_3 hZImpl).impMono hZImpl)
@@ -88,25 +88,25 @@ theorem PairMemDomUpperData.matrixBound_39 (P : Nat.Primes) (h7 : 7 ≤ (P : ℕ
     {a b : ℕ → ℝ → ℝ≥0} (ha : MeasurableCondition n a) (hb : MeasurableCondition n b) (hsa : ∀ m μ, a m μ ≠ 0 → 1 < μ ∧ μ < lo)
     (hsbImpl : ∀ m μ, b m μ ≠ 0 → 1 < μ ∧ μ < lo) {E : MixedSampleSpace → ZMod ((P : ℕ) ^ n)} (hE : IsUniformLocal E) {Γ : Type}
     {Z : MixedSampleSpace → Γ} (hZImpl : Loc Z) :
-    rangeIoi n b a ≤ conePairing (w.coneImpl P n b E) (w.coneImpl P n a E ⊞₂ entropyFiltration (w.A.res P) Z) := by
-  have h1 := ZeroSmulMetricSpaceTheory.matrixBound (w.coneImpl P n b E) (w.coneImpl P n a E) (entropyFiltration (w.A.res P) Z)
+    rangeIoi n b a ≤ conePairing (w.localDigitFiltration P n b E) (w.localDigitFiltration P n a E ⊞₂ entropyFiltration (w.A.res P) Z) := by
+  have h1 := ZeroSmulMetricSpaceTheory.matrixBound (w.localDigitFiltration P n b E) (w.localDigitFiltration P n a E) (entropyFiltration (w.A.res P) Z)
   have h2 := w.matrixNonneg_46 P hb hE hZImpl
-  have h3 : conePairing (w.coneImpl P n b E) (w.coneImpl P n a E) = rangeIoi n b a := by
-    rw [w.matrixEqCone_12 P h7 hb ha hE, coneIdentity_61 w.fueterPolyaConjectureStatement hlo hsbImpl hsa]
+  have h3 : conePairing (w.localDigitFiltration P n b E) (w.localDigitFiltration P n a E) = rangeIoi n b a := by
+    rw [w.matrixEqCone_12 P h7 hb ha hE, coneIdentity_61 w.window_spec hlo hsbImpl hsa]
   linarith
 
 theorem PairMemDomUpperData.distLeAdd_11 (P : Nat.Primes) (h7 : 7 ≤ (P : ℕ)) {n : ℕ} {a : ℕ → ℝ → ℝ≥0}
     (ha : MeasurableCondition n a) (ha1Impl : ∀ m μ, a m μ ≤ 1) {Δ : Type} {Z : MixedSampleSpace → Δ} (hZImpl : Loc Z)
     (κ : Δ → ZMod ((P : ℕ) ^ n)) {E E' : MixedSampleSpace → ZMod ((P : ℕ) ^ n)} (hE : IsUniformLocal E) (hEZ : Indep E Z)
     (hEImpl : IsUniformLocal E') (hAddGt_2 : IsUniformLocal fun ω => E ω + κ (Z ω)) :
-    dist (w.coneImpl P n a E ⊞₂ entropyFiltration (w.A.res P) Z) (w.coneImpl P n a E' ⊞₂ entropyFiltration (w.A.res P) Z) ≤
+    dist (w.localDigitFiltration P n a E ⊞₂ entropyFiltration (w.A.res P) Z) (w.localDigitFiltration P n a E' ⊞₂ entropyFiltration (w.A.res P) Z) ≤
       4 * √(H fun ω => E ω + κ (Z ω) - E' ω) := by
   have := (w.core P).dense
   have hs := Cone.spanRangeIdentity_3 (w.sys P h7) κ ha (ϱ := 1) (fun μ _ => ha1Impl 0 μ) hE hEZ
   simp only [one_smul] at hs
   have hm := Cone.distLeMul_5 (w.sys P h7) ha (ϱ := 1) (fun μ _ => ha1Impl 0 μ) hAddGt_2 hEImpl
   simp only [NNReal.coe_one, mul_one] at hm
-  unfold PairMemDomUpperData.coneImpl
+  unfold PairMemDomUpperData.localDigitFiltration
   rw [dif_pos h7, dif_pos h7, ← (w.core P).rangeStepEq hZImpl, ← (w.core P).coneIdentityMatrixEq, ← (w.core P).coneIdentityMatrixEq, ← hs]
   have hd : dist ((w.core P).evalEqZero_2 (spanRange (w.sys P h7) n a (fun ω => E ω + κ (Z ω)) ⊞₂ entropyFiltration (w.core P).W' Z))
       ((w.core P).evalEqZero_2 (spanRange (w.sys P h7) n a E' ⊞₂ entropyFiltration (w.core P).W' Z)) =

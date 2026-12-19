@@ -3,7 +3,7 @@ import P.EffectiveAbelianVarieties.CanonicalHeightBasics.ExistsEqCiSupOfFiniteTr
 set_option autoImplicit false
 
 open CanonicalHeights Matrix in
-theorem CanonicalHeights.P.matrixMembership (canonicalHeights_6 : CanonicalHeights.FactorialAckCondition) (hk : CanonicalHeights.YPairCondition) (logLeNatAbs : CanonicalHeights.LogCondition_5) (spanBound : CanonicalHeights.ValuationSubringVolumeCondition) (mvPolynomialIffValuation : CanonicalHeights.ValuationSubringComapCondition) : CanonicalHeights.FinrankValuationConditionCondition := by
+theorem CanonicalHeights.P.matrixMembership (canonicalHeights_6 : CanonicalHeights.FactorialAckCondition) (hk : CanonicalHeights.YPairCondition) (argumentInProof_481 : CanonicalHeights.LogCondition_5) (spanBound : CanonicalHeights.ValuationSubringVolumeCondition) (mvPolynomialIffValuation : CanonicalHeights.ValuationSubringComapCondition) : CanonicalHeights.FinrankValuationConditionCondition := by
   intro ι T D _ _ _ k R β x ξ τ m L G e
   let ε : (Fin (2 + 2) → ι) ≃ (Fin 2 → ι) × (Fin 2 → ι) := (Fin.appendEquiv 2 2).symm
   let F : Matrix (ι × ι) (Fin 4 → ι) Q := fun q w => L q (ε w)
@@ -36,7 +36,7 @@ theorem CanonicalHeights.P.matrixMembership (canonicalHeights_6 : CanonicalHeigh
     have p : 0 < C := by omega
     refine le_trans ?_ (((Nat.pow_le_pow_right p ((show 2 ≤ C by omega).trans (Nat.le_self_pow (pow_pos p _).ne' C))).trans (Nat.self_le_factorial _)).trans c2)
     nlinarith
-  have h1 := logLeNatAbs _ _ _ (ackMembership fun _ : Unit => Δ⁻¹) (co F G) (optionEquivLeftEqZero 0 (x 0)) Δ 1 C C hAevalGt (fun z => one_ne_zero (congrFun z none)) (fun z => one_ne_zero (congrFun z default)) (by omega) fun v => by
+  have h1 := argumentInProof_481 _ _ _ (ackMembership fun _ : Unit => Δ⁻¹) (co F G) (optionEquivLeftEqZero 0 (x 0)) Δ 1 C C hAevalGt (fun z => one_ne_zero (congrFun z none)) (fun z => one_ne_zero (congrFun z default)) (by omega) fun v => by
     have n1 : 1 ≤ dNotMemAdjoin v (co F G) := v.map_one.ge.trans (Finite.le_ciSup (fun o => v (co F G o)) none)
     have w1Impl : 1 ≤ wt v C := by
       unfold wt

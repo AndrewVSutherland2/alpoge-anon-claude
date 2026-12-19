@@ -7,7 +7,7 @@ public import Mathlib.NumberTheory.NumberField.Discriminant.Different
 
 @[expose] public section
 
-namespace ArtinLSeries.GalIsDedekindDomainTheory.PadicAlgClCondition_2.ExpandCondition
+namespace ArtinLSeries.LogEulerProduct.PadicAlgClCondition_2.ExpandCondition
 
 open NumberField IsDedekindDomain
 
@@ -69,4 +69,4 @@ theorem powIff_21 {p : ℕ} (hp : p.Prime) (hd : ¬ (p : ℤ) ∣ discr M) {Q : 
     rw [map_div₀, hc, hc, AlgEquiv.one_apply]
   exact mul_inv_eq_one.mp hτ1
 
-end ArtinLSeries.GalIsDedekindDomainTheory.PadicAlgClCondition_2.ExpandCondition
+end ArtinLSeries.LogEulerProduct.PadicAlgClCondition_2.ExpandCondition

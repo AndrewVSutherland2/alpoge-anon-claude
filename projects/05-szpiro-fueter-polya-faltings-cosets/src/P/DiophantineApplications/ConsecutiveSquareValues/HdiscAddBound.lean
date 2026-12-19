@@ -52,13 +52,13 @@ private theorem normLeMahlerMeasure {q : ℂ[X]} (hlc : 1 ≤ ‖q.leadingCoeff�
 private theorem addBound_505 {G G' : ℕ → ℕ} (hL : Lift G G') (r : ℕ) :
     (r + 1) * (3 * G r + 1) ≤ G' r := by
   have h := hL.1
-  have h₁ : r + 1 ≤ G^[1] r := h.valuationStrictBound_2 r
+  have h₁ : r + 1 ≤ G^[1] r := h.lt_apply r
   have hB : G r ≤ G^[1] r := le_rfl
   have h₃ : 3 ≤ G^[2] r := le_trans (by norm_num) (h.powBoundInProof_7 r)
-  have h₄ : 3 * G r ≤ G^[3] r := h.mulLeMax h₃ (h.up hB (by norm_num))
+  have h₄ : 3 * G r ≤ G^[3] r := h.mul_le_iterate_succ h₃ (h.up hB (by norm_num))
   have h₅ : 3 * G r + 1 ≤ G^[4] r :=
-    h.add_memInProof h₄ (h.up (le_trans (by norm_num) (h.powBoundInProof_7 r)) (by norm_num))
-  exact hL.le (h.mulLeMax (h.up h₁ (by norm_num)) h₅) (by norm_num)
+    h.add_le_iterate_succ h₄ (h.up (le_trans (by norm_num) (h.powBoundInProof_7 r)) (by norm_num))
+  exact hL.le (h.mul_le_iterate_succ (h.up h₁ (by norm_num)) h₅) (by norm_num)
 
 theorem hdiscAddBound : LiftCondition_129 := by
   intro G G' hL hM r p c hp hd1Impl hdr hdisc hc hcrImpl hrunImpl

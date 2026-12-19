@@ -89,7 +89,7 @@ def matrixInProof_16 : Prop := (∀ k, e.toRingHomSubtype (u k) = u k) ∧
   idealEqFinrank τ * e.P₀ = e.P₀ * diagonal fun j => submoduleInProof_37 e.toLoc (subMemSubmodule u (e.H₀.wt j)) * (p : ℂ) ^ (-(e.H₀.wt j ⬝ᵥ ν))
 theorem tendstoGtAtTop_2 {u : Fin e.l → e.Wˣ} (h : ∀ k, e.toRingHomSubtype (u k) = u k) : logBound_4 e.H u ∈ EvalMeasurableSetCondition e :=
   ⟨Decompositions.logBoundMemSubring u, (logBoundIdentity_3 _ _ _).trans (congrArg _ (funext fun k => Units.ext (h k)))⟩
-theorem matrixInProof_16.fin {F : Matrix (Fin e.s.N) (Fin D.n) e.W} {V ν' u' N} (w : arithmeticRoth e.H e.H₀ (padicIntDistinct e F * e.P₀) V) (i : IsUnit e.P₀) (g : matrixInProof_16 e τ ν u) (g' : matrixInProof_16 e e.δ ν' u') (m : V *ᵥ ν' = e.μ)
+theorem matrixInProof_16.fin {F : Matrix (Fin e.s.N) (Fin D.n) e.W} {V ν' u' N} (w : RespectsWeights e.H e.H₀ (padicIntDistinct e F * e.P₀) V) (i : IsUnit e.P₀) (g : matrixInProof_16 e τ ν u) (g' : matrixInProof_16 e e.δ ν' u') (m : V *ᵥ ν' = e.μ)
     (b : ∀ i, |e.H.wt i ⬝ᵥ V *ᵥ ν| ≤ (N : ℕ)) :
     ∃ t ∈ EvalMeasurableSetCondition e, (p : ℂ) ^ (2 * N) • (padicIntDistinct e F * idealEqFinrank (τ * e.δ ^ N)) = padicIntDistinct e (t * sumSubDistribSubEqAddNegGt p e.H e.μ N (V *ᵥ ν) e.W * F) := by
   refine ⟨_, tendstoGtAtTop_2 (u := fun k => subMemSubmodule (u * u' ^ N) (V k)) fun k => outMembership (fun k => by simp [g.1, g'.1]) _, ?_⟩
@@ -190,13 +190,13 @@ theorem existsMvPolynomialAeval (z : ∀ x, (∀ y ∈ D.X, D.ofRealIdentity_2 y
       rwa [← mul_assoc, ← map_mul, Units.inv_mul, map_one, one_mul] at this⟩
   · rw [b, mul_zero]
 end mvPolynomialInProof_2
-theorem sIdentity_78 {n N} {L : LieLattice n} (k : (isKillingDistinct L ℂ).det ≠ 0) {Q : Matrix (Fin N) (Fin n) ℂ} {S S' : Matrix (Fin n) (Fin N) ℂ} (a : Q * S = 1)
+theorem sIdentity_78 {n N} {L : LieLattice n} (k : (killingMatrix L ℂ).det ≠ 0) {Q : Matrix (Fin N) (Fin n) ℂ} {S S' : Matrix (Fin n) (Fin N) ℂ} (a : Q * S = 1)
     (a' : Q * S' = 1) (c : subalgebraInProof_5 L (S * Q)) (c' : subalgebraInProof_5 L (S' * Q)) : S = S' := by
   have := subalgebraInProof_5.aevalIff k (fun y => (c y).sub_left (c' y)) (by
     simp only [mul_sub, sub_mul, Matrix.mul_assoc, ← Matrix.mul_assoc Q, a, a', Matrix.one_mul, sub_self])
   rw [← Matrix.mul_one S, ← a', ← Matrix.mul_assoc, sub_eq_zero.1 this, Matrix.mul_assoc, a', Matrix.mul_one]
 theorem injectiveInProof_11 {a b : Type} : Function.Injective (padicIntDistinct e (a := a) (b := b)) := Matrix.map_injective (injectiveSubmodule e.toLoc)
-theorem mvPolynomialInProof_2.evalGtIdentity (s : mvPolynomialInProof_2 e) {E V} (f : frameInProof e.tosubmoduleInProof_7 D.y₀ E) (q : MatrixStdSurjectiveProjectionData e.H e.H₀ (E * e.P₀)) (w : arithmeticRoth e.H e.H₀ (E * e.P₀) V) :
+theorem mvPolynomialInProof_2.evalGtIdentity (s : mvPolynomialInProof_2 e) {E V} (f : frameInProof e.tosubmoduleInProof_7 D.y₀ E) (q : MatrixStdSurjectiveProjectionData e.H e.H₀ (E * e.P₀)) (w : RespectsWeights e.H e.H₀ (E * e.P₀) V) :
     (DenEqvCondition D D p e.δ ∧ DisjointRenamingCondition e.w D e.δ) ∧ ∃ ν u, matrixInProof_16 e e.δ ν u ∧ V *ᵥ ν = e.μ := by
   have t := e.oneLtLog.mulEqPow_2
   obtain ⟨j, k⟩ := t.1

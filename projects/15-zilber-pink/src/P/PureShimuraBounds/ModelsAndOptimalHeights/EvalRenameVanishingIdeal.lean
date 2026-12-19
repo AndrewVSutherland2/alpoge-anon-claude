@@ -10,7 +10,7 @@ namespace PureShimuraBounds.RelIndexSepTheory.EvalSubmoduleCondition
 open PureShimura MvPolynomial NeIffEvalMvPolynomialTheory PureShimuraBounds.AlgebraicNumbersMatrixIntermediate PureShimuraBounds.K ValInvImpTheory
 variable {σ τ : Type} [Fintype σ] [Fintype τ] {N : ℕ}
 
-theorem qBound_2 (b : ContainsSpecialLinearImpl N) (c : Fintype.card τ ≤ N) (c' : Fintype.card σ ≤ N) {P : σ → MvPolynomial τ ℂ} (p : ∀ i, matrixInProof_9 N (P i))
+theorem qBound_2 (b : IsLarge N) (c : Fintype.card τ ≤ N) (c' : Fintype.card σ ≤ N) {P : σ → MvPolynomial τ ℂ} (p : ∀ i, matrixInProof_9 N (P i))
     {H : MvPolynomial σ ℂ} (h : matrixInProof_9 N H) : ∃ Q, matrixInProof_9 (A 1 N) Q ∧ ∀ x, eval x Q = eval (matrixInProof_44 P x) H := by
   obtain ⟨Q, q1Impl, q2Impl⟩ := (ForAllDataInProof.mNePolynomial ℂ _ _ N b ((Q.H.cardIdentity_17 _).trans_le c) ((Q.H.cardIdentity_17 _).trans_le c')).2.2.2.2.1 _ _ _ (SubgroupEqDivIffTheory.VanishingIdealEvalRenameTheory.addSubmonoidMatrix p)
     (SubgroupEqDivIffTheory.VanishingIdealEvalRenameTheory.addSubmonoidMatrix (a := fun _ : Unit => H) fun _ => h) ((), ())

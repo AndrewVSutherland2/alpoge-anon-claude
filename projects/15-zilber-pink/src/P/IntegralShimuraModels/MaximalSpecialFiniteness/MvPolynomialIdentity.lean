@@ -40,7 +40,7 @@ theorem mvPolynomialIdentity_8 (f3Impl : AdelicGaloisAction.hscalarImpl) (topSub
     simpa [one_apply] using congrArg (Int.cast : ℤ → ℂ) (z x y)⟩
   have finrankEqProd : ∀ S c, c ∈ S → ((m.Γ ⊓ J ν S c).subgroupOf m.Γ).Normal := fun S c h =>
     ⟨fun a b g => ⟨(g * a * g⁻¹).2, mulMembership_19 h (ΓK S g.2) b.2⟩⟩
-  have subalgebraInProof_15 : ∀ {p} {v : valuationSubringInProof p} {g}, (isKillingDistinct D.L ℂ).det⁻¹ ∈ v.V → ColDetAbsoluteValueColData v.V.toSubring (idealEqFinrank (o.mat g)) → g ∈ K ν v.V.toSubring :=
+  have subalgebraInProof_15 : ∀ {p} {v : valuationSubringInProof p} {g}, (killingMatrix D.L ℂ).det⁻¹ ∈ v.V → ColDetAbsoluteValueColData v.V.toSubring (idealEqFinrank (o.mat g)) → g ∈ K ν v.V.toSubring :=
     fun k h => ⟨nu _ ▸ h, by rw [nu, auxTerm]; exact detIdentity_3 k (hk _) h⟩
   let Z : Subgroup T.G := ⟨⟨⟨{g | Commute (o.mat g) (isAlgebraicIff ρ.ω)}, fun a b => by simpa using Commute.mul_left a b⟩, by simp⟩,
     fun {g} a => show Commute _ _ from auxTerm g ▸ completionEqU (hk g) a⟩

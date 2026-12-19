@@ -41,7 +41,7 @@ theorem matrixBound_174 {Γ : Type} [Fintype Γ] {k : ℕ} {ν : Fin k → ℤ} 
   have hlinImpl : ∀ v, D.natDegreeNeEval v (BinaryForms.homogeneousCoords (nd v)) = 0 := by
     intro v
     simp [BinaryForms.Data.natDegreeNeEval, D, FamilyOperations.supportMonomialData_2, ZeroFreeHalfPlane.supportMonomialData, FamilyOperations.matrixInProof_13, BinaryForms.homogeneousCoords, nd]
-  let Λ := BinaryForms.Frobenius.ackMembership ℚ
+  let Λ := BinaryForms.Frobenius.identity ℚ
   have hHN := D.eRealSubmonoidEnd Λ N zzImpl nd hN hlinImpl hzzImpl
   have h1 := hHN.le (BinaryForms.submonoidEnd.coeffEqSupport Λ y) (by
     unfold BinaryForms.submonoidEnd.MatrixSubmonoidEndCondition

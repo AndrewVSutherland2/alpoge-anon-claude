@@ -50,9 +50,9 @@ theorem submoduleIdentity_150 (hH : NeZeroMeasurableConditionCondition) : ∃ c 
   have coeffReverse : MutuallyIndependent fun k => pairVariables (U k) (R k) := univFilter_20 hY fun k => zInProof (hUY k) (hAevalAevalIdentity_4 k)
   have hPi : MutuallyIndependent fun k => pairVariables (X₁ k) (E k) := univFilter_20 hY hPY
   have logInProof_161 : ∀ k, Loc (pairVariables (X₁ k) (pairVariables (E k) (X' k))) := fun k => (hYLePow k).1
-  have hAlgebraMapBound_8 : ∀ k, Loc (U k) := fun k => (logInProof_161 k).rootSharpMordellConjecture (hUY k)
-  have lastInProof_6 : ∀ k, Loc (R k) := fun k => (logInProof_161 k).rootSharpMordellConjecture (hAevalAevalIdentity_4 k)
-  have hPl : ∀ k, Loc (pairVariables (X₁ k) (E k)) := fun k => (logInProof_161 k).rootSharpMordellConjecture (hPY k)
+  have hAlgebraMapBound_8 : ∀ k, Loc (U k) := fun k => (logInProof_161 k).of_isDeterminedBy (hUY k)
+  have lastInProof_6 : ∀ k, Loc (R k) := fun k => (logInProof_161 k).of_isDeterminedBy (hAevalAevalIdentity_4 k)
+  have hPl : ∀ k, Loc (pairVariables (X₁ k) (E k)) := fun k => (logInProof_161 k).of_isDeterminedBy (hPY k)
   have hsplit : ∀ k : σ × Fin N, k.1 ∈ A j → NeZero (submoduleInProof_35 k.1 / Q j) ∧
       Indep (U k) (R k) ∧ entropyFiltration w.A.toGaussianGeometry (pairVariables (X₁ k) (E k)) =
         entropyFiltration w.A.toGaussianGeometry (U k) ⊞₂ entropyFiltration w.A.toGaussianGeometry (R k) := by

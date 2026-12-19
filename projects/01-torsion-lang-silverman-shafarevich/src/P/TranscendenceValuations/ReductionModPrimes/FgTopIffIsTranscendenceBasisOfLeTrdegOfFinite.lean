@@ -67,7 +67,7 @@ theorem existsSubgroup : ∃ (R : Type) (_ : Field R) (_ : Algebra Ω R) (ℓ : 
   have : Φ.I.IsPrime := by
     have := Φ.aMemIntermediateField Ω
     rwa [show MvPolynomial.map (algebraMap Ω Ω) = RingHom.id _ from RingHom.ext fun P => MvPolynomial.map_id P, Ideal.map_id] at this
-  obtain ⟨K, _, _, ξ, k, t, d⟩ := coneImpl Φ.I
+  obtain ⟨K, _, _, ξ, k, t, d⟩ := exists_genericPoint Φ.I
   have : CharZero K := charZero_of_injective_algebraMap (algebraMap Ω K).injective
   rw [Φ.dim] at d
   obtain ⟨c, -, i⟩ := spanBound_3 (k := ℚ) (K := Ω) ξ (Φ.κ + 1) (by rw [algebraicIndependentEqZero, t, topEquiv.trdeg_eq, d]) 1 one_ne_zero

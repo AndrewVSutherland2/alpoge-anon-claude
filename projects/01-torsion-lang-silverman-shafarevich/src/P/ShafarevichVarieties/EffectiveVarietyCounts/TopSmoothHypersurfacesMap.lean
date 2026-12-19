@@ -5,7 +5,7 @@ namespace ProjectiveVarieties.C
 open Filter SmoothHypersurfaces SmoothHypersurfaces.EffectiveFormImpl ProjectiveVarieties.E
 
 theorem topSmoothHypersurfacesMap : ConductorGenConditionEffectiveData → CharZeroAlgebraicIndependent_9 → CharZeroAdjoinCondition_7 := by
-  intro o ce ι K _ _ _ p m y τ π top algebraicIndependentElim hAlgebraMapNeZero_2 h
+  intro o ce ι K _ _ _ p m y τ π top algebraicIndependentElim argumentInProof_406 h
   obtain ⟨q, c, z, Ξ, t, h1, h2, h3⟩ := ce ι K p m y τ π algebraicIndependentElim h
   obtain ⟨δ, e2⟩ := (o.smoothHypersurfaces ℚ K).2.1 p τ algebraicIndependentElim
   have lieLeNorm : ∀ (O : ValuationSubring K) (x : K), x ≠ 0 → x⁻¹ ∈ O → 1 ≤ O.valuation x := fun O x n a =>
@@ -37,6 +37,6 @@ theorem topSmoothHypersurfacesMap : ConductorGenConditionEffectiveData → CharZ
     eventually_all.2 fun l => (aLePow (z l)).and (rtImpl l), eventually_all.2 fun h => (eventually_all.2 fun u => aLePow (Ξ h u)).and
       (eventually_all.2 fun a => eventually_all.2 fun b => aLePow (t h a b))] with b a1 a2 a3 a4Impl ackBound_2 ackBound_3 a7 ackBound_5 E
   exact ⟨q, a2, c, a3, m, a4Impl, z, fun l a => δ a (z l), Ξ, t, π, fun P _ w => (algebraicIndependentElim.restrictScalars (R := ℤ) (algebraMap ℤ ℚ).injective_int).eq_zero_of_aeval_eq_zero P w,
-    hAlgebraMapNeZero_2, ackBound_2, fun a => ⟨algebraicIndependentElim.ne_zero a, ackBound_3 a⟩, fun l => ⟨(h1 l).1, a7 l⟩, fun h => ⟨(ackBound_5 h).1, fun a i => ⟨(ackBound_5 h).2 a i, (h2 h (δ i) a).symm.trans (e2 i a)⟩⟩, a1⟩
+    argumentInProof_406, ackBound_2, fun a => ⟨algebraicIndependentElim.ne_zero a, ackBound_3 a⟩, fun l => ⟨(h1 l).1, a7 l⟩, fun h => ⟨(ackBound_5 h).1, fun a i => ⟨(ackBound_5 h).2 a i, (h2 h (δ i) a).symm.trans (e2 i a)⟩⟩, a1⟩
 
 end ProjectiveVarieties.C

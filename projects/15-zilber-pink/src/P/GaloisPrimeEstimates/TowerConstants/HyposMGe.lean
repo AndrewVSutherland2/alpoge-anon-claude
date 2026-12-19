@@ -207,7 +207,7 @@ theorem rangeLeLog_3 {α : ℕ} (hα : α < A) {μ : ℝ} (hμ : 2 * g.expInProo
           div_le_div_of_nonneg_left hPderivIdentity (by norm_num) (by linarith)
       _ ≤ m / 96 := by linarith
   have hC0Impl : 0 ≤ A * logInProof_51 m * regularizedInv (μ / wd) + 100 * A := by positivity
-  simp only [TowerConstantsImpl.rangeIndicator, hOneStrictBound_6, ↓reduceIte]
+  simp only [AntitoneWindowProfile.rangeIndicator, hOneStrictBound_6, ↓reduceIte]
   rw [Finset.sum_comm]
   simp_rw [← Finset.sum_mul]
   refine rangeLeC_2 g hC0Impl _ ?_
@@ -304,7 +304,7 @@ theorem rangeLeLog_4 : ∑ a ∈ Finset.range A, (mGeLog m A k a : ℝ) ≤ 4 * 
       _ ≤ ∑ a ∈ insert 0 (Finset.Icc 1 A), f a :=
           Finset.sum_le_sum_of_subset_of_nonneg hsub (fun _ _ _ => by positivity)
       _ = f 0 + ∑ a ∈ Finset.Icc 1 A, f a := Finset.sum_insert (by simp)
-  have rEqZero : f 0 ≤ A := by
+  have argumentInProof_438 : f 0 ≤ A := by
     have := unfoldRangeFilterLe (mGe m) (logInProof_32 (mGe m) A 0) μs (by omega)
     have h' : (f 0 : ℝ) ≤ memIcc (mGe m) := by simp only [hf]; exact_mod_cast this
     linarith

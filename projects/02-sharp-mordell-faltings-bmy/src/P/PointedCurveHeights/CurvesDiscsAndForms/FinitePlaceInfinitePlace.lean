@@ -37,7 +37,7 @@ theorem FieldInfinitePlaceCondition.rangeConditionImage {x : C.Point} {T : Set C
   have hf : {v : FinitePlace F | v (a (i v.1)) ≠ 1}.Finite :=
     (Set.finite_iUnion fun j : {j // a j ≠ 0} => FinitePlace.hasFiniteMulSupport j.2).subset
       fun v hvImpl => Set.mem_iUnion.2 ⟨⟨_, ne _⟩, hvImpl⟩
-  have logLeNatAbs : ∀ {f : FinitePlace F → ℝ}, {v | f v ≠ 1}.Finite → (fun v => Real.log (f v)).HasFiniteSupport :=
+  have argumentInProof_481 : ∀ {f : FinitePlace F → ℝ}, {v | f v ≠ 1}.Finite → (fun v => Real.log (f v)).HasFiniteSupport :=
     fun hf => hf.subset fun v hvImpl e => hvImpl (by simp [e])
   have matrixInProof : ∀ (v : InfinitePlace F) {x : F}, x ≠ 0 → 0 < v x := fun v _ => v.1.pos
   have fpImpl : ∀ (v : FinitePlace F) {x : F}, x ≠ 0 → 0 < v x := fun v _ => v.1.pos
@@ -52,7 +52,7 @@ theorem FieldInfinitePlaceCondition.rangeConditionImage {x : C.Point} {T : Set C
     Real.log_prod fun v _ => (pow_pos (matrixInProof v (ne _)) _).ne', Real.log_finprod fun v => fpImpl v (ne _)]
   simp only [fun v => Real.log_mul (matrixInProof v (c v).ne_zero).ne' (matrixInProof v (ne v.1)).ne',
     fun v => Real.log_mul (fpImpl v (c' v).ne_zero).ne' (fpImpl v (ne v.1)).ne', Real.log_pow, mul_add, Finset.sum_add_distrib]
-  rw [finsum_add_distrib (logLeNatAbs hb) (logLeNatAbs hf)]
+  rw [finsum_add_distrib (argumentInProof_481 hb) (argumentInProof_481 hf)]
   ring
 
 end Arithmetic.SmoothCurve

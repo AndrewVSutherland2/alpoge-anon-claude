@@ -43,14 +43,14 @@ theorem finrankBound_9 [FiniteDimensional F K] [IsGalois F K] {d : ℕ} {f : F[X
 section
 variable [NumberField F] [NumberField K]
 
-theorem finitePlaceInclusion (sumsImpl : NumberFieldFinitePlaceCondition) (good : NumberFieldInjectiveCondition_9) {d : ℕ} {f : F[X]} {β : Fin d → K}
+theorem finitePlaceInclusion (argumentInProof_160 : NumberFieldFinitePlaceCondition) (good : NumberFieldInjectiveCondition_9) {d : ℕ} {f : F[X]} {β : Fin d → K}
     (hNeInProof : f ≠ 0) (hIs : AlgebraMapLeadingCoeffCondition f β) (hinj : Function.Injective β) :
     finitePlace β ⊆ aevalEqZero_3 K {w : FinitePlace F | ¬ MvPolynomialSubtypeCondition f w} := by
   intro v hvImpl
   obtain ⟨i, j, a, b, hij, hlt⟩ := hvImpl
   by_contra hvSImpl
   have hvu : v ∈ aevalEqZero_3 K (Set.univ : Set (FinitePlace F)) := by
-    rw [(sumsImpl.2.2.1 F K).1]; trivial
+    rw [(argumentInProof_160.2.2.1 F K).1]; trivial
   obtain ⟨w, -, hw⟩ := hvu
   have hMem_25 : MvPolynomialSubtypeCondition f w := by
     by_contra hg
@@ -59,8 +59,8 @@ theorem finitePlaceInclusion (sumsImpl : NumberFieldFinitePlaceCondition) (good 
   have hv' : v ∈ aevalEqZero_3 K {w} := ⟨w, rfl, hw⟩
   have hc' : algebraMap F K c ≠ 0 := (_root_.map_ne_zero _).2 hc
   have key : ∀ k l, k ≠ l → v (β k - β l) = v (algebraMap F K c) := by
-    intro k l existsDenCast
-    have h1 := (hce v hv' k).2 l existsDenCast
+    intro k l argumentInProof_398
+    have h1 := (hce v hv' k).2 l argumentInProof_398
     rw [← div_mul_cancel₀ (β k - β l) hc', map_mul, h1, one_mul]
   by_cases hab : a = b
   · subst hab
@@ -99,7 +99,7 @@ theorem formallyUnramifiedLocalization (good : NumberFieldInjectiveCondition_9) 
 
 end
 
-theorem finrankLeFinitePlace (sumsImpl : NumberFieldFinitePlaceCondition) (elimInProof_3 : NumberFieldIsGaloisCondition_22) (good : NumberFieldInjectiveCondition_9)
+theorem finrankLeFinitePlace (argumentInProof_160 : NumberFieldFinitePlaceCondition) (elimInProof_3 : NumberFieldIsGaloisCondition_22) (good : NumberFieldInjectiveCondition_9)
     (valuationIdentity_20 : NumberFieldIsGaloisCondition_40) {d r : ℕ} {ε B' : ℝ} (hε : 0 < ε)
     (hB' : ∀ (L : Type) [Field L] [NumberField L], finrank ℚ L ≤ r * d ^ d →
       ∀ y : Fin d → L, Function.Injective y →
@@ -123,7 +123,7 @@ theorem finrankLeFinitePlace (sumsImpl : NumberFieldFinitePlaceCondition) (elimI
   have htower : finrank ℚ K = finrank ℚ F * finrank F K := (Module.finrank_mul_finrank ℚ F K).symm
   have h1 := hB' K (by rw [htower]; exact Nat.mul_le_mul hF hdegImpl) β hinj
   have h2 : primeSum (finitePlace β) ≤ primeSum (aevalEqZero_3 K {w : FinitePlace F | ¬ MvPolynomialSubtypeCondition f w}) :=
-    (sumsImpl.1 K _ _).2 ((sumsImpl.2.2.1 F K).2.1 _ hfin) (finitePlaceInclusion sumsImpl good hNeInProof hIs hinj)
+    (argumentInProof_160.1 K _ _).2 ((argumentInProof_160.2.2.1 F K).2.1 _ hfin) (finitePlaceInclusion argumentInProof_160 good hNeInProof hIs hinj)
   have h3 := elimInProof_3 F K _ hfin (fun w hw => formallyUnramifiedLocalization good valuationIdentity_20 hNeInProof hIs hinj hmapImpl htop w hw)
   have hn1 : 1 ≤ finrank F K := Module.finrank_pos
   have hn' : (1 : ℝ) ≤ finrank F K := by exact_mod_cast hn1

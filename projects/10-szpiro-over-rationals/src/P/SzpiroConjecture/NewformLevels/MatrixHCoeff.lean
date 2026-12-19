@@ -166,14 +166,14 @@ theorem matrixHCoeff : CorollariesCondition_183 := by
     have hclImpl : (c : ℝ) * l ≤ (matrixInProof_8 * log (2 * M)) * (lc * log (2 * M)) :=
       mul_le_mul hcCImpl hContDiffAtIdentity (Nat.cast_nonneg _)
         (mul_nonneg (Nat.cast_nonneg _) (log_nonneg (by linarith)))
-    have differentiableOnEqExp := logLePow_115 hM1 n
+    have argumentInProof_397 := logLePow_115 hM1 n
     rw [hMultiplicityEqBy]
     calc (c : ℝ) * t ≤ c * (3 * l) := mul_le_mul_of_nonneg_left addBound_7 (Nat.cast_nonneg _)
       _ = 3 * (c * l) := by ring
       _ ≤ 3 * ((matrixInProof_8 * log (2 * M)) * (lc * log (2 * M))) := by linarith
       _ = 3 * matrixInProof_8 * lc * log (2 * M) ^ 2 := by ring
       _ ≤ 3 * matrixInProof_8 * lc * (32 * ((n : ℝ) + 1) ^ 2 * (M : ℝ) ^ (δ / 2)) :=
-          mul_le_mul_of_nonneg_left differentiableOnEqExp (by positivity)
+          mul_le_mul_of_nonneg_left argumentInProof_397 (by positivity)
   have hBaseMembership : ‖G 1‖ ≤ C 0 (4 * n + 3) * (M : ℝ) ^ (θ + δ / 4) := by
     have := hCoeffInProof_15 0 (4 * n + 3) M f a G θ hM hf hE.2.1 hR hG hθ
     rwa [iteratedDeriv_zero, hidx] at this

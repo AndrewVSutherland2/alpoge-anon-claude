@@ -24,7 +24,7 @@ private theorem rationalPointFam_4 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {
     [∀ α, Fintype (Γ α)] {S δ : ℝ} (hS : 100 ≤ S) (hSBound_5 : 1 / S ≤ δ) (hδ₁ : δ ≤ 1) (ω : TotalDegreeRegularCondition)
     (hΛ : S ^ 70 ≤ ω.Λ) (hN : (Fintype.card σ : ℝ) ≤ S) {F : ∀ α, FamImpl w (Γ α)} {R D o : ℝ}
     (hRS : R ≤ S) (hDS : D ≤ S) (h : ∀ α, FamilyOperations.RationalPointInProof (F α) R D o) :
-    FamilyOperations.RationalPointInProof (FamImpl.productSubmodules F) (Fintype.card σ * R + δ)
+    FamilyOperations.RationalPointInProof (FamImpl.pi F) (Fintype.card σ * R + δ)
       (Fintype.card σ * D + 2 * 10 ^ 5 * Fintype.card σ * (Fintype.card σ * R + 1) * Real.log S)
       (Fintype.card σ * o + δ) := by
   intro X hX
@@ -51,7 +51,7 @@ private theorem rationalPointGtFam_2 {w : ZeroFreeHalfPlane.PairMemDomUpperData}
     (wt : σ → ℝ≥0) (K : ℝ) (hK : 1 ≤ K) (hN : (Fintype.card σ : ℝ) ≤ K) (hwt : ∀ α, (wt α : ℝ) ≤ K)
     (c : ℝ≥0) (hc : (c : ℝ) ≤ 4) (g : Γ → ∀ α, ZMod (Q α)) (hg : SubmoduleCondition_3 g)
     (hG : 10 ^ 12 ≤ sc.G) (hKG : 100 * K ^ 3 ≤ sc.G) (hΛ : sc.G ^ 2240 ≤ sc.ω.Λ) :
-    FamilyOperations.RationalPointInProof (FamImpl.smul c (FamilyOperations.comapSubmodule g hg (FamImpl.productSubmodules fun α => FamImpl.smul (wt α) (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)))
+    FamilyOperations.RationalPointInProof (FamImpl.smul c (FamilyOperations.comap g hg (FamImpl.pi fun α => FamImpl.smul (wt α) (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)))
       (sc.G ^ 2) (sc.G ^ 20) (9 * K ^ 2 * (sc.e + (sc.G ^ 2)⁻¹)) := by
   set G := sc.G with hGdef
   set δ : ℝ := (G ^ 2)⁻¹ with hAddIdentity_8
@@ -107,7 +107,7 @@ private theorem rationalPointGtFam_2 {w : ZeroFreeHalfPlane.PairMemDomUpperData}
   have h2 := rationalPointFam_4 (S := G ^ 16) (δ := δ) hr.hPowLeS
     (by rw [one_div]; exact inv_anti₀ (by positivity) (hpowImpl 2 16 (by norm_num))) hδ1 sc.ω
     (by rw [← pow_mul]; exact (hpowImpl _ _ (by norm_num)).trans hΛ) (by linarith) hR1 hD1 h1
-  have h3 := FamilyOperations.rationalPointComapSubmodule hg h2
+  have h3 := FamilyOperations.rationalPointComap hg h2
 
   have hK0 : 0 ≤ K := by linarith
   have hMulEqMulNonneg_23 : 0 ≤ K * G := mul_nonneg hK0 hG0Impl.le

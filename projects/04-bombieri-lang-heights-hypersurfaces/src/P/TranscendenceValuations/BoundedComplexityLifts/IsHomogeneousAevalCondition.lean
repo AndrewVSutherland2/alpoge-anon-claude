@@ -1139,15 +1139,15 @@ theorem elimEqQ [IsAlgClosed K] [IsAlgClosed Ω] {Y : S.ι → K} {Q : T.ι → 
     {y : S.ι → Ω} {q : T.ι → Ω} (hy : S.subringInProof_3 y) (h : colLeSpan k (Sum.elim (S.eNNRealIdentity Y) (T.eNNRealIdentity Q)) ≤ colLeSpan k (Sum.elim (S.eNNRealIdentity y) q)) :
     ∃ q', colLeSpan k (Sum.elim Y Q) ≤ colLeSpan k (Sum.elim y q') ∧ T.eNNRealIdentity q' = q := by
   classical
-  obtain ⟨O, hO, hx, ξ, hRepIdentity, hCharPIdentity, hValueNeZero_17⟩ := surjectiveIffValuation (Ω := K) (K := Ω) h
+  obtain ⟨O, hO, hx, ξ, hRepIdentity, hCharPIdentity, argumentInProof_430⟩ := surjectiveIffValuation (Ω := K) (K := Ω) h
   have hInlIdentity_8 : ∀ i, S.eNNRealIdentity Y i ∈ O := fun i => hx (Sum.inl i)
   have hGLeLam : ∀ j, T.eNNRealIdentity Q j ∈ O := fun j => hx (Sum.inr j)
   have hInlIdentity_47 : ∀ i, ξ ⟨_, hInlIdentity_8 i⟩ = S.eNNRealIdentity y i := fun i => hCharPIdentity (Sum.inl i)
   have hInrIdentity_56 : ∀ j, ξ ⟨_, hGLeLam j⟩ = q j := fun j => hCharPIdentity (Sum.inr j)
   have hcong : ∀ a b : O, ξ a = ξ b → O.valuation ((a : K) - b) < 1 := fun a b hab =>
-    (hValueNeZero_17 (a - b)).mp (by rw [map_sub, hab, sub_self])
+    (argumentInProof_430 (a - b)).mp (by rw [map_sub, hab, sub_self])
   have hValuation_6 : ∀ a b : O, O.valuation ((a : K) - b) < 1 → ξ a = ξ b := fun a b hab =>
-    sub_eq_zero.mp (by rw [← map_sub]; exact (hValueNeZero_17 (a - b)).mpr hab)
+    sub_eq_zero.mp (by rw [← map_sub]; exact (argumentInProof_430 (a - b)).mpr hab)
   have hyr : ∀ i, y i ∈ ξ.range := fun i => by
     refine cMemRange_2 ξ (fun a ha => ?_) (S.isIntegralAdjoin_6 hy i)
     refine Algebra.adjoin_le (S := { ξ.range with
@@ -1158,7 +1158,7 @@ theorem elimEqQ [IsAlgClosed K] [IsAlgClosed Ω] {Y : S.ι → K} {Q : T.ι → 
   obtain ⟨Y', hRelfinrank_10, hRelfinrank_11, hRelfinrank_7⟩ := S.subringEqValuation 1 ((S.generalPositionIff hY.ge).mpr hY) O hO (fun i => (z i : K))
     (fun i => (z i).2) (fun P hP => by
       obtain ⟨hm, he⟩ := aevalIdentity_173 hO ξ hRepIdentity (fun i => (z i).2) P
-      refine (hValueNeZero_17 ⟨_, hm⟩).mp ?_
+      refine (argumentInProof_430 ⟨_, hm⟩).mp ?_
       rw [he]
       simp only [Subtype.coe_eta, hz]
       exact RingHom.mem_ker.mp (hy hP))

@@ -30,7 +30,7 @@ theorem subalgebraInProof_32 {c : ℂ} (e : S σ (P *ᵥ evalIdentity j) = c •
   rw [evalIdentityIdentity_41, mulVec_single_one, col_apply, z] at this
   rw [e, show c = 0 by simpa using this.symm, zero_smul])
 theorem evalIdentityIdentity_25 (r : subalgebraInProof_9 P σ i j) (f : H.wt j ≠ 0) : S σ (P *ᵥ evalIdentity j) = (P⁻¹ * P.map σ) i j • P *ᵥ evalIdentity i := by
-  rw [d.mapDomainEqDegree, evalIdentityIdentity_41, (d.sj σ).scalarColumnImage r ((d.sj σ).valueNeZero_45 r f), mulVec_smul]
+  rw [d.mapDomainEqDegree, evalIdentityIdentity_41, (d.sj σ).mulVec_single_eq_smul_single r ((d.sj σ).valueNeZero_45 r f), mulVec_smul]
 theorem existsSubalgebra (σ j) : ∃ i, subalgebraInProof_9 P σ i j := by
   by_contra! f
   exact valueNeZero_22 (σ := σ) (d.evalIdentityNeZero_4 (j := j)) (by rw [d.mapDomainEqDegree, evalIdentityIdentity_41, show _ *ᵥ evalIdentity j = 0 from funext fun i => by simpa using f i, mulVec_zero])

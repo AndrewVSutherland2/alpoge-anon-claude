@@ -243,7 +243,7 @@ theorem DetModularGroupCondition.zModIdentity_32 (hF : PrimeMatrixCondition_3) (
       have h1 : E x 1 = x 0 := by simp [E]
       rw [Function.comp_apply, h0, h1]
       exact mul_right_comm _ _ _
-    have hu := HasSumMvPowerSeriesCondition.isomorphicImpl (hS ψ hψ).1 hS'
+    have hu := HasSumMvPowerSeriesCondition.unique (hS ψ hψ).1 hS'
     have hE : E (Finsupp.single 0 k + Finsupp.single 1 l) =
         Finsupp.single 0 l + Finsupp.single 1 k := by
       ext i

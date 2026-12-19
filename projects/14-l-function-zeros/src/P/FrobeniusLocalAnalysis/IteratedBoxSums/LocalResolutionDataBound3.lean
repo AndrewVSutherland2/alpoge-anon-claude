@@ -25,7 +25,7 @@ theorem LocalLogConditionRLeTopLeData.powLeCard_19 {E : LocalResolutionData L} (
   exact QuantitativeNeZeroSubmoduleDepthData.powLeCard E.ℛ (by omega) hc
     ⟨elimSym_2.1, elimSym_2.2.1, E.g, E.logBound, E.hMulLeB, elimSym_2.2.2.2.1⟩ elimSym_2.2.2.2.2 hX
 
-theorem localResolutionDataBound_3 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem localResolutionDataBound_3 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ F : E.LocalLogConditionRLeTopLeData, E.NeZeroSubmoduleCondition F.m F.r (E.Z ^ k')⁻¹ (E.coneAckMembershipNe F.v) →
       F.γ - E.g.β * (E.Z ^ k)⁻¹ ≤ E.S.b F.B (E.S.isUnitIffEval F.u) := by
   intro k

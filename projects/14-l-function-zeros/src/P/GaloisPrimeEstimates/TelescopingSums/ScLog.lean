@@ -10,7 +10,7 @@ public import P.GaloisPrimeEstimates.TelescopingSums.AlgebraMapBound
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : PairMemDomUpperData L} {c c₁ k : ℕ} {κ : Type} [Fintype κ]
@@ -68,11 +68,11 @@ variable (D : AdjoinMembershipNeZeroScData w c c₁ k κ adjoinMembership powIde
 set_option maxHeartbeats 800000 in
 open Classical in
 theorem scLog {mvPolynomialBound : ℕ} (hcCImpl : mvPolynomialBound ≤ c₁) (hk : 20 * c₁ + 2 ≤ k) (hc : 1000 * (mvPolynomialBound + 2) * (k + 2) * (c₁ + 2) ≤ c)
-    {mapDomainEqDegree B₁ B₂ δ κ' ρ E₀ : ℝ} (hδ : δ = (D.scInProof.T ^ 20)⁻¹) (hκ' : κ' = (D.scInProof.T ^ 20)⁻¹)
+    {argumentInProof_483 B₁ B₂ δ κ' ρ E₀ : ℝ} (hδ : δ = (D.scInProof.T ^ 20)⁻¹) (hκ' : κ' = (D.scInProof.T ^ 20)⁻¹)
     (hρ : D.scInProof.T ^ 10 ≤ ρ) (hValueNonneg_78 : 0 ≤ B₁) (hB₁ : B₁ ≤ (D.N * D.scInProof.T) ^ (c₁ + 2)) (hValueNonneg_86 : 0 ≤ B₂)
     (hB₂ : B₂ ≤ (D.N * D.scInProof.T) ^ (c₁ + 2)) (hValueNonneg_69 : 0 ≤ E₀)
-    (distInProof_12 : E₀ ≤ (D.scInProof.T ^ 5)⁻¹ * Real.sqrt (Fintype.card κ * D.N)) (hValueNonneg_99 : 0 ≤ mapDomainEqDegree)
-    (htwImpl : mapDomainEqDegree ≤ ∑ p ∈ D.Ps ∪ D.P₂, w.logCard p * (min (D.valuationSubringInProof_19 p) (D.g.β * D.sc.T) *
+    (distInProof_12 : E₀ ≤ (D.scInProof.T ^ 5)⁻¹ * Real.sqrt (Fintype.card κ * D.N)) (hValueNonneg_99 : 0 ≤ argumentInProof_483)
+    (htwImpl : argumentInProof_483 ≤ ∑ p ∈ D.Ps ∪ D.P₂, w.logCard p * (min (D.valuationSubringInProof_19 p) (D.g.β * D.sc.T) *
       Real.sqrt (Fintype.card κ * D.N * D.z)))
     (hG' : Real.log (D.g.β * D.sc'.G) ≤ D.sc'.T)
     (hMem_58 : ∀ p ∈ D.P₂, ∀ α, (1 - D.g.η) * (D.g.β * Real.exp (D.tA α * D.g.η) - D.g.β * Real.exp (D.iA α * D.g.η)) ≤
@@ -92,12 +92,12 @@ theorem scLog {mvPolynomialBound : ℕ} (hcCImpl : mvPolynomialBound ≤ c₁) (
           ((D.g.leRfl (D.iA α) (D.tA α)).mvPolynomialInProof_4 (top α) (D.toNNRealInProof α p) (p.1.P : ℕ) - valuationSubringSc p)) + m₁) +
         (D.N * (D.basisDerivation_2 - ∑ p ∈ D.Ps ∪ D.P₂, w.logCard p * ∑ α,
           (((D.finiteTypeEqSpec α).cardBoundLeRfl (D.iA α)).mvPolynomialInProof_4 (hi α) (D.toNNRealInProof α p) (p.1.P : ℕ) - valuationSubringSc p)) + m₁) +
-        2 * B₁ + B₂ + 100 * w.algebraMapInProof * ValuationSubringOverCondition * Real.log (100 * ValuationSubringOverCondition / δ) + 30 * δ * mapDomainEqDegree +
+        2 * B₁ + B₂ + 100 * w.algebraMapInProof * ValuationSubringOverCondition * Real.log (100 * ValuationSubringOverCondition / δ) + 30 * δ * argumentInProof_483 +
         ∑ p ∈ D.Ps, w.logCard p * (∑ i : κ × Fin D.N, (D.s i.1 p * (Real.log (p.1.P : ℕ) + 3 * D.g.η) +
           200 * D.sc.n * Real.log (D.g.β * D.scInProof.T) * hi i.1 / (p.1.P : ℕ)) + D.g.β / D.scInProof.T) +
         ∑ p ∈ D.P₂, w.logCard p * (D.a₂ * (Fintype.card κ * D.N / D.scInProof.T + D.scInProof.T ^ 9 / (2 * ρ))) +
         100 * w.algebraMapInProof ^ 3 * R' * Real.log (100 * w.algebraMapInProof * R' * (B' + B₂ + 3) / κ') ^ 2 +
-        10 * w.algebraMapInProof * (2 * E + 30 * δ + E₀ + κ') * mapDomainEqDegree →
+        10 * w.algebraMapInProof * (2 * E + 30 * δ + E₀ + κ') * argumentInProof_483 →
     ∑ p ∈ D.Ps, w.logCard p * ∑ α,
         ((D.g.leRfl (D.iA α) (D.tA α)).mvPolynomialInProof_4 (top α) (D.s α p) p.1.P +
           ((D.finiteTypeEqSpec α).cardBoundLeRfl (D.iA α)).mvPolynomialInProof_4 (hi α) (D.s α p) p.1.P - D.s α p * Real.log (p.1.P : ℕ)) ≤
@@ -321,23 +321,23 @@ theorem scLog {mvPolynomialBound : ℕ} (hcCImpl : mvPolynomialBound ≤ c₁) (
     Fintype.card_fin, nsmul_eq_mul] at hMonoIdentity_16
   have hLeRflNonneg : 0 ≤ ((D.N : ℝ) * (D.DA - ((∑ p ∈ D.Ps, w.logCard p * (∑ α, ((D.g.leRfl (D.iA α) (D.tA α)).mvPolynomialInProof_4 (D.g.β * Real.exp (D.tA α * D.g.η)) (D.toNNRealInProof α p) (p.1.P : ℕ) - (D.g.β / D.sc'.T + 400 * w.algebraMapInProof * D.ε * D.valuationSubringInProof_19 p * Real.sqrt D.z)))) + (∑ p ∈ D.P₂, w.logCard p * (∑ α, ((D.g.leRfl (D.iA α) (D.tA α)).mvPolynomialInProof_4 (D.g.β * Real.exp (D.tA α * D.g.η)) (D.toNNRealInProof α p) (p.1.P : ℕ) - (D.g.β / D.sc'.T + 400 * w.algebraMapInProof * D.ε * D.valuationSubringInProof_19 p * Real.sqrt D.z)))))) + ((D.N : ℝ) * D.R * D.sc'.T * Real.log (D.g.β * D.sc'.G)) ^ mvPolynomialBound) +
         ((D.N : ℝ) * (D.basisDerivation_2 - ((∑ p ∈ D.Ps, w.logCard p * (∑ α, (((D.finiteTypeEqSpec α).cardBoundLeRfl (D.iA α)).mvPolynomialInProof_4 (D.g.β * Real.exp (D.iA α * D.g.η)) (D.toNNRealInProof α p) (p.1.P : ℕ) - (D.g.β / D.sc'.T + 400 * w.algebraMapInProof * D.ε * D.valuationSubringInProof_19 p * Real.sqrt D.z)))) + (∑ p ∈ D.P₂, w.logCard p * (∑ α, (((D.finiteTypeEqSpec α).cardBoundLeRfl (D.iA α)).mvPolynomialInProof_4 (D.g.β * Real.exp (D.iA α * D.g.η)) (D.toNNRealInProof α p) (p.1.P : ℕ) - (D.g.β / D.sc'.T + 400 * w.algebraMapInProof * D.ε * D.valuationSubringInProof_19 p * Real.sqrt D.z)))))) + ((D.N : ℝ) * D.R * D.sc'.T * Real.log (D.g.β * D.sc'.G)) ^ mvPolynomialBound) +
-        2 * B₁ + B₂ + 100 * w.algebraMapInProof * ValuationSubringOverCondition * Real.log (100 * ValuationSubringOverCondition / (D.scInProof.T ^ 20)⁻¹) + 30 * (D.scInProof.T ^ 20)⁻¹ * mapDomainEqDegree +
+        2 * B₁ + B₂ + 100 * w.algebraMapInProof * ValuationSubringOverCondition * Real.log (100 * ValuationSubringOverCondition / (D.scInProof.T ^ 20)⁻¹) + 30 * (D.scInProof.T ^ 20)⁻¹ * argumentInProof_483 +
         (∑ p ∈ D.Ps, w.logCard p * (∑ α, (D.N : ℝ) * (D.s α p * (Real.log (p.1.P : ℕ) + 3 * D.g.η) + 200 * D.sc.n * Real.log (D.g.β * D.scInProof.T) * (D.g.β * Real.exp (D.iA α * D.g.η)) / (p.1.P : ℕ)) + D.g.β / D.scInProof.T)) + (∑ p ∈ D.P₂, w.logCard p * (D.a₂ * ((Fintype.card κ : ℝ) * (D.N : ℝ) / D.scInProof.T + D.scInProof.T ^ 9 / (2 * ρ)))) +
         100 * w.algebraMapInProof ^ 3 * (22 * ValuationSubringOverCondition + 56) * Real.log (100 * w.algebraMapInProof * (22 * ValuationSubringOverCondition + 56) * (2 * BsImpl + 2 * B₁ +
           100 * w.algebraMapInProof * ValuationSubringOverCondition * Real.log (100 * ValuationSubringOverCondition / (D.scInProof.T ^ 20)⁻¹) + B₂ + 3) / (D.scInProof.T ^ 20)⁻¹) ^ 2 +
-        10 * w.algebraMapInProof * (2 * (4 * w.algebraMapInProof * (D.ε + 1 / D.sc'.T) * Real.sqrt ((Fintype.card κ : ℝ) * (D.N : ℝ))) + 30 * (D.scInProof.T ^ 20)⁻¹ + E₀ + (D.scInProof.T ^ 20)⁻¹) * mapDomainEqDegree := hMonoIdentity_16
+        10 * w.algebraMapInProof * (2 * (4 * w.algebraMapInProof * (D.ε + 1 / D.sc'.T) * Real.sqrt ((Fintype.card κ : ℝ) * (D.N : ℝ))) + 30 * (D.scInProof.T ^ 20)⁻¹ + E₀ + (D.scInProof.T ^ 20)⁻¹) * argumentInProof_483 := hMonoIdentity_16
   have hM' : 2 * ((D.N : ℝ) * D.R * D.sc'.T * Real.log (D.g.β * D.sc'.G)) ^ mvPolynomialBound + 2 * B₁ + B₂ + 100 * w.algebraMapInProof * ValuationSubringOverCondition * Real.log (100 * ValuationSubringOverCondition / (D.scInProof.T ^ 20)⁻¹) +
       100 * w.algebraMapInProof ^ 3 * (22 * ValuationSubringOverCondition + 56) * Real.log (100 * w.algebraMapInProof * (22 * ValuationSubringOverCondition + 56) * (2 * BsImpl + 2 * B₁ +
           100 * w.algebraMapInProof * ValuationSubringOverCondition * Real.log (100 * ValuationSubringOverCondition / (D.scInProof.T ^ 20)⁻¹) + B₂ + 3) / (D.scInProof.T ^ 20)⁻¹) ^ 2 ≤ (D.N : ℝ) * D.g.β := hM
-  have hAlgebraMapSc : 30 * (D.scInProof.T ^ 20)⁻¹ * mapDomainEqDegree + 10 * w.algebraMapInProof * (2 * (4 * w.algebraMapInProof * (D.ε + 1 / D.sc'.T) * Real.sqrt ((Fintype.card κ : ℝ) * (D.N : ℝ))) +
-      30 * (D.scInProof.T ^ 20)⁻¹ + E₀ + (D.scInProof.T ^ 20)⁻¹) * mapDomainEqDegree ≤ (D.N : ℝ) * ((∑ p ∈ D.Ps, w.logCard p * ((Fintype.card κ : ℝ) * (80 * w.algebraMapInProof ^ 2 * D.ε * D.valuationSubringInProof_19 p * Real.sqrt D.z + D.g.β / D.sc.T ^ 3))) + (∑ p ∈ D.P₂, w.logCard p * ((Fintype.card κ : ℝ) * (80 * w.algebraMapInProof ^ 2 * D.ε * D.valuationSubringInProof_19 p * Real.sqrt D.z + D.g.β / D.sc.T ^ 3)))) := hPointSubmoduleBound
+  have hAlgebraMapSc : 30 * (D.scInProof.T ^ 20)⁻¹ * argumentInProof_483 + 10 * w.algebraMapInProof * (2 * (4 * w.algebraMapInProof * (D.ε + 1 / D.sc'.T) * Real.sqrt ((Fintype.card κ : ℝ) * (D.N : ℝ))) +
+      30 * (D.scInProof.T ^ 20)⁻¹ + E₀ + (D.scInProof.T ^ 20)⁻¹) * argumentInProof_483 ≤ (D.N : ℝ) * ((∑ p ∈ D.Ps, w.logCard p * ((Fintype.card κ : ℝ) * (80 * w.algebraMapInProof ^ 2 * D.ε * D.valuationSubringInProof_19 p * Real.sqrt D.z + D.g.β / D.sc.T ^ 3))) + (∑ p ∈ D.P₂, w.logCard p * ((Fintype.card κ : ℝ) * (80 * w.algebraMapInProof ^ 2 * D.ε * D.valuationSubringInProof_19 p * Real.sqrt D.z + D.g.β / D.sc.T ^ 3)))) := hPointSubmoduleBound
   have step1Impl : (D.N : ℝ) * (∑ p ∈ D.Ps, w.logCard p * (∑ α, ((D.g.leRfl (D.iA α) (D.tA α)).mvPolynomialInProof_4 (D.g.β * Real.exp (D.tA α * D.g.η)) (D.s α p) (p.1.P : ℕ) + ((D.finiteTypeEqSpec α).cardBoundLeRfl (D.iA α)).mvPolynomialInProof_4 (D.g.β * Real.exp (D.iA α * D.g.η)) (D.s α p) (p.1.P : ℕ) - D.s α p * Real.log (p.1.P : ℕ)))) ≤ (D.N : ℝ) * (∑ p ∈ D.Ps, w.logCard p * (∑ α, ((D.g.leRfl (D.iA α) (D.tA α)).mvPolynomialInProof_4 (D.g.β * Real.exp (D.tA α * D.g.η)) (D.toNNRealInProof α p) (p.1.P : ℕ) - (D.g.β / D.sc'.T + 400 * w.algebraMapInProof * D.ε * D.valuationSubringInProof_19 p * Real.sqrt D.z)))) + (D.N : ℝ) * (∑ p ∈ D.Ps, w.logCard p * (∑ α, (((D.finiteTypeEqSpec α).cardBoundLeRfl (D.iA α)).mvPolynomialInProof_4 (D.g.β * Real.exp (D.iA α * D.g.η)) (D.toNNRealInProof α p) (p.1.P : ℕ) - (D.g.β / D.sc'.T + 400 * w.algebraMapInProof * D.ε * D.valuationSubringInProof_19 p * Real.sqrt D.z)))) + (D.N : ℝ) * (∑ p ∈ D.Ps, w.logCard p * (∑ α, (3 * D.g.β / D.sc.T + 10 ^ 4 * w.algebraMapInProof ^ 2 * D.ε * D.valuationSubringInProof_6 p * Real.sqrt D.z + 3 * D.g.η * D.s α p + c * D.sc.n * Real.log (D.g.β * D.sc.T) * (D.g.β * Real.exp (D.iA α * D.g.η)) / (p.1.P : ℕ)))) -
       (∑ p ∈ D.Ps, w.logCard p * (∑ α, (D.N : ℝ) * (D.s α p * (Real.log (p.1.P : ℕ) + 3 * D.g.η) + 200 * D.sc.n * Real.log (D.g.β * D.scInProof.T) * (D.g.β * Real.exp (D.iA α * D.g.η)) / (p.1.P : ℕ)) + D.g.β / D.scInProof.T)) - (D.N : ℝ) * (∑ p ∈ D.Ps, w.logCard p * ((Fintype.card κ : ℝ) * (80 * w.algebraMapInProof ^ 2 * D.ε * D.valuationSubringInProof_19 p * Real.sqrt D.z + D.g.β / D.sc.T ^ 3))) := by linarith only [hW, e1, e2]
   have step2Impl : (D.N : ℝ) * (∑ p ∈ D.Ps, w.logCard p * (∑ α, ((D.g.leRfl (D.iA α) (D.tA α)).mvPolynomialInProof_4 (D.g.β * Real.exp (D.tA α * D.g.η)) (D.toNNRealInProof α p) (p.1.P : ℕ) - (D.g.β / D.sc'.T + 400 * w.algebraMapInProof * D.ε * D.valuationSubringInProof_19 p * Real.sqrt D.z)))) + (D.N : ℝ) * (∑ p ∈ D.Ps, w.logCard p * (∑ α, (((D.finiteTypeEqSpec α).cardBoundLeRfl (D.iA α)).mvPolynomialInProof_4 (D.g.β * Real.exp (D.iA α * D.g.η)) (D.toNNRealInProof α p) (p.1.P : ℕ) - (D.g.β / D.sc'.T + 400 * w.algebraMapInProof * D.ε * D.valuationSubringInProof_19 p * Real.sqrt D.z)))) ≤ (D.N : ℝ) * D.DA + (D.N : ℝ) * D.basisDerivation_2 -
       (D.N : ℝ) * (∑ p ∈ D.P₂, w.logCard p * (∑ α, ((D.g.leRfl (D.iA α) (D.tA α)).mvPolynomialInProof_4 (D.g.β * Real.exp (D.tA α * D.g.η)) (D.toNNRealInProof α p) (p.1.P : ℕ) - (D.g.β / D.sc'.T + 400 * w.algebraMapInProof * D.ε * D.valuationSubringInProof_19 p * Real.sqrt D.z)))) - (D.N : ℝ) * (∑ p ∈ D.P₂, w.logCard p * (∑ α, (((D.finiteTypeEqSpec α).cardBoundLeRfl (D.iA α)).mvPolynomialInProof_4 (D.g.β * Real.exp (D.iA α * D.g.η)) (D.toNNRealInProof α p) (p.1.P : ℕ) - (D.g.β / D.sc'.T + 400 * w.algebraMapInProof * D.ε * D.valuationSubringInProof_19 p * Real.sqrt D.z)))) + (2 * ((D.N : ℝ) * D.R * D.sc'.T * Real.log (D.g.β * D.sc'.G)) ^ mvPolynomialBound + 2 * B₁ + B₂ + 100 * w.algebraMapInProof * ValuationSubringOverCondition * Real.log (100 * ValuationSubringOverCondition / (D.scInProof.T ^ 20)⁻¹) +
       100 * w.algebraMapInProof ^ 3 * (22 * ValuationSubringOverCondition + 56) * Real.log (100 * w.algebraMapInProof * (22 * ValuationSubringOverCondition + 56) * (2 * BsImpl + 2 * B₁ +
-          100 * w.algebraMapInProof * ValuationSubringOverCondition * Real.log (100 * ValuationSubringOverCondition / (D.scInProof.T ^ 20)⁻¹) + B₂ + 3) / (D.scInProof.T ^ 20)⁻¹) ^ 2) + (30 * (D.scInProof.T ^ 20)⁻¹ * mapDomainEqDegree + 10 * w.algebraMapInProof * (2 * (4 * w.algebraMapInProof * (D.ε + 1 / D.sc'.T) * Real.sqrt ((Fintype.card κ : ℝ) * (D.N : ℝ))) +
-      30 * (D.scInProof.T ^ 20)⁻¹ + E₀ + (D.scInProof.T ^ 20)⁻¹) * mapDomainEqDegree) + (∑ p ∈ D.Ps, w.logCard p * (∑ α, (D.N : ℝ) * (D.s α p * (Real.log (p.1.P : ℕ) + 3 * D.g.η) + 200 * D.sc.n * Real.log (D.g.β * D.scInProof.T) * (D.g.β * Real.exp (D.iA α * D.g.η)) / (p.1.P : ℕ)) + D.g.β / D.scInProof.T)) + (∑ p ∈ D.P₂, w.logCard p * (D.a₂ * ((Fintype.card κ : ℝ) * (D.N : ℝ) / D.scInProof.T + D.scInProof.T ^ 9 / (2 * ρ)))) := by
+          100 * w.algebraMapInProof * ValuationSubringOverCondition * Real.log (100 * ValuationSubringOverCondition / (D.scInProof.T ^ 20)⁻¹) + B₂ + 3) / (D.scInProof.T ^ 20)⁻¹) ^ 2) + (30 * (D.scInProof.T ^ 20)⁻¹ * argumentInProof_483 + 10 * w.algebraMapInProof * (2 * (4 * w.algebraMapInProof * (D.ε + 1 / D.sc'.T) * Real.sqrt ((Fintype.card κ : ℝ) * (D.N : ℝ))) +
+      30 * (D.scInProof.T ^ 20)⁻¹ + E₀ + (D.scInProof.T ^ 20)⁻¹) * argumentInProof_483) + (∑ p ∈ D.Ps, w.logCard p * (∑ α, (D.N : ℝ) * (D.s α p * (Real.log (p.1.P : ℕ) + 3 * D.g.η) + 200 * D.sc.n * Real.log (D.g.β * D.scInProof.T) * (D.g.β * Real.exp (D.iA α * D.g.η)) / (p.1.P : ℕ)) + D.g.β / D.scInProof.T)) + (∑ p ∈ D.P₂, w.logCard p * (D.a₂ * ((Fintype.card κ : ℝ) * (D.N : ℝ) / D.scInProof.T + D.scInProof.T ^ 9 / (2 * ρ)))) := by
     linarith only [hLeRflNonneg]
   have step3 : -((D.N : ℝ) * (∑ p ∈ D.P₂, w.logCard p * (∑ α, ((D.g.leRfl (D.iA α) (D.tA α)).mvPolynomialInProof_4 (D.g.β * Real.exp (D.tA α * D.g.η)) (D.toNNRealInProof α p) (p.1.P : ℕ) - (D.g.β / D.sc'.T + 400 * w.algebraMapInProof * D.ε * D.valuationSubringInProof_19 p * Real.sqrt D.z))))) - (D.N : ℝ) * (∑ p ∈ D.P₂, w.logCard p * (∑ α, (((D.finiteTypeEqSpec α).cardBoundLeRfl (D.iA α)).mvPolynomialInProof_4 (D.g.β * Real.exp (D.iA α * D.g.η)) (D.toNNRealInProof α p) (p.1.P : ℕ) - (D.g.β / D.sc'.T + 400 * w.algebraMapInProof * D.ε * D.valuationSubringInProof_19 p * Real.sqrt D.z)))) ≤
       -((D.N : ℝ) * (Real.log ((∏ Q ∈ D.Qs, (Q : ℕ) : ℕ) : ℝ) * ((1 - D.g.η) * ∑ α, ((D.g.β * Real.exp (D.tA α * D.g.η)) - (D.g.β * Real.exp (D.iA α * D.g.η)))))) + 2 * ((D.N : ℝ) * (Real.log ((∏ Q ∈ D.Qs, (Q : ℕ) : ℕ) : ℝ) * ((Fintype.card κ : ℝ) * (D.g.β / D.sc'.T + 400 * w.algebraMapInProof * D.ε * D.a₂ * Real.sqrt D.z)))) := by
@@ -349,4 +349,4 @@ theorem scLog {mvPolynomialBound : ℕ} (hcCImpl : mvPolynomialBound ≤ c₁) (
   linarith only [step2Impl, step3, hM', hAlgebraMapSc, hCardBound_17, hMulLeMulOfNonnegLeftIdentity_27, step1Impl]
 
 end AdjoinMembershipNeZeroScData
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

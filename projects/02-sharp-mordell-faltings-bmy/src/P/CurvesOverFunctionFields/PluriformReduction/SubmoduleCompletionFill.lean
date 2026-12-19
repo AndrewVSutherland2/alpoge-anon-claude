@@ -24,7 +24,7 @@ theorem submoduleCompletionFill : GroundValConditionCondition_3 := by
     by_contra fun c => hE x c (hx.elim (· ▸ hβ) (· ▸ S.topMemRangeBound.2 hβ))
   have mem : ∀ β ∈ S.rangeBound, q * M.gen X β ^ n ∈ M.idealMvPowerSeries β := fun β hβ =>
     ⟨fun x hx => Or.inr (by simpa [subalgebraInProof_4 β hβ x hx] using low β x hx), a1 β ▸ hvImpl _, a2 β ▸ hvImpl _⟩
-  have primrecSucc : ∀ β : S.endInProof, M.ratFuncEqTop X n q β.1 ≠ 0 → M.red β.1 (q * M.gen X β ^ n) ≠ 0 ∧
+  have argumentInProof_497 : ∀ β : S.endInProof, M.ratFuncEqTop X n q β.1 ≠ 0 → M.red β.1 (q * M.gen X β ^ n) ≠ 0 ∧
       β.2.valuationIdentity (M.red β.1 (q * M.gen X β ^ n)) =
         β.2.valuationIdentity (M.ratFuncEqTop X n q β.1) + n * ((S.X β.1).K β.2 + S.wittVectorRangeBound β.1 β.2) := fun β h => by
     have h1 := mul_ne_zero h (zpow_ne_zero n (sg β).1)
@@ -36,7 +36,7 @@ theorem submoduleCompletionFill : GroundValConditionCondition_3 := by
       rw [← mul_div_cancel_right₀ (_ * _) (u0 β), ← wittVector β (hvImpl _),
         β.2.mvPolynomialIdentity_17 cl (hM.value β _ (mem β hβ)).1 (u0 β) (u1 β), primrecGtUnpair β hβ, div_one]
   refine Submodule.subset_span ⟨fun i => (coeffIff_2 cl).2 fun P => (eq_or_ne _ 0).imp_right fun h0 => ?_, fun β hβ => ?_⟩
-  · obtain ⟨tendstoGtAtTop, e⟩ := primrecSucc ⟨i, P⟩ h0
+  · obtain ⟨tendstoGtAtTop, e⟩ := argumentInProof_497 ⟨i, P⟩ h0
     suffices 0 ≤ P.valuationIdentity (M.red i (q * M.gen X ⟨i, P⟩ ^ n)) + M.ringHomBound ⟨i, P⟩ E by
       rw [Finsupp.add_apply, Finsupp.smul_apply, M.pushEqSMembership, smul_eq_mul]
       simp only [] at e

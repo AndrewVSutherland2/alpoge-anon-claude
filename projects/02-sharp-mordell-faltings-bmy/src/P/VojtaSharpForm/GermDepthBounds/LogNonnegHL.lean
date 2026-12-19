@@ -29,10 +29,10 @@ open GermSizeCondition_2 in
 theorem logNonnegHL : GermSizeCondition_2 := by
   intro F _ 𝒢 a X L L' J hD
   obtain ⟨_, _, _, hX, m, hm, hH⟩ := hD
-  have differentiableOnEqExp := logNonneg_104 hX
+  have argumentInProof_397 := logNonneg_104 hX
   refine ⟨?_, fun a₁ L₁ L₁' hs ha hL hL' ↦ ⟨hs, ha, hL, hX, m, ?_, ?_⟩⟩
-  · exact (mulBoundInProof_405 (Nat.pow_le_pow_left (by omega) _) differentiableOnEqExp).trans hm
-  · exact (mulBoundInProof_405 (Nat.pow_le_pow_right (by omega) (sizeBound_23 hL')) differentiableOnEqExp).trans hm
+  · exact (mulBoundInProof_405 (Nat.pow_le_pow_left (by omega) _) argumentInProof_397).trans hm
+  · exact (mulBoundInProof_405 (Nat.pow_le_pow_right (by omega) (sizeBound_23 hL')) argumentInProof_397).trans hm
   · exact fun H hNeInProof toNatInProof_17 ↦ hH H hNeInProof (arithmeticInProof_80 (sizeBound_23 hL') toNatInProof_17)
 
 end Arithmetic.V.SharpForm

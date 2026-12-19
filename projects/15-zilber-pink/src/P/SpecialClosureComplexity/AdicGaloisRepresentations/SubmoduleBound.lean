@@ -6,8 +6,8 @@ noncomputable section
 namespace PureShimura.GaloisRepresentations.B
 open Matrix NumberField Module L AdicIndexBounds.NormNatCastEqOneIffPadicTheory
 open SubgroupZModCondition (MatrixSubmoduleArithmeticAction isAlgebraicIff MvPolynomialIsHomogeneousCondition_2 subringInProof)
-open E (snocLast PushLamCondition canonicalHeights_3 EqvSymCondition)
-open SpecialClosureComplexity hiding valuationSubringInProof GeneralPositionImpl InjInjectivePadicValNatData
+open E (snocLast PushLamCondition canonicalHeights_3 ChebotarevBound)
+open SpecialClosureComplexity hiding valuationSubringInProof BoundedStabilizers InjInjectivePadicValNatData
 open AdicIndexBounds (Val matrixInProof_25 valuationSubringInProof subIffIdeal)
 open InvariantKernel (matrixInProof_8)
 open Filter Topology

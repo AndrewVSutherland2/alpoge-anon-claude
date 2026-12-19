@@ -87,7 +87,7 @@ theorem mulIdentitySubmoduleSystemEq (hM : IsCoprimeMatrixCondition) {s Q : A.id
     leAntisymmMulEqOneCommEq A ℓ (mul_eq_one_comm.1 hu), arithmeticAllDegreesFormEq, leAntisymmMulEqOneCommEq A ℓ hw,
     ← A.B.matrixInProof_101, ← matrixMapApplyEq_2, ← A.B.op_mul, ← A.B.op_mul, Matrix.mul_assoc]
 
-theorem mulIdentitySubmoduleSystemEq_2 (hM : IsCoprimeMatrixCondition) (hL : RelMatrixSubMixedEmbeddingData A.B) {q : Nat.Primes} {n : A.X q}
+theorem grpOverPrimes_map_linearMulMatrix (hM : IsCoprimeMatrixCondition) (hL : RelMatrixSubMixedEmbeddingData A.B) {q : Nat.Primes} {n : A.X q}
     (hn : A.B.MatrixCondition_4 q n) {s Q : A.idealMvPowerSeries} (hc : IsCoprime s Q) (e : ℕ) (S : A.M.Sub (Fin e)) :
     A.B.grpOverPrimes q (S.map (mvPolynomialFractionRing (BinaryForms.linearMulMatrix Q (-s) e))) n = A.B.grpOverPrimes q S n := by
   obtain ⟨u, u', w, w', hu, hw, hl⟩ := aevalAevalEqEvalEval A hM hc e
@@ -120,8 +120,8 @@ theorem submoduleSystemEqBot {e : ℕ} {l : Matrix (Fin (e + 1)) (Fin e) A.ideal
     refine Ne.isUnit ?_
     push_cast
     exact pow_ne_zero _ (Nat.cast_ne_zero.2 hQ.ne')
-  rw [← SubmoduleSystem.Sub.comapSubmoduleIdentity_2, SubmoduleSystem.Sub.comapEqV, ← mulIdentity_230, hr, matrixIdentity_269,
-    SubmoduleSystem.Sub.comapSubmoduleIdentity_6 hu, SubmoduleSystem.Sub.comapIffValuation_4, inf_bot_eq, SubmoduleSystem.Sub.subEqBot_2]
+  rw [← SubmoduleSystem.Sub.comapIdentity_2, SubmoduleSystem.Sub.comapEqV, ← mulIdentity_230, hr, matrixIdentity_269,
+    SubmoduleSystem.Sub.comapIdentity_6 hu, SubmoduleSystem.Sub.comapIffValuation_4, inf_bot_eq, SubmoduleSystem.Sub.subEqBot_2]
 
 theorem eNNRealIdentity_14 (hM : IsCoprimeMatrixCondition) {s : A.idealMvPowerSeries} {Q : ℕ} (hQ : 0 < Q) (hc : IsCoprime s (Q : A.idealMvPowerSeries)) {e : ℕ}
     {r : Matrix (Fin e) (Fin (e + 1)) A.idealMvPowerSeries} (hr : r * BinaryForms.linearMulMatrix (Q : A.idealMvPowerSeries) (-s) e = (Q : A.idealMvPowerSeries) ^ e • 1)
@@ -201,12 +201,12 @@ theorem logMulNonneg : MatrixConditionCondition_9 := by
   rw [submoduleSystemEqBot A hQ hr, sIdentity_26 A hQ hr, (Arithmetic.AllDegreesForm.GaussianGeometryEstimates.SubBigOperatorsTheory.ElimConditionValuationCondition.degIdentityEquivFin A).1, Fintype.card_fin, Fintype.card_fin, hsum,
     show e + 1 + e = 2 * e + 1 by omega] at K
   unfold degLog logFinrank_10
-  rw [mulIdentitySubmoduleSystemEq_2 A hM himageInProof.1 hn hc]
+  rw [grpOverPrimes_map_linearMulMatrix A hM himageInProof.1 hn hc]
   have hlg := cardBound_204 A S
   rw [Fintype.card_fin] at hlg
   have hValueNonneg_53 := FiniteMassSubmoduleSystem.valueNonneg_5 S
   have hσ : 0 ≤ logFinrank_6 A.F := by unfold logFinrank_6; positivity
-  have differentiableOnEqExp := Real.log_nonneg hQ1Impl
+  have argumentInProof_397 := Real.log_nonneg hQ1Impl
   have hmid : FiniteMassSubmoduleSystem.rank S * Real.log Q ≤ e * Real.log Q * FiniteMassSubmoduleSystem.rank S - FiniteMassSubmoduleSystem.rank S * (((e - 1 : ℕ) : ℝ) * Real.log Q) := by
     rcases e with _ | e
     · have : FiniteMassSubmoduleSystem.rank S = 0 := le_antisymm (by simpa using hlg) hValueNonneg_53

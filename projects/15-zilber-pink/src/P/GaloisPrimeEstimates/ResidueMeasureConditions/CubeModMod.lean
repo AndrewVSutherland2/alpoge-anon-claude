@@ -12,7 +12,7 @@ open ArithmeticProofFramework.ZerosVariant
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.RadialMetricAction ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory ArithmeticProofFramework.ResidueGeometry.AbsSubLeExpectEqSumDivCardTheory ZeroFreeHalfPlane.Field
 
 section Cube
@@ -55,9 +55,9 @@ variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : PairMemDomUp
 
 theorem matrixEqZero_40 (P : Nat.Primes) {n : ℕ} {a : ℕ → ℝ → ℝ≥0} (ha : MeasurableCondition n a)
     {E : MixedSampleSpace → ZMod ((P : ℕ) ^ n)} (hE : IsUniformLocal E) {Γ : Type} {Z : MixedSampleSpace → Γ} (hEZ : Indep E Z) :
-    conePairing (entropyFiltration (w.A.res P) Z) (w.derivationInProof.coneImpl P n a E) = 0 :=
+    conePairing (entropyFiltration (w.A.res P) Z) (w.derivationInProof.localDigitFiltration P n a E) = 0 :=
   w.derivationInProof.matrixEqZero_40 P ha hE hEZ
 
 end PairMemDomUpperData
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

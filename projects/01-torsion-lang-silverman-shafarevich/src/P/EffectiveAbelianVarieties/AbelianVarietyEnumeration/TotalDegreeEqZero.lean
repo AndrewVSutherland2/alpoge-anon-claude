@@ -46,20 +46,20 @@ theorem computableGt_70 {α : Type} [Primcodable α] [Primcodable X] {T : α →
 
 end
 
-open private MatrixLinearIndependentCondition.comapSubmodule MatrixLinearIndependentCondition.comapSubmoduleIff_5 from P.EffectiveAbelianVarieties.RiemannForms.OriginPoints in
+open private MatrixLinearIndependentCondition.comap MatrixLinearIndependentCondition.comapIff_5 from P.EffectiveAbelianVarieties.RiemannForms.MatrixLinearIndependentConditionComap in
 open CategoryTheory in
 theorem XIdentityGetCondition.originPoints {K : snocLast} {x : AlgebraicNumbersCarrier} {A B : OverSpecGrpGaloisData K} (h : XIdentityGetCondition x B) (i : IsomorphicImpl A B) :
     XIdentityGetCondition x A := by
   obtain ⟨f, φ, hφ⟩ := i
   obtain ⟨p, q, c, origin, points⟩ := h
   have mor : ∀ P : MatrixMvPolynomialMatrixZeroLocus A, (φ P).xIdentity_2 = P.xIdentity_2 ≫ f.hom.left := fun P => congrArg CommaMorphism.left (hφ P)
-  refine ⟨p, q, MatrixLinearIndependentCondition.comapSubmodule c f, ?_, fun y => Iff.trans ⟨?_, ?_⟩ (points y)⟩
-  · rw [MatrixLinearIndependentCondition.comapSubmoduleIff_5 c, ← mor, map_zero]
+  refine ⟨p, q, MatrixLinearIndependentCondition.comap c f, ?_, fun y => Iff.trans ⟨?_, ?_⟩ (points y)⟩
+  · rw [MatrixLinearIndependentCondition.comapIff_5 c, ← mor, map_zero]
     exact origin
   · rintro ⟨P, hP⟩
-    exact ⟨φ P, mor P ▸ (MatrixLinearIndependentCondition.comapSubmoduleIff_5 c f _ y).1 hP⟩
+    exact ⟨φ P, mor P ▸ (MatrixLinearIndependentCondition.comapIff_5 c f _ y).1 hP⟩
   · rintro ⟨P, hP⟩
-    refine ⟨Additive.ofMul (P.hom ≫ f.inv), (MatrixLinearIndependentCondition.comapSubmoduleIff_5 c f _ y).2 ?_⟩
+    refine ⟨Additive.ofMul (P.hom ≫ f.inv), (MatrixLinearIndependentCondition.comapIff_5 c f _ y).2 ?_⟩
     have : P.xIdentity_2 = ((P.hom ≫ f.inv) ≫ f.hom).left := by
       rw [Category.assoc, f.inv_hom_id, Category.comp_id]
       rfl

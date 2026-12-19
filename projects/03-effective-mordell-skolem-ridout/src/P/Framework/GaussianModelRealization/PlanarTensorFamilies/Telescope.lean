@@ -8,10 +8,10 @@ open Finset Filter Topology
 namespace ArithmeticProofFramework.FlatRealization.IsPretransitiveSegmentTheory
 
 theorem aNonpos_3 {a C D : ℝ} (h : ∀ k : ℕ, 1 ≤ k → k * a ≤ C + D * Real.log k) : a ≤ 0 := by
-  have differentiableOnEqExp : Tendsto (fun k : ℕ => Real.log k / k) atTop (𝓝 0) :=
+  have argumentInProof_397 : Tendsto (fun k : ℕ => Real.log k / k) atTop (𝓝 0) :=
     Real.isLittleO_log_id_atTop.tendsto_div_nhds_zero.comp tendsto_natCast_atTop_atTop
   have lim : Tendsto (fun k : ℕ => C / k + D * (Real.log k / k)) atTop (𝓝 (0 + D * 0)) :=
-    (tendsto_const_div_atTop_nhds_zero_nat C).add (differentiableOnEqExp.const_mul D)
+    (tendsto_const_div_atTop_nhds_zero_nat C).add (argumentInProof_397.const_mul D)
   rw [mul_zero, add_zero] at lim
   refine ge_of_tendsto lim (eventually_atTop.2 ⟨1, fun k hk => ?_⟩)
   have hk' : (0 : ℝ) < k := by exact_mod_cast hk

@@ -70,13 +70,13 @@ end FamAlgOfSizeCondition_2
 open FamAlgOfSizeCondition_2 in
 theorem liftCondition_37 : LiftCondition_67 := by
   intro G G' liftInProof_38 hL E g γ _ c x hc hx halg
-  have hG : ValuationCondition G := liftInProof_38.1
+  have hG : IsGrowthFunction G := liftInProof_38.1
   have hint : IsIntegral (gen c) x := halg.isIntegral
   have hn : (minpoly (gen c) x).natDegree ≤ G g := minpolyBound hL E g hc hx halg
   have hsum := minpolyIdentity_17 hint
   set n := (minpoly (gen c) x).natDegree with denInProof_13
-  have hg1 : g ≤ G g := (hG.valuationStrictBound_2 g).le
-  have hg2 : G g ≤ G (G g) := (hG.valuationStrictBound_2 (G g)).le
+  have hg1 : g ≤ G g := (hG.lt_apply g).le
+  have hg2 : G g ≤ G (G g) := (hG.lt_apply (G g)).le
   have hLeRflIdentity_22 : G g ≤ G' g := liftInProof_38.le (i := 1) le_rfl (by norm_num)
   refine ⟨hn.trans hLeRflIdentity_22, ?_⟩
   have hpowImpl : ∀ i ≤ n, AlgOfSize (G (G g)) E.y (x ^ i) := by

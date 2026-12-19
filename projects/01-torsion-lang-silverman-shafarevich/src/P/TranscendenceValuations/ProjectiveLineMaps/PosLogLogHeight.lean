@@ -116,14 +116,14 @@ theorem relFilter : RelCardCondition := by
       _ ≤ c * n := by rw [sum_const, smul_eq_mul]; exact Nat.mul_le_mul_right _ hIc
   have a₃ := card_filter_add_card_filter_not (s := Y) fun a => 8 * c * d a < n
   rw [← finrankLog_3] at a₃
-  set HasLargeHeightImpl := Y.filter fun a => ¬ 8 * c * d a < n with hasLargeHeightMvPolynomial
-  have a₄ : HasLargeHeightImpl.card * n ≤ 8 * c * (2 * PrImpl.card) :=
-    calc HasLargeHeightImpl.card * n = ∑ _a ∈ HasLargeHeightImpl, n := by rw [sum_const, smul_eq_mul]
-      _ ≤ ∑ a ∈ HasLargeHeightImpl, 8 * c * d a := sum_le_sum fun a ha => not_lt.1 (mem_filter.1 ha).2
+  set argumentInProof_145 := Y.filter fun a => ¬ 8 * c * d a < n with hasLargeHeightMvPolynomial
+  have a₄ : argumentInProof_145.card * n ≤ 8 * c * (2 * PrImpl.card) :=
+    calc argumentInProof_145.card * n = ∑ _a ∈ argumentInProof_145, n := by rw [sum_const, smul_eq_mul]
+      _ ≤ ∑ a ∈ argumentInProof_145, 8 * c * d a := sum_le_sum fun a ha => not_lt.1 (mem_filter.1 ha).2
       _ ≤ ∑ a ∈ Y, 8 * c * d a := sum_le_sum_of_subset (filter_subset _ _)
       _ = _ := by rw [← mul_sum, tot]
   calc n ^ 2 = n * n := sq n
-    _ ≤ 4 * HasLargeHeightImpl.card * n := Nat.mul_le_mul_right _ (by omega)
+    _ ≤ 4 * argumentInProof_145.card * n := Nat.mul_le_mul_right _ (by omega)
     _ ≤ 4 * (8 * c * (2 * PrImpl.card)) := by rw [mul_assoc]; exact Nat.mul_le_mul_left _ a₄
     _ = _ := by ring
 
@@ -144,7 +144,7 @@ theorem finitePlacePosIffMap : colIdentityMemValuationSubring → NumberFieldFin
     simp only [a]
     rw [div_add_one hl.ne', div_le_div_iff_of_pos_right hl]
     linarith
-  have isOpenMemTarget : (I.filter fun i => |a i| ≤ M).card ≤ ν * (2 * M + 1) := by
+  have argumentInProof_479 : (I.filter fun i => |a i| ≤ M).card ≤ ν * (2 * M + 1) := by
     refine (card_le_mul_card_image_of_maps_to (f := fun i => ⌊a i⌋) (t := Icc (-M : ℤ) M) (fun i hi => ?_) ν
       fun b _ => ?_).trans (le_of_eq ?_)
     · obtain ⟨h₁, h₂⟩ := abs_le.1 (mem_filter.1 hi).2
@@ -170,7 +170,7 @@ theorem finitePlacePosIffMap : colIdentityMemValuationSubring → NumberFieldFin
     linarith
   have sp : (I.card : ℝ) = (I.filter fun i => |a i| ≤ M).card + (I.filter fun i => ¬ |a i| ≤ M).card := by
     exact_mod_cast (card_filter_add_card_filter_not (s := I) fun i => |a i| ≤ M).symm
-  have valuationIff_2 : ((I.filter fun i => |a i| ≤ M).card : ℝ) ≤ ν * (2 * M + 1) := by exact_mod_cast isOpenMemTarget
+  have valuationIff_2 : ((I.filter fun i => |a i| ≤ M).card : ℝ) ≤ ν * (2 * M + 1) := by exact_mod_cast argumentInProof_479
   rw [sp]
   nlinarith
 

@@ -62,13 +62,13 @@ theorem neIffHcard : NumberFieldAffineHeightCondition_3 := by
     rw [NumberField.mulHeight_eq hx]
     rfl
   have pairInProof_27 : ∀ j, (![ξ j₁, ξ j] : Fin 2 → F) ≠ 0 := fun j h => h₁ (by simpa using congrFun h 0)
-  have differentiableOnEqExp : ∑ j ∈ Finset.univ.erase j₁, Real.log (relativeLogHeight (![ξ j₁, ξ j] : Fin 2 → F)) =
+  have argumentInProof_397 : ∑ j ∈ Finset.univ.erase j₁, Real.log (relativeLogHeight (![ξ j₁, ξ j] : Fin 2 → F)) =
       Real.log (∏ j ∈ Finset.univ.erase j₁, Height.mulHeight (![ξ j₁, ξ j] : Fin 2 → F)) := by
     rw [Real.log_prod (fun j _ => Height.mulHeight_ne_zero _)]
     exact Finset.sum_congr rfl fun j _ => by rw [hrel _ (pairInProof_27 j)]
   have hsum : affineHeight ξ ≤ ∑ j ∈ Finset.univ.erase j₁, affineHeight (![ξ j₁, ξ j] : Fin 2 → F) := by
     unfold affineHeight
-    rw [← Finset.sum_div, differentiableOnEqExp, hrel ξ hξ]
+    rw [← Finset.sum_div, argumentInProof_397, hrel ξ hξ]
     exact (div_le_div_iff_of_pos_right hd).2
       (Real.log_le_log (Height.mulHeight_pos _) (heightMulHeight ξ j₁ h₁))
   calc affineHeight ξ ≤ ∑ j ∈ Finset.univ.erase j₁, affineHeight (![ξ j₁, ξ j] : Fin 2 → F) := hsum

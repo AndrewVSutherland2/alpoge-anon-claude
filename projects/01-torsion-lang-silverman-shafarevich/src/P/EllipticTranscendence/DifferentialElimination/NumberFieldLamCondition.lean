@@ -273,7 +273,7 @@ def NumberFieldLamCondition_5 : Prop :=
     1024 ≤ δ → LamAevalCondition (appendInProof y q) z δ ξ lam mu m → IntermediateFieldAdjoinCondition_8 z δ ξ m η →
     (∀ i : Fin 10, i.val < z → DetIdentityCondition z η (d i) i) →
     (∀ i : Fin 10, i.val < z → d i (aevalLam lam η 0) = 0) →
-      affineHeightImpl (y 0) ≤ (AddSubmonoidIsFormCondition δ : ℝ)
+      absoluteLogHeight (y 0) ≤ (AddSubmonoidIsFormCondition δ : ℝ)
 
 end
 

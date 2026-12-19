@@ -1,6 +1,6 @@
 module
 
-public import P.FaltingsHeightBounds.ThetaAffineCharts.CoordBlowupChartRing
+public import P.FaltingsHeightBounds.ThetaAffineCharts.ThetaNotIdenticallyZero
 
 public section
 

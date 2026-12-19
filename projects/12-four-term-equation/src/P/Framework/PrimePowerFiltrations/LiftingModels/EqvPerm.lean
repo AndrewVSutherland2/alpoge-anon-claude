@@ -32,7 +32,7 @@ theorem IsUniformLocal.finTwoArrowEquivFinCasesGt {E' : MixedSampleSpace → Γ}
   convert h.comp (uniqueApplySymmApply (finTwoArrowEquiv Γ).symm) using 1
   ext ω α
   fin_cases α <;> rfl
-theorem IsUniformLocal.existsIndRangeIdentity (h : IsUniformLocal E) : ∃ B : FamElimInrDepNilData, B.Is E := by
+theorem IsUniformLocal.existsIndRangeIdentity (h : IsUniformLocal E) : ∃ B : RenamedBlock, B.Is E := by
   obtain ⟨Z, -, ind⟩ := isRatLeSqrt Unit h.1
   exact (h.rangeIdentity ind.symm).imp fun _ hB => hB.1
 
@@ -72,8 +72,8 @@ theorem Eqv.matrixZModEqSubmoduleZMod {x : PrimePowerFiltrationRule W (j + 1)} (
     stableGLToRenaming _ evenEmbedding g • x (evenForm a) = x (evenForm (g.1 a)) := by
   rw [hx _ _ (submoduleZMod_15 ha), matrixZModIdentity_2 _ powBoundInProof_21]
 theorem Eqv.submoduleZModFinrankIdentity_8 [W.IsDense] {x : PrimePowerFiltrationRule W (j + 1)} (hx : Eqv x) (g : stableGLModPow p j) {i i' : ℕ} (h : i ≠ i') :
-    (matrixZModSubgroupZMod evenEmbedding g i).subalgebraMvPolynomial W (x (evenForm (column g i'))) := by
-  rw [FamElimInrDepNilData.subalgebraMvPolynomial, ← hx.matrixZModEqSubmoduleZMod g (zModNeZero_2 i'), matrixZModSubgroupZMod, inv_smul_smul]
+    (matrixZModSubgroupZMod evenEmbedding g i).InvSmulStepsMemDisjointStepClosure W (x (evenForm (column g i'))) := by
+  rw [RenamedBlock.InvSmulStepsMemDisjointStepClosure, ← hx.matrixZModEqSubmoduleZMod g (zModNeZero_2 i'), matrixZModSubgroupZMod, inv_smul_smul]
   refine ((hx.aevalEqU (submoduleZModSubmoduleSubfield i')).renamingZIdentity (I := {coordIndex (p ^ (j + 1)) (evenEmbedding i')}) ?_).existsMvPolynomialAeval ?_
   · rw [evenForm, finsuppEqCoord]
     intro ω ω' e
@@ -106,7 +106,7 @@ theorem finsuppEqSubmoduleZMod (g : stableGLModPow p j) (a b : ℝ≥0) : AddSub
     exact (subMembershipIdentity_7 _ _ 0).trans (RadialMetricAction.valueEqZero_3 _)
 theorem heightLeConstantSizeC (g : stableGLModPow p j) (a : ℝ≥0) : AddSubmonoidIsFormCondition W evenEmbedding g (Finsupp.single 0 (a : ℝ)) = a • entropyFiltration W (evenForm (column g 0)) := by
   simpa using finsuppEqSubmoduleZMod (W := W) g a 0
-theorem finsuppIdentity_8 (g : stableGLModPow p j) (i : ℕ) : AddSubmonoidIsFormCondition W evenEmbedding g (Finsupp.single i (-1)) = (matrixZModSubgroupZMod evenEmbedding g i).existsCharZeroIsAlgClosed W := by
+theorem finsuppIdentity_8 (g : stableGLModPow p j) (i : ℕ) : AddSubmonoidIsFormCondition W evenEmbedding g (Finsupp.single i (-1)) = (matrixZModSubgroupZMod evenEmbedding g i).smulNegCoordinateFiltration W := by
   rw [AddSubmonoidIsFormCondition, Finsupp.support_single _ (by norm_num), spanIdentity_8]
   simp [subMembership, Real.toNNReal_of_nonpos]
 end ConjMetricSpaceTheory

@@ -19,20 +19,20 @@ import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.ExactModel
 
 noncomputable section
 open scoped NNReal NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field
 
-private theorem coreEqRes_2 (W : ZeroFreeHalfPlane.PairMemDomUpperData) (P : Nat.Primes) (evalFinrankIdentity : FamElimInrDepNilData) :
-    (W.core P).evalEqZero_2 (evalFinrankIdentity.existsCharZeroIsAlgClosed (W.core P).W') = evalFinrankIdentity.existsCharZeroIsAlgClosed (W.A.res P) := by
-  unfold FamElimInrDepNilData.existsCharZeroIsAlgClosed negCoordinateFiltration
+private theorem coreEqRes_2 (W : ZeroFreeHalfPlane.PairMemDomUpperData) (P : Nat.Primes) (evalFinrankIdentity : RenamedBlock) :
+    (W.core P).evalEqZero_2 (evalFinrankIdentity.smulNegCoordinateFiltration (W.core P).W') = evalFinrankIdentity.smulNegCoordinateFiltration (W.A.res P) := by
+  unfold RenamedBlock.smulNegCoordinateFiltration negCoordinateFiltration
   rw [Core.submoduleLocEq]
   congr 1
   exact (W.core P).F _ (submoduleCondition _)
 
 private theorem coneLeMatrix_9 (W : ZeroFreeHalfPlane.PairMemDomUpperData) (P : Nat.Primes) (h7 : 7 ≤ (P : ℕ)) {ν : Type} [Fintype ν]
     [DecidableEq ν] {n : ℕ} {a : ν → ℕ → ℝ → ℝ≥0} (ha : ∀ i, MeasurableCondition n (a i))
-    {E : ν → MixedSampleSpace → ZMod ((P : ℕ) ^ n)} (hE : IsUniformLocal fun o i => E i o) (evalFinrankIdentity : FamElimInrDepNilData) :
-    -(∑ i, Cone.eNNRealLeMetric P n (a i)) ≤ conePairing (W.lNeCard P n a E) (evalFinrankIdentity.existsCharZeroIsAlgClosed (W.A.res P)) := by
+    {E : ν → MixedSampleSpace → ZMod ((P : ℕ) ^ n)} (hE : IsUniformLocal fun o i => E i o) (evalFinrankIdentity : RenamedBlock) :
+    -(∑ i, Cone.eNNRealLeMetric P n (a i)) ≤ conePairing (W.lNeCard P n a E) (evalFinrankIdentity.smulNegCoordinateFiltration (W.A.res P)) := by
   rw [W.coreIdentity P h7, ← coreEqRes_2 W P evalFinrankIdentity, ((W.core P).isometryDistEqEq_2 _ _).1]
   exact Cone.sumLeMatrix (W.sys P h7) ha hE evalFinrankIdentity
 
@@ -42,16 +42,16 @@ private theorem updateGtIsUnitOneGt {σ : Type} [Fintype σ] {_ : DecidableEq σ
   have h := ArithmeticProofFramework.Ultralimits.CombToNNRealTheory.updateGt hE hij (isUnit_one (M := ZMod m)) s
   simpa only [submoduleZMod_3, one_mul] using h
 
-private theorem topIdentity_60 {K : Type} [Field K] (W : GaussianGeometry K) (evalFinrankIdentity : FamElimInrDepNilData) :
-    radius (evalFinrankIdentity.existsCharZeroIsAlgClosed W) = radius (evalFinrankIdentity.top W) := by
-  have hnt : evalFinrankIdentity.existsCharZeroIsAlgClosed W ⊞₂ evalFinrankIdentity.top W = 0 := LevelLift.topEqZero (W := W) evalFinrankIdentity
-  have hsq : radius (evalFinrankIdentity.existsCharZeroIsAlgClosed W) ^ 2 + radius (evalFinrankIdentity.top W) ^ 2 + 2 * conePairing (evalFinrankIdentity.existsCharZeroIsAlgClosed W) (evalFinrankIdentity.top W) = 0 := by
+private theorem topIdentity_60 {K : Type} [Field K] (W : GaussianGeometry K) (evalFinrankIdentity : RenamedBlock) :
+    radius (evalFinrankIdentity.smulNegCoordinateFiltration W) = radius (evalFinrankIdentity.top W) := by
+  have hnt : evalFinrankIdentity.smulNegCoordinateFiltration W ⊞₂ evalFinrankIdentity.top W = 0 := LevelLift.topEqZero (W := W) evalFinrankIdentity
+  have hsq : radius (evalFinrankIdentity.smulNegCoordinateFiltration W) ^ 2 + radius (evalFinrankIdentity.top W) ^ 2 + 2 * conePairing (evalFinrankIdentity.smulNegCoordinateFiltration W) (evalFinrankIdentity.top W) = 0 := by
     rw [← powEqMatrix, hnt, valueEqZero_8]; ring
-  have hip := matrixLeMul (evalFinrankIdentity.existsCharZeroIsAlgClosed W) (evalFinrankIdentity.top W)
-  have hgeImpl : -(radius (evalFinrankIdentity.existsCharZeroIsAlgClosed W) * radius (evalFinrankIdentity.top W)) ≤ conePairing (evalFinrankIdentity.existsCharZeroIsAlgClosed W) (evalFinrankIdentity.top W) := by
-    linarith [neg_abs_le (conePairing (evalFinrankIdentity.existsCharZeroIsAlgClosed W) (evalFinrankIdentity.top W))]
-  have h1 : (radius (evalFinrankIdentity.existsCharZeroIsAlgClosed W) - radius (evalFinrankIdentity.top W)) ^ 2 ≤ 0 := by nlinarith
-  have h2 : radius (evalFinrankIdentity.existsCharZeroIsAlgClosed W) - radius (evalFinrankIdentity.top W) = 0 :=
+  have hip := matrixLeMul (evalFinrankIdentity.smulNegCoordinateFiltration W) (evalFinrankIdentity.top W)
+  have hgeImpl : -(radius (evalFinrankIdentity.smulNegCoordinateFiltration W) * radius (evalFinrankIdentity.top W)) ≤ conePairing (evalFinrankIdentity.smulNegCoordinateFiltration W) (evalFinrankIdentity.top W) := by
+    linarith [neg_abs_le (conePairing (evalFinrankIdentity.smulNegCoordinateFiltration W) (evalFinrankIdentity.top W))]
+  have h1 : (radius (evalFinrankIdentity.smulNegCoordinateFiltration W) - radius (evalFinrankIdentity.top W)) ^ 2 ≤ 0 := by nlinarith
+  have h2 : radius (evalFinrankIdentity.smulNegCoordinateFiltration W) - radius (evalFinrankIdentity.top W) = 0 :=
     pow_eq_zero_iff (n := 2) (by norm_num) |>.1 (le_antisymm h1 (sq_nonneg _))
   linarith
 
@@ -100,7 +100,7 @@ private theorem logLePow_49 {X S B T c SizedSubringUnivDescPochhammerClass algeb
   have hS0 : 0 < S := by rw [hS]; positivity
   have hm0 : 0 < m := by linarith only [hm1]
   have he : 2 * S / (1 / m) = 2 * S * m := by field_simp
-  have differentiableOnEqExp : Real.log (2 * S / (1 / m)) ≤ 2 * S * (17 * X) := by
+  have argumentInProof_397 : Real.log (2 * S / (1 / m)) ≤ 2 * S * (17 * X) := by
     rw [he]
     refine (Real.log_le_sub_one_of_pos (by positivity)).trans ?_
     have : 2 * S * m ≤ 2 * S * (17 * X) := mul_le_mul_of_nonneg_left hm (by positivity)
@@ -113,7 +113,7 @@ private theorem logLePow_49 {X S B T c SizedSubringUnivDescPochhammerClass algeb
   have hcXImpl : c ≤ X := hc.trans hT
   have h1 : c * S * Real.log (2 * S / (1 / m)) ≤ X * S * (2 * S * (17 * X)) := by
     have := mul_le_mul_of_nonneg_right hcXImpl hS0.le
-    exact mul_le_mul this differentiableOnEqExp hLogNonneg (by positivity)
+    exact mul_le_mul this argumentInProof_397 hLogNonneg (by positivity)
   have h2 : X * S * (2 * S * (17 * X)) = 1360000 * X ^ 8 := by rw [hS]; ring
   have hT0Impl : 0 ≤ T := hc0.trans hc
   have h3 : algebraMapIdentity_8 ≤ X * (X + 1) := hDy.trans (mul_le_mul hcXImpl (by linarith only [hT]) (by linarith only [hT0Impl]) hClosedBallMembership)
@@ -156,8 +156,8 @@ variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
   {cN : Fin k → ℤ} {D : BinaryForms.Data w.W.M k}
 
 theorem addLeMatrix_4 (hI : MatrixLabSubmoduleSomeData w ω n T matrixInProof_20 isLocalHomInProof_8 τ matrixInProof_981 ε e₁ R B j lab b k V cN D) :
-    ∀ evalFinrankIdentity : FamElimInrDepNilData, radius (evalFinrankIdentity.top w.W) ^ 2 ≤ 3 * T → ∀ v,
-      -rangeIoi_3 n b - 10 * (e₁ + 3) * T ≤ conePairing (D.z v) (evalFinrankIdentity.existsCharZeroIsAlgClosed w.W) := by
+    ∀ evalFinrankIdentity : RenamedBlock, radius (evalFinrankIdentity.top w.W) ^ 2 ≤ 3 * T → ∀ v,
+      -rangeIoi_3 n b - 10 * (e₁ + 3) * T ≤ conePairing (D.z v) (evalFinrankIdentity.smulNegCoordinateFiltration w.W) := by
   let _ : DecidableEq (L ≃ₐ[ℚ] L) := fun a b => Classical.propDecidable (a = b)
   intro evalFinrankIdentity htop v
   have hT := hI.hT
@@ -180,10 +180,10 @@ theorem addLeMatrix_4 (hI : MatrixLabSubmoduleSomeData w ω n T matrixInProof_20
     exact IsGalois.card_aut_eq_finrank (F := ℚ) (E := L)
   have hCardEqBy_31 : (Fintype.card (Option (σ₀ ⊕ σ₁) × (L ≃ₐ[ℚ] L)) : ℝ) ≤ T := by
     rw [Fintype.card_prod, schemeInProof_20]; push_cast; linarith only [hI.hcard]
-  have hnN : radius (evalFinrankIdentity.existsCharZeroIsAlgClosed w.W) = radius (evalFinrankIdentity.top w.W) := topIdentity_60 _ evalFinrankIdentity
-  have hValueNonnegIdentity_4 : 0 ≤ radius (evalFinrankIdentity.existsCharZeroIsAlgClosed w.W) := valueNonneg _
-  have hPowIdentity_142 : radius (evalFinrankIdentity.existsCharZeroIsAlgClosed w.W) ^ 2 ≤ 3 * T := by rw [hnN]; exact htop
-  have hByIdentity_56 : radius (evalFinrankIdentity.existsCharZeroIsAlgClosed w.W) ≤ T := by
+  have hnN : radius (evalFinrankIdentity.smulNegCoordinateFiltration w.W) = radius (evalFinrankIdentity.top w.W) := topIdentity_60 _ evalFinrankIdentity
+  have hValueNonnegIdentity_4 : 0 ≤ radius (evalFinrankIdentity.smulNegCoordinateFiltration w.W) := valueNonneg _
+  have hPowIdentity_142 : radius (evalFinrankIdentity.smulNegCoordinateFiltration w.W) ^ 2 ≤ 3 * T := by rw [hnN]; exact htop
+  have hByIdentity_56 : radius (evalFinrankIdentity.smulNegCoordinateFiltration w.W) ≤ T := by
     have realInProof_81 : 3 * T ≤ T ^ 2 := by
       rw [pow_two]; exact mul_le_mul_of_nonneg_right (by linarith only [hT]) (by linarith only [hT])
     exact (pow_le_pow_iff_left₀ hValueNonnegIdentity_4 (by linarith only [hT]) two_ne_zero).1 (hPowIdentity_142.trans realInProof_81)
@@ -218,7 +218,7 @@ theorem addLeMatrix_4 (hI : MatrixLabSubmoduleSomeData w ω n T matrixInProof_20
     have : (1 : ℝ) ≤ X ^ 2 := one_le_pow₀ (by linarith only [hPowLtPowIffRight])
     nlinarith only [this, hClosedBallMembership]
   have hLamMembership := algebraMapInProof_14 w evalFinrankIdentity coefficientNormInProof he'0 cardInProof_134 hByIdentity_56
-  obtain ⟨y, xEqZero, subringIdentity_57, hDy, hdy, -⟩ := w.heightLeDist hLamMembership hValueNonneg
+  obtain ⟨y, argumentInProof_444, subringIdentity_57, hDy, hdy, -⟩ := w.heightLeDist hLamMembership hValueNonneg
   have hyS : 10 * T ^ 2 / e' + 2 * δ ≤ S := by
     have h1 : 10 * T ^ 2 / e' = 160 * X * T ^ 2 := by rw [castSuccInProof_5]; field_simp; ring
     have h2 : T ^ 2 ≤ X ^ 2 := pow_le_pow_left₀ (by linarith only [hT]) isometryInProof_8 2
@@ -235,10 +235,10 @@ theorem addLeMatrix_4 (hI : MatrixLabSubmoduleSomeData w ω n T matrixInProof_20
     have h3 : δ ≤ 1 := hδ1.trans (by rw [div_le_one (by positivity)]; linarith only [hPowLtPowIffRight])
     have h4 : (1 : ℝ) ≤ X ^ 3 := one_le_pow₀ (by linarith only [hPowLtPowIffRight])
     linarith only [h3, h4, hSdef]
-  obtain ⟨-, hMatrixZModDet, -⟩ := w.logBound_41 hValueNonneg hSBound_5 (hI.hfin v) xEqZero mulRightInProof hRes
+  obtain ⟨-, hMatrixZModDet, -⟩ := w.logBound_41 hValueNonneg hSBound_5 (hI.hfin v) argumentInProof_444 mulRightInProof hRes
   have hK0 : 0 < T / (4 * S) := by positivity
   have hmkImpl := w.cardGtPairNode hI.hω (fun q => w.resMatrix q (D.z v) y S)
-    (fun q => (MulNonnegIffOfPosLeftHRTheory.distNonneg_2 w q (hI.hfin v) xEqZero hS0).1) hMatrixZModDet hK0
+    (fun q => (MulNonnegIffOfPosLeftHRTheory.distNonneg_2 w q (hI.hfin v) argumentInProof_444 hS0).1) hMatrixZModDet hK0
   have boundedDegree_138 : w.heightImpl (D.z v) + w.heightImpl y + w.algebraMapInProof * S * Real.log (2 * S / δ) ≤ 2 * 10 ^ 6 * X ^ 8 := by
     have hAlgebraMapNonneg : 0 ≤ w.algebraMapInProof := le_trans (by linarith only [hD1]) w.cardLeAlgebraMap
     exact logLePow_49 (m := (m : ℝ)) hPowLtPowIffRight hSdef hBX isometryInProof_8 hI.hAlgebraMapLeT hAlgebraMapNonneg (hI.hD v)
@@ -262,17 +262,17 @@ theorem addLeMatrix_4 (hI : MatrixLabSubmoduleSomeData w ω n T matrixInProof_20
       (submoduleZMod_3 E (none, lab) (some (.inr j), lab) ((cN v : ℤ) : ZMod ((P : ℕ) ^ n))) := ⟨_, rfl⟩
   have algebraMapInProof_150 : dist (w.polynomialIdentity P (D.z v)) IsOpenIsConnectedCondition ≤ e₁ := by rw [hLc]; exact hd
   have hENNRealGt : ∑ i, Cone.eNNRealLeMetric P n (b i) = rangeIoi_3 n b :=
-    (rangeIoiIdentity w.fueterPolyaConjectureStatement b hI.hb (fun i m' μ h =>
+    (rangeIoiIdentity w.window_spec b hI.hb (fun i m' μ h =>
       ⟨(hI.hsupp i m' μ h).1, lt_of_lt_of_le (hI.hsupp i m' μ h).2 (hI.realInProof_4 P errInProof_14)⟩)).2
-  have hMatrixInr : -rangeIoi_3 n b ≤ conePairing IsOpenIsConnectedCondition (evalFinrankIdentity.existsCharZeroIsAlgClosed (w.A.res P)) := by
+  have hMatrixInr : -rangeIoi_3 n b ≤ conePairing IsOpenIsConnectedCondition (evalFinrankIdentity.smulNegCoordinateFiltration (w.A.res P)) := by
     rw [hLc, ← hENNRealGt]; exact coneLeMatrix_9 w.derivationInProof P h7 hI.hb hU evalFinrankIdentity
   have hltImpl : radius IsOpenIsConnectedCondition ≤ matrixInProof_20 * T := by
     have hsq : Real.sqrt (Fintype.card (Option (σ₀ ⊕ σ₁) × (L ≃ₐ[ℚ] L)) * n * Real.log P) ≤ T := by
-      have hAlgebraMapNeZero : 0 ≤ (n : ℝ) * Real.log P :=
+      have argumentInProof_405 : 0 ≤ (n : ℝ) * Real.log P :=
         mul_nonneg (Nat.cast_nonneg _) (Real.log_nonneg (by exact_mod_cast P.2.one_lt.le))
       have hprodImpl : (Fintype.card (Option (σ₀ ⊕ σ₁) × (L ≃ₐ[ℚ] L)) : ℝ) * n * Real.log P ≤ T * T := by
         rw [mul_assoc]
-        exact mul_le_mul hCardEqBy_31 (hI.hn P errInProof_14) hAlgebraMapNeZero (by linarith only [hT])
+        exact mul_le_mul hCardEqBy_31 (hI.hn P errInProof_14) argumentInProof_405 (by linarith only [hT])
       calc Real.sqrt _ ≤ Real.sqrt (T * T) := Real.sqrt_le_sqrt hprodImpl
         _ = T := Real.sqrt_mul_self (by linarith only [hT])
     have hnl := w.derivationInProof.sqrtBound_2 P h7 hI.hb (ϱ := matrixInProof_20.toNNReal)
@@ -288,12 +288,12 @@ theorem addLeMatrix_4 (hI : MatrixLabSubmoduleSomeData w ω n T matrixInProof_20
     have e2 : radius IsOpenIsConnectedCondition = dist IsOpenIsConnectedCondition 0 := rfl
     have hMatrixBound_2 : matrixInProof_20 ≤ matrixInProof_20 * T := le_mul_of_one_le_right (by linarith only [hOneLeMatrix]) coefficientNormInProof
     linarith only [h1, e1, e2, algebraMapInProof_150, hltImpl, hnzImpl, hI.he₁, hMatrixEqBy_5, hMatrixBound_2, hAlgebraMapEqEval, hB0, hT]
-  have hPolynomialIdentityEqRes : w.polynomialIdentity P (evalFinrankIdentity.existsCharZeroIsAlgClosed w.W) = evalFinrankIdentity.existsCharZeroIsAlgClosed (w.A.res P) := by
-    unfold FamElimInrDepNilData.existsCharZeroIsAlgClosed
+  have hPolynomialIdentityEqRes : w.polynomialIdentity P (evalFinrankIdentity.smulNegCoordinateFiltration w.W) = evalFinrankIdentity.smulNegCoordinateFiltration (w.A.res P) := by
+    unfold RenamedBlock.smulNegCoordinateFiltration
     rw [w.polynomialIdentityIdentity_6 hMemCoeIdentity, w.polynomialIdentityEqRes_3 hMemCoeIdentity]
-  have hResIdentity_5 : radius (evalFinrankIdentity.existsCharZeroIsAlgClosed (w.A.res P)) = radius (evalFinrankIdentity.existsCharZeroIsAlgClosed w.W) := by
+  have hResIdentity_5 : radius (evalFinrankIdentity.smulNegCoordinateFiltration (w.A.res P)) = radius (evalFinrankIdentity.smulNegCoordinateFiltration w.W) := by
     rw [← hPolynomialIdentityEqRes]; exact (w.polynomialIdentityIdentity_4 hMemCoeIdentity _).2
-  have hbdImpl := MulNonnegIffOfPosLeftHRTheory.distNonneg_2 w (w.pairNode P hMemCoeIdentity) (hI.hfin v) xEqZero hS0
+  have hbdImpl := MulNonnegIffOfPosLeftHRTheory.distNonneg_2 w (w.pairNode P hMemCoeIdentity) (hI.hfin v) argumentInProof_444 hS0
   have coeffInProof_53 : dist (D.z v) y ^ 2 ≤ dist (w.polynomialIdentity P (D.z v)) (w.polynomialIdentity P y) ^ 2 +
       8 * S * w.resMatrix (w.pairNode P hMemCoeIdentity) (D.z v) y S := by
     rw [w.polynomialIdentityIffValuation hMemCoeIdentity, w.polynomialIdentityIffValuation hMemCoeIdentity]; exact hbdImpl.2.2
@@ -306,28 +306,28 @@ theorem addLeMatrix_4 (hI : MatrixLabSubmoduleSomeData w ω n T matrixInProof_20
   rw [hnzImpl, (w.polynomialIdentityIdentity_4 hMemCoeIdentity y).2] at toFunInvFun_2
   have hMatrixEqBy_24 : conePairing (w.polynomialIdentity P (D.z v)) (w.polynomialIdentity P y) ≤ conePairing (D.z v) y + T := by
     linarith only [coeffInProof_53, valuationEqOne_5, toFunInvFun_2, hC]
-  have hdist : dist y (evalFinrankIdentity.existsCharZeroIsAlgClosed w.W) ≤ 3 / (16 * X) := by
+  have hdist : dist y (evalFinrankIdentity.smulNegCoordinateFiltration w.W) ≤ 3 / (16 * X) := by
     have : 3 / (16 * X) = 1 / (16 * X) + 2 * (1 / (16 * X)) := by ring
     rw [this]; linarith only [hdy, hδ1, castSuccInProof_5]
-  have hdr : dist (w.polynomialIdentity P y) (evalFinrankIdentity.existsCharZeroIsAlgClosed (w.A.res P)) ≤ dist y (evalFinrankIdentity.existsCharZeroIsAlgClosed w.W) := by
+  have hdr : dist (w.polynomialIdentity P y) (evalFinrankIdentity.smulNegCoordinateFiltration (w.A.res P)) ≤ dist y (evalFinrankIdentity.smulNegCoordinateFiltration w.W) := by
     rw [← hPolynomialIdentityEqRes]; exact w.distBound_24 P _ _
-  have hA : radius (D.z v) * dist y (evalFinrankIdentity.existsCharZeroIsAlgClosed w.W) ≤ 3 / 8 := by
+  have hA : radius (D.z v) * dist y (evalFinrankIdentity.smulNegCoordinateFiltration w.W) ≤ 3 / 8 := by
     have := mul_le_mul maxNonnegative_9 hdist dist_nonneg (by linarith only [hClosedBallMembership])
     have e : 2 * X * (3 / (16 * X)) = 3 / 8 := by field_simp; ring
     linarith only [this, e]
-  have hA' : radius (w.polynomialIdentity P (D.z v)) * dist (w.polynomialIdentity P y) (evalFinrankIdentity.existsCharZeroIsAlgClosed (w.A.res P)) ≤ 3 / 8 := by
+  have hA' : radius (w.polynomialIdentity P (D.z v)) * dist (w.polynomialIdentity P y) (evalFinrankIdentity.smulNegCoordinateFiltration (w.A.res P)) ≤ 3 / 8 := by
     rw [hnzImpl]; exact (mul_le_mul_of_nonneg_left hdr (valueNonneg _)).trans hA
-  have hAEqLeTrans : radius (D.z v) * dist (evalFinrankIdentity.existsCharZeroIsAlgClosed w.W) y ≤ 3 / 8 := by rw [dist_comm]; exact hA
-  have hB' : radius (evalFinrankIdentity.existsCharZeroIsAlgClosed (w.A.res P)) * dist (w.polynomialIdentity P (D.z v)) IsOpenIsConnectedCondition ≤ e₁ * T := by
+  have hAEqLeTrans : radius (D.z v) * dist (evalFinrankIdentity.smulNegCoordinateFiltration w.W) y ≤ 3 / 8 := by rw [dist_comm]; exact hA
+  have hB' : radius (evalFinrankIdentity.smulNegCoordinateFiltration (w.A.res P)) * dist (w.polynomialIdentity P (D.z v)) IsOpenIsConnectedCondition ≤ e₁ * T := by
     rw [hResIdentity_5, mul_comm]; exact mul_le_mul algebraMapInProof_150 hByIdentity_56 hValueNonnegIdentity_4 hLeTransIdentity_2
-  have h2 := matrixLeDist_2 (evalFinrankIdentity.existsCharZeroIsAlgClosed (w.A.res P)) (w.polynomialIdentity P (D.z v)) IsOpenIsConnectedCondition
-  rw [matrixIdentity (evalFinrankIdentity.existsCharZeroIsAlgClosed (w.A.res P)) (w.polynomialIdentity P (D.z v)), matrixIdentity (evalFinrankIdentity.existsCharZeroIsAlgClosed (w.A.res P)) IsOpenIsConnectedCondition] at h2
-  have h4 := matrixLeDist_2 (w.polynomialIdentity P (D.z v)) (w.polynomialIdentity P y) (evalFinrankIdentity.existsCharZeroIsAlgClosed (w.A.res P))
-  have h5 := matrixLeDist_2 (D.z v) (evalFinrankIdentity.existsCharZeroIsAlgClosed w.W) y
+  have h2 := matrixLeDist_2 (evalFinrankIdentity.smulNegCoordinateFiltration (w.A.res P)) (w.polynomialIdentity P (D.z v)) IsOpenIsConnectedCondition
+  rw [matrixIdentity (evalFinrankIdentity.smulNegCoordinateFiltration (w.A.res P)) (w.polynomialIdentity P (D.z v)), matrixIdentity (evalFinrankIdentity.smulNegCoordinateFiltration (w.A.res P)) IsOpenIsConnectedCondition] at h2
+  have h4 := matrixLeDist_2 (w.polynomialIdentity P (D.z v)) (w.polynomialIdentity P y) (evalFinrankIdentity.smulNegCoordinateFiltration (w.A.res P))
+  have h5 := matrixLeDist_2 (D.z v) (evalFinrankIdentity.smulNegCoordinateFiltration w.W) y
   have h2' := (abs_le.1 h2).1
   have h4Impl := (abs_le.1 h4).1
   have h5' := (abs_le.1 h5).1
   have hTe : e₁ * T + T + 1 ≤ 10 * (e₁ + 3) * T := by nlinarith only [hLeTransIdentity_2, coefficientNormInProof]
   linarith only [hMatrixInr, h2', h4Impl, h5', hMatrixEqBy_24, hA', hAEqLeTrans, hB', hTe]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

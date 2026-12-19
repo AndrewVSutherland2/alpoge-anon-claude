@@ -105,7 +105,7 @@ theorem leSelfPow (w : PairMemDomUpperData) {ω : TotalDegreeRegularCondition} {
     exact ⟨E, hE⟩
   choose! E hE using hEx
   have homogeneousComponentMemMove := PairMemDomUpperData.FamilyCondition.move hst hloc h g
-  obtain ⟨y, f, hy, rEqZero, hfe, hfy⟩ := h
+  obtain ⟨y, f, hy, argumentInProof_438, hfe, hfy⟩ := h
   obtain ⟨y₂, f₂, hy₂, hHFInProof_3, hHFInProof_5, hHFInProof_4⟩ := homogeneousComponentMemMove
   have hExpBound_9 : ((1 / 2 : ℝ≥0) : ℝ) = 1 / 2 := by norm_num
   have hyh := hy.smul w.bGt (1 / 2 : ℝ≥0)
@@ -265,7 +265,7 @@ theorem leSelfPow (w : PairMemDomUpperData) {ω : TotalDegreeRegularCondition} {
       _ ≤ G⁻¹ + (1 / 2 * f P + 1 / 2 * (f₂ P + S⁻¹ ^ 4)) := by gcongr
       _ ≤ (f P + f₂ P) / 2 + S⁻¹ ^ 2 := by linarith
   have hDivNonnegIdentity_2 : ∀ P, 0 ≤ (f P + f₂ P) / 2 := fun P => by
-    have := rEqZero P
+    have := argumentInProof_438 P
     have := hHFInProof_3 P
     positivity
   have hgeImpl : ∑ P ∈ ω.S, ω.w P * ((f P + f₂ P) / 2) ≤ e := by

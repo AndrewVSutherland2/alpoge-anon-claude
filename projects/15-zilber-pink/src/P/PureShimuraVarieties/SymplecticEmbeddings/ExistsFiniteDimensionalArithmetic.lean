@@ -1,5 +1,5 @@
 import P.PureShimuraVarieties.SymplecticEmbeddings.SymplecticGroupSymplecticGroup
-import P.MumfordTateHeights.ThetaFunctions.StatementEqProofType
+import P.MumfordTateHeights.ThetaFunctions.ExistsSubCommuteOfSliceEq
 import P.MumfordTateHeights.ThetaFunctions.FractionRingAlgebraMap
 
 set_option autoImplicit false
@@ -90,7 +90,7 @@ theorem subalgebraSubmoduleMatrix (l2Impl : TendstoFilterCondition) (base : Sieg
     exact ⟨_, (a4Impl g).1 σ _ _ _ _ _ _ m1 prodEqMul, by
       simp only [coreConditionIff, map_mul, u4, coreConditionIff.1 e, map_one, map_neg, mul_one, neg_mul_neg]⟩
 
-theorem existsFiniteDimensionalArithmetic (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (base : SiegelModularVarieties.SubringBaseCondition) (a1 : FromBlocksUCondition) (dbImpl : StdIntermediateFieldCondition) (c2 : ThetaFunctions.MatrixIntermediateFieldCondition) (f1 : ThetaFunctions.hcoordEach) (g : ℕ) :
+theorem existsFiniteDimensionalArithmetic (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (base : SiegelModularVarieties.SubringBaseCondition) (a1 : FromBlocksUCondition) (dbImpl : StdIntermediateFieldCondition) (c2 : ThetaFunctions.MatrixIntermediateFieldCondition) (f1 : ThetaFunctions.hcoordEach) (g : ℕ) :
     ∃ C : ℕ, ∀ (k : snocLast) (τ : Pt g) (S : Finset (Pt g)), FiniteDimensional ℚ k →
       (∀ σ : ℂ ≃+* ℂ, (∀ a ∈ k, σ a = a) → ∃ (τ' : Pt g) (u : _) (γ : submoduleAddSubmonoid g), SrcTgtCoreConditionToRData σ τ τ' u ∧ arithmeticActionImpl γ.1 τ' ∈ S) →
         ∃ k' : snocLast, k ≤ k' ∧ FiniteDimensional ℚ k' ∧ Module.finrank ℚ k' ≤ C * Module.finrank ℚ k * S.card ∧

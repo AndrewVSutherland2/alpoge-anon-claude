@@ -49,7 +49,7 @@ theorem primeFinrank (hT : KroneckerSymmetricSeparationData) (hEvalGtElim : Numb
   have hD : 1 ≤ (discr F).natAbs := Int.natAbs_pos.mpr (discr_ne_zero F)
   have hDiscrIdentity : |(discr F : ℝ)| = ((discr F).natAbs : ℝ) := by rw [Nat.cast_natAbs, Int.cast_abs]
   have listHeightLog : 0 ≤ h := hh ▸ add_nonneg (valueNonneg_2 _) (valueNonneg_2 _)
-  have differentiableOnEqExp : 0 ≤ Real.log 3456 := Real.log_nonneg (by norm_num)
+  have argumentInProof_397 : 0 ≤ Real.log 3456 := Real.log_nonneg (by norm_num)
   obtain ⟨u₁, u₁', hu₁, hRingHomNotMem, hAlgebraicGeometrySurjective_2, hJInv⟩ := vAddIdentity_28 (jInv W₁)
   obtain ⟨lamSubmodule, u₂', hu₂, hLamSubmoduleNotMemIdeal, hAlgebraicGeometrySurjective, hLamSubmoduleJInv⟩ := vAddIdentity_28 (jInv W₂)
   have hx : ∀ k, (![u₁, u₁', lamSubmodule, u₂'] : Fin 4 → F) k ≠ 0 := by

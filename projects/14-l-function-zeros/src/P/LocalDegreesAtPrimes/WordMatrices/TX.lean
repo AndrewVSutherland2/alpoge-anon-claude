@@ -37,7 +37,7 @@ theorem cardGt_17 (X : κ → submoduleAddSubmonoid A σ) : SubmoduleSubmoduleCo
     fun J => submoduleSystemDirectSumSubmodules (X.word J) (Y.word J), cardGt_14 X Y⟩
 @[reducible] def matrixGt_2 (X : κ → submoduleAddSubmonoid A σ) : submoduleAddSubmonoid A σ :=
   ⟨fun J => Σ i, (X i).ι J, fun J => ⨅ i, ((X i).S J).comap (selImpl ℚ (Sigma.mk i)),
-    fun J => submoduleSystemSub fun i => comapSubmoduleSub _ ((X i).word J), cardGt_17 X⟩
+    fun J => submoduleSystemSub fun i => comapSub _ ((X i).word J), cardGt_17 X⟩
 
 theorem matrixGtIff {X : κ → submoduleAddSubmonoid A σ} {J : ℕ} {x} :
     x ∈ ((matrixGt_2 X).S J).1 ↔ ∀ i, (fun a => x ⟨i, a⟩) ∈ ((X i).S J).1 := by
@@ -139,8 +139,8 @@ theorem MatrixFilterCondition.xGtFromCols (h' : MatrixFilterCondition a X' t' X 
   obtain ⟨g'', hAlgebraicIndependentEqBy, e''⟩ := h''
   refine ⟨_, hg'.matrixGt_21 hAlgebraicIndependentEqBy, ?_⟩
   filter_upwards [e', e''] with J h₁ h₂ x hx
-  obtain ⟨m₁, q₁⟩ := h₁ _ (SubmoduleSystem.Sub.directSumSubmodulesIffInl.1 hx).1
-  obtain ⟨m₂, q₂⟩ := h₂ _ (SubmoduleSystem.Sub.directSumSubmodulesIffInl.1 hx).2
+  obtain ⟨m₁, q₁⟩ := h₁ _ (SubmoduleSystem.Sub.directSumIffInl.1 hx).1
+  obtain ⟨m₂, q₂⟩ := h₂ _ (SubmoduleSystem.Sub.directSumIffInl.1 hx).2
   simp only [arithmeticActionIdentity_6, q₁, q₂, map_add, and_true]
   exact add_mem m₁ m₂
 theorem MatrixFilterCondition.matrixGt_2 {X' : κ → submoduleAddSubmonoid A σ} {t' : ∀ i, (X' i).matrixSymplecticGroup ρ} (h : ∀ i, MatrixFilterCondition a (X' i) (t' i) X t) :
@@ -156,12 +156,12 @@ theorem MatrixFilterCondition.fromColsGt (X Y : submoduleAddSubmonoid A σ) (t :
     MatrixFilterCondition 0 X t (X.xGtFromCols Y) fun J => fromCols (t J) (s J) := by
   classical
   refine ⟨_, (selGt_2 fun J => @Sum.inl (X.ι J) (Y.ι J)).transposeGt, .of_forall fun J x hx =>
-    ⟨SubmoduleSystem.Sub.directSumSubmodulesIffInl.2 ⟨?_, ?_⟩, ?_⟩⟩ <;> simp [arithmeticActionIdentity_6, arithmeticActionEqSum, selImpl, hx, ← Pi.zero_def]
+    ⟨SubmoduleSystem.Sub.directSumIffInl.2 ⟨?_, ?_⟩, ?_⟩⟩ <;> simp [arithmeticActionIdentity_6, arithmeticActionEqSum, selImpl, hx, ← Pi.zero_def]
 theorem MatrixFilterCondition.fromColsGt_2 (X Y : submoduleAddSubmonoid A σ) (t : X.matrixSymplecticGroup ρ) (s : Y.matrixSymplecticGroup ρ) :
     MatrixFilterCondition 0 Y s (X.xGtFromCols Y) fun J => fromCols (t J) (s J) := by
   classical
   refine ⟨_, (selGt_2 fun J => @Sum.inr (X.ι J) (Y.ι J)).transposeGt, .of_forall fun J x hx =>
-    ⟨SubmoduleSystem.Sub.directSumSubmodulesIffInl.2 ⟨?_, ?_⟩, ?_⟩⟩ <;> simp [arithmeticActionIdentity_6, arithmeticActionEqSum, selImpl, hx, ← Pi.zero_def]
+    ⟨SubmoduleSystem.Sub.directSumIffInl.2 ⟨?_, ?_⟩, ?_⟩⟩ <;> simp [arithmeticActionIdentity_6, arithmeticActionEqSum, selImpl, hx, ← Pi.zero_def]
 theorem MatrixFilterCondition.mvPolynomialIdentity_12 (X : κ → submoduleAddSubmonoid A σ) (t : ∀ i, (X i).matrixSymplecticGroup ρ) (i : κ) :
     MatrixFilterCondition 0 (X i) (t i) (submoduleAddSubmonoid.matrixGt_2 X) (detNeZero_2 t) := by
   classical

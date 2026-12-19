@@ -88,7 +88,7 @@ theorem SupIdentityCondition_2.injRatFunc (h : a.IsSaturated) {c : K} {w} (hw : 
   cases e with
   | zero => exact ⟨0, y, hy, inj (by simp [he, supIdentityEqAlgebraMap])⟩
   | succ e =>
-    have h₀ : arithmeticAction M.W (monomialRow (c, 1) (e + 1)) y () = 0 := (he ▸ supIdentityArithmeticAction c _ y).isomorphicImpl (aevalIdentity_142 hw)
+    have h₀ : arithmeticAction M.W (monomialRow (c, 1) (e + 1)) y () = 0 := (he ▸ supIdentityArithmeticAction c _ y).unique (aevalIdentity_142 hw)
     have hk : y ∈ (SubmoduleSystem.Sub.comap (M := M.toSubmoduleSystem) (monomialRow (c, 1) (e + 1)) ⊥).1 := funext fun _ => h₀
     rw [submoduleSystemSub_2 (by simp)] at hk
     obtain ⟨y', -, rfl⟩ := hk
@@ -162,7 +162,7 @@ theorem iffOrderEmbOfFin [IsAlgClosed K] (𝔟 : SaturatedFamily M) {s : K} {w} 
   have hy' : arithmeticAction M.W (monomialRow (s, 1) e) y () ∈ analyticAtIdentity (𝔟.fiber (s, 1)) :=
     hALe (le_iSup (fun e => (𝔟.b e).map (monomialRow (s, 1) e)) e) ⟨y, hy, rfl⟩
   rw [he] at hvImpl
-  rw [← hvImpl.isomorphicImpl (supIdentityArithmeticAction s e y)] at hy'
+  rw [← hvImpl.unique (supIdentityArithmeticAction s e y)] at hy'
   exact (Submodule.smul_mem_iff _ fun h₀ => hq' (dvd_iff_isRoot.2 h₀)).1 hy'
 
 end ArithmeticProofFramework.ResidueGeometry.RatFuncOnePointTheory

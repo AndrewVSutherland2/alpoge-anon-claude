@@ -65,7 +65,7 @@ theorem castNonnegLog : PrimesConditionCondition_2 := by
   have hPowIdentity_88 : W.t ^ 2 ≤ 2 * W.J := by have := fromRowsEqMul 2 (by norm_num); linarith
   have hPowIdentity_93 : W.t ^ 3 ≤ W.J := fromRowsEqMul 3 (by norm_num)
   have F : ∀ (z : ℝ) (j : Fin n), ∃ (y : A.M.F) (B : Finset Nat.Primes), W.t ^ 2 ≤ z ∧ z ≤ 2 * W.J →
-      (A.IsFiniteStepGenerated y ∧ BinaryForms.IsIntegerStepWithin y W.subringMembership_7 ∧ d.D y ≤ (1 + W.subringMembership_2) * ((j : ℕ) + 1) * zilberPinkHeightsIdentity W.t W.Λ * z + W.subringMembershipCard_2 ∧
+      (A.IsFiniteStepGenerated y ∧ BinaryForms.IsIntegerStepWithin y W.subringMembership_7 ∧ d.D y ≤ (1 + W.subringMembership_2) * ((j : ℕ) + 1) * windowSecondMoment W.t W.Λ * z + W.subringMembershipCard_2 ∧
       (B.card : ℝ) ≤ 2 * W.t⁻¹ ^ 3 * idealNeZero W.J + 2 * W.J ^ 4 ∧
       ∀ P ∈ primesInProof W.J, P ∉ B → ∃ E, ZModCondition ((P : ℕ) ^ n) (fun _ : Unit => ResidueGeometry.submoduleInProof_60 z 0) E (W.J⁻¹ ^ 4) ∧
         dist (A.reduceFiltration P y) (W.ζ P E (Pi.single ((), j) 1)) ≤ W.subringMembershipCard) := by
@@ -120,7 +120,7 @@ theorem castNonnegLog : PrimesConditionCondition_2 := by
     memOfValuationLeOne := 11 * W.t
     hP := fun P hP => ⟨(hIcoInclusion P (hsub P hP)).2.2.1, (hIcoInclusion P (hsub P hP)).2.2.2.trans (by linarith [hB.logBound_7])⟩
     lam := (leCeilPrimes W.b W.t : ℝ≥0)
-    κ := zilberPinkHeightsIdentity W.t W.Λ
+    κ := windowSecondMoment W.t W.Λ
     κ₁ := subringMembership_3 W.t W.Λ
     κ' := PrimePowerModules.zetaInProof (subringMembership W.t) W.Λ
     hValueNonneg_3 := le_trans (by positivity) hKW.1
@@ -164,7 +164,7 @@ theorem castNonnegLog : PrimesConditionCondition_2 := by
       memOfValuationLeOne := rfl
       c₀ := hB.hLe_6.2.2
       lam := ?_
-      zilberPinkHeightsIdentity := ?_
+      kappa_bounds := ?_
       eXImpl := ?_
       hLamNonneg := ?_
       naturalInProof_4 := Nat.floor_le (pow_nonneg t0 _)
@@ -178,8 +178,8 @@ theorem castNonnegLog : PrimesConditionCondition_2 := by
       η := rfl }
   · show ((leCeilPrimes W.b W.t : ℝ≥0) : ℝ) = ((⌈W.t ^ W.b⌉₊ : ℕ) : ℝ)
     rw [hl]
-  · show ((leCeilPrimes W.b W.t : ℝ≥0) : ℝ) ^ 2 / 3 ≤ zilberPinkHeightsIdentity W.t W.Λ ∧ zilberPinkHeightsIdentity W.t W.Λ ≤ PrimePowerModules.zetaInProof (subringMembership W.t) W.Λ ∧
-      PrimePowerModules.zetaInProof (subringMembership W.t) W.Λ ≤ (1 + 3 / W.t ^ 2) * zilberPinkHeightsIdentity W.t W.Λ ∧
+  · show ((leCeilPrimes W.b W.t : ℝ≥0) : ℝ) ^ 2 / 3 ≤ windowSecondMoment W.t W.Λ ∧ windowSecondMoment W.t W.Λ ≤ PrimePowerModules.zetaInProof (subringMembership W.t) W.Λ ∧
+      PrimePowerModules.zetaInProof (subringMembership W.t) W.Λ ≤ (1 + 3 / W.t ^ 2) * windowSecondMoment W.t W.Λ ∧
       PrimePowerModules.zetaInProof (subringMembership W.t) W.Λ ≤ 2 / 5 * ((leCeilPrimes W.b W.t : ℝ≥0) : ℝ) ^ 2
     rw [hl]
     exact hKW
@@ -202,12 +202,12 @@ theorem castNonnegLog : PrimesConditionCondition_2 := by
     rw [eA]
     refine ⟨by positivity, ?_⟩
     have hX : 4 * W.t ^ 19 ≤ W.t ^ W.b := by
-      have memComplSingletonIff : W.t ^ 20 ≤ W.t ^ W.b := pow_le_pow_right₀ t1 (by have := hB.hBBound; omega)
+      have argumentInProof_436 : W.t ^ 20 ≤ W.t ^ W.b := pow_le_pow_right₀ t1 (by have := hB.hBBound; omega)
       have memComplSingletonIff_6 := pow_nonneg t0 19
       calc 4 * W.t ^ 19 ≤ 20 * W.t ^ 19 := by linarith
         _ ≤ W.t * W.t ^ 19 := mul_le_mul_of_nonneg_right hTBound_5 memComplSingletonIff_6
         _ = W.t ^ 20 := by ring
-        _ ≤ W.t ^ W.b := memComplSingletonIff
+        _ ≤ W.t ^ W.b := argumentInProof_436
     have hPowEqLeSelfPow_3 : 8 * W.t ^ 31 ≤ W.J := by
       have h32 := fromRowsEqMul 32 (by norm_num)
       have h31 := pow_nonneg t0 31

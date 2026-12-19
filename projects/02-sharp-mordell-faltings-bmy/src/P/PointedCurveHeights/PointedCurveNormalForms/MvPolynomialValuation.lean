@@ -5,9 +5,9 @@ noncomputable section
 open scoped LaurentSeries
 open IsLocalRing
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms.OrderTopAddLeMulSingleEqZeroTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.OrderTopAddLeMulSingleEqZeroTheory
 
-open Arithmetic.MilnorWood.GenusImpl
+open Arithmetic.MilnorWood.PointedCurveNormalForms
 
 def toFunMapOne {R S : Type} [CommRing R] [CommRing S] (ρ : R →+* S) : R⸨X⸩ →+* S⸨X⸩ where
   toFun y := y.map ρ
@@ -166,4 +166,4 @@ theorem coeffAlgebraMap {g : ℕ} (C : MvPolynomialPolynomialConstBallData K g) 
       · rw [distInProof_13 n h, hum.2 n h, mul_zero, sub_zero]
       · rw [h, hum.1, mul_one, sub_self]
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms.OrderTopAddLeMulSingleEqZeroTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.OrderTopAddLeMulSingleEqZeroTheory

@@ -5,46 +5,46 @@ public import P.EffectiveHeightBounds.KappaConstants.OneBoundSumLeSum
 
 namespace Arithmetic.Roth.Subspace
 
-theorem sumLeMax {N r : ℕ} (hr : 2 ≤ r) (a : Fin N → ℕ) {l s₃ logLeNatAbs : ℝ}
-    (hl : 0 ≤ l) (hs : 0 ≤ s₃) (hlg : 0 ≤ logLeNatAbs) :
-    l * (((∑ i, a i : ℕ) : ℝ) - 1) * logLeNatAbs - (l * ((N : ℝ) + 1) / r + s₃) * (((∑ i, a i : ℕ) : ℝ) * logLeNatAbs) ≤
-      max 0 (l * (((∑ i, univSup_8 r a i : ℕ) : ℝ) - 1) - s₃) * (univSup_6 r a : ℝ) * logLeNatAbs := by
+theorem sumLeMax {N r : ℕ} (hr : 2 ≤ r) (a : Fin N → ℕ) {l s₃ argumentInProof_481 : ℝ}
+    (hl : 0 ≤ l) (hs : 0 ≤ s₃) (hlg : 0 ≤ argumentInProof_481) :
+    l * (((∑ i, a i : ℕ) : ℝ) - 1) * argumentInProof_481 - (l * ((N : ℝ) + 1) / r + s₃) * (((∑ i, a i : ℕ) : ℝ) * argumentInProof_481) ≤
+      max 0 (l * (((∑ i, univSup_8 r a i : ℕ) : ℝ) - 1) - s₃) * (univSup_6 r a : ℝ) * argumentInProof_481 := by
   obtain ⟨-, hAddLeLog, -, hkA⟩ := oneBoundSumLeSum N r a hr
   have hCompletionIdentityEqUnfold : (0 : ℝ) < r := by exact_mod_cast (show 0 < r by omega)
   have hk0Impl : (0 : ℝ) ≤ univSup_6 r a := Nat.cast_nonneg _
-  have hR : 0 ≤ max 0 (l * (((∑ i, univSup_8 r a i : ℕ) : ℝ) - 1) - s₃) * (univSup_6 r a : ℝ) * logLeNatAbs :=
+  have hR : 0 ≤ max 0 (l * (((∑ i, univSup_8 r a i : ℕ) : ℝ) - 1) - s₃) * (univSup_6 r a : ℝ) * argumentInProof_481 :=
     mul_nonneg (mul_nonneg (le_max_left _ _) hk0Impl) hlg
   rcases Nat.eq_zero_or_pos (∑ i, a i) with h0 | hpos
   · rw [h0, Nat.cast_zero]
-    have e0 : l * (0 - 1) * logLeNatAbs - (l * ((N : ℝ) + 1) / r + s₃) * (0 * logLeNatAbs) = -(l * logLeNatAbs) := by ring
+    have e0 : l * (0 - 1) * argumentInProof_481 - (l * ((N : ℝ) + 1) / r + s₃) * (0 * argumentInProof_481) = -(l * argumentInProof_481) := by ring
     rw [e0]
     linarith [mul_nonneg hl hlg]
   · have hUnivSupIdentity : (univSup_6 r a : ℝ) ≤ ((∑ i, a i : ℕ) : ℝ) := by exact_mod_cast hkA hpos
     set A : ℝ := ((∑ i, a i : ℕ) : ℝ)
     set E : ℝ := ((∑ i, univSup_8 r a i : ℕ) : ℝ)
     set k : ℝ := (univSup_6 r a : ℝ)
-    have h1 : (l * (E - 1) - s₃) * k * logLeNatAbs ≤ max 0 (l * (E - 1) - s₃) * k * logLeNatAbs :=
+    have h1 : (l * (E - 1) - s₃) * k * argumentInProof_481 ≤ max 0 (l * (E - 1) - s₃) * k * argumentInProof_481 :=
       mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_max_right _ _) hk0Impl) hlg
-    have h2 : l * (A - 1 - ((N : ℝ) + 1) * A / r) * logLeNatAbs ≤ l * (k * (E - 1)) * logLeNatAbs :=
+    have h2 : l * (A - 1 - ((N : ℝ) + 1) * A / r) * argumentInProof_481 ≤ l * (k * (E - 1)) * argumentInProof_481 :=
       mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hAddLeLog hl) hlg
-    have h3 : s₃ * k * logLeNatAbs ≤ s₃ * A * logLeNatAbs :=
+    have h3 : s₃ * k * argumentInProof_481 ≤ s₃ * A * argumentInProof_481 :=
       mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hUnivSupIdentity hs) hlg
-    have e1 : (l * (E - 1) - s₃) * k * logLeNatAbs = l * (k * (E - 1)) * logLeNatAbs - s₃ * k * logLeNatAbs := by ring
-    have e2 : l * (A - 1) * logLeNatAbs - (l * ((N : ℝ) + 1) / r + s₃) * (A * logLeNatAbs) =
-        l * (A - 1 - ((N : ℝ) + 1) * A / r) * logLeNatAbs - s₃ * A * logLeNatAbs := by ring
+    have e1 : (l * (E - 1) - s₃) * k * argumentInProof_481 = l * (k * (E - 1)) * argumentInProof_481 - s₃ * k * argumentInProof_481 := by ring
+    have e2 : l * (A - 1) * argumentInProof_481 - (l * ((N : ℝ) + 1) / r + s₃) * (A * argumentInProof_481) =
+        l * (A - 1 - ((N : ℝ) + 1) * A / r) * argumentInProof_481 - s₃ * A * argumentInProof_481 := by ring
     rw [e2]
     linarith
 
-theorem sumLeSumUniv : ArithmeticRothCondition_14 := by
-  intro N d r l s₃ Δ J ι _ a logLeNatAbs hr hl hs hΔ hJImpl hlg mulLeMulOfNonnegRight_10 hS
+theorem sumLeSumUniv : ScaledExponentSumBound := by
+  intro N d r l s₃ Δ J ι _ a argumentInProof_481 hr hl hs hΔ hJImpl hlg mulLeMulOfNonnegRight_10 hS
   have hCompletionIdentityEqUnfold : (0 : ℝ) < r := by exact_mod_cast (show 0 < r by omega)
   have hc : 0 ≤ l * ((N : ℝ) + 1) / r + s₃ := by positivity
   have hsum := Finset.sum_le_sum fun P (_ : P ∈ Finset.univ) =>
     sumLeMax hr (a P) hl hs (hlg P)
-  have e : ∑ P, (l * (((∑ i, a P i : ℕ) : ℝ) - 1) * logLeNatAbs P -
-        (l * ((N : ℝ) + 1) / r + s₃) * (((∑ i, a P i : ℕ) : ℝ) * logLeNatAbs P)) =
-      l * ∑ P, (((∑ i, a P i : ℕ) : ℝ) - 1) * logLeNatAbs P -
-        (l * ((N : ℝ) + 1) / r + s₃) * ∑ P, ((∑ i, a P i : ℕ) : ℝ) * logLeNatAbs P := by
+  have e : ∑ P, (l * (((∑ i, a P i : ℕ) : ℝ) - 1) * argumentInProof_481 P -
+        (l * ((N : ℝ) + 1) / r + s₃) * (((∑ i, a P i : ℕ) : ℝ) * argumentInProof_481 P)) =
+      l * ∑ P, (((∑ i, a P i : ℕ) : ℝ) - 1) * argumentInProof_481 P -
+        (l * ((N : ℝ) + 1) / r + s₃) * ∑ P, ((∑ i, a P i : ℕ) : ℝ) * argumentInProof_481 P := by
     rw [Finset.sum_sub_distrib, Finset.mul_sum, Finset.mul_sum]
     congr 1 <;> exact Finset.sum_congr rfl fun P _ => by ring
   rw [e] at hsum

@@ -69,9 +69,9 @@ theorem resResSub (ε : ℕ → 𝓞 L) (hε : IdealSpanCondition_2 p.1.P ε) (h
     rw [← hColMembership, hsum, ← hEqInProof_34]
     exact hres
   have hf : (f : ℝ) ≠ 0 := by
-    intro rEqZero
-    have hValueEqZero_26 : f = 0 := by exact_mod_cast rEqZero
-    rw [hValueEqZero_26, pow_zero] at hcard
+    intro argumentInProof_438
+    have argumentInProof_425 : f = 0 := by exact_mod_cast argumentInProof_438
+    rw [argumentInProof_425, pow_zero] at hcard
     have hsub := (Nat.card_eq_one_iff_unique.mp hcard).1
     rw [Ideal.Quotient.subsingleton_iff] at hsub
     have h1 : (1 : 𝓞 L) ∈ p.1.isPrimeIffEval := hsub ▸ Submodule.mem_top

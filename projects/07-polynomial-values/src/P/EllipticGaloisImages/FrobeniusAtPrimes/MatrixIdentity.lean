@@ -19,12 +19,12 @@ private lemma mulEqMatrix_4 {l : ℕ} (hl : l.Prime) (M : Matrix (Fin 2) (Fin 2)
   set g := Int.gcd a c with hg
   set x := Int.gcdA a c
   set y := Int.gcdB a c
-  have hAlgebraMapNeZero : (l : ℤ) ≠ 0 := by exact_mod_cast hl.ne_zero
+  have argumentInProof_405 : (l : ℤ) ≠ 0 := by exact_mod_cast hl.ne_zero
   have hg0 : (g : ℤ) ≠ 0 := by
     intro h0
     rw [h0, zero_mul] at ha hc
     rw [ha, hc] at hM
-    exact hAlgebraMapNeZero (by linarith)
+    exact argumentInProof_405 (by linarith)
   have hunit : x * a₀ + y * c₀ = 1 := by
     apply mul_left_cancel₀ hg0
     rw [mul_one]
@@ -48,7 +48,7 @@ private lemma mulEqMatrix_4 {l : ℕ} (hl : l.Prime) (M : Matrix (Fin 2) (Fin 2)
     have hslImpl : a₀ * d - b * c₀ = l := by rw [h1] at hs; simpa using hs
     set t := x * b + y * d
     have hLogEqMulPos : (0 : ℤ) < l := by exact_mod_cast hl.pos
-    have ht0Impl : 0 ≤ t % l := Int.emod_nonneg t hAlgebraMapNeZero
+    have ht0Impl : 0 ≤ t % l := Int.emod_nonneg t argumentInProof_405
     have htlImpl : t % l < l := Int.emod_lt_of_pos t hLogEqMulPos
     let T : SL(2, ℤ) := ⟨!![1, -(t / l); 0, 1], by rw [Matrix.det_fin_two_of]; ring⟩
     refine ⟨T * δ₀, some ⟨(t % l).toNat, by omega⟩, ?_⟩
@@ -61,7 +61,7 @@ private lemma mulEqMatrix_4 {l : ℕ} (hl : l.Prime) (M : Matrix (Fin 2) (Fin 2)
   ·
     have hslImpl : a₀ * d - b * c₀ = 1 := by
       rw [h1] at hs
-      exact mul_left_cancel₀ hAlgebraMapNeZero (by rw [hs, mul_one])
+      exact mul_left_cancel₀ argumentInProof_405 (by rw [hs, mul_one])
     set t := x * b + y * d
     let T : SL(2, ℤ) := ⟨!![1, -t; 0, 1], by rw [Matrix.det_fin_two_of]; ring⟩
     refine ⟨T * δ₀, none, ?_⟩

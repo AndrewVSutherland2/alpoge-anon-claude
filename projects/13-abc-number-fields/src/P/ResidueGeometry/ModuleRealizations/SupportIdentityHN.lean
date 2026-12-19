@@ -39,21 +39,21 @@ variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} (c : Core W) {
 
 theorem torInProof_7 : FiniteMassSubmoduleSystem.SubAppCondition c.φ := c.logLeNatAbs
 
-theorem torIdentity_8 (N : MatrixZModCondition c.W'.M) (D : ℕ) (t : (PrimeFieldClosure p)ˣ) (x : c.W'.M.F) :
+theorem torIdentity_8 (N : OppositeFiltrationPair c.W'.M) (D : ℕ) (t : (PrimeFieldClosure p)ˣ) (x : c.W'.M.F) :
     c.evalEqZero_2 (subgroupSub (N.tor p D t) • x) = subgroupSub ((N.map (torInProof_7 c)).tor p D t) • c.evalEqZero_2 x := by
   rw [← N.unitsEqTor (torInProof_7 c)]
   exact isHomogeneousEqSubgroupSub (torInProof_7 c) _ x
 
-theorem iffTor {x y : c.W'.M.F} {δ : ℝ} : CondSuccCondition (c.evalEqZero_2 x) (c.evalEqZero_2 y) δ ↔ CondSuccCondition x y δ :=
+theorem iffTor {x y : c.W'.M.F} {δ : ℝ} : ShiftClose (c.evalEqZero_2 x) (c.evalEqZero_2 y) δ ↔ ShiftClose x y δ :=
   isHomogeneousIff (torInProof_7 c)
 
-theorem coneInProof_29 (N : MatrixZModCondition c.W'.M) {x : c.W'.M.F} (h : N.DifferentiableOnIccCondition x) :
-    (N.map (torInProof_7 c)).DifferentiableOnIccCondition (c.evalEqZero_2 x) :=
+theorem coneInProof_29 (N : OppositeFiltrationPair c.W'.M) {x : c.W'.M.F} (h : N.PairingsCancelOnSteps x) :
+    (N.map (torInProof_7 c)).PairingsCancelOnSteps (c.evalEqZero_2 x) :=
   (ResidueGeometry.coneInProof_4 c.φ ((torInProof_7 c) Unit)).2 h
 
 theorem coneMonoGt {ζ : BotStepLinesCases c.W' n} {ξ : SubmoduleZModCarrier c.W' n} {A : Type} [Fintype A]
     [DecidableEq A]
-    {Z : A → MixedSampleSpace → ZMod (p ^ n)} {l : A} {N : MatrixZModCondition c.W'.M} (h : MatrixSubfieldCondition ζ ξ Z l N) :
+    {Z : A → MixedSampleSpace → ZMod (p ^ n)} {l : A} {N : OppositeFiltrationPair c.W'.M} (h : MatrixSubfieldCondition ζ ξ Z l N) :
     MatrixSubfieldCondition (backInProof c ζ) (fun Z w a => c.evalEqZero_2 (ξ Z w a)) Z l (N.map (torInProof_7 c)) := by
   refine ⟨fun a => coneInProof_29 c N (h.1 a), fun w a t hw => ?_⟩
   obtain ⟨C, hC⟩ := h.2 w a t hw
@@ -132,7 +132,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules RadialM
 
 private def towerImpl {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p} [W.IsDense] {D : PrimeDigitModel W}
     {n : ℕ} {η l : ℝ}
-    (T : SubReadSurjReadData D n η l) (h : ResidueGeometry.IsAdmissibleWindow p η l) : TowerConstantsImpl W n l η where
+    (T : SubReadSurjReadData D n η l) (h : ResidueGeometry.IsAdmissibleWindow p η l) : DigitLevelRules W n l η where
   G := T.G
   q := T.q
   f := T.f
@@ -213,7 +213,7 @@ private theorem distLeLam_9 [W.IsDense] {D : PrimeDigitModel W} (S : PrimePowerF
     (hE : IsUniformLocal (fun ω α => E α ω)) :
     dist (S.gramEqDet (gam (submoduleInProof_132 η Λ)) n E a) (Ultralimits.tendstoGtElimDistinct 𝒥 E a) ^ 2 ≤
       n * (∑ q, (a q : ℝ)) ^ 2 * ((η * lam) ^ 2 * (Λ.card * windowMass η)) := by
-  obtain ⟨-, -, isOpenMemTarget⟩ := measurePrimeIdentity_4 h hl
+  obtain ⟨-, -, argumentInProof_479⟩ := measurePrimeIdentity_4 h hl
   have link : ∀ (l : Λ) (j : Fin n) E, IsUniformLocal E → 𝒥.comb (fun _ : Unit => E)
       (fun q => if q.2 = (l, j) then 1 else 0) = S.G (windowIndicator η l) n (j + 1) E := fun l j E hE => by
     rw [e l j E hE]
@@ -221,7 +221,7 @@ private theorem distLeLam_9 [W.IsDense] {D : PrimeDigitModel W} (S : PrimePowerF
   have steps : IsWindowRangeWeight p (∑ l ∈ Λ, (lo η l).toNNReal • windowIndicator η l) :=
       IsWindowRangeWeight.mprInProof fun l hl => (filterIndicatorBase (hI l hl)).smul _
   rw [S.toNNRealIdentity_5 hI 𝒥 link hE a]
-  exact (S.distLeSum ok.pf steps hE a).trans (mul_le_mul_of_nonneg_left isOpenMemTarget (by positivity))
+  exact (S.distLeSum ok.pf steps hE a).trans (mul_le_mul_of_nonneg_left argumentInProof_479 (by positivity))
 
 end Windows
 
@@ -243,10 +243,10 @@ theorem coreExpBound : ArithmeticAllDegreesFormCondition_71 := by
     ⟨D, L l, hT l⟩, fun j E hE => (e' _ _).trans (congrArg c.evalEqZero_2 (e l j E hE))⟩⟩
   have ok := gamSubmodule hw hNeInProof hI hlam
   obtain ⟨ξ, hξ⟩ := sc p W c D S (submoduleInProof_132 η Λ) lam m isOpenSubmodule (submoduleInclusion hI) ok
-  obtain ⟨zilberPinkHeightsIdentity, subringMembership_3⟩ := gamIdentity_33 hw hlam
+  obtain ⟨argumentInProof_168, subringMembership_3⟩ := gamIdentity_33 hw hlam
   have zeta := S.lamInProof_3 (n := m + 1) ok.pf ok.le
-  rw [zilberPinkHeightsIdentity, subringMembership_3] at zeta
-  rw [zilberPinkHeightsIdentity] at hξ
+  rw [argumentInProof_168, subringMembership_3] at zeta
+  rw [argumentInProof_168] at hξ
   refine ⟨backInProof c (S.gramEqDet (gam (submoduleInProof_132 η Λ)) (m + 1)), ξ, smulGram c zeta, hξ, fun E a hE => ?_⟩
   have tendstoGtElimDistinct : Ultralimits.tendstoGtElimDistinct zetaInProof_4 E a = c.evalEqZero_2 (Ultralimits.tendstoGtElimDistinct 𝒥 E a) := e' _ _
   rw [tendstoGtElimDistinct]

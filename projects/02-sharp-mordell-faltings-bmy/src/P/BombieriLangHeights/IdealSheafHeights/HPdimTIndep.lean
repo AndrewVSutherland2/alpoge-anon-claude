@@ -8,7 +8,7 @@ public import P.EffectiveFunctionFields.DivisorialForms.IterateIterateSuccApply
 noncomputable section
 namespace Arithmetic.CompleteVarieties.IdealSheafHeights.LiftLiftConditionCondition_10
 open AbcStatement NumberField Module Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives Arithmetic.V.EffectiveLogDerivatives.HeightTransferImpl Arithmetic.V.SchemeSetting
-open Arithmetic.CompleteVarieties Arithmetic.CompleteVarieties.LangCondition_3
+open Arithmetic.CompleteVarieties Arithmetic.CompleteVarieties.PlaceLogJacobianBound
 
 private theorem algOfSize_4 {τ K : Type} [CommRing K] {g g' : ℕ} {y : τ → K} {x : K} (h : g ≤ g')
     (hx : AlgOfSize g y x) : AlgOfSize g' y x := by
@@ -56,27 +56,27 @@ private theorem boundBound_5 (hPL : NumberFieldPlaceCondition) {F : Type} [Field
   rw [he, (hl (factorial a) ⟨m, hm0⟩).2.1]
   exact le_mul_of_one_le_right (zero_le_one.trans (hl (factorial a) 1).1) (hl ⟨m, hm0⟩ 1).1
 
-theorem algOfSizeMatrixDet_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (hL : SizeCalculus.ModelCondition G) {g : ℕ} {P : Pair}
+theorem algOfSizeMatrixDet_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hL : SizeCalculus.ModelCondition G) {g : ℕ} {P : Pair}
     {T : Fin P.n → Fin (P.M + 1)} (hP : AlgebraicIndependentAlgOfSize g P T) (hT : HeightBounds.ArithmeticEffectiveFormCondition P T) {c : P.K} {e : ℕ} (he : e ≤ g)
     (hc : AlgOfSize g (P.x ∘ T) c) {u : Fin P.n → P.K} (hu : ∀ l, AlgOfSize (G g) (P.x ∘ T) (u l)) :
     AlgOfSize (G^[4] g) (P.x ∘ T) (P.matrixDet u) ∧
       AlgOfSize (G^[6] g) (P.x ∘ T) (c * P.matrixDet u ^ e) := by
   classical
   let E : FieldCharZeroCharZeroQuotData := ⟨P.K, Fin P.n, P.x ∘ T, hP.2.1⟩
-  have hg1 : g ≤ G g := hG.bLePow 1 g
+  have hg1 : g ≤ G g := hG.le_iterate 1 g
   have hx0 : AlgOfSize g (P.x ∘ T) (P.x 0) := hP.2.2.1 0
   have hJImpl : AlgOfSize (G^[4] g) (P.x ∘ T) (P.matrixDet u) :=
     (algOfSizeMatrixDet hG hL (powLePowRightTwoPos_3 hg1 hP) hT (algOfSize_4 hg1 hx0) hu).1
   refine ⟨hJImpl, ?_⟩
   have h0 : AlgOfSize (G^[4] g) (P.x ∘ T) (0 : P.K) := by
     rw [Function.iterate_succ_apply']
-    have h := (hL.1 E (G^[3] g) _ _ (algOfSize_4 (hG.bLePow 3 g) hx0)
-      (algOfSize_4 (hG.bLePow 3 g) hx0)).2.2.2.2.2 0 (by simp)
+    have h := (hL.1 E (G^[3] g) _ _ (algOfSize_4 (hG.le_iterate 3 g) hx0)
+      (algOfSize_4 (hG.le_iterate 3 g) hx0)).2.2.2.2.2 0 (by simp)
     rw [Int.cast_zero] at h
     exact h
   have hpowImpl : AlgOfSize (G^[5] g) (P.x ∘ T) (P.matrixDet u ^ e) := by
     have hdetImpl := (hL.2.1 E (G^[4] g) (Fin e)).2 (Matrix.diagonal fun _ : Fin e => P.matrixDet u)
-      (by rw [Fintype.card_fin]; exact he.trans (hG.bLePow 4 g)) fun i j => by
+      (by rw [Fintype.card_fin]; exact he.trans (hG.le_iterate 4 g)) fun i j => by
         rw [Matrix.diagonal_apply]
         split_ifs
         · exact hJImpl
@@ -85,13 +85,13 @@ theorem algOfSizeMatrixDet_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (hL :
     rw [Function.iterate_succ_apply']
     exact hdetImpl
   rw [Function.iterate_succ_apply']
-  exact (hL.1 E (G^[5] g) _ _ (algOfSize_4 (hG.bLePow 5 g) hc) hpowImpl).2.1
+  exact (hL.1 E (G^[5] g) _ _ (algOfSize_4 (hG.le_iterate 5 g) hc) hpowImpl).2.1
 
 end Arithmetic.CompleteVarieties.IdealSheafHeights.LiftLiftConditionCondition_10
 
 namespace Arithmetic.CompleteVarieties.IdealSheafHeights
 open AbcStatement NumberField Module Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives Arithmetic.V.EffectiveLogDerivatives.HeightTransferImpl Arithmetic.V.SchemeSetting
-open Arithmetic.CompleteVarieties Arithmetic.CompleteVarieties.LangCondition_3 LiftLiftConditionCondition_10
+open Arithmetic.CompleteVarieties Arithmetic.CompleteVarieties.PlaceLogJacobianBound LiftLiftConditionCondition_10
 
 theorem hPdimTIndep : LiftLiftConditionCondition_10 := by
   classical
@@ -99,7 +99,7 @@ theorem hPdimTIndep : LiftLiftConditionCondition_10 := by
   have hG := liftInProof_39.1
   let E : FieldCharZeroCharZeroQuotData := { K := P.K, τ := Fin P.n, y := P.x ∘ T, indep := hP.2.1 }
   have hnPImpl := gBound_2 hP
-  have hg1 : g ≤ G g := hG.bLePow 1 g
+  have hg1 : g ≤ G g := hG.le_iterate 1 g
   obtain ⟨hSfLeMul, hSc⟩ := hC E (G g) (show Fintype.card (Fin P.n) ≤ G g by simpa using hnPImpl.trans hg1)
   let S : Set P.K := {f | AlgOfSize (G g) (P.x ∘ T) f}
   have : Fintype S := hSfLeMul.fintype
@@ -107,9 +107,9 @@ theorem hPdimTIndep : LiftLiftConditionCondition_10 := by
     rw [← Set.toFinset_card, ← Set.ncard_eq_toFinset_card']
     exact hSc
   let ι := {u : Fin P.n → S // P.matrixDet (fun l => (u l : P.K)) ≠ 0} × Fin n
-  let evalEqZero_3 : ι → P.K := fun j => b j.2 * P.matrixDet (fun l => (j.1.1 l : P.K)) ^ e
+  let argumentInProof_464 : ι → P.K := fun j => b j.2 * P.matrixDet (fun l => (j.1.1 l : P.K)) ^ e
   let g₁ := G^[6] g
-  have hLeTransIdentity_15 : g ≤ g₁ := hG.bLePow 6 g
+  have hLeTransIdentity_15 : g ≤ g₁ := hG.le_iterate 6 g
   have hPowEqIterateSuccApply : G g₁ ≤ G' g := liftInProof_39.le (i := 7) (Function.iterate_succ_apply' G 6 g).ge (by norm_num)
   have hsize : ∀ (u : Fin P.n → S) (i : Fin n), AlgOfSize (G^[4] g) (P.x ∘ T) (P.matrixDet fun l => (u l : P.K)) ∧
       AlgOfSize g₁ (P.x ∘ T) (b i * P.matrixDet (fun l => (u l : P.K)) ^ e) :=
@@ -117,20 +117,20 @@ theorem hPdimTIndep : LiftLiftConditionCondition_10 := by
   have hcard : Fintype.card ι ≤ g₁ := by
     rw [Fintype.card_prod, Fintype.card_fin]
     refine hG.up (i := 4) ?_ (by norm_num)
-    refine hG.mulLeMax (i := 3) ((Fintype.card_subtype_le _).trans ?_) (hn.trans (hG.bLePow 3 g))
+    refine hG.mul_le_iterate_succ (i := 3) ((Fintype.card_subtype_le _).trans ?_) (hn.trans (hG.le_iterate 3 g))
     rw [Fintype.card_fun, Fintype.card_fin]
-    exact hG.derivIdealSheafIterate_pow_le (i := 2) hcardS (hnPImpl.trans (hG.bLePow 2 g))
+    exact hG.pow_le_iterate_succ (i := 2) hcardS (hnPImpl.trans (hG.le_iterate 2 g))
   have hFtImpl : E.FamImpl g₁ t :=
     ⟨show Fintype.card (Fin P.n) ≤ g₁ by simpa using hnPImpl.trans hLeTransIdentity_15, by simpa using hs.trans hLeTransIdentity_15,
       fun l => algOfSize_4 hLeTransIdentity_15 (ht l)⟩
-  have hFc : E.FamImpl g₁ evalEqZero_3 :=
+  have hFc : E.FamImpl g₁ argumentInProof_464 :=
     ⟨show Fintype.card (Fin P.n) ≤ g₁ by simpa using hnPImpl.trans hLeTransIdentity_15, hcard, fun j => (hsize j.1.1 j.2).2⟩
-  have hvalImpl : ∀ O : ValuationSubring E.K, ArithmeticCondition_2 O t → ∃ j, 1 ≤ O.valuation (evalEqZero_3 j) := by
+  have hvalImpl : ∀ O : ValuationSubring E.K, ArithmeticCondition_2 O t → ∃ j, 1 ≤ O.valuation (argumentInProof_464 j) := by
     intro O hO
     obtain ⟨u, i, hu, hJ0Impl, h1⟩ := hDF g P T s n e t b hP hT he ht hb hb0Impl hdivImpl O hO
     exact ⟨(⟨fun l => ⟨u l, hu l⟩, hJ0Impl⟩, i), h1⟩
   have hgen : AlgOfSizeCondition (G g₁) E.y z := fun f hf => hz f (algOfSize_4 hPowEqIterateSuccApply hf)
-  obtain ⟨⟨⟨u, hJ0Impl⟩, i⟩, hj⟩ := hPdimT E g₁ (Fin s) ι t evalEqZero_3 hFtImpl hFc hvalImpl F z w hgen
+  obtain ⟨⟨⟨u, hJ0Impl⟩, i⟩, hj⟩ := hPdimT E g₁ (Fin s) ι t argumentInProof_464 hFtImpl hFc hvalImpl F z w hgen
     fun l => (hw l).trans (boundBound_5 hPL w hLeTransIdentity_15)
   have hGG' : G g ≤ G' g := liftInProof_39.le (i := 1) (by rw [Function.iterate_one]) (by norm_num)
   refine ⟨fun l => (u l : P.K), i, fun l => algOfSize_4 hGG' (u l).2, hJ0Impl, ?_⟩

@@ -5,7 +5,7 @@ noncomputable section
 namespace Arithmetic.AllDegreesForm.WeightedHomogenization
 open NumberField
 open Arithmetic.modularFormCard (varLocalHeight)
-open Arithmetic.E.ConstantHAbcStatementCondition (mvPolynomialSupport mvPolynomialSupport_3 mvPolynomialSupport_2 zilberPinkHeightsIdentity subgroupInProof_14 logMvPolynomial)
+open Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget (mvPolynomialSupport mvPolynomialSupport_3 mvPolynomialSupport_2 varWeight subgroupInProof_14 logMvPolynomial)
 
 private theorem unfoldLt_3 {n k : ℕ} (hk : 1 ≤ k) : (0 : ℝ) < mvPolynomialSupport n k := by
   unfold mvPolynomialSupport
@@ -53,23 +53,23 @@ theorem logLogPos_2 : NumberFieldPrimeCondition_11 := by
   have hscImpl : (0 : ℝ) ≤ mvPolynomialSupport_2 k * J := by positivity
   have hT := subgroupEqAdd_2 (n := n) hk J
   refine ⟨fun l => ⟨?_, ?_⟩, ?_, ?_⟩
-  · show (logMvPolynomial n k q J * zilberPinkHeightsIdentity n k τ l : ℕ) * Real.log q ≤ (zilberPinkHeightsIdentity n k τ l * subgroupInProof_14 n k) * (mvPolynomialSupport_2 k * J)
+  · show (logMvPolynomial n k q J * varWeight n k τ l : ℕ) * Real.log q ≤ (varWeight n k τ l * subgroupInProof_14 n k) * (mvPolynomialSupport_2 k * J)
     push_cast
-    rw [mul_assoc (zilberPinkHeightsIdentity n k τ l : ℝ) (subgroupInProof_14 n k), hT]
-    have : (0 : ℝ) ≤ zilberPinkHeightsIdentity n k τ l := Nat.cast_nonneg _
+    rw [mul_assoc (varWeight n k τ l : ℝ) (subgroupInProof_14 n k), hT]
+    have : (0 : ℝ) ≤ varWeight n k τ l := Nat.cast_nonneg _
     nlinarith
-  · show (Q' : ℝ) * (varLocalHeight (z l) - ((logMvPolynomial n k q J * zilberPinkHeightsIdentity n k τ l : ℕ) : ℝ) * Real.log q) ≤ mvPolynomialSupport_2 k * J
-    have realInProof_51 : (mvPolynomialSupport n k : ℝ) * τ l ≤ zilberPinkHeightsIdentity n k τ l := Nat.le_ceil _
-    have h1 : τ l * J ≤ zilberPinkHeightsIdentity n k τ l * (J / (mvPolynomialSupport n k : ℝ)) := by
+  · show (Q' : ℝ) * (varLocalHeight (z l) - ((logMvPolynomial n k q J * varWeight n k τ l : ℕ) : ℝ) * Real.log q) ≤ mvPolynomialSupport_2 k * J
+    have realInProof_51 : (mvPolynomialSupport n k : ℝ) * τ l ≤ varWeight n k τ l := Nat.le_ceil _
+    have h1 : τ l * J ≤ varWeight n k τ l * (J / (mvPolynomialSupport n k : ℝ)) := by
       rw [mul_div_assoc']
       rw [le_div_iff₀ hr]
       nlinarith
-    have h2 : (zilberPinkHeightsIdentity n k τ l : ℝ) * (J / (mvPolynomialSupport n k : ℝ)) ≤ zilberPinkHeightsIdentity n k τ l * (logMvPolynomial n k q J * Real.log q) :=
+    have h2 : (varWeight n k τ l : ℝ) * (J / (mvPolynomialSupport n k : ℝ)) ≤ varWeight n k τ l * (logMvPolynomial n k q J * Real.log q) :=
       mul_le_mul_of_nonneg_left hlowImpl (Nat.cast_nonneg _)
-    have hneg : varLocalHeight (z l) - ((logMvPolynomial n k q J * zilberPinkHeightsIdentity n k τ l : ℕ) : ℝ) * Real.log q ≤ 0 := by
+    have hneg : varLocalHeight (z l) - ((logMvPolynomial n k q J * varWeight n k τ l : ℕ) : ℝ) * Real.log q ≤ 0 := by
       push_cast
       nlinarith [(hz l).1]
-    have : (Q' : ℝ) * (varLocalHeight (z l) - ((logMvPolynomial n k q J * zilberPinkHeightsIdentity n k τ l : ℕ) : ℝ) * Real.log q) ≤ 0 :=
+    have : (Q' : ℝ) * (varLocalHeight (z l) - ((logMvPolynomial n k q J * varWeight n k τ l : ℕ) : ℝ) * Real.log q) ≤ 0 :=
       mul_nonpos_of_nonneg_of_nonpos (Nat.cast_nonneg _) hneg
     linarith
   · show (logMvPolynomial n k q J : ℝ) * Real.log q ≤ subgroupInProof_14 n k * (mvPolynomialSupport_2 k * J)

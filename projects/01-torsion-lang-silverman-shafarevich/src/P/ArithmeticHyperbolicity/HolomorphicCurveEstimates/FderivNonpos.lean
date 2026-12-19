@@ -61,8 +61,8 @@ theorem fderivNonpos {f : E → ℝ} {x : E} (hf : ContDiffAt ℝ 2 f x)
   set K : ℝ →L[ℝ] E := (ContinuousLinearMap.id ℝ ℝ).smulRight v
   set φ : ℝ → ℝ := fun t => f (x + K t)
   have hK0 : x + K 0 = x := by simp [K]
-  have rEqZero : ContDiffAt ℝ 2 f (x + K 0) := by rw [hK0]; exact hf
-  have hφ : ContDiffAt ℝ 2 φ 0 := rEqZero.comp (0 : ℝ) (contDiffAt_const.add K.contDiff.contDiffAt)
+  have argumentInProof_438 : ContDiffAt ℝ 2 f (x + K 0) := by rw [hK0]; exact hf
+  have hφ : ContDiffAt ℝ 2 φ 0 := argumentInProof_438.comp (0 : ℝ) (contDiffAt_const.add K.contDiff.contDiffAt)
   have hmax : IsLocalMax φ 0 := by
     have h' : IsLocalMax f (x + K 0) := by rw [hK0]; exact h
     exact h'.comp_continuous (g := fun t : ℝ => x + K t) (by fun_prop)
@@ -72,7 +72,7 @@ theorem fderivNonpos {f : E → ℝ} {x : E} (hf : ContDiffAt ℝ 2 f x)
     show fderiv ℝ (fun t => fderiv ℝ φ t 1) 0 1 = _
     rw [fderiv_clm_apply hd (differentiableAt_const _)]
     simp only [add_apply, ContinuousLinearMap.flip_apply]
-    rw [fderivIdentity_41 x K rEqZero 1 1, hK0]
+    rw [fderivIdentity_41 x K argumentInProof_438 1 1, hK0]
     simp [K]
   by_contra hpos
   push Not at hpos

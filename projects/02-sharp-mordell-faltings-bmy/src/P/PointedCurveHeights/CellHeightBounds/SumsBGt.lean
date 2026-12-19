@@ -4,7 +4,7 @@ noncomputable section
 
 open NumberField Module Arithmetic.V.EffectiveForm
 
-namespace Arithmetic.MilnorWood.GenusImpl.CellHeightBounds
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds
 open Cone NormalForms
 
 private def arithmeticGenus_10 (b : ℕ) : ℕ := (b + 2) ^ (b + 2)
@@ -64,12 +64,12 @@ private theorem jumpLeAck_10 (b : ℕ) : jump arithmeticGenus_10 b ≤ ack 12 (b
     _ ≤ ack 6 (ack 10 (b + 4)) := ack_mono_right 6 hsum
     _ ≤ ack 12 (b + 4) := (ack_ack_lt_ack_max_add_two 6 10 _).le
 
-private theorem valuationCondition_69 : ValuationCondition arithmeticGenus_10 := by
+private theorem valuationCondition_69 : IsGrowthFunction arithmeticGenus_10 := by
   refine ⟨fun a b hab => ?_, fun _ => le_rfl⟩
   unfold arithmeticGenus_10
   exact (Nat.pow_le_pow_left (by omega) _).trans (Nat.pow_le_pow_right (by omega) (by omega))
 
-private theorem jumpInProof_35 : ClosedConditionDimCondition 1 arithmeticGenus_10 (jump arithmeticGenus_10) :=
+private theorem jumpInProof_35 : JumpLift 1 arithmeticGenus_10 (jump arithmeticGenus_10) :=
   ⟨valuationCondition_69, fun b => by rw [Function.iterate_one]⟩
 
 private theorem boundedDegree {σ : Type} {P : MvPolynomial σ ℤ} {s s' : ℕ} (h : Bounded s P) (hs : s ≤ s') :
@@ -80,20 +80,20 @@ private theorem sizeBound_2 {Q : System} {s s' : ℕ} (h : Q.CardNatAbsCondition
   ⟨h.1.trans hs, fun i => ⟨boundedDegree (h.2 i).1 hs,
     fun S => ⟨boundedDegree ((h.2 i).2 S).1 hs, boundedDegree ((h.2 i).2 S).2 hs⟩⟩⟩
 
-private theorem logNonneg_82 (sumsImpl : CoversAndRothBounds.NumberFieldFinitePlaceCondition) (F : Type) [Field F] [NumberField F]
+private theorem logNonneg_82 (argumentInProof_160 : CoversAndRothBounds.NumberFieldFinitePlaceCondition) (F : Type) [Field F] [NumberField F]
     (S : Set (FinitePlace F)) : 0 ≤ primeSum S + Real.log |(discr F : ℝ)| := by
-  have h1 : 0 ≤ primeSum S := (sumsImpl.1 F S S).1
+  have h1 : 0 ≤ primeSum S := (argumentInProof_160.1 F S S).1
   have h2 : (1 : ℝ) ≤ |(discr F : ℝ)| := by
     rw [← Int.cast_abs]
     exact_mod_cast Int.one_le_abs (discr_ne_zero F)
   linarith [Real.log_nonneg h2]
 
-private theorem hgoodLogNonneg (sumsImpl : CoversAndRothBounds.NumberFieldFinitePlaceCondition) {Q : System} {r r' : ℕ} {ε ε' B B' : ℝ}
+private theorem hgoodLogNonneg (argumentInProof_160 : CoversAndRothBounds.NumberFieldFinitePlaceCondition) {Q : System} {r r' : ℕ} {ε ε' B B' : ℝ}
     (h : Q.SpecIsPullbackCondition r ε B) (hr : r' ≤ r) (hε : ε ≤ ε') (hB : B ≤ B') : Q.SpecIsPullbackCondition r' ε' B' := by
   intro F _ _ hF x S hx hS hgood
   obtain ⟨E, _, _, _, a, b, ha, hb, hfin, hsum⟩ := h F (hF.trans hr) x S hx hS hgood
   refine ⟨E, inferInstance, inferInstance, inferInstance, a, b, ha, hb, hfin, hsum.trans ?_⟩
-  have hP := logNonneg_82 sumsImpl F S
+  have hP := logNonneg_82 argumentInProof_160 F S
   exact mul_le_mul_of_nonneg_left (add_le_add (mul_le_mul_of_nonneg_right (by linarith) hP) hB)
     (Nat.cast_nonneg _)
 
@@ -156,7 +156,7 @@ private theorem ackBound_56 {g s t : ℕ} (hg : g ≤ s) (hst : s ≤ t) (ht : t
     _ ≤ ack 18 (ack 19 (s + 4)) := ack_mono_right 18 ht
     _ = ack 19 (s + 5) := (ack_succ_succ 18 (s + 4)).symm
 
-private theorem ackSmall (sumsImpl : CoversAndRothBounds.NumberFieldFinitePlaceCondition) (existsMvPolynomialAeval_3 : PrimeCharPCondition_20)
+private theorem ackSmall (argumentInProof_160 : CoversAndRothBounds.NumberFieldFinitePlaceCondition) (existsMvPolynomialAeval_3 : PrimeCharPCondition_20)
     (bGt : CellCondition System.ModelCondition) (formsImpl : CellCondition System.SubgroupCoreConditionCondition)
     (height : SystemCondition fun s => ack 18 (s + 5)) (cellInProof_5 : CellSmallCondition) {g t r : ℕ} {ε : ℝ}
     (hg : 0 < g) (ht : jump arithmeticGenus_10 g ≤ t) (hr : r ≤ t) (hε : 1 / ((t : ℝ) + 1) ≤ ε) :
@@ -164,18 +164,18 @@ private theorem ackSmall (sumsImpl : CoversAndRothBounds.NumberFieldFinitePlaceC
   refine cellInProof_5 g r ε _ hg fun S₀ hS => ?_
   obtain ⟨Q, co, cell, hD, hsize⟩ := existsMvPolynomialAeval_3 _ _ jumpInProof_35 g S₀ hg hS
   have hQ := height t Q (sizeBound_2 hsize ht) (bGt g S₀ Q co cell hg hD) (formsImpl g S₀ Q co cell hg hD)
-  exact ⟨Q, co, cell, hD, hgoodLogNonneg sumsImpl hQ hr hε le_rfl⟩
+  exact ⟨Q, co, cell, hD, hgoodLogNonneg argumentInProof_160 hQ hr hε le_rfl⟩
 
 theorem sumsBGt : CellConditionSystemCondition_2 := by
-  intro sumsImpl existsMvPolynomialAeval_3 bGt formsImpl height cellInProof_5
+  intro argumentInProof_160 existsMvPolynomialAeval_3 bGt formsImpl height cellInProof_5
   refine ⟨fun s g hg hgs => ?_, fun g r hg ε hε => ?_⟩
   · have hε : 1 / (((jump arithmeticGenus_10 g + s : ℕ) : ℝ) + 1) ≤ 1 / ((s : ℝ) + 1) :=
       one_div_le_one_div_of_le (by positivity) (by push_cast; linarith [(Nat.cast_nonneg _ : (0 : ℝ) ≤ jump arithmeticGenus_10 g)])
-    refine mulLeMulOfNonnegLeftCastNonneg (ackSmall sumsImpl existsMvPolynomialAeval_3 bGt formsImpl height cellInProof_5 hg
+    refine mulLeMulOfNonnegLeftCastNonneg (ackSmall argumentInProof_160 existsMvPolynomialAeval_3 bGt formsImpl height cellInProof_5 hg
       (by omega) (by omega) hε) ?_
     exact_mod_cast ackBound_56 hgs (by omega) (by have := jumpLeAck_13 hgs; omega)
   · obtain ⟨n, hn⟩ := exists_nat_gt (1 / ε)
-    refine ⟨_, ackSmall sumsImpl existsMvPolynomialAeval_3 bGt formsImpl height cellInProof_5 (t := jump arithmeticGenus_10 g + r + n) hg
+    refine ⟨_, ackSmall argumentInProof_160 existsMvPolynomialAeval_3 bGt formsImpl height cellInProof_5 (t := jump arithmeticGenus_10 g + r + n) hg
       (by omega) (by omega) ?_⟩
     generalize jump arithmeticGenus_10 g = J
     have hn' : (n : ℝ) ≤ ((J + r + n : ℕ) : ℝ) + 1 := by
@@ -185,4 +185,4 @@ theorem sumsBGt : CellConditionSystemCondition_2 := by
     rw [div_le_iff₀ (by positivity)]
     nlinarith
 
-end Arithmetic.MilnorWood.GenusImpl.CellHeightBounds
+end Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds

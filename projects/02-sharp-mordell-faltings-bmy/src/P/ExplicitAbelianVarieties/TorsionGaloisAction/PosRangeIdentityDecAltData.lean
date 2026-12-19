@@ -244,13 +244,13 @@ variable {κ : Type} [Fintype κ] [DecidableEq κ] {e f : κ → W} {d : κ → 
 
 theorem PosRangeIdentityDecAltData.appEqRel (alt : ∀ u v, β u v = -β v u) (nd : ∀ u,
     (∀ v, β u v = 0) → u = 0)
-    (G : PosRangeIdentityDecAltData β e f d) {w : W} (finsuppStrictBound : w ≠ 0) (hw : ∀ j, β w (e j) = 0 ∧
+    (G : PosRangeIdentityDecAltData β e f d) {w : W} (argumentInProof_399 : w ≠ 0) (hw : ∀ j, β w (e j) = 0 ∧
       β w (f j) = 0) :
     ∃ (e' f' : Option κ → W) (d' : Option κ → ℕ), PosRangeIdentityDecAltData β e' f' d' := by
   classical
   let C : W → Prop := fun u => ∀ j, β u (e j) = 0 ∧ β u (f j) = 0
   have ex : ∃ n : ℕ, n ≠ 0 ∧ ∃ x y, C x ∧ C y ∧ β x y = n := by
-    obtain ⟨y, hy⟩ := not_forall.1 (mt (nd w) finsuppStrictBound)
+    obtain ⟨y, hy⟩ := not_forall.1 (mt (nd w) argumentInProof_399)
     obtain ⟨a, b, u, rfl, hu⟩ := G.dec y
     replace hy : β w u ≠ 0 := by simpa [hw] using hy
     refine ⟨(β w u).natAbs, by simpa using hy, ?_⟩
@@ -258,7 +258,7 @@ theorem PosRangeIdentityDecAltData.appEqRel (alt : ∀ u v, β u v = -β v u) (n
     · exact ⟨w, u, hw, hu, c⟩
     · exact ⟨u, w, hu, hw, by rw [alt]; omega⟩
   obtain ⟨n0, x, y, hx, hy, idealQuotient⟩ := Nat.find_spec ex
-  have aevalEqZero : ∀ x y, C x → C y → 0 ≤ β x y → β x y < Nat.find ex → β x y = 0 := fun x y a b c l =>
+  have argumentInProof_447 : ∀ x y, C x → C y → 0 ≤ β x y → β x y < Nat.find ex → β x y = 0 := fun x y a b c l =>
     by_contra fun k => Nat.find_min ex (m := (β x y).toNat) (by omega)
       ⟨by omega, x, y, a, b, by omega⟩
   generalize Nat.find ex = n at *
@@ -276,8 +276,8 @@ theorem PosRangeIdentityDecAltData.appEqRel (alt : ∀ u v, β u v = -β v u) (n
   · obtain ⟨a, b, u, rfl, hu⟩ := G.dec w
     have e1 : β (u - (β u y / n) • x) y = β u y % n := by simp [idealQuotient, Int.emod_def, mul_comm]
     have e2 : β x (u - (β x u / n) • y) = β x u % n := by simp [idealQuotient, Int.emod_def, mul_comm]
-    have k1Impl := aevalEqZero _ _ (constantCoeffEqAdd _ hu hx) hy (e1 ▸ Int.emod_nonneg _ n1.ne') (e1 ▸ Int.emod_lt_of_pos _ n1)
-    have k2Impl := aevalEqZero _ _ hx (constantCoeffEqAdd _ hu hy) (e2 ▸ Int.emod_nonneg _ n1.ne') (e2 ▸ Int.emod_lt_of_pos _ n1)
+    have k1Impl := argumentInProof_447 _ _ (constantCoeffEqAdd _ hu hx) hy (e1 ▸ Int.emod_nonneg _ n1.ne') (e1 ▸ Int.emod_lt_of_pos _ n1)
+    have k2Impl := argumentInProof_447 _ _ hx (constantCoeffEqAdd _ hu hy) (e2 ▸ Int.emod_nonneg _ n1.ne') (e2 ▸ Int.emod_lt_of_pos _ n1)
     refine ⟨(·.elim (β u y / n) a), (·.elim (β x u / n) b), u - (β u y / n) • x - (β x u / n) • y,
       by simp only [Fintype.sum_option, Option.elim]; abel, ?_⟩
     rintro (_ | j)
@@ -314,8 +314,8 @@ theorem sumIdentity_841 [Module.Finite ℤ W] [Module.Free ℤ W] (alt : ∀ u v
             fun w => ⟨0, 0, w, by simp, fun i => i.elim⟩⟩, Nat.zero_le _⟩
       | succ n ih =>
         obtain ⟨κ, _, _, e, f, s, G, hn⟩ := ih
-        obtain ⟨w, hw, finsuppStrictBound⟩ := h κ _ _ e f s G
-        obtain ⟨e', f', s', G'⟩ := G.appEqRel alt nd finsuppStrictBound hw
+        obtain ⟨w, hw, argumentInProof_399⟩ := h κ _ _ e f s G
+        obtain ⟨e', f', s', G'⟩ := G.appEqRel alt nd argumentInProof_399 hw
         exact ⟨_, inferInstance, inferInstance, e', f', s', G', by simpa using hn⟩
     obtain ⟨κ, _, _, e, f, s, G, hn⟩ := key (Module.finrank ℤ W + 1)
     have := (G.linearIndependentGtPow alt).fintype_card_le_finrank
@@ -372,7 +372,7 @@ theorem mIdentity_15 (k : DiscreteTopologySubmoduleCondition Λ) (h : H.PosDef) 
     (fun _ _ _ => Int.cast_injective (α := ℝ) (by simp [← hB]))
     (fun _ _ _ => Int.cast_injective (α := ℝ) (by simp [← hB, -zsmul_eq_mul]; simp))
   replace hB : ∀ x y : L, E x y = β x y := hB
-  obtain ⟨e, f, d, d0, eeImpl, rangeIdentity_3, efImpl, sp⟩ := sumIdentity_841 (g := g) (β := β)
+  obtain ⟨e, f, d, d0, eeImpl, argumentInProof_500, efImpl, sp⟩ := sumIdentity_841 (g := g) (β := β)
     (fun u v => Int.cast_injective (α := ℝ) (by rw [Int.cast_neg, ← hB, ← hB, alt])) (fun u hu => by
       have h1 : E u = 0 := LinearMap.ext_on k.2 fun y hy => by
         simpa [hu] using hB u ⟨y, hy⟩
@@ -387,7 +387,7 @@ theorem mIdentity_15 (k : DiscreteTopologySubmoduleCondition Λ) (h : H.PosDef) 
   let x : Fin g → Fin g → ℂ := fun i => e i
   let y : Fin g → Fin g → ℂ := fun i => (d i : ℝ)⁻¹ • (f i).1
   have matrixLog : ∀ i j, E (x i) (x j) = 0 := fun i j => by simp [x, hB, eeImpl]
-  have matrixInProof_43 : ∀ i j, E (y i) (y j) = 0 := fun i j => by simp [y, hB, rangeIdentity_3]
+  have matrixInProof_43 : ∀ i j, E (y i) (y j) = 0 := fun i j => by simp [y, hB, argumentInProof_500]
   have idealQuotient : ∀ i j, E (x i) (y j) = if i = j then 1 else 0 := fun i j => by
     simp only [x, y, map_smul, hB, efImpl]
     split_ifs with c <;> simp [c, d1]
@@ -453,7 +453,7 @@ theorem mIdentity_15 (k : DiscreteTopologySubmoduleCondition Λ) (h : H.PosDef) 
     have := efImpl i i
     rw [show e i = p • ⟨l, hl⟩ from Subtype.ext k, hvImpl] at this
     replace this : (p * s i - 1 : ℤ) * d i = 0 := by
-      simp [LinearMap.sum_apply, rangeIdentity_3, efImpl] at this
+      simp [LinearMap.sum_apply, argumentInProof_500, efImpl] at this
       linear_combination this
     exact hp.not_dvd_one (Int.natCast_dvd_natCast.1 ⟨s i, (sub_eq_zero.1 ((mul_eq_zero.1
       this).resolve_right (Nat.cast_ne_zero.2 (d0 i)))).symm⟩)

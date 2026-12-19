@@ -1,5 +1,5 @@
 import P.FunctionFieldValuations.UltraproductFunctionFields.SmoothCurve
-import P.FunctionFieldValuations.LaurentExpansions.Szpiro
+import P.FunctionFieldValuations.LaurentExpansions.DivDerivPowMemOfOneCoordinate
 import P.FunctionFieldValuations.LaurentExpansions.DistIdentityMapPow
 import P.FunctionFieldValuations.LaurentExpansions.InjValuationSubring
 import P.FunctionFieldValuations.LaurentExpansions.TransitionMap
@@ -23,7 +23,7 @@ import P.FunctionFieldValuations.LaurentExpansions.UniformCondition
 import P.FunctionFieldValuations.LaurentExpansions.Const
 import P.FunctionFieldValuations.LaurentExpansions.LtOrGtOfNeInl
 import P.FunctionFieldValuations.LaurentExpansions.FiniteOut
-import P.FunctionFieldValuations.LaurentExpansions.BasicHuniq
+import P.FunctionFieldValuations.LaurentExpansions.SubEvSubAlgebraMap
 import P.FunctionFieldValuations.LaurentExpansions.RegSurj
 import P.FunctionFieldValuations.LaurentExpansions.QuantitativeGeneralPosition
 import P.FunctionFieldValuations.LaurentExpansions.MapOneHahnSeries
@@ -76,13 +76,13 @@ theorem smoothCurve (h : DescendProjectiveData) : SmoothCurve.DiscsOfWeil :=
   have h12 : LaurentExpansions.ValuationSubringData_28 := ⟨h11Impl, LaurentExpansions.zMembershipEqOrNe h11Impl⟩
   have h13 : LaurentExpansions.ValuationSubringData_21 := ⟨h12, LaurentExpansions.baseInProof_9 h12⟩
   have depCondition_6 : LaurentExpansions.ValuationSubringData_6 := ⟨h13, LaurentExpansions.factorialBoundOff h13⟩
-  have depInProof_131 : LaurentExpansions.ForAllDataValuationSubringData := ⟨depCondition_6, LaurentExpansions.szpiro depCondition_6⟩
+  have depInProof_131 : LaurentExpansions.ForAllDataValuationSubringData := ⟨depCondition_6, LaurentExpansions.div_deriv_pow_mem_of_one_coordinate depCondition_6⟩
   have expInProof_148 : LaurentExpansions.ValuationSubringData_27 := ⟨depInProof_131, LaurentExpansions.injValuationSubring depInProof_131⟩
   have depInProof_132 : LaurentExpansions.ValuationSubringData := ⟨expInProof_148, LaurentExpansions.valuationNeIff expInProof_148⟩
   have memComplSingletonIff_4 : LaurentExpansions.ValuationSubringData_19 := ⟨depInProof_132, LaurentExpansions.powBoundCardGt depInProof_132⟩
   have memComplSingletonIff_6 : LaurentExpansions.ValuationSubringData_25 := ⟨memComplSingletonIff_4, LaurentExpansions.aevalEqAlgebraMap_15 memComplSingletonIff_4⟩
-  have memComplSingletonIff : LaurentExpansions.CoreValuationSubringData := ⟨memComplSingletonIff_6, LaurentExpansions.coreSize memComplSingletonIff_6⟩
-  have h21 : LaurentExpansions.ValuationSubringData_14 := ⟨memComplSingletonIff, LaurentExpansions.regSurj memComplSingletonIff⟩
+  have argumentInProof_436 : LaurentExpansions.CoreValuationSubringData := ⟨memComplSingletonIff_6, LaurentExpansions.coreSize memComplSingletonIff_6⟩
+  have h21 : LaurentExpansions.ValuationSubringData_14 := ⟨argumentInProof_436, LaurentExpansions.regSurj argumentInProof_436⟩
   have memComplSingletonIff_2 : LaurentExpansions.ValuationSubringData_11 := ⟨h21, LaurentExpansions.valuationSubringArbitrary h21⟩
   have h23 : LaurentExpansions.ValuationSubringData_17 := ⟨memComplSingletonIff_2, LaurentExpansions.finFiniteIcc memComplSingletonIff_2⟩
   have zModCastHom_3 : LaurentExpansions.ValuationSubringData_2 := ⟨h23, LaurentExpansions.coreTop h23⟩

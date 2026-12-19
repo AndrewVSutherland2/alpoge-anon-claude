@@ -9,7 +9,7 @@ namespace ExplicitBounds.SubspaceTheorem
 open Arithmetic Arithmetic.Roth Arithmetic.Roth.Subspace
 theorem factorialInProof_5 : PrimeCharPCondition_104 := by
   intro m N p _ hp K _ _ Q γ h₀ h₁ h₂
-  have e : ExplicitBounds.RothTheorem.explicitBoundsRothTheorem (2 * (m + 1 - 1)) N = (N + 2 * m + 4) ^ (4 * m + 2) := by
+  have e : ExplicitBounds.RothTheorem.eliminationDegreeBound (2 * (m + 1 - 1)) N = (N + 2 * m + 4) ^ (4 * m + 2) := by
     rw [show 4 * m + 2 = 2 * (2 * m) + 2 by ring]
     rfl
   obtain ⟨h, δ, a, b, c, f⟩ :=

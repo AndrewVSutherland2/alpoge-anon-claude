@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.SubmoduleSystems.FiniteMassSystems.ComapSubmodule2
+public import P.Framework.SubmoduleSystems.FiniteMassSystems.CompHom
 import P.Framework.SubmoduleSystems.FiniteMassSystems.SubSubmoduleSystem
 import P.Framework.SubmoduleSystems.FiniteMassSystems.ShiftIsCompl
 
@@ -64,7 +64,7 @@ open Classical in
 theorem liftIdentity_6 (t : Matrix ι' ι R) (S : (M.sNeMass A B hBA h).Sub ι') :
     lift (S.comap t : (M.sNeMass A B hBA h).Sub ι) =
     (lift S).comap (Matrix.kroneckerMap (· * ·) t (1 : Matrix κ κ R)) ⊓ A.mvPolynomialIffEval ι :=
-  SubmoduleSystem.comapSubmoduleIdentity_22 t S
+  SubmoduleSystem.comapIdentity_22 t S
 theorem liftIdentity_4 (X : M.toSubmoduleSystem.Sub (ι × κ)) : lift (finrankBound hBA h X) = X ⊓ A.mvPolynomialIffEval ι ⊔ B.mvPolynomialIffEval ι :=
   SubmoduleSystem.existsSubInjectiveEq X
 theorem finrankBoundBound_3 {X Y : M.toSubmoduleSystem.Sub (ι × κ)} (l : X ≤ Y) : finrankBound hBA h X ≤ finrankBound hBA h Y :=
@@ -145,7 +145,7 @@ theorem SubAntiAntitoneCastSuccLeSuccData.liftIffLiftIdentityLe (C : M.SubAntiAn
   erw [CompleteMeasuredSubmoduleSystem.liftIdentity, C.liftIdentity_12, C.liftIdentity_12]
   exact sup_le ((MapRelIffMapInfTheory.subLe t _).trans (MapRelIffMapInfTheory.monotoneSubLe fun j =>
     MapRelIffMapInfTheory.subSupLeSupLe t A _ _)) (C.submoduleSystemBound_16 _)
-theorem SubAntiAntitoneCastSuccLeSuccData.comapSubmoduleBound_4 (C : M.SubAntiAntitoneCastSuccLeSuccData) {ι κ : Type} [Fintype ι] [Fintype κ]
+theorem SubAntiAntitoneCastSuccLeSuccData.comapBound_4 (C : M.SubAntiAntitoneCastSuccLeSuccData) {ι κ : Type} [Fintype ι] [Fintype κ]
     (t : Matrix κ ι R) (B : M.Sub κ) :
     C.subInProof_32 ι (B.comap t) ≤ (C.subInProof_32 κ B).comap t := by
   refine CompleteMeasuredSubmoduleSystem.liftIff.1 ?_
@@ -154,12 +154,12 @@ theorem SubAntiAntitoneCastSuccLeSuccData.comapSubmoduleBound_4 (C : M.SubAntiAn
     (MapRelIffMapInfTheory.monotoneSubLe fun j => (MapRelIffMapInfTheory.subSupLeSupLe t _ _ _).trans
       (sup_le_sup_right (inf_le_inf_right _ ((SubmoduleSystem.Sub.galoisConnectionSub_2 t).l_u_le B)) _))))
     (C.submoduleSystemBound_15 _)
-theorem SubAntiAntitoneCastSuccLeSuccData.directSumSubmodulesIdentity_12 (C : M.SubAntiAntitoneCastSuccLeSuccData) {ι κ : Type} [Fintype ι] [Fintype κ] (A : M.Sub ι)
+theorem SubAntiAntitoneCastSuccLeSuccData.directSumIdentity_12 (C : M.SubAntiAntitoneCastSuccLeSuccData) {ι κ : Type} [Fintype ι] [Fintype κ] (A : M.Sub ι)
     (B : M.Sub κ) :
     C.subInProof_32 (ι ⊕ κ) (A.directSum B) = (C.subInProof_32 ι A).directSum (C.subInProof_32 κ B) := by
   refine CompleteMeasuredSubmoduleSystem.injectiveGtCommute (SubmoduleSystem.Sub.ext fun x => (C.liftIffSubmoduleSystem _ x).trans ?_)
-  erw [MapRelIffMapInfTheory.directSumSubmodulesIffInl_2, C.liftIffSubmoduleSystem, C.liftIffSubmoduleSystem]
-  simp only [MapRelIffMapInfTheory.directSumSubmodulesIdentity_8, SubmoduleSystem.Sub.directSumSubmodulesIffInl, forall_and]
+  erw [MapRelIffMapInfTheory.directSumIffInl_2, C.liftIffSubmoduleSystem, C.liftIffSubmoduleSystem]
+  simp only [MapRelIffMapInfTheory.directSumIdentity_8, SubmoduleSystem.Sub.directSumIffInl, forall_and]
 end FiniteMassSubmoduleSystem
 
 namespace FiniteMassSubmoduleSystem
@@ -189,8 +189,8 @@ def SubAntiAntitoneCastSuccLeSuccData.valueNonnegPolynomialLe {M : FiniteMassSub
     (subCardEq _).symm.trans (((C.submoduleSystemIff_2 ι).choose_spec.1 A).trans (subCardEq A))
   app_top ι _ := (C.submoduleSystemIff_2 ι).choose_spec.2.1
   map_le := C.liftIffLiftIdentityLe
-  le_comap := C.comapSubmoduleBound_4
-  app_directSum := C.directSumSubmodulesIdentity_12
+  le_comap := C.comapBound_4
+  app_directSum := C.directSumIdentity_12
 theorem SubAntiAntitoneCastSuccLeSuccData.appGt {M : FiniteMassSubmoduleSystem.{u} R} (C : M.SubAntiAntitoneCastSuccLeSuccData) (x : M.F) : 
     C.valueNonnegPolynomialLe.mapFiltration x = C.stepCondition_4 x := rfl
 def LaxHom.comp {M N P : FiniteMassSubmoduleSystem.{u} R} (e : LaxHom N P) (d : LaxHom M N) : LaxHom M P where

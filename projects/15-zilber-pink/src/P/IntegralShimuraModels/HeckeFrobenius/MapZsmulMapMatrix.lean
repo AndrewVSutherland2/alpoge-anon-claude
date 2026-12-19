@@ -27,20 +27,20 @@ theorem subEqZeroMapSubEq_4 {N : ℕ} {A B : FlipCondition n ℤ} (h : (N : R) =
   obtain ⟨w, e⟩ := c i j
   show (((A - B) i j : ℤ) : R) = 0
   rw [e, Int.cast_mul, Int.cast_natCast, h, zero_mul]
-theorem subringExtEqCastHom {x : MatrixMvPolynomialCondition n R} (h : ad L R x = 0) : (isKillingDistinct L ℤ).det • x = 0 := by
-  have k : isKillingDistinct L R *ᵥ x = 0 := funext fun i => by
+theorem subringExtEqCastHom {x : MatrixMvPolynomialCondition n R} (h : ad L R x = 0) : (killingMatrix L ℤ).det • x = 0 := by
+  have k : killingMatrix L R *ᵥ x = 0 := funext fun i => by
     have := traceIdentity (L := L) (Pi.single i 1) x
     rwa [h, mul_zero, trace_zero, single_one_dotProduct] at this
-  have := congrArg (adjugate (isKillingDistinct L R) *ᵥ ·) k
+  have := congrArg (adjugate (killingMatrix L R) *ᵥ ·) k
   simp only [mulVec_mulVec, adjugate_mul, smul_mulVec, one_mulVec, mulVec_zero] at this
-  rwa [← Int.cast_smul_eq_zsmul R, (Int.cast_det (isKillingDistinct L ℤ) : ((isKillingDistinct L ℤ).det : R) = (isKillingDistinct L R).det)]
+  rwa [← Int.cast_smul_eq_zsmul R, (Int.cast_det (killingMatrix L ℤ) : ((killingMatrix L ℤ).det : R) = (killingMatrix L R).det)]
 
 theorem sMemEval {u u' Δ Δ' : FlipCondition n ℤ} {P : FlipCondition n R} {t c : ℤ} {S : Set (FlipCondition n ℤ)} (h1 : AlgebraicClosureMvPolynomialCarrier R (u * u') = AlgebraicClosureMvPolynomialCarrier R 1) (h2 : Δ * Δ' = (t * t) • 1)
     (hu : ∀ a, AlgebraicClosureMvPolynomialCarrier R (u * ad L ℤ a) = AlgebraicClosureMvPolynomialCarrier R (ad L ℤ (u *ᵥ a) * u)) (hd : ∀ a, t • (Δ * ad L ℤ a) = ad L ℤ (Δ *ᵥ a) * Δ)
     (pu : AlgebraicClosureMvPolynomialCarrier R u * P = P * AlgebraicClosureMvPolynomialCarrier R u) (pd : AlgebraicClosureMvPolynomialCarrier R Δ * P = P * AlgebraicClosureMvPolynomialCarrier R Δ) (pd' : AlgebraicClosureMvPolynomialCarrier R Δ' * P = P * AlgebraicClosureMvPolynomialCarrier R Δ')
     (pc : ∀ i, AlgebraicClosureMvPolynomialCarrier R (L.c i) * P = P * AlgebraicClosureMvPolynomialCarrier R (L.c i)) (hs : ∀ i, c • L.c i ∈ Submodule.span ℤ S)
     (hS : ∀ G ∈ S, ∃ d d' g, G = d * g ∧ AlgebraicClosureMvPolynomialCarrier R g * P = AlgebraicClosureMvPolynomialCarrier R 1 * P ∧ Δ' * d' = d * Δ' ∧ AlgebraicClosureMvPolynomialCarrier R (u * d) * P = AlgebraicClosureMvPolynomialCarrier R (d' * u) * P) :
-    AlgebraicClosureMvPolynomialCarrier R ((c * t * t * (isKillingDistinct L ℤ).det) • (t • u - Δ)) * P = 0 := by
+    AlgebraicClosureMvPolynomialCarrier R ((c * t * t * (killingMatrix L ℤ).det) • (t • u - Δ)) * P = 0 := by
   have w : AlgebraicClosureMvPolynomialCarrier R Δ' * AlgebraicClosureMvPolynomialCarrier R u * P = P * AlgebraicClosureMvPolynomialCarrier R Δ' * AlgebraicClosureMvPolynomialCarrier R u := by rw [mul_assoc, pu, ← mul_assoc, pd']
   have A : ∀ G ∈ Submodule.span ℤ S, AlgebraicClosureMvPolynomialCarrier R Δ' * AlgebraicClosureMvPolynomialCarrier R u * AlgebraicClosureMvPolynomialCarrier R G * P = AlgebraicClosureMvPolynomialCarrier R G * (AlgebraicClosureMvPolynomialCarrier R Δ' * AlgebraicClosureMvPolynomialCarrier R u * P) := fun G m => by
     induction m using Submodule.span_induction with
@@ -184,8 +184,8 @@ theorem natDegreeBound {p : ℕ} (v : valuationSubringInProof p) (hp : p.Prime) 
 theorem commuteInProof_4 (topSubmodule : ValuationPrimesSubmoduleCondition) : SubringValuationPrimesCondition := by
   intro D M e M0 M3Impl e0 tiImpl
   obtain ⟨c, c0, hs⟩ := aevalEqSpan topSubmodule M0 M3Impl e0 tiImpl
-  have mvPolynomialInProof : (isKillingDistinct D.L ℤ).det ≠ 0 := fun z => detNeZero (R := ℚ) D.mem ((Int.cast_det (isKillingDistinct D.L ℤ)).symm.trans (by rw [z, Int.cast_zero]))
-  refine ⟨(c * (isKillingDistinct D.L ℤ).det).natAbs, Int.natAbs_pos.2 (mul_ne_zero c0 mvPolynomialInProof), fun p v a N₁ i δ u u' hp matrixInProof_52 H _ _ wf cenImpl => ?_⟩
+  have mvPolynomialInProof : (killingMatrix D.L ℤ).det ≠ 0 := fun z => detNeZero (R := ℚ) D.mem ((Int.cast_det (killingMatrix D.L ℤ)).symm.trans (by rw [z, Int.cast_zero]))
+  refine ⟨(c * (killingMatrix D.L ℤ).det).natAbs, Int.natAbs_pos.2 (mul_ne_zero c0 mvPolynomialInProof), fun p v a N₁ i δ u u' hp matrixInProof_52 H _ _ wf cenImpl => ?_⟩
   obtain ⟨Δ, Δ', f, h2, hd, equivPerm, β, b, i1Impl, i2Impl, f'⟩ := existsDetNatAbs H
   have dg : ∀ d γ : memPts D.n, γ.1 = d.1 * (d⁻¹ * γ).1 := fun d γ => by rw [← Units.val_mul, mul_inv_cancel_left]
   refine ⟨fun N inlInr_2 cjImpl => ?_, fun cjImpl j x xV algebraMapRatFunc l => ?_⟩
@@ -209,7 +209,7 @@ theorem commuteInProof_4 (topSubmodule : ValuationPrimesSubmoduleCondition) : Su
     have w : ∀ r r', (N : ℤ) ∣ (p : ℤ) ^ (s + a + i + i) * (Δ r r' - p ^ i * u N r r') := fun r r' => by
       have y := (ZMod.intCast_zmod_eq_zero_iff_dvd _ K).1 (congrFun₂ this r r')
       simp only [Matrix.smul_apply, Matrix.sub_apply, smul_eq_mul, Nat.cast_pow] at y
-      have y1Impl : c * (isKillingDistinct D.L ℤ).det ∣ (p : ℤ) ^ a * N₁ := Int.natAbs_dvd.1 (by rw [matrixInProof_52]; simp)
+      have y1Impl : c * (killingMatrix D.L ℤ).det ∣ (p : ℤ) ^ a * N₁ := Int.natAbs_dvd.1 (by rw [matrixInProof_52]; simp)
       obtain ⟨o, y1Impl⟩ := y1Impl
       obtain ⟨o', y⟩ := y
       obtain ⟨finiteIndexInProof_20, y2⟩ := (wf.zModIdentity N _ K0 (Dvd.intro _ rfl)).1 r r'
@@ -246,7 +246,7 @@ theorem commuteInProof_4 (topSubmodule : ValuationPrimesSubmoduleCondition) : Su
     rwa [← map_sub, show idealEqFinrank (AlgebraicClosureMvPolynomialCarrier ℚ (A - B)) = AlgebraicClosureMvPolynomialCarrier ℂ (A - B) from mapMatrixIdentity_23 (Rat.castHom ℂ) _] at this
   have up : ∀ B, AlgebraicClosureMvPolynomialCarrier ℂ B * v.V.subtype.mapMatrix P = v.V.subtype.mapMatrix P * AlgebraicClosureMvPolynomialCarrier ℂ B → AlgebraicClosureMvPolynomialCarrier _ B * P = P * AlgebraicClosureMvPolynomialCarrier _ B := fun B h =>
     Matrix.map_injective v.V.subtype_injective (show v.V.subtype.mapMatrix _ = v.V.subtype.mapMatrix _ by rwa [map_mul, map_mul, mapMatrixIdentity_23])
-  have totalDegreeIffEval : ∀ B, AlgebraicClosureMvPolynomialCarrier ℂ B * v.V.subtype.mapMatrix P = v.V.subtype.mapMatrix P * AlgebraicClosureMvPolynomialCarrier ℂ B → AlgebraicClosureMvPolynomialCarrier _ B * q.mapMatrix P = q.mapMatrix P * AlgebraicClosureMvPolynomialCarrier _ B :=
+  have argumentInProof_518 : ∀ B, AlgebraicClosureMvPolynomialCarrier ℂ B * v.V.subtype.mapMatrix P = v.V.subtype.mapMatrix P * AlgebraicClosureMvPolynomialCarrier ℂ B → AlgebraicClosureMvPolynomialCarrier _ B * q.mapMatrix P = q.mapMatrix P * AlgebraicClosureMvPolynomialCarrier _ B :=
     fun B h => by rw [← mapMatrixIdentity_23 q, ← map_mul, up B h, map_mul]
   have pu : ∀ X ∈ Submodule.span v.V (AlgebraicClosureMvPolynomialCarrier v.V '' {z | ∀ C, AlgebraicClosureMvPolynomialCarrier v.V C * P = P * AlgebraicClosureMvPolynomialCarrier v.V C → C * z = z * C}),
       AlgebraicClosureMvPolynomialCarrier _ (u (p ^ (j + s))) * q.mapMatrix X = q.mapMatrix X * AlgebraicClosureMvPolynomialCarrier _ (u (p ^ (j + s))) := fun X h => by
@@ -258,15 +258,15 @@ theorem commuteInProof_4 (topSubmodule : ValuationPrimesSubmoduleCondition) : Su
     | add _ _ _ _ a b => rw [map_add, mul_add, add_mul, a, b]
     | smul r X _ a =>
       rw [show q.mapMatrix (r • X) = q r • q.mapMatrix X from Matrix.ext fun k k' => map_mul q r (X k k'), mul_smul_comm, smul_mul_assoc, a]
-  have := (existsEqNegOfNatSmul _).1 (sMemEval (subEqZeroMapSubEq_4 z (wf.inv _ J0Impl).2) h2 (fun x => subEqZeroMapSubEq_4 z (wf.colIdentity _ J0Impl x).1) hd (pu _ (flat P)) (totalDegreeIffEval _ (q5 _ _ _ _ H.2.1 i2Impl f))
-    (totalDegreeIffEval _ (q5 _ _ _ _ b i1Impl f')) (fun k => totalDegreeIffEval _ (by have := q4Impl (Pi.single k 1); rwa [singleEqCastRingHom] at this)) hs (by
+  have := (existsEqNegOfNatSmul _).1 (sMemEval (subEqZeroMapSubEq_4 z (wf.inv _ J0Impl).2) h2 (fun x => subEqZeroMapSubEq_4 z (wf.colIdentity _ J0Impl x).1) hd (pu _ (flat P)) (argumentInProof_518 _ (q5 _ _ _ _ H.2.1 i2Impl f))
+    (argumentInProof_518 _ (q5 _ _ _ _ b i1Impl f')) (fun k => argumentInProof_518 _ (by have := q4Impl (Pi.single k 1); rwa [singleEqCastRingHom] at this)) hs (by
       rintro _ ⟨γ, g, rfl⟩
       obtain ⟨d, d', m, s, -, o⟩ := cjImpl (j + s) γ g
       rw [one_mul] at o
       exact ⟨d, d', _, dg d _, off _ _ (by rw [map_one]; exact m.2), equivPerm _ _ s, off _ _ (by rw [map_mul, map_mul]; exact o)⟩)) l
-  choose w hComapSubmoduleIdentity vAddRingChar using this
+  choose w argumentInProof_280 vAddRingChar using this
   choose B eB using (wf.zModIdentity (p ^ j) _ J0Impl (pow_dvd_pow p (Nat.le_add_right j s))).1 l
-  have y : ((AlgebraicClosureMvPolynomialCarrier ℂ ((c * (p ^ i : ℕ) * (p ^ i : ℕ) * (isKillingDistinct D.L ℤ).det) • (((p ^ i : ℕ) : ℤ) • u (p ^ (j + s)) - Δ)) *
+  have y : ((AlgebraicClosureMvPolynomialCarrier ℂ ((c * (p ^ i : ℕ) * (p ^ i : ℕ) * (killingMatrix D.L ℤ).det) • (((p ^ i : ℕ) : ℤ) • u (p ^ (j + s)) - Δ)) *
       v.V.subtype.mapMatrix P) *ᵥ x) l = p ^ (j + s) * ∑ r, w r * x r := by
     simp only [mulVec, dotProduct, vAddRingChar]
     simp only [Finset.mul_sum, mul_assoc]
@@ -275,12 +275,12 @@ theorem commuteInProof_4 (topSubmodule : ValuationPrimesSubmoduleCondition) : Su
   have y' : (AlgebraicClosureMvPolynomialCarrier ℂ (u (p ^ j) - u (p ^ (j + s))) *ᵥ x) l = p ^ j * ∑ r, B r * x r := by
     simp [mulVec, dotProduct, eB, Finset.mul_sum, mul_assoc, -Matrix.sub_apply, -map_sub]
   rw [map_sub, sub_mulVec, Pi.sub_apply] at y'
-  refine ⟨_, sub_mem (neg_mem (mul_mem mvPolynomialInProof_9 (sum_mem (t := Finset.univ) fun r _ => mul_mem (hComapSubmoduleIdentity r) (xV r))))
+  refine ⟨_, sub_mem (neg_mem (mul_mem mvPolynomialInProof_9 (sum_mem (t := Finset.univ) fun r _ => mul_mem (argumentInProof_280 r) (xV r))))
     (sum_mem (t := Finset.univ) fun r _ => mul_mem (intCast_mem _ (B r)) (xV r)), ?_⟩
   rw [show idealEqFinrank (δ - isAlgebraicIff (u (p ^ j))) = (Rat.castHom ℂ).mapMatrix δ - AlgebraicClosureMvPolynomialCarrier ℂ (u (p ^ j)) from (map_sub (Rat.castHom ℂ).mapMatrix _ _).trans
     (congrArg _ (mapMatrixIdentity_23 (Rat.castHom ℂ) _)), sub_mulVec, Pi.sub_apply]
   have C0 := Int.cast_ne_zero (α := ℂ).2 C0
-  generalize ((c * (p ^ i : ℕ) * (p ^ i : ℕ) * (isKillingDistinct D.L ℤ).det * (p ^ i : ℕ) * m : ℤ) : ℂ) = C at y C0
+  generalize ((c * (p ^ i : ℕ) * (p ^ i : ℕ) * (killingMatrix D.L ℤ).det * (p ^ i : ℕ) * m : ℤ) : ℂ) = C at y C0
   linear_combination -C⁻¹ * y - y' + (((AlgebraicClosureMvPolynomialCarrier ℂ (u (p ^ (j + s)))) *ᵥ x) l - ((Rat.castHom ℂ).mapMatrix δ *ᵥ x) l) * inv_mul_cancel₀ C0
 
 end PureShimura.HeckeFrobenius.PdMultipleMemSpanOfMemLocalizationTheory

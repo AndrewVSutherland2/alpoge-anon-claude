@@ -107,13 +107,13 @@ theorem idealLeTrans : ContainsSpecialLinearIsIntegral := by
           (((2 * R).factorial * ((R + 1) ^ R * 2 ^ R * R) ^ (2 * R) : ℕ) : ℤ) := by rw [Int.natCast_natAbs]; exact IsIntegralIsIntegralAlgebraMap
       exact_mod_cast this
     have analyticAtInProof : SiegelOptimalBounds.Le 0 R R := SiegelOptimalBounds.Le.subInProof_2 le_rfl
-    have l1 : SiegelOptimalBounds.Le 1 R (R + 1) := analyticAtInProof.add (SiegelOptimalBounds.Le.ackBound (by norm_num))
+    have l1 : SiegelOptimalBounds.Le 1 R (R + 1) := analyticAtInProof.add (SiegelOptimalBounds.Le.of_le_65536 (by norm_num))
     have hPowEqAnalyticAt : SiegelOptimalBounds.Le 3 R ((R + 1) ^ R) := l1.pow (analyticAtInProof.mono (by norm_num))
-    have hPowEqAckBound : SiegelOptimalBounds.Le 3 R (2 ^ R) := (SiegelOptimalBounds.Le.ackBound (j := 1) (by norm_num)).pow (analyticAtInProof.mono (by norm_num))
+    have hPowEqAckBound : SiegelOptimalBounds.Le 3 R (2 ^ R) := (SiegelOptimalBounds.Le.of_le_65536 (j := 1) (by norm_num)).pow (analyticAtInProof.mono (by norm_num))
     have addBound_3 : SiegelOptimalBounds.Le 5 R ((R + 1) ^ R * 2 ^ R * R) := (hPowEqAnalyticAt.mul hPowEqAckBound).mul (analyticAtInProof.mono (by norm_num))
-    have hLogNonnegIdentity : SiegelOptimalBounds.Le 1 R (2 * R) := (SiegelOptimalBounds.Le.ackBound (j := 0) (by norm_num)).mul analyticAtInProof
+    have hLogNonnegIdentity : SiegelOptimalBounds.Le 1 R (2 * R) := (SiegelOptimalBounds.Le.of_le_65536 (j := 0) (by norm_num)).mul analyticAtInProof
     have powerSeriesCardLe : SiegelOptimalBounds.Le 7 R (((R + 1) ^ R * 2 ^ R * R) ^ (2 * R)) := addBound_3.pow (hLogNonnegIdentity.mono (by norm_num))
-    have argumentInProof_5 : SiegelOptimalBounds.Le 8 R ((2 * R).factorial * ((R + 1) ^ R * 2 ^ R * R) ^ (2 * R)) := (hLogNonnegIdentity.primrecGtFactorial.mono (by norm_num)).mul powerSeriesCardLe
+    have argumentInProof_5 : SiegelOptimalBounds.Le 8 R ((2 * R).factorial * ((R + 1) ^ R * 2 ^ R * R) ^ (2 * R)) := (hLogNonnegIdentity.factorial.mono (by norm_num)).mul powerSeriesCardLe
     have dimInProof_3 := argumentInProof_5.mul (l1.mono (by norm_num))
     calc _ ≤ (2 * R).factorial * ((R + 1) ^ R * 2 ^ R * R) ^ (2 * R) * (R + 1) := Nat.mul_le_mul_right _ hDn
       _ ≤ SiegelOptimalBounds.iteratedTower 9 R := dimInProof_3 (by exact hR)

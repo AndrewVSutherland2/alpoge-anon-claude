@@ -108,8 +108,8 @@ theorem subtypeIdentity_9 (H : Subgroup G) (K : Subgroup H) (φ : K → ℂ) (g 
   rw [hL, hR, ← Finset.mul_sum, hswap, mul_left_comm, inv_mul_cancel_left₀ hH]
 
 theorem subtypeIdentity_10 (H : Subgroup G) (K : Subgroup H) (ψ : K →* ℂˣ) (g : G) :
-    subtypeToMonoidHom H (artinLSeries_3 K ψ) g =
-      artinLSeries_3 (K.map H.subtype) (ψ.comp (subtypeInProof_2 H K).symm.toMonoidHom) g :=
+    subtypeToMonoidHom H (inducedLinearCharacter K ψ) g =
+      inducedLinearCharacter (K.map H.subtype) (ψ.comp (subtypeInProof_2 H K).symm.toMonoidHom) g :=
   subtypeIdentity_9 H K (fun k => (ψ k : ℂ)) g
 
 end CoeEquivMapOfInjectiveApplyMemMapTheory
@@ -119,12 +119,12 @@ theorem SubgroupCondition_5.subtypeToMonoidHom {G : Type*} [Group G] [Fintype G]
   obtain ⟨ι, hι, K, ψ, n, hfK⟩ := hf
   refine ⟨ι, hι, fun i => (K i).map H.subtype,
     fun i => (ψ i).comp (CoeEquivMapOfInjectiveApplyMemMapTheory.subtypeInProof_2 H (K i)).symm.toMonoidHom, n, fun g => ?_⟩
-  have hfunImpl : f = fun h => ∑ i, (n i : ℂ) * artinLSeries_3 (K i) (ψ i) h := funext hfK
+  have hfunImpl : f = fun h => ∑ i, (n i : ℂ) * inducedLinearCharacter (K i) (ψ i) h := funext hfK
   calc ArtinLSeries.subtypeToMonoidHom H f g
-      = ArtinLSeries.subtypeToMonoidHom H (fun h => ∑ i, (n i : ℂ) * artinLSeries_3 (K i) (ψ i) h) g := by rw [hfunImpl]
-    _ = ∑ i, (n i : ℂ) * ArtinLSeries.subtypeToMonoidHom H (artinLSeries_3 (K i) (ψ i)) g :=
+      = ArtinLSeries.subtypeToMonoidHom H (fun h => ∑ i, (n i : ℂ) * inducedLinearCharacter (K i) (ψ i) h) g := by rw [hfunImpl]
+    _ = ∑ i, (n i : ℂ) * ArtinLSeries.subtypeToMonoidHom H (inducedLinearCharacter (K i) (ψ i)) g :=
         CoeEquivMapOfInjectiveApplyMemMapTheory.sumIdentity_494 H _ _ g
-    _ = ∑ i, (n i : ℂ) * artinLSeries_3 ((K i).map H.subtype)
+    _ = ∑ i, (n i : ℂ) * inducedLinearCharacter ((K i).map H.subtype)
           ((ψ i).comp (CoeEquivMapOfInjectiveApplyMemMapTheory.subtypeInProof_2 H (K i)).symm.toMonoidHom) g :=
         Finset.sum_congr rfl fun i _ => by rw [CoeEquivMapOfInjectiveApplyMemMapTheory.subtypeIdentity_10]
 

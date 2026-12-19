@@ -81,7 +81,7 @@ theorem readCondition_9 : ReadCondition k₀ W W' Unit ⊤ ⊤ := by
 theorem numberFieldEqOne (ι : Type) [Fintype ι] : ReadCondition k₀ W W' ι ⊥ ⊥ := by
   have h := L.map (W := W) (W' := W') (0 : Matrix ι Unit ℚ) L.readCondition_9
   have e : ∀ (M : SubmoduleSystem.{0} ℚ), (⊤ : M.Sub Unit).map (0 : Matrix ι Unit ℚ) = ⊥ := fun M =>
-    le_bot_iff.1 (comapSubmoduleIff_3.2 (comapSubmoduleEqTop _).ge)
+    le_bot_iff.1 (comapIff_3.2 (comapEqTop _).ge)
   rwa [e, e] at h
 
 theorem readConditionSup {J : Type} (s : Finset J) {S : J → W.N.Sub ι} {S' : J → W'.N.Sub ι}
@@ -108,8 +108,8 @@ theorem comapSubmodule (t : Matrix κ ι ℚ) {T T'} (h : ReadCondition k₀ W W
     rw [← W'.relIdentity_15 ι _ _ (spanBound_2 L.le') le_rfl h₁' h₂', e']; exact W'.N.rel_eq_zero_of_le le_top))
   obtain ⟨Y, Y', hY, ⟨h₃, h₄, rfl⟩, h₃', hPowDvdAdd, rfl⟩ := h
   exact ⟨_, _, hX.comap t hY,
-    ⟨le_inf h₁ (comapSubmoduleIff_3.1 ((arithmeticActionSumMemLe t B).trans h₃)), inf_le_left, W.matrixSub_8 t Y h₃ h₄⟩,
-    le_inf h₁' (comapSubmoduleIff_3.1 ((arithmeticActionSumMemLe t B').trans h₃')), inf_le_left, W'.matrixSub_8 t Y' h₃' hPowDvdAdd⟩
+    ⟨le_inf h₁ (comapIff_3.1 ((arithmeticActionSumMemLe t B).trans h₃)), inf_le_left, W.matrixSub_8 t Y h₃ h₄⟩,
+    le_inf h₁' (comapIff_3.1 ((arithmeticActionSumMemLe t B').trans h₃')), inf_le_left, W'.matrixSub_8 t Y' h₃' hPowDvdAdd⟩
 
 theorem readConditionInf {J : Type} (s : Finset J) {S : J → W.N.Sub ι} {S' : J → W'.N.Sub ι}
     (h : ∀ j, ReadCondition k₀ W W' ι (S j) (S' j)) : ReadCondition k₀ W W' ι (s.inf S) (s.inf S') := by

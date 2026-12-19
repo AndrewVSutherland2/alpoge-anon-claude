@@ -111,11 +111,11 @@ theorem oneCondition_2 : OneCondition_2 := by
   ·
     have hMeasureLeAdd : 0 ≤ Real.log M := Real.log_nonneg (by exact_mod_cast hM1)
     have hf := logBound_38 n
-    have rEqZero : 0 ≤ Real.log (n.factorial : ℝ) := Real.log_nonneg (by exact_mod_cast n.factorial_pos)
+    have argumentInProof_438 : 0 ≤ Real.log (n.factorial : ℝ) := Real.log_nonneg (by exact_mod_cast n.factorial_pos)
     have hd : 0 ≤ 4 * (n : ℝ) ^ 2 * (Module.finrank ℚ F) * Real.log M := by positivity
     push_cast
     rw [Real.log_pow]
-    calc (k : ℝ) * Real.log n.factorial ≤ (8 * Real.log M) * n ^ 2 := mul_le_mul hKBound_2 hf rEqZero (by positivity)
+    calc (k : ℝ) * Real.log n.factorial ≤ (8 * Real.log M) * n ^ 2 := mul_le_mul hKBound_2 hf argumentInProof_438 (by positivity)
       _ ≤ 4 * n ^ 2 * (Module.finrank ℚ F + 2) * Real.log M := by nlinarith
   ·
     intro w a l

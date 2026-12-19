@@ -327,8 +327,8 @@ theorem valCondition_4 : ValCondition_9 := by
         rw [valCondition_4.aevalEqC hC hsum]
         have := hzeroImpl ⟨Q, hQ, hQb⟩
         simpa [mul_comm] using this
-      have hConstantCoeffEqZero := valCondition_4.evalEqZero_6 hC hV X b hb N₀ N w hN₀ hN hφ hvalImpl
-      exact hc (funext (Fintype.linearIndependent_iff.mp hli c hConstantCoeffEqZero))
+      have argumentInProof_407 := valCondition_4.evalEqZero_6 hC hV X b hb N₀ N w hN₀ hN hφ hvalImpl
+      exact hc (funext (Fintype.linearIndependent_iff.mp hli c argumentInProof_407))
     obtain ⟨B, hIicFilter, hExistsLinearIndependentGen, hLinearIndependentEqBy⟩ := exists_linearIndependent AlgebraicClosureCarrier (Set.range v)
     let β := Basis.mk hLinearIndependentEqBy (by rw [Subtype.range_coe, hExistsLinearIndependentGen, hspanImpl])
     let e : B ≃ Fin r := β.indexEquiv (Pi.basisFun AlgebraicClosureCarrier (Fin r))

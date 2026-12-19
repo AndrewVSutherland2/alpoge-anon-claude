@@ -19,17 +19,17 @@ variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 theorem powLeLog_12 {K : Type} [Field K] (W : GaussianGeometry K) {Γ Δ : Type} [Fintype Γ] {V : MixedSampleSpace → Γ} (hV : IsUniformLocal V)
     {Z : MixedSampleSpace → Δ} (hZImpl : IsDeterminedBy Z V) : radius (entropyFiltration W Z) ^ 2 ≤ Real.log (Fintype.card Γ) := by
-  rw [radius_sq_entropyFiltration_eq_entropy (hV.1.rootSharpMordellConjecture hZImpl)]
+  rw [radius_sq_entropyFiltration_eq_entropy (hV.1.of_isDeterminedBy hZImpl)]
   exact (logIdentityCardBoundLe hV.1 hZImpl).trans_eq hV.H
 
-theorem spanEqSum_2 (w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L) {ι : Type} [Fintype ι] [DecidableEq ι] {Γ : ι → Type}
+theorem spanEqSum_2 (w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L) {ι : Type} [Fintype ι] [DecidableEq ι] {Γ : ι → Type}
     [∀ i, Fintype (Γ i)] {X : ∀ i, MixedSampleSpace → Γ i} (hX : IsUniformLocal (fun o i => X i o)) (y : ι → w.W.M.F)
     (hy : ∀ i, IsPolarToInvariants (y i)) (hf : ∀ i, IsFixedByStabilizer (X i) (y i)) :
     radius (boxSum Finset.univ y) ^ 2 = ∑ i, radius (y i) ^ 2 := by
   have h := ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.matrixIdentity_40 hX y y hy hy hf hf
   simpa only [matrixEqPow] using h
 
-theorem submoduleMatrix_7 (w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L) {Δ : Type} {Z : MixedSampleSpace → Δ} {x : w.W.M.F} (hx : IsFixedByStabilizer Z x) (c : ℝ≥0) :
+theorem submoduleMatrix_7 (w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L) {Δ : Type} {Z : MixedSampleSpace → Δ} {x : w.W.M.F} (hx : IsFixedByStabilizer Z x) (c : ℝ≥0) :
     IsFixedByStabilizer Z (c • x) := by
   intro g hg
   rw [smul_comm, hx g hg]

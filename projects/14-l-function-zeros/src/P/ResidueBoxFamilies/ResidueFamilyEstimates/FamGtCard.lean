@@ -42,7 +42,7 @@ theorem distLeAdd_29 (hT : TendstoNhdsCondition sc) {Q : ℕ} [NeZero Q] (hLogLe
   have hH0 : 0 ≤ H β := valueNonneg_20 β
   have hcone : ∀ P ∈ sc.ω.S, ∀ E E' : MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), ZModCondition_2 (sc.τ / 10) E (lieLeNorm B) →
       ZModCondition_2 (sc.τ / 10) E' (lieLeNorm B') →
-      dist (w.coneImpl P sc.n a E) (w.coneImpl P sc.n a E') ≤ 4 * √(H β) + 4 * binEntropyBound (sc.τ / 5) sc.T := by
+      dist (w.localDigitFiltration P sc.n a E) (w.localDigitFiltration P sc.n a E') ≤ 4 * √(H β) + 4 * binEntropyBound (sc.τ / 5) sc.T := by
     intro P hP E E' hE hEImpl
     have hP0 : (0 : ℝ) < P := by exact_mod_cast P.2.pos
     have hnPImpl : sc.n * Real.log P ≤ sc.T :=
@@ -60,10 +60,10 @@ theorem distLeAdd_29 (hT : TendstoNhdsCondition sc) {Q : ℕ} [NeZero Q] (hLogLe
         simp only [submoduleInProof_2, hf]
         rw [← Int.cast_sub, hκ o]
       · linarith [hE.2, hEImpl.2]
-    have hValueNeZero : 0 ≤ eventProbability (fun o => E o - E' o ≠ f (β o)) := ExportDependsOnTheory.valueNonneg_6 _
+    have argumentInProof_428 : 0 ≤ eventProbability (fun o => E o - E' o ≠ f (β o)) := ExportDependsOnTheory.valueNonneg_6 _
     have hNormLeX := binEntropyBound_5 hD hβ f
     have hb : Real.binEntropy (eventProbability fun o => E o - E' o ≠ f (β o)) ≤ Real.binEntropy (sc.τ / 5) :=
-      Real.binEntropy_strictMonoOn.monotoneOn ⟨hValueNeZero, by linarith⟩ ⟨by positivity, by linarith⟩ hpr
+      Real.binEntropy_strictMonoOn.monotoneOn ⟨argumentInProof_428, by linarith⟩ ⟨by positivity, by linarith⟩ hpr
     have hLogNonneg : 0 ≤ (sc.n : ℝ) * Real.log P :=
       mul_nonneg (Nat.cast_nonneg _) (Real.log_nonneg (by exact_mod_cast P.2.one_lt.le))
     have hmul : (eventProbability fun o => E o - E' o ≠ f (β o)) * Real.log (Fintype.card (ZMod ((P : ℕ) ^ sc.n))) ≤
@@ -74,7 +74,7 @@ theorem distLeAdd_29 (hT : TendstoNhdsCondition sc) {Q : ℕ} [NeZero Q] (hLogLe
       have := Real.binEntropy_nonneg (p := sc.τ / 5) (by positivity) (by linarith)
       rw [Real.sq_sqrt (by positivity)]
     have hTotalDegreeEqBy : H (fun o => E o - E' o) ≤ H β + binEntropyBound (sc.τ / 5) sc.T ^ 2 := by rw [hPowEqBinEntropy]; linarith
-    have rEqZero : 0 ≤ binEntropyBound (sc.τ / 5) sc.T := Real.sqrt_nonneg _
+    have argumentInProof_438 : 0 ≤ binEntropyBound (sc.τ / 5) sc.T := Real.sqrt_nonneg _
     have hsq : √(H fun o => E o - E' o) ≤ √(H β) + binEntropyBound (sc.τ / 5) sc.T := by
       calc √(H fun o => E o - E' o) ≤ √((√(H β) + binEntropyBound (sc.τ / 5) sc.T) ^ 2) := by
             apply Real.sqrt_le_sqrt
@@ -91,7 +91,7 @@ theorem distLeAdd_29 (hT : TendstoNhdsCondition sc) {Q : ℕ} [NeZero Q] (hLogLe
     have d1 := hPQ.1 E (ZModCondition_2.mono hE (by linarith))
     have d2 := hPQ.2 E' (ZModCondition_2.mono hEImpl (by linarith))
     rw [dist_comm] at d2
-    have := dist_triangle4 (w.A.reduceFiltration P (J.Y B)) (w.coneImpl P sc.n a E) (w.coneImpl P sc.n a E')
+    have := dist_triangle4 (w.A.reduceFiltration P (J.Y B)) (w.localDigitFiltration P sc.n a E) (w.localDigitFiltration P sc.n a E')
       (w.A.reduceFiltration P (J.Y B'))
     linarith [hcone P hP E E' hE hEImpl]
   have := w.distLeAdd_5 sc (J.approx B hB) (J.approx B' hB') (by linarith) hQ
@@ -124,7 +124,7 @@ theorem famGtCard (hT : TendstoNhdsCondition sc) {σ : Type} [Fintype σ] [Decid
     (hσ : (Fintype.card σ : ℝ) ≤ 2 * sc.T ^ (1 / 1000 : ℝ)) {Q : σ → ℕ} [∀ α, NeZero (Q α)]
     (hLogLePow_11 : ∀ α, Real.log (Q α) ≤ sc.T ^ (1 / 1000 : ℝ)) {a : σ → ℕ → ℝ → ℝ≥0} (J : ∀ α, w.AtTopMeasureCondition sc (Q α) (a α))
     {S : ℝ} (hS : ∑ α, Real.log (Q α) ≤ S) :
-    distLeAdd (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) S 8 (oneInProof sc 1 * √(Fintype.card σ)) := by
+    distLeAdd (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) S 8 (oneInProof sc 1 * √(Fintype.card σ)) := by
   classical
   intro X X' hX hX' τ inlInProof_57 hτ1 hpr
   have hk0Impl : 0 ≤ toFunToLex τ S := Real.sqrt_nonneg _
@@ -211,15 +211,15 @@ theorem famGtCard (hT : TendstoNhdsCondition sc) {σ : Type} [Fintype σ] [Decid
     have hSubmoduleIdentity_42 : ∀ α, eventProbability (fun o => E' α o ≠ submoduleInProof_2 _ (lieLeNorm fun o => X' o α) o) ≤ sc.τ / 10 :=
       fun α => (hSubmoduleBound_2 α).trans (hCardEqBy_12 α)
     have h3 : dist (boxSum Finset.univ fun α => w.A.reduceFiltration P ((J α).Y fun o => X o α))
-        (boxSum Finset.univ fun α => w.coneImpl P sc.n (a α) (E α)) ≤ N * sc.e := by
-      calc _ ≤ ∑ α ∈ Finset.univ, dist (w.A.reduceFiltration P ((J α).Y fun o => X o α)) (w.coneImpl P sc.n (a α) (E α)) :=
+        (boxSum Finset.univ fun α => w.localDigitFiltration P sc.n (a α) (E α)) ≤ N * sc.e := by
+      calc _ ≤ ∑ α ∈ Finset.univ, dist (w.A.reduceFiltration P ((J α).Y fun o => X o α)) (w.localDigitFiltration P sc.n (a α) (E α)) :=
             distBound_7 _ _ _
         _ ≤ ∑ _α ∈ (Finset.univ : Finset σ), sc.e := Finset.sum_le_sum fun α _ =>
             hn α (Finset.mem_univ α) (E α) ⟨volumeIco squarefreeInProof_10 α, (hPeriodicIdentity α).trans (by linarith)⟩
         _ = N * sc.e := by rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, hXIdentity_2]
     have h3Impl : dist (boxSum Finset.univ fun α => w.A.reduceFiltration P ((J α).Y fun o => X' o α))
-        (boxSum Finset.univ fun α => w.coneImpl P sc.n (a α) (E' α)) ≤ N * sc.e := by
-      calc _ ≤ ∑ α ∈ Finset.univ, dist (w.A.reduceFiltration P ((J α).Y fun o => X' o α)) (w.coneImpl P sc.n (a α) (E' α)) :=
+        (boxSum Finset.univ fun α => w.localDigitFiltration P sc.n (a α) (E' α)) ≤ N * sc.e := by
+      calc _ ≤ ∑ α ∈ Finset.univ, dist (w.A.reduceFiltration P ((J α).Y fun o => X' o α)) (w.localDigitFiltration P sc.n (a α) (E' α)) :=
             distBound_7 _ _ _
         _ ≤ ∑ _α ∈ (Finset.univ : Finset σ), sc.e := Finset.sum_le_sum fun α _ =>
             hn' α (Finset.mem_univ α) (E' α) ⟨volumeIco hInfinitePlaceIdentity α, (hSubmoduleIdentity_42 α).trans (by linarith)⟩
@@ -252,7 +252,7 @@ theorem famGtCard (hT : TendstoNhdsCondition sc) {σ : Type} [Fintype σ] [Decid
     have hD : Loc fun o => (fun α => E α o) - fun α => E' α o :=
       (squarefreeInProof_10.1.evalEqZero hInfinitePlaceIdentity.1).comp fun x : (σ → ZMod ((P : ℕ) ^ sc.n)) × (σ → ZMod ((P : ℕ) ^ sc.n)) => x.1 - x.2
     have hNormLeX := binEntropyBound_5 hD hβ f
-    have hValueNeZero := ExportDependsOnTheory.valueNonneg_6 fun o => ((fun α => E α o) - fun α => E' α o) ≠ f (β o)
+    have argumentInProof_428 := ExportDependsOnTheory.valueNonneg_6 fun o => ((fun α => E α o) - fun α => E' α o) ≠ f (β o)
     have hP0 : (0 : ℝ) < P := by exact_mod_cast P.2.pos
     have hnPImpl : sc.n * Real.log P ≤ sc.T :=
       (mul_le_mul_of_nonneg_left (Real.log_le_log hP0 (sc.existsComputableEffectiveCase P hP).2) (Nat.cast_nonneg _)).trans sc.hLogLeT
@@ -277,7 +277,7 @@ theorem famGtCard (hT : TendstoNhdsCondition sc) {σ : Type} [Fintype σ] [Decid
         have : 0 ≤ sc.τ * sc.T * (N * N) := by positivity
         rw [e1, e2]; linarith
       linarith
-    have finsuppSingle_53 := HinnerInvEqOneDivTheory.binEntropyLePow_2 (sc := sc) hValueNeZero (hπ.trans hNormEqPadicAlgCl) hSpanEqBy
+    have finsuppSingle_53 := HinnerInvEqOneDivTheory.binEntropyLePow_2 (sc := sc) argumentInProof_428 (hπ.trans hNormEqPadicAlgCl) hSpanEqBy
     have hH0 : 0 ≤ H β := valueNonneg_20 β
     have hsq : √(H fun o => (fun α => E α o) - fun α => E' α o) ≤ 2 * toFunToLex τ S + 2 * sc.e := by
       calc √(H fun o => (fun α => E α o) - fun α => E' α o) ≤ √((√(H β) + 2 * sc.e) ^ 2) := by
@@ -289,10 +289,10 @@ theorem famGtCard (hT : TendstoNhdsCondition sc) {σ : Type} [Fintype σ] [Decid
     rw [dist_comm] at h3Impl hc'
     have t1 := dist_triangle4 (w.A.reduceFiltration P (boxSum Finset.univ fun α => (J α).Y fun o => X o α))
       (boxSum Finset.univ fun α => w.A.reduceFiltration P ((J α).Y fun o => X o α))
-      (boxSum Finset.univ fun α => w.coneImpl P sc.n (a α) (E α))
-      (boxSum Finset.univ fun α => w.coneImpl P sc.n (a α) (E' α))
+      (boxSum Finset.univ fun α => w.localDigitFiltration P sc.n (a α) (E α))
+      (boxSum Finset.univ fun α => w.localDigitFiltration P sc.n (a α) (E' α))
     have t2 := dist_triangle4 (w.A.reduceFiltration P (boxSum Finset.univ fun α => (J α).Y fun o => X o α))
-      (boxSum Finset.univ fun α => w.coneImpl P sc.n (a α) (E' α))
+      (boxSum Finset.univ fun α => w.localDigitFiltration P sc.n (a α) (E' α))
       (boxSum Finset.univ fun α => w.A.reduceFiltration P ((J α).Y fun o => X' o α))
       (w.A.reduceFiltration P (boxSum Finset.univ fun α => (J α).Y fun o => X' o α))
     linarith

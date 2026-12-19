@@ -28,10 +28,10 @@ theorem valueNeZero_356 {Y : V.X.IdealSheafData} (hY : Y ≠ ⊥) {U : V.X.affin
 
 theorem valueNeZero_444 {Y : V.X.IdealSheafData} (hY : Y ≠ ⊥) {U : V.X.affineOpens}
     (hU : ∃ x, x ∈ U.1) {n : ℕ} {h : Fin n → V.K} (hh : RegAtCondition_2 Y U h) : ∃ i, h i ≠ 0 := by
-  obtain ⟨x, hx, f, hf, rEqZero⟩ := valueNeZero_356 hY hU
+  obtain ⟨x, hx, f, hf, argumentInProof_438⟩ := valueNeZero_356 hY hU
   obtain ⟨c, -, rfl⟩ := (hh x hx f).1 hf
   by_contra! H
-  simp [H] at rEqZero
+  simp [H] at argumentInProof_438
 
 theorem singleSingleApplyMem {W : V.X.IdealSheafData} {U : V.X.affineOpens} {x : V.X}
     (hx : x ∈ U.1) {n : ℕ} {j : Fin n → V.K} (hj : RegAtCondition_2 W U j) (l : Fin n) : j l ∈ affineOpensIdeal W x := by
@@ -76,12 +76,12 @@ theorem hmultHi : LiftCondition_154 := by
     rintro f ⟨a, rfl⟩
     exact hdom.1 a
   have hValueNonneg_22 : κ ≠ 0 := fun h0 => (hκ x hxU).1 (by simp [h0])
-  have hConstantCoeffEqZero : φ ≠ 0 := fun h0 => hK.1 (by simp [h0])
+  have argumentInProof_407 : φ ≠ 0 := fun h0 => hK.1 (by simp [h0])
   have hη : PresheafStalkCondition_2 x (κ⁻¹ • φ • dimInProof_4 τ) := by
     rw [hK.2 x κ⁻¹]
     have := (hκ x hxU).2.2
     rwa [inv_div, div_eq_inv_mul] at this
-  obtain ⟨u, g, f, hIdealIdentity_17, rEqZero, hAevalIdentity_40, hValuationBound_2⟩ :=
+  obtain ⟨u, g, f, hIdealIdentity_17, argumentInProof_438, hAevalIdentity_40, hValuationBound_2⟩ :=
     hmult x O epInProof_3 hstalk_2 hdom.2 _ hη (j l) (singleSingleApplyMem hxU hW l)
   have hjacImpl := LiftCondition_21.mulIdentity_316 hFE (hMulDistinct_2 k V) aevalEqPolynomial hderImpl hAevalIdentity_40
   have hDiscrEqOne : κ⁻¹ * φ = g * (Matrix.of fun a b => aevalEqPolynomial b (u a) / u a).det := by
@@ -90,7 +90,7 @@ theorem hmultHi : LiftCondition_154 := by
   set D := (Matrix.of fun a b => aevalEqPolynomial b (u a) / u a).det
   have hg0 : g ≠ 0 := by
     rintro rfl
-    simp [hValueNonneg_22, hConstantCoeffEqZero] at hDiscrEqOne
+    simp [hValueNonneg_22, argumentInProof_407] at hDiscrEqOne
   have : Nonempty (Fin n) := ⟨i'⟩
   obtain ⟨i₀, hi₀⟩ := Finite.exists_max fun i => O.valuation (h i)
   refine ⟨u, i₀, ?_⟩

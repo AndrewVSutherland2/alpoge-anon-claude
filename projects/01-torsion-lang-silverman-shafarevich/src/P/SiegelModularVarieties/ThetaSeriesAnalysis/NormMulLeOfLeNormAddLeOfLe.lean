@@ -11,8 +11,8 @@ def TotalDegreeValuationSubringCondition (v : submoduleInProof_9 g) (w : ℝ) (f
 
 theorem valueNonneg_196 (v Δ : submoduleInProof_9 g) : 0 ≤ minAnalyticAt v Δ := Finset.sum_nonneg fun _ _ => by positivity
 
-theorem nonnegativeBound_6 (g : ℕ) : 65536 ≤ nonnegativeInProof g ∧ 4 ^ g ≤ nonnegativeInProof g ∧ 2 * g ≤ nonnegativeInProof g ∧ nonnegativeInProof g ^ 16 ≤ iteratedTower 2 (g + 8) := by
-  have a : 4 ^ g ≤ nonnegativeInProof g := (pow_mul 2 2 g).ge.trans (Nat.pow_le_pow_right two_pos (by nlinarith))
+theorem nonnegativeBound_6 (g : ℕ) : 65536 ≤ siegelSetConst g ∧ 4 ^ g ≤ siegelSetConst g ∧ 2 * g ≤ siegelSetConst g ∧ siegelSetConst g ^ 16 ≤ iteratedTower 2 (g + 8) := by
+  have a : 4 ^ g ≤ siegelSetConst g := (pow_mul 2 2 g).ge.trans (Nat.pow_le_pow_right two_pos (by nlinarith))
   refine ⟨Nat.pow_le_pow_right (n := 2) (i := 4 ^ 2) two_pos (Nat.pow_le_pow_left (Nat.le_add_left 4 g) 2), a,
     (Nat.lt_two_pow_self.le.trans (pow_mul 2 2 g).le).trans a, (pow_mul 2 _ 16).ge.trans (Nat.pow_le_pow_right two_pos ?_)⟩
   show _ ≤ 2 ^ (g + 8)
@@ -21,7 +21,7 @@ theorem nonnegativeBound_6 (g : ℕ) : 65536 ≤ nonnegativeInProof g ∧ 4 ^ g 
   | zero => norm_num
   | succ g ih => rw [show g + 1 + 8 = g + 8 + 1 by ring, pow_succ 2]; nlinarith [g.zero_le, sq_nonneg g]
 
-theorem nonnegativeBound_4 (g : ℕ) : (65536 : ℝ) ≤ nonnegativeInProof g ∧ (2 * g : ℝ) ≤ nonnegativeInProof g :=
+theorem nonnegativeBound_4 (g : ℕ) : (65536 : ℝ) ≤ siegelSetConst g ∧ (2 * g : ℝ) ≤ siegelSetConst g :=
   ⟨by exact_mod_cast (nonnegativeBound_6 g).1, by exact_mod_cast (nonnegativeBound_6 g).2.2.1⟩
 
 theorem matrixPos_11 (hvImpl : v ∈ mvPowerSeries g) (i : Fin g) : 0 < matrixInProof_43 v i i :=
@@ -93,7 +93,7 @@ theorem valuationBound_8 (h : TotalDegreeValuationSubringCondition v w f) (e : w
       (by linarith [h.2.1, h.valueNonneg_3])) (mul_le_mul_of_nonneg_right (h.mulMemOfReal e).2 h.valueNonneg_3)
 end TotalDegreeValuationSubringCondition
 
-theorem nonnegativeGtSym (hvImpl : v ∈ mvPowerSeries g) (i j : Fin g) : TotalDegreeValuationSubringCondition v (3 * nonnegativeInProof g ^ 2 * matrixInProof_43 v j j ^ 2) fun u => sym u i j := by
+theorem nonnegativeGtSym (hvImpl : v ∈ mvPowerSeries g) (i j : Fin g) : TotalDegreeValuationSubringCondition v (3 * siegelSetConst g ^ 2 * matrixInProof_43 v j j ^ 2) fun u => sym u i j := by
   obtain ⟨p, h, -⟩ := minIdentity_3 i j
   have e : (fun u : submoduleInProof_9 g => sym u i j) = ContinuousLinearMap.proj (R := ℂ) (φ := fun _ => ℂ) p := funext fun u => (h u).1
   have a := hvImpl.1 j
@@ -108,13 +108,13 @@ theorem nonnegativeGtSym (hvImpl : v ∈ mvPowerSeries g) (i j : Fin g) : TotalD
       (lt_min (matrixPos_11 hvImpl _) (matrixPos_11 hvImpl _)).le (min_le_right _ _) 2).trans ?_) (valueNonneg_196 v Δ))
     exact le_mul_of_one_le_left (sq_nonneg _) (by nlinarith [(nonnegativeBound_4 g).1])
 
-theorem monomialLeCard {D : Pt g} (hD : ∀ i j, ‖D i j‖ ≤ 1 / nonnegativeInProof g) {x e : Fin g → ℂ} {t : ℝ} (h : ∀ j, x j = e j - ∑ k, x k * D k j)
+theorem monomialLeCard {D : Pt g} (hD : ∀ i j, ‖D i j‖ ≤ 1 / siegelSetConst g) {x e : Fin g → ℂ} {t : ℝ} (h : ∀ j, x j = e j - ∑ k, x k * D k j)
     (he : ∀ j, ‖e j‖ ≤ t) (j : Fin g) : ‖x j‖ ≤ 2 * t := by
   have : Nonempty (Fin g) := ⟨j⟩
   obtain ⟨m, hm⟩ := Finite.exists_max fun j => ‖x j‖
   have a := (congrArg norm (h m)).le.trans (norm_sub_le_of_le (he m)
     (norm_sum_le_of_le _ fun k _ => norm_mul_le_of_le (hm k) (hD k m)))
-  have b : g * (1 / nonnegativeInProof g : ℝ) ≤ 1 / 2 := by
+  have b : g * (1 / siegelSetConst g : ℝ) ≤ 1 / 2 := by
     rw [mul_one_div, div_le_iff₀ (by linarith [(nonnegativeBound_4 g).1])]; linarith [(nonnegativeBound_4 g).2]
   rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at a
   nlinarith [hm j, norm_nonneg (x m)]
@@ -123,7 +123,7 @@ theorem analyticOnNhdGtDet {A : submoduleInProof_9 g → Pt g} (h : ∀ i j, Ana
   simp only [det_apply']
   exact Finset.analyticAt_fun_sum _ fun σ _ => analyticAt_const.mul (Finset.analyticAt_fun_prod _ fun i _ => h _ _)
 
-theorem detNeAdd {D : submoduleInProof_9 g → Pt g} (h : ∀ i j, TotalDegreeValuationSubringCondition v (1 / nonnegativeInProof g) fun u => D u i j) :
+theorem detNeAdd {D : submoduleInProof_9 g → Pt g} (h : ∀ i j, TotalDegreeValuationSubringCondition v (1 / siegelSetConst g) fun u => D u i j) :
     (1 + D v).det ≠ 0 ∧ ∀ i j, TotalDegreeValuationSubringCondition v 2 fun u => (1 + D u)⁻¹ i j := by
   have hD := fun i j => (h i j).2.1
   have d0 : (1 + D v).det ≠ 0 := fun e => by

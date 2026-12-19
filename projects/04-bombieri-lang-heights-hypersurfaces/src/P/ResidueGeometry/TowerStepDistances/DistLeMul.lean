@@ -12,7 +12,7 @@ namespace ArithmeticProofFramework.ResidueGeometry.ENNRealIsDenseTheory
 variable [Arithmetic.ScaleRegime.subringInProof]
 open RadialMetricAction
 variable {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p} [W.IsDense] {s : Sc} {n C₀ : ℕ} (h : Arithmetic.ScaleRegime.PowBoundAddBoundLamSqLeData s n C₀ p)
-  {T : TowerConstantsImpl W n s.lam (Arithmetic.ScaleRegime.subringMembership s)} {j : ℕ} (hj : j < n)
+  {T : DigitLevelRules W n s.lam (Arithmetic.ScaleRegime.subringMembership s)} {j : ℕ} (hj : j < n)
 include h
 omit [W.IsDense] in
 theorem _root_.Arithmetic.ScaleRegime.lamIdentityLeLam {E : MixedSampleSpace → ZMod (p ^ n)} (hE : IsUniformLocal E) : radius (s.lamIdentity • entropyFiltration W E) ≤ s.lam * (Arithmetic.ScaleRegime.sumIffAeval s) := by
@@ -63,21 +63,21 @@ theorem _root_.Arithmetic.ScaleRegime.distLeMul_74 {q q' : ℕ} [NeZero q] [NeZe
     refine (distBound_16 _ _).trans ((add_le_add hvImpl ((dist_comm _ _).trans_le d₁)).trans ?_)
     linarith
   have low := Arithmetic.ScaleRegime.lamGtLamIdentity hj h hS realInProof_31 hρ (D := 3 * ρ * s.lam * (Arithmetic.ScaleRegime.sumIffAeval s)) (fun E E' hE hEImpl => by
-    refine (spanLeCard _ _).trans ?_
+    refine (radius_box_le_add _ _).trans ?_
     rw [valuationIdentity_3]
     linarith [Arithmetic.ScaleRegime.lamIdentityLeLam (W := W) h hEImpl, mul_le_mul_of_nonneg_left (Arithmetic.ScaleRegime.lamBound_20 (T := T) h hj hE) ρ.coe_nonneg]) hν
   have high := high hj (T := T) eqv (c := ρ * hiN (Arithmetic.ScaleRegime.subringMembership s) s.lam)
     (h.lamBound_17.1.trans (by push_cast; exact le_mul_of_one_le_left (NNReal.coe_nonneg _) hLamBound_4)) up
     (fun E E' hE => by simpa only [mul_smul] using distLeMul_27 hj hS.eqv hP (by linarith) s.lamIdentity ρ hE)
     (D := 3 * ρ * s.lam * (Arithmetic.ScaleRegime.sumIffAeval s)) (fun E E' hE hEImpl => by
-      refine (spanLeCard _ _).trans ?_
+      refine (radius_box_le_add _ _).trans ?_
       rw [mul_smul, valuationIdentity_3 ρ]
       linarith [show radius (s.lam.toNNReal • entropyFiltration W E) ≤ _ from Arithmetic.ScaleRegime.lamIdentityLeLam h hE,
         mul_le_mul_of_nonneg_left (Arithmetic.ScaleRegime.lamBound_19 (T := T) h hj hEImpl) ρ.coe_nonneg]) hν
   refine ⟨submoduleZMod_17 s.lamIdentity ρ yo, ⟨eqv, fun E E' hE => (up E E' hE).trans (by linarith),
     fun E E' hE => (low E E' hE).trans (by linarith), fun E E' hE => (high E E' hE).trans (by linarith)⟩,
     fun E hE => ?_⟩
-  have d₂ := isOpenMemTarget h.powBoundLamLe h.logBound_27 eqv up hSubmodule_9 hE.1
+  have d₂ := dist_le_of_eventProbability_le h.powBoundLamLe h.logBound_27 eqv up hSubmodule_9 hE.1
     ((addBound_5 hSubmodule_16 hE.2 fun ω h₁ h₂ => not_not.2 ((not_not.1 h₁).trans (not_not.1 h₂).symm)).trans (by linarith))
   have := h.mulLeOne_3 (ϱ := s.lamIdentity) (by rw [h.lamIdentityEqLam]; linarith [h.lamStrictBound])
   exact (dist_triangle _ _ _).trans ((add_le_add d₁ d₂).trans (by linarith))

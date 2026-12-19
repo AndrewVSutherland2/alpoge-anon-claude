@@ -11,17 +11,17 @@ noncomputable section
 namespace ArithmeticProofFramework.Ultralimits.PrimesMassTheory
 
 theorem powLeMatrix_10 {X : Type*} [MetricSpace X] [RadialMetricAction X] [IsCompleteCAT0 X] {h u z : X} {k : ℕ} (hk : 0 < k) {r e δ : ℝ}
-    (hh : RadialMetricAction.radius h ≤ k * r) (hz : RadialMetricAction.radius z = r) (matrixInProof : k * r ^ 2 - e ≤ RadialMetricAction.conePairing h z) (isOpenMemTarget : dist u h ≤ δ) :
+    (hh : RadialMetricAction.radius h ≤ k * r) (hz : RadialMetricAction.radius z = r) (matrixInProof : k * r ^ 2 - e ≤ RadialMetricAction.conePairing h z) (argumentInProof_479 : dist u h ≤ δ) :
     k * r ^ 2 - e - δ * r ≤ RadialMetricAction.conePairing u z ∧ dist ((k : ℝ≥0)⁻¹ • u) z ≤ δ / k + √(2 * e / k) := by
   have pos : (0 : ℝ) < k := Nat.cast_pos.2 hk
   have hr : 0 ≤ r := hz ▸ RadialMetricAction.valueNonneg z
   constructor
   · have evalBoundInProof := RadialMetricAction.matrixLeDist z h u
     rw [RadialMetricAction.matrixIdentity z h, RadialMetricAction.matrixIdentity z u, hz, dist_comm] at evalBoundInProof
-    linarith [mul_le_mul_of_nonneg_left isOpenMemTarget hr]
+    linarith [mul_le_mul_of_nonneg_left argumentInProof_479 hr]
   · refine (dist_triangle _ ((k : ℝ≥0)⁻¹ • h) _).trans (add_le_add ?_ (Real.le_sqrt_of_sq_le ?_))
     · rw [RadialMetricAction.distIdentity, NNReal.coe_inv, NNReal.coe_natCast, inv_mul_eq_div]
-      exact div_le_div_of_nonneg_right isOpenMemTarget pos.le
+      exact div_le_div_of_nonneg_right argumentInProof_479 pos.le
     · have norm : (RadialMetricAction.radius h / k) ^ 2 ≤ r ^ 2 :=
         pow_le_pow_left₀ (div_nonneg (RadialMetricAction.valueNonneg h) pos.le) ((div_le_iff₀' pos).2 hh) 2
       have prod : r ^ 2 - e / k ≤ RadialMetricAction.conePairing h z / k := by

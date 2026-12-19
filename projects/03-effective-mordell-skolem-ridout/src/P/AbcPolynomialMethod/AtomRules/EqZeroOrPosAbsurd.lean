@@ -8,7 +8,7 @@ open ArithmeticProofFramework.PrimePowerModules.WittCellGeometry (subalgebraMvPo
 
 variable {T : Arithmetic.FinDecDepRulesData} {s : UltrafilterTendstoAtTopRepData} {m : ℕ} {dp : T.V → T.ι → ℝ} {w : ℕ} {ε : ℝ}
 
-private theorem RelativeInequalityAtArithmeticData.valueNonpos_33 (L : RelativeInequalityAtArithmeticData T s m dp w ε) {r : Arithmetic.SubmoduleAtomRulesData T.ι T.V} (hr : r ∈ T.rules)
+private theorem AtomArithmeticData.valueNonpos_33 (L : AtomArithmeticData T s m dp w ε) {r : Arithmetic.SubmoduleAtomRulesData T.ι T.V} (hr : r ∈ T.rules)
     {f : Arithmetic.MatrixSubmoduleArithmeticAction T.ι T.V} (hf : f ∈ r.pl) {S S' : L.𝔏} (h : S ≤ S') : L.ixImpl r f S S' ≤ 0 := by
   have h0 : RealValuedLattice.rel S S' = 0 := by simp [RealValuedLattice.rel, inf_eq_left.mpr h]
   simpa [h0] using L.finBound_2 r hr f hf S S'
@@ -23,13 +23,13 @@ theorem eqZeroOrPosAbsurd_2 : ArithmeticOrderReductionHypotheses_8 := by
     · exact h
   have hOneIdentity_26 : 7 * m ^ 2 ≤ w := by nlinarith
   have hw1 : (1 : ℝ) ≤ w := by exact_mod_cast (show 1 ≤ w by nlinarith)
-  set M : submoduleInProof_6 (RelativeInequalityAt T) := G.UltrafilterTendstoAtTopRepData.M T.dep s (V := Pt T)
-  set O : submoduleInProof_6 (RelativeInequalityAt T) := G.UltrafilterTendstoAtTopRepData.idealMvPowerSeries T.dep s (V := Pt T)
-  set Y : submoduleInProof_6 (RelativeInequalityAt T) := .atom (G.UltrafilterTendstoAtTopRepData.isOpenMemTarget T.dep s ((r.z, true) : Pt T) {f.ϖ} r.θ)
-  set Y' : submoduleInProof_6 (RelativeInequalityAt T) := .atom (G.UltrafilterTendstoAtTopRepData.isOpenMemTarget T.dep s (0 : Pt T) {f.ϖ} (f.g + r.θ))
-  have hAZ : ((M ⊓ Y) ⊔ O).ForAllDataInProof (fun a => RelativeInequalityAt.SubringLamCondition T m a ∧ RelativeInequalityAt.relativeInequalityAt_2 T (some r.z) a) :=
+  set M : submoduleInProof_6 (Atom T) := G.UltrafilterTendstoAtTopRepData.M T.dep s (V := Pt T)
+  set O : submoduleInProof_6 (Atom T) := G.UltrafilterTendstoAtTopRepData.idealMvPowerSeries T.dep s (V := Pt T)
+  set Y : submoduleInProof_6 (Atom T) := .atom (G.UltrafilterTendstoAtTopRepData.isOpenMemTarget T.dep s ((r.z, true) : Pt T) {f.ϖ} r.θ)
+  set Y' : submoduleInProof_6 (Atom T) := .atom (G.UltrafilterTendstoAtTopRepData.isOpenMemTarget T.dep s (0 : Pt T) {f.ϖ} (f.g + r.θ))
+  have hAZ : ((M ⊓ Y) ⊔ O).ForAllDataInProof (fun a => Atom.SubringLamCondition T m a ∧ Atom.MatchesPoint T (some r.z) a) :=
     boundedDegreeGBound T s m hH r.z {f.ϖ} r.θ ((ihxInProof_4 T hH.wf T.k le_rfl r hr).2.2.2.2.2.2 f hf).2.2.2.2
-  have hAO : ((M ⊓ Y') ⊔ O).ForAllDataInProof (fun a => RelativeInequalityAt.SubringLamCondition T m a ∧ RelativeInequalityAt.relativeInequalityAt_2 T none a) :=
+  have hAO : ((M ⊓ Y') ⊔ O).ForAllDataInProof (fun a => Atom.SubringLamCondition T m a ∧ Atom.MatchesPoint T none a) :=
     argumentInProof_2 T s m hH (.atom (.t T.o {f.ϖ} (f.g + r.θ))) ⟨((atomInProof_3 T hH.wf r hr).2 f hf).2, hH.wf.zero⟩
   have sZ : subalgebraMvPolynomial_2 (M ⊓ Y) + subalgebraMvPolynomial_2 O ≤ w := by
     have h : subalgebraMvPolynomial_2 (M ⊓ Y) + subalgebraMvPolynomial_2 O ≤ 7 * m ^ 2 * 1 := atomInProof_2 T s m hH true (.atom (.t r.z {f.ϖ} r.θ))

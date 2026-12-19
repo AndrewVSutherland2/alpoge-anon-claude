@@ -25,18 +25,18 @@ variable (𝔟 : SaturatedFamily M) {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det �
 include hg
 
 theorem addBound_426 (q : ℕ) (X : ℕ → M.Sub Unit) : 𝔟.truncInProof g (q + 1) X ≤
-    FiniteMassSubmoduleSystem.rank (M := M) (𝔟.fiber (onePointMatrix g) ⊓ X 0) + 𝔟.truncInProof g q fun i => X (i + 1) := by
+    FiniteMassSubmoduleSystem.rank (M := M) (𝔟.fiber (firstRowKernelVector g) ⊓ X 0) + 𝔟.truncInProof g q fun i => X (i + 1) := by
   set Y : ℕ → M.Sub Unit := fun i => if i = 0 then ⊥ else X i
-  have hkerImpl : 𝔟.supportMemIdeal g (q + 1) ⊓ piSubspace (fun i : Fin (q + 1) => X i) ⊓ (⊥ : M.Sub Unit).comap (coordImpl K (q + 1) 0) =
-      𝔟.supportMemIdeal g (q + 1) ⊓ piSubspace fun i : Fin (q + 1) => Y i := by
+  have hkerImpl : 𝔟.truncComap g (q + 1) ⊓ piSubspace (fun i : Fin (q + 1) => X i) ⊓ (⊥ : M.Sub Unit).comap (coordImpl K (q + 1) 0) =
+      𝔟.truncComap g (q + 1) ⊓ piSubspace fun i : Fin (q + 1) => Y i := by
     refine Sub.ext fun x => ?_
     simp only [subMatrixEq, Submodule.mem_inf, SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, arithmeticActionToF, SubmoduleSystem.Sub.subIff_3, iffEquivIdentity,
       Fin.forall_fin_succ, Y]
     aesop
-  have hY : FiniteMassSubmoduleSystem.rank (M := M) (𝔟.supportMemIdeal g (q + 1) ⊓ piSubspace fun i : Fin (q + 1) => Y i) = 𝔟.truncInProof g q fun i => X (i + 1) :=
+  have hY : FiniteMassSubmoduleSystem.rank (M := M) (𝔟.truncComap g (q + 1) ⊓ piSubspace fun i : Fin (q + 1) => Y i) = 𝔟.truncInProof g q fun i => X (i + 1) :=
     (𝔟.addIdentity_150 hg (X := Y) (by simp [Y])).trans (by simp [Y])
-  have hmapImpl : (𝔟.supportMemIdeal g (q + 1) ⊓ piSubspace fun i : Fin (q + 1) => X i).map (coordImpl K (q + 1) 0) ≤
-      𝔟.fiber (onePointMatrix g) ⊓ X 0 := by
+  have hmapImpl : (𝔟.truncComap g (q + 1) ⊓ piSubspace fun i : Fin (q + 1) => X i).map (coordImpl K (q + 1) 0) ≤
+      𝔟.fiber (firstRowKernelVector g) ⊓ X 0 := by
     refine le_inf ((Sub.monoIdentity _ inf_le_left).trans_eq ?_) ?_
     · rw [coordIdentity_14, ← Sub.hIdentity, 𝔟.truncIdentity hg (by omega), 𝔟.coordIdentity hg]
     · rintro _ ⟨x, hx, rfl⟩
@@ -47,19 +47,19 @@ theorem addBound_426 (q : ℕ) (X : ℕ → M.Sub Unit) : 𝔟.truncInProof g (q
   exact FiniteMassSubmoduleSystem.strictMono_rank.monotone hmapImpl
 
 theorem sumBound_128 (q : ℕ) (X : ℕ → M.Sub Unit) :
-    𝔟.truncInProof g q X ≤ ∑ i : Fin q, FiniteMassSubmoduleSystem.rank (M := M) (𝔟.fiber (onePointMatrix g) ⊓ X i) := by
+    𝔟.truncInProof g q X ≤ ∑ i : Fin q, FiniteMassSubmoduleSystem.rank (M := M) (𝔟.fiber (firstRowKernelVector g) ⊓ X i) := by
   induction q generalizing X with
   | zero => simp [valueEqZero_173]
   | succ q ih =>
     rw [Fin.sum_univ_succ]
     exact (𝔟.addBound_426 hg q X).trans (by simpa using ih _)
 
-theorem mulIdentityEq_4 : FiniteMassSubmoduleSystem.rank (𝔟.fiber (onePointMatrix g)) = 𝔟.rank := by
+theorem mulIdentityEq_4 : FiniteMassSubmoduleSystem.rank (𝔟.fiber (firstRowKernelVector g)) = 𝔟.rank := by
   refine 𝔟.tendstoNhdsUniqueEq fun h => hg ?_
-  simp_all [onePointMatrix, Matrix.det_fin_two]
+  simp_all [firstRowKernelVector, Matrix.det_fin_two]
 
 theorem sumIdentity_382 (q : ℕ) {X : ℕ → M.Sub Unit} (hX : ∀ i, X i = ⊥ ∨ ∀ j ≥ i, X j = ⊤) :
-    𝔟.truncInProof g q X = ∑ i : Fin q, FiniteMassSubmoduleSystem.rank (M := M) (𝔟.fiber (onePointMatrix g) ⊓ X i) := by
+    𝔟.truncInProof g q X = ∑ i : Fin q, FiniteMassSubmoduleSystem.rank (M := M) (𝔟.fiber (firstRowKernelVector g) ⊓ X i) := by
   induction q generalizing X with
   | zero => simp [𝔟.valueEqZero_173]
   | succ q ih =>
@@ -71,8 +71,8 @@ theorem sumIdentity_382 (q : ℕ) {X : ℕ → M.Sub Unit} (hX : ∀ i, X i = �
       simpa [𝔟.valueEqZero_173, 𝔟.mulIdentityEq_4 hg] using
         𝔟.addIdentity_177 hg (q := 0) (X := fun _ => ⊤) (fun _ _ => rfl) (q + 1)
 
-theorem matrixBound_138 (z : M.F) (q : ℕ) : 𝔟.matrixInProof_209 g z q ≤ conePairing (L2Filtration.ofLatticeElement (𝔟.fiber (onePointMatrix g))) z * q := by
-  set S := 𝔟.fiber (onePointMatrix g)
+theorem matrixBound_138 (z : M.F) (q : ℕ) : 𝔟.matrixInProof_209 g z q ≤ conePairing (L2Filtration.ofLatticeElement (𝔟.fiber (firstRowKernelVector g))) z * q := by
+  set S := 𝔟.fiber (firstRowKernelVector g)
   have hc (y : M.F) (a : ℝ) : (const S).stepInProof_5 g q y a = ∑ i : Fin q, FiniteMassSubmoduleSystem.rank (M := M) (S ⊓ y.step (a - i)) := by
     rw [stepInProof_5, truncInProof, constIdentity S hg, submoduleSystemSubGt, sumIdentity_7]
   have h0 (a : ℝ) : 𝔟.stepInProof_5 g q 0 a = (const S).stepInProof_5 g q 0 a := by
@@ -88,7 +88,7 @@ theorem matrixBound_138 (z : M.F) (q : ℕ) : 𝔟.matrixInProof_209 g z q ≤ c
   gcongr
   exact 𝔟.sumBound_128 hg q _
 
-theorem matrixBound_3 (z : M.F) : 𝔟.isIntegralToSubring g z ≤ conePairing (L2Filtration.ofLatticeElement (𝔟.fiber (onePointMatrix g))) z :=
+theorem matrixBound_3 (z : M.F) : 𝔟.isIntegralToSubring g z ≤ conePairing (L2Filtration.ofLatticeElement (𝔟.fiber (firstRowKernelVector g))) z :=
   le_of_tendsto (𝔟.tendstoGtMatrix_3 hg z) (eventually_atTop.2 ⟨1, fun q hq =>
     (div_le_iff₀ (by exact_mod_cast hq)).2 (𝔟.matrixBound_138 hg z q)⟩)
 

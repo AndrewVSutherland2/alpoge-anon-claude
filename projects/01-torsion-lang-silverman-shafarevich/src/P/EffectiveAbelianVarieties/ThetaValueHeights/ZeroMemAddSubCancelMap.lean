@@ -66,7 +66,7 @@ theorem aevalAevalEqEvalEval {a a' : ZmultiplesCarrier (Fin g)} (q : ℕ) (ha : 
     ActionCondition X.Ω X.lattice q F' → ActionCondition_2 σ.1 (X.action σ) F F' → σ.1 (F (existsEncArr a)) = c * F' (existsEncArr a') := by
   obtain ⟨n, n₀, hn⟩ := X.nNeAddSubgroup a
   have m₁ : 2 * n ≠ 0 := mul_ne_zero two_ne_zero n₀
-  obtain ⟨a'', h⟩ := relativeInequalityAtGtInl (X := X) σ m₁ a
+  obtain ⟨a'', h⟩ := exists_matrixAlgCondition (X := X) σ m₁ a
   have h₁ := MatrixAlgCondition.actionInProof m₁ (one_dvd _) h
   rw [MatrixAlgCondition, Nat.cast_one, inv_one, one_smul, one_smul, ha] at h₁
   obtain ⟨l, hl, rfl⟩ : ∃ l ∈ X.lattice, a'' = a' + l := ⟨_, QuotientAddGroup.eq.1 h₁, (add_neg_cancel_left _ _).symm⟩

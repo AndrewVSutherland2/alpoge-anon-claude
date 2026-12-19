@@ -1,7 +1,7 @@
 module
 
 public import P.Framework.FlatPrimeFunctionals.UltrafilterLimits.UltrafilterFlat
-import P.Framework.FlatPrimeFunctionals.UltrafilterLimits.SValid
+import P.Framework.FlatPrimeFunctionals.UltrafilterLimits.IsRestriction
 import P.Framework.FlatPrimeFunctionals.UltrafilterLimits.Local
 
 @[expose] public section
@@ -23,14 +23,14 @@ namespace NamesFilterLevelsValidData
 variable (ex : NamesFilterLevelsValidData U I E)
 include ex
 
-theorem filterLocal {x : PartitionPath BinaryIndex} (hx : x.IsNonnegativeFiltration) : ∀ᶠ a in (U : Filter ι), LocalImpl (I a) (E a) x := by
+theorem filterLocal {x : PartitionPath BinaryIndex} (hx : x.IsNonnegativeFiltration) : ∀ᶠ a in (U : Filter ι), IsStepFiltration (I a) (E a) x := by
   obtain ⟨I₀, hI⟩ := hx.1
   obtain ⟨E₀, hE⟩ := existsElimInrMatrix hx.1
   filter_upwards [ex.names I₀, ex.levels E₀ hE.1] with a h₁ h₂
   exact ⟨hx, ElimCondition.monoFinite hI h₁, hE.mono h₂ (ex.pos a)⟩
 
 theorem valid [DecidableEq ρ] [Finite κ] {s : FilteredColumnSystem BinaryIndex ρ κ} (hs : s.IsAdmissible PartitionPath.IsNonnegativeFiltration) :
-    ∀ᶠ a in (U : Filter ι), s.IsAdmissible (LocalImpl (I a) (E a)) :=
+    ∀ᶠ a in (U : Filter ι), s.IsAdmissible (IsStepFiltration (I a) (E a)) :=
   (eventually_all.2 fun i => ex.filterLocal (hs.1 i)).mono fun _ h => ⟨h, hs.2⟩
 
 theorem rename {g : Equiv.Perm (SampleSpace BinaryIndex)} (hg : IsRenaming g) : ∀ᶠ a in (U : Filter ι), Renaming g (I a) :=
@@ -45,15 +45,15 @@ variable [Fintype ρ] [DecidableEq ρ] [Fintype κ] [Fintype ρ'] [DecidableEq �
 
 namespace MetricSpaceCountablePolynomialDep
 variable {I : Finset BinaryIndex} {E : Finset ℝ} {f : ColumnFunctional BinaryIndex} (h : MetricSpaceCountablePolynomialDep I E f J ℓ) {s : FilteredColumnSystem BinaryIndex ρ κ}
-  (hs : s.IsAdmissible (LocalImpl I E))
+  (hs : s.IsAdmissible (IsStepFiltration I E))
 include h hs
 
 theorem infinitePlaceLeLogHeight {c : ρ → κ} (hc : ∀ j j', s.v j' (c j) = if j' = j then 1 else 0) : ∑ j, s.β (c j) ≤ f s := by
-  have filterInProof_3 : StepSubmoduleSystemCondition (FilteredColumnSystem.identitySystem (fun j => s.x (c j)) fun j => s.β (c j)) s (Equiv.refl ρ) c :=
+  have filterInProof_3 : IsRestriction (FilteredColumnSystem.identitySystem (fun j => s.x (c j)) fun j => s.β (c j)) s (Equiv.refl ρ) c :=
     ⟨fun j i => (Matrix.one_apply (α := ℤ)).trans (hc i j).symm, fun _ => rfl, fun _ => rfl⟩
   exact (h.2.2 _ _ fun j => hs.1 (c j)).ge.trans (filterInProof_3.le h.1.mono (isAdmissibleInProof (fun _ => hs.1 _) _) hs)
 
-theorem equivEqZero {t : FilteredColumnSystem BinaryIndex ρ' κ'} (ht : t.IsAdmissible (LocalImpl I E)) {c : ℝ} (e : f (t.directSum s) = f (s.directSum s) + c) :
+theorem equivEqZero {t : FilteredColumnSystem BinaryIndex ρ' κ'} (ht : t.IsAdmissible (IsStepFiltration I E)) {c : ℝ} (e : f (t.directSum s) = f (s.directSum s) + c) :
     f t = f s + c := by
   have e₁ : f (t.directSum s) = f t + f s := h.2.1 t s ht hs
   have e₂ : f (s.directSum s) = f s + f s := h.2.1 s s hs hs
@@ -66,7 +66,7 @@ def matrixInProof_519 (U : Ultrafilter ι) (f : ι → ColumnFunctional BinaryIn
 variable {f : ι → ColumnFunctional BinaryIndex} (h : ∀ᶠ a in (U : Filter ι), MetricSpaceCountablePolynomialDep (I a) (E a) (f a) J ℓ)
 include h
 
-theorem tendstoGtMatrix_23 {s : FilteredColumnSystem BinaryIndex ρ κ} (hs : ∀ᶠ a in (U : Filter ι), s.IsAdmissible (LocalImpl (I a) (E a))) :
+theorem tendstoGtMatrix_23 {s : FilteredColumnSystem BinaryIndex ρ κ} (hs : ∀ᶠ a in (U : Filter ι), s.IsAdmissible (IsStepFiltration (I a) (E a))) :
     Tendsto (fun a => f a s) U (𝓝 (matrixInProof_519 U f s)) := by
   obtain ⟨_, h₀⟩ := hs.exists
   choose c hc using h₀.2
@@ -75,12 +75,12 @@ theorem tendstoGtMatrix_23 {s : FilteredColumnSystem BinaryIndex ρ κ} (hs : �
   exact abs_le_max_abs_abs (ha.infinitePlaceLeLogHeight hvImpl hc) (ha.1.le s hvImpl)
 
 omit [Fintype ρ'] [DecidableEq ρ'] [Fintype κ'] in
-theorem matrixIdentity_649 {s : FilteredColumnSystem BinaryIndex ρ κ} {t : FilteredColumnSystem BinaryIndex ρ' κ'} (hs : ∀ᶠ a in (U : Filter ι), s.IsAdmissible (LocalImpl (I a) (E a)))
+theorem matrixIdentity_649 {s : FilteredColumnSystem BinaryIndex ρ κ} {t : FilteredColumnSystem BinaryIndex ρ' κ'} (hs : ∀ᶠ a in (U : Filter ι), s.IsAdmissible (IsStepFiltration (I a) (E a)))
     {c : ℝ} (e : ∀ᶠ a in (U : Filter ι), f a t = f a s + c) : matrixInProof_519 U f t = matrixInProof_519 U f s + c :=
   subEqZeroAbsNonposIffGt (((tendstoGtMatrix_23 h hs).add_const c).congr' (e.mono fun _ => Eq.symm))
 
-theorem matrixBound_130 {s : FilteredColumnSystem BinaryIndex ρ κ} {t : FilteredColumnSystem BinaryIndex ρ' κ'} (hs : ∀ᶠ a in (U : Filter ι), s.IsAdmissible (LocalImpl (I a) (E a)))
-    (ht : ∀ᶠ a in (U : Filter ι), t.IsAdmissible (LocalImpl (I a) (E a))) (e : ∀ᶠ a in (U : Filter ι), f a s ≤ f a t) :
+theorem matrixBound_130 {s : FilteredColumnSystem BinaryIndex ρ κ} {t : FilteredColumnSystem BinaryIndex ρ' κ'} (hs : ∀ᶠ a in (U : Filter ι), s.IsAdmissible (IsStepFiltration (I a) (E a)))
+    (ht : ∀ᶠ a in (U : Filter ι), t.IsAdmissible (IsStepFiltration (I a) (E a))) (e : ∀ᶠ a in (U : Filter ι), f a s ≤ f a t) :
     matrixInProof_519 U f s ≤ matrixInProof_519 U f t :=
   le_of_tendsto_of_tendsto (tendstoGtMatrix_23 h hs) (tendstoGtMatrix_23 h ht) e
 
@@ -146,7 +146,7 @@ theorem matrixGt_23 {P : ι → Finset ℕ} (idealNeZero : ∀ ℓ : ℕ, ℓ.Pr
         tendsto_finsetSum _ fun ℓ hℓ => ((tendstoGtMatrix_23 (h (hP ℓ hℓ)) (ex.valid hs)).const_sub _).const_mul _
       have sub : ∀ᶠ a in (U : Filter ι), ∀ ℓ ∈ P₀, ℓ ∈ P a :=
         (eventually_all_finset P₀).2 fun ℓ hℓ => idealNeZero ℓ (hP ℓ hℓ)
-      obtain ⟨a, isOpenMemTarget, hvImpl, hsub⟩ :=
+      obtain ⟨a, argumentInProof_479, hvImpl, hsub⟩ :=
         ((lim.eventually (lt_mem_nhds (sub_lt_self _ (half_pos hε)))).and ((ex.valid hs).and sub)).exists
       obtain ⟨sh, w, share, cardBound_3, dimInProof⟩ := star a s hvImpl (ε / 2) (half_pos hε)
       have more : ∑ ℓ ∈ P₀, Real.log ℓ * (J s - Δ a ℓ s) ≤ ∑ ℓ ∈ P a, Real.log ℓ * (J s - Δ a ℓ s) :=

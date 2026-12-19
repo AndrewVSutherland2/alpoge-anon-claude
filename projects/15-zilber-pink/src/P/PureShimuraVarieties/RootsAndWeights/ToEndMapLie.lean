@@ -4,7 +4,7 @@ import P.PureShimuraVarieties.RootsAndWeights.IsAddTorsionFreeOfIsTorsionFree
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl.X
+namespace PureShimura.MatrixLieAlgebras.X
 open Matrix LieAlgebra LieModule PureShimura.Lie PureShimura.LT Finset
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {𝔤 𝔲 V ι I : Type} [LieRing 𝔤] [LieAlgebra ℂ 𝔤] [LieRing 𝔲] [LieAlgebra ℂ 𝔲] [AddCommGroup V] [Module ℂ V]
@@ -218,4 +218,4 @@ theorem surjectiveMulVec [FiniteDimensional ℂ 𝔲] [IsKilling ℂ 𝔲] [IsKi
   · have := s2 u (-1) _ (by simp) g j n
     simp [cardGt j (by omega)] at this
 
-end PureShimura.BinaryPolynomialImpl.X
+end PureShimura.MatrixLieAlgebras.X

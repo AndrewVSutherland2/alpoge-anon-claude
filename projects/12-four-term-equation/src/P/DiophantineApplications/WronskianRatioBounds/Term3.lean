@@ -2,7 +2,7 @@ import P.DiophantineApplications.WronskianRatioBounds.PowBoundOneBound
 
 noncomputable section
 namespace Arithmetic.TwoAdicEighthPowers
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs
 
 section
 variable {K F : Type} [NormedField K] [Field F] [Algebra K F] {D : Derivation K F F}
@@ -12,26 +12,26 @@ theorem oneIdentity_91 {t : F} {w : Valuation F Γ} (hw : w ∈ valuationInProof
   have h := hw.2 Polynomial.X
   simpa using h
 
-theorem hcInProof_2 {V : Type} (S : V → DualNumberInProof 2 K F D) {t g : F} {c : K}
-    (hN : ∀ x, InfDetFinDimData K (S x).finsuppStrictBound) (hcov : ∀ w ∈ valuationInProof K t, ∃ x, (S x).finsuppStrictBound.IsEquiv w)
-    (h : ∀ x, (∃ w ∈ valuationInProof K t, (S x).finsuppStrictBound.IsEquiv w) → (S x).finsuppStrictBound g ≤ (S x).finsuppStrictBound (ι c)) :
+theorem hcInProof_2 {V : Type} (S : V → DirectionalSystem 2 K F D) {t g : F} {c : K}
+    (hN : ∀ x, IsNormCompatible K (S x).baseValuation) (hcov : ∀ w ∈ valuationInProof K t, ∃ x, (S x).baseValuation.IsEquiv w)
+    (h : ∀ x, (∃ w ∈ valuationInProof K t, (S x).baseValuation.IsEquiv w) → (S x).baseValuation g ≤ (S x).baseValuation (ι c)) :
     Le K t g ‖c‖ := by
   intro w hw c' hc'
   obtain ⟨x, hx⟩ := hcov w hw
   have h1 := h x ⟨w, hw, hx⟩
-  have h2 : (S x).finsuppStrictBound (ι c) ≤ (S x).finsuppStrictBound (ι c') := ((hN x) c c').2 hc'
+  have h2 : (S x).baseValuation (ι c) ≤ (S x).baseValuation (ι c') := ((hN x) c c').2 hc'
   exact (hx g (ι c')).1 (h1.trans h2)
 
-theorem scaleIsEmptyOrNonempty {V : Type} [Finite V] (S : V → DualNumberInProof 2 K F D) {t g : F}
-    (hN : ∀ x, InfDetFinDimData K (S x).finsuppStrictBound) (hcov : ∀ w ∈ valuationInProof K t, ∃ x, (S x).finsuppStrictBound.IsEquiv w)
-    (h : ∀ x, (∃ w ∈ valuationInProof K t, (S x).finsuppStrictBound.IsEquiv w) → (S x).finsuppStrictBound g < 1) :
+theorem scaleIsEmptyOrNonempty {V : Type} [Finite V] (S : V → DirectionalSystem 2 K F D) {t g : F}
+    (hN : ∀ x, IsNormCompatible K (S x).baseValuation) (hcov : ∀ w ∈ valuationInProof K t, ∃ x, (S x).baseValuation.IsEquiv w)
+    (h : ∀ x, (∃ w ∈ valuationInProof K t, (S x).baseValuation.IsEquiv w) → (S x).baseValuation g < 1) :
     LtImpl K t g 1 := by
   choose c hc using fun x => (S x).scale g
   rcases isEmpty_or_nonempty V with hV | hV
   · refine ⟨0, zero_lt_one, fun w hw => ?_⟩
     obtain ⟨x, _⟩ := hcov w hw
     exact (IsEmpty.false x).elim
-  · let f : V → ℝ := fun x => if (∃ w ∈ valuationInProof K t, (S x).finsuppStrictBound.IsEquiv w) then ‖c x‖ else 0
+  · let f : V → ℝ := fun x => if (∃ w ∈ valuationInProof K t, (S x).baseValuation.IsEquiv w) then ‖c x‖ else 0
     obtain ⟨x0, hx0⟩ := Finite.exists_max f
     refine ⟨f x0, ?_, fun w hw c' hc' => ?_⟩
     · simp only [f]
@@ -45,12 +45,12 @@ theorem scaleIsEmptyOrNonempty {V : Type} [Finite V] (S : V → DualNumberInProo
         simpa using not_le.1 h5
       · exact zero_lt_one
     · obtain ⟨x, hx⟩ := hcov w hw
-      have hG : ∃ w ∈ valuationInProof K t, (S x).finsuppStrictBound.IsEquiv w := ⟨w, hw, hx⟩
+      have hG : ∃ w ∈ valuationInProof K t, (S x).baseValuation.IsEquiv w := ⟨w, hw, hx⟩
       have h3 : ‖c x‖ ≤ ‖c'‖ := by
         have h7 := hx0 x
         simp only [f, if_pos hG] at h7
         exact h7.trans hc'
-      have h4 : (S x).finsuppStrictBound g ≤ (S x).finsuppStrictBound (ι c') := by rw [hc x]; exact ((hN x) _ _).2 h3
+      have h4 : (S x).baseValuation g ≤ (S x).baseValuation (ι c') := by rw [hc x]; exact ((hN x) _ _).2 h3
       exact (hx g (ι c')).1 h4
 
 end
@@ -65,14 +65,14 @@ theorem existsExistsMemEqSupUniv : ∃ i, v (a i) = maxCoordinateValuation v a :
   obtain ⟨i, -, hi⟩ := Finset.exists_mem_eq_sup Finset.univ Finset.univ_nonempty (fun i => v (a i))
   exact ⟨i, hi.symm⟩
 
-theorem leAntisymmFinCasesEq : maxCoordinateValuation v (existsFrameFlat a) = maxCoordinateValuation v a := by
+theorem leAntisymmFinCasesEq : maxCoordinateValuation v (swapCoordinatePairs a) = maxCoordinateValuation v a := by
   apply le_antisymm
-  · obtain ⟨i, hi⟩ := existsExistsMemEqSupUniv v (existsFrameFlat a)
+  · obtain ⟨i, hi⟩ := existsExistsMemEqSupUniv v (swapCoordinatePairs a)
     rw [← hi]
-    fin_cases i <;> simp [existsFrameFlat] <;> exact leSupMemUnivLe_2 v a _
+    fin_cases i <;> simp [swapCoordinatePairs] <;> exact leSupMemUnivLe_2 v a _
   · obtain ⟨i, hi⟩ := existsExistsMemEqSupUniv v a
     rw [← hi]
-    have e : ∀ j : Fin 4, ∃ k : Fin 4, existsFrameFlat a k = a j := fun j => by
+    have e : ∀ j : Fin 4, ∃ k : Fin 4, swapCoordinatePairs a k = a j := fun j => by
       fin_cases j
       exacts [⟨2, rfl⟩, ⟨3, rfl⟩, ⟨0, rfl⟩, ⟨1, rfl⟩]
     obtain ⟨k, hk⟩ := e i
@@ -118,7 +118,7 @@ theorem mStrictBound {x : F} {M : Γ} (h : v (x ^ 8) < M ^ 8) : v x < M := by
 
 theorem powStrictBound_21 {K : Type} [Field K] [Algebra K F] (D : Derivation K F F) (δ : F → F) {a : Fin 4 → F}
     (hNeInProof : ∀ i, a i ≠ 0) (e : a 0 ^ 8 + a 3 ^ 8 = a 1 ^ 8 + a 2 ^ 8) (h13 : v (a 1) = v (a 3)) (s : Bool)
-    (hR : FourTermEighthPowers.ToMultisetCondition D v δ (FourTermEighthPowers.resultantIffRoots s a)) :
+    (hR : FourTermEighthPowers.WronskianValuationBounds D v δ (FourTermEighthPowers.swapPairsIf s a)) :
     (∀ i, v (a i) = maxCoordinateValuation v a) ∧ v (a 0 ^ 8 - a 1 ^ 8) < maxCoordinateValuation v a ^ 8 := by
   have hle := leSupMemUnivLe_2 v a
   have hM : maxCoordinateValuation v a ≠ 0 := ne_of_gt (lt_of_lt_of_le (zero_lt_iff.2 ((Valuation.ne_zero_iff v).2 (hNeInProof 0))) (hle 0))
@@ -152,27 +152,27 @@ theorem powStrictBound_21 {K : Type} [Field K] [Algebra K F] (D : Derivation K F
   have hpos : 0 < maxCoordinateValuation v a := zero_lt_iff.2 hM
   have hSubalgebraEqMulNonneg_3 : 0 < maxCoordinateValuation v a ^ 8 := pow_pos hpos 8
   cases s
-  · have hs : FourTermEighthPowers.resultantIffRoots false a = a := by simp [FourTermEighthPowers.resultantIffRoots]
+  · have hs : FourTermEighthPowers.swapPairsIf false a = a := by simp [FourTermEighthPowers.swapPairsIf]
     rw [hs] at hR
-    unfold FourTermEighthPowers.ToMultisetCondition at hR
+    unfold FourTermEighthPowers.WronskianValuationBounds at hR
     split_ifs at hR with hem
     · exact absurd ((div_lt_one₀ hpos).1 (by     simpa [FourTermEighthPowers.firstPairValuationRatio] using hem)) hMaxEqBy_33
     · apply fin
       have := hR.2.1
       simp only [FourTermEighthPowers.eighthPowerGapRatio, FourTermEighthPowers.eighthPowerDifference] at this
       exact (div_lt_one₀ hSubalgebraEqMulNonneg_3).1 this
-  · have hs : FourTermEighthPowers.resultantIffRoots true a = existsFrameFlat a := by simp [FourTermEighthPowers.resultantIffRoots]
+  · have hs : FourTermEighthPowers.swapPairsIf true a = swapCoordinatePairs a := by simp [FourTermEighthPowers.swapPairsIf]
     rw [hs] at hR
-    unfold FourTermEighthPowers.ToMultisetCondition at hR
+    unfold FourTermEighthPowers.WronskianValuationBounds at hR
     have hA := leAntisymmFinCasesEq v a
     split_ifs at hR with hem
     · simp only [FourTermEighthPowers.firstPairValuationRatio, hA] at hem
-      exact absurd ((div_lt_one₀ hpos).1 (by simpa      [existsFrameFlat] using hem)) hMaxEqBy_49
+      exact absurd ((div_lt_one₀ hpos).1 (by simpa      [swapCoordinatePairs] using hem)) hMaxEqBy_49
     · apply fin
       have := hR.2.1
       simp only [FourTermEighthPowers.eighthPowerGapRatio, FourTermEighthPowers.eighthPowerDifference, hA] at this
       rw [← e2]
-      exact (div_lt_one₀ hSubalgebraEqMulNonneg_3).1 (by simpa [existsFrameFlat] using this)
+      exact (div_lt_one₀ hSubalgebraEqMulNonneg_3).1 (by simpa [swapCoordinatePairs] using this)
 
 end
 end Arithmetic.TwoAdicEighthPowers

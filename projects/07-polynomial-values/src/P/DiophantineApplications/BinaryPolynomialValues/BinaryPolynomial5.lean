@@ -110,23 +110,23 @@ theorem inrDegreeOf : FamQuantitativeCondition_3 := by
   by_cases hd : f.degreeOf 1 ≤ 1
   · exact absurd (Or.inl (binaryPolynomial_22 hd)) hspImpl
   have hd2Impl : 2 ≤ f.degreeOf 1 := by omega
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     rintro rfl
     simp at hf
-  have htop : PosTopCardEventuallyCurryIffData f 1 (f.totalDegree : ℚ) := totalDegreeInProof_4 rEqZero
+  have htop : PosTopCardEventuallyCurryIffData f 1 (f.totalDegree : ℚ) := totalDegreeInProof_4 argumentInProof_438
   obtain ⟨realInProof_50, c1, hOneStrictBound_3, hc1, h1⟩ : AtTopHQCondition (SubDegLowFlagData 1) (IsHomogeneousEvalCondition_2 f) := by
     have hsub : AtTopHQCondition (SubDegLowFlagData 1) (· ⊆ arithmeticAbelianHeights_3) := ⟨1, 1, one_pos, one_pos, fun z hz => by
       rw [mulIff_57] at hz
       have h0 : (0 : ℝ) ≤ z.2 := by linarith [hz.2.2]
       exact ⟨hz.1.le, by exact_mod_cast h0⟩⟩
-    rcases onePosInl_2 f 1 rEqZero one_pos arithmeticAbelianHeights_3 hsub (Or.inl ⟨hf, le_rfl⟩) with h | h | h
+    rcases onePosInl_2 f 1 argumentInProof_438 one_pos arithmeticAbelianHeights_3 hsub (Or.inl ⟨hf, le_rfl⟩) with h | h | h
     · exact h
     · exact absurd h hspImpl
     · exact absurd ⟨hf, le_rfl⟩ h.1
   obtain ⟨hPowEqMulLeMulLeft, c2, hCardBound_13, hc2Impl, h2⟩ : AtTopHQCondition (SubDegLowFlagData 1) (IsHomogeneousEvalCondition_2 (binaryPolynomial_44 f)) := by
     have hg0 : binaryPolynomial_44 f ≠ 0 := by
       intro h
-      exact rEqZero (by simpa using congrArg binaryPolynomial_44.symm h)
+      exact argumentInProof_438 (by simpa using congrArg binaryPolynomial_44.symm h)
     have hgd : 3 ≤ (binaryPolynomial_44 f).totalDegree := by rwa [binaryPolynomialEqTotalDegree]
     have hsub : AtTopHQCondition (SubDegLowFlagData 1) (· ⊆ finsuppEqAdd binaryPolynomial_44 ⁻¹' arithmeticAbelianHeights_3) := ⟨1, 1, one_pos, one_pos, fun z hz => by
       rw [mulIff_57] at hz

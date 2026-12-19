@@ -24,7 +24,7 @@ def PermEquivPermPhaseData.NullCondition (Φ : Matrix (Fin g) (Fin g) ℂ → δ
 def PermEquivPermPhaseData.NullConditionCondition (Φ : Matrix (Fin g) (Fin g) ℂ → δ → ℂ) (k : ℕ) (t : PermEquivPermPhaseData g M δ) : Prop :=
   (∀ Ω, subringMvPolynomial Ω → ∃ W, subringMvPolynomial W ∧ t.NullCondition Φ k Ω W) ∧ ∀ W, subringMvPolynomial W → ∃ Ω, subringMvPolynomial Ω ∧ t.NullCondition Φ k Ω W
 
-def PermEquivPermPhaseData.valueImpl (Φ : Matrix (Fin g) (Fin g) ℂ → δ → ℂ) (n : ℕ) (t : PermEquivPermPhaseData g M δ)
+def PermEquivPermPhaseData.twistedFourthPow (Φ : Matrix (Fin g) (Fin g) ℂ → δ → ℂ) (n : ℕ) (t : PermEquivPermPhaseData g M δ)
     (W : Matrix (Fin g) (Fin g) ℂ) (j : δ) : ℂ :=
   (t.phase j * ((n : ℂ) * Φ W (t.perm j))) ^ 4
 
@@ -85,14 +85,14 @@ theorem existsNullCondition_10 (hΦ : EquivPermCondition_9 M Φ k) {Ω W : Matri
 
 theorem cNeNull {t t' : PermEquivPermPhaseData g M δ} {Ω W Z : Matrix (Fin g) (Fin g) ℂ} (ht : t.NullCondition Φ k Ω W)
     (ht' : t'.NullCondition Φ k Ω Z) (n : ℕ) : ∃ c : ℂ, c ≠ 0 ∧ t.sub.null W = c • t'.sub.null Z ∧
-      t.valueImpl Φ n W = c ^ (4 * k) • t'.valueImpl Φ n Z := by
+      t.twistedFourthPow Φ n W = c ^ (4 * k) • t'.twistedFourthPow Φ n Z := by
   obtain ⟨c, hc, h₁, h₂⟩ := ht
   obtain ⟨d, hd, k₁, k₂⟩ := ht'
   refine ⟨c⁻¹ * d, mul_ne_zero (inv_ne_zero hc) hd, ?_, funext fun j => ?_⟩
   · rw [mul_smul, ← k₁, h₁, inv_smul_smul₀ hc]
   · have e := (h₂ j).symm.trans (k₂ j)
     have c0 : c ^ (4 * k) ≠ 0 := pow_ne_zero _ hc
-    simp only [PermEquivPermPhaseData.valueImpl, Pi.smul_apply, smul_eq_mul]
+    simp only [PermEquivPermPhaseData.twistedFourthPow, Pi.smul_apply, smul_eq_mul]
     apply mul_left_cancel₀ c0
     calc c ^ (4 * k) * (t.phase j * ((n : ℂ) * Φ W (t.perm j))) ^ 4
         = (n : ℂ) ^ 4 * (c ^ (4 * k) * (t.phase j * Φ W (t.perm j)) ^ 4) := by ring
@@ -140,12 +140,12 @@ private theorem phaseEqOne (hM : M ≠ 0) (t : PermEquivPermPhaseData g M δ) (j
   norm_eq_one_of_pow_eq_one (t.powEqOne j) (by positivity)
 
 private theorem valueEqPerm (hM : M ≠ 0) (t : PermEquivPermPhaseData g M δ) (n : ℕ) (W : Matrix (Fin g) (Fin g) ℂ) (j : δ) :
-    ‖t.valueImpl Φ n W j‖ = ‖(n : ℂ) * Φ W (t.perm j)‖ ^ 4 := by
-  rw [PermEquivPermPhaseData.valueImpl, norm_pow, norm_mul (t.phase j), phaseEqOne hM, one_mul]
+    ‖t.twistedFourthPow Φ n W j‖ = ‖(n : ℂ) * Φ W (t.perm j)‖ ^ 4 := by
+  rw [PermEquivPermPhaseData.twistedFourthPow, norm_pow, norm_mul (t.phase j), phaseEqOne hM, one_mul]
 
 private theorem mulGtIsRight [Fintype δ] {n A : ℕ} (hM : M ≠ 0) (hs : PosCardLeCardVectorData M Φ n A) (t : PermEquivPermPhaseData g M δ)
     (j : δ) : DegreeMvPowerSeriesCondition {ξ | subringMvPolynomial (matrixInProof_94 M ξ)} (4 * (A + Fintype.card (Sym2 (Fin g)))) fun ξ =>
-      t.valueImpl Φ n (matrixInProof_94 M ξ) j :=
+      t.twistedFourthPow Φ n (matrixInProof_94 M ξ) j :=
   ((hs.domainGtNull (t.perm j)).mulGt_2
     (isOfFinOrder_iff_pow_eq_one.2 ⟨_, by positivity, t.powEqOne j⟩)).pow 4
 
@@ -181,7 +181,7 @@ def cardInProof (g M A : ℕ) : ℕ := (M ^ (2 * g) * (4 * M ^ 2)) ^ M ^ (2 * g)
 
 theorem cardLeAdd_25 {G G' : ℕ → ℕ} (hG : Lift G G') (g M A : ℕ) : cardInProof g M A ≤ G' (g + M + A) := by
   have h := hG.1
-  have lv : ∀ {x : ℕ}, x ≤ g + M + A → x ≤ G^[2] (g + M + A) := fun hx => hx.trans (h.bLePow _ _)
+  have lv : ∀ {x : ℕ}, x ≤ g + M + A → x ≤ G^[2] (g + M + A) := fun hx => hx.trans (h.le_iterate _ _)
   have n2Impl : ∀ {x : ℕ}, x ≤ 1000 → x ≤ G^[2] (g + M + A) := fun hx => hx.trans (h.powBoundInProof_7 _)
   have g2 := lv (x := g) (by omega)
   have M2 := lv (x := M) (by omega)
@@ -190,37 +190,37 @@ theorem cardLeAdd_25 {G G' : ℕ → ℕ} (hG : Lift G G') (g M A : ℕ) : cardI
   have hPhase_3 := n2Impl (x := 2) (by norm_num)
   have hPhase_2 := n2Impl (x := 4) (by norm_num)
   have hPhase := n2Impl (x := 12) (by norm_num)
-  have tg : 2 * g ≤ G^[3] (g + M + A) := h.mulLeMax hPhase_3 g2
-  have g1 : g + 1 ≤ G^[3] (g + M + A) := h.add_memInProof g2 valuationLtPow
-  have ModelElimCondition : M ^ 2 ≤ G^[3] (g + M + A) := h.derivIdealSheafIterate_pow_le M2 hPhase_3
-  have A1 : A + 1 ≤ G^[3] (g + M + A) := h.add_memInProof A2 valuationLtPow
-  have BallSigCondition : A ^ 4 ≤ G^[3] (g + M + A) := h.derivIdealSheafIterate_pow_le A2 hPhase_2
-  have AbsNatAbsMaxNoIndexClass : M ^ (2 * g) ≤ G^[4] (g + M + A) := h.derivIdealSheafIterate_pow_le (h.up M2 (by norm_num)) tg
-  have ptsImage : 4 * M ^ 2 ≤ G^[4] (g + M + A) := h.mulLeMax (h.up hPhase_2 (by norm_num)) ModelElimCondition
-  have valuationLtIsAlgebraic : (g + 1) ^ 2 ≤ G^[4] (g + M + A) := h.derivIdealSheafIterate_pow_le g1 (h.up hPhase_3 (by norm_num))
-  have hPowEqAddMem_4 : 2 * g + 2 ≤ G^[4] (g + M + A) := h.add_memInProof tg (h.up hPhase_3 (by norm_num))
-  have subInProof_11 : (g + 1).factorial ≤ G^[4] (g + M + A) := h.factorialLeExp g1
-  have submoduleSubfield : (A + 1) ^ A ≤ G^[4] (g + M + A) := h.derivIdealSheafIterate_pow_le A1 (h.up A2 (by norm_num))
-  have MA : (4 * M ^ 2) ^ A ≤ G^[5] (g + M + A) := h.derivIdealSheafIterate_pow_le ptsImage (h.up A2 (by norm_num))
-  have subalgebraInProof_6 : M ^ (2 * g) * (4 * M ^ 2) ≤ G^[5] (g + M + A) := h.mulLeMax AbsNatAbsMaxNoIndexClass ptsImage
-  have MvPolynomialSubmoduleCondition : (M ^ (2 * g) * (4 * M ^ 2)) ^ M ^ (2 * g) ≤ G^[6] (g + M + A) := h.derivIdealSheafIterate_pow_le subalgebraInProof_6 (h.up AbsNatAbsMaxNoIndexClass (by norm_num))
-  have ElimPolynomialCondition : (A + 1) ^ A * (4 * M ^ 2) ^ A ≤ G^[6] (g + M + A) := h.mulLeMax (h.up submoduleSubfield (by norm_num)) MA
-  have T1 := h.mulLeMax MvPolynomialSubmoduleCondition ElimPolynomialCondition
-  have ValuationAlgebraMapCondition : A + (g + 1) ^ 2 ≤ G^[5] (g + M + A) := h.add_memInProof (h.up A2 (by norm_num)) valuationLtIsAlgebraic
-  have ArithmeticActionSpanBoundCondition : 4 * (A + (g + 1) ^ 2) ≤ G^[6] (g + M + A) := h.mulLeMax (h.up hPhase_2 (by norm_num)) ValuationAlgebraMapCondition
-  have FlipCondition : M ^ 2 * (2 * g + 2) ≤ G^[5] (g + M + A) := h.mulLeMax (h.up ModelElimCondition (by norm_num)) hPowEqAddMem_4
-  have rangeIdentity_3 : 4 * (g + 1).factorial ≤ G^[5] (g + M + A) := h.mulLeMax (h.up hPhase_2 (by norm_num)) subInProof_11
-  have PrimesSubCondition : M ^ 2 * (2 * g + 2) * (4 * (g + 1).factorial) ≤ G^[6] (g + M + A) := h.mulLeMax FlipCondition rangeIdentity_3
-  have fg : 4 * (g + 1).factorial * g ≤ G^[6] (g + M + A) := h.mulLeMax rangeIdentity_3 (h.up g2 (by norm_num))
-  have LatticeSubmoduleCondition_2 : 12 ^ (4 * (g + 1).factorial * g) ≤ G^[7] (g + M + A) := h.derivIdealSheafIterate_pow_le (h.up hPhase (by norm_num)) fg
-  have s2 := h.add_memInProof T1 (h.up AbsNatAbsMaxNoIndexClass (by norm_num))
-  have s3Impl := h.add_memInProof s2 (h.up valuationLtIsAlgebraic (by norm_num))
-  have s4Impl := h.add_memInProof s3Impl (h.up ArithmeticActionSpanBoundCondition (by norm_num))
-  have cardGt := h.add_memInProof s4Impl (h.up hPowEqAddMem_4 (by norm_num))
-  have synthInstanceCheckSynthOrder := h.add_memInProof cardGt (h.up PrimesSubCondition (by norm_num))
-  have valuationSubringMembership := h.add_memInProof synthInstanceCheckSynthOrder (h.up LatticeSubmoduleCondition_2 (by norm_num))
-  have hLamIdentity_5 := h.add_memInProof valuationSubringMembership (h.up BallSigCondition (by norm_num))
-  have hMulLeMulOfNonnegRightIdentity := h.add_memInProof hLamIdentity_5 (h.up A2 (by norm_num))
+  have tg : 2 * g ≤ G^[3] (g + M + A) := h.mul_le_iterate_succ hPhase_3 g2
+  have g1 : g + 1 ≤ G^[3] (g + M + A) := h.add_le_iterate_succ g2 valuationLtPow
+  have ModelElimCondition : M ^ 2 ≤ G^[3] (g + M + A) := h.pow_le_iterate_succ M2 hPhase_3
+  have A1 : A + 1 ≤ G^[3] (g + M + A) := h.add_le_iterate_succ A2 valuationLtPow
+  have BallSigCondition : A ^ 4 ≤ G^[3] (g + M + A) := h.pow_le_iterate_succ A2 hPhase_2
+  have AbsNatAbsMaxNoIndexClass : M ^ (2 * g) ≤ G^[4] (g + M + A) := h.pow_le_iterate_succ (h.up M2 (by norm_num)) tg
+  have ptsImage : 4 * M ^ 2 ≤ G^[4] (g + M + A) := h.mul_le_iterate_succ (h.up hPhase_2 (by norm_num)) ModelElimCondition
+  have valuationLtIsAlgebraic : (g + 1) ^ 2 ≤ G^[4] (g + M + A) := h.pow_le_iterate_succ g1 (h.up hPhase_3 (by norm_num))
+  have hPowEqAddMem_4 : 2 * g + 2 ≤ G^[4] (g + M + A) := h.add_le_iterate_succ tg (h.up hPhase_3 (by norm_num))
+  have subInProof_11 : (g + 1).factorial ≤ G^[4] (g + M + A) := h.factorial_le_iterate_succ g1
+  have submoduleSubfield : (A + 1) ^ A ≤ G^[4] (g + M + A) := h.pow_le_iterate_succ A1 (h.up A2 (by norm_num))
+  have MA : (4 * M ^ 2) ^ A ≤ G^[5] (g + M + A) := h.pow_le_iterate_succ ptsImage (h.up A2 (by norm_num))
+  have subalgebraInProof_6 : M ^ (2 * g) * (4 * M ^ 2) ≤ G^[5] (g + M + A) := h.mul_le_iterate_succ AbsNatAbsMaxNoIndexClass ptsImage
+  have MvPolynomialSubmoduleCondition : (M ^ (2 * g) * (4 * M ^ 2)) ^ M ^ (2 * g) ≤ G^[6] (g + M + A) := h.pow_le_iterate_succ subalgebraInProof_6 (h.up AbsNatAbsMaxNoIndexClass (by norm_num))
+  have ElimPolynomialCondition : (A + 1) ^ A * (4 * M ^ 2) ^ A ≤ G^[6] (g + M + A) := h.mul_le_iterate_succ (h.up submoduleSubfield (by norm_num)) MA
+  have T1 := h.mul_le_iterate_succ MvPolynomialSubmoduleCondition ElimPolynomialCondition
+  have ValuationAlgebraMapCondition : A + (g + 1) ^ 2 ≤ G^[5] (g + M + A) := h.add_le_iterate_succ (h.up A2 (by norm_num)) valuationLtIsAlgebraic
+  have ArithmeticActionSpanBoundCondition : 4 * (A + (g + 1) ^ 2) ≤ G^[6] (g + M + A) := h.mul_le_iterate_succ (h.up hPhase_2 (by norm_num)) ValuationAlgebraMapCondition
+  have FlipCondition : M ^ 2 * (2 * g + 2) ≤ G^[5] (g + M + A) := h.mul_le_iterate_succ (h.up ModelElimCondition (by norm_num)) hPowEqAddMem_4
+  have argumentInProof_500 : 4 * (g + 1).factorial ≤ G^[5] (g + M + A) := h.mul_le_iterate_succ (h.up hPhase_2 (by norm_num)) subInProof_11
+  have PrimesSubCondition : M ^ 2 * (2 * g + 2) * (4 * (g + 1).factorial) ≤ G^[6] (g + M + A) := h.mul_le_iterate_succ FlipCondition argumentInProof_500
+  have fg : 4 * (g + 1).factorial * g ≤ G^[6] (g + M + A) := h.mul_le_iterate_succ argumentInProof_500 (h.up g2 (by norm_num))
+  have LatticeSubmoduleCondition_2 : 12 ^ (4 * (g + 1).factorial * g) ≤ G^[7] (g + M + A) := h.pow_le_iterate_succ (h.up hPhase (by norm_num)) fg
+  have s2 := h.add_le_iterate_succ T1 (h.up AbsNatAbsMaxNoIndexClass (by norm_num))
+  have s3Impl := h.add_le_iterate_succ s2 (h.up valuationLtIsAlgebraic (by norm_num))
+  have s4Impl := h.add_le_iterate_succ s3Impl (h.up ArithmeticActionSpanBoundCondition (by norm_num))
+  have cardGt := h.add_le_iterate_succ s4Impl (h.up hPowEqAddMem_4 (by norm_num))
+  have synthInstanceCheckSynthOrder := h.add_le_iterate_succ cardGt (h.up PrimesSubCondition (by norm_num))
+  have valuationSubringMembership := h.add_le_iterate_succ synthInstanceCheckSynthOrder (h.up LatticeSubmoduleCondition_2 (by norm_num))
+  have hLamIdentity_5 := h.add_le_iterate_succ valuationSubringMembership (h.up BallSigCondition (by norm_num))
+  have hMulLeMulOfNonnegRightIdentity := h.add_le_iterate_succ hLamIdentity_5 (h.up A2 (by norm_num))
   exact hG.le hMulLeMulOfNonnegRightIdentity (by norm_num)
 
 end LiftCondition_219
@@ -244,7 +244,7 @@ theorem liftCondition_153 : LiftCondition_219 := by
   have unit : ∀ B, DegreeMvPowerSeriesCondition {ξ | subringMvPolynomial (matrixInProof_94 M ξ)} B fun ξ => expInProof_13 (0 : Sym2 (Fin g) →₀ ℕ) ξ * 1 :=
     fun B => ((DegreeMvPowerSeriesCondition.const IsOfFinOrder.one).congr fun ξ _ => by simp [expInProof_13]).mono B.zero_le
   have zMod_76 : ∀ (t : PermEquivPermPhaseData g M δ) {ξ : Sym2 (Fin g) → ℂ},
-      PhaseCondition_2 (1 / (4 * (g + 1).factorial : ℕ)) (matrixInProof_94 M ξ) → ∀ j, ‖t.valueImpl Φ n (matrixInProof_94 M ξ) j‖ ≤ D :=
+      PhaseCondition_2 (1 / (4 * (g + 1).factorial : ℕ)) (matrixInProof_94 M ξ) → ∀ j, ‖t.twistedFourthPow Φ n (matrixInProof_94 M ξ) j‖ ≤ D :=
     fun t ξ h j => (valueEqPerm hM t n _ j).trans_le ((pow_le_pow_left₀ (norm_nonneg _)
       (hs.norm_le _ (h.mvPolynomialPolynomial_3 (by positivity)) h _) 4).trans powBoundInProof_717)
   let X : DomainReducedBaseDomainData (Sym2 (Fin g)) (CharZeroDerivationRankGermData g M) Unit δ {t : PermEquivPermPhaseData g M δ // t.NullConditionCondition Φ k}
@@ -253,7 +253,7 @@ theorem liftCondition_153 : LiftCondition_219 := by
       reduced := {ξ | MatrixIsSymmHermiteHermiteData (matrixInProof_94 M ξ)}
       base := fun t ξ => t.1.sub.null (matrixInProof_94 M ξ)
       fibre := fun _ _ => 1
-      form := fun t ξ => t.1.valueImpl Φ n (matrixInProof_94 M ξ)
+      form := fun t ξ => t.1.twistedFourthPow Φ n (matrixInProof_94 M ξ)
       denominator := 0
       size := fun ξ => hermiteInProof (matrixInProof_94 M ξ)
       isOpen := isOpenMatrix
@@ -329,7 +329,7 @@ theorem liftCondition_153 : LiftCondition_219 := by
     refine ⟨c ^ 4, by positivity, fun t ξ hξ => ?_⟩
     obtain ⟨j, hj⟩ := hc _ hξ
     refine ⟨t.1.perm.symm j, ?_⟩
-    change _ * Real.exp (-(_ * hermiteInProof (matrixInProof_94 M ξ))) ≤ ‖t.1.valueImpl Φ n (matrixInProof_94 M ξ) (t.1.perm.symm j)‖
+    change _ * Real.exp (-(_ * hermiteInProof (matrixInProof_94 M ξ))) ≤ ‖t.1.twistedFourthPow Φ n (matrixInProof_94 M ξ) (t.1.perm.symm j)‖
     rw [valueEqPerm hM, Equiv.apply_symm_apply, norm_mul, Complex.norm_natCast]
     have n1 : (1 : ℝ) ≤ n := Nat.one_le_cast.2 hs.pos
     calc c ^ 4 * Real.exp (-(4 * r * hermiteInProof (matrixInProof_94 M ξ)))
@@ -342,6 +342,6 @@ theorem liftCondition_153 : LiftCondition_219 := by
       _ ≤ (n * ‖Φ (matrixInProof_94 M ξ) j‖) ^ 4 :=
           pow_le_pow_left₀ (norm_nonneg _) (le_mul_of_one_le_left (norm_nonneg _) n1) 4
   · obtain ⟨ξ, rfl⟩ := matrixIdentity_89 hM mvPowerSeriesPderiv.1
-    exact ⟨ξ, mvPowerSeriesPderiv, PermEquivPermPhaseData.reflIdentity_3 _, funext fun j => by simp [X, PermEquivPermPhaseData.valueImpl, PermEquivPermPhaseData.reflImpl]⟩
+    exact ⟨ξ, mvPowerSeriesPderiv, PermEquivPermPhaseData.reflIdentity_3 _, funext fun j => by simp [X, PermEquivPermPhaseData.twistedFourthPow, PermEquivPermPhaseData.reflImpl]⟩
 
 end Arithmetic.AbelianHeights.ThetaNullHeight

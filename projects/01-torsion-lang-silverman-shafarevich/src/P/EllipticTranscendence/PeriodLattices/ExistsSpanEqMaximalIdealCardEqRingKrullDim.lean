@@ -31,14 +31,14 @@ theorem measureMatrix (a b c d x y u v : ℝ) (ha : ∃ m : ℤ, a = m) (hb : �
     |a| ≤ 10 * (a * d - b * c) ^ 2 ∧ |b| ≤ 10 * (a * d - b * c) ^ 2 ∧
       |c| ≤ 10 * (a * d - b * c) ^ 2 ∧ |d| ≤ 10 * (a * d - b * c) ^ 2 := by
   have hN1 : 1 ≤ a * d - b * c := by
-    obtain ⟨measureInProof_2, rfl⟩ := ha
-    obtain ⟨submoduleInProof_8, rfl⟩ := hb
+    obtain ⟨argumentInProof_487, rfl⟩ := ha
+    obtain ⟨argumentInProof_510, rfl⟩ := hb
     obtain ⟨matrixInProof_8, rfl⟩ := hc
     obtain ⟨minpolyIdentity, rfl⟩ := hd
-    have e : (measureInProof_2 : ℝ) * minpolyIdentity - submoduleInProof_8 * matrixInProof_8 = ((measureInProof_2 * minpolyIdentity - submoduleInProof_8 * matrixInProof_8 : ℤ) : ℝ) := by push_cast; ring
+    have e : (argumentInProof_487 : ℝ) * minpolyIdentity - argumentInProof_510 * matrixInProof_8 = ((argumentInProof_487 * minpolyIdentity - argumentInProof_510 * matrixInProof_8 : ℤ) : ℝ) := by push_cast; ring
     rw [e] at hN ⊢
-    have h0 : (0 : ℤ) < measureInProof_2 * minpolyIdentity - submoduleInProof_8 * matrixInProof_8 := by exact_mod_cast hN
-    have h1 : (1 : ℤ) ≤ measureInProof_2 * minpolyIdentity - submoduleInProof_8 * matrixInProof_8 := h0
+    have h0 : (0 : ℤ) < argumentInProof_487 * minpolyIdentity - argumentInProof_510 * matrixInProof_8 := by exact_mod_cast hN
+    have h1 : (1 : ℤ) ≤ argumentInProof_487 * minpolyIdentity - argumentInProof_510 * matrixInProof_8 := h0
     exact_mod_cast h1
   have hy0 : 0 < y := by linarith
   have hv0Impl : 0 < v := by linarith
@@ -111,7 +111,7 @@ theorem measureMatrix (a b c d x y u v : ℝ) (ha : ∃ m : ℤ, a = m) (hb : �
       have h2 := mul_le_mul_of_nonneg_left minpolyInProof_4 hNBound_4
       have e : N * (5 / 4 * N) = 5 / 4 * N ^ 2 := by ring
       rw [e4]; have := sq_nonneg N; linarith
-    have BinaryPolynomialImpl : (a - c * u) ^ 2 ≤ (2 * N) ^ 2 := by
+    have argumentInProof_136 : (a - c * u) ^ 2 ≤ (2 * N) ^ 2 := by
       have h0 : y * (a - c * u) ^ 2 ≤ N * v := by
         have e : y * (a - c * u) ^ 2 = N * v - y * (c * v) ^ 2 := by rw [← IntermediateFieldIsAlgebraic_2]; ring
         have := mul_nonneg hy0.le (sq_nonneg (c * v))
@@ -124,7 +124,7 @@ theorem measureMatrix (a b c d x y u v : ℝ) (ha : ∃ m : ℤ, a = m) (hb : �
     have IsNoetherianRingIsAlgebraicCondition : |c * x + d| ≤ 2 * N := by
       have := sq_le_sq.mp colIdentityMemValuationSubring; rwa [abs_of_nonneg inlInr] at this
     have valuationSubringInProof_4 : |a - c * u| ≤ 2 * N := by
-      have := sq_le_sq.mp BinaryPolynomialImpl; rwa [abs_of_nonneg inlInr] at this
+      have := sq_le_sq.mp argumentInProof_136; rwa [abs_of_nonneg inlInr] at this
     have hDLeN : |d| ≤ 3 * N := by
       have e : d = (c * x + d) - c * x := by ring
       calc |d| = |(c * x + d) - c * x| := by rw [← e]
@@ -830,8 +830,8 @@ theorem subgroupExistsSpanEqMaximalIdeal : UnlikelyIntersections.Z.IntermediateF
   obtain ⟨m0, hm0⟩ := hSubgroupEquiv_3.exists
   have hTr : T.card ≤ r := hm0.1
   obtain ⟨haaImpl, hOfFun_8⟩ := iMemSubgroupEquiv hm0.2
-  let zilberPinkConjectureEqToL : ℕ → ℕ := fun m => Module.finrank K0 (IntermediateField.adjoin K0 (Set.range (x m)))
-  let aInProof_2 : ℕ → ℕ := fun m => e * zilberPinkConjectureEqToL m
+  let argumentInProof_167 : ℕ → ℕ := fun m => Module.finrank K0 (IntermediateField.adjoin K0 (Set.range (x m)))
+  let aInProof_2 : ℕ → ℕ := fun m => e * argumentInProof_167 m
   have hOfFun_4 : ∀ᶠ m in hyp,
       FiniteDimensional K0 (IntermediateField.adjoin K0 (Set.range (x m))) := by
     filter_upwards [halg] with m hm
@@ -887,15 +887,15 @@ theorem subgroupExistsSpanEqMaximalIdeal : UnlikelyIntersections.Z.IntermediateF
   obtain ⟨D, hD⟩ := sqrtLtD (subgroupEquiv_28 * ((10 * c ^ 2) ^ (1 / (8 * κ)) * Real.sqrt e))
   obtain ⟨B, hB⟩ := dStrictBound_2 hc hValueNonneg_22 (show (1 : ℝ) ≤ e by exact_mod_cast he1) D
   have hOfFun_3 : ∀ᶠ m in hyp,
-      subgroupEquiv_28 * (10 * (c * (aInProof_2 m : ℝ) ^ (2 * κ)) ^ 2) ^ (1 / (8 * κ)) < (zilberPinkConjectureEqToL m : ℝ) := by
+      subgroupEquiv_28 * (10 * (c * (aInProof_2 m : ℝ) ^ (2 * κ)) ^ 2) ^ (1 / (8 * κ)) < (argumentInProof_167 m : ℝ) := by
     filter_upwards [hPowEqBy_510 B] with m hm
-    have monicInProof_38 : (aInProof_2 m : ℝ) = (e : ℝ) * (zilberPinkConjectureEqToL m : ℝ) := by
-      show ((e * zilberPinkConjectureEqToL m : ℕ) : ℝ) = _
+    have monicInProof_38 : (aInProof_2 m : ℝ) = (e : ℝ) * (argumentInProof_167 m : ℝ) := by
+      show ((e * argumentInProof_167 m : ℕ) : ℝ) = _
       push_cast
       ring
     rw [monicInProof_38] at hm ⊢
-    have hDd := hB (zilberPinkConjectureEqToL m) (Nat.cast_nonneg _) hm
-    rw [powEqSqrt_2 c κ e (zilberPinkConjectureEqToL m) (by linarith) hValueNonneg_22 (Nat.cast_nonneg _) (Nat.cast_nonneg _), ← mul_assoc]
+    have hDd := hB (argumentInProof_167 m) (Nat.cast_nonneg _) hm
+    rw [powEqSqrt_2 c κ e (argumentInProof_167 m) (by linarith) hValueNonneg_22 (Nat.cast_nonneg _) (Nat.cast_nonneg _), ← mul_assoc]
     exact hD _ hDd
   have hP : ∀ᶠ m in hyp, ∃ y : Fin n → ℂ, (∃ σ : ℂ →ₐ[K0] ℂ, y = fun i => σ (x m i)) ∧
       ∃ (g : ℝ → Fin n → Matrix (Fin 2) (Fin 2) ℂ) (z : ℝ → Fin n → ℂ),
@@ -903,7 +903,7 @@ theorem subgroupExistsSpanEqMaximalIdeal : UnlikelyIntersections.Z.IntermediateF
     filter_upwards [hOfFun_4, hSubgroupEquiv_3, hSubgroupIdentity_22, hPolynomialEqAeval, hOfFun_3] with m hfd hsh hgs hN hinImpl
     choose ValuationSubringRelativeInequality ofFunInProof_16 ofFunInProof_17 ofFunInProof_15 using hN
     have hX : (1 : ℝ) ≤ c * (aInProof_2 m : ℝ) ^ (2 * κ) := by
-      have hd1Impl : 0 < zilberPinkConjectureEqToL m := Module.finrank_pos
+      have hd1Impl : 0 < argumentInProof_167 m := Module.finrank_pos
       have realInProof_76 : 0 < aInProof_2 m := Nat.mul_pos (by omega) hd1Impl
       have hM1 : (1 : ℝ) ≤ (aInProof_2 m : ℝ) := by exact_mod_cast realInProof_76
       have h1 := Real.one_le_rpow hM1 (by linarith : (0 : ℝ) ≤ 2 * κ)

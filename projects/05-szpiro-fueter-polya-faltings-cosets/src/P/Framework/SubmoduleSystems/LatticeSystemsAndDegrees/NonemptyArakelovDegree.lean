@@ -43,7 +43,7 @@ theorem nonempty_arakelovDegree (A : ArithmeticGaussianGeometry) : Nonempty (Ara
     linarith
   · have := mulLeAdd _ _ (.cut h)
     rw [map_sub, map_add, hφ, hφ, hφ] at this
-    rw [dite_eq_left h, dite_eq_left (subInProof_16 _ h), dite_eq_left (comapSubmoduleSub _ h)]
+    rw [dite_eq_left h, dite_eq_left (subInProof_16 _ h), dite_eq_left (comapSub _ h)]
     linarith
 
 end ArithmeticProofFramework

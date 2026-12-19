@@ -35,8 +35,8 @@ def SystemOrderReductionHypotheses_2 : Prop :=
     ∀ (abv : AbsoluteValue F ℝ) (κ : ℝ), (∀ (f : S.σ → F) (m : ℝ), 0 ≤ m → (∀ i, abv (f i) ≤ m) →
       abv (∑ i, f i) ≤ κ * m) → ∀ (I : S.σ → S.σ ⊕ S.ν), (∀ t, S.β (I t) = S.β (.inl t)) →
     ∀ (s : S.σ) (b : S.σ ⊕ S.ν), S.β b = S.β (.inl s) → ∃ t, S.β (.inl t) = S.β (.inl s) ∧
-      abv (x b) * abv (SumWeightXMulPderivDetPermuteTheory.adjugateEqPerm S v I) ≤
-        κ * abv (x (I t)) * abv (SumWeightXMulPderivDetPermuteTheory.adjugateEqPerm S v (Function.update I t b))
+      abv (x b) * abv (SumWeightXMulPderivDetPermuteTheory.selectedColumnDet S v I) ≤
+        κ * abv (x (I t)) * abv (SumWeightXMulPderivDetPermuteTheory.selectedColumnDet S v (Function.update I t b))
 
 def SystemOrderReductionHypotheses_3 : Prop :=
   ∀ (S : System) (Λ : Set (S.σ ⊕ S.ν)) (F : Type) [Field F] (x : S.σ ⊕ S.ν → F) (v : S.σ → S.σ ⊕ S.ν → F),
@@ -47,8 +47,8 @@ def SystemOrderReductionHypotheses_3 : Prop :=
       ∃ I : S.σ → S.σ ⊕ S.ν, (∀ t, S.β (I t) = S.β (.inl t)) ∧
         (∀ s, lead (S.β (.inl s)) = s → I s = b (S.β (.inl s))) ∧
         ∀ J : S.σ → S.σ ⊕ S.ν, (∀ t, S.β (J t) = S.β (.inl t)) →
-          abv (SumWeightXMulPderivDetPermuteTheory.adjugateEqPerm S v J) * ∏ t, expBound S Λ abv x b (I t) ≤
-            κ ^ Fintype.card S.σ * abv (SumWeightXMulPderivDetPermuteTheory.adjugateEqPerm S v I) * ∏ t, expBound S Λ abv x b (J t)
+          abv (SumWeightXMulPderivDetPermuteTheory.selectedColumnDet S v J) * ∏ t, expBound S Λ abv x b (I t) ≤
+            κ ^ Fintype.card S.σ * abv (SumWeightXMulPderivDetPermuteTheory.selectedColumnDet S v I) * ∏ t, expBound S Λ abv x b (J t)
 
 def ArithmeticCondition_341 : Prop := SystemOrderReductionHypotheses_2 → SystemOrderReductionHypotheses_3
 
@@ -58,16 +58,16 @@ def NumberFieldInjectiveCondition_8 : Prop :=
     (x : S.σ ⊕ S.ν → F) (v : S.σ → S.σ ⊕ S.ν → F), S.OrderReductionHypotheses x v → S.InlLeadCondition lead x → (∀ l ∈ Λ, x l ≠ 0) →
     ∀ (abv : AbsoluteValue F ℝ) (κ : ℝ), 1 ≤ κ →
     (∀ (f : S.σ → F) (m : ℝ), 0 ≤ m → (∀ i, abv (f i) ≤ m) → abv (∑ i, f i) ≤ κ * m) →
-      ∃ (fromBlocksIdentity : S.B → S.σ ⊕ S.ν) (I : S.σ → S.σ ⊕ S.ν), (∀ t, S.β (I t) = S.β (.inl t)) ∧
-        (∀ t, S.β (fromBlocksIdentity (S.β (.inl t))) = S.β (.inl t)) ∧ (∀ t, abv (x (I t)) ≤ abv (x (fromBlocksIdentity (S.β (.inl t))))) ∧
-        (∀ t, x (fromBlocksIdentity (S.β (.inl t))) ≠ 0) ∧
-        (∀ s, abv (x (fromBlocksIdentity (S.β (.inl s)))) = ⨆ l : {l // S.β l = S.β (.inl s)}, abv (x l)) ∧
+      ∃ (argumentInProof_473 : S.B → S.σ ⊕ S.ν) (I : S.σ → S.σ ⊕ S.ν), (∀ t, S.β (I t) = S.β (.inl t)) ∧
+        (∀ t, S.β (argumentInProof_473 (S.β (.inl t))) = S.β (.inl t)) ∧ (∀ t, abv (x (I t)) ≤ abv (x (argumentInProof_473 (S.β (.inl t))))) ∧
+        (∀ t, x (argumentInProof_473 (S.β (.inl t))) ≠ 0) ∧
+        (∀ s, abv (x (argumentInProof_473 (S.β (.inl s)))) = ⨆ l : {l // S.β l = S.β (.inl s)}, abv (x l)) ∧
         ∀ c : S.σ → Fin 3, (∀ t : S.LeadInlCarrier lead, I t.1 ∈ Λ → c t.1 = 0) →
-          (∀ t, S.inlInProof_8 lead x (fromBlocksIdentity, I, c) t ≠ 0) → S.matrixLead lead x v (fromBlocksIdentity, I, c) ≠ 0 ∧
+          (∀ t, S.inlInProof_8 lead x (argumentInProof_473, I, c) t ≠ 0) → S.matrixLead lead x v (argumentInProof_473, I, c) ≠ 0 ∧
             ∀ I' J' : S.σ → S.σ ⊕ S.ν, S.β ∘ I' = S.β ∘ Sum.inl → S.β ∘ J' = S.β ∘ Sum.inl →
-              abv (matrixInProof_80 Λ x v I' J') ≤ κ ^ Fintype.card S.σ * ((∏ s, abv (x (fromBlocksIdentity (S.β (.inl s))))) *
-                (∏ t : S.LeadInlCarrier lead, if I t.1 ∈ Λ then 1 else abv (S.inlInProof_8 lead x (fromBlocksIdentity, I, c) t)) *
-                  abv (S.matrixLead lead x v (fromBlocksIdentity, I, c)))
+              abv (matrixInProof_80 Λ x v I' J') ≤ κ ^ Fintype.card S.σ * ((∏ s, abv (x (argumentInProof_473 (S.β (.inl s))))) *
+                (∏ t : S.LeadInlCarrier lead, if I t.1 ∈ Λ then 1 else abv (S.inlInProof_8 lead x (argumentInProof_473, I, c) t)) *
+                  abv (S.matrixLead lead x v (argumentInProof_473, I, c)))
 
 def ArithmeticCondition_572 : Prop := SystemOrderReductionHypotheses_3 → NumberFieldInjectiveCondition_8
 

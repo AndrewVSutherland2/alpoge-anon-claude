@@ -125,8 +125,8 @@ theorem injectiveLieAlgebra {R : Type} [Field R] [CharZero R] : Function.Injecti
   (injective_iff_map_eq_zero (matrixInProof_14 D.L R)).2 fun _ => xEqZero_2 D.mem
 theorem valueEqZero_5 {R : Type} [Field R] [CharZero R] (x : MatrixMvPolynomialCondition D.n R) : ad D.L R x *ᵥ x = 0 :=
   xEqZero_2 D.mem (by rw [mulIdentity_3, sub_self])
-theorem idealSpanEqMul_2 (a : MatrixMvPolynomialCondition D.n ℂ) : (idealSpan_2 (ad D.L ℂ a))ᵀ * isKillingDistinct D.L ℂ = isKillingDistinct D.L ℂ * evalEqFderivGt (ad D.L ℂ a) := by
-  have t : (ad D.L ℂ a)ᵀ * isKillingDistinct D.L ℂ = isKillingDistinct D.L ℂ * -ad D.L ℂ a := by rw [mul_neg]; exact eq_neg_of_add_eq_zero_left (addEqZero a)
+theorem idealSpanEqMul_2 (a : MatrixMvPolynomialCondition D.n ℂ) : (idealSpan_2 (ad D.L ℂ a))ᵀ * killingMatrix D.L ℂ = killingMatrix D.L ℂ * evalEqFderivGt (ad D.L ℂ a) := by
+  have t : (ad D.L ℂ a)ᵀ * killingMatrix D.L ℂ = killingMatrix D.L ℂ * -ad D.L ℂ a := by rw [mul_neg]; exact eq_neg_of_add_eq_zero_left (addEqZero a)
   rw [show (idealSpan_2 (ad D.L ℂ a))ᵀ = idealSpan_2 (ad D.L ℂ a)ᵀ by simp only [idealSpan_2, transpose_smul, transpose_sub, transpose_pow], idealSpanIdentity_9 t,
     idealSpan_2, evalEqFderivGt, neg_sq]
   congr 1
@@ -176,7 +176,7 @@ theorem idealSpanEqZero_2 (hb : ad D.L ℂ b ^ 3 = -ad D.L ℂ b) (h : idealSpan
 theorem comapIdentityEqOfRealHom_2 (y : MatrixMvPolynomialCondition D.n ℝ) : D.ofRealIdentity_2 y = (ad D.L ℝ y).map ofReal := by
   ext p q
   simp only [ofRealIdentity_2, comapIdentity, ad, Matrix.sum_apply, Matrix.smul_apply, map_apply, smul_eq_mul, ofReal_sum, ofReal_mul, ofReal_intCast]
-theorem ptsIff {y : MatrixMvPolynomialCondition D.n ℝ} (h : y ∈ D.X) : y ∈ pts D.L := connectedComponentIn_subset _ _ h
+theorem ptsIff {y : MatrixMvPolynomialCondition D.n ℝ} (h : y ∈ D.X) : y ∈ periodPoints D.L := connectedComponentIn_subset _ _ h
 theorem expIdentity {y : MatrixMvPolynomialCondition D.n ℝ} (h : y ∈ D.X) : ad D.L ℂ (comapIdentity y) ^ 3 = -ad D.L ℂ (comapIdentity y) := by
   have := congrArg ofRealHom.mapMatrix (ptsIff h).1
   rw [map_pow, map_neg] at this
@@ -191,7 +191,7 @@ theorem mulEqLie (h : IsUnitCondition D g) (i : g * g' = 1) : IsUnitCondition D 
   have := h.2 (g' *ᵥ x)
   rw [mulVec_mulVec, i, one_mulVec] at this
   rw [← mul_one (g' * _), ← i, ← mul_assoc, mul_assoc g', ← this, ← mul_assoc, mul_eq_one_comm.1 i, one_mul]⟩
-theorem mulIdentity_149 (h : IsUnitCondition D g) : gᵀ * isKillingDistinct D.L R * g = isKillingDistinct D.L R := mvPolynomialIdentity_4 fun u v => by
+theorem mulIdentity_149 (h : IsUnitCondition D g) : gᵀ * killingMatrix D.L R * g = killingMatrix D.L R := mvPolynomialIdentity_4 fun u v => by
   rw [← mulVec_mulVec, ← mulVec_mulVec, dotProduct_mulVec u, vecMul_transpose, traceIdentity, traceIdentity, ← mul_one (_ * ad _ _ (g *ᵥ v)),
     ← mul_nonsing_inv g h.1, ← mul_assoc, mul_assoc _ _ g, ← h.2, ← mul_assoc, ← h.2, trace_mul_comm, ← mul_assoc,
     ← mul_assoc, nonsing_inv_mul g h.1, one_mul]

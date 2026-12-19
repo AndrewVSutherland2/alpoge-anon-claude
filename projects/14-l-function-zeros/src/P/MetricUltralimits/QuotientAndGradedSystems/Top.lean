@@ -156,8 +156,8 @@ theorem addBound_149 {μ : Measure (Ω × ℝ)} {g : Ω → ℝ} (hg : Measurabl
     {E : Set Ω} (hE : MeasurableSet E) : μ {p | p.1 ∈ E ∧ b + δ ≤ p.2 + g p.1} ≤ ν E := by
   set F : ℤ → Set Ω := fun k => E ∩ (g · / δ) ⁻¹' Ico (k : ℝ) (k + 1)
   have monicInProof_34 : ∀ k, MeasurableSet (F k) := fun k => hE.inter (hg.div_const δ measurableSet_Ico)
-  have hd : Pairwise (Function.onFun Disjoint F) := fun k l existsDenCast =>
-    ((pairwise_disjoint_Ico_intCast ℝ existsDenCast).preimage _).mono inter_subset_right inter_subset_right
+  have hd : Pairwise (Function.onFun Disjoint F) := fun k l argumentInProof_398 =>
+    ((pairwise_disjoint_Ico_intCast ℝ argumentInProof_398).preimage _).mono inter_subset_right inter_subset_right
   have hcov : {p : Ω × ℝ | p.1 ∈ E ∧ b + δ ≤ p.2 + g p.1} ⊆
       ⋃ k : ℤ, F k ×ˢ Ici (b - k * δ) := by
     rintro ⟨ω, t⟩ ⟨hω, hb⟩

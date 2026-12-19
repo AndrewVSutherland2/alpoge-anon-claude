@@ -212,14 +212,14 @@ theorem subringMvPolynomial.injectiveInlIdentity (h : subringMvPolynomial Ω) {a
   have inlInr_2 := nEqZero (N := (N.toRealLinearMap SubfieldExplicitInequalities : V n →ₗ[ℝ] ℝ)) fun l => by
     change Real.log ‖X (weierstrassPIdentity l)‖ = 0
     rw [hExpIdentityIdentity, normEqOne_20, Real.log_one]
-  have artinLSeries_9 : ∀ x, ‖X x‖ = 1 := fun x => by
+  have argumentInProof_133 : ∀ x, ‖X x‖ = 1 := fun x => by
     have : Real.log ‖X x‖ = 0 := LinearMap.congr_fun inlInr_2 x
     rw [← Real.exp_log (norm_pos_iff.2 (xNeZeroIsHomogeneousXNotMem x)), this, Real.exp_zero]
   have hInterOfIsOpenLeft : ∀ x, X x = 1 := fun x => by
     have := D2.apply_eq_apply_of_bounded
       ((Metric.isBounded_closedBall (x := (0 : ℂ)) (r := 1)).subset (by
         rintro _ ⟨z, rfl⟩
-        simp [artinLSeries_9])) (P x) (P 0)
+        simp [argumentInProof_133])) (P x) (P 0)
     simpa [injectiveNeSubmatrix] using this
   have I : ∀ l, ∃ k : ℤ, sym (a - a') (weierstrassPIdentity l) = k := fun l => rEqK (by rw [← hExpIdentityIdentity, hInterOfIsOpenLeft])
   choose κ hκ using I

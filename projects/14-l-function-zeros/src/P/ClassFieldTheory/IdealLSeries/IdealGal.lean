@@ -1,14 +1,14 @@
 import Mathlib
 import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.KummerIndexBounds.NumberFieldCondition
-import P.ClassFieldTheory.IdealLSeries.DifferentiableDedekindZetaCondition
+import P.ClassFieldTheory.IdealLSeries.LSeriesDividesDedekindZeta
 import P.ClassFieldTheory.IdealLSeries.IdealAbsNorm
 import P.ClassFieldTheory.IdealLSeries.DedekindZetaExpIdentity
 import P.ClassFieldTheory.IdealLSeries.NotSubgroupGal
-import P.ClassFieldTheory.IdealLSeries.DedekindZetaEqSubmonoidDep
+import P.ClassFieldTheory.IdealLSeries.DedekindZetaEqProdLSeries
 import P.ClassFieldTheory.IdealLSeries.DifferentiableNeValuationIdentity
 
-namespace DeductionImpl.InfinitePlaceIsMaximalTheory
+namespace ClassFieldTheory.InfinitePlaceIsMaximalTheory
 
 open NumberField NumberField.InfinitePlace Complex
 
@@ -60,4 +60,4 @@ theorem idealGal_5 {K L : Type} [Field K] [NumberField K] [Field L] [NumberField
 
 end
 
-end DeductionImpl.InfinitePlaceIsMaximalTheory
+end ClassFieldTheory.InfinitePlaceIsMaximalTheory

@@ -111,12 +111,12 @@ theorem algebraicEqY (hU : WeierstrassCurvePeriodPairCondition) (hA : Weierstras
     (hP : p • (.some x y h : ((weierstrassCurveIntermediateField_2 W).baseChange ℂ).toAffine.Point) = 0) :
     (∃ x' : AlgebraicImpl, (x' : ℂ) = x) ∧ ∃ y' : AlgebraicImpl, (y' : ℂ) = y := by
   classical
-  have hValueNeZero_15 : ((weierstrassCurveIntermediateField_2 W).baseChange ℂ).Δ ≠ 0 := by
+  have argumentInProof_429 : ((weierstrassCurveIntermediateField_2 W).baseChange ℂ).Δ ≠ 0 := by
     rw [baseChangeEqAlgebraMap_3, map_Δ]
     exact (_root_.map_ne_zero _).2 hΔ
   have hSliceNeNe : (weierstrassCurveIntermediateField_2 W).Δ ≠ 0 := by
     intro h0
-    apply hValueNeZero_15
+    apply argumentInProof_429
     rw [baseChange, map_Δ, h0, map_zero]
   obtain ⟨e, ⟨he, -⟩, -⟩ := hB (intermediateFieldInProof_97 W) (weierstrassCurveIntermediateField_2 W) p hSliceNeNe hp
   let ι : AlgebraicClosure (intermediateFieldInProof_97 W) →ₐ[intermediateFieldInProof_97 W] ℂ := IsAlgClosed.lift
@@ -130,7 +130,7 @@ theorem algebraicEqY (hU : WeierstrassCurvePeriodPairCondition) (hA : Weierstras
     simp only [S, Finset.mem_image, Finset.mem_univ, true_and]
     rintro _ ⟨v, rfl⟩
     rw [← map_nsmul, ← map_nsmul, show p • v = 0 by ext i; simp, map_zero, map_zero]
-  have hmem := tMemS hU hA _ hValueNeZero_15 p S hcard hS (.some x y h) hP
+  have hmem := tMemS hU hA _ argumentInProof_429 p S hcard hS (.some x y h) hP
   simp only [S, Finset.mem_image, Finset.mem_univ, true_and] at hmem
   obtain ⟨v, hvImpl⟩ := hmem
   rcases logHeightLeFinrank : e v with _ | ⟨x₀, y₀, h₀⟩

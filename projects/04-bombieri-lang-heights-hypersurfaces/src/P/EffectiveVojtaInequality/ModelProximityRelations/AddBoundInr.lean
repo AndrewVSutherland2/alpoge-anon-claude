@@ -10,12 +10,12 @@ open Fintype (card)
 
 variable {G G' : ℕ → ℕ}
 
-private theorem bStrictBound (hG : ValuationCondition G) (b : ℕ) : b < G b := by
+private theorem bStrictBound (hG : IsGrowthFunction G) (b : ℕ) : b < G b := by
   have h1 : b + 2 ≤ (b + 2) ^ (b + 2) := Nat.le_self_pow (by omega) _
   have := hG.2 b
   omega
 
-private theorem powBoundInProof_6 (hG : ValuationCondition G) {i j b b' : ℕ} (hij : i ≤ j) (hb : b ≤ b') :
+private theorem powBoundInProof_6 (hG : IsGrowthFunction G) {i j b b' : ℕ} (hij : i ≤ j) (hb : b ≤ b') :
     G^[i] b ≤ G^[j] b' := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hij
   calc G^[i] b ≤ G^[i] b' := hG.1.iterate i hb
@@ -23,12 +23,12 @@ private theorem powBoundInProof_6 (hG : ValuationCondition G) {i j b b' : ℕ} (
       Function.id_le_iterate_of_id_le (f := G) (fun x => (bStrictBound hG x).le) k (G^[i] b')
     _ = G^[i + k] b' := by rw [add_comm i k, Function.iterate_add_apply]
 
-private theorem addLePow_21 (hG : ValuationCondition G) {i b x y : ℕ} (hx : x ≤ G^[i] b)
+private theorem addLePow_21 (hG : IsGrowthFunction G) {i b x y : ℕ} (hx : x ≤ G^[i] b)
     (hy : y ≤ G^[i] b) : x + y ≤ G^[i + 1] b ∧ x * y ≤ G^[i + 1] b := by
   rw [Function.iterate_succ_apply']
   have h2 : (G^[i] b + 2) ^ 2 ≤ (G^[i] b + 2) ^ (G^[i] b + 2) :=
     Nat.pow_le_pow_right (by omega) (by omega)
-  have hPolynomialEqZero_2 := hG.2 (G^[i] b)
+  have argumentInProof_417 := hG.2 (G^[i] b)
   have hxy : x * y ≤ G^[i] b * G^[i] b := Nat.mul_le_mul hx hy
   constructor <;> nlinarith
 
@@ -99,7 +99,7 @@ private theorem logBound_5 (hGG' : Lift G G') {g d m R : ℕ} (hm : m ≤ g) (hR
     (h8Impl.trans (powBoundInProof_6 hG (show 1 + 1 ≤ 4 by omega) le_rfl))).1
   exact h9Impl.trans ((powBoundInProof_6 hG (show 4 + 1 ≤ 99 by omega) le_rfl).trans (hGG'.2 _))
 
-private theorem addBound_113 (hG : ValuationCondition G) {g m : ℕ} (hm : m ≤ g) :
+private theorem addBound_113 (hG : IsGrowthFunction G) {g m : ℕ} (hm : m ≤ g) :
     (m : ℝ) * (1 / (G g + 1)) ≤ 1 / (g + 1) := by
   have h2 : (g + 2) ^ 2 ≤ (g + 2) ^ (g + 2) := Nat.pow_le_pow_right (by omega) (by omega)
   have h : m * (g + 1) ≤ G g + 1 := by nlinarith [hG.2 g]

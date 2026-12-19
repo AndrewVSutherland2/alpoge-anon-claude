@@ -24,7 +24,7 @@ def submoduleInProof_23 (T : ℕ → ℝ) (m : ℕ) : ℝ := Real.log (T m) ^ 2
 def subringInProof_3 {α : Type} (S : ArgCarrier α) (P : ℕ → α → Prop) : Prop :=
   ∀ᶠ m in filterInProof_5, ∀ x ∈ S m, P m x
 
-def ContainsSpecialLinearImpl {α : Type} (T : ℕ → ℝ) (S : ArgCarrier α) : Prop :=
+def PolynomiallyLarge {α : Type} (T : ℕ → ℝ) (S : ArgCarrier α) : Prop :=
   ∃ η : ℝ, 0 < η ∧ ∀ᶠ m in filterInProof_5, T m ^ η ≤ ((S m).card : ℝ)
 
 def ArgCondition_2 {α : Type} (S' S : ArgCarrier α) : Prop := ∀ m, S' m ⊆ S m
@@ -81,7 +81,7 @@ def AnalyticAtSubringCondition {N ℓ : ℕ} (T : ℕ → ℝ) (S : SequenceOfBl
       subringInProof_3 S (fun m x => P j (π.arg m x) = 0 ∧
         fderiv ℂ (P j) (π.arg m x) (0, 0, A.symm (argInProof N j)) ≠ 0)
 
-def TowerConstantsImpl {N ℓ : ℕ} (T : ℕ → ℝ) (S : SequenceOfBlowups_2 N ℓ) (s : ℕ) : Prop :=
+def TriangularAnalyticEquations {N ℓ : ℕ} (T : ℕ → ℝ) (S : SequenceOfBlowups_2 N ℓ) (s : ℕ) : Prop :=
   ∃ (π : IdealIndRenameBindData ℓ) (A : (Fin N → ℂ) ≃ₗ[ℂ] (Fin N → ℂ)) (P : Fin s → π.W N → ℂ), AnalyticAtSubringCondition T S s π A P
 
 def ZsImpl {N ℓ s : ℕ} (π : IdealIndRenameBindData ℓ) (P : Fin s → π.W N → ℂ) (m : ℕ) : Set (X N ℓ) :=
@@ -102,7 +102,7 @@ theorem subringInProof_58 {α : Type} {S S' : ArgCarrier α} {P : ℕ → α →
   h.mono fun m hm x hx => hm x (hs m hx)
 
 theorem containsSpecialLinearGtEmpty {α : Type} (T : ℕ → ℝ) (hT : Tendsto T filterInProof_5 atTop) :
-    ¬ ContainsSpecialLinearImpl T (fun _ => (∅ : Finset α)) := by
+    ¬ PolynomiallyLarge T (fun _ => (∅ : Finset α)) := by
   rintro ⟨η, -, h⟩
   have h2 : ∀ᶠ m in filterInProof_5, 1 ≤ T m := hT.eventually_ge_atTop 1
   obtain ⟨m, hm, h1⟩ := (h.and h2).exists

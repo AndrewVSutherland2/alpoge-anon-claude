@@ -229,8 +229,8 @@ theorem comapSmooth_2 (hA : NumberFieldHeightOneSpectrum_58) (hB : NumberFieldHe
       exact (hA z hz).2.mul ((hA t ht).2.fderivIdentity hvt) (hA z hz).1 (by rw [map_inv₀, hvt, inv_one])
   refine ⟨v, ⟨hvc, fun S => ?_⟩, ⟨((hclosedInProof_5 L K F a ψ hclImpl g 1 T).1).1 hbas, fun i => (elimInrSubfield _).2 (hch.mem i),
     fun f hf => ?_⟩, fun x => (elimInrSubfield x).symm⟩
-  · obtain ⟨K₁, π, hS, hπ, hValueNeZero, primrecSuccPolynomial, hAevalEqAlgebraMap_3, -⟩ := hlevel S
-    exact ⟨K₁, π, hS, hπ, hValueNeZero, primrecSuccPolynomial, hAevalEqAlgebraMap_3⟩
+  · obtain ⟨K₁, π, hS, hπ, argumentInProof_428, primrecSuccPolynomial, hAevalEqAlgebraMap_3, -⟩ := hlevel S
+    exact ⟨K₁, π, hS, hπ, argumentInProof_428, primrecSuccPolynomial, hAevalEqAlgebraMap_3⟩
   · obtain ⟨K₁, -, hS, -, -, -, -, hfr⟩ := hlevel {f}
     exact hfr f (hS (by simp)) hf
 

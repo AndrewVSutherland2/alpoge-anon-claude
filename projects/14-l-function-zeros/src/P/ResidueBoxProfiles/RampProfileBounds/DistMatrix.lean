@@ -12,7 +12,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.HPosMeasureTheoryTheory
+namespace ArtinLSeries.ProductFamilyEstimates.HPosMeasureTheoryTheory
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction ArtinLSeries.ProjectiveLineCones
 
@@ -77,4 +77,4 @@ theorem distMatrix {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Φ : Type} [Fint
   · rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
     ring
 
-end ArtinLSeries.CutOutInWeightImpl.HPosMeasureTheoryTheory
+end ArtinLSeries.ProductFamilyEstimates.HPosMeasureTheoryTheory

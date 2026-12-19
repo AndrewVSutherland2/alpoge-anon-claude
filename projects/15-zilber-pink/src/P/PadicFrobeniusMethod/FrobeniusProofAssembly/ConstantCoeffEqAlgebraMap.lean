@@ -113,7 +113,7 @@ theorem constantCoeffEqAlgebraMap (hW : SubringCountableCondition) (hI : Chevall
     (fun x => generalLinearGroupMembership (A := (mapRingHom e.W.subtype).range) (A' := e.W.toSubring) (evalRingHom 1) hSubtypeIdentity_10.two
       (by rintro _ ⟨q, rfl⟩; exact Eq.mpr (congrArg (· ∈ e.W.toSubring) (eval_one_map e.W.subtype q)) (q.eval 1).2)) submoduleMatrix_6 subgroupMembership_4
     hγ ⟨hMulBound_43 _, hMulBound_43 _, hMulBound_43 _⟩ (by rw [← hAddEqMul_4, add_comm, hAddEqMul_4]) ⟨g1, k1Impl, k2Impl⟩ m₀ mk measurableGtMvPolynomial u4 gLePow ⟨⟨_, rfl⟩, ⟨_, rfl⟩, wittVector, v3⟩ subalgebraInProof_4 E1Impl (Units.ext E2) primrecGtUnpair v2 u1 v1
-    (derivationSubmoduleIdentity (p := p) (H := e.H) (μ := e.μ) (MvPowerSeries.C : e.W →+* SubmoduleSystemMatrixCondition 1 e.W))
+    (derivationSubmoduleIdentity (p := p) (H := e.H) (μ := e.μ) (MvPowerSeries.C : e.W →+* FinMvPowerSeries 1 e.W))
   refine ⟨G, G', _, ⟨_, _, γ₀, w, w', ?_, ⟨⟨w.2.1, w'.2.1⟩, up, commuteElimCard_2 hι hσ (derivationSubmoduleEqSubalgebra e) hγ (by simp) E1Impl⟩,
     ⟨_, α, α', β, β', rfl, q1Impl, q2Impl, q3Impl, q4Impl, q5, rfl⟩, q6, hSubmoduleIdentity_4⟩, fun i j => botIffIntermediateField.1 ((matrixGt_5 i j).mono ?_), fun i j => botIffIntermediateField.1 ((hSubmonoidIdentity i j).mono (by omega))⟩
   · rw [hγ, mul_smul_comm, ← Units.val_mul, _root_.mul_inv_rev, mul_inv_cancel_left, inv_inv]

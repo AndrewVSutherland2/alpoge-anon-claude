@@ -134,27 +134,27 @@ private lemma mulBoundInProof_487 {F : Type} [Field F] [NumberField F] (ω : Log
   unfold LogForms.logHeightFinrank_6
   nlinarith [mul_le_mul_of_nonneg_right e₁ hh, mul_le_mul_of_nonneg_right e₂ hA, mul_le_mul_of_nonneg_right e₃ hB]
 
-private lemma normLeEval {G G' : ℕ → ℕ} (hJImpl : ClosedConditionDimCondition 1 G G') (d : ℕ) :
+private lemma normLeEval {G G' : ℕ → ℕ} (hJImpl : JumpLift 1 G G') (d : ℕ) :
     G^[4] g ≤ G' g ∧ 2 * (g + 1) ≤ G^[3] g + 1 ∧ 2 * G (G^[3] g) ≤ G' g ∧
       2 * G (G^[3] g + d) ≤ G' (g + d) := by
   have hG := hJImpl.1
   have hj : ∀ b, jump G b ≤ G' b := fun b => by simpa using hJImpl.2 b
   have lamTop : ∀ b n, n ≤ 6 → G^[n] b ≤ G' b := fun b n hn =>
     (hG.powLeJump_2 (le_trans (by linarith [hG.powBoundInProof_7 b])
-      (hG.powLeSize (by norm_num : 2 ≤ 99) le_rfl))).trans (hj b)
+      (hG.iterate_mono (by norm_num : 2 ≤ 99) le_rfl))).trans (hj b)
   refine ⟨lamTop g 4 (by norm_num), ?_, ?_, ?_⟩
-  · have h1 : g + 1 ≤ G^[1] g := by rw [Function.iterate_one]; exact hG.valuationStrictBound_2 g
-    have h2 : g + 1 + (g + 1) ≤ G^[2] g := hG.add_memInProof h1 h1
-    have h3 : G^[2] g ≤ G^[3] g := hG.powLeSize (by norm_num) le_rfl
+  · have h1 : g + 1 ≤ G^[1] g := by rw [Function.iterate_one]; exact hG.lt_apply g
+    have h2 : g + 1 + (g + 1) ≤ G^[2] g := hG.add_le_iterate_succ h1 h1
+    have h3 : G^[2] g ≤ G^[3] g := hG.iterate_mono (by norm_num) le_rfl
     omega
   · show 2 * G^[4] g ≤ G' g
-    have h2 : 2 ≤ G^[4] g := le_trans (by omega) (hG.addLeMax 4 g)
-    exact (hG.mulLeMax h2 le_rfl : 2 * G^[4] g ≤ G^[5] g).trans (lamTop g 5 (by norm_num))
-  · have ha : G^[3] g ≤ G^[3] (g + d) := hG.powLeSize le_rfl (Nat.le_add_right g d)
-    have hb : d ≤ G^[3] (g + d) := le_trans (Nat.le_add_left d g) (hG.bLePow 3 _)
-    have hd : G (G^[3] g + d) ≤ G^[5] (g + d) := hG.powBoundInProof_4 (hG.add_memInProof ha hb)
-    have h2 : 2 ≤ G^[5] (g + d) := le_trans (by omega) (hG.addLeMax 5 _)
-    exact (hG.mulLeMax h2 hd : 2 * G (G^[3] g + d) ≤ G^[6] (g + d)).trans (lamTop _ 6 (by norm_num))
+    have h2 : 2 ≤ G^[4] g := le_trans (by omega) (hG.add_le_iterate 4 g)
+    exact (hG.mul_le_iterate_succ h2 le_rfl : 2 * G^[4] g ≤ G^[5] g).trans (lamTop g 5 (by norm_num))
+  · have ha : G^[3] g ≤ G^[3] (g + d) := hG.iterate_mono le_rfl (Nat.le_add_right g d)
+    have hb : d ≤ G^[3] (g + d) := le_trans (Nat.le_add_left d g) (hG.le_iterate 3 _)
+    have hd : G (G^[3] g + d) ≤ G^[5] (g + d) := hG.powBoundInProof_4 (hG.add_le_iterate_succ ha hb)
+    have h2 : 2 ≤ G^[5] (g + d) := le_trans (by omega) (hG.add_le_iterate 5 _)
+    exact (hG.mul_le_iterate_succ h2 hd : 2 * G (G^[3] g + d) ≤ G^[6] (g + d)).trans (lamTop _ 6 (by norm_num))
 
 end GConditionCondition_6
 
@@ -162,7 +162,7 @@ open GConditionCondition_6 in
 theorem hderivLiftValuationCondition : GConditionCondition_6 := by
   classical
   intro G G' hJImpl hT hderivLift hCompInProof_16 g γ k _ _ _ c r ι ρ hρ ω K _ _ _ o ξ Φ U T hΦ b hb hValueNeZero_22 s hs hs0 hradImpl F _ _ z hz V hV
-  have hG : ValuationCondition G := hJImpl.1
+  have hG : IsGrowthFunction G := hJImpl.1
   obtain ⟨frameInProof_8, hB1, hB2, frameInProof_3⟩ := normLeEval (g := g) hJImpl (finrank ℚ F)
   set x : Fin (r + 1) → K := fun l => ξ l / ξ b
   set f : K := aeval x s
@@ -170,7 +170,7 @@ theorem hderivLiftValuationCondition : GConditionCondition_6 := by
   let E : FieldCharZeroCharZeroQuotData := AlgebraMapCondition_3.depIndep hΦ
   have phiInProof_4 : SizeCalculus.AlgOfSizeNatAbsCondition G := hT.1.1
   have ofSymmApply : SizeCalculus.DerivationFamCondition G := hT.1.2.2.2.2.2.2.2.1
-  have hle : ∀ {i j : ℕ}, i ≤ j → G^[i] g ≤ G^[j] g := fun h => hG.powLeSize h le_rfl
+  have hle : ∀ {i j : ℕ}, i ≤ j → G^[i] g ≤ G^[j] g := fun h => hG.iterate_mono h le_rfl
   have hf2 : AlgOfSize (G^[2] g) y f := AlgebraMapCondition_3.algOfSizeAeval hT hG hΦ hValueNeZero_22 hs
   have h0 : AlgOfSize (G g) y 0 := by
     have h := (phiInProof_4 E g (ξ b) (ξ b) (hΦ.2.2.2.2.2.2 b).1 (hΦ.2.2.2.2.2.2 b).1).2.2.2.2.2 0 (by simp)
@@ -178,7 +178,7 @@ theorem hderivLiftValuationCondition : GConditionCondition_6 := by
     exact h
   have finInfLeD : ∀ i, E.FamImpl (G^[2] g) (fun j => ((Φ.D i).restrictScalars ℚ) (E.y j)) := fun i => by
     have hc := cardBound_42 hΦ
-    have hg2 : g ≤ G^[2] g := hG.bLePow 2 g
+    have hg2 : g ≤ G^[2] g := hG.le_iterate 2 g
     refine ⟨hc.trans hg2, hc.trans hg2, fun j => ?_⟩
     rcases j with j | t
     · change AlgOfSize _ y (Φ.D i (algebraMap k K (c j)))
@@ -218,11 +218,11 @@ theorem hderivLiftValuationCondition : GConditionCondition_6 := by
     cases j with
     | none => exact AlgebraMapCondition_3.algOfSize (hle (by norm_num)) hf2
     | some i => exact hDf i
-  have castAddCard : Φ.GenCardCondition (G^[3] g) c U T := monoHp hΦ (hG.bLePow 3 g)
+  have castAddCard : Φ.GenCardCondition (G^[3] g) c U T := monoHp hΦ (hG.le_iterate 3 g)
   have hz1Impl : TendstoHeightPushCondition (G (G^[3] g)) y z := fun a ha => hz a (AlgebraMapCondition_3.algOfSize frameInProof_8 ha)
   have hcard : Fintype.card (Option (Fin Φ.n)) ≤ G^[3] g := by
     rw [Fintype.card_option, Fintype.card_fin]
-    exact (addLeG_4 hΦ).trans (hG.bLePow 3 g)
+    exact (addLeG_4 hΦ).trans (hG.le_iterate 3 g)
   have h₁ := hCompInProof_16 (G^[3] g) γ k c r ι ρ hρ ω K o ξ Φ U T castAddCard b hb hValueNeZero_22 (Option (Fin Φ.n)) τ hcard tendstoAtTop_25 hcodim
     F z hz1Impl V hV
   have h₂ := hderivLift (G^[3] g) γ k c r ι ρ hρ ω K o ξ Φ U T castAddCard F z hz1Impl

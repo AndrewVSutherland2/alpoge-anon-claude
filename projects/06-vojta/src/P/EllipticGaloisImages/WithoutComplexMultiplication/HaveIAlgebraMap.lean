@@ -31,7 +31,7 @@ theorem idealNeZero {p : ℕ} (hp : 37 ≤ p) {q : ℝ} (q1Impl : 1 ≤ q) (qp :
 
 theorem haveIAlgebraMap (hW : NumberFieldHeightOneSpectrum_7) (hE : Ext) (hC : ClosedConditionDimCondition_2) (hI : FrameSubringCondition) (Φ : polynomialInProof_2) (hR : SubalgebraInsertCondition_2) (hG : ComputableFactorialCondition) : mvPolynomialMatrix := by
   intro p _ K _ _ ι τ φ j hp hj S ce
-  obtain ⟨T, _, Q, U, gam_2, hU, evalEqFderiv, hm⟩ := injOnDistinct hE hC hI hp hj S ce
+  obtain ⟨T, _, Q, U, gam_2, hU, argumentInProof_463, hm⟩ := injOnDistinct hE hC hI hp hj S ce
   obtain ⟨q1Impl, q2Impl, q3Impl⟩ := mulIdentityIdentity_2 φ
   have qp : mulIdentity_5 φ ^ 2 ≤ p := by rw [q3Impl]; exact pow_le_pow_right₀ q1Impl (by split_ifs <;> simp)
   have p0 := (Fact.out : p.Prime).pos
@@ -103,7 +103,7 @@ theorem haveIAlgebraMap (hW : NumberFieldHeightOneSpectrum_7) (hE : Ext) (hC : C
       (vAddRingChar w : ℝ) ≤ ∑ t, ∑ R ∈ s t, (lo y (U t) τ R.τ * k R : ℝ)) := fun w => by
     refine (em' _).elim (fun h => ⟨fun _ => ∅, 0, fun t => by simp [SubringLamCondition], fun z => absurd z h⟩) fun ⟨a, b, c, d⟩ => ?_
     obtain ⟨m1, prodEqMul, maxLeMaxRightMap, modelInProof⟩ := endInProof_4 _ a
-    obtain ⟨t, s, k, ok, le⟩ := surjectiveIffValuation hW hE hC Φ hp complexInProof_27 S.cm ((hf j).trans hj) hj' evalEqFderiv w modelInProof (hEImpl _ prodEqMul m1).1 tendstoGtAtTop r1 r2
+    obtain ⟨t, s, k, ok, le⟩ := surjectiveIffValuation hW hE hC Φ hp complexInProof_27 S.cm ((hf j).trans hj) hj' argumentInProof_463 w modelInProof (hEImpl _ prodEqMul m1).1 tendstoGtAtTop r1 r2
       (addBound _ ⟨maxLeMaxRightMap, m1⟩) (hEImpl _ prodEqMul m1).2 b c d
     refine ⟨Function.update (fun _ => ∅) t s, k, fun t' => ⟨?_, fun z => absurd a z⟩, fun _ => le.trans
       (le_of_eq_of_le ?_ (single_le_sum (fun _ _ => by positivity) (mem_univ t)))⟩

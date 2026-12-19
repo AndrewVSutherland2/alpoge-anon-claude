@@ -6,7 +6,7 @@ noncomputable section
 namespace SymplecticEmbeddingZilberPink
 open Matrix Complex SubdomainZilberPink SubdomainZilberPink.ColIdentityBallData
 open SiegelModularVarieties (Pt matrixSymplecticGroup submoduleAddSubmonoid Lie arithmeticActionImpl den OfRealFromRowsCondition existsSurjectiveMapRingHom pNeEval ofRealIdentity toR derivationInProof IntegralIdentityLogCondition minpolyIdentity)
-open PureShimura (LieLattice ad isKillingDistinct pts hermitianDomain complexDimension FrameMatrix IsFrame ArithmeticActionCondition_2 DimCondition)
+open PureShimura (LieLattice ad killingMatrix periodPoints hermitianDomain complexDimension FrameMatrix IsFrame IsAut Arithmetic)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g : ℕ}
 
@@ -63,33 +63,33 @@ def subringMvPolynomial_3 (τ : Pt g) (x : Fin n → ℝ) : Prop := τ ∈ exist
 def ClosedAppSubAppData {Γ : Subgroup (GL (Fin n) ℤ)} (a : Γ → Pt g → Pt g) : Prop := ∀ γ τ x, c.subringMvPolynomial_3 τ x → c.subringMvPolynomial_3 (a γ τ) (PureShimura.arithmeticAction γ.1 x)
 end UniformlyEncardCondition
 def ForAllDataInProof (P : ∀ {g n m : ℕ} {L : LieLattice n} {J₀ : Fin n → ℝ}, UniformlyEncardCondition L J₀ g m → Prop) : Prop :=
-  ∀ g n m (L : LieLattice n) J₀ (c : UniformlyEncardCondition L J₀ g m), J₀ ∈ pts L → P c
+  ∀ g n m (L : LieLattice n) J₀ (c : UniformlyEncardCondition L J₀ g m), J₀ ∈ periodPoints L → P c
 
-def NumberFieldMulVecCondition : Prop := ForAllDataInProof fun {_ n m L J₀} c => IntegralIdentityLogCondition c.prodMemF c.τ₀ ∧ c.subringMvPolynomial_3 c.τ₀ J₀ ∧ complexDimension L J₀ = minpolyIdentity c.prodMemF c.τ₀ ∧ (isKillingDistinct L ℚ).det ≠ 0 ∧
+def NumberFieldMulVecCondition : Prop := ForAllDataInProof fun {_ n m L J₀} c => IntegralIdentityLogCondition c.prodMemF c.τ₀ ∧ c.subringMvPolynomial_3 c.τ₀ J₀ ∧ complexDimension L J₀ = minpolyIdentity c.prodMemF c.τ₀ ∧ (killingMatrix L ℚ).det ≠ 0 ∧
   (∀ A, A ∈ c.prodMemF ↔ ∃ (x : Fin n → ℚ) (y : Fin m → ℚ), A = c.matrixZMod ℚ x + ∑ k, y k • c.z k) ∧
   ∀ (R : Type) [Field R] [CharZero R], Function.Injective (c.matrixZMod R) ∧ Function.Injective (ad L R) ∧ ∀ x y,
     c.matrixZMod R (ad L R x *ᵥ y) = c.matrixZMod R x * c.matrixZMod R y - c.matrixZMod R y * c.matrixZMod R x ∧
     ad L R (ad L R x *ᵥ y) = ad L R x * ad L R y - ad L R y * ad L R x ∧
-    x ⬝ᵥ isKillingDistinct L R *ᵥ y = (ad L R x * ad L R y).trace ∧ (ad L R x)ᵀ * isKillingDistinct L R + isKillingDistinct L R * ad L R x = 0
+    x ⬝ᵥ killingMatrix L R *ᵥ y = (ad L R x * ad L R y).trace ∧ (ad L R x)ᵀ * killingMatrix L R + killingMatrix L R * ad L R x = 0
 def FamIsAlgClosedCondition : Prop := ForAllDataInProof fun {_ _ _ L J₀} c => ∀ τ ∈ existsSurjectiveMapRingHom c.prodMemF, ∃ x ∈ hermitianDomain L J₀, c.subringMvPolynomial_3 τ x
 def ForAllDataFrameCondition_2 : Prop := ForAllDataInProof fun {_ _ _ L J₀} c => ∀ x ∈ hermitianDomain L J₀, ∃ τ, c.subringMvPolynomial_3 τ x
 def MatrixIsHomogeneousCondition : Prop := ForAllDataInProof fun {g _ _ L J₀} c => ∃ (B : Pt g → FrameMatrix L J₀) (T : FrameMatrix L J₀ → Fin g → Fin g → ℂ) (d : FrameMatrix L J₀ → ℂ),
   (∀ p q, OpensDifferentiableAtToMulData (existsSurjectiveMapRingHom c.prodMemF) fun τ => B τ p q) ∧ AnalyticOn ℂ T {F | ∃ x, IsFrame L J₀ x F} ∧
   AnalyticOn ℂ d {F | ∃ x, IsFrame L J₀ x F} ∧ ∀ τ x, c.subringMvPolynomial_3 τ x → IsFrame L J₀ x (B τ) ∧
-    (of (B c.τ₀))ᴴ * isKillingDistinct L ℂ * of (B τ) = (of (B c.τ₀))ᴴ * isKillingDistinct L ℂ * of (B c.τ₀) ∧
+    (of (B c.τ₀))ᴴ * killingMatrix L ℂ * of (B τ) = (of (B c.τ₀))ᴴ * killingMatrix L ℂ * of (B c.τ₀) ∧
     ∀ F, IsFrame L J₀ x F → of (T F) = τ ∧ ∃ u : Matrix _ _ ℂ, u.det ≠ 0 ∧ of F = of (B τ) * u ∧ d F = u.det
 def ForAllDataFrameCondition : Prop := ForAllDataInProof fun {g _ _ L J₀} c => ∀ B : Pt g → FrameMatrix L J₀, (∀ τ x, c.subringMvPolynomial_3 τ x → IsFrame L J₀ x (B τ) ∧
-    (of (B c.τ₀))ᴴ * isKillingDistinct L ℂ * of (B τ) = (of (B c.τ₀))ᴴ * isKillingDistinct L ℂ * of (B c.τ₀)) →
-  ArithmeticSubmoduleMatrixCarrier c.prodMemF fun τ => ‖((of (B τ))ᴴ * isKillingDistinct L ℂ * of (B τ)).det‖
+    (of (B c.τ₀))ᴴ * killingMatrix L ℂ * of (B τ) = (of (B c.τ₀))ᴴ * killingMatrix L ℂ * of (B c.τ₀)) →
+  ArithmeticSubmoduleMatrixCarrier c.prodMemF fun τ => ‖((of (B τ))ᴴ * killingMatrix L ℂ * of (B τ)).det‖
 def ForAllDataSubgroupCondition_2 : Prop := ForAllDataInProof fun {g n _ L J₀} c => ∀ (Γ : Subgroup (GL (Fin n) ℤ)) (a : Γ → Pt g → Pt g),
-  (∀ γ ∈ Γ, ArithmeticActionCondition_2 L J₀ γ) → c.ClosedAppSubAppData a → mvPolynomialInProof_6 c.prodMemF a ∧ {γ | ∀ τ ∈ existsSurjectiveMapRingHom c.prodMemF, a γ τ = τ}.Finite
+  (∀ γ ∈ Γ, IsAut L J₀ γ) → c.ClosedAppSubAppData a → mvPolynomialInProof_6 c.prodMemF a ∧ {γ | ∀ τ ∈ existsSurjectiveMapRingHom c.prodMemF, a γ τ = τ}.Finite
 def SubringSpanCondition : Prop := ForAllDataInProof fun {g n _ L J₀} c => ∀ (Γ : Subgroup (GL (Fin n) ℤ)) (a : Γ → Pt g → Pt g),
-  DimCondition L J₀ Γ → c.ClosedAppSubAppData a → MvPolynomialIsHomogeneousCondition_2 c.prodMemF a
+  Arithmetic L J₀ Γ → c.ClosedAppSubAppData a → MvPolynomialIsHomogeneousCondition_2 c.prodMemF a
 def UniformBoundsIsTranscendenceBasis : Prop := ForAllDataInProof fun {g n _ L J₀} c => (∀ U : Submodule ℚ (Fin n → ℚ), (∀ x ∈ U, ∀ y ∈ U, ad L ℚ x *ᵥ y ∈ U) →
-    ∃ 𝔨 ≤ c.prodMemF, ∀ τ x, c.subringMvPolynomial_3 τ x → (τ ∈ existsSurjectiveMapRingHom 𝔨 ↔ x ∈ PureShimura.existsSurjectiveMapRingHom L J₀ U)) ∧
+    ∃ 𝔨 ≤ c.prodMemF, ∀ τ x, c.subringMvPolynomial_3 τ x → (τ ∈ existsSurjectiveMapRingHom 𝔨 ↔ x ∈ PureShimura.domain L J₀ U)) ∧
   (∀ 𝔨 ≤ c.prodMemF, (existsSurjectiveMapRingHom 𝔨).Nonempty → ∃ U : Submodule ℚ (Fin n → ℚ), (∀ x ∈ U, ∀ y ∈ U, ad L ℚ x *ᵥ y ∈ U) ∧
-    ∀ τ x, c.subringMvPolynomial_3 τ x → (τ ∈ existsSurjectiveMapRingHom 𝔨 ↔ x ∈ PureShimura.existsSurjectiveMapRingHom L J₀ U)) ∧
-  ∀ γ, ArithmeticActionCondition_2 L J₀ γ → ∃ (φ : c.prodMemF ≃ₗ⁅ℚ⁆ c.prodMemF) (ψ : matrixSymplecticGroup g ℝ →ₗ[ℝ] matrixSymplecticGroup g ℝ), (∀ A : c.prodMemF, ψ (toR A.1) = toR (φ A).1) ∧
+    ∀ τ x, c.subringMvPolynomial_3 τ x → (τ ∈ existsSurjectiveMapRingHom 𝔨 ↔ x ∈ PureShimura.domain L J₀ U)) ∧
+  ∀ γ, IsAut L J₀ γ → ∃ (φ : c.prodMemF ≃ₗ⁅ℚ⁆ c.prodMemF) (ψ : matrixSymplecticGroup g ℝ →ₗ[ℝ] matrixSymplecticGroup g ℝ), (∀ A : c.prodMemF, ψ (toR A.1) = toR (φ A).1) ∧
     ∀ x, c.matrixInProof_73 (PureShimura.arithmeticAction γ x) = ψ (c.matrixInProof_73 x)
 def AnalyticOnCondition : Prop := IsOpenDifferentiableOnCondition_2 → CoeffConditionUniformPointsCondition → NumberFieldMulVecCondition → FamIsAlgClosedCondition → ForAllDataFrameCondition_2 → MatrixIsHomogeneousCondition → ForAllDataFrameCondition → ForAllDataSubgroupCondition_2 → SubringSpanCondition → UniformBoundsIsTranscendenceBasis → SubgroupFormsCondition
 

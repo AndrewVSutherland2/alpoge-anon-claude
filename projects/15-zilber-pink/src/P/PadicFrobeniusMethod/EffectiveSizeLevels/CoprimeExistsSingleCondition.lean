@@ -1,4 +1,4 @@
-import P.PadicFrobeniusMethod.FrobeniusDeformations.RelativeInequalityAt
+import P.PadicFrobeniusMethod.FrobeniusDeformations.LinksAtLevel
 
 set_option autoImplicit false
 noncomputable section

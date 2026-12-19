@@ -64,13 +64,13 @@ end Plane
 
 namespace CardSubMembershipCondition
 variable (d : CardSubMembershipCondition ζ κ j E)
-def prodIdentity_5 (β : σ) (z : ZMod (p ^ (j β + 1))) : MatrixZModCondition W.M := ((d.b.X β).finsuppEqAdd z).map (d.b.logLeNatAbs β)
-def uEqToLex (β : σ) : MatrixZModCondition W.M := MatrixZModCondition.map (d.b.logLeNatAbs β) ⟨_, _, submoduleSubfield_44 (d.b.X β)⟩
+def prodIdentity_5 (β : σ) (z : ZMod (p ^ (j β + 1))) : OppositeFiltrationPair W.M := ((d.b.X β).finsuppEqAdd z).map (d.b.logLeNatAbs β)
+def uEqToLex (β : σ) : OppositeFiltrationPair W.M := OppositeFiltrationPair.map (d.b.logLeNatAbs β) ⟨_, _, submoduleSubfield_44 (d.b.X β)⟩
 structure ZIdentityComapBoundClipData (C : MeasurableSpaceMeasureFinCellData (subringInProof σ) (W.M.Sub Unit)) : Prop where
   hCellEqProdIdentity : ∀ β a, C.cell {ω | a ≤ (ω β).1} = (d.prodIdentity_5 β 0).up.step a
-  hCellEqProdIdentity_2 : ∀ β a, C.cell {ω | a ≤ -(ω β).1} = (d.prodIdentity_5 β 0).totalDegreeIffEval.step a
+  hCellEqProdIdentity_2 : ∀ β a, C.cell {ω | a ≤ -(ω β).1} = (d.prodIdentity_5 β 0).down.step a
   hCellEqStep : ∀ β a, C.cell {ω | a ≤ (ω β).2} = (d.uEqToLex β).up.step a
-  hCellEqStep_2 : ∀ β a, C.cell {ω | a ≤ -(ω β).2} = (d.uEqToLex β).totalDegreeIffEval.step a
+  hCellEqStep_2 : ∀ β a, C.cell {ω | a ≤ -(ω β).2} = (d.uEqToLex β).down.step a
   comapBound : ∀ S, (∀ β, (d.prodIdentity_5 β 0).MeasurableSetCellCondition S ∧ (d.uEqToLex β).MeasurableSetCellCondition S) → C.MeasurableSetCellCondition S
 
 private abbrev Z (β : σ) (N : subringInProof_5 p (j β)) : W.M.F := isHomogeneousInProof (d.b.logLeNatAbs β) ((d.b.X β).ζ N)
@@ -81,11 +81,11 @@ private theorem prodIdentityEqSpan (β : σ) (w : ZMod (p ^ (j β + 1))) :
   rw [SubfieldActSubgroupZModModulesData.algebraMapEqFinrank, addEqSpan]
 private theorem prodIdentityEqSpan_2 (β : σ) : (d.prodIdentity_5 β 0).up = d.Z β (.span _ {basisVec 0}) := by
   simp [prodIdentityEqSpan]
-private theorem prodIdentityIdentity_3 (β : σ) (w : ZMod (p ^ (j β + 1))) : (d.prodIdentity_5 β w).totalDegreeIffEval = d.Z β (hyp 1 0) := rfl
+private theorem prodIdentityIdentity_3 (β : σ) (w : ZMod (p ^ (j β + 1))) : (d.prodIdentity_5 β w).down = d.Z β (hyp 1 0) := rfl
 private theorem spanIdentity_116 (β : σ) : (d.uEqToLex β).up = d.Z β (.span _ {basisVec 1}) := by
   change isHomogeneousInProof (d.b.logLeNatAbs β) ((d.b.X β).ζ (isHomogeneousMemAlgebraMap (basisVec 1) (j β + 1))) = _
   rw [addEqSpan]
-private theorem zetaEq (β : σ) : (d.uEqToLex β).totalDegreeIffEval = d.Z β (hyp 1 1) := rfl
+private theorem zetaEq (β : σ) : (d.uEqToLex β).down = d.Z β (hyp 1 1) := rfl
 private theorem coneMatrixIdentity {β : σ} {A A' N : subringInProof_5 p (j β)} (o : L2Filtration.IsOpposite ((d.b.X β).ζ A) ((d.b.X β).ζ A'))
     (h : L2Filtration.PairingsCancelOnSteps ((d.b.X β).ζ A) ((d.b.X β).ζ A') ((d.b.X β).ζ N)) :
     L2Filtration.PairingsCancelOnSteps (d.Z β A) (d.Z β A') (d.Z β N) := by
@@ -99,13 +99,13 @@ private theorem supportIdentityHA {β β' : σ} (ne : β ≠ β') {A A' : subrin
   rw [matrixIdentity, d.b.supportIdentity β β' A N ne hA hN, matrixIdentity, d.b.supportIdentity β β' A' N ne hA' hN, add_zero]
 private theorem prodIdentity_62 {β β' : σ} (ne : β ≠ β') (w : ZMod (p ^ (j β + 1)))
     {N : subringInProof_5 p (j β')} (hN : ModulesCondition N) :
-    (d.prodIdentity_5 β w).DifferentiableOnIccCondition (d.Z β' N) := by
-  exact d.supportIdentityHA ne (spanSubring _) (subringInProof_294 0) hN (d.prodIdentity_5 β w).topInProof
+    (d.prodIdentity_5 β w).PairingsCancelOnSteps (d.Z β' N) := by
+  exact d.supportIdentityHA ne (spanSubring _) (subringInProof_294 0) hN (d.prodIdentity_5 β w).isOpposite
 private theorem prodIdentity_63 (β : σ) (w : ZMod (p ^ (j β + 1))) {N : subringInProof_5 p (j β)} (hN : ModulesCondition N)
-    (e : N ≤ hyp 1 0 ∨ basisVec 0 + w • basisVec 1 ∈ N) : (d.prodIdentity_5 β w).DifferentiableOnIccCondition (d.Z β N) := by
+    (e : N ≤ hyp 1 0 ∨ basisVec 0 + w • basisVec 1 ∈ N) : (d.prodIdentity_5 β w).PairingsCancelOnSteps (d.Z β N) := by
   have c := isComplSpan_2 w
   have hZImpl := (d.b.X β).bGt.toSubfieldSubringMassModulesData
-  change L2Filtration.PairingsCancelOnSteps (d.prodIdentity_5 β w).up (d.prodIdentity_5 β w).totalDegreeIffEval _
+  change L2Filtration.PairingsCancelOnSteps (d.prodIdentity_5 β w).up (d.prodIdentity_5 β w).down _
   rw [prodIdentityEqSpan, prodIdentityIdentity_3]
   refine d.coneMatrixIdentity (hZImpl.topInProof (spanSubring _) (subringInProof_294 0) c) ?_
   exact e.elim (fun e => hZImpl.comapBoundHA (Submodule.fg_span_singleton _) (filterUpwardsEventuallyNeAtTop 1 0) c hN (.inr e))
@@ -126,13 +126,13 @@ theorem cellIff : ∃ C, d.ZIdentityComapBoundClipData C := by
   obtain ⟨C₀, coord, comapBound⟩ := d.specIdentity_2.cellIff
   let π : (σ × Bool → ℝ) → subringInProof σ := fun q β => (q (β, false), q (β, true))
   have hπ : Measurable π := measurable_pi_iff.2 fun β => by fun_prop
-  refine ⟨C₀.comapSubmodule π hπ, fun β a => ?_, fun β a => (coord (β, false) a).2, fun β a => ?_,
+  refine ⟨C₀.map π hπ, fun β a => ?_, fun β a => (coord (β, false) a).2, fun β a => ?_,
     fun β a => (coord (β, true) a).2, fun S hS E hE => comapBound S (fun ⟨β, b⟩ => ?_) _ (hπ hE)⟩
   · rw [prodIdentityEqSpan_2]; exact (coord (β, false) a).1
   · rw [spanIdentity_116]; exact (coord (β, true) a).1
   · cases b
-    exacts [by simpa [MatrixZModCondition.MeasurableSetCellCondition, prodIdentityEqSpan_2, prodIdentityIdentity_3] using (hS β).1,
-      by simpa [MatrixZModCondition.MeasurableSetCellCondition, spanIdentity_116, zetaEq] using (hS β).2]
+    exacts [by simpa [OppositeFiltrationPair.MeasurableSetCellCondition, prodIdentityEqSpan_2, prodIdentityIdentity_3] using (hS β).1,
+      by simpa [OppositeFiltrationPair.MeasurableSetCellCondition, spanIdentity_116, zetaEq] using (hS β).2]
 def C : MeasurableSpaceMeasureFinCellData (subringInProof σ) (W.M.Sub Unit) := d.cellIff.choose
 theorem cellIff_2 : d.ZIdentityComapBoundClipData d.C := d.cellIff.choose_spec
 include d in
@@ -204,14 +204,14 @@ private theorem originSum (z : σ → ℤ) {P : (σ → ℝ≥0) → (σ → ℝ
         using add _ _ _ _ _ _ (left β (s β)) (right β (t β))
   simpa [Prod.fst_sum, Prod.snd_sum, Finset.univ_sum_single] using k
 theorem lamInProof_4 (β : σ) (w : ZMod (p ^ (j β + 1))) (z : σ → ℤ) {s t : σ → ℝ≥0} (hs : s β = 0) :
-    (d.prodIdentity_5 β w).DifferentiableOnIccCondition (fractionRingSubring ζ j E z s t) := by
-  have o := (d.prodIdentity_5 β w).topInProof
+    (d.prodIdentity_5 β w).PairingsCancelOnSteps (fractionRingSubring ζ j E z s t) := by
+  have o := (d.prodIdentity_5 β w).isOpposite
   refine (o.sEqStep _).2 (d.originSum z
-    (P := fun s t y => s β = 0 → RadialMetricAction.IdealIndRenameBindData (d.prodIdentity_5 β w).up (d.prodIdentity_5 β w).totalDegreeIffEval y)
+    (P := fun s t y => s β = 0 → RadialMetricAction.ConePairingsCancelAt (d.prodIdentity_5 β w).up (d.prodIdentity_5 β w).down y)
     (fun _ => evalIff_2 _ _) (fun s t y s' t' y' h h' e => ?_) (fun β' c e => ?_)
     (fun β' c _ => .smul ?_ c) s t hs)
   · have e' : s β + s' β = 0 := e
-    exact RadialMetricAction.IdealIndRenameBindData.box o (h (add_eq_zero.1 e').1) (h' (add_eq_zero.1 e').2)
+    exact RadialMetricAction.ConePairingsCancelAt.box o (h (add_eq_zero.1 e').1) (h' (add_eq_zero.1 e').2)
   · rcases eq_or_ne β β' with rfl | ne
     · simp only [Pi.single_eq_same] at e; subst e; simpa using evalIff_2 _ _
     · exact .smul ((o.sEqStep _).1 (d.prodIdentity_62 ne w (spanSubring _))) c
@@ -222,14 +222,14 @@ theorem lamInProof_4 (β : σ) (w : ZMod (p ^ (j β + 1))) (z : σ → ℤ) {s t
         (.inl ((Submodule.span_singleton_le_iff_mem _ _).2 (submoduleSubfieldMemSubring_2 one_ne_zero)))
     · exact d.prodIdentity_62 ne w (spanSubring _)
 theorem prodIdentity_15 {β β' : σ} (h : β ≠ β') (w w') :
-    (d.prodIdentity_5 β w).DifferentiableOnIccCondition (d.prodIdentity_5 β' w').up ∧ (d.prodIdentity_5 β w).DifferentiableOnIccCondition (d.prodIdentity_5 β' w').totalDegreeIffEval := by
+    (d.prodIdentity_5 β w).PairingsCancelOnSteps (d.prodIdentity_5 β' w').up ∧ (d.prodIdentity_5 β w).PairingsCancelOnSteps (d.prodIdentity_5 β' w').down := by
   rw [prodIdentityEqSpan, prodIdentityIdentity_3]
   exact ⟨d.prodIdentity_62 h w (spanSubring _), d.prodIdentity_62 h w (subringInProof_294 0)⟩
 private theorem containsSpecialLinearIdentity : ∃ f g : σ → Lp ℝ 2 d.C.ν, ∀ β,
     ((f β =ᵐ[d.C.ν] fun ω => (ω β).1) ∧ d.C.subMembership (f β) = (d.prodIdentity_5 β 0).up ∧
-      d.C.subMembership (-f β) = (d.prodIdentity_5 β 0).totalDegreeIffEval) ∧
+      d.C.subMembership (-f β) = (d.prodIdentity_5 β 0).down) ∧
       (g β =ᵐ[d.C.ν] fun ω => (ω β).2) ∧ d.C.subMembership (g β) = (d.uEqToLex β).up ∧
-      d.C.subMembership (-g β) = (d.uEqToLex β).totalDegreeIffEval := by
+      d.C.subMembership (-g β) = (d.uEqToLex β).down := by
   have c := d.cellIff_2
   choose f hf using fun β => MeasurableSetIciMeasureRealComplTheory.fEqSubMembership d.C
     ((measurable_pi_apply β).fst) fun a => ⟨c.hCellEqProdIdentity β a, c.hCellEqProdIdentity_2 β a⟩
@@ -256,7 +256,7 @@ private theorem cellEqSpan (β : σ) (a : ℝ) :
           ((Submodule.span_singleton_le_iff_mem _ _).2 (submoduleSubfieldMemSubring_2 one_ne_zero)))]
 theorem prodIdentityCell (β : σ) (w : ZMod (p ^ (j β + 1))) {F : Set (σ → ℝ)} (hF : MeasurableSet F) :
     (d.prodIdentity_5 β w).MeasurableSetCellCondition (d.C.cell (morGt ⁻¹' F)) := by
-  refine (d.prodIdentity_5 β w).topInProof.botTop_2.cellMembership d.C measurableMorGt (fun β' a => ?_)
+  refine (d.prodIdentity_5 β w).isOpposite.botTop_2.cellMembership d.C measurableMorGt (fun β' a => ?_)
     (fun β' a => ?_) hF <;> simp only [d.cellEqSpan] <;> rcases eq_or_ne β β' with rfl | ne
   exacts [d.prodIdentity_63 β w ((spanSubring _).submoduleEqTop (spanSubring _)) (.inr
       (add_mem (Submodule.mem_sup_left (Submodule.mem_span_singleton_self _))

@@ -4,7 +4,7 @@ import P.PointedCurveHeights.DiscFormComparison.OrderCondition
 noncomputable section
 namespace Arithmetic.SmoothCurve.lamInProof
 open MilnorWood NumberField IntermediateField
-open GenusImpl (CoeffCondition_2 LowStepFtopData)
+open PointedCurveNormalForms (CoeffCondition_2 LowStepFtopData)
 open DiscFormComparison (OrderEncardCondition ExpAlgebraMapCondition)
 open DiscFormComparison.LinearIndepOnIffMemSpanImageIffTheory
 open LaurentSeries (derivative)
@@ -154,10 +154,10 @@ private lemma orderNonpos_5 {F : Type} [Field F] {A : Subalgebra F F⸨X⸩} (hA
     | add x y _ _ hx hy => intro v hvImpl; rw [add_mul]; exact V.add_mem (hx v hvImpl) (hy v hvImpl)
     | mul x y _ _ hx hy => intro v hvImpl; rw [mul_assoc]; exact hx _ (hy v hvImpl)
   have h3 : f ∈ V := by simpa using h2 _ (h1 1 A.one_mem)
-  by_cases rEqZero : f = 0
-  · simp [rEqZero]
+  by_cases argumentInProof_438 : f = 0
+  · simp [argumentInProof_438]
   obtain ⟨l, hl, rfl⟩ := (Finsupp.mem_span_image_iff_linearCombination ℂ).1 h3
-  have hNeInProof : l ≠ 0 := by rintro rfl; exact rEqZero (by simp)
+  have hNeInProof : l ≠ 0 := by rintro rfl; exact argumentInProof_438 (by simp)
   have hs : l.support.Nonempty := Finsupp.support_nonempty_iff.2 hNeInProof
   have hb : ∀ k ∈ l.support, Φ (orderConditionLeadingCoeff A k) ≠ 0 ∧ (Φ (orderConditionLeadingCoeff A k)).order = -k := fun k hk => by
     have hm := yNeOrder (coeffCondition_44 (hl hk))
@@ -169,12 +169,12 @@ theorem proCondition_2 : ProCondition_2 := by
   intro hG pull convergent clear rootIff g m M N hg
   obtain ⟨c, hc1, hc⟩ := rootIff (2 * g) m M N (by omega)
   refine ⟨c, hc1, ?_⟩
-  intro F K _ _ _ _ logHeightInProof_9 E _ _ j n pts σ ι μ s τ hτ hOrderDistinct hdisc fMembership primeFactorsInProof_6
+  intro F K _ _ _ _ logHeightInProof_9 E _ _ j n argumentInProof_498 σ ι μ s τ hτ hOrderDistinct hdisc fMembership primeFactorsInProof_6
   have hgen := ((hG.dimensionInProof_7 F K).1 _).2 ⟨logHeightInProof_9, rfl⟩
   obtain ⟨hA, -⟩ := hG.haveIPrime F K _ j hgen ⟨τ, hτ⟩
   obtain ⟨-, -, hfr⟩ := hG.cardLeDistBound F K _ j hgen ⟨τ, hτ⟩
   have hvImpl : ∀ x, (InfinitePlace.mk σ).1 x = ‖σ x‖ := fun x => InfinitePlace.apply σ x
-  obtain ⟨hModularFormIdentity, y, a, e, hHclearHdisc, hyWImpl, ha, hclear⟩ := clear F E g n m _ pts (InfinitePlace.mk σ).1 ι μ _ hdisc fMembership
+  obtain ⟨hModularFormIdentity, y, a, e, hHclearHdisc, hyWImpl, ha, hclear⟩ := clear F E g n m _ argumentInProof_498 (InfinitePlace.mk σ).1 ι μ _ hdisc fMembership
   obtain ⟨Ψ, J, y₀, z₀, hΨ, hchain, hvalImpl, pairInProof_27⟩ := pull F E g _ (InfinitePlace.mk σ).1 ι μ hg hOrderDistinct hModularFormIdentity
   obtain ⟨B, ev, hconv⟩ := existsArithmeticSmoothCurve convergent
   obtain ⟨hNormLeOne, hMulDistinct_3, hB⟩ := id hconv

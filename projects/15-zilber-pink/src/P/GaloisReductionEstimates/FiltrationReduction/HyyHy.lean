@@ -22,7 +22,7 @@ noncomputable section
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
 
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field
 
@@ -74,8 +74,8 @@ namespace NeZeroAlgebraicNumbersCurData
 
 variable {w : PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {c : ℕ} {σ₀ : Type} [Fintype σ₀] [DecidableEq σ₀]
   {carrierInProof_13 carrierInProof_14 : Type} [Fintype carrierInProof_13] [DecidableEq carrierInProof_13] [Fintype carrierInProof_14] [DecidableEq carrierInProof_14] {N : ℕ} [NeZero N]
-  {AlgebraicNumbersImpl : σ₀ ⊕ Unit → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)] {C : Type} [Fintype C] [DecidableEq C] {p : valuationSubringInProof L}
-  (D : NeZeroAlgebraicNumbersCurData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl C p)
+  {argumentInProof_130 : σ₀ ⊕ Unit → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)] {C : Type} [Fintype C] [DecidableEq C] {p : valuationSubringInProof L}
+  (D : NeZeroAlgebraicNumbersCurData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N argumentInProof_130 C p)
 
 def hyyHy (realInProof_3 : ℝ) : ℝ := D.cur.k * D.divisorsImage.matrixInProof_19 * (g.β * sc.T ^ 2) * (realInProof_3 + sc.T ^ (-8 : ℤ))
 
@@ -237,14 +237,14 @@ theorem hyyHyLeSubmonoidEnd {hyyHy : ℝ}
     (hOr : ∀ q, 2 * matrixInProof_92 sc g ≤ q → (w.res p).ValuationLamCondition D.cur.D.saturatedFiltration OnePoint.infty q ≤ hyyHy)
     (t : ℝ≥0) (ht : (t : ℝ) ≤ D.lo) :
     t * D.rangeIoiDivisorsImage - D.o - hyyHy / (D.cur.k * D.divisorsImage.matrixInProof_19) ≤ submonoidEnd.isIntegralToSubring OnePoint.infty (t • D.repEqZero D.Y) D.submonoidEndRes :=
-  ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.LoLeZpowOfNatTheory.curLeSubmonoidEnd D hOr t ht
+  ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.LoLeZpowOfNatTheory.curLeSubmonoidEnd D hOr t ht
 
 theorem distLeHyyHy {hyyHy : ℝ}
     (hOr : ∀ q, 2 * matrixInProof_92 sc g ≤ q → (w.res p).ValuationLamCondition D.cur.D.saturatedFiltration OnePoint.infty q ≤ hyyHy) (x : w.W.M.F)
     (hx : w.SubmoduleZModCondition sc (D.divisorsImage.a ∘ @Equiv.swap _ (Classical.decEq _) (none, D.divisorsImage.τ) (some (.inr ()), D.divisorsImage.τ))
       D.divisorsImage.V x) :
     dist (D.submonoidEndRes.ringHomBound OnePoint.infty) (w.resInProof p x) ≤ D.curInProof + √(2 * hyyHy / D.cur.k) / D.divisorsImage.matrixInProof_19 :=
-  ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.SqrtDivDecEqTheory.distLeCur D hOr x hx
+  ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.SqrtDivDecEqTheory.distLeCur D hOr x hx
 
 theorem resLeSubmonoidEnd {hyyHy : ℝ}
     (hOr : ∀ q, 2 * matrixInProof_92 sc g ≤ q → (w.res p).ValuationLamCondition D.cur.D.saturatedFiltration OnePoint.infty q ≤ hyyHy) (x : w.W.M.F)
@@ -253,8 +253,8 @@ theorem resLeSubmonoidEnd {hyyHy : ℝ}
     (t : ℝ≥0) (ht : (t : ℝ) ≤ D.divisorsImage.matrixInProof_19) :
     t * radius (w.resInProof p x) ^ 2 - t * (radius (w.resInProof p x) + 1) * sc.T ^ (-8 : ℤ) - t * hyyHy / (D.cur.k * D.divisorsImage.matrixInProof_19 ^ 2) ≤
       submonoidEnd.isIntegralToSubring OnePoint.infty (t • w.resInProof p x) D.submonoidEndRes :=
-  ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.AbsDistSubLeDecEqTheory.polynomialIdentityLeSubmonoidEnd_2 D hOr x hx t ht
+  ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.AbsDistSubLeDecEqTheory.polynomialIdentityLeSubmonoidEnd_2 D hOr x hx t ht
 
 end NeZeroAlgebraicNumbersCurData
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses

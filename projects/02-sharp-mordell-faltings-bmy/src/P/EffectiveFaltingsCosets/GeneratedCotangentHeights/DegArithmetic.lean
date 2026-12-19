@@ -37,7 +37,7 @@ end Helpers
 theorem degArithmetic : ArithmeticEffectiveFormCondition_10 := by
   classical
   intro G G' hJImpl logHeightInProof_12 arithmeticEffectiveForm_61 hLinearIndependentGt g k _ _ θ r carrierInProof_17 _ ρ deg hhom ω hω hD F _ _ _ z hz hNormIdentity_2 hns
-  have filterInProof_55 : Arithmetic.V.EffectiveForm.ValuationCondition G := hJImpl.1
+  have filterInProof_55 : Arithmetic.V.EffectiveForm.IsGrowthFunction G := hJImpl.1
   have hL : Arithmetic.V.EffectiveForm.SizeCalculus.ModelCondition G := logHeightInProof_12 G fun _ => le_rfl
   have valuationCondition_92 := hL.norm
   have hByIdentity_69 := hL.t2SpaceEqSource

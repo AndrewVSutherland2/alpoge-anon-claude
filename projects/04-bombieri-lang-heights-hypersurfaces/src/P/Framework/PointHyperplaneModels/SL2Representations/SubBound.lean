@@ -19,11 +19,11 @@ theorem OnePointTopPlaceData.stepBoundInProof_2 {L : OnePoint K → OneCoordFilt
     (hG : ∀ i : ℤ, G.oneLeFinrank i = (L (0 : K)).step (i / p ^ j) ∧ G.valuationStrictBound_2 i = (L OnePoint.infty).step (-(i / p ^ j)))
     (n : ℕ) (β : ℝ) :
     ((L (1 : K)).step β).subInProof_3 (G.instMulIdentityCard (stabInProof_2 K (-1) (-1) n)) ≤ (L (1 : K)).step (β - n / p ^ j) := by
-  have topInProof : L2Filtration.IsOpposite (L (0 : K)) (L OnePoint.infty) :=
+  have argumentInProof_516 : L2Filtration.IsOpposite (L (0 : K)) (L OnePoint.infty) :=
     SubAddChooseEqTheory.zModEqOnePoint (K := K) p ▸ hL.topInProof (0 : ZMod p) OnePoint.infty (OnePoint.coe_ne_infty _)
   have ha₀ : ∀ a, (L (0 : K)).rankMeasure {a} = 0 := SubAddChooseEqTheory.zModEqOnePoint (K := K) p ▸ ha (0 : ZMod p)
   let S : SubAddChooseEqTheory.SubringGenEvalCanData M := ⟨L (0 : K), L OnePoint.infty, L (1 : K), G, 1 / p ^ j,
-    fun a => FiniteMassSubmoduleSystem.isComplStep topInProof (ha₀ a), fun i => by rw [(hG i).1, mul_one_div],
+    fun a => FiniteMassSubmoduleSystem.isComplStep argumentInProof_516 (ha₀ a), fun i => by rw [(hG i).1, mul_one_div],
     fun i => by rw [(hG i).2, mul_one_div]⟩
   rw [← mul_one_div]
   exact S.stepBoundInProof_2 p rfl ha₀ (v := (1, 1)) (by simp) (SubAddChooseEqTheory.distBound_21 p hL) n β

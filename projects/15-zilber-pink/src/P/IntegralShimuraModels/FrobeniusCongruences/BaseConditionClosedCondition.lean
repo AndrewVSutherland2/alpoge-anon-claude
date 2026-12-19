@@ -11,7 +11,7 @@ def BaseConditionClosedCondition : Prop := BaseCondition fun D M _ _ θ => ∀ W
       ∀ F ∈ 𝓡, ∀ x, (∀ γ ∈ Γ, F (arithmeticAction γ x) = 0) → ∀ y ∈ B, ∀ z ∈ submoduleInProof_2 U, ∀ γ ∈ Γ,
         F (arithmeticAction γ (exp (ad D.L ℝ (ad D.L ℝ y *ᵥ z)) *ᵥ x)) = 0
 theorem subringMatrix_10 (u1 : U1Impl) (primrecGtUnpair : U2Impl) (key : hImageDisjoint) (subgroupZMod_3 : SubringSubmoduleConditionCondition) (subringInProof_26 : BasisDifferentiableCondition) (minpolyIdentity : CharZeroCardCondition) (pairIdentity_2 : MvPolynomialElimCardCondition) (coreInProof_9 : MonodromyFramework.AddSubgroupCardCondition) (coreInProof_38 : MonodromyFramework.MvPolynomialSubgroupCondition_15)
-    (subringCondition : MonodromyFramework.IdealMvPolynomialCondition_16) (mon : MonodromyFramework.SubmoduleCondition_7) (ub : UniformBoundsImpl) : BaseConditionClosedCondition := by
+    (subringCondition : MonodromyFramework.IdealMvPolynomialCondition_16) (mon : MonodromyFramework.SubmoduleCondition_7) (ub : AffineCoordinateCharts) : BaseConditionClosedCondition := by
   intro D M κ _ θ 𝒯 hM h3 hB W hW
   obtain ⟨c, hc⟩ := subringInProof_26 D
   obtain ⟨a, ρ, TotalDegreeValuationSubringCondition, matrixInProof_24, integrableGt, h₁, h₂⟩ := hc M

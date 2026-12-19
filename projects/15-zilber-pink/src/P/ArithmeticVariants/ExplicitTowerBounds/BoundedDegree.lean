@@ -1,7 +1,7 @@
 import P.ArithmeticVariants.ExplicitTowerBounds.TowerConditionTowerCondition2
 
 noncomputable section
-namespace Arithmetic.PointsImpl.UnivGcdCondition
+namespace Arithmetic.ExplicitTowerBounds.UnivGcdCondition
 open NumberField Height MvPolynomial Module Arithmetic.V Arithmetic.AllDegreesForm Arithmetic.AllDegreesForm.UniformVojtaSteps
 open Arithmetic.V.EffectiveForm (Bounded Exceptional TangentImpl matrixDet_3)
 open Fintype (card)
@@ -57,4 +57,4 @@ theorem boundedDegree {σ : Type} {e e' : ℕ} {H : MvPolynomial σ ℤ} (h : Bo
     Bounded e' H :=
   ⟨h.1.trans he, h.2.trans (Nat.pow_le_pow_right (by norm_num) he)⟩
 
-end Arithmetic.PointsImpl.UnivGcdCondition
+end Arithmetic.ExplicitTowerBounds.UnivGcdCondition

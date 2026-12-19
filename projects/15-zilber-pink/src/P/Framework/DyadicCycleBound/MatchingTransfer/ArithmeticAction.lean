@@ -4,7 +4,7 @@ public import P.Framework.DyadicCycleBound.MatchingTransfer.SlotsIdle
 
 @[expose] public section
 
-namespace ArithmeticProofFramework.DyadicCycleBound.HeightTransferImpl
+namespace ArithmeticProofFramework.DyadicCycleBound.MatchingTransfer
 open Finset hPowIdentity_7 Classical
 open MulUnusedSectionVarsTheory (zMod)
 open W (F)
@@ -94,7 +94,7 @@ structure NameSpanChartKindData (c : J → Option (Bool × Fin τ) → F) (π : 
   tag : ∀ y z, c y none = 1 → c z none = 1 → ((∀ i, c y (some (false, i)) = c z (some (true, i))) ↔
       z = π y)
 
-lemma NameSpanChartKindData.arithmeticActionImpl {c : J → Option (Bool × Fin τ) → F} (h : NameSpanChartKindData c π) (y) : c (π y) none = 1 ↔ c y
+lemma NameSpanChartKindData.apply_perm_none_eq_one_iff {c : J → Option (Bool × Fin τ) → F} (h : NameSpanChartKindData c π) (y) : c (π y) none = 1 ↔ c y
     none = 1 := by
   rw [← not_iff_not]
   exact ⟨fun a => by rwa [← π.injective (h.idle _ a)], fun a => by rwa [h.idle y a]⟩
@@ -141,13 +141,13 @@ lemma elimGtExtend (h : NameSpanChartKindData c π) (C : submoduleMatrix_23 π) 
   have hi : ∀ x, π (π⁻¹ x) = x := π.apply_symm_apply
   have ih : ∀ x, π⁻¹ (π x) = x := π.symm_apply_apply
   have A : ∀ y, c y none = 1 → c (π⁻¹ y) none = 1 :=
-    fun y a => (h.arithmeticActionImpl _).1 (by rwa [hi])
+    fun y a => (h.apply_perm_none_eq_one_iff _).1 (by rwa [hi])
   refine (iffInrExacts (fun p : J × Bool => (cond p.2 (π⁻¹ p.1) (π p.1), !p.2)) ?_).2 ?_
   swap
   · rintro ⟨y, b⟩ -; cases b <;> simp [submoduleMatrix_23.u]
   rintro ⟨y, b⟩ a
-  refine ⟨by cases b; exacts [(h.arithmeticActionImpl y).2 a, A y a], by cases b <;> simp, fun ⟨z, b'⟩ a' => ?_⟩
-  have ay := (h.arithmeticActionImpl y).2 a
+  refine ⟨by cases b; exacts [(h.apply_perm_none_eq_one_iff y).2 a, A y a], by cases b <;> simp, fun ⟨z, b'⟩ a' => ?_⟩
+  have ay := (h.apply_perm_none_eq_one_iff y).2 a
   simp only [funext_iff, Sum.forall, Sum.elim_inl, Sum.elim_inr, eq_self_iff_true, implies_true,
     true_and, Prod.mk.injEq]
   cases b <;> cases b' <;> simp only [cond_true, cond_false, Bool.not_true, Bool.not_false,
@@ -253,4 +253,4 @@ lemma inlIdentity_34 (u : J → Bool × Fin 3 × Fin k → F) (m : J → Bool ×
     cardLeN e₁ e₂ e₃ c u m ((y, .inl b), .inl (.inl true)) = c y none := rfl
 
 end
-end ArithmeticProofFramework.DyadicCycleBound.HeightTransferImpl
+end ArithmeticProofFramework.DyadicCycleBound.MatchingTransfer

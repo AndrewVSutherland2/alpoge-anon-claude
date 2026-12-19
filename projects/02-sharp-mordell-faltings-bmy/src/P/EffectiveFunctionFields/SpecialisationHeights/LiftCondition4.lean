@@ -29,10 +29,10 @@ private theorem optionEquivLeftEqPolynomial_2 {σ : Type} (R : MvPolynomial (Opt
       simp [Derivation.leibniz, hp, optionEquivLeft_X_none, optionEquivLeft_X_some,
         Polynomial.derivative_mul] <;> ring
 
-private theorem addBound_28 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b + 2 ≤ G b :=
+private theorem addBound_28 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b + 2 ≤ G b :=
   (Nat.le_self_pow (by omega) (b + 2)).trans (hG.2 b)
 
-private theorem monotoneGtPow_2 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : Monotone fun k => G^[k] b :=
+private theorem monotoneGtPow_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : Monotone fun k => G^[k] b :=
   monotone_nat_of_le_succ fun k => by
     rw [Function.iterate_succ_apply']
     have := addBound_28 hG (G^[k] b)
@@ -45,7 +45,7 @@ private theorem addLePow_200 (a : ℕ) : 2 * (2 * a + 1) ≤ (a + 2) ^ (a + 2) :
 theorem liftCondition_144 : LiftCondition_188 := by
   intro oneLeExpExp G G' hlift hsize hgen hvalImpl s n X F E _ _ _ _ z v hoverImpl lamInProof_121 hint
   obtain ⟨hgood, hG'⟩ := hlift
-  obtain ⟨hnS, hFixingSubgroupEqIntermediateField, r, w, hfam, hEvalEqZero, hadj⟩ := hoverImpl
+  obtain ⟨hnS, hFixingSubgroupEqIntermediateField, r, w, hfam, argumentInProof_411, hadj⟩ := hoverImpl
   have mono : ∀ {g g' : ℕ} {x : X.K}, g ≤ g' → AlgOfSize g X.τ x → AlgOfSize g' X.τ x := by
     rintro g g' x hg ⟨H, hH, hb, he⟩
     exact ⟨H, hH, (boundedDegree_2 (Option (Fin n)) (Option (Fin n)) g g' H 0).1 hg hb, he⟩
@@ -57,7 +57,7 @@ theorem liftCondition_144 : LiftCondition_188 := by
     have h := monotoneGtPow_2 hgood s (show 4 ≤ 99 by norm_num)
     exact h.trans (hG' s)
   have hG3 : G (G (2 * (2 * a + 1))) ≤ G' s := (hgood.1 (hgood.1 hagImpl)).trans subgroupInProof_13
-  have hPolynomialEqZero_2 : G a ≤ G' s := (hgood.1 ((by have := addBound_28 hgood a; omega : a ≤ G a).trans
+  have argumentInProof_417 : G a ≤ G' s := (hgood.1 ((by have := addBound_28 hgood a; omega : a ≤ G a).trans
     (by have := addBound_28 hgood (G a); omega))).trans subgroupInProof_13
   set S := G (2 * (2 * a + 1)) with hS
   have hSLeSubmoduleCompletion : S ≤ G' s := (by have := addBound_28 hgood S; omega : S ≤ G S).trans hG3
@@ -74,7 +74,7 @@ theorem liftCondition_144 : LiftCondition_188 := by
   have hB1 : ∀ (σ : Type) (g : ℕ), Bounded g (1 : MvPolynomial σ ℤ) := fun σ g => by
     simpa using (boundedDegree_2 σ σ g g 0 0).2.2.2.1 1 (by simpa using Nat.one_le_two_pow)
   obtain ⟨y, W, ⟨maximalIdealValuation_2, hWyImpl, hWEqPolynomial, hyg⟩, hsizeInProof_2, hysImpl⟩ :=
-    hgen s X.K n X.τ ⟨X.basis.1, hnS, r, hfam.1, w, hfam.2, hEvalEqZero⟩
+    hgen s X.K n X.τ ⟨X.basis.1, hnS, r, hfam.1, w, hfam.2, argumentInProof_411⟩
   choose b hb using fun l => RingHom.mem_range.mp (hFixingSubgroupEqIntermediateField l)
   obtain ⟨-, hinv, hframesInProof⟩ := hvalImpl S n X E z (by omega) (specIdentity hG3)
   have hAlgOfSizeEqBy_24 : ∀ o, AlgOfSize S X.τ ((fun o : Option (Fin n) => o.elim y X.τ) o) := by
@@ -134,7 +134,7 @@ theorem liftCondition_144 : LiftCondition_188 := by
     · have hc : AlgOfSize (G a) X.τ (aeval X.τ (W.coeff i)) :=
         (hsize.2.1 B a (Fin n)).1 _ _ (fun l => mono (by omega) (hτ l))
           ⟨W.coeff i, 1, hsizeInProof_2.2 i, hB1 _ _, by simp, by simp⟩
-      have := hint _ (mono hPolynomialEqZero_2 hc)
+      have := hint _ (mono argumentInProof_417 hc)
       simpa [(hMonoInProof_12 (W.coeff i)).1] using this
   have heval : (W.map (aeval (z.val ∘ X.τ)).toRingHom).eval (z.val y) = 0 := by
     rw [← schemeInProof_21, ← hspec R, schemeInProof_21]

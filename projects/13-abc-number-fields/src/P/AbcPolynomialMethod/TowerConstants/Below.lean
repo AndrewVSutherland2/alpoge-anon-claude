@@ -7,7 +7,7 @@ import P.AbcPolynomialMethod.AbcNullCertificates.PolynomialAlgebraLemmas
 namespace Arithmetic.E
 open modularFormCard AbcStatement
 
-namespace LamIdentityAbcStatementCondition
+namespace ConstantTowerBounds
 
 theorem towerBoundInProof_2 (h y c : ℕ) : tower h y + c ≤ tower h (y + c) := by
   induction h with
@@ -60,7 +60,7 @@ include hy hk
 
 omit hy hk
 
-end LamIdentityAbcStatementCondition
-open LamIdentityAbcStatementCondition
+end ConstantTowerBounds
+open ConstantTowerBounds
 
 end Arithmetic.E

@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.DerivativeValuationBounds.RelativeInequalityAt
+import P.TranscendenceValuations.DerivativeValuationBounds.BoundedByJacobianPow
 import P.TranscendenceValuations.DerivativeValuationBounds.EraseInductionSumDisjSum
 import P.TranscendenceValuations.TrdegIntermediateFields.Shift
 

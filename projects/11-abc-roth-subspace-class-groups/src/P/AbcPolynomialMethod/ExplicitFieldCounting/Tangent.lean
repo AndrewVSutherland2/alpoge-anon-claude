@@ -86,7 +86,7 @@ abbrev subalgebraMvPolynomial := {l : ι // l ∉ Set.range e}
 
 abbrev IntermediateFieldSubmoduleRangeData := {i : Φ // aeval y (ξ i) ≠ 0}
 
-abbrev VariantsImpl := subalgebraMvPolynomial e ⊕ Unit ⊕ IntermediateFieldSubmoduleRangeData y ξ
+abbrev AuxVarIndex := subalgebraMvPolynomial e ⊕ Unit ⊕ IntermediateFieldSubmoduleRangeData y ξ
 
 def shift (l : ι) : ℤ := if y l = 0 then 1 else 0
 
@@ -104,7 +104,7 @@ theorem cardEqIdeal : Fintype.card ι = s + Fintype.card (subalgebraMvPolynomial
   rw [Fintype.card_sum, Fintype.card_fin] at this
   exact this.symm
 
-variable {r : ℕ} (E : Fin r ≃ VariantsImpl e y ξ)
+variable {r : ℕ} (E : Fin r ≃ AuxVarIndex e y ξ)
 
 def coordImpl (l : ι) : Fin s ⊕ Fin r :=
   if h : l ∈ Set.range e then .inl ((Equiv.ofInjective e e.injective).symm ⟨l, h⟩) else .inr
@@ -120,7 +120,7 @@ omit [Fintype ι] [Fintype Φ] in
 theorem coordEqInr (l : subalgebraMvPolynomial e) : coordImpl e y ξ E l = .inr (E.symm (.inl l)) := by
   rw [coordImpl, dif_neg l.2]
 
-def valueImpl : VariantsImpl e y ξ → ℚ
+def valueImpl : AuxVarIndex e y ξ → ℚ
   | .inl l => y l + shift y l
   | .inr (.inl _) => 2
   | .inr (.inr i) => aeval y (ξ i)
@@ -152,7 +152,7 @@ theorem aevalEqElim_2 (hy : ∀ a, y (e a) ≠ 0) (u : Fin s ⊕ Fin r → ℚ) 
 
 variable (ρ : ι → MvPolynomial ι ℤ)
 
-def kerEqIdeal : VariantsImpl e y ξ → MvPolynomial (Fin s ⊕ Fin r) ℤ
+def kerEqIdeal : AuxVarIndex e y ξ → MvPolynomial (Fin s ⊕ Fin r) ℤ
   | .inl l => aeval (subst e y ξ E) (ρ l)
   | .inr (.inl u) => X (.inr (E.symm (.inr (.inl u)))) + C (-2)
   | .inr (.inr i) => X (.inr (E.symm (.inr (.inr i)))) - aeval (subst e y ξ E) (ξ i)
@@ -263,7 +263,7 @@ theorem matrixNeZero_8 (hy : ∀ a, y (e a) ≠ 0) (hT : AevalPderivCondition (F
     rw [aevalEqInr_2 e y ξ E ρ hy, hvImpl] at this
     simpa [filterInProof_3, u] using this
 
-def variantsInProof_4 (v : Fin s → ι → ℚ) (a : Fin s) : VariantsImpl e y ξ → ℚ
+def variantsInProof_4 (v : Fin s → ι → ℚ) (a : Fin s) : AuxVarIndex e y ξ → ℚ
   | .inl l => v a l
   | .inr (.inl _) => 0
   | .inr (.inr i) => filterInProof_3 y (v a) (ξ i)
@@ -312,7 +312,7 @@ theorem coordShift {N : ℕ} (hN : 2 ≤ N) (l : ι) : SharpInequalityReduction.
 omit [Fintype ι] [Fintype Φ] in
 theorem coordShiftInr {N b c : ℕ} (hN : 2 ≤ N) (hρ : ∀ i, SharpInequalityReduction.MatrixDerivationCondition N b (ρ i))
     (hξ : ∀ i, Bounded c (ξ i))
-    (q : VariantsImpl e y ξ) : SharpInequalityReduction.MatrixDerivationCondition N (2 * (b + c) + 2) (kerEqIdeal e y ξ E ρ q) := by
+    (q : AuxVarIndex e y ξ) : SharpInequalityReduction.MatrixDerivationCondition N (2 * (b + c) + 2) (kerEqIdeal e y ξ E ρ q) := by
   rcases q with l | t | i
   · have h := (SharpInequalityReduction.powLePowRightTotalDegreeNeg ι N b 1 (ρ l) (ρ l) hN).2.2.2.2.2 _ (subst e y ξ E) (hρ l)
         (coordShift e y ξ E hN)
@@ -335,7 +335,7 @@ theorem coordShiftInr {N b c : ℕ} (hN : 2 ≤ N) (hρ : ∀ i, SharpInequality
 
 omit [Fintype Φ] in
 theorem aevalEqZero_141 (hy : ∀ a, y (e a) ≠ 0) (hT : AevalPderivCondition (Finset.univ.map e) ρ y)
-    (q : VariantsImpl e y ξ) :
+    (q : AuxVarIndex e y ξ) :
     aeval (valuationIdentity_4 e y ξ E) (kerEqIdeal e y ξ E ρ q) = 0 := by
   rcases q with l | t | i
   · simp only [kerEqIdeal]
@@ -394,8 +394,8 @@ open Arithmetic Arithmetic.V Arithmetic.V.PadicNormVectorTheory CountingFieldsBo
 theorem filterDistinctEquivFin : MvPolynomialUnivCondition_4 := by
   intro N b c s ι Φ _ _ e ρ y ξ hN hρ hT hξ hy
   obtain ⟨v, hMatrixMembership, shiftInProof_7⟩ := filterDistinct e y hT
-  let E := (Fintype.equivFin (VariantsImpl e y ξ)).symm
-  refine ⟨v, Fintype.card (VariantsImpl e y ξ), fun k => kerEqIdeal e y ξ E ρ (E k), valuationIdentity_4 e y ξ E,
+  let E := (Fintype.equivFin (AuxVarIndex e y ξ)).symm
+  refine ⟨v, Fintype.card (AuxVarIndex e y ξ), fun k => kerEqIdeal e y ξ E ρ (E k), valuationIdentity_4 e y ξ E,
     tangentImpl e y ξ E v, fun i => .inr (E.symm (.inr (.inr i))), linearIndependentInProof_2 e hMatrixMembership,
     Fintype.card_pos_iff.mpr ⟨.inr (.inl ())⟩, ?_,
     fun k => ⟨coordShiftInr e y ξ E ρ hN hρ hξ (E k), aevalEqZero_141 e y ξ E ρ hy hT (E k)⟩,
@@ -404,7 +404,7 @@ theorem filterDistinctEquivFin : MvPolynomialUnivCondition_4 := by
     boundedDegreeEqAeval e y ξ E hξ⟩
   have h1 := cardEqIdeal e
   have h2 : Fintype.card (IntermediateFieldSubmoduleRangeData y ξ) ≤ Fintype.card Φ := Fintype.card_subtype_le _
-  simp only [VariantsImpl, Fintype.card_sum, Fintype.card_unit]
+  simp only [AuxVarIndex, Fintype.card_sum, Fintype.card_unit]
   omega
 
 end ExplicitBounds.CountingFieldsBounds.TowerConstants

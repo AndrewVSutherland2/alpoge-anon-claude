@@ -32,13 +32,13 @@ theorem proj : SubmoduleTransposeCondition := fun s ζ F R o b r l Q q p p' h =>
     simp only [univIdentity_5] at e n n' ⊢
     exact sMemEval (subringInProof_37 ζ R (finrankEqSubmodule L)) .aevalIff z1Impl z2Impl (e x) (e y) (fun M m => h _ ((subringInProof_37.det m).residueIdentity
       (w _ ((mulLeMax c (le_trans (by omega) (bLePow_2 L))).trans (bLePow_2 _)))
-      (w _ (mulLeMax ((Nat.factorial_le c).trans (isUnitFactorial _)) (derivIdealSheafIterate_pow_le (by omega) (by omega)))))) n n'
+      (w _ (mulLeMax ((Nat.factorial_le c).trans (isUnitFactorial _)) (pow_le_of_le_add_two (by omega) (by omega)))))) n n'
   have g : ∀ x : V r, (ringHomBound Q x).roots.toFinset.card ≤ R := fun x =>
     (Multiset.toFinset_card_le _).trans ((Polynomial.card_roots' _).trans ((natDegreeLeTotalDegree_5 Q x).trans q.asIdealEqP))
   exact le_antisymm (key p' p (fun P a => (h P a).2) (mt n.2 n0) n0 _ (g _) le_rfl) (key p p' (fun P a => (h P a).1) n0 (mt n.2 n0) _ (g _) le_rfl)
 
 theorem mvPolynomialAeval_37 : ContainsSpecialLinearCondition_9 := fun s ζ => by
-  have : ∀ R : ℕ, ∃ c : ℕ, ∀ P : MvPolynomial (Fin s) ℤ, TotalDegreeCondition R P → ‖aeval ζ P‖⁻¹ ≤ c := fun R => by
+  have : ∀ R : ℕ, ∃ c : ℕ, ∀ P : MvPolynomial (Fin s) ℤ, SizeAtMost R P → ‖aeval ζ P‖⁻¹ ≤ c := fun R => by
     obtain ⟨S, -, h⟩ := cardIff_2 (ζ := ζ) (κ := Empty) (R := R) (R' := R + s + 65536) le_add_self (by omega) (by rw [Fintype.card_empty]; omega)
     refine ⟨S.sup fun Q => ⌈‖Q.coeff 0‖⁻¹⌉₊, fun P p => Nat.ceil_le.1 ?_⟩
     simpa only [coeff_zero_C] using Finset.le_sup (f := fun Q : MvPolynomial Empty ℂ => ⌈‖Q.coeff 0‖⁻¹⌉₊) ((h (C (aeval ζ P))).2
@@ -59,7 +59,7 @@ theorem leTransLeAddSelf : ContainsSpecialLinearCondition_7 := fun s ζ R b l a 
   refine ⟨⟨fun x y h => (ack_mono_right 6).iterate 10 (Nat.add_le_add_right h R),
     fun t => ValInvImpTheory.up (j := 9) ((ack_mono_right 6).iterate 9 le_self_add) (by decide)⟩,
     ⟨ValInvImpTheory.powIdentity_2 (l.trans le_add_self), fun i => (K.OptMemAlgebraicClosureIffTheory.denIsIntegral R _ (a i)).1.trans (g 0 R (le_add_self.trans (xLePow_2 _ _)))⟩, fun t P p z => ?_⟩
-  have b' : 2 ≤ t + R := by unfold ContainsSpecialLinearImpl at b; omega
+  have b' : 2 ≤ t + R := by unfold IsLarge at b; omega
   have q := (matrixBind (σ := Empty) (R := t + R) (f := fun i => C (ζ i)) (T := map (Int.castRingHom ℂ) P) (by simp)
     (by rw [Fintype.card_fin]; omega) b' (fun i => matrixMvPolynomial_4 (subringMono (a i) le_add_self))
     ⟨(Finset.sup_mono (support_map_subset _ P)).trans (p.1.trans le_self_add), fun m => by

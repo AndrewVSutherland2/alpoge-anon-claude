@@ -98,14 +98,14 @@ theorem valuationIdentityIdentity_12 {x : F} (hx : CoeffSubfieldCondition k x) (
   have hfw : f = P.u ^ m * w := by
     rw [hw, ← mul_assoc, mul_comm (P.u ^ m), mul_assoc, ← zpow_add₀ hu0, add_neg_cancel,
       zpow_zero, mul_one]
-  have differentiableOnEqExp : derivationRatFunc k P.u f / f =
+  have argumentInProof_397 : derivationRatFunc k P.u f / f =
       derivationRatFunc k P.u w / w + algebraMap k F (m : k) * P.u ^ (-1 : ℤ) := by
     rw [hfw, Derivation.leibniz, Derivation.leibniz_zpow, oneIdentity_3 hsep, smul_eq_mul,
       smul_eq_mul, smul_eq_mul, mul_one, zsmul_eq_mul, map_intCast, zpow_sub_one₀ hu0,
       zpow_neg_one]
     field_simp
   rw [mulIdentity_544 hx, ← mul_div_right_comm, mul_comm,
-    ← mulIdentity_36 hsep hx f, differentiableOnEqExp, huHcardIdentity hsep, algebraMapEqMul hsep, powIdentity_33,
+    ← mulIdentity_36 hsep hx f, argumentInProof_397, huHcardIdentity hsep, algebraMapEqMul hsep, powIdentity_33,
     valueEqZero_538 P ?_]
   · simp
   · rw [map_div₀, hwv, div_one]

@@ -328,7 +328,7 @@ theorem logLePow_44 (g : ℕ) :
       ((2 ^ ((g + 2) ^ 3 * (2 ^ ((g + 2) ^ 3) + 1) + g * 2 ^ ((g + 2) ^ 3)) : ℕ) : ℝ) :=
     Nat.cast_le.mpr (powBoundInProof_1952 g)
   have hLogIdentity_3 : Real.log 2 ≤ 1 := by linarith [Real.log_le_sub_one_of_pos (zero_lt_two' ℝ)]
-  have differentiableOnEqExp : Real.log (arithmeticInProof_228 g) ≤
+  have argumentInProof_397 : Real.log (arithmeticInProof_228 g) ≤
       (((g + 2) ^ 3 * (2 ^ ((g + 2) ^ 3) + 1) + g * 2 ^ ((g + 2) ^ 3) : ℕ) : ℝ) := by
     refine (Real.log_le_log (by exact_mod_cast hB) h1).trans ?_
     rw [Nat.cast_pow, Nat.cast_two, Real.log_pow]

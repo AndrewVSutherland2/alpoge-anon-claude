@@ -50,7 +50,7 @@ private theorem normIff_12 {p g : ℕ} [Fact p.Prime] {ι : algebraicClosureInPr
     simp only [nsmul_eq_mul]
     push_cast
     exact ⟨fun h => by linarith, fun h => by linarith⟩
-  have isOpenMemTarget (b b' : FactorialCarrier (Fin g) 8) (t) :
+  have argumentInProof_479 (b b' : FactorialCarrier (Fin g) 8) (t) :
     valuationInteger b' = valuationInteger b + 2 • t ↔
     4 • (explicitBounds_4 b' - explicitBounds_4 b) = explicitBounds_2 t := by
     simp only [Prod.ext_iff, funext_iff]
@@ -58,9 +58,9 @@ private theorem normIff_12 {p g : ℕ} [Fact p.Prime] {ι : algebraicClosureInPr
   refine ⟨fun h b => ?_, fun h a b => ?_⟩
   · obtain ⟨a, ha⟩ := Finite.exists_max fun a => ‖ι (y a)‖
     obtain ⟨c, t, q, z, le⟩ := h a b
-    exact ⟨c, ⟨t, (isOpenMemTarget b c t).1 q⟩, z, fun a' => (ha a').trans le⟩
+    exact ⟨c, ⟨t, (argumentInProof_479 b c t).1 q⟩, z, fun a' => (ha a').trans le⟩
   · obtain ⟨c, ⟨t, q⟩, z, le⟩ := h b
-    exact ⟨c, t, (isOpenMemTarget b c t).2 q, z, le a⟩
+    exact ⟨c, t, (argumentInProof_479 b c t).2 q, z, le a⟩
 
 theorem AlgebraicNumbersChartOpensComplex.abelianVarietyIff_2 {K : intermediateFieldAlgebraicClosure_2} [NumberField K] {A : OverSpecGrpData K}
     {e : algebraicClosureInProof →+* ℂ} {g k : ℕ}
@@ -96,7 +96,7 @@ theorem AlgebraicNumbersChartOpensComplex.abelianVarietyIff_2 {K : intermediateF
   have value (c) : κ * e (y c) = X.c * e (X.θ (explicitBounds_9 c)) :=
     (congrFun hy c).symm.trans (point c ▸ X.minpolyIdentity.polynomialMvPolynomial (explicitBounds_9 c) :)
   have c₀ : X.c ≠ 0 := (algebraicClosureNeZero X.minpolyIdentity 0).elim fun _ => left_ne_zero_of_mul
-  have isOpenMemTarget (c c' : FactorialCarrier (Fin g) 8) :
+  have argumentInProof_479 (c c' : FactorialCarrier (Fin g) 8) :
     4 • (explicitBounds_9 c' - explicitBounds_9 c) ∈ submoduleInProof_55 _ ↔ ∃ l,
     4 • (explicitBounds_4 c' - explicitBounds_4 c) = explicitBounds_2 l := by
     rw [submoduleIff_10,
@@ -110,10 +110,10 @@ theorem AlgebraicNumbersChartOpensComplex.abelianVarietyIff_2 {K : intermediateF
     (by decide) dvd_rfl
   refine ⟨fun h E => ?_, fun h γ ⟨E, f⟩ m R o => (key E).2 ⟨(h E).2, fun c =>
     ((h E).1 c).imp fun c' q =>
-    ⟨(isOpenMemTarget c c').2 q.1, normDistinct _ infinitePlaceInProof value q.2⟩⟩ γ f m R fun d => o ((natDegreeBound E m).2 d)⟩
+    ⟨(argumentInProof_479 c c').2 q.1, normDistinct _ infinitePlaceInProof value q.2⟩⟩ γ f m R fun d => o ((natDegreeBound E m).2 d)⟩
   obtain ⟨four, valuationDistinct_8⟩ := (key E).1 fun γ f m R o => h γ ⟨E, f⟩ m R fun d => o ((natDegreeBound E m).1 d)
   exact ⟨fun c => (valuationDistinct_8 c).imp fun c' q =>
-    ⟨(isOpenMemTarget c c').1 q.1, normDistinct E.e c₀ (fun a => (value a).symm) q.2⟩, four⟩
+    ⟨(argumentInProof_479 c c').1 q.1, normDistinct E.e c₀ (fun a => (value a).symm) q.2⟩, four⟩
 
 end ExplicitAbelianVarieties
 

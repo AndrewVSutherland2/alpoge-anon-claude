@@ -12,28 +12,28 @@ variable {l : ℕ} [Fact l.Prime] {D : Dt} {π π' : FlipCondition D.n ℚ}
 
 theorem mulEqNorm_4 (r : ValuationSubmonoidCondition D.L π π') (mk : lieInProof D.n) {M : ℕ} (M0 : 0 < M) (c : M.Coprime l) {y : MatrixMvPolynomialCondition D.n ℝ} (hy : y ∈ D.X)
     (ny : ad D.L ℝ y * idealEqFinrank ℝ π = idealEqFinrank ℝ π * ad D.L ℝ y) {s s' : FlipCondition D.n ℚ_[l]} (i : s * s' = 1)
-    (as : CharZeroDetCondition D.L (idealEqFinrank ℚ_[l] π) (idealEqFinrank ℚ_[l] π') s) {a : MatrixMvPolynomialCondition D.n ℚ_[l]} (measureInProof_2 : a ∈ LinearMap.range (idealEqFinrank ℚ_[l] π).mulVecLin) (sumLeMul : ‖a‖ ≤ 1)
+    (as : CharZeroDetCondition D.L (idealEqFinrank ℚ_[l] π) (idealEqFinrank ℚ_[l] π') s) {a : MatrixMvPolynomialCondition D.n ℚ_[l]} (argumentInProof_487 : a ∈ LinearMap.range (idealEqFinrank ℚ_[l] π).mulVecLin) (sumLeMul : ‖a‖ ≤ 1)
     (h : ∀ b ∈ LinearMap.range (idealEqFinrank ℚ_[l] π).mulVecLin, (ad D.L ℚ_[l] a *ᵥ ad D.L ℚ_[l] a *ᵥ b = 0 → ad D.L ℚ_[l] a *ᵥ b = 0) ∧
       (ad D.L ℚ_[l] a *ᵥ b = 0 → s *ᵥ b = b ∧ ∀ b' ∈ LinearMap.range (idealEqFinrank ℚ_[l] π).mulVecLin, ad D.L ℚ_[l] a *ᵥ b' = 0 →
         ad D.L ℚ_[l] b *ᵥ b' = 0)) {ε : ℝ} (e : 0 < ε) :
     ∃ τ ∈ subfieldInProof_2 D l M, ∃ (j : ℕ) (v v' w : FlipCondition D.n ℚ_[l]), 0 < j ∧ v * v' = 1 ∧ CharZeroDetCondition D.L (idealEqFinrank ℚ_[l] π) (idealEqFinrank ℚ_[l] π') v ∧ ‖v - 1‖ < ε ∧
       CharZeroDetCondition D.L (idealEqFinrank ℚ_[l] π) (idealEqFinrank ℚ_[l] π') w ∧ ‖w - 1‖ < ε ∧ idealEqFinrank ℚ_[l] τ = v * s ^ j * v' * w := by
   have pderivGt := r.map ℚ_[l]
-  obtain ⟨b, b1Impl, dec⟩ := computablePredGtPrime_3 (pderivGt.lieSub a measureInProof_2) fun x m => (h x m).1
-  have polynomialMvPolynomial : ∀ (K : Type) [Field K] (P P' : FlipCondition D.n K), ValuationSubmonoidCondition D.L P P' → (isKillingDistinct D.L K).det ≠ 0 → ∀ x,
+  obtain ⟨b, b1Impl, dec⟩ := computablePredGtPrime_3 (pderivGt.lieSub a argumentInProof_487) fun x m => (h x m).1
+  have polynomialMvPolynomial : ∀ (K : Type) [Field K] (P P' : FlipCondition D.n K), ValuationSubmonoidCondition D.L P P' → (killingMatrix D.L K).det ≠ 0 → ∀ x,
       ad D.L K ((P + P' * (1 - P)) *ᵥ x) * P = P * ad D.L K ((P + P' * (1 - P)) *ᵥ x) := fun K _ P P' r u x => by
     rw [add_mulVec, ← mulVec_mulVec, addIdentity_2, add_mul, mul_add, r.sub, (r.notBallCountable u _).1, (r.notBallCountable u _).2]
   let V : Submodule ℝ (MatrixMvPolynomialCondition D.n ℝ) := (nonUnitalSubalgebra (idealEqFinrank ℝ π) 0).toSubmodule.comap (matrixInProof_14 D.L ℝ)
   obtain ⟨Θ, hΘ⟩ : ∃ Θ, Θ = π + π' * (1 - π) := ⟨_, rfl⟩
   have hEqInProof_53 : idealEqFinrank ℝ Θ = idealEqFinrank ℝ π + idealEqFinrank ℝ π' * (1 - idealEqFinrank ℝ π) := by rw [hΘ, map_add, map_mul, map_sub, map_one]
   have ty : idealEqFinrank ℝ Θ *ᵥ y = y := by
-    rw [hEqInProof_53, add_mulVec, ← mulVec_mulVec, sub_mulVec, one_mulVec, (r.map ℝ).hCIdentity_2 _ ((r.map ℝ).arithmeticActionImpl ny), add_sub_cancel]
+    rw [hEqInProof_53, add_mulVec, ← mulVec_mulVec, sub_mulVec, one_mulVec, (r.map ℝ).hCIdentity_2 _ ((r.map ℝ).ad_sub_mulVec_mul_eq_zero ny), add_sub_cancel]
   have k1Impl : Continuous fun t : MatrixMvPolynomialCondition D.n ℝ => idealEqFinrank ℝ Θ *ᵥ t := continuous_const.matrix_mulVec continuous_id
   have mvPolynomialInProof := (k1Impl.subtype_mk (p := (· ∈ V)) fun t => ⟨hEqInProof_53 ▸ polynomialMvPolynomial ℝ _ _ (r.map ℝ) (detNeZero D.mem) t, mul_zero _⟩).tendsto' y
     ⟨y, ny, mul_zero _⟩ (Subtype.ext ty)
   have k2Impl : Tendsto (fun t => ‖idealEqFinrank ℚ_[l] π *ᵥ t - a‖) (𝓝 a) (𝓝 0) :=
     ((continuous_const.matrix_mulVec continuous_id).sub continuous_const).norm.tendsto' a 0
-      (norm_eq_zero.2 (sub_eq_zero.2 (pderivGt.zModIff.1 measureInProof_2)))
+      (norm_eq_zero.2 (sub_eq_zero.2 (pderivGt.zModIff.1 argumentInProof_487)))
   obtain ⟨t, ⟨⟨x, -, hx, casesZero, matrixAddBoundGt⟩, pd⟩, d1, d2⟩ := valuationSubringInProof_3 ((mvPolynomialInProof.eventually (valueEqZero_401 (V := V) hy (fun x a z b => by
       show ad D.L ℝ (ad D.L ℝ x *ᵥ z) ∈ nonUnitalSubalgebra _ _
       rw [mulIdentity_3]; exact sub_mem ((nonUnitalSubalgebra (idealEqFinrank ℝ π) 0).mul_mem' a b) ((nonUnitalSubalgebra (idealEqFinrank ℝ π) 0).mul_mem' b a)) _ univ_mem)).and
@@ -41,7 +41,7 @@ theorem mulEqNorm_4 (r : ValuationSubmonoidCondition D.L π π') (mk : lieInProo
     (((k2Impl.const_mul (b ^ 4)).eventually (gt_mem_nhds ((mul_zero _).trans_lt (pow_pos (tendstoGtAtTop (l := l)) 3)))).and
       ((k2Impl.const_mul b).eventually (gt_mem_nhds ((mul_zero _).trans_lt e))))
   simp only [charZeroSubmoduleGt] at matrixAddBoundGt pd
-  obtain ⟨v, ⟨hvImpl, ev⟩, natDegreeBound⟩ := mulVecLinLeNorm measureInProof_2 ⟨_, rfl⟩ pderivGt.lieSub b1Impl sumLeMul (fun x m z m' => ((h x m.1).2 m.2).2 z m'.1 m'.2) dec d1.le
+  obtain ⟨v, ⟨hvImpl, ev⟩, natDegreeBound⟩ := mulVecLinLeNorm argumentInProof_487 ⟨_, rfl⟩ pderivGt.lieSub b1Impl sumLeMul (fun x m z m' => ((h x m.1).2 m.2).2 z m'.1 m'.2) dec d1.le
   obtain ⟨v', lieLeNorm, -⟩ := mulEqNorm_2 hvImpl
   have avImpl := subIffNonUnitalAlgebra hvImpl fun x m => pderivGt.linearIndependentAdjoin (pderivGt.zModIff.1 m)
   have singleInProof_2 := mul_eq_one_comm.1 lieLeNorm
@@ -89,7 +89,7 @@ theorem outPrime_23 (addBound_3 : F.LieSubmoduleCondition) (dimInProof_2 : F.Lie
     exact (finrankEqProd n' _).trans_lt d
   have main : ∀ Z, idealEqFinrank ℚ_[l] π *ᵥ Z = Z → IsNilpotent (ad D.L ℚ_[l] Z) → IsNilpotent.exp (ad D.L ℚ_[l] Z) ∈ C := fun Z mZ nil => by
     obtain ⟨h, li, t, hZImpl⟩ := addLeSubmodule D.mem pderivGt mZ nil
-    obtain ⟨a, measureInProof_2, ha⟩ := existsLetILieSubalgebra pderivGt.lieSub (fun y m k => yEqZero_7 (detNeZero D.mem) fun x => by
+    obtain ⟨a, argumentInProof_487, ha⟩ := existsLetILieSubalgebra pderivGt.lieSub (fun y m k => yEqZero_7 (detNeZero D.mem) fun x => by
       rw [← pderivGt.zModIff.1 m, ← pderivGt.lamNeZero_2, traceIdentityTraceMulCommEq]; exact k _ ⟨_, rfl⟩) (h := idealEqFinrank ℚ_[l] π *ᵥ h) ⟨_, rfl⟩
     obtain ⟨k, hk⟩ := (evalEqZero_8 (l := l) ‖a‖ one_pos).exists
     have t0 : (l : ℚ_[l]) ^ k ≠ 0 := pow_ne_zero k analyticAtInProof
@@ -110,11 +110,11 @@ theorem outPrime_23 (addBound_3 : F.LieSubmoduleCondition) (dimInProof_2 : F.Lie
     have finrankEqSubmodule : ∀ (s s' : FlipCondition D.n ℚ_[l]) (u : ℚ_[l]), s * s' = 1 → MvPolynomialIsHomogeneousCondition D.L s → (∀ k, ∀ w ∈ submoduleInProof_3 (ad D.L ℚ_[l] h) k, s *ᵥ w = u ^ k • w) →
         ∃ j, 0 < j ∧ s ^ j ∈ C := fun s s' u i as hs => by
       obtain ⟨τ, m, j, v, v', w, j0Impl, lieLeNorm, avImpl, natDegreeBound, subringInProof_25, mulIdentity_9, e2⟩ := mulEqNorm_4 r (R.castRingHomIdentity fractionRingAlgebraMap l2Impl _) M0 c ht.1.1 ny i (auImpl s u as hs)
-        (Submodule.smul_mem _ ((l : ℚ_[l]) ^ k) measureInProof_2) (by rw [norm_smul, norm_pow]; exact hk.le) (fun b submoduleInProof_8 => by
+        (Submodule.smul_mem _ ((l : ℚ_[l]) ^ k) argumentInProof_487) (by rw [norm_smul, norm_pow]; exact hk.le) (fun b argumentInProof_510 => by
           simp only [matrixMapSmulEq, smul_mulVec, mulVec_smul, smul_eq_zero_iff_right t0]
-          refine ⟨(ha b submoduleInProof_8).1, fun z => ⟨?_, ((ha b submoduleInProof_8).2 z).2⟩⟩
-          obtain ⟨j, hj⟩ := ((ha b submoduleInProof_8).2 z).1
-          rw [hs 0 b (bMemSubmodule t j (mulIdentity_5 j b (pderivGt.zModIff.1 submoduleInProof_8) ▸ hj)), zpow_zero, one_smul]) e
+          refine ⟨(ha b argumentInProof_510).1, fun z => ⟨?_, ((ha b argumentInProof_510).2 z).2⟩⟩
+          obtain ⟨j, hj⟩ := ((ha b argumentInProof_510).2 z).1
+          rw [hs 0 b (bMemSubmodule t j (mulIdentity_5 j b (pderivGt.zModIff.1 argumentInProof_510) ▸ hj)), zpow_zero, one_smul]) e
       obtain ⟨w', submoduleInProof_59, -⟩ := unfoldInl (mulIdentity_9.trans_le e1)
       have := C.mul_mem (hMulEqNorm v v' avImpl natDegreeBound lieLeNorm) (C.mul_mem (C.mul_mem ((hC _).2 (subset_closure ⟨_, ⟨τ, m, rfl⟩,
         e2 ▸ ((avImpl.mul ((auImpl s u as hs).pow j)).mul (avImpl.fderivIdentity lieLeNorm)).mul subringInProof_25, 1, ZcImpl.ackMembership, (mul_one _).symm⟩)) (hMulEqNorm w w' subringInProof_25 mulIdentity_9 submoduleInProof_59))

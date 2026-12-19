@@ -1,7 +1,7 @@
 import P.ArithmeticVariants.GrowthSteps.Regular
 import P.ArithmeticVariants.GrowthSteps.ArithmeticVariantsCondition2
 import P.EffectiveVojtaInequality.SizeArithmetic.Germ
-import P.EffectiveVojtaInequality.UltrafilterFrames.TowerConstants
+import P.EffectiveVojtaInequality.UltrafilterFrames.TranscendenceBasisDerivations
 
 noncomputable section
 namespace Arithmetic.V.SharpForm
@@ -150,7 +150,7 @@ def CharZeroMvPolynomialCondition_72 : Prop := ∀ (F σ : Type) [Field F] [Char
 def VariantsHeightTransferCondition_3 : Prop := CharZeroGermCondition → CharZeroGermCondition_10
 def VariantsHeightTransferCondition : Prop := MonotoneConditionCondition → (∀ a, IsHomogeneousGenCondition_2 a (arithmeticInProof a)^[729]) → CharZeroGermCondition → InrInlCarrier → CharZeroGermCondition_10 → CharZeroGermCondition_14
 def VariantsHeightTransferCondition_2 : Prop := Variants.Toolkit.ParameterDependence.DerivationPolynomialCondition → CharZeroGermCondition → PrimeCharPCondition_4 → CharZeroGermCondition_10 → CharZeroGermCondition_13
-def HeightTransferCondition_57 : Prop := MonotoneConditionCondition → PolynomialElimination.HeightTransferImpl → PolynomialElimination.EtaleCoordinatesDerivationCondition_2 → ∀ a G G', MatrixTranslateIsSymmPhaseCases a G G' →
+def HeightTransferCondition_57 : Prop := MonotoneConditionCondition → PolynomialElimination.SolvabilitySpecializes → PolynomialElimination.EtaleCoordinatesDerivationCondition_2 → ∀ a G G', MatrixTranslateIsSymmPhaseCases a G G' →
   CharZeroIsAlgClosedCondition_54 a G → CardMvPolynomialCondition_11 a G → CardMvPolynomialCondition_9 a G → NumberFieldFinrankCondition_216 a G'
 def ArithmeticCondition_399 : Prop := NumberFieldFinrankCondition_280 → NumberFieldCardCondition_29 → NumberFieldCardCondition_30 → CardNumberFieldCondition_11
 def ArithmeticCondition_391 : Prop := CharZeroGermCondition → GermSizeCondition → CharZeroGermCondition_4 → CharZeroMvPolynomialCondition_72

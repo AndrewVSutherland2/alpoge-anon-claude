@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.GeneralPosition
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.IsUniformEncoding
 public import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.Chart
 
 @[expose] public section
@@ -76,16 +76,16 @@ end Prod
 
 variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} {n : ℕ}
 def zMod_30 (p : ℕ) [Fact p.Prime] (n : ℕ) : ZMod (p ^ n) ≃ (Fin n → ZMod p) := Equiv.ofBijective _ (bijectiveGtZMod n)
-def natDegreeNeEval_2 (c c' : ZMod p) (L L' : MixedSampleSpace → ZMod (p ^ n)) : MixedSampleSpace → ZMod (p ^ n) := fun ω =>
+def digitwiseLinearCombination (c c' : ZMod p) (L L' : MixedSampleSpace → ZMod (p ^ n)) : MixedSampleSpace → ZMod (p ^ n) := fun ω =>
   (zMod_30 p n).symm (c • zMod_30 p n (L ω) + c' • zMod_30 p n (L' ω))
 
 theorem zModIdentity_33 (v : Fin n → ZMod p) {i : ℕ} (hi : i < n) : digitAt p i ((zMod_30 p n).symm v) = v ⟨i, hi⟩ :=
   congrFun ((zMod_30 p n).apply_symm_apply v) ⟨i, hi⟩
 theorem zModIdentity_14 (c c' : ZMod p) (L L' : MixedSampleSpace → ZMod (p ^ n)) {i : ℕ} (hi : i < n) :
-    digitAt p i ∘ natDegreeNeEval_2 c c' L L' = fun ω => c * digitAt p i (L ω) + c' * digitAt p i (L' ω) :=
+    digitAt p i ∘ digitwiseLinearCombination c c' L L' = fun ω => c * digitAt p i (L ω) + c' * digitAt p i (L' ω) :=
   funext fun _ => zModIdentity_33 _ hi
 theorem zModInjectiveIffBijective {c : ZMod p} (hc : c ≠ 0) (c' : ZMod p) {L L' : MixedSampleSpace → ZMod (p ^ n)} (h : IsUniformLocal (pairVariables L L')) :
-    IsUniformLocal (pairVariables (natDegreeNeEval_2 c c' L L') L') :=
+    IsUniformLocal (pairVariables (digitwiseLinearCombination c c' L L') L') :=
   equivOfBijective h (f := fun x => ((zMod_30 p n).symm (c • zMod_30 p n x.1 + c' • zMod_30 p n x.2), x.2))
     (Finite.injective_iff_bijective.1 fun x y e => by
       obtain ⟨e₁, e₂⟩ := Prod.ext_iff.1 e
@@ -129,7 +129,7 @@ theorem spanIdentity_92 (hγ : ∀ i, IsBoundedWeight p (γ i)) (hγ' : ∀ i, I
 
 theorem spanIdentityMemRangeEq_2 (hγ : ∀ i, IsBoundedWeight p (γ i)) (hγ' : ∀ i, IsBoundedWeight p (γ' i))
     (hle : ∀ i, ∀ μ ∈ Set.Ico (1 : ℝ) p, γ i μ ≤ γ' i μ) (h : IsUniformLocal (pairVariables L L')) {c : ZMod p} (hc : c ≠ 0)
-    (c' : ZMod p) : digitFiltration D n γ (natDegreeNeEval_2 c c' L L') ⊞₂ digitFiltration D n γ' L' = digitFiltration D n γ L ⊞₂ digitFiltration D n γ' L' := by
+    (c' : ZMod p) : digitFiltration D n γ (digitwiseLinearCombination c c' L L') ⊞₂ digitFiltration D n γ' L' = digitFiltration D n γ L ⊞₂ digitFiltration D n γ' L' := by
   rw [spanIdentity_92 D hγ hγ' h, spanIdentity_92 D hγ hγ' (zModInjectiveIffBijective hc c' h)]
   refine spanIdentity fun i hi => ?_
   rw [zModIdentity_14 c c' L L' (Finset.mem_range.1 hi)]
@@ -189,8 +189,8 @@ theorem zMod_64 (hγ : ∀ i, IsBoundedWeight p (γ i)) (θ : ℝ≥0) :
   · have := spanIdentityMemRangeEq_2 D (L := (zMod_30 p n).symm ∘ e) (L' := (zMod_30 p n).symm ∘ e') hM (fun _ => IsBoundedWeight.const θ)
       (fun _ _ _ => inf_le_right)
       (he.comp (uniqueApplySymmApply ((zMod_30 p n).symm.prodCongr (zMod_30 p n).symm))) one_ne_zero 1
-    rwa [top e' (indepGt_5 he).2.1, show natDegreeNeEval_2 1 1 ((zMod_30 p n).symm ∘ e) ((zMod_30 p n).symm ∘ e') =
-      (zMod_30 p n).symm ∘ fun ω => e ω + e' ω from funext fun ω => by simp [natDegreeNeEval_2]] at this
+    rwa [top e' (indepGt_5 he).2.1, show digitwiseLinearCombination 1 1 ((zMod_30 p n).symm ∘ e) ((zMod_30 p n).symm ∘ e') =
+      (zMod_30 p n).symm ∘ fun ω => e ω + e' ω from funext fun ω => by simp [digitwiseLinearCombination]] at this
   · refine spanIdentity fun i hi => ?_
     have hi := Finset.mem_range.1 hi
     rw [← D.mvPolynomialIdentity (hM i) ((he.comp (uniqueApplySymmApply (zMod_30 p n).symm)).comp (zModZMod hi))

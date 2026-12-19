@@ -9,7 +9,7 @@ noncomputable section
 
 namespace ArtinLSeries.PlaceApproximation
 
-open ArithmeticProofFramework ArithmeticProofFramework.RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field ArtinLSeries.PlaceApproximation.ClosedImpl
+open ArithmeticProofFramework ArithmeticProofFramework.RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field ArtinLSeries.PlaceApproximation.UnitLatticeChange
 open scoped NNReal NumberField
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {h : SubmoduleMaskElimMaskData L} {p : valuationSubringInProof L} {ι : Type}
@@ -32,7 +32,7 @@ private theorem indepConditionEq_4 (g : renamingGroup MixedAlphabetIndex) (x x' 
   simp only [GaussianGeometry.arithmeticActionLeftMulMatrix, GaussianGeometry.subgroupEquivNatAbsEq_2]
 
 private theorem inlEqCone (x : h.W.M.F) : (inlInProof_7 h.toExt).φ x =
-    FiniteMassSubmoduleSystem.mapFiltration (renameEqCoeff (denseInProof_6 h.toExt)) (fun B => artinLSeries_27 (denseInProof_6 h.toExt) Unit B) x := rfl
+    FiniteMassSubmoduleSystem.mapFiltration (renameEqCoeff (denseInProof_6 h.toExt)) (fun B => rank_renameEqCoeff_app (denseInProof_6 h.toExt) Unit B) x := rfl
 
 private theorem inlIdentity_48 (x : h.W.M.F) : ((inlInProof_7 h.toExt).φ x).firstMoment = x.firstMoment := by
   rw [inlEqCone]
@@ -169,7 +169,7 @@ theorem submoduleEqTop (U : IndepCondition h p ℓ A ρ o) {γ : ℝ}
     have e' : radius SubalgebraAddBoundMatrixIdentityData = dist SubalgebraAddBoundMatrixIdentityData 0 := rfl
     rw [dist_comm] at hDistBoundToExt_14
     linarith
-  have htzImpl : U.t • kInProof_2 ∈ artinLSeries_12 h.toExt U.r' := by
+  have htzImpl : U.t • kInProof_2 ∈ centeredStepBall h.toExt U.r' := by
     refine ⟨MetricSpaceStepConditionConcaveOn.unfoldMulIdentity hDistBoundToExt_12 U.t, ?_, ?_, labOfApply, hToExt_26, ?_⟩
     · obtain ⟨a, ha⟩ := hDistBoundToExt_9
       exact ⟨U.t * a, ha.smul U.t⟩

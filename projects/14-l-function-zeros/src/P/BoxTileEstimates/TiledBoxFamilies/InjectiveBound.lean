@@ -118,10 +118,10 @@ theorem injectiveBound_3 (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ) 
       le_trans (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ coefficientNormInProof hLeTransIdentity_138) (by positivity)) (hC.posCardLe _)
     have hQ' : (N (e (Sum.inr i)) : ℝ) * sc.T ^ 10 ≤ Q (e (Sum.inr i)) :=
       le_trans (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ coefficientNormInProof (by omega)) (by positivity)) (hC.hLe_4 _)
-    have differentiableOnEqExp : Real.log (Q (e (Sum.inr i))) ≤ sc.T / 2 := by linarith [hC.hLogBound_3 (e (Sum.inr i))]
+    have argumentInProof_397 : Real.log (Q (e (Sum.inr i))) ≤ sc.T / 2 := by linarith [hC.hLogBound_3 (e (Sum.inr i))]
     have key := hcf w sc g (ZeroFreeHalfPlane.ParWidthFactorialBoundTestData.mono hLeTransIdentity_138 invLeInv) hPowEqLeTrans_93 q₀ hC.prime hC.oneLtHaveIMem l L hC.logPos hC.expLeMul
       (st (e (Sum.inr i))) m hC.depth (hC.of_applyInProof _) (hC.le_one _) (hC.tiles _) (hC.supp _) (N (e (Sum.inr i))) hN'
-      (Q (e (Sum.inr i))) hQ' differentiableOnEqExp (J (e (Sum.inr i))) _ _ pairInProof_27
+      (Q (e (Sum.inr i))) hQ' argumentInProof_397 (J (e (Sum.inr i))) _ _ pairInProof_27
     have hsh : mvPolynomialPolynomial_2 (fun o => B' o (e (Sum.inr i))) (lieLeNorm fun o => Z o (e (Sum.inr i))) = fun o => elimInProof_4 o (Sum.inr i) := by
       funext o
       simp [mvPolynomialPolynomial_2, lieLeNorm, elimInProof_4, X, split, zMod_2]
@@ -131,7 +131,7 @@ theorem injectiveBound_3 (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ) 
   have hB' : IsUniformLocal B' := (indepIff.mp hBZ).1
   have hAddBound_16 := logIdentity_105 (w := w) B' hB'
   have hLHS := famBoxEqFam_2 e hν (s, 1) t R J' X hX
-  have hdist : dist ((FamilyOperations.aevalEqAlgebraMap hν (s, 1) t R fun v => FamImpl.productSubmodules (evalEqUniv_2 e J' (ν v))).Y elimInProof_4) (boxSum Finset.univ ddImpl) ≤
+  have hdist : dist ((FamilyOperations.aevalEqAlgebraMap hν (s, 1) t R fun v => FamImpl.pi (evalEqUniv_2 e J' (ν v))).Y elimInProof_4) (boxSum Finset.univ ddImpl) ≤
       (2 * (2 * sc.e) + 22 / (t : ℝ)) * Fintype.card (Pl ⊕ rInProof_4) + ∑ x, dist (cc x) (ddImpl x) :=
     le_trans (dist_triangle _ (boxSum Finset.univ cc) _) (add_le_add hpi prodMulDistribHprod)
   have hsum : ∑ x, dist (cc x) (ddImpl x) ≤ Fintype.card Pl * (4 * (2 * sc.e) + 4 / (t : ℝ)) +
@@ -146,7 +146,7 @@ theorem injectiveBound_3 (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ) 
     calc _ ≤ ∑ _i : rInProof_4, (sc.T ^ (c₁ + 2))⁻¹ := Finset.sum_le_sum fun i _ => hInrIdentity_5 i
       _ = _ := by simp [Finset.sum_const, nsmul_eq_mul]
   have hip := matrixLeDist_2 (entropyFiltration w.A.toGaussianGeometry B')
-    ((FamilyOperations.aevalEqAlgebraMap hν (s, 1) t R fun v => FamImpl.productSubmodules (evalEqUniv_2 e J' (ν v))).Y elimInProof_4) (boxSum Finset.univ ddImpl)
+    ((FamilyOperations.aevalEqAlgebraMap hν (s, 1) t R fun v => FamImpl.pi (evalEqUniv_2 e J' (ν v))).Y elimInProof_4) (boxSum Finset.univ ddImpl)
   rw [hAddBound_16] at hip
   have hS0 : 0 ≤ ∑ α, Real.log (Q α) := Finset.sum_nonneg fun α _ =>
     Real.log_nonneg (by exact_mod_cast Nat.one_le_iff_ne_zero.mpr (NeZero.ne (Q α)))
@@ -173,15 +173,15 @@ theorem injectiveBound_3 (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ) 
     rfl
   rw [hLHS, matrixIdentity]
   rw [matrixIdentity] at hMatrixIdentity_95
-  have hPowerSeriesIdentity_4 : 0 ≤ dist ((FamilyOperations.aevalEqAlgebraMap hν (s, 1) t R fun v => FamImpl.productSubmodules (evalEqUniv_2 e J' (ν v))).Y elimInProof_4) (boxSum Finset.univ ddImpl) :=
+  have hPowerSeriesIdentity_4 : 0 ≤ dist ((FamilyOperations.aevalEqAlgebraMap hν (s, 1) t R fun v => FamImpl.pi (evalEqUniv_2 e J' (ν v))).Y elimInProof_4) (boxSum Finset.univ ddImpl) :=
     dist_nonneg
-  have hmul : √(∑ α, Real.log (Q α)) * dist ((FamilyOperations.aevalEqAlgebraMap hν (s, 1) t R fun v => FamImpl.productSubmodules (evalEqUniv_2 e J' (ν v))).Y elimInProof_4)
+  have hmul : √(∑ α, Real.log (Q α)) * dist ((FamilyOperations.aevalEqAlgebraMap hν (s, 1) t R fun v => FamImpl.pi (evalEqUniv_2 e J' (ν v))).Y elimInProof_4)
       (boxSum Finset.univ ddImpl) ≤ √(∑ α, Real.log (Q α)) * ((2 * (2 * sc.e) + 22 / (t : ℝ)) *
         (Fintype.card Pl + Fintype.card rInProof_4) + (Fintype.card Pl * (4 * (2 * sc.e) + 4 / (t : ℝ)) +
           Fintype.card rInProof_4 * (2 * (2 * sc.e) + 22 / (t : ℝ)))) :=
     mul_le_mul_of_nonneg_left (by linarith) hSqrtNonnegIdentity_5
   have hab := le_abs_self (conePairing (entropyFiltration w.A.toGaussianGeometry B')
-    ((FamilyOperations.aevalEqAlgebraMap hν (s, 1) t R fun v => FamImpl.productSubmodules (evalEqUniv_2 e J' (ν v))).Y elimInProof_4) -
+    ((FamilyOperations.aevalEqAlgebraMap hν (s, 1) t R fun v => FamImpl.pi (evalEqUniv_2 e J' (ν v))).Y elimInProof_4) -
       conePairing (entropyFiltration w.A.toGaussianGeometry B') (boxSum Finset.univ ddImpl))
   linarith
 

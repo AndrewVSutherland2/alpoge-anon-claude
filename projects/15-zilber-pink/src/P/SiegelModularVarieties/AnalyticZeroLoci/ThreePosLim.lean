@@ -39,12 +39,12 @@ theorem injectiveEqCard {M a : ℕ} {𝒜 : Fin (a + 1) → FlipCondition D.n �
   show totalDegreeEqAeval (C.θ 3) c₁ (matrixInProof_4 (𝒜 0) *ᵥ x) i = _
   rw [A0Impl, L.matrixEqOne, one_mulVec]
 
-theorem lift (lim : OptimalSubvarieties.SubringCharZeroCondition_2) (subMembership : SubringSubCondition) (n : ∀ᶠ m in (𝒰 : Filter ℕ), C.θ 3 (y m) c₁ ≠ 0) {p : MatrixMvPolynomialCondition D.n ℝ} (hp : p ∈ D.X)
+theorem lift (lim : OptimalSubvarieties.SubringCharZeroCondition_2) (argumentInProof_508 : SubringSubCondition) (n : ∀ᶠ m in (𝒰 : Filter ℕ), C.θ 3 (y m) c₁ ≠ 0) {p : MatrixMvPolynomialCondition D.n ℝ} (hp : p ∈ D.X)
     (p1 : C.θ 3 p c₁ ≠ 0) (h : OverEvalCondition AlgebraicNumbersImpl 𝒰 (fun m => totalDegreeEqAeval (C.θ 3) c₁ (y m)) (totalDegreeEqAeval (C.θ 3) c₁ p)) {M a : ℕ} {𝒜 : Fin (a + 1) → FlipCondition D.n ℚ}
     (A0Impl : 𝒜 0 = 1) (lv : MatrixZModCondition M 𝒜) {c₀ : Fin (C.r M)} (p0 : C.θ M p c₀ ≠ 0) : ∃ x : ℕ → MatrixMvPolynomialCondition D.n ℝ,
       OverEvalCondition AlgebraicNumbersImpl 𝒰 (fun m => subringMembership C M 𝒜 c₀ (x m)) (subringMembership C M 𝒜 c₀ p) ∧ ∀ᶠ m in (𝒰 : Filter ℕ), x m ∈ D.X ∧
         totalDegreeEqAeval (C.θ 3) c₁ (x m) = totalDegreeEqAeval (C.θ 3) c₁ (y m) ∧ SiegelModularVarieties.IdealIndRenameBindData (C.θ 3 (y m)) (C.θ 3 (x m)) := by
-  obtain ⟨l1, l2Impl⟩ := subMembership D C M _ 𝒜 c₀ lv p hp p0
+  obtain ⟨l1, l2Impl⟩ := argumentInProof_508 D C M _ 𝒜 c₀ lv p hp p0
   obtain ⟨z, hz⟩ := ((lim _ AlgebraicNumbersImpl 𝒰 _ algebraicNumbersCountable).2 _ h).2 _ (subringMembership C M 𝒜 c₀ p) fun j =>
     isAlgebraicAdjoin_9 (fun t ht => (le_sup_right : _ ≤ AlgebraicNumbersImpl ⊔ _) (Subfield.subset_closure ht)) (l2Impl c₁ j p1)
   have h2 : OverEvalCondition AlgebraicNumbersImpl 𝒰 z (subringMembership C M 𝒜 c₀ p) := aevalRenameRenameGt hz .inr

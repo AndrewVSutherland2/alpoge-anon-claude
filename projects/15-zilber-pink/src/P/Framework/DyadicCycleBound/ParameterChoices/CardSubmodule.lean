@@ -50,7 +50,7 @@ private lemma powBoundInProof_657 {G β L n d b τ₁ τ₂ : ℕ} (EvalEvalCond
     Nat.mul_le_mul_left L (add_le_add k3 k4), Nat.mul_le_mul_left L P]
 
 theorem cardSubmodule_6 {T G β L B n d b τ₁ τ₂ : ℕ} (Q J submoduleSubmonoidEnd Kv : Type) [Fintype Q] [Fintype J]
-    [Fintype submoduleSubmonoidEnd] [Fintype Kv] (EvalEvalCondition : 0 < G) (hValuePos_27 : 0 < β) (constantZeroImpl : 0 < B) (hJImpl : card J ≤ G * B * β)
+    [Fintype submoduleSubmonoidEnd] [Fintype Kv] (EvalEvalCondition : 0 < G) (hValuePos_27 : 0 < β) (argumentInProof_141 : 0 < B) (hJImpl : card J ≤ G * B * β)
     (hvImpl : card submoduleSubmonoidEnd + card Kv + 1 ≤ L * d) (hb : L * d + card submoduleSubmonoidEnd + card Kv + 1 ≤ b)
     (hn : B + L * 2 ^ d ≤ n) (h1 : n * β ≤ 2 ^ τ₁) (h2 : G * n ≤ 2 ^ τ₂) :
     SubmoduleCardCondition_4 (10 ^ 8 * (L + 1) * card Q * (G * n * β) * (b + τ₁ + τ₂)) 0

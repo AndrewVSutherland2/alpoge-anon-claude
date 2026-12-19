@@ -259,13 +259,13 @@ def MvPolynomialSmallAevalIsLeftData : Prop := ∀ (f : BinaryPolynomial) (lam :
 
 def ArithmeticDeductionCondition_5 : Prop := BinaryPolynomialCondition → BinaryPolynomialLamCondition_5 → BinaryPolynomialTotalDegreeCondition_3 → BinaryPolynomialTotalDegreeCondition_4 → BinaryPolynomialLamCondition_7 → MvPolynomialSmallAevalIsLeftData
 
-def QuantitativeImpl : Prop := ∀ f : BinaryPolynomial, 3 ≤ f.totalDegree → IsHomogeneousEvalCondition_2 f arithmeticAbelianHeights_3 ∨ ArithmeticActionCondition f arithmeticAbelianHeights_3
+def QuadrantPowerSaving : Prop := ∀ f : BinaryPolynomial, 3 ≤ f.totalDegree → IsHomogeneousEvalCondition_2 f arithmeticAbelianHeights_3 ∨ ArithmeticActionCondition f arithmeticAbelianHeights_3
 
-def FamQuantitativeCondition_3 : Prop := BinaryPolynomialCondition → BinaryPolynomialLamCondition_9 → BinaryPolynomialTotalDegreeCondition_3 → MatrixCondition_5 → BinaryPolynomialLamCondition_7 → MvPolynomialSmallAevalIsLeftData → QuantitativeImpl
+def FamQuantitativeCondition_3 : Prop := BinaryPolynomialCondition → BinaryPolynomialLamCondition_9 → BinaryPolynomialTotalDegreeCondition_3 → MatrixCondition_5 → BinaryPolynomialLamCondition_7 → MvPolynomialSmallAevalIsLeftData → QuadrantPowerSaving
 
 def sumsTailGt : Prop := ∀ f : BinaryPolynomial, IsHomogeneousEvalCondition_2 f Set.univ ∨ ArithmeticActionCondition f Set.univ
 
-def MatrixConditionQuantitativeCondition : Prop := BinaryPolynomialCondition → MatrixCondition_5 → BinaryPolynomialTotalDegreeCondition_4 → QuantitativeImpl → sumsTailGt
+def MatrixConditionQuantitativeCondition : Prop := BinaryPolynomialCondition → MatrixCondition_5 → BinaryPolynomialTotalDegreeCondition_4 → QuadrantPowerSaving → sumsTailGt
 
 def IsIntegralAdjoinCondition : Prop := ∀ (G : BinaryPolynomial) (p q : ℚ[X]), Irreducible G → (0 < p.natDegree ∨ 0 < q.natDegree) →
   aeval ![p, q] G = 0 → ∃ (p₀ q₀ : ℚ[X]) (E : Finset (ℤ × ℤ)), ∀ z : ℤ × ℤ, val G z = 0 → z ∉ E →
@@ -331,7 +331,7 @@ def FrameDerivationCondition (f : BinaryPolynomial) : Prop := ∃ e : ℕ × ℕ
 
 def BinaryPolynomialTotalDegreeCondition_9 : Prop := ∀ f : BinaryPolynomial, FrameDerivationCondition f → f.totalDegree ≤ 2
 
-def QuantitativeEvalConditionCondition : Prop := QuantitativeImpl → BinaryPolynomialUnivCondition → EvalCondition_3 → BinaryPolynomialInjOnCondition → BinaryPolynomialLandauFewCondition_2 → BinaryPolynomialLandauFewCondition → BinaryPolynomialTotalDegreeCondition_9
+def QuantitativeEvalConditionCondition : Prop := QuadrantPowerSaving → BinaryPolynomialUnivCondition → EvalCondition_3 → BinaryPolynomialInjOnCondition → BinaryPolynomialLandauFewCondition_2 → BinaryPolynomialLandauFewCondition → BinaryPolynomialTotalDegreeCondition_9
 
 def BinaryPolynomialTotalDegreeCondition_11 : Prop := ∀ f : BinaryPolynomial, FrameDerivationCondition f → f.totalDegree ≤ 2 →
   ∃ d e g : ℚ, 2 * f = (X 0 + X 1) ^ 2 + C d * X 0 + C e * X 1 + C g
@@ -397,7 +397,7 @@ structure BirationalData : Prop where
   ltTrichotomyEquiv : BinaryPolynomialCondition_3
   projectiveExistsDualEqOne : PairingUniqueCondition
 
-theorem BirationalData.szpiroCount (h : BirationalData) (J : matrixFderiv) (K : ArithmeticCondition_12) :
+theorem BirationalData.binary_polynomial_values (h : BirationalData) (J : matrixFderiv) (K : ArithmeticCondition_12) :
     NotOntoNat ∧ FewIfBelow ∧ PairingUnique ∧ NoIntPairing := by
   have c := h.addIdentity_54 J
   have d := h.lamFinInf h.lamSupport

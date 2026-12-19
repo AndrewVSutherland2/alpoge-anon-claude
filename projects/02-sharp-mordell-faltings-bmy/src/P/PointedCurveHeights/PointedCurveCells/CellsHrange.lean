@@ -11,7 +11,7 @@ noncomputable section
 open MvPolynomial Arithmetic.V.EffectiveForm
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.PointedCurveCells
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells
 open NormalForms
 open HahnSeries (single)
 open SupportMulXAddRightEmbeddingApplyTheory NthLtOfLtCountMapMulLeMulTheory
@@ -385,16 +385,16 @@ theorem cellsHrange : ArithmeticGenusCondition_37 := by
     obtain ⟨⟨h0, h1, h2⟩, -⟩ := (hE u).1 hu
     obtain ⟨⟨h0Impl, h1Impl, h2'⟩, -⟩ := (hE u').1 hu'
     have hu0 : u 0 = ρ (σ t) := aEqB_63 h0 hSmallIdentity_9
-    have hValueEqZero_27 : u' 0 = ρ (σ t) := aEqB_63 h0Impl hSmallIdentity_9
+    have argumentInProof_426 : u' 0 = ρ (σ t) := aEqB_63 h0Impl hSmallIdentity_9
     rw [aevalIdentity_351 γ₀ e₀ _ subtypeCodRestrict_2 (hBaseChange_4 u hu0) matrixInProof_958, isMaximalInProof_12] at h1
-    rw [aevalIdentity_351 γ₀ e₀ _ subtypeCodRestrict_2 (hBaseChange_4 u' hValueEqZero_27) matrixInProof_958, isMaximalInProof_12] at h1Impl
+    rw [aevalIdentity_351 γ₀ e₀ _ subtypeCodRestrict_2 (hBaseChange_4 u' argumentInProof_426) matrixInProof_958, isMaximalInProof_12] at h1Impl
     have hm : IsUnit (subtypeCodRestrict_2 m0) := ⟨⟨_, _, h1, by rw [mul_comm]; exact h1⟩, rfl⟩
     rw [aevalIdentity_351 γ₁ e₁ _ _ (hMulIdentity_493 u hu0 hm h1) diagonalFMembershipMvPolynomial, hQj] at h2
-    rw [aevalIdentity_351 γ₁ e₁ _ _ (hMulIdentity_493 u' hValueEqZero_27 hm h1Impl) diagonalFMembershipMvPolynomial, hQj] at h2'
+    rw [aevalIdentity_351 γ₁ e₁ _ _ (hMulIdentity_493 u' argumentInProof_426 hm h1Impl) diagonalFMembershipMvPolynomial, hQj] at h2'
     funext k
     fin_cases k
-    · exact hu0.trans hValueEqZero_27.symm
+    · exact hu0.trans argumentInProof_426.symm
     · exact aEqB_63 h1 h1Impl
     · exact aEqB_63 h2 h2'
 
-end Arithmetic.MilnorWood.GenusImpl.PointedCurveCells
+end Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells

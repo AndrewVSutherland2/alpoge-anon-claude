@@ -37,7 +37,7 @@ theorem submonoidEndIsomorphicEq {g' : Matrix (Fin 2) (Fin 2) K} (hg' : g'.det �
     (m : ℤ) (hz : c'.z = c.z.shift m) (hz' : c'.z' = c.z'.shift (-m)) :
     𝔟.subInProof_12 g' c' = 𝔟.subInProof_12 g c :=
   (IntSubTheory.hgMatrixEq hg hg' h 𝔟 c').trans (IntSubTheory.hzSwapIdentityEq hz hz' hg 𝔟)
-theorem submonoidEndAevalIffEq (hz : c.z = 0) : 𝔟.subInProof_12 g c = 𝔟.fiber (onePointMatrix g) :=
+theorem submonoidEndAevalIffEq (hz : c.z = 0) : 𝔟.subInProof_12 g c = 𝔟.fiber (firstRowKernelVector g) :=
   IntSubTheory.submonoidEndAevalIffEq hg 𝔟 hz
 theorem algebraMapIdentity_29 (γ : GL (Fin 2) K) : (𝔟.algebraMapInProof_7 γ).subInProof_12 (g * γ) c = 𝔟.subInProof_12 g c := by
   simp only [SaturatedFamily.subInProof_12, SaturatedFamily.oneLeValuation, algebraMapIdentity_41]

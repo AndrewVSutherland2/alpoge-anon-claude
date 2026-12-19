@@ -11,7 +11,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.PermCondition
+namespace ArtinLSeries.ProductFamilyEstimates.PermCondition
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory RadialMetricAction ArtinLSeries.FamilyOperations
 
@@ -19,7 +19,7 @@ variable {w : ZeroFreeHalfPlane.PairMemDomUpperData} {σ σ' : Type} [Fintype σ
 
 theorem famIdentity {Γ : σ → Type} [∀ α, Fintype (Γ α)] (d : σ' ≃ σ) (F : ∀ α, FamImpl w (Γ α))
     (Z : MixedSampleSpace → ∀ α, Γ α) (hZImpl : IsUniformLocal Z) :
-    (FamImpl.productSubmodules F).Y Z = (FamImpl.productSubmodules fun a => F (d a)).Y fun o a => Z o (d a) := by
+    (FamImpl.pi F).Y Z = (FamImpl.pi fun a => F (d a)).Y fun o a => Z o (d a) := by
   obtain ⟨hU, hI⟩ := (iffCardSubmoduleIndep (E := fun α o => Z o α)).mp hZImpl
   obtain ⟨K, hK, hmem, -⟩ := matrixConditionMembership hI (x := fun α => (F α).Y fun o => Z o α)
     fun α => ⟨matrixCondition_4 w.A.prod ((F α).mean _ (hU α)), (F α).fix _ (hU α)⟩
@@ -30,4 +30,4 @@ theorem famIdentity {Γ : σ → Type} [∀ α, Fintype (Γ α)] (d : σ' ≃ σ
   rw [Finset.image_univ_of_surjective d.surjective] at h
   exact h.symm
 
-end ArtinLSeries.CutOutInWeightImpl.PermCondition
+end ArtinLSeries.ProductFamilyEstimates.PermCondition

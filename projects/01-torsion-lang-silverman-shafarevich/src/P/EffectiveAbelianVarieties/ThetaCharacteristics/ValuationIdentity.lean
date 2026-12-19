@@ -163,11 +163,11 @@ theorem valuationIdentity_20 (f : SubalgebraMatrixCondition ε 1 τ.1) (j : ℕ)
   obtain ⟨a, rfl⟩ := QuotientAddGroup.mk_surjective y
   obtain ⟨a', e'⟩ := QuotientAddGroup.mk_surjective (Φ τ a)
   rw [← QuotientAddGroup.mk_nsmul, QuotientAddGroup.eq_zero_iff] at hy
-  obtain ⟨w, finsuppStrictBound, hw⟩ := cNePow_7 hR hρ m0 (fun _ => rfl) hθ k s c one_ne_zero f ⟨j, hy⟩ e'.symm
+  obtain ⟨w, argumentInProof_399, hw⟩ := cNePow_7 hR hρ m0 (fun _ => rfl) hθ k s c one_ne_zero f ⟨j, hy⟩ e'.symm
   obtain ⟨A, B, o⟩ := normLePadicAlgCl k k t' s s ⟨1, one_ne_zero, (one_smul _ _).symm⟩ j
   have a₁ := ((o a hy).2 a ⟨j, hy⟩).1 ⟨1, one_ne_zero, (one_smul _ _).symm⟩
   have a₂ := ((o a hy).2 a' ⟨j, quotientAddGroupEqZeroIffMem e'.symm hy⟩).1
-    ⟨w, finsuppStrictBound, funext fun b => (pow_one _).symm.trans (hw b)⟩
+    ⟨w, argumentInProof_399, funext fun b => (pow_one _).symm.trans (hw b)⟩
   rw [← e', QuotientAddGroup.eq_iff_sub_mem]
   simpa using sub_mem a₂ a₁
 

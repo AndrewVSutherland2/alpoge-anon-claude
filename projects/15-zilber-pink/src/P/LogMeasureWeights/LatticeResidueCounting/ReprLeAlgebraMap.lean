@@ -13,7 +13,7 @@ open ArithmeticProofFramework.ZerosVariant
 noncomputable section
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.HouseNatMulHouseAddLeTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.HouseNatMulHouseAddLeTheory
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field NumberField
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : PairMemDomUpperData L} {ω : TotalDegreeRegularCondition} {Y : ℕ} {ζ : ℝ}
@@ -160,4 +160,4 @@ theorem reprLeAlgebraMap (T : w.IdealPrimesAlgebraMapAbsNormEqData ω Y ζ) (β 
     rw [this]
     exact mul_le_mul_of_nonneg_right (by linarith) hq
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.HouseNatMulHouseAddLeTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.HouseNatMulHouseAddLeTheory

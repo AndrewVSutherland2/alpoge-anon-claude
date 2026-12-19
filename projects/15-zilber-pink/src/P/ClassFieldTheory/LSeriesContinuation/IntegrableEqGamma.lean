@@ -2,7 +2,7 @@ import Mathlib
 import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.LSeriesContinuation.AevalIdentity
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace LSeriesContinuation
 
@@ -48,4 +48,4 @@ theorem integrableEqGamma (c : ℝ) (hc : 0 < c) (β : ℂ) (hβ : 0 < β.re) :
 
 end LSeriesContinuation
 
-end DeductionImpl
+end ClassFieldTheory

@@ -47,7 +47,7 @@ theorem addLeLog_30 {T G e L N : ℝ} (coefficientNormInProof : 1 ≤ T) (hTe : 
       _ = 4 * L ^ 3 := by ring
   have hS0 : 0 < N * (T * G + 2) := by positivity
   have hx : 0 < 2 * (N * (T * G + 2)) / (T * e) := by positivity
-  have differentiableOnEqExp : Real.log (2 * (N * (T * G + 2)) / (T * e)) ≤ 8 * L ^ 4 := by
+  have argumentInProof_397 : Real.log (2 * (N * (T * G + 2)) / (T * e)) ≤ 8 * L ^ 4 := by
     refine (logLeX_7 hx).trans ?_
     have h1 : 2 * (N * (T * G + 2)) / (T * e) ≤ 2 * (N * (T * G + 2)) * e⁻¹ := by
       rw [div_eq_mul_inv, mul_inv]
@@ -70,7 +70,7 @@ theorem addLeLog_30 {T G e L N : ℝ} (coefficientNormInProof : 1 ≤ T) (hTe : 
   have hB : 2000 * N * (N * (T * G + 2)) * Real.log (2 * (N * (T * G + 2)) / (T * e)) ≤ 128000 * L ^ 8 := by
     have h1 : N * (N * (T * G + 2)) ≤ (2 * L) * (4 * L ^ 3) := mul_le_mul hN hS hS0.le (by linarith)
     have h2 : N * (N * (T * G + 2)) * Real.log (2 * (N * (T * G + 2)) / (T * e)) ≤
-        ((2 * L) * (4 * L ^ 3)) * (8 * L ^ 4) := mul_le_mul h1 differentiableOnEqExp hLogNonneg (by positivity)
+        ((2 * L) * (4 * L ^ 3)) * (8 * L ^ 4) := mul_le_mul h1 argumentInProof_397 hLogNonneg (by positivity)
     nlinarith
   refine ⟨hS, by linarith, ?_⟩
   have : 0 ≤ N * (N * (T * G + 2)) * Real.log (2 * (N * (T * G + 2)) / (T * e)) := by positivity
@@ -92,7 +92,7 @@ theorem powLeLog_33 {T N : ℝ} (coefficientNormInProof : 1 ≤ T) (hN1 : 1 ≤ 
   have hS0 : 0 < N * (10 * T ^ 6 + 2) := by positivity
   have hx : 2 * (N * (10 * T ^ 6 + 2)) / (T * (T ^ 3)⁻¹) = 2 * (N * (10 * T ^ 6 + 2)) * T ^ 2 := by
     field_simp
-  have differentiableOnEqExp : Real.log (2 * (N * (10 * T ^ 6 + 2)) / (T * (T ^ 3)⁻¹)) ≤ 48 * T ^ 9 := by
+  have argumentInProof_397 : Real.log (2 * (N * (10 * T ^ 6 + 2)) / (T * (T ^ 3)⁻¹)) ≤ 48 * T ^ 9 := by
     rw [hx]
     refine (logLeX_7 (by positivity)).trans ?_
     calc 2 * (N * (10 * T ^ 6 + 2)) * T ^ 2 ≤ 2 * (24 * T ^ 7) * T ^ 2 := by gcongr
@@ -110,7 +110,7 @@ theorem powLeLog_33 {T N : ℝ} (coefficientNormInProof : 1 ≤ T) (hN1 : 1 ≤ 
       4608000 * T ^ 17 := by
     have h1 : N * (N * (10 * T ^ 6 + 2)) ≤ (2 * T) * (24 * T ^ 7) := mul_le_mul hN hS hS0.le (by positivity)
     have h2 : N * (N * (10 * T ^ 6 + 2)) * Real.log (2 * (N * (10 * T ^ 6 + 2)) / (T * (T ^ 3)⁻¹)) ≤
-        ((2 * T) * (24 * T ^ 7)) * (48 * T ^ 9) := mul_le_mul h1 differentiableOnEqExp hLogNonneg (by positivity)
+        ((2 * T) * (24 * T ^ 7)) * (48 * T ^ 9) := mul_le_mul h1 argumentInProof_397 hLogNonneg (by positivity)
     have e : ((2 * T) * (24 * T ^ 7)) * (48 * T ^ 9) = 2304 * T ^ 17 := by ring
     nlinarith
   refine ⟨hS, by linarith, ?_⟩
@@ -181,8 +181,8 @@ theorem powBoundInProof_1879 {T c : ℝ} (hc : 0 ≤ c) (hT : c ^ 2 ≤ T) (coef
 
 theorem eBound_10 {T e : ℝ} (coefficientNormInProof : 1 ≤ T) (he0 : 0 < e) (hEBound : e * T ^ 20 ≤ 1) : e ≤ T⁻¹ := by
   have hT0Impl : 0 < T := by linarith
-  have memComplSingletonIff : T ≤ T ^ 20 := le_self_pow₀ coefficientNormInProof (by norm_num)
-  have h1 : e * T ≤ 1 := le_trans (mul_le_mul_of_nonneg_left memComplSingletonIff he0.le) hEBound
+  have argumentInProof_436 : T ≤ T ^ 20 := le_self_pow₀ coefficientNormInProof (by norm_num)
+  have h1 : e * T ≤ 1 := le_trans (mul_le_mul_of_nonneg_left argumentInProof_436 he0.le) hEBound
   calc e = (e * T) * T⁻¹ := by field_simp
     _ ≤ 1 * T⁻¹ := mul_le_mul_of_nonneg_right h1 (inv_pos.2 hT0Impl).le
     _ = T⁻¹ := one_mul _

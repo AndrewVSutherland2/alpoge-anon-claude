@@ -1,7 +1,7 @@
 import Mathlib
 import P.ClassFieldTheory.LocalNormIndex.SubgroupAdicCompletion
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -129,12 +129,12 @@ private lemma localIndexNeZero (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K))
     localIndexImpl K M v.asIdeal k ≠ 0 := by
   classical
   obtain ⟨π, hπ⟩ := v.intValuation_exists_uniformizer
-  have hValueNeZero : (π : K) ≠ 0 := by
+  have argumentInProof_428 : (π : K) ≠ 0 := by
     intro h
     have h' : π = 0 := by exact_mod_cast h
     rw [h', map_zero] at hπ
     exact WithZero.zero_ne_coe hπ
-  set adicCompletionInProof_2 : Kˣ := Units.mk0 (π : K) hValueNeZero with hVMembership_2
+  set adicCompletionInProof_2 : Kˣ := Units.mk0 (π : K) argumentInProof_428 with hVMembership_2
   set n := Module.finrank K M with hn
   have hnpos : 0 < n := Module.finrank_pos
   set I : Ideal (𝓞 K) := v.asIdeal ^ (k + 1) with hI
@@ -277,4 +277,4 @@ end NormIndex
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

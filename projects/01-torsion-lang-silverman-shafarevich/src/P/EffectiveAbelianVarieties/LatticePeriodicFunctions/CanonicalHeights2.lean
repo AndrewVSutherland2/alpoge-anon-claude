@@ -48,13 +48,13 @@ theorem ContinuousZeroAnalyticOnNhdPiIffTheory.linearIndependentAdjoin (s : subr
   exact (mul_eq_zero.1 a).resolve_right (mul_ne_zero (valueNeZero _) (add_comm (mvPolynomialEqAeval b) w ▸ hw))
 
 theorem canonicalHeights_36 (prodLeSum : CanonicalHeights.DifferentiableContinuousCondition) : CanonicalHeights.AddSubmonoidSubringCondition := by
-  intro h e W c₀ ε θ minpolyIdentity T _ x τ ρ pts
+  intro h e W c₀ ε θ minpolyIdentity T _ x τ ρ argumentInProof_498
   have s := minpolyIdentity.sg
   obtain ⟨π, hπ⟩ := s.algebraMapEqAeval
   have injectiveIdentity : ∀ z, ∃ v, mapsToIdentity W v = z := fun z => hπ ▸ π.surjective z
   have mvPolynomialInr : AnalyticOnNhd ℂ (periodPair 4 W) Set.univ :=
     analyticOnNhdGt (Ω := fun _ => W) (z := fun u => u) isOpen_univ (fun _ _ => differentiableOn_const _) differentiableOn_id (fun _ _ => s) 4
-  have valuationLtOne_9 : ∀ a (v : V (Fin h)), ρ a = v → ∃ t : ℂ, t ≠ 0 ∧ inlIdentity 4 W v = t • (e ∘ x a) := fun a v q => (pts.val a v q).imp fun t k =>
+  have valuationLtOne_9 : ∀ a (v : V (Fin h)), ρ a = v → ∃ t : ℂ, t ≠ 0 ∧ inlIdentity 4 W v = t • (e ∘ x a) := fun a v q => (argumentInProof_498.val a v q).imp fun t k =>
     ⟨fun z => s.valueNeZero_10 (m := 4) (by decide) (by decide) v (by rw [k, z, zero_smul]), k⟩
   have up : ∀ a (q : Q), ∃ (t : ℂ) (v : V (Fin h)), e ∘ (q • x a) = t • inlIdentity 4 W v := fun a q => by
     obtain ⟨v, hvImpl⟩ := QuotientAddGroup.mk_surjective (ρ a)
@@ -69,7 +69,7 @@ theorem canonicalHeights_36 (prodLeSum : CanonicalHeights.DifferentiableContinuo
     have addBound_2 : Continuous fun v => eval₂ e (t • periodPair 4 W (mapsToIdentity W v)) P :=
       (analyticAtGtPolynomial e (Y := fun z => t • periodPair 4 W z) (fun p _ => (mvPolynomialInr p trivial).const_smul (c := t)) P).continuous.comp (hπ ▸ π.continuous : Continuous (mapsToIdentity W))
     refine comapInProof.induction_on v (isClosed_eq addBound_2 continuous_const) fun a => ?_
-    obtain ⟨u, -, k⟩ := valuationLtOne_9 _ _ (pts.tor a)
+    obtain ⟨u, -, k⟩ := valuationLtOne_9 _ _ (argumentInProof_498.tor a)
     rw [s.inlIdentityEqPow] at k
     rw [(eq_inv_smul_iff₀ (valueNeZero _)).2 k, smul_smul, smul_smul]
     exact all e _ P (q _) _, fun q a u => e.injective (by

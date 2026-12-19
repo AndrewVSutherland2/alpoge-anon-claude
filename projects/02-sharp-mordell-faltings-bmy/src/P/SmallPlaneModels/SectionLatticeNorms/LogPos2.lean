@@ -59,7 +59,7 @@ theorem logPos_21 {F : Type} [Field F] [NumberField F] {α : Type*} [Fintype α]
       (∀ (l : HeightOneSpectrum (𝓞 F)) i, l.valuation F (N * y i) ≤ 1) ∧
       ∀ (v : InfinitePlace F) i, v (y i) ≤ N := by
   classical
-  obtain ⟨N₀, hN₀, differentiableOnEqExp, hw⟩ := mvPolynomialDistinct_2 y
+  obtain ⟨N₀, hN₀, argumentInProof_397, hw⟩ := mvPolynomialDistinct_2 y
   set d : ℝ := (finrank ℚ F : ℝ)
   have hd : 0 ≤ d := Nat.cast_nonneg _
   set K : ℕ := ⌈Real.exp (d * H)⌉₊

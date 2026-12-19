@@ -32,12 +32,12 @@ theorem matrixIdentity_579 (l : submoduleFrame) {M : ℕ} {𝔲 : Sub r} (D : di
       ∀ y, Matrix.of (fderiv ℂ (fun w i j => β w i j) w y) ∈ evalEqCoeff (detNeAlgebraMap g 𝔲) (β w) → y = 0) :
     ∃ B : (Fin (z + u) → ℂ) → normedAddCommGroupNormedSpace_2 (g + r), ∀ w ∈ Metric.ball (0 : Fin (z + u) → ℂ) ρ, AnalyticAt ℂ B w ∧
       (IntegralIdentityLogCondition 𝔮 (Matrix.of (B w)) ∧ Matrix.of (B w) ∈ D.detLog F.AlgebraicNumbersImpl p) ∧ (∀ a, fderiv ℂ B w a = 0 → ∀ i, a i = 0) ∧
-      ∀ i, Matrix.of (fderiv ℂ B w (Pi.single (Fin.natAdd z i) 1)) = distBound_6 g ((Real.pi * I : ℂ)⁻¹ • matrixInProof_12 (matrixInProof_4 (S i))) := by
+      ∀ i, Matrix.of (fderiv ℂ B w (Pi.single (Fin.natAdd z i) 1)) = lowerRightBlock g ((Real.pi * I : ℂ)⁻¹ • matrixInProof_12 (matrixInProof_4 (S i))) := by
   let S' : Fin u → Pt r := fun i => (Real.pi * I : ℂ)⁻¹ • matrixInProof_12 (matrixInProof_4 (S i))
   let R : (Fin (z + u) → ℂ) →L[ℂ] Fin z → ℂ := ContinuousLinearMap.pi fun i => .proj (Fin.castAdd u i)
   let L : (Fin (z + u) → ℂ) →L[ℂ] normedAddCommGroupNormedSpace_2 (g + r) :=
-    ∑ i, (ContinuousLinearMap.proj (R := ℂ) (φ := fun _ => ℂ) (Fin.natAdd z i)).smulRight (fun a a' => distBound_6 g (S' i) a a')
-  have eL : ∀ w, Matrix.of (L w) = distBound_6 g (∑ i, w (Fin.natAdd z i) • S' i) := fun w => by
+    ∑ i, (ContinuousLinearMap.proj (R := ℂ) (φ := fun _ => ℂ) (Fin.natAdd z i)).smulRight (fun a a' => lowerRightBlock g (S' i) a a')
+  have eL : ∀ w, Matrix.of (L w) = lowerRightBlock g (∑ i, w (Fin.natAdd z i) • S' i) := fun w => by
     refine Eq.trans ?_ (map_sum (toFunDistBound g r) _ _).symm
     simp only [map_smul, L, ContinuousLinearMap.sum_apply, ContinuousLinearMap.smulRight_apply]
     rfl
@@ -79,7 +79,7 @@ theorem matrixIdentity_579 (l : submoduleFrame) {M : ℕ} {𝔲 : Sub r} (D : di
     have hp : (Real.pi * I : ℂ)⁻¹ ≠ 0 := inv_ne_zero (mul_ne_zero (by exact_mod_cast Real.pi_ne_zero) I_ne_zero)
     have e5 := S2Impl (fun i => a (Fin.natAdd z i) * (Real.pi * I : ℂ)⁻¹) (by simpa only [mul_smul] using e4)
     exact Fin.addCases (fun i => congrFun e3Impl i) fun i => (mul_eq_zero.1 (e5 i)).resolve_right hp
-  · change _ = distBound_6 g (S' i)
+  · change _ = lowerRightBlock g (S' i)
     have tendstoGtAtTop : R (Pi.single (Fin.natAdd z i) 1) = 0 := funext fun a => Pi.single_eq_of_ne (castAddNeNatAdd_3 a i) _
     rw [specInProof_3 w hw, tendstoGtAtTop, map_zero, zero_add, eL, Finset.sum_eq_single i (fun a _ h => by simp [h]) (by simp)]
     simp
@@ -106,20 +106,20 @@ theorem minpolyIdentityBound_9 (l : submoduleFrame) {ι : Type} {B : ι → Pt (
 theorem inrIdentity_66 {M : ℕ} (𝒥 : MatrixCoeffCarrier g r M) (T Δ : Pt (g + r)) (k : elimAddCases g r M) :
     differentiableOnGtFderiv 𝒥.η T Δ (inr (inl k)) = differentiableOnGtFderiv (F.totalDegreeEqAeval (co M) 𝒥.c₀) T Δ k := rfl
 theorem inrIdentity_69 {M : ℕ} (𝒥 : MatrixCoeffCarrier g r M) (T : Pt (g + r)) (k : elimAddCases g r M) : 𝒥.η T (inr (inl k)) = F.totalDegreeEqAeval (co M) 𝒥.c₀ T k := rfl
-theorem finrankIdentityIdentity_18 {G ω : ℕ} (frameInProof : matrixSymplecticGroup G ℂ) (Ξ : Fin ω → Pt G) : ∃ coeffEqSupport : FrameElimCondition G ω → ℂ, ∀ ε i j,
-    coeffEqSupport (ε, none, (i, j)) = finrankIdentity frameInProof 1 0 (cond ε (inr i) (inl i)) j ∧
-      ∀ s, coeffEqSupport (ε, some s, (i, j)) = finrankIdentity frameInProof 0 (Ξ s) (cond ε (inr i) (inl i)) j :=
+theorem finrankIdentityIdentity_18 {G ω : ℕ} (frameInProof : matrixSymplecticGroup G ℂ) (Ξ : Fin ω → Pt G) : ∃ argumentInProof_455 : FrameElimCondition G ω → ℂ, ∀ ε i j,
+    argumentInProof_455 (ε, none, (i, j)) = finrankIdentity frameInProof 1 0 (cond ε (inr i) (inl i)) j ∧
+      ∀ s, argumentInProof_455 (ε, some s, (i, j)) = finrankIdentity frameInProof 0 (Ξ s) (cond ε (inr i) (inl i)) j :=
   ⟨fun e => e.2.1.elim (finrankIdentity frameInProof 1 0) (fun s => finrankIdentity frameInProof 0 (Ξ s)) (cond e.1 (inr e.2.2.1) (inl e.2.2.1)) e.2.2.2,
     fun _ _ _ => ⟨by simp only [Option.elim_none], fun _ => by simp only [Option.elim_some]⟩⟩
-theorem overEqEval_2 {M ω : ℕ} (𝒥 : MatrixCoeffCarrier g r M) (coeffEqSupport : FrameElimCondition (g + r) ω → ℂ) {f : (elimAddCases g r M → ℂ) → ℂ} (h : submoduleSubmodule_2 𝒥.k₀ f) :
-    ∃ Q, Over 𝒥.k₀ Q ∧ ∀ T, f (F.totalDegreeEqAeval (co M) 𝒥.c₀ T) = eval (Sum.elim (𝒥.η T) coeffEqSupport) Q := by
+theorem overEqEval_2 {M ω : ℕ} (𝒥 : MatrixCoeffCarrier g r M) (argumentInProof_455 : FrameElimCondition (g + r) ω → ℂ) {f : (elimAddCases g r M → ℂ) → ℂ} (h : submoduleSubmodule_2 𝒥.k₀ f) :
+    ∃ Q, Over 𝒥.k₀ Q ∧ ∀ T, f (F.totalDegreeEqAeval (co M) 𝒥.c₀ T) = eval (Sum.elim (𝒥.η T) argumentInProof_455) Q := by
   obtain ⟨P, o, e⟩ := h
   obtain ⟨Q, hOverIdentity_3, eQImpl⟩ := submoduleSubmodule_2.ev o (e := fun (x : containsSpecialLinear_5 𝒥 ⊕ FrameElimCondition (g + r) ω → ℂ) k => x (inl (inr (inl k)))) fun k => submoduleSubmodule_2.existsArithmeticAbelianHeights _
   refine ⟨Q, hOverIdentity_3, fun T => ?_⟩
   rw [e, ← eQImpl]
   simp only [Sum.elim_inl, inrIdentity_69]
 theorem idealIdentity_6 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (k : ConjData) (b : MvPolynomialSubringCondition_2) (bijectiveKer : ValuationConditionAnalyticOnNhd) : LieMvPolynomialCondition_2 := by
-  intro g r M c 𝒯 hg 𝔲 D hs 𝔮 hu 𝒮 evalEqFderiv u S S1 S2Impl p hp
+  intro g r M c 𝒯 hg 𝔲 D hs 𝔮 hu 𝒮 argumentInProof_463 u S S1 S2Impl p hp
   obtain ⟨β, ρ, hρ, b1Impl, b2Impl⟩ := bijectiveKer g r M c 𝒯 hg 𝔲 D 𝔮 hu p hp
   generalize D.aevalLeMul p = z at β b1Impl b2Impl ⊢
   obtain ⟨B, hB⟩ := matrixIdentity_579 l D hu S1 S2Impl hρ b1Impl b2Impl
@@ -127,8 +127,8 @@ theorem idealIdentity_6 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame
   have mBImpl := fun w hw => (hB w hw).2.1
   clear b1Impl b2Impl β
   have z0 := Metric.mem_ball_self (x := (0 : Fin (z + u) → ℂ)) hρ
-  obtain ⟨𝒥, measurableSetInProof_35, m0⟩ := evalEqFderiv _ (mBImpl 0 z0).1.1
-  have t0 : Tendsto (fun s => Matrix.of (B s)) (𝓝 0) (𝓝[detEqUniv g r] (Matrix.of (B 0))) :=
+  obtain ⟨𝒥, measurableSetInProof_35, m0⟩ := argumentInProof_463 _ (mBImpl 0 z0).1.1
+  have t0 : Tendsto (fun s => Matrix.of (B s)) (𝓝 0) (𝓝[upperLeftSiegelDomain g r] (Matrix.of (B 0))) :=
     tendsto_nhdsWithin_iff.2 ⟨(botGt 0 z0).continuousAt,
       Filter.mem_of_superset (Metric.ball_mem_nhds 0 hρ) fun s hs => (mBImpl s hs).1.1⟩
   obtain ⟨ρ', hLamBound_4, hb⟩ := Metric.mem_nhds_iff.1 ((t0.eventually (𝒥.op _ m0).2.2.1).and (Metric.ball_mem_nhds 0 hρ))
@@ -137,9 +137,9 @@ theorem idealIdentity_6 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame
   have singleIdentity := fun w (hw : w ∈ Metric.ball (0 : Fin (z + u) → ℂ) ρ') => analyticAtGtMatrix_2 b.hB1 𝒥 (botGt w (hb hw).2)
     (Filter.mem_of_superset (Metric.isOpen_ball.mem_nhds hw) fun s hs => (hb hs).1)
   obtain ⟨ω, frameInProof, Ξ, ch, powBoundInProof_3⟩ := minpolyIdentityBound_9 l (B := fun s => Matrix.of (B s)) hValueNeZero_52 fun w hw => (mBImpl w (hb hw).2).1
-  obtain ⟨coeffEqSupport, hc⟩ := finrankIdentityIdentity_18 frameInProof Ξ
+  obtain ⟨argumentInProof_455, hc⟩ := finrankIdentityIdentity_18 frameInProof Ξ
   have := 𝒥.logLeFinrank.1
-  obtain ⟨w, hw, gen⟩ := k.conjInProof_30 _ _ ((fun P s => eval (Sum.elim (𝒥.η (Matrix.of (B s))) coeffEqSupport) P) '' {P | Over 𝒥.k₀ P})
+  obtain ⟨w, hw, gen⟩ := k.conjInProof_30 _ _ ((fun P s => eval (Sum.elim (𝒥.η (Matrix.of (B s))) argumentInProof_455) P) '' {P | Over 𝒥.k₀ P})
     Metric.isOpen_ball con ((mvPolynomialOver _ _).image _) (by
       rintro _ ⟨P, -, rfl⟩ s hs
       exact analyticAtGtMvPolynomial_2 (fun i => by
@@ -159,7 +159,7 @@ theorem idealIdentity_6 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame
     ⟨w, hw, Filter.mem_of_superset (Metric.isOpen_ball.mem_nhds hw) powBoundInProof_2⟩
   have pf : ∀ s ∈ Metric.ball (0 : Fin (z + u) → ℂ) ρ', ∀ f, submoduleSubmodule_2 𝒥.k₀ f → f (F.totalDegreeEqAeval (co M) 𝒥.c₀ (Matrix.of (B w))) = 0 →
       f (F.totalDegreeEqAeval (co M) 𝒥.c₀ (Matrix.of (B s))) = 0 := fun s hs f hf h0 => by
-    obtain ⟨Q, hOverIdentity_3, eQImpl⟩ := overEqEval_2 𝒥 coeffEqSupport hf
+    obtain ⟨Q, hOverIdentity_3, eQImpl⟩ := overEqEval_2 𝒥 argumentInProof_455 hf
     rw [eQImpl] at h0 ⊢
     exact gen _ ⟨Q, hOverIdentity_3, rfl⟩ h0 s hs
   have mu : ∀ s ∈ Metric.ball (0 : Fin (z + u) → ℂ) ρ', Matrix.of (B s) ∈ submoduleSubmodule (lieInProof_2 𝔲 (Matrix.of (B w))) (Matrix.of (B w)) := by
@@ -176,10 +176,10 @@ theorem idealIdentity_6 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame
               Matrix.of (B s) ∈ D.detLog F.AlgebraicNumbersImpl _)
         exact ⟨_, ⟨γ, hγ, rfl⟩, T', x1, x2Impl.symm⟩
     exact fun s hs => (arithmeticActionSubsetSubmodule G l D.symm (baseVarInProof_2 l hγ) oneMemPow).2 (y ⟨w, hw, rfl⟩) (y ⟨s, hs, rfl⟩)
-  obtain ⟨x, v1, v2, v3, gLePow⟩ : ∃ x : ContainsSpecialLinearImpl 𝒥 (z + u) ω → ℂ, (∀ k, x (inl k) = Sum.elim (𝒥.η (Matrix.of (B w))) coeffEqSupport k) ∧
+  obtain ⟨x, v1, v2, v3, gLePow⟩ : ∃ x : GermIndex 𝒥 (z + u) ω → ℂ, (∀ k, x (inl k) = Sum.elim (𝒥.η (Matrix.of (B w))) argumentInProof_455 k) ∧
       (∀ j k, x (inr (inl (j, k))) = differentiableOnGtFderiv 𝒥.η (Matrix.of (B w)) (Matrix.of (fderiv ℂ B w (Pi.single j 1))) k) ∧
       (∀ s, x (inr (inr (inl s))) = t s) ∧ ∀ j k, x (inr (inr (inr (j, k)))) = lam j k :=
-    ⟨Sum.elim (Sum.elim (𝒥.η (Matrix.of (B w))) coeffEqSupport)
+    ⟨Sum.elim (Sum.elim (𝒥.η (Matrix.of (B w))) argumentInProof_455)
       (Sum.elim (fun e => differentiableOnGtFderiv 𝒥.η (Matrix.of (B w)) (Matrix.of (fderiv ℂ B w (Pi.single e.1 1))) e.2)
         (Sum.elim t fun e => lam e.1 e.2)), by simp only [Sum.elim_inl, Sum.elim_inr, implies_true, and_self]⟩
   have el : ∀ ε i j, natDegreeNeEval x ε i j = (matrixInProof_37 (Matrix.of (B w)) * kkImpl) (cond ε (inr i) (inl i)) j := fun ε i j => by
@@ -191,7 +191,7 @@ theorem idealIdentity_6 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame
     (mBImpl w (hb hw).2).1, (hb hw).1, (mBImpl w (hb hw).2).2, fun k => by rw [v1, Sum.elim_inl], by rw [e1, e2], by rwa [e1],
     fun P o h0 j => ?_, fun j => ⟨_, subIsSymm _, v2 j⟩, fun i k => ?_, fun j j' => ?_, fun 𝒳 x1 x2Impl powBoundInProof_2 => ?_⟩
   · rw [funext v1] at h0 ⊢
-    have d1 := hasDerivAtGtMvPolynomial (x := fun t : ℂ => Sum.elim (𝒥.η (Matrix.of (B (w + t • Pi.single j 1)))) coeffEqSupport)
+    have d1 := hasDerivAtGtMvPolynomial (x := fun t : ℂ => Sum.elim (𝒥.η (Matrix.of (B (w + t • Pi.single j 1)))) argumentInProof_455)
       (x' := Sum.elim (fun k => x (inr (inl (j, k)))) fun _ => 0) (t := 0) (fun i => by
         cases i with
         | inl i => simp only [Sum.elim_inl, v2]; exact (singleIdentity w hw i).2 _

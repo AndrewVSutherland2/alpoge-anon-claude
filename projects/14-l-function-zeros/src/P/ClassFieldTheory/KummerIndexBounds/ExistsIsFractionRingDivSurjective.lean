@@ -6,7 +6,7 @@ import P.ClassFieldTheory.KummerIndexBounds.LocalIndex
 import P.ClassFieldTheory.KummerIndexBounds.AlgebraMapGalCondition
 import P.ClassFieldTheory.KummerIndexBounds.EmbeddingOfIsRealIff
 
-namespace DeductionImpl.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition
+namespace ClassFieldTheory.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition
 
 open NumberField NumberField.InfinitePlace Complex
 
@@ -42,7 +42,7 @@ theorem existsIsFractionRingDivSurjective (S : Finset (Ideal (𝓞 K))) (hS : �
   obtain ⟨a, b, hb, hab⟩ := IsFractionRing.div_surjective (A := 𝓞 K) (y : K)
   have hab' : (a : K) / (b : K) = (y : K) := hab
   have hb0Impl : b ≠ 0 := nonZeroDivisors.ne_zero hb
-  have hValueEqZero_18 : (b : K) ≠ 0 := by exact_mod_cast hb0Impl
+  have argumentInProof_421 : (b : K) ≠ 0 := by exact_mod_cast hb0Impl
   have haK : (a : K) ≠ 0 := by
     intro h0
     rw [h0, zero_div] at hab'
@@ -54,10 +54,10 @@ theorem existsIsFractionRingDivSurjective (S : Finset (Ideal (𝓞 K))) (hS : �
     simp
   have hIntegrableGt : Ideal.span {a} ≠ ⊥ := by rwa [Ne, Ideal.span_singleton_eq_bot]
   have hIntegrableGt_2 : Ideal.span {b} ≠ ⊥ := by rwa [Ne, Ideal.span_singleton_eq_bot]
-  have hIccEqIooSubsetIccSelf : y = Units.mk0 (a : K) haK * (Units.mk0 (b : K) hValueEqZero_18)⁻¹ := by
+  have hIccEqIooSubsetIccSelf : y = Units.mk0 (a : K) haK * (Units.mk0 (b : K) argumentInProof_421)⁻¹ := by
     ext
     simp [← hab', div_eq_mul_inv]
-  have hUnitsIdentity_8 : V (Units.mk0 (a : K) haK) = V (Units.mk0 (b : K) hValueEqZero_18) := by
+  have hUnitsIdentity_8 : V (Units.mk0 (a : K) haK) = V (Units.mk0 (b : K) argumentInProof_421) := by
     rw [hIccEqIooSubsetIccSelf, map_mul, map_inv, mul_inv_eq_one] at hOneIdentity_21
     exact hOneIdentity_21
   have hfac : UniqueFactorizationMonoid.normalizedFactors (Ideal.span {a}) =
@@ -66,7 +66,7 @@ theorem existsIsFractionRingDivSurjective (S : Finset (Ideal (𝓞 K))) (hS : �
     by_cases hSubringGtMvPolynomial : P.IsMaximal
     · by_cases errInProof_14 : P ∈ S
       · have h1 := hV a (Units.mk0 (a : K) haK) rfl ⟨P, errInProof_14⟩
-        have h2 := hV b (Units.mk0 (b : K) hValueEqZero_18) rfl ⟨P, errInProof_14⟩
+        have h2 := hV b (Units.mk0 (b : K) argumentInProof_421) rfl ⟨P, errInProof_14⟩
         rw [hUnitsIdentity_8, h2] at h1
         have h3 : ArtinReciprocity.NormIndex.finInf K (Ideal.span {b}) P = ArtinReciprocity.NormIndex.finInf K (Ideal.span {a}) P := by
           exact_mod_cast h1
@@ -80,7 +80,7 @@ theorem existsIsFractionRingDivSurjective (S : Finset (Ideal (𝓞 K))) (hS : �
         have hE : a * z = b * x := by
           apply IsFractionRing.injective (𝓞 K) K
           have e1 : algebraMap (𝓞 K) K x = (y : K) * algebraMap (𝓞 K) K z := hyz.symm
-          have hAlgebraMapDistinct_16 : algebraMap (𝓞 K) K b ≠ 0 := hValueEqZero_18
+          have hAlgebraMapDistinct_16 : algebraMap (𝓞 K) K b ≠ 0 := argumentInProof_421
           rw [map_mul, map_mul, e1, ← hab]
           field_simp
         have hI : Ideal.span {a} * Ideal.span {z} = Ideal.span {b} * Ideal.span {x} := by
@@ -107,4 +107,4 @@ theorem existsIsFractionRingDivSurjective (S : Finset (Ideal (𝓞 K))) (hS : �
 
 end
 
-end DeductionImpl.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition
+end ClassFieldTheory.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition

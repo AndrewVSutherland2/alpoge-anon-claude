@@ -18,7 +18,7 @@ theorem finrankLeNcard (n d : ℕ) : (finsuppAntidiagUniv n d).card ≤ (d + 1) 
     fun α _ β _ h => DFunLike.coe_injective h
   rwa [Fintype.card_piFinset, Finset.prod_const, Finset.card_range, Finset.card_univ, Fintype.card_fin] at h
 
-theorem evalLeUniv_2 {n m : ℕ} {P : addSubmonoidInProof n} (hP : P.IsHomogeneous m) {B : ℝ} (constantZeroImpl : 0 ≤ B) (hB : ∀ α, ‖P.coeff α‖ ≤ B)
+theorem evalLeUniv_2 {n m : ℕ} {P : addSubmonoidInProof n} (hP : P.IsHomogeneous m) {B : ℝ} (argumentInProof_141 : 0 ≤ B) (hB : ∀ α, ‖P.coeff α‖ ≤ B)
     {x : Fin n → ℂ} (hx : ∀ a, ‖x a‖ ≤ 1) : ‖eval x P‖ ≤ ((m + 1) ^ n : ℕ) * B := by
   rw [eval_eq']
   have h1 : ‖∑ α ∈ P.support, P.coeff α * ∏ i, x i ^ α i‖ ≤ ∑ _α ∈ P.support, B := by
@@ -31,7 +31,7 @@ theorem evalLeUniv_2 {n m : ℕ} {P : addSubmonoidInProof n} (hP : P.IsHomogeneo
     rw [norm_pow]
     exact pow_le_one₀ (norm_nonneg _) (hx i)
   rw [Finset.sum_const, nsmul_eq_mul] at h1
-  refine h1.trans (mul_le_mul_of_nonneg_right (Nat.cast_le.2 (le_trans (Finset.card_le_card fun α hα => ?_) (finrankLeNcard n m))) constantZeroImpl)
+  refine h1.trans (mul_le_mul_of_nonneg_right (Nat.cast_le.2 (le_trans (Finset.card_le_card fun α hα => ?_) (finrankLeNcard n m))) argumentInProof_141)
   have : ∑ i, α i = m := by
     rw [← hP (mem_support_iff.1 hα), Finsupp.weight_apply, Finsupp.sum_fintype] <;> simp
   exact Finset.mem_finsuppAntidiag.2 ⟨this, Finset.subset_univ _⟩
@@ -58,7 +58,7 @@ theorem addNotMemInsert {n d r : ℕ} (d2 : 2 ≤ d) (e : MvPolynomialCertIsHomo
     (co : ∀ α, ‖P.coeff α‖ ≤ B) {l : Fin e.s}
     (h₂ : ∀ i j (x : Fin n → ℂ), (∀ a, ‖x a‖ ≤ 1) → ‖eval x (map (val P) (e.G l i j))‖ ≤ B)
     (hD : 1 ≤ ‖val P (e.φ l)‖ * B ^ r) (hT : (n + 1) * B ^ (r + 1) ≤ T) : EqvMvPolynomialCondition d T P := by
-  have constantZeroImpl : 0 ≤ B := zero_le_one.trans B1Impl
+  have argumentInProof_141 : 0 ≤ B := zero_le_one.trans B1Impl
   have hPowEqLeMulOfOneLeLeft : B ^ (r + 1) ≤ (n + 1) * B ^ (r + 1) :=
     le_mul_of_one_le_left (by positivity) (le_add_of_nonneg_left n.cast_nonneg)
   have powerSeries : 0 ≤ T := le_trans (by positivity) hT
@@ -68,12 +68,12 @@ theorem addNotMemInsert {n d r : ℕ} (d2 : 2 ≤ d) (e : MvPolynomialCertIsHomo
   simp only [map_mul, map_pow, eval_C, eval_X, xiImpl, one_pow, mul_one, map_sum] at q
   have s : ‖val P (e.φ l)‖ ≤ ∑ _j : Fin n, B * ‖fun j => eval x (pderiv j P)‖ := by
     rw [q]
-    refine norm_sum_le_of_le _ fun j _ => (norm_mul_le _ _).trans (mul_le_mul (h₂ i j x x1) ?_ (norm_nonneg _) constantZeroImpl)
+    refine norm_sum_le_of_le _ fun j _ => (norm_mul_le _ _).trans (mul_le_mul (h₂ i j x x1) ?_ (norm_nonneg _) argumentInProof_141)
     exact norm_le_pi_norm (fun j => eval x (pderiv j P)) j
   rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at s
   refine le_trans ?_ (mul_le_mul_of_nonneg_right hT (norm_nonneg _))
   refine hD.trans ((mul_le_mul_of_nonneg_right s (by positivity)).trans ?_)
-  have t0 := mul_nonneg (pow_nonneg constantZeroImpl (r + 1)) (norm_nonneg fun j => eval x (pderiv j P))
+  have t0 := mul_nonneg (pow_nonneg argumentInProof_141 (r + 1)) (norm_nonneg fun j => eval x (pderiv j P))
   rw [pow_succ] at t0 ⊢
   linarith
 
@@ -104,7 +104,7 @@ theorem sMemEval (constantCoeffEqAdd : MvPolynomialIsHomogeneousCondition_3) (il
   have hom' := hom.C_mul ((b : L) ^ d)
   refine ⟨b, ?_⟩
   generalize C ((b : L) ^ d) * F = F' at co subgroupZMod_6 it hom' ⊢
-  obtain ⟨l, finsuppStrictBound⟩ := e.ne L F' (Nat.cast_ne_zero.2 (by omega)) hom' subgroupZMod_6
+  obtain ⟨l, argumentInProof_399⟩ := e.ne L F' (Nat.cast_ne_zero.2 (by omega)) hom' subgroupZMod_6
   have idealInProof_6 : ∀ ψ, IsIntegral ℤ (val F' ψ) := fun ψ =>
     show eval₂ (Int.castRingHom L) (fun α => F'.coeff α) ψ ∈ integralClosure ℤ L from
       eval₂_mem (fun _ _ => intCast_mem _ _) it
@@ -112,7 +112,7 @@ theorem sMemEval (constantCoeffEqAdd : MvPolynomialIsHomogeneousCondition_3) (il
   have wbImpl : ∀ ι : L →+* ℂ, ‖ι (val F' (e.φ l))‖ ≤ c * M ^ c := fun ι => by
     rw [← zModMatrix ℂ ι]
     exact (h _ M M1Impl (co ι) l).1
-  obtain ⟨D, D0Impl, ⟨z, existsEqNegOfNatSmul, hz⟩, hD⟩ := idealEqLog le_rfl (idealInProof_6 _) finsuppStrictBound B1Impl wbImpl
+  obtain ⟨D, D0Impl, ⟨z, existsEqNegOfNatSmul, hz⟩, hD⟩ := idealEqLog le_rfl (idealInProof_6 _) argumentInProof_399 B1Impl wbImpl
   refine ⟨D, b0Impl, D0Impl, ?_, fun L' _ _ => ⟨fun α => ?_, ?_, fun ι => ?_⟩⟩
   · obtain ⟨ι⟩ : Nonempty (L →+* ℂ) := inferInstance
     refine (hD ι).trans (le_trans ?_ (hPowEqLeMulOfOneLeLeft.trans hT))
@@ -130,33 +130,33 @@ theorem sMemEval (constantCoeffEqAdd : MvPolynomialIsHomogeneousCondition_3) (il
     rw [zModMatrix]
     exact ((Nat.one_le_cast (α := ℝ)).2 D0Impl).trans (hD _)
 
-theorem top (fromBlocksIdentity : SmoothHypersurfacesEffectiveForm) {n s c m k r : ℕ} {H : ℝ} (hr : 1 ≤ r) (H1 : 1 ≤ H) (hn : n ≤ s) (hk : k ≤ m) :
+theorem top (argumentInProof_473 : SmoothHypersurfacesEffectiveForm) {n s c m k r : ℕ} {H : ℝ} (hr : 1 ≤ r) (H1 : 1 ≤ H) (hn : n ≤ s) (hk : k ≤ m) :
     (n + 1) * (c * (H ^ k) ^ c) ^ (r + 1) ≤ valuationLePow (s + 1 + (c + m * c + 1 + 1 + (c + m * c + 1) + 1) + 1) r H := by
   have H0 : 0 ≤ H := zero_le_one.trans H1
-  have b0Impl : ∀ a, 0 ≤ valuationLePow a r H := fun a => H0.trans (fromBlocksIdentity a 0 r 0 0 H H hr H1).1
+  have b0Impl : ∀ a, 0 ≤ valuationLePow a r H := fun a => H0.trans (argumentInProof_473 a 0 r 0 0 H H hr H1).1
   have a1 : (H ^ k) ^ c ≤ valuationLePow (m * c) r H := by
-    have := (fromBlocksIdentity 0 0 r 0 (m * c) H H hr H1).2.2.2.2.1
+    have := (argumentInProof_473 0 0 r 0 (m * c) H H hr H1).2.2.2.2.1
     rw [zero_add] at this
     refine le_trans ?_ this
     rw [← pow_mul]
-    exact (pow_le_pow_right₀ H1 (Nat.mul_le_mul_right c hk)).trans (pow_le_pow_left₀ H0 (fromBlocksIdentity 0 0 r 0 0 H H hr H1).1 _)
+    exact (pow_le_pow_right₀ H1 (Nat.mul_le_mul_right c hk)).trans (pow_le_pow_left₀ H0 (argumentInProof_473 0 0 r 0 0 H H hr H1).1 _)
   have a2 : c * (H ^ k) ^ c ≤ valuationLePow (c + m * c + 1) r H :=
-    (mul_le_mul (fromBlocksIdentity 0 0 r 0 c H H hr H1).2.1 a1 (by positivity) (b0Impl _)).trans (fromBlocksIdentity c (m * c) r 0 0 H H hr H1).2.2.2.1
+    (mul_le_mul (argumentInProof_473 0 0 r 0 c H H hr H1).2.1 a1 (by positivity) (b0Impl _)).trans (argumentInProof_473 c (m * c) r 0 0 H H hr H1).2.2.2.1
   generalize c + m * c + 1 = A at a2 ⊢
   have a3 : (c * (H ^ k) ^ c) ^ (r + 1) ≤ valuationLePow (A + 1 + A + 1) r H := by
     refine (pow_le_pow_left₀ (by positivity) a2 _).trans ?_
     rw [pow_succ]
-    exact (mul_le_mul_of_nonneg_right (fromBlocksIdentity A 0 r 0 0 H H hr H1).2.2.2.2.2.1 (b0Impl _)).trans
-      (fromBlocksIdentity (A + 1) A r 0 0 H H hr H1).2.2.2.1
+    exact (mul_le_mul_of_nonneg_right (argumentInProof_473 A 0 r 0 0 H H hr H1).2.2.2.2.2.1 (b0Impl _)).trans
+      (argumentInProof_473 (A + 1) A r 0 0 H H hr H1).2.2.2.1
   have a4Impl : (n : ℝ) + 1 ≤ valuationLePow (s + 1) r H :=
-    le_trans (by exact_mod_cast Nat.succ_le_succ hn) (fromBlocksIdentity 0 0 r 0 (s + 1) H H hr H1).2.1
-  exact (mul_le_mul a4Impl a3 (by positivity) (b0Impl _)).trans (fromBlocksIdentity (s + 1) (A + 1 + A + 1) r 0 0 H H hr H1).2.2.2.1
+    le_trans (by exact_mod_cast Nat.succ_le_succ hn) (argumentInProof_473 0 0 r 0 (s + 1) H H hr H1).2.1
+  exact (mul_le_mul a4Impl a3 (by positivity) (b0Impl _)).trans (argumentInProof_473 (s + 1) (A + 1 + A + 1) r 0 0 H H hr H1).2.2.2.1
 
 end submonoidInProof_8
 
 open submonoidInProof_8 in
 theorem computableMap_3 : PrimrecFactorialCondition → SmoothHypersurfacesEffectiveForm → IsHomogeneousAddSubmonoidCondition → MvPolynomialIsHomogeneousCondition_3 → CharZeroValuationSubringCondition → NumberFieldMvPolynomialCondition_83 := by
-  rintro evalEqPow fromBlocksIdentity ⟨a, ha, el⟩ constantCoeffEqAdd ilImpl
+  rintro evalEqPow argumentInProof_473 ⟨a, ha, el⟩ constantCoeffEqAdd ilImpl
   have ad : ∀ {f g : ℕ → ℕ}, Computable f → Computable g → Computable fun σ => f σ + g σ :=
     fun {f g} hf hg => ((evalEqPow f g).2 hf hg).1
   have mu : ∀ {f g : ℕ → ℕ}, Computable f → Computable g → Computable fun σ => f σ * g σ :=
@@ -175,7 +175,7 @@ theorem computableMap_3 : PrimrecFactorialCondition → SmoothHypersurfacesEffec
   have hk : (finsuppAntidiagUniv n d).card * d + 1 ≤ (σ + 1) ^ σ * σ + 1 := Nat.succ_le_succ (Nat.mul_le_mul ((finrankLeNcard n d).trans
     ((Nat.pow_le_pow_left (Nat.succ_le_succ hd) n).trans (Nat.pow_le_pow_right (by omega) hn))) hd)
   refine sMemEval constantCoeffEqAdd ilImpl d2 e (c := (a σ + 1) ^ σ * a σ) (by omega) (fun P M M1Impl co l => ⟨?_, fun i j x hx => ?_⟩) F H1 rfl
-    (top fromBlocksIdentity finrank_pos H1 hn hk) hom smImpl sz
+    (top argumentInProof_473 finrank_pos H1 hn hk) hom smImpl sz
   · exact (evalIdentity P M M1Impl co l).1.trans (mono M1Impl ac ac)
   · refine (evalLeUniv_2 ((submoduleGt_4 l i j).map (val P)) (B := a σ * M ^ a σ) (by positivity) (fun β => ?_) hx).trans ?_
     · rw [coeff_map]

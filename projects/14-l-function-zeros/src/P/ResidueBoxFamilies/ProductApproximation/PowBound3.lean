@@ -5,7 +5,7 @@ public import P.ResidueBoxFamilies.ProductApproximation.Base
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.BaseSqrtLeLeftTheory.Base
+namespace ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.BaseSqrtLeLeftTheory.Base
 
 variable {T h Y carrierInProof_13 Θ η s c K : ℝ} {n : ℕ} (b : Base T h Y carrierInProof_13 Θ η s c K n)
 include b
@@ -60,13 +60,13 @@ theorem sqrtBound_13 {C₃ intermediateFieldIndepConditionMap e7Impl r rr o a ρ
           mul_le_mul_of_nonneg_left hOLePow (mul_nonneg hK0 hq0Impl)
       _ ≤ Real.sqrt η / 100 :=
           b.powLeSqrt_2 (mul_le_mul_of_nonneg_left (hq.trans (by linarith)) hK0)
-  have ltOfLeOfNeSubAddCancel : C₃ * T⁻¹ ≤ Real.sqrt η / 100 := by
+  have argumentInProof_482 : C₃ * T⁻¹ ≤ Real.sqrt η / 100 := by
     calc C₃ * T⁻¹ ≤ K * T⁻¹ := key _ hT0Impl
       _ ≤ K * T ^ (-(1 / 2 : ℝ)) := mul_le_mul_of_nonneg_left powLePowIffRightOfLtOne hK0
       _ ≤ Real.sqrt η / 100 := b.powLeSqrt_2 hKInclusion
   have hSqrtEqMulNonneg : 0 ≤ Real.sqrt η := Real.sqrt_nonneg _
   have hA : C₃ * (ε + 2 / T) + C₃ * e7Impl + C₃ * η * Real.sqrt (r * carrierInProof_13) + C₃ * Real.sqrt (rr + 1) * o + C₃ * T⁻¹ ≤
-      C * ε + Real.sqrt η / 2 := by linarith only [t1, mapMulMulNeZeroEq, t3Impl, univPiFinset, ltOfLeOfNeSubAddCancel, hSqrtEqMulNonneg]
+      C * ε + Real.sqrt η / 2 := by linarith only [t1, mapMulMulNeZeroEq, t3Impl, univPiFinset, argumentInProof_482, hSqrtEqMulNonneg]
   have hMulEqMulNonneg_3 : T ≤ a * ρ := by
     rw [ha]
     have h1 := b.oneLeH
@@ -119,4 +119,4 @@ theorem powBoundInProof_665 {τ : ℝ} {E : ℕ} (hτ : h⁻¹ ≤ τ) (hlo : 3 
   rw [e, mul_comm τ]
   exact mul_le_mul hP hτ (inv_nonneg.mpr listHeightLog.le) (by positivity)
 
-end ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.BaseSqrtLeLeftTheory.Base
+end ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.BaseSqrtLeLeftTheory.Base

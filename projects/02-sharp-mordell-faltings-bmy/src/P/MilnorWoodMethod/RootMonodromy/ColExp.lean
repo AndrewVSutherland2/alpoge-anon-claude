@@ -52,7 +52,7 @@ private theorem cIdentity_12 {u v : Fin d → ℂ} (hvImpl : Function.Injective 
 
 theorem colExp : ColContinuousCondition := by
   intro d R x col c m g hx hcol hc hsep hAlgebraMapIdentity_14 hg
-  obtain ⟨f, hf, rEqZero, hf2⟩ := hg
+  obtain ⟨f, hf, argumentInProof_438, hf2⟩ := hg
   set y := R.y (x 0) with hy
   set z : ℝ → Fin d → ℂ := fun θ i => c i + exp (m * θ * I) * (y i - c i) with hz
   have hInjectiveIdentity_12 : Function.Injective y := fun i j hij => (R.sorted (x 0)).injective (by simp only [← hy, hij])
@@ -197,7 +197,7 @@ theorem colExp : ColContinuousCondition := by
       rw [← h0]
       exact strictMonoPermEq fun i j => by rw [hlt, hlt, hz0Impl θ hm, hz0Impl 0 hm]
     have e := hint 0 (2 * Real.pi) (by positivity) (by simp [hm]; positivity)
-    rw [hσ1, hσ1, mul_inv_cancel, hL1Impl, rEqZero, one_mul, hf2] at e
+    rw [hσ1, hσ1, mul_inv_cancel, hL1Impl, argumentInProof_438, one_mul, hf2] at e
     subst e
     intro i
     simp [hm]
@@ -233,7 +233,7 @@ theorem colExp : ColContinuousCondition := by
   have hfkImpl : ∀ k : ℕ, f (k * (h + h)) = (L (σ h)⁻¹ * L (σ h)) ^ k := by
     intro k
     induction k with
-    | zero => simp [rEqZero]
+    | zero => simp [argumentInProof_438]
     | succ k ih =>
       have hLtOfLtOfLeIdentity_3 : 0 ≤ h := by positivity
       have e : ((k + 1 : ℕ) : ℝ) * (h + h) = k * (h + h) + h + h := by push_cast; ring

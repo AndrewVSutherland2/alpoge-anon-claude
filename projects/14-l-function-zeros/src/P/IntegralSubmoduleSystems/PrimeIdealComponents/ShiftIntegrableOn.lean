@@ -4,7 +4,7 @@ public import P.IntegralSubmoduleSystems.PrimeIdealComponents.ClosedEq
 public import P.IntegralSubmoduleSystems.PrimeIdealComponents.SubIdentity2
 import P.Framework.GaussianModels.StepRankIntegrals.RangeGtRel
 import P.Framework.SubmoduleSystems.CAT0Geometry.Isometry
-import P.Framework.SubmoduleSystems.MeasuredSystems.ComapSubmodule2
+import P.Framework.SubmoduleSystems.MeasuredSystems.ActionCompHom
 import P.Framework.SubmoduleSystems.LatticeSystemsAndDegrees.RelBound
 
 @[expose] public section
@@ -16,7 +16,7 @@ noncomputable section
 
 namespace ArtinLSeries.PlaceApproximation.InfMemInfLeInfLeftTheory
 
-open ArithmeticProofFramework ArtinLSeries.PlaceApproximation ArtinLSeries.PlaceApproximation.ClosedImpl
+open ArithmeticProofFramework ArtinLSeries.PlaceApproximation ArtinLSeries.PlaceApproximation.UnitLatticeChange
 
 section LocSubmoduleCondition_2
 
@@ -92,7 +92,7 @@ theorem relInProof_13 (h : ElimInrCondition T Λ) (a b : T.L Unit) (r : ℝ) :
   (congrArg (RealValuedLattice.rel (L := ↥(T.L Unit)) a) (shiftInProof_4 h r b)).trans
     (relInProof_17 h a (ShiftLattice.shift (L := ↥((T.isTranscendenceBasisInProof Λ h).L Unit)) r b)).symm
 
-theorem shiftBound_5 (h : ElimInrCondition T Λ) {E : ℝ} (hb : T.BoundedDegreeImpl Λ E) :
+theorem shiftBound_5 (h : ElimInrCondition T Λ) {E : ℝ} (hb : T.NearUnitLattice Λ E) :
     (⟨Λ.pow Unit, subUnivIdentityMem h Unit⟩ : T.L Unit) ≤ T.shift E Unit ⟨T.o.pow Unit, T.pow_mem Unit⟩ := by
   show Λ.pow Unit ≤ (T.shift E Unit ⟨T.o.pow Unit, T.pow_mem Unit⟩).1
   rw [shiftIdentity_30]
@@ -100,7 +100,7 @@ theorem shiftBound_5 (h : ElimInrCondition T Λ) {E : ℝ} (hb : T.BoundedDegree
   rw [ArithmeticProofFramework.ClosedSubmoduleSystem.nIdentity, ArithmeticProofFramework.ClosedSubmoduleSystem.nIdentity]
   exact hb.2
 
-theorem shiftBound_7 (h : ElimInrCondition T Λ) {E : ℝ} (hb : T.BoundedDegreeImpl Λ E) :
+theorem shiftBound_7 (h : ElimInrCondition T Λ) {E : ℝ} (hb : T.NearUnitLattice Λ E) :
     (⟨T.o.pow Unit, T.pow_mem Unit⟩ : T.L Unit) ≤ T.shift E Unit ⟨Λ.pow Unit, subUnivIdentityMem h Unit⟩ := by
   show T.o.pow Unit ≤ (T.shift E Unit ⟨Λ.pow Unit, subUnivIdentityMem h Unit⟩).1
   rw [shiftIdentity_30]
@@ -115,7 +115,7 @@ theorem shiftBound_7 (h : ElimInrCondition T Λ) {E : ℝ} (hb : T.BoundedDegree
 
 end ArtinLSeries.PlaceApproximation.InfMemInfLeInfLeftTheory
 
-namespace ArtinLSeries.PlaceApproximation.ClosedImpl
+namespace ArtinLSeries.PlaceApproximation.UnitLatticeChange
 
 open ArithmeticProofFramework ArtinLSeries.PlaceApproximation.InfMemInfLeInfLeftTheory
 
@@ -125,7 +125,7 @@ def valuationLePow (h : ElimInrCondition T Λ) : ℝ := max 0 h.2.choose
 
 theorem valueNonneg_186 (h : ElimInrCondition T Λ) : 0 ≤ valuationLePow h := le_max_left _ _
 
-theorem boundedDegree_63 (h : ElimInrCondition T Λ) : T.BoundedDegreeImpl Λ (valuationLePow h) := by
+theorem boundedDegree_63 (h : ElimInrCondition T Λ) : T.NearUnitLattice Λ (valuationLePow h) := by
   have hPrimrecSuccIdentity_3 : T.o ∈ T.C Unit := hSSIdentityMem
   obtain ⟨h1, h2⟩ := h.2.choose_spec
   exact And.intro ((ArithmeticProofFramework.ClosedSubmoduleSystem.subAddCancelSubNonnegLe (le_max_right 0 _) hPrimrecSuccIdentity_3).trans h1)
@@ -242,9 +242,9 @@ theorem valueNonnegBoundedDegree (h : ElimInrCondition T Λ) {S : T.Sub ι} (hS 
     (T.isTranscendenceBasisInProof Λ h).limUnderAtTop_2 (subInProof_104 (T := T) h S) n = T.limUnderAtTop_2 S n - T.limUnderAtTop_2 S Λ := by
   exact subIdentity_135 h (valueNonneg_186 h) (boundedDegree_63 h) hS hn
 
-theorem directSumSubmodulesIdentity_23 (h : ElimInrCondition T Λ) {κ : Type} [Fintype κ] {S : T.Sub ι} {S' : T.Sub κ} (hS : T.IsPure S)
+theorem directSumIdentity_23 (h : ElimInrCondition T Λ) {κ : Type} [Fintype κ] {S : T.Sub ι} {S' : T.Sub κ} (hS : T.IsPure S)
     (hS' : T.IsPure S') : subInProof_104 h (S.directSum S') = (subInProof_104 h S).directSum (subInProof_104 h S') := by
   unfold subInProof_104
-  rw [ArithmeticProofFramework.ClosedSubmoduleSystem.directSumSubmodulesIdentity_7 _ hS.1 hS'.1, ArithmeticProofFramework.SubmoduleSystem.Sub.directSumSubmodulesIdentity_2, ArithmeticProofFramework.SubmoduleSystem.Sub.directSumSubmodulesIdentity_3]
+  rw [ArithmeticProofFramework.ClosedSubmoduleSystem.directSumIdentity_7 _ hS.1 hS'.1, ArithmeticProofFramework.SubmoduleSystem.Sub.directSumIdentity_2, ArithmeticProofFramework.SubmoduleSystem.Sub.directSumIdentity_3]
 
-end ArtinLSeries.PlaceApproximation.ClosedImpl
+end ArtinLSeries.PlaceApproximation.UnitLatticeChange

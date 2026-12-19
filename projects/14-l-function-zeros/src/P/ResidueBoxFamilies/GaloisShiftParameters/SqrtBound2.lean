@@ -15,7 +15,7 @@ theorem sqrtBound_14 {A aQ c₀ : ℝ} (hA : 0 ≤ A) (hc₀ : 2 * A + |aQ| + 20
     ∀ N M : ℕ, 1 ≤ N → 1 ≤ M → ((N * n * M : ℕ) : ℝ) ≤ x ^ aQ →
       0 ≤ rangeInclusion_6 d n (x ^ (-(3 * A + 12))) (x ^ c₀) ∧
       (2 : ℝ) ^ galInProof_2 A x * (rangeInclusion_6 d n (x ^ (-(3 * A + 12))) (x ^ c₀) + 3 * galInProof_2 A x / x ^ c₀) ≤ 1 ∧
-      artinLSeries_44 (galInProof_2 A x) (64 * n) (bMembership N n M) (rangeInclusion_6 d n (x ^ (-(3 * A + 12))) (x ^ c₀)) (x ^ c₀)
+      approxErrorBound (galInProof_2 A x) (64 * n) (bMembership N n M) (rangeInclusion_6 d n (x ^ (-(3 * A + 12))) (x ^ c₀)) (x ^ c₀)
           (Real.sqrt (N * n * M * (rangeInclusion n + 1) * d * 4 * n)) /
         Real.sqrt ((N * n * M * ((rangeInclusion n + 1) * 2 ^ galInProof_2 A x) : ℕ) : ℝ) ≤ x ^ (-A) := by
   have hA0Impl : 0 ≤ 2 * A + 7 := by linarith
@@ -61,13 +61,13 @@ theorem sqrtBound_14 {A aQ c₀ : ℝ} (hA : 0 ≤ A) (hc₀ : 2 * A + |aQ| + 20
     have h2 : (n : ℝ) ^ 2 ≤ x ^ 2 := pow_le_pow_left₀ (by positivity) hAddEqNEq 2
     rw [Real.rpow_two]
     linarith [mul_le_mul_of_nonneg_left h2 (by positivity : (0 : ℝ) ≤ 2601 * d)]
-  have differentiableOnEqExp : Real.logb 2 x ≤ 2 * x := by
+  have argumentInProof_397 : Real.logb 2 x ≤ 2 * x := by
     rw [← Real.log_div_log, div_le_iff₀ (Real.log_pos one_lt_two)]
     linarith [Real.log_le_sub_one_of_pos hx0, Real.log_two_gt_d9,
       mul_le_mul_of_nonneg_left Real.log_two_gt_d9.le hx0.le]
   have hg : (galInProof_2 A x : ℝ) ≤ (4 * A + 25) * x := by
     have := galLeLogb hA hx1
-    linarith [mul_le_mul_of_nonneg_left differentiableOnEqExp hA0Impl]
+    linarith [mul_le_mul_of_nonneg_left argumentInProof_397 hA0Impl]
   have hS : 1 / x ^ c₀ = x ^ (-c₀) := by rw [Real.rpow_neg hx0.le, one_div]
   have he0 : 0 < x ^ (-(3 * A + 12)) := Real.rpow_pos_of_pos hx0 _
   have hs0 : 0 < x ^ (-c₀) := Real.rpow_pos_of_pos hx0 _
@@ -164,7 +164,7 @@ theorem sqrtBound_14 {A aQ c₀ : ℝ} (hA : 0 ≤ A) (hc₀ : 2 * A + |aQ| + 20
       ← Real.sqrt_mul (show (0 : ℝ) ≤ (N : ℝ) * n * M by positivity)]
     congr 1; simp only [rangeInclusion]; push_cast; ring
   rw [hρ, hden]
-  unfold artinLSeries_44
+  unfold approxErrorBound
   exact key _ _ _ _ _ _ _ _ _ _ (by linarith) h2 hS1 ha hSqrtIdentity_19 hr1 ht rfl rfl
     (Real.sqrt_pos.mpr hP0) hxp
 

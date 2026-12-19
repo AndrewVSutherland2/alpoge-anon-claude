@@ -1,11 +1,11 @@
 import P.PointedCurveHeights.CurvesDiscsAndForms.ValuationSubringValuationCondition2
 
 namespace Arithmetic.MilnorWood.MarkedCurves.SubmoduleMvPolynomialCondition_3
-open GenusImpl.MetricBallCondition
+open PointedCurveNormalForms.MetricBallCondition
 
 structure RestrictIsOpenBaseSecData : Prop where
   orderInProof : TopologicalSpaceMeromorphicAt
-  cells : GenusImpl.NormalForms.TopIntSmulSubData
+  cells : PointedCurveNormalForms.NormalForms.TopIntSmulSubData
   freeRingFilterCondition : MetricDistPData
   tableInProof_2 : IsUnitSmallCondition_2
   cellsInProof : ModelValuationSubringCondition_2

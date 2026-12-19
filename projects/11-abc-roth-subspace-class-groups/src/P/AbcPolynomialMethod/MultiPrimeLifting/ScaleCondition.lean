@@ -12,13 +12,13 @@ def LogScaleScaleCondition_2 : Prop := ∀ {A : ArithmeticGaussianGeometry} {d :
   ∃ (y : A.M.F) (supportLeLog : Finset ℕ) (err : Nat.Primes → ℝ),
     (A.IsFiniteStepGenerated y ∧ BinaryForms.IsIntegerStepWithin y ⌊W.logScale_3 ^ (W.naturalInProof_14 + 5)⌋₊) ∧
     PrimesResSubmoduleErrData d W.rootAck W.naturalInProof_14 W.naturalInProof_19 W.scale
-      (zilberPinkHeightsIdentity W.scale W.subringMembershipScale_3) W.matrixNeZero j z (ResidueGeometry.submoduleInProof_60 z 0) y supportLeLog err
+      (windowSecondMoment W.scale W.subringMembershipScale_3) W.matrixNeZero j z (ResidueGeometry.submoduleInProof_60 z 0) y supportLeLog err
 
 def LogScaleScaleCondition : Prop := ∀ {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} (W : RootAckScaleLargeScaleData d n)
   (j : Fin n) (z : ℝ), W.logScale_3 ^ 2 ≤ z → z ≤ 2 * W.scale →
   ∃ (y : A.M.F) (B : Finset Nat.Primes),
     A.IsFiniteStepGenerated y ∧ BinaryForms.IsIntegerStepWithin y W.hEvenInProof ∧
-    d.D y ≤ (1 + W.logScale) * ((j : ℕ) + 1) * zilberPinkHeightsIdentity W.scale W.subringMembershipScale_3 * z + W.logScaleRootAck ∧
+    d.D y ≤ (1 + W.logScale) * ((j : ℕ) + 1) * windowSecondMoment W.scale W.subringMembershipScale_3 * z + W.logScaleRootAck ∧
     (B.card : ℝ) ≤ 2 * W.logScale_3⁻¹ ^ 3 * idealNeZero W.scale + 2 * W.scale ^ 4 ∧
     ∀ P ∈ primesInProof_5 W.scale, P ∉ B →
       ∃ E, ZModCondition_2 ((P : ℕ) ^ n) (fun _ : Unit => ResidueGeometry.submoduleInProof_60 z 0) E (W.scale⁻¹ ^ 4) ∧
@@ -55,7 +55,7 @@ private theorem powLeJ_3 {t J : ℝ} {b : ℕ} (ht : 20 ≤ t) (hJImpl : t ^ (10
 private theorem powNonneg_10 {J t : ℝ} {b : ℕ} {Λ : Finset ℝ}
     (hη : 0 < subringMembership J ∧ subringMembership J < 1 / 4) (hmem : ∀ l ∈ Λ, 0 < l ∧ ResidueGeometry.hiEnd (subringMembership J) l ≤ t ^ b)
     (hcard : (Λ.card : ℝ) ≤ 2 * t ^ 2) :
-    0 ≤ zilberPinkHeightsIdentity J Λ ∧ zilberPinkHeightsIdentity J Λ ≤ 2 * t ^ 2 * t ^ (2 * b) := by
+    0 ≤ windowSecondMoment J Λ ∧ windowSecondMoment J Λ ≤ 2 * t ^ 2 * t ^ (2 * b) := by
   obtain ⟨hValueNonneg_21, hOneBound_22⟩ := hη
   have hlo : ∀ l ∈ Λ, 0 ≤ ResidueGeometry.lo (subringMembership J) l ∧ ResidueGeometry.lo (subringMembership J) l ≤ t ^ b := by
     intro l hl
@@ -71,7 +71,7 @@ private theorem powNonneg_10 {J t : ℝ} {b : ℕ} {Λ : Finset ℝ}
     have h2 : (1 + subringMembership J / 2) / (1 - subringMembership J / 4) ≤ 2 := (div_le_iff₀ hpos).2 (by linarith)
     linarith [Real.log_le_sub_one_of_pos hr]
   refine ⟨Finset.sum_nonneg fun l _ => mul_nonneg (sq_nonneg _) hWLeD.1, ?_⟩
-  calc zilberPinkHeightsIdentity J Λ ≤ Λ.card • (t ^ b) ^ 2 := Finset.sum_le_card_nsmul _ _ _ fun l hl =>
+  calc windowSecondMoment J Λ ≤ Λ.card • (t ^ b) ^ 2 := Finset.sum_le_card_nsmul _ _ _ fun l hl =>
         (mul_le_of_le_one_right (sq_nonneg _) hWLeD.2).trans
           (pow_le_pow_left₀ (hlo l hl).1 (hlo l hl).2 2)
     _ = (Λ.card : ℝ) * (t ^ b) ^ 2 := nsmul_eq_mul _ _
@@ -140,7 +140,7 @@ private theorem powBoundInProof_864 {t J e : ℝ} {b : ℕ} (ht : 20 ≤ t) (hb 
 private theorem filterLeMul_5 (S : Finset Nat.Primes) {f : Nat.Primes → ℝ}
     (hf : ∀ P, 0 ≤ f P) {T ε : ℝ} (h : ∑ P ∈ S, f P * Real.log (P : ℕ) ≤ T) :
     ((S.filter fun P => ε < f P).card : ℝ) * ε ≤ 2 * T := by
-  have differentiableOnEqExp : ∀ P : Nat.Primes, 0 ≤ Real.log (P : ℕ) := fun P => Real.log_natCast_nonneg _
+  have argumentInProof_397 : ∀ P : Nat.Primes, 0 ≤ Real.log (P : ℕ) := fun P => Real.log_natCast_nonneg _
   calc ((S.filter fun P => ε < f P).card : ℝ) * ε
       = 2 * ((S.filter fun P => ε < f P).card • (ε * (1 / 2))) := by rw [nsmul_eq_mul]; ring
     _ ≤ 2 * ∑ P ∈ S.filter (fun P => ε < f P), f P * Real.log (P : ℕ) := by
@@ -150,7 +150,7 @@ private theorem filterLeMul_5 (S : Finset Nat.Primes) {f : Nat.Primes → ℝ}
     _ ≤ 2 * T := by
         gcongr
         exact (Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _)
-          fun P _ _ => mul_nonneg (hf P) (differentiableOnEqExp P)).trans h
+          fun P _ _ => mul_nonneg (hf P) (argumentInProof_397 P)).trans h
 
 private theorem powBoundInProof_425 {J : ℝ} {P : Nat.Primes}
     (hP : P ∈ primesInProof_5 J) : J ^ 10 ≤ ((P : ℕ) : ℝ) ∧ ((P : ℕ) : ℝ) ≤ 2 * J ^ 10 := by
@@ -168,7 +168,7 @@ theorem hzErr_2 : ScaleCondition := by
     RootAckScaleLargeScaleData.logScale_3] at hz ⊢
   have hJ0Impl : 0 < W.scale := by linarith [hl.hJBound]
   have hz0Impl : 0 ≤ z := by nlinarith
-  have hκ : 0 ≤ zilberPinkHeightsIdentity W.scale W.subringMembershipScale_3 ∧ _ :=
+  have hκ : 0 ≤ windowSecondMoment W.scale W.subringMembershipScale_3 ∧ _ :=
     powNonneg_10 (valueNonneg_19 W.logInProof_11.largeImpl) W.logInProof_11.mem W.logInProof_11.card
   have hj : ((j : ℕ) : ℝ) + 1 ≤ Real.log W.scale := by
     have : ((j : ℕ) : ℝ) + 1 ≤ n := by exact_mod_cast j.isLt

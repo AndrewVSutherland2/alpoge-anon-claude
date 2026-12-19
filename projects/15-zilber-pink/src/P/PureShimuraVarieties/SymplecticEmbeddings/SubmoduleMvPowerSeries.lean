@@ -22,7 +22,7 @@ theorem xMembershipActionLe (h0 : 0 < N') (d : N ∣ N') : submoduleMvPowerSerie
   refine xMembership_60 (subalgebraIffIdeal.1 ((subalgebraIffIdeal.2 e.symm).actionInProof d)) (Subring.closure_le.2 ?_ m)
   rintro _ ⟨σ, v, s, h, h3, rfl⟩
   exact primrecSuccIdentity_3 s h h3 h0 d
-theorem mulMembership_51 (l1 : coefficientNormImpl) {σ : ℂ ≃+* ℂ} {v : ℕ → matrixSymplecticGroup g ℤ} (s : ∀ a ∈ k, σ a = a) (h : SrcTgtCoreConditionToRData σ τ τ v)
+theorem mulMembership_51 (l1 : ComplexStructureFacts) {σ : ℂ ≃+* ℂ} {v : ℕ → matrixSymplecticGroup g ℤ} (s : ∀ a ∈ k, σ a = a) (h : SrcTgtCoreConditionToRData σ τ τ v)
     (h3 : CoreCondition 3 (v 3) 1) (h0 : 0 < N) : J (Fin g) ℤ * (v N)ᵀ * -J (Fin g) ℤ ∈ submoduleMvPowerSeries k τ N := by
   obtain ⟨w, a, b⟩ := (iffPosOfDvdOfPosCastNeZero.1 h).2.2.fderivIdentity (subgroupGtArithmeticAction l1 h.tgt)
   obtain ⟨c, -, hc⟩ := h.mul N h0
@@ -32,7 +32,7 @@ theorem mulMembership_51 (l1 : coefficientNormImpl) {σ : ℂ ≃+* ℂ} {v : �
     rw [mul_smul_comm, neg_mul, J_squared, neg_neg, smul_mul_assoc, one_mul]
   rw [e, map_mul _ _ (w N), map_mul _ (-_), ← subalgebraIffIdeal.1 hc]
   simp only [map_mul, map_neg, mul_assoc, (b N h0).2, mul_one, mul_neg, neg_mul]
-theorem existsAddSubgroupClosure (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (h : τ ∈ pNeEval g) {x : matrixSymplecticGroup g ℤ} (m : x ∈ submoduleMvPowerSeries k τ N) :
+theorem existsAddSubgroupClosure (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (h : τ ∈ pNeEval g) {x : matrixSymplecticGroup g ℤ} (m : x ∈ submoduleMvPowerSeries k τ N) :
     ∃ B ∈ AddSubgroup.closure (submoduleFrame_5 k τ N), CoreCondition N x B := by
   obtain ⟨y, m, e⟩ := m
   let S : Submonoid (matrixSymplecticGroup g ℤ) :=
@@ -48,7 +48,7 @@ theorem existsAddSubgroupClosure (l1 : coefficientNormImpl) (l2Impl : TendstoFil
   rw [show Submonoid.closure (submoduleFrame_5 k τ N) = S from S.closure_eq] at this
   exact ⟨y, this, subalgebraIffIdeal.2 e.symm⟩
 
-theorem polynomialIdentity_2 (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (logLeMul : ModelSequenceOfBlowupsCondition) (addBound_3 : LieSubmoduleCondition) (mulVecLinArithmeticAction : SymplecticGroupSubDepCondition) (a1 : FromBlocksUCondition) {X : ℕ} {𝔩 : Lie g} {k' : snocLast}
+theorem polynomialIdentity_2 (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (logLeMul : ModelSequenceOfBlowupsCondition) (addBound_3 : LieSubmoduleCondition) (mulVecLinArithmeticAction : SymplecticGroupSubDepCondition) (a1 : FromBlocksUCondition) {X : ℕ} {𝔩 : Lie g} {k' : snocLast}
     (kkImpl : k ≤ k') (H : ∀ (τ : Pt (subgroupInProof_4 g)) (𝔩 : Lie (subgroupInProof_4 g)), (∀ σ : ℂ ≃+* ℂ, (∀ a ∈ k', σ a = a) → ArithmeticActionCondition_5 σ τ) → valuationPrimes 𝔩 τ → 𝔩 ≤ SiegelModularVarieties.subDep τ →
       ∃ N ≤ X, MatrixSubmoduleCondition (𝔩 : Set (matrixSymplecticGroup (subgroupInProof_4 g) ℚ)) N)
     (o : ∀ σ : ℂ ≃+* ℂ, (∀ a ∈ k', σ a = a) → ∃ v, SrcTgtCoreConditionToRData σ τ τ v ∧ CoreCondition 3 (v 3) 1)
@@ -90,7 +90,7 @@ theorem polynomialIdentity_2 (l1 : coefficientNormImpl) (l2Impl : TendstoFilterC
     exact this
   rw [this]; exact nsmul_mem w1Impl _
 
-theorem addSubgroupPos (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (logLeMul : ModelSequenceOfBlowupsCondition) (addBound_3 : LieSubmoduleCondition) (dimInProof_3 : LieSubmoduleSubmoduleCondition) (dimInProof_2 : LieValuationPrimesCondition) (dimInProof_5 : LieSubmoduleSubmoduleCondition_3) (mulVecLinArithmeticAction : SymplecticGroupSubDepCondition) (colLeSpan : ContainsSpecialLinearCardCondition)
+theorem addSubgroupPos (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (logLeMul : ModelSequenceOfBlowupsCondition) (addBound_3 : LieSubmoduleCondition) (dimInProof_3 : LieSubmoduleSubmoduleCondition) (dimInProof_2 : LieValuationPrimesCondition) (dimInProof_5 : LieSubmoduleSubmoduleCondition_3) (mulVecLinArithmeticAction : SymplecticGroupSubDepCondition) (colLeSpan : ContainsSpecialLinearCardCondition)
     (base : SiegelModularVarieties.SubringBaseCondition) (a1 : FromBlocksUCondition) (invEqRightInvEIdentityEq : SiegelModularVarieties.ToRCondition) (dbImpl : StdIntermediateFieldCondition) (c2 : ThetaFunctions.MatrixIntermediateFieldCondition) (f1 : ThetaFunctions.hcoordEach) (g : ℕ) :
     ∃ c : ℕ, ∀ (k : snocLast) (τ : Pt g) (𝔩 : Lie g),
     (FiniteDimensional ℚ k ∧ ∀ σ : ℂ ≃+* ℂ, (∀ a ∈ k, σ a = a) → ∃ v, SrcTgtCoreConditionToRData σ τ τ v) → valuationPrimes 𝔩 τ → 𝔩 ≤ SiegelModularVarieties.subDep τ →

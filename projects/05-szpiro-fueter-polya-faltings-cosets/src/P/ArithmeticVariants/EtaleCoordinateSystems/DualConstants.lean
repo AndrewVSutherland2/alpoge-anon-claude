@@ -72,7 +72,7 @@ theorem valueNeZero_36 {K ι : Type} [Field K] [CharZero K] [Fintype ι] [Decida
   unfold matrixDet_2
   exact Matrix.det_eq_zero_of_column_eq_zero i fun a => by simp [h0]
 
-theorem algOfSizeIdentity_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (phiInProof_4 : SizeCalculus.AlgOfSizeNatAbsCondition G) (hR : SizeCalculus.AlgOfSizeQuotOfSizeCondition G) (E : FieldCharZeroCharZeroQuotData)
+theorem algOfSizeIdentity_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (phiInProof_4 : SizeCalculus.AlgOfSizeNatAbsCondition G) (hR : SizeCalculus.AlgOfSizeQuotOfSizeCondition G) (E : FieldCharZeroCharZeroQuotData)
     (g : ℕ) {μ ι : Type} [Fintype ι] (A : μ → ι → E.K) (b : μ → E.K) (hι : card ι ≤ g)
     (hA : ∀ m j, AlgOfSize g E.y (A m j)) (hb : ∀ m, AlgOfSize g E.y (b m))
     (aevalElim_16 : ∃ c : ι → E.K, ∀ m, ∑ j, A m j * c j = b m) :
@@ -136,7 +136,7 @@ theorem algOfSizeIdentity_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (phiIn
     rw [hlinImpl, ← hc', hlinImpl]
     simp only [mulLeAdd, hc']
 
-theorem algOfSize_65 {G : ℕ → ℕ} (hG : ValuationCondition G) (hD : SizeCalculus.InrInlCarrier G) {K τ ρ : Type} [Field K] [CharZero K]
+theorem algOfSize_65 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hD : SizeCalculus.InrInlCarrier G) {K τ ρ : Type} [Field K] [CharZero K]
     [Fintype τ] [Fintype ρ] {y : τ → K} (hy : AlgebraicIndependent ℚ y) {y' : ρ → K}
     (hy' : AlgebraicIndependent ℚ y') {g : ℕ} (hcard : card τ + card ρ + 1 ≤ g)
     (hsize : ∀ j, AlgOfSize g y (y' j)) {f : K} (hf : AlgOfSize (G g) y' f) : AlgOfSize (G (G g)) y f := by
@@ -203,7 +203,7 @@ theorem dualConstants : DualConditionLiftCondition_2 := by
     hxs hus hjs
   classical
   obtain ⟨phiInProof_4, hR, integralNormalizationInProof, -, quotInProof_4, -, -, ofSymmApply, -, -, -, -⟩ := hframesInProof
-  have hG : ValuationCondition G := hL.1
+  have hG : IsGrowthFunction G := hL.1
   have hle1 : ∀ b, b ≤ G b := fun b => by have := hG.addBound_4 b; omega
   have h4 : ∀ b, 4 * b + 2 ≤ G b := fun b => by
     have h1 := hG.2 b
@@ -502,8 +502,8 @@ theorem dualConstants : DualConditionLiftCondition_2 := by
   have hnatImpl : G (G (G g)) + G (G (G g)) * G (G (G (G (G (G g))))) ≤ G' g := by
     have h6Impl : G (G (G (G (G (G g))))) ≤ G^[6] g := le_rfl
     have h3 : G (G (G g)) ≤ G^[6] g := hG.up (show G (G (G g)) ≤ G^[3] g from le_rfl) (by norm_num)
-    have hm := hG.mulLeMax h3 h6Impl
-    exact hLe 8 (hG.add_memInProof (hG.up h3 (by norm_num)) hm) (by norm_num)
+    have hm := hG.mul_le_iterate_succ h3 h6Impl
+    exact hLe 8 (hG.add_le_iterate_succ (hG.up h3 (by norm_num)) hm) (by norm_num)
   have hkeyImpl : (G (G (G g)) : ℝ) + ∑ c : S, ht (z.val (algebraMap M K₁ c)) ≤ G' g * (1 + sc) := by
     calc (G (G (G g)) : ℝ) + ∑ c : S, ht (z.val (algebraMap M K₁ c))
         ≤ G (G (G g)) * (1 + sc) + G (G (G g)) * ((G (G (G (G (G (G g))))) : ℝ) * (1 + sc)) :=

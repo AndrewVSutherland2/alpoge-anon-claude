@@ -122,7 +122,7 @@ theorem Lift.distIdentity_11 (hq : O.Lift ϱ γ q) (hq' : O.Lift ϱ γ' q') {L} 
   simp only [integrableOnEqIoi, ← matrixEqPow, hq.lowIdentity h hG hq hL, hq'.lowIdentity h hG hq' hL,
       hq.lowIdentity h hG hq' hL,
     matrixEqMeasure h hq.isBoundedWeight hq.isBoundedWeight hL, matrixEqMeasure h hq'.isBoundedWeight hq'.isBoundedWeight hL, matrixEqMeasure h hq.isBoundedWeight hq'.isBoundedWeight hL]
-theorem Lift.isomorphicImpl (hq : O.Lift ϱ γ q) (hq' : O.Lift ϱ γ' q') (e : γ =ᵐ[logMeasure p] γ') {L}
+theorem Lift.apply_eq_of_ae_eq (hq : O.Lift ϱ γ q) (hq' : O.Lift ϱ γ' q') (e : γ =ᵐ[logMeasure p] γ') {L}
     (hL : IsUniformLocal L) :
     q L = q' L := by
   rw [← dist_eq_zero, hq.distIdentity_11 h hG hq' hL, ← pow_eq_zero_iff two_ne_zero,
@@ -135,13 +135,13 @@ theorem Lift.mvPolynomialIdentity (hq : O.Lift ϱ γ q) (β : (ZMod (p ^ (j + 1)
   have ha : reduceModP a ≠ 0 := by rw [singleIdentity, zModIdentity_11, zModEqFinsupp]; exact smul_ne_zero hd finsuppNeZero_2
   have fa : evenForm a = fun ω => β * evenForm (basisVec 0 : VectorModPow p j) ω := by rw [singleIdentity]; exact mulEqMvPolynomial (ι := evenEmbedding) _ _
   obtain ⟨g, hg⟩ := finrankIdentityEqA ha
-  have measureInProof_2 : q (evenForm a) ∈ subInProof_15 G 1 := hg ▸ (AtTopMatrixCondition.congr h hG (hq.finsuppSingle_2 h hG g 0) (by
+  have argumentInProof_487 : q (evenForm a) ∈ subInProof_15 G 1 := hg ▸ (AtTopMatrixCondition.congr h hG (hq.finsuppSingle_2 h hG g 0) (by
     rw [heightLeConstantSizeC, heightLeConstantSizeC, hg, finrankLeTotalDegree, fa, leAntisymmSetoidBoundEq (fun _ _ e => congrArg (β.1 * ·) e)
       fun _ _ e => (Units.mul_right_inj β).1 e] : _ = AddSubmonoidIsFormCondition W evenEmbedding 1 (Finsupp.single 0 ϱ))).zModIff
   obtain ⟨σ, rfl⟩ := IsUniformLocal.conj (submoduleZModSubmoduleSubfield (j := j) 0) hL
   rw [← hq.isCenteredEquivariant.eqv σ _ (submoduleZModSubmoduleSubfield 0), show (fun ω => β.1 * moveVar σ (evenForm (basisVec 0 : VectorModPow p j)) ω) = moveVar σ
       (evenForm a) by
-    rw [fa]; rfl, ← hq.isCenteredEquivariant.eqv σ _ (submoduleZMod_15 ha), O.uIdentity_3 h hG measureInProof_2 (hq.zModIff h hG) (by
+    rw [fa]; rfl, ← hq.isCenteredEquivariant.eqv σ _ (submoduleZMod_15 ha), O.uIdentity_3 h hG argumentInProof_487 (hq.zModIff h hG) (by
     rw [hq.submoduleZModEqZMod h hG ha, hq.embed_eq, LiftingModel.G', LiftingModel.G', fa,
       (hG.matrixGtIndicatorBase h j.le_succ).2.2.2.1 β _ (submoduleZModSubmoduleSubfield 0), singleIdentity, zModIdentity_11, zModEqFinsupp,
           O.Z.smulEqSmulEq hq.isBoundedWeight hd])]
@@ -226,14 +226,14 @@ theorem Lift.eNNRealLeMetric (hq : O.Lift ϱ γ q) {L} (hL : IsUniformLocal L) :
   have o := O.huMatrixEq_2 h hG subsetAdjoinInlMem addMembership
   rw [spanRangeEqZero] at o
   rw [Eqv.lowIdentity eqvSubmodule hq.isCenteredEquivariant.eqv (submoduleZModSubmoduleSubfield 0) hL, ← top, ← O.matrixIdentity_227 h hG addMembership (hq.zModIff h hG), hq.embed_eq,
-    RadialMetricAction.IdealIndRenameBindData.matrixIdentity_15 ((boxMidIdentityEq _ _).trans (o.symm.trans O.T.embed.valueEqZero_66))
-        (RadialMetricAction.IdealIndRenameBindData.smul ?_ ϱ) ?_, matrixIdentity_2,
+    RadialMetricAction.ConePairingsCancelAt.matrixIdentity_15 ((boxMidIdentityEq _ _).trans (o.symm.trans O.T.embed.valueEqZero_66))
+        (RadialMetricAction.ConePairingsCancelAt.smul ?_ ϱ) ?_, matrixIdentity_2,
     O.matrixIdentity_227 h hG addMembership mG, finsuppAntidiagIffDegree.1, if_pos rfl, top, (hG.matrixGtIndicatorBase h j.le_succ).2.2.2.2.1 _ (submoduleZModSubmoduleSubfield 0),
         O.castGtNeSec h hG]
-  · rw [RadialMetricAction.IdealIndRenameBindData, O.matrixIdentity_227 h hG mG addMembership, O.matrixIdentity_227 h hG mG subsetAdjoinInlMem, add_comm]
+  · rw [RadialMetricAction.ConePairingsCancelAt, O.matrixIdentity_227 h hG mG addMembership, O.matrixIdentity_227 h hG mG subsetAdjoinInlMem, add_comm]
     exact topInProof_9 (((hG.matrixGtIndicatorBase h j.le_succ).1.eqv.aevalEqU (submoduleZModSubmoduleSubfield 0)).on (le_of_eq
         (submoduleZModFinrankIdentity_2 1 0).symm))
-  · rw [RadialMetricAction.IdealIndRenameBindData, matrixIdentity, matrixIdentity _ (O.embed _), finsuppAntidiagIffDegree.1, finsuppAntidiagIffDegree.2, add_neg_cancel]
+  · rw [RadialMetricAction.ConePairingsCancelAt, matrixIdentity, matrixIdentity _ (O.embed _), finsuppAntidiagIffDegree.1, finsuppAntidiagIffDegree.2, add_neg_cancel]
 end LiftingModel
 
 end ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.ResidueGeometry

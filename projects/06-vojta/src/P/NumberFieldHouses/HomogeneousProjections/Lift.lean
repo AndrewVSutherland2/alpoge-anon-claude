@@ -33,9 +33,9 @@ def inlGtInr {B : Type} [CommRing B] (matrixMulVec : B → B) (g u : B) : ℕ �
   | 0 => u
   | 1 => matrixMulVec u
   | j + 2 => g * matrixMulVec (inlGtInr matrixMulVec g u (j + 1)) - ((2 * j + 1 : ℕ) : B) * (matrixMulVec g * inlGtInr matrixMulVec g u (j + 1))
-def proj (p : ℕ) {K B : Type} [Field K] [CommRing B] [Algebra K B] (matrixMulVec : Derivation K B B) (g finsuppStrictBound u : B) : B :=
+def proj (p : ℕ) {K B : Type} [Field K] [CommRing B] [Algebra K B] (matrixMulVec : Derivation K B B) (g argumentInProof_399 u : B) : B :=
   g ^ (2 * p) * u + ∑ j ∈ Finset.Ico 1 p,
-    (-finsuppStrictBound) ^ j * algebraMap K B ((j.factorial : K)⁻¹) * g ^ (2 * p + 1 - 2 * j) * inlGtInr matrixMulVec g u j
+    (-argumentInProof_399) ^ j * algebraMap K B ((j.factorial : K)⁻¹) * g ^ (2 * p + 1 - 2 * j) * inlGtInr matrixMulVec g u j
 def derivationInProof_12 (p : ℕ) (K : Type) [CommRing K] : Derivation K (MatrixDetCondition K) (MatrixDetCondition K) :=
   (MvPolynomial.pderiv ((1 : Fin 3), (0 : Fin 2)) : Derivation K (MatrixDetCondition K) (MatrixDetCondition K)) -
     (MvPolynomial.X ((1 : Fin 3), (0 : Fin 2)) : MatrixDetCondition K) ^ (p - 1) •
@@ -90,16 +90,16 @@ def PrimeIsAlgClosedCondition_7 : Prop := ∀ (p : ℕ) [Fact p.Prime] (K : Type
       MvPolynomial.eval ξ (rangeCast p a N q qs cardLeIntermediateField) ≠ 0
 
 def PrimeCharPCondition_133 : Prop := ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [CharP K p] (B : Type) [CommRing B] [IsDomain B]
-  [Algebra K B] (matrixMulVec : Derivation K B B) (g finsuppStrictBound w1Impl : B), g ≠ 0 → matrixMulVec finsuppStrictBound = g → matrixMulVec w1Impl = -(finsuppStrictBound ^ (p - 1) * g) →
-  (∀ c u : B, matrixMulVec c = 0 → proj p matrixMulVec g finsuppStrictBound (c * u) = c * proj p matrixMulVec g finsuppStrictBound u) ∧
-  (∀ u v : B, proj p matrixMulVec g finsuppStrictBound (u + v) = proj p matrixMulVec g finsuppStrictBound u + proj p matrixMulVec g finsuppStrictBound v) ∧
-  (∀ u : B, proj p matrixMulVec g finsuppStrictBound u - g ^ (2 * p) * u ∈ Ideal.span {finsuppStrictBound}) ∧
-  (∀ E : B, proj p matrixMulVec g finsuppStrictBound (finsuppStrictBound * E) ∈ Ideal.span {finsuppStrictBound ^ p, w1Impl} ∧ proj p matrixMulVec g finsuppStrictBound (w1Impl * E) ∈ Ideal.span {finsuppStrictBound ^ p, w1Impl})
+  [Algebra K B] (matrixMulVec : Derivation K B B) (g argumentInProof_399 w1Impl : B), g ≠ 0 → matrixMulVec argumentInProof_399 = g → matrixMulVec w1Impl = -(argumentInProof_399 ^ (p - 1) * g) →
+  (∀ c u : B, matrixMulVec c = 0 → proj p matrixMulVec g argumentInProof_399 (c * u) = c * proj p matrixMulVec g argumentInProof_399 u) ∧
+  (∀ u v : B, proj p matrixMulVec g argumentInProof_399 (u + v) = proj p matrixMulVec g argumentInProof_399 u + proj p matrixMulVec g argumentInProof_399 v) ∧
+  (∀ u : B, proj p matrixMulVec g argumentInProof_399 u - g ^ (2 * p) * u ∈ Ideal.span {argumentInProof_399}) ∧
+  (∀ E : B, proj p matrixMulVec g argumentInProof_399 (argumentInProof_399 * E) ∈ Ideal.span {argumentInProof_399 ^ p, w1Impl} ∧ proj p matrixMulVec g argumentInProof_399 (w1Impl * E) ∈ Ideal.span {argumentInProof_399 ^ p, w1Impl})
 
-def PrimeCharPCondition_134 : Prop := ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [CharP K p] (a : ℕ) (eg e : ℤ) (g finsuppStrictBound u : MatrixDetCondition K),
-  g.IsWeightedHomogeneous (fun v => (mvPolynomialEval a p v : ℤ)) eg → finsuppStrictBound.IsWeightedHomogeneous (fun v => (mvPolynomialEval a p v : ℤ)) (eg + a) →
+def PrimeCharPCondition_134 : Prop := ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [CharP K p] (a : ℕ) (eg e : ℤ) (g argumentInProof_399 u : MatrixDetCondition K),
+  g.IsWeightedHomogeneous (fun v => (mvPolynomialEval a p v : ℤ)) eg → argumentInProof_399.IsWeightedHomogeneous (fun v => (mvPolynomialEval a p v : ℤ)) (eg + a) →
   u.IsWeightedHomogeneous (fun v => (mvPolynomialEval a p v : ℤ)) e →
-  (proj p (derivationInProof_12 p K) g finsuppStrictBound u).IsWeightedHomogeneous (fun v => (mvPolynomialEval a p v : ℤ)) (e + 2 * p * eg)
+  (proj p (derivationInProof_12 p K) g argumentInProof_399 u).IsWeightedHomogeneous (fun v => (mvPolynomialEval a p v : ℤ)) (e + 2 * p * eg)
 
 def MvPolynomialIsWeightedHomogeneous_6 : Prop := ∀ (K : Type) [Field K] {σ ι : Type} [Fintype ι] (w : σ → ℕ) (g : ι → MvPolynomial σ K) (eg : ι → ℕ)
   (P : MvPolynomial σ K) (e : ℕ), (∀ i, (g i).IsWeightedHomogeneous w (eg i)) → P.IsWeightedHomogeneous w e →

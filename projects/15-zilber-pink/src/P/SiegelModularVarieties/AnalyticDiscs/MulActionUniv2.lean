@@ -99,14 +99,14 @@ theorem existsBallG (ha2Impl : BallEqvCondition) {f : submoduleInProof_9 G → s
   have prodEqMul := min_le_right r 1
   refine ⟨min r 1 / 2, by positivity, fun w hw q hq => ?_⟩
   obtain ⟨σ, han, hinImpl, e0⟩ := H _ hq (ball_subset_ball (by linarith) hw)
-  have hAlgebraMapNeZero : ∀ t ∈ ball (0 : ℂ) 2, ‖t • (w - b)‖ < min r 1 := by
+  have argumentInProof_405 : ∀ t ∈ ball (0 : ℂ) 2, ‖t • (w - b)‖ < min r 1 := by
     intro t ht
     have a1 : ‖t‖ < 2 := by simpa using ht
     have a2 : ‖w - b‖ < min r 1 / 2 := by rwa [mem_ball, dist_eq_norm] at hw
     rw [norm_smul]
     nlinarith [norm_nonneg t, norm_nonneg (w - b)]
   have hl : ∀ t ∈ ball (0 : ℂ) 2, b + t • (w - b) ∈ ball b r := fun t ht => by
-    rw [mem_ball, dist_eq_norm, add_sub_cancel_left]; exact (hAlgebraMapNeZero t ht).trans_le m1
+    rw [mem_ball, dist_eq_norm, add_sub_cancel_left]; exact (argumentInProof_405 t ht).trans_le m1
   have h1 : AnalyticOnNhd ℂ (fun t : ℂ => σ (b + t • (w - b))) (ball 0 2) :=
     han.comp (analyticOnNhd_const.add (analyticOnNhd_id.smul analyticOnNhd_const)) hl
   refine ⟨σ b, hinImpl b (mem_ball_self hr), fun γ hγ G'' F hF hF' => ?_⟩
@@ -114,7 +114,7 @@ theorem existsBallG (ha2Impl : BallEqvCondition) {f : submoduleInProof_9 G → s
     analyticAtGtInrIdentity withReducibleInProof_5 hc hγ (h1 t ht) (hinImpl _ (hl t ht))
   have h3 : ∀ t ∈ ball (0 : ℂ) 2, f (inrIdentity γ (σ (b + t • (w - b)))).1 ∈ submoduleInProof_11 G' := fun t ht =>
     hf.mem (b + t • (w - b), inrIdentity γ (σ (b + t • (w - b)))) (hc.intermediateFieldAlgebraicNumbers γ hγ _ (hinImpl _ (hl t ht)))
-      ((norm_add_le _ _).trans (by linarith [hAlgebraMapNeZero t ht]))
+      ((norm_add_le _ _).trans (by linarith [argumentInProof_405 t ht]))
   have hok : AnalyticOnNhdBallMapsToKroneckerData.subalgebraSubring ⟨0, 2, fun t => F (f (inrIdentity γ (σ (b + t • (w - b)))).1)⟩ :=
     ⟨two_pos, hF.comp (hf.analyticAtGtPolynomial.comp (analyticOnNhdGt_2 h2) (Set.mapsTo_univ _ _)) h3, fun t ht => hF' (h3 t ht)⟩
   have := ha2Impl G'' _ hok 1 (by simp)

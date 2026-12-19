@@ -129,7 +129,7 @@ theorem logLePow_61 {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {k :
 open Classical in
 theorem maxDistinct (w : PairMemDomUpperData) {ω : TotalDegreeRegularCondition} {n : ℕ} {T ε e₁ R B τ : ℝ} {σ : Type} [Fintype σ]
     [DecidableEq σ] (b : σ → ℕ → ℝ → ℝ≥0) (V : σ → MixedSampleSpace → ℤ) (i j : σ) {k : ℕ} (c : Fin k → ℤ)
-    (D : BinaryForms.Data w.A.M k) (hT : 1 ≤ T) (hk : 1 ≤ k) (differentiableOnEqExp : ∀ v, Real.log (1 + |(c v : ℝ)|) ≤ T ^ 2)
+    (D : BinaryForms.Data w.A.M k) (hT : 1 ≤ T) (hk : 1 ≤ k) (argumentInProof_397 : ∀ v, Real.log (1 + |(c v : ℝ)|) ≤ T ^ 2)
     (hg : ∀ v, D.g v = zMod_9 (c v)) (hR : ∀ v, (D.R v : ℝ) ≤ R) (hfin : ∀ v, w.A.IsFiniteStepGenerated (D.z v))
     (hD : ∀ v, w.d.D (D.z v) ≤ B)
     (submoduleZMod_7 : ∀ P ∈ ω.S, ∃ E : σ → MixedSampleSpace → ZMod ((P : ℕ) ^ n), SubmoduleCondition_2 τ E V)
@@ -160,7 +160,7 @@ theorem maxDistinct (w : PairMemDomUpperData) {ω : TotalDegreeRegularCondition}
     have h := hInjectiveGt
     unfold TotalDegreeRegularCondition.EvalGtNcardCondition at h
     exact (Finset.sum_nonneg fun P _ => ω.nonneg P).trans h
-  have hH : ∀ v, 1 + (c v).natAbs ≤ ⌊Real.exp (T ^ 2)⌋₊ := fun v => natAbsLeExp (differentiableOnEqExp v)
+  have hH : ∀ v, 1 + (c v).natAbs ≤ ⌊Real.exp (T ^ 2)⌋₊ := fun v => natAbsLeExp (argumentInProof_397 v)
   have hHImpl : maxEntryNatAbs g' ≤ ⌊Real.exp (T ^ 2)⌋₊ := Nat.le_floor univSup_23
   have hCastSuccEqZMod_3 : ∀ v : Fin k, D'.g v.castSucc = zMod_9 (c v) := fun v => (hDiscrEqOne v).trans (hg v)
   have hfin' : ∀ v, w.A.IsFiniteStepGenerated (D'.z v) := fun v => by

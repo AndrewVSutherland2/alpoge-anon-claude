@@ -2,7 +2,7 @@ import P.ArithmeticVariants.ExplicitTowerBounds.HcardBetaReduce
 import P.ArithmeticVariants.ExplicitTowerBounds.TowerConditionTowerCondition
 
 noncomputable section
-namespace Arithmetic.PointsImpl
+namespace Arithmetic.ExplicitTowerBounds
 open MvPolynomial NumberField Module Height Arithmetic.V Arithmetic.V.GrowthSteps Arithmetic.V.EffectiveForm Arithmetic.V.GrowthSteps.TowerConditionCondition_2 Arithmetic.AllDegreesForm
 open Arithmetic.AllDegreesForm.UniformVojtaSteps
 open AbcStatement (ht tower)
@@ -86,4 +86,4 @@ theorem logHcard : TowerConditionTowerCondition := by
     push_cast
     linarith
 
-end Arithmetic.PointsImpl
+end Arithmetic.ExplicitTowerBounds

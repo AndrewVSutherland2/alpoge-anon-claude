@@ -7,7 +7,7 @@ set_option autoImplicit false
 noncomputable section
 namespace PureShimuraBounds.PolydiscPointCounting.subfieldInProof_2
 open PureShimura PureShimura.Dt PureShimura.MonodromyBounds.PbImpl Matrix Complex Filter Topology Metric Asymptotics
-open PureShimuraBounds.K (Sc mulIdentity subgroupEquivEval cardGt containsSpecialLinearIntermediate cardGtMvPolynomial)
+open PureShimuraBounds.K (Sc mulIdentity le_seq_of_le cardGt containsSpecialLinearIntermediate cardGtMvPolynomial)
 open PureShimura.L (idealIdentity MvPolynomialIsHomogeneousCondition)
 open PureShimura.N (IsUnitCondition)
 open SiegelModularVarieties.SequenceOfBlowupsCondition (HsInProof DifferentiableOnMapsToCondition)
@@ -73,7 +73,7 @@ theorem expIdentity {P : FlipCondition n ℤ → Prop} (q : ∀ a, P a → expSy
   rw [(cm ac).eq, (cm toAffinePoint).left_comm] at e3Impl
   exact addIdentity_21 (q _ hc).1 e3Impl
 
-theorem logLeNatAbs {L : LieLattice n} {y : MatrixMvPolynomialCondition n ℝ} (h : y ∈ pts L) {U : FlipCondition n ℚ} (a : MvPolynomialIsHomogeneousCondition L (1 + U)) (z : U * (U * U) = 0) :
+theorem logLeNatAbs {L : LieLattice n} {y : MatrixMvPolynomialCondition n ℝ} (h : y ∈ periodPoints L) {U : FlipCondition n ℚ} (a : MvPolynomialIsHomogeneousCondition L (1 + U)) (z : U * (U * U) = 0) :
     ∃ N, U - (2 : ℚ)⁻¹ • (U * U) = ad L ℚ N := PureShimura.L.existsIsUnitTraceLinearMap h fun x => by
   have st : ∀ s t : ℚ, MvPolynomialIsHomogeneousCondition L (1 + s • U + t • (U * U)) → MvPolynomialIsHomogeneousCondition L (1 + (s + 1) • U + (t + s) • (U * U)) := fun s t b => by
     convert a.mul b using 1
@@ -91,7 +91,7 @@ theorem logLeNatAbs {L : LieLattice n} {y : MatrixMvPolynomialCondition n ℝ} (
 
 variable {D : Dt}
 theorem completionEqZero (k3 : DifferentiableOnMapsToCondition) {β : ℂ → MatrixMvPolynomialCondition D.n ℝ} (m : Set.MapsTo β HsInProof D.X) (a : DifferentiableOn ℂ (fun u => D.co D.y₀ (β u)) HsInProof) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ u ∈ HsInProof, ‖β u + D.y₀‖ ≤ C * SiegelModularVarieties.SequenceOfBlowupsCondition.zilberPinkHeightsIdentity u := by
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ u ∈ HsInProof, ‖β u + D.y₀‖ ≤ C * SiegelModularVarieties.SequenceOfBlowupsCondition.halfPlaneWeight u := by
   obtain ⟨b, hb⟩ : ∃ b : ℂ → MatrixMvPolynomialCondition D.n ℝ, ∀ u, b u = fun i => (D.co D.y₀ (β u) i).re := ⟨_, fun _ => rfl⟩
   have h : ∀ u ∈ HsInProof, b u ∈ L.fromBlocksIdentity D.L D.y₀ ∧ (1 - ad D.L ℝ (b u)) *ᵥ (β u + D.y₀) = (2 : ℝ) • D.y₀ := fun u hu => by
     obtain ⟨c, hc, e⟩ := (L.isClosedIdentity D.mem).1.subset (m hu)
@@ -101,7 +101,7 @@ theorem completionEqZero (k3 : DifferentiableOnMapsToCondition) {β : ℂ → Ma
   obtain ⟨s, s0, hs⟩ := MonodromyFramework.AnalyticOnNhdCongrExistsGtTheory.normBoundInProof_7 (h I (by simp : 0 < I.im)).1.2
   refine ⟨2 * (D.n * ‖L.matrixInProof_17 D.L D.y₀ *ᵥ D.y₀‖) / s, by positivity, fun u hu => ?_⟩
   have u0 : 0 < u.im := hu
-  have mvPolynomialInProof : 0 < SiegelModularVarieties.SequenceOfBlowupsCondition.zilberPinkHeightsIdentity u := div_pos (pow_pos (norm_pos_iff.2 fun e => by
+  have mvPolynomialInProof : 0 < SiegelModularVarieties.SequenceOfBlowupsCondition.halfPlaneWeight u := div_pos (pow_pos (norm_pos_iff.2 fun e => by
     have := congrArg im e
     rw [add_im, I_im, zero_im] at this
     linarith) 2) u0
@@ -126,7 +126,7 @@ section
 variable {K : Type} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] {s : Sc} {i j : ℕ} {x x' : K} {P P' : FlipCondition n K}
 def BsImpl (s : Sc) (j : ℕ) (x : K) : Prop := |x| ≤ (s.mvPolynomialInProof_3 j : K)
 def matrixInProof_20 (s : Sc) (j : ℕ) (P : FlipCondition n K) : Prop := ∀ p q, BsImpl s j (P p q)
-theorem BsImpl.subringLinearMap (m : ℕ) [mulIdentity s m i] (h : |x| ≤ m) (l : i ≤ j := by first | decide | omega) : BsImpl s j x := h.trans (Nat.cast_le.2 (subgroupEquivEval s m j l))
+theorem BsImpl.subringLinearMap (m : ℕ) [mulIdentity s m i] (h : |x| ≤ m) (l : i ≤ j := by first | decide | omega) : BsImpl s j x := h.trans (Nat.cast_le.2 (le_seq_of_le s m j l))
 theorem BsImpl.up (h : BsImpl s i x) (l : i ≤ j := by omega) : BsImpl s j x := .subringLinearMap (s.mvPolynomialInProof_3 i) h l
 theorem matrixInProof_20.up (h : matrixInProof_20 s i P) (l : i ≤ j := by omega) : matrixInProof_20 s j P := fun p q => (h p q).up l
 theorem BsImpl.mul (h : BsImpl s j x) (h' : BsImpl s j x') : BsImpl s (j + 1) (x * x') := .subringLinearMap (s.mvPolynomialInProof_3 j * s.mvPolynomialInProof_3 j) (by
@@ -137,7 +137,7 @@ theorem BsImpl.existsCharZeroIsAlgClosed (h : BsImpl s j x) : BsImpl s j (-x) :=
 theorem BsImpl.intermediateFieldGt (h : BsImpl s j x) (h' : BsImpl s j x') : BsImpl s (j + 1) (x - x') := sub_eq_add_neg x x' ▸ h.add h'.existsCharZeroIsAlgClosed
 theorem BsImpl.ofRealIdentity_3 {z : ℤ} (h : BsImpl s j z) : BsImpl s j (z : K) := by unfold BsImpl at *; exact_mod_cast h
 theorem matrixInProof_20.ackMembership : matrixInProof_20 s j (1 : FlipCondition n K) := fun p q => .subringLinearMap 1 (by rw [one_apply]; split_ifs <;> simp)
-theorem BsImpl.matrixAckMembership {R : ℕ} {b : ContainsSpecialLinearImpl R} (h : BsImpl (cardGt b) j x) (l : j ≤ 9999 := by omega) : |x| ≤ A 1 R := le_trans h (Nat.cast_le.2 (cardGtMvPolynomial b j l))
+theorem BsImpl.matrixAckMembership {R : ℕ} {b : IsLarge R} (h : BsImpl (cardGt b) j x) (l : j ≤ 9999 := by omega) : |x| ≤ A 1 R := le_trans h (Nat.cast_le.2 (cardGtMvPolynomial b j l))
 variable [mulIdentity s n 0]
 theorem BsImpl.mprInProof {f : Fin n → K} (h : ∀ k, BsImpl s j (f k)) : BsImpl s (j + 1) (∑ k, f k) := .subringLinearMap (n * s.mvPolynomialInProof_3 j)
   ((Finset.abs_sum_le_sum_abs _ _).trans ((Finset.sum_le_card_nsmul _ _ _ fun k _ => h k).trans_eq (by simp)))
@@ -163,23 +163,23 @@ theorem powLeMul_8 {P : FlipCondition n ℝ} (h : P.PosDef) (x : MatrixMvPolynom
     linarith
   rw [discrim] at this
   linarith
-theorem detBound : (isKillingDistinct D.L ℤ).det ≠ 0 := Int.cast_ne_zero.1 ((Int.cast_det _).trans_ne (L.detNeZero (R := ℝ) D.mem))
+theorem detBound : (killingMatrix D.L ℤ).det ≠ 0 := Int.cast_ne_zero.1 ((Int.cast_det _).trans_ne (L.detNeZero (R := ℝ) D.mem))
 section
 variable {s : Sc} [mulIdentity s D.n 0] (hc : ∀ i, matrixInProof_20 s 0 (D.L.c i)) {y y' : MatrixMvPolynomialCondition D.n ℝ}
 include hc
-theorem mulLeCast : matrixInProof_20 s 3 (isKillingDistinct D.L ℤ) := fun p q => BsImpl.mprInProof fun k => (hc p).mul (hc q) k k
-theorem measurableGtMvPolynomial (m : y ∈ pts D.L) (q : ‖y‖ ≤ s.mvPolynomialInProof_3 0) : matrixInProof_20 s 8 (D.summableGtExp y) ∧ matrixInProof_20 s 8 (D.summableGtExp y)⁻¹ := by
-  have kroneckerMapEqTrace : matrixInProof_20 s 3 (isKillingDistinct D.L ℝ) := fun p q => (mulLeCast hc p q).ofRealIdentity_3
-  have d : BsImpl s 5 (isKillingDistinct D.L ℝ).det⁻¹ := .subringLinearMap 1 (by
-    rw [abs_inv, Nat.cast_one, ← show ((isKillingDistinct D.L ℤ).det : ℝ) = (isKillingDistinct D.L ℝ).det from Int.cast_det _]
+theorem mulLeCast : matrixInProof_20 s 3 (killingMatrix D.L ℤ) := fun p q => BsImpl.mprInProof fun k => (hc p).mul (hc q) k k
+theorem measurableGtMvPolynomial (m : y ∈ periodPoints D.L) (q : ‖y‖ ≤ s.mvPolynomialInProof_3 0) : matrixInProof_20 s 8 (D.summableGtExp y) ∧ matrixInProof_20 s 8 (D.summableGtExp y)⁻¹ := by
+  have kroneckerMapEqTrace : matrixInProof_20 s 3 (killingMatrix D.L ℝ) := fun p q => (mulLeCast hc p q).ofRealIdentity_3
+  have d : BsImpl s 5 (killingMatrix D.L ℝ).det⁻¹ := .subringLinearMap 1 (by
+    rw [abs_inv, Nat.cast_one, ← show ((killingMatrix D.L ℤ).det : ℝ) = (killingMatrix D.L ℝ).det from Int.cast_det _]
     exact inv_le_one_of_one_le₀ (by exact_mod_cast Int.one_le_abs detBound))
-  have condInrFilterGt : matrixInProof_20 s 6 (isKillingDistinct D.L ℝ)⁻¹ := fun p q => by rw [Matrix.inv_def, Ring.inverse_eq_inv]; exact d.mul (kroneckerMapEqTrace.countableLeIntermediateField p q)
+  have condInrFilterGt : matrixInProof_20 s 6 (killingMatrix D.L ℝ)⁻¹ := fun p q => by rw [Matrix.inv_def, Ring.inverse_eq_inv]; exact d.mul (kroneckerMapEqTrace.countableLeIntermediateField p q)
   have a : matrixInProof_20 s 2 (ad D.L ℝ y) := fun p r => by
     rw [ad, Matrix.sum_apply]; exact BsImpl.mprInProof fun k => BsImpl.mul ((norm_le_pi_norm y k).trans q) (hc k p r).ofRealIdentity_3
   have t : matrixInProof_20 s 6 (L.matrixInProof_21 D.L y) := fun p q => by
     rw [L.matrixInProof_21, sq]; exact (matrixInProof_20.ackMembership p q).add ((BsImpl.subringLinearMap (x := (2 : ℝ)) 2 (by norm_num)).mul (a.mul a p q))
-  have e : (D.summableGtExp y)⁻¹ = -(L.matrixInProof_21 D.L y * (isKillingDistinct D.L ℝ)⁻¹) := inv_eq_right_inv (by
-    change -(isKillingDistinct D.L ℝ * L.matrixInProof_21 D.L y) * _ = 1
+  have e : (D.summableGtExp y)⁻¹ = -(L.matrixInProof_21 D.L y * (killingMatrix D.L ℝ)⁻¹) := inv_eq_right_inv (by
+    change -(killingMatrix D.L ℝ * L.matrixInProof_21 D.L y) * _ = 1
     rw [neg_mul_neg, mul_assoc, ← mul_assoc (L.matrixInProof_21 D.L y), L.matrixEqOne_6 m.1, one_mul, mul_nonsing_inv _ (L.detNeZero D.mem).isUnit])
   exact ⟨fun p q => (kroneckerMapEqTrace.up.mul t p q).existsCharZeroIsAlgClosed, e ▸ fun p q => (t.mul condInrFilterGt p q).existsCharZeroIsAlgClosed⟩
 theorem logHeightLeFinrank_2 (m : y ∈ D.X) (m' : y' ∈ D.X) (q : ‖y‖ ≤ s.mvPolynomialInProof_3 0) {κ : ℝ} (k : 1 ≤ κ) (e : H.Eqv D κ y y') : ‖y'‖ ≤ s.mvPolynomialInProof_3 12 * κ ∧
@@ -253,10 +253,10 @@ theorem fderivGt (p : PderivGtCondition M y T) {γ : memPts D.n} (l : γ ∈ D.s
   have h1 := hK _ (idealIdentity_26 (pow_mem l (3 ^ k))).1 (y ((I + (0 : ℕ)) • m)) (p.2.1 (mt (hc 0))) i j
   have k1Impl : (1 : ℝ) ≤ 3 ^ k := one_le_pow₀ (by norm_num)
   have k2Impl : (1 : ℝ) ≤ 9 ^ k := one_le_pow₀ (by norm_num)
-  have h2 : SiegelModularVarieties.SequenceOfBlowupsCondition.zilberPinkHeightsIdentity (I + (3 ^ k : ℕ)) ≤ 9 * 9 ^ k := by
+  have h2 : SiegelModularVarieties.SequenceOfBlowupsCondition.halfPlaneWeight (I + (3 ^ k : ℕ)) ≤ 9 * 9 ^ k := by
     have : ‖I + ((3 ^ k : ℕ) : ℂ) + I‖ ≤ _ := norm_add₃_le
     rw [norm_I, norm_natCast, show ((3 ^ k : ℕ) : ℝ) = 3 ^ k by simp] at this
-    rw [SiegelModularVarieties.SequenceOfBlowupsCondition.zilberPinkHeightsIdentity, add_im, I_im, natCast_im, add_zero, div_one, show (9 : ℝ) ^ k = 3 ^ k * 3 ^ k by rw [← mul_pow]; norm_num]
+    rw [SiegelModularVarieties.SequenceOfBlowupsCondition.halfPlaneWeight, add_im, I_im, natCast_im, add_zero, div_one, show (9 : ℝ) ^ k = 3 ^ k * 3 ^ k by rw [← mul_pow]; norm_num]
     exact (pow_le_pow_left₀ (norm_nonneg _) (this.trans (by linarith : _ ≤ (3 : ℝ) * 3 ^ k)) 2).trans_eq (by ring)
   have h3 : ‖y ((I + (3 ^ k : ℕ)) • m)‖ ≤ C * (9 * 9 ^ k) + ‖D.y₀‖ :=
     (norm_le_add_norm_add _ D.y₀).trans (add_le_add ((h _ (hc (3 ^ k))).trans (mul_le_mul_of_nonneg_left h2 C0)) le_rfl)
@@ -280,7 +280,7 @@ theorem wittVector (p : PderivGtCondition M y T) (t3Impl : ∀ j, T j ∈ D.subM
     refine ⟨γ * γ', mul_mem l l', rfl, m' + m, fun j => ⟨by rw [Pi.add_apply, add_im, (r j).1, (r' j).1, add_zero],
       add_nonneg (r' j).2 (r j).2⟩, fun z h => ?_⟩
     rw [← add_assoc, e (z + m') fun j => by rw [Pi.add_apply, add_im, (r' j).1, add_zero]; exact h j, e' z h, arithmeticActionIdentity]
-theorem vanishingIdealIff (b : ContainsSpecialLinearImpl R) [mulIdentity (cardGt b) D.n 0] (hc : ∀ i, matrixInProof_20 (cardGt b) 0 (D.L.c i)) (constantSizeCInProof : a ≤ R) (auImpl : ∀ j, ArithmeticActionCondition_2 D.L D.y₀ (T j))
+theorem vanishingIdealIff (b : IsLarge R) [mulIdentity (cardGt b) D.n 0] (hc : ∀ i, matrixInProof_20 (cardGt b) 0 (D.L.c i)) (constantSizeCInProof : a ≤ R) (auImpl : ∀ j, IsAut D.L D.y₀ (T j))
     (cm : ∀ i j, Commute (T i).1 (T j).1) (traceEnd : ∀ j, matrixInProof_20 (cardGt b) 13 (T j).1)
     (h : ∀ i j k, ((T k).1 - 1) * (((T j).1 - 1) * ((T i).1 - 1)) = 0) :
     ∃ N, ConeConditionCastAddCondition (A 1 R) N ∧ ∀ j, AutomorphicForms.adjoinEqA D (T j) = D.e2 (comapIdentity (isAdicCompleteIdeal (N j))) := by
@@ -293,15 +293,15 @@ theorem vanishingIdealIff (b : ContainsSpecialLinearImpl R) [mulIdentity (cardGt
   · obtain ⟨u, hu⟩ : ∃ u, u = (T j).1 - 1 := ⟨_, rfl⟩
     have bu : matrixInProof_20 (cardGt b) 14 u := by rw [hu]; exact fun i k => (traceEnd j i k).intermediateFieldGt (matrixInProof_20.ackMembership i k)
     have logMax_2 : matrixInProof_20 (cardGt b) 17 (u + u - u * u) := fun i k => ((bu i k).add (bu i k)).up.intermediateFieldGt (bu.mul bu i k)
-    have f1 : isKillingDistinct D.L ℚ *ᵥ (N j + N j) = Int.castRingHom ℚ ∘ fun i => (D.L.c i * (u + u - u * u)).trace := funext fun i => by
-      rw [← single_one_dotProduct i (isKillingDistinct D.L ℚ *ᵥ (N j + N j)), L.traceIdentity, show ad D.L ℚ (Pi.single i 1) =
+    have f1 : killingMatrix D.L ℚ *ᵥ (N j + N j) = Int.castRingHom ℚ ∘ fun i => (D.L.c i * (u + u - u * u)).trace := funext fun i => by
+      rw [← single_one_dotProduct i (killingMatrix D.L ℚ *ᵥ (N j + N j)), L.traceIdentity, show ad D.L ℚ (Pi.single i 1) =
         (Int.castRingHom ℚ).mapMatrix (D.L.c i) by simp [ad, Pi.single_apply], show ad D.L ℚ (N j + N j) =
           (Int.castRingHom ℚ).mapMatrix (u + u - u * u) by rw [L.addIdentity_2, ← hN, map_sub, map_add, map_mul, hu, hU]; module, ← map_mul]
       exact (Int.cast_sum Finset.univ fun k => (D.L.c i * (u + u - u * u)) k k).symm
-    have f2 : (isKillingDistinct D.L ℤ).adjugate.map (Int.castRingHom ℚ) * isKillingDistinct D.L ℚ = ((isKillingDistinct D.L ℤ).det : ℚ) • (1 : FlipCondition D.n ℚ) := by
-      rw [show (isKillingDistinct D.L ℤ).adjugate.map (Int.castRingHom ℚ) = (isKillingDistinct D.L ℚ).adjugate from (Int.castRingHom ℚ).map_adjugate (isKillingDistinct D.L ℤ),
-        adjugate_mul, show ((isKillingDistinct D.L ℤ).det : ℚ) = (isKillingDistinct D.L ℚ).det from Int.cast_det _]
-    have f3Impl := (Int.castRingHom ℚ).map_mulVec (isKillingDistinct D.L ℤ).adjugate (fun i => (D.L.c i * (u + u - u * u)).trace) i
+    have f2 : (killingMatrix D.L ℤ).adjugate.map (Int.castRingHom ℚ) * killingMatrix D.L ℚ = ((killingMatrix D.L ℤ).det : ℚ) • (1 : FlipCondition D.n ℚ) := by
+      rw [show (killingMatrix D.L ℤ).adjugate.map (Int.castRingHom ℚ) = (killingMatrix D.L ℚ).adjugate from (Int.castRingHom ℚ).map_adjugate (killingMatrix D.L ℤ),
+        adjugate_mul, show ((killingMatrix D.L ℤ).det : ℚ) = (killingMatrix D.L ℚ).det from Int.cast_det _]
+    have f3Impl := (Int.castRingHom ℚ).map_mulVec (killingMatrix D.L ℤ).adjugate (fun i => (D.L.c i * (u + u - u * u)).trace) i
     rw [← f1, mulVec_mulVec, f2, smul_mulVec, one_mulVec, eq_intCast, Pi.smul_apply, smul_eq_mul, Pi.add_apply] at f3Impl
     refine K.SingleSubAddCancelCondition.oneLeAbsPolynomial (add_self_eq_zero.not.2 (detBound (D := D))) ((mulLeCast hc).det.add (mulLeCast hc).det).matrixAckMembership (BsImpl.inlIdentity_2 (j := 20) 
       ((mulLeCast hc).countableLeIntermediateField.up (by omega) i) fun l => BsImpl.mprInProof fun k => (hc l).up.mul logMax_2 k k).existsCharZeroIsAlgClosed.matrixAckMembership ?_
@@ -330,7 +330,7 @@ theorem aevalIdentity : MatrixAnalyticOnNhdCondition := fun D M R a y T g consta
   have b := g.smImpl.1
   have : mulIdentity (cardGt b) D.n 0 := ⟨g.smImpl.2.1⟩
   have hc : ∀ i, matrixInProof_20 (cardGt b) 0 (D.L.c i) := g.smImpl.2.2
-  have lv : ∀ {M γ}, γ ∈ D.subMembership M ↔ ArithmeticActionCondition_2 D.L D.y₀ γ ∧ expSym M γ.1 1 := (L.canonicalHeights D _).1 _
+  have lv : ∀ {M γ}, γ ∈ D.subMembership M ↔ IsAut D.L D.y₀ γ ∧ expSym M γ.1 1 := (L.canonicalHeights D _).1 _
   have t3Impl : ∀ j, T j ∈ D.subMembership 3 := fun j => lv.2 ((lv.1 (p.2.2.2 j).1).imp_right fun h i k => (Int.natCast_dvd_natCast.2 p.1).trans (h i k))
   have S := fun (z : V a) (hz : z ∈ matrixInProof_55 (3 / 4) a) => logHeightLeFinrank_2 hc (p.2.1 (trdegEqCardinal evalEqZero_11)) (p.2.1 (trdegEqCardinal hz)) q (one_le_mul_of_one_le_of_one_le (one_le_pow₀ (by norm_num))
     (one_le_pow₀ (le_add_of_nonneg_right (norm_nonneg z)))) (eqvInProof_50 g p hz)

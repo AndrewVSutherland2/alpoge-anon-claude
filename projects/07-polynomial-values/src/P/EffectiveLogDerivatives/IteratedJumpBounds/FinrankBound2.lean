@@ -28,13 +28,13 @@ theorem finrankBound_33 (k : DualDualConditionExpansionData) (s : MonoValuesLift
   have mono : Monotone fun b => ack (4 * b + 21) (b + 5) := fun _ _ h => ack_le_ack (by omega) (by omega)
   rw [finrankBound_6, nine]
   generalize baseBound constantZero blockSize = G at h₀ hc hA
-  have polyInProof_5 : ChainLiftValidData (jump^[4] G) SectionsConesFramesSeparatesData := fun _ h => existsLift _ _ ⟨h₀, h⟩ hc
+  have polyInProof_5 : HoldsAbove (jump^[4] G) SectionsConesFramesSeparatesData := fun _ h => existsLift _ _ ⟨h₀, h⟩ hc
   have loc := jumpLocal k s (h₀.valuationConditionEffectiveForm 4) (arithmeticInProof_93 polyInProof_5)
   have h₈ := (h₀.valuationConditionEffectiveForm 4).valuationConditionEffectiveForm 4
   obtain ⟨hC, hle, -⟩ := t.lLeSubring s.mono _ h₈
-  have good : ValuationCondition fun b => ack (4 * b + 21) (b + 5) := ⟨mono, fun b => (hC.2 b).trans (hA b)⟩
+  have good : IsGrowthFunction fun b => ack (4 * b + 21) (b + 5) := ⟨mono, fun b => (hC.2 b).trans (hA b)⟩
   have free := stepValuationConditionGt k s t h₈ loc _ hA
-  replace loc : ChainLiftValidData (fun b => ack (4 * b + 21) (b + 5)) LocalImpl :=
+  replace loc : HoldsAbove (fun b => ack (4 * b + 21) (b + 5)) LocalImpl :=
     fun _ h => loc _ fun b => ((hle b).trans (hA b)).trans (h b)
   exact hyperbolicGtAck k t ((good.valuationConditionEffectiveForm _).valuationConditionEffectiveForm _) (jumpInProof_4 (good.valuationConditionEffectiveForm _) (jumpInProof_4 good loc _) _)
     (jumpInProof_26 k s t (good.valuationConditionEffectiveForm _) (jumpInProof_4 good loc _) (jumpInProof_11 k s t good loc free))

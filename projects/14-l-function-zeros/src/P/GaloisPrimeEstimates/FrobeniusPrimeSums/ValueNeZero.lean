@@ -23,11 +23,11 @@ theorem valueNeZero_205 {P h G F : ℂ → ℂ} (m : ℕ)
   have hIcoIdentity_3 : ∀ w : ℂ, 1 < w.re → HasDerivAt Ψ (deriv h w - G w) w := by
     intro w hw
     have hw1 : w - 1 ∈ slitPlane := mem_slitPlane_iff.2 (Or.inl (by simp; linarith))
-    have differentiableOnEqExp : HasDerivAt (fun t => (m : ℂ) * log (t - 1)) ((m : ℂ) * (1 / (w - 1))) w :=
+    have argumentInProof_397 : HasDerivAt (fun t => (m : ℂ) * log (t - 1)) ((m : ℂ) * (1 / (w - 1))) w :=
       (((hasDerivAt_id w).sub_const 1).clog hw1).const_mul (m : ℂ)
     have hHEqEval : HasDerivAt h (deriv h w) w :=
       (hh.differentiableAt (hExpBound_9.mem_nhds (by simp only [Set.mem_setOf_eq]; linarith))).hasDerivAt
-    convert (differentiableOnEqExp.add (hP w hw)).add hHEqEval using 1
+    convert (argumentInProof_397.add (hP w hw)).add hHEqEval using 1
     ring
   have honeImpl := isOpenStrictBound_2 1
   have hsub : {w : ℂ | 1 < w.re} ⊆ {w : ℂ | 1 / 2 < w.re} := fun w hw => by

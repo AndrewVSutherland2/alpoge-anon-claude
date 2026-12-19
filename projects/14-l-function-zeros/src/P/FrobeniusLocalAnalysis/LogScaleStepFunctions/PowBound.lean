@@ -17,12 +17,12 @@ variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 set_option maxHeartbeats 800000 in
 theorem powEqLog_6 (a : ℝ) (ha : 0 ≤ a) : ∃ x₀ : ℝ, ∀ x : ℝ, x₀ ≤ x → ∀ (h Z : ℝ) (q₀ P : ℕ), 0 < h →
     5 ≤ P → P ≤ q₀ ^ 2 → x ≤ q₀ → (q₀ : ℝ) ^ 10 * x ^ (4 * (a + 30)) ≤ Z →
-    0 < logInProof_113 x a P ∧ logInProof_113 x a P ≤ 1 / 50 ∧ 2 ≤ artinLSeries_39 x a ∧ 1 ≤ logInProof_78 x a P ∧ logInProof_78 x a P ≤ logInProof_84 x a q₀ P ∧
-      (artinLSeries_39 x a : ℝ) * logInProof_113 x a P ≤ 1 / 50 ∧ (artinLSeries_39 x a : ℝ) * logInProof_78 x a P * logInProof_113 x a P = Real.log P ∧
-      ((artinLSeries_39 x a * logInProof_84 x a q₀ P : ℕ) : ℝ) ≤ Z ∧
-      Real.exp (((artinLSeries_39 x a * logInProof_84 x a q₀ P : ℕ) : ℝ) * logInProof_113 x a P) ≤ Z ∧
-      h * x ≤ infinitePlaceInProof_12 h x q₀ * Real.exp (((logInProof_84 x a q₀ P : ℝ) - logInProof_78 x a P) * artinLSeries_39 x a * logInProof_113 x a P) ∧
-      infinitePlaceInProof_12 h x q₀ * Real.exp (((logInProof_84 x a q₀ P : ℝ) - 1 - logInProof_78 x a P) * artinLSeries_39 x a * logInProof_113 x a P) < h * x := by
+    0 < logInProof_113 x a P ∧ logInProof_113 x a P ≤ 1 / 50 ∧ 2 ≤ blockLength x a ∧ 1 ≤ logInProof_78 x a P ∧ logInProof_78 x a P ≤ logInProof_84 x a q₀ P ∧
+      (blockLength x a : ℝ) * logInProof_113 x a P ≤ 1 / 50 ∧ (blockLength x a : ℝ) * logInProof_78 x a P * logInProof_113 x a P = Real.log P ∧
+      ((blockLength x a * logInProof_84 x a q₀ P : ℕ) : ℝ) ≤ Z ∧
+      Real.exp (((blockLength x a * logInProof_84 x a q₀ P : ℕ) : ℝ) * logInProof_113 x a P) ≤ Z ∧
+      h * x ≤ infinitePlaceInProof_12 h x q₀ * Real.exp (((logInProof_84 x a q₀ P : ℝ) - logInProof_78 x a P) * blockLength x a * logInProof_113 x a P) ∧
+      infinitePlaceInProof_12 h x q₀ * Real.exp (((logInProof_84 x a q₀ P : ℝ) - 1 - logInProof_78 x a P) * blockLength x a * logInProof_113 x a P) < h * x := by
   refine ⟨50, fun x hx h Z q₀ P hh ncardInProof_6 realInProof_31 hxq hZImpl => ?_⟩
   have hx0 : (0 : ℝ) ≤ x := by linarith
   have hx1 : (1 : ℝ) ≤ x := by linarith
@@ -61,7 +61,7 @@ theorem powEqLog_6 (a : ℝ) (ha : 0 ≤ a) : ∃ x₀ : ℝ, ∀ x : ℝ, x₀ 
     have := Real.exp_log (pow_pos hq0Impl 3)
     rw [Real.log_pow] at this
     simpa using this
-  have subNeZero : Real.exp (10 * Real.log q₀) = (q₀ : ℝ) ^ 10 := by
+  have argumentInProof_440 : Real.exp (10 * Real.log q₀) = (q₀ : ℝ) ^ 10 := by
     have := Real.exp_log (pow_pos hq0Impl 10)
     rw [Real.log_pow] at this
     simpa using this
@@ -74,23 +74,23 @@ theorem powEqLog_6 (a : ℝ) (ha : 0 ≤ a) : ∃ x₀ : ℝ, ∀ x : ℝ, x₀ 
   have hm1 : 1 ≤ logInProof_78 x a P := by
     unfold logInProof_78
     exact Nat.one_le_ceil_iff.2 (by rw [hu]; exact mul_pos (by linarith) (by linarith))
-  have hPowEqBy_566 : u ^ 2 ≤ (artinLSeries_39 x a : ℝ) := by
+  have hPowEqBy_566 : u ^ 2 ≤ (blockLength x a : ℝ) := by
     rw [← hu2]
     exact Nat.le_ceil _
-  have hPowEqBy_508 : (artinLSeries_39 x a : ℝ) < u ^ 2 + 1 := by
+  have hPowEqBy_508 : (blockLength x a : ℝ) < u ^ 2 + 1 := by
     rw [← hu2]
     exact Nat.ceil_lt_add_one (Real.rpow_nonneg hx0 _)
-  have hN2 : 2 ≤ artinLSeries_39 x a := by
+  have hN2 : 2 ≤ blockLength x a := by
     have h1 : (1 : ℝ) < x ^ (2 * (a + 30)) := by rw [hu2]; nlinarith
-    unfold artinLSeries_39
+    unfold blockLength
     have h2 := (Nat.lt_ceil (n := 1)).2 (by exact_mod_cast h1)
     omega
-  have realInProof_63 : logInProof_113 x a P = Real.log P / ((artinLSeries_39 x a : ℝ) * logInProof_78 x a P) := rfl
+  have realInProof_63 : logInProof_113 x a P = Real.log P / ((blockLength x a : ℝ) * logInProof_78 x a P) := rfl
   have hbase : infinitePlaceInProof_12 h x q₀ = h * x / (q₀ : ℝ) ^ 3 := rfl
   have hK : logInProof_84 x a q₀ P =
       logInProof_78 x a P + ⌈3 * (logInProof_78 x a P : ℝ) * Real.log q₀ / Real.log P⌉₊ := rfl
   rw [realInProof_63, hbase, hK]
-  generalize artinLSeries_39 x a = N at hPowEqBy_566 hPowEqBy_508 hN2 ⊢
+  generalize blockLength x a = N at hPowEqBy_566 hPowEqBy_508 hN2 ⊢
   generalize logInProof_78 x a P = m at hExpEqLeCeil_4 hm_lt hm1 ⊢
   generalize Real.log (P : ℝ) = memOfValuationLeOne at *
   generalize Real.log (q₀ : ℝ) = Q at *
@@ -167,7 +167,7 @@ theorem powEqLog_6 (a : ℝ) (ha : 0 ≤ a) : ∃ x₀ : ℝ, ∀ x : ℝ, x₀ 
       field_simp
     rw [ex]
     calc Real.exp (memOfValuationLeOne + c * (memOfValuationLeOne / m)) ≤ Real.exp (10 * Q) := Real.exp_le_exp.2 (by linarith)
-      _ = (q₀ : ℝ) ^ 10 := subNeZero
+      _ = (q₀ : ℝ) ^ 10 := argumentInProof_440
       _ ≤ (q₀ : ℝ) ^ 10 * u ^ 4 := le_mul_of_one_le_right (by positivity) hPowEqOneLePow_70
       _ ≤ Z := hZ'
   · simp only [Nat.cast_add]

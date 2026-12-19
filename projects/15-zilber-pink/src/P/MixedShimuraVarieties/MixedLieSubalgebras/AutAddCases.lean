@@ -23,9 +23,9 @@ def toFunMapAdd_44 : (Pt (g + r) × Pt (g + r)) →ₗ[ℂ] Pt (g + g + (r + r))
     ext i j
     obtain ⟨i | i, rfl⟩ := (elimBoxEq g r g r).surjective i <;> obtain ⟨j | j, rfl⟩ := (elimBoxEq g r g r).surjective j <;> simp [boundedDegreeMembership]
 open Classical in
-def artinLSeries_22 (θ : Pt (g + r) → α → ℂ) (T : Pt (g + g + (r + r))) (o : Option (α × α)) : ℂ :=
+def blockProductFamily (θ : Pt (g + r) → α → ℂ) (T : Pt (g + g + (r + r))) (o : Option (α × α)) : ℂ :=
   o.elim (if T = boundedDegreeMembership (b1Impl T) (b2Impl T) then 0 else 1) fun i => θ (b1Impl T) i.1 * θ (b2Impl T) i.2
-theorem linearMapFunLeftMem {θ : Pt (g + r) → α → ℂ} {𝔊 matrixInProof_963} (h : coreInProof_2 θ 𝔊) (h' : coreInProof_2 θ matrixInProof_963) : coreInProof_2 (artinLSeries_22 θ) {T | ∃ s ∈ 𝔊, ∃ p ∈ matrixInProof_963, T = boundedDegreeMembership s p} := by
+theorem linearMapFunLeftMem {θ : Pt (g + r) → α → ℂ} {𝔊 matrixInProof_963} (h : coreInProof_2 θ 𝔊) (h' : coreInProof_2 θ matrixInProof_963) : coreInProof_2 (blockProductFamily θ) {T | ∃ s ∈ 𝔊, ∃ p ∈ matrixInProof_963, T = boundedDegreeMembership s p} := by
   obtain ⟨K, κ, _, Λ, A, c₀, 𝔉, c, F, h, s⟩ := h
   obtain ⟨K', κ', _, Λ', A', tagInProof_10, setInProof_7, c', F', h', s'⟩ := h'
   let f : (Fin (K + K') → ℂ) →ₗ[ℂ] _ := LinearMap.funLeft ℂ ℂ (Fin.castAdd K')
@@ -52,8 +52,8 @@ theorem linearMapFunLeftMem {θ : Pt (g + r) → α → ℂ} {𝔊 matrixInProof
   · obtain ⟨u, u0, u1⟩ := h.par (f ζ)
     obtain ⟨v, v0, v1⟩ := h'.par (f' ζ)
     refine ⟨u * v, mul_ne_zero u0 v0, funext fun o => ?_⟩
-    change artinLSeries_22 θ (boundedDegreeMembership (Λ (f ζ)) (Λ' (f' ζ))) o = _
-    rw [artinLSeries_22, sIdentity_50, tIdentity_15, if_pos rfl, u1, v1]
+    change blockProductFamily θ (boundedDegreeMembership (Λ (f ζ)) (Λ' (f' ζ))) o = _
+    rw [blockProductFamily, sIdentity_50, tIdentity_15, if_pos rfl, u1, v1]
     exact o.rec (mul_zero _).symm fun i => mul_mul_mul_comm _ _ _ _
   · rintro _ ⟨p, m, p', m', rfl⟩
     obtain ⟨ζ, z, rfl⟩ := s m
@@ -158,7 +158,7 @@ theorem filterMembership_4 {𝔊} (h : MatrixSuccCondition Θ 𝔊) (P : memPts 
   exact ⟨_, hp, p', hp', ((((l1 g r B).2 _ _).1 (hF p' hp').2.1).2 _).2 (((((l1 g r B).2 _ _).1 r2).2 _).1 t1), x, addBound, rfl,
     fun t m => (baseInProof_2 t m).1, t2⟩
 theorem chartSubgroupEq (ltMinMin : MemPtsSubgroupZModCondition) (conjInProof_23 : SubgroupZModMemPtsCondition_2) (q : AdelicGaloisAction.SubgroupZModCondition_2 e) {θ : MatrixMvPolynomialCondition B.D.n ℝ → α → ℂ} {𝒯} (hM : 0 < M) (h3 : 3 ∣ M) (hθ : B.D.Base M θ 𝒯) (PP) :
-    MvPolynomialTotalDegreeCondition (intermediateFieldIdentity (artinLSeries_22 (OptimalSubvarieties.co M)) (AdelicGaloisAction.intermediateFieldIdentity e θ θ)) β δ ε {z | ∃ s p : B.P r, mvPowerSeries PP c s ∧ mvPowerSeries PP c p ∧ z = jjImpl e s p} := by
+    MvPolynomialTotalDegreeCondition (intermediateFieldIdentity (blockProductFamily (OptimalSubvarieties.co M)) (AdelicGaloisAction.intermediateFieldIdentity e θ θ)) β δ ε {z | ∃ s p : B.P r, mvPowerSeries PP c s ∧ mvPowerSeries PP c p ∧ z = jjImpl e s p} := by
   obtain ⟨n, _, 𝔊, g1, g2⟩ := insertLeSpan (g := g) (r := r) a.G.chartImpl a.G.prodLeNorm hM hc
   choose n' i' matrixInProof_963 continuousLinearMapInProof subgroupInProof_2 using commuteMembership b.aut b.fixedFieldMemIcc hM b.slice b.valuationLePow b.hsRange h3 hθ
   choose 𝒞 s1 s2 using fun P => b.existsSubmoduleDual B.D P c hc

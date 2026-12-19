@@ -1,5 +1,5 @@
 module
-public import P.AbcPolynomialMethod.DerivativeIdealElimination.FactorialConditionCondition
+public import P.AbcPolynomialMethod.DerivativeIdealElimination.PairDep
 public import P.AbcPolynomialMethod.WittCoordinatePolynomials.MvPolynomialIffAeval
 public import P.AbcPolynomialMethod.WittCoordinatePolynomials.PderivEqZero
 public import Q.WittVectorsAndTensors.WittAuxiliaryPolynomial.ArithmeticAction
@@ -123,8 +123,8 @@ section linear
 variable {p : ℕ} [Fact p.Prime] {n : ℕ} {α β : WittVector p (ResidueGeometry.PrimeFieldClosure p)}
 
 variable (p n α β) in
-def mvPolynomialInProof_29 : WittVectorDegrees.MulCompatibleAddSubgroups (idealMvPowerSeries (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n)) (arithmeticRoth_2 n)) where
-  F x := addSubgroupDep_2 p (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n) n (wittVectorSubfield p n α β) (-(x : ℝ) * p / (p : ℝ) ^ n)
+def mvPolynomialInProof_29 : WittVectorDegrees.MulCompatibleAddSubgroups (idealMvPowerSeries (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n)) (pairDep n)) where
+  F x := addSubgroupDep_2 p (ResidueGeometry.PrimeFieldClosure p) (pairDep n) n (wittVectorSubfield p n α β) (-(x : ℝ) * p / (p : ℝ) ^ n)
   one := gMemDep (by simp) _
   mul := by
     intro x y a b ha hb
@@ -132,45 +132,45 @@ def mvPolynomialInProof_29 : WittVectorDegrees.MulCompatibleAddSubgroups (idealM
     have e : -((x + y : ℤ) : ℝ) * p / (p : ℝ) ^ n = -(x : ℝ) * p / (p : ℝ) ^ n + -(y : ℝ) * p / (p : ℝ) ^ n := by
       push_cast
       ring
-    change a * b ∈ addSubgroupDep_2 p (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n) n (wittVectorSubfield p n α β) (-((x + y : ℤ) : ℝ) * p / (p : ℝ) ^ n)
+    change a * b ∈ addSubgroupDep_2 p (ResidueGeometry.PrimeFieldClosure p) (pairDep n) n (wittVectorSubfield p n α β) (-((x + y : ℤ) : ℝ) * p / (p : ℝ) ^ n)
     rw [e]
     exact h
 
 theorem mvPolynomialEqSubfield (j : ℕ) : (mvPolynomialInProof_29 p n α β).F (-1 * (p : ℤ) ^ j) =
-    addSubgroupDep_2 p (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n) n (wittVectorSubfield p n α β) ((p : ℝ) ^ (j + 1) / (p : ℝ) ^ n) := by
-  change addSubgroupDep_2 p (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n) n (wittVectorSubfield p n α β) (-((-1 * (p : ℤ) ^ j : ℤ) : ℝ) * p / (p : ℝ) ^ n) = _
+    addSubgroupDep_2 p (ResidueGeometry.PrimeFieldClosure p) (pairDep n) n (wittVectorSubfield p n α β) ((p : ℝ) ^ (j + 1) / (p : ℝ) ^ n) := by
+  change addSubgroupDep_2 p (ResidueGeometry.PrimeFieldClosure p) (pairDep n) n (wittVectorSubfield p n α β) (-((-1 * (p : ℤ) ^ j : ℤ) : ℝ) * p / (p : ℝ) ^ n) = _
   congr 1
   push_cast
   ring
 
-theorem mvPolynomialInProof_526 (m : ℕ) (a : WittVector p (idealMvPowerSeries (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n)) (arithmeticRoth_2 n))) :
+theorem mvPolynomialInProof_526 (m : ℕ) (a : WittVector p (idealMvPowerSeries (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n)) (pairDep n))) :
     WittVectorDegrees.AnalyticAtCondition (mvPolynomialInProof_29 p n α β) 0 m a :=
   fun _ _ => gMemDep (by simp) _
 
 theorem mvPolynomialAevalIdentity_3 (m : ℕ) (l : Fin 2) :
-    WittVectorDegrees.AnalyticAtCondition (mvPolynomialInProof_29 p n α β) (-1) m (aevalIdentity p (arithmeticRoth_2 n) (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n)) l) := by
+    WittVectorDegrees.AnalyticAtCondition (mvPolynomialInProof_29 p n α β) (-1) m (aevalIdentity p (pairDep n) (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n)) l) := by
   intro j _
   rw [mvPolynomialEqSubfield]
   by_cases hj : j < n
-  · have hc : (aevalIdentity p (arithmeticRoth_2 n) (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n)) l).coeff j =
-        (X (⟨(l, j), hj⟩ : elimInr (arithmeticRoth_2 n)) : idealMvPowerSeries (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n)) (arithmeticRoth_2 n)) := by
-      simp [aevalIdentity, arithmeticRoth_2, hj]
+  · have hc : (aevalIdentity p (pairDep n) (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n)) l).coeff j =
+        (X (⟨(l, j), hj⟩ : elimInr (pairDep n)) : idealMvPowerSeries (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n)) (pairDep n)) := by
+      simp [aevalIdentity, pairDep, hj]
     rw [hc, depIff_8]
     intro J
     erw [coeff_X']
     split_ifs with hJImpl
     · subst hJImpl
       exact depMemIdealDep_2 (sub_nonpos.2
-        (finsuppEqDep (p := p) (dep := arithmeticRoth_2 n) (⟨(l, j), hj⟩ : elimInr (arithmeticRoth_2 n))).ge)
+        (finsuppEqDep (p := p) (dep := pairDep n) (⟨(l, j), hj⟩ : elimInr (pairDep n))).ge)
     · exact zero_mem _
-  · have hc : (aevalIdentity p (arithmeticRoth_2 n) (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n)) l).coeff j = 0 := by
-      simp [aevalIdentity, arithmeticRoth_2, hj]
+  · have hc : (aevalIdentity p (pairDep n) (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n)) l).coeff j = 0 := by
+      simp [aevalIdentity, pairDep, hj]
     rw [hc]
     exact zero_mem _
 
 theorem mvPolynomialWittVector_13 {m : ℕ} (hm : m < n) :
     WittVectorDegrees.AnalyticAtCondition (mvPolynomialInProof_29 p n α β) (-1) m
-      (WittVector.map (C : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n) →+* idealMvPowerSeries (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n)) (arithmeticRoth_2 n))
+      (WittVector.map (C : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n) →+* idealMvPowerSeries (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n)) (pairDep n))
         (wittVectorSubfield p n α β)) := by
   intro j hj
   rw [mvPolynomialEqSubfield, WittVector.map_coeff, depIff_8]
@@ -178,67 +178,67 @@ theorem mvPolynomialWittVector_13 {m : ℕ} (hm : m < n) :
   rw [coeff_C]
   split_ifs with hJImpl
   · subst hJImpl
-    rw [show asIdealEqP p 1 (0 : ProjectiveVarietiesCondition (arithmeticRoth_2 n)) = 0 by simp [asIdealEqP], sub_zero]
+    rw [show asIdealEqP p 1 (0 : ProjectiveVarietiesCondition (pairDep n)) = 0 by simp [asIdealEqP], sub_zero]
     exact coeffMemIdealDep (hj.trans_lt hm)
   · exact zero_mem _
 
 theorem subfieldMembership_8 {j : ℕ} (hj : j < n) :
-    isRelPrimeBind p (arithmeticRoth_2 n) (ResidueGeometry.PrimeFieldClosure p) ((wittVectorSubfield p n α β).coeff j) ∈
-      addSubgroupDep_2 p (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n) n (wittVectorSubfield p n α β) ((p : ℝ) ^ (j + 1) / (p : ℝ) ^ n) := by
+    isRelPrimeBind p (pairDep n) (ResidueGeometry.PrimeFieldClosure p) ((wittVectorSubfield p n α β).coeff j) ∈
+      addSubgroupDep_2 p (ResidueGeometry.PrimeFieldClosure p) (pairDep n) n (wittVectorSubfield p n α β) ((p : ℝ) ^ (j + 1) / (p : ℝ) ^ n) := by
   have hα : ∀ γ : WittVector p (ResidueGeometry.PrimeFieldClosure p),
-      WittVector.map (isRelPrimeBind p (arithmeticRoth_2 n) (ResidueGeometry.PrimeFieldClosure p) :
-        idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n) →+* idealMvPowerSeries (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n)) (arithmeticRoth_2 n))
-        (WittVector.map (algebraMap (ResidueGeometry.PrimeFieldClosure p) (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n))) γ) =
-      WittVector.map (algebraMap (ResidueGeometry.PrimeFieldClosure p) (idealMvPowerSeries (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n)) (arithmeticRoth_2 n))) γ := by
+      WittVector.map (isRelPrimeBind p (pairDep n) (ResidueGeometry.PrimeFieldClosure p) :
+        idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n) →+* idealMvPowerSeries (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n)) (pairDep n))
+        (WittVector.map (algebraMap (ResidueGeometry.PrimeFieldClosure p) (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n))) γ) =
+      WittVector.map (algebraMap (ResidueGeometry.PrimeFieldClosure p) (idealMvPowerSeries (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n)) (pairDep n))) γ := by
     intro γ
     ext i
     simp [WittVector.map_coeff]
   have hα' : ∀ γ : WittVector p (ResidueGeometry.PrimeFieldClosure p),
-      WittVector.map (C : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n) →+* idealMvPowerSeries (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n)) (arithmeticRoth_2 n))
-        (WittVector.map (algebraMap (ResidueGeometry.PrimeFieldClosure p) (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n))) γ) =
-      WittVector.map (algebraMap (ResidueGeometry.PrimeFieldClosure p) (idealMvPowerSeries (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n)) (arithmeticRoth_2 n))) γ := by
+      WittVector.map (C : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n) →+* idealMvPowerSeries (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n)) (pairDep n))
+        (WittVector.map (algebraMap (ResidueGeometry.PrimeFieldClosure p) (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n))) γ) =
+      WittVector.map (algebraMap (ResidueGeometry.PrimeFieldClosure p) (idealMvPowerSeries (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n)) (pairDep n))) γ := by
     intro γ
     ext i
     simp [WittVector.map_coeff, MvPolynomial.algebraMap_apply]
   have ht : ∀ l : Fin 2, WittVector.truncate n
-      (WittVector.map (isRelPrimeBind p (arithmeticRoth_2 n) (ResidueGeometry.PrimeFieldClosure p) :
-        idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n) →+* idealMvPowerSeries (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n)) (arithmeticRoth_2 n))
-        (aevalIdentity p (arithmeticRoth_2 n) (ResidueGeometry.PrimeFieldClosure p) l)) =
+      (WittVector.map (isRelPrimeBind p (pairDep n) (ResidueGeometry.PrimeFieldClosure p) :
+        idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n) →+* idealMvPowerSeries (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n)) (pairDep n))
+        (aevalIdentity p (pairDep n) (ResidueGeometry.PrimeFieldClosure p) l)) =
       WittVector.truncate n
-        (WittVector.map (C : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n) →+* idealMvPowerSeries (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n)) (arithmeticRoth_2 n))
-          (aevalIdentity p (arithmeticRoth_2 n) (ResidueGeometry.PrimeFieldClosure p) l) + aevalIdentity p (arithmeticRoth_2 n) (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n)) l) :=
-    fun l => wittVectorIdentity_2 (K := ResidueGeometry.PrimeFieldClosure p) (dep := arithmeticRoth_2 n)
-      (Pt.map (C : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n) →+* idealMvPowerSeries (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n)) (arithmeticRoth_2 n))
-        (aevalIdentity p (arithmeticRoth_2 n) (ResidueGeometry.PrimeFieldClosure p)) + aevalIdentity p (arithmeticRoth_2 n) (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n))) l
+        (WittVector.map (C : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n) →+* idealMvPowerSeries (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n)) (pairDep n))
+          (aevalIdentity p (pairDep n) (ResidueGeometry.PrimeFieldClosure p) l) + aevalIdentity p (pairDep n) (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n)) l) :=
+    fun l => wittVectorIdentity_2 (K := ResidueGeometry.PrimeFieldClosure p) (dep := pairDep n)
+      (Pt.map (C : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n) →+* idealMvPowerSeries (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n)) (pairDep n))
+        (aevalIdentity p (pairDep n) (ResidueGeometry.PrimeFieldClosure p)) + aevalIdentity p (pairDep n) (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n))) l
   have key : WittVector.truncate n
-      (WittVector.map (isRelPrimeBind p (arithmeticRoth_2 n) (ResidueGeometry.PrimeFieldClosure p) :
-        idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n) →+* idealMvPowerSeries (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n)) (arithmeticRoth_2 n)) (wittVectorSubfield p n α β)) =
+      (WittVector.map (isRelPrimeBind p (pairDep n) (ResidueGeometry.PrimeFieldClosure p) :
+        idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n) →+* idealMvPowerSeries (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n)) (pairDep n)) (wittVectorSubfield p n α β)) =
       WittVector.truncate n
-        (WittVector.map (C : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n) →+* idealMvPowerSeries (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n)) (arithmeticRoth_2 n))
+        (WittVector.map (C : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n) →+* idealMvPowerSeries (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n)) (pairDep n))
           (wittVectorSubfield p n α β) +
-        (WittVector.map (algebraMap (ResidueGeometry.PrimeFieldClosure p) (idealMvPowerSeries (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n)) (arithmeticRoth_2 n))) α *
-            aevalIdentity p (arithmeticRoth_2 n) (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n)) 0 +
-          WittVector.map (algebraMap (ResidueGeometry.PrimeFieldClosure p) (idealMvPowerSeries (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n)) (arithmeticRoth_2 n))) β *
-            aevalIdentity p (arithmeticRoth_2 n) (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n)) 1)) := by
+        (WittVector.map (algebraMap (ResidueGeometry.PrimeFieldClosure p) (idealMvPowerSeries (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n)) (pairDep n))) α *
+            aevalIdentity p (pairDep n) (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n)) 0 +
+          WittVector.map (algebraMap (ResidueGeometry.PrimeFieldClosure p) (idealMvPowerSeries (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n)) (pairDep n))) β *
+            aevalIdentity p (pairDep n) (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n)) 1)) := by
     simp only [wittVectorSubfield, map_add, map_mul, hα, hα', ht]
     ring
-  have hc : isRelPrimeBind p (arithmeticRoth_2 n) (ResidueGeometry.PrimeFieldClosure p) ((wittVectorSubfield p n α β).coeff j) =
-      (WittVector.map (C : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n) →+* idealMvPowerSeries (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n)) (arithmeticRoth_2 n))
+  have hc : isRelPrimeBind p (pairDep n) (ResidueGeometry.PrimeFieldClosure p) ((wittVectorSubfield p n α β).coeff j) =
+      (WittVector.map (C : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n) →+* idealMvPowerSeries (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n)) (pairDep n))
           (wittVectorSubfield p n α β) +
-        (WittVector.map (algebraMap (ResidueGeometry.PrimeFieldClosure p) (idealMvPowerSeries (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n)) (arithmeticRoth_2 n))) α *
-            aevalIdentity p (arithmeticRoth_2 n) (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n)) 0 +
-          WittVector.map (algebraMap (ResidueGeometry.PrimeFieldClosure p) (idealMvPowerSeries (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n)) (arithmeticRoth_2 n))) β *
-            aevalIdentity p (arithmeticRoth_2 n) (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n)) 1)).coeff j := by
+        (WittVector.map (algebraMap (ResidueGeometry.PrimeFieldClosure p) (idealMvPowerSeries (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n)) (pairDep n))) α *
+            aevalIdentity p (pairDep n) (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n)) 0 +
+          WittVector.map (algebraMap (ResidueGeometry.PrimeFieldClosure p) (idealMvPowerSeries (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n)) (pairDep n))) β *
+            aevalIdentity p (pairDep n) (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n)) 1)).coeff j := by
     have h := congrArg (TruncatedWittVector.coeff ⟨j, hj⟩) key
     rw [WittVector.coeff_truncate, WittVector.coeff_truncate, WittVector.map_coeff] at h
     exact h
   have hI : WittVectorDegrees.AnalyticAtCondition (mvPolynomialInProof_29 p n α β) (-1) j
-      (WittVector.map (C : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n) →+* idealMvPowerSeries (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n)) (arithmeticRoth_2 n))
+      (WittVector.map (C : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n) →+* idealMvPowerSeries (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n)) (pairDep n))
           (wittVectorSubfield p n α β) +
-        (WittVector.map (algebraMap (ResidueGeometry.PrimeFieldClosure p) (idealMvPowerSeries (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n)) (arithmeticRoth_2 n))) α *
-            aevalIdentity p (arithmeticRoth_2 n) (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n)) 0 +
-          WittVector.map (algebraMap (ResidueGeometry.PrimeFieldClosure p) (idealMvPowerSeries (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n)) (arithmeticRoth_2 n))) β *
-            aevalIdentity p (arithmeticRoth_2 n) (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n)) 1)) :=
+        (WittVector.map (algebraMap (ResidueGeometry.PrimeFieldClosure p) (idealMvPowerSeries (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n)) (pairDep n))) α *
+            aevalIdentity p (pairDep n) (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n)) 0 +
+          WittVector.map (algebraMap (ResidueGeometry.PrimeFieldClosure p) (idealMvPowerSeries (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n)) (pairDep n))) β *
+            aevalIdentity p (pairDep n) (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n)) 1)) :=
     (mvPolynomialWittVector_13 hj).add ((((mvPolynomialInProof_526 j _).mul (mvPolynomialAevalIdentity_3 j 0)).add
       ((mvPolynomialInProof_526 j _).mul (mvPolynomialAevalIdentity_3 j 1))).of_eqImpl (by norm_num))
   have h := hI j le_rfl
@@ -248,25 +248,25 @@ theorem subfieldMembership_8 {j : ℕ} (hj : j < n) :
 
 theorem subfieldMembership_9 {ν : ℝ} {A : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (fun _ : Unit => n)}
     (hA : A ∈ submoduleDep_3 p (fun _ : Unit => n) (ResidueGeometry.PrimeFieldClosure p) 1 ν) :
-    isRelPrimeBind p (arithmeticRoth_2 n) (ResidueGeometry.PrimeFieldClosure p)
+    isRelPrimeBind p (pairDep n) (ResidueGeometry.PrimeFieldClosure p)
             (ev (ResidueGeometry.PrimeFieldClosure p) (fun _ : Unit => n) (fun _ => wittVectorSubfield p n α β) A) ∈
-      addSubgroupDep_2 p (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n) n (wittVectorSubfield p n α β) ν := by
+      addSubgroupDep_2 p (ResidueGeometry.PrimeFieldClosure p) (pairDep n) n (wittVectorSubfield p n α β) ν := by
   rw [depIffSupport_3] at hA
-  have hmonImpl : ∀ a ∈ A.support, isRelPrimeBind p (arithmeticRoth_2 n) (ResidueGeometry.PrimeFieldClosure p)
+  have hmonImpl : ∀ a ∈ A.support, isRelPrimeBind p (pairDep n) (ResidueGeometry.PrimeFieldClosure p)
       (ev (ResidueGeometry.PrimeFieldClosure p) (fun _ : Unit => n) (fun _ => wittVectorSubfield p n α β) (monomial a (A.coeff a))) ∈
-        addSubgroupDep_2 p (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n) n (wittVectorSubfield p n α β) ν := by
+        addSubgroupDep_2 p (ResidueGeometry.PrimeFieldClosure p) (pairDep n) n (wittVectorSubfield p n α β) ν := by
     intro a ha
-    have hprodImpl := prodMemDep_4 (p := p) (K := ResidueGeometry.PrimeFieldClosure p) (dep := arithmeticRoth_2 n) (n := n)
+    have hprodImpl := prodMemDep_4 (p := p) (K := ResidueGeometry.PrimeFieldClosure p) (dep := pairDep n) (n := n)
       (f := wittVectorSubfield p n α β) a.support
-      (fun v => isRelPrimeBind p (arithmeticRoth_2 n) (ResidueGeometry.PrimeFieldClosure p) ((wittVectorSubfield p n α β).coeff v.1.2) ^ a v)
+      (fun v => isRelPrimeBind p (pairDep n) (ResidueGeometry.PrimeFieldClosure p) ((wittVectorSubfield p n α β).coeff v.1.2) ^ a v)
       (fun v => (a v : ℝ) * ((p : ℝ) ^ (v.1.2 + 1) / (p : ℝ) ^ n))
       (fun v _ => powMemDep_9 (subfieldMembership_8 v.2) _)
     have hdegImpl : asIdealEqP p 1 a = ∑ v ∈ a.support, (a v : ℝ) * ((p : ℝ) ^ (v.1.2 + 1) / (p : ℝ) ^ n) := by
       simp only [asIdealEqP, Finsupp.weight_apply, Finsupp.sum, nsmul_eq_mul, Pi.one_apply, one_mul, natDegreeBound]
-    have heq : isRelPrimeBind p (arithmeticRoth_2 n) (ResidueGeometry.PrimeFieldClosure p)
+    have heq : isRelPrimeBind p (pairDep n) (ResidueGeometry.PrimeFieldClosure p)
         (ev (ResidueGeometry.PrimeFieldClosure p) (fun _ : Unit => n) (fun _ => wittVectorSubfield p n α β) (monomial a (A.coeff a))) =
-        algebraMap (ResidueGeometry.PrimeFieldClosure p) (idealMvPowerSeries (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n)) (arithmeticRoth_2 n)) (A.coeff a) *
-          ∏ v ∈ a.support, isRelPrimeBind p (arithmeticRoth_2 n) (ResidueGeometry.PrimeFieldClosure p) ((wittVectorSubfield p n α β).coeff v.1.2) ^ a v := by
+        algebraMap (ResidueGeometry.PrimeFieldClosure p) (idealMvPowerSeries (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n)) (pairDep n)) (A.coeff a) *
+          ∏ v ∈ a.support, isRelPrimeBind p (pairDep n) (ResidueGeometry.PrimeFieldClosure p) ((wittVectorSubfield p n α β).coeff v.1.2) ^ a v := by
       simp only [ev, aeval_monomial, map_mul, Finsupp.prod, map_prod, map_pow, AlgHom.commutes]
     rw [heq]
     refine depBound_22 ?_ (mulMemDep_14 (gMemDep (t := 0) le_rfl _) hprodImpl)
@@ -278,12 +278,12 @@ end linear
 
 theorem subfieldUnfold : PrimeWittVectorCondition_18 := by
   intro p _ n α β Q ν c I hQ hI
-  have hcop : isRelPrimeBind p (arithmeticRoth_2 n) (ResidueGeometry.PrimeFieldClosure p) Q ∈
-      addSubgroupDep_2 p (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n) n (wittVectorSubfield p n α β) ν := by
+  have hcop : isRelPrimeBind p (pairDep n) (ResidueGeometry.PrimeFieldClosure p) Q ∈
+      addSubgroupDep_2 p (ResidueGeometry.PrimeFieldClosure p) (pairDep n) n (wittVectorSubfield p n α β) ν := by
     unfold idealDep_2 at hQ
     refine Submodule.span_induction
-      (p := fun x _ => isRelPrimeBind p (arithmeticRoth_2 n) (ResidueGeometry.PrimeFieldClosure p) x ∈
-        addSubgroupDep_2 p (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n) n (wittVectorSubfield p n α β) ν) ?_ ?_ ?_ ?_ hQ
+      (p := fun x _ => isRelPrimeBind p (pairDep n) (ResidueGeometry.PrimeFieldClosure p) x ∈
+        addSubgroupDep_2 p (ResidueGeometry.PrimeFieldClosure p) (pairDep n) n (wittVectorSubfield p n α β) ν) ?_ ?_ ?_ ?_ hQ
     · intro x hx
       obtain ⟨A, hA, rfl⟩ := Submodule.mem_map.1 hx
       exact subfieldMembership_9 hA
@@ -294,7 +294,7 @@ theorem subfieldUnfold : PrimeWittVectorCondition_18 := by
       exact add_mem hx hy
     · intro r x _ hx
       simp only [smul_eq_mul, map_mul]
-      have h := mulMemDep_14 (gMemDep (t := 0) le_rfl (isRelPrimeBind p (arithmeticRoth_2 n) (ResidueGeometry.PrimeFieldClosure p) r)) hx
+      have h := mulMemDep_14 (gMemDep (t := 0) le_rfl (isRelPrimeBind p (pairDep n) (ResidueGeometry.PrimeFieldClosure p) r)) hx
       rwa [zero_add] at h
   rw [pderivIdentity_2]
   exact depBound_17 (by linarith) (depIff_8.1 hcop I)

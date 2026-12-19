@@ -56,7 +56,7 @@ theorem antitoneConditionGam (hU : IsOpen U) (hUI : U ⊆ windowRange p) (ok : S
     radius η ^ 2 = coneInProof_3 p (m + 1) (gam_2 c U) (gam_2 c U) ∧
     (∀ s, IsFixedByStabilizer (fun (ω : MixedSampleSpace) (α : Fin (r + 1)) => encodeBound (p := p) (m := m) ι r α ω) (η.ringHomBound s)) ∧
     (∀ u : W.M.F, SubmoduleMatrixSubmoduleSize u → 0 ≤ conePairing (submonoidEnd.coeffEqSupport _ u) η) ∧
-    ∀ B : FamElimInrDepNilData, -coneInProof_9 p (m + 1) (gam_2 c U) ≤ conePairing (submonoidEnd.coeffEqSupport _ (B.existsCharZeroIsAlgClosed W)) η := by
+    ∀ B : RenamedBlock, -coneInProof_9 p (m + 1) (gam_2 c U) ≤ conePairing (submonoidEnd.coeffEqSupport _ (B.smulNegCoordinateFiltration W)) η := by
   classical
   have hZImpl : IsUniformLocal fun ω (α : Fin (r + 1)) => encodeBound (p := p) (m := m) ι r α ω := encodeBoundGt ι
   haveI : Infinite (OnePoint (PrimeFieldClosure p)) := Infinite.of_injective _ OnePoint.coe_injective
@@ -87,7 +87,7 @@ theorem antitoneConditionGam (hU : IsOpen U) (hUI : U ⊆ windowRange p) (ok : S
   · refine ge_of_tendsto (submonoidEnd.tendstoGtMatrix (submonoidEnd.coeffEqSupport _ u) η) (filterCofinite fun s hs => ?_)
     rw [submonoidEnd.zIdentity_3, hη.fib s hs, matrixIdentity]
     exact matrixNonneg_43 S hU hUI ok hξ hc hZImpl _ hu
-  · refine ge_of_tendsto (submonoidEnd.tendstoGtMatrix (submonoidEnd.coeffEqSupport _ (B.existsCharZeroIsAlgClosed W)) η) (filterCofinite fun s hs => ?_)
+  · refine ge_of_tendsto (submonoidEnd.tendstoGtMatrix (submonoidEnd.coeffEqSupport _ (B.smulNegCoordinateFiltration W)) η) (filterCofinite fun s hs => ?_)
     rw [submonoidEnd.zIdentity_3, hη.fib s hs, matrixIdentity]
     exact coneLeMatrix_7 S hU hUI ok hξ hc hZImpl _ B
 

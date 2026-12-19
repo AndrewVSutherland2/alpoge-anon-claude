@@ -25,33 +25,33 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry Arithmeti
 variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} [W.IsDense] {D : PrimeDigitModel W} (S : PrimePowerFiltrationSystem D) {r n : ℕ}
 
 theorem distLeLog_17 (hW : ZeroFreeHalfPlane.IooCondition) (hn : 1 ≤ n) (hp : 7 ≤ p) (hrp : r < p)
-    {Z : MixedSampleSpace → Fin (r + 1) → ZMod (p ^ n)} (hZImpl : IsUniformLocal Z) {subMembership : ℝ≥0} {J : Set ℝ}
-    (hJImpl : MeasurableSet J) (hJSubsetIci : J ⊆ Set.Ici (2 * (subMembership : ℝ)) ∩ windowRange p) :
-    dist (fibZMod p (onePointZMod_16 p) (fun x => coneRev S n ((subMembership * (coeffGt (idealInclusion_2 p x)).toNNReal) •
+    {Z : MixedSampleSpace → Fin (r + 1) → ZMod (p ^ n)} (hZImpl : IsUniformLocal Z) {argumentInProof_508 : ℝ≥0} {J : Set ℝ}
+    (hJImpl : MeasurableSet J) (hJSubsetIci : J ⊆ Set.Ici (2 * (argumentInProof_508 : ℝ)) ∩ windowRange p) :
+    dist (fibZMod p (onePointZMod_16 p) (fun x => coneRev S n ((argumentInProof_508 * (coeffGt (idealInclusion_2 p x)).toNNReal) •
         coneInProof_6 r n (J.indicator fun _ => (1 : ℝ≥0))) Z (mulEqZero (idealInclusion_2 p x))) (SpecAlgebraicClosureCarrier.idealInclusion p (some 0)))
       (ZeroFreeHalfPlane.Cone.lNeCard S n (fun _ : Fin (r + 1) =>
-        (subMembership * r) • ZeroFreeHalfPlane.Cone.coneInProof_2 n (J.indicator fun _ => (1 : ℝ≥0))) Z) ^ 2 ≤
+        (argumentInProof_508 * r) • ZeroFreeHalfPlane.Cone.coneInProof_2 n (J.indicator fun _ => (1 : ℝ≥0))) Z) ^ 2 ≤
       (r + 1) * r ^ 2 * n * Real.log p := by
   classical
   set I : ℝ := weightInner p (ZeroFreeHalfPlane.aevalEqRange p (J.indicator fun _ => (1 : ℝ≥0)))
     (ZeroFreeHalfPlane.aevalEqRange p (J.indicator fun _ => (1 : ℝ≥0))) with hI
-  set z : OnePoint (ZMod p) → W.M.F := fun x => coneRev S n ((subMembership * (coeffGt (idealInclusion_2 p x)).toNNReal) •
+  set z : OnePoint (ZMod p) → W.M.F := fun x => coneRev S n ((argumentInProof_508 * (coeffGt (idealInclusion_2 p x)).toNNReal) •
     coneInProof_6 r n (J.indicator fun _ => (1 : ℝ≥0))) Z (mulEqZero (idealInclusion_2 p x)) with hz
   set X := ZeroFreeHalfPlane.Cone.lNeCard S n (fun _ : Fin (r + 1) =>
-    (subMembership * r) • ZeroFreeHalfPlane.Cone.coneInProof_2 n (J.indicator fun _ => (1 : ℝ≥0))) Z with hX
+    (argumentInProof_508 * r) • ZeroFreeHalfPlane.Cone.coneInProof_2 n (J.indicator fun _ => (1 : ℝ≥0))) Z with hX
   set s := SpecAlgebraicClosureCarrier.idealInclusion p (some 0)
   have h1 := subMembershipLeLog_2 S hW hn hp hZImpl hJImpl hJSubsetIci (Z' := fun _ : MixedSampleSpace => ()) (AbsSubLeExpectEqSumDivCardTheory.indepGt hZImpl.1)
     (y := fun _ => 0) (fun _ _ => MvPolynomialReflMoveIntegerCases.submoduleMatrix_12 _) s
   simp only [RadialMetricAction.boxEqTop, OnePointMeasurableRealToNNRealTheory.valueEqZero_38, RadialMetricAction.valueEqZero_8] at h1
-  have h3 : n * subMembership ^ 2 * r * I * 2 * (r * (r + 1) / 2) ≤ conePairing (fibZMod p (onePointZMod_16 p) z s) X := by
+  have h3 : n * argumentInProof_508 ^ 2 * r * I * 2 * (r * (r + 1) / 2) ≤ conePairing (fibZMod p (onePointZMod_16 p) z s) X := by
     refine le_trans (le_of_eq ?_) (sumBound_10 (onePointZMod_16 p) z s X)
-    rw [Finset.sum_congr rfl fun x _ => matrixEqSubMembership S hJImpl hZImpl _ subMembership _,
-      sumIdentity_105 (fun k => (n : ℝ) * ((subMembership * (coeffGt k).toNNReal : ℝ≥0) : ℝ) * subMembership * r * I * (r * (r + 1) / 2))]
+    rw [Finset.sum_congr rfl fun x _ => matrixEqSubMembership S hJImpl hZImpl _ argumentInProof_508 _,
+      sumIdentity_105 (fun k => (n : ℝ) * ((argumentInProof_508 * (coeffGt k).toNNReal : ℝ≥0) : ℝ) * argumentInProof_508 * r * I * (r * (r + 1) / 2))]
     simp only [NNReal.coe_mul, fun k => Real.coe_toNNReal _ (coeffGtIdentity_9.1 k).1]
     simp only [mul_assoc, ← Finset.mul_sum]
     simp only [← mul_assoc, ← Finset.sum_mul, coeffGtIdentity_9.2]
     ring
-  rw [RadialMetricAction.integrableOnEqIoi, ← RadialMetricAction.matrixEqPow X, hX, matrixEqSubMembership_2 S hJImpl hZImpl subMembership]
+  rw [RadialMetricAction.integrableOnEqIoi, ← RadialMetricAction.matrixEqPow X, hX, matrixEqSubMembership_2 S hJImpl hZImpl argumentInProof_508]
   push_cast at h1 h3 ⊢
   nlinarith
 
@@ -61,22 +61,22 @@ private theorem sumIdentity_659 {κ : ℕ} (f : Fin κ → Fin κ → ℝ) (hf :
     Finset.sum_eq_single k (fun l _ hl => hf k l (Ne.symm hl)) (by simp)
 
 theorem distLeLog_10 (hW : ZeroFreeHalfPlane.IooCondition) (hn : 1 ≤ n) (hp : 7 ≤ p) (hrp : r < p)
-    {κ : ℕ} {Z : MixedSampleSpace → Fin κ → Fin (r + 1) → ZMod (p ^ n)} (hZImpl : IsUniformLocal Z) {subMembership : ℝ≥0} {J : Set ℝ}
-    (hJImpl : MeasurableSet J) (hJSubsetIci : J ⊆ Set.Ici (2 * (subMembership : ℝ)) ∩ windowRange p) :
+    {κ : ℕ} {Z : MixedSampleSpace → Fin κ → Fin (r + 1) → ZMod (p ^ n)} (hZImpl : IsUniformLocal Z) {argumentInProof_508 : ℝ≥0} {J : Set ℝ}
+    (hJImpl : MeasurableSet J) (hJSubsetIci : J ⊆ Set.Ici (2 * (argumentInProof_508 : ℝ)) ∩ windowRange p) :
     dist (fibZMod p (onePointZMod_16 p) (fun x => boxSum Finset.univ fun k : Fin κ =>
-        coneRev S n ((subMembership * (coeffGt (idealInclusion_2 p x)).toNNReal) • coneInProof_6 r n (J.indicator fun _ => (1 : ℝ≥0)))
+        coneRev S n ((argumentInProof_508 * (coeffGt (idealInclusion_2 p x)).toNNReal) • coneInProof_6 r n (J.indicator fun _ => (1 : ℝ≥0)))
           (fun ω => Z ω k) (mulEqZero (idealInclusion_2 p x))) (SpecAlgebraicClosureCarrier.idealInclusion p (some 0)))
       (boxSum Finset.univ fun k : Fin κ => ZeroFreeHalfPlane.Cone.lNeCard S n (fun _ : Fin (r + 1) =>
-        (subMembership * r) • ZeroFreeHalfPlane.Cone.coneInProof_2 n (J.indicator fun _ => (1 : ℝ≥0))) fun ω => Z ω k) ^ 2 ≤
+        (argumentInProof_508 * r) • ZeroFreeHalfPlane.Cone.coneInProof_2 n (J.indicator fun _ => (1 : ℝ≥0))) fun ω => Z ω k) ^ 2 ≤
       κ * ((r + 1) * r ^ 2 * n * Real.log p) := by
   classical
   set I : ℝ := weightInner p (ZeroFreeHalfPlane.aevalEqRange p (J.indicator fun _ => (1 : ℝ≥0)))
     (ZeroFreeHalfPlane.aevalEqRange p (J.indicator fun _ => (1 : ℝ≥0))) with hI
-  set c : FinSignTypeAttributeData r := fun _ => (subMembership * r) • ZeroFreeHalfPlane.Cone.coneInProof_2 n (J.indicator fun _ => (1 : ℝ≥0)) with hc
+  set c : FinSignTypeAttributeData r := fun _ => (argumentInProof_508 * r) • ZeroFreeHalfPlane.Cone.coneInProof_2 n (J.indicator fun _ => (1 : ℝ≥0)) with hc
   have hcTImpl : MeasurableConditionCondition n c := fun _ => measurableConditionGt_3 hJImpl _
   have hPowEqPowAdd : ∀ k, IsUniformLocal fun ω => Z ω k := fun k => ((iffCardSubmoduleIndep (E := fun k ω => Z ω k)).1 hZImpl).1 k
   set L : Fin κ → OnePoint (ZMod p) → W.M.F := fun k x =>
-    coneRev S n ((subMembership * (coeffGt (idealInclusion_2 p x)).toNNReal) • coneInProof_6 r n (J.indicator fun _ => (1 : ℝ≥0)))
+    coneRev S n ((argumentInProof_508 * (coeffGt (idealInclusion_2 p x)).toNNReal) • coneInProof_6 r n (J.indicator fun _ => (1 : ℝ≥0)))
       (fun ω => Z ω k) (mulEqZero (idealInclusion_2 p x)) with hL
   set submoduleExpIdentity_31 : Fin κ → W.M.F := fun k => ZeroFreeHalfPlane.Cone.lNeCard S n c fun ω => Z ω k with hBoundedDegreeIdentity
   set s0 := SpecAlgebraicClosureCarrier.idealInclusion p (some 0)
@@ -85,7 +85,7 @@ theorem distLeLog_10 (hW : ZeroFreeHalfPlane.IooCondition) (hn : 1 ≤ n) (hp : 
     (coneIdentity_7 S hcTImpl (fun _ => rfl) (hPowEqPowAdd k) w).symm
   have hStarProjectionApplyMemIdentity : ∀ k x, L k x ∈ ℒ (mulEqZero (idealInclusion_2 p x)) := fun k x => hmem _ _ (indicatorGt hJImpl _) k
   have hAevalEqMvPolynomial_2 : ∀ k w, submoduleExpIdentity_31 k ∈ ℒ w := fun k w => by rw [algebraicClosureInProof_18 k w]; exact hmem w c hcTImpl k
-  set B : ℝ := n * ((r + 1) * r ^ 2 * Real.log p + (r + 1) * ((r : ℝ) * subMembership) ^ 2 * I) with hB
+  set B : ℝ := n * ((r + 1) * r ^ 2 * Real.log p + (r + 1) * ((r : ℝ) * argumentInProof_508) ^ 2 * I) with hB
   have hB0 : 0 ≤ B := by
     have : 0 ≤ I := by
       rw [hI, ← measureEqMeasurePrime]
@@ -117,23 +117,23 @@ theorem distLeLog_10 (hW : ZeroFreeHalfPlane.IooCondition) (hn : 1 ≤ n) (hp : 
           ≤ B + radius (fibZMod p (onePointZMod_16 p) (fun x => boxSum t fun k => L k x) s0) ^ 2 := h
         _ ≤ ((t.card + 1 : ℕ) : ℝ) * B := by push_cast; nlinarith [ih]
   have hX2 : conePairing (boxSum Finset.univ submoduleExpIdentity_31) (boxSum Finset.univ submoduleExpIdentity_31) =
-      κ * ((r + 1) * (n * (((r : ℝ) * subMembership) ^ 2 * I))) := by
+      κ * ((r + 1) * (n * (((r : ℝ) * argumentInProof_508) ^ 2 * I))) := by
     rw [(coneInProof_45 (mulEqZero 0)).matrixIdentity_76 (fun k _ => hAevalEqMvPolynomial_2 k _) (fun k _ => hAevalEqMvPolynomial_2 k _),
-      sumIdentity_659 _ fun k l existsDenCast => by rw [algebraicClosureInProof_18 k (mulEqZero 0), algebraicClosureInProof_18 l (mulEqZero 0)]; exact hYIdentity_2 _ c c hcTImpl hcTImpl k l existsDenCast]
-    simp only [hBoundedDegreeIdentity, hc, matrixEqSubMembership_2 S hJImpl (hPowEqPowAdd _) subMembership, Finset.sum_const, Finset.card_univ,
+      sumIdentity_659 _ fun k l argumentInProof_398 => by rw [algebraicClosureInProof_18 k (mulEqZero 0), algebraicClosureInProof_18 l (mulEqZero 0)]; exact hYIdentity_2 _ c c hcTImpl hcTImpl k l argumentInProof_398]
+    simp only [hBoundedDegreeIdentity, hc, matrixEqSubMembership_2 S hJImpl (hPowEqPowAdd _) argumentInProof_508, Finset.sum_const, Finset.card_univ,
       Fintype.card_fin, nsmul_eq_mul, hI]
   have hMatrixIdentity_19 : ∀ x, conePairing (boxSum Finset.univ fun k => L k x) (boxSum Finset.univ submoduleExpIdentity_31) =
-      κ * (n * (subMembership * (coeffGt (idealInclusion_2 p x)).toNNReal : ℝ≥0) * subMembership * r * I * (r * (r + 1) / 2)) := fun x => by
+      κ * (n * (argumentInProof_508 * (coeffGt (idealInclusion_2 p x)).toNNReal : ℝ≥0) * argumentInProof_508 * r * I * (r * (r + 1) / 2)) := fun x => by
     rw [(coneInProof_45 (mulEqZero (idealInclusion_2 p x))).matrixIdentity_76 (fun k _ => hStarProjectionApplyMemIdentity k x) (fun k _ => hAevalEqMvPolynomial_2 k _),
-      sumIdentity_659 _ fun k l existsDenCast => by
-        rw [algebraicClosureInProof_18 l (mulEqZero (idealInclusion_2 p x))]; exact hYIdentity_2 _ _ c (indicatorGt hJImpl _) hcTImpl k l existsDenCast]
+      sumIdentity_659 _ fun k l argumentInProof_398 => by
+        rw [algebraicClosureInProof_18 l (mulEqZero (idealInclusion_2 p x))]; exact hYIdentity_2 _ _ c (indicatorGt hJImpl _) hcTImpl k l argumentInProof_398]
     simp only [hL, hBoundedDegreeIdentity, hc, matrixEqSubMembership S hJImpl (hPowEqPowAdd _), Finset.sum_const, Finset.card_univ,
       Fintype.card_fin, nsmul_eq_mul, hI]
-  have h3 : κ * (n * subMembership ^ 2 * r * I * 2 * (r * (r + 1) / 2)) ≤
+  have h3 : κ * (n * argumentInProof_508 ^ 2 * r * I * 2 * (r * (r + 1) / 2)) ≤
       conePairing (fibZMod p (onePointZMod_16 p) (fun x => boxSum Finset.univ fun k => L k x) s0) (boxSum Finset.univ submoduleExpIdentity_31) := by
     refine le_trans (le_of_eq ?_) (sumBound_10 (onePointZMod_16 p) _ s0 _)
     rw [Finset.sum_congr rfl fun x _ => hMatrixIdentity_19 x, sumIdentity_105 (fun k => (κ : ℝ) *
-      (n * ((subMembership * (coeffGt k).toNNReal : ℝ≥0) : ℝ) * subMembership * r * I * (r * (r + 1) / 2)))]
+      (n * ((argumentInProof_508 * (coeffGt k).toNNReal : ℝ≥0) : ℝ) * argumentInProof_508 * r * I * (r * (r + 1) / 2)))]
     simp only [NNReal.coe_mul, fun k => Real.coe_toNNReal _ (coeffGtIdentity_9.1 k).1]
     simp only [mul_assoc, ← Finset.mul_sum]
     simp only [← mul_assoc, ← Finset.sum_mul, coeffGtIdentity_9.2]

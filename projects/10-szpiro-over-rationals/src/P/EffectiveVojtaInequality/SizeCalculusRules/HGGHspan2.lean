@@ -55,18 +55,18 @@ private theorem algOfSize_9 {τ K : Type} [CommRing K] (y : τ → K) {g : ℕ} 
     simp [h0]
     omega
 
-private theorem bStrictBound {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b < G b :=
+private theorem bStrictBound {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b < G b :=
   calc b < b + 2 := by omega
     _ ≤ (b + 2) ^ (b + 2) := Nat.le_self_pow (by omega) _
     _ ≤ G b := hG.2 b
 
-private theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : ValuationCondition G) {i j : ℕ} (h : i ≤ j) (b : ℕ) :
+private theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j : ℕ} (h : i ≤ j) (b : ℕ) :
     G^[i] b ≤ G^[j] b := by
   refine (monotone_nat_of_le_succ (f := fun n => G^[n] b) fun n => ?_) h
   rw [Function.iterate_succ_apply']
   exact (bStrictBound hG _).le
 
-private theorem powBoundInProof_639 {G : ℕ → ℕ} (hG : ValuationCondition G) (g : ℕ) :
+private theorem powBoundInProof_639 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (g : ℕ) :
     G (G ((G (G g + 1) + 1) ^ (g + 1))) ≤ G^[6] g := by
   have h1 : G g + 1 ≤ G (G g) := bStrictBound hG (G g)
   have h2 : G (G g + 1) ≤ G (G (G g)) := hG.1 h1

@@ -30,7 +30,7 @@ def ValuationSpanCondition : Prop := FrameCondition_12 fun k V V' _ _ _ _ _ => �
 
 def ValuationSubmoduleCondition_3 : Prop := FrameCondition_12 fun k V V' _ _ _ _ _ => ∀ (b : Valuation k ℝ≥0) (ν : V → ℝ≥0) (ν' : V' → ℝ≥0)
   (W : Submodule k V) (W' : Submodule k V'), PeriodPairMatrixPrimData b ν W → PeriodPairMatrixPrimData b ν' W' → PeriodPairMatrixPrimData b (expLenTailGt b ν ν' W W') (box W W') ∧
-    (∀ s ∈ box W W', expLenTailGt b ν ν' W W' s ≤ 1 → s ∈ sumsImpl k (tailGt ν W) (tailGt ν' W')) ∧
+    (∀ s ∈ box W W', expLenTailGt b ν ν' W W' s ≤ 1 → s ∈ tmulClosure k (tailGt ν W) (tailGt ν' W')) ∧
     ∀ v ∈ W, ∀ v' ∈ W', expLenTailGt b ν ν' W W' (v ⊗ₜ[k] v') ≤ ν v * ν' v'
 
 def SubmoduleBoxCondition : Prop := FrameCondition_12 fun Ω V V' _ _ _ _ _ => ∀ (L : Type) [Field L] [Algebra L Ω] (t : Ω),
@@ -39,7 +39,7 @@ def SubmoduleBoxCondition : Prop := FrameCondition_12 fun Ω V V' _ _ _ _ _ => �
 
 def PairAnalyticOnNhdCondition : Prop := FrameCondition_12 fun k V V' _ _ _ _ _ => ∀ (b : Valuation k ℝ≥0) (ν μ : V → ℝ≥0) (ν' μ' : V' → ℝ≥0)
   (W : Submodule k V) (W' : Submodule k V'), PeriodPairMatrixPrimData b ν W → PeriodPairMatrixPrimData b μ W → PeriodPairMatrixPrimData b ν' W' → PeriodPairMatrixPrimData b μ' W' →
-  (∀ v ∈ W, μ v ≤ ν v) → (∀ v ∈ W', μ' v ≤ ν' v) → ∀ s ∈ sumsImpl k (tailGt ν W) (tailGt ν' W'), s ≠ 0 →
+  (∀ v ∈ W, μ v ≤ ν v) → (∀ v ∈ W', μ' v ≤ ν' v) → ∀ s ∈ tmulClosure k (tailGt ν W) (tailGt ν' W'), s ≠ 0 →
     ∃ (r r' : ℕ) (f : Fin r → V) (f' : Fin r' → V') (γ : Fin r → Fin r' → k) (c : k), (∀ l, f l ∈ W) ∧
       (∀ l, f' l ∈ W') ∧ UnivSupCondition b μ f ∧ UnivSupCondition b μ' f' ∧ c ≠ 0 ∧ s = c • ∑ l, ∑ l', (γ l l' • f l) ⊗ₜ[k] f' l' ∧
       (∀ l l', b (γ l l') ≤ 1) ∧ (∃ l l', b (γ l l') = 1) ∧
@@ -75,7 +75,7 @@ def ValuationAlgebraMapCondition_4 : Prop := ∀ (k F : Type) [Field k] [Field F
 def ValuationDerivationCondition_3 : Prop := ∀ (k F : Type) [Field k] [Field F] [Algebra k F] (b : Valuation k ℝ≥0) (m : Valuation F ℝ≥0)
   (ξ : F) (ρ : ℝ≥0) (δ : Derivation k F F) (i : ℕ), ρ ≤ 1 → δ ξ = ξ → (∀ f, m (δ f) ≤ m f) →
   (∀ (T : Finset ℤ) (c : ℤ → k), m (∑ l ∈ T, c l • ξ ^ l) = T.sup fun l => b (c l)) →
-    ∀ s ∈ sumsImpl k (CondSuccCondition b m ξ ρ i) (CondSuccCondition b m ξ ρ i), s ∈ valuationBound_4 δ i → m (idealIdentity δ i s) ≤ ρ ^ i
+    ∀ s ∈ tmulClosure k (CondSuccCondition b m ξ ρ i) (CondSuccCondition b m ξ ρ i), s ∈ valuationBound_4 δ i → m (idealIdentity δ i s) ≤ ρ ^ i
 
 def SchemeBranchSmoothCurveIntegralData : Prop := AlgebraMapCondition fun k F _ _ _ _ _ =>
   (∀ (P : PlaceImpl k F) n f, f ∈ detLog P n ↔ P.oneLeFinrank n f) ∧ ∀ E : EqnLocallyOpensToBaseData k F,
@@ -108,7 +108,7 @@ def PlaceGenusCondition_3 : Prop := AlgebraMapCondition fun k F _ _ _ _ X => ∀
   (i : ℤ) + 2 * genusImpl k F ≤ E.asIdealEqP → ∃ s ∈ box (detLog P (E P + i * X.K P)) (pImpl k E) ⊓ valuationBound_4 X.D i, idealIdentity X.D i s = 1
 
 def GenusMatrixConditionCondition : Prop := AlgebraMapCondition fun k F _ _ _ _ X => ∀ (a b : ℤ) (i : ℕ), 2 ≤ genusImpl k F →
-  (i : ℤ) + 2 * genusImpl k F ≤ b * (2 * genusImpl k F - 2) → MatrixCondition_6 X a b (i + 1) → FullImpl X (a + 2) b i
+  (i : ℤ) + 2 * genusImpl k F ≤ b * (2 * genusImpl k F - 2) → MatrixCondition_6 X a b (i + 1) → MulDerivSurjective X (a + 2) b i
 
 def GenusMatrixConditionCondition_3 : Prop := AlgebraMapCondition fun k F _ _ _ _ X => ∀ (b : ℤ) (i : ℕ), 2 ≤ genusImpl k F →
   ∃ c : ℤ, ∀ a ≥ c, MatrixCondition_6 X a b i
@@ -193,10 +193,10 @@ def PlaceGenusCondition_2 : Prop := FrameGenusCondition_6 fun k F _ _ _ _ _ Q =>
 
 def PlaceGenusCondition_7 : Prop := AlgebraMapCondition fun k F _ _ _ _ X => (∀ y : PlaceImpl k F, ∃ d a, ValuationIdentityAevalIffCondition y d a) →
   ∀ j : ℕ, j ^ 2 + 6 * j + 9 < 9 * genusImpl k F → ∃ j₀ ≥ j, ∃ c ≥ 24, ∀ n i : ℕ, i < n * j₀ →
-    FullImpl X (12 * n + c : ℕ) (12 * n + 24 : ℕ) i
+    MulDerivSurjective X (12 * n + c : ℕ) (12 * n + 24 : ℕ) i
 
 def SumsValuationBoundCondition : Prop := GenusFrameCondition fun L Ω F _ _ _ _ _ _ X _ S M => ∀ (a a' : ℤ) (i : ℕ) v,
-  (∀ s ∈ sumsImpl Ω {q | M.mvPolynomialEqEval_2 X a v q ≤ 1} {q | M.mvPolynomialEqEval_2 X a' v q ≤ 1}, s ∈ valuationBound_4 X.D i →
+  (∀ s ∈ tmulClosure Ω {q | M.mvPolynomialEqEval_2 X a v q ≤ 1} {q | M.mvPolynomialEqEval_2 X a' v q ≤ 1}, s ∈ valuationBound_4 X.D i →
     M.mvPolynomialEqEval_2 X (a + a' + i) v (idealIdentity X.D i s) ≤ 1) ∧
   ∀ (I : Type) [Fintype I] (q q' : I → F), (∀ l, M.mvPolynomialEqEval_2 X a v (q l) ≤ 1) → (∀ l, M.mvPolynomialEqEval_2 X a' v (q' l) ≤ 1) →
     ∑ l, q l ⊗ₜ[Ω] q' l ∈ valuationBound_4 X.D i → ∑ l, M.ratFuncEqTop X a (q l) v ⊗ₜ[L] M.ratFuncEqTop X a' (q' l) v ∈ valuationBound_4 (S.X v).D i
@@ -233,7 +233,7 @@ def IdealBirationalCondition : Prop := GenusFrameCondition fun _ Ω F _ _ _ _ _ 
     ∃ φ : {p : S.endInProof × ℕ // p.1 ∈ S.topIdentity ∧ p.2 ∈ Finset.Icc 1 (m p.1)} → Fin r, Function.Injective φ ∧
       ∀ p, M.ratFuncEqTop X n (e (φ p)) p.1.1.1 ≠ 0 ∧ p.1.1.2.valuationIdentity (M.ratFuncEqTop X n (e (φ p)) p.1.1.1 * S.gen p.1.1 ^ n) ≤ p.1.2
 
-def DepLamCondition : Prop := GenusFrameCondition fun _ Ω F _ _ _ _ _ _ X b _ _ => ∀ (a a' : ℤ) (i : ℕ), 2 ≤ a → 2 ≤ a' → FullImpl X a a' i →
+def DepLamCondition : Prop := GenusFrameCondition fun _ Ω F _ _ _ _ _ _ X b _ _ => ∀ (a a' : ℤ) (i : ℕ), 2 ≤ a → 2 ≤ a' → MulDerivSurjective X a a' i →
   ∃ (r : ℕ) (e : Fin r → F) (c : Fin r → Ω), LenSubfieldCondition X b a a' i e c ∧ logInProof X b a a' i = ∑ l, logLeNatAbs (b (c l))
 
 def TopIdentityCondition_2 : Prop := GenusFrameCondition fun _ Ω F _ _ _ _ _ _ X b S M => S.GenusRangeBoundCondition → ∀ (a a' : ℤ) (i r : ℕ) (e : Fin r → F)
@@ -246,10 +246,10 @@ def TopIdentityGenusCondition_2 : Prop := GenusFrameCondition fun L Ω F _ _ _ _
     i * ((4 * i - a - a') * M.differentialEqAevalAeval β / 2) ≤ ∑ l, logLeNatAbs (b (c l))
 
 def GenusFullCondition : Prop := FrameCondition_4 fun L Ω F _ _ _ _ _ _ X b => 2 ≤ genusImpl Ω F → ∀ p, EtaleCoordinatesTopIdentityCondition L X b p →
-  ∀ a a' i : ℕ, 3 ≤ a' → a' ≤ a → FullImpl X a a' i → p * (((i * (i - a) : ℕ) : ℝ) / 2) ≤ logInProof X b a a' i
+  ∀ a a' i : ℕ, 3 ≤ a' → a' ≤ a → MulDerivSurjective X a a' i → p * (((i * (i - a) : ℕ) : ℝ) / 2) ≤ logInProof X b a a' i
 
 def NumberFieldFinrankCondition_13 : Prop := GenusCondition fun L Ω F _ _ _ _ _ _ t C => ∀ p : FieldPointAbsoluteValueStrictData L t → ℝ, SubmoduleColIdentityCondition p →
-  (∀ b, EtaleCoordinatesTopIdentityCondition L C.X b.1 (p b)) → ∀ (a a' n : ℕ) (α α' : ℝ), 3 ≤ a' → a' ≤ a → (∀ i < n, FullImpl C.X a a' i) →
+  (∀ b, EtaleCoordinatesTopIdentityCondition L C.X b.1 (p b)) → ∀ (a a' n : ℕ) (α α' : ℝ), 3 ≤ a' → a' ≤ a → (∀ i < n, MulDerivSurjective C.X a a' i) →
   FinrankIntegralIdentityCondition (C.ν a) (C.X.R a 0) α → FinrankIntegralIdentityCondition (C.ν a') (C.X.R a' 0) α' →
     eNNRealLeBall p * ∑ i ∈ Finset.range n, ((i * (i - a) : ℕ) : ℝ) / 2 ≤
       ∑ i ∈ Finset.range n, integralIdentity_2 (C.ν (a + a' + i)) (C.X.R (a + a' + i) 0) +

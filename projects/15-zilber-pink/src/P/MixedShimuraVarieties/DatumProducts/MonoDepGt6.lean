@@ -8,11 +8,11 @@ namespace MixedShimura
 open PureShimura PureShimura.L MixedShimura.L SubmoduleFinAttributeCandData SiegelModularVarieties.F FinModelModelPData MvPolynomial Module Matrix
 open SiegelModularVarieties (IdealIndRenameBindData)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
-theorem _root_.ModSpecTheory.monoDepGt {infinitePlaceInProof : ℕ} (lb : ModSpecTheory.FrameCondition infinitePlaceInProof) (a : SubmoduleFrameSubalgebraEmbGraphData) (x₀ : LieCanonicalHeightsAddBoundGraphData) (y₀ : SubgroupZModSpanIdentityDerivation) (sumMemMap : SubMembershipIsFormCondition) (traceMemSpan : BaseVarSubMembershipCondition) (l1 : LieMinpolyIdentityCondition) (aevalEqZero : SubgroupZModSubmoduleCondition) (sg : StarRingEndNcardCondition) (finsuppAntidiagIffDegree : ModSpecTheory.ModelSubmoduleSubmoduleCondition infinitePlaceInProof) (addBoundLieClosure : AlgebraicNumbersCondition_3) (rel : ModSpecTheory.InfinitePlaceSubfieldCondition infinitePlaceInProof)
-    (finsuppStrictBound : ModSpecTheory.InfinitePlaceSubmoduleCondition infinitePlaceInProof) (al : ModSpecTheory.MatrixOptCondition infinitePlaceInProof) : ModSpecTheory.InfinitePlaceSubgroupZModCondition_2 infinitePlaceInProof := by
+theorem _root_.ModSpecTheory.monoDepGt {infinitePlaceInProof : ℕ} (lb : ModSpecTheory.FrameCondition infinitePlaceInProof) (a : SubmoduleFrameSubalgebraEmbGraphData) (x₀ : LieCanonicalHeightsAddBoundGraphData) (y₀ : SubgroupZModSpanIdentityDerivation) (sumMemMap : SubMembershipIsFormCondition) (traceMemSpan : BaseVarSubMembershipCondition) (l1 : LieMinpolyIdentityCondition) (argumentInProof_447 : SubgroupZModSubmoduleCondition) (sg : StarRingEndNcardCondition) (finsuppAntidiagIffDegree : ModSpecTheory.ModelSubmoduleSubmoduleCondition infinitePlaceInProof) (addBoundLieClosure : AlgebraicNumbersCondition_3) (rel : ModSpecTheory.InfinitePlaceSubfieldCondition infinitePlaceInProof)
+    (argumentInProof_399 : ModSpecTheory.InfinitePlaceSubmoduleCondition infinitePlaceInProof) (al : ModSpecTheory.MatrixOptCondition infinitePlaceInProof) : ModSpecTheory.InfinitePlaceSubgroupZModCondition_2 infinitePlaceInProof := by
   intro S g
-  refine MixedSiegelBounds.SubringSubCondition_4.mono (MixedSiegelBounds.SubringSubCondition_4.depGt (MixedSiegelBounds.SubringSubCondition_4.depGt (al g) (finsuppStrictBound g)) (MixedSiegelBounds.SubringSubCondition_4.depGt (finsuppAntidiagIffDegree g) (MixedSiegelBounds.SubringSubCondition_4.depGt (rel g) (lb.valueEqZero_17 g)))) ?_
-  rintro M M0 ⟨⟨al, finsuppStrictBound⟩, finsuppAntidiagIffDegree, rel, mu⟩ h3 f b l x₁ n₁ u
+  refine MixedSiegelBounds.SubringSubCondition_4.mono (MixedSiegelBounds.SubringSubCondition_4.depGt (MixedSiegelBounds.SubringSubCondition_4.depGt (al g) (argumentInProof_399 g)) (MixedSiegelBounds.SubringSubCondition_4.depGt (finsuppAntidiagIffDegree g) (MixedSiegelBounds.SubringSubCondition_4.depGt (rel g) (lb.valueEqZero_17 g)))) ?_
+  rintro M M0 ⟨⟨al, argumentInProof_399⟩, finsuppAntidiagIffDegree, rel, mu⟩ h3 f b l x₁ n₁ u
   have bs := fun D => ((S.C D).base M M0 h3).1
   have L := (l1 g b.r b.B).2
   obtain ⟨𝔭, p1, p2⟩ := (a.l.extInProof_3 g b.r).2.1
@@ -57,7 +57,7 @@ theorem _root_.ModSpecTheory.monoDepGt {infinitePlaceInProof : ℕ} (lb : ModSpe
         refine ⟨T, T', e, fun Z z Z' z' => (hLowIff _).2 ⟨Z, Z', rfl, a1.submoduleSubmoduleIff.1 (OptimalSubvarieties.submoduleSubmoduleInclusion (u.trans s.le.1) _ z),
           a2.submoduleSubmoduleIff.1 (OptimalSubvarieties.submoduleSubmoduleInclusion u₁.1 _ z'), z'.1, ?_⟩⟩
         simpa using sub_mem (add_mem (OptimalSubvarieties.integralBoundBound_2 u₁.2 z'.2) a3.2) (OptimalSubvarieties.integralBoundBound_2 u z.2)
-    have mapDomainEqDegree : ∀ z z', KeepKeepData b.B (b.B.up h) e₂ 𝔥 G z z' ↔ submoduleInProof_25 l lieInProof_139 (v *ᵥ t₀) z z' := fun z z' => by
+    have argumentInProof_483 : ∀ z z', KeepKeepData b.B (b.B.up h) e₂ 𝔥 G z z' ↔ submoduleInProof_25 l lieInProof_139 (v *ᵥ t₀) z z' := fun z z' => by
       have q1Impl : AdelicGaloisAction.degreeOfEqMinpoly e₂ (b.B.filterInProof_4 z) ((b.B.up h).filterInProof_4 z') ∘ (e₂ ∘ .inl) = b.B.filterInProof_4 z := funext fun i => inlIdentity_8 i
       have q2Impl : AdelicGaloisAction.degreeOfEqMinpoly e₂ (b.B.filterInProof_4 z) ((b.B.up h).filterInProof_4 z') ∘ ((e₂ ∘ .inr) ∘ (e' ∘ .inr)) = z'.2 := funext fun i => (inrIdentity_3 _).trans (inrIdentity_3 i)
       have q3Impl := g2 (AdelicGaloisAction.degreeOfEqMinpoly e₂ (b.B.filterInProof_4 z) ((b.B.up h).filterInProof_4 z'))
@@ -69,7 +69,7 @@ theorem _root_.ModSpecTheory.monoDepGt {infinitePlaceInProof : ℕ} (lb : ModSpe
       obtain ⟨m1, prodEqMul⟩ := (h₂.2.1 _ _).1 c2
       obtain ⟨d1, d2, d3⟩ := q3Impl.1 c3Impl
       exact ⟨⟨(aMembership _).2 a1, m1, n₁.2.2.1, d1⟩, a3, a2, ⟨((h.2.1 _ _).1 prodEqMul).2, d2⟩, (hvImpl.2 t₀).1, d3⟩
-    simp only [mapDomainEqDegree] at this
+    simp only [argumentInProof_483] at this
     convert this using 1
     exact Set.ext fun p => and_assoc.symm
   have hContinuousEqContinuousOfFinite := ((sg _ _ _ _ _ _ _ _ _ _ (f b).model (f b').model).2 AlgebraicNumbersImpl _ fun p q => ⟨q.1, q.2.1⟩).1 cl
@@ -81,7 +81,7 @@ theorem _root_.ModSpecTheory.monoDepGt {infinitePlaceInProof : ℕ} (lb : ModSpe
     exact ⟨t1, (al b.r b.𝔲 b.𝒟 h3 b.B _ _ _ (bs _) _ p (((l1 g b.r b.B).2 _ p).1 (ad b p hp)).1 le_sup_right).2.trans t2.symm⟩
   have auxTerm : ∀ p ∈ b.B.X b.r, ∀ p' ∈ (b.B.up h).X b.r, ∀ x ∈ fixedFieldMemIcc M {p}, ∀ x' ∈ fixedFieldMemIcc (B := b.B.up h) M {p'}, submoduleInProof_25 l lieInProof_139 (v *ᵥ t₀) x x' →
       (f b').aevalIdentity_2.sd p' + minpolyIdentity (l ⊓ lieInProof_2 b.𝔲 x) x = (f b).aevalIdentity_2.sd p + finrank ℚ b.𝔲 := fun p hp p' hp' x c x' d w => by
-    have y1Impl := (aevalEqZero g b.r b.B _ _ h l _ _ b.𝔲 _ _ x x' s u ((aMembership _).1 w.1.1) w).1
+    have y1Impl := (argumentInProof_447 g b.r b.B _ _ h l _ _ b.𝔲 _ _ x x' s u ((aMembership _).1 w.1.1) w).1
     have y2 := (hAevalIdentityEqMinpolyIdentity b p hp x c).2
     have hRLeY : (f b').aevalIdentity_2.sd p' + finrank ℚ subInProof_23 = minpolyIdentity (lieInProof_2 subInProof_23 x') x' := (hAevalIdentityEqMinpolyIdentity b' p' hp' x' d).2
     omega
@@ -117,7 +117,7 @@ theorem _root_.ModSpecTheory.monoDepGt {infinitePlaceInProof : ℕ} (lb : ModSpe
     have nu := ((l1 g b.r (b.B.up h)).1 subInProof_23 ptrInProof.symm x' minInProof).2.1
     have z1Impl := (sep x' minInProof p₁ c1.2.1).2 (lieSubset (Set.singleton_subset_iff.2 (((l1 g b.r _).2 _ _).2 nu).1) o)
     have hTMembership_2 := (a.l.conjInProof_7 g b.r _ _ _ b.𝔲 _ _ _ s u ((aMembership _).1 w.1.1) w.2.1 w.2.2.1).2.2.le ⟨w'.2.1, w.2.2.1.submoduleSubmoduleIff.2 w'.2.2.1⟩
-    have e2 := (aevalEqZero g b.r b.B _ _ h l _ _ b.𝔲 _ _ _ x' s u ((aMembership _).1 w.1.1) w).2.2 _ w'
+    have e2 := (argumentInProof_447 g b.r b.B _ _ h l _ _ b.𝔲 _ _ _ x' s u ((aMembership _).1 w.1.1) w).2.2 _ w'
     have e1 := (minpolyIdentityIdentity_2 (B := b.B.up h) a sumMemMap nu.1).2.2 _ hTMembership_2
     have z2Impl := (sep x' minInProof _ ⟨w'.2.1.1, w'.2.2.2.1.1⟩).2 (xMembership ⟨hTMembership_2, by
       have b0Impl : inrGtEqMatrix (b.B.up h) (OptimalSubvarieties.detNeAlgebraMap g subInProof_23) ≤ ⊥ := fun c hc => b.B.singleIdentity_6.1 (((LieSubalgebra.mem_bot _).1
@@ -155,21 +155,21 @@ theorem _root_.ModSpecTheory.monoDepGt {infinitePlaceInProof : ℕ} (lb : ModSpe
           (Subfield.subset_closure ⟨k, i.2, rfl⟩)))), rfl⟩ ((ev p).trans (mul_eq_zero_of_right _ z))
       exact (mul_eq_zero.1 ((ev w).symm.trans this)).resolve_left (pow_ne_zero _ (inv_ne_zero hk))
     have hCountableRange := al b.r b.𝔲 b.𝒟 h3 b.B _ _ _ (bs _)
-    have evalEqFderiv := (finsuppStrictBound b.r b.𝔲 b.𝒟 h3 b.B _ _ _ (bs _)).2
-    have statement_eq_proof_type : ∀ x z x', submoduleInProof_25 l lieInProof_139 (v *ᵥ t₀) x x' → submoduleInProof_25 l lieInProof_139 (v *ᵥ t₀) z x' → z ∈ submoduleSubmodule l x := fun x z x' c d =>
+    have argumentInProof_463 := (argumentInProof_399 b.r b.𝔲 b.𝒟 h3 b.B _ _ _ (bs _)).2
+    have argumentInProof_159 : ∀ x z x', submoduleInProof_25 l lieInProof_139 (v *ᵥ t₀) x x' → submoduleInProof_25 l lieInProof_139 (v *ᵥ t₀) z x' → z ∈ submoduleSubmodule l x := fun x z x' c d =>
       ⟨⟨d.1.1.1, by simpa using sub_mem c.2.1.2 d.2.1.2⟩, d.1.2.1, by simpa using sub_mem c.2.2.2.1.2 d.2.2.2.1.2⟩
-    obtain ⟨_, ⟨x', d, x, w, rfl⟩, hZImpl⟩ := evalEqFderiv _ {Z | ∃ x' ∈ fixedFieldMemIcc (B := b.B.up h) M {p'}, ∃ x, submoduleInProof_25 l lieInProof_139 (v *ᵥ t₀) x x' ∧ Z = fixedFieldMemIcc M (submoduleSubmodule l x)} s0
+    obtain ⟨_, ⟨x', d, x, w, rfl⟩, hZImpl⟩ := argumentInProof_463 _ {Z | ∃ x' ∈ fixedFieldMemIcc (B := b.B.up h) M {p'}, ∃ x, submoduleInProof_25 l lieInProof_139 (v *ᵥ t₀) x x' ∧ Z = fixedFieldMemIcc M (submoduleSubmodule l x)} s0
       ((Set.countable_range fun q : SiegelModularVarieties.submoduleAddSubmonoid (g + b.r) × memPts b.B.E.n =>
         fixedFieldMemIcc M {x | submoduleInProof_25 l lieInProof_139 (v *ᵥ t₀) x (valuationStrictBound (B := b.B.up h) q.1 q.2 p')}).mono (by
           rintro _ ⟨_, ⟨γ, -, δ, -, p₀, e, rfl⟩, x, w, rfl⟩
           rw [show p₀ = p' from e] at w
-          exact ⟨(γ, δ), congrArg _ (Set.ext fun z => ⟨statement_eq_proof_type x z _ w, w.move l1⟩)⟩))
+          exact ⟨(γ, δ), congrArg _ (Set.ext fun z => ⟨argumentInProof_159 x z _ w, w.move l1⟩)⟩))
       (by rintro _ ⟨_, -, x, w, rfl⟩; exact (hCountableRange l x w.1 u).1.1) fun w hw => by
         obtain ⟨c1, -, x, c, x', d, q⟩ := hAlgOfSize w hw
         obtain ⟨w₀, e, o, -⟩ := xMembership_5 a (Set.singleton_subset_iff.2 c1) c
         rw [show w₀ = w from e] at o
         exact ⟨_, ⟨x', d, x, q, rfl⟩, lieSubset (Set.singleton_subset_iff.2 ((L l x).2 q.1).1) o⟩
-    obtain ⟨z, z1Impl, z2Impl, -, powMemAddSubmonoid, finCasesExacts⟩ := matrixEqCard a x₀.lv traceMemSpan l1 b.𝒟.symm h3 (fun l x u v => (hCountableRange l x u v).1.1) (noeth a.G (f b).aevalIdentity_2).empty evalEqFderiv
+    obtain ⟨z, z1Impl, z2Impl, -, powMemAddSubmonoid, finCasesExacts⟩ := matrixEqCard a x₀.lv traceMemSpan l1 b.𝒟.symm h3 (fun l x u v => (hCountableRange l x u v).1.1) (noeth a.G (f b).aevalIdentity_2).empty argumentInProof_463
       w.1 u r.1 s0 (OptimalSubvarieties.aMemDetLog _ _ r.1) hZImpl (OptimalSubvarieties.detLogIdentity (OptimalSubvarieties.closedInProof hOfRealRatCastIdentity (closedAlgebraicNumbers_2 (S := (f b).aevalIdentity_2) a.G r.1)) ((f b).spec.least p r.1).1.2)
     have y1Impl := auxTerm p r.1 p' r.2.1 z z2Impl x' d (w.move l1 z1Impl)
     have y2 := (hCountableRange _ z powMemAddSubmonoid (le_inf u le_sup_right)).2

@@ -7,7 +7,7 @@ import P.ClassFieldTheory.IdealLSeries.IdealAbsNorm
 import P.ClassFieldTheory.IdealLSeries.SubmonoidDepEqAsIdeal
 import P.ClassFieldTheory.IdealLSeries.HeightOneSpectrumIdentity
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace IicPrimeCardCondition
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
@@ -19,9 +19,9 @@ variable {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L] [Algeb
 
 theorem submonoidDepIdentity_2 (hr : NumberFieldIsGaloisCondition) (hab : ∀ a b : Gal(L/K), a * b = b * a)
     (n : ℕ) :
-    (InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumIcc_2 L n : ℂ) = ∑ ψ ∈ submonoidDep K L, (galInProof hr ψ).heightOneSpectrumIcc n := by
+    (DedekindZetaLogDeriv.heightOneSpectrumIcc_2 L n : ℂ) = ∑ ψ ∈ submonoidDep K L, (galInProof hr ψ).heightOneSpectrumIcc n := by
   classical
-  have hT := InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumBound (K := K) n
+  have hT := DedekindZetaLogDeriv.heightOneSpectrumBound (K := K) n
   have hsupp : ∀ {M : Type} [AddCommMonoid M] (f : HeightOneSpectrum (𝓞 K) → ℕ → M),
       (∀ v k, 1 ≤ k → n < Ideal.absNorm v.asIdeal → f v k = 0) →
       (Function.support fun v => ∑ k ∈ Finset.Icc 1 n, f v k) ⊆ hT.toFinset := by
@@ -59,4 +59,4 @@ theorem submonoidDepIdentity_2 (hr : NumberFieldIsGaloisCondition) (hab : ∀ a 
 end
 
 end IicPrimeCardCondition
-end DeductionImpl
+end ClassFieldTheory

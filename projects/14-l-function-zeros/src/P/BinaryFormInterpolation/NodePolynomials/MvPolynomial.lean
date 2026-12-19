@@ -176,7 +176,7 @@ theorem grpOverLeMul_4 (ℓ : Nat.Primes) {b : ℕ} (hb : 1 ≤ b) (finiteIndexI
       SubmoduleSystem.Sub.specIffTop.2 ⟨d, hd, rfl⟩
     have h4 := A.map_realize_le ℓ (trunc ℤ b i)
       ((F.subInProof_46 b B v).comap (polyMulMatrix ((Polynomial.X : ℚ[X]) ^ (2 * F.intermediateFieldFrame - i)) i (2 * F.intermediateFieldFrame)))
-    rw [matrixEqTrunc_6, NodeInjInjectiveNodeData.comapSubmoduleIdentity_50 F hb finiteIndexInProof_16 hB hfin v hlev] at h4
+    rw [matrixEqTrunc_6, NodeInjInjectiveNodeData.comapIdentity_50 F hb finiteIndexInProof_16 hB hfin v hlev] at h4
     exact SubmoduleSystem.Sub.iffIffConst.1 h4 h3
   · rw [hSubEqD, ← arithmeticActionIdentity, ← arithmeticActionIdentity, Matrix.mul_assoc, matrixIdentity_1243 F b hmi v]
     funext j

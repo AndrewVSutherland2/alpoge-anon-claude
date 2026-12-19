@@ -48,7 +48,7 @@ lemma elimIdentity_23 (h0 : ElimActCondition A) (h1 : ElimCondition A) (h2 : Add
         A false (Sum.elim (fun k => v (.inl k)) (Sum.elim (Sum.elim y fun k => v (.inr k)) t)) *
         (A true (Sum.elim (fun k => v (.inl k)) (Sum.elim (Sum.elim y' fun k => v (.inr k)) t')) * submoduleInProof_94 t'))
       fun _ v c => if v (maximalIdealMembership c) = 1 then 1 else 0 := by
-  refine (addGtMul_2 (m' := 0) (FilterExpCondition_2.ackMembership fun _ : Unit => h2 (cond · y' y) t) (fun _ => submoduleInProof_94 t') (fun _ => (SignTypeExactsCondition.adjoinEqTop _).maxWronskianRatio)
+  refine (addGtMul_2 (m' := 0) (FilterExpCondition_2.ackMembership fun _ : Unit => h2 (cond · y' y) t) (fun _ => submoduleInProof_94 t') (fun _ => (SignTypeExactsCondition.adjoinEqTop _).epImpl)
     fun _ => by simpa [submoduleInProof_94] using oneBound_3 _).congr (fun _ => by simp only [submoduleInProof_94, ← mulIdentity_11, cond]; ring) fun _ k => ?_
   simp only [sumEqElim, Sum.elim_inl, Sum.elim_inr, mul_sum, Fintype.prod_bool, cond, h0 _ _ t' t]
   simp only [sum_comm (s := (univ : Finset addMonoidAlgebra))]
@@ -63,7 +63,7 @@ lemma elimIdentity_23 (h0 : ElimActCondition A) (h1 : ElimCondition A) (h2 : Add
 lemma inlIdentity_78 (t : Bool × addSubgroupInProof x w → F) : FilterExpCondition_2 D i p 1 0 (fun _ : Unit => submoduleInProof_94 t)
     (fun _ (v : matrixInProof_45 x w ⊕ submoduleInProof_7 x w → F) => adjoinEqTop ((fun k => v (.inl k)) = 0 ∧ (fun k => v (.inr k)) = 0) * submoduleInProof_94 t)
     fun _ v c => if v (maximalIdealMembership c) = 1 then 1 else 0 := by
-  refine ((FilterExpCondition_2.const (f := fun _ : Unit => submoduleInProof_94 t) (m := 0) (fun _ => (SignTypeExactsCondition.adjoinEqTop _).maxWronskianRatio)
+  refine ((FilterExpCondition_2.const (f := fun _ : Unit => submoduleInProof_94 t) (m := 0) (fun _ => (SignTypeExactsCondition.adjoinEqTop _).epImpl)
     fun _ => by simpa [submoduleInProof_94] using oneBound_3 _).mono zero_le_one le_rfl).congr (fun _ => rfl) fun _ k => ?_
   have e : ∀ v : matrixInProof_45 x w ⊕ submoduleInProof_7 x w → F, ((fun k => v (.inl k)) = 0 ∧ (fun k => v (.inr k)) = 0) ↔ v = 0 := fun v => by
     simp [funext_iff]

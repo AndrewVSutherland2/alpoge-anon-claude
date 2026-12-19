@@ -173,9 +173,9 @@ theorem boundedDegreeMvPolynomial_71 : MvPolynomialPolynomialCondition_7 := by
   have hcard : 2 * Fintype.card (κ → Fin (g + 1)) * (s + 1) ^ Fintype.card σ < Fintype.card (κ → Fin (D + 1)) := by
     simp only [Fintype.card_fun, Fintype.card_fin]
     exact expStrictBound_2 hPowEqBy_21 hGBound_3
-  obtain ⟨ξ, hValueNeZero_17, hByIdentity_93, hξ⟩ := hFactorialIdentity_5 (κ → Fin (D + 1)) (κ → Fin (g + 1)) σ s (mvPolynomialInProof_27 D g a W) hc hcard
+  obtain ⟨ξ, argumentInProof_430, hByIdentity_93, hξ⟩ := hFactorialIdentity_5 (κ → Fin (D + 1)) (κ → Fin (g + 1)) σ s (mvPolynomialInProof_27 D g a W) hc hcard
   refine ⟨∑ α, monomial (eeInProof α) (ξ α), ?_, ⟨?_, ?_⟩, ?_⟩
-  · obtain ⟨α₀, hα₀⟩ := Function.ne_iff.mp hValueNeZero_17
+  · obtain ⟨α₀, hα₀⟩ := Function.ne_iff.mp argumentInProof_430
     intro h0
     have hcoefImpl : (∑ α, monomial (eeInProof α) (ξ α)).coeff (eeInProof α₀) = ξ α₀ := by
       rw [coeff_sum, Finset.sum_eq_single α₀]

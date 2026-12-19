@@ -36,34 +36,34 @@ theorem vanishingIdealIdeal :
     intro i
     fin_cases i <;> simp [mvPolynomialInProof_952]
   set colIdentityMemValuationSubring : Ideal (MvPolynomial (Fin 3) L) := RingHom.ker (mvPolynomialInProof_700 (L := L))
-  set BinaryPolynomialImpl : Ideal (MvPolynomial (Fin 3) L) := RingHom.ker (mvPolynomialInProof_952 (L := L))
+  set argumentInProof_136 : Ideal (MvPolynomial (Fin 3) L) := RingHom.ker (mvPolynomialInProof_952 (L := L))
   have h01Impl : (⊥ : Ideal (MvPolynomial (Fin 3) L)) < colIdentityMemValuationSubring := by
     refine SetLike.lt_iff_le_and_exists.mpr ⟨bot_le, X 0, ?_, ?_⟩
     · simp [colIdentityMemValuationSubring, mvPolynomialInProof_700]
     · simp [X_ne_zero]
-  have h12 : colIdentityMemValuationSubring < BinaryPolynomialImpl := by
+  have h12 : colIdentityMemValuationSubring < argumentInProof_136 := by
     refine SetLike.lt_iff_le_and_exists.mpr ⟨fun p hp => ?_, X 1, ?_, ?_⟩
     · have hp' : mvPolynomialInProof_700 p = 0 := hp
       show mvPolynomialInProof_952 p = 0
       rw [← AlgHom.congr_fun hcomp p, AlgHom.comp_apply, hp', map_zero]
-    · simp [BinaryPolynomialImpl, mvPolynomialInProof_952]
+    · simp [argumentInProof_136, mvPolynomialInProof_952]
     · simp [colIdentityMemValuationSubring, mvPolynomialInProof_700, X_ne_zero]
-  have h23 : BinaryPolynomialImpl < vanishingIdeal L ({0} : Set (Fin 3 → L)) := by
+  have h23 : argumentInProof_136 < vanishingIdeal L ({0} : Set (Fin 3 → L)) := by
     refine SetLike.lt_iff_le_and_exists.mpr ⟨fun p hp => ?_, X 2, ?_, ?_⟩
     · have hp' : mvPolynomialInProof_952 p = 0 := hp
       rw [mem_vanishingIdeal_singleton_iff, ← AlgHom.congr_fun logHeightLeFinrank p, AlgHom.comp_apply, hp',
         map_zero]
     · simp
-    · simp [BinaryPolynomialImpl, mvPolynomialInProof_952, X_ne_zero]
+    · simp [argumentInProof_136, mvPolynomialInProof_952, X_ne_zero]
   have : colIdentityMemValuationSubring.IsPrime := RingHom.ker_isPrime _
-  have : BinaryPolynomialImpl.IsPrime := RingHom.ker_isPrime _
+  have : argumentInProof_136.IsPrime := RingHom.ker_isPrime _
   have a1 := Ideal.height_add_one_le_of_lt_of_isPrime h01Impl
   have a2 := Ideal.height_add_one_le_of_lt_of_isPrime h12
   have a3 := Ideal.height_add_one_le_of_lt_of_isPrime h23
   rw [Ideal.height_bot, zero_add] at a1
   calc (3 : ℕ∞) = 1 + 1 + 1 := by norm_num
     _ ≤ colIdentityMemValuationSubring.height + 1 + 1 := by gcongr
-    _ ≤ BinaryPolynomialImpl.height + 1 := by gcongr
+    _ ≤ argumentInProof_136.height + 1 := by gcongr
     _ ≤ _ := a3
 
 theorem evalIdentity_209 [IsAlgClosed L] {a b : ℕ} {G H : MvPolynomial (Fin 3) L} (ha : 0 < a)

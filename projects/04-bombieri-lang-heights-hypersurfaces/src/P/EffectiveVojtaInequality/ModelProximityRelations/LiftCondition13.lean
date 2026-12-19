@@ -157,7 +157,7 @@ section PairFilterLogUpdateCommData
 
 private def arithmeticEffectiveForm_51 (G : ℕ → ℕ) (g : ℕ) : ℕ := (g + 1) * (1 + g * G g) + 2
 
-private theorem addBound_646 {G : ℕ → ℕ} (hG : ValuationCondition G) (g d : ℕ) :
+private theorem addBound_646 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (g d : ℕ) :
     arithmeticEffectiveForm_51 G g + d ≤ G (G (g + d)) := by
   set a := G (g + d)
   have hb : g + d + 2 ≤ a := (Nat.le_self_pow (by omega) _).trans (hG.2 _)
@@ -170,11 +170,11 @@ private theorem addBound_646 {G : ℕ → ℕ} (hG : ValuationCondition G) (g d 
     _ ≤ (a + 2) ^ (a + 2) := Nat.pow_le_pow_right (by omega) (by omega)
     _ ≤ G a := hG.2 a
 
-private theorem cardBound_9 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : 2 * b ≤ G b := by
+private theorem cardBound_9 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : 2 * b ≤ G b := by
   have : (b + 2) ^ 2 ≤ (b + 2) ^ (b + 2) := Nat.pow_le_pow_right (by omega) (by omega)
   nlinarith [hG.2 b]
 
-private theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : ValuationCondition G) {i j : ℕ} (h : i ≤ j) (b : ℕ) :
+private theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j : ℕ} (h : i ≤ j) (b : ℕ) :
     G^[i] b ≤ G^[j] b :=
   Function.monotone_iterate_of_id_le (fun c => (Nat.le_mul_of_pos_left c two_pos).trans
     (cardBound_9 hG c)) h b

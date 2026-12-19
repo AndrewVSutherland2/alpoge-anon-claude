@@ -102,7 +102,7 @@ structure PureEtaleCoordinatesSubmoduleData : Prop where
     submoduleInProof_43 (Γ.ackBound W) fun π x => aeval x.2 (p π) = 0
   subst {Γ : EtaleCoordinates} {W : Γ.P → Type} {R : ∀ π, Γ.X π → (W π → ℂ) → Prop} {a} :
     (submoduleInProof_43 (Γ.ackBound W) fun π x => R π x.1 x.2) → ComapDistinctCondition Γ W a → submoduleInProof_43 Γ fun π x => R π x (a π x)
-  statement_eq_proof_type {P : Type} [CardNatAbsCondition P] {V : P → Type} {R} : SubmoduleEtaleCoordinatesCondition V R → ∀ π y y', ReadCondition y y' → R π y → R π y'
+  invariant {P : Type} [CardNatAbsCondition P] {V : P → Type} {R} : SubmoduleEtaleCoordinatesCondition V R → ∀ π y y', ReadCondition y y' → R π y → R π y'
 
 structure GraphEtaleCoordinatesSubmoduleData : Prop where
   graph {Γ : EtaleCoordinates} {φ : ∀ π, Γ.X π → ℂ} : (∀ (Γ' : EtaleCoordinates) (ρ : Hom Γ' Γ) (a : ∀ π, Γ'.X π → ℂ), SubmoduleAckBoundCondition Γ' a →
@@ -147,13 +147,13 @@ def LamCountableCondition : Prop := ∀ (P : Type) [CardNatAbsCondition P] (V κ
       aeval (fun o : Option (κ π) => o.elim (y v) (y ∘ a π)) p = 0 ∧
         ∃ t, aeval (fun o : Option (κ π) => o.elim t (y ∘ a π)) p ≠ 0
 
-def TopConditionRothConditionCondition_2 : Prop := BallEtaleSizedIteratesData → TopCondition_2 → SearchProcedureCondition
-def TopConditionRothConditionCondition_3 : Prop := BallEtaleSizedIteratesData → TopCondition_2
-def TopConditionRothConditionCondition : Prop := BallEtaleSizedIteratesData → TopCondition_2 → SearchProcedureCondition → SearchProcedureCondition_2
+def SearchCompactnessOfEmbedding : Prop := BallEtaleSizedIteratesData → TopCondition_2 → SearchProcedureCondition
+def EmbeddingFactsOfComputability : Prop := BallEtaleSizedIteratesData → TopCondition_2
+def NonsolutionCellOfCompactness : Prop := BallEtaleSizedIteratesData → TopCondition_2 → SearchProcedureCondition → SearchProcedureCondition_2
 def GroundAvoidsCentersCondition_2 : Prop := BallEtaleSizedIteratesData → TopCondition_2 → SearchProcedureCondition_2 → RealRangeCondition
 def ArithmeticCondition_71 : Prop := BallEtaleSizedIteratesData → SearchProcedureCondition → SearchProcedureCondition_2 → RealRangeCondition → NumberFieldMvPolynomialCondition_6
-def RothConditionUniformCondition : Prop := BallEtaleSizedIteratesData → SearchProcedureCondition → NumberFieldMvPolynomialCondition_6 → ComputableConditionCondition
-def RothCondition_2 : Prop := BallEtaleSizedIteratesData → AddSubmonoidCoeffCondition
+def WitnessBoundOfCompactness : Prop := BallEtaleSizedIteratesData → SearchProcedureCondition → NumberFieldMvPolynomialCondition_6 → ComputableConditionCondition
+def EncodeBoundsOfComputability : Prop := BallEtaleSizedIteratesData → AddSubmonoidCoeffCondition
 def UniformCondition : Prop := BallEtaleSizedIteratesData → TopCondition_2 → AddSubmonoidCoeffCondition → SearchProcedureCondition → NumberFieldMvPolynomialCondition_6 → ComputableConditionCondition → IsAlgClosedCharZeroCondition
 def LamConditionTopConditionCondition : Prop := BallEtaleSizedIteratesData → AddSubmonoidCoeffCondition → NumberFieldMvPolynomialCondition_6 → LamCondition_26
 def TopConditionLamConditionCondition : Prop := TopCondition_2 → AddSubmonoidCoeffCondition → LamCondition_26 → PureEtaleCoordinatesSubmoduleData

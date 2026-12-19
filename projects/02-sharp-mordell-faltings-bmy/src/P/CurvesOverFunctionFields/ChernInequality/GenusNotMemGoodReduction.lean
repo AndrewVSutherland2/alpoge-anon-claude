@@ -24,7 +24,7 @@ theorem detGtFromBlocks : SubmoduleZModSubfieldModulesData :=
 theorem factorialConditionMonicCondition : ArithmeticGenusCondition := detGtFromBlocks.factorialConditionMonicCondition
 
 open FieldOfModuli in
-theorem evalEqPow : PointsImpl.SchemeBranchSmoothCurveIntegralData :=
+theorem evalEqPow : ModuliBounds.SchemeBranchSmoothCurveIntegralData :=
   have c := arithmeticInProof_166
   have p := factorialConditionMonicCondition.pairing
   have a := toAlgebraAlgebraMap_4 c
@@ -32,6 +32,6 @@ theorem evalEqPow : PointsImpl.SchemeBranchSmoothCurveIntegralData :=
   ⟨c, p, arithmeticSubringCondition_2, infinitePlaceEmbeddingIdentity c, e, arithmeticSubringCondition c, fJInProof e, hflatCharZero c toFunPowerSeries, coreCondition_28 c p, coreCondition_30 c p,
     coreCondition_29 (hjRange c arithmeticSubringCondition_2 e) (arithmeticSubringCondition c), intermediateFieldInclusion_4⟩
 
-theorem genusNotMemGoodReduction : PointsImpl.FrameDerivationConditionCondition ∧ PointsImpl.FilterConditionCondition_7 ∧ PointsImpl.FilterConditionIntermediateField ∧ FilterConditionLogBoundCondition := PointsImpl.done evalEqPow factorialConditionMonicCondition.bound
+theorem genusNotMemGoodReduction : ModuliBounds.FrameDerivationConditionCondition ∧ ModuliBounds.FilterConditionCondition_7 ∧ ModuliBounds.FilterConditionIntermediateField ∧ FilterConditionLogBoundCondition := ModuliBounds.done evalEqPow factorialConditionMonicCondition.bound
 
 end Arithmetic.FunctionFieldCurves

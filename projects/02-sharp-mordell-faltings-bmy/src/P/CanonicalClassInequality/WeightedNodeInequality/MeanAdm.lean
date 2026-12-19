@@ -24,7 +24,7 @@ theorem AtTopMeasureCondition.intermediateFieldGt {Ω F W : Type} [Field Ω] [Fi
     rw [mul_comm, mul_smul]
     exact submoduleMembership_6 hl.xiImpl (h u hu.le e)
 
-open CanonicalClassInequality.BoundedDegreeImpl in
+open CanonicalClassInequality.ExistsRescalingTestSet in
 theorem adjoinSimpleGen : BoundedDegreeCondition_4 := by
   intro o L Ω F _ _ _ _ _ _ t _ _ ρ r E η ξ _ b₀ b₁ n N d d' e e' hd he
   have hG := fun i (hi : i ∈ e') => o.prodEqZero.cardBound Ω F (submoduleAddSubmonoid F ρ) (valuationLtIsAlgebraic d') i.g fun V hV =>
@@ -45,19 +45,19 @@ theorem adjoinSimpleGen : BoundedDegreeCondition_4 := by
 open CanonicalClassInequality.MvPolynomialLenData in
 theorem meanAdm : ArithmeticCondition_43 := by
   intro o L Ω F _ _ _ _ _ _ t hB hg ρ r E η ξ hE b₀ n N d d' hN hF
-  have aevalEqZero : BothOffVData L t := o.k.meanInProof hB
+  have argumentInProof_447 : BothOffVData L t := o.k.meanInProof hB
   have hd : d.Nonempty := hF.adm.base.1.imp fun _ h => h.1
   have valuationBound_2 := fun V (hV : ∀ a, algebraMap Ω F a ∈ V) => hF.valuationBound_2 V fun a _ => hV a
-  have hA := inductionOnEmptyMem_2 aevalEqZero d fun i hi => inductionOnEmptyMem_2 aevalEqZero Finset.univ fun j _ =>
-    wMembership_16 aevalEqZero o.prodEqZero.cardBound _ _ fun V hV => hF.fill.1 V hV i hi (Pi.single j 1)
-  have hM := inductionOnEmptyMem_2 aevalEqZero d fun i hi => inductionOnEmptyMem_2 aevalEqZero d fun i' hi' => inductionOnEmptyMem_2 aevalEqZero Finset.univ fun j _ =>
-    wMembership_16 aevalEqZero o.prodEqZero.cardBound (prodsImpl d) (i'.g.2 * i.g.1 j - i.g.2 * i'.g.1 j) fun V hV => by
+  have hA := inductionOnEmptyMem_2 argumentInProof_447 d fun i hi => inductionOnEmptyMem_2 argumentInProof_447 Finset.univ fun j _ =>
+    wMembership_16 argumentInProof_447 o.prodEqZero.cardBound _ _ fun V hV => hF.fill.1 V hV i hi (Pi.single j 1)
+  have hM := inductionOnEmptyMem_2 argumentInProof_447 d fun i hi => inductionOnEmptyMem_2 argumentInProof_447 d fun i' hi' => inductionOnEmptyMem_2 argumentInProof_447 Finset.univ fun j _ =>
+    wMembership_16 argumentInProof_447 o.prodEqZero.cardBound (prodsImpl d) (i'.g.2 * i.g.1 j - i.g.2 * i'.g.1 j) fun V hV => by
       rw [valuationIff_18, prodsEqInjectiveIdentity V hd, show i'.g.2 * i.g.1 j - i.g.2 * i'.g.1 j =
         i'.g.2 * (i.g.1 j - i.g.2 * E.prodMemF V j) - i.g.2 * (i'.g.1 j - i'.g.2 * E.prodMemF V j) by ring]
       refine Valuation.map_sub_le _ ?_ ?_ <;> rw [map_mul] <;>
         exact mul_le_mul' (Finset.le_sup (f := fun i : ExplicitConstantsFormCarrier Ω F ρ => V.valuation i.g.2) ‹_›)
           ((hF.adm.sec V hV).2.2 _ ‹_› j)
-  have hL := inductionOnEmptyMem_2 aevalEqZero d fun i hi => wMembership_16 aevalEqZero o.prodEqZero.cardBound (logBound_33 E d) (matrixZMod E.κ i.g) fun V hV => by
+  have hL := inductionOnEmptyMem_2 argumentInProof_447 d fun i hi => wMembership_16 argumentInProof_447 o.prodEqZero.cardBound (logBound_33 E d) (matrixZMod E.κ i.g) fun V hV => by
     obtain ⟨u, x, z, m, p, l, hu0, -, hu, -, -, -, hl⟩ := valuationBound_2 V hV
     obtain ⟨i₀, hi₀, e⟩ := coeffDistinct hF.adm V
     have h0 : i₀.s ≠ 0 := fun h => hu0 (by simpa [e, h] using hu)
@@ -66,15 +66,15 @@ theorem meanAdm : ArithmeticCondition_43 := by
     refine uMembership_5 h0 ?_ (Submodule.subset_span (by rw [logBoundEqI]; exact ⟨i₀, hi₀, i', hi', rfl⟩))
     rw [mul_div_right_comm]
     exact V.mul_mem _ _ ((comapIffValuation_5 V h0).1 (hu.trans e).le) hl.xiImpl
-  have hS := inductionOnEmptyMem_2 aevalEqZero d' fun i hi => inductionOnEmptyMem_2 aevalEqZero Finset.univ fun j _ =>
-    wMembership_16 aevalEqZero o.prodEqZero.cardBound (d.image ExplicitConstantsFormCarrier.s) (i.g.1 j) fun V hV =>
+  have hS := inductionOnEmptyMem_2 argumentInProof_447 d' fun i hi => inductionOnEmptyMem_2 argumentInProof_447 Finset.univ fun j _ =>
+    wMembership_16 argumentInProof_447 o.prodEqZero.cardBound (d.image ExplicitConstantsFormCarrier.s) (i.g.1 j) fun V hV =>
       (valuationBound_2 V hV).intermediateFieldGt (LinearMap.proj j ∘ₗ LinearMap.fst F _ _) (fun s hs e => by
         rw [smul_eq_mul, mul_comm]
         exact submoduleMembership_6 (hV (e j)) ((valuationIff_18 V _ _).2 (by rwa [Finset.sup_image]))) hi
   have h0 : ∀ i ∈ d', i.g.2 = 0 := fun i hi =>
     (valuationBound_2 ⊤ fun _ => trivial).intermediateFieldGt (LinearMap.snd F _ _) (U := ⊥) (fun s _ e => by simp [up]) hi
-  refine hNNInProof (aevalEqZero.both _ _ (o.parInProof_6 L Ω F t hB hg ρ r E η ξ hE n d hF.adm)
-    (aevalEqZero.both _ _ hA (aevalEqZero.both _ _ hM (aevalEqZero.both _ _ hL hS)))) ?_
+  refine hNNInProof (argumentInProof_447.both _ _ (o.parInProof_6 L Ω F t hB hg ρ r E η ξ hE n d hF.adm)
+    (argumentInProof_447.both _ _ hA (argumentInProof_447.both _ _ hM (argumentInProof_447.both _ _ hL hS)))) ?_
   rintro b ⟨⟨hball, -, hκ, -, hs⟩, ha, hm, hl, hvImpl⟩
   have lE : ∃ c : L, ∀ v ∈ tailGt b.1 d, b.1 (E.κ ⬝ᵥ v * (t - algebraMap L Ω c)) ≤ 1 :=
     ⟨0, fun v hvImpl => by simpa using hκ v hvImpl⟩

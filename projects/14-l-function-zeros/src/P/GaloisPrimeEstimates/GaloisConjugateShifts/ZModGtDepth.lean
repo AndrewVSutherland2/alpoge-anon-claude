@@ -1,6 +1,6 @@
 module
 
-public import P.GaloisPrimeEstimates.GaloisConjugateShifts.ArtinLSeries
+public import P.GaloisPrimeEstimates.GaloisConjugateShifts.ShiftedStepProfile
 public import P.GaloisPrimeEstimates.GaloisConjugateShifts.PrimesZModIdentity
 public import P.GaloisPrimeEstimates.GaloisConjugateShifts.Primes
 public import P.GaloisPrimeEstimates.GaloisConjugateShifts.MatrixZMod
@@ -15,7 +15,7 @@ noncomputable section
 
 namespace ArtinLSeries.GaloisConjugateShifts.CurryArrowCongrTheory
 
-open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
+open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -110,10 +110,10 @@ theorem zModGtDepth {w : PairMemDomUpperData L} {ω : TotalDegreeRegularConditio
     (fun α => (hZF α).trans ((hCardIdentity_134 α).trans (by linarith)))
     (fun α => (indepInProof_44 α).trans ((hCardIdentity_175 α).trans (by linarith)))
   refine ⟨_, hE0, fun hgood => ?_⟩
-  obtain ⟨hA, -, differentiableOnEqExp⟩ := id ha
+  obtain ⟨hA, -, argumentInProof_397⟩ := id ha
   have hPrimesGt_2 : ∀ i, MeasurableCondition n (a P i) := (hA P hP).1
   have hbdP : ∀ i j μ, (a P i j μ : ℝ) ≤ S := (hA P hP).2
-  have naturalInProof_40 : (n : ℝ) * Real.log P ≤ S := differentiableOnEqExp P hP
+  have naturalInProof_40 : (n : ℝ) * Real.log P ≤ S := argumentInProof_397 P hP
   have realInProof_31 : ∀ α, ∀ P' ∈ ω.S, (P' : ℕ) ^ n ≤ q α := fun α P' hP' =>
     ZeroFreeHalfPlane.ArithmeticCondition.mLeQ hSBound_3 (by rw [Nat.cast_pow]; exact (hq α).2 P' hP')
   have hCardEqHP : ∀ α, ∀ P' ∈ ω.S, (Fintype.card w.D : ℝ) * (P' : ℝ) ^ n * S ^ 20 ≤ q α := fun α P' hP' =>

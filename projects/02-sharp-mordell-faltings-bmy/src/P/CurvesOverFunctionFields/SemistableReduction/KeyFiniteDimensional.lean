@@ -11,7 +11,7 @@ theorem keyFiniteDimensional : ArithmeticCondition_209 := by
       [IsScalarTower K F E] [FiniteDimensional K E] [IsGalois K E], PeriodPairMatrixPrimData w₀ (univSup_5 v) (⊤ : Submodule K F) := by
     intro E _ _ _ _ _ _ _ _
     obtain ⟨n, u, hu, hl⟩ := hL L Ω E b hb K w₀ h₀
-    have weierstrassPIdentity := hN L Ω E b hb K _ u w₀ hu (fun i => hG L Ω E b hb K w₀ _ h₀ ((hl _).2 ⟨i, rfl⟩)) hl
+    have argumentInProof_523 := hN L Ω E b hb K _ u w₀ hu (fun i => hG L Ω E b hb K w₀ _ h₀ ((hl _).2 ⟨i, rfl⟩)) hl
     let φ := (IsScalarTower.toAlgHom K F E).toLinearMap
     have inj : Function.Injective φ := (algebraMap F E).injective
     have nm : ∀ a, univSup_5 u (φ a) = univSup_5 v a := fun a => by
@@ -23,7 +23,7 @@ theorem keyFiniteDimensional : ArithmeticCondition_209 := by
         obtain ⟨w, hw⟩ := hX F E (v i)
         obtain ⟨j, rfl⟩ := (hl w).1 fun r => by rw [IsScalarTower.algebraMap_apply K F E, hw, (hvImpl _).2 ⟨i, rfl⟩]
         exact (hw a).ge.trans (leRflLe_2 u _ j)
-    obtain ⟨r, s, e, e', h1, -, h2⟩ := (hA.norm K E E w₀).sub _ _ (LinearMap.range φ) weierstrassPIdentity le_top
+    obtain ⟨r, s, e, e', h1, -, h2⟩ := (hA.norm K E E w₀).sub _ _ (LinearMap.range φ) argumentInProof_523 le_top
     have : ∀ j, ∃ a, φ a = e j := fun j => h1.le (Submodule.subset_span ⟨j, rfl⟩)
     choose ε hε using this
     refine ⟨r, ε, Submodule.map_injective_of_injective inj ?_, fun a => ?_⟩

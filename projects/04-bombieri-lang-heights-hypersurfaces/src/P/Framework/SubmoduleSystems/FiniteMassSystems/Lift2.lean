@@ -19,13 +19,13 @@ variable (d : LaxHom M N)
 theorem subSubmoduleSystemEq [DecidableEq ι] {t : Matrix κ ι R} {s : Matrix ι κ R} (h : s * t = 1) (A : M.Sub ι) :
     d.app κ (A.map t) = (d.app ι A).map t := by
   refine (aEqB_4 (d.map_le t A) (le_of_eq ?_)).symm
-  rw [d.rank_app, subInfBotEq (comapSubmoduleEqBot h), subInfBotEq (comapSubmoduleEqBot h), d.rank_app]
+  rw [d.rank_app, subInfBotEq (comapEqBot h), subInfBotEq (comapEqBot h), d.rank_app]
 
 theorem submoduleSystemIdentity_15 {J : Type} [Fintype J] (A : J → M.Sub ι) :
     d.app (ι × J) (Sub.pi A) = Sub.pi fun j => d.app ι (A j) := by
   refine aEqB_4 (fun x hx => Sub.submoduleSystemIff.2 fun j => ?_) (le_of_eq ?_)
-  · have le : Sub.pi A ≤ (A j).comap (selImpl R fun i => (i, j)) := fun y hy => comapSubmoduleIff_2.2 (Sub.submoduleSystemIff.1 hy j)
-    exact comapSubmoduleIff_2.1 (d.le_comap _ _ ((d.app _).mono le hx))
+  · have le : Sub.pi A ≤ (A j).comap (selImpl R fun i => (i, j)) := fun y hy => comapIff_2.2 (Sub.submoduleSystemIff.1 hy j)
+    exact comapIff_2.1 (d.le_comap _ _ ((d.app _).mono le hx))
   · simp only [d.rank_app, submoduleSystemEqSum]
 
 end LaxHom

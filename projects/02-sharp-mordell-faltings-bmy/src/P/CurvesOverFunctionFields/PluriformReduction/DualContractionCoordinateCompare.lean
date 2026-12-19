@@ -8,7 +8,7 @@ open Module LieDerivativeTraces
 open scoped Classical NNReal
 
 open IntermediateField in
-theorem dualContractionCoordinateCompare : AbcRelativeFixedDegreeCondition := by
+theorem dualContractionCoordinateCompare : InvariantSubspaceDescent := by
   intro _ L Ω F _ _ _ _ _ _ t ht hg C W hW hs
   have mvPolynomialInProof_19 : ∀ γ (a : Ω) f, C.ρ γ (a • f) = γ a • C.ρ γ f := fun γ a f => by
     rw [Algebra.smul_def, map_mul, C.heightConjectureIffRoot, Algebra.smul_def]

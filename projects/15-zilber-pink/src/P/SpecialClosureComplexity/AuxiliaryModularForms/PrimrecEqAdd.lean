@@ -8,7 +8,7 @@ namespace PureShimura.SpecialClosureComplexity.R
 open Matrix Module NumberField PureShimura.L PureShimura.AdelicGaloisAction PureShimura.E SiegelModularVarieties.IntegralClosureBounds
 open SubgroupZModCondition (MatrixSubmoduleArithmeticAction subringInProof MatrixTranslateIsSymmPhaseCases)
 open scoped IntermediateField
-theorem _root_.PureShimuraBounds.NumberFieldFullCondition.primrecEqAdd (f1 : ThetaFunctions.hcoordEach) (lv : F.CanonicalHeightsImpl) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (c2 : F.C2Impl) (m0 : modelInProof_2) (univPiFinset : ArithmeticActionSpanBoundCondition) (t1 : CoreConditionSpanInsertCondition) (submoduleInProof_36 : ValuationPrimesExpSymCondition)
+theorem _root_.PureShimuraBounds.NumberFieldFullCondition.primrecEqAdd (f1 : ThetaFunctions.hcoordEach) (lv : F.MemCongruenceSubgroupIff) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (c2 : F.C2Impl) (m0 : modelInProof_2) (univPiFinset : ArithmeticActionSpanBoundCondition) (t1 : CoreConditionSpanInsertCondition) (submoduleInProof_36 : ValuationPrimesExpSymCondition)
     (tendstoGtAtTop_2 : ExpSymSubgroupCondition) (S : EvenAevalIdentityValuationData) : PureShimuraBounds.NumberFieldFullCondition.InrGtCondition S := by
   rintro D U₀ D' factInProof_3 submoduleInProof_30 n subalgebraMatrixOfReal spanBoundSubmodule factorialBoundIdentity engelBound iso ⟨c, _, core⟩ ⟨countablePolynomial, _, absoluteValueEqNorm⟩
   haveI : NumberField (⊥ : snocLast) := ⟨⟩
@@ -22,8 +22,8 @@ theorem _root_.PureShimuraBounds.NumberFieldFullCondition.primrecEqAdd (f1 : The
     (by repeat' first | exact .idImpl | exact .coeffEqSupport _ | apply MaxStepsIsLeTheory.HFCondition.add | apply MaxStepsIsLeTheory.HFCondition.mul | apply MaxStepsIsLeTheory.HFCondition.pow) (by beta_reduce; exact by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity)
   obtain ⟨c₄, _, b4Impl⟩ := PureShimuraBounds.NumberFieldFullCondition.powBoundInProof_498 (f := fun W => W ^ c₃ * (3 * W ^ c₃ + W) ^ c₃) (b := PureShimuraBounds.A 40 submoduleInProof_30)
     (by repeat' first | exact .idImpl | exact .coeffEqSupport _ | apply MaxStepsIsLeTheory.HFCondition.add | apply MaxStepsIsLeTheory.HFCondition.mul | apply MaxStepsIsLeTheory.HFCondition.pow) (by beta_reduce; exact by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity)
-  refine ⟨2 * c₄, by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity, fun y hy y' hy' k η U U' t B β e e' ψ i1Impl h1 i2Impl h2 gp ex totalDegreeIffEval mapDomainEqDegree prodEqZero => ?_⟩
-  specialize absoluteValueEqNorm y hy y' hy' k η U U' t B β e e' ψ i1Impl h1 i2Impl h2 gp ex totalDegreeIffEval mapDomainEqDegree prodEqZero
+  refine ⟨2 * c₄, by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity, fun y hy y' hy' k η U U' t B β e e' ψ i1Impl h1 i2Impl h2 gp ex argumentInProof_518 argumentInProof_483 prodEqZero => ?_⟩
+  specialize absoluteValueEqNorm y hy y' hy' k η U U' t B β e e' ψ i1Impl h1 i2Impl h2 gp ex argumentInProof_518 argumentInProof_483 prodEqZero
   have x0 : ∀ W : ℕ, finrank ℚ k + η + B + 2 ≤ W → finrank ℚ k ≤ W ∧ B ≤ W ∧ 2 ≤ W ∧ η ≤ W := fun W w => by
     have := h1.1
     have : (0 : ℝ) ≤ B := B.cast_nonneg
@@ -47,7 +47,7 @@ theorem _root_.PureShimuraBounds.NumberFieldFullCondition.primrecEqAdd (f1 : The
     obtain ⟨p, v, E₁, P, p1, p2, p3Impl⟩ := absoluteValueEqNorm ⊥ r (by simp) tendstoGtAtTop
     replace p2 := (valuationLePow _ r W _ (p + E₁) w1Impl le_self_add le_add_self (w2Impl.trans le_self_add) (by exact_mod_cast p2)).trans (b1Impl W hValuationEqMax)
     obtain ⟨K, _, k1Impl, k2Impl⟩ := core y y' U U' t W β e e' ψ P ⟨⟨gp.evalInProof_2.1, gp.evalInProof_2.2.imp fun _ u => ⟨u.1.trans submoduleInProof_20, u.2⟩⟩, gp.fullEqSingle.1,
-      fun i => (gp.fullEqSingle.2.1 i).trans (Int.ofNat_le.2 submoduleInProof_20), gp.fullEqSingle.2.2⟩ ex (totalDegreeIffEval.imp fun _ u => ⟨u.1.trans submoduleInProof_20, u.2⟩) mapDomainEqDegree
+      fun i => (gp.fullEqSingle.2.1 i).trans (Int.ofNat_le.2 submoduleInProof_20), gp.fullEqSingle.2.2⟩ ex (argumentInProof_518.imp fun _ u => ⟨u.1.trans submoduleInProof_20, u.2⟩) argumentInProof_483
     have c1 := v.hp.1.coprime_iff_not_dvd.2 p1
     obtain ⟨x, 𝔱, δ, q1Impl, q2Impl, q3Impl, -⟩ := p3Impl 3 ⟨three_pos, dvd_rfl, (c1.coprime_dvd_right addBound).symm⟩
     have k3 := (k2Impl p E₁ x 𝔱 δ v.hp.1 q1Impl q2Impl q3Impl).1.trans (Nat.pow_le_pow_left (show _ ≤ W + W ^ c₁ + 2 by omega) c)
@@ -56,7 +56,7 @@ theorem _root_.PureShimuraBounds.NumberFieldFullCondition.primrecEqAdd (f1 : The
       (le_self_add.trans p2)).trans (le_add_self.trans le_self_add)) (by exact_mod_cast primrecGt)).trans (b2Impl W hValuationEqMax)
     have c3Impl := c1.mul_left (v'.hp.1.coprime_iff_not_dvd.2 primrecGtPair).coprime_mul_right_right
     have ne : p ≠ p' := fun e => primrecGtPair (e ▸ dvd_mul_left p r)
-    have nlImpl := isLeast_csInf (s := {N | MatrixSubmoduleCondition_6 ψ (p * p') N}) (existsFinMatrix dimInProof_2 gp.evalInProof_2.1.1 ex.1 mapDomainEqDegree _)
+    have nlImpl := isLeast_csInf (s := {N | MatrixSubmoduleCondition_6 ψ (p * p') N}) (existsFinMatrix dimInProof_2 gp.evalInProof_2.1.1 ex.1 argumentInProof_483 _)
     generalize sInf {N | MatrixSubmoduleCondition_6 ψ (p * p') N} = N at nlImpl
     obtain ⟨M₀, m1, prodEqMul, maxLeMaxRightMap, modelInProof⟩ := powDivisibility_3 (c3Impl.coprime_dvd_right addBound) (N ^ c)
     obtain ⟨x, 𝔱, δ, q1Impl, q2Impl, q3Impl, -, q4Impl, -⟩ := p3Impl M₀ ⟨m1, prodEqMul, maxLeMaxRightMap.coprime_mul_right_right⟩

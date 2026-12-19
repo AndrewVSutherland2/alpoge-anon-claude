@@ -94,11 +94,11 @@ theorem leAntisymmHgEq (hg : g.det ≠ 0) (hg' : g'.det ≠ 0) (h : g' 0 0 * g 0
     existsIdealMvPolynomial g' z R e = existsIdealMvPolynomial g z R e :=
   le_antisymm (zModBound_2 hg h) (zModBound_2 hg' (by linear_combination -h))
 
-theorem comapSubmoduleIdentity_80 (hγ : γ.det ≠ 0) : (existsIdealMvPolynomial (g * γ) z R e).comap (symPowMatrix γ e) = existsIdealMvPolynomial g z R e := by
+theorem comapIdentity_80 (hγ : γ.det ≠ 0) : (existsIdealMvPolynomial (g * γ) z R e).comap (symPowMatrix γ e) = existsIdealMvPolynomial g z R e := by
   rw [existsIdealMvPolynomial, matrixIdentity_16, ← SubmoduleSystem.Sub.hIdentity, algebraMapEqI,
-    comapSubmoduleEqBot (Matrix.nonsing_inv_mul _ (matrixNeZero_2 hγ e).isUnit), sup_bot_eq, existsIdealMvPolynomial]
+    comapEqBot (Matrix.nonsing_inv_mul _ (matrixNeZero_2 hγ e).isUnit), sup_bot_eq, existsIdealMvPolynomial]
 
-theorem comapSubmoduleIdentity_54 (hz : IsIntegerStepWithin z R) (he : 2 * R ≤ e) : aevalEqZero_4 z R e = (mulEqPrime z R).comap (trunc K (2 * R) e) := by
+theorem comapIdentity_54 (hz : IsIntegerStepWithin z R) (he : 2 * R ≤ e) : aevalEqZero_4 z R e = (mulEqPrime z R).comap (trunc K (2 * R) e) := by
   have arithmeticActionEqCastLE : ∀ x : Fin e → M.W, arithmeticAction M.W (trunc K (2 * R) e) x = fun j => x (j.castLE he) := fun x =>
     arithmeticActionIdentity_10 _ _ (fun j => by simp [trunc]) (fun j i h => by simpa [trunc] using fun e => h (Fin.ext e.symm)) x
   refine aEqB fun x => ?_
@@ -110,10 +110,10 @@ theorem comapSubmoduleIdentity_54 (hz : IsIntegerStepWithin z R) (he : 2 * R ≤
     rw [top_le_iff.1 (hz.2.1.ge.trans (z.anti (show (R : ℝ) - (j : ℕ) ≤ -R by linarith)))]
     exact xMemSub _
 
-theorem comapSubmoduleIdentity_38 {a c : K} (hc : c ≠ 0) (hg : g.det ≠ 0) (h : g 0 = ![c, -a]) (hz : IsIntegerStepWithin z R)
+theorem comapIdentity_38 {a c : K} (hc : c ≠ 0) (hg : g.det ≠ 0) (h : g 0 = ![c, -a]) (hz : IsIntegerStepWithin z R)
     (he : 2 * R ≤ e) : existsIdealMvPolynomial g z R e = (mulEqPrime z R).comap (aevalIdentity_10 a c (2 * R) e) := by
   have hγ : (!![1, a; 0, c] : Matrix (Fin 2) (Fin 2) K).det ≠ 0 := by simpa using hc
-  rw [← comapSubmoduleIdentity_80 hγ, aevalIdentity_10, ← comapEqV, ← comapSubmoduleIdentity_54 hz he, ← submoduleSystemSubEq_2,
+  rw [← comapIdentity_80 hγ, aevalIdentity_10, ← comapEqV, ← comapIdentity_54 hz he, ← submoduleSystemSubEq_2,
     leAntisymmHgEq (g := 1) (by simp) (by rw [Matrix.det_mul]; exact mul_ne_zero hg hγ)]
   simp [Matrix.mul_apply, h, mul_comm]
 
@@ -136,10 +136,10 @@ theorem hpDataEq (hg : ∀ v, D'.g v 0 = D.g v 0) (hz : D'.z = D.z) (hR : D'.R =
 theorem lastIdentity_3 (D : Data M (k + 1)) (D₀ : Data M k) (hg : ∀ v, D₀.g v 0 = D.g v.castSucc 0)
     (hz : ∀ v, D₀.z v = D.z v.castSucc) (hR : ∀ v, D₀.R v = D.R v.castSucc) (e : ℕ) :
     D.sections e = D₀.sections e ⊓ existsIdealMvPolynomial (D.g (Fin.last k)) (D.z (Fin.last k)) (D.R (Fin.last k)) e := by
-  have statement_eq_proof_type : ∀ v, existsIdealMvPolynomial (D₀.g v) (D₀.z v) (D₀.R v) e = existsIdealMvPolynomial (D.g v.castSucc) (D.z v.castSucc) (D.R v.castSucc) e :=
+  have argumentInProof_159 : ∀ v, existsIdealMvPolynomial (D₀.g v) (D₀.z v) (D₀.R v) e = existsIdealMvPolynomial (D.g v.castSucc) (D.z v.castSucc) (D.R v.castSucc) e :=
     fun v => by rw [hz, hR]; exact leAntisymmHgEq (D.det _) (D₀.det v) (by rw [hg, mul_comm])
   rw [lamIdentity_7, lamIdentity_7]
-  simp only [statement_eq_proof_type]
+  simp only [argumentInProof_159]
   refine le_antisymm (le_inf (le_iInf fun v => iInf_le _ _) (iInf_le _ _)) (le_iInf fun v => ?_)
   cases v using Fin.lastCases
   exacts [inf_le_right, inf_le_left.trans (iInf_le _ _)]

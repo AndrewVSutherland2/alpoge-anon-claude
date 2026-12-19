@@ -1,5 +1,5 @@
 import Mathlib
-import P.EllipticTranscendence.IsogenyEstimates.AffineHeight
+import P.EllipticTranscendence.IsogenyEstimates.AbsoluteLogHeight
 import P.EllipticTranscendence.IsogenyEstimates.HeightDistinct
 import P.EllipticTranscendence.UnlikelyIntersections.CoefficientNorm
 
@@ -13,7 +13,7 @@ open IntermediateField Polynomial
 noncomputable section
 
 theorem affineHeightEqHeight_2 (F : IntermediateField ℚ ℂ) [NumberField F] (z : F) :
-    IsogenyEstimates.affineHeightImpl (algebraMap F ℂ z) = Height.logHeight₁ z / (Module.finrank ℚ F : ℝ) :=
+    IsogenyEstimates.absoluteLogHeight (algebraMap F ℂ z) = Height.logHeight₁ z / (Module.finrank ℚ F : ℝ) :=
   IsogenyEstimates.G.IsUnitAbsMulHeightTheory.affineHeightEqLogHeight_3 (algebraMap F ℂ) z
 
 theorem finrankStrictBound_3 (F : IntermediateField ℚ ℂ) [NumberField F] :
@@ -29,16 +29,16 @@ theorem finiteDimensionalMembership_2 (T : Finset ℂ) (hT : ∀ z ∈ T, IsAlge
   ⟨adjoin ℚ (T : Set ℂ), finiteDimensional_adjoin (fun z hz => (hT z hz).isIntegral),
     fun _ hz => subset_adjoin ℚ _ hz⟩
 
-theorem affineHeightNonneg (u : ℂ) (hu : IsAlgebraic ℚ u) : 0 ≤ IsogenyEstimates.affineHeightImpl u := by
+theorem affineHeightNonneg (u : ℂ) (hu : IsAlgebraic ℚ u) : 0 ≤ IsogenyEstimates.absoluteLogHeight u := by
   obtain ⟨F, hF, hm⟩ := finiteDimensionalMembership_2 {u} (by simpa using hu)
   have : NumberField F := {}
-  have h : IsogenyEstimates.affineHeightImpl u = Height.logHeight₁ (⟨u, hm u (by simp)⟩ : F) / (Module.finrank ℚ F : ℝ) :=
+  have h : IsogenyEstimates.absoluteLogHeight u = Height.logHeight₁ (⟨u, hm u (by simp)⟩ : F) / (Module.finrank ℚ F : ℝ) :=
     affineHeightEqHeight_2 F ⟨u, hm u (by simp)⟩
   rw [h]
   exact div_nonneg (Height.zero_le_logHeight₁ _) (finrankStrictBound_3 F).le
 
 theorem affineHeightLeLog_3 {ι : Type*} (s : Finset ι) (x : ι → ℂ) (hx : ∀ i ∈ s, IsAlgebraic ℚ (x i)) :
-    IsogenyEstimates.affineHeightImpl (∑ i ∈ s, x i) ≤ Real.log (s.card : ℝ) + ∑ i ∈ s, IsogenyEstimates.affineHeightImpl (x i) := by
+    IsogenyEstimates.absoluteLogHeight (∑ i ∈ s, x i) ≤ Real.log (s.card : ℝ) + ∑ i ∈ s, IsogenyEstimates.absoluteLogHeight (x i) := by
   classical
   obtain ⟨F, hF, hm⟩ := finiteDimensionalMembership_2 (s.image x) (by
     intro z hz
@@ -51,11 +51,11 @@ theorem affineHeightLeLog_3 {ι : Type*} (s : Finset ι) (x : ι → ℂ) (hx : 
   have hsum : algebraMap F ℂ (∑ i ∈ s, y i) = ∑ i ∈ s, x i := by
     rw [map_sum]
     exact Finset.sum_congr rfl hy
-  have h0 : IsogenyEstimates.affineHeightImpl (∑ i ∈ s, x i) =
+  have h0 : IsogenyEstimates.absoluteLogHeight (∑ i ∈ s, x i) =
       Height.logHeight₁ (∑ i ∈ s, y i) / (Module.finrank ℚ F : ℝ) := by
     rw [← hsum]
     exact affineHeightEqHeight_2 F _
-  have h1 : ∀ i ∈ s, IsogenyEstimates.affineHeightImpl (x i) = Height.logHeight₁ (y i) / (Module.finrank ℚ F : ℝ) := by
+  have h1 : ∀ i ∈ s, IsogenyEstimates.absoluteLogHeight (x i) = Height.logHeight₁ (y i) / (Module.finrank ℚ F : ℝ) := by
     intro i hi
     rw [← hy i hi]
     exact affineHeightEqHeight_2 F _
@@ -69,7 +69,7 @@ theorem affineHeightLeLog_3 {ι : Type*} (s : Finset ι) (x : ι → ℂ) (hx : 
   linarith [mul_comm (Real.log (s.card : ℝ)) (Module.finrank ℚ F : ℝ)]
 
 theorem affineHeightBound_2 (u v : ℂ) (hu : IsAlgebraic ℚ u) (hvImpl : IsAlgebraic ℚ v) :
-    IsogenyEstimates.affineHeightImpl (u * v) ≤ IsogenyEstimates.affineHeightImpl u + IsogenyEstimates.affineHeightImpl v := by
+    IsogenyEstimates.absoluteLogHeight (u * v) ≤ IsogenyEstimates.absoluteLogHeight u + IsogenyEstimates.absoluteLogHeight v := by
   classical
   obtain ⟨F, hF, hm⟩ := finiteDimensionalMembership_2 {u, v} (by
     intro z hz
@@ -79,31 +79,31 @@ theorem affineHeightBound_2 (u v : ℂ) (hu : IsAlgebraic ℚ u) (hvImpl : IsAlg
   have : NumberField F := {}
   let u' : F := ⟨u, hm u (by simp)⟩
   let v' : F := ⟨v, hm v (by simp)⟩
-  have h1 : IsogenyEstimates.affineHeightImpl u = Height.logHeight₁ u' / (Module.finrank ℚ F : ℝ) := affineHeightEqHeight_2 F u'
-  have h2 : IsogenyEstimates.affineHeightImpl v = Height.logHeight₁ v' / (Module.finrank ℚ F : ℝ) := affineHeightEqHeight_2 F v'
-  have h3 : IsogenyEstimates.affineHeightImpl (u * v) = Height.logHeight₁ (u' * v') / (Module.finrank ℚ F : ℝ) :=
+  have h1 : IsogenyEstimates.absoluteLogHeight u = Height.logHeight₁ u' / (Module.finrank ℚ F : ℝ) := affineHeightEqHeight_2 F u'
+  have h2 : IsogenyEstimates.absoluteLogHeight v = Height.logHeight₁ v' / (Module.finrank ℚ F : ℝ) := affineHeightEqHeight_2 F v'
+  have h3 : IsogenyEstimates.absoluteLogHeight (u * v) = Height.logHeight₁ (u' * v') / (Module.finrank ℚ F : ℝ) :=
     affineHeightEqHeight_2 F (u' * v')
   rw [h1, h2, h3, ← add_div]
   exact div_le_div_of_nonneg_right (Height.logHeight₁_mul_le u' v') (finrankStrictBound_3 F).le
 
-theorem affineHeightIdentity_18 (u : ℂ) (hu : IsAlgebraic ℚ u) : IsogenyEstimates.affineHeightImpl u⁻¹ = IsogenyEstimates.affineHeightImpl u := by
+theorem affineHeightIdentity_18 (u : ℂ) (hu : IsAlgebraic ℚ u) : IsogenyEstimates.absoluteLogHeight u⁻¹ = IsogenyEstimates.absoluteLogHeight u := by
   obtain ⟨F, hF, hm⟩ := finiteDimensionalMembership_2 {u} (by simpa using hu)
   have : NumberField F := {}
   let u' : F := ⟨u, hm u (by simp)⟩
-  have h1 : IsogenyEstimates.affineHeightImpl u = Height.logHeight₁ u' / (Module.finrank ℚ F : ℝ) := affineHeightEqHeight_2 F u'
-  have h2 : IsogenyEstimates.affineHeightImpl u⁻¹ = Height.logHeight₁ u'⁻¹ / (Module.finrank ℚ F : ℝ) := by
+  have h1 : IsogenyEstimates.absoluteLogHeight u = Height.logHeight₁ u' / (Module.finrank ℚ F : ℝ) := affineHeightEqHeight_2 F u'
+  have h2 : IsogenyEstimates.absoluteLogHeight u⁻¹ = Height.logHeight₁ u'⁻¹ / (Module.finrank ℚ F : ℝ) := by
     have e : algebraMap F ℂ u'⁻¹ = u⁻¹ := by rw [map_inv₀]; rfl
     rw [← e]
     exact affineHeightEqHeight_2 F u'⁻¹
   rw [h1, h2, Height.logHeight₁_inv]
 
 theorem affineHeightIdentity_8 (u : ℂ) (m : ℤ) (hu : IsAlgebraic ℚ u) :
-    IsogenyEstimates.affineHeightImpl (u ^ m) = |(m : ℝ)| * IsogenyEstimates.affineHeightImpl u := by
+    IsogenyEstimates.absoluteLogHeight (u ^ m) = |(m : ℝ)| * IsogenyEstimates.absoluteLogHeight u := by
   obtain ⟨F, hF, hm⟩ := finiteDimensionalMembership_2 {u} (by simpa using hu)
   have : NumberField F := {}
   let u' : F := ⟨u, hm u (by simp)⟩
-  have h1 : IsogenyEstimates.affineHeightImpl u = Height.logHeight₁ u' / (Module.finrank ℚ F : ℝ) := affineHeightEqHeight_2 F u'
-  have h2 : IsogenyEstimates.affineHeightImpl (u ^ m) = Height.logHeight₁ (u' ^ m) / (Module.finrank ℚ F : ℝ) := by
+  have h1 : IsogenyEstimates.absoluteLogHeight u = Height.logHeight₁ u' / (Module.finrank ℚ F : ℝ) := affineHeightEqHeight_2 F u'
+  have h2 : IsogenyEstimates.absoluteLogHeight (u ^ m) = Height.logHeight₁ (u' ^ m) / (Module.finrank ℚ F : ℝ) := by
     have e : algebraMap F ℂ (u' ^ m) = u ^ m := by rw [map_zpow₀]; rfl
     rw [← e]
     exact affineHeightEqHeight_2 F (u' ^ m)
@@ -138,7 +138,7 @@ theorem huIsIntegral : UnlikelyIntersections.HeightInequalities.IsAlgebraicPolyn
   let φ : ℚ⟮u⟯ →ₐ[ℚ] ℂ := (algHomAdjoinIntegralEquiv ℚ hi).symm ⟨u', hmem⟩
   have hφ : φ (AdjoinSimple.gen ℚ u) = u' := algHomAdjoinIntegralEquiv_symm_apply_gen ℚ hi _
   have hd : (0 : ℝ) < (Module.finrank ℚ ℚ⟮u⟯ : ℝ) := by exact_mod_cast Module.finrank_pos
-  have h1 : IsogenyEstimates.affineHeightImpl u = Height.logHeight₁ (AdjoinSimple.gen ℚ u) /
+  have h1 : IsogenyEstimates.absoluteLogHeight u = Height.logHeight₁ (AdjoinSimple.gen ℚ u) /
       (Module.finrank ℚ ℚ⟮u⟯ : ℝ) := by
     have := IsogenyEstimates.G.IsUnitAbsMulHeightTheory.affineHeightEqLogHeight_3 (algebraMap ℚ⟮u⟯ ℂ) (AdjoinSimple.gen ℚ u)
     rwa [AdjoinSimple.algebraMap_gen] at this
@@ -319,7 +319,7 @@ theorem logHeightBound_7 {K : Type*} [Field K] [AdmissibleAbsValues K] {n : ℕ}
 
 theorem affineHeightLeRange (f : Polynomial ℂ) (hf : f ≠ 0) (hc : ∀ i : ℕ, IsAlgebraic ℚ (f.coeff i))
     (α : ℂ) (hα : f.eval α = 0) :
-    IsogenyEstimates.affineHeightImpl α ≤ (∑ i ∈ Finset.range (f.natDegree + 1), IsogenyEstimates.affineHeightImpl (f.coeff i)) +
+    IsogenyEstimates.absoluteLogHeight α ≤ (∑ i ∈ Finset.range (f.natDegree + 1), IsogenyEstimates.absoluteLogHeight (f.coeff i)) +
       Real.log (f.natDegree : ℝ) := by
   classical
   have hd : 1 ≤ f.natDegree := by
@@ -372,7 +372,7 @@ theorem affineHeightLeRange (f : Polynomial ℂ) (hf : f ≠ 0) (hc : ∀ i : �
     exact hα
   have houseInProof_8 := heightLeRange f.natDegree hd r hr α' hsum
   have hDPos : (f.natDegree : ℝ) ≠ 0 := by exact_mod_cast (by omega : f.natDegree ≠ 0)
-  have differentiableOnEqExp : logHeight₁ α' ≤
+  have argumentInProof_397 : logHeight₁ α' ≤
       (Module.finrank ℚ F : ℝ) * Real.log (f.natDegree : ℝ) + ∑ i, logHeight₁ (r i) := by
     have h1 : logHeight₁ α' ≤ Real.log ((f.natDegree : ℝ) ^ totalWeight F * mulHeight r) :=
       Real.log_le_log (mulHeight₁_pos _) houseInProof_8
@@ -382,12 +382,12 @@ theorem affineHeightLeRange (f : Polynomial ℂ) (hf : f ≠ 0) (hc : ∀ i : �
     rw [logHeight_eq_log_mulHeight] at h2
     linarith
   have hd0Impl := finrankStrictBound_3 F
-  have hα' : IsogenyEstimates.affineHeightImpl α = logHeight₁ α' / (Module.finrank ℚ F : ℝ) := affineHeightEqHeight_2 F α'
+  have hα' : IsogenyEstimates.absoluteLogHeight α = logHeight₁ α' / (Module.finrank ℚ F : ℝ) := affineHeightEqHeight_2 F α'
   have hri : ∀ i : Fin (f.natDegree + 1),
-      IsogenyEstimates.affineHeightImpl (f.coeff i) = logHeight₁ (r i) / (Module.finrank ℚ F : ℝ) := fun i => affineHeightEqHeight_2 F (r i)
-  have hsumeq : ∑ i ∈ Finset.range (f.natDegree + 1), IsogenyEstimates.affineHeightImpl (f.coeff i) =
-      ∑ i : Fin (f.natDegree + 1), IsogenyEstimates.affineHeightImpl (f.coeff i) :=
-    (Fin.sum_univ_eq_sum_range (fun i => IsogenyEstimates.affineHeightImpl (f.coeff i)) (f.natDegree + 1)).symm
+      IsogenyEstimates.absoluteLogHeight (f.coeff i) = logHeight₁ (r i) / (Module.finrank ℚ F : ℝ) := fun i => affineHeightEqHeight_2 F (r i)
+  have hsumeq : ∑ i ∈ Finset.range (f.natDegree + 1), IsogenyEstimates.absoluteLogHeight (f.coeff i) =
+      ∑ i : Fin (f.natDegree + 1), IsogenyEstimates.absoluteLogHeight (f.coeff i) :=
+    (Fin.sum_univ_eq_sum_range (fun i => IsogenyEstimates.absoluteLogHeight (f.coeff i)) (f.natDegree + 1)).symm
   rw [hsumeq, hα', Finset.sum_congr rfl (fun i _ => hri i), ← Finset.sum_div, div_le_iff₀ hd0Impl,
     add_mul, div_mul_cancel₀ _ hd0Impl.ne']
   linarith [mul_comm (Real.log (f.natDegree : ℝ)) (Module.finrank ℚ F : ℝ)]
@@ -402,7 +402,7 @@ open IntermediateField Polynomial
 
 noncomputable section
 
-theorem affineHeightEqHeight_4 (x : ℚ) : IsogenyEstimates.affineHeightImpl ((x : ℚ) : ℂ) = Height.logHeight₁ x := by
+theorem affineHeightEqHeight_4 (x : ℚ) : IsogenyEstimates.absoluteLogHeight ((x : ℚ) : ℂ) = Height.logHeight₁ x := by
   have h1 := IsogenyEstimates.G.affineHeightIdentity_2 ℚ ℂ (algebraMap ℚ ℂ) x
   have h2 := IsogenyEstimates.G.IsUnitAbsMulHeightTheory.affineHeightEqLogHeight_3 (RingHom.id ℚ) x
   rw [eq_ratCast] at h1
@@ -547,7 +547,7 @@ theorem injOnRange : UnlikelyIntersections.HeightInequalities.PolynomialNatDegre
   have htermImpl : ∀ a ∈ Finset.range (e + 1),
       IsAlgebraic ℚ (R.eval ((fun b : ℕ => (b : ℂ)) a) *
         (Lagrange.basis (Finset.range (e + 1)) (fun b : ℕ => (b : ℂ)) a).coeff i) ∧
-      IsogenyEstimates.affineHeightImpl (R.eval ((fun b : ℕ => (b : ℂ)) a) *
+      IsogenyEstimates.absoluteLogHeight (R.eval ((fun b : ℕ => (b : ℂ)) a) *
         (Lagrange.basis (Finset.range (e + 1)) (fun b : ℕ => (b : ℂ)) a).coeff i) ≤
         B + 2 * (((e : ℝ) + 1) * Real.log ((e : ℝ) + 1)) := by
     intro a ha
@@ -559,8 +559,8 @@ theorem injOnRange : UnlikelyIntersections.HeightInequalities.PolynomialNatDegre
       rwa [eq_ratCast] at h
     rw [hq]
     refine ⟨(hA.isIntegral.mul hqa.isIntegral).isAlgebraic, ?_⟩
-    calc IsogenyEstimates.affineHeightImpl (R.eval (a : ℂ) * ((q : ℚ) : ℂ))
-        ≤ IsogenyEstimates.affineHeightImpl (R.eval (a : ℂ)) + IsogenyEstimates.affineHeightImpl ((q : ℚ) : ℂ) :=
+    calc IsogenyEstimates.absoluteLogHeight (R.eval (a : ℂ) * ((q : ℚ) : ℂ))
+        ≤ IsogenyEstimates.absoluteLogHeight (R.eval (a : ℂ)) + IsogenyEstimates.absoluteLogHeight ((q : ℚ) : ℂ) :=
           UnlikelyIntersections.HeightInequalities.ISupNonnegNonemptySubtypeTheory.affineHeightBound_2 _ _ hA hqa
       _ ≤ B + 2 * (((e : ℝ) + 1) * Real.log ((e : ℝ) + 1)) := by
           rw [UnlikelyIntersections.HeightInequalities.ISupNonnegNonemptySubtypeTheory.affineHeightEqHeight_4]

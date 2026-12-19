@@ -32,7 +32,7 @@ def IdealIsPrimeCondition_4 : Prop := ∀ (N c : ℕ) (k : Type) [Field k] (G : 
 def IdealSpanCondition_9 : Prop := CharZeroValuationSubringCondition_37 fun N _ _ _ O π _ J => ∀ P, SubmonoidEtaleCoordinatesTargetData (J ⊔ Ideal.span {C π}) P → ∀ m, ∃ j₀, ∀ (f h : AddSubmonoidSubmoduleCarrier N O) (j : ℕ),
   f.IsHomogeneous m → f ∉ J ⊔ Ideal.span {C π} → h ∉ P → h * f ∈ J ⊔ Ideal.span {C π ^ j} → j ≤ j₀
 
-def FixedDegreeImpl : Prop := CharZeroValuationSubringCondition_37 fun _ _ _ _ _ π _ J => ∀ P, SubmonoidEtaleCoordinatesTargetData (J ⊔ Ideal.span {C π}) P → P = inrBound (J ⊔ Ideal.span {C π})
+def SpecialFibrePrimeEqSaturation : Prop := CharZeroValuationSubringCondition_37 fun _ _ _ _ _ π _ J => ∀ P, SubmonoidEtaleCoordinatesTargetData (J ⊔ Ideal.span {C π}) P → P = inrBound (J ⊔ Ideal.span {C π})
 
 def IsAlgClosedIdealCondition_3 : Prop := ∀ (N : ℕ) (k k₀ k₁ : Type) [Field k] [Field k₀] [IsAlgClosed k₀] [Field k₁] (φ₀ : k →+* k₀)
   (φ₁ : k →+* k₁) (I : Ideal (AddSubmonoidSubmoduleCarrier N k)), (I.map (map φ₀)).IsPrime → (I.map (map φ₁)).IsPrime
@@ -44,7 +44,7 @@ def IsHomogeneousSubtypeCondition {N : ℕ} {K : Type} [Field K] (O : ValuationS
   (∀ i j, g.val i j ∈ O) ∧ ∀ i l, ∃ (e : ℕ) (f : AddSubmonoidSubmoduleCarrier N O), f.IsHomogeneous (e + 1) ∧
     X l ^ e * ∑ j, C ((g⁻¹).val i j) * X j - map O.subtype f ∈ I
 
-def HeightTransferImpl : Prop := CharZeroValuationSubringCondition_37 fun _ n _ _ O _ I _ => ∀ g, IsHomogeneousSubtypeCondition O I g → FieldCase.Smooth n ((move g I).comap (map O.subtype))
+def SmoothAfterIntegralChange : Prop := CharZeroValuationSubringCondition_37 fun _ n _ _ O _ I _ => ∀ g, IsHomogeneousSubtypeCondition O I g → FieldCase.Smooth n ((move g I).comap (map O.subtype))
 
 def AlgHomFilterCondition : Prop := CharZeroValuationSubringCondition_37 fun N _ _ _ O π I J => (inrBound (J ⊔ Ideal.span {C π})).IsPrime → ∃ g, IsHomogeneousSubtypeCondition O I g ∧
   ∀ l : Fin N → O, IsSaturated ((move g I).comap (map O.subtype) ⊔ Ideal.span {C π}) (∑ i, C (l i) * X i) → ∀ i, π ∣ l i
@@ -65,12 +65,12 @@ structure IdealConditionGenConditionFixedData : Prop where
   split : BGtProperSummandNaturalData → ArithmeticCondition
   hMap_232 : BGtProperSummandNaturalData → IdealIsPrimeCondition_4
   genCondition_4 : BGtProperSummandNaturalData → GenCondition_2 → IdealIsPrimeCondition_4 → IdealSpanCondition_9
-  lLeSubring : BGtProperSummandNaturalData → IdealCondition_3 → IdealSpanCondition_9 → FixedDegreeImpl
+  lLeSubring : BGtProperSummandNaturalData → IdealCondition_3 → IdealSpanCondition_9 → SpecialFibrePrimeEqSaturation
   hMap_171 : BGtProperSummandNaturalData → IsAlgClosedIdealCondition_3
-  connected : BGtProperSummandNaturalData → GenCondition_2 → ArithmeticCondition → FixedDegreeImpl → IsAlgClosedIdealCondition_3 → MvPolynomialIsPreconnectedCondition
-  transfer : BGtProperSummandNaturalData → HeightTransferImpl
+  connected : BGtProperSummandNaturalData → GenCondition_2 → ArithmeticCondition → SpecialFibrePrimeEqSaturation → IsAlgClosedIdealCondition_3 → MvPolynomialIsPreconnectedCondition
+  transfer : BGtProperSummandNaturalData → SmoothAfterIntegralChange
   maximal : BGtProperSummandNaturalData → IdealSpanCondition_9 → AlgHomFilterCondition
-  natural : BGtProperSummandNaturalData → MvPolynomialIsPreconnectedCondition → HeightTransferImpl → AlgHomFilterCondition → NumberFieldIdealCondition_2
+  natural : BGtProperSummandNaturalData → MvPolynomialIsPreconnectedCondition → SmoothAfterIntegralChange → AlgHomFilterCondition → NumberFieldIdealCondition_2
 
 theorem connectedInProof (o : BGtProperSummandNaturalData) (q : IdealConditionGenConditionFixedData) : NumberFieldIdealCondition_2 :=
   have hIdealConditionIdentity := q.idealCondition_17 o

@@ -59,7 +59,7 @@ theorem hgenHspan : GetDCondition_3 := by
   choose A B hAB using fun i => evalEqDerivative x (htop ▸ IntermediateField.mem_top (x := f i))
   choose castInProof_2 hasCompactSupportInProof_5 using fun i => encIdentity extInProof_5 (rename Fin.val (A i))
   choose Bc hBc using fun i => encIdentity extInProof_5 (rename Fin.val (B i))
-  choose e U hU using fun i b => subEqSubmoduleSystem_3 (fun j => x j / x b) _ (hspanImpl i b)
+  choose e U hU using fun i b => exists_succ_mul_eq_sum_aeval (fun j => x j / x b) _ (hspanImpl i b)
   choose Uc hUc using fun i b I => encIdentity extInProof_5 (rename Fin.val (U i b I))
   obtain ⟨c, hc⟩ : ∃ c : SpacePtsConditionCondition, c = (Dc, List.ofFn idealInProof_3, List.ofFn subalgebraInProof_29, m, List.ofFn (fun i => (castInProof_2 i, Bc i)),
       List.ofFn unpairPair, List.ofFn fun i => List.ofFn fun b => (e i b, Finset.univ.toList.map fun I =>

@@ -22,9 +22,9 @@ theorem differentiableOnConstMem (φ : X → ℝ) : (fun _ => (0 : ℂ)) ∈ U.i
 
 theorem addMembership_17 {φ : X → ℝ} {f g : X → ℂ} (hf : f ∈ U.isBoundedAtImInftyGtModularForm φ) (hg : g ∈ U.isBoundedAtImInftyGtModularForm φ) :
     (fun z => f z + g z) ∈ U.isBoundedAtImInftyGtModularForm φ := by
-  obtain ⟨hfh, rEqZero, C₁, hC₁⟩ := hf
+  obtain ⟨hfh, argumentInProof_438, C₁, hC₁⟩ := hf
   obtain ⟨hgh, hg0, C₂, hC₂⟩ := hg
-  refine ⟨fun O σ h => (hfh O σ h).add (hgh O σ h), fun x hx => by simp [rEqZero x hx, hg0 x hx],
+  refine ⟨fun O σ h => (hfh O σ h).add (hgh O σ h), fun x hx => by simp [argumentInProof_438 x hx, hg0 x hx],
     2 * C₁ + 2 * C₂, fun x hx => ?_⟩
   have h1 := hC₁ x hx
   have h2 := hC₂ x hx
@@ -33,8 +33,8 @@ theorem addMembership_17 {φ : X → ℝ} {f g : X → ℂ} (hf : f ∈ U.isBoun
   nlinarith [sq_nonneg (‖f x‖ - ‖g x‖)]
 
 theorem mulMembership_30 {φ : X → ℝ} (a : ℂ) {f : X → ℂ} (hf : f ∈ U.isBoundedAtImInftyGtModularForm φ) : (fun z => a * f z) ∈ U.isBoundedAtImInftyGtModularForm φ := by
-  obtain ⟨hfh, rEqZero, C, hC⟩ := hf
-  refine ⟨fun O σ h => (hfh O σ h).const_mul a, fun x hx => by simp [rEqZero x hx], ‖a‖ ^ 2 * C, fun x hx => ?_⟩
+  obtain ⟨hfh, argumentInProof_438, C, hC⟩ := hf
+  refine ⟨fun O σ h => (hfh O σ h).const_mul a, fun x hx => by simp [argumentInProof_438 x hx], ‖a‖ ^ 2 * C, fun x hx => ?_⟩
   rw [norm_mul, mul_pow, mul_assoc]
   exact mul_le_mul_of_nonneg_left (hC x hx) (sq_nonneg _)
 

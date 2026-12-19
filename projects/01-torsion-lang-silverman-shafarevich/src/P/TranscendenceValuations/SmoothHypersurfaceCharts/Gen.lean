@@ -38,9 +38,9 @@ theorem H.evalEqZero (P : MvPolynomial σ R) {D : ℕ} {Q : MvPolynomial σ (MvP
   have : (α.prod fun _ k => (k.factorial : MvPolynomial τ R)) = C (α.prod fun _ k => (k.factorial : R)) := by simp [map_finsuppProd]
   rw [this, coeff_map, ← C_mul]
   exact (a α).C_mul _
-theorem H.arithmeticActionImpl (g : Matrix ι ι (MvPolynomial σ R)) (I : Fin m → ι) : H 1 (arithmeticActionImpl (g.map (MvPolynomial.map C)) (C ∘ X) I) := fun α => by
+theorem H.tensorPowerMulVec (g : Matrix ι ι (MvPolynomial σ R)) (I : Fin m → ι) : H 1 (tensorPowerMulVec (g.map (MvPolynomial.map C)) (C ∘ X) I) := fun α => by
   classical
-  rw [K.arithmeticActionImpl, coeff_sum]
+  rw [K.tensorPowerMulVec, coeff_sum]
   refine .sum _ _ _ fun J _ => ?_
   simp only [map_apply, ← map_prod]
   refine (H.map _).mul (D' := 1) (fun β => ?_) α
@@ -76,10 +76,10 @@ theorem genIdentity_17 {g : Matrix ι ι R} (b : FamElimInrDepNilData κ g) : (g
     · rw [b l j fun e => h (u.trans e), map_zero, mul_zero]
     · exact zero_mul _
 variable (κ n) in
-def F (N j : ℕ) (e : (Fin m → ι) → ℕ) (y : (Fin m → ι) → R) : R := evalEqZero (aevalIdentity_3 n (gen κ R) ^ N) ((∏ I, arithmeticActionImpl (gen κ R) (C ∘ y) I ^ e I) * aevalIdentity_3 n (gen κ R) ^ j)
+def F (N j : ℕ) (e : (Fin m → ι) → ℕ) (y : (Fin m → ι) → R) : R := evalEqZero (aevalIdentity_3 n (gen κ R) ^ N) ((∏ I, tensorPowerMulVec (gen κ R) (C ∘ y) I ^ e I) * aevalIdentity_3 n (gen κ R) ^ j)
 variable (al : MatrixArithmeticActionCondition)
 include al
-theorem measureInProof_2 (φ : R →+* S) (g : Matrix ι ι R) (x : (Fin m → ι) → R) (I : Fin m → ι) : φ (arithmeticActionImpl g x I) = arithmeticActionImpl (g.map φ) (φ ∘ x) I :=
+theorem measureInProof_2 (φ : R →+* S) (g : Matrix ι ι R) (x : (Fin m → ι) → R) (I : Fin m → ι) : φ (tensorPowerMulVec g x I) = tensorPowerMulVec (g.map φ) (φ ∘ x) I :=
   congrFun ((al R ι m 0 0 g g x).2.2.2.2.1 S φ).1 I
 theorem matrixInProof_8 (φ : R →+* S) (g : Matrix ι ι R) : φ (aevalIdentity_3 n g) = aevalIdentity_3 n (g.map φ) := ((al R ι 0 0 n g g 0).2.2.2.2.1 S φ).2
 theorem mapMatrixIdentity_12 (φ : R →+* S) (N j : ℕ) (e : (Fin m → ι) → ℕ) (y : (Fin m → ι) → R) : φ (F κ n N j e y) = F κ n N j e (φ ∘ y) := by
@@ -87,13 +87,13 @@ theorem mapMatrixIdentity_12 (φ : R →+* S) (N j : ℕ) (e : (Fin m → ι) �
   simp only [F, castInProof_6, map_mul, map_pow, map_prod, measureInProof_2 al, matrixInProof_8 al, evalEqMonomial, this]
 theorem mvPolynomialIsHomogeneous_49 (N j : ℕ) (e : (Fin m → ι) → ℕ) : (F κ n N j e (X : _ → MvPolynomial _ R)).IsHomogeneous (∑ I, e I) := by
   rw [F, ← evalEqMonomial (C : R →+* _), ← matrixInProof_8 al, ← map_pow, ← map_pow]
-  exact H.evalEqZero _ ((H.inlMemInr _ fun I => (H.arithmeticActionImpl _ I).pow _).mul (H.map _))
+  exact H.evalEqZero _ ((H.inlMemInr _ fun I => (H.tensorPowerMulVec _ I).pow _).mul (H.map _))
 theorem arithmeticActionEqPow_4 (singleMembership : MatrixMvPolynomialCondition_20) (h : ∀ i j, κ i = κ j → n i = n j) (N j : ℕ) (e : (Fin m → ι) → ℕ) (y : (Fin m → ι) → R) {g : Matrix ι ι R} (b : FamElimInrDepNilData κ g) :
-    aevalIdentity_3 n g ^ j * F κ n N j e (arithmeticActionImpl g y) = aevalIdentity_3 n g ^ N * F κ n N j e y := by
+    aevalIdentity_3 n g ^ j * F κ n N j e (tensorPowerMulVec g y) = aevalIdentity_3 n g ^ N * F κ n N j e y := by
   have normIff : ∀ {g : Matrix ι ι R}, FamElimInrDepNilData κ g → aevalIdentity_3 n (gen κ R * g.map C) = C (aevalIdentity_3 n g) * aevalIdentity_3 n (gen κ R) := fun {g} b => by
     rw [((al _ ι 0 0 n (gen κ R) (g.map C) 0).2.2.2.1 fun i j c => by rw [map_apply, b i j (mt (h i j) c), map_zero]).1, matrixInProof_8 al, mul_comm]
   have prodEvalIdentity : FamElimInrDepNilData κ gᵀ := fun i j c => b j i c.symm
-  have := singleMembership.1 R (ι × ι) (of fun p q => if p.1 = q.1 then g q.2 p.2 else 0) (aevalIdentity_3 n (gen κ R) ^ N) ((∏ I, arithmeticActionImpl (gen κ R) (C ∘ y) I ^ e I) * aevalIdentity_3 n (gen κ R) ^ j)
+  have := singleMembership.1 R (ι × ι) (of fun p q => if p.1 = q.1 then g q.2 p.2 else 0) (aevalIdentity_3 n (gen κ R) ^ N) ((∏ I, tensorPowerMulVec (gen κ R) (C ∘ y) I ^ e I) * aevalIdentity_3 n (gen κ R) ^ j)
   have e1 := genIdentity_17 b
   have e2 := genIdentity_17 prodEvalIdentity
   simp only [of_apply] at this
@@ -104,9 +104,9 @@ theorem arithmeticActionEqPow_4 (singleMembership : MatrixMvPolynomialCondition_
   generalize (aeval fun p : ι × ι => ∑ q : ι × ι, C (if p.1 = q.1 then gᵀ q.2 p.2 else 0) * X q : _ →ₐ[R] MvPolynomial (ι × ι) R) = T' at this e2
   have c1 : T (aevalIdentity_3 n (gen κ R)) = _ := (matrixInProof_8 al T.toRingHom _).trans ((congrArg _ e1).trans (normIff b))
   have c2 : T' (aevalIdentity_3 n (gen κ R)) = _ := (matrixInProof_8 al T'.toRingHom _).trans ((congrArg _ e2).trans (normIff prodEvalIdentity))
-  have c3Impl : ∀ I, T (arithmeticActionImpl (gen κ R) (C ∘ y) I) = arithmeticActionImpl (gen κ R) (C ∘ arithmeticActionImpl g y) I := fun I => (measureInProof_2 al T.toRingHom _ _ I).trans (by
+  have c3Impl : ∀ I, T (tensorPowerMulVec (gen κ R) (C ∘ y) I) = tensorPowerMulVec (gen κ R) (C ∘ tensorPowerMulVec g y) I := fun I => (measureInProof_2 al T.toRingHom _ _ I).trans (by
     rw [e1, (al _ ι m 0 0 _ _ _).1, show T.toRingHom ∘ C ∘ y = C ∘ y from _root_.funext fun I => T.commutes _]
-    exact congrArg (arithmeticActionImpl _ · I) (_root_.funext fun J => (measureInProof_2 al C g y J).symm))
+    exact congrArg (tensorPowerMulVec _ · I) (_root_.funext fun J => (measureInProof_2 al C g y J).symm))
   simp only [map_mul, map_pow, map_prod, c1, c2, c3Impl] at this
   rw [((al R ι 0 0 n g g 0).2.2.2.1 fun i j c => b i j (mt (h i j) c)).2.1, mul_pow, mul_pow, ← map_pow, ← map_pow, mulIdentity_910, mul_left_comm, mulIdentity_873] at this
   exact this
@@ -133,7 +133,7 @@ theorem singleMembershipMvPolynomialMap : MatrixArithmeticActionCondition → Va
   let j := algebraMap R K
   have mulIdentity_23 : Function.Injective j := IsFractionRing.injective R K
   have c0 : j (aevalIdentity_3 n (gen κ Ω)) ≠ 0 := (map_ne_zero_iff j mulIdentity_23).2 (genNeZero al)
-  obtain ⟨P, p0, p1⟩ := mvPolynomialIdentity (Ω := Ω) (fun I => j (arithmeticActionImpl (gen κ Ω) (C ∘ x) I) ^ d / j (aevalIdentity_3 n (gen κ Ω))) fun O o => by
+  obtain ⟨P, p0, p1⟩ := mvPolynomialIdentity (Ω := Ω) (fun I => j (tensorPowerMulVec (gen κ Ω) (C ∘ x) I) ^ d / j (aevalIdentity_3 n (gen κ Ω))) fun O o => by
     obtain ⟨I, e⟩ := va Ω ι Λ m d n κ x h st K (algebraMap Ω K) O ((gen κ Ω).map j) o (fun a b c => by simp [gen, c]) fun z => by
       have := RingHom.map_det (eval fun p : ι × ι => if p.1 = p.2 then (1 : Ω) else 0) (gen κ Ω)
       rw [mulIdentity_23 ((j.map_det _).trans (z.trans j.map_zero.symm)), map_zero, RingHom.mapMatrix_apply, genEqOne_2, det_one] at this
@@ -141,7 +141,7 @@ theorem singleMembershipMvPolynomialMap : MatrixArithmeticActionCondition → Va
     refine ⟨I, ?_⟩
     rw [map_div₀, one_le_div₀ (zero_lt_iff.2 (O.valuation.ne_zero_iff.2 c0)), map_pow, measureInProof_2 al, matrixInProof_8 al]
     exact e
-  have e : aevalIdentity_3 n (gen κ Ω) ^ P.totalDegree = ∑ α ∈ P.support, C (P.coeff α) * ((∏ I, arithmeticActionImpl (gen κ Ω) (C ∘ x) I ^ (d * α I)) * aevalIdentity_3 n (gen κ Ω) ^ (P.totalDegree - ∑ I, α I)) := mulIdentity_23 (by
+  have e : aevalIdentity_3 n (gen κ Ω) ^ P.totalDegree = ∑ α ∈ P.support, C (P.coeff α) * ((∏ I, tensorPowerMulVec (gen κ Ω) (C ∘ x) I ^ (d * α I)) * aevalIdentity_3 n (gen κ Ω) ^ (P.totalDegree - ∑ I, α I)) := mulIdentity_23 (by
     rw [map_pow, ← one_mul (j _ ^ _), ← p1, aeval_def, eval₂_eq', Finset.sum_mul, map_sum]
     refine Finset.sum_congr rfl fun α u => ?_
     have l : ∑ I, α I ≤ P.totalDegree := (Finsupp.sum_fintype α (fun _ e => e) fun _ => rfl).ge.trans (le_totalDegree u)

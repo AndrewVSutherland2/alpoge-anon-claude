@@ -9,7 +9,7 @@ noncomputable section
 
 namespace Corollaries.EffectiveNumberFieldBounds
 
-open Polynomial Arithmetic.V.EffectiveForm AbcStatement HeightOneSpectrumIsDedekindDomainTheory
+open Polynomial Arithmetic.V.EffectiveForm AbcStatement RationalDistanceHeights
 
 variable {F : Type} [Field F]
 
@@ -80,17 +80,17 @@ private theorem matrixLeMul_22 {g : ℕ} {x y : Fin 20 → F} (hx : ∀ i, ht (x
     · exact (mulLeAdd_2 _ _).trans (by linarith [hx i, hpowImpl i k])
     · exact (hpowImpl i k).trans (by linarith)
 
-private theorem powBoundInProof_946 {G : ℕ → ℕ} (h : ValuationCondition G) (g : ℕ) :
+private theorem powBoundInProof_946 {G : ℕ → ℕ} (h : IsGrowthFunction G) (g : ℕ) :
     184 ^ 21 * (11 * g + 1) ≤ G^[5] g := by
-  have h₃ : g + 1000 ≤ G^[3] g := h.add_memInProof (h.bLePow 2 g) (h.powBoundInProof_7 g)
-  have h₄ : 184 ^ 21 ≤ G^[4] g := h.derivIdealSheafIterate_pow_le (le_trans (by omega) h₃) (le_trans (by omega) h₃)
-  have hPowDvdAdd : 11 * g + 1 ≤ G^[4] g := le_trans (by nlinarith) (h.mulLeMax h₃ h₃)
-  exact h.mulLeMax h₄ hPowDvdAdd
+  have h₃ : g + 1000 ≤ G^[3] g := h.add_le_iterate_succ (h.le_iterate 2 g) (h.powBoundInProof_7 g)
+  have h₄ : 184 ^ 21 ≤ G^[4] g := h.pow_le_iterate_succ (le_trans (by omega) h₃) (le_trans (by omega) h₃)
+  have hPowDvdAdd : 11 * g + 1 ≤ G^[4] g := le_trans (by nlinarith) (h.mul_le_iterate_succ h₃ h₃)
+  exact h.mul_le_iterate_succ h₄ hPowDvdAdd
 
 theorem ptsFinrankElim : LiftCondition_166 := by
   intro G G' hG hUnivIdentity_2 g F _ _ x y hx hy
   obtain ⟨A₀, B₀, hAB₀, hA₀, hB₀, h₀⟩ :=
-    HeightOneSpectrumIsDedekindDomainTheory.ptsFinrank F 20 10 (fun i ↦ (x i, y i)) (by norm_num)
+    RationalDistanceHeights.ptsFinrank F 20 10 (fun i ↦ (x i, y i)) (by norm_num)
   set v₀ : Fin 11 ⊕ Fin 11 → F := Sum.elim (fun k ↦ A₀.coeff k) fun k ↦ B₀.coeff k
   obtain ⟨j, hj⟩ : ∃ j, v₀ j ≠ 0 := by
     by_contra! hvImpl

@@ -5,7 +5,7 @@ public import P.FaltingsHeightBounds.SiegelReductionConstants.MaxMinFactorial
 public import P.FaltingsHeightBounds.ThetaCongruenceSubgroups.DimCondition
 public import P.FaltingsHeightBounds.ThetaCongruenceSubgroups.ArithmeticAbelianHeightsCondition
 public import P.FaltingsHeightBounds.ThetaCongruenceSubgroups.MatrixSymplecticGroupCondition2
-public import P.FaltingsHeightBounds.ThetaMapInjectivity.ArithmeticAbelianHeightsCondition4
+public import P.FaltingsHeightBounds.ThetaMapInjectivity.ThetaFiberIsLatticeCosetTwo
 public import P.FaltingsHeightBounds.ThetaMapInjectivity.ArithmeticAbelianHeightsCondition3
 
 @[expose] public section
@@ -20,7 +20,7 @@ def minFactorial_2 (g : ℕ) : ℕ :=
   MulOfNonnegConsEquivTheory.dimCondition g (minFactorial g)
 
 def MinFactorialCondition : Prop :=
-  ∀ g M : ℕ, minFactorial_2 g ≤ M → MatrixSiegelCondition_66 g (minFactorial g) M
+  ∀ g M : ℕ, minFactorial_2 g ≤ M → ExistsThetaJacobianNeZeroOnReduced g (minFactorial g) M
 
 def ArithmeticAbelianHeightsCondition_155 : Prop :=
   ∀ g N : ℕ, 2 ≤ N → MatrixSymplecticGroupCondition_4 g N (2 * N)
@@ -30,7 +30,7 @@ def ArithmeticAbelianHeightsCondition_142 : Prop :=
 
 def DimConditionCondition_5 : Prop :=
   ∀ (g : ℕ) (c : ℝ), 0 < c → ∀ M : ℕ, MulOfNonnegConsEquivTheory.dimCondition g c ≤ M →
-    MatrixSiegelCondition_66 g c M
+    ExistsThetaJacobianNeZeroOnReduced g c M
 
 def MatrixSymplecticGroupCondition_15 : Prop :=
   ∀ g N : ℕ, 2 ≤ N → ∀ M : ℕ, 0 < M → 2 * N ∣ M → N ∣ M →
@@ -54,7 +54,7 @@ def MatrixSymplecticGroupCondition_27 : Prop :=
             IsUnit (matrixInProof_87 γ τ).det ∧ A = (matrixInProof_87 γ τ)⁻¹ᵀ
 
 def ArithmeticAbelianHeightsCondition_110 : Prop :=
-  MatrixSiegelCondition_18 → MatrixSiegelCondition_3 → MatrixSymplecticGroupCondition_27
+  ThetaFiberIsLatticeCosetEven → ThetaVectorNeZeroEven → MatrixSymplecticGroupCondition_27
 
 def MatrixSymplecticGroupCondition_25 : Prop :=
   ∀ (g : ℕ) (γ : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℤ), γ ∈ symplecticGroup (Fin g) ℤ →

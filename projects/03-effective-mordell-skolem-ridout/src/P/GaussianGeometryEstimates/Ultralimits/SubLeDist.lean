@@ -1,6 +1,6 @@
 module
 
-public import P.GaussianGeometryEstimates.Ultralimits.ProjectiveVarietiesRealConditionData
+public import P.GaussianGeometryEstimates.Ultralimits.ShearWitness
 import P.GaussianGeometryEstimates.Ultralimits.PolynomialIdentity
 
 @[expose] public section
@@ -15,7 +15,7 @@ open RadialMetricAction
 namespace IndepCondition
 variable {R : UltrafilterFilterAtTopUniformOnData} (S : IndepCondition R)
 theorem distGt (hn : 0 < R.n) :
-    ∀ {σ : Type} [Fintype σ] [DecidableEq σ] (Z : σ → submoduleProjectiveVarieties) z (α γ : σ) w (𝔭 : valuationSubringInProof), α ≠ γ →
+    ∀ {σ : Type} [Fintype σ] [DecidableEq σ] (Z : σ → IntVariableSeq) z (α γ : σ) w (𝔭 : valuationSubringInProof), α ≠ γ →
     R.LocMeasureCondition_2 Z z → (∀ᶠ i in (R.U : Filter ℕ), z γ i + 2 * Real.log (R.J i) ≤ z α i) → 𝔭.SubringLamCondition R →
     SubMembershipCondition (fun j => w (α, j)) (fun j => w (γ, j)) →
     (∃ lowOnePoint, R.MeasureUniformOnCondition (𝔭.natDegreeIdentity (Z α) (Z γ)) lowOnePoint) →
@@ -38,7 +38,7 @@ theorem distGt (hn : 0 < R.n) :
   rw [mul_zero] at tail'
   obtain ⟨a, ha₁, ha₂⟩ :=
     ((tail.eventually_le_const (half_pos hε)).and (tail'.eventually_le_const (half_pos hε))).exists
-  obtain ⟨x, isOpenMemTarget, elimBound_4⟩ := IsCoprimeOneLeftIsCoprimeOneRightTheory.polynomialIdentity_2 (S := S) hn hNeInProof hZImpl hz' hWeightedHomogeneousComponent hw hL k a
+  obtain ⟨x, argumentInProof_479, elimBound_4⟩ := IsCoprimeOneLeftIsCoprimeOneRightTheory.polynomialIdentity_2 (S := S) hn hNeInProof hZImpl hz' hWeightedHomogeneousComponent hw hL k a
   rw [mul_div_assoc] at hk₂
   exact ⟨x, by linarith, le_trans (by linarith) elimBound_4⟩
 

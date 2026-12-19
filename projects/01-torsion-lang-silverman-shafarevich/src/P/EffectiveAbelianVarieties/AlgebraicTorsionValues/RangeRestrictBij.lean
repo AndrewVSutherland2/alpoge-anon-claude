@@ -99,7 +99,7 @@ theorem rangeEqIdeal (hO : ∀ a, a ∈ O ↔ z a * j = j * z a) (sk : Eᵀ = -E
   generalize G.adjugate * (qᵀ * E) = p at a1 a2 a3
   generalize G.det = m at d a2
   have qp : q * p = p := inj ((map_mul _ _ _).trans a1)
-  have natDegreeEqEval : (m • 1 - p) * q = 0 := by
+  have argumentInProof_493 : (m • 1 - p) * q = 0 := by
     rw [sub_mul, smul_mul_assoc, one_mul, sub_eq_zero]
     exact inj (by rw [map_mul, a2, map_zsmul, Int.cast_smul_eq_zsmul])
   have mu : ∀ {a b}, a ∈ O → b ∈ O → a * b ∈ O := fun {a b} ha hb => (hO _).2 (by
@@ -114,7 +114,7 @@ theorem rangeEqIdeal (hO : ∀ a, a ∈ O ↔ z a * j = j * z a) (sk : Eᵀ = -E
       neg_eq_zero] at this
   have e2 : (m • 1 - p) * (N • 1 - y) = 0 := nd _ (mu hSubMemIdentity_2 (O.sub_mem (O.nsmul_mem o N) derivationGtGt)) fun w hOMembership_4 => by
     have := hy _ (mu hOMembership_4 hSubMemIdentity_2)
-    rwa [← mul_assoc, trace_mul_cycle, mul_sub _ _ y, mul_smul_comm, mul_sub _ 1, natDegreeEqEval, sub_zero, ← mul_smul_comm, ← mul_sub] at this
+    rwa [← mul_assoc, trace_mul_cycle, mul_sub _ _ y, mul_smul_comm, mul_sub _ 1, argumentInProof_493, sub_zero, ← mul_smul_comm, ← mul_sub] at this
   refine ⟨y, derivationGtGt, fun v hvImpl => (smul_eq_zero_iff_right d).1 ?_, fun v => ?_⟩
   · rw [← q2Impl v hvImpl, ← mulVec_smul, ← smul_mulVec, ← a2, mulVec_mulVec, ← mul_assoc, ← map_mul, e1, map_zero, zero_mul, zero_mulVec]
   · rw [sub_mul, smul_mul_assoc, one_mul, sub_eq_zero, ← qp, mul_assoc] at e2

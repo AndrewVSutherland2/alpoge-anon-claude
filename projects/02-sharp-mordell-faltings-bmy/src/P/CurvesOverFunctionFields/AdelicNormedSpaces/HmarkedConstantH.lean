@@ -7,7 +7,7 @@ open Module RankKerCompTheory
 
 theorem hmarkedConstantH : FinrankConditionCutOutInWeight_8 := by
   intro hL hS hB hO k F F' _ _ _ _ _ _ _ X X' g U hJImpl c hc hmarkedImpl hPowEqLeTrans_2
-  obtain ⟨constantHImpl, hConstantHGenus⟩ := hJImpl.genusImpl
+  obtain ⟨argumentInProof_140, hConstantHGenus⟩ := hJImpl.genusImpl
   have hUf : FiniteDimensional k U := finiteDimensionalInProof_15 hL hJImpl
   have hWfImpl : FiniteDimensional k (U ^ 100 : Submodule k (F × F')) :=
     Module.Finite.iff_fg.mpr ((Module.Finite.iff_fg.mp hUf).pow 100)
@@ -28,24 +28,24 @@ theorem hmarkedConstantH : FinrankConditionCutOutInWeight_8 := by
     rw [e1, finrank_bot] at h1
     rw [e2, finrank_bot] at h2
     omega
-  obtain ⟨extInProof, hU2Impl⟩ := hinj U le_rfl
+  obtain ⟨extInProof, argumentInProof_197⟩ := hinj U le_rfl
   have hle1 : U.map (LinearMap.fst k F F') ≤ X.R 2 0 := Submodule.map_le_iff_le_comap.mpr
     fun u hu => (hJImpl.le hu).1
   have hle2 : U.map (LinearMap.snd k F F') ≤ X'.R 2 0 := Submodule.map_le_iff_le_comap.mpr
     fun u hu => (hJImpl.le hu).2
   obtain ⟨E, hE, hRealBound_6, hLamBoundIdentity⟩ := hB k F X (U.map (LinearMap.fst k F F')) c hle1
-    (by rw [constantHImpl, extInProof]; omega) (by rw [constantHImpl]; omega)
+    (by rw [argumentInProof_140, extInProof]; omega) (by rw [argumentInProof_140]; omega)
   obtain ⟨E', hEImpl, hHELinearMap, hHELinearMap_2⟩ := hB k F' X' (U.map (LinearMap.snd k F F')) c hle2
-    (by rw [hConstantHGenus, hU2Impl]; omega) (by rw [hConstantHGenus]; omega)
+    (by rw [hConstantHGenus, argumentInProof_197]; omega) (by rw [hConstantHGenus]; omega)
   have h1 := hO k F X (U.map (LinearMap.fst k F F')) (U.map (LinearMap.fst k F F')) c E hle1 le_rfl
-    (by rw [constantHImpl, extInProof]; omega) (by rw [constantHImpl]; omega) hE (by rw [extInProof]; omega) hRealBound_6 hLamBoundIdentity
+    (by rw [argumentInProof_140, extInProof]; omega) (by rw [argumentInProof_140]; omega) hE (by rw [extInProof]; omega) hRealBound_6 hLamBoundIdentity
   rw [show U.map (LinearMap.fst k F F') ^ 95 * U.map (LinearMap.fst k F F') ^ 5 =
-      (U ^ 100).map (LinearMap.fst k F F') by rw [linearMapIdentity_24, ← pow_add], constantHImpl] at h1
+      (U ^ 100).map (LinearMap.fst k F F') by rw [linearMapIdentity_24, ← pow_add], argumentInProof_140] at h1
   obtain ⟨a, ha⟩ : ∃ a, finrank k U = 2 * g + 1 + a := ⟨finrank k U - (2 * g + 1), by omega⟩
   obtain ⟨V, hVU, E₁, hV, hCoeffMemExpBound, hSizeBoundHE, hFinrankIdentity_14⟩ := sizeBound hS a U ((2 : ℤ) • X.K + 0) E' hJImpl ha hle1 hEImpl
   have hV2 := (hinj V hVU).2
   have h2 := hO k F' X' (U.map (LinearMap.snd k F F')) (V.map (LinearMap.snd k F F')) c E' hle2
-    (Submodule.map_mono hVU) (by rw [hConstantHGenus, hU2Impl]; omega) (by rw [hConstantHGenus]; omega) hFinrankIdentity_14
+    (Submodule.map_mono hVU) (by rw [hConstantHGenus, argumentInProof_197]; omega) (by rw [hConstantHGenus]; omega) hFinrankIdentity_14
     (by rw [hV2]; omega) hHELinearMap hHELinearMap_2
   rw [← linearMapIdentity_18, ← linearMapIdentity_18, ← linearMapIdentity_17, hConstantHGenus] at h2
   have hT : (V ^ 95 * U ^ 5 : Submodule k (F × F')) ≤ U ^ 100 := by
@@ -66,7 +66,7 @@ theorem hmarkedConstantH : FinrankConditionCutOutInWeight_8 := by
     Submodule.finiteDimensional_of_le hT
   have h7 := Submodule.finrank_map_le (LinearMap.snd k F F') (V ^ 95 * U ^ 5 : Submodule k (F × F'))
   have h0 : (0 : EqnLocallyOpensToBaseData k F).asIdealEqP = 0 := Finsupp.sum_zero_index
-  simp only [EqnLocallyOpensToBaseData.mLeAdd, EqnLocallyOpensToBaseData.minpolyLeNatDegree, h0, hL.ratFunc_7 k F X, constantHImpl, le_max_iff] at h5 hCoeffMemExpBound
+  simp only [EqnLocallyOpensToBaseData.mLeAdd, EqnLocallyOpensToBaseData.minpolyLeNatDegree, h0, hL.ratFunc_7 k F X, argumentInProof_140, le_max_iff] at h5 hCoeffMemExpBound
   push_cast at *
   omega
 

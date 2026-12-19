@@ -8,7 +8,7 @@ open Matrix PureShimura.L Module Polynomial
 open PureShimura.SpecialClosureComplexity (adjoinFiniteDimensional wt rangeIdentity_2 inlEqMvPolynomial IsComplToBilinCondition isMaximalIffAlgebraMap PlaceSubmoduleCondition LieSubCondition_3 ColIdentityCharpolyCondition)
 open Algebra (adjoin)
 variable {n : ℕ} {L : LieLattice n} {K : Type} [Field K] [CharZero K] {A M N : FlipCondition n K} {V W I minimalInProof_3 : adjoinFiniteDimensional n K} {a b c s h u v w x y z : MatrixMvPolynomialCondition n K}
-  {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ pts L)
+  {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ periodPoints L)
 theorem lift (G : ℤ → adjoinFiniteDimensional n K) {l : ℤ} (e : ∀ k, l ≤ k → G k ≤ ⊥) (f : ∀ k, ∀ v ∈ G k, ad L K h *ᵥ v - (k : K) • v ∈ G (k + 1)) (k : ℤ) :
     G k ≤ subgroupInProof_4 L h (k ≤ ·) := by
   obtain t | t := le_total l k
@@ -39,7 +39,7 @@ theorem elimIff : ∃ π ∈ adjoin K {ad L K h}, (∀ x ∈ subgroupInProof_4 L
   rw [← sub_add_cancel x y, mulVec_add, show π *ᵥ (x - y) = 0 from vMemW ⊥ (fun i t => by omega) (p2 _ _ m).1, zero_add]
   exact (sub_eq_zero.1 (vMemW ⊥ (fun i t => by omega) (p2 (· = 0) y (vMemSubgroup rfl e)).2)).symm
 include hJImpl
-theorem existsLetILieSubalgebra (i : idealMvPolynomial_6 L I) (d : matrixInProof_16 (ad L K a)) (measureInProof_2 : a ∈ I) (f : rangeIdentity_2 L h = ⊤) (m : a ∈ subgroupInProof_4 L h (0 ≤ ·)) : ∃ h' ∈ I, rangeIdentity_2 L h' = ⊤ ∧
+theorem existsLetILieSubalgebra (i : idealMvPolynomial_6 L I) (d : matrixInProof_16 (ad L K a)) (argumentInProof_487 : a ∈ I) (f : rangeIdentity_2 L h = ⊤) (m : a ∈ subgroupInProof_4 L h (0 ≤ ·)) : ∃ h' ∈ I, rangeIdentity_2 L h' = ⊤ ∧
     ad L K h' *ᵥ a = 0 ∧ ∀ k, subgroupInProof_4 L h (k ≤ ·) ⊓ I ≤ subgroupInProof_4 L h' (k ≤ ·) := by
   obtain ⟨M, m1, prodEqMul⟩ := d.oneLtLog
   have u : M *ᵥ ad L K a *ᵥ h ∈ subgroupInProof_4 L h (1 ≤ ·) := adjoinLeSubmodule m1 (fun v => subgroupMembership_7 (fun i j s t => by omega) m) _ (by
@@ -52,7 +52,7 @@ theorem existsLetILieSubalgebra (i : idealMvPolynomial_6 L I) (d : matrixInProof
     (iSup₂_le fun j s => (g j (by omega)).le)) fun k v t => ⟨by
       rw [e v t.2, subIdentity, sub_mulVec, sub_right_comm]
       exact sub_mem (polynomialIdentity_2 t.1) (subgroupMembership_7 (fun i j s t => by omega) u t.1), sub_mem (i _ v t.2) (I.smul_mem _ t.2)⟩
-  refine ⟨h', h1, Submodule.eq_top_iff'.2 fun v => rangeIdentityIffSubgroup.2 ?_, (e a measureInProof_2).trans (valueEqZero_82 (prodEqMul h).1), k⟩
+  refine ⟨h', h1, Submodule.eq_top_iff'.2 fun v => rangeIdentityIffSubgroup.2 ?_, (e a argumentInProof_487).trans (valueEqZero_82 (prodEqMul h).1), k⟩
   obtain ⟨w, w1Impl, w2Impl⟩ := subIdentity_143 hJImpl i v
   rw [← sub_add_cancel v w]
   exact add_mem (vMemSubgroup trivial (valueEqZero_82 (w2Impl h' h1).2)) (vMemSubgroup_3 (fun _ _ => trivial) (k (-l) ⟨vMemW _ (fun j _ x s =>
@@ -60,16 +60,16 @@ theorem existsLetILieSubalgebra (i : idealMvPolynomial_6 L I) (d : matrixInProof
     (subgroupGtTrue f w), w1Impl⟩))
 omit hJImpl
 theorem measureValuationBound : LieSubCondition_3 := by
-  rintro n L K _ _ _ I ⟨J, hJImpl⟩ hI minimalInProof_3 lt a measureInProof_2 s - sp valuationBound
+  rintro n L K _ _ _ I ⟨J, hJImpl⟩ hI minimalInProof_3 lt a argumentInProof_487 s - sp valuationBound
   have i := topIff_5.1 hI.prop.2
   have d := matrixInProof_204 sp
-  have valuationIdentity_7 := isNilpotentEqZero hJImpl i d lt.le measureInProof_2 valuationBound (s a measureInProof_2)
+  have valuationIdentity_7 := isNilpotentEqZero hJImpl i d lt.le argumentInProof_487 valuationBound (s a argumentInProof_487)
   have ta : ∀ t ∈ inrInl L I a, ad L K a *ᵥ t = 0 := fun s m => valueEqZero_82 (valueEqZero_130 hJImpl m.2 (valueEqZero_5 a))
   have b1Impl : ∀ x ∈ minimalInProof_3 ⊔ inrInl L I a, ∀ y ∈ minimalInProof_3 ⊔ inrInl L I a, ad L K x *ᵥ y ∈ minimalInProof_3 := fun x e' y f' => by
     obtain ⟨x, e, t, g, rfl⟩ := Submodule.mem_sup.1 e'
     obtain ⟨y, f, u, k, rfl⟩ := Submodule.mem_sup.1 f'
     rw [addIdentity_2, add_mulVec, mulVec_add, mulVec_add, valueEqZero_130 hJImpl g.2 (ta u k), add_zero, mulVecDotProductEq x u]
-    exact add_mem (add_mem (s x e y f) (neg_mem (adjoinLeSubmodule k.2 (s a measureInProof_2) x e))) (adjoinLeSubmodule g.2 (s a measureInProof_2) y f)
+    exact add_mem (add_mem (s x e y f) (neg_mem (adjoinLeSubmodule k.2 (s a argumentInProof_487) x e))) (adjoinLeSubmodule g.2 (s a argumentInProof_487) y f)
   have l1 : minimalInProof_3 ≤ minimalInProof_3 ⊔ inrInl L I a := le_sup_left
   have l2Impl : inrInl L I a ≤ minimalInProof_3 ⊔ inrInl L I a := le_sup_right
   have expLeNorm : minimalInProof_3 ⊔ inrInl L I a ≤ I := sup_le lt.le inf_le_left
@@ -81,14 +81,14 @@ theorem measureValuationBound : LieSubCondition_3 := by
   have finrankEqProd : ∀ w, (∀ x ∈ H, ad L K w *ᵥ x ∈ H) → ∀ x ∈ H ⊓ o H, ad L K w *ᵥ x ∈ H ⊓ o H := fun w e x f =>
     ⟨e x f.1, (oneMemPow _ _).2 fun y g => neg_eq_zero.1 ((mulIdentity_83 w y x).symm.trans ((oneMemPow _ x).1 f.2 _ (e y g)))⟩
   obtain ⟨M, m1, prodEqMul⟩ := d.oneLtLog
-  have heightLeExp := fun x e => adjoinLeSubmodule m1 (b2Impl a (l1 measureInProof_2)) x e
-  have matrixInProof_6 := fun x e => adjoinLeSubmodule m1 (finrankEqProd a (b2Impl a (l1 measureInProof_2))) x e
+  have heightLeExp := fun x e => adjoinLeSubmodule m1 (b2Impl a (l1 argumentInProof_487)) x e
+  have matrixInProof_6 := fun x e => adjoinLeSubmodule m1 (finrankEqProd a (b2Impl a (l1 argumentInProof_487))) x e
   have nz : ∀ w, (∀ x ∈ H, ad L K w *ᵥ x ∈ H) → ad L K a *ᵥ w = 0 → ∀ x ∈ H ⊓ o H ⊓ LinearMap.ker (evalFinrankIdentity L a),
       ad L K w *ᵥ x ∈ H ⊓ o H ⊓ LinearMap.ker (evalFinrankIdentity L a) := fun w e f x g => ⟨finrankEqProd w e x g.1, show ad L K a *ᵥ ad L K w *ᵥ x = 0 by
     rw [arithmeticEqMvPolynomial, f, show ad L K a *ᵥ x = 0 from g.2, valueEqZero, zero_mulVec, mulVec_zero, add_zero]⟩
   obtain ⟨h₀, h1, h2, h3⟩ := neIffZeroApplyEq hJImpl (V := H ⊓ o H) (fun x e => finrankEqProd x (b2Impl x e.1)) fun z e => isNilpotentInProof_3 hJImpl (b2Impl z e.1) fun w f => by
-    have subringInProof_25 : ad L K a *ᵥ w ∈ H := by rw [mulVecDotProductEq]; exact neg_mem (f a (l1 measureInProof_2))
-    have z0 := sub_mem e (matrixInProof_6 _ (finrankEqProd a (b2Impl a (l1 measureInProof_2)) z e))
+    have subringInProof_25 : ad L K a *ᵥ w ∈ H := by rw [mulVecDotProductEq]; exact neg_mem (f a (l1 argumentInProof_487))
+    have z0 := sub_mem e (matrixInProof_6 _ (finrankEqProd a (b2Impl a (l1 argumentInProof_487)) z e))
     have := engelBound (V := H ⊓ o H ⊓ LinearMap.ker (evalFinrankIdentity L a)) (fun x g => nz x (b2Impl x g.1.1) g.2) (fun x g => by
       obtain ⟨t, t1, t2, t3Impl⟩ := valuationIdentity_7 x g.1.1 g.2
       rwa [sEqZero_8 hJImpl i d t1 fun u k => by simpa [mulIdentityNegZeroEq t, (oneMemPow _ x).1 g.1.2 u (l2Impl k)] using t3Impl u (l2Impl k), sub_zero] at t2)
@@ -96,7 +96,7 @@ theorem measureValuationBound : LieSubCondition_3 := by
     rw [map_sub (subalgebraInProof_15 L), LinearMap.sub_apply, (oneMemPow _ _).1 z0.2 _ (heightLeExp _ subringInProof_25), sub_zero, map_sub, (prodEqMul z).2, sub_eq_add_neg, ← mulIdentity_83,
       (oneMemPow _ _).1 (matrixInProof_6 z e).2 _ subringInProof_25, add_zero] at this
     exact this
-  obtain ⟨h, g1, g2, continuousLinearMapInProof, subgroupInProof_2⟩ := existsLetILieSubalgebra hJImpl i d (lt.le measureInProof_2) h1 (h3 a (finrankEqProd a (b2Impl a (l1 measureInProof_2))))
+  obtain ⟨h, g1, g2, continuousLinearMapInProof, subgroupInProof_2⟩ := existsLetILieSubalgebra hJImpl i d (lt.le argumentInProof_487) h1 (h3 a (finrankEqProd a (b2Impl a (l1 argumentInProof_487))))
   have hg : ∀ x ∈ H, x ∈ subgroupInProof_4 L h (0 ≤ ·) := fun x e => subgroupInProof_2 0 ⟨h3 x (finrankEqProd x (b2Impl x e)), expLeNorm e⟩
   have coeffIffRange : ∀ x ∈ H ⊓ o H, x ∈ subgroupInProof_4 L h (· > 0) := fun x e => subgroupInProof_2 1 ⟨h2 e, expLeNorm e.1⟩
   obtain ⟨π, p1, p2, p3Impl⟩ := elimIff L h
@@ -133,9 +133,9 @@ theorem measureValuationBound : LieSubCondition_3 := by
         map_add, LinearMap.add_apply, valueEqZero_695 (fun i j s t => by omega) (primrecGtPair y g).2 (primrecGt x e), zero_add, zero_add, mulIdentityNegZeroEq]
       exact f _ ⟨y, g, rfl⟩)
   · rintro ⟨⟨x, e, rfl⟩, f : ad L K a *ᵥ π *ᵥ x = 0⟩
-    have x0 := sub_mem e (heightLeExp _ (b2Impl a (l1 measureInProof_2) x e))
+    have x0 := sub_mem e (heightLeExp _ (b2Impl a (l1 argumentInProof_487) x e))
     obtain ⟨t, t1, -, t3Impl⟩ := valuationIdentity_7 _ x0 (prodEqMul x).1
-    have elimMono := fun v => subgroupMembership_7 (r := (· > 0)) (q := (· > 0)) (y := v) (fun i j s t => by omega) (hg a (l1 measureInProof_2))
+    have elimMono := fun v => subgroupMembership_7 (r := (· > 0)) (q := (· > 0)) (y := v) (fun i j s t => by omega) (hg a (l1 argumentInProof_487))
     have := adjoinLeSubmodule m1 elimMono _ (elimMono _ (primrecGtPair x e).2)
     rw [mulVec_sub (ad L K a), f, sub_zero] at this
     rwa [mulVecLin_apply, p3Impl x t (polynomialMvPolynomial t t1) (by
@@ -143,10 +143,10 @@ theorem measureValuationBound : LieSubCondition_3 := by
       exact add_mem (coeffIffRange _ ⟨sub_mem x0 (l2Impl t1), (oneMemPow _ _).2 t3Impl⟩) this)]
 
 theorem measureTor : SpecialClosureComplexity.ColIdentityCharpolyCondition_2 := by
-  rintro n L K _ _ _ I ⟨J, hJImpl⟩ - minimalInProof_3 a measureInProof_2 h V ⟨⟨-, -, v1, -, s⟩, ⟨le, -⟩, nd, sp, tor, -⟩ b m'
+  rintro n L K _ _ _ I ⟨J, hJImpl⟩ - minimalInProof_3 a argumentInProof_487 h V ⟨⟨-, -, v1, -, s⟩, ⟨le, -⟩, nd, sp, tor, -⟩ b m'
   obtain ⟨b, m, u, u1, rfl⟩ := Submodule.mem_sup.1 (le m')
   have s0 : AtTopCondition L (b + u) b := submoduleInProof_312 (vMemSubgroup_2 le_rfl (End.mem_eigenspace_iff.1 (v1 m).2)) (by rwa [add_sub_cancel_left])
-  have avImpl := s a ((tor a).1 ⟨measureInProof_2, Algebra.self_mem_adjoin_singleton K _⟩).1
+  have avImpl := s a ((tor a).1 ⟨argumentInProof_487, Algebra.self_mem_adjoin_singleton K _⟩).1
   obtain ⟨t, t1, t2, t3Impl⟩ := idealMemAdjoin hJImpl (matrixInProof_204 sp)
   obtain ⟨c, c1, c2, c3Impl⟩ := adjoinMembership_9 hJImpl b
   obtain ⟨t', r1, r2, addBound⟩ := idealMemAdjoin hJImpl c2

@@ -9,12 +9,12 @@ variable {L K : Type} [Field L] [NumberField L] [Field K] [NumberField K] {l n k
 
 theorem bNePow {α : Type} [CommMonoidWithZero α] [UniqueFactorizationMonoid α] {I N : α} (expSymElim : I ≠ 0) (analyticAtInProof : l ≠ 0)
     (h : ∀ P, Prime P → P ∣ I → P ∣ N) : ∃ B C, B ≠ 0 ∧ B ^ l = I * C ∧ C ∣ N ^ l := by
-  obtain ⟨B, ⟨constantZeroImpl, C, e⟩, m⟩ := wellFounded_dvdNotUnit.has_min {B : α | B ≠ 0 ∧ I ∣ B ^ l} ⟨I, expSymElim, dvd_pow_self I analyticAtInProof⟩
+  obtain ⟨B, ⟨argumentInProof_141, C, e⟩, m⟩ := wellFounded_dvdNotUnit.has_min {B : α | B ≠ 0 ∧ I ∣ B ^ l} ⟨I, expSymElim, dvd_pow_self I analyticAtInProof⟩
   have k : ∀ P, Prime P → ¬ P ^ l ∣ C := fun P q ⟨C', f⟩ => by
     obtain ⟨B', rfl⟩ := q.dvd_of_dvd_pow (e ▸ f ▸ ((dvd_pow_self P analyticAtInProof).mul_right C').mul_left I)
-    refine m B' ⟨right_ne_zero_of_mul constantZeroImpl, C', mul_left_cancel₀ (pow_ne_zero l q.ne_zero) ?_⟩ ⟨right_ne_zero_of_mul constantZeroImpl, P, q.not_isUnit, mul_comm _ _⟩
+    refine m B' ⟨right_ne_zero_of_mul argumentInProof_141, C', mul_left_cancel₀ (pow_ne_zero l q.ne_zero) ?_⟩ ⟨right_ne_zero_of_mul argumentInProof_141, P, q.not_isUnit, mul_comm _ _⟩
     rw [← mul_pow, e, f, mul_left_comm]
-  refine ⟨B, C, constantZeroImpl, e, (UniqueFactorizationMonoid.dvd_iff_emultiplicity_le (right_ne_zero_of_mul (e ▸ pow_ne_zero l constantZeroImpl))).2 fun P q => ?_⟩
+  refine ⟨B, C, argumentInProof_141, e, (UniqueFactorizationMonoid.dvd_iff_emultiplicity_le (right_ne_zero_of_mul (e ▸ pow_ne_zero l argumentInProof_141))).2 fun P q => ?_⟩
   by_cases c : P ∣ C
   · exact (emultiplicity_lt_iff_not_dvd.2 (k P q)).le.trans (le_emultiplicity_of_pow_dvd (pow_dvd_pow_of_dvd (h P q (by_contra fun o =>
       k P q (q.pow_dvd_of_dvd_mul_left l o (e ▸ pow_dvd_pow_of_dvd (q.dvd_of_dvd_pow (e ▸ c.mul_left I)) l)))) l))
@@ -56,16 +56,16 @@ theorem cardEqNatDegree (a : 𝓞 K) (analyticAtInProof : l ≠ 0) : ∃ r : Inf
   rw [NNReal.coe_pow, NNReal.coe_prod, ← Finset.prod_pow, Finset.prod_congr rfl fun w _ => by rw [NNReal.coe_pow, pow_right_comm, hr],
     InfinitePlace.prod_eq_abs_norm, Ideal.absNorm_span_singleton, ← Algebra.coe_norm_int, NNReal.coe_natCast, Nat.cast_natAbs]
   norm_cast
-theorem infinitePlaceDistinct {a : 𝓞 K} {B C : Ideal (𝓞 K)} (constantZeroImpl : B ≠ 0) (analyticAtInProof : l ≠ 0) (n0 : n ≠ 0) (e : B ^ l = Ideal.span {a} * C)
+theorem infinitePlaceDistinct {a : 𝓞 K} {B C : Ideal (𝓞 K)} (argumentInProof_141 : B ≠ 0) (analyticAtInProof : l ≠ 0) (n0 : n ≠ 0) (e : B ^ l = Ideal.span {a} * C)
     (c : C ∣ Ideal.span {(n : 𝓞 K)} ^ l) : ∃ β ∈ B, β ≠ 0 ∧ ∀ w : InfinitePlace K, w β ^ l ≤ ((submoduleInProof_8 K * n + 1) ^ l : ℕ) * w a := by
   obtain ⟨r, hr, t⟩ := cardEqNatDegree a analyticAtInProof
   have c := Nat.le_of_dvd (by rw [map_pow, Ideal.absNorm_span_natCast]; exact pow_pos (pow_pos (Nat.pos_of_ne_zero n0) _) _)
     (map_dvd Ideal.absNorm c)
   rw [map_pow, Ideal.absNorm_span_natCast, RingOfIntegers.rank] at c
-  have c := ackBound (c := submoduleInProof_8 K) finrank_pos.ne' analyticAtInProof c (mt Ideal.absNorm_eq_zero_iff.1 (left_ne_zero_of_mul (e.symm.trans_ne (pow_ne_zero l constantZeroImpl))))
+  have c := ackBound (c := submoduleInProof_8 K) finrank_pos.ne' analyticAtInProof c (mt Ideal.absNorm_eq_zero_iff.1 (left_ne_zero_of_mul (e.symm.trans_ne (pow_ne_zero l argumentInProof_141))))
   rw [← map_mul, ← e, map_pow, ← mul_pow] at c
   generalize submoduleInProof_8 K * n + 1 = s at c ⊢
-  refine (castRingHomIdentity constantZeroImpl (fun w => s * r w) (lt_of_pow_lt_pow_left₀ l zero_le ?_)).imp fun β k => ⟨k.1, k.2.1, fun w => ?_⟩
+  refine (castRingHomIdentity argumentInProof_141 (fun w => s * r w) (lt_of_pow_lt_pow_left₀ l zero_le ?_)).imp fun β k => ⟨k.1, k.2.1, fun w => ?_⟩
   · rw [Finset.prod_congr rfl fun w _ => mul_pow _ _ _, Finset.prod_mul_distrib, Finset.prod_pow_eq_pow_sum, InfinitePlace.sum_mult_eq, mul_pow, t]
     generalize submoduleInProof_8 K * Ideal.absNorm B = x at c ⊢
     exact_mod_cast c
@@ -73,10 +73,10 @@ theorem infinitePlaceDistinct {a : 𝓞 K} {B C : Ideal (𝓞 K)} (constantZeroI
     exact pow_le_pow_left₀ (apply_nonneg w (β : K)) (k.2.2 w).le l
 theorem injectiveIdentity {a : 𝓞 K} (a0 : a ≠ 0) (analyticAtInProof : l ≠ 0) (n0 : n ≠ 0) (h : ∀ v : valuationSubringInProof K, a ∈ v.asIdeal → (n : 𝓞 K) ∈ v.asIdeal) :
     ∃ β γ : 𝓞 K, β ≠ 0 ∧ β ^ l = a * γ ∧ ∀ φ : K →+* ℂ, ‖φ γ‖ ≤ ((submoduleInProof_8 K * n + 1) ^ l : ℕ) := by
-  obtain ⟨B, C, constantZeroImpl, e, c⟩ : ∃ B C : Ideal (𝓞 K), B ≠ 0 ∧ B ^ l = Ideal.span {a} * C ∧ C ∣ Ideal.span {(n : 𝓞 K)} ^ l :=
+  obtain ⟨B, C, argumentInProof_141, e, c⟩ : ∃ B C : Ideal (𝓞 K), B ≠ 0 ∧ B ^ l = Ideal.span {a} * C ∧ C ∣ Ideal.span {(n : 𝓞 K)} ^ l :=
     bNePow (mt Ideal.span_singleton_eq_bot.1 a0) analyticAtInProof fun P q d => Ideal.dvd_span_singleton.2
       (h ⟨P, Ideal.isPrime_of_prime q, q.ne_zero⟩ (Ideal.dvd_span_singleton.1 d))
-  obtain ⟨β, m, hValuePos_27, k⟩ := infinitePlaceDistinct constantZeroImpl analyticAtInProof n0 e c
+  obtain ⟨β, m, hValuePos_27, k⟩ := infinitePlaceDistinct argumentInProof_141 analyticAtInProof n0 e c
   generalize (submoduleInProof_8 K * n + 1) ^ l = s at k ⊢
   obtain ⟨γ, g⟩ : a ∣ β ^ l := Ideal.mem_span_singleton.1 (Ideal.le_of_dvd ⟨C, e⟩ (Ideal.pow_mem_pow m l))
   refine ⟨β, γ, hValuePos_27, g, fun φ => ?_⟩
@@ -131,7 +131,7 @@ theorem ext [IsGalois ℚ K] (ι : L →+* K) {e : ℕ} (h : ∀ (w : valuationS
   exact existsSubring_13 idealFiniteFactors h
 theorem ext1 [IsGalois ℚ K] (ι : L →+* K) : ∃ i φ, subringInProof_17 (subringMvPolynomial_3 L n) (subringMvPolynomial_3 K n) k i 1 φ := ext ι fun _ _ q _ => ⟨0, zero_mem _, _,
   iffElimCondition.2 fun _ t => Finsupp.single_eq_of_ne (ne_of_mem_of_not_mem t q), by rw [map_zero, zero_add, one_smul]⟩
-theorem existsSubring_11 [IsGalois ℚ K] [IsTotallyComplex L] (ι : L →+* K) (p : l.Prime) {ζ : L} (r : IsPrimitiveRoot ζ l) (ln : l ≤ n) (aevalEqZero : submoduleInProof_8 L ≤ n)
+theorem existsSubring_11 [IsGalois ℚ K] [IsTotallyComplex L] (ι : L →+* K) (p : l.Prime) {ζ : L} (r : IsPrimitiveRoot ζ l) (ln : l ≤ n) (argumentInProof_447 : submoduleInProof_8 L ≤ n)
     (t : ∀ γ : 𝓞 L, (∀ φ : L →+* ℂ, ‖φ γ‖ ≤ ((submoduleInProof_8 L * n.factorial + 1) ^ l : ℕ)) → ∃ ρ, ρ ^ l = ι γ) : ∃ i φ, subringInProof_17 (subringMvPolynomial_3 L n) (subringMvPolynomial_3 K n) k i l φ := by
   have s4Impl : ∀ v ∉ subringMvPolynomial_3 L n, polynomialMvPolynomial_3 v l = 1 := fun v => oneIdentity_287 (Nat.dvd_factorial p.pos ln)
   choose π b2Impl using fun P : valuationSubringInProof L => show ∃ x, ∀ v ∉ subringMvPolynomial_3 L n, valuationIdentity v x = Finsupp.single P 1 v by
@@ -140,7 +140,7 @@ theorem existsSubring_11 [IsGalois ℚ K] [IsTotallyComplex L] (ι : L →+* K) 
     have expSymElim := nonZeroDivisors.ne_zero I.2
     refine ⟨morMatrixGt x x0, fun v o => ?_⟩
     rw [valuationIdentityEqSpan, ← e, mulEqAdd_31 expSymElim P.ne_bot, (congrArg derivationAddSubmonoid (pow_one P.asIdeal).symm).trans (asIdealEqSingle P 1), Finsupp.add_apply, Nat.cast_one, add_eq_right]
-    exact (FractionalIdeal.count_coe L v expSymElim).trans (Nat.cast_eq_zero.2 (by_contra fun z => o (factorialDvdFactorialValuationSubset aevalEqZero (Ideal.le_of_dvd
+    exact (FractionalIdeal.count_coe L v expSymElim).trans (Nat.cast_eq_zero.2 (by_contra fun z => o (factorialDvdFactorialValuationSubset argumentInProof_447 (Ideal.le_of_dvd
       ((Associates.count_ne_zero_iff_dvd expSymElim v.irreducible).1 z) m))))
   obtain ⟨A, -, a2, a3⟩ := centerInvariant p r idealFiniteFactors s4Impl π b2Impl k
   refine ext ι fun w j q y => ?_
@@ -197,7 +197,7 @@ theorem asIdealIdentity_2 {m : ℕ} (z : 0 < m) : ∃ e, e ≠ 0 ∧ e ≤ m ^ f
   obtain ⟨h, h0, h1, c⟩ := chartAtEqFderiv (K := L)
   obtain ⟨_, idealSpan_2⟩ := idealEqFinrank (K := L) z.ne'
   refine ⟨Nat.card (𝓞 L ⧸ Ideal.span {(m : 𝓞 L)})ˣ * h, mul_ne_zero Nat.card_pos.ne' h0,
-    Nat.mul_le_mul ((Nat.card_le_card_of_injective _ Units.val_injective).trans_eq idealSpan_2) h1, fun n aevalEqZero => ?_⟩
+    Nat.mul_le_mul ((Nat.card_le_card_of_injective _ Units.val_injective).trans_eq idealSpan_2) h1, fun n argumentInProof_447 => ?_⟩
   obtain ⟨k, d⟩ := mvPolynomialEqZero (idealFiniteFactors (n := n)) fun v => valueNeZero_50 (v := v) m0
   refine ⟨k, fun K _ _ n' i φ p o q lt f2 v a => ?_⟩
   obtain ⟨w, w1Impl, w2Impl⟩ := o.c v
@@ -214,7 +214,7 @@ theorem asIdealIdentity_2 {m : ℕ} (z : 0 < m) : ∃ e, e ≠ 0 ∧ e ≤ m ^ f
     obtain ⟨I, _, i⟩ := exists_max_ideal_of_mem_nonunits o
     have r : (m : 𝓞 L) ∈ I.comap (Ideal.Quotient.mk _) := Ideal.ker_le_comap _ (Ideal.mk_ker.ge (Ideal.mem_span_singleton_self _))
     let t : valuationSubringInProof L := ⟨_, Ideal.comap_isPrime _ I, fun o => z.ne' (Nat.cast_eq_zero.1 (Ideal.mem_bot.1 (o.le r)))⟩
-    have r := matrixMembershipSubIff (v := t) (Nat.dvd_factorial z aevalEqZero) r
+    have r := matrixMembershipSubIff (v := t) (Nat.dvd_factorial z argumentInProof_447) r
     exact asIdealIff_14.1 (((polynomialMvPolynomial_3 t).map_eq_of_sub_lt (((hs t r).trans_le (m1 t)).trans_eq (x1 t r).symm)).trans (x1 t r)) i
   have e := congrArg Units.val (pow_card_eq_one' (x := σ))
   generalize Nat.card (𝓞 L ⧸ Ideal.span {(m : 𝓞 L)})ˣ = E at e b
@@ -245,7 +245,7 @@ theorem asIdealIdentity_2 {m : ℕ} (z : 0 < m) : ∃ e, e ≠ 0 ∧ e ≤ m ^ f
     exacts [(zModMatrix (k := 1)).2 (by rwa [pow_one, ← q]), idealInProof_6 γ]
   · by_cases q : t ∈ subringMvPolynomial_3 L n
     · rw [map_sub, map_one, i]; exact y2 t q
-    · exact (idealInProof_6 _).trans (oneIdentity_287 (Nat.dvd_factorial z aevalEqZero) q).ge
+    · exact (idealInProof_6 _).trans (oneIdentity_287 (Nat.dvd_factorial z argumentInProof_447) q).ge
 
 open Matrix PureShimura.L IsLocalRing
 theorem valuationEqOne_111 [IsGalois ℚ K] (j : K →+* ℂ) {m : ℕ} (q : p.Prime) {V : ValuationSubring ℂ} (h : V.valuation p < 1)
@@ -278,7 +278,7 @@ theorem valuationEqOne_111 [IsGalois ℚ K] (j : K →+* ℂ) {m : ℕ} (q : p.P
   refine this.symm.trans ?_
   obtain a | a := Int.natAbs_eq_iff.1 a <;> simp [a]
 
-theorem wEqRepr [IsGalois ℚ K] {D : Dt} {c : MatrixMvPolynomialCondition D.n ℝ} {𝔱 : CoeffConstantZeroCondition D.n} {m : ℕ} (factorialBound : matrixInProof_3.ContainsSpecialLinearImpl D c 𝔱) (z : 0 < m)
+theorem wEqRepr [IsGalois ℚ K] {D : Dt} {c : MatrixMvPolynomialCondition D.n ℝ} {𝔱 : CoeffConstantZeroCondition D.n} {m : ℕ} (factorialBound : matrixInProof_3.IsAdaptedMaximalAbelian D c 𝔱) (z : 0 < m)
     (e : Module.Basis (Fin D.n) ℂ (MatrixMvPolynomialCondition D.n ℂ)) (he : ∀ i, (∀ h ∈ integralBound 𝔱, ∃ l : ℂ, ad D.L ℂ h *ᵥ e i = l • e i) ∧ ∀ g : FlipCondition D.n ℂ,
       (∀ x, g * ad D.L ℂ x = ad D.L ℂ (g *ᵥ x) * g) → (∀ h ∈ integralBound 𝔱, g *ᵥ h = h) → ∃ l : ℂ, g *ᵥ e i = l • e i)
     (j : K →+* ℂ) (E : FlipCondition D.n K) (hE : ∀ i, j ∘ E.col i = e i) (y : ℤ)
@@ -320,7 +320,7 @@ theorem wEqRepr [IsGalois ℚ K] {D : Dt} {c : MatrixMvPolynomialCondition D.n �
     exact (submoduleIff (W := ((integralBound 𝔱).restrictScalars ℝ).comap (ofRealAmToLinearMap _))).2 (fun a r => Submodule.subset_span ⟨a, r, rfl⟩) r) h1
   choose k hk using fun i => show ∃ k : ℤ, ad D.L ℂ h *ᵥ e i = (k : ℂ) • e i from ((he i).1 h h1).elim fun l r =>
     (h2 _ l (e.ne_zero i) r).elim fun k x => ⟨k, x ▸ r⟩
-  have hAlgebraMapNeZero_2 : (π : K) ≠ 0 := RingOfIntegers.coe_ne_zero_iff.2 (left_ne_zero_of_mul (oneMemPow.symm.trans_ne (Nat.cast_ne_zero.2 q.ne_zero)))
+  have argumentInProof_406 : (π : K) ≠ 0 := RingOfIntegers.coe_ne_zero_iff.2 (left_ne_zero_of_mul (oneMemPow.symm.trans_ne (Nat.cast_ne_zero.2 q.ne_zero)))
   have cg : ∀ i : ℤ, ∃ s ∈ submoduleInProof_28 K p, (π : K) ^ i = 1 + m * y * s := by
     let T : Submonoid K := ⟨⟨{x | ∃ s ∈ submoduleInProof_28 K p, x = 1 + m * y * s}, fun ⟨s, a, b⟩ ⟨s', a', b'⟩ => ⟨s + s' + m * y * (s * s'),
       add_mem (add_mem a a') (mul_mem (mul_mem (natCast_mem _ m) (intCast_mem _ y)) (mul_mem a a')), by rw [b, b']; ring⟩⟩,
@@ -334,9 +334,9 @@ theorem wEqRepr [IsGalois ℚ K] {D : Dt} {c : MatrixMvPolynomialCondition D.n �
     · exact (zpow_natCast (π : K) i).symm ▸ T.pow_mem ⟨_, a, b⟩ i
     · rw [zpow_negSucc, ← inv_pow]
       refine T.pow_mem ⟨_, neg_mem (mul_mem a (show (π : K)⁻¹ ∈ submoduleInProof_28 K p from ⟨1, ?_⟩)), ?_⟩ _
-      · rw [pow_one, ← map_natCast j0Impl, oneMemPow, map_mul, mul_right_comm, mul_inv_cancel₀ hAlgebraMapNeZero_2, one_mul]
+      · rw [pow_one, ← map_natCast j0Impl, oneMemPow, map_mul, mul_right_comm, mul_inv_cancel₀ argumentInProof_406, one_mul]
         exact γ.isIntegral_coe
-      · linear_combination (-(π : K)⁻¹) * b + mul_inv_cancel₀ hAlgebraMapNeZero_2
+      · linear_combination (-(π : K)⁻¹) * b + mul_inv_cancel₀ argumentInProof_406
   have sg : ∀ ε : ℤ, Ψ (fun i => (π : K) ^ (ε * k i)) ∈ subringMvPolynomial D.L K 𝔱 p m := fun ε => by
     have a : ∀ (x : MatrixMvPolynomialCondition D.n ℂ) (κ : ℤ), ad D.L ℂ h *ᵥ x = (κ : ℂ) • x → (Ψ fun i => (π : K) ^ (ε * k i)).map j *ᵥ x = j π ^ (ε * κ) • x :=
       fun x κ r => (mulEqDiagonal_2 e (p2 _)).2 fun i o => by rw [map_zpow₀, Int.cast_injective ((mulEqDiagonal_2 e hk).1 r i o)]
@@ -344,7 +344,7 @@ theorem wEqRepr [IsGalois ℚ K] {D : Dt} {c : MatrixMvPolynomialCondition D.n �
     refine ⟨AdelicGaloisAction.ExistsEvalEqIffExistsEqMulSelfTheory.mapMatrixInProof j (dFunLikeCongrFun_2 e fun i i' => ?_), fun x r => j.injective.comp_left ((valuationStrictBound j _ _).symm.trans ?_),
       E * diagonal (fun i => y * s i) * E⁻¹, ?_, fun a b => (mul_apply (M := E * _) (N := E⁻¹)).symm ▸ sum_mem fun i _ => ?_⟩
     · rw [a _ (k i + k i') (by rw [arithmeticEqMvPolynomial, hk, hk, matrixMapSmulEq, smul_mulVec, mulVec_smul, Int.cast_add, add_smul]), a _ _ (hk i), a _ _ (hk i'),
-        matrixMapSmulEq, smul_mulVec, mulVec_smul, smul_smul, mul_add, zpow_add₀ ((map_ne_zero j).2 hAlgebraMapNeZero_2)]
+        matrixMapSmulEq, smul_mulVec, mulVec_smul, smul_smul, mul_add, zpow_add₀ ((map_ne_zero j).2 argumentInProof_406)]
     · change _ = j ∘ Rat.castHom K ∘ x
       rw [show j ∘ Rat.castHom K ∘ x = PureShimura.comapIdentity (isAdicCompleteIdeal x) from _root_.funext fun i =>
         (map_ratCast j (x i)).trans (Complex.ofReal_ratCast _).symm, a _ 0 (by
@@ -363,7 +363,7 @@ theorem wEqRepr [IsGalois ℚ K] {D : Dt} {c : MatrixMvPolynomialCondition D.n �
     simp only [Matrix.map_mul, a2, b2Impl, Matrix.map_one _ (map_zero _) (map_one _), ← map_mul, ← Finset.prod_mul_distrib]
     refine prod_mem (S := MonoidHom.mker Ψ) fun g _ => (map_mul Ψ _ _).trans ?_
     rw [← a1, ← b1Impl, ← Matrix.map_mul, ← map_mul, show (_ * _ : Fin D.n → K) = 1 from funext fun i => by
-      simp [mul_inv_cancel₀ (zpow_ne_zero _ hAlgebraMapNeZero_2)], map_one, Matrix.map_one _ (map_zero g) (map_one g)])
+      simp [mul_inv_cancel₀ (zpow_ne_zero _ argumentInProof_406)], map_one, Matrix.map_one _ (map_zero g) (map_one g)])
   have singleInProof_2 := mul_eq_one_comm.1 lieLeNorm
   have hm : ∀ g g' : FlipCondition D.n ℚ, MvPolynomialIsHomogeneousCondition D.L g → (∀ a ∈ 𝔱, g *ᵥ a = a) → g * g' = 1 → D.Hom D g := fun g g' a b i => ⟨a, fun _ =>
     GaloisActionOnPoints.TraceZeroMulVecInjectiveTheory.mvPolynomialIffMatrix (basisFunMatrix (Rat.castHom ℝ) a) ((mulIdentity_4 g g').symm.trans ((congrArg matrixInProof_4 i).trans matrixEqOne)) factorialBound.1.1 (Set.mem_of_eq_of_mem

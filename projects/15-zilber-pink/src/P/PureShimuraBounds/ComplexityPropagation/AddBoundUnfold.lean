@@ -18,7 +18,7 @@ theorem addBound_605 (R : ℕ) : 2 * R + 3 ≤ A 1 R := by
 theorem addBoundUnfold : SubgroupZModSubringCondition := by
   intro D D' R ⟨b, ⟨n1, c1⟩, a1⟩ ⟨_, ⟨n2Impl, c2⟩, a2⟩
   have l := addBound_605 R
-  unfold ContainsSpecialLinearImpl at b
+  unfold IsLarge at b
   have hR : ((R : ℤ)) ≤ ((A 1 R : ℕ) : ℤ) := by exact_mod_cast (by omega : R ≤ A 1 R)
   refine ⟨?_, ⟨?_, ?_⟩, ?_⟩
   · show 65536 ≤ A 1 R

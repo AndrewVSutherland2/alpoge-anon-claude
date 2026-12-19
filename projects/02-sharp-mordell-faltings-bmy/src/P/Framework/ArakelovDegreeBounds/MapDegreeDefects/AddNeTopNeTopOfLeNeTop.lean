@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.EvalDistinctElim
+public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.StepGeneratedClosure
 import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.Bound
 
 @[expose] public section
@@ -93,11 +93,11 @@ theorem SubSupportMonomialCondition.primesENNRealLeX {S : A.M.Sub (ι ⊕ κ)} (
   have := hs'.resolve_left hENNRealAddNeTop
   rw [elimEqAdd_2]
   linarith
-theorem SubSupportMonomialCondition.evalDistinctElim {g : Matrix κ ι ℤ} (hg : Function.Injective g.mulVec) {S : A.M.Sub ι} {β : ℝ}
+theorem SubSupportMonomialCondition.of_rationalImage {g : Matrix κ ι ℤ} (hg : Function.Injective g.mulVec) {S : A.M.Sub ι} {β : ℝ}
     (hab : ∀ k i, g k i ≠ 0 → Real.log |(g k i : ℝ)| ≤ α - β) (h : A.SubSupportMonomialCondition (rationalImage g S) β s) :
     A.SubSupportMonomialCondition S α (s + (A.globalImageDefectENNReal g S).toReal - logRowSupportCost g) := by
   obtain ⟨n, U, a, X, y, hU, hc, hs⟩ := h
-  obtain ⟨X', y', hX, hy, hc'⟩ := hc.evalDistinctElim (a := fun _ => α) hg hab
+  obtain ⟨X', y', hX, hy, hc'⟩ := hc.of_rationalImage (a := fun _ => α) hg hab
   have hcImpl := hc'.reindexImpl (b := Sum.elim (fun _ => α) (Sum.elim (fun _ => β) a)) _ equivIdentity_6
     (by rintro ((i | i) | i) <;> rfl)
   rw [← subEqBot_6, ← elimIdentity_5] at hcImpl

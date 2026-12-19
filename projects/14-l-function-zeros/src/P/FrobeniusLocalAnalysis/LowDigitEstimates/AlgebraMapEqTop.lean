@@ -95,7 +95,7 @@ theorem algebraMapEqTop_2 : ∀ c : ℕ, ∃ c' : ℕ, ∀ E : LocalResolutionDa
     rw [hMulIdentity_492]
     omega
   · refine
-      { logBound := ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.RpowNonnegCondition.unfoldInProof E.w (ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.RpowNonnegCondition.mono E.w hcc E.logBound)
+      { logBound := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.RpowNonnegCondition.unfoldInProof E.w (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.RpowNonnegCondition.mono E.w hcc E.logBound)
           rfl rfl rfl rfl rfl rfl
         naturalInProof_6 := hq.symm
         hLabEqZero := ?_

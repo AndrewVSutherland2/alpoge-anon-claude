@@ -8,9 +8,9 @@ open scoped NNReal
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.PermCondition
+namespace ArtinLSeries.ProductFamilyEstimates.PermCondition
 
-open ZeroFreeHalfPlane ArtinLSeries.FilterExpCondition ArtinLSeries.CutOutInWeightImpl ArtinLSeries.CutOutInWeightImpl.LieSubNormalizerClsData
+open ZeroFreeHalfPlane ArtinLSeries.FilterExpCondition ArtinLSeries.ProductFamilyEstimates ArtinLSeries.ProductFamilyEstimates.LieSubNormalizerClsData
 
 theorem rangeIff_23 {C : ℕ → Prop} [DecidablePred C] (hC : ∀ {m n : ℕ}, m ≤ n → C n → C m) {r : ℕ}
     (hr : ∀ n, C n → n < r) (ν : ℕ) : C ν ↔ ν < ((Finset.range r).filter C).card := by
@@ -35,7 +35,7 @@ theorem rangeIff_23 {C : ℕ → Prop} [DecidablePred C] (hC : ∀ {m n : ℕ}, 
     simp only [Finset.card_range] at this
     omega
 
-theorem idealIffRangeFilter {η β : ℝ} (hβ : β ≤ 4) {r h₀ : ℕ} (x : Fin (artinLSeriesCutOutInWeight β r + 1) × Fin (2 ^ h₀))
+theorem idealIffRangeFilter {η β : ℝ} (hβ : β ≤ 4) {r h₀ : ℕ} (x : Fin (stepCount β r + 1) × Fin (2 ^ h₀))
     (k : ℤ) (ν : ℕ) :
     (((x.2 : ℕ) : ℝ≥0) + 1 ≤ (2 : ℝ≥0) ^ h₀ * idealInProof_3 1 η β r (x.1 : ℕ) ν k) ↔ ν < rangeFilter_13 η β r h₀ x k := by
   unfold rangeFilter_13
@@ -50,11 +50,11 @@ theorem idealIffRangeFilter {η β : ℝ} (hβ : β ≤ 4) {r h₀ : ℕ} (x : F
     exact absurd hn (not_le.mpr (by positivity))
 
 theorem matrixInProof_568 {h η β : ℝ} {r h₀ : ℕ} {Φ : Type} (hh : 0 < h) (hβ : β ≤ 4) (φ : Φ)
-    (i : Fin (r + 1)) (x : ArtinLSeriesCutOutInWeightCarrier_2 β r h₀) :
+    (i : Fin (r + 1)) (x : StepCountCarrier_2 β r h₀) :
     matrixInProof_171 h₀ (matrixInProof_167 (Φ := Φ) (β := β) (r := r) h η) (((φ, i), x.1.1), x.1.2) =
-      matrixInProof_106 r (rangeFilter_12 η β r h₀) (artinLSeriesCutOutInWeight_5 φ i x) := by
+      matrixInProof_106 r (rangeFilter_12 η β r h₀) (revIndex φ i x) := by
   funext j k
-  simp only [matrixInProof_171, matrixInProof_167, matrixInProof_106, MatrixInProof.matrixInProof_42, artinLSeries_10, rangeFilter_12, artinLSeriesCutOutInWeight_5, idealIdentity_31 hh]
+  simp only [matrixInProof_171, matrixInProof_167, matrixInProof_106, MatrixInProof.matrixInProof_42, shiftedProfile, rangeFilter_12, revIndex, idealIdentity_31 hh]
   have hi := i.isLt
   have key := idealIffRangeFilter (η := η) hβ x.1 k ((i : ℕ) + j)
   by_cases hc : ((x.1.2 : ℕ) : ℝ≥0) + 1 ≤ (2 : ℝ≥0) ^ h₀ * idealInProof_3 1 η β r (x.1.1 : ℕ) ((i : ℕ) + j) k
@@ -63,7 +63,7 @@ theorem matrixInProof_568 {h η β : ℝ} {r h₀ : ℕ} {Φ : Type} (hh : 0 < h
   · have hj : ¬j < rangeFilter_13 η β r h₀ x.1 k + (r - i) - r := by intro hj; exact hc (key.2 (by omega))
     simp only [hc, hj, ↓reduceIte]
 
-theorem expCondition_8 {η β : ℝ} {r h₀ : ℕ} {x : Fin (artinLSeriesCutOutInWeight β r + 1) × Fin (2 ^ h₀)} {k : ℤ}
+theorem expCondition_8 {η β : ℝ} {r h₀ : ℕ} {x : Fin (stepCount β r + 1) × Fin (2 ^ h₀)} {k : ℤ}
     (hNeInProof : rangeFilter_13 η β r h₀ x k ≠ 0) : ExpCondition_10 1 η β k := by
   unfold rangeFilter_13 at hNeInProof
   obtain ⟨ν, hν⟩ := Finset.card_pos.mp (Nat.pos_of_ne_zero hNeInProof)
@@ -72,8 +72,8 @@ theorem expCondition_8 {η β : ℝ} {r h₀ : ℕ} {x : Fin (artinLSeriesCutOut
   rw [h0, mul_zero] at hν
   exact absurd hν.2 (not_le.mpr (by positivity))
 
-theorem mulIdentity_308 (r : ℕ) : artinLSeriesCutOutInWeight (1 / 20) r = 1200 * r := by
-  unfold artinLSeriesCutOutInWeight
+theorem mulIdentity_308 (r : ℕ) : stepCount (1 / 20) r = 1200 * r := by
+  unfold stepCount
   rw [show 60 * (r : ℝ) / (1 / 20) = ((1200 * r : ℕ) : ℝ) by push_cast; ring]
   exact Nat.ceil_natCast _
 
@@ -84,7 +84,7 @@ theorem idealBound_19 {η : ℝ} (hη : 0 < η) {r l : ℕ} (hr : 1 ≤ r) (hl :
   have hr' : (1 : ℝ) ≤ r := by exact_mod_cast hr
   have hkkImpl : Real.exp (k * η) ≤ Real.exp ((k + 1) * η) := Real.exp_le_exp.mpr (by nlinarith)
   have hIntegrableGt : ExpCondition_10 1 η (1 / 20) k := by
-    unfold ExpCondition_10 artinLSeriesCutOutInWeight_3 measureUnitAddTorus
+    unfold ExpCondition_10 centerScale measureUnitAddTorus
     constructor <;> norm_num at hk1Impl hk2Impl ⊢ <;> linarith
   have hMulEqNNReal : (ν : ℝ) / r < 1 / 500 := by
     rw [div_lt_iff₀ (by linarith)]; linarith
@@ -93,9 +93,9 @@ theorem idealBound_19 {η : ℝ} (hη : 0 < η) {r l : ℕ} (hr : 1 ≤ r) (hl :
   set b := 1 - (ν : ℝ) / r with hcposInProof_3
   have hb1 : 998 / 1000 ≤ b := by linarith
   have hb2 : b ≤ 1 := by linarith
-  have hR : ((artinLSeriesCutOutInWeight (1 / 20) r : ℕ) : ℝ) = 1200 * r := by rw [mulIdentity_308]; push_cast; ring
-  have hρ : ((artinLSeriesCutOutInWeight_2 (1 / 20) r : ℕ) : ℝ) = 1202 * r := by
-    simp only [artinLSeriesCutOutInWeight_2, mulIdentity_308]; push_cast; ring
+  have hR : ((stepCount (1 / 20) r : ℕ) : ℝ) = 1200 * r := by rw [mulIdentity_308]; push_cast; ring
+  have hρ : ((interpDenominator (1 / 20) r : ℕ) : ℝ) = 1202 * r := by
+    simp only [interpDenominator, mulIdentity_308]; push_cast; ring
   have hθ : cexpInProof_2 (1 / 20) r = (2 - 1 / 20 / 2) * (1200 * r) / (3 * (1202 * r)) := by
     unfold cexpInProof_2; rw [hR, hρ]
   set μ := measureUnitAddTorus 1 η k with finrankExp_4
@@ -108,7 +108,7 @@ theorem idealBound_19 {η : ℝ} (hη : 0 < η) {r l : ℕ} (hr : 1 ≤ r) (hl :
   have hCompletionIdentityEqUnfold : (0 : ℝ) < r := by linarith
   have hvalImpl : (1 : ℝ) / 1400 ≤ maxMin_4 1 (1 / 20) r b (r * b) l μ - cexpInProof_2 (1 / 20) r := by
     rw [hθ]
-    unfold maxMin_4 artinLSeriesCutOutInWeight_3
+    unfold maxMin_4 centerScale
     rw [hR, hρ]
     have differentiableAtInProof_33 := mul_le_mul_of_nonneg_right hG' (by linarith : (0 : ℝ) ≤ 1200 * r / 2 - l)
     have depGt_2 : 998 / 1000 * (r : ℝ) ≤ r * b := by nlinarith
@@ -122,4 +122,4 @@ theorem idealBound_19 {η : ℝ} (hη : 0 < η) {r l : ℕ} (hr : 1 ≤ r) (hl :
   rw [hb, Real.coe_toNNReal _ (by linarith)]
   exact hvalImpl
 
-end ArtinLSeries.CutOutInWeightImpl.PermCondition
+end ArtinLSeries.ProductFamilyEstimates.PermCondition

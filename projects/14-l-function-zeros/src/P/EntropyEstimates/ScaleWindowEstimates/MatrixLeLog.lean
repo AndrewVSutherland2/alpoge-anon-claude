@@ -84,7 +84,7 @@ theorem matrixLeLog_5 : ∃ C₀ : ℕ, ∀ C : ℕ, C₀ ≤ C → ∀ (Θ : �
       (∑ v, coeffGt v * ∑ i : Fin m,
           ArithmeticProofFramework.ContinuousDifferentiableCondition.H (fun ω : E × (Fin κ → Fin (m + 1) → ZMod N) =>
             fun (k : Fin κ) (l : Fin ((i : ℕ) + 1)) =>
-              toSubmoduleAlg v (artinLSeriesFilter (N := N) ω.1.1 ω.2 k) (Fin.castLE (Nat.succ_le_succ i.2.le) l)) ≤
+              toSubmoduleAlg v (residueEncoding (N := N) ω.1.1 ω.2 k) (Fin.castLE (Nat.succ_le_succ i.2.le) l)) ≤
         m * ArithmeticProofFramework.ContinuousDifferentiableCondition.H (fun ω : E × (Fin κ → Fin (m + 1) → ZMod N) => ω) +
           κ * (subringInProof_13 m : ℝ) * gam + m * (Real.log (4 * (((m + 1) * κ : ℕ) : ℝ)) + 4)) := by
   obtain ⟨InrInlCondition, hOneLeMulOfOneLeOfOneLe_13, hreg⟩ := zModGtAdd
@@ -97,7 +97,7 @@ theorem matrixLeLog_5 : ∃ C₀ : ℕ, ∀ C : ℕ, C₀ ≤ C → ∀ (Θ : �
   have hOneStrictBound_3 : (1 : ℝ) ≤ κ := by exact_mod_cast hκ
   have hm1 : (1 : ℝ) ≤ m := by exact_mod_cast hm
   have realInProof_62 : (1 : ℝ) ≤ (κ : ℝ) * m := one_le_mul_of_one_le_of_one_le hOneStrictBound_3 hm1
-  have differentiableOnEqExp := logBound_137 (N := N) (by exact_mod_cast hN1) hcomapImpl hκ hm hΘ realInProof_72 hLe_51 hMBound_6 hLogBound_64
+  have argumentInProof_397 := logBound_137 (N := N) (by exact_mod_cast hN1) hcomapImpl hκ hm hΘ realInProof_72 hLe_51 hMBound_6 hLogBound_64
   have hPowEqMulNonneg_9 : 0 ≤ realInProof_84 := by
     obtain ⟨y, hy⟩ := hNeInProof
     exact (abs_nonneg _).trans (hbdImpl y hy ⟨0, hκ⟩ 0)
@@ -134,13 +134,13 @@ theorem matrixLeLog_5 : ∃ C₀ : ℕ, ∀ C : ℕ, C₀ ≤ C → ∀ (Θ : �
       le_mul_of_one_le_left (by positivity) hN1
     rw [← mul_assoc] at h1
     linarith
-  refine ⟨E, hNeInProof.map, injectiveInProof_149 _, ?_, ?_, hSupportEqFinitePlace, differentiableOnEqExp, hH N⟩
+  refine ⟨E, hNeInProof.map, injectiveInProof_149 _, ?_, ?_, hSupportEqFinitePlace, argumentInProof_397, hH N⟩
   · intro y hy k l
     calc |((y k l : ℤ) : ℝ)| ≤ realInProof_84 := hbdImpl y hy k l
       _ ≤ (N : ℝ) * (C : ℝ) ^ m * ((κ : ℝ) * m) ^ C := hPowEqBy_372
       _ = Real.exp (Real.log ((N : ℝ) * (C : ℝ) ^ m * ((κ : ℝ) * m) ^ C)) :=
           (Real.exp_log (by linarith)).symm
-      _ ≤ Real.exp (Θ ^ 2) := Real.exp_le_exp.mpr differentiableOnEqExp
+      _ ≤ Real.exp (Θ ^ 2) := Real.exp_le_exp.mpr argumentInProof_397
   · intro x α
     have hz := matrixInProof_824 hbdImpl x.1.1 x.1.2 α
     have hv0Impl : (0 : ℝ) ≤ ((x.2 α).val : ℝ) := by positivity

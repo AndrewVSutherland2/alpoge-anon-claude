@@ -66,7 +66,7 @@ private theorem powBoundInProof_850 (n R d : ℕ) :
       _ = _ := hC.symm
 
 theorem lamLog (hP : MatrixEquivCondition_2) : NumberFieldFinrankCondition_31 kappa34 := by
-  intro n R d K _ _ hd L h₁ hL hh T infinitePlaceInProof_42 submoduleZMod_2 hF a b x lam hS
+  intro n R d K _ _ hd L h₁ hL hh T infinitePlaceInProof_42 argumentInProof_439 hF a b x lam hS
   have hLogIdentity_31 : 0 ≤ Real.log |(discr K : ℝ)| := by
     apply Real.log_nonneg
     have : (1 : ℤ) ≤ |discr K| := Int.one_le_abs (NumberField.discr_ne_zero (K := K))
@@ -74,12 +74,12 @@ theorem lamLog (hP : MatrixEquivCondition_2) : NumberFieldFinrankCondition_31 ka
   have hs1 : 1 ≤ logDiscr_5 K h₁ := by unfold logDiscr_5; linarith
   rcases Nat.eq_zero_or_pos n with hn | hn
   · subst hn
-    have hV : infinitePlaceMult_3 (EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 submoduleZMod_2) a b = 0 := by simp [infinitePlaceMult_3]
+    have hV : infinitePlaceMult_3 (EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 argumentInProof_439) a b = 0 := by simp [infinitePlaceMult_3]
     rw [hV]
     simp only [Finset.univ_eq_empty, Finset.prod_empty, Real.log_one, mul_zero, add_zero,
       abs_zero]
     exact mul_nonneg (Nat.cast_nonneg _) (by linarith)
-  have hInfMatrixDistinct : ∀ w, ((EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 submoduleZMod_2).inf w).det ≠ 0 := fun w =>
+  have hInfMatrixDistinct : ∀ w, ((EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 argumentInProof_439).inf w).det ≠ 0 := fun w =>
     ((Matrix.isUnit_iff_isUnit_det _).mp ((Matrix.linearIndependent_rows_iff_isUnit
       (A := Matrix.of fun i j => L (infinitePlaceInProof_42 w i) j)).mp (hF.1 w))).ne_zero
   have hlam := lamPos_3 _ a b x lam hS hInfMatrixDistinct
@@ -93,12 +93,12 @@ theorem lamLog (hP : MatrixEquivCondition_2) : NumberFieldFinrankCondition_31 ka
     refine sum_congr rfl fun v _ => ?_
     rw [Real.log_prod fun i _ => (pow_pos (hNpos v) _).ne']
     exact sum_congr rfl fun i _ => Real.log_pow _ _
-  have hV : infinitePlaceMult_3 (EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 submoduleZMod_2) a b =
+  have hV : infinitePlaceMult_3 (EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 argumentInProof_439) a b =
       (∑ w : InfinitePlace K, (w.mult : ℝ) * ∑ i, b w i) -
         Real.log (∏ v ∈ T, ∏ i, idealAbsNorm_2 v ^ a v i) := by
     rw [hLogIdentity_147]; rfl
-  have hBaseIdentity_5 := infinitePlaceLeFactorial (EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 submoduleZMod_2) a b x lam hS
-  have hRangeOrderOf := oneLeFactorial_2 L h₁ hL hh T infinitePlaceInProof_42 submoduleZMod_2 hF
+  have hBaseIdentity_5 := infinitePlaceLeFactorial (EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 argumentInProof_439) a b x lam hS
+  have hRangeOrderOf := oneLeFactorial_2 L h₁ hL hh T infinitePlaceInProof_42 argumentInProof_439 hF
   rw [hd] at hBaseIdentity_5 hRangeOrderOf
   have hF0 : (0 : ℝ) < n.factorial := by exact_mod_cast Nat.factorial_pos n
   have hProdBound : ∏ v ∈ T, ∏ i, idealAbsNorm_2 v ^ a v i ≤
@@ -107,16 +107,16 @@ theorem lamLog (hP : MatrixEquivCondition_2) : NumberFieldFinrankCondition_31 ka
           (∏ j, lam j) ^ d) := by
     calc ∏ v ∈ T, ∏ i, idealAbsNorm_2 v ^ a v i ≤
           (((n.factorial : ℝ) * Real.exp (n * h₁)) ^ (d * d + d * R ^ n) *
-            ((∏ w : InfinitePlace K, w ((EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 submoduleZMod_2).inf w).det ^ w.mult) *
-              ∏ v ∈ T, v ((EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 submoduleZMod_2).fin v).det)) *
+            ((∏ w : InfinitePlace K, w ((EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 argumentInProof_439).inf w).det ^ w.mult) *
+              ∏ v ∈ T, v ((EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 argumentInProof_439).fin v).det)) *
             ∏ v ∈ T, ∏ i, idealAbsNorm_2 v ^ a v i := le_mul_of_one_le_left hProdPosIdentity_2.le hRangeOrderOf
       _ = ((n.factorial : ℝ) * Real.exp (n * h₁)) ^ (d * d + d * R ^ n) *
-            ((∏ w : InfinitePlace K, w ((EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 submoduleZMod_2).inf w).det ^ w.mult) *
-              (∏ v ∈ T, v ((EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 submoduleZMod_2).fin v).det) *
+            ((∏ w : InfinitePlace K, w ((EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 argumentInProof_439).inf w).det ^ w.mult) *
+              (∏ v ∈ T, v ((EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 argumentInProof_439).fin v).det) *
               ∏ v ∈ T, ∏ i, idealAbsNorm_2 v ^ a v i) := by ring
       _ ≤ _ := mul_le_mul_of_nonneg_left hBaseIdentity_5
             (pow_nonneg (mul_nonneg hF0.le (Real.exp_pos _).le) _)
-  have hByIdentity_46 := lamLeExp_2 hP (EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 submoduleZMod_2) a b x lam hS hInfMatrixDistinct
+  have hByIdentity_46 := lamLeExp_2 hP (EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 argumentInProof_439) a b x lam hS hInfMatrixDistinct
     (fun v _ i j => (hL _ _).1) (fun w i j => (hL _ _).2) hn
   rw [hd] at hByIdentity_46
   set P := ∏ j, lam j with hPdef

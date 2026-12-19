@@ -55,12 +55,12 @@ theorem intCard_2 (int : MvPolynomialTopCondition) : BinaryPolynomialIsAlgClosed
   classical
   obtain ⟨c, int⟩ := int (Fin N ⊕ Fin N) (Fin N ⊕ Fin N)
   refine ⟨(c + 1) * Fintype.card (Fin N ⊕ Fin N), fun T S Φ Ω _ _ _ ξ η E h d n t m al toSubmoduleInProof_2 ⟨l₀, h₀⟩ => ?_⟩
-  have fr : ∀ i, Φ.eNNRealIdentity (mvPolynomialIsHomogeneous_2 η) i = mvPolynomialIsHomogeneous_2 (arithmeticActionImpl Φ η) i * den Φ η := fun i => by
+  have fr : ∀ i, Φ.eNNRealIdentity (mvPolynomialIsHomogeneous_2 η) i = mvPolynomialIsHomogeneous_2 (affineChartMap Φ η) i * den Φ η := fun i => by
     cases i using Fin.cases
     exacts [(one_mul _).symm, (div_mul_cancel₀ _ n).symm]
-  have idealMvPolynomial : range (arithmeticActionImpl Φ η) ⊆ isAlgClosedIsLocalRing (range η) := range_subset_iff.2 fun l => intermediateFieldSubsetClosure
+  have idealMvPolynomial : range (affineChartMap Φ η) ⊆ isAlgClosedIsLocalRing (range η) := range_subset_iff.2 fun l => intermediateFieldSubsetClosure
     (fMembership_7 (a := η) (fun s => subset_adjoin _ _ (mem_range_self s)) (fun _ => Φ) 0 1 l)
-  generalize arithmeticActionImpl Φ η = ζ at t toSubmoduleInProof_2 h₀ fr idealMvPolynomial
+  generalize affineChartMap Φ η = ζ at t toSubmoduleInProof_2 h₀ fr idealMvPolynomial
   obtain ⟨A, -, hA⟩ := (toFinite {A : Set (Fin N) | ¬ range ζ ⊆ isAlgClosedIsLocalRing (range ξ ∪ ζ '' A)}).exists_le_maximal (a := ∅)
     fun k => h₀ (closureIffIsAlgebraic.1 (by simpa using k (mem_range_self l₀)))
   obtain ⟨l, hl⟩ := not_forall.1 (mt range_subset_iff.2 hA.1)

@@ -61,7 +61,7 @@ theorem finish [Nonempty G₁] [Nonempty G] (port : D × Bool ↪ H) (g : G₁ �
   have hfl : ∀ k, fl (port (k, false)) = port (k, true) := fun k => by
     simp [fl, Equiv.Perm.viaEmbedding_apply]
   let pm : H → Equiv.Perm X' := Function.extend (fun k => port (k, false)) π' 1
-  let wittVector_6 : Option (G₁ ⊕ G) → Bool → X → X :=
+  let argumentInProof_524 : Option (G₁ ⊕ G) → Bool → X → X :=
     valuationLtOne_3 fun q => equivPerm_3 ε (q.elim pm fun _ => 1) (q.elim fl g)
   let μ : Option (G₁ ⊕ G) → X' × H → (R → F) → Bd 𝒜.z Λ := fun q p ω =>
     (q.elim (Function.extend (fun k => port (k, false)) (ne · p.1 ω) 0 p.2) (be p.1 ω ⟨p.2, ·⟩),
@@ -81,7 +81,7 @@ theorem finish [Nonempty G₁] [Nonempty G] (port : D × Bool ↪ H) (g : G₁ �
     · exact (sum_congr rfl fun x _ => maxLeMaxRightMap _ (h0 _) _).trans sum_comm
     · exact sum_comm.trans (sum_congr rfl fun _ _ => sum_comm)
   refine ⟨fun k => k.1.elim pm fun _ => 1, fun k => k.1.elim fl g, ?_, one_add_one_eq_two (R := ℝ) ▸
-    hc' 𝒜 X X R Λ wittVector_6 (fun q _ o => μ q (ε.symm o)) K N submoduleInProof_38 (Ψ / (card G₁ * card G)) lab V hV
+    hc' 𝒜 X X R Λ argumentInProof_524 (fun q _ o => μ q (ε.symm o)) K N submoduleInProof_38 (Ψ / (card G₁ * card G)) lab V hV
       (fun q v => injectiveInProof_17 _ q v) ?_ ?_ ?_ hz ?_ ?_⟩
   · rintro ⟨_ | i, -⟩ u
     · rcases cs u with ⟨k, rfl⟩ | hu
@@ -97,14 +97,14 @@ theorem finish [Nonempty G₁] [Nonempty G] (port : D × Bool ↪ H) (g : G₁ �
     · exact hbe x (u, i)
   · refine h.congr fun ω a => propextExactsEq ⟨fun H => ⟨fun k x j => ?_, fun x ⟨v, i⟩ j => ?_⟩,
       fun H q o b j => ?_⟩
-    · simpa [μ, e1, wittVector_6, valuationLtOne_3, pm, hfl] using H none (ε (x, port (k, false))) () j
-    · simpa [μ, wittVector_6, valuationLtOne_3, condInProof] using H (some i) (ε (x, v)) () j
+    · simpa [μ, e1, argumentInProof_524, valuationLtOne_3, pm, hfl] using H none (ε (x, port (k, false))) () j
+    · simpa [μ, argumentInProof_524, valuationLtOne_3, condInProof] using H (some i) (ε (x, v)) () j
     · obtain ⟨⟨x, u⟩, rfl⟩ := ε.surjective o
       rcases q with _ | i
       · rcases cs u with ⟨k, rfl⟩ | hu
-        · simpa [μ, e1, wittVector_6, valuationLtOne_3, pm, hfl] using H.1 k x j
+        · simpa [μ, e1, argumentInProof_524, valuationLtOne_3, pm, hfl] using H.1 k x j
         · simp [μ, hu]
-      · simpa [μ, wittVector_6, valuationLtOne_3, condInProof] using H.2 x (u, i) j
+      · simpa [μ, argumentInProof_524, valuationLtOne_3, condInProof] using H.2 x (u, i) j
   · intro q _ o ω
     generalize ε.symm o = p; obtain ⟨x, u⟩ := p
     rcases q with _ | i

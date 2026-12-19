@@ -20,11 +20,11 @@ theorem analyticAtSubmodule (j : Bool) (v : submoduleInProof_9 (subgroupEquiv g 
   simp only [tj, sym, submatrix_apply, of_apply]
   split_ifs
   all_goals exact (ContinuousLinearMap.proj (R := ℂ) (φ := fun _ : SequenceOfBlowupsCondition.matrixInProof_34 (subgroupEquiv g r) => ℂ) _).analyticAt v
-theorem analyticAtGt_49 (b1Impl : B1Impl) (j : Bool) {v : submoduleInProof_9 (subgroupEquiv g r)} (h : tj j v ∈ detEqUniv g r) (y : idealMvPowerSeries_2 (g + r) → ℚ) :
+theorem analyticAtGt_49 (b1Impl : B1Impl) (j : Bool) {v : submoduleInProof_9 (subgroupEquiv g r)} (h : tj j v ∈ upperLeftSiegelDomain g r) (y : idealMvPowerSeries_2 (g + r) → ℚ) :
     AnalyticAt ℂ (fun v => linearIndependentEqInl (tj j v) y) v :=
   AnalyticAt.comp (g := fun T' : Fin (g + r) → Fin (g + r) → ℂ => linearIndependentEqInl (Matrix.of T') y)
     (f := fun v a b => tj j v a b) (((b1Impl g r).1 _ h).2.2.1 y) (analyticAtSubmodule j v)
-theorem analyticAtGt_17 (b1Impl : B1Impl) (j : Bool) {v : submoduleInProof_9 (subgroupEquiv g r)} (h : tj j v ∈ detEqUniv g r) {c₀ : toLexInProof g M}
+theorem analyticAtGt_17 (b1Impl : B1Impl) (j : Bool) {v : submoduleInProof_9 (subgroupEquiv g r)} (h : tj j v ∈ upperLeftSiegelDomain g r) {c₀ : toLexInProof g M}
     (h0 : OptimalSubvarieties.co M (tj j v) (none, c₀) ≠ 0) (L : ℕ) (a : LtImpl (g + r)) : AnalyticAt ℂ (fun v => mulNotMemNonunits L c₀ (tj j v) a) v :=
   (analyticAtGt_49 b1Impl j h _).div (analyticAtGt_49 b1Impl j h _) h0
 theorem inrLeMul_2 {L : ℕ} {a : LtImpl (g + r)} (h : submoduleInProof_39 L a) : ∑ j, |a (.inr (Fin.natAdd g j))| ≤ 4 * L * r := by
@@ -65,7 +65,7 @@ section
 variable {𝕃 : Type} [Field 𝕃] [CharZero 𝕃] {I : submoduleSubmoduleZMod g r M m} {c₀ : toLexInProof g M} {T : Fin (n + 1) → 𝕃} {ξ : Fin m → 𝕃}
   {c Y : ℕ} {MatrixCenDecData : MvPolynomial (Fin (n + 1)) ℤ} {𝒮 : Set (TM g r n m)} {Γ : Subgroup (submoduleAddSubmonoid (subgroupEquiv g r))}
   {ρ : Bool → Γ →* submoduleAddSubmonoid (g + r)} {p : TM g r n m} {C' X Z N : ℕ} {t : ExpCondition_3 g r M} {S : Fin m → ℂ} {ev : subringInProof_12 T →+* ℂ}
-theorem condDistinct (C : CastCharZeroIntegerData I c₀ T ξ c Y MatrixCenDecData 𝒮 Γ ρ) (j : Bool) (hp : p ∈ 𝒮) : tj j p.2.1 ∈ detEqUniv g r ∧
+theorem condDistinct (C : CastCharZeroIntegerData I c₀ T ξ c Y MatrixCenDecData 𝒮 Γ ρ) (j : Bool) (hp : p ∈ 𝒮) : tj j p.2.1 ∈ upperLeftSiegelDomain g r ∧
     OptimalSubvarieties.co M (tj j p.2.1) (none, c₀) ≠ 0 ∧
       ∀ k, p.2.2 (cond j (I.u' k) (I.u k)) = F.totalDegreeEqAeval (OptimalSubvarieties.co M) (none, c₀) (tj j p.2.1) k := by
   obtain ⟨a1, a2, a3, a4Impl, -, ackBound_3⟩ := (C.pts p hp).1
@@ -120,20 +120,20 @@ theorem powMemSubring_2 (hi : ValuationSubringValueGroupCondition) (lw : Lw g M)
     exacts [(valuationEqOne_85 (le _) (fun _ => le _) ty.2.1 hc).ge, (valuationEqOne_85 (le _) (fun _ => le _) ty.2.2.1 hc).ge]
   · obtain ⟨-, oneMemPow, powBoundInProof, -, oneBound, -, mulBoundInProof_4, ⟨U, u1, primrecGtUnpair⟩, -⟩ := ty
     obtain ⟨Q, -, hQ⟩ := D.div
-    have finsuppStrictBound : 0 < O.valuation (p.1 none) ^ X := pow_pos (zero_lt_iff.2 ((map_ne_zero _).2 (valueNeZero_104 C hp))) _
+    have argumentInProof_399 : 0 < O.valuation (p.1 none) ^ X := pow_pos (zero_lt_iff.2 ((map_ne_zero _).2 (valueNeZero_104 C hp))) _
     have wz : O.valuation (p.1 none) ≤ O.valuation (p.2.2 I.z) := by
       rw [natDegreeBound Q hQ, map_mul]
       exact mul_le_of_le_one_right' ((O.valuation_le_one_iff _).2 (IntegralClosureBounds.aevalMemAdjoin O mem Q))
-    have := key _ ((one_le_inv₀ finsuppStrictBound).2 (pow_le_one' w1Impl X)) ⟨U, u1, fun c hc => by
+    have := key _ ((one_le_inv₀ argumentInProof_399).2 (pow_le_one' w1Impl X)) ⟨U, u1, fun c hc => by
       have hc' := mulBoundInProof_4 c (Finset.disjoint_left.1 primrecGtUnpair hc)
       have e1 : p.2.2 (cond j (I.u' c) (I.u c)) = p.2.2 (I.u c) := by cases j; exacts [rfl, oneBound c]
       have e2 := congrArg O.valuation hc'.1
       rw [map_pow, map_mul, map_pow, SiegelModularVarieties.GaloisOrbitLemmas.R.isUnitIdentity (le _) (le _) hc'.2, mul_one] at e2
-      rw [le_inv_mul_iff₀ finsuppStrictBound, mul_one, ← p3Impl, e1]
+      rw [le_inv_mul_iff₀ argumentInProof_399, mul_one, ← p3Impl, e1]
       calc _ ≤ O.valuation (p.2.2 I.z) ^ X := pow_le_pow_left' wz X
         _ ≤ O.valuation (p.2.2 I.z) ^ o c := pow_le_pow_right_of_le_one' (le _) (powBoundInProof c)
         _ ≤ _ := e2 ▸ (pow_le_pow_right_of_le_one' (le _) oneMemPow).trans_eq (pow_one _)⟩
     refine (mul_le_mul' (pow_le_pow_right_of_le_one' w1Impl (hE.resolve_left (by simp))) this).trans_eq ?_
-    rw [pow_mul, ← mul_pow, mul_inv_cancel₀ finsuppStrictBound.ne', one_pow]
+    rw [pow_mul, ← mul_pow, mul_inv_cancel₀ argumentInProof_399.ne', one_pow]
 end
 end OptimalSubvarieties.ThetaGaloisOrbits.subgroupInProof_6

@@ -1,22 +1,22 @@
 import P.SiegelModularVarieties.TangentSpaceHeights.SymCond
 import P.SiegelModularVarieties.ProductLieSubalgebras.ToCFinSumFinEquiv
-import P.SiegelModularVarieties.TangentSpaceHeights.ArtinLSeries
+import P.SiegelModularVarieties.TangentSpaceHeights.TangentArcHeightSteps
 set_option autoImplicit false
 noncomputable section
 namespace MixedSiegelBounds.ThetaHeightBounds
 open Matrix Complex Filter Topology SiegelModularVarieties OptimalSubvarieties
 open SiegelModularVarieties.SequenceOfBlowupsCondition (submoduleInProof_9 sym isTranscendenceBasisEqTrdeg)
 open MvPolynomial (X aeval rename)
-open SiegelOptimalBounds (ContainsSpecialLinearImpl E)
+open SiegelOptimalBounds (IsLarge E)
 open OptimalSubvarieties.ThetaGaloisOrbits (symIdentity_12 distBoundIdentity_6 distBoundMembership)
 open OptimalSubvarieties.ThetaGaloisOrbits.AffineHeightSubfieldCondition
 
-theorem subringFactorialDvdFactorial (l2Impl : TendstoFilterCondition) (j2Impl : SequenceOfBlowupsCondition.NumberFieldIsCMCondition) (withReducibleInProof_5 : SequenceOfBlowupsCondition.SubmoduleSubalgebraSubringCondition) (hValuationSubringGtPowerSeries : SequenceOfBlowupsCondition.IdealCondition) (ci : SequenceOfBlowupsCondition.AnalyticAtInjectiveCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (b1Impl : B1Impl) (submoduleInProof_8 : MBImpl)
+theorem subringFactorialDvdFactorial (l2Impl : TendstoFilterCondition) (j2Impl : SequenceOfBlowupsCondition.NumberFieldIsCMCondition) (withReducibleInProof_5 : SequenceOfBlowupsCondition.SubmoduleSubalgebraSubringCondition) (hValuationSubringGtPowerSeries : SequenceOfBlowupsCondition.IdealCondition) (ci : SequenceOfBlowupsCondition.AnalyticAtInjectiveCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (b1Impl : B1Impl) (argumentInProof_510 : MBImpl)
     (good : SubringSubCondition_2) (cutExistsInjective : SubringMvPolynomialCondition_2) : SubringNumberFieldCondition_7 := by
   rintro g M lv r R finiteTypeEqSpec T₀ hT₀ c₀ hNeInProof v ⟨y, y1Impl, y0Impl, y2, hRLeY⟩
   have hMonoIdentity_36 : subringInProof 6 g M := ⟨lv.1, (Nat.factorial_dvd_factorial (SiegelOptimalBounds.monotoneNatOfLeSuccXBoundLe (by norm_num) _)).trans lv.2⟩
   have valuationLtOne := (good g M hMonoIdentity_36).good
-  have b := submoduleInProof_8 g r M _ _ valuationLtOne
+  have b := argumentInProof_510 g r M _ _ valuationLtOne
   have U := MonoidSymTheory.aevalIdentity l2Impl j2Impl hValuationSubringGtPowerSeries prodEqMul maxLeMaxRightMap b1Impl b
   obtain ⟨𝓔, E1Impl, E2⟩ := cutExistsInjective g M hMonoIdentity_36 r R finiteTypeEqSpec (none, c₀ none)
   have one : 1 ≤ E 10 R := SiegelOptimalBounds.cardLeMinpoly 10 ((SiegelOptimalBounds.cardLeMinpoly 95 lv.1).trans finiteTypeEqSpec.1)
@@ -26,8 +26,8 @@ theorem subringFactorialDvdFactorial (l2Impl : TendstoFilterCondition) (j2Impl :
   clear lv hMonoIdentity_36 finiteTypeEqSpec
   obtain ⟨S, s1, s2⟩ := isSymmIdentity (fun o => log (OptimalSubvarieties.co M T₀ (none, c₀ none) / OptimalSubvarieties.co M T₀ (o, c₀ o)) / (2 * Real.pi * I))
     (by rw [div_self (hNeInProof none), log_one, zero_div])
-  obtain ⟨T, eT⟩ : ∃ T, T = T₀ + distBound_6 g S := ⟨_, rfl⟩
-  have hT : T ∈ detEqUniv g r := eT ▸ distBoundMembership hT₀ s1
+  obtain ⟨T, eT⟩ : ∃ T, T = T₀ + lowerRightBlock g S := ⟨_, rfl⟩
+  have hT : T ∈ upperLeftSiegelDomain g r := eT ▸ distBoundMembership hT₀ s1
   have aevalIff_5 : rankLeMinpoly T = rankLeMinpoly T₀ := eT ▸ distBoundIdentity_6 _ _
   have sqrtInProof_5 : ∀ o, valueNonpos T o = valueNonpos T₀ o := fun o => congrArg (· *ᵥ comapIffValuation_3 o) (by rw [eT]; ext i j; simp [zzImpl])
   have gam_2 : ∀ p : elimAddCases g r M, OptimalSubvarieties.co M T p = y 0 p * OptimalSubvarieties.co M T₀ (none, c₀ none) := fun ⟨o, c⟩ => by
@@ -41,7 +41,7 @@ theorem subringFactorialDvdFactorial (l2Impl : TendstoFilterCondition) (j2Impl :
   have n0 := n1 none
   have ye : ∀ k, y 0 k = OptimalSubvarieties.co M T k / OptimalSubvarieties.co M T (none, c₀ none) := fun k => by
     rw [gam_2, gam_2, u0, one_mul, mul_div_cancel_right₀ _ (hNeInProof none)]
-  have coeffEqSupport : ∀ p c, y 0 p = matrixIdentity_3 M (c₀ none) (rankLeMinpoly T₀) c → v p = 0 := fun p c e =>
+  have argumentInProof_455 : ∀ p c, y 0 p = matrixIdentity_3 M (c₀ none) (rankLeMinpoly T₀) c → v p = 0 := fun p c e =>
     (hasDerivAt_pi.1 y2 p).unique ((hasDerivAt_const _ (matrixIdentity_3 M (c₀ none) (rankLeMinpoly T₀) c)).congr_of_eventuallyEq
       ((hRLeY (X (.inr p) - X (.inl (some c))) ((subringInProof_67 _ _).mono one) (by rw [← y0Impl]; simpa [sub_eq_zero] using e)).mono
         fun s h => by simpa [sub_eq_zero] using h))
@@ -49,9 +49,9 @@ theorem subringFactorialDvdFactorial (l2Impl : TendstoFilterCondition) (j2Impl :
     rw [y0Impl, matrixIdentity_3, ← spanBoundIdentity hT₀.1, ← spanBoundIdentity hT₀.1]
   rw [← y0Impl] at hRLeY
   have hTMembership : sym (isTranscendenceBasisEqTrdeg T) = T := InrInlCondition.symIdentity_2 hT.1
-  have v0 : isTranscendenceBasisEqTrdeg T ∈ {v : submoduleInProof_9 (g + r) | sym v ∈ detEqUniv g r} := show sym _ ∈ detEqUniv g r by rwa [hTMembership]
+  have v0 : isTranscendenceBasisEqTrdeg T ∈ {v : submoduleInProof_9 (g + r) | sym v ∈ upperLeftSiegelDomain g r} := show sym _ ∈ upperLeftSiegelDomain g r by rwa [hTMembership]
   have xa := analyticAt_pi_iff.1 y1Impl
-  have on : MonoidSymTheory.subringInProof_3 {v : submoduleInProof_9 (g + r) | sym v ∈ detEqUniv g r} (fun v => OptimalSubvarieties.co M (sym v)) (none, c₀ none) (isTranscendenceBasisEqTrdeg T) (y 0) :=
+  have on : MonoidSymTheory.subringInProof_3 {v : submoduleInProof_9 (g + r) | sym v ∈ upperLeftSiegelDomain g r} (fun v => OptimalSubvarieties.co M (sym v)) (none, c₀ none) (isTranscendenceBasisEqTrdeg T) (y 0) :=
     ⟨v0, by simpa only [hTMembership] using n0, funext fun k => by simp only [F.totalDegreeEqAeval, hTMembership, ye]⟩
   obtain ⟨ψ, natAddIdentity, natAddIdentity_2, natAddEqAppend⟩ := U.lift ci withReducibleInProof_5 on
   have castAddEqEval : ψ (y 0) = isTranscendenceBasisEqTrdeg T := on.2.2 ▸ natAddIdentity_2.self_of_nhds
@@ -71,12 +71,12 @@ theorem subringFactorialDvdFactorial (l2Impl : TendstoFilterCondition) (j2Impl :
   have aevalNeEval : ∀ᶠ s in 𝓝 0, ∀ f ∈ 𝓔, aeval (fun o : Option (elimAddCases g r M) => o.elim (ThetaGaloisOrbits.mvPolynomialInProof_7 M) (y s)) f = 0 :=
     𝓔.eventually_all.2 fun f hf => (hRLeY _ (subringInProof_5.mono (submoduleRename (E1Impl f hf).1 _) two)
       (by rw [finrankIdentity_2, funext ye]; exact (E1Impl f hf).2 T hT n0)).mono fun s h => (finrankIdentity_2 _ f).symm.trans h
-  have natDegreeEqQ : ∀ᶠ s in 𝓝 0, MonoidSymTheory.subringInProof_3 {v : submoduleInProof_9 (g + r) | sym v ∈ detEqUniv g r} (fun v => OptimalSubvarieties.co M (sym v)) (none, c₀ none)
+  have natDegreeEqQ : ∀ᶠ s in 𝓝 0, MonoidSymTheory.subringInProof_3 {v : submoduleInProof_9 (g + r) | sym v ∈ upperLeftSiegelDomain g r} (fun v => OptimalSubvarieties.co M (sym v)) (none, c₀ none)
       (ψ (y s)) (y s) := by
     filter_upwards [off, aevalNeEval, y1Impl.continuousAt.eventually natAddEqAppend] with s s1 s2 s4Impl
     obtain ⟨τ, t1, t2, t3Impl⟩ := E2 (y s) s2 s1
     have := InrInlCondition.symIdentity_2 t1.1
-    exact s4Impl ⟨isTranscendenceBasisEqTrdeg τ, show sym _ ∈ detEqUniv g r by rwa [this], by simpa only [this] using t2,
+    exact s4Impl ⟨isTranscendenceBasisEqTrdeg τ, show sym _ ∈ upperLeftSiegelDomain g r by rwa [this], by simpa only [this] using t2,
       funext fun k => by simpa only [F.totalDegreeEqAeval, this] using congrFun t3Impl k⟩
   obtain ⟨w, hw⟩ : ∃ w, HasDerivAt (fun s => ψ (y s)) w 0 := ⟨_, (natAddIdentity.comp y1Impl).differentiableAt.hasDerivAt⟩
   have ln : HasDerivAt (fun s : ℂ => isTranscendenceBasisEqTrdeg T + s • w) w 0 := by
@@ -99,7 +99,7 @@ theorem subringFactorialDvdFactorial (l2Impl : TendstoFilterCondition) (j2Impl :
   have t0 : rankLeMinpoly (sym w : Pt (g + r)) = 0 := by
     refine valuationLtOne.base.imm (rankLeMinpoly T) hT.2 _ (D / OptimalSubvarieties.co M T (none, c₀ none)) ((symIdentity_12 w).submatrix _) fun i => ?_
     have a1 := (main (none, i)).fun_mul d0
-    rw [coeffEqSupport _ _ (cn i), zero_mul, zero_add, zero_smul, add_zero] at a1
+    rw [argumentInProof_455 _ _ (cn i), zero_mul, zero_add, zero_smul, add_zero] at a1
     rw [← spanBoundIdentity hT.1, div_mul_comm]
     refine HasDerivAt.deriv (a1.congr_of_eventuallyEq ?_)
     filter_upwards [d1] with s s2
@@ -107,7 +107,7 @@ theorem subringFactorialDvdFactorial (l2Impl : TendstoFilterCondition) (j2Impl :
     rfl
   refine ⟨sym w, symIdentity_12 w, t0, fun ⟨o, c⟩ => ?_⟩
   have a1 := (main (o, c)).fun_div (main (o, c₀ o)) (by simpa using ⟨n1 o, n0⟩)
-  rw [coeffEqSupport (o, c₀ o) _ ((u0 o).trans ((u0 none).symm.trans (cn _))), zero_smul, add_zero, ← ye (o, c₀ o), u0, mul_zero,
+  rw [argumentInProof_455 (o, c₀ o) _ ((u0 o).trans ((u0 none).symm.trans (cn _))), zero_smul, add_zero, ← ye (o, c₀ o), u0, mul_zero,
     sub_zero, mul_one, one_pow, div_one] at a1
   have a2 := hasDerivAtGtAdd (τ := rankLeMinpoly T) hT.2 (valueNonpos T o) (valueNonpos (sym w) o) (s := 0) (c₁ := c₀ o) (by
     rw [zero_smul, add_zero]; exact left_ne_zero_of_mul (addIdentity_11 (M := M) hT.1 o _ ▸ n1 o)) c

@@ -15,8 +15,8 @@ open ArithmeticProofFramework.ZerosVariant
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.HcposHceilTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.HcposHceilTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -246,4 +246,4 @@ theorem logLePrim (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (hP : Ne
     linarith
   · exact div_le_div_of_nonneg_right (pow_le_pow_right₀ hL1Impl (by omega)) (by linarith)
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.HcposHceilTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.HcposHceilTheory

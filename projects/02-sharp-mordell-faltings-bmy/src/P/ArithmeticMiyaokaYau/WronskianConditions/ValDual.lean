@@ -7,7 +7,7 @@ open FunctionFieldCurves
 theorem valDual (h1 : SpanConditionPointsCondition_6) (h2 : SpanConditionPointsCondition) (h3 : SpanConditionPointsCondition_4) (h4 : SpanConditionPointsCondition_2) (h5 : SpanConditionPointsCondition_5) (h6Impl : ValuationConditionCondition_2)
     (h7 : SpanConditionPointsCondition_3) (h8Impl : SpanCondition_3) (h9Impl : PointsCondition_2) (h10Impl : ArithmeticLocCondition_3) (h11Impl : GenConditionCondition) (h12 : GenConditionCondition_7)
     (h13 : GenConditionCondition_2) (depCondition_6 : GenConditionCondition_5) (depInProof_131 : GenConditionCondition_4) (expInProof_148 : GenConditionCondition_3) (depInProof_132 : GenConditionCondition_6) (memComplSingletonIff_4 : IsAlgClosedToNatCondition)
-    (memComplSingletonIff_6 : ArithmeticConditionCondition_40) (memComplSingletonIff : ArithmeticConditionCondition_46) (h21 : ArithmeticConditionCondition_63) (memComplSingletonIff_2 : ArithmeticCondition_41) (h23 : ArithmeticLocCondition_11)
+    (memComplSingletonIff_6 : ArithmeticConditionCondition_40) (argumentInProof_436 : ArithmeticConditionCondition_46) (h21 : ArithmeticConditionCondition_63) (memComplSingletonIff_2 : ArithmeticCondition_41) (h23 : ArithmeticLocCondition_11)
     (zModCastHom_3 : ArithmeticLocCondition_8) (memComplSingletonIff_5 : ArithmeticLocCondition_6) (memComplSingletonIff_7 : LiftConditionCondition_13) (memComplSingletonIff_3 : LiftConditionCondition_15) (pointsInProof_14 : LiftConditionCondition_16) (pointsInProof_17 : FamQuantitativeCondition)
     (hPowBound_74 : LiftCondition_51) (h31 : SpanFinrankConditionCondition_2) (h32 : FactorialConditionMonicCondition) (famCondition_2 : FinrankConditionSpanCondition) (ltTransPolynomialIdentityLt : FinrankConditionCutOutInWeight_3) (dualCondition_5 : SpanFinrankConditionCondition)
     (pointsInProof_13 : ArithmeticLocCondition_5) (pointsInProof_16 : ArithmeticLocCondition_4) (coreCondition_54 : ArithmeticLocCondition_9) (pointsInProof_15 : ArithmeticLocCondition_12) (hOrderBound : SubmoduleCoreCondition)
@@ -32,7 +32,7 @@ theorem valDual (h1 : SpanConditionPointsCondition_6) (h2 : SpanConditionPointsC
   have derivationInProof_25 : ValuationValuationSubringIsLocalData := depInProof_132 T hLocSkelIdentity_2 hLocSkelIdentity hGenConditionEqModelSkel
   have exact : ValuationSubringMvPolynomial := memComplSingletonIff_4 T vecMulDiagonalMulOneDiv ideal mean derivationInProof_25
   have hLocSkelIdentity_3 : RangeBoundEtaleCoordinatesCondition := memComplSingletonIff_6 T
-  have hTwoOutIdentity : EtaleCoordinatesTopCondition := memComplSingletonIff T.loc.skel
+  have hTwoOutIdentity : EtaleCoordinatesTopCondition := argumentInProof_436 T.loc.skel
   have hDropOutIdentity : EtaleCoordinatesCondition_10 := h21 T hTwoOutIdentity
   have short : ElimExpCondition := memComplSingletonIff_2 T hLocSkelIdentity_3 hDropOutIdentity
   have hIdealIdentity_31 : CutOutInWeightGenCondition_2 := h23 T ideal mean

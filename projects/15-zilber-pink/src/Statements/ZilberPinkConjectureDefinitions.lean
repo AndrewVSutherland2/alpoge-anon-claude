@@ -1,6 +1,6 @@
 import Statements.ZilberPinkConjecture
 import P.PureShimuraBounds.PolydiscPointCounting.RelativeForm
-import P.MixedShimuraVarieties.CutOutByForms.CutOutInWeight
+import P.MixedShimuraVarieties.CutOutByForms.HeightAtMost
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -26,10 +26,10 @@ theorem toDEqD_2 (D : ZilberPinkConjecture.MixedShimura.Datum n) : zilberPinkCon
 section pure
 variable (L : ZilberPinkConjecture.PureShimura.LieLattice n) (J₀ : Fin n → ℝ) (Γ : Subgroup (GL (Fin n) ℤ))
 
-theorem pts : ZilberPinkConjecture.PureShimura.periodPoints L = PureShimura.pts (toL L) := rfl
+theorem pts : ZilberPinkConjecture.PureShimura.periodPoints L = PureShimura.periodPoints (toL L) := rfl
 theorem dom : ZilberPinkConjecture.PureShimura.hermitianDomain L J₀ = PureShimura.hermitianDomain (toL L) J₀ := rfl
 theorem zilberPinkConjectureEqToL : ZilberPinkConjecture.PureShimura.complexDimension L J₀ = PureShimura.complexDimension (toL L) J₀ := rfl
-theorem zilberPinkConjectureEqToL_2 : ZilberPinkConjecture.PureShimura.Arithmetic L J₀ Γ = PureShimura.DimCondition (toL L) J₀ Γ := rfl
+theorem zilberPinkConjectureEqToL_2 : ZilberPinkConjecture.PureShimura.Arithmetic L J₀ Γ = PureShimura.Arithmetic (toL L) J₀ Γ := rfl
 theorem formallySmoothIsLocalRing : ZilberPinkConjecture.PureShimura.Special L J₀ Γ = PureShimura.Special (toL L) J₀ Γ := rfl
 theorem zilberPinkConjectureEqIsForm_2 : ZilberPinkConjecture.PureShimura.IsForm L J₀ Γ = PureShimura.IsForm (toL L) J₀ Γ :=
   funext fun _ => funext fun _ => propext
@@ -122,13 +122,13 @@ theorem zilberPinkConjectureEqClosed : @ZilberPinkConjecture.OptimalSubvarieties
 theorem zilberPinkConjectureIdentity : @ZilberPinkConjecture.OptimalSubvarieties.Optimal = @OptimalSubvarieties.Optimal := rfl
 theorem zilberPinkConjectureIdentity_2 : @ZilberPinkConjecture.OptimalSubvarieties.ZilberPinkHolds = @OptimalSubvarieties.ZilberPinkHolds := rfl
 
-section detEqUniv
+section Auxiliary
 variable (D : ZilberPinkConjecture.MixedShimura.Datum n) (μ₀ : Fin n → ℂ) (Γ : Subgroup (GL (Fin n) ℤ))
 
-theorem zilberPinkConjectureEqPts : ZilberPinkConjecture.MixedShimura.periodPoints D = MixedShimura.pts (toD D) := rfl
+theorem zilberPinkConjectureEqPts : ZilberPinkConjecture.MixedShimura.periodPoints D = MixedShimura.periodPoints (toD D) := rfl
 theorem zilberPinkConjectureEqToD : ZilberPinkConjecture.MixedShimura.hermitianDomain D μ₀ = MixedShimura.hermitianDomain (toD D) μ₀ := rfl
 theorem zilberPinkConjectureEqToD_2 : ZilberPinkConjecture.MixedShimura.complexDimension D μ₀ = MixedShimura.complexDimension (toD D) μ₀ := rfl
-theorem zilberPinkConjectureEqToD_6 : ZilberPinkConjecture.MixedShimura.Arithmetic D μ₀ Γ = MixedShimura.DimCondition (toD D) μ₀ Γ := rfl
+theorem zilberPinkConjectureEqToD_6 : ZilberPinkConjecture.MixedShimura.Arithmetic D μ₀ Γ = MixedShimura.Arithmetic (toD D) μ₀ Γ := rfl
 theorem zilberPinkConjectureEqToD_5 : ZilberPinkConjecture.MixedShimura.Special D μ₀ Γ = MixedShimura.Special (toD D) μ₀ Γ := rfl
 theorem zilberPinkConjectureEqIsForm : ZilberPinkConjecture.MixedShimura.IsForm D μ₀ Γ = MixedShimura.IsForm (toD D) μ₀ Γ :=
   funext fun _ => funext fun _ => funext fun _ => propext
@@ -177,7 +177,7 @@ theorem zilberPinkConjectureEqToD_4 :
   rewrite [zilberPinkConjectureEqForms D μ₀ Γ, zilberPinkConjectureEqToD_5 D μ₀ Γ, zilberPinkConjectureEqToD D μ₀, zilberPinkConjectureEqToD_2 D μ₀, zilberPinkConjectureIdentity_2]
   exact rfl
 
-end detEqUniv
+end Auxiliary
 
 theorem zilberPinkConjectureIff : ZilberPinkConjecture.PureShimura.ZilberPink ↔ PureShimura.ZilberPink :=
   ⟨fun h n L J₀ Γ a b => (zilberPinkConjecturePureShimura_2 (zilberPinkConjecturePureShimura L) J₀ Γ).mp (h n (zilberPinkConjecturePureShimura L) J₀ Γ a b),

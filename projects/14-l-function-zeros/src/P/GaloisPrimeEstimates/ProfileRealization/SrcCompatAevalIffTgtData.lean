@@ -7,7 +7,7 @@ public import P.ResidueConePoints.PrimewiseSpans.SrcCompatAevalIffTgtData
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 namespace PairMemDomUpperData
@@ -49,4 +49,4 @@ end Family
 
 end PairMemDomUpperData
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

@@ -6,7 +6,7 @@ public import P.GaloisGeometryBaseChange.MatrixMoveHeightBounds.ToFunInvFun
 public import P.GaloisGeometryBaseChange.MatrixMoveHeightBounds.LogBound
 public import P.GaloisGeometryBaseChange.MatrixMoveHeightBounds.ELeMatrix
 public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.MatrixMatrix
-public import P.Framework.SubmoduleSystems.MeasuredSystems.ComapSubmodule2
+public import P.Framework.SubmoduleSystems.MeasuredSystems.ActionCompHom
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.SupportMonomialEq
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.SaturatedHull
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.IsUnitGtElim

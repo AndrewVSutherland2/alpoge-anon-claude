@@ -73,8 +73,8 @@ theorem mulIdentity_519 (l : submoduleInProof_12 ψ k P) (j : Fin a.m) (hx : x �
   have b := mulEqArithmeticAction (MonodromyFramework.AlgImpl.canonicalHeightsMulNonneg (pow_mem g1 P))
   rw [val, e, trdegIdentity comapIdentityConnectedComponentIn hx b.1 (b.2.2 x hx), l γ g1 x hx, mul_div_cancel_left₀ _ (pow_ne_zero _ ((cn D).1 _ b.1 x hx _ (b.2.2 x hx)).1)]
 variable (c : MatrixIsOpenConvexIsConnectedData D) (P0 : 0 < P) {k' : ℕ} {f g : MatrixMvPolynomialCondition D.n ℝ → ℂ} (hψ : D.OpensDifferentiableAtToMulData ψ) (hf : f ∈ D.castGtDet) (hg : g ∈ D.castGtDet) (submoduleInProof_684 : submoduleInProof_12 ψ k P)
-  (natDegreeEqQ : submoduleInProof_12 f (k + k') P) (logLeNatAbs : submoduleInProof_12 g k' P) (e : ∀ y ∈ D.X, f y = ψ y * g y) (n0 : ∃ y ∈ D.X, g y ≠ 0)
-include c P0 hψ hf hg submoduleInProof_684 natDegreeEqQ logLeNatAbs e n0
+  (natDegreeEqQ : submoduleInProof_12 f (k + k') P) (argumentInProof_481 : submoduleInProof_12 g k' P) (e : ∀ y ∈ D.X, f y = ψ y * g y) (n0 : ∃ y ∈ D.X, g y ≠ 0)
+include c P0 hψ hf hg submoduleInProof_684 natDegreeEqQ argumentInProof_481 e n0
 theorem differentiableOnGtFderiv (j : Fin a.m) : ∃ C : ℝ, 0 ≤ C ∧ OnePointSignIdentityDistAbsData ψ k (notBallCountable a j) (2 * (3 * P : ℕ)) C := by
   have ms := fun ζ : ℂ => (aevalIdentity_2 a).smul_mem ζ (aevalIdentityMembership_15 a j)
   have up : ∀ u w, D.OpensDifferentiableAtToMulData u → submoduleInProof_12 u w P → mvPolynomialInProof_6 c.Ω (3 * P) fun q => val u w (c.pt q.2) (q.1 • notBallCountable a j) := fun u w h l ζ z v hvImpl => by
@@ -92,11 +92,11 @@ theorem differentiableOnGtFderiv (j : Fin a.m) : ∃ C : ℝ, 0 ≤ C ∧ OnePoi
       D.subringInProof_7 _ _ (epsilonEpsilonSpec (c.pt v') (D.e2 (ζ • notBallCountable a j))))
     rwa [z1Impl, Pi.norm_single] at this
   obtain ⟨y, hy, n1⟩ := n0
-  obtain ⟨C, C0, hC⟩ := valuationEqOne_2 (mul_pos three_pos P0) c.op.1 c.op.2.1.isPreconnected (up ψ k hψ submoduleInProof_684) (up f _ hf.1 natDegreeEqQ) (up g _ hg.1 logLeNatAbs)
+  obtain ⟨C, C0, hC⟩ := valuationEqOne_2 (mul_pos three_pos P0) c.op.1 c.op.2.1.isPreconnected (up ψ k hψ submoduleInProof_684) (up f _ hf.1 natDegreeEqQ) (up g _ hg.1 argumentInProof_481)
     (subInProof_6 f _ hf) (subInProof_6 g _ hg) (fun ζ z v hvImpl => by
       simp only [val]
       rw [e _ (epsilonSpecOfReal (posSubmodule a j (c.bij.1 v hvImpl).1 z)).1, pow_add, mul_div_mul_comm]) (c.bij.2 y hy).1 (by
-      have := mulIdentity_519 a cn logLeNatAbs j hy 0
+      have := mulIdentity_519 a cn argumentInProof_481 j hy 0
       rw [Int.cast_zero, mul_zero] at this
       show val g k' (c.pt (c.cd y)) ((0 : ℂ) • notBallCountable a j) ≠ 0
       rwa [(c.bij.2 y hy).2.1, this])
@@ -106,9 +106,9 @@ theorem differentiableOnGtFderiv (j : Fin a.m) : ∃ C : ℝ, 0 ≤ C ∧ OnePoi
     simp only [(c.bij.2 x hx).2.1] at this
     exact this
 
-theorem spanBoundLeK (s : IsStarProjectionCondition D) (b : ContainsSpecialLinearImpl D) (grImpl : H.IsLocalRingIdealCondition a) : ∃ S : ℝ, ∀ x ∈ a.K, ∀ t : Fin a.m → ℝ, (∀ j, 0 ≤ t j) →
+theorem spanBoundLeK (s : IsStarProjectionCondition D) (b : HasNonscalarCommutant D) (grImpl : H.IsLocalRingIdealCondition a) : ∃ S : ℝ, ∀ x ∈ a.K, ∀ t : Fin a.m → ℝ, (∀ j, 0 ≤ t j) →
     ‖val ψ k x (a.subringExt fun j => I * t j)‖ ≤ S := by
-  choose C C0 d using differentiableOnGtFderiv a cn c P0 hψ hf hg submoduleInProof_684 natDegreeEqQ logLeNatAbs e n0
+  choose C C0 d using differentiableOnGtFderiv a cn c P0 hψ hf hg submoduleInProof_684 natDegreeEqQ argumentInProof_481 e n0
   replace d := fun j => (d j).mono (Finset.single_le_sum (fun j _ => C0 j) (Finset.mem_univ j))
   have C1 : 0 ≤ ∑ j, C j := Finset.sum_nonneg fun j _ => C0 j
   generalize ∑ j, C j = A at d C1
@@ -116,7 +116,7 @@ theorem spanBoundLeK (s : IsStarProjectionCondition D) (b : ContainsSpecialLinea
   have w : ∀ s ∈ V, s ∈ aevalIdentity_2 a := hV ▸ (AddSubmonoid.closure_le (S := (aevalIdentity_2 a).toAddSubmonoid)).2 (by
     rintro _ ⟨r, ω, o, j, rfl⟩
     exact (aevalIdentity_2 a).smul_mem _ (Submodule.subset_span ⟨_, mvPolynomialMemProdGt (mvPolynomialIff_2.2 o), j, rfl⟩))
-  have evalEqZero_3 : ∀ δ : ℝ, 0 < δ → ∃ (ι : Type) (_ : Fintype ι) (v : ι → MatrixMvPolynomialCondition D.n ℂ),
+  have argumentInProof_464 : ∀ δ : ℝ, 0 < δ → ∃ (ι : Type) (_ : Fintype ι) (v : ι → MatrixMvPolynomialCondition D.n ℂ),
       (∀ i, OnePointSignIdentityDistAbsData ψ k (v i) (2 * (3 * P : ℕ)) A ∧ ∀ r : ℝ, (r : ℂ) • v i ∈ V) ∧ (∀ s ∈ V, ∃ r : ι → ℝ, s = ∑ i, (r i : ℂ) • v i) ∧
       ∀ t : Fin a.m → ℝ, (∀ j, 0 ≤ t j) → ∃ τ : ι → ℝ, (∀ i, 0 ≤ τ i) ∧ ∑ i, τ i ≤ δ * ∑ j, t j ∧
         ∑ i, (I * τ i) • v i = a.subringExt fun j => I * t j := fun δ δ0 => by
@@ -153,11 +153,11 @@ theorem spanBoundLeK (s : IsStarProjectionCondition D) (b : ContainsSpecialLinea
       rw [lin, wittVector, show matrixInProof_8 (1 : FlipCondition D.n ℚ) = 1 from Matrix.map_one _ Rat.cast_zero Rat.cast_one]
       simp only [one_mulVec]
       rfl
-  obtain ⟨ι, _, v, v1, v2, -⟩ := evalEqZero_3 1 one_pos
+  obtain ⟨ι, _, v, v1, v2, -⟩ := argumentInProof_464 1 one_pos
   obtain ⟨S, hS⟩ := algebraMapIdentity cn (differentiableOnIdentity a) w v1 hψ c (by positivity) v2 a.existsValuationSubringAlgebraMap
   refine ⟨S, fun x hx t t0 => ge_of_tendsto (f := fun δ : ℝ => Real.exp (A * (δ * ∑ j, t j)) * S) (x := 𝓝[>] 0)
     ((Continuous.tendsto' (by fun_prop) 0 S (by simp)).mono_left nhdsWithin_le_nhds) (eventually_mem_nhdsWithin.mono fun δ δ0 => ?_)⟩
-  obtain ⟨ι, _, v, v1, -, v3⟩ := evalEqZero_3 δ δ0
+  obtain ⟨ι, _, v, v1, -, v3⟩ := argumentInProof_464 δ δ0
   obtain ⟨τ, mvPowerSeriesConstantCoeff_5, hOneBound_28, bsInProof⟩ := v3 t t0
   have := ((hS x hx).mprInProof cn (differentiableOnIdentity a) w v1 (a.existsValuationSubringAlgebraMap.2 hx) mvPowerSeriesConstantCoeff_5 Finset.univ 0 (zero_mem _)).2
   rw [zero_add, bsInProof] at this

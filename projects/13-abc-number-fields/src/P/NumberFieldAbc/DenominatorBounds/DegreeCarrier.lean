@@ -79,10 +79,10 @@ theorem boundedDegreeDen {γ α β σ μ : Type} (den : MvPolynomial (γ ⊕ α)
     exact boundedDegree (by omega) (boundedDegree_21
         (boundedDegree (by omega : 1 ≤ g + 1 + 1) (boundedDegreeMvPolynomial _)) h3)
 
-section CoeffCondition
+section Auxiliary
 variable {G : ℕ → ℕ} {b i j x y : ℕ}
 
-end CoeffCondition
+end Auxiliary
 
 end FiniteOfDegreeEqTotalDegreeTheory
 

@@ -145,9 +145,9 @@ private theorem normLeFderiv_5 (hL : SpaceContDiffAtCondition) {e : ℕ} {σ : F
       have h1 : detIdentity q.2 = 1 := hq.2
       rw [h0] at h1
       simp [detIdentity] at h1
-  refine ⟨K, hK0, fun X z hX hValueEqZero_22 hX1 hz => ?_⟩
+  refine ⟨K, hK0, fun X z hX argumentInProof_423 hX1 hz => ?_⟩
   set ν := detIdentity (X z) with hν
-  have realInProof_32 : 0 < ν := lt_of_le_of_ne (Finset.sum_nonneg fun _ _ => by positivity) (detIdentityNeZero hValueEqZero_22).symm
+  have realInProof_32 : 0 < ν := lt_of_le_of_ne (Finset.sum_nonneg fun _ _ => by positivity) (detIdentityNeZero argumentInProof_423).symm
   have hq : 0 ≤ detIdentity (deriv X z) / ν := div_nonneg (Finset.sum_nonneg fun _ _ => by positivity) realInProof_32.le
   set a : ℂ := (((Real.sqrt ν)⁻¹ : ℝ) : ℂ) with ha
   have hnorm : ‖a‖ ^ 2 * ν = 1 := by
@@ -165,7 +165,7 @@ private theorem normLeFderiv_5 (hL : SpaceContDiffAtCondition) {e : ℕ} {σ : F
         detIdentityExpBound σ c (b + 1) (t, X t) by rw [← mul_assoc, ← mul_pow, mul_comm ν, hnorm, one_pow, one_mul]]
     simp only [detIdentityExpBound]
   have hAnalyticAtEqAnalyticAtId : AnalyticAt ℂ Y z := analyticAt_id.prod ((analyticAt_const (v := a)).smul hX)
-  have hLtInProof_16 : (Y z).2 ≠ 0 := smul_ne_zero ha0 hValueEqZero_22
+  have hLtInProof_16 : (Y z).2 ≠ 0 := smul_ne_zero ha0 argumentInProof_423
   have hKeyIdentity : ContDiffAt ℝ 2 (detIdentityExpBound σ c (b + 1)) (Y z) := contDiffAtInProof_16 σ c (b + 1) hLtInProof_16
   have hcomp : ContDiffAt ℝ 2 (detIdentityExpBound σ c (b + 1) ∘ Y) z :=
     hKeyIdentity.comp z (hAnalyticAtEqAnalyticAtId.contDiffAt.restrict_scalars ℝ)

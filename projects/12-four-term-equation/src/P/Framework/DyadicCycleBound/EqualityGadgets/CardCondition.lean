@@ -14,7 +14,7 @@ set_option linter.unusedVariables false
 noncomputable section
 
 namespace UnusedVariablesUnusedSectionVarsTheory
-variable {𝓦 : ZeroRelativeInequalityAtSubmodule} {V P Λ Λ' U U₀ : Type} [Fintype V] [Fintype P] [Fintype U] [Fintype U₀] {N z : ℕ}
+variable {𝓦 : TensorClass} {V P Λ Λ' U U₀ : Type} [Fintype V] [Fintype P] [Fintype U] [Fintype U₀] {N z : ℕ}
   {en : P → Bool → V} {n : P → ℕ}
 
 lemma elimGt_34 {g : (V → Λ → 𝓦.W) → submoduleInProof_3} (h : subsemiringMvPolynomial N en n g) (e : Λ → Λ') :
@@ -22,7 +22,7 @@ lemma elimGt_34 {g : (V → Λ → 𝓦.W) → submoduleInProof_3} (h : subsemir
   obtain ⟨Θ, C, _, _, k, h, A, h1, h2, h3, h4, h5⟩ := h
   have he : ∀ (x : Λ' → 𝓦.W) (θ : Θ → 𝓦.W), (fun j => Sum.elim x θ (Sum.map e id j)) = Sum.elim (fun l => x (e l)) θ :=
     fun x θ => by ext (j | j) <;> rfl
-  exact ⟨Θ, C, _, _, k, h, fun c w => A c fun j => w (j.map e id), h1, h2, fun c => ZeroRelativeInequalityAtSubmodule.comp (h3 c) _,
+  exact ⟨Θ, C, _, _, k, h, fun c w => A c fun j => w (j.map e id), h1, h2, fun c => TensorClass.comp (h3 c) _,
     fun c x θ θ' H => by simp only [he]; exact h4 _ _ _ _ H, fun x => by simp only [he]; exact h5 _⟩
 
 lemma elimGt_36 {W : Type} [Fintype W] (Φ : (V → U ⊕ U₀ → W) → submoduleInProof_3) :
@@ -35,12 +35,12 @@ lemma elimGt_36 {W : Type} [Fintype W] (Φ : (V → U ⊕ U₀ → W) → submod
 lemma existsCardSubmoduleCompletion {g : (V → Λ ⊕ U₀ → 𝓦.W) → submoduleInProof_3} (h : subsemiringMvPolynomial N en n g) (hn : ∀ p, n p ≤ z) (hN : N ≤ z) (e : U₀ ↪ U)
     (T : (V → U₀ → 𝓦.W) → Prop) {f : (V → Λ → 𝓦.W) → submoduleInProof_3}
     (hf : ∀ x, f x = ∑ y : V → U₀ → 𝓦.W, g (fun v => Sum.elim (x v) (y v)) * adjoinEqTop (T y)) :
-    ∃ lv, ∃ op : V → Fin z → _, RelativeInequalityAtFinrankCondition (U := U ⊕ (P × Fin z ⊕ Fin z)) (card V * (card U₀ + N)) f
+    ∃ lv, ∃ op : V → Fin z → _, SumProductWithConstraint (U := U ⊕ (P × Fin z ⊕ Fin z)) (card V * (card U₀ + N)) f
       (fun w => submoduleCompletion en n (fun v s => w v (.inr (.inr (.inl s)))) ∧ T fun v u => w v (.inr (.inl (e u)))) lv op := by
   obtain ⟨lv, op, h1, h2, h3⟩ := (elimGt_34 h (Sum.map id e)).matrixAckMembership hn hN
   let ρ : (Λ ⊕ U) ⊕ (P × Fin z ⊕ Fin z) → Λ ⊕ U ⊕ (P × Fin z ⊕ Fin z) := Equiv.sumAssoc ..
   refine ⟨fun v => Sum.elim (fun u => ∃ a, e a = u) (lv v), fun v c w => op v c fun l => w (ρ l),
-    fun v c => ZeroRelativeInequalityAtSubmodule.comp (h1 v c) _, ?_, fun x => ?_⟩
+    fun v c => TensorClass.comp (h1 v c) _, ?_, fun x => ?_⟩
   · rw [mul_add]
     simp only [inlIdentity_13, Sum.elim_inl, Sum.elim_inr, add_assoc]
     rw [sum_add_distrib]
@@ -69,8 +69,8 @@ abbrev prodMapInProof (z β : ℕ) (H G₁ : Type) := ((Fin z × H) × Bool × F
 
 def CardCondition_68 {P₀ : Type} [Fintype P₀] (f₁ : G₁ → Equiv.Perm H) (flagInProof_3 : P₀ → Bool → H) (β C : ℕ) (al : P₀ → ℕ) (r : ℕ)
     (be : H × G₁ → ℕ) : Prop :=
-  ∀ (𝓦 : ZeroRelativeInequalityAtSubmodule) (Λ : Type) (z : ℕ) (cl : P₀ → Bool → Fin z → Λ), (∀ p, al p ≤ z) → C * (∑ p, al p + 1) ≤ z →
-    ∃ lv, ∃ op : H → Fin z → _, RelativeInequalityAtFinrankCondition (𝓦 := 𝓦) (U := prodMapInProof z β H G₁)
+  ∀ (𝓦 : TensorClass) (Λ : Type) (z : ℕ) (cl : P₀ → Bool → Fin z → Λ), (∀ p, al p ≤ z) → C * (∑ p, al p + 1) ≤ z →
+    ∃ lv, ∃ op : H → Fin z → _, SumProductWithConstraint (𝓦 := 𝓦) (U := prodMapInProof z β H G₁)
       (card H * (2 * β * card H + 1) * (C * (∑ p, al p + 1)))
       (fun x : H → Λ → 𝓦.W => adjoinEqTop (∀ p (j : Fin z), j < al p →
         x (flagInProof_3 p false) (cl p false j) = x (flagInProof_3 p true) (cl p true j)))
@@ -87,7 +87,7 @@ lemma cardBound_3 {P₀ : Type} [Fintype P₀] {flagInProof_3 : P₀ → Bool �
   obtain ⟨r, be, h0, h1, h2, h3⟩ := hC (Σ p, Fin (al p)) (flagInProof_3 ·.1 false) (flagInProof_3 ·.1 true)
   simp only [Fintype.card_sigma, Fintype.card_fin] at h0 h1 h3
   refine ⟨r, be, h0, h1, h2.trans ?_, fun 𝓦 Λ z cl hz hz' => ?_⟩
-  · have k : ∀ b, ∑ u, eighthPowerGapRatio (fun t : Σ p, Fin (al p) => flagInProof_3 t.1 b = u) ^ 2 ≤ h * ∑ p, al p ^ 2 := fun b => by
+  · have k : ∀ b, ∑ u, countSatisfying (fun t : Σ p, Fin (al p) => flagInProof_3 t.1 b = u) ^ 2 ≤ h * ∑ p, al p ^ 2 := fun b => by
       rw [← Nat.cast_le (α := ℝ)]
       push_cast
       refine (sum_le_sum fun u _ => (le_of_eq ?_).trans ((sumBound_43 (flagInProof_3 · b = u) fun p => (al p : ℝ)).trans
@@ -133,7 +133,7 @@ lemma submoduleCompletionGt {P₀ : Type} [Fintype P₀] {flagInProof_3 : P₀ �
           ∀ o, submoduleCompletion (condInProof f₁) (be (al o ω)) fun v s => a (ε (o, v)) (padicIntDistinct v s)) ∧
           ∀ o, AddLeAddLeftCondition isUnitComap (ratFuncEqTop (al o ω)) fun v => a (ε (o, v))) := by
   choose lv op hg using fun o (s : P₀ → ℕ) (hs : (∀ p, s p ≤ 𝒜.z) ∧ C * (∑ p, s p + 1) ≤ 𝒜.z) =>
-    hp s 𝒜.relativeInequalityAt_3 Λ 𝒜.z (cl o) hs.1 hs.2
+    hp s 𝒜.tensorClass Λ 𝒜.z (cl o) hs.1 hs.2
   have hU : subringInProof_5 𝒜.z (card H + 2 * β + card (H × G₁) + 6) (prodMapInProof 𝒜.z β H G₁) :=
     (subringInProof_5.mprInProof (subringInProof_5.inlMemInr (subringInProof_5.inlMemInr subringInProof_5.fin (subringInProof_5.coeffEqSupport H)) (subringInProof_5.coeffEqSupport _)) (subringInProof_5.mprInProof (subringInProof_5.inlMemInr (subringInProof_5.coeffEqSupport _) subringInProof_5.fin) subringInProof_5.fin)).mono
       (by simp; omega)

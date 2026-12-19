@@ -51,7 +51,7 @@ theorem existsSize_3 (g d : ℕ) : ∃ C : ℝ, 0 < C ∧ ∀ (X : BaseRedAlgebr
     hgen X.F X.K X.finrank_eq _ f Λ N₀ hf.linearIndependent hf.mem hN₀ hidx
   have hsize : 1 ≤ X.size := oneBound_74 _
   have hD : 1 + Real.log |(discr X.F : ℝ)| ≤ X.size := logBound_100 _
-  have differentiableOnEqExp : Real.log N₀ ≤ B := by
+  have argumentInProof_397 : Real.log N₀ ≤ B := by
     rw [Real.log_le_iff_le_exp (by exact_mod_cast hN₀)]
     exact hIndex_3
   set B₁ := (2 * m + 8) * B + IsDomainHenselianLocalRingCondition * (B + X.size)

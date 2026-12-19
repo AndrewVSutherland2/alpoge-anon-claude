@@ -2,16 +2,16 @@ module
 
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.EtaleCoordinatesCondition
 public import P.ResidueBoxFamilies.FamilyOperations.Restrict
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.ProductSubmodules
-public import P.ResidueBoxFamilies.FamilyOperations.FamProductSubmodules
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.DistLeMul2
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
+public import P.ResidueBoxFamilies.FamilyOperations.ClosenessFamZModPi
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.CondSuccConditionAddOfAddEq
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.DistBound4
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.DistBound9
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.DistBound5
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.AbsConePairingSubRangeIoiLe
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.DistLePow2
 public import P.ResidueBoxFamilies.FamilyOperations.ComputableGtHXEq
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.DistBound10
-import P.Framework.PrimePowerFiltrations.EquivariantRules.ZilberPinkHeightsIdentity
+import P.Framework.PrimePowerFiltrations.EquivariantRules.EntropyDistBound
 
 @[expose] public section
 
@@ -154,11 +154,11 @@ theorem distBound_303 {sc : UltrafilterTendstoAtTopRepData} {q q' Q Q₂ : ℕ} 
   have hS : ∀ V : MixedSampleSpace → ZMod q × ZMod q', IsUniformLocal V → IsUniformLocal fun o => (V o).2 :=
     comapGt toFunInvFunMap
   let sh : ZMod q × ZMod q' → ZMod q := fun p => p.1 + ((p.2.val : ℕ) : ZMod q)
-  let y₀ : FamImpl w (ZMod q × ZMod q') := distDistBound θ Prod.snd (ζ.toFamImpl.comapSubmodule sh hU)
-  let y₁ : FamImpl w (ZMod q × ZMod q') := distDistBound θ Prod.snd (hMinGt.toFamImpl.comapSubmodule sh hU)
-  let y₂ : FamImpl w (ZMod q × ZMod q') := minInProof_14.toFamImpl.comapSubmodule sh hU
-  let famZMod_33 : FamImpl w (ZMod q × ZMod q') := distDistBound θ Prod.snd (hMinGt.toFamImpl.comapSubmodule Prod.fst hF)
-  let y₂' : FamImpl w (ZMod q × ZMod q') := minInProof_12.toFamImpl.comapSubmodule Prod.snd hS
+  let y₀ : FamImpl w (ZMod q × ZMod q') := distDistBound θ Prod.snd (ζ.toFamImpl.comap sh hU)
+  let y₁ : FamImpl w (ZMod q × ZMod q') := distDistBound θ Prod.snd (hMinGt.toFamImpl.comap sh hU)
+  let y₂ : FamImpl w (ZMod q × ZMod q') := minInProof_14.toFamImpl.comap sh hU
+  let famZMod_33 : FamImpl w (ZMod q × ZMod q') := distDistBound θ Prod.snd (hMinGt.toFamImpl.comap Prod.fst hF)
+  let y₂' : FamImpl w (ZMod q × ZMod q') := minInProof_12.toFamImpl.comap Prod.snd hS
   have hsum : CondSuccCondition y₀ (add y₁ y₂) (2 * oneInProof sc 2) := fun W hW =>
     TilesHXTheory.distLeMul_46 (Z := fun o => (W o).1) (X' := fun o => (W o).2) hT hQ hLogLePow_11 hq lab_2 Jm hSubGt_5 hZeroGe_18
       hZeroGe_13 hZeroGe_17 hζ hPowEqOne minInProof_15 minInProof_16 minInProof_19 minInProof_21 hW
@@ -212,14 +212,14 @@ theorem neZeroCard : ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultra
       Nonempty (w.AtTopMeasureCondition sc (Q α) ((1 / 2 : ℝ≥0) • (a α + fun m μ => a α m μ - θ)))) →
     ∀ (Q₂ : σ → ℕ) [∀ α, NeZero (Q₂ α)], (∀ α, (Q α : ℝ) * sc.T ^ 10 ≤ Q₂ α) →
     (∀ α, Real.log (Q₂ α) ≤ sc.T ^ (1 / 1000 : ℝ)) → (∀ α, Nonempty (w.AtTopMeasureCondition sc (Q₂ α) fun m μ => min (a α m μ) θ)) →
-    CondSuccCondition (famZMod_2 θ q' (FamImpl.productSubmodules fun α => (ζ α).toFamImpl)) (FamImpl.productSubmodules fun α => (hMinGt α).toFamImpl)
+    CondSuccCondition (famZMod_2 θ q' (FamImpl.pi fun α => (ζ α).toFamImpl)) (FamImpl.pi fun α => (hMinGt α).toFamImpl)
       (oneInProof sc 3 * √(Fintype.card σ)) := by
   intro w sc σ _ _ q q' Q _ _ _ a θ hθ hOneLeExp hT _ ζ hMinGt minInProof_12 minInProof_14 hζ hPowEqOne minInProof_13 minInProof_15 minInProof_17 minInProof_18 minInProof_20 minInProof_16 minInProof_19 minInProof_21
     hq hQ hLogLePow_11 hJImpl hTLeH Q₂ _ hQ₂ hLogLePow_18 minInProof_25
   have hRpowNonnegIdentity : 0 ≤ oneInProof sc 3 := Real.rpow_nonneg (le_trans (by positivity) hT.1) _
-  have hmainImpl : CondSuccCondition (famZMod_2 θ q' (FamImpl.productSubmodules fun α => (ζ α).toFamImpl)) (FamImpl.productSubmodules fun α => (hMinGt α).toFamImpl)
+  have hmainImpl : CondSuccCondition (famZMod_2 θ q' (FamImpl.pi fun α => (ζ α).toFamImpl)) (FamImpl.pi fun α => (hMinGt α).toFamImpl)
       (√(∑ _α : σ, oneInProof sc 3 ^ 2)) := by
-    refine TilesHXTheory.famProductSubmodules_3 θ (e := fun _ => oneInProof sc 3) (fun _ => hRpowNonnegIdentity) (fun α Z X' setoidInProof_19 => ?_)
+    refine TilesHXTheory.closeness_famZMod_pi θ (e := fun _ => oneInProof sc 3) (fun _ => hRpowNonnegIdentity) (fun α Z X' setoidInProof_19 => ?_)
     obtain ⟨lab_2, Jm, hSubGt_5⟩ := hJImpl α
     obtain ⟨hZeroGe_18, hZeroGe_13, hZeroGe_17⟩ := hTLeH α
     exact PowLtPowLeftOneLeRpowTheory.distBound_303 hθ hOneLeExp hT (hq α) (hQ α) (hLogLePow_11 α) (hQ₂ α) (hLogLePow_18 α) lab_2.some Jm.some hSubGt_5.some

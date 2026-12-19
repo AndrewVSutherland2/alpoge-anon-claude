@@ -33,13 +33,13 @@ theorem logIdentity_73 (v : FinitePlace K) {y : K} (hy : y ≠ 0) (hyi : IsInteg
 theorem infMatrixLeLog_2 {R : ℕ} (L L' : Fin R → Fin n → K) (m : Fin R → ℕ)
     (hL' : ∀ r j, L' r j = (m r : K) * L r j) (isIntegralInProof_190 : ∀ r j, IsIntegral ℤ (L' r j))
     (T : Finset (FinitePlace K))
-    (infinitePlaceInProof_42 : InfinitePlace K → Fin n → Fin R) (submoduleZMod_2 : FinitePlace K → Fin n → Fin R) {x : Fin n → K}
+    (infinitePlaceInProof_42 : InfinitePlace K → Fin n → Fin R) (argumentInProof_439 : FinitePlace K → Fin n → Fin R) {x : Fin n → K}
     (hx : x ≠ 0) (hxi : ∀ j, IsIntegral ℤ (x j)) (hm : ∀ r, 0 < m r) {c : ℝ}
     (hc : ∀ r, Real.log (m r) ≤ c) (hI : ∀ w i, L (infinitePlaceInProof_42 w i) ⬝ᵥ x ≠ 0)
-    (hT : ∀ v ∈ T, ∀ i, L (submoduleZMod_2 v i) ⬝ᵥ x ≠ 0) :
-    infinitePlaceMult_3 (EvenAevalIdentityValuationData.infMatrix L' T infinitePlaceInProof_42 submoduleZMod_2) (fun v i => logInProof_38 v (L' (submoduleZMod_2 v i) ⬝ᵥ x))
+    (hT : ∀ v ∈ T, ∀ i, L (argumentInProof_439 v i) ⬝ᵥ x ≠ 0) :
+    infinitePlaceMult_3 (EvenAevalIdentityValuationData.infMatrix L' T infinitePlaceInProof_42 argumentInProof_439) (fun v i => logInProof_38 v (L' (argumentInProof_439 v i) ⬝ᵥ x))
         (fun (w : InfinitePlace K) i => Real.log (w (L' (infinitePlaceInProof_42 w i) ⬝ᵥ x))) ≤
-      Real.log (lhs L T infinitePlaceInProof_42 submoduleZMod_2 x) + n * ∑ w : InfinitePlace K, (w.mult : ℝ) * Real.log (infiniteNorm w x) +
+      Real.log (lhs L T infinitePlaceInProof_42 argumentInProof_439 x) + n * ∑ w : InfinitePlace K, (w.mult : ℝ) * Real.log (infiniteNorm w x) +
         n * Module.finrank ℚ K * c := by
   have hAddBound_16 : ∀ v : FinitePlace K, 0 < finiteNorm v x := fun v => finiteNormPos v hx
   have hFiniteNormIdentity : ∀ v : FinitePlace K, finiteNorm v x ≤ 1 := fun v =>
@@ -64,17 +64,17 @@ theorem infMatrixLeLog_2 {R : ℕ} (L L' : Fin R → Fin n → K) (m : Fin R →
       nsmul_eq_mul] at h1
     rw [← mul_add]
     exact mul_le_mul_of_nonneg_left h1 (Nat.cast_nonneg _)
-  have idealSpan : ∀ v ∈ T, -∑ i, (logInProof_38 v (L' (submoduleZMod_2 v i) ⬝ᵥ x) : ℝ) * Real.log (idealAbsNorm_2 v) ≤
-      ∑ i, (Real.log (v (L (submoduleZMod_2 v i) ⬝ᵥ x)) - Real.log (finiteNorm v x)) := by
+  have idealSpan : ∀ v ∈ T, -∑ i, (logInProof_38 v (L' (argumentInProof_439 v i) ⬝ᵥ x) : ℝ) * Real.log (idealAbsNorm_2 v) ≤
+      ∑ i, (Real.log (v (L (argumentInProof_439 v i) ⬝ᵥ x)) - Real.log (finiteNorm v x)) := by
     intro v hvImpl
     rw [← Finset.sum_neg_distrib]
     refine Finset.sum_le_sum fun i _ => ?_
-    have hy : 0 < v (L (submoduleZMod_2 v i) ⬝ᵥ x) := FinitePlace.pos_iff.mpr (hT v hvImpl i)
-    have hy0 : L' (submoduleZMod_2 v i) ⬝ᵥ x ≠ 0 := by
+    have hy : 0 < v (L (argumentInProof_439 v i) ⬝ᵥ x) := FinitePlace.pos_iff.mpr (hT v hvImpl i)
+    have hy0 : L' (argumentInProof_439 v i) ⬝ᵥ x ≠ 0 := by
       rw [hElim]
       exact mul_ne_zero (hMinpolyIdentity _) (hT v hvImpl i)
-    have hy' : 0 < v (L' (submoduleZMod_2 v i) ⬝ᵥ x) := FinitePlace.pos_iff.mpr hy0
-    have hle : v (L' (submoduleZMod_2 v i) ⬝ᵥ x) ≤ v (L (submoduleZMod_2 v i) ⬝ᵥ x) := by
+    have hy' : 0 < v (L' (argumentInProof_439 v i) ⬝ᵥ x) := FinitePlace.pos_iff.mpr hy0
+    have hle : v (L' (argumentInProof_439 v i) ⬝ᵥ x) ≤ v (L (argumentInProof_439 v i) ⬝ᵥ x) := by
       rw [hElim, map_mul]
       exact mul_le_of_le_one_left (apply_nonneg v _)
         (oneBound_89 v (isIntegralInProof_35 _))
@@ -94,7 +94,7 @@ theorem infMatrixLeLog_2 {R : ℕ} (L L' : Fin R → Fin n → K) (m : Fin R →
     rw [Finset.sum_congr rfl fun w _ => e2 w, Finset.sum_add_distrib, ← Finset.mul_sum,
       ← Finset.mul_sum, ← Nat.cast_sum, InfinitePlace.sum_mult_eq]
     ring
-  have e4 := logEqInfinitePlace L T infinitePlaceInProof_42 submoduleZMod_2 hx hI hT
+  have e4 := logEqInfinitePlace L T infinitePlaceInProof_42 argumentInProof_439 hx hI hT
   simp only [infinitePlaceMult_3, EvenAevalIdentityValuationData.infMatrix]
   rw [e1] at equivPerm
   linarith

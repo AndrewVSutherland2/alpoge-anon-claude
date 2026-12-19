@@ -78,7 +78,7 @@ theorem intermediateFieldGt (φ : A → κ → ℂ) {φ' : A → κ' → ℂ} {�
 theorem evalEqSupport_2 (y : κ → ℂ) (P : MvPolynomial κ ℂ) : eval y P = ∑ d ∈ P.support, P.coeff d * finsuppAntidiagIffDegree y d := eval_eq _ _
 
 theorem algebraMapIdentity_4 (l : OptimalSubvarieties.submoduleFrame) (b1Impl : OptimalSubvarieties.B1Impl) {g r M : ℕ} {𝔲 : OptimalSubvarieties.Sub r} (D : OptimalSubvarieties.distLeAdd g r M 𝔲) (t : A → Pt (g + r)) {ψ : A → ι → ℂ}
-    (ht : ∀ p ∈ X, t p ∈ OptimalSubvarieties.detEqUniv g r ∧ ψ p ≠ 0) (st : ∀ p ∈ W, ∀ T ∈ OptimalSubvarieties.submoduleSubmodule (OptimalSubvarieties.detNeAlgebraMap g 𝔲) (t p), ∃ q ∈ W, t q = T ∧ ψ q = ψ p)
+    (ht : ∀ p ∈ X, t p ∈ OptimalSubvarieties.upperLeftSiegelDomain g r ∧ ψ p ≠ 0) (st : ∀ p ∈ W, ∀ T ∈ OptimalSubvarieties.submoduleSubmodule (OptimalSubvarieties.detNeAlgebraMap g 𝔲) (t p), ∃ q ∈ W, t q = T ∧ ψ q = ψ p)
     (c : ClosedImpl X (isHomogeneousIdentity fun p => evalEqSuccAbove (OptimalSubvarieties.co M (t p)) (ψ p)) W) : ClosedImpl X (isHomogeneousIdentity fun p => evalEqSuccAbove (D.θ (t p)) (ψ p)) W := by
   classical
   obtain ⟨s, c⟩ := closedIffMvPolynomial.1 c

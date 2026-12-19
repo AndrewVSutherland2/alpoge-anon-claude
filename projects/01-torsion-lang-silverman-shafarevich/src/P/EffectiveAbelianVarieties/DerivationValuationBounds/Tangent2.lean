@@ -217,15 +217,15 @@ structure BirationalData : Prop where
 
 theorem BirationalData.isOpenMemTarget (S : BirationalData) (k : DualDualConditionExpansionData) : SubmonoidConditionCondition_4 :=
   have extend : ValuationCondition_22 := S.valuationCondition_16 k
-  have algebraicIndependentIdentity : AlgebraicIndependentAlgebraMap := S.valuationCondition_13 k extend
-  have basis : AlgebraMapComapCondition := S.hMap_139 k algebraicIndependentIdentity
-  have smooth : SubalgebraIsSmoothPlaceCondition := S.hMap_109 k algebraicIndependentIdentity basis (S.hMap_133 k algebraicIndependentIdentity basis)
+  have argumentInProof_448 : AlgebraicIndependentAlgebraMap := S.valuationCondition_13 k extend
+  have basis : AlgebraMapComapCondition := S.hMap_139 k argumentInProof_448
+  have smooth : SubalgebraIsSmoothPlaceCondition := S.hMap_109 k argumentInProof_448 basis (S.hMap_133 k argumentInProof_448 basis)
   have fields : SubfieldCountableCondition_6 := S.hMap_143 k S.uniformPoints_46
   S.hMap_205 k (S.invariant k S.expansionInProof S.dualInProof_4 (S.elimInProof_77 k))
-    (S.algebraicIndependentGtIdeal k algebraicIndependentIdentity S.expansionInProof (S.subgroupInProof_40 S.uniformPoints_46 (S.inertia S.decomposition))
-      (S.derivationCondition_7 k algebraicIndependentIdentity) smooth S.dualInProof_4 (S.hMap_155 k S.expansionInProof S.exchange)
-      (S.hMap_173 S.fieldsInProof_3) S.fieldsInProof_4 (S.hMap_146 algebraicIndependentIdentity) fields
+    (S.algebraicIndependentGtIdeal k argumentInProof_448 S.expansionInProof (S.subgroupInProof_40 S.uniformPoints_46 (S.inertia S.decomposition))
+      (S.derivationCondition_7 k argumentInProof_448) smooth S.dualInProof_4 (S.hMap_155 k S.expansionInProof S.exchange)
+      (S.hMap_173 S.fieldsInProof_3) S.fieldsInProof_4 (S.hMap_146 argumentInProof_448) fields
       (S.tangent k S.expansionInProof S.exchange S.dualInProof_4 fields S.fieldsInProof (S.denInProof_2 k extend) S.fieldsInProof_2))
-    (S.factorialInProof_11 k algebraicIndependentIdentity smooth) (S.logFinrank_5 k)
+    (S.factorialInProof_11 k argumentInProof_448 smooth) (S.logFinrank_5 k)
 
 end Arithmetic.AbelianHeights.RelativeForm

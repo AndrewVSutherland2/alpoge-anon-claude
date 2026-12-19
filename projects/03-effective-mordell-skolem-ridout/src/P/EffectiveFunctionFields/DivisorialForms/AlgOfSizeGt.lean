@@ -52,7 +52,7 @@ private theorem algOfSizeGt_5 {k : ℕ} {u : Matrix (Fin g) (Fin g) ℂ → ℂ}
   | none => exact hF x
   | some i => exact expEqMatrix M (f i) x
 
-theorem algOfSizeGtInl (hR : MatrixSiegelCondition_26 g M s) (f : Frame g M)
+theorem algOfSizeGtInl (hR : BoundedThetaRelations g M s) (f : Frame g M)
     (o : CharZeroDerivationRankGermData g M ⊕ Frame g M ⊕ (Fin g → CharZeroDerivationRankGermData g M)) :
     AlgOfSize s (fun i => fractionRingSubalgebraOpens g (algebraMapExp M (f i))) (submoduleField_2 g M (.inl (some o))) := by
   obtain ⟨h1, h2, h3, -⟩ := hR
@@ -73,7 +73,7 @@ private theorem injectiveInProof_251 : Function.Injective (mvPolynomialPolynomia
   · induction j using Fin.lastCases <;> simp [mvPolynomialPolynomial_18] at h
   · induction j using Fin.lastCases <;> induction j' using Fin.lastCases <;> simp_all [mvPolynomialPolynomial_18]
 
-theorem algOfSizeGt_4 (hR : MatrixSiegelCondition_26 g M s) (f : Frame g M) (c : Fin (g + 1) → CharZeroDerivationRankGermData g M)
+theorem algOfSizeGt_4 (hR : BoundedThetaRelations g M s) (f : Frame g M) (c : Fin (g + 1) → CharZeroDerivationRankGermData g M)
     (a : CharZeroDerivationRankGermData g M) :
     AlgOfSize s (Sum.elim (fun i => fractionRingSubalgebraOpens g (algebraMapExp M (f i))) fun j => algebraMapSubalgebraOpens M (c j))
       (algebraMapSubalgebraOpens M a) := by

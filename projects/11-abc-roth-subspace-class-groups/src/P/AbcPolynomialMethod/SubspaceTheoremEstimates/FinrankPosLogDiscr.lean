@@ -94,7 +94,7 @@ theorem finrankPosLogDiscr (hR : NumberFieldFinrankCondition_73) (hN :
   have hS1 : 1 ≤ logDiscr_4 F d := by
     unfold logDiscr_4 kappa3
     have hD : (1 : ℝ) ≤ |(discr F : ℝ)| := by exact_mod_cast Int.one_le_abs (discr_ne_zero F)
-    have differentiableOnEqExp : 0 ≤ Real.log |(discr F : ℝ)| := Real.log_nonneg hD
+    have argumentInProof_397 : 0 ≤ Real.log |(discr F : ℝ)| := Real.log_nonneg hD
     have expInProof_148 : (1 : ℝ) ≤ ((16 * (d + 1) ^ 2 : ℕ) : ℝ) := by
       have : 1 ≤ 16 * (d + 1) ^ 2 := by nlinarith
       exact_mod_cast this

@@ -17,15 +17,15 @@ public import P.GaloisPrimeEstimates.TelescopingSums.RpowNonnegConditionMono
 public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.SubgroupZModOnePointZModPairAddData
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.DisjointBound
 public import P.LocalDegreesAtPrimes.WordMatrices.IocGrpOver
-public import P.Framework.GaussianModelRealization.PartitionPaths.ProductSubmodules
+public import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 
 @[expose] public section
 
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -33,21 +33,21 @@ namespace CastEqModDvdOfModEqZeroTheory
 
 variable {w : PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {c c' : ℕ} {σ₀ σ₁ : Type} [Fintype σ₀] [DecidableEq σ₀]
   [Fintype σ₁] [DecidableEq σ₁] {carrierInProof_13 carrierInProof_14 : Type} [Fintype carrierInProof_13] [DecidableEq carrierInProof_13] [Fintype carrierInProof_14] [DecidableEq carrierInProof_14]
-  {N : ℕ} [NeZero N] {AlgebraicNumbersImpl : σ₀ ⊕ σ₁ → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)]
+  {N : ℕ} [NeZero N] {argumentInProof_130 : σ₀ ⊕ σ₁ → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)]
 
-def mono (divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c σ₀ σ₁ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl) (h : c' ≤ c) (logInProof_149 : 1 ≤ g.β * sc.T) :
-    NeZeroAlgebraicNumbersNoneData w sc g c' σ₀ σ₁ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl :=
+def mono (divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c σ₀ σ₁ carrierInProof_13 carrierInProof_14 N argumentInProof_130) (h : c' ≤ c) (logInProof_149 : 1 ≤ g.β * sc.T) :
+    NeZeroAlgebraicNumbersNoneData w sc g c' σ₀ σ₁ carrierInProof_13 carrierInProof_14 N argumentInProof_130 :=
   { divisorsImage with
     hPowLeAlgebraicNumbers := fun γ => ⟨by
         have h1 : (g.β * sc.T) ^ c' ≤ (g.β * sc.T) ^ c := pow_le_pow_right₀ logInProof_149 h
         have h2 := (divisorsImage.hPowLeAlgebraicNumbers γ).1
         rcases le_or_gt 0 (sc.Y ^ sc.n) with hY | hY
         · exact (mul_le_mul_of_nonneg_left h1 hY).trans h2
-        · nlinarith [Nat.cast_nonneg (α := ℝ) (AlgebraicNumbersImpl γ), pow_nonneg (zero_le_one.trans logInProof_149) c'], (divisorsImage.hPowLeAlgebraicNumbers γ).2⟩
+        · nlinarith [Nat.cast_nonneg (α := ℝ) (argumentInProof_130 γ), pow_nonneg (zero_le_one.trans logInProof_149) c'], (divisorsImage.hPowLeAlgebraicNumbers γ).2⟩
     hAlgebraicNumbersLeCard := ⟨(mul_le_mul_of_nonneg_left (pow_le_pow_right₀ (by linarith [sc.tEqLeSelfPowLe]) h)
         (Nat.cast_nonneg _)).trans divisorsImage.hAlgebraicNumbersLeCard.1, divisorsImage.hAlgebraicNumbersLeCard.2⟩ }
 
-def divisorsImage_2 (divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c σ₀ σ₁ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl) (h : c' ≤ c) (logInProof_149 : 1 ≤ g.β * sc.T)
+def divisorsImage_2 (divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c σ₀ σ₁ carrierInProof_13 carrierInProof_14 N argumentInProof_130) (h : c' ≤ c) (logInProof_149 : 1 ≤ g.β * sc.T)
     {F : Finset (𝓞 L)} (MonotoneCharZeroCondition : NeZeroAlgebraicNumbersDivisorsData (mono divisorsImage h logInProof_149) F) : NeZeroAlgebraicNumbersDivisorsData divisorsImage F :=
   { MonotoneCharZeroCondition with }
 
@@ -69,12 +69,12 @@ theorem transitionMapImpl (hH : NeZeroMeasurableConditionCondition L) :
     ∃ c₀ : ℕ, 1000 ≤ c₀ ∧ ∀ c : ℕ, c₀ ≤ c → ∀ cF : ℕ, c ≤ cF →
     ∀ (w : PairMemDomUpperData L) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition) (realInProof : ℝ) (σ : L ≃ₐ[ℚ] L) (p : valuationSubringInProof L) (κ : Type) [Fintype κ]
       [DecidableEq κ] (K : ValuationSubringLogBoundTEqTEqData w c cF sc g realInProof σ p κ),
-    ∀ (ν : Type) [Fintype ν] [DecidableEq ν] (AlgebraicNumbersImpl : ν → ℕ) [∀ γ, NeZero (AlgebraicNumbersImpl γ)]
-      (a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0) (bindInProof : ℝ) (Λ : w.FamImpl sc ν AlgebraicNumbersImpl a bindInProof), bindInProof ≤ (sc.T ^ 5)⁻¹ →
-      K.MeasurableConditionAlgebraic AlgebraicNumbersImpl a → (Fintype.card ν : ℝ) ≤ realInProof ^ 4 →
-    ∀ X : ∀ γ, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ), IsUniformLocal (fun o γ => X γ o) → radius (Λ.mvPolynomialEqAeval X) ^ 2 ≤ realInProof ^ 6 →
+    ∀ (ν : Type) [Fintype ν] [DecidableEq ν] (argumentInProof_130 : ν → ℕ) [∀ γ, NeZero (argumentInProof_130 γ)]
+      (a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0) (bindInProof : ℝ) (Λ : w.FamImpl sc ν argumentInProof_130 a bindInProof), bindInProof ≤ (sc.T ^ 5)⁻¹ →
+      K.MeasurableConditionAlgebraic argumentInProof_130 a → (Fintype.card ν : ℝ) ≤ realInProof ^ 4 →
+    ∀ X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ), IsUniformLocal (fun o γ => X γ o) → radius (Λ.mvPolynomialEqAeval X) ^ 2 ≤ realInProof ^ 6 →
     ∀ (x y : ν) (lo hi lam : ℝ), x ≠ y → σ ≠ 1 → realInProof ^ 39 ≤ g.β → InvNonnegCondition (g := g) a x y σ lo hi → g.β ≤ lo →
-      hi ≤ lam → 0 ≤ lam → K.NumberFieldCloseLogHeightSetupData (AlgebraicNumbersImpl y) → (AlgebraicNumbersImpl y : ℝ) * K.Γ ≤ AlgebraicNumbersImpl x → (Fintype.card w.D : ℝ) * Real.log (AlgebraicNumbersImpl x) ≤ realInProof →
+      hi ≤ lam → 0 ≤ lam → K.NumberFieldCloseLogHeightSetupData (argumentInProof_130 y) → (argumentInProof_130 y : ℝ) * K.Γ ≤ argumentInProof_130 x → (Fintype.card w.D : ℝ) * Real.log (argumentInProof_130 x) ≤ realInProof →
     ∀ (pos : κ → ν), Function.Injective pos → ∀ α₀ : κ, pos α₀ = x → y ∉ Set.range pos →
     ∀ s : κ → ℝ≥0, (∀ α, (s α : ℝ) ≤ g.β * realInProof) →
       (w.surjectiveIffValuation p).b (Λ.mvPolynomialEqAeval X) (posInProof w p X pos s) ≤
@@ -83,7 +83,7 @@ theorem transitionMapImpl (hH : NeZeroMeasurableConditionCondition L) :
 
   obtain ⟨cs, hcs⟩ := existsNeZeroAlgebraicNumbers hH
   refine ⟨max 1000 cs, le_max_left _ _, ?_⟩
-  intro c hc cF hcF w sc g realInProof σ p κ _ _ K ν _ _ AlgebraicNumbersImpl _ a bindInProof Λ hBindLeSubmoduleZMod hK hν X hX hΦ x y lo hi lam hxy hσ hβ hPowEqBy_7
+  intro c hc cF hcF w sc g realInProof σ p κ _ _ K ν _ _ argumentInProof_130 _ a bindInProof Λ hBindLeSubmoduleZMod hK hν X hX hΦ x y lo hi lam hxy hσ hβ hPowEqBy_7
     hlo hhi hlam hCardBound_12 hQ hLogLePow_12 pos hpos α₀ hα₀ hy s hs
   classical
   have hLeTransIdentity_18 : 1000 ≤ c := le_trans (le_max_left _ _) hc
@@ -113,7 +113,7 @@ theorem transitionMapImpl (hH : NeZeroMeasurableConditionCondition L) :
     linarith
   have hRealIdentity_2 : (g.β * realInProof) ^ 3 ≤ (K.Γ : ℝ) := K.hRealBound_2
   obtain ⟨hyneImpl, mixedSpaceOfRealSpaceInProof, -, hHhh⟩ := hCardBound_12
-  have hAlgebraicNumbersEqLeOfDvd : (K.Γ : ℝ) ^ 2 ≤ AlgebraicNumbersImpl y := by exact_mod_cast Nat.le_of_dvd (Nat.pos_of_ne_zero hyneImpl) mixedSpaceOfRealSpaceInProof
+  have hAlgebraicNumbersEqLeOfDvd : (K.Γ : ℝ) ^ 2 ≤ argumentInProof_130 y := by exact_mod_cast Nat.le_of_dvd (Nat.pos_of_ne_zero hyneImpl) mixedSpaceOfRealSpaceInProof
   have hByIdentity_335 : g.β ≤ K.Γ := by
     have h1 : g.β ≤ g.β * realInProof := le_mul_of_one_le_right (by linarith) hLeTransIdentity_53
     have h2 : g.β * realInProof ≤ (g.β * realInProof) ^ 3 := le_self_pow₀ (by nlinarith) (by norm_num)
@@ -121,16 +121,16 @@ theorem transitionMapImpl (hH : NeZeroMeasurableConditionCondition L) :
   have hOneBound_42 : (1 : ℝ) ≤ K.Γ := hAddBound_15.trans hByIdentity_335
   have hPowEqLeSelfPow_42 : (K.Γ : ℝ) ≤ (K.Γ : ℝ) ^ 2 := le_self_pow₀ hOneBound_42 (by norm_num)
   have hLogBound_52 : Real.log g.β ≤ sc.T := by
-    have hy1 : (1 : ℝ) ≤ AlgebraicNumbersImpl y := by linarith
-    have h1 : Real.log g.β ≤ Real.log (AlgebraicNumbersImpl y) := Real.log_le_log (by linarith) (by linarith)
-    have h2 : Real.log (AlgebraicNumbersImpl y) ≤ (Fintype.card w.D : ℝ) * Real.log (AlgebraicNumbersImpl y) :=
+    have hy1 : (1 : ℝ) ≤ argumentInProof_130 y := by linarith
+    have h1 : Real.log g.β ≤ Real.log (argumentInProof_130 y) := Real.log_le_log (by linarith) (by linarith)
+    have h2 : Real.log (argumentInProof_130 y) ≤ (Fintype.card w.D : ℝ) * Real.log (argumentInProof_130 y) :=
       le_mul_of_one_le_left (Real.log_nonneg hy1) (by exact_mod_cast hd1Impl)
     have h3 : realInProof ≤ sc.T := by rw [hTT]; exact le_self_pow₀ hLeTransIdentity_53 (by norm_num)
     linarith
-  have hQc : (AlgebraicNumbersImpl y : ℝ) * sc.T ^ c ≤ AlgebraicNumbersImpl x := by
-    have : (AlgebraicNumbersImpl y : ℝ) * sc.T ^ c ≤ AlgebraicNumbersImpl y * K.Γ := mul_le_mul_of_nonneg_left (hPowBound_72.trans hByIdentity_335) (Nat.cast_nonneg _)
+  have hQc : (argumentInProof_130 y : ℝ) * sc.T ^ c ≤ argumentInProof_130 x := by
+    have : (argumentInProof_130 y : ℝ) * sc.T ^ c ≤ argumentInProof_130 y * K.Γ := mul_le_mul_of_nonneg_left (hPowBound_72.trans hByIdentity_335) (Nat.cast_nonneg _)
     linarith
-  have hAlgebraicNumbersDivisibility : quantitativeInProof p ∣ AlgebraicNumbersImpl y := by
+  have hAlgebraicNumbersDivisibility : quantitativeInProof p ∣ argumentInProof_130 y := by
     obtain ⟨k, hk⟩ := K.hPowIdentity_2
     have hk0Impl : k ≠ 0 := by
       rintro rfl
@@ -148,8 +148,8 @@ theorem transitionMapImpl (hH : NeZeroMeasurableConditionCondition L) :
   let MonotoneCharZeroCondition : NeZeroAlgebraicNumbersDivisorsData divisorsImage ∅ := CastEqModDvdOfModEqZeroTheory.divisorsImage_2 divisorsImage hLeTransIdentity_68 hBaseIdentity_4
     (hcs w sc g (PairMemDomUpperData.RpowNonnegCondition.mono w hLeTransIdentity_68 logBound) _ Unit _ _ _ _ (CastEqModDvdOfModEqZeroTheory.mono divisorsImage hLeTransIdentity_68 hBaseIdentity_4) ∅ (by simp)).some
   choose G hG1Impl hG2Impl hG3 using fun u : ℤ => NcardUnivNcardImageLeTheory.locIdentity_8 w X hX hxy u
-  let sh : ℤ → MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl x) := fun u => w.submoduleSubfieldZMod 1 (X x) (fun o => (u : 𝓞 L) * w.submoduleInProof_5 1 (X y) o)
-  let submoduleExpIdentity_32 : ℤ → ∀ γ, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ) := fun u => Function.update X x (sh u)
+  let sh : ℤ → MixedSampleSpace → expIdentity w.D (argumentInProof_130 x) := fun u => w.submoduleSubfieldZMod 1 (X x) (fun o => (u : 𝓞 L) * w.submoduleInProof_5 1 (X y) o)
+  let submoduleExpIdentity_32 : ℤ → ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ) := fun u => Function.update X x (sh u)
   have hGX : ∀ u γ, moveVar (G u) (X γ) = submoduleExpIdentity_32 u γ := by
     intro u γ
     by_cases h : γ = x
@@ -226,7 +226,7 @@ theorem transitionMapImpl (hH : NeZeroMeasurableConditionCondition L) :
     LtIffAddOneLeMulModRightTheory.logIdentity_49 divisorsImage MonotoneCharZeroCondition logBound hLeTransIdentity_18 realInProof hTT hRealBound_5 hβ hLogBound_52 p hPdimT hHunif_3 z hzPImpl hznImpl xs hSLeUniv hxn
   have hHunif : ∀ (γ : mixedRenamingGroup) (u t : w.W.M.F),
       (w.surjectiveIffValuation p).b (γ • u) ((w.surjectiveIffValuation p).isUnitIffEval (γ • t)) = (w.surjectiveIffValuation p).b u ((w.surjectiveIffValuation p).isUnitIffEval t) := fun γ u t => by
-    rw [GaussianGeometry.arithmeticActionLeftMulMatrix, GaussianGeometry.arithmeticActionLeftMulMatrix, w.toSubmoduleMaskElimMaskData.artinLSeriesEq p γ t, w.toSubmoduleMaskElimMaskData.sumCongrEq p γ u]
+    rw [GaussianGeometry.arithmeticActionLeftMulMatrix, GaussianGeometry.arithmeticActionLeftMulMatrix, w.toSubmoduleMaskElimMaskData.realizeCentered_equivariant p γ t, w.toSubmoduleMaskElimMaskData.sumCongrEq p γ u]
   have hvol : ∀ t : w.W.M.F, (w.surjectiveIffValuation p).integralIdentity ((w.surjectiveIffValuation p).isUnitIffEval t) = 0 := fun t => LeTopExfalsoTheory.integralIdentityEqZero_2 _ t
   have hRealBound_7 : ∀ (u t t' : w.W.M.F), radius u ≤ realInProof ^ 3 →
       (w.surjectiveIffValuation p).b u ((w.surjectiveIffValuation p).isUnitIffEval t) ≤ (w.surjectiveIffValuation p).b u ((w.surjectiveIffValuation p).isUnitIffEval t') + 2 * realInProof ^ 3 * dist t t' := by
@@ -364,4 +364,4 @@ theorem transitionMapImpl (hH : NeZeroMeasurableConditionCondition L) :
   have hDistEqMulLeMulOfNonnegLeft : 2 * realInProof ^ 3 * dist z₁ z₂ ≤ 2 * realInProof ^ 3 * matrixInProof_97 := mul_le_mul_of_nonneg_left hd₁ (by positivity)
   linarith only [integralBoundEqMin, complexInProof_14, step1Impl, hend, hfin, rEPred_3, hMvPolynomialEqBy_6, hDistEqMulLeMulOfNonnegLeft]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses

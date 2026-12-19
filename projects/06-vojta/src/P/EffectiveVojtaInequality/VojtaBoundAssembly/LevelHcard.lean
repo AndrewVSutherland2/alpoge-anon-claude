@@ -1,5 +1,5 @@
 module
-public import P.EffectiveVojtaInequality.VojtaBoundAssembly.CutOutInWeight
+public import P.EffectiveVojtaInequality.VojtaBoundAssembly.JacobianExchange
 public import P.EffectiveFunctionFields.DivisorialForms.IterateIterateSuccApply
 
 @[expose] public section
@@ -35,24 +35,24 @@ private theorem univInProof_17 (σ : Type) [Fintype σ] (g : ℕ) : (univInProof
   ⟨by show Fintype.card Empty ≤ g; rw [Fintype.card_eq_zero]; exact Nat.zero_le g, fun j => j.elim, fun _ => ⟨by simp [univInProof_15], by simp [univInProof_15]⟩⟩
 
 private theorem univGtElim {σ F : Type} [Fintype σ] [Field F] (t : σ → F) :
-    (univInProof_15 σ).RelativeInequalityAt (fun j => j.elim) t :=
+    (univInProof_15 σ).IsEtalePoint (fun j => j.elim) t :=
   ⟨⟨fun i => i.elim, fun _ _ _ => funext fun i => i.elim⟩,
     ⟨fun i hi => absurd (Finset.mem_univ i) hi, fun _ hvImpl _ => funext fun l => hvImpl l (Finset.mem_univ l)⟩⟩
 
-private theorem powLeJump_5 {G : ℕ → ℕ} (hG : ValuationCondition G) {g d k : ℕ} (hk : k ≤ g) :
+private theorem powLeJump_5 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {g d k : ℕ} (hk : k ≤ g) :
     G^[k + 1] (G^[g] g + d) ≤ jump G (g + d) := by
   have h1 : G^[g] g + d ≤ G^[g + 1] (g + d) :=
-    hG.add_memInProof (hG.powLeSize le_rfl (Nat.le_add_right g d)) ((Nat.le_add_left d g).trans (hG.bLePow g _))
+    hG.add_le_iterate_succ (hG.iterate_mono le_rfl (Nat.le_add_right g d)) ((Nat.le_add_left d g).trans (hG.le_iterate g _))
   refine (hG.powBoundInProof_32 (k + 1) h1).trans (hG.powLeJump_2 ?_)
   have h2 : (g + d + 1) + (g + d + 1) ≤ G^[2] (g + d) :=
-    hG.add_memInProof (by rw [Function.iterate_one]; exact hG.valuationStrictBound_2 (g + d))
-      (by rw [Function.iterate_one]; exact hG.valuationStrictBound_2 (g + d))
-  have h3 : G^[2] (g + d) ≤ G^[99] (g + d) := hG.powLeSize (by norm_num) le_rfl
+    hG.add_le_iterate_succ (by rw [Function.iterate_one]; exact hG.lt_apply (g + d))
+      (by rw [Function.iterate_one]; exact hG.lt_apply (g + d))
+  have h3 : G^[2] (g + d) ≤ G^[99] (g + d) := hG.iterate_mono (by norm_num) le_rfl
   omega
 
-private theorem powLeJump_3 {G : ℕ → ℕ} (hG : ValuationCondition G) {g i : ℕ} (hi : i ≤ g) :
+private theorem powLeJump_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {g i : ℕ} (hi : i ≤ g) :
     G^[i + 1] g ≤ jump G g :=
-  hG.powLeJump_2 (by have := hG.addLeMax 99 g; omega)
+  hG.powLeJump_2 (by have := hG.add_le_iterate 99 g; omega)
 
 theorem levelHcard : LiftConditionLiftCondition := by
   intro G G' hJImpl level g σ ν _ _ _ _ ρ hcard hρ F _ _ x v hT hV hH
@@ -72,34 +72,34 @@ theorem levelHcard : LiftConditionLiftCondition := by
       rw [← Function.iterate_succ_apply' G k E, hE]; exact (powLeJump_5 hG hk).trans (hJumpIdentity _)
     exact_mod_cast this
   have hpos : ∀ k, (0 : ℝ) < G^[k] E := fun k => by
-    have := hG.bLePow k E
+    have := hG.le_iterate k E
     exact_mod_cast (show 0 < G^[k] E by omega)
   have step : ∀ (k i : ℕ) (S : MvPolynomialSmallAevalIsLeftData σ) (c : S.γ → F), k ≤ g → i + S.T.card ≤ g → S.CardNatAbsCondition (G^[i] g) →
-      S.RelativeInequalityAt c (x ∘ .inl) → (∀ j, G (G^[k] E) * ht (c j) ≤ ∑ l, ht (x l)) →
+      S.IsEtalePoint c (x ∘ .inl) → (∀ j, G (G^[k] E) * ht (c j) ≤ ∑ l, ht (x l)) →
       Exceptional (G^[i + 1] g) (x ∘ .inl) ∨ ∃ (S' : MvPolynomialSmallAevalIsLeftData σ) (c' : S'.γ → F), S'.CardNatAbsCondition (G^[i + 1] g) ∧
-        S'.RelativeInequalityAt c' (x ∘ .inl) ∧ (∀ j, ht (c' j) ≤ 1 / (G^[k] E : ℝ) * ∑ l, ht (x l)) ∧ S'.T.card < S.T.card := by
+        S'.IsEtalePoint c' (x ∘ .inl) ∧ (∀ j, ht (c' j) ≤ 1 / (G^[k] E : ℝ) * ∑ l, ht (x l)) ∧ S'.T.card < S.T.card := by
     intro k i S c hk hi hS hc hcj
-    have hgi : g ≤ G^[i] g := hG.bLePow i g
+    have hgi : g ≤ G^[i] g := hG.le_iterate i g
     have hd' : G^[i] g + finrank ℚ F ≤ G^[k] E :=
-      hE ▸ (Nat.add_le_add_right (hG.powLeSize (by omega) le_rfl) _).trans (hG.bLePow k _)
+      hE ▸ (Nat.add_le_add_right (hG.iterate_mono (by omega) le_rfl) _).trans (hG.le_iterate k _)
     have hr : (1 : ℝ) ≤ (G^[k] E : ℕ) * (1 / (G^[k] E : ℝ)) := by rw [mul_one_div_cancel (hpos k).ne']
     rw [Function.iterate_succ_apply']
     exact level (G^[i] g) σ ν ρ S (hcard.trans hgi) (fun l => boundedDegree hgi (hρ l)) hS F (G^[k] E) _ hd' hr
       x v c hT hc (mulLeMulOfNonnegRight hgi hV) (hm k hk) hcj
   have key : ∀ (k i : ℕ) (S : MvPolynomialSmallAevalIsLeftData σ) (c : S.γ → F), k ≤ g → S.T.card ≤ k → i + S.T.card ≤ g →
-      S.CardNatAbsCondition (G^[i] g) → S.RelativeInequalityAt c (x ∘ .inl) → (∀ j, G (G^[k] E) * ht (c j) ≤ ∑ l, ht (x l)) →
+      S.CardNatAbsCondition (G^[i] g) → S.IsEtalePoint c (x ∘ .inl) → (∀ j, G (G^[k] E) * ht (c j) ≤ ∑ l, ht (x l)) →
       Exceptional (G^[g + 1] g) (x ∘ .inl) := by
     intro k
     induction k with
     | zero =>
       intro i S c hk hT0Impl hi hS hc hcj
       rcases step 0 i S c hk hi hS hc hcj with h | ⟨S', c', -, -, -, hlt⟩
-      · exact exceptionalInProof (hG.powLeSize (by omega) le_rfl) h
+      · exact exceptionalInProof (hG.iterate_mono (by omega) le_rfl) h
       · omega
     | succ k ih =>
       intro i S c hk ncardInProof_5 hi hS hc hcj
       rcases step (k + 1) i S c hk hi hS hc hcj with h | ⟨S', c', hS', hc', hNormEqBy_7, hlt⟩
-      · exact exceptionalInProof (hG.powLeSize (by omega) le_rfl) h
+      · exact exceptionalInProof (hG.iterate_mono (by omega) le_rfl) h
       refine ih (i + 1) S' c' (by omega) (by omega) (by omega) hS' hc' fun j => ?_
       have hNeInProof := (hpos (k + 1)).ne'
       rw [← Function.iterate_succ_apply' G k E]

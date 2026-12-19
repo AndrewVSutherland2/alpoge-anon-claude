@@ -17,9 +17,9 @@ theorem ofApplyEqShift (P : MatrixInProof) {h η : ℝ} (hh : 0 < h) (hη : 0 < 
   unfold MatrixInProof.of_applyInProof
   split_ifs with hμ
   · congr 1
-    have differentiableOnEqExp : Real.log (μ / (h * Real.exp (i₀ * η))) = Real.log (μ / h) - i₀ * η := by
+    have argumentInProof_397 : Real.log (μ / (h * Real.exp (i₀ * η))) = Real.log (μ / h) - i₀ * η := by
       rw [← div_div, Real.log_div (div_pos hμ hh).ne' (Real.exp_pos _).ne', Real.log_exp]
-    rw [differentiableOnEqExp, sub_div, mul_div_cancel_right₀ _ hη.ne', Int.ceil_sub_intCast]
+    rw [argumentInProof_397, sub_div, mul_div_cancel_right₀ _ hη.ne', Int.ceil_sub_intCast]
     ring
   · rfl
 

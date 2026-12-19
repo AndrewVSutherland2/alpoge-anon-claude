@@ -21,13 +21,13 @@ variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 open MemClosedBallAbsLeSqrtTheory NeZeroSubmoduleExpIdentityMLeNData
 
-theorem spanUnivBound_6 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.NeZeroSubmoduleExpIdentityMLeNData, (F.M : ℝ) ≤ E.Z ^ κ →
+theorem spanUnivBound_6 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.NeZeroSubmoduleExpIdentityMLeNData, (F.M : ℝ) ≤ E.Z ^ κ →
       E.S.b F.Y (E.mLeN_2 F.p) - E.S.b F.spanUniv_3 (E.mLeN_2 F.p) ≤
         E.S.b F.mLeN (E.mLeN_2 (E.ℛ.fractionRingAlgebraMap F.polynomialMvPolynomial F.q F.X)) + E.g.β * (E.Z ^ k)⁻¹ := by
   exact spanUnivBound_4
 
 set_option maxHeartbeats 800000 in
-theorem icoBound_2 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.NeZeroSubmoduleExpIdentityMLeNData,
+theorem icoBound_2 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.NeZeroSubmoduleExpIdentityMLeNData,
     E.Z ^ (2 * k + 20) ≤ F.M → (F.M : ℝ) ≤ E.Z ^ (2 * k + 21) →
       E.S.b F.mLeN (E.S.isUnitIffEval (E.icoInProof F.σ F.r F.X)) -
           (Real.sqrt E.N₁)⁻¹ * radius F.mLeN * radius (E.icoInProof F.σ F.r F.X) - E.g.β * (E.Z ^ k)⁻¹ ≤
@@ -57,9 +57,9 @@ theorem icoBound_2 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) 
   have hCells_2 : (F.M : ℝ) ≤ E.Z ^ (2 * k + 21) := hM2
   obtain ⟨hX, hXs, -⟩ := (indepIff (E := F.X) (E' := fun ω k => F.elimInProof_4 k ω)).1 F.valuationIdentity_2
   obtain ⟨hBoundedDegreeIdentity, -⟩ := (iffCardSubmoduleIndep (E := F.elimInProof_4)).1 hXs
-  obtain ⟨xEqZero, hMkHu_2, -, -, traceEqZero⟩ := h9Impl E (hO mkHu (by omega)) F
+  obtain ⟨argumentInProof_444, hMkHu_2, -, -, traceEqZero⟩ := h9Impl E (hO mkHu (by omega)) F
   have distInProof_15 : radius F.mLeN ≤ E.Z :=
-    MemClosedBallAbsLeSqrtTheory.xLeSqrt (valueNonneg _) hZp.le (h10Impl E (hO valuePosOneNeZero (by omega)) F.m F.q F.y F.X xEqZero hX)
+    MemClosedBallAbsLeSqrtTheory.xLeSqrt (valueNonneg _) hZp.le (h10Impl E (hO valuePosOneNeZero (by omega)) F.m F.q F.y F.X argumentInProof_444 hX)
   have hDistBoundIdentity_3 : F.distBound_5 ^ 2 ≤ E.Z ^ 2 := h10Impl E (hO valuePosOneNeZero (by omega)) F.m F.q F.c F.X traceEqZero hX
   have hysImpl : radius F.spanUniv_3 ≤ E.Z ^ (2 * k + 22) := by
     have h := h11Impl E (hO arithmeticConstantTuple_3 (by omega)) (ν := Fin F.M) F.m (fun _ => F.y) (fun _ => F.q₁) F.elimInProof_4
@@ -112,7 +112,7 @@ theorem icoBound_2 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) 
   have hw1 : ∑ _j : Fin F.M, ((Finset.univ : Finset (Fin F.M)).card : ℝ)⁻¹ = 1 := by
     simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
     exact mul_inv_cancel₀ hM0Impl.ne'
-  have hJImpl := LocalImpl.MetricSpaceDivPowTheory.sumBound_86 E.S.surjectiveIffValuation F.Y Finset.univ
+  have hJImpl := ResidueTowers.MetricSpaceDivPowTheory.sumBound_86 E.S.surjectiveIffValuation F.Y Finset.univ
     (fun _ => ((Finset.univ : Finset (Fin F.M)).card : ℝ)⁻¹) F.commuteIdentity (fun _ _ => inv_nonneg.2 (Nat.cast_nonneg _)) hw1
   have hb : E.S.b F.mLeN (E.mLeN_2 (E.ℛ.fractionRingAlgebraMap F.residueIdentity F.q F.X)) + (E.A : ℝ) * radius F.spanUniv_3 ^ 2 -
       E.g.β * (E.Z ^ (k + 3))⁻¹ ≤ E.S.b F.Y F.grpOver := by
@@ -128,7 +128,7 @@ theorem icoBound_2 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) 
   have hPowEqMono_4 := h1 E (hO c1 (by omega)) F hCells_2
   have ModelSpecCondition : radius F.mLeN * (E.g.β * (E.Z ^ k)⁻¹ * (E.Z ^ 3)⁻¹) ≤ E.Z * (E.g.β * (E.Z ^ k)⁻¹ * (E.Z ^ 3)⁻¹) :=
     mul_le_mul_of_nonneg_right distInProof_15 (mul_nonneg he0 (hAlgebraicIndependentGt 3).le)
-  have BinaryPolynomialImpl := mul_le_mul distInProof_15 hDistBound_15 dist_nonneg hZp.le
+  have argumentInProof_136 := mul_le_mul distInProof_15 hDistBound_15 dist_nonneg hZp.le
   have subIff := mul_le_mul hysImpl hD dist_nonneg (hPowEqPowAdd _).le
   have n1 : E.Z * (E.Z ^ 3)⁻¹ = (E.Z ^ 2)⁻¹ := by field_simp <;> ring
   have n2Impl : E.Z * (E.Z ^ (2 * k + 26))⁻¹ ≤ (E.Z ^ 2)⁻¹ :=
@@ -147,7 +147,7 @@ theorem icoBound_2 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) 
   have matrixCondition_7 := mul_le_mul_of_nonneg_left powBoundInProof_3 he0
   have hMap_48 := mul_le_mul_of_nonneg_left addLePow he0
   have hMap_9 := mul_le_mul_of_nonneg_left hPowEqInvAnti_2 he0
-  linarith [ha, hb, hc3, distInProof_14, hExpIdentity_6, hPowEqMono_4, colIdentityMemValuationSubring, BinaryPolynomialImpl, subIff, ModelSpecCondition, IsNoetherianRingIsAlgebraicCondition, valuationSubringInProof_4, MatrixIntermediateFieldCondition_4, matrixCondition_7, hMap_48, hMap_9, subgroupInProof_124]
+  linarith [ha, hb, hc3, distInProof_14, hExpIdentity_6, hPowEqMono_4, colIdentityMemValuationSubring, argumentInProof_136, subIff, ModelSpecCondition, IsNoetherianRingIsAlgebraicCondition, valuationSubringInProof_4, MatrixIntermediateFieldCondition_4, matrixCondition_7, hMap_48, hMap_9, subgroupInProof_124]
 
 end ArtinLSeries.LocalResolutionData
 

@@ -29,7 +29,7 @@ theorem submoduleSize_16 (Y N' : ℕ) (i : Fin 2) : IsDeterminedBy (submoduleInP
 theorem existsSubmoduleZMod_5 (IsSymmSubCondition : PrimePowerFiltrationSystem D) (hw : IooCondition) {t lam e S : ℝ} {k i₀ n : ℕ} {om : ℕ → ℝ → ℝ≥0}
     (h : LamValuePosKPosLamData t lam e S k i₀ n om) {Y N' : ℕ} {δ ζ : ℝ} (hY : 2 ≤ Y) (hN : 2 ≤ N') (hYLeP : Y ≤ p)
     (hQ : p ^ (n + 1) ≤ Y * N') (coprimeCard : p ^ n ≤ N') (hS : 1 ≤ S) (hn : (n : ℝ) ≤ S)
-    (hnp : n * Real.log p ≤ S) (differentiableOnEqExp : Real.sqrt (2 * Real.log ((Y : ℝ) * N')) + 1 ≤ S) (ht : 1 ≤ t) (hValuePos_6 : 0 < PowLeNamesEtaSideData.rangeBound Y S) (hRangeBoundLeY : PowLeNamesEtaSideData.rangeBound Y S ≤ Y)
+    (hnp : n * Real.log p ≤ S) (argumentInProof_397 : Real.sqrt (2 * Real.log ((Y : ℝ) * N')) + 1 ≤ S) (ht : 1 ≤ t) (hValuePos_6 : 0 < PowLeNamesEtaSideData.rangeBound Y S) (hRangeBoundLeY : PowLeNamesEtaSideData.rangeBound Y S ≤ Y)
     (hSubLeMul : (p : ℝ) - Y ≤ ζ * PowLeNamesEtaSideData.rangeBound Y S) (hζ : ζ ≤ 1) (hValueNonneg_2 : 0 ≤ ζ)
     (hAddLeP : 4 * PowLeNamesEtaSideData.rangeBound Y S + k ≤ p) (hk3 : 3 ≤ k) (zeroLeCardDistinct : k * t ≤ p)
     (hτ : PowLeNamesEtaSideData.rangeInProof_2 p n N' ≤ 1 / 8) (hCardLeG_2 : PowLeNamesEtaSideData.primesENNReal S p n Y N' ≤ 1) (hValueNonneg_4 : PowLeNamesEtaSideData.injectiveEqCard S p n N' ≤ δ ^ 2 / 4)

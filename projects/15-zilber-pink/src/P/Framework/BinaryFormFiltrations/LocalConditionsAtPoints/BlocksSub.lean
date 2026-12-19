@@ -16,7 +16,7 @@ def subInProof_50 (A : M.Sub ι) : ℝ := rank (⊤ : M.Sub ι) - rank A
 theorem subLeSubLeftMonotoneLe {A B : M.Sub ι} (h : A ≤ B) : subInProof_50 B ≤ subInProof_50 A :=
   sub_le_sub_left (FiniteMassSubmoduleSystem.strictMono_rank.monotone h) _
 
-theorem comapSubmoduleSub_2 (t : Matrix κ ι K) (B : M.Sub κ) :
+theorem comapSub_2 (t : Matrix κ ι K) (B : M.Sub κ) :
     subInProof_50 (M := M) (B.comap t) = subInProof_50 B - subInProof_50 (M := M) (map t ⊤ ⊔ B) := by
   have h := congrArg ENNReal.toReal (M.rel_map t ⊤ B)
   rw [FiniteMassSubmoduleSystem.relIdentity_4, FiniteMassSubmoduleSystem.relIdentity_4] at h
@@ -37,10 +37,10 @@ theorem comapSubmoduleSubmoduleSystem {t : Matrix κ ι K} {t' : Matrix κ' ι' 
     (gEqInl : map J (⊤ : M.Sub κ) = ⊤) (ht : map J (map t (⊤ : M.Sub ι)) ≤ map t' ⊤) (hB : B.map J ≤ B') :
     subInProof_50 B' - subInProof_50 (M := M) (B'.comap t') ≤ subInProof_50 B - subInProof_50 (M := M) (B.comap t) := by
   have hC : map J (map t ⊤ ⊔ B) ≤ map t' ⊤ ⊔ B' := by
-    rw [SubmoduleSystem.Sub.subDirectSumSubmodules]
+    rw [SubmoduleSystem.Sub.map_sup]
     exact sup_le_sup ht hB
   have := (subLeSubLeftMonotoneLe hC).trans (subMonotoneLe J gEqInl _)
-  rw [comapSubmoduleSub_2 t B, comapSubmoduleSub_2 t' B']
+  rw [comapSub_2 t B, comapSub_2 t' B']
   linarith
 
 section Blocks
@@ -98,10 +98,10 @@ theorem sumBound_66 {L X V τ : Type} [Fintype L] [Fintype X] [Fintype V] [Finty
     have := SubmoduleSystem.Sub.iffIffConst.1 (hB x v) ⟨_, SubmoduleSystem.Sub.submoduleSystemIff.1 hz (ℓ x v), rfl⟩
     simpa only [hJ'] using this
   have h1 : (SubmoduleSystem.Sub.pi E).comap (selImpl K Prod.fst) = ⨅ l, E l := SubmoduleSystem.Sub.ext fun z => by
-    simp only [SubmoduleSystem.Sub.comapSubmoduleIff_2, SubmoduleSystem.Sub.submoduleSystemIff, ComapEqTruncTheory.iffKeyInf, Function.comp_apply]
+    simp only [SubmoduleSystem.Sub.comapIff_2, SubmoduleSystem.Sub.submoduleSystemIff, ComapEqTruncTheory.iffKeyInf, Function.comp_apply]
   have h2 : (SubmoduleSystem.Sub.pi fun x => SubmoduleSystem.Sub.pi (B x)).comap (selImpl K fun q : (τ × V) × X => (q.1.1, q.2)) =
       SubmoduleSystem.Sub.pi fun x => ⨅ v, B x v := SubmoduleSystem.Sub.ext fun z => by
-    simp only [SubmoduleSystem.Sub.comapSubmoduleIff_2, SubmoduleSystem.Sub.submoduleSystemIff, ComapEqTruncTheory.iffKeyInf, Function.comp_apply]
+    simp only [SubmoduleSystem.Sub.comapIff_2, SubmoduleSystem.Sub.submoduleSystemIff, ComapEqTruncTheory.iffKeyInf, Function.comp_apply]
   have key := comapSubmoduleSubmoduleSystem gEqInl ht hB'
   rw [h1, h2] at key
   simp only [submoduleSystemSub_28] at key

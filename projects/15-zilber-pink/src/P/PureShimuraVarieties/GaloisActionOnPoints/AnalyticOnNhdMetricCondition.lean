@@ -1,4 +1,4 @@
-import P.PureShimuraVarieties.GaloisActionOnPoints.RelativeInequalityAt
+import P.PureShimuraVarieties.GaloisActionOnPoints.ConjugatesJetsAt
 import P.PureShimuraVarieties.GaloisActionOnPoints.PolynomialMvPolynomial
 import P.PureShimuraVarieties.GaloisActionOnPoints.EvalEqProdRootsGrw
 import P.PureShimuraVarieties.HermitianSymmetricDomains.InjMatrix
@@ -35,11 +35,11 @@ theorem valuationLePow (bs : SubringBaseCondition) (fpImpl : TorCondition) (al :
     exact e ▸ sum_mem fun i _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨γ i, (a i).1, rfl⟩)
 
 variable {D : Dt} {e : FlipCondition D.n ℝ} {w : MatrixMvPolynomialCondition D.n ℝ}
-theorem valueEqZero_288 (h : ∀ y ∈ D.X, w ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ (y - D.y₀) = 0) : ∀ y ∈ D.X, ad D.L ℝ y *ᵥ w = 0 := fun y hy =>
+theorem valueEqZero_288 (h : ∀ y ∈ D.X, w ⬝ᵥ killingMatrix D.L ℝ *ᵥ (y - D.y₀) = 0) : ∀ y ∈ D.X, ad D.L ℝ y *ᵥ w = 0 := fun y hy =>
   AutomorphicForms.G.vEqZero_7 (yMemPts hy) (by
     generalize matrixInProof_21 D.L y *ᵥ _ = v
-    have := hasDerivAtGtNormedSpace (ad D.L ℝ v) (w ᵥ* isKillingDistinct D.L ℝ) y 0
-    rw [show (fun s : ℝ => _) = fun _ => w ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ D.y₀ from funext fun s => by
+    have := hasDerivAtGtNormedSpace (ad D.L ℝ v) (w ᵥ* killingMatrix D.L ℝ) y 0
+    rw [show (fun s : ℝ => _) = fun _ => w ⬝ᵥ killingMatrix D.L ℝ *ᵥ D.y₀ from funext fun s => by
       have := h _ (expMembership (s • v) hy)
       rwa [mulVec_sub, dotProduct_sub, sub_eq_zero, matrixMapSmulEq, dotProduct_mulVec] at this] at this
     have := this.unique (hasDerivAt_const _ _)
@@ -73,7 +73,7 @@ theorem continuousLinearMapProj (addBound_3 : F.LieSubmoduleCondition) (epImpl :
       (∀ B B', e.map ofReal * ι B = e.map ofReal * ι B' → π * B = π * B') ∧
       ∀ v, π * ad D.L ℚ v = ad D.L ℚ v * π ∧ ad D.L ℚ (π *ᵥ v) = π * ad D.L ℚ v := by
   obtain ⟨N, inlInr_2, hN⟩ := (addBound_3 D U _ t.1).1
-  have h0 : ∀ j, ∃ u ∈ U, ∀ x ∈ U, (Pi.single j 1 - u) ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ x = 0 := fun j => by
+  have h0 : ∀ j, ∃ u ∈ U, ∀ x ∈ U, (Pi.single j 1 - u) ⬝ᵥ killingMatrix D.L ℚ *ᵥ x = 0 := fun j => by
     obtain ⟨b, m, k⟩ := hN (Pi.single j 1)
     refine ⟨_, U.smul_mem (N : ℚ)⁻¹ m, fun x i => ?_⟩
     rw [← smul_zero (N : ℚ)⁻¹, ← k x i, ← smul_dotProduct, smul_sub, inv_smul_smul₀ (Nat.cast_ne_zero.2 inlInr_2.ne'),
@@ -85,8 +85,8 @@ theorem continuousLinearMapProj (addBound_3 : F.LieSubmoduleCondition) (epImpl :
     exact sum_mem fun j _ => by rw [mulVec_smul, hπ]; exact U.smul_mem _ (u1 j)
   have p2 : e.map ofReal * ι π = e.map ofReal := aEqB_97 fun j => by
     have := aevalIffSumAlgEquiv epsilonMulVecMulVec h (w := isAdicCompleteIdeal (Pi.single j 1 - u j)) (valueEqZero_288 fun y hy => submoduleIff (W := LinearMap.ker
-      (dotProductBilin ℝ ℝ (isAdicCompleteIdeal (Pi.single j 1 - u j)) ∘ₗ (isKillingDistinct D.L ℝ).mulVecLin)) |>.2 (fun x m => by
-        simpa [isAdicCompleteIdeal, dotProduct, mulVec, isKillingDistinct] using congrArg (Rat.cast : ℚ → ℝ) (primrecGtUnpair j x m)) (s.ge hy).2)
+      (dotProductBilin ℝ ℝ (isAdicCompleteIdeal (Pi.single j 1 - u j)) ∘ₗ (killingMatrix D.L ℝ).mulVecLin)) |>.2 (fun x m => by
+        simpa [isAdicCompleteIdeal, dotProduct, mulVec, killingMatrix] using congrArg (Rat.cast : ℚ → ℝ) (primrecGtUnpair j x m)) (s.ge hy).2)
     rw [show isAdicCompleteIdeal (Pi.single j 1 - u j) = isAdicCompleteIdeal _ - isAdicCompleteIdeal _ from funext fun _ => Rat.cast_sub _ _, mulVec_sub, sub_eq_zero] at this
     rw [← mulVec_mulVec, comapIdentityIdentity_53, hπ, ← comapIdentityEqOfReal, ← comapIdentityEqOfReal, this]
   have p3Impl : ∀ v v', e.map ofReal *ᵥ comapIdentity (isAdicCompleteIdeal v) = e.map ofReal *ᵥ comapIdentity (isAdicCompleteIdeal v') → π *ᵥ v = π *ᵥ v' := fun v v' k => by
@@ -100,21 +100,21 @@ theorem continuousLinearMapProj (addBound_3 : F.LieSubmoduleCondition) (epImpl :
     mulVec_injective (funext fun v => by
       rw [← mulVec_mulVec, ← mulVec_mulVec]
       exact p3Impl _ _ (by rw [← comapIdentityIdentity_53, ← comapIdentityIdentity_53, mulVec_mulVec, mulVec_mulVec, k]))
-  have primrecGt : isKillingDistinct D.L ℚ * π = πᵀ * isKillingDistinct D.L ℚ * π := Matrix.ext fun i j => by
+  have primrecGt : killingMatrix D.L ℚ * π = πᵀ * killingMatrix D.L ℚ * π := Matrix.ext fun i j => by
     have := primrecGtUnpair i _ (u1 j)
     rw [sub_dotProduct, sub_eq_zero, ← hπ, ← hπ, ← vecMul_transpose π (Pi.single i 1), ← dotProduct_mulVec, mulVec_mulVec,
       mulVec_mulVec, ← mul_assoc] at this
     simp only [single_one_dotProduct, mulVec_single_one] at this
     exact this
-  have mulVecAddMulVecSmul : πᵀ * isKillingDistinct D.L ℚ = isKillingDistinct D.L ℚ * π := by
+  have mulVecAddMulVecSmul : πᵀ * killingMatrix D.L ℚ = killingMatrix D.L ℚ * π := by
     have := congrArg transpose primrecGt
     rwa [transpose_mul, transpose_mul, transpose_mul, transpose_transpose, matrixCastEq, ← mul_assoc, ← primrecGt] at this
   have baseInProof : ∀ v, π * ad D.L ℚ v = ad D.L ℚ v * π := fun v => by
     have a := primrecGtPair (ad D.L ℚ v * π) (ad D.L ℚ v) (by
       rw [map_mul, comapIdentityIdentity_62, ← mul_assoc, ((epsilonMulVecMulVec D e h).2.1 _).1, ← ((epsilonMulVecMulVec D e h).2.1 _).2, mul_assoc, p2])
-    have b := congrArg (·ᵀ * isKillingDistinct D.L ℚ) a
+    have b := congrArg (·ᵀ * killingMatrix D.L ℚ) a
     simp only [transpose_mul, mul_assoc, mulVecAddMulVecSmul] at b
-    simp only [← mul_assoc _ (isKillingDistinct D.L ℚ), mulIdentity_13, neg_mul, mul_neg, neg_inj, mul_assoc (isKillingDistinct D.L ℚ), mulVecAddMulVecSmul, a] at b
+    simp only [← mul_assoc _ (killingMatrix D.L ℚ), mulIdentity_13, neg_mul, mul_neg, neg_inj, mul_assoc (killingMatrix D.L ℚ), mulVecAddMulVecSmul, a] at b
     exact ((isUnit_iff_isUnit_det _).2 (detNeZero D.mem).isUnit).mul_left_cancel b
   exact ⟨π, p1, p2, fun v k => (p3Impl v 0 (by
     rw [← comapIdentityEqOfReal, ← comapIdentityEqOfReal, k, show isAdicCompleteIdeal (0 : MatrixMvPolynomialCondition D.n ℚ) = 0 from funext fun _ => Rat.cast_zero, mulVec_zero])).trans
@@ -229,8 +229,8 @@ theorem specIdentity_2 (addBound_3 : F.LieSubmoduleCondition) (cn : AutomorphicF
   refine ⟨a, ⟨⟨(rank_of_isUnit _ (IsUnit.of_mul_eq_one _ v')).trans (Fintype.card_fin _), rfl, b4Impl.fderivIdentity v, fun x m => ?_⟩,
     fun x k => ?_⟩, c1, c3Impl.symm⟩
   · exact (connectedComponentIn_eq c.ok.2.1).ge ((isPreconnected_connectedComponentIn.image (matrixInProof_4 a *ᵥ ·)
-      (continuous_const.matrix_mulVec continuous_id).continuousOn).subset_connectedComponentIn (F := pts D.L)
-      ⟨_, c.ok.1, c3Impl.symm⟩ (Set.image_subset_iff.2 fun z m => c2.pts (g' := matrixInProof_4 b) (by rw [← mulIdentity_4, v', matrixEqOne])
+      (continuous_const.matrix_mulVec continuous_id).continuousOn).subset_connectedComponentIn (F := periodPoints D.L)
+      ⟨_, c.ok.1, c3Impl.symm⟩ (Set.image_subset_iff.2 fun z m => c2.mulVec_mem_periodPoints (g' := matrixInProof_4 b) (by rw [← mulIdentity_4, v', matrixEqOne])
         (yMemPts m)) ⟨x, m, rfl⟩)
   · have i := congrArg (fun M => a *ᵥ M *ᵥ x) b3Impl
     simp only [← mulVec_mulVec, sub_mulVec, one_mulVec, p3Impl x (aevalIffSumAlgEquiv epsilonMulVecMulVec h k), sub_zero] at i

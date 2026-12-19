@@ -3,7 +3,7 @@ module
 public import P.RationalPointApproximation.BoxShearEstimates.InjectiveGtMatrix
 
 namespace ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.ResidueGeometry.FamElimInrDepNilData
-export _root_.ArithmeticProofFramework.ResidueGeometry.FamElimInrDepNilData (existsCharZeroIsAlgClosed)
+export _root_.ArithmeticProofFramework.ResidueGeometry.RenamedBlock (smulNegCoordinateFiltration)
 end ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.ResidueGeometry.FamElimInrDepNilData
 namespace ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.ResidueGeometry
 export _root_.ArithmeticProofFramework.ResidueGeometry (logIdentityCardBoundLe iocIdentity lamBound_4 isRatBound subIffLeIsRat resIdentity_14)
@@ -38,14 +38,14 @@ theorem logIdentity_7 : H (submoduleSize B.I) = Real.log q + Real.log q' := by
     Real.log_mul (by positivity) (by positivity)]
 
 variable {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p} [W.IsDense]
-theorem labelMonoGt (hp : 7 ≤ p) (θ : ℝ≥0) {z : W.M.F} (hz : IsFixedByStabilizer (pairVariables B.X B.Y) z) : countableAlgebraicNumbers θ B z =
+theorem labelMonoGt (hp : 7 ≤ p) (θ : ℝ≥0) {z : W.M.F} (hz : IsFixedByStabilizer (pairVariables B.X B.Y) z) : boxTranslateCombination θ B z =
     projFixedByStabilizer (submoduleSize B.I) (hZImpl p (fun v => (toNNRealSubmodule v : ℤ)) (fun v => B.g (toNNRealSubmodule v) • z) 6 ⊞₂ θ • negCoordinateFiltration W B.I) := by
   have fix : ∀ v, IsFixedByStabilizer (submoduleSize B.I) (B.g (toNNRealSubmodule v) • z) := fun v => (hz.smul _).mono fun ω ω' e => by
     obtain ⟨ex, eyImpl⟩ := Prod.ext_iff.1 ((B.submoduleSize_2 h h').1 ω ω' e)
     change (moveVar _ B.X ω, moveVar _ B.Y ω) = (moveVar _ B.X ω', moveVar _ B.Y ω')
     rw [B.mvPolynomialInl, B.mvPolynomialInl_2]
     simp only [mvPolynomialPolynomial_2, lieLeNorm, show coordVar q B.naturalInProof_3 ω = _ from ex, show coordVar q' B.naturalInProof_2 ω = _ from eyImpl]
-  rw [countableAlgebraicNumbers, iocIdentity (B := FamElimInrDepNilData.cardLeMul B.I) (setoidIdentity _) (injectiveAlgebraicClosure (injectiveGtAlgebraicClosure hp) fix 6), FamElimInrDepNilData.existsCharZeroIsAlgClosed, FamElimInrDepNilData.cardLeMul,
+  rw [boxTranslateCombination, iocIdentity (B := RenamedBlock.ofFinset B.I) (setoidIdentity _) (injectiveAlgebraicClosure (injectiveGtAlgebraicClosure hp) fix 6), RenamedBlock.smulNegCoordinateFiltration, RenamedBlock.ofFinset,
     one_smul]
 
 end Shadow

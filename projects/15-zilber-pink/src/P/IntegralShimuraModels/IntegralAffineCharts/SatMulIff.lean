@@ -41,7 +41,7 @@ theorem vEqZero (b : W.S j) : ∃ (d : ℕ) (G : MvPolynomial _ (𝓞 K)) (u : W
   rfl
 variable [Fact p.Prime] (P : W.PrimeSubgroupEquivEtaleLamToData N v)
 include P
-theorem evalDistinct (mvPolynomialEval_4 : IsNoetherianRingFiniteTypeCondition) (evalEqFderiv : SubringCharZeroCondition) (mapDomainEqDegree : StdHomogeneousCondition) (sat : IsAlgClosedIntermediateField) {r m₀ c} (de : OverValuationCondition_2 v C r m₀ c ⊤) : ∀ a ∈ W.etaleCoordinates_2 v 3, ∀ i f, OverSpecOpensData a i f →
+theorem evalDistinct (mvPolynomialEval_4 : IsNoetherianRingFiniteTypeCondition) (argumentInProof_463 : SubringCharZeroCondition) (argumentInProof_483 : StdHomogeneousCondition) (sat : IsAlgClosedIntermediateField) {r m₀ c} (de : OverValuationCondition_2 v C r m₀ c ⊤) : ∀ a ∈ W.etaleCoordinates_2 v 3, ∀ i f, OverSpecOpensData a i f →
     ∀ (k : ℕ) (h : MvPolynomial (Fin (C.r 3)) ℤ), h.IsHomogeneous k → (∃ y, subfieldInProof_2 v C (h.map (Int.castRingHom _)) y) →
       ¬ (p : a.R) ∣ aeval f h := by
   rintro a ⟨R, _, δ, ι, h⟩ i f cf k Q hQ ⟨y₀, u₀⟩ natDegreeBound
@@ -49,8 +49,8 @@ theorem evalDistinct (mvPolynomialEval_4 : IsNoetherianRingFiniteTypeCondition) 
     fun g x c x' e => (DFunLike.congr_fun (comp_aeval x g.toIntAlgHom) Q).trans ((congrArg (aeval · Q) (funext e)).trans (hscImpl hQ _ c x'))
   obtain ⟨q, hq⟩ := h.cp.2.2.2 _ ((ev (ι.comp δ.φ) _ _ _ (co A P sat h cf)).symm ▸ natDegreeBound.mul_left _ : _ ∣ (ι.comp δ.φ) _)
   have pr := (Ideal.Quotient.isDomain_iff_prime _).1 δ.grImpl.2.2
-  obtain ⟨b, b1Impl, b2Impl⟩ := (evalEqFderiv _ Unit (fun _ => R) (fun _ => δ.φ) fun _ => etaleLam A mvPolynomialEval_4 δ).1 () 1 _ pr pr.one_notMem
-  obtain ⟨x, y₁, t, u⟩ := (mapDomainEqDegree _ _ _ _ W _ H N A p v P _ R δ).2.2.2 R (.id R) δ.grImpl _ (mt mem_span_singleton.2 b1Impl)
+  obtain ⟨b, b1Impl, b2Impl⟩ := (argumentInProof_463 _ Unit (fun _ => R) (fun _ => δ.φ) fun _ => etaleLam A mvPolynomialEval_4 δ).1 () 1 _ pr pr.one_notMem
+  obtain ⟨x, y₁, t, u⟩ := (argumentInProof_483 _ _ _ _ W _ H N A p v P _ R δ).2.2.2 R (.id R) δ.grImpl _ (mt mem_span_singleton.2 b1Impl)
   replace t : W.Pt y₁ (comapIffValuation_3 v (x.comp δ.φ)) := t.finrankBound δ.mulMemToSubmodule.le
   obtain ⟨d, G, w, w1Impl, w2Impl, submoduleExpSym⟩ := vEqZero A b
   have submatrixEqMul : ∀ a, (((x.comp δ.φ).comp (mvPolynomialInProof A _) a : v.V) : ℂ) = (a : K) := fun a => (t _).toPIdentity (A.lamBound_11 t.zModIff a)
@@ -87,8 +87,8 @@ theorem evalDistinct (mvPolynomialEval_4 : IsNoetherianRingFiniteTypeCondition) 
 omit A P
 
 open MvPowerSeries (constantCoeff) in
-theorem mkHu (mvPolynomialEval_4 : IsNoetherianRingFiniteTypeCondition) (tendstoGtCompletion : AddSubmonoidProjCondition) (evalEqFderiv : SubringCharZeroCondition) (mapDomainEqDegree : StdHomogeneousCondition) (sat : IsAlgClosedIntermediateField) : CardMvPolynomialCondition := fun D C s K W _ H N A p _ v P T o m e r m₀ c prodEqZero injectiveIdentity de integrableGt =>
-  ⟨evalDistinct A P mvPolynomialEval_4 evalEqFderiv mapDomainEqDegree sat de, by
+theorem mkHu (mvPolynomialEval_4 : IsNoetherianRingFiniteTypeCondition) (tendstoGtCompletion : AddSubmonoidProjCondition) (argumentInProof_463 : SubringCharZeroCondition) (argumentInProof_483 : StdHomogeneousCondition) (sat : IsAlgClosedIntermediateField) : CardMvPolynomialCondition := fun D C s K W _ H N A p _ v P T o m e r m₀ c prodEqZero injectiveIdentity de integrableGt =>
+  ⟨evalDistinct A P mvPolynomialEval_4 argumentInProof_463 argumentInProof_483 sat de, by
   rintro a ⟨R, _, δ, ι, h⟩ i f cf x y E I τ on addBound_2
   obtain ⟨τ', t1, t2⟩ := prodEqZero y τ addBound_2.2.2.1
   have t : W.Pt (o.pr y) (comapIffValuation_3 v ((x.comp ι).comp δ.φ)) := ((h.on _ _ _).1 on).1.finrankBound δ.mulMemToSubmodule.le

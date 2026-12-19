@@ -17,7 +17,7 @@ theorem gMemA (ch : PureShimura.N.EqvSymCondition) (p : matrixInProof_9 s E 0 y)
   have G := valuationLtOne s
   have h : ∀ Z, SubmoduleCondition s.H s.μ ⊤ Z → matrixInProof_40 s.H s.μ ℂ *ᵥ ex s.H Z *ᵥ a = 0 := fun Z l => funext fun i => by
     rw [matrixInProof_40, mulVec_diagonal]; split_ifs with b <;> simp [h Z l i, *]
-  have lo : ∀ v, SubmoduleCondition s.H s.μ ⊤ (matrixInProof_40 s.H s.μ ℂ *ᵥ v) := fun v => matrixMulVecDiagonal (by rw [mulVec_mulVec, SubmoduleSystem]) fun _ _ => trivial
+  have lo : ∀ v, SubmoduleCondition s.H s.μ ⊤ (matrixInProof_40 s.H s.μ ℂ *ᵥ v) := fun v => matrixMulVecDiagonal (by rw [mulVec_mulVec, weightProjection_mul_self]) fun _ _ => trivial
   have pm : ∀ v : MatrixMvPolynomialCondition s.s.N ℂ, submoduleInProof_32 s.H {w | w ⬝ᵥ s.μ ≤ -1} v → matrixInProof_40 s.H s.μ ℂ *ᵥ v = v := fun v b => matrixEqZ (Λ := ⊤) fun i e =>
     ⟨le_antisymm (b i e) (abs_le.1 (G.w i)).1, trivial⟩
   have du : ∀ u, (∀ Z, SubmoduleCondition s.H s.μ ⊤ Z → ad s.H.L ℂ Z *ᵥ u = 0) → ad s.H.L ℂ u * matrixInProof_40 s.H s.μ ℂ = 0 ∧
@@ -52,7 +52,7 @@ theorem gMemA (ch : PureShimura.N.EqvSymCondition) (p : matrixInProof_9 s E 0 y)
     have := traceIdentity (L := s.H.L) (ad s.H.L ℂ (matrixInProof_40 s.H s.μ ℂ *ᵥ v) *ᵥ a) G.h
     rw [G.submoduleMvPolynomialEq, mulIdentity_9, mul_sub, b, sub_zero, trace_mul_comm, b', trace_zero, mulVecDotProductEq, neg_dotProduct, vecMulTransposeDotProductMulVecEq, neg_neg, mulVecDotProductEq, G.submoduleMvPolynomialEq, mulIdentity_9,
       sub_mulVec, h0, sub_zero, mulVec_neg, dotProduct_neg, neg_eq_zero, traceIdentityTraceMulCommEq, mulVec_mulVec, ← matrixIdentity_273, ← mulVec_mulVec,
-      dotProduct_mulVec, vecMul_transpose, mulVec_mulVec, SubmoduleSystem] at this
+      dotProduct_mulVec, vecMul_transpose, mulVec_mulVec, weightProjection_mul_self] at this
     rwa [traceIdentityTraceMulCommEq]
   have a0 : submoduleInProof_32 s.H {w | w ⬝ᵥ s.μ = 0} a := fun i b => by
     have := congrFun (show arithmeticInProof_3 s.H s.μ ℂ *ᵥ a = 0 by rw [mulIdentity_9, sub_mulVec, h0, h3, sub_zero]) i
@@ -129,7 +129,7 @@ theorem sMemEval {S : EvenAevalIdentityValuationData} (cardDistinct : SpecialClo
   have key : ∀ o (ν : _ →₀ ℕ), ν.degree ≤ 3 → TrdegGeneralTypeCondition ((X ^ c₄) ^ (ce (matrixIdentity_10 s Λ) + 1)) ((Sum.elim (ψ ∘ g.f) (ψ' ∘ g.f) o).coeff ν) := fun o ν d => by
     classical
     let J : Option (Fin (matrixIdentity_10 s Λ)) → _ := (·.elim o fun i => .inl (I i))
-    obtain ⟨P, P0, colIdentityMemValuationSubring, BinaryPolynomialImpl, subIff⟩ := cardDistinct (fun i => .X (J (finSuccEquiv _ i))) hi ho (submoduleSpanInduction A.1.1) de hk.2.1 ⟨p, (isUnit_det_of_right_inverse
+    obtain ⟨P, P0, colIdentityMemValuationSubring, argumentInProof_136, subIff⟩ := cardDistinct (fun i => .X (J (finSuccEquiv _ i))) hi ho (submoduleSpanInduction A.1.1) de hk.2.1 ⟨p, (isUnit_det_of_right_inverse
       (mulEqOne_3 hk)).ne_zero, let ⟨_, _, _, _, ⟨A, a⟩, B, b⟩ := addIff_2.1 hk; ⟨A, B, a, b⟩⟩ (finsuppLapply_3 y U B _ A.1.1 de A.1.2.2.2.2 (by positivity)
       (dvd_mul_right _ _)) le_rfl fun i => ⟨by rw [MvPolynomial.totalDegree_X]; omega, fun μ => by
         rw [MvPolynomial.coeff_X']; split_ifs <;> simp only [abs_one, abs_zero] <;> omega⟩
@@ -149,7 +149,7 @@ theorem sMemEval {S : EvenAevalIdentityValuationData} (cardDistinct : SpecialClo
       (fun μ => ?_) (fun i => hsCard ⟨_, mul_ne_zero a0 n0, (ha _).2, by
         rw [hf, mul_assoc, mul_div_cancel₀ _ n0]; exact (ha _).2⟩ (by linarith)) ?_ ν d) (pow_le_pow_right₀ (by linarith) (Nat.le_succ _))
     · obtain ⟨μ, rfl⟩ := Finsupp.mapDomain_surjective (finSuccEquiv _).surjective μ
-      rw [MvPolynomial.coeff_rename_mapDomain _ (Equiv.injective _)]; exact PureShimura.W.ConsInjectiveIffLinearIndependentTheory.mono (BinaryPolynomialImpl μ) nu
+      rw [MvPolynomial.coeff_rename_mapDomain _ (Equiv.injective _)]; exact PureShimura.W.ConsInjectiveIffLinearIndependentTheory.mono (argumentInProof_136 μ) nu
     · rw [MvPolynomial.aeval_rename, ← r]
       refine congrArg (MvPolynomial.aeval · P) (funext fun i => ?_)
       simp only [Function.comp]
@@ -170,14 +170,14 @@ theorem submoduleEqM {A : Type} [CommRing A] (G : TwoFamGenSymData s.H s.μ A) {
     rwa [← mul_assoc, ← G.addEqMul b (n l'), add_neg_cancel_right]))
   rwa [G.addIdentity_65 b, mulVec_add, G.matrixEqZero_42, matrixEqZ b, zero_add, neg_add_eq_zero] at this
 
-theorem affineHeightImpl (ch : PureShimura.N.EqvSymCondition) : MvPolynomialFiniteDimensional := by
+theorem frameImage_bounded_equations (ch : PureShimura.N.EqvSymCondition) : MvPolynomialFiniteDimensional := by
   intro S cardDistinct finsuppLapply_3 ta _ primeInProof valuationLtIsAlgebraic gt condInr fl mvPowerSeriesDegree li D G _ cr
-  have existsCastSubmatrix := G.addGtCard.2.2.2
+  have argumentInProof_466 := G.addGtCard.2.2.2
   obtain ⟨c₁, ta⟩ := ta D
-  choose c₂ co using fun g => sMemEval (s := G.tosubmoduleInProof_7) cardDistinct finsuppLapply_3 primeInProof condInr fl mvPowerSeriesDegree cr g existsCastSubmatrix.fin.2.1 c₁
-  obtain ⟨c₃, b3Impl⟩ := (existsCastSubmatrix.fin.1.image c₂).bddAbove
+  choose c₂ co using fun g => sMemEval (s := G.tosubmoduleInProof_7) cardDistinct finsuppLapply_3 primeInProof condInr fl mvPowerSeriesDegree cr g argumentInProof_466.fin.2.1 c₁
+  obtain ⟨c₃, b3Impl⟩ := (argumentInProof_466.fin.1.image c₂).bddAbove
   obtain ⟨c₄, li⟩ := li G.tosubmoduleInProof_7 fun a h => by
-    obtain ⟨g, -, ξ, E, on⟩ := existsCastSubmatrix.gen D.y₀ (mem_connectedComponentIn D.mem)
+    obtain ⟨g, -, ξ, E, on⟩ := argumentInProof_466.gen D.y₀ (mem_connectedComponentIn D.mem)
     obtain ⟨n, l, f, e, -⟩ := oneLtLog (matrixInProof_248 (s := G.tosubmoduleInProof_7) on)
     have a := (valuationLtOne _).existsCharZeroIsAlgClosed.submoduleIsUnitIffIsUnitDet l
     exact gMemA ch (matrixInProof_249 (matrixInProof_248 on) (isAlgebraicValuation a).1 (insertDistinct f (analyticAtGtDet a))) (by
@@ -190,7 +190,7 @@ theorem affineHeightImpl (ch : PureShimura.N.EqvSymCondition) : MvPolynomialFini
   obtain ⟨f, c, c1, c2, e, hc⟩ := polynomialMvPolynomial T p (polynomialNeEval ge)
   have hValuePos_3 := ho.1
   have mvPolynomialInProof : (0 : ℝ) ≤ Module.finrank ℚ k := Nat.cast_nonneg _
-  have constantZeroImpl : (0 : ℝ) ≤ B := Nat.cast_nonneg _
+  have argumentInProof_141 : (0 : ℝ) ≤ B := Nat.cast_nonneg _
   have n1 : (n : ℝ) ≤ (Module.finrank ℚ k + η + B + 2) ^ c₁ :=
     (show (n : ℝ) ≤ (B + 2) ^ c₁ by exact_mod_cast n1).trans (pow_le_pow_left₀ (by linarith) (by linarith) _)
   obtain ⟨W, _, Z, w1Impl, -, z1Impl, w2Impl, z2Impl, f1, -, h1⟩ := co g ξ y E k η U t Λ q c B n θ _ on hi ho A de q1Impl.1 q2Impl T.1 f e (by linarith)

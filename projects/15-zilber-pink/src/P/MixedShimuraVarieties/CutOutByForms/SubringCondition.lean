@@ -6,13 +6,13 @@ namespace MixedShimuraBounds.R2Impl
 open PureShimura MixedShimura MixedShimura.SubmoduleFinAttributeCandData Filter
 variable {n : ℕ} {D : Datum n} {μ₀ : MatrixMvPolynomialCondition n ℂ} {Γ : Subgroup (memPts n)}
 
-theorem atTopMatrix (x : MatrixMvPolynomialCondition n ℚ) : ∀ᶠ s in atTop, matrixInProof_38 s x := eventually_all.2 fun _ => (eventually_ge_atTop _).and (eventually_ge_atTop _)
-theorem atTopInProof_33 (D : Datum n) : ∀ᶠ s in atTop, MatrixDerivationCondition D s := by
+theorem atTopMatrix (x : MatrixMvPolynomialCondition n ℚ) : ∀ᶠ s in atTop, HeightAtMost s x := eventually_all.2 fun _ => (eventually_ge_atTop _).and (eventually_ge_atTop _)
+theorem atTopInProof_33 (D : Datum n) : ∀ᶠ s in atTop, Small D s := by
   obtain ⟨T, e⟩ := IsNoetherian.noetherian D.u
   exact (eventually_ge_atTop n).and ((eventually_all.2 fun i => eventually_all.2 fun j => eventually_all.2 fun k =>
     tendsto_natCast_atTop_atTop.eventually_ge_atTop _).and ((atTopMatrix _).and ((T.eventually_all.2 fun x _ => atTopMatrix x).mono fun s h =>
       e.ge.trans (Submodule.span_mono fun x m => ⟨e.le (Submodule.subset_span m), h x m⟩))))
-theorem atTopCardCarrier (h : MixedShimura.DimCondition D μ₀ Γ) : ∀ᶠ s in atTop, Index D μ₀ Γ s :=
+theorem atTopCardCarrier (h : MixedShimura.Arithmetic D μ₀ Γ) : ∀ᶠ s in atTop, Index D μ₀ Γ s :=
   let ⟨_, f, t⟩ := h.2
   (eventually_ge_atTop _).mono fun _ l => ⟨h.1, f.toFinset, l, fun γ m => (t γ m).imp fun _ i => ⟨f.mem_toFinset.2 i.1, i.2⟩⟩
 theorem cutOutInWeight_6 {δ δ' : ℕ} {V} (h : CutOutInWeight D μ₀ Γ δ V) (l : δ ≤ δ') : CutOutInWeight D μ₀ Γ δ' V := h.imp fun _ h => ⟨fun _ m =>

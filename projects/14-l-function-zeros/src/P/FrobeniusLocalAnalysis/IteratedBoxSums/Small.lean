@@ -1,6 +1,6 @@
 module
 
-public import P.FrobeniusLocalAnalysis.IteratedBoxSums.NumberFieldIsGalois
+public import P.FrobeniusLocalAnalysis.IteratedBoxSums.Term
 public import P.FrobeniusLocalAnalysis.IteratedBoxSums.ToExtStrictBound
 public import P.FrobeniusLocalAnalysis.LowDigitEstimates.ToExtNeZero
 
@@ -32,7 +32,7 @@ private theorem existsLocalResolutionDataToExt : ∃ c : ℕ, ∀ E : LocalResol
     (fun _ => le_refl _) (fun _ => zero_le_one)
   simpa [boxSum, LocalLogConditionRLeTopLeData.B] using h.1
 
-theorem small (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.LocalLogConditionRLeTopLeData,
+theorem small (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.LocalLogConditionRLeTopLeData,
     MatrixDerivationCondition E.w.toExt E.sc.T F.B ∧ ∀ j < F.S.r, MatrixDerivationCondition E.w.toExt E.sc.T (wt F j) := by
   obtain ⟨c₁, h₁⟩ := existsLocalResolutionDataToExt (L := L)
   obtain ⟨c₂, h₂⟩ := BoxDepthTheory.toExtStrictBound hH

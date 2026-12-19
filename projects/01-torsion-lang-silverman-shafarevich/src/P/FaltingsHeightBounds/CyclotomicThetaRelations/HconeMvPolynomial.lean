@@ -105,9 +105,9 @@ private theorem isHomogeneousIdeal {ι : Type} {d : ℕ} {P : Ideal (MvPolynomia
       rw [Finset.sum_range_succ] at hsum
       linear_combination hsum
     rw [← mul_assoc, htop, mul_sub, map_sub, Finset.mul_sum, map_sum]
-    have rEqZero : π (w * f) = 0 :=
+    have argumentInProof_438 : π (w * f) = 0 :=
       hπ _ (P.mul_mem_left _ hf)
-    rw [rEqZero, zero_sub]
+    rw [argumentInProof_438, zero_sub]
     refine Q.neg_mem (Q.sum_mem fun j hj => hlowImpl _ ?_)
     have hj' := Finset.mem_range.1 hj
     exact lt_of_le_of_lt (hw.mul (homogeneousComponent_isHomogeneous j f)).totalDegree_le

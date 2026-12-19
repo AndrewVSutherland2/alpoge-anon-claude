@@ -1,7 +1,7 @@
 module
 
-public import P.Framework.GaussianModels.StepRankIntegrals.SMembership
-public import P.Framework.GaussianModelRealization.TaggedFunctionalRealization.GenDirectSumSubmodules
+public import P.Framework.GaussianModels.StepRankIntegrals.ColumnImageConstEqMapSmulOne
+public import P.Framework.GaussianModelRealization.TaggedFunctionalRealization.GenDirectSumSubmodulesMatrixSubCasesRelabel
 
 @[expose] public section
 
@@ -25,14 +25,14 @@ theorem subEqSubmoduleSystem_4 {ρ κ : Type} [Fintype ρ] [Fintype κ] (v : Mat
     obtain ⟨E, hE⟩ := ih
     refine ⟨((e i).directSumSubmodules E).map (fromCols (of fun j _ => v j i) 1) (matrixFromCols _), fun M U => ?_⟩
     simp only [GenDirectSumSubmodulesMatrixSubCases.eval]
-    rw [SubmoduleSystem.Sub.directSumSubmodulesIdentity, SubmoduleSystem.Sub.matrixEqS, hE, Finset.sup_insert, sup_assoc]
+    rw [SubmoduleSystem.Sub.directSumIdentity, SubmoduleSystem.Sub.matrixEqS, hE, Finset.sup_insert, sup_assoc]
     rfl
 end GenDirectSumSubmodulesMatrixSubCases
 
 namespace ClosedSubmoduleSystem
 variable {T : ClosedSubmoduleSystem} {ι κ : Type} [Fintype ι] [Fintype κ] {S S' : T.Sub ι}
 
-theorem SubCondition_4.isomorphicImpl {s : Set (T.Sub ι)} (h : T.SubCondition_4 s S) (h' : T.SubCondition_4 s S') : S = S' :=
+theorem SubCondition_4.unique {s : Set (T.Sub ι)} (h : T.SubCondition_4 s S) (h' : T.SubCondition_4 s S') : S = S' :=
   le_antisymm (h'.2.2 S h.1 h.2.1) (h.2.2 S' h'.1 h'.2.1)
 
 theorem relDistinct_2 (hS : S ∈ T.C ι) (φ : ℝ) : T.rel S (T.scale φ (T.o.pow ι)) ≠ ∞ := by
@@ -52,7 +52,7 @@ theorem submoduleSystemGt_2 {α : Type} {l : Filter α} (v : Matrix ι κ ℤ) {
     T.toMeasuredSubmoduleSystem.CondSuccCondition l (fun t => SubmoduleSystem.Sub.isUnitGtElim v fun i => A i t) fun _ => T.subInProof φ (SubmoduleSystem.Sub.isUnitGtElim v B) := by
   refine MeasuredSubmoduleSystem.CondSuccCondition.supGt fun i hi => .tendstoOfTendstoOfTendstoOfLeOfLe (h i) (.of_forall fun t => ?_)
   refine le_trans (T.relBound _ ?_) (T.relBound_5 (of fun j _ => v j i) _ _)
-  rw [subInProof, SubmoduleSystem.Sub.subDirectSumSubmodules, ← mapMatrixEqUnits φ _ hSSIdentityMem]
+  rw [subInProof, SubmoduleSystem.Sub.map_sup, ← mapMatrixEqUnits φ _ hSSIdentityMem]
   exact sup_le_sup (Finset.le_sup (f := fun i => SubmoduleSystem.Sub.columnImage (fun j => v j i) (B i)) hi)
     ((monotoneInProof φ (T.map_mem_C _ _ hSSIdentityMem) hSSIdentityMem).2 (SubmoduleSystem.Sub.arithmeticActionSumMemLe _ _))
 

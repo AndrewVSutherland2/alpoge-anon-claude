@@ -11,7 +11,7 @@ public import P.GaloisPrimeEstimates.ModulusChanges.SpanUniv
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : PairMemDomUpperData L) {sc : UltrafilterTendstoAtTopRepData}
@@ -93,10 +93,10 @@ theorem PairMemDomUpperData.spanGt {ν : Type} [Fintype ν] [DecidableEq ν] {ι
       _ ≤ 3 * sc.T := by linarith
   obtain ⟨submoduleInProof_23, hLdef⟩ : ∃ submoduleInProof_23 : ℝ, submoduleInProof_23 = Real.log (2 * S / e₀) := ⟨_, rfl⟩
   rw [← hLdef] at hL0Impl hL
-  obtain ⟨matrixInProof_38, hMatrixAlgebraMap⟩ : ∃ matrixInProof_38 : ℝ, matrixInProof_38 = N * G₀ + w.algebraMapInProof * N * S * submoduleInProof_23 := ⟨_, rfl⟩
+  obtain ⟨argumentInProof_485, hMatrixAlgebraMap⟩ : ∃ argumentInProof_485 : ℝ, argumentInProof_485 = N * G₀ + w.algebraMapInProof * N * S * submoduleInProof_23 := ⟨_, rfl⟩
   have hSLImpl : S * submoduleInProof_23 ≤ (3 * N * G₀) * (3 * sc.T) := mul_le_mul frameInProof_2 hL hL0Impl (by positivity)
   have hc0 : 0 ≤ w.algebraMapInProof := by linarith
-  have hMatrixIdentity_11 : 0 ≤ matrixInProof_38 := by
+  have hMatrixIdentity_11 : 0 ≤ argumentInProof_485 := by
     rw [hMatrixAlgebraMap]
     have h1 : 0 ≤ (N : ℝ) * G₀ := by positivity
     have h2 : 0 ≤ w.algebraMapInProof * (N : ℝ) * (S * submoduleInProof_23) := mul_nonneg (by positivity) (mul_nonneg hS0 hL0Impl)
@@ -113,7 +113,7 @@ theorem PairMemDomUpperData.spanGt {ν : Type} [Fintype ν] [DecidableEq ν] {ι
   have hCoeffMemSubring : 50 * (w.algebraMapInProof * (N ^ 2 * sc.T * G₀)) ≤ sc.G := by
     have e : 50 * (w.algebraMapInProof * (N ^ 2 * sc.T * G₀)) = 50 * w.algebraMapInProof * (N : ℝ) ^ 2 * sc.T * G₀ := by ring
     rw [e]; exact hG
-  have hHt : matrixInProof_38 ≤ sc.G := by
+  have hHt : argumentInProof_485 ≤ sc.G := by
     have h1 : w.algebraMapInProof * (N : ℝ) * (S * submoduleInProof_23) ≤ w.algebraMapInProof * N * ((3 * N * G₀) * (3 * sc.T)) :=
       mul_le_mul_of_nonneg_left hSLImpl (by positivity)
     have h2 : (N : ℝ) * G₀ ≤ w.algebraMapInProof * (N ^ 2 * sc.T * G₀) := hA.trans hcXImpl
@@ -132,7 +132,7 @@ theorem PairMemDomUpperData.spanGt {ν : Type} [Fintype ν] [DecidableEq ν] {ι
   have rangeConst : w.algebraMapInProof ≤ w.algebraMapInProof * (N ^ 2 * sc.T * G₀) := le_mul_of_one_le_right hc0 hB
   have hDLeCard : (Fintype.card w.D : ℝ) ≤ sc.G := by linarith
   have hG : (100 : ℝ) ≤ sc.G := hT.trans hIndepGt
-  have hΛ : (Fintype.card w.D : ℝ) * (8 * S * N ^ 3 * matrixInProof_38) / (sc.e / 2) ^ 3 ≤ sc.ω.Λ := by
+  have hΛ : (Fintype.card w.D : ℝ) * (8 * S * N ^ 3 * argumentInProof_485) / (sc.e / 2) ^ 3 ≤ sc.ω.Λ := by
     refine le_trans ?_ sc.hPowBound
     rw [div_le_iff₀ (by positivity), div_pow, div_pow]
     have hR : sc.G ^ 20 / sc.e ^ 20 * (sc.e ^ 3 / 2 ^ 3) = sc.G ^ 20 / (8 * sc.e ^ 17) := by
@@ -146,17 +146,17 @@ theorem PairMemDomUpperData.spanGt {ν : Type} [Fintype ν] [DecidableEq ν] {ι
     have hPowBound_4 : (N : ℝ) ^ 3 ≤ sc.G ^ 3 := pow_le_pow_left₀ (by positivity) hMulBound_25 3
     have hReal : S ≤ sc.G := by linarith
     have hPowEqMulLeMul_2 : S * N ^ 3 ≤ sc.G * sc.G ^ 3 := mul_le_mul hReal hPowBound_4 (by positivity) (by linarith)
-    have hCsubN : S * N ^ 3 * matrixInProof_38 ≤ sc.G * sc.G ^ 3 * sc.G := mul_le_mul hPowEqMulLeMul_2 hHt hMatrixIdentity_11 (by positivity)
-    have hX : 0 ≤ S * N ^ 3 * matrixInProof_38 := mul_nonneg (mul_nonneg hS0 (by positivity)) hMatrixIdentity_11
-    have hCardIdentity_73 : (Fintype.card w.D : ℝ) * (S * N ^ 3 * matrixInProof_38) ≤ sc.G * (sc.G * sc.G ^ 3 * sc.G) :=
+    have hCsubN : S * N ^ 3 * argumentInProof_485 ≤ sc.G * sc.G ^ 3 * sc.G := mul_le_mul hPowEqMulLeMul_2 hHt hMatrixIdentity_11 (by positivity)
+    have hX : 0 ≤ S * N ^ 3 * argumentInProof_485 := mul_nonneg (mul_nonneg hS0 (by positivity)) hMatrixIdentity_11
+    have hCardIdentity_73 : (Fintype.card w.D : ℝ) * (S * N ^ 3 * argumentInProof_485) ≤ sc.G * (sc.G * sc.G ^ 3 * sc.G) :=
       mul_le_mul hDLeCard hCsubN hX (by linarith)
-    have hX' : 0 ≤ (Fintype.card w.D : ℝ) * (S * N ^ 3 * matrixInProof_38) := mul_nonneg (by positivity) hX
-    have h8Impl : (Fintype.card w.D : ℝ) * (S * N ^ 3 * matrixInProof_38) * sc.e ^ 17 ≤ sc.G * (sc.G * sc.G ^ 3 * sc.G) * 1 :=
+    have hX' : 0 ≤ (Fintype.card w.D : ℝ) * (S * N ^ 3 * argumentInProof_485) := mul_nonneg (by positivity) hX
+    have h8Impl : (Fintype.card w.D : ℝ) * (S * N ^ 3 * argumentInProof_485) * sc.e ^ 17 ≤ sc.G * (sc.G * sc.G ^ 3 * sc.G) * 1 :=
       mul_le_mul hCardIdentity_73 hPowEqPowLeOne_2 (by positivity) (by positivity)
     have hMap_14 : 0 ≤ sc.G ^ 6 := by positivity
     have hMDivisibility := mul_le_mul_of_nonneg_right hGammaEqGammaPosOfPos hMap_14
-    have e1 : (Fintype.card w.D : ℝ) * (8 * S * N ^ 3 * matrixInProof_38) * (8 * sc.e ^ 17) =
-        64 * ((Fintype.card w.D : ℝ) * (S * N ^ 3 * matrixInProof_38) * sc.e ^ 17) := by ring
+    have e1 : (Fintype.card w.D : ℝ) * (8 * S * N ^ 3 * argumentInProof_485) * (8 * sc.e ^ 17) =
+        64 * ((Fintype.card w.D : ℝ) * (S * N ^ 3 * argumentInProof_485) * sc.e ^ 17) := by ring
     have e2 : sc.G * (sc.G * sc.G ^ 3 * sc.G) * 1 = sc.G ^ 6 := by ring
     have e3Impl : sc.G ^ 14 * sc.G ^ 6 = sc.G ^ 20 := by ring
     rw [e1]
@@ -175,7 +175,7 @@ theorem PairMemDomUpperData.spanGt {ν : Type} [Fintype ν] [DecidableEq ν] {ι
     PairMemDomUpperData.IsHomogeneousSubalgebraCondition.mono w hLamMembership hSLeSubmoduleCompletion hHt (by linarith), ?_⟩
   have hCardEqStep := TotalDegreeRegularCondition.inductionOnEmptyMem (ω := sc.ω) s (fun _ => ε₀)
     (fun i P => ∀ E : MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), w.DigitsCondition P sc.n sc.τ E (fun o => lieLeNorm (w.linearIndependentMemSubmodule (e i).2) (Z i o)) →
-      dist (w.polynomialIdentity P ((J i).Y (Z i))) (w.derivationInProof.coneImpl P sc.n (a (e i)) E) ≤ e₀)
+      dist (w.polynomialIdentity P ((J i).Y (Z i))) (w.derivationInProof.localDigitFiltration P sc.n (a (e i)) E) ≤ e₀)
     fun i hi => (J i).names (Z i) (hZImpl i hi)
   simp only [Finset.sum_const, nsmul_eq_mul] at hCardEqStep
   have hsN : (s.card : ℝ) ≤ N := by exact_mod_cast hs
@@ -191,15 +191,15 @@ theorem PairMemDomUpperData.spanGt {ν : Type} [Fintype ν] [DecidableEq ν] {ι
     rw [hV i hi] at h1
     convert h1 using 4 with o
     exact congrArg (w.fractionRingAlgebraMap P sc.n) (w.toExtOneSmulEq (e i).2 (Z i) o)
-  calc dist (w.polynomialIdentity P (boxSum s fun i => (J i).Y (Z i))) (boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sc.n (a i) (E i))
+  calc dist (w.polynomialIdentity P (boxSum s fun i => (J i).Y (Z i))) (boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sc.n (a i) (E i))
       = dist (w.polynomialIdentity P (boxSum s fun i => (J i).Y (Z i)))
-          (boxSum s fun i => w.derivationInProof.coneImpl P sc.n (a (e i)) (E (e i))) :=
+          (boxSum s fun i => w.derivationInProof.localDigitFiltration P sc.n (a (e i)) (E (e i))) :=
         congrArg (fun z => dist (w.polynomialIdentity P (boxSum s fun i => (J i).Y (Z i))) z) hci.symm
     _ ≤ dist (w.polynomialIdentity P (boxSum s fun i => (J i).Y (Z i))) (boxSum s fun i => w.polynomialIdentity P ((J i).Y (Z i))) +
           dist (boxSum s fun i => w.polynomialIdentity P ((J i).Y (Z i)))
-            (boxSum s fun i => w.derivationInProof.coneImpl P sc.n (a (e i)) (E (e i))) := dist_triangle _ _ _
+            (boxSum s fun i => w.derivationInProof.localDigitFiltration P sc.n (a (e i)) (E (e i))) := dist_triangle _ _ _
     _ ≤ (20 * N * e₀ + sc.e / 2) +
-          ∑ i ∈ s, dist (w.polynomialIdentity P ((J i).Y (Z i))) (w.derivationInProof.coneImpl P sc.n (a (e i)) (E (e i))) :=
+          ∑ i ∈ s, dist (w.polynomialIdentity P ((J i).Y (Z i))) (w.derivationInProof.localDigitFiltration P sc.n (a (e i)) (E (e i))) :=
         add_le_add hm (distBound_7 _ _ _)
     _ ≤ (20 * N * e₀ + sc.e / 2) + ∑ i ∈ s, e₀ := by
         gcongr with i hi
@@ -237,21 +237,21 @@ theorem PairMemDomUpperData.SubmoduleZModCondition.g {ν : Type} [Fintype ν] [D
       rw [e1, hgEImpl (α, τ')]
       exact hE.2 α τ'
     have h1 := hQ E' hByIdentity_25
-    have hcone : ∀ i, w.derivationInProof.coneImpl P sc.n (a i) (E i) = g • w.derivationInProof.coneImpl P sc.n (a i) (E' i) := by
+    have hcone : ∀ i, w.derivationInProof.localDigitFiltration P sc.n (a i) (E i) = g • w.derivationInProof.localDigitFiltration P sc.n (a i) (E' i) := by
       intro i
-      simp only [ZeroFreeHalfPlane.PairMemDomUpperData.coneImpl]
+      simp only [ZeroFreeHalfPlane.PairMemDomUpperData.localDigitFiltration]
       split_ifs with h7
       · rw [← (w.derivationInProof.core P).submoduleLocEq g,
           (ZeroFreeHalfPlane.Cone.spanRange_4 (w.derivationInProof.sys P h7) (ha i)).eqv g (E' i) ((hHyx i).locInProof g⁻¹), hgEImpl i]
       · exact (valueEqZero_4 g).symm
-    have prodMulDistribHprod : (boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sc.n (a i) (E i)) =
-        g • boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sc.n (a i) (E' i) := by
+    have prodMulDistribHprod : (boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sc.n (a i) (E i)) =
+        g • boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sc.n (a i) (E' i) := by
       rw [spanIdentity_2]; simp only [hcone]
     rw [w.polynomialIdentityIdentity_6 hP g x]
-    calc dist (g • w.polynomialIdentity P x) (boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sc.n (a i) (E i))
-        = dist (g • w.polynomialIdentity P x) (g • boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sc.n (a i) (E' i)) :=
+    calc dist (g • w.polynomialIdentity P x) (boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sc.n (a i) (E i))
+        = dist (g • w.polynomialIdentity P x) (g • boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sc.n (a i) (E' i)) :=
           congrArg (fun z => dist (g • w.polynomialIdentity P x) z) prodMulDistribHprod
-      _ = dist (w.polynomialIdentity P x) (boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sc.n (a i) (E' i)) :=
+      _ = dist (w.polynomialIdentity P x) (boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sc.n (a i) (E' i)) :=
           _root_.dist_smul g _ _
       _ ≤ sc.e := h1
 
@@ -277,8 +277,8 @@ theorem PairMemDomUpperData.SubmoduleZModCondition.filterLeDist {ν : Type} [Fin
       (addBound_297 (E (α, τ')) (fun v => w.fractionRingAlgebraMap P sc.n (τ' • v)) (V α) (V' α)).trans
         (by linarith [hEV α τ', hVV α])⟩
     calc dist (w.polynomialIdentity P x) (w.polynomialIdentity P x')
-        ≤ dist (w.polynomialIdentity P x) (boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sc.n (a i) (E i)) +
-            dist (boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sc.n (a i) (E i)) (w.polynomialIdentity P x') :=
+        ≤ dist (w.polynomialIdentity P x) (boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sc.n (a i) (E i)) +
+            dist (boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sc.n (a i) (E i)) (w.polynomialIdentity P x') :=
           dist_triangle _ _ _
       _ ≤ sc.e + sc.e := add_le_add h1 ((dist_comm _ _).trans_le h2)
       _ = 2 * sc.e := by ring
@@ -294,4 +294,4 @@ theorem PairMemDomUpperData.SubmoduleZModCondition.filterLeDist {ν : Type} [Fin
   rw [hsq] at hd
   linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

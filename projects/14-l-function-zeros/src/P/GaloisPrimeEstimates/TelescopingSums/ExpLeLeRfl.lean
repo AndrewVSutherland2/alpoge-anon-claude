@@ -12,7 +12,7 @@ public import P.GaloisPrimeEstimates.TelescopingSums.RpowNonnegConditionMono
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -246,7 +246,7 @@ theorem expIdentityGt_7 (hC : CardBelowCondition L) :
   have hfB : ∀ α i, ((D.finiteTypeEqSpec α).cardBoundLeRfl (D.iA α)).f i ≤ D.sc'.n := by
     intro α i
     rw [hn']
-    simp only [TowerConstantsImpl.cardBoundLeRfl, TowerConstantsImpl.cardBound_2]
+    simp only [AntitoneWindowProfile.cardBoundLeRfl, AntitoneWindowProfile.cardBound_2]
     split_ifs
     · exact le_trans (Nat.sub_le _ _) (le_trans ((D.finiteTypeEqSpec α).anti (Nat.zero_le i)) (D.hLe_23 α))
     · exact Nat.zero_le _
@@ -260,7 +260,7 @@ theorem expIdentityGt_7 (hC : CardBelowCondition L) :
     · exact absurd rfl hf
   have hBelowEqBy : ∀ α, ((D.finiteTypeEqSpec α).cardBoundLeRfl (D.iA α)).BelowInProof (D.g.β * Real.exp (D.iA α * D.g.η)) := by
     intro α i _ _ hf
-    simp only [TowerConstantsImpl.cardBoundLeRfl] at hf
+    simp only [AntitoneWindowProfile.cardBoundLeRfl] at hf
     split_ifs at hf with hi
     · have : ((i : ℝ) + 1) * D.g.η ≤ (D.iA α : ℝ) * D.g.η :=
         mul_le_mul_of_nonneg_right (by exact_mod_cast Nat.succ_le_of_lt hi) D.g.hValuePos_2.le
@@ -343,4 +343,4 @@ theorem expLeLeRfl {w : PairMemDomUpperData L} {c c₁ k : ℕ} {κ : Type} [Fin
     (le_min (mul_nonneg (Nat.cast_nonneg _) (mul_nonneg D.g.hValuePos.le (Real.exp_pos _).le)) ha)
 
 end AdjoinMembershipNeZeroScData
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

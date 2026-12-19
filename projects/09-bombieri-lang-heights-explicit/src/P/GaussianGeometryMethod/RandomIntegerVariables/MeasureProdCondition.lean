@@ -35,12 +35,12 @@ theorem measureMapMapGt {α β : Type} [MeasurableSpace α] [MeasurableSpace β]
 
 theorem discreteMeasurableSpaceLe {α β : Type} [MeasurableSpace α] [MeasurableSpace β] [DiscreteMeasurableSpace α]
     [DiscreteMeasurableSpace β] {Z : MixedSampleSpace → α} (l : Loc Z) (f : α → β) (p : Measure α) [IsProbabilityMeasure p] :
-    fderivEqAdd (productUniformMeasure.map fun ω => f (Z ω)) (p.map f) ≤ fderivEqAdd (productUniformMeasure.map Z) p := by
+    tvDist (productUniformMeasure.map fun ω => f (Z ω)) (p.map f) ≤ tvDist (productUniformMeasure.map Z) p := by
   rw [← measureMapMapGt l]
   exact ciSupLeMapMeasureRealApplyLe _ _ _
 
 theorem measureIdentity_26 {Z : MixedSampleSpace → ℤ} (l : Loc Z) (p : Measure ℤ) [IsProbabilityMeasure p] :
-    fderivEqAdd (productUniformMeasure.map fun ω (_ : Unit) => Z ω) (Measure.pi fun _ => p) = fderivEqAdd (productUniformMeasure.map Z) p := by
+    tvDist (productUniformMeasure.map fun ω (_ : Unit) => Z ω) (Measure.pi fun _ => p) = tvDist (productUniformMeasure.map Z) p := by
   have e := measurePreserving_funUnique p Unit
   refine le_antisymm ?_ ?_
   · have h := discreteMeasurableSpaceLe l (MeasurableEquiv.funUnique Unit ℤ).symm p
@@ -48,27 +48,27 @@ theorem measureIdentity_26 {Z : MixedSampleSpace → ℤ} (l : Loc Z) (p : Measu
   · have h := discreteMeasurableSpaceLe (l.comp fun x (_ : Unit) => x) (MeasurableEquiv.funUnique Unit ℤ) (Measure.pi fun _ => p)
     rwa [e.map_eq] at h
 
-theorem locIff_2 {Z : submoduleProjectiveVarieties} {z} : R.MeasureUniformOnCondition Z z ↔
-    (∀ i, Loc (Z i)) ∧ R.FilterLogCondition z ∧ R.FilterRealCondition fun i => fderivEqAdd (productUniformMeasure.map (Z i)) (measureInProof_4 (z i)) := by
+theorem locIff_2 {Z : IntVariableSeq} {z} : R.MeasureUniformOnCondition Z z ↔
+    (∀ i, Loc (Z i)) ∧ R.FilterLogCondition z ∧ R.FilterRealCondition fun i => tvDist (productUniformMeasure.map (Z i)) (measureInProof_4 (z i)) := by
   constructor
   · rintro ⟨l, hz, h⟩
     exact ⟨l (), hz (), by simpa only [measureIdentity_26 (l () _)] using h⟩
   · rintro ⟨l, hz, h⟩
     exact ⟨fun _ => l, fun _ => hz, by simpa only [measureIdentity_26 (l _)] using h⟩
 
-def MeasureProdCondition (R : UltrafilterFilterAtTopUniformOnData) (Z : submoduleProjectiveVarieties) (z : ℕ → ℝ) (V : τ → submoduleProjectiveVarieties) : Prop :=
-  R.FilterRealCondition fun i => fderivEqAdd (productUniformMeasure.map fun ω => (Z i ω, fun β => V β i ω)) ((measureInProof_4 (z i)).prod (productUniformMeasure.map fun ω β => V β i ω))
+def MeasureProdCondition (R : UltrafilterFilterAtTopUniformOnData) (Z : IntVariableSeq) (z : ℕ → ℝ) (V : τ → IntVariableSeq) : Prop :=
+  R.FilterRealCondition fun i => tvDist (productUniformMeasure.map fun ω => (Z i ω, fun β => V β i ω)) ((measureInProof_4 (z i)).prod (productUniformMeasure.map fun ω β => V β i ω))
 
-theorem fIdentityLocIff {Z : submoduleProjectiveVarieties} {z} {V : τ → submoduleProjectiveVarieties} (h : R.MeasureUniformOnCondition Z z) (hi : R.ProdRealCondition Z V) : MeasureProdCondition R Z z V := by
+theorem fIdentityLocIff {Z : IntVariableSeq} {z} {V : τ → IntVariableSeq} (h : R.MeasureUniformOnCondition Z z) (hi : R.ProdRealCondition Z V) : MeasureProdCondition R Z z V := by
   refine fIdentity_5 (hi.add (locIff_2.1 h).2.2) (fun _ => valueNonneg_27 _ _) (Eventually.of_forall fun i => ?_)
   refine (addBound_17 _ ((productUniformMeasure.map (Z i)).prod (productUniformMeasure.map fun ω β => V β i ω)) _).trans (add_le_add le_rfl ?_)
   simpa using prodLeAdd (productUniformMeasure.map (Z i)) (measureInProof_4 (z i)) (productUniformMeasure.map fun ω β => V β i ω) (productUniformMeasure.map fun ω β => V β i ω)
 
-theorem MeasureProdCondition.measureFIdentity {Z : submoduleProjectiveVarieties} {z} {V : τ → submoduleProjectiveVarieties} (h : MeasureProdCondition R Z z V) (l : ∀ i, Loc (Z i))
+theorem MeasureProdCondition.measureFIdentity {Z : IntVariableSeq} {z} {V : τ → IntVariableSeq} (h : MeasureProdCondition R Z z V) (l : ∀ i, Loc (Z i))
     (l' : ∀ β i, Loc (V β i)) (hz : R.FilterLogCondition z) : R.MeasureUniformOnCondition Z z ∧ R.ProdRealCondition Z V := by
-  have h₁ : R.FilterRealCondition fun i => fderivEqAdd (productUniformMeasure.map (Z i)) (measureInProof_4 (z i)) := by
+  have h₁ : R.FilterRealCondition fun i => tvDist (productUniformMeasure.map (Z i)) (measureInProof_4 (z i)) := by
     refine fIdentity_5 h (fun _ => valueNonneg_27 _ _) (Eventually.of_forall fun i => ?_)
-    have := discreteMeasurableSpaceLe ((l i).evalEqZero (ResidueGeometry.Loc.productSubmodules fun β => l' β i)) Prod.fst
+    have := discreteMeasurableSpaceLe ((l i).evalEqZero (ResidueGeometry.Loc.pi fun β => l' β i)) Prod.fst
       ((measureInProof_4 (z i)).prod (productUniformMeasure.map fun ω β => V β i ω))
     rwa [Measure.map_fst_prod, measure_univ, one_smul] at this
   refine ⟨locIff_2.2 ⟨l, hz, h₁⟩,
@@ -81,8 +81,8 @@ section Index
 variable {β : Type} [MeasurableSpace β] [DiscreteMeasurableSpace β] [Countable β]
 
 theorem measureBound_3 {Z : MixedSampleSpace → ℤ} {V : MixedSampleSpace → β} (l : Loc Z) (l' : Loc V) (z : ℝ) (f : β → ℤ) (N : ℝ) :
-    fderivEqAdd (productUniformMeasure.map fun ω => (Z ω + f (V ω), V ω)) ((measureInProof_4 z).prod (productUniformMeasure.map V)) ≤
-      fderivEqAdd (productUniformMeasure.map fun ω => (Z ω, V ω)) ((measureInProof_4 z).prod (productUniformMeasure.map V)) +
+    tvDist (productUniformMeasure.map fun ω => (Z ω + f (V ω), V ω)) ((measureInProof_4 z).prod (productUniformMeasure.map V)) ≤
+      tvDist (productUniformMeasure.map fun ω => (Z ω, V ω)) ((measureInProof_4 z).prod (productUniformMeasure.map V)) +
         (2 * |N| / Real.exp z + productUniformMeasure.real {ω | N < |(f (V ω) : ℝ)|}) := by
   refine (addBound_17 _ _ _).trans (add_le_add
     (discreteMeasurableSpaceLe (l.evalEqZero l') (fun c => (c.1 + f c.2, c.2)) ((measureInProof_4 z).prod (productUniformMeasure.map V))) ?_)
@@ -97,17 +97,17 @@ theorem measureBound_3 {Z : MixedSampleSpace → ℤ} {V : MixedSampleSpace → 
 theorem prodBound_5 {α γ : Type} [MeasurableSpace α] [DiscreteMeasurableSpace α] [Countable α]
     [MeasurableSpace γ] [DiscreteMeasurableSpace γ] [Countable γ] {Z : MixedSampleSpace → α} {V : MixedSampleSpace → β} (l : Loc Z) (l' : Loc V)
     (p : Measure α) [IsProbabilityMeasure p] (p' : Measure γ) [IsProbabilityMeasure p'] (f : α → γ) :
-    fderivEqAdd (productUniformMeasure.map fun ω => (f (Z ω), V ω)) (p'.prod (productUniformMeasure.map V)) ≤
-      fderivEqAdd (productUniformMeasure.map fun ω => (Z ω, V ω)) (p.prod (productUniformMeasure.map V)) + fderivEqAdd (p.map f) p' := by
+    tvDist (productUniformMeasure.map fun ω => (f (Z ω), V ω)) (p'.prod (productUniformMeasure.map V)) ≤
+      tvDist (productUniformMeasure.map fun ω => (Z ω, V ω)) (p.prod (productUniformMeasure.map V)) + tvDist (p.map f) p' := by
   refine (addBound_17 _ _ _).trans (add_le_add (discreteMeasurableSpaceLe (l.evalEqZero l') (Prod.map f id) (p.prod (productUniformMeasure.map V))) ?_)
   rw [← Measure.map_prod_map _ _ Measurable.of_discrete measurable_id, Measure.map_id]
   simpa using prodLeAdd (p.map f) p' (productUniformMeasure.map V) (productUniformMeasure.map V)
 
 theorem prodLeMeasure {W X : MixedSampleSpace → ℤ} {V : MixedSampleSpace → β} (liftInProof : Loc W) (l : Loc X) (l' : Loc V) (x : ℝ) {Q : ℕ}
     (hQ : 1 ≤ Q) (hi : IndepFun W (fun ω => (X ω, V ω)) productUniformMeasure) :
-    fderivEqAdd (productUniformMeasure.map fun ω => ((W ω / (Q : ℤ), X ω % (Q : ℤ)), V ω)) ((measureInProof_10 x Q).prod (productUniformMeasure.map V)) ≤
-      (fderivEqAdd (productUniformMeasure.map W) (measureInProof_4 x) + 2 * Q / Real.exp x) +
-        (fderivEqAdd (productUniformMeasure.map fun ω => (X ω, V ω)) ((measureInProof_4 x).prod (productUniformMeasure.map V)) + 2 * Q / Real.exp x) := by
+    tvDist (productUniformMeasure.map fun ω => ((W ω / (Q : ℤ), X ω % (Q : ℤ)), V ω)) ((measureInProof_10 x Q).prod (productUniformMeasure.map V)) ≤
+      (tvDist (productUniformMeasure.map W) (measureInProof_4 x) + 2 * Q / Real.exp x) +
+        (tvDist (productUniformMeasure.map fun ω => (X ω, V ω)) ((measureInProof_4 x).prod (productUniformMeasure.map V)) + 2 * Q / Real.exp x) := by
   have := isProbabilityMeasureMeasure (u := Q) (by exact_mod_cast hQ)
   have hLocEqLift : Loc fun ω => W ω / (Q : ℤ) := liftInProof.comp (· / (Q : ℤ))
   have hLocIdentity_30 : Loc fun ω => (X ω % (Q : ℤ), V ω) := (l.comp (· % (Q : ℤ))).evalEqZero l'
@@ -124,7 +124,7 @@ theorem prodLeMeasure {W X : MixedSampleSpace → ℤ} {V : MixedSampleSpace →
   · exact (prodBound_5 l l' _ _ (· % (Q : ℤ))).trans (add_le_add le_rfl (measureLeExp x hQ))
 end Index
 
-theorem optionFinCases_2 {X Y : submoduleProjectiveVarieties} {x y} (hX : R.MeasureUniformOnCondition X x) (hY : R.MeasureUniformOnCondition Y y) (h : R.ProdRealCondition X fun _ : Unit => Y) :
+theorem optionFinCases_2 {X Y : IntVariableSeq} {x y} (hX : R.MeasureUniformOnCondition X x) (hY : R.MeasureUniformOnCondition Y y) (h : R.ProdRealCondition X fun _ : Unit => Y) :
     R.LocMeasureCondition_2 ![X, Y] ![x, y] := by
   have := (LocMeasureCondition_2.option hY hX h).comp ⟨![none, some ()], by decide⟩
   convert this using 1 <;> funext a <;> fin_cases a <;> rfl

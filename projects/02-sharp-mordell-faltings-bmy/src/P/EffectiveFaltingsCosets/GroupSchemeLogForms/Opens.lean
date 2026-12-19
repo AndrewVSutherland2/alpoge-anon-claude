@@ -19,12 +19,12 @@ variable {R S A L : Type} [CommRing R] [Algebra K R] [CommRing S] [Algebra K S] 
 
 def idealMvPolynomial_12 (P : T.Pt R) (j : Fin (r + 1)) : Ideal R := (T.isOpen P j).choose
 
-theorem relativeInequalityAtIffTop_2 (P : T.Pt R) (j : Fin (r + 1)) (f : R →ₐ[K] S) :
-    (∃ y, T.RelativeInequalityAt (T.map f P) j y) ↔ (idealMvPolynomial_12 P j).map f = ⊤ :=
+theorem exists_hasChartCoords_map_iff (P : T.Pt R) (j : Fin (r + 1)) (f : R →ₐ[K] S) :
+    (∃ y, T.HasChartCoords (T.map f P) j y) ↔ (idealMvPolynomial_12 P j).map f = ⊤ :=
   (T.isOpen P j).choose_spec S f
 
-theorem relativeInequalityAtIff_4 (P : T.Pt R) (j : Fin (r + 1)) : (∃ y, T.RelativeInequalityAt P j y) ↔ idealMvPolynomial_12 P j = ⊤ := by
-  have h := relativeInequalityAtIffTop_2 P j (AlgHom.id K R)
+theorem exists_hasChartCoords_iff (P : T.Pt R) (j : Fin (r + 1)) : (∃ y, T.HasChartCoords P j y) ↔ idealMvPolynomial_12 P j = ⊤ := by
+  have h := exists_hasChartCoords_map_iff P j (AlgHom.id K R)
   have e : (idealMvPolynomial_12 P j).map (AlgHom.id K R) = idealMvPolynomial_12 P j :=
     le_antisymm (Ideal.map_le_iff_le_comap.2 fun x hx => hx) fun x hx => Ideal.mem_map_of_mem _ hx
   rwa [T.map_id, e] at h
@@ -47,7 +47,7 @@ theorem comapIff_4 {P : T.Pt R} {Q : T.Pt S} (g : R →ₐ[K] A) (h : S →ₐ[K
     intro B _ _ f
     ext x
     simp [RingHom.mem_ker, ← hφ]
-  rw [← k, ← k, ← topIffRingHom, ← topIffRingHom, ← relativeInequalityAtIffTop_2, ← relativeInequalityAtIffTop_2,
+  rw [← k, ← k, ← topIffRingHom, ← topIffRingHom, ← exists_hasChartCoords_map_iff, ← exists_hasChartCoords_map_iff,
     ← T.map_map, ← T.map_map, e]
 
 end Ideal
@@ -158,9 +158,9 @@ theorem isOpenInProof_21 (hψ : NumberFieldIdealCondition_2 T ψ) (j : Fin (r + 
 
 def opensInProof_4 (hψ : NumberFieldIdealCondition_2 T ψ) (j : Fin (r + 1)) : G.X.left.Opens := ⟨specToMul ψ j, isOpenInProof_21 hψ j⟩
 
-theorem toMulIffRelativeInequalityAt (hψ : NumberFieldIdealCondition_2 T ψ) {R : Type} [CommRing R] [Algebra K R] (P : T.Pt R)
-    (j : Fin (r + 1)) : ⊤ ≤ (ψ R P).toMul.left ⁻¹ᵁ opensInProof_4 hψ j ↔ ∃ y, T.RelativeInequalityAt P j y := by
-  rw [relativeInequalityAtIff_4]
+theorem top_le_preimage_iff_hasChartCoords (hψ : NumberFieldIdealCondition_2 T ψ) {R : Type} [CommRing R] [Algebra K R] (P : T.Pt R)
+    (j : Fin (r + 1)) : ⊤ ≤ (ψ R P).toMul.left ⁻¹ᵁ opensInProof_4 hψ j ↔ ∃ y, T.HasChartCoords P j y := by
+  rw [exists_hasChartCoords_iff]
   constructor
   · intro h
     by_contra hNeInProof

@@ -503,9 +503,9 @@ theorem GenRootAlgebraMapWeightedData.polynomialEqIdeal (hRP : SubringCarrier.Is
     exact ⟨n, hn, fun k _ _ hk => H k (P.isUnitAlgebraMap_6 hfnImpl hk)⟩
   choose! realInProof_41 hAddSubgroupDistinct subgroupSubalgebra using hs'
   obtain ⟨d₁, d₂, hd₁, hd₂, isWeightedHomogeneousExpBound, hIsSMulRegular_2⟩ := hpos
-  obtain ⟨f, hf, RelativeInequalityAtEquivCondition⟩ := P.fNeSubalgebra hM hRP (FractionRing P.subalgebraInProof_101) hG₁ hreg hd₁ isWeightedHomogeneousExpBound
-  obtain ⟨existsNumberFieldFinrank, hnfImpl, hIsSMulRegular⟩ := P.nNeSubalgebra hM hf
-  refine ⟨8 * M ^ 2 * a₀.natAbs * (∏ G ∈ s, (realInProof_41 G).natAbs) * existsNumberFieldFinrank.natAbs, ?_, fun p hp coprimeCard => ?_⟩
+  obtain ⟨f, hf, argumentInProof_185⟩ := P.fNeSubalgebra hM hRP (FractionRing P.subalgebraInProof_101) hG₁ hreg hd₁ isWeightedHomogeneousExpBound
+  obtain ⟨argumentInProof_468, hnfImpl, hIsSMulRegular⟩ := P.nNeSubalgebra hM hf
+  refine ⟨8 * M ^ 2 * a₀.natAbs * (∏ G ∈ s, (realInProof_41 G).natAbs) * argumentInProof_468.natAbs, ?_, fun p hp coprimeCard => ?_⟩
   · refine Nat.pos_of_ne_zero ?_
     simp only [ne_eq, mul_eq_zero, OfNat.ofNat_ne_zero, pow_eq_zero_iff', hM, false_and, Int.natAbs_eq_zero,
       ha₀, hnfImpl, Finset.prod_eq_zero_iff, false_or, or_false, not_exists, not_and]
@@ -514,7 +514,7 @@ theorem GenRootAlgebraMapWeightedData.polynomialEqIdeal (hRP : SubringCarrier.Is
   have hpa : ¬p ∣ a₀.natAbs := fun h => coprimeCard (((h.mul_left _).mul_right _).mul_right _)
   have resInProof_17 : ∀ G ∈ s, ¬p ∣ (realInProof_41 G).natAbs := fun G hG h =>
     coprimeCard (((h.trans (Finset.dvd_prod_of_mem (fun G => (realInProof_41 G).natAbs) hG)).mul_left _).mul_right _)
-  have hpf : ¬p ∣ existsNumberFieldFinrank.natAbs := fun h => coprimeCard (h.mul_left _)
+  have hpf : ¬p ∣ argumentInProof_468.natAbs := fun h => coprimeCard (h.mul_left _)
   refine ⟨?_, fun k _ _ ω hω => ?_⟩
   · have := Fact.mk hp
     have : NeZero ((8 * M ^ 2 : ℕ) : ZMod p) := ⟨by rwa [Ne, ZMod.natCast_eq_zero_iff]⟩
@@ -537,7 +537,7 @@ theorem GenRootAlgebraMapWeightedData.polynomialEqIdeal (hRP : SubringCarrier.Is
       exact Ideal.Quotient.eq_zero_iff_mem.2 hmem
     exact nonZeroDivisors.ne_zero (subgroupSubalgebra G hG k (GenRootAlgebraMapWeightedData.castRingHomNeZero (resInProof_17 G hG)))
       (e.injective (h0.trans (map_zero e).symm))
-  · obtain ⟨s₁, -, s₃⟩ := RelativeInequalityAtEquivCondition k (P.isUnitAlgebraMap_6 hIsSMulRegular (GenRootAlgebraMapWeightedData.castRingHomNeZero hpf))
+  · obtain ⟨s₁, -, s₃⟩ := argumentInProof_185 k (P.isUnitAlgebraMap_6 hIsSMulRegular (GenRootAlgebraMapWeightedData.castRingHomNeZero hpf))
     refine sequenceIsRegular ?_ ?_ (P.idealNeTop ω ⟨d₁, d₂, hd₁, hd₂, isWeightedHomogeneousExpBound, hIsSMulRegular_2⟩)
     · rw [← he]
       exact isSMulRegularInProof e s₁

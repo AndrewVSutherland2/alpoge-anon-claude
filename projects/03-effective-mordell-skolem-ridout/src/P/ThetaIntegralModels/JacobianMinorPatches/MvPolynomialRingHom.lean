@@ -310,9 +310,9 @@ theorem mvPolynomialIsHomogeneous_61 {m : ℕ} {z : _}
     rw [hp, LinearMap.rTensor_tmul, tmul_smul, map_smul]
     rfl
   | add x z hx hz =>
-    obtain ⟨G, hG, hEvalNeZero⟩ := hx
+    obtain ⟨G, hG, argumentInProof_412⟩ := hx
     obtain ⟨G', hG', mvPolynomialEval_42⟩ := hz
-    exact ⟨G + G', hG.add hG', by rw [map_add, hEvalNeZero, mvPolynomialEval_42, map_add]⟩
+    exact ⟨G + G', hG.add hG', by rw [map_add, argumentInProof_412, mvPolynomialEval_42, map_add]⟩
 
 end laurentPolynomial_4
 

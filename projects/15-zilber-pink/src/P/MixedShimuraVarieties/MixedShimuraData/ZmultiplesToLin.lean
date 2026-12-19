@@ -3,7 +3,7 @@ import P.MixedShimuraVarieties.MixedShimuraData.BinaryPolynomial
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 noncomputable section
-namespace MixedShimura.ProjectiveVarietiesImpl
+namespace MixedShimura.SymplecticEmbedding
 open Matrix PureShimura MixedShimura.S AddSubgroup Kronecker
 open SiegelModularVarieties (PrimesPminLogPminData)
 variable {a b c d : Type} {q q' : ℚ}
@@ -191,4 +191,4 @@ theorem fromBlocksPosDef_2 {P : Matrix a a ℝ} {Q : Matrix b b ℝ} (p : P.PosD
     · have := p'.dotProduct_mulVec_pos (x := x ∘ .inr) fun h' => z (by rw [← Sum.elim_comp_inl_inr x, h, h']; simp)
       simpa [h] using this
     · exact add_pos_of_pos_of_nonneg (p.dotProduct_mulVec_pos h) (p'.posSemidef.dotProduct_mulVec_nonneg _)
-end MixedShimura.ProjectiveVarietiesImpl
+end MixedShimura.SymplecticEmbedding

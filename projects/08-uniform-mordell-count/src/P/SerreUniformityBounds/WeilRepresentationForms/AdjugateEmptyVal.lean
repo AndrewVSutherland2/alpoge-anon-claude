@@ -30,13 +30,13 @@ theorem adjugateIdentity_13 {J A : Matrix (Fin 2) (Fin 2) (ZMod p)} {s : ZMod p}
         rw [hJA, Matrix.mul_smul, Matrix.smul_mul, ← Matrix.mul_assoc, h1, Matrix.one_mul]
 
 theorem adjugateIdentity_12 {J A B : Matrix (Fin 2) (Fin 2) (ZMod p)} {s s' : ZMod p}
-    (hs : s * s = 1) (hA : A.det = 1) (dependsOnInProof_17 : A * J = s • (J * A)) (hBLeSubmoduleSystem : B * J = s' • (J * B)) :
+    (hs : s * s = 1) (hA : A.det = 1) (dependsOnInProof_17 : A * J = s • (J * A)) (argumentInProof_276 : B * J = s' • (J * B)) :
     A.adjugate * B * J = (s * s') • (J * (A.adjugate * B)) := by
-  rw [Matrix.mul_assoc, hBLeSubmoduleSystem, Matrix.mul_smul, ← Matrix.mul_assoc, adjugateIdentity_13 hs hA dependsOnInProof_17,
+  rw [Matrix.mul_assoc, argumentInProof_276, Matrix.mul_smul, ← Matrix.mul_assoc, adjugateIdentity_13 hs hA dependsOnInProof_17,
     Matrix.smul_mul, smul_smul, Matrix.mul_assoc, mul_comm s' s]
 
 theorem valueEqZero_1235 (hp : p ≠ 2) {J H : Matrix (Fin 2) (Fin 2) (ZMod p)} {σ : ZMod p}
-    (hσ : σ * σ = 1) (htrImpl : J.trace = 0) (hdetImpl : J.det ≠ 0) (mulIdentity_22 : H 0 0 = 1) (subNeZero : H 1 0 = 0)
+    (hσ : σ * σ = 1) (htrImpl : J.trace = 0) (hdetImpl : J.det ≠ 0) (mulIdentity_22 : H 0 0 = 1) (argumentInProof_440 : H 1 0 = 0)
     (e11 : H 1 1 = 1) (hHJ : H * J = σ • (J * H)) : H 0 1 = 0 := by
   have two : (2 : ZMod p) ≠ 0 := Ring.two_ne_zero (by rw [ZMod.ringChar_zmod_n]; exact hp)
   rw [trace_fin_two] at htrImpl
@@ -44,7 +44,7 @@ theorem valueEqZero_1235 (hp : p ≠ 2) {J H : Matrix (Fin 2) (Fin 2) (ZMod p)} 
   have hAdjugate_5 := congrFun (congrFun hHJ 0) 0
   have hAdjugate_6 := congrFun (congrFun hHJ 0) 1
   have hAdjugate := congrFun (congrFun hHJ 1) 0
-  simp only [mul_apply, Fin.sum_univ_two, Matrix.smul_apply, smul_eq_mul, mulIdentity_22, subNeZero, e11] at hAdjugate_5 hAdjugate_6 hAdjugate
+  simp only [mul_apply, Fin.sum_univ_two, Matrix.smul_apply, smul_eq_mul, mulIdentity_22, argumentInProof_440, e11] at hAdjugate_5 hAdjugate_6 hAdjugate
   by_contra ht
   apply hdetImpl
   rcases mul_self_eq_one_iff.mp hσ with rfl | rfl
@@ -81,7 +81,7 @@ theorem hgHs : PrimeMatrixCondition_22 := by
     simp only [adjugate_fin_two, mul_apply, Fin.sum_univ_two, of_apply, cons_val', cons_val_zero,
       cons_val_one, empty_val', cons_val_fin_one]
     linear_combination hA' + g.1 0 1 * h10Impl - g.1 1 1 * h00Impl
-  have subNeZero : (g.1.adjugate * g'.1) 1 0 = 0 := by
+  have argumentInProof_440 : (g.1.adjugate * g'.1) 1 0 = 0 := by
     simp only [adjugate_fin_two, mul_apply, Fin.sum_univ_two, of_apply, cons_val', cons_val_zero,
       cons_val_one, empty_val', cons_val_fin_one]
     linear_combination g.1 1 0 * h00Impl - g.1 0 0 * h10Impl
@@ -89,10 +89,10 @@ theorem hgHs : PrimeMatrixCondition_22 := by
     simp only [adjugate_fin_two, mul_apply, Fin.sum_univ_two, of_apply, cons_val', cons_val_zero,
       cons_val_one, empty_val', cons_val_fin_one]
     linear_combination hB' + g'.1 1 1 * h00Impl - g'.1 0 1 * h10Impl
-  have hPermIdentity := valueEqZero_1235 hp hσ htrImpl hdetImpl mulIdentity_22 subNeZero e11 hHJ
+  have hPermIdentity := valueEqZero_1235 hp hσ htrImpl hdetImpl mulIdentity_22 argumentInProof_440 e11 hHJ
   have hH : g.1.adjugate * g'.1 = 1 := by
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [mulIdentity_22, hPermIdentity, subNeZero, e11]
+    fin_cases i <;> fin_cases j <;> simp [mulIdentity_22, hPermIdentity, argumentInProof_440, e11]
   apply Subtype.ext
   calc g.1 = g.1 * (g.1.adjugate * g'.1) := by rw [hH, Matrix.mul_one]
     _ = g'.1 := by rw [← Matrix.mul_assoc, mul_adjugate, hA, one_smul, Matrix.one_mul]

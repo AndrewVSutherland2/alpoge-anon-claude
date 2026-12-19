@@ -33,15 +33,15 @@ theorem uniformPoints_73 (uniformBounds_3 : UniformBounds.SubringIsAlgebraicCond
   obtain ⟨m, m0, mm⟩ : ∃ m > 0, ∀ n ≤ N, m₀ n ≤ m := ⟨∑ n ∈ Finset.range (N + 1), m₀ n + 1, Nat.succ_pos _, fun n h =>
     (Finset.single_le_sum (f := m₀) (fun _ _ => Nat.zero_le _) (Finset.mem_range.2 (Nat.lt_succ_of_le h))).trans (Nat.le_succ _)⟩
   refine ⟨m, fun k K _ _ _ _ _ t gt => subMembership m0 ?_⟩
-  obtain ⟨fg, n, z, D, _, _, tb, zilberPinkConjectureEqToL, -⟩ := id gt
+  obtain ⟨fg, n, z, D, _, _, tb, argumentInProof_167, -⟩ := id gt
   have nN : n ≤ N := by
     rw [← tb.cardinalMk_eq_trdeg, Cardinal.mk_fin] at t
     exact_mod_cast t
   have gen : ∀ B : IntermediateField k K, (∀ g ∈ ratFuncSubmodule D m, ∀ g' ∈ ratFuncSubmodule D m, g / g' ∈ B) → ∀ x, x ∈ B := fun B hB x =>
-    ((hm n m (mm n nN) k K z D UniformBounds.AdjoinLeIffRestrictTotalDegreeTheory.aMemIntermediateField gt tb zilberPinkConjectureEqToL).ge.trans (adjoin_le_iff.2 (by
+    ((hm n m (mm n nN) k K z D UniformBounds.AdjoinLeIffRestrictTotalDegreeTheory.aMemIntermediateField gt tb argumentInProof_167).ge.trans (adjoin_le_iff.2 (by
       rintro _ ⟨g, g', r, r', rfl⟩
       exact hB g (gMembership_14 r) g' (gMembership_14 r')))) IntermediateField.mem_top
-  refine (uniformBounds_3 k K fg (Fin n) z D ⟨fg, tb, fun a b => congrFun (congrFun zilberPinkConjectureEqToL a) b⟩ m).2.2.2.1.2 ⟨fun b => ?_,
+  refine (uniformBounds_3 k K fg (Fin n) z D ⟨fg, tb, fun a b => congrFun (congrFun argumentInProof_167 a) b⟩ m).2.2.2.1.2 ⟨fun b => ?_,
     ⟨fun x => isAlgebraic_algebraMap (⟨x, gen _ (fun g r g' r' => subset_adjoin _ _ (Set.mem_setOf.2 ⟨g, r, g', r', rfl⟩)) x⟩ :
       adjoin k {a | ∃ g ∈ ratFuncSubmodule D m, ∃ g' ∈ ratFuncSubmodule D m, a = g / g'})⟩⟩
   rcases Nat.eq_zero_or_pos n with rfl | p

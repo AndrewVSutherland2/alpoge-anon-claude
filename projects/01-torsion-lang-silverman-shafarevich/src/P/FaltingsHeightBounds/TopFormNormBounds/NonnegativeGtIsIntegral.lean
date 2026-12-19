@@ -137,7 +137,7 @@ private theorem valuationStrictBound_20 (F N : Type) [Field F] [Field N] [Algebr
         rw [← hmemJ τ U₁ rfl x, ← heq, hmemJ 1 U₁ rfl x, AlgEquiv.one_apply]
   have htop := Ideal.sup_iInf_eq_top hcop
   obtain ⟨a, ha, b, hb, hab⟩ := Submodule.mem_sup.mp (htop ▸ Submodule.mem_top : (1 : C) ∈ _)
-  have hValueEqZero_18 : ∀ o, b ∈ K o := fun o => by
+  have argumentInProof_421 : ∀ o, b ∈ K o := fun o => by
     have h := (Submodule.mem_iInf _).mp hb o
     exact (Submodule.mem_iInf _).mp h (Finset.mem_univ o)
   have hb1 : U₁.valuation ((b : N) - 1) < 1 := by
@@ -146,9 +146,9 @@ private theorem valuationStrictBound_20 (F N : Type) [Field F] [Field N] [Algebr
       rw [this]; exact n₁.neg_mem ha
     have h' := (hmemJ 1 U₁ rfl _).mp h
     simpa using h'
-  have hb2 : b ∈ J 1 U₂ hU.symm := hValueEqZero_18 none
+  have hb2 : b ∈ J 1 U₂ hU.symm := argumentInProof_421 none
   have coeffInProof_53 : ∀ τ, τ ∉ D → b ∈ J τ U₁ rfl := fun τ hτ => by
-    have h := hValueEqZero_18 (some τ)
+    have h := argumentInProof_421 (some τ)
     simpa [K, hτ] using h
   let cjImpl : (N ≃ₐ[F] N) → C → C := fun σ x => ⟨σ x, hconj σ _ x.2⟩
   let matrixInProof_49 : C := ∏ δ : D, cjImpl δ b

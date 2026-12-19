@@ -159,12 +159,12 @@ theorem valueIdentity_6 (hO : ValueAlgebraMapCondition O) {f : K} (hf : f ∈ O.
   have hi : f⁻¹ ∈ O.1 := by
     obtain ⟨-, -, -, h'⟩ := hO
     exact h' f h
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     rintro rfl
     exact h (iffValuationMapSubLt hO)
   refine ⟨hi, ?_⟩
   have := mulDistinct hO hf hi
-  rw [mul_inv_cancel₀ rEqZero, valueEqOne hO] at this
+  rw [mul_inv_cancel₀ argumentInProof_438, valueEqOne hO] at this
   exact eq_inv_of_mul_eq_one_right this.symm
 
 theorem valueEqAeval_3 (hO : ValueAlgebraMapCondition O) {f g : K} (hf : f ∈ O.1) (hg : g ∈ O.1)
@@ -311,7 +311,7 @@ theorem genIdentity_11 (𝓑 : MatrixIsSymmHermiteHermiteData F K) {O : pointsIm
     rw [hp]
     exact this
   · subst h1
-    have hEvalEqZero : w (valueImpl O (gen i₀)) ≤ 1 := by simpa using (hgen i₀).2.2.2 hw
+    have argumentInProof_411 : w (valueImpl O (gen i₀)) ≤ 1 := by simpa using (hgen i₀).2.2.2 hw
     have hCoeffIdentity_5 : ∀ a, w (valueImpl O (𝓑.s a)) ≤ w (valueImpl O (𝓑.D (gen i₀))) := fun a => by
       simpa using (hform a).2 hw
     have hwr : ∀ a b, w (valueImpl O (𝓑.detInProof a b)) ≤ w (valueImpl O (𝓑.D (gen i₀))) ^ 3 := by
@@ -335,7 +335,7 @@ theorem genIdentity_11 (𝓑 : MatrixIsSymmHermiteHermiteData F K) {O : pointsIm
         mulDistinct hO (pow_mem hr 3) (hWO a b), valueIdentity_5 hO hr] at h2
       exact (posMapMul w (pow_ne_zero 3 hr0) h2 (B := w (valueImpl O (𝓑.D (gen i₀))) ^ 3)
         (by rw [map_pow]; ring)).2 hw
-    rcases eq_or_lt_of_le hEvalEqZero with h | h
+    rcases eq_or_lt_of_le argumentInProof_411 with h | h
     · exact ⟨gen i₀, .inl rfl, h, rfl, fun a b => ⟨hCoeffIdentity_5 a, hwr a b⟩⟩
     · have hD1 : 𝓑.D (gen i₀ + 1) = 𝓑.D (gen i₀) := by
         rw [map_add, Derivation.map_one_eq_zero, add_zero]

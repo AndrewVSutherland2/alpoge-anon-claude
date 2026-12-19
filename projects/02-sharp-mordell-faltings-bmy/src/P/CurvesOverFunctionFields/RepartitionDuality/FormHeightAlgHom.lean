@@ -2,7 +2,7 @@ import P.CurvesOverFunctionFields.RepartitionDuality.DataAt
 
 noncomputable section
 
-namespace Arithmetic.FunctionFieldCurves.PointsImpl
+namespace Arithmetic.FunctionFieldCurves.ModuliBounds
 
 open IntermediateField FieldOfModuli ExtendScalarsAdjoinMapTheory
 
@@ -31,4 +31,4 @@ theorem formHeightAlgHom : ArithmeticPointsCondition := by
       Submodule.span_le.mpr (subset_adjoin Ω _)
     exact hle hf
 
-end Arithmetic.FunctionFieldCurves.PointsImpl
+end Arithmetic.FunctionFieldCurves.ModuliBounds

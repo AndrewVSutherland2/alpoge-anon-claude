@@ -7,7 +7,7 @@ public import P.GaloisPrimeEstimates.ScaleParameters.ValCastOfLtReal
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory ZeroFreeHalfPlane.Field
 
 namespace MulModLeftCountModEqCardTheory
@@ -203,7 +203,7 @@ theorem zModLePow (w : PairMemDomUpperData L) {P : Nat.Primes} (hP : P ∈ w.sub
     ext t
     simp only [Finset.mem_filter, Finset.mem_univ, true_and]
     exact hiff t
-  have hloc : Loc E := (hX.1.evalEqZero hZImpl.1).rootSharpMordellConjecture fun o o' h => by
+  have hloc : Loc E := (hX.1.evalEqZero hZImpl.1).of_isDeterminedBy fun o o' h => by
     simp only [Prod.mk.injEq] at h
     simp only [E, h.1, h.2]
   refine ⟨E, ⟨hloc, fun c => ?_⟩, ?_⟩
@@ -217,7 +217,7 @@ theorem zModLePow (w : PairMemDomUpperData L) {P : Nat.Primes} (hP : P ∈ w.sub
       intro o h1 h2
       exact h2.1 h1.1
     have hmeas : MeasurableSet {o | ¬ B (X o j) ∧ ρ (ZeroFreeHalfPlane.Field.lieLeNorm b (X o)) = c} :=
-      measurableSetInProof_2 (hX.1.rootSharpMordellConjecture (dependsOnGt X fun x => ¬ B (x j) ∧ ρ (ZeroFreeHalfPlane.Field.lieLeNorm b x) = c))
+      measurableSetInProof_2 (hX.1.of_isDeterminedBy (dependsOnGt X fun x => ¬ B (x j) ∧ ρ (ZeroFreeHalfPlane.Field.lieLeNorm b x) = c))
     have hind := mulIdentity_56 hXZ (fun x => B (x j)) (fun z => z = c)
     have hZc := hZImpl.2 c
     calc eventProbability (fun o => E o = c) = productUniformMeasure.real {o | E o = c} := rfl
@@ -247,4 +247,4 @@ theorem zModLePow (w : PairMemDomUpperData L) {P : Nat.Primes} (hP : P ∈ w.sub
 
 end PairMemDomUpperData
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

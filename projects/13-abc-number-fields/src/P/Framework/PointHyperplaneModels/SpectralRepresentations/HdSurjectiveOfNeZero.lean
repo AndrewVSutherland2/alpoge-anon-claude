@@ -12,10 +12,10 @@ namespace ArithmeticProofFramework.ResidueGeometry.ZeroNeOneOnePointTheory
 open RadialMetricAction IsCompleteCAT0 PointHyperplaneModel
 variable {K : Type} [Field K] {p : ℕ} [Fact p.Prime] {M : FiniteMassSubmoduleSystem.{0} K} {a : Action (eventuallyFixingGL p) M} {X Y Z : PointHyperplaneModel a}
 
-theorem setoidGe (h : Compatible Z X) (s) : IdealIndRenameBindData ((1 / 2 : ℝ≥0) • X.V) ((1 / 2 : ℝ≥0) • X.V') (Z.pointFiltration s) :=
+theorem setoidGe (h : Compatible Z X) (s) : ConePairingsCancelAt ((1 / 2 : ℝ≥0) • X.V) ((1 / 2 : ℝ≥0) • X.V') (Z.pointFiltration s) :=
   (X.zeroNeOneSub.iffStepAddComm.1 (h.setoidInProof_5 s).1).stepCondition _
-theorem zModOnePointGe (h : Compatible Z X) : IdealIndRenameBindData ((1 / 2 : ℝ≥0) • X.V) ((1 / 2 : ℝ≥0) • X.V') ((1 / 2 : ℝ≥0) • Z.V) ∧
-    IdealIndRenameBindData ((1 / 2 : ℝ≥0) • X.V) ((1 / 2 : ℝ≥0) • X.V') ((1 / 2 : ℝ≥0) • Z.V') := by
+theorem zModOnePointGe (h : Compatible Z X) : ConePairingsCancelAt ((1 / 2 : ℝ≥0) • X.V) ((1 / 2 : ℝ≥0) • X.V') ((1 / 2 : ℝ≥0) • Z.V) ∧
+    ConePairingsCancelAt ((1 / 2 : ℝ≥0) • X.V) ((1 / 2 : ℝ≥0) • X.V') ((1 / 2 : ℝ≥0) • Z.V') := by
   obtain ⟨-, f₀, h₁⟩ := h.setoidInProof_5 (0 : ZMod p)
   obtain ⟨-, f₁, h₀⟩ := h.setoidInProof_5 OnePoint.infty
   rw [zModIdentity_16] at f₀
@@ -28,18 +28,18 @@ def hdInProof_3 (Z X : PointHyperplaneModel a) : M.F := (1 / 2 : ℝ≥0) • Z.
 theorem setoidIdentity_26 (h : Compatible Z X) (s t) :
     Z.F (pointVector s) ⊞₂ X.H (pointCovector t) = (Z.pointFiltration s ⊞₂ X.pointFiltration t) ⊞₂ hdInProof_3 Z X := by
   rw [← (Z.setoidIdentity_2 s).1, ← (X.setoidIdentity_2 t).2]
-  exact IdealIndRenameBindData.elimBoxEq_2 (Z.zeroNeOneSub.smul _) (X.zeroNeOneSub.smul _).symm (setoidGe Z.topConstSmul s) (setoidGe h.symm t)
+  exact ConePairingsCancelAt.elimBoxEq_2 (Z.zeroNeOneSub.smul _) (X.zeroNeOneSub.smul _).symm (setoidGe Z.topConstSmul s) (setoidGe h.symm t)
     (setoidGe h s).symm (setoidGe X.topConstSmul t).symm (zModOnePointGe h).1.symm
 
 theorem topParEq_2 (h : Compatible Z X) {s t} (hst : s ≠ t) :
     (Z.F (pointVector s) ⊞₂ X.H (pointCovector t)) ⊞₂ (Z.F (pointVector t) ⊞₂ X.H (pointCovector s)) = hdInProof_3 Z X ⊞₂ hdInProof_3 Z X := by
-  obtain ⟨topInProof, par⟩ := matrixIdentityHnEq (X.zeroNeOneSub.smul (1 / 2)).symm (Z.zeroNeOneSub.smul (1 / 2)) (zModOnePointGe h).1.symm
+  obtain ⟨argumentInProof_516, par⟩ := matrixIdentityHnEq (X.zeroNeOneSub.smul (1 / 2)).symm (Z.zeroNeOneSub.smul (1 / 2)) (zModOnePointGe h).1.symm
     (zModOnePointGe h).2.symm
-  have comapBoundZeroLeOneLe := fun s t => IdealIndRenameBindData.box topInProof (par _ (setoidGe h s).symm (setoidGe Z.topConstSmul s))
+  have comapBoundZeroLeOneLe := fun s t => ConePairingsCancelAt.box argumentInProof_516 (par _ (setoidGe h s).symm (setoidGe Z.topConstSmul s))
     (par _ (setoidGe X.topConstSmul t).symm (setoidGe h.symm t))
   have zero := (matrixIdentityHnEq (X.setoidInProof_4 hst.symm) (Z.setoidInProof_4 hst) (setoidInProof_6 h hst).symm (setoidInProof_6 h hst.symm)).1
   rw [setoidIdentity_26 h, setoidIdentity_26 h, hdInProof_3,
-    IdealIndRenameBindData.elimBoxEq_2 topInProof topInProof (comapBoundZeroLeOneLe s t) (comapBoundZeroLeOneLe t s) (comapBoundZeroLeOneLe s t) (comapBoundZeroLeOneLe t s) (matrixIdentitySmul topInProof), zero, xIdentity]
+    ConePairingsCancelAt.elimBoxEq_2 argumentInProof_516 argumentInProof_516 (comapBoundZeroLeOneLe s t) (comapBoundZeroLeOneLe t s) (comapBoundZeroLeOneLe s t) (comapBoundZeroLeOneLe t s) (matrixIdentitySmul argumentInProof_516), zero, xIdentity]
 
 theorem SetoidCondition_3.finsuppEqAdd (hf : SetoidCondition_3 Z X) (h : Compatible Z X) {s t u} (hst : s ≠ t) (hsuImpl : s ≠ u) :
     Z.F (pointVector s) ⊞₂ X.H (pointCovector t) = Z.F (pointVector s) ⊞₂ X.H (pointCovector u) := by
@@ -103,20 +103,20 @@ theorem SetoidCondition_3.addIdentity_584 : hdInProof_4 Z X (e p 0 + e p 1) ⊞�
 end ThetaNullHeight
 
 theorem eqOrNeElim (X : PointHyperplaneModel a) (i : ℕ) : L2Filtration.IsOpposite (X.f i) (X.h i) := X.valueEqZero_32 (eventuallyGtAtTopMono i) (by simp)
-theorem onePoint_20 (h : Compatible Z X) (i j : ℕ) : IdealIndRenameBindData (X.f i) (X.h i) (Z.f j) :=
+theorem onePoint_20 (h : Compatible Z X) (i j : ℕ) : ConePairingsCancelAt (X.f i) (X.h i) (Z.f j) :=
   (eqOrNeElim X i).iffStepAddComm.1 (h.impTopSmulEq (eventuallyGtAtTopMono i) (by simp) (valueNeZero_3 j)
     ((eq_or_ne i j).elim (fun e => .inr ⟨1, by simp [e]⟩) fun ne => .inl (by simp [ne])))
-theorem eqOrNeElim_4 (h : Compatible Z X) (i j : ℕ) : IdealIndRenameBindData (X.f i) (X.h i) (Z.h j) :=
+theorem eqOrNeElim_4 (h : Compatible Z X) (i j : ℕ) : ConePairingsCancelAt (X.f i) (X.h i) (Z.h j) :=
   (eqOrNeElim X i).iffStepAddComm.1 (h.impTopLeftNeZeroOfSmul (eventuallyGtAtTopMono i) (by simp) (eventuallyGtAtTopMono j)
     ((eq_or_ne j i).elim (fun e => .inr ⟨1, by simp [e]⟩) fun ne => .inl (by simp [ne])))
 theorem matrixEqZero_53 (h : Compatible Z X) {i j : ℕ} (ne : j ≠ i) : conePairing (Z.f i) (X.h j) = 0 := by
   rw [h.matrixEqIntegral_2 (eventuallyGtAtTopMono j) (valueNeZero_3 i), ite_eq_left (by simp [ne])]
 theorem matrixEqZero_116 (h : Compatible Z X) : conePairing (Z.f 0) (X.f 1) = 0 := by
   have := onePoint_20 h 1 0
-  rwa [IdealIndRenameBindData, matrixEqZero_53 h one_ne_zero, add_zero] at this
+  rwa [ConePairingsCancelAt, matrixEqZero_53 h one_ne_zero, add_zero] at this
 theorem matrixEqZero_112 (h : Compatible Z X) : conePairing (Z.h 0) (X.h 1) = 0 := by
   have := eqOrNeElim_4 h 1 0
-  rwa [IdealIndRenameBindData, matrixIdentity, matrixEqZero_53 h.symm zero_ne_one, zero_add] at this
+  rwa [ConePairingsCancelAt, matrixIdentity, matrixEqZero_53 h.symm zero_ne_one, zero_add] at this
 
 def SetoidCondition_3.mulMemOfReal (hf : SetoidCondition_3 Z X) (h : Compatible Z X) : SubDegLowFlagData a where
   F := hdInProof_4 Z X
@@ -124,7 +124,7 @@ def SetoidCondition_3.mulMemOfReal (hf : SetoidCondition_3 Z X) (h : Compatible 
   smulEq := hf.eqOrNeRootEq h
   mean := by rw [hf.setoidConditionSubgroupZModEq h, L2Filtration.addIdentity, Z.mean, X.valueEqZero_89 (eventuallyGtAtTopMono 0), add_zero]
   hMatrixEqZero := by
-    rw [hf.setoidConditionSubgroupZModEq h, hf.setoidConditionSubgroupZModEq h, IdealIndRenameBindData.matrixBound_24 (eqOrNeElim X 0).symm (eqOrNeElim X 1).symm (onePoint_20 h 0 0).symm
+    rw [hf.setoidConditionSubgroupZModEq h, hf.setoidConditionSubgroupZModEq h, ConePairingsCancelAt.matrixBound_24 (eqOrNeElim X 0).symm (eqOrNeElim X 1).symm (onePoint_20 h 0 0).symm
       (onePoint_20 h 0 1).symm (eqOrNeElim_4 X.topConstSmul 0 1).symm (onePoint_20 h 1 0).symm (onePoint_20 h 1 1).symm
       (eqOrNeElim_4 X.topConstSmul 1 0).symm, Z.conePairing_F_F_eq_zero, X.conePairing_H_H_eq_zero, matrixIdentity, matrixEqZero_53 h zero_ne_one, matrixEqZero_53 h one_ne_zero]
     ring
@@ -139,15 +139,15 @@ theorem SetoidCondition_3.le (hf : SetoidCondition_3 Z X) (h : Compatible Z X) :
   · have depGtSubring : ∀ i, Y.f i = Z.f i ⊞₂ X.h i := fun i => (hF _).trans (iooCarrier i)
     have yh : ∀ i, Y.h i = Z.h i ⊞₂ X.f i := fun i => by rw [← logInProof_5, PointHyperplaneModel.h, hH _ (eventuallyGtAtTopMono i), injectiveMonoIdentity]
     have kf : ∀ i, X.IsBalancedAt 0 (Y.f i) := fun i => X.antipodal.iffStepAddComm.2 <|
-      depGtSubring i ▸ IdealIndRenameBindData.box X.antipodal (onePoint_20 h 0 i) (eqOrNeElim_4 X.topConstSmul 0 i)
-    have hMap : ∀ i, X.IsBalancedAt 0 (Y.h i) := fun i => X.antipodal.iffStepAddComm.2 <|
-      yh i ▸ IdealIndRenameBindData.box X.antipodal (eqOrNeElim_4 h 0 i) (onePoint_20 X.topConstSmul 0 i)
-    refine ⟨Y, Compatible.symm ⟨kf 0, hMap 0, kf 1, hMap 1⟩, ?_, ?_⟩
-    · rw [depGtSubring, boxMidIdentityEq, IdealIndRenameBindData.equivEqZero X.antipodal.symm (onePoint_20 h 0 0).symm]
-    · rw [yh, boxMidIdentityEq, IdealIndRenameBindData.equivEqZero X.antipodal (eqOrNeElim_4 h 0 0)]
+      depGtSubring i ▸ ConePairingsCancelAt.box X.antipodal (onePoint_20 h 0 i) (eqOrNeElim_4 X.topConstSmul 0 i)
+    have argumentInProof_413 : ∀ i, X.IsBalancedAt 0 (Y.h i) := fun i => X.antipodal.iffStepAddComm.2 <|
+      yh i ▸ ConePairingsCancelAt.box X.antipodal (eqOrNeElim_4 h 0 i) (onePoint_20 X.topConstSmul 0 i)
+    refine ⟨Y, Compatible.symm ⟨kf 0, argumentInProof_413 0, kf 1, argumentInProof_413 1⟩, ?_, ?_⟩
+    · rw [depGtSubring, boxMidIdentityEq, ConePairingsCancelAt.equivEqZero X.antipodal.symm (onePoint_20 h 0 0).symm]
+    · rw [yh, boxMidIdentityEq, ConePairingsCancelAt.equivEqZero X.antipodal (eqOrNeElim_4 h 0 0)]
   · rw [iooCarrier, logInProof_5]
     exact (matrixIdentityHnEq X.antipodal.symm Z.antipodal (onePoint_20 h 0 0).symm (eqOrNeElim_4 h 0 0).symm).1
-  · rw [iooCarrier, logInProof_5, IdealIndRenameBindData.matrixBound_24 (eqOrNeElim X 0).symm (eqOrNeElim X 1) (onePoint_20 h 0 0).symm (eqOrNeElim_4 h 0 1).symm
+  · rw [iooCarrier, logInProof_5, ConePairingsCancelAt.matrixBound_24 (eqOrNeElim X 0).symm (eqOrNeElim X 1) (onePoint_20 h 0 0).symm (eqOrNeElim_4 h 0 1).symm
       (onePoint_20 X.topConstSmul 0 1).symm (onePoint_20 h 1 0) (eqOrNeElim_4 h 1 1) (eqOrNeElim_4 X.topConstSmul 1 0), Z.conePairing_F_H_eq_zero,
       matrixEqZero_112 h.symm, matrixEqZero_116 h, matrixIdentity, matrixEqZero_53 X.topConstSmul zero_ne_one]
     ring

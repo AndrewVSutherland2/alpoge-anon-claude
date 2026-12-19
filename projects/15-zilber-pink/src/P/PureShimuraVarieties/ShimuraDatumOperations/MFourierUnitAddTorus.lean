@@ -83,7 +83,7 @@ theorem sMemEval {Ω Z : Set (d → ℂ)} {F : (d → ℂ) → ℂ} (l : d → d
     rwa [Pi.inv_apply, norm_inv, inv_le_one₀ (norm_pos_iff.2 (analyticAtInProof σ j))] at this)
   obtain ⟨a, ha⟩ : ∃ a : d → UnitAddTorus d, ∀ σ, E (a σ) = l σ := ⟨_, fun σ => (unitAddCircleEqExp fun j => arg (l σ j)).trans (funext fun j => by
     simpa [l1] using norm_mul_exp_arg_mul_I (l σ j))⟩
-  have totalDegreeIffEval : Dense (AddSubmonoid.closure (range a) : Set (UnitAddTorus d)) := dense_addSubmonoidClosure_iff_addSubgroupClosure.2
+  have argumentInProof_518 : Dense (AddSubmonoid.closure (range a) : Set (UnitAddTorus d)) := dense_addSubmonoidClosure_iff_addSubgroupClosure.2
     (supportLeCard (AddSubgroup.closure (range a)).topologicalClosure isClosed_closure fun k q => ind k fun σ =>
       ha σ ▸ (mFourierEqProd k _).symm.trans (q _ (subset_closure (AddSubgroup.subset_closure ⟨σ, rfl⟩))))
   have st : ∀ S : Set (d → ℂ), (∀ σ, MapsTo (l σ * ·) S S) → ∀ b ∈ AddSubmonoid.closure (range a), MapsTo (E b * ·) S S := fun S q b k => by
@@ -96,20 +96,20 @@ theorem sMemEval {Ω Z : Set (d → ℂ)} {F : (d → ℂ) → ℂ} (l : d → d
     obtain ⟨s, s1, s2⟩ := ((eventually_mem_nhdsWithin (a := (1 : ℝ)) (s := Ioi 1)).and (eventually_nhdsWithin_of_eventually_nhds
       ((Continuous.tendsto' (f := fun s : ℝ => s • u) (by fun_prop) 1 u (one_smul _ _)).eventually (o.eventually_mem h)))).exists
     have s0 : 0 < s := one_pos.trans s1
-    have := ofRealIdentity.combo_interior_closure_mem_interior (o.interior_eq.symm ▸ z) (map_mem_closure (addBound_2 (s • u)) (totalDegreeIffEval b) fun b k => st Ω m1 b k s2)
+    have := ofRealIdentity.combo_interior_closure_mem_interior (o.interior_eq.symm ▸ z) (map_mem_closure (addBound_2 (s • u)) (argumentInProof_518 b) fun b k => st Ω m1 b k s2)
       (sub_pos.2 (inv_lt_one_of_one_lt₀ s1)) (inv_pos.2 s0).le (sub_add_cancel 1 s⁻¹)
     rw [smul_zero, zero_add, mul_smul_comm, inv_smul_smul₀ s0.ne'] at this
     exact interior_subset this
-  have tFImpl : ∀ b, F (E b * u) = 0 := congrFun (Continuous.ext_on totalDegreeIffEval (analyticAtGtPolynomial.continuousOn.comp_continuous (addBound_2 u) hIsTranscendenceBasisEqIs) continuous_const
+  have tFImpl : ∀ b, F (E b * u) = 0 := congrFun (Continuous.ext_on argumentInProof_518 (analyticAtGtPolynomial.continuousOn.comp_continuous (addBound_2 u) hIsTranscendenceBasisEqIs) continuous_const
     fun b k => pairIdentity _ (st Z hZImpl b k hUMemZ))
   obtain ⟨ε, ε0, hε⟩ := Metric.eventually_nhds_iff_ball.1 ((Continuous.tendsto' (f := fun w : d → ℂ => fun j => exp (w j) * u j)
     (by fun_prop) 0 u (by simp)).eventually (o.eventually_mem h))
-  have logLeNatAbs : Tendsto (fun w : d → ℂ => fun j => log (w j / u j)) (𝓝 u) (𝓝 0) := tendsto_pi_nhds.2 fun j => by
+  have argumentInProof_481 : Tendsto (fun w : d → ℂ => fun j => log (w j / u j)) (𝓝 u) (𝓝 0) := tendsto_pi_nhds.2 fun j => by
     have : ContinuousAt (fun w : d → ℂ => log (w j / u j)) u := 
       ContinuousAt.clog ((continuous_apply j).continuousAt.div_const _) (by simp [n j])
     simpa [n j] using this.tendsto
   refine analyticAtGtPolynomial.eqOn_zero_of_preconnected_of_eventuallyEq_zero ofRealIdentity.isPreconnected h
-    (((logLeNatAbs.eventually (Metric.ball_mem_nhds 0 (show 0 < ε / 3 by positivity))).and
+    (((argumentInProof_481.eventually (Metric.ball_mem_nhds 0 (show 0 < ε / 3 by positivity))).and
       (eventually_all.2 fun j => ((continuous_apply j).tendsto u).eventually_ne (n j))).mono fun w k => ?_)
   obtain ⟨L, hL⟩ : ∃ L : d → ℂ, ∀ j, log (w j / u j) = L j := ⟨_, fun _ => rfl⟩
   have k1Impl : ‖L‖ < ε / 3 := by simpa only [hL, dist_zero_right] using Metric.mem_ball.1 k.1
@@ -140,7 +140,7 @@ end
 open PureShimura PureShimura.IntegralExpansions PureShimura.IntegralExpansions.isAlgebraicInProof_150 PureShimura.L PureShimura.SubmoduleCondition_4 Matrix
 open matrixInProof_3 (idealEqFinrank algebraicIndependentEqZero)
 theorem evalNeZero_18 (boundedDegreePolynomial : SubringBaseCondition) (fpImpl : H.BaseConditionMvPolynomialCondition) (addBound_2 : mvPolynomialInProof_2.BasisDifferentiableCondition) (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition) (ch : MonodromyFramework.BasisDifferentiableCondition) : ValuationSubringOneCondition := by
-  intro D 𝔱 ρ M r w δ f _ M0 M3Impl residueEqZero hTendstoIdentity_9 hf h0
+  intro D 𝔱 ρ M r w δ f _ M0 M3Impl argumentInProof_503 hTendstoIdentity_9 hf h0
   obtain ⟨-, valuationLePow, -, ⟨O, oneMemPow, powBoundInProof⟩, ψ, -, p⟩ := addBound_2 D
   obtain ⟨K, -⟩ := ch D
   obtain ⟨φ, a, b⟩ := ((ho D).2.1 f hf).2.1

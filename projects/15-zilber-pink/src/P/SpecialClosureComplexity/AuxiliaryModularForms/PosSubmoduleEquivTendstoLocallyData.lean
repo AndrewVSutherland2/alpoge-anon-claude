@@ -12,7 +12,7 @@ variable {S : EvenAevalIdentityValuationData} {D D' D'' : Dt} {U : CoeffConstant
 variable (S U y) in
 def PosSubmoduleEquivTendstoLocallyData (𝒰 : Set (CoeffConstantZeroCondition D'.n)) (α : submoduleInProof_31 D D') (B : ℕ) : Prop := (∀ a ∈ U, α *ᵥ a = 0 → a = 0) ∧ ∃ W ∈ 𝒰, ∃ x ∈ submoduleInProof_2 W, ∃ k t,
   (S.C D').subalgebraInProof k x ∧ (S.C D').DerivationMvPolynomialCondition k x B ∧ finrank ℚ k ≤ B ∧ subgroupInProof_4 D' x (U.map α.mulVecLin) t B ∧ SubmoduleSpanCondition_3 D D' U α y x
-theorem existsNumberFieldFinrank (X : Ext S) (ty : AevalIdentitySubmoduleSubmodule) (polynomialMvPolynomial : SubalgebraValuationPrimesCondition S) (r1 : R1Impl S) (fractionRingAlgebraMap : SubmoduleIsHomogeneousCondition) (leCiSupBddAboveRangeLe : LieDerivationCondition) (lv : F.CanonicalHeightsImpl) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition)
+theorem existsNumberFieldFinrank (X : Ext S) (ty : AevalIdentitySubmoduleSubmodule) (polynomialMvPolynomial : SubalgebraValuationPrimesCondition S) (r1 : R1Impl S) (fractionRingAlgebraMap : SubmoduleIsHomogeneousCondition) (leCiSupBddAboveRangeLe : LieDerivationCondition) (lv : F.MemCongruenceSubgroupIff) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition)
     (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (fd : F.RelBoundSubmoduleSubmoduleCondition_2) (smImpl : MatrixCondition_3) (p0 : SubmoduleSubmoduleCondition_2) (t1 : LieCastCondition) (univPiFinset : ArithmeticActionSpanBoundCondition) {α : submoduleInProof_31 D D'} {U₀} (h : D.Hom D' α) (s : SubmoduleForAllDataCondition D' U₀)
     (cr : PlaceValuationIdentityCondition D') (l : ∀ a, α *ᵥ a ∈ U₀) : ∃ (𝒰 : Set (CoeffConstantZeroCondition D'.n)) (c : ℕ), 𝒰.Finite ∧ (∀ W ∈ 𝒰, SubmoduleForAllDataCondition D' W) ∧
       ∀ y k η U (Z B : ℕ), (S.C D).subalgebraInProof k y → (S.C D).DerivationMvPolynomialCondition k y η → PushLamCondition D U y → finrank ℚ k + η + 2 ≤ Z → Z ^ c ≤ B →
@@ -115,13 +115,13 @@ theorem supIdentity (X : Ext S) (addBound_3 : F.LieSubmoduleCondition) (dimInPro
           ((finrank_fin_fun ℚ).trans (e3Impl ⟨j, c⟩).2.1.symm)))).le ((mulVec_mulVec a.1 (ι ⟨j, c⟩) (π j)).trans (congrFun u ⟨j, c⟩)))⟩))
   refine ⟨_, inferInstance, E, fun j => ι j * π j, fun j => LinearMap.toMatrix' (((Submodule.subtype _).comp g).comp
     (LinearMap.single ℚ (fun j => MatrixMvPolynomialCondition (E j).n ℚ) j)), fun j => ⟨mulEqAntidiagonal (d1 j).2.2.1 ⟨(e3Impl j).2.2.1, (e3Impl j).2.2.2.1⟩, e2 j, _, e1 j,
-      fun a => ⟨_, mulVec_mulVec a (ι j) (π j)⟩⟩, fun U y ex aevalEqZero a u => ?_⟩
+      fun a => ⟨_, mulVec_mulVec a (ι j) (π j)⟩⟩, fun U y ex argumentInProof_447 a u => ?_⟩
   simp only [LinearMap.toMatrix'_mulVec, LinearMap.comp_apply _ (LinearMap.single ℚ _ _), LinearMap.single_apply, ← map_sum]
   rw [Finset.univ_sum_single fun j => (ι j * π j) *ᵥ a]
   refine congrArg Subtype.val (LinearMap.congr_fun hg ⟨a, (v3 y ex.1.1.1).2.2 U ex.1 u, (Submodule.mem_iInf _).2 fun j =>
-    (mvPolynomialNeZero_4 addBound_3 dimInProof_3 dimInProof_2 sp (d1 j).2.2.1 aevalEqZero).resolve_left (fun i => ?_) a u⟩)
+    (mvPolynomialNeZero_4 addBound_3 dimInProof_3 dimInProof_2 sp (d1 j).2.2.1 argumentInProof_447).resolve_left (fun i => ?_) a u⟩)
   obtain ⟨_, _, ⟨c⟩⟩ := j.2
   have w := matrixInProof_281 (U := U) (d1 j).2.2.1 ex.1.1.1
-  exact (pushIff.1 ex).2.2 U le_rfl aevalEqZero.1.2 ex.1 (w.sSupInsert (U' := ⊤) i (fun _ _ => trivial) (topCoefficientNorm on c w.1))
+  exact (pushIff.1 ex).2.2 U le_rfl argumentInProof_447.1.2 ex.1 (w.sSupInsert (U' := ⊤) i (fun _ _ => trivial) (topCoefficientNorm on c w.1))
 
 end PureShimura.SpecialClosureComplexity.R

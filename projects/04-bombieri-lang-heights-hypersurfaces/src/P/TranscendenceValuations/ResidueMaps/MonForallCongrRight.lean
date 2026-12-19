@@ -63,16 +63,16 @@ def ValuationSubringSurjectiveCondition_3 : Prop := ∀ (L S σ σ' : Type) [Fie
   (∀ c : AlgebraicClosureCarrier, mvPowerSeries φ (algebraMap AlgebraicClosureCarrier L c) (algebraMap AlgebraicClosureCarrier S c)) → subringInProof_4 (k := AlgebraicClosureCarrier) u E → IsTranscendenceBasisValuation AlgebraicClosureCarrier O u i → IooCarrierCondition O (u i) → (∀ j, mvPowerSeries φ (u j.1) (w (ε j))) → subringInProof_4 (k := AlgebraicClosureCarrier) w Δ →
   ∀ (v : σ' → S) (P : MvPolynomial σ' AlgebraicClosureCarrier) A n r g η, evalInProof Δ v ≠ 0 → 0 < n → r % n = 1 % n → ∀ γ ∈ P.support, mvPowerSeries φ g ((A * ∏ i, v i) ^ n) →
     mvPowerSeries φ (u i * η) ((A * ∏ i, v i) ^ r * MvPolynomial.aeval v P / (∏ i, v i ^ (γ i + 1)) * evalInProof Δ v) → ∃ m, mvPowerSeries φ (u i * m) (A * evalInProof Δ v) ∧
-    ∀ U, KillKillData AlgebraicClosureCarrier U → ∀ a, ∀ β ≠ (0 : L), RelativeInequalityAt E U (n * a) g (U.valuation β ^ n) → RelativeInequalityAt E U (r * a + 1) η (U.valuation β ^ r) → RelativeInequalityAt E U (a + 1) m (U.valuation β)
+    ∀ U, KillKillData AlgebraicClosureCarrier U → ∀ a, ∀ β ≠ (0 : L), BoundedByJacobianPow E U (n * a) g (U.valuation β ^ n) → BoundedByJacobianPow E U (r * a + 1) η (U.valuation β ^ r) → BoundedByJacobianPow E U (a + 1) m (U.valuation β)
 
-theorem uniformBounds_111 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (uniformBounds_2 : UniformBounds.RelativeInequalityAtCardCondition) (rel : UniformBounds.MvPolynomialCardCondition) (log : UniformBounds.EncArrCondition) (redPtsImage : ValuationSubringSurjectiveCondition_3) : UniformBounds.RangeAlgebraMapCondition := by
+theorem uniformBounds_111 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (uniformBounds_2 : UniformBounds.BoundedByJacobianPowCardCondition) (rel : UniformBounds.MvPolynomialCardCondition) (log : UniformBounds.EncArrCondition) (redPtsImage : ValuationSubringSurjectiveCondition_3) : UniformBounds.RangeAlgebraMapCondition := by
   intro Ω L S β σ _ _ _ _ _ _ _ _ _ _ _ _ O φ t y D s y' Δ fg _ f natDegreeBound un injectiveIdentity lo cs hs hy f' F ι _ _ _ x hF
   have := charZero_of_injective_algebraMap (algebraMap AlgebraicClosureCarrier Ω).injective
   have pMemIdeal : ∀ U : ValuationSubring L, KillKillData Ω U → KillKillData AlgebraicClosureCarrier U := fun U d => ⟨d.1, fun c => IsScalarTower.algebraMap_apply AlgebraicClosureCarrier Ω L c ▸ d.2 _⟩
   obtain ⟨E, submoduleZMod⟩ := (vEqZero AlgebraicClosureCarrier L fg _ _ natDegreeBound.1).1.exists
   obtain ⟨r1, r2⟩ := rel AlgebraicClosureCarrier Ω L _ σ _ E D .inr submoduleZMod f (Sum.forall.2 ⟨fun j _ => ⟨_, rfl⟩, fun a n => (n ⟨a, rfl⟩).elim⟩)
   have hw : ∀ j, mvPowerSeries φ (Sum.elim (algebraMap Ω L ∘ t) y j.1) (Sum.elim s y' (comapAlgebraMap_2 β σ j)) := (comapAlgebraMap_2 β σ).symm.forall_congr_right.1 (Sum.forall.2 ⟨hs, hy⟩)
-  have logLeNatAbs := (log AlgebraicClosureCarrier L fg _ _ E submoduleZMod O _ _ E natDegreeBound un ((Function.update_eq_self (.inl none) (Sum.elim (algebraMap Ω L ∘ t) y)).symm ▸ submoduleZMod)).2 S φ
+  have argumentInProof_481 := (log AlgebraicClosureCarrier L fg _ _ E submoduleZMod O _ _ E natDegreeBound un ((Function.update_eq_self (.inl none) (Sum.elim (algebraMap Ω L ∘ t) y)).symm ▸ submoduleZMod)).2 S φ
     (Sum.elim s y' ∘ comapAlgebraMap_2 β σ) (Δ ∘ comapAlgebraMap_2 β σ) lo cs hw ⟨f'.fg, (isTranscendenceBasis_equiv _).2 f'.tb, fun a b =>
       (f'.dual _ _).trans (if_congr (comapAlgebraMap_2 β σ).injective.eq_iff rfl rfl)⟩
   refine ⟨fun w c => ⟨⟨⟨finrankBound φ {g | TwoFamGenSymData D w (fun O' => ht (fun i => (x i : L)) O' ^ c) g}, ?_⟩, 0,
@@ -91,9 +91,9 @@ theorem uniformBounds_111 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition)
     rwa [← pow_add] at this
   · choose a G e using H
     have wxImpl : mvPowerSeries φ (pderivDivisibility (D ·) fun o => (a o).1) (pderivDivisibility (Δ <| .inr ·) g) := mvPowerSeries.det (Option.forall.2 ⟨fun o => ⟨_, e o⟩, fun b o =>
-      show mvPowerSeries φ (D b (a o).1) (Δ (.inr b) (g o)) from r1 b (a o).1 ▸ e o ▸ logLeNatAbs ((comapAlgebraMap_2 β σ).symm (.inr b)) (a o)⟩)
+      show mvPowerSeries φ (D b (a o).1) (Δ (.inr b) (g o)) from r1 b (a o).1 ▸ e o ▸ argumentInProof_481 ((comapAlgebraMap_2 β σ).symm (.inr b)) (a o)⟩)
     refine ⟨⟨_, wxImpl.1⟩, fun U d => ?_, wxImpl.2⟩
-    have := relativeInequalityAtCard uniformBounds_2 f d fun o => G o U d
+    have := boundedByJacobianPowCard uniformBounds_2 f d fun o => G o U d
     rwa [← pow_mul'] at this
   · rintro v P g n r w c j0Impl n0 finrankIdentity_2 γ hγ ⟨a, p, singleIdentity⟩ ⟨b, q, evalIdentity⟩
     obtain ⟨m, hm, am⟩ := redPtsImage L S _ _ O φ _ (comapAlgebraMap_2 β σ) _ E _ Δ injectiveIdentity lo cs submoduleZMod natDegreeBound un hw f' v P g n r a (algebraMap Ω L (t none)⁻¹ * b) j0Impl n0 finrankIdentity_2 γ hγ ⟨_, singleIdentity⟩

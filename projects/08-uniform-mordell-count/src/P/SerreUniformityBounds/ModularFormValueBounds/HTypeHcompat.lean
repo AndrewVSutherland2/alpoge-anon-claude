@@ -37,7 +37,7 @@ open ArithmeticVariantsCondition_87 in
 theorem hTypeHcompat : ArithmeticVariantsCondition_87 := by
   intro wittVector_117 hTypeInProof_27 hTypeInProof_24 hTypeInProof_26 hTypeInProof_25 sumElimInProof_5 hTypeInProof_23 hTypeInProof_21 hquotInProof hMod hInt naturalInProof_50 hTypeInProof_20
     F _ _ W p n s k _ κ ρ H ι τ μ f ζ hΔ hFieldTermLeMul hType hκ hρ hμ hf hζ hMem_20 hNeInProof
-  have memComplSingletonIff : 20 ≤ p := corollariesBound_2.trans hFieldTermLeMul
+  have argumentInProof_436 : 20 ≤ p := corollariesBound_2.trans hFieldTermLeMul
   obtain ⟨L, _, _, _, complexInProof_27, z, hcyc, hcompat, hz⟩ := wittVector_117 F p ρ H ι f ζ hρ hζ hMem_20
   have hfunImpl : (fun y => ι (f y)) = fun y => μ ^ k * dualInProof κ s τ y := funext hf
   have hcoord : AlgebraMapZModCondition W p s k κ ρ (Finset.univ.filter (· ∈ H)) z := by
@@ -62,7 +62,7 @@ theorem hTypeHcompat : ArithmeticVariantsCondition_87 := by
   have onePointData := hTypeInProof_24 hInt (hTypeInProof_27 hMod (hTypeInProof_25 hMod))
   have haveILimUnder := hTypeInProof_26 hMod naturalInProof_50 hTypeInProof_20 (hTypeInProof_25 hMod) sumElimInProof_5 hTypeInProof_23 hTypeInProof_21 hquotInProof
   exact ⟨L, inferInstance, inferInstance, inferInstance, z x, hcyc, hzx,
-    fun w => onePointData F W p n s k κ ρ _ L z hΔ memComplSingletonIff hType hκ hρ hcyc hcoord w x,
+    fun w => onePointData F W p n s k κ ρ _ L z hΔ argumentInProof_436 hType hκ hρ hcyc hcoord w x,
     fun σ => haveILimUnder F W p n s k κ ρ _ L z hΔ hFieldTermLeMul hType hκ hρ hcoord σ x⟩
 
 end Arithmetic.Variants.ModularFormHeights

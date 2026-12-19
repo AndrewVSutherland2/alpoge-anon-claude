@@ -19,10 +19,10 @@ theorem coefficientNormHselfUnfold_15 (colLeSpan : ContainsSpecialLinearLieCondi
     (idealConditionIdealCondition o) (idealCondition_3 o) (allDataSubmoduleMatrix o) (idealCondition_2 o) (submoduleMatrixIdealCondition_7 o) (allDataHconnKey o) (submoduleMatrixAllData o)
     (submoduleMatrix_76 o) (submoduleMatrixIdealCondition_6 o) (hconnRangeIdealCondition o) (idealConditionSubmoduleMatrix o) (hconnRangeIdealCondition_2 o)
   have rel := I.leTransAeval (subgroupRel o) (forAllDataStar o)
-  have evalEqFderiv := I.matrixSubmodule_6 (schemeSettingCoefficientNorm o) (submoduleMatrix_39 o) (allDataSubmoduleMatrix o) (idealConditionAllData o) (allDataDenSym o) (denSymSubmoduleMatrix o) (submoduleMatrixHcoordEach o) (submoduleMatrixIdealCondition_8 o)
+  have argumentInProof_463 := I.matrixSubmodule_6 (schemeSettingCoefficientNorm o) (submoduleMatrix_39 o) (allDataSubmoduleMatrix o) (idealConditionAllData o) (allDataDenSym o) (denSymSubmoduleMatrix o) (submoduleMatrixHcoordEach o) (submoduleMatrixIdealCondition_8 o)
     (subgroupRel o) (submoduleCoefficientNorm_2 o) (coefficientNormIdealCondition_2 o) (coefficientNormIdealCondition o) (powerSeriesCoefficientNorm_3 o) rel
     (hcoordEach.polynomialIdentityRepeat (subIff_17 o) (forAllDataHcoordEach_2 o) (forAllDataHcoordEach o)) (hcoordEachIdealMembership o)
-  have lv := intCardMap aMemIntermediateField evalEqFderiv (R.aIdentityDecayLog (schemeSettingCoefficientNorm o) (subgroupRel o) (forAllDataHcoordEach_2 o) (subIffSubgroup o) decayLog) (idealCondition_14 o) (idealConditionSubmoduleMatrix_3 o)
+  have lv := intCardMap aMemIntermediateField argumentInProof_463 (R.aIdentityDecayLog (schemeSettingCoefficientNorm o) (subgroupRel o) (forAllDataHcoordEach_2 o) (subIffSubgroup o) decayLog) (idealCondition_14 o) (idealConditionSubmoduleMatrix_3 o)
     (idealConditionHcoordEach_3 o) (hcoordEach_5 o) (coefficientNormAllData o) (coefficientNormInProof_8 o) (coefficientNormIdealCondition_3 o) (idealConditionMvPolynomial o) (idealConditionMvPolynomial_2 o)
     (idealConditionNcardCard o) (ncardCardIdealCondition o) (idealConditionCoefficientNorm o) (submoduleMatrixCoefficientNorm_9 o) (idealConditionCoefficientNorm_7 o) (idealConditionCanonicalHeights o) (allDataSubmoduleMatrix o)
     (idealConditionAllData o) (submoduleMatrixAllData o)

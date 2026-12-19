@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.TaylorEmbeddings.ArtinLSeries
+import P.TranscendenceValuations.TaylorEmbeddings.TaylorEmbeddingStatements
 import P.TranscendenceValuations.TaylorEmbeddings.OfVectorSpaceAlgebraicIndependentIffInjectiveAeval
 import P.TranscendenceValuations.TrdegIntermediateFields.Shift
 
@@ -25,7 +25,7 @@ theorem isTranscendenceBasisEqQ (f : IntermediateFieldCharZeroCondition k K) : �
   exact ⟨_, _, h, h.cardinalMk_eq_trdeg.symm.trans (Cardinal.mk_fin _)⟩
 theorem existsMemNeZeroOfNeBotTopUnique (n : U ≠ ⊥) (g : AdjoinDerivationCondition k (U' : Set K)) : AdjoinDerivationCondition k ((U * U' :) : Set K) := by
   obtain ⟨u, m, u0⟩ := U.exists_mem_ne_zero_of_ne_bot n
-  exact top_unique (g.ge.trans (adjoin.mono _ _ _ fun _ ⟨a, measureInProof_2, b, submoduleInProof_8, e⟩ => ⟨_, Submodule.mul_mem_mul m measureInProof_2, _, Submodule.mul_mem_mul m submoduleInProof_8, e.trans (mul_div_mul_left a b u0).symm⟩))
+  exact top_unique (g.ge.trans (adjoin.mono _ _ _ fun _ ⟨a, argumentInProof_487, b, argumentInProof_510, e⟩ => ⟨_, Submodule.mul_mem_mul m argumentInProof_487, _, Submodule.mul_mem_mul m argumentInProof_510, e.trans (mul_div_mul_left a b u0).symm⟩))
 theorem existsEqAddOneOfNeZeroNe_2 (n : U ≠ ⊥) (g : AdjoinDerivationCondition k (U : Set K)) {j : ℕ} (h : 0 < j) : AdjoinDerivationCondition k ((U ^ j :) : Set K) := by
   obtain ⟨j, rfl⟩ := Nat.exists_eq_add_one_of_ne_zero h.ne'
   rw [_root_.pow_succ]
@@ -63,7 +63,7 @@ theorem pNeNatDegree_6 (j : ℕ) : finrankLeMinpoly F ((U ^ j :) : Set K) = finr
   rw [finrankLeMinpoly, Submodule.pow_eq_span_pow_set, span_span_of_tower, Submodule.span_pow]
 
 def isNonarchimedeanFactorial (n : ℕ) : ℕ := n.factorial * (2 * 3 ^ n) * (2 * 2 ^ n * 3 + 1) ^ n
-theorem low (ptsLeDetIdentity : SubmoduleTrdegCondition) (uniformBoundsArtinLSeries : ArtinLSeriesImpl) (isAlgebraicIff_2 : MatrixZModCondition_3) (cn : MvPowerSeriesOrderCondition) [CharZero k] (f : IntermediateFieldCharZeroCondition k K) (aMemIntermediateField : NumberFieldHeightOneSpectrum k K) {n₀ n q a : ℕ} {t : Fin (q + 1) → F} {D : _} {τ : F →ₐ[k] MvPowerSeries (Fin (q + 1)) F}
+theorem low (ptsLeDetIdentity : SubmoduleTrdegCondition) (argumentInProof_164 : InitialExponentsIsLowerSetBox) (isAlgebraicIff_2 : MatrixZModCondition_3) (cn : MvPowerSeriesOrderCondition) [CharZero k] (f : IntermediateFieldCharZeroCondition k K) (aMemIntermediateField : NumberFieldHeightOneSpectrum k K) {n₀ n q a : ℕ} {t : Fin (q + 1) → F} {D : _} {τ : F →ₐ[k] MvPowerSeries (Fin (q + 1)) F}
     (ty : SubringDerivationMvPowerSeriesData t D τ) (hn : n ≤ n₀) (hq : q + 1 ≤ n₀) (hd : Algebra.trdeg F K ≤ n₀) (fg : U.FG) (ne : U ≠ ⊥) (g : AdjoinDerivationCondition k (U : Set K)) (a0 : 0 < a) (is : RangeOrderCondition τ U a) (cp : OrderLinearOrderCondition τ U (2 * 2 ^ n * a)) :
     ∃ j > 0, ∃ N, Box k F ((U ^ j :) : Set K) N ∧ a * j ≤ 3 * n₀ * (2 * isNonarchimedeanFactorial n₀) * N := by
   have := zeroLocusGt k F
@@ -89,13 +89,13 @@ theorem low (ptsLeDetIdentity : SubmoduleTrdegCondition) (uniformBoundsArtinLSer
     (Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (Nat.succ_pos _) (Nat.le_of_succ_le hq))) (h₃.trans_le (Nat.le_mul_of_pos_left _ A0Impl)) (by unfold isNonarchimedeanFactorial; positivity)
   refine ⟨j₁ * (3 * j) * (q + 1), by positivity, N, ?_, ?_⟩
   · rw [pow_mul, pow_mul]
-    exact (uniformBoundsArtinLSeries k F K f aMemIntermediateField _ t D τ _ ty ((fg.pow j₁).pow _)).2.2 _ N valuationLePow h₆
+    exact (argumentInProof_164 k F K f aMemIntermediateField _ t D τ _ ty ((fg.pow j₁).pow _)).2.2 _ N valuationLePow h₆
   · calc a * (j₁ * (3 * j) * (q + 1)) = 3 * (q + 1) * (a * j₁ * j) := by ring
       _ ≤ 3 * n₀ * (2 * isNonarchimedeanFactorial n₀ * N) := Nat.mul_le_mul (Nat.mul_le_mul_left _ hq) h₇
       _ = _ := by ring
 
-theorem uniformBounds_81 : UniformBounds.AlgebrConditionArtinLSeriesCondition := by
-  intro vEqZero aevalIdentity_6 ptsLeDetIdentity uniformBoundsArtinLSeries ord completionIdentity isAlgebraicIff_2 cn n₀
+theorem uniformBounds_81 : UniformBounds.BoxExistenceOfTaylorSteps := by
+  intro vEqZero aevalIdentity_6 ptsLeDetIdentity argumentInProof_164 ord completionIdentity isAlgebraicIff_2 cn n₀
   refine ⟨2 ^ n₀ * (3 * n₀ * (2 * isNonarchimedeanFactorial n₀)), fun k K _ _ _ _ f aMemIntermediateField n hn aevalLeMul U B b i fU specInProof_3 powBoundInProof_14 gBImpl b0Impl i0 hb => ?_⟩
   obtain ⟨n', t, ht, e⟩ := isTranscendenceBasisEqQ f
   obtain rfl : n' = n := Nat.cast_injective (e.symm.trans aevalLeMul)
@@ -115,15 +115,15 @@ theorem uniformBounds_81 : UniformBounds.AlgebrConditionArtinLSeriesCondition :=
       exact nsmul_le_nsmul_right hMap_291 i⟩
   have a0 : 0 < a := Nat.pos_of_mul_pos_left ((Nat.mul_pos (Nat.mul_pos b0Impl i0) j0Impl).trans_le ha)
   obtain ⟨F, hLamEqLamSubmodule, equivFinInProof, hF⟩ := completionIdentity k K aMemIntermediateField _ t D τ _ ty (fVImpl.pow j) a a0 hs
-  have submoduleZMod_2 : IntermediateFieldCharZeroCondition k F := fg_top_iff.2 (essFiniteType_iff.2 (GT.PolynomialAevalOfTranscendentalTheory.essFiniteTypeIffIntermediateField le_top f))
-  obtain ⟨q, t', ht', e'⟩ := isTranscendenceBasisEqQ submoduleZMod_2
+  have argumentInProof_439 : IntermediateFieldCharZeroCondition k F := fg_top_iff.2 (essFiniteType_iff.2 (GT.PolynomialAevalOfTranscendentalTheory.essFiniteTypeIffIntermediateField le_top f))
+  obtain ⟨q, t', ht', e'⟩ := isTranscendenceBasisEqQ argumentInProof_439
   obtain ⟨q, rfl⟩ := Nat.exists_eq_add_one_of_ne_zero (n := q) (by
     rintro rfl
     exact hLamEqLamSubmodule (bot_unique fun x m => aMemIntermediateField x ((ht'.isEmpty_iff_isAlgebraic.1 inferInstance).isAlgebraic (⟨x, m⟩ : F)).algebraMap))
-  obtain ⟨D', hD', -⟩ := (vEqZero k F submoduleZMod_2 _ t' ht').1
-  obtain ⟨τ', ty'⟩ := (aevalIdentity_6.1 k F submoduleZMod_2 _ t' D' hD').1
+  obtain ⟨D', hD', -⟩ := (vEqZero k F argumentInProof_439 _ t' ht').1
+  obtain ⟨τ', ty'⟩ := (aevalIdentity_6.1 k F argumentInProof_439 _ t' D' hD').1
   have ad : Algebra.trdeg k F + Algebra.trdeg F K ≤ n₀ := ((trdeg_add_eq k F).trans aevalLeMul).le.trans (Nat.cast_le.2 hn)
-  obtain ⟨j', p', N, powBoundCastInjective, l⟩ := low ptsLeDetIdentity uniformBoundsArtinLSeries isAlgebraicIff_2 cn f aMemIntermediateField ty' hn (Nat.cast_le.1 (e'.ge.trans (le_self_add.trans ad))) (le_add_self.trans ad) (fVImpl.pow j) (pow_ne_zero j nV)
+  obtain ⟨j', p', N, powBoundCastInjective, l⟩ := low ptsLeDetIdentity argumentInProof_164 isAlgebraicIff_2 cn f aMemIntermediateField ty' hn (Nat.cast_le.1 (e'.ge.trans (le_self_add.trans ad))) (le_add_self.trans ad) (fVImpl.pow j) (pow_ne_zero j nV)
     (existsEqAddOneOfNeZeroNe_2 nV (existsMemNeZeroOfNeBotTopUnique instIsUltrametricDistMatrix gBImpl) j0Impl) a0 (hF _ t' D' τ' ty').1 ((hF _ t' D' τ' ty').2 _ cp)
   refine ⟨F, hLamEqLamSubmodule, equivFinInProof, j * j', Nat.mul_pos j0Impl p', N, by rwa [pow_mul], ?_⟩
   calc b * i * (j * j') = b * i * j * j' := by ring

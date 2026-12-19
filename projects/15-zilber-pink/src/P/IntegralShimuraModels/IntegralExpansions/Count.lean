@@ -6,7 +6,7 @@ set_option autoImplicit false
 noncomputable section
 namespace PureShimura.FrobeniusCongruences.addSubgroupLam
 open Matrix PureShimura.GradedRingModels PureShimura.HeckeFrobenius PureShimura.L
-open matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv ContainsSpecialLinearImpl isAlgebraicIff idealEqFinrank algebraicIndependentEqZero DimFinrankCondition)
+open matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv IsAdaptedMaximalAbelian isAlgebraicIff idealEqFinrank algebraicIndependentEqZero DimFinrankCondition)
 
 section
 variable {P Q : ∀ p, valuationSubringInProof p → Prop} {p : ℕ} {v : valuationSubringInProof p} {a x : ℂ}
@@ -247,7 +247,7 @@ theorem traceIdentity_6 (γ : memPts D.n) (y : MatrixMvPolynomialCondition D.n �
   congrArg (· *ᵥ y) (Matrix.ext fun _ _ => Rat.cast_intCast _)
 theorem algebraMapIdentity_2 {L : LieLattice n} {R S : Type} [CommRing R] [CommRing S] (f : R →+* S) (x : MatrixMvPolynomialCondition n R) : (ad L R x).map f = ad L S (f ∘ x) :=
   Matrix.ext fun i j => by simp [ad, Matrix.sum_apply, map_sum]
-theorem invMemNonunitsIff (h : DenEqvCondition D D d α) {A B : FlipCondition D.n ℤ} (e : isAlgebraicIff A = α) (e' : isAlgebraicIff B = α⁻¹) : ∃ γ, ArithmeticActionCondition_2 D.L D.y₀ γ ∧ γ.1 = A := by
+theorem invMemNonunitsIff (h : DenEqvCondition D D d α) {A B : FlipCondition D.n ℤ} (e : isAlgebraicIff A = α) (e' : isAlgebraicIff B = α⁻¹) : ∃ γ, IsAut D.L D.y₀ γ ∧ γ.1 = A := by
   obtain ⟨-, h1, h2, h3, -⟩ := addIff_2.1 h
   have i : A * B = 1 := injectiveInProof_5 (by rw [mulIdentity_7, e, e', h1, matrixEqOne_5])
   let γ : memPts D.n := ⟨A, B, i, mul_eq_one_comm.1 i⟩

@@ -186,15 +186,15 @@ theorem mulHeightLeTotalWeight_8 {L ι : Type} [Field L] [CharZero L] [Admissibl
     simp only [hCEqAdd]
     exact hvImpl.apply_intCast_le_one (by simp) v.map_one (fun a ↦ v.map_neg a)
 
-theorem logLePow_2 {G : ℕ → ℕ} (hG : ValuationCondition G) (e : ℕ) :
+theorem logLePow_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (e : ℕ) :
     2 ^ (e * e) * (1 + e * 2 ^ (e * e)) ≤ G^[9] e := by
   have h0 : e ≤ G^[0] e := le_rfl
-  have h1 : e * e ≤ G^[1] e := hG.mulLeMax h0 h0
+  have h1 : e * e ≤ G^[1] e := hG.mul_le_iterate_succ h0 h0
   have h2 : 2 ^ (e * e) ≤ G^[2] e := hG.powLeExp h1
-  have h3 : e * 2 ^ (e * e) ≤ G^[3] e := hG.mulLeMax (hG.up h0 (by norm_num)) h2
+  have h3 : e * 2 ^ (e * e) ≤ G^[3] e := hG.mul_le_iterate_succ (hG.up h0 (by norm_num)) h2
   have h4 : 1 + e * 2 ^ (e * e) ≤ G^[4] e :=
-    hG.add_memInProof (hG.up (le_trans (by norm_num) (hG.powBoundInProof_7 e)) (by norm_num)) h3
-  have h5 : 2 ^ (e * e) * (1 + e * 2 ^ (e * e)) ≤ G^[5] e := hG.mulLeMax (hG.up h2 (by norm_num)) h4
+    hG.add_le_iterate_succ (hG.up (le_trans (by norm_num) (hG.powBoundInProof_7 e)) (by norm_num)) h3
+  have h5 : 2 ^ (e * e) * (1 + e * 2 ^ (e * e)) ≤ G^[5] e := hG.mul_le_iterate_succ (hG.up h2 (by norm_num)) h4
   exact hG.up h5 (by norm_num)
 
 end ValuationConditionNumberField_4

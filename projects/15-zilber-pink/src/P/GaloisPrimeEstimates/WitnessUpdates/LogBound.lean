@@ -1,6 +1,6 @@
 module
 public import P.GaloisPrimeEstimates.WitnessUpdates.LoUpdate
-public import P.GaloisPrimeEstimates.WitnessUpdates.SubEqSubmoduleSystem
+public import P.GaloisPrimeEstimates.WitnessUpdates.PrimeIdealSmallWitnesses
 public import P.GaloisPrimeEstimates.ResidueMeasureConditions.AttachDifNeg
 
 namespace ArithmeticProofFramework.ZerosVariant
@@ -14,9 +14,9 @@ noncomputable section
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.TEqLoLeTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.TEqLoLeTheory
 
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 variable {w : PairMemDomUpperData L} {c cF : ℕ} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {realInProof : ℝ} {σ : L ≃ₐ[ℚ] L} {p : valuationSubringInProof L} {κ : Type}
@@ -47,4 +47,4 @@ theorem logBound_42 (K : ValuationSubringLogBoundTEqTEqData w c cF sc g realInPr
   have hAevalGtElim : (0 : ℝ) ≤ quantitativeInProof_2 p := by linarith [one_le_pow₀ (n := logIdealRingHom p - 1) hP1, show quantitativeInProof_2 p = (quantitativeInProof p : ℝ) ^ (logIdealRingHom p - 1) from rfl]
   exact mul_le_mul_of_nonneg_left hP2 hAevalGtElim
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.TEqLoLeTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.TEqLoLeTheory

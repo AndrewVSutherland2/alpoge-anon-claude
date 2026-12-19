@@ -46,9 +46,9 @@ theorem normStrictBound_2 {ι : Type} {e e' x z' : ι → ℂ} {x' z : ℂ} {i i
   · simp only [norm_mul, norm_pow]
     exact (le_of_eq (by ring)).trans_lt ((mul_lt_mul_of_pos_right u (show 0 < (‖e' i'‖ * ‖e i‖) ^ r by positivity)).trans_eq (by ring))
 def ElimInrCondition_2 (B₀ B : FrameMatrix D μ₀) (a : FlipCondition n ℝ) (s : MatrixMvPolynomialCondition n ℂ) (g : FlipCondition (complexDimension D μ₀) ℂ) : Prop :=
-  ArithmeticActionCondition_2 D μ₀ a ∧ s ∈ G D ℂ 2 ∧ g.det ≠ 0 ∧ B = lamBinEntropy (valuationStrictBound (isUnitIffEval D s) (valuationStrictBound (matrixInProof_12 a) B₀)) g
+  IsAut D μ₀ a ∧ s ∈ G D ℂ 2 ∧ g.det ≠ 0 ∧ B = lamBinEntropy (valuationStrictBound (isUnitIffEval D s) (valuationStrictBound (matrixInProof_12 a) B₀)) g
 def AlgebraicNumbersMatrixIntermediate (B₀ : FrameMatrix D μ₀) (k : ℕ) (χ : MatrixMvPolynomialCondition n ℚ) (f : FrameMatrix D μ₀ → ℂ) : Prop :=
-  mvPowerSeries_2 D μ₀ k χ f ∧ ∃ (C : ℝ) (N : ℕ), ∀ a, ArithmeticActionCondition_2 D μ₀ a → ‖f (valuationStrictBound (matrixInProof_12 a) B₀)‖ ≤ C * logHeightLeFinrank_2 a ^ N
+  mvPowerSeries_2 D μ₀ k χ f ∧ ∃ (C : ℝ) (N : ℕ), ∀ a, IsAut D μ₀ a → ‖f (valuationStrictBound (matrixInProof_12 a) B₀)‖ ≤ C * logHeightLeFinrank_2 a ^ N
 def rootsInProof (f : FrameMatrix D μ₀ → ℂ) : Prop := ∀ B ∈ submonoidAbsoluteValue D μ₀, f B ≠ 0
 structure CenterInvariant (B₀ : FrameMatrix D μ₀) (k₀ : ℕ) (χ₀ : MatrixMvPolynomialCondition n ℚ) (E : FrameMatrix D μ₀ → ℂ) : Prop extends EncArrTopEncData D μ₀ where
   fr : B₀ ∈ submonoidAbsoluteValue D μ₀
@@ -57,12 +57,12 @@ structure CenterInvariant (B₀ : FrameMatrix D μ₀) (k₀ : ℕ) (χ₀ : Mat
       B = lamBinEntropy (fb (w B)) (d B)) ∧ ∀ x ∈ Ω, ∃ R : ℝ, ∀ᶠ y in 𝓝 x, ∃ a s g, ElimInrCondition_2 B₀ (fb y) a s g ∧ ‖s‖ ≤ R ∧ ‖g.det⁻¹‖ ≤ R
   sec : mvPowerSeries_2 D μ₀ k₀ χ₀ E
   ne : rootsInProof E
-  dec : ∃ (C : ℝ) (N : ℕ), ∀ a, ArithmeticActionCondition_2 D μ₀ a → ∃ s ∈ G D ℝ 2, logHeightLeFinrank_2 (a * isUnitIffEval D s) * ‖E (valuationStrictBound (matrixInProof_12 a) B₀)‖ ^ (N + 1) ≤ C ∧
+  dec : ∃ (C : ℝ) (N : ℕ), ∀ a, IsAut D μ₀ a → ∃ s ∈ G D ℝ 2, logHeightLeFinrank_2 (a * isUnitIffEval D s) * ‖E (valuationStrictBound (matrixInProof_12 a) B₀)‖ ^ (N + 1) ≤ C ∧
     logHeightLeFinrank_2 (a * isUnitIffEval D s)⁻¹ * ‖E (valuationStrictBound (matrixInProof_12 a) B₀)‖ ^ (N + 1) ≤ C
   sep : ∀ μ μ' B B', IsFrame D μ₀ μ B → IsFrame D μ₀ μ' B' → (∀ s ∈ G D ℂ 2, μ ≠ isUnitIffEval D s *ᵥ μ') → ∃ f, AlgebraicNumbersMatrixIntermediate B₀ 0 0 f ∧ f B ≠ f B'
   ind : ∀ χ, ∃ (m : ℕ) (f f' : _), AlgebraicNumbersMatrixIntermediate B₀ 0 (χ + m • χ₀) f ∧ AlgebraicNumbersMatrixIntermediate B₀ 0 (m • χ₀) f' ∧ rootsInProof f ∧ rootsInProof f'
 def submoduleRatFunc (D : Datum n) (Γ : Subgroup (memPts n)) (𝒳 : Set (MatrixMvPolynomialCondition n ℚ)) : Subgroup Γ where
-  carrier := {γ | ∃ s ∈ G D ℝ 2, idealIdentity ℝ γ.1 = isUnitIffEval D s ∧ ∀ χ ∈ 𝒳, eeImpl (ofRealIdentity_3 ℂ χ ⬝ᵥ comapIdentity s) = 1}
+  carrier := {γ | ∃ s ∈ G D ℝ 2, idealIdentity ℝ γ.1 = isUnitIffEval D s ∧ ∀ χ ∈ 𝒳, eeImpl (cast ℂ χ ⬝ᵥ comapIdentity s) = 1}
   one_mem' := ⟨0, zero_mem _, idealIdentityEqOne.trans oneIdentity_76.symm, fun _ _ => by simp [eeImpl, comapIdentity, dotProduct]⟩
   mul_mem' := fun ⟨s, u, e, v⟩ ⟨s', u', e', v'⟩ => ⟨s + s', add_mem u u', (idealIdentityIdentity_2 _ _).trans (by rw [e, e', mulMemNonunits_2 u u']), fun χ w => by
     rw [show comapIdentity (s + s') = comapIdentity s + comapIdentity s' from funext fun _ => ofReal_add _ _, dotProduct_add, singleIdentity_9, v χ w, v' χ w, one_mul]⟩
@@ -75,7 +75,7 @@ theorem cBound_23 {X : Type} [NormedAddCommGroup X] [ProperSpace X] {φ : X → 
     ∃ C, 0 < C ∧ ∀ x, ‖x‖ ≤ R → φ x ≤ C :=
   let ⟨C, u⟩ := (isCompact_closedBall (0 : X) R).exists_bound_of_continuousOn h.continuousOn
   ⟨|C| + 1, by positivity, fun x v => by linarith [le_abs_self C, (le_abs_self _).trans (u x (mem_closedBall_zero_iff.2 v))]⟩
-theorem EncArrTopEncData.weierstrassPIdentity (c : EncArrTopEncData D μ₀) (A : DimCondition D μ₀ Γ) : ∃ M : ℕ, 0 < M ∧ ∀ z : MatrixMvPolynomialCondition n ℤ, isAdicCompleteIdeal (zeroLocusGt z) ∈ G D ℝ 2 →
+theorem EncArrTopEncData.weierstrassPIdentity (c : EncArrTopEncData D μ₀) (A : Arithmetic D μ₀ Γ) : ∃ M : ℕ, 0 < M ∧ ∀ z : MatrixMvPolynomialCondition n ℤ, isAdicCompleteIdeal (zeroLocusGt z) ∈ G D ℝ 2 →
     ∃ γ ∈ Γ, idealIdentity ℝ γ = isUnitIffEval D ((M : ℝ) • isAdicCompleteIdeal (zeroLocusGt z)) := by
   obtain ⟨T, t, h⟩ := A.2
   refine (logPos_2 Γ t).imp fun M q => ⟨q.1, fun z u => ?_⟩
@@ -90,14 +90,14 @@ theorem EncArrTopEncData.weierstrassPIdentity (c : EncArrTopEncData D μ₀) (A 
     | succ j ih =>
       rw [pow_succ, idealIdentityIdentity_2, ih, Nat.cast_succ, add_smul, one_smul, ← mulMemNonunits_2 (Submodule.smul_mem _ _ u) u]
       exact congrArg _ (show (Int.castRingHom ℝ).mapMatrix (1 + _) = _ by rw [map_add, map_one, e, isUnitIffEval])
-  exact ⟨_, q.2 ν fun j => h _ (show ArithmeticActionCondition_2 D μ₀ (idealIdentity ℝ _) from r j ▸ c.subgroupEquiv_2 (Submodule.smul_mem _ _ u)), r M⟩
-theorem EncArrTopEncData.castGtDistinct (c : EncArrTopEncData D μ₀) (A : DimCondition D μ₀ Γ) {𝒳 : Set (MatrixMvPolynomialCondition n ℚ)} (h : 𝒳.Finite) : ∃ C : ℝ, ∀ s ∈ G D ℝ 2,
+  exact ⟨_, q.2 ν fun j => h _ (show IsAut D μ₀ (idealIdentity ℝ _) from r j ▸ c.subgroupEquiv_2 (Submodule.smul_mem _ _ u)), r M⟩
+theorem EncArrTopEncData.castGtDistinct (c : EncArrTopEncData D μ₀) (A : Arithmetic D μ₀ Γ) {𝒳 : Set (MatrixMvPolynomialCondition n ℚ)} (h : 𝒳.Finite) : ∃ C : ℝ, ∀ s ∈ G D ℝ 2,
     ∃ γ ∈ submoduleRatFunc D Γ 𝒳, ∃ r ∈ G D ℝ 2, idealIdentity ℝ γ.1 = isUnitIffEval D s * isUnitIffEval D r ∧ logHeightLeFinrank_2 (isUnitIffEval D r) ≤ C := by
   have := h.fintype
   obtain ⟨M, M0, q⟩ := c.weierstrassPIdentity A
-  obtain ⟨F, subfieldInProof_4, ρ, e⟩ := SiegelModularVarieties.colIdentityMemValuationSubring.cardIdentityEqSingle fun p : (Fin n ⊕ 𝒳) × Fin n => p.1.elim (fun i j => BinaryPolynomialImpl D ℚ i j) (fun χ => χ.1 ᵥ* BinaryPolynomialImpl D ℚ) p.2
+  obtain ⟨F, subfieldInProof_4, ρ, e⟩ := SiegelModularVarieties.colIdentityMemValuationSubring.cardIdentityEqSingle fun p : (Fin n ⊕ 𝒳) × Fin n => p.1.elim (fun i j => weightTwoProjector D ℚ i j) (fun χ => χ.1 ᵥ* weightTwoProjector D ℚ) p.2
   obtain ⟨C, -, w⟩ := cBound_23 (continuousInProof_77.comp ((continuousAtGtDerivWeierstrass (D := D)).comp
-    ((continuous_const (y := BinaryPolynomialImpl D ℝ)).matrix_mulVec continuous_id))) (M * F)
+    ((continuous_const (y := weightTwoProjector D ℝ)).matrix_mulVec continuous_id))) (M * F)
   refine ⟨C, fun s u => ?_⟩
   have p : (0 : ℝ) < M * F := by positivity
   obtain ⟨t, t1⟩ : ∃ t : MatrixMvPolynomialCondition n ℤ, ‖((M * F : ℝ) • isAdicCompleteIdeal (zeroLocusGt t)) - s‖ ≤ M * F := ⟨fun j => ⌊s j / (M * F)⌋, (pi_norm_le_iff_of_nonneg p.le).2 fun j => by
@@ -105,57 +105,57 @@ theorem EncArrTopEncData.castGtDistinct (c : EncArrTopEncData D μ₀) (A : DimC
     have a2 := (div_lt_iff₀ p).1 (Int.lt_floor_add_one (s j / (M * F)))
     simp only [Pi.sub_apply, Pi.smul_apply, isAdicCompleteIdeal, zeroLocusGt, Rat.cast_intCast, smul_eq_mul, Real.norm_eq_abs, abs_le]
     constructor <;> nlinarith⟩
-  have e1 : zeroLocusGt (fun i => ∑ j, ρ (.inl i, j) * t j) = (F : ℚ) • BinaryPolynomialImpl D ℚ *ᵥ zeroLocusGt t := funext fun i => by
+  have e1 : zeroLocusGt (fun i => ∑ j, ρ (.inl i, j) * t j) = (F : ℚ) • weightTwoProjector D ℚ *ᵥ zeroLocusGt t := funext fun i => by
     simp [zeroLocusGt, ← e, mulVec, dotProduct, Finset.mul_sum, mul_assoc]
-  have e2 : isAdicCompleteIdeal (zeroLocusGt fun i => ∑ j, ρ (.inl i, j) * t j) = (F : ℝ) • BinaryPolynomialImpl D ℝ *ᵥ isAdicCompleteIdeal (zeroLocusGt t) := by
-    rw [e1, ← mvPolynomialEqBinaryPolynomial (R := ℝ)]; exact funext fun i => by simp [isAdicCompleteIdeal, show mvPolynomialInProof_5 ℝ (BinaryPolynomialImpl D ℚ) *ᵥ isAdicCompleteIdeal (zeroLocusGt t) = _ from mvPolynomialIdentity_34 _ _]
+  have e2 : isAdicCompleteIdeal (zeroLocusGt fun i => ∑ j, ρ (.inl i, j) * t j) = (F : ℝ) • weightTwoProjector D ℝ *ᵥ isAdicCompleteIdeal (zeroLocusGt t) := by
+    rw [e1, ← mvPolynomialEqBinaryPolynomial (R := ℝ)]; exact funext fun i => by simp [isAdicCompleteIdeal, show mvPolynomialInProof_5 ℝ (weightTwoProjector D ℚ) *ᵥ isAdicCompleteIdeal (zeroLocusGt t) = _ from mvPolynomialIdentity_34 _ _]
   have m := e2.symm ▸ (G D ℝ 2).smul_mem F (prodEqMul (isAdicCompleteIdeal (zeroLocusGt t)))
   obtain ⟨γ, g1, g2⟩ := q _ m
   refine ⟨⟨γ, g1⟩, ⟨_, Submodule.smul_mem _ _ m, g2, fun χ v => Eq.trans (congrArg eeImpl ?_) (oneIdentity_127 (M * ∑ j, ρ (.inr ⟨χ, v⟩, j) * t j))⟩,
     _, prodEqMul _, by rw [g2, mulMemNonunits_2 u (prodEqMul _), id, mulVec_sub, (mulEqE u).2.2, add_sub_cancel, e2, smul_smul, mulVec_smul], w _ t1⟩
-  rw [(fun y => funext fun i => by simp [comapIdentity, isAdicCompleteIdeal, ofRealIdentity_3] : ∀ y, comapIdentity ((M : ℝ) • isAdicCompleteIdeal y) = (M : ℂ) • ofRealIdentity_3 ℂ y), dotProduct_smul, dotProductSubmoduleEq, e1,
+  rw [(fun y => funext fun i => by simp [comapIdentity, isAdicCompleteIdeal, cast] : ∀ y, comapIdentity ((M : ℝ) • isAdicCompleteIdeal y) = (M : ℂ) • cast ℂ y), dotProduct_smul, dotProductSubmoduleEq, e1,
     dotProduct_smul, dotProduct_mulVec, ← Rat.cast_intCast]
   simp [← e, dotProduct, zeroLocusGt, Finset.mul_sum, mul_assoc]
 
 def matrixGtEval {Λ : Subgroup Γ} (q : Γ ⧸ Λ) (B : FrameMatrix D μ₀) : FrameMatrix D μ₀ := valuationStrictBound (matrixInProof_12 (idealIdentity ℝ q.out.1)) B
 def IsAlgebraicInlIdentityCondition (Λ : Subgroup Γ) (f : FrameMatrix D μ₀ → ℂ) : Prop := ∀ γ ∈ Λ, ∀ B ∈ submonoidAbsoluteValue D μ₀, f (valuationStrictBound (matrixInProof_12 (idealIdentity ℝ γ.1)) B) = f B
 def Bd (E : FrameMatrix D μ₀ → ℂ) (B : FrameMatrix D μ₀) (p : ℤ) (f : FrameMatrix D μ₀ → ℂ) : Prop :=
-  ∃ C : ℝ, 0 ≤ C ∧ ∀ a, ArithmeticActionCondition_2 D μ₀ a → ‖f (valuationStrictBound (matrixInProof_12 a) B)‖ ≤ C * ‖E (valuationStrictBound (matrixInProof_12 a) B)‖ ^ p
+  ∃ C : ℝ, 0 ≤ C ∧ ∀ a, IsAut D μ₀ a → ‖f (valuationStrictBound (matrixInProof_12 a) B)‖ ≤ C * ‖E (valuationStrictBound (matrixInProof_12 a) B)‖ ^ p
 def subringInProof_5 (E : FrameMatrix D μ₀ → ℂ) (B : FrameMatrix D μ₀) (Λ : Subgroup Γ) (c : ℕ) : Prop := ∃ u : Γ ⧸ Λ → ℝ, Summable u ∧
-  ∀ a, ArithmeticActionCondition_2 D μ₀ a → ∀ γ : Γ, (‖E (valuationStrictBound (matrixInProof_12 a) B)‖ * ‖E (valuationStrictBound (matrixInProof_12 (a * idealIdentity ℝ γ.1)) B)‖) ^ c ≤ u γ
+  ∀ a, IsAut D μ₀ a → ∀ γ : Γ, (‖E (valuationStrictBound (matrixInProof_12 a) B)‖ * ‖E (valuationStrictBound (matrixInProof_12 (a * idealIdentity ℝ γ.1)) B)‖) ^ c ≤ u γ
 def submoduleInProof_152 (E : FrameMatrix D μ₀ → ℂ) (B₀ : FrameMatrix D μ₀) (Λ : Subgroup Γ) (p : ℤ) (k : ℕ) (χ : MatrixMvPolynomialCondition n ℚ) : Submodule ℂ (FrameMatrix D μ₀ → ℂ) :=
   Submodule.span ℂ {f | ∃ χ', mvPowerSeries_2 D μ₀ k χ' f ∧ ValuationAlgebraMapCondition D χ' χ ∧ IsAlgebraicInlIdentityCondition Λ f ∧ Bd E B₀ p f}
 variable {Λ : Subgroup Γ} {c : ℕ} {𝒳 : Set (MatrixMvPolynomialCondition n ℚ)}
 theorem mvPowerSeries_2.fderivIdentity (h : mvPowerSeries_2 D μ₀ k χ f) (u : χ ∈ AddSubmonoid.closure 𝒳) : IsAlgebraicInlIdentityCondition (submoduleRatFunc D Γ 𝒳) f := fun γ ⟨s, v, e, w⟩ B m => by
-  have : eeImpl (ofRealIdentity_3 ℂ χ ⬝ᵥ comapIdentity s) = 1 := by
+  have : eeImpl (cast ℂ χ ⬝ᵥ comapIdentity s) = 1 := by
     clear h
     induction u using AddSubmonoid.closure_induction with
     | mem χ u => exact w χ u
-    | zero => simp [eeImpl, ofRealIdentity_3, dotProduct]
+    | zero => simp [eeImpl, cast, dotProduct]
     | add χ χ' _ _ u u' => rw [addIdentity_387, add_dotProduct, singleIdentity_9, u, u', one_mul]
   rw [e, matrixEqComapIdentity_2, h.index _ (comapIdentityMembership v) B m, this, one_mul]
-theorem IsAlgebraicInlIdentityCondition.matrixGtEval (A : DimCondition D μ₀ Γ) (h : IsAlgebraicInlIdentityCondition Λ f) (m : B ∈ submonoidAbsoluteValue D μ₀) (γ : Γ) : f (matrixGtEval (γ : Γ ⧸ Λ) B) = f (valuationStrictBound (matrixInProof_12 (idealIdentity ℝ γ.1)) B) := by
+theorem IsAlgebraicInlIdentityCondition.matrixGtEval (A : Arithmetic D μ₀ Γ) (h : IsAlgebraicInlIdentityCondition Λ f) (m : B ∈ submonoidAbsoluteValue D μ₀) (γ : Γ) : f (matrixGtEval (γ : Γ ⧸ Λ) B) = f (valuationStrictBound (matrixInProof_12 (idealIdentity ℝ γ.1)) B) := by
   obtain ⟨l, e⟩ := QuotientGroup.mk_out_eq_mul Λ γ
   rw [SeparatingForms.matrixGtEval, e, Subgroup.coe_mul, idealIdentityIdentity_2, matrixIdentity_185, ← mulIdentity_18, h _ l.2 _ (matrixMembership_17 (A.1 _ γ.2) m)]
 variable (K : CenterInvariant B₀ k₀ χ₀ E)
 include K
-theorem CenterInvariant.ackMembership : ArithmeticActionCondition_2 D μ₀ 1 := oneIdentity_76 (D := D) (R := ℝ) ▸ K.subgroupEquiv_2 (zero_mem _)
+theorem CenterInvariant.ackMembership : IsAut D μ₀ 1 := oneIdentity_76 (D := D) (R := ℝ) ▸ K.subgroupEquiv_2 (zero_mem _)
 theorem CenterInvariant.aIdentity (h : B ∈ submonoidAbsoluteValue D μ₀) : ∃ a s g, ElimInrCondition_2 B₀ B a s g := by
   obtain ⟨Ω, fb, w, d, -, -, -, l, l'⟩ := K.loc
   obtain ⟨-, -, u, v, e⟩ := l B h
   obtain ⟨R, r⟩ := l' _ u
   obtain ⟨a, s, g, ⟨p1, p2, p3Impl, primrecGtPair⟩, -⟩ := r.self_of_nhds
   exact ⟨a, s, g * d B, p1, p2, by rw [det_mul]; exact mul_ne_zero p3Impl v, e.trans (by rw [primrecGtPair]; exact Matrix.mul_assoc _ g _)⟩
-theorem CenterInvariant.val (h : ElimInrCondition_2 B₀ B a s g) (q : mvPowerSeries_2 D μ₀ k χ f) (u : ArithmeticActionCondition_2 D μ₀ b) :
-    ‖f (valuationStrictBound (matrixInProof_12 b) B)‖ = ‖eeImpl (ofRealIdentity_3 ℂ χ ⬝ᵥ s)‖ * ‖g.det⁻¹‖ ^ k * ‖f (valuationStrictBound (matrixInProof_12 (a * b)) B₀)‖ := by
+theorem CenterInvariant.val (h : ElimInrCondition_2 B₀ B a s g) (q : mvPowerSeries_2 D μ₀ k χ f) (u : IsAut D μ₀ b) :
+    ‖f (valuationStrictBound (matrixInProof_12 b) B)‖ = ‖eeImpl (cast ℂ χ ⬝ᵥ s)‖ * ‖g.det⁻¹‖ ^ k * ‖f (valuationStrictBound (matrixInProof_12 (a * b)) B₀)‖ := by
   obtain ⟨p1, p2, p3Impl, rfl⟩ := h
   obtain ⟨μ, m⟩ := matrixMembership_17 (K.grp a b p1 u).1 K.fr
   have := q.wt _ ⟨_, K.negMemMulVecMulVec p2 m⟩ g p3Impl
   rw [q.index s p2 _ ⟨μ, m⟩] at this
   rw [matrixMulAssocEq, mulIdentity_18, ← matrixIdentity_359 u p2, ← mulIdentity_18, mulIdentity_18 (matrixInProof_12 a), ← matrixIdentity_185, ← norm_pow, ← norm_mul, ← norm_mul, mul_right_comm, ← this,
     mul_assoc, ← mul_pow, mul_inv_cancel₀ p3Impl, one_pow, mul_one]
-theorem CenterInvariant.epImpl (m : B ∈ submonoidAbsoluteValue D μ₀) (u : ArithmeticActionCondition_2 D μ₀ a) : 0 < ‖E (valuationStrictBound (matrixInProof_12 a) B)‖ := norm_pos_iff.2 (K.ne _ (matrixMembership_17 u m))
-theorem CenterInvariant.algebraicIndependentEqZero (m : B ∈ submonoidAbsoluteValue D μ₀) : ∃ a, ArithmeticActionCondition_2 D μ₀ a ∧ ∀ k χ, ∃ κ : ℝ, 0 < κ ∧ ∀ f, mvPowerSeries_2 D μ₀ k χ f → ∀ b, ArithmeticActionCondition_2 D μ₀ b →
+theorem CenterInvariant.epImpl (m : B ∈ submonoidAbsoluteValue D μ₀) (u : IsAut D μ₀ a) : 0 < ‖E (valuationStrictBound (matrixInProof_12 a) B)‖ := norm_pos_iff.2 (K.ne _ (matrixMembership_17 u m))
+theorem CenterInvariant.algebraicIndependentEqZero (m : B ∈ submonoidAbsoluteValue D μ₀) : ∃ a, IsAut D μ₀ a ∧ ∀ k χ, ∃ κ : ℝ, 0 < κ ∧ ∀ f, mvPowerSeries_2 D μ₀ k χ f → ∀ b, IsAut D μ₀ b →
     ‖f (valuationStrictBound (matrixInProof_12 b) B)‖ = κ * ‖f (valuationStrictBound (matrixInProof_12 (a * b)) B₀)‖ :=
   let ⟨a, _, _, h⟩ := K.aIdentity m
   ⟨a, h.1, fun _ _ => ⟨_, mul_pos (norm_pos_iff.2 (inrNeZero _)) (pow_pos (norm_pos_iff.2 (inv_ne_zero h.2.2.1)) _), fun _ q _ => K.val h q⟩⟩
@@ -179,14 +179,14 @@ theorem CenterInvariant.valuationLePow (h : AlgebraicNumbersMatrixIntermediate B
   have e := K.epImpl K.fr v
   have := h _ (K.grp _ _ v (K.subgroupEquiv_2 w)).1
   rw [matrixIdentity_185, ← mulIdentity_18, matrixEqComapIdentity_2, q.index _ (comapIdentityMembership w) _ (matrixMembership_17 v K.fr), norm_mul, normEqExp_7,
-    show (ofRealIdentity_3 ℂ χ ⬝ᵥ comapIdentity s).im = 0 by simp [dotProduct, ofRealIdentity_3, comapIdentity]] at this
+    show (cast ℂ χ ⬝ᵥ comapIdentity s).im = 0 by simp [dotProduct, cast, comapIdentity]] at this
   have z := oneBound_94 (a * isUnitIffEval D s)
   rw [_root_.zpow_neg, zpow_natCast, ← div_eq_mul_inv, le_div_iff₀ (by positivity), pow_mul]
   refine (mul_le_mul_of_nonneg_right ((le_of_eq (by simp)).trans (this.trans (mul_le_mul_of_nonneg_right (le_abs_self C')
     (by positivity)))) (by positivity)).trans ?_
   rw [mul_assoc, ← mul_pow]
   exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity) (r.trans (le_abs_self C)) _) (abs_nonneg _)
-theorem CenterInvariant.smImpl (A : DimCondition D μ₀ Γ) (h : 𝒳.Finite) : ∃ c, ∀ B ∈ submonoidAbsoluteValue D μ₀, subringInProof_5 E B (submoduleRatFunc D Γ 𝒳) c := by
+theorem CenterInvariant.smImpl (A : Arithmetic D μ₀ Γ) (h : 𝒳.Finite) : ∃ c, ∀ B ∈ submonoidAbsoluteValue D μ₀, subringInProof_5 E B (submoduleRatFunc D Γ 𝒳) c := by
   obtain ⟨C, N, d⟩ := K.dec
   obtain ⟨R, r⟩ := K.castGtDistinct A h
   obtain ⟨m, hm⟩ := SubdomainZilberPink.submoduleInProof_10.summableGtPow (fun (γ : Γ) (p : Fin n × Fin n) => γ.1.1 p.1 p.2)
@@ -220,14 +220,14 @@ theorem CenterInvariant.smImpl (A : DimCondition D μ₀ Γ) (h : 𝒳.Finite) :
   rw [← div_eq_mul_inv, le_div_iff₀ (one_pos.trans_le (oneBound_94 _)), mul_pow]
   exact (mul_le_mul_of_nonneg_left e1 (by positivity)).trans ((le_of_eq (by ring)).trans
     (mul_le_mul_of_nonneg_right (mul_le_mul q q' (mul_nonneg (z _) (by positivity)) C0) intermediateFieldFrame))
-theorem CenterInvariant.isFormGt (A : DimCondition D μ₀ Γ) (S : subringInProof_5 E B₀ Λ c) (q : mvPowerSeries_2 D μ₀ k χ f) (i : IsAlgebraicInlIdentityCondition Λ f) (h : Bd E B₀ (2 * c) f) :
+theorem CenterInvariant.isFormGt (A : Arithmetic D μ₀ Γ) (S : subringInProof_5 E B₀ Λ c) (q : mvPowerSeries_2 D μ₀ k χ f) (i : IsAlgebraicInlIdentityCondition Λ f) (h : Bd E B₀ (2 * c) f) :
     IsForm D μ₀ Γ k χ (fun B => ∑' q : Γ ⧸ Λ, f (matrixGtEval q B)) ∧ ∀ B ∈ submonoidAbsoluteValue D μ₀, Summable fun q : Γ ⧸ Λ => f (matrixGtEval q B) := by
   obtain ⟨u, hu, S⟩ := S
-  have o : ∀ q : Γ ⧸ Λ, ArithmeticActionCondition_2 D μ₀ (idealIdentity ℝ q.out.1) := fun q => A.1 _ q.out.2
-  replace S : ∀ a, ArithmeticActionCondition_2 D μ₀ a → ∀ q : Γ ⧸ Λ, (‖E (valuationStrictBound (matrixInProof_12 a) B₀)‖ * ‖E (valuationStrictBound (matrixInProof_12 (a * idealIdentity ℝ q.out.1)) B₀)‖) ^ c ≤ u q :=
+  have o : ∀ q : Γ ⧸ Λ, IsAut D μ₀ (idealIdentity ℝ q.out.1) := fun q => A.1 _ q.out.2
+  replace S : ∀ a, IsAut D μ₀ a → ∀ q : Γ ⧸ Λ, (‖E (valuationStrictBound (matrixInProof_12 a) B₀)‖ * ‖E (valuationStrictBound (matrixInProof_12 (a * idealIdentity ℝ q.out.1)) B₀)‖) ^ c ≤ u q :=
     fun a v q => by simpa only [QuotientGroup.out_eq'] using S a v q.out
   obtain ⟨C, C0, h1⟩ := K.mono h (p' := c) (by omega)
-  have measurableGtMvPolynomial : ∀ {B a s g} {κ r : ℝ}, ElimInrCondition_2 B₀ B a s g → ‖eeImpl (ofRealIdentity_3 ℂ χ ⬝ᵥ s)‖ * ‖g.det⁻¹‖ ^ k ≤ κ → 0 < r → r ≤ ‖E (valuationStrictBound (matrixInProof_12 a) B₀)‖ →
+  have measurableGtMvPolynomial : ∀ {B a s g} {κ r : ℝ}, ElimInrCondition_2 B₀ B a s g → ‖eeImpl (cast ℂ χ ⬝ᵥ s)‖ * ‖g.det⁻¹‖ ^ k ≤ κ → 0 < r → r ≤ ‖E (valuationStrictBound (matrixInProof_12 a) B₀)‖ →
       ∀ q : Γ ⧸ Λ, ‖f (matrixGtEval q B)‖ ≤ κ * (C * (u q / r ^ c)) := fun {B a s g κ r} P v tendstoGtAtTop w t => by
     rw [matrixGtEval, K.val P q (o t)]
     refine mul_le_mul v ((h1 _ (K.grp _ _ P.1 (o t)).1).trans (mul_le_mul_of_nonneg_left ?_ C0)) (norm_nonneg _) (le_trans (by positivity) v)
@@ -268,8 +268,8 @@ theorem CenterInvariant.isFormGt (A : DimCondition D μ₀ Γ) (S : subringInPro
   obtain ⟨Ω, fb, w, d, op, afImpl, mp, l, l'⟩ := K.loc
   have analyticAtGtPolynomial : ∀ x ∈ Ω, AnalyticAt ℂ (fun y => ∑' t : Γ ⧸ Λ, f (matrixGtEval t (fb y))) x := fun x m => by
     obtain ⟨R, r⟩ := l' x m
-    have b : ∀ χ k, ∃ κ : ℝ, 0 < κ ∧ ∀ (s : MatrixMvPolynomialCondition n ℂ) (δ : ℂ), ‖s‖ ≤ R → ‖δ‖ ≤ R → ‖eeImpl (ofRealIdentity_3 ℂ χ ⬝ᵥ s)‖ * ‖δ‖ ^ k ≤ κ := fun χ k =>
-      (cBound_23 (φ := fun p : MatrixMvPolynomialCondition n ℂ × ℂ => ‖eeImpl (ofRealIdentity_3 ℂ χ ⬝ᵥ p.1)‖ * ‖p.2‖ ^ k) (by unfold eeImpl dotProduct; fun_prop) R).imp fun κ v =>
+    have b : ∀ χ k, ∃ κ : ℝ, 0 < κ ∧ ∀ (s : MatrixMvPolynomialCondition n ℂ) (δ : ℂ), ‖s‖ ≤ R → ‖δ‖ ≤ R → ‖eeImpl (cast ℂ χ ⬝ᵥ s)‖ * ‖δ‖ ^ k ≤ κ := fun χ k =>
+      (cBound_23 (φ := fun p : MatrixMvPolynomialCondition n ℂ × ℂ => ‖eeImpl (cast ℂ χ ⬝ᵥ p.1)‖ * ‖p.2‖ ^ k) (by unfold eeImpl dotProduct; fun_prop) R).imp fun κ v =>
         ⟨v.1, fun s δ a b => v.2 (s, δ) (max_le a b)⟩
     obtain ⟨κ, -, b1Impl⟩ := b χ k
     obtain ⟨infinitePlaceInProof, padicAlgCl_21, b2Impl⟩ := b χ₀ k₀
@@ -287,7 +287,7 @@ theorem CenterInvariant.isFormGt (A : DimCondition D μ₀ Γ) (S : subringInPro
     exact (((analyticAtGtPolynomial _ expLeNorm).comp l1).div (l2Impl.pow k) (pow_ne_zero _ logLeMul)).analyticWithinAt
   · obtain ⟨-, -, expLeNorm, logLeMul, addBound_3⟩ := l B m
     exact eq_div_of_mul_eq (pow_ne_zero _ logLeMul) (by rw [← wt _ (mp expLeNorm) _ logLeMul, ← addBound_3])
-theorem CenterInvariant.powerSeriesEqTeichmuller (A : DimCondition D μ₀ Γ) (S : subringInProof_5 E B₀ Λ c) (h : f ∈ submoduleInProof_152 E B₀ Λ (2 * c) k χ) :
+theorem CenterInvariant.powerSeriesEqTeichmuller (A : Arithmetic D μ₀ Γ) (S : subringInProof_5 E B₀ Λ c) (h : f ∈ submoduleInProof_152 E B₀ Λ (2 * c) k χ) :
     ∃ F ∈ toAffinePoint_9 D μ₀ Γ k χ, ∀ B ∈ submonoidAbsoluteValue D μ₀, HasSum (fun q : Γ ⧸ Λ => f (matrixGtEval q B)) (F B) := by
   induction h using Submodule.span_induction with
   | mem f h =>
@@ -342,14 +342,14 @@ theorem CenterInvariant.subInProof_82 (h : f ∈ submoduleInProof_152 E B₀ Λ 
     obtain ⟨i, C, C0, b⟩ := h
     exact ⟨fun γ v B m => congrArg (z * ·) (i γ v B m), ‖z‖ * C, by positivity, fun t v =>
       (norm_mul _ _).trans_le ((mul_le_mul_of_nonneg_left (b t v) (norm_nonneg _)).trans_eq (mul_assoc _ _ _).symm)⟩
-variable (A : DimCondition D μ₀ Γ)
+variable (A : Arithmetic D μ₀ Γ)
 include A
 omit K in
 theorem idealIdentityIdentity_10 (y : IsFrame D μ₀ μ B) (q : Γ ⧸ Λ) : ∃ μ', IsFrame D μ₀ μ' (matrixGtEval q B) ∧ μ = idealIdentity ℂ q.out.1 *ᵥ μ' ∧ μ' = idealIdentity ℂ q.out.1⁻¹ *ᵥ μ := by
   obtain ⟨μ', e, v⟩ := castInProof_14 (a := idealIdentity ℝ q.out.1) (A.1 _ q.out.2) y
   rw [idealIdentityIdentity_8] at e
   exact ⟨μ', v, e, by rw [e, mulVec_mulVec, (idealIdentityIdentity _).2, one_mulVec]⟩
-theorem CenterInvariant.nontrivialTensorProduct {W} (h : SiegelModularVarieties.F.ClosedImpl (hermitianDomain D μ₀) (castGtDet D μ₀) W) (e : OptimalSubvarieties.isGaloisLeFinrank (Eqv D Γ) W = W) :
+theorem CenterInvariant.nontrivialTensorProduct {W} (h : SiegelModularVarieties.F.ClosedImpl (hermitianDomain D μ₀) (castGtDet D μ₀) W) (e : OptimalSubvarieties.hull (Eqv D Γ) W = W) :
     SiegelModularVarieties.F.ClosedImpl (hermitianDomain D μ₀) (forms D μ₀ Γ) W := by
   refine SubdomainZilberPink.DiffContDiffOnDifferentiableOnData.closedIffMvPolynomial.2 ⟨(SubdomainZilberPink.DiffContDiffOnDifferentiableOnData.closedIffMvPolynomial.1 h).1, fun μ u z => ?_⟩
   obtain ⟨F, ⟨k, σ, f, p, q⟩, b2Impl, b3Impl⟩ := (SubdomainZilberPink.DiffContDiffOnDifferentiableOnData.closedIffMvPolynomial.1 h).2 μ u z
@@ -377,7 +377,7 @@ theorem CenterInvariant.nontrivialTensorProduct {W} (h : SiegelModularVarieties.
     rw [valueEqZero, add_zero, mul_one]; exact w⟩)), zero_mul, zero_pow j.succ_ne_zero]
 theorem CenterInvariant.aevalElim : ∃ 𝒳 : Set (MatrixMvPolynomialCondition n ℚ), 𝒳.Finite ∧ χ₀ ∈ 𝒳 ∧ ∀ μ μ' B B', IsFrame D μ₀ μ B → IsFrame D μ₀ μ' B' → ¬ Eqv D Γ μ' μ →
     ∃ p χ h R, h ∈ submoduleInProof_152 E B₀ (submoduleRatFunc D Γ 𝒳) p 0 χ ∧ R ∈ submoduleInProof_152 E B₀ (submoduleRatFunc D Γ 𝒳) p 0 χ ∧ h B ≠ 0 ∧ h B' = 0 ∧ rootsInProof R := by
-  obtain ⟨M, M0, weierstrassPIdentity⟩ := K.weierstrassPIdentity A
+  obtain ⟨M, M0, argumentInProof_523⟩ := K.weierstrassPIdentity A
   obtain ⟨l, hl⟩ := D.u.subtype.exists_leftInverse_of_injective D.u.ker_subtype
   obtain ⟨π, isUnitInProof_122, hVNotMem⟩ : ∃ π : FlipCondition n ℚ, (∀ x, π *ᵥ x ∈ D.u) ∧ ∀ x ∈ D.u, π *ᵥ x = x := ⟨LinearMap.toMatrix' (D.u.subtype ∘ₗ l), fun x => by
     rw [← toLin'_apply, toLin'_toMatrix']; exact (l x).2, fun x v => by
@@ -390,17 +390,17 @@ theorem CenterInvariant.aevalElim : ∃ 𝒳 : Set (MatrixMvPolynomialCondition 
     exact ⟨_, _, f - f B' • 1, 1, sub_mem g (Submodule.smul_mem _ _ o), o, by simpa [sub_eq_zero] using f2, by simp, fun _ _ => one_ne_zero⟩
   push Not at e
   obtain ⟨s, u, rfl⟩ := e
-  obtain ⟨i, hi⟩ : ∃ i, eeImpl (ofRealIdentity_3 ℂ (fun j => ((M : ℚ)⁻¹ • (1 - π)) i j) ⬝ᵥ s) ≠ 1 := by_contra fun c => by
+  obtain ⟨i, hi⟩ : ∃ i, eeImpl (cast ℂ (fun j => ((M : ℚ)⁻¹ • (1 - π)) i j) ⬝ᵥ s) ≠ 1 := by_contra fun c => by
     push Not at c
     choose z hz using fun i => exp_eq_one_iff.1 (c i)
     have u' : mvPolynomialInProof_5 ℂ π *ᵥ s ∈ OptimalSubvarieties.submoduleInProof_88 ℂ (D.u : Set (MatrixMvPolynomialCondition n ℚ)) := submoduleIff_3.2 fun φ => castHomIdentity_2 φ π s ▸ isUnitInProof_122 _
     have e : comapIdentity ((M : ℝ) • isAdicCompleteIdeal (zeroLocusGt z)) + mvPolynomialInProof_5 ℂ π *ᵥ s = s := funext fun i => by
       have := mul_left_cancel₀ two_pi_I_ne_zero ((hz i).trans (mul_comm _ _))
       have M1Impl : (M : ℂ) ≠ 0 := Nat.cast_ne_zero.2 M0.ne'
-      simp [comapIdentity, isAdicCompleteIdeal, zeroLocusGt, ← this, ofRealIdentity_3, dotProduct, mulVec, mvPolynomialInProof_5, one_apply, apply_ite (Rat.cast : ℚ → ℂ), mul_assoc, ← Finset.mul_sum,
+      simp [comapIdentity, isAdicCompleteIdeal, zeroLocusGt, ← this, cast, dotProduct, mulVec, mvPolynomialInProof_5, one_apply, apply_ite (Rat.cast : ℚ → ℂ), mul_assoc, ← Finset.mul_sum,
         sub_mul, M1Impl]
     have m : comapIdentity ((M : ℝ) • isAdicCompleteIdeal (zeroLocusGt z)) ∈ G D ℂ 2 := eq_sub_of_add_eq e ▸ sub_mem u (sMembership_4 u')
-    obtain ⟨γ, g1, g2⟩ := weierstrassPIdentity z (((G D ℝ 2).smul_mem_iff (Nat.cast_ne_zero.2 M0.ne')).1 (funext fun i => ofReal_injective (by
+    obtain ⟨γ, g1, g2⟩ := argumentInProof_523 z (((G D ℝ 2).smul_mem_iff (Nat.cast_ne_zero.2 M0.ne')).1 (funext fun i => ofReal_injective (by
       have := congrFun (iffSubmoduleMemIInf.1 m) i
       rw [← mapMatrixIdentity_15 ofRealHom, show ofRealHom.mapMatrix _ *ᵥ _ = _ from (comapIdentityEqOfReal _ _).symm] at this
       exact this.trans (by simp [comapIdentity]))))
@@ -419,7 +419,7 @@ theorem CenterInvariant.aevalElim : ∃ 𝒳 : Set (MatrixMvPolynomialCondition 
   refine ⟨_, _, f' _ • f - f _ • f', f', sub_mem (Submodule.smul_mem _ _ g1) (Submodule.smul_mem _ _ g2), g2, fun c => hi ?_,
     sub_eq_zero.2 (mul_comm _ _), n2Impl⟩
   rw [w1Impl, w2Impl, addIdentity_387, add_dotProduct, singleIdentity_9] at c
-  refine mul_right_cancel₀ (mul_ne_zero (inrNeZero (ofRealIdentity_3 ℂ (m • χ₀) ⬝ᵥ s)) (mul_ne_zero (n1 B ⟨_, y⟩) (n2Impl B ⟨_, y⟩))) ?_
+  refine mul_right_cancel₀ (mul_ne_zero (inrNeZero (cast ℂ (m • χ₀) ⬝ᵥ s)) (mul_ne_zero (n1 B ⟨_, y⟩) (n2Impl B ⟨_, y⟩))) ?_
   simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul] at c
   linear_combination -c
 theorem CenterInvariant.top (m : B ∈ submonoidAbsoluteValue D μ₀) (S : subringInProof_5 E B Λ c) : (∀ r : ℝ, 0 < r → {q : Γ ⧸ Λ | r ≤ ‖E (matrixGtEval q B)‖}.Finite) ∧
@@ -462,7 +462,7 @@ theorem CenterInvariant.existsAevalElimTop (y : IsFrame D μ₀ μ B) (y' : IsFr
   obtain ⟨𝒳, x1, x2Impl, kl⟩ := K.aevalElim A
   obtain ⟨c, S⟩ := K.smImpl A x1
   obtain ⟨-, q₁, t₁⟩ := K.top A ⟨μ, y⟩ (S B ⟨μ, y⟩)
-  have o : ∀ q : Γ ⧸ submoduleRatFunc D Γ 𝒳, ArithmeticActionCondition_2 D μ₀ (idealIdentity ℝ q.out.1) := fun q => A.1 _ q.out.2
+  have o : ∀ q : Γ ⧸ submoduleRatFunc D Γ 𝒳, IsAut D μ₀ (idealIdentity ℝ q.out.1) := fun q => A.1 _ q.out.2
   have n : ∀ B ∈ submonoidAbsoluteValue D μ₀, ∀ q : Γ ⧸ submoduleRatFunc D Γ 𝒳, E (matrixGtEval q B) ≠ 0 := fun B m q => K.ne _ (matrixMembership_17 (o q) m)
   obtain ⟨p, χ, h, R, h1, r1, h2, h3, r2⟩ := K.inlMemInr (β := fun q => matrixGtEval q B') ((K.top A ⟨μ', y'⟩ (S B' ⟨μ', y'⟩)).1 _
     (half_pos (norm_pos_iff.2 (n _ ⟨_, y'⟩ q₁)))) fun q => let ⟨ν, ν', v, v', w⟩ := existsEqv_3 A y y' ne q₁ q; kl ν ν' _ _ v v' w
@@ -487,8 +487,8 @@ theorem mulMemAdd_16 (h : f ∈ toAffinePoint_9 D μ₀ Γ k χ) (h' : f' ∈ to
   obtain ⟨C, b⟩ := q.bdd μ B m
   obtain ⟨C', b'⟩ := q'.bdd μ B m
   exact ⟨C * C', fun t v => (norm_mul _ _).trans_le (mul_le_mul (b t v) (b' t v) (norm_nonneg _) ((norm_nonneg _).trans (b t v)))⟩
-theorem CenterInvariant.iffClosedForms : (∀ W, SiegelModularVarieties.F.ClosedImpl (hermitianDomain D μ₀) (forms D μ₀ Γ) W ↔ SiegelModularVarieties.F.ClosedImpl (hermitianDomain D μ₀) (castGtDet D μ₀) W ∧ OptimalSubvarieties.isGaloisLeFinrank (Eqv D Γ) W = W) ∧
-    ∀ μ ∈ hermitianDomain D μ₀, ∀ T ⊆ hermitianDomain D μ₀, T.Finite → μ ∉ OptimalSubvarieties.isGaloisLeFinrank (Eqv D Γ) T → ∃ F ∈ forms D μ₀ Γ, F μ ≠ 0 ∧ ∀ t ∈ T, F t = 0 := by
+theorem CenterInvariant.iffClosedForms : (∀ W, SiegelModularVarieties.F.ClosedImpl (hermitianDomain D μ₀) (forms D μ₀ Γ) W ↔ SiegelModularVarieties.F.ClosedImpl (hermitianDomain D μ₀) (castGtDet D μ₀) W ∧ OptimalSubvarieties.hull (Eqv D Γ) W = W) ∧
+    ∀ μ ∈ hermitianDomain D μ₀, ∀ T ⊆ hermitianDomain D μ₀, T.Finite → μ ∉ OptimalSubvarieties.hull (Eqv D Γ) T → ∃ F ∈ forms D μ₀ Γ, F μ ≠ 0 ∧ ∀ t ∈ T, F t = 0 := by
   refine ⟨fun W => ⟨fun h => ⟨h.imp fun T t => ⟨fun F y => ?_, t.2⟩, K.isGaloisLeFinrank A h⟩, fun h => K.nontrivialTensorProduct A h.1 h.2⟩, fun μ u T t1 t2 ne => ?_⟩
   · obtain ⟨k, σ, f, p, q⟩ := t.1 y
     exact ⟨k, σ, f, fun χ o => ⟨indexBdd (p χ o).1, (p χ o).2⟩, q⟩

@@ -159,7 +159,7 @@ end Counting
 
 section Bounds
 
-private theorem addLePow_207 (hAlgebraMapIdentity_8 : ValuationConditionJumpCondition) {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) :
+private theorem addLePow_207 (hAlgebraMapIdentity_8 : GrowthIterationLaws) {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) :
     (∀ i j x, i ≤ j → x ≤ G^[i] b → x ≤ G^[j] b) ∧
     (∀ i x y, x ≤ G^[i] b → y ≤ G^[i] b → x + y ≤ G^[i + 1] b ∧ x * y ≤ G^[i + 1] b ∧
       x ^ y ≤ G^[i + 1] b ∧ G x ≤ G^[i + 1] b) ∧ 4 ≤ G^[1] b := by
@@ -173,7 +173,7 @@ private theorem addLePow_207 (hAlgebraMapIdentity_8 : ValuationConditionJumpCond
       _ ≤ (b + 2) ^ (b + 2) := Nat.pow_le_pow_right (by omega) (by omega)
       _ ≤ G b := hG.2 b
 
-private theorem finsuppLeCard (hAlgebraMapIdentity_8 : ValuationConditionJumpCondition) {G G' : ℕ → ℕ} (hlift : Lift G G') (g : ℕ) :
+private theorem finsuppLeCard (hAlgebraMapIdentity_8 : GrowthIterationLaws) {G G' : ℕ → ℕ} (hlift : Lift G G') (g : ℕ) :
     G g + g * G g + g * G g + 2 * g * g * (2 * g) + G (2 * g) + G (G (G (2 * g))) + G (G (G (2 *
         g))) ≤ G' g := by
   obtain ⟨hG, hG'⟩ := hlift
@@ -202,7 +202,7 @@ private theorem finsuppLeCard (hAlgebraMapIdentity_8 : ValuationConditionJumpCon
   have synthInstanceCheckSynthOrder := (cl 10 _ _ cardGt (up 5 10 _ (by norm_num) ackBound_3)).1
   exact (up 11 99 _ (by norm_num) synthInstanceCheckSynthOrder).trans (hG' g)
 
-private theorem logBound_5 (hAlgebraMapIdentity_8 : ValuationConditionJumpCondition) {G G' : ℕ → ℕ} (hlift : Lift G G') (g : ℕ) :
+private theorem logBound_5 (hAlgebraMapIdentity_8 : GrowthIterationLaws) {G G' : ℕ → ℕ} (hlift : Lift G G') (g : ℕ) :
     2 * G (G (G (2 * g))) * (2 + G (G (2 * g)) * (1 + G (2 * g)) + G g + G g ^ 3) ≤ G' g := by
   obtain ⟨hG, hG'⟩ := hlift
   obtain ⟨up, cl, h4⟩ := addLePow_207 hAlgebraMapIdentity_8 hG g
@@ -229,7 +229,7 @@ private theorem logBound_5 (hAlgebraMapIdentity_8 : ValuationConditionJumpCondit
   have htFinrankBound := (cl 8 _ _ (up 6 8 _ (by norm_num) c1) dvdRflMk).2.1
   exact (up 9 99 _ (by norm_num) htFinrankBound).trans (hG' g)
 
-private theorem hGHliftLe (hAlgebraMapIdentity_8 : ValuationConditionJumpCondition) {G G' : ℕ → ℕ} (hlift : Lift G G') (g : ℕ) : G g ≤ G' g :=
+private theorem hGHliftLe (hAlgebraMapIdentity_8 : GrowthIterationLaws) {G G' : ℕ → ℕ} (hlift : Lift G G') (g : ℕ) : G g ≤ G' g :=
     by
   obtain ⟨hG, hG'⟩ := hlift
   obtain ⟨up, -, -⟩ := addLePow_207 hAlgebraMapIdentity_8 hG g
@@ -383,7 +383,7 @@ theorem liftCondition_107 : LiftCondition_121 := by
         _ = 2 * g * g * (2 * g) := by ring
     exact_mod_cast this
   have hAddIdentity_14 : pointsValue_2.encard ≤ G (2 * g) := dependsOnInProof_13
-  have hValueNeZero_19 : pointsValue.encard ≤ G g₃ := hEt
+  have argumentInProof_432 : pointsValue.encard ≤ G g₃ := hEt
   have hAddIdentity_58 : pointsValue_3.encard ≤ G g₃ := hValueEqZero_43
   have hself := hGHliftLe hAlgebraMapIdentity_8 hlift g
   have hN1 : (1 : ℝ) ≤ G g := by exact_mod_cast (Nat.zero_lt_of_lt (hlt g))
@@ -399,7 +399,7 @@ theorem liftCondition_107 : LiftCondition_121 := by
     push_cast
     push_cast at hc₄
     exact hu _ _ _ _ (hu _ _ _ _ (hu _ _ _ _ (hu _ _ _ _ (hu _ _ _ _ (hu _ _ _ _ hc₁ hc₂) hc₃) hc₄)
-        hAddIdentity_14) hValueNeZero_19) hAddIdentity_58
+        hAddIdentity_14) argumentInProof_432) hAddIdentity_58
   · intro L _ _ D ι z O S' E hO hzO hzcImpl hD hAlgebraMapEqBy_19 hValueDistinct_2 hS' hE finsuppSingle_53
     simp only [Set.mem_union, not_or] at hO
     obtain ⟨⟨⟨⟨⟨⟨h1, h2⟩, h3⟩, h4⟩, h5⟩, h6Impl⟩, h7⟩ := hO
@@ -416,7 +416,7 @@ theorem liftCondition_107 : LiftCondition_121 := by
       O.1.toSubring.mul_mem (O.1.toSubring.pow_mem hOMembership_3 _) (aevalDerivative_7 _)
     have hAIdentity_2 : MvPolynomialLenData 𝓑 y (ht (valueImpl O 𝓑.t) + ht (valueImpl O y) + ∑ l, ht (valueImpl O (𝓑.ω l)) +
         ∑ l, ht (valueImpl O (𝓑.dual l))) O := by
-      have hValueNeZero_18 : 0 ≤ ∑ l, ht (valueImpl O (𝓑.ω l)) := Finset.sum_nonneg fun _ _ => valueNonneg_2 _
+      have argumentInProof_431 : 0 ≤ ∑ l, ht (valueImpl O (𝓑.ω l)) := Finset.sum_nonneg fun _ _ => valueNonneg_2 _
       have hd0Impl : 0 ≤ ∑ l, ht (valueImpl O (𝓑.dual l)) := Finset.sum_nonneg fun _ _ => valueNonneg_2 _
       have ht0Impl := valueNonneg_2 (valueImpl O 𝓑.t)
       have hy0 := valueNonneg_2 (valueImpl O y)
@@ -481,7 +481,7 @@ theorem liftCondition_107 : LiftCondition_121 := by
         _ ≤ G g * (G g * (1 + H₀)) := mul_le_mul_of_nonneg_right
             (by exact_mod_cast (Nat.le_add_left S.card Ξ.card).trans hcard) (mul_nonneg inlInr (by
                 linarith))
-    have differentiableOnEqExp : Real.log (G g) ≤ G g := (Real.log_le_sub_one_of_pos (by linarith)).trans (by
+    have argumentInProof_397 : Real.log (G g) ≤ G g := (Real.log_le_sub_one_of_pos (by linarith)).trans (by
         linarith)
     have hIsIntegralEqPolynomial : ht (valueImpl O r') ≤ G g + G g * (G g * (G g * (1 + H₀))) + E := by
       rw [hrv]

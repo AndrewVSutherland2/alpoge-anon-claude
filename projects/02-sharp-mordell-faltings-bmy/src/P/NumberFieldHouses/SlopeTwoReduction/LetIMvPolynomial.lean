@@ -66,14 +66,14 @@ theorem letIMvPolynomial : KaehlerDifferentialCondition := by
     (KaehlerDifferential.exact_kerCotangentToTensor_mapBaseChange ℤ (MvPolynomial (Fin r) ℤ) R hsurj _).mp h1
   obtain ⟨f, rfl⟩ := Ideal.toCotangent_surjective _ c
   rw [KaehlerDifferential.kerCotangentToTensor_toCotangent] at hc
-  have rEqZero : aeval s f.1 = 0 := RingHom.mem_ker.mp f.2
+  have argumentInProof_438 : aeval s f.1 = 0 := RingHom.mem_ker.mp f.2
   have evalPderiv_4 : ∀ i, d i f.1 = d i P₀ := by
     intro i
     have := congrArg (LinearMap.liftBaseChange R (d i).liftKaehlerDifferential) hc
     simpa only [LinearMap.liftBaseChange_tmul, Derivation.liftKaehlerDifferential_comp_D, one_smul] using this
   refine ⟨P₀ - f.1, fun μ hμ => ?_⟩
   rcases finsuppIdentity_53 hμ with rfl | ⟨i, rfl⟩
-  · rw [mvPolynomialEqAeval_50, map_sub, hP₀, rEqZero, sub_zero, coeff_zero_C]
+  · rw [mvPolynomialEqAeval_50, map_sub, hP₀, argumentInProof_438, sub_zero, coeff_zero_C]
   · rw [coeff_C_of_ne_zero (Finsupp.single_ne_zero.mpr one_ne_zero), map_sub, coeff_sub, ← hd, ← hd,
       evalPderiv_4, sub_self]
 

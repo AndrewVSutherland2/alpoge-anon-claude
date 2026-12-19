@@ -28,7 +28,7 @@ def CardCondition_16 (B : ℕ → ℕ) : Prop :=
   ∀ (d : ℕ) (ι κ : Type) [Fintype ι] [Fintype κ] (n s k : ℕ), Fintype.card ι ≤ k → Fintype.card κ ≤ k →
     d ≤ k → 0 < n → n ≤ k → s ≤ k → NumberFieldFinrankCondition_11 d ι κ n s k (B k) (B k)
 
-def ArithmeticRothCondition_11 : Prop :=
+def PrimeVanishingRescaling : Prop :=
   ∀ (d : ℕ) (ι κ : Type) [Fintype ι] [Fintype κ] (n s k J₀ Q : ℕ), 0 < k →
     NumberFieldFinrankCondition_11 d ι κ n s (5 * k ^ 2) J₀ Q → NumberFieldFinrankCondition_129 d ι κ n s k J₀ Q
 

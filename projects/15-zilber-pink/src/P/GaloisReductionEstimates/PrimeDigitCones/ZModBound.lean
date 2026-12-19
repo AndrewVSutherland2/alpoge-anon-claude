@@ -50,9 +50,9 @@ theorem addIdentity_409 {Ω v a w : ℕ} (ha : a < Ω * v) (h : a % Ω + w < Ω)
       _ ≤ Ω * v := Nat.mul_le_mul_left _ hq
   rw [Nat.mod_eq_of_lt h2, h1]
 
-theorem zModBound_9 {q Ω v : ℕ} [NeZero q] (hq : q = Ω * v) {X : MixedSampleSpace → ZMod q} (hX : IsUniformLocal X) {arithmeticRoth : MixedSampleSpace → ℤ}
-    (hI : Indep X arithmeticRoth) {B : ℝ} (hW : ∀ ω, 0 ≤ arithmeticRoth ω ∧ (arithmeticRoth ω : ℝ) < B) :
-    eventProbability (fun ω => ((((mvPolynomialPolynomial_2 X arithmeticRoth ω).val / Ω : ℕ) : ZMod v)) ≠ (((X ω).val / Ω : ℕ) : ZMod v)) ≤ B / Ω := by
+theorem zModBound_9 {q Ω v : ℕ} [NeZero q] (hq : q = Ω * v) {X : MixedSampleSpace → ZMod q} (hX : IsUniformLocal X) {argumentInProof_131 : MixedSampleSpace → ℤ}
+    (hI : Indep X argumentInProof_131) {B : ℝ} (hW : ∀ ω, 0 ≤ argumentInProof_131 ω ∧ (argumentInProof_131 ω : ℝ) < B) :
+    eventProbability (fun ω => ((((mvPolynomialPolynomial_2 X argumentInProof_131 ω).val / Ω : ℕ) : ZMod v)) ≠ (((X ω).val / Ω : ℕ) : ZMod v)) ≤ B / Ω := by
   classical
   have hq0Impl : q ≠ 0 := NeZero.ne q
   have hv0Impl : v ≠ 0 := right_ne_zero_of_mul (by rw [← hq]; exact hq0Impl)
@@ -83,21 +83,21 @@ theorem zModBound_9 {q Ω v : ℕ} [NeZero q] (hq : q = Ω * v) {X : MixedSample
       rw [hxw, key]
     exact (Finset.card_map _).symm.le.trans ((Finset.card_le_card hsub).trans (rangeLeMul_7 Ω v w.toNat))
   obtain ⟨s, hs⟩ := ExportDependsOnTheory.separableEqEval hI.2.1
-  have hs' : ∀ ω, arithmeticRoth ω ∈ s.filter (fun w : ℤ => 0 ≤ w ∧ (w : ℝ) < B) :=
+  have hs' : ∀ ω, argumentInProof_131 ω ∈ s.filter (fun w : ℤ => 0 ≤ w ∧ (w : ℝ) < B) :=
     fun ω => Finset.mem_filter.mpr ⟨hs ω, hW ω⟩
-  have hLoc : Loc (fun ω => (((X ω + (arithmeticRoth ω : ZMod q)).val / Ω : ℕ) : ZMod v) ≠ (((X ω).val / Ω : ℕ) : ZMod v)) := by
+  have hLoc : Loc (fun ω => (((X ω + (argumentInProof_131 ω : ZMod q)).val / Ω : ℕ) : ZMod v) ≠ (((X ω).val / Ω : ℕ) : ZMod v)) := by
     obtain ⟨I, hXI, dependsOnInProof_14⟩ := AbsSubLeExpectEqSumDivCardTheory.polynomialNeNum hX.1 hI.2.1
     exact ⟨I, fun x y h => by simp only [hXI h, dependsOnInProof_14 h]⟩
   have step : ∀ w ∈ s.filter (fun w : ℤ => 0 ≤ w ∧ (w : ℝ) < B),
-      eventProbability (fun ω => (((X ω + (arithmeticRoth ω : ZMod q)).val / Ω : ℕ) : ZMod v) ≠ (((X ω).val / Ω : ℕ) : ZMod v) ∧ arithmeticRoth ω = w) ≤
-        B * v / q * eventProbability (fun ω => arithmeticRoth ω = w) := by
+      eventProbability (fun ω => (((X ω + (argumentInProof_131 ω : ZMod q)).val / Ω : ℕ) : ZMod v) ≠ (((X ω).val / Ω : ℕ) : ZMod v) ∧ argumentInProof_131 ω = w) ≤
+        B * v / q * eventProbability (fun ω => argumentInProof_131 ω = w) := by
     intro w hw
     obtain ⟨-, hw0, hwB⟩ := Finset.mem_filter.mp hw
     have hsplit := ExportDependsOnTheory.mulIdentity_56 hI (fun x => (((x + (w : ZMod q)).val / Ω : ℕ) : ZMod v) ≠ ((x.val / Ω : ℕ) : ZMod v))
       (fun c => c = w)
-    have hcongrImpl : eventProbability (fun ω => (((X ω + (arithmeticRoth ω : ZMod q)).val / Ω : ℕ) : ZMod v) ≠ (((X ω).val / Ω : ℕ) : ZMod v) ∧
-        arithmeticRoth ω = w) = eventProbability (fun ω => (((X ω + (w : ZMod q)).val / Ω : ℕ) : ZMod v) ≠ (((X ω).val / Ω : ℕ) : ZMod v) ∧
-        arithmeticRoth ω = w) := by
+    have hcongrImpl : eventProbability (fun ω => (((X ω + (argumentInProof_131 ω : ZMod q)).val / Ω : ℕ) : ZMod v) ≠ (((X ω).val / Ω : ℕ) : ZMod v) ∧
+        argumentInProof_131 ω = w) = eventProbability (fun ω => (((X ω + (w : ZMod q)).val / Ω : ℕ) : ZMod v) ≠ (((X ω).val / Ω : ℕ) : ZMod v) ∧
+        argumentInProof_131 ω = w) := by
       apply propextSubmoduleEq
       intro ω
       constructor
@@ -119,11 +119,11 @@ theorem zModBound_9 {q Ω v : ℕ} [NeZero q] (hq : q = Ω * v) {X : MixedSample
     have hwr : ((w.toNat : ℕ) : ℝ) = (w : ℝ) := by exact_mod_cast Int.toNat_of_nonneg hw0
     rw [Nat.cast_mul, hwr]
     exact mul_le_mul_of_nonneg_right hwB.le (Nat.cast_nonneg _)
-  calc eventProbability (fun ω => ((((mvPolynomialPolynomial_2 X arithmeticRoth ω).val / Ω : ℕ) : ZMod v)) ≠ (((X ω).val / Ω : ℕ) : ZMod v))
+  calc eventProbability (fun ω => ((((mvPolynomialPolynomial_2 X argumentInProof_131 ω).val / Ω : ℕ) : ZMod v)) ≠ (((X ω).val / Ω : ℕ) : ZMod v))
       = ∑ w ∈ s.filter (fun w : ℤ => 0 ≤ w ∧ (w : ℝ) < B), eventProbability (fun ω =>
-          (((X ω + (arithmeticRoth ω : ZMod q)).val / Ω : ℕ) : ZMod v) ≠ (((X ω).val / Ω : ℕ) : ZMod v) ∧ arithmeticRoth ω = w) :=
+          (((X ω + (argumentInProof_131 ω : ZMod q)).val / Ω : ℕ) : ZMod v) ≠ (((X ω).val / Ω : ℕ) : ZMod v) ∧ argumentInProof_131 ω = w) :=
         AbsSubLeExpectEqSumDivCardTheory.sumIdentity_43 hLoc hI.2.1 hs'
-    _ ≤ ∑ w ∈ s.filter (fun w : ℤ => 0 ≤ w ∧ (w : ℝ) < B), B * v / q * eventProbability (fun ω => arithmeticRoth ω = w) :=
+    _ ≤ ∑ w ∈ s.filter (fun w : ℤ => 0 ≤ w ∧ (w : ℝ) < B), B * v / q * eventProbability (fun ω => argumentInProof_131 ω = w) :=
         Finset.sum_le_sum step
     _ = B * v / q := by rw [← Finset.mul_sum, ExportDependsOnTheory.iccEqW hI.2.1 hs', mul_one]
     _ = B / Ω := by

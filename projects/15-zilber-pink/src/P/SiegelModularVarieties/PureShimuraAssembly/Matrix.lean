@@ -90,7 +90,7 @@ theorem matrixInProof_7.derivMemW {n : ℂ} (he : e' = n • e ^ k) (f : Fin (c.
   simp only [he, smul_mul_assoc]
   rw [matrixMapSmulGt, det_smul_of_tower, ← X.wr k f w h, Fintype.card_fin, mul_smul]
 
-variable (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (hc : Lie.PtsBijOnCondition) (ce : Lie.TailGtPolynomialCondition) (cn : BasisAevalIdentityCondition) (lv : PureShimura.F.CanonicalHeightsImpl) (addBound_3 : PureShimura.F.LieSubmoduleCondition) (lieClosure : PureShimura.F.LieClosureCondition) (mkHu : PureShimura.F.CardMvPolynomialCondition)
+variable (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (hc : Lie.PtsBijOnCondition) (ce : Lie.TailGtPolynomialCondition) (cn : BasisAevalIdentityCondition) (lv : PureShimura.F.MemCongruenceSubgroupIff) (addBound_3 : PureShimura.F.LieSubmoduleCondition) (lieClosure : PureShimura.F.LieClosureCondition) (mkHu : PureShimura.F.CardMvPolynomialCondition)
   (wo : MonodromyFramework.SubringMatrixCondition) (wz : MinpolyIdentityPderivDivisibility) (disjointCen : SubringPderivDivisibilityCondition) (sl : SL) (pc : AdelicGaloisAction.submoduleInProof_14) (hk : AdelicGaloisAction.YPairCondition) (w : mvPolynomialInProof_2.submoduleInProof_3 D 3 (C.θ 3) k) (g : EvalBallCondition C c k ζ z) (h : D.FiniteDimensionalStarCondition y)
   {i₀ : Fin (C.r 3)} {I : Fin (c.N + 1) → Fin (C.r 3)} (h0 : polynomialMvPolynomial C i₀ y ≠ 0) (hI : pderivDivisibility c (matrixGtEval C 3 ∘ I) y ≠ 0)
   (he : e' = (R.ev e ^ k * polynomialMvPolynomial C i₀ y)⁻¹ • e ^ k)
@@ -325,8 +325,8 @@ theorem padicAlgCl_2 (ex : ElimCardSubalgebraCondition) (finrankEqProd : Subsemi
     convert this using 1
     replace hI : pderivDivisibility c (polynomialMvPolynomial C ∘ I) y ≠ 0 := hI
     change _ = _ * ((_ * (_ * pderivDivisibility c (polynomialMvPolynomial C ∘ I) y)) ^ k)⁻¹
-    have valueNeZero_2 := mul_ne_zero (pow_ne_zero (c.N + 1) n0) hValuePos_28
-    generalize n ^ (c.N + 1) * ν = μ, (c.N + 1) * k + 1 = j at hz valueNeZero_2 ⊢
+    have argumentInProof_443 := mul_ne_zero (pow_ne_zero (c.N + 1) n0) hValuePos_28
+    generalize n ^ (c.N + 1) * ν = μ, (c.N + 1) * k + 1 = j at hz argumentInProof_443 ⊢
     rw [hz, hn, inv_pow]
     simp only [mul_pow, ← pow_mul, mul_comm j k]
     field_simp

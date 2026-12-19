@@ -80,7 +80,7 @@ theorem discrDivisibility_3 {p : ℕ} [Fact p.Prime] (hK : ¬ p ∣ (discr K).na
   rw [one_pow, one_mul, ← norm_natAbs] at h2
   exact absurd (EmbeddingInProof.padicAlgClIff_2.2 hd) (not_lt.2 h2)
 
-theorem computableTowerConst : Computable towerConstImpl := by
+theorem computableTowerConst : Computable discrBoundConst := by
   have h : Primrec fun n : ℕ => n ^ n := EncodablePrimcodableTheory.primrecGtPow.comp .id .id
   exact (Primrec.nat_mul.comp (Primrec.nat_add.comp (Primrec.nat_mul.comp (Primrec.succ.comp h)
     (Primrec.nat_mul.comp (.const 2) (EncodablePrimcodableTheory.primrecGtPow.comp h (.const 2)))) .id)
@@ -88,7 +88,7 @@ theorem computableTowerConst : Computable towerConstImpl := by
 
 theorem logLeTowerConst_2 {n : ℕ} (hn : finrank ℚ L ≤ n) (S : Finset (heightOneSpectrum_2 K))
     (h : ∀ w ∉ S, ¬ AsIdealCondition w n.factorial → ∀ g, ExplicitBoundsDimConditionCondition_2 w g → ∀ z ∈ L, g.1 z = z) :
-    log |(discr L : ℝ)| ≤ towerConstImpl n * (∑ w ∈ S,
+    log |(discr L : ℝ)| ≤ discrBoundConst n * (∑ w ∈ S,
       log (Ideal.absNorm w.asIdeal) + log |(discr K : ℝ)| + 1) := by
   have hNeInProof (w : heightOneSpectrum_2 K) : Ideal.absNorm w.asIdeal ≠ 0 :=
     mt Ideal.absNorm_eq_zero_iff.1 w.ne_bot

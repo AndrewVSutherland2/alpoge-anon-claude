@@ -1,8 +1,8 @@
 import P.BombieriLangHeights.SearchProcedures.VarFunProp
 import P.BombieriLangHeights.SearchProcedures.PureAnd
 import P.BombieriLangHeights.SearchProcedures.OfEqForallCongr
-import P.BombieriLangHeights.SearchProcedures.UniformMordellCountSharpEqRoot
-import P.BombieriLangHeights.SearchProcedures.UniformMordellCountSharpEqRoot2
+import P.BombieriLangHeights.SearchProcedures.WordsOfLength
+import P.BombieriLangHeights.SearchProcedures.WordsOfLength2
 import P.BombieriLangHeights.SearchProcedures.VarInt
 import P.BombieriLangHeights.SearchProcedures.ParId
 import P.BombieriLangHeights.SearchProcedures.SearchProcedureValuationBound

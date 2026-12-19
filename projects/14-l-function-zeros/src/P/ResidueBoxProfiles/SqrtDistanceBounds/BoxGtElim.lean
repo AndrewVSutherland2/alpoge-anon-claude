@@ -14,22 +14,22 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.EnvBoxTheory.DivEqMulOneDivSetIntegralNonnegTheory
+namespace ArtinLSeries.ProductFamilyEstimates.EnvBoxTheory.DivEqMulOneDivSetIntegralNonnegTheory
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.CutOutInWeightImpl
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.ProductFamilyEstimates
 
 variable {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {σ : Type} [Fintype σ] [DecidableEq σ]
 
 theorem famLeCard_3 {q : ℕ} [NeZero q] {a : σ → ℕ → ℝ → ℝ≥0} (ζ : ∀ x, NeZeroFamZModCellData w sc q (a x))
     (hζ : ∀ x, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ x)) (X : MixedSampleSpace → σ → ZMod q) (hX : IsUniformLocal X) :
-    radius ((FamImpl.productSubmodules fun x => (ζ x).toFamImpl).Y X) ^ 2 ≤
+    radius ((FamImpl.pi fun x => (ζ x).toFamImpl).Y X) ^ 2 ≤
       ∑ x, rangeIoi sc.n (a x) (a x) + (Fintype.card σ : ℝ) / sc.T := by
   have hX' : IsUniformLocal fun o (x : σ) => (fun x o => X o x) x o := hX
   obtain ⟨hu, hI⟩ := iffCardSubmoduleIndep.1 hX'
   have hreg := (zMod_8 (A := w.A) hI (x := fun x => (ζ x).Y fun o => X o x)
     (y := fun x => (ζ x).Y fun o => X o x) (fun x => ⟨(ζ x).mean _ (hu x), (ζ x).fix _ (hu x)⟩)
     (fun x => ⟨(ζ x).mean _ (hu x), (ζ x).fix _ (hu x)⟩)).2.1
-  have hY : (FamImpl.productSubmodules fun x => (ζ x).toFamImpl).Y X = boxSum Finset.univ fun x => (ζ x).Y fun o => X o x := rfl
+  have hY : (FamImpl.pi fun x => (ζ x).toFamImpl).Y X = boxSum Finset.univ fun x => (ζ x).Y fun o => X o x := rfl
   rw [hY, hreg]
   have hc : (Fintype.card σ : ℝ) / sc.T = ∑ _x : σ, 1 / sc.T := by
     rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_one_div]
@@ -41,11 +41,11 @@ theorem famLeCard_3 {q : ℕ} [NeZero q] {a : σ → ℕ → ℝ → ℝ≥0} (�
 theorem setoidLeCard {Φ : Type} [Fintype Φ] [DecidableEq Φ] {β : ℝ} {r : ℕ} {q q' : ℕ} [NeZero q]
     [NeZero q'] {a : SubringOrderExponentTestData Φ β r → ℕ → ℝ → ℝ≥0} (ζ : ∀ x, NeZeroFamZModCellData w sc q (a x)) (hζ : ∀ x, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ x))
     (v : SpecAlgebraicClosureCarrier) (Z : MixedSampleSpace → BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => q') (hZImpl : IsUniformLocal Z) :
-    radius ((setoidInProof v q' (FamImpl.productSubmodules fun x => (ζ x).toFamImpl)).Y Z) ^ 2 ≤
+    radius ((setoidInProof v q' (FamImpl.pi fun x => (ζ x).toFamImpl)).Y Z) ^ 2 ≤
       ∑ x, rangeIoi sc.n (a x) (a x) + (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) / sc.T := by
   set S := ∑ x, rangeIoi sc.n (a x) (a x) + (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) / sc.T
-  set ρ : ℝ≥0 := (artinLSeriesCutOutInWeight_2 β r : ℝ≥0)
-  set Y := FamImpl.productSubmodules fun x => (ζ x).toFamImpl
+  set ρ : ℝ≥0 := (interpDenominator β r : ℝ≥0)
+  set Y := FamImpl.pi fun x => (ζ x).toFamImpl
   have hS : 0 ≤ S := by
     have hpos : ∀ X : MixedSampleSpace → SubringOrderExponentTestData Φ β r → ZMod q, IsUniformLocal X → 0 ≤ S := fun X hX =>
       le_trans (sq_nonneg _) (famLeCard_3 ζ hζ X hX)
@@ -61,8 +61,8 @@ theorem setoidLeCard {Φ : Type} [Fintype Φ] [DecidableEq Φ] {β : ℝ} {r : �
         have := sc.tEqLeSelfPowLe
         positivity
       linarith
-  have hF : submoduleInProof_46 (FamImpl.smul ρ Y) ≤ ρ * Real.sqrt S := by
-    unfold submoduleInProof_46
+  have hF : uniformRadius (FamImpl.smul ρ Y) ≤ ρ * Real.sqrt S := by
+    unfold uniformRadius
     split_ifs with h
     · change radius (ρ • Y.Y h.choose) ≤ _
       rw [valuationIdentity_3]
@@ -98,7 +98,7 @@ theorem boxGtElim : ∃ C : ℝ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData}
     ResidueFamilyEstimates.TendstoNhdsCondition sc → (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ) →
     ∀ ζ : ∀ x : SubringOrderExponentTestData Φ β r, NeZeroFamZModCellData w sc q (a x), (∀ x, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ x)) →
       ∀ (v : SpecAlgebraicClosureCarrier) (Z : MixedSampleSpace → BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => elimInProof_9), IsUniformLocal Z →
-        radius ((setoidInProof v elimInProof_9 (FamImpl.productSubmodules fun x => (ζ x).toFamImpl)).Y Z) ^ 2 ≤
+        radius ((setoidInProof v elimInProof_9 (FamImpl.pi fun x => (ζ x).toFamImpl)).Y Z) ^ 2 ≤
           ∑ x, ZeroFreeHalfPlane.rangeIoi sc.n (a x) (a x) + C * ResidueFamilyEstimates.oneInProof sc 6 ^ 2 * (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) := by
   refine ⟨1, ?_⟩
   intro w sc β r Φ _ _ q elimInProof_9 _ _ a hT _ ζ hζ v Z hZImpl
@@ -109,4 +109,4 @@ theorem boxGtElim : ∃ C : ℝ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData}
     exact mul_le_mul_of_nonneg_right (powBoundInProof_1182 hT) hc
   linarith
 
-end ArtinLSeries.CutOutInWeightImpl.EnvBoxTheory.DivEqMulOneDivSetIntegralNonnegTheory
+end ArtinLSeries.ProductFamilyEstimates.EnvBoxTheory.DivEqMulOneDivSetIntegralNonnegTheory

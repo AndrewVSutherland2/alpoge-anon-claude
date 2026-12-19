@@ -47,7 +47,7 @@ theorem orderReductionHypothesesLeTrans (hR : ArithmeticOrderReductionHypotheses
   exact ht.trans (add_le_add le_rfl he)
 
 theorem arithmeticInProof_231 (h1a : ArithmeticOrderReductionHypotheses_7) (h1b : ArithmeticRulesCondition_3) (h2aImpl : ArithmeticOrderReductionHypotheses_5) (h2b : ArithmeticOrderReductionHypotheses_4) (h2InProof_4 : ArithmeticOrderReductionHypotheses_6) (h2InProof_3 : ArithmeticLatticeCondition_3)
-    (h2InProof_5 : ArithmeticLatticeCondition) (h2f : ArithmeticLatticeCondition_2) (h3a : ArithmeticRelativeInequalityAt) (h3bImpl : ArithmeticCondition_169) (lamInProof_86 : ArithmeticOrderReductionHypotheses_8) (lamInProof_87 : ArithmeticOrderReductionHypotheses_9) (lamInProof_97 : ArithmeticCondition_189) (lamInProof_94 : ArithmeticPrimeCondition_2)
+    (h2InProof_5 : ArithmeticLatticeCondition) (h2f : ArithmeticLatticeCondition_2) (h3a : ArithmeticAtom) (h3bImpl : ArithmeticCondition_169) (lamInProof_86 : ArithmeticOrderReductionHypotheses_8) (lamInProof_87 : ArithmeticOrderReductionHypotheses_9) (lamInProof_97 : ArithmeticCondition_189) (lamInProof_94 : ArithmeticPrimeCondition_2)
     (lamInProof_96 : ArithmeticZModCondition) (lamInProof_100 : ArithmeticCondition_146) (mvPowerSeries_50 : LatticeRelCondition) (mvPowerSeries_48 : SumCondition_4) (sumCondition_6 : SumCondition_3) (arithmeticCondition_178 : ArithmeticCondition_174)
     (hW1Impl : ArithmeticRulesCondition) (hD : ArithmeticRulesCondition_2) (hJpImpl : PrimeCondition_15) (h5 : SumCondition) : ArithmeticConditionArithmetic :=
   have hIntegrableOnEqBy := h3bImpl h3a

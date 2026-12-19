@@ -41,7 +41,7 @@ theorem zModLePow_11 {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFam
       (AddMonoidHom.mk' (fun c : ((∀ α, ZMod (Q' α)) × (∀ α, ZMod (Q α))) × ((∀ α, ZMod (q' α)) × (∀ α, ZMod (q α))) => (c.1.1 α, c.2.1 α)) fun _ _ => rfl) ?_
     rintro ⟨a, b⟩
     exact ⟨((Pi.single α a, 0), (Pi.single α b, 0)), by simp⟩
-  have hU2Impl : ∀ α, IsUniformLocal (pairVariables (fun o => (R o).2 α) (fun o => (R o).1)) := fun α => by
+  have argumentInProof_197 : ∀ α, IsUniformLocal (pairVariables (fun o => (R o).2 α) (fun o => (R o).1)) := fun α => by
     refine comapGt (f := fun c : ((∀ α, ZMod (Q' α)) × (∀ α, ZMod (Q α))) ×
       ((∀ α, ZMod (q' α)) × (∀ α, ZMod (q α))) => (c.2.2 α, c.2.1)) ?_ _ hPR
     refine cardEqFintypeCardCardSubtype
@@ -85,7 +85,7 @@ theorem zModLePow_11 {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFam
           push_cast
           ring
   have hB₂ : ∀ α, eventProbability (B₂ α) ≤ (sc.T ^ 4)⁻¹ := fun α => by
-    have hu := indepIff.1 (hU2Impl α)
+    have hu := indepIff.1 (argumentInProof_197 α)
     have hi : Indep (fun o => (R o).2 α) (fun o => polynomialIdentityGt_2 v (lift (R o).1) α) :=
       hu.2.2.mono (fun _ _ h => h) (fun _ _ h => by simp only [h])
     refine (zModBound_31 hu.1 hi (hF α)).trans ?_

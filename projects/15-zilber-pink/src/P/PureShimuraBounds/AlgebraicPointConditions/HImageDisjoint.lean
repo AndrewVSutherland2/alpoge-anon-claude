@@ -16,11 +16,11 @@ def submoduleInProof_12 : Prop := (∀ (R : Type) [CommRing R] x y, ad E.L R (fr
 def mvPolynomialPolynomial_3 (θ : MatrixMvPolynomialCondition D.n ℝ → κ → ℂ) (z : MatrixMvPolynomialCondition E.n ℝ) (c : Fin j → κ) : ℂ := ∏ i, θ (fun a => z (e (i, a))) (c i)
 variable (D) (θ : MatrixMvPolynomialCondition D.n ℝ → κ → ℂ)
 abbrev submoduleInProof_32 (W : Set (MatrixMvPolynomialCondition D.n ℝ)) : Prop := SiegelModularVarieties.F.Subvariety D.X (isHomogeneousIdentity θ) W
-abbrev zilberPinkConjectureEqToL (W : Set (MatrixMvPolynomialCondition D.n ℝ)) : ℕ := SiegelModularVarieties.F.dim D.X (isHomogeneousIdentity θ) W
+abbrev algDim (W : Set (MatrixMvPolynomialCondition D.n ℝ)) : ℕ := SiegelModularVarieties.F.dim D.X (isHomogeneousIdentity θ) W
 abbrev differentiableOnGtEval (W : Set (MatrixMvPolynomialCondition D.n ℝ)) : ℤ := SiegelModularVarieties.F.defect D.X (isHomogeneousIdentity θ) D.subMembershipSubalgebra W
 def MvPolynomialUnivCondition_2 (d : ℕ) (V : Set (MatrixMvPolynomialCondition D.n ℝ)) : Prop := ∃ Θ : MvPolynomial κ ℂ, SubfieldWittVectorCondition Set.univ d Θ ∧
   (∃ y ∈ V, eval (θ y) Θ ≠ 0) ∧ ∀ W, submoduleInProof_32 D θ W → W ⊆ V → differentiableOnGtEval D θ W < differentiableOnGtEval D θ V → ∀ y ∈ W, eval (θ y) Θ = 0
-def ClosedConditionDimCondition_3 (f : ℕ → ℕ) : Prop := ∀ d V, submoduleInProof_32 D θ V → MvPolynomialUnivCondition θ (zilberPinkConjectureEqToL D θ V) d V → MvPolynomialUnivCondition_2 D θ (f d) V
+def ClosedConditionDimCondition_3 (f : ℕ → ℕ) : Prop := ∀ d V, submoduleInProof_32 D θ V → MvPolynomialUnivCondition θ (algDim D θ V) d V → MvPolynomialUnivCondition_2 D θ (f d) V
 end
 def rangeCast : Set ℂ := Set.range (Rat.cast : ℚ → ℂ)
 def evalGtIdentity (n d : ℕ) : ℕ := n * (d + 1) ^ (n + 1)
@@ -39,20 +39,20 @@ def SubringSubCondition_3 : Prop := SubringSubmoduleCondition_2 fun D E j e C =>
 def SubfieldSubringCondition : Prop := SubringSubmoduleCondition_2 fun D E j e C => ∀ (W : Fin j → Set (MatrixMvPolynomialCondition D.n ℝ)) (K : Subfield ℂ), Countable K → IsAlgClosed K →
   (∀ i, submoduleInProof_32 D (C.θ 3) (W i)) → ∃ p : Fin j → MatrixMvPolynomialCondition D.n ℝ, (∀ i, p i ∈ W i ∧ W i ⊆ SiegelModularVarieties.F.detLog D.X (C.θ 3) K (p i)) ∧
     (∀ q : Fin j → MatrixMvPolynomialCondition D.n ℝ, (∀ i, q i ∈ W i) → fromBlocksIdentity e q ∈ SiegelModularVarieties.F.detLog E.X (mvPolynomialPolynomial_3 e (C.θ 3)) K (fromBlocksIdentity e p)) ∧
-    ∑ i, zilberPinkConjectureEqToL D (C.θ 3) (W i) ≤ zilberPinkConjectureEqToL E (mvPolynomialPolynomial_3 e (C.θ 3)) (SiegelModularVarieties.F.detLog E.X (mvPolynomialPolynomial_3 e (C.θ 3)) K (fromBlocksIdentity e p))
-def SubringContainsSpecialLinear_3 : Prop := ∀ (κ : Type) [Fintype κ] v d j R, ContainsSpecialLinearImpl R → Fintype.card κ ≤ R → d ≤ R → j ≤ R →
+    ∑ i, algDim D (C.θ 3) (W i) ≤ algDim E (mvPolynomialPolynomial_3 e (C.θ 3)) (SiegelModularVarieties.F.detLog E.X (mvPolynomialPolynomial_3 e (C.θ 3)) K (fromBlocksIdentity e p))
+def SubringContainsSpecialLinear_3 : Prop := ∀ (κ : Type) [Fintype κ] v d j R, IsLarge R → Fintype.card κ ≤ R → d ≤ R → j ≤ R →
   ∀ c : Fin (evalGtIdentity (Fintype.card κ) d + j * v + 2) → Fin j → κ, ∃ P : MvPolynomial _ ℂ, P ≠ 0 ∧ SubfieldWittVectorCondition rangeCast (A 1 R) P ∧
     ∀ (B : Type) (X : Set B) (θ : B → κ → ℂ) 𝒯 V, SiegelModularVarieties.F.ModelInProof X θ 𝒯 → SiegelModularVarieties.F.Subvariety X (isHomogeneousIdentity θ) V → SiegelModularVarieties.F.dim X (isHomogeneousIdentity θ) V = v →
       MvPolynomialUnivCondition θ v d V → ∀ p : Fin j → B, (∀ i, p i ∈ V) → eval (fun l => ∏ i, θ (p i) (c l i)) P = 0
-def hImageDisjoint : Prop := SubringSubmoduleCondition_2 fun D E j e C => ∀ μ R V Z, ContainsSpecialLinearImpl R → C.r 3 ^ j ≤ R → μ + D.n < j → submoduleInProof_32 D (C.θ 3) V →
+def hImageDisjoint : Prop := SubringSubmoduleCondition_2 fun D E j e C => ∀ μ R V Z, IsLarge R → C.r 3 ^ j ≤ R → μ + D.n < j → submoduleInProof_32 D (C.θ 3) V →
   SiegelModularVarieties.F.ClosedImpl E.X (isHomogeneousIdentity (mvPolynomialPolynomial_3 e (C.θ 3))) Z → (∀ q : Fin j → MatrixMvPolynomialCondition D.n ℝ, (∀ i, q i ∈ V) → fromBlocksIdentity e q ∈ Z) →
-  (∀ W ⊆ Z, submoduleInProof_32 E (mvPolynomialPolynomial_3 e (C.θ 3)) W → zilberPinkConjectureEqToL E (mvPolynomialPolynomial_3 e (C.θ 3)) W ≤ μ + j * zilberPinkConjectureEqToL D (C.θ 3) V) →
+  (∀ W ⊆ Z, submoduleInProof_32 E (mvPolynomialPolynomial_3 e (C.θ 3)) W → algDim E (mvPolynomialPolynomial_3 e (C.θ 3)) W ≤ μ + j * algDim D (C.θ 3) V) →
   NcardDimCondition E (mvPolynomialPolynomial_3 e (C.θ 3)) Set.univ R Z → MvPolynomialUnivCondition_2 D (C.θ 3) (A 1 R) V
-def SubringContainsSpecialLinear_4 : Prop := ∀ (D : Dt) (C : D.BaseBaseIsAlgebraicYData) b f, ContainsSpecialLinearImpl b → C.r 3 ≤ b → MvPolynomialUnivCondition (C.θ 3) (zilberPinkConjectureEqToL D (C.θ 3) D.X) b D.X → Monotone f →
+def SubringContainsSpecialLinear_4 : Prop := ∀ (D : Dt) (C : D.BaseBaseIsAlgebraicYData) b f, IsLarge b → C.r 3 ≤ b → MvPolynomialUnivCondition (C.θ 3) (algDim D (C.θ 3) D.X) b D.X → Monotone f →
   (∀ x, A 1 x ≤ f x) → ClosedConditionDimCondition_3 D (C.θ 3) f → ∀ δ V, MvPolynomialEvalCondition_5 D.X (C.θ 3) Set.univ δ V →
     NcardDimCondition D (C.θ 3) Set.univ (f^[3 * b + 9] (δ + b) : ℕ) V
-def OneCardCondition : Prop := ∀ (D : Dt) (C : D.BaseBaseIsAlgebraicYData) b (c : ℕ → ℕ), ContainsSpecialLinearImpl b → D.n ≤ b → C.r 3 ≤ b → (∃ k ≤ b, GaloisActionOnPoints.BsImpl 3 k (C.θ 3)) → Monotone c →
-  (∀ δ V, MvPolynomialEvalCondition_5 D.X (C.θ 3) Set.univ δ V → NcardDimCondition D (C.θ 3) Set.univ (c δ) V) → ∀ J ∈ pts D.L, D.y₀ ∈ hermitianDomain D.L J →
+def OneCardCondition : Prop := ∀ (D : Dt) (C : D.BaseBaseIsAlgebraicYData) b (c : ℕ → ℕ), IsLarge b → D.n ≤ b → C.r 3 ≤ b → (∃ k ≤ b, GaloisActionOnPoints.BsImpl 3 k (C.θ 3)) → Monotone c →
+  (∀ δ V, MvPolynomialEvalCondition_5 D.X (C.θ 3) Set.univ δ V → NcardDimCondition D (C.θ 3) Set.univ (c δ) V) → ∀ J ∈ periodPoints D.L, D.y₀ ∈ hermitianDomain D.L J →
   ∀ Γ, Index D.L J Γ b → OptimalBound D.L J Γ fun δ => A 1 (c (A 1 (δ + b)) + b)
 def PolynomialMonotoneConditionCondition : Prop := ZilberPink → ∀ (D : Dt) (C : D.BaseBaseIsAlgebraicYData), ∃ f, Monotone f ∧ (∀ x, A 1 x ≤ f x) ∧ ClosedConditionDimCondition_3 D (C.θ 3) f
 def HImageDisjointCondition_4 : Prop := submoduleBinaryPolynomial → ModelAlgebraicNumbersCondition → SubringContainsSpecialLinear_3 → hImageDisjoint → PolynomialMonotoneConditionCondition

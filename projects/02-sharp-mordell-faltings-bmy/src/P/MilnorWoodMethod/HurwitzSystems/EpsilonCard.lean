@@ -332,19 +332,19 @@ theorem epsilonCard : ArithmeticCondition_338 := by
   have hUnivIdentity_14 : ∀ t : OrderDualNumberCarrier ε v, subalgebraMvPolynomial ε .univ v (δ ^ (-k) * t.1 * δ ^ k) := fun t => by
     rw [mul_assoc]
     exact univInProof_24 hW (univInProof_28 hW t.2.2 k) (hk' v)
-  let valuationSubringValuation : OrderDualNumberCarrier ε v → OrderDualNumberCarrier ε v := fun t =>
+  let argumentInProof_521 : OrderDualNumberCarrier ε v → OrderDualNumberCarrier ε v := fun t =>
     ⟨endInProof_2 ε v (δ ^ (-k) * t.1 * δ ^ k), arithmeticEq_4 hW _ _, (univIff_5 hW).mpr (hUnivIdentity_14 t)⟩
-  have hMulIdentity_116 : ∀ t, (valuationSubringValuation t).1 = endInProof_2 ε v (δ ^ (-k) * t.1 * δ ^ k) := fun _ => rfl
+  have hMulIdentity_116 : ∀ t, (argumentInProof_521 t).1 = endInProof_2 ε v (δ ^ (-k) * t.1 * δ ^ k) := fun _ => rfl
   have hsplit : ∀ t : OrderDualNumberCarrier ε v,
       endInProof_2 ε v (δ ^ (-k) * t.1 * δ ^ k) = endInProof_2 ε v (δ ^ (-k) * endInProof_2 ε v (t.1 * δ ^ k)) := fun t => by
     rw [mul_assoc, mulIdentity_782 hW (hk' v), mulIdentity_782 hW (hk' v), arithmeticEq_4 hW]
-  have hStrictMonoEqBy : StrictMono valuationSubringValuation := by
+  have hStrictMonoEqBy : StrictMono argumentInProof_521 := by
     intro a b hab
     rw [hlt] at hab ⊢
     rw [hMulIdentity_116, hMulIdentity_116, hsplit, hsplit, cardIdentityIdentity_18 orderInProof_33 ((univIff_5 hW).mpr (univInProof_28 hW a.2.2 k))
       ((univIff_5 hW).mpr (univInProof_28 hW b.2.2 k)) (-k) (hk' v), arithmeticEq_4 hW, arithmeticEq_4 hW]
     exact powEqOne_25 hW orderInProof_33 hC hk a.2.1 a.2.2 b.2.1 b.2.2 hab
-  have hSurjectiveEqBy_3 : Function.Surjective valuationSubringValuation := by
+  have hSurjectiveEqBy_3 : Function.Surjective argumentInProof_521 := by
     intro t
     have hoff : subalgebraMvPolynomial ε .univ v (δ ^ k * t.1 * δ ^ (-k)) := by
       rw [mul_assoc]
@@ -356,7 +356,7 @@ theorem epsilonCard : ArithmeticCondition_338 := by
     have e : (δ : Order.DualNumberInProof (d + 2)) ^ (-k) * (δ ^ k * t.1 * δ ^ (-k)) * δ ^ k = t.1 := by group
     rw [e, t.2.1]
   have hiterImpl : ∀ (n : ℕ) (t : OrderDualNumberCarrier ε v),
-      (valuationSubringValuation^[n] t).1 = endInProof_2 ε v (δ ^ (k * -(n : ℤ)) * t.1 * δ ^ (k * n)) := by
+      (argumentInProof_521^[n] t).1 = endInProof_2 ε v (δ ^ (k * -(n : ℤ)) * t.1 * δ ^ (k * n)) := by
     intro n
     induction n with
     | zero => intro t; simp [t.2.1]
@@ -366,7 +366,7 @@ theorem epsilonCard : ArithmeticCondition_338 := by
       congr 1
       push_cast
       group
-  have hValuedStrictBound : ∀ s t : OrderDualNumberCarrier ε v, ∃ n : ℕ, t < valuationSubringValuation^[n] s := by
+  have hValuedStrictBound : ∀ s t : OrderDualNumberCarrier ε v, ∃ n : ℕ, t < argumentInProof_521^[n] s := by
     intro s t
     obtain ⟨K, hK⟩ := Filter.eventually_atTop.mp (cardIdentityEqOne_3 orderInProof_33 s.2.2 t.1)
     obtain ⟨n, hn⟩ : ∃ n : ℕ, n = K + 1 := ⟨_, rfl⟩
@@ -404,7 +404,7 @@ theorem epsilonCard : ArithmeticCondition_338 := by
       show cardIdentity_7 epsilonInProof (endInProof_2 ε v (δ ^ (k * (n : ℤ)) * t.1)) s.1 = 1
       rw [e]
       exact h4
-    have h3 : valuationSubringValuation^[n] t₀ = t := by
+    have h3 : argumentInProof_521^[n] t₀ = t := by
       apply Subtype.ext
       rw [hiterImpl]
       show endInProof_2 ε v (δ ^ (k * -(n : ℤ)) * endInProof_2 ε v (δ ^ (k * (n : ℤ)) * t.1 * δ ^ (k * -(n : ℤ))) *
@@ -416,7 +416,7 @@ theorem epsilonCard : ArithmeticCondition_338 := by
       rw [e, t.2.1]
     rw [← h3]
     exact (hStrictMonoEqBy.iterate n) (h1.trans h2)
-  let strictMonoOrderIsoOfSurjective : OrderDualNumberCarrier ε v ≃o OrderDualNumberCarrier ε v := StrictMono.orderIsoOfSurjective valuationSubringValuation hStrictMonoEqBy hSurjectiveEqBy_3
+  let strictMonoOrderIsoOfSurjective : OrderDualNumberCarrier ε v ≃o OrderDualNumberCarrier ε v := StrictMono.orderIsoOfSurjective argumentInProof_521 hStrictMonoEqBy hSurjectiveEqBy_3
   obtain ⟨c, hc, hcz, hcg⟩ := hOrdNonneg (OrderDualNumberCarrier ε v) strictMonoOrderIsoOfSurjective hValuedStrictBound
   refine ⟨c, hc, fun s t t' ht => ?_, fun φ hφ s t s' t' hs ht => ?_⟩
   · have e : t' = strictMonoOrderIsoOfSurjective t := by

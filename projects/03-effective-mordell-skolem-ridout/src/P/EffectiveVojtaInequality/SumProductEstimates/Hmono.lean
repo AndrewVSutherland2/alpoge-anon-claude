@@ -226,14 +226,14 @@ private theorem suppBound_8 (hδ : δ = Real.exp (-L)) :
   rcases (hμ.1 a).eq_or_lt with h0 | h0
   · rw [← h0]; simp
   have hc := valuePos_148 μ hμ x al ha h0
-  have hAlgebraMapNeZero : 0 ≤ -Real.log (arithmeticOrder_8 μ x al (x a) (al a)) := by
+  have argumentInProof_405 : 0 ≤ -Real.log (arithmeticOrder_8 μ x al (x a) (al a)) := by
     have := Real.log_nonpos hc.le (valueNonneg_237 μ hμ x al _ _).2; linarith
-  unfold arithmeticOrder_8 at hc hAlgebraMapNeZero
+  unfold arithmeticOrder_8 at hc argumentInProof_405
   split_ifs with hE
   · have hcu := filterBound_9 μ hμ x al hE.2
     unfold arithmeticOrder_8 at hcu
-    have differentiableOnEqExp := Real.log_le_log hc (hcu.trans hE.1)
-    rw [hδ, Real.log_exp] at differentiableOnEqExp
+    have argumentInProof_397 := Real.log_le_log hc (hcu.trans hE.1)
+    rw [hδ, Real.log_exp] at argumentInProof_397
     nlinarith
   · nlinarith
 
@@ -244,10 +244,10 @@ private theorem suppBound_9 :
   rcases (hμ.1 a).eq_or_lt with h0 | h0
   · rw [← h0]; simp
   have hc := valuePos_148 μ hμ x al ha h0
-  have hAlgebraMapNeZero : 0 ≤ -Real.log (arithmeticOrder_8 μ x al (x a) (al a)) := by
+  have argumentInProof_405 : 0 ≤ -Real.log (arithmeticOrder_8 μ x al (x a) (al a)) := by
     have := Real.log_nonpos hc.le (valueNonneg_237 μ hμ x al _ _).2; linarith
   have hcmImpl := filterBound_10 μ x al ha
-  unfold arithmeticOrder_8 at hc hAlgebraMapNeZero hcmImpl
+  unfold arithmeticOrder_8 at hc argumentInProof_405 hcmImpl
   split_ifs with hF
   · nlinarith
   · have hu1 : filterInProof_10 μ x al (al a) < 1 := by linarith

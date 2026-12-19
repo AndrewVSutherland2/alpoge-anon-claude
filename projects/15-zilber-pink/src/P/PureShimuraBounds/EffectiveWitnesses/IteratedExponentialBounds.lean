@@ -1,7 +1,7 @@
 import P.PureShimuraBounds.EffectiveWitnesses.IntermediateFieldCondition
 import P.SiegelModularVarieties.PureShimuraAssembly.OneMvPowerSeries
 import P.PureShimuraBounds.EffectiveWitnesses.TwoPosLtTwoPowSelf
-import P.PureShimuraBounds.PolydiscPointCounting.RowCoordinates2
+import P.PureShimuraBounds.PolydiscPointCounting.OfNatCast
 
 set_option autoImplicit false
 noncomputable section
@@ -23,7 +23,7 @@ theorem pNeNatDegree_3 {R : ℕ} {z : ℂ} (h : IsAlgebraicSubringCondition R z)
   rw [eq_intCast, map_intCast, Complex.norm_intCast]
   have : |(P.coeff i : ℝ)| ≤ R := by exact_mod_cast c i
   linarith [Real.add_one_le_exp (R : ℝ)]
-theorem hAuxBnd {R : ℕ} (b : ContainsSpecialLinearImpl R) : R + 1 ≤ 2 ^ R ^ 3 ∧ 2 ^ R ^ 3 ≤ 2 ^ R ^ 7 ∧ 4 * 2 ^ R ^ 7 ≤ A 1 R :=
+theorem hAuxBnd {R : ℕ} (b : IsLarge R) : R + 1 ≤ 2 ^ R ^ 3 ∧ 2 ^ R ^ 3 ≤ 2 ^ R ^ 7 ∧ 4 * 2 ^ R ^ 7 ≤ A 1 R :=
   ⟨(addLePow_51 b).1, (addLePow_51 b).2.1, (addLePow_51 b).2.2.trans (PureShimuraBounds.N.factorialBound R)⟩
 theorem mulLeAdd_39 (k R : ℕ) : 2 * A k R ≤ A (k + 1) R := ((symDistinct _).trans (PureShimuraBounds.N.factorialBound _)).trans_eq (Function.iterate_succ_apply' _ k R).symm
 theorem monotoneInProof_52 (R : ℕ) : Monotone (A · R) := monotone_nat_of_le_succ fun k => (Nat.le_mul_of_pos_left _ two_pos).trans (mulLeAdd_39 k R)
@@ -51,7 +51,7 @@ theorem aevalIff_2 : SubmoduleMatrixCondition_4 := fun σ τ _ _ R x z X b c h h
         ((k _ ((Finsupp.degree_single _ _).trans_lt l.2)).matrixAckMembership h le_rfl))
     ((ev _).trans e)) (isIntegralEqAdd h ?_)
   omega
-theorem mvPowerSeriesDegree (pts : FamIsAlgClosedCondition) : MvPowerSeriesDegreeCondition := fun D C s K N g R fd b c smImpl d J ⟨n, υ, _, primrecGtEncode, _, _, efImpl, pr⟩ _ l X x ψ W h _ f hf i ν e => by
+theorem mvPowerSeriesDegree (argumentInProof_498 : FamIsAlgClosedCondition) : MvPowerSeriesDegreeCondition := fun D C s K N g R fd b c smImpl d J ⟨n, υ, _, primrecGtEncode, _, _, efImpl, pr⟩ _ l X x ψ W h _ f hf i ν e => by
   have b' : 65536 ≤ R := b
   obtain ⟨r1, r2, addBound⟩ := hAuxBnd b
   have := lIdentity b
@@ -63,9 +63,9 @@ theorem mvPowerSeriesDegree (pts : FamIsAlgClosedCondition) : MvPowerSeriesDegre
     s.hH.2.1 ▸ (smImpl.2 i a b).trans (by omega)⟩ ((Nat.factorial_le_pow _).trans (sq2Impl b (smImpl.1.trans R.le_succ) (smImpl.1.trans R.le_succ)))
     (sq2Impl b (by omega) (by omega)) (sq2Impl b le_rfl (by have := primrecGtEncode.1; rw [Fintype.card_fin] at this; omega)) smImpl.1 (by omega) (fun _ => id) pr f
     (fun i => .subringLinearMap h (aevalIff_2 _ _ (A 4 R) _ _ X (show 65536 ≤ _ by omega) (by rw [Fintype.card_fin]; omega) h (fun j => (congrArg (TrdegGeneralTypeCondition X) (f.pt.1 _)).mp (hf j 0 (by simp)))
-      (pts D C s K N g R fd b c smImpl n υ primrecGtEncode efImpl x) i) (Function.iterate_add_apply _ 1 4 R).ge)
+      (argumentInProof_498 D C s K N g R fd b c smImpl n υ primrecGtEncode efImpl x) i) (Function.iterate_add_apply _ 1 4 R).ge)
     (fun j ν l => .subringLinearMap (b := 1) h ((pow_one X).symm ▸ hf j ν (by omega)) (by omega)) i ν (by omega)).matrixAckMembership h (by omega)
-theorem sumEqZero_11 (s : submoduleInProof_7) (d R : ℕ) (b : ContainsSpecialLinearImpl R) (smImpl : MatrixDerivationCondition s.s.L R) (X : ℝ) (W : MatrixMvPolynomialCondition s.s.N (MvPowerSeries (Fin d) ℂ)) (h : 2 ≤ X)
+theorem sumEqZero_11 (s : submoduleInProof_7) (d R : ℕ) (b : IsLarge R) (smImpl : Small s.s.L R) (X : ℝ) (W : MatrixMvPolynomialCondition s.s.N (MvPowerSeries (Fin d) ℂ)) (h : 2 ≤ X)
     (u : ∀ i (ν : _ →₀ ℕ), ν.degree ≤ 3 → TrdegGeneralTypeCondition X ((W i).coeff ν)) : (∀ i j, TrdegGeneralTypeCondition (X ^ A 1 R) (M₁ W i j)) ∧ ∀ i j, TrdegGeneralTypeCondition (X ^ A 1 R) (M₂ W i j) := by
   have b' : 65536 ≤ R := b
   obtain ⟨r1, r2, addBound⟩ := hAuxBnd b

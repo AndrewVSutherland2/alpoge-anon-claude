@@ -36,7 +36,7 @@ theorem submoduleSystemRel_6 : SubmoduleSystemRelSubRelMapData_2 (submoduleSyste
   rel_add hCB hBA := by
     rw [rel, rel, rel, A.M.rel_add (iffSubmoduleIff.2 hCB) (iffSubmoduleIff.2 hBA), ENNReal.add_div]
   rel_map t S T := by
-    rw [rel, rel, subtypeSubmoduleIdentityEq_5, subtypeSubmoduleIdentityEq, comapSubmoduleIdentity_21, A.M.rel_map]
+    rw [rel, rel, subtypeSubmoduleIdentityEq_5, subtypeSubmoduleIdentityEq, comapIdentity_21, A.M.rel_map]
 
 def submoduleSystemRel_7 : MeasuredSubmoduleSystem.{0} L := MeasuredSubmoduleSystem.subringLinearMap (submoduleSystem_9 b A) (rel b A) (submoduleSystemRel_6 b A)
 

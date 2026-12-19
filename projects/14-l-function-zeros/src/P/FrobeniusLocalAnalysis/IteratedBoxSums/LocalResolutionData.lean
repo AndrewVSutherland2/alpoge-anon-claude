@@ -15,7 +15,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMet
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 open Classical in
-theorem localResolutionData_7 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ (F : E.LocalLogConditionRLeTopLeData) (j : ℕ),
+theorem localResolutionData_7 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ (F : E.LocalLogConditionRLeTopLeData) (j : ℕ),
     E.NeZeroSubmoduleCondition F.m' F.r (E.Z ^ k)⁻¹ (F.e j) := by
   intro k
   obtain ⟨c, hc⟩ := LocalResolutionData.localResolutionDataSubring hH k

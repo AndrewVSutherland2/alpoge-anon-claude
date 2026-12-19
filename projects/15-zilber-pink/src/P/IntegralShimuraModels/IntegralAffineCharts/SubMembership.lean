@@ -52,16 +52,16 @@ theorem subMembership (valuationBound_5 : IntermediateFieldIsAlgClosed) (dec : M
   obtain ⟨-, d2, d3⟩ := dec p v.V hp.out v.lt
   obtain ⟨h, e1, e2⟩ := P.etaleLam M lv isRelPrimeBind j
   generalize hB : W.S j ⊔ W.B v.V.toSubring M (W.i j) = B at *
-  have fromBlocksIdentity : B ≤ W.subringInProof M := hB ▸ sup_le (A.subringBound_2 lv.2) inf_le_left
+  have argumentInProof_473 : B ≤ W.subringInProof M := hB ▸ sup_le (A.subringBound_2 lv.2) inf_le_left
   let G : Subgroup ((ℂ ≃+* ℂ) × (B ≃+* B)) :=
     { carrier := {g | commuteInProof v.V g.1 ∧ intermediateFieldMatrix C g.1 M ∧ ∀ b : B, W.numberFieldHeight g.1 M 1 b (g.2 b)}
       mul_mem' := fun u w => ⟨w.1.trans u.1, w.2.1.trans u.2.1 lv, fun b =>
-        A.aInProof_3 lv w.2.1 u.2.1 (fromBlocksIdentity (Subtype.prop _)) (w.2.2 b) (u.2.2 _)⟩
-      one_mem' := ⟨fun _ _ => Iff.rfl, .reflImpl, fun b => A.reflInProof_3 lv.1 (fromBlocksIdentity b.2)⟩
+        A.aInProof_3 lv w.2.1 u.2.1 (argumentInProof_473 (Subtype.prop _)) (w.2.2 b) (u.2.2 _)⟩
+      one_mem' := ⟨fun _ _ => Iff.rfl, .reflImpl, fun b => A.reflInProof_3 lv.1 (argumentInProof_473 b.2)⟩
       inv_mem' := fun {g} u => ⟨u.1.symm, u.2.1.symm lv, fun b =>
-        A.derivationInProof_5 (P.aevalEqU u.1) lv u.2.1 (fromBlocksIdentity b.2) (by simpa using u.2.2 (g.2.symm b))⟩ }
+        A.derivationInProof_5 (P.aevalEqU u.1) lv u.2.1 (argumentInProof_473 b.2) (by simpa using u.2.2 (g.2.symm b))⟩ }
   have un : ∀ g ∈ G, ∀ (b : B) a, W.numberFieldHeight g.1 M 1 b a → (g.2 b).1 = a := fun g u b a w =>
-    let ⟨_, _, _, k⟩ := A.subringIff_21 (P.aevalEqU u.1) lv u.2.1; ((k _ (fromBlocksIdentity b.2) _).1 (u.2.2 b)).symm.trans ((k _ (fromBlocksIdentity b.2) _).1 w)
+    let ⟨_, _, _, k⟩ := A.subringIff_21 (P.aevalEqU u.1) lv u.2.1; ((k _ (argumentInProof_473 b.2) _).1 (u.2.2 b)).symm.trans ((k _ (argumentInProof_473 b.2) _).1 w)
   have ex : ∀ σ, commuteInProof v.V σ → intermediateFieldMatrix C σ M → ∃ Ψ, (σ, Ψ) ∈ G := fun σ d m => by
     obtain ⟨_, Ψ, c, k⟩ := A.subringIff_21 (P.aevalEqU d) lv m
     have f := fun a => A.aIdentity_50 (a := a) (j := j) c (P.aevalEqU d)
@@ -70,7 +70,7 @@ theorem subMembership (valuationBound_5 : IntermediateFieldIsAlgClosed) (dec : M
           fun a m => hB.le (aMembership_28 (w a m)))
     exact ⟨Ψ.restrict B B fun a => ⟨@st Ψ f (fun _ => (c.B d lv).2) a, fun m => Ψ.symm_apply_apply a ▸ st Ψ.symm
       (fun a m => Ψ.symm_apply_eq.2 (f a m).symm) (fun a m => (c.B d lv).1 ((Ψ.apply_symm_apply a).symm ▸ m)) m⟩,
-      d, m, fun b => (k _ (fromBlocksIdentity b.2) _).2 rfl⟩
+      d, m, fun b => (k _ (argumentInProof_473 b.2) _).2 rfl⟩
   have auxTerm : ∀ σ, subalgebraInProof v.V σ → intermediateFieldMatrix C σ M := fun σ i => let ⟨y, y', u, a, b, _⟩ := P.valuationLtOne_6 σ M i lv isRelPrimeBind; ⟨y, y', u, a, b⟩
   obtain ⟨S, le, etaleLam, sp, fx⟩ := valuationBound_5 p v.V W.F _ B h _ _ G (E.subtype (· ∈ B)) hp.out v.lt (A.etaleLam j).1 e1 e2
     (fun σ i => ex σ (d2 σ i).1 (auxTerm σ i)) (fun g u => ⟨u.1, fun b => ⟨fun m => Subtype.ext (un g u b _ (m.elim (A.actAIdentity (P.aevalEqU u.1) lv)
@@ -88,26 +88,26 @@ theorem subMembership (valuationBound_5 : IntermediateFieldIsAlgClosed) (dec : M
           B ≤ (((Ideal.Quotient.mk I).comp g.2.toRingHom).eqLocus (Ideal.Quotient.mk I)).map B.subtype) b.2
         exact (Subtype.ext e : x = b) ▸ Ideal.Quotient.eq.1 m,
       fun c c' e w => un g u b _ (w ▸ (Subtype.ext e : c' = sNeMass g.1 c) ▸ A.algebraMapInProof_51 c)⟩⟩)
-    fun b => (A.idealMembership_2 M lv _ (fromBlocksIdentity b.2)).imp fun _ k g u w => Subtype.ext (un g u b _ (k _ w).2)
+    fun b => (A.idealMembership_2 M lv _ (argumentInProof_473 b.2)).imp fun _ k g u w => Subtype.ext (un g u b _ (k _ w).2)
   have constantCoeffEqAdd : S ≤ B := le_sup_left.trans sp.le
   have ez := ((mvPolynomialEval_4 _ _ _ (A.etaleLam j).1).2.2.2.1 S (inclusion le)).1.2 etaleLam
   obtain ⟨t, ht⟩ := (mvPolynomialEval_4 _ _ _ ez).2.1.out
   obtain ⟨k, hk⟩ := (inferInstance : Module.Finite ℚ K).fg_top
-  choose o ho using fun a : S => A.idealMembership_2 M lv _ (fromBlocksIdentity (constantCoeffEqAdd a.2))
+  choose o ho using fun a : S => A.idealMembership_2 M lv _ (argumentInProof_473 (constantCoeffEqAdd a.2))
   let G₁ : Subgroup (ℂ ≃+* ℂ) :=
     { carrier := {σ | submoduleMatrix_2 K σ ∧ intermediateFieldMatrix C σ M ∧ ∀ a ∈ S, W.numberFieldHeight σ M 1 a a}
       mul_mem' := fun u w => ⟨w.1.trans u.1, w.2.1.trans u.2.1 lv, fun b m =>
-        A.aInProof_3 lv w.2.1 u.2.1 (fromBlocksIdentity (constantCoeffEqAdd m)) (w.2.2 b m) (u.2.2 b m)⟩
-      one_mem' := ⟨fun _ _ => rfl, .reflImpl, fun b m => A.reflInProof_3 lv.1 (fromBlocksIdentity (constantCoeffEqAdd m))⟩
-      inv_mem' := fun u => ⟨u.1.symm, u.2.1.symm lv, fun b m => A.derivationInProof_5 u.1 lv u.2.1 (fromBlocksIdentity (constantCoeffEqAdd m)) (u.2.2 b m)⟩ }
+        A.aInProof_3 lv w.2.1 u.2.1 (argumentInProof_473 (constantCoeffEqAdd m)) (w.2.2 b m) (u.2.2 b m)⟩
+      one_mem' := ⟨fun _ _ => rfl, .reflImpl, fun b m => A.reflInProof_3 lv.1 (argumentInProof_473 (constantCoeffEqAdd m))⟩
+      inv_mem' := fun u => ⟨u.1.symm, u.2.1.symm lv, fun b m => A.derivationInProof_5 u.1 lv u.2.1 (argumentInProof_473 (constantCoeffEqAdd m)) (u.2.2 b m)⟩ }
   obtain ⟨a, avImpl, ha⟩ := existsAlgebraicNumbers_7 v.V G₁ ((insert 1 t).biUnion o ∪ k.image fun x : K =>
       ⟨x, mem_algebraicClosure_iff.2 ((Algebra.IsAlgebraic.isAlgebraic x).algHom K.val)⟩) fun σ u => by
     have f : submoduleMatrix_2 K σ := fun x m => DFunLike.congr_fun (LinearMap.ext_on hk (f := (σ.toRingHom.toRatAlgHom.comp K.val).toLinearMap)
       (g := K.val.toLinearMap) fun x m => u _ (Finset.mem_union_right _ (Finset.mem_image_of_mem _ m))) ⟨x, m⟩
     have w := fun b m => ho b σ fun c r => u c (Finset.mem_union_left _ (Finset.mem_biUnion.2 ⟨b, m, r⟩))
     obtain ⟨T, hT⟩ := A.subringIff_24 f lv
-    exact ⟨f, (w 1 (Finset.mem_insert_self _ _)).1, fun b m => (hT b (fromBlocksIdentity (constantCoeffEqAdd m))).1 (Algebra.adjoin_le
-      (S := subalgebraOfSubring (T.comap S.subtype)) (fun x r => (hT _ (fromBlocksIdentity (constantCoeffEqAdd x.2))).2 (w x (Finset.mem_insert_of_mem r)).2)
+    exact ⟨f, (w 1 (Finset.mem_insert_self _ _)).1, fun b m => (hT b (argumentInProof_473 (constantCoeffEqAdd m))).1 (Algebra.adjoin_le
+      (S := subalgebraOfSubring (T.comap S.subtype)) (fun x r => (hT _ (argumentInProof_473 (constantCoeffEqAdd x.2))).2 (w x (Finset.mem_insert_of_mem r)).2)
         (ht.ge (trivial : (⟨b, m⟩ : S) ∈ ⊤)))⟩
   have dg : ∀ σ, commuteInProof v.V σ → intermediateFieldMatrix C σ M → σ ∈ G₁ := fun σ d m => ⟨P.aevalEqU d, m, fun b r => by
     obtain ⟨Ψ, u⟩ := ex σ d m
@@ -117,7 +117,7 @@ theorem subMembership (valuationBound_5 : IntermediateFieldIsAlgClosed) (dec : M
   have rangeLeStar : S ⊔ coeffEqSupport W.F O ≤ B := (sup_le_sup_left (algebraicNumbersAlgebraMapLe fun x m => (powBoundInProof m).1) _).trans sp.le
   have gi : ∀ σ ∈ G₁, ∀ b ∈ S ⊔ coeffEqSupport W.F O, W.numberFieldHeight σ M 1 b b := fun σ u b m => by
     obtain ⟨T, hT⟩ := A.subringIff_24 u.1 lv
-    refine (hT b (fromBlocksIdentity (rangeLeStar m))).1 (sup_le (fun x r => (hT x (fromBlocksIdentity (constantCoeffEqAdd r))).2 (u.2.2 x r)) (powLeAdd_2 fun c r => (hT _ (subringBound_10 (supportedMembership r))).2 ?_) m)
+    refine (hT b (argumentInProof_473 (rangeLeStar m))).1 (sup_le (fun x r => (hT x (argumentInProof_473 (constantCoeffEqAdd r))).2 (u.2.2 x r)) (powLeAdd_2 fun c r => (hT _ (subringBound_10 (supportedMembership r))).2 ?_) m)
     simpa only [(Subtype.ext (cl (σ.toRingHom.eqLocusField (.id ℂ)) ((ha σ).1 u) _ r) : sNeMass σ c = c)] using A.algebraMapInProof_51 (σ := σ) (M := M) c
   have fs : ∀ σ, W.submonoidAbsoluteValue (S ⊔ coeffEqSupport W.F O) σ → σ ∈ G₁ := fun σ u => (ha σ).2 (u a (aMembership_28 (supportedMembership (oneBound _ (Finset.mem_singleton_self _)))))
   exact ⟨S ⊔ coeffEqSupport W.F O, ⟨le.trans le_sup_left, RingHom.Etale.stableUnderComposition _ _ etaleLam (inclusionLeEtale mvPolynomialEval_4 ez oneMemPow (cl AlgebraicNumbersImpl.toSubfield a.2)),

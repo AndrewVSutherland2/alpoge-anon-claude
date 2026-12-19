@@ -76,7 +76,7 @@ theorem existsRangeBoundRange (d : ℕ) (T : ℕ → ℕ) (C : ℕ → ℕ → �
   ⟨_, fun k hk _ hn => (rangeBound_3 (C k) hn.le).trans
     (rangeBound_3 (fun k => ((List.range (T k + 1)).map (C k)).sum) hk)⟩
 
-theorem existsBound_2 (h : valuationInProof) (mvPolynomialInProof_4 : NumberFieldMatrixCondition_5 g N c) (N₀ : N ≠ 0) (hN : Even N) (d : ℕ) :
+theorem existsBound_2 (h : valuationInProof) (argumentInProof_490 : NumberFieldMatrixCondition_5 g N c) (N₀ : N ≠ 0) (hN : Even N) (d : ℕ) :
     ∃ c, NumberFieldFinrankCondition_179 g N d c 1 := by
   obtain ⟨e, C, h⟩ := h
   obtain ⟨S, hS⟩ := existsRangeBoundRange d (fun _ => bound e (denseInProof_8 g N (denseInProof_10 g N + 1))) fun k n => C n k
@@ -86,7 +86,7 @@ theorem existsBound_2 (h : valuationInProof) (mvPolynomialInProof_4 : NumberFiel
   have specCommRingCat_9 := k.valueNonneg_3
   have H₀ := logHeight_nonneg (o.y 0)
   have := (o.eqOrNeEvalGt hN N₀ le_rfl).logHeightBound_16 (τ := S * (1 + Real.log |(discr L : ℝ)|))
-    (fun n σ ν B _ _ _ _ _ _ β ρ a b => h n σ ν B β ρ a b L) (fun n hn => by gcongr; exact hS _ hd n hn) mvPolynomialInProof_4 o.pNeEval
+    (fun n σ ν B _ _ _ _ _ _ β ρ a b => h n σ ν B β ρ a b L) (fun n hn => by gcongr; exact hS _ hd n hn) argumentInProof_490 o.pNeEval
     N₀ hN (fun j => o.addSubgroupInProof_4 j) (by positivity) (k.logHeightBound_22 N₀ hN hd) (o.matrixIdentityEqOne_2 ▸ o.addSubgroupInProof_4 0)
   have d₁ : (finrank ℚ L : ℝ) ≤ d := Nat.cast_le.2 hd
   rw [hm] at this
@@ -97,7 +97,7 @@ theorem existsBound_2 (h : valuationInProof) (mvPolynomialInProof_4 : NumberFiel
     show (0 : ℝ) ≤ K * m ^ 2 * (1 + D) + (K + 1) * (c + 4 ^ g + 1) * d * (η + D) + S * η + (4 ^ g + 1) * d by
       positivity]
 
-theorem existsBound (h : PderivCondition) (mvPolynomialInProof_4 : NumberFieldMatrixCondition_5 g N c) (N₀ : N ≠ 0) (hN : Even N) (d : ℕ) :
+theorem existsBound (h : PderivCondition) (argumentInProof_490 : NumberFieldMatrixCondition_5 g N c) (N₀ : N ≠ 0) (hN : Even N) (d : ℕ) :
     ∃ c, NumberFieldFinrankCondition_179 g N d c 0 := by
   choose e C h using h
   obtain ⟨A, hA⟩ := finrankLeLog_7 d
@@ -115,7 +115,7 @@ theorem existsBound (h : PderivCondition) (mvPolynomialInProof_4 : NumberFieldMa
     exact ⟨_, mul_ne_zero infinitePlaceInProof ((map_ne_zero o.i).2 u₀), q.trans (by ext; simp [q', mul_assoc])⟩
   have := (o.eqOrNeEvalGt hN N₀ (hW _ hF 0 one_pos)).logHeightBound_16
     (fun n σ ν B _ _ _ _ _ _ β ρ a b => h _ n σ ν B β ρ a b F rfl)
-    (fun n hn => add_le_add metricStrictBound (Nat.cast_le.2 (hS _ hF n hn))) mvPolynomialInProof_4 o.pNeEval N₀ hN rep (by positivity)
+    (fun n hn => add_le_add metricStrictBound (Nat.cast_le.2 (hS _ hF n hn))) argumentInProof_490 o.pNeEval N₀ hN rep (by positivity)
     (fun j => (hx j).2.1.trans (low j)) (o.matrixIdentityEqOne_2 ▸ rep ⟨0, Nat.succ_pos _⟩)
   have up := mul_le_mul_of_nonneg_left (hx ⟨0, Nat.succ_pos _⟩).2.2 (Nat.cast_nonneg (α := ℝ) r)
   have d₁ : (finrank ℚ F : ℝ) ≤ d := Nat.cast_le.2 hF

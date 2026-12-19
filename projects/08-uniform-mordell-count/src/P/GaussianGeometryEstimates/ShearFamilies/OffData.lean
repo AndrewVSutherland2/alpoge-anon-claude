@@ -50,11 +50,11 @@ theorem mulSubSumSubDistrib : ArithmeticCondition_65 := by
 theorem offData (hoff : SubmoduleCondition_14) : SubmoduleSupportMonomialCondition := by
   intro A σ _ _ Z α γ y ρ k H N π' F d n S s hy hs
   have off : F.E.subalgebraMvPolynomial (atTopElim s) := hoff F s hs
-  have dEqAdd : F.E.sumR = k * ρ := by
+  have argumentInProof_457 : F.E.sumR = k * ρ := by
     simp only [BinaryForms.Data.sumR, F.range, Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul]
   refine ⟨ArithmeticGaussianGeometry.imageSubset F.E.toData F.E.fin (atTopElim s), ?_, ?_, ?_⟩
   · have h := IsCoprimePadicValIntTheory.onePointInfty F.E off
-    rw [dEqAdd] at h
+    rw [argumentInProof_457] at h
     exact h
   · show (F.E.ringHomBound (atTopElim s)).firstMoment = k * y.firstMoment
     rw [IsCoprimePadicValIntTheory.sumIdentity_3 F.E off]
@@ -66,7 +66,7 @@ theorem offData (hoff : SubmoduleCondition_14) : SubmoduleSupportMonomialConditi
     have e : ∀ v, d.D (F.E.z v) = d.D y := fun v => by
       rw [F.lab v]
       exact d.actNatAbsEq (F.g v) hy
-    simp only [e, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, dEqAdd, F.diteEqLeftConstEq] at h
+    simp only [e, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, argumentInProof_457, F.diteEqLeftConstEq] at h
     show d.D (F.E.ringHomBound (atTopElim s)) ≤ _
     unfold BaseRedAlgebraMapOnFunData.supportLeUniv
     push_cast at h ⊢

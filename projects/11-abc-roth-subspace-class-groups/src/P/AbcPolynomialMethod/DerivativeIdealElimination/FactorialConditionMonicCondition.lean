@@ -96,12 +96,12 @@ def FactorialConditionMonicCondition_2 : Prop := PrimeIsAlgClosedCondition_9 →
 theorem detRem (dep : PolynomialMvPolynomialCondition_7) (inlEqMvPolynomial : FamAlgebraicIndependentCondition) (rem : MvPolynomialSupportCondition) (wt : MvPolynomialPolynomialCondition_4)
     (dvd : MvPolynomialSupportedCondition) (two : MvPolynomialIrreducibleCondition) (mon : ArithmeticCondition_50) (det : ArithmeticCondition_25) (red : DepConditionLiouvilleCondition)
     (traceEqSum : ArithmeticCondition_63) (aevalEqPolynomial : PrimeSupportedCondition) (supportedInProof_4 : PrimeMvPolynomialCondition_13) (pow : ArithmeticCondition_67) (supportedInProof_3 : PrimeIdealCondition)
-    (ext : IsDomainMvPolynomialCondition) (arithmeticCondition_169 : ArithmeticCondition_96) (mulIdentity_16 : PrimeIsAlgClosedCondition_4) (arithmeticCondition_173 : ArithmeticCondition_87) (evalGt : ArithmeticCondition_84)
+    (ext : IsDomainMvPolynomialCondition) (arithmeticCondition_169 : ArithmeticCondition_96) (mulIdentity_16 : PrimeIsAlgClosedCondition_4) (arithmeticCondition_173 : ArithmeticCondition_87) (argumentInProof_465 : ArithmeticCondition_84)
     (low : PrimeCharPCondition_26) (mvPolynomialInProof_15 : PrimeCharPCondition_64) (algebraMapIdentity_3 : PrimeSupportCondition) (g₁ : FactorialConditionCondition_2) (valuationLtOne : FactorialConditionMonicCondition_4) (gMemAdjoin : FactorialConditionMonicCondition)
     (polynomialEqMvPolynomial : FactorialConditionMonicCondition_5) (el : FactorialConditionMonicCondition_2) :
     PrimeIsAlgClosedCondition arithmeticExplicitInequalities ∧ MvPolynomialCertIsHomogeneousData :=
   have hp := pow (det rem wt dvd (mon dep inlEqMvPolynomial)) supportedInProof_4
-  have hz := evalGt hp (arithmeticCondition_173 aevalEqPolynomial dvd two ext hp supportedInProof_3 (arithmeticCondition_169 ext) mulIdentity_16)
+  have hz := argumentInProof_465 hp (arithmeticCondition_173 aevalEqPolynomial dvd two ext hp supportedInProof_3 (arithmeticCondition_169 ext) mulIdentity_16)
   have he := el (polynomialEqMvPolynomial hz (traceEqSum (red dep inlEqMvPolynomial)) low)
   ⟨gMemAdjoin (valuationLtOne algebraMapIdentity_3 (g₁ hz supportedInProof_3 mvPolynomialInProof_15)), he⟩
 

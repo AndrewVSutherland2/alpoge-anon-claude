@@ -24,14 +24,14 @@ theorem evalIdentityEqZero (L : SubBoundedLatticeHomData M hM) (s : K) : L.evalI
 theorem valueEqZero_279 (L : SubBoundedLatticeHomData M hM) : L.stepSub_2 0 = 0 := by simpa using L.mulIdentity_109 0 0
 
 theorem stepConditionNeStepSub (hR : 0 ≤ R) (hu : ∀ l, StepCondition (u l) R ∧ L.stepSub_2 (u l) ≠ ∞ ∧ (L.stepSub_2 (u l)).toReal ≤ D) (k : ℕ) :
-    StepCondition (succBoxMem u k) (k * R) ∧ L.stepSub_2 (succBoxMem u k) ≠ ∞ ∧ (L.stepSub_2 (succBoxMem u k)).toReal ≤ k * D := by
+    StepCondition (partialBoxSum u k) (k * R) ∧ L.stepSub_2 (partialBoxSum u k) ≠ ∞ ∧ (L.stepSub_2 (partialBoxSum u k)).toReal ≤ k * D := by
   induction k with
-  | zero => simpa [succBoxMem, valueEqZero_279] using negNonposTransLt
+  | zero => simpa [partialBoxSum, valueEqZero_279] using negNonposTransLt
   | succ k ih =>
     have hValueEqZero_15 : 0 ≤ k * R := by positivity
     have dg := toRealDistinct (R := k * R + R) (ih.1.mono (by linarith)) ((hu k).1.mono (by linarith)) ih.2.1
       (hu k).2.1
-    rw [succBoxMem, Nat.cast_succ, add_one_mul, add_one_mul]
+    rw [partialBoxSum, Nat.cast_succ, add_one_mul, add_one_mul]
     exact ⟨ih.1.box (hu k).1, dg.1, dg.2.trans (add_le_add ih.2.2 (hu k).2.2)⟩
 
 variable {ι : Type} [Fintype ι] [Nonempty ι] {ν : ι → K} {π ε : ℝ}
@@ -39,24 +39,24 @@ variable {ι : Type} [Fintype ι] [Nonempty ι] {ν : ι → K} {π ε : ℝ}
 theorem distLeMul_55 (hν : UnivFilterCondition ν π) (hπ : 0 ≤ π) (hR : 0 ≤ R)
     (hu : ∀ l, StepCondition (u l) R ∧ L.stepSub_2 (u l) ≠ ∞ ∧ (L.stepSub_2 (u l)).toReal ≤ D) {N : ℕ} (hε₀ : 0 ≤ ε)
     (hε : 4 * π * N ^ 2 * R * D ≤ ε ^ 2) {k : ℕ} (hk : k ≤ N) :
-    mulExpect (fun i => dist (L.evalIdentity_14 (ν i) (succBoxMem u k)) (succBoxMem (fun l => L.evalIdentity_14 (ν i) (u l)) k)) ≤ k * ε := by
+    mulExpect (fun i => dist (L.evalIdentity_14 (ν i) (partialBoxSum u k)) (partialBoxSum (fun l => L.evalIdentity_14 (ν i) (u l)) k)) ≤ k * ε := by
   induction k with
-  | zero => simp [succBoxMem, evalIdentityEqZero, mulExpect]
+  | zero => simp [partialBoxSum, evalIdentityEqZero, mulExpect]
   | succ k ih =>
     have hkN : (k : ℝ) + 1 ≤ N := by exact_mod_cast hk
     have hD : 0 ≤ D := ENNReal.toReal_nonneg.trans (hu 0).2.2
     obtain ⟨range, fin, dg⟩ := stepConditionNeStepSub hR hu k
     have step := distBound_147 (R := N * R) (ε := ε) hν (by positivity) (range.mono (by gcongr; linarith))
       ((hu k).1.mono (le_mul_of_one_le_left hR (by linarith [k.cast_nonneg (α := ℝ)]))) fin (hu k).2.1 hε₀ <| by
-        have : (L.stepSub_2 (succBoxMem u k)).toReal + (L.stepSub_2 (u k)).toReal ≤ N * D := by nlinarith [(hu k).2.2]
+        have : (L.stepSub_2 (partialBoxSum u k)).toReal + (L.stepSub_2 (u k)).toReal ≤ N * D := by nlinarith [(hu k).2.2]
         calc _ ≤ 2 * (π * (2 * (N * R) * (N * D))) := by gcongr
           _ = 4 * π * N ^ 2 * R * D := by ring
           _ ≤ ε ^ 2 := hε
     refine ((sqrtLeSqrtExpectLeExpectLe (fun _ => dist_nonneg) fun i => ?_).trans (addBound_235 _ _)).trans
       ((add_le_add step (ih (by omega))).trans_eq (by push_cast; ring))
-    refine (dist_triangle _ (L.evalIdentity_14 (ν i) (succBoxMem u k) ⊞₂ L.evalIdentity_14 (ν i) (u k)) _).trans (add_le_add le_rfl ?_)
-    simpa [succBoxMem] using distBound (L.evalIdentity_14 (ν i) (succBoxMem u k)) (L.evalIdentity_14 (ν i) (u k))
-      (succBoxMem (fun l => L.evalIdentity_14 (ν i) (u l)) k) (L.evalIdentity_14 (ν i) (u k))
+    refine (dist_triangle _ (L.evalIdentity_14 (ν i) (partialBoxSum u k) ⊞₂ L.evalIdentity_14 (ν i) (u k)) _).trans (add_le_add le_rfl ?_)
+    simpa [partialBoxSum] using distBound (L.evalIdentity_14 (ν i) (partialBoxSum u k)) (L.evalIdentity_14 (ν i) (u k))
+      (partialBoxSum (fun l => L.evalIdentity_14 (ν i) (u l)) k) (L.evalIdentity_14 (ν i) (u k))
 
 theorem stepSubDistinct_2 (hν : UnivFilterCondition ν π) (hπ : 0 ≤ π) (hR : 0 ≤ R)
     (hu : ∀ l, StepCondition (u l) R ∧ L.stepSub_2 (u l) ≠ ∞ ∧ (L.stepSub_2 (u l)).toReal ≤ D) {N : ℕ} (hN : 0 < N) (hε₀ : 0 ≤ ε)
@@ -84,10 +84,10 @@ theorem subEqApp (L : SubBoundedLatticeHomData W.M W.mass) (g : mixedRenamingGro
 variable [W.IsDense] {Γ Δ : Type} {E : MixedSampleSpace → Γ} {Z : MixedSampleSpace → Δ}
 
 omit [Infinite K] in
-theorem distLePow_45 {arithmeticRoth : ℕ → MixedSampleSpace → Γ} {g : ℕ → mixedRenamingGroup} (h : SubmoduleKeepLocDisjointUnionRight Z arithmeticRoth g) (hi : Indep (arithmeticRoth 0) Z) {x z : W.M.F}
-    (hN : IsPolarToInvariants x) (hx : IsFixedByStabilizer (arithmeticRoth 0) x) (hz : IsFixedByStabilizer Z z) {N : ℕ} (hN₀ : 0 < N) :
+theorem distLePow_45 {argumentInProof_131 : ℕ → MixedSampleSpace → Γ} {g : ℕ → mixedRenamingGroup} (h : SubmoduleKeepLocDisjointUnionRight Z argumentInProof_131 g) (hi : Indep (argumentInProof_131 0) Z) {x z : W.M.F}
+    (hN : IsPolarToInvariants x) (hx : IsFixedByStabilizer (argumentInProof_131 0) x) (hz : IsFixedByStabilizer Z z) {N : ℕ} (hN₀ : 0 < N) :
     dist (spanToList (fun l => g l • (x ⊞₂ z)) N) z ^ 2 ≤ radius (x ⊞₂ z) ^ 2 / N := by
-  have fix : IsFixedByStabilizer (pairVariables Z (arithmeticRoth 0)) (x ⊞₂ z) :=
+  have fix : IsFixedByStabilizer (pairVariables Z (argumentInProof_131 0)) (x ⊞₂ z) :=
     submoduleMatrixGt (hx.mono fun _ _ e => congrArg Prod.snd e) (hz.mono fun _ _ e => congrArg Prod.fst e)
   have mean := (distLeTendsto h fix).1 N hN₀
   rwa [projectionToBaseCongrMatrixEq hi (fun _ _ e => e) hN hx hz, vIdentity_5 hz] at mean
@@ -99,7 +99,7 @@ theorem finitePlaceEqFinrank [Fintype Γ] (L : SubBoundedLatticeHomData W.M W.ma
     (hN : 0 < N) (hInfinitePlaceNonneg : 0 ≤ κ) (hκ : (A + τ) ^ 2 / N ≤ κ ^ 2) (hε₀ : 0 ≤ ε)
     (hε : 4 * π * N ^ 2 * R * (L.stepSub_2 ξ).toReal ≤ ε ^ 2) : ∃ ζ, L.stepSub_2 ζ ≠ ∞ ∧
       L.subalgebraEnd_2 ν ϑ z ζ ≤ L.subalgebraEnd_2 ν ϑ (fun i => pointSubmodule i ⊞₂ z i) ξ + A * (τ + κ + ε) + (τ + κ + ε) ^ 2 / 2 := by
-  obtain ⟨arithmeticRoth, g, rfl, hArithmeticRothAddGt⟩ := addGt_11 hE hi
+  obtain ⟨argumentInProof_131, g, rfl, argumentInProof_225⟩ := addGt_11 hE hi
   choose Ψ ev dg range _ using fun l => subEqApp L (g l)
   obtain ⟨fin, hFinFib, fib⟩ := stepSubDistinct_2 (u := fun l => Ψ l ξ) hν hπ hR (fun l => ⟨range l ξ R hξ,
     ne_top_of_le_ne_top h.1 (dg l ξ), ENNReal.toReal_mono h.1 (dg l ξ)⟩) hN hε₀ hε
@@ -112,7 +112,7 @@ theorem finitePlaceEqFinrank [Fintype Γ] (L : SubBoundedLatticeHomData W.M W.ma
       (add_le_add_right (add_le_add_right fib _) _)
     have long : radius (x i ⊞₂ z i) ≤ A + τ := by linarith [distBound_65 (x i ⊞₂ z i) (pointSubmodule i ⊞₂ z i), hDistBoundIdentity i, hA i]
     have onePointInfinite : dist (spanToList (fun l => g l • (x i ⊞₂ z i)) N) (z i) ≤ κ := by
-      refine (abs_le_of_sq_le_sq' ((distLePow_45 hArithmeticRothAddGt hi (hx i).1 (hx i).2.1 (hz i) hN).trans (le_trans ?_ hκ)) hInfinitePlaceNonneg).2
+      refine (abs_le_of_sq_le_sq' ((distLePow_45 argumentInProof_225 hi (hx i).1 (hx i).2.1 (hz i) hN).trans (le_trans ?_ hκ)) hInfinitePlaceNonneg).2
       gcongr
       exact valueNonneg _
     have prodEqCard : dist (spanToList (fun l => g l • (x i ⊞₂ z i)) N) (spanToList (fun l => L.evalIdentity_14 (ν i) (Ψ l ξ)) N) ≤

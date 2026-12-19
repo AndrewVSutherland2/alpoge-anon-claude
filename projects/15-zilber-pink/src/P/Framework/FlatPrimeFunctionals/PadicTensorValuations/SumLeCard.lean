@@ -15,14 +15,14 @@ theorem updateEqCard_4 (q : Q) (f : (Q → A) → ℝ) :
     (fun p => f p.1) fun _ => rfl
   simpa [Fintype.sum_prod_type, mul_sum, Function.Involutive.toPerm] using h
 
-theorem sumLeCard_9 (subMembership : Q → ℕ) (P : Q → (Q → A) → ℝ) {c : ℝ} (hc : 0 ≤ c)
+theorem sumLeCard_9 (argumentInProof_508 : Q → ℕ) (P : Q → (Q → A) → ℝ) {c : ℝ} (hc : 0 ≤ c)
     (h0 : ∀ q z, 0 ≤ P q z)
-    (hDepPos_3 : ∀ q q' z a, q' ≠ q → subMembership q ≤ subMembership q' → P q (Function.update z q' a) = P q z)
+    (hDepPos_3 : ∀ q q' z a, q' ≠ q → argumentInProof_508 q ≤ argumentInProof_508 q' → P q (Function.update z q' a) = P q z)
     (hsum : ∀ q z, ∑ a, P q (Function.update z q a) ≤ c) :
     ∑ z, ∏ q, P q z ≤ c ^ Fintype.card Q := by
   have key (s : Finset Q) :
       (Fintype.card A : ℝ) ^ #s * ∑ z, ∏ q ∈ s, P q z ≤ c ^ #s * Fintype.card (Q → A) := by
-    refine Finset.induction_on_max_value subMembership s (by simp) fun a s ha hmax ih => ?_
+    refine Finset.induction_on_max_value argumentInProof_508 s (by simp) fun a s ha hmax ih => ?_
     have hinv (z : Q → A) (b : A) : ∏ q ∈ s, P q (Function.update z a b) = ∏ q ∈ s, P q z :=
       prod_congr rfl fun q hq => hDepPos_3 q a z b (by rintro rfl; exact ha hq) (hmax q hq)
     have hA : (Fintype.card A : ℝ) * ∑ z, ∏ q ∈ insert a s, P q z ≤ c * ∑ z, ∏ q ∈ s, P q z := by

@@ -1,6 +1,6 @@
 module
 public import P.ResidueConePoints.ProfileLinks.SpanUniv
-public import P.ResidueConePoints.ProfileLinks.ConeToNNReal
+public import P.ResidueConePoints.ProfileLinks.AffineProfileNsmul
 public import P.WittLinearExtension.TeichmullerFibres.AddIdentity
 public import P.ResidueConePoints.GaloisConjugateShifts.AevalIdentityEqUniv
 public import P.ResidueConePoints.ProfileLinks.MatrixConditionSpanUniv
@@ -115,14 +115,14 @@ private theorem spanUnivGtCast (S : PrimePowerFiltrationSystem D) {e : MixedSamp
       simp only [aevalIdentity_6, Matrix.mulVec, dotProduct, matrixInProof_53, map_mul, map_pow, map_natCast, map_intCast]
 
 private def coneInProof_39 (p r : ℕ) (ω c : ℝ → ℝ≥0) : FinSignTypeAttributeData r :=
-  fun i m => ZeroFreeHalfPlane.aevalEqRange p (artinLSeries_21 r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 ω) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 c) i m)
+  fun i m => ZeroFreeHalfPlane.aevalEqRange p (affineProfileNsmul r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 ω) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 c) i m)
 
 private theorem spanUnivLeCone_2 (S : PrimePowerFiltrationSystem D) (hW : ZeroFreeHalfPlane.IooCondition) {e : MixedSampleSpace → Fin (r + 1) → ZMod p}
     (he : IsUniformLocal e) {Δ : Type} {Z' : MixedSampleSpace → Δ} (indepInProof_43 : Indep e Z') (N : Finset (OnePoint (ZMod p)))
     (ω c : OnePoint (ZMod p) → ℝ → ℝ≥0) (hω : ∀ v, IsBoundedWeight p (ω v)) (hc : ∀ v, IsBoundedWeight p (c v))
     (ℓ : OnePoint (ZMod p) → SpecAlgebraicClosureCarrier) (hℓ : ∀ v, (ℓ v).idealInclusion p = v) {y : OnePoint (ZMod p) → W.M.F}
     (hy : ∀ v ∈ N, IsFixedByStabilizer Z' (y v)) (s : OnePoint (ZMod p)) :
-    radius (fibZMod p N (fun v => spanUniv_26 D (artinLSeries_45 r (ω v) (c v)) e (ℓ v) ⊞₂ y v) s) ^ 2 ≤
+    radius (fibZMod p N (fun v => spanUniv_26 D (affineWeight r (ω v) (c v)) e (ℓ v) ⊞₂ y v) s) ^ 2 ≤
       coneToNNReal p r N (fun v => ZeroFreeHalfPlane.Cone.coneInProof_2 1 (ω v)) (fun v => ZeroFreeHalfPlane.Cone.coneInProof_2 1 (c v)) 0 +
         radius (fibZMod p N y s) ^ 2 := by
   set Z : MixedSampleSpace → Fin (r + 1) → ZMod (p ^ 1) := fun ω α => ((e ω α).cast : ZMod (p ^ 1)) with spaceInProof_38
@@ -136,7 +136,7 @@ private theorem spanUnivLeCone_2 (S : PrimePowerFiltrationSystem D) (hW : ZeroFr
     obtain ⟨hmcImpl, Bc, hBc⟩ := hc v
     refine ⟨fun m => ?_, ⟨r * yInProof_6 + Bc, fun m μ => ?_⟩, fun m μ => ?_, fun m hm => ?_⟩
     · refine Measurable.indicator ?_ hIooIdentity
-      unfold artinLSeries_21 ZeroFreeHalfPlane.Cone.coneInProof_2
+      unfold affineProfileNsmul ZeroFreeHalfPlane.Cone.coneInProof_2
       split_ifs
       · exact (hCone_25.const_smul _).add hmcImpl
       · exact (measurable_const.const_smul _).add measurable_const
@@ -148,7 +148,7 @@ private theorem spanUnivLeCone_2 (S : PrimePowerFiltrationSystem D) (hW : ZeroFr
           exact ⟨h.1.le, h.2⟩
         have h1 : ω v μ ≤ yInProof_6 := hPowEqLeTrans_55 ⟨μ, hμ, rfl⟩
         have h2 : c v μ ≤ Bc := hBc ⟨μ, hμ, rfl⟩
-        unfold artinLSeries_21 ZeroFreeHalfPlane.Cone.coneInProof_2
+        unfold affineProfileNsmul ZeroFreeHalfPlane.Cone.coneInProof_2
         split_ifs
         · rw [Pi.add_apply, Pi.smul_apply, nsmul_eq_mul]
           have hri : ((r - (i : ℕ) : ℕ) : ℝ≥0) ≤ r := by exact_mod_cast Nat.sub_le r i
@@ -156,12 +156,12 @@ private theorem spanUnivLeCone_2 (S : PrimePowerFiltrationSystem D) (hW : ZeroFr
         · simp
       · rw [Set.indicator_of_notMem h]
         positivity
-    · unfold coneInProof_39 ZeroFreeHalfPlane.aevalEqRange artinLSeries_21 ZeroFreeHalfPlane.Cone.coneInProof_2
+    · unfold coneInProof_39 ZeroFreeHalfPlane.aevalEqRange affineProfileNsmul ZeroFreeHalfPlane.Cone.coneInProof_2
       simp
-    · unfold coneInProof_39 ZeroFreeHalfPlane.aevalEqRange artinLSeries_21 ZeroFreeHalfPlane.Cone.coneInProof_2
+    · unfold coneInProof_39 ZeroFreeHalfPlane.aevalEqRange affineProfileNsmul ZeroFreeHalfPlane.Cone.coneInProof_2
       have : ¬ m < 1 := by omega
       simp [this]
-  have finiteIndexInProof_17 : ∀ v, coneRev S 1 (artinLSeries_21 r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (ω v)) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (c v))) Z (ℓ v) =
+  have finiteIndexInProof_17 : ∀ v, coneRev S 1 (affineProfileNsmul r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (ω v)) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (c v))) Z (ℓ v) =
       coneRev S 1 (coneInProof_39 p r (ω v) (c v)) Z (ℓ v) := by
     intro v
     cases ℓ v with
@@ -175,12 +175,12 @@ private theorem spanUnivLeCone_2 (S : PrimePowerFiltrationSystem D) (hW : ZeroFr
       congr 1
       funext α
       exact (spanRangeIdentity_15 S 1 _ _).symm
-  have hAddBound_23 : ∀ v, spanUniv_26 D (artinLSeries_45 r (ω v) (c v)) e (ℓ v) =
+  have hAddBound_23 : ∀ v, spanUniv_26 D (affineWeight r (ω v) (c v)) e (ℓ v) =
       spanUniv_26 D (fun i => coneInProof_39 p r (ω v) (c v) i 0) e (ℓ v) := by
     intro v
-    have mulLeAdd : ∀ i, coneInProof_39 p r (ω v) (c v) i 0 = ZeroFreeHalfPlane.aevalEqRange p (artinLSeries_45 r (ω v) (c v) i) := by
+    have mulLeAdd : ∀ i, coneInProof_39 p r (ω v) (c v) i 0 = ZeroFreeHalfPlane.aevalEqRange p (affineWeight r (ω v) (c v) i) := by
       intro i
-      simp [coneInProof_39, artinLSeries_21, artinLSeries_45, ZeroFreeHalfPlane.Cone.coneInProof_2]
+      simp [coneInProof_39, affineProfileNsmul, affineWeight, ZeroFreeHalfPlane.Cone.coneInProof_2]
     cases ℓ v with
     | none => simp only [spanUniv_26, mulLeAdd, indicatorEq]
     | some u => simp only [spanUniv_26, mulLeAdd, indicatorEq]
@@ -226,7 +226,7 @@ theorem spanUnivLeCone (hW : ZeroFreeHalfPlane.IooCondition) (S : PrimePowerFilt
     (ω c : OnePoint (ZMod p) → ℝ → ℝ≥0) (hω : ∀ v, IsBoundedWeight p (ω v)) (hc : ∀ v, IsBoundedWeight p (c v))
     (ℓ : OnePoint (ZMod p) → SpecAlgebraicClosureCarrier) (hℓ : ∀ v, (ℓ v).idealInclusion p = v) {y : OnePoint (ZMod p) → W.M.F}
     (hy : ∀ v ∈ N, IsFixedByStabilizer Z' (y v)) (s : OnePoint (ZMod p)) :
-    radius (fibZMod p N (fun v => spanUniv_26 D (artinLSeries_45 r (ω v) (c v)) e (ℓ v) ⊞₂ y v) s) ^ 2 ≤
+    radius (fibZMod p N (fun v => spanUniv_26 D (affineWeight r (ω v) (c v)) e (ℓ v) ⊞₂ y v) s) ^ 2 ≤
       coneToNNReal p r N (fun v => ZeroFreeHalfPlane.Cone.coneInProof_2 1 (ω v)) (fun v => ZeroFreeHalfPlane.Cone.coneInProof_2 1 (c v)) 0 +
         radius (fibZMod p N y s) ^ 2 :=
   spanUnivLeCone_2 S hW he indepInProof_43 N ω c hω hc ℓ hℓ hy s

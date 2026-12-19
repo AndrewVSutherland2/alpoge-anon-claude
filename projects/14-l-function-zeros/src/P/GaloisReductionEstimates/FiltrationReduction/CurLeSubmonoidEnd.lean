@@ -15,16 +15,16 @@ noncomputable section
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.LoLeZpowOfNatTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.LoLeZpowOfNatTheory
 
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 variable {w : PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {c : ℕ} {σ₀ : Type} [Fintype σ₀] [DecidableEq σ₀]
   {carrierInProof_13 carrierInProof_14 : Type} [Fintype carrierInProof_13] [DecidableEq carrierInProof_13] [Fintype carrierInProof_14] [DecidableEq carrierInProof_14] {N : ℕ} [NeZero N]
-  {AlgebraicNumbersImpl : σ₀ ⊕ Unit → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)] {C : Type} [Fintype C] [DecidableEq C]
-  {p : valuationSubringInProof L} (D : NeZeroAlgebraicNumbersCurData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl C p)
+  {argumentInProof_130 : σ₀ ⊕ Unit → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)] {C : Type} [Fintype C] [DecidableEq C]
+  {p : valuationSubringInProof L} (D : NeZeroAlgebraicNumbersCurData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N argumentInProof_130 C p)
 
 theorem curLeSubmonoidEnd {Or : ℝ}
     (hOr : ∀ q, 2 * matrixInProof_92 sc g ≤ q → (w.res p).ValuationLamCondition D.cur.D.saturatedFiltration OnePoint.infty q ≤ Or)
@@ -41,8 +41,8 @@ theorem curLeSubmonoidEnd {Or : ℝ}
   have hLogEqBy_2 : D.lo ≤ g.β * sc.T ^ 2 := D.lo_le.trans D.lamBound_5
   have hCur : 0 ≤ Or :=
     ((w.res p).valueNonneg_38 D.cur.D.saturatedFiltration OnePoint.infty (2 * matrixInProof_92 sc g)).trans (hOr _ le_rfl)
-  have hcard : (Fintype.card (expIdentity w.D (AlgebraicNumbersImpl (.inr ()))) : ℝ) ≤ Real.exp (2 * sc.T) := by
-    have hQ : (0 : ℝ) < AlgebraicNumbersImpl (.inr ()) := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne _)
+  have hcard : (Fintype.card (expIdentity w.D (argumentInProof_130 (.inr ()))) : ℝ) ≤ Real.exp (2 * sc.T) := by
+    have hQ : (0 : ℝ) < argumentInProof_130 (.inr ()) := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne _)
     have hs := (D.divisorsImage.hPowLeAlgebraicNumbers (.inr ())).2
     rw [Fintype.card_fun, ZMod.card, Nat.cast_pow, ← Real.exp_log hQ, ← Real.exp_nat_mul]
     exact Real.exp_le_exp.2 (by linarith)
@@ -50,14 +50,14 @@ theorem curLeSubmonoidEnd {Or : ℝ}
       (sc.T ^ 901)⁻¹ := by
     rw [ExportDependsOnTheory.valueEqZero_26 (fun o h => h rfl)]
     positivity
-  obtain ⟨y, hy, hdy, hSphereMembership⟩ := D.cur.hTLePow D.lo hOneLeLo hLogEqBy_2 (expIdentity w.D (AlgebraicNumbersImpl (.inr ()))) hcard D.Y
+  obtain ⟨y, hy, hdy, hSphereMembership⟩ := D.cur.hTLePow D.lo hOneLeLo hLogEqBy_2 (expIdentity w.D (argumentInProof_130 (.inr ()))) hcard D.Y
     (D.divisorsImage.noneInProof _) (fun x => lieLeNorm (w.linearIndependentMemSubmodule 1) x) hpr ∅ (by simp) (by simp)
   rw [HfMeasHuIntTheory.divisorsImageIdentity D D.lo hLoNonneg_2.le le_rfl] at hSphereMembership
   let g₀ : Matrix (Fin 2) (Fin 2) (𝓞 L) := !![0, 1; -1, 0]
   have hg₀ : g₀.det = 1 := by simp [g₀, Matrix.det_fin_two_of]
   have hgx : g₀.map p.1.ι = toZeroMatrix (OnePoint.infty : OnePoint (AlgebraicClosureZMod p.1.P)) := by
     ext i j; fin_cases i <;> fin_cases j <;> simp [g₀, toZeroMatrix]
-  have constantHImpl : toF (𝔽 := L) g₀ = toZeroMatrix (OnePoint.infty : OnePoint L) := by
+  have argumentInProof_140 : toF (𝔽 := L) g₀ = toZeroMatrix (OnePoint.infty : OnePoint L) := by
     ext i j; fin_cases i <;> fin_cases j <;> simp [g₀, toZeroMatrix]
   have hw : dist (D.lo.toNNReal • D.repEqZero D.Y) ((w.res p).resInProof y) ≤ 3 := by
     have hF : D.repEqZero D.Y = (w.res p).resInProof (entropyFiltration w.W D.Y) :=
@@ -66,7 +66,7 @@ theorem curLeSubmonoidEnd {Or : ℝ}
     exact ((w.res p).distBound_9 _ _).trans (by rw [dist_comm]; exact hdy)
   have elimNode := DepSubalgebraEndDegreeDepData.toFLeSubmonoidEnd_2 (Z := w.res p) D.cur.D.saturatedFiltration D.cur.k D.divisorsImage.matrixInProof_19.toNNReal hg₀ hgx hy hw
     (le_refl (2 * matrixInProof_92 sc g)) (hOr _ le_rfl)
-  rw [constantHImpl] at elimNode
+  rw [argumentInProof_140] at elimNode
   have hAddBound_20 : 6 * radius ((w.res p).submonoidEndHaveIPrime D.cur.D.saturatedFiltration) ≤ 2 * D.cur.err := by
     rw [(w.res p).submonoidEndOnePointEq D.cur.D.saturatedFiltration (p := ((0 : L), (1 : L))) (by simp)]
     linarith [D.cur.cardBound_7]
@@ -131,4 +131,4 @@ theorem curLeSubmonoidEnd {Or : ℝ}
   rw [e4] at hcc
   linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.LoLeZpowOfNatTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.LoLeZpowOfNatTheory

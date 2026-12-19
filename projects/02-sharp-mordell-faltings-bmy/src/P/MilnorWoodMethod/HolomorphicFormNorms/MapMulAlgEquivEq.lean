@@ -2,7 +2,7 @@ import P.PointedCurveHeights.CurvesDiscsAndForms.NotInPrime
 
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms
 
 variable {R : Type} [CommRing R]
 
@@ -22,4 +22,4 @@ theorem aMembership_4 (A : Subalgebra R R⸨X⸩) (a : R) {y : R⸨X⸩} (hy : y
 theorem mapMulAlgEquivEq (Φ : R⸨X⸩ ≃ₐ[R] R⸨X⸩) (a : R) (y : R⸨X⸩) : Φ (a • y) = a • Φ y := by
   rw [algebraMapIdentity_7, algebraMapIdentity_7, map_mul, AlgEquiv.commutes]
 
-end Arithmetic.MilnorWood.GenusImpl
+end Arithmetic.MilnorWood.PointedCurveNormalForms

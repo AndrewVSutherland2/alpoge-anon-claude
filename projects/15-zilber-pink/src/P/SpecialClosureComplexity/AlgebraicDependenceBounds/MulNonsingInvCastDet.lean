@@ -53,7 +53,7 @@ structure valuationSubringTotalDegree (α : Matrix (Fin D'.n) (Fin D.n) ℚ) (α
 variable {α : Matrix (Fin D'.n) (Fin D.n) ℚ} {α' : Matrix (Fin D.n) (Fin D'.n) ℚ} {q : ℕ}
 theorem valuationSubringTotalDegree.symm (h : valuationSubringTotalDegree D D' α α' q) : valuationSubringTotalDegree D' D α' α q :=
   ⟨h.hom.symm, h.inv.symm, let ⟨a, a', A, A', e, e', f⟩ := h.den; ⟨a', a, A', A, e', e, f.trans (mul_comm _ _)⟩⟩
-theorem existsDetNatAbs_3 (h : D.subsemiringDep D' α) {N : ℕ} (d : ∀ i k, (α i k).den ∣ N) : ∃ α', valuationSubringTotalDegree D D' α α' (N ^ 2 * (isKillingDistinct D.L ℤ).det.natAbs) := by
+theorem existsDetNatAbs_3 (h : D.subsemiringDep D' α) {N : ℕ} (d : ∀ i k, (α i k).den ∣ N) : ∃ α', valuationSubringTotalDegree D D' α α' (N ^ 2 * (killingMatrix D.L ℤ).det.natAbs) := by
   have sj := (bijectiveSubsetMatrix h).2
   obtain ⟨n, L, y₀, p⟩ := D
   obtain ⟨n', L', subtypeInProof_4, p'⟩ := D'
@@ -65,7 +65,7 @@ theorem existsDetNatAbs_3 (h : D.subsemiringDep D' α) {N : ℕ} (d : ∀ i k, (
   have i' := nonsing_inv_mul α u
   have a : ∀ x, ad L' ℚ (α *ᵥ x) = α * ad L ℚ x * α⁻¹ := fun x => by
     rw [show α * ad L ℚ x = ad L' ℚ (α *ᵥ x) * α from h.1 x, mul_assoc, i, mul_one]
-  have k : αᵀ * (isKillingDistinct L' ℚ * α) = isKillingDistinct L ℚ := mvPolynomialIdentity_4 fun u v => by
+  have k : αᵀ * (killingMatrix L' ℚ * α) = killingMatrix L ℚ := mvPolynomialIdentity_4 fun u v => by
     rw [← mulVec_mulVec, ← mulVec_mulVec, dotProduct_mulVec, vecMul_transpose, traceIdentity, traceIdentity, a, a, mul_assoc α, mul_assoc α,
       trace_mul_comm]
     simp only [mul_assoc, i', mul_one]
@@ -73,8 +73,8 @@ theorem existsDetNatAbs_3 (h : D.subsemiringDep D' α) {N : ℕ} (d : ∀ i k, (
   choose A hA using fun i k => show ∃ z : ℤ, (z : ℚ) = N * α i k from let ⟨t, e⟩ := d i k
     ⟨(α i k).num * t, by rw [e, Nat.cast_mul, mul_right_comm, Rat.den_mul_eq_num, Int.cast_mul, Int.cast_natCast]⟩
   have eA : c (of A) = (N : ℚ) • α := Matrix.ext hA
-  obtain ⟨s, hs⟩ : (isKillingDistinct L ℤ).det ∣ (isKillingDistinct L ℤ).det.natAbs := Int.dvd_natAbs.2 dvd_rfl
-  refine ⟨α⁻¹, ⟨h, fun x => ?_, fun x hx => ?_⟩, ⟨i, i'⟩, N, N * (isKillingDistinct L ℤ).det.natAbs, _, s • ((isKillingDistinct L ℤ).adjugate * ((of A)ᵀ * isKillingDistinct L' ℤ)),
+  obtain ⟨s, hs⟩ : (killingMatrix L ℤ).det ∣ (killingMatrix L ℤ).det.natAbs := Int.dvd_natAbs.2 dvd_rfl
+  refine ⟨α⁻¹, ⟨h, fun x => ?_, fun x hx => ?_⟩, ⟨i, i'⟩, N, N * (killingMatrix L ℤ).det.natAbs, _, s • ((killingMatrix L ℤ).adjugate * ((of A)ᵀ * killingMatrix L' ℤ)),
     eA, ?_, by rw [sq, mul_assoc]⟩
   · have := a (α⁻¹ *ᵥ x)
     rw [mulVec_mulVec, i, one_mulVec] at this
@@ -82,11 +82,11 @@ theorem existsDetNatAbs_3 (h : D.subsemiringDep D' α) {N : ℕ} (d : ∀ i k, (
     rw [this, ← mul_assoc, ← mul_assoc, i', one_mul]
   · obtain ⟨y, hy, rfl⟩ := sj hx
     exact Set.mem_of_eq_of_mem ((aevalIffIdentity α⁻¹ α y).symm.trans (by rw [i', aevalIffEqY_2])) hy
-  have k1Impl : αᵀ * c (isKillingDistinct L' ℤ) = c (isKillingDistinct L ℤ) * α⁻¹ := by
-    rw [show c (isKillingDistinct L ℤ) = αᵀ * (c (isKillingDistinct L' ℤ) * α) from k.symm, mul_assoc, mul_assoc, i, mul_one]
-  show c (s • ((isKillingDistinct L ℤ).adjugate * ((of A)ᵀ * isKillingDistinct L' ℤ))) = ((N * (isKillingDistinct L ℤ).det.natAbs : ℕ) : ℚ) • α⁻¹
+  have k1Impl : αᵀ * c (killingMatrix L' ℤ) = c (killingMatrix L ℤ) * α⁻¹ := by
+    rw [show c (killingMatrix L ℤ) = αᵀ * (c (killingMatrix L' ℤ) * α) from k.symm, mul_assoc, mul_assoc, i, mul_one]
+  show c (s • ((killingMatrix L ℤ).adjugate * ((of A)ᵀ * killingMatrix L' ℤ))) = ((N * (killingMatrix L ℤ).det.natAbs : ℕ) : ℚ) • α⁻¹
   rw [matrixCastMulEq, completionIdentity_2, completionIdentity_2, show c (of A)ᵀ = (N : ℚ) • αᵀ from congrArg transpose eA, smul_mul_assoc, k1Impl, mul_smul_comm, ← mul_assoc, ← completionIdentity_2,
-    adjugate_mul, matrixCastMulEq, completionEqU_2, smul_mul_assoc, one_mul, Nat.cast_mul, ← Int.cast_natCast (isKillingDistinct L ℤ).det.natAbs, hs, Int.cast_mul]
+    adjugate_mul, matrixCastMulEq, completionEqU_2, smul_mul_assoc, one_mul, Nat.cast_mul, ← Int.cast_natCast (killingMatrix L ℤ).det.natAbs, hs, Int.cast_mul]
   module
 
 theorem move (fn : YUCondition) (b : valuationSubringTotalDegree D D' α α' q) {C : D.BaseBaseIsAlgebraicYData} (C' : D'.BaseBaseIsAlgebraicYData) {M L : ℕ} (p : 0 < M) (d : 3 ∣ M) (hLNonneg : 0 < L) (natDegreeBound : q * M ∣ L)

@@ -55,7 +55,7 @@ theorem sizedMonomial (δ j : ℕ) :
     split_ifs with h
     · omega
     · rfl
-  · have differentiableOnEqExp : 0 ≤ Real.log ((j : ℝ) + 1) := Real.log_nonneg (by linarith [(j.cast_nonneg : (0 : ℝ) ≤ j)])
+  · have argumentInProof_397 : 0 ≤ Real.log ((j : ℝ) + 1) := Real.log_nonneg (by linarith [(j.cast_nonneg : (0 : ℝ) ≤ j)])
     rw [monomialEqPow_4]
     split_ifs with h
     · have hk : i + δ * l ≤ δ * (2 * δ ^ 3 + 1) := by nlinarith [h.1, h.2]

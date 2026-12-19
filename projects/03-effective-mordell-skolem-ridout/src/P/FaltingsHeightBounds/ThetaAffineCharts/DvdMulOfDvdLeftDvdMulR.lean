@@ -1,5 +1,5 @@
 module
-public import P.FaltingsHeightBounds.ThetaAffineCharts.ArithmeticAbelianHeightsCondition2
+public import P.FaltingsHeightBounds.ThetaAffineCharts.ThetaEntireInZ
 
 @[expose] public section
 
@@ -35,7 +35,7 @@ private theorem aevalElimEqZero_2 {P : MvPolynomial (CharZeroDerivationRankGermD
   rw [← key, hP]
   rfl
 
-private theorem aevalElimNeZero (existsMemOfMeasureNeZeroOfAe : MatrixSiegelCondition_69) (hτ : SiegelImpl τ)
+private theorem aevalElimNeZero (existsMemOfMeasureNeZeroOfAe : ThetaNonrelationNeZeroAE) (hτ : SiegelImpl τ)
     (hρ : RingHomKerCondition L i τ M F ρ) {Q : MvPolynomial (CharZeroDerivationRankGermData g M) L} (hQ : ρ Q ≠ 0) :
     ∀ᵐ z, aevalElim_5 i τ Q z ≠ 0 := by
   have hQ' : Q ∉ idealMvPolynomial_3 L i τ M := by
@@ -43,7 +43,7 @@ private theorem aevalElimNeZero (existsMemOfMeasureNeZeroOfAe : MatrixSiegelCond
     exact hQ
   exact existsMemOfMeasureNeZeroOfAe g M τ hτ L i Q hQ'
 
-private theorem equivEqAevalElim_2 (existsMemOfMeasureNeZeroOfAe : MatrixSiegelCondition_69) (hτ : SiegelImpl τ)
+private theorem equivEqAevalElim_2 (existsMemOfMeasureNeZeroOfAe : ThetaNonrelationNeZeroAE) (hτ : SiegelImpl τ)
     (hρ : RingHomKerCondition L i τ M F ρ) {P Q : MvPolynomial (CharZeroDerivationRankGermData g M) L} (hQ : ρ Q ≠ 0) :
     ∀ᵐ z, mvPolynomialInProof_34 i τ (Equiv.refl _) (fun _ => 1) ρ (ρ P / ρ Q) z =
       aevalElim_5 i τ P z / aevalElim_5 i τ Q z := by
@@ -93,7 +93,7 @@ private theorem existsMvPolynomial_21 (hM : 0 < M) {x : F} (hx : x ∈ intermedi
     obtain ⟨R, S, hS, rfl⟩ := hy
     exact ⟨P * R, Q * S, by simp [hQ, hS], by rw [div_mul_div_comm]; simp⟩
 
-private theorem equivIdentity_58 (existsMemOfMeasureNeZeroOfAe : MatrixSiegelCondition_69) (hτ : SiegelImpl τ)
+private theorem equivIdentity_58 (existsMemOfMeasureNeZeroOfAe : ThetaNonrelationNeZeroAE) (hτ : SiegelImpl τ)
     (hρ : RingHomKerCondition L i τ M F ρ) {x y : F}
     (hx : ∃ P Q : MvPolynomial (CharZeroDerivationRankGermData g M) L, ρ Q ≠ 0 ∧ x = ρ P / ρ Q)
     (hy : ∃ P Q : MvPolynomial (CharZeroDerivationRankGermData g M) L, ρ Q ≠ 0 ∧ y = ρ P / ρ Q) :
@@ -111,7 +111,7 @@ private theorem equivIdentity_58 (existsMemOfMeasureNeZeroOfAe : MatrixSiegelCon
   simp only [aevalElim_5, eval₂_mul]
   rw [div_mul_div_comm]
 
-private theorem equivIdentity_34 (existsMemOfMeasureNeZeroOfAe : MatrixSiegelCondition_69) (hτ : SiegelImpl τ)
+private theorem equivIdentity_34 (existsMemOfMeasureNeZeroOfAe : ThetaNonrelationNeZeroAE) (hτ : SiegelImpl τ)
     (hρ : RingHomKerCondition L i τ M F ρ) {x y : F}
     (hx : ∃ P Q : MvPolynomial (CharZeroDerivationRankGermData g M) L, ρ Q ≠ 0 ∧ x = ρ P / ρ Q)
     (hy : ∃ P Q : MvPolynomial (CharZeroDerivationRankGermData g M) L, ρ Q ≠ 0 ∧ y = ρ P / ρ Q) :
@@ -130,7 +130,7 @@ private theorem equivIdentity_34 (existsMemOfMeasureNeZeroOfAe : MatrixSiegelCon
   simp only [aevalElim_5, eval₂_mul, eval₂_add]
   ring
 
-private theorem equivIdentity_31 (existsMemOfMeasureNeZeroOfAe : MatrixSiegelCondition_69) (hτ : SiegelImpl τ)
+private theorem equivIdentity_31 (existsMemOfMeasureNeZeroOfAe : ThetaNonrelationNeZeroAE) (hτ : SiegelImpl τ)
     (hρ : RingHomKerCondition L i τ M F ρ) (a : L) :
     ∀ᵐ z, mvPolynomialInProof_34 i τ (Equiv.refl _) (fun _ => 1) ρ (algebraMap L F a) z = i a := by
   have h : algebraMap L F a = ρ (C a) / ρ 1 := by simp
@@ -138,7 +138,7 @@ private theorem equivIdentity_31 (existsMemOfMeasureNeZeroOfAe : MatrixSiegelCon
   rw [h, hz]
   simp [aevalElim_5]
 
-private theorem analyticOnNhdAevalElim (hAn : MatrixSiegelCondition) (hτ : SiegelImpl τ)
+private theorem analyticOnNhdAevalElim (hAn : ThetaEntireInZ) (hτ : SiegelImpl τ)
     (P : MvPolynomial (CharZeroDerivationRankGermData g M) L) :
     AnalyticOnNhd ℂ (aevalElim_5 i τ P) Set.univ := by
   induction P using MvPolynomial.induction_on with
@@ -187,7 +187,7 @@ private theorem valueEqZero_1476 {ι : Type} (S : Finset ι)
       (fun z => by rw [← Finset.prod_insert (f := fun r => u r z) ha]; exact h z) z₀ hz₀)
     exact ⟨r, Finset.mem_insert_of_mem hr, hr0⟩
 
-private theorem equivEqR (hAn : MatrixSiegelCondition) (existsMemOfMeasureNeZeroOfAe : MatrixSiegelCondition_69)
+private theorem equivEqR (hAn : ThetaEntireInZ) (existsMemOfMeasureNeZeroOfAe : ThetaNonrelationNeZeroAE)
     (hτ : SiegelImpl τ) (hρ : RingHomKerCondition L i τ M F ρ) {x : F}
     (hx : ∃ P Q : MvPolynomial (CharZeroDerivationRankGermData g M) L, ρ Q ≠ 0 ∧ x = ρ P / ρ Q)
     (halg : IsAlgebraic L x) :
@@ -256,7 +256,7 @@ private theorem equivEqR (hAn : MatrixSiegelCondition) (existsMemOfMeasureNeZero
   rw [h1, div_eq_iff hz]
   linear_combination hr z
 
-private theorem algebraicClosureIdentity_11 (hAn : MatrixSiegelCondition) (existsMemOfMeasureNeZeroOfAe : MatrixSiegelCondition_69)
+private theorem algebraicClosureIdentity_11 (hAn : ThetaEntireInZ) (existsMemOfMeasureNeZeroOfAe : ThetaNonrelationNeZeroAE)
     (hτ : SiegelImpl τ) (hρ : RingHomKerCondition L i τ M F ρ) (hM : 0 < M) :
     ∃ ψ : algebraicClosure L (intermediateFieldInProof_4 hM ρ) →+* ℂ,
       (∀ x : algebraicClosure L (intermediateFieldInProof_4 hM ρ), ∀ᵐ z,
@@ -326,7 +326,7 @@ private theorem algebraMapEqZero_21 {C A : Type} [Field C] [CommRing A] [Algebra
   · show lift (Ideal.Quotient.mk m k) = 0
     rw [Ideal.Quotient.eq_zero_iff_mem.2 hk, map_zero]
 
-private theorem algebraMapEqZero_43 (hAn : MatrixSiegelCondition) (existsMemOfMeasureNeZeroOfAe : MatrixSiegelCondition_69)
+private theorem algebraMapEqZero_43 (hAn : ThetaEntireInZ) (existsMemOfMeasureNeZeroOfAe : ThetaNonrelationNeZeroAE)
     (hτ : SiegelImpl τ) (hρ : RingHomKerCondition L i τ M F ρ) (hM : 0 < M) (b : CharZeroDerivationRankGermData g M)
     (m : Ideal (coordBlowupChartRing hM ρ b)) [m.IsMaximal] :
     ∃ φ : coordBlowupChartRing hM ρ b →+* ℂ, (∀ a : L, φ (algebraMap L (coordBlowupChartRing hM ρ b) a) = i a) ∧
@@ -374,7 +374,7 @@ private theorem algebraMapEqZero_43 (hAn : MatrixSiegelCondition) (existsMemOfMe
   rw [hz]
   exact (hTensorProductLift _).symm
 
-private theorem continuousOnEqEquiv (hAn : MatrixSiegelCondition) (existsMemOfMeasureNeZeroOfAe : MatrixSiegelCondition_69)
+private theorem continuousOnEqEquiv (hAn : ThetaEntireInZ) (existsMemOfMeasureNeZeroOfAe : ThetaNonrelationNeZeroAE)
     (hτ : SiegelImpl τ) (hρ : RingHomKerCondition L i τ M F ρ) (hM : 0 < M) {b : CharZeroDerivationRankGermData g M}
     (φ : coordBlowupChartRing hM ρ b →+* ℂ)
     (coordBlowupChartRingIsAlgebraic : ∀ k : coordBlowupChartRing hM ρ b, IsAlgebraic L (k : intermediateFieldInProof_4 hM ρ) →
@@ -444,7 +444,7 @@ private theorem continuousOnEqEquiv (hAn : MatrixSiegelCondition) (existsMemOfMe
       rw [← h₁, ← h₂, ← h₃]
       rfl
 
-private theorem continuousOnDistinct_5 (hAn : MatrixSiegelCondition) (hτ : SiegelImpl τ)
+private theorem continuousOnDistinct_5 (hAn : ThetaEntireInZ) (hτ : SiegelImpl τ)
     (b : CharZeroDerivationRankGermData g M) (I : Fin g → CharZeroDerivationRankGermData g M) :
     ContinuousOn (fun z => (Matrix.of fun j k : Fin g =>
       fderiv ℂ (fun z => expInProof_2 M τ z (I j) / expInProof_2 M τ z b) z

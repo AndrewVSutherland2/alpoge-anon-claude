@@ -198,7 +198,7 @@ end ValuationConditionPointCondition
 theorem hcardHclos : ValuationConditionPointCondition := by
   intro G G' hJImpl g Ω C τ τ' ι _ _ _ _ _ _ _ _ u t w hcard hind hclos hsize
   classical
-  have hL : Lift G G' := ClosedConditionDimCondition.lift (i := 0) hJImpl
+  have hL : Lift G G' := JumpLift.lift (i := 0) hJImpl
   have hbig : ∀ b x, x ≤ (b + 2) ^ (b + 2) → x ≤ G' b := fun b x hx =>
     hL.le (i := 1) (hx.trans (hJImpl.1.2 b)) (by norm_num)
   obtain ⟨hAC, ht⟩ := ValuationConditionPointCondition.isAlgClosedInjective u t hind hclos

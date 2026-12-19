@@ -1,5 +1,5 @@
 import P.DiophantineApplications.PlaneOcticHeights.ExpInjWithZero
-import P.DiophantineApplications.PlaneOcticHeights.ArithmeticCondition
+import P.DiophantineApplications.PlaneOcticHeights.NondegeneratePowerSumHeightBound
 
 noncomputable section
 
@@ -30,7 +30,7 @@ theorem logHeightIdentity_7 (F : Type) [Field F] [NumberField F] (B : ℝ) :
   rw [logHeight₁_eq_logHeight, e]
   exact (logHeight_comp_le _ a).trans hB
 
-theorem conjIdentityIdentity_6 (F : Type) [Field F] [CharZero F] (hD : PrimeCharPCondition) (hC : (ellipticAffinePoints F).Finite)
+theorem conjIdentityIdentity_6 (F : Type) [Field F] [CharZero F] (hD : FiniteUnparametrized) (hC : (ellipticAffinePoints F).Finite)
     (j : Fin 3) :
     {a : Fin 4 → F | a 0 = 1 ∧ IsNondegenerateZeroSum a ∧ planeOctic (a ∘ pairSwap j) = 0}.Finite := by
   let φ : (Fin 4 → F) → Fin 4 → F := fun a => (-32 / a (pairSwap j 3)) • (a ∘ pairSwap j)
@@ -55,7 +55,7 @@ theorem conjIdentityIdentity_6 (F : Type) [Field F] [CharZero F] (hD : PrimeChar
     rw [← h0] at hi
     exact mul_left_cancel₀ hc hi
 
-theorem forward (hA : SevenFullHeightBound) (hD : PrimeCharPCondition) (F : Type) [Field F] [NumberField F]
+theorem forward (hA : SevenFullHeightBound) (hD : FiniteUnparametrized) (F : Type) [Field F] [NumberField F]
     (S : Set (HeightOneSpectrum (𝓞 F))) (hS : S.Finite)
     (h : {a : Fin 4 → F | a 0 = 1 ∧ IsNondegenerateZeroSum a ∧ IsSevenFullOutside S a}.Infinite) : (ellipticAffinePoints F).Infinite := by
   intro hC
@@ -326,7 +326,7 @@ theorem algebIdentity {F : Type} [Field F] [NumberField F] (x y : F) (hy : y ^ 2
       rw [e1, e3Impl]; intro h; apply h4
       linear_combination (4 * ((x ^ 2 + 3 + 2 * y) * (x ^ 2 + 3 - 2 * y) + (x - 1) ^ 4) +
         256) * hy + ((x ^ 2 + 3 - 2 * y) ^ 2 - 32) * h
-    have hAddNeZero_2 : octicParam (x, y) 0 + octicParam (x, y) 3 ≠ 0 := by
+    have argumentInProof_400 : octicParam (x, y) 0 + octicParam (x, y) 3 ≠ 0 := by
       rw [e0, e3Impl]; intro h; apply h4
       linear_combination (4 * ((x ^ 2 + 3 + 2 * y) * (x ^ 2 + 3 - 2 * y) + (x - 1) ^ 4) +
         256) * hy + ((x ^ 2 + 3 + 2 * y) ^ 2 - 32) * h
@@ -337,10 +337,10 @@ theorem algebIdentity {F : Type} [Field F] [NumberField F] (x y : F) (hy : y ^ 2
     fin_cases i <;> fin_cases j <;>
       first
       | exact absurd rfl hij
-      | exact h01Impl | exact h23 | exact hAddSubgroupBound | exact h13 | exact hAddNeZero_2 | exact h12
+      | exact h01Impl | exact h23 | exact hAddSubgroupBound | exact h13 | exact argumentInProof_400 | exact h12
       | exact (add_comm _ _).trans_ne h01Impl | exact (add_comm _ _).trans_ne h23
       | exact (add_comm _ _).trans_ne hAddSubgroupBound | exact (add_comm _ _).trans_ne h13
-      | exact (add_comm _ _).trans_ne hAddNeZero_2 | exact (add_comm _ _).trans_ne h12
+      | exact (add_comm _ _).trans_ne argumentInProof_400 | exact (add_comm _ _).trans_ne h12
   · obtain ⟨⟨a, ha⟩, ⟨b, hb⟩, ⟨c, hc⟩⟩ := valuationEqWithZero_9 v x y hy h2 hX hm hp
     fin_cases i
     · refine ⟨a, ?_⟩

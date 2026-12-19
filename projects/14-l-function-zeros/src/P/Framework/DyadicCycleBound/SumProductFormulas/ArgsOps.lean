@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.DyadicCycleBound.SumProductFormulas.ProductSubmodules2
+public import P.Framework.DyadicCycleBound.SumProductFormulas.Pi2
 public import P.Framework.DyadicCycleBound.SumProductFormulas.StarCastGtConditionMono
 import P.Framework.DyadicCycleBound.SumProductFormulas.SubmoduleGt
 
@@ -45,8 +45,8 @@ lemma elimIdentity_26 {J A T V : Type} [Zero T] [Zero V] {c : Option A ↪ T} (h
     rw [e2, e2, h]
 
 variable {matrixSubmoduleZMod_3 subInProof_46 : Type} [Fintype matrixSubmoduleZMod_3] [Fintype subInProof_46]
-def subringInProof_10 (morSubalgebraEndGt : matrixSubmoduleZMod_3 → CoeffConstantZeroCondition cardFactorial l a n → F) (totalDegreeIffEval : subInProof_46 → Fin n → F) (w : subInProof_46 → submoduleInProof_6 l) : submoduleInProof_3 :=
-  ∑ u : matrixSubmoduleZMod_3 × Fin a → submoduleInProof_6 l, adjoinEqTop (ElimZeroCondition (Sum.elim (fun j k => morSubalgebraEndGt j.1 (.inr (.inr (j.2, k)))) totalDegreeIffEval)
+def subringInProof_10 (morSubalgebraEndGt : matrixSubmoduleZMod_3 → CoeffConstantZeroCondition cardFactorial l a n → F) (argumentInProof_518 : subInProof_46 → Fin n → F) (w : subInProof_46 → submoduleInProof_6 l) : submoduleInProof_3 :=
+  ∑ u : matrixSubmoduleZMod_3 × Fin a → submoduleInProof_6 l, adjoinEqTop (ElimZeroCondition (Sum.elim (fun j k => morSubalgebraEndGt j.1 (.inr (.inr (j.2, k)))) argumentInProof_518)
       (Sum.elim u w)) *
     ∏ j, toExtInProof_2 e cd (fun k => morSubalgebraEndGt j (.inl k)) (fun k => morSubalgebraEndGt j (.inr (.inl k))) fun r => u (j, r)
 
@@ -57,11 +57,11 @@ private lemma submoduleGtToExt_2 [Val] {ι : Type} {s : ℕ} (h : ∀ k, submodu
     fun x =>
       toExtInProof_2 e cd (fun k => x (cardFactorial_24 k)) (fun k => x (sh k)) fun r p => x (u r p) := by
   have hCardIdentity_88 := submoduleInProof_4.submoduleCard_2 fun k => submoduleGt_33 cardFactorial_24 (cd k)
-  have args := submoduleInProof_4.productSubmodules fun r => submoduleGtAdd_2 (ι := ι ⊕ 𝓜.intermediateFieldInProof_6)
+  have args := submoduleInProof_4.pi fun r => submoduleGtAdd_2 (ι := ι ⊕ 𝓜.intermediateFieldInProof_6)
     (fun i => .inl (sh (r, i))) fun p => .inl (u r p)
   have ops := submoduleGtProd fun k => actOutMatrix _ _ _
     (fun z : (ι ⊕ 𝓜.intermediateFieldInProof_6) ⊕ Fin a × zMod l → F => z (.inl (.inr k))) (CompCondition.existsArithmeticAbelianHeights _)
-    (submoduleGt_5 (h k) fun residueEqZero : 𝓜.NumberFieldFinrankCondition_4 k × zMod l => .inr (e k residueEqZero.1, residueEqZero.2))
+    (submoduleGt_5 (h k) fun argumentInProof_503 : 𝓜.NumberFieldFinrankCondition_4 k × zMod l => .inr (e k argumentInProof_503.1, argumentInProof_503.2))
   refine (hCardIdentity_88.use (args.use ops)).mono (by simp) fun x => ?_
   simp only [toExtInProof_2]
   refine prod_congr rfl fun k _ => ?_
@@ -83,14 +83,14 @@ private lemma submoduleGtToExt [Val] {ι : Type} {s q : ℕ} (h : ∀ k, submodu
       (mulLePow_8 (mulLePow_8 (aLePow_7 le_rfl) (aLePow_6 (by omega))) (aLePow_6 (by omega))))))) (by omega)
 
 private lemma submoduleGtSubring [Val] {ι : Type} [Nonempty ι] {s σ q N : ℕ} (h : ∀ k, submoduleBinaryPolynomial s (𝓜.base k))
-    (morSubalgebraEndGt : matrixSubmoduleZMod_3 → CoeffConstantZeroCondition cardFactorial l a n → ι) (totalDegreeIffEval : subInProof_46 → Fin n → ι) (w : subInProof_46 → zMod l → ι) (hi : card matrixSubmoduleZMod_3 ≤ N)
+    (morSubalgebraEndGt : matrixSubmoduleZMod_3 → CoeffConstantZeroCondition cardFactorial l a n → ι) (argumentInProof_518 : subInProof_46 → Fin n → ι) (w : subInProof_46 → zMod l → ι) (hi : card matrixSubmoduleZMod_3 ≤ N)
     (ho : card subInProof_46 ≤ N) (hN : 1 ≤ N) (hσ : N * (a + 2) ≤ 2 ^ σ) (hσ' : σ + 1 ≤ q ^ 2)
     (h2 : card 𝓜.intermediateFieldInProof_6 + cardFactorial ≤ q) (h3 : a + 999 ≤ q) (h3Impl : 1000 ≤ q) (h4 : l ≤ q) (h5 : n ≤ 2 ^ l)
     (h6Impl : 2 ^ l ≤ s) : submoduleInProof_14 (N * (s * q ^ 50)) fun x =>
-      subringInProof_10 e cd (fun j k => x (morSubalgebraEndGt j k)) (fun j k => x (totalDegreeIffEval j k)) fun j k => x (w j k) := by
+      subringInProof_10 e cd (fun j k => x (morSubalgebraEndGt j k)) (fun j k => x (argumentInProof_518 j k)) fun j k => x (w j k) := by
   have cons := consMvPolynomial (ι ⊕ (matrixSubmoduleZMod_3 × Fin a) × zMod l) (Option (matrixSubmoduleZMod_3 × Fin a ⊕ subInProof_46)) (Fin n) (zMod l) σ
     (fun y j => j.elim 0 (Sum.elim (fun mvPolynomialInProof_22 k => y (.inl (morSubalgebraEndGt mvPolynomialInProof_22.1 (.inr (.inr (mvPolynomialInProof_22.2, k))))))
-      fun o k => y (.inl (totalDegreeIffEval o k))))
+      fun o k => y (.inl (argumentInProof_518 o k))))
     (fun y j => j.elim 0 (Sum.elim (fun mvPolynomialInProof_22 p => y (.inr (mvPolynomialInProof_22, p))) fun o p => y (.inl (w o p))))
     (by simp; nlinarith [Nat.mul_le_mul_right a hi])
     (by rintro (_ | (_ | _)) k <;> first | exact CompCondition.const 0 | exact CompCondition.existsArithmeticAbelianHeights _)
@@ -125,7 +125,7 @@ private lemma toExtIdentity_3 (hc : cd.Injective) (cardFactorial_24 sh u) :
 
 private lemma subringInProof_290 {lo hi : ℕ} (hc : cd.Injective) (h : ∀ k x, CoeffSupportCondition lo hi (𝓜.base k x))
     (morSubalgebraEndGt : matrixSubmoduleZMod_3 → CoeffConstantZeroCondition cardFactorial l a n → F)
-    (totalDegreeIffEval : subInProof_46 → Fin n → F) (w : subInProof_46 → submoduleInProof_6 l) : CoeffSupportCondition lo hi (subringInProof_10 e cd morSubalgebraEndGt totalDegreeIffEval w) := by
+    (argumentInProof_518 : subInProof_46 → Fin n → F) (w : subInProof_46 → submoduleInProof_6 l) : CoeffSupportCondition lo hi (subringInProof_10 e cd morSubalgebraEndGt argumentInProof_518 w) := by
   have hs : ∀ cardFactorial_24 sh u, CoeffSupportCondition lo hi (toExtInProof_2 e cd cardFactorial_24 sh u) := fun cardFactorial_24 sh u => by
     rcases toExtIdentity_3 e cd hc cardFactorial_24 sh u with h' | ⟨k, x, h'⟩ <;> rw [h']
     exacts [SignTypeExactsCondition.ackMembership.epImpl, h k x]
@@ -133,8 +133,8 @@ private lemma subringInProof_290 {lo hi : ℕ} (hc : cd.Injective) (h : ∀ k x,
   exact CoeffSupportCondition.mprInProof fun u _ => (SignTypeExactsCondition.adjoinEqTop _).epImpl.mul (CoeffSupportCondition.inlMemInr fun j _ => hs _ _ _)
 
 private lemma subringLeCard_2 {D finsuppAntidiagIffDegree : ℕ} (hc : cd.Injective) (h : ∀ k x, idealEqLog D (𝓜.base k x) ≤ 2 ^ finsuppAntidiagIffDegree)
-    (morSubalgebraEndGt : matrixSubmoduleZMod_3 → CoeffConstantZeroCondition cardFactorial l a n → F) (totalDegreeIffEval : subInProof_46 → Fin n → F) (w : subInProof_46 → submoduleInProof_6 l) :
-    idealEqLog D (subringInProof_10 e cd morSubalgebraEndGt totalDegreeIffEval w) ≤ 2 ^ (card matrixSubmoduleZMod_3 * (a * 2 ^ l + finsuppAntidiagIffDegree)) := by
+    (morSubalgebraEndGt : matrixSubmoduleZMod_3 → CoeffConstantZeroCondition cardFactorial l a n → F) (argumentInProof_518 : subInProof_46 → Fin n → F) (w : subInProof_46 → submoduleInProof_6 l) :
+    idealEqLog D (subringInProof_10 e cd morSubalgebraEndGt argumentInProof_518 w) ≤ 2 ^ (card matrixSubmoduleZMod_3 * (a * 2 ^ l + finsuppAntidiagIffDegree)) := by
   have hs : ∀ cardFactorial_24 sh u, idealEqLog D (toExtInProof_2 e cd cardFactorial_24 sh u) ≤ 2 ^ finsuppAntidiagIffDegree := fun cardFactorial_24 sh u => by
     rcases toExtIdentity_3 e cd hc cardFactorial_24 sh u with h' | ⟨k, x, h'⟩ <;> rw [h']
     exacts [by rw [oneIdentity_84]; exact one_le_pow₀ one_le_two, h k x]

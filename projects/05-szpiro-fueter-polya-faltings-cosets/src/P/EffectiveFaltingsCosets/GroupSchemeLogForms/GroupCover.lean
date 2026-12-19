@@ -123,10 +123,10 @@ theorem ModelDerivationCondition.groupCover (hF : PrimeCharPCondition_21) (hρ :
       ← LiftPairCondition.aevalEqLogValue (hhom a _) (hradImpl a _) (hNeInProof hx hI hb' none)]
     exact MvPolynomialGroupMapIdDualNumberData.aevalIdentity_311 G hLamBound_4 groupInProof_3 hxy (hNeInProof hx hI hb none) (hNeInProof hx hI hb' none) (hchart _) (hchart _) a
   · intro R _ _ b x y P Q hP hQ
-    show G.RelativeInequalityAt (P - Q) o fun a => TrivSqZeroExt.inl (algebraMap k R (e a)) +
+    show G.HasChartCoords (P - Q) o fun a => TrivSqZeroExt.inl (algebraMap k R (e a)) +
       TrivSqZeroExt.inr (∑ l, aeval x (finiteIndexInProof_32 a b l) * y l)
     by_cases hb : IndexCondition r t b
-    · have hxb : x b = 1 := by simpa using congrArg TrivSqZeroExt.fst (G.relativeInequalityAtIff hQ).1
+    · have hxb : x b = 1 := by simpa using congrArg TrivSqZeroExt.fst (G.eq_one_and_aeval_eq_zero hQ).1
       have hfunImpl : (fun a => TrivSqZeroExt.inl (algebraMap k R (e a)) +
           TrivSqZeroExt.inr (∑ l, aeval x (finiteIndexInProof_32 a b l) * y l) : Fin (cardCardCarrier r t + 1) → DualNumber R) =
           fun a => TrivSqZeroExt.inl (algebraMap k R (e a)) + TrivSqZeroExt.inr (∑ l, aeval x (cF a b l) * y l) :=

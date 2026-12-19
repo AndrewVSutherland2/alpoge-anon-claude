@@ -143,11 +143,11 @@ theorem evalIdentityFixCut : SmoothPlaces.SubfieldClosureCondition_2 :=
   hvFull algebraMapMapRingHom factsHprodFreeRing_2 formallyUnramifiedLocalization
 theorem evalIdentityFixCut_3 : SmoothPlaces.ValuationCondition_28 :=
   finTop_2 algebraMapMapRingHom hcoeffHderivFreeRing evalIdentity_10 fixCut factsHprodFreeRing_2 evalIdentityFixCut fixCut_4
-theorem idealAbcAndLogarithmicRadicalBound : SmoothPlaces.AlgHomFilterCondition :=
+theorem formNormSup_le_at_fixedPlace : SmoothPlaces.AlgHomFilterCondition :=
   finFix algebraMapMapRingHom hcoeffHderivFreeRing coordBlowupChartRing hcoeffHderivFreeRing_3 freeRing freeRingHruleMatrix fixCut evalIdentity_10 evalIdentityFixCut_3 toAddEquivInProof mvPolynomialDvdAeval
     normLePadicAlgCl
 theorem generalTypeHgenCoeff : SmoothPlaces.FunctionFieldAlgebraMapCondition_2 :=
-  dualAlgebraMap_2 algebraMapMapRingHom freeRingHruleMatrix_2 fixCutEvalIdentity generalType_2 evalIdentityFixCut_2 idealAbcAndLogarithmicRadicalBound
+  dualAlgebraMap_2 algebraMapMapRingHom freeRingHruleMatrix_2 fixCutEvalIdentity generalType_2 evalIdentityFixCut_2 formNormSup_le_at_fixedPlace
 theorem hgenCoeff : SmoothPlaces.TopFormModelCoeffCondition :=
   hgenCoeff_3 algebraMapMapRingHom evalIdentityFixCut_2
 theorem submoduleCarrier : SmoothPlaces.TopFormModelSubmoduleCondition :=

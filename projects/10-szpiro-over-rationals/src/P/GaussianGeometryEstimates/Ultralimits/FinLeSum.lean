@@ -18,7 +18,7 @@ variable {R : UltrafilterFilterAtTopUniformOnData} {S : IndepCondition R} {x x' 
 variable {w w' Θ : S.X}
 
 theorem matrixInProof_24.valueNonpos_14 (h : S.matrixInProof_24 T) (hz : S.valuationLePow_3.Top (P₀ R) z) : S.matrixPowerSeries z T ≤ 0 := by
-  have h₁ : S.indepCondition (S.isAlgClosedIsLocalRing T) z ≤ S.D (S.isAlgClosedIsLocalRing T) := hz _
+  have h₁ : S.indepCondition (S.representedPointOrZero T) z ≤ S.D (S.representedPointOrZero T) := hz _
   have h₂ := h.inlConditionTransEqLe
   rw [matrixPowerSeries]
   linarith
@@ -42,14 +42,14 @@ theorem relBound_45 (hw : S.valuationLePow_3.Top (P₀ R) w) (hD : S.D Θ = 0) (
     (hi' : (S.idealInclusion T ⊔ S.idealInclusion T') ⊓ (S.supIdentity Θ).step c₁ ≤ S.idealInclusion T') :
     S.withZeroMultiplicative T T' ≤ (c₁ - c₀) * rel (S.idealInclusion T) (S.idealInclusion T') := by
   have up : ∀ {V : S.subalgebraInProof_3}, S.matrixInProof_24 V → S.matrixPowerSeries (w ⊞ Θ) V ≤ RadialMetricAction.conePairing (L2Filtration.ofLatticeElement (S.idealInclusion V)) (S.supIdentity Θ) := fun {V} hV => by
-    have h₁ : S.indepCondition (S.isAlgClosedIsLocalRing V) (w ⊞ Θ) ≤ S.D (S.isAlgClosedIsLocalRing V) + MetricSpaceZeroMulActionCombClass.matrixInProof (S.isAlgClosedIsLocalRing V) Θ :=
-      hw.logHeightLeFinrank_3 valuationSubringEqOne.1 valuationSubringEqOne.2 hD hi (S.isAlgClosedIsLocalRing V)
+    have h₁ : S.indepCondition (S.representedPointOrZero V) (w ⊞ Θ) ≤ S.D (S.representedPointOrZero V) + MetricSpaceZeroMulActionCombClass.matrixInProof (S.representedPointOrZero V) Θ :=
+      hw.logHeightLeFinrank_3 valuationSubringEqOne.1 valuationSubringEqOne.2 hD hi (S.representedPointOrZero V)
     have h₂ := hV.inlConditionTransEqLe
     rw [matrixPowerSeries, ← hV.matrixIdentity_370]
     linarith
   have low : ∀ {v : S.X} {V : S.subalgebraInProof_3}, S.valuationLePow_3.SubmoduleMatrixCondition_3 (P₀ R) v Θ → S.valuationPrimes v V →
       RadialMetricAction.conePairing (L2Filtration.ofLatticeElement (S.idealInclusion V)) (S.supIdentity Θ) ≤ S.matrixPowerSeries (v ⊞ Θ) V := fun {v V} hr hV => by
-    have h₁ : S.indepCondition (S.isAlgClosedIsLocalRing V) v + MetricSpaceZeroMulActionCombClass.matrixInProof (S.isAlgClosedIsLocalRing V) Θ ≤ S.indepCondition (S.isAlgClosedIsLocalRing V) (v ⊞ Θ) := hr _
+    have h₁ : S.indepCondition (S.representedPointOrZero V) v + MetricSpaceZeroMulActionCombClass.matrixInProof (S.representedPointOrZero V) Θ ≤ S.indepCondition (S.representedPointOrZero V) (v ⊞ Θ) := hr _
     have h₂ := hV.2
     rw [matrixPowerSeries] at h₂ ⊢
     rw [← hV.1.matrixIdentity_370]

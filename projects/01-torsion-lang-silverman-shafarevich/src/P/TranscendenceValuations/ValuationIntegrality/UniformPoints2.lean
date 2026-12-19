@@ -16,9 +16,9 @@ theorem comapIffValuation_5 (φ : K →+* L) (O : ValuationSubring L) {a b : K} 
   obtain ⟨c, rfl⟩ := (ValuationSubring.valuation_le_iff _ _ _).1 h
   rw [map_mul, map_mul]
   exact mul_le_of_le_one_left' ((O.valuation_le_one_iff _).2 c.2)
-theorem relativeInequalityAt_9 [Fintype σ] [DecidableEq σ] [Fintype ι] {z : σ → K} {D : σ → Derivation k K K} {D' : σ → Derivation F L L} (φ : K →+* L)
+theorem boundedByJacobianPow_map [Fintype σ] [DecidableEq σ] [Fintype ι] {z : σ → K} {D : σ → Derivation k K K} {D' : σ → Derivation F L L} (φ : K →+* L)
     (hc : ∀ c, ∃ c', φ (algebraMap k K c) = algebraMap F L c') (f : subringInProof_4 z D) (cm : ∀ a x, D' a (φ x) = φ (D a x)) (x : ι → K) (c : ℤ) {m : ℕ} {g : K}
-    (h : ∀ O, KillKillData k O → RelativeInequalityAt D O m g (ht x O ^ c)) (O : ValuationSubring L) (comapInProof : KillKillData F O) : RelativeInequalityAt D' O m (φ g) (ht (φ ∘ x) O ^ c) := by
+    (h : ∀ O, KillKillData k O → BoundedByJacobianPow D O m g (ht x O ^ c)) (O : ValuationSubring L) (comapInProof : KillKillData F O) : BoundedByJacobianPow D' O m (φ g) (ht (φ ∘ x) O ^ c) := by
   have := comapInProof.1
   rcases topInProof_67.sumMemSubmodule_2 φ O with t | t
   · refine ⟨φ ∘ z, fun _ => t _, ?_⟩
@@ -68,7 +68,7 @@ theorem uniformPoints_34 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) 
   obtain ⟨L, _, _, _, _, j, fr⟩ := evalEqSum.2 k K f.fg ℂ
   have top' := adjoinEqTop_4 j fr.1 top
   obtain ⟨D', f', -⟩ := (vEqZero ℂ L ((congrArg IntermediateField.FG top').mp (fg_adjoin_of_finite (finite_range _))) (Fin n) _ (ValuationSurjectivePosIffTheory.trdegEqCardinal fr.1 fr.2 f.tb)).1
-  have up := fun (a : ℤ) m g => relativeInequalityAt_9 (m := m) (g := g) (j : K →+* L) (fun c => ⟨_, (j.commutes c).trans (IsScalarTower.algebraMap_apply k ℂ L c)⟩) f (ValuationSurjectivePosIffTheory.aevalIdentity_5 j f.tb f.dual f'.dual) z a
+  have up := fun (a : ℤ) m g => boundedByJacobianPow_map (m := m) (g := g) (j : K →+* L) (fun c => ⟨_, (j.commutes c).trans (IsScalarTower.algebraMap_apply k ℂ L c)⟩) f (ValuationSurjectivePosIffTheory.aevalIdentity_5 j f.tb f.dual f'.dual) z a
   refine h s L (evalEqSum.1 k ℂ L K j f.fg ge fr).1 n hn (j ∘ z) D' l (j u) n0 f' top' ⟨map (algebraMap k ℂ) P, (map_ne_zero_iff _ (map_injective _ (algebraMap k ℂ).injective)).2 P0,
     (Finset.sup_mono (support_map_subset _ _)).trans RangeIsAlgClosedCondition, ?_⟩ ⟨analyticAtInProof, (map_ne_zero j).2 u0, fun O d => ?_, fun b b0Impl => ?_⟩ fun _ m m0 => ?_
   · rw [aeval_map_algebraMap]

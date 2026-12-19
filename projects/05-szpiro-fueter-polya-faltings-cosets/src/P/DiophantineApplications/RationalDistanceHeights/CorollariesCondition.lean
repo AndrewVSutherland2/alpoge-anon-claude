@@ -5,7 +5,7 @@ public import P.DiophantineApplications.EffectiveNumberFieldBounds.CorollariesCo
 
 noncomputable section
 
-namespace Corollaries.HeightOneSpectrumIsDedekindDomainTheory
+namespace Corollaries.RationalDistanceHeights
 
 open NumberField IsDedekindDomain Module Polynomial AbcStatement
 
@@ -61,9 +61,9 @@ def CorollariesCondition_583 : Prop :=
     NumberFieldLogCondition_10 → NumberFieldCondition_20 → NumberFieldFinrankCondition_295
 
 def PtsNatDegreeCondition : Prop :=
-  ∀ (K : Type) [Field K] (M n : ℕ) (pts : Fin M → K × K), M < 2 * (n + 1) →
+  ∀ (K : Type) [Field K] (M n : ℕ) (argumentInProof_498 : Fin M → K × K), M < 2 * (n + 1) →
     ∃ A B : K[X], (A ≠ 0 ∨ B ≠ 0) ∧ A.natDegree ≤ n ∧ B.natDegree ≤ n ∧
-      ∀ i, evalInProof_4 A B (pts i).1 (pts i).2 = 0
+      ∀ i, evalInProof_4 A B (argumentInProof_498 i).1 (argumentInProof_498 i).2 = 0
 
 def NumberFieldFinrankCondition_362 : Prop :=
   ∀ (F : Type) [Field F] [NumberField F], finrank ℚ F = 2 → ∀ τ : F ≃ₐ[ℚ] F,
@@ -109,4 +109,4 @@ def CorollariesCondition_688 : Prop :=
 
 def CorollariesCondition_626 : Prop := InfiniteMetricCondition → EuclideanSpaceDistConditionCondition_6
 
-end Corollaries.HeightOneSpectrumIsDedekindDomainTheory
+end Corollaries.RationalDistanceHeights

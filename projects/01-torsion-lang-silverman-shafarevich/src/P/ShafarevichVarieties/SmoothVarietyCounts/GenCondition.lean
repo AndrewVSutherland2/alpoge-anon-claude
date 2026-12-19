@@ -5,12 +5,12 @@ set_option autoImplicit false
 open MvPolynomial IsLocalRing
 namespace ProjectiveVarieties.F
 theorem genCondition_5 : BGtProperSummandNaturalData → GenCondition_2 → IdealIsPrimeCondition_4 → IdealSpanCondition_9 := by
-  intro o logLeNatAbs traceEqZero N n K _ _ O π I isDiscreteValuationRingNeTop vanishingIdealEqIdeal smImpl st hom hInrIdentity_4 P ⟨hP, _, le, ⟨l, hl⟩, e, a, ha⟩ m
+  intro o argumentInProof_481 traceEqZero N n K _ _ O π I isDiscreteValuationRingNeTop vanishingIdealEqIdeal smImpl st hom hInrIdentity_4 P ⟨hP, _, le, ⟨l, hl⟩, e, a, ha⟩ m
   have idealValuationSubring : I.IsPrime := by
     obtain ⟨Q, p, q, -⟩ := smImpl.integral K (RingHom.id K)
     rw [show MvPolynomial.map (RingHom.id K) = RingHom.id (AddSubmonoidSubmoduleCarrier N K) from RingHom.ext MvPolynomial.map_id, Ideal.map_id] at q
     exact (show Q = I from (Ideal.ext q).trans st) ▸ p
-  have hSupportMonomialIdentity_2 := logLeNatAbs N n K O π I isDiscreteValuationRingNeTop vanishingIdealEqIdeal smImpl st hom hInrIdentity_4
+  have hSupportMonomialIdentity_2 := argumentInProof_481 N n K O π I isDiscreteValuationRingNeTop vanishingIdealEqIdeal smImpl st hom hInrIdentity_4
   obtain ⟨J, hJImpl⟩ : ∃ J, J = I.comap (MvPolynomial.map O.subtype) := ⟨_, rfl⟩
   have prodApply : ∀ p, p ∈ J ↔ MvPolynomial.map O.subtype p ∈ I := fun p => hJImpl ▸ Iff.rfl
   have isPrimeInProof_24 : J.IsPrime := hJImpl ▸ Ideal.comap_isPrime _ I
@@ -22,7 +22,7 @@ theorem genCondition_5 : BGtProperSummandNaturalData → GenCondition_2 → Idea
     rw [← eval₂_comp_left, eval₂_eta, Ideal.algebraMap_residueField_eq_zero]
   obtain ⟨ι, κ, h, h1, h2⟩ := hSupportMonomialIdentity_2 q G hG _ _ _ ⟨fun z => hl (Ideal.algebraMap_residueField_eq_zero.1 (congrFun z l)), fun f u => (gp f).2 (le (Ideal.mem_sup_left (hG.le u)))⟩
   replace h2 := mt (gp _).2 h2
-  have rangeMeasure : ∀ e, X l ^ e ∉ P := fun e u => hl (hP.mem_of_pow_mem e u)
+  have argumentInProof_501 : ∀ e, X l ^ e ∉ P := fun e u => hl (hP.mem_of_pow_mem e u)
   have hr : ∀ r : O, residue O r = 0 ↔ π ∣ r := fun r => by rw [residue_eq_zero_iff, vanishingIdealEqIdeal.maximalIdeal_eq, Ideal.mem_span_singleton]
   refine SubmoduleSubmonoidMatrixCondition.rangeEqIdeal vanishingIdealEqIdeal (Subtype.val : {i // i ∉ Set.range κ} → Fin N) (fun u => idealValuationSubring.ne_top (I.eq_top_of_isUnit_mem ((prodApply _).1 u) ?_)) le hl (fun U u => ?_) (fun L _ φ i F => ?_) m
   · rw [map_C]
@@ -36,8 +36,8 @@ theorem genCondition_5 : BGtProperSummandNaturalData → GenCondition_2 → Idea
     obtain ⟨f, rfl⟩ := sj f
     obtain ⟨r, w⟩ := (ha l).2.2 f (endInProof_4 f v) l
     obtain ⟨b, b1Impl, _, c1, e1⟩ := Submodule.mem_sup.1 w
-    refine ⟨MvPolynomial.map (residue O) (h * (X l ^ r * a l)), fun z => (hP.mem_or_mem (endInProof_4 _ z)).elim (fun z => h2 (P.mul_mem_right _ z)) fun z => (hP.mem_or_mem z).elim (rangeMeasure r)
-      fun z => rangeMeasure e (by simpa using P.add_mem (ha l).2.1 z), ?_⟩
+    refine ⟨MvPolynomial.map (residue O) (h * (X l ^ r * a l)), fun z => (hP.mem_or_mem (endInProof_4 _ z)).elim (fun z => h2 (P.mul_mem_right _ z)) fun z => (hP.mem_or_mem z).elim (argumentInProof_501 r)
+      fun z => argumentInProof_501 e (by simpa using P.add_mem (ha l).2.1 z), ?_⟩
     rw [← map_mul, mul_assoc, mul_assoc, ← e1, mul_add, map_add, (C_dvd_iff_map_hom_eq_zero _ π hr _).1 ((Ideal.mem_span_singleton.1 c1).mul_left h), add_zero]
     exact (Ideal.span_le (I := (gen fun j => MvPolynomial.map (residue O) (G (ι j))).comap (MvPolynomial.map (residue O)))).2 (Set.range_subset_iff.2 fun j => Ideal.subset_span ⟨j, rfl⟩)
       ((Submodule.span_le (p := Submodule.comap (LinearMap.mulLeft _ h) (gen (G ∘ ι)))).2 (Set.range_subset_iff.2 h1) (hG.ge b1Impl))
@@ -56,7 +56,7 @@ theorem genCondition_5 : BGtProperSummandNaturalData → GenCondition_2 → Idea
   rcases SubmoduleSubmonoidMatrixCondition.vanishingIdealIff o.smoothHypersurfaces (fun j => MvPolynomial.map φ (G (ι j))) κ Q (fun j => (mQ _).2 fun _ => ⟨0, Ideal.mul_mem_left _ _ (by rw [mm]; exact Ideal.mem_map_of_mem _ ((prodApply _).1 (minSqrt _)))⟩) (fun u => by
     obtain ⟨r, w⟩ := (mQ _).1 u l
     rw [SubmoduleSubmonoidMatrixCondition.ringHomMapDetGt, ← map_X φ, ← map_pow, ← map_mul, mm] at w
-    exact (hP.mem_or_mem (le (Ideal.mem_sup_left ((prodApply _).2 (SubmoduleSubmonoidMatrixCondition.flat ψ I w))))).elim (rangeMeasure r) fun z => h2 (P.mul_mem_left h z)) F with u | ⟨u, u0, c, v⟩
+    exact (hP.mem_or_mem (le (Ideal.mem_sup_left ((prodApply _).2 (SubmoduleSubmonoidMatrixCondition.flat ψ I w))))).elim (argumentInProof_501 r) fun z => h2 (P.mul_mem_left h z)) F with u | ⟨u, u0, c, v⟩
   · exact ((mQ _).1 u l).imp fun _ w => .inl (constantCoeffEqAdd w)
   · exact ((mQ _).1 v l).imp fun _ w => .inr ⟨u, u0, c, constantCoeffEqAdd w⟩
 end ProjectiveVarieties.F

@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.DerivativeValuationBounds.RelativeInequalityAt
+import P.TranscendenceValuations.DerivativeValuationBounds.BoundedByJacobianPow
 import P.TranscendenceValuations.DualDerivationBases.IsDiscreteValuationRingSubrelation
 import P.TranscendenceValuations.DualDerivationBases.TransitionMap
 set_option autoImplicit false
@@ -41,8 +41,8 @@ theorem idealMemAdjoin (vEqZero : MatrixIsHomogeneousCondition) (uniformBounds :
   exact h'.trans_lt (pow_lt_pow_left₀ (mul_lt_of_lt_one_right (zero_lt_iff.2 (left_ne_zero_of_mul (ne_zero_pow m0.ne'
     ((valuationPos ((map_ne_zero _).2 g0Impl)).trans_le h').ne'))) l) zero_le m0.ne')
 
-theorem fin (uniformBounds : UpdateSubringCondition) (valuationIff : RelativeInequalityAtValuation) (uniformBounds_2 : RelativeInequalityAtCardCondition) {z : Fin n → K} {D : Fin n → Derivation k K K} (f : subringInProof_4 z D) (m0 : 0 < m) (G : TwoFamGenSymData D m (fun _ => 1) g)
-    (st : g ≠ 0 → ∀ O : ValuationSubring K, Over k O → O ≠ ⊤ → ∃ h, O.valuation g < O.valuation (valuationEqMatrix D h ^ m)) (O : ValuationSubring K) (o : Over k O) : RelativeInequalityAt D O m g 1 := by
+theorem fin (uniformBounds : UpdateSubringCondition) (valuationIff : BoundedByJacobianPowValuation) (uniformBounds_2 : BoundedByJacobianPowCardCondition) {z : Fin n → K} {D : Fin n → Derivation k K K} (f : subringInProof_4 z D) (m0 : 0 < m) (G : TwoFamGenSymData D m (fun _ => 1) g)
+    (st : g ≠ 0 → ∀ O : ValuationSubring K, Over k O → O ≠ ⊤ → ∃ h, O.valuation g < O.valuation (valuationEqMatrix D h ^ m)) (O : ValuationSubring K) (o : Over k O) : BoundedByJacobianPow D O m g 1 := by
   by_cases g0Impl : g = 0
   · exact ⟨0, fun _ => zero_mem O, by simp [g0Impl]⟩
   by_cases ne : O = ⊤
@@ -78,11 +78,11 @@ theorem fin (uniformBounds : UpdateSubringCondition) (valuationIff : RelativeIne
       (div_ne_zero g0Impl ((Valuation.pos_iff _).1 z0)) (by rwa [map_div₀, div_lt_one₀ z0])
     exact ⟨a, h, a1, by rwa [map_div₀, div_le_iff₀ z0, map_pow, ← mul_pow, ← map_mul] at e⟩
 
-theorem existsEquivFinEval (vEqZero : MatrixIsHomogeneousCondition) (uniformBounds : UpdateSubringCondition) (valuationIff : RelativeInequalityAtValuation) (uniformBounds_2 : RelativeInequalityAtCardCondition) (differentiableOnIdentity : ∀ (k L : Type) [Field k] [CharZero k] [Field L] [IsAlgClosed L] [Algebra k L] (n m : ℕ)
+theorem existsEquivFinEval (vEqZero : MatrixIsHomogeneousCondition) (uniformBounds : UpdateSubringCondition) (valuationIff : BoundedByJacobianPowValuation) (uniformBounds_2 : BoundedByJacobianPowCardCondition) (differentiableOnIdentity : ∀ (k L : Type) [Field k] [CharZero k] [Field L] [IsAlgClosed L] [Algebra k L] (n m : ℕ)
     (D : Fin (n + 1) → Derivation k L L) (y : Fin (n + 1) → L) (g : L), IsTranscendenceBasis k y → (∀ a b, D a (y b) = if a = b then 1 else 0) → 0 < m →
     (∀ (U : ValuationSubring L) (u : Fin (n + 1) → L), u 0 ≠ 0 → U.valuation (u 0) < 1 → (∀ P : MvPolynomial (Fin n) k, P ≠ 0 →
       U.valuation (aeval (fun i => u i.succ) P) = 1) → U.valuation g < U.valuation (valuationEqMatrix D u) ^ m) →
-    ∀ U : ValuationSubring L, Over k U → U ≠ ⊤ → ∃ ζ, valuationEqMatrix D ζ ≠ 0 ∧ U.valuation g < U.valuation (valuationEqMatrix D ζ) ^ m) : OverRelativeInequalityAtCondition := by
+    ∀ U : ValuationSubring L, Over k U → U ≠ ⊤ → ∃ ζ, valuationEqMatrix D ζ ≠ 0 ∧ U.valuation g < U.valuation (valuationEqMatrix D ζ) ^ m) : OverBoundedByJacobianPowCondition := by
   intro k K _ _ _ _ fg σ _ _ z D f m m0 g G O o
   obtain ⟨n, ⟨e⟩⟩ := Finite.exists_equiv_fin σ
   have j : ∀ u, evalInProof (D ∘ e.symm) (u ∘ e.symm) = evalInProof D u := fun u => Matrix.det_submatrix_equiv_self e.symm (.of fun a b => D a (u b))

@@ -13,8 +13,8 @@ open ArithmeticProofFramework.ZerosVariant
 
 open scoped BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FinrankEqCardBasisSumSubtypeEqSumTheory
-open ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FinrankEqCardBasisSumSubtypeEqSumTheory
+open ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -107,4 +107,4 @@ theorem infinitePlaceLeOne {infinitePlaceInProof j₀ m : ℝ} {c : ℕ} (hc : 1
   have e3Impl := mul_le_mul_of_nonneg_right (hκ.trans e1) hj.le
   linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FinrankEqCardBasisSumSubtypeEqSumTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FinrankEqCardBasisSumSubtypeEqSumTheory

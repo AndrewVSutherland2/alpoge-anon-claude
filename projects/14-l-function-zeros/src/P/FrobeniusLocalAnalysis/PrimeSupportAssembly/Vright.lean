@@ -15,11 +15,11 @@ open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ArithmeticProofFramework Arithmet
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-variable {β₀ A a : ℝ} {c : ℕ} {B : ℝ} {subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B} {K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl : ℕ}
+variable {β₀ A a : ℝ} {c : ℕ} {B : ℝ} {subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B} {K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152 : ℕ}
 
 namespace IsGaloisScTheory
 
-variable (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl)
+variable (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152)
 
 def subalgebraInProof_102 (X : R.cardCharZero → MixedSampleSpace → expIdentity subalgebraInProof.w.D subalgebraInProof.q) : subalgebraInProof.w.W.M.F :=
   haveI := subalgebraInProof.neZeroInProof

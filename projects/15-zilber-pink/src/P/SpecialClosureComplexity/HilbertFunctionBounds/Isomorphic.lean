@@ -1,4 +1,4 @@
-import P.SpecialClosureComplexity.HilbertFunctionBounds.RelativeInequalityAt
+import P.SpecialClosureComplexity.HilbertFunctionBounds.IdempotentMatchingKernel
 import P.SpecialClosureComplexity.HilbertFunctionBounds.NormMulLeCoeUnitsInv
 
 set_option autoImplicit false
@@ -29,7 +29,7 @@ theorem traceIdentity_12 (f : Top.SubfieldWittVectorCondition D U) (K : Type) [F
     exact mulVecLinMulVecBilinMem (mvPolynomialMemProdGt (mvPolynomialIff_2.2 w)) _) v (f.2 trivial)) (Pi.single j 1)
   exact ⟨A, (transposeLinearEquiv _ _ K _).toLinearMap ∘ₗ (ofLinearEquiv K).toLinearMap ∘ₗ LinearMap.pi φ, A1, fun g q =>
     Matrix.ext fun p j => (congrFun (h j g (coefficientNormIffAddSubgroup.1 q)) p).trans (by simp)⟩
-theorem isomorphicImpl_2 (isHomogeneousIdentity : Top.SubfieldWittVectorCondition D U) (f : MatrixMvPolynomialCondition D.n ℚ → MatrixMvPolynomialCondition D.n ℚ) (h1 : ∀ x ∈ U, ∀ z ∈ U, ad D.L ℚ (f x) *ᵥ z = ad D.L ℚ x *ᵥ f z)
+theorem exists_mem_centralizer_mulVec_eq (isHomogeneousIdentity : Top.SubfieldWittVectorCondition D U) (f : MatrixMvPolynomialCondition D.n ℚ → MatrixMvPolynomialCondition D.n ℚ) (h1 : ∀ x ∈ U, ∀ z ∈ U, ad D.L ℚ (f x) *ᵥ z = ad D.L ℚ x *ᵥ f z)
     (h2 : ∀ x ∈ U, ∀ z ∈ U, f (ad D.L ℚ x *ᵥ z) = ad D.L ℚ x *ᵥ f z) : ∃ c ∈ prodGt D.L ℚ, ∀ x ∈ U, c *ᵥ x = f x := by
   choose g hg using powIff_20 isHomogeneousIdentity (V := ⟨⟨⟨{v | ∃ w, ∀ z ∈ U, ad D.L ℚ w *ᵥ z = ad D.L ℚ v *ᵥ f z}, fun ⟨w, p⟩ ⟨w', q⟩ =>
     ⟨w + w', fun z u => by rw [addIdentity_2, addIdentity_2, add_mulVec, add_mulVec, p z u, q z u]⟩⟩, 0, fun z _ => by simp [valueEqZero]⟩,
@@ -63,13 +63,13 @@ theorem PrImpl.valuationLeCard_2 (h : PrImpl ι ω e P) (isHomogeneousIdentity :
   let ρ := P.mulVecLin.restrictScalars ℚ ∘ₗ (Algebra.linearMap ℚ F).compLeft (Fin D.n)
   have toPArithmeticAction : ∀ b x, ρ (ω b *ᵥ x) = b • ρ x := fun b x => show P *ᵥ subIffIdeal F _ = b • P *ᵥ subIffIdeal F x by
     rw [← mvPolynomialIdentity_22, mulVec_mulVec, h.om, smul_mulVec]
-  have pr : ∀ b, ∃ c : E, ∀ u ∈ U, ∀ x ∈ U, (ω c *ᵥ u) ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ x = (ω b *ᵥ u) ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ x := fun b => by
+  have pr : ∀ b, ∃ c : E, ∀ u ∈ U, ∀ x ∈ U, (ω c *ᵥ u) ⬝ᵥ killingMatrix D.L ℚ *ᵥ x = (ω b *ᵥ u) ⬝ᵥ killingMatrix D.L ℚ *ᵥ x := fun b => by
     choose p p1 p2 using subEqZero_6 U fun w u => TorCondition.wEqZero n u
     simp only [sub_dotProduct, sub_eq_zero] at p2
     have q : ∀ x ∈ U, ∀ z, p (ω b *ᵥ ad D.L ℚ x *ᵥ z) = ad D.L ℚ x *ᵥ p (ω b *ᵥ z) := fun x u z => sub_eq_zero.1 (TorCondition.wEqZero n
       (sub_mem (p1 _) (isHomogeneousIdentity.1 x u _ (p1 _))) fun a v => by
         rw [sub_dotProduct, ← p2 _ a v, polynomialIdentity_9 (h.optionEquivLeftEqPolynomial b), vecMulTransposeDotProductMulVecEq, vecMulTransposeDotProductMulVecEq, ← p2 _ _ (isHomogeneousIdentity.1 x u a v), sub_self])
-    obtain ⟨c, m, r⟩ := isomorphicImpl_2 isHomogeneousIdentity (fun x => p (ω b *ᵥ x)) (fun x u z v => by
+    obtain ⟨c, m, r⟩ := exists_mem_centralizer_mulVec_eq isHomogeneousIdentity (fun x => p (ω b *ᵥ x)) (fun x u z v => by
       rw [mulVecDotProductEq, ← q z v, ← q x u]
       exact sub_eq_zero.1 (TorCondition.wEqZero n (sub_mem (neg_mem (p1 _)) (p1 _)) fun a w => by
         rw [sub_dotProduct, neg_dotProduct, ← p2 _ a w, ← p2 _ a w, mulVecDotProductEq x, mulVec_neg, neg_dotProduct, sub_self])) fun x u z _ => q x u z
@@ -119,9 +119,9 @@ theorem topEqAlgebraMap (s : IsStarProjectionCondition D) (t : submoduleZModEqCo
   obtain ⟨Y', c'', q⟩ := t.cenImpl (mvPolynomialIff_2.1 c')
   rw [mulVec_mulVec _ ι, q, ← mulVec_mulVec, mulVec_mulVec _ X]
   exact o _ (mul_mem c (mvPolynomialIff_2.2 c'')) _ (k u)
-theorem PrImpl.gen (ul : PrimeCoprimeCondition) (h : PrImpl ι ω e P) (t : RelativeInequalityAt P j ε) (pl : valuationSubringInProof D ε)
+theorem PrImpl.gen (ul : PrimeCoprimeCondition) (h : PrImpl ι ω e P) (t : IdempotentMatchingKernel P j ε) (pl : valuationSubringInProof D ε)
     (detIdentity_2 : ∀ F₄ : Subfield F, F₄ ≠ ⊤ → ∃ i : F →+* intermediateFieldInProof_12 l, (∃ a, ‖j a‖ ≠ ‖i a‖) ∧ ∀ a ∈ F₄, i a = j a) (hy : y ∈ D₀.X)
-    (isHomogeneousIdentity : Top.SubfieldWittVectorCondition D₀ (D₀.subDep y)) {M : ℕ} (m : 3 ≤ M) (c : M.Coprime l) : GeneralPositionImpl D M ε (aevalIff_2 ι y) := by
+    (isHomogeneousIdentity : Top.SubfieldWittVectorCondition D₀ (D₀.subDep y)) {M : ℕ} (m : 3 ≤ M) (c : M.Coprime l) : BoundedStabilizers D M ε (aevalIff_2 ι y) := by
   obtain ⟨X, toAffinePoint⟩ := h.toAffinePoint
   obtain ⟨x⟩ := submoduleMemSpanSet toAffinePoint h.aevalEqSpan
   have andCongrAddMem : ∀ α ∈ subfieldInProof_2 D l M, α ∈ isHomogeneousMemAlgebraMap D.L ℚ := fun α u => mulIff_10.2 (ul D l M Fact.out m c α u)

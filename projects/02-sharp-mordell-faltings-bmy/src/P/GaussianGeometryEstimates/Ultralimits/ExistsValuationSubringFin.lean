@@ -114,7 +114,7 @@ theorem existsValuationSubringFin (u : ℕ → ℕ) :
   · have H : ∀ᶠ i in (R.U : Filter ℕ), (S.filterInProof_2 u i).ModelCondition := h.1.mono fun i hi => dataAt_2 S.A hi
     exact ⟨subfieldLam H, subfieldFilter, fun _ => ⟨subfieldLam_2 H, subfieldLamSubfieldFilter H⟩⟩
   · let : IsCompleteCAT0 PUnit := { exists_mid_dist_sq_le := fun x _ => ⟨x, fun z => by simp⟩ }
-    let : IsIsometricSMul ProjectiveVarietiesImpl PUnit := ⟨fun _ => Isometry.of_dist_eq fun _ _ => rfl⟩
+    let : IsIsometricSMul RenamingSeq PUnit := ⟨fun _ => Isometry.of_dist_eq fun _ _ => rfl⟩
     exact ⟨{ B := PUnit, ν := fun _ => ⟨⟩, limUnderAtTop := fun _ _ => 0 }, fun _ => ⟨⟩, fun h' => absurd h' h⟩
 end IndepCondition
 

@@ -22,16 +22,16 @@ theorem insertLeSpan (bp : ∀ (O : ValuationSubring K) [DecidablePred (· ∉ O
   have hx : ∀ a, a ∈ range x ↔ ∃ T ⊆ W, ∏ w ∈ T, w = a := fun a => by
     rw [submatrixInProof, Finset.mem_coe, Finset.mem_image]
     simp only [Finset.mem_powerset]
-  obtain ⟨b, p, -, residueEqZero⟩ := ((U.finite_toSet.prod (finite_range x)).inter_of_left
+  obtain ⟨b, p, -, argumentInProof_503⟩ := ((U.finite_toSet.prod (finite_range x)).inter_of_left
     {p | P p.1 ∧ p.2 ≠ 0 ∧ ∀ t ∈ insert 1 (T p.1), p.2 * t ∈ range x}).fin_param
   refine ⟨M, x, b, fun i => (p i).2, fun i => (p i).1, insert_subset ((hx _).2 ⟨∅, Finset.empty_subset _, rfl⟩) fun w k =>
-    (hx w).2 ⟨{w}, Finset.singleton_subset_iff.2 ((hW w).2 (.inl k)), Finset.prod_singleton _ _⟩, fun i => (residueEqZero.le ⟨i, rfl⟩).2, fun c => ?_⟩
+    (hx w).2 ⟨{w}, Finset.singleton_subset_iff.2 ((hW w).2 (.inl k)), Finset.prod_singleton _ _⟩, fun i => (argumentInProof_503.le ⟨i, rfl⟩).2, fun c => ?_⟩
   refine (UniformBoundedness.ReductionModP.submoduleMatrix_16.spanBound (s := c) (x := x) fun j => UniformBoundedness.ReductionModP.submoduleMatrix_16.ackMembership _ (span_le.2 (range_subset_iff.2 fun i =>
-    pow_mem_pow _ (subset_span (residueEqZero.le ⟨i, rfl⟩).1.2) c)) fun O o _ => ?_).exists
+    pow_mem_pow _ (subset_span (argumentInProof_503.le ⟨i, rfl⟩).1.2) c)) fun O o _ => ?_).exists
   obtain ⟨u, mu, pu, submoduleInProof_36⟩ := hU O o
   obtain ⟨T', t1, t2⟩ := (hx _).1 (mem_range_self j)
   have r1 : ∏ w ∈ W.filter (· ∉ O), w ∈ range x := (hx _).2 ⟨_, Finset.filter_subset _ _, rfl⟩
-  obtain ⟨i, hi⟩ := (Set.ext_iff.1 residueEqZero (u, ∏ w ∈ W.filter (· ∉ O), w)).2 ⟨⟨mu, r1⟩, pu,
+  obtain ⟨i, hi⟩ := (Set.ext_iff.1 argumentInProof_503 (u, ∏ w ∈ W.filter (· ∉ O), w)).2 ⟨⟨mu, r1⟩, pu,
     Finset.prod_ne_zero_iff.2 fun w k z => (Finset.mem_filter.1 k).2 (z ▸ O.zero_mem), by
       rintro w (rfl | k)
       · rwa [mul_one]

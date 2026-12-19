@@ -53,30 +53,30 @@ theorem measureIdentity_16 {σ : Type} [Fintype σ] [DecidableEq σ] {q : σ →
       exact ⟨Nat.cast_nonneg _, Int.ofNat_lt.2 (ZMod.val_lt _)⟩
     rw [e, measureReal_empty, Finset.prod_eq_zero (Finset.mem_univ α) (by simp [hα])]
 
-variable {κ σ ι : Type} [Fintype κ] [Fintype σ] [DecidableEq ι] (detEqFromCols : σ → ι) (c : κ → ι) {Q : κ → ℕ}
+variable {κ σ ι : Type} [Fintype κ] [Fintype σ] [DecidableEq ι] (argumentInProof_458 : σ → ι) (c : κ → ι) {Q : κ → ℕ}
 
 theorem flatLeCard (hQ : ∀ b, 2 ≤ Q b) (hc : Pairwise fun b b' => Nat.Coprime (Q b) (Q b')) (idx : κ × σ ↪ ℕ) :
-    ∃ F : MixedSampleSpace → σ → ℤ, Loc F ∧ (productUniformMeasure.map F = Measure.pi fun α => measureInProof_6 (∏ b with c b = detEqFromCols α, Q b : ℕ)) ∧
-      ∀ b α, detEqFromCols α = c b → ∀ ω ω' : MixedSampleSpace, ω (coordIndex (Q b) (idx (b, α))) = ω' (coordIndex (Q b) (idx (b, α))) →
+    ∃ F : MixedSampleSpace → σ → ℤ, Loc F ∧ (productUniformMeasure.map F = Measure.pi fun α => measureInProof_6 (∏ b with c b = argumentInProof_458 α, Q b : ℕ)) ∧
+      ∀ b α, argumentInProof_458 α = c b → ∀ ω ω' : MixedSampleSpace, ω (coordIndex (Q b) (idx (b, α))) = ω' (coordIndex (Q b) (idx (b, α))) →
         F ω α ≡ F ω' α [ZMOD Q b] := by
   classical
-  have e : ∀ α, ∏ b with c b = detEqFromCols α, Q b = ∏ b : {b // c b = detEqFromCols α}, Q b := fun α =>
+  have e : ∀ α, ∏ b with c b = argumentInProof_458 α, Q b = ∏ b : {b // c b = argumentInProof_458 α}, Q b := fun α =>
     Finset.prod_subtype _ (by simp) _
   simp only [e]
   have : ∀ b, NeZero (Q b) := fun b => ⟨by have := hQ b; omega⟩
-  have : ∀ α, NeZero (∏ b : {b // c b = detEqFromCols α}, Q b) := fun α => ⟨Finset.prod_ne_zero_iff.2 fun b _ => NeZero.ne _⟩
-  let evalLeN := fun α => ZMod.prodEquivPi (fun b : {b // c b = detEqFromCols α} => Q b) fun b b' h => hc (Subtype.coe_ne_coe.2 h)
-  let comapFiniteIndex : (Σ α, {b // c b = detEqFromCols α}) ↪ ℕ := ⟨fun p => idx (p.2, p.1), by
+  have : ∀ α, NeZero (∏ b : {b // c b = argumentInProof_458 α}, Q b) := fun α => ⟨Finset.prod_ne_zero_iff.2 fun b _ => NeZero.ne _⟩
+  let evalLeN := fun α => ZMod.prodEquivPi (fun b : {b // c b = argumentInProof_458 α} => Q b) fun b b' h => hc (Subtype.coe_ne_coe.2 h)
+  let comapFiniteIndex : (Σ α, {b // c b = argumentInProof_458 α}) ↪ ℕ := ⟨fun p => idx (p.2, p.1), by
     rintro ⟨α, b, hb⟩ ⟨α', b', hb'⟩ h
     obtain ⟨rfl, rfl⟩ : b = b' ∧ α = α' := Prod.ext_iff.1 (idx.injective h)
     rfl⟩
-  have hE := (coordGt_3 (fun p : Σ α, {b // c b = detEqFromCols α} => Q p.2) (fun p => hQ _) comapFiniteIndex).comp (ResidueGeometry.uniqueApplySymmApply
-    ((Equiv.piCurry fun α (b : {b // c b = detEqFromCols α}) => ZMod (Q b)).trans
+  have hE := (coordGt_3 (fun p : Σ α, {b // c b = argumentInProof_458 α} => Q p.2) (fun p => hQ _) comapFiniteIndex).comp (ResidueGeometry.uniqueApplySymmApply
+    ((Equiv.piCurry fun α (b : {b // c b = argumentInProof_458 α}) => ZMod (Q b)).trans
       (Equiv.piCongrRight fun α => (evalLeN α).symm.toEquiv)))
   refine ⟨_, hE.1.comp fun x α => ((x α).val : ℤ), measureIdentity_16 hE, fun b α hb ω ω' h => ?_⟩
   have hrootsInProof_9 : ∀ x, (((ZMod.val x : ℕ) : ℤ) : ZMod (Q b)) = evalLeN α x ⟨b, hb.symm⟩ := fun x => by
     rw [Int.cast_natCast, ZMod.natCast_val]
-    exact ((ZMod.prodEquivPi_apply (fun b : {b // c b = detEqFromCols α} => Q b) _ x ⟨b, hb.symm⟩).trans
+    exact ((ZMod.prodEquivPi_apply (fun b : {b // c b = argumentInProof_458 α} => Q b) _ x ⟨b, hb.symm⟩).trans
       (ZMod.castHom_apply _)).symm
   have key : ∀ ω : MixedSampleSpace, ((((evalLeN α).symm fun b => coordVar (Q b) (idx (b, α)) ω).val : ℤ) : ZMod (Q b)) =
       coordVar (Q b) (idx (b, α)) ω := fun ω => by
@@ -87,18 +87,18 @@ theorem flatLeCard (hQ : ∀ b, 2 ≤ Q b) (hc : Pairwise fun b b' => Nat.Coprim
 
 theorem exists_etaleChart {Z : σ → MixedSampleSpace → ℤ} (l : ∀ α, Loc (Z α)) (hQ : ∀ b, 2 ≤ Q b)
     (hc : Pairwise fun b b' => Nat.Coprime (Q b) (Q b')) (idx : κ × σ ↪ ℕ) :
-    ∃ g : subgroupEquiv, ∀ b α, detEqFromCols α = c b → ∀ h : subgroupEquiv,
-      (∀ ω, (g⁻¹ * h * g : subgroupEquiv).1 ω (coordIndex (Q b) (idx (b, α))) = ω (coordIndex (Q b) (idx (b, α)))) →
+    ∃ g : mixedRenamingGroup, ∀ b α, argumentInProof_458 α = c b → ∀ h : mixedRenamingGroup,
+      (∀ ω, (g⁻¹ * h * g : mixedRenamingGroup).1 ω (coordIndex (Q b) (idx (b, α))) = ω (coordIndex (Q b) (idx (b, α)))) →
       productUniformMeasure.real {ω | ¬ Z α ω ≡ moveVar h (Z α) ω [ZMOD Q b]} ≤
-        2 * fderivEqAdd (productUniformMeasure.map fun ω α => Z α ω % (∏ b with c b = detEqFromCols α, Q b : ℕ))
-          (Measure.pi fun α => measureInProof_6 (∏ b with c b = detEqFromCols α, Q b : ℕ)) := by
-  obtain ⟨F, lF, hF, hres⟩ := flatLeCard detEqFromCols c hQ hc idx
-  have locInProof_68 : Loc fun ω α => Z α ω % (∏ b with c b = detEqFromCols α, Q b : ℕ) :=
-    (ResidueGeometry.Loc.productSubmodules l).comp fun x α => x α % (∏ b with c b = detEqFromCols α, Q b : ℕ)
+        2 * tvDist (productUniformMeasure.map fun ω α => Z α ω % (∏ b with c b = argumentInProof_458 α, Q b : ℕ))
+          (Measure.pi fun α => measureInProof_6 (∏ b with c b = argumentInProof_458 α, Q b : ℕ)) := by
+  obtain ⟨F, lF, hF, hres⟩ := flatLeCard argumentInProof_458 c hQ hc idx
+  have locInProof_68 : Loc fun ω α => Z α ω % (∏ b with c b = argumentInProof_458 α, Q b : ℕ) :=
+    (ResidueGeometry.Loc.pi l).comp fun x α => x α % (∏ b with c b = argumentInProof_458 α, Q b : ℕ)
   obtain ⟨g, hg⟩ := realBound_2 lF locInProof_68
   rw [hF, absSubCommMeasureEq] at hg
   refine ⟨g, fun b α hb h hh => ?_⟩
-  set supportLeLog : MixedSampleSpace → Prop := fun ω => moveVar g F ω ≠ fun α => Z α ω % (∏ b with c b = detEqFromCols α, Q b : ℕ) with hUnivGtGood
+  set supportLeLog : MixedSampleSpace → Prop := fun ω => moveVar g F ω ≠ fun α => Z α ω % (∏ b with c b = argumentInProof_458 α, Q b : ℕ) with hUnivGtGood
   have hLocIdentity_21 : Loc supportLeLog := ((lF.locInProof g).evalEqZero locInProof_68).comp fun v => v.1 ≠ v.2
   have hgood : ∀ ω, ¬ supportLeLog ω → F (g.1.symm ω) α ≡ Z α ω [ZMOD Q b] := fun ω hω => by
     rw [show F (g.1.symm ω) α = _ from congrFun (not_not.1 hω) α]

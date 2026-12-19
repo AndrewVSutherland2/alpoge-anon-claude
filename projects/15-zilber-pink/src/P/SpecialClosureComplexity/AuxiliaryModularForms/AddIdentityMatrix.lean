@@ -213,9 +213,9 @@ theorem addIdentityMatrix : SubmoduleSubMembershipCondition_3 := fun D₀ D n X 
       ((one_smul _ _).trans (sub_eq_of_eq_add' s2))
     obtain ⟨γ', a, rfl⟩ := ratLog g1 t1 (eq_add_of_sub_eq' ((one_smul ℕ _).symm.trans t2))
     exact ⟨γ', a, g2⟩
-  obtain ⟨j, l, totalDegreeIffEval⟩ := h.2.1
+  obtain ⟨j, l, argumentInProof_518⟩ := h.2.1
   obtain ⟨i, S, s1, s2⟩ := IsAlgebraicSubringCondition_2.Q.eqvIffResidueIdentity.1 h.2.2
-  obtain ⟨g, g1, g2, continuousLinearMapInProof, subgroupInProof_2, t⟩ := matrixInProof_30 s lv.1 lv.2.1 b d sp c (IsAlgebraicSubringCondition_2.Q.subsemiringDep_11 h) (IsAlgebraicSubringCondition_2.Q.detIff.1 totalDegreeIffEval).2.2.1 (IsAlgebraicSubringCondition_2.Q.detIff.1 totalDegreeIffEval).2.2.2 s1 s2
-  exact ⟨g, ⟨g1.2.2, ⟨j, l, IsAlgebraicSubringCondition_2.Q.detIff.2 ⟨totalDegreeIffEval.1, (Z.subringInProof.isUnitDet_4 g1).ne_zero, continuousLinearMapInProof, subgroupInProof_2⟩⟩, IsAlgebraicSubringCondition_2.Q.eqvIffResidueIdentity.2 ⟨i, t⟩⟩, g2⟩
+  obtain ⟨g, g1, g2, continuousLinearMapInProof, subgroupInProof_2, t⟩ := matrixInProof_30 s lv.1 lv.2.1 b d sp c (IsAlgebraicSubringCondition_2.Q.subsemiringDep_11 h) (IsAlgebraicSubringCondition_2.Q.detIff.1 argumentInProof_518).2.2.1 (IsAlgebraicSubringCondition_2.Q.detIff.1 argumentInProof_518).2.2.2 s1 s2
+  exact ⟨g, ⟨g1.2.2, ⟨j, l, IsAlgebraicSubringCondition_2.Q.detIff.2 ⟨argumentInProof_518.1, (Z.subringInProof.isUnitDet_4 g1).ne_zero, continuousLinearMapInProof, subgroupInProof_2⟩⟩, IsAlgebraicSubringCondition_2.Q.eqvIffResidueIdentity.2 ⟨i, t⟩⟩, g2⟩
 
 end PureShimura.AuxiliaryModularForms.X

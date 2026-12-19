@@ -1,5 +1,5 @@
 import P.NumberFieldHouses.IntegralPointsAllDegrees.FlatIrreducible
-import P.NumberFieldHouses.PlaneModels.AbcStatementBound
+import P.NumberFieldHouses.PlaneModels.PlaneCurveCoordinateHeightBounds
 import P.NumberFieldHouses.IntegralPointsAllDegrees.AbcStatementLeAdd
 import P.NumberFieldHouses.IntegralPointsAllDegrees.SupportHouse
 

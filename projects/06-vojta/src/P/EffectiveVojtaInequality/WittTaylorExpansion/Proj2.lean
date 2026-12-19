@@ -321,19 +321,19 @@ theorem liftCondition_36 : LiftCondition_83 := by
   refine ⟨c₄ * k + 1, (N + 2 + 1) * (c₄ * k + 1), ?_, Nat.succ_pos _,
     actionInProof_2 monotoneWittVector submoduleMemMap submoduleMemMap_2 hn h₂ h₄⟩
   have g := hG.1
-  have hb := fun i => g.addLeMax i (N + M + n + k)
+  have hb := fun i => g.add_le_iterate i (N + M + n + k)
   have h₁ : N + 2 + n ≤ G^[1] (N + M + n + k) := by have := hb 2; have := g.addBound_4 (N + M + n + k); simp; omega
   have hM : M ≤ G^[2] (N + M + n + k) := by have := hb 2; omega
   have hN : N + 2 ≤ G^[2] (N + M + n + k) := by have := hb 2; omega
   have hMaxEqLeTrans_4 : c₂ ≤ G^[2] (N + M + n + k) := hc₂.trans (g.powBoundInProof_4 h₁)
-  have hA : 1 + M * c₂ ≤ G^[4] (N + M + n + k) := g.add_memInProof (by have := hb 3; omega) (g.mulLeMax hM hMaxEqLeTrans_4)
-  have hB : 1 + M * c₂ + M * (N + 2) ≤ G^[5] (N + M + n + k) := g.add_memInProof hA (g.up (g.mulLeMax hM hN) (by norm_num))
+  have hA : 1 + M * c₂ ≤ G^[4] (N + M + n + k) := g.add_le_iterate_succ (by have := hb 3; omega) (g.mul_le_iterate_succ hM hMaxEqLeTrans_4)
+  have hB : 1 + M * c₂ + M * (N + 2) ≤ G^[5] (N + M + n + k) := g.add_le_iterate_succ hA (g.up (g.mul_le_iterate_succ hM hN) (by norm_num))
   have hD : 1 + (1 + M * c₂ + M * (N + 2)) + n ≤ G^[7] (N + M + n + k) :=
-    g.add_memInProof (g.add_memInProof (by have := hb 5; omega) hB) (by have := hb 6; omega)
+    g.add_le_iterate_succ (g.add_le_iterate_succ (by have := hb 5; omega) hB) (by have := hb 6; omega)
   have hMaxIdentity_2 : c₄ ≤ G^[8] (N + M + n + k) := hc₄.trans (g.powBoundInProof_4 hD)
   have hE : c₄ * k + 1 ≤ G^[10] (N + M + n + k) :=
-    g.add_memInProof (g.mulLeMax hMaxIdentity_2 (by have := hb 8; omega)) (by have := hb 9; omega)
-  have hF : (N + 4) * (c₄ * k + 1) ≤ G^[11] (N + M + n + k) := g.mulLeMax (by have := hb 10; omega) hE
+    g.add_le_iterate_succ (g.mul_le_iterate_succ hMaxIdentity_2 (by have := hb 8; omega)) (by have := hb 9; omega)
+  have hF : (N + 4) * (c₄ * k + 1) ≤ G^[11] (N + M + n + k) := g.mul_le_iterate_succ (by have := hb 10; omega) hE
   have heq : c₄ * k + 1 + (N + 2 + 1) * (c₄ * k + 1) = (N + 4) * (c₄ * k + 1) := by ring
   rw [heq]
   exact hG.le hF (by norm_num)

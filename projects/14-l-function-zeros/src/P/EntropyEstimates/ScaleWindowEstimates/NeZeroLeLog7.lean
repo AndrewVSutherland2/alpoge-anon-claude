@@ -141,21 +141,21 @@ theorem zModMatrix_14 {κ m N N₁ : ℕ} [NeZero N] [NeZero N₁] {𝓔 : Finse
   ring
 
 theorem neZeroLeLog_16 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition), padicAlgCl c sc g →
-    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl hMap : ℕ),
-      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl hMap →
+    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl argumentInProof_413 : ℕ),
+      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl argumentInProof_413 →
     ∀ 𝓔 : Finset (matrixInProof_2 κ m → ℤ), Function.Injective (matrixInProof_47 𝓔 N) →
     ∀ qInProof : ℝ, (∀ x α, |(matrixInProof_47 𝓔 N x α : ℝ)| ≤ qInProof) → Real.log qInProof ≤ Θ ^ 2 →
     ∀ (Q : Fin (m + 1) → ℕ) [∀ i, NeZero (Q i)], (∀ i, qInProof * sc.T ^ c ≤ Q i) →
       (∀ i, Real.log (Q i) ≤ sc.T ^ (1 / 1000 : ℝ) / 2) →
-    ∀ J : ∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc (Q α.2) (icoIndicator_2 g i₀ kl hMap α),
+    ∀ J : ∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc (Q α.2) (icoIndicator_2 g i₀ kl argumentInProof_413 α),
     ∀ (N₁ : ℕ) [NeZero N₁], (N₁ : ℝ) * sc.T ^ 10 ≤ N → (N : ℝ) ≤ 2 * N₁ * sc.T ^ 10 →
     ∀ (X₀ : MixedSampleSpace → CoeffEvalCondition 𝓔 N) (D : MixedSampleSpace → (matrixInProof_2 κ m → ZMod N₁)) (B' : MixedSampleSpace → AffineHeightSubfieldCondition (κ := κ) Q),
       IsUniformLocal (fun o => (X₀ o, D o, B' o)) →
-      dist ((FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun o => zMod_19 1 (B' o) (zMod_15 (X₀ o) (D o))) ⊞₂ entropyFiltration w.A.toGaussianGeometry B')
-        ((FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y
+      dist ((FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun o => zMod_19 1 (B' o) (zMod_15 (X₀ o) (D o))) ⊞₂ entropyFiltration w.A.toGaussianGeometry B')
+        ((FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y
             (fun o => zMod_2 (Q := fun α : matrixInProof_2 κ m => Q α.2) (q := fun _ => N₁) (zMod_19 1 (B' o) (X₀ o)) (D o)) ⊞₂ entropyFiltration w.A.toGaussianGeometry B') ≤ ResidueFamilyEstimates.oneInProof sc 2 := by
   refine ⟨1, 3000, ?_⟩
-  intro w sc g hE ε Θ r κ m N _ ϖ i₀ kl hMap hS 𝓔 _ qInProof _ _ Q _ _ hLogLePow_11 J N₁ _ hN₁ _ X₀ D B' hU
+  intro w sc g hE ε Θ r κ m N _ ϖ i₀ kl argumentInProof_413 hS 𝓔 _ qInProof _ _ Q _ _ hLogLePow_11 J N₁ _ hN₁ _ X₀ D B' hU
   have hT := hE.subfieldIdentity_2
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := le_trans (one_le_pow₀ (by norm_num)) hT.1
   have hT0Impl : (0 : ℝ) < sc.T := lt_of_lt_of_le one_pos coefficientNormInProof
@@ -225,7 +225,7 @@ theorem neZeroLeLog_16 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ
       (cardOfBijectiveCardCongrGt (Finite.injective_iff_bijective.mp hInjectiveIdentity_14)) _ hU
     have h2 := FamilyOperations.comapGt FamilyOperations.toFunInvFunMap _ h1
     exact FamilyOperations.comapGt FamilyOperations.toFunInvFunMap _ h2
-  have hU2Impl : IsUniformLocal (fun o =>
+  have argumentInProof_197 : IsUniformLocal (fun o =>
       zMod_2 (Q := fun α : matrixInProof_2 κ m => Q α.2) (q := fun _ => N₁) (zMod_19 1 (B' o) (X₀ o)) (D o)) := by
     have h1 := FamilyOperations.comapGt
       (cardOfBijectiveCardCongrGt (Finite.injective_iff_bijective.mp hinj2)) _ hU
@@ -244,7 +244,7 @@ theorem neZeroLeLog_16 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ
       _ ≤ ∑ α : matrixInProof_2 κ m, eventProbability (fun o => N ≤ ((X₀ o).2 α).val + N₁) := sumBound_169 _
       _ ≤ ∑ _α : matrixInProof_2 κ m, (N₁ : ℝ) / N := Finset.sum_le_sum fun α _ => addBound_548 (hξ α)
       _ = τ := by rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
-  have hd := hmodImpl _ _ extInProof hU2Impl τ inlInProof_57 hτ1 hpr
+  have hd := hmodImpl _ _ extInProof argumentInProof_197 τ inlInProof_57 hτ1 hpr
   refine (distBound _ _ _ _).trans ?_
   rw [dist_self, add_zero]
   exact hd.trans (subalgebraBound hT.1 hcard inlInProof_57 hτ2 hS0 hST)

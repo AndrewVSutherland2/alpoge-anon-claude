@@ -74,7 +74,7 @@ private theorem asIdealEqAlgebraMap (P : HeightOneSpectrum B) {x : K}
     ∃ a : B, a ∉ P.asIdeal ∧ ∃ z : B, algebraMap B K a * x = algebraMap B K z := by
   obtain ⟨a, b, hb, rfl⟩ := IsFractionRing.div_surjective (A := B) x
   have hb0Impl : b ≠ 0 := nonZeroDivisors.ne_zero hb
-  have hValueEqZero_18 : algebraMap B K b ≠ 0 := IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors hb
+  have argumentInProof_421 : algebraMap B K b ≠ 0 := IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors hb
   obtain ⟨m, hm⟩ : ∃ m : ℕ, P.intValuation b = exp (-(m : ℤ)) :=
     ⟨_, P.intValuation_eq_exp_neg_multiplicity hb0Impl⟩
   obtain ⟨Q, hQ, hQP⟩ := idealEqAsIdeal P hm

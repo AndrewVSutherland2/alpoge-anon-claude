@@ -3,13 +3,13 @@ import P.ArithmeticMiyaokaYau.BranchFrames.AuxNatCast
 
 noncomputable section
 
-namespace Arithmetic.Parshin.DataImpl
+namespace Arithmetic.Parshin.BranchFrames
 
 open Module FunctionFieldCurves IntermediateField SpecialisationHeights UnivFilterCondition Filter DynamicalSetting Val
 open scoped Classical NNReal
 
 theorem famCondition : FamCondition := by
-  intro tendstoGtCoeff sp evalIdentity_4 en addBound_2 totalDegreeIffEval I U' k₀ _ _ _ φ κ _ a hφ halg U F₀ K _ _ _ _ _ _ Φ X₀ X g n₀ n₁ N L z s b e hU hl hX hf
+  intro tendstoGtCoeff sp evalIdentity_4 en addBound_2 argumentInProof_518 I U' k₀ _ _ _ φ κ _ a hφ halg U F₀ K _ _ _ _ _ _ Φ X₀ X g n₀ n₁ N L z s b e hU hl hX hf
   subst hU
   obtain ⟨σ, hσ⟩ := sp.maximalIdealEqLog _ _ k₀ F₀ AlgebraicClosureCarrier _ _ _ hl
   obtain ⟨M, Q, hQ⟩ := en k₀ F₀ X₀ s b hf.branch L
@@ -17,7 +17,7 @@ theorem famCondition : FamCondition := by
     (tendstoGtCoeff.mat k₀ (Fin M) ⊤ _ (fun τ => (valuationBound_9 Q (e w)).map τ.φ) _ (fun i j => (tendstoGtCoeff.alg k₀ ⊤).atom _ trivial)
       ((addBound_2 k₀ ⊤).1 s M w b (fun j => (Q j).val X₀.x) (fun _ => trivial) fun _ => trivial)).2.1)
   refine ⟨C, ?_⟩
-  filter_upwards [hC, totalDegreeIffEval _ _ k₀ F₀ AlgebraicClosureCarrier _ _ _ hl X₀ X σ hX hσ g n₀ n₁ N L z s b e hf, rangeIdentity_33 sp hl hσ hX hQ,
+  filter_upwards [hC, argumentInProof_518 _ _ k₀ F₀ AlgebraicClosureCarrier _ _ _ hl X₀ X σ hX hσ g n₀ n₁ N L z s b e hf, rangeIdentity_33 sp hl hσ hX hQ,
     filterUpwardsEventuallyAllGt hσ hX Q, (eventually_all_finset (toNNRealIdentity n₀ n₁)).mpr fun w _ => valuationBoundIdentity_13 hσ Q (e w)]
     with i h1 h2 h3 h4 h5 F _ _ _ hF
   obtain ⟨m, m1, prodEqMul, maxLeMaxRightMap⟩ := h1 F hF
@@ -49,4 +49,4 @@ theorem famCondition : FamCondition := by
   exact ⟨d1.trans (mul_le_mul_of_nonneg_right le (Real.iSup_nonneg fun j => mul_nonneg (v.nonneg _) (pos w hw j).le)),
     d2.trans (mul_le_mul_of_nonneg_right le (Real.iSup_nonneg fun j => v.nonneg _))⟩
 
-end Arithmetic.Parshin.DataImpl
+end Arithmetic.Parshin.BranchFrames

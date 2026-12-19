@@ -1,6 +1,6 @@
 import P.EffectiveHeightBounds.SkolemAndPositivity.DominantIndicesEqZero
 import P.EffectiveHeightBounds.LinearRecurrences.UnivStrictBound
-import P.EffectiveHeightBounds.FormHeights.ArithmeticRoth4
+import P.EffectiveHeightBounds.FormHeights.ExplicitCorollaryConstants
 import P.EffectiveHeightBounds.FormHeights.AlgebraMap4
 
 namespace Arithmetic.Roth.Positivity
@@ -9,7 +9,7 @@ open Arithmetic.Roth.Subspace Polynomial
 
 theorem signThresholdWithGt {A : ℕ → ℕ → ℕ → ℕ → ℕ} {naturalInProof_98 : ℕ → ℕ → ℕ}
     {B : ℕ → ℕ → ℕ} (hA : ComputableCondition_9 A) (hC : ComputableCondition_8 naturalInProof_98)
-    (atNatCast : IsRecurrenceSkolemPeriodCondition) (argumentInProof_81 : IsRecurrenceNumberFieldCondition B) :
+    (atNatCast : ClassFormNondegenerate) (argumentInProof_81 : IsRecurrenceNumberFieldCondition B) :
     SignThresholdWith fun k H => rangeSupFactorial A naturalInProof_98 k (B k H) := by
   intro k H a u hu r hr s β Q hform hs m hm
   obtain ⟨K, fractionRingMvPolynomial_13, iN, σ, τ, hFinrankLeFactorial, hστ, hAevalIdentity_7⟩ := argumentInProof_81 k H a u hu
@@ -33,7 +33,7 @@ theorem signThresholdWithGt {A : ℕ → ℕ → ℕ → ℕ → ℕ} {naturalIn
     simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul, mul_one] at h1
     omega
   have hP0 : ∀ i, P i ≠ 0 := fun i h => hCoeffIdentity_5.2.2.1 i (by simp [h])
-  have hα : ArithmeticRothCondition α := by
+  have hα : IsNondegenerateBases α := by
     refine ⟨fun i h => hCoeffIdentity_5.2.1 i (by simp [h]), fun i j hij p hp h1 => hnr.2 i j hij p hp ?_⟩
     have := congrArg σ h1
     rw [map_pow, map_div₀, map_one] at this
@@ -106,7 +106,7 @@ theorem signThresholdWithGt {A : ℕ → ℕ → ℕ → ℕ → ℕ} {naturalIn
     have := (abs_lt.mp hw).1
     exact mul_pos (by linarith) h
 
-theorem signThresholdEffective (atNatCast : IsRecurrenceSkolemPeriodCondition)
+theorem signThresholdEffective (atNatCast : ClassFormNondegenerate)
     (argumentInProof_81 : ComputableCondition_46) : SignThresholdEffective := by
   obtain ⟨A, hasCompactSupportInProof_5, hA⟩ := algebraMapUnivFilter
   obtain ⟨naturalInProof_98, hCc, hC⟩ := primrecNatMul_2

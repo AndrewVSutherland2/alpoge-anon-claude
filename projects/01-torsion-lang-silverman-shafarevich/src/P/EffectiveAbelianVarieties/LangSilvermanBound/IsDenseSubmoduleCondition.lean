@@ -28,46 +28,46 @@ theorem ackGt_45 (G M : ℕ) (M₀ : M ≠ 0) (hM : (ack 9 (G + 5))! ∣ M) : Nu
   push_cast at le
   nlinarith [mul_le_mul_of_nonneg_right le D₀, Height.logHeight_nonneg z.y, mul_nonneg G.cast_nonneg D₀]
 
-private theorem logLePow_2 {H M₀ C : ℕ → ℕ} (h : ValuationCondition H) (hM : ∀ t, M₀ t ≤ H t) (hC : ∀ t, C t ≤ H t) (g d : ℕ) :
+private theorem logLePow_2 {H M₀ C : ℕ → ℕ} (h : IsGrowthFunction H) (hM : ∀ t, M₀ t ≤ H t) (hC : ∀ t, C t ≤ H t) (g d : ℕ) :
     g * ((factorialInProof_155 (fun G => (M₀ G)!) C g d + 7) * factorialInProof_155 (fun G => (M₀ G)!) C g d) ≤ H^[200] (g + d) := by
   have hg : g ≤ H^[0] (g + d) := show g ≤ g + d by omega
   have hd : d ≤ H^[0] (g + d) := show d ≤ g + d by omega
   have hδ : denseInProof (8 * g) 4 ≤ H^[20] (g + d) := by
     unfold denseInProof
     repeat' with_reducible first
-      | exact h.up ‹_› (by omega) | exact xLePow_5 h (by decide) (by omega) | apply h.add_memInProof | apply h.mulLeMax
-      | apply h.derivIdealSheafIterate_pow_le
+      | exact h.up ‹_› (by omega) | exact xLePow_5 h (by decide) (by omega) | apply h.add_le_iterate_succ | apply h.mul_le_iterate_succ
+      | apply h.pow_le_iterate_succ
   have hc : factorialInProof_155 (fun G => (M₀ G)!) C g d ≤ H^[190] (g + d) := by
     have hL : factorialInProof_118 (fun G => (M₀ G)!) (8 * g) ≤ H^[40] (g + d) := by
       unfold factorialInProof_118
       repeat' with_reducible first
         | exact h.up ‹_› (by omega) | exact xLePow_5 h (by decide) (by omega) | apply arithmeticCondition_14 h hM
-        | apply h.mulLeMax | apply h.factorialLeExp
+        | apply h.mul_le_iterate_succ | apply h.factorial_le_iterate_succ
     unfold factorialInProof_155
     generalize factorialInProof_118 _ _ = M at hL
     have hD : d * factorialInProof_15 (8 * g) 1 M ≤ H^[80] (g + d) := by
       unfold factorialInProof_15
       repeat' with_reducible first
-        | exact h.up ‹_› (by omega) | exact xLePow_5 h (by decide) (by omega) | apply h.mulLeMax | apply h.derivIdealSheafIterate_pow_le
-        | apply h.factorialLeExp
+        | exact h.up ‹_› (by omega) | exact xLePow_5 h (by decide) (by omega) | apply h.mul_le_iterate_succ | apply h.pow_le_iterate_succ
+        | apply h.factorial_le_iterate_succ
     unfold relativeForm BotLtDvdMulTheory.factorialInProof_70
     generalize d * factorialInProof_15 (8 * g) 1 M = D at hD
     generalize denseInProof (8 * g) 4 = δ at hδ
     dsimp only
     repeat' with_reducible first
       | exact h.up ‹_› (by omega) | exact xLePow_5 h (by decide) (by omega) | apply arithmeticCondition_14 h hC
-      | apply h.add_memInProof | apply h.mulLeMax | apply h.derivIdealSheafIterate_pow_le | apply h.factorialLeExp
+      | apply h.add_le_iterate_succ | apply h.mul_le_iterate_succ | apply h.pow_le_iterate_succ | apply h.factorial_le_iterate_succ
   generalize factorialInProof_155 _ C g d = c at hc
   repeat' with_reducible first
-    | exact h.up ‹_› (by omega) | exact xLePow_5 h (by decide) (by omega) | apply h.add_memInProof | apply h.mulLeMax
+    | exact h.up ‹_› (by omega) | exact xLePow_5 h (by decide) (by omega) | apply h.add_le_iterate_succ | apply h.mul_le_iterate_succ
 
 theorem heightBelow {K : Type} [Field K] [NumberField K] {A : AbelianHeights.AbelianVariety K} {m H H'}
     (h : HeightBelowInProof K A m H) (le : H ≤ H') : HeightBelowInProof K A m H' :=
   ⟨h.1.imp fun _ k => ⟨k.1, k.2.1, k.2.2.trans le⟩, fun 𝒩 n => (h.2 𝒩 n).imp fun _ k => ⟨k.1, k.2.1, k.2.2.trans le⟩⟩
 
-theorem ackGt_42 (isOpenMemTarget : SubmonoidConditionCondition_4) (cover : ArithmeticAbelianHeightsCondition_5) : EventuallyFunctionFieldCondition_3 fun g d => ack 26 (g + d + 5) := by
+theorem ackGt_42 (argumentInProof_479 : SubmonoidConditionCondition_4) (cover : ArithmeticAbelianHeightsCondition_5) : EventuallyFunctionFieldCondition_3 fun g d => ack 26 (g + d + 5) := by
   intro K _ A S good m hm H intermediateFieldAlgebraicNumbers
-  refine heightBelow (isOpenMemTarget _ (cover locInProof_2.freeRingFilterCondition _ (fun t => ack 23 (t + 5))
+  refine heightBelow (argumentInProof_479 _ (cover locInProof_2.freeRingFilterCondition _ (fun t => ack 23 (t + 5))
     (fun _ _ k => ack_mono_right 23 (Nat.add_le_add_right k 5)) (fun _ => Nat.factorial_ne_zero _) ackGt_45)
       K A S good m hm H intermediateFieldAlgebraicNumbers) (add_le_add le_rfl (mul_le_mul_of_nonneg_right (Nat.cast_le.2 ?_) ?_))
   · exact ((xLeAck (m := 24) (by omega) (logLePow_2 (M₀ := fun G => ack 9 (G + 5)) (valuationConditionAck (by omega))
@@ -77,10 +77,10 @@ theorem ackGt_42 (isOpenMemTarget : SubmonoidConditionCondition_4) (cover : Arit
   · exact add_nonneg (add_nonneg zero_le_one (Finset.sum_nonneg fun _ _ => Real.log_natCast_nonneg _))
       (logNonneg_2 K)
 
-theorem ackGt_40 (isOpenMemTarget : EventuallyFunctionFieldCondition_3 fun g d => ack 26 (g + d + 5)) :
+theorem ackGt_40 (argumentInProof_479 : EventuallyFunctionFieldCondition_3 fun g d => ack 26 (g + d + 5)) :
     HeightBelowCondition fun g d => 3 * ack 28 (g + d + 5) := by
   intro K _ A S good m hm
-  refine heightBelow (isOpenMemTarget K A S good m hm _ (AckDualTheory.ackGt_6 0 K A S good m hm)) ?_
+  refine heightBelow (argumentInProof_479 K A S good m hm _ (AckDualTheory.ackGt_6 0 K A S good m hm)) ?_
   have s₀ : 0 ≤ ∑ w ∈ S, Real.log (Ideal.absNorm w.asIdeal) + Real.log |(discr K : ℝ)| :=
     add_nonneg (Finset.sum_nonneg fun _ _ => Real.log_natCast_nonneg _) (logNonneg_2 K)
   have d₁ : (1 : ℝ) ≤ finrank ℚ K := Nat.one_le_cast.2 finrank_pos

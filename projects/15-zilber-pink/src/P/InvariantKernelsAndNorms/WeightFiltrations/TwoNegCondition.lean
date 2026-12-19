@@ -1,4 +1,4 @@
-import P.InvariantKernelsAndNorms.WeightFiltrations.TrdegGeneralTypeCondition
+import P.InvariantKernelsAndNorms.WeightFiltrations.ComplexifiedQuadraticValue
 import P.PureShimuraVarieties.DerivativeEstimates.LamNeZero
 
 set_option autoImplicit false
@@ -92,8 +92,8 @@ theorem castGtEqOne_4 : D.castGt g (c.pt v) * (LinearMap.toMatrix' (fderiv ℂ �
     rw [hR, Matrix.mul_assoc, c.op.2.2.2.2, ← mulVec_mulVec, LinearMap.toMatrix'_mulVec, hF, one_mulVec]
   have d : (1 + c.B * ((A - 1) * R)).det = A.det := by
     rw [det_one_add_mul_comm, Matrix.mul_assoc, g2, mul_one, add_sub_cancel]
-  have k : (D.natDegreeNeEval_2 D.y₀ * g * D.e2 (c.B *ᵥ v) * D.natDegreeNeEval_2 D.y₀ + (1 - D.natDegreeNeEval_2 D.y₀))ᵀ * isKillingDistinct D.L ℂ *
-      (1 + c.B * ((A - 1) * R)) = isKillingDistinct D.L ℂ := mvPolynomialIdentity_4 fun u x => by
+  have k : (D.natDegreeNeEval_2 D.y₀ * g * D.e2 (c.B *ᵥ v) * D.natDegreeNeEval_2 D.y₀ + (1 - D.natDegreeNeEval_2 D.y₀))ᵀ * killingMatrix D.L ℂ *
+      (1 + c.B * ((A - 1) * R)) = killingMatrix D.L ℂ := mvPolynomialIdentity_4 fun u x => by
     have b : ∀ s w, lamNeZero_2 D (D.natDegreeNeEval_2 D.y₀ *ᵥ s) (c.B *ᵥ w) = lamNeZero_2 D s (c.B *ᵥ w) := fun s w => by
       rw [← mapSmulMapSubEq, xIdentity_16 (mulVecMulVecMemEq c w)]
     have a := e3Impl _ (R *ᵥ x) (addIdentityMulVecNegEq D.mem u)

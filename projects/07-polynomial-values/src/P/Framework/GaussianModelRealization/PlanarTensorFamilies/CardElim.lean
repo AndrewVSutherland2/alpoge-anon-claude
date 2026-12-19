@@ -64,7 +64,7 @@ section powers
 variable {F : Flat} (hF : F.IsPositivelyHomogeneous) {S : Type} {𝒱 : Ultrafilter S} {l : ℝ} (h0 : 0 < l) (h1 : l < 1)
 include hF h0 h1
 
-private theorem tagLePow (k : ℕ) : ∀ {C : Type} {𝒜 : S → Type} [∀ σ, Fintype (𝒜 σ)] {u : C → ∀ σ, mvPolynomialMatrix (𝒜 σ)}
+private theorem tagLePow (k : ℕ) : ∀ {C : Type} {𝒜 : S → Type} [∀ σ, Fintype (𝒜 σ)] {u : C → ∀ σ, PlanarTensorFamily (𝒜 σ)}
     {c₀ : C} {r : CardMonoCondition C Unit}, KroneckerMapTagTheory.PairMemDomUpperData F 𝒱 u c₀ r → ∀ {ι ρ : Type} [Fintype ι] [Fintype ρ] [DecidableEq ρ]
     (a : ι → Tag C) (v : Matrix ρ ι ℚ), l * cardElim_4 r c₀ a v ^ 2 ^ k ≤
       (r.N (fun _ : ρ => ⟨(), 0⟩) (fun i => ⟨(a i).c, l * (a i).h⟩) v : ℝ) ^ 2 ^ k := by
@@ -85,7 +85,7 @@ private theorem tagLePow (k : ℕ) : ∀ {C : Type} {𝒜 : S → Type} [∀ σ,
     refine le_trans (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (sq_nonneg _) ?_ _) h0.le) square
     rwa [sq]
 
-private theorem cardElimLeMul {C : Type} {𝒜 : S → Type} [∀ σ, Fintype (𝒜 σ)] {u : C → ∀ σ, mvPolynomialMatrix (𝒜 σ)} {c₀ : C}
+private theorem cardElimLeMul {C : Type} {𝒜 : S → Type} [∀ σ, Fintype (𝒜 σ)] {u : C → ∀ σ, PlanarTensorFamily (𝒜 σ)} {c₀ : C}
     {r : CardMonoCondition C Unit} (W : KroneckerMapTagTheory.PairMemDomUpperData F 𝒱 u c₀ r) {ι ρ : Type} [Fintype ι] [Fintype ρ] [DecidableEq ρ]
     (a : ι → Tag C) (v : Matrix ρ ι ℚ) :
     cardElim_4 r c₀ a v ≤ r.N (fun _ : ρ => ⟨(), 0⟩) (fun i => ⟨(a i).c, l * (a i).h⟩) v := by
@@ -102,11 +102,11 @@ private theorem cardElimLeMul {C : Type} {𝒜 : S → Type} [∀ σ, Fintype (�
 end powers
 
 theorem elimDistinctFilter {F : Flat} (hF : F.IsPositivelyHomogeneous) {S C : Type} {𝒱 : Ultrafilter S} {𝒜 : S → Type} [∀ σ, Fintype (𝒜 σ)]
-    (hA : ∀ᶠ σ in (𝒱 : Filter S), Nonempty (𝒜 σ)) {u : C → ∀ σ, mvPolynomialMatrix (𝒜 σ)} (hu : IdealMembershipCondition (𝒱 : Filter S) u)
-    (hb : IocEvalIffCondition F (𝒱 : Filter S) u fun (_ : Unit) σ => mvPolynomialMatrix.subInProof_9 (𝒜 σ)) {c₀ : C}
+    (hA : ∀ᶠ σ in (𝒱 : Filter S), Nonempty (𝒜 σ)) {u : C → ∀ σ, PlanarTensorFamily (𝒜 σ)} (hu : IdealMembershipCondition (𝒱 : Filter S) u)
+    (hb : IocEvalIffCondition F (𝒱 : Filter S) u fun (_ : Unit) σ => PlanarTensorFamily.subInProof_9 (𝒜 σ)) {c₀ : C}
     (h₀ : ∀ᶠ σ in (𝒱 : Filter S), (u c₀ σ).MvPolynomialLenData) {r : CardMonoCondition C Unit}
     (hr : TagMatrixCondition_3 F (A := fun z : ℕ × S => 𝒜 z.2) (isHomogeneousEqMatrix elimDistinct 𝒱 : Filter (ℕ × S)) 1 (injectiveEqAlgebraMap u)
-      (fun _ z => mvPolynomialMatrix.subInProof_9 (𝒜 z.2)) r) (hc : ∀ c, r.TagMatrixCondition c c₀)
+      (fun _ z => PlanarTensorFamily.subInProof_9 (𝒜 z.2)) r) (hc : ∀ c, r.TagMatrixCondition c c₀)
     {ι ρ : Type} [Fintype ι] [Fintype ρ] [DecidableEq ρ] (a : ι → C) (v : Matrix ρ ι ℚ) {c : ℝ} (h0 : 0 ≤ c) :
     (r.N (fun _ : ρ => ⟨(), 0⟩) (Sum.elim (fun i => ⟨a i, c⟩) fun _ : ρ => ⟨c₀, 0⟩) (Matrix.fromCols v 1) : ℝ) =
       (Real.exp c - 1) * r.N (fun _ : ρ => ⟨(), 0⟩) (fun i => ⟨a i, 0⟩) v + Fintype.card ρ := by

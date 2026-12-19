@@ -2,7 +2,7 @@ import Mathlib
 import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.KummerIndexBounds.NumberFieldCondition
 
-namespace DeductionImpl.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition
+namespace ClassFieldTheory.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition
 
 noncomputable section
 
@@ -57,4 +57,4 @@ theorem cardEqSubgroupOf (P U : Subgroup G) (hfin : (P.subgroupOf U).index ≠ 0
 
 end
 
-end DeductionImpl.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition
+end ClassFieldTheory.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition

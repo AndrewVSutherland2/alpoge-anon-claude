@@ -28,11 +28,11 @@ theorem finsuppSingle_25 : ArithmeticValuationCondition_3 := by
     simp only [hE, Finsupp.add_apply, Finsupp.single_apply]
     split_ifs <;> norm_num
   obtain ⟨-, -, -, -, hex, hsum, -⟩ := (hK k F X).2 E
-  obtain ⟨f, hf, rEqZero, mvPolynomialPowerSeries⟩ := hex (by rw [hg, deg]; norm_num) P
+  obtain ⟨f, hf, argumentInProof_438, mvPolynomialPowerSeries⟩ := hex (by rw [hg, deg]; norm_num) P
   replace mvPolynomialPowerSeries : P.valuationIdentity f = -1 := by omega
-  have low : ∀ R, -E R ≤ R.valuationIdentity f := fun R => (R.valuationIdentityIff rEqZero).1 ((cl.placeCondition k F E f).1 hf R)
+  have low : ∀ R, -E R ≤ R.valuationIdentity f := fun R => (R.valuationIdentityIff argumentInProof_438).1 ((cl.placeCondition k F E f).1 hf R)
   have notBallCountable : ∀ c, f ≠ algebraMap k F c := fun c h => by
-    have := cl.ratFunc k F P c (by rintro rfl; exact rEqZero (by simpa using h))
+    have := cl.ratFunc k F P c (by rintro rfl; exact argumentInProof_438 (by simpa using h))
     rw [← h] at this
     omega
   have mvPolynomialEval_2 : Q.valuationIdentity f = -1 := by
@@ -57,13 +57,13 @@ theorem finsuppSingle_25 : ArithmeticValuationCondition_3 := by
   obtain ⟨fin, hdegImpl⟩ := cl.sumMax k F f notBallCountable
   have two : finrank k⟮f⟯ F = 2 := by
     have mem : ∀ R, R.valuationIdentity f = -1 → R ∈ (evalLePow k f).support := fun R h => by
-      rw [Finsupp.mem_support_iff, valuationIdentityIdentity_4 cl.ratFunc_4 rEqZero]
+      rw [Finsupp.mem_support_iff, valuationIdentityIdentity_4 cl.ratFunc_4 argumentInProof_438]
       omega
     rw [EqnLocallyOpensToBaseData.sumMax, Finsupp.sum, Finset.sum_eq_add_of_mem P Q (mem P mvPolynomialPowerSeries) (mem Q mvPolynomialEval_2) hPQ fun R _ h => by
       have := low R
       rw [eRImpl R h.1 h.2] at this
-      rw [valuationIdentityIdentity_4 cl.ratFunc_4 rEqZero]
-      omega, valuationIdentityIdentity_4 cl.ratFunc_4 rEqZero, valuationIdentityIdentity_4 cl.ratFunc_4 rEqZero, mvPolynomialPowerSeries, mvPolynomialEval_2] at hdegImpl
+      rw [valuationIdentityIdentity_4 cl.ratFunc_4 argumentInProof_438]
+      omega, valuationIdentityIdentity_4 cl.ratFunc_4 argumentInProof_438, valuationIdentityIdentity_4 cl.ratFunc_4 argumentInProof_438, mvPolynomialPowerSeries, mvPolynomialEval_2] at hdegImpl
     omega
   have : Algebra.IsQuadraticExtension k⟮f⟯ F := ⟨two⟩
   have := (cl.ratFunc_19 k F k⟮f⟯ fun h => by
@@ -80,7 +80,7 @@ theorem finsuppSingle_25 : ArithmeticValuationCondition_3 := by
   have hQ : Q.injectiveIdentity_2 (CommAlgebraMapNeTopData.toRingEquivRingEquiv σ) = P := by
     by_contra h
     by_cases h' : Q.injectiveIdentity_2 (CommAlgebraMapNeTopData.toRingEquivRingEquiv σ) = Q
-    · exact hσ ((cl.inertia k k⟮f⟯ F Q f⁻¹ (by rw [Q.orderIdentity cl.unfoldVAdd rEqZero, mvPolynomialEval_2]; rfl)).2 σ 1 h'
+    · exact hσ ((cl.inertia k k⟮f⟯ F Q f⁻¹ (by rw [Q.orderIdentity cl.unfoldVAdd argumentInProof_438, mvPolynomialEval_2]; rfl)).2 σ 1 h'
         (pEqQ_2 (by ext; rfl)) (by simp [σf]))
     · have h1 := low (Q.injectiveIdentity_2 (CommAlgebraMapNeTopData.toRingEquivRingEquiv σ))
       have h2 := tr Q f

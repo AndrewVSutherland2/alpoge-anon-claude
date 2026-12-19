@@ -16,7 +16,7 @@ private theorem famInProof_41 (hM : NeZeroSubmoduleCondition_2) (S : PrimesPminL
   exact ⟨E, hM _ Z E p p' hE hp⟩
 
 private theorem famSubmodule (hZInProof : NeZeroSubmoduleCondition_7) (S : PrimesPminLogPminData d n) {σ : Type} [Fintype σ] [DecidableEq σ] {Z : σ → submoduleInProof_16}
-    {p m : ℝ} (h : FamImpl S Z p m) (hL : ∀ α, Loc (Z α)) (g : subgroupEquiv) : FamImpl S (submoduleInProof_21 g Z) p m := by
+    {p m : ℝ} (h : FamImpl S Z p m) (hL : ∀ α, Loc (Z α)) (g : mixedRenamingGroup) : FamImpl S (submoduleInProof_21 g Z) p m := by
   obtain ⟨B, hB, hW⟩ := h
   refine ⟨B, hB, fun P hP logHeightInProof_8 => ?_⟩
   obtain ⟨E, hE⟩ := hW P hP logHeightInProof_8

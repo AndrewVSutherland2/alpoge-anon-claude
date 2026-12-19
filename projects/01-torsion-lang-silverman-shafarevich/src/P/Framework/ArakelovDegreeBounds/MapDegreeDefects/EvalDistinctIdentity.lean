@@ -196,7 +196,7 @@ theorem flatIdentity_7 (X : A.M.Sub (ι ⊕ κ)) (Y : A.M.Sub (ι' ⊕ κ')) :
       Sum.elim (fun _ => 0) (y ∘ .inr) := by ext (i | i) <;> rfl
   rw [e₁, e₂]
 
-theorem comapSubmoduleIdentity_81 (S : A.M.Sub ι) (S' : A.M.Sub κ) : directSumSubspace S S' =
+theorem comapIdentity_81 (S : A.M.Sub ι) (S' : A.M.Sub κ) : directSumSubspace S S' =
     S.comap (intMatrixCast ℚ (projLeftMatrix ι κ)) ⊓ S'.comap (intMatrixCast ℚ (projLeftMatrix κ ι) * reindexMatrix ℚ (.sumComm ι κ)) := by
   refine sIdentity_6 fun y => ?_
   change _ ↔ arithmeticAction A.M.W _ y ∈ S.1 ∧ arithmeticAction A.M.W _ y ∈ S'.1
@@ -205,7 +205,7 @@ theorem comapSubmoduleIdentity_81 (S : A.M.Sub ι) (S' : A.M.Sub κ) : directSum
 
 theorem appIdentity_23 (φ : A.M.toSubmoduleSystem.Hom A.M.toSubmoduleSystem) (S : A.M.Sub ι) (S' : A.M.Sub κ) :
     φ.app (ι ⊕ κ) (directSumSubspace S S') = directSumSubspace (φ.app ι S) (φ.app κ S') := by
-  rw [comapSubmoduleIdentity_81, comapSubmoduleIdentity_81, map_inf, φ.app_comap, φ.app_comap]
+  rw [comapIdentity_81, comapIdentity_81, map_inf, φ.app_comap, φ.app_comap]
 
 theorem valueNonneg_29 (t : Matrix κ ι ℤ) {S : A.M.Sub ι} (h : A.IsStepGenerated S) : 0 ≤ A.globalImageDefect t S := by
   rw [primesENNRealIdentity (summableFinrankNe t h)]; exact ENNReal.toReal_nonneg

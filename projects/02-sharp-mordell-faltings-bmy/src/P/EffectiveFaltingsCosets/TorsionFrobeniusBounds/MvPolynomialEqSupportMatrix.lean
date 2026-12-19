@@ -25,7 +25,7 @@ theorem aevalIdentity_153 {S : UltrafilterTendstoTendstoCharZero} {R : Type} [Co
   refine congrArg (fun f => aeval f P) (funext fun s => ?_)
   rcases s with i | i <;> simp
 
-theorem exceptionalGt_2 {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : BallEtaleSizedIteratesData G) {S : UltrafilterTendstoTendstoCharZero} {g M : ℕ} {θ : S.k}
+theorem exceptionalGt_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hT : BallEtaleSizedIteratesData G) {S : UltrafilterTendstoTendstoCharZero} {g M : ℕ} {θ : S.k}
     (hS : S.GenCardCondition g θ) (hGLeM : g ≤ M) {q : S.G.Point S.E} {totalDegreeGt : Fin (S.r + 1) → S.E} (hq : q.SrcCompatAevalIffTgtData totalDegreeGt)
     (hxq : ∀ l, Exceptional M fun _ : Unit => totalDegreeGt l) {o : Fin (S.r + 1)} {e : Fin (S.r + 1) → S.E} (he : e o = 1)
     (h0 : (0 : S.G.Point S.E).SrcCompatAevalIffTgtData e) (l : Fin (S.r + 1)) : Exceptional (G^[2] M) fun _ : Unit => e l := by
@@ -66,7 +66,7 @@ theorem exceptionalGt_2 {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : Ball
   rw [hOneIdentity_13]
   exact exceptionalGtAeval hG hT W hW (hB l) (hB o) hB0
 
-theorem mvPolynomialEqSupportMatrix {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : BallEtaleSizedIteratesData G) (errInProof_16 : MvPolynomialTotalDegreeCondition_14 G) (hSW : PointSupportMatrixCondition_3 G)
+theorem mvPolynomialEqSupportMatrix {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hT : BallEtaleSizedIteratesData G) (errInProof_16 : MvPolynomialTotalDegreeCondition_14 G) (hSW : PointSupportMatrixCondition_3 G)
     (torsionPoints_3 : CharZeroIsAlgClosedCondition_39 G) (S : UltrafilterTendstoTendstoCharZero) {g : ℕ} {θ : S.k} (hA : S.PointSupportMatrixCondition_2 g θ) {L : Type} [Field L]
     [Algebra S.k L] [Algebra S.E L] [IsScalarTower S.k S.E L] {δ : S.G.Point L} {finiteIndexInProof_48 : Fin (S.r + 1)}
     {b : Fin (S.r + 1) → L} {T : Finset (Fin (S.r + 1))} (hδ : S.AlgebraicIndependentAlgOfSize_2 g δ finiteIndexInProof_48 b T)
@@ -97,7 +97,7 @@ theorem mvPolynomialEqSupportMatrix {G : ℕ → ℕ} (hG : ValuationCondition G
     exact h
   obtain ⟨n, Ψ, o', y, hn0Impl, hAddSubgroupDistinct, hclImpl, hinv, hy, hahnSeries_9, hysImpl⟩ := cardEqValue hG hT hSW S hS hZImpl hZu hδ hH Ω
   set m₁ := G^[3 * n + 10] g with hm₁
-  have hHomogeneous_3 : g ≤ m₁ := hG.bLePow _ g
+  have hHomogeneous_3 : g ≤ m₁ := hG.le_iterate _ g
   have hfix : ∀ σ : Ω ≃ₐ[S.E] Ω, (∀ l, σ (algebraMap K₀ Ω (ζ l)) = algebraMap K₀ Ω (ζ l)) →
       S.G.map S.homogeneous ((σ : Ω →ₐ[S.E] Ω).restrictScalars S.k) Ψ = Ψ := by
     intro σ hσ
@@ -115,7 +115,7 @@ theorem mvPolynomialEqSupportMatrix {G : ℕ → ℕ} (hG : ValuationCondition G
     by_contra h
     exact hAnalyticAtEqBy_3.lamNeZero (funext fun l => not_not.1 fun h' => h ⟨l, h'⟩)
   set m₂ := G^[6] m₁ with hm₂
-  have hHomogeneous_5 : g ≤ m₂ := hHomogeneous_3.trans (hG.bLePow 6 m₁)
+  have hHomogeneous_5 : g ≤ m₂ := hHomogeneous_3.trans (hG.le_iterate 6 m₁)
   have hF0 : aeval (Sum.elim ζ fun i => algebraMap S.E K₀ (c i)) (A l₀) ≠ 0 := by
     intro h0Impl
     apply hl₀
@@ -230,10 +230,10 @@ theorem mvPolynomialEqSupportMatrix {G : ℕ → ℕ} (hG : ValuationCondition G
   obtain ⟨submoduleInProof_69, hSubmodule_39, hPowEqMulLeMulOfNonnegRight_9⟩ := boundedDegree_139 o
   have hAevalEqCol : aeval W submoduleInProof_69 = μ₀ := by rw [hPowEqMulLeMulOfNonnegRight_9, hUe o, he1, mul_one]
   set M := G^[8] m₂ with hM
-  have hAddEqFieldSimp_3 : m₂ ≤ M := hG.bLePow 8 m₂
+  have hAddEqFieldSimp_3 : m₂ ≤ M := hG.le_iterate 8 m₂
   have hExceptionalEqBy : ∀ l, Exceptional M fun _ : Unit => e l := by
     intro l
-    have h := exceptionalGt_2 hG hT hS (hHomogeneous_5.trans (hG.bLePow 6 m₂)) hq hHomogeneous_19 he1 h0 l
+    have h := exceptionalGt_2 hG hT hS (hHomogeneous_5.trans (hG.le_iterate 6 m₂)) hq hHomogeneous_19 he1 h0 l
     rw [← Function.iterate_add_apply] at h
     exact h
   have hWs : ∀ p, Exceptional M fun _ : Unit => W p := by
@@ -244,14 +244,14 @@ theorem mvPolynomialEqSupportMatrix {G : ℕ → ℕ} (hG : ValuationCondition G
       rw [hAevalGt_4, map_zero] at h1
       exact h1
     · exact (hc i).mono hAddEqFieldSimp_3
-    · exact (hHomogeneous_19 i).mono (hG.powLeSize (by norm_num) le_rfl)
+    · exact (hHomogeneous_19 i).mono (hG.iterate_mono (by norm_num) le_rfl)
     · exact hExceptionalEqBy i
   have extInProof_24 : 5 * m₂ ^ 4 ≤ M := by
-    have h1 : m₂ ≤ G^[1] m₂ + 2 := by have := hG.bLePow 1 m₂; omega
+    have h1 : m₂ ≤ G^[1] m₂ + 2 := by have := hG.le_iterate 1 m₂; omega
     have h2 : 4 ≤ G^[1] m₂ + 2 := by have := hG.addBound_4 m₂; simp only [Function.iterate_one]; omega
     have h3 : m₂ ^ 4 ≤ G^[2] m₂ := hG.powBoundInProof_33 h1 h2
     have h4 : 5 ≤ G^[2] m₂ := le_trans (by norm_num) (hG.powBoundInProof_7 m₂)
-    exact (hG.mulLeMax h4 h3).trans (hG.powLeSize (by norm_num) le_rfl)
+    exact (hG.mul_le_iterate_succ h4 h3).trans (hG.iterate_mono (by norm_num) le_rfl)
   have hrM : S.r + 1 ≤ M := hr.trans (hHomogeneous_5.trans hAddEqFieldSimp_3)
   obtain ⟨N, f, V₀, locInl, hfVImpl, hfh, hDifferentiableAtIdentity_5⟩ := aevalEqAlgebraMap_27 hG hT W hWs U (fun l => (hUbImpl l).mono extInProof_24) hrM
     (hSubmodule_39.mono extInProof_24) (by rw [hAevalEqCol]; exact hμ₀) o
@@ -346,11 +346,11 @@ theorem mvPolynomialEqSupportMatrix {G : ℕ → ℕ} (hG : ValuationCondition G
     exact hExceptionalEqBy l
   have hOneIdentity_15 := locInl.mvPolynomialNeAeval_2 hVEqNatDegree
   have hbound : G^[3] M + M ≤ G^[3 * n + 30] g := by
-    have h1 : G^[3] M + M ≤ G^[4] M := hG.add_memInProof le_rfl (hG.bLePow 3 M)
+    have h1 : G^[3] M + M ≤ G^[4] M := hG.add_le_iterate_succ le_rfl (hG.le_iterate 3 M)
     have h2 : G^[4] M = G^[4 + (8 + (6 + (3 * n + 10)))] g := by
       simp only [hM, hm₂, hm₁, Function.iterate_add_apply]
     rw [h2] at h1
-    exact h1.trans (hG.powLeSize (by omega) le_rfl)
+    exact h1.trans (hG.iterate_mono (by omega) le_rfl)
   refine ⟨Ω, inferInstance, inferInstance, inferInstance, inferInstance, homogeneousToAlgHom, Φ, elimInProof_26, n, N, f,
     V₀ ∪ Finset.univ.image e, hElimEqSmul, hElimIdentity_38, hSupportMatrixEqUniv, hn0Impl, hAddSubgroupDistinct, hOneIdentity_15.mono hbound, fun l =>
       ⟨Finset.mem_union_right _ (Finset.mem_image_of_mem e (Finset.mem_univ l)),

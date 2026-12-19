@@ -98,13 +98,13 @@ theorem hcardHT (hquotInProof_2 : ValuationConditionArithmetic_3) (hClosureMembe
     have h1 := hG.2 s
     have h2 : (s + 2) ^ 2 ≤ (s + 2) ^ (s + 2) := Nat.pow_le_pow_right (by omega) (by omega)
     nlinarith
-  have it : ∀ {i j : ℕ}, i ≤ j → G^[i] s ≤ G^[j] s := fun h => hG.powLeSize h le_rfl
+  have it : ∀ {i j : ℕ}, i ≤ j → G^[i] s ≤ G^[j] s := fun h => hG.iterate_mono h le_rfl
   let E' : FieldCharZeroCharZeroQuotData := FieldCharZeroCharZeroQuotData.mk L (Fin (n + 2)) (formsEncodeBound C) C.indep
-  let finsuppStrictBound : Option (Fin (n + 2)) → L := fun o => o.elim C.y (formsEncodeBound C)
+  let argumentInProof_399 : Option (Fin (n + 2)) → L := fun o => o.elim C.y (formsEncodeBound C)
   have hMvPolynomialEqZero_3 : C.F.eval₂ (aeval (formsEncodeBound C)).toRingHom C.y = 0 := (C.minimal C.F).mpr dvd_rfl
   have nonnegativeGt : AlgOfSize (2 * s + 1) (formsEncodeBound C) C.y :=
     MinimalPrimTheory.toRingHomAlgOfSize _ C.F C.monic modelInProof_49 hMvPolynomialEqZero_3
-  have hw0 : E'.FamImpl (G s) finsuppStrictBound := by
+  have hw0 : E'.FamImpl (G s) argumentInProof_399 := by
     refine ⟨?_, ?_, ?_⟩
     · show Fintype.card (Fin (n + 2)) ≤ G s
       simp only [Fintype.card_fin]; omega
@@ -112,10 +112,10 @@ theorem hcardHT (hquotInProof_2 : ValuationConditionArithmetic_3) (hClosureMembe
     · rintro (_ | j)
       · exact algOfSize hs1 nonnegativeGt
       · exact algOfSize (by omega) (algOfSize_3 (formsEncodeBound C) j)
-  obtain ⟨z, iooCarrier_4, hz, hspanImpl⟩ := hHquot_2 E' (G s) (Option (Fin (n + 2))) finsuppStrictBound hw0
+  obtain ⟨z, iooCarrier_4, hz, hspanImpl⟩ := hHquot_2 E' (G s) (Option (Fin (n + 2))) argumentInProof_399 hw0
   let totalDegreeGt : β × α × α → L := fun q => (C.lead : L) * isHomogeneousEqEval_2 ρ θ u (encodeBound T w) q
   choose matrixSubmodule matrixSubmoduleIntegral_3 matrixSubmoduleIntegral_2 matrixSubmoduleIntegral using C.integral
-  have hGenEqBy_6 : ∀ x ∈ IntermediateField.adjoin (gen (formsEncodeBound C)) {C.y}, x ∈ gen finsuppStrictBound := by
+  have hGenEqBy_6 : ∀ x ∈ IntermediateField.adjoin (gen (formsEncodeBound C)) {C.y}, x ∈ gen argumentInProof_399 := by
     intro x hx
     have hx' : x ∈ IntermediateField.adjoin ℚ (Set.range (formsEncodeBound C) ∪ {C.y}) := by
       rw [← IntermediateField.adjoin_adjoin_left ℚ (Set.range (formsEncodeBound C)) {C.y},
@@ -126,19 +126,19 @@ theorem hcardHT (hquotInProof_2 : ValuationConditionArithmetic_3) (hClosureMembe
     · exact IntermediateField.subset_adjoin _ _ ⟨some j, rfl⟩
     · rw [Set.mem_singleton_iff.mp h1]
       exact IntermediateField.subset_adjoin _ _ ⟨none, rfl⟩
-  have hGenEqBy_9 : ∀ q, totalDegreeGt q ∈ gen finsuppStrictBound := by
+  have hGenEqBy_9 : ∀ q, totalDegreeGt q ∈ gen argumentInProof_399 := by
     intro q
     apply hGenEqBy_6
     have hl := C.residueNeEval.2
     exact mul_mem (natCast_mem _ _) (mul_mem (mul_mem (mul_mem (hl _) (hl _)) (pow_mem (hl _) _)) (hl _))
-  have hSubsetAdjoinIdentity_6 : ∀ j, formsEncodeBound C j ∈ subalgebraInProof_16 finsuppStrictBound := fun j => Algebra.subset_adjoin ⟨some j, rfl⟩
-  have hyR : C.y ∈ subalgebraInProof_16 finsuppStrictBound := Algebra.subset_adjoin ⟨none, rfl⟩
+  have hSubsetAdjoinIdentity_6 : ∀ j, formsEncodeBound C j ∈ subalgebraInProof_16 argumentInProof_399 := fun j => Algebra.subset_adjoin ⟨some j, rfl⟩
+  have hyR : C.y ∈ subalgebraInProof_16 argumentInProof_399 := Algebra.subset_adjoin ⟨none, rfl⟩
   have hPolynomialMvPolynomial_2 : ∀ (W : Polynomial (MvPolynomial (Fin (n + 2)) ℤ)) (x : L), W.Monic →
-      W.eval₂ (aeval (formsEncodeBound C)).toRingHom x = 0 → IsIntegral (subalgebraInProof_16 finsuppStrictBound) x := by
+      W.eval₂ (aeval (formsEncodeBound C)).toRingHom x = 0 → IsIntegral (subalgebraInProof_16 argumentInProof_399) x := by
     intro W x maximalIdealValuation_2 hWx
-    let φ : MvPolynomial (Fin (n + 2)) ℤ →+* subalgebraInProof_16 finsuppStrictBound :=
-      (aeval fun j => (⟨formsEncodeBound C j, hSubsetAdjoinIdentity_6 j⟩ : subalgebraInProof_16 finsuppStrictBound)).toRingHom
-    have hφ : (algebraMap (subalgebraInProof_16 finsuppStrictBound) L).comp φ = (aeval (formsEncodeBound C)).toRingHom := by
+    let φ : MvPolynomial (Fin (n + 2)) ℤ →+* subalgebraInProof_16 argumentInProof_399 :=
+      (aeval fun j => (⟨formsEncodeBound C j, hSubsetAdjoinIdentity_6 j⟩ : subalgebraInProof_16 argumentInProof_399)).toRingHom
+    have hφ : (algebraMap (subalgebraInProof_16 argumentInProof_399) L).comp φ = (aeval (formsEncodeBound C)).toRingHom := by
       apply MvPolynomial.ringHom_ext
       · intro r; simp [φ]
       · intro i; simp [φ]
@@ -151,9 +151,9 @@ theorem hcardHT (hquotInProof_2 : ValuationConditionArithmetic_3) (hClosureMembe
     simp only [κ, Fintype.card_sum, Fintype.card_prod, Fintype.card_fin]
     have ha : card α ≤ G^[0] s := by simp only [Function.iterate_zero, id]; omega
     have hb : card β ≤ G^[0] s := by simp only [Function.iterate_zero, id]; omega
-    have h1 : card β * card α ≤ G^[1] s := hG.mulLeMax hb ha
-    have h2 : card β * card α * card α ≤ G^[2] s := hG.mulLeMax h1 (hG.up ha (by norm_num))
-    exact hG.add_memInProof (by rw [← mul_assoc]; exact h2) le_rfl
+    have h1 : card β * card α ≤ G^[1] s := hG.mul_le_iterate_succ hb ha
+    have h2 : card β * card α * card α ≤ G^[2] s := hG.mul_le_iterate_succ h1 (hG.up ha (by norm_num))
+    exact hG.add_le_iterate_succ (by rw [← mul_assoc]; exact h2) le_rfl
   have h13 : G s ≤ G^[3] s := it (i := 1) (by norm_num)
   have h23 : G (G s) ≤ G^[3] s := it (i := 2) (by norm_num)
   have hx : ∀ l, x l ∈ gen (fun o : Option E'.τ => o.elim C.y E'.y) ∧
@@ -163,8 +163,8 @@ theorem hcardHT (hquotInProof_2 : ValuationConditionArithmetic_3) (hClosureMembe
         (MinimalPrimTheory.toRingHomAlgOfSize _ _ (matrixSubmoduleIntegral_3 q) (matrixSubmoduleIntegral_2 q) (matrixSubmoduleIntegral q))⟩
     · exact ⟨(hz i).1, (hz i).2, algOfSize h23 (iooCarrier_4.2.2 i)⟩
   obtain ⟨N, P, W, inlInr, hNle, hDiscrDistinct, hPW⟩ := hquotInProof_2 G hG hT' E' (G^[3] s) C.F C.y κ x
-    (by show Fintype.card (Fin (n + 2)) ≤ _; rw [Fintype.card_fin]; exact hn.trans (hG.bLePow 3 s)) hκ
-    C.monic (boundedDegree_35 (hG.bLePow 3 s) modelInProof_49) C.minimal hx
+    (by show Fintype.card (Fin (n + 2)) ≤ _; rw [Fintype.card_fin]; exact hn.trans (hG.le_iterate 3 s)) hκ
+    C.monic (boundedDegree_35 (hG.le_iterate 3 s) modelInProof_49) C.minimal hx
   have hPowEqIterateAddApply : G^[40] (G^[3] s) = G^[43] s := (Function.iterate_add_apply G 40 3 s).symm
   rw [hPowEqIterateAddApply] at hNle hPW
   have hP1 : ∀ l, (P l).eval₂ (aeval (formsEncodeBound C)).toRingHom C.y = (N : L) *
@@ -227,35 +227,35 @@ theorem hcardHT (hquotInProof_2 : ValuationConditionArithmetic_3) (hClosureMembe
   have h8Impl : 8 * s ^ 2 ≤ G^[43] s := by
     have h1 : 8 ≤ G^[2] s := le_trans (by norm_num) (hG.powBoundInProof_7 s)
     have h2 : s ^ 2 ≤ G^[2] s := by
-      rw [sq]; exact hG.up (hG.mulLeMax (i := 0) le_rfl le_rfl) (by norm_num)
-    exact hG.up (hG.mulLeMax h1 h2) (by norm_num)
+      rw [sq]; exact hG.up (hG.mul_le_iterate_succ (i := 0) le_rfl le_rfl) (by norm_num)
+    exact hG.up (hG.mul_le_iterate_succ h1 h2) (by norm_num)
   have hDb : Bounded (G^[44] s) D :=
-    boundedDegree_15 (hG.add_memInProof le_rfl h8Impl) (boundedDegree_25 hMulIdentityEqSqrt (boundedDegree_15 le_rfl hdb))
+    boundedDegree_15 (hG.add_le_iterate_succ le_rfl h8Impl) (boundedDegree_25 hMulIdentityEqSqrt (boundedDegree_15 le_rfl hdb))
   have hPowEqLeTrans_90 : 1 ≤ G^[44] s := le_trans (by norm_num) (hG.up (hG.powBoundInProof_7 s) (by norm_num))
   have hgb : ∀ k, NatDegreeBoundedDegreeCondition (G^[45] s) (minSqrtMin k) ∧ NatDegreeBoundedDegreeCondition (G^[45] s) (hEquiv_2 k) := by
     have hLogIdentity_13 : G^[44] s ≤ G^[45] s := it (by norm_num)
     have idealInProof_69 : G^[43] s ≤ G^[45] s := it (by norm_num)
     rintro (j | _ | q | i)
-    · refine ⟨polynomialInProof_9 (boundedDegree_15 (hG.add_memInProof le_rfl hPowEqLeTrans_90) (boundedDegree_25 hDb (MinimalPrimTheory.boundedDegreeMvPolynomial j))),
+    · refine ⟨polynomialInProof_9 (boundedDegree_15 (hG.add_le_iterate_succ le_rfl hPowEqLeTrans_90) (boundedDegree_25 hDb (MinimalPrimTheory.boundedDegreeMvPolynomial j))),
         boundedDegree_35 (hPowEqLeTrans_90.trans hLogIdentity_13) (polynomialMvPolynomial_70 j)⟩
     · exact ⟨boundedDegree_35 hLogIdentity_13 (polynomialInProof_81 hDb hPowEqLeTrans_90),
-        boundedDegree_35 ((hG.bLePow 45 s)) modelInProof_49⟩
-    · exact ⟨boundedDegree_35 idealInProof_69 (hPW _).1, boundedDegree_35 (hG.bLePow 45 s) (matrixSubmoduleIntegral_2 q)⟩
-    · exact ⟨boundedDegree_35 ((hG.add_memInProof (i := 43) (b := s) le_rfl le_rfl).trans hLogIdentity_13) (polynomialInProof_31 hMulIdentityEqSqrt (hPW _).1),
+        boundedDegree_35 ((hG.le_iterate 45 s)) modelInProof_49⟩
+    · exact ⟨boundedDegree_35 idealInProof_69 (hPW _).1, boundedDegree_35 (hG.le_iterate 45 s) (matrixSubmoduleIntegral_2 q)⟩
+    · exact ⟨boundedDegree_35 ((hG.add_le_iterate_succ (i := 43) (b := s) le_rfl le_rfl).trans hLogIdentity_13) (polynomialInProof_31 hMulIdentityEqSqrt (hPW _).1),
         boundedDegree_35 idealInProof_69 (hPW _).2.1⟩
   let e := Fintype.equivFin (Fin (n + 2) ⊕ Option κ)
   let v' : Fin (Fintype.card (Fin (n + 2) ⊕ Option κ)) → L := fun k => finiteIndexInProof_72 (e.symm k)
   have hCardEqBy_31 : Fintype.card (Fin (n + 2) ⊕ Option κ) ≤ G^[5] s := by
     simp only [Fintype.card_sum, Fintype.card_fin, Fintype.card_option]
-    have h1 : n + 2 ≤ G^[4] s := hn.trans (hG.bLePow 4 s)
-    have h2 : Fintype.card κ + 1 ≤ G^[4] s := hG.add_memInProof hκ (le_trans (by omega) (hG.bLePow 3 s))
-    exact hG.add_memInProof h1 h2
+    have h1 : n + 2 ≤ G^[4] s := hn.trans (hG.le_iterate 4 s)
+    have h2 : Fintype.card κ + 1 ≤ G^[4] s := hG.add_le_iterate_succ hκ (le_trans (by omega) (hG.le_iterate 3 s))
+    exact hG.add_le_iterate_succ h1 h2
   have mvPolynomialCastRingHom_6 : ∀ i, AlgOfSize (G^[45] s) E'.y ((N : L) * z i) := by
     intro i
     have hAlgOfSizeIdentity_45 : AlgOfSize (G^[43] s) E'.y (z i) := algOfSize (h23.trans (it (by norm_num))) (iooCarrier_4.2.2 i)
     have hc := (phiInProof_4 E' (G^[43] s) _ _ hAlgOfSizeIdentity_45 hAlgOfSizeIdentity_45).2.2.2.2.2 (N : ℤ)
       (by rw [Int.natAbs_natCast]; exact hNle.trans Nat.lt_two_pow_self.le)
-    have hHquot := algOfSize (hG.valuationStrictBound_2 _).le hAlgOfSizeIdentity_45
+    have hHquot := algOfSize (hG.lt_apply _).le hAlgOfSizeIdentity_45
     have hm := (phiInProof_4 E' (G (G^[43] s)) _ _ hc hHquot).2.1
     rw [Int.cast_natCast] at hm
     refine algOfSize ?_ hm
@@ -263,7 +263,7 @@ theorem hcardHT (hquotInProof_2 : ValuationConditionArithmetic_3) (hClosureMembe
   have finInfLeD : E'.FamImpl (G^[45] s) v' := by
     refine ⟨?_, ?_, ?_⟩
     · show Fintype.card (Fin (n + 2)) ≤ _
-      rw [Fintype.card_fin]; exact hn.trans (hG.bLePow 45 s)
+      rw [Fintype.card_fin]; exact hn.trans (hG.le_iterate 45 s)
     · rw [Fintype.card_fin]; exact hCardEqBy_31.trans (it (by norm_num))
     · intro k
       show AlgOfSize _ (formsEncodeBound C) (finiteIndexInProof_72 (e.symm k))
@@ -279,25 +279,25 @@ theorem hcardHT (hquotInProof_2 : ValuationConditionArithmetic_3) (hClosureMembe
     if h : i < G (G^[45] s) then f ⟨i, h⟩ else 0
   have hPowEqPowBound_45 : G (G^[45] s) ≤ G^[2000] s := (hG.powBoundInProof_4 le_rfl).trans (it (by norm_num))
   have hfunImpl : (fun k => derivationInProof_2 C (minSqrtMin (e.symm k)) / aeval (formsEncodeBound C) D) = v' := funext fun k => hquot _
-  have hSubalgebraEqBy_27 : ∀ l, finsuppStrictBound l ∈ subalgebraInProof_16 v' := by
+  have hSubalgebraEqBy_27 : ∀ l, argumentInProof_399 l ∈ subalgebraInProof_16 v' := by
     rintro (_ | j)
-    · exact Algebra.subset_adjoin ⟨e (Sum.inr none), by simp [v', finiteIndexInProof_72, finsuppStrictBound]⟩
-    · exact Algebra.subset_adjoin ⟨e (Sum.inl j), by simp [v', finiteIndexInProof_72, finsuppStrictBound]⟩
-  have hIntervalIntegrableEqBy_2 : ∀ k, v' k ∈ gen finsuppStrictBound ∧ IsIntegral (subalgebraInProof_16 finsuppStrictBound) (v' k) := by
+    · exact Algebra.subset_adjoin ⟨e (Sum.inr none), by simp [v', finiteIndexInProof_72, argumentInProof_399]⟩
+    · exact Algebra.subset_adjoin ⟨e (Sum.inl j), by simp [v', finiteIndexInProof_72, argumentInProof_399]⟩
+  have hIntervalIntegrableEqBy_2 : ∀ k, v' k ∈ gen argumentInProof_399 ∧ IsIntegral (subalgebraInProof_16 argumentInProof_399) (v' k) := by
     intro k
-    show finiteIndexInProof_72 (e.symm k) ∈ gen finsuppStrictBound ∧ IsIntegral (subalgebraInProof_16 finsuppStrictBound) (finiteIndexInProof_72 (e.symm k))
+    show finiteIndexInProof_72 (e.symm k) ∈ gen argumentInProof_399 ∧ IsIntegral (subalgebraInProof_16 argumentInProof_399) (finiteIndexInProof_72 (e.symm k))
     generalize e.symm k = m
     rcases m with j | _ | q | i
     · exact ⟨IntermediateField.subset_adjoin _ _ ⟨some j, rfl⟩,
-        isIntegral_algebraMap (x := (⟨formsEncodeBound C j, hSubsetAdjoinIdentity_6 j⟩ : subalgebraInProof_16 finsuppStrictBound))⟩
-    · exact ⟨IntermediateField.subset_adjoin _ _ ⟨none, rfl⟩, isIntegral_algebraMap (x := (⟨C.y, hyR⟩ : subalgebraInProof_16 finsuppStrictBound))⟩
+        isIntegral_algebraMap (x := (⟨formsEncodeBound C j, hSubsetAdjoinIdentity_6 j⟩ : subalgebraInProof_16 argumentInProof_399))⟩
+    · exact ⟨IntermediateField.subset_adjoin _ _ ⟨none, rfl⟩, isIntegral_algebraMap (x := (⟨C.y, hyR⟩ : subalgebraInProof_16 argumentInProof_399))⟩
     · exact ⟨hGenEqBy_9 q, hPolynomialMvPolynomial_2 _ _ (matrixSubmoduleIntegral_3 q) (matrixSubmoduleIntegral q)⟩
     · refine ⟨mul_mem (natCast_mem _ N) (hz i).1, ?_⟩
-      have h := (isIntegral_algebraMap (R := subalgebraInProof_16 finsuppStrictBound) (A := L) (x := (N : subalgebraInProof_16 finsuppStrictBound))).mul (hz i).2
+      have h := (isIntegral_algebraMap (R := subalgebraInProof_16 argumentInProof_399) (A := L) (x := (N : subalgebraInProof_16 argumentInProof_399))).mul (hz i).2
       simpa [finiteIndexInProof_72] using h
-  have hclosed : ∀ y ∈ gen finsuppStrictBound, IsIntegral (subalgebraInProof_16 finsuppStrictBound) y → y ∈ subalgebraInProof_16 v' := by
+  have hclosed : ∀ y ∈ gen argumentInProof_399, IsIntegral (subalgebraInProof_16 argumentInProof_399) y → y ∈ subalgebraInProof_16 v' := by
     intro y hy hi
-    have hle : subalgebraInProof_16 finsuppStrictBound ≤ subalgebraInProof_16 v' := Algebra.adjoin_le (Set.range_subset_iff.mpr hSubalgebraEqBy_27)
+    have hle : subalgebraInProof_16 argumentInProof_399 ≤ subalgebraInProof_16 v' := Algebra.adjoin_le (Set.range_subset_iff.mpr hSubalgebraEqBy_27)
     have hN' : (N : L) ≠ 0 := by exact_mod_cast inlInr.ne'
     have hzvImpl : ∀ i, z i ∈ subalgebraInProof_16 v' := by
       intro i
@@ -370,6 +370,6 @@ theorem hcardHT (hquotInProof_2 : ValuationConditionArithmetic_3) (hClosureMembe
       · simp only [rel, dif_neg h, map_zero]
         exact zero_mem _
   · rw [hfunImpl]
-    exact hClosureMembership L (Option (Fin (n + 2))) _ finsuppStrictBound v' hSubalgebraEqBy_27 hIntervalIntegrableEqBy_2 hclosed
+    exact hClosureMembership L (Option (Fin (n + 2))) _ argumentInProof_399 v' hSubalgebraEqBy_27 hIntervalIntegrableEqBy_2 hclosed
 
 end Arithmetic.AbelianHeights.ThetaNullHeight.ValuationConditionArithmetic.ValuationConditionArithmetic_2

@@ -1,5 +1,5 @@
 module
-public import P.EffectiveHeightBounds.FormHeights.ArithmeticRoth8
+public import P.EffectiveHeightBounds.FormHeights.SimultaneousApproximationSetup
 public import P.EffectiveHeightBounds.FormHeights.UnfoldEqSumBound
 
 @[expose] public section
@@ -59,7 +59,7 @@ theorem expFinrank : NumberFieldConsRoundCondition := by
   have hE1 : 1 ≤ Real.exp ((Module.finrank ℚ F : ℝ) * formHeight α) := by
     rw [hE]; exact relativeLogHeightCons α
   have hq1Impl : (1 : ℝ) ≤ |(q : ℝ)| := by exact_mod_cast Int.one_le_abs hq
-  unfold arithmeticRoth_4
+  unfold intSupNorm
   refine ciSup_le fun k => ?_
   refine Fin.cases ?_ (fun i => ?_) k
   · simp only [consRound, Fin.cons_zero]

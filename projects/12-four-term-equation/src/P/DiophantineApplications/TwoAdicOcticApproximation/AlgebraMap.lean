@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.TwoAdicEighthPowers
 
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs
 
 namespace MapEqTopIffOfKerLeAevalCoeTheory
 
@@ -49,11 +49,11 @@ theorem strictMonoInProof_6 : StrictMono withZeroMultiplicative_8 := by
   intro a b hab
   exact Prod.Lex.toLex_lt_toLex.2 (Or.inr ⟨rfl, hab⟩)
 
-theorem valueEqZero_1241 (γ : WithZero (Multiplicative ℤ)) : logLeNatAbs (withZeroMultiplicative_8 γ) = 0 := by
+theorem valueEqZero_1241 (γ : WithZero (Multiplicative ℤ)) : logSize (withZeroMultiplicative_8 γ) = 0 := by
   induction γ using WithZero.recZeroCoe with
-  | zero => simp [logLeNatAbs]
+  | zero => simp [logSize]
   | coe n =>
-    simp [logLeNatAbs, withZeroMultiplicative_8, WithZero.map'_coe]
+    simp [logSize, withZeroMultiplicative_8, WithZero.map'_coe]
     rfl
 
 theorem isDedekindDomainIntegralClosure_3 (K F : Type) [Field K] [CharZero K] [Field F] [Algebra K F] (t : F)
@@ -120,9 +120,9 @@ theorem oneStrictBound_109 (K F : Type) [Field K] [CharZero K] [Field F] [Algebr
     intro v
     refine ⟨fun g => valueEqZero_1241 _, fun c => ?_⟩
     by_cases hc : c = 0
-    · simp [hc, primrecSucc]
+    · simp [hc, ord]
     · rw [hU, hconst v c hc, map_one]
-      simp [primrecSucc]
+      simp [ord]
       rfl
   refine ⟨fun x hx => ?_, fun M hM hM0Impl => ?_⟩
   · have hvImpl :
@@ -283,8 +283,8 @@ theorem algebraMapEqOne_59 {K F : Type} [Field K] [Field F] [Algebra K F] {u : V
     rw [Valuation.ne_zero_iff]; exact (_root_.map_ne_zero _).mpr hc
   have h1 := hu.1 (algebraMap K F c)
   have h2 := hu.2 c
-  unfold logLeNatAbs at h1
-  unfold primrecSucc at h2
+  unfold logSize at h1
+  unfold ord at h2
   simp only [h0, ↓reduceDIte] at h1 h2
   have h3 : WithZero.unzero h0 = 1 := by
     apply Multiplicative.toAdd.injective
@@ -844,7 +844,7 @@ theorem normIff_15 (Ω : Type) [NormedField Ω] [IsUltrametricDist Ω] :
     ∃ v : Valuation Ω Γ, ∀ a b : Ω, v a ≤ v b ↔ ‖a‖ ≤ ‖b‖ := by
   let f : ℝ → Γ := fun r => if r = 0 then 0 else
     ((Multiplicative.ofAdd (toLex (Real.log r, (0 : ℤ))) : Multiplicative (ℝ ×ₗ ℤ)) : Γ)
-  have rEqZero : f 0 = 0 := by simp [f]
+  have argumentInProof_438 : f 0 = 0 := by simp [f]
   have hfacInProof : ∀ r, r ≠ 0 → f r =
       ((Multiplicative.ofAdd (toLex (Real.log r, (0 : ℤ))) : Multiplicative (ℝ ×ₗ ℤ)) : Γ) := by
     intro r hr; simp [f, hr]
@@ -853,9 +853,9 @@ theorem normIff_15 (Ω : Type) [NormedField Ω] [IsUltrametricDist Ω] :
   have hle : ∀ r s : ℝ, 0 ≤ r → 0 ≤ s → (f r ≤ f s ↔ r ≤ s) := by
     intro r s hr hs
     rcases hr.eq_or_lt with rfl | hr'
-    · simp [rEqZero, hs]
+    · simp [argumentInProof_438, hs]
     rcases hs.eq_or_lt with rfl | hs'
-    · rw [rEqZero, hfacInProof r hr'.ne']
+    · rw [argumentInProof_438, hfacInProof r hr'.ne']
       simp only [le_zero_iff, WithZero.coe_ne_zero, false_iff, not_le]
       exact hr'
     rw [hfacInProof r hr'.ne', hfacInProof s hs'.ne', WithZero.coe_le_coe, Multiplicative.ofAdd_le,
@@ -865,14 +865,14 @@ theorem normIff_15 (Ω : Type) [NormedField Ω] [IsUltrametricDist Ω] :
   have hmul : ∀ r s : ℝ, f (r * s) = f r * f s := by
     intro r s
     by_cases hr : r = 0
-    · simp [hr, rEqZero]
+    · simp [hr, argumentInProof_438]
     by_cases hs : s = 0
-    · simp [hs, rEqZero]
+    · simp [hs, argumentInProof_438]
     rw [hfacInProof _ (mul_ne_zero hr hs), hfacInProof r hr, hfacInProof s hs, ← WithZero.coe_mul, ← ofAdd_add,
       Real.log_mul hr hs]
     rfl
   refine ⟨{ toFun := fun z => f ‖z‖
-            map_zero' := by simp [rEqZero]
+            map_zero' := by simp [argumentInProof_438]
             map_one' := by simp [hf1]
             map_mul' := fun a b => by simp [norm_mul, hmul]
             map_add_le_max' := fun a b => ?_ }, fun a b => hle _ _ (norm_nonneg a) (norm_nonneg b)⟩
@@ -1270,7 +1270,7 @@ theorem algebraMapEqOne_47 {K F : Type} [Field K] [Field F] [Algebra K F] {u : V
   have hl := hu.1 (algebraMap K F x)
   have ho := hu.2 x
   rw [← hm] at hl ho
-  simp only [logLeNatAbs, primrecSucc, WithZero.coe_ne_zero, dite_false, WithZero.unzero_coe] at hl ho
+  simp only [logSize, ord, WithZero.coe_ne_zero, dite_false, WithZero.unzero_coe] at hl ho
   rw [← hm]
   have hp : ofLex (Multiplicative.toAdd m) = 0 := Prod.ext hl (neg_eq_zero.mp ho)
   have hq : Multiplicative.toAdd m = 0 := by

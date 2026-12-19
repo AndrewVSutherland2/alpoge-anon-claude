@@ -4,7 +4,7 @@ public import P.ResidueBoxFamilies.OrderReduction.ExistsNeZeroLog
 public import P.ResidueBoxFamilies.UniformVariables.ActGt
 public import P.ResidueBoxFamilies.OrderReduction.ActAevalIff
 public import P.ResidueBoxFamilies.UniformVariables.ActMemRange
-public import P.ResidueBoxFamilies.RationalPointProperty.ZModGtRestrict
+public import P.ResidueBoxFamilies.RationalPointProperty.DistLeAddComap
 public import P.ResidueBoxFamilies.UniformVariables.FamGtCard2
 public import P.ResidueBoxFamilies.OrderReduction.PowLeExp
 
@@ -20,23 +20,23 @@ namespace ArtinLSeries.Filter.BijectiveByContradictionTheory
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter ArtinLSeries.Pair
 
 theorem neZeroLeLog_13 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition), padicAlgCl c sc g →
-    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl hMap : ℕ),
-      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl hMap →
+    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl argumentInProof_413 : ℕ),
+      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl argumentInProof_413 →
     ∀ 𝓔 : Finset (matrixInProof_2 κ m → ℤ), Function.Injective (matrixInProof_47 𝓔 N) →
     ∀ qInProof : ℝ, (∀ x α, |(matrixInProof_47 𝓔 N x α : ℝ)| ≤ qInProof) → Real.log qInProof ≤ Θ ^ 2 →
     ∀ (Q : Fin (m + 1) → ℕ) [∀ i, NeZero (Q i)], (∀ i, qInProof * sc.T ^ c ≤ Q i) →
       (∀ i, Real.log (Q i) ≤ sc.T ^ (1 / 1000 : ℝ) / 2) →
-    ∀ J : ∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc (Q α.2) (icoIndicator_2 g i₀ kl hMap α),
+    ∀ J : ∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc (Q α.2) (icoIndicator_2 g i₀ kl argumentInProof_413 α),
     ∀ (N₁ : ℕ) [NeZero N₁], (N₁ : ℝ) * sc.T ^ 10 ≤ N → ((C : ℝ) / ε) ^ r * sc.T ^ c ≤ N₁ →
     (∀ (α : matrixInProof_2 κ m) (Q₂ : ℕ) [NeZero Q₂], sc.T ^ (1 / 2000 : ℝ) ≤ Real.log Q₂ →
-      Real.log Q₂ ≤ sc.T ^ (1 / 1000 : ℝ) → Nonempty (w.AtTopMeasureCondition sc Q₂ (icoIndicator_2 g i₀ kl hMap α))) →
-    ∀ ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc N₁ (icoIndicator_2 g i₀ kl hMap α), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
+      Real.log Q₂ ≤ sc.T ^ (1 / 1000 : ℝ) → Nonempty (w.AtTopMeasureCondition sc Q₂ (icoIndicator_2 g i₀ kl argumentInProof_413 α))) →
+    ∀ ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc N₁ (icoIndicator_2 g i₀ kl argumentInProof_413 α), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
       Le (fun (p : AffineHeightSubfieldCondition (κ := κ) Q × CoeffEvalCondition 𝓔 N) (D : matrixInProof_2 κ m → ZMod N₁) => (p.1, zMod_15 p.2 D))
-        (FamilyOperations.distDistBound 1 Prod.fst (FamilyOperations.comapSubmodule (fun p : AffineHeightSubfieldCondition (κ := κ) Q × CoeffEvalCondition 𝓔 N => zMod_19 1 p.1 p.2) zModToFun
-          (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)))
-        (FamImpl.productSubmodules fun α => (ζ α).toFamImpl) (ResidueFamilyEstimates.oneInProof sc 5) := by
+        (FamilyOperations.distDistBound 1 Prod.fst (FamilyOperations.comap (fun p : AffineHeightSubfieldCondition (κ := κ) Q × CoeffEvalCondition 𝓔 N => zMod_19 1 p.1 p.2) zModToFun
+          (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)))
+        (FamImpl.pi fun α => (ζ α).toFamImpl) (ResidueFamilyEstimates.oneInProof sc 5) := by
   refine ⟨0, 4000, ?_⟩
-  intro w sc g hE ε Θ r κ m N _ ϖ i₀ kl hMap hS 𝓔 hinj qInProof hToRingEquivEqBy hLogLePow_15 Q _ hQ hLogLePow_11 J N₁ _ hN₁ hN₁' hsup ζ hζ
+  intro w sc g hE ε Θ r κ m N _ ϖ i₀ kl argumentInProof_413 hS 𝓔 hinj qInProof hToRingEquivEqBy hLogLePow_15 Q _ hQ hLogLePow_11 J N₁ _ hN₁ hN₁' hsup ζ hζ
   rcases 𝓔.eq_empty_or_nonempty with toNatInProof_18 | toNatInProof_18
   · have hE0 : IsEmpty (CoeffEvalCondition 𝓔 N) := ⟨fun x => by have h := x.1.2; simp [toNatInProof_18] at h⟩
     refine ⟨fun D => ⟨fun a => isEmptyElim a, fun a => isEmptyElim a⟩, fun A X _ => ?_⟩
@@ -101,7 +101,7 @@ theorem neZeroLeLog_13 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ
       (hPowEqBy_682 α.2) (hLogLePow_19 α.2) hE.subfieldIdentity_2
   have h2 := ArtinLSeries.FamilyOperations.actGt_2 h1
   have hbal_2 := zModToFun (κ := κ) (m := m) (N := N) (𝓔 := 𝓔) (Q := Q)
-  set F : FamImpl w (AffineHeightSubfieldCondition (κ := κ) Q) := FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl with hF
+  set F : FamImpl w (AffineHeightSubfieldCondition (κ := κ) Q) := FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl with hF
   set f : AffineHeightSubfieldCondition (κ := κ) Q × CoeffEvalCondition 𝓔 N → AffineHeightSubfieldCondition (κ := κ) Q := fun p => zMod_19 1 p.1 p.2 with hf
   let wrap : CoeffEvalCondition 𝓔 N → (matrixInProof_2 κ m → ZMod N₁) → matrixInProof_2 κ m → ℕ := fun x D α =>
     if N ≤ (x.2 α).val + (D α).val then N else 0
@@ -152,7 +152,7 @@ theorem neZeroLeLog_13 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ
     simp only [f, matrixZMod_48, wrap, zMod_19, zMod_15, zMod_2, matrixInProof_47, ResidueFamilyEstimates.zMod_29, one_mul]
     push_cast
     linear_combination hk
-  have h3 := ArtinLSeries.FamilyOperations.ActHcommTheory.actComapSubmodule h2 hbal_2 hBijectiveEqBy_3 hcomm
+  have h3 := ArtinLSeries.FamilyOperations.ActHcommTheory.actComap h2 hbal_2 hBijectiveEqBy_3 hcomm
   let matrixIdentity_742 : AffineHeightSubfieldCondition (κ := κ) Q × CoeffEvalCondition 𝓔 N → (matrixInProof_2 κ m → ZMod N₁) → AffineHeightSubfieldCondition (κ := κ) Q × CoeffEvalCondition 𝓔 N := fun p D =>
     (p.1, zMod_15 p.2 D)
   have hshift : ∀ D : matrixInProof_2 κ m → ZMod N₁, Function.Bijective fun x : CoeffEvalCondition 𝓔 N => zMod_15 x D := by
@@ -222,16 +222,16 @@ theorem neZeroLeLog_13 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ
     ring
   have hCardEqCardLeOfInjective : (Fintype.card (matrixInProof_2 κ m) : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ) := hcard.trans hPowEqPowPos_2
   have conjInProof_2 := ArtinLSeries.ResidueFamilyEstimates.famGtCard hE.subfieldIdentity_2 hCardEqCardLeOfInjective (fun α => hLogLePow_19 α.2) J le_rfl
-  have hM := ArtinLSeries.FamilyOperations.comapSubmodule_4 hbal_2 conjInProof_2
+  have hM := ArtinLSeries.FamilyOperations.distLeAdd_comap hbal_2 conjInProof_2
   have h4 := ArtinLSeries.FamilyOperations.actInProof_9 h3 hBijectiveEqBy inlInProof_57 hτ1 (by convert hτ) hM
   have h5 := ArtinLSeries.FamilyOperations.ActHcommTheory.actAevalIff_2 (w := w) (Δ := matrixInProof_2 κ m → ZMod N₁) hBijectiveEqBy 1
     (Prod.fst : AffineHeightSubfieldCondition (κ := κ) Q × CoeffEvalCondition 𝓔 N → AffineHeightSubfieldCondition (κ := κ) Q) (fun _ _ => rfl)
   have h6Impl := ArtinLSeries.FamilyOperations.eNNRealBound h4 h5
-  have hn1 : FamilyOperations.CondSuccCondition (FamilyOperations.add (FamilyOperations.comapSubmodule f hbal_2 F) (FamilyOperations.distDistBound 1 Prod.fst FamilyOperations.aevalIff))
-      (FamilyOperations.distDistBound 1 Prod.fst (FamilyOperations.comapSubmodule f hbal_2 F)) 0 := by
+  have hn1 : FamilyOperations.CondSuccCondition (FamilyOperations.add (FamilyOperations.comap f hbal_2 F) (FamilyOperations.distDistBound 1 Prod.fst FamilyOperations.aevalIff))
+      (FamilyOperations.distDistBound 1 Prod.fst (FamilyOperations.comap f hbal_2 F)) 0 := by
     intro X _
     simp [FamilyOperations.add, FamImpl.famInProof_4, FamilyOperations.distDistBound, FamilyOperations.aevalIff, xIdentity]
-  have hn2 : FamilyOperations.CondSuccCondition (FamilyOperations.add (FamImpl.productSubmodules fun α => (ζ α).toFamImpl) FamilyOperations.aevalIff) (FamImpl.productSubmodules fun α => (ζ α).toFamImpl) 0 := by
+  have hn2 : FamilyOperations.CondSuccCondition (FamilyOperations.add (FamImpl.pi fun α => (ζ α).toFamImpl) FamilyOperations.aevalIff) (FamImpl.pi fun α => (ζ α).toFamImpl) 0 := by
     intro X _
     simp [FamilyOperations.add, FamImpl.famInProof_4, FamilyOperations.aevalIff, boxEqTop]
   have h7 := ArtinLSeries.FamilyOperations.actInProof_2 (ArtinLSeries.FamilyOperations.actInProof_3 h6Impl hn1) hn2

@@ -175,15 +175,15 @@ structure OrderReductionHypotheses (A B : ℕ) (ν : ℕ → ℕ) (n : ℕ) : Pr
   abc : IsogenyEstimates.NumberFieldAffineHeightCondition A B
   mono : Monotone ν
   le : ∀ x, x ≤ ν x
-  finrankEqSubmodule : SubgroupMvPolynomialCondition_15 ν (4 * zilberPinkHeightsIdentity B) n
+  finrankEqSubmodule : SubgroupMvPolynomialCondition_15 ν (4 * boundExponent B) n
 
-def Xb (ν : ℕ → ℕ) (A B D n δ : ℕ) : ℕ := (4 * A * D * ν (δ ^ ex n ^ (n + 1))) ^ (2 * zilberPinkHeightsIdentity B)
+def Xb (ν : ℕ → ℕ) (A B D n δ : ℕ) : ℕ := (4 * A * D * ν (δ ^ ex n ^ (n + 1))) ^ (2 * boundExponent B)
 def IsNeronIsProperCondition {n : ℕ} (X : ℕ) (x : Fin n → ℂ) : Prop := ∃ i k, ∃ N ≤ X, JInvariantUnlikelyIntersections.ValuationSubmonoidCondition N x i k
 
 def ModelClosedConditionCondition_2 : Prop :=
   ∀ (A B : ℕ) (ν : ℕ → ℕ) (n δ D r : ℕ) (K : IntermediateField ℚ ℂ) (x : Fin n → ℂ) (subgroupInProof_8 : Finset (MvPolynomial (Fin n) K)),
     OrderReductionHypotheses A B ν n → IntermediateFieldAdjoinCondition D K → 2 ≤ δ → (∀ i, IsAlgebraic K (x i)) → OfFunCondition_3 x r → r < n →
-    (∀ G ∈ subgroupInProof_8, G.totalDegree ≤ δ ∧ aeval x G = 0) → IsNeronIsProperCondition ((4 * A * D * ν δ) ^ (2 * zilberPinkHeightsIdentity B)) x ∨
+    (∀ G ∈ subgroupInProof_8, G.totalDegree ≤ δ ∧ aeval x G = 0) → IsNeronIsProperCondition ((4 * A * D * ν δ) ^ (2 * boundExponent B)) x ∨
       ∃ (σ : ℂ →ₐ[K] ℂ) (T subgroupEquiv_3 : Finset (Fin n)) (a : Fin n → Fin n) (p : Fin n → ℂ), T.card ≤ r ∧ DepTauCardDepData T subgroupEquiv_3 a x ∧
         (∀ i, 0 < (p i).im) ∧ PolynomialSubgroupCondition (mvPolynomialInProof_169 subgroupInProof_8) a subgroupEquiv_3 p ∧ UnlikelyIntersections.ballInProof p = fun i => σ (x i)
 
@@ -218,11 +218,11 @@ def IntermediateFieldIdealCondition_3 : Prop :=
 
 def IntermediateFieldIdealCondition : Prop :=
   ∀ (A B n e D : ℕ) (K : IntermediateField ℚ ℂ) (q : Ideal (MvPolynomial (Fin n) ℂ)), 1 ≤ A → IsogenyEstimates.NumberFieldAffineHeightCondition A B → IntermediateFieldAdjoinCondition D K →
-    1 ≤ e → q.IsPrime → MvPolynomialEvalCondition_10 K e q → (∀ i c, IsCMImpl c → (∀ x ∈ mvPolynomialAeval_3 q, x i = c) → DiscriminantCondition_3 ((2 * A * D * e) ^ zilberPinkHeightsIdentity B : ℕ) c) ∧
+    1 ≤ e → q.IsPrime → MvPolynomialEvalCondition_10 K e q → (∀ i c, IsCMImpl c → (∀ x ∈ mvPolynomialAeval_3 q, x i = c) → DiscriminantCondition_3 ((2 * A * D * e) ^ boundExponent B : ℕ) c) ∧
       ∀ (i k : Fin n) (N : ℕ), (∃ x ∈ mvPolynomialAeval_3 q, ¬ IsCMImpl (x i)) → (∀ x ∈ mvPolynomialAeval_3 q, DiscriminantCondition N (x i) (x k)) →
-        N ≤ (2 * A * D * e) ^ zilberPinkHeightsIdentity B
+        N ≤ (2 * A * D * e) ^ boundExponent B
 
-def rangeEqD (ν : ℕ → ℕ) (A B D n δ : ℕ) : ℕ := (4 * A * D * ν (δ ^ ex n ^ (n + 1))) ^ (zilberPinkHeightsIdentity B * 2 ^ (n + 10))
+def rangeEqD (ν : ℕ → ℕ) (A B D n δ : ℕ) : ℕ := (4 * A * D * ν (δ ^ ex n ^ (n + 1))) ^ (boundExponent B * 2 ^ (n + 10))
 
 def IntermediateFieldIdealCondition_2 : Prop :=
   ∀ (A B : ℕ) (ν : ℕ → ℕ) (n δ D : ℕ) (K : IntermediateField ℚ ℂ) (p : Ideal (MvPolynomial (Fin n) ℂ)), OrderReductionHypotheses A B ν n →

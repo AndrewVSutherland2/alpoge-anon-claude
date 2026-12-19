@@ -4,8 +4,8 @@ import P.TranscendenceValuations.ProjectiveEndomorphisms.Den
 set_option autoImplicit false
 
 noncomputable section
-namespace ProjectiveLineDynamics.SchemeSettingImpl
-open NumberField Height MvPolynomial Module Filter Arithmetic.V Arithmetic.PointsImpl
+namespace ProjectiveLineDynamics.PairedDifferenceHeights
+open NumberField Height MvPolynomial Module Filter Arithmetic.V Arithmetic.ExplicitTowerBounds
 open Arithmetic.V.EffectiveForm (Bounded Exceptional matrixDet_3)
 
 theorem atTopBoundedDegree {σ : Type} (H : MvPolynomial σ ℤ) : ∀ᶠ g in atTop, Bounded g H := by
@@ -124,4 +124,4 @@ theorem hcardEventuallyGeAtTop {E : ℕ → ℕ} (hQ : MvPolynomialCardCondition
   rw [infinitePlaceMult_7]
   congr!
 
-end ProjectiveLineDynamics.SchemeSettingImpl
+end ProjectiveLineDynamics.PairedDifferenceHeights

@@ -135,7 +135,7 @@ theorem logHeightLeFinrank_58 {F : Type} [Field F] [NumberField F] {R : ℕ} (hR
     (hinf : ∀ (v : InfinitePlace F) i, v (g i) ≤ R) :
     logHeight g ≤ 2 * finrank ℚ F * Real.log R := by
   have hR0Impl : (R : F) ≠ 0 := Nat.cast_ne_zero.2 hR.ne'
-  have differentiableOnEqExp : 0 ≤ Real.log R := Real.log_nonneg (by exact_mod_cast hR)
+  have argumentInProof_397 : 0 ≤ Real.log R := Real.log_nonneg (by exact_mod_cast hR)
   rw [← logHeight_smul_eq_logHeight g hR0Impl, logHeight_eq_log_mulHeight]
   by_cases hg : (R : F) • g = 0
   · rw [hg, mulHeight_zero, Real.log_one]

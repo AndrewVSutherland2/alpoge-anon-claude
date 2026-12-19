@@ -66,10 +66,10 @@ theorem IntegrableExpCondition.analyticOnNhdGtExp {ν : Measure (ℝ × ℝ)} (h
 
 theorem expIdentity_117 {ν γ : Measure (ℝ × ℝ)} (hν : IntegrableExpCondition ν) (hγ : IntegrableExpCondition γ)
     (h : ∀ s > 0, ∀ t > 0, expInProof_35 ν s t = expInProof_35 γ s t) (s t : ℝ) : expInProof_35 ν s t = expInProof_35 γ s t := by
-  have isOpenMemTarget : ∀ u : ℝ, ∀ᶠ τ in 𝓝 (0 : ℝ), 0 < 1 + τ * u := fun u =>
+  have argumentInProof_479 : ∀ u : ℝ, ∀ᶠ τ in 𝓝 (0 : ℝ), 0 < 1 + τ * u := fun u =>
     (by fun_prop : Continuous fun τ : ℝ => 1 + τ * u).continuousAt.eventually (lt_mem_nhds (by simp))
   have eq := (hν.analyticOnNhdGtExp (s - 1) (t - 1)).eq_of_eventuallyEq (hγ.analyticOnNhdGtExp (s - 1) (t - 1)) (z₀ := 0)
-    (((isOpenMemTarget (s - 1)).and (isOpenMemTarget (t - 1))).mono fun τ hτ => h _ hτ.1 _ hτ.2)
+    (((argumentInProof_479 (s - 1)).and (argumentInProof_479 (t - 1))).mono fun τ hτ => h _ hτ.1 _ hτ.2)
   simpa using congrFun eq 1
 
 theorem measureExtOfCharFunDualEq {ν γ : Measure (ℝ × ℝ)} [IsProbabilityMeasure ν] [IsFiniteMeasure γ] (hν : IntegrableExpCondition ν)

@@ -32,12 +32,12 @@ omit x in
 theorem existsIsLocalRingIsUnit (h : D.SubSubmoduleCondition U y) (h' : D.SubSubmoduleCondition V y) (s : D.minpolyIdentity U y ≤ D.minpolyIdentity (U ⊓ V) y) : submoduleInProof_2 U ⊓ D.pp y ≤ submoduleInProof_2 V :=
   (Submodule.eq_of_le_of_finrank_le (inf_le_inf_right _ (submoduleIff_2.2 inf_le_left))
     (by rw [finrankEqMinpolyIdentity h, finrankEqMinpolyIdentity (submoduleIdentityMulVecLinApply h h')]; omega)).ge.trans (inf_le_left.trans (submoduleIff_2.2 inf_le_right))
-theorem mulVecLinArithmeticAction_3 (g : PureShimura.ArithmeticActionCondition_2 D.L D.y₀ γ) (h : D.SubSubmoduleCondition U y) : D.SubSubmoduleCondition (U.map (algebraMapIffMul γ).mulVecLin) (arithmeticAction γ y) ∧
+theorem mulVecLinArithmeticAction_3 (g : PureShimura.IsAut D.L D.y₀ γ) (h : D.SubSubmoduleCondition U y) : D.SubSubmoduleCondition (U.map (algebraMapIffMul γ).mulVecLin) (arithmeticAction γ y) ∧
     arithmeticAction γ '' D.submoduleSubmodule U y = D.submoduleSubmodule (U.map (algebraMapIffMul γ).mulVecLin) (arithmeticAction γ y) ∧ D.minpolyIdentity (U.map (algebraMapIffMul γ).mulVecLin) (arithmeticAction γ y) = D.minpolyIdentity U y ∧
     D.subDep (arithmeticAction γ y) = (D.subDep y).map (algebraMapIffMul γ).mulVecLin ∧ (D.valuationPrimes U y → D.valuationPrimes (U.map (algebraMapIffMul γ).mulVecLin) (arithmeticAction γ y)) := by
   have := x.mulVecLinArithmeticAction D D _ U y ((x.lv D 1).2 γ g) h
   rwa [show (matrixInProof_4 (algebraMapIffMul γ)).mulVec = arithmeticAction γ from funext (matrixEqArithmeticAction γ)] at this
-theorem arithmeticActionIdentity_38 (g : PureShimura.ArithmeticActionCondition_2 D.L D.y₀ γ) (h : y ∈ D.X) : D.sd (arithmeticAction γ y) = D.sd y := by
+theorem arithmeticActionIdentity_38 (g : PureShimura.IsAut D.L D.y₀ γ) (h : y ∈ D.X) : D.sd (arithmeticAction γ y) = D.sd y := by
   obtain ⟨-, -, a, b, -⟩ := mulVecLinArithmeticAction_3 x g (submoduleSpanInduction (subDep_2 h))
   rw [Dt.sd, b, a]; rfl
 omit x in
@@ -132,9 +132,9 @@ theorem arithmeticActionInProof_8 {𝔲 : Sub r} (subIsSymm : ThetaGaloisOrbits.
   obtain ⟨hAckBound_7, c1⟩ := existsDerivation a.G γ 𝔫
   obtain ⟨t1, -, t2⟩ := traceDivisibility a.G a.l i c1
   obtain ⟨t3Impl, -, univPiFinset, -⟩ := t2 T n1.1
-  have ltOfLeOfNeSubAddCancel := ((traceDivisibility a.G a.l i (derivationLie a.G a.l i 𝔲 n1.1)).2.2 T n1.1).2.2.1
+  have argumentInProof_482 := ((traceDivisibility a.G a.l i (derivationLie a.G a.l i 𝔲 n1.1)).2.2 T n1.1).2.2.1
   have powBoundInProof_10 := ((traceDivisibility a.G a.l i ((a.l.extInProof_20 g r _ ((a.l.extInProof_10 g r).2.2.1 γ i).1).2.1 𝔲)).2.2 T n1.1).2.2.1
-  refine ⟨hAckBound_7, t3Impl n1, by rw [← univPiFinset, ← ltOfLeOfNeSubAddCancel]; exact Set.image_mono n2Impl, fun u => toNNRealSubmodule fun Z z => ?_, t1 c powBoundInProof_3⟩
+  refine ⟨hAckBound_7, t3Impl n1, by rw [← univPiFinset, ← argumentInProof_482]; exact Set.image_mono n2Impl, fun u => toNNRealSubmodule fun Z z => ?_, t1 c powBoundInProof_3⟩
   obtain ⟨Z', z1Impl, z2Impl⟩ := powBoundInProof_10.ge (u (univPiFinset.le ⟨Z, z, rfl⟩))
   rwa [← arithmeticActionIdentity_2 a.G a.l i z.1, ← z2Impl, arithmeticActionIdentity_2 a.G a.l i z1Impl.1]
 theorem submoduleSubmoduleBound (g r N c : ℕ) : ∃ N', ∀ (𝔮 𝔫 lieInProof_139 : Lie (g + r)) (𝔲 subInProof_23 : Sub r) T T', ThetaGaloisOrbits.IsSymmSubCondition 𝔲 → ThetaGaloisOrbits.IsSymmSubCondition subInProof_23 → LieSubNormalizerClsData 𝔮 𝔫 lieInProof_139 subInProof_23 → detNeAlgebraMap g 𝔲 ≤ 𝔫 → OptimalSubvarieties.IntegralIdentityLogCondition 𝔮 T →
@@ -178,10 +178,10 @@ theorem submoduleSubmoduleBound (g r N c : ℕ) : ∃ N', ∀ (𝔮 𝔫 lieInPr
   have evalEqOne := (((LieSubmoduleSubmoduleCondition hHQDistinct _ x1).2.2.2.1 _ mulIdentity_16.1).2.2.2.2 inf_le_right).1
   obtain ⟨𝔪, c1⟩ := existsDerivation a.G γ⁻¹ (hHQDistinct ⊔ modelLie ⊓ hHQDistinct.normalizer)
   obtain ⟨t1, t2, t3Impl⟩ := traceDivisibility a.G a.l i' c1
-  obtain ⟨univPiFinset, -, ltOfLeOfNeSubAddCancel, -⟩ := t3Impl _ x1.1
-  rw [arithmeticActionIdentity_2 a.G a.l i w.1] at univPiFinset ltOfLeOfNeSubAddCancel
+  obtain ⟨univPiFinset, -, argumentInProof_482, -⟩ := t3Impl _ x1.1
+  rw [arithmeticActionIdentity_2 a.G a.l i w.1] at univPiFinset argumentInProof_482
   have up : ∀ 𝔩, SiegelModularVarieties.arithmeticActionImpl γ.1 '' OptimalSubvarieties.submoduleSubmodule 𝔩 T' ⊆ OptimalSubvarieties.submoduleSubmodule (hHQDistinct ⊔ modelLie ⊓ hHQDistinct.normalizer) (SiegelModularVarieties.arithmeticActionImpl γ.1 T') → OptimalSubvarieties.submoduleSubmodule 𝔩 T' ⊆ OptimalSubvarieties.submoduleSubmodule 𝔪 T' :=
-    fun 𝔩 h Z z => ltOfLeOfNeSubAddCancel.le ⟨_, h ⟨Z, z, rfl⟩, arithmeticActionIdentity_2 a.G a.l i z.1⟩
+    fun 𝔩 h Z z => argumentInProof_482.le ⟨_, h ⟨Z, z, rfl⟩, arithmeticActionIdentity_2 a.G a.l i z.1⟩
   have s1 := up 𝔫 (x2Impl.ge.trans (submoduleSubmoduleInclusion le_sup_left _))
   have s2 := up 𝔨 (y2.ge.trans (mulIdentity_16.2.trans (submoduleSubmoduleInclusion le_sup_right _)))
   obtain ⟨q1Impl, q2Impl, q3Impl⟩ := (LieSubmoduleSubmoduleCondition 𝔪 T' (univPiFinset evalEqOne)).2.1 T (s1 (w1Impl.ge (yMemSubmoduleSubmodule _ n.1)))
@@ -190,7 +190,7 @@ theorem submoduleSubmoduleBound (g r N c : ℕ) : ∃ N', ∀ (𝔮 𝔫 lieInPr
     obtain ⟨r1, -, r2, -⟩ := (traceDivisibility a.G a.l i c2).2.2 T' w.1
     have := submoduleSubmoduleInclusion_2 a x1 mulIdentity_16.1 inf_le_right (r1 (am'.inlEqMvPolynomial a.l)) (by rw [x2Impl, ← r2, w1Impl, weightInProof]; exact Set.image_mono valuationLtOne)
       ((submoduleSubmoduleInclusion inf_le_left _).trans (by rw [y2, ← r2]; exact Set.image_mono km))
-    rw [q2Impl, ← weightInProof, ← ltOfLeOfNeSubAddCancel]
+    rw [q2Impl, ← weightInProof, ← argumentInProof_482]
     rintro _ ⟨Z, z1Impl, rfl⟩
     obtain ⟨Z', z2Impl, rfl⟩ := r2.ge (this z1Impl)
     rwa [arithmeticActionIdentity_2 a.G a.l i z2Impl.1]

@@ -13,7 +13,7 @@ variable {F K : Type} [Field F] [Field K] [Algebra F K] {j : K →ₐ[F] F⸨X�
   {w : AbsoluteValue F ℝ} {ι : regularOff j →ₐ[F] F⸨X⸩} {μ : F}
 
 theorem smulEqMatrix (c : F) (a : regularOff j) : ι (c • a) = c • ι a := by
-  rw [Algebra.smul_def, map_mul, AlgHom.commutes, MilnorWood.GenusImpl.algebraMapIdentity_7]
+  rw [Algebra.smul_def, map_mul, AlgHom.commutes, MilnorWood.PointedCurveNormalForms.algebraMapIdentity_7]
 
 theorem orderEqLeadingCoeff (h : IsDisc g w ι μ) {k : ℕ} (hk : k ∈ Set.Icc (2 * g) (4 * g)) :
     ∃ a : regularOff j, (ι a).order = -(k : ℤ) ∧ (ι a).leadingCoeff = 1 ∧
@@ -382,7 +382,7 @@ def valuationSubringInProof_29 (hϖ : Irreducible ϖ) (hι : Function.Injective 
     have E : j f * ((algebraMap F F⸨X⸩ ϖ.1) ^ k * d') = (algebraMap F F⸨X⸩ ϖ.1) ^ l * b' := by
       rw [← hSubtypeIdentity_3, ← eb', add_comm m₂ m₁, map_mul]
       ring
-    rcases le_or_gt k l with existsDenCast | existsDenCast
+    rcases le_or_gt k l with argumentInProof_398 | argumentInProof_398
     · obtain ⟨t, rfl⟩ : ∃ t, l = k + t := ⟨l - k, by omega⟩
       refine Or.inl ⟨ϖ.1 ^ t • b', d', cardEqPow hB _ (finrankEqSubmodule _) hb', hd', hHdIdentity, ?_⟩
       rw [algebraMapIdentity_303, map_pow]
@@ -413,7 +413,7 @@ theorem valuationSubringIff_23 (hϖ : Irreducible ϖ) (hι : Function.Injective 
 omit [IsDiscreteValuationRing O] in
 include hB in
 theorem algebraMapIffValuation_3 (c : F) : algebraMap F (regularOff j) c ∈ B ↔ w c ≤ 1 := by
-  rw [hB, ι.commutes, MilnorWood.GenusImpl.algebraMapEqHahnSeries]
+  rw [hB, ι.commutes, MilnorWood.PointedCurveNormalForms.algebraMapEqHahnSeries]
   constructor
   · intro h
     simpa using h 0
@@ -442,8 +442,8 @@ include hO hB in
 theorem polynomialIdentityEqAlgebraMap_2 (c : O) (hc : algebraMap F (regularOff j) c.1 ∈ B) :
     polynomialIdentity hO hB ⟨_, hc⟩ = algebraMap (ResidueField O) (ResidueField O)⸨X⸩ (residue O c) := by
   have e : ∀ n, (ι (algebraMap F (regularOff j) c.1)).coeff n = (HahnSeries.single 0 c.1).coeff n :=
-    fun n => by rw [ι.commutes, MilnorWood.GenusImpl.algebraMapEqHahnSeries]
-  rw [MilnorWood.GenusImpl.algebraMapEqHahnSeries]
+    fun n => by rw [ι.commutes, MilnorWood.PointedCurveNormalForms.algebraMapEqHahnSeries]
+  rw [MilnorWood.PointedCurveNormalForms.algebraMapEqHahnSeries]
   ext n
   rw [polynomialIdentityEqIsLocalRing_20]
   by_cases hn : n = 0
@@ -720,7 +720,7 @@ theorem existsValuationSubring_6 [NumberField F] (before : IndependentGeneratorD
   have e1 := congrArg (fun x : intermediateFieldResidueField hO hB => (x : (ResidueField O)⸨X⸩).order) hc
   rw [hElimIdentity_5, (polynomialIdentityEqOrder hO hB (b := ⟨a, ha⟩) lead).1, ord] at e1
   change (algebraMap (ResidueField O) (ResidueField O)⸨X⸩ c).order = _ at e1
-  rw [MilnorWood.GenusImpl.algebraMapEqHahnSeries] at e1
+  rw [MilnorWood.PointedCurveNormalForms.algebraMapEqHahnSeries] at e1
   by_cases c0 : c = 0
   · rw [c0, HahnSeries.single_eq_zero, HahnSeries.order_zero] at e1
     omega
@@ -730,7 +730,7 @@ theorem existsValuationSubring_6 [NumberField F] (before : IndependentGeneratorD
 end
 
 section
-open IsLocalRing GenusImpl
+open IsLocalRing PointedCurveNormalForms
 
 set_option maxHeartbeats 800000 in
 theorem isAdmissibleEqRange [NumberField F] (before : IndependentGeneratorDimensionData) {O : ValuationSubring F}
@@ -782,7 +782,7 @@ theorem isAdmissibleEqRange [NumberField F] (before : IndependentGeneratorDimens
 end
 
 section
-open IsLocalRing GenusImpl
+open IsLocalRing PointedCurveNormalForms
 variable {O : ValuationSubring F} {B : Subalgebra O.toSubring (regularOff j)}
   (hO : ∀ a, a ∈ O ↔ w a ≤ 1) (hB : ∀ f, f ∈ B ↔ ∀ m, w ((ι f).coeff m) ≤ 1)
 
@@ -810,8 +810,8 @@ include hO hB in
 theorem liftIff_4 (before : IndependentGeneratorDimensionData) {D : MvPolynomialPolynomialConstBallData O.toSubring g}
     (hD : D.IsAdmissibleImpl) (hDr : (D.map (algebraMap O.toSubring F)).ring = ι.range) (y : O⸨X⸩) :
     y ∈ D.ring ↔ ∃ b : B, lift hO hB b = y := by
-  have fromBlocksIdentity := before.cells.rootIff.genusInProof O.toSubring g D hD
-  have boundedDegreeRename_2 := fromBlocksIdentity.2.2.2.2.2.1 F (algebraMap O.toSubring F)
+  have argumentInProof_473 := before.cells.rootIff.genusInProof O.toSubring g D hD
+  have boundedDegreeRename_2 := argumentInProof_473.2.2.2.2.2.1 F (algebraMap O.toSubring F)
   have bl' := before.cells.rootIff.genusInProof F g _ boundedDegreeRename_2.1
   constructor
   · intro hy
@@ -825,7 +825,7 @@ theorem liftIff_4 (before : IndependentGeneratorDimensionData) {D : MvPolynomial
     ext n
     exact congrArg (fun z => HahnSeries.coeff z n) hx
   · rintro ⟨b, rfl⟩
-    rw [fromBlocksIdentity.1]
+    rw [argumentInProof_473.1]
     apply injectiveInProof_267 (algebraMap O.toSubring F) (fun x y e => Subtype.ext e)
     have hfin : (Function.support fun l : ℕ => (lift hO hB b).coeff (-(l : ℤ)) • D.f l).Finite :=
       (coeffDistinct_14 (lift hO hB b)).subset fun l hl h0 => hl (by
@@ -842,7 +842,7 @@ theorem liftIff_4 (before : IndependentGeneratorDimensionData) {D : MvPolynomial
 end
 
 section
-open IsLocalRing GenusImpl
+open IsLocalRing PointedCurveNormalForms
 
 omit [Algebra F K] in
 theorem yMemS_3 {R L : Type} [CommRing R] [Field L] [Algebra R L]
@@ -866,7 +866,7 @@ theorem yMemS_3 {R L : Type} [CommRing R] [Field L] [Algebra R L]
     exact (mul_div_cancel₀ b.1 ha0).symm ▸ b.2
 
 omit [Algebra F K] in
-theorem isIntegrallyClosedInProof_5 {k L : Type} [Field k] [Field L] (basis : MilnorWood.GenusImpl.IsAdmissibleCoeffCondition)
+theorem isIntegrallyClosedInProof_5 {k L : Type} [Field k] [Field L] (basis : MilnorWood.PointedCurveNormalForms.IsAdmissibleCoeffCondition)
     (ρ : k →+* L)
     {C : MvPolynomialPolynomialConstBallData k g} (hC : C.IsAdmissibleImpl) (h : IsIntegrallyClosed (C.map ρ).ring) :
     IsIntegrallyClosed C.ring := by
@@ -887,7 +887,7 @@ theorem isIntegrallyClosedInProof_5 {k L : Type} [Field k] [Field L] (basis : Mi
 end
 
 section
-open IsLocalRing GenusImpl
+open IsLocalRing PointedCurveNormalForms
 variable {O : ValuationSubring F} {B : Subalgebra O.toSubring (regularOff j)}
   (hO : ∀ a, a ∈ O ↔ w a ≤ 1) (hB : ∀ f, f ∈ B ↔ ∀ m, w ((ι f).coeff m) ≤ 1)
 
@@ -907,7 +907,7 @@ theorem liftEqAlgebraMap_2 (r : O.toSubring) :
   apply injectiveInProof_267 O.subtype Subtype.val_injective
   rw [subtypeIdentity_15]
   change ι (algebraMap F (regularOff j) r.1) = _
-  rw [ι.commutes, MilnorWood.GenusImpl.algebraMapEqHahnSeries, MilnorWood.GenusImpl.algebraMapEqHahnSeries]
+  rw [ι.commutes, MilnorWood.PointedCurveNormalForms.algebraMapEqHahnSeries, MilnorWood.PointedCurveNormalForms.algebraMapEqHahnSeries]
   ext n
   rw [coeffIdentity_384]
   by_cases hn : n = 0
@@ -941,7 +941,7 @@ theorem algebraMapEqAeval (before : IndependentGeneratorDimensionData) (hι : Fu
 end
 
 section
-open IsLocalRing GenusImpl
+open IsLocalRing PointedCurveNormalForms
 
 set_option maxHeartbeats 800000 in
 theorem isIntegrallyClosedInProof_9 [NumberField F] (before : IndependentGeneratorDimensionData) {O : ValuationSubring F}
@@ -958,8 +958,8 @@ theorem isIntegrallyClosedInProof_9 [NumberField F] (before : IndependentGenerat
   have cot := (before.cells.extensionsInProof_3 g).2 O.toSubring D hD smImpl
     (AlgebraicClosure (ResidueField O.toSubring))
     ((algebraMap _ (AlgebraicClosure (ResidueField O.toSubring))).comp (residue O.toSubring))
-  have fromBlocksIdentity := before.cells.rootIff.genusInProof O.toSubring g D hD
-  have colIdentity := fromBlocksIdentity.2.2.2.2.2.1 (ResidueField O.toSubring) (residue O.toSubring)
+  have argumentInProof_473 := before.cells.rootIff.genusInProof O.toSubring g D hD
+  have colIdentity := argumentInProof_473.2.2.2.2.2.1 (ResidueField O.toSubring) (residue O.toSubring)
   have hIsIntegrallyClosedIdentity : IsIntegrallyClosed (D.map (residue O.toSubring)).ring :=
     isIntegrallyClosedInProof_5 before.cells.rootIff.genusInProof
       (algebraMap _ (AlgebraicClosure (ResidueField O.toSubring))) colIdentity.1 cot

@@ -68,7 +68,7 @@ theorem subIdentity_22 (t φ : ℝ) (hS : S ∈ T.C ι) : T.subInProof φ (T.sca
 
 theorem monotoneSubmoduleSystemEq (φ : ℝ) (g : Matrix κ ι ℤ) (S : T.Sub ι) :
     T.subInProof φ (S.map g) = (T.subInProof φ S).map g ⊔ T.scale φ (T.o.pow κ) := by
-  rw [subInProof, subInProof, SubmoduleSystem.Sub.subDirectSumSubmodules, sup_assoc, sup_eq_right.2 (supEqRightSubmoduleSystemLe φ g)]
+  rw [subInProof, subInProof, SubmoduleSystem.Sub.map_sup, sup_assoc, sup_eq_right.2 (supEqRightSubmoduleSystemLe φ g)]
 
 theorem relIdentity_25 (hS : S ∈ T.C ι) (hS' : S' ∈ T.C ι) :
     T.rel S S' = ⨆ n : ℕ, T.rel (T.subInProof n S) (T.subInProof n S') := by

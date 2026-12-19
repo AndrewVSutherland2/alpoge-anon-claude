@@ -1,4 +1,4 @@
-import P.IntegralShimuraModels.IntegralLieConnections.RelativeInequalityAt
+import P.IntegralShimuraModels.IntegralLieConnections.IsEvalAt
 
 set_option autoImplicit false
 noncomputable section
@@ -57,7 +57,7 @@ def EvalIdentityCastNeZeroCondition {A : Type} [CommRing A] (τ : MvPolynomial (
 variable (μ) {T : subgroupInProof} (o : SubgroupMatRangeMatData T D) (m : T.AlgebraicNumbersMatrixIntermediate)
 structure FrameCastCondition (ψ : T.F →+* μ.M) : Prop where
   val : ∀ x a z, Val ⊥ x a z ↔ ψ a ∈ μ.O (o.pr x) ∧ μ.val (o.pr x) (ψ a) = z
-  finSuccEquivGtScalarColumnImage : ∀ (ι : Type) [Fintype ι] (z : ι → ℂ) (a : ι → T.F), LinearIndependent AlgebraicNumbersImpl z → ∑ i, z i • ψ (a i) = 0 → a = 0
+  eq_zero_of_linearIndependent : ∀ (ι : Type) [Fintype ι] (z : ι → ℂ) (a : ι → T.F), LinearIndependent AlgebraicNumbersImpl z → ∑ i, z i • ψ (a i) = 0 → a = 0
   pull : ∀ g π, PbImpl g π → ∃ π', μ.SubalgebraAbsoluteValueCondition (o.mat g) π' ∧ ∀ a, ψ (π a) = π' (ψ a)
   inv : ∀ x, ∀ a ∈ μ.O (o.pr x), (∀ γ ∈ m.Γ, ∀ π, μ.SubalgebraAbsoluteValueCondition (o.mat γ) π → π a = a) →
     let S := Submodule.span ℂ (ψ '' {f | ∃ z, Val m.Γ x f z}); ∃ g ∈ S, μ.val (o.pr x) g ≠ 0 ∧ a * g ∈ S

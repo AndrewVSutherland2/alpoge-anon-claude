@@ -46,7 +46,7 @@ private theorem aevalEqTotalDegree (o : Fin (r + 1)) (q : MvPolynomial (Fin (r +
         rw [← Finset.mul_sum, ← map_sum, sum_homogeneousComponent]
 
 private theorem algebraicIffAeval (hψ : NumberFieldIdealCondition_2 T ψ) (X : Set G.X.left) (hX : IsClosed X) {o : Fin (r + 1)}
-    (ho : T.CommGroupTopologicalSpaceOpenData o) : ∃ Q : Finset (MvPolynomial (Fin (r + 1)) K), ∀ (P : T.Pt Algebraic) x, T.RelativeInequalityAt P o x →
+    (ho : T.CommGroupTopologicalSpaceOpenData o) : ∃ Q : Finset (MvPolynomial (Fin (r + 1)) K), ∀ (P : T.Pt Algebraic) x, T.HasChartCoords P o x →
       (Set.range (ψ Algebraic P).toMul.left ⊆ X ↔ ∀ q ∈ Q, aeval x q = 0) := by
   classical
   let Z : Set (PrimeSpectrum (coordBlowupChartRing ρ o)) := awayMvPolynomial ψ ho ⁻¹' X
@@ -54,7 +54,7 @@ private theorem algebraicIffAeval (hψ : NumberFieldIdealCondition_2 T ψ) (X : 
   let J' : Ideal (MvPolynomial (Fin (r + 1)) K) := (PrimeSpectrum.vanishingIdeal Z).comap (Ideal.Quotient.mk _)
   obtain ⟨s, hs⟩ := IsNoetherian.noetherian J'
   refine ⟨s, fun P x h => ?_⟩
-  set φ := homogeneousLocalizationAway_2 x (T.relativeInequalityAtIff h).1 (T.relativeInequalityAtIff h).2
+  set φ := homogeneousLocalizationAway_2 x (T.eq_one_and_aeval_eq_zero h).1 (T.eq_one_and_aeval_eq_zero h).2
   have hP := toMulEqSpecMap ho hψ h
   obtain ⟨x₀⟩ : Nonempty (Spec (.of Algebraic)) := inferInstanceAs (Nonempty (PrimeSpectrum Algebraic))
   have hsub : Subsingleton (Spec (.of Algebraic)) := inferInstanceAs (Subsingleton (PrimeSpectrum Algebraic))
@@ -93,7 +93,7 @@ theorem rangeIffAeval (hψ : NumberFieldIdealCondition_2 T ψ) (X : Set G.X.left
       ∀ P y, T.SrcCompatAevalIffTgtData P y → (Set.range (ψ Algebraic P).toMul.left ⊆ X ↔ ∀ i, aeval y (σ i) = 0) := by
   classical
   have hAevalGtElim : ∀ o, T.CommGroupTopologicalSpaceOpenData o → ∃ Q : Finset (MvPolynomial (Fin (r + 1)) K), ∀ (P : T.Pt Algebraic) x,
-      T.RelativeInequalityAt P o x → (Set.range (ψ Algebraic P).toMul.left ⊆ X ↔ ∀ q ∈ Q, aeval x q = 0) :=
+      T.HasChartCoords P o x → (Set.range (ψ Algebraic P).toMul.left ⊆ X ↔ ∀ q ∈ Q, aeval x q = 0) :=
     fun o ho => algebraicIffAeval hψ X hX ho
   choose Q hQ using hAevalGtElim
   let Q' : Fin (r + 1) → Finset (MvPolynomial (Fin (r + 1)) K) := fun o => if ho : T.CommGroupTopologicalSpaceOpenData o then Q o ho else ∅
@@ -102,7 +102,7 @@ theorem rangeIffAeval (hψ : NumberFieldIdealCondition_2 T ψ) (X : Set G.X.left
   refine ⟨S.card, fun i => MvPolynomial.X (e.symm i).1.1 * mvPolynomialInProof_193 (e.symm i).1.1 (e.symm i).1.2,
     fun i => ⟨_, (isHomogeneous_X K _).mul (mvPolynomialTotalDegree_2 _ _)⟩, ?_⟩
   rintro P y ⟨j₀, h₀, hMulLeAdd⟩
-  have hat : ∀ o, T.CommGroupTopologicalSpaceOpenData o → y o ≠ 0 → T.RelativeInequalityAt P o ((y o)⁻¹ • y) := fun o ho hyo => by
+  have hat : ∀ o, T.CommGroupTopologicalSpaceOpenData o → y o ≠ 0 → T.HasChartCoords P o ((y o)⁻¹ • y) := fun o ho hyo => by
     have hu : y j₀ * (y o)⁻¹ * ((y j₀)⁻¹ • y) o = 1 := by
       simp only [Pi.smul_apply, smul_eq_mul]
       field_simp

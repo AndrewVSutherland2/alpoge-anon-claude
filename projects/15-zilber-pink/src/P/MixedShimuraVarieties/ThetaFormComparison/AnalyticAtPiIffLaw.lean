@@ -21,8 +21,8 @@ theorem subringGt_26 (y : LieCanonicalHeightsAddBoundGraphData) (w : W ⊆ B.X r
   ((p _ ⟨_, (w m.self_of_nhds).2, rfl⟩).comp (f := fun v => B.D.co B.D.y₀ (Φ v).2)
     (analyticAt_pi_iff.2 fun i => analyticAt_pi_iff.1 h (.inr i))).congr (m.mono fun _ m => (q _ (w m).2).symm)
 def smImpl (T : SiegelModularVarieties.Pt (g + r)) : ℝ := ∑ p : Fin r × Fin r, |(ssImpl T p.1 p.2).im|
-theorem expEqC (a : SubmoduleFrameSubalgebraEmbGraphData) (auImpl : SubfieldCountableCondition) (fx : CharZeroIntermediateFieldCondition_7) (im : ComapIdentityOfRealCondition) (h₀ : μ₀ ∈ pts D) {q σ} (N : LamMatrixCondition e q σ) {b δ k : ℕ} (sr : SubmoduleSystemMatrixCondition e b) {Γ}
-    {s : Finset (MatrixMvPolynomialCondition n ℚ)} {f : MatrixMvPolynomialCondition n ℚ → FrameMatrix D μ₀ → ℂ} (hf : ∀ χ ∈ s, matrixInProof_38 δ χ ∧ IsForm D μ₀ Γ k χ (f χ)) : ∃ C c : ℝ, ∀ μ ∈ hermitianDomain D μ₀, ∃ F,
+theorem expEqC (a : SubmoduleFrameSubalgebraEmbGraphData) (auImpl : SubfieldCountableCondition) (fx : CharZeroIntermediateFieldCondition_7) (im : ComapIdentityOfRealCondition) (h₀ : μ₀ ∈ periodPoints D) {q σ} (N : LamMatrixCondition e q σ) {b δ k : ℕ} (sr : RhoSizeBound e b) {Γ}
+    {s : Finset (MatrixMvPolynomialCondition n ℚ)} {f : MatrixMvPolynomialCondition n ℚ → FrameMatrix D μ₀ → ℂ} (hf : ∀ χ ∈ s, HeightAtMost δ χ ∧ IsForm D μ₀ Γ k χ (f χ)) : ∃ C c : ℝ, ∀ μ ∈ hermitianDomain D μ₀, ∃ F,
       IsFrame D μ₀ μ F ∧ ‖∑ χ ∈ s, f χ F‖ ≤ C * Real.exp (smImpl (e.σ μ).1) ^ (8 * b * δ * b) ∧
         ‖mvPolynomialInProof_9 σ (of F)‖ ^ 2 * (detLaw (e.σ μ).1 * cardEqT B.D (e.σ μ).2 ^ q) = c := by
   have m₀ : μ₀ ∈ hermitianDomain D μ₀ := mem_connectedComponentIn h₀
@@ -65,20 +65,20 @@ theorem expEqC (a : SubmoduleFrameSubalgebraEmbGraphData) (auImpl : SubfieldCoun
   have S0 := add_nonneg (p (e.σ μ₀).1) (p (e.σ μ).1)
   generalize smImpl (e.σ μ₀).1 + smImpl (e.σ μ).1 = S at tb S0
   rw [norm_mul, show ((8 * b * δ * b : ℕ) : ℝ) * S = 8 * (b * (δ * (b * S))) by push_cast; ring]
-  have z : ∀ i, ‖MixedShimura.ofRealIdentity_3 ℂ χ i * (-(I • comapIdentity t)) i‖ ≤ δ * (b * S) := fun i => by
+  have z : ∀ i, ‖MixedShimura.cast ℂ χ i * (-(I • comapIdentity t)) i‖ ≤ δ * (b * S) := fun i => by
     rw [norm_mul]
     refine mul_le_mul ?_ (by simpa [comapIdentity] using tb i) (norm_nonneg _) δ.cast_nonneg
-    rw [MixedShimura.ofRealIdentity_3, norm_ratCast]
+    rw [MixedShimura.cast, norm_ratCast]
     exact_mod_cast PureShimuraBounds.B.arithmeticActionLeC ((hf χ u).1 i)
   refine mul_le_mul (by simp [abs_of_pos Real.pi_pos]; linarith [Real.pi_le_four]) ((norm_sum_le _ _).trans
     ((Finset.sum_le_card_nsmul _ _ _ fun i _ => z i).trans ?_)) (norm_nonneg _) (by norm_num)
   rw [nsmul_eq_mul, Finset.card_fin]
   exact mul_le_mul_of_nonneg_right (Nat.cast_le.2 sr.1) (by positivity)
 
-theorem inlLeExp (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieCanonicalHeightsAddBoundGraphData) (auImpl : SubfieldCountableCondition) (fx : CharZeroIntermediateFieldCondition_7) (im : ComapIdentityOfRealCondition) (finrankEqProd : PtsTailGtCondition) : DynamicalSettingImpl := by
+theorem inlLeExp (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieCanonicalHeightsAddBoundGraphData) (auImpl : SubfieldCountableCondition) (fx : CharZeroIntermediateFieldCondition_7) (im : ComapIdentityOfRealCondition) (finrankEqProd : PtsTailGtCondition) : FormZerosInThetaHypersurface := by
   intro n D μ₀ h₀ g r B 𝔲 e M κ _ t Λ Γ a₁ a₂ j b 𝒥 factorialBoundIdentity l1 l2Impl expLeNorm sr fs sc lw sp δ F ⟨k, kl, s, f, pairIdentity, f2⟩ μ₁ m₁ subfieldInProof_4
   obtain ⟨q, σ, N⟩ := finrankEqProd n D μ₀ h₀ g r B 𝔲 e
-  obtain ⟨f, hf, f2⟩ : ∃ f : MatrixMvPolynomialCondition n ℚ → FrameMatrix D μ₀ → ℂ, (∀ χ ∈ s, matrixInProof_38 δ χ ∧ IsForm D μ₀ Γ k χ (f χ)) ∧
+  obtain ⟨f, hf, f2⟩ : ∃ f : MatrixMvPolynomialCondition n ℚ → FrameMatrix D μ₀ → ℂ, (∀ χ ∈ s, HeightAtMost δ χ ∧ IsForm D μ₀ Γ k χ (f χ)) ∧
       ∀ μ F', IsFrame D μ₀ μ F' → (F μ = 0 ↔ ∑ χ ∈ s, f χ F' = 0) :=
     ⟨f, fun χ m => let ⟨u, v, _⟩ := pairIdentity χ m; ⟨u, v.1, v.2, v.3, v.4, v.5⟩, f2⟩
   obtain ⟨l, _, hi⟩ := im n D μ₀ h₀ g r B 𝔲 e
@@ -110,11 +110,11 @@ theorem inlLeExp (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieCanonicalHei
     ⟨?_, C₀ ^ (q * (a₁ * j)) * C₁ ^ (r * r * N₀) * √((c₀ * C₂) ^ (k * a₁ * j) * C₃ ^ (q * (k * a₁))), ?_⟩, ?_, fun μ m o => ?_⟩
   · have b1Impl : ∀ {x i}, x ≤ b → SiegelOptimalBounds.Le i (δ + b) x := fun h => .subInProof_2 (h.trans le_add_self)
     have b2Impl : ∀ {x i}, x ≤ δ → SiegelOptimalBounds.Le i (δ + b) x := fun h => .subInProof_2 (h.trans le_self_add)
-    have b3Impl : ∀ {i}, SiegelOptimalBounds.Le (i + 1) (δ + b) q := ((b1Impl sr.2.1).add .ackBound).lamInProof_2 N.le.2
+    have b3Impl : ∀ {i}, SiegelOptimalBounds.Le (i + 1) (δ + b) q := ((b1Impl sr.2.1).add .of_le_65536).lamInProof_2 N.le.2
     rw [d1, d2, inlInr_2]
-    exact SiegelOptimalBounds.integralBoundEqMin (factorialBoundIdentity.mono le_add_self) (.add (.add (.add (.mul .ackBound (.mul (.mul (b2Impl kl) (b1Impl l1)) (b1Impl expLeNorm))) (.mul (b1Impl k1Impl) (.mul
-      (.mul (b1Impl sr.2.1) (b1Impl sr.2.1)) (.mul (.mul (.mul (.mul .ackBound (b1Impl le_rfl)) (b2Impl le_rfl)) (b1Impl le_rfl)) (.mul b3Impl (.mul (b1Impl l1) (b1Impl expLeNorm)))))))
-        (.mul (b1Impl l2Impl) (.mul b3Impl (.mul (b2Impl kl) (b1Impl l1))))) .ackBound)
+    exact SiegelOptimalBounds.integralBoundEqMin (factorialBoundIdentity.mono le_add_self) (.add (.add (.add (.mul .of_le_65536 (.mul (.mul (b2Impl kl) (b1Impl l1)) (b1Impl expLeNorm))) (.mul (b1Impl k1Impl) (.mul
+      (.mul (b1Impl sr.2.1) (b1Impl sr.2.1)) (.mul (.mul (.mul (.mul .of_le_65536 (b1Impl le_rfl)) (b2Impl le_rfl)) (b1Impl le_rfl)) (.mul b3Impl (.mul (b1Impl l1) (b1Impl expLeNorm)))))))
+        (.mul (b1Impl l2Impl) (.mul b3Impl (.mul (b2Impl kl) (b1Impl l1))))) .of_le_65536)
   · exact (((analyticAtGt_18 fx h₀ (fun χ m => (hf χ m).2) p u m).pow _).div ((subringGt_26 y w hJImpl ι Φ v u m).pow _)
       (pow_ne_zero _ (n0 _ (w m.self_of_nhds)).2.2)).mul (((OptimalSubvarieties.UniformizingMaps.P.analyticAtGtMvPolynomial_2 (analyticAt_pi_iff.2 fun k => analyticAtGtMatrix a w M k ι Φ v u m) h).pow _).mul
         (((analyticAtGtMatrix a w M _ ι Φ v u m).pow _).mul ((subringGt_26 y w (ht _) ι Φ v u m).pow _)))

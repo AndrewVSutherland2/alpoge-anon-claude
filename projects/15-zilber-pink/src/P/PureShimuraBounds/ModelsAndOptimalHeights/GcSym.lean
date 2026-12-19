@@ -61,7 +61,7 @@ theorem existsEquivPerm_9 (ge : SubMembershipSubgroupCondition D M b) (h : ∀ �
       rw [arithmeticActionIdentity, p q _ (arithmeticActionMembership (canonicalHeightsMulNonneg a') m), p' _ y m, smul_smul, ← mul_pow, mulIdentity_14, (valuationSubringValuation cn (canonicalHeightsMulNonneg a') m).2.1]; rfl⟩) (ge.1 g)).2
 
 omit cn
-theorem cardDistinct (valueEqZero_11 : FinrankSubmoduleCondition) {r m j n c : ℕ} {Y : (Fin r → ℂ) → Prop} (factorialBoundIdentity : ContainsSpecialLinearImpl b) (l : n + r + j + N + m ≤ b) (t1 : c ≤ (2 * b + 1) ^ (n * n))
+theorem cardDistinct (valueEqZero_11 : FinrankSubmoduleCondition) {r m j n c : ℕ} {Y : (Fin r → ℂ) → Prop} (factorialBoundIdentity : IsLarge b) (l : n + r + j + N + m ≤ b) (t1 : c ≤ (2 * b + 1) ^ (n * n))
     (supportEqUpdate : ElimCardValuationSubringCondition b Y) (h : ∀ a : Fin (N.factorial ^ c + 1) → subringInProof_17 (Fin r ⊕ Option (Fin m)) (N * (j + 1)) → ℂ, (∀ i, mvPolynomialDistBound Y j N (a i)) →
       ∃ i l, i ≠ l ∧ subalgebraInProof_29 Y j N (a i, a l)) {a : subringInProof_17 (Fin r ⊕ Option (Fin m)) (N * (j + 1)) → ℂ} (g : mvPolynomialDistBound Y j N a) :
     ∃ a', mvPolynomialDistBound Y j N a' ∧ matrixInProof_9 (A 20 b) (valuationLtOne_3 a') ∧ (subalgebraInProof_29 Y j N (a, a') ∨ subalgebraInProof_29 Y j N (a', a)) := by
@@ -70,10 +70,10 @@ theorem cardDistinct (valueEqZero_11 : FinrankSubmoduleCondition) {r m j n c : �
   have := nn n 0 (by omega)
   have := nn r 2 (by omega)
   have := nn m 2 (by omega)
-  have : mulIdentity (cardGt factorialBoundIdentity) (N * (j + 1)) 2 := have := nn j 0 (by omega); have := nn N 0 (by omega); ⟨subgroupEquivEval _ _ _⟩
+  have : mulIdentity (cardGt factorialBoundIdentity) (N * (j + 1)) 2 := have := nn j 0 (by omega); have := nn N 0 (by omega); ⟨le_seq_of_le _ _ _⟩
   have := nn j 2 (by omega)
   have := nn N 2 (by omega)
-  have : mulIdentity (cardGt factorialBoundIdentity) c 9 := ⟨t1.trans (subgroupEquivEval _ _ _)⟩
+  have : mulIdentity (cardGt factorialBoundIdentity) c 9 := ⟨t1.trans (le_seq_of_le _ _ _)⟩
   have l1 : Fintype.card (subringInProof_17 (Fin r ⊕ Option (Fin m)) (N * (j + 1))) ≤ A 1 b := containsSpecialLinearIntermediate factorialBoundIdentity _
   have l2Impl : N.factorial ^ c ≤ A 1 b := containsSpecialLinearIntermediate factorialBoundIdentity _
   have expLeNorm : Fintype.card (Fin r ⊕ Option (Fin m)) * (N * (j + 1)) ≤ A 1 b := containsSpecialLinearIntermediate factorialBoundIdentity _
@@ -159,7 +159,7 @@ theorem expLeS (colIdentity : AlgebraicCoordinates.ElimMvPolynomialCondition) {u
   obtain ⟨c', a, h⟩ | ⟨c', a, h⟩ := e
   · exact fin cn W ballEval n0 @pm colIdentity comapIffValuation p₀ g Sum.inl Sum.inr (c := c') a fun x i w p => ⟨(h x i w p).1, (h x i w p).2⟩
   · exact fin cn W ballEval n0 @pm colIdentity comapIffValuation p₀ g Sum.inr Sum.inl (c := c') a fun x i w p => ⟨(h x i w p).2, (h x i w p).1⟩
-theorem existsMvPolynomialMatrix (colIdentity : AlgebraicCoordinates.ElimMvPolynomialCondition) (sym : SubmoduleMvPolynomialCondition_2) (valueEqZero_11 : FinrankSubmoduleCondition) {u : _ → Fin N → Fin m → ℂ} {Γ o} (factorialBoundIdentity : ContainsSpecialLinearImpl b) (l : D.n + r + j + N + m ≤ b)
+theorem existsMvPolynomialMatrix (colIdentity : AlgebraicCoordinates.ElimMvPolynomialCondition) (sym : SubmoduleMvPolynomialCondition_2) (valueEqZero_11 : FinrankSubmoduleCondition) {u : _ → Fin N → Fin m → ℂ} {Γ o} (factorialBoundIdentity : IsLarge b) (l : D.n + r + j + N + m ≤ b)
     (ge : SubMembershipSubgroupCondition D M b) (supportEqUpdate : ElimCardValuationSubringCondition b (· ∈ addSubgroupLam D.X θ)) (comapIffValuation : submonoidEnd_2 D M (k * j) u Γ o) : ∃ (Φ : MvPolynomial (Fin r ⊕ Option (Fin m)) ℂ)
       (u' : _ → Fin N → Fin m → ℂ), ∃ o', matrixInProof_9 (A 20 b) Φ ∧ submonoidEnd_2 D M (k * j) u' Γ o' ∧ subringMvPolynomial_3 Φ D u' θ j := by
   obtain ⟨c₀, g₀, p₀⟩ := aevalEqCoeff W sym comapIffValuation.1 comapIffValuation.2.1

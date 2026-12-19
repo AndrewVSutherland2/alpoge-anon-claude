@@ -182,7 +182,7 @@ theorem boundedDegreeMvPolynomial_16 (N j : ℕ) : Bounded (N + 2 ^ N) (esymm (F
   rw [Finset.card_powersetCard, Finset.card_univ, Fintype.card_fin] at h
   exact ValuationConditionPointCondition.boundedDegree (by have := Nat.choose_le_two_pow N j; omega) h
 
-theorem natDegreeLeCoeff_3 {G : ℕ → ℕ} (hG : SizeCalculus.ModelCondition G) (hG' : ValuationCondition G) (B : FieldCharZeroCharZeroQuotData) {E σ : Type} [Field E] [IsAlgClosed E]
+theorem natDegreeLeCoeff_3 {G : ℕ → ℕ} (hG : SizeCalculus.ModelCondition G) (hG' : IsGrowthFunction G) (B : FieldCharZeroCharZeroQuotData) {E σ : Type} [Field E] [IsAlgClosed E]
     [Algebra E B.K] [Fintype σ] {m : ℕ} {P Q : Polynomial (MvPolynomial σ E)} (hP : P.Monic) (hQ : Q.Monic)
     (hPQ : P ∣ Q) (hτ : Fintype.card B.τ ≤ m) (hσ : Fintype.card σ ≤ m) (hNatDegreeLeN_2 : Q.natDegree ≤ m)
     (hQc : ∀ k, (Q.coeff k).totalDegree ≤ m)
@@ -219,7 +219,7 @@ theorem natDegreeLeCoeff_3 {G : ℕ → ℕ} (hG : SizeCalculus.ModelCondition G
       (le_of_eq (pow_succ' _ _).symm)
   have hPN : (supportLeCard (2 * m + 1) e P).natDegree ≤ m' := hSumMemRange ▸ hpowImpl _ hNatDegreeLeN
   have polynomialCondition_12 : (supportLeCard (2 * m + 1) e Q).natDegree ≤ m' := hNatDegreeEqLeAntisymm ▸ hpowImpl _ hNatDegreeLeN_2
-  have hfb : 1 ≤ factorialInProof_17 G m := Nat.succ_le_of_lt ((Nat.zero_le _).trans_lt (hG'.valuationStrictBound_2 _))
+  have hfb : 1 ≤ factorialInProof_17 G m := Nat.succ_le_of_lt ((Nat.zero_le _).trans_lt (hG'.lt_apply _))
   by_cases h0 : (P.coeff k).coeff α = 0
   · rw [h0, map_zero]
     exact algOfSize_2 _ hfb

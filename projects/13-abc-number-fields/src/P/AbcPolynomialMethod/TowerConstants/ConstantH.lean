@@ -32,7 +32,7 @@ import P.NumberFieldHouses.IdealNormBounds.Split
 import P.AbcPolynomialMethod.SubspaceAuxiliaryPolynomial.Arithmetic
 import P.AbcPolynomialMethod.AbcNullCertificates.PrimeSubfieldCondition
 import P.AbcPolynomialMethod.EffectiveSubspaceTheorem.ElimInrDep
-import P.AbcPolynomialMethod.AllDegreesAbcConstants.SigDiff
+import P.AbcPolynomialMethod.AllDegreesAbcConstants.DegreeZeroApprox
 import P.AbcPolynomialMethod.AbcNullCertificates.AlgebraMapIdentity
 import P.AbcPolynomialMethod.AbcNullCertificates.SubmoduleSpan
 import P.AbcPolynomialMethod.AllDegreesAbcConstants.MvPolynomial
@@ -64,7 +64,7 @@ open scoped NNReal BigOperators
 noncomputable section
 namespace Arithmetic.TowerConstantsImpl
 open E ArithmeticProofFramework MvPolynomial
-open E.ConstantHAbcStatementCondition
+open E.IntegerCriterionBudgetOfCoprimeBudget
 
 theorem cardBound_51 {ι κ φ : Type} [Fintype ι] [Fintype κ] [Fintype φ] {n s a k : ℕ}
     (hι : Fintype.card ι ≤ a) (hκ : Fintype.card κ ≤ a) (hφ : Fintype.card φ ≤ a) (hn : 0 < n)
@@ -89,7 +89,7 @@ end
 end
 
 namespace Arithmetic.TowerConstantsImpl
-open E modularFormCard E.LamIdentityAbcStatementCondition
+open E modularFormCard E.ConstantTowerBounds
 
 theorem belowInProof_3 {y c a b j : ℕ} (ha : BelowInProof 0 y c a) (hb : b ≤ 2 ^ j) :
     BelowInProof 0 (y + j) c (a ^ b) := by

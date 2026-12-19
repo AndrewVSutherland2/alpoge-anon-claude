@@ -5,8 +5,8 @@ open MvPolynomial NumberField IsDedekindDomain
 namespace SmoothHypersurfaces
 
 theorem measureIdealMap : MvPolynomialIsHomogeneousCondition_3 → CharZeroValuationSubringCondition → NumberFieldExpCondition → NumberFieldFinrankCondition_6 → ComputableNumberFieldCondition_2 := by
-  intro constantCoeffEqAdd ilImpl sh measureInProof_2 n d r d3
-  obtain ⟨c, hc⟩ := measureInProof_2 n d r d3
+  intro constantCoeffEqAdd ilImpl sh argumentInProof_487 n d r d3
+  obtain ⟨c, hc⟩ := argumentInProof_487 n d r d3
   refine ⟨r * c, fun K _ _ rk S F hF smImpl => ?_⟩
   have n0 : ∀ v ∈ S, Ideal.absNorm v.asIdeal ≠ 0 := fun v _ h => v.ne_bot (Ideal.absNorm_eq_zero_iff.1 h)
   have inlInr_2 := Finset.prod_pos fun v m => Nat.pos_of_ne_zero (n0 v m)

@@ -56,14 +56,14 @@ theorem logPowUnboundedOfOneLt : ArithmeticCondition_409 := by
   have hr₁ : (1 : ℝ) ≤ finrank ℚ F := Nat.one_le_cast.2 finrank_pos
   have hr₂ : (finrank ℚ F : ℝ) ≤ n + 1 := by exact_mod_cast hr
   have hn₁ : (1 : ℝ) ≤ n := Nat.one_le_cast.2 hn
-  have differentiableOnEqExp : 0 ≤ Real.log (2 * n : ℕ) := Real.log_natCast_nonneg _
+  have argumentInProof_397 : 0 ≤ Real.log (2 * n : ℕ) := Real.log_natCast_nonneg _
   have hrestImpl : 0 ≤ B + n * Real.log 2 := by have := Real.log_pos one_lt_two; positivity
   have hlowImpl : |M| ≤ n * L - B := by nlinarith
   refine ⟨F, E, _, inferInstance, _, inferInstance, inferInstance, finsuppMembership n u, α, hr, hα,
     by rw [finsuppMembershipIdentity, hprodImpl], hfin, ?_, hsum.trans ?_, hdisc.trans ?_⟩
   · exact (le_abs_self M).trans (hlowImpl.trans ((le_mul_of_one_le_left (hM.trans hlowImpl) hr₁).trans carrierInProof_15))
-  · exact mul_le_mul hr₂ (le_add_of_nonneg_right hrestImpl) differentiableOnEqExp hd₀.le
-  · have := mul_le_mul hr₂ (le_add_of_nonneg_left differentiableOnEqExp) hrestImpl hd₀.le
+  · exact mul_le_mul hr₂ (le_add_of_nonneg_right hrestImpl) argumentInProof_397 hd₀.le
+  · have := mul_le_mul hr₂ (le_add_of_nonneg_left argumentInProof_397) hrestImpl hd₀.le
     linarith
 
 end Arithmetic.MilnorWood.CosSinDistCondition

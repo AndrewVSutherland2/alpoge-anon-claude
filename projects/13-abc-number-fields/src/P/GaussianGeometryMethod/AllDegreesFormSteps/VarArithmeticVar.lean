@@ -137,7 +137,7 @@ end SubmoduleTopCondition_2
 open SubmoduleTopCondition_2
 
 theorem houseMove_2 : TypConditionCondition_9 := by
-  intro algebraMapGt house move boxFrame metric gram swap full A n L hN 𝒜 σ _ _ _ _ B ι _ _ Z z w o top bot y
+  intro argumentInProof_449 house move boxFrame metric gram swap full A n L hN 𝒜 σ _ _ _ _ B ι _ _ Z z w o top bot y
       y' g t s Y c hElimGt logBound cUImpl
     ackGt_2 obj rep nullCondition hY ackGtObj ht obj' norm sne hs
   classical
@@ -145,16 +145,16 @@ theorem houseMove_2 : TypConditionCondition_9 := by
   obtain ⟨coeffIffRange, TrdegOverCondition, hPowIdentity_41, -⟩ := BoundedDegreeCondition_5.addLtCard hN
   obtain ⟨space, root, one, total, powLeAdd⟩ := addLtCard hN
   obtain ⟨𝒬, offInProof, many⟩ := hN.aux
-  have M := algebraMapGt L.S
+  have M := argumentInProof_449 L.S
   obtain ⟨h0, -, hT, -, -, -, -, ArithmeticActionSpanBoundCondition⟩ := un.height
   obtain ⟨-, -, -, x1, hLeTransIdentity_7⟩ := un.range
   have hObj := un.lamBinEntropy_2.2.2.1
-  have hAlgebraMapNeZero_2 := hN.arithmeticOrder.1
+  have argumentInProof_406 := hN.arithmeticOrder.1
   have hMulLeftCancelIdentity := un.placeForm.1
   have U : (100 : ℝ) ≤ L.U := by exact_mod_cast hN.arithmeticAllDegreesFormLe.1
   have hAddEqAddMul : c * L.ε ≤ L.U * L.ε := mul_le_mul_of_nonneg_right (Nat.cast_le.2 cUImpl) (by linarith)
   have twoInProof : c * L.μ₁ ≤ L.U * L.μ₁ := mul_le_mul_of_nonneg_right (Nat.cast_le.2 cUImpl) (by linarith)
-  have evalEqZero_3 : L.S.FamImpl Z (95 * L.π) := fun P hP =>
+  have argumentInProof_464 : L.S.FamImpl Z (95 * L.π) := fun P hP =>
       ((boxFrame Z _ L.x hElimGt).1 L.S logBound.factorialBound P hP).imp fun E h =>
     ⟨h.1, h.2.trans (((mul_le_mul_of_nonneg_right
         (mul_le_mul_of_nonneg_left (Nat.cast_le.2 (le_of_add_le_left logBound.card))
@@ -166,7 +166,7 @@ theorem houseMove_2 : TypConditionCondition_9 := by
   have int := (house (0 : A.idealMvPowerSeries) 0).2.2.2.2.2.2.1
   have scale : ∀ (N : ℕ) (x : A.M.F), A.D ((N : ℝ≥0) • x) = N * A.D x := fun N x => by
     rw [← A.natAbsIdentity_5 _ 0, A.natAbsEqMul_2, NNReal.coe_natCast]
-  have existsMatrixFull : ∀ a : subgroupEquiv, A.D (a • y) = A.D y := fun a => A.actNatAbsEq a obj.1
+  have existsMatrixFull : ∀ a : mixedRenamingGroup, A.D (a • y) = A.D y := fun a => A.actNatAbsEq a obj.1
   have steps : ∀ i, ∃ f : Nat.Primes → ℝ,
       PrimePadicValNatCondition f ((L.U : ℝ) ^ 13 * L.top + logInProof_6 L.S.c₀ (L.U ^ 13) L.ρ (L.U ^ 13)) ∧
       ∀ (q : Nat.Primes) (m : ℕ), 0 < m → f q ≤ 1 → |(t i : ℝ)| * ((q : ℕ) : ℝ) ^ m ≤
@@ -206,7 +206,7 @@ theorem houseMove_2 : TypConditionCondition_9 := by
         ((mul_le_mul_of_nonneg_left (by
           rw [← Int.cast_abs, abs_neg, abs_of_nonneg (by omega)]
           exact_mod_cast v.2) (abs_nonneg _)).trans (ht i).2)⟩)
-    have close : ∀ (N : ℕ) (a : subgroupEquiv), (N : ℝ) ≤ Real.exp Y →
+    have close : ∀ (N : ℕ) (a : mixedRenamingGroup), (N : ℝ) ≤ Real.exp Y →
         L.S.SubmoduleFinrankBoundCondition Z (matrixInProof_31 top bot (fun _ => (N : A.idealMvPowerSeries)) (submoduleIdentityCard u w))
         (cardIffValuationIdentity o) (a • y) (c * L.ε) (95 * L.π) (c * L.μ₁ + 2 * (2 * L.J)) →
             ∀ (q : Nat.Primes) (m : ℕ),
@@ -217,7 +217,7 @@ theorem houseMove_2 : TypConditionCondition_9 := by
         simpa using hN'.trans (Real.exp_le_exp.2 hY))) fun v _ h => by
           have : (N : ℤ) = -((v : ℤ) + 1) := by exact_mod_cast h
           omega
-      have matrixInProof_15 := (abs_le.1 (metric L.S Z _ _ _ _ (((L.U ^ 13 : ℕ) : ℝ≥0) • a • y) _ _ _ _ _ evalEqZero_3
+      have matrixInProof_15 := (abs_le.1 (metric L.S Z _ _ _ _ (((L.U ^ 13 : ℕ) : ℝ≥0) • a • y) _ _ _ _ _ argumentInProof_464
         ⟨hHouse_15.1, hHouse_15.2.1.mono coeffIffRange, hHouse_15.2.2.trans TrdegOverCondition⟩
         ⟨(obj.1.valuationStrictBound a).smul _, ((TransIsBigOCeilLtAddOneTheory.mapTopMapBot obj.2.1 a).smul _).mono coeffIffRange, by
           rw [scale, existsMatrixFull]
@@ -266,7 +266,7 @@ theorem houseMove_2 : TypConditionCondition_9 := by
       refine (dist_triangle4 _ _ _ _).trans ((add_le_add (add_le_add d₀ d₂) d₁).trans ?_)
       linarith [mul_le_mul_of_nonneg_left (show 2 + 5 * L.ε ≤ L.U * L.ε by nlinarith)
           (zero_le_one.trans m1)]
-  choose f sumsImpl isOpenMemTarget using steps
+  choose f argumentInProof_160 argumentInProof_479 using steps
   have primrecInProof_3 : 0 < L.U ^ 6 := pow_pos (by have := hN.arithmeticAllDegreesFormLe.1; omega) 6
   have hObjIdentity := obj.1.smul ((L.U ^ 6 : ℕ) : ℝ≥0)
   have col := (L.S.bGt.box.box _ y' (L.U ^ 6 * L.ρ)
@@ -275,11 +275,11 @@ theorem houseMove_2 : TypConditionCondition_9 := by
   have d1 := A.one_le_dim
   obtain ⟨q, hq, small⟩ := oneStrictBound_7 (𝒬 := 𝒬) (X := L.μ₁ / 12 + A.dim * (2 * L.J))
       (g := fun q =>
-    A.B.scalarColumnImage q (((L.U ^ 6 : ℕ) : ℝ≥0) • y) y' + ∑ i, f i q + padicValInt q (Algebra.norm ℤ s)) (by
+    A.B.localBoxSumDefect q (((L.U ^ 6 : ℕ) : ℝ≥0) • y) y' + ∑ i, f i q + padicValInt q (Algebra.norm ℤ s)) (by
       simp only [add_mul, Finset.sum_add_distrib, Finset.sum_mul]
       refine add_le_add ?_ ?_
       · have a := col.2 𝒬
-        have b := Finset.sum_le_sum fun i (_ : i ∈ Finset.univ) => (sumsImpl i).2 𝒬
+        have b := Finset.sum_le_sum fun i (_ : i ∈ Finset.univ) => (argumentInProof_160 i).2 𝒬
         rw [scale, Nat.cast_pow (α := ℝ)] at a
         rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, Finset.sum_comm] at b
         have powerSeries := h0.trans hT
@@ -300,12 +300,12 @@ theorem houseMove_2 : TypConditionCondition_9 := by
       linarith [mul_le_mul_of_nonneg_left hPowIdentity_41 (zero_le_one.trans d1),
         le_mul_of_one_le_left (show 0 ≤ L.μ₁ by linarith) d1]) many)
   have s₁ := col.1 q
-  have s₂ := Finset.sum_nonneg fun i (_ : i ∈ Finset.univ) => (sumsImpl i).1 q
+  have s₂ := Finset.sum_nonneg fun i (_ : i ∈ Finset.univ) => (argumentInProof_160 i).1 q
   have s₃ := Nat.cast_nonneg (α := ℝ) (padicValInt q (Algebra.norm ℤ s))
   refine ⟨q, (offInProof q hq).1, (offInProof q hq).2, isCoprimeInProof_8 sne (by linarith), fun m m0 =>
       ⟨?_, fun i =>
-    isOpenMemTarget i q m m0 (by linarith [Finset.single_le_sum (fun i _ => (sumsImpl i).1 q)
-                                   (Finset.mem_univ i)])⟩⟩
+    argumentInProof_479 i q m m0 (by linarith [Finset.single_le_sum (fun i _ => (argumentInProof_160 i).1 q)
+                                       (Finset.mem_univ i)])⟩⟩
   have m1 : (1 : ℝ) ≤ m := by exact_mod_cast m0
   have cross : (A.natDegreeNeEval_2 q).b ((m : ℝ≥0) • y') ((A.natDegreeNeEval_2 q).isUnitIffEval ((m : ℝ≥0) • y)) - conePairing ((m : ℝ≥0) • y).shiftByNegFirstMoment
       ((m : ℝ≥0) • y').shiftByNegFirstMoment ≤ _ :=
@@ -450,13 +450,13 @@ theorem varArithmeticVar : HeightTransferDepConditionCondition_2 := by
       have := mul_le_mul_of_nonneg_left hFilterGt.2.2 hValueEqZero_15.le
       linarith [hK.nodes.2.2.1, hK.nodes.2.2.2.2.2.1, hK.low.2.2.1]
     have sqrtInProof_22 : (K.k : ℝ) * K.ρ₀ ≤ K.ρ := by exact_mod_cast hK.nodes.2.1
-    have memComplSingletonIff : 100 * (K.Q : ℝ) ^ 0 ≤ (K.Q : ℝ) ^ 20 := hK.powLeF (by norm_num)
+    have argumentInProof_436 : 100 * (K.Q : ℝ) ^ 0 ≤ (K.Q : ℝ) ^ 20 := hK.powLeF (by norm_num)
     have h3 : 32 * (K.k * K.ρ₀) * K.D₀ ≤ K.μ := by
       have hl := hK.lamBinEntropy_2.2.2
       have hη := hK.levelLeOne
       have hμ := hK.valueNonneg_10
       have hPowEqPowPos_7 : 0 ≤ (K.ρ : ℝ) * K.D₀ := by positivity
-      rw [pow_zero, mul_one] at memComplSingletonIff
+      rw [pow_zero, mul_one] at argumentInProof_436
       nlinarith [mul_le_mul_of_nonneg_right sqrtInProof_22 hFactorialIdentity.le]
     rw [div_le_iff₀ hDivPosIdentity_2, mul_div_assoc', le_div_iff₀ (by positivity)]
     have hk1' : (1 : ℝ) ≤ K.k := by exact_mod_cast hk1Impl
@@ -467,7 +467,7 @@ theorem varArithmeticVar : HeightTransferDepConditionCondition_2 := by
     nlinarith [mul_le_mul_of_nonneg_left h1 (by positivity : (0 : ℝ) ≤ 8 * (K.ρ₀ + 1))]
   refine hM.mono hDepGtIdentity hX fun P _ hP m hm hIsLocalRingEqIdeal => ?_
   have hq1Impl : (1 : ℝ) < ((P.1 : ℕ) : ℝ) := by exact_mod_cast P.1.2.one_lt
-  have differentiableOnEqExp : 0 ≤ m * Real.log (P.1 : ℕ) := mul_nonneg (Nat.cast_nonneg _) (Real.log_nonneg hq1Impl.le)
+  have argumentInProof_397 : 0 ≤ m * Real.log (P.1 : ℕ) := mul_nonneg (Nat.cast_nonneg _) (Real.log_nonneg hq1Impl.le)
   have hu : |((((P.1 : ℕ) : ℤ) ^ m : ℤ) : ℝ)| = Real.exp (m * Real.log (P.1 : ℕ)) := by
     rw [Int.cast_pow, Int.cast_natCast, abs_of_nonneg (by positivity), Real.exp_nat_mul,
       Real.exp_log (by linarith)]
@@ -498,7 +498,7 @@ theorem varArithmeticVar : HeightTransferDepConditionCondition_2 := by
     rw [d0.2.2.2.2, sub_zero] at this
     exact (le_abs_self _).trans this
   have hLogEqBy_29 : varLocalHeight (((((P.1 : ℕ) : ℤ) ^ m : ℤ)) : A.idealMvPowerSeries) ≤ 3 * K.J := by
-    have := hNodes_4 _ _ differentiableOnEqExp hu.le
+    have := hNodes_4 _ _ argumentInProof_397 hu.le
     linarith [hK.valuePos_3]
   have hU := hSLeUniv _ hLogEqBy_29 (hsN _ (by positivity))
   have hgy := hL.carry Z (powNeZero (updateTop α γ (((P.1 : ℕ) : ℤ) ^ m))) _ g' _ _ _ 99 1 _ hloc

@@ -150,11 +150,11 @@ theorem hsurjHsmul_3 (h3bImpl : MvPolynomialColIdentityCondition) : IndepConditi
   obtain ⟨h0, haddImpl, hsmulImpl, hHsmul⟩ := h3bImpl n X.α0 X.S0
   have matrixMembership_3 : ∀ a b : X.S0, a ≠ b → ∀ p, ∃ ξ ∈ mvPolynomialInProof_305 X.α0 X.S0, ξ a = 0 ∧ ξ b = p := by
     intro a b hab
-    obtain ⟨hOneIdentity_16, hValueNeZero_17, hSubtype, hSubtype_2⟩ := hN a.1 a.2 b.1 b.2 (fun h => hab (Subtype.ext h))
+    obtain ⟨hOneIdentity_16, argumentInProof_430, hSubtype, hSubtype_2⟩ := hN a.1 a.2 b.1 b.2 (fun h => hab (Subtype.ext h))
     have hHb2_3 : hOneIdentity_16 a = 0 := hSubtype
     have hHb2_2 : hOneIdentity_16 b ≠ 0 := hSubtype_2
     refine finCasesInProof_7 (fun q => ∃ ξ ∈ mvPolynomialInProof_305 X.α0 X.S0, ξ a = 0 ∧ ξ b = q) ?_ ?_ ?_ (hOneIdentity_16 b)
-      ⟨hOneIdentity_16, hValueNeZero_17, hHb2_3, rfl⟩ hHb2_2
+      ⟨hOneIdentity_16, argumentInProof_430, hHb2_3, rfl⟩ hHb2_2
     · rintro p q ⟨ξ, hξ, ha, hb⟩ ⟨finiteIndexInProof, hAevalIffEval, ha', hb'⟩
       exact ⟨ξ + finiteIndexInProof, haddImpl _ hξ _ hAevalIffEval, by simp [ha, ha'], by simp [hb, hb']⟩
     · rintro t p ⟨ξ, hξ, ha, hb⟩

@@ -1,4 +1,4 @@
-import P.PadicFrobeniusMethod.ChevalleyCartanDecomposition.MapInvRfl
+import P.PadicFrobeniusMethod.ChevalleyCartanDecomposition.SameParabolicCoset
 import P.PadicFrobeniusMethod.FrobeniusEigenvalues.XEqZero
 import P.PadicFrobeniusMethod.FrobeniusLiftConnections.LagrangeIsNilpotent
 import P.PadicFrobeniusMethod.ChevalleyCartanDecomposition.TwoToSubring
@@ -25,7 +25,7 @@ theorem xMemN {h : MatrixMvPolynomialCondition n F} (z : ∃ t : Finset ℤ, aev
 theorem aEqB_13 {h : MatrixMvPolynomialCondition n F} (z : ∃ t : Finset ℤ, aeval (ad Lt F h) (∏ i ∈ t, (X - C i : ℤ[X])) = 0) {A B : FlipCondition n F}
     (k : ∀ (i : ℤ) x, ad Lt F h *ᵥ x = (i : F) • x → A *ᵥ x = B *ᵥ x) : A = B :=
   mulVec_injective (funext (xMemN z (LinearMap.eqLocus A.mulVecLin B.mulVecLin) k))
-theorem submoduleMatrix_37 (u : (isKillingDistinct Lt ℚ).det ≠ 0) {y : FlipCondition n F} (a : Lie.IsUnitCondition Lt y) {z : MatrixMvPolynomialCondition n F} (c : Commute y (ad Lt F z)) : y *ᵥ z = z :=
+theorem submoduleMatrix_37 (u : (killingMatrix Lt ℚ).det ≠ 0) {y : FlipCondition n F} (a : Lie.IsUnitCondition Lt y) {z : MatrixMvPolynomialCondition n F} (c : Commute y (ad Lt F z)) : y *ᵥ z = z :=
   sub_eq_zero.1 (Jm.subringExtEqCastHom (detNeZero_4 u) (by rw [L.subIdentity, a.1.mul_right_cancel ((a.2 z).symm.trans c.eq), sub_self]))
 theorem valueEqZero_1328 {E y : FlipCondition n F} (d : Fin n → ℤ) (h : (diagonal fun a => (d a : F)) * E - E * (diagonal fun a => (d a : F)) = (2 : F) • E)
     (A : ∀ x (k : ℤ), k < 0 → Commute x E → (diagonal fun a => (d a : F)) * x - x * (diagonal fun a => (d a : F)) = (k : F) • x → x = 0)

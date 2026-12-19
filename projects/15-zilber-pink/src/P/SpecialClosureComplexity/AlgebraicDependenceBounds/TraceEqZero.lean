@@ -66,7 +66,7 @@ theorem yEqElim (fr : CharZeroIsAlgClosedCondition_8) (e n : ℕ) : ∃ c : ℕ,
       ∃ d, d ≠ 0 ∧ PowLePowRightOneLeTwoCondition Y d ∧ Le Y (e * w + 1) (d * (ω o / ω o' * (∏ i, f i) ^ w)) fun l : Option _ => l.elim 1 (traceEqZero q Q (ω ∘ j) f) := by
   refine (fr e (n + e)).imp fun c fr κ _ ω j o o' q Q w B hn h f r Y hX => ?_
   obtain ⟨m, m', analyticAtGtPolynomial⟩ := h.prodLeNorm
-  obtain ⟨LatticeSubmoduleCondition, placeValuation_2, constantZeroImpl⟩ := h.num
+  obtain ⟨LatticeSubmoduleCondition, placeValuation_2, argumentInProof_141⟩ := h.num
   let ι : Fin e → κ ⊕ Fin e := fun i => inl (j i)
   let a : MvPolynomial (κ ⊕ Fin e) subringInProof_16 := X (inl o) * (∏ i, rename ι (q i)) ^ w
   let a' : MvPolynomial (κ ⊕ Fin e) subringInProof_16 := X (inl o') * (∏ i, X (inr i)) ^ w
@@ -150,12 +150,12 @@ theorem logLeNatAbs (fr : CharZeroIsAlgClosedCondition_8) (e n : ℕ) : ∀ᶠ c
   have pl : valuationSubringInProof fun y => y ^ e * (2 * ((e + 1) * (y + 2) * y) + 2) ^ c₁ + ((2 * ((e + 1) * (y + 2) * y) + 2) ^ c₁ + (e * y + 1) * y) := by
     repeat' with_reducible first | exact valuationSubringInProof.const _ | exact valuationSubringInProof.idImpl | apply valuationSubringInProof.add | apply valuationSubringInProof.mul | apply valuationSubringInProof.pow
   refine pl.mono fun c pl κ _ ω j o o' q Q w B hn h => ?_
-  obtain ⟨LatticeSubmoduleCondition, placeValuation_2, constantZeroImpl⟩ := h.num
+  obtain ⟨LatticeSubmoduleCondition, placeValuation_2, argumentInProof_141⟩ := h.num
   replace l1 := l1 κ ω j o o' q Q w B hn h
   obtain ⟨Y, hY, ContainsSpecialLinearPtsCondition, y1Impl⟩ : ∃ Y : ℝ, Y = (((e + 1) * (Q + 2) * Q : ℕ) + ((e + 1) * (Q + 2) : ℕ) * (B + Q) + 2) ^ c₁ ∧ 0 ≤ Y ∧
       (Q ^ e : ℕ) * Y + (Y + (e * w + 1 : ℕ) * Q) ≤ (Q + B + 2) ^ c := by
     refine ⟨_, rfl, by positivity, le_trans ?_ ((le_abs_self _).trans (pl (Q + B) (by positivity)))⟩
-    have a : (Q : ℝ) ≤ Q + B := le_add_of_nonneg_right constantZeroImpl
+    have a : (Q : ℝ) ≤ Q + B := le_add_of_nonneg_right argumentInProof_141
     have b : (w : ℝ) ≤ Q + B := (Nat.cast_le.2 placeValuation_2).trans a
     simp only [add_comm B, two_mul]
     push_cast

@@ -3,7 +3,7 @@ import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.LSeriesContinuation.AevalIdentity
 import P.ClassFieldTheory.LSeriesContinuation.CardModulus
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace LSeriesContinuation
 
@@ -124,4 +124,4 @@ theorem modulusOneIdentityEq (c : NumberFieldToFunIdealModulusData K) {a b : ùì
 
 end LSeriesContinuation
 
-end DeductionImpl
+end ClassFieldTheory

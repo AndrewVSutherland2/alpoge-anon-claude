@@ -10,7 +10,7 @@ open W (PrimeMatrixCondition aevalIff_2 IsStarProjectionCondition)
 open Algebra (adjoin)
 section
 variable {F : Type} [Field F] [NumberField F] {D₀ D : Dt} {l : ℕ} [Fact l.Prime] {ι : submoduleInProof_31 D₀ D} {ω : F →+* FlipCondition D.n ℚ} {e : FlipCondition D₀.n F}
-  {P : PrimrecConstCondition D₀.n D.n F} {i : F →+* intermediateFieldInProof_12 l} {ε T : FlipCondition D.n ℚ_[l]} {T₀ : FlipCondition D₀.n (intermediateFieldInProof_12 l)} {𝔩 : adjoinFiniteDimensional D₀.n ℚ_[l]} (h : PrImpl ι ω e P) (t : RelativeInequalityAt P i ε)
+  {P : PrimrecConstCondition D₀.n D.n F} {i : F →+* intermediateFieldInProof_12 l} {ε T : FlipCondition D.n ℚ_[l]} {T₀ : FlipCondition D₀.n (intermediateFieldInProof_12 l)} {𝔩 : adjoinFiniteDimensional D₀.n ℚ_[l]} (h : PrImpl ι ω e P) (t : IdempotentMatchingKernel P i ε)
 include h t
 theorem PrImpl.evalEqFderiv (u : IsUnit T) (u' : T ∈ isHomogeneousMemAlgebraMap D.L ℚ_[l]) (q : ∀ b, mulIdentity_5 P i (T *ᵥ b) = T₀ *ᵥ mulIdentity_5 P i b)
     (k : ∀ v ∈ algebraMapMemV (e.map i) 𝔩, T₀ *ᵥ v ∈ algebraMapMemV (e.map i) 𝔩) (n : ¬ ∀ v, (T₀ - 1) *ᵥ e.map i *ᵥ v ∈ inlEqMvPolynomial D₀.L (algebraMapMemV (e.map i) 𝔩)) {𝔥}
@@ -22,9 +22,9 @@ theorem PrImpl.evalEqFderiv (u : IsUnit T) (u' : T ∈ isHomogeneousMemAlgebraMa
     d.ge (Submodule.subset_span ⟨_, mvPolynomialIff_2.1 (h.optionEquivLeftEqPolynomial f), a, m, rfl⟩)
   have sp : Submodule.span (intermediateFieldInProof_12 l) (mulIdentity_5 P i '' (𝔥 : Set _)) = algebraMapMemV (e.map i) 𝔩 := le_antisymm (Submodule.span_le.2 (Set.image_subset_iff.2
     (ind (((algebraMapMemV (e.map i) 𝔩).restrictScalars ℚ_[l]).comap (mulIdentity_5 P i)) fun f a m => by
-      rw [Submodule.mem_comap, t.aevalEqU, h.evalIdentity_4, h.productSubmodules]
+      rw [Submodule.mem_comap, t.aevalEqU, h.evalIdentity_4, h.apply_iota_mulVec]
       exact (algebraMapMemV (e.map i) 𝔩).smul_mem _ (ackBoundMembership m)))) (nBound_2 fun a m => Submodule.subset_span ⟨_, mem 1 a m, by
-        rw [t.aevalEqU, h.evalIdentity_4, h.productSubmodules, map_one, one_smul]⟩)
+        rw [t.aevalEqU, h.evalIdentity_4, h.apply_iota_mulVec, map_one, one_smul]⟩)
   refine ⟨Submodule.eq_of_le_of_finrank_eq ?_ (Submodule.equivMapOfInjective _ (mulVec_injective_iff_isUnit.2 u) 𝔥).finrank_eq.symm,
     not_forall.1 fun z => n (h.top (N := (inlEqMvPolynomial D₀.L (algebraMapMemV (e.map i) 𝔩)).comap (T₀ - 1).mulVecLin) fun b => ?_)⟩
   · rintro _ ⟨b, m, rfl⟩
@@ -87,7 +87,7 @@ theorem detLog (ul : PrimeCoprimeCondition) (idealBound : NumberFieldPrimeCondit
       rcases Finset.mem_insert.1 u with rfl | m
       · exact starIdentity_25 re axImpl addBound_2 (cjImpl _ (nMemAdjoin xa T1)) ta (isOfFinOrder_iff_pow_eq_one.2 ⟨N, inlInr_2, matrixGt_3⟩) τ _ _
       · exact Finset.mem_singleton.1 m ▸ starIdentity_33 re c pr.1 τ _ _
-  obtain ⟨F, _, natDegreeEqQ, j', j'', tr, jjImpl, sp, totalDegreeIffEval, sub⟩ := detIdentity_2 l L j
+  obtain ⟨F, _, natDegreeEqQ, j', j'', tr, jjImpl, sp, argumentInProof_518, sub⟩ := detIdentity_2 l L j
     (Finset.image₂ (fun w k => w k) (insert h₀ (insert Z₀ (insert h₁ s))) Finset.univ)
   have mulIdentity_9 : ∀ M ∈ ({matrixSubmodule_2 * T * valuationSubringInProof_5, ε₀} : Finset (FlipCondition _ _)), ∃ M' : FlipCondition D₀.n F, M'.map j' = M ∧ M'.map j'' = M := fun M m => by
     choose f q using fun a b => hj (Finset.mem_image₂_of_mem m (Finset.mem_univ (a, b)))
@@ -106,8 +106,8 @@ theorem detLog (ul : PrimeCoprimeCondition) (idealBound : NumberFieldPrimeCondit
     refine ⟨(X * e) a b / e a b, inj (r.trans (Matrix.ext fun a' b' => Eq.trans ?_ (map_mul j' _ _).symm))⟩
     rw [map_div₀, show j' ((X * e) a b) = z * j' (e a b) from congrFun₂ r a b, mul_div_cancel_right₀ _ ((map_ne_zero j').2 u)]
     rfl
-  obtain ⟨ε, gamSubring⟩ := h.existsRelativeInequalityAt_3 j'
-  obtain ⟨ε', hJInProof_4⟩ := h.existsRelativeInequalityAt_3 j''
+  obtain ⟨ε, gamSubring⟩ := h.existsIdempotentMatchingKernel_3 j'
+  obtain ⟨ε', hJInProof_4⟩ := h.existsIdempotentMatchingKernel_3 j''
   have pl := h.natDegreeNeEval_2 idealBound gamSubring pr.2.2
   obtain ⟨X, toAffinePoint⟩ := h.toAffinePoint
   obtain ⟨matrixInProof_30⟩ := submoduleMemSpanSet toAffinePoint h.aevalEqSpan
@@ -131,7 +131,7 @@ theorem detLog (ul : PrimeCoprimeCondition) (idealBound : NumberFieldPrimeCondit
       (e2 ▸ pr.2.2), ?_, rfl⟩, ?_⟩, h.toRingEquivIdentity gamSubring h1 hl.grImpl.2.1, ?_, ⟨⟨Z, SubmoduleMatrixCondition_2⟩, z1Impl⟩, fun z => z2Impl (by rw [z, map_zero]), h.aevalEqZero_2 gamSubring SubmoduleMatrixCondition_2 powMemAddSubmonoid,
       fun b m => ?_⟩, ?_, fun M m m' α u => ?_⟩
   · rw [mulIdentity_40 D.mem gamSubring.c hJInProof_4.c]
-    exact ext_iff_mulVec.2 fun b => (mulVec_mulVec _ _ _).symm.trans (((hJInProof_4.ker _).1 (h.supportIdentity gamSubring totalDegreeIffEval b)).trans (zero_mulVec b).symm)
+    exact ext_iff_mulVec.2 fun b => (mulVec_mulVec _ _ _).symm.trans (((hJInProof_4.ker _).1 (h.supportIdentity gamSubring argumentInProof_518 b)).trans (zero_mulVec b).symm)
   · refine h.evalEqFderiv hJInProof_4 ((hAppLEIdentity.1.1.mul (q2Impl.isUnit.map (IsRegularIsAdicCompleteCondition.idealEqFinrank ℚ_[l]))).mul hJInProof_5.1) locInProof_64 (idealMvPolynomial_4 _ t2) ?_ ?_ rfl <;> rw [e2]
     · exact LT.A.K.adjoinLeSubmodule (nMemAdjoin xa T1) (subDepIff.1 (n0 a0))
     · refine fun z => ne (vEqLinearMap c pr.1 pr.2.2 nz (nBound_2 fun _ _ => ⟨_, rfl⟩) fun v => T5 _ lieSub_8 (fun v => ?_) ⟨v, rfl⟩)
@@ -144,7 +144,7 @@ theorem detLog (ul : PrimeCoprimeCondition) (idealBound : NumberFieldPrimeCondit
     · exact ⟨h1, f _ h1 (pairIdentity _ (LT.A.K.valueEqZero_82 (countableInProof.1 (hl.grImpl.2.2.1 ((hl.tor.2.1 x₀).1 ⟨hPowEqIdeal_2, xa⟩).1).2)))⟩
     · exact ⟨(linearMapIff_2 gamSubring.id).1 m.1, f _ ((linearMapIff_2 gamSubring.id).1 m.1) (ArithmeticActionSpanBoundCondition _ (s1 m.2).2)⟩
   · refine h.mulEqSubring gamSubring (by rw [mulVec_mulVec, gamSubring.id]) ?_ (hl.grImpl.2.2.1.trans inf_le_right) s2
-    rw [gamSubring.aevalEqU, show idealSpan_2 ι = mvPolynomialInProof_5 _ ι from rfl, h.productSubmodules]
+    rw [gamSubring.aevalEqU, show idealSpan_2 ι = mvPolynomialInProof_5 _ ι from rfl, h.apply_iota_mulVec]
     exact hl.le.1 (analyticAtInProof (ackBoundMembership m))
   · exact h.oneLtLog gamSubring g2 (fun w m => natDegreeEqQ w (Finset.mem_insert_of_mem (Finset.mem_insert_of_mem (Finset.mem_insert.2 m)))
       (m.elim (· ▸ g1) fun m => (continuousLinearMapInProof w m).1)) (fun a m => (continuousLinearMapInProof a m).2) subgroupInProof_2

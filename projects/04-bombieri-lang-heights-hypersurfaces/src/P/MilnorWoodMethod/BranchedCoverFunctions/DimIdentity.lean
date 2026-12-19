@@ -51,9 +51,9 @@ theorem DenseClosureNullContinuousWithinAt.indicatorMembership (sh : FderivMvPol
   have hxZImpl := xMemB hx
   simp [indicator_of_mem hxZImpl, h.matrixNeZero_8 x hxZImpl]
 
-theorem DenseClosureNullContinuousWithinAt.dimIdentity_25 (sh : FderivMvPolynomialCondition) (measureInProof_2 : TopologicalSpaceT2SpaceCondition) (rem : SpaceIsOpenCondition_6) (h : DenseClosureNullContinuousWithinAt Y Z J)
+theorem DenseClosureNullContinuousWithinAt.dimIdentity_25 (sh : FderivMvPolynomialCondition) (argumentInProof_487 : TopologicalSpaceT2SpaceCondition) (rem : SpaceIsOpenCondition_6) (h : DenseClosureNullContinuousWithinAt Y Z J)
     (hφ : ContinuousOn φ Y.Ω) : dim (Z.countableLeIntermediateField φ) = dim (Y.countableLeIntermediateField φ) := by
-  refine dimIdentity_11 (Z.Ω.indicator J⁻¹) ((measureInProof_2 n X Y h.left).2.1 _ (continuousOnGtENNReal_2 hφ)) ?_ ?_
+  refine dimIdentity_11 (Z.Ω.indicator J⁻¹) ((argumentInProof_487 n X Y h.left).2.1 _ (continuousOnGtENNReal_2 hφ)) ?_ ?_
   · refine Subset.antisymm ?_ fun f hf => ?_
     · rintro _ ⟨g, hg, rfl⟩
       exact h.indicatorMembership sh hφ hg

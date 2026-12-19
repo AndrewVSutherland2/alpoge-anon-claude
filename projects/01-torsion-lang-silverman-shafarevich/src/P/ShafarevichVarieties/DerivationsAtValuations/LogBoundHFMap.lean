@@ -6,7 +6,7 @@ open MvPolynomial
 namespace ProjectiveVarieties
 
 theorem logBoundHFMap : CramerGeneratesSolutionsGlobalData → ValuationSubringCondition_9 → ValuationSubringIdealCondition_4 → NumberFieldFinrankCondition_124 → NumberFieldFinrankCondition_16 := by
-  intro o existsNumberFieldFinrank qs logBound_4 s N n d a b r b0Impl
+  intro o argumentInProof_468 qs logBound_4 s N n d a b r b0Impl
   obtain ⟨c, hc⟩ := logBound_4 s N n d a b r
   refine ⟨c ^ (a * (n + 1) + b + 1) + (c * (a * (n + 1) + b + 1) + r), fun K _ _ M F g H hr H1 hF fa hH => ?_⟩
   obtain ⟨hF', e⟩ := ((o.globalInProof s N n d a b K F).1 hF).1 g
@@ -17,7 +17,7 @@ theorem logBoundHFMap : CramerGeneratesSolutionsGlobalData → ValuationSubringC
   replace fa := fa O hO
   have minpolyIdentity := ((o.sat N O _).2.2.2.2.2.2 K O.subtype).2.2.2.2 n d a b fa.2
   rw [(o.closure N K K O O (RingHom.id _) _ fun _ => rfl).1, colLeSpan, (o.sat N K _).2.1] at minpolyIdentity
-  obtain ⟨t, ht⟩ := qs N n d a b K O D (colLeSpan d F) g b0Impl (natCast_mem O D) minpolyIdentity (existsNumberFieldFinrank s N n d a b K O F fa) (e ▸ finrankEqProd O)
+  obtain ⟨t, ht⟩ := qs N n d a b K O D (colLeSpan d F) g b0Impl (natCast_mem O D) minpolyIdentity (argumentInProof_468 s N n d a b K O F fa) (e ▸ finrankEqProd O)
   have e0 := mul_ne_zero s.succ_ne_zero hF.pos.ne'
   have h1 := (o.aevalInProof s N K F).2.2.2.2.2.2.2.2.1 O.toSubring ((t : K) • g.val) fa.1.1 (fun i j => (ht i j).1) α
   rw [((o.aevalInProof s N K F).2.2.2.1 d hF.valueEqZero_17).2.1, coeff_C_mul] at h1

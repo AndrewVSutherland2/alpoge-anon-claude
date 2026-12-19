@@ -46,12 +46,12 @@ theorem existsInjLab {K L : snocLast} [NumberField K] [NumberField L] {e ε g D 
   exact ⟨fun ⟨m, o⟩ => ⟨(m ∘ .inl, m ∘ .inr), .trans (by simp [fromCols_mulVec, ThetaCharacteristics.K.mapsToIdentity]; rfl) o⟩,
     fun ⟨m, o⟩ => ⟨Sum.elim m.1 m.2, .trans (by simp [fromCols_mulVec, ThetaCharacteristics.K.mapsToIdentity]; rfl) o⟩⟩
 
-def towerConstFactorial_2 (b n : ℕ) : ℕ := factorialInProof_21 b + n + 3 ^ (towerConstImpl (factorialInProof_21 b) * (n * n.factorial + n + 1))
+def towerConstFactorial_2 (b n : ℕ) : ℕ := factorialInProof_21 b + n + 3 ^ (discrBoundConst (factorialInProof_21 b) * (n * n.factorial + n + 1))
 
 theorem matrixNumberField (b n : ℕ) : NumberFieldDimCondition_5 b n fun {g} Λ => ∃ Ω : Matrix (Fin (8 * g)) _ ℂ, MatrixAddSubgroupCondition Λ Ω ∧
     (∀ M c, M ≠ 0 → 8 ∣ M → b ≤ c → M ≤ c → ∃ (L : snocLast) (_ : NumberField L) (z : MatrixRootIntermediateFieldData (8 * g) M L), z.Ω = Ω ∧
       finrank ℚ L ≤ factorialInProof_4 c ∧
-        Real.log |(discr L : ℝ)| ≤ (towerConstImpl (factorialInProof_4 c) * (n * n.factorial + n + 1) : ℕ)) ∧
+        Real.log |(discr L : ℝ)| ≤ (discrBoundConst (factorialInProof_4 c) * (n * n.factorial + n + 1) : ℕ)) ∧
     ∀ P : ∀ {g}, AddSubgroup (Fin g → ℂ) → Prop, NumberFieldDimCondition_5 (factorialInProof_21 b) (towerConstFactorial_2 b n) P →
       ∃ Λ', P Λ' ∧ AddSubgroupCondition_2 Λ' (addSubgroupInProof_3 (matrixInProof_220 Ω)) := by
   intro K _ A σ U t u hb hA hK good x
@@ -122,14 +122,14 @@ theorem finrankIdentity_13 {a n b M : ℕ} (hM : M ≠ 0) (h8Impl : 8 ∣ M) (hn
     NumberFieldDimCondition_5 a n fun {g} Λ => ∀ (W : Matrix (Fin g) (Fin g) ℂ) (T : (Fin g → ℂ) ≃ₗ[ℂ] (Fin g → ℂ)),
       ThetaCharacteristics.K.subringMvPolynomial W → (∀ z, z ∈ addSubgroupInProof_3 W ↔ T z ∈ Λ) → ∃ (L : snocLast) (_ : NumberField L) (z : MatrixRootIntermediateFieldData g M L), z.Ω = W ∧
         finrank ℚ L ≤ factorialInProof_4 b ∧
-          Real.log |(discr L : ℝ)| ≤ (towerConstImpl (factorialInProof_4 b) * (n * n.factorial + n + 1) : ℕ) := by
-  rintro K _ A σ U t u ha hA hK good x W T hW weierstrassPIdentity
+          Real.log |(discr L : ℝ)| ≤ (discrBoundConst (factorialInProof_4 b) * (n * n.factorial + n + 1) : ℕ) := by
+  rintro K _ A σ U t u ha hA hK good x W T hW argumentInProof_523
   obtain ⟨S, out, size⟩ := unionEqNumberField K n
   obtain ⟨e, ε, _, _, X, ρ, k, rfl, -, q⟩ := inlInrDet (A := comapIffValuation A) (g := GaloisIsCommMonObjOfIsProperOfTheory.dim A) (u := u)
     (N := LinearMap.toMatrix' T.toLinearMap) rfl ⟨x.1, x.2, x.3, x.4⟩ hW
     (by rw [LinearMap.det_toMatrix']; exact T.isUnit_det'.ne_zero) one_ne_zero
-    (fun z o => ((weierstrassPIdentity z).2 (by rwa [LinearMap.toMatrix'_mulVec] at o)).imp fun _ => Eq.symm)
-    fun a => by rw [one_smul, LinearMap.toMatrix'_mulVec]; exact (weierstrassPIdentity _).1 ⟨a, rfl⟩
+    (fun z o => ((argumentInProof_523 z).2 (by rwa [LinearMap.toMatrix'_mulVec] at o)).imp fun _ => Eq.symm)
+    fun a => by rw [one_smul, LinearMap.toMatrix'_mulVec]; exact (argumentInProof_523 _).1 ⟨a, rfl⟩
   obtain ⟨L, _, y, e, deg, metricStrictBound⟩ := liftNumberField (ha.trans hn) (hA.trans hn) hM hb h8Impl
     (fun w hw γ i => i.elim fun E _ => good w E (out w hw E) γ i) (k.detNeAlgebraMap one_ne_zero q) (by omega) one_ne_zero
     (by omega) fun _ => k.natDegreeEqQ one_ne_zero q
@@ -155,21 +155,21 @@ theorem computableGtMatrix_3 {M : ℕ → ℕ} {C : ℕ → ℕ → ℕ} (h : Co
       ((flatMapComputableGt ((H * H) ^ H * 2 ^ H * H ^ H) (H + 1)).map List.length).sum :=
     ⟨_, AlgebraicNumberSetting.affineHeightIdeal.computableGtSum (AlgebraicNumberSetting.affineHeightIdeal.map computableGtPow_2 (AlgebraicNumberSetting.affineHeightIdeal.computableGt_3 .snd)), fun _ => rfl⟩
   obtain ⟨Y, hY, y⟩ : ∃ Y : ℕ → ℕ, Computable Y ∧ ∀ n, Y n =
-      towerConstImpl D * (towerConstFactorial_2 b n * (towerConstFactorial_2 b n).factorial + towerConstFactorial_2 b n + 1) := by
+      discrBoundConst D * (towerConstFactorial_2 b n * (towerConstFactorial_2 b n).factorial + towerConstFactorial_2 b n + 1) := by
     have : Computable (towerConstFactorial_2 b) := by
       unfold towerConstFactorial_2
-      generalize towerConstImpl _ = τ
+      generalize discrBoundConst _ = τ
       generalize factorialInProof_21 b = d
       fun_prop
-    generalize towerConstImpl D = τ, towerConstFactorial_2 b = P at this ⊢
+    generalize discrBoundConst D = τ, towerConstFactorial_2 b = P at this ⊢
     exact ⟨fun n => τ * (P n * (P n).factorial + P n + 1), by fun_prop, fun _ => rfl⟩
   refine ⟨fun n => S ((W (3 ^ (c * (1 + Y n) + D)) + 1) ^ e + 16 * b) + 3 ^ (c * (1 + Y n) + D), by fun_prop,
     fun n K _ A σ U t u hb hA hK good x => ?_⟩
   have g₁ : 8 * GaloisIsCommMonObjOfIsProperOfTheory.dim A ≤ 32 * b := by omega
   have g₄ : 8 * GaloisIsCommMonObjOfIsProperOfTheory.dim A * 4 ≤ 32 * b := by omega
   obtain ⟨Ω, factor, own, k⟩ := matrixNumberField b n K A σ U t u hb hA hK good x
-  obtain ⟨j, mapsToIdentity, pr⟩ := existsMatrixOfReal factor.1
-  refine ⟨Ω, j, factor, ?_, mapsToIdentity, ?_⟩
+  obtain ⟨j, argumentInProof_484, pr⟩ := existsMatrixOfReal factor.1
+  refine ⟨Ω, j, factor, ?_, argumentInProof_484, ?_⟩
   · obtain ⟨M₀, h8Impl, θ⟩ := h (8 * GaloisIsCommMonObjOfIsProperOfTheory.dim A)
     obtain ⟨L, _, z, rfl, deg, metricStrictBound⟩ := own _ (factorialInProof_21 b + m) M₀ h8Impl
       (le_add_right (le_add_left (by omega))) (le_add_left (hm ⟨_, g₁, rfl⟩))
@@ -180,13 +180,13 @@ theorem computableGtMatrix_3 {M : ℕ → ℕ} {C : ℕ → ℕ → ℕ} (h : Co
   obtain ⟨M₀, h8Impl, θ⟩ := h (8 * GaloisIsCommMonObjOfIsProperOfTheory.dim A * 4)
   obtain ⟨Λ, p, T, hT⟩ := k _ (finrankIdentity_13 (b := factorialInProof_21 b + m) M₀ h8Impl le_self_add
     (le_add_left (hm ⟨_, g₄, rfl⟩)))
-  refine (s _ j _ _ (le_add_left (by rw [Fintype.card_sum, Fintype.card_fin]; omega)) pr (mapsToIdentity.existsSubalgebraAlgebraicIndependent.formDet
-    (H := 3 ^ (c * (1 + Y n) + D)) M₀ h8Impl (level _) (le_add_right ?_) fun V ⟨hV, N, hN, weierstrassPIdentity⟩ => ?_)).mono le_self_add
+  refine (s _ j _ _ (le_add_left (by rw [Fintype.card_sum, Fintype.card_fin]; omega)) pr (argumentInProof_484.existsSubalgebraAlgebraicIndependent.formDet
+    (H := 3 ^ (c * (1 + Y n) + D)) M₀ h8Impl (level _) (le_add_right ?_) fun V ⟨hV, N, hN, argumentInProof_523⟩ => ?_)).mono le_self_add
   · rw [sumInProof_5, ← w]
     exact (Nat.pow_le_pow_left (Nat.le_succ _) _).trans (Nat.pow_le_pow_right (Nat.succ_pos _) (he ⟨_, g₄, rfl⟩))
   obtain ⟨L, _, z, rfl, deg, metricStrictBound⟩ := p V ((N.toLinearEquiv' (N.invertibleOfIsUnitDet hN.isUnit)).trans T.symm)
     hV fun z => by
-      rw [weierstrassPIdentity, ← iffAddSubgroupMatrix, ← hT, LinearEquiv.trans_apply, T.apply_symm_apply]
+      rw [argumentInProof_523, ← iffAddSubgroupMatrix, ← hT, LinearEquiv.trans_apply, T.apply_symm_apply]
       rfl
   rw [hD] at deg metricStrictBound
   rw [← y] at metricStrictBound
@@ -203,8 +203,8 @@ theorem computableCondition_43 (f : ComputableAddSubgroupCondition_5) (q : Compu
   have hH : Computable fun n => Q (factorialTowerConst (b + 8 + (k n).factorial) + S n + (9 * b + (k n).factorial)) + k n := by
     fun_prop
   refine ⟨_, _, hH, computableGtPow_2.comp hH, fun n K _ A σ U t u hb hA hK good x => ?_⟩
-  obtain ⟨W, j, factor, low, mapsToIdentity, span⟩ := s n K A σ U t u hb hA hK good x
-  obtain ⟨Ω, N, mvPowerSeriesPderiv, hN, ker, exp, inside⟩ := f _ _ (S n + 16 * b) _ W j (by omega) factor mapsToIdentity (span.mono le_self_add)
+  obtain ⟨W, j, factor, low, argumentInProof_484, span⟩ := s n K A σ U t u hb hA hK good x
+  obtain ⟨Ω, N, mvPowerSeriesPderiv, hN, ker, exp, inside⟩ := f _ _ (S n + 16 * b) _ W j (by omega) factor argumentInProof_484 (span.mono le_self_add)
   rw [e] at exp inside
   have k₀ := (k n).factorial_ne_zero
   obtain ⟨T, out, -⟩ := unionEqNumberField K n

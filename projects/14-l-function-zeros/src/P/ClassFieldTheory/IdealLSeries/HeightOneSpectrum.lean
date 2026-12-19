@@ -4,7 +4,7 @@ import P.ClassFieldTheory.KummerIndexBounds.NumberFieldCondition
 import P.ClassFieldTheory.IdealLSeries.MvPolynomial
 import P.ClassFieldTheory.IdealLSeries.IdealAbsNorm
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace IicPrimeCardCondition
 
 open NumberField IsDedekindDomain
@@ -24,4 +24,4 @@ def heightOneSpectrum_15 : Set (HeightOneSpectrum (𝓞 K)) :=
 end
 
 end IicPrimeCardCondition
-end DeductionImpl
+end ClassFieldTheory

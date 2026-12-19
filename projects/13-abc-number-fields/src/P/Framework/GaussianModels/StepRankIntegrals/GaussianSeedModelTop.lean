@@ -31,19 +31,19 @@ theorem PartitionPath.valuationBoundNeAevalIff {I : Finset MixedAlphabetIndex} (
 namespace GaussianSeedModel
 variable (m : GaussianSeedModel MixedAlphabetIndex)
 
-abbrev uniformMordellCountSharpEqRoot (I : Finset MixedAlphabetIndex) (ι : Type) [Fintype ι] : Set (m.M.Sub ι) :=
+abbrev generatedByStepsOn (I : Finset MixedAlphabetIndex) (ι : Type) [Fintype ι] : Set (m.M.Sub ι) :=
   {S | SubmoduleSystem.GeneratedBy (stepSubspacesOn PartitionPath.IsNonnegativeFiltration m.F I) ι S}
 abbrev top (I : Finset MixedAlphabetIndex) : m.M.F := m.F (.F (coordinatePartition I))
 
 variable {I I' : Finset MixedAlphabetIndex} {x x' : PartitionPath MixedAlphabetIndex}
-theorem stepCondition_19 (hx : x.IsNonnegativeFiltration) (h : x.IsFiltrationOn I) : StepCondition_5 (m.uniformMordellCountSharpEqRoot I) (m.F x) :=
+theorem stepCondition_19 (hx : x.IsNonnegativeFiltration) (h : x.IsFiltrationOn I) : StepCondition_5 (m.generatedByStepsOn I) (m.F x) :=
   fun a => .gen ⟨x, a, hx, h, rfl⟩
-theorem stepConditionTop (I : Finset MixedAlphabetIndex) : StepCondition_5 (m.uniformMordellCountSharpEqRoot I) (m.top I) :=
+theorem stepConditionTop (I : Finset MixedAlphabetIndex) : StepCondition_5 (m.generatedByStepsOn I) (m.top I) :=
   m.stepCondition_19 (PartitionPath.iteEqLeftEvalIff le_rfl) (PartitionPath.zeroLeOneMove le_rfl)
 theorem topEqZero_3 (I : Finset MixedAlphabetIndex) : (m.top I).firstMoment = 0 :=
-  (m.rep.addEqRange leTopImpMap m.uniformMordellCountSharpIffRoot (PartitionPath.iteEqLeftEvalIff le_rfl)).1
+  (m.rep.addEqRange leTopImpMap m.gaussianFunctionalAxioms (PartitionPath.iteEqLeftEvalIff le_rfl)).1
 theorem topEqZero_5 (hI : I.Nonempty) (a : ℝ) : (m.top I).rankMeasure {a} = 0 :=
-  m.rep.valueEqZero_257 leTopImpMap m.uniformMordellCountSharpIffRoot (PartitionPath.iteEqLeftEvalIff le_rfl) (PartitionPath.valuationBoundNeAevalIff hI) a
+  m.rep.valueEqZero_257 leTopImpMap m.gaussianFunctionalAxioms (PartitionPath.iteEqLeftEvalIff le_rfl) (PartitionPath.valuationBoundNeAevalIff hI) a
 theorem aevalIffEqTop (I : Finset MixedAlphabetIndex) (ϱ : ℝ≥0) : m.F (PartitionPath.zero.lift ϱ I) = ϱ • m.top I := by
   rw [m.liftEqValuationBound leTopImpMap.zero PartitionPath.aevalIff_6, m.rep.zero, boxEqTop]
 theorem topEqLift (h : x.IsFiltrationOn I) {ϱ : ℝ} (hLamBound_3 : 0 ≤ ϱ) (hc : (x.lift ϱ I).IsNonnegativeFiltration) (τ : ℝ≥0) :
@@ -99,7 +99,7 @@ theorem lLeLift {L : ℝ} (lim : Tendsto (fun ϱ => m.liftInProof_19 v y y' β I
   exact m.liftBound_10 β hvImpl hd.symm hy' hy h₀ ch' ch hValueNonneg_57 h' hLamBound_3
 
 theorem liftMemIcc {L : ℝ} (lim : Tendsto (fun ϱ => m.liftInProof_19 v y y' β I I' ϱ ϱ) atTop (𝓝 L)) {ϱ : ℝ≥0}
-    (hLamBound_3 : realInProof_75 ≤ ϱ) {η : ℝ} (B : SubMassClosedStepsData (m.uniformMordellCountSharpEqRoot I) (m.uniformMordellCountSharpEqRoot I') (m.top I) (m.top I') ϱ η) :
+    (hLamBound_3 : realInProof_75 ≤ ϱ) {η : ℝ} (B : SubMassClosedStepsData (m.generatedByStepsOn I) (m.generatedByStepsOn I') (m.top I) (m.top I') ϱ η) :
     jd v (fun i => B.G (m.F ((y i).lift ϱ I)) ⊞₂ B.G' (m.F ((y' i).lift ϱ I'))) β ∈
       Set.Icc (L - 2 * (Fintype.card ρ * η)) (m.liftInProof_19 v y y' β I I' ϱ ϱ + 2 * (Fintype.card ρ * η)) := by
   have s := fun i => m.stepCondition_19 (ch ϱ hLamBound_3 i) ((hy i).lift ϱ.coe_nonneg)
@@ -113,7 +113,7 @@ theorem liftMemIcc {L : ℝ} (lim : Tendsto (fun ϱ => m.liftInProof_19 v y y' �
     exact m.lLeLift β hvImpl hd hy hy' h₀ ch ch' lim (up τ) (up σ)
 end System
 
-variable {m} {ϱ : ℝ≥0} {η : ℝ} (B : SubMassClosedStepsData (m.uniformMordellCountSharpEqRoot I) (m.uniformMordellCountSharpEqRoot I') (m.top I) (m.top I') ϱ η)
+variable {m} {ϱ : ℝ≥0} {η : ℝ} (B : SubMassClosedStepsData (m.generatedByStepsOn I) (m.generatedByStepsOn I') (m.top I) (m.top I') ϱ η)
 
 open Classical in
 def approx (x : PartitionPath MixedAlphabetIndex) : B.N.F :=
@@ -152,7 +152,7 @@ theorem distLeMul_35 (x : PartitionPath MixedAlphabetIndex) :
   · rw [aevalIffEqTop, boxMidIdentityEq, distIdentity_4]; linarith
 
 theorem IsAdmissibleSubringCondition.tendstoGtApprox {J : ColumnFunctional MixedAlphabetIndex} (hJImpl : m.IsAdmissibleSubringCondition J) (hd : Disjoint I I')
-    (B : ∀ n : ℕ, SubMassClosedStepsData (m.uniformMordellCountSharpEqRoot I) (m.uniformMordellCountSharpEqRoot I') (m.top I) (m.top I') n (1 / (n + 1)))
+    (B : ∀ n : ℕ, SubMassClosedStepsData (m.generatedByStepsOn I) (m.generatedByStepsOn I') (m.top I) (m.top I') n (1 / (n + 1)))
     {ρ κ : Type} [Fintype ρ] [DecidableEq ρ] [Fintype κ] (s : FilteredColumnSystem MixedAlphabetIndex ρ κ)
     (hs : s.IsAdmissible fun x => x.IsFiltrationOn I ∨ x.IsFiltrationOn I') :
     Tendsto (fun n => integratedColumnRank (approx (B n)) s) atTop (𝓝 (J s)) := by
@@ -183,7 +183,7 @@ theorem IsAdmissibleSubringCondition.tendstoGtApprox {J : ColumnFunctional Mixed
     rw [m.liftIdentity_22 β hd hy hy' h₀ ch ch' hLamBound_3, sum]
   have err : Tendsto (fun n : ℕ => 2 * (Fintype.card ρ + Fintype.card κ : ℝ) * (1 / (n + 1))) atTop (𝓝 0) := by
     simpa using tendsto_one_div_add_atTop_nhds_zero_nat.const_mul (2 * (Fintype.card ρ + Fintype.card κ : ℝ))
-  have isOpenMemTarget : ∀ n : ℕ, |integratedColumnRank (approx (B n)) ⟨v, x, β⟩ - jd v (fun i => (B n).G (m.F ((y i).lift (n : ℝ≥0) I)) ⊞₂
+  have argumentInProof_479 : ∀ n : ℕ, |integratedColumnRank (approx (B n)) ⟨v, x, β⟩ - jd v (fun i => (B n).G (m.F ((y i).lift (n : ℝ≥0) I)) ⊞₂
       (B n).G' (m.F ((y' i).lift (n : ℝ≥0) I'))) β| ≤ Fintype.card κ * (2 * (1 / (n + 1))) := fun n => by
     rw [diteEqLeftOfFintypeGt]
     refine (subLeDist_8 (B n).mass hvImpl _ _ β).trans ?_
@@ -193,12 +193,12 @@ theorem IsAdmissibleSubringCondition.tendstoGtApprox {J : ColumnFunctional Mixed
     (by simpa using (lim.comp tendsto_natCast_atTop_atTop).add err) ?_ ?_
   · filter_upwards [largeImpl] with n hn
     have h₁ := (m.liftMemIcc β hvImpl hd hy hy' h₀ ch ch' lim hn (B n)).1
-    have h₂ := (abs_le.1 (isOpenMemTarget n)).1
+    have h₂ := (abs_le.1 (argumentInProof_479 n)).1
     simp only [one_div] at h₁ h₂
     linarith
   · filter_upwards [largeImpl] with n hn
     have h₁ := (m.liftMemIcc β hvImpl hd hy hy' h₀ ch ch' lim hn (B n)).2
-    have h₂ := (abs_le.1 (isOpenMemTarget n)).2
+    have h₂ := (abs_le.1 (argumentInProof_479 n)).2
     simp only [one_div, NNReal.coe_natCast] at h₁ h₂
     linarith
 

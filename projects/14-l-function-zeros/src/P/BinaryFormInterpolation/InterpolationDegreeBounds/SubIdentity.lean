@@ -1,7 +1,7 @@
 module
 public import P.BinaryFormInterpolation.InterpolationDegreeBounds.SubStep
 import P.Framework.SubmoduleSystems.MeasuredSystems.FiniteMassSubmoduleSystemSub
-import P.Framework.SubmoduleSystems.MeasuredSystems.ComapSubmodule2
+import P.Framework.SubmoduleSystems.MeasuredSystems.ActionCompHom
 import P.Framework.SubmoduleSystems.L2Filtrations.TopComapBoundConstData
 import P.Framework.SubmoduleSystems.MeasuredSystems.MatrixActionAndDirectSum
 import P.Framework.BinaryFormFiltrations.LocalConditionsAtPoints.AppSub
@@ -109,7 +109,7 @@ theorem subIdentity_97 {intermediateFieldFrame k q : ℕ} (hAddLeB : k + 2 * int
   have e1 := SumAntidiagonalSuccHbdTheory.addIdentity_800 (subInProof_102 q intermediateFieldFrame k A) (subInProof_102 q intermediateFieldFrame k B)
   have hsup : subInProof_102 q intermediateFieldFrame k A ⊔ subInProof_102 q intermediateFieldFrame k B = (A ⊔ B).map φ ⊔ T := by
     simp only [subInProof_102]
-    rw [SubmoduleSystem.Sub.subDirectSumSubmodules]
+    rw [SubmoduleSystem.Sub.map_sup]
     rw [sup_sup_sup_comm, sup_idem]
   rw [hsup] at e1
   have e2 := SumAntidiagonalSuccHbdTheory.stepIdentity_91 (hU (A ⊔ B))

@@ -96,7 +96,7 @@ theorem minpolyIdentityLeFinrank {T T' : Pt (g + r)} (h : (vEqZero T).det ≠ 0)
   conv_rhs => rw [← pNeNatDegree_2 differentiableOnIdentity A, toCIdentity, toCIdentity, ← Matrix.mul_assoc, ← Matrix.mul_assoc, hk, Matrix.mul_assoc _ (toC b), hY']
   simp only [Matrix.mul_assoc]
 
-theorem mulMemLie (h5 : LieIntegralBoundCondition) {T T' : Pt (g + r)} (hT : T' ∈ detEqUniv g r) {a b : matrixSymplecticGroup (g + r) ℚ} (differentiableOnIdentity : a * b = 1)
+theorem mulMemLie (h5 : LieIntegralBoundCondition) {T T' : Pt (g + r)} (hT : T' ∈ upperLeftSiegelDomain g r) {a b : matrixSymplecticGroup (g + r) ℚ} (differentiableOnIdentity : a * b = 1)
     (boundedDegreePolynomial : b * a = 1) (H : grImpl T = toC b * grImpl T' * toC a) {𝔲 : Sub r} (hu : ∀ A ∈ detNeAlgebraMap g 𝔲, a * A * b = A) :
     ∀ A ∈ lieInProof_2 𝔲 T, a * A * b ∈ lieInProof_2 𝔲 T' := by
   let 𝔨 : Lie (g + r) :=
@@ -121,7 +121,7 @@ theorem mulIdentityToC (h1 : SubringSubalgebraCondition) (h2 : CharZeroSymplecti
   obtain ⟨hβ, differentiableOnIdentity, boundedDegreePolynomial⟩ := mulIdentity_446 hα
   have mulEqZero_6 : toC α * toC α⁻¹ = 1 := by rw [← toCIdentity, differentiableOnIdentity, toCEqOne]
   have hAddEqZero_2 : toC α⁻¹ * toC α = 1 := by rw [← toCIdentity, boundedDegreePolynomial, toCEqOne]
-  have hg : ∀ T ∈ detEqUniv g r, castToBlocks α T ∈ detEqUniv g r ∧ grImpl (castToBlocks α T) = toC α * grImpl T * toC α⁻¹ := fun T hT =>
+  have hg : ∀ T ∈ upperLeftSiegelDomain g r, castToBlocks α T ∈ upperLeftSiegelDomain g r ∧ grImpl (castToBlocks α T) = toC α * grImpl T * toC α⁻¹ := fun T hT =>
     ⟨((h4 g r T hT).2.2.2 α hα).1, by rw [((h4 g r T hT).2.2.2 α hα).2.1, inv_eq_right_inv mulEqZero_6]⟩
   obtain ⟨γ, hγ, b, c, -, he⟩ := (((h2 g r).1 ℚ).1 α).1 hα
   have hOneIdentity_13 := (((h2 g r).1 ℚ).2.2 γ hγ b c).2.2

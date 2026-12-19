@@ -166,11 +166,11 @@ theorem rangeFilter_33 : RangePrimeCondition := by
   have hNle : (N : ℝ) ≤ (X : ℝ) / q + 1 := by
     rw [hN]; push_cast
     linarith [Nat.cast_div_le (α := ℝ) (m := X) (n := q)]
-  have differentiableOnEqExp : 0 ≤ 2 * Real.log q + 3 := by linarith [Real.log_nonneg hMulLeM]
+  have argumentInProof_397 : 0 ≤ 2 * Real.log q + 3 := by linarith [Real.log_nonneg hMulLeM]
   calc ∑ p ∈ S, Real.log p ≤ N * (2 * Real.log q + 1 + Real.log 4) := hsum
     _ ≤ N * (2 * Real.log q + 3) := by
         have := logBound_232
         exact mul_le_mul_of_nonneg_left (by linarith) (by positivity)
-    _ ≤ ((X : ℝ) / q + 1) * (2 * Real.log q + 3) := mul_le_mul_of_nonneg_right hNle differentiableOnEqExp
+    _ ≤ ((X : ℝ) / q + 1) * (2 * Real.log q + 3) := mul_le_mul_of_nonneg_right hNle argumentInProof_397
 
 end Arithmetic.PolynomialAbcCorollaries

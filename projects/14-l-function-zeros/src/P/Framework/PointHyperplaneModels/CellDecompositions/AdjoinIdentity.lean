@@ -147,14 +147,14 @@ theorem eqOrNeInr (i : ℕ) : X.IsBalancedAt 0 (X.h i) := by
   rcases eq_or_ne i 0 with rfl | hi
   · exact Or.inr ⟨1, by simp⟩
   · exact Or.inl (by simp [finsuppLapplyIdentity_2, hi])
-theorem topBox_3 (i : ℕ) : IdealIndRenameBindData (X.f 0) (X.h 0) (X.f i) := X.antipodal.iffStepAddComm.1 (eqOrNeInr_2 X i)
-theorem topBox_4 (i : ℕ) : IdealIndRenameBindData (X.f 0) (X.h 0) (X.h i) := X.antipodal.iffStepAddComm.1 (eqOrNeInr X i)
+theorem topBox_3 (i : ℕ) : ConePairingsCancelAt (X.f 0) (X.h 0) (X.f i) := X.antipodal.iffStepAddComm.1 (eqOrNeInr_2 X i)
+theorem topBox_4 (i : ℕ) : ConePairingsCancelAt (X.f 0) (X.h 0) (X.h i) := X.antipodal.iffStepAddComm.1 (eqOrNeInr X i)
 theorem topBox_2 : X.IsBalancedAt 0 X.V := X.antipodal.stepInProof (eqOrNeInr_2 X 0) (eqOrNeInr_2 X 1)
 theorem topBox : X.IsBalancedAt 0 X.V' := X.antipodal.stepInProof (eqOrNeInr X 0) (eqOrNeInr X 1)
 theorem zModOnePoint_3 (s) : L2Filtration.PairingsCancelOnSteps X.V X.V' (X.F (pointVector s)) := (X.topConstSmul.setoidInProof_5 s).2.1
-theorem zModOnePoint_4 : IdealIndRenameBindData X.V X.V' (X.f 0) :=
+theorem zModOnePoint_4 : ConePairingsCancelAt X.V X.V' (X.f 0) :=
   X.zeroNeOneSub.iffStepAddComm.1 (by simpa only [zModIdentity_16] using zModOnePoint_3 X (0 : ZMod p))
-theorem onePointInfty_8 : IdealIndRenameBindData X.V X.V' (X.h 0) :=
+theorem onePointInfty_8 : ConePairingsCancelAt X.V X.V' (X.h 0) :=
   X.zeroNeOneSub.iffStepAddComm.1 (X.topConstSmul.setoidInProof_5 OnePoint.infty).2.2
 theorem topTopBoxEq : X.f 1 = X.h 0 ⊞₂ X.V := by
   have h := X.antipodal.xIdentity_4 (eqOrNeInr_2 X 1)

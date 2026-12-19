@@ -9,10 +9,10 @@ namespace Arithmetic.AbelianHeights.ThetaNullHeight.LiftCondition
 open MvPolynomial Arithmetic.V.EffectiveForm
 open scoped Nat
 
-private theorem bBound_4 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b ≤ G b :=
+private theorem bBound_4 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b :=
   ((Nat.le_add_right b 2).trans (Nat.le_self_pow (by omega) _)).trans (hG.2 b)
 
-private theorem bLePow_6 {G : ℕ → ℕ} (hG : ValuationCondition G) : ∀ n b, b ≤ G^[n] b
+private theorem bLePow_6 {G : ℕ → ℕ} (hG : IsGrowthFunction G) : ∀ n b, b ≤ G^[n] b
   | 0, _ => le_rfl
   | n + 1, b => by
     rw [Function.iterate_succ_apply]
@@ -71,9 +71,9 @@ private theorem freeDualEq {s : ℕ} {E : FieldCharZeroCharZeroQuotData} [Decida
 
 private theorem aevalEqZero_190 {ι K : Type} [Field K] [CharZero K] {s : ℕ} {I : Ideal (MvPolynomial ι ℤ)}
     {f : Fin s → MvPolynomial ι ℤ} (hspanImpl : ∀ F ∈ I, ∃ a : ℕ, s ! ^ a • F ∈ Ideal.span (Set.range f))
-    {w : ι → K} (rEqZero : ∀ j, aeval w (f j) = 0) : ∀ P ∈ I, aeval w P = 0 := by
+    {w : ι → K} (argumentInProof_438 : ∀ j, aeval w (f j) = 0) : ∀ P ∈ I, aeval w P = 0 := by
   have hkerImpl : Ideal.span (Set.range f) ≤ RingHom.ker (aeval w : MvPolynomial ι ℤ →ₐ[ℤ] K) :=
-    Ideal.span_le.mpr (by rintro _ ⟨j, rfl⟩; exact RingHom.mem_ker.mpr (rEqZero j))
+    Ideal.span_le.mpr (by rintro _ ⟨j, rfl⟩; exact RingHom.mem_ker.mpr (argumentInProof_438 j))
   intro P hP
   obtain ⟨a, ha⟩ := hspanImpl P hP
   have h0 := RingHom.mem_ker.mp (hkerImpl ha)
@@ -88,16 +88,16 @@ public theorem specialisesInl : ValuationConditionConeCondition := by
     rwa [Sum.elim_comp_inl, Sum.elim_comp_inl] at h
   have hNeInProof : ∀ p : MvPolynomial (𝒞.θ ⊕ 𝒞.η) ℤ, aeval x p ≠ 0 → aeval w p ≠ 0 := fun p hp h => hp (hspImpl p h)
   obtain ⟨f, hf, hspanImpl⟩ := hS.generated
-  by_cases rEqZero : ∃ j, aeval w (f j) ≠ 0
+  by_cases argumentInProof_438 : ∃ j, aeval w (f j) ≠ 0
   · left
-    obtain ⟨j, hj⟩ := rEqZero
+    obtain ⟨j, hj⟩ := argumentInProof_438
     obtain ⟨H, hH0, boundedDegree_138, cardFinset⟩ := valuationCondition_92 E e (𝒞.θ ⊕ 𝒞.η) w (Sum.inl ∘ T) (f j) hgen.free
       (fun l => hgen.evalEqZero_3.2.2 l) (boundedDegree constantZeroNumberField (hf j).2) hj
     have hle : G e ≤ G^[9] e := by
       rw [Function.iterate_succ_apply]
       exact bLePow_6 hG 8 (G e)
     exact ⟨H, hH0, boundedDegree hle boundedDegree_138, cardFinset F x hspImpl (hx.1 _ (hf j).1)⟩
-  · have hI := aevalEqZero_190 hspanImpl (w := w) (fun j => not_not.mp fun h => rEqZero ⟨j, h⟩)
+  · have hI := aevalEqZero_190 hspanImpl (w := w) (fun j => not_not.mp fun h => argumentInProof_438 ⟨j, h⟩)
     refine Or.inr ⟨⟨hI, ?_⟩, hNeInProof _ hD, hNeInProof _ hW, fun t => ⟨fun P hP => aevalEqZero_184 hgen t P (hI P hP),
       valueEqZero_1256 hgen t, fun t' => freeDualEq hgen t t'⟩⟩
     obtain ⟨α, hα⟩ := hx.2

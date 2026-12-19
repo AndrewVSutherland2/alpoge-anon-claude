@@ -54,7 +54,7 @@ theorem heightNonneg_5 : ∃ c : ℝ, 0 ≤ c ∧ ∀ {k : ℕ} (E : h.SupportMo
     have hLogEqLogLeLog_2 : 0 < 2 * (E.H : ℝ) := by linarith
     rw [Real.log_mul (by linarith) (pow_ne_zero _ hLogEqLogLeLog_2.ne'), Real.log_pow]
     have hl : Real.log (2 * (E.H : ℝ)) ≤ X := Real.log_le_log hLogEqLogLeLog_2 (by nlinarith)
-    have hAlgebraMapNeZero : 0 ≤ Real.log (2 * (E.H : ℝ)) := Real.log_nonneg (by linarith)
+    have argumentInProof_405 : 0 ≤ Real.log (2 * (E.H : ℝ)) := Real.log_nonneg (by linarith)
     have hc : ((2 * E.sumR - 1 : ℕ) : ℝ) ≤ 2 * (E.sumR : ℝ) := by
       have : 2 * E.sumR - 1 ≤ 2 * E.sumR := Nat.sub_le _ _
       exact_mod_cast this

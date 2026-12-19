@@ -6,7 +6,7 @@ namespace Arithmetic.MilnorWood.SharpnessExamples
 
 open NumberField Module Polynomial MeasureTheory Height IntermediateField
 open scoped LaurentSeries ENNReal Real
-open Arithmetic.MilnorWood.Field Arithmetic.MilnorWood.GenusImpl
+open Arithmetic.MilnorWood.Field Arithmetic.MilnorWood.PointedCurveNormalForms
 
 namespace PerfectFieldCondition
 
@@ -129,7 +129,7 @@ theorem valuationSubringIffOrder_2 {K : Type} [Field K] [Algebra k K] (j : K →
 end PerfectFieldCondition
 
 theorem ptsRev : EvalConditionSubalgebraCondition_2 := by
-  intro E inlEqMvPolynomial pts rev k K _ _ _ _ g G x y hG hH
+  intro E inlEqMvPolynomial argumentInProof_498 rev k K _ _ _ _ g G x y hG hH
   classical
   obtain ⟨h2, hsep, hdegImpl, c, hc⟩ := id hG
   have hG0Impl : G ≠ 0 := by
@@ -146,9 +146,9 @@ theorem ptsRev : EvalConditionSubalgebraCondition_2 := by
     rw [← coeff_zero_eq_eval_zero, coeff_reflect, revAt_le (by omega), Nat.sub_zero, ← hdegImpl, ← hc]
     rfl
   obtain ⟨jp, hHahnSeries_38, hHahnSeries_44, hHahnSeries_53, -⟩ :=
-    pts k K _ _ _ h2 hRev_7 hFinrankIdentity_12 hHImpl 0 c hc0 (by rw [logHeightLeFinrank]; ring)
+    argumentInProof_498 k K _ _ _ h2 hRev_7 hFinrankIdentity_12 hHImpl 0 c hc0 (by rw [logHeightLeFinrank]; ring)
   obtain ⟨matrixMvPolynomial, hAddIdentity_54, hHahnSeries_41, hHahnSeries_55, -⟩ :=
-    pts k K _ _ _ h2 hRev_7 hFinrankIdentity_12 hHImpl 0 (-c) (neg_ne_zero.mpr hc0) (by rw [logHeightLeFinrank]; ring)
+    argumentInProof_498 k K _ _ _ h2 hRev_7 hFinrankIdentity_12 hHImpl 0 (-c) (neg_ne_zero.mpr hc0) (by rw [logHeightLeFinrank]; ring)
   set T : k⸨X⸩ := HahnSeries.single (-1 : ℤ) 1 with hT
   have hx0 : x ≠ 0 := fun h => hH.1 (h ▸ isAlgebraic_zero)
   have powLePowIffRightOfLtOne : (HahnSeries.single (1 : ℤ) (1 : k) : k⸨X⸩) * T = 1 := by

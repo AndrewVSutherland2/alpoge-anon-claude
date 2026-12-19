@@ -70,7 +70,7 @@ theorem hCoeffHcent : CorollariesCondition_185 := by
   have hT : cardTorsion (W.baseChange ℚ) ≤ t := nBound_4 _ e t (stdAddCharInProof_10 A B hdisc)
   have mvPowerSeriesPderiv := (hCoeffInProof_17 (2 * n + 1) W hΔ hminImpl).1
   have hR := updateInProof_19 k W hΔ hminImpl Q hQ
-  have differentiableOnEqExp := oneLeLog_15 W hΔ
+  have argumentInProof_397 := oneLeLog_15 W hΔ
   rw [addIdentity_648] at hcent mvPowerSeriesPderiv
   set δ : ℝ := 1 / ((n : ℝ) + 1) with hδ
   have hValueNonneg : 0 ≤ δ := by rw [hδ]; positivity
@@ -94,7 +94,7 @@ theorem hCoeffHcent : CorollariesCondition_185 := by
             ((P (2 * n + 1) : ℝ) * twoCubicInProof (W.map (Int.castRingHom ℝ))) :=
           mul_le_mul_of_nonneg_left (hpowImpl.trans mvPowerSeriesPderiv) (by positivity)
       _ = _ := by ring
-  have hR1 : 1 ≤ (R k : ℝ) * canonicalHeightsPoly (W.baseChange ℚ) Q := (one_le_pow₀ differentiableOnEqExp).trans hR
+  have hR1 : 1 ≤ (R k : ℝ) * canonicalHeightsPoly (W.baseChange ℚ) Q := (one_le_pow₀ argumentInProof_397).trans hR
   have hfac : (1 : ℝ) ≤ r.factorial := by exact_mod_cast Nat.factorial_pos r
   have h1 : ‖iteratedDeriv r G 1‖ / r.factorial ≤
       (C r (2 * n + 1) : ℝ) * (M : ℝ) ^ (θ + δ / 2) :=

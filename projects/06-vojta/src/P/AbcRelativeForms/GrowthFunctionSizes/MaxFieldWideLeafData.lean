@@ -1,6 +1,6 @@
 import P.AbcRelativeForms.TaylorHenselLifting.IsAdmissible
 import P.FixedDegreeWittMethod.BlowupSubstitution.Shift
-import P.AbcPolynomialMethod.TowerConstants.AbcStatementTowerCondition
+import P.AbcPolynomialMethod.TowerConstants.LogRadicalCutoffLeTowerOfSteps
 import P.AbcPolynomialMethod.DerivativeIdealElimination.FactorialCondition
 
 namespace Arithmetic.V.GrowthSteps
@@ -47,7 +47,7 @@ structure MaxFieldWideLeafData : Prop where
 theorem bGtLtSuccSelf (s : MaxFieldWideLeafData)
     (maxInProof_9 : RationalAbc.UniformCriterionBudget IntegerPrimeVanishingCriterion (AbcPolynomialMethod.towerConstantsSize AbcPolynomialMethod.arithmeticInProof_7)) (pass : BlockSizeCardCondition blockSize)
     (clear : WittTaylorExpansion.PrimeCharPCondition_8) (elim : WittCoordinateVanishing.MvPolynomialCertIsHomogeneousData) (lifts : IdealMvPolynomialCondition_9) (sizes : FinitePlaceCoreTheory.NumberFieldInfinitePlaceCondition_4) (a : ℕ) :
-    ChainLiftValidData (existsLogCard a 7) (ModelIsAdmissibleCondition_2 a) := by
+    HoldsAbove (existsLogCard a 7) (ModelIsAdmissibleCondition_2 a) := by
   have up : ∀ i j, i < j → MatrixTranslateIsSymmPhaseCases a (existsLogCard a i) (existsLogCard a j) := fun _ _ h => bGtPowLePowRight s.bGt h
   have leaf : ∀ {P}, IntermediateFieldSubmoduleMatrixData P → ∀ j, P (existsLogCard a (j + 1)) := fun h j => h a _ _ (up 0 _ j.succ_pos)
   have matrixEqFinitePlace : ∀ b Q, existsLogCard a 2 (b + Q) ≤ (Q + 2) ^ existsLogCard a 2 b := fun b Q => by
@@ -56,8 +56,8 @@ theorem bGtLtSuccSelf (s : MaxFieldWideLeafData)
   have wi := s.wide a _ _ (up 1 2 (by norm_num)) (leaf (s.maxInProof_9 maxInProof_9 pass) 0)
   have st := s.filterInProof_2 a _ _ (up 2 3 (by norm_num)) matrixEqFinitePlace wi (leaf s.cardMembership.algebra 1) (leaf s.cardMembership.short 1)
     (leaf s.cardMembership.formallySmoothIsLocalRing 1)
-  have measureInProof_2 := s.trueGt a _ _ (up 3 4 (by norm_num)) (leaf s.cardMembership.numBoundInProof 2) (leaf s.cardMembership.formallySmoothIsLocalRing 2) st
-  have aevalMemSubmodule := s.mvPolynomialDistinct a _ _ (up 4 5 (by norm_num)) measureInProof_2 (leaf s.cardMembership.merge 3) (leaf s.cardMembership.matrixCard 3)
+  have argumentInProof_487 := s.trueGt a _ _ (up 3 4 (by norm_num)) (leaf s.cardMembership.numBoundInProof 2) (leaf s.cardMembership.formallySmoothIsLocalRing 2) st
+  have aevalMemSubmodule := s.mvPolynomialDistinct a _ _ (up 4 5 (by norm_num)) argumentInProof_487 (leaf s.cardMembership.merge 3) (leaf s.cardMembership.matrixCard 3)
     (leaf s.cardMembership.input 3) (leaf s.cardMembership.formallySmoothIsLocalRing 3) (leaf s.cardMembership.height 3)
   have toPArithmeticAction := s.root a _ _ (up 0 1 (by norm_num))
   have de := s.descendsImpl a _ _ (up 2 5 (by norm_num)) (s.trace a _ _ (up 1 2 (by norm_num)) toPArithmeticAction)

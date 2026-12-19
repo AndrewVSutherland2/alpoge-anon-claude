@@ -23,7 +23,7 @@ structure AppSubMatrixAppData (M N : FiniteMassSubmoduleSystem.{0} K) where
   appEqBot : ∀ ι [Fintype ι], app ι ⊥ = ⊥
 theorem AppSubMatrixAppData.appBound_4 (π : AppSubMatrixAppData M N) {ι κ : Type} [Fintype ι] [Fintype κ] (t : Matrix κ ι K) (B : M.Sub κ) :
     π.app ι (B.comap t) ≤ (π.app κ B).comap t :=
-  SubmoduleSystem.Sub.comapSubmoduleIff.1 ((π.kroneckerMapApplyOneApplyEq t _).ge.trans ((π.app κ).mono (SubmoduleSystem.Sub.comapSubmoduleLeB t B)))
+  SubmoduleSystem.Sub.comapIff.1 ((π.kroneckerMapApplyOneApplyEq t _).ge.trans ((π.app κ).mono (SubmoduleSystem.Sub.comapLeB t B)))
 private theorem AppSubMatrixAppData.appIdentity_7 (π : AppSubMatrixAppData M N) {ι J : Type} [Fintype ι] [Fintype J] (A : J → M.Sub ι) :
     π.app ι (⨆ j, A j) = ⨆ j, π.app ι (A j) := by
   rw [← Finset.sup_univ_eq_iSup, ← Finset.sup_univ_eq_iSup]
@@ -148,8 +148,8 @@ theorem subLeDist_22 (x y : M.F) {ε : ℝ} (hε : 0 < ε) : ∃ δ > 0, ∀ O :
   obtain ⟨δ, hδ, h⟩ := subLeDist_21 x y (ε := ε ^ 2 / (2 * dist x y + 1)) (by positivity)
   refine ⟨δ, hδ, fun O hO => (abs_le_of_sq_le_sq' ?_ hε.le).2⟩
   refine (IocSubsetIoiSelfVolumeRealIocOfLeTheory.distBound_111 (distBound_96 ⊤ O le_top) (stepApplyIteEq ⊤ O le_top) x y).trans ?_
-  have isOpenMemTarget := h O hO
-  rw [← sub_le_iff_le_add', le_div_iff₀ (by positivity)] at isOpenMemTarget
+  have argumentInProof_479 := h O hO
+  rw [← sub_le_iff_le_add', le_div_iff₀ (by positivity)] at argumentInProof_479
   have short := sub_nonneg.2 (distBound_96 ⊤ O le_top x y)
   nlinarith [mul_nonneg short short]
 

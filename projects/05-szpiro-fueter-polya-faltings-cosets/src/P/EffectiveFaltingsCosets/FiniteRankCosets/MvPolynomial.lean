@@ -58,14 +58,14 @@ theorem aevalIdentity_37 {σ k K : Type} [Field k] [CommRing K] [Algebra k K] (�
   | add p q hp hq => simp [hp, hq]
   | mul_X p o hp => cases o <;> simp [hp]
 
-theorem monotoneGtPow (hG : ValuationCondition G) (g : ℕ) {i j : ℕ} (h : i ≤ j) : G^[i] g ≤ G^[j] g :=
+theorem monotoneGtPow (hG : IsGrowthFunction G) (g : ℕ) {i j : ℕ} (h : i ≤ j) : G^[i] g ≤ G^[j] g :=
   NumberFieldFinrankCondition_48.powBoundInProof_6 hG g h
 
-theorem addBound_165 (hG : ValuationCondition G) (c : ℕ) : 3 * c + 4 ≤ G c := by
+theorem addBound_165 (hG : IsGrowthFunction G) (c : ℕ) : 3 * c + 4 ≤ G c := by
   have h1 : (c + 2) ^ 2 ≤ (c + 2) ^ (c + 2) := Nat.pow_le_pow_right (by omega) (by omega)
   nlinarith [hG.2 c]
 
-theorem finsuppLeCard (hG : ValuationCondition G) (g m : ℕ) (hm : m ≤ 2 * g + 1) :
+theorem finsuppLeCard (hG : IsGrowthFunction G) (g m : ℕ) (hm : m ≤ 2 * g + 1) :
     (2 ^ (g + 1) + 1) ^ ((g + 1) ^ m) ≤ G^[3] g := by
   have hgg : g < G g := NumberFieldFinrankCondition_48.bStrictBound hG g
   have liftInProof_38 : G g < G (G g) := NumberFieldFinrankCondition_48.bStrictBound hG _
@@ -94,7 +94,7 @@ open Classical in
 theorem lawMemMvPolynomial (S : UltrafilterTendstoTendstoCharZero) (j : Fin S.G.n) (l : Fin (S.r + 1)) : S.G.law j l ∈ mvPolynomialInProof_584 S :=
   Finset.mem_image.2 ⟨(j, l), Finset.mem_univ _, rfl⟩
 
-theorem mvPolynomialLePow_18 (hG : ValuationCondition G) (S : UltrafilterTendstoTendstoCharZero) {g : ℕ} {θ : S.k} (hL : S.G.ArithmeticEffectiveFormCondition_3 g θ)
+theorem mvPolynomialLePow_18 (hG : IsGrowthFunction G) (S : UltrafilterTendstoTendstoCharZero) {g : ℕ} {θ : S.k} (hL : S.G.ArithmeticEffectiveFormCondition_3 g θ)
     (hr : S.r + 1 ≤ g) : (mvPolynomialInProof_584 S).card ≤ G^[3] g := by
   classical
   obtain ⟨s, hs, hcard⟩ := cardBound_165 (Option (Fin (S.r + 1) ⊕ Fin (S.r + 1))) g
@@ -109,7 +109,7 @@ theorem mvPolynomialLePow_18 (hG : ValuationCondition G) (S : UltrafilterTendsto
 
 theorem powIdentity_210 (n g : ℕ) : G (G^[n] g) = G^[n + 1] g := (Function.iterate_succ_apply' G n g).symm
 
-theorem famMvPolynomial (hframesInProof : SizeCalculus.ModelCondition G) (hG : ValuationCondition G) (S : UltrafilterTendstoTendstoCharZero) {g : ℕ} {θ : S.k} (hL : S.G.ArithmeticEffectiveFormCondition_3 g θ)
+theorem famMvPolynomial (hframesInProof : SizeCalculus.ModelCondition G) (hG : IsGrowthFunction G) (S : UltrafilterTendstoTendstoCharZero) {g : ℕ} {θ : S.k} (hL : S.G.ArithmeticEffectiveFormCondition_3 g θ)
     (hr : S.r + 1 ≤ g) (E : FieldCharZeroCharZeroQuotData) [Algebra S.k E.K] (hτ : Fintype.card E.τ ≤ G g) {X₀ Y₀ : Fin (S.r + 1) → E.K}
     (hθ : AlgOfSize g E.y (algebraMap S.k E.K θ)) (hX : ∀ l, AlgOfSize (G^[4] g) E.y (X₀ l))
     (hY : ∀ l, AlgOfSize (G^[4] g) E.y (Y₀ l)) (b b' : Fin (S.r + 1)) {d₀ : MvPolynomial (Fin (S.r + 1) ⊕ Fin (S.r + 1)) S.k}

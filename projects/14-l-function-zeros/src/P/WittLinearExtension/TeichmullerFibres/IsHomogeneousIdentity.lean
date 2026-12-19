@@ -16,12 +16,12 @@ section hjInProof_4
 
 variable {p : ℕ} [Fact p.Prime] {Ω : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)}
 
-private theorem topInProof_59 (N : MatrixZModCondition Ω) : N.DifferentiableOnIccCondition 0 := (N.topInProof.sEqStep 0).2 (by simp)
+private theorem topInProof_59 (N : OppositeFiltrationPair Ω) : N.PairingsCancelOnSteps 0 := (N.isOpposite.sEqStep 0).2 (by simp)
 
-private theorem eqOrNeTop_2 {N : MatrixZModCondition Ω} {D : ℕ} {c : ℝ} {y : Ω.F} (h : N.TorCondition p D c y) (hc : 0 ≤ c) (a : ℝ≥0) :
+private theorem eqOrNeTop_2 {N : OppositeFiltrationPair Ω} {D : ℕ} {c : ℝ} {y : Ω.F} (h : N.TorCondition p D c y) (hc : 0 ≤ c) (a : ℝ≥0) :
     N.TorCondition p D (a * c) (a • y) := by
   rcases eq_or_ne a 0 with rfl | ha
-  · simpa using MatrixZModCondition.TorCondition.zeroDivStab (N := N) (p := p) (D := D) (topInProof_59 N)
+  · simpa using OppositeFiltrationPair.TorCondition.zeroDivStab (N := N) (p := p) (D := D) (topInProof_59 N)
   · intro f hf hper b
     have h1 := h f hf hper (b / a)
     have ha' : (a : ℝ) ≠ 0 := by exact_mod_cast ha
@@ -30,12 +30,12 @@ private theorem eqOrNeTop_2 {N : MatrixZModCondition Ω} {D : ℕ} {c : ℝ} {y 
     rw [L2Filtration.stepBoundInProof ha, L2Filtration.stepBoundInProof ha, e]
     exact h1
 
-private theorem maxMonoGt_3 {N : MatrixZModCondition Ω} {ι : Type} {y : ℕ → ι → Ω.F} (h : AtTopOfForallCondition N p y) (a : ℝ≥0) :
+private theorem maxMonoGt_3 {N : OppositeFiltrationPair Ω} {ι : Type} {y : ℕ → ι → Ω.F} (h : AtTopOfForallCondition N p y) (a : ℝ≥0) :
     AtTopOfForallCondition N p fun D i => a • y D i := by
   obtain ⟨c, hc⟩ := h
   exact ⟨a * max c 0, hc.mono fun D hD i => eqOrNeTop_2 ((hD i).mono (le_max_left _ _)) (le_max_right _ _) a⟩
 
-private theorem spanGt_9 {N : MatrixZModCondition Ω} {σ : Type} (s : Finset σ) (u : σ → Ω.F)
+private theorem spanGt_9 {N : OppositeFiltrationPair Ω} {σ : Type} (s : Finset σ) (u : σ → Ω.F)
     (hu : ∀ i, AtTopOfForallCondition N p fun _ (_ : Unit) => u i) : AtTopOfForallCondition N p fun _ (_ : Unit) => boxSum s u := by
   unfold boxSum
   generalize s.toList = l

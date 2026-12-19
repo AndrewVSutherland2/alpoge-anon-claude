@@ -87,7 +87,7 @@ theorem submoduleMatrixSubmodule_3 (S : ∀ α, (MixedSampleSpace → ZMod (q α
     simp only [submoduleZMod_21, h1]
   refine submoduleMatrix_112 (submoduleMatrix_112 (((hS β).aevalEqU eqnsInProof_3).mono hB1) (submoduleMatrix_117 ((submoduleMatrix_3 ?_).mono frameInProof_3) _))
     ((submoduleMatrix_3 hsizeInProof_2.1).mono hB2)
-  exact eqnsInProof_3.1.rootSharpMordellConjecture fun ω ω' h => by simp only [submoduleZMod_21, h]
+  exact eqnsInProof_3.1.of_isDeterminedBy fun ω ω' h => by simp only [submoduleZMod_21, h]
 
 omit [∀ α, NeZero (v α)] in
 theorem matrixBound_195 (S : ∀ α, (MixedSampleSpace → ZMod (q α)) → w.A.M.F) (hS : ∀ α, Eqv (S α))
@@ -125,7 +125,7 @@ theorem logLeMatrix_6 (S : ∀ α, (MixedSampleSpace → ZMod (q α)) → w.A.M.
   have h3 : ((n : ℝ) - 2) * Real.log P ≤ conePairing (entropyFiltration w.A.toGaussianGeometry fun ω k => submoduleInProof_2 P (lieLeNorm (X α)) ω + submoduleZMod_80 submoduleInProof_3 α ω k)
       (entropyFiltration w.A.toGaussianGeometry (submoduleZMod_80 submoduleInProof_3 α)) := by
     rw [matrixIdentity]
-    exact logLeMatrix _ hWa (hOneStrictBound_4.1.rootSharpMordellConjecture hEX) (hSubmoduleIndep_2.symm.mono (fun _ _ h => h) hEX)
+    exact logLeMatrix _ hWa (hOneStrictBound_4.1.of_isDeterminedBy hEX) (hSubmoduleIndep_2.symm.mono (fun _ _ h => h) hEX)
   have h4 := matrixBound (entropyFiltration w.A.toGaussianGeometry fun ω k => submoduleInProof_2 P (lieLeNorm (X α)) ω + submoduleZMod_80 submoduleInProof_3 α ω k) (S α (X α))
     ((n : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry (submoduleZMod_21 (Ω α) (v α) (X α)))
   have h5 := matrixBound (entropyFiltration w.A.toGaussianGeometry fun ω k => submoduleInProof_2 P (lieLeNorm (X α)) ω + submoduleZMod_80 submoduleInProof_3 α ω k)

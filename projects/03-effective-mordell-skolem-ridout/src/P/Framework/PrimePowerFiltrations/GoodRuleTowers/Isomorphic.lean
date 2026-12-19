@@ -27,7 +27,7 @@ theorem distEqSubmodule (hx : Φ.Rep f x) (hy : Φ.Rep g y) : dist x y ^ 2 = ∫
   ext ω
   ring
 
-theorem isomorphicImpl (hx : Φ.Rep f x) (hy : Φ.Rep f y) : x = y := by
+theorem rep_unique (hx : Φ.Rep f x) (hy : Φ.Rep f y) : x = y := by
   simpa using distEqSubmodule hx hy
 
 theorem aevalIff (Φ : Flat L ν) : Φ.Rep (fun _ => 0) 0 := by

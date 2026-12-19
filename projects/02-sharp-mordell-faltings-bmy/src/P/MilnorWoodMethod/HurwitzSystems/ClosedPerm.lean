@@ -125,7 +125,7 @@ private theorem permEqSwap (a : Fin (d + 2)) (S : Finset (Fin (d + 2))) (h : ∀
   rw [Perm.mul_apply, permIdentity_2, permIdentity_2, insertEqGen a S h, mulIdentity_121 hW, genIdentity_20 hW, hxy,
     swapIdentity_11]
 
-private theorem closedInProof_34 (S : Finset (Fin (d + 2))) (hG : ValuationCondition hW ε S) (v : V) : ClosedImpl ε S v := by
+private theorem closedInProof_34 (S : Finset (Fin (d + 2))) (hG : ValuationCondition hW ε S) (v : V) : HasTrivialCocyclePower ε S v := by
   obtain ⟨ρ, hρ⟩ := hG.1
   refine ⟨(Fintype.card V).factorial, Nat.factorial_pos _, ?_⟩
   have hc : cardLeAdd S ^ (Fintype.card V).factorial ∈ intermediateFieldGt S := Subgroup.pow_mem _ (unfoldSubgroupMem_3 S) _

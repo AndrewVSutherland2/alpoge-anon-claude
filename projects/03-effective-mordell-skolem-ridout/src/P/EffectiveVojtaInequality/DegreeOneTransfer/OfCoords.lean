@@ -146,8 +146,8 @@ theorem submoduleMatrixCore {d : ℕ} {θ : 𝓞 F} {f : ℤ[X]} {Δ : ℤ} {co 
             ring
     exact_mod_cast hsum
   obtain ⟨hRangeEqSumNonneg, hNeInProof⟩ := sumDistinct_3 hT y l hvan
-  by_contra hAlgebraMapNeZero
-  apply hNeInProof hAlgebraMapNeZero
+  by_contra argumentInProof_405
+  apply hNeInProof argumentInProof_405
   apply hrel _ _ hRangeEqSumNonneg
   intro i
   have htermImpl : ∀ a ∈ (Finset.univ : Finset (Fin d)),

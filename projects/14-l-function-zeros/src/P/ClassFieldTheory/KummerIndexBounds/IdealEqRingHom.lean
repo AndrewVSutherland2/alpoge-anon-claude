@@ -7,7 +7,7 @@ import P.ClassFieldTheory.KummerIndexBounds.AlgebraMapGalCondition
 import P.ClassFieldTheory.KummerIndexBounds.ToFunIdentity
 import P.ClassFieldTheory.KummerIndexBounds.EmbeddingOfIsRealIff
 
-namespace DeductionImpl.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition
+namespace ClassFieldTheory.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition
 
 open NumberField NumberField.InfinitePlace Complex
 
@@ -360,4 +360,4 @@ theorem idealEqRingHom_2 (n : ℕ) (S : Finset (Ideal (𝓞 K))) (k : ℕ) (hS :
 
 end
 
-end DeductionImpl.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition
+end ClassFieldTheory.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition

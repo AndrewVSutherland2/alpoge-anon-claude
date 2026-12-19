@@ -7,7 +7,7 @@ open NumberField MvPolynomial Module
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PlaneCurves.FinprodDefFinsumMemEqZeroOfForallTheory
-open GenusImpl FinsumSetCoeEqFinsumMemOneLeZpowTheory
+open PointedCurveNormalForms FinsumSetCoeEqFinsumMemOneLeZpowTheory
 
 theorem prodPos {α : Type} {f : α → ℝ} (h : ∀ a, 0 < f a) : 0 < ∏ᶠ a, f a := by
   classical

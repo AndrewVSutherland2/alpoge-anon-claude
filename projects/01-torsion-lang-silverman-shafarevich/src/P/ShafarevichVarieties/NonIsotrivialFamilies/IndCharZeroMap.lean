@@ -36,7 +36,7 @@ theorem indCharZeroMap : SmoothHypersurfacesCondition → MvPolynomialIsHomogene
     obtain ⟨y, hy⟩ := (Submodule.mem_span_range_iff_exists_fun E).1 m
     refine ind v (Matrix.of fun i j => y (j, i)) ?_
     rw [← hy, Fintype.sum_prod_type_right]
-    simp only [arithmeticActionImpl, C_mul', Matrix.of_apply]
+    simp only [lieAction, C_mul', Matrix.of_apply]
   refine ⟨insert (val F₀ (e.φ l))⁻¹ (Set.range fun q : S × Fin p => c q.1 q.2), (Set.finite_range _).insert _, fun A F ξ hT hF hξ => ⟨fun K _ ψ x _ z => ?_, fun φ v m => ?_⟩⟩
   · subst hF
     have u : val F (e.φ l) * ⟨_, hT (Set.mem_insert _ _)⟩ = 1 := Subtype.ext

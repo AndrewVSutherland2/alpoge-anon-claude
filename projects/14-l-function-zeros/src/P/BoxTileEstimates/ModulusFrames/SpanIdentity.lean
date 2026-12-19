@@ -1,7 +1,7 @@
 module
 
 public import P.BoxTileEstimates.ModulusFrames.Frame
-public import P.GaloisReductionEstimates.EquivariantFamilies.ComapSubmodule
+public import P.GaloisReductionEstimates.EquivariantFamilies.Comap
 public import P.BoxTileEstimates.ModulusFrames.InjEqPropext
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.MatrixCondition
 

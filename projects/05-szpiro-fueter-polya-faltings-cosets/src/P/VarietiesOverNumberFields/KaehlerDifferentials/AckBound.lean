@@ -17,7 +17,7 @@ theorem locInProof_2 : DualDualConditionExpansionData where
   dual := DerivationCharZeroTheory.mvPolynomialAeval
   hcardToFinset := HeightTransferImpl.liftCondition_24
   transfer := HeightTransferImpl.liftCondition_19
-  sections := V.BoundedDegreeImpl.ExplicitInequalitiesImpl.langCondition
+  sections := V.BoundedDegreeImpl.ExplicitInequalitiesImpl.heightBoundByFormValues
   computablePredGtPrime := computableConst
 
 theorem explicitInequalities_8 (s : BoundCondition) : ExplicitInequalitiesImpl :=

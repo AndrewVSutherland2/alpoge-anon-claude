@@ -10,13 +10,13 @@ namespace PureShimuraBounds.U
 open PureShimura PureShimura.mvPolynomialInProof_2 PureShimura.LinearIndependentEvalCondition MvPolynomial Set PureShimuraBounds.K
 open SiegelOptimalBounds (MvPolynomialEvalCondition_5)
 
-theorem starIdentityBound_2 {R : ℕ} (b : ContainsSpecialLinearImpl R) : (starIdentity_4 0 b).mvPolynomialInProof_3 20 ≤ A 1 R := by
+theorem starIdentityBound_2 {R : ℕ} (b : IsLarge R) : (starIdentity_4 0 b).mvPolynomialInProof_3 20 ≤ A 1 R := by
   have k : ∀ j, (starIdentity_4 0 b).mvPolynomialInProof_3 j ≤ ack 5 (R + j) := fun j => j.rec (lt_ack_right _ _).le fun j i =>
     ((starIdentity_4 0 b).succImpl j).trans_le ((ack_mono_right 4 i).trans_eq (ack_succ_succ 4 _).symm)
   obtain ⟨r, rfl⟩ := Nat.exists_eq_add_of_le' (show 19 ≤ R from le_trans (by decide) b)
   refine (k 20).trans ((ack_mono_right 5 ?_).trans_eq (ack_succ_succ 5 (r + 18)).symm)
   exact le_trans (by simp only [ack_two]; omega) (ack_mono_left (r + 18) (show 2 ≤ 6 by omega))
-theorem baseThreePos (v : padicAlgCl) (ch : BasisDifferentiableCondition) (fx : SiegelOptimalBounds.subgroupRingAut) : FrameContainsSpecialLinearCondition := fun D C b c _ _ _ _ g N _ _ _ _ mvPolynomialLeFinrank V w => by
+theorem baseThreePos (v : padicAlgCl) (ch : BasisDifferentiableCondition) (fx : SiegelOptimalBounds.subgroupRingAut) : FrameContainsSpecialLinearCondition := fun D C b c _ _ _ _ g N _ _ _ _ argumentInProof_491 V w => by
   have B := (C.base 3 three_pos dvd_rfl).1
   have h := subringInProof_30 v B
   obtain ⟨d, d0, d1, d2, d3⟩ := AlgebraicNumbersMatrixIntermediate.subfieldIff (Γ := D.subMembership 3) v.lv v.fr v.ho h.g1
@@ -29,7 +29,7 @@ theorem baseThreePos (v : padicAlgCl) (ch : BasisDifferentiableCondition) (fx : 
     exact ⟨δ, _, fun _ => And.right, e.trans (Subset.antisymm (fun J j => ⟨j.1, fun f a => j.2 f a.1⟩) fun J j =>
       ⟨j.1, fun f a => (t f a).elim fun k b => (m ⟨δ + k, rfl⟩ (fun J j => ⟨j.1, fun f a => j.2 f
         ⟨a.1, a.2.imp fun _ z => ⟨z.1.trans le_self_add, z.2⟩⟩⟩) j).2 f ⟨a, k, le_add_self, b⟩⟩)⟩
-  obtain ⟨w1Impl, w2Impl, submoduleExpSym⟩ := mvPolynomialLeFinrank δ V ⟨{P | SiegelOptimalBounds.SubfieldWittVectorCondition univ δ P ∧ ∀ y ∈ V, eval (C.θ 3 y) P = 0}, fun _ => And.left, Subset.antisymm
+  obtain ⟨w1Impl, w2Impl, submoduleExpSym⟩ := argumentInProof_491 δ V ⟨{P | SiegelOptimalBounds.SubfieldWittVectorCondition univ δ P ∧ ∀ y ∈ V, eval (C.θ 3 y) P = 0}, fun _ => And.left, Subset.antisymm
     (fun y u => ⟨(e.le u).1, fun P p => p.2 y u⟩) fun y u => e.ge ⟨u.1, fun f i G j => by
       obtain ⟨n, l, o⟩ := t f i
       obtain ⟨φ, ⟨a1, a2, a3⟩, a⟩ := d2 f n o
@@ -39,18 +39,18 @@ theorem baseThreePos (v : padicAlgCl) (ch : BasisDifferentiableCondition) (fx : 
       obtain ⟨H, r⟩ := d1 x (e.le s).1
       exact (p2 x (e.le s).1).symm.trans (pow_eq_zero_iff mvPolynomialInProof.ne' |>.2 ((a x H r).symm.trans
         (mul_eq_zero_of_left ((e.le s).2 f i H r) _)))⟩⟩
-  have g' : ContainsSpecialLinearImpl (c δ + b) := g.trans le_add_self
+  have g' : IsLarge (c δ + b) := g.trans le_add_self
   have : mulIdentity (starIdentity_4 0 g') k 0 := ⟨k1Impl.trans le_add_self⟩
   have : mulIdentity (starIdentity_4 0 g') (C.r 3) 0 := ⟨N.r.trans le_add_self⟩
   have : mulIdentity (starIdentity_4 0 g') (c δ) 0 := ⟨le_self_add⟩
   have z : k * (1 + (starIdentity_4 0 g').mvPolynomialInProof_3 2 ^ MixedSiegelBounds.A.kkImpl (Fintype.card (Fin (C.r 3)))) ≤ A 1 (c δ + b) := by
     rw [MixedSiegelBounds.A.kkImpl]
-    exact (subgroupEquivEval (starIdentity_4 0 g') _ 20).trans (starIdentityBound_2 g')
+    exact (le_seq_of_le (starIdentity_4 0 g') _ 20).trans (starIdentityBound_2 g')
   unfold Comp Optimal defect dim chains Subvariety
   rw [show Closed D.L D.y₀ (congruenceSubgroup D.L D.y₀ 3) = _ from h.e]
-  refine ⟨w1Impl, (Nat.cast_le.1 w2Impl).trans ((subgroupEquivEval (starIdentity_4 0 g') _ 20).trans (starIdentityBound_2 g')), fun W o => ⟨W, ?_, ⟨o.1, subset_rfl⟩, fun _ u _ => u.2⟩⟩
-  obtain ⟨𝒢, q1Impl, q2Impl⟩ := MixedSiegelBounds.A.univCard fx B.model o.1 (ω := (starIdentity_4 0 g').mvPolynomialInProof_3 2) (subgroupEquivEval _ _ _) fun i => let ⟨_, P, a, p⟩ := submoduleExpSym W o i
-    ⟨P, p.1, polynomialInProof_3.admValuationBound p.2.1 ((Nat.cast_le.1 a).trans (subgroupEquivEval _ _ _)), p.2.2⟩
+  refine ⟨w1Impl, (Nat.cast_le.1 w2Impl).trans ((le_seq_of_le (starIdentity_4 0 g') _ 20).trans (starIdentityBound_2 g')), fun W o => ⟨W, ?_, ⟨o.1, subset_rfl⟩, fun _ u _ => u.2⟩⟩
+  obtain ⟨𝒢, q1Impl, q2Impl⟩ := MixedSiegelBounds.A.univCard fx B.model o.1 (ω := (starIdentity_4 0 g').mvPolynomialInProof_3 2) (le_seq_of_le _ _ _) fun i => let ⟨_, P, a, p⟩ := submoduleExpSym W o i
+    ⟨P, p.1, polynomialInProof_3.admValuationBound p.2.1 ((Nat.cast_le.1 a).trans (le_seq_of_le _ _ _)), p.2.2⟩
   refine ⟨{f | (∃ n ≤ A 1 (c δ + b), IsForm D.L D.y₀ (D.subMembership 3) n f) ∧ ∀ y ∈ W, ∀ G, IsFrame D.L D.y₀ y G → f G = 0},
     fun _ => And.left, Subset.antisymm (fun y u => ⟨(q2Impl.le u).1, fun f p => p.2 y u⟩) fun y u => q2Impl.ge ⟨u.1, fun P p => ?_⟩⟩
   obtain ⟨⟨n, l, m⟩, -⟩ := q1Impl P p

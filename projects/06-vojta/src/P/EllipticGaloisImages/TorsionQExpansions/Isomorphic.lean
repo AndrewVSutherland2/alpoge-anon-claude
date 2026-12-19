@@ -19,7 +19,7 @@ private lemma summableGtPowerSeries_4 {p A : ℕ} {f : ℍ → ℂ} {φ : PowerS
   have hp' : (0 : ℝ) < p := Nat.cast_pos.mpr hp
   set y : ℝ := -(p : ℝ) * Real.log c / (2 * π) with hy
   have hy0 : 0 < y := by
-    have differentiableOnEqExp := Real.log_neg hc0 hc1
+    have argumentInProof_397 := Real.log_neg hc0 hc1
     rw [hy]
     apply div_pos _ (by positivity)
     nlinarith
@@ -99,7 +99,7 @@ theorem HasSumPowerSeriesCondition.mDiff {p A : ℕ} {f : ℍ → ℂ} {φ : Pow
   rw [mul_comm]
   exact e.symm
 
-theorem HasSumPowerSeriesCondition.isomorphicImpl {p A : ℕ} {f : ℍ → ℂ} {φ ψ : PowerSeries ℂ} (hp : 0 < p)
+theorem HasSumPowerSeriesCondition.unique {p A : ℕ} {f : ℍ → ℂ} {φ ψ : PowerSeries ℂ} (hp : 0 < p)
     (hφ : HasSumPowerSeriesCondition p A f φ) (hψ : HasSumPowerSeriesCondition p A f ψ) : φ = ψ := by
   have h1 := hasFPowerSeriesOnBallSum hp hφ
   have h2 := hasFPowerSeriesOnBallSum hp hψ
@@ -108,7 +108,7 @@ theorem HasSumPowerSeriesCondition.isomorphicImpl {p A : ℕ} {f : ℍ → ℂ} 
     intro t ht0Impl ht1Impl
     have himImpl : 0 < (invQParam (p : ℝ) t).im := by
       rw [im_invQParam]
-      have differentiableOnEqExp : Real.log ‖t‖ < 0 := Real.log_neg (norm_pos_iff.mpr ht0Impl) ht1Impl
+      have argumentInProof_397 : Real.log ‖t‖ < 0 := Real.log_neg (norm_pos_iff.mpr ht0Impl) ht1Impl
       have : -(p : ℝ) / (2 * π) < 0 := div_neg_of_neg_of_pos (by linarith) (by positivity)
       nlinarith
     have hq : qParam (p : ℝ) (invQParam (p : ℝ) t) = t := qParam_right_inv hp'.ne' ht0Impl

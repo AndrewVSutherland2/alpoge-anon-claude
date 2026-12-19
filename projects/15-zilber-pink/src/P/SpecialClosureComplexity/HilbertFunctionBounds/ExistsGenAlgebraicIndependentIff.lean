@@ -21,7 +21,7 @@ theorem existsAlgebraicIndependent_2 {F τ : Type} [CommRing F] [IsDomain F] [Al
   exact ⟨I, (funext hI : y ∘ I = _) ▸ (AlgebraicIndependent.matroid_indep_iff.1 j2Impl).comp (fun i => ⟨_, hf.mapsTo ⟨i, rfl⟩⟩)
     fun _ _ e => hx.injective (hf.injOn ⟨_, rfl⟩ ⟨_, rfl⟩ (congrArg Subtype.val e))⟩
 theorem existsGenAlgebraicIndependentIff {A ι : Type} {𝓕 : ℕ → Set (A → ℂ)} {Z : Set A} {e u w : ℕ} {π : A → Fin e → ℂ} {z : A → ι → ℂ} (G : submoduleCompletion 𝓕)
-    (ir : MvPolynomialIsHomogeneousCondition_14 𝓕 Z) (u0 : 0 < u) (finsuppStrictBound : 0 < w) (hπ : ∀ i, (π · i) ∈ 𝓕 u) (ind : MvPolynomialIsHomogeneousCondition_19 Z π)
+    (ir : MvPolynomialIsHomogeneousCondition_14 𝓕 Z) (u0 : 0 < u) (argumentInProof_399 : 0 < w) (hπ : ∀ i, (π · i) ∈ 𝓕 u) (ind : MvPolynomialIsHomogeneousCondition_19 Z π)
     (int : ∀ f ∈ 𝓕 (w * u), ∃ P : Polynomial (MvPolynomial ι ℂ), P.Monic ∧
       (∀ m, (P.coeff m).IsHomogeneous ((P.natDegree - m) * u)) ∧ ∀ y ∈ Z, P.eval₂ (eval (z y)) (f y) = 0) :
     ∃ I : Fin e → ι, MvPolynomialIsHomogeneousCondition_19 Z fun y => z y ∘ I := by
@@ -38,7 +38,7 @@ theorem existsGenAlgebraicIndependentIff {A ι : Type} {𝓕 : ℕ → Set (A �
       ((Polynomial.expand (A → ℂ) u).restrictScalars ℂ)) P).trans (congrArg (aeval · P) (funext fun i => by rw [map_mul]; simp))
   let _ := (aeval (R := ℂ) fun j => Γ (z · j) * t ^ w).toRingHom.toAlgebra
   obtain ⟨P, a, b, c⟩ := int _ (mul_comm u w ▸ finrankEqSubmodule G (hπ i) w)
-  refine IsIntegral.of_pow finsuppStrictBound ⟨P, a, .trans ?_ (mul_eq_zero_of_left (v1 (P.eval₂ (aeval fun j => (z · j)).toRingHom ((π · i) ^ w))
+  refine IsIntegral.of_pow argumentInProof_399 ⟨P, a, .trans ?_ (mul_eq_zero_of_left (v1 (P.eval₂ (aeval fun j => (z · j)).toRingHom ((π · i) ^ w))
     fun y m => (contDiffAtEqFderiv_2 (Pi.evalAlgHom ℂ (fun _ => ℂ) y) _ _ P).trans (c y m)) ((t ^ w) ^ (P.natDegree * u)))⟩
   rw [Polynomial.eval₂_eq_sum_range, Polynomial.eval₂_eq_sum_range, map_sum, Finset.sum_mul]
   refine Finset.sum_congr rfl fun l m => (congrArg (· * _) (aevalIdentity_62 Γ (t ^ w) (fun j => (z · j)) (b l))).trans ?_

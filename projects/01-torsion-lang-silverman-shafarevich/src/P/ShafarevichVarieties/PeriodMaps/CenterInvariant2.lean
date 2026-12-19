@@ -32,9 +32,9 @@ theorem centerInvariant {G : E k → J → addSubmonoidInProof N'} {O : Set (E k
   obtain ⟨A, c₀, c, φ, Q, m, hx, hA⟩ := mv x
   obtain ⟨T, hT, ev⟩ := H _ (mvPolynomialEqAeval m ⟨s, hs⟩ hx hA).1
   have twoInProof_2 : ContinuousAt φ (c₀ x, s) := m.smooth.continuousOn.continuousAt (m.isOpen.mem_nhds hA)
-  have countableAlgebraicNumbers : ContinuousAt Q (φ (c₀ x, s), s) := (m.eq ⟨s, hs⟩ _ hA).2.2.2.1.continuousAt
+  have argumentInProof_456 : ContinuousAt Q (φ (c₀ x, s), s) := (m.eq ⟨s, hs⟩ _ hA).2.2.2.1.continuousAt
   have matrixInProof_11 : Tendsto (fun q : E n × E k => (Q (φ q, q.2), q.2)) (𝓝 (c₀ x, s)) (𝓝 (Q (φ (c₀ x, s), s), s)) :=
-    (countableAlgebraicNumbers.tendsto.comp (twoInProof_2.tendsto.prodMk_nhds continuousAt_snd.tendsto)).prodMk_nhds continuousAt_snd.tendsto
+    (argumentInProof_456.tendsto.comp (twoInProof_2.tendsto.prodMk_nhds continuousAt_snd.tendsto)).prodMk_nhds continuousAt_snd.tendsto
   have mvPolynomialInProof : Tendsto (fun z : E k × (Z s).M => c₀ z.2) (𝓝 (s, x)) (𝓝 (c₀ x)) :=
     (c₀.continuousAt hx).tendsto.comp continuousAt_snd.tendsto
   have k1Impl : Tendsto (fun z : E k × (Z s).M => (c₀ z.2, z.1)) (𝓝 (s, x)) (𝓝 (c₀ x, s)) :=

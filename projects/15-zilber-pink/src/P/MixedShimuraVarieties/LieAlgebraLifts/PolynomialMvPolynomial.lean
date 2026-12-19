@@ -57,7 +57,7 @@ theorem finValuationLeC (g r : ℕ) (B : ℝ) : ∃ C : ℝ, ∀ (X Z : Matrix (
     |polynomialMvPolynomial_6 (finValuation X Z) v q.1 q.2|) (fun _ _ => abs_nonneg _) (Finset.mem_univ (a, b))).trans
       (hC ⟨(X, Z, v), ⟨h1, h2, h3⟩, rfl⟩)⟩
 
-theorem morGtEqFinValuation {T : Pt (g + r)} (h : T ∈ detEqUniv g r) :
+theorem morGtEqFinValuation {T : Pt (g + r)} (h : T ∈ upperLeftSiegelDomain g r) :
     analyticAtIdentity 0 (ofRealIdentity (rankLeMinpoly T)) (-(ofRealIdentity (rankLeMinpoly T) * morGt T)) (-(ssImpl T).map im - (2 : ℝ)⁻¹ • bkImpl (morGt T) (ofRealIdentity (rankLeMinpoly T) * morGt T)) +
       aevalEqZero_2 (T.map im) = polynomialMvPolynomial_6 (finValuation ((rankLeMinpoly T).map re) ((rankLeMinpoly T).map im)⁻¹) (morGt T) := by
   have e1 : finValuation ((rankLeMinpoly T).map re) ((rankLeMinpoly T).map im)⁻¹ = ofRealIdentity (rankLeMinpoly T) + aevalEqZero_2 ((rankLeMinpoly T).map im) := by
@@ -85,7 +85,7 @@ theorem matrixIdentity_452 (p q : subringInProof_9 g r ℝ) : matrixInProof_12 (
   simp only [bkImpl, hs, matrixIdentity_25, hJImpl]
   rfl
 
-theorem isOpenMemTarget (l1 : coefficientNormImpl) (m1 : SubringSubalgebraCondition) (modelInProof : DetMatrixCondition) (𝔥 : Lie (g + r)) {T : Pt (g + r)} (h : OptimalSubvarieties.IntegralIdentityLogCondition 𝔥 T) :
+theorem isOpenMemTarget (l1 : ComplexStructureFacts) (m1 : SubringSubalgebraCondition) (modelInProof : DetMatrixCondition) (𝔥 : Lie (g + r)) {T : Pt (g + r)} (h : OptimalSubvarieties.IntegralIdentityLogCondition 𝔥 T) :
     matrixInProof_12 (analyticAtIdentity 0 (ofRealIdentity (rankLeMinpoly T)) (-(ofRealIdentity (rankLeMinpoly T) * morGt T))
       (-(ssImpl T).map im - (2 : ℝ)⁻¹ • bkImpl (morGt T) (ofRealIdentity (rankLeMinpoly T) * morGt T))) ∈ OptimalSubvarieties.integralBound 𝔥 := by
   obtain ⟨a1, hp, a3⟩ := h
@@ -127,7 +127,7 @@ theorem isOpenMemTarget (l1 : coefficientNormImpl) (m1 : SubringSubalgebraCondit
     simp [matrixInProof_12]
     ring
 
-theorem submoduleInProof_140 (l1 : coefficientNormImpl) (expLeNorm : SubmoduleFinrankCondition) (dimInProof_5 : LieSubmoduleSubmoduleCondition_3) (m1 : SubringSubalgebraCondition) (modelInProof : DetMatrixCondition) (modelInProof_5 : LieSubmoduleSubmoduleCondition_4) : DifferentiableDimCondition := by
+theorem submoduleInProof_140 (l1 : ComplexStructureFacts) (expLeNorm : SubmoduleFinrankCondition) (dimInProof_5 : LieSubmoduleSubmoduleCondition_3) (m1 : SubringSubalgebraCondition) (modelInProof : DetMatrixCondition) (modelInProof_5 : LieSubmoduleSubmoduleCondition_4) : DifferentiableDimCondition := by
   refine fun g r => ⟨fun 𝔥 T₀ h₀ => ⟨integralBoundIff_9 l1 expLeNorm dimInProof_5 m1 modelInProof modelInProof_5 𝔥 T₀ h₀, fun T Δ h => ?_, ?_, fun Δ => ?_⟩,
     fun c hc => ?_⟩
   · have a := shift _ (valueEqZero_49 𝔥) T Δ h

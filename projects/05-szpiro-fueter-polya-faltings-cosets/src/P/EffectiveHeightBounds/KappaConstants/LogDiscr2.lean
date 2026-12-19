@@ -37,9 +37,9 @@ theorem logLeLogIdeal_2 {N : ℕ} (T : Finset (FinitePlace F))
   have := mul_le_mul_of_nonneg_right hs hl
   linarith
 
-theorem logDiscr_11 : ArithmeticRothCondition_22 := by
-  intro IsUnitSubmonoidCondition expInProof_149 N q d t u hN F _ _ hd B hB T infinitePlaceInProof_42 submoduleZMod_2 y hy c a J hc hw hvImpl hvol hJImpl ξ hξ hMonoIdentity_5
-  simp only [arithmeticRoth_26] at hJImpl
+theorem logDiscr_11 : NormalHeightFullOfShifted := by
+  intro IsUnitSubmonoidCondition expInProof_149 N q d t u hN F _ _ hd B hB T infinitePlaceInProof_42 argumentInProof_439 y hy c a J hc hw hvImpl hvol hJImpl ξ hξ hMonoIdentity_5
+  simp only [fullExponentConstant] at hJImpl
   push_cast at hJImpl
   have hD : 0 ≤ Real.log |(discr F : ℝ)| := by
     rw [Real.log_abs]
@@ -62,7 +62,7 @@ theorem logDiscr_11 : ArithmeticRothCondition_22 := by
   have hT2Impl : Real.log (idealAbsNorm T) ≤ (d : ℝ) * J / (2 * ((t : ℝ) + 1)) := by
     rw [le_div_iff₀ (by positivity)]
     nlinarith
-  refine expInProof_149 N q d (2 * t + 1) u hN F hd B hB T infinitePlaceInProof_42 submoduleZMod_2 y hy c a J hc hw hvImpl ?_ ?_ ξ hξ hMonoIdentity_5
+  refine expInProof_149 N q d (2 * t + 1) u hN F hd B hB T infinitePlaceInProof_42 argumentInProof_439 y hy c a J hc hw hvImpl ?_ ?_ ξ hξ hMonoIdentity_5
   · have hden : ((2 * t + 1 : ℕ) : ℝ) + 1 = 2 * ((t : ℝ) + 1) := by push_cast; ring
     rw [hden]
     have hX : (d : ℝ) * J / ((t : ℝ) + 1) = 2 * ((d : ℝ) * J / (2 * ((t : ℝ) + 1))) := by

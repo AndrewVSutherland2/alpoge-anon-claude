@@ -28,7 +28,7 @@ theorem existsTendstoFilter {S : Type} (𝒰 : Ultrafilter S) (r : S → Preorde
 end PreorderMatrixColTagData
 
 theorem PreorderMatrixColTagData.LocSubmoduleCondition_2.matrixGeneralLinearGroup {C R : Type} {r : CardMonoCondition C R} (h : r.LocSubmoduleCondition_2) : r.matrixGeneralLinearGroup.LocSubmoduleCondition_2 := by
-  have tagNegAddEq : ∀ {T ι : Type} (c : ℝ) (a : ι → Tag T), Tag.existsCharZeroIsAlgClosed ∘ Tag.up c ∘ a = Tag.up (-c) ∘ Tag.existsCharZeroIsAlgClosed ∘ a :=
+  have tagNegAddEq : ∀ {T ι : Type} (c : ℝ) (a : ι → Tag T), Tag.neg ∘ Tag.up c ∘ a = Tag.up (-c) ∘ Tag.neg ∘ a :=
     fun c a => funext fun i => Tag.ext rfl (neg_add _ _)
   refine ⟨fun b a m c => ?_, fun b a m c => ?_⟩
   · rw [r.tagIdentity, r.tagIdentity, tagNegAddEq, h.row, neg_neg]

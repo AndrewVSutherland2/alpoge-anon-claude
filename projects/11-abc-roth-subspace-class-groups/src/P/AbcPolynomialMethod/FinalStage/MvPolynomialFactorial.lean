@@ -75,11 +75,11 @@ theorem mvPolynomialFactorial : ArithmeticRelativeFormCondition_8 := by
     rw [show aeval γ (ξ i) = c • aeval γ (𝒮.get i) by
       convert aevalIdentity_113 (hξ i) γ <;> exact Subsingleton.elim _ _] at h
     exact (smul_eq_zero.1 h).resolve_left hc
-  · intro f hf rEqZero
+  · intro f hf argumentInProof_438
     obtain ⟨i, rfl⟩ := List.mem_iff_get.1 hf
     have hx : aeval a (ξ i) = c * eval a (𝒮.get i) := by
       rw [aevalIdentity_113 (hξ i), smul_eq_mul]; rfl
-    refine ⟨⟨i, by rw [hx]; exact mul_ne_zero hc rEqZero⟩, hx, fun b => ?_⟩
+    refine ⟨⟨i, by rw [hx]; exact mul_ne_zero hc argumentInProof_438⟩, hx, fun b => ?_⟩
     have hd' : ∀ l, aeval a (pderiv l (ξ i)) = c * eval a (pderiv l (𝒮.get i)) := fun l => by
       rw [aevalIdentity_113 (pderivIdentity_6 (hξ i) l), smul_eq_mul]; rfl
     simp only [Matrix.of_apply, hx, hd', valuationIdentity_9, mul_assoc, ← Finset.mul_sum]

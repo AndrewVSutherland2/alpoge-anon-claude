@@ -135,12 +135,12 @@ theorem distBound_152 {C δ Λ : ℝ} (hC : d.LogPrimesLogCondition C) (hδ : 0 
     (hr : δ ≤ r * δ) {y z : A.M.F} (hy : y ∈ TendstoFinsetSumCondition A δ (r * δ)) (hz : z ∈ TendstoFinsetSumCondition A δ (r * δ)) :
     ∃ u ∈ TendstoFinsetSumCondition A δ (r * δ), (maxLeRange d ν Λ y + maxLeRange d ν Λ z) / 2 + Λ * dist y.shiftByNegFirstMoment z.shiftByNegFirstMoment ^ 2 / 8 -
       (C * (r * δ) * Real.log (2 * (r * δ) / δ) / 2 + 3 / 2 * Λ * (r * δ) * δ) ≤ maxLeRange d ν Λ u := by
-  obtain ⟨xEqZero, my⟩ := hy
+  obtain ⟨argumentInProof_444, my⟩ := hy
   obtain ⟨subringInProof_8, idealMvPolynomial⟩ := hz
   have hm := matrixIdentity_7 A
-  have submoduleInProof_37 := xEqZero.box subringInProof_8
+  have submoduleInProof_37 := argumentInProof_444.box subringInProof_8
   have toSubmoduleInProof_3 := my.box hδ idealMvPolynomial
-  have hb := d.logBound_30 ν hC hδ hr xEqZero subringInProof_8 my idealMvPolynomial
+  have hb := d.logBound_30 ν hC hδ hr argumentInProof_444 subringInProof_8 my idealMvPolynomial
   have hs := addIdentity_603 d ν hδ submoduleInProof_37 toSubmoduleInProof_3
   have ne := mul_le_mul_of_nonneg_left
     (powLeDist_8 hm hδ hr my idealMvPolynomial (midBound_3 hm hδ y z)) hΛ

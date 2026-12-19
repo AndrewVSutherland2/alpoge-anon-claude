@@ -177,7 +177,7 @@ private theorem quotOfSize_25 (j b : Fin (P.M + 1)) :
 
 end Pair
 
-section CoeffCondition
+section Auxiliary
 variable {G : ℕ → ℕ}
 
 private theorem powBoundInProof_1762 (a b : ℕ) : (b + 2) ^ 100 ≤ arithmeticInProof a b := by
@@ -194,7 +194,7 @@ private theorem addBound_481 (hbig : ∀ b, (b + 2) ^ 100 ≤ G b) (b : ℕ) :
   have : (b + 2) ^ 2 = b * b + 4 * b + 4 := by ring
   omega
 
-end CoeffCondition
+end Auxiliary
 
 section Sections
 variable {G : ℕ → ℕ} {P : Pair} {T : Fin P.n → Fin (P.M + 1)}
@@ -344,7 +344,7 @@ theorem hGPowBound : MonotoneConditionCondition_8 := by
     have hui : ∀ t a l i, (C.u t a l i)⁻¹ ∈ z.A :=
       fun t a l i => hmem (quotOfSize_13 (hC.2.2.2 t a l i)) hDerivativeIdentity_2
     have hy : z.val (f i₀) ≠ 0 := (eqOrNeInvZeroEq z (hf i₀) hfi hi₀).2
-    choose tFImpl relIntermediateField constantHImpl hbF huF using fun w : FinitePlace F =>
+    choose tFImpl relIntermediateField argumentInProof_140 hbF huF using fun w : FinitePlace F =>
       existsExistsMaxImageUniv P C z hx hxi hf hJLeIsLocalRing hum hui hy
         (R := C.den * (C.measurableSetLeVolume * C.algebraMapIff * 2 ^ g * 2 ^ g + 1)) (Dvd.intro _ rfl) w
     choose addBoundGt aI hgIImpl hbIImpl using fun w : InfinitePlace F =>
@@ -357,7 +357,7 @@ theorem hGPowBound : MonotoneConditionCondition_8 := by
         (le_trans (Nat.le_succ _) (Nat.le_mul_of_pos_left _ C.den_pos))
     refine ⟨fun h => hy (congrFun h i₀), fun a => (eqOrNeInvZeroEq z (hJLeIsLocalRing _ _ _) (hJi _ _ _) (e a).2).2,
       fun a i => (eqOrNeInvZeroEq z (hum _ _ _ _) (hui _ _ _ _) (C.unit _ _ _ i).1).2, ⟨j₀, ?_⟩,
-      fun l w => e.symm ⟨(addBoundGt w, aI w, l), hgIImpl w l⟩, fun l w => e.symm ⟨(tFImpl w, relIntermediateField w, l), constantHImpl w l⟩,
+      fun l w => e.symm ⟨(addBoundGt w, aI w, l), hgIImpl w l⟩, fun l w => e.symm ⟨(tFImpl w, relIntermediateField w, l), argumentInProof_140 w l⟩,
       ?_, ?_, ?_⟩
     · rw [← (mvPolynomialIdentity_3 z P.x hx (P.g j₀)).2]
       exact (eqOrNeInvZeroEq z (mvPolynomialIdentity_3 z P.x hx (P.g j₀)).1 hgi hMulLeAdd).2

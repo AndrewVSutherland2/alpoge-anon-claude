@@ -12,7 +12,7 @@ open MvPolynomial Arithmetic.V.EffectiveForm
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.MarkedCurves.ProofTable
-open GenusImpl GenusImpl.NormalForms GenusImpl.PointedCurveCells
+open PointedCurveNormalForms PointedCurveNormalForms.NormalForms PointedCurveNormalForms.PointedCurveCells
 open HahnSeries (single)
 
 variable {g : ℕ}

@@ -16,12 +16,12 @@ variable {R : UltrafilterFilterAtTopUniformOnData} {S : IndepCondition R} {x x' 
 
 theorem cBound_12 (h : S.InlCondition y x) (fin : ∀ i, S.A.IsFiniteStepGenerated (y' i)) {ρ : ℕ → ℕ} (lab : ∀ i, BinaryForms.IsIntegerStepWithin (y' i) (ρ i))
     (hρ : (fun i => (ρ i : ℝ)) =O[(R.U : Filter ℕ)] fun i => R.J i ^ (1 / 10 : ℝ))
-    (isOpenMemTarget : Tendsto (fun i => dist (y i) (y' i) / S.lam i) (R.U : Filter ℕ) (𝓝 0)) {c : ℝ}
+    (argumentInProof_479 : Tendsto (fun i => dist (y i) (y' i) / S.lam i) (R.U : Filter ℕ) (𝓝 0)) {c : ℝ}
     (height : ∀ ε > 0, ∀ᶠ i in (R.U : Filter ℕ), S.d.D (y' i) / ((S.lam i : ℝ) ^ 2 * R.J i) ≤ c + ε) :
     S.InlCondition y' x ∧ S.ht y' ≤ c := by
   have mean : (fun i => (y' i).firstMoment) =o[(R.U : Filter ℕ)] fun i => (S.lam i : ℝ) := by
     refine IsBigO.trans_isLittleO (.of_bound' (.of_forall fun i => ?_))
-      (h.1.mean.abs_left.add (fEqFilter S isOpenMemTarget))
+      (h.1.mean.abs_left.add (fEqFilter S argumentInProof_479))
     have h₁ := abs_sub_abs_le_abs_sub (y' i).firstMoment (y i).firstMoment
     have h₂ := L2Filtration.subLeDist_2 (matrixIdentity_7 S.A) (y i) (y' i)
     rw [abs_sub_comm] at h₁
@@ -33,7 +33,7 @@ theorem cBound_12 (h : S.InlCondition y x) (fin : ∀ i, S.A.IsFiniteStepGenerat
     rw [Real.norm_of_nonneg (S.d.valueNonneg_4 (fin i)), Real.norm_of_nonneg hs.le]
     exact (div_le_iff₀ hs).1 hi
   have adm : S.IntegralIdentityLogCondition y' := ⟨fin, ⟨ρ, lab, hρ⟩, mean, factorialBound⟩
-  exact ⟨h.rootFilter adm isOpenMemTarget, le_of_forall_pos_le_add fun ε hε =>
+  exact ⟨h.rootFilter adm argumentInProof_479, le_of_forall_pos_le_add fun ε hε =>
     le_of_tendsto (IndepCondition.IntegralIdentityLogCondition.tendstoBound_3 adm).1 (height ε hε)⟩
 
 theorem xIdentity_115 (h : S.InlCondition y x) (h' : S.InlCondition y x') : x = x' := by

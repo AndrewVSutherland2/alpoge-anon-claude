@@ -68,7 +68,7 @@ def NumberFieldPointsCondition_5 (G : ℕ → ℕ) : Prop := ∀ (F K : Type) [F
   (∃ W : E[X][X], W ≠ 0 ∧ DegreeLe W m ∧ W.eval₂ Polynomial.coeToPowerSeries.ringHom (ψ ⟨_, ht⟩) = 0) →
     ∃ W : E[X][X], W ≠ 0 ∧ DegreeLe W (G (g + m)) ∧ W.eval₂ Polynomial.coeToPowerSeries.ringHom (ψ ⟨_, hf⟩) = 0
 
-def ValuationConditionCondition_46 : Prop := ∀ G : ℕ → ℕ, ValuationCondition G → CharZeroPowerSeriesCondition G → NumberFieldPointsCondition_5 (G^[3])
+def ValuationConditionCondition_46 : Prop := ∀ G : ℕ → ℕ, IsGrowthFunction G → CharZeroPowerSeriesCondition G → NumberFieldPointsCondition_5 (G^[3])
 
 def CharZeroIsAlgClosedCondition_74 : Prop := SpaceAnalyticAtCondition.CharZeroIsAlgClosedCondition_13 → ∀ (F K : Type) [Field F] [CharZero F] [Field K]
   [Algebra F K] (𝓑 : MatrixIsSymmHermiteHermiteData F K) (E : Type) [Field E] [CharZero E] [IsAlgClosed E] [Algebra F E]

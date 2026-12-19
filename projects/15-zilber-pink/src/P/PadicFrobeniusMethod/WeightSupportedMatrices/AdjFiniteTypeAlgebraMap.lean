@@ -36,9 +36,9 @@ theorem matrixMvPolynomial_5 {s : submoduleInProof_7} {E : frameInProof s D} {y}
   rw [matrixInProof_9, neg_zero, show ex s.H (0 : MatrixMvPolynomialCondition s.s.N ℂ) = 1 by simp [ex, L.valueEqZero], Matrix.one_mul]
 section
 variable [Fact p.Prime] {e : padicAlgCl D C p} {P : Pt e} {b : FlipCondition e.s.N e.K} {γ : FlipCondition D.n (expAevalIdentity p)}
-theorem relativeInequalityAt_25 {c x k} (u : RelativeInequalityAt P c x k) (g : FlipCondition e.s.N ℂ) : RelativeInequalityAt (⟨P.y, P.a, g * P.E⟩ : Pt e) c x (g * k) :=
+theorem presentedInChart_mul_left {c x k} (u : PresentedInChart P c x k) (g : FlipCondition e.s.N ℂ) : PresentedInChart (⟨P.y, P.a, g * P.E⟩ : Pt e) c x (g * k) :=
   let ⟨_, _, _, ⟨d, c, α, w, a, b, f⟩, k, o⟩ := mulMemExistsSingle_2 u
-  relativeInequalityAt u.1 ⟨d, c, α, w, a, b, by rw [← f]; simp only [Matrix.mul_assoc]⟩ k o
+  presentedInChart_of_eq u.1 ⟨d, c, α, w, a, b, by rw [← f]; simp only [Matrix.mul_assoc]⟩ k o
 theorem emptyMembershipSubtype (E : ackIterateSuccApply e) (h : BsImpl P b γ) : KInProof P 1 ∧ subsemiringMvPolynomial 3 1 P P.y P.E := by
   obtain ⟨a, ⟨h, m, -, f, -, c, x, u, -⟩, -⟩ := h
   obtain ⟨j, j1Impl, rfl⟩ := E.subInProof_6.1 m
@@ -95,7 +95,7 @@ theorem continuousMatrix (yMemMatrix : PrimeSubgroupZModCondition_4) (withLpEqSt
     rw [Matrix.mul_assoc, Matrix.mul_assoc, ← s3Impl, ← Matrix.mul_assoc, ← Matrix.mul_assoc, s1, Matrix.one_mul]⟩
   obtain ⟨j', st⟩ := r2 _ gi (let ⟨_, _, _, w, k, o⟩ := mulMemExistsSingle_2 u
     polynomialIdentityIffValuation (polynomialIdentityEqIdeal (Q := ⟨P.y, P.a, P.E * idealEqFinrank θ * S * P.E⟩) (coprimeMatrix w) (coprimeMatrix w :) k (intermediateFieldFrame.reflImpl (subringMatrix_2 o))) q)
-  have z := E.uniformPoints_7 st.2.2 (relativeInequalityAtIff (relativeInequalityAt_25 u _) q) (submoduleInProof_18.relativeInequalityAtFinrank u j') (.reflImpl E.v (E.K ⊤) (subalgebraSubring u.1) _)
+  have z := E.uniformPoints_7 st.2.2 (presentedInChartIff (presentedInChart_mul_left u _) q) (submoduleInProof_18.presentedInChartFinrank u j') (.reflImpl E.v (E.K ⊤) (subalgebraSubring u.1) _)
   rw [map_one, mul_one] at z
   have cm : matrixInProof_23 e j * matrixInProof_23 e j' = matrixInProof_23 e j' * matrixInProof_23 e j := by
     rw [← map_mul, ← map_mul, ((r1 _ _ ((r1 η j pp.1).1 _ _ st).1).1 _ _ ((r1 _ _ st).1 _ _ pp.1).1).2.1 (commuteGtMul (subringMonomial p) adj (by
@@ -133,7 +133,7 @@ theorem gen (fib : Top.IdealMvPolynomialCondition_3) {s K N} (g : matrixInProof_
   let ι : 𝓞 K →+* ℂ := K.val.toRingHom.comp (algebraMap _ K)
   obtain ⟨c, h⟩ := fib _ _ {F | (∀ μ, IsAlgebraic ℚ (F.coeff μ)) ∧ ∀ x : g.R →+* ℂ, x.comp g.o = ι →
       eval (Sum.elim (x ∘ g.f) fun i : Option _ => i.elim ζ (x ∘ r)) F = 0} (fun _ h => h.1) fun p => by
-    have bindEqAdd : ∀ q, (∀ F : MvPolynomial _ ℂ, (∀ μ, IsAlgebraic ℚ (F.coeff μ)) ∧ (∀ x : g.R →+* ℂ, x.comp g.o = ι →
+    have argumentInProof_452 : ∀ q, (∀ F : MvPolynomial _ ℂ, (∀ μ, IsAlgebraic ℚ (F.coeff μ)) ∧ (∀ x : g.R →+* ℂ, x.comp g.o = ι →
         eval (Sum.elim (x ∘ g.f) fun i : Option _ => i.elim ζ (x ∘ r)) F = 0) → eval (Sum.elim p q) F = 0) →
         ∃ x : g.R →+* ℂ, (x.comp g.o = ι ∧ x ∘ g.f = p) ∧ (fun i : Option _ => i.elim ζ (x ∘ r)) = q := fun q h => by
       have ev : ∀ p q P, eval (Sum.elim p q) (map ι (rename (Sum.map id some) P)) =
@@ -152,7 +152,7 @@ theorem gen (fib : Top.IdealMvPolynomialCondition_3) {s K N} (g : matrixInProof_
         have := h (map (algebraicClosure ℚ ℂ).val.toRingHom (.C ⟨ζ, mem_algebraicClosure_iff.2 z⟩ - X (.inr none)))
           ⟨fun μ => by rw [coeff_map]; exact mem_algebraicClosure_iff.1 (Subtype.property _), fun x _ => by simp⟩
         simpa [sub_eq_zero] using this
-    refine (Set.Finite.subset (Set.Finite.image _ (?_ : {x : g.R →+* ℂ | x.comp g.o = ι ∧ x ∘ g.f = p}.Finite)) bindEqAdd).countable
+    refine (Set.Finite.subset (Set.Finite.image _ (?_ : {x : g.R →+* ℂ | x.comp g.o = ι ∧ x ∘ g.f = p}.Finite)) argumentInProof_452).countable
     obtain e | ⟨x₀, a, b⟩ := Set.eq_empty_or_nonempty {x : g.R →+* ℂ | x.comp g.o = ι ∧ x ∘ g.f = p}
     · exact Set.finite_empty.subset e.le
     obtain ⟨u, u1, primrecGtUnpair⟩ := g.eta

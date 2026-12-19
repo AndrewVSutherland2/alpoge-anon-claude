@@ -7,7 +7,7 @@ namespace ZeroFreeHalfPlane
 
 variable {g : TendstoFinsetSumCondition} {Lp : ℕ}
 
-theorem TowerConstantsImpl.truncIdentity_7 (t : TowerConstantsImpl g Lp) {r : ℕ} (hr1 : 1 ≤ r) (hr : r ≤ t.n) :
+theorem AntitoneWindowProfile.truncIdentity_7 (t : AntitoneWindowProfile g Lp) {r : ℕ} (hr1 : 1 ≤ r) (hr : r ≤ t.n) :
     ∃ l : ℕ, (∀ i, l ≤ i → i < l + Lp → (t.trunc r).f i = (t.trunc (r - 1)).f i + 1) ∧
       ∀ i, (i < l ∨ l + Lp ≤ i) → (t.trunc r).f i = (t.trunc (r - 1)).f i := by
   classical
@@ -25,24 +25,24 @@ theorem TowerConstantsImpl.truncIdentity_7 (t : TowerConstantsImpl g Lp) {r : �
   refine ⟨Nat.find hex - Lp, fun i h1 h2 => ?_, fun i h => ?_⟩
   · have a1 := hlt i (by omega)
     have a2 := hgeImpl (i + Lp) (by omega)
-    simp only [TowerConstantsImpl.trunc, Nat.min_def]
+    simp only [AntitoneWindowProfile.trunc, Nat.min_def]
     split_ifs <;> omega
   · rcases h with h | h
     · have a1 := hlt i (by omega)
       have a2 := hlt (i + Lp) (by omega)
-      simp only [TowerConstantsImpl.trunc, Nat.min_def]
+      simp only [AntitoneWindowProfile.trunc, Nat.min_def]
       split_ifs <;> omega
     · have a1 := hgeImpl i (by omega)
       have a2 : t.finiteTypeEqSpec (i + Lp) ≤ t.finiteTypeEqSpec i := t.anti (by omega)
-      simp only [TowerConstantsImpl.trunc, Nat.min_def]
+      simp only [AntitoneWindowProfile.trunc, Nat.min_def]
       split_ifs <;> omega
 
-theorem TowerConstantsImpl.truncLeR (t : TowerConstantsImpl g Lp) (r i : ℕ) : (t.trunc r).f i ≤ r := by
-  simp only [TowerConstantsImpl.trunc]
+theorem AntitoneWindowProfile.truncLeR (t : AntitoneWindowProfile g Lp) (r i : ℕ) : (t.trunc r).f i ≤ r := by
+  simp only [AntitoneWindowProfile.trunc]
   omega
 
-theorem TowerConstantsImpl.truncEqZero (t : TowerConstantsImpl g Lp) (i : ℕ) : (t.trunc 0).f i = 0 := by
-  simp only [TowerConstantsImpl.trunc]
+theorem AntitoneWindowProfile.truncEqZero (t : AntitoneWindowProfile g Lp) (i : ℕ) : (t.trunc 0).f i = 0 := by
+  simp only [AntitoneWindowProfile.trunc]
   omega
 
 end ZeroFreeHalfPlane

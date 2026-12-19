@@ -52,7 +52,7 @@ def HasFDerivAtCondition (f : ℂ → ℂ) (z : ℂ) (M : ℝ) : Prop := ∃ f' 
 
 theorem HasFDerivAtCondition.mul {f g : ℂ → ℂ} {z : ℂ} {Mf AbsNatAbsMaxNoIndexClass : ℝ} (hf : HasFDerivAtCondition f z Mf) (hg : HasFDerivAtCondition g z AbsNatAbsMaxNoIndexClass) :
     HasFDerivAtCondition (fun t => f t * g t) z (‖f z‖ * AbsNatAbsMaxNoIndexClass + ‖g z‖ * Mf) := by
-  obtain ⟨f', hf', existsNumberFieldFinrank⟩ := hf
+  obtain ⟨f', hf', argumentInProof_468⟩ := hf
   obtain ⟨g', hg', valuationSubringInProof_2⟩ := hg
   refine ⟨f z • g' + g z • f', hf'.mul hg', ?_⟩
   calc ‖f z • g' + g z • f'‖ ≤ ‖f z • g'‖ + ‖g z • f'‖ := norm_add_le _ _
@@ -60,34 +60,34 @@ theorem HasFDerivAtCondition.mul {f g : ℂ → ℂ} {z : ℂ} {Mf AbsNatAbsMaxN
     _ ≤ ‖f z‖ * AbsNatAbsMaxNoIndexClass + ‖g z‖ * Mf := by gcongr
 
 theorem HasFDerivAtCondition.conj {f : ℂ → ℂ} {z : ℂ} {M : ℝ} (hf : HasFDerivAtCondition f z M) : HasFDerivAtCondition (fun t => star (f t)) z M := by
-  obtain ⟨f', hf', existsNumberFieldFinrank⟩ := hf
+  obtain ⟨f', hf', argumentInProof_468⟩ := hf
   refine ⟨Complex.conjCLE.toContinuousLinearMap.comp f', ?_, ?_⟩
   · exact Complex.conjCLE.toContinuousLinearMap.hasFDerivAt.comp z hf'
-  · refine ContinuousLinearMap.opNorm_le_bound _ (le_trans (norm_nonneg _) existsNumberFieldFinrank) fun h => ?_
+  · refine ContinuousLinearMap.opNorm_le_bound _ (le_trans (norm_nonneg _) argumentInProof_468) fun h => ?_
     simp only [ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe, Complex.conjCLE_apply,
       Complex.norm_conj]
     exact (f'.le_opNorm h).trans (by gcongr)
 
 theorem HasFDerivAtCondition.mprInProof {ι : Type} (s : Finset ι) {f : ι → ℂ → ℂ} {z : ℂ} {M : ι → ℝ} (hf : ∀ i ∈ s, HasFDerivAtCondition (f i) z (M i)) :
     HasFDerivAtCondition (fun t => ∑ i ∈ s, f i t) z (∑ i ∈ s, M i) := by
-  choose f' hf' existsNumberFieldFinrank using hf
+  choose f' hf' argumentInProof_468 using hf
   refine ⟨∑ i ∈ s.attach, f' i.1 i.2, ?_, ?_⟩
   · have := HasFDerivAt.sum (u := s.attach) (A := fun i => f i.1) (A' := fun i => f' i.1 i.2)
       (x := z) (fun i _ => hf' i.1 i.2)
     convert this using 1
     ext t; simp only [Finset.sum_apply]; exact (Finset.sum_attach s (fun i => f i t)).symm
   · calc ‖∑ i ∈ s.attach, f' i.1 i.2‖ ≤ ∑ i ∈ s.attach, ‖f' i.1 i.2‖ := norm_sum_le _ _
-      _ ≤ ∑ i ∈ s.attach, M i.1 := Finset.sum_le_sum fun i _ => existsNumberFieldFinrank i.1 i.2
+      _ ≤ ∑ i ∈ s.attach, M i.1 := Finset.sum_le_sum fun i _ => argumentInProof_468 i.1 i.2
       _ = ∑ i ∈ s, M i := Finset.sum_attach s M
 
 
 theorem HasFDerivAtCondition.fderivIdentity {f : ℂ → ℂ} {z : ℂ} {M : ℝ} (hf : HasFDerivAtCondition f z M) (h0 : f z ≠ 0) :
     HasFDerivAtCondition (fun t => (f t)⁻¹) z (M / ‖f z‖ ^ 2) := by
-  obtain ⟨f', hf', existsNumberFieldFinrank⟩ := hf
+  obtain ⟨f', hf', argumentInProof_468⟩ := hf
   have hd := ((hasFDerivAt_inv h0).restrictScalars ℝ).comp z hf'
   refine ⟨_, hd, ?_⟩
   have hp : 0 < ‖f z‖ ^ 2 := by positivity
-  refine ContinuousLinearMap.opNorm_le_bound _ (div_nonneg (le_trans (norm_nonneg _) existsNumberFieldFinrank) hp.le) fun h => ?_
+  refine ContinuousLinearMap.opNorm_le_bound _ (div_nonneg (le_trans (norm_nonneg _) argumentInProof_468) hp.le) fun h => ?_
   simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.coe_restrictScalars',
     ContinuousLinearMap.toSpanSingleton_apply, norm_smul, norm_neg, norm_inv, norm_pow]
   rw [div_mul_eq_mul_div, ← div_eq_mul_inv]
@@ -102,9 +102,9 @@ theorem HasFDerivAtCondition.apply {X : ℂ → Space N} {z : ℂ} (hX : Differe
   rw [mul_comm]; gcongr; exact norm_le_pi_norm (deriv X z) i
 
 theorem HasFDerivAtCondition.normLeFderiv_2 {f : ℂ → ℂ} {z : ℂ} {M : ℝ} (hf : HasFDerivAtCondition f z M) : ‖endInProof_2 f z 1‖ ≤ M ∧ ‖fderivInProof_2 f z 1‖ ≤ M := by
-  obtain ⟨f', hf', existsNumberFieldFinrank⟩ := hf
-  have h1 : ‖f' 1‖ ≤ M := (f'.le_opNorm 1).trans (by simpa using existsNumberFieldFinrank)
-  have h2 : ‖f' (I • (1 : ℂ))‖ ≤ M := (f'.le_opNorm _).trans (by simpa using existsNumberFieldFinrank)
+  obtain ⟨f', hf', argumentInProof_468⟩ := hf
+  have h1 : ‖f' 1‖ ≤ M := (f'.le_opNorm 1).trans (by simpa using argumentInProof_468)
+  have h2 : ‖f' (I • (1 : ℂ))‖ ≤ M := (f'.le_opNorm _).trans (by simpa using argumentInProof_468)
   unfold endInProof_2 fderivInProof_2; rw [hf'.fderiv]
   constructor
   · rw [norm_div, Complex.norm_two]
@@ -117,7 +117,7 @@ theorem HasFDerivAtCondition.normLeFderiv_2 {f : ℂ → ℂ} {z : ℂ} {M : ℝ
       _ ≤ M := by linarith
 
 theorem HasFDerivAtCondition.mono {f : ℂ → ℂ} {z : ℂ} {M M' : ℝ} (hf : HasFDerivAtCondition f z M) (h : M ≤ M') : HasFDerivAtCondition f z M' := by
-  obtain ⟨f', hf', existsNumberFieldFinrank⟩ := hf; exact ⟨f', hf', existsNumberFieldFinrank.trans h⟩
+  obtain ⟨f', hf', argumentInProof_468⟩ := hf; exact ⟨f', hf', argumentInProof_468.trans h⟩
 
 theorem normLeDetIdentity_2 (v : Space N) : ‖v‖ ^ 2 ≤ detIdentity v := by
   have h0 : 0 ≤ detIdentity v := Finset.sum_nonneg fun i _ => by positivity

@@ -20,7 +20,7 @@ theorem subMembership_31 : PtsFrameCondition := fun n L J _ J' m M R r θ ζ a =
     rw [h, h2, subMembershipIdentity_4 h]
     exact ⟨θ, (modelIffSubMembership_2 L).1 a, rfl⟩
   refine ⟨θ', (modelIffSubMembership_2 L).2 p, fun c k b => ?_⟩
-  unfold NumberFieldFinrankCondition_5 FewOptimal CutOutOverField at b ⊢
+  unfold OptimalBoundsOverFGFields FewOptimal CutOutOverField at b ⊢
   rwa [show cone L J' θ' = cone L J θ from q, h, subMembershipIdentity_4 h, closedIdentity_4 h h2, unfoldEqInProof_4 h h2, unfoldEqInProof_5 h h2,
     unfoldUnfoldEqEq h, unfoldUnfoldEqEq_2 h] at b
 
@@ -40,14 +40,14 @@ theorem neIffEval_2 {B κ μ : Type} {Y : Set B} {θ : B → κ → ℂ} {Θ : B
       ⟨fun i => ?_, fun n => (c y v).2 (right_ne_zero_of_mul ((k y v t).symm.trans_ne n))⟩⟩
   rw [k y v, k y v, mul_left_comm, (c y v).1 i, mul_left_comm]
 variable {R r l : ℕ} {ζ : ℂ}
-theorem matrixAlgebraMap_5 {σ : Type} {P : MvPolynomial σ ℤ} (B : ContainsSpecialLinearImpl R) (h : TotalDegreeCondition R P) : matrixInProof_9 R (map (algebraMap ℤ ℂ) P) :=
+theorem matrixAlgebraMap_5 {σ : Type} {P : MvPolynomial σ ℤ} (B : IsLarge R) (h : SizeAtMost R P) : matrixInProof_9 R (map (algebraMap ℤ ℂ) P) :=
   ⟨(Finset.sup_mono (support_map_subset _ _)).trans h.1, fun m => coeff_map (algebraMap ℤ ℂ) P m ▸ AckLeAckLtAckRightTheory.subringInProof_14 (h.2 m) (le_trans (by omega) B)⟩
-theorem valuationSubringCardGt (B : ContainsSpecialLinearImpl R) {P : MvPolynomial Unit ℤ} (o : P ≠ 0) (h : TotalDegreeCondition R P) (e : aeval (fun _ => ζ) P = 0) : IsAlgebraicSubringCondition (A 2 R) ζ := by
+theorem valuationSubringCardGt (B : IsLarge R) {P : MvPolynomial Unit ℤ} (o : P ≠ 0) (h : SizeAtMost R P) (e : aeval (fun _ => ζ) P = 0) : IsAlgebraicSubringCondition (A 2 R) ζ := by
   have := valuationSubringInProof.aevalEqEval (s := cardGt B) (matrixAlgebraMap_5 B h) (Unit × ℂ) (fun a _ => a.2) _
   refine ForAllDataInProof.algebraicIndependentAlgebraic_2.1 Unit ℂ _ (ValInvImpTheory.factorialBound (j := 1) B) (containsSpecialLinearIntermediate B _) (containsSpecialLinearIntermediate B _) () ζ (·.elim)
     (polynomialNotForall (K.P.mono this.h (cardGtMvPolynomial B _ (by decide))) ((eval_map _ _ _).trans e) (not_forall.1 fun k => o ?_)) ()
   exact map_injective (algebraMap ℤ ℂ) Int.cast_injective ((MvPolynomial.funext fun x => (k (x ())).trans (map_zero _).symm).trans (map_zero _).symm)
-theorem supportEqUpdate (B : ContainsSpecialLinearImpl R) (c : r ≤ R) (c' : l ≤ R) (z : IsAlgebraicSubringCondition R ζ) {𝓔 𝓧 : Set (MvPolynomial (Option (Fin r)) ℤ)} (h : ∀ P ∈ 𝓔 ∪ 𝓧, TotalDegreeCondition R P) :
+theorem supportEqUpdate (B : IsLarge R) (c : r ≤ R) (c' : l ≤ R) (z : IsAlgebraicSubringCondition R ζ) {𝓔 𝓧 : Set (MvPolynomial (Option (Fin r)) ℤ)} (h : ∀ P ∈ 𝓔 ∪ 𝓧, SizeAtMost R P) :
     ElimCardValuationSubringCondition (A 1 R) fun u : Fin r × Fin r → ℂ => ∃ (v : Option (Fin r) → ℂ) (s : ℂ), v none = ζ ∧
       ((∀ P : 𝓔, eval v (map (algebraMap ℤ ℂ) P.1) = 0) ∧ ∃ P : 𝓧, eval v (map (algebraMap ℤ ℂ) P.1) ≠ 0) ∧
         s ≠ 0 ∧ ∀ m, u m = s * (v (some m.1) * v (some m.2) ^ l) := by
@@ -58,11 +58,11 @@ theorem supportEqUpdate (B : ContainsSpecialLinearImpl R) (c : r ≤ R) (c' : l 
   have := fun P : 𝓧 => valuationSubringInProof.aevalEqEval (s := cardGt B) (matrixAlgebraMap_5 B (h P.1 (.inr P.2)))
   exact addSubmonoidImp B
 
-theorem fderivIdentity (lv : PureShimura.F.CanonicalHeightsImpl) (fr : mvPolynomialInProof_2.SubringAddSubgroupCondition) (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition) (ch : mvPolynomialInProof_2.BasisDifferentiableCondition) (nu : mvPolynomialInProof_2.PrimrecPrimrecRelCondition_2) (psImpl : mvPolynomialInProof_2.SubMembershipClosedCondition) : IdealValuationSubringCondition := by
+theorem fderivIdentity (lv : PureShimura.F.MemCongruenceSubgroupIff) (fr : mvPolynomialInProof_2.SubringAddSubgroupCondition) (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition) (ch : mvPolynomialInProof_2.BasisDifferentiableCondition) (nu : mvPolynomialInProof_2.PrimrecPrimrecRelCondition_2) (psImpl : mvPolynomialInProof_2.SubMembershipClosedCondition) : IdealValuationSubringCondition := by
   rintro D M k₀ n θ r θ' R ζ M0 - ⟨⟨𝒯, b, one⟩, mvPolynomialInProof, isHomogeneousIdentity, -, full⟩ B hLe_87 minpolyIdentity
   classical
   have le : D.subMembership M ≤ D.subMembership 1 := fun _ u => mvPolynomialInProof_2.subMembershipMembership lv (mvPolynomialInProof_2.subgroupEquiv_2 lv u)
-  obtain ⟨d, d0, derivationRatFunc_2, up, totalDegreeIffEval⟩ := mvPolynomialInProof_2.AlgebraicNumbersMatrixIntermediate.subfieldIff lv fr ho le
+  obtain ⟨d, d0, derivationRatFunc_2, up, argumentInProof_518⟩ := mvPolynomialInProof_2.AlgebraicNumbersMatrixIntermediate.subfieldIff lv fr ho le
   obtain ⟨k, k1Impl, hMinpolyIdentityForm, f1, f2⟩ := minpolyIdentity.form
   obtain ⟨l, rfl⟩ := Nat.exists_eq_add_one.2 mvPolynomialInProof
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_one.2 k1Impl
@@ -70,10 +70,10 @@ theorem fderivIdentity (lv : PureShimura.F.CanonicalHeightsImpl) (fr : mvPolynom
   obtain ⟨Θ, rfl⟩ : ∃ Θ : MatrixMvPolynomialCondition D.n ℝ → Fin r → ℂ, φ = fun i y => Θ y i := ⟨fun y i => φ i y, rfl⟩
   have hMvPolynomialIdentity_24 : ∀ i, D.subringInProof_4 M (k + 1) (Θ · i) := fun i => ⟨(psImpl D _ le).1 ⟨_, p1 i⟩, (p1 i).2.1⟩
   have f3Impl : ∀ y F, IsFrame D.L D.y₀ y F → Θ y = d F ^ (k + 1) • (θ' · F) := fun y F h => funext fun i => (p2 i y F h).symm.trans (mul_comm _ _)
-  have finsuppStrictBound := fun y F h => pow_ne_zero (k + 1) (d0 y F h)
+  have argumentInProof_399 := fun y F h => pow_ne_zero (k + 1) (d0 y F h)
   have cn : ∀ W ⊆ D.X, cone D.L D.y₀ θ' W = addSubgroupLam W Θ := fun W hW => Set.ext fun x =>
-    ⟨fun ⟨y, a, F, h, s, s0, e⟩ => ⟨y, a, _, div_ne_zero s0 (finsuppStrictBound y F h), by rw [f3Impl y F h, smul_smul, div_mul_cancel₀ _ (finsuppStrictBound y F h)]; exact e⟩,
-      fun ⟨y, a, t, t0, e⟩ => (derivationRatFunc_2 y (hW a)).elim fun F h => ⟨y, a, F, h, _, mul_ne_zero t0 (finsuppStrictBound y F h), by rw [e, f3Impl y F h, smul_smul]; rfl⟩⟩
+    ⟨fun ⟨y, a, F, h, s, s0, e⟩ => ⟨y, a, _, div_ne_zero s0 (argumentInProof_399 y F h), by rw [f3Impl y F h, smul_smul, div_mul_cancel₀ _ (argumentInProof_399 y F h)]; exact e⟩,
+      fun ⟨y, a, t, t0, e⟩ => (derivationRatFunc_2 y (hW a)).elim fun F h => ⟨y, a, F, h, _, mul_ne_zero t0 (argumentInProof_399 y F h), by rw [e, f3Impl y F h, smul_smul]; rfl⟩⟩
   have mem : ∀ y ∈ D.X, Θ y ∈ cone D.L D.y₀ θ' D.X := fun y u => cn _ le_rfl ▸ ⟨y, u, 1, one_ne_zero, (one_smul _ _).symm⟩
   choose a a1 a2 using fun m : Fin r × Fin r => full (k + 1) _ (mul_comm (k + 1) (l + 1) ▸
     subringGtMvPolynomial hMvPolynomialIdentity_24 (add_comm 1 l ▸ (isHomogeneous_X ℂ m.1).mul (isHomogeneous_X_pow m.2 l)))
@@ -86,7 +86,7 @@ theorem fderivIdentity (lv : PureShimura.F.CanonicalHeightsImpl) (fr : mvPolynom
         ∀ y ∈ D.X, θ y t * (θ y i * θ y t ^ (2 * k)) * eval (Θ y) Q = eval (Θ y) P := fun i => by
       have g := subringGtMvPolynomial isHomogeneousIdentity ((isHomogeneous_X ℂ t).mul ((isHomogeneous_X ℂ i).mul (isHomogeneous_X_pow t (2 * k))))
       rw [show (l + 1) * (1 + (1 + 2 * k)) = (k + 1) * (2 * (l + 1)) by ring] at g
-      obtain ⟨f, q1Impl, q2Impl⟩ := totalDegreeIffEval _ _ g.1.1 g.2 (mvPolynomialInProof_2.AlgebraicNumbersMatrixIntermediate.differentiableOnIdentity_2 lv ch nu M0 b v (mvPolynomialInProof_2.mvPolynomialMemMinpolyIdentity b.differentiableAtGtTop (X i * X t ^ (2 * k))).2 g.2 fun y => by simp)
+      obtain ⟨f, q1Impl, q2Impl⟩ := argumentInProof_518 _ _ g.1.1 g.2 (mvPolynomialInProof_2.AlgebraicNumbersMatrixIntermediate.differentiableOnIdentity_2 lv ch nu M0 b v (mvPolynomialInProof_2.mvPolynomialMemMinpolyIdentity b.differentiableAtGtTop (X i * X t ^ (2 * k))).2 g.2 fun y => by simp)
       obtain ⟨e, P, Q, s1, s2, s3Impl, s4Impl⟩ := f2 _ f q1Impl _ (mem x u)
       refine ⟨e, P, Q, s1, s2, s3Impl, fun y w => (derivationRatFunc_2 y w).elim fun F h => ?_⟩
       have := d0 y F h

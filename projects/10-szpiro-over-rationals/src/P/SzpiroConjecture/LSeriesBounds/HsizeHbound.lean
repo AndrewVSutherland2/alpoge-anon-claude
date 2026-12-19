@@ -426,7 +426,7 @@ public theorem hsizeHbound : CorollariesCondition_121 := by
       · have : (1 : ℝ) ≤ |(W.c₄ : ℝ)| := by exact_mod_cast Int.one_le_abs h4
         exact le_max_of_le_left (one_le_pow₀ this)
     · have hu' : (u : ℝ) ≤ 36 := by exact_mod_cast hIsUnitIdentity_5
-      have hValueEqZero_27 : (0 : ℝ) ≤ u := Nat.cast_nonneg u
+      have argumentInProof_426 : (0 : ℝ) ≤ u := Nat.cast_nonneg u
       have completionEqZero : (27 : ℝ) * W.c₄ = (u : ℝ) ^ 4 * a := by exact_mod_cast ha
       have hbrImpl : (54 : ℝ) * W.c₆ = (u : ℝ) ^ 6 * b := by exact_mod_cast hb
       have singleIdentity := congrArg abs completionEqZero
@@ -436,10 +436,10 @@ public theorem hsizeHbound : CorollariesCondition_121 := by
       rw [abs_mul, abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 54),
         abs_of_nonneg (by positivity : (0 : ℝ) ≤ (u : ℝ) ^ 6)] at evalIdentity
       have i4Impl : |(W.c₄ : ℝ)| ≤ 36 ^ 4 * |(a : ℝ)| := by
-        have := mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hValueEqZero_27 hu' 4) (abs_nonneg (a : ℝ))
+        have := mul_le_mul_of_nonneg_right (pow_le_pow_left₀ argumentInProof_426 hu' 4) (abs_nonneg (a : ℝ))
         linarith [abs_nonneg (W.c₄ : ℝ)]
       have powDivisibility : |(W.c₆ : ℝ)| ≤ 36 ^ 6 * |(b : ℝ)| := by
-        have := mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hValueEqZero_27 hu' 6) (abs_nonneg (b : ℝ))
+        have := mul_le_mul_of_nonneg_right (pow_le_pow_left₀ argumentInProof_426 hu' 6) (abs_nonneg (b : ℝ))
         linarith [abs_nonneg (W.c₆ : ℝ)]
       have hPowerSeriesGt : |(W.c₄ : ℝ)| ^ 3 ≤ 36 ^ 12 * |(a : ℝ)| ^ 3 := by
         calc |(W.c₄ : ℝ)| ^ 3 ≤ (36 ^ 4 * |(a : ℝ)|) ^ 3 :=

@@ -1,5 +1,5 @@
 module
-public import P.GaloisReductionEstimates.CoordinateRenamings.AppAct
+public import P.GaloisReductionEstimates.CoordinateRenamings.StepIndex
 public import P.GaloisReductionEstimates.RationalPointHeights.ToExtLen
 
 @[expose] public section

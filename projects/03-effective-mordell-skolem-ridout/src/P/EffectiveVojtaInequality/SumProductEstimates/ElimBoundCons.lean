@@ -21,11 +21,11 @@ private lemma exceptionalGtAlgebraMap {K K' σ : Type} [Field K] [Field K'] (φ 
   simp only [AlgHom.comp_apply, h0, map_zero] at this
   simpa using this.symm
 
-private lemma affineHeightBound_20 {K : Type} [Field K] [NumberField K] (x : K) : affineHeightImpl (x - 1) ≤ affineHeightImpl x + Real.log 2 := by
+private lemma affineHeightBound_20 {K : Type} [Field K] [NumberField K] (x : K) : absoluteLogHeight (x - 1) ≤ absoluteLogHeight x + Real.log 2 := by
   have hd : (0 : ℝ) < finrank ℚ K := by exact_mod_cast finrank_pos
   have h := logHeight₁_sub_le x 1
   rw [logHeight₁_one, totalWeight_eq_finrank] at h
-  unfold affineHeightImpl
+  unfold absoluteLogHeight
   rw [div_le_iff₀ hd, add_mul, div_mul_cancel₀ _ hd.ne']
   linarith
 
@@ -53,35 +53,35 @@ theorem elimBoundCons : CorollariesSumProductCondition_2 := by
   have hd' : 1 ≤ d' := by
     have := finrank_pos (R := ℚ) (M := K')
     rw [finrankInProof_36]; exact_mod_cast this
-  have hlh : ∀ x : K', logHeight₁ x = d' * affineHeightImpl x := fun x => by
-    unfold affineHeightImpl; rw [← finrankInProof_36]; field_simp
-  have logHeightInProof_13 : ∀ j : Fin k, affineHeightImpl (v j.succ) = affineHeightImpl (u j) := fun j => by rw [← affineHeightFinsupp, hvs]
-  have hX : 0 ≤ ∑ j, affineHeightImpl (u j) :=
+  have hlh : ∀ x : K', logHeight₁ x = d' * absoluteLogHeight x := fun x => by
+    unfold absoluteLogHeight; rw [← finrankInProof_36]; field_simp
+  have logHeightInProof_13 : ∀ j : Fin k, absoluteLogHeight (v j.succ) = absoluteLogHeight (u j) := fun j => by rw [← affineHeightFinsupp, hvs]
+  have hX : 0 ≤ ∑ j, absoluteLogHeight (u j) :=
     sum_nonneg fun j _ => div_nonneg (zero_le_logHeight₁ _) (Nat.cast_nonneg _)
   have hsum : ∑ j : Fin k, (logHeight₁ (v j.succ) + 2 * logHeight₁ (v j.succ - 1)) ≤
-      d' * (3 * ∑ j, affineHeightImpl (u j) + 2 * k * Real.log 2) := by
+      d' * (3 * ∑ j, absoluteLogHeight (u j) + 2 * k * Real.log 2) := by
     calc ∑ j : Fin k, (logHeight₁ (v j.succ) + 2 * logHeight₁ (v j.succ - 1))
-        ≤ ∑ j : Fin k, d' * (3 * affineHeightImpl (u j) + 2 * Real.log 2) := by
+        ≤ ∑ j : Fin k, d' * (3 * absoluteLogHeight (u j) + 2 * Real.log 2) := by
           refine sum_le_sum fun j _ => ?_
           rw [hlh, hlh, ← logHeightInProof_13]
           have := affineHeightBound_20 (v j.succ)
           nlinarith
-      _ = d' * (3 * ∑ j, affineHeightImpl (u j) + 2 * k * Real.log 2) := by
+      _ = d' * (3 * ∑ j, absoluteLogHeight (u j) + 2 * k * Real.log 2) := by
           rw [← mul_sum, sum_add_distrib, ← mul_sum]
           simp only [sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul]
           ring
   have hε' : 3 ≤ ε * g := hSingleEqBy
   have hε : 0 < ε := by nlinarith [(Nat.cast_nonneg g : (0 : ℝ) ≤ g)]
-  have differentiableOnEqExp : 0 ≤ Real.log 2 := Real.log_nonneg one_le_two
+  have argumentInProof_397 : 0 ≤ Real.log 2 := Real.log_nonneg one_le_two
   have hg0 : (0 : ℝ) ≤ g := Nat.cast_nonneg _
   have hLogHeightSucc : (logHeight₁ (v 0) + ∑ j : Fin k, (logHeight₁ (v j.succ) + 2 * logHeight₁ (v j.succ - 1))) /
-      ((g : ℝ) + 1) ≤ d' * (T + ε * ∑ j, affineHeightImpl (u j) + 2 * k * Real.log 2) := by
+      ((g : ℝ) + 1) ≤ d' * (T + ε * ∑ j, absoluteLogHeight (u j) + 2 * k * Real.log 2) := by
     rw [div_le_iff₀ (by positivity)]
     have h0 : logHeight₁ (v 0) ≤ d' * T := by rw [hlh, ← affineHeightFinsupp, hv0Impl]; nlinarith
     have hk : (0 : ℝ) ≤ k := Nat.cast_nonneg _
-    have key : T + 3 * ∑ j, affineHeightImpl (u j) + 2 * k * Real.log 2 ≤
-        (T + ε * ∑ j, affineHeightImpl (u j) + 2 * k * Real.log 2) * ((g : ℝ) + 1) := by
-      nlinarith [mul_nonneg hT hg0, mul_nonneg (mul_nonneg hk differentiableOnEqExp) hg0, mul_le_mul_of_nonneg_right hε' hX,
+    have key : T + 3 * ∑ j, absoluteLogHeight (u j) + 2 * k * Real.log 2 ≤
+        (T + ε * ∑ j, absoluteLogHeight (u j) + 2 * k * Real.log 2) * ((g : ℝ) + 1) := by
+      nlinarith [mul_nonneg hT hg0, mul_nonneg (mul_nonneg hk argumentInProof_397) hg0, mul_le_mul_of_nonneg_right hε' hX,
         mul_nonneg hε.le hX]
     nlinarith [mul_le_mul_of_nonneg_left key (by linarith : (0 : ℝ) ≤ d')]
   have hdisc : Real.log |(discr K' : ℝ)| ≤ d' * (4 * r ^ 2 * T + 2 * r ^ 2) := by

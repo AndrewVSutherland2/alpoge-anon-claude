@@ -58,14 +58,14 @@ theorem hbasisHdich_2 : CorollariesCondition_385 := by
       exact ⟨σ, fun v ↦ by rw [hr, hσ]; rfl⟩
   · set S := ⋃ v, baseChangeToAffine_2 W (e v)
     have hS : S.Finite := Set.finite_iUnion fun v ↦ corollariesInProof_171 W (e v)
-    have hSubgroupAbcAndLogarithmic : ∀ σ, r σ = 1 ↔ ∀ x ∈ S, σ x = x := by
+    have argumentInProof_367 : ∀ σ, r σ = 1 ↔ ∀ x ∈ S, σ x = x := by
       intro σ
       simp only [S, Set.mem_iUnion, forall_exists_index]
       rw [forall_comm]
       simp_rw [← iffIffOfTrueAffine]
       refine ⟨fun h v ↦ by simp [hr, h], fun h ↦ ?_⟩
       exact gEqOne_2 _ fun v ↦ he.1 ((hr σ v).symm.trans (h v))
-    obtain ⟨L, hfd, hMem_20, hdegImpl, hL⟩ := hkerImpl F _ r S hS hSubgroupAbcAndLogarithmic
+    obtain ⟨L, hfd, hMem_20, hdegImpl, hL⟩ := hkerImpl F _ r S hS argumentInProof_367
     have hbound := hC₂ F W p L hΔ hp h3 hfd hMem_20 (hdegImpl ▸ hG) fun σ hσ T hT ↦ by
       obtain ⟨v, rfl⟩ := he.2 T hT
       rw [hL] at hσ

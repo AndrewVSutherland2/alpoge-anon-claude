@@ -4,7 +4,7 @@ noncomputable section
 
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.PointedCurveCells
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells
 
 variable {R : Type} [CommRing R] {g : ℕ}
 
@@ -142,4 +142,4 @@ theorem hcellHrest : CoeffIsAdmissibleCondition := by
   exact { card := hcell.1, range := hcell.2, one := hT.base.1, zero := hT.base.2.1,
           mvPolynomialEqCoeff := coeffIdentity_322 hg hT he, mul := monoMemSubmodule hg hT hrestImpl }
 
-end Arithmetic.MilnorWood.GenusImpl.PointedCurveCells
+end Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells

@@ -3,7 +3,7 @@ import P.PureShimuraVarieties.SymplecticEmbeddings.FreeAlgebraN
 
 set_option autoImplicit false
 
-namespace PureShimura.BinaryPolynomialImpl
+namespace PureShimura.MatrixLieAlgebras
 
 theorem binaryPolynomial_13 (S : EvenAevalIdentityValuationData) : FullConditionSubmonoidCondition S := by
   intro hclosedInProof hE hC hA D U₀ hInrIdentity
@@ -24,4 +24,4 @@ theorem binaryPolynomial_13 (S : EvenAevalIdentityValuationData) : FullCondition
   exact mul_le_mul (mul_le_mul hNle hN'le (by positivity) (pow_nonneg hX _)) hNInProof_11 (by positivity)
     (mul_nonneg (pow_nonneg hX _) (pow_nonneg hX _))
 
-end PureShimura.BinaryPolynomialImpl
+end PureShimura.MatrixLieAlgebras

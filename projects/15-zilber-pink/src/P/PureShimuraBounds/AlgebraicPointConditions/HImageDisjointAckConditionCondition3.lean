@@ -51,9 +51,9 @@ def UltrafilterDerivationCondition_2 : Prop := ∀ (σ : Type) [Fintype σ] R (S
   (∀ m, IsAlgebraic ℚ (P.coeff m) ∧ IsAlgebraic ℚ (Q.coeff m)) → Transcendental ℚ (eval b P / eval b Q) →
   ∃ c : ℂ → σ → ℂ, c 0 = b ∧ DifferentiableOn ℂ c (ball 0 1) ∧ (∀ t ∈ ball (0 : ℂ) 1, S (c t)) ∧
     deriv (fun t => eval (c t) P / eval (c t) Q) 0 ≠ 0
-def EvalExpCondition : Prop := ∀ (σ : Type) [Fintype σ] R (S : (σ → ℂ) → Prop) (P : MvPolynomial σ ℂ), ContainsSpecialLinearImpl R → Fintype.card σ ≤ R → ElimCardValuationSubringCondition R S →
+def EvalExpCondition : Prop := ∀ (σ : Type) [Fintype σ] R (S : (σ → ℂ) → Prop) (P : MvPolynomial σ ℂ), IsLarge R → Fintype.card σ ≤ R → ElimCardValuationSubringCondition R S →
   P.totalDegree ≤ R → (∀ x, S x → MvPolynomialMatrixCondition ℂ (A 9 R) x → eval x P = 0) → ∀ x, S x → eval x P = 0
-def PlaceGenusCondition : Prop := IsAlgClosedCharZeroCondition_5 fun D _ κ μ _ _ θ k a₀ => ∀ R, ContainsSpecialLinearImpl R → Fintype.card κ ≤ R → Fintype.card μ ≤ R → k ≤ R →
+def PlaceGenusCondition : Prop := IsAlgClosedCharZeroCondition_5 fun D _ κ μ _ _ θ k a₀ => ∀ R, IsLarge R → Fintype.card κ ≤ R → Fintype.card μ ≤ R → k ≤ R →
   ElimCardValuationSubringCondition R (· ∈ addSubgroupLam D.X θ) → ElimCardValuationSubringCondition R (· ∈ addSubgroupLam D.X fun y => matrixInProof_44 a₀ (θ y)) → ∃ a : μ → MvPolynomial κ ℂ,
     (∀ m, (a m).IsHomogeneous k ∧ matrixInProof_9 (A 90 R) (a m)) ∧ ∀ y ∈ D.X, IdealIndRenameBindData (matrixInProof_44 a₀ (θ y)) (matrixInProof_44 a (θ y))
 structure MatrixIsOpenConvexIsConnectedData (D : Dt) {κ : Type} {r : ℕ} (θ : MatrixMvPolynomialCondition D.n ℝ → κ → ℂ) (θ' : Fin r → FrameMatrix D.L D.y₀ → ℂ) (Θ : MatrixMvPolynomialCondition D.n ℝ → Fin r → ℂ) (k l : ℕ)
@@ -62,7 +62,7 @@ structure MatrixIsOpenConvexIsConnectedData (D : Dt) {κ : Type} {r : ℕ} (θ :
   hom : 0 < k ∧ ∀ m, (a m).IsHomogeneous k
   par : ∀ y ∈ D.X, IdealIndRenameBindData (fun m : Fin r × Fin r => Θ y m.1 * Θ y m.2 ^ l) (matrixInProof_44 a (θ y))
   inv : IsAlgebraicInlIdentityCondition D.X θ Θ
-def IdealValuationSubringCondition : Prop := ∀ (D : Dt) M k₀ n (θ : MatrixMvPolynomialCondition D.n ℝ → Fin n → ℂ) r θ' R ζ, 0 < M → 3 ∣ M → GaloisActionOnPoints.BsImpl M k₀ θ → ContainsSpecialLinearImpl R → k₀ ≤ R →
+def IdealValuationSubringCondition : Prop := ∀ (D : Dt) M k₀ n (θ : MatrixMvPolynomialCondition D.n ℝ → Fin n → ℂ) r θ' R ζ, 0 < M → 3 ∣ M → GaloisActionOnPoints.BsImpl M k₀ θ → IsLarge R → k₀ ≤ R →
   ModelInProof D.L D.y₀ (r := r) θ' M R ζ → ∃ Θ k a, k ≤ R ∧ MatrixIsOpenConvexIsConnectedData D θ θ' Θ k (k₀ - 1) a ∧ IsAlgebraicInlIdentityCondition D.X θ (fun y => matrixInProof_44 a (θ y)) ∧
     ElimCardValuationSubringCondition (A 9 R) (· ∈ addSubgroupLam D.X fun y => matrixInProof_44 a (θ y))
 def EvalMvPolynomialCondition_2 : Prop := ∀ (B κ ν : Type) [Fintype κ] [Fintype ν] (θ : B → κ → ℂ) (K K' : IntermediateField ℚ ℂ) (w ω k b : ℕ) (W : Set B)
@@ -84,9 +84,9 @@ def BaseConditionIsAlgebraicCondition : Prop := BaseCondition fun D M κ _ θ =>
     NumberFieldFinrankCondition_115 D M θ ζ (fun δ e => (iteratedTower 3 b * (C (δ + 1) (16 * b * e) + 1)) ^ 8) (8 * b)
 def CharZeroIsAlgClosedCondition_3 : Prop := ∀ (D : Dt) M (κ : Type) [Fintype κ] r θ θ' Θ k l a (ζ ζ' : ℂ) b C C' infinitePlaceInProof, MatrixIsOpenConvexIsConnectedData D (κ := κ) (r := r) θ θ' Θ k l a →
   16 ≤ b → Fintype.card κ ≤ b → r ≤ b → k ≤ b → IsAlgebraicSubringCondition b ζ → IsAlgebraic ℚ ζ' → (∀ m i, (a m).coeff i ∈ IntermediateField.adjoin ℚ {ζ}) →
-  NumberFieldFinrankCondition_115 D M θ ζ C infinitePlaceInProof → (∀ δ e, iteratedTower 3 b * (C (k * δ) (b * e) + C (k * δ) 1 + 1) ^ b ≤ C' δ e) → NumberFieldFinrankCondition_5 D.L D.y₀ θ' M ζ' C' infinitePlaceInProof
-def PtsFrameCondition : Prop := ∀ n (L : LieLattice n), ∀ J ∈ pts L, ∀ J' ∈ hermitianDomain L J, ∀ M R r (θ : Fin r → FrameMatrix L J → ℂ) ζ, ModelInProof L J θ M R ζ →
-  ∃ θ' : Fin r → FrameMatrix L J' → ℂ, ModelInProof L J' θ' M R ζ ∧ ∀ c k, NumberFieldFinrankCondition_5 L J' θ' M ζ c k → NumberFieldFinrankCondition_5 L J θ M ζ c k
+  NumberFieldFinrankCondition_115 D M θ ζ C infinitePlaceInProof → (∀ δ e, iteratedTower 3 b * (C (k * δ) (b * e) + C (k * δ) 1 + 1) ^ b ≤ C' δ e) → OptimalBoundsOverFGFields D.L D.y₀ θ' M ζ' C' infinitePlaceInProof
+def PtsFrameCondition : Prop := ∀ n (L : LieLattice n), ∀ J ∈ periodPoints L, ∀ J' ∈ hermitianDomain L J, ∀ M R r (θ : Fin r → FrameMatrix L J → ℂ) ζ, ModelInProof L J θ M R ζ →
+  ∃ θ' : Fin r → FrameMatrix L J' → ℂ, ModelInProof L J' θ' M R ζ ∧ ∀ c k, OptimalBoundsOverFGFields L J' θ' M ζ c k → OptimalBoundsOverFGFields L J θ M ζ c k
 def HImageDisjointAckConditionCondition : Prop := F.IntermediateFieldAdjoinCondition_6 → K.ContainsSpecialLinearNcardCondition → K.SubringAddSubmonoidCondition → BaseConditionIsAlgebraicCondition → PtsFrameCondition → IdealValuationSubringCondition → PlaceGenusCondition → CharZeroIsAlgClosedCondition_3 → ∀ F, ContainsSpecialLinearAckMinpolyData F → RelativeFormImpl
 
 end PureShimuraBounds.NeIffEvalMvPolynomialTheory

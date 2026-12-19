@@ -4,7 +4,7 @@ import P.ClassFieldTheory.KummerIndexBounds.NumberFieldCondition
 import P.ClassFieldTheory.ArtinReciprocity.NumberFieldIsGaloisCondition
 import P.ClassFieldTheory.KummerIndexBounds.ToFunEqValuationBound
 
-namespace DeductionImpl.InfinitePlaceIsMaximalTheory
+namespace ClassFieldTheory.InfinitePlaceIsMaximalTheory
 
 open NumberField NumberField.InfinitePlace Complex
 
@@ -18,9 +18,9 @@ theorem toFunEqValuationBound_2 {K : Type} [Field K] [NumberField K] {n : ℕ} (
         ∀ p : Ideal (𝓞 K), p.IsMaximal → ¬ a ≤ p →
           ¬ ArtinReciprocity.IdealIsMaximalCondition K L p ∧ c.toFun p = ψ (ArtinReciprocity.valuationBound_3 K L p) := by
   obtain ⟨L, i1Impl, i2Impl, i3Impl, i4Impl, hab, ψ, a, ha, -, h⟩ :=
-    DeductionImpl.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition.toFunEqValuationBound_3 hn hζ c hc ∅ (by simp)
+    ClassFieldTheory.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition.toFunEqValuationBound_3 hn hζ c hc ∅ (by simp)
   exact ⟨L, i1Impl, i2Impl, i3Impl, i4Impl, hab, ψ, a, ha, h⟩
 
 end
 
-end DeductionImpl.InfinitePlaceIsMaximalTheory
+end ClassFieldTheory.InfinitePlaceIsMaximalTheory

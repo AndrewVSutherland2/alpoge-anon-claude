@@ -1,6 +1,6 @@
 import P.FunctionFieldValuations.LaurentExpansions.Points
 import P.FunctionFieldValuations.LaurentExpansions.IsPullbackPasteHoriz
-import P.FunctionFieldValuations.UltraproductFunctionFields.StatementEqProofType
+import P.FunctionFieldValuations.UltraproductFunctionFields.ValuationDivEqOfMaxDeriv
 
 noncomputable section
 namespace Arithmetic.FunctionFieldValuations.LaurentExpansions
@@ -20,7 +20,7 @@ theorem logBound_7 (d : Derivation K L L) (P : valuationSubringInProof K L) (v :
     refine ⟨v / P.u ^ P.valuationIdentity v, P.valuationIdentity v, ?_, (div_mul_cancel₀ _ (zpow_ne_zero _ u0)).symm⟩
     rw [map_div₀, map_zpow₀, u1, P.subtypeIdentity v0, ← exp_zsmul]
     simp
-  have finsuppStrictBound : w ≠ 0 := left_ne_zero_of_mul v0
+  have argumentInProof_399 : w ≠ 0 := left_ne_zero_of_mul v0
   have e : d (w * P.u ^ n) / (w * P.u ^ n) = algebraMap K L n * (d P.u / P.u) + d w / w := by
     rw [d.leibniz, d.leibniz_zpow, zpow_sub_one₀ u0]
     simp only [smul_eq_mul, zsmul_eq_mul, map_intCast]

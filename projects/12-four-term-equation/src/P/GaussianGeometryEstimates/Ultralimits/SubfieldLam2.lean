@@ -23,7 +23,7 @@ private theorem inlConditionIdentity_3 (x : S.X) : ∃ y : lamSubmodule_3 S, S.I
   obtain ⟨adm, b, e⟩ := S.inlConditionRep x
   exact ⟨⟨_, b⟩, ⟨adm, b, e⟩, e⟩
 
-private theorem existsLamSubmodule (g : ProjectiveVarietiesImpl) (x : S.X) :
+private theorem existsLamSubmodule (g : RenamingSeq) (x : S.X) :
     ∃ y y' : lamSubmodule_3 S, x.1 = separationQuotientUltrafilter.mk y ∧ (g • x).1 = separationQuotientUltrafilter.mk y' ∧ ∀ i, y'.val i = g i • y.val i := by
   obtain ⟨y, rep, e⟩ := inlConditionIdentity_3 x
   obtain ⟨-, b, e'⟩ := (rep.valuationStrictBound g).1
@@ -39,7 +39,7 @@ private theorem tendstoGtMatrix_18 {x z : S.filterInProof_6} {y y'} (h : S.InlCo
 variable (H : ∀ᶠ i in (R.U : Filter ℕ), (T i).ModelCondition)
 include H
 
-private theorem subfieldIdentity_30 (g : ProjectiveVarietiesImpl) (x : S.X) : subfieldInProof_6 H (g • x).1 = g • subfieldInProof_6 H x.1 := by
+private theorem subfieldIdentity_30 (g : RenamingSeq) (x : S.X) : subfieldInProof_6 H (g • x).1 = g • subfieldInProof_6 H x.1 := by
   obtain ⟨y, y', e, e', hy⟩ := existsLamSubmodule g x
   rw [e, e', subfieldEqSubmodule, subfieldEqSubmodule, subfieldIdentityEq]
   exact separationQuotientUltrafilter.mk_congrImpl (H.mono fun i hi => (congrArg (T i).ν (hy i)).trans (hi.subgroupEquiv_5 _ _))
@@ -74,7 +74,7 @@ private theorem tendstoLimUnderEqGe (t : ℝ≥0) (x : S.filterInProof_6) (p : s
   refine tendsto_nhds_unique (tendstoGtLam_12 H _ p) (((tendstoGtLam_12 H y p).const_mul _).congr' (H.mono fun i hi => ?_))
   simp only [separationQuotientUltrafilter.distTendstoNhdsUnique, hi.natAbsEqMul, mul_div_assoc]
 
-private theorem lamIdentity_55 (g : ProjectiveVarietiesImpl) (x : S.X) (p : subfieldInProof_3 S T) : lamInProof_26 (g • x).1 (g • p) = lamInProof_26 x.1 p := by
+private theorem lamIdentity_55 (g : RenamingSeq) (x : S.X) (p : subfieldInProof_3 S T) : lamInProof_26 (g • x).1 (g • p) = lamInProof_26 x.1 p := by
   obtain ⟨y, y', e, e', hy⟩ := existsLamSubmodule g x
   obtain ⟨p, rfl⟩ := separationQuotientUltrafilter.surjectiveInProof_2 p
   rw [e, e', subfieldIdentityEq]

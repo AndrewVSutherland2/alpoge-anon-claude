@@ -242,12 +242,12 @@ theorem finOneEquivIdentity (G : h.W.M.Sub (Fin 1)) : subInProof_27 h 0 G = G.ma
   · intro hc
     exact ⟨_, hc, fun j hj => absurd hj (Nat.not_lt_zero _), rfl⟩
 
-theorem cardLeComapSubmodule {κ κ' : Type} [Fintype κ] [Fintype κ'] [DecidableEq κ] [DecidableEq κ']
+theorem cardLeComap {κ κ' : Type} [Fintype κ] [Fintype κ'] [DecidableEq κ] [DecidableEq κ']
     (S : h.W.M.Sub (κ ⊕ κ')) (hS : h.W.IsStepGenerated S) :
     h.onePoint S - Fintype.card (κ ⊕ κ') * Real.log 2 ≤
       h.onePoint (S.comap ((inclRightMatrix κ κ').map (Int.castRingHom L))) +
         h.onePoint (S.map ((projLeftMatrix κ κ').map (Int.castRingHom L))) := by
-  have hc := h.matrixLeComapSubmodule S hS
+  have hc := h.matrixLeComap S hS
   have key : ∀ X : ℝ, 0 ≤ X → h.onePoint S - Fintype.card (κ ⊕ κ') * Real.log 2 ≤
       h.onePoint S + X - Fintype.card (κ ⊕ κ') * Real.log 2 := fun X hX => by linarith
   refine le_trans (key _ (div_nonneg ?_ (Nat.cast_nonneg _))) hc
@@ -270,7 +270,7 @@ theorem clogLeRange_2 {r : ℕ} {G : h.W.M.Sub (Fin r)} (hG : h.W.IsStepGenerate
     have hb1 : r - a < r := by omega
     have hG' : h.W.IsStepGenerated (G.map (reindexMatrix L (zMod_72 a r completionEqZero).symm)) := SubmoduleSystem.GeneratedBy.map _ hG
     have hdegImpl : h.onePoint (G.map (reindexMatrix L (zMod_72 a r completionEqZero).symm)) = h.onePoint G := h.matrixIdentity_135 _ _ hG
-    have hCutEqMin := cardLeComapSubmodule _ hG'
+    have hCutEqMin := cardLeComap _ hG'
     have hcard : (Fintype.card (Fin a ⊕ Fin (r - a)) : ℝ) = r := by
       rw [Fintype.card_sum, Fintype.card_fin, Fintype.card_fin, Nat.add_sub_cancel' completionEqZero]
     rw [flatIdentity_10, hdegImpl, hcard] at hCutEqMin
@@ -320,7 +320,7 @@ theorem clogLeRange : ∃ c : ℝ, 0 ≤ c ∧ ∀ {r q : ℕ}, q ≤ r → ∀ 
   rw [one_mul]
   have hG' : h.W.IsStepGenerated (G.map (reindexMatrix L (zMod_72 q r hq).symm)) := SubmoduleSystem.GeneratedBy.map _ hG
   have hdegImpl : h.onePoint (G.map (reindexMatrix L (zMod_72 q r hq).symm)) = h.onePoint G := h.matrixIdentity_135 _ _ hG
-  have hCutEqMin := cardLeComapSubmodule _ hG'
+  have hCutEqMin := cardLeComap _ hG'
   have hcard : (Fintype.card (Fin q ⊕ Fin (r - q)) : ℝ) = r := by
     rw [Fintype.card_sum, Fintype.card_fin, Fintype.card_fin, Nat.add_sub_cancel' hq]
   rw [flatIdentity_10, hdegImpl, hcard] at hCutEqMin

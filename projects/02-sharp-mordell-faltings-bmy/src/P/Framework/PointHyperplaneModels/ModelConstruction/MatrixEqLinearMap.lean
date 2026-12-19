@@ -28,8 +28,8 @@ theorem matrixEqMin_3 (x y : M.F) :
   ring
 theorem topStep_2 {n n' x : M.F} (ho : L2Filtration.IsOpposite n n') (hV : L2Filtration.PairingsCancelOnSteps n n' V) (hx : L2Filtration.PairingsCancelOnSteps n n' x) :
     L2Filtration.IsOpposite (c.mapFiltration n) (c.mapFiltration n') ∧ L2Filtration.PairingsCancelOnSteps (c.mapFiltration n) (c.mapFiltration n') (c.mapFiltration x ⊞₂ V') := by
-  obtain ⟨topInProof, -, comapBoundZeroLeOneLe⟩ := topDistIdentity h ho hV
-  exact ⟨topInProof, topInProof.stepInProof (matrixIdentity_36 c topInProof hx).1 comapBoundZeroLeOneLe⟩
+  obtain ⟨argumentInProof_516, -, comapBoundZeroLeOneLe⟩ := topDistIdentity h ho hV
+  exact ⟨argumentInProof_516, argumentInProof_516.stepInProof (matrixIdentity_36 c argumentInProof_516 hx).1 comapBoundZeroLeOneLe⟩
 end Shift
 
 variable {p : ℕ} [Fact p.Prime] {a : Action (eventuallyFixingGL p) M} {Q : SubDegLowFlagData a} (hQ : Q.AtTopHQCondition) {E B B' C : submoduleAddSubmonoid p}

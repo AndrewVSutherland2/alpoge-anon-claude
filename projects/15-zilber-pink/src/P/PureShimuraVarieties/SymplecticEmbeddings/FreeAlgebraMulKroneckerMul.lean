@@ -6,7 +6,7 @@ import P.PureShimuraVarieties.SymplecticEmbeddings.TopologicalClosureCosSqArctan
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.SymplecticEmbeddings
-open Matrix Complex PureShimura.L PureShimura.BinaryPolynomialImpl Polynomial
+open Matrix Complex PureShimura.L PureShimura.MatrixLieAlgebras Polynomial
 open scoped Kronecker
 section
 variable {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
@@ -63,7 +63,7 @@ theorem PrImpl.subfieldIdentity_3 {ι : Type} [Fintype ι] [DecidableEq ι] {ρ 
   · exact (map_mul _ _ _).symm.trans ((congrArg _ (h.colIdentity a b).2.1).trans (map_mul _ _ _))
   · rw [map_zero, map_mul, map_add, map_one, map_smul, ← lift_compImpl, ← z]
     simp only [← E.map]; rfl
-  · rw [t2, show BinaryPolynomialImpl.ext _ ℝ a = _ from x a, show SiegelModularVarieties.toR _ = _ from E.map ℝ i, ← Set.image_pair, ← AlgHom.map_adjoin]
+  · rw [t2, show MatrixLieAlgebras.ext _ ℝ a = _ from x a, show SiegelModularVarieties.toR _ = _ from E.map ℝ i, ← Set.image_pair, ← AlgHom.map_adjoin]
     exact ⟨J, h.mem a b c, rfl⟩
 
 theorem pre (w : LieAlgebraIsKillingCondition) (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) {𝔢 : CoeffConstantZeroCondition D.n} (h : ProjectiveVarietiesCondition_5 y U 𝔢) : ∃ m ≤ (D.n + 1) ^ D.n,
@@ -82,9 +82,9 @@ theorem pre (w : LieAlgebraIsKillingCondition) (a2 : SiegelModularVarieties.F.Su
   obtain ⟨r, hr⟩ := iccBound t.1 d s ijImpl p hH a1 (ce a a0)
   obtain ⟨j1Impl, j2Impl⟩ := hr _ rfl
   obtain ⟨i, i1Impl, i2Impl, i3Impl, i4Impl⟩ := symDistinct (ι := Fin m)
-  have zilberPinkConjectureEqToL : ∀ (K : Type) [Field K] [CharZero K] (x : FlipCondition m ℚ), idealSpan_2 K (hasDerivAtGtEval ℚ x) = hasDerivAtGtEval K (idealSpan_2 K x) := fun K _ _ =>
+  have argumentInProof_167 : ∀ (K : Type) [Field K] [CharZero K] (x : FlipCondition m ℚ), idealSpan_2 K (hasDerivAtGtEval ℚ x) = hasDerivAtGtEval K (idealSpan_2 K x) := fun K _ _ =>
     matrixIdentityIdentity_5 _ _ Rat.cast_zero
-  have ofRealMulVec := matrixIdentity_526 ρ _ _ (zilberPinkConjectureEqToL ℝ)
+  have ofRealMulVec := matrixIdentity_526 ρ _ _ (argumentInProof_167 ℝ)
   have mulIdentity_28 : hasDerivAtGtEval ℝ (matrixInProof_30 ρ ℝ a * aeval (matrixInProof_30 ρ ℝ a * matrixInProof_30 ρ ℝ a) r) = hasDerivAtGtEval ℝ (matrixInProof_30 ρ ℝ a) * aeval (hasDerivAtGtEval ℝ (matrixInProof_30 ρ ℝ a) * hasDerivAtGtEval ℝ (matrixInProof_30 ρ ℝ a)) r := by
     rw [map_mul, ← aeval_algHom_apply, map_mul]
   have matrixIdentityEqToP := fun x (k : x * matrixInProof_30 ρ ℝ a = matrixInProof_30 ρ ℝ a * x) => aevalIdentity_321 k r
@@ -118,7 +118,7 @@ theorem pre (w : LieAlgebraIsKillingCondition) (a2 : SiegelModularVarieties.F.Su
     (by
       rintro _ (rfl | ⟨_, ⟨x, e, rfl⟩, rfl⟩)
       · rw [hIntegrableOnIdentity, neg_mul, ← mul_assoc, i3Impl, mul_assoc, hInsertEqImage, mul_assoc, neg_add_cancel]
-      · rw [zilberPinkConjectureEqToL, idealSpan_2, ← matrixEqCast_3, ← mul_assoc, matrixIdentityIdentity_11, ← map_mul, hH _ (submoduleMembership e), map_neg, map_mul, neg_mul, mul_assoc,
+      · rw [argumentInProof_167, idealSpan_2, ← matrixEqCast_3, ← mul_assoc, matrixIdentityIdentity_11, ← map_mul, hH _ (submoduleMembership e), map_neg, map_mul, neg_mul, mul_assoc,
           (b _ (submoduleMembership e)).2, mul_assoc, neg_add_cancel])
     fun S k => by
       have k' : ∀ g ∈ insert i (hasDerivAtGtEval ℚ '' (ρ '' U)), (idealSpan_2 ℝ g)ᵀ * idealSpan_2 ℝ S + idealSpan_2 ℝ S * idealSpan_2 ℝ g = 0 := fun g e => by
@@ -146,7 +146,7 @@ theorem pre (w : LieAlgebraIsKillingCondition) (a2 : SiegelModularVarieties.F.Su
     have : FreeAlgebra.lift ℂ g q = 0 := Subtype.ext (i4Impl (ε • I) _ (by
       rw [← k, ← Subalgebra.val_apply, ← lift_compImpl, ← lift_compImpl]
       congr 3; ext1 x
-      exact ((zilberPinkConjectureEqToL ℂ _).trans (congrArg _ ((congrArg _ (comapIdentityEqCastHom _)).trans (matrixEqCast ρ ℂ _)).symm)).symm))
+      exact ((argumentInProof_167 ℂ _).trans (congrArg _ ((congrArg _ (comapIdentityEqCastHom _)).trans (matrixEqCast ρ ℂ _)).symm)).symm))
     rw [← map_zero f, ← this, ← lift_compImpl]
     simp only [g, l _ (comapIdentityMemIntegralBound.2 (submoduleMembership (Subtype.prop _)))]
   · obtain rfl : a' = a := sub_eq_zero.1 (perfectFieldResidueField t.1 d (sub_mem e a1) fun x k _ _ => by

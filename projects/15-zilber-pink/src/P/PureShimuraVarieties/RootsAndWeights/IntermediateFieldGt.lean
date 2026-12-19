@@ -5,7 +5,7 @@ set_option autoImplicit false
 noncomputable section
 namespace PureShimura.LT.A
 open Matrix PureShimura.L PureShimura.Lie Complex
-open PureShimura.MinusculeWeights (subringInProof_27 PrimrecConstCondition DiagonalMvPolynomialCondition ringHomEqSupport inlGtInr fderivEqAdd mvPolynomialInProof_2 subgroupEquiv_3 subringInProof_5 SingleSubmoduleCondition subringInProof artinLSeriesFilter AdImpl GeneralTypeIsAlgebraicCondition)
+open PureShimura.MinusculeWeights (subringInProof_27 PrimrecConstCondition DiagonalMvPolynomialCondition ringHomEqSupport inlGtInr fderivEqAdd mvPolynomialInProof_2 subgroupEquiv_3 subringInProof_5 SingleSubmoduleCondition subringInProof TransverseInvolutions AdImpl GeneralTypeIsAlgebraicCondition)
 open PureShimura.W (aevalIff_2 matrixInProof_6 TrdegOverCondition_2)
 open PureShimura.InvariantKernel (matrixInProof_8)
 
@@ -48,7 +48,7 @@ theorem valuationBound_5 (a2 : SiegelModularVarieties.F.SubfieldCountableConditi
 theorem ConstVarSaturationData.ofFnTorUnits {e f : Fin r → MatrixMvPolynomialCondition n ℂ} {c : Fin r → ℂ} (t : ConstVarSaturationData L E A e f c) (cm : FiniteDimensionalStarCondition E) (aevalIff_3 : TwoNegPosLieSubalgebraData A ∧ 0 < r) (F : BaseBaseInjAckData L E e f)
     {J : MatrixMvPolynomialCondition n ℝ} {μ : valuationSubringArithmeticAction → Fin r → ℤ} (h : ∀ σ i, B L (comapIdentity J) (S σ (e i)) = (I * μ σ i) • S σ (e i)) {U : CoeffConstantZeroCondition n}
     (s : Lie.Sub L (integralBound U)) (m : ∀ σ i, S σ (e i) ∈ integralBound U) (g : ∀ W, (∀ σ, ∀ x ∈ submoduleInProof_24 L e f, S σ x ∈ W) → integralBound U ≤ W) :
-    ∃ P : IntermediateFieldMatrixSubmoduleData L J E A U, P.FullImpl ∧ P.μ = μ := by
+    ∃ P : IntermediateFieldMatrixSubmoduleData L J E A U, P.ConjugatesCommute ∧ P.μ = μ := by
   refine ⟨⟨e, f, c, μ, aevalIff_3, fun i => ⟨t.e0 i, fun k => ⟨t.toSubmoduleInProof_2 i k, t.memSupportIffCoeffSum i k⟩, t.starIdentity_2 i⟩, fun i j =>
     ⟨(t.he i j).trans (Int.cast_smul_eq_zsmul ℂ _ _), t.efImpl i j⟩, h, fun σ i j => ?_, ⟨⟨s, m⟩,
     fun W w => g W fun σ x a => wMembership_8 w.1 (fun i => ⟨w.2 σ i, by
@@ -67,7 +67,7 @@ variable {D : Dt} {J : MatrixMvPolynomialCondition D.n ℝ} {E : IntermediateFie
   {𝔪 submoduleInProof_681 : Submodule ℂ (PrimrecConstCondition ι)} {ρ : MatrixMvPolynomialCondition D.n ℂ →ₗ[ℂ] PrimrecConstCondition ι} {U : Finset ι} {t : FlipCondition D.n ℚ} (R : subringInProof_27 D J E h ν 𝔪 ρ) (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2)
   (l : subringInProof E h ν 𝔪 submoduleInProof_681 U)
 include R a2 l
-theorem xMemIntegralBound_5 : ∃ (V : CoeffConstantZeroCondition D.n) (r : ℕ) (A : Matrix (Fin r) (Fin r) ℤ) (P : IntermediateFieldMatrixSubmoduleData D.L J E A V), P.FullImpl ∧ Aᵀ = A ∧ 2 ≤ r ∧
+theorem xMemIntegralBound_5 : ∃ (V : CoeffConstantZeroCondition D.n) (r : ℕ) (A : Matrix (Fin r) (Fin r) ℤ) (P : IntermediateFieldMatrixSubmoduleData D.L J E A V), P.ConjugatesCommute ∧ Aᵀ = A ∧ 2 ≤ r ∧
     (∃ σ, P.μ σ ≠ 0) ∧ (∀ v, v ∈ integralBound V ↔ ∀ σ, ρ (S σ v) ∈ submoduleInProof_681) ∧ ∀ x ∈ KInProof E ρ, ρ x ∈ submoduleInProof_681 → x ∈ integralBound V := by
   have cm := R.mem.2.1
   obtain ⟨r, A, e, c, μ, g1, g2, continuousLinearMapInProof, subgroupInProof_2, decayLog, liftExistsNatGe, ⟨impLieMem, subDep_3⟩, finrankPosTransLe⟩ := l.gen
@@ -152,7 +152,7 @@ theorem intermediateFieldGt : GeneralTypeIsAlgebraicCondition := fun D J E ι _ 
       exact ⟨x, rfl, fun σ => (valuationSubringIff_4.1 c σ).imp_right (congrArg ρ (matrixIdentity_297 α σ x)).symm.trans⟩, fun σ x => by
       have := comapIdentityEqMul R σ (matrixInProof_8 α *ᵥ S σ x)
       rwa [← hj, matrixIdentity_297, matrixIdentity_297, mulVecDotProductEq_2, xIdentity_12] at this⟩
-  have mapDomainEqDegree : ∀ (ω : FlipCondition D.n ℚ) (ω' : FlipCondition m ℚ) (f : ℂ), (∀ x, ρ (matrixInProof_8 ω *ᵥ x) = f • ρ x) →
+  have argumentInProof_483 : ∀ (ω : FlipCondition D.n ℚ) (ω' : FlipCondition m ℚ) (f : ℂ), (∀ x, ρ (matrixInProof_8 ω *ᵥ x) = f • ρ x) →
       (∀ x, ρ (matrixInProof_8 α *ᵥ matrixInProof_8 ω' *ᵥ x) = f • ρ (matrixInProof_8 α *ᵥ x)) → ω * α = α * ω' := fun ω ω' f b c =>
     ext_iff_mulVec.2 fun v => injectiveInProof_12 (powIdentity_87 R fun σ => by simp only [← mulVec_mulVec, matrixIdentity_333, matrixIdentity_297, b, c])
   have qs : ∀ {k} (q : ℚ) (x : MatrixMvPolynomialCondition k ℂ), matrixInProof_8 (q • 1 : FlipCondition k ℚ) *ᵥ x = (q : ℂ) • x := fun q => linearMapCongrFunEq_4 (f := mulVecLin _)
@@ -170,10 +170,10 @@ theorem intermediateFieldGt : GeneralTypeIsAlgebraicCondition := fun D J E ι _ 
   · obtain ⟨x, rfl⟩ := (coeffIffRange v).1 b
     exact (coeffIffRange _).2 ⟨_, hj x⟩
   · obtain ⟨f, c, d, e⟩ := starEqMatrix R b
-    exact (matEqMul R' a2 c d).imp fun ω' g => ⟨g.1, mapDomainEqDegree ω ω' f e g.2⟩
+    exact (matEqMul R' a2 c d).imp fun ω' g => ⟨g.1, argumentInProof_483 ω ω' f e g.2⟩
   · obtain ⟨f, c, d, e⟩ := starEqMatrix R' b
-    exact (matEqMul R a2 c d).imp fun ω' g => ⟨g.1, mapDomainEqDegree ω' ω f g.2 e⟩
-  · simpa [mul_apply, isKillingDistinct, matrixInProof_4, Rat.smul_def] using congrFun (congrFun hq u) v
+    exact (matEqMul R a2 c d).imp fun ω' g => ⟨g.1, argumentInProof_483 ω' ω f g.2 e⟩
+  · simpa [mul_apply, killingMatrix, matrixInProof_4, Rat.smul_def] using congrFun (congrFun hq u) v
   · obtain ⟨ω, b, nb⟩ := factorialBoundIdentity
     obtain ⟨f, c, d, e⟩ := starEqMatrix R b
     obtain ⟨v, hvImpl⟩ := valueNeZero_51 R'

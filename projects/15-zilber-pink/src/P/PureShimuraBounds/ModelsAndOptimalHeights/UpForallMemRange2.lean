@@ -20,16 +20,16 @@ theorem isFormGtEval_2 (h : ∀ i, IsForm D.L D.y₀ Γ k (θ i)) {P : MvPolynom
     fun _ _ _ => by simp⟩ (minpolyEqAevalIdentity Finset.univ fun i => isForm_3 (h i) (m i))
   rwa [zero_add, ← Finset.mul_sum, ← Finsupp.degree_eq_sum, show m.degree = j from
     by_contra fun n => mem_support_iff.1 a (p.coeff_eq_zero n)] at this
-theorem castLeSubmoduleCompletion {σ : Type} {P : MvPolynomial σ ℤ} (h : TotalDegreeCondition k P) (l : k ≤ N) : TotalDegreeCondition N P := ⟨h.1.trans l, fun m => (h.2 m).trans (Nat.cast_le.2 l)⟩
+theorem castLeSubmoduleCompletion {σ : Type} {P : MvPolynomial σ ℤ} (h : SizeAtMost k P) (l : k ≤ N) : SizeAtMost N P := ⟨h.1.trans l, fun m => (h.2 m).trans (Nat.cast_le.2 l)⟩
 theorem matrixValuationSubring : submoduleCompletion ackermannBound := ⟨fun _ _ h => J.polynomialEqMatrix 20 (Nat.add_le_add_right h 9), fun R => (J.ackBound_14 6 9 R).trans (ack_mono_left _ (by decide))⟩
-theorem bkImpl : ContainsSpecialLinearImpl (ackermannBound k) := le_trans (by decide) (J.powLeAck_2 (m := 19) (i := 3) (by decide) (by decide) _)
+theorem bkImpl : IsLarge (ackermannBound k) := le_trans (by decide) (J.powLeAck_2 (m := 19) (i := 3) (by decide) (by decide) _)
 theorem iterateAttributeLe (h : k ≤ N) : A j k ≤ A j N := (J.polynomialEqMatrix 6).iterate j h
 attribute [local irreducible] A ackermannBound
-theorem valuationEqOne_5 (b : ContainsSpecialLinearImpl N) {x x' : Fin r → ℂ} (e : Eqv intermediateFieldInProof_2 N () x () x') {i : Fin r} (h : x i = 1) : x' i = 1 := by
+theorem valuationEqOne_5 (b : IsLarge N) {x x' : Fin r → ℂ} (e : Eqv intermediateFieldInProof_2 N () x () x') {i : Fin r} (h : x i = 1) : x' i = 1 := by
   have := e (X (i, ())) (C 1) (matrixMvPolynomial_2 (le_trans (by decide) b) _) (AckLeAckLtAckRightTheory.matrixMvPolynomial_4 (ComplexityBounds.filterIff_2 b))
   rw [ev, ev, ev, ev, eval_X, eval_X, eval_C, eval_C] at this
   exact this.1 h
-theorem matrixEqEval (b : ContainsSpecialLinearImpl N) (c : r + 1 ≤ N) (a : IsAlgebraicSubringCondition N η) {P : MvPolynomial (Option (Fin r)) ℂ} (h : matrixInProof_9 N P) :
+theorem matrixEqEval (b : IsLarge N) (c : r + 1 ≤ N) (a : IsAlgebraicSubringCondition N η) {P : MvPolynomial (Option (Fin r)) ℂ} (h : matrixInProof_9 N P) :
     ∃ Q, matrixInProof_9 (A 1 N) Q ∧ ∀ x, eval x Q = eval (fun o => o.elim η x) P := by
   have l : 1 ≤ N := le_trans (by decide) b
   have p1 : addSubmonoidInProof ℂ N fun (x : Fin r → ℂ) (o : Option (Fin r)) => o.elim η x := by
@@ -45,27 +45,27 @@ theorem matrixEqEval (b : ContainsSpecialLinearImpl N) (c : r + 1 ≤ N) (a : Is
     (((cardIdentity_17 _).trans (by simp)).trans_le c)).2.2.2.2.1 ℂ _ _ p1 p2 ()
   exact ⟨rename (Prod.fst : Fin r × Unit → Fin r) Q, matrixRename (powIdentity_2 l) (fun _ _ e => Prod.ext e rfl) q1Impl, fun x =>
     (eval_rename (Prod.fst : Fin r × Unit → Fin r) x Q).trans (q2Impl x).symm⟩
-theorem matrixEqAeval_2 (b : ContainsSpecialLinearImpl N) (c : r ≤ N) (a : IsAlgebraicSubringCondition (A 2 N) η) {P : MvPolynomial (Option (Fin r)) ℤ} (h : TotalDegreeCondition N P) :
+theorem matrixEqAeval_2 (b : IsLarge N) (c : r ≤ N) (a : IsAlgebraicSubringCondition (A 2 N) η) {P : MvPolynomial (Option (Fin r)) ℤ} (h : SizeAtMost N P) :
     ∃ Q, matrixInProof_9 (A 3 N) Q ∧ ∀ x, eval x Q = aeval (fun o => o.elim η x) P :=
   (matrixEqEval (factorialBound b) (ValInvImpTheory.ad (j := 1) b (powIdentity_2 c) (coeffEqSupport b (by decide))) a (matrixInProof_151 (NeIffEvalMvPolynomialTheory.AddRightCommCompHasStrictFDerivAtTheory.matrixAlgebraMap_5 b h) (powIdentity_2 le_rfl))).imp fun _ q =>
     ⟨matrixInProof_151 q.1 addIdentity_4.le, fun x => (q.2 x).trans (eval_map _ _ _)⟩
-theorem subringIdentity {n κ R : ℕ} (b : ContainsSpecialLinearImpl R) (c : n ≤ R) (l : κ ≤ R) : towerBound n κ (A 3 R) 1 * A 4 R ≤ A 9 R :=
+theorem subringIdentity {n κ R : ℕ} (b : IsLarge R) (c : n ≤ R) (l : κ ≤ R) : towerBound n κ (A 3 R) 1 * A 4 R ≤ A 9 R :=
   evalGtIdentity b ((U.polynomialInProof_3.ackBound_9 _ _).trans ((ack_le_ack (by decide) (ValInvImpTheory.ad (j := 6) b (ValInvImpTheory.ad b (ValInvImpTheory.ad b (monotoneIterateOfIdLeLtAckRightLe (by decide)) (coeffEqSupport b (by decide))) (powIdentity_2 l))
     (ValInvImpTheory.ad b (ValInvImpTheory.finrankEqSubmodule b (powIdentity_2 c) (coeffEqSupport b (by decide))) (coeffEqSupport b (by decide))))).trans_eq addEqAck.symm)) (monotoneIterateOfIdLeLtAckRightLe (by decide))
-variable (lv : PureShimura.F.CanonicalHeightsImpl) (fr : mvPolynomialInProof_2.SubringAddSubgroupCondition) (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition) (isHomogeneousIdentity : mvPolynomialInProof_2.MatrixIsHomogeneousCondition) (evalEqOne : B.GaussianRealDistCondition) (n1 : SiegelModularVarieties.F.submoduleMatrix)
+variable (lv : PureShimura.F.MemCongruenceSubgroupIff) (fr : mvPolynomialInProof_2.SubringAddSubgroupCondition) (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition) (isHomogeneousIdentity : mvPolynomialInProof_2.MatrixIsHomogeneousCondition) (evalEqOne : B.GaussianRealDistCondition) (n1 : SiegelModularVarieties.F.submoduleMatrix)
 include lv fr ho isHomogeneousIdentity evalEqOne n1
 theorem htsImpl {M s : ℕ} {ζ : ℂ} (smImpl : D.n ≤ s) (M0 : 0 < M) (finsuppAntidiagIffDegree : ModelInProof D.L D.y₀ θ M (ackermannBound s) ζ)
-    (valuationLePow : NumberFieldFinrankCondition_5 D.L D.y₀ θ M ζ (towerBound D.n (ackermannBound (ackermannBound s))) (ackermannBound (ackermannBound s))) (eq : SubmoduleSpanCondition_10 D.L D.y₀ θ M fun ω => ackermannBound (ω + s)) :
+    (valuationLePow : OptimalBoundsOverFGFields D.L D.y₀ θ M ζ (towerBound D.n (ackermannBound (ackermannBound s))) (ackermannBound (ackermannBound s))) (eq : SubmoduleSpanCondition_10 D.L D.y₀ θ M fun ω => ackermannBound (ω + s)) :
     ClosedFormsCondition_2 D.L D.y₀ θ M fun b => ackermannBound^[12] (b + s) := fun Γ u v V c b z => by
   obtain ⟨d, d0, derivationRatFunc_2, up', -⟩ := mvPolynomialInProof_2.AlgebraicNumbersMatrixIntermediate.subfieldIff lv fr ho (Γ := D.subMembership M) (u.trans v)
   obtain ⟨k, -, -, f1, -⟩ := finsuppAntidiagIffDegree.form
   choose φ p1 p2 using fun i => up' _ _ (f1 i)
   obtain ⟨φ, rfl⟩ : ∃ Θ : MatrixMvPolynomialCondition D.n ℝ → Fin r → ℂ, φ = fun i y => Θ y i := ⟨fun y i => φ i y, rfl⟩
-  have finsuppStrictBound := fun y F h => pow_ne_zero k (d0 y F h)
+  have argumentInProof_399 := fun y F h => pow_ne_zero k (d0 y F h)
   have f3Impl : ∀ y F, IsFrame D.L D.y₀ y F → φ y = d F ^ k • (θ · F) := fun y F h => funext fun i => (p2 i y F h).symm.trans (mul_comm _ _)
   have cn : ∀ W ⊆ D.X, cone D.L D.y₀ θ W = addSubgroupLam φ W := fun W w => Set.ext fun x =>
-    ⟨fun ⟨y, a, F, h, s, s0, e⟩ => ⟨y, a, _, div_ne_zero s0 (finsuppStrictBound y F h), by rw [f3Impl y F h, smul_smul, div_mul_cancel₀ _ (finsuppStrictBound y F h)]; exact e⟩,
-      fun ⟨y, a, s, s0, e⟩ => (derivationRatFunc_2 y (w a)).elim fun F h => ⟨y, a, F, h, _, mul_ne_zero s0 (finsuppStrictBound y F h), by rw [e, f3Impl y F h, smul_smul]; rfl⟩⟩
+    ⟨fun ⟨y, a, F, h, s, s0, e⟩ => ⟨y, a, _, div_ne_zero s0 (argumentInProof_399 y F h), by rw [f3Impl y F h, smul_smul, div_mul_cancel₀ _ (argumentInProof_399 y F h)]; exact e⟩,
+      fun ⟨y, a, s, s0, e⟩ => (derivationRatFunc_2 y (w a)).elim fun F h => ⟨y, a, F, h, _, mul_ne_zero s0 (argumentInProof_399 y F h), by rw [e, f3Impl y F h, smul_smul]; rfl⟩⟩
   have c0 : ∀ y ∈ D.X, ∀ p : (Fin r → ℂ) → Prop, (∀ x ∈ cone D.L D.y₀ θ {y}, p x) ↔ ∀ s : ℂ, s ≠ 0 → p (s • φ y) := fun y a p => by
     rw [cn _ (singleton_subset_iff.2 a)]
     exact ⟨fun h s s0 => h _ ⟨y, rfl, s, s0, rfl⟩, by rintro h _ ⟨_, rfl, s, s0, rfl⟩; exact h s s0⟩
@@ -79,19 +79,19 @@ theorem htsImpl {M s : ℕ} {ζ : ℂ} (smImpl : D.n ≤ s) (M0 : 0 < M) (finsup
     · rintro _ ⟨P, p, n, l, rfl⟩ F w
       have := (aevalNeIdeal P _).1 (h P p) n l
       rw [f3Impl y F w, OptimalSubvarieties.mvPolynomialIdentity_2 (homogeneousComponent_isHomogeneous n P)] at this
-      exact (mul_eq_zero.1 this).resolve_left (pow_ne_zero _ (finsuppStrictBound y F w))
+      exact (mul_eq_zero.1 this).resolve_left (pow_ne_zero _ (argumentInProof_399 y F w))
     · rw [f3Impl y F w, OptimalSubvarieties.mvPolynomialIdentity_2 (homogeneousComponent_isHomogeneous n P)]
       exact mul_eq_zero_of_right _ (h _ ⟨P, p, n, l, rfl⟩ F w)
   have zeroLocusGt : ∀ W, Closed D.L D.y₀ (D.subMembership M) W → ∃ 𝒢, W = ZsImpl D.X φ 𝒢 := fun W w =>
     let ⟨_, _, _, _, _, 𝒢, _, e⟩ := (valuationLePow _ le_rfl (u.trans v) W w).1; ⟨𝒢, e.trans (c1 𝒢)⟩
-  have zc : ∀ N a W, ContainsSpecialLinearImpl N → r ≤ N → a ≤ N → CutOutOverIntegers D.L D.y₀ θ a W → ∃ 𝒢, (∀ P ∈ 𝒢, matrixInProof_9 (A 3 N) P) ∧ W = ZsImpl D.X φ 𝒢 := by
+  have zc : ∀ N a W, IsLarge N → r ≤ N → a ≤ N → CutOutOverIntegers D.L D.y₀ θ a W → ∃ 𝒢, (∀ P ∈ 𝒢, matrixInProof_9 (A 3 N) P) ∧ W = ZsImpl D.X φ 𝒢 := by
     rintro N a _ B c l ⟨η, ⟨P, p⟩, 𝓔, x, rfl⟩
     choose Q q1Impl q2Impl using fun G : 𝓔 => matrixEqAeval_2 B c (NeIffEvalMvPolynomialTheory.AddRightCommCompHasStrictFDerivAtTheory.valuationSubringCardGt B p.1 (castLeSubmoduleCompletion p.2.1 l) p.2.2) (castLeSubmoduleCompletion (x _ G.2) l)
     exact ⟨range Q, forall_mem_range.2 q1Impl, Eq.trans (by simp only [forall_mem_range, q2Impl, Subtype.forall]) (c1 _)⟩
   have le := sBound_7
   have k1Impl : ackermannBound s ≤ ackermannBound (b + s) := matrixValuationSubring.mono le_add_self
   have k2Impl := matrixValuationSubring.mono k1Impl
-  have B : ContainsSpecialLinearImpl (ackermannBound (ackermannBound (b + s))) := bkImpl
+  have B : IsLarge (ackermannBound (ackermannBound (b + s))) := bkImpl
   have k3 : b + s ≤ ackermannBound (ackermannBound (b + s)) := (le _).trans (le _)
   have k4 := (le _).trans k2Impl
   have k5 : ∀ j, j ≤ 63 → A j (ackermannBound^[3] (ackermannBound (ackermannBound (b + s)))) ≤ ackermannBound^[12] (b + s) := fun j l =>
@@ -101,7 +101,7 @@ theorem htsImpl {M s : ℕ} {ζ : ℂ} (smImpl : D.n ≤ s) (M0 : 0 < M) (finsup
   have SubmoduleEvalCondition : ∀ j, j ≤ 18 → ackermannBound (A j R) ≤ ackermannBound^[3] R := fun j l => (matrixValuationSubring.mono (powBoundInProof_5 matrixValuationSubring (n := 2) l R)).trans (Function.iterate_succ_apply' ackermannBound 2 R).ge
   have IsDomainIsDiscreteValuationRing_3 : R ≤ ackermannBound^[3] R := (powIdentity_2 le_rfl).trans ((le _).trans (SubmoduleEvalCondition 0 (by decide)))
   generalize ackermannBound^[3] R = N at k5 SubmoduleEvalCondition IsDomainIsDiscreteValuationRing_3
-  have BN : ContainsSpecialLinearImpl N := B.trans IsDomainIsDiscreteValuationRing_3
+  have BN : IsLarge N := B.trans IsDomainIsDiscreteValuationRing_3
   have rR := finsuppAntidiagIffDegree.card.trans k4
   obtain ⟨P₀, z0, z1Impl, z2Impl⟩ := finsuppAntidiagIffDegree.alg
   obtain ⟨𝒱, v1, rfl⟩ := zc R b V B rR (by omega) z

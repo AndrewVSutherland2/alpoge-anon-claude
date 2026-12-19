@@ -38,13 +38,13 @@ theorem charZeroCharZeroOfInjectiveAlgebra_26 (h : CoordBlowupChartRingProjectiv
   replace hU : ∀ j ∈ A.J, ∀ b, X.CommGroupTopologicalSpaceOpenData (U (j, ⟨j, .inr b⟩)) ((A.Δ j).ring (natDegreeLtDerivative A.ρ j) b) := fun j hj b =>
     coordIdentity_19 A hj b ▸ hU _ (coordNeZero A hj b)
   choose W hW using degBoundInProof_8 X
-  have evalEqFderiv (y : X.X) : ∃ j ∈ A.J, ∃ b, (A.Δ j).ring (natDegreeLtDerivative A.ρ j) b ≤ (W y).toSubring := by
+  have argumentInProof_463 (y : X.X) : ∃ j ∈ A.J, ∃ b, (A.Δ j).ring (natDegreeLtDerivative A.ρ j) b ≤ (W y).toSubring := by
     obtain ⟨j, hj, le⟩ := A.cover ((W y).comap (algebraMap K L)) fun q => by
       rw [ValuationSubring.mem_comap, map_ratCast]
       exact (hW y).1 (algebraMapMembership_2 X y q)
     exact ⟨j, hj, genLeDetLog (A.good j hj) _ le⟩
   obtain ⟨π, hπ, compat⟩ := ((h.projective K).2 T).2 L (algebraMap K L) X fun y => by
-    obtain ⟨j, hj, b, le⟩ := evalEqFderiv y
+    obtain ⟨j, hj, b, le⟩ := argumentInProof_463 y
     refine ⟨_, _, hV j hj, ?_⟩
     rintro _ ⟨a, ha, rfl⟩
     exact ((hU j hj b).2.2.2 y).1 ((hW y).zModIff (hU j hj b) le) (algebraMapMemGen ha)
@@ -62,7 +62,7 @@ theorem charZeroCharZeroOfInjectiveAlgebra_26 (h : CoordBlowupChartRingProjectiv
   · obtain ⟨W', hW'⟩ := degBoundInProof_8 T t
     obtain ⟨j, hj, le⟩ := A.cover W' fun q => hW'.1 (algebraMapMembership_2 T t q)
     exact ⟨j, hj, hW'.zModIff (hV j hj) le⟩
-  · obtain ⟨j, hj, b, le⟩ := evalEqFderiv y
+  · obtain ⟨j, hj, b, le⟩ := argumentInProof_463 y
     obtain ⟨c, hc, le'⟩ := boxIdentity_2 (A.good j hj) _ le
     obtain ⟨O, hO, hO'⟩ := ((h.projective L).2 X).1 _ _ (hU j hj b) _ (chartMemMem (A.good j hj) hc)
       ((A.good j hj).chartImpl b c hc).2.1.ne

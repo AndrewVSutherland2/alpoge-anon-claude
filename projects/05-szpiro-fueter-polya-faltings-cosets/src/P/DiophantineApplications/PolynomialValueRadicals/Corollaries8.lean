@@ -28,7 +28,7 @@ private theorem mvPolynomialEqSupport (p : ℚ[X]) :
     nonZeroDivisors.ne_zero hb, ?_⟩
   rw [← algebraMap_int_eq, h, ← Int.cast_smul_eq_zsmul ℚ, smul_eq_C_mul]
 
-theorem cNePolynomial_2 {f g : ℚ[X]} {e H : ℕ} (rEqZero : f ≠ 0) (hf : PolynomialCondition_2 f e H) (hgf : g ∣ f) :
+theorem cNePolynomial_2 {f g : ℚ[X]} {e H : ℕ} (argumentInProof_438 : f ≠ 0) (hf : PolynomialCondition_2 f e H) (hgf : g ∣ f) :
     ∃ c : ℚ, c ≠ 0 ∧ NatDegreeCoeffCondition_2 (Polynomial.C c * g) e (corollariesInProof_176 e H) := by
   obtain ⟨m, hm0, -, hMinpolyIdentity_6, hmcImpl⟩ := hf
   have hm : (m : ℚ) ≠ 0 := by exact_mod_cast hm0.ne'
@@ -49,10 +49,10 @@ theorem cNePolynomial_2 {f g : ℚ[X]} {e H : ℕ} (rEqZero : f ≠ 0) (hf : Pol
   have hF0 : F ≠ 0 := by
     rintro rfl
     rw [Polynomial.map_zero, eq_comm, mul_eq_zero, C_eq_zero] at hF
-    exact hF.elim hm rEqZero
+    exact hF.elim hm argumentInProof_438
   have hg0 : g ≠ 0 := by
     rintro rfl
-    exact rEqZero (zero_dvd_iff.1 hgf)
+    exact argumentInProof_438 (zero_dvd_iff.1 hgf)
   obtain ⟨P, b, hb, hP⟩ := mvPolynomialEqSupport g
   have hP0 : P ≠ 0 := by
     rintro rfl
@@ -73,7 +73,7 @@ theorem cNePolynomial_2 {f g : ℚ[X]} {e H : ℕ} (rEqZero : f ≠ 0) (hf : Pol
   obtain ⟨B, hB⟩ := (IsPrimitive.Int.dvd_iff_map_cast_dvd_map_cast A F (isPrimitive_primPart P)).mpr hdvd
   refine ⟨c, hc, show _ ∧ _ from ⟨?_, fun i => ⟨A.coeff i, ?_, ?_⟩⟩⟩
   · rw [natDegree_C_mul hc]
-    exact (natDegree_le_of_dvd hgf rEqZero).trans hfe
+    exact (natDegree_le_of_dvd hgf argumentInProof_438).trans hfe
   · exact coeffLePow_2 hF0 hB.symm coreInProof_96 hFc i
   · rw [← hasCompactSupportInProof_5, coeff_map, eq_intCast]
 

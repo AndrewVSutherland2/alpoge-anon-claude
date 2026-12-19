@@ -1,7 +1,7 @@
 module
 public import P.ResidueBoxFamilies.FamilyOperations.Restrict
 public import P.ResidueBoxFamilies.UniformVariables.ActMemRange
-public import P.ResidueBoxFamilies.RationalPointProperty.ZModGtRestrict
+public import P.ResidueBoxFamilies.RationalPointProperty.DistLeAddComap
 public import P.ResidueBoxFamilies.UniformVariables.ActGt
 public import P.ResidueBoxFamilies.UniformVariables.FamGtCard2
 
@@ -10,7 +10,7 @@ public import P.ResidueBoxFamilies.UniformVariables.FamGtCard2
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.FullImpl.CardFiberEqOfMemRangeSumConstNatTheory
+namespace ArtinLSeries.CoreApproximation.CardFiberEqOfMemRangeSumConstNatTheory
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ResidueFamilyEstimates
 
 private theorem univLeMul (q p : ℕ) [NeZero q] [NeZero p] :
@@ -201,8 +201,8 @@ theorem zModGtCard_2 (hT : TendstoNhdsCondition sc) (hσ : (Fintype.card σ : �
     [NeZero q₀] [NeZero Q'] [NeZero q'] (hQ' : (q' : ℝ) * sc.T ^ 10 ≤ Q')
     (hLogLePow_26 : Real.log q₀ ≤ sc.T ^ (1 / 1000 : ℝ)) {a : σ → ℕ → ℝ → ℝ≥0} (J : ∀ α, w.AtTopMeasureCondition sc q₀ (a α))
     (c : ℝ≥0) {η : FamImpl w (σ → ZMod Q')} {y : FamImpl w (σ → ZMod q')} {α₁ β₁ : ℝ}
-    (h₁ : Le zMod_2 (FamImpl.smul c (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)) η α₁) (h₂ : Le zMod_2 η y β₁) :
-    Le zMod_2 (FamImpl.smul c (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)) y
+    (h₁ : Le zMod_2 (FamImpl.smul c (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)) η α₁) (h₂ : Le zMod_2 η y β₁) :
+    Le zMod_2 (FamImpl.smul c (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)) y
       (2 * α₁ + 2 * β₁ + 2 * (c * (oneInProof sc 1 * √(Fintype.card σ)))) := by
   have hcoordEach_2 : (10 : ℝ) ^ 4 ≤ sc.T := le_trans (pow_le_pow_right₀ (by norm_num) (by norm_num)) hT.1
   have hT0Impl : 0 < sc.T := lt_of_lt_of_le (by norm_num) hcoordEach_2
@@ -257,4 +257,4 @@ theorem zModGtCard_2 (hT : TendstoNhdsCondition sc) (hσ : (Fintype.card σ : �
   have hc0 : (0 : ℝ) ≤ c := c.2
   nlinarith [mul_le_mul_of_nonneg_left hk hc0]
 
-end ArtinLSeries.FullImpl.CardFiberEqOfMemRangeSumConstNatTheory
+end ArtinLSeries.CoreApproximation.CardFiberEqOfMemRangeSumConstNatTheory

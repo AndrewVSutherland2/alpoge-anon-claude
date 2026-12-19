@@ -95,7 +95,7 @@ private theorem wSubsetK {X : Type*} [TopologicalSpace X] {W K : Set X}
   exact hyS
 
 private theorem zeroLocusInclusion (g M : ℕ) :
-    matrixSiegel g M ⊆ zeroLocus ℂ (idealMvPolynomial_10 g M) :=
+    universalThetaCone g M ⊆ zeroLocus ℂ (idealMvPolynomial_10 g M) :=
   fun _ hx _ hp => hp _ hx
 
 private theorem evalEqZero_51 {g M : ℕ} {T : Finset (CharZeroDerivationRankGermData g M)}
@@ -154,7 +154,7 @@ private theorem singleIdentity_104 {g : ℕ} (L : (Fin g → ℂ) →L[ℂ] ℂ)
   rw [show (Pi.single j (u j) : Fin g → ℂ) = u j • Pi.single j 1 by
     ext q; by_cases hq : q = j <;> simp [hq], map_smul, smul_eq_mul]
 
-private theorem zeroLocusSubsetMatrixSiegel {g M d : ℕ} (hsmImpl : MatrixSiegelCondition_5)
+private theorem exists_nhds_zeroLocus_inter_subset_universalThetaCone {g M d : ℕ} (hsmImpl : MatrixSiegelCondition_5)
     (hsmF : MatrixSiegelCondition_6) (zeroLocusInProof : IdealMvPolynomialCondition_15)
     {h : MvPolynomial (CharZeroDerivationRankGermData g M ⊕ CharZeroDerivationRankGermData g M) ℂ}
     {𝒢 : CoordMvPolynomialSepEqnData (CharZeroDerivationRankGermData g M ⊕ CharZeroDerivationRankGermData g M) d}
@@ -166,9 +166,9 @@ private theorem zeroLocusSubsetMatrixSiegel {g M d : ℕ} (hsmImpl : MatrixSiege
     (hjacImpl : ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ → ∃ f : Frame g M, genFinsuppMembership M τ f ≠ 0)
     (matrixInProof_973 : ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ → ∀ z : Fin g → ℂ,
       ∃ I : Option (Fin g) → CharZeroDerivationRankGermData g M, matrixElim M τ z I ≠ 0)
-    {x : CharZeroDerivationRankGermData g M ⊕ CharZeroDerivationRankGermData g M → ℂ} (hxK : x ∈ matrixSiegel g M)
+    {x : CharZeroDerivationRankGermData g M ⊕ CharZeroDerivationRankGermData g M → ℂ} (hxK : x ∈ universalThetaCone g M)
     (hxD : eval (𝒢.imLmEqReLm x) 𝒢.metricStrictBound ≠ 0) :
-    ∃ O ∈ nhds x, zeroLocus ℂ (idealMvPolynomial_10 g M) ∩ O ⊆ matrixSiegel g M := by
+    ∃ O ∈ nhds x, zeroLocus ℂ (idealMvPolynomial_10 g M) ∩ O ⊆ universalThetaCone g M := by
   obtain ⟨τ, hτ, z₁, s, r, rfl⟩ := hxK
   have hxZImpl := zeroLocusInclusion g M ⟨τ, hτ, z₁, s, r, rfl⟩
   have hxh := (h𝒢.2.2.2.2.2.2.1 _ hxZImpl hxD).1
@@ -340,10 +340,10 @@ theorem hprimeHdense : ThetaEmbeddingBounds.ArithmeticAbelianHeightsCondition_19
     apply hy
     rw [heval, show y (Sum.inr c₀) = 0 from congrFun h0 c₀, mul_zero]
   have hAlgebraMapNeNeEq : zeroLocus ℂ (idealMvPolynomial_10 g M) ∩ {y | eval (𝒢.imLmEqReLm y) 𝒢.metricStrictBound ≠ 0} ⊆
-      matrixSiegel g M := by
+      universalThetaCone g M := by
     refine wSubsetK (isPreconnectedDistinct hmcImpl h𝒢) ?_ ?_ ?_
     · rintro y ⟨⟨-, hyDImpl⟩, hIsIntegralIdentity⟩
-      obtain ⟨O, hO, hOSubsetK⟩ := zeroLocusSubsetMatrixSiegel hsmImpl hsmF zeroLocusInProof h𝒢 (dLeAdd htrImpl h𝒢)
+      obtain ⟨O, hO, hOSubsetK⟩ := exists_nhds_zeroLocus_inter_subset_universalThetaCone hsmImpl hsmF zeroLocusInProof h𝒢 (dLeAdd htrImpl h𝒢)
         hOneBound_24 hOneBound_31 hZeroLocus_2 hprimeHdense_2 hIsIntegralIdentity hyDImpl
       exact ⟨O, hO, fun z hz => hOSubsetK ⟨hz.1.1, hz.2⟩⟩
     · rintro y ⟨⟨hyZ, hyDImpl⟩, hSubfieldIdentity_2⟩

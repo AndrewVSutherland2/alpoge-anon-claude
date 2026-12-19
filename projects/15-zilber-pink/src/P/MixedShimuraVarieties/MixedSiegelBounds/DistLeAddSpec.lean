@@ -11,9 +11,9 @@ open MvPolynomial
 section
 variable (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame)
 include G l
-theorem arithmeticActionMembership {γ : submoduleAddSubmonoid (g + r)} (h : baseVarInProof γ) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) : arithmeticActionImpl γ.1 T ∈ detEqUniv g r := by
+theorem arithmeticActionMembership {γ : submoduleAddSubmonoid (g + r)} (h : baseVarInProof γ) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) : arithmeticActionImpl γ.1 T ∈ upperLeftSiegelDomain g r := by
   rw [(G.f.coeffX (g + r)).1]; exact ((l.extInProof_9 g r T hT).2.2.2 _ ((l.extInProof_10 g r).2.2.1 γ h).1).1
-theorem arithmeticActionIdentity {γ δ : submoduleAddSubmonoid (g + r)} (h : baseVarInProof γ) (h' : baseVarInProof δ) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) :
+theorem arithmeticActionIdentity {γ δ : submoduleAddSubmonoid (g + r)} (h : baseVarInProof γ) (h' : baseVarInProof δ) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) :
     arithmeticActionImpl (δ * γ).1 T = arithmeticActionImpl δ.1 (arithmeticActionImpl γ.1 T) := by
   simp only [(G.f.coeffX (g + r)).1, mulIdentity_12]
   exact ((l.extInProof_9 g r T hT).2.2.2 _ ((l.extInProof_10 g r).2.2.1 γ h).1).2.2 _ ((l.extInProof_10 g r).2.2.1 δ h').1
@@ -29,23 +29,23 @@ omit G in
 theorem baseVarInProof_2 {M : ℕ} {γ : submoduleAddSubmonoid (g + r)} (h : γ ∈ subgroupInProof_5 g r M) : baseVarInProof γ :=
   let ⟨P, hP⟩ := (l.extInProof_10 g r).2.1
   (hP _).1 ((Subgroup.closure_le P).2 (fun _ a => (hP _).2 a.1) h)
-theorem arithmeticActionIdentity_2 {γ : submoduleAddSubmonoid (g + r)} (h : baseVarInProof γ) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) : arithmeticActionImpl γ⁻¹.1 (arithmeticActionImpl γ.1 T) = T := by
+theorem arithmeticActionIdentity_2 {γ : submoduleAddSubmonoid (g + r)} (h : baseVarInProof γ) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) : arithmeticActionImpl γ⁻¹.1 (arithmeticActionImpl γ.1 T) = T := by
   rw [← arithmeticActionIdentity G l h (baseVarInProof_3 l h) hT, inv_mul_cancel, arithmeticActionEqEval]
 omit l in
 theorem existsDerivation (γ : submoduleAddSubmonoid (g + r)) (𝔩 : Lie (g + r)) : ∃ lieInProof_138, numberFieldHeight (derivationInProof γ.1) 𝔩 lieInProof_138 :=
   (G.f.coeffX_6 (g + r) _ ((G.f.coeffX (g + r)).2.1 γ).1).1 𝔩
 theorem traceDivisibility {γ : submoduleAddSubmonoid (g + r)} (h : baseVarInProof γ) {𝔩 lieInProof_138 : Lie (g + r)} (c : numberFieldHeight (derivationInProof γ.1) 𝔩 lieInProof_138) :
-    (∀ N, TotalDegreeCondition 𝔩 N → TotalDegreeCondition lieInProof_138 N) ∧ (∀ 𝔲, detNeAlgebraMap g 𝔲 ≤ 𝔩 → detNeAlgebraMap g 𝔲 ≤ lieInProof_138) ∧ ∀ T ∈ detEqUniv g r, (SubSubmoduleCondition 𝔩 T → SubSubmoduleCondition lieInProof_138 (arithmeticActionImpl γ.1 T)) ∧
+    (∀ N, TotalDegreeCondition 𝔩 N → TotalDegreeCondition lieInProof_138 N) ∧ (∀ 𝔲, detNeAlgebraMap g 𝔲 ≤ 𝔩 → detNeAlgebraMap g 𝔲 ≤ lieInProof_138) ∧ ∀ T ∈ upperLeftSiegelDomain g r, (SubSubmoduleCondition 𝔩 T → SubSubmoduleCondition lieInProof_138 (arithmeticActionImpl γ.1 T)) ∧
       (IntegralIdentityLogCondition 𝔩 T → IntegralIdentityLogCondition lieInProof_138 (arithmeticActionImpl γ.1 T)) ∧ arithmeticActionImpl γ.1 '' submoduleSubmodule 𝔩 T = submoduleSubmodule lieInProof_138 (arithmeticActionImpl γ.1 T) ∧ minpolyIdentity lieInProof_138 (arithmeticActionImpl γ.1 T) = minpolyIdentity 𝔩 T := by
   obtain ⟨-, a, -, b⟩ := l.extInProof_20 g r _ ((l.extInProof_10 g r).2.2.1 γ h).1
   have e : arithmeticActionImpl γ.1 = castToBlocks (derivationInProof γ.1) := funext ((G.f.coeffX (g + r)).1 γ.1)
   rw [e]
   exact ⟨(b _ _ c).1 γ rfl, fun 𝔲 hu A hA => (derivationInProof_5 γ c A).2 (hu ((derivationInProof_5 γ (a 𝔲) A).1 hA)), (b _ _ c).2.2⟩
-theorem derivationLie {γ : submoduleAddSubmonoid (g + r)} (h : baseVarInProof γ) (𝔲 : Sub r) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) :
+theorem derivationLie {γ : submoduleAddSubmonoid (g + r)} (h : baseVarInProof γ) (𝔲 : Sub r) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) :
     numberFieldHeight (derivationInProof γ.1) (lieInProof_2 𝔲 T) (lieInProof_2 𝔲 (arithmeticActionImpl γ.1 T)) := by
   rw [(G.f.coeffX (g + r)).1]; exact (l.extInProof_20 g r _ ((l.extInProof_10 g r).2.2.1 γ h).1).2.2.1 𝔲 T hT
 theorem distLeAdd.coeffMembershipIdentity_2 {M : ℕ} {𝔲 : Sub r} (D : distLeAdd g r M 𝔲) {γ : submoduleAddSubmonoid (g + r)} (h : γ ∈ subgroupInProof_5 g r M) {T : Pt (g + r)}
-    (hT : T ∈ detEqUniv g r) : IdealIndRenameBindData (D.θ T) (D.θ (arithmeticActionImpl γ.1 T)) :=
+    (hT : T ∈ upperLeftSiegelDomain g r) : IdealIndRenameBindData (D.θ T) (D.θ (arithmeticActionImpl γ.1 T)) :=
   (D.sep T hT _ (arithmeticActionMembership G l (baseVarInProof_2 l h) hT)).2 ⟨γ, h, T, yMemSubmoduleSubmodule _ hT, rfl⟩
 omit G in
 theorem IntegralIdentityLogCondition.inlEqMvPolynomial {𝔥 : Lie (g + r)} {T : Pt (g + r)} (h : IntegralIdentityLogCondition 𝔥 T) : SubSubmoduleCondition 𝔥 T := (((l.extInProof_3 g r).2.2 T h.1).2.2.1 𝔥 h).1
@@ -62,14 +62,14 @@ omit G in
 theorem minpolyIdentityBound_3 {𝔩 𝔨 : Lie (g + r)} {T : Pt (g + r)} (h : SubSubmoduleCondition 𝔩 T) (h' : SubSubmoduleCondition 𝔨 T) (s : submoduleSubmodule 𝔩 T ⊆ submoduleSubmodule 𝔨 T) :
     minpolyIdentity 𝔩 T ≤ minpolyIdentity (𝔩 ⊓ 𝔨) T := ((l.extInProof_12 g r 𝔩 T h).2.2.2.1 𝔨 h').2.2.2.1.1 s
 
-theorem algebraMapIffIntegralClosure {M : ℕ} {c : ℝ} {𝒯 : Finset (Finset (toLexInProof g M))} (hg : ValuationCondition g M c 𝒯) (submoduleInProof_8 : OffMonoBaseVarTData g r M 𝒯)
+theorem algebraMapIffIntegralClosure {M : ℕ} {c : ℝ} {𝒯 : Finset (Finset (toLexInProof g M))} (hg : ValuationCondition g M c 𝒯) (argumentInProof_510 : OffMonoBaseVarTData g r M 𝒯)
     {𝔮 : Lie (g + r)} {T₀ : Pt (g + r)} (h₀ : IntegralIdentityLogCondition 𝔮 T₀) (N : ℕ) : ∃ 𝒩 : Set (Lie (g + r)), 𝒩.Finite ∧
     ∀ p ∈ fixedFieldMemIcc (subgroupInProof_5 g r M) (submoduleSubmodule 𝔮 T₀), ∀ 𝔫, SubSubmoduleCondition 𝔫 p → TotalDegreeCondition 𝔫 N → ∃ hAckBound_7 ∈ 𝒩, ∃ γ ∈ subgroupInProof_5 g r M, IntegralIdentityLogCondition 𝔮 (arithmeticActionImpl γ.1 p) ∧
       SubSubmoduleCondition hAckBound_7 (arithmeticActionImpl γ.1 p) ∧ submoduleSubmodule hAckBound_7 (arithmeticActionImpl γ.1 p) = arithmeticActionImpl γ.1 '' submoduleSubmodule 𝔫 p ∧ ∀ 𝔲, detNeAlgebraMap g 𝔲 ≤ 𝔫 → detNeAlgebraMap g 𝔲 ≤ hAckBound_7 := by
   classical
   obtain ⟨N₀, hN₀⟩ := (l.conjInProof_2 g r).1 𝔮
   obtain ⟨𝒩, hf, hN⟩ := (l.conjInProof_2 g r).2.1 c (max N N₀) hg.red.1
-  obtain ⟨S, hS⟩ := submoduleInProof_8.fin
+  obtain ⟨S, hS⟩ := argumentInProof_510.fin
   choose cjImpl hcj using existsDerivation (g := g) (r := r) G
   let dl : Lie (g + r) × submoduleAddSubmonoid (g + r) → submoduleAddSubmonoid (g + r) := fun x =>
     if h : ∃ δ, baseVarInProof δ ∧ x.2⁻¹ * δ ∈ subgroupInProof_5 g r M ∧ numberFieldHeight (derivationInProof δ.1) 𝔮 x.1 then h.choose else 1
@@ -109,7 +109,7 @@ end
 
 namespace distLeAdd
 variable {M : ℕ} {𝔲 : Sub r} (D : distLeAdd g r M 𝔲) {K : Subfield ℂ} {𝒰 : Ultrafilter ℕ} {p a : ℕ → Pt (g + r)} {q q' : Pt (g + r)}
-theorem evalIffFilter {T : Pt (g + r)} (h : T ∈ detEqUniv g r) : D.θ T ≠ 0 := D.model.ne T h
+theorem evalIffFilter {T : Pt (g + r)} (h : T ∈ upperLeftSiegelDomain g r) : D.θ T ≠ 0 := D.model.ne T h
 variable {D}
 theorem subfieldInProof_3.congr (h : D.subfieldInProof_3 K 𝒰 p q) (e : ∀ᶠ m in (𝒰 : Filter ℕ), a m ∈ D.detLog K (p m) ∧ p m ∈ D.detLog K (a m)) :
     D.subfieldInProof_3 K 𝒰 a q := ⟨h.1, fun f hf => (h.2 f hf).trans
@@ -117,33 +117,33 @@ theorem subfieldInProof_3.congr (h : D.subfieldInProof_3 K 𝒰 p q) (e : ∀ᶠ
 theorem subfieldInProof_3.up (h : D.subfieldInProof_3 K 𝒰 p q) (e : ∀ᶠ m in (𝒰 : Filter ℕ), a m ∈ D.detLog K q ∧ p m ∈ D.detLog K (a m)) :
     D.subfieldInProof_3 K 𝒰 a q := ⟨h.1, fun f hf => ⟨fun x => e.mono fun _ y => y.1.2 f hf x,
   fun x => (h.2 f hf).2 ((x.and e).mono fun _ y => y.2.2.2 f hf y.1)⟩⟩
-theorem subfieldInProof_3.evalIffAeval (h : D.subfieldInProof_3 K 𝒰 p q) (hq : q' ∈ detEqUniv g r) (e : IdealIndRenameBindData (D.θ q) (D.θ q')) : D.subfieldInProof_3 K 𝒰 p q' :=
+theorem subfieldInProof_3.evalIffAeval (h : D.subfieldInProof_3 K 𝒰 p q) (hq : q' ∈ upperLeftSiegelDomain g r) (e : IdealIndRenameBindData (D.θ q) (D.θ q')) : D.subfieldInProof_3 K 𝒰 p q' :=
   ⟨hq, fun f hf => (evalIff_2 hf e).trans (h.2 f hf)⟩
 theorem subfieldInProof_3.detLogEqUniv (h : D.subfieldInProof_3 K 𝒰 p q) (h' : D.subfieldInProof_3 K 𝒰 p q') : D.detLog K q' = D.detLog K q := by
   ext t
   exact and_congr_right fun _ => forall₂_congr fun f hf => by rw [h.2 f hf, h'.2 f hf]
-theorem subfieldInProof_3.zModIff (h : D.subfieldInProof_3 K 𝒰 p q) {V : Set (Pt (g + r))} (hV : F.ClosedImpl (detEqUniv g r) (F.mvPolynomialIsHomogeneous_3 D.θ K) V)
+theorem subfieldInProof_3.zModIff (h : D.subfieldInProof_3 K 𝒰 p q) {V : Set (Pt (g + r))} (hV : F.ClosedImpl (upperLeftSiegelDomain g r) (F.mvPolynomialIsHomogeneous_3 D.θ K) V)
     (e : ∀ᶠ m in (𝒰 : Filter ℕ), p m ∈ V) : q ∈ V := by
   obtain ⟨T, hT, rfl⟩ := hV
   exact ⟨h.1, fun f hf => (h.2 f (hT hf)).2 (e.mono fun _ y => y.2 f hf)⟩
 theorem subfieldInProof_3.transitionMapImpl (h : D.subfieldInProof_3 K 𝒰 p q) {E : Subfield ℂ} (hE : E ≤ K) : D.subfieldInProof_3 E 𝒰 p q :=
   ⟨h.1, fun f hf => h.2 f (closedClosedSubset _ hE hf)⟩
-abbrev Spec (D : distLeAdd g r M 𝔲) : Prop := F.Spec (detEqUniv g r) D.θ D.subMembershipSubalgebra D.aevalIdentity_2 D.EncArrTopEncData (ex (1 / (2 * M ^ 2)))
-abbrev zilberPinkConjectureEqToL (D : distLeAdd g r M 𝔲) (W : Set (Pt (g + r))) : ℕ := F.dim (detEqUniv g r) D.isHomogeneousIdentity W
+abbrev Spec (D : distLeAdd g r M 𝔲) : Prop := F.Spec (upperLeftSiegelDomain g r) D.θ D.subMembershipSubalgebra D.aevalIdentity_2 D.EncArrTopEncData (ex (1 / (2 * M ^ 2)))
+abbrev algDim (D : distLeAdd g r M 𝔲) (W : Set (Pt (g + r))) : ℕ := F.dim (upperLeftSiegelDomain g r) D.isHomogeneousIdentity W
 def AlgImpl (D : distLeAdd g r M 𝔲) : Prop := D.Spec ∧ ∀ 𝔥 T, IntegralIdentityLogCondition 𝔥 T → detNeAlgebraMap g 𝔲 ≤ 𝔥 →
-  F.dim (detEqUniv g r) D.isHomogeneousIdentity (fixedFieldMemIcc (subgroupInProof_5 g r M) (submoduleSubmodule 𝔥 T)) + Module.finrank ℚ 𝔲 = minpolyIdentity 𝔥 T
-theorem dimIdentity_4 (G : DomIntegralIdentityFinFaceData) (hs : D.Spec) (K : Subfield ℂ) [hK : IsAlgClosed K] {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) :
-    D.aevalIdentitySubfield (D.detLog K T) = D.zilberPinkConjectureEqToL (D.aevalIdentity_2 T) - D.zilberPinkConjectureEqToL (D.detLog K T) :=
+  F.dim (upperLeftSiegelDomain g r) D.isHomogeneousIdentity (fixedFieldMemIcc (subgroupInProof_5 g r M) (submoduleSubmodule 𝔥 T)) + Module.finrank ℚ 𝔲 = minpolyIdentity 𝔥 T
+theorem dimIdentity_4 (G : DomIntegralIdentityFinFaceData) (hs : D.Spec) (K : Subfield ℂ) [hK : IsAlgClosed K] {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) :
+    D.aevalIdentitySubfield (D.detLog K T) = D.algDim (D.aevalIdentity_2 T) - D.algDim (D.detLog K T) :=
   ((G.f.subIff_5 _ _ _ D.θ D.𝒯 _ _ _ _ D.model hs).2.1 K hK T hT).2 _ (aMemDetLog _ _ hT) subset_rfl
-theorem aevalIdentityEqMinpolyIdentity (l : submoduleFrame) (ha : D.AlgImpl) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) :
-    D.zilberPinkConjectureEqToL (D.aevalIdentity_2 T) + Module.finrank ℚ 𝔲 = minpolyIdentity (lieInProof_2 𝔲 T) T :=
+theorem aevalIdentityEqMinpolyIdentity (l : submoduleFrame) (ha : D.AlgImpl) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) :
+    D.algDim (D.aevalIdentity_2 T) + Module.finrank ℚ 𝔲 = minpolyIdentity (lieInProof_2 𝔲 T) T :=
   ha.2 _ T (((l.extInProof_3 g r).2.2 T hT).2.2.2.2.2 𝔲 D.symm).1 le_sup_right
-theorem noeth (G : DomIntegralIdentityFinFaceData) (D : distLeAdd g r M 𝔲) : F.EmptyClosedUnionDimData (detEqUniv g r) D.isHomogeneousIdentity := (G.f.coeffX_2 _ _ _ D.θ D.𝒯 D.model).1
-theorem submoduleMatrixNoethLe (G : DomIntegralIdentityFinFaceData) (D : distLeAdd g r M 𝔲) {W W' : Set (Pt (g + r))} (h : W ⊆ W') : D.zilberPinkConjectureEqToL W ≤ D.zilberPinkConjectureEqToL W' :=
+theorem noeth (G : DomIntegralIdentityFinFaceData) (D : distLeAdd g r M 𝔲) : F.EmptyClosedUnionDimData (upperLeftSiegelDomain g r) D.isHomogeneousIdentity := (G.f.coeffX_2 _ _ _ D.θ D.𝒯 D.model).1
+theorem submoduleMatrixNoethLe (G : DomIntegralIdentityFinFaceData) (D : distLeAdd g r M 𝔲) {W W' : Set (Pt (g + r))} (h : W ⊆ W') : D.algDim W ≤ D.algDim W' :=
   (G.f.submoduleMatrix_13 _ _ _ (D.noeth G)).2.2.2.1 W W' h
 theorem closedAlgebraicNumbers (G : DomIntegralIdentityFinFaceData) (hs : D.Spec) {S : Set (Pt (g + r))} (h : D.subMembershipSubalgebra S) :
-    F.ClosedImpl (detEqUniv g r) (F.mvPolynomialIsHomogeneous_3 D.θ F.AlgebraicNumbersImpl) S :=
-  ((G.f.subgroupInProof_21 _ _ (detEqUniv g r) D.θ).1 S (hs.sub S h).1.1).2.1 _ (hs.sub S h).2
+    F.ClosedImpl (upperLeftSiegelDomain g r) (F.mvPolynomialIsHomogeneous_3 D.θ F.AlgebraicNumbersImpl) S :=
+  ((G.f.subgroupInProof_21 _ _ (upperLeftSiegelDomain g r) D.θ).1 S (hs.sub S h).1.1).2.1 _ (hs.sub S h).2
 end distLeAdd
 
 theorem closedInclusion {A κ : Type} {X : Set A} {θ : A → κ → ℂ} (hN : F.EmptyClosedUnionDimData X (F.isHomogeneousIdentity θ)) {K : Set ℂ} {V : Set A}

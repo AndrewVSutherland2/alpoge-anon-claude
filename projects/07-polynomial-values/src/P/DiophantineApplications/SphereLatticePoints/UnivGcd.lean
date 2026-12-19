@@ -108,7 +108,7 @@ theorem hdiffNIdentity (hS : MatrixCastAddCondition) (hO : ArithmeticCondition_1
       exact xDistinct_9 hL hu hvImpl hw (by linear_combination -he) o₁ o₂ curInProof hlv valuationInProof_86
   · intro r hr s hs
     obtain ⟨hsum, hdiff⟩ := addLeMul_18 (nIdentity_60 hs) (nIdentity_60 hr)
-    refine ncardLePow_6 hL hP hε hn (x := s + r) (z := s - r) hsum hdiff _ (fun natDegreeEqEval => natDegreeEqEval.1 - r) ?_ ?_
+    refine ncardLePow_6 hL hP hε hn (x := s + r) (z := s - r) hsum hdiff _ (fun argumentInProof_493 => argumentInProof_493.1 - r) ?_ ?_
     · rintro x ⟨-, -, hx, -⟩ y ⟨-, -, hy, -⟩ hxy
       have h₁ : x.1 = y.1 := sub_left_injective hxy
       exact Prod.ext h₁ (by linear_combination hx - hy - h₁)

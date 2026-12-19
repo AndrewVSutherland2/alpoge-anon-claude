@@ -10,7 +10,7 @@ open MvPolynomial
 
 namespace N
 theorem addIffSubmoduleSubmodule_4 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) {𝔲 : Sub r} (hu : ∀ S ∈ 𝔲, S.IsSymm) : ∃ N₀, ∀ (𝔥 : Lie (g + r)) T₀ N, IntegralIdentityLogCondition 𝔥 T₀ → TotalDegreeCondition 𝔥 N →
-    ∃ lieInProof_140, TotalDegreeCondition lieInProof_140 (N + N₀) ∧ ∀ T ∈ detEqUniv g r, IntegralIdentityLogCondition lieInProof_140 T ↔ ∃ T' ∈ submoduleSubmodule (detNeAlgebraMap g 𝔲) T, IntegralIdentityLogCondition 𝔥 T' := by
+    ∃ lieInProof_140, TotalDegreeCondition lieInProof_140 (N + N₀) ∧ ∀ T ∈ upperLeftSiegelDomain g r, IntegralIdentityLogCondition lieInProof_140 T ↔ ∃ T' ∈ submoduleSubmodule (detNeAlgebraMap g 𝔲) T, IntegralIdentityLogCondition 𝔥 T' := by
   obtain ⟨a1, -, a3, -⟩ := l.extInProof_7 g r
   obtain ⟨N₀, γ₀, g0Impl, g1⟩ := (l.conjInProof_2 g r).1 (detNeAlgebraMap g 𝔲)
   have ce : ∀ γ : submoduleAddSubmonoid (g + r), baseVarInProof γ → ∀ A ∈ detNeAlgebraMap g 𝔲, derivationInProof γ.1 * A * derivationInProof γ⁻¹.1 = A := fun γ h A hA => by
@@ -76,7 +76,7 @@ theorem addIdentity_279 {g₁ r₁ : ℕ} (s : Pt (g₁ + r₁)) (T Δ : Pt (g +
   obtain ⟨i | i, rfl⟩ := (elimBoxEq g₁ r₁ g r).surjective i <;> obtain ⟨j | j, rfl⟩ := (elimBoxEq g₁ r₁ g r).surjective j <;>
     simp [boundedDegreeMembership]
 theorem addIffSubmoduleSubmodule_2 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) {𝔲 : Sub r} (hu : ∀ S ∈ 𝔲, S.IsSymm) (g₁ r₁ : ℕ) : ∃ N₀,
-    ∀ (𝔥 : Lie ((g₁ + g) + (r₁ + r))) X N, IntegralIdentityLogCondition 𝔥 X → TotalDegreeCondition 𝔥 N → ∃ lieInProof_140, TotalDegreeCondition lieInProof_140 (N + N₀) ∧ ∀ s ∈ detEqUniv g₁ r₁, ∀ T ∈ detEqUniv g r,
+    ∀ (𝔥 : Lie ((g₁ + g) + (r₁ + r))) X N, IntegralIdentityLogCondition 𝔥 X → TotalDegreeCondition 𝔥 N → ∃ lieInProof_140, TotalDegreeCondition lieInProof_140 (N + N₀) ∧ ∀ s ∈ upperLeftSiegelDomain g₁ r₁, ∀ T ∈ upperLeftSiegelDomain g r,
       IntegralIdentityLogCondition lieInProof_140 (boundedDegreeMembership s T) ↔ ∃ T' ∈ submoduleSubmodule (detNeAlgebraMap g 𝔲) T, IntegralIdentityLogCondition 𝔥 (boundedDegreeMembership s T') := by
   have hu' : ∀ S ∈ 𝔲.map (arithmeticActionIdentity_3 ℚ r₁ r), S.IsSymm := by
     rintro _ ⟨S, h, rfl⟩
@@ -85,14 +85,14 @@ theorem addIffSubmoduleSubmodule_2 (G : DomIntegralIdentityFinFaceData) (l : sub
     rw [submoduleMatrix_6, submoduleMatrix_6, Submodule.map_span, Submodule.map_coe, Set.image_image, Set.image_image]
     refine congrArg (fun f => Submodule.span ℂ (f '' _)) (funext fun S => Matrix.ext fun i j => ?_)
     induction i using Fin.addCases <;> induction j using Fin.addCases <;> simp [arithmeticActionIdentity_3]
-  have e2 : ∀ (s : Pt (g₁ + r₁)) (T : Pt (g + r)) S, boundedDegreeMembership s (T + distBound_6 g S) = boundedDegreeMembership s T + distBound_6 (g₁ + g) (arithmeticActionIdentity_3 ℂ r₁ r S) :=
+  have e2 : ∀ (s : Pt (g₁ + r₁)) (T : Pt (g + r)) S, boundedDegreeMembership s (T + lowerRightBlock g S) = boundedDegreeMembership s T + lowerRightBlock (g₁ + g) (arithmeticActionIdentity_3 ℂ r₁ r S) :=
     fun s T S => by
-      rw [← one_smul ℂ (distBound_6 g S), addIdentity_279, one_smul]
+      rw [← one_smul ℂ (lowerRightBlock g S), addIdentity_279, one_smul]
       congr 1
       ext i j
       obtain ⟨i | i, rfl⟩ := (elimBoxEq g₁ r₁ g r).surjective i <;> obtain ⟨j | j, rfl⟩ := (elimBoxEq g₁ r₁ g r).surjective j <;>
         rw [boundedDegreeMembership, reindex_apply, submatrix_apply, Equiv.symm_apply_apply, Equiv.symm_apply_apply] <;>
-        induction i using Fin.addCases <;> induction j using Fin.addCases <;> simp [arithmeticActionIdentity_3, distBound_6, elimBoxEq]
+        induction i using Fin.addCases <;> induction j using Fin.addCases <;> simp [arithmeticActionIdentity_3, lowerRightBlock, elimBoxEq]
   refine (addIffSubmoduleSubmodule_4 G l hu').imp fun N₀ h 𝔥 X N h1 h2 => (h 𝔥 X N h1 h2).imp fun lieInProof_140 h => ⟨h.1, fun s hs T hT => ?_⟩
   have m := ((l.lieCondition g₁ r₁ g r).1 s T).1.2 ⟨hs, hT⟩
   rw [h.2 _ m, (((l.extInProof_3 _ _).2.2 _ m).2.2.2.2.2 _ hu').2.2.2, (((l.extInProof_3 _ _).2.2 _ hT).2.2.2.2.2 _ hu).2.2.2, e1]

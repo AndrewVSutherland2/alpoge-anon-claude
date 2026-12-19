@@ -29,7 +29,7 @@ theorem pNeNatDegree_4 {F E : Type} [Field F] [Field E] [Algebra F E] (F₁ : In
 
 end LamCountableCondition
 
-theorem finrankBound_67 {G : ℕ → ℕ} (nhdsInProof : LangImpl.NumberFieldPolynomialCondition G) {F E : Type} [Field F] [NumberField F] [Field E]
+theorem finrankBound_67 {G : ℕ → ℕ} (nhdsInProof : PairHeightBounds.NumberFieldPolynomialCondition G) {F E : Type} [Field F] [NumberField F] [Field E]
     [Algebra F E] (F₁ : IntermediateField F E) [NumberField F₁] {κ : Type} [Fintype κ] (t : κ → F₁) {r matrixGeneralLinearGroup_2 : ℕ}
     (e : Fin (r + 1) → E) (R : Fin (r + 1) → Polynomial (MvPolynomial κ ℤ)) (hRb : ∀ l, NatDegreeBoundedDegreeCondition matrixGeneralLinearGroup_2 (R l))
     (aevalCoeff_5 : ∀ l, ∃ k, aeval t ((R l).coeff k) ≠ 0)

@@ -1,6 +1,6 @@
 module
 
-public import P.BombieriLangHeights.AmpleCotangent.AbcStatementPairConditionCondition
+public import P.BombieriLangHeights.AmpleCotangent.TangentHeightBoundOfLocalEstimates
 
 public section
 

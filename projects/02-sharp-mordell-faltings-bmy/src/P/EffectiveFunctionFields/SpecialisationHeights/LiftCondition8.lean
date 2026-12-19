@@ -77,10 +77,10 @@ private theorem exceptionalInProof_4 {σ F M : Type} [Field F] [Field M] {a : �
   refine ⟨H, h0, hb, f.injective ?_⟩
   rw [← aevalIdentity_43, hz, map_zero]
 
-private theorem mulLePow_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b ≤ G b :=
+private theorem mulLePow_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b :=
   ((Nat.le_add_right b 2).trans (Nat.le_self_pow (by omega) _)).trans (hG.2 b)
 
-private theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : ValuationCondition G) {i j : ℕ} (hij : i ≤ j) (b : ℕ) :
+private theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j : ℕ} (hij : i ≤ j) (b : ℕ) :
     G^[i] b ≤ G^[j] b := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hij
   rw [Function.iterate_add_apply]

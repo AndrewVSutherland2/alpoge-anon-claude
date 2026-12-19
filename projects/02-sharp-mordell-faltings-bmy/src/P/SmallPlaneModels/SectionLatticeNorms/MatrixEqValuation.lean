@@ -87,7 +87,7 @@ private theorem sMemTailGt (hE : S.SubmoduleDegreeLeFrameTrivData E k n D) {c : 
   have hcc : c' = c := by rw [hc] at hc'; exact hc'
   rw [hcc]
   have hb := hE.isBounded c s hs
-  refine hW.uMemAbcAndLogarithmicRadicalBound hb.1 fun j hj i => ?_
+  refine hW.uMemIntegralClosureAtPlace hb.1 fun j hj i => ?_
   by_cases hi : i ≤ D + n
   · exact h j hj i hi
   rw [coeff_eq_zero_of_natDegree_lt, map_zero]
@@ -130,7 +130,7 @@ theorem matrixEqValuation (hE : S.SubmoduleDegreeLeFrameTrivData E k n D) (hli :
       simp_rw [mul_assoc, ← Finset.mul_sum, h0, mul_zero, map_zero]
       exact zero_le_one
     obtain ⟨π, hπ⟩ := l.valuation_exists_uniformizer F
-    have hValueNeZero : π ≠ 0 := by
+    have argumentInProof_428 : π ≠ 0 := by
       rintro rfl
       rw [map_zero] at hπ
       exact WithZero.exp_ne_zero hπ.symm

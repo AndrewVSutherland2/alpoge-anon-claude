@@ -67,7 +67,7 @@ theorem connectedComponentInSubsetMatrix : N.ColIdentityCondition := by
   obtain ⟨oneMemPow, -, oneBound, mulBoundInProof_4⟩ := o
   simp only [N.colIdentity] at oneMemPow oneBound hm
   generalize N.polynomialMvPolynomial D y = θ at *
-  have rangeIdentity_3 : ∀ i j, ad D.L ℝ (θ *ᵥ e i) *ᵥ θ *ᵥ e j = 0 := fun i j => by rw [← hθ.colIdentity, (oneMemPow i j).1, mulVec_zero]
+  have argumentInProof_500 : ∀ i j, ad D.L ℝ (θ *ᵥ e i) *ᵥ θ *ᵥ e j = 0 := fun i j => by rw [← hθ.colIdentity, (oneMemPow i j).1, mulVec_zero]
   have ringHomEqMatrix : ∀ i j, i ≠ j → ad D.L ℝ (θ *ᵥ e i) *ᵥ e j = 0 := fun i j h => by rw [mulVecDotProductEq, (oneMemPow j i).2 h.symm, neg_zero]
   have kf' : ∀ i, ad D.L ℝ (ad D.L ℝ (θ *ᵥ e i) *ᵥ e i) *ᵥ θ *ᵥ e i = -(2 : ℝ)⁻¹ • θ *ᵥ e i := fun i => by
     rw [← mulVec_smul, ← oneBound, hθ.colIdentity, hθ.colIdentity, sq]
@@ -88,7 +88,7 @@ theorem connectedComponentInSubsetMatrix : N.ColIdentityCondition := by
   have z : ∀ i j, i ≠ j → (ad D.L ℝ (u i) *ᵥ u j = 0 ∧ ad D.L ℝ (w i) *ᵥ u j = 0) ∧
       ad D.L ℝ (u i) *ᵥ w j = 0 ∧ ad D.L ℝ (w i) *ᵥ w j = 0 := fun i j h => by
     simp only [u, w]
-    split_ifs <;> simp only [(oneMemPow i j).1, (oneMemPow i j).2 h, rangeIdentity_3 i j, ringHomEqMatrix i j h, and_self]
+    split_ifs <;> simp only [(oneMemPow i j).1, (oneMemPow i j).2 h, argumentInProof_500 i j, ringHomEqMatrix i j h, and_self]
   have d := disjoint_filter_filter_not univ univ fun i => 0 ≤ m i
   refine (impRightDepLe (e := ∑ i, u i) (f := ∑ i, w i) (sumIdentity_409 fun i j h => (z i j h).2.1) ?_ ?_ ?_ ?_ x0 ?_).1
   · rw [sumIdentity_409 fun i j h => colIdentityEqMul_2 (z i j h).2.1 (z i j h).2.2, smul_sum]

@@ -15,7 +15,7 @@ variable [IrreducibleSubmoduleCondition k K]
 
 theorem fNeValuationIdentity_3 (hL : CardInjectiveSupportMonomialPrimes) (Q : PlaceImpl k K) {f : K} {a : k} (ha : a ≠ 0)
     (h : Q.oneLeFinrank 1 (f - algebraMap k K a)) : f ≠ 0 ∧ Q.valuationIdentity f = 0 := by
-  have rEqZero : Q.oneLeFinrank 0 f := by
+  have argumentInProof_438 : Q.oneLeFinrank 0 f := by
     have h2 : f = (f - algebraMap k K a) + algebraMap k K a := by ring
     rw [h2]
     exact hL.addValuationWithTop k K Q 0 _ _ (Q.leTransInProof (by norm_num) h) (Q.algebraMapInProof_4 hL.ratFunc a)
@@ -26,7 +26,7 @@ theorem fNeValuationIdentity_3 (hL : CardInjectiveSupportMonomialPrimes) (Q : Pl
     rw [neg_neg] at h3
     exact ha (Q.cEqZero_2 hL.ratFunc h3)
   refine ⟨hNeInProof, ?_⟩
-  have h0 : 0 ≤ Q.valuationIdentity f := (Q.valuationIdentityIff hNeInProof).mp rEqZero
+  have h0 : 0 ≤ Q.valuationIdentity f := (Q.valuationIdentityIff hNeInProof).mp argumentInProof_438
   by_contra h1
   have h1Impl : Q.oneLeFinrank 1 f := (Q.valuationIdentityIff hNeInProof).mpr (by omega)
   have h3 := Q.subEqAddNeg hL.unfoldVAdd hL.addValuationWithTop h1Impl h

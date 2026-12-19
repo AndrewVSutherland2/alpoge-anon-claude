@@ -68,7 +68,7 @@ theorem unfoldLtOfLtOfLe_2 : SubmodulePowerSeriesCondition := by
     le_trans (pow_le_pow_right₀ ht1Impl ha) hExpEqExpLeExp
   have hbc : rootsInProof_2 M n * cW n ≤ maxSubmodule M n := by unfold maxSubmodule; omega
   have hCK : maxInProof_13 M n ≤ maxSubmodule M n := by unfold maxSubmodule; omega
-  have hValueEqZero_18 : 10 * (rootsInProof_2 M n + 30) ≤ maxSubmodule M n := by unfold maxSubmodule; omega
+  have argumentInProof_421 : 10 * (rootsInProof_2 M n + 30) ≤ maxSubmodule M n := by unfold maxSubmodule; omega
   refine ⟨hT0Impl, by linarith, hmono _ hbc, fun c₀ hc₀ => ?_⟩
   have hByIdentity_5 : (20 : ℝ) ≤ J := by
     have := Real.add_one_le_exp (Real.log J)
@@ -83,6 +83,6 @@ theorem unfoldLtOfLtOfLe_2 : SubmodulePowerSeriesCondition := by
   have hmxImpl : (maxInProof_2 M n : ℝ) ≤ 10 ^ 6 * ((maxInProof_2 M n : ℝ) + 1) ^ 3 := by
     nlinarith [pow_nonneg hx0 3, sq_nonneg (maxInProof_2 M n : ℝ)]
   have httImpl : Real.log J ≤ Real.log J ^ 2 := by nlinarith
-  exact ⟨le_rfl, hByIdentity_5, hb20, ⟨by linarith, by linarith, by linarith⟩, hmono _ hCK, hmono _ hValueEqZero_18⟩
+  exact ⟨le_rfl, hByIdentity_5, hb20, ⟨by linarith, by linarith, by linarith⟩, hmono _ hCK, hmono _ argumentInProof_421⟩
 
 end Arithmetic.E.PairMemDomUpperData

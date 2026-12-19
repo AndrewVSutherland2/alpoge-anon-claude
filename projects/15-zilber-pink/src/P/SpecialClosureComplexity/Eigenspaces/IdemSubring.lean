@@ -35,9 +35,9 @@ theorem TotalDegreeValuationSubringCondition.gen (t : TotalDegreeValuationSubrin
   have z := congrArg (B' *ᵥ ·) ((this k).symm.trans a)
   simp only [mulVec_mulVec, mul_eq_one_comm.1 e, one_mulVec, mulVec_zero] at z
   have q : ∀ b, w b ≠ 0 → (c b : K) = μ := fun b p => sub_eq_zero.1 (pow_eq_zero_iff'.1 ((mul_eq_zero.1 (congrFun z b)).resolve_right p)).1
-  by_cases finsuppStrictBound : w = 0
-  · exact ⟨0, by simp [finsuppStrictBound]⟩
-  obtain ⟨b, p⟩ := Function.ne_iff.1 finsuppStrictBound
+  by_cases argumentInProof_399 : w = 0
+  · exact ⟨0, by simp [argumentInProof_399]⟩
+  obtain ⟨b, p⟩ := Function.ne_iff.1 argumentInProof_399
   exact ⟨c b, by rw [mulVec_mulVec, ← f, ← mulVec_mulVec, submoduleIff_56.1 (show w ∈ submoduleInProof_32 K c {c b} from fun a r => by_contra fun t =>
     r (Int.cast_injective ((q a t).trans (q b p).symm))), mulVec_smul]⟩
 theorem submoduleInProof_19.mulIdentity_1210 (l : submoduleInProof_19 A) (h : MatrixMvPolynomialCondition n K) : ∃ B B' : FlipCondition n K, B * B' = 1 ∧ ∀ s, subgroupInProof_8 A h s → ∃ c, B * totalDegreeEqElim K c = A s * B := by
@@ -142,19 +142,19 @@ theorem cardBound_37 (ex : InvariantKernel.CharZeroIsNilpotentCondition) (fx : S
   obtain ⟨φ, p1⟩ : ∃ φ : (FlipCondition n ℚ_[p])ˣ →* (FlipCondition n ℚ_[p])ˣ, ∀ g, (φ g).1 = cjImpl e' g.1 := ⟨Units.map (cjImpl e').toMonoidHom, fun _ => rfl⟩
   obtain ⟨ψ, p3Impl⟩ : ∃ φ : (FlipCondition n ℚ_[p])ˣ →* (FlipCondition n ℚ_[p])ˣ, ∀ g, (φ g).1 = cjImpl e g.1 := ⟨Units.map (cjImpl e).toMonoidHom, fun _ => rfl⟩
   have p2 : ∀ g, g.1 = cjImpl e (φ g).1 := fun g => by rw [p1, zIdentity_13]
-  have submoduleInProof_8 : ∀ x ∈ submoduleInProof_31 A' (cjImpl e ε), cjImpl e' x ∈ submoduleInProof_31 A ε := fun x q => by have := ρ'.aevalEquivEqMinpoly q; rwa [zIdentity_13] at this
+  have argumentInProof_510 : ∀ x ∈ submoduleInProof_31 A' (cjImpl e ε), cjImpl e' x ∈ submoduleInProof_31 A ε := fun x q => by have := ρ'.aevalEquivEqMinpoly q; rwa [zIdentity_13] at this
   have toAffinePoint : ∀ {R g}, MvPolynomialCardCondition_2 R g → MvPolynomialCardCondition_2 (n * (n * (c' * R) * c)) (cjImpl e g) := fun q => normNonnegMulApply (normNonnegMulApply (b' ()) q) (b ())
   obtain ⟨C, hC⟩ := σ.sMemEval ex fx (G.comap φ) (fun g q => by
       rw [p2 g]
       refine ⟨ρ.mvPolynomialIsHomogeneous_2 (g1 _ q).1, fun ω w => ?_⟩
       rw [← zIdentity_13 (e := e') (e' := e) ω]
       exact ((g1 _ q).2 _ (ρ'.prodGt w)).map (cjImpl e))
-    (fun g q => g2 (φ g) (by rw [p1]; exact submoduleInProof_8 _ q)) (measurableConditionIffNorm.2 ⟨n * (n * (c' * 1) * c), fun g => by
+    (fun g q => g2 (φ g) (by rw [p1]; exact argumentInProof_510 _ q)) (measurableConditionIffNorm.2 ⟨n * (n * (c' * 1) * c), fun g => by
       rw [p2 g.1, ← map_one (cjImpl e), ← map_sub, ← map_mul]
       exact toAffinePoint (continuousLinearMapInProof _ g.2)⟩)
   refine ⟨n * (n * (c * C) * c'), fun Δ q ⟨R, r⟩ => ?_⟩
   obtain ⟨x, x1, x', x2Impl, powBoundInProof_2⟩ := hC (Δ.comap φ) (Subgroup.comap_mono q) ⟨n * (n * (c' * R) * c), fun g a => by rw [p2 g]; exact toAffinePoint (r _ a)⟩
-  refine ⟨cjImpl e' x, submoduleInProof_8 x x1, cjImpl e' x', by rw [← map_mul, x2Impl, map_one], fun g a => ?_⟩
+  refine ⟨cjImpl e' x, argumentInProof_510 x x1, cjImpl e' x', by rw [← map_mul, x2Impl, map_one], fun g a => ?_⟩
   rw [← zIdentity_13 (e := e) (e' := e') g.1, ← map_mul, ← map_mul, ← p3Impl]
   exact normNonnegMulApply (normNonnegMulApply (b ()) (powBoundInProof_2 (ψ g) (by
     rwa [Subgroup.mem_comap, show φ (ψ g) = g from Units.ext (by rw [p1, p3Impl, zIdentity_13])]))) (b' ())
@@ -176,7 +176,7 @@ theorem memConnectedComponentInMem_5 (oneLtLog : AdelicGaloisAction.MvPolynomial
 
 theorem singleCast {Λ : LieLattice n} {R : Type} [CommRing R] (i) : ad Λ R (Pi.single i 1) = (Λ.c i).map (Int.cast : ℤ → R) := by simp [ad, Pi.single_apply]
 theorem idemCen (ex : InvariantKernel.CharZeroIsNilpotentCondition) (fx : SubmoduleFinrankCondition_3) (derivationCondition_2 : E.DerivationCondition) (oneLtLog : AdelicGaloisAction.MvPolynomialSubgroupCondition) : SubgroupZModSubsemiringDepCondition := by
-  intro D p _ M ε smImpl M3Impl cp _ ⟨⟨idem, cenImpl, aevalEqZero⟩, be⟩ _ ⟨h, fix, t, sp⟩
+  intro D p _ M ε smImpl M3Impl cp _ ⟨⟨idem, cenImpl, argumentInProof_447⟩, be⟩ _ ⟨h, fix, t, sp⟩
   have l : submoduleInProof_19 (L.matrixInProof_14 D.L ℚ_[p]) := ⟨L.mulVecDotProductEq, L.mulIdentity_3, fun y z => mulEqZero (L.detNeZero D.mem) fun x => (L.traceIdentity x y).trans (z x)⟩
   have ce : ε ∈ subringMvPolynomial_2 (L.matrixInProof_14 D.L ℚ_[p]) := mvPolynomialIff_2.2 fun x => (cenImpl x).symm
   have c1 := sub_mem (one_mem _) ce
@@ -195,7 +195,7 @@ theorem idemCen (ex : InvariantKernel.CharZeroIsNilpotentCondition) (fx : Submod
       inv_mem' := fun {g} a => ⟨⟨a.1.1.fderivIdentity g.mul_inv, fun ω w => (a.1.2 ω w).units_inv_right⟩, a.2.2, a.2.1⟩ }
   obtain ⟨C, hC⟩ := cardBound_37 ex fx l t ce idem fix (fun ω w y a b c => Matrix.ext_of_mulVec_single fun j => by
       rw [← mulVec_mulVec, zero_mulVec]
-      refine (aevalEqZero.2 (y := LinearMap.ker ω.mulVecLin ⊓ LinearMap.range ε.mulVecLin) ⟨fun z => b ((Submodule.eq_bot_iff _).1 z y ⟨c, y, a⟩),
+      refine (argumentInProof_447.2 (y := LinearMap.ker ω.mulVecLin ⊓ LinearMap.range ε.mulVecLin) ⟨fun z => b ((Submodule.eq_bot_iff _).1 z y ⟨c, y, a⟩),
         eq_top_iff.2 (le_iInf₂ ?_)⟩ inf_le_right ⟨_, rfl⟩).1
       rintro _ ⟨q, v, rfl⟩ x -
       refine ⟨?_, ad D.L _ v *ᵥ x, (mulVec_mulVec _ _ _).trans (congrArg (· *ᵥ x) (l.polynomialEqCastHom ce v).symm)⟩

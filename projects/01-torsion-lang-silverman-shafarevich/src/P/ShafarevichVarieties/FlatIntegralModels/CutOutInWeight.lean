@@ -64,7 +64,7 @@ def CharZeroValuationSubringCondition_35 (Q : ∀ (N _n _d _a _b : ℕ) (K : Typ
   IsDiscreteValuationRing O → IdealMvPolynomialCutMoveData n d a b I → IsSmooth n (I.comap (map O.subtype)) →
     Q N n d a b K O (I.comap (map O.subtype))
 
-def CutOutInWeightImpl : Prop := CharZeroValuationSubringCondition_35 fun N n _ _ _ _ _ O J => ∀ (q : ℕ) (G : Fin q → AddSubmonoidSubmoduleCarrier N O), (∀ j, G j ∈ J) →
+def SaturationEqOfJacobian : Prop := CharZeroValuationSubringCondition_35 fun N n _ _ _ _ _ O J => ∀ (q : ℕ) (G : Fin q → AddSubmonoidSubmoduleCarrier N O), (∀ j, G j ∈ J) →
   ComplexCarrier (N - (n + 1)) G → (∀ (k : Type) [Field k] (φ : O →+* k) x, subringInProof_3 (gen G) φ x → subringInProof_3 J φ x) →
     SubringGenCondition_2 (N - (n + 1)) G ∧ inrBound (gen G) = J
 
@@ -91,10 +91,10 @@ structure DegBoundPositionResidueData : Prop where
   modelCondition_3 : CramerGeneratesSolutionsGlobalData → PrimrecFactorialCondition → ModelCondition → CharZeroTotalDegreeCondition → CharZeroValuationSubringCondition_2 → IsAlgClosedIdealCondition_2 → IsLocalRingIdealCondition → IsAlgClosedResidueFieldCondition
   modelCondition_2 : CramerGeneratesSolutionsGlobalData → PrimrecFactorialCondition → ModelCondition → IsAlgClosedResidueFieldCondition → IsDiscreteValuationRingSubmodule
   hMap_62 : CramerGeneratesSolutionsGlobalData → PrimrecFactorialCondition → IsDomainIsDiscreteValuationRing_2
-  cut : CramerGeneratesSolutionsGlobalData → PrimrecFactorialCondition → ModelCondition → IsDomainIsDiscreteValuationRing_2 → CutOutInWeightImpl
+  cut : CramerGeneratesSolutionsGlobalData → PrimrecFactorialCondition → ModelCondition → IsDomainIsDiscreteValuationRing_2 → SaturationEqOfJacobian
   order : CramerGeneratesSolutionsGlobalData → PrimrecFactorialCondition → Order
   generator : CramerGeneratesSolutionsGlobalData → PrimrecFactorialCondition → IsLocalRingIsHomogeneousCondition → Order → IsHomogeneousGenCondition_2
-  cutOutInWeight : CramerGeneratesSolutionsGlobalData → PrimrecFactorialCondition → ModelCondition → IsDiscreteValuationRingSubmodule → CutOutInWeightImpl → IsHomogeneousGenCondition_2 → CharZeroIdealCondition_4
+  cutOutInWeight : CramerGeneratesSolutionsGlobalData → PrimrecFactorialCondition → ModelCondition → IsDiscreteValuationRingSubmodule → SaturationEqOfJacobian → IsHomogeneousGenCondition_2 → CharZeroIdealCondition_4
   szpiroCount : CramerGeneratesSolutionsGlobalData → PrimrecFactorialCondition → ComputableMonotoneCondition_2 → CharZeroIdealCondition_4 → EffectiveCaseTorsionCondition
 
 theorem hyperbolicGtAck (o : CramerGeneratesSolutionsGlobalData) (e : PrimrecFactorialCondition) (q : DegBoundPositionResidueData) (residueInProof : InfiniteIdealCondition) (residueInProof_2 : IsLocalRingIsHomogeneousCondition)

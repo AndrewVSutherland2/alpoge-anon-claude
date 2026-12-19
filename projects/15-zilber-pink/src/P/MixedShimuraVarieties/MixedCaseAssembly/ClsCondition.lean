@@ -122,25 +122,25 @@ theorem clsCondition_2 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame)
   rintro M hM ⟨⟨c, 𝒯, hg⟩, mu, al, em, core⟩ r 𝔲 D V hV hc
   by_contra hinf
   have hs : D.Spec := (al r 𝔲 D).1
-  obtain ⟨s, starLeSum⟩ := ((G.f.subgroupInProof_21 _ _ (detEqUniv g r) D.θ).1 V hV.1).1
+  obtain ⟨s, starLeSum⟩ := ((G.f.subgroupInProof_21 _ _ (upperLeftSiegelDomain g r) D.θ).1 V hV.1).1
   obtain ⟨n, κ, K, k1Impl, k2Impl, k3, k4, k5, k6⟩ := subfieldSubsetK s
-  have cVImpl : F.ClosedImpl (detEqUniv g r) (F.mvPolynomialIsHomogeneous_3 D.θ K) V := closedInProof (Subfield.closure_le.2 k6) starLeSum
-  have VX : V ⊆ detEqUniv g r := by obtain ⟨T, -, rfl⟩ := cVImpl; exact fun _ h => h.1
-  have BinaryPolynomialImpl := G.f.binaryPolynomial _ _ _ D.θ D.𝒯 D.model
+  have cVImpl : F.ClosedImpl (upperLeftSiegelDomain g r) (F.mvPolynomialIsHomogeneous_3 D.θ K) V := closedInProof (Subfield.closure_le.2 k6) starLeSum
+  have VX : V ⊆ upperLeftSiegelDomain g r := by obtain ⟨T, -, rfl⟩ := cVImpl; exact fun _ h => h.1
+  have argumentInProof_136 := G.f.binaryPolynomial _ _ _ D.θ D.𝒯 D.model
   have fderivGt := b.conjInProof_4 g r M c 𝒯 hg
-  have sub : ∀ T ∈ detEqUniv g r, F.Subvariety (detEqUniv g r) D.isHomogeneousIdentity (D.detLog K T) := fun T hT => (BinaryPolynomialImpl.2 (fderivGt 𝔲 D).1 K k2Impl T hT).1
+  have sub : ∀ T ∈ upperLeftSiegelDomain g r, F.Subvariety (upperLeftSiegelDomain g r) D.isHomogeneousIdentity (D.detLog K T) := fun T hT => (argumentInProof_136.2 (fderivGt 𝔲 D).1 K k2Impl T hT).1
   let W := Set.Infinite.natEmbedding _ hinf
   have opt : ∀ m, ∀ T ∈ V, (W m).1 ⊆ D.detLog K T → D.aevalIdentitySubfield (D.detLog K T) ≤ D.aevalIdentitySubfield (W m).1 → (W m).1 = D.detLog K T :=
     fun m T hT h1 h2 => by
       by_contra hNeInProof
       exact absurd ((W m).2.2.2 _ (sub T (VX hT)) (h1.ssubset_of_ne hNeInProof) (detLogIdentity cVImpl hT)) (not_lt.2 h2)
-  choose p p1 p2 using fun m => BinaryPolynomialImpl.1 (W m).1 K (W m).2.1 (Set.countable_coe_iff.1 k3)
+  choose p p1 p2 using fun m => argumentInProof_136.1 (W m).1 K (W m).2.1 (Set.countable_coe_iff.1 k3)
   have pV : ∀ m, p m ∈ V := fun m => (W m).2.2.1 (p1 m)
-  have hp : ∀ m, p m ∈ detEqUniv g r := fun m => VX (pV m)
+  have hp : ∀ m, p m ∈ upperLeftSiegelDomain g r := fun m => VX (pV m)
   have eW : ∀ m, (W m).1 = D.detLog K (p m) := fun m => opt m _ (pV m) (p2 m) (by
-    have e1 : D.aevalIdentitySubfield (W m).1 = D.zilberPinkConjectureEqToL (D.aevalIdentity_2 (p m)) - D.zilberPinkConjectureEqToL (W m).1 :=
+    have e1 : D.aevalIdentitySubfield (W m).1 = D.algDim (D.aevalIdentity_2 (p m)) - D.algDim (W m).1 :=
       ((G.f.subIff_5 _ _ _ D.θ D.𝒯 _ _ _ _ D.model hs).2.1 K k2Impl _ (hp m)).2 _ (p1 m) (p2 m)
-    have e2 : D.zilberPinkConjectureEqToL (W m).1 ≤ D.zilberPinkConjectureEqToL (D.detLog K (p m)) := D.submoduleMatrixNoethLe G (p2 m)
+    have e2 : D.algDim (W m).1 ≤ D.algDim (D.detLog K (p m)) := D.submoduleMatrixNoethLe G (p2 m)
     rw [e1, distLeAdd.dimIdentity_4 G hs K (hp m)]
     omega)
   have pl := tendstoGtAtTop_22 g r M c 𝒯 hg K (hyperfilter ℕ) p k3 (algebraicClosureLeMvPolynomial K) hp
@@ -184,7 +184,7 @@ theorem clsCondition_2 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame)
   have cS := distLeAdd.closedAlgebraicNumbers G (al _ _ D').1 (⟨𝔮, T₀, a1, a2, rfl⟩ : D'.subMembershipSubalgebra _)
   have key := core _ _ D' _ _ _ (fun m => (hMapRingHomIdentity_2 _ (hp m)).1) lim'
     ((st _ _ _ _ _ a3 D'.symm).1 _ (detLogIdentity cS (xMembership _ (a1.submoduleSubmoduleIff.2 (aMembership _)))))
-  have comapInProof : ∀ T ∈ detEqUniv g r, D.zilberPinkConjectureEqToL (D.detLog K T) = finrankLeMinpoly K (D.θ T) := fun T hT => (((fderivGt 𝔲 D).2.1 K).2.2 T hT).2.2.1 k2Impl
+  have comapInProof : ∀ T ∈ upperLeftSiegelDomain g r, D.algDim (D.detLog K T) = finrankLeMinpoly K (D.θ T) := fun T hT => (((fderivGt 𝔲 D).2.1 K).2.2 T hT).2.2.1 k2Impl
   have fin : ∀ᶠ m in (hyperfilter ℕ : Filter ℕ), (W m).1 = D.detLog K q := by
     filter_upwards [key, ((pl.2 𝔲 D).2 q lim).1] with m x y
     refine opt m q (lim.zModIff cVImpl (Eventually.of_forall pV)) (by rw [eW]; exact detLogIdentity (xMemDetLog _ _ _ _) y) ?_

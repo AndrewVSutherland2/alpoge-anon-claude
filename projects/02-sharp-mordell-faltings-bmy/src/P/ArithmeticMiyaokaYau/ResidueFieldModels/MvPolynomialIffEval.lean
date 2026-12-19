@@ -71,7 +71,7 @@ theorem existsPresheafStalk : DepSubalgebraEndDegreeDepData := by
   by_contra hR
   have intermediateFieldFrame : R ≠ 0 := fun h => hR (h ▸ zero_mem Q)
   obtain ⟨π, hq⟩ : ∃ π : Q, (π : E) = R⁻¹ := ⟨⟨R⁻¹, (Q.mem_or_inv_mem R).resolve_left hR⟩, rfl⟩
-  have hAlgebraMapNeZero_2 : IsLocalRing.residue Q π = 0 := (residue_eq_zero_iff _).2 fun h => by
+  have argumentInProof_406 : IsLocalRing.residue Q π = 0 := (residue_eq_zero_iff _).2 fun h => by
     obtain ⟨u, hu⟩ := h.exists_right_inv
     have : R⁻¹ * u = 1 := hq ▸ congrArg Subtype.val hu
     exact hR ((inv_mul_eq_one₀ intermediateFieldFrame).1 this ▸ u.2)
@@ -103,7 +103,7 @@ theorem existsPresheafStalk : DepSubalgebraEndDegreeDepData := by
     have e0 : cramer (N p)ᵀ (Pi.single l 1) 0 = π * ρ (aeval T.val (X (R := A) l)) := by
       rw [cramer_transpose_apply, ← hX, up, n2Impl]
     cases i using Fin.cases with
-    | zero => rw [e0, map_mul, hAlgebraMapNeZero_2, zero_mul]
+    | zero => rw [e0, map_mul, argumentInProof_406, zero_mul]
     | succ i =>
     have h1 := H _ D d2 d3 (aeval T.val p) (aeval T.val (X (R := A) l))
     rw [d1, d1, row, row, ← map_smul, ← map_smul, hX] at h1
@@ -118,9 +118,9 @@ theorem existsPresheafStalk : DepSubalgebraEndDegreeDepData := by
         rw [eq_sub_of_add_eq' h2, hc, smul_sub, mul_smul, mul_smul, sub_self])
     have h4 := congrFun h3 i.succ
     rw [Fin.cons_succ, Pi.zero_apply, sub_eq_zero] at h4
-    rw [h4, map_mul, hAlgebraMapNeZero_2, zero_mul]
+    rw [h4, map_mul, argumentInProof_406, zero_mul]
   refine existsMulVecEqZeroIffDetEqZeroOf T hd hN ((IsLocalRing.residue Q).comp P) (fun b => by
-    rw [RingHom.comp_apply, hπ, map_mul, hAlgebraMapNeZero_2, zero_mul]) fun p l i => ?_
+    rw [RingHom.comp_apply, hπ, map_mul, argumentInProof_406, zero_mul]) fun p l i => ?_
   have h := adj p l i
   rw [cramer_transpose_apply, RingHom.map_det, hN'] at h
   refine (congrArg det (Matrix.ext fun a j => ?_)).trans h

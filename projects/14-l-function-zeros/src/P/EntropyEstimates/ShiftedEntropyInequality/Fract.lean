@@ -17,11 +17,11 @@ def fractInProof (t : ℝ) : ℝ := Int.fract t * (1 - Int.fract t) / 2
 
 private lemma fractEqEquivPerm : fractInProof = FractAddIntCastFractFractTheory.equivPerm := rfl
 
-private lemma artinLSeriesFilterEq : A 0 = 2 / 5 ∧ A 1 = 2 / 5 ∧ A 2 = 1 / 5 := by
+private lemma A_values : A 0 = 2 / 5 ∧ A 1 = 2 / 5 ∧ A 2 = 1 / 5 := by
   simp [A]
 
 private lemma valuePos_261 (u : Fin 3) : 0 < A u ∧ A u ≤ 2 / 5 := by
-  obtain ⟨h0, h1, h2⟩ := artinLSeriesFilterEq
+  obtain ⟨h0, h1, h2⟩ := A_values
   fin_cases u <;> simp [h0, h1, h2] <;> norm_num
 
 private lemma optionEquivLeftEqAeval (x : ℝ) (v : Fin 3) : ev x v = 1 + (∑ u, ⌊A u / x⌋ - ⌊A v / x⌋) := by
@@ -33,7 +33,7 @@ private lemma valuationBoundIdentity_13 (x : ℝ) :
     ev x 0 = 1 + ⌊(2 / 5 : ℝ) / x⌋ + ⌊(1 / 5 : ℝ) / x⌋ ∧
       ev x 1 = 1 + ⌊(2 / 5 : ℝ) / x⌋ + ⌊(1 / 5 : ℝ) / x⌋ ∧
       ev x 2 = 1 + ⌊(2 / 5 : ℝ) / x⌋ + ⌊(2 / 5 : ℝ) / x⌋ := by
-  obtain ⟨h0, h1, h2⟩ := artinLSeriesFilterEq
+  obtain ⟨h0, h1, h2⟩ := A_values
   refine ⟨?_, ?_, ?_⟩ <;> rw [optionEquivLeftEqAeval, Fin.sum_univ_three, h0, h1, h2] <;> simp <;> ring
 
 theorem sumIdentity_422 (x : ℝ) : ∑ v, ev x v = 2 * ∑ v, ⌊A v / x⌋ + 3 := by
@@ -75,7 +75,7 @@ theorem oneIdentity_113 {x : ℝ} (hx : 2 / 5 < x) (v : Fin 3) : ev x v = 1 := b
 
 private lemma matrixEqMax {x : ℝ} (hx : 2 / 5 < x) :
     matrixInProof_16 x = max 0 (x - (2 * |3 / 5 - x| + |4 / 5 - x|)) / 2 := by
-  obtain ⟨h0, h1, h2⟩ := artinLSeriesFilterEq
+  obtain ⟨h0, h1, h2⟩ := A_values
   unfold matrixInProof_16
   simp only [Fin.sum_univ_three, oneIdentity_113 hx, coeffGt, h0, h1, h2]
   norm_num
@@ -169,7 +169,7 @@ theorem matrixEqFract_2 {x : ℝ} (hx : 0 < x) :
     rw [show x - (x * p + x * q + x * r) = x * (1 - p - q - r) by ring, ← h]
     ring
   obtain ⟨e0, e1, e2⟩ := valuationBoundIdentity_13 x
-  obtain ⟨h0, h1, h2⟩ := artinLSeriesFilterEq
+  obtain ⟨h0, h1, h2⟩ := A_values
   rw [fractEqEquivPerm, ← FractAddIntCastFractFractTheory.maxEqEquivPerm y]
   unfold matrixInProof_16
   simp only [Fin.sum_univ_three, e0, e1, e2, coeffGt, h0, h1, h2, ha, hb, key, fac]
@@ -215,7 +215,7 @@ private lemma fractEqGam : ∫ x in (0 : ℝ)..1, fractInProof_2 x = gam := by
       FractAddIntCastFractFractTheory.equivPermIdentity_7 (by norm_num : (0 : ℝ) < 1) le_rfl,
       FractAddIntCastFractFractTheory.equivPermIdentity_7 (by norm_num : (0 : ℝ) < 3 / 5) (by norm_num),
       FractAddIntCastFractFractTheory.equivPermIdentity_7 (by norm_num : (0 : ℝ) < 4 / 5) (by norm_num)]
-    obtain ⟨h0, h1, h2⟩ := artinLSeriesFilterEq
+    obtain ⟨h0, h1, h2⟩ := A_values
     simp only [gam, coeffGt, Fin.sum_univ_three, h0, h1, h2, Real.log_one]
     norm_num
     ring

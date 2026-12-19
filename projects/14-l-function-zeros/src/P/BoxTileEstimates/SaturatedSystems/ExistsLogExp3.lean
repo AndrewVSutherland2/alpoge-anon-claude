@@ -12,7 +12,7 @@ public import P.BoxTileEstimates.SaturatedSystems.SysOnePoint
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.FullImpl
+namespace ArtinLSeries.CoreApproximation
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter ArtinLSeries.SomeEqIffExistsFinSuccTheory
 
 theorem existsLogExp_3 : ∃ c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition), ParWidthFactorialBoundTestData c sc g →
@@ -35,7 +35,7 @@ theorem existsLogExp_3 : ∃ c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpper
   let J : ∀ i α, w.AtTopMeasureCondition sc Q (consInProof_20 g f r m k i α) :=
     @Fin.cons 2 (fun i => ∀ α, w.AtTopMeasureCondition sc Q (consInProof_20 g f r m k i α)) fromBlocksInProof (fun _ => J₁)
   have hPolynomialMembership : famZMod_15 r k m J₁ fromBlocksInProof q' ϖ R = FamImpl.smul 3 (FamilyOperations.aevalEqAlgebraMap injectiveInProof_2 (1, 0) ϖ R fun i =>
-      FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i)) (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : Unit × Fin (r + 1) => q') (artinLSeriesFilter_2 i) 0
+      FamImpl.smul (padicIntDistinct (threePoints i)) (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : Unit × Fin (r + 1) => q') (threePoints i) 0
         (ShiftedCoefficientFamilies.famZMod (Q := fun _ => Q) 0 (J i)))) := by
     unfold famZMod_15 famInProof_3
     congr 2
@@ -83,14 +83,14 @@ theorem existsLogExp_3 : ∃ c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpper
   have hΛ : sc.G ^ 100 ≤ sc.ω.Λ := by
     have hG1Impl : 1 ≤ sc.G := coefficientNormInProof.trans sc.maxBound
     exact (pow_le_pow_right₀ hG1Impl (by norm_num)).trans hPowEqPowLePowRight
-  have hnd : ∀ i (u : ℤ), artinLSeriesFilter_2 i = some u → |u| ≤ 2 := by
+  have hnd : ∀ i (u : ℤ), threePoints i = some u → |u| ≤ 2 := by
     intro i u h
-    fin_cases i <;> simp [artinLSeriesFilter_2] at h <;> subst h <;> norm_num
-  have hc : ∀ i, ((padicIntDistinct (artinLSeriesFilter_2 i) : ℝ≥0) : ℝ) + r + ((0 : Fin 3 → ℝ≥0) i : ℝ≥0) ≤ sc.T ^ (1 / 1000 : ℝ) := by
+    fin_cases i <;> simp [threePoints] at h <;> subst h <;> norm_num
+  have hc : ∀ i, ((padicIntDistinct (threePoints i) : ℝ≥0) : ℝ) + r + ((0 : Fin 3 → ℝ≥0) i : ℝ≥0) ≤ sc.T ^ (1 / 1000 : ℝ) := by
     have h3 := mulLePow_72 hΘ hPowBound_3
     intro i
-    have algebraMapInProof_149 : ((padicIntDistinct (artinLSeriesFilter_2 i) : ℝ≥0) : ℝ) ≤ 4 := by
-      fin_cases i <;> simp [padicIntDistinct, artinLSeriesFilter_2] <;> norm_num
+    have algebraMapInProof_149 : ((padicIntDistinct (threePoints i) : ℝ≥0) : ℝ) ≤ 4 := by
+      fin_cases i <;> simp [padicIntDistinct, threePoints] <;> norm_num
     simp only [Pi.zero_apply, NNReal.coe_zero, add_zero]
     linarith
   have hst : ∀ i α, MeasurableCondition sc.n (consInProof_20 g f r m k i α) := by
@@ -103,14 +103,14 @@ theorem existsLogExp_3 : ∃ c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpper
     rcases finCasesUnfoldEq g f r m k i α with h | h <;> rw [h]
     · simp
     · rw [rangeIndicatorEqIsSaturated]
-      unfold IsSaturatedImpl.adjoinEqTop
+      unfold ProfileConeEstimates.adjoinEqTop
       split_ifs <;> simp
   have hnm : (Fintype.card (Unit × Fin (r + 1)) : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ) := by
     have h3 := mulLePow_72 hΘ hPowBound_3
     rw [Fintype.card_prod, Fintype.card_unit, Fintype.card_fin, one_mul]
     push_cast
     linarith
-  have differentiableOnEqExp : ∀ (i : Fin 3) (α : Unit × Fin (r + 1)), Real.log (((fun _ _ => Q) : Fin 3 → Unit × Fin (r + 1) → ℕ) i α) ≤
+  have argumentInProof_397 : ∀ (i : Fin 3) (α : Unit × Fin (r + 1)), Real.log (((fun _ _ => Q) : Fin 3 → Unit × Fin (r + 1) → ℕ) i α) ≤
       sc.T ^ (1 / 1000 : ℝ) := by
     intro i α
     have : 0 ≤ Real.log (q' : ℝ) := Real.log_nonneg (by exact_mod_cast Nat.one_le_iff_ne_zero.mpr (NeZero.ne q'))
@@ -124,16 +124,16 @@ theorem existsLogExp_3 : ∃ c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpper
       _ ≤ (Q : ℝ) := hQ
   have hQ' : ∀ α : Unit × Fin (r + 1), 10 * sc.Y ^ sc.n * sc.T ≤ sc.τ * (((fun _ => q') : Unit × Fin (r + 1) → ℕ) α) :=
     fun _ => hq'
-  have ho : ∀ i, FamilyOperations.CoeffCondition_3 (FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i)) (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : Unit × Fin (r + 1) => q') (artinLSeriesFilter_2 i)
+  have ho : ∀ i, FamilyOperations.CoeffCondition_3 (FamImpl.smul (padicIntDistinct (threePoints i)) (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : Unit × Fin (r + 1) => q') (threePoints i)
       ((0 : Fin 3 → ℝ≥0) i) (ShiftedCoefficientFamilies.famZMod (Q := fun _ => Q) ((0 : Fin 3 → ℝ≥0) i) (J i)))) (R / ϖ) (ResidueFamilyEstimates.oneInProof sc 5) := by
     intro i
     have hValueNeZero_16 : (0 : ℝ) < ϖ := by linarith [sc.tEqLeSelfPowLe]
-    refine ArtinLSeries.CutOutInWeightImpl.MeasureTheoryMonoTheory.coeffCondition_4 (ShiftedCoefficientFamilies.coeffConditionFam hscImpl (artinLSeriesFilter_2 i) (hnd i) _ _ (hc i) (J i)
+    refine ArtinLSeries.ProductFamilyEstimates.MeasureTheoryMonoTheory.coeffCondition_4 (ShiftedCoefficientFamilies.coeffConditionFam hscImpl (threePoints i) (hnd i) _ _ (hc i) (J i)
       hQ' (fun _ => hLogLePow_12) hnm) ?_
     rw [le_div_iff₀ hValueNeZero_16]
     linarith [hR1]
-  have S0 := ShiftedCoefficientFamilies.fullGtFam (Φ := Unit) hscImpl injectiveInProof_2 (by norm_num) hkT hptImpl heightLeFinrank ϖ htT realInProof_49 R hR2Impl hΛ artinLSeriesFilter_2
-    hnd (fun i => padicIntDistinct (artinLSeriesFilter_2 i)) 0 hc hst hg hnm differentiableOnEqExp J hPowBound_80 hQ' ho
+  have S0 := ShiftedCoefficientFamilies.fullGtFam (Φ := Unit) hscImpl injectiveInProof_2 (by norm_num) hkT hptImpl heightLeFinrank ϖ htT realInProof_49 R hR2Impl hΛ threePoints
+    hnd (fun i => padicIntDistinct (threePoints i)) 0 hc hst hg hnm argumentInProof_397 J hPowBound_80 hQ' ho
   have hOneStrictBound_5 : 1 < 3 * (ϖ : ℝ) := by linarith [sc.tEqLeSelfPowLe]
   have hMemFilterIdentity_7 : ∀ P ∈ sc.ω.S, r < (P : ℕ) ∧ 4 * (ϖ : ℝ) < ((P : ℕ) : ℝ) := by
     obtain ⟨-, hexpImpl, hβ, hlo, -, hHQ_4, consValFinOne, -⟩ := hAddLeFoldl.2
@@ -165,10 +165,10 @@ theorem existsLogExp_3 : ∃ c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpper
     · have : (r : ℝ) < ((P : ℕ) : ℝ) := by linarith
       exact_mod_cast this
     · linarith
-  have hIsSaturatedIdentity : ∀ j μ, rangeIndicator_2 g f j μ = IsSaturatedImpl.adjoinEqTop (rangeInProof_7 g f) j μ := rangeIndicatorEqIsSaturated g f
-  have hAddBound_23 : ∀ P ∈ sc.ω.S, IsSaturatedImpl.OfSupportFiniteCoeCondition (P : ℕ) sc.n ϖ (rangeInProof_7 g f) := by
+  have hIsSaturatedIdentity : ∀ j μ, rangeIndicator_2 g f j μ = ProfileConeEstimates.adjoinEqTop (rangeInProof_7 g f) j μ := rangeIndicatorEqIsSaturated g f
+  have hAddBound_23 : ∀ P ∈ sc.ω.S, ProfileConeEstimates.OfSupportFiniteCoeCondition (P : ℕ) sc.n ϖ (rangeInProof_7 g f) := by
     intro P hP
-    have hIooIdentity : ArithmeticProofFramework.PrimePowerModules.windowRange (P : ℕ) = Set.Ioo 1 ((P : ℕ) : ℝ) := w.fueterPolyaConjectureStatement.1 P
+    have hIooIdentity : ArithmeticProofFramework.PrimePowerModules.windowRange (P : ℕ) = Set.Ioo 1 ((P : ℕ) : ℝ) := w.window_spec.1 P
     refine ⟨?_, rangeLeN g f hfnImpl, fun μ hμ => ?_, ?_⟩
     · classical
       unfold rangeInProof_7
@@ -187,7 +187,7 @@ theorem existsLogExp_3 : ∃ c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpper
   have hkeyImpl : ∀ P ∈ sc.ω.S, ∀ E : MixedSampleSpace → Unit × Fin (r + 1) → ZMod ((P : ℕ) ^ sc.n), IsUniformLocal E →
       coreInProof sc.n ϖ m k g f P (submoduleZMod_63 k m E) = (3 : ℝ≥0) • ((((3 : ℕ) : ℝ≥0) * ϖ)⁻¹ •
         fibZMod (P : ℕ) (Finset.univ.image fun i => SpecAlgebraicClosureCarrier.idealInclusion (P : ℕ) (some ((![0, 1, 2] : Fin 3 → ℤ) i)))
-          (ShiftedCoefficientFamilies.onePointZMod_20 (w := w) P sc.n ![0, 1, 2] artinLSeriesFilter_2 ϖ (fun i => padicIntDistinct (artinLSeriesFilter_2 i)) 0 (consInProof_20 g f r m k) E)
+          (ShiftedCoefficientFamilies.onePointZMod_20 (w := w) P sc.n ![0, 1, 2] threePoints ϖ (fun i => padicIntDistinct (threePoints i)) 0 (consInProof_20 g f r m k) E)
           (ShiftedCoefficientFamilies.onePointZMod_21 (P : ℕ) (1, 0))) :=
     fun P hP E hE => coreSubmoduleZMod hmkImpl sc.nBound (by
       intro h0; rw [h0] at hOneStrictBound_5; norm_num at hOneStrictBound_5) P (sc.ω.naturalInProof P hP) (hMemFilterIdentity_7 P hP).1 (hAddBound_23 P hP) hIsSaturatedIdentity hst E hE
@@ -219,4 +219,4 @@ theorem existsLogExp_3 : ∃ c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpper
   · intro P _ _
     exact sc.ω.nonneg P
 
-end ArtinLSeries.FullImpl
+end ArtinLSeries.CoreApproximation

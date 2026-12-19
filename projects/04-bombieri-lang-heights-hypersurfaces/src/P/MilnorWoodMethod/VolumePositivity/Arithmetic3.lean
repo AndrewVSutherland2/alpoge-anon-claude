@@ -145,7 +145,7 @@ private lemma tendstoGtFactorial_2 (n : ℕ) (R : ℕ → ℝ) (a b : ℝ)
   obtain ⟨P, hPdef⟩ : ∃ P : ℕ → ℝ, P = fun m : ℕ =>
       a * (m : ℝ) ^ (n + 1) / (n + 1).factorial + β * (m : ℝ) ^ n / n.factorial := ⟨_, rfl⟩
   have hf1 : ((n + 1).factorial : ℝ) ≠ 0 := by positivity
-  have rEqZero : (n.factorial : ℝ) ≠ 0 := by positivity
+  have argumentInProof_438 : (n.factorial : ℝ) ≠ 0 := by positivity
   have hP : ∀ m : ℕ, (fwdDiff 1)^[n] P m = m * a + b := by
     intro m
     have boundedDegree_141 : P = fun j : ℕ => (((a / (n + 1).factorial) • fun r : ℝ => r ^ (n + 1)) +

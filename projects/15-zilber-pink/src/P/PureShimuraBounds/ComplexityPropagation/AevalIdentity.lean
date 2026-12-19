@@ -21,7 +21,7 @@ theorem aevalIdentity_106 (D : Dt) (𝔱 : CoeffConstantZeroCondition D.n) (x : 
       fun a _ => by rw [mvPolynomialInProof_9 ℚ a 0]; exact 𝔱.zero_mem, ?_, by omega⟩, h1,
       fun δ _ => ⟨0, smImpl _ _ _⟩, ⟨0, smImpl _ _ _⟩⟩
     exact separable_one.of_dvd (minpoly.dvd ℚ _ (smImpl _ _ _))
-  have hxp : x ∈ pts D.L := connectedComponentIn_subset _ _ hx
+  have hxp : x ∈ periodPoints D.L := connectedComponentIn_subset _ _ hx
   have hab : ∀ t ∈ 𝔱, ∀ u ∈ 𝔱, ad D.L ℚ t *ᵥ u = 0 := fun t ht u hu => (hcen u).1 hu t ht
   have ty : ∀ t ∈ 𝔱, ad D.L ℝ (isAdicCompleteIdeal t) *ᵥ x = 0 := fun t u => PureShimura.L.wMembership (W := ⊥) (fun y v => by
     rw [PureShimura.L.matrixIdentityMapNegEq_2, hab t u y v]; exact funext fun _ => Rat.cast_zero) x hxr

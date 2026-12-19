@@ -32,7 +32,7 @@ theorem filterInProof_2 : BirationalData where
   base := arithmeticAllDegreesForm_17
   finite := hLdefSubmoduleZMod
   infinite := hrFinrankExp
-  sumsImpl := hjDsimp
+  place_sum_bounds := hjDsimp
   cover := hordBoundHsize
   slope := pushNegHLdef
 

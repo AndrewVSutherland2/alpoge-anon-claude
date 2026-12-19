@@ -29,7 +29,7 @@ theorem mulLePow_110 (A : ℝ) (hA : 0 ≤ A) (B m d : ℕ) (hd : 1 ≤ d) :
   rw [add_mul, one_mul]
   linarith
 
-def zilberPinkHeightsIdentity (B : ℕ) : ℕ := (B + 4) * (IsogenyEstimates.k1Impl + 2) * 360
+def degreeExponent (B : ℕ) : ℕ := (B + 4) * (IsogenyEstimates.k1Impl + 2) * 360
 
 def coeffEqConstantCoeff (A : ℝ) (B : ℕ) : ℝ := 6 * IsogenyEstimates.isElliptic ^ 2 * (360 * kkImpl A B 6 ^ (IsogenyEstimates.k1Impl + 2)) ^ 360
 
@@ -60,8 +60,8 @@ theorem powBoundInProof_1184 (A : ℝ) (hA : 0 ≤ A) (B d : ℕ) (hd : 1 ≤ d)
     _ = _ := (mul_assoc _ _ _).symm
 
 theorem powBoundInProof_602 (A : ℝ) (hA : 0 ≤ A) (B d : ℕ) (hd : 1 ≤ d) :
-    injectiveNeSubmatrix A B d ≤ coeffEqConstantCoeff A B * (d : ℝ) ^ zilberPinkHeightsIdentity B := by
-  unfold injectiveNeSubmatrix coeffEqConstantCoeff zilberPinkHeightsIdentity
+    injectiveNeSubmatrix A B d ≤ coeffEqConstantCoeff A B * (d : ℝ) ^ degreeExponent B := by
+  unfold injectiveNeSubmatrix coeffEqConstantCoeff degreeExponent
   have e : (2 * IsogenyEstimates.isElliptic_2) = ((360 : ℕ) : ℝ) := by norm_num [IsogenyEstimates.isElliptic_2]
   rw [e, Real.rpow_natCast]
   have e2 : ((360 : ℕ) : ℝ) = 360 := by norm_num
@@ -108,8 +108,8 @@ theorem powBoundInProof_1362 (A : ℝ) (hA : 0 ≤ A) (B d : ℕ) (hd : 1 ≤ d)
       positivity
 
 theorem coeffIdentityBound (A : ℝ) (hA : 0 ≤ A) (B d : ℕ) (hd : 1 ≤ d) (C : ℝ) (hC : 0 ≤ C) :
-    logLeSubmodule A B d C ≤ coeffIdentity_3 A B C * (d : ℝ) ^ zilberPinkHeightsIdentity B := by
-  unfold logLeSubmodule coeffIdentity_3 zilberPinkHeightsIdentity
+    logLeSubmodule A B d C ≤ coeffIdentity_3 A B C * (d : ℝ) ^ degreeExponent B := by
+  unfold logLeSubmodule coeffIdentity_3 degreeExponent
   exact powBoundInProof_1362 A hA B d hd C hC IsogenyEstimates.k1Impl
 
 theorem valueNonneg_411 (A : ℝ) (hA : 0 ≤ A) (B : ℕ) : 0 ≤ coeffEqConstantCoeff A B := by
@@ -126,16 +126,16 @@ theorem subgroupCondition_13 : JInvariantUnlikelyIntersections.G.SubgroupConditi
   intro hG3 subgroupInProof_13
   obtain ⟨C, hC0Impl, hC⟩ := subgroupInProof_13
   intro B
-  have hk0Impl : 0 < zilberPinkHeightsIdentity B := by
-    unfold zilberPinkHeightsIdentity
+  have hk0Impl : 0 < degreeExponent B := by
+    unfold degreeExponent
     exact Nat.mul_pos (Nat.mul_pos (by omega) (by omega)) (by norm_num)
-  refine ⟨(zilberPinkHeightsIdentity B : ℝ), by exact_mod_cast hk0Impl, fun A hA hU => ?_⟩
+  refine ⟨(degreeExponent B : ℝ), by exact_mod_cast hk0Impl, fun A hA hU => ?_⟩
   have hA0Impl : 0 ≤ A := by linarith
   have h1 := valueNonneg_411 A hA0Impl B
   have h2 := coeffIdentityNonneg A B C
   refine ⟨1 + coeffEqConstantCoeff A B + coeffIdentity_3 A B C, by linarith, fun F hF => ?_⟩
   have hd : 1 ≤ Module.finrank ℚ F := Module.finrank_pos
-  have hValueEqZero_19 : (0 : ℝ) ≤ (Module.finrank ℚ F : ℝ) ^ zilberPinkHeightsIdentity B := by positivity
+  have hValueEqZero_19 : (0 : ℝ) ≤ (Module.finrank ℚ F : ℝ) ^ degreeExponent B := by positivity
   rw [Real.rpow_natCast]
   refine ⟨fun x y N hx hy hcmImpl hr => ?_, fun x hx hcmImpl => ?_⟩
   · have := hG3 A B hA hU F hF x y N hx hy hcmImpl hr

@@ -16,13 +16,13 @@ variable {X : matrixInProof_7} {R : UltrafilterFilterAtTopUniformOnData} {δ : �
 
 section subringInProof_10
 variable {τ : Fin 7 → ℝ≥0} (W : TightValInvCornerData X R τ) (s : UltrafilterTendstoAtTopRepData)
-private theorem TightValInvCornerData.atomEqEval (x : IhCases (Pt uniformOnInProof)) : W.ev s (.atom x) = (s.S R.n x).eval W.val := by
+private theorem TightValInvCornerData.atomEqEval (x : IhCases (Pt IntSeq)) : W.ev s (.atom x) = (s.S R.n x).eval W.val := by
   simp [TightValInvCornerData.ev, submoduleInProof_6.atomIdentity_2]
-private theorem TightValInvCornerData.submoduleEvalIdentityEq (x y : submoduleInProof_6 (IhCases (Pt uniformOnInProof))) : W.ev s (x ⊔ y) = W.ev s x ⊔ W.ev s y := by
+private theorem TightValInvCornerData.submoduleEvalIdentityEq (x y : submoduleInProof_6 (IhCases (Pt IntSeq))) : W.ev s (x ⊔ y) = W.ev s x ⊔ W.ev s y := by
   simp [TightValInvCornerData.ev, submoduleInProof_6.accCardIdentity_3, submoduleInProof_6.evalIdentity_23]
 
 private theorem TightValInvCornerData.aevalIdentity_51 (x : submoduleInProof_6 (IhCases (Pt ℤ))) :
-    W.ev s (up _ x) = x.eval fun a => W.ev s (.atom (a.map fun z l => (z l : uniformOnInProof))) := by
+    W.ev s (up _ x) = x.eval fun a => W.ev s (.atom (a.map fun z l => (z l : IntSeq))) := by
   simp [TightValInvCornerData.ev, up, submoduleInProof_6.evalIdentity_8, submoduleInProof_6.evalIdentity_17, submoduleInProof_6.atomIdentity_2]; rfl
 private theorem TightValInvCornerData.aevalIdentitySubmoduleEq_2 (x y : submoduleInProof_6 (IhCases (Pt ℤ))) :
     W.ev s (up _ (x ⊓ y)) = W.ev s (up _ x) ⊓ W.ev s (up _ y) := by
@@ -30,9 +30,9 @@ private theorem TightValInvCornerData.aevalIdentitySubmoduleEq_2 (x y : submodul
 private theorem TightValInvCornerData.aevalIdentitySubmoduleEq (x y : submoduleInProof_6 (IhCases (Pt ℤ))) :
     W.ev s (up _ (x ⊔ y)) = W.ev s (up _ x) ⊔ W.ev s (up _ y) := by
   simp only [TightValInvCornerData.aevalIdentity_51, submoduleInProof_6.evalIdentity_23]
-private theorem atomIdentity_3 (ω : Fin 7 → ℝ≥0) (γ : ℝ) : up uniformOnInProof (.atom (.c ω γ)) = .atom (.c ω γ) := rfl
-private theorem atomIdentity_4 (γ : ℝ) : up uniformOnInProof (FrameElimCondition.o γ) = .atom (.t 0 {6} γ) := by
-  show submoduleInProof_6.atom (IhCases.t (fun l => ((0 : Pt ℤ) l : uniformOnInProof)) {6} γ) = _
+private theorem atomIdentity_3 (ω : Fin 7 → ℝ≥0) (γ : ℝ) : up IntSeq (.atom (.c ω γ)) = .atom (.c ω γ) := rfl
+private theorem atomIdentity_4 (γ : ℝ) : up IntSeq (FrameElimCondition.o γ) = .atom (.t 0 {6} γ) := by
+  show submoduleInProof_6.atom (IhCases.t (fun l => ((0 : Pt ℤ) l : IntSeq)) {6} γ) = _
   congr
 
 private theorem TightValInvCornerData.submoduleBound_101 (x₀ : submoduleInProof_6 (IhCases (Pt ℤ))) (l : List (submoduleInProof_6 (IhCases (Pt ℤ)))) :
@@ -45,30 +45,30 @@ private theorem TightValInvCornerData.depInProof_85 (t : FamElimInrDepNilData R.
     (List.mem_map.2 ⟨β, Finset.mem_toList.2 (Finset.mem_univ β), rfl⟩)).trans ?_
   rw [submoduleInProof_6.evalIdentity_20, submoduleInProof_6.atomIdentity, submoduleInProof_6.atomIdentity]; exact inf_le_right
 
-private def DistCondition {n : ℕ} (x : DepTightData (Pt uniformOnInProof) n) : Prop := x.y = 0 ∧ x.s ≤ x.t ∧ x.ElimInrCondition_2
+private def DistCondition {n : ℕ} (x : DepTightData (Pt IntSeq) n) : Prop := x.y = 0 ∧ x.s ≤ x.t ∧ x.ElimInrCondition_2
 private theorem forAllDataIff {α : Type} (q : α → Prop) (x y : submoduleInProof_6 α) : (x ⊓ y).ForAllDataInProof q ↔ x.ForAllDataInProof q ∧ y.ForAllDataInProof q := Iff.rfl
-private theorem distConditionIntegralIdentity {n : ℕ} (β : FamElimInrDepNilData n) (α : ℝ) : DistCondition (UltrafilterTendstoAtTopRepData.integralIdentity n β α : DepTightData (Pt uniformOnInProof) n) :=
+private theorem distConditionIntegralIdentity {n : ℕ} (β : FamElimInrDepNilData n) (α : ℝ) : DistCondition (UltrafilterTendstoAtTopRepData.integralIdentity n β α : DepTightData (Pt IntSeq) n) :=
   ⟨rfl, le_rfl, .inl fun h => by simpa [UltrafilterTendstoAtTopRepData.integralIdentity] using congrFun h β⟩
 private theorem rangeIdentity {n : ℕ} (hn : 0 < n) (l : Fin 7) : ∃ β : FamElimInrDepNilData n, β.submatrixIdentity = l := by
   cases l using Fin.lastCases with
   | last => exact ⟨none, rfl⟩
   | cast i => exact ⟨some (i, ⟨0, hn⟩), rfl⟩
 private theorem distConditionDep {n : ℕ} (hn : 0 < n) {ω : Fin 7 → ℝ≥0} (hω : ω ≠ 0) (γ : ℝ) :
-    DistCondition (s.aevalEqRange n ω γ : DepTightData (Pt uniformOnInProof) n) := by
+    DistCondition (s.aevalEqRange n ω γ : DepTightData (Pt IntSeq) n) := by
   obtain ⟨l, hl⟩ := Function.ne_iff.1 hω
   obtain ⟨β, rfl⟩ := rangeIdentity hn l
   exact ⟨rfl, zero_le, .inr fun h => hl (by simpa [UltrafilterTendstoAtTopRepData.aevalEqRange] using congrFun h β)⟩
-private theorem depSubmodule_5 (n : ℕ) : (s.M n : submoduleInProof_6 (DepTightData (Pt uniformOnInProof) n)).ForAllDataInProof DistCondition := by
+private theorem depSubmodule_5 (n : ℕ) : (s.M n : submoduleInProof_6 (DepTightData (Pt IntSeq) n)).ForAllDataInProof DistCondition := by
   simp only [UltrafilterTendstoAtTopRepData.M, submoduleInProof_6.submoduleIffForAllData, submoduleInProof_6.atomIff, List.mem_map, Finset.mem_toList]
   refine ⟨distConditionIntegralIdentity _ _, ?_⟩
   rintro _ ⟨β, -, rfl⟩
   exact ⟨distConditionIntegralIdentity _ _, rfl, zero_le, .inr fun h => by simpa using congrFun h β⟩
-private theorem depSubmodule_4 {n : ℕ} (hn : 0 < n) : (s.idealMvPowerSeries n : submoduleInProof_6 (DepTightData (Pt uniformOnInProof) n)).ForAllDataInProof DistCondition := by
+private theorem depSubmodule_4 {n : ℕ} (hn : 0 < n) : (s.idealMvPowerSeries n : submoduleInProof_6 (DepTightData (Pt IntSeq) n)).ForAllDataInProof DistCondition := by
   refine (forAllDataIff _ _ _).2 ⟨depSubmodule_5 s n, ?_⟩
   simp only [submoduleInProof_6.forAllData, submoduleInProof_6.atomIff, List.mem_map, Finset.mem_toList]
   exact ⟨distConditionDep s hn one_ne_zero 1, by rintro _ ⟨β, -, rfl⟩; exact distConditionIntegralIdentity _ _⟩
 
-private theorem TightValInvCornerData.evalMemTight {z} (hz : IntegralIdentityLogCondition R τ z) {x : submoduleInProof_6 (DepTightData (Pt uniformOnInProof) R.n)} (hx : x.ForAllDataInProof DistCondition) :
+private theorem TightValInvCornerData.evalMemTight {z} (hz : IntegralIdentityLogCondition R τ z) {x : submoduleInProof_6 (DepTightData (Pt IntSeq) R.n)} (hx : x.ForAllDataInProof DistCondition) :
     x.eval W.val ∈ W.Tight z := by
   refine submoduleInProof_6.ForAllDataInProof.evalBoundInProof_2 W.val (W.hTightMembership_2 z hz) (W.hTightMembership z hz) (hx.mono ?_)
   rintro ⟨y, s, t, β⟩ ⟨rfl, hst, hp⟩
@@ -119,11 +119,11 @@ theorem TightValInvCornerData.tightMembership {x : submoduleInProof_6 (IhCases (
     exact W.atomMemTight s hτ hn h0 (fun h' => by simp [h'] at hl) γ
 
 theorem TightValInvCornerData.evalNonpos {u g z} (θ : ℝ) (hu : (valuationSubringInProof.fin u).SubringLamCondition R) (hd : 0 < (valuationSubringInProof.fin u).depth R)
-    (h2 : 2 * (valuationSubringInProof.fin u).depth R < τ 6) (hg : 0 ≤ g) (hz : IntegralIdentityLogCondition R τ z) (e : z 6 = coeffEqSupport u) :
+    (h2 : 2 * (valuationSubringInProof.fin u).depth R < τ 6) (hg : 0 ≤ g) (hz : IntegralIdentityLogCondition R τ z) (e : z 6 = castNatSeq u) :
     W.ixImpl u (g * s.N) (W.ev s (.atom (.t z {6} θ))) (W.ev s (up _ (FrameElimCondition.o (g + θ)))) ≤ 0 := by
   have h0 : IntegralIdentityLogCondition R τ 0 := depthInProof_9 hτ
   have hg' : 0 ≤ g * s.N := mul_nonneg hg s.valuePos_7.le
-  have e6 : (s.isOpenMemTarget R.n (0 : Pt uniformOnInProof) {6} (g + θ)) =
+  have e6 : (s.isOpenMemTarget R.n (0 : Pt IntSeq) {6} (g + θ)) =
       ⟨0, (s.isOpenMemTarget R.n z {6} θ).s, 0, (s.isOpenMemTarget R.n z {6} θ).β - g * s.N⟩ := by
     simp only [UltrafilterTendstoAtTopRepData.isOpenMemTarget, DepTightData.mk.injEq, true_and]; ring
   have hcon := W.con u (g * s.N) z (s.isOpenMemTarget R.n z {6} θ).s (s.isOpenMemTarget R.n z {6} θ).β hu hd h2 hg' hz e
@@ -133,7 +133,7 @@ theorem TightValInvCornerData.evalNonpos {u g z} (θ : ℝ) (hu : (valuationSubr
   set M := (s.M R.n).eval W.val
   set O := (s.idealMvPowerSeries R.n).eval W.val
   set A := W.val (s.isOpenMemTarget R.n z {6} θ)
-  set B := W.val (s.isOpenMemTarget R.n (0 : Pt uniformOnInProof) {6} (g + θ))
+  set B := W.val (s.isOpenMemTarget R.n (0 : Pt IntSeq) {6} (g + θ))
   have lamGt_4 : ∀ z, IntegralIdentityLogCondition R τ z → M ∈ W.Tight z := fun z hz => W.evalMemTight hz (depSubmodule_5 s _)
   have tA : A ∈ W.Tight z := W.depMemTight s hn hz (Finset.singleton_nonempty 6) θ
   have tB : B ∈ W.Tight 0 := W.depMemTight s hn h0 (Finset.singleton_nonempty 6) _
@@ -149,7 +149,7 @@ theorem TightValInvCornerData.evalNonpos {u g z} (θ : ℝ) (hu : (valuationSubr
   linarith
 
 omit hτ hn in
-theorem TightValInvCornerData.evalLeDep_2 (x : submoduleInProof_6 (IhCases (Pt uniformOnInProof))) : W.ev s x ≤ (s.M R.n).eval W.val := by
+theorem TightValInvCornerData.evalLeDep_2 (x : submoduleInProof_6 (IhCases (Pt IntSeq))) : W.ev s x ≤ (s.M R.n).eval W.val := by
   have hO : (s.idealMvPowerSeries R.n).eval W.val ≤ (s.M R.n).eval W.val := by
     simp only [UltrafilterTendstoAtTopRepData.idealMvPowerSeries, submoduleInProof_6.evalIdentity_20]; exact inf_le_left
   induction x with
@@ -162,7 +162,7 @@ theorem TightValInvCornerData.evalLeDep_2 (x : submoduleInProof_6 (IhCases (Pt u
     exact e.trans_le (inf_le_of_left_le hx)
 
 private theorem TightValInvCornerData.surjectiveIffValuation {u g z} (θ : ℝ) (hu : (valuationSubringInProof.fin u).SubringLamCondition R) (hd : 0 < (valuationSubringInProof.fin u).depth R)
-    (h2 : 2 * (valuationSubringInProof.fin u).depth R < τ 6) (hg : 0 ≤ g) (hz : IntegralIdentityLogCondition R τ z) (e : z 6 = coeffEqSupport u) {S S' H P K : W.𝔏} {r ρ : ℝ}
+    (h2 : 2 * (valuationSubringInProof.fin u).depth R < τ 6) (hg : 0 ≤ g) (hz : IntegralIdentityLogCondition R τ z) (e : z 6 = castNatSeq u) {S S' H P K : W.𝔏} {r ρ : ℝ}
     (mvPowerSeries_4 : S' ∈ W.Tight z) (logInProof_18 : H ∈ W.Tight z) (evalIff_6 : P ∈ W.Tight 0) (h₁ : RealValuedLattice.rel S (S' ⊔ H) ≤ r)
     (h₂ : RealValuedLattice.rel S' P ≤ ρ) (h₃ : RealValuedLattice.rel S' (W.ev s (.atom (.t z {6} θ))) ≤ r) (YPairCondition : H ≤ K)
     (ConeCondition : P ⊓ W.ev s (up _ (FrameElimCondition.o (g + θ))) ≤ K) :
@@ -189,7 +189,7 @@ private theorem TightValInvCornerData.surjectiveIffValuation {u g z} (θ : ℝ) 
 
 omit hτ hn in
 private theorem TightValInvCornerData.relLeValuationSubring {ι : Type} [Fintype ι] {u : ι → ℕ → ℕ} {g : ι → ℝ} {z} {ω : Fin 7 → ℝ≥0} {γ ρ : ℝ}
-    {x y : submoduleInProof_6 (IhCases (Pt uniformOnInProof))} (hu : ∀ f, (valuationSubringInProof.fin (u f)).SubringLamCondition R ∧ 0 ≤ g f)
+    {x y : submoduleInProof_6 (IhCases (Pt IntSeq))} (hu : ∀ f, (valuationSubringInProof.fin (u f)).SubringLamCondition R ∧ 0 ≤ g f)
     (disjointSpan : Pairwise fun f f' => (valuationSubringInProof.fin (u f)).LinearIndependentCondition_2 R (.fin (u f'))) (hz : IntegralIdentityLogCondition R τ z)
     (hω : ∀ l, ω l = τ l ∨ ω l = 0 ∧ z l = 0) (hSubringIdentityDistinct : ω ≠ 0) (hValuePos_30 : 0 ≤ γ) (hγ : γ < ∑ f, (valuationSubringInProof.fin (u f)).depth R * g f)
     (matrixAddBoundGt : W.ev s x ∈ W.Tight z) (ty : W.ev s y ∈ W.Tight 0) (cut : W.ev s (.atom (.c ω γ)) ≤ W.ev s y)
@@ -217,7 +217,7 @@ private theorem TightValInvCornerData.relLeValuationSubring {ι : Type} [Fintype
 
 end
 
-section CMFieldPropertiesImpl
+section Auxiliary
 variable {k : FrameElimCondition} (hk : k.SignTypeAtomData)
 include hk
 omit hk in
@@ -260,9 +260,9 @@ private theorem valueNeZero_576 : k.w₁ ≠ 0 := fun h => by
 private theorem valueNeZero_619 : k.w₂ ≠ 0 := fun h => by
   have := hk.signType_3.1; have h1 := congrFun h 1; simp [FrameElimCondition.w₂] at h1; simp [h1] at this
 
-end CMFieldPropertiesImpl
+end Auxiliary
 
-section UnivGcdCondition
+section Auxiliary
 variable {τ : Fin 7 → ℝ≥0} (W : TightValInvCornerData X R τ) (s : UltrafilterTendstoAtTopRepData) (k : FrameElimCondition)
 
 private theorem TightValInvCornerData.atomLeTypes : W.ev s k.h ⊔ W.ev s (.atom (.c k.w₁ k.γ₁)) ≤ W.ev s (up _ k.k₁) ∧ ∀ q ∈ k.types,
@@ -281,7 +281,7 @@ private theorem TightValInvCornerData.atomLeAdd : W.ev s k.h ⊔ W.ev s (.atom (
   have := this.2 _ (List.mem_map.2 ⟨v, hvImpl, rfl⟩)
   rwa [TightValInvCornerData.aevalIdentitySubmoduleEq_2] at this
 
-end UnivGcdCondition
+end Auxiliary
 
 private theorem FinValuationSubringDepthAtomData.addBound_29 (h : notInPrime R δ a b c) {r₀ : ℕ} (F : FinValuationSubringDepthAtomData R r₀ a b c) (f : F.ι) (i : ℕ) :
     0 < F.u f i ∧ F.u f i ≤ c i := by
@@ -364,7 +364,7 @@ theorem relBound_56 {C : ℝ} (hC : 0 ≤ C) : ∃ C' ≥ 0, ∀ (s : Ultrafilte
     have hp : ∀ q ∈ k.submoduleInProof_316 a b c v, RealValuedLattice.rel (W.ev s q.1) (W.ev s q.2) ≤ r := fun q hq' => hq q (by
       simp only [List.mem_cons, List.not_mem_nil, or_false] at hv'
       rcases hv' with rfl | rfl <;> simp [FrameElimCondition.mvPolynomialLeCard, hq'])
-    set tendstoGtAtTop_2 : submoduleInProof_6 (IhCases (Pt uniformOnInProof)) := .atom (.t (toSubmoduleInProof a b (![a, b, c] v)) Finset.univ (k.θ + k.θ))
+    set tendstoGtAtTop_2 : submoduleInProof_6 (IhCases (Pt IntSeq)) := .atom (.t (toSubmoduleInProof a b (![a, b, c] v)) Finset.univ (k.θ + k.θ))
     set T := W.ev s tendstoGtAtTop_2
     have hK₁ : RealValuedLattice.rel T (W.ev s (up _ k.k₁)) ≤ r + C * r := by
       have q2Impl : RealValuedLattice.rel T (W.ev s (k.S₁ a b) ⊔ W.ev s k.h) ≤ r := by

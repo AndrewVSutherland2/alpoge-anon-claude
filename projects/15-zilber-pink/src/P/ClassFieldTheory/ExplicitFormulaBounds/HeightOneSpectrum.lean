@@ -2,7 +2,7 @@ import Mathlib
 import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.ExplicitFormulaBounds.IsGreatestIsSquare
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace IicPrimeCardCondition
 
 open NumberField IsDedekindDomain
@@ -102,4 +102,4 @@ theorem orderOfDvdCard {G : Type} [Group G] [Finite G] (σ : G) :
 end
 
 end IicPrimeCardCondition
-end DeductionImpl
+end ClassFieldTheory

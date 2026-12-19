@@ -24,14 +24,14 @@ theorem dependsOnImageInjective {q : ℕ} (ι : ℕ ↪ ℕ) {a : ℕ →₀ ZMo
 theorem submoduleSize_2 {Γ : Type} {Z : MixedSampleSpace → Γ} {I : Finset MixedAlphabetIndex} (h : DependsOn Z (I : Set MixedAlphabetIndex)) : IsDeterminedBy Z (submoduleSize I) :=
   fun _ _ e => h fun n hn => congrFun e ⟨n, hn⟩
 theorem dependsOnSubmoduleSize (I : Finset MixedAlphabetIndex) : DependsOn (submoduleSize I) (I : Set MixedAlphabetIndex) := fun _ _ e => funext fun n => e n n.2
-theorem topEqSubmoduleSize_2 (I : Finset MixedAlphabetIndex) : (FamElimInrDepNilData.cardLeMul I).top W = entropyFiltration W (submoduleSize I) := rfl
-theorem oneSmulSubringEq (I : Finset MixedAlphabetIndex) : (FamElimInrDepNilData.cardLeMul I).existsCharZeroIsAlgClosed W = negCoordinateFiltration W I := one_smul _ _
-theorem subringIff_3 {I : Finset MixedAlphabetIndex} {y : W.M.F} : (FamElimInrDepNilData.cardLeMul I).subringInProof_3 y ↔ RenamingDisjointCondition I y := by
-  rw [FamElimInrDepNilData.subringInProof_3, FamElimInrDepNilData.cardLeMul, inv_one, one_smul]
+theorem topEqSubmoduleSize_2 (I : Finset MixedAlphabetIndex) : (RenamedBlock.ofFinset I).top W = entropyFiltration W (submoduleSize I) := rfl
+theorem oneSmulSubringEq (I : Finset MixedAlphabetIndex) : (RenamedBlock.ofFinset I).smulNegCoordinateFiltration W = negCoordinateFiltration W I := one_smul _ _
+theorem subringIff_3 {I : Finset MixedAlphabetIndex} {y : W.M.F} : (RenamedBlock.ofFinset I).subringInProof_3 y ↔ RenamingDisjointCondition I y := by
+  rw [RenamedBlock.subringInProof_3, RenamedBlock.ofFinset, inv_one, one_smul]
 theorem submoduleSizeIdentity_7 {γ : mixedRenamingGroup} {I : Finset MixedAlphabetIndex} (h : Renaming γ.1 I) :
     γ • entropyFiltration W (submoduleSize I) = entropyFiltration W (submoduleSize I) ∧ γ • negCoordinateFiltration W I = negCoordinateFiltration W I := by
-  refine ⟨?_, (FamElimInrDepNilData.subIdentityBackEq (B := ⟨γ, I⟩) (B' := .cardLeMul I) h.valuationBoundIdentity.2).trans (oneSmulSubringEq I)⟩
-  rw [← FamElimInrDepNilData.topEqSubmoduleSize ⟨γ, I⟩, FamElimInrDepNilData.top, FamElimInrDepNilData.existsArithmeticAbelianHeights, h.valuationBoundIdentity.1]
+  refine ⟨?_, (RenamedBlock.subIdentityBackEq (B := ⟨γ, I⟩) (B' := .ofFinset I) h.valuationBoundIdentity.2).trans (oneSmulSubringEq I)⟩
+  rw [← RenamedBlock.topEqSubmoduleSize ⟨γ, I⟩, RenamedBlock.top, RenamedBlock.movedCoordinatePartition, h.valuationBoundIdentity.1]
   rfl
 
 theorem matrixZModIdentity_21 {x : PrimePowerFiltrationRule W (j + 1)} (hx : Eqv x) (ι : ℕ ↪ ℕ) (g : stableGLModPow p j) {a : VectorModPow p j} (ha : IsUniformLocal (linearForm _ ι a)) :
@@ -41,7 +41,7 @@ theorem finrankIdentity_8 (ι : ℕ ↪ ℕ) (g : stableGLModPow p j) (l : ℕ) 
   exact ((iffCardSubmoduleIndep.1 (coordGt (logHeightLeLog p j) ⟨fun _ : Unit => ι l, fun _ _ _ => rfl⟩)).1 ()).locInProof _
 theorem topEqFinrankIdentity_2 (ι : ℕ ↪ ℕ) (g : stableGLModPow p j) (l : ℕ) : (matrixZModSubgroupZMod ι g l).top W = entropyFiltration W (linearForm _ ι (column g l)) := by
   rw [← matrixZModIdentity_21 eqvSubmodule ι g (a := basisVec l) (finrankIdentity_8 ι 1 l), finsuppEqCoord, ← (coordInProof (logHeightLeLog p j) (ι l)).top,
-    ← (FamElimInrDepNilData.moveEqTop _ _).1, FamElimInrDepNilData.move, FamElimInrDepNilData.cardLeMul, mul_one, matrixZModSubgroupZMod]
+    ← (RenamedBlock.moveEqTop _ _).1, RenamedBlock.move, RenamedBlock.ofFinset, mul_one, matrixZModSubgroupZMod]
 theorem submoduleSizeEqSpan_2 (q : ℕ) (ι : ℕ ↪ ℕ) (s : Finset ℕ) :
     entropyFiltration W (submoduleSize (imageInjective q ι s)) = boxSum s fun l => entropyFiltration W (submoduleSize {coordIndex q (ι l)}) := by
   have list : ∀ t : List ℕ, t.Nodup →
@@ -78,13 +78,13 @@ theorem indRangeIdentity {Γ : Type} [Fintype Γ] {E : MixedSampleSpace → Γ} 
   obtain ⟨B, hB, -⟩ := hE.rangeIdentity ind.symm
   refine ⟨hx.1, matrixCondition hE.1, ?_, hx.2, submoduleMatrix_3 hE.1⟩
   simpa [hB.top] using (matrixCondition_5 B.topInProof ⟨B.topInProof_2.1, B.subringTop.1.monoSubsetUnionLeft⟩ ⟨B.topInProof_2.2, B.subringTop.2.monoSubsetUnionLeft⟩ hx.1
-    (FamElimInrDepNilData.topInProof_3 (hx.2.on hB.ge)) 1).1
+    (RenamedBlock.topInProof_3 (hx.2.on hB.ge)) 1).1
 
 variable {D : PrimeDigitModel W} {η l : ℝ} (h : IsAdmissibleWindow p η l) {G : PrimePowerFiltrationRule W j} (hG : IsGoodRule D η l j G)
   {c c' : Prop} [Decidable c] [Decidable c'] {L : MixedSampleSpace → ZMod (p ^ (j + 1))}
 include h hG
 theorem matrixConditionIfCongr (hL : IsUniformLocal L) : SubmoduleTopMatrixConditionFixData L (mvPolynomialEqAeval G c L) (mvPolynomialEqAeval G c' L) := by
-  have detEqUniv : IsPolarToInvariants (lowDigitExtension G L ⊞₂ G.up (j + 1) L) := by simpa using (hG.matrixIdentity_57 h hL).2.2 1 1
+  have argumentInProof_459 : IsPolarToInvariants (lowDigitExtension G L ⊞₂ G.up (j + 1) L) := by simpa using (hG.matrixIdentity_57 h hL).2.2 1 1
   refine ⟨(elimMemRange h hG hL).1, (elimMemRange h hG hL).1, ?_, (elimMemRange h hG hL).2, (elimMemRange h hG hL).2⟩
   by_cases e : c ↔ c'
   · rw [show mvPolynomialEqAeval G c' L = mvPolynomialEqAeval G c L from if_congr e.symm rfl rfl]
@@ -93,11 +93,11 @@ theorem matrixConditionIfCongr (hL : IsUniformLocal L) : SubmoduleTopMatrixCondi
     · rwa [iteEqLeftIteEqRightEq G hc, addIdentity_53 G (by tauto)]
     · rwa [addIdentity_53 G hc, iteEqLeftIteEqRightEq G (by tauto), boxMidIdentityEq]
 theorem logIdentity_10 (hL : IsUniformLocal L) : conePairing (mvPolynomialEqAeval G c L) (mvPolynomialEqAeval G c' L) = j * windowMass η + if c ∧ c' then Real.log p else 0 := by
-  have detEqUniv := (hG.matrixIdentity_57 h hL).1
+  have argumentInProof_459 := (hG.matrixIdentity_57 h hL).1
   by_cases hc : c <;> by_cases hc' : c' <;> simp only [mvPolynomialEqAeval, hc, hc', ite_true, ite_false, and_true, and_false]
   · rw [matrixEqPow, (hG.matrixEqLog h hL).2, add_comm]
-  · rw [detEqUniv, add_zero]
-  · rw [matrixIdentity, detEqUniv, add_zero]
+  · rw [argumentInProof_459, add_zero]
+  · rw [matrixIdentity, argumentInProof_459, add_zero]
   · rw [matrixEqPow, hG.powEqFinrank h (hL.comp (polynomialIdentityZMod j.le_succ)), add_zero]
 theorem matrixEqLog_2 (hL : IsUniformLocal L) : conePairing (mvPolynomialEqAeval G c L) (entropyFiltration W L) = j * windowMass η + if c then Real.log p else 0 := by
   by_cases hc : c <;> simp only [mvPolynomialEqAeval, hc, ite_true, ite_false]

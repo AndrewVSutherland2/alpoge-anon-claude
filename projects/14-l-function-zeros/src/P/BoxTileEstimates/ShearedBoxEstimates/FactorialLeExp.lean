@@ -49,13 +49,13 @@ theorem zModIdentity_276 {n : ℕ} [NeZero n] (s : ℤ) (h0 : 0 ≤ s) (h1 : s <
   rw [Int.cast_natCast, ZMod.val_natCast_of_lt hk, Int.cast_natCast]
 
 theorem zModIdentity_254 {N : σ → ℕ} [∀ α, NeZero (N α)] (v : ℤ) (z : Box N) (π : Pl)
-    (h : artinLSeries_24 e v z π = false) (q : ℕ) :
-    ((((e.mvPolynomialDvdAeval v z (e.up π)).val : ℕ) : ZMod q)) =
+    (h : shearOverflow e v z π = false) (q : ℕ) :
+    ((((e.boxShearEquiv v z (e.up π)).val : ℕ) : ZMod q)) =
       (((((z (e.up π)).val : ℤ) + v * (z (e.lo π)).val : ℤ)) : ZMod q) := by
   rw [InjectiveElimCondition.zModIdentity_23]
   have hw : 0 ≤ ((z (e.up π)).val : ℤ) + v * ((z (e.lo π)).val : ℤ) ∧
       ((z (e.up π)).val : ℤ) + v * ((z (e.lo π)).val : ℤ) < (N (e.up π) : ℤ) := by
-    simp only [artinLSeries_24, decide_eq_false_iff_not, not_or, not_lt, not_le] at h
+    simp only [shearOverflow, decide_eq_false_iff_not, not_or, not_lt, not_le] at h
     exact h
   have hcast : z (e.up π) + (((v * ((z (e.lo π)).val : ℤ) : ℤ)) : ZMod (N (e.up π))) =
       (((((z (e.up π)).val : ℤ) + v * (z (e.lo π)).val : ℤ)) : ZMod (N (e.up π))) := by
@@ -101,13 +101,13 @@ variable {Pl rInProof_4 σ : Type} [Fintype Pl] [Fintype σ] [DecidableEq σ] (e
 
 open Classical in
 theorem submoduleZModLeCard_2 {Q : σ → ℕ} [∀ α, NeZero (Q α)] (B : MixedSampleSpace → Box Q) (hB : IsUniformLocal B) (v : ℤ) {realInProof_100 : ℝ}
-    (hValuePos_35 : 0 < realInProof_100) (hMatrixBound : ArtinLSeriesCondition_2 e Q (|v| * realInProof_100) 1) {m : ℕ} [NeZero m] (E : σ → MixedSampleSpace → ZMod m) {τ : ℝ}
+    (hValuePos_35 : 0 < realInProof_100) (hMatrixBound : SideRatioBound e Q (|v| * realInProof_100) 1) {m : ℕ} [NeZero m] (E : σ → MixedSampleSpace → ZMod m) {τ : ℝ}
     (hE : SubmoduleCondition_2 τ E (fun α => lieLeNorm fun o => B o α)) :
     eventProbability (fun o => (fun π => ((((submoduleZMod_36 e v B o π)).val : ℕ) : ZMod m)) ≠
              fun π => E (e.up π) o + (v : ZMod m) * E (e.lo π) o) ≤ Fintype.card Pl * (1 / realInProof_100 + 2 * τ) := by
   have hsub : ∀ o, (fun π => ((((submoduleZMod_36 e v B o π)).val : ℕ) : ZMod m)) ≠
       (fun π => E (e.up π) o + (v : ZMod m) * E (e.lo π) o) →
-      ∃ π ∈ Finset.univ, (artinLSeries_24 e v (B o) π = true ∨
+      ∃ π ∈ Finset.univ, (shearOverflow e v (B o) π = true ∨
         (E (e.up π) o ≠ submoduleInProof_2 m (lieLeNorm fun o => B o (e.up π)) o ∨ E (e.lo π) o ≠ submoduleInProof_2 m (lieLeNorm fun o => B o (e.lo π)) o)) := by
     intro o hNeInProof
     by_contra hallImpl
@@ -115,13 +115,13 @@ theorem submoduleZModLeCard_2 {Q : σ → ℕ} [∀ α, NeZero (Q α)] (B : Mixe
     apply hNeInProof
     funext π
     obtain ⟨hw, hu, hl⟩ := hallImpl π (Finset.mem_univ _)
-    have hw' : artinLSeries_24 e v (B o) π = false := by simpa using hw
-    show ((((e.mvPolynomialDvdAeval v (B o) (e.up π))).val : ℕ) : ZMod m) = _
+    have hw' : shearOverflow e v (B o) π = false := by simpa using hw
+    show ((((e.boxShearEquiv v (B o) (e.up π))).val : ℕ) : ZMod m) = _
     rw [zModIdentity_254 e v (B o) π hw' m, hu, hl]
     simp only [submoduleInProof_2, lieLeNorm]
     push_cast
     ring
-  have hπ : ∀ π : Pl, eventProbability (fun o => artinLSeries_24 e v (B o) π = true ∨
+  have hπ : ∀ π : Pl, eventProbability (fun o => shearOverflow e v (B o) π = true ∨
       (E (e.up π) o ≠ submoduleInProof_2 m (lieLeNorm fun o => B o (e.up π)) o ∨ E (e.lo π) o ≠ submoduleInProof_2 m (lieLeNorm fun o => B o (e.lo π)) o)) ≤
         1 / realInProof_100 + 2 * τ := by
     intro π
@@ -130,7 +130,7 @@ theorem submoduleZModLeCard_2 {Q : σ → ℕ} [∀ α, NeZero (Q α)] (B : Mixe
     have h3 := hE.2 (e.lo π)
     have h4 := addBound_71 (fun o => E (e.up π) o ≠ submoduleInProof_2 m (lieLeNorm fun o => B o (e.up π)) o)
       (fun o => E (e.lo π) o ≠ submoduleInProof_2 m (lieLeNorm fun o => B o (e.lo π)) o)
-    have h5 := addBound_71 (fun o => artinLSeries_24 e v (B o) π = true)
+    have h5 := addBound_71 (fun o => shearOverflow e v (B o) π = true)
       (fun o => E (e.up π) o ≠ submoduleInProof_2 m (lieLeNorm fun o => B o (e.up π)) o ∨ E (e.lo π) o ≠ submoduleInProof_2 m (lieLeNorm fun o => B o (e.lo π)) o)
     linarith
   calc _ ≤ _ := unfoldMeasureRealMonoLe_2 hsub
@@ -150,7 +150,7 @@ theorem coreEqRes_4 (w : ZeroFreeHalfPlane.PairMemDomUpperData) (P : Nat.Primes)
   have hlab : labSpanRange (w.sys P naturalInProof_35) n (coneInProof_2 n fun _ => 1) 0 E₁ E₂ ((s : OnePoint (ZMod (P : ℕ)))) =
       spanRange (w.sys P naturalInProof_35) n (coneInProof_2 n 1) (fun o => E₁ o + ((s.val : ℕ) : ZMod ((P : ℕ) ^ n)) * E₂ o) ⊞₂
         spanRange (w.sys P naturalInProof_35) n 0 E₂ := rfl
-  rw [hlab, valueEqZero_37 (w.sys P naturalInProof_35) h₂, boxEqTop, tendstoGtSingle (w.sys P naturalInProof_35) w.fueterPolyaConjectureStatement le_rfl hL]
+  rw [hlab, valueEqZero_37 (w.sys P naturalInProof_35) h₂, boxEqTop, tendstoGtSingle (w.sys P naturalInProof_35) w.window_spec le_rfl hL]
   have hred : (lowDigits (P : ℕ) n ∘ fun o => E₁ o + ((s.val : ℕ) : ZMod ((P : ℕ) ^ n)) * E₂ o) =
       fun o => E₁ o + ((s.val : ℕ) : ZMod ((P : ℕ) ^ n)) * E₂ o := funext fun o => polynomialIdentityEqX _
   rw [hred, (w.core P).rangeStepEq hL.1]
@@ -266,8 +266,8 @@ theorem powPosHqLe {T Θ q n : ℝ} (hT : 100 ≤ T) {c : ℕ} (hc : 64 ≤ c) (
   have hT0Impl : 0 < T := by linarith
   have isPreconnectedInProof_12 : 0 < T ^ c := pow_pos hT0Impl c
   have hq' : T ^ c ≤ q := le_trans (le_mul_of_one_le_left isPreconnectedInProof_12.le hn) hq
-  have differentiableOnEqExp : Real.log (T ^ c) ≤ Real.log q := Real.log_le_log isPreconnectedInProof_12 hq'
-  rw [Real.log_pow] at differentiableOnEqExp
+  have argumentInProof_397 : Real.log (T ^ c) ≤ Real.log q := Real.log_le_log isPreconnectedInProof_12 hq'
+  rw [Real.log_pow] at argumentInProof_397
   have hl2Impl : Real.log 2 ≤ Real.log T := Real.log_le_log (by norm_num) (by linarith)
   have hLogEqLogNonneg := Real.log_two_gt_d9
   have hTarget_2 : (64 : ℝ) ≤ c := by exact_mod_cast hc

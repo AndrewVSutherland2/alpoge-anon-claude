@@ -8,7 +8,7 @@ open Set Filter Topology Metric Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.FormsL2Norm.OrderLaurentSeriesTheory
-open GenusImpl PointedCurveAlgebra
+open PointedCurveNormalForms PointedCurveAlgebra
 open Hyperbolic (Space detIdentity)
 
 variable {A : Subalgebra ℂ ℂ⸨X⸩} {Y : Type} [TopologicalSpace Y]

@@ -1,7 +1,7 @@
 import P.ArithmeticVariants.GrowthSteps.ClsPrimesCondition
 
 noncomputable section
-namespace Arithmetic.Variants.PointsImpl.HeightTransferCondition_4
+namespace Arithmetic.Variants.GrowthSteps.HeightTransferCondition_4
 open MvPolynomial NumberField Arithmetic.V Arithmetic.V.GrowthSteps
 open Arithmetic.Variants.Toolkit.ParameterDependence.NumberFieldCardCondition_3.DetMulRowPadicNormTheory (valuationIdentityEqSum elimEqInl_5)
 open Fintype (card)
@@ -106,4 +106,4 @@ theorem hcoordHspan : NumberFieldMatrixCondition_34 := by
     rw [hquot]
     exact ((hdir b).2 I y hI (hkill b y I hzeroImpl) l).2 w hIsMaximalEqIdeal_2
 
-end Arithmetic.Variants.PointsImpl.HeightTransferCondition_4
+end Arithmetic.Variants.GrowthSteps.HeightTransferCondition_4

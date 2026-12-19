@@ -7,7 +7,7 @@ noncomputable section
 namespace MixedShimura.T
 open Matrix Complex PureShimura PureShimura.L PureShimura.AdelicGaloisAction PureShimura.AdelicGaloisAction.RangeIsAlgClosedCondition PureShimura.AdelicGaloisAction.arithmeticActionSubring OptimalSubvarieties.LT.ReindexApplyFromBlocksTheory SubmoduleFinAttributeCandData
 open SiegelModularVarieties (matrixSymplecticGroup Pt idealMvPowerSeries_2 SubringIsHomogeneousOneData submoduleAddSubmonoid pNeEval)
-open OptimalSubvarieties (rootMultiplicityEqD boundedDegreeMembership coeffMembership LowLieCondition low detEqUniv rankLeMinpoly)
+open OptimalSubvarieties (rootMultiplicityEqD boundedDegreeMembership coeffMembership LowLieCondition low upperLeftSiegelDomain rankLeMinpoly)
 open OptimalSubvarieties.LieSubmoduleSubmoduleCondition_3 (addIdentity_98 subIdentity_20 matrixSmulApplyEq iffMatrixOneApply lowIff_2 aIdentity_17)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g r : ℕ}
@@ -50,7 +50,7 @@ def lieInProof_96 (g r : ℕ) : SiegelModularVarieties.Lie (g + r) where
   lie_mem' a b := lowIdentity_21 ⟨a.1, 0, a.2⟩ ⟨b.1, 0, b.2⟩
 theorem submoduleZeroMem_4 {A : matrixSymplecticGroup (g + r) ℚ} (a : A ∈ lieInProof_96 g r) : LowLieCondition (toLinearMapMapLie A) :=
   ⟨iffMatrixOneApply.2 ⟨(submoduleInProof_150 _ ℚ).zero_mem, a.1⟩, 0, (lowIff_2 0).2 ⟨(lieInProof_96 g r).zero_mem.2, a.2⟩⟩
-theorem filterMembership (B : SubmoduleFinAttributeCandData g) {x : B.P r} (m : x.1 ∈ detEqUniv g r) : B.filterInProof_4 x ∈ B.E.X ↔ x.2 ∈ B.D.X :=
+theorem filterMembership (B : SubmoduleFinAttributeCandData g) {x : B.P r} (m : x.1 ∈ upperLeftSiegelDomain g r) : B.filterInProof_4 x ∈ B.E.X ↔ x.2 ∈ B.D.X :=
   (B.prodIdentity_2.2.1 _ _).trans (and_iff_right (B.singleIdentity_6.2.2.2.2.1.1 m.2))
 theorem submoduleIffCoeffMembership {B : SubmoduleFinAttributeCandData g} {𝔩 : SiegelModularVarieties.Lie (g + r)} {a : MatrixMvPolynomialCondition B.E.n ℚ} :
     a ∈ Submodule.span ℚ {a : MatrixMvPolynomialCondition B.E.n ℚ | ∃ A ∈ 𝔩, coeffMembership A = B.ρ fun i => a (B.e (.inl i))} ↔
@@ -84,17 +84,17 @@ theorem lieSubalgebraIffCoeffMembership {A : matrixSymplecticGroup (g + r) ℚ} 
         rw [(q _ 0 0 _ 0 _ 0 _ 0).2.2.1] at u
         rw [Ring.lie_def, (q _ _ 0 _ _ _ _ _ _).2.2.2.2 z z', (q _ 0 0 _ 0 _ 0 _ 0).2.2.1, u, mul_zero, zero_mul, sub_self]⟩ }
   exact ⟨fun m => (LieSubalgebra.lieSpan_le (K := W)).2 subset_rfl m, fun m => LieSubalgebra.subset_lieSpan m⟩
-theorem lieMemSubmoduleSubmodule {T : Pt (g + r)} (h : T ∈ detEqUniv g r) : OptimalSubvarieties.SubSubmoduleCondition (lieInProof_96 g r) T ∧ ∀ T' ∈ detEqUniv g r, T' ∈ OptimalSubvarieties.submoduleSubmodule (lieInProof_96 g r) T := by
+theorem lieMemSubmoduleSubmodule {T : Pt (g + r)} (h : T ∈ upperLeftSiegelDomain g r) : OptimalSubvarieties.SubSubmoduleCondition (lieInProof_96 g r) T ∧ ∀ T' ∈ upperLeftSiegelDomain g r, T' ∈ OptimalSubvarieties.submoduleSubmodule (lieInProof_96 g r) T := by
   have a := fun T h => ((l.extInProof_3 g r).2.2 T h).1
   refine ⟨(((l.extInProof_3 g r).2.2 T h).2.2.2.1 (lieInProof_96 g r) fun A a => ⟨a.1, 0, a.2⟩).2 fun A u => (LieSubalgebra.mem_normalizer_iff _ _).2
     fun B b => lowIdentity_21 ((a T h).2.1 A u) ⟨b.1, 0, b.2⟩, fun T' h' => ⟨h', OptimalSubvarieties.LieSubmoduleSubmoduleCondition_3.toCMemIntegralBound.2 fun f => ?_⟩⟩
   have s := fun T h => ((a T h).2.1 _ (OptimalSubvarieties.LieSubmoduleSubmoduleCondition_3.toCMemIntegralBound.1 (a T h).2.2 f)).1
-  have e : ∀ T ∈ detEqUniv g r, ∀ j, (OptimalSubvarieties.grImpl T).map f *ᵥ low ℚ g j = f (-I) • low ℚ g j := fun T hT j =>
+  have e : ∀ T ∈ upperLeftSiegelDomain g r, ∀ j, (OptimalSubvarieties.grImpl T).map f *ᵥ low ℚ g j = f (-I) • low ℚ g j := fun T hT j =>
     (OptimalSubvarieties.LieSubmoduleSubmoduleCondition_3.lowIffInl _ _ j).2 fun y => by
       rw [Matrix.map_apply, (OptimalSubvarieties.LieSubmoduleSubmoduleCondition_3.lowIffInl _ _ j).1 ((((l.extInProof_9 g r T hT).2.1 _).2 rfl).2.2 j), apply_ite f, map_zero]
   rw [Matrix.map_sub f f.map_sub]
   exact ⟨(submoduleInProof_150 _ ℚ).sub_mem (s _ h') (s _ h), fun j => by rw [sub_mulVec, e T h, e T' h', sub_self, zero_smul]⟩
-theorem coeffMembershipEqOfReal {T : Pt (g + r)} (h : T ∈ detEqUniv g r) : coeffMembership (OptimalSubvarieties.grImpl T) = (SiegelModularVarieties.ofRealIdentity (rankLeMinpoly T)).map ofReal := by
+theorem coeffMembershipEqOfReal {T : Pt (g + r)} (h : T ∈ upperLeftSiegelDomain g r) : coeffMembership (OptimalSubvarieties.grImpl T) = (SiegelModularVarieties.ofRealIdentity (rankLeMinpoly T)).map ofReal := by
   rw [(l.extInProof_9 g r T h).2.2.1]
   exact ((l.extInProof_7 g r).1 ℂ _ 0 0 _ 0 _ 0 _ 0).2.2.1
 
@@ -102,7 +102,7 @@ variable {B B' : SubmoduleFinAttributeCandData g} {B₂ : SubmoduleFinAttributeC
   {e₂ : Fin B.E.n ⊕ Fin B'.E.n ≃ Fin E₂.n} {b : Fin B.DsImpl.n → matrixSymplecticGroup g ℤ} {b' : Fin B'.DsImpl.n → matrixSymplecticGroup g ℤ} {b₂ : Fin B₂.DsImpl.n → matrixSymplecticGroup (g + g) ℤ}
   {Λ : Matrix (Fin B₂.E.n) (Fin E₂.n) ℤ} (h : matrixInProof_25 e e₂ b b' b₂ Λ)
 include h
-theorem matrixInProof_25.filterInProof_4 {x : B.P r} {x' : B'.P r} (m : x.1 ∈ detEqUniv g r) (m' : x'.1 ∈ detEqUniv g r) :
+theorem matrixInProof_25.filterInProof_4 {x : B.P r} {x' : B'.P r} (m : x.1 ∈ upperLeftSiegelDomain g r) (m' : x'.1 ∈ upperLeftSiegelDomain g r) :
     B₂.filterInProof_4 (r := r + r) (boundedDegreeMembership x.1 x'.1, degreeOfEqMinpoly e x.2 x'.2) = Λ.map (Int.cast : ℤ → ℝ) *ᵥ elimBound_2 e₂ (B.filterInProof_4 x) (B'.filterInProof_4 x') := by
   have m₂ := (addIff_5 _ _).2 ⟨m, m'⟩
   have c : SiegelModularVarieties.ofRealIdentity (rankLeMinpoly (boundedDegreeMembership x.1 x'.1)) = psImpl g ℝ (SiegelModularVarieties.ofRealIdentity (rankLeMinpoly x.1), SiegelModularVarieties.ofRealIdentity (rankLeMinpoly x'.1)) := Matrix.map_injective ofReal_injective (by
@@ -133,13 +133,13 @@ theorem matrixInProof_25.den (G : OptimalSubvarieties.DomIntegralIdentityFinFace
   have t := (((x.lv E₂ 3).1 γ).1 hγ).1
   have o' := (TorCondition.algebraicIndependentEqZero x.lv x.mulVecLinArithmeticAction t o).1
   have s := FiniteDimensionalMatrixCondition.mono (Y := PP.sup C1 * N ^ 2) (h1 P _ _ N q o' (TorCondition.mulVecLinInProof t d)).1 (by gcongr; exact Finset.le_sup hP)
-  obtain ⟨N', nb, totalDegreeIffEval⟩ := (ha _ (E₂.n * (A * (PP.sup C1 * N ^ 2))) (Submodule.map_le_iff_le_comap.2 (FiniteDimensionalMatrixCondition.adjoinEqTop s fun w u v =>
+  obtain ⟨N', nb, argumentInProof_518⟩ := (ha _ (E₂.n * (A * (PP.sup C1 * N ^ 2))) (Submodule.map_le_iff_le_comap.2 (FiniteDimensionalMatrixCondition.adjoinEqTop s fun w u v =>
     Submodule.subset_span ⟨⟨_, u, rfl⟩, Λ *ᵥ w, (TorCondition.castInProof _ _).symm, fun i => FiniteDimensionalMatrixCondition.valuationLePow (fun j => by
       rw [← Int.natCast_natAbs]; exact_mod_cast hA ⟨(i, j), rfl⟩) v⟩))).1 _
     (h.evalIdentity.inlEqMvPolynomial (fun w => by rw [matrixCast_4, h.colIdentity]) (h.castInProof_13 l o'.1) o')
   obtain ⟨η, i, j⟩ := h.subgroupEquiv_2 G.f.coefficientNormInProof_4 G.f.coeffX x.lv (inv_mem hγ)
   refine ⟨N', nb.trans (hk _), ?_⟩
-  convert TorCondition.mulVecLinInProof i totalDegreeIffEval using 1
+  convert TorCondition.mulVecLinInProof i argumentInProof_518 using 1
   rw [← Submodule.map_comp, ← Submodule.map_comp]
   refine congrArg (Submodule.map · _) (LinearMap.ext fun w => ?_)
   simp only [LinearMap.comp_apply, mulVecLin_apply, j]
@@ -153,7 +153,7 @@ theorem matrixInProof_25.ackMembership (ρ' : B'.ρ = rangeInclusion ℚ b') (ρ
   have evalIdentity : MatrixMulApplyCondition B'.E B₂.E (β.map Int.cast) := ⟨fun v w q => by
     rw [matrixCast_4, mulVecLin_apply, mulVecLin_apply, hβ, hβ] at q
     exact ((elimBoundIff_2 _ _ _ _).1 (h.inj q)).2, fun v w => by rw [hβ, hβ, hβ, ← h.colIdentity, elimBoundIdentity_2 h.p₂, mulVec_zero]⟩
-  have valuationBound : ∀ z : B'.P r, z.1 ∈ detEqUniv g r → B'.filterInProof_4 z ∈ B'.E.X → B₂.filterInProof_4 (r := r + r) (boundedDegreeMembership x.1 z.1, degreeOfEqMinpoly e x.2 z.2) ∈ B₂.E.X := fun z u v =>
+  have valuationBound : ∀ z : B'.P r, z.1 ∈ upperLeftSiegelDomain g r → B'.filterInProof_4 z ∈ B'.E.X → B₂.filterInProof_4 (r := r + r) (boundedDegreeMembership x.1 z.1, degreeOfEqMinpoly e x.2 z.2) ∈ B₂.E.X := fun z u v =>
     (filterMembership B₂ ((addIff_5 _ _).2 ⟨hx.1, u⟩)).2 ((h.p.2.1 _ _).2 ⟨hx.2, (filterMembership B' u).1 v⟩)
   have pderivGt : ∀ w, ad B₂.E.L ℝ (B₂.filterInProof_4 (r := r + r) (boundedDegreeMembership x.1 x'.1, degreeOfEqMinpoly e x.2 x'.2)) *ᵥ (matrixInProof_4 (β.map Int.cast) *ᵥ w) =
       matrixInProof_4 (β.map Int.cast) *ᵥ (ad B'.E.L ℝ (B'.filterInProof_4 x') *ᵥ w) := fun w => by

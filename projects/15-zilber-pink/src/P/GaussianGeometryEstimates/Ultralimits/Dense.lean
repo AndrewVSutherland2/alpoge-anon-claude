@@ -25,7 +25,7 @@ theorem inlConditionIdentity (x : S.X) : ∃ y, S.InlCondition y x.1 ∧ S.ht y 
         ⟨_, S.rep x, S.inlConditionRep x, rfl⟩ (lt_add_of_pos_right (S.D x) hε)
     exact ⟨x.1, x.2, y', hy', by rwa [dist_self], lt⟩
   exact ⟨y, hy, le_antisymm le (S.csInfLeInlConditionLe hy)⟩
-theorem inlConditionEqSupportMonomial {a : ℝ≥0} {x : S.X} (hx : x ∈ S.isBoundedAtImInftyGtModularForm a) :
+theorem inlConditionEqSupportMonomial {a : ℝ≥0} {x : S.X} (hx : x ∈ S.integerStepWithin a) :
     ∃ y, S.InlCondition y x.1 ∧ S.ht y = S.D x ∧ ∀ i, BinaryForms.IsIntegerStepWithin (y i) ⌈(a : ℝ) * S.lam i⌉₊ := by
   obtain ⟨y, hy, hD⟩ := S.inlConditionIdentity x
   have range := TransIsBigOCeilLtAddOneTheory.addEqFilter (fun i => by positivity)
@@ -50,11 +50,11 @@ theorem natAbsEqMul_2 (t : ℝ≥0) (x : S.X) : S.D (t • x) = t * S.D x := by
     have tpos : (0 : ℝ) < t := NNReal.coe_pos.2 (pos_iff_ne_zero.2 ht)
     calc (t : ℝ) * S.D x ≤ t * ((t : ℝ)⁻¹ * S.D (t • x)) := by gcongr
       _ = S.D (t • x) := by rw [← mul_assoc, mul_inv_cancel₀ tpos.ne', one_mul]
-private theorem repLeastLe_2 (g : ProjectiveVarietiesImpl) (x : S.X) : S.D (g • x) ≤ S.D x := by
+private theorem repLeastLe_2 (g : RenamingSeq) (x : S.X) : S.D (g • x) ≤ S.D x := by
   obtain ⟨y, hy, hD⟩ := S.inlConditionIdentity x
   obtain ⟨hy', e⟩ := InlCondition.valuationStrictBound hy g
   exact (S.csInfLeInlConditionLe (x := g • x) hy').trans (e.trans hD).le
-theorem antisymmInvSmulSmulEq (g : ProjectiveVarietiesImpl) (x : S.X) : S.D (g • x) = S.D x :=
+theorem antisymmInvSmulSmulEq (g : RenamingSeq) (x : S.X) : S.D (g • x) = S.D x :=
   le_antisymm (S.repLeastLe_2 g x) (by simpa using S.repLeastLe_2 g⁻¹ (g • x))
 theorem addBound_47 (x z : S.X) : S.D (x ⊞ z) ≤ S.D x + S.D z := by
   obtain ⟨y, hy, hD⟩ := S.inlConditionIdentity x
@@ -65,9 +65,9 @@ theorem lowerSemicontinuousInProof : LowerSemicontinuous S.D := by
   refine lowerSemicontinuous_iff_isClosed_preimage.2 fun c =>
     isClosed_of_closure_subset fun x hx => ?_
   obtain ⟨y, hy, le⟩ := cBound_9 (S.inlConditionRep x) (c := c) fun ε hε => by
-    obtain ⟨x', hx', isOpenMemTarget⟩ := Metric.mem_closure_iff.1 hx ε hε
+    obtain ⟨x', hx', argumentInProof_479⟩ := Metric.mem_closure_iff.1 hx ε hε
     obtain ⟨y', hy', hD⟩ := S.inlConditionIdentity x'
-    exact ⟨x'.1, x'.2, y', hy', isOpenMemTarget, hD.trans_lt (lt_add_of_le_of_pos hx' hε)⟩
+    exact ⟨x'.1, x'.2, y', hy', argumentInProof_479, hD.trans_lt (lt_add_of_le_of_pos hx' hε)⟩
   exact (S.csInfLeInlConditionLe hy).trans le
 theorem repLeastLe (a : ℝ≥0) (x : S.X) : S.D (S.inlConditionLeDist a x) ≤ S.D x := by
   obtain ⟨y, hy, hD⟩ := S.inlConditionIdentity x
@@ -81,14 +81,14 @@ theorem shortLipschitzWithLe (a : ℝ≥0) (x : S.X) : idealEqLog (S.inlConditio
   exact short
 theorem tendstoGtAtTop_11 (x : S.X) : Tendsto (fun a => S.inlConditionLeDist a x) atTop (𝓝 x) := by
   refine Metric.tendsto_atTop.2 fun ε hε => ?_
-  obtain ⟨x', hx', isOpenMemTarget⟩ := Metric.mem_closure_iff.1 x.2.2 (ε / 2) (half_pos hε)
+  obtain ⟨x', hx', argumentInProof_479⟩ := Metric.mem_closure_iff.1 x.2.2 (ε / 2) (half_pos hε)
   obtain ⟨a, ha⟩ := Set.mem_iUnion.1 hx'
   refine ⟨a + 1, fun a' ha' => ?_⟩
   have short := (lipschitzWithInProof_6 S a').dist_le_mul x.1 x'
   rw [xIdentity_65 ha ha', NNReal.coe_one, one_mul] at short
   exact (dist_triangle _ x' _).trans_lt
-    ((add_lt_add (short.trans_lt isOpenMemTarget) (dist_comm x.1 x' ▸ isOpenMemTarget)).trans_eq (add_halves ε))
-theorem denseInProof_11 : Dense (⋃ a, S.isBoundedAtImInftyGtModularForm a) := fun x =>
+    ((add_lt_add (short.trans_lt argumentInProof_479) (dist_comm x.1 x' ▸ argumentInProof_479)).trans_eq (add_halves ε))
+theorem denseInProof_11 : Dense (⋃ a, S.integerStepWithin a) := fun x =>
   mem_closure_of_tendsto (S.tendstoGtAtTop_11 x)
     (.of_forall fun a => Set.mem_iUnion.2 ⟨2 * a, S.filterMemLam a x.1 x.2⟩)
 end IndepCondition

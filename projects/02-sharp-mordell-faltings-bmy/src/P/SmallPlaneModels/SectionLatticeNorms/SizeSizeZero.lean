@@ -155,7 +155,7 @@ private theorem qEqZero_18 {q : (subringInProof_31 F H)[X]}
   rw [← coeff_map, hq o, coeff_zero]
 
 section Level
-variable {G : ℕ → ℕ} (hG : ValuationCondition G) {i b : ℕ}
+variable {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b : ℕ}
 include hG
 
 theorem sizeLePow_63 {p : (subringInProof_31 F H)[X]}

@@ -4,7 +4,7 @@ import P.TranscendenceValuations.ProjectiveEndomorphisms.LengthSingletonLengthAp
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
 
-namespace DynamicalSmallPoints.ContainsSpecialLinearImpl
+namespace DynamicalSmallPoints.PreimageHeightDrop
 open MvPolynomial Module ValuationHeightToolkit ProjectiveDynamics
 noncomputable section
 variable {L : Type} [Field L] {N : ℕ}
@@ -15,4 +15,4 @@ def IsHomogeneousHomogeneousComponent (Φ : Fin (N + 1) → ModelEmbZetaZetaData
   ∃ (p : Fin a → Fin (N + 1)) (q : Fin b → Fin (N + 1)), g = (∏ i, Φ (p i)) * ∏ i, X (q i)
 
 end
-end DynamicalSmallPoints.ContainsSpecialLinearImpl
+end DynamicalSmallPoints.PreimageHeightDrop

@@ -23,12 +23,12 @@ theorem yLeMinpolyIdentity (existsSubmoduleDual : AnalyticAtFderivCondition) (le
   obtain ⟨-, -, -, -, differentiableAtGtTop⟩ := minpolyIdentity D c
   obtain ⟨m1, prodEqMul, -⟩ := c.bij.2 _ (AutomorphicForms.P.mvPolynomialEqSum (D := D))
   refine ⟨k, fun P c₀ c0 => ?_⟩
-  obtain ⟨𝒞, fin, evalEqFderiv⟩ := existsSubmoduleDual D P c₀ c0
+  obtain ⟨𝒞, fin, argumentInProof_463⟩ := existsSubmoduleDual D P c₀ c0
   obtain ⟨A, hA⟩ := leCiSupBddAboveRangeLe D P c₀ c0
   obtain ⟨K, hK⟩ := exists_nat_ge A
   refine ((eventually_all_finite fin (p := fun a (k₁ : ℕ) => ∀ y V (B : ℕ) (X : ℝ), y ∈ a.set → D.KillingFormToSubmoduleCondition P c₀ y → D.SubSubmoduleCondition V y → D.MatrixSubmoduleCondition V B →
     2 ≤ X → B ≤ X → Real.exp (-X) ≤ castSubsemiringDep D θ 𝒯 y → ∃ Y : ℕ, Y ≤ X ^ k₁ ∧ PrimrecPredEncCondition θ V y (D.minpolyIdentity V y) (Real.exp (X ^ k₁) ^ k) Y)).2
-      fun a _ => ?_).mono fun k₁ h y V B X r => let ⟨a, ha, m⟩ := evalEqFderiv y r; h a ha y V B X m r
+      fun a _ => ?_).mono fun k₁ h y V B X r => let ⟨a, ha, m⟩ := argumentInProof_463 y r; h a ha y V B X m r
   obtain ⟨E₀, co⟩ := sMemEval (fun i => (differentiableAtGtTop _).1 (b.differentiableAtGtTop i).1) lo Z.submonoidCondition.mulCommLinearMap (MonodromyFramework.ExistsGtDetOneAddMulCommTheory.analyticAtLeTrans lieInProof_3 lieInProof_6 minpolyIdentity) cn b isHomogeneousIdentity m1 a
   obtain ⟨C₂, C0, l2Impl⟩ := valuationEqMatrix D κ θ 𝒯 b a
   obtain ⟨e, he⟩ := evalLePow_4 (((C (K : ℝ) * X ^ 2 + 3) ^ c₁ + 2) ^ c₂ + (C (K : ℝ) * X ^ 2 + 3) ^ c₁ + (1 + C |E₀|) * (1 + (X + C C₂) * C C₂))

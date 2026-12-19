@@ -20,7 +20,7 @@ theorem aIdentity_5 : subgroupRingAut D (matrixInProof_6 1) = D.X := Set.ext fun
 theorem arithmeticActionIff : mvPowerSeries_2 D Γ 1 k f ↔ f ∈ D.castGtDet ∧ mvPolynomialInProof_2.matrixInProof_18 D Γ k f := by
   simp only [mvPowerSeries_2, InvariantKernel.distLeAdd, aIdentity_5, mul_one, one_mul, forall_const]; rfl
 theorem subMembership_6 (h : D.subringInProof_4 M k f) : mvPowerSeries_2 D (D.subMembership M ⊓ D.subMembership 3) 1 k f := arithmeticActionIff.2 ⟨h.1, fun γ i => h.2 γ i.1⟩
-theorem maxIdentity (lv : F.CanonicalHeightsImpl) (p : 0 < M) : MatrixZModCondition D (D.subMembership M ⊓ D.subMembership 3) (M ^ D.n ^ 2) := by
+theorem maxIdentity (lv : F.MemCongruenceSubgroupIff) (p : 0 < M) : MatrixZModCondition D (D.subMembership M ⊓ D.subMembership 3) (M ^ D.n ^ 2) := by
   haveI : NeZero M := ⟨p.ne'⟩
   have e : D.subMembership M ⊓ D.subMembership 3 = (GeneralLinearGroup.map (Int.castRingHom (ZMod M))).ker ⊓ D.subMembership 3 := Subgroup.ext fun γ =>
     and_congr_left fun i => ((lv D M).1 γ).trans ((and_iff_right (MonodromyFramework.AlgImpl.canonicalHeightsMulNonneg i)).trans (AdelicGaloisAction.expSymIffCastRingHom.trans (by
@@ -29,7 +29,7 @@ theorem maxIdentity (lv : F.CanonicalHeightsImpl) (p : 0 < M) : MatrixZModCondit
   refine ⟨inf_le_right, Nat.card_pos, (Nat.card_le_card_of_injective (β := Fin D.n → Fin D.n → ZMod M) (fun g => g.1.1)
     fun _ _ h => Subtype.ext (Units.ext h)).trans_eq ?_⟩
   simp [← pow_mul, sq]
-theorem factorialBound {D₀ : Dt} {ι N X} (h : ContainsSpecialLinearImpl D₀) (b : PrimeMatrixCondition D₀ D ι N X) : ContainsSpecialLinearImpl D := by
+theorem factorialBound {D₀ : Dt} {ι N X} (h : HasNonscalarCommutant D₀) (b : PrimeMatrixCondition D₀ D ι N X) : HasNonscalarCommutant D := by
   by_contra H
   obtain ⟨ω, a, q⟩ := h
   obtain ⟨l, hl⟩ := ι.mulVecLin.exists_leftInverse_of_injective (Submodule.finrank_eq_zero.1 (by
@@ -103,17 +103,17 @@ theorem isCompactLePow (cn : BasisAevalIdentityCondition) {ζ : MatrixMvPolynomi
   linarith
 theorem addBoundMinpolyIdentityEq (ch : N.EqvSymCondition) (addBound_3 : F.LieSubmoduleCondition) (c : MatrixIsOpenConvexIsConnectedData D) : existsFderivContDiff D = c.N := by
   rw [← IntermediateFieldAdjoinCondition.minpolyIdentityIdentity_3 ch addBound_3 c, Dt.minpolyIdentity, IntermediateFieldAdjoinCondition.yMemSubmodule, top_inf_eq]; rfl
-theorem existsSubringUniv (lv : F.CanonicalHeightsImpl) (fs : FixedLocusForms.SubringMatrixCondition_4) (p : 0 < M) (d : 3 ∣ M) (finsuppStrictBound : 0 < w) {r : ℕ} {z : MatrixMvPolynomialCondition D.n ℝ → Fin r → ℂ} (a : ∀ i, D.subringInProof_4 M w (z · i))
+theorem existsSubringUniv (lv : F.MemCongruenceSubgroupIff) (fs : FixedLocusForms.SubringMatrixCondition_4) (p : 0 < M) (d : 3 ∣ M) (argumentInProof_399 : 0 < w) {r : ℕ} {z : MatrixMvPolynomialCondition D.n ℝ → Fin r → ℂ} (a : ∀ i, D.subringInProof_4 M w (z · i))
     (b : ∀ k f, D.subringInProof_4 M (w * k) f → ∃ C : ℝ, ∀ y ∈ D.X, ‖f y‖ ≤ C * ‖z y‖ ^ k) : ∃ s : MatrixMvPolynomialCondition D.n ℝ → Fin (existsFderivContDiff D + 1) → ℂ,
       (∀ i, D.subringInProof_4 M w (s · i)) ∧ AlgebraicIndependentIntermediate D.X s ∧ (∀ Γ Y k f, MatrixZModCondition D Γ Y → mvPowerSeries_2 D Γ 1 (w * k) f → Int D.X Set.univ k f s) ∧
         ∀ M' k f, 0 < M' → D.subringInProof_4 M' (w * k) f → Int D.X Set.univ k f s := by
-  obtain ⟨A, h1, h2⟩ := fs D M w r z p d finsuppStrictBound a b
+  obtain ⟨A, h1, h2⟩ := fs D M w r z p d argumentInProof_399 a b
   exact ⟨fun x => A *ᵥ z x, fun i => ⟨sumIdentity_5 Finset.univ fun j => (subalgebraInProof_6 D).smul_mem (a j).1 (A i j), fun γ q y m => by
     beta_reduce
     rw [show z (arithmeticAction γ y) = D.castGt (adjoinEqA D γ) y ^ w • z y from funext fun j => (a j).2 γ q y m, mulVec_smul]; rfl⟩, h1, h2,
       fun M' k f p q => h2 _ _ k f (maxIdentity lv p) (subMembership_6 q)⟩
 
-theorem supIdentity (ch : N.EqvSymCondition) (hc : Lie.PtsBijOnCondition) (ce : Lie.TailGtPolynomialCondition) (lv : F.CanonicalHeightsImpl) (addBound_3 : F.LieSubmoduleCondition) (cn : BasisAevalIdentityCondition) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (boundedDegreePolynomial : SubringBaseCondition) (bp : SubmoduleSubmoduleSubringCondition)
+theorem supIdentity (ch : N.EqvSymCondition) (hc : Lie.PtsBijOnCondition) (ce : Lie.TailGtPolynomialCondition) (lv : F.MemCongruenceSubgroupIff) (addBound_3 : F.LieSubmoduleCondition) (cn : BasisAevalIdentityCondition) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (boundedDegreePolynomial : SubringBaseCondition) (bp : SubmoduleSubmoduleSubringCondition)
     (fs : FixedLocusForms.SubringMatrixCondition_4) (mulIdentity_28 : MvPolynomialSpanBoundCondition) (valueEqZero_48 : ContainsSpecialLinearCondition_2) (detMatrix : LieCardCondition) (pr : ClosureRangeCondition) : IsAlgClosedAlgCondition := by
   intro w₀ p₀ D₀ y₀ t₀ isUnitComap n
   obtain ⟨c₁, H₁⟩ := bp n
@@ -123,9 +123,9 @@ theorem supIdentity (ch : N.EqvSymCondition) (hc : Lie.PtsBijOnCondition) (ce : 
   obtain ⟨e, he⟩ : PbImpl fun W => W ^ c₁ * (j + 1) + W ^ c₃ * (W ^ n ^ 2 * (W ^ c₁ * (j + 1) + 1) ^ n) := by pb
   refine ⟨e, (), trivial, fun D ι X t siImpl hn toAffinePoint _ M p d => ?_⟩
   obtain ⟨c, -⟩ := addBound_2 D
-  obtain ⟨w, r₁, finsuppStrictBound, w1Impl, z₁, f₁, b₁⟩ := H₁ D X hn siImpl toAffinePoint.2.2.2.2.1 M p d
-  obtain ⟨s, s1, -, -, s2⟩ := existsSubringUniv lv fs p d finsuppStrictBound f₁ b₁
-  replace H₂ := H₂ D X hn siImpl toAffinePoint.2.2.2.2.1 M w s p d finsuppStrictBound s1 (fun k f => s2 M k f p) (w * (j + 1)) (by
+  obtain ⟨w, r₁, argumentInProof_399, w1Impl, z₁, f₁, b₁⟩ := H₁ D X hn siImpl toAffinePoint.2.2.2.2.1 M p d
+  obtain ⟨s, s1, -, -, s2⟩ := existsSubringUniv lv fs p d argumentInProof_399 f₁ b₁
+  replace H₂ := H₂ D X hn siImpl toAffinePoint.2.2.2.2.1 M w s p d argumentInProof_399 s1 (fun k f => s2 M k f p) (w * (j + 1)) (by
     rw [← hj, mul_comm]; exact Nat.mul_le_mul_left _ (c₂.le_succ.trans (Nat.le_mul_of_pos_left _ p₀)))
   replace H₃ := fun M' k n f p (a : ∀ i, D.subringInProof_4 M' k (f i)) => H₃ D ι X _ _ k n f siImpl hn toAffinePoint (maxIdentity lv p) fun i => subMembership_6 (a i)
   replace he := he (X + M + 2) (by omega)

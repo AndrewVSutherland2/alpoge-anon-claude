@@ -56,9 +56,9 @@ theorem homExtLiftIdentityGt (t : Matrix κ ι R) (S : ∀ j, (evalIdentity_12 C
     subInProof_163 C (fun j => (S j).map t) = (subInProof_163 C S).map t :=
   hom_extImpl (by simp only [liftIdentity_20, liftIdentity_30, subIdentity_7, leAntisymmSupLeGt, subGt_5])
 
-theorem comapSubmoduleIdentity_57 (t : Matrix κ ι R) (S : ∀ j, (evalIdentity_12 C j).Sub κ) :
+theorem comapIdentity_57 (t : Matrix κ ι R) (S : ∀ j, (evalIdentity_12 C j).Sub κ) :
     subInProof_163 C (fun j => (S j).comap t) = (subInProof_163 C S).comap t :=
-  hom_extImpl (by simp only [liftIdentity_26, liftIdentity_30, comapIdentity_8, subGt_2, comapSubmoduleIdentity_29])
+  hom_extImpl (by simp only [liftIdentity_26, liftIdentity_30, comapIdentity_8, subGt_2, comapIdentity_29])
 
 theorem sumIdentity_256 (S : ∀ j, (evalIdentity_12 C j).Sub ι) : rank (subInProof_163 C S) = ∑ j, rank (S j) := by
   simp only [sumIdentity_169 C (liftIdentity_30 C S), subIdentity_47]
@@ -91,7 +91,7 @@ theorem appIdentity_52 {J : Type} {P : J → SubmoduleSystem.{u} R} {N : Submodu
       map_bot' := by simp only [← subEqBot_11, sIdentity_10, bot] },
     fun t A => (congrArg (ψ _) (sIdentity_45 (by simp only [subTheoreGt, aIdentity_11]))).trans
       (map _ _ t _),
-    fun t B => (congrArg (ψ _) (sIdentity_45 (by simp only [comapSubmoduleIdentity_9, aIdentity_11]))).trans
+    fun t B => (congrArg (ψ _) (sIdentity_45 (by simp only [comapIdentity_9, aIdentity_11]))).trans
       (comap _ _ t _)⟩,
     fun ι _ S => congrArg (ψ ι) (sIdentity_10 S)⟩
 
@@ -109,7 +109,7 @@ theorem subIdentity_49 :
   obtain ⟨φ, hφ⟩ := appIdentity_52 (P := fun j => (evalIdentity_12 C j).toSubmoduleSystem) (N := C.grImpl.toSubmoduleSystem)
     (fun ι _ => subInProof_163 C) (fun ι _ => homExtLiftIdentityEq C) (fun ι _ => homExtLiftIdentityEq_2 C)
     (fun ι _ => evalIdentityEqTop C) (fun ι _ => evalIdentityEqBot C) (fun ι κ _ _ => homExtLiftIdentityGt C)
-    (fun ι κ _ _ => comapSubmoduleIdentity_57 C)
+    (fun ι κ _ _ => comapIdentity_57 C)
   refine ⟨φ, fun ι _ A => ?_, fun ι _ S => (hφ ι _).trans (homExtLiftIdentityGt_2 C S)⟩
   obtain ⟨S, rfl⟩ := bijectiveSub.2 A
   erw [hφ, sumIdentity_256, sumIdentity_284 (P := evalIdentity_12 C) (productSubmodulesSub S), sIdentity_10]

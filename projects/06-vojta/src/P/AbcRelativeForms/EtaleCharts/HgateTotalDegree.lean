@@ -1,5 +1,5 @@
 import P.AbcRelativeForms.EtaleCharts.SupportMatrix
-import P.AbcRelativeForms.EtaleCharts.Height
+import P.AbcRelativeForms.EtaleCharts.EtalePointTangentFrames
 
 noncomputable section
 namespace Arithmetic.RelativeForm

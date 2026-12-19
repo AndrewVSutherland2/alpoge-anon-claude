@@ -1,5 +1,5 @@
-import P.PadicFrobeniusMethod.FrobeniusDeformations.StatementEqProofType
-import P.PadicFrobeniusMethod.FrobeniusDeformations.RelativeInequalityAt
+import P.PadicFrobeniusMethod.FrobeniusDeformations.EqOfCongrModMaximalIdeal
+import P.PadicFrobeniusMethod.FrobeniusDeformations.LinksAtLevel
 
 set_option autoImplicit false
 noncomputable section

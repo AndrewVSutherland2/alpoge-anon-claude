@@ -31,8 +31,8 @@ theorem idealMemAdjoin {n : ℕ} (D : Fin n → Derivation k L L) (j : ℕ) (g :
     obtain ⟨a, e⟩ := (O.valuation_le_iff _ _).1 l
     exact ⟨a, fun i => ⟨u i, hu i⟩, e.symm⟩
 theorem tiImpl (uniformBounds_3 : UniformBounds.SubringIsAlgebraicCondition) : UniformPoints.S.submoduleSize := by
-  intro va valuationLePow k L _ _ _ _ _ n v z D gt tb zilberPinkConjectureEqToL ev
-  have isHomogeneousIdentity : UniformBounds.subringInProof_4 z D := ⟨gt.1, tb, fun a b => (congrFun (congrFun zilberPinkConjectureEqToL a) b).trans Matrix.one_apply⟩
+  intro va valuationLePow k L _ _ _ _ _ n v z D gt tb argumentInProof_167 ev
+  have isHomogeneousIdentity : UniformBounds.subringInProof_4 z D := ⟨gt.1, tb, fun a b => (congrFun (congrFun argumentInProof_167 a) b).trans Matrix.one_apply⟩
   have sp : ∀ j, Submodule.span k {g | Regular D j g} = UniformBounds.ratFuncSubmodule D j := fun j => by
     rw [show {g | Regular D j g} = (UniformBounds.ratFuncSubmodule D j : Set L) from Set.ext (idealMemAdjoin D j), Submodule.span_eq]
   have lv := uniformBounds_3 k L gt.1 (Fin n) z D isHomogeneousIdentity
@@ -40,7 +40,7 @@ theorem tiImpl (uniformBounds_3 : UniformBounds.SubringIsAlgebraicCondition) : U
     { one_mem := (idealMemAdjoin D 0 1).1 fun O _ _ => ⟨1, fun _ => 1, by rw [pow_zero, mul_one]; rfl⟩
       mul_mem := fun i j _ _ a b => (lv i).2.1 j (Submodule.mul_mem_mul a b) }
   obtain ⟨m, hm⟩ : ∃ m, m = 2 ^ 2 ^ (n + 12) := ⟨_, rfl⟩
-  obtain ⟨g, g0Impl, a, w, w1Impl, w2Impl, submoduleExpSym⟩ := UniformPoints.CompEquivIsTranscendenceBasisTheory_2.S.totalDegreeEqAeval gt.1 tb (va n k L z D gt.1 UniformBounds.AdjoinLeIffRestrictTotalDegreeTheory.aMemIntermediateField tb zilberPinkConjectureEqToL gt m hm.ge)
+  obtain ⟨g, g0Impl, a, w, w1Impl, w2Impl, submoduleExpSym⟩ := UniformPoints.CompEquivIsTranscendenceBasisTheory_2.S.totalDegreeEqAeval gt.1 tb (va n k L z D gt.1 UniformBounds.AdjoinLeIffRestrictTotalDegreeTheory.aMemIntermediateField tb argumentInProof_167 gt m hm.ge)
     fun _ O _ _ => ⟨1, fun _ => 1, by rw [Matrix.det_isEmpty, one_pow, mul_one]; rfl⟩
   simp only [sp] at submoduleExpSym
   obtain ⟨R, z, h⟩ := hyp w1Impl

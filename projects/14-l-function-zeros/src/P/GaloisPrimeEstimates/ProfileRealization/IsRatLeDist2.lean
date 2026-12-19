@@ -8,7 +8,7 @@ public import P.GaloisReductionEstimates.FiltrationReduction.ResIdentity
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -19,7 +19,7 @@ theorem sLeLog {c S T n BsImpl : ℝ} (hS : 100 ≤ S) (hc0 : 0 ≤ c) (hc : c �
   have hS0 : 0 < S := by linarith
   have hS1 : 1 ≤ S := by linarith
   have hLogNonneg : 0 ≤ Real.log S := Real.log_nonneg hS1
-  have differentiableOnEqExp : Real.log S ≤ S := by
+  have argumentInProof_397 : Real.log S ≤ S := by
     have := Real.log_le_sub_one_of_pos hS0
     linarith
   have h2 : (10 : ℝ) ^ 4 ≤ S ^ 2 := by
@@ -36,7 +36,7 @@ theorem sLeLog {c S T n BsImpl : ℝ} (hS : 100 ≤ S) (hc0 : 0 ≤ c) (hc : c �
     mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hc0) (by linarith)) hLogNonneg
   have hstepImpl : n * (70 * c * (T + 2) * Real.log S) ≤ S * (70 * S * (S ^ 2 + 2) * S) := by
     apply mul_le_mul hn _ hK0 hS0.le
-    exact mul_le_mul (mul_le_mul (by linarith) (by linarith) (by linarith) (by positivity)) differentiableOnEqExp hLogNonneg
+    exact mul_le_mul (mul_le_mul (by linarith) (by linarith) (by linarith) (by positivity)) argumentInProof_397 hLogNonneg
       (by positivity)
   have hValueNonneg_70 : BsImpl ≤ S ^ 2 := by
     calc BsImpl ≤ n * S := hBs
@@ -71,8 +71,8 @@ theorem isRatLeDist_5 (w : PairMemDomUpperData L) (ω : TotalDegreeRegularCondit
     (hB : ∀ i < N, B i ≤ S) (hT : ∑ i ∈ Finset.range N, R i ≤ T) (hT2Impl : T ≤ S ^ 2) (hΛ : S ^ 70 ≤ ω.Λ) :
     ∀ j ≤ N, ∃ y, w.IsRat y (∑ i ∈ Finset.range j, R i + j * δ)
         (∑ i ∈ Finset.range j, B i + j * (70 * w.algebraMapInProof * (T + 2) * Real.log S)) ∧
-      dist y (ResidueGeometry.succBoxMem u j) ≤ j * δ ∧
-      ω.EvalGtNcardCondition (j * δ) fun P => dist (w.polynomialIdentity P y) (ResidueGeometry.succBoxMem (fun i => w.polynomialIdentity P (u i)) j) ≤ j * δ := by
+      dist y (ResidueGeometry.partialBoxSum u j) ≤ j * δ ∧
+      ω.EvalGtNcardCondition (j * δ) fun P => dist (w.polynomialIdentity P y) (ResidueGeometry.partialBoxSum (fun i => w.polynomialIdentity P (u i)) j) ≤ j * δ := by
   have hS0 : 0 < S := by linarith
   have hValueNonneg : 0 ≤ δ := le_trans (by positivity) hδ
   have hc0 := algebraMapNonneg_4 w
@@ -84,8 +84,8 @@ theorem isRatLeDist_5 (w : PairMemDomUpperData L) (ω : TotalDegreeRegularCondit
     intro _
     refine ⟨0, ?_, ?_, ?_⟩
     · simpa using Ext.IsRat.aevalIff (h := w.toExt)
-    · simp [ResidueGeometry.succBoxMem]
-    · simpa [ResidueGeometry.succBoxMem] using
+    · simp [ResidueGeometry.partialBoxSum]
+    · simpa [ResidueGeometry.partialBoxSum] using
         TotalDegreeRegularCondition.arithmeticInProof_4 ω (Q := fun P => dist (w.polynomialIdentity P 0) 0 ≤ 0) fun P _ => distNonpos w P
   | succ j ih =>
     intro hj
@@ -124,17 +124,17 @@ theorem isRatLeDist_5 (w : PairMemDomUpperData L) (ω : TotalDegreeRegularCondit
             mul_le_mul_of_nonneg_left hX (mul_nonneg (mul_nonneg (by norm_num) hc0) hLogNonneg)
           _ = 70 * w.algebraMapInProof * (T + 2) * Real.log S := by ring
       linarith
-    · calc dist v' (ResidueGeometry.succBoxMem u (j + 1)) ≤ dist v' (v ⊞₂ u j) + dist (v ⊞₂ u j) (ResidueGeometry.succBoxMem u j ⊞₂ u j) :=
+    · calc dist v' (ResidueGeometry.partialBoxSum u (j + 1)) ≤ dist v' (v ⊞₂ u j) + dist (v ⊞₂ u j) (ResidueGeometry.partialBoxSum u j ⊞₂ u j) :=
             dist_triangle _ _ _
-        _ ≤ δ + (dist v (ResidueGeometry.succBoxMem u j) + dist (u j) (u j)) := add_le_add hd' (distBound _ _ _ _)
+        _ ≤ δ + (dist v (ResidueGeometry.partialBoxSum u j) + dist (u j) (u j)) := add_le_add hd' (distBound _ _ _ _)
         _ ≤ ((j + 1 : ℕ) : ℝ) * δ := by push_cast; simp only [dist_self]; linarith
     · refine TotalDegreeRegularCondition.EvalGtNcardCondition.mono ω (TotalDegreeRegularCondition.EvalGtNcardCondition.depGt ω hm hm') (by push_cast; linarith) ?_
       intro P _ hP
-      calc dist (w.polynomialIdentity P v') (ResidueGeometry.succBoxMem (fun i => w.polynomialIdentity P (u i)) (j + 1))
+      calc dist (w.polynomialIdentity P v') (ResidueGeometry.partialBoxSum (fun i => w.polynomialIdentity P (u i)) (j + 1))
           ≤ dist (w.polynomialIdentity P v') (w.polynomialIdentity P v ⊞₂ w.polynomialIdentity P (u j)) +
-            dist (w.polynomialIdentity P v ⊞₂ w.polynomialIdentity P (u j)) (ResidueGeometry.succBoxMem (fun i => w.polynomialIdentity P (u i)) j ⊞₂ w.polynomialIdentity P (u j)) :=
+            dist (w.polynomialIdentity P v ⊞₂ w.polynomialIdentity P (u j)) (ResidueGeometry.partialBoxSum (fun i => w.polynomialIdentity P (u i)) j ⊞₂ w.polynomialIdentity P (u j)) :=
             dist_triangle _ _ _
-        _ ≤ δ + (dist (w.polynomialIdentity P v) (ResidueGeometry.succBoxMem (fun i => w.polynomialIdentity P (u i)) j) +
+        _ ≤ δ + (dist (w.polynomialIdentity P v) (ResidueGeometry.partialBoxSum (fun i => w.polynomialIdentity P (u i)) j) +
             dist (w.polynomialIdentity P (u j)) (w.polynomialIdentity P (u j))) := add_le_add hP.2.1 (distBound _ _ _ _)
         _ ≤ ((j + 1 : ℕ) : ℝ) * δ := by push_cast; simp only [dist_self]; linarith [hP.1]
 
@@ -221,8 +221,8 @@ theorem isRatLeDist_6 (w : PairMemDomUpperData L) (ω : TotalDegreeRegularCondit
     (hB : ∀ i < N, B i ≤ S) (hΛ : S ^ 70 ≤ ω.Λ) :
     ∃ y, w.IsRat y (∑ i ∈ Finset.range N, R i + δ)
         (∑ i ∈ Finset.range N, B i + 200 * w.algebraMapInProof * N * (∑ i ∈ Finset.range N, R i + 1) * Real.log S) ∧
-      dist y (ResidueGeometry.succBoxMem u N) ≤ δ ∧
-      ω.EvalGtNcardCondition δ fun P => dist (w.polynomialIdentity P y) (ResidueGeometry.succBoxMem (fun i => w.polynomialIdentity P (u i)) N) ≤ δ := by
+      dist y (ResidueGeometry.partialBoxSum u N) ≤ δ ∧
+      ω.EvalGtNcardCondition δ fun P => dist (w.polynomialIdentity P y) (ResidueGeometry.partialBoxSum (fun i => w.polynomialIdentity P (u i)) N) ≤ δ := by
   have hS0 : 0 < S := by linarith
   have hValueNonneg : 0 < δ := lt_of_lt_of_le (by positivity) hδ
   have hc0 := algebraMapNonneg_4 w
@@ -239,7 +239,7 @@ theorem isRatLeDist_6 (w : PairMemDomUpperData L) (ω : TotalDegreeRegularCondit
   rcases Nat.eq_zero_or_pos N with inlInr | inlInr
   · subst inlInr
     refine ⟨0, (Ext.IsRat.aevalIff (h := w.toExt)).mono (by simp; linarith) (by simp),
-      by simp [ResidueGeometry.succBoxMem]; linarith, ?_⟩
+      by simp [ResidueGeometry.partialBoxSum]; linarith, ?_⟩
     exact TotalDegreeRegularCondition.EvalGtNcardCondition.mono ω
       (TotalDegreeRegularCondition.arithmeticInProof_4 ω (Q := fun P => dist (w.polynomialIdentity P 0) 0 ≤ 0) fun P _ => distNonpos w P) hValueNonneg.le
       fun P _ h => show dist (w.polynomialIdentity P 0) 0 ≤ δ by linarith
@@ -342,12 +342,12 @@ theorem isRatLeDist_4 (w : PairMemDomUpperData L) (ω : TotalDegreeRegularCondit
     have h1 : (N : ℝ) * R + 1 ≤ N * (R + 1) := by nlinarith
     have h2 := mul_le_mul_of_nonneg_left h1 (by positivity : (0 : ℝ) ≤ 200 * w.algebraMapInProof * Real.log S)
     nlinarith
-  · show dist (c • v) (c • ResidueGeometry.succBoxMem u N) ≤ δ
+  · show dist (c • v) (c • ResidueGeometry.partialBoxSum u N) ≤ δ
     rw [RadialMetricAction.distIdentity]
-    nlinarith [dist_nonneg (x := v) (y := ResidueGeometry.succBoxMem u N)]
+    nlinarith [dist_nonneg (x := v) (y := ResidueGeometry.partialBoxSum u N)]
   · refine TotalDegreeRegularCondition.EvalGtNcardCondition.mono ω hm le_rfl fun P _ hP => ?_
-    show dist (w.polynomialIdentity P (c • v)) (c • ResidueGeometry.succBoxMem (fun i => w.polynomialIdentity P (u i)) N) ≤ δ
+    show dist (w.polynomialIdentity P (c • v)) (c • ResidueGeometry.partialBoxSum (fun i => w.polynomialIdentity P (u i)) N) ≤ δ
     rw [polynomialIdentityIdentity_28, RadialMetricAction.distIdentity]
-    nlinarith [dist_nonneg (x := w.polynomialIdentity P v) (y := ResidueGeometry.succBoxMem (fun i => w.polynomialIdentity P (u i)) N)]
+    nlinarith [dist_nonneg (x := w.polynomialIdentity P v) (y := ResidueGeometry.partialBoxSum (fun i => w.polynomialIdentity P (u i)) N)]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

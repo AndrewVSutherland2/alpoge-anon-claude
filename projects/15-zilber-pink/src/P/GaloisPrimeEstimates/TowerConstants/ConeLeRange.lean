@@ -38,7 +38,7 @@ private theorem ioiBound (p : ℕ) [Fact p.Prime] {f g : ℝ → ℝ≥0} {lo hi
     refine Measure.integrableOn_of_bounded (M := C ^ 2 / lo) (by simp) monicInProof_33.aestronglyMeasurable ?_
     filter_upwards [ae_restrict_mem measurableSet_Icc] with μ hμ
     have hMinpolyIdentity_3 : 0 < μ := lt_of_lt_of_le hlo hμ.1
-    have rEqZero : (0 : ℝ) ≤ f μ := (f μ).coe_nonneg
+    have argumentInProof_438 : (0 : ℝ) ≤ f μ := (f μ).coe_nonneg
     have hg0 : (0 : ℝ) ≤ g μ := (g μ).coe_nonneg
     have hfC : (f μ : ℝ) ≤ C := (hC μ).1
     have hMaxEqAdd : (g μ : ℝ) ≤ C := (hC μ).2

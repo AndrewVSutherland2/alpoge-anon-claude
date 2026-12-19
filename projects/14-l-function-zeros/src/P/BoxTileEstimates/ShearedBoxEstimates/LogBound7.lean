@@ -21,7 +21,7 @@ noncomputable section
 
 namespace ArtinLSeries.BoxTileEstimates.BoxNeZeroTheory
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.BoxShearEstimates ArtinLSeries.BoxTileEstimates ArtinLSeries.BoxTileEstimates.SubmoduleSystemSubCondition
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.BoxShearEstimates ArtinLSeries.BoxTileEstimates ArtinLSeries.BoxTileEstimates.IntegerPointFiber
 
 set_option maxHeartbeats 800000 in
 theorem logBound_463 (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ) :
@@ -30,7 +30,7 @@ theorem logBound_463 (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ) :
       (st : σ → ℕ → ℝ → ℝ≥0) (m l L q₀ : ℕ) (N Q : σ → ℕ) [∀ α, NeZero (N α)] [∀ α, NeZero (Q α)] (H : ℝ),
       PrimePrimeLogPosTilesData c sc g e st m l L q₀ N Q H →
     ∀ (lo hi : ℝ), (∀ α j μ, st α j μ ≠ 0 → lo ≤ μ ∧ μ ≤ hi) → hi ≤ 19 / 10 * lo → lo ≤ hi →
-    ∀ (CoprimeSupportSupMatrixToEData : ℝ), 2 ≤ CoprimeSupportSupMatrixToEData → ArtinLSeriesCondition_2 e N 1 CoprimeSupportSupMatrixToEData → ∀ Θ : ℝ, (m : ℝ) ≤ Θ → (∀ α, Real.log (Q α) ≤ Θ) →
+    ∀ (CoprimeSupportSupMatrixToEData : ℝ), 2 ≤ CoprimeSupportSupMatrixToEData → SideRatioBound e N 1 CoprimeSupportSupMatrixToEData → ∀ Θ : ℝ, (m : ℝ) ≤ Θ → (∀ α, Real.log (Q α) ≤ Θ) →
     ∀ (J : ∀ α, w.AtTopMeasureCondition sc (Q α) (st α)) {k : ℕ} (ν : Fin k → ℤ), Function.Injective ν → 3 ≤ k →
       (k : ℝ) ≤ sc.T ^ ((1 : ℝ) / 100) →
       (∀ u, (|ν u| : ℝ) ≤ H) → ∀ (σ' : ℝ≥0), 1 ≤ σ' → (σ' : ℝ) ≤ lo → 4 * hi ≤ k * σ' → ((σ' : ℝ) * sc.G * sc.T) ^ c ≤ sc.ω.Λ →
@@ -162,7 +162,7 @@ theorem logBound_463 (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ) :
     have h4 := mul_le_mul_of_nonneg_right hTBound_2 hT0Impl.le
     have h5 : sc.T ^ 2 = sc.T * sc.T := sq _
     linarith
-  have differentiableOnEqExp : ∀ v, Real.log (1 + |(ν v : ℝ)|) ≤ sc.T ^ 2 := fun v =>
+  have argumentInProof_397 : ∀ v, Real.log (1 + |(ν v : ℝ)|) ≤ sc.T ^ 2 := fun v =>
     hLogEqBy_5 _ (realInProof_57 v)
   have logInProof_155 : Real.log (1 + |(s : ℝ)|) ≤ sc.T ^ 2 := hLogEqBy_5 _ realInProof_43
   set S : ℝ := 2 * (D'.sumR : ℝ) + sc.G ^ 4 + 2 with hSdef
@@ -189,7 +189,7 @@ theorem logBound_463 (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ) :
     rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at h1
     push_cast at h1
     exact PowEqZeroIffSqrtNonnegTheory.divisorsImageLePow_4 coefficientNormInProof hIndepGt hEquivMapDomain hExpEqBy_9 hMatrixIdentity_3 hsh (by linarith) h1
-  have hbig := ClearValueLogLeSelfTheory.divisorsImageLePow_3 (dEqAdd := (D'.sumR : ℝ)) (divisorsImage := ∑ v, w.d.D (D'.z v)) (t := t) (S := S)
+  have hbig := ClearValueLogLeSelfTheory.divisorsImageLePow_3 (argumentInProof_457 := (D'.sumR : ℝ)) (divisorsImage := ∑ v, w.d.D (D'.z v)) (t := t) (S := S)
     hTBound_2 hIndepGt hEquivMapDomain flipApply hPowEqBy_695 hDivisorsImageNonneg numInProof_5 hΛ (by omega) htdef hSdef
   have hMvPolynomialIdentity_6 : existsLinearMapMkContinuous w D' sc.T + (logInProof_47 w D' sc.T + sc.G ^ 20 + 2000 * S * (2 * S / t)) =
       2 * (D'.sumR : ℝ) * (∑ v, w.d.D (D'.z v) + 2000 * (D'.sumR : ℝ) ^ 2 * (sc.T ^ 2 + Real.log (2 * D'.sumR))) +
@@ -206,7 +206,7 @@ theorem logBound_463 (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ) :
         2 * t + (existsLinearMapMkContinuous w D' sc.T + (logInProof_47 w D' sc.T + sc.G ^ 20 + 2000 * S * (2 * S / t))) / (K * sc.ω.Λ) := by
       rw [add_div]; ring
     rw [e]; exact hValueNonneg_77
-  have hmainImpl := BotEqZeroGoodReductionTheory.powLeMatrix_21 w sc.ω D' ν hCastSuccEqZMod_2 hLastEqSupportMonomial hfin' coefficientNormInProof differentiableOnEqExp s zMod_271 logInProof_155 hy hy0 ht0Impl
+  have hmainImpl := BotEqZeroGoodReductionTheory.powLeMatrix_21 w sc.ω D' ν hCastSuccEqZMod_2 hLastEqSupportMonomial hfin' coefficientNormInProof argumentInProof_397 s zMod_271 logInProof_155 hy hy0 ht0Impl
     (by have := pow_nonneg (by linarith : (0 : ℝ) ≤ sc.G) 4; rw [hSdef]; linarith)
     (by have : (0 : ℝ) ≤ D'.sumR := Nat.cast_nonneg _; rw [hSdef]; linarith) hK0 parInProof_21 hε
   have hp : ((s : ℚ), (1 : ℚ)) ≠ 0 := by simp

@@ -227,7 +227,7 @@ theorem valueEqZero_1264 {F K : Type} [Field F] [Field K] [Algebra F K]
   rw [hprodImpl] at this
   exact absurd (lt_of_le_of_lt this hspec) (lt_irrefl _)
 
-theorem powBoundInProof_500 (hbl : ValuationConditionJumpCondition) {G G' : ℕ → ℕ} (hJImpl : ClosedConditionDimCondition 1 G G') (g k : ℕ) :
+theorem powBoundInProof_500 (hbl : GrowthIterationLaws) {G G' : ℕ → ℕ} (hJImpl : JumpLift 1 G G') (g k : ℕ) :
     (∀ i ≤ 105, ∀ b ≤ g + k, G^[i] b ≤ G^[110] (g + k)) ∧ (∀ i ≤ 105, ∀ b ≤ g, G^[i] b ≤ G^[110] g) ∧
       G^[110] g ≤ G^[110] (g + k) ∧ g + k + 1 ≤ G^[110] g + k ∧ g + k + 1 ≤ G^[110] (g + k) ∧
       10 ^ 6 * 2 ^ g ≤ G^[110] g ∧ 1000 * G^[110] (g + k) ^ 10 ≤ G' (g + k) ∧ 1000 * G^[110] g ^ 10 ≤ G' g := by
@@ -280,14 +280,14 @@ theorem inlConditionLeValue {G : ℕ → ℕ} (hrep : SubmonoidConditionRepCondi
     ⟨heightLeFinrank.degree.1.trans hg, fun i => (heightLeFinrank.degree.2 i).trans hg⟩ (heightLeFinrank.height_le.trans hH)
   obtain ⟨hHmonoArithmetic, hzeroImpl, -⟩ := hab f f hf hf
   refine ⟨hHmonoArithmetic _ (Or.inr (Or.inr (Or.inr rfl))), ?_⟩
-  by_cases rEqZero : f = 0
+  by_cases argumentInProof_438 : f = 0
   · refine ⟨∅, by simp, fun O _ => ?_⟩
-    rw [rEqZero, valueEqZero_1264 O, abcStatementEqZero]
+    rw [argumentInProof_438, valueEqZero_1264 O, abcStatementEqZero]
     have hHImpl : 0 ≤ H' := (heightNonneg_7 P₀).trans (heightLeFinrank.height_le.trans hH)
     have := abcStatementNonneg_2 (valueImpl O 𝓑.t)
     have := abcStatementNonneg_2 (valueImpl O y)
     exact mul_nonneg (Nat.cast_nonneg _) (by linarith)
-  · refine ⟨_, hzeroImpl rEqZero, fun O hO => ?_⟩
+  · refine ⟨_, hzeroImpl argumentInProof_438, fun O hO => ?_⟩
     simp only [Set.mem_ofPred_eq, not_or, not_lt] at hO
     exact hO.2
 
@@ -339,10 +339,10 @@ open Height in
 theorem abcStatementLeLog_3 {E : Type} [Field E] [NumberField E] (x y : E) :
     ht (x + y) ≤ ht x + ht y + Real.log 2 := by
   have hF : (0 : ℝ) < finrank ℚ E := by exact_mod_cast Module.finrank_pos
-  have mapDomainEqDegree : ((totalWeight E : ℕ) : ℝ) = finrank ℚ E := by
+  have argumentInProof_483 : ((totalWeight E : ℕ) : ℝ) = finrank ℚ E := by
     exact_mod_cast totalWeight_eq_finrank E
   have h := logHeight₁_add_le x y
-  rw [mapDomainEqDegree] at h
+  rw [argumentInProof_483] at h
   unfold ht
   rw [div_le_iff₀ hF, add_mul, add_mul, div_mul_cancel₀ _ hF.ne', div_mul_cancel₀ _ hF.ne']
   linarith

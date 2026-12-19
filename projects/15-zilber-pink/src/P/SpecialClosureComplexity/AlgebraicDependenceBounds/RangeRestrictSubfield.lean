@@ -1,5 +1,5 @@
 import P.SpecialClosureComplexity.AlgebraicDependenceBounds.SubfieldIntermediateFieldCondition
-import P.SpecialClosureComplexity.AlgebraicDependenceBounds.ProveClosedDistanceConstraints
+import P.SpecialClosureComplexity.AlgebraicDependenceBounds.ExistsIsGaloisFinrankDvdFactorial
 
 set_option autoImplicit false
 noncomputable section

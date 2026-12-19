@@ -336,7 +336,7 @@ theorem residueNeEval : FamIsAlgebraicCondition := by
       rw [aevalAevalEqRed, hAlgebraMapIdentity_12, hjy, map_zero, ← hι]
       change algebraMap A K (AdjoinRoot.mk G G) = 0
       rw [AdjoinRoot.mk_self, map_zero])
-    have rEqZero : aevalAeval (g' (casesZero * valueEqZero_14 * (X - 1)) * σ) (g' (ny * derivationRatFunc_2 * (X - 1)) * σ) f * (g' X - 1) =
+    have argumentInProof_438 : aevalAeval (g' (casesZero * valueEqZero_14 * (X - 1)) * σ) (g' (ny * derivationRatFunc_2 * (X - 1)) * σ) f * (g' X - 1) =
         g' (X * C b - C a) := hj (by
       rw [map_mul, aevalAevalEqRed, hAlgebraMapIdentity_12, hjy, ← hι, map_sub, map_one, hOrderEqBy, hOrderEqBy]
       simp only [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, map_sub, map_mul, aeval_X, aeval_C,
@@ -346,7 +346,7 @@ theorem residueNeEval : FamIsAlgebraicCondition := by
     · have := congrArg ε hG0Impl
       rw [aevalAevalEqRed, map_zero] at this
       rw [optionEquivLeftEqAeval]; exact this
-    · have := congrArg ε rEqZero
+    · have := congrArg ε argumentInProof_438
       rw [map_mul, aevalAevalEqRed, map_sub, map_one, hSingleEqBy, hSingleEqBy] at this
       rw [optionEquivLeftEqAeval, mul_comm t]; simpa using this
   have hUnivGtGood : ∀ v : ℚ, v ≠ b → (v - a) / (v - b) - 1 ≠ 0 := fun v hvImpl => by

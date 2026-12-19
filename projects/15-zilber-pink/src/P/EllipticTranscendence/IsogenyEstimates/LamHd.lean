@@ -44,7 +44,7 @@ theorem isMaximalDistinct (μ : L) (p : ℕ) (hp : p.Prime)
   have hnot : ¬ ∀ (P : Ideal (𝓞 subfieldInProof_4)) (_ : P.IsPrime), ((p : ℤ) : 𝓞 subfieldInProof_4) ∈ P →
       Algebra.IsUnramifiedAt ℤ P := fun hallImpl => (not_dvd_discr_iff_forall_mem subfieldInProof_4 (𝓞 subfieldInProof_4) hp').2 hallImpl hd
   simp only [not_forall] at hnot
-  obtain ⟨P, hPp, hpP, isDedekindDomainHeightOneSpectrum_8⟩ := hnot
+  obtain ⟨P, hPp, hpP, argumentInProof_385⟩ := hnot
   have hP0 : P ≠ ⊥ := by
     intro h
     rw [h, Ideal.mem_bot] at hpP
@@ -59,7 +59,7 @@ theorem isMaximalDistinct (μ : L) (p : ℕ) (hp : p.Prime)
     exact_mod_cast h1
   · by_contra hno
     simp only [not_exists, not_and, not_not] at hno
-    apply isDedekindDomainHeightOneSpectrum_8
+    apply argumentInProof_385
     rw [← Ideal.ramificationIdx_eq_one_iff]
     apply ramificationIdxEqOne_2 subfieldInProof_4 P Q
     intro τ hτ x hx

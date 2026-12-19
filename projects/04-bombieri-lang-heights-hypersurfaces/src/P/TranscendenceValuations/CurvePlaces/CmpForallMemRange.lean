@@ -226,7 +226,7 @@ theorem toRingHomToAlgebraGt [CharZero k] [Algebra k F] [IsAlgClosed F] [Algebra
   let _ : Algebra k L' := ((algebraMap Ω' L').comp (algebraMap k Ω')).toAlgebra
   have : IsScalarTower k F L' := .of_algebraMap_eq fun c => congrArg (algebraMap Ω' L') (IsScalarTower.algebraMap_apply k F Ω' c)
   have : IsScalarTower k Ω L' := .of_algebraMap_eq fun c => congrArg (algebraMap Ω' L') (j₀.commutes c).symm
-  obtain ⟨W, subalgebraEqTop, artinLSeriesCutOutInWeight_3⟩ := hn Ω' R' _ _ _ (d.up (fun _ => rfl) f₀ f₁) hAlgebraMapIdentity_38 (valuationLeCard sub j₁ g f₁.1) L' ι' p'
+  obtain ⟨W, subalgebraEqTop, argumentInProof_172⟩ := hn Ω' R' _ _ _ (d.up (fun _ => rfl) f₀ f₁) hAlgebraMapIdentity_38 (valuationLeCard sub j₁ g f₁.1) L' ι' p'
   obtain ⟨L, _, _, v, ι, p, e⟩ := spanBound_6 (fun i => ((ι' i).restrictScalars Ω).comp j₁) hy
     (((pow.2 Ω' R' submoduleZMod_10 hAlgebraMapIdentity_38 L' _ ι' p').2.2.2.1 κ _ (isTranscendenceBasisInProof_12 f₁ hy)).1.restrictScalars (algebraMap Ω Ω').injective)
   let _ : Algebra k L := ((algebraMap Ω L).comp (algebraMap k Ω)).toAlgebra
@@ -248,7 +248,7 @@ theorem toRingHomToAlgebraGt [CharZero k] [Algebra k F] [IsAlgClosed F] [Algebra
     exact mvPowerSeriesPderiv _) (Algebra.IsAlgebraic.isAlgebraic (R := k) x)
   exact (isAlgebraic_algebraMap_iff (algebraMap L L').injective).1 (isAlgebraicInProof_33 (RingHom.id L') (fun d => isAlgebraicIntermediateField_5 (RingHom.id _)
     (fun x => isAlgebraicIntermediateField_5 (algebraMap Ω' L') hq (forall_mem_range.2 mvPowerSeriesPderiv) (f₀.1.ge mem_top))
-    (fun w n => isAlgebraicIntermediateField_5 (RingHom.id _) hq (forall_mem_range.2 fun b => m _ (subset_adjoin _ _ ⟨b, rfl⟩)) (le n)) d.2) (artinLSeriesCutOutInWeight_3.isAlgebraic _))
+    (fun w n => isAlgebraicIntermediateField_5 (RingHom.id _) hq (forall_mem_range.2 fun b => m _ (subset_adjoin _ _ ⟨b, rfl⟩)) (le n)) d.2) (argumentInProof_172.isAlgebraic _))
 include sub down pow cmp in
 theorem subringGtMvPolynomial_3 [CharZero q] [Algebra q k] {P₀ : MvPolynomial (Option (τ ⊕ κ)) q} (hn : subringInProof_3 P₀ fun Ω R _ _ _ _ => ∃ m > 0, m ≤ n ∧ mvPolynomialInProof_2 q Ω R m) :
     subringInProof_3 (MvPolynomial.map (algebraMap q k) P₀) fun Ω R _ _ _ _ => mvPolynomialInProof_2 k Ω R n := by

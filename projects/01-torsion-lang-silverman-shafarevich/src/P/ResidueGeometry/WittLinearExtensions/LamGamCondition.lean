@@ -9,21 +9,21 @@ open ArithmeticProofFramework.ResidueGeometry (PrimeFieldClosure VectorModPow st
 
 def PrimeNeZeroCondition_66 : Prop :=
   ∀ (p : ℕ) [Fact p.Prime] [NeZero p] (W : ResidueGaussianGeometry p) (n : ℕ) (ζ : BotStepLinesCases W n) (ξ : SubmoduleZModCarrier W n) (κ : ℝ)
-    (Z X : MixedSampleSpace → ZMod (p ^ n)) (L : ZMod (p ^ n) → MatrixZModCondition W.M), BaseSubmoduleZModBotData ζ ξ κ → BaseSubmoduleZModRuleData ζ ξ →
+    (Z X : MixedSampleSpace → ZMod (p ^ n)) (L : ZMod (p ^ n) → OppositeFiltrationPair W.M), BaseSubmoduleZModBotData ζ ξ κ → BaseSubmoduleZModRuleData ζ ξ →
     IsUniformLocal (fun ω b => submoduleZMod_20 Z X 0 b ω) → (∀ z, MatrixSubfieldCondition ζ ξ (submoduleZMod_20 Z X z) false (L z)) →
     ZModTorCondition ξ (submoduleZMod_20 Z X 0) L
 
 def PrimeNeZeroCondition_64 : Prop :=
   ∀ (p : ℕ) [Fact p.Prime] [NeZero p] (W : ResidueGaussianGeometry p) (n : ℕ) (ζ : BotStepLinesCases W n) (ξ : SubmoduleZModCarrier W n)
-    (V : Bool → MixedSampleSpace → ZMod (p ^ n)) (L : ZMod (p ^ n) → MatrixZModCondition W.M), p ≠ 2 → BaseSubmoduleZModRuleData ζ ξ →
+    (V : Bool → MixedSampleSpace → ZMod (p ^ n)) (L : ZMod (p ^ n) → OppositeFiltrationPair W.M), p ≠ 2 → BaseSubmoduleZModRuleData ζ ξ →
     IsUniformLocal (fun ω b => V b ω) → ZModTorCondition ξ V L → ZModMatrixFinrankCondition ξ V L
 
 def PrimeNeZeroCondition_60 : Prop :=
   ∀ (p : ℕ) [Fact p.Prime] [NeZero p] (W : ResidueGaussianGeometry p) (m : ℕ) (ζ : BotStepLinesCases W (m + 1)) (ξ : SubmoduleZModCarrier W (m + 1))
-    (V : Bool → MixedSampleSpace → ZMod (p ^ (m + 1))) (L : ZMod (p ^ (m + 1)) → MatrixZModCondition W.M), BaseSubmoduleZModRuleData ζ ξ →
+    (V : Bool → MixedSampleSpace → ZMod (p ^ (m + 1))) (L : ZMod (p ^ (m + 1)) → OppositeFiltrationPair W.M), BaseSubmoduleZModRuleData ζ ξ →
     IsUniformLocal (fun ω b => V b ω) → ZModMatrixFinrankCondition ξ V L → ∀ (z y : WittVectorSubfieldCarrier p) (a : Unit × Fin (m + 1) → ℝ≥0),
       ∃ c : ℝ, ∀ᶠ D in atTop, ∀ x : WittVectorSubfieldCarrier p, (WittVector.frobenius)^[D + m] x = z →
-        CondSuccCondition (subgroupSub (ofFnTorUnits L D x) • ξ V (matrixFinrank y) a) (ξ V (matrixFinrank (y + z)) a) (c / (p : ℝ) ^ D)
+        ShiftClose (subgroupSub (ofFnTorUnits L D x) • ξ V (matrixFinrank y) a) (ξ V (matrixFinrank (y + z)) a) (c / (p : ℝ) ^ D)
 
 def LamSubfieldCondition_2 : Prop := PrimeNeZeroCondition_3 fun {p} _ _ {W} _ S U lam o =>
   ∀ (ξ : SubmoduleZModCarrier W (o + 1)) (ι : ℕ ↪ ℕ) (Ω : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)) (X : SubfieldActSubgroupZModModulesData o Ω (weightInner p (gam U) (gam U)))

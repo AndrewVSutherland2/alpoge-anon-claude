@@ -1,4 +1,4 @@
-import P.NumberFieldAbc.UniformEffectiveAlgebra.LangCondition2
+import P.NumberFieldAbc.UniformEffectiveAlgebra.RootHeightLeParamHeight
 import P.NumberFieldAbc.UniformEffectiveAlgebra.MvPolynomial2
 
 section
@@ -7,7 +7,7 @@ namespace Arithmetic.V.BoundedDegreeImpl.ExplicitInequalitiesImpl
 
 open AbcStatement NumberField Height Module Arithmetic.V.EffectiveForm
 
-namespace LangCondition
+namespace RootHeightLeParamHeight
 
 theorem logHeightLeNatDegree {F : Type} [Field F] [NumberField F] (p : Polynomial F) (hp : p ≠ 0) :
     logHeight (fun e : Fin (p.natDegree + 1) => p.coeff e) ≤
@@ -27,6 +27,6 @@ theorem logHeightLeNatDegree {F : Type} [Field F] [NumberField F] (p : Polynomia
   exact Equiv.sum_comp Fin.revPerm (fun e : Fin (p.natDegree + 1) =>
       logHeight₁ (p.coeff e / p.leadingCoeff))
 
-end LangCondition
+end RootHeightLeParamHeight
 
 end Arithmetic.V.BoundedDegreeImpl.ExplicitInequalitiesImpl

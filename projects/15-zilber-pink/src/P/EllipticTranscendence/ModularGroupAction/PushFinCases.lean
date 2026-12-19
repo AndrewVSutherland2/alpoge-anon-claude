@@ -92,9 +92,9 @@ theorem overValuationCondition (lamInProof_82 : IndepConditionOverCondition) : I
     have e2 := hθ _ hAevalIffEval
     rw [← pushEqMul γ gcdInProof_2 P X.S0 ⟨k, hk⟩, ← pushEqMul γ gcdInProof_2 P X.S0 ⟨i, hi⟩, e1] at e2
     exact e2.symm
-  obtain ⟨⟨gcdInProof_2, colIdentityMemValuationSubring, hP1, hg1, e, he, hx1⟩, ⟨gcdInProof_3, BinaryPolynomialImpl, hP2, hg2, e', heImpl, hx2⟩⟩ := lamInProof_82 n X i hi
+  obtain ⟨⟨gcdInProof_2, colIdentityMemValuationSubring, hP1, hg1, e, he, hx1⟩, ⟨gcdInProof_3, argumentInProof_136, hP2, hg2, e', heImpl, hx2⟩⟩ := lamInProof_82 n X i hi
   have h0 := hOver gcdInProof_2 colIdentityMemValuationSubring hP1 hg1
-  have h2 := hOver gcdInProof_3 BinaryPolynomialImpl hP2 hg2
+  have h2 := hOver gcdInProof_3 argumentInProof_136 hP2 hg2
   rw [hx1] at h0
   rw [hx2] at h2
   exact pushIdentity_13 θ hbrImpl (γ i) (γ k) e he.ne' h0 e' heImpl.ne' h2

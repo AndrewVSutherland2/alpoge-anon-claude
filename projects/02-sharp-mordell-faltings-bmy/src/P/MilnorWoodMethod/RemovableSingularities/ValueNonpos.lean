@@ -14,7 +14,7 @@ theorem valueNonneg_340 (w : ℂ →₀ ℝ) (δ c : ℝ) {T : Set ℂ} (hT : T.
   by_contra hb
   have hb : w b < 0 := not_le.1 hb
   have hmem : b ∈ w.support := Finsupp.mem_support_iff.2 hb.ne
-  have differentiableOnEqExp : Tendsto (fun z => Real.log (‖z - b‖ ^ 2)) (𝓝[≠] b) atBot := by
+  have argumentInProof_397 : Tendsto (fun z => Real.log (‖z - b‖ ^ 2)) (𝓝[≠] b) atBot := by
     refine Real.tendsto_log_nhdsNE_zero.comp (tendsto_nhdsWithin_iff.2 ⟨?_, ?_⟩)
     · have : ContinuousAt (fun z : ℂ => ‖z - b‖ ^ 2) b := by fun_prop
       simpa using this.tendsto.mono_left nhdsWithin_le_nhds
@@ -26,7 +26,7 @@ theorem valueNonneg_340 (w : ℂ →₀ ℝ) (δ c : ℝ) {T : Set ℂ} (hT : T.
     · refine ContinuousAt.mul continuousAt_const (ContinuousAt.log (by fun_prop) ?_)
       exact pow_ne_zero _ (norm_ne_zero_iff.2 (sub_ne_zero.2 (Finset.ne_of_mem_erase hβ).symm))
     · exact ContinuousAt.mul continuousAt_const (ContinuousAt.log (by fun_prop) (by positivity))
-  have htop := (differentiableOnEqExp.const_mul_atBot_of_neg hb).atTop_add (hrestImpl.tendsto.mono_left nhdsWithin_le_nhds)
+  have htop := (argumentInProof_397.const_mul_atBot_of_neg hb).atTop_add (hrestImpl.tendsto.mono_left nhdsWithin_le_nhds)
   obtain ⟨z, hz, hzT⟩ := ((htop.eventually_gt_atTop c).and
     (hT.eventually_cofinite_notMem.filter_mono (nhdsNE_le_cofinite b))).exists
   have := h z hzT
@@ -60,11 +60,11 @@ theorem sumNonpos (w : ℂ →₀ ℝ) (δ c : ℝ) {T : Set ℂ} (hT : T.Finite
     δ + (w.sum fun _ r => r) ≤ 0 := by
   by_contra hs
   have hs : 0 < δ + w.sum fun _ r => r := not_le.1 hs
-  have differentiableOnEqExp : Tendsto (fun z : ℂ => Real.log (‖z‖ ^ 2)) (Bornology.cobounded ℂ) atTop :=
+  have argumentInProof_397 : Tendsto (fun z : ℂ => Real.log (‖z‖ ^ 2)) (Bornology.cobounded ℂ) atTop :=
     Real.tendsto_log_atTop.comp ((tendsto_pow_atTop two_ne_zero).comp tendsto_norm_cobounded_atTop)
   have hrestImpl := (tendsto_finsetSum w.support fun β _ => (tendstoGtLog_34 β).const_mul (w β)).add
     (tendstoGtLog_29.const_mul δ)
-  have htop := (differentiableOnEqExp.const_mul_atTop hs).atTop_add hrestImpl
+  have htop := (argumentInProof_397.const_mul_atTop hs).atTop_add hrestImpl
   obtain ⟨z, hz, hzT⟩ := ((htop.eventually_gt_atTop c).and
     (hT.eventually_cofinite_notMem.filter_mono (Bornology.le_cofinite ℂ))).exists
   have := h z hzT

@@ -13,7 +13,7 @@ theorem valuationComputable [Primcodable Algebraic] (add : Computable₂ fun a b
   (fieldExistsComputable_2 ⟨add, mul⟩).imp (fun k h b => (k h b).imp fun _ => And.imp_right abelianVarietyAndCongrRight)
     fun k h => (k h).imp fun _ => And.imp_right fun l b => abelianVarietyAndCongrRight (l b)
 
-variable {K : Ground} {A B : AbelianVariety K} {n : ℕ} {β : Basis (Fin n) ℚ K} {x : ExplicitConstantsFormImpl n}
+variable {K : Ground} {A B : AbelianVariety K} {n : ℕ} {β : Basis (Fin n) ℚ K} {x : EncodedEquations n}
 
 theorem isomorphicInProof_3 (f : A.toGrp ≅ B.toGrp) : IsomorphicImpl A.grpProper_3 B.grpProper_3 :=
   ⟨(Grp.forget _).mapIso f, .mk' (fun P => Additive.ofMul (P.hom ≫ f.hom.hom.hom))
@@ -28,14 +28,14 @@ theorem XIdentityGetCondition.subInProof_8 (h : XIdentityGetCondition (encodable
     obtain ⟨t, -, rfl⟩ := List.mem_map.1 ht
     exact Subtype.prop _
 
-theorem tableOfBasisGt (h : NumberFieldBasisCondition_2) {e C} (algebraicIndependentIdentity : IsWeightedHomogeneousLogHeightTheory.MvPolynomialCardCondition_3 e C) :
+theorem tableOfBasisGt (h : NumberFieldBasisCondition_2) {e C} (argumentInProof_448 : IsWeightedHomogeneousLogHeightTheory.MvPolynomialCardCondition_3 e C) :
     GroundBasisCondition_2 fun T δ b => explicitConstantsForm_3 T δ e C b := fun K n β T δ b table δ₀ => by
   have := Module.Finite.of_basis β
   have : NumberField K := {}
   have e₁ : (fun v => (β.equivFun.symm v : Algebraic)) = encodableEncode β := funext fun v => by
     rw [encodableEncode, Basis.equivFun_symm_apply]
   have e₂ : encodableEncode β (β.equivFun δ) = (δ : K) := by rw [← e₁]; simp only [LinearEquiv.symm_apply_apply]
-  obtain ⟨sound, complete, once⟩ := h e C algebraicIndependentIdentity K n β T table _ b
+  obtain ⟨sound, complete, once⟩ := h e C argumentInProof_448 K n β T table _ b
     (β.equivFun.map_ne_zero_iff.2 (RingOfIntegers.coe_ne_zero_iff.2 δ₀))
     (e₂ ▸ δ.isIntegral_coe.map K.val.toRingHom.toIntAlgHom)
   rw [e₂] at sound complete

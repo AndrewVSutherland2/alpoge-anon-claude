@@ -12,7 +12,7 @@ open ArithmeticProofFramework RadialMetricAction IsCompleteCAT0 ResidueGeometry 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {h : SubmoduleMaskElimMaskData L} {c : ExtSpecSubgroupEquivToExtData h.toExt} {p : valuationSubringInProof L}
   (S : LamDenseIsDenseLamData h c p)
 
-theorem matrixIdentity_1284 {u u' x t : h.W.M.F} (hu : QuantitativeImpl.QuantitativeCondition h u) (hu' : QuantitativeImpl.QuantitativeCondition h u') (ihInProof_2 : L2Filtration.IsOpposite u u')
+theorem matrixIdentity_1284 {u u' x t : h.W.M.F} (hu : GaloisPrimeEstimates.QuantitativeCondition h u) (hu' : GaloisPrimeEstimates.QuantitativeCondition h u') (ihInProof_2 : L2Filtration.IsOpposite u u')
     (hx : L2Filtration.PairingsCancelOnSteps u u' x) (ht : L2Filtration.PairingsCancelOnSteps u u' t) (e : conePairing (S.polynomialIdentity x) (S.polynomialIdentity t) = conePairing x t) :
     conePairing (S.polynomialIdentity x) (S.polynomialIdentity (t ⊞₂ u)) = conePairing x (t ⊞₂ u) := by
   obtain ⟨kt, -, rtImpl⟩ := resEqMatrix S hu hu' ihInProof_2 ht
@@ -26,7 +26,7 @@ theorem foldrInProof_8 {n n' : h.W.M.F} (ihInProof_2 : L2Filtration.IsOpposite n
       (foldrInProof_8 ihInProof_2 u l fun i hi => hl i (List.mem_cons_of_mem _ hi))
 
 theorem quantitativeEqMatrix {σ : Type} (u u' : σ → h.W.M.F) (x : h.W.M.F) :
-    ∀ l : List σ, l ≠ [] → (∀ i ∈ l, QuantitativeImpl.QuantitativeCondition h (u i) ∧ QuantitativeImpl.QuantitativeCondition h (u' i) ∧ L2Filtration.IsOpposite (u i) (u' i) ∧
+    ∀ l : List σ, l ≠ [] → (∀ i ∈ l, GaloisPrimeEstimates.QuantitativeCondition h (u i) ∧ GaloisPrimeEstimates.QuantitativeCondition h (u' i) ∧ L2Filtration.IsOpposite (u i) (u' i) ∧
       L2Filtration.PairingsCancelOnSteps (u i) (u' i) x ∧ ∀ j ∈ l, L2Filtration.PairingsCancelOnSteps (u i) (u' i) (u j)) →
     conePairing (S.polynomialIdentity x) (S.polynomialIdentity ((l.map u).foldr (· ⊞₂ ·) 0)) = conePairing x ((l.map u).foldr (· ⊞₂ ·) 0)
   | [], h0, _ => absurd rfl h0
@@ -45,7 +45,7 @@ theorem quantitativeEqMatrix {σ : Type} (u u' : σ → h.W.M.F) (x : h.W.M.F) :
       exact matrixIdentity_1284 S hu hu' ihInProof_2 hx ht ih
 
 theorem matrixIdentity_695 {σ : Type} (s : Finset σ) (u u' : σ → h.W.M.F) (x : h.W.M.F) (hs : s.Nonempty)
-    (hg : ∀ i ∈ s, QuantitativeImpl.QuantitativeCondition h (u i) ∧ QuantitativeImpl.QuantitativeCondition h (u' i) ∧ L2Filtration.IsOpposite (u i) (u' i) ∧ L2Filtration.PairingsCancelOnSteps (u i) (u' i) x ∧
+    (hg : ∀ i ∈ s, GaloisPrimeEstimates.QuantitativeCondition h (u i) ∧ GaloisPrimeEstimates.QuantitativeCondition h (u' i) ∧ L2Filtration.IsOpposite (u i) (u' i) ∧ L2Filtration.PairingsCancelOnSteps (u i) (u' i) x ∧
       ∀ j ∈ s, L2Filtration.PairingsCancelOnSteps (u i) (u' i) (u j)) :
     conePairing (S.polynomialIdentity x) (S.polynomialIdentity (boxSum s u)) = conePairing x (boxSum s u) := by
   unfold boxSum

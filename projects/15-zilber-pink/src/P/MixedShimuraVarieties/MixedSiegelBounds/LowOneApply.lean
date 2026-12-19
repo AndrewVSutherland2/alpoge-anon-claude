@@ -12,7 +12,7 @@ theorem minpolyIdentityLeFinrank (𝔩 : Lie G) (T : Pt G) : minpolyIdentity �
 theorem minpolyIdentityBound {𝔩 𝔨 : Lie G} (h : 𝔩 ≤ 𝔨) (T : Pt G) : minpolyIdentity 𝔩 T ≤ minpolyIdentity 𝔨 T :=
   Submodule.finrank_mono (Submodule.span_mono (Set.image_mono h))
 
-theorem locGtLam (l : submoduleFrame) {s : Pt (g₁ + r₁)} {T₀ T : Pt (g + r)} {𝔩 : Lie (g + r)} (hs : s ∈ detEqUniv g₁ r₁) (n0 : SubSubmoduleCondition 𝔩 T₀)
+theorem locGtLam (l : submoduleFrame) {s : Pt (g₁ + r₁)} {T₀ T : Pt (g + r)} {𝔩 : Lie (g + r)} (hs : s ∈ upperLeftSiegelDomain g₁ r₁) (n0 : SubSubmoduleCondition 𝔩 T₀)
     (w : T ∈ submoduleSubmodule 𝔩 T₀) : sd (boundedDegreeMembership (boundedDegreeMembership s T₀) T) ≤ sd (boundedDegreeMembership s T₀) + minpolyIdentity (𝔩 ⊓ subDep T) T := by
   have h0 := (addIff_5 s T₀).2 ⟨hs, n0.1⟩
   have h := (addIff_5 _ T).2 ⟨h0, w.1⟩

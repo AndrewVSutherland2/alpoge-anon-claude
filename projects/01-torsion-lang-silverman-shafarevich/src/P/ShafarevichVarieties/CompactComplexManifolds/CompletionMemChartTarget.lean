@@ -69,13 +69,13 @@ theorem smoothHypersurfacesEffectiveFormMap_3 : BinaryPolynomialSourceConditionS
     have c3Impl : Continuous fun x => ((F x : ℝ) : ℂ) := Complex.continuous_ofReal.comp hF
     have ofNatCond : Continuous fun x => ((F x * ((g x).det.re / (Z.g x).det.re) : ℝ) : ℂ) :=
       Complex.continuous_ofReal.comp (hF.mul c2)
-    obtain ⟨m, c, A, hA, evalEqFderiv⟩ := BinaryPolynomialImpl.valuationIdentity_6 H.toMvPolynomialEvalCondition_2 Z
+    obtain ⟨m, c, A, hA, argumentInProof_463⟩ := ChartPullback.valuationIdentity_6 H.toMvPolynomialEvalCondition_2 Z
     have v₀ := K'.integralIdentity.1
     have v₁ := K.integralIdentity.1
     apply Complex.ofReal_injective
     rw [← integral_complex_ofReal, ← integral_complex_ofReal]
-    refine BinaryPolynomialImpl.measurableSetLeVolume (X := (Z.existsEncArr g h).M) (Y := Z.M) K'.μ K.μ id continuous_id (fun l => (c l).source)
-      (fun l => (c l).open_source) (fun z => (evalEqFderiv z).imp fun l h => h.1) c3Impl ofNatCond fun l B hB mBImpl => ?_
+    refine ChartPullback.measurableSetLeVolume (X := (Z.existsEncArr g h).M) (Y := Z.M) K'.μ K.μ id continuous_id (fun l => (c l).source)
+      (fun l => (c l).open_source) (fun z => (argumentInProof_463 z).imp fun l h => h.1) c3Impl ofNatCond fun l B hB mBImpl => ?_
     refine (K'.integralIdentity.2.2 (c l) (hA l).1 _ c3Impl B hB mBImpl).trans (Eq.trans ?_ (K.integralIdentity.2.2 (c l) (hA l).1 _ ofNatCond B hB mBImpl).symm)
     refine congrArg _ (funext fun y => ?_)
     obtain ⟨p1, p2, -⟩ := (H.EvalEvalCondition n).2.1 _ (Z.pos ((c l).symm y))
@@ -90,8 +90,8 @@ theorem smoothHypersurfacesEffectiveFormMap_3 : BinaryPolynomialSourceConditionS
     have differentiableOnGtEval : ChartAtSubmonoidCondition Φ := fun z => by
       rw [bkImpl]
       exact ((H.D1 n Z).1 _ (Z.differentiableAtGtTop z)).1
-    obtain ⟨e, he, -⟩ := H.BinaryPolynomialImpl n V G _ K' Z K Φ differentiableOnGtEval
-    obtain ⟨e', heImpl, -⟩ := H.BinaryPolynomialImpl n V G Z K _ K' Φ.symm ((H.colIdentityMemValuationSubring n Z _ Φ).1 differentiableOnGtEval).1
+    obtain ⟨e, he, -⟩ := H.exists_isometric_pullback n V G _ K' Z K Φ differentiableOnGtEval
+    obtain ⟨e', heImpl, -⟩ := H.exists_isometric_pullback n V G Z K _ K' Φ.symm ((H.colIdentityMemValuationSubring n Z _ Φ).1 differentiableOnGtEval).1
     have iso := (H.subIff n V G _ K' Z K Φ differentiableOnGtEval e e' he heImpl).1
     have p := ((H.IdealMvPolynomialCondition_5 n V G Z).2 K).1
     have p' := ((H.IdealMvPolynomialCondition_5 n V G _).2 K').1

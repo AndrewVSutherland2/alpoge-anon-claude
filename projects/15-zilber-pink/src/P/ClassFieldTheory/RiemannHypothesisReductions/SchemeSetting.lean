@@ -1,12 +1,12 @@
 import Mathlib
 import P.ClassFieldTheory.RiemannHypothesisReductions.Dslope
-import P.ClassFieldTheory.RiemannHypothesisReductions.DedekindZetaEqDirichletCharacter
+import P.ClassFieldTheory.RiemannHypothesisReductions.DedekindZetaMulEqProdLFunction
 import P.ClassFieldTheory.RiemannHypothesisReductions.ValueNeZero
 import P.ClassFieldTheory.RiemannHypothesisReductions.IsOpenIsOpenLtEq
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
-namespace SchemeSettingImpl
+namespace CyclotomicZetaFactorization
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
 
@@ -36,7 +36,7 @@ theorem schemeSetting_6 (h : NumberFieldDifferentiableCondition_3) : NeZeroDiric
   have hEqImpl : ∀ t : ℂ, 1 < t.re →
       Z t * heightOneSpectrumAsIdeal_2 N K t = (t - 1) * ∏ χ' : DirichletCharacter ℂ N, χ'.LFunction t := by
     intro t ht
-    rw [hZeq t ht, mul_assoc, dedekindZetaEqDirichletCharacter (N := N) (K := K) ht]
+    rw [hZeq t ht, mul_assoc, dedekindZeta_mul_eq_prod_LFunction (N := N) (K := K) ht]
   have key := isOpenIsOpenComplSingletonEq hF hG hEqImpl (s := s) hs
   have hprodImpl : ∏ χ' : DirichletCharacter ℂ N, χ'.LFunction s = 0 :=
     Finset.prod_eq_zero (Finset.mem_univ χ) hzeroImpl
@@ -45,6 +45,6 @@ theorem schemeSetting_6 (h : NumberFieldDifferentiableCondition_3) : NeZeroDiric
   · exact hDirichletCharacter s hs0 hZImpl
   · exact absurd hB (valueNeZero_225 (K := K) hN hs0)
 
-end SchemeSettingImpl
+end CyclotomicZetaFactorization
 
-end DeductionImpl
+end ClassFieldTheory

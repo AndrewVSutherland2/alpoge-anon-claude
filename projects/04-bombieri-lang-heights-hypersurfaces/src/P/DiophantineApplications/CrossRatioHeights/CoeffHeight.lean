@@ -89,7 +89,7 @@ theorem mulHeightLeTotalWeight_11 [AdmissibleAbsValues K] {M : â„•} (e : Fin M â
 
 end NumberFieldLogHeightCondition_6
 
-theorem coeffHeightImpl : NumberFieldLogHeightCondition_6 := by
+theorem logHeight_coeff_prod_X_sub_C_le : NumberFieldLogHeightCondition_6 := by
   intro L _ _ M e i
   have h := NumberFieldLogHeightCondition_6.mulHeightLeTotalWeight_11 e i
   rw [totalWeight_eq_finrank L] at h

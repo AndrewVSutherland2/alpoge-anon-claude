@@ -4,7 +4,7 @@ public import P.ArtinLFunctions.ArtinLSeriesFactorization.PrimeDiscr
 
 @[expose] public section
 
-namespace ArtinLSeries.GalIsDedekindDomainTheory.PadicAlgClCondition_2
+namespace ArtinLSeries.LogEulerProduct.PadicAlgClCondition_2
 
 open NumberField IsDedekindDomain
 open scoped Pointwise
@@ -31,4 +31,4 @@ theorem primeDiscrIdentity (c τ : Gal(M/ℚ)) (p : ℕ) :
         right_inv := fun P => Subtype.ext (inv_smul_smul τ P.1) }
   · rfl
 
-end ArtinLSeries.GalIsDedekindDomainTheory.PadicAlgClCondition_2
+end ArtinLSeries.LogEulerProduct.PadicAlgClCondition_2

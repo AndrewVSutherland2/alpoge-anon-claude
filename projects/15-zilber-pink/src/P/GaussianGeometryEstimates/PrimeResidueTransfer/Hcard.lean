@@ -14,10 +14,10 @@ theorem hcardInProof_2 : HeightTransferCondition_30 := by
       ∀ P ∈ S.W, ∀ E, ZModCondition ((P : ℕ) ^ n) Z E p →
         dist (A.reduceFiltration P y) (S.ζ P E (Pi.single x (a x))) ≤ a x * (S.eL + S.binEntropyBound (S.realInProof_14 + π + p)) + 2 :=
     fun x => hK S Z z π p x.1 x.2 (a x) (hZImpl x.1).1 (hZImpl x.1).2 hπ
-  choose y xEqZero ly algebraMapIdentity_8 ry using hx
+  choose y argumentInProof_444 ly algebraMapIdentity_8 ry using hx
   have hs : (Finset.univ : Finset (σ × Fin n)).card * r ≤ S.ratFuncSubmodule := by
     rw [Finset.card_univ]; exact hcard
-  obtain ⟨Y, err, coreInProof_14, hY⟩ := existsErrSupportMonomial d y S.hA (r := r) S.one_le xEqZero (fun x => (ly x).lamInProof_2 (hr x))
+  obtain ⟨Y, err, coreInProof_14, hY⟩ := existsErrSupportMonomial d y S.hA (r := r) S.one_le argumentInProof_444 (fun x => (ly x).lamInProof_2 (hr x))
     Finset.univ hs
   rw [Finset.card_univ] at coreInProof_14
   have hD : ∑ x ∈ (Finset.univ : Finset (σ × Fin n)), d.D (y x) +

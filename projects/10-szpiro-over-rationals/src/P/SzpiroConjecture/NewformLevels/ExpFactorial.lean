@@ -249,7 +249,7 @@ theorem expFactorial_3 : CorollariesCondition_156 := by
   have hAle : A ≤ 10 ^ 21 * ((c : ℝ) + 1) := factorialLePow_24 c
   have hM1 : (1 : ℝ) ≤ M := by exact_mod_cast hM
   have hMp : (0 : ℝ) < M := by linarith
-  have differentiableOnEqExp : 0 ≤ log M := Real.log_nonneg hM1
+  have argumentInProof_397 : 0 ≤ log M := Real.log_nonneg hM1
   obtain ⟨-, hMvPolynomialEqZero⟩ := (hMellinEqIoi M f a hM hf).2 G hG s
   rw [hMvPolynomialEqZero, div_eq_mul_inv, norm_mul, norm_mul]
   have hm : ‖mellin (fun t : ℝ => f (ofComplex (Complex.I * t))) s‖ ≤ K * (M : ℝ) ^ 16 * π :=
@@ -279,6 +279,6 @@ theorem expFactorial_3 : CorollariesCondition_156 := by
         push_cast
         have himImpl := abs_nonneg s.im
         have hP : 0 ≤ 10 ^ 21 * ((c : ℝ) + 1) * (|s.im| + log M) := by positivity
-        nlinarith [mul_nonneg hg differentiableOnEqExp]
+        nlinarith [mul_nonneg hg argumentInProof_397]
 
 end Corollaries

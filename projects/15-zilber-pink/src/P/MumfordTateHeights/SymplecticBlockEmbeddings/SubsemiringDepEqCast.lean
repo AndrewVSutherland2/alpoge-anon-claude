@@ -3,17 +3,17 @@ import P.MumfordTateHeights.SymplecticBlockEmbeddings.ContainsSpecialLinearCondi
 
 set_option autoImplicit false
 open PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory (submoduleInProof_35 inlInr_2 adjoinMembership mulLePow_21 powBoundInProof_201 mvPolynomialGt_2 mvPolynomialGt)
-variable {R₀ : ℕ} (B₀ : PureShimuraBounds.ContainsSpecialLinearImpl R₀)
+variable {R₀ : ℕ} (B₀ : PureShimuraBounds.IsLarge R₀)
 
 section
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl.subringInProof_7
+namespace PureShimura.MatrixLieAlgebras.subringInProof_7
 open Matrix Module PureShimura.L PureShimura.LT.A.K PureShimura.GaloisRepresentations.B Filter
 open Algebra (adjoin)
 open SubgroupZModCondition (MatrixSubmoduleArithmeticAction isAlgebraicIff MvPolynomialIsHomogeneousCondition_2)
-open E (snocLast canonicalHeights_3 EqvSymCondition)
+open E (snocLast canonicalHeights_3 ChebotarevBound)
 open SpecialClosureComplexity (mvPolynomialXCharpoly MvPolynomialCardCondition_2 adjugateMatrix MvPolynomialCharZeroCondition Ext)
 open AdicIndexBounds (matrixInProof_25 subIffIdeal)
 open GaloisRepresentations (PrimeMatrixLimTopData matrixInProof_61 SubmoduleFiniteDimensionalCondition NumberFieldMatrixCondition PrimeMatrixCondition_6 NumberFieldMvPolynomialCondition_2 MatrixPrimeCondition MatrixIsIntegralCondition CenLieCondition SubalgebraPrimeCondition_3)
@@ -25,18 +25,18 @@ theorem indexIdentity_12 (fullCondition_65 : NumberFieldMatrixCondition) {c : �
     fun q O σ p n v i => ⟨⟨σ, u q O σ p n v i⟩, u' q O _ p n v i, rfl⟩
   exact ⟨p, v, g, d, a, b, Finset.notMem_singleton.1 b', (eq_inv_mul_iff_mul_eq.1 e).symm, by
     simpa [Subgroup.index_map_subtype, (fullCondition_65 k).1] using f⟩
-end PureShimura.BinaryPolynomialImpl.subringInProof_7
+end PureShimura.MatrixLieAlgebras.subringInProof_7
 end
 end
 section
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl.subringInProof_7
+namespace PureShimura.MatrixLieAlgebras.subringInProof_7
 open Matrix Module PureShimura.L PureShimura.LT.A.K PureShimura.GaloisRepresentations.B Filter
 open Algebra (adjoin)
 open SubgroupZModCondition (MatrixSubmoduleArithmeticAction isAlgebraicIff MvPolynomialIsHomogeneousCondition_2)
-open E (snocLast canonicalHeights_3 EqvSymCondition)
+open E (snocLast canonicalHeights_3 ChebotarevBound)
 open SpecialClosureComplexity (mvPolynomialXCharpoly MvPolynomialCardCondition_2 adjugateMatrix MvPolynomialCharZeroCondition Ext)
 open AdicIndexBounds (matrixInProof_25 subIffIdeal)
 open GaloisRepresentations (PrimeMatrixLimTopData matrixInProof_61 SubmoduleFiniteDimensionalCondition NumberFieldMatrixCondition PrimeMatrixCondition_6 NumberFieldMvPolynomialCondition_2 MatrixPrimeCondition MatrixIsIntegralCondition CenLieCondition SubalgebraPrimeCondition_3)
@@ -61,7 +61,7 @@ theorem existsCharZeroIsAlgClosed_4 (normedFieldEqNorm : PureShimuraBounds.ValIn
     exact Nat.mul_le_mul_right _ (Subgroup.relIndex_top_right N ▸ ackBound_2)
   · rintro _ ⟨x, b, rfl⟩ τ' t
     exact ((v τ' t).trans (uniformPoints_5 i oneLtValuation u o).ge).trans (q3Impl ((R.ϱ l (g₁ * x)).map i) (one_mul g₁ ▸ a7 x b 0))
-end PureShimura.BinaryPolynomialImpl.subringInProof_7
+end PureShimura.MatrixLieAlgebras.subringInProof_7
 end
 end
 section
@@ -71,8 +71,8 @@ noncomputable section
 namespace PureShimura.GaloisRepresentations.B
 open Matrix NumberField Module L AdicIndexBounds.NormNatCastEqOneIffPadicTheory
 open SubgroupZModCondition (MatrixSubmoduleArithmeticAction isAlgebraicIff MvPolynomialIsHomogeneousCondition_2 subringInProof)
-open E (snocLast PushLamCondition canonicalHeights_3 EqvSymCondition)
-open SpecialClosureComplexity hiding valuationSubringInProof GeneralPositionImpl InjInjectivePadicValNatData
+open E (snocLast PushLamCondition canonicalHeights_3 ChebotarevBound)
+open SpecialClosureComplexity hiding valuationSubringInProof BoundedStabilizers InjInjectivePadicValNatData
 open AdicIndexBounds (Val matrixInProof_25 valuationSubringInProof subIffIdeal)
 open InvariantKernel (matrixInProof_8)
 variable {S : EvenAevalIdentityValuationData}
@@ -102,15 +102,15 @@ section
 set_option autoImplicit false
 set_option linter.ambiguousOpen false
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl.idealMvPolynomial_6
+namespace PureShimura.MatrixLieAlgebras.idealMvPolynomial_6
 open Matrix Complex PureShimura.L PureShimura.SymplecticEmbeddings Polynomial Submodule
 open Lie (colIdentity)
 open scoped ComplexOrder
 variable {D : Dt} {y : MatrixMvPolynomialCondition D.n ℝ} {T U V A B : CoeffConstantZeroCondition D.n} {v : MatrixMvPolynomialCondition D.n ℚ}
 theorem factorialInProof_164 (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (D : Dt) : PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.binaryPolynomialPrime_4 D (D.n.factorial * (1 + D.n ^ 2)) := by
   intro y hy
-  obtain ⟨a, measureInProof_2, b, submoduleInProof_8, e⟩ := mem_sup.1 (submoduleIdentity_9.le (submoduleIff_2.2 (polynomialIdentity hy).ge (subDep_2 hy).2.2))
-  have k := factorialComapIdentity hy measureInProof_2 submoduleInProof_8 e
+  obtain ⟨a, argumentInProof_487, b, argumentInProof_510, e⟩ := mem_sup.1 (submoduleIdentity_9.le (submoduleIff_2.2 (polynomialIdentity hy).ge (subDep_2 hy).2.2))
+  have k := factorialComapIdentity hy argumentInProof_487 argumentInProof_510 e
   generalize D.n.factorial * (1 + D.n ^ 2) = c at k
   obtain ⟨Q, q⟩ := totalDegreeEqAeval (span ℂ {z ∈ integralBound (zzImpl y) | Zd c (ad D.L ℂ z)})
   have l : Q ≤ zzImpl y := fun x m => submoduleIff_8.1 (comapIdentityMemIntegralBound.1 (span_le.2 (fun _ => And.left) ((q x).1 m)))
@@ -124,14 +124,14 @@ theorem factorialInProof_164 (a2 : SiegelModularVarieties.F.SubfieldCountableCon
     | add x z _ _ p r => rw [show τ ∘ (x + z) = τ ∘ x + τ ∘ z from funext fun _ => map_add τ _ _]; exact add_mem p r
     | smul s x _ p => rw [show τ ∘ (s • x) = τ s • τ ∘ x from funext fun _ => map_mul τ _ _]; exact smul_mem _ _ p)
     fun x m => by rw [← comapIdentityEqCastHom] at m ⊢; exact comapIffValuation_2 ((q x).2 m)
-  have l' : Q ⊔ D.aevalEqPolynomial (D.subDep y) ≤ D.subDep y := sup_le (l.trans inf_le_left) (zilberPinkConjectureEqToL hy)
+  have l' : Q ⊔ D.aevalEqPolynomial (D.subDep y) ≤ D.subDep y := sup_le (l.trans inf_le_left) (derived_le_self hy)
   have s : D.subDep y ≤ Q ⊔ D.aevalEqPolynomial (D.subDep y) := sInf_le ⟨fun _ a _ b => mem_sup_right (submoduleMembership_44 (l' a) (l' b)),
     submoduleIdentity_9.ge (mem_sup.2 ⟨a, comapIdentityMemIntegralBound.1 ((smul_mem_iff _ I_ne_zero).1 ((smul_mem_iff _ (Nat.cast_ne_zero.2 D.n.factorial_ne_zero)).1
-      (d (subset_span ⟨smul_mem _ _ (smul_mem _ _ (comapIdentityMemIntegralBound.2 measureInProof_2)), k⟩)))), b, submoduleInProof_8, e⟩)⟩
+      (d (subset_span ⟨smul_mem _ _ (smul_mem _ _ (comapIdentityMemIntegralBound.2 argumentInProof_487)), k⟩)))), b, argumentInProof_510, e⟩)⟩
   refine integralBoundLeLinearMap fun z m => (q z).1 ?_
   obtain ⟨u, u1, w, w1Impl, rfl⟩ := mem_sup.1 (s m.1)
   rwa [vEqZero_18 hy w1Impl ((Submodule.add_mem_iff_right _ (l u1)).1 m).2, add_zero]
-end PureShimura.BinaryPolynomialImpl.idealMvPolynomial_6
+end PureShimura.MatrixLieAlgebras.idealMvPolynomial_6
 end
 end
 section
@@ -139,7 +139,7 @@ section
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.SymplecticEmbeddings
-open Matrix Complex PureShimura.L PureShimura.BinaryPolynomialImpl Polynomial
+open Matrix Complex PureShimura.L PureShimura.MatrixLieAlgebras Polynomial
 open scoped Kronecker
 variable {D : Dt} {y : MatrixMvPolynomialCondition D.n ℝ} {U : CoeffConstantZeroCondition D.n}
 theorem preAddBound (w : LieAlgebraIsKillingCondition) (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (D : Dt) :
@@ -156,7 +156,7 @@ section
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl.intermediateFieldAlgebraicNumbers_2
+namespace PureShimura.MatrixLieAlgebras.intermediateFieldAlgebraicNumbers_2
 open Matrix Complex PureShimura.L W SymplecticEmbeddings
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {n : ℕ} {L : LieLattice n} {ι : Type} [Fintype ι] [DecidableEq ι]
@@ -209,14 +209,14 @@ theorem intermediateFieldPos_3 {S : EvenAevalIdentityValuationData} (pl : Valuat
   · refine integralBoundLeLinearMap (W := LinearMap.eqLocus (LinearMap.mulLeft ℂ _ ∘ₗ matrixInProof_30 ρ' ℂ) (LinearMap.mulRight ℂ _ ∘ₗ matrixInProof_30 ρ' ℂ))
       ((Submodule.forall_mem_sup _ _).2 fun a p b q => show _ * matrixInProof_30 ρ' ℂ _ = matrixInProof_30 ρ' ℂ _ * _ from ?_) (sl p)
     rw [matrixEqOfId, ← map_mul, ← map_mul, map_add, r1 a p, r2 b q, zero_add, cm b q]
-end PureShimura.BinaryPolynomialImpl.intermediateFieldAlgebraicNumbers_2
+end PureShimura.MatrixLieAlgebras.intermediateFieldAlgebraicNumbers_2
 end
 end
 section
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl
+namespace PureShimura.MatrixLieAlgebras
 open Matrix
 theorem addBound_405 {S : EvenAevalIdentityValuationData} (fixedFieldInProof : ValuationSubringComapCondition) {D : Dt} {U₀ : CoeffConstantZeroCondition D.n} {c0 addBound_2 : ℕ} (hc0 : PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.binaryPolynomialPrime_2 D c0) (hct : PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.binaryPolynomial_6 S D U₀ addBound_2) :
     PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.binaryPolynomialMem_4 S D U₀ (2 * factorialDet_3 D.L c0 + 4 * addBound_2) := by
@@ -262,13 +262,13 @@ theorem addBound_405 {S : EvenAevalIdentityValuationData} (fixedFieldInProof : V
         · exact hPowEqLtTwoPowSelf p' b' hp' (by exact_mod_cast hpb')
     _ = ((Module.finrank ℚ k : ℝ) + η + 2) ^ (2 * factorialDet_3 D.L c0 + 4 * addBound_2) := by ring
 
-end PureShimura.BinaryPolynomialImpl
+end PureShimura.MatrixLieAlgebras
 end
 end
 section
 
 set_option autoImplicit false
-namespace PureShimura.BinaryPolynomialImpl
+namespace PureShimura.MatrixLieAlgebras
 theorem hNHN'le {S : EvenAevalIdentityValuationData} {D : Dt} {U₀ : CoeffConstantZeroCondition D.n} {sumEqCard_3 ce cc caImpl : ℕ} (hcs : PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.binaryPolynomialPrime_2 D sumEqCard_3) (hce : PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.subalgebraInProof_47 S D ce)
     (hcc : PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.binaryPolynomialMem_4 S D U₀ cc) (hca : PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.binaryPolynomialMem S D U₀ caImpl) : PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.topSubmoduleCondition S D U₀ (cc + ce + caImpl) := by
   intro y hy k η hinImpl hAddNonneg_2
@@ -285,25 +285,25 @@ theorem hNHN'le {S : EvenAevalIdentityValuationData} {D : Dt} {U₀ : CoeffConst
     (mul_nonneg (pow_nonneg hX _) (pow_nonneg hX _))
 
 
-end PureShimura.BinaryPolynomialImpl
+end PureShimura.MatrixLieAlgebras
 end
 include B₀
 section
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl.subringInProof_7
+namespace PureShimura.MatrixLieAlgebras.subringInProof_7
 open Matrix Module PureShimura.L PureShimura.LT.A.K PureShimura.GaloisRepresentations.B Filter
 open Algebra (adjoin)
 open SubgroupZModCondition (MatrixSubmoduleArithmeticAction isAlgebraicIff MvPolynomialIsHomogeneousCondition_2)
-open E (snocLast canonicalHeights_3 EqvSymCondition)
+open E (snocLast canonicalHeights_3 ChebotarevBound)
 open SpecialClosureComplexity (mvPolynomialXCharpoly MvPolynomialCardCondition_2 adjugateMatrix MvPolynomialCharZeroCondition Ext)
 open AdicIndexBounds (matrixInProof_25 subIffIdeal)
 open GaloisRepresentations (PrimeMatrixLimTopData matrixInProof_61 SubmoduleFiniteDimensionalCondition NumberFieldMatrixCondition PrimeMatrixCondition_6 NumberFieldMvPolynomialCondition_2 MatrixPrimeCondition MatrixIsIntegralCondition CenLieCondition SubalgebraPrimeCondition_3)
 open InvariantKernel (matrixInProof_8)
 variable {S : EvenAevalIdentityValuationData} (natDegreeBound : PrimeMatrixCondition_6) (ne : MvPolynomialCharZeroCondition) (oneLtValuation : NumberFieldMvPolynomialCondition_2)
 include natDegreeBound ne oneLtValuation
-variable (chartAtEqFderiv : EqvSymCondition → SubmoduleFiniteDimensionalCondition) (fullCondition_65 : NumberFieldMatrixCondition) (submoduleBound_3 : MatrixPrimeCondition) (x : Ext S)
+variable (chartAtEqFderiv : ChebotarevBound → SubmoduleFiniteDimensionalCondition) (fullCondition_65 : NumberFieldMatrixCondition) (submoduleBound_3 : MatrixPrimeCondition) (x : Ext S)
 include chartAtEqFderiv fullCondition_65 submoduleBound_3 x
 omit natDegreeBound ne oneLtValuation chartAtEqFderiv fullCondition_65 submoduleBound_3 x in
 theorem expPos (I K a b b' c c' n : ℕ) (_ : I ≤ R₀) (_ : K ≤ R₀) (_ : a ≤ R₀) (_ : b ≤ R₀) (_ : b' ≤ R₀) (_ : c ≤ R₀) (_ : c' ≤ R₀)
@@ -313,27 +313,27 @@ theorem expPos (I K a b b' c c' n : ℕ) (_ : I ≤ R₀) (_ : K ≤ R₀) (_ : 
     have p := p.trans (powMulPowLePowLeft (addLePow_6 x (addLePow_6 x (addLePow_6 x (powAddMulLeMul x (J.trans (powBoundInProof_41 x I)) d) (addLePow_6 x s (addLePow_6 x t (addLePow_6 x t' (u.trans (powBoundInProof_41 x K))))))
       (one_le_two.trans x')) x') c)
     powAddMulLeMul x p (B.trans (powMulPowLePowLeft (powAddMulLeMul x x' (powAddMulLeMul x (N.trans (powMulPowLePowLeft p c')) (N'.trans (powMulPowLePowLeft p c')))) n)), (by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | with_reducible (first | apply PureShimuraBounds.ValInvImpTheory.ad B₀ | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity B₀ | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule B₀ | apply PureShimuraBounds.ValInvImpTheory.traceEqZero B₀ | apply PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.valuationBound_13) | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport B₀ (by decide))⟩
-end PureShimura.BinaryPolynomialImpl.subringInProof_7
+end PureShimura.MatrixLieAlgebras.subringInProof_7
 end
 end
 section
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl.subringInProof_7
+namespace PureShimura.MatrixLieAlgebras.subringInProof_7
 open Matrix Module PureShimura.L PureShimura.LT.A.K PureShimura.GaloisRepresentations.B Filter
 open Algebra (adjoin)
 open SubgroupZModCondition (MatrixSubmoduleArithmeticAction isAlgebraicIff MvPolynomialIsHomogeneousCondition_2)
-open E (snocLast canonicalHeights_3 EqvSymCondition)
+open E (snocLast canonicalHeights_3 ChebotarevBound)
 open SpecialClosureComplexity (mvPolynomialXCharpoly MvPolynomialCardCondition_2 adjugateMatrix MvPolynomialCharZeroCondition Ext)
 open AdicIndexBounds (matrixInProof_25 subIffIdeal)
 open GaloisRepresentations (PrimeMatrixLimTopData matrixInProof_61 SubmoduleFiniteDimensionalCondition NumberFieldMatrixCondition PrimeMatrixCondition_6 NumberFieldMvPolynomialCondition_2 MatrixPrimeCondition MatrixIsIntegralCondition CenLieCondition SubalgebraPrimeCondition_3)
 open InvariantKernel (matrixInProof_8)
 variable {S : EvenAevalIdentityValuationData} (natDegreeBound : PrimeMatrixCondition_6) (ne : MvPolynomialCharZeroCondition) (oneLtValuation : NumberFieldMvPolynomialCondition_2)
 include natDegreeBound ne oneLtValuation
-variable (chartAtEqFderiv : EqvSymCondition → SubmoduleFiniteDimensionalCondition) (fullCondition_65 : NumberFieldMatrixCondition) (submoduleBound_3 : MatrixPrimeCondition) (x : Ext S)
+variable (chartAtEqFderiv : ChebotarevBound → SubmoduleFiniteDimensionalCondition) (fullCondition_65 : NumberFieldMatrixCondition) (submoduleBound_3 : MatrixPrimeCondition) (x : Ext S)
 include chartAtEqFderiv fullCondition_65 submoduleBound_3 x
-theorem subsemiringDepEqCast (kf : PureShimuraBounds.K.ContainsSpecialLinearNcardCondition) (normedFieldEqNorm : PureShimuraBounds.ValInvImpTheory.AddBoundEvalGtCondition) (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (log : SpecialClosureComplexity.EncArrCondition) (fullCondition_66 : CenLieCondition) (powMemIdeal : MatrixIsIntegralCondition) (mk : SubalgebraPrimeCondition_3) (logLeNatAbs : EncArrCondition)
+theorem subsemiringDepEqCast (kf : PureShimuraBounds.K.ContainsSpecialLinearNcardCondition) (normedFieldEqNorm : PureShimuraBounds.ValInvImpTheory.AddBoundEvalGtCondition) (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (log : SpecialClosureComplexity.EncArrCondition) (fullCondition_66 : CenLieCondition) (powMemIdeal : MatrixIsIntegralCondition) (mk : SubalgebraPrimeCondition_3) (argumentInProof_481 : EncArrCondition)
     (mvPolynomialIffValuation : ValuationSubringComapCondition) (injectiveIdentity : CastGtCardCondition) (addBoundLieClosure_2 : CanonicalHeightsLieCondition S) (gen : SubfieldSubringCondition S) {D : Dt} {U₀ : CoeffConstantZeroCondition D.n} (i₀ : PureShimuraBounds.ValInvImpTheory.SelMinpolyIdentityPrimeTopData S D U₀ R₀) (e₀ : PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.SubalgebraCardCondition S D R₀) :
     submoduleInProof_35 40 R₀ (PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.binaryPolynomial_6 S D U₀) := by
   have s := i₀.selImpl
@@ -419,19 +419,19 @@ theorem subsemiringDepEqCast (kf : PureShimuraBounds.K.ContainsSpecialLinearNcar
   have t := submoduleBound_3 D _ k₀ y R _ p w r₀ γ c E f z ω 𝔱 δ₀ δ (by omega) mk prodEqZero
   obtain ⟨W, -, w1Impl, -, submoduleExpSym, -⟩ := t l lp
   obtain ⟨W', -, submoduleInProof_20, -, mvPolynomialEval, -⟩ := t 3 (by omega)
-  obtain ⟨T, ε, v1, v2, v3, gLePow, isDedekindDomainHeightOneSpectrum, v6⟩ := hCardEqPolynomialIdentity_2 l P W lp w1Impl.1.1 w1Impl.2.1 w1Impl.2.2
+  obtain ⟨T, ε, v1, v2, v3, gLePow, argumentInProof_181, v6⟩ := hCardEqPolynomialIdentity_2 l P W lp w1Impl.1.1 w1Impl.2.1 w1Impl.2.2
   obtain ⟨m, o, -, h⟩ := Subgroup.exists_pow_mem_of_index_ne_zero (indexDistinct R (pow_pos (Fact.out : l.Prime).pos 2)).1 (σ ^ (c * f))
-  obtain ⟨m', o', A, q1Impl, q2Impl, q3Impl⟩ := canonicalHeightsPos logLeNatAbs P log h
+  obtain ⟨m', o', A, q1Impl, q2Impl, q3Impl⟩ := canonicalHeightsPos argumentInProof_481 P log h
   rw [← pow_mul, ← pow_mul] at q2Impl q3Impl
   replace q2Impl := nMemAdjoin (v6 _ (pow_mem (kMembership (Rat.castHom ℂ) e2) _) _ (semiconjByMatrix P.j submoduleExpSym (m * m'))) q2Impl
-  have valuationBound := mBound_23 logLeNatAbs P (mBound_20 natDegreeBound ne oneLtValuation chartAtEqFderiv fullCondition_65 submoduleBound_3 x s hy R i.j hi hh ackBound_3 l P.j)
+  have valuationBound := mBound_23 argumentInProof_481 P (mBound_20 natDegreeBound ne oneLtValuation chartAtEqFderiv fullCondition_65 submoduleBound_3 x s hy R i.j hi hh ackBound_3 l P.j)
   rw [← uniformPoints_5 i.j oneLtValuation (monotoneLe_2 (dvd_mul_right _ _) m1) (mul_pos (mul_pos c0 pairIdentity) (mul_pos o o')), elimCard_6 _ submoduleInProof_20 mvPolynomialEval, ← elimCard_6 P.j w1Impl submoduleExpSym] at valuationBound
   rw [← (addBoundLieClosure_2 D y k₀ l P hi).2.2 k kkImpl inferInstance] at q1Impl valuationBound
   obtain ⟨⟨𝔢, U, de⟩, s1, s2, -⟩ := injectiveIdentity y hi.1
   obtain ⟨hu, constantCoeffEqAdd, -⟩ := addBoundLieClosure_2 D y k l P hi'
   obtain ⟨k1Impl, k2Impl, -⟩ := gen D y k l P hi' U 𝔢 de
   obtain ⟨divisorsInProof_3, z1Impl, z2Impl, powMemAddSubmonoid⟩ := xMemIntegralBound_3 hu constantCoeffEqAdd rfl k1Impl k2Impl s1 s2 q1Impl (v1.subringLinearMap q2Impl) fun b q => (valuationBound b q).trans (spectrumBound_2 q3Impl)
-  exact ⟨ε, ⟨v2, v3, divisorsInProof_3, z1Impl, z2Impl, fun s q => isDedekindDomainHeightOneSpectrum _ (nMemAdjoin q2Impl (powMemAddSubmonoid s q))⟩, gLePow⟩
-end PureShimura.BinaryPolynomialImpl.subringInProof_7
+  exact ⟨ε, ⟨v2, v3, divisorsInProof_3, z1Impl, z2Impl, fun s q => argumentInProof_181 _ (nMemAdjoin q2Impl (powMemAddSubmonoid s q))⟩, gLePow⟩
+end PureShimura.MatrixLieAlgebras.subringInProof_7
 end
 end

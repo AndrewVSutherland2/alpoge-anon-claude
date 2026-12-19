@@ -65,7 +65,7 @@ theorem castRingHomIdentity {Q : FlipCondition n ℝ} (hQ : Q.PosDef) (A : FlipC
   rw [ez, Real.norm_eq_abs, ← Int.cast_abs, ← Int.cast_one, Int.cast_lt, Int.abs_lt_one_iff] at this
   rw [ez, this, Int.cast_zero, Pi.zero_apply]
 
-theorem mulVecLinLeAntisymm (lv : F.CanonicalHeightsImpl) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) : F.C2Impl := by
+theorem mulVecLinLeAntisymm (lv : F.MemCongruenceSubgroupIff) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) : F.C2Impl := by
   intro D U y β hβ t e
   obtain ⟨a, cg⟩ := ((lv D 3).1 β).1 hβ
   obtain ⟨n1, w1Impl, -, -, t1⟩ := mulVecLinArithmeticAction D D _ U y ((lv D 3).2 β a) t.1

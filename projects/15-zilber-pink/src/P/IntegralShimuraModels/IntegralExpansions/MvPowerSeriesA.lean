@@ -67,7 +67,7 @@ theorem chartImpl (G : TwoFamGenSymData m V p) {L : Type} [Field L] (ψ : m.A V 
       exact (congrArg _ (congrArg ψ (Subtype.ext (by simpa [onePointSubfield] using q.symm)))).trans
         (show O.valuation (ψ (onePointSubfield m V i ^ N)) = 1 by rw [map_pow, map_pow, e, one_pow]))
 
-theorem hNeInProof (h : V.valuation (T.ev x (prodMemF m c I)) = 1) : T.ev x (prodMemF m c I) ≠ 0 ∧ prodMemF m c I ≠ 0 :=
+theorem prodMemF_ne_zero_of_valuation_eq_one (h : V.valuation (T.ev x (prodMemF m c I)) = 1) : T.ev x (prodMemF m c I) ≠ 0 ∧ prodMemF m c I ≠ 0 :=
   ⟨(valuationIffCoeff.1 h).1, fun e => (valuationIffCoeff.1 h).1 (by rw [e, map_zero])⟩
 
 theorem coeffIdentity_91 (G : TwoFamGenSymData m V p) (hc : c ∈ m.χ) (h : T.ev x (prodMemF m c I) ≠ 0) {Θ τ} (t : intermediateFieldInProof m V c I Θ) (k : inrInl m x I τ) (f : T.R) (a) (h' g : T.R)
@@ -81,12 +81,12 @@ theorem inj (ge : SubfieldSubringCondition) : ValuationSubringAevalCondition := 
   refine ⟨fun h => ?_, fun I τ ⟨h, ⟨c, hc, u⟩, t⟩ => ?_⟩
   · obtain ⟨c, hc, u⟩ := h.2
     obtain ⟨I, u⟩ := (chartImpl G ((T.ev x : T.R →+* ℂ).comp (m.A V ⊤).subtype) fun a => m.vMembership h.1 a a.2).1 c hc u
-    obtain ⟨Θ, t⟩ := polynomialMvPolynomial T m V p G c hc I (hNeInProof u).2
-    exact ⟨I, (t.ev x (hNeInProof u).1).imp fun τ a => ⟨h, ⟨c, hc, u⟩, a.1⟩⟩
-  obtain ⟨Θ, θ⟩ := polynomialMvPolynomial T m V p G c hc I (hNeInProof u).2
+    obtain ⟨Θ, t⟩ := polynomialMvPolynomial T m V p G c hc I (prodMemF_ne_zero_of_valuation_eq_one u).2
+    exact ⟨I, (t.ev x (prodMemF_ne_zero_of_valuation_eq_one u).1).imp fun τ a => ⟨h, ⟨c, hc, u⟩, a.1⟩⟩
+  obtain ⟨Θ, θ⟩ := polynomialMvPolynomial T m V p G c hc I (prodMemF_ne_zero_of_valuation_eq_one u).2
   have integrableGt : ∀ a : m.A V ⊤, subringInProof_21 V (τ a.1) := fun a μ => by
     obtain ⟨N, g, e, b⟩ := θ.reg a μ
-    have := congrArg V.valuation (coeffIdentity_91 G hc (hNeInProof u).1 θ t _ _ _ _ e)
+    have := congrArg V.valuation (coeffIdentity_91 G hc (prodMemF_ne_zero_of_valuation_eq_one u).1 θ t _ _ _ _ e)
     rw [map_mul, map_pow, map_pow, u, one_pow, one_mul] at this
     exact (V.valuation_le_one_iff _).1 (this ▸ le1Impl (m.vMembership h.1 g (b a.2)))
   let ρ := (mvPowerSeriesResidueField V).comp (((τ : T.R →+* matrixInProof_9 T ℂ).comp (m.A V ⊤).subtype).codRestrict _ fun a => subringIffSubtype.1 (integrableGt a))
@@ -133,7 +133,7 @@ theorem differentialEqAevalAeval (G : TwoFamGenSymData m' V p) {s g Φ I' τ'} {
     (subringInProof_21 V (τ' f) → subringInProof_21 V (τ (Φ f))) ∧ (subringInProof_5 V (τ' f) → subringInProof_5 V (τ (Φ f))) := by
   obtain ⟨k, ⟨c, hc, u⟩, t'⟩ := k
   have e : ∀ f, constantCoeff (τ (Φ f)) = T.ev (s • g • x) f := fun f => (t _).trans (b x f)
-  rw [show τ (Φ f) = _ from intermediateFieldGt T m' V p G c hc _ I' τ' (hNeInProof u).1 t' _ (τ.comp Φ) e f]
+  rw [show τ (Φ f) = _ from intermediateFieldGt T m' V p G c hc _ I' τ' (prodMemF_ne_zero_of_valuation_eq_one u).1 t' _ (τ.comp Φ) e f]
   exact subringInProof_204 (hasSubst_of_constantCoeff_zero fun j => by simp [e]) fun j => subringInProof_93 (h _) (subringMvPowerSeries_7 (k.1 _))
 
 theorem aevalIdentity_5 (ijImpl : ValuationSubringAevalCondition) : IntermediateFieldGeneralType := by

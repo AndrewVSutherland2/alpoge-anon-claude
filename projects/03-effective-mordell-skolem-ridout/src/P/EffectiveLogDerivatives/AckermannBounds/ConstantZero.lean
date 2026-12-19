@@ -14,7 +14,7 @@ def constantZeroInProof_4 (S G G₁ : ℕ → ℕ) : ℕ → ℕ → ℕ → ℕ
     (arithmeticAbelianHeights_70 S arithmeticAbelianHeights_31 (subgroupMaxBound E.constantZero G G₁ G))
 
 theorem constantZeroInProof_3 {M₀ S G G₁ : ℕ → ℕ} (hS : EffectiveAlgebra.CharZeroIsAlgClosedCondition_21 G) (hG : EffectiveAlgebra.MatrixMvPolynomialCondition_5 G)
-    (hC : CurveReduction.EffectiveFormImpl.ArithmeticConditionCondition_2 G₁) (h : ConeCondition_8 S M₀) : MatrixSiegelCondition_21 (arithmeticInProof_12 M₀) (constantZeroInProof_4 S G G₁) :=
+    (hC : CurveReduction.EffectiveFormImpl.ArithmeticConditionCondition_2 G₁) (h : ConeCondition_8 S M₀) : ThetaNullHeightBoundWith (arithmeticInProof_12 M₀) (constantZeroInProof_4 S G G₁) :=
   constantZeroInProof_8 constantZeroInProof hS hG hC h addGt_48 fourPosAlgGt diagPosIsSymmDiagonal
 
 attribute [local irreducible] Computable infinitePlaceInProof_8 factorialMatrixMatrix in

@@ -8,7 +8,7 @@ public import P.EffectiveFaltingsCosets.EffectiveSpecialisation.LeSelfPowPowPos
 namespace Corollaries.GeneratedCotangent.AevalMvPowerSeriesTheory
 open MvPolynomial Arithmetic.V.EffectiveForm
 
-theorem aevalNeZero_34 {G : ℕ → ℕ} (filterInProof_55 : ValuationCondition G) (valuationCondition_92 : SizeCalculus.MvPolynomialAlgOfSizeCondition G) (E : FieldCharZeroCharZeroQuotData)
+theorem aevalNeZero_34 {G : ℕ → ℕ} (filterInProof_55 : IsGrowthFunction G) (valuationCondition_92 : SizeCalculus.MvPolynomialAlgOfSizeCondition G) (E : FieldCharZeroCharZeroQuotData)
     {ι κ : Type} (W : ι → E.K) (ringHomSubtypeEq : E.τ → ι) (hτ : W ∘ ringHomSubtypeEq = E.y) (a : κ → E.K) (m : ℕ)
     (hW : ∀ l, AlgOfSize (EffectiveFormImpl.effectiveForm_4 G m) E.y (W l))
     (ha : ∀ j, AlgOfSize (EffectiveFormImpl.effectiveForm_4 G m) E.y (a j))

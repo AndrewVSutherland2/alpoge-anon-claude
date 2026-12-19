@@ -262,17 +262,17 @@ public theorem existsNumberFieldOfModuleFinite {F : Type} [Field F] [NumberField
   have hna : IsNonarchimedean nIdentity_3 := fun a b => by
     simpa [hNMembership] using hvImpl.1 (a : AlgebraicClosure F) b
   obtain ⟨π, hπ⟩ := w.intValuation_exists_uniformizer
-  have hValueNeZero : π ≠ 0 := by
+  have argumentInProof_428 : π ≠ 0 := by
     rintro rfl
     rw [map_zero] at hπ
     exact WithZero.exp_ne_zero hπ.symm
   let b₀ : 𝓞 N := algebraMap (𝓞 F) (𝓞 N) π
   have hb₀ : b₀ ≠ 0 := by
-    simpa [b₀] using hValueNeZero
+    simpa [b₀] using argumentInProof_428
   have valuationEqOneIffNotMem : nIdentity_3 (b₀ : N) < 1 := by
     have hcoe : ((b₀ : N) : AlgebraicClosure F) = algebraMap F (AlgebraicClosure F) (π : F) :=
       rfl
-    rw [hNMembership, hcoe, hvImpl.2.2.1 _ (by exact_mod_cast hValueNeZero)]
+    rw [hNMembership, hcoe, hvImpl.2.2.1 _ (by exact_mod_cast argumentInProof_428)]
     have hordImpl : vAdd w (π : F) = 1 := by
       simp [vAdd, HeightOneSpectrum.valuation_of_algebraMap, hπ]
     rw [hordImpl, zpow_neg_one]
@@ -295,7 +295,7 @@ public theorem existsNumberFieldOfModuleFinite {F : Type} [Field F] [NumberField
       rw [show (algebraMap K' N ⟨⟨x, hKN hx⟩, hmem⟩) = ⟨x, hKN hx⟩ from rfl] at this
       rw [this] at h
       exact h
-    have hSiegelEqBy : ∀ z ∈ N, v z ≤ 1 → v (τ z - z) < 1 := by
+    have argumentInProof_350 : ∀ z ∈ N, v z ≤ 1 → v (τ z - z) < 1 := by
       intro z hz hValuationEqOne_3
       have hz1Impl : Q.valuation N (⟨z, hz⟩ : N) ≤ 1 := (h1 _).1 hValuationEqOne_3
       have := (h2 _).2 (valuationLtOne_104 Q σ hσ _ hz1Impl)
@@ -304,7 +304,7 @@ public theorem existsNumberFieldOfModuleFinite {F : Type} [Field F] [NumberField
       simp only at h
       rw [h]
       simpa using this
-    have hCastToBlocks := hfix τ hFixingSubgroupMembership hSiegelEqBy
+    have hCastToBlocks := hfix τ hFixingSubgroupMembership argumentInProof_350
     apply Subtype.ext
     have h := hτ ⟨y, hy⟩
     simp only at h

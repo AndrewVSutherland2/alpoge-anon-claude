@@ -114,8 +114,8 @@ theorem comapSubmodule (t : Matrix κ ι ℚ) {T T'} (h : ReadCondition k₀ W W
   obtain rfl := zIdentity_51 W L.le disjointSupport hZord dependsOnInProof_15
   obtain rfl := zIdentity_51 W' L.le' hHZordTop_2 hHZordTop_3 hHZordTop
   obtain ⟨Y, Y', hY, ⟨hB, hA, rfl⟩, hB', hA', rfl⟩ := h
-  exact ⟨_, _, hZImpl.comap t hY, ⟨le_inf disjointSupport (comapSubmoduleIff_3.1 ((arithmeticActionSumMemLe t B).trans hB)),
-    inf_le_left, W.matrixSub_8 t Y hB hA⟩, le_inf hHZordTop_2 (comapSubmoduleIff_3.1
+  exact ⟨_, _, hZImpl.comap t hY, ⟨le_inf disjointSupport (comapIff_3.1 ((arithmeticActionSumMemLe t B).trans hB)),
+    inf_le_left, W.matrixSub_8 t Y hB hA⟩, le_inf hHZordTop_2 (comapIff_3.1
     ((arithmeticActionSumMemLe t B').trans hB')), inf_le_left, W'.matrixSub_8 t Y' hB' hA'⟩
 
 theorem readConditionInf {J : Type} (s : Finset J) {S : J → W.N.Sub ι} {S' : J → W'.N.Sub ι}

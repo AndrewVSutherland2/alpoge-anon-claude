@@ -30,14 +30,14 @@ theorem topEqAlg {Q η : FlipCondition n ℝ} (q : Q.PosDef) (e : ηᵀ * Q * η
       conv_lhs => rw [pi_eq_sum_univ' w, map_sum]
       exact Finset.sum_congr rfl fun j _ => map_smul l _ _
     by_contra z
-    obtain ⟨w, w1Impl, finsuppStrictBound, μ, w2Impl⟩ := vDistinct (A := H) (W := ⟨⟨⟨{u | ∀ (μ : ℂ) w, H *ᵥ w = μ • w → u ⬝ᵥ P *ᵥ w = 0}, fun a b μ w k => by
+    obtain ⟨w, w1Impl, argumentInProof_399, μ, w2Impl⟩ := vDistinct (A := H) (W := ⟨⟨⟨{u | ∀ (μ : ℂ) w, H *ᵥ w = μ • w → u ⬝ᵥ P *ᵥ w = 0}, fun a b μ w k => by
       rw [add_dotProduct, a μ w k, b μ w k, add_zero]⟩, fun _ _ _ => zero_dotProduct _⟩, fun c _ a μ w k => by
         rw [smul_dotProduct, a μ w k, smul_zero]⟩) (w := u) (fun u b μ w k => by
       obtain rfl | o := eq_or_ne w 0
       · rw [mulVec_zero, dotProduct_zero]
       · rw [← one_smul ℂ w, ← a μ w o k, mul_smul, ← k, mulVec_smul, dotProduct_smul, i, b μ w k, smul_zero])
       (fun μ w k => (hu w).symm.trans ((Submodule.mem_dualAnnihilator l).1 hl w (h μ w k))) fun t => z (by rw [hu, t, zero_dotProduct])
-    exact (p.dotProduct_mulVec_pos (star_ne_zero.2 finsuppStrictBound)).ne' (by rw [star_star]; exact w1Impl (star μ) _ (by rw [s, w2Impl, star_smul]))
+    exact (p.dotProduct_mulVec_pos (star_ne_zero.2 argumentInProof_399)).ne' (by rw [star_star]; exact w1Impl (star μ) _ (by rw [s, w2Impl, star_smul]))
   · obtain ⟨u, z, k⟩ := specIffRange.1 m
     have := congrArg norm (a μ u z k)
     rw [norm_mul, norm_star, norm_one] at this

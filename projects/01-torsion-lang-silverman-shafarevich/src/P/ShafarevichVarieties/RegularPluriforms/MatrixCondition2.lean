@@ -15,7 +15,7 @@ theorem matrixCondition_55 : RingsProductRootAdaptData → ProjectiveVarietiesCo
   classical
   have natDegreeEqQ := o.projectiveVarieties_6
   have cl := o.hMap_70
-  have logLeNatAbs := o.matrixCondition_26
+  have argumentInProof_481 := o.matrixCondition_26
   have idealInProof_2 := o.derivationCondition_3
   have : CharZero E := charZero_of_injective_algebraMap (algebraMap AlgebraicNumbersImpl E).injective
   obtain ⟨_⟩ : Nonempty (Algebra AlgebraicNumbersImpl ℂ) := supIdentity
@@ -38,7 +38,7 @@ theorem matrixCondition_55 : RingsProductRootAdaptData → ProjectiveVarietiesCo
   obtain ⟨N', d', r, q, e', q', u, u', l, S, c, θ, ϑ, ν, G', idealIdentity, instFam, smImpl, rings⟩ :=
     starIdentity_2 N n d p E R J H τ δ G x bs tr ge gt va finsuppAntidiagIffDegree
   obtain ⟨hIdealIdentity_97, f₇, h₇⟩ := cl N' (r * n) d' p (Fin q') c θ AlgebraicNumbersImpl E G' idealIdentity instFam
-  obtain ⟨q₀, A', ε, D, z, lc, evalEqFderiv⟩ := natDegreeEqQ AlgebraicNumbersImpl E p τ hIdealIdentity_97 bs.fg bs.basis f₇
+  obtain ⟨q₀, A', ε, D, z, lc, argumentInProof_463⟩ := natDegreeEqQ AlgebraicNumbersImpl E p τ hIdealIdentity_97 bs.fg bs.basis f₇
   have ex : ∀ (D : Derivation AlgebraicNumbersImpl E E) x, D x = ∑ a, D (τ a) * δ a x := fun D x =>
     (((o.smoothHypersurfaces AlgebraicNumbersImpl E).2.2 E).2 p τ δ bs.basis bs.dual D x).trans (Finset.sum_congr rfl fun a _ => mul_comm _ _)
   choose g hg using fun μ => (lc μ).1
@@ -53,7 +53,7 @@ theorem matrixCondition_55 : RingsProductRootAdaptData → ProjectiveVarietiesCo
   simp only [Set.union_subset_iff, Set.range_subset_iff, Set.iUnion_subset_iff] at hT
   obtain ⟨⟨⟨⟨t1, t2⟩, t3Impl⟩, univPiFinset⟩, t8⟩ := hT
   have injectiveIdentity := (hh none).2.1
-  have hSupportMonomialIdentity_2 := logLeNatAbs AlgebraicNumbersImpl E p m A τ₁ δ δ₁ y bs ring hδ ⟨N, n, d, N', d', r, q, e', l, S⟩ J (Fin q')
+  have hSupportMonomialIdentity_2 := argumentInProof_481 AlgebraicNumbersImpl E p m A τ₁ δ δ₁ y bs ring hδ ⟨N, n, d, N', d', r, q, e', l, S⟩ J (Fin q')
   obtain ⟨M, M0, M1Impl, M2⟩ : ∃ M : Option (Fin q₀ ⊕ Option H × Fin e.t × (Fin p → J × W)) → Matrix (Fin p) (Fin p) A,
       M none = 1 ∧ (∀ μ a b, (M (some (.inl μ)) a b : E) = D μ a (τ₁ b)) ∧
         ∀ j t α a b, (M (some (.inr (j, t, α))) a b : E) = L j α a b :=
@@ -89,11 +89,11 @@ theorem matrixCondition_55 : RingsProductRootAdaptData → ProjectiveVarietiesCo
         exact (congrArg₂ (· * ·) (M2 j t α i c) ((hδ c _).trans (congrArg (δ c) (hc i' β))) :)
       · rw [Subalgebra.coe_pow, hvImpl, map_pow, hO.1, one_pow]
   choose w a b fb hQ using key
-  obtain ⟨m', π, hAlgebraMapNeZero_2, hs⟩ := idealInProof_2 AlgebraicNumbersImpl E p m A τ₁ δ δ₁ y bs ring hδ inferInstance ⟨N, n, d, N', d', r, q, e', l, S⟩ J
+  obtain ⟨m', π, argumentInProof_406, hs⟩ := idealInProof_2 AlgebraicNumbersImpl E p m A τ₁ δ δ₁ y bs ring hδ inferInstance ⟨N, n, d, N', d', r, q, e', l, S⟩ J
     (Fin q') _ (fun x => Fin (w x)) u u' θ ϑ ν (G₀ none) G₁ (P none) M a b B hp injectiveIdentity valuationLePow fb ⟨none, M0, hQ none⟩
   have zMod_11 : ∀ i, ((ackMembership τ₁ i : A) : E) = ackMembership (fun i => (τ₁ i : E)) i := fun i => Fin.cases rfl (fun _ => rfl) i
-  refine ⟨m', π, hAlgebraMapNeZero_2, fun O hO => ⟨?_, fun j valuationLtOne => ?_⟩⟩
-  · obtain ⟨μ, u1, primrecGtUnpair, wittVector⟩ := evalEqFderiv O hO
+  refine ⟨m', π, argumentInProof_406, fun O hO => ⟨?_, fun j valuationLtOne => ?_⟩⟩
+  · obtain ⟨μ, u1, primrecGtUnpair, wittVector⟩ := argumentInProof_463 O hO
     obtain ⟨R₁, hR, iR⟩ := fderivIdentity O (of fun b i => D μ b (z μ i) / z μ i) primrecGtUnpair wittVector
     obtain ⟨k1Impl, k2Impl⟩ := hQ (some (.inl μ)) O u1
     refine ⟨z μ, R₁ * of fun a b => D μ a (τ₁ b), ?_, fun i => transcendentalAlgebraMap O π _ R₁ _ iR fun I => ?_⟩

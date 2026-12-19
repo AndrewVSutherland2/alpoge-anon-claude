@@ -39,7 +39,7 @@ def IsHomOnTorsion (n : ℕ) (φ : GeometricPoint A → GeometricPoint B) : Prop
 
 def IsCM (x : Algebraic) : Prop := ∃ y, ∀ e : Algebraic →+* ℂ, e y = starRingEnd ℂ (e x)
 
-def IsogenyKernelBound : Prop := KernelBound (algebraMap K Algebraic) A.toGrp B.toGrp X ∧ KernelBound (RingHom.id _) (geometricGrp A) (geometricGrp B) X
+def FiniteKernelHomBound : Prop := KernelBound (algebraMap K Algebraic) A.toGrp B.toGrp X ∧ KernelBound (RingHom.id _) (geometricGrp A) (geometricGrp B) X
 
 def FiniteLevelTate : Prop := ∃ N, 0 < N ∧ N ≤ X ∧ ∀ n ≠ 0, ∀ φ : GeometricPoint A → GeometricPoint B, IsHomOnTorsion n φ →
   (∀ s P, P ^ n = 1 → φ (arithmeticAction s P) = arithmeticAction s (φ P)) →
@@ -71,7 +71,7 @@ def UniformPeriodData : Prop := ∀ g d, ∃ S : Finset (LieSubalgebra ℚ (Matr
     (∃ Λ, A.IsPeriodLattice σ Λ) ∧ ∀ Λ, A.IsPeriodLattice σ Λ → ∃ P j E, IsPeriodBasis Λ P j ∧ IsRiemannForm j E ∧ (lieHull j, E) ∈ S
 
 def UniformGaloisIsogenyBounds : Prop := ∀ g d (K : Ground) [NumberField K] (A B : AbelianVariety K), finrank ℚ K ≤ d → A.dimension ≤ g →
-  B.dimension ≤ g → IsogenyKernelBound (bound g d) A B ∧ FiniteLevelTate (bound g d) A B ∧ StableSubgroupImage (bound g d) A ∧ CommutantGaloisSpan (bound g d) A ∧
+  B.dimension ≤ g → FiniteKernelHomBound (bound g d) A B ∧ FiniteLevelTate (bound g d) A B ∧ StableSubgroupImage (bound g d) A ∧ CommutantGaloisSpan (bound g d) A ∧
     TorsionCM (bound g d) A ∧ PGroupImageBound (bound g d) A
 
 def CMFieldProperties : Prop := (∀ ζ, IsOfFinOrder ζ → IsCM ζ) ∧ ∀ (F : Ground) [NumberField F],

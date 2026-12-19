@@ -47,7 +47,7 @@ theorem valuationIdentity_17 : ∃ ι : ℕ → Ω, (∀ (s : VarNatNegPairCases
 set_option linter.unusedSimpArgs false in
 theorem sound {axImpl : ℕ → BaseIntNotPairCases} {φ : BaseIntNotPairCases} (h1 : ∀ n v, (axImpl n).ValuationConditionConjCondition P O v)
     (h2 : ¬ φ.ValuationConditionConjCondition P O fun _ => 0) :
-    ∃ τ, ∀ k, submoduleResidueField (fun n => (axImpl n).encodeBound_2) φ.encodeBound_2 k → IsSaturatedImpl τ k := by
+    ∃ τ, ∀ k, submoduleResidueField (fun n => (axImpl n).encodeBound_2) φ.encodeBound_2 k → SatisfiesClause τ k := by
   obtain ⟨ι, a, b⟩ := valuationIdentity_17 P O
   let τ : U → Prop := fun u => ∃ ψ : BaseIntNotPairCases, ψ.encodeBound_2 = u.1 ∧ ψ.ValuationConditionConjCondition P O (powLeDist_2 ι u.2)
   have t : ∀ (ψ : BaseIntNotPairCases) e, τ (ψ.encodeBound_2, e) ↔ ψ.ValuationConditionConjCondition P O (powLeDist_2 ι e) := fun ψ e =>

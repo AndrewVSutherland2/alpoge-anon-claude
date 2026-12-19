@@ -46,15 +46,15 @@ theorem valueNonneg_255 {μ : ℝ → ℝ} {P : ℝ → ℝ → ℂ} {X : ℝ}
     push_neg at hy
     have hyS : y ∈ S := ⟨⟨hxy, hyz.le.trans hz.1.2⟩, hy⟩
     exact absurd (csInf_le hbdd hyS) (not_le.2 hyz)
-  have hValueEqZero_22 : X < z := hx.trans hxz
-  have hnhds : Set.Ioi X ∈ 𝓝 z := isOpen_Ioi.mem_nhds hValueEqZero_22
+  have argumentInProof_423 : X < z := hx.trans hxz
+  have hnhds : Set.Ioi X ∈ 𝓝 z := isOpen_Ioi.mem_nhds argumentInProof_423
   have hAevalGt_4 : ContinuousAt μ z := hμ.continuousAt hnhds
   have valuationAlgebraMap_5 : ∀ᶠ y in 𝓝 z, 0 ≤ μ y := by
     rcases (show (0 : ℝ) ≤ μ z from hz.2).eq_or_lt with h | h
     · have hr : ∀ᶠ y in 𝓝 z, μ y = 0 ∨ P y (μ y) = 0 := by
         filter_upwards [hnhds] with y hy
         exact oneLeExpExp y hy
-      filter_upwards [valueEqZero_1447 hAevalGt_4 (hP z hValueEqZero_22) (hP0 z hValueEqZero_22) hr h.symm] with y hy
+      filter_upwards [valueEqZero_1447 hAevalGt_4 (hP z argumentInProof_423) (hP0 z argumentInProof_423) hr h.symm] with y hy
       exact hy.ge
     · filter_upwards [hAevalGt_4.eventually (lt_mem_nhds h)] with y hy
       exact hy.le

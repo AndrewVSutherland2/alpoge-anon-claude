@@ -119,13 +119,13 @@ theorem numberFieldArithmetic : FilterConditionCondition := open NumberField Ari
   have constantCoeffEqAdd := finitePlaceGtLog_2 (f := fun v => b (submoduleHb v.1)) ((Set.finite_range b).subset
     (Set.range_subset_iff.2 fun _ => ⟨_, rfl⟩)) fun _ => hIntegrableGt_2 _
   have sα := finitePlaceGtLog_2 (f := α') hα' fun v => (hfin v).1
-  have measureInProof_2 := hasFiniteSupportGt_3 (m : ℝ) mulBoundInProof
-  have submoduleInProof_8 := hasFiniteSupportGt_3 (m : ℝ) constantCoeffEqAdd
+  have argumentInProof_487 := hasFiniteSupportGt_3 (m : ℝ) mulBoundInProof
+  have argumentInProof_510 := hasFiniteSupportGt_3 (m : ℝ) constantCoeffEqAdd
   have hMulLeMulIdentity := hasFiniteSupportGt_3 (k : ℝ) sα
-  have sF := finsum_le_finsum (hasFiniteSupportGt (hasFiniteSupportGt spanToList sl) measureInProof_2)
-    (hasFiniteSupportGt submoduleInProof_8 hMulLeMulIdentity) hF
-  rw [finsum_add_distrib (hasFiniteSupportGt spanToList sl) measureInProof_2, finsum_add_distrib spanToList sl,
-    finsum_add_distrib submoduleInProof_8 hMulLeMulIdentity, ← mul_finsum, ← mul_finsum, ← mul_finsum] at sF
+  have sF := finsum_le_finsum (hasFiniteSupportGt (hasFiniteSupportGt spanToList sl) argumentInProof_487)
+    (hasFiniteSupportGt argumentInProof_510 hMulLeMulIdentity) hF
+  rw [finsum_add_distrib (hasFiniteSupportGt spanToList sl) argumentInProof_487, finsum_add_distrib spanToList sl,
+    finsum_add_distrib argumentInProof_510 hMulLeMulIdentity, ← mul_finsum, ← mul_finsum, ← mul_finsum] at sF
   have frameInProof_97 := Finset.sum_le_sum fun v (_ : v ∈ Finset.univ) =>
     mul_le_mul_of_nonneg_left (hI v) (Nat.cast_nonneg (α := ℝ) v.mult)
   simp only [mul_add, Finset.sum_add_distrib] at frameInProof_97

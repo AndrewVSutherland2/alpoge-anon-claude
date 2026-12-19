@@ -21,7 +21,7 @@ private lemma mvPolynomialIdentity_203 {L : Type} [Field L] (i : L →+* ℂ) (�
   | add p q hp hq => rw [map_add, Pi.add_apply, hp, hq, eval₂_add]
   | mul_X p c hp => rw [map_mul, Pi.mul_apply, hp, eval₂Hom_X', eval₂_mul, eval₂_X]
 
-private lemma continuousGtMvPolynomial_4 (hAn : MatrixSiegelCondition) {L : Type} [Field L] (i : L →+* ℂ)
+private lemma continuousGtMvPolynomial_4 (hAn : ThetaEntireInZ) {L : Type} [Field L] (i : L →+* ℂ)
     {τ : Matrix (Fin g) (Fin g) ℂ} (hτ : SiegelImpl τ) (P : MvPolynomial (CharZeroDerivationRankGermData g M) L) :
     Continuous fun z => MvPolynomial.eval₂ i (fun c => expInProof_2 M τ z c) P := by
   have hθ : ∀ c, Continuous fun z => expInProof_2 M τ z c := fun c =>
@@ -38,7 +38,7 @@ private lemma ringHomEqEquiv {L : Type} [Field L] {i : L →+* ℂ} {τ : Matrix
   rw [hρ]
   simp only [idealMvPolynomial_3, idealMvPolynomial_7, one_mul, Equiv.refl_apply]
 
-private lemma continuousNeEquiv (hAn : MatrixSiegelCondition) (existsMemOfMeasureNeZeroOfAe : MatrixSiegelCondition_69) (hM : 0 < M)
+private lemma continuousNeEquiv (hAn : ThetaEntireInZ) (existsMemOfMeasureNeZeroOfAe : ThetaNonrelationNeZeroAE) (hM : 0 < M)
     {L : Type} [Field L] (i : L →+* ℂ) {τ : Matrix (Fin g) (Fin g) ℂ} (hτ : SiegelImpl τ)
     {F : Type} [Field F] [Algebra L F] {ρ : MvPolynomial (CharZeroDerivationRankGermData g M) L →ₐ[L] F}
     (hρ : RingHomKerCondition L i τ M F ρ) (h0 : ρ (X (arithmeticAbelianHeights_5 hM)) ≠ 0)

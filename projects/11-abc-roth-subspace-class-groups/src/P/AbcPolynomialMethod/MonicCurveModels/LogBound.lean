@@ -100,10 +100,10 @@ private lemma abcStatementIdentity_7 (x : F) (n : ℕ) : AbcStatement.ht (x ^ n)
 private lemma abcStatementLeLog_6 {α : Type*} (s : Finset α) (x : α → F) :
     AbcStatement.ht (∑ a ∈ s, x a) ≤ Real.log s.card + ∑ a ∈ s, AbcStatement.ht (x a) := by
   have hd : (0 : ℝ) < Module.finrank ℚ F := by exact_mod_cast Module.finrank_pos
-  have mapDomainEqDegree : ((totalWeight F : ℕ) : ℝ) = Module.finrank ℚ F := by
+  have argumentInProof_483 : ((totalWeight F : ℕ) : ℝ) = Module.finrank ℚ F := by
     exact_mod_cast totalWeight_eq_finrank F
   have h := logHeight₁_sum_le s x
-  rw [mapDomainEqDegree] at h
+  rw [argumentInProof_483] at h
   unfold AbcStatement.ht
   rw [← Finset.sum_div, div_le_iff₀ hd, add_mul, div_mul_cancel₀ _ hd.ne']
   linarith
@@ -118,7 +118,7 @@ private lemma abcStatementLeLog_7 {N : ℕ} (hN : 1 ≤ N) (b : ℕ → F) {s : 
     (h : s ^ N + ∑ l ∈ Finset.range N, b l * s ^ l = 0) :
     AbcStatement.ht s ≤ Real.log N + ∑ l ∈ Finset.range N, AbcStatement.ht (b l) := by
   have hd : (0 : ℝ) < Module.finrank ℚ F := by exact_mod_cast Module.finrank_pos
-  have mapDomainEqDegree : ((totalWeight F : ℕ) : ℝ) = Module.finrank ℚ F := by
+  have argumentInProof_483 : ((totalWeight F : ℕ) : ℝ) = Module.finrank ℚ F := by
     exact_mod_cast totalWeight_eq_finrank F
   have hm := heightLeRange hN b h
   have hNpos : (0 : ℝ) < N := by exact_mod_cast hN
@@ -131,7 +131,7 @@ private lemma abcStatementLeLog_7 {N : ℕ} (hN : 1 ≤ N) (b : ℕ → F) {s : 
     rw [← Real.log_pow, ← Real.log_prod (fun l _ => (mulHeight₁_pos _).ne'),
       ← Real.log_mul hpos.ne' hprodImpl.ne']
     exact Real.log_le_log (mulHeight₁_pos _) hm
-  rw [mapDomainEqDegree] at hl
+  rw [argumentInProof_483] at hl
   unfold AbcStatement.ht
   rw [← Finset.sum_div, div_le_iff₀ hd, add_mul, div_mul_cancel₀ _ hd.ne']
   linarith [mul_comm (Real.log N) (Module.finrank ℚ F : ℝ)]

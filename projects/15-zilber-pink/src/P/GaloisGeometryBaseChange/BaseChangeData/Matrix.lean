@@ -77,7 +77,7 @@ theorem addLeLog_15 (d e : ℕ) (hd : 1 ≤ d) :
   rw [hc]
   have h1 : ((e : ℝ) + 1) * d + e * d ≤ 2 * ((e : ℝ) + 1) * d := by nlinarith
   have h2 : (1 : ℝ) ≤ 2 * (((e : ℝ) + 1) * d + e * d) := by nlinarith
-  have hAlgebraMapNeZero : 0 ≤ Real.log (2 * (((e : ℝ) + 1) * d + e * d)) := Real.log_nonneg h2
+  have argumentInProof_405 : 0 ≤ Real.log (2 * (((e : ℝ) + 1) * d + e * d)) := Real.log_nonneg h2
   have hl : Real.log (2 * (((e : ℝ) + 1) * d + e * d)) ≤ Real.log (4 * d * ((e : ℝ) + 1)) :=
     Real.log_le_log (by linarith) (by nlinarith)
   calc 2 * ((((e : ℝ) + 1) * d + e * d) * Real.log (2 * (((e : ℝ) + 1) * d + e * d)))
@@ -132,7 +132,7 @@ theorem oneLeSupportMonomial : ∃ c : ℝ, 0 ≤ c ∧ ∀ {e : ℕ} (S : h.W.M
   have hw1 := h.submoduleSystemFinrank S hS
   have hw2Impl : h.A.IsStepGenerated ((h.e (Fin e) S).map M) := ArithmeticGaussianGeometry.subInProof_16 M hw1
   have hS2 : h.e (Fin (e + 1)) (S.map m) = (h.e (Fin e) S).map M := h.e_map m S
-  have hmul := h.deg.submoduleSystemEqSub_2 hw1 T M
+  have hmul := h.deg.rationalMapDegreeDefect_mul hw1 T M
   rw [symplecticGroupInProof_18, SubmoduleSystem.Sub.comapIffValuation_4, inf_bot_eq, h.deg.matrixEqZero_11 hw1,
     h.deg.valueEqZero_62 ArithmeticGaussianGeometry.subInProof_21 (SubmoduleSystem.Sub.subEqBot_2 M)] at hmul
   have hvImpl : h.deg.rationalMapDegreeDefect (h.e (Fin e) S) M =

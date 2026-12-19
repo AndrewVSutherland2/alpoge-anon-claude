@@ -5,23 +5,23 @@ import P.TranscendenceValuations.ProjectiveEndomorphisms.MatrixNeZero
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
 
-namespace DynamicalSmallPoints.ContainsSpecialLinearImpl
+namespace DynamicalSmallPoints.PreimageHeightDrop
 open MvPolynomial Module ValuationHeightToolkit ProjectiveDynamics
 noncomputable section
 variable {L : Type} [Field L] (O : ValuationSubring L) {ι ι' : Type} [Fintype ι] [DecidableEq ι] [Fintype ι'] [DecidableEq ι']
 
 theorem detLeUniv (A : Matrix ι ι L) (n : ι → O.ValueGroup) (h : ∀ i j, O.valuation (A i j) ≤ n j) :
-    O.valuation A.det ≤ ∏ j, n j := ProjectiveDynamics.ContainsSpecialLinearImpl.detLeUniv O A n h
+    O.valuation A.det ≤ ∏ j, n j := ProjectiveDynamics.PreimageHeightDrop.detLeUniv O A n h
 theorem valuationLeFinrank (A : Matrix ι ι L) (hA : ∀ i j, A i j ∈ O) (S : Submodule L (ι → L)) (t : O.ValueGroup)
     (h : ∀ c ∈ S, (∀ i, c i ∈ O) → ∀ j, O.valuation (Matrix.vecMul c A j) ≤ t) : O.valuation A.det ≤ t ^ finrank L S :=
-  ProjectiveDynamics.ContainsSpecialLinearImpl.valuationLeFinrank O A hA S t h
+  ProjectiveDynamics.PreimageHeightDrop.valuationLeFinrank O A hA S t h
 theorem valuationLeCard_2 (A : Matrix ι ι L) (hA : ∀ i j, A i j ∈ O) (C : Matrix ι' ι L) (B : Matrix ι ι' L) (t : O.ValueGroup)
     (n : ι' → O.ValueGroup) (h : ∀ i j, O.valuation ((C * A) i j) ≤ t) (hB : ∀ j i, O.valuation (B j i) ≤ n i) :
-    O.valuation (C * B).det * O.valuation A.det ≤ t ^ Fintype.card ι' * ∏ i, n i := ProjectiveDynamics.ContainsSpecialLinearImpl.valuationLeCard_2 O A hA C B t n h hB
+    O.valuation (C * B).det * O.valuation A.det ≤ t ^ Fintype.card ι' * ∏ i, n i := ProjectiveDynamics.PreimageHeightDrop.valuationLeCard_2 O A hA C B t n h hB
 theorem cardEqDet_2 [CharZero L] (χ : Matrix ι ι L →* L) (M : Matrix ι ι L) (h : M.det ≠ 0) :
-    χ M ^ Fintype.card ι = χ (M.det • (1 : Matrix ι ι L)) := ProjectiveDynamics.ContainsSpecialLinearImpl.cardEqDet_2 χ M h
+    χ M ^ Fintype.card ι = χ (M.det • (1 : Matrix ι ι L)) := ProjectiveDynamics.PreimageHeightDrop.cardEqDet_2 χ M h
 theorem cardNeZero [CharZero L] (hO : ∀ q : ℚ, (q : L) ∈ O) (y : ι' → ι → L) :
-    ∃ c : ι → ℕ, ∀ i, O.valuation (∑ a, c a * y i a) = valueGroupInProof O (y i) := ProjectiveDynamics.ContainsSpecialLinearImpl.cardNeZero O hO y
+    ∃ c : ι → ℕ, ∀ i, O.valuation (∑ a, c a * y i a) = valueGroupInProof O (y i) := ProjectiveDynamics.PreimageHeightDrop.cardNeZero O hO y
 
 variable {N : ℕ}
 theorem matrixNeZero_18 {n m : ℕ} (g : Fin n → ModelEmbZetaZetaData L N) (hg : LinearIndependent L g) (hm : ∀ a, (g a).IsHomogeneous m)
@@ -47,4 +47,4 @@ theorem existsBasisHomogeneousSubmodule {s b₀ : ℕ} (Φ : Fin (N + 1) → Mod
   CardToMultisetToFinsuppTheory.existsBasisHomogeneousSubmodule Φ hΦ A h a k hk
 
 end
-end DynamicalSmallPoints.ContainsSpecialLinearImpl
+end DynamicalSmallPoints.PreimageHeightDrop

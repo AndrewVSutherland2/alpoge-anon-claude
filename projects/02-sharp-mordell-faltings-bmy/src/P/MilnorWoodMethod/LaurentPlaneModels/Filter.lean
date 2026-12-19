@@ -16,7 +16,7 @@ import P.MilnorWoodMethod.FiberDiscriminants.HNAeval
 import P.MilnorWoodMethod.GenericSimpleBranching.StartHg
 import P.MilnorWoodMethod.GenericSimpleBranching.ColIdentityHD
 import P.MilnorWoodMethod.LaurentPlaneModels.EvalHz
-import P.MilnorWoodMethod.LaurentPlaneModels.Isomorphic2
+import P.MilnorWoodMethod.LaurentPlaneModels.CoeffConditionConditionUnique
 import P.MilnorWoodMethod.FiberDiscriminants.IsAlgClosedExistsPowNatEq
 import P.MilnorWoodMethod.FiberDiscriminants.EvalDistinct2
 import P.MilnorWoodMethod.LaurentPlaneModels.PowNeZeroInjective

@@ -196,12 +196,12 @@ theorem dGt : NumberFieldFinrankCondition_52 fun _ _ d => d := by
       rw [hrel]; exact mul_pos (by linarith) (by linarith)
     have hd0Impl : (d : ℝ) ≠ 0 := by
       rw [← hd]; exact_mod_cast (Module.finrank_pos (R := ℚ) (M := K)).ne'
-    have differentiableOnEqExp : Real.log (relativeLogHeight (Fin.cons 1 (L r) : Fin (n + 1) → K)) = d * formHeight (L r) := by
+    have argumentInProof_397 : Real.log (relativeLogHeight (Fin.cons 1 (L r) : Fin (n + 1) → K)) = d * formHeight (L r) := by
       rw [formHeight, affineHeight, hd]; field_simp
     have hh : formHeight (L r) ≤ listHeight L := le_ciSup (f := fun r => formHeight (L r))
       (Set.finite_range _).bddAbove r
     have hle : relativeLogHeight (Fin.cons 1 (L r) : Fin (n + 1) → K) ≤ Real.exp (d * (1 + listHeight L)) := by
-      rw [← Real.exp_log hpos, differentiableOnEqExp]
+      rw [← Real.exp_log hpos, argumentInProof_397]
       exact Real.exp_le_exp.2 (mul_le_mul_of_nonneg_left (by linarith) (Nat.cast_nonneg d))
     refine ⟨hrel ▸ hle, le_trans ?_ (hrel ▸ hle)⟩
     exact le_mul_of_one_le_right (by linarith) hQ

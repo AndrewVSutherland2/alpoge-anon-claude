@@ -46,8 +46,8 @@ private lemma evalEqRange_8 {f : MvPolynomial (Fin 2) ℚ} {d : ℕ} (hf : f.IsH
 
 private lemma fEqZero_17 {f : MvPolynomial (Fin 2) ℚ} {d : ℕ}
     (hf : f.IsHomogeneous d) (hc : ∀ e < d + 1, f.coeff (finsuppSingle_31 d e) = 0) : f = 0 := by
-  by_contra rEqZero
-  obtain ⟨m, hm⟩ := ne_zero_iff.mp rEqZero
+  by_contra argumentInProof_438
+  obtain ⟨m, hm⟩ := ne_zero_iff.mp argumentInProof_438
   have hdegImpl : m.degree = d := by
     by_contra hd
     exact hm (hf.coeff_eq_zero hd)
@@ -207,7 +207,7 @@ theorem hpropHdet : CorollariesCondition_57 := by
   obtain ⟨lam, hlam, periodPair⟩ := Matrix.exists_vecMul_eq_zero_iff.mpr hdet'
   set s : (Fin j → Fin 4) → MvPolynomial (Fin 2) ℚ :=
     fun a => map (Int.castRingHom ℚ) (mvPolynomialInProof_126 A B j a) with hs
-  have rEqZero : ∑ a, lam a • s a ≠ 0 := by
+  have argumentInProof_438 : ∑ a, lam a • s a ≠ 0 := by
     intro h
     apply hlam
     funext a
@@ -216,7 +216,7 @@ theorem hpropHdet : CorollariesCondition_57 := by
     refine IsHomogeneous.sum _ _ _ fun a _ => ?_
     rw [smul_eq_C_mul]
     exact ((isHomogeneousInProof_41 A B j a).map _).C_mul _
-  refine rEqZero (fEqZero_8 hfh (fun b i => (v b i : ℚ)) ?_ ?_ ?_ ?_)
+  refine argumentInProof_438 (fEqZero_8 hfh (fun b i => (v b i : ℚ)) ?_ ?_ ?_ ?_)
   · have := Nat.one_le_pow j 4 (by norm_num)
     simp only [Fintype.card_fun, Fintype.card_fin]
     omega

@@ -12,7 +12,7 @@ public import P.GaloisPrimeEstimates.ResidueVariableSplitting.NormLeBoundedConti
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : PairMemDomUpperData L} {c c₁ k : ℕ} {κ : Type} [Fintype κ]
@@ -65,4 +65,4 @@ open Classical in
 def ν (X : κ × Fin D.N → MixedSampleSpace → expIdentity w.D powIdentityMembership) : w.CharZeroInjectiveCondition := suppIntegralIdentity (D.Ps ∪ D.P₂) (D.submoduleToNNReal X)
 
 end AdjoinMembershipNeZeroScData
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

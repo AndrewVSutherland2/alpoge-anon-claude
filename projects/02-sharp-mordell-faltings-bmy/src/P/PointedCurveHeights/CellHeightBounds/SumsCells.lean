@@ -5,7 +5,7 @@ noncomputable section
 open scoped LaurentSeries
 open IsLocalRing NumberField
 
-namespace Arithmetic.MilnorWood.GenusImpl.CellHeightBounds
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds
 open Cone NormalForms
 
 variable {g : ℕ}
@@ -117,13 +117,13 @@ private theorem mulAssocUnits {R : Type} [CommRing R] {C C' : MvPolynomialPolyno
   rw [hs.2, ← mul_assoc, ← Units.val_mul, ← mul_zpow, inv_mul_cancel, one_zpow, Units.val_one, one_mul]
 
 private theorem isForm_2 (hb : IsAdmissibleCoeffCondition) {R R' : Type} [CommRing R] [CommRing R'] (ρ : R →+* R')
-    {C : MvPolynomialPolynomialConstBallData R g} {S₀ : Finset ℕ} (h : C.IsFormImpl S₀) : (C.map ρ).IsFormImpl S₀ :=
+    {C : MvPolynomialPolynomialConstBallData R g} {S₀ : Finset ℕ} (h : C.IsNormalForm S₀) : (C.map ρ).IsNormalForm S₀ :=
   ⟨((hb R g C h.1).2.2.2.2.2.1 R' ρ).1, fun j w hw => by rw [arithmeticGenusEq_6, h.2.1 j w hw, map_zero],
     ((hb R g C h.1).2.2.2.2.2.1 R' ρ).2.2.1 h.2.2.1, h.2.2.2⟩
 
 private theorem evalIffMemForms (hb : IsAdmissibleCoeffCondition) (hscImpl : ScaleAlgebraMapCondition) (hg : 0 < g) {S₀ : Finset ℕ} {Q : System}
     {co : Fin Q.N → ℕ × ℤ} {cell : Fin Q.r → Finset ℕ} (hQ : DenMinpolyCondition g S₀ Q co cell) {L : Type} [Field L]
-    [CharZero L] {C C' : MvPolynomialPolynomialConstBallData L g} (hC : C.IsFormImpl S₀) (hC' : C'.IsFormImpl S₀) {μ : Lˣ} (hs : C.OrderTacticData μ C')
+    [CharZero L] {C C' : MvPolynomialPolynomialConstBallData L g} (hC : C.IsNormalForm S₀) (hC' : C'.IsNormalForm S₀) {μ : Lˣ} (hs : C.OrderTacticData μ C')
     {z : Fin Q.r × (Fin Q.N → L)} (hz : z ∈ Q.formsImpl (C.imLmEqReLm co)) :
     (z.1, Q.evalIff (μ : L) z.2) ∈ Q.formsImpl (C'.imLmEqReLm co) := by
   obtain ⟨b, D, aevalElim_16, hDz⟩ := (hQ.formsImpl L C hC z).1 hz
@@ -135,7 +135,7 @@ private theorem evalIffMemForms (hb : IsAdmissibleCoeffCondition) (hscImpl : Sca
 
 private theorem evalIdentity_197 (hb : IsAdmissibleCoeffCondition) (hscImpl : ScaleAlgebraMapCondition) (hg : 0 < g) {S₀ : Finset ℕ} {Q : System}
     {co : Fin Q.N → ℕ × ℤ} {cell : Fin Q.r → Finset ℕ} (hQ : DenMinpolyCondition g S₀ Q co cell) {E : Type} [Field E]
-    [CharZero E] {C C' : MvPolynomialPolynomialConstBallData E g} (hC : C.IsFormImpl S₀) (hC' : C'.IsFormImpl S₀) {μ : Eˣ} (hs : C.OrderTacticData μ C')
+    [CharZero E] {C C' : MvPolynomialPolynomialConstBallData E g} (hC : C.IsNormalForm S₀) (hC' : C'.IsNormalForm S₀) {μ : Eˣ} (hs : C.OrderTacticData μ C')
     (h : Q.LowOrbitRangeActionData (C.imLmEqReLm co)) : Q.LowOrbitRangeActionData (C'.imLmEqReLm co) := by
   intro L' _ ρ z hz
   have : CharZero L' := charZero_of_injective_ringHom ρ.injective
@@ -152,15 +152,15 @@ private theorem evalIdentity_197 (hb : IsAdmissibleCoeffCondition) (hscImpl : Sc
   rw [← mul_assoc, mul_inv_cancel₀ (zpow_ne_zero _ ((map_ne_zero ρ).2 μ.ne_zero)), one_mul]
 
 theorem sumsCells : ArithmeticGenusCondition_31 := by
-  intro sumsImpl cells hscImpl _ valuationIdentity_20 g S₀ Q co cell hg hQ F _ _ C S hC hgood E _ _ _ _ hsplit v hvImpl hW
+  intro argumentInProof_160 cells hscImpl _ valuationIdentity_20 g S₀ Q co cell hg hQ F _ _ C S hC hgood E _ _ _ _ hsplit v hvImpl hW
   have hb := cells.rootIff.genusInProof
   have hclImpl := cells.rootIff.genusInProof_2
   have hvu : v ∈ CoversAndRothBounds.aevalEqZero_3 E (Set.univ : Set (FinitePlace F)) := by
-    rw [((sumsImpl.2.2.1 F E).1)]; trivial
+    rw [((argumentInProof_160.2.2.1 F E).1)]; trivial
   obtain ⟨w, -, hw⟩ := hvu
   have hvw : v ∈ CoversAndRothBounds.aevalEqZero_3 E {w} := ⟨w, rfl, hw⟩
   have hwS : w ∉ S := fun hwS => hvImpl ⟨w, hwS, hw⟩
-  have hcomp := (sumsImpl.2.2.1 F E).2.2 w v hvw
+  have hcomp := (argumentInProof_160.2.2.1 F E).2.2 w v hvw
   have hSmallNeFactorialNeZero : small g ≠ 0 := Nat.factorial_ne_zero _
   have hSmallEqHcomp : w (small g : F) = 1 := (hcomp _).2.1 (by rw [map_natCast, ← hQ.addLtCard.1]; exact hW)
   obtain ⟨O, D, μ, Ψ, hO, hD, hDd, hiso⟩ := hgood w hwS
@@ -199,7 +199,7 @@ theorem sumsCells : ArithmeticGenusCondition_31 := by
       (mem_maximalIdeal _).2 hnuImpl
     rw [hOneBound_25, RingHom.comp_apply, (residue_eq_zero_iff _).2 hm, map_zero]
   obtain ⟨C₁, Φ₁, hC₁, hs, hCells_13, -, -, hn₁, he₁⟩ := (hb F g C hC.1).2.2.2.2.1 μ
-  have hMulEqSingle : C₁.IsFormImpl S₀ := ⟨hC₁, he₁ hC.2.1, hn₁ hC.2.2.1, hs.1.trans hC.2.2.2⟩
+  have hMulEqSingle : C₁.IsNormalForm S₀ := ⟨hC₁, he₁ hC.2.1, hn₁ hC.2.2.1, hs.1.trans hC.2.2.2⟩
   obtain ⟨hCells_16, ha⟩ := existsSubsemiringDepUnits hb hclImpl κ hC.1 hC₁ hCells_13
   have hMem_2 := ((hb O g D hD).2.2.2.2.2.1 F O.subtype).1
   obtain ⟨hHb, hb'⟩ := existsSubsemiringDepUnits hb hclImpl κ hC.1 hMem_2 hiso
@@ -253,4 +253,4 @@ theorem sumsCells : ArithmeticGenusCondition_31 := by
     obtain ⟨b, hb⟩ := RingHom.mem_fieldRange.1 ((Subfield.mem_comap).1 (hT ha))
     exact (hvalImpl a b hb.symm).2
 
-end Arithmetic.MilnorWood.GenusImpl.CellHeightBounds
+end Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds

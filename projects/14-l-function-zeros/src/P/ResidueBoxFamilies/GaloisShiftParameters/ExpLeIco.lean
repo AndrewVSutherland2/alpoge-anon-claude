@@ -1,5 +1,5 @@
 module
-public import P.ResidueBoxFamilies.GaloisShiftParameters.ArtinLSeries2
+public import P.ResidueBoxFamilies.GaloisShiftParameters.ModulusExponentRaising
 public import P.ResidueBoxFamilies.GaloisShiftParameters.QuantitativeLogCondition
 
 @[expose] public section
@@ -78,7 +78,7 @@ theorem mulBoundInProof_199 {a b L R E l c : ℝ} (h1 : a * L ≤ b * R) (hb : 0
 theorem expLeIco (d : ℤ → ℕ) {β₀ η h : ℝ} (hη : 0 < η) (hh : 0 < h) (k₀ : ℤ) (a b : ℤ)
     (hd : ∀ k, d k ≠ 0 → 0 ≤ k - k₀ ∧ (k - k₀ + 1) * η ≤ β₀) :
     h * Real.exp (-(k₀ * η)) * ∑ k ∈ Finset.Ico a b, (d k : ℝ) * (Real.exp ((k + 1) * η) - Real.exp (k * η)) ≤
-      h * ∑ k ∈ Finset.Ico 0 (artinLSeries_8 β₀ η),
+      h * ∑ k ∈ Finset.Ico 0 (windowSteps β₀ η),
         (d (k + k₀) : ℝ) * (Real.exp ((k + 1) * η) - Real.exp (k * η)) := by
   set F : ℤ → ℝ := fun k => (d k : ℝ) * (Real.exp ((k - k₀ + 1) * η) - Real.exp ((k - k₀) * η)) with hF
   have hF0 : ∀ k, 0 ≤ F k := fun k =>
@@ -91,7 +91,7 @@ theorem expLeIco (d : ℤ → ℕ) {β₀ η h : ℝ} (hη : 0 < η) (hh : 0 < h
     rw [show ((k : ℝ) - k₀ + 1) * η = ((k : ℝ) + 1) * η + -(k₀ * η) by ring,
       show ((k : ℝ) - k₀) * η = (k : ℝ) * η + -(k₀ * η) by ring, Real.exp_add, Real.exp_add]
     ring
-  have h2 : ∑ k ∈ Finset.Ico a b, F k ≤ ∑ k ∈ Finset.Ico k₀ (k₀ + artinLSeries_8 β₀ η), F k := by
+  have h2 : ∑ k ∈ Finset.Ico a b, F k ≤ ∑ k ∈ Finset.Ico k₀ (k₀ + windowSteps β₀ η), F k := by
     rw [← Finset.sum_filter_of_ne (p := fun k => d k ≠ 0) (fun k _ hk => by
       intro h0
       apply hk
@@ -101,19 +101,19 @@ theorem expLeIco (d : ℤ → ℕ) {β₀ η h : ℝ} (hη : 0 < η) (hh : 0 < h
       simp only [Finset.mem_filter] at hk
       obtain ⟨hk1Impl, hk2Impl⟩ := hd k hk.2
       have h4 : ((k : ℝ) - k₀ + 1) ≤ β₀ / η := (le_div_iff₀ hη).mpr hk2Impl
-      have h3 : ((k - k₀ + 1 : ℤ) : ℝ) ≤ (artinLSeries_8 β₀ η : ℝ) := by
+      have h3 : ((k - k₀ + 1 : ℤ) : ℝ) ≤ (windowSteps β₀ η : ℝ) := by
         have := Int.le_ceil (β₀ / η)
-        unfold artinLSeries_8
+        unfold windowSteps
         push_cast
         linarith
-      have h5 : k - k₀ + 1 ≤ artinLSeries_8 β₀ η := by exact_mod_cast h3
+      have h5 : k - k₀ + 1 ≤ windowSteps β₀ η := by exact_mod_cast h3
       simp only [Finset.mem_Ico]
       omega
     · intro k _ _
       exact hF0 k
-  have h3 : ∑ k ∈ Finset.Ico k₀ (k₀ + artinLSeries_8 β₀ η), F k = ∑ k ∈ Finset.Ico 0 (artinLSeries_8 β₀ η),
+  have h3 : ∑ k ∈ Finset.Ico k₀ (k₀ + windowSteps β₀ η), F k = ∑ k ∈ Finset.Ico 0 (windowSteps β₀ η),
       (d (k + k₀) : ℝ) * (Real.exp ((k + 1) * η) - Real.exp (k * η)) := by
-    have : Finset.Ico k₀ (k₀ + artinLSeries_8 β₀ η) = (Finset.Ico 0 (artinLSeries_8 β₀ η)).map (addRightEmbedding k₀) := by
+    have : Finset.Ico k₀ (k₀ + windowSteps β₀ η) = (Finset.Ico 0 (windowSteps β₀ η)).map (addRightEmbedding k₀) := by
       ext k
       simp only [Finset.mem_Ico, Finset.mem_map, addRightEmbedding_apply]
       constructor
@@ -128,7 +128,7 @@ theorem expLeIco (d : ℤ → ℕ) {β₀ η h : ℝ} (hη : 0 < η) (hh : 0 < h
       = h * (Real.exp (-(k₀ * η)) *
           ∑ k ∈ Finset.Ico a b, (d k : ℝ) * (Real.exp ((k + 1) * η) - Real.exp (k * η))) := mul_assoc _ _ _
     _ = h * ∑ k ∈ Finset.Ico a b, F k := by rw [h1]
-    _ ≤ h * ∑ k ∈ Finset.Ico k₀ (k₀ + artinLSeries_8 β₀ η), F k := mul_le_mul_of_nonneg_left h2 hh.le
+    _ ≤ h * ∑ k ∈ Finset.Ico k₀ (k₀ + windowSteps β₀ η), F k := mul_le_mul_of_nonneg_left h2 hh.le
     _ = _ := by rw [h3]
 
 end CastEmbeddingCastEmbeddingApplyTheory

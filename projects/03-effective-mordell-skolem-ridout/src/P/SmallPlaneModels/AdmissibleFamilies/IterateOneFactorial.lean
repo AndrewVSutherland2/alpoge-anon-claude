@@ -14,7 +14,7 @@ open Arithmetic.V.EffectiveForm
 
 namespace Arithmetic.CurveReduction
 
-private theorem logLePow_2 {G : ℕ → ℕ} (hG : ValuationCondition G) (g d : ℕ) :
+private theorem logLePow_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (g d : ℕ) :
     jump^[4] G (g + d) * G^[30] (g + d) * ((laInProof g).factorial + 1) ≤ jump^[6] G (g + d) := by
   have hH := hG.valuationConditionEffectiveForm 5
   have h1 : jump^[4] G (g + d) ≤ (jump^[5] G)^[1] (g + d) := by
@@ -24,10 +24,10 @@ private theorem logLePow_2 {G : ℕ → ℕ} (hG : ValuationCondition G) (g d : 
     have h0 : G^[30] (g + d) ≤ jump G (g + d) := hG.xLeEffectiveForm (n := 30) (by norm_num) (le_refl _)
     rw [Function.iterate_one]
     exact hG.xLeEffectiveForm_2 (k := 1) (h0.trans_eq (by rw [Function.iterate_one])) (by norm_num)
-  have h3 := hH.succLeCastSucc (hH.factorialLeExp (powBoundInProof_242 hH (hH.lamInProof_2 0 (Nat.le_add_right g d))))
-  exact hG.xLeEffectiveForm_3 (by norm_num) (hH.mulLeMax (hH.up (hH.mulLeMax h1 h2) (by norm_num)) h3)
+  have h3 := hH.succLeCastSucc (hH.factorial_le_iterate_succ (powBoundInProof_242 hH (hH.lamInProof_2 0 (Nat.le_add_right g d))))
+  exact hG.xLeEffectiveForm_3 (by norm_num) (hH.mul_le_iterate_succ (hH.up (hH.mul_le_iterate_succ h1 h2) (by norm_num)) h3)
 
-theorem jumpInProof_29 {G : ℕ → ℕ} (hG : ValuationCondition G) (h : SizeCondition_3 G) {g : ℕ} (hg : 2 ≤ g) (d : ℕ) :
+theorem jumpInProof_29 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (h : SizeCondition_3 G) {g : ℕ} (hg : 2 ≤ g) (d : ℕ) :
     NumberFieldFinrankCondition_104 g d (jump^[6] G (g + d) : ℕ) := by
   intro F _ _ hd K L _ _ _ _ _ _ _ _ _ _ hgen S hS
   obtain ⟨S', hMaxIdentity_7, hCardDistinct, hsize⟩ := asIdealLeLog (laInProof g) S
@@ -42,7 +42,7 @@ theorem jumpInProof_29 {G : ℕ → ℕ} (hG : ValuationCondition G) (h : SizeCo
   have h1 := oneBound_74 S'
   have h2 := oneBound_74 S
   have hC : (1 : ℝ) ≤ (G^[30] (g + d) : ℕ) := by exact_mod_cast hG.logBound_2 (i := 29)
-  have differentiableOnEqExp : 1 + Real.log (laInProof g).factorial ≤ (((laInProof g).factorial + 1 : ℕ) : ℝ) := by
+  have argumentInProof_397 : 1 + Real.log (laInProof g).factorial ≤ (((laInProof g).factorial + 1 : ℕ) : ℝ) := by
     push_cast
     linarith [Real.log_le_self (Nat.cast_nonneg (α := ℝ) (laInProof g).factorial)]
   rw [max_eq_right (one_le_mul_of_one_le_of_one_le hC h1)]
@@ -50,7 +50,7 @@ theorem jumpInProof_29 {G : ℕ → ℕ} (hG : ValuationCondition G) (h : SizeCo
       ≤ (jump^[4] G (g + d) : ℕ) * ((G^[30] (g + d) : ℕ) *
           ((((laInProof g).factorial + 1 : ℕ) : ℝ) * conductorSize F S)) := by
         gcongr
-        exact hsize.trans (mul_le_mul_of_nonneg_right differentiableOnEqExp (by linarith))
+        exact hsize.trans (mul_le_mul_of_nonneg_right argumentInProof_397 (by linarith))
     _ = ((jump^[4] G (g + d) * G^[30] (g + d) * ((laInProof g).factorial + 1) : ℕ) : ℝ) * conductorSize F S := by
         push_cast
         ring

@@ -1,5 +1,5 @@
 import P.EffectiveLogDerivatives.AckermannBounds.HconstJump
-import P.EffectiveLogDerivatives.IteratedJumpBounds.ArithmeticVojtaEffective
+import P.EffectiveLogDerivatives.IteratedJumpBounds.SizeCalculusAfterJumps
 import P.EffectiveLogDerivatives.IteratedJumpBounds.ArithmeticVariants
 import P.EffectiveLogDerivatives.IteratedJumpBounds.ArithmeticVariants2
 import P.EffectiveLogDerivatives.IteratedJumpBounds.HGJump2
@@ -12,7 +12,7 @@ import P.EffectiveLogDerivatives.IteratedJumpBounds.SizeHG
 import P.EffectiveLogDerivatives.IteratedJumpBounds.HGValuationCondition
 import P.EffectiveLogDerivatives.IteratedJumpBounds.HGLeadGcongr
 import P.EffectiveLogDerivatives.IteratedJumpBounds.HGHGGLead
-import P.EffectiveLogDerivatives.IteratedJumpBounds.LangCondition2
+import P.EffectiveLogDerivatives.IteratedJumpBounds.RootHeightAtEighthJump
 import P.EffectiveLogDerivatives.IteratedJumpBounds.LangCondition3
 import P.EffectiveLogDerivatives.AckermannBounds.AckMonoRightAddLeAddRight
 import P.EffectiveLogDerivatives.AckermannBounds.ComputableCondition
@@ -43,9 +43,9 @@ open Arithmetic.V.EffectiveLogDerivatives
 
 theorem goodHGArithmeticVariants : ValuationConditionAckCondition :=
   goodHG arithmeticVariants_24 arithmeticVariants_30 hGJump_4 (hGJump_3 hGJump_4)
-    (hGJump arithmeticVojtaEffective hGJump_4) jumpLattice hGCutUniv (hcalcHG arithmeticVojtaEffective)
-    (sizeHG arithmeticVojtaEffective) (hGValuationCondition arithmeticVojtaEffective) hGLeadGcongr hGHGGLead langCondition_16
-    (langCondition_18 arithmeticVojtaEffective hGJump_4) ackMonoRightAddLeAddRight computableCondition_39 ackBoundAck
+    (hGJump sizeCalculusAfterJumps hGJump_4) jumpLattice hGCutUniv (hcalcHG sizeCalculusAfterJumps)
+    (sizeHG sizeCalculusAfterJumps) (hGValuationCondition sizeCalculusAfterJumps) hGLeadGcongr hGHGGLead rootHeightAfterJumps
+    (langCondition_18 sizeCalculusAfterJumps hGJump_4) ackMonoRightAddLeAddRight computableCondition_39 ackBoundAck
 
 theorem blocksQuotHcardInl : ValuationLiftCondition := blocksQuot hcardInl
 

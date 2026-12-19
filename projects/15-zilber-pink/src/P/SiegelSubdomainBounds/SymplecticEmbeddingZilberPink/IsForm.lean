@@ -42,7 +42,7 @@ def existsSurjectiveMapRingHom (𝔨 : LieSubalgebra ℚ (Matrix (Fin m) (Fin m)
 def Eqv (z z' : Fin m → ℂ) : Prop := ∃ γ ∈ Γ, ∃ t : ℂ, t ≠ 0 ∧ z' = t • valuationStrictBound γ z
 
 def ArithmeticActionCondition (S : Set (Fin m → ℂ)) : Prop :=
-  ∃ 𝔨, (existsSurjectiveMapRingHom Q X 𝔨).Nonempty ∧ S = isGaloisLeFinrank (Eqv Γ) (existsSurjectiveMapRingHom Q X 𝔨)
+  ∃ 𝔨, (existsSurjectiveMapRingHom Q X 𝔨).Nonempty ∧ S = hull (Eqv Γ) (existsSurjectiveMapRingHom Q X 𝔨)
 
 def SubgroupFormsCondition : Prop :=
   ∀ (n : ℕ) (Q : Matrix (Fin (n + 2)) (Fin (n + 2)) ℤ), ArithmeticActionOrderOfCondition Q → ∀ z₀ ∈ coneImpl Q, ∀ X, X = connectedComponentIn (coneImpl Q) z₀ →

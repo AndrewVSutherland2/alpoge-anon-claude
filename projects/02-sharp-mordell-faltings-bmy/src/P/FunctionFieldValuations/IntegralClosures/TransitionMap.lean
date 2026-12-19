@@ -51,11 +51,11 @@ theorem algebraicIndependentIdentity (V : OrderEmbOfFinCondition L W) (rangeIff_
   rcases eq_or_ne g 0 with rfl | g0Impl
   · exact ⟨0, by simp, by simp⟩
   obtain ⟨a, ha⟩ := h (ev W φ g)
-  have artinLSeriesCutOutInWeight_3 : a ∈ W := (V.above a).1 ((V.V.valuation_le_one_iff _).1
+  have argumentInProof_172 : a ∈ W := (V.above a).1 ((V.V.valuation_le_one_iff _).1
     (ha ▸ (V.V.valuation_le_one_iff _).2 (subringLeToSubring V.above rangeIff_2 (ev W φ g).2)))
   have a0 : a ≠ 0 := fun e => tr ⟨g.map W.subtype, (Polynomial.map_ne_zero_iff W.subtype_injective).2 g0Impl,
     by simpa [e, aevalIdentity_546] using ha⟩
-  refine ⟨⟨a, artinLSeriesCutOutInWeight_3⟩, (C_dvd_iff_dvd_coeff _ _).2 fun i => ?_, by rw [powerSeriesEqAeval, ha]⟩
+  refine ⟨⟨a, argumentInProof_172⟩, (C_dvd_iff_dvd_coeff _ _).2 fun i => ?_, by rw [powerSeriesEqAeval, ha]⟩
   have := hp (g.map W.subtype * C a⁻¹) (by
     rw [map_mul, aeval_C, map_inv₀, ← div_eq_mul_inv, valuationIff_23 _ (by simpa using a0), ← ha, aevalIdentity_546]) i
   rw [coeff_mul_C, coeff_map] at this

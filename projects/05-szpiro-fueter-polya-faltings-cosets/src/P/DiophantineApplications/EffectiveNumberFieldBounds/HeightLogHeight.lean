@@ -3,7 +3,7 @@ public import P.DiophantineApplications.EffectiveNumberFieldBounds.CorollariesCo
 
 @[expose] public section
 
-namespace Corollaries.HeightOneSpectrumIsDedekindDomainTheory
+namespace Corollaries.RationalDistanceHeights
 
 open NumberField IsDedekindDomain AbcStatement
 
@@ -54,4 +54,4 @@ theorem heightLogHeight_7 : NumberFieldValuationLogCondition := by
   rw [valuationLogIdentity, ← (by simp [ht, Height.logHeight₁_inv] : ht y⁻¹ = ht y)]
   exact valuationLogBound y⁻¹
 
-end Corollaries.HeightOneSpectrumIsDedekindDomainTheory
+end Corollaries.RationalDistanceHeights

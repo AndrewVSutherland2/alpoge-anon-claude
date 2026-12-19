@@ -184,11 +184,11 @@ namespace IsogenyEstimates.L
 open Polynomial IntermediateField WeierstrassCurve.Affine ZmultiplesFiniteZmultiplesTheory
 
 theorem analyticAtValuationSubring : SubmoduleFinrankCondition := by
-  intro F _ _ _ N M analyticAtInProof x1 y1Impl h hAlgebraMapNeZero hl1Impl extInProof_19 hordImpl coreInProof_101
+  intro F _ _ _ N M analyticAtInProof x1 y1Impl h argumentInProof_405 hl1Impl extInProof_19 hordImpl coreInProof_101
   classical
   have hU : ValuationAnalyticAtCondition (⊤ : ValuationSubring F) analyticAtInProof N :=
     ⟨valuationSubringEqOne_2 _ (mul_ne_zero two_ne_zero (Nat.cast_ne_zero.2 (by omega))), valuationSubringEqOne_2 _ three_ne_zero,
-      valuationSubringEqOne_2 _ hAlgebraMapNeZero, valuationSubringEqOne_2 _ (sub_ne_zero.2 (Ne.symm hl1Impl))⟩
+      valuationSubringEqOne_2 _ argumentInProof_405, valuationSubringEqOne_2 _ (sub_ne_zero.2 (Ne.symm hl1Impl))⟩
   obtain ⟨⟨DA, hDA, hLamEqBy_22, hZmultiplesAnalyticAt⟩, hallImpl⟩ := zmultiplesInProof_2 F analyticAtInProof x1 y1Impl h N ⊤ extInProof_19 hordImpl hU
     (ValuationSubring.mem_top x1) (ValuationSubring.mem_top y1Impl)
   have H := hallImpl DA hDA hLamEqBy_22 hZmultiplesAnalyticAt

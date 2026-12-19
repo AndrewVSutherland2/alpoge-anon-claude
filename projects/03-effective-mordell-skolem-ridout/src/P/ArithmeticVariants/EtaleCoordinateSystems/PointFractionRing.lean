@@ -146,7 +146,7 @@ theorem injectiveFractionRing : CharZeroPointCondition_2 := by
     refine ⟨atPrimeMem z hqPImpl _, ?_⟩
     rw [pointReduceDIteEq, localizationAtPrime_2, IsLocalization.lift_eq]
     simp
-  · have towerImpl : IsScalarTower z.A K (FractionRing (MvPolynomial ι z.A ⧸ q)) :=
+  · have argumentInProof_163 : IsScalarTower z.A K (FractionRing (MvPolynomial ι z.A ⧸ q)) :=
       IsScalarTower.of_algebraMap_eq fun a => by
         rw [RingHom.algebraMap_toAlgebra, show algebraMap z.A K a = a from rfl, isFractionRingLiftAlgebraMapEq,
           IsScalarTower.algebraMap_apply z.A (MvPolynomial ι z.A ⧸ q)]

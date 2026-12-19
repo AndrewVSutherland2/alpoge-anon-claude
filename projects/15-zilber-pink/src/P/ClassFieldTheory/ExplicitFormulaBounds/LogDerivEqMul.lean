@@ -9,7 +9,7 @@ import P.ClassFieldTheory.ExplicitFormulaBounds.IntegralEqMul2
 import P.ClassFieldTheory.ExplicitFormulaBounds.IntegralEqMul
 import P.ClassFieldTheory.ExplicitFormulaBounds.CountableIdentity
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace Core
 namespace IsCompactContDiffCondition
 
@@ -48,7 +48,7 @@ private lemma mulLePow_107 (P Q R : ℝ) (hP : 1 ≤ P) (hQ : 1 ≤ Q) (hR : 1 �
     field_simp
     ring
   rw [key]
-  have charZeroSubEqZero := mul_add (R * u)⁻¹ (P * v)⁻¹ (Q * w)⁻¹
+  have argumentInProof_395 := mul_add (R * u)⁻¹ (P * v)⁻¹ (Q * w)⁻¹
   have h1 : 1 / (R * P * (P + Q)) ≤ (R * u)⁻¹ * (P * v)⁻¹ := by
     rw [← mul_inv, one_div]
     apply inv_anti₀ (by positivity)
@@ -261,4 +261,4 @@ theorem logDerivEqMul (F : ℂ → ℂ) (hF : Differentiable ℂ F) (hG : ExpCon
 
 end IsCompactContDiffCondition
 end Core
-end DeductionImpl
+end ClassFieldTheory

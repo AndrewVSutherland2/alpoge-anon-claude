@@ -1,7 +1,7 @@
 import P.IntegralShimuraModels.FrobeniusCongruences.ReprConsVal
 import P.PureShimuraVarieties.LieLattices.SubmoduleMatrixBinaryPolynomial
 import P.IntegralShimuraModels.AutomorphicGradedModel.MatrixEqCard
-import P.PureShimuraVarieties.LieLattices.ScalarColumnImage
+import P.PureShimuraVarieties.LieLattices.MulVecEqSumSmulColumn
 import P.PureShimuraVarieties.ShimuraDatumOperations.Coord
 
 set_option autoImplicit false
@@ -74,7 +74,7 @@ theorem connectedComponentInMembership : (0 : MatrixMvPolynomialCondition D.n �
 theorem submoduleMatrixMembership_8 {𝔱} (ρ : SubmoduleMatrixCondition D 𝔱) (h : y ∈ D.X) {x} (a : x ∈ connectedComponentIn (submoduleInProof D ℝ) 0) : submoduleMatrix_23 D x *ᵥ y ∈ D.X :=
   have s := connectedComponentIn_subset (submoduleInProof D ℝ) 0
   (connectedComponentIn_eq h).ge ((isPreconnected_connectedComponentIn.image _ ((continuousOnGtSubmoduleMatrix y).mono s)).subset_connectedComponentIn
-    (F := pts D.L) ⟨0, connectedComponentInMembership, by simp [submoduleMatrix_23, valueEqZero]⟩ (image_subset_iff.2 fun x b => MvPolynomialIsHomogeneousCondition.pts (submoduleMatrix_78 ρ Complex.ofRealHom (s b)) (submoduleMatrixEqOne (s b))
+    (F := periodPoints D.L) ⟨0, connectedComponentInMembership, by simp [submoduleMatrix_23, valueEqZero]⟩ (image_subset_iff.2 fun x b => MvPolynomialIsHomogeneousCondition.mulVec_mem_periodPoints (submoduleMatrix_78 ρ Complex.ofRealHom (s b)) (submoduleMatrixEqOne (s b))
       (connectedComponentIn_subset _ _ h)) ⟨x, a, rfl⟩)
 theorem connectedComponentInMembership_7 {x} (a : x ∈ connectedComponentIn (submoduleInProof D ℝ) 0) : -x ∈ connectedComponentIn (submoduleInProof D ℝ) 0 :=
   (isPreconnected_connectedComponentIn.image _ continuous_neg.continuousOn).subset_connectedComponentIn (F := submoduleInProof D ℝ)
@@ -102,7 +102,7 @@ theorem idealIdentityIdentity_6 (a2 : SiegelModularVarieties.F.SubfieldCountable
   obtain ⟨k, mvPolynomialInProof : C.θ M D.y₀ k ≠ 0⟩ := Function.ne_iff.1 ((C.base M M0 M3Impl).1.model.ne _ y0Impl)
   have p := (surjectiveSymmApplyApplyEq o (Units.mk0 _ (mul_ne_zero (valueNeZero_33 m v) (pow_ne_zero (a + 1) mvPolynomialInProof)))⁻¹ _).trans (o.sc _ y0Impl).1
   refine ⟨_, p, fun i => ?_, fun d f differentiableOnGtEval h => by_contra fun pairIdentity => ?_⟩
-  · refine (congrArg (· ∈ AlgebraicNumbersImpl) ?_).mp (prod_mem (t := Finset.univ) fun j _ => AdelicGaloisAction.SubmoduleSystem.existsSubfieldClosure a2 lieClosure mkHu C M0 M3Impl
+  · refine (congrArg (· ∈ AlgebraicNumbersImpl) ?_).mp (prod_mem (t := Finset.univ) fun j _ => AdelicGaloisAction.ShimuraDatumOperations.existsSubfieldClosure a2 lieClosure mkHu C M0 M3Impl
       ⟨y0Impl, Submodule.span_eq_bot.2 (by rintro _ ⟨u, d, w, f, rfl⟩; exact (b.2.1 u).1 (mt d) w (mt f))⟩ (e i j) k)
     have := valueNeZero_33 m v
     rw [ringHomEqSupport (m.z1Impl i), v, Finset.prod_div_distrib]

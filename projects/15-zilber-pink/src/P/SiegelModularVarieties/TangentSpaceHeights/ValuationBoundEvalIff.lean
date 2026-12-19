@@ -93,7 +93,7 @@ lemma mulEqPow_63 {O : ValuationSubring ℂ} {σ : ℂ ≃+* ℂ} (h : IsAlgebra
   have m1 : μ ^ l ^ e = ω ^ i := mul_right_cancel₀ t0 (by rw [← ht, map_pow, hμ, mul_pow])
   have prodEqMul : μ ^ l ^ (e + f + 1) = 1 := by rw [add_assoc, pow_add, pow_mul, m1, pow_right_comm, hω, one_pow]
   have maxLeMaxRightMap : ω ^ l ^ (e + f + 1) = 1 := by rw [add_assoc, pow_add, pow_mul', hω, one_pow]
-  have valueNeZero_2 : μ ≠ 0 := by rintro rfl; simp [lp.ne_zero] at prodEqMul
+  have argumentInProof_443 : μ ≠ 0 := by rintro rfl; simp [lp.ne_zero] at prodEqMul
   have matrixInProof_91 : O.valuation ((l ^ (e + f + 1) : ℕ) : ℂ) = 1 := by rw [Nat.cast_pow, map_pow, polynomialMvPolynomial_3, one_pow]
   have v1 : O.valuation (U ^ s / ρ ^ c) = 1 := by
     rw [map_div₀, div_eq_one_iff_eq ((Valuation.ne_zero_iff _).2 (zpow_ne_zero _ tendstoGtAtTop)),
@@ -113,11 +113,11 @@ lemma mulEqPow_63 {O : ValuationSubring ℂ} {σ : ℂ ≃+* ℂ} (h : IsAlgebra
     rw [← zpow_natCast, ← _root_.zpow_mul, mul_comm, _root_.zpow_mul, zpow_natCast, e, _root_.one_zpow]
   have i2Impl := oneIdentity_17 O.valuation matrixInProof_91 (by
     rw [div_pow, pow_right_comm, zp _ _ q maxLeMaxRightMap, zp _ _ c (by rw [pow_right_comm, prodEqMul, one_pow]), one_pow, div_one]) i1Impl
-  rw [div_eq_one_iff_eq (zpow_ne_zero _ (pow_ne_zero _ valueNeZero_2))] at i2Impl
+  rw [div_eq_one_iff_eq (zpow_ne_zero _ (pow_ne_zero _ argumentInProof_443))] at i2Impl
   have pr : IsPrimitiveRoot μ (l ^ (e + f + 1)) :=
     orderOf_eq_prime_pow (by rwa [pow_add, pow_mul, m1]) prodEqMul ▸ IsPrimitiveRoot.orderOf μ
   obtain ⟨b, hb⟩ := (pr.zpow_eq_one_iff_dvd (i * n * c - (l ^ e * s : ℕ) * q)).1 (by
-    rw [zpow_sub₀ valueNeZero_2, div_eq_one_iff_eq (zpow_ne_zero _ valueNeZero_2)]
+    rw [zpow_sub₀ argumentInProof_443, div_eq_one_iff_eq (zpow_ne_zero _ argumentInProof_443)]
     calc _ = ((μ ^ n) ^ c) ^ i := by simp only [← zpow_natCast, ← _root_.zpow_mul]; congr 1; ring
       _ = (ω ^ i) ^ (s * q) := by rw [← i2Impl]; simp only [← zpow_natCast, ← _root_.zpow_mul]; congr 1; ring
       _ = _ := by rw [← m1, ← zpow_natCast, ← _root_.zpow_mul]; congr 1; push_cast; ring)
@@ -177,7 +177,7 @@ lemma matrixIffAddMul {G L : ℕ} (hLNonneg : L ≠ 0) {𝔥 : Lie G} {N : matri
   linear_combination (norm := module) (-k) • hC
 
 theorem valuationBoundEvalIff_2 (sys : MatrixCoreConditionCondition) (uniformPoints_3 : MvPolynomialCondition_4) (aevalIff_3 : SubFinrankCondition) (aut : F.SubfieldCountableCondition) : NumberFieldValuationSubringCondition_5 := by
-  rintro g r M lw c₀ T k _ y 𝔲 l n a₁ O z π ⟨hT, valuationBoundEvalIff_3, hy⟩ n0 subIsSymm lp lt v1 hMapNatCastIff hAlgebraMapNeZero_2 hValuationLtOne_5 valuationBound evalIff_4 la
+  rintro g r M lw c₀ T k _ y 𝔲 l n a₁ O z π ⟨hT, valuationBoundEvalIff_3, hy⟩ n0 subIsSymm lp lt v1 hMapNatCastIff argumentInProof_406 hValuationLtOne_5 valuationBound evalIff_4 la
   obtain ⟨κ, padicAlgCl_21, hκ, v2, valuationInProof_88, polynomialMvPolynomial_3⟩ := subMembership lw.1 v1
   have analyticAtInProof := lp.pos
   have rk : ∀ c, subringMatrix_9 c₀ T c ∈ k := fun c => by have := (y (c, (none, c₀))).2; rwa [hy] at this
@@ -187,17 +187,17 @@ theorem valuationBoundEvalIff_2 (sys : MatrixCoreConditionCondition) (uniformPoi
     rw [Nat.cast_pow]; exact ((Nat.prime_iff_prime_int.1 lp).irreducible.coprime_iff_not_dvd.2 hs).symm.pow_right
   have p1 : 0 < l ^ (n + 1) := pow_pos analyticAtInProof _
   obtain ⟨t, rfl⟩ := IsAlgClosed.exists_pow_nat_eq π p1
-  have t0 : t ≠ 0 := by rintro rfl; exact hAlgebraMapNeZero_2 (zero_pow p1.ne')
+  have t0 : t ≠ 0 := by rintro rfl; exact argumentInProof_406 (zero_pow p1.ne')
   have ta := (isAlgebraicInProof k hMapNatCastIff).of_pow p1
-  obtain ⟨q, q0, subIffIdeal⟩ := pNeValuation O (isAlgebraicInProof k hMapNatCastIff) hAlgebraMapNeZero_2 hValuationLtOne_5
+  obtain ⟨q, q0, subIffIdeal⟩ := pNeValuation O (isAlgebraicInProof k hMapNatCastIff) argumentInProof_406 hValuationLtOne_5
   obtain ⟨σ, fx, valuationLtOne_6, ne⟩ := existsMvPolynomialTotalDegree k (invMemNonunitsIff aut) O q0 subIffIdeal (ta.pow (l ^ n)) fun b hb e => by
     rw [pow_succ, pow_mul, map_pow] at hValuationLtOne_5 valuationBound
-    have wittVector_6 := (pow_lt_one_iff_of_nonneg zero_le' analyticAtInProof.ne').1 hValuationLtOne_5
-    exact (pow_lt_self_of_lt_one₀ (zero_lt_iff.2 ((Valuation.ne_zero_iff _).2 (pow_ne_zero _ t0))) wittVector_6
-      lp.one_lt).not_ge (e.symm.le.trans (valuationBound b hb (e.trans_lt wittVector_6)))
+    have argumentInProof_524 := (pow_lt_one_iff_of_nonneg zero_le' analyticAtInProof.ne').1 hValuationLtOne_5
+    exact (pow_lt_self_of_lt_one₀ (zero_lt_iff.2 ((Valuation.ne_zero_iff _).2 (pow_ne_zero _ t0))) argumentInProof_524
+      lp.one_lt).not_ge (e.symm.le.trans (valuationBound b hb (e.trans_lt argumentInProof_524)))
   have pr := isPrimitiveRoot p1.ne'
   have : NeZero (l ^ (n + 1)) := ⟨p1.ne'⟩
-  obtain ⟨i, -, hi⟩ := pr.eq_pow_of_pow_eq_one (ξ := σ t / t) (by rw [div_pow, ← map_pow, fx _ hMapNatCastIff, div_self hAlgebraMapNeZero_2])
+  obtain ⟨i, -, hi⟩ := pr.eq_pow_of_pow_eq_one (ξ := σ t / t) (by rw [div_pow, ← map_pow, fx _ hMapNatCastIff, div_self argumentInProof_406])
   have hi1 : (ex (1 / (l ^ (n + 1) : ℕ)) ^ i) ^ l ^ n ≠ 1 := fun e => ne (by
     rwa [hi, div_pow, ← map_pow, div_eq_one_iff_eq (pow_ne_zero _ t0)] at e)
   have li : ¬ l ∣ i := by

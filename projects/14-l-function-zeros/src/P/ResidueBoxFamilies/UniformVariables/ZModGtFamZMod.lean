@@ -5,7 +5,7 @@ public import P.ResidueBoxFamilies.FamilyOperations.Restrict
 public import P.ResidueBoxFamilies.UniformVariables.ActGt
 public import P.ResidueBoxFamilies.UniformVariables.ActAct
 public import P.ResidueBoxFamilies.UniformVariables.FamGtCard
-public import P.ResidueBoxFamilies.UniformVariables.ComapSubmodule3
+public import P.ResidueBoxFamilies.UniformVariables.LargeModulusShiftComparison
 public import P.Framework.SubmoduleSystems.CAT0Geometry.TendstoLimUnderEqGe2
 
 @[expose] public section
@@ -293,8 +293,8 @@ theorem zModGtFamZMod (hT : TendstoNhdsCondition sc) (hσ : (Fintype.card σ : �
     (J₀ : ∀ α, w.AtTopMeasureCondition sc (Q₀ α) (a α)) (y : FamImpl w (∀ α, ZMod (q α))) {δ₁ S : ℝ}
     (hS : ∑ α, Real.log (Q₀ α) ≤ S) (hτ1 : 2 * Fintype.card σ * (sc.T ^ 4)⁻¹ ≤ 1)
     (hq : ∀ α, (q' α : ℝ) * sc.T ^ 4 ≤ q α) (hQ : ∀ α, (q' α : ℝ) * sc.T ^ 4 ≤ Q' α) (θ : ℝ≥0)
-    (hJImpl : Le zMod_2 (FamImpl.productSubmodules fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl) y δ₁) :
-    Le zMod_2 (famZMod_2 θ Q' (FamImpl.productSubmodules fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl)) (famZMod_2 θ q' y)
+    (hJImpl : Le zMod_2 (FamImpl.pi fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl) y δ₁) :
+    Le zMod_2 (famZMod_2 θ Q' (FamImpl.pi fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl)) (famZMod_2 θ q' y)
       (δ₁ + Fintype.card σ * sc.T ^ (-10 : ℝ) +
         100 * Fintype.card σ * √sc.T * toFunToLex (2 * Fintype.card σ * (sc.T ^ 4)⁻¹) S) := by
   classical
@@ -302,9 +302,9 @@ theorem zModGtFamZMod (hT : TendstoNhdsCondition sc) (hσ : (Fintype.card σ : �
   have h1 := actGt hJImpl (zModGt_10 (Q₀ := q) (Q := q'))
   have hj : SubmoduleCondition_3 (fun p : Unit × ((∀ α, ZMod (Q₀ α)) × (∀ α, ZMod (Q' α))) => zMod_2 p.2.1 p.2.2) :=
     cardEqFintypeCardCardSubtype_2 (toFunInvFunMap (Φ := Unit)) (zModGt_10 (Q₀ := Q₀) (Q := Q'))
-  have hn : CondSuccCondition (distDistBound 1 Prod.fst (comapSubmodule _ hj (FamImpl.productSubmodules fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl)))
-      (distDistBound 1 Prod.fst (comapSubmodule Prod.snd toFunInvFunMap
-        (comapSubmodule _ (zModGt_10 (Q₀ := Q₀) (Q := Q')) (FamImpl.productSubmodules fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl)))) 0 :=
+  have hn : CondSuccCondition (distDistBound 1 Prod.fst (comap _ hj (FamImpl.pi fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl)))
+      (distDistBound 1 Prod.fst (comap Prod.snd toFunInvFunMap
+        (comap _ (zModGt_10 (Q₀ := Q₀) (Q := Q')) (FamImpl.pi fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl)))) 0 :=
     fun X _ => (dist_self _).le
   have hc := univLeCard_15 (Q₀ := Q₀) (Q := Q') (q := q) (q' := q') coefficientNormInProof hq hQ
   have h2 := FamilyOperations.actInProof_5 (act' := fun (p : (∀ α, ZMod (Q₀ α)) × (∀ α, ZMod (Q' α)))

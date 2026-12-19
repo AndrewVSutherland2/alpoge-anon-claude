@@ -178,7 +178,7 @@ theorem coeffMemMul_2 (S : mvPowerSeries_3 ν Ω Y R) [Module (MvPolynomial (Fin
 theorem fullEqMul {k : Type} [Field k] [Algebra k Ω] [Algebra k Y] [Algebra k R] (S : mvPowerSeries_3 ν Ω Y R) (h : S.SubringLamCondition k)
     (e : ℕ) (Δ : R) (m : Δ ∈ S.V ^ e) (z : Δ ≠ 0)
     (b : ∀ n a, ν.κ + 1 ≤ a → ∀ g ∈ S.E n a, Δ * g ∈ S.V ^ (e + a - (ν.κ + 1))) :
-    ∃ a n e, S.FullImpl a n e ∧ S.FullImpl (a + 1) n e ∧ S.E n (a + 1) = S.V * S.E n a := by
+    ∃ a n e, S.StableWithDenominator a n e ∧ S.StableWithDenominator (a + 1) n e ∧ S.E n (a + 1) = S.V * S.E n a := by
   have hV : S.V.FG := Submodule.fg_span (Set.finite_range _)
   have hst : ∀ a, ∃ N, ν.κ + 1 ≤ a → ∀ n, N ≤ n → S.E n a = S.E N a := by
     intro a
@@ -301,7 +301,7 @@ theorem fullEqMul {k : Type} [Field k] [Algebra k Ω] [Algebra k Y] [Algebra k R
   obtain ⟨n, hn1, hn2⟩ : ∃ n, Nf a ≤ n ∧ Nf (a + 1) ≤ n := ⟨max _ _, le_max_left _ _, le_max_right _ _⟩
   have hEa : S.E n a = F a := (hEvalEqNorm a ha n hn1).trans (hF a).symm
   have hAddIdentity_424 : S.E n (a + 1) = F (a + 1) := (hEvalEqNorm (a + 1) (by omega) n hn2).trans (hF (a + 1)).symm
-  have fullCondition_67 : ∀ a', ν.κ + 1 ≤ a' → k1Impl ≤ a' → S.E n a' = F a' → S.FullImpl a' n e := by
+  have fullCondition_67 : ∀ a', ν.κ + 1 ≤ a' → k1Impl ≤ a' → S.E n a' = F a' → S.StableWithDenominator a' n e := by
     intro a' ha' hk' hE
     refine ⟨ha', fun j _ => ?_, ⟨Δ, m, z, b n a' ha'⟩⟩
     have h3 : a' ≤ (a' + j) * ν.δ := by have := h.two; nlinarith

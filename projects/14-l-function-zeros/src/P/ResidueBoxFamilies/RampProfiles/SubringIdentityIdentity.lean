@@ -40,11 +40,11 @@ theorem oneBoundLeDivIffEq (r : ℕ) (hr : 1 ≤ r) (g : ℤ → ℕ) (l : ℕ) 
   rw [min_eq_left ha, h1]
 
 theorem minUnfoldEq (r : ℕ) (hr : 1 ≤ r) (η : ℝ) (k₀ : ℤ) (i : ℕ) :
-    logbPrimeSmul r η k₀ i = matrixInProof_299 10 (matrixInProof_146 (matrixInProof_299 (1 / 2) (matrixInProof_139 r η k₀ i)) (1 / 10)) := by
+    rampMatrix r η k₀ i = matrixInProof_299 10 (matrixInProof_146 (matrixInProof_299 (1 / 2) (matrixInProof_139 r η k₀ i)) (1 / 10)) := by
   have hr0 : (0 : ℝ) < r := by exact_mod_cast hr
   funext j k
-  show logbPrimeSmul r η k₀ i j k = 10 * min ((1 / 2) * matrixInProof_139 r η k₀ i j k) (1 / 10)
-  unfold logbPrimeSmul matrixInProof_139 subringIdentity
+  show rampMatrix r η k₀ i j k = 10 * min ((1 / 2) * matrixInProof_139 r η k₀ i j k) (1 / 10)
+  unfold rampMatrix matrixInProof_139 subringIdentity
   split_ifs with h1 h2 h3
   · have ht : ((r - (i + j) : ℕ) : ℝ) ≤ r := by exact_mod_cast Nat.sub_le r (i + j)
     have h5 : ((r - (i + j) : ℕ) : ℝ≥0) ≤ r := by exact_mod_cast Nat.sub_le r (i + j)
@@ -153,7 +153,7 @@ theorem addBound_383 (r : ℕ) (hr : 1 ≤ r) (g : ℤ → ℕ) (l j : ℕ) (k :
 
 theorem pushNegMulNonposOfNonposOfNonnegLe (r : ℕ) {η : ℝ} (hη : 0 < η) (k₀ : ℤ) (g : ℤ → ℕ)
     (hg : ∀ k, g k ≠ 0 → 1.33 ≤ Real.exp (k * η) ∧ Real.exp ((k + 1) * η) ≤ 1.47) (l j : ℕ) (k : ℤ) :
-    matrixInProof_197 r g l j k ≤ logbPrimeSmul r η k₀ l j k := by
+    matrixInProof_197 r g l j k ≤ rampMatrix r η k₀ l j k := by
   by_cases hj : j < g k
   · have hg0 : g k ≠ 0 := by omega
     obtain ⟨h1, h2⟩ := hg k hg0
@@ -174,7 +174,7 @@ theorem pushNegMulNonposOfNonposOfNonnegLe (r : ℕ) {η : ℝ} (hη : 0 < η) (
       have h5 : Real.log 2 / η ≤ ⌈Real.log 2 / η⌉ := Int.le_ceil _
       have : (k : ℝ) < ⌈Real.log 2 / η⌉ := by linarith
       exact_mod_cast this
-    unfold matrixInProof_197 logbPrimeSmul subringIdentity
+    unfold matrixInProof_197 rampMatrix subringIdentity
     rw [if_pos hj, if_pos ⟨hk0Impl, hk1Impl⟩]
     apply Real.toNNReal_le_toNNReal
     rcases Nat.eq_zero_or_pos r with hr | hr

@@ -2,7 +2,7 @@ module
 public import P.ResidueBoxFamilies.ParameterRegimes.SubfieldIdentityLogCeilData
 public import P.ResidueBoxFamilies.ParameterRegimes.ExistsStFoldl
 public import P.ResidueBoxFamilies.OrderReduction.EvalIffEqMove
-public import P.ResidueBoxFamilies.ParameterRegimes.ACondition
+public import P.ResidueBoxFamilies.ParameterRegimes.RefinementStep
 public import P.ResidueBoxFamilies.ParameterRegimes.AlgebraMapMinSqrt
 public import P.ResidueBoxFamilies.ParameterRegimes.AlgebraMapLeLog
 public import P.ResidueBoxFamilies.ParameterRegimes.SumEqMatrixMatrix

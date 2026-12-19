@@ -4,7 +4,7 @@ public import P.GaloisReductionEstimates.RationalPointHeights.ModelCondition
 public import P.GaloisReductionEstimates.LiftingModels.Height
 public import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.GaussianGeometryIsDense
 public import P.Framework.GaussianModels.StepRankIntegrals.ClosedSubmoduleSystemAction
-public import P.Framework.SubmoduleSystems.FiniteMassSystems.ComapSubmodule2
+public import P.Framework.SubmoduleSystems.FiniteMassSystems.CompHom
 
 @[expose] public section
 

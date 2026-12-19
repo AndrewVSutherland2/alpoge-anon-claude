@@ -73,7 +73,7 @@ variable (Φ : NodalFamily) {n n' : ℕ} (s : Fin n → Φ.X.functionField) (r :
 
 def SpecIsPullbackCondition (g d : ℕ) (ε B : ℝ) : Prop := ∀ (F E : Type) [Field F] [NumberField F] [Field E] [NumberField E]
   [Algebra F E] (C : SmoothCurve F) (x : C.Point) (C' : SmoothCurve E) (p : C'.X ⟶ C.X) (x' : C'.Point) S
-  (t : Spec (.of E) ⟶ Φ.T) (i : C'.X ⟶ Φ.X) a b, finrank ℚ F ≤ d → C.genus = g → C.PrimeIsDedekindDomainCondition S → IsPullbackSpecCondition p →
+  (t : Spec (.of E) ⟶ Φ.T) (i : C'.X ⟶ Φ.X) a b, finrank ℚ F ≤ d → C.genus = g → C.IsGoodOutside S → IsPullbackSpecCondition p →
   p x'.valuationLtOne_4 = x.valuationLtOne_4 → IsPullback i C'.hom Φ.π t → IsImage (x'.1 ≫ i) s a → IsImage (x'.1 ≫ i) r b →
     logHeight a - logHeight b ≤ k * finrank F E * bound S (1 + ε) (1 + ε) B
 
@@ -94,7 +94,7 @@ def PresentationDerivationCondition_2 : Prop := ∀ (A B : Type) [CommRing A] [C
 
 abbrev PlaneRing {A : Type} [CommRing A] (f : MvPolynomial (Fin 2) A) : Type := MvPolynomial (Fin 2) A ⧸ Ideal.span {f}
 
-def NumberFieldIsDedekindDomainCondition : Prop := (∀ (A : Type) [CommRing A] (a : A) (f : MvPolynomial (Fin 2) A), f = .X 0 * .X 1 - C a →
+def NodeAndCuspDualising : Prop := (∀ (A : Type) [CommRing A] (a : A) (f : MvPolynomial (Fin 2) A), f = .X 0 * .X 1 - C a →
   ∃ δ : Derivation A (PlaneRing f) (PlaneRing f), IsDualising δ ∧ IsNodal δ ∧
     (Ideal.span (Set.range δ) = ⊤ ↔ IsUnit a)) ∧ ∀ f : MvPolynomial (Fin 2) ℚ, f = .X 0 ^ 2 - .X 1 ^ 3 →
       ∃ δ : Derivation ℚ (PlaneRing f) (PlaneRing f), IsDualising δ ∧ ¬ IsNodal δ
@@ -111,7 +111,7 @@ def supportLogHeight {E : Type} [Field E] [NumberField E] (G : MvPolynomial (Fin
   ∑ m ∈ G.support, logHeight₁ (G.coeff m)
 
 def NumberFieldSmoothCurveCondition (g : ℕ) : Prop := ∀ d : ℕ, ∃ (n : ℕ) (A : ℝ), ∀ (F : Type) [Field F] [NumberField F] (C : SmoothCurve F)
-  S, finrank ℚ F ≤ d → C.genus = g → C.PrimeIsDedekindDomainCondition S → ∃ z : Fin 2 → C.field, ∃ G : MvPolynomial (Fin 2) F,
+  S, finrank ℚ F ≤ d → C.genus = g → C.IsGoodOutside S → ∃ z : Fin 2 → C.field, ∃ G : MvPolynomial (Fin 2) F,
     CoeffConditionCondition n z G ∧ supportLogHeight G ≤ bound S A A A
 
 def FunctionFieldCondition_3 : Prop := ∀ g : ℕ, (∀ d : ℕ, ∀ ε > (0 : ℝ), ∃ B, CanonicalHeightWith g 0 d (1 + ε) (1 + ε) B) →

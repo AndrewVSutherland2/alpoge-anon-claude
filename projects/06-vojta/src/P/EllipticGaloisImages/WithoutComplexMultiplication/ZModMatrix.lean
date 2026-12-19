@@ -20,7 +20,7 @@ private lemma zModNeZero_36 {p : ℕ} (hp : 1 < p) {Z : Matrix (Fin 2) (Fin 2) �
     mul_pos (pow_pos (by linarith : (0 : ℤ) < p) 3) (by linarith : (0 : ℤ) < p - 1)]
 
 theorem zModMatrix_10 {p : ℕ} (hp : p.Prime) {l k : ℕ} (hl : 1 ≤ l) (hk : 1 ≤ k)
-    (existsDenCast : 81 * k ^ 4 * l ^ 4 ≤ p) {ψ : Matrix (Fin 2) (Fin 2) (ZMod p)}
+    (argumentInProof_398 : 81 * k ^ 4 * l ^ 4 ≤ p) {ψ : Matrix (Fin 2) (Fin 2) (ZMod p)}
     {X : Matrix (Fin 2) (Fin 2) ℤ} (hX : 0 < X.det)
     (h : (X.map ((↑) : ℤ → ZMod p) * ψ.adjugate).trace = 0 ∧ 3 * X.det ≤ 4 * l ∨
       (∃ c : ZMod p, X.map ((↑) : ℤ → ZMod p) = c • ψ) ∧ 3 * X.det ≤ 16 * l ^ 2 * p) :
@@ -33,7 +33,7 @@ theorem zModMatrix_10 {p : ℕ} (hp : p.Prime) {l k : ℕ} (hl : 1 ≤ l) (hk : 
     rw [Matrix.det_smul, Fintype.card_fin]
   have hk' : (1 : ℤ) ≤ k := by exact_mod_cast hk
   have hl' : (1 : ℤ) ≤ l := by exact_mod_cast hl
-  have hKlEqLog : 81 * (k : ℤ) ^ 4 * (l : ℤ) ^ 4 ≤ p := by exact_mod_cast existsDenCast
+  have hKlEqLog : 81 * (k : ℤ) ^ 4 * (l : ℤ) ^ 4 ≤ p := by exact_mod_cast argumentInProof_398
   have hp1 : (1 : ℤ) < p := by exact_mod_cast hp.one_lt
   have hpos : 0 < ((k : ℤ) • X).det := by rw [hdetImpl]; positivity
   have hPowLeT_2 : (0 : ℤ) ≤ (k : ℤ) ^ 4 := by positivity

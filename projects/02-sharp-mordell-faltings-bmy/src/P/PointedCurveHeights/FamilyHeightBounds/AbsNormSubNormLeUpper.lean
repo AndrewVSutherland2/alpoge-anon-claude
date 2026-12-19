@@ -96,14 +96,14 @@ theorem injectiveCongrAr : ProConditionAvoidsCentersCondition_3 := by
   have logHeightLeFinrank : ∀ t, ev t a = ∑ j, q j * (ev t y ^ (j.1 : ℕ) * ev t z ^ (j.2 : ℕ)) := fun t => by
     rw [Subtype.ext (ha.trans (algebraMapIdentity_193 y z q).symm), map_sum]
     simp only [map_mul, map_pow, AlgHom.commutes, Algebra.algebraMap_self, RingHom.id_apply]
-  have isOpenMemTarget : ∀ t ∈ closedBall s (r / 2), r / 2 ≤ ‖t‖ ∧ ‖t‖ < 1 / 50 := fun t ht => by
+  have argumentInProof_479 : ∀ t ∈ closedBall s (r / 2), r / 2 ≤ ‖t‖ ∧ ‖t‖ < 1 / 50 := fun t ht => by
     have h1 := abs_norm_sub_norm_le t s
     rw [mem_closedBall, dist_eq_norm] at ht
     rw [abs_le, hs] at h1
     constructor <;> linarith [h1.1, h1.2]
   have up : ∀ t ∈ closedBall s (r / 2), ∀ (l : ℕ) (Y : B), l ≤ k + 1 → CoeffConditionCondition_3 l Y.1 → ‖ev t Y‖ ≤ E / r ^ l := by
     intro t ht l Y hl hY
-    obtain ⟨h1, h2⟩ := isOpenMemTarget t ht
+    obtain ⟨h1, h2⟩ := argumentInProof_479 t ht
     have h3 := (hY.size hB (by linarith) h2).2
     rw [le_div_iff₀ (by positivity)]
     calc ‖ev t Y‖ * r ^ l ≤ ‖ev t Y‖ * (2 * ‖t‖) ^ l := by gcongr; linarith
@@ -175,7 +175,7 @@ theorem injectiveCongrAr : ProConditionAvoidsCentersCondition_3 := by
   obtain ⟨b, hb, hd⟩ := (hB.2.2 a).2.1
   obtain rfl : a' = b := Subtype.ext (ha'.trans hb.symm)
   have hd' : ∀ t ∈ closedBall s (r / 2), HasDerivAt (ev · a) (ev t a') t := fun t ht =>
-    hd t (sMemMetric (by linarith [(isOpenMemTarget t ht).1]) (isOpenMemTarget t ht).2)
+    hd t (sMemMetric (by linarith [(argumentInProof_479 t ht).1]) (argumentInProof_479 t ht).2)
   have rangeBound_2 := Complex.norm_deriv_le_of_forall_mem_sphere_norm_le (f := (ev · a)) (c := s) (half_pos tendstoGtAtTop)
     (DifferentiableOn.diffContOnCl_ball (fun t ht => (hd' t ht).differentiableAt.differentiableWithinAt) subset_rfl)
     fun t ht => factorialBound t (sphere_subset_closedBall ht)

@@ -79,7 +79,7 @@ def mvPolynomialInProof_4 (S : Finset X.P) (σ u : K) (p : X.P) : ℤ :=
 def inlGt (S : Finset X.P) (σ u : K) : ℝ := ∑ p, X.mvPolynomialInProof_4 S σ u p * X.w p
 
 open Classical in
-def productSubmodules_3 {ι : Type} (S : Finset X.P) (I : Finset ι) (z : ι → K) : ℝ :=
+def commonSupportWeight {ι : Type} (S : Finset X.P) (I : Finset ι) (z : ι → K) : ℝ :=
   ∑ p with p ∉ S ∧ ∀ i ∈ I, valuationIdentity (X.val p) (z i) ≠ 0, X.w p
 
 def indicatorIdentity (A : Finset K) (r : ℕ) (V : ℝ) : Finset K := {u ∈ A | V ≤ r * X.size u ∧ X.size u < 2 * V}

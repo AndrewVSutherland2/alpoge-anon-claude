@@ -1,6 +1,6 @@
 import P.TranscendenceValuations.AckermannDegreeBounds.UncurryTotalDegree
 import P.TranscendenceValuations.AckermannDegreeBounds.NatDegreeEqPolynomial
-import P.TranscendenceValuations.AckermannDegreeBounds.BinaryPolynomial
+import P.TranscendenceValuations.AckermannDegreeBounds.PolyFraction
 set_option autoImplicit false
 
 namespace SmallPointsDescent.LeOfAddLeRightLeOfAddLeLeftTheory
@@ -109,30 +109,30 @@ theorem det : CardFiniteDimensionalCondition := fun r m C w π Θ hC hw _ hΘ =>
 
 section
 variable {σ : Type} {g k : ℕ} {P Q : MvPolynomial σ ℤ}
-theorem boundedDegreeRename_2 (h : Bounded g P) (l : g ≤ k) : Bounded k P := (fromBlocksIdentity σ σ g k P P).1 l h
-theorem boundedDegreeMvPolynomial_6 {m : ℤ} (h : m.natAbs ≤ 2 ^ g) : Bounded g (C m : MvPolynomial σ ℤ) := (fromBlocksIdentity σ σ g g 0 0).2.2.2.1 m h
-theorem powBoundCastInjective (h : Bounded g P) (h' : Bounded k Q) : Bounded (g + k) (P * Q) := (fromBlocksIdentity σ σ g k P Q).2.2.2.2.2.2.1 h h'
+theorem boundedDegreeRename_2 (h : Bounded g P) (l : g ≤ k) : Bounded k P := (boundedPolynomialClosure σ σ g k P P).1 l h
+theorem boundedDegreeMvPolynomial_6 {m : ℤ} (h : m.natAbs ≤ 2 ^ g) : Bounded g (C m : MvPolynomial σ ℤ) := (boundedPolynomialClosure σ σ g g 0 0).2.2.2.1 m h
+theorem powBoundCastInjective (h : Bounded g P) (h' : Bounded k Q) : Bounded (g + k) (P * Q) := (boundedPolynomialClosure σ σ g k P Q).2.2.2.2.2.2.1 h h'
 theorem equivPerm_5 (h : Bounded g P) : ∀ i, Bounded (g * i) (P ^ i)
   | 0 => (pow_zero P).symm ▸ boundedDegreeMvPolynomial_6 (m := 1) le_rfl
   | i + 1 => (pow_succ P i).symm ▸ powBoundCastInjective (equivPerm_5 h i) h
 theorem powIdentity_2 {f : ℕ → MvPolynomial σ ℤ} : ∀ n, (∀ i < n, Bounded g (f i)) → Bounded (g + n) (∑ i ∈ .range n, f i)
-  | 0, _ => (fromBlocksIdentity σ σ g 0 0 0).2.1
-  | n + 1, h => (Finset.sum_range_succ f n).symm ▸ (fromBlocksIdentity σ σ (g + n) 0 _ _).2.2.2.2.2.1 (powIdentity_2 n fun i l => h i (by omega))
+  | 0, _ => (boundedPolynomialClosure σ σ g 0 0 0).2.1
+  | n + 1, h => (Finset.sum_range_succ f n).symm ▸ (boundedPolynomialClosure σ σ (g + n) 0 _ _).2.2.2.2.2.1 (powIdentity_2 n fun i l => h i (by omega))
     (boundedDegreeRename_2 (h n (by omega)) (by omega))
 theorem boundedDegreePolynomial {p : Polynomial ℤ} {n : ℕ} (h : Bounded g P) (d : p.natDegree ≤ n) (c : ∀ i, (p.coeff i).natAbs ≤ 2 ^ k) :
     Bounded (k + g * n + (n + 1)) (Polynomial.aeval P p) := by
   rw [Polynomial.aeval_eq_sum_range' (Nat.lt_succ_of_le d)]
   exact powIdentity_2 _ fun i l => (smul_eq_C_mul (P ^ i) (p.coeff i)).symm ▸ powBoundCastInjective (boundedDegreeMvPolynomial_6 (c i)) (boundedDegreeRename_2 (equivPerm_5 h i) (Nat.mul_le_mul_left _ (by omega)))
 end
-theorem evalIdentity (g : ℕ) : ∃ E : ℕ → ℕ, E (T 4 g) ≤ T 18 g ∧ PointsImpl.MvPolynomialCardCondition_8 E := by
+theorem evalIdentity (g : ℕ) : ∃ E : ℕ → ℕ, E (T 4 g) ≤ T 18 g ∧ ExplicitTowerBounds.MvPolynomialCardCondition_8 E := by
   refine ⟨_, ?_, adjoinRootMaximalIdeal⟩
-  refine cMFieldProperties 14 4 ?_
+  refine le_T_of_tower_bound 14 4 ?_
   generalize T 4 g = R
-  have a : Le 6 R (((R + 1) ^ 3 + 1) ^ 5) := ((((Le.subInProof_2 (j := 0) le_rfl).add Le.ackBound).pow Le.ackBound).add Le.ackBound).pow Le.ackBound
-  have b : Le 6 R (10 ^ 15) := Le.pow (j := 4) Le.ackBound Le.ackBound
+  have a : Le 6 R (((R + 1) ^ 3 + 1) ^ 5) := ((((Le.subInProof_2 (j := 0) le_rfl).add Le.of_le_65536).pow Le.of_le_65536).add Le.of_le_65536).pow Le.of_le_65536
+  have b : Le 6 R (10 ^ 15) := Le.pow (j := 4) Le.of_le_65536 Le.of_le_65536
   have c := b.mul a
   generalize 10 ^ 15 * ((R + 1) ^ 3 + 1) ^ 5 = Z at c ⊢
-  exact (Le.pow Le.ackBound (Le.pow Le.ackBound (Le.pow Le.ackBound c))).add Le.ackBound
+  exact (Le.pow Le.of_le_65536 (Le.pow Le.of_le_65536 (Le.pow Le.of_le_65536 c))).add Le.of_le_65536
 attribute [local irreducible] T in
 theorem valuationEqAeval_2 : NumberFieldMvPolynomialCondition_31 := fun E Λ B _ _ _ _ n g mu y u H c ⟨d, dl, N, inlInr_2, RelativeInequalityAtValuation_2, hm⟩ bu H0 hy ne v j hvImpl hj α β => by
   classical
@@ -144,13 +144,13 @@ theorem valuationEqAeval_2 : NumberFieldMvPolynomialCondition_31 := fun E Λ B _
   choose P p1 p2 p3Impl primrecGtPair using fun l => natDegreeEqPolynomial d (mul_pos inlInr_2 inlInr_2) (hm l).1 (zModMatrix l)
   obtain ⟨𝓔, hE, matrixInProof_17⟩ := evalIdentity g
   obtain ⟨x, hx⟩ : ∃ x, x = Sum.elim y mu := ⟨_, rfl⟩
-  have G : ∀ {a} j, a ≤ g → Le j (T 0 g) a := fun _ h => .subInProof_2 (cardLeMinpoly 0 h)
+  have G : ∀ {a} j, a ≤ g → Le j (T 0 g) a := fun _ h => .subInProof_2 (le_T_of_le 0 h)
   obtain ⟨ρ, tendstoGtAtTop, r1, t, r2, addBound⟩ : ∃ ρ : Λ → MvPolynomial (Fin n ⊕ Λ) ℤ, (∀ l, Bounded (T 4 g) (ρ l)) ∧ (∀ l, aeval x (ρ l) = 0) ∧
       ∃ t : Λ → E, (∀ l, t l ≠ 0) ∧ ∀ l o, aeval x (pderiv o (ρ l)) = if inr l = o then t l else 0 := by
     have q : ∀ l, aeval x (C (N : ℤ) * X (inr l) : MvPolynomial (Fin n ⊕ Λ) ℤ) = N * mu l := fun l => by simp [hx]
     refine ⟨fun l => Polynomial.aeval (C (N : ℤ) * X (inr l)) (P l), fun l => boundedDegreeRename_2 (boundedDegreePolynomial (powBoundCastInjective (boundedDegreeMvPolynomial_6 (g := g) (RelativeInequalityAtValuation_2.trans Nat.lt_two_pow_self.le))
-      ((fromBlocksIdentity _ Λ 0 0 0 0).2.2.1 _)) (p1 l) fun i => (p2 l i).trans (Nat.pow_le_pow_right two_pos (?_ : _ ≤ (N * N + 1) * g))) (le_trans ?_
-        (cMFieldProperties 4 0 ((((G 0 RelativeInequalityAtValuation_2).mul (G 0 RelativeInequalityAtValuation_2)).add ((G 0 le_rfl).add (.ackBound (a := 4)))).mul (.mono ((G 0 le_rfl).add (.ackBound (a := 1))))).mono)),
+      ((boundedPolynomialClosure _ Λ 0 0 0 0).2.2.1 _)) (p1 l) fun i => (p2 l i).trans (Nat.pow_le_pow_right two_pos (?_ : _ ≤ (N * N + 1) * g))) (le_trans ?_
+        (le_T_of_tower_bound 4 0 ((((G 0 RelativeInequalityAtValuation_2).mul (G 0 RelativeInequalityAtValuation_2)).add ((G 0 le_rfl).add (.of_le_65536 (a := 4)))).mul (.mono ((G 0 le_rfl).add (.of_le_65536 (a := 1))))).mono)),
       fun l => (Polynomial.aeval_algHom_apply _ _ _).symm.trans ((q l).symm ▸ p3Impl l), _, fun l => mul_ne_zero (primrecGtPair l) n0, fun l o => ?_⟩
     · exact (add_one_mul _ _).ge
     · nlinarith [Nat.zero_le (N * N)]
@@ -162,7 +162,7 @@ theorem valuationEqAeval_2 : NumberFieldMvPolynomialCondition_31 := fun E Λ B _
   have cs : card (Fin n ⊕ Λ) ≤ g := by rw [Fintype.card_sum, Fintype.card_fin]; omega
   refine ((matrixInProof_17 (T 4 g) _ Λ (B × Fin n) ρ (fun k => u k.1 k.2) (fun _ => 1) (by
       rw [Fintype.card_prod, Fintype.card_fin]
-      exact cMFieldProperties 2 0 ((G 1 cs).add ((G 0 (by omega)).mul (G 0 (by omega)))))
+      exact le_T_of_tower_bound 2 0 ((G 1 cs).add ((G 0 (by omega)).mul (G 0 (by omega)))))
     (fun i => boundedDegreeRename_2 (tendstoGtAtTop i) (Nat.lt_two_pow_self.le.trans Nat.lt_two_pow_self.le))
     (fun k => ⟨boundedDegreeRename_2 (bu _ _) (xBound_2 4 g), boundedDegreeMvPolynomial_6 (m := 1) Nat.one_le_two_pow⟩) E x
     (fun s => Sum.elim (fun t => if s = t then 1 else 0) 0) (fun k => v k.1 k.2) (fun s k => aeval x (pderiv (inl s) (u k.1 k.2))) ⟨r1, by
@@ -184,13 +184,13 @@ theorem valuationEqAeval_2 : NumberFieldMvPolynomialCondition_31 := fun E Λ B _
     rw [logHeightSmulEqLogHeightLogHeightEq _ n0, varLocalHeight.eq_1 1, logHeight_one, zero_div] at this
     exact this.trans (add_le_add H0 (logLeNatAbs (Nat.cast_pos.2 (mul_pos inlInr_2 inlInr_2))))
   have h2 : N * N + 𝓔 (T 4 g) * (𝓔 (T 4 g)).factorial * 3 * (g + g) ≤ T 30 g :=
-    have a : ∀ {a} j, a ≤ g → Le j (T 18 g) a := fun _ h => .subInProof_2 (cardLeMinpoly 18 h)
-    cMFieldProperties 6 18 (((a 4 RelativeInequalityAtValuation_2).mul (a 4 RelativeInequalityAtValuation_2)).add ((((Le.subInProof_2 hE).mul (Le.subInProof_2 hE).primrecGtFactorial).mul .ackBound).mul ((a 3 le_rfl).add (a 3 le_rfl))))
+    have a : ∀ {a} j, a ≤ g → Le j (T 18 g) a := fun _ h => .subInProof_2 (le_T_of_le 18 h)
+    le_T_of_tower_bound 6 18 (((a 4 RelativeInequalityAtValuation_2).mul (a 4 RelativeInequalityAtValuation_2)).add ((((Le.subInProof_2 hE).mul (Le.subInProof_2 hE).factorial).mul .of_le_65536).mul ((a 3 le_rfl).add (a 3 le_rfl))))
   refine le_trans (add_le_add ?_ (mul_le_mul_of_nonneg_left ((EffectiveElimination.B.CommuteDiagonalDiagonalMapTheory.finrankBound_3 _).trans (mul_le_mul_of_nonneg_left
     (add_le_add (Nat.cast_le.2 d) dl) (Nat.cast_nonneg _))) d0.le)) ((mul_add _ (H + (N * N : ℕ)) _).ge.trans
       (mul_le_mul_of_nonneg_left ((add_assoc _ _ _).trans_le (add_le_add le_rfl (by exact_mod_cast h2))) d0.le))
   rw [one_div_mul_eq_div, div_le_iff₀' (by positivity), ← Nat.cast_succ, ← nsmul_eq_mul]
-  exact h1.trans (nsmul_le_nsmul_left (by positivity) ((cardLeMinpoly 4 cs).trans (Nat.le_succ _)))
+  exact h1.trans (nsmul_le_nsmul_left (by positivity) ((le_T_of_le 4 cs).trans (Nat.le_succ _)))
 
 end
 end SmallPointsDescent.LeOfAddLeRightLeOfAddLeLeftTheory

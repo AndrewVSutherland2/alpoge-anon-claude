@@ -44,7 +44,7 @@ theorem mulMemSubMembership (b : β ∈ D.subMembership N) (h : γ ∈ D.subMemb
 theorem invMulEqOneSubtypeEq (h : γ ∈ D.subMembership 3) (h' : δ ∈ D.subMembership 3) (m : y ∈ D.X) (e : arithmeticAction γ y = arithmeticAction δ y) : γ = δ :=
   inv_mul_eq_one.1 (congrArg Subtype.val (AutomorphicForms.P.vEqAlgebraicIndependent canonicalHeights dvd_rfl m ⟨γ⁻¹ * δ, mul_mem (inv_mem h) h'⟩
     (by rw [arithmeticActionIdentity, ← e, arithmeticActionIdentity_2])))
-theorem effectiveFaltingsIffRoot (M0 : 0 < M) (h : D.subMembership M ≤ Γ) (h' : Γ' ≤ D.subMembership N) : ∃ (Q : Type) (_ : Fintype Q) (r : Q → memPts D.n),
+theorem exists_finite_cosetReps (M0 : 0 < M) (h : D.subMembership M ≤ Γ) (h' : Γ' ≤ D.subMembership N) : ∃ (Q : Type) (_ : Fintype Q) (r : Q → memPts D.n),
     (∀ q, r q ∈ Γ') ∧ (∀ γ ∈ Γ', ∃ q, γ * (r q)⁻¹ ∈ Γ) ∧ ∀ q q', r q * (r q')⁻¹ ∈ Γ → q = q' := by
   haveI : NeZero M := ⟨M0.ne'⟩
   have k : ∀ q q' : Γ' ⧸ Γ.subgroupOf Γ', q.out.1⁻¹ * q'.out.1⁻¹⁻¹ ∈ Γ → q = q' := fun q q' a => by
@@ -71,7 +71,7 @@ theorem mapDomainEqDegree (b : β ∈ D.subMembership N) (h : D.SubSubmoduleCond
 
 theorem algebraicIndependentGt (boundedDegreePolynomial : SubringBaseCondition) (al : CharZeroFamCondition) (k1Impl : SiegelModularVarieties.F.submoduleMatrix_9) (k2Impl : SiegelModularVarieties.F.ModelClosedConditionCondition_2) (kroneckerMapEqTrace : SiegelModularVarieties.F.ModelClosedConditionCondition) (addBound_3 : F.LieSubmoduleCondition) : BallAlgebraicIndependentCondition := by
   intro D M w r z Δ U x E h
-  obtain ⟨-, M0, M3Impl, finsuppStrictBound, -⟩ := E.pos
+  obtain ⟨-, M0, M3Impl, argumentInProof_399, -⟩ := E.pos
   obtain ⟨_, θ, 𝒯, b⟩ := boundedDegreePolynomial D M M0 M3Impl
   obtain ⟨K, G⟩ := existsSubMembership b
   obtain ⟨s, d⟩ := al D M _ θ 𝒯 M0 M3Impl b U x h
@@ -96,7 +96,7 @@ theorem algebraicIndependentGt (boundedDegreePolynomial : SubringBaseCondition) 
     (comp_aeval_apply u (ε y) P).trans (congrArg (aeval · P) (funext fun i => hε y _))
   have e2 : ∀ {σ : Type} (u : σ → subalgebraInProof_6 D) P, aeval (π ∘ u) P = π (aeval u P) := fun u P => (comp_aeval_apply u π P).symm
   obtain ⟨I, hI⟩ := pEqZero_11 (π ∘ fun i => ⟨_, (E.isHomogeneousIdentity i).1⟩) (π ∘ fun i : Fin (e + 1) => ⟨_, b.differentiableAtGtTop (Fin.cons (α := fun _ => _) c₀ J i)⟩)
-    finsuppStrictBound G.minpolyIdentity.2.1 (fun m P p a => by
+    argumentInProof_399 G.minpolyIdentity.2.1 (fun m P p a => by
       simp only [e2, hπ, e1] at a
       have q : ∀ u : Fin (e + 1) → ℂ, u 0 ≠ 0 → eval (fun i => u (Fin.succ i) / u 0) (aeval (Fin.cons 1 MvPolynomial.X) P :
           MvPolynomial (Fin e) ℂ) = (u 0)⁻¹ ^ m * eval u P := fun u n =>
@@ -168,10 +168,10 @@ theorem addMemArithmeticAction (ch : MonodromyFramework.BasisDifferentiableCondi
     B ⊆ D.X → MvPolynomialIsHomogeneousCondition_14 (finiteDimensionalAdjoin D (D.subMembership M)) B → y₀ ∈ B → AdelicGaloisAction.submoduleResidueField D M Z → fixedFieldMemIcc Γ Z = Z → (∀ a ∈ s, a ∈ Γ' ∧ arithmeticAction a y₀ ∉ Z) →
     (∀ γ ∈ Γ', arithmeticAction γ '' B ⊆ Z ∨ ∃ a ∈ s, γ * a⁻¹ ∈ Γ) → ∃ C, ∀ k m, heightLeFinrank_4 (finiteDimensionalAdjoin D Γ' (k + C)) B m →
       heightLeFinrank_4 (finiteDimensionalAdjoin D Γ k) (⋃ a ∈ s, arithmeticAction a '' B) (s.card * m) := by
-  rintro D Γ Γ' M B Z y₀ s ⟨M0, M3Impl, l1, l2Impl⟩ ⟨-, -, -, expLeNorm⟩ mvPolynomialBound_3 ir y0Impl cl inv hs evalEqFderiv
+  rintro D Γ Γ' M B Z y₀ s ⟨M0, M3Impl, l1, l2Impl⟩ ⟨-, -, -, expLeNorm⟩ mvPolynomialBound_3 ir y0Impl cl inv hs argumentInProof_463
   classical
   obtain ⟨c, -⟩ := ch D
-  obtain ⟨Q, _, r, r1, r2, addBound⟩ := effectiveFaltingsIffRoot M0 l1 expLeNorm
+  obtain ⟨Q, _, r, r1, r2, addBound⟩ := exists_finite_cosetReps M0 l1 expLeNorm
   obtain ⟨p1, p2, p3Impl⟩ := psImpl D Γ fun _ a => valuationLePow_9 (l2Impl a)
   obtain ⟨_, θ, 𝒯, b⟩ := boundedDegreePolynomial D 3 three_pos dvd_rfl
   obtain ⟨K, G⟩ := existsSubMembership b
@@ -179,7 +179,7 @@ theorem addMemArithmeticAction (ch : MonodromyFramework.BasisDifferentiableCondi
   have aevalMemSubmodule := fun q => idealIdentity_7 cn (expLeNorm (r1 q))
   have existsEqNegOfNatSmul : ∀ γ ∈ Γ, ∀ y, arithmeticAction γ y ∈ Z → y ∈ Z := fun γ a y m => inv.le ⟨γ⁻¹, inv_mem a, _, m, (arithmeticActionIdentity_2 γ y).symm⟩
   obtain ⟨p, hp⟩ : ∃ p : Q → Prop, ∀ q, p q ↔ ¬ arithmeticAction (r q) '' B ⊆ Z := ⟨_, fun _ => Iff.rfl⟩
-  choose a a1 a2 using fun q : {q // p q} => (evalEqFderiv _ (r1 q)).resolve_left ((hp _).1 q.2)
+  choose a a1 a2 using fun q : {q // p q} => (argumentInProof_463 _ (r1 q)).resolve_left ((hp _).1 q.2)
   have cd : Fintype.card {q // p q} ≤ s.card := Finset.card_le_card_of_injOn a (fun q _ => a1 q)
     fun q _ q' _ e => Subtype.ext (addBound _ _ (by
       convert mul_mem (a2 q) (inv_mem (a2 q')) using 1
@@ -231,10 +231,10 @@ theorem addMemArithmeticAction (ch : MonodromyFramework.BasisDifferentiableCondi
         fun e => ((mulNeZero_3 cn (aevalMemSubmodule q) (mvPolynomialBound_3 y0Impl)).2 (ofNatCond i q (Subtype.val_injective.ne e.symm))).trans (diagonal_apply_ne _ e).symm,
       det_diagonal] at this
     exact Finset.prod_ne_zero_iff.2 (fun i _ => mt (mulNeZero_3 cn (aevalMemSubmodule i.1) (mvPolynomialBound_3 y0Impl)).1 (c3Impl i)) this
-theorem canonicalHeights_10 (ch : MonodromyFramework.BasisDifferentiableCondition) (psImpl : mvPolynomialInProof_2.SubMembershipClosedCondition) (boundedDegreePolynomial : SubringBaseCondition) : FinrankAddSubgroupCondition := fun D Γ Γ' M B Z y₀ s l l' _ mvPolynomialBound_3 ir y0Impl cl inv hs n0 evalEqFderiv => by
-  obtain ⟨a, a1, a2⟩ := (evalEqFderiv 1 (one_mem _)).resolve_left fun x => n0 (x ⟨y₀, y0Impl, arithmeticActionEqEval y₀⟩)
+theorem canonicalHeights_10 (ch : MonodromyFramework.BasisDifferentiableCondition) (psImpl : mvPolynomialInProof_2.SubMembershipClosedCondition) (boundedDegreePolynomial : SubringBaseCondition) : FinrankAddSubgroupCondition := fun D Γ Γ' M B Z y₀ s l l' _ mvPolynomialBound_3 ir y0Impl cl inv hs n0 argumentInProof_463 => by
+  obtain ⟨a, a1, a2⟩ := (argumentInProof_463 1 (one_mem _)).resolve_left fun x => n0 (x ⟨y₀, y0Impl, arithmeticActionEqEval y₀⟩)
   rw [one_mul] at a2
-  refine (addMemArithmeticAction cn ch psImpl boundedDegreePolynomial D Γ Γ' M B Z y₀ s l l' mvPolynomialBound_3 ir y0Impl cl inv hs evalEqFderiv).imp fun C h k m b f hf =>
+  refine (addMemArithmeticAction cn ch psImpl boundedDegreePolynomial D Γ Γ' M B Z y₀ s l l' mvPolynomialBound_3 ir y0Impl cl inv hs argumentInProof_463).imp fun C h k m b f hf =>
     (h k m b f hf).imp fun u e => ⟨e.1, fun y n => ?_⟩
   have := (gramEqDet (grImpl D Γ) Finset.univ u fun t _ => hf t).2 _ a2 _ (addSubgroupMembership (l'.2.2.2 (hs a a1).1) (mvPolynomialBound_3 n))
   rw [arithmeticActionIdentity_2] at this

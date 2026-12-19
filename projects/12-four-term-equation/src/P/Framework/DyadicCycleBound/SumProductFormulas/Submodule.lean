@@ -31,7 +31,7 @@ lemma submoduleLeCard_2 {D toSubmoduleInProof_3 : ℕ} {E : (𝓛.submoduleInPro
 
 lemma submoduleInProof_273 {i : ℕ} {E : (𝓛.submoduleInProof_38 → F) → submoduleInProof_3} (hE : ∀ z, CoeffSupportCondition 0 i (E z)) (x : zMod 𝓛.T → 𝓛.submonoidEnd_2 → F) :
     CoeffSupportCondition 0 i (𝓛.oneLeValuation (submoduleInProof_98 E) x) :=
-  CoeffSupportCondition.mprInProof fun _ _ => (SignTypeExactsCondition.adjoinEqTop _).maxWronskianRatio.mul ((SignTypeExactsCondition.adjoinEqTop _).maxWronskianRatio.mul (CoeffSupportCondition.inlMemInr fun _ _ => CoeffSupportCondition.inlMemInr fun _ _ => hE _))
+  CoeffSupportCondition.mprInProof fun _ _ => (SignTypeExactsCondition.adjoinEqTop _).epImpl.mul ((SignTypeExactsCondition.adjoinEqTop _).epImpl.mul (CoeffSupportCondition.inlMemInr fun _ _ => CoeffSupportCondition.inlMemInr fun _ _ => hE _))
 
 abbrev TopIntSmulSubData (𝓛 : MatrixSubmoduleSrcData) :=
   Fin (𝓛.H + 1) → (zMod 𝓛.T → 𝓛.submonoidEnd_2 → F) → (zMod 𝓛.T → 𝓛.subalgebraValuationSubring → F) → (zMod 𝓛.T → 𝓛.subalgebraValuationSubring → F) → submoduleInProof_3
@@ -49,7 +49,7 @@ lemma rangeIdentityEqSubmodule (subalgebraMatrix : TopIntSmulSubData 𝓛) (xl o
 lemma submoduleInProof_423 (γ : 𝓛.subalgebraInProof_8) (x s : 𝓛.subringMvPolynomial) : SignTypeExactsCondition (submoduleInProof_467 P γ x s) := SignTypeExactsCondition.adjoinEqTop _
 
 lemma submoduleInProof_382 {i : ℕ} (hi : 1 ≤ i) (γ : 𝓛.subalgebraInProof_8) (x s : 𝓛.subringMvPolynomial) : CoeffSupportCondition 0 i (submoduleInProof_387 P w h γ x s) :=
-  ((rangeIdentity_29 h).mono le_rfl hi).mul ((SignTypeExactsCondition.adjoinEqTop _).mul ((SignTypeExactsCondition.adjoinEqTop _).mul (SignTypeExactsCondition.adjoinEqTop _))).maxWronskianRatio
+  ((rangeIdentity_29 h).mono le_rfl hi).mul ((SignTypeExactsCondition.adjoinEqTop _).mul ((SignTypeExactsCondition.adjoinEqTop _).mul (SignTypeExactsCondition.adjoinEqTop _))).epImpl
 
 lemma submoduleLePow_13 {D m : ℕ} (hD : 0 < D) (hm : h / D + 1 ≤ m) (γ : 𝓛.subalgebraInProof_8) (x s : 𝓛.subringMvPolynomial) :
     idealEqLog D (submoduleInProof_387 P w h γ x s) ≤ 2 ^ m :=
@@ -67,7 +67,7 @@ lemma frameGt_3 (H : ∀ j, SubmoduleSpanCondition_3 frameInProof h (i + j.1 * k
   simp only [rangeIdentityEqSubmodule]
   obtain ⟨TrdegOverCondition, d1, d2⟩ := frameGt_6 𝓛.toFunSuccAbove (submoduleInProof_387 P w h) (submoduleInProof_467 P) _ _
     (fun j => frameGt_5 (H j) fun z : 𝓛.subalgebraInProof_8 × 𝓛.subalgebraMatrixSubmodule × 𝓛.subalgebraMatrixSubmodule => (P.cardBound_3 fun g k => z.1 g (.inl k)).comapIffValuation j z)
-    (submoduleInProof_382 P w h hi) (fun _ _ _ => (submoduleInProof_423 ..).maxWronskianRatio) (fun _ _ _ _ => e _ _ _ _)
+    (submoduleInProof_382 P w h hi) (fun _ _ _ => (submoduleInProof_423 ..).epImpl) (fun _ _ _ _ => e _ _ _ _)
     (fun _ _ _ _ => (e' _ _ _ _).mono le_rfl (le_of_eq (by ring))) (submoduleLePow_13 P w h frameInProof.valuePos_26 hm)
     (fun _ _ _ => powBoundInProof_213 (submoduleInProof_423 ..)) (fun _ _ _ _ => n _ _ _ _) (fun _ _ _ _ => n' _ _ _ _) hΓ hS hc
   refine ⟨TrdegOverCondition, d1.trans ?_, d2⟩
@@ -81,7 +81,7 @@ lemma coreConditionFrame (hi : 1 ≤ i) (e : ∀ j z a b, CoeffSupportCondition 
     CoreCondition (1 / 2 ^ frameInProof.s) (comapBoundZeroLeOneLe frameInProof.H i (rangeIdentity_5 h * P.natDegreeIdentity w subalgebraMatrix xl ofRealMulVec))
       (comapBoundZeroLeOneLe frameInProof.H (i + 1) (rangeIdentity_5 h * P.natDegreeIdentity w subalgebraMatrix xl ofRealMulVec)) := by
   rw [rangeIdentityEqSubmodule]
-  exact trunc ((subalgebraMatrix_4 _ (submoduleInProof_382 P w h hi) (fun _ _ _ => (submoduleInProof_423 ..).maxWronskianRatio) (fun _ _ _ _ => e _ _ _ _)
+  exact trunc ((subalgebraMatrix_4 _ (submoduleInProof_382 P w h hi) (fun _ _ _ => (submoduleInProof_423 ..).epImpl) (fun _ _ _ _ => e _ _ _ _)
     xl ofRealMulVec).mono le_rfl i.le_succ) (subalgebraMatrixLePow _ (submoduleLePow_13 P w h frameInProof.valuePos_26 hm)
     (fun _ _ _ => powBoundInProof_213 (submoduleInProof_423 ..)) (fun _ _ _ _ => n _ _ _ _) hΓ hS xl ofRealMulVec) hc
 

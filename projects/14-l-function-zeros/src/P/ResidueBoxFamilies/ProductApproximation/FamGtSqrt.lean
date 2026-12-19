@@ -12,9 +12,9 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.ToExtBigOperatorsTheory
+namespace ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.ToExtBigOperatorsTheory
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.EnvRpowLeOneOfOneLeOfNonposTheory
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.EnvRpowLeOneOfOneLeOfNonposTheory
 
 variable {w : ZeroFreeHalfPlane.PairMemDomUpperData}
 
@@ -30,7 +30,7 @@ theorem famBoxIdentity {sc : UltrafilterTendstoAtTopRepData} {h η : ℝ} {σ : 
               | .inl i => topIdentity_2.st.good (.inr i)
               | .inr i => topIdentity_2.st.good (.inl i)
             y := BoxSqrtSqEqAbsTheory.famBox_11 (fun _ : σ => 2 ^ e) (fun _ : σ => 2 ^ ex) topIdentity_2.st.y
-            rat := rationalPointComapSubmodule (FamilyOperations.uniqueApplySymmApply _) topIdentity_2.st.rat
+            rat := rationalPointComap (FamilyOperations.uniqueApplySymmApply _) topIdentity_2.st.rat
             isOpenMemTarget := ?_ }, rfl⟩
   intro X hX
   have hX' := comapGt
@@ -53,19 +53,19 @@ theorem famGtSqrt {sc : UltrafilterTendstoAtTopRepData} {h η : ℝ} {σ : Type}
       distLeAdd s.y S Λ em ∧
       (∀ (Q : σ × Fin N → ℕ) [∀ k, NeZero (Q k)], (∀ k, ((2 ^ ex : ℕ) : ℝ) * sc.T ^ 10 ≤ Q k) →
         (∀ k, lo ≤ Real.log (Q k) ∧ Real.log (Q k) ≤ U) → ∀ J : ∀ k, w.AtTopMeasureCondition sc (Q k) (ofApply h η P k.1),
-          Le IsAlgebraicCondition.zMod_65 (FamImpl.productSubmodules fun k => (J k).toNeZeroSubmoduleZModDigitsData.toFamImpl) (famZMod_9 N s.y)
+          Le IsAlgebraicCondition.zMod_65 (FamImpl.pi fun k => (J k).toNeZeroSubmoduleZModDigitsData.toFamImpl) (famZMod_9 N s.y)
             (δ * Real.sqrt ((Fintype.card σ * N : ℕ) : ℝ))) ∧
       ∀ ζ : ∀ k : σ × Fin N, NeZeroFamZModCellData w sc (2 ^ e₃) (ofApply h η P k.1), (∀ k, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ k)) →
         Le (zMod_50 (IsAlgebraicCondition.elimAlgebraMap_2 (σ₀ := σ) fun (d : ∀ k : σ × Fin N, ZMod (2 ^ e₃)) k => ((d k).val : ℤ)))
-          (famZMod_9 N s.y) (FamImpl.productSubmodules fun k => (ζ k).toFamImpl) (δ₁ * Real.sqrt ((Fintype.card σ * N : ℕ) : ℝ)) := by
+          (famZMod_9 N s.y) (FamImpl.pi fun k => (ζ k).toFamImpl) (δ₁ * Real.sqrt ((Fintype.card σ * N : ℕ) : ℝ)) := by
   obtain ⟨hk, hu⟩ := BoxSqrtSqEqAbsTheory.famGtFamZMod topIdentity_2 N
   obtain ⟨s, hs⟩ := famBoxIdentity topIdentity_2
   refine ⟨s, ?_, ?_, ?_⟩
   · rw [hs]
-    exact comapSubmodule_4 (FamilyOperations.uniqueApplySymmApply _) topIdentity_2.mod
+    exact distLeAdd_comap (FamilyOperations.uniqueApplySymmApply _) topIdentity_2.mod
   · rw [hs]
     exact hk
   · rw [hs]
     exact hu
 
-end ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.ToExtBigOperatorsTheory
+end ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.ToExtBigOperatorsTheory

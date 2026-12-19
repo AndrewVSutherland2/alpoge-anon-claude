@@ -123,8 +123,8 @@ theorem genIdentity_15 (f : ℕ) {𝔟 : SaturatedFamily M} (h : 𝔟.HasFiniteD
 theorem finGenLe (x : submonoidEnd_2 Λ M) : ringHomEqSupport (valueNonnegPolynomialLe d x) ≤ ringHomEqSupport x := by
   refine MulIInfOfNeTendstoCofiniteTheory.curBound fun ε f 𝔟 h => ?_
   obtain ⟨fin, -, le, -⟩ := 𝔟.tendstoIdentity_2 d h.1
-  have isOpenMemTarget := (iffSubBoundMonotone x (gen Λ f 𝔟 h.1) ε).2 h.2
-  have valuationIff_2 := (RealValuedLattice.subBound_4 (valueNonnegPolynomialLe d).monotone (clsIdentitySubmonoidEndEq d) x (gen Λ f 𝔟 h.1)).trans isOpenMemTarget
+  have argumentInProof_479 := (iffSubBoundMonotone x (gen Λ f 𝔟 h.1) ε).2 h.2
+  have valuationIff_2 := (RealValuedLattice.subBound_4 (valueNonnegPolynomialLe d).monotone (clsIdentitySubmonoidEndEq d) x (gen Λ f 𝔟 h.1)).trans argumentInProof_479
   rw [genIdentity_15] at valuationIff_2
   exact ⟨𝔟.valueNonnegPolynomialLe d, ⟨fin, (iffSubBoundMonotone (valueNonnegPolynomialLe d x) (gen Λ f _ fin) ε).1 valuationIff_2⟩, le⟩
 end LaxHom

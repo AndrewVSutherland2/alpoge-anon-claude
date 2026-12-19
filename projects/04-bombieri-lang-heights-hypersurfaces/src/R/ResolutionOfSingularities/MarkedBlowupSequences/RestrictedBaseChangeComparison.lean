@@ -155,7 +155,7 @@ theorem subschemeEqDivisorPullbackMap (T : MarkedIdealWithBoundary.{u}) (j : ℕ
       krullDimSucc_eq_of_iso eeImpl.symm⟩
   · exact smooth_of_isIso eeImpl.hom
   · exact surjective_of_isIso eeImpl.hom
-  · exact markedIdealWithBoundarySame (MarkedIdealWithBoundary.SameNontrivialBoundary.comapSubmodule eeImpl.inv hbe)
+  · exact markedIdealWithBoundarySame (MarkedIdealWithBoundary.SameNontrivialBoundary.comap eeImpl.inv hbe)
       (((map_comap_map_comap_eq_map_comap_comp eeImpl.inv (subschemeMapOfComap (fieldBaseChangeProjection T K f)
             (T.boundary.get ⟨j, hj⟩) (E'.get ⟨j, hjE⟩) hgetImpl) _).trans
           (map_comap_congr hinv1 _)).trans

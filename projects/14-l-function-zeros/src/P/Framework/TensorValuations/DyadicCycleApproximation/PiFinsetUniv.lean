@@ -12,28 +12,28 @@ namespace GridTensorNetworks
 
 set_option linter.unusedSectionVars false
 
-variable {Q : Type} [Fintype Q] [DecidableEq Q] {J k : ℕ} (L : Fin 3 → (weierstrassCurveSubmodule → Q) → ℚ)
-  (R : Fin J → (weierstrassCurveSubmodule → Q) → ℚ)
+variable {Q : Type} [Fintype Q] [DecidableEq Q] {J k : ℕ} (L : Fin 3 → (CellLeg → Q) → ℚ)
+  (R : Fin J → (CellLeg → Q) → ℚ)
 
-def zMemRange (c : Fin 3) (o : Option (Fin J)) : (weierstrassCurveSubmodule → Q) → ℚ :=
+def zMemRange (c : Fin 3) (o : Option (Fin J)) : (CellLeg → Q) → ℚ :=
   if c = 0 then o.elim 0 R else o.elim (L c) 0
 
-def localResolutionDataNeZero (τ : Fin 3 → ℕ) (ν : Fin k → Option (Fin J)) (z : weierstrassCurveSubmodule → Fin k → Q) : ℚ :=
+def localResolutionDataNeZero (τ : Fin 3 → ℕ) (ν : Fin k → Option (Fin J)) (z : CellLeg → Fin k → Q) : ℚ :=
   ∑ ω : Fin k → Fin 3, if ∀ c, #{i | ω i = c} = τ c then ∏ i, zMemRange L R (ω i) (ν i) fun l => z l i
     else 0
 
-def piFinsetUniv_3 (τ : Fin 3 → ℕ) (ν : Fin k → Option (Fin J)) (z : weierstrassCurveSubmodule → {i // ν i = none} → Q) : ℚ :=
+def piFinsetUniv_3 (τ : Fin 3 → ℕ) (ν : Fin k → Option (Fin J)) (z : CellLeg → {i // ν i = none} → Q) : ℚ :=
   ∑ ω : Fin k → Fin 3, if (∀ c, #{i | ω i = c} = τ c) ∧ ∀ i, ω i = 0 ↔ ν i ≠ none then
     ∏ i : {i // ν i = none}, L (ω i) fun l => z l i else 0
 
 variable {L R}
 
 theorem expIntegralEqSum (h : L 0 = ∑ j, R j) (τ : Fin 3 → ℕ) :
-    expIntegral L k τ = ∑ ν, localResolutionDataNeZero L R τ ν := by
+    tensorTermByCounts L k τ = ∑ ν, localResolutionDataNeZero L R τ ν := by
   funext z
   have hp (c w) : ∑ o, zMemRange L R c o w = L c w := by
     fin_cases c <;> simp [zMemRange, Fintype.sum_option, h]
-  simp only [expIntegral, localResolutionDataNeZero, Finset.sum_apply, ← hp, Fintype.prod_sum]
+  simp only [tensorTermByCounts, localResolutionDataNeZero, Finset.sum_apply, ← hp, Fintype.prod_sum]
   rw [sum_comm]
   simp only [sum_ite_irrel, sum_const_zero]
 
@@ -48,7 +48,7 @@ theorem powIdentity_139 (q : ℚ) (τ : Fin 3 → ℕ) (ν : Fin k → Option (F
 theorem sumBound_50 (τ : Fin 3 → ℕ) :
     ∑ ν : Fin k → Option (Fin J), ∑ z, |(localResolutionDataNeZero L R τ ν z : ℝ)| ≤
     (∑ o, ∑ c, ∑ z, |(zMemRange L R c o z : ℝ)|) ^ k := by
-  calc _ ≤ ∑ ν : Fin k → Option (Fin J), ∑ z : weierstrassCurveSubmodule → Fin k → Q, ∑ ω : Fin k → Fin 3,
+  calc _ ≤ ∑ ν : Fin k → Option (Fin J), ∑ z : CellLeg → Fin k → Q, ∑ ω : Fin k → Fin 3,
         ∏ i, |(zMemRange L R (ω i) (ν i) (fun l => z l i) : ℝ)| := by
         gcongr with ν _ z _
         rw [localResolutionDataNeZero, Rat.cast_sum]
@@ -63,7 +63,7 @@ theorem sumBound_50 (τ : Fin 3 → ℕ) :
         rw [sum_comm]
         exact sum_congr rfl fun ω _ => Fintype.sum_equiv (Equiv.piComm _) _ _ fun _ => rfl
 
-theorem elimIdentity_64 (τ : Fin 3 → ℕ) (ν : Fin k → Option (Fin J)) (z : weierstrassCurveSubmodule → Fin k → Q) :
+theorem elimIdentity_64 (τ : Fin 3 → ℕ) (ν : Fin k → Option (Fin J)) (z : CellLeg → Fin k → Q) :
     localResolutionDataNeZero L R τ ν z = (∏ i, (ν i).elim 1 R fun l => z l i) * piFinsetUniv_3 L τ ν fun l i => z l i := by
   simp only [localResolutionDataNeZero, piFinsetUniv_3, mul_sum, mul_ite, mul_zero]
   refine sum_congr rfl fun ω _ => ?_

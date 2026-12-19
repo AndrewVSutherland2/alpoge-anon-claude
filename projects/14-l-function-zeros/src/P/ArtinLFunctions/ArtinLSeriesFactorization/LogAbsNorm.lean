@@ -1,6 +1,6 @@
 module
 
-public import P.ArtinLFunctions.ArtinLSeriesFactorization.DedekindZetaEqIdeal
+public import P.ArtinLFunctions.ArtinLSeriesFactorization.DedekindZetaEqTsumAbsNormCpowNeg
 public import Mathlib.NumberTheory.RamificationInertia.Inertia
 public import Mathlib.NumberTheory.RamificationInertia.Basic
 public import Mathlib.NumberTheory.NumberField.Ideal.Basic
@@ -51,7 +51,7 @@ theorem absNormBound_3 {P : Ideal (𝓞 K)} (hP : P.IsPrime) (h0 : P ≠ ⊥) :
 
 theorem absNormBound_2 {P : Ideal (𝓞 K)} (hP : P.IsPrime) (h0 : P ≠ ⊥)
     (hN : ¬ (absNorm P).Prime) : absNorm (under ℤ P) ^ 2 ≤ absNorm P := by
-  have rEqZero := inertiaDegNeZero K hP h0
+  have argumentInProof_438 := inertiaDegNeZero K hP h0
   have hf1 : P.inertiaDeg ℤ ≠ 1 := by
     intro h
     have h1 := idealIdentity_42 K hP

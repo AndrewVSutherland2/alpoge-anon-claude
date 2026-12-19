@@ -195,7 +195,7 @@ theorem frameUnivMap : CramerGeneratesSolutionsGlobalData → primeAlgebraicNumb
   let Z := S.biUnion fun f => Finset.univ.image f.z
   have e1 : ∀ y, ∀ᶠ T : Finset K in atTop, y ∈ T := fun y =>
     (eventually_ge_atTop {y}).mono fun T h => Finset.singleton_subset_iff.1 h
-  obtain ⟨T, t1, t2, t3Impl, univPiFinset, ltOfLeOfNeSubAddCancel, powBoundInProof_10, submoduleIffSubalgebra⟩ : ∃ T : Finset K, (∀ y ∈ H₀, y ∈ T) ∧ (∀ l, ∀ y ∈ H₁ l, y ∈ T) ∧ (∀ i, x i ∈ T) ∧
+  obtain ⟨T, t1, t2, t3Impl, univPiFinset, argumentInProof_482, powBoundInProof_10, submoduleIffSubalgebra⟩ : ∃ T : Finset K, (∀ y ∈ H₀, y ∈ T) ∧ (∀ l, ∀ y ∈ H₁ l, y ∈ T) ∧ (∀ i, x i ∈ T) ∧
       (∀ l, (aeval x (ψ l))⁻¹ ∈ T) ∧ (∀ a, ackMembership τ a ∈ T) ∧ (∀ I, π I ∈ T) ∧ ∀ f ∈ S, (∀ b l, f.t b l ∈ T) ∧
         ∀ l, f.z l ∈ T ∧ (f.z l)⁻¹ ∈ T ∧ ∀ c, δ c (f.z l) ∈ T := by
     refine Eventually.exists (f := atTop) ?_
@@ -206,10 +206,10 @@ theorem frameUnivMap : CramerGeneratesSolutionsGlobalData → primeAlgebraicNumb
   · obtain ⟨f, -, hf⟩ := Finset.mem_biUnion.1 (Z.equivFin.symm l).2
     obtain ⟨w, -, e⟩ := Finset.mem_image.1 hf
     exact fun h => f.nz w (e.trans h)
-  intro val logLeNatAbs
+  intro val argumentInProof_481
   have isHomogeneousDvdCastRingHom : ∀ f ∈ S, ∀ l, ∃ l', (Z.equivFin.symm l' : K) = f.z l := fun f hf l =>
     ⟨Z.equivFin ⟨f.z l, Finset.mem_biUnion.2 ⟨f, hf, by simp⟩⟩, by simp⟩
-  have ex := fun f (hf : f ∈ S) => powerSeriesExpand logHeightLeFinrank f π δ t a (hT (ltOfLeOfNeSubAddCancel a)) (fun I => hT (powBoundInProof_10 I)) (fun b l => hT ((submoduleIffSubalgebra f hf).1 b l))
+  have ex := fun f (hf : f ∈ S) => powerSeriesExpand logHeightLeFinrank f π δ t a (hT (argumentInProof_482 a)) (fun I => hT (powBoundInProof_10 I)) (fun b l => hT ((submoduleIffSubalgebra f hf).1 b l))
     fun l => ⟨hT ((submoduleIffSubalgebra f hf).2 l).1, hT ((submoduleIffSubalgebra f hf).2 l).2.1, fun c => hT (((submoduleIffSubalgebra f hf).2 l).2.2 c)⟩
   have g0Impl : ∀ f I, f.g π (a, I) ∈ T₀ f := fun f I => Finset.mem_image_of_mem _ (Finset.mem_univ _)
   refine ⟨fun Λ hΛ hl => ?_, fun sumLeMul v1 hx ⟨l, hl⟩ hz => ?_⟩

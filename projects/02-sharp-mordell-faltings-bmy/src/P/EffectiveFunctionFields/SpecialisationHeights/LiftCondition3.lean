@@ -11,11 +11,11 @@ private lemma algOfSize {τ K : Type} [CommRing K] {y : τ → K} {x : K} {g g' 
   obtain ⟨H, hH, ⟨hdegImpl, hsum⟩, hzeroImpl⟩ := hx
   exact ⟨H, hH, ⟨hdegImpl.trans h, hsum.trans (Nat.pow_le_pow_right (by norm_num) h)⟩, hzeroImpl⟩
 
-private lemma mulLePow_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b ≤ G b := by
+private lemma mulLePow_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b := by
   have h1 : b < (b + 2) ^ (b + 2) := lt_of_lt_of_le (by omega) (Nat.le_self_pow (by omega) (b + 2))
   exact (h1.trans_le (hG.2 b)).le
 
-private lemma powBoundInProof_1471 {G : ℕ → ℕ} (hG : ValuationCondition G) (s : ℕ) : G (G s) ≤ G^[99] s := by
+private lemma powBoundInProof_1471 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (s : ℕ) : G (G s) ≤ G^[99] s := by
   have hidImpl : id ≤ G := mulLePow_3 hG
   exact Function.monotone_iterate_of_id_le hidImpl (show 2 ≤ 99 by norm_num) s
 

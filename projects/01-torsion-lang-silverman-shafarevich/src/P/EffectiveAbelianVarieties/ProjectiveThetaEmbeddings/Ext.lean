@@ -10,7 +10,7 @@ namespace CanonicalHeights.P.DifferentiableCompSymmTheory
 open AlgebraicNumberSetting ComplexTori.T ThetaCharacteristics.K ChartsAndUniformization subgroupInProof_3 ThetaConstants ThetaConstants.repEqZero Matrix CategoryTheory AlgebraicGeometry CanonicalHeights.P.NsmulMemCondTheory
 variable {g h : ℕ}
 
-theorem proveClosedDistanceConstraints {J : Type} [Fintype J] {Λ : AddSubgroup (Fin g → ℂ)} {X : (Fin g → ℂ) → J → ℂ} (idealInProof_2 : NormedAddCommGroupNormedSpaceAddData (RingHom.id ℂ) Λ X) : submoduleResidueField Λ X := by
+theorem isZariskiClosed_jointImage {J : Type} [Fintype J] {Λ : AddSubgroup (Fin g → ℂ)} {X : (Fin g → ℂ) → J → ℂ} (idealInProof_2 : NormedAddCommGroupNormedSpaceAddData (RingHom.id ℂ) Λ X) : submoduleResidueField Λ X := by
   intro I _ β ⟨d, n0, valuationLtOne_3⟩ p p0 p' hValueNeZero_39 h
   obtain ⟨K, toXInProof, hK⟩ := idealInProof_2.existsValuationSubringAlgebraMap
   have co : IsOpenIsOpenConnConnData (ι := fun _ : Unit => J) Set.univ fun _ => X := by
@@ -62,12 +62,12 @@ theorem resultantIffRoots (canonicalHeights_5 : AddSubgroupMatrixCondition_4) {K
     c.inj ℂ (e.comp (algebraMap K Q)) P P' j p q h
   obtain ⟨-, N, -, -, Λ, H, ϑ, -, dt, -, -, -, -, -, -, -, aevalMemSubmodule_2, -, t2, -, univPiFinset⟩ :=
     AddGroupBasicOpenTheory.tor canonicalHeights_5 u (AllData.allData K (avImpl A) U t' _ u x) mem val h0 h1 h2 h3 h4 fun j i => x.differentiableAtGtTop (c.U j) (c.s j i)
-  have ltOfLeOfNeSubAddCancel : ∀ a i, mem (j a) i → ∃ κ : ℂ, κ ≠ 0 ∧ ϑ (N⁻¹ *ᵥ (N₀ *ᵥ mapsToIdentity Ω a)) = κ • val (j a) i := fun a i => by
+  have argumentInProof_482 : ∀ a i, mem (j a) i → ∃ κ : ℂ, κ ≠ 0 ∧ ϑ (N⁻¹ *ᵥ (N₀ *ᵥ mapsToIdentity Ω a)) = κ • val (j a) i := fun a i => by
     have := univPiFinset (N⁻¹ *ᵥ (N₀ *ᵥ mapsToIdentity Ω a)) i
     rwa [mulVec_mulVec _ N, mul_nonsing_inv _ dt.isUnit, one_mulVec, ← hj] at this
   refine ⟨fun P => ?_, fun z => ϑ (N⁻¹ *ᵥ (N₀ *ᵥ z)), aevalMemSubmodule_2.diff.comp ((aevalIdentity_100 _).comp (aevalIdentity_100 _)), fun _ => t2 _,
-    fun a a' o => (subfieldIff (σ := .refl ℂ) h0 h1 h2 h4 ltOfLeOfNeSubAddCancel (S := id) (fun _ _ p => ⟨p, fun _ => rfl⟩) a a').2 o,
-    fun σ k => subfieldIff h0 h1 h2 h4 ltOfLeOfNeSubAddCancel (S := cjImpl (avImpl A) k) fun P i p => (AddGroupBasicOpenTheory.evalEqMatrix (avImpl A) (σ : ℂ →+* ℂ) _ P (U := c.U i) p).imp_right fun q l => q (c.s i l)⟩
+    fun a a' o => (subfieldIff (σ := .refl ℂ) h0 h1 h2 h4 argumentInProof_482 (S := id) (fun _ _ p => ⟨p, fun _ => rfl⟩) a a').2 o,
+    fun σ k => subfieldIff h0 h1 h2 h4 argumentInProof_482 (S := cjImpl (avImpl A) k) fun P i p => (AddGroupBasicOpenTheory.evalEqMatrix (avImpl A) (σ : ℂ →+* ℂ) _ P (U := c.U i) p).imp_right fun q l => q (c.s i l)⟩
   obtain ⟨w, rfl⟩ := x.surj P
   obtain ⟨z, rfl⟩ := AddGroupBasicOpenTheory.surjectiveMulVec d₀ w
   obtain ⟨P, hP⟩ := AlgebraicIndependentIntermediate.natDegreeNeEval_2 t.sg

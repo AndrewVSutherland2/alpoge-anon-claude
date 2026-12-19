@@ -101,10 +101,10 @@ theorem powIdentity_328 {J : Matrix (Fin 2) (Fin 2) (ZMod p)} (hJImpl : TraceZMo
   rcases (Finset.mem_filter.mp hg).2 with h | h
   · exfalso
     have mulIdentity_22 := congrFun (congrFun h 0) 0
-    have subNeZero := congrFun (congrFun h 1) 0
-    simp only [Matrix.mul_apply, Fin.sum_univ_two, h10Impl] at mulIdentity_22 subNeZero
+    have argumentInProof_440 := congrFun (congrFun h 1) 0
+    simp only [Matrix.mul_apply, Fin.sum_univ_two, h10Impl] at mulIdentity_22 argumentInProof_440
     have h11Impl : g 1 1 = g 0 0 := by
-      have : (g 1 1 - g 0 0) * J 1 0 = 0 := by linear_combination subNeZero
+      have : (g 1 1 - g 0 0) * J 1 0 = 0 := by linear_combination argumentInProof_440
       exact sub_eq_zero.mp ((mul_eq_zero.mp this).resolve_right hValueNeZero_34)
     have h01Impl : g 0 1 = 0 := by
       have : g 0 1 * J 1 0 = 0 := by linear_combination mulIdentity_22
@@ -117,10 +117,10 @@ theorem powIdentity_328 {J : Matrix (Fin 2) (Fin 2) (ZMod p)} (hJImpl : TraceZMo
     · apply h2
       ext i j
       fin_cases i <;> fin_cases j <;> simp [h10Impl, h01Impl, h11Impl] <;> linear_combination h0
-  · have subNeZero := congrFun (congrFun h 1) 0
-    simp only [Matrix.mul_apply, Fin.sum_univ_two, h10Impl, Matrix.neg_apply] at subNeZero
+  · have argumentInProof_440 := congrFun (congrFun h 1) 0
+    simp only [Matrix.mul_apply, Fin.sum_univ_two, h10Impl, Matrix.neg_apply] at argumentInProof_440
     have h11Impl : g 1 1 = -g 0 0 := by
-      have : (g 1 1 + g 0 0) * J 1 0 = 0 := by linear_combination subNeZero
+      have : (g 1 1 + g 0 0) * J 1 0 = 0 := by linear_combination argumentInProof_440
       exact eq_neg_of_add_eq_zero_left ((mul_eq_zero.mp this).resolve_right hValueNeZero_34)
     rw [h11Impl] at hdetImpl
     linear_combination -hdetImpl

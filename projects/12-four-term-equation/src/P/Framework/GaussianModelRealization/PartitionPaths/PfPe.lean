@@ -39,9 +39,9 @@ theorem sSupIff (p : AntiAntitoneIocPfData E e) {h : ℝ} (hh : h ∈ Ioc 0 E) (
     hh.1.not_ge (le_of_le_of_eq hs (hb s hbs.le))⟩
   have ne : {t | h ≤ e t}.Nonempty := ⟨a, hh.2.trans_eq (ha a le_rfl).symm⟩
   refine ⟨fun ht => ?_, fun ht => le_csSup bdd ht⟩
-  obtain ⟨ε, hε, isOpenMemTarget⟩ := p.left (sSupInProof_3 e h)
+  obtain ⟨ε, hε, argumentInProof_479⟩ := p.left (sSupInProof_3 e h)
   obtain ⟨s, hs, lt⟩ := exists_lt_of_lt_csSup ne (sub_lt_self (sSupInProof_3 e h) hε)
-  exact (le_of_le_of_eq hs (isOpenMemTarget s ⟨lt, le_csSup bdd hs⟩)).trans (p.anti ht)
+  exact (le_of_le_of_eq hs (argumentInProof_479 s ⟨lt, le_csSup bdd hs⟩)).trans (p.anti ht)
 
 theorem antitoneOnSSup (p : AntiAntitoneIocPfData E e) : AntitoneOn (sSupInProof_3 e) (Ioc 0 E) := fun _ h₁ _ h₂ le =>
   (p.sSupIff h₁ _).2 (le.trans ((p.sSupIff h₂ _).1 le_rfl))
@@ -128,8 +128,8 @@ theorem intervalIntegralIntegralOfLeLe (p : AntiAntitoneIocPfData E e) (h : ∫ 
     linarith
   refine ⟨fun t ht => le_antisymm (null 0 _ le_rfl (p.le t) fun r hr => ?_) (p.valueNonneg_3 t), fun t ht => ?_⟩
   · exact (ht.trans_le ((p.sSupIff ⟨hr.1, hr.2.trans (p.le t)⟩ t).2 hr.2)).ne'
-  · obtain ⟨ε, hε, isOpenMemTarget⟩ := p.left t
-    rw [← isOpenMemTarget (t - ε / 2) ⟨by linarith, by linarith⟩]
+  · obtain ⟨ε, hε, argumentInProof_479⟩ := p.left t
+    rw [← argumentInProof_479 (t - ε / 2) ⟨by linarith, by linarith⟩]
     refine le_antisymm (p.le _) (null _ _ (p.valueNonneg_3 _) le_rfl fun r hr zero => hr.1.not_ge ?_)
     exact (p.sSupIff ⟨(p.valueNonneg_3 _).trans_lt hr.1, hr.2⟩ _).1 (by rw [zero]; linarith)
 

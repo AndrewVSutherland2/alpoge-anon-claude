@@ -9,7 +9,7 @@ namespace PureShimura.H.SubSubSubCancelLeftSInfLeTheory
 open Matrix PureShimura.L
 
 theorem yEqZero_12 {D : Dt} {U : CoeffConstantZeroCondition D.n} {y : MatrixMvPolynomialCondition D.n ℝ} (h : D.SubSubmoduleCondition U y) :
-    ∀ w ∈ U, (∀ x ∈ U, w ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ x = 0) → w = 0 := fun _ a k => funext fun j => Rat.cast_eq_zero.1
+    ∀ w ∈ U, (∀ x ∈ U, w ⬝ᵥ killingMatrix D.L ℚ *ᵥ x = 0) → w = 0 := fun _ a k => funext fun j => Rat.cast_eq_zero.1
   (congrFun (wEqZero_2 h _ (submoduleMembership a) (valueEqZero_60 k)) j)
 
 theorem aevalIff_3 : CharZeroIsAlgClosedCondition_26 := by

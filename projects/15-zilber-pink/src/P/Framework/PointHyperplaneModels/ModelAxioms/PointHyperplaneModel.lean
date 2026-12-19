@@ -68,7 +68,7 @@ private structure MatrixAlgCondition (a : Action (eventuallyFixingGL p) M) (g : 
   f₁ : ∀ X : PointHyperplaneModel a, X.F v = a.smul g (X.f 1)
   h₀ : ∀ X : PointHyperplaneModel a, X.H φ = a.smul g (X.h 0)
   h₁ : ∀ X : PointHyperplaneModel a, X.H ψ = a.smul g (X.h 1)
-private theorem relativeInequalityAtGtInl (a : Action (eventuallyFixingGL p) M) (h : frameInProof u v φ ψ) : ∃ g, MatrixAlgCondition a g u v φ ψ := by
+private theorem exists_smul_eq_of_frame (a : Action (eventuallyFixingGL p) M) (h : frameInProof u v φ ψ) : ∃ g, MatrixAlgCondition a g u v φ ψ := by
   have h₁ := inv_ne_zero h.hValueNeZero_3
   have h₂ := inv_ne_zero h.hValueNeZero_6
   obtain ⟨g, g0Impl, g1, mInProof_2, subalgebraCoreCondition⟩ := frameInProof.existsDerivationIdentityForallFinTwo (u := u) (v := v) (φ := (φ u)⁻¹ • φ) (ψ := (ψ v)⁻¹ •
@@ -85,19 +85,19 @@ private theorem matrixIdentity_145 (g : eventuallyFixingGL p) (x y : M.F) : cone
 private theorem existsImp_3 (a : Action (eventuallyFixingGL p) M) (hu : u ≠ 0) : ∃ g, ∀ X : PointHyperplaneModel a, X.F u = a.smul g
     (X.f 0) := by
   obtain ⟨v, φ, ψ, fr⟩ := existsFrame_7 hu
-  obtain ⟨g, hg⟩ := relativeInequalityAtGtInl a fr
+  obtain ⟨g, hg⟩ := exists_smul_eq_of_frame a fr
   exact ⟨g, hg.f₀⟩
 
 private theorem existsImp_4 (a : Action (eventuallyFixingGL p) M) (hφ : IsNonzeroFinitelySupported p φ) :
     ∃ g, ∀ X : PointHyperplaneModel a, X.H φ = a.smul g (X.h 0) := by
   obtain ⟨u, v, ψ, fr⟩ := existsFrame_8 hφ
-  obtain ⟨g, hg⟩ := relativeInequalityAtGtInl a fr
+  obtain ⟨g, hg⟩ := exists_smul_eq_of_frame a fr
   exact ⟨g, hg.h₀⟩
 
 private theorem existsImp_5 (a : Action (eventuallyFixingGL p) M) (hφ : IsNonzeroFinitelySupported p φ) (h : φ u ≠ 0) :
     ∃ g, ∀ X : PointHyperplaneModel a, X.F u = a.smul g (X.f 0) ∧ X.H φ = a.smul g (X.h 0) := by
   obtain ⟨v, ψ, fr⟩ := existsFrame_4 hφ h
-  obtain ⟨g, hg⟩ := relativeInequalityAtGtInl a fr
+  obtain ⟨g, hg⟩ := exists_smul_eq_of_frame a fr
   exact ⟨g, fun X => ⟨hg.f₀ X, hg.h₀ X⟩⟩
 
 end PhaseMapZeroEvenPhaseData
@@ -143,12 +143,12 @@ private theorem swapApplyEqIff (X : PointHyperplaneModel a) (j : ℕ) : L2Filtra
 
 private theorem matrixIdentity_1320 (X : PointHyperplaneModel a) {i j : ℕ} (h : i ≠ j) :
     conePairing (X.F (e p i)) (X.F (e p j)) = 0 ∧ conePairing (X.H (coordFunctional p i)) (X.H (coordFunctional p j)) = 0 := by
-  obtain ⟨g, hg⟩ := relativeInequalityAtGtInl a (frameInProof_53 (p := p) h)
+  obtain ⟨g, hg⟩ := exists_smul_eq_of_frame a (frameInProof_53 (p := p) h)
   rw [hg.f₀ X, hg.f₁ X, hg.h₀ X, hg.h₁ X, matrixIdentity_145, matrixIdentity_145]
   exact ⟨X.conePairing_F_F_eq_zero, X.conePairing_H_H_eq_zero⟩
 
 private theorem matrixEqZero_96 (X : PointHyperplaneModel a) : conePairing (X.f 1) (X.h 0) = 0 := by
-  obtain ⟨g, hg⟩ := relativeInequalityAtGtInl a (frameInProof_53 one_ne_zero)
+  obtain ⟨g, hg⟩ := exists_smul_eq_of_frame a (frameInProof_53 one_ne_zero)
   rw [f, h, hg.f₀ X, hg.h₁ X, matrixIdentity_145]
   exact X.conePairing_F_H_eq_zero
 
@@ -160,7 +160,7 @@ theorem topConstSmul (X : PointHyperplaneModel a) : Compatible X X :=
 private theorem Compatible.impTop (h : Compatible X Y) {u v φ ψ} (fr : frameInProof u v φ ψ) :
     L2Filtration.PairingsCancelOnSteps (Y.F u) (Y.H φ) (X.F u) ∧ L2Filtration.PairingsCancelOnSteps (Y.F u) (Y.H φ) (X.H φ) ∧
       L2Filtration.PairingsCancelOnSteps (Y.F u) (Y.H φ) (X.F v) ∧ L2Filtration.PairingsCancelOnSteps (Y.F u) (Y.H φ) (X.H ψ) := by
-  obtain ⟨g, hg⟩ := relativeInequalityAtGtInl a fr
+  obtain ⟨g, hg⟩ := exists_smul_eq_of_frame a fr
   rw [hg.f₀ X, hg.f₀ Y, hg.h₀ X, hg.h₀ Y, hg.f₁ X, hg.h₁ X]
   exact ⟨(coneInProof_4 _ _).2 h.1, (coneInProof_4 _ _).2 h.2.1, (coneInProof_4 _ _).2 h.2.2.1, (coneInProof_4
     _ _).2 h.2.2.2⟩
@@ -211,7 +211,7 @@ theorem powIdentity_44 (X : PointHyperplaneModel a) (ι : ℕ ↪ ℕ) (n) :
 
 private theorem matrixBound_210 (X Y : PointHyperplaneModel a) : (conePairing (X.f 1) (Y.f 0) ≤ 0 ∧ conePairing (X.f 1) (Y.h 0) ≤ 0) ∧
     conePairing (X.h 1) (Y.f 0) ≤ 0 ∧ conePairing (X.h 1) (Y.h 0) ≤ 0 := by
-  have mv := fun i : ℕ => relativeInequalityAtGtInl a (frameInProof_53 (p := p) (j := succSuccInjective i) (Nat.succ_ne_zero i).symm)
+  have mv := fun i : ℕ => exists_smul_eq_of_frame a (frameInProof_53 (p := p) (j := succSuccInjective i) (Nat.succ_ne_zero i).symm)
   have b := powIdentity_44 X succSuccInjective
   have go := fun (x : ℕ → M.F) ξ (hb : ∀ n : ℕ, radius (succAddIdentity x n) ^ 2 = radius (X.f 0) ^ 2 * n)
     (he : ∀ i, conePairing (x i) ξ = conePairing (x 0) ξ) => tNonpos (fun n => (hb n).le) (fun i => (he
@@ -236,7 +236,7 @@ private structure MatrixAddRightEmbeddingData (X Y : PointHyperplaneModel a) (u 
   hMatrixEqZero_4 : conePairing (X.H ψ) (Y.F u) = 0
   hMatrixEqZero_5 : conePairing (X.H ψ) (Y.H φ) = 0
 private theorem Compatible.mvPolynomialEqAeval_3 (h : Compatible X Y) {u v φ ψ} (fr : frameInProof u v φ ψ) : MatrixAddRightEmbeddingData X Y u v φ ψ := by
-  obtain ⟨g, hg⟩ := relativeInequalityAtGtInl a fr
+  obtain ⟨g, hg⟩ := exists_smul_eq_of_frame a fr
   have k1Impl := (X.antipodal.sEqStep _).1 h.symm.1
   have k2Impl := (Y.antipodal.sEqStep _).1 h.1
   have k3 := (Y.antipodal.sEqStep _).1 h.2.1
@@ -359,7 +359,7 @@ theorem setoidInProof_4 (X : PointHyperplaneModel a) {s t} (h : s ≠ t) : L2Fil
 private theorem Compatible.matrixIdentity_569 (h : Compatible X Y) {u v φ ψ} (fr : frameInProof u v φ ψ) :
     conePairing (X.F u ⊞₂ X.H ψ) (Y.F u ⊞₂ Y.H ψ) = 2 * pairing X Y ∧ conePairing (X.F u ⊞₂ X.H ψ) (Y.F v ⊞₂ Y.H φ) = -(2
       * pairing X Y) := by
-  have P : ∀ {x y z : M.F}, L2Filtration.IsOpposite x y → L2Filtration.PairingsCancelOnSteps y x z → IdealIndRenameBindData x y z := fun o k => o.evalIffAeval k.symm
+  have P : ∀ {x y z : M.F}, L2Filtration.IsOpposite x y → L2Filtration.PairingsCancelOnSteps y x z → ConePairingsCancelAt x y z := fun o k => o.evalIffAeval k.symm
   have hImageMonoIdentity := (X.valueEqZero_32 fr.hIntegrableOnGtRel fr.hValueNeZero_6).symm
   have hRatFuncIdentity := (Y.valueEqZero_32 fr.hIntegrableOnGtRel fr.hValueNeZero_6).symm
   have hUpdateBoundIdentity := (Y.valueEqZero_32 fr.hIntegrableOnGtRel_2 fr.hValueNeZero_3).symm
@@ -371,10 +371,10 @@ private theorem Compatible.matrixIdentity_569 (h : Compatible X Y) {u v φ ψ} (
   have b2Impl := (topConstSmul Y).impTop fr
   have t := h.mvPolynomialEqAeval_3 fr
   have t' := h.mvPolynomialEqAeval_3 fr.symm
-  rw [IdealIndRenameBindData.matrixBound_24 hImageMonoIdentity hRatFuncIdentity (P hImageMonoIdentity a1.2.2.1) (P hImageMonoIdentity a2.2.2.1) (P hImageMonoIdentity a2.2.1) (P hRatFuncIdentity a3.2.2.1) (P hRatFuncIdentity
+  rw [ConePairingsCancelAt.matrixBound_24 hImageMonoIdentity hRatFuncIdentity (P hImageMonoIdentity a1.2.2.1) (P hImageMonoIdentity a2.2.2.1) (P hImageMonoIdentity a2.2.1) (P hRatFuncIdentity a3.2.2.1) (P hRatFuncIdentity
     a4Impl.2.2.1)
       (P hRatFuncIdentity a3.2.1),
-    IdealIndRenameBindData.matrixBound_24 hImageMonoIdentity hUpdateBoundIdentity (P hImageMonoIdentity a1.2.2.1) (P hImageMonoIdentity a2.1) (P hImageMonoIdentity a2.2.2.2) (P hUpdateBoundIdentity b1Impl.1) (P hUpdateBoundIdentity b2Impl.2.2.1)
+    ConePairingsCancelAt.matrixBound_24 hImageMonoIdentity hUpdateBoundIdentity (P hImageMonoIdentity a1.2.2.1) (P hImageMonoIdentity a2.1) (P hImageMonoIdentity a2.2.2.2) (P hUpdateBoundIdentity b1Impl.1) (P hUpdateBoundIdentity b2Impl.2.2.1)
       (P hUpdateBoundIdentity b1Impl.2.2.2)]
   constructor <;> linarith [t.hcoordEachInl, t.hMatrixEqZero_4, t'.hMatrixEqZero_7, t'.HH, t'.hMatrixEqZero_6, t'.HF, t.DifferentiableCondition, t.hMatrixEqZero_5]
 
@@ -436,8 +436,8 @@ theorem setoidIdentity_2 (X : PointHyperplaneModel a) (s) : X.pointFiltration s 
   have o := X.valueEqZero_32 fr.hIntegrableOnGtRel_2 fr.hValueNeZero_3
   have o' := (X.valueEqZero_32 fr.hIntegrableOnGtRel fr.hValueNeZero_6).symm
   rw [(hV X).1, (hV X).2, pointFiltration, ← boxIdentity, ← boxIdentity,
-    IdealIndRenameBindData.hnEq o' (o'.evalIffAeval k'.2.2.1.symm) (o'.evalIffAeval k'.2.2.1.symm), boxMidIdentityEq (X.F _) (X.H _),
-    boxMidIdentityEq (X.H (pointCovector t)), IdealIndRenameBindData.hnEq o (o.evalIffAeval k.2.2.2) (o.evalIffAeval k.2.2.2), xIdentity_53,
+    ConePairingsCancelAt.hnEq o' (o'.evalIffAeval k'.2.2.1.symm) (o'.evalIffAeval k'.2.2.1.symm), boxMidIdentityEq (X.F _) (X.H _),
+    boxMidIdentityEq (X.H (pointCovector t)), ConePairingsCancelAt.hnEq o (o.evalIffAeval k.2.2.2) (o.evalIffAeval k.2.2.2), xIdentity_53,
     xIdentity_53]
   exact ⟨rfl, rfl⟩
 

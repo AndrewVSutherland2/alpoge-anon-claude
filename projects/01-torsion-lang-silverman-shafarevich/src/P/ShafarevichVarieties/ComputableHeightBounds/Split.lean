@@ -72,7 +72,7 @@ theorem split [IsAlgClosed k] (V : Set (Fin N → k)) (I : Ideal (MvPolynomial (
       exact hI _ (h2 p hp) _ (hc x hx c hc')
     rw [← q1Impl, (mul_eq_zero.1 this).resolve_left fun e => h1 (by rw [← one_smul k x, ← r1, e, Polynomial.eval_zero]), Polynomial.eval_zero]
   obtain ⟨Q, hQ⟩ : ∃ Q : Ideal (MvPolynomial (Fin N) k), ∀ h, h ∈ Q ↔ ∀ f ∈ P, h * f ∈ I := ⟨I.colon P, fun h => Submodule.mem_colon⟩
-  have idealMembership : ∀ l, ∃ e, (X l : MvPolynomial (Fin N) k) ^ e ∈ P ⊔ Q := fun l => by
+  have argumentInProof_477 : ∀ l, ∃ e, (X l : MvPolynomial (Fin N) k) ^ e ∈ P ⊔ Q := fun l => by
     show X l ∈ (P ⊔ Q).radical
     rw [← vanishingIdeal_zeroLocus_eq_radical (K := k), mem_vanishingIdeal_iff]
     intro x hx
@@ -81,7 +81,7 @@ theorem split [IsAlgClosed k] (V : Set (Fin N → k)) (I : Ideal (MvPolynomial (
     have z : ∀ p ∈ P, eval x p = 0 := fun p hp => hx p (Ideal.mem_sup_left hp)
     obtain ⟨h, h1, h2⟩ := key x (hV x (fun e => hn (by simp [e])) fun f hf => z f (le hP hf)) z
     exact h1 (hx h (Ideal.mem_sup_right ((hQ h).2 h2)))
-  choose e he using idealMembership
+  choose e he using argumentInProof_477
   choose a ha b hb hab using fun l => Submodule.mem_sup.1 (Ideal.pow_mem_of_pow_mem _ (he l) (Finset.single_le_sum (f := e) (fun _ _ => Nat.zero_le _) (Finset.mem_univ l)))
   refine ⟨P, ∑ l, e l, fun l => homogeneousComponent _ (a l), pPImpl, le hP, fun l => homogeneousComponent_isHomogeneous _ _,
     fun l => comp (fun c _ => cn x₀ h₀ z₀ c _ (ha l)) _, fun x hx => ?_⟩

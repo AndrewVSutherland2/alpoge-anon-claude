@@ -14,7 +14,7 @@ theorem totalDegreeCard : NumberFieldMatrixCondition_6 := by
     have h2 : 𝓛.s ≤ d := by simpa using Finset.card_le_univ (Finset.univ.map 𝓛.e)
     have h3 : Fintype.card (AevalCarrier a ξ) ≤ N := by
       simpa using Fintype.card_le_of_injective _ (Subtype.val_injective (p := fun i => aeval a (ξ i) ≠ 0))
-    simp only [uNeFinrank, VariantsImpl, Fintype.card_sum, Fintype.card_unit]
+    simp only [uNeFinrank, AuxVarIndex, Fintype.card_sum, Fintype.card_unit]
     omega
   have hT : ∀ j : Fin 𝓛.s, j ∈ Finset.univ.map (supportMatrix 𝓛 a ξ).e := fun j =>
     Finset.mem_map_of_mem (supportMatrix 𝓛 a ξ).e (Finset.mem_univ j)

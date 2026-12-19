@@ -10,7 +10,7 @@ open scoped BigOperators NumberField NNReal
 namespace ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.IsGaloisDistTriangleTheory.SubalgebraCondition_4
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData
 
-variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {c : ℕ} {B : ℝ}
+variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {c : ℕ} {B : ℝ}
 
 theorem powBoundInProof_528 {m : ℕ} {a : MeasurableBddAboveCarrier L} (ha : lamInProof w sc c B m a) (hS : sc.ω.S.Nonempty) :
     rangeIoi_6 m a ≤ sc.T ^ 2 / 4 := by
@@ -105,7 +105,7 @@ theorem powBoundInProof_528 {m : ℕ} {a : MeasurableBddAboveCarrier L} (ha : la
   have hCardEqBy_9 : 4 * (Fintype.card w.D : ℝ) * Real.log sc.T ≤ sc.T := by
     set d : ℝ := (Fintype.card w.D : ℝ) with hd
     have hs0 : 0 < Real.sqrt sc.T := Real.sqrt_pos.2 hT0Impl
-    have differentiableOnEqExp : Real.log sc.T ≤ 2 * Real.sqrt sc.T := by
+    have argumentInProof_397 : Real.log sc.T ≤ 2 * Real.sqrt sc.T := by
       have h1 := Real.log_le_sub_one_of_pos hs0
       rw [Real.log_sqrt hT0Impl.le] at h1
       linarith
@@ -114,7 +114,7 @@ theorem powBoundInProof_528 {m : ℕ} {a : MeasurableBddAboveCarrier L} (ha : la
       rwa [show 64 * d ^ 2 = (8 * d) ^ 2 by ring, Real.sqrt_sq (by linarith)] at this
     have hss : Real.sqrt sc.T * Real.sqrt sc.T = sc.T := Real.mul_self_sqrt hT0Impl.le
     calc 4 * d * Real.log sc.T ≤ 4 * d * (2 * Real.sqrt sc.T) :=
-          mul_le_mul_of_nonneg_left differentiableOnEqExp (by linarith)
+          mul_le_mul_of_nonneg_left argumentInProof_397 (by linarith)
       _ = (8 * d) * Real.sqrt sc.T := by ring
       _ ≤ Real.sqrt sc.T * Real.sqrt sc.T := mul_le_mul_of_nonneg_right h8Impl hs0.le
       _ = sc.T := hss

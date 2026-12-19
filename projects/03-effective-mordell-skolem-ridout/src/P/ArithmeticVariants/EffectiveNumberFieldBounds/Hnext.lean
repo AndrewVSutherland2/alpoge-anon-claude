@@ -49,7 +49,7 @@ theorem monotoneInProof_61 {G : ℕ → ℕ} (hG : ∀ b, b < G b) (g : ℕ) : M
 section Bounds
 variable {G G' : ℕ → ℕ}
 
-theorem powLeAdd_49 (bGt : ValuationConditionJumpCondition) (hJImpl : ClosedConditionDimCondition 1 G G') (g d : ℕ) :
+theorem powLeAdd_49 (bGt : GrowthIterationLaws) (hJImpl : JumpLift 1 G G') (g d : ℕ) :
     G^[99] (hnextInProof G g g + d) ≤ G' (g + d) := by
   obtain ⟨-, -, -, hmono, harith, h9Impl, hrec, -⟩ := bGt G hJImpl.1
   have hupImpl : ∀ {b x i j : ℕ}, x ≤ G^[i] b → i ≤ j → x ≤ G^[j] b := fun hx hij =>
@@ -76,14 +76,14 @@ theorem powLeAdd_49 (bGt : ValuationConditionJumpCondition) (hJImpl : ClosedCond
     have hd : d ≤ G^[3] (hnextInProof G g j + d) := hself 3 (Nat.le_add_left d _)
     exact hupImpl (harith 3 _ _ _ hp hd).1 (by norm_num)
 
-theorem addBound_573 (bGt : ValuationConditionJumpCondition) (hJImpl : ClosedConditionDimCondition 1 G G') {g k : ℕ} (hk : k ≤ g) (d : ℕ) :
+theorem addBound_573 (bGt : GrowthIterationLaws) (hJImpl : JumpLift 1 G G') {g k : ℕ} (hk : k ≤ g) (d : ℕ) :
     G (hnextInProof G g k + d) ≤ G' (g + d) := by
   obtain ⟨hlt, -, -, hmono, harith, -⟩ := bGt G hJImpl.1
   have hs : hnextInProof G g k + d ≤ G^[0] (hnextInProof G g g + d) := Nat.add_le_add_right (monotoneInProof_61 hlt g hk) d
   exact ((harith 0 _ _ _ hs hs).2.2.2.2.2.trans (hmono 1 99 _ _ (by norm_num) le_rfl)).trans
     (powLeAdd_49 bGt hJImpl g d)
 
-theorem powBoundInProof_1291 (bGt : ValuationConditionJumpCondition) (hJImpl : ClosedConditionDimCondition 1 G G') {g k m : ℕ} (hk : k ≤ g)
+theorem powBoundInProof_1291 (bGt : GrowthIterationLaws) (hJImpl : JumpLift 1 G G') {g k m : ℕ} (hk : k ≤ g)
     (hm : m ≤ hnextInProof G g k) :
     G (hnextInProof G g k) * (2 ^ (G (hnextInProof G g k) + 1) + 1) ^ (G (hnextInProof G g k) + 1) ^ m ≤ G' g := by
   obtain ⟨hlt, -, -, hmono, harith, h9Impl, -⟩ := bGt G hJImpl.1
@@ -129,8 +129,8 @@ theorem qEqZero {G : ℕ → ℕ} (hnext : CharZeroMvPolynomialCondition_46) (hG
       · exact ⟨k, by omega, U, H, hH, hE, hx⟩
   exact key _ 0 Finset.univ 0 le_rfl (by simpa using hZImpl) (fun _ => ⟨by simp, by simp⟩) (univMvPolynomial_2 z)
 
-theorem existsLogHeightErr (bGt : ValuationConditionJumpCondition) (hnext : CharZeroMvPolynomialCondition_46) (hgen : ExceptionalCardCondition) (hpowImpl : MvPolynomialBoundedDegreeCondition_14)
-    {G G' : ℕ → ℕ} (hJImpl : ClosedConditionDimCondition 1 G G') (g : ℕ) {Z σ ν : Type} [Fintype Z] [Fintype σ] [DecidableEq σ] [Fintype ν]
+theorem existsLogHeightErr (bGt : GrowthIterationLaws) (hnext : CharZeroMvPolynomialCondition_46) (hgen : ExceptionalCardCondition) (hpowImpl : MvPolynomialBoundedDegreeCondition_14)
+    {G G' : ℕ → ℕ} (hJImpl : JumpLift 1 G G') (g : ℕ) {Z σ ν : Type} [Fintype Z] [Fintype σ] [DecidableEq σ] [Fintype ν]
     [DecidableEq ν] (ρ : ν → MvPolynomial (Z ⊕ σ ⊕ ν) ℤ) (hcard : Fintype.card (Z ⊕ σ ⊕ ν) ≤ g)
     (hρ : ∀ i, Bounded g (ρ i)) {F : Type} [Field F] [NumberField F] (K : ℕ → ℝ) (err : ℝ)
     (hK : ∀ k ≤ g, K (hnextInProof G g k) ≤ 3 * (g + 1) * err)

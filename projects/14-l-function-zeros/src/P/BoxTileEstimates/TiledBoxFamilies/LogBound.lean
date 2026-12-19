@@ -1,6 +1,6 @@
 module
-public import P.BoxTileEstimates.TiledBoxFamilies.BoxZMod
-public import P.Framework.GaussianModelRealization.PartitionPaths.ProductSubmodules
+public import P.BoxTileEstimates.TiledBoxFamilies.ShearOverflow
+public import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 public import P.Framework.GaussianModelRealization.PartitionPaths.HIDependsOn
 
 @[expose] public section

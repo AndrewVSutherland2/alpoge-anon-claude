@@ -2,7 +2,7 @@ import P.PointedCurveHeights.SmoothPlaneCurves.PointedCech
 import P.PointedCurveHeights.SmoothPlaneCurves.Genus
 import P.PointedCurveHeights.SmoothPlaneCurves.CoeffConditionIdentity2
 import P.PointedCurveHeights.SmoothPlaneCurves.AdjoinDistinct
-import P.PointedCurveHeights.SmoothPlaneCurves.AbcAndLogarithmicRadicalBound
+import P.PointedCurveHeights.SmoothPlaneCurves.UnitClosedBallSubring2
 
 noncomputable section
 
@@ -10,7 +10,7 @@ open NumberField MvPolynomial Matrix
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PlaneCurves
-open GenusImpl GenusImpl.NormalForms PositionExistsConstTheory SupportSmulSubsetLeftSmulFinsumTheory RegularGeneratorsTheory OfNonunitsAddPositionTheory
+open PointedCurveNormalForms PointedCurveNormalForms.NormalForms PositionExistsConstTheory SupportSmulSubsetLeftSmulFinsumTheory RegularGeneratorsTheory OfNonunitsAddPositionTheory
 
 private theorem ringHomEqY_2 {F : Type} [Field F] (y : F⸨X⸩) : y.map (RingHom.id F) = y := by
   ext n

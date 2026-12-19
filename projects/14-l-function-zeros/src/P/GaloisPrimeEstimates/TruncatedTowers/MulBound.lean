@@ -61,7 +61,7 @@ theorem mulBoundInProof_127 {T T' N β α κ n m F X D hMulBound_35 hIntegralBou
     have h := Real.log_le_sub_one_of_pos (Real.sqrt_pos.mpr hT0Impl)
     rw [Real.log_sqrt hT0Impl.le] at h
     linarith
-  have differentiableOnEqExp : Real.log (100 * N * (T + 1) / ((T ^ 3)⁻¹) ^ 2) ≤ (17 / 5) * T := by
+  have argumentInProof_397 : Real.log (100 * N * (T + 1) / ((T ^ 3)⁻¹) ^ 2) ≤ (17 / 5) * T := by
     have hpos : 0 < 100 * N * (T + 1) / ((T ^ 3)⁻¹) ^ 2 := by positivity
     calc Real.log (100 * N * (T + 1) / ((T ^ 3)⁻¹) ^ 2) ≤ Real.log (T ^ 17) := Real.log_le_log hpos hPowEqBy_283
       _ = 17 * Real.log T := by rw [Real.log_pow]; norm_num
@@ -93,7 +93,7 @@ theorem mulBoundInProof_127 {T T' N β α κ n m F X D hMulBound_35 hIntegralBou
       gcongr; linarith
     calc 10 ^ 6 * c * N ^ 2 * (T + 1) * T ^ 3 * Real.log (100 * N * (T + 1) / ((T ^ 3)⁻¹) ^ 2)
         ≤ 10 ^ 6 * T ^ 2 * N ^ 2 * (2 * T) * T ^ 3 * ((17 / 5) * T) :=
-          mul_le_mul hP differentiableOnEqExp hLogNonneg (by positivity)
+          mul_le_mul hP argumentInProof_397 hLogNonneg (by positivity)
       _ = (68 * 10 ^ 5) * N * (N * T ^ 7) := by ring
       _ ≤ (68 * 10 ^ 5) * N * (2 * T ^ 8 * T ^ 7) := by gcongr
       _ = N * ((136 * 10 ^ 5) * T ^ 15) := by ring

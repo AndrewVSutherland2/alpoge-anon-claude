@@ -68,7 +68,7 @@ theorem algebraMapMemI {b : A} {T : Type} [CommRing T] [Algebra (NodeRing b) T] 
   | add p q hp hq => rw [map_add, map_add, D.map_add]; exact I.add_mem hp hq
   | mul_X p i hp => rw [map_mul, map_mul, D.leibniz]; exact I.add_mem (I.smul_mem _ (h i)) (I.smul_mem _ hp)
 
-theorem tangentImpl {b : A} {k : Type} [CommRing k] [Algebra (NodeRing b) k] [Algebra A k] [IsScalarTower A (NodeRing b) k]
+theorem exists_derivation_eq_one_at_node {b : A} {k : Type} [CommRing k] [Algebra (NodeRing b) k] [Algebra A k] [IsScalarTower A (NodeRing b) k]
     (h : ∀ j, algebraMap _ k (idealQuotient b j) = 0) : ∃ D : Derivation A (NodeRing b) k, D (idealQuotient b 0) = 1 := by
   let : Algebra (MvPolynomial (Fin 2) A) k := ((algebraMap (NodeRing b) k).comp (Ideal.Quotient.mk _)).toAlgebra
   have : IsScalarTower (MvPolynomial (Fin 2) A) (NodeRing b) k := .of_algebraMap_eq fun _ => rfl
@@ -110,7 +110,7 @@ theorem hqAlgebraize : IntegralPointsCondition_5 := by
     · exact hc' ▸ I.neg_mem (hI 1)
   have hδ := key q' fun j => q'.mul_mem_right _ (hxy j)
   have hcqImpl : c ∉ q' := fun hcqImpl => by
-    obtain ⟨D, hD⟩ := tangentImpl (b := b) (k := B' ⧸ q') fun j => Ideal.Quotient.eq_zero_iff_mem.mpr (hxy j)
+    obtain ⟨D, hD⟩ := exists_derivation_eq_one_at_node (b := b) (k := B' ⧸ q') fun j => Ideal.Quotient.eq_zero_iff_mem.mpr (hxy j)
     obtain ⟨D', hD'⟩ := algebraMapIdentity_118 B' D
     have z : ∀ a ∈ q', ∀ m : B' ⧸ q', a • m = 0 := fun a ha m => by
       rw [Algebra.smul_def, Ideal.Quotient.algebraMap_eq, Ideal.Quotient.eq_zero_iff_mem.mpr ha, zero_mul]

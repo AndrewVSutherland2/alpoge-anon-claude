@@ -10,7 +10,7 @@ public import P.GaloisPrimeEstimates.TowerConstants.LogLePrim3
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -19,8 +19,8 @@ theorem PairMemDomUpperData.SrcCompatAevalIffTgtData.localResolutionDataMatrix {
     {a : Nat.Primes → σ → ℕ → ℝ → ℝ≥0} {β : L ≃ₐ[ℚ] L} {q : σ → ℕ} [∀ α, NeZero (q α)] {B B' e e' : ℝ}
     (h : w.SrcCompatAevalIffTgtData ω S n a β q B e) (hB : B ≤ B') (he : e ≤ e') : w.SrcCompatAevalIffTgtData ω S n a β q B' e' := by
   intro X hX
-  obtain ⟨y, f, hy, rEqZero, hfe, hf⟩ := h X hX
-  exact ⟨y, f, ⟨hy.fin, hy.mean, hy.range, hy.ht.trans hB⟩, rEqZero, hfe.trans he, hf⟩
+  obtain ⟨y, f, hy, argumentInProof_438, hfe, hf⟩ := h X hX
+  exact ⟨y, f, ⟨hy.fin, hy.mean, hy.range, hy.ht.trans hB⟩, argumentInProof_438, hfe.trans he, hf⟩
 
 set_option maxHeartbeats 800000 in
 theorem logLePrim (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (hP : NeZeroAlgebraMapCondition L) :
@@ -175,4 +175,4 @@ theorem logLePrim (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (hP : Ne
   · exact add_le_add le_rfl (mul_le_mul_of_nonneg_left (hPowEqPowLePowRight_7 c₃ (by omega)) (le_trans zero_le_one hl1Impl))
   · exact div_le_div_of_nonneg_right (hPowEqPowLePowRight_7 c₃ (by omega)) hS0
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

@@ -55,9 +55,9 @@ section ComputableFactorialCondition
 variable {A : SubmoduleMaskElimMaskData} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι]
 
 theorem affineHeightEqSum (K : RealDepData A n) {σ : Type} [Fintype σ] (z : σ → ℝ) (a : σ × Fin n → ℝ≥0) :
-    K.affineHeightImpl z a = ∑ p, (a p : ℝ) * ((((p.2 : ℕ) : ℝ) + 1) * K.S.κ * z p.1) := by
+    K.depthWeightedSum z a = ∑ p, (a p : ℝ) * ((((p.2 : ℕ) : ℝ) + 1) * K.S.κ * z p.1) := by
   rw [Fintype.sum_prod_type]
-  unfold RealDepData.affineHeightImpl Ultralimits.eNNRealLeMetric
+  unfold RealDepData.depthWeightedSum Ultralimits.eNNRealLeMetric
   refine Finset.sum_congr rfl fun α _ => ?_
   rw [Finset.sum_mul]
   refine Finset.sum_congr rfl fun j _ => ?_
@@ -68,7 +68,7 @@ theorem mulLeLam_5 {K : RealDepData A n} (hK : K.LamLowDepData) {m z : ℝ} (hm0
     (hz : z ≤ 5 / 2 * (K.J / (K.Q : ℝ) ^ 12)) :
     m * K.S.κ * z ≤ K.Q * (2 / 5 * K.lam ^ 2) * (5 / 2 * (K.J / (K.Q : ℝ) ^ 12)) := by
   have hκ := K.S.hValueNonneg_3
-  have hκ' : K.S.κ ≤ 2 / 5 * K.lam ^ 2 := hK.zilberPinkHeightsIdentity.2
+  have hκ' : K.S.κ ≤ 2 / 5 * K.lam ^ 2 := hK.kappa_bounds.2
   have h1 : m * K.S.κ ≤ K.Q * (2 / 5 * K.lam ^ 2) := mul_le_mul hm hκ' hκ hK.starPos.le
   exact mul_le_mul h1 hz hz0Impl (mul_nonneg hK.starPos.le (by positivity))
 
@@ -200,7 +200,7 @@ theorem depInjective : DepConditionHeightTransferCondition_4 := by
       mul_nonneg (mul_nonneg hK.starPos.le (by positivity)) (mul_nonneg (by norm_num)
         (div_nonneg hK.valuePos_3.le (hK.powStrictBound_2 12).le))
     have inlInr : (0 : ℝ) ≤ N := Nat.cast_nonneg N
-    have h1 : (N : ℝ) * K.affineHeightImpl (logHeightLeFinrank_2 K dep τ ∘ algebraMapIdentity K dep τ) (G.wt dep s t) =
+    have h1 : (N : ℝ) * K.depthWeightedSum (logHeightLeFinrank_2 K dep τ ∘ algebraMapIdentity K dep τ) (G.wt dep s t) =
         ∑ p : matrixInProof_2 dep × Fin n, (N : ℝ) * ((G.wt dep s t p : ℝ) * ((((p.2 : ℕ) : ℝ) + 1) * K.S.κ * logHeightLeFinrank_2 K dep τ (algebraMapIdentity K dep τ p.1))) := by
       rw [affineHeightEqSum, Finset.mul_sum]
       rfl

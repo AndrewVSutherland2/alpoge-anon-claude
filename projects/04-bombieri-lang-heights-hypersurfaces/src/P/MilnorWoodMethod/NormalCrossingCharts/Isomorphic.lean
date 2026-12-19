@@ -28,10 +28,10 @@ variable (T : ValuationAlgebraMapNatTraceDualData X n)
 
 def mvPolynomialEqAdjoin : Set (Space n) := {ζ ∈ ball T.c (2 * T.r) | MvPolynomial.eval ζ T.V.Δ ≠ 0}
 
-def IsomorphicImpl_2 (φ : X → ℝ) (l : Space n → ℂ) : Prop :=
+def BoundedDiffLogNormSq (φ : X → ℝ) (l : Space n → ℂ) : Prop :=
   ∃ C, ∀ ζ ∈ T.mvPolynomialEqAdjoin, l ζ ≠ 0 ∧ |φ (T.ι ζ) - Real.log (‖l ζ‖ ^ 2)| ≤ C
 
-def CharZeroSchemeCondition (φ : X → ℝ) : Prop := ∃ l, DifferentiableOn ℂ l T.mvPolynomialEqAdjoin ∧ T.IsomorphicImpl_2 φ l
+def CharZeroSchemeCondition (φ : X → ℝ) : Prop := ∃ l, DifferentiableOn ℂ l T.mvPolynomialEqAdjoin ∧ T.BoundedDiffLogNormSq φ l
 
 def DomainCases (y : X → Space d) (a : Fin n → ℕ) : Prop := ∃ (l : Fin d) (Y : Space n → Space d) (C : ℝ),
   ContinuousOn Y (ball T.c (2 * T.r)) ∧ (∀ ζ ∈ T.mvPolynomialEqAdjoin, y (T.ι ζ) = y (T.ι ζ) l • Y ζ) ∧ ∀ ζ ∈ ball T.c (2 * T.r),
@@ -46,14 +46,14 @@ variable [TopologicalSpace X]
 def ElimCondition_2 {N : ℕ} (U : SpaceMvPolynomialIsCoveringMapOnData X n) (T : Fin N → ValuationAlgebraMapNatTraceDualData X n) : Prop := (∀ γ, (T γ).MonoMonotoneFiniteSetoidData U) ∧
   ∀ x ∈ U.Ω, (∀ γ, x ∈ (T γ).V.Ω) → ∃ γ, (T γ).V.p x ∈ ball (T γ).c (T γ).r ∧ (T γ).ι ((T γ).V.p x) = x
 
-structure UnivRelativeInequalityAtCondition {N : ℕ} (U : SpaceMvPolynomialIsCoveringMapOnData X n) (y : X → Space d) (κ : X → ℝ) (T : Fin N → ValuationAlgebraMapNatTraceDualData X n) (σ : Fin N → X → ℂ)
+structure MonomialChartAtlas {N : ℕ} (U : SpaceMvPolynomialIsCoveringMapOnData X n) (y : X → Space d) (κ : X → ℝ) (T : Fin N → ValuationAlgebraMapNatTraceDualData X n) (σ : Fin N → X → ℂ)
     (a : Fin N → Fin n → ℕ) (c : ℕ) : Prop where
   covers : ElimCondition_2 U T
   free : U.LinearIndependentCondition (κ + (c : ℝ) • U.α)
   differentiableAtGtTop : ∀ γ, U.OpensDifferentiableAtToMulData (σ γ)
-  eqnCoord : ∀ γ, (T γ).IsomorphicImpl_2 U.α (σ γ ∘ (T γ).ι)
+  eqnCoord : ∀ γ, (T γ).BoundedDiffLogNormSq U.α (σ γ ∘ (T γ).ι)
   monomial : ∀ γ, (T γ).DomainCases y (a γ)
-  canonical : ∀ γ, (T γ).IsomorphicImpl_2 κ fun ζ => (T γ).J ((T γ).ι ζ) / divNatInProof (a γ) ζ
+  canonical : ∀ γ, (T γ).BoundedDiffLogNormSq κ fun ζ => (T γ).J ((T γ).ι ζ) / divNatInProof (a γ) ζ
   rangeMemNonunits : ∀ γ, ∃ C, ∀ x ∈ (T γ).V.Ω, ‖σ γ x‖ ^ (2 * c) * (1 + detIdentity ((T γ).V.p x)) ≤ C * Real.exp (c * U.α x)
   jacobian : ∀ γ γ', ∃ C, ∀ ζ ∈ (T γ').mvPolynomialEqAdjoin, ∀ x ∈ (T γ).V.Ω, x = (T γ').ι ζ →
     ‖σ γ x‖ ^ (2 * c) * ‖(T γ').J x‖ ^ 2 ≤ C * Real.exp (c * U.α x) * ‖(T γ).J x‖ ^ 2
@@ -92,7 +92,7 @@ def TopologicalSpaceSpaceCondition_8 (P : ∀ {n d N : ℕ} {X : Type} [Topologi
     (Fin N → ValuationAlgebraMapNatTraceDualData X n) → ℕ → Prop) : Prop :=
   ∀ (n d N c : ℕ) (X : Type) [TopologicalSpace X] (U : SpaceMvPolynomialIsCoveringMapOnData X n) (y : X → Space (d + 2)) (κ : X → ℝ)
     (T : Fin N → ValuationAlgebraMapNatTraceDualData X n) (σ : Fin N → X → ℂ) (a : Fin N → Fin n → ℕ), U.IsConnectedCondition → U.ContinuousInjectiveCondition y →
-      UnivRelativeInequalityAtCondition U y κ T σ a c → P U y κ T c
+      MonomialChartAtlas U y κ T σ a c → P U y κ T c
 
 def ContinuousOnCondition_3 : Prop := TopologicalSpaceSpaceCondition_8 fun U y κ T _ => ∀ v,
   U.ContinuousOnClosedBallCondition (U.gramEqDet y κ v) ∧ ContinuousOn (U.gramEqDet y κ v) U.Ω ∧ ∀ γ, (T γ).CharZeroSchemeCondition (U.gramEqDet y κ v)

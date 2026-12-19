@@ -29,7 +29,7 @@ theorem filterPrimes_6 : ∀ᶠ p in R.filterPrimes, R.J p.1 ≤ ((p.2 : ℕ) : 
   exact (le_self_pow₀ hJImpl (by norm_num)).trans h.1
 
 theorem filterPrimesSubringMembership (hT : ∀ᶠ J in atTop, PrimesResLargeErrData d b C J (Λ J) (ζ J)) : ∀ᶠ p in R.filterPrimes,
-    SubmoduleZModSmulOnePointData (ζ (R.J p.1) p.2) (zilberPinkHeightsIdentity (R.J p.1) (Λ (R.J p.1))) (subringMembership_3 (R.J p.1) (Λ (R.J p.1))) (leCeilPrimes b (R.J p.1)) := by
+    SubmoduleZModSmulOnePointData (ζ (R.J p.1) p.2) (windowSecondMoment (R.J p.1) (Λ (R.J p.1))) (subringMembership_3 (R.J p.1) (Λ (R.J p.1))) (leCeilPrimes b (R.J p.1)) := by
   filter_upwards [powBoundInProof_316, R.tendstoFilterPrimes.eventually (filterInProof_3 hT)] with p subInProof h
   obtain ⟨𝒥, hζ, -⟩ := h.matrixNeZero
   have := sumMembership_5 (𝒥 p.2 subInProof.1 subInProof.2) (leCeilPrimes b (R.J p.1)) (valueNonneg_19 h.largeImpl)
@@ -37,8 +37,8 @@ theorem filterPrimesSubringMembership (hT : ∀ᶠ J in atTop, PrimesResLargeErr
   rwa [← (hζ p.2 subInProof.1 subInProof.2).2] at this
 
 theorem subringMembershipLePow (hT : ∀ᶠ J in atTop, PrimesResLargeErrData d b C J (Λ J) (ζ J))
-    (hκ : Tendsto (fun J => zilberPinkHeightsIdentity J (Λ J) / (leCeilPrimes b J : ℝ) ^ 2) atTop (𝓝 κ)) (c : ℝ) {ε : ℝ} (hε : 0 < ε) :
-    ∀ᶠ J in atTop, ∀ P : ℝ, J ≤ P → subringMembership J * (R.n * zilberPinkHeightsIdentity J (Λ J)) + c * ((Λ J).card + 1) ^ 2 * (leCeilPrimes b J : ℝ) ^ 2 / P ≤
+    (hκ : Tendsto (fun J => windowSecondMoment J (Λ J) / (leCeilPrimes b J : ℝ) ^ 2) atTop (𝓝 κ)) (c : ℝ) {ε : ℝ} (hε : 0 < ε) :
+    ∀ᶠ J in atTop, ∀ P : ℝ, J ≤ P → subringMembership J * (R.n * windowSecondMoment J (Λ J)) + c * ((Λ J).card + 1) ^ 2 * (leCeilPrimes b J : ℝ) ^ 2 / P ≤
       ε * (leCeilPrimes b J : ℝ) ^ 2 := by
   have small := (tendstoSubringMembership.mul (hκ.const_mul (R.n : ℝ))).add ((tendstoGtLog_17 6).const_mul |c|)
   rw [zero_mul, mul_zero, add_zero] at small
@@ -55,10 +55,10 @@ theorem subringMembershipLePow (hT : ∀ᶠ J in atTop, PrimesResLargeErrData d 
   linarith
 
 theorem filterPrimes_5 (hT : ∀ᶠ J in atTop, PrimesResLargeErrData d b C J (Λ J) (ζ J))
-    (hκ : Tendsto (fun J => zilberPinkHeightsIdentity J (Λ J) / (leCeilPrimes b J : ℝ) ^ 2) atTop (𝓝 κ))
+    (hκ : Tendsto (fun J => windowSecondMoment J (Λ J) / (leCeilPrimes b J : ℝ) ^ 2) atTop (𝓝 κ))
     {σ : Type} [Fintype σ] [DecidableEq σ] {α γ : σ} {a : σ × Fin R.n → ℝ≥0} (k : ℕ) {ε : ℝ} (hNeInProof : α ≠ γ)
     (ha : SubMembershipCondition (fun j => a (α, j)) fun j => a (γ, j)) (hε : 0 < ε) : ∀ᶠ p in R.filterPrimes,
-      ArithmeticCondition_5 (ζ (R.J p.1) p.2) (zilberPinkHeightsIdentity (R.J p.1) (Λ (R.J p.1))) α γ a k (ε * (leCeilPrimes b (R.J p.1) : ℝ) ^ 2) := by
+      ArithmeticCondition_5 (ζ (R.J p.1) p.2) (windowSecondMoment (R.J p.1) (Λ (R.J p.1))) α γ a k (ε * (leCeilPrimes b (R.J p.1) : ℝ) ^ 2) := by
   obtain ⟨c, hc⟩ := addLeCard_6 hNeInProof a ha k
   filter_upwards [powBoundInProof_316, filterPrimes_6, R.tendstoFilterPrimes.eventually (filterInProof_3 (hT.and ((subringMembershipLePow hT hκ c hε).and
     (eventually_ge_atTop ((2 * k + 8 : ℕ) : ℝ)))))] with p subInProof hP ⟨h, err, hk⟩
@@ -110,7 +110,7 @@ theorem powBoundInProof_856 {t e : ℝ} (ht : 3 ≤ t) (hb : 3 ≤ b) (he : e �
   linarith [powBoundInProof_789 ht hb, mul_le_mul_of_nonneg_right inv (pow_pos t₀ b).le]
 
 section Lift
-variable {c : ℝ} {j : Fin R.n} {z : ℕ → ℝ} {L : submoduleProjectiveVarieties} {y : ℕ → A.M.F} {supportLeLog : ℕ → Finset ℕ} {err : ℕ → Nat.Primes → ℝ}
+variable {c : ℝ} {j : Fin R.n} {z : ℕ → ℝ} {L : IntVariableSeq} {y : ℕ → A.M.F} {supportLeLog : ℕ → Finset ℕ} {err : ℕ → Nat.Primes → ℝ}
 
 theorem matrixIdentity_54 {ι β : Type*} {l : Filter ι} {p q : ι → β → Prop} (elimEtaleLam : ∀ i, ∃ x, p i x)
     (h : ∀ᶠ i in l, ∃ x, p i x ∧ q i x) : ∃ f : ι → β, (∀ i, p i (f i)) ∧ ∀ᶠ i in l, q i (f i) := by
@@ -124,12 +124,12 @@ theorem matrixIdentity_54 {ι β : Type*} {l : Filter ι} {p q : ι → β → P
 theorem existsErrPrimes (hA : d.NumberFieldAlgebraMapCondition c) (hT : ∀ᶠ J in atTop, PrimesResLargeErrData d b C J (Λ J) (ζ J)) (hz : R.FilterLogCondition z)
     (j : Fin R.n) : ∃ (y : ℕ → A.M.F) (supportLeLog : ℕ → Finset ℕ) (err : ℕ → Nat.Primes → ℝ),
       (∀ i, A.IsFiniteStepGenerated (y i) ∧ BinaryForms.IsIntegerStepWithin (y i) ⌊Real.log (R.J i) ^ (b + 5)⌋₊) ∧ ∀ᶠ i in (R.U : Filter ℕ),
-        PrimesResSubmoduleErrData d c b C (R.J i) (zilberPinkHeightsIdentity (R.J i) (Λ (R.J i))) (ζ (R.J i)) j (z i) (ResidueGeometry.submoduleInProof_60 (z i) 0) (y i) (supportLeLog i)
+        PrimesResSubmoduleErrData d c b C (R.J i) (windowSecondMoment (R.J i) (Λ (R.J i))) (ζ (R.J i)) j (z i) (ResidueGeometry.submoduleInProof_60 (z i) 0) (y i) (supportLeLog i)
           (err i) := by
   obtain ⟨c', hc', high⟩ := hz.2
   obtain ⟨f, hf⟩ := matrixIdentity_54 (l := (R.U : Filter ℕ))
     (p := fun i (x : A.M.F × Finset ℕ × (Nat.Primes → ℝ)) => A.IsFiniteStepGenerated x.1 ∧ BinaryForms.IsIntegerStepWithin x.1 ⌊Real.log (R.J i) ^ (b + 5)⌋₊)
-    (q := fun i x => PrimesResSubmoduleErrData d c b C (R.J i) (zilberPinkHeightsIdentity (R.J i) (Λ (R.J i))) (ζ (R.J i)) j (z i) (ResidueGeometry.submoduleInProof_60 (z i) 0)
+    (q := fun i x => PrimesResSubmoduleErrData d c b C (R.J i) (windowSecondMoment (R.J i) (Λ (R.J i))) (ζ (R.J i)) j (z i) (ResidueGeometry.submoduleInProof_60 (z i) 0)
       x.1 x.2.1 x.2.2) (fun _ => ⟨(0, ∅, 0), .aevalIff, BinaryForms.IsIntegerStepWithin.aevalIff.lamInProof_2 (Nat.zero_le _)⟩) (by
     filter_upwards [filterInProof_3 hT, hz.1, high, hz.valueNonneg_3, filterInProof_3 (eventually_ge_atTop 0),
       filterInProof_3 (Real.tendsto_log_atTop.eventually_ge_atTop C)] with i h low high h₀ hJImpl hC
@@ -141,10 +141,10 @@ theorem existsErrPrimes (hA : d.NumberFieldAlgebraMapCondition c) (hT : ∀ᶠ J
     exact ⟨(y, supportLeLog, err), hy⟩)
   exact ⟨fun i => (f i).1, fun i => (f i).2.1, fun i => (f i).2.2, hf⟩
 
-theorem exceptionalLeLogHeight (hc : 0 ≤ c) (hκ : Tendsto (fun J => zilberPinkHeightsIdentity J (Λ J) / (leCeilPrimes b J : ℝ) ^ 2) atTop (𝓝 κ))
-    (hz : R.FilterLogCondition z) (h : ∀ᶠ i in (R.U : Filter ℕ), PrimesResSubmoduleErrData d c b C (R.J i) (zilberPinkHeightsIdentity (R.J i) (Λ (R.J i))) (ζ (R.J i)) j
+theorem exceptionalLeLogHeight (hc : 0 ≤ c) (hκ : Tendsto (fun J => windowSecondMoment J (Λ J) / (leCeilPrimes b J : ℝ) ^ 2) atTop (𝓝 κ))
+    (hz : R.FilterLogCondition z) (h : ∀ᶠ i in (R.U : Filter ℕ), PrimesResSubmoduleErrData d c b C (R.J i) (windowSecondMoment (R.J i) (Λ (R.J i))) (ζ (R.J i)) j
       (z i) (L i) (y i) (supportLeLog i) (err i)) :
-    ∃ g : ℕ → ℝ, Tendsto g (R.U : Filter ℕ) (𝓝 ((j + 1) * κ * R.logHeightLeFinrank_2 z)) ∧ ∀ᶠ i in (R.U : Filter ℕ),
+    ∃ g : ℕ → ℝ, Tendsto g (R.U : Filter ℕ) (𝓝 ((j + 1) * κ * R.scaledUltralimit z)) ∧ ∀ᶠ i in (R.U : Filter ℕ),
       ∀ T : Finset Nat.Primes,
         d.D (y i) + ∑ P ∈ T, err i P * Real.log P ≤ g i * ((leCeilPrimes b (R.J i) : ℝ) ^ 2 * R.J i) := by
   have factor : Tendsto (fun J : ℝ => 1 + 3 / √(Real.log J)) atTop (𝓝 (1 + 0)) :=
@@ -169,9 +169,9 @@ theorem exceptionalLeLogHeight (hc : 0 ≤ c) (hκ : Tendsto (fun J => zilberPin
   field_simp
   ring
 
-theorem distIdentity_20 (hb : 3 ≤ b) (h : ∀ᶠ i in (R.U : Filter ℕ), PrimesResSubmoduleErrData d c b C (R.J i) (zilberPinkHeightsIdentity (R.J i) (Λ (R.J i)))
+theorem distIdentity_20 (hb : 3 ≤ b) (h : ∀ᶠ i in (R.U : Filter ℕ), PrimesResSubmoduleErrData d c b C (R.J i) (windowSecondMoment (R.J i) (Λ (R.J i)))
       (ζ (R.J i)) j (z i) (L i) (y i) (supportLeLog i) (err i))
-    (polynomialMvPolynomial_2 : ∀ᶠ i in (R.U : Filter ℕ), ∀ T : Finset Nat.Primes, ∑ P ∈ T, err i P * Real.log P ≤ R.J i ^ 4)
+    (argumentInProof_496 : ∀ᶠ i in (R.U : Filter ℕ), ∀ T : Finset Nat.Primes, ∑ P ∈ T, err i P * Real.log P ≤ R.J i ^ 4)
     {E : ∀ p : ℕ × Nat.Primes, Unit → MixedSampleSpace → ZMod ((p.2 : ℕ) ^ R.n)} (valuationIdentity_2 : ∀ p, IsUniformLocal fun ω α => E p α ω)
     (hat : ∀ᶠ p in R.filterPrimes, (eventProbability fun ω => ∃ α, E p α ω ≠ (L p.1 ω : ZMod _)) ≤ (R.J p.1)⁻¹ ^ 4) :
     (fun p => dist (A.reduceFiltration p.2 (y p.1)) (ζ (R.J p.1) p.2 (E p) (Pi.single ((), j) 1))) =o[R.filterPrimes]
@@ -182,7 +182,7 @@ theorem distIdentity_20 (hb : 3 ≤ b) (h : ∀ᶠ i in (R.U : Filter ℕ), Prim
   have good : ∀ᶠ p in R.filterPrimes, (p.2 : ℕ) ∉ supportLeLog p.1 :=
     R.filterPrimesIffPrime.2 ((R.tendstoIffSqueezeZeroNotMem supportLeLog _ share (h.mono fun i hi => hi.hCardLeLog)).mono fun _ hp _ => hp)
   refine fIdentity_30 (R.tendstoFilter.comp R.tendstoFilterPrimes) ?_
-  filter_upwards [good, hat, powBoundInProof_316, R.powBoundInProof_58 err (h.mono fun i hi => hi.valueNonneg_13) polynomialMvPolynomial_2,
+  filter_upwards [good, hat, powBoundInProof_316, R.powBoundInProof_58 err (h.mono fun i hi => hi.valueNonneg_13) argumentInProof_496,
     R.tendstoFilterPrimes.eventually (h.and (filterInProof_3 ((Real.tendsto_log_atTop.eventually_ge_atTop 3).and
       ((logLePow_6 (b + 5) one_pos).and (eventually_ge_atTop 8)))))]
     with p good hat subInProof small ⟨sum, ht, range, hJImpl⟩
@@ -195,16 +195,16 @@ theorem distIdentity_20 (hb : 3 ≤ b) (h : ∀ᶠ i in (R.U : Filter ℕ), Prim
     _ = 1 := by field_simp
 
 theorem exists_liftImpl (hA : d.NumberFieldAlgebraMapCondition c) (hb : 3 ≤ b) (hT : ∀ᶠ J in atTop, PrimesResLargeErrData d b C J (Λ J) (ζ J))
-    (hκ : Tendsto (fun J => zilberPinkHeightsIdentity J (Λ J) / (leCeilPrimes b J : ℝ) ^ 2) atTop (𝓝 κ)) (hz : R.FilterLogCondition z) (j : Fin R.n) :
-    ∃ (L : submoduleProjectiveVarieties) (y : ℕ → A.M.F) (E : _), R.MeasureUniformOnCondition L z ∧ IntegralIdentityLogCondition d R (fun i => leCeilPrimes b (R.J i)) y ∧
-      ultralimit R.U (fun i => d.D (y i) / ((leCeilPrimes b (R.J i) : ℝ) ^ 2 * R.J i)) ≤ (j + 1) * κ * R.logHeightLeFinrank_2 z ∧
+    (hκ : Tendsto (fun J => windowSecondMoment J (Λ J) / (leCeilPrimes b J : ℝ) ^ 2) atTop (𝓝 κ)) (hz : R.FilterLogCondition z) (j : Fin R.n) :
+    ∃ (L : IntVariableSeq) (y : ℕ → A.M.F) (E : _), R.MeasureUniformOnCondition L z ∧ IntegralIdentityLogCondition d R (fun i => leCeilPrimes b (R.J i)) y ∧
+      ultralimit R.U (fun i => d.D (y i) / ((leCeilPrimes b (R.J i) : ℝ) ^ 2 * R.J i)) ≤ (j + 1) * κ * R.scaledUltralimit z ∧
       R.FilterPrimesPrimesCondition (fun _ : Unit => L) E ∧
       (fun p => dist (A.reduceFiltration p.2 (y p.1)) (ζ (R.J p.1) p.2 (E p) (Pi.single ((), j) 1))) =o[R.filterPrimes]
         fun p => (leCeilPrimes b (R.J p.1) : ℝ) := by
   have largeImpl := filterInProof_3 (R := R) (Real.tendsto_log_atTop.eventually_ge_atTop 3)
   obtain ⟨y, supportLeLog, err, fin, sum⟩ := existsErrPrimes hA hT hz j
   obtain ⟨g, lim, bound⟩ := exceptionalLeLogHeight hA.nonneg hκ hz sum
-  set K := (j + 1) * κ * R.logHeightLeFinrank_2 z + 1
+  set K := (j + 1) * κ * R.scaledUltralimit z + 1
   have hK := lim.eventually_le_const (lt_add_one _)
   have pos : ∀ᶠ i in (R.U : Filter ℕ), 0 < (leCeilPrimes b (R.J i) : ℝ) ^ 2 * R.J i := by
     filter_upwards [largeImpl, filterInProof_3 (eventually_gt_atTop 0)] with i ht hJImpl
@@ -215,7 +215,7 @@ theorem exists_liftImpl (hA : d.NumberFieldAlgebraMapCondition c) (hb : 3 ≤ b)
   have hPowEqBy_674 : ∀ᶠ i in (R.U : Filter ℕ), |d.D (y i) / ((leCeilPrimes b (R.J i) : ℝ) ^ 2 * R.J i)| ≤ K := by
     filter_upwards [height, hK, pos] with i hi le h₀
     exact (abs_of_nonneg (div_nonneg (d.valueNonneg_4 (fin i).1) h₀.le)).trans_le (hi.trans le)
-  have polynomialMvPolynomial_2 : ∀ᶠ i in (R.U : Filter ℕ), ∀ T : Finset Nat.Primes, ∑ P ∈ T, err i P * Real.log P ≤ R.J i ^ 4 := by
+  have argumentInProof_496 : ∀ᶠ i in (R.U : Filter ℕ), ∀ T : Finset Nat.Primes, ∑ P ∈ T, err i P * Real.log P ≤ R.J i ^ 4 := by
     filter_upwards [bound, hK, pos, largeImpl, filterInProof_3 (eventually_ge_atTop K), filterInProof_3 (eventually_ge_atTop 1),
       filterInProof_3 (logLePow_6 ((b + 1) * 2) one_pos)] with i hi le h₀ ht h₁ hJImpl lam T
     rw [Real.rpow_one, pow_mul] at lam
@@ -230,7 +230,7 @@ theorem exists_liftImpl (hA : d.NumberFieldAlgebraMapCondition c) (hb : 3 ≤ b)
   obtain ⟨E, valuationIdentity_2, hat⟩ := zModLePow_3 hz
   refine ⟨fun i => ResidueGeometry.submoduleInProof_60 (z i) 0, y, E, ?_, ⟨fun i => (fin i).1, ⟨_, fun i => (fin i).2, ?_⟩, ?_, ?_⟩,
     le_of_tendsto_of_tendsto (tendstoTendstoGt R.U hPowEqBy_674) lim height, ⟨.of_forall valuationIdentity_2, ?_⟩,
-    distIdentity_20 hb sum polynomialMvPolynomial_2 valuationIdentity_2 hat⟩
+    distIdentity_20 hb sum argumentInProof_496 valuationIdentity_2 hat⟩
   · exact monoValueNonneg_4 (fun i => locInProof_9 _) hz
       (zeroGt.mono' (.of_forall fun _ => valueNonneg_27 _ _) (hz.valueNonneg_3.mono fun _ => measureNonpos))
   · refine .of_bound' ?_

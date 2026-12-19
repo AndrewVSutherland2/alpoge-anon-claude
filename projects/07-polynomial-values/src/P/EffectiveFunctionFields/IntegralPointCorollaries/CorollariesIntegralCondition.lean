@@ -97,7 +97,7 @@ def CastRingHomCoeffCondition_5 : Prop := ∀ n, 3 ≤ n → ∀ r : ℕ, ∃ N 
 
 def ArithmeticCondition_150 : Prop := CharZeroTranscendentalCondition_2 → CharZeroLinearIndependentCondition → NumberFieldIsIntegralCondition → PerfectFieldOrderConditionCondition
 def ErrMonotoneCondition_2 : Prop := UnivFilterCondition → CharZeroSquarefreeCondition_2 → CharZeroDerivationCondition_4 → MvPolynomialNumberFieldCondition → CharZeroCondition.CharZeroIntermediateFieldCondition_13 → CharZeroAbsoluteValueCondition →
-  NumberFieldCondition_10 → ∀ 𝒟 err, (∀ L, 0 ≤ L → Monotone fun C => err C L) → TowerConstantsImpl 𝒟 err → NumberFieldFinrankCondition_120 𝒟 err
+  NumberFieldCondition_10 → ∀ 𝒟 err, (∀ L, 0 ≤ L → Monotone fun C => err C L) → LogDerivHeightBound 𝒟 err → NumberFieldFinrankCondition_120 𝒟 err
 def NumberFieldFinrankCondition_218 : Prop := NumberFieldCondition_10 → NumberFieldFinrankCondition_20 → ∀ d, (NumberFieldFinrankCondition_120 {d} fun C L => C * (1 + L)) →
   ∀ (F : Type) [Field F] [NumberField F] (c : F), finrank ℚ F = d → c ≠ 0 → ∃ N : ℕ, ∀ a b : F,
     4 * a ^ 3 + 27 * b ^ 2 ≠ 0 → (goodPlaceIntegralPoints a b c).encard ≤ N
@@ -106,7 +106,7 @@ def EncardUnivCondition : Prop :=
 def UnivTowerConstantsCondition : Prop := NumberFieldCondition_10 → (NumberFieldFinrankCondition_120 Set.univ fun C L => C * (1 + L)) → NumberFieldFinrankCondition_364
 def TowerConstantsUniformCondition : Prop := NumberFieldCondition_10 → NumberFieldFinrankCondition_20 → (∀ d, NumberFieldFinrankCondition_120 {d} fun C L => L + C) → NumberFieldFinrankCondition_341
 def TowerConstantsUniformCondition_2 : Prop := UnivFilterCondition → CharZeroSquarefreeCondition_2 → CharZeroDerivationCondition_4 → MvPolynomialNumberFieldCondition → CharZeroCondition.CharZeroIntermediateFieldCondition_13 → CastRingHomCoeffCondition_4 →
-  (TowerConstantsImpl {1} fun C L => C * (1 + L)) → CastRingHomCoeffCondition_5
+  (LogDerivHeightBound {1} fun C L => C * (1 + L)) → CastRingHomCoeffCondition_5
 def UniformCondition_2 : Prop := CastRingHomCoeffCondition_5 → CastRingHomCoeffCondition_3 ∧ CastRingHomIsCoprimeCondition
 def CorollariesIntegralCondition_2 : Prop := CharZeroSquarefreeCondition_2 → PerfectFieldOrderConditionCondition → NumberFieldFinrankCondition_63 → NumberFieldFinrankCondition_328
 

@@ -173,13 +173,13 @@ theorem SpacePtsConditionCondition.DenMinpolyCondition.originPoints {m : ℕ} {C
   obtain ⟨c, origin, points⟩ := h
   have mor : ∀ P : AlgebraMapCarrier_2 A, (φ P).specInProof_2 = P.specInProof_2 ≫ f.hom.left :=
     fun P => congrArg CommaMorphism.left (hφ P)
-  refine ⟨MatrixLinearIndependentCondition.comapSubmodule c f, ?_, fun y => Iff.trans ⟨?_, ?_⟩ (points y)⟩
-  · rw [MatrixLinearIndependentCondition.comapSubmoduleIff_5 c, ← mor, map_zero]
+  refine ⟨MatrixLinearIndependentCondition.comap c f, ?_, fun y => Iff.trans ⟨?_, ?_⟩ (points y)⟩
+  · rw [MatrixLinearIndependentCondition.comapIff_5 c, ← mor, map_zero]
     exact origin
   · rintro ⟨P, hP⟩
-    exact ⟨φ P, mor P ▸ (MatrixLinearIndependentCondition.comapSubmoduleIff_5 c f _ y).1 hP⟩
+    exact ⟨φ P, mor P ▸ (MatrixLinearIndependentCondition.comapIff_5 c f _ y).1 hP⟩
   · rintro ⟨P, hP⟩
-    refine ⟨Additive.ofMul (P.overSpec_3 ≫ f.inv), (MatrixLinearIndependentCondition.comapSubmoduleIff_5 c f _ y).2 ?_⟩
+    refine ⟨Additive.ofMul (P.overSpec_3 ≫ f.inv), (MatrixLinearIndependentCondition.comapIff_5 c f _ y).2 ?_⟩
     have : P.specInProof_2 = ((P.overSpec_3 ≫ f.inv) ≫ f.hom).left := by
       rw [Category.assoc, f.inv_hom_id, Category.comp_id]
       rfl

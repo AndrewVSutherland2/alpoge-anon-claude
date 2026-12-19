@@ -2,14 +2,14 @@ import Mathlib
 import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.ArtinReciprocity.HasSumGtIdeal
 import P.ClassFieldTheory.ArtinReciprocity.PrimeIdealZetaSumBound
-import P.ClassFieldTheory.ArtinReciprocity.IsDedekindDomainStrictBound
+import P.ClassFieldTheory.ArtinReciprocity.PrimeIdealZetaSumNonPrimeNormLe
 import P.ClassFieldTheory.IdealLSeries.LSeriesLeFinrank
 import P.ClassFieldTheory.IdealLSeries.HeightOneSpectrumIdeal
 import P.ClassFieldTheory.IdealLSeries.MvPolynomial
 import P.ClassFieldTheory.IdealLSeries.LogBound
 import P.ClassFieldTheory.IdealLSeries.AckMembershipIdentity
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -17,7 +17,7 @@ namespace SepUnivSummableNatRpowInvTheory
 
 open NumberField NumberField.InfinitePlace Filter Topology
 
-open IsDedekindDomain InfinitePlaceIsDedekindDomainTheory
+open IsDedekindDomain DedekindZetaLogDeriv
 
 private noncomputable def iocIdeal {K : Type*} [Field K] [NumberField K] (n : ℕ)
     (v : HeightOneSpectrum (𝓞 K)) : ℝ :=
@@ -115,7 +115,7 @@ theorem univStrictBound_3 (M : Type*) [Field M] [NumberField M] :
     · simp only [hb, Complex.ofReal_div, Complex.ofReal_cpow (Nat.cast_nonneg (α := ℝ) n),
         Complex.ofReal_natCast]
   have hz : dedekindZeta M s = ((Real.exp (∑' n, b n) : ℝ) : ℂ) := by
-    rw [InfinitePlaceIsDedekindDomainTheory.dedekindZetaEqExp (by simpa using hs), hE, Complex.ofReal_exp]
+    rw [DedekindZetaLogDeriv.dedekindZetaEqExp (by simpa using hs), hE, Complex.ofReal_exp]
   rw [hz, Complex.ofReal_re, Real.log_exp]
   have hb0Impl : ∀ n, 0 ≤ b n := fun n =>
     div_nonneg (div_nonneg (valueNonneg_96 n) (Real.log_natCast_nonneg n))
@@ -151,17 +151,17 @@ theorem univStrictBound_3 (M : Type*) [Field M] [NumberField M] :
       linarith
   · have hn1 : n ≠ 1 := by omega
     simp only [hn1, ↓reduceIte, add_zero, hb]
-    have differentiableOnEqExp : 0 < Real.log n := Real.log_pos (by exact_mod_cast hn)
+    have argumentInProof_397 : 0 < Real.log n := Real.log_pos (by exact_mod_cast hn)
     have hkeyImpl := logBound_571 (K := M) n
     unfold heightOneSpectrumIdeal at hkeyImpl
     have hns : 0 < (n : ℝ) ^ s := Real.rpow_pos_of_pos (by positivity) s
     rw [Real.rpow_neg (Nat.cast_nonneg n), ← div_eq_mul_inv]
     refine div_le_div_of_nonneg_right ?_ hns.le
-    rw [le_div_iff₀ differentiableOnEqExp]
+    rw [le_div_iff₀ argumentInProof_397]
     exact hkeyImpl
 
 end SepUnivSummableNatRpowInvTheory
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

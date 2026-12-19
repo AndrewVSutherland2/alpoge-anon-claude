@@ -5,7 +5,7 @@ set_option autoImplicit false
 noncomputable section
 namespace PureShimura.MonodromyBounds.Ab
 open PureShimuraBounds.H PureShimuraBounds.H.G
-open PureShimuraBounds.K (Sc mulIdentity subgroupEquivEval)
+open PureShimuraBounds.K (Sc mulIdentity le_seq_of_le)
 variable {s : Sc} {D : Dt} {c c₁ c₂ i j : ℕ}
 open Matrix Complex PureShimura.L PureShimura.Dt PureShimura.H Metric
 open PureShimura.MonodromyFramework (MatrixMvPolynomialMatrixZeroLocus submoduleInProof_9)
@@ -23,13 +23,13 @@ theorem expPos (c₀ n K : ℕ) [mulIdentity s c₀ 0] [mulIdentity s n 1] [mulI
   obtain ⟨m, _, hm⟩ := matrixGtPow_2 s (c₀ * (n + 4)) ((K + c₀) * (n + 4) + n + 6)
   obtain ⟨p, hp⟩ : ∃ p, p = (m + 1) * c₀ + K := ⟨_, rfl⟩
   obtain ⟨d, hd⟩ : ∃ d, d = (p + 1) * n + p * 4 := ⟨_, rfl⟩
-  have zilberPinkConjectureEqToL : (d + 6 : ℝ) ≤ 2 ^ m := by
+  have argumentInProof_167 : (d + 6 : ℝ) ≤ 2 ^ m := by
     have : d + 6 ≤ 2 ^ m := le_trans (le_of_eq (by rw [hd, hp]; ring)) hm
     exact_mod_cast this
-  have : mulIdentity s p 55 := ⟨hp ▸ subgroupEquivEval s _ _⟩
-  have : mulIdentity s d 60 := ⟨hd ▸ subgroupEquivEval s _ _⟩
+  have : mulIdentity s p 55 := ⟨hp ▸ le_seq_of_le s _ _⟩
+  have : mulIdentity s d 60 := ⟨hd ▸ le_seq_of_le s _ _⟩
   obtain ⟨c, _, hc⟩ := existsIsUnitFactorial_2 s ((d + 6) ^ c₀) ((d + 6) ^ c₀) c₀
-  refine ⟨p, c, ⟨subgroupEquivEval s _ _⟩, by omega, fun Y R hY hR => ?_⟩
+  refine ⟨p, c, ⟨le_seq_of_le s _ _⟩, by omega, fun Y R hY hR => ?_⟩
   have e0 := Real.add_one_le_exp Y
   have e1 : 1 ≤ R * Real.exp Y := (by rw [← Real.exp_add, neg_add_cancel, Real.exp_zero] : Real.exp (-Y) * Real.exp Y = 1).ge.trans
     (mul_le_mul_of_nonneg_right hR (Real.exp_pos Y).le)
@@ -60,16 +60,16 @@ theorem expPos (c₀ n K : ℕ) [mulIdentity s c₀ 0] [mulIdentity s n 1] [mulI
     linarith
   · rw [hp, pow_add E, pow_mul E, pow_succ E m]
     exact mul_le_mul_of_nonneg_right (a.trans (pow_le_pow_left₀ (by positivity) (mul_le_mul
-      (zilberPinkConjectureEqToL.trans (pow_le_pow_left₀ zero_le_two (by linarith) m)) (by linarith) (by linarith) (by positivity)) _)) (by positivity)
+      (argumentInProof_167.trans (pow_le_pow_left₀ zero_le_two (by linarith) m)) (by linarith) (by linarith) (by positivity)) _)) (by positivity)
 theorem propGramCardMap (addBound_3 : F.LieSubmoduleCondition) (algebraMapIdentity_3 : SiegelModularVarieties.GaloisOrbitLemmas.DifferentiableOnBallCondition_2) {c₀ subalgebraMatrixOfReal cH countablePolynomial cF : ℕ} [mulIdentity s D.n 0] [mulIdentity s c₀ 0] [mulIdentity s subalgebraMatrixOfReal 15] [mulIdentity s cH 0] [mulIdentity s countablePolynomial 15] [mulIdentity s cF 25]
     [mulIdentity s c₂ 25] (hE : subgroupSubalgebra_4 D subalgebraMatrixOfReal) (hH : subgroupSubalgebraSubmonoid D cH) (hP : mulIdentity_169 D countablePolynomial) (hF : mulIdentityMatrix D cF) (h₂ : mulIdentityMatrix_2 D c₂) : matrixInProof_7 s 70 (submonoidSubgroupSubalgebra D c₀) := by
   obtain ⟨K, hK⟩ : ∃ K, K = (cH + 1) * (2 * c₂ + 2) := ⟨_, rfl⟩
-  have : mulIdentity s (K * (subalgebraMatrixOfReal + 1) * (countablePolynomial + 1) + (2 * cF + 1 + c₂)) 40 := ⟨hK ▸ subgroupEquivEval s _ _⟩
-  have : mulIdentity s (Fintype.card (Fin D.n) * Fintype.card (Fin D.n)) 1 := ⟨subgroupEquivEval s _ _⟩
+  have : mulIdentity s (K * (subalgebraMatrixOfReal + 1) * (countablePolynomial + 1) + (2 * cF + 1 + c₂)) 40 := ⟨hK ▸ le_seq_of_le s _ _⟩
+  have : mulIdentity s (Fintype.card (Fin D.n) * Fintype.card (Fin D.n)) 1 := ⟨le_seq_of_le s _ _⟩
   obtain ⟨p, c, lc, hp, hn⟩ := expPos (s := s) c₀ (Fintype.card (Fin D.n) * Fintype.card (Fin D.n)) (K * (subalgebraMatrixOfReal + 1) * (countablePolynomial + 1) + (2 * cF + 1 + c₂))
   refine ⟨c, lc, fun g R Γ 𝒯 A a Y ⟨hY, F, gen, ⟨ok, c0, hR, mem⟩, ⟨k, hk, hch⟩, evalMemMul⟩ hb => ?_⟩
   obtain ⟨J, Q, LatticeSubmoduleCondition, hjj_2, n1, n2Impl, toNNRealSubmodule, powBoundInProof_3⟩ := hn Y a.R hY hR
-  have mapDomainEqDegree : ∀ j : ℕ, (j + 1 : ℝ) ≤ (2 * c₂ + 2) * Y → (2 : ℝ) ^ ((cH + 1) * (j + 1)) ≤ Real.exp Y ^ K := fun j h => by
+  have argumentInProof_483 : ∀ j : ℕ, (j + 1 : ℝ) ≤ (2 * c₂ + 2) * Y → (2 : ℝ) ^ ((cH + 1) * (j + 1)) ≤ Real.exp Y ^ K := fun j h => by
     refine (SiegelModularVarieties.GaloisOrbitLemmas.AddValuationCondition.powLeExp_4 _).trans ?_
     rw [← Real.exp_nat_mul, Real.exp_le_exp, hK]
     push_cast
@@ -94,7 +94,7 @@ theorem propGramCardMap (addBound_3 : F.LieSubmoduleCondition) (algebraMapIdenti
     obtain ⟨o, q⟩ := (hH g R j a ok).1 b s
     have := (((hE _ (R.mem false _ (xNeZeroIsHomogeneousXNotMem ok _ cc)).1).2 _ (R.mem false _ (xNeZeroIsHomogeneousXNotMem o t ht)).1).2 _
       (q t (closedBall_subset_closedBall (by linarith [o.1]) ht) false)).2 (E ^ K) (E2.trans (E1Impl K1))
-      ((pow_le_pow_right₀ one_le_two (Nat.mul_le_mul_right _ cH.le_succ)).trans (mapDomainEqDegree j h)) (c0 ▸ hb.trans (E1Impl K1))
+      ((pow_le_pow_right₀ one_le_two (Nat.mul_le_mul_right _ cH.le_succ)).trans (argumentInProof_483 j h)) (c0 ▸ hb.trans (E1Impl K1))
     have l := Nat.mul_le_mul_left K subalgebraMatrixOfReal.le_succ
     rw [← pow_mul] at this
     exact ⟨this.1.trans (up l), fun γ m e => (this.2 γ m e).imp (xLePow · (up (l.trans p1))) (xLePow · (up (l.trans p1)))⟩
@@ -125,7 +125,7 @@ theorem propGramCardMap (addBound_3 : F.LieSubmoduleCondition) (algebraMapIdenti
   obtain ⟨Φ, hΦ⟩ := hF (spanInsert (v i))
   have k1Impl : ((c₂ * (k + 1) + 1 : ℕ) + 1 : ℝ) ≤ (2 * c₂ + 2) * Y := by push_cast; nlinarith
   have k2Impl := ((pow_le_pow_right₀ one_le_two (by nlinarith [Nat.zero_le (cH * (c₂ * (k + 1) + 1 + 1))] :
-    c₂ * (k + 1) + 1 ≤ _)).trans (mapDomainEqDegree _ k1Impl)).trans (up (p2.trans p1))
+    c₂ * (k + 1) + 1 ≤ _)).trans (argumentInProof_483 _ k1Impl)).trans (up (p2.trans p1))
   have k3 : ((2 * cF + 1 + c₂ : ℕ) : ℝ) ≤ E ^ p := le_trans (by exact_mod_cast Nat.lt_two_pow_self.le)
     ((pow_le_pow_left₀ zero_le_two E2 _).trans (up ((Nat.le_add_left _ _).trans hp)))
   refine ⟨_, τ, U, N, u1, ⟨primrecGtUnpair.1, fun a => ⟨_, primrecGtUnpair.2 a⟩⟩, wittVector, fun t ht => ⟨(F.mem t ht).1 _, u1.1.2.1, (ddImpl _).1

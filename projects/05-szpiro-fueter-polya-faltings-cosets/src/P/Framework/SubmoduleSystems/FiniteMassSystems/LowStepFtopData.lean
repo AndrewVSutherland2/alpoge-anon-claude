@@ -182,12 +182,12 @@ theorem monotoneEqRel {𝒟 : Set L} (top : ⊤ ∈ 𝒟) (bot : ⊥ ∈ 𝒟) (
   classical
   have hcard : (1 : ℝ) ≤ s.card := Nat.one_le_cast.2 (Finset.card_pos.2 ⟨_, hs⟩)
   have hε' : 0 < ε / s.card := by positivity
-  have isOpenMemTarget : ∀ a, ∃ b ∈ 𝒟, rankDistance a b ≤ ε / s.card ∧ (a = ⊤ → b = ⊤) ∧ (a = ⊥ → b = ⊥) := fun a => by
+  have argumentInProof_479 : ∀ a, ∃ b ∈ 𝒟, rankDistance a b ≤ ε / s.card ∧ (a = ⊤ → b = ⊤) ∧ (a = ⊥ → b = ⊥) := fun a => by
     by_cases h : a = ⊤ ∨ a = ⊥
     · exact ⟨a, by rcases h with rfl | rfl <;> assumption, by rw [valueEqZero_30]; exact hε'.le, id, id⟩
     · obtain ⟨b, hb, hab⟩ := dense a _ hε'
       exact ⟨b, hb, hab.le, fun e => absurd (.inl e) h, fun e => absurd (.inr e) h⟩
-  choose w hw mulIdentity_9 submoduleInProof_169 mulIdentitySubmodule using isOpenMemTarget
+  choose w hw mulIdentity_9 submoduleInProof_169 mulIdentitySubmodule using argumentInProof_479
   refine ⟨fun a => (s.filter (· ≤ a)).sup w, fun a b h => Finset.sup_mono fun c hc => ?_, ?_, ?_, fun a => ?_,
     fun a ha => ⟨?_, ?_⟩⟩
   · exact Finset.mem_filter.2 ⟨(Finset.mem_filter.1 hc).1, (Finset.mem_filter.1 hc).2.trans h⟩
@@ -212,14 +212,14 @@ theorem denseMembership {𝒟 : Set L} (top : ⊤ ∈ 𝒟) (bot : ⊥ ∈ 𝒟)
   obtain ⟨y, R, hy, hR, hxy⟩ := rangeStrictBound x (half_pos hε)
   have hpos : 0 < 16 * (R : ℝ) ^ 2 + 1 := by positivity
   have hη : 0 < (ε / 2) ^ 2 / (16 * (R : ℝ) ^ 2 + 1) := by positivity
-  obtain ⟨f, mono, ftop, isForm_5, hf, isOpenMemTarget⟩ := monotoneEqRel top bot sup dense hy.toFinset
+  obtain ⟨f, mono, ftop, isForm_5, hf, argumentInProof_479⟩ := monotoneEqRel top bot sup dense hy.toFinset
     (hy.mem_toFinset.2 ⟨-R, hR.low _ le_rfl⟩) hη
   let z : L2Filtration L := ofIsL2Filtration _ (stepGt_20 hy hR mono ftop isForm_5)
   have hz : LowStepFtopData z R := ⟨fun a ha => (congrArg f (hR.low a ha)).trans ftop,
     fun a ha => (congrArg f (hR.high a ha)).trans isForm_5⟩
   have hyz : dist y z ≤ ε / 2 := by
-    refine (distBound_35 R.coe_nonneg hR hz (fun a => (isOpenMemTarget _ (hy.mem_toFinset.2 ⟨a, rfl⟩)).1)
-      fun a => (isOpenMemTarget _ (hy.mem_toFinset.2 ⟨a, rfl⟩)).2).trans (Real.sqrt_le_iff.2 ⟨(half_pos hε).le, ?_⟩)
+    refine (distBound_35 R.coe_nonneg hR hz (fun a => (argumentInProof_479 _ (hy.mem_toFinset.2 ⟨a, rfl⟩)).1)
+      fun a => (argumentInProof_479 _ (hy.mem_toFinset.2 ⟨a, rfl⟩)).2).trans (Real.sqrt_le_iff.2 ⟨(half_pos hε).le, ?_⟩)
     rw [← mul_div_assoc, div_le_iff₀ hpos]
     nlinarith [sq_nonneg (ε / 2)]
   refine ⟨z, ?_, (hy.image f).subset (by rintro _ ⟨a, rfl⟩; exact ⟨_, ⟨a, rfl⟩, rfl⟩), fun a => hf _⟩

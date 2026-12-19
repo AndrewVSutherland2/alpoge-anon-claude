@@ -1,6 +1,6 @@
 import Mathlib
 
-namespace DeductionImpl.LSeriesContinuation.AddSubmonoidIsFormCondition
+namespace ClassFieldTheory.LSeriesContinuation.AddSubmonoidIsFormCondition
 
 open Complex MeasureTheory
 
@@ -49,4 +49,4 @@ theorem expIdentity_131 (y : ℝ) (hy : 0 < y) (b : ℂ) :
     ring_nf
     simp [Complex.I_sq]
 
-end DeductionImpl.LSeriesContinuation.AddSubmonoidIsFormCondition
+end ClassFieldTheory.LSeriesContinuation.AddSubmonoidIsFormCondition

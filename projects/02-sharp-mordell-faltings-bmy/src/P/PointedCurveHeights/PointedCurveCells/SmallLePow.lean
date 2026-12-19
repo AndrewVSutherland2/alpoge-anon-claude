@@ -1,7 +1,7 @@
 import P.PointedCurveHeights.CurvesDiscsAndForms.RingSeminormSmall
 
-namespace Arithmetic.MilnorWood.GenusImpl.PointedCurveCells.SmallIsDomainCondition.ZifyFactorialLeTheory
-open Arithmetic.MilnorWood.GenusImpl
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells.SmallIsDomainCondition.ZifyFactorialLeTheory
+open Arithmetic.MilnorWood.PointedCurveNormalForms
 
 theorem powBoundInProof_1408 (s : ℕ) : (s + 2) ^ 2 ≤ ex s :=
   Nat.pow_le_pow_right (by omega) (by omega)
@@ -71,4 +71,4 @@ theorem smallLePow_4 (g : ℕ) : small g ≤ ex^[4] g := by
     _ ≤ ex (ex^[3] g) := factorialBound_30 _
     _ = ex^[4] g := (Function.iterate_succ_apply' ex 3 g).symm
 
-end Arithmetic.MilnorWood.GenusImpl.PointedCurveCells.SmallIsDomainCondition.ZifyFactorialLeTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells.SmallIsDomainCondition.ZifyFactorialLeTheory

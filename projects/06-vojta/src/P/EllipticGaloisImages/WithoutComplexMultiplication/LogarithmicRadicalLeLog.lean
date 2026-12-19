@@ -227,9 +227,9 @@ theorem logarithmicRadicalLeLog {j : F} (hj0 : j ≠ 0) (hj1 : j ≠ 1728) {n M 
   have hIdealDistinct_2 : 1 / (M : ℝ) ≤ 1 := by
     rw [div_le_one hM']
     exact_mod_cast hM
-  have hAlgebraMapNeZero : (0 : ℝ) ≤ log 1728 := log_nonneg (by norm_num)
-  have hWithTopIdentity_3 := mul_le_mul_of_nonneg_right hIdealDistinct_2 hAlgebraMapNeZero
-  have differentiableOnEqExp : 3 * log 2 ≤ log 1728 := by
+  have argumentInProof_405 : (0 : ℝ) ≤ log 1728 := log_nonneg (by norm_num)
+  have hWithTopIdentity_3 := mul_le_mul_of_nonneg_right hIdealDistinct_2 argumentInProof_405
+  have argumentInProof_397 : 3 * log 2 ≤ log 1728 := by
     have h := log_le_log (by norm_num) (by norm_num : (2 : ℝ) ^ 3 ≤ 1728)
     rwa [log_pow] at h
   nlinarith

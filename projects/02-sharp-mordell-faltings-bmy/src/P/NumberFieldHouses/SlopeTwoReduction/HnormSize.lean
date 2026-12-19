@@ -220,7 +220,7 @@ theorem hnormSize : ArithmeticFlatCondition_12 := by
   have existsAnalyticAtMulPos : ∀ l, Y (.inl l) = Y' l := fun l => by rw [hY]; rfl
   have va : Y (.inr (.inl 0)) = a := by rw [hY]; rfl
   have sumLeIsNonarchimedean : Y (.inr (.inl 1)) = s := by rw [hY]; rfl
-  have wittVector_6 : Y (.inr (.inl 2)) = t := by rw [hY]; rfl
+  have argumentInProof_524 : Y (.inr (.inl 2)) = t := by rw [hY]; rfl
   have valuationInProof_88 : Y (.inr (.inl 3)) = M := by rw [hY]; rfl
   have hMapNeZeroIdentity_2 : Y (.inr (.inl 4)) = β := by rw [hY]; rfl
   have valuationLePow_5 : ∀ f, Y (.inr (.inr f)) = β * H.y f := fun f => by rw [hY]; rfl
@@ -274,7 +274,7 @@ theorem hnormSize : ArithmeticFlatCondition_12 := by
         obtain ⟨s', hs'⟩ := hYInProof_9
         refine ⟨by rw [hs']; exact hahnSeriesSingle_10 s', by push_cast; linarith, by push_cast; linarith⟩
       ·
-        rw [wittVector_6, etaleLam]
+        rw [argumentInProof_524, etaleLam]
         obtain ⟨t', ht'⟩ := hAevalNeDiscr
         refine ⟨by rw [ht']; exact hahnSeriesSingle_10 t', by push_cast; linarith, by push_cast; linarith⟩
       ·
@@ -309,7 +309,7 @@ theorem hnormSize : ArithmeticFlatCondition_12 := by
       ring
     ·
       simp only [mvPolynomialInProof_313, map_sub, map_mul, aeval_X]
-      simp only [valuationInProof_88, mulBoundInProof_3, sumLeIsNonarchimedean, mvPolynomialSubring, va, singleIdentity, wittVector_6, etaleLam, existsAnalyticAtMulPos, zMod_11, hInlIdentity_74, hInlEqMul_2, hw 1, one_mul]
+      simp only [valuationInProof_88, mulBoundInProof_3, sumLeIsNonarchimedean, mvPolynomialSubring, va, singleIdentity, argumentInProof_524, etaleLam, existsAnalyticAtMulPos, zMod_11, hInlIdentity_74, hInlEqMul_2, hw 1, one_mul]
       rw [powIdentity_193 _ _ (show 6 * i + i = 7 * i by ring),
         powIdentity_193 _ _ (show 6 * i + i = 7 * i by ring)]
       have hpowImpl : (q : F) ^ (7 * i) = (q : F) ^ (7 * i - h) * (q : F) ^ h := by

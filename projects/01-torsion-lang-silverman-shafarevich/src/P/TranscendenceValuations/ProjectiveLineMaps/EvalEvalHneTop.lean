@@ -107,7 +107,7 @@ theorem logHeightDistinct {L : Type} [Field L] [NumberField L] {ι κ : Type} [F
     omega
   let B : ι → (S → L) := fun i j => R i j
   let vS : S → L := fun j => v j
-  have hSiegelIdentity_9 : C.SiegelImpl.rankIdentity S vS = v := by
+  have argumentInProof_362 : C.SiegelImpl.rankIdentity S vS = v := by
     funext j
     by_cases h : j ∈ S
     · simp [C.SiegelImpl.rankIdentity, h, vS]
@@ -115,7 +115,7 @@ theorem logHeightDistinct {L : Type} [Field L] [NumberField L] {ι κ : Type} [F
         by_contra h'
         exact h ((hmemS j).mpr h')
       simp [C.SiegelImpl.rankIdentity, h, hvj]
-  have hSiegelIdentity_7 : ∀ i (u : S → L), R i ⬝ᵥ C.SiegelImpl.rankIdentity S u = B i ⬝ᵥ u :=
+  have argumentInProof_360 : ∀ i (u : S → L), R i ⬝ᵥ C.SiegelImpl.rankIdentity S u = B i ⬝ᵥ u :=
     fun i u => C.SiegelImpl.rankIdentityIdentity S u (R i)
   let hGt_43 : (S → L) → ((S → L) →ₗ[L] L) := fun c =>
     { toFun := fun u => u ⬝ᵥ c
@@ -159,7 +159,7 @@ theorem logHeightDistinct {L : Type} [Field L] [NumberField L] {ι κ : Type} [F
     · rw [single_dotProduct, one_mul] at hz
       exact hj0 hz
     · obtain ⟨i, hi⟩ := hAB k
-      rw [← hi, ← hSiegelIdentity_7, hSiegelIdentity_9, zMod_270 i]
+      rw [← hi, ← argumentInProof_360, argumentInProof_362, zMod_270 i]
   have htS : t < S.card := by
     have h1 := Submodule.finrank_lt hne_top
     rw [finrank_span_eq_card hA, Fintype.card_fin, hCardIdentity_86] at h1
@@ -172,7 +172,7 @@ theorem logHeightDistinct {L : Type} [Field L] [NumberField L] {ι κ : Type} [F
     have hYMembership : ∀ k, A k ⬝ᵥ u = 0 := fun k => by rw [← hφ]; exact congrFun hu k
     have hBuImpl : ∀ i, B i ⬝ᵥ u = 0 :=
       fun i => hEvalEval_4 u hYMembership (B i) (Submodule.subset_span ⟨i, rfl⟩)
-    have hl := hLogBound_36 (C.SiegelImpl.rankIdentity S u) (fun i => by rw [hSiegelIdentity_7]; exact hBuImpl i)
+    have hl := hLogBound_36 (C.SiegelImpl.rankIdentity S u) (fun i => by rw [argumentInProof_360]; exact hBuImpl i)
       (fun j hj => by simp [C.SiegelImpl.rankIdentity, hj])
     rw [Submodule.mem_span_singleton]
     refine ⟨C.SiegelImpl.rankIdentity S u j0Impl / v j0Impl, ?_⟩
@@ -253,7 +253,7 @@ theorem logHeightDistinct {L : Type} [Field L] [NumberField L] {ι κ : Type} [F
     have := congrFun h0 j.1
     simpa [C.SiegelImpl.rankIdentity, j.2] using this
   · intro i
-    rw [hSiegelIdentity_7]
+    rw [argumentInProof_360]
     exact hEvalEval_4 c hasCompactSupportInProof_5 (B i) (Submodule.subset_span ⟨i, rfl⟩)
   · rw [C.SiegelImpl.logHeightIdentity_33]
     have h1 : logHeight c ≤ (totalWeight L : ℝ) *
@@ -372,16 +372,16 @@ theorem boxMembership_9 (k bbImpl n : ℕ) (c : Fin 2 × (Fin (k + 1) × Fin (bb
     exact ProjectiveLineDynamics.C.boxInclusion (by omega) (by omega) this
   · exact ProjectiveLineDynamics.C.boxInclusion le_rfl (by omega) (boxMembership_6 k bbImpl _)
 
-def siegel_16 (x y : L) (k bbImpl n : ℕ) : Fin 2 × (Fin (k + 1) × Fin (bbImpl + 1)) → L := fun p =>
+def monomialValues (x y : L) (k bbImpl n : ℕ) : Fin 2 × (Fin (k + 1) × Fin (bbImpl + 1)) → L := fun p =>
   if p.1 = 0 then -(x ^ (p.2.1 : ℕ) * y ^ (p.2.2 : ℕ)) else x ^ (p.2.1 : ℕ) * y ^ (p.2.2 : ℕ) * y ^ n
 
 theorem evalEvalIdentity_4 (x y : L) (k bbImpl n : ℕ) (c : Fin 2 × (Fin (k + 1) × Fin (bbImpl + 1)) → L) :
-    siegel_16 x y k bbImpl n ⬝ᵥ c = evalEval x y (toFunMapAdd_18 k bbImpl n c) := by
+    monomialValues x y k bbImpl n ⬝ᵥ c = evalEval x y (toFunMapAdd_18 k bbImpl n c) := by
   rw [powIdentity_958, evalEval_sub, evalEval_mul, evalEval_pow, evalEval_X, evalEvalEqSum, evalEvalEqSum]
   unfold dotProduct
   rw [Fintype.sum_prod_type, Fin.sum_univ_two, Finset.sum_mul, sub_eq_neg_add,
     ← Finset.sum_neg_distrib]
-  congr 1 <;> refine Finset.sum_congr rfl (fun ijImpl _ => ?_) <;> simp [siegel_16] <;> ring
+  congr 1 <;> refine Finset.sum_congr rfl (fun ijImpl _ => ?_) <;> simp [monomialValues] <;> ring
 
 theorem prodEqPow_11 (x : L) (p i : ℕ) (hi : i ≤ p) :
     ∏ a : Fin p, (if (a : ℕ) < i then x else 1) = x ^ i := by
@@ -419,18 +419,18 @@ theorem logHeightBound_15 [NumberField L] (x y : L) (p q : ℕ) :
   simp [W, ← logHeight₁_eq_logHeight]
 
 theorem logHeightBound_79 [NumberField L] (x y : L) (k bbImpl n : ℕ) :
-    logHeight (siegel_16 x y k bbImpl n) ≤ k * logHeight₁ x + ((n + bbImpl : ℕ) : ℝ) * logHeight₁ y := by
+    logHeight (monomialValues x y k bbImpl n) ≤ k * logHeight₁ x + ((n + bbImpl : ℕ) : ℝ) * logHeight₁ y := by
   classical
   let g : Fin 2 × (Fin (k + 1) × Fin (bbImpl + 1)) → Fin (k + 1) × Fin (n + bbImpl + 1) := fun p =>
     (p.2.1, if p.1 = 0 then ⟨p.2.2, by have := p.2.2.isLt; omega⟩
       else ⟨p.2.2 + n, by have := p.2.2.isLt; omega⟩)
   let sg : Fin 2 × (Fin (k + 1) × Fin (bbImpl + 1)) → L := fun p => if p.1 = 0 then -1 else 1
-  have heq : siegel_16 x y k bbImpl n =
+  have heq : monomialValues x y k bbImpl n =
       sg * ((fun ijImpl : Fin (k + 1) × Fin (n + bbImpl + 1) => x ^ (ijImpl.1 : ℕ) * y ^ (ijImpl.2 : ℕ)) ∘ g) := by
     funext p
     by_cases h : p.1 = 0
-    · simp [siegel_16, sg, g, h]
-    · simp [siegel_16, sg, g, h, pow_add, mul_assoc]
+    · simp [monomialValues, sg, g, h]
+    · simp [monomialValues, sg, g, h, pow_add, mul_assoc]
   rw [heq]
   refine (logHeight_mul_le _ _).trans ?_
   have h1 : logHeight sg ≤ 0 := logHeightNonpos sg (fun p => by
@@ -511,7 +511,7 @@ theorem matrixLeSubmodule {L : Type} [Field L] [NumberField L] {m M : ℕ} {U : 
   obtain ⟨c0, hc0, hEvalEval_7⟩ := MvPolynomialAlgebraicNumbers hSubmoduleNeNeZero (p := k) (q := n + bbImpl) (by rw [ha]; exact hak)
     (by rw [hb]; omega) psImpl (C.SiegelImpl.boxMembership_9 k bbImpl n) hW
   let R : ZsImpl → (Fin 2 × (Fin (k + 1) × Fin (bbImpl + 1)) → L) :=
-    fun z => C.SiegelImpl.siegel_16 z.1.1 z.1.2 k bbImpl n
+    fun z => C.SiegelImpl.monomialValues z.1.1 z.1.2 k bbImpl n
   let J : ℝ := 2 * U * ((k : ℝ) + ((n + bbImpl : ℕ) : ℝ))
   have hJdef : J = 2 * U * ((k : ℝ) + ((n + bbImpl : ℕ) : ℝ)) := rfl
   have hJImpl : 0 ≤ J := by positivity
@@ -523,10 +523,10 @@ theorem matrixLeSubmodule {L : Type} [Field L] [NumberField L] {m M : ℕ} {U : 
     have hCoeffNeMapZero : (0 : ℝ) ≤ ((n + bbImpl : ℕ) : ℝ) := Nat.cast_nonneg _
     have e1 := mul_le_mul_of_nonneg_left h1 hk0Impl
     have e2 := mul_le_mul_of_nonneg_left h2 hCoeffNeMapZero
-    show logHeight (C.SiegelImpl.siegel_16 z.1.1 z.1.2 k bbImpl n) ≤ 2 * U * ((k : ℝ) + ((n + bbImpl : ℕ) : ℝ))
+    show logHeight (C.SiegelImpl.monomialValues z.1.1 z.1.2 k bbImpl n) ≤ 2 * U * ((k : ℝ) + ((n + bbImpl : ℕ) : ℝ))
     nlinarith
   obtain ⟨c, hc, hTotalDegreeLePow, hch⟩ := logHeightDistinct R J hJImpl hR ⟨c0, hc0, fun z => by
-    show C.SiegelImpl.siegel_16 z.1.1 z.1.2 k bbImpl n ⬝ᵥ c0 = 0
+    show C.SiegelImpl.monomialValues z.1.1 z.1.2 k bbImpl n ⬝ᵥ c0 = 0
     rw [C.SiegelImpl.evalEvalIdentity_4]
     exact hvan c0 hEvalEval_7 z.1 (hZImpl z.1 z.2)⟩
   have hcountImpl : m ^ 2 * (k + (n + bbImpl)) ≤ 3 * m ^ 3 * M := by
@@ -548,13 +548,13 @@ theorem matrixLeSubmodule {L : Type} [Field L] [NumberField L] {m M : ℕ} {U : 
     have h1 := hG.2
     rw [ProjectiveLineDynamics.C.mulEqAdd_16 hSubmoduleNeNeZero hr, hb] at h1
     omega
-  set colIdentityMemValuationSubring := C.SiegelImpl.starRingEndEqPadicAlgCl k bbImpl (fun ijImpl => c (1, ijImpl)) with siegel_19
-  set P0 := C.SiegelImpl.starRingEndEqPadicAlgCl k bbImpl (fun ijImpl => c (0, ijImpl)) with siegel_20
-  have hSiegelIdentity_8 : psImpl c = colIdentityMemValuationSubring * (X : L[X][X]) ^ n - P0 := C.SiegelImpl.powIdentity_958 k bbImpl n c
+  set colIdentityMemValuationSubring := C.SiegelImpl.starRingEndEqPadicAlgCl k bbImpl (fun ijImpl => c (1, ijImpl)) with argumentInProof_389
+  set P0 := C.SiegelImpl.starRingEndEqPadicAlgCl k bbImpl (fun ijImpl => c (0, ijImpl)) with argumentInProof_390
+  have argumentInProof_361 : psImpl c = colIdentityMemValuationSubring * (X : L[X][X]) ^ n - P0 := C.SiegelImpl.powIdentity_958 k bbImpl n c
   have hP1 : colIdentityMemValuationSubring ≠ 0 := by
     intro h0
     have hd0Impl : submoduleInProof ∣ P0 := by
-      have h1 : psImpl c = -P0 := by rw [hSiegelIdentity_8, h0, zero_mul, zero_sub]
+      have h1 : psImpl c = -P0 := by rw [argumentInProof_361, h0, zero_mul, zero_sub]
       rw [h1] at hdvd
       exact dvd_neg.mp hdvd
     have hz0Impl := C.SiegelImpl.cEqZero_18 (finsuppSingle_53 P0 (C.SiegelImpl.boxMembership_6 k bbImpl _) hd0Impl)
@@ -582,7 +582,7 @@ theorem matrixLeSubmodule {L : Type} [Field L] [NumberField L] {m M : ℕ} {U : 
     intro h0
     exact hEIdentity_2 ((Set.Finite.mem_toFinset hfin).mpr ⟨hz, h0⟩)
   have hEvalEval := hvan c hdvd z hz
-  rw [hSiegelIdentity_8, evalEval_sub, evalEval_mul, evalEval_pow, evalEval_X, sub_eq_zero] at hEvalEval
+  rw [argumentInProof_361, evalEval_sub, evalEval_mul, evalEval_pow, evalEval_X, sub_eq_zero] at hEvalEval
   have hynImpl : z.2 ^ n = evalEval z.1 z.2 P0 / evalEval z.1 z.2 colIdentityMemValuationSubring := by
     rw [eq_div_iff hEvalEvalDistinct, mul_comm, hEvalEval]
   have hmainImpl : (n : ℝ) * logHeight₁ z.2 ≤ (Module.finrank ℚ L : ℝ) *

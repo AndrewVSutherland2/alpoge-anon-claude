@@ -13,15 +13,15 @@ open SubgroupZModCondition (MatrixSubmoduleArithmeticAction subringInProof Eqv i
 theorem matrixSubring_36 (isAdicCompleteIdeal_2 hCoeffIdentity_6 c₀ : ℕ) : PureShimuraBounds.Y.matrixInProof_7 ((PureShimuraBounds.Y.subringInProof_5 isAdicCompleteIdeal_2).depGt ((PureShimuraBounds.Y.subringInProof_5 hCoeffIdentity_6).depGt (PureShimuraBounds.Y.subringInProof_5 c₀))) (PureShimuraBounds.Y.mvPolynomialInProof_3 1) PureShimuraBounds.Y.subringInProof_5 fun d => ∀ (X : ℝ) (r N B : ℕ), 2 ≤ X → ((B + 2 : ℕ) : ℝ) ≤ X → 0 < r → 0 < N → 0 < c₀ →
     Real.log r ≤ X ^ isAdicCompleteIdeal_2 → N ≤ (B + 2) ^ hCoeffIdentity_6 → Le X (Real.log (r * N * c₀ : ℕ)) d :=
   ⟨_, fun X r N B hX hB tendstoGtAtTop n0 c0 hr hN => ((Le.add (i := isAdicCompleteIdeal_2) ⟨hX, Real.log_natCast_nonneg r, hr⟩
-    ((Le.valuationIdentity_7 (i := 1) ⟨hX, Nat.cast_nonneg _, by rwa [pow_one]⟩ hCoeffIdentity_6).nonnegativeInProof hN)).add (Le.c hX c₀)).subringLinearMap (Real.log_natCast_nonneg _) (by
+    ((Le.valuationIdentity_7 (i := 1) ⟨hX, Nat.cast_nonneg _, by rwa [pow_one]⟩ hCoeffIdentity_6).of_natCast_le hN)).add (Le.c hX c₀)).subringLinearMap (Real.log_natCast_nonneg _) (by
       rw [Nat.cast_mul, Nat.cast_mul, Real.log_mul (by positivity) (by positivity), Real.log_mul (by positivity) (by positivity)]
       linarith [Real.log_le_self (N.cast_nonneg (α := ℝ)), Real.log_le_self (c₀.cast_nonneg (α := ℝ))])⟩
 theorem matrixSubring_30 (r₀ hCoeffIdentity_6 dvdRflMk ofNatCond_2 cS : ℕ) : PureShimuraBounds.Y.matrixInProof_7 ((PureShimuraBounds.Y.subringInProof_5 r₀).depGt ((PureShimuraBounds.Y.subringInProof_5 hCoeffIdentity_6).depGt ((PureShimuraBounds.Y.subringInProof_5 dvdRflMk).depGt ((PureShimuraBounds.Y.subringInProof_5 ofNatCond_2).depGt (PureShimuraBounds.Y.subringInProof_5 cS))))) (PureShimuraBounds.Y.mvPolynomialInProof_3 1) PureShimuraBounds.Y.subringInProof_5 fun d => ∀ (Z : ℝ) (p B N m N' : ℕ), Le Z p 1 → Le Z (B + 2 : ℕ) 1 → N ≤ (B + 2) ^ hCoeffIdentity_6 →
     m ≤ p ^ ofNatCond_2 → (N' : ℝ) ≤ (N * p + Real.log (((r₀ * N) ^ (r₀ * N * p) ^ dvdRflMk) ^ m : ℕ)) ^ cS → Le Z N' d :=
   ⟨_, fun Z p B N m N' hp hB hN hm h =>
-    have n := (hB.valuationIdentity_7 hCoeffIdentity_6).nonnegativeInProof hN
+    have n := (hB.valuationIdentity_7 hCoeffIdentity_6).of_natCast_le hN
     have a := (Le.c hp.1 r₀).dNotMemAdjoin n
-    (((n.mul hp).add (((((a.dNotMemAdjoin hp).valuationIdentity_7 dvdRflMk).dNotMemAdjoin ((hp.valuationIdentity_7 ofNatCond_2).nonnegativeInProof hm)).dNotMemAdjoin a).subringLinearMap (Real.log_natCast_nonneg _)
+    (((n.mul hp).add (((((a.dNotMemAdjoin hp).valuationIdentity_7 dvdRflMk).dNotMemAdjoin ((hp.valuationIdentity_7 ofNatCond_2).of_natCast_le hm)).dNotMemAdjoin a).subringLinearMap (Real.log_natCast_nonneg _)
       (by rw [← pow_mul]; exact logBound_111 _ _))).pow cS).subringLinearMap N'.cast_nonneg h⟩
 theorem fLePow_3 (d₀ hCoeffIdentity_6 cN countablePolynomial cH ratFunc_6 isAdicCompleteSpan continuousGtFderiv c matrixInProof_11 cBImpl : ℕ) : PureShimuraBounds.Y.matrixInProof_7 ((PureShimuraBounds.Y.subringInProof_5 d₀).depGt ((PureShimuraBounds.Y.subringInProof_5 hCoeffIdentity_6).depGt ((PureShimuraBounds.Y.subringInProof_5 cN).depGt ((PureShimuraBounds.Y.subringInProof_5 countablePolynomial).depGt ((PureShimuraBounds.Y.subringInProof_5 cH).depGt ((PureShimuraBounds.Y.subringInProof_5 ratFunc_6).depGt ((PureShimuraBounds.Y.subringInProof_5 isAdicCompleteSpan).depGt ((PureShimuraBounds.Y.subringInProof_5 continuousGtFderiv).depGt ((PureShimuraBounds.Y.subringInProof_5 c).depGt ((PureShimuraBounds.Y.subringInProof_5 matrixInProof_11).depGt (PureShimuraBounds.Y.subringInProof_5 cBImpl))))))))))) (PureShimuraBounds.Y.mvPolynomialInProof_3 1) PureShimuraBounds.Y.subringInProof_5 fun d => ∀ (Z : ℝ) (p B N N' b f : ℕ), 1 < p → Le Z p 1 → Le Z (B + 2 : ℕ) 1 →
     N ≤ (B + 2) ^ hCoeffIdentity_6 → Le Z N' d₀ → p ^ b ≤ (N' * p) ^ cN → f ≤ p ^ countablePolynomial → ∀ n, n = countablePolynomial * (b + 1) → ∀ N₀,
@@ -29,16 +29,16 @@ theorem fLePow_3 (d₀ hCoeffIdentity_6 cN countablePolynomial cH ratFunc_6 isAd
       (N₀ + 2) ^ continuousGtFderiv * p ^ c + ((N₀ + 2) ^ continuousGtFderiv + (c + 1) * (f * matrixInProof_11)) + (N * p) ^ cBImpl : ℕ) d :=
   ⟨_, fun Z p B N N' b f h1 hp hB hN h' hb hf n e N₀ e' =>
     have k := Le.c hp.1
-    have existsIsUnitFactorial_2 : Le Z (p ^ n : ℕ) _ := (((((h'.dNotMemAdjoin hp).valuationIdentity_7 cN).nonnegativeInProof hb).dNotMemAdjoin hp).valuationIdentity_7 countablePolynomial).nonnegativeInProof (by rw [e, ← pow_succ, ← pow_mul, mul_comm])
-    have p2 : Le Z (p ^ (2 * n) : ℕ) _ := (existsIsUnitFactorial_2.valuationIdentity_7 2).nonnegativeInProof (by rw [← pow_mul, mul_comm])
-    have n0 : Le Z N₀ _ := ((p2.dNotMemAdjoin h').dNotMemAdjoin p2).nonnegativeInProof e'.le
+    have existsIsUnitFactorial_2 : Le Z (p ^ n : ℕ) _ := (((((h'.dNotMemAdjoin hp).valuationIdentity_7 cN).of_natCast_le hb).dNotMemAdjoin hp).valuationIdentity_7 countablePolynomial).of_natCast_le (by rw [e, ← pow_succ, ← pow_mul, mul_comm])
+    have p2 : Le Z (p ^ (2 * n) : ℕ) _ := (existsIsUnitFactorial_2.valuationIdentity_7 2).of_natCast_le (by rw [← pow_mul, mul_comm])
+    have n0 : Le Z N₀ _ := ((p2.dNotMemAdjoin h').dNotMemAdjoin p2).of_natCast_le e'.le
     have d := (n0.sumLeMul (k 2)).valuationIdentity_7 continuousGtFderiv
-    ((((((((k ratFunc_6).dNotMemAdjoin (k countablePolynomial)).dNotMemAdjoin ((((((k 2).dNotMemAdjoin (existsIsUnitFactorial_2.nonnegativeInProof (Nat.lt_pow_self h1).le)).dNotMemAdjoin hp).sumLeMul (k 2)).valuationIdentity_7 cH).sumLeMul (k 1))).dNotMemAdjoin
-      ((existsIsUnitFactorial_2.dNotMemAdjoin hp).nonnegativeInProof (pow_succ p n).le)).valuationIdentity_7 isAdicCompleteSpan).sumLeMul n0).sumLeMul (d.dNotMemAdjoin (hp.valuationIdentity_7 c))).sumLeMul
-      (d.sumLeMul ((k (c + 1)).dNotMemAdjoin (((hp.valuationIdentity_7 countablePolynomial).nonnegativeInProof hf).dNotMemAdjoin (k matrixInProof_11))))).sumLeMul ((((hB.valuationIdentity_7 hCoeffIdentity_6).nonnegativeInProof hN).dNotMemAdjoin hp).valuationIdentity_7 cBImpl)⟩
+    ((((((((k ratFunc_6).dNotMemAdjoin (k countablePolynomial)).dNotMemAdjoin ((((((k 2).dNotMemAdjoin (existsIsUnitFactorial_2.of_natCast_le (Nat.lt_pow_self h1).le)).dNotMemAdjoin hp).sumLeMul (k 2)).valuationIdentity_7 cH).sumLeMul (k 1))).dNotMemAdjoin
+      ((existsIsUnitFactorial_2.dNotMemAdjoin hp).of_natCast_le (pow_succ p n).le)).valuationIdentity_7 isAdicCompleteSpan).sumLeMul n0).sumLeMul (d.dNotMemAdjoin (hp.valuationIdentity_7 c))).sumLeMul
+      (d.sumLeMul ((k (c + 1)).dNotMemAdjoin (((hp.valuationIdentity_7 countablePolynomial).of_natCast_le hf).dNotMemAdjoin (k matrixInProof_11))))).sumLeMul ((((hB.valuationIdentity_7 hCoeffIdentity_6).of_natCast_le hN).dNotMemAdjoin hp).valuationIdentity_7 cBImpl)⟩
 theorem envRec : TopConditionCondition_6 := by
   rintro S ⟨env, rec, root, depGtSubring, grp, red, withLpEqStar, base, rat, selPara, oneBound, tor, pass, mvPolynomialEqAeval_2, theta, -, den, ord, -, evalEqSum⟩ subgroupCondition hb addBoundSel tendstoGtCoeff small
-    isOpenMemTarget selGrpGrp valuationSubringValuation D selImpl hcAnd r₀ hr h2
+    argumentInProof_479 selGrpGrp valuationSubringValuation D selImpl hcAnd r₀ hr h2
   obtain ⟨g, c1, ζ, z1Impl, env⟩ := env D selImpl
   obtain ⟨matrixInProof_11, ζ', hR, z2Impl, rec⟩ := rec D selImpl
   obtain ⟨gam_2, hT, root⟩ := root D (3 * r₀) (by omega)
@@ -58,7 +58,7 @@ theorem envRec : TopConditionCondition_6 := by
   obtain ⟨arithmeticConstantTuple_3, -, addBoundSel⟩ := addBoundSel D _ g selImpl
   obtain ⟨hAddCommIdentity, -, tendstoGtCoeff⟩ := tendstoGtCoeff D _ g selImpl
   obtain ⟨cS, -, small⟩ := small valuationSubringValuation D _ g selImpl
-  obtain ⟨cN, -, isOpenMemTarget⟩ := isOpenMemTarget D _ g selImpl
+  obtain ⟨cN, -, argumentInProof_479⟩ := argumentInProof_479 D _ g selImpl
   obtain ⟨cBImpl, -, selGrpGrp⟩ := selGrpGrp D _ g selImpl
   obtain ⟨isAdicCompleteIdeal_2, subgroupCondition⟩ := subgroupCondition D selImpl hcAnd g z powMemAddSubmonoid
   obtain ⟨cH, hb⟩ := hb D selImpl hcAnd
@@ -66,7 +66,7 @@ theorem envRec : TopConditionCondition_6 := by
   obtain ⟨continuousGtFderiv, den⟩ := den D
   obtain ⟨c0, hc0⟩ : ∃ c0, c0 = c1 + matrixInProof_11 + ratFunc_6 + c2 + c3Impl + ofNatCond + ofNatCond_2 + dvdRflAlg + dvdRflMk + htFinrankBound + countablePolynomial + mkHu + isAdicCompleteSpan + valuePosOneNeZero + arithmeticConstantTuple_3 + hAddCommIdentity + cS + cN + cBImpl +
     cH + r₀ := ⟨_, rfl⟩
-  have := PureShimuraBounds.Y.RelativeInequalityAt.differentiableOnGtEval hc0.le
+  have := PureShimuraBounds.Y.SizeBoundAt.differentiableOnGtEval hc0.le
   obtain ⟨d1, b1Impl⟩ := matrixSubring_36 isAdicCompleteIdeal_2 hCoeffIdentity_6 c0.factorial
   obtain ⟨d2, b2Impl⟩ := matrixSubring_30 r₀ hCoeffIdentity_6 dvdRflMk ofNatCond_2 cS
   obtain ⟨d3, b3Impl⟩ := fLePow_3 d2 hCoeffIdentity_6 cN countablePolynomial cH ratFunc_6 isAdicCompleteSpan continuousGtFderiv (gam_2 * (countablePolynomial * matrixInProof_11)) matrixInProof_11 cBImpl
@@ -78,8 +78,8 @@ theorem envRec : TopConditionCondition_6 := by
   have hX2 : 2 ≤ X := le_trans (by exact_mod_cast Nat.le_add_left 2 B) hX
   have isSymmOneUnivIdentity := mulIdentity_32 gen.1.2.2 fun a h => valueEqZero_166 (gen.2.2.1 a h)
   obtain ⟨θ, N, hN, polynomialMvPolynomial⟩ := theta y gen.1.1 t B hB isSymmOneUnivIdentity
-  obtain ⟨r, k₁, existsNumberFieldFinrank, tendstoGtAtTop, aevalIdentity_14, mulMemToSubmodule, fr, comapInProof, subgroupCondition⟩ := subgroupCondition y k hη U t B ikImpl ho gen logDetGt hB
-  refine ⟨r * N * c0.factorial, k₁, existsNumberFieldFinrank, Nat.mul_pos (Nat.mul_pos tendstoGtAtTop polynomialMvPolynomial.1.1) c0.factorial_pos,
+  obtain ⟨r, k₁, argumentInProof_468, tendstoGtAtTop, aevalIdentity_14, mulMemToSubmodule, fr, comapInProof, subgroupCondition⟩ := subgroupCondition y k hη U t B ikImpl ho gen logDetGt hB
+  refine ⟨r * N * c0.factorial, k₁, argumentInProof_468, Nat.mul_pos (Nat.mul_pos tendstoGtAtTop polynomialMvPolynomial.1.1) c0.factorial_pos,
     (b1Impl X r N B hX2 hX tendstoGtAtTop polynomialMvPolynomial.1.1 c0.factorial_pos mulMemToSubmodule hN).up (by omega), fr.trans (Nat.mul_le_mul_right _ (by omega)),
     fun q a b => ((comapInProof q a b).mul_right _).mul_right _, fun p v u cp nd fkImpl mk cg coeffIffRange => ?_⟩
   haveI := Fact.mk v.hp.1
@@ -133,7 +133,7 @@ theorem envRec : TopConditionCondition_6 := by
       exact ⟨⟨u0.1, ssImpl.2 _ _ pp, u0.2.1, u0.2.2.1, ⟨trivial, cm pp.1 filterUpwardsInProof_5.1 ηθ⟩, pp.2.2⟩,
         hRatIdentity.1, ssImpl.2 _ _ filterUpwardsInProof_5, hRatIdentity.2.1, hRatIdentity.2.2.1, ⟨cm filterUpwardsInProof_5.1 pp.1 ηθ.symm, trivial⟩, filterUpwardsInProof_5.2.2⟩)
   have univPiFinset := t3Impl _ (Finset.mem_insert_self _ _)
-  have ltOfLeOfNeSubAddCancel := t3Impl _ (Finset.mem_insert_of_mem (Finset.mem_singleton_self _))
+  have argumentInProof_482 := t3Impl _ (Finset.mem_insert_of_mem (Finset.mem_singleton_self _))
   obtain ⟨B₀, hB₀⟩ := existsLinearMapMkContinuous (p := p) e.v.ν ϱ
   obtain ⟨f, h₁, Q, Z, Δ, psImpl⟩ := pass ⊤ _ b γ ϱ B₀ bs (bMemSubalgebra bs.2.2.2.2.2).2 t1 t2 hB₀
   obtain ⟨c, x, h, a1, a2⟩ := psImpl.unit
@@ -141,7 +141,7 @@ theorem envRec : TopConditionCondition_6 := by
   obtain ⟨𝔱, δ₀, d₀, mt, i0, c₀, mvPolynomialInProof, e0, -, pairIdentity, -, ta, hMvPolynomialPairIdentity⟩ := mvPolynomialEqAeval_2 Z c x h _ _ _ a1 a2 pp.1.1 pp.1.2.1
     (psImpl.fix _ _ pp univPiFinset) (hLtInProof.pow hm)
   obtain ⟨δ', i', -, e'⟩ := psImpl.isIntegralEqPow R (by omega) mt
-  obtain ⟨θ', hIcoMembership⟩ := matrixEqMul_12 (psImpl.fix _ _ filterUpwardsInProof_5 ltOfLeOfNeSubAddCancel) zzImpl (ta _ filterUpwardsInProof_5.1.1 ηθ.symm)
+  obtain ⟨θ', hIcoMembership⟩ := matrixEqMul_12 (psImpl.fix _ _ filterUpwardsInProof_5 argumentInProof_482) zzImpl (ta _ filterUpwardsInProof_5.1.1 ηθ.symm)
   obtain ⟨tg, -, submoduleInProof_36⟩ := tendstoGtCoeff γ Z.a 𝔱 Z.y δ' _ hr.out h2 (by omega) gen mk lieSubalgebraLieSpan cg coeffIffRange polynomialMvPolynomial psImpl.on.1 mt (ta γ hγ pp.2.1.symm)
     (Nat.mul_pos psImpl.frob.1 hR) i' e' ⟨_, θ', Nat.mul_pos h3 hMulEqBy_22, hIcoMembership⟩
   have n0 := (hPowIdentity_135.pow m).1
@@ -160,7 +160,7 @@ theorem envRec : TopConditionCondition_6 := by
     (psImpl.fix _ _ p1 powBoundInProof_10) g1
   obtain ⟨wn, realInProof_38, submoduleIffSubalgebra, t8⟩ := addBoundSel p e eg (by omega) U t Λ _ b γ η₁ j₁ ϱ gen ap bs p1 (submoduleInProof_36 _ p1.1.1 a₁).1 (submoduleInProof_36 _ p1.1.1 a₁).2 t1 t2 powBoundInProof_10
     (hPass ϱ t1 powBoundInProof_10).1
-  obtain ⟨hPowBound_165, B₁, t9, t10, hB₁, hB₂⟩ := isOpenMemTarget p e eg (by omega) Λ realInProof_38 j₁ u1.1 Z.E δ₁ Z.y N' submoduleIffSubalgebra (t8 _ powBoundInProof_10)
+  obtain ⟨hPowBound_165, B₁, t9, t10, hB₁, hB₂⟩ := argumentInProof_479 p e eg (by omega) Λ realInProof_38 j₁ u1.1 Z.E δ₁ Z.y N' submoduleIffSubalgebra (t8 _ powBoundInProof_10)
     (hPass realInProof_38 (leTopLeRfl submoduleIffSubalgebra) (t8 _ powBoundInProof_10)).1 (by
       rw [Matrix.rank, LinearMap.range_eq_top.2 (a1.surjectiveMvPolynomial a2.1), finrank_top, Module.finrank_fin_fun]) e2 m1.1.1
     (existsCoprime k1Impl (matrixInProof_242 zzImpl (existsSingleNormNonneg psImpl.on.1) c₁ (rightNeZeroOfMulDet k1Impl) e1 n1)) (matIdentity m1.1.2.2 i1Impl.2.2)
@@ -171,7 +171,7 @@ theorem envRec : TopConditionCondition_6 := by
   have zzImpl := (G.fderivIdentity (kMembership_2 psImpl.on.1)).1
   obtain ⟨𝔱, δ₂, d₂, mt, i2Impl, c₂, k2Impl, e0, -, -, rk, ta, -⟩ := mvPolynomialEqAeval_2 Z c x h _ _ q a1 a2 p1.1.1 p1.1.2.1
     (psImpl.fix _ _ p1 (t10 _ (t8 _ powBoundInProof_10))) g1
-  obtain ⟨θ', hSubalgebraIdentity_8, hConeEquiv⟩ := matrixEqMul_12 (psImpl.fix _ _ filterUpwardsInProof_5 (t10 _ (t8 _ ltOfLeOfNeSubAddCancel))) zzImpl (ta _ filterUpwardsInProof_5.1.1 hEMembership_2)
+  obtain ⟨θ', hSubalgebraIdentity_8, hConeEquiv⟩ := matrixEqMul_12 (psImpl.fix _ _ filterUpwardsInProof_5 (t10 _ (t8 _ argumentInProof_482))) zzImpl (ta _ filterUpwardsInProof_5.1.1 hEMembership_2)
   obtain ⟨x, hx, w, w', E', kw, lw, mv, st⟩ := ord p e eg (by omega) _ _ Y U t Λ _ b γ hPowBound_165 _ f h₁ Q Z Δ _ hY hP depGtSubring gen ap bs wn psImpl
     (hb p e.v _ (by omega))
   obtain ⟨α, β, a, b', e3Impl, e4, dα, singleIdentity, e5, powBoundInProof_12, mt', hLamEqHa, δ, g2, continuousLinearMapInProof, subgroupInProof_2, decayLog⟩ := psImpl.mulEqPow_2 R G (by omega) hR bs.2.2.2.1 mt
@@ -188,7 +188,7 @@ theorem envRec : TopConditionCondition_6 := by
     have h5 := Submodule.finrank_map_le α.mulVecLin (𝔱.map β.mulVecLin)
     rw [← Submodule.map_comp, ← mulVecLin_mul, e4, mulVecLin_one, Submodule.map_id] at h5
     exact rk.trans (Nat.add_le_add (sp.trans (Nat.sub_le_sub_right h4 1)) h5)
-  have totalDegreeIffEval := fun δ N' i => den _ x _ δ _ N' mt' i0 i n0 hEqInProof_40
+  have argumentInProof_518 := fun δ N' i => den _ x _ δ _ N' mt' i0 i n0 hEqInProof_40
   have hF := Nat.mul_pos psImpl.frob.1 hR
   obtain ⟨tg, nInProof_4, -⟩ := tendstoGtCoeff γ w'⁻¹ _ x (δ ^ (f * matrixInProof_11)) (gam_2 * (countablePolynomial * matrixInProof_11) * (f * matrixInProof_11)) hr.out h2 (by omega) gen mk lieSubalgebraLieSpan cg coeffIffRange polynomialMvPolynomial
     ((grp.1 _ (.inr ⟨3, rfl⟩)).2 _ kw).2.1 mt' (fun z h => by rw [e6, ← mulVec_mulVec, tγ z h, mulVec_mulVec, e5, one_mulVec])
@@ -203,7 +203,7 @@ theorem envRec : TopConditionCondition_6 := by
   refine ⟨_, _, x, w, _, _, δ, primeOut_2
     ⟨by omega, dvd_mul_right _ _, Nat.Coprime.mul_left ((Nat.coprime_primes Nat.prime_three e.v.hp.1).2 (by omega))
       ((Nat.coprime_primes hr.out e.v.hp.1).2 (by omega))⟩ lieSubalgebraLieSpan lw (G.fderivIdentity hγ).1 (fun q => (existsSingleNormNonneg bs.2.2.2.1 q).2) e5 powBoundInProof_12 mt' tγ i0 n0
-    (totalDegreeIffEval _ 1 i0).2.1 ⟨(totalDegreeIffEval _ 1 i0).1, hEqInProof_40⟩ (fun δ N' i => (totalDegreeIffEval δ N' i).2.2) g2 continuousLinearMapInProof hF subgroupInProof_2 decayLog
+    (argumentInProof_518 _ 1 i0).2.1 ⟨(argumentInProof_518 _ 1 i0).1, hEqInProof_40⟩ (fun δ N' i => (argumentInProof_518 δ N' i).2.2) g2 continuousLinearMapInProof hF subgroupInProof_2 decayLog
     (fun M l => ⟨(st M l).1.1, (st M l).2 _ ?_⟩) ?_ ?_ ?_, ?_,
     (b3Impl _ p B N N' B₁ f e.v.hp.1.one_lt lp linearIndependentInProof_56 hN (b2Impl _ p B N m N' lp linearIndependentInProof_56 hN hm' s1) hB₁ psImpl.frob.2.1 _ rfl _ rfl).up (by omega),
     ⟨s1', fun N g a b c d f => (cardGt N g a b c d f).trans (Nat.cast_le.2 (Nat.le_add_left _ _))⟩, s2⟩

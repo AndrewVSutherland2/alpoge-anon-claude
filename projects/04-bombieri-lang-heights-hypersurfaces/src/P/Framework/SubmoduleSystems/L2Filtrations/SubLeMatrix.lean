@@ -16,10 +16,10 @@ variable {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K}
 
 variable {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) (𝔟 : SaturatedFamily M) (c : TopIntSmulSubData M)
 
-theorem topInProof_48 (y : M.F) : IdealIndRenameBindData c.z c.z' (c.valueNonnegPolynomialLe.mapFiltration y) := (c.topInProof.sEqStep _).1 fun _ => c.topIntSub _
+theorem topInProof_48 (y : M.F) : ConePairingsCancelAt c.z c.z' (c.valueNonnegPolynomialLe.mapFiltration y) := (c.topInProof.sEqStep _).1 fun _ => c.topIntSub _
 
 theorem topBox_5 (y : M.F) : L2Filtration.PairingsCancelOnSteps c.z c.z' (c.valueNonnegPolynomialLe.mapFiltration y ⊞₂ c.z') :=
-  (c.topInProof.sEqStep _).2 (IdealIndRenameBindData.box c.topInProof (topInProof_48 c y) (matrixIdentitySmul (swap c).topInProof).symm)
+  (c.topInProof.sEqStep _).2 (ConePairingsCancelAt.box c.topInProof (topInProof_48 c y) (matrixIdentitySmul (swap c).topInProof).symm)
 
 theorem botIdentity_12 {y : M.F} {S : ℕ} (hy : IsIntegerStepWithin y S) : IsIntegerStepWithin (c.valueNonnegPolynomialLe.mapFiltration y) S :=
   ⟨fun a => congrArg (c.subInProof_27 Unit) (hy.1 a), (congrArg (c.subInProof_27 Unit) hy.2.1).trans (c.topIdentity_13 _),
@@ -103,7 +103,7 @@ private theorem subLeDist_31 (y y' : M.F) : 𝔟.isIntegralToSubring g y - 𝔟.
   have hr : 0 ≤ 𝔟.rank := addIdentityBotIdentityEq 𝔟 hg ⟨0, 0, 0, boxEqTop 0, IsIntegerStepWithin.aevalIff⟩ ▸ FiniteMassSubmoduleSystem.valueNonneg_5 _
   refine le_of_tendsto ((𝔟.tendstoGtMatrix_2 hg y).sub (𝔟.tendstoGtMatrix_2 hg y')) ?_
   filter_upwards [eventually_gt_atTop 0] with q hq
-  have e : radius (L2Filtration.ofLatticeElement (𝔟.supportMemIdeal g q)) * dist (subInProof_25 y q) (subInProof_25 y' q) = √𝔟.rank * dist y y' * q := by
+  have e : radius (L2Filtration.ofLatticeElement (𝔟.truncComap g q)) * dist (subInProof_25 y q) (subInProof_25 y' q) = √𝔟.rank * dist y y' * q := by
     refine (sq_eq_sq₀ (mul_nonneg (valueNonneg _) dist_nonneg) (by positivity)).1 ?_
     rw [mul_pow, mul_pow, mul_pow, L2Filtration.powIdentity_5, FiniteMassSubmoduleSystem.subCardEq, 𝔟.mulIdentity_17 hg, distIdentity_37, Real.sq_sqrt hr]
     ring
@@ -131,7 +131,7 @@ private theorem natAbsInlBound_3 (y : M.F) (A : ℕ) {θ : ℝ} (hθ : θ ∈ Se
 private theorem matrixEqConst (y : M.F) : conePairing (L2Filtration.ofLatticeElement (𝔟.subInProof_12 g c)) (c.valueNonnegPolynomialLe.mapFiltration y ⊞₂ c.z') =
     (SaturatedFamily.const (𝔟.subInProof_12 g c)).isIntegralToSubring g (c.valueNonnegPolynomialLe.mapFiltration y) + conePairing (L2Filtration.ofLatticeElement (𝔟.subInProof_12 g c)) c.z' := by
   rw [SaturatedFamily.constEqMatrix_2 hg]
-  exact IdealIndRenameBindData.matrixBound (swap c).topInProof (topInProof_48 c y).symm (IdealIndRenameBindData.symm (submonoidEndComapBound 𝔟 g c))
+  exact ConePairingsCancelAt.matrixBound (swap c).topInProof (topInProof_48 c y).symm (ConePairingsCancelAt.symm (submonoidEndComapBound 𝔟 g c))
 
 private theorem subLeMatrix_5 (y : M.F) (A : ℕ) :
     𝔟.isIntegralToSubring g (y.truncate A) - 𝔟.isIntegralToSubring g c.z ≤ conePairing (L2Filtration.ofLatticeElement (𝔟.subInProof_12 g c)) (c.valueNonnegPolynomialLe.mapFiltration (y.truncate A) ⊞₂ c.z') := by

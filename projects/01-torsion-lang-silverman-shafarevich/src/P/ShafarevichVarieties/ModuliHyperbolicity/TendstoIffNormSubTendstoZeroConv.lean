@@ -23,7 +23,7 @@ include hn
 omit [Fintype ι] [DecidableEq ι] in
 theorem aevalIff {u : S} {B : ℝ} (h : ‖u‖ ≤ B) (F : Finset (ι → ℕ)) : ∑ α ∈ F, ‖co u α‖ ^ 2 ≤ B ^ 2 :=
   (sum_le_hasSum F (fun _ _ => sq_nonneg _) (hn u)).trans (pow_le_pow_left₀ (norm_nonneg _) h 2)
-theorem ackMembership {c : Module.End ℂ S} {i : ι} (totalDegreeIffEval : ∀ u α, co (c u) α = ((Real.sqrt ((α i : ℝ) + 1) : ℝ) : ℂ) • co u (α + Pi.single i 1)) (j : ℕ) (u : ℕ → S)
+theorem ackMembership {c : Module.End ℂ S} {i : ι} (argumentInProof_518 : ∀ u α, co (c u) α = ((Real.sqrt ((α i : ℝ) + 1) : ℝ) : ℂ) • co u (α + Pi.single i 1)) (j : ℕ) (u : ℕ → S)
     (h : ∀ l : ℕ, ∃ B, ∀ k, ‖(c ^ l) (u k)‖ ≤ B) : ∃ B, ∀ k (F : Finset (ι → ℕ)), ∑ α ∈ F, (1 + α i : ℝ) ^ j * ‖co (u k) α‖ ^ 2 ≤ B := by
   induction j generalizing u with
   | zero => exact (h 0).elim fun B b => ⟨B ^ 2, fun k F => by simpa using aevalIff hn (b k) F⟩
@@ -42,14 +42,14 @@ theorem ackMembership {c : Module.End ℂ S} {i : ι} (totalDegreeIffEval : ∀ 
     rw [sum_image fun β m β' m' q => by rw [← e β m, ← e β' m']; exact congrArg (· + _) q, mul_sum]
     refine sum_le_sum fun β m => ?_
     have q : (β i : ℝ) = (β - Pi.single i 1 : ι → ℕ) i + 1 := by exact_mod_cast (congrFun (e β m) i).symm.trans (by simp)
-    rw [totalDegreeIffEval, e β m, norm_smul, mul_pow, Complex.norm_real, Real.norm_eq_abs, sq_abs, Real.sq_sqrt (by positivity), add_comm _ (1 : ℝ), ← mul_assoc (_ ^ j), ← pow_succ, ← mul_assoc, ← mul_pow, q]
+    rw [argumentInProof_518, e β m, norm_smul, mul_pow, Complex.norm_real, Real.norm_eq_abs, sq_abs, Real.sq_sqrt (by positivity), add_comm _ (1 : ℝ), ← mul_assoc (_ ^ j), ← pow_succ, ← mul_assoc, ← mul_pow, q]
     gcongr
     linarith [Nat.cast_nonneg (α := ℝ) ((β - Pi.single i 1 : ι → ℕ) i)]
-theorem rangeEqIdeal [FiniteDimensional ℂ V] {c : ι → Module.End ℂ S} (totalDegreeIffEval : ∀ i u α, co (c i u) α = ((Real.sqrt ((α i : ℝ) + 1) : ℝ) : ℂ) • co u (α + Pi.single i 1))
+theorem rangeEqIdeal [FiniteDimensional ℂ V] {c : ι → Module.End ℂ S} (argumentInProof_518 : ∀ i u α, co (c i u) α = ((Real.sqrt ((α i : ℝ) + 1) : ℝ) : ℂ) • co u (α + Pi.single i 1))
     (coeffIffRange : ∀ f : (ι → ℕ) → V, (∀ j : ℕ, Summable fun α => (1 + ∑ i, (α i : ℝ)) ^ j * ‖f α‖ ^ 2) → ∃ u, co u = f) (u : ℕ → S) {B : ℝ} (b : ∀ k, ‖u k‖ ≤ B)
     (h : ∀ i (j : ℕ), ∃ B, ∀ k, ‖(c i ^ j) (u k)‖ ≤ B) : ∃ (v : S) (σ : ℕ → ℕ), StrictMono σ ∧ Tendsto (u ∘ σ) atTop (𝓝 v) := by
   have all (j : ℕ) : ∃ C, ∀ k (F : Finset (ι → ℕ)), ∑ α ∈ F, (1 + ∑ i, (α i : ℝ)) ^ j * ‖co (u k) α‖ ^ 2 ≤ C := by
-    choose B' b' using fun i => ackMembership hn (totalDegreeIffEval i) (j + 1) u (h i)
+    choose B' b' using fun i => ackMembership hn (argumentInProof_518 i) (j + 1) u (h i)
     refine ⟨Fintype.card (Option ι) ^ j * (B ^ 2 + ∑ i, B' i), fun k F => le_trans ?_ (mul_le_mul_of_nonneg_left (add_le_add (aevalIff hn (b k) F) (sum_le_sum fun i _ => b' i k F)) (by positivity))⟩
     rw [sum_comm, ← sum_add_distrib, mul_sum]
     refine sum_le_sum fun α _ => ?_

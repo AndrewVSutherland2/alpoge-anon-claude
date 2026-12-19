@@ -41,10 +41,10 @@ variable (𝕜 : Type) [RCLike 𝕜] {E m n : Type} [NormedAddCommGroup E] [Norm
 def AnalyticOnNhdMatrixCondition (f : E → Matrix m n 𝕜) (s : Set E) : Prop := ∀ i j, AnalyticOnNhd 𝕜 (fun x => f x i j) s
 def matrixInProof_35 (f : E → Matrix m n 𝕜) (x v : E) : Matrix m n 𝕜 := of fun i j => fderiv 𝕜 (fun y => f y i j) x v
 end
-def relativeInequalityAtDet (f : ℂ → ℝ) (u : ℂ) : ℝ :=
+def laplacian (f : ℂ → ℝ) (u : ℂ) : ℝ :=
   fderiv ℝ (fun z => fderiv ℝ f z 1) u 1 + fderiv ℝ (fun z => fderiv ℝ f z I) u I
 def HsInProof : Set ℂ := {u | 0 < u.im}
-def zilberPinkHeightsIdentity (u : ℂ) : ℝ := ‖u + I‖ ^ 2 / u.im
+def halfPlaneWeight (u : ℂ) : ℝ := ‖u + I‖ ^ 2 / u.im
 
 def matrixMvPolynomial_6 {p : Type} (Hp : p → p → MvPolynomial (nonUnitalSubalgebra g × nonUnitalSubalgebra g) ℝ) (J : matrixSymplecticGroup g ℝ) : Matrix p p ℝ :=
   of fun i j => MvPolynomial.eval (fun e => J e.1 e.2) (Hp i j)
@@ -110,17 +110,17 @@ abbrev inrIdentitySubmodule (g : ℕ) (d e : Type) := (d → ℂ) × ZModTailDis
 def inrIdentity {e : Type} (γ : submoduleAddSubmonoid g) (q : ZModTailDistSigData g e) : ZModTailDistSigData g e := (submoduleInProof_13 γ q.1, q.2)
 section
 variable {m d e : Type} [Fintype m] [Fintype d] [Fintype e]
-def SubMatrixRelEqCases (U : IooCarrierCondition g m) (Q : MvPolynomialTotalDegreeCondition_2 d (m ⊕ e)) (w : d → ℂ) (q : ZModTailDistSigData g e) : Prop :=
+def IsSolutionAt (U : IooCarrierCondition g m) (Q : MvPolynomialTotalDegreeCondition_2 d (m ⊕ e)) (w : d → ℂ) (q : ZModTailDistSigData g e) : Prop :=
   MvPolynomial.eval w Q.h ≠ 0 ∧ q.1 ∈ U.Ω ∧ ∀ j, subInProof_4 (Q.P j) w (Sum.elim (U.x q.1) q.2 j) = 0
 def openPartialHomeomorphEqTarget (U : IooCarrierCondition g m) (Q : MvPolynomialTotalDegreeCondition_2 d (m ⊕ e)) : Set (inrIdentitySubmodule g d e) :=
-  {p | ∃ σ : (d → ℂ) → ZModTailDistSigData g e, AnalyticAt ℂ σ p.1 ∧ σ p.1 = p.2 ∧ ∀ᶠ w in 𝓝 p.1, SubMatrixRelEqCases U Q w (σ w)}
+  {p | ∃ σ : (d → ℂ) → ZModTailDistSigData g e, AnalyticAt ℂ σ p.1 ∧ σ p.1 = p.2 ∧ ∀ᶠ w in 𝓝 p.1, IsSolutionAt U Q w (σ w)}
 structure MvPolynomialSubgroupMemZeroLocusData (h : MvPolynomial d ℂ) (S : Set (inrIdentitySubmodule g d e)) (Γ : Subgroup (submoduleAddSubmonoid g)) : Prop where
   ne : h ≠ 0
   mem : ∀ p ∈ S, MvPolynomial.eval p.1 h ≠ 0 ∧ ∀ γ ∈ Γ, (den γ.1 (sym p.2.1)).det ≠ 0
   intermediateFieldAlgebraicNumbers : ∀ γ ∈ Γ, ∀ p ∈ S, (p.1, inrIdentity γ p.2) ∈ S
-  loc : ∀ finsuppStrictBound, MvPolynomial.eval finsuppStrictBound h ≠ 0 → ∃ r > 0, ∃ 𝓑 : Set ((d → ℂ) → ZModTailDistSigData g e), 𝓑.Finite ∧
-    (∀ σ ∈ 𝓑, AnalyticOnNhd ℂ σ (Metric.ball finsuppStrictBound r) ∧ ∀ w ∈ Metric.ball finsuppStrictBound r, (w, σ w) ∈ S) ∧
-    ∀ p ∈ S, p.1 ∈ Metric.ball finsuppStrictBound r → ∃ γ ∈ Γ, ∃ σ ∈ 𝓑, p.2 = inrIdentity γ (σ p.1)
+  loc : ∀ argumentInProof_399, MvPolynomial.eval argumentInProof_399 h ≠ 0 → ∃ r > 0, ∃ 𝓑 : Set ((d → ℂ) → ZModTailDistSigData g e), 𝓑.Finite ∧
+    (∀ σ ∈ 𝓑, AnalyticOnNhd ℂ σ (Metric.ball argumentInProof_399 r) ∧ ∀ w ∈ Metric.ball argumentInProof_399 r, (w, σ w) ∈ S) ∧
+    ∀ p ∈ S, p.1 ∈ Metric.ball argumentInProof_399 r → ∃ γ ∈ Γ, ∃ σ ∈ 𝓑, p.2 = inrIdentity γ (σ p.1)
   inj : ∀ p ∈ S, ∃ W ∈ 𝓝 p, Set.InjOn Prod.fst (S ∩ W)
 structure PderivGtCondition (S : Set (inrIdentitySubmodule g d e)) (Γ : Subgroup (submoduleAddSubmonoid g)) (g' : ℕ) where
   pr : submoduleInProof_9 g → submoduleInProof_9 g'

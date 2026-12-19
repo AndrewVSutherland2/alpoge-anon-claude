@@ -83,7 +83,7 @@ theorem matrixEqOne_22 (n : ℕ) : matrixInProof_210 (1 : Matrix (Fin 3) (Fin 3)
     mvPolynomialIdentity_25, MvPolynomial.coeff_monomial, Matrix.one_apply]
   simp only [EmbeddingLike.apply_eq_iff_eq, Subtype.ext_iff, eq_comm]
 
-theorem comapSubmoduleEqBot_10 {g : Matrix (Fin 3) (Fin 3) K} (hg : g.det ≠ 0) (n : ℕ) :
+theorem comapEqBot_10 {g : Matrix (Fin 3) (Fin 3) K} (hg : g.det ≠ 0) (n : ℕ) :
     comap (matrixInProof_210 g n) (⊥ : M.Sub (ProjectiveVarietiesCondition n)) = ⊥ := by
   refine le_antisymm (fun y hy => ?_) bot_le
   have h : arithmeticAction M.W (matrixInProof_210 g⁻¹ n) (arithmeticAction M.W (matrixInProof_210 g n) y) = y := by
@@ -115,7 +115,7 @@ theorem subEqAdd_2 {g : Matrix (Fin 3) (Fin 3) K} (hg : g.det ≠ 0) {z : M.F} {
     (hn : 2 * R ≤ n + 1) :
     rank (⊤ : M.Sub (ProjectiveVarietiesCondition n)) - rank (subInProof_63 g z R n) = (n + 1) * onePoint_11 z R - onePoint_10 z R := by
   rw [show subInProof_63 g z R n = (piSubspace fun m : ProjectiveVarietiesCondition n => z.step (R - m.1 0)).map (matrixInProof_210 g n) from rfl,
-    ComapEqTruncTheory.subInfBotEq (comapSubmoduleEqBot_10 hg n), sumIdentity_7, rank_top_eq_card_mul_mass, ← Finset.card_univ,
+    ComapEqTruncTheory.subInfBotEq (comapEqBot_10 hg n), sumIdentity_7, rank_top_eq_card_mul_mass, ← Finset.card_univ,
     ← nsmul_eq_mul, ← Finset.sum_const, ← Finset.sum_sub_distrib,
     sumEqRange_4 (fun j => M.mass - rank (z.step (R - j))) n]
   exact_mod_cast rangeEqMul hz (q := n + 1) hn

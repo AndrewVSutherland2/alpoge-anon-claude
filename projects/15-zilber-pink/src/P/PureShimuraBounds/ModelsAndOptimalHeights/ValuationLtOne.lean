@@ -11,10 +11,10 @@ theorem mulLeAck_3 (x : ℕ) : 9 * x ≤ ack 5 x := by
   have := @Nat.lt_two_pow_self x
   refine le_trans ?_ ((ack_succ_right_le_ack_succ_left 3 _).trans (ack_succ_right_le_ack_succ_left 4 x))
   rw [ack_three, add_assoc, add_assoc, pow_add]; omega
-def cardGt (b : ContainsSpecialLinearImpl R) : Sc := ⟨(ack 5)^[2], R, (ack_mono_right 5).iterate 2,
+def cardGt (b : IsLarge R) : Sc := ⟨(ack 5)^[2], R, (ack_mono_right 5).iterate 2,
   fun x b => ((starIdentity_4 1 b).le x b).trans (ack_mono_right 5 (lt_ack_right 5 x).le), b⟩
-instance {b : ContainsSpecialLinearImpl R} : mulIdentity (cardGt b) R 0 := ⟨le_rfl⟩
-theorem cardGtMvPolynomial (b : ContainsSpecialLinearImpl R) (j : ℕ) (h : j ≤ 9999 := by omega) : (cardGt b).mvPolynomialInProof_3 j ≤ A 1 R := by
+instance {b : IsLarge R} : mulIdentity (cardGt b) R 0 := ⟨le_rfl⟩
+theorem cardGtMvPolynomial (b : IsLarge R) (j : ℕ) (h : j ≤ 9999 := by omega) : (cardGt b).mvPolynomialInProof_3 j ≤ A 1 R := by
   have e : ∀ r c, ack 6 (r + c) = (ack 5)^[c] (ack 6 r) := fun r c => by
     induction c with
     | zero => rfl
@@ -23,16 +23,16 @@ theorem cardGtMvPolynomial (b : ContainsSpecialLinearImpl R) (j : ℕ) (h : j �
   obtain ⟨r, rfl⟩ : ∃ r, R = r + 2 * j := ⟨R - 2 * j, by omega⟩
   exact ((congrFun (Function.iterate_mul _ 2 j) _).ge.trans ((ack_mono_right 5).iterate _
     ((show r + 2 * j ≤ 9 * r by omega).trans ((mulLeAck_3 r).trans (ack_le_ack (by omega) le_rfl))))).trans_eq (e r _).symm
-theorem cardGt_22 [CharZero K] {T : intermediateFieldInProof K} (ρ : ∀ w, primePadicAlgCl_2.subalgebraInProof_9 (T.r w)) (c : ∀ w w', primePadicAlgCl_2.Core (T.r w) (T.r w')) (b : ContainsSpecialLinearImpl R) : FInProof T (cardGt b) :=
+theorem cardGt_22 [CharZero K] {T : intermediateFieldInProof K} (ρ : ∀ w, primePadicAlgCl_2.subalgebraInProof_9 (T.r w)) (c : ∀ w w', primePadicAlgCl_2.Core (T.r w) (T.r w')) (b : IsLarge R) : FInProof T (cardGt b) :=
   ⟨fun _ β _ _ R o p q _ _ _ _ h => have : 65536 ≤ R := o
     primePadicAlgCl_2.existsEqv_2 ρ c (by omega) p q (eqvInProof_4 h ((primePadicAlgCl_2.ackIdentity 4 _ R).trans (ack_mono_right 5
       ((show R + (7 * contDiffAtEqFderiv K β + 14) ≤ 9 * R by omega).trans (mulLeAck_3 R)))))⟩
-instance {b : ContainsSpecialLinearImpl R} : FInProof intermediateFieldInProof_2 (cardGt b) := cardGt_22 (T := intermediateFieldInProof_2) (fun _ => primePadicAlgCl_2.subalgebraEqY) (fun _ _ => primePadicAlgCl_2.coreEqY) b
-instance {b : ContainsSpecialLinearImpl R} : FInProof intermediateFieldInProof_9 (cardGt b) := cardGt_22 (T := intermediateFieldInProof_9) (fun _ => ForAllDataInProof.subalgebraGt_6) (fun _ _ => unpairPair.sMemEval) b
-instance {b : ContainsSpecialLinearImpl R} : FInProof intermediateFieldInProof_21 (cardGt b) := cardGt_22 (T := intermediateFieldInProof_21) (fun w : {O : ValuationSubring ℂ // O ≠ ⊤} => subringInProof_34.pderivGt (v := w.1.valuation))
+instance {b : IsLarge R} : FInProof intermediateFieldInProof_2 (cardGt b) := cardGt_22 (T := intermediateFieldInProof_2) (fun _ => primePadicAlgCl_2.subalgebraEqY) (fun _ _ => primePadicAlgCl_2.coreEqY) b
+instance {b : IsLarge R} : FInProof intermediateFieldInProof_9 (cardGt b) := cardGt_22 (T := intermediateFieldInProof_9) (fun _ => ForAllDataInProof.subalgebraGt_6) (fun _ _ => unpairPair.sMemEval) b
+instance {b : IsLarge R} : FInProof intermediateFieldInProof_21 (cardGt b) := cardGt_22 (T := intermediateFieldInProof_21) (fun w : {O : ValuationSubring ℂ // O ≠ ⊤} => subringInProof_34.pderivGt (v := w.1.valuation))
   (fun w w' : {O : ValuationSubring ℂ // O ≠ ⊤} => subringInProof_34.sMemEval (subringInProof_34.oneLtValuation w.2) (subringInProof_34.oneLtValuation w'.2)) b
-theorem containsSpecialLinearIntermediate (b : ContainsSpecialLinearImpl R) (n : ℕ) [h : mulIdentity (cardGt b) n j] (l : j ≤ 9999 := by first | decide | omega) : n ≤ A 1 R := h.le.trans (cardGtMvPolynomial b j l)
-theorem addSubmonoidImp (b : ContainsSpecialLinearImpl R) {T : intermediateFieldInProof K} {S : T.W → α → Prop} [h : logDet T (cardGt b) S j] (l : j ≤ 9999 := by first | decide | omega) :
+theorem containsSpecialLinearIntermediate (b : IsLarge R) (n : ℕ) [h : mulIdentity (cardGt b) n j] (l : j ≤ 9999 := by first | decide | omega) : n ≤ A 1 R := h.le.trans (cardGtMvPolynomial b j l)
+theorem addSubmonoidImp (b : IsLarge R) {T : intermediateFieldInProof K} {S : T.W → α → Prop} [h : logDet T (cardGt b) S j] (l : j ≤ 9999 := by first | decide | omega) :
     EqvAddSubmonoidCondition T (A 1 R) S := eqvAddSubmonoid h.h (cardGtMvPolynomial b j l)
 theorem polynomialNotForall {φ : α × K → K} (h : addSubmonoidInProof K R φ) {a : α} {z : K} (e : φ (a, z) = 0) (n : ∃ t, φ (a, t) ≠ 0) : SubmoduleMatrixCondition K R a z := fun _ =>
   (h ()).imp fun _ p => ⟨p.1, (p.2 _).symm.trans e, n.imp fun _ u v => u ((p.2 _).trans v)⟩
@@ -63,21 +63,21 @@ instance valuationSubringInProof.valuationLtOne_3 {f : α → σ → K} {g : α 
     valuationSubringInProof K s (fun a => eval (f a) (valuationLtOne_3 (g a))) (max (max i j) (max k l) + 9) := by
   have := h.p; have := h'.p
   have : mulIdentity s (contDiffAtEqFderiv K α) i := ⟨h.p.c⟩
-  exact valuationSubringInProof.continuousAtGt ⟨subgroupEquivEval s _ _, natDegreeNeEval_2 s _⟩ fun a => evalEqSum_3 _ _
+  exact valuationSubringInProof.continuousAtGt ⟨le_seq_of_le s _ _, natDegreeNeEval_2 s _⟩ fun a => evalEqSum_3 _ _
 theorem valuationSubringInProof.aevalEqEval {P : MvPolynomial σ K} (p : matrixInProof_9 R P) [mulIdentity s R j] [mulIdentity s (Fintype.card σ) k] (α : Type) [LstSubgroupCondition K α] (f : α → σ → K) (i : ℕ)
     [h : MvPolynomialCarrier_3 K s f i] : valuationSubringInProof K s (fun a => eval (f a) P) (max i (max j k) + 9) := by
   have : mulIdentity s (contDiffAtEqFderiv K α) i := ⟨h.p.c⟩
-  have : CsImpl K s (fun m : subringInProof_17 σ R => P.coeff (finsuppAntidiagIffDegree m)) j := ⟨fun m => subringMono (p.2 _) (subgroupEquivEval s _ _)⟩
+  have : CsImpl K s (fun m : subringInProof_17 σ R => P.coeff (finsuppAntidiagIffDegree m)) j := ⟨fun m => subringMono (p.2 _) (le_seq_of_le s _ _)⟩
   have := valuationSubringInProof.valuationLtOne_3 (s := s) (f := f) (g := fun (_ : α) (m : subringInProof_17 σ R) => P.coeff (finsuppAntidiagIffDegree m)) (j := max i j) (h' := ⟨valuationSubringInProof.const⟩)
   exact this.up.continuousAtGt fun a => by rw [subringEqP p.1]
-theorem rangeIffLeTrans (b : ContainsSpecialLinearImpl R) (n : Fintype.card σ ≤ R) {P Q : MvPolynomial σ K} (p : matrixInProof_9 R P) (q : matrixInProof_9 R Q) {x : σ → K} {z : K}
+theorem rangeIffLeTrans (b : IsLarge R) (n : Fintype.card σ ≤ R) {P Q : MvPolynomial σ K} (p : matrixInProof_9 R P) (q : matrixInProof_9 R Q) {x : σ → K} {z : K}
     (u : eval x Q ≠ 0) (e : z * eval x Q = eval x P) : SubmoduleMatrixCondition K (A 1 R) x z := by
   have : mulIdentity (cardGt b) (Fintype.card σ) 0 := ⟨n⟩
   have := valuationSubringInProof.aevalEqEval (s := cardGt b) p
   have := valuationSubringInProof.aevalEqEval (s := cardGt b) q
   exact polynomialNotForall (φ := fun a : (σ → K) × K => a.2 * eval a.1 Q - eval a.1 P) (mono (natDegreeNeEval_2 (cardGt b) 30) (cardGtMvPolynomial b 30)) (sub_eq_zero.2 e)
     ⟨z + 1, by rwa [← e, add_mul, one_mul, add_sub_cancel_left]⟩
-theorem zeroLocusGt_2 (b : ContainsSpecialLinearImpl R) (n : Fintype.card σ ≤ R) {q : Ideal (MvPolynomial σ ℂ)} (h : q = Ideal.span {f ∈ q | matrixInProof_9 R f}) :
+theorem zeroLocusGt_2 (b : IsLarge R) (n : Fintype.card σ ≤ R) {q : Ideal (MvPolynomial σ ℂ)} (h : q = Ideal.span {f ∈ q | matrixInProof_9 R f}) :
     ElimCardValuationSubringCondition (A 1 R) fun x : σ → ℂ => x ∈ zeroLocus ℂ q := by
   have : mulIdentity (cardGt b) (Fintype.card σ) 0 := ⟨n⟩
   intro _ x _ y e m

@@ -7,9 +7,9 @@ namespace Arithmetic.MilnorWood.FormsL2Norm
 
 open MeasureTheory Set Filter Topology Metric Polynomial
 open scoped LaurentSeries ENNReal ComplexOrder
-open GenusImpl PointedCurveAlgebra
+open PointedCurveNormalForms PointedCurveAlgebra
 open Hyperbolic (Space detIdentity)
-open GenusImpl PointedCurveAlgebra
+open PointedCurveNormalForms PointedCurveAlgebra
 open Hyperbolic (Space detIdentity)
 
 namespace algebraicClosureAlgebraMapMap
@@ -429,7 +429,7 @@ theorem pEqZero {F : SpaceMvPolynomialIsCoveringMapOnData Y 1} {h : Fin g → Y 
   funext i
   simpa using h1 i (Finset.mem_univ i)
 
-theorem pointsImpl {F : SpaceMvPolynomialIsCoveringMapOnData Y 1} {h : Fin g → Y → ℂ} (hb : PosDefENNRealCondition F h 1) :
+theorem exists_points_eval_injective {F : SpaceMvPolynomialIsCoveringMapOnData Y 1} {h : Fin g → Y → ℂ} (hb : PosDefENNRealCondition F h 1) :
     ∃ (k : ℕ) (z : Fin k → Y), (∀ m, z m ∈ F.Ω) ∧
       ∀ c : Fin g → ℂ, (∀ m, ∑ i, c i * h i (z m) = 0) → c = 0 := by
   classical
@@ -466,7 +466,7 @@ theorem sumIdentity_517 (l : ModelCondition) {F : SpaceMvPolynomialIsCoveringMap
   | 0, G, _, _ => ⟨fun _ => G default, fun y _ => by simp [Subsingleton.elim y default]⟩
   | N + 1, G, hG, hm => by
     classical
-    obtain ⟨k, z, hz, hzi⟩ := pointsImpl hb
+    obtain ⟨k, z, hz, hzi⟩ := exists_points_eval_injective hb
     let E : (Fin g → ℂ) →ₗ[ℂ] (Fin k → ℂ) := Matrix.mulVecLin (Matrix.of fun m i => h i (z m))
     have hVolumeBound : ∀ c m, E c m = ∑ i, c i * h i (z m) := fun c m => by
       simp [E, Matrix.mulVec, dotProduct, mul_comm]

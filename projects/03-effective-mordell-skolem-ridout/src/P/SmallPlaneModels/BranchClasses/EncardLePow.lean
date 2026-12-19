@@ -11,7 +11,7 @@ open scoped Polynomial.Bivariate
 
 namespace Arithmetic.CurveReduction
 
-variable {R : Type} [CommRing R] {ν : ProjectiveVarietiesCondition_2 R} {G : ℕ → ℕ} (hG : ValuationCondition G) {i b : ℕ} {s : BasisBranchData} {ψ φ : Type}
+variable {R : Type} [CommRing R] {ν : ProjectiveVarietiesCondition_2 R} {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b : ℕ} {s : BasisBranchData} {ψ φ : Type}
 include hG
 
 theorem NumData.SizePolyCentreClassesData.matrixLePow_33 {t : NumData (BranchCarrierCarrier s.σ.g) s.branchInProof_2 R}
@@ -37,7 +37,7 @@ theorem ModelMvPolynomialDualIsHomogeneous.SizePolyCentreClassesData.encardLePow
     (hu : u.SizePolyCentreClassesData ν (G^[i] b)) (hs : s.SizePolyCentreClassesData (G^[i] b)) (A : s.σ.Γ) {e : ℕ} (he : e ≤ G^[i] b) :
     (P.cardLeN u A e).encard ≤ (G^[i + 36] b : ℕ) := by
   have hE := CoreBranchComputableGtBranchData.SizePolyCentreClassesData.sizeLePow_8 hG hu hs A
-  have hN := ν.starRingEndEqPadicAlgCl.derivIdealSheafIterate_pow_le hG (i := i + 2) (ModelMvPolynomialDualIsHomogeneous.SizePolyCentreClassesData.sizeLePow_13 hG hP) (hG.up he (by omega))
+  have hN := ν.starRingEndEqPadicAlgCl.size_pow_le_iterate_succ hG (i := i + 2) (ModelMvPolynomialDualIsHomogeneous.SizePolyCentreClassesData.sizeLePow_13 hG hP) (hG.up he (by omega))
   have hB : Nat.card (BranchCarrier s.σ.g) ≤ G^[i + 23] b := hG.up (cardLePow_34 hG hs.model.genusImpl) (by omega)
   have hI : (⋃ k, rangeCoeff_4 (u.polynomialMvPolynomial_4 A (s.basis k) %ₘ u.kerEqIdeal A)).encard ≤ (G^[i + 24] b : ℕ) :=
     hG.encardLeCard hB fun k =>

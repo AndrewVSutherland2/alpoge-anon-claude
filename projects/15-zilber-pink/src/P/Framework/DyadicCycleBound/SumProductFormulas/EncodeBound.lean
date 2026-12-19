@@ -252,13 +252,13 @@ lemma elimGt_8 [Nonempty ι] [Fintype submoduleSubmonoidEnd] (e : submoduleSubmo
 variable [Fintype P] [Fintype W₀] {recInl : (P ⊕ W₀ → F) → submoduleInProof_3} {a : (ι → F) → F} {p : (ι → F) → P → F}
   {y : (ι → F) → W₀ → F}
 lemma submoduleGt_21 [Nonempty ι] (h : SubmoduleValCondition s recInl) (ha : CompCondition a) (hp : ∀ i, CompCondition (p · i)) (hy : ∀ i, CompCondition (y · i)) :
-    submoduleInProof_14 (10 * card W₀ + 10 * s) fun x => submoduleInProof_46 recInl (a x) (p x) (y x) := by
+    submoduleInProof_14 (10 * card W₀ + 10 * s) fun x => zeroIndicatorOrRec recInl (a x) (p x) (y x) := by
   have hl : ∀ i, CompCondition fun x => Sum.elim (p x) (y x) i := by
     rintro (i | i)
     exacts [hp i, hy i]
   exact submoduleInProof_40 (submoduleIdentity_8 ha (submoduleGt_8 hy fun _ => Comp.CompCondition.const 0) ((submoduleInProof_14.lift h).comp hl)) fun x => rfl
 lemma submoduleGt_32 [Nonempty ι] (h : SubmoduleValCondition s recInl) (ha : CompCondition a) (hp : ∀ i, CompCondition (p · i)) (hy : ∀ i, CompCondition (y · i)) :
-    submoduleInProof_14 (10 * s + 10 * (card P + card W₀)) fun x => submoduleInProof_175 recInl (a x) (p x) (y x) := by
+    submoduleInProof_14 (10 * s + 10 * (card P + card W₀)) fun x => recOrZeroIndicator recInl (a x) (p x) (y x) := by
   have hl : ∀ i, CompCondition fun x => Sum.elim (p x) (y x) i := by
     rintro (i | i)
     exacts [hp i, hy i]

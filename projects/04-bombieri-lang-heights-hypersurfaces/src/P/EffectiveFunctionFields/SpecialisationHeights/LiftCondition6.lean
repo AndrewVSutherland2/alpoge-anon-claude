@@ -10,20 +10,20 @@ open MvPolynomial Arithmetic.V.EffectiveForm TupleHeightInequality
 section
 variable {n : ℕ} {G : ℕ → ℕ}
 
-private lemma addBound_28 (hg : ValuationCondition G) (b : ℕ) : b + 2 ≤ G b :=
+private lemma addBound_28 (hg : IsGrowthFunction G) (b : ℕ) : b + 2 ≤ G b :=
   (Nat.le_self_pow (by omega) (b + 2)).trans (hg.2 b)
 
-private lemma powBoundInProof_6 (hg : ValuationCondition G) {i j b b' : ℕ} (hij : i ≤ j) (hb : b ≤ b') :
+private lemma powBoundInProof_6 (hg : IsGrowthFunction G) {i j b b' : ℕ} (hij : i ≤ j) (hb : b ≤ b') :
     G^[i] b ≤ G^[j] b' :=
   (hg.1.iterate i hb).trans (monotone_nat_of_le_succ (f := fun k => G^[k] b') (fun k => by
     simp only [Function.iterate_succ_apply']
     exact (Nat.le_add_right _ 2).trans (addBound_28 hg _)) hij)
 
-private lemma powBoundInProof_753 (hg : ValuationCondition G) {i b x : ℕ} (hx : x ≤ G^[i] b) : G x ≤ G^[i + 1] b := by
+private lemma powBoundInProof_753 (hg : IsGrowthFunction G) {i b x : ℕ} (hx : x ≤ G^[i] b) : G x ≤ G^[i + 1] b := by
   rw [Function.iterate_succ_apply']
   exact hg.1 hx
 
-private lemma addLePow_232 (hg : ValuationCondition G) {i b x y : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[i] b) :
+private lemma addLePow_232 (hg : IsGrowthFunction G) {i b x y : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[i] b) :
     x + y ≤ G^[i + 1] b ∧ x * y ≤ G^[i + 1] b ∧ x ^ y ≤ G^[i + 1] b := by
   rw [Function.iterate_succ_apply']
   set m := G^[i] b

@@ -84,10 +84,10 @@ theorem primesInProof_11 (isLtInProof_6 : MGeLogTopLeData κ ω g L m h k Y ℓ 
   obtain ⟨hm, hℓ, frameInProof_2, -, hASImpl⟩ := powBoundInProof_264 isLtInProof_6
   have hS1 : (1 : ℝ) ≤ S := le_trans (one_le_pow₀ hm) frameInProof_2
   refine ⟨fun P hP => ⟨hst P hP, fun x i μ => (hle P x i μ).trans hS1⟩, hc.trans hASImpl, fun P hP => ?_⟩
-  have differentiableOnEqExp := isLtInProof_6.hLogLePow P hP
+  have argumentInProof_397 := isLtInProof_6.hLogLePow P hP
   have hLogNonneg : 0 ≤ Real.log (P : ℕ) := Real.log_nonneg (by exact_mod_cast P.2.one_lt.le)
   push_cast
-  calc 2 * (m : ℝ) * Real.log (P : ℕ) ≤ 2 * m * m := by gcongr; exact differentiableOnEqExp.trans hℓ
+  calc 2 * (m : ℝ) * Real.log (P : ℕ) ≤ 2 * m * m := by gcongr; exact argumentInProof_397.trans hℓ
     _ ≤ (m : ℝ) ^ 3 := by
       have : (2 : ℝ) ≤ m := le_trans (by norm_num) isLtInProof_6.m_ge
       have : (0 : ℝ) ≤ m * m := by positivity
@@ -196,9 +196,9 @@ theorem disjointInProof_15 (g : TendstoFinsetSumCondition) {i j : ℕ} (hij : i 
     gcongr
   linarith
 
-theorem oneBound_54 {L : ℕ} (t : TowerConstantsImpl g L) (iA d : ℕ) (μ : ℝ) :
+theorem oneBound_54 {L : ℕ} (t : AntitoneWindowProfile g L) (iA d : ℕ) (μ : ℝ) :
     t.rangeCardBound iA d μ ≤ 1 := by
-  unfold TowerConstantsImpl.rangeCardBound
+  unfold AntitoneWindowProfile.rangeCardBound
   calc ∑ i ∈ Finset.range iA, (if d < t.cardBound_2 i then (g.tendstoGtElimDistinct i).indicator 1 μ else 0)
       ≤ ∑ i ∈ Finset.range iA, (g.tendstoGtElimDistinct i).indicator (1 : ℝ → ℝ≥0) μ :=
         Finset.sum_le_sum fun i _ => by split_ifs <;> simp
@@ -221,12 +221,12 @@ theorem oneBound_54 {L : ℕ} (t : TowerConstantsImpl g L) (iA d : ℕ) (μ : �
 theorem measurableConditionTowerConstants (hT : MGeValuePosKPosMGeData g L m (2 ^ h) k wd r iA tA) (α a : Fin (2 ^ h)) :
     MeasurableCondition (2 * m) ((towerConstants_2 hT α a α.isLt).rangeCardBound L) := by
   refine ⟨fun d => ?_, ⟨1, fun d μ => oneBound_54 _ _ _ _⟩, fun d μ => ?_, fun d hd => ?_⟩
-  · unfold TowerConstantsImpl.rangeCardBound
+  · unfold AntitoneWindowProfile.rangeCardBound
     refine Finset.measurable_sum _ (fun i _ => ?_)
     split_ifs
     · exact measurable_one.indicator (by unfold TendstoFinsetSumCondition.tendstoGtElimDistinct; exact measurableSet_Ioc)
     · exact measurable_const
-  · unfold TowerConstantsImpl.rangeCardBound
+  · unfold AntitoneWindowProfile.rangeCardBound
     refine Finset.sum_le_sum fun i _ => ?_
     by_cases h1 : d + 1 < (towerConstants_2 hT α a α.isLt).cardBound_2 i
     · have h2 : d < (towerConstants_2 hT α a α.isLt).cardBound_2 i := by omega

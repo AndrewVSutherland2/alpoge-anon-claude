@@ -6,7 +6,7 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.PostCarrier.MulNonnegPowLePowLeftTheory
+namespace ArtinLSeries.ProductFamilyEstimates.PostCarrier.MulNonnegPowLePowLeftTheory
 
 theorem exceptionalLeLogHeight {x h C E Θ S P q : ℝ} {n M : ℕ} (hx : 1 ≤ x) (hh : 0 ≤ h) (hC : 0 ≤ C) (hS0 : 0 ≤ S)
     (hS : S ≤ M * (5 * x)) (hMLeP : (M : ℝ) ≤ P) (hq0Impl : 0 ≤ q) (hq : q ≤ x ^ 2) (hE0 : 0 ≤ E)
@@ -32,4 +32,4 @@ theorem exceptionalLeLogHeight {x h C E Θ S P q : ℝ} {n M : ℕ} (hx : 1 ≤ 
   calc h * S * q + C * h * M * (E + (n : ℝ) ^ 2) = h * (S * q + C * M * (E + (n : ℝ) ^ 2)) := by ring
     _ ≤ h * Θ := mul_le_mul_of_nonneg_left key hh
 
-end ArtinLSeries.CutOutInWeightImpl.PostCarrier.MulNonnegPowLePowLeftTheory
+end ArtinLSeries.ProductFamilyEstimates.PostCarrier.MulNonnegPowLePowLeftTheory

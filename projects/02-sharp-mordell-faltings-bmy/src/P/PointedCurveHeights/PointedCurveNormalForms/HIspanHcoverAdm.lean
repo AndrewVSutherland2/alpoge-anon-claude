@@ -5,7 +5,7 @@ noncomputable section
 open scoped LaurentSeries
 open IsLocalRing HahnSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms
 
 variable {R R' R'' : Type} [CommRing R] [CommRing R'] [CommRing R''] {g : ℕ}
 
@@ -213,10 +213,10 @@ theorem hIspanHcoverAdm : ModelCondition_8 := by
     exact le_antisymm (adjoinLeGenusLe hS hOrder_9 hOrder_24.ge τ) (adjoinLeGenusLe hS hOrder_12 hOrder_24.le τ)
   obtain ⟨Φ₃, hΦ₃, hOrder_23⟩ := existsSubsemiringDepUnits hS hComapMembership.1 hVolumeBound hΦ₁ σ
   have liminfInProof := (hAlgebraMapIdentity_8 O' g E hVolumeBound).2.2.2.2.2.1 L σ
-  obtain ⟨G, hOneNeZero, hEqInProof_36, hMvPolynomialEqZero, hArtinLSeriesIdentity_6, -, hGj, encodeInProof_9, -⟩ :=
+  obtain ⟨G, hOneNeZero, hEqInProof_36, hMvPolynomialEqZero, argumentInProof_269, -, hGj, encodeInProof_9, -⟩ :=
     (hAlgebraMapIdentity_8 L g (E.map σ) liminfInProof.1).2.2.2.2.1 (Units.map (τ : K →* L) μ)⁻¹
   have inclInProof_2 : (C.map τ).subsemiringDep G 1 ((Φ₂.trans Φ₃).trans hOneNeZero) :=
-    subsemiringDepC hS (subsemiringDepC hS hΦ₂ hΦ₃ hr₁ (κ := Units.map (τ : K →* L) μ) (by simp)) hArtinLSeriesIdentity_6 rfl (by simp)
+    subsemiringDepC hS (subsemiringDepC hS hΦ₂ hΦ₃ hr₁ (κ := Units.map (τ : K →* L) μ) (by simp)) argumentInProof_269 rfl (by simp)
   have hLeMulOfOneLeRightIdentity_4 : G.SubMatrixLowRelEqCases := encodeInProof_9 (liminfInProof.2.2.1 primesInProof_23)
   obtain ⟨b', hb', -⟩ := (hSLImpl L g (C.map τ) hg hIsUnitEqCastNeZero hPowEqMulLeMul.1).2 G _ hEqInProof_36 inclInProof_2 hLeMulOfOneLeRightIdentity_4.1
   have hIsUnitIdentity_19 : IsUnit G.arithmeticEqMvPolynomial := by rw [hGj, liminfInProof.2.1]; exact hDenEqOne.map σ
@@ -305,4 +305,4 @@ theorem hIspanHcoverAdm : ModelCondition_8 := by
       exact hz
     exact Subalgebra.mem_map.2 ⟨_, hmem, Ψ.apply_symm_apply y⟩
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms

@@ -25,7 +25,7 @@ def DualNumberAevalCondition (c' : Fin (cardCardCarrier r t + 1) → Fin (cardCa
       ∑ m, aeval ξ (P m) * finiteIndexInProof m +
         ∑ j, algebraMap k R (κ j) * ((U j : DualNumber R).snd * (((U j)⁻¹ : (DualNumber R)ˣ) : DualNumber R).fst)
 
-theorem coordNeZero_3 (hT : ∀ j, T.CommGroupTopologicalSpaceOpenData j) (hLamBound_4 : Homogeneous ρ') (hC : D.CutOutInWeightImpl ρ') {L : Type} [Field L]
+theorem coordNeZero_3 (hT : ∀ j, T.CommGroupTopologicalSpaceOpenData j) (hLamBound_4 : Homogeneous ρ') (hC : D.ZeroLocusSubsetRange ρ') {L : Type} [Field L]
     [Algebra k L] {x : Fin (cardCardCarrier r t + 1) → L} (hx : ∀ i, aeval x (ρ' i) = 0) {b₀ : Fin (r + 1)}
     (hb₀ : x (coordImpl r t b₀ b₀ none) ≠ 0) {c : Fin (cardCardCarrier r t + 1)} (hc : x c ≠ 0)
     (ε : Option (Fin t × Bool)) : x (coordImpl r t (index r t c).2.1 (index r t c).2.1 ε) ≠ 0 := by
@@ -38,7 +38,7 @@ theorem coordNeZero_3 (hT : ∀ j, T.CommGroupTopologicalSpaceOpenData j) (hLamB
   rw [key, D.coordIff_4 hT u h1 kInProof] at hc' ⊢
   exact ⟨hc'.2, hc'.2⟩
 
-theorem logValueEqAeval_3 (hT : ∀ j, T.CommGroupTopologicalSpaceOpenData j) (hLamBound_4 : Homogeneous ρ') (hC : D.CutOutInWeightImpl ρ') {M : ℕ}
+theorem logValueEqAeval_3 (hT : ∀ j, T.CommGroupTopologicalSpaceOpenData j) (hLamBound_4 : Homogeneous ρ') (hC : D.ZeroLocusSubsetRange ρ') {M : ℕ}
     {c' : Fin (cardCardCarrier r t + 1) → Fin (cardCardCarrier r t + 1) → Fin (cardCardCarrier r t + 1) →
       MvPolynomial (Fin (cardCardCarrier r t + 1)) k} (hhom : ∀ a b l, (c' a b l).IsHomogeneous M)
     (hradImpl : ∀ a b, ∑ l, c' a b l * X l = 0) {a : Fin (cardCardCarrier r t + 1)} {l : Fin (r + 1)}
@@ -78,12 +78,12 @@ theorem logValueEqAeval_3 (hT : ∀ j, T.CommGroupTopologicalSpaceOpenData j) (h
     rw [LiftPairCondition.aevalEqAlgebraMap_2 hd, hZImpl, mul_zero]
   obtain ⟨Ξ, U, hDualNumber_2, hDualNumber_3, hWcImpl⟩ := hC (DualNumber L) l W hW1Impl hAevalIdentity_63
   have powerSeriesCoeff_13 : Ξ = fun m => inl (Ξ m).fst + inr (Ξ m).snd := funext fun m => by ext <;> simp
-  obtain ⟨Q, hQ⟩ := T.existsRelativeInequalityAt (hT l) hDualNumber_2 hDualNumber_3
+  obtain ⟨Q, hQ⟩ := T.exists_hasChartCoords (hT l) hDualNumber_2 hDualNumber_3
   have maximalIdealValuation_2 : ∀ m, W (coordImpl r t b m ε) = Ξ m * W (coordImpl r t b l ε) := fun m => by
     rw [hWcImpl, coordEqAeval, coordEqAeval, hDualNumber_2, one_mul]
     ring
   have hCoordEqDualNumber : ∀ j, W (coordImpl r t l l (some (j, true))) = (U j : DualNumber L) := fun j => by
-    rw [hWcImpl, coordEqAeval, hDualNumber_2, D.relativeInequalityAt_5 l _ Q Ξ hQ, one_mul, one_mul]
+    rw [hWcImpl, coordEqAeval, hDualNumber_2, D.aeval_H_self_eq_one l _ Q Ξ hQ, one_mul, one_mul]
     rfl
   have key := dualNumber_38 L (fun m => (Ξ m).fst) (fun m => (Ξ m).snd) U (by simp [hDualNumber_2]) (by simp [hDualNumber_2])
     (by rw [← powerSeriesCoeff_13]; exact hDualNumber_3)

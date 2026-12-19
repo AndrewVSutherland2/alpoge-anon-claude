@@ -9,8 +9,8 @@ noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
 namespace ArtinLSeries.IsGaloisNonemptyOfSumNeZeroTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory
-open ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory.SubOneLtFloorTEqTheory ArtinLSeries.LocalResolutionData
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory
+open ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory.SubOneLtFloorTEqTheory ArtinLSeries.LocalResolutionData
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (E : LocalResolutionData L)
 
@@ -128,7 +128,7 @@ theorem lamBound_5 {j₁ : ℕ} (hj : j₁ < E.intermediateFieldAlgebraicClosure
           _ = E.sc.T ^ 2 := (sq _).symm
 
 theorem expLeMul_6 {k : ℝ} (hk : 2 ≤ k) : Real.exp E.localResolutionData_2 ≤ k * (1 - 1 / E.sc.T) := by
-  obtain ⟨hAlgebraMapNeZero, hl1Impl⟩ := valuePos_133 E
+  obtain ⟨argumentInProof_405, hl1Impl⟩ := valuePos_133 E
   have hT := E.sc.tEqLeSelfPowLe
   have he := Real.add_one_le_exp (-E.localResolutionData_2)
   have hep := Real.exp_pos E.localResolutionData_2

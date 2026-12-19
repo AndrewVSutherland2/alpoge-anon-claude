@@ -81,8 +81,8 @@ theorem isOpenMatrix_4 :
     rw [hu, diagonal_map (by simp)]
     simpa using PosDef.one
 
-theorem frameEqSiegel :
-    frameInProof_15 r '' {u : IsIntegralAdjoinCondition g | IsSymmPosDefCondition (matrixInProof_394 u)} = siegel_2 g r := by
+theorem image_eq_thetaConstantCone :
+    frameInProof_15 r '' {u : IsIntegralAdjoinCondition g | IsSymmPosDefCondition (matrixInProof_394 u)} = thetaConstantCone g r := by
   ext y
   constructor
   · rintro ⟨u, hu, rfl⟩

@@ -22,7 +22,7 @@ theorem sqrtBound_17 {k : ℕ} (hk : 1 ≤ k) {t P P' E₁ E₂ η' endInProof :
     endInProof ≤ (k * t) ^ 2 * (P ^ 2 - P' ^ 2) / 2 + (k * t) ^ 2 * (P * (E₁ + E₂) + E₁ ^ 2 / 2) := by
   have hk' : (1 : ℝ) ≤ k := by exact_mod_cast hk
   have hP : 0 ≤ P := hP'.trans logHeightInProof_11
-  have hAlgebraMapNeZero : 0 ≤ (k : ℝ) * t := by positivity
+  have argumentInProof_405 : 0 ≤ (k : ℝ) * t := by positivity
   have hExpLeMul_4 : (k : ℝ) * (t * (P + E₁)) = k * t * (P + E₁) := by ring
   rw [hExpLeMul_4] at hbasisInr
   have hClosedBallMembership : 0 ≤ (k : ℝ) * t * (P + E₁) := by positivity
@@ -46,7 +46,7 @@ theorem sqrtBound_17 {k : ℕ} (hk : 1 ≤ k) {t P P' E₁ E₂ η' endInProof :
       apply div_le_div_of_nonneg_left (sq_nonneg _) (by norm_num) (by linarith)
     have h3 : ((k : ℝ) * t) ^ 2 * (P' ^ 2 - 2 * P * E₂) ≤ η' ^ 2 := by
       rcases le_or_gt E₂ P' with h4 | h4
-      · have h5 : 0 ≤ (k : ℝ) * t * (P' - E₂) := mul_nonneg hAlgebraMapNeZero (by linarith)
+      · have h5 : 0 ≤ (k : ℝ) * t * (P' - E₂) := mul_nonneg argumentInProof_405 (by linarith)
         have h6Impl : ((k : ℝ) * t * (P' - E₂)) ^ 2 ≤ η' ^ 2 := pow_le_pow_left₀ h5 hlowImpl 2
         have h7 : P' ^ 2 - 2 * P * E₂ ≤ (P' - E₂) ^ 2 := by nlinarith
         have h8Impl := mul_le_mul_of_nonneg_left h7 (sq_nonneg ((k : ℝ) * t))

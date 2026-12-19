@@ -44,7 +44,7 @@ theorem subLeAdd_31 (x y : ℝ) : |x - y| ≤ |x| + |y| := by
   constructor <;> linarith [neg_abs_le x, le_abs_self x, neg_abs_le y, le_abs_self y]
 
 
-theorem numLeAbcStatement (f H : BinaryPolynomial) (k : ℕ) (hk : 1 ≤ k) (a b subfieldInProof padicAlgCl_21 c0 e0 Cc : ℝ) (ha : 0 < a)
+theorem bounds_of_mem_sector (f H : BinaryPolynomial) (k : ℕ) (hk : 1 ≤ k) (a b subfieldInProof padicAlgCl_21 c0 e0 Cc : ℝ) (ha : 0 < a)
     (hValueNonneg_22 : 0 < padicAlgCl_21) (hc0 : 1 ≤ c0) (he0 : 0 < e0) (hCc : 1 ≤ Cc)
     (aevalPderiv_5 : ∀ v : ℝ, 1 ≤ v → |aeval ![a * v + b, v] ((pderiv 0)^[k - 1] f)| ≤ subfieldInProof * v ^ k)
     (hlowImpl : ∀ u v : ℝ, |u - a * v| ≤ padicAlgCl_21 * v → c0 < v →
@@ -308,7 +308,7 @@ theorem hmultMulOne : ArithmeticDeductionCondition_11 := by
   obtain ⟨CsImpl, hCs⟩ := eLePow_3 (padicAlgCl_21 / 2) (by positivity)
   obtain ⟨submoduleResidueField, hClosureMembership⟩ := eLeSubgroup ((Cc ^ k * 2 ^ k) ^ 4 * (2 + a + padicAlgCl_21) / e0 ^ 4) (2 * (2 + a + padicAlgCl_21))
     (Cc ^ (k - 1) * 2 ^ (k - 1) / e0) (|subfieldInProof| / e0) (by positivity) (by positivity) (by positivity)
-  have hptImpl := numLeAbcStatement f H k hk a b subfieldInProof padicAlgCl_21 c0 e0 Cc ha hValueNonneg_22 hc0 he0 hCc aevalPderiv_5 hlowImpl hch
+  have hptImpl := bounds_of_mem_sector f H k hk a b subfieldInProof padicAlgCl_21 c0 e0 Cc ha hValueNonneg_22 hc0 he0 hCc aevalPderiv_5 hlowImpl hch
   have hcb : 0 ≤ 2 * |b| / padicAlgCl_21 := by positivity
   refine ⟨padicAlgCl_21 / 2, c0 + 2 * |b| / padicAlgCl_21, by positivity, by linarith, ?_⟩
   refine hcent_3 f H _ (1 / 4) (max (max 1 ((Cc ^ k * 2 ^ k) ^ 4 * (2 + a + padicAlgCl_21) / e0 ^ 4))

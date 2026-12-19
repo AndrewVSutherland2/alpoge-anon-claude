@@ -11,13 +11,13 @@ open SmoothHypersurfaces.EffectiveFormImpl (affineHeightIdeal)
 open ValuationHeightToolkit (Over)
 open Fintype (card)
 open DynamicalSetting (AlgebraicClosureCarrier)
-section uniformMordellCountSharpEqRoot
+section Auxiliary
 variable {k : Type} (K : Type) {N σ : Type} [Field k] [Field K] [Field N] [Algebra k K] [Algebra K N] [Algebra k N]
 def subringInProof_35 [Fintype σ] [DecidableEq σ] (D : σ → Derivation k N N) (m : ℕ) : Submodule k K := Submodule.span k {g | algebraMap K N g ∈ ratFuncSubmodule D m}
 variable (k N)
 def MulNeZeroMapMulCondition (m : ℕ) : Prop := ∃ (σ : Type) (_ : Fintype σ) (_ : DecidableEq σ) (z : σ → K) (D : _), subringInProof_4 (k := k) (algebraMap K N ∘ z) D ∧
   ∃ g ≠ (0 : K), TwoFamGenSymData D m (fun O => (ht (algebraMap K N ∘ z) O)⁻¹) (algebraMap K N g)
-end uniformMordellCountSharpEqRoot
+end Auxiliary
 def SubmoduleCharZeroCondition (p : ∀ (k K N : Type) [Field k] [Field K] [Field N] [Algebra k K] [Algebra K N] [Algebra k N], Prop) : Prop := BGtPrimePrimeSetoidData fun k K N _ _ _ _ _ _ => IsGalois K N → p k K N
 def ValuationSubringIsTranscendenc (p : ∀ (k K N σ : Type) [Field k] [Field K] [Field N] [Algebra k K] [Algebra K N] [Algebra k N] [Fintype σ] [DecidableEq σ], (σ → K) → (σ → Derivation k N N) → Prop) : Prop :=
   SubmoduleCharZeroCondition fun k K N _ _ _ _ _ _ => ∀ (σ : Type) [Fintype σ] [DecidableEq σ] (z : σ → K) D, subringInProof_4 (k := k) (algebraMap K N ∘ z) D → p k K N σ z D

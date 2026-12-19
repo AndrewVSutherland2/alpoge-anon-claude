@@ -22,7 +22,7 @@ variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} [W.IsDense] {D
   {Z : MixedSampleSpace → Fin (r + 1) → ZMod (p ^ n)}
 
 theorem nsmulEqMulEq (L : PolynomialAPosMeasurableCondition p n) :
-    L.a • artinLSeries_2 r L.b L.c = artinLSeries_21 r (L.a • L.b) (L.a • L.c) := by
+    L.a • affineProfile r L.b L.c = affineProfileNsmul r (L.a • L.b) (L.a • L.c) := by
   funext i j μ
   show L.a * (((r - (i : ℕ) : ℕ) : ℝ≥0) * L.b j μ + L.c j μ) =
     (r - (i : ℕ)) • (L.a * L.b j μ) + L.a * L.c j μ
@@ -33,7 +33,7 @@ theorem distBound_207 (hW : ZeroFreeHalfPlane.IooCondition) (hn : 1 ≤ n) (hp :
     {N : Finset (OnePoint (ZMod p))} (hN : N.card = 3) (ℓ : OnePoint (ZMod p) → SpecAlgebraicClosureCarrier)
     (hℓ : ∀ v, (ℓ v).idealInclusion p = v) {Δ : Type} {Z' : MixedSampleSpace → Δ} {y : OnePoint (ZMod p) → W.M.F}
     (hy : ∀ v ∈ N, IsFixedByStabilizer Z' (y v)) (hZImpl : IsUniformLocal Z) (indepInProof_43 : Indep Z Z')
-    (hhi : ∀ j μ, μ ∉ artinLSeries_5 L.a → L.b j μ = 0 ∧ L.c j μ = 0) (s : SpecAlgebraicClosureCarrier) :
+    (hhi : ∀ j μ, μ ∉ tailSet L.a → L.b j μ = 0 ∧ L.c j μ = 0) (s : SpecAlgebraicClosureCarrier) :
     dist (coneRevIdealInclusion S L r N ℓ y Z s) (coneRev S n (indicatorMatrixZMod r L.a L.b L.c) Z s ⊞₂ fibZMod p N y (s.idealInclusion p)) ^ 2 ≤
       leTransPushNeg p r n := by
   have hK := CoeZeroMeasurableSetTheory.nNRealCoeNonneg_2 (r := r) L

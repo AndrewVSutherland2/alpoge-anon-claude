@@ -39,21 +39,21 @@ private theorem lamBound_31 (c : ℝ) (b : ℕ) : ∀ᶠ s : Sc in subIff_2, ∀
   rw [mul_pow, sq]; exact hx.trans (mul_le_mul_of_nonneg_right h (sq_nonneg _))
 
 theorem distLePolynomialIff (n : ℕ) {C₀ : ℕ} (h₀ : 10 ≤ C₀) (a' : ℕ) : ∃ a : ℕ, ∀ᶠ s : Sc in subIff_2,
-    ∀ (p : submoduleInProof_12 C₀ s.J) (W : ResidueGaussianGeometry p.1) [W.IsDense] (T : TowerConstantsImpl W n s.lam s.subringMembership) (j : ℕ), j < n →
-    ∀ B : Box (s.logHeightLeFinrank_2 n C₀ (ex n j + 1)) (s.logHeightLeFinrank_2 n C₀ (ex n j)), ∃ z : W.M.F, IsFixedByStabilizer (pairVariables B.X B.Y) z ∧
+    ∀ (p : submoduleInProof_12 C₀ s.J) (W : ResidueGaussianGeometry p.1) [W.IsDense] (T : DigitLevelRules W n s.lam s.subringMembership) (j : ℕ), j < n →
+    ∀ B : Box (s.powAddTwo n C₀ (ex n j + 1)) (s.powAddTwo n C₀ (ex n j)), ∃ z : W.M.F, IsFixedByStabilizer (pairVariables B.X B.Y) z ∧
       (∀ E, FilterPrimesPrimesCondition s E (lieLeNorm B.Y) → dist z (s.lamIdentity • entropyFiltration W B.X ⊞₂ s.lamIdentity • T.G j E) ≤ 1) ∧
-      (radius (polynomialIff (countableAlgebraicNumbers (toNNRealSubmodule_3 s.subringMembership s.lam) B z)) ≤ s.erImpl a * s.lam →
-        submoduleInProof_7 T j (s.erImpl a' * s.lam) (locInProof_3 B.submoduleZMod_5 (projFixedByStabilizer B.submoduleZMod_5 (countableAlgebraicNumbers (toNNRealSubmodule_3 s.subringMembership s.lam) B z)))) := by
+      (radius (polynomialIff (boxTranslateCombination (toNNRealSubmodule_3 s.subringMembership s.lam) B z)) ≤ s.erImpl a * s.lam →
+        submoduleInProof_7 T j (s.erImpl a' * s.lam) (locInProof_3 B.submoduleZMod_5 (projFixedByStabilizer B.submoduleZMod_5 (boxTranslateCombination (toNNRealSubmodule_3 s.subringMembership s.lam) B z)))) := by
   refine ⟨2 * a' + 1 + 1, ?_⟩
   filter_upwards [arithmeticSubIff_10 n C₀, mulLeLam_2 n h₀, arithmeticSubIff_9 h₀, lamBound_2, lamBound_31 6656 a', oneLeLam_2 a',
     oneLeLam_2 (2 * a' + 1 + 1)] with s ok sz hp ⟨ht, hl, _⟩ hs h1 h2 p W _ T j hj B
   have analyticAtInProof : 0 < s.lam := by linarith
   have t0 : 0 ≤ s.t := by linarith
   have k1Impl : s.lam * (20 * s.lam)⁻¹ = 1 / 20 := by field_simp
-  obtain ⟨z, subringInProof_8, isOpenMemTarget, sh⟩ :=
+  obtain ⟨z, subringInProof_8, argumentInProof_479, sh⟩ :=
     distLeLam (T := T) (ok p) (hp p) hj B (sz p _ _ (by unfold ex; omega) (by omega))
-  simp only [k1Impl] at isOpenMemTarget sh
-  refine ⟨z, subringInProof_8, fun E hE => (isOpenMemTarget E hE).trans (by norm_num), fun hπ => (sh _ hπ).mono ?_⟩
+  simp only [k1Impl] at argumentInProof_479 sh
+  refine ⟨z, subringInProof_8, fun E hE => (argumentInProof_479 E hE).trans (by norm_num), fun hπ => (sh _ hπ).mono ?_⟩
   have r := hs (256 * (20 * s.lam * s.t * (s.erImpl (2 * a' + 1 + 1) * s.lam + 6 * (1 / 20))))
     (by nlinarith [mul_nonneg (mul_nonneg analyticAtInProof.le t0) (sub_nonneg.2 h2)])
   rw [Real.sqrt_mul (by norm_num), show (256 : ℝ) = 16 ^ 2 by norm_num,
@@ -61,15 +61,15 @@ theorem distLePolynomialIff (n : ℕ) {C₀ : ℕ} (h₀ : 10 ≤ C₀) (a' : �
   linarith
 
 theorem polynomialIffLeLam (n : ℕ) {C₀ : ℕ} (h₀ : 10 ≤ C₀) (a' : ℕ) : ∃ a : ℕ, ∀ᶠ s : Sc in subIff_2,
-    ∀ (p : submoduleInProof_12 C₀ s.J) (W : ResidueGaussianGeometry p.1) [W.IsDense] (T : TowerConstantsImpl W n s.lam s.subringMembership) (j : ℕ), j < n →
-    ∀ (B : Box (s.logHeightLeFinrank_2 n C₀ (ex n (j + 1) + 1)) (s.logHeightLeFinrank_2 n C₀ 1)) (δ : ℝ) (yh), SubmoduleSubmoduleConditionCondition T j δ yh →
+    ∀ (p : submoduleInProof_12 C₀ s.J) (W : ResidueGaussianGeometry p.1) [W.IsDense] (T : DigitLevelRules W n s.lam s.subringMembership) (j : ℕ), j < n →
+    ∀ (B : Box (s.powAddTwo n C₀ (ex n (j + 1) + 1)) (s.powAddTwo n C₀ 1)) (δ : ℝ) (yh), SubmoduleSubmoduleConditionCondition T j δ yh →
     ∃ z : W.M.F, IsFixedByStabilizer (pairVariables B.X B.Y) z ∧
       (∀ E₁ E₂, FilterPrimesPrimesCondition s E₁ (lieLeNorm B.X) → FilterPrimesPrimesCondition s E₂ (lieLeNorm B.Y) →
         dist z (yh E₁ ⊞₂ s.lamIdentity • T.G j E₂) ≤ 4 * δ + 1) ∧
-      (δ ≤ s.erImpl a * s.lam → radius (polynomialIff (countableAlgebraicNumbers (toNNRealSubmodule_3 s.subringMembership s.lam) B z)) ≤ s.erImpl a * s.lam →
-        radius (polynomialIff (projFixedByStabilizer B.submoduleZMod_5 (countableAlgebraicNumbers (toNNRealSubmodule_3 s.subringMembership s.lam) B z))) ≤ s.erImpl a * s.lam →
+      (δ ≤ s.erImpl a * s.lam → radius (polynomialIff (boxTranslateCombination (toNNRealSubmodule_3 s.subringMembership s.lam) B z)) ≤ s.erImpl a * s.lam →
+        radius (polynomialIff (projFixedByStabilizer B.submoduleZMod_5 (boxTranslateCombination (toNNRealSubmodule_3 s.subringMembership s.lam) B z))) ≤ s.erImpl a * s.lam →
         ∀ E, FilterPrimesPrimesCondition s E (lieLeNorm B.submoduleZMod_5) →
-          dist (projFixedByStabilizer B.submoduleZMod_5 (countableAlgebraicNumbers (toNNRealSubmodule_3 s.subringMembership s.lam) B z)) (T.q j E) ≤ s.erImpl a' * s.lam) := by
+          dist (projFixedByStabilizer B.submoduleZMod_5 (boxTranslateCombination (toNNRealSubmodule_3 s.subringMembership s.lam) B z)) (T.q j E) ≤ s.erImpl a' * s.lam) := by
   obtain ⟨b, hb⟩ : ∃ b, b = 2 * (a' + 1) + 1 + 1 := ⟨_, rfl⟩
   refine ⟨2 * b + 1 + 1, ?_⟩
   filter_upwards [arithmeticSubIff_10 n C₀, mulLeLam_2 n h₀, arithmeticSubIff_9 h₀, lamBound_2, antitoneStrictBound, powBoundInProof_19 32 0 a',
@@ -80,10 +80,10 @@ theorem polynomialIffLeLam (n : ℕ) {C₀ : ℕ} (h₀ : 10 ≤ C₀) (a' : ℕ
   have t0 : 0 ≤ s.t := by linarith
   have k : s.lam * (20 * s.lam)⁻¹ = 1 / 20 ∧ 2 * s.lam * (20 * s.lam)⁻¹ = 1 / 10 :=
     ⟨by field_simp, by field_simp; norm_num⟩
-  obtain ⟨z, subringInProof_8, isOpenMemTarget, last⟩ :=
+  obtain ⟨z, subringInProof_8, argumentInProof_479, last⟩ :=
     lamLeSubmoduleZMod (ok p) (hp p) hj B (sz p 1 _ le_rfl (by unfold ex; omega)) mid
-  simp only [k, pow_zero, mul_one, add_zero] at isOpenMemTarget last h32
-  refine ⟨z, subringInProof_8, fun E₁ E₂ h₁ h₂ => (isOpenMemTarget E₁ E₂ h₁ h₂).trans (by linarith),
+  simp only [k, pow_zero, mul_one, add_zero] at argumentInProof_479 last h32
+  refine ⟨z, subringInProof_8, fun E₁ E₂ h₁ h₂ => (argumentInProof_479 E₁ E₂ h₁ h₂).trans (by linarith),
     fun hδ hπ hπ' E hE => ?_⟩
   have eA := mul_le_mul_of_nonneg_right (anti (by omega : b ≤ 2 * b + 1 + 1)) analyticAtInProof.le
   have eB := mul_le_mul_of_nonneg_right (anti (by omega : a' + 1 ≤ b)) analyticAtInProof.le

@@ -39,10 +39,10 @@ theorem frameInProof_73 (h : ClosureContractData) : Frame := by
     simp only [AlgHom.mapMatrix_apply, RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.of_apply,
       IntermediateField.algebraMap_apply, P]
     exact (hp a c).symm
-  obtain ⟨valueEqZero_27, hV0⟩ := cl.2.1
-  have u := valuationEqOne_91 h hW hf β hSubringMembership_2 hcoImpl valueEqZero_27 hV0
+  obtain ⟨argumentInProof_442, hV0⟩ := cl.2.1
+  have u := valuationEqOne_91 h hW hf β hSubringMembership_2 hcoImpl argumentInProof_442 hV0
   rw [← hdetImpl] at u
-  have hW' := (aevalMemValuationSubring h hW hV0 _).1 ((valueEqZero_27.V.valuation_le_one_iff _).1 u.le)
+  have hW' := (aevalMemValuationSubring h hW hV0 _).1 ((argumentInProof_442.V.valuation_le_one_iff _).1 u.le)
   obtain ⟨i, hi⟩ : ∃ i, ¬ W.valuation (P.det.coeff i) < 1 := by
     by_contra hc
     push_neg at hc

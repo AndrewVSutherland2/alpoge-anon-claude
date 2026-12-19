@@ -21,15 +21,15 @@ theorem ringHomEqSupport {e δ t j : ℕ} (he : e ≤ j) (hd : δ ≤ j) (ht : t
   rw [Fin.val_zero, Fin.val_one]
   have a := r 0 (e + 1 + 1) (by omega)
   have b := r 0 δ (by omega)
-  exact cMFieldProperties 3 6 ((((r 0 (e + 1 + 0) (by omega)).add a).add (b.mul a)).add (((Le.subInProof_2 (j := 0) ht).add b).mul (a.mono (k := 1))))
+  exact le_T_of_tower_bound 3 6 ((((r 0 (e + 1 + 0) (by omega)).add a).add (b.mul a)).add (((Le.subInProof_2 (j := 0) ht).add b).mul (a.mono (k := 1))))
 theorem addBound_2 {ι : Type} [Fintype ι] [DecidableEq ι] {t j : ℕ} (n1 : card ι ≤ T 14 j) (ht : t ≤ T 14 j) :
     card (ι × (Fin t → ι)) + card (ι × ι × (Fin t → ι)) * T 20 (T 14 j) + 2 ≤ T 40 j := by
   have r : Le 3 (T 14 j) (card (ι × (Fin t → ι))) := .lamInProof_2 (Fintype.card_prod _ _).le ((Le.subInProof_2 n1).mul
-    (.lamInProof_2 (padicIntDistinct n1 ht (lt_of_lt_of_le (by norm_num) (containsSpecialLinear 14 j))) ((Le.subInProof_2 (j := 0) le_rfl).pow (.subInProof_2 le_rfl))))
-  exact cMFieldProperties 24 14 (Le.add (r.mono.add ((Le.lamInProof_2 (Fintype.card_prod _ _).le ((Le.subInProof_2 n1).mul r)).mono.mul ((Le.subInProof_2 (j := 0) le_rfl).T 20))) Le.ackBound)
+    (.lamInProof_2 (padicIntDistinct n1 ht (lt_of_lt_of_le (by norm_num) (isLarge_T 14 j))) ((Le.subInProof_2 (j := 0) le_rfl).pow (.subInProof_2 le_rfl))))
+  exact le_T_of_tower_bound 24 14 (Le.add (r.mono.add ((Le.lamInProof_2 (Fintype.card_prod _ _).le ((Le.subInProof_2 n1).mul r)).mono.mul ((Le.subInProof_2 (j := 0) le_rfl).T 20))) Le.of_le_65536)
 
 set_option maxHeartbeats 800000 in
-theorem padicIntIffValuation (submoduleFgSpanIffFgSpanFinset : TranscendentalSubmoduleCondition) : SubfieldAddSubmonoidCondition := fun M κ δ D k G ok j ε mulEqAdd hCastEqDiagonal valuationBound ⟨A, B, Y, le, ratFunc_6, dBImpl, totalDegreeIffEval, hY⟩ => by
+theorem padicIntIffValuation (submoduleFgSpanIffFgSpanFinset : TranscendentalSubmoduleCondition) : SubfieldAddSubmonoidCondition := fun M κ δ D k G ok j ε mulEqAdd hCastEqDiagonal valuationBound ⟨A, B, Y, le, ratFunc_6, dBImpl, argumentInProof_518, hY⟩ => by
   have e1 := matrixInProof_40.one.trans hCastEqDiagonal
   obtain ⟨t, ht, G', hG⟩ := submoduleFgSpanIffFgSpanFinset M κ δ D k G ok
   have two := D.two
@@ -72,16 +72,16 @@ theorem padicIntIffValuation (submoduleFgSpanIffFgSpanFinset : TranscendentalSub
       exact _root_.funext fun i => (aeval_bind₁ _ _ _).symm
     rw [show φ ∘ aeval x ∘ Ψ 1 = aeval x ∘ bind₁ D.F ∘ Ψ 1 from _root_.funext fun i => hφ _, ← comapIdentity x, ← rangeIdentityGermFilterEq, hx]
     refine ⟨fun m z => (a z).trans ((hY z z.2).1 m), fun m => by_contra fun n => ?_⟩
-    obtain ⟨z, z1Impl, z2Impl⟩ := totalDegreeIffEval _ ⟨n, e, l.trans (ringHomEqSupport (by omega) (by omega) (boxInProof ht)), h⟩
+    obtain ⟨z, z1Impl, z2Impl⟩ := argumentInProof_518 _ ⟨n, e, l.trans (ringHomEqSupport (by omega) (by omega) (boxInProof ht)), h⟩
     exact z2Impl ((a z).symm.trans (m ⟨z, z1Impl⟩))
   obtain ⟨y₀, a0, a1⟩ := ex φ h0 (c 1).1 ixImpl hm hf (G := g') fun i => by
     simpa only [map_sub, map_pow, map_sum, map_mul, aeval_X, sub_eq_zero, hg', pxImpl] using (hx _).2 (hG i).1
   have hh : ∀ (z : Y) a, ∀ w ∈ ({z.1, eNNRealIdentity D.F z.1} : Set (SubmoduleSubringCarrier M)), affineHeightImpl (aeval w ∘ Ψ a) ≤ ε := fun z a w m =>
     (congrArg affineHeightImpl (_root_.funext fun i => (congrArg (eval w) (hΨ a i)).trans (evalIdentity_168 _ _ _))).trans_le ((hY z z.2).2 a w m)
-  have n0 : 0 < T 14 j := lt_of_lt_of_le (by norm_num) (containsSpecialLinear 14 j)
-  have n1 : card (Fin (M + 1)) ≤ T 14 j := (Fintype.card_fin _).trans_le (cardLeMinpoly 14)
-  obtain ⟨y, b0Impl, b1Impl, b2Impl⟩ := cardDistinct (σ := Y) ⟨0, A.ne⟩ n1 ((Fintype.card_fin _).trans_le (cardLeMinpoly 14)) ((Fintype.card_fin _).trans_le (cardLeMinpoly 14))
-    (cardLeMinpoly 14) (boxInProof ht) ((Fintype.card_coe Y).trans_le ratFunc_6) n0 e1 (fun z => hh z 0 _ (.inl rfl)) (fun z => hh z 1 _ (.inl rfl))
+  have n0 : 0 < T 14 j := lt_of_lt_of_le (by norm_num) (isLarge_T 14 j)
+  have n1 : card (Fin (M + 1)) ≤ T 14 j := (Fintype.card_fin _).trans_le (le_T_of_le 14)
+  obtain ⟨y, b0Impl, b1Impl, b2Impl⟩ := cardDistinct (σ := Y) ⟨0, A.ne⟩ n1 ((Fintype.card_fin _).trans_le (le_T_of_le 14)) ((Fintype.card_fin _).trans_le (le_T_of_le 14))
+    (le_T_of_le 14) (boxInProof ht) ((Fintype.card_coe Y).trans_le ratFunc_6) n0 e1 (fun z => hh z 0 _ (.inl rfl)) (fun z => hh z 1 _ (.inl rfl))
     (fun z => hh z 1 _ (.inr rfl)) a0 fun z k => (factorialBoundCut y₀ k).1 (a1 k) z
   obtain ⟨g, s, u, g0Impl, s0, hu⟩ := sMemEval φ h0 (c 1).1 hm hf (fun V => valuationBound.2 L x φ V (Ideal.ext hx) top (_root_.funext pxImpl)) b0Impl
     fun k => (factorialBoundCut y k).2 fun z => b1Impl z k
@@ -111,7 +111,7 @@ theorem padicIntIffValuation (submoduleFgSpanIffFgSpanFinset : TranscendentalSub
   obtain ⟨C, hC⟩ := SmallPointsDescent.G.hupImpl (fun i => elimEqMonomial (g i) X) fun i => isHomogeneousInProof_25 _ (isHomogeneous_X AlgebraicClosureCarrier)
   refine ⟨g, g0Impl, fun z ⟨_, hz, _, sl⟩ => ?_⟩
   obtain ⟨n, h | h⟩ := sl.fixedFieldMemIcc two (fun v => affineHeightImpl (g *ᵥ v)) fun v => (congrArg affineHeightImpl (U' v)).ge.trans (hC v)
-  · exact h.trans (mul_le_mul (Nat.ofNat_le_cast.2 (le_trans (by norm_num) (containsSpecialLinear 40 j))) hCastEqDiagonal (zero_le_one.trans matrixInProof_40.one) (Nat.cast_nonneg _))
+  · exact h.trans (mul_le_mul (Nat.ofNat_le_cast.2 (le_trans (by norm_num) (isLarge_T 40 j))) hCastEqDiagonal (zero_le_one.trans matrixInProof_40.one) (Nat.cast_nonneg _))
   refine le_of_add_le_add_right (h.trans (key _ ?_))
   clear h
   induction n with

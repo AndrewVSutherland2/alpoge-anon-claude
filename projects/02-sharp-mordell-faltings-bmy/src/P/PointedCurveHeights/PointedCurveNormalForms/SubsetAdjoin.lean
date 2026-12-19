@@ -9,7 +9,7 @@ noncomputable section
 open scoped LaurentSeries
 
 
-namespace Arithmetic.MilnorWood.GenusImpl.HSRCoeffSingleOfNeTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.HSRCoeffSingleOfNeTheory
 
 open NormalForms CoeffNsmulSingleZeroMulEqSmulTheory MvPolynomialTotalDegreeCondition_14
 
@@ -24,7 +24,7 @@ theorem subsetAdjoinIdentity_4 (C : MvPolynomialPolynomialConstBallData L g) {N 
   congr 1
   rw [AddSubmonoidClass.coe_finsetSum]
   refine Finset.sum_congr rfl fun j _ => ?_
-  rw [GenusImpl.algebraMapIdentity_7]
+  rw [PointedCurveNormalForms.algebraMapIdentity_7]
   exact (Algebra.smul_def _ _).symm
 
 theorem addMembershipEqSubsetAdjoin (C : MvPolynomialPolynomialConstBallData L g) {N : ℕ} (u : Fin (4 * g) → Fin (N + 1)) :
@@ -34,7 +34,7 @@ theorem addMembershipEqSubsetAdjoin (C : MvPolynomialPolynomialConstBallData L g
   congr 1
   rw [AddSubmonoidClass.coe_finsetSum]
   refine Finset.sum_congr rfl fun j _ => ?_
-  rw [GenusImpl.algebraMapIdentity_7]
+  rw [PointedCurveNormalForms.algebraMapIdentity_7]
   exact (Algebra.smul_def _ _).symm
 
 theorem algebraMapMemIdeal_2 {C : MvPolynomialPolynomialConstBallData L g} (hC : C.IsAdmissibleImpl) (χ : C.ring →ₐ[L] L) (x : C.ring) :
@@ -117,7 +117,7 @@ theorem ringHomLeIdeal_2 {A : Type} [CommRing A] [Algebra L A] (χ : A →ₐ[L]
 
 theorem coeffConditionAlgebraMap_2 {a : ℕ} (ha : 0 < a) {y : L⸨X⸩} (hy : CoeffCondition_2 a y) (r : L) :
     CoeffCondition_2 a (y - algebraMap L L⸨X⸩ r) := by
-  rw [GenusImpl.algebraMapEqHahnSeries]
+  rw [PointedCurveNormalForms.algebraMapEqHahnSeries]
   refine ⟨?_, fun n hn => ?_⟩
   · rw [HahnSeries.coeff_sub, HahnSeries.coeff_single_of_ne (by omega), sub_zero, hy.1]
   · rw [HahnSeries.coeff_sub, HahnSeries.coeff_single_of_ne (by omega), sub_zero, hy.2 n hn]
@@ -267,4 +267,4 @@ theorem isIntegrallyClosedIffMvPolynomial [IsAlgClosed L] (hSR : CharZeroValuati
     linear_combination hz'
   exact ⟨t, u, ((hSR' t u).2 χ).2 ⟨huniq, hHSR_2⟩⟩
 
-end Arithmetic.MilnorWood.GenusImpl.HSRCoeffSingleOfNeTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.HSRCoeffSingleOfNeTheory

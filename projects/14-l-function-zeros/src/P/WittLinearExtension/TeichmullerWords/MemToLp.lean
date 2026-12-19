@@ -61,10 +61,10 @@ theorem subgroupZMod_97 (l : ℕ) : ArithmeticCondition (1 : stableGLModPow p m)
       simp only [Set.mem_compl_iff, Set.mem_singleton_iff]
       omega
 
-theorem powBoundEqSubMembership_2 (k : ℕ →₀ ℤ) : (X.powBoundInProof_16 k).totalDegreeIffEval = X.C.subMembership (-((X.measurableSumMeasurablePiApply k).mem.toLp (ArithmeticProofFramework.PrimePowerModules.natDegreeNeEval k))) := rfl
+theorem powBoundEqSubMembership_2 (k : ℕ →₀ ℤ) : (X.powBoundInProof_16 k).down = X.C.subMembership (-((X.measurableSumMeasurablePiApply k).mem.toLp (ArithmeticProofFramework.PrimePowerModules.natDegreeNeEval k))) := rfl
 
 theorem powBoundIdentity_14 (l n : ℕ) :
-    (X.powBoundInProof_16 (Finsupp.single l (n : ℤ))).totalDegreeIffEval = (n : ℝ≥0) • X.ζ (hyp 1 l) := by
+    (X.powBoundInProof_16 (Finsupp.single l (n : ℤ))).down = (n : ℝ≥0) • X.ζ (hyp 1 l) := by
   have hlinImpl : ArithmeticProofFramework.PrimePowerModules.natDegreeNeEval (Finsupp.single l (n : ℤ)) =
       ((n : ℝ≥0) : ℝ) • ArithmeticProofFramework.PrimePowerModules.natDegreeNeEval (Finsupp.single l 1) := by
     funext x
@@ -99,7 +99,7 @@ theorem coneSubgroupZMod (k : ℕ →₀ ℤ) : Cone (X.ζ '' {N | ArithmeticCon
     · have hs : Finsupp.single a b = -Finsupp.single a (((-b).toNat : ℕ) : ℤ) := by
         rw [Int.toNat_of_nonneg (by omega), Finsupp.single_neg, neg_neg]
       rw [hs, X.powBoundIdentity]
-      show Cone _ (X.powBoundInProof_16 (Finsupp.single a (((-b).toNat : ℕ) : ℤ))).totalDegreeIffEval
+      show Cone _ (X.powBoundInProof_16 (Finsupp.single a (((-b).toNat : ℕ) : ℤ))).down
       rw [powBoundIdentity_14]
       exact Cone.smul _ (Cone.gen ⟨hyp 1 a, subgroupZMod_97 a, rfl⟩)
 
@@ -189,8 +189,8 @@ theorem powBoundEqZero (hκ : 0 < κ) {k : ℕ →₀ ℤ} (hk : k ≠ 0) (a : �
     have h3 := innerEqAevalIdentity_2 X k l
     rw [hF, inner_zero_left] at h3
     have hr := aevalIdentityPos_4 (p := p) (m := m) l
-    have existsDenCast : (k l : ℝ) ≠ 0 := by exact_mod_cast hl
-    exact mul_ne_zero existsDenCast (by positivity) h3.symm
+    have argumentInProof_398 : (k l : ℝ) ≠ 0 := by exact_mod_cast hl
+    exact mul_ne_zero argumentInProof_398 (by positivity) h3.symm
   rw [show (X.powBoundInProof_16 k).up.rankMeasure = _ from hN]
   exact ProbabilityTheory.gaussianReal_absolutelyContinuous 0 hNeInProof Real.volume_singleton
 

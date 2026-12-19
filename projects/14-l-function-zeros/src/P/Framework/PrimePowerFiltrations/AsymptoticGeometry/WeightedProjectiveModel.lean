@@ -80,7 +80,7 @@ theorem coneSmul (hM : M.mass = 1) {n n' : M.F} (h : L2Filtration.IsOpposite n n
     ConeClosedIsClosedConeData {x | L2Filtration.PairingsCancelOnSteps n n' x} := by
   refine ⟨⟨h.iffStepAddComm.2 (evalIff_2 n n'),
     fun c _ hx => h.iffStepAddComm.2 ((h.iffStepAddComm.1 hx).smul c),
-    fun _ hx _ hy => h.iffStepAddComm.2 (IdealIndRenameBindData.box h (h.iffStepAddComm.1 hx) (h.iffStepAddComm.1 hy))⟩,
+    fun _ hx _ hy => h.iffStepAddComm.2 (ConePairingsCancelAt.box h (h.iffStepAddComm.1 hx) (h.iffStepAddComm.1 hy))⟩,
     h.smulStepCondition_2.closed, fun N z s hz => onePointLab p _ _ _ h fun v hvImpl => ?_⟩
   obtain ⟨w, hw, rfl⟩ := Finset.mem_map.1 hvImpl
   simpa only [Function.leftInverse_invFun (onePointEmbedding p).injective w, Set.mem_setOf_eq] using hz w hw
@@ -296,7 +296,7 @@ omit hγ hγ'
 
 theorem flatIdentity {σ : Type} [Fintype σ] [DecidableEq σ] (d : σ → FpSpace p) (φ : σ → FpDual p)
     (hφ : ∀ α, IsNonzeroFinitelySupported p (φ α)) (h : ∀ α β, φ α (d β) = if α = β then 1 else 0) :
-    ∃ 𝒦 : Set M.F, SmulBoxMatrixInfixlData 𝒦 ∧
+    ∃ 𝒦 : Set M.F, IsPairingAdditiveCone 𝒦 ∧
       (∀ γ α, IsBoundedWeight p γ → B.F γ (d α) ∈ 𝒦 ∧ B.H γ (φ α) ∈ 𝒦) ∧
       ∀ γ α, IsBoundedWeight p γ → ∀ x ∈ 𝒦, L2Filtration.PairingsCancelOnSteps (B.F γ (d α)) (B.H γ (φ α)) x := by
   have one : ∀ α, φ α (d α) ≠ 0 := fun α => by simp [h]
@@ -316,7 +316,7 @@ theorem flatIdentity {σ : Type} [Fintype σ] [DecidableEq σ] (d : σ → FpSpa
 theorem coneImpl {𝒦 : Set M.F} (spanInProof_19 : ConeClosedIsClosedConeData 𝒦) (i : ℕ) (hF : ∀ d, ¬ IsSupportedBelow p i d → B.F 1 d ∈ 𝒦)
     (hH : ∀ φ, IsNonzeroFinitelySupported p φ → FinsuppSingleCondition_2 p i φ → B.H 1 φ ∈ 𝒦) {γ} (hγ : IsBoundedWeight p γ) :
     (∀ d, d ≠ 0 → B.F γ d ∈ 𝒦) ∧ ∀ φ, IsNonzeroFinitelySupported p φ → FinsuppSingleCondition_2 p i φ → B.H γ φ ∈ 𝒦 := by
-  have hS := ClosedIsClosedSmulMemSpanPairData.comapSubmodule (closedPreimageMem spanInProof_19) B.φ (B.rank_app Unit) B.φ
+  have hS := ClosedIsClosedSmulMemSpanPairData.preimage (closedPreimageMem spanInProof_19) B.φ (B.rank_app Unit) B.φ
     (B.rank_app Unit)
   have key := ClosedIsClosedSmulMemSpanPairData.all hS B.mass B.mass (constInProof_18 B.B) (constInProof_18 B.B) (i := i)
     (fun φ hφ hInjectiveEqMvPolynomial => by have := hH φ hφ hInjectiveEqMvPolynomial; rwa [oneNeZeroMulOne B constIndicatorBase] at this)
@@ -327,7 +327,7 @@ theorem pullIffPullMem {𝒦 : Set M.F} (spanInProof_19 : ConeClosedIsClosedCone
     (hi : IsSupportedBelow p i d₀)
     (hF : ∀ (c : ZMod p) (d : FpSpace p), d ≠ 0 → (∀ l ∈ d.support, i ≤ l) → B.F 1 (c • d₀ + d) ∈ 𝒦)
     (hH : ∀ φ, IsNonzeroFinitelySupported p φ → FinsuppSingleCondition_2 p i φ → B.H 1 φ ∈ 𝒦) {γ} (hγ : IsBoundedWeight p γ) : B.F γ d₀ ∈ 𝒦 := by
-  have hS := ClosedIsClosedSmulMemSpanPairData.comapSubmodule (closedPreimageMem spanInProof_19) B.φ (B.rank_app Unit) B.φ
+  have hS := ClosedIsClosedSmulMemSpanPairData.preimage (closedPreimageMem spanInProof_19) B.φ (B.rank_app Unit) B.φ
     (B.rank_app Unit)
   rw [coneIdentity_58 B hγ]
   exact ClosedIsClosedSmulMemSpanPairData.aevalNeIdeal hS B.mass B.mass (constInProof_18 B.B) (constInProof_18 B.B) (i := i)
@@ -340,8 +340,8 @@ theorem toLinearMapMembership (B' : WeightedProjectiveModel p M') {𝒦 : Set (M
         (hγ : IsBoundedWeight p γ) :
     (∀ d, d ≠ 0 → (B.F γ d, B'.F γ (g.1 d)) ∈ 𝒦) ∧
       ∀ φ, IsNonzeroFinitelySupported p φ → FinsuppSingleCondition_2 p i φ → (B.H γ φ, B'.H γ (φ ∘ₗ g.1.symm.toLinearMap)) ∈ 𝒦 := by
-  have hS := ClosedIsClosedSmulMemSpanPairData.arithmeticActionImpl (a := B.a) (b := B'.a)
-    (ClosedIsClosedSmulMemSpanPairData.comapSubmodule (closedSmul spanInProof_19) B.φ (B.rank_app Unit) B'.φ
+  have hS := ClosedIsClosedSmulMemSpanPairData.preimage_smul (a := B.a) (b := B'.a)
+    (ClosedIsClosedSmulMemSpanPairData.preimage (closedSmul spanInProof_19) B.φ (B.rank_app Unit) B'.φ
       (B'.rank_app Unit)) 1 g
   have key := ClosedIsClosedSmulMemSpanPairData.all hS B.mass B'.mass (constInProof_18 B.B) (constInProof_18 B'.B)
     (i := i) (fun φ hφ hInjectiveEqMvPolynomial => by
@@ -372,14 +372,14 @@ private theorem tNonpos_3 {X : Type} [MetricSpace X] [RadialMetricAction X] [IsC
     {y : X} {t c : ℝ} (ht : ∀ i, conePairing y (x i) = t) (hc : ∀ k, radius (x k) ^ 2 ≤ c)
     (hopImpl : ∀ k w, conePairing w (x k) + conePairing w (z k) ≤ 0) (ho : ∀ i k, i < k → conePairing (x i) (z k) = 0) :
     t ≤ 0 := by
-  have hx : ∀ k, conePairing (RadialMetricAction.succBoxMem x k) (x k) ≤ 0 := fun k => by
+  have hx : ∀ k, conePairing (RadialMetricAction.partialBoxSum x k) (x k) ≤ 0 := fun k => by
     have := RadialMetricAction.rangeLeMatrix (z k) x k
     rw [Finset.sum_eq_zero fun i hi => by rw [matrixIdentity, ho i k (Finset.mem_range.1 hi)], matrixIdentity] at this
-    linarith [hopImpl k (RadialMetricAction.succBoxMem x k)]
-  replace hc : ∀ n : ℕ, radius (RadialMetricAction.succBoxMem x n) ^ 2 ≤ n * c := fun n => by
+    linarith [hopImpl k (RadialMetricAction.partialBoxSum x k)]
+  replace hc : ∀ n : ℕ, radius (RadialMetricAction.partialBoxSum x n) ^ 2 ≤ n * c := fun n => by
     induction n with
-    | zero => simp [RadialMetricAction.succBoxMem]
-    | succ n ih => rw [RadialMetricAction.succBoxMem, powEqMatrix]; push_cast; linarith [hc n, hx n]
+    | zero => simp [RadialMetricAction.partialBoxSum]
+    | succ n ih => rw [RadialMetricAction.partialBoxSum, powEqMatrix]; push_cast; linarith [hc n, hx n]
   exact tNonpos (C := c) (ξ := y) (fun n => by rw [succAddIdentityEq, mul_comm]; exact hc n)
     fun i => (ht i).ge.trans_eq (matrixIdentity _ _)
 

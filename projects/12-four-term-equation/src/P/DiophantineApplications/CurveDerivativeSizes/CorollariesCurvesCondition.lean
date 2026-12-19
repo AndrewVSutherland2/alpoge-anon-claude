@@ -65,6 +65,6 @@ def CharZeroMvPolynomialCondition_11 (G : ℕ → ℕ) : Prop := ∀ (F A : Type
 def LiftCondition_65 : Prop := CardNatAbsCondition_2 → MvPolynomialCoeffCondition_2
 def LiftCondition_63 : Prop := CardNatAbsCondition_2 → MvPolynomialCoeffCondition_2 → ∀ G G' : ℕ → ℕ, Lift G G' → PowerSeriesCardCondition G'
 def CorollariesCurvesCondition_2 : Prop := CardNatAbsCondition_2 → PowerSeriesConstantCoeffCondition
-def CorollariesCurvesCondition : Prop := ValuationConditionJumpCondition → CardNatAbsCondition_2 → MvPolynomialCoeffCondition_2 → ∀ G G' : ℕ → ℕ, ClosedConditionDimCondition 1 G G' → CharZeroMvPolynomialCondition_11 G'
+def CorollariesCurvesCondition : Prop := GrowthIterationLaws → CardNatAbsCondition_2 → MvPolynomialCoeffCondition_2 → ∀ G G' : ℕ → ℕ, JumpLift 1 G G' → CharZeroMvPolynomialCondition_11 G'
 
 end Corollaries.Curves

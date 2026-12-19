@@ -27,13 +27,13 @@ theorem keyNumberField_3 : RelativeInequalityAtMaxLogCondition := by
       ¬ (p : ℤ) ∣ discr F → ZModMatrixCondition_2 W p := by
     intro F _ _ W p hΔ hValueNonneg_31 hp hB hD
     let σ : F →+* ℂ := (Classical.arbitrary (NumberField.InfinitePlace F)).embedding
-    have memComplSingletonIff : 20 ≤ p := le_of_lt (lt_of_le_of_lt (le_max_left _ _) hB)
+    have argumentInProof_436 : 20 ≤ p := le_of_lt (lt_of_le_of_lt (le_max_left _ _) hB)
     have hD1 : (1 : ℝ) ≤ |(discr F : ℝ)| := by
       have : (1 : ℤ) ≤ |discr F| := Int.one_le_abs (discr_ne_zero F)
       exact_mod_cast this
     have hcast : ((discr F).natAbs : ℝ) = |(discr F : ℝ)| := by
       rw [Nat.cast_natAbs, Int.cast_abs]
-    refine hF F W p hΔ hp memComplSingletonIff hD
+    refine hF F W p hΔ hp argumentInProof_436 hD
       (hU F (1 + 1 / 100) (A (finrank ℚ F) * (1 + log |(discr F : ℝ)|)) (by norm_num)
         (by norm_num) ?_ (logDiscr_13 (by exact_mod_cast hA (finrank ℚ F))) W σ p hΔ (hValueNonneg_31 σ) hp ?_)
     · have : 0 ≤ log |(discr F : ℝ)| := log_nonneg hD1

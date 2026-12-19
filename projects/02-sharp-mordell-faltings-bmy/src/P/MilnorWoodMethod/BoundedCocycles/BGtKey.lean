@@ -36,11 +36,11 @@ private lemma distBound_297 {n : ℕ} {F : Space n → ℂ} {y z w : Space n} {s
       _ = s := add_halves s
   have hHasDerivAtEqDifferentiableAt : DifferentiableOn ℂ φ (ball 0 R) :=
     hF.comp ((differentiable_const _).add (differentiable_id.smul_const _)).differentiableOn hmem
-  have hConstantCoeffEqZero : φ 0 = F z := by simp [φ]
+  have argumentInProof_407 : φ 0 = F z := by simp [φ]
   have hφ1 : φ 1 = F w := by simp [φ]
   have hmaps : MapsTo φ (ball 0 R) (closedBall (φ 0) (2 * b)) := by
     intro t ht
-    rw [mem_closedBall, hConstantCoeffEqZero, dist_eq_norm]
+    rw [mem_closedBall, argumentInProof_407, dist_eq_norm]
     have h1 := hb _ (hmem t ht)
     have h2 := hb z (ball_subset_ball (half_le_self hs.le) hz)
     calc ‖φ t - F z‖ ≤ ‖φ t‖ + ‖F z‖ := norm_sub_le _ _
@@ -49,7 +49,7 @@ private lemma distBound_297 {n : ℕ} {F : Space n → ℂ} {y z w : Space n} {s
     rw [mem_ball, dist_zero_right, norm_one, lt_div_iff₀ hd, one_mul]
     exact hw
   have key := Complex.dist_le_div_mul_dist_of_mapsTo_ball hHasDerivAtEqDifferentiableAt hmaps hBallEqBy
-  rw [hConstantCoeffEqZero, hφ1, dist_zero_right, norm_one, mul_one] at key
+  rw [argumentInProof_407, hφ1, dist_zero_right, norm_one, mul_one] at key
   calc dist (F w) (F z) ≤ 2 * b / R := key
     _ = 4 * b / s * d := by
       simp only [R]

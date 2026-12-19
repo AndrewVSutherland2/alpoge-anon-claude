@@ -3,7 +3,7 @@ set_option autoImplicit false
 noncomputable section
 namespace SiegelModularVarieties.GaloisOrbitLemmas
 open Matrix Complex Filter Topology Metric
-open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof zilberPinkHeightsIdentity SubMatrixLowRelEqCases)
+open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof halfPlaneWeight SubMatrixLowRelEqCases)
 open MvPolynomial (eval)
 
 theorem totalDegreeNeZero_3 {d : Type} [Fintype d] (D : MvPolynomial d ℂ) (hD : D ≠ 0) :
@@ -22,10 +22,10 @@ theorem addLePow_101 (X Z : ℝ) (hX : 2 ≤ X) (hZImpl : Z = X ^ 3 + X + 8) :
     2 * X + 3 ≤ Z ∧ 2 * Z + 1 ≤ X ^ 14 ∧ X * (2 * Z + 2) + 3 ≤ X ^ 9 ∧ 2 * (X + 1) ^ 2 ≤ X ^ 5 ∧ X ^ 9 ≤ X ^ 14 := by
   have d : ∀ n : ℕ, 2 * X ^ n ≤ X ^ (n + 1) := fun n => by
     rw [pow_succ']; exact mul_le_mul_of_nonneg_right hX (by positivity)
-  have d1 := d 1; have d2 := d 2; have d3 := d 3; have mulLePow := d 4; have valuationIdentity_8 := d 5; have valueEqZero_18 := d 6
+  have d1 := d 1; have d2 := d 2; have d3 := d 3; have mulLePow := d 4; have valuationIdentity_8 := d 5; have argumentInProof_441 := d 6
   have hPrimrecGtZip := d 7; have eventuallyMem := d 8
   have e : X ^ 9 ≤ X ^ 14 := pow_le_pow_right₀ (by linarith) (by norm_num)
-  norm_num at d1 d2 d3 mulLePow valuationIdentity_8 valueEqZero_18 hPrimrecGtZip eventuallyMem
+  norm_num at d1 d2 d3 mulLePow valuationIdentity_8 argumentInProof_441 hPrimrecGtZip eventuallyMem
   have h7 : 2 * Z + 2 ≤ X ^ 7 := by linarith
   have h8Impl : X * (2 * Z + 2) ≤ X ^ 8 := by
     rw [pow_succ' X 7]; exact mul_le_mul_of_nonneg_left h7 (by linarith)
@@ -106,13 +106,13 @@ theorem equivPerm_5 : SymCondition_4 := by
     simp [evalGt, mvPolynomialInProof_16]
   · obtain ⟨f, hf1, hf2, hf3Impl⟩ := res _ h X Z q A (fun i => o i) hS hqnImpl hAlgebraMapIdentity_19 fun i => ⟨hA i, by simpa using hWithZeroIdentity_4 i⟩
     simp only [Int.cast_natCast, ← hb] at hf3Impl
-    have rEqZero : f ≠ 0 := by
+    have argumentInProof_438 : f ≠ 0 := by
       rintro rfl
       have := hf3Impl 0
       rw [map_zero, zero_smul, add_zero] at this
       exact mul_ne_zero (pow_ne_zero _ hqCImpl) hb0Impl this.symm
-    have hs := sep (Polynomial.X * f) (f.natDegree + 1) _ (mul_ne_zero Polynomial.X_ne_zero rEqZero)
-      (Polynomial.natDegree_X_mul rEqZero).le (fun i => by
+    have hs := sep (Polynomial.X * f) (f.natDegree + 1) _ (mul_ne_zero Polynomial.X_ne_zero argumentInProof_438)
+      (Polynomial.natDegree_X_mul argumentInProof_438).le (fun i => by
         rcases i with _ | i
         · simpa using (Real.exp_pos (X * (2 * Z + 2))).le
         · rw [Polynomial.coeff_X_mul]; exact hf2 i)

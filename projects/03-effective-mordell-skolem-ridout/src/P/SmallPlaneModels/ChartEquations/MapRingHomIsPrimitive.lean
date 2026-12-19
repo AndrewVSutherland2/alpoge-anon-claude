@@ -134,7 +134,7 @@ theorem pairInProof_6 : C.HeightOneSpectrumMonicPolynomialData (C.pair l).1 (C.p
     rw [← natDegree_map_eq_of_injective hInjectiveIdentity_33, hN',
       natDegree_map_eq_of_injective (map_injective _ (algebraMap X.F X.existsCharZeroIsAlgClosed_2).injective)]
     exact natDegree_le_of_degree_le hTotalDegreeLeD.le
-  have hIsIntegralIdentity_22 := mvPolynomialInProof_1021.abcAndLogarithmicRadicalBoundIffIs hbound.1 hElimInrIdentity
+  have hIsIntegralIdentity_22 := mvPolynomialInProof_1021.mem_integralClosure_of_mem hbound.1 hElimInrIdentity
   have hCoeffIdentity_98 : ∀ i, (((C.fieldIdentityInl_2 A B).coeff 0).map (algebraMap X.F X.existsCharZeroIsAlgClosed_2)).coeff i ∈ R.valuationSubringInProof_11 := fun i => by
     rw [coeff_map, ValuationSubring.mem_comap, ← IsScalarTower.algebraMap_apply]
     exact ((X.place l hl).liesOver _).2 (Frame.rangeMonomialCoeff hIsIntegralIdentity_22 0 i)

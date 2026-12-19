@@ -253,7 +253,7 @@ theorem dominantModulusIdentity {s : ℕ} {β : Fin s → ℂ} {Q : Fin s → �
   · rw [hc] at hci
     exact le_natDegree_of_ne_zero hci
 
-theorem hformIntCastIm : IsRecurrenceSkolemPeriodCondition_7 := by
+theorem hformIntCastIm : DominantRootOfNotOscillating := by
   intro k H a u _ r _ s β Q hform hs isOscillatingClass
   obtain ⟨hinj, hβ, hQ, hu⟩ := hform
   refine dominantModulusIdentity hinj hβ hQ (fun m => ?_) hs isOscillatingClass

@@ -3,7 +3,7 @@ import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.ExplicitFormulaBounds.IsGreatestIsSquare
 import P.ClassFieldTheory.ExplicitFormulaBounds.AnalyticOrderNatAtCore
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace Core
 namespace AnalyticOrderNatAtLogDerivTheory
 
@@ -51,4 +51,4 @@ theorem prodGt_36 {ι : Type*} (S : Finset ι) (F : ι → ℂ → ℂ)
 
 end AnalyticOrderNatAtLogDerivTheory
 end Core
-end DeductionImpl
+end ClassFieldTheory

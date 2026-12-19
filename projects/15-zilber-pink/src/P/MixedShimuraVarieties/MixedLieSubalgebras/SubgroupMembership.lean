@@ -48,27 +48,27 @@ theorem mapDomainEqDegree {o κ : Type} (π : o → κ → κ) (e : ℕ) (β : o
     rw [Finsupp.mapDomain_single, Finsupp.smul_single, smul_eq_mul]
     exact ⟨by simp [-Finsupp.single_mul], fun χ => by simp [-Finsupp.single_mul, mul_assoc], fun x y s h => by
       simp [-Finsupp.single_mul, pow_mul, h, mul_pow, pow_right_comm _ n]⟩
-theorem subgroupMembership_5 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) {M : ℕ} {𝒯 : Finset (Finset (toLexInProof g M))} (submoduleInProof_8 : OffMonoBaseVarTData g r M 𝒯) {𝔲 : Sub r}
+theorem subgroupMembership_5 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) {M : ℕ} {𝒯 : Finset (Finset (toLexInProof g M))} (argumentInProof_510 : OffMonoBaseVarTData g r M 𝒯) {𝔲 : Sub r}
     (Z : mvPowerSeries_2 g r M 𝔲) {γ : submoduleAddSubmonoid (g + r)} (hγ : baseVarInProof γ) : ∃ Z' : mvPowerSeries_2 g r M 𝔲, ∀ δ ∈ subgroupInProof_5 g r M, ∀ T ∈ Z.idealMvPowerSeries ∩ Z.Z,
       arithmeticActionImpl (γ * δ).1 T ∈ Z'.idealMvPowerSeries ∩ Z'.Z := by
-  obtain ⟨e, e0, h⟩ := submoduleInProof_8.mono
+  obtain ⟨e, e0, h⟩ := argumentInProof_510.mono
   obtain ⟨π, ζ, h1, -, h2⟩ := h γ hγ
   have t := mapDomainEqDegree (fun o => π o) e
   refine ⟨⟨_, _, fun i => (t _).1.trans ((congrArg _ (Z.deg i)).trans (t _).1.symm), fun S hS a => Z.ind S hS fun i =>
     ⟨Z.deg i, fun S' b => mul_left_cancel₀ (Nat.cast_ne_zero.2 e0.ne') (((t _).2.1 fun o => inlIdentity o ⬝ᵥ S' *ᵥ inlIdentity o).symm.trans
       (((a i).2 S' b).trans ((t _).2.1 fun o => inlIdentity o ⬝ᵥ S' *ᵥ inlIdentity o)))⟩⟩, fun δ hδ T ⟨⟨a, b⟩, c⟩ => ?_⟩
-  obtain ⟨d1, d2⟩ := (submoduleInProof_8.mem δ).1 hδ
+  obtain ⟨d1, d2⟩ := (argumentInProof_510.mem δ).1 hδ
   obtain ⟨u, -, d3⟩ := d2 T a
   obtain ⟨s, -, mulLePow⟩ := h2 _ (arithmeticActionMembership G l d1 a)
   rw [← arithmeticActionIdentity G l d1 hγ a, d3] at mulLePow
   have m := arithmeticActionMembership G l (baseVarInProof_5 l hγ d1) a
   have valuationIdentity_8 : ∀ k : elimAddCases g r M, co M (arithmeticActionImpl (γ * δ).1 T) (k.1, π k.1 k.2) ^ e = (s * u) ^ e * co M T k ^ e := fun k => by
     rw [mulLePow, Pi.smul_apply, smul_eq_mul, mul_pow, mul_pow, h1, mul_one, mul_pow, mul_pow, mul_assoc]
-  have valueEqZero_18 : (s * u) ^ e ≠ 0 := fun z => ((submoduleInProof_8.off _ m).2 none).elim fun k hk => pow_ne_zero e hk (by
+  have argumentInProof_441 : (s * u) ^ e ≠ 0 := fun z => ((argumentInProof_510.off _ m).2 none).elim fun k hk => pow_ne_zero e hk (by
     simpa [z] using valuationIdentity_8 (none, (π none).symm k))
   have hPrimrecGtZip := fun β => (t β).2.2 _ _ _ valuationIdentity_8
-  exact ⟨⟨m, fun i => ⟨(hPrimrecGtZip _).trans_ne (mul_ne_zero (pow_ne_zero _ valueEqZero_18) (pow_ne_zero _ (b i).1)), (hPrimrecGtZip _).trans_ne
-    (mul_ne_zero (pow_ne_zero _ valueEqZero_18) (pow_ne_zero _ (b i).2))⟩⟩, m, funext fun i => (hPrimrecGtZip _).trans
+  exact ⟨⟨m, fun i => ⟨(hPrimrecGtZip _).trans_ne (mul_ne_zero (pow_ne_zero _ argumentInProof_441) (pow_ne_zero _ (b i).1)), (hPrimrecGtZip _).trans_ne
+    (mul_ne_zero (pow_ne_zero _ argumentInProof_441) (pow_ne_zero _ (b i).2))⟩⟩, m, funext fun i => (hPrimrecGtZip _).trans
       ((congrArg₂ (_ ^ · * · ^ e) (Z.deg i) (congrFun c.2 i)).trans (hPrimrecGtZip _).symm)⟩
 
 end N

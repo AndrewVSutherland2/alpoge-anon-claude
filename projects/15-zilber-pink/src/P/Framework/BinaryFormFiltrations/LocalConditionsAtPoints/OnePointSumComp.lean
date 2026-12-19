@@ -22,7 +22,7 @@ theorem rangeIdentity_145 {e : ℕ} {A : M.Sub (Fin e)} {a : ℕ → ℝ} (h : r
 theorem mulIdentity_666 {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) {z : M.F} {R : ℕ} (hz : IsIntegerStepWithin z R) {q : ℕ}
     (hq : 2 * R ≤ q) : subInProof_50 (subInProof_112 g z R q) = q * onePoint_11 z R - onePoint_10 z R := by
   refine (submoduleIdentityEqRange _ _).trans ((Finset.sum_congr rfl fun d _ => rangeIdentity_145 ?_).trans (rangeEqMul hz hq))
-  rw [submoduleInProof_28.maximalIdealMembership, ComapEqTruncTheory.subInfBotEq (ComapEqTruncTheory.comapSubmoduleEqBot_2 (matrixNeZero_2 hg _)), sumIdentity_7,
+  rw [submoduleInProof_28.maximalIdealMembership, ComapEqTruncTheory.subInfBotEq (ComapEqTruncTheory.comapEqBot_2 (matrixNeZero_2 hg _)), sumIdentity_7,
     Fin.sum_univ_eq_sum_range (fun j => rank (z.step (R - j)))]
 
 variable [Infinite K]

@@ -24,12 +24,12 @@ abbrev lamInProof := ArithmeticProofFramework.Ultralimits.lamInProof S.d R S.lam
 abbrev sInfInlCondition := ArithmeticProofFramework.Ultralimits.sInfInlCondition S.d R S.lam
 def ht (y : ℕ → S.A.M.F) : ℝ := ultralimit R.U fun i => S.d.D (y i) / ((S.lam i : ℝ) ^ 2 * R.J i)
 
-theorem lipschitzWithGt (g : ProjectiveVarietiesImpl) (i : ℕ) : LipschitzWith 1 fun y : S.A.M.F => g i • y :=
+theorem lipschitzWithGt (g : RenamingSeq) (i : ℕ) : LipschitzWith 1 fun y : S.A.M.F => g i • y :=
   (S.A.toGaussianGeometry.isometryInProof_2 (g i)).lipschitzWith
-theorem existsFilter (g : ProjectiveVarietiesImpl) : ∃ C, ∀ᶠ i in (R.U : Filter ℕ),
+theorem existsFilter (g : RenamingSeq) : ∃ C, ∀ᶠ i in (R.U : Filter ℕ),
     |1 / (S.lam i : ℝ)| * dist (g i • (0 : S.A.M.F)) 0 ≤ C :=
   ⟨0, .of_forall fun i => by rw [GaussianGeometry.arithmeticActionLeftMulMatrix, GaussianGeometry.existsFilter, dist_self, mul_zero]⟩
-def filterInProof_13 (g : ProjectiveVarietiesImpl) : S.filterInProof_6 → S.filterInProof_6 := (separationQuotientUltrafilter.injectiveEqIsPushout (fun i y => g i • y) 1 (S.lipschitzWithGt g) (S.existsFilter g)).choose
+def filterInProof_13 (g : RenamingSeq) : S.filterInProof_6 → S.filterInProof_6 := (separationQuotientUltrafilter.injectiveEqIsPushout (fun i y => g i • y) 1 (S.lipschitzWithGt g) (S.existsFilter g)).choose
 theorem lipschitzWithGtLam (a : ℝ≥0) (i : ℕ) : LipschitzWith 1 fun y : S.A.M.F => (y.truncate (a * S.lam i)).shiftByNegFirstMoment :=
   .of_dist_le_mul fun y z => (L2Filtration.distBound_2 (matrixIdentity_7 S.A) _ _).trans ((L2Filtration.lipschitzWithGtLam _).dist_le_mul y z)
 theorem existsFilter_2 (a : ℝ≥0) : ∃ C, ∀ᶠ i in (R.U : Filter ℕ),
@@ -40,19 +40,19 @@ def filterInProof_12 (a : ℝ≥0) : S.filterInProof_6 → S.filterInProof_6 :=
 
 private abbrev submoduleInProof_22 := UltrafilterMetricSpaceBddData R.U (fun _ => S.A.M.F) (fun _ => 0) fun i => 1 / (S.lam i : ℝ)
 
-private theorem lipschitzWithFilter (g : ProjectiveVarietiesImpl) : LipschitzWith 1 (S.filterInProof_13 g) :=
+private theorem lipschitzWithFilter (g : RenamingSeq) : LipschitzWith 1 (S.filterInProof_13 g) :=
   (separationQuotientUltrafilter.injectiveEqIsPushout _ 1 (S.lipschitzWithGt g) (S.existsFilter g)).choose_spec.1
 
 private def submoduleInProof_22.map {S : IndepCondition R} (f : ℕ → S.A.M.F → S.A.M.F) (evalBoundInProof : ∀ i, LipschitzWith 1 (f i))
     (zero : ∀ i, f i 0 = 0) (p : S.submoduleInProof_22) : S.submoduleInProof_22 :=
   ⟨fun i => f i (p.val i), p.bdd.imp fun _ h => h.mono fun i hi => le_trans
     (mul_le_mul_of_nonneg_left (by simpa [zero] using (evalBoundInProof i).dist_le_mul (p.val i) 0) (abs_nonneg _)) hi⟩
-private def submoduleInProof_22.valuationStrictBound {S : IndepCondition R} (g : ProjectiveVarietiesImpl) : S.submoduleInProof_22 → S.submoduleInProof_22 :=
+private def submoduleInProof_22.valuationStrictBound {S : IndepCondition R} (g : RenamingSeq) : S.submoduleInProof_22 → S.submoduleInProof_22 :=
   submoduleInProof_22.map (fun i y => g i • y) (S.lipschitzWithGt g) fun i => S.A.toGaussianGeometry.existsFilter (g i)
 private def submoduleInProof_22.inlConditionLeDist {S : IndepCondition R} (a : ℝ≥0) : S.submoduleInProof_22 → S.submoduleInProof_22 :=
   submoduleInProof_22.map (fun i y => (y.truncate (a * S.lam i)).shiftByNegFirstMoment) (S.lipschitzWithGtLam a) fun i => by rw [TransIsBigOCeilLtAddOneTheory.existsFilter_2, L2Filtration.valueEqZero_42]
 
-private theorem filterIdentity_29 (g : ProjectiveVarietiesImpl) (p : S.submoduleInProof_22) : S.filterInProof_13 g (separationQuotientUltrafilter.mk p) = separationQuotientUltrafilter.mk (p.valuationStrictBound g) :=
+private theorem filterIdentity_29 (g : RenamingSeq) (p : S.submoduleInProof_22) : S.filterInProof_13 g (separationQuotientUltrafilter.mk p) = separationQuotientUltrafilter.mk (p.valuationStrictBound g) :=
   (separationQuotientUltrafilter.injectiveEqIsPushout _ 1 (S.lipschitzWithGt g) (S.existsFilter g)).choose_spec.2 p _ fun _ => rfl
 private theorem filterIdentity_20 (a : ℝ≥0) (p : S.submoduleInProof_22) : S.filterInProof_12 a (separationQuotientUltrafilter.mk p) = separationQuotientUltrafilter.mk (p.inlConditionLeDist a) :=
   (separationQuotientUltrafilter.injectiveEqIsPushout _ 1 (S.lipschitzWithGtLam a) (S.existsFilter_2 a)).choose_spec.2 p _ fun _ => rfl
@@ -106,10 +106,10 @@ theorem InlCondition.tendstoGtLam (h : S.InlCondition y x) :
     Tendsto (fun i => dist (y i) (y i).shiftByNegFirstMoment / S.lam i) (R.U : Filter ℕ) (𝓝 0) := by
   have centre : Tendsto (fun i => dist (y i) (y i).shiftByNegFirstMoment / S.lam i) (R.U : Filter ℕ) (𝓝 0) := by
     simpa only [distIdentity_7 (matrixIdentity_7 S.A)] using h.1.mean.abs_left.tendsto_div_nhds_zero
-  have fueterPolyaConjectureStatement : Tendsto (fun i => RadialMetricAction.radius (y i) / S.lam i) (R.U : Filter ℕ) (𝓝 (RadialMetricAction.radius x)) := by
+  have argumentInProof_144 : Tendsto (fun i => RadialMetricAction.radius (y i) / S.lam i) (R.U : Filter ℕ) (𝓝 (RadialMetricAction.radius x)) := by
     obtain ⟨-, b, rfl⟩ := h
     exact (separationQuotientUltrafilter.tendstoGtLam ⟨y, b⟩).congr fun i => lamIdentity_14 S i _
-  refine ⟨fueterPolyaConjectureStatement, fueterPolyaConjectureStatement.congr_dist (squeeze_zero (fun _ => dist_nonneg) (fun i => ?_) centre), centre⟩
+  refine ⟨argumentInProof_144, argumentInProof_144.congr_dist (squeeze_zero (fun _ => dist_nonneg) (fun i => ?_) centre), centre⟩
   rw [Real.dist_eq, ← sub_div, abs_div, Nat.abs_cast]
   exact div_le_div_of_nonneg_right (abs_dist_sub_le _ _ 0) (Nat.cast_nonneg _)
 theorem IntegralIdentityLogCondition.tendstoBound_3 (h : S.IntegralIdentityLogCondition y) :
@@ -139,10 +139,10 @@ theorem supportMonomialIdentity (y : ℕ → S.A.M.F) (ρ : ℕ → ℕ)
     simp only [y']
     split_ifs with hi
     exacts [hi, ⟨.aevalIff, BinaryForms.IsIntegerStepWithin.aevalIff.lamInProof_2 (Nat.zero_le _)⟩]
-  have statement_eq_proof_type : ∀ᶠ i in (R.U : Filter ℕ), y' i = y i := h.mono fun i hi => ite_eq_left hi
+  have argumentInProof_159 : ∀ᶠ i in (R.U : Filter ℕ), y' i = y i := h.mono fun i hi => ite_eq_left hi
   exact ⟨y', ⟨fun i => (good i).1, ⟨ρ, fun i => (good i).2, hρ⟩,
-    hm.congr' (statement_eq_proof_type.mono fun i hi => by simp only [hi]) .rfl,
-    hD.congr' (statement_eq_proof_type.mono fun i hi => by simp only [hi]) .rfl⟩, fun i => (good i).2, statement_eq_proof_type⟩
+    hm.congr' (argumentInProof_159.mono fun i hi => by simp only [hi]) .rfl,
+    hD.congr' (argumentInProof_159.mono fun i hi => by simp only [hi]) .rfl⟩, fun i => (good i).2, argumentInProof_159⟩
 private theorem IntegralIdentityLogCondition.heightLogHeight (h : S.IntegralIdentityLogCondition y) (h' : S.IntegralIdentityLogCondition y') {t : ℝ} (le : ∀ i, S.d.D (y' i) ≤ t * S.d.D (y i)) :
     S.ht y' ≤ t * S.ht y :=
   le_of_tendsto_of_tendsto h'.tendstoBound_3.1 (h.tendstoBound_3.1.const_mul t) ((lamPos S).mono fun i hi => by
@@ -187,15 +187,15 @@ theorem InlCondition.smul (h : S.InlCondition y x) (t : ℝ≥0) : ∃ y', S.Inl
     (∀ i, dist (y' i) (t • y i) ≤ 2) ∧
     ∀ i ρ, BinaryForms.IsIntegerStepWithin (y i) ρ → BinaryForms.IsIntegerStepWithin (y' i) (⌈(t : ℝ) * ρ⌉₊ + 1) := by
   obtain ⟨adm, b, rfl⟩ := h
-  choose y' fin hD isOpenMemTarget lab using fun i => existsAlgebraMapRange S.d (adm.fin i) t
+  choose y' fin hD argumentInProof_479 lab using fun i => existsAlgebraMapRange S.d (adm.fin i) t
   obtain ⟨ρ, hy, hρ⟩ := adm.range
   have e : Tendsto (fun i => dist (t • y i) (y' i) / S.lam i) (R.U : Filter ℕ) (𝓝 0) :=
-    tendstoGtDist_6 (.of_forall fun i => (dist_comm _ _).trans_le (isOpenMemTarget i))
+    tendstoGtDist_6 (.of_forall fun i => (dist_comm _ _).trans_le (argumentInProof_479 i))
   have hMulVecLinIdentity : S.IntegralIdentityLogCondition y' :=
     ⟨fin, ⟨_, fun i => lab i _ (hy i), addEqFilter (fun i => by positivity) (hρ.const_mul_left t) 1⟩,
       filterIdentity_32 (by simpa only [L2Filtration.mulIdentity_2] using adm.mean.const_mul_left t) e, IntegralIdentityLogCondition.filterIdentity_10 adm fin hD⟩
-  exact ⟨y', submoduleInProof_22.rep (separationQuotientUltrafilter.distTendstoNhdsUnique t ⟨y, b⟩) hMulVecLinIdentity e, IntegralIdentityLogCondition.heightLogHeight adm hMulVecLinIdentity hD, isOpenMemTarget, lab⟩
-theorem InlCondition.valuationStrictBound (h : S.InlCondition y x) (g : ProjectiveVarietiesImpl) :
+  exact ⟨y', submoduleInProof_22.rep (separationQuotientUltrafilter.distTendstoNhdsUnique t ⟨y, b⟩) hMulVecLinIdentity e, IntegralIdentityLogCondition.heightLogHeight adm hMulVecLinIdentity hD, argumentInProof_479, lab⟩
+theorem InlCondition.valuationStrictBound (h : S.InlCondition y x) (g : RenamingSeq) :
     S.InlCondition (fun i => g i • y i) (S.filterInProof_13 g x) ∧ S.ht (fun i => g i • y i) = S.ht y := by
   obtain ⟨adm, b, rfl⟩ := h
   have hD : ∀ i, S.d.D (g i • y i) = S.d.D (y i) := fun i => S.d.actNatAbsEq (g i) (adm.fin i)
@@ -209,17 +209,17 @@ theorem InlCondition.inlConditionLeDist (h : S.InlCondition y x) (a : ℝ≥0) :
     ∀ i, BinaryForms.IsIntegerStepWithin (y' i) ⌈((2 * a : ℝ≥0) : ℝ) * S.lam i⌉₊ := by
   obtain ⟨adm, b, rfl⟩ := h
   obtain ⟨ρ, hy, -⟩ := adm.range
-  choose y' fin hD isOpenMemTarget lab using fun i => distBound_29 S.d (adm.fin i) (hy i) (a * S.lam i)
+  choose y' fin hD argumentInProof_479 lab using fun i => distBound_29 S.d (adm.fin i) (hy i) (a * S.lam i)
   have lab' : ∀ i, BinaryForms.IsIntegerStepWithin (y' i) ⌈((2 * a : ℝ≥0) : ℝ) * S.lam i⌉₊ := fun i => by
     simpa only [NNReal.coe_mul, NNReal.coe_ofNat, NNReal.coe_natCast, mul_assoc] using lab i
   have hD' : ∀ i, S.d.D (y' i) ≤ 1 * S.d.D (y i) := fun i => (hD i).trans_eq (one_mul _).symm
   have e : Tendsto (fun i => dist ((y i).truncate (a * S.lam i)).shiftByNegFirstMoment (y' i) / S.lam i) (R.U : Filter ℕ) (𝓝 0) :=
-    tendstoGtDist_6 (.of_forall fun i => (dist_comm _ _).trans_le (isOpenMemTarget i))
+    tendstoGtDist_6 (.of_forall fun i => (dist_comm _ _).trans_le (argumentInProof_479 i))
   have hMulVecLinIdentity : S.IntegralIdentityLogCondition y' :=
     ⟨fin, ⟨_, lab', addEqFilter (fun i => by positivity) ((lamEqFilter S).const_mul_left _) 0⟩,
       filterIdentity_32 (by simpa only [L2Filtration.valueEqZero_13 (matrixIdentity_7 S.A)] using isLittleO_zero _ _) e,
       IntegralIdentityLogCondition.filterIdentity_10 adm fin hD'⟩
-  refine ⟨y', ?_, one_mul (S.ht y) ▸ IntegralIdentityLogCondition.heightLogHeight adm hMulVecLinIdentity hD', fun i => (isOpenMemTarget i).trans (by norm_num), lab'⟩
+  refine ⟨y', ?_, one_mul (S.ht y) ▸ IntegralIdentityLogCondition.heightLogHeight adm hMulVecLinIdentity hD', fun i => (argumentInProof_479 i).trans (by norm_num), lab'⟩
   rw [S.filterIdentity_20 a ⟨y, b⟩]
   exact submoduleInProof_22.rep _ hMulVecLinIdentity e
 
@@ -263,7 +263,7 @@ private theorem lamInProof_5.box {a a'} (h : x ∈ S.lamInProof_5 a) (h' : z ∈
   have h₃ := Nat.ceil_lt_add_one (show 0 ≤ (a' : ℝ) * S.lam i by positivity)
   push_cast
   linarith
-private theorem lamInProof_5.valuationStrictBound {a} (h : x ∈ S.lamInProof_5 a) (g : ProjectiveVarietiesImpl) : S.filterInProof_13 g x ∈ S.lamInProof_5 a := by
+private theorem lamInProof_5.valuationStrictBound {a} (h : x ∈ S.lamInProof_5 a) (g : RenamingSeq) : S.filterInProof_13 g x ∈ S.lamInProof_5 a := by
   obtain ⟨y, rep, hy⟩ := h
   exact ⟨_, (InlCondition.valuationStrictBound rep g).1, hy.mono fun i hi => mapTopMapBot hi (g i)⟩
 private theorem InlCondition.filterMemLam (h : S.InlCondition y x) (a : ℝ≥0) : S.filterInProof_12 a x ∈ S.lamInProof_5 (2 * a) := by
@@ -302,18 +302,18 @@ theorem lamGtRange : ∀ x ∈ S.lamInProof, ∀ z ∈ S.lamInProof, x ⊞₂ z 
   obtain ⟨a, ha⟩ := Set.mem_iUnion.1 hx
   obtain ⟨a', ha'⟩ := Set.mem_iUnion.1 hz
   exact Set.mem_iUnion.2 ⟨_, lamInProof_5.box ha ha'⟩
-theorem filterMemLam_3 (g : ProjectiveVarietiesImpl) : ∀ x ∈ S.lamInProof, S.filterInProof_13 g x ∈ S.lamInProof :=
+theorem filterMemLam_3 (g : RenamingSeq) : ∀ x ∈ S.lamInProof, S.filterInProof_13 g x ∈ S.lamInProof :=
   coeffMapToIntAlgHom (S.lipschitzWithFilter g).continuous (fun _ _ h => ⟨_, (h.valuationStrictBound g).1⟩) fun a _ h => ⟨a, lamInProof_5.valuationStrictBound h g⟩
 theorem filterMemLam (a : ℝ≥0) : ∀ x ∈ S.lamInProof, S.filterInProof_12 a x ∈ S.lamInProof_5 (2 * a) :=
   fun _ ⟨⟨_, hy⟩, _⟩ => InlCondition.filterMemLam hy a
 theorem filterEqX (x : S.filterInProof_6) : S.filterInProof_13 1 x = x := by
   obtain ⟨p, rfl⟩ := separationQuotientUltrafilter.surjectiveInProof_2 x
   exact (S.filterIdentity_29 1 p).trans (separationQuotientUltrafilter.mk_congrImpl (.of_forall fun i => one_smul _ (p.val i)))
-theorem filterIdentity_13 (g h : ProjectiveVarietiesImpl) (x : S.filterInProof_6) : S.filterInProof_13 (g * h) x = S.filterInProof_13 g (S.filterInProof_13 h x) := by
+theorem filterIdentity_13 (g h : RenamingSeq) (x : S.filterInProof_6) : S.filterInProof_13 (g * h) x = S.filterInProof_13 g (S.filterInProof_13 h x) := by
   obtain ⟨p, rfl⟩ := separationQuotientUltrafilter.surjectiveInProof_2 x
   rw [S.filterIdentity_29, S.filterIdentity_29, S.filterIdentity_29]
   exact separationQuotientUltrafilter.mk_congrImpl (.of_forall fun i => mul_smul (g i) (h i) (p.val i))
-theorem filterIdentity_18 (g : ProjectiveVarietiesImpl) (x z : S.filterInProof_6) : S.filterInProof_13 g (x ⊞₂ z) = S.filterInProof_13 g x ⊞₂ S.filterInProof_13 g z := by
+theorem filterIdentity_18 (g : RenamingSeq) (x z : S.filterInProof_6) : S.filterInProof_13 g (x ⊞₂ z) = S.filterInProof_13 g x ⊞₂ S.filterInProof_13 g z := by
   obtain ⟨p, rfl⟩ := separationQuotientUltrafilter.surjectiveInProof_2 x
   obtain ⟨q, rfl⟩ := separationQuotientUltrafilter.surjectiveInProof_2 z
   obtain ⟨w, hw, sum⟩ := separationQuotientUltrafilter.existsDistBoundBox p q
@@ -322,11 +322,11 @@ theorem filterIdentity_18 (g : ProjectiveVarietiesImpl) (x z : S.filterInProof_6
   refine separationQuotientUltrafilter.mk_congrImpl (.of_forall fun i => ?_)
   rw [hw']
   exact (congrArg (g i • ·) (hw i)).trans (S.A.toGaussianGeometry.subgroupEquivNatAbsEq_2 (g i) _ _)
-theorem filterIdentity_7 (g : ProjectiveVarietiesImpl) (t : ℝ≥0) (x : S.filterInProof_6) : S.filterInProof_13 g (t • x) = t • S.filterInProof_13 g x := by
+theorem filterIdentity_7 (g : RenamingSeq) (t : ℝ≥0) (x : S.filterInProof_6) : S.filterInProof_13 g (t • x) = t • S.filterInProof_13 g x := by
   obtain ⟨p, rfl⟩ := separationQuotientUltrafilter.surjectiveInProof_2 x
   rw [separationQuotientUltrafilter.subfieldIdentityEq, S.filterIdentity_29, S.filterIdentity_29, separationQuotientUltrafilter.subfieldIdentityEq]
   exact separationQuotientUltrafilter.mk_congrImpl (.of_forall fun i => S.A.toGaussianGeometry.subgroupEquivNatAbsEq (g i) t (p.val i))
-theorem matrixIdentity_389 (g : ProjectiveVarietiesImpl) (x z : S.filterInProof_6) : RadialMetricAction.conePairing (S.filterInProof_13 g x) (S.filterInProof_13 g z) = RadialMetricAction.conePairing x z := by
+theorem matrixIdentity_389 (g : RenamingSeq) (x z : S.filterInProof_6) : RadialMetricAction.conePairing (S.filterInProof_13 g x) (S.filterInProof_13 g z) = RadialMetricAction.conePairing x z := by
   obtain ⟨p, rfl⟩ := separationQuotientUltrafilter.surjectiveInProof_2 x
   obtain ⟨q, rfl⟩ := separationQuotientUltrafilter.surjectiveInProof_2 z
   rw [S.filterIdentity_29, S.filterIdentity_29]

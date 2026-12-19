@@ -125,7 +125,7 @@ theorem addBound_331 {i : ℕ} (hi : i ≤ n) : rank (differentialEqAevalAeval P
     have h2 : (slice (finRotate 3) hd r).1 0 = i := by
       simpa [show (finRotate 3) 2 = 0 from rfl, Nat.sub_sub_self hi] using sliceEqSub (finRotate 3) hd r
     exact_mod_cast hπ.sub _ (by simpa [h2] using ((stepIff_5 P).1 hx).2 (slice (finRotate 3) hd r))
-  exact (comapSubmoduleSupLeLe _ hle).trans (add_le_add_left (strictMono_rank.monotone hZImpl) _)
+  exact (comapSupLeLe _ hle).trans (add_le_add_left (strictMono_rank.monotone hZImpl) _)
 theorem onePointInfty :
     IsIntegerStepWithin (onePointData (onePoint_7 p K) (onePoint_6 p P.H) ((p + 1) * P.c.R) OnePoint.infty) ((p + 1) * ((p + 1) * P.c.R)) := by
   have h := (dataOfPoints (onePoint_7 p K) (onePoint_6 p P.H) ((p + 1) * P.c.R)).onePointInfty (p := homogeneousCoords OnePoint.infty) (by simp [homogeneousCoords])

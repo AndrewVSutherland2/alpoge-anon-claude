@@ -12,27 +12,27 @@ variable {F : Type} [Field F] [NumberField F]
 
 private lemma normLeHeight_2 (hS : NumberFieldHeightOneSpectrum_6) (x : F) (σ : F →+* ℂ) :
     ‖σ x‖ ≤ mulHeight₁ x := by
-  have differentiableOnEqExp : Real.log (max 1 ‖σ x‖) ≤ logHeight₁ x := by
+  have argumentInProof_397 : Real.log (max 1 ‖σ x‖) ≤ logHeight₁ x := by
     rw [(hS F x).2.2]
     refine le_add_of_nonneg_of_le (finsum_nonneg fun v ↦ ?_) ?_
     · exact mul_nonneg (le_max_right _ _) (Real.log_natCast_nonneg _)
     · exact Finset.single_le_sum (f := fun τ : F →+* ℂ ↦ Real.log (max 1 ‖τ x‖))
         (fun τ _ ↦ Real.log_nonneg (le_max_left _ _)) (Finset.mem_univ σ)
   rw [logHeight₁_eq_log_mulHeight₁,
-    Real.log_le_log_iff (by positivity) (mulHeight₁_pos x)] at differentiableOnEqExp
-  exact (le_max_right _ _).trans differentiableOnEqExp
+    Real.log_le_log_iff (by positivity) (mulHeight₁_pos x)] at argumentInProof_397
+  exact (le_max_right _ _).trans argumentInProof_397
 
 private lemma mulHeightLeFinrank_11 {H : ℕ} {x : F} (hx : ht x ≤ H) :
     mulHeight₁ x ≤ 3 ^ (finrank ℚ F * H) := by
   have hd : (0 : ℝ) < finrank ℚ F := Nat.cast_pos.2 finrank_pos
-  have differentiableOnEqExp : logHeight₁ x ≤ ((finrank ℚ F * H : ℕ) : ℝ) := by
+  have argumentInProof_397 : logHeight₁ x ≤ ((finrank ℚ F * H : ℕ) : ℝ) := by
     rw [ht, div_le_iff₀ hd] at hx
     push_cast
     linarith
   calc mulHeight₁ x = Real.exp (logHeight₁ x) := (Real.exp_log (mulHeight₁_pos x)).symm
     _ ≤ Real.exp 1 ^ (finrank ℚ F * H) := by
       rw [← Real.exp_nat_mul, mul_one]
-      exact Real.exp_le_exp.2 differentiableOnEqExp
+      exact Real.exp_le_exp.2 argumentInProof_397
     _ ≤ 3 ^ (finrank ℚ F * H) := by
       gcongr
       exact Real.exp_one_lt_three.le

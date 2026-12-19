@@ -12,7 +12,7 @@ open ArithmeticProofFramework.ZerosVariant
 
 noncomputable section
 open scoped NNReal NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field
 
 theorem hcardAlgebraicNumbers (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (hS : PrimesCardCondition_3 L) :
@@ -112,4 +112,4 @@ theorem hcardAlgebraicNumbers (L : Type) [Field L] [NumberField L] [IsGalois ℚ
 theorem quantitativeInProof_9 (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (hH : NeZeroMeasurableConditionCondition L) : PrimesCardCondition L :=
   hcardAlgebraicNumbers L (mvPolynomialDvdAeval hH)
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

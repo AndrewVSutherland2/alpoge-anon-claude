@@ -46,10 +46,10 @@ private theorem dEqZero_31 {L : Type} [Field L] [Algebra S.k L] {o : Fin (S.r + 
 private theorem aevalIdentity_823 {P : S.G.Point K} (ι : K₀ →ₐ[S.k] K) {o : Fin (S.r + 1)}
     {ξ : Fin (S.r + 1) → K₀} (hξ : S.ω.AevalCondition o ξ) (homogeneousInProof_2 : P.SrcCompatAevalIffTgtData fun l => ι (ξ l)) (D : Derivation S.E K K)
     (a : Fin S.ω.g) : S.homogeneousRestrictScalars D P a = ∑ l, ι (aeval ξ (S.ω.c a o l)) * D (ι (ξ l)) := by
-  have hValueEqZero_25 : S.ω.AevalCondition o fun l => ι (ξ l) :=
+  have argumentInProof_424 : S.ω.AevalCondition o fun l => ι (ξ l) :=
     ⟨hξ.1, show ι (ξ o) = 1 by rw [hξ.2.1, map_one], fun i => by rw [aevalIdentity_197, hξ.2.2 i, map_zero]⟩
   change S.G.natDegreeIdentity S.homogeneous a (D.restrictScalars S.k) P = _
-  rw [LogForms.GroupLaw.evalIdentity_11 S.G S.homogeneous a _ homogeneousInProof_2 hValueEqZero_25]
+  rw [LogForms.GroupLaw.evalIdentity_11 S.G S.homogeneous a _ homogeneousInProof_2 argumentInProof_424]
   simp only [LogForms.value, aevalIdentity_197, Derivation.coe_restrictScalars]
 
 private theorem aevalIdentity_111 {P : S.G.Point K} (ι : K₀ →ₐ[S.k] K) {o : Fin (S.r + 1)}
@@ -98,7 +98,7 @@ private theorem submoduleMembership_168 {P : S.G.Point K} (ι : K₀ →ₐ[S.k]
   rw [hvImpl]
   exact Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨b₀ i, rfl⟩)
 
-private theorem rangeMembership_41 {P : S.G.Point K} (hA : S.StepSubmoduleSystemCondition P P) (ι : K₀ →ₐ[S.k] K) {o : Fin (S.r + 1)}
+private theorem rangeMembership_41 {P : S.G.Point K} (hA : S.SatisfiesLogFormRelations P P) (ι : K₀ →ₐ[S.k] K) {o : Fin (S.r + 1)}
     {ξ : Fin (S.r + 1) → K₀} (hξ : S.ω.AevalCondition o ξ) (hadj : IntermediateField.adjoin S.k (Set.range ξ) = ⊤)
     (homogeneousInProof_2 : P.SrcCompatAevalIffTgtData fun l => ι (ξ l)) {m : ℕ} (u : Fin m → Fin S.ω.g → K₀) (σ : Fin m → Fin S.ω.g)
     (sumApply : ∀ s s', u s (σ s') = if s = s' then 1 else 0)
@@ -153,7 +153,7 @@ private theorem rangeMembership_41 {P : S.G.Point K} (hA : S.StepSubmoduleSystem
     have hδ : (fun s' : Fin m => if s = s' then (1 : S.E) else 0) ∈ R' := by
       by_contra hno
       obtain ⟨f, hf, hfR⟩ := Submodule.exists_dual_map_eq_bot_of_notMem hno inferInstance
-      have rEqZero : ∀ j, f (fun s' => e' j (σ s')) = 0 := fun j => by
+      have argumentInProof_438 : ∀ j, f (fun s' => e' j (σ s')) = 0 := fun j => by
         have : f (fun s' => e' j (σ s')) ∈ R'.map f := Submodule.mem_map_of_mem (Submodule.subset_span ⟨j, rfl⟩)
         rw [hfR] at this
         exact (Submodule.mem_bot _).1 this
@@ -185,7 +185,7 @@ private theorem rangeMembership_41 {P : S.G.Point K} (hA : S.StepSubmoduleSystem
               exact Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun t _ => by ring
           _ = 0 := by
               refine Finset.sum_eq_zero fun j _ => ?_
-              have h3 := rEqZero j
+              have h3 := argumentInProof_438 j
               rw [LinearMap.pi_apply_eq_sum_univ f] at h3
               simp only [smul_eq_mul] at h3
               rw [h3, map_zero, mul_zero]
@@ -207,7 +207,7 @@ private theorem rangeMembership_41 {P : S.G.Point K} (hA : S.StepSubmoduleSystem
   simp only [hz, zero_smul, Finset.sum_const_zero] at h0
   exact ⟨x a, (congrFun (sub_eq_zero.1 h0) a).symm⟩
 
-theorem linearIndependentIdentity_5 {P : S.G.Point K} (hA : S.StepSubmoduleSystemCondition P P)
+theorem linearIndependentIdentity_5 {P : S.G.Point K} (hA : S.SatisfiesLogFormRelations P P)
     (ι : K₀ →ₐ[S.k] K) {o : Fin (S.r + 1)} {ξ : Fin (S.r + 1) → K₀}
     (hξ : S.ω.AevalCondition o ξ) (hadj : IntermediateField.adjoin S.k (Set.range ξ) = ⊤)
     (homogeneousInProof_2 : P.SrcCompatAevalIffTgtData fun l => ι (ξ l)) (halg : ∀ c : K₀, IsAlgebraic S.k c → c ∈ Set.range (algebraMap S.k K₀)) :

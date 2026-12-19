@@ -29,7 +29,7 @@ theorem existsMvPolynomialIdeal (mono : CharZeroIsAlgClosedCondition_32) {κ : T
 theorem spanBound_4 : SubmoduleConditionTorsionPoints := by
   intro mvPolynomialMemP eqn mono loc hB hH D C ζ z m₀ aevalIff_3
   choose Ψ N e h inlInr_2 e0 hΨ constantCoeffEqAdd tow h0 nz using existsMvPolynomialIdeal mono (κ := Option (Fin (C.r 3)))
-  choose ℒ fin gen evalEqFderiv using fun c₀ => mvPolynomialEqRange mvPolynomialMemP z.1 none
+  choose ℒ fin gen argumentInProof_463 using fun c₀ => mvPolynomialEqRange mvPolynomialMemP z.1 none
     {s | ∃ x ∈ D.X, C.θ 3 x c₀ ≠ 0 ∧ s = fun o : Option _ => o.elim ζ (totalDegreeEqAeval (C.θ 3) c₀ x)} (by rintro _ ⟨_, _, _, rfl⟩; rfl) h h0
   have off : ∀ c₀, ∀ x ∈ D.X, C.θ 3 x c₀ ≠ 0 → subalgebraMvPolynomial C (totalDegreeEqAeval (C.θ 3) c₀ x) := fun c₀ x a b =>
     ((C.base 3 three_pos dvd_rfl).1.model.aevalIdentity_3 x a).imp fun T t => ⟨t.1, Finset.prod_ne_zero_iff.2 fun c d =>
@@ -51,27 +51,27 @@ theorem spanBound_4 : SubmoduleConditionTorsionPoints := by
     (Function.Embedding.nonempty_of_card_le ((hm ⟨i, rfl⟩).trans_eq (Fintype.card_fin m).symm)).some (tow _)
   obtain ⟨c, hc⟩ := Finite.bddAbove_range cc
   obtain ⟨d, hd⟩ := (SiegelModularVarieties.GaloisOrbitLemmas.CardBallCondition.PbImpl.const (C.r 3 + 1)).mul (((SiegelModularVarieties.GaloisOrbitLemmas.CardBallCondition.PbImpl.const (C.r 3 + 1)).mul .idImpl).pow c)
-  refine ⟨m, d + c, fun y k η U N₀ P v 𝒬 hinImpl hs sumBound hpr BinaryPolynomialImpl hk hQ => ?_⟩
-  replace hd := (hd P BinaryPolynomialImpl).trans (Nat.pow_le_pow_right (by omega) (Nat.le_add_right d c))
+  refine ⟨m, d + c, fun y k η U N₀ P v 𝒬 hinImpl hs sumBound hpr argumentInProof_136 hk hQ => ?_⟩
+  replace hd := (hd P argumentInProof_136).trans (Nat.pow_le_pow_right (by omega) (Nat.le_add_right d c))
   beta_reduce at hd
   rw [← Nat.cast_pow]
   generalize P ^ (d + c) = B at hd ⊢
   have hValuePos_3 := hs.1
   have PP : P ≤ (C.r 3 + 1) * P := Nat.le_mul_of_pos_left P (Nat.succ_pos _)
   rw [add_mul _ 1 (_ ^ c), one_mul] at hd
-  refine (PostCarrier.cardInProof_36 (W := submoduleResidueField C ζ m₀ m (d + c) B η y v) (n := ((C.r 3 + 1) * P) ^ c)
+  refine (CoveredUpToLogMass.cardInProof_36 (W := submoduleResidueField C ζ m₀ m (d + c) B η y v) (n := ((C.r 3 + 1) * P) ^ c)
     (b := η / ((C.r 3 + 1) * P : ℕ) + (((C.r 3 + 1) * P) ^ c : ℕ)) (fun c₀ p => C.θ 3 y c₀ ≠ 0 ∧ p.Prime ∧ ∃ O : ValuationSubring ℂ,
       O.valuation (p : ℂ) < 1 ∧ (∀ c, totalDegreeEqAeval (C.θ 3) c₀ y c ∈ O) ∧ ∀ T ∈ C.𝒯 3, O.valuation (∏ c ∈ T, totalDegreeEqAeval (C.θ 3) c₀ y c) < 1)
     (by positivity) (fun p b => ?_) fun c₀ s ⟨p, b⟩ g => ?_).mono (fun _ => id) (by rw [Fintype.card_fin]; omega) ?_
   · obtain ⟨pp, O, vp, supportLeLog, -⟩ := hQ p b
     obtain ⟨c₀, a1, a2, a3⟩ := supportLeLog.2 nofun
     exact ⟨c₀, a2, pp, O, vp, a1, a3⟩
-  · obtain ⟨G, a1, a2, pt, a3⟩ := evalEqFderiv c₀ _ ⟨y, hinImpl.1, (g p b).1, rfl⟩
+  · obtain ⟨G, a1, a2, pt, a3⟩ := argumentInProof_463 c₀ _ ⟨y, hinImpl.1, (g p b).1, rfl⟩
     have o : subalgebraMvPolynomial C fun c => G.j (G.ξ (some c)) := (off c₀ y hinImpl.1 (g p b).1).imp fun T t => ⟨t.1, Finset.prod_ne_zero_iff.2 fun c d =>
       (map_ne_zero G.j).2 fun q => Finset.prod_ne_zero_iff.1 t.2 c d ((a3 (some c)).symm.trans (by rw [q, valueEqZero_2]))⟩
     have l := hc ⟨⟨(c₀, G), a1, o⟩, rfl⟩
     have l' := Nat.pow_le_pow_right (show 0 < (C.r 3 + 1) * P by omega) l
-    exact (hcc ⟨(c₀, G), a1, o⟩ y k η U N₀ v _ s pt hinImpl hs sumBound hpr (BinaryPolynomialImpl.trans PP) (hk.trans PP) (g p b).1 a3
+    exact (hcc ⟨(c₀, G), a1, o⟩ y k η U N₀ v _ s pt hinImpl hs sumBound hpr (argumentInProof_136.trans PP) (hk.trans PP) (g p b).1 a3
       (nz G pt (by rwa [funext a3])) fun p b => (g p b).2).mono (fun _ h => h.mono hValuePos_3 (by omega) (by omega)) l'
       (add_le_add le_rfl (Nat.cast_le.2 l'))
   · have a : ((C.r 3 * ((C.r 3 + 1) * P) ^ c : ℕ) : ℝ) ≤ B := Nat.cast_le.2 (by omega)

@@ -42,7 +42,7 @@ lemma frameInProof_57 {frameInProof : Frame} {h i c u m m' σ : ℕ} {p : AddMon
     rw [card_univ, cardIdentity_53, nsmul_one, mul_comm, pow_mul]
     exact_mod_cast Nat.pow_le_pow_left hA _
   have R₂ := ((FilterExpCondition_2.inlMemInr fun t : ValuationSubringValuationCondition => flatGt E₂ fun x : ValuationSubringValuationCondition → X × A₁ => x t).comapAlgebraMap
-    (fun _ y₁ => adjoinEqTop (FlatCondition n₁ σ y₁)) (fun x y₁ t => (ρ x t, y₁ t)) (fun _ _ => (SignTypeExactsCondition.adjoinEqTop _).maxWronskianRatio) hn).rw
+    (fun _ y₁ => adjoinEqTop (FlatCondition n₁ σ y₁)) (fun x y₁ t => (ρ x t, y₁ t)) (fun _ _ => (SignTypeExactsCondition.adjoinEqTop _).epImpl) hn).rw
     (h := h) (c := c) NumberFieldLamCondition hc' hp
   refine (R₁.trans R₂).congr (fun _ _ _ => rfl) fun z a b => ?_
   rw [Fintype.sum_prod_type]

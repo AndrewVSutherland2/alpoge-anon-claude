@@ -139,7 +139,7 @@ private theorem sumBound_21 (hp : E.subalgebraMvPolynomial (atTopElim p)) {R : �
     (hδ : ∀ v, 0 ≤ δ v) (h : ∀ v, t - δ v ≤ ln v) :
     t * radius (E.ringHomBound (atTopElim p)).shiftByNegFirstMoment ^ 2 - 4 * k * R ^ 2 * ∑ v, δ v ≤ t * (radius (E.ringHomBound (atTopElim p)) ^ 2 - E.sumR ^ 2) +
       (E.sumR + (E.ringHomBound (atTopElim p)).firstMoment) * ∑ v, (E.R v - (E.z v).firstMoment) * ln v := by
-  have dEqAdd : (E.sumR : ℝ) = k * R := by simp [BinaryForms.Data.sumR, hR]
+  have argumentInProof_457 : (E.sumR : ℝ) = k * R := by simp [BinaryForms.Data.sumR, hR]
   have inner : t * (E.sumR - (E.ringHomBound (atTopElim p)).firstMoment) - 2 * R * ∑ v, δ v ≤ ∑ v, (E.R v - (E.z v).firstMoment) * ln v := by
     rw [IsCoprimePadicValIntTheory.sumIdentity_3 E hp, BinaryForms.Data.sumR, Nat.cast_sum, ← Finset.sum_sub_distrib, Finset.mul_sum, Finset.mul_sum,
       ← Finset.sum_sub_distrib]
@@ -154,7 +154,7 @@ private theorem sumBound_21 (hp : E.subalgebraMvPolynomial (atTopElim p)) {R : �
   have range := mul_le_mul_of_nonneg_right high
     (mul_nonneg R.cast_nonneg (Finset.sum_nonneg fun v (_ : v ∈ Finset.univ) => hδ v))
   rw [L2Filtration.powIdentity_3 (show totalRank (A.M.Sub Unit) = 1 from A.mass)]
-  rw [dEqAdd] at dualNumber_2 range ⊢
+  rw [argumentInProof_457] at dualNumber_2 range ⊢
   linarith
 end CoprimeCardCondition
 
@@ -195,16 +195,16 @@ theorem atTopInProof_14 : ∀ᶠ C in atTop, d.IsCoprimeSuppCondition C := by
   obtain ⟨C₁, gam, h₁⟩ := (d.atTopLogCondition.and (eventually_ge_atTop 0)).exists
   obtain ⟨C₂, star, h₂⟩ := (d.atTopInProof_16.and (eventually_ge_atTop 0)).exists
   filter_upwards [eventually_ge_atTop (4 * C₁ + C₂ + 10)] with C hC k E R p ν hR hc hp hν
-  have dEqAdd : E.sumR = k * R := by simp [BinaryForms.Data.sumR, hR]
+  have argumentInProof_457 : E.sumR = k * R := by simp [BinaryForms.Data.sumR, hR]
   obtain ⟨𝔓, hd, share⟩ := primesLePadicValInt E hc hp
   obtain ⟨fin, inf⟩ := star E p ν 𝔓 hc hp hd fun v =>
     Finset.disjoint_left.2 fun ℓ hℓ hDecIdentity => hν ℓ hDecIdentity v ((share v).1 ℓ hℓ)
   have low := gam.logLeMul_6 E ν
-  have err := dEqAdd ▸ logBound_110 h₁ h₂ hC k R E.H
+  have err := argumentInProof_457 ▸ logBound_110 h₁ h₂ hC k R E.H
   have hLogEqLogLeLog_11 := logNonneg_20 E.H
   have dualInProof_3 : ∀ v, radius (E.z v).shiftByNegFirstMoment * radius (E.ringHomBound (atTopElim p)).shiftByNegFirstMoment ≤ k * R ^ 2 := fun v => by
     have := mul_le_mul (IsCoprimePadicValIntTheory.rBound_2 (E.int v)) (IsCoprimePadicValIntTheory.rBound_2 (IsCoprimePadicValIntTheory.onePointInfty E hp)) (valueNonneg _) (by positivity)
-    rw [hR, dEqAdd, Nat.cast_mul] at this
+    rw [hR, argumentInProof_457, Nat.cast_mul] at this
     linarith
   have expIdentityMemSubalgebra : ∑ v, ∑ ℓ ∈ 𝔓 v, A.logPadicValInt ℓ (E.u v p) (E.ringHomBound (atTopElim p)) (E.z v) ≤
       ∑ v, A.mvPolynomialInProof_4 (E.u v p) (E.ringHomBound (atTopElim p)) (E.z v) + 2 * (k ^ 3 * R ^ 2 * Real.log (2 * E.H)) := by
@@ -230,7 +230,7 @@ theorem atTopInProof_14 : ∀ᶠ C in atTop, d.IsCoprimeSuppCondition C := by
   · have := mid (fun _ => 0) _ (fun v => le_max_right _ 0) hMaxIdentity_3
     simp only [mul_zero, Finset.sum_const_zero, add_zero] at this
     linarith
-  · have mvPolynomialInProof_4 := (le_abs_self _).trans (mvPolynomialLog (IsCoprimePadicValIntTheory.valueNeZero_23 E hp v) (E.ringHomBound (atTopElim p)) (E.z v))
+  · have argumentInProof_490 := (le_abs_self _).trans (mvPolynomialLog (IsCoprimePadicValIntTheory.valueNeZero_23 E hp v) (E.ringHomBound (atTopElim p)) (E.z v))
     have err := logBound_110 (C := C) le_rfl le_rfl (by linarith) k R E.H
     have expIdentity : (k : ℝ) ≤ k ^ 3 := by exact_mod_cast Nat.le_self_pow three_ne_zero k
     have X := mul_nonneg (sq_nonneg (R : ℝ)) hLogEqLogLeLog_11
@@ -251,7 +251,7 @@ theorem atTopInProof_14 : ∀ᶠ C in atTop, d.IsCoprimeSuppCondition C := by
         · simpa only [ne_eq, e, not_false_eq_true, ite_true, ite_false] using hMaxIdentity_3 v
     have main := inf v₀ hvImpl h
     simp only [mul_ite, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true, ← Finset.sum_filter] at this
-    rw [show d.logBound_16 (E.ringHomBound (atTopElim p)) (E.z v₀) (k * R) R = d.logBound_16 _ _ E.sumR (E.R v₀) by rw [dEqAdd, hR]]
+    rw [show d.logBound_16 (E.ringHomBound (atTopElim p)) (E.z v₀) (k * R) R = d.logBound_16 _ _ E.sumR (E.R v₀) by rw [argumentInProof_457, hR]]
     linarith
 
 end ArakelovDegree

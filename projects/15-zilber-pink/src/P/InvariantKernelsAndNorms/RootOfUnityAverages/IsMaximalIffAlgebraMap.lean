@@ -7,11 +7,11 @@ set_option autoImplicit false
 noncomputable section
 namespace PureShimuraBounds.submoduleInProof_47.LeLogOneAddOfNonnegMapSmulEqMulTheory
 open Matrix Complex Metric PureShimura PureShimura.L PureShimura.InvariantKernel PureShimura.SupportMonomialDegCondition
-variable {n j : ℕ} {L : LieLattice n} {x y b : MatrixMvPolynomialCondition n ℝ} {N : Seminorm ℝ (MatrixMvPolynomialCondition n ℝ)} (m : matrixInProof_2 L y N) (h : y ∈ pts L)
+variable {n j : ℕ} {L : LieLattice n} {x y b : MatrixMvPolynomialCondition n ℝ} {N : Seminorm ℝ (MatrixMvPolynomialCondition n ℝ)} (m : matrixInProof_2 L y N) (h : y ∈ periodPoints L)
 include m h
 theorem toNNRealInProof (k : b ∈ fromBlocksIdentity L y) {r : ℝ} (l : N (primrecGtUnpair_2 L y b - y) ≤ r) (l' : N b ≤ r) {u : MatrixMvPolynomialCondition n ℝ} (o : N u ≤ 1) :
     N ((matrixInProof_21 L y * matrixInProof_21 L (primrecGtUnpair_2 L y b)) *ᵥ u - u + (4 : ℝ) • ad L ℝ b *ᵥ u) ≤ 6 * r ^ 2 := by
-  have oneLtValuation : ∀ w, N (matrixInProof_21 L y *ᵥ w) ≤ N w := fun w => absLeOfSqLeSqPts (by rw [m.sq, m.sq, idealIdentity_4, idealIdentity_4, sumIffAeval h, traceIdentityTraceMulCommEq])
+  have oneLtValuation : ∀ w, N (matrixInProof_21 L y *ᵥ w) ≤ N w := fun w => absLeOfSqLeSqPts (by rw [m.sq, m.sq, idealIdentity_4, idealIdentity_4, mulVec_mulVec_eq_self h, traceIdentityTraceMulCommEq])
   have e := eq_add_of_sub_eq (subIdentity_50 k)
   obtain ⟨d, hd⟩ : ∃ d, primrecGtUnpair_2 L y b = y + d := ⟨primrecGtUnpair_2 L y b - y, by simp⟩
   rw [hd, add_sub_cancel_left] at e l
@@ -28,7 +28,7 @@ theorem toNNRealInProof (k : b ∈ fromBlocksIdentity L y) {r : ℝ} (l : N (pri
     simp only [matrixInProof_21, addIdentity_2, pow_two, add_mulVec, one_mulVec, smul_mulVec, neg_mulVec, ← mulVec_mulVec, mulVec_add, mulVec_smul,
       mulVec_sub] at analyticAtGtPolynomial h1 ⊢
     linear_combination (norm := module) (2 : ℝ) • h1 + (2 : ℝ) • h2 + (2 : ℝ) • analyticAtGtPolynomial
-  rw [hd, ← mulVec_mulVec, e1, mulVec_add, mulVec_sub, mulVec_smul, sumIffAeval h, sumIffAeval h, show ∀ a b c : MatrixMvPolynomialCondition n ℝ, a - b + c - a + b = c from
+  rw [hd, ← mulVec_mulVec, e1, mulVec_add, mulVec_sub, mulVec_smul, mulVec_mulVec_eq_self h, mulVec_mulVec_eq_self h, show ∀ a b c : MatrixMvPolynomialCondition n ℝ, a - b + c - a + b = c from
     fun a b c => by abel]
   refine (oneLtValuation _).trans ?_
   have p : ∀ {v w : MatrixMvPolynomialCondition n ℝ} {s t : ℝ}, N v ≤ s → N w ≤ t → N (ad L ℝ v *ᵥ w) ≤ s * t := fun a c =>
@@ -36,12 +36,12 @@ theorem toNNRealInProof (k : b ∈ fromBlocksIdentity L y) {r : ℝ} (l : N (pri
   rw [map_smul_eq_mul, Real.norm_two]
   linarith [(map_add_le_add N _ _).trans (add_le_add ((map_add_le_add N _ _).trans (add_le_add ((m.J _).trans (p e0 o))
     (p e0 ((m.J u).trans o)))) (p l (p l o)))]
-theorem pullPosSemidef (hx : x ∈ pts L) (l : N (x - y) ≤ 1) : ((16 : ℝ) • matrixInProof_17 L y - matrixInProof_17 L x).PosSemidef :=
+theorem pullPosSemidef (hx : x ∈ periodPoints L) (l : N (x - y) ≤ 1) : ((16 : ℝ) • matrixInProof_17 L y - matrixInProof_17 L x).PosSemidef :=
   .of_dotProduct_mulVec_nonneg (((matrixPosDef h).smul (by norm_num : (0 : ℝ) < 16)).1.sub (matrixPosDef hx).1) fun z => by
     rw [sub_mulVec, smul_mulVec, dotProduct_sub, dotProduct_smul, sub_nonneg, star_trivial, ← m.sq]
     exact (m.aevalIdentity_5 x z).trans (mul_le_mul_of_nonneg_right ((pow_le_pow_left₀ (by positivity) (by linarith : _ ≤ (2 : ℝ)) 4).trans
       (by norm_num)) (sq_nonneg _))
-theorem matrixBound_229 (algebraMapIffMul : MatrixPosDefCondition_12) (hx : x ∈ pts L) (l : N (x - y) ≤ 1) {B : Matrix (Fin n) (Fin j) ℝ} (r : B.rank = j) {δ : ℝ} {u : MatrixMvPolynomialCondition j ℝ}
+theorem matrixBound_229 (algebraMapIffMul : MatrixPosDefCondition_12) (hx : x ∈ periodPoints L) (l : N (x - y) ≤ 1) {B : Matrix (Fin n) (Fin j) ℝ} (r : B.rank = j) {δ : ℝ} {u : MatrixMvPolynomialCondition j ℝ}
     (o : N (B *ᵥ u) ≤ 1) (d0 : 0 ≤ δ) (k : ∀ z, 16 ^ 2 * δ ≤ N ((matrixInProof_21 L y * matrixInProof_21 L x) *ᵥ B *ᵥ u - B *ᵥ z) ^ 2) :
     (1 + δ) * valuationLtOne (matrixInProof_17 L y) B ^ 2 ≤ valuationLtOne (matrixInProof_17 L x) B * valuationLtOne (matrixInProof_17 L (matrixInProof_21 L y *ᵥ x)) B := by
   have i : (matrixInProof_21 L y * matrixInProof_21 L x)⁻¹ = matrixInProof_21 L x * matrixInProof_21 L y := inv_eq_right_inv (by
@@ -74,7 +74,7 @@ theorem isMaximalIffAlgebraMap : IsFieldAdjoinCondition_2 := fun _ algebraMapIff
   have r1 : 8192 * (ϱ * (ϱ * r)) ≤ 1 := by nlinarith [mul_pos (show 0 < ϱ * ϱ by positivity) tendstoGtAtTop]
   have r2 : 8192 * (ϱ * r) ≤ ϱ * (ϱ * r) := mul_le_mul_of_nonneg_right AlgebraicNumbersProjCondition_2 (by positivity)
   have addBound : 8192 * r ≤ ϱ * r := mul_le_mul_of_nonneg_right AlgebraicNumbersProjCondition_2 tendstoGtAtTop.le
-  have residueEqZero : ∀ i, r ^ i ≤ 1 := fun i => pow_le_one₀ tendstoGtAtTop.le (by linarith)
+  have argumentInProof_503 : ∀ i, r ^ i ≤ 1 := fun i => pow_le_one₀ tendstoGtAtTop.le (by linarith)
   let ρ : (Fin d → ℂ) →ₗ[ℝ] MatrixMvPolynomialCondition D.n ℝ := reLm.compLeft _ ∘ₗ β.toLinearMap.restrictScalars ℝ
   have hb : ∀ a ∈ ball 0 1, ρ a ∈ fromBlocksIdentity D.L D.y₀ ∧ χ a = primrecGtUnpair_2 D.L D.y₀ (ρ a) ∧ N (χ a - D.y₀) ≤ ‖a‖ ∧ ‖a‖ ≤ ϱ * N (ρ a) := fun a o => by
     obtain ⟨b, k, f⟩ := (isClosedIdentity h).1.le (ch.pt a o).1.1
@@ -102,8 +102,8 @@ theorem isMaximalIffAlgebraMap : IsFieldAdjoinCondition_2 := fun _ algebraMapIff
   have q0 : 0 < 2 * (4 * (d : ℝ) + 1) := by positivity
   have q1Impl : 1 ≤ 2 * (4 * (d : ℝ) + 1) := by linarith
   have q2Impl : (r ^ 6) ^ 4 / (2 * (4 * d + 1)) ^ 2 ≤ (r ^ 6) ^ 3 / (2 * (4 * d + 1)) :=
-    div_le_div₀ (by positivity) (pow_le_pow_of_le_one (by positivity) (residueEqZero 6) (by norm_num)) q0 (by nlinarith)
-  have q3Impl : (r ^ 6) ^ 3 / (2 * (4 * d + 1)) ≤ 1 := (div_le_one q0).2 ((pow_le_one₀ (by positivity) (residueEqZero 6)).trans q1Impl)
+    div_le_div₀ (by positivity) (pow_le_pow_of_le_one (by positivity) (argumentInProof_503 6) (by norm_num)) q0 (by nlinarith)
+  have q3Impl : (r ^ 6) ^ 3 / (2 * (4 * d + 1)) ≤ 1 := (div_le_one q0).2 ((pow_le_one₀ (by positivity) (argumentInProof_503 6)).trans q1Impl)
   have q4Impl : 1 ≤ X 2 ϱ * ((r ^ 6) ^ 4 / (2 * (4 * d + 1)) ^ 2) := by
     refine le_trans ?_ (mul_le_mul_of_nonneg_right factorialBoundIdentity (by positivity))
     rw [← mul_div_assoc, one_le_div (by positivity), show ϱ ^ 100 * (r ^ 6) ^ 4 = (ϱ ^ 14) ^ 2 * (ϱ ^ 3 * r) ^ 24 by ring, hr, one_pow,
@@ -135,7 +135,7 @@ theorem isMaximalIffAlgebraMap : IsFieldAdjoinCondition_2 := fun _ algebraMapIff
       ((Nat.cast_le.2 (rk.ge.trans (rank_le_height B))).trans nR) (by positivity) (by norm_num)
   have s2 : ∀ p : Fin d × Fin 4, r ^ 6 * |ℓ (Pi.single p.1 (I ^ p.2.1 * ζ))| ≤ 1 := fun p => by
     have a := ms p.1 p.2
-    have : r ^ 6 ≤ r := by rw [pow_succ]; exact mul_le_of_le_one_left tendstoGtAtTop.le (residueEqZero 5)
+    have : r ^ 6 ≤ r := by rw [pow_succ]; exact mul_le_of_le_one_left tendstoGtAtTop.le (argumentInProof_503 5)
     linarith [mul_le_mul this (abs_le.2 ⟨by linarith [p0 _ a, up _ (valuationSubringInProof_2 _ a)], up _ a⟩) (abs_nonneg _) tendstoGtAtTop.le]
   have s1 : r ^ 6 ≤ ∑ p : Fin d × Fin 4, ℓ (Pi.single p.1 (I ^ p.2.1 * ζ)) := not_lt.1 fun lt => by
     have e2 : ∀ (i : Fin d) (k : ℕ), (Pi.single i (I ^ (k + 2) * ζ) : Fin d → ℂ) = -Pi.single i (I ^ k * ζ) := fun i k => by
@@ -164,11 +164,11 @@ theorem isMaximalIffAlgebraMap : IsFieldAdjoinCondition_2 := fun _ algebraMapIff
     have one : ∀ i k (s : ℝ), |s| * r ≤ ϱ → ℓ (Pi.single i (I ^ k * ζ)) + ℓ (-Pi.single i (I ^ k * ζ)) < r ^ 6 →
         subringInProof_13 (s • Pi.single i (I ^ k * ζ)) (2 * (ϱ * r)) := fun i k s hs lo => by
       obtain ⟨k1Impl, k2Impl, k3, -⟩ := hb _ (ms i k)
-      have logLeNatAbs : r ^ 6 ≤ Real.log (1 + r ^ 5) := le_trans (by
+      have argumentInProof_481 : r ^ 6 ≤ Real.log (1 + r ^ 5) := le_trans (by
         rw [le_div_iff₀ (by positivity), pow_succ]
-        nlinarith [mul_le_mul_of_nonneg_left (show r * (r ^ 5 + 2) ≤ 2 by nlinarith [residueEqZero 5]) (pow_pos tendstoGtAtTop 5).le])
+        nlinarith [mul_le_mul_of_nonneg_left (show r * (r ^ 5 + 2) ≤ 2 by nlinarith [argumentInProof_503 5]) (pow_pos tendstoGtAtTop 5).le])
         (Real.le_log_one_add_of_nonneg (pow_pos tendstoGtAtTop 5).le)
-      obtain ⟨z, hz⟩ := not_forall.1 (mt (pr _ (ms i k) _ u x1 (pow_pos tendstoGtAtTop 5).le) (lo.trans_le logLeNatAbs).not_ge)
+      obtain ⟨z, hz⟩ := not_forall.1 (mt (pr _ (ms i k) _ u x1 (pow_pos tendstoGtAtTop 5).le) (lo.trans_le argumentInProof_481).not_ge)
       replace hz := absLeOfSqLeSqPts (b := r ^ 2) ((not_le.1 hz).le.trans (by nlinarith [pow_pos tendstoGtAtTop 4]))
       rw [nm, k2Impl] at k3
       have a := toNNRealInProof m h k1Impl k3 ((m.valuationLePow h k1Impl).2.trans k3) x1
@@ -208,7 +208,7 @@ theorem isMaximalIffAlgebraMap : IsFieldAdjoinCondition_2 := fun _ algebraMapIff
     rw [this, hr] at k'
     linarith
   refine ⟨Nat.pos_of_ne_zero (by rintro rfl; simp at s1; linarith [pow_pos tendstoGtAtTop 6]), le_of_eq_of_le ?_ (mul_le_mul_of_nonneg_right
-    (E.ackBound (pow_pos tendstoGtAtTop 6) (residueEqZero 6) (by simp [mul_comm]) s1 s2) (Real.rpow_nonneg g0Impl.le _))⟩
+    (E.ackBound (pow_pos tendstoGtAtTop 6) (argumentInProof_503 6) (by simp [mul_comm]) s1 s2) (Real.rpow_nonneg g0Impl.le _))⟩
   rw [Finset.sum_mul]
   refine Finset.sum_congr rfl fun p _ => ?_
   have u := gp _ (ms p.1 p.2)

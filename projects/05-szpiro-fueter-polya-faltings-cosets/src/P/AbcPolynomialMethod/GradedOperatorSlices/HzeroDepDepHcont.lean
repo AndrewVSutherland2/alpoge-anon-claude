@@ -40,7 +40,7 @@ private theorem submoduleSubmoduleLeSubmoduleDep [DecidableEq ι] (N N' : ℝ) :
   | .inf x y => sup_le (submoduleSubmoduleLeSubmoduleDep N N' x) (submoduleSubmoduleLeSubmoduleDep N N' y)
 end Spaces
 
-section CMFieldPropertiesImpl
+section Auxiliary
 variable {ι : Type}
 
 private theorem pointEqMul {V V' : Type} (e : ℝ) (g : V → V') (w : V) (ws : List V)
@@ -61,7 +61,7 @@ private theorem pointForAllData {V : Type} (e : ℝ) (g : V → ι → ℤ) {k :
       | t z T θ => exact ha.1
       | c ω γ => exact ha.1) hK
   exact submoduleInProof_6.ForAllDataInProof.accCard (fun _ ha => ha) h
-end CMFieldPropertiesImpl
+end Auxiliary
 
 section Prime
 variable {ι : Type} [Fintype ι] [DecidableEq ι] {dep : ι → ℕ} {p : ℕ} [Fact p.Prime] [NeZero p]
@@ -158,8 +158,8 @@ theorem hzeroDepDepHcont : ArithmeticCondition_53 := by
     norm_num at hByIdentity_482
   have hDepIdentity_14 : ∀ l, dep l ≤ n := fun l => (hDepPos_3 l).2
   have lt : ∀ β : elimInr dep, fIff dep β < n := fun β => lt_of_lt_of_le β.2 (hDepPos_3 β.1.1).2
-  obtain ⟨fromBlocksIdentity⟩ := ex.blocks (fIff dep) X lt valuationIdentity_2
-  let d : CardSubMembershipCondition ζ (σ ^ 2) (fIff dep) X := ⟨ex, lt, valuationIdentity_2, fromBlocksIdentity⟩
+  obtain ⟨argumentInProof_473⟩ := ex.blocks (fIff dep) X lt valuationIdentity_2
+  let d : CardSubMembershipCondition ζ (σ ^ 2) (fIff dep) X := ⟨ex, lt, valuationIdentity_2, argumentInProof_473⟩
   obtain ⟨Y, hY⟩ := aMemIntermediateField p W n ζ (σ ^ 2) (elimInr dep) (fIff dep) X d
   obtain ⟨padicIntDistinct, algebraMapInProof_149⟩ := d.existsAtTop hp2
   obtain ⟨D, ⟨wd⟩, hD⟩ :=

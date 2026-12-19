@@ -7,14 +7,14 @@ open SiegelModularVarieties.SequenceOfBlowupsCondition (submoduleInProof_9 sym i
 open SiegelModularVarieties.IntegralClosureBounds (subringInProof_15 subringInProof_12 submoduleMatrix_5 val mvPolynomialInProof_8 ModelInProof SubmoduleLiftCondition IsSaturatedImpl HsImpl submoduleInProof_10)
 
 section
-variable {g M m n : ℕ} {L : Type} [Field L] [CharZero L] (G : GeneralPositionImpl g L) (T : Fin (n + 1) → L) (ξ : Fin m → L)
+variable {g M m n : ℕ} {L : Type} [Field L] [CharZero L] (G : ThetaRatioPair g L) (T : Fin (n + 1) → L) (ξ : Fin m → L)
 def valuationSubringInProof (O : ValuationSubring L) (ι : G.K T ξ →ₐ[submoduleMatrix_5 T] L) : ValuationSubring (G.K T ξ) := O.comap (ι : G.K T ξ →+* L)
 
 theorem valuationSubringIffValuation_2 (hP : ValuationSubringComapCondition) (I : CardZModCondition g M m) (O : ValuationSubring L) (σ : L ≃ₐ[submoduleMatrix_5 T] L) (l : ℕ) (v v' : DerivationConstLinOrdCases g ℤ)
     (t : PrimrecPrimrecRelCondition g M) : ((valuationSubringInProof G T ξ O (finrankBound _ σ)).valuation (G.x T ξ I.z) < 1 ↔ O.valuation (σ (ξ I.z)) < 1) ∧
     (SubmonoidSubmoduleCondition (G.x T ξ I.ζ) (G.a T ξ) (G.b T ξ) (valuationSubringInProof G T ξ O (finrankBound _ σ)) ↔ SubmonoidSubmoduleCondition (ξ I.ζ) G.U G.U' (natDegreeNeEval_2 O σ)) ∧
-    (SubmoduleSystem l v v' (G.x T ξ I.ζ) (G.x T ξ I.z) (G.a T ξ) (G.b T ξ) (valuationSubringInProof G T ξ O (finrankBound _ σ)) t ↔
-      SubmoduleSystem l v v' (ξ I.ζ) (ξ I.z) G.U G.U' (natDegreeNeEval_2 O σ) t) :=
+    (ThetaSymplecticWitness l v v' (G.x T ξ I.ζ) (G.x T ξ I.z) (G.a T ξ) (G.b T ξ) (valuationSubringInProof G T ξ O (finrankBound _ σ)) t ↔
+      ThetaSymplecticWitness l v v' (ξ I.ζ) (ξ I.z) G.U G.U' (natDegreeNeEval_2 O σ) t) :=
   ⟨(hP g M _ _ (finrankBound (G.K T ξ) σ : G.K T ξ →+* L) O l v v' (G.x T ξ I.ζ) (G.x T ξ I.z) (G.a T ξ) (G.b T ξ) t).1,
     (hP g M _ _ (algebraMap (G.K T ξ) L) (natDegreeNeEval_2 O σ) l v v' (G.x T ξ I.ζ) (G.x T ξ I.z) (G.a T ξ) (G.b T ξ) t).2⟩
 
@@ -23,8 +23,8 @@ theorem valuationSubringIffValuation_3 (hP : ValuationSubringComapCondition) (I 
     ((valuationSubringInProof G T ξ (O.comap G.j) (finrankBound _ σ)).valuation (G.x T ξ I.z) < 1 ↔ O.valuation (p.2.2 I.z) < 1) ∧
     (SubmonoidSubmoduleCondition (G.x T ξ I.ζ) (G.a T ξ) (G.b T ξ) (valuationSubringInProof G T ξ (O.comap G.j) (finrankBound _ σ)) ↔
       SubmonoidSubmoduleCondition (p.2.2 I.ζ) (detNeAlgebraMap l c₀ (linearIndependentIff p.2)) (detNeAlgebraMap l c₀ (spanIff p.2)) O) ∧
-    (SubmoduleSystem l v v' (G.x T ξ I.ζ) (G.x T ξ I.z) (G.a T ξ) (G.b T ξ) (valuationSubringInProof G T ξ (O.comap G.j) (finrankBound _ σ)) t ↔
-      SubmoduleSystem l v v' (p.2.2 I.ζ) (p.2.2 I.z) (detNeAlgebraMap l c₀ (linearIndependentIff p.2)) (detNeAlgebraMap l c₀ (spanIff p.2)) O t) := by
+    (ThetaSymplecticWitness l v v' (G.x T ξ I.ζ) (G.x T ξ I.z) (G.a T ξ) (G.b T ξ) (valuationSubringInProof G T ξ (O.comap G.j) (finrankBound _ σ)) t ↔
+      ThetaSymplecticWitness l v v' (p.2.2 I.ζ) (p.2.2 I.z) (detNeAlgebraMap l c₀ (linearIndependentIff p.2)) (detNeAlgebraMap l c₀ (spanIff p.2)) O t) := by
   have e1 : detNeAlgebraMap l c₀ (linearIndependentIff p.2) = fun a => G.j (σ (G.U a)) := funext fun a => (h.2.2.2 a).1.symm
   have e2 : detNeAlgebraMap l c₀ (spanIff p.2) = fun a => G.j (σ (G.U' a)) := funext fun a => (h.2.2.2 a).2.symm
   rw [e1, e2, h.2.1 I.z, h.2.1 I.ζ]
@@ -52,10 +52,10 @@ theorem intCard : CanonicalHeightsCondition := by
   obtain ⟨MatrixCenDecData, 𝒮, Γ, ρ, hC, s, hs, s1, s2, s3Impl, s4Impl⟩ := modInProof_9 L I c₀ t τ τ' S X Z T ξ ev N hD ((finrankEqSubmodule (by omega)).trans hZImpl)
   replace hC := hC.mono (finrankEqSubmodule (Nat.le_add_right c1 1))
   have hXLeY : X ≤ X ^ (c1 + 1) := Nat.le_self_pow (by omega) X
-  obtain ⟨r, y, k, β, mapsToIdentity, R, hP, hG⟩ := intCard_5 (Fin m) (X ^ (c1 + 1) : ℕ) (mvPolynomialInProof_26 MatrixCenDecData) 𝒮 Γ ρ (by exact_mod_cast logLeSubmodule.trans hXLeY)
+  obtain ⟨r, y, k, β, argumentInProof_484, R, hP, hG⟩ := intCard_5 (Fin m) (X ^ (c1 + 1) : ℕ) (mvPolynomialInProof_26 MatrixCenDecData) 𝒮 Γ ρ (by exact_mod_cast logLeSubmodule.trans hXLeY)
     hC.size ⟨MvPolynomial.rename (finSuccEquiv n) MatrixCenDecData, by simp [mvPolynomialInProof_26]⟩ hC.evalEqFderiv hC.hs hC.conn hC.detEqFromCols hC.four hC.valuationInProof_11
     (modInProof_12 L I c₀ S X Z T ξ ev N _ MatrixCenDecData 𝒮 Γ ρ hD.mod logLeSubmodule hXLeY hC)
-  have hL := conjInProof_10 g M m n lv L I c₀ t τ τ' S X Z T ξ ev N _ MatrixCenDecData 𝒮 Γ ρ r y k β mapsToIdentity R hD hC hP
+  have hL := conjInProof_10 g M m n lv L I c₀ t τ τ' S X Z T ξ ev N _ MatrixCenDecData 𝒮 Γ ρ r y k β argumentInProof_484 R hD hC hP
   have hκ : ∀ i, ∃ κ : submoduleAddSubmonoid g, (∃ s, 0 < s ∧ TendstoComapCondition (fun u => (β i u).2 I.z) s) → t.isLeft → κ ∈ adjoinLeSubmodule g M ∧ CoreCondition 32 κ.1 1 ∧
       ∃ b, spanBound M (sym b) c₀ ≠ 0 ∧ subfieldInProof_3 (fun u => symSubmatrix false (β i u).1) b ∧
         subfieldInProof_3 (fun u => symSubmatrix true (β i u).1) (submoduleInProof_13 κ b) := fun i => by
@@ -176,7 +176,7 @@ theorem intCard : CanonicalHeightsCondition := by
     rw [map_one] at this
     exact absurd h (not_lt.2 this)
   have colIdentityReplace := fun i (γ : Γ) v' (h : SubgroupConditionCondition.valuation ((β i u₀).2 I.z) < 1) =>
-    modInProof_8 g M m n lv L I c₀ t X T ξ _ MatrixCenDecData 𝒮 Γ ρ r y (β i) (mapsToIdentity i) l (R i) γ (κ i) u₀ SubgroupConditionCondition v v' hb totalDegreeGt hD.ty x0 hC (hP.colIdentity i)
+    modInProof_8 g M m n lv L I c₀ t X T ξ _ MatrixCenDecData 𝒮 Γ ρ r y (β i) (argumentInProof_484 i) l (R i) γ (κ i) u₀ SubgroupConditionCondition v v' hb totalDegreeGt hD.ty x0 hC (hP.colIdentity i)
       hOrdNonneg (z0 i) lp LowGenExceptionalUncurryData (hP.mapsToIdentity i).1 (hP.mapsToIdentity i).2.2 (hP.aevalIdentity i false).1 (hP.aevalIdentity i false).2 (hκ i (hTendstoInMeasureGtAtTop i h))
   refine ⟨G, evalEqZero_5, SubgroupConditionCondition.comap G.j, { hD with mod := { hD.mod with
       optionEquivLeftEqAeval := fun i => by rw [← e1.2.1 i, s4Impl]
@@ -192,7 +192,7 @@ theorem intCard : CanonicalHeightsCondition := by
     exact a.2.1.1 (b.2.1.2 ((colIdentityReplace i γ v (b.1.1 (a.1.2 h))).1 tendstoGtCoeff))
   · obtain ⟨B, hB⟩ := subIdentity_9 fun ι : G.K T ξ →ₐ[submoduleMatrix_5 T] L =>
       (valuationSubringInProof G T ξ (SubgroupConditionCondition.comap G.j) ι).valuation (G.x T ξ I.z) < 1 ∧
-        SubmoduleSystem l v v' (G.x T ξ I.ζ) (G.x T ξ I.z) (G.a T ξ) (G.b T ξ) (valuationSubringInProof G T ξ (SubgroupConditionCondition.comap G.j) ι) t
+        ThetaSymplecticWitness l v v' (G.x T ξ I.ζ) (G.x T ξ I.z) (G.a T ξ) (G.b T ξ) (valuationSubringInProof G T ξ (SubgroupConditionCondition.comap G.j) ι) t
     have sat : IsSaturatedImpl (SubgroupConditionCondition.comap G.j) B := fun ι h ι' h2 => by
       have e : valuationSubringInProof G T ξ (SubgroupConditionCondition.comap G.j) ι = valuationSubringInProof G T ξ (SubgroupConditionCondition.comap G.j) ι' := ValuationSubring.ext _ _ h2
       rw [hB] at h ⊢

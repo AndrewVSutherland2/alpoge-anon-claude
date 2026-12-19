@@ -13,12 +13,12 @@ namespace Arithmetic.TwoTopTheory
 open V.EffectiveForm MilnorWood MilnorWood.TupleHeightInequality
 
 structure SchemeBranchSmoothCurveIntegralData (G : ℕ → ℕ) : Prop where
-  good : ValuationCondition G
+  good : IsGrowthFunction G
   bGt : SizeCalculus.ModelCondition G
   algebraicIndependentGtIdeal : HeightTransfer.PrimeCharPCondition G (jump G)
-  impArithmeticGt : ChainLiftValidData G MvPolynomialDataCondition_4
+  impArithmeticGt : HoldsAbove G MvPolynomialDataCondition_4
 
-theorem jumpInProof_10 {G₀ G K : ℕ → ℕ} (h₀ : ValuationCondition G) (hK : ValuationCondition K) (le : ∀ b, jump^[9] G b ≤ K b) (hLe_70 : ∀ b, G₀ b ≤ K b)
+theorem jumpInProof_10 {G₀ G K : ℕ → ℕ} (h₀ : IsGrowthFunction G) (hK : IsGrowthFunction K) (le : ∀ b, jump^[9] G b ≤ K b) (hLe_70 : ∀ b, G₀ b ≤ K b)
     (v : DivisorialModels.RegularConditionCondition G₀) : SchemeBranchSmoothCurveIntegralData (jump K) := by
   have t := denNum (h₀.valuationConditionEffectiveForm 3) fun _ h => liftConditionHmonoHG _ _ ⟨h₀, h⟩
   have nine : ∀ f : (ℕ → ℕ) → ℕ → ℕ, f^[9] G = f (f (f (f (f (f (f^[3] G)))))) := fun _ => rfl
@@ -26,7 +26,7 @@ theorem jumpInProof_10 {G₀ G K : ℕ → ℕ} (h₀ : ValuationCondition G) (h
   generalize jump (jump^[3] G) = H at t le
   have h₄ := t.good
   have h₈ := h₄.jumpImpl.jumpImpl.jumpImpl.jumpImpl
-  have down : ∀ {A P}, (∀ b, A b ≤ K b) → ChainLiftValidData A^[99 ^ 0] P → ChainLiftValidData K^[99 ^ 0] P :=
+  have down : ∀ {A P}, (∀ b, A b ≤ K b) → HoldsAbove A^[99 ^ 0] P → HoldsAbove K^[99 ^ 0] P :=
     fun l h _ h' => h _ fun b => (l b).trans (h' b)
   have small := down le ((Cone.jumpInProof_7 t TupleHeightInequality.filterInProof_2 Cone.filterInProof_2).next h₈)
   have bGt := down le (((((t.bGt.next h₄).next h₄.jumpImpl).next h₄.jumpImpl.jumpImpl).next h₄.jumpImpl.jumpImpl.jumpImpl).next h₈)
@@ -37,7 +37,7 @@ theorem jumpInProof_10 {G₀ G K : ℕ → ℕ} (h₀ : ValuationCondition G) (h
   have hBGtIdentity_12 := (bGt.next hK).at h₉ 0
   exact ⟨h₉, hBGtIdentity_12, HeightTransfer.idxBasis _ _ (hboundEqn t.lift t.etale t.dual t.ext _ h₉ hBGtIdentity_12), mvPolynomialAddBound⟩
 
-theorem valuationCondition_53 {f : ℕ → ℕ} (hf : Monotone f) (h : ∀ x, 2 ^ (x + 2) ≤ f x) : ValuationCondition f^[5] := by
+theorem valuationCondition_53 {f : ℕ → ℕ} (hf : Monotone f) (h : ∀ x, 2 ^ (x + 2) ≤ f x) : IsGrowthFunction f^[5] := by
   refine ⟨hf.iterate 5, fun b => ?_⟩
   have up : ∀ {x y}, x ≤ y → 2 ^ x ≤ f y := fun l => (Nat.pow_le_pow_right two_pos (by omega)).trans (h _)
   have lt : b + 2 ≤ 2 ^ (b + 2) := Nat.lt_two_pow_self.le
@@ -51,7 +51,7 @@ theorem valuationCondition_53 {f : ℕ → ℕ} (hf : Monotone f) (h : ∀ x, 2 
     exact Nat.pow_le_pow_left lt _
   exact h₃.trans ((Nat.lt_two_pow_self.le.trans (up le_rfl)).trans (Nat.lt_two_pow_self.le.trans (up le_rfl)))
 
-theorem valuationConditionAck {m : ℕ} (hm : 3 ≤ m) : ValuationCondition (ack m)^[5] := valuationCondition_53 (ack_mono_right m) fun x => by
+theorem valuationConditionAck {m : ℕ} (hm : 3 ≤ m) : IsGrowthFunction (ack m)^[5] := valuationCondition_53 (ack_mono_right m) fun x => by
   have := powLeAck_6 hm x
   have := Nat.two_pow_pos x
   rw [pow_add]
@@ -84,7 +84,7 @@ theorem ackBound_49 : ∃ G, SchemeBranchSmoothCurveIntegralData G ∧ (∀ b, G
       fun b => (jumpLeAck_2 (by omega) (jumpLeAck_2 (by omega) j₁) b).trans (row _ b)⟩
   exact key 16 (by norm_num) ackBound_18
 
-theorem SchemeBranchSmoothCurveIntegralData.jumpInProof_33 {G : ℕ → ℕ} (k : SchemeBranchSmoothCurveIntegralData G) : ChainLiftValidData (jump G)^[99 ^ 1] MvPolynomialBoundedDegreeCondition_20 :=
+theorem SchemeBranchSmoothCurveIntegralData.jumpInProof_33 {G : ℕ → ℕ} (k : SchemeBranchSmoothCurveIntegralData G) : HoldsAbove (jump G)^[99 ^ 1] MvPolynomialBoundedDegreeCondition_20 :=
   k.good.jumpImpl.liftInProof_3 0 fun _ h => finFactorialBound finIsAlgebraic k.good h k.bGt k.algebraicIndependentGtIdeal (k.impArithmeticGt _ fun _ => le_rfl)
 
 theorem localResolutionDataNeZero : ExplicitInequalitiesImpl :=

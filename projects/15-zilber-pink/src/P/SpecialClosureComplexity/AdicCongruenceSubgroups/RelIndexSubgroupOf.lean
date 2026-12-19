@@ -183,11 +183,11 @@ theorem valuePos_102 {n : ℕ} (L : LieLattice n) {l : ℕ} [Fact l.Prime] {c β
   · exfalso
     subst h0
     obtain ⟨hc, h1⟩ := h
-    have hDetIdentity_29 : (isKillingDistinct L ℚ_[3]).det =
+    have hDetIdentity_29 : (killingMatrix L ℚ_[3]).det =
         Int.castRingHom ℚ_[3] ((Matrix.of fun i j => (L.c i * L.c j).trace : Matrix (Fin n) (Fin n) ℤ).det) := by
       rw [RingHom.map_det]
       congr 1
-    have hd : ‖(isKillingDistinct L ℚ_[3]).det‖ ≤ 1 := by
+    have hd : ‖(killingMatrix L ℚ_[3]).det‖ ≤ 1 := by
       rw [hDetIdentity_29]
       exact Padic.norm_int_le_one _
     have hRangeNotMem : ((3 : ℕ) : ℤ) ^ 1 ∣ (((2 * c).factorial : ℕ) : ℤ) := by
@@ -196,13 +196,13 @@ theorem valuePos_102 {n : ℕ} (L : LieLattice n) {l : ℕ} [Fact l.Prime] {c β
     have hf := (Padic.norm_int_le_pow_iff_dvd (p := 3) (((2 * c).factorial : ℕ) : ℤ) 1).2 hRangeNotMem
     have hf' : ‖(((2 * c).factorial : ℕ) : ℚ_[3])‖ ≤ (3 : ℝ)⁻¹ := by
       simpa using hf
-    have hvImpl : (subIffIdeal 3).ν (((2 * c).factorial : ℚ_[3]) * (isKillingDistinct L ℚ_[3]).det) ≤ (3 : ℝ)⁻¹ := by
-      show ‖(((2 * c).factorial : ℚ_[3]) * (isKillingDistinct L ℚ_[3]).det)‖ ≤ (3 : ℝ)⁻¹
+    have hvImpl : (subIffIdeal 3).ν (((2 * c).factorial : ℚ_[3]) * (killingMatrix L ℚ_[3]).det) ≤ (3 : ℝ)⁻¹ := by
+      show ‖(((2 * c).factorial : ℚ_[3]) * (killingMatrix L ℚ_[3]).det)‖ ≤ (3 : ℝ)⁻¹
       rw [norm_mul]
       calc _ ≤ (3 : ℝ)⁻¹ * 1 := mul_le_mul hf' hd (norm_nonneg _) (by norm_num)
         _ = _ := mul_one _
     have : (1 : ℝ) ≤ (3 : ℝ)⁻¹ := by
-      have h1Impl : (1 : ℝ) ≤ (subIffIdeal 3).ν (((2 * c).factorial : ℚ_[3]) * (isKillingDistinct L ℚ_[3]).det) := by
+      have h1Impl : (1 : ℝ) ≤ (subIffIdeal 3).ν (((2 * c).factorial : ℚ_[3]) * (killingMatrix L ℚ_[3]).det) := by
         simpa using h1
       exact h1Impl.trans hvImpl
     norm_num at this
@@ -309,7 +309,7 @@ variable {n : ℕ} {L : LieLattice n} {l : ℕ} [Fact l.Prime] {c a β : ℕ} {B
 
 theorem valuePosOutLe (d : subInProof_13 L l c a β B δ w t) (C : ℕ) (hC : 1 ≤ C) : d.P C ≤ d.K' := by
   have hβ := valuePos_102 L d.ok.1
-  have hAlgebraMapNeZero : (0 : ℝ) < l := by exact_mod_cast (Fact.out : l.Prime).pos
+  have argumentInProof_405 : (0 : ℝ) < l := by exact_mod_cast (Fact.out : l.Prime).pos
   have hl1Impl : (1 : ℝ) ≤ l := by exact_mod_cast (Fact.out : l.Prime).one_lt.le
   intro g hg
   obtain ⟨h1, hSubgroupMemInf⟩ := Subgroup.mem_inf.1 hg
@@ -324,7 +324,7 @@ theorem valuePosOutLe (d : subInProof_13 L l c a β B δ w t) (C : ℕ) (hC : 1 
 
 theorem mvPolynomialBound_21 (d : subInProof_13 L l c a β B δ w t) (m : ℕ) (hm : a ≤ m) :
     mvPolynomialInProof_23 L (subIffIdeal l) ((l : ℝ) ^ m)⁻¹ ≤ d.K' := by
-  have hAlgebraMapNeZero : (0 : ℝ) < l := by exact_mod_cast (Fact.out : l.Prime).pos
+  have argumentInProof_405 : (0 : ℝ) < l := by exact_mod_cast (Fact.out : l.Prime).pos
   have hl1Impl : (1 : ℝ) ≤ l := by exact_mod_cast (Fact.out : l.Prime).one_lt.le
   have ha := d.ok.2
   have aevalMemSubmodule : |((l : ℝ) ^ m)⁻¹| ≤ |((l : ℝ) ^ a)⁻¹| := by
@@ -439,7 +439,7 @@ theorem subringMembership_110 (d : subInProof_13 L l c a β B δ w t) (C : ℕ) 
     ∀ i, ∀ x ∈ lo L d.h' i, ∀ s, 0 ≤ s → subringInProof (subIffIdeal l) s x →
       ∃ y ∈ lo L d.h' i, subringInProof (subIffIdeal l) s y ∧ subringInProof (subIffIdeal l) (|((l : ℝ) ^ a)⁻¹| * s) (p *ᵥ x - y) := by
   intro i x hx s hs hxs
-  have hAlgebraMapNeZero : (0 : ℝ) < l := by exact_mod_cast (Fact.out : l.Prime).pos
+  have argumentInProof_405 : (0 : ℝ) < l := by exact_mod_cast (Fact.out : l.Prime).pos
   have hl1Impl : (1 : ℝ) ≤ l := by exact_mod_cast (Fact.out : l.Prime).one_lt.le
   obtain ⟨_, hMulIdentity_536, ce⟩ := mulIdentity_1120 d
   have E1Impl : matrixInProof_25 (subIffIdeal l) ((l : ℝ) ^ β) (1 - d.e₁) := matrixInProof_931 (matrixInProof_814 matrixMatrix_2 (one_le_pow₀ hl1Impl)) d.valuationLePow.2.2.1
@@ -465,16 +465,16 @@ theorem subringMembership_110 (d : subInProof_13 L l c a β B δ w t) (C : ℕ) 
       rw [hq₁]; abel
     rw [e]
     refine add_mem ?_ hy₁
-    have finsuppStrictBound : ∀ z, d.e₁ *ᵥ z ∈ wt L d.h' 0 := by
+    have argumentInProof_399 : ∀ z, d.e₁ *ᵥ z ∈ wt L d.h' 0 := by
       intro z
       rw [wt, Module.End.mem_eigenspace_iff]
       simp only [Matrix.mulVecLin_apply, Int.cast_zero, zero_smul]
       rw [Matrix.mulVec_mulVec, hMulIdentity_536, Matrix.zero_mulVec]
     by_cases hi : 0 ≤ i
-    · exact (le_iSup₂ (f := fun j (_ : j ≤ i) => wt L d.h' j) 0 hi) (finsuppStrictBound _)
+    · exact (le_iSup₂ (f := fun j (_ : j ≤ i) => wt L d.h' j) 0 hi) (argumentInProof_399 _)
     · have m1 : d.e₁ *ᵥ x ∈ lo L d.h' i := endMemEigenspaceIffMem L ce i x hx
       have h0 : d.e₁ *ᵥ x = 0 :=
-        (Submodule.disjoint_def.1 (disjointInProof_17 L d.h' (by omega : i < 0))) _ (finsuppStrictBound x) m1
+        (Submodule.disjoint_def.1 (disjointInProof_17 L d.h' (by omega : i < 0))) _ (argumentInProof_399 x) m1
       have : d.e₁ *ᵥ (p *ᵥ x) = 0 := by
         rw [Matrix.mulVec_mulVec, ← hpe, ← Matrix.mulVec_mulVec, h0, Matrix.mulVec_zero]
       rw [this]
@@ -565,7 +565,7 @@ theorem existsPrime_6 (secInProof_7 : FinrankValuationConditionCondition) (c : �
     (δ w t : SubsemiringDepSubringCondition n l) (d : subInProof_13 L l c a β B δ w t), B → Bd (subIffIdeal l) ((l : ℝ) ^ (2 * a + RangeStepCondition_2 * β)) t := by
   obtain ⟨RangeStepCondition_2, hG⟩ := secInProof_7 c
   refine ⟨RangeStepCondition_2, fun n L l _ a β B δ w t d hB => ?_⟩
-  have hAlgebraMapNeZero : (0 : ℝ) < l := by exact_mod_cast (Fact.out : l.Prime).pos
+  have argumentInProof_405 : (0 : ℝ) < l := by exact_mod_cast (Fact.out : l.Prime).pos
   have hl1Impl : (1 : ℝ) ≤ l := by exact_mod_cast (Fact.out : l.Prime).one_lt.le
   have hlq : (l : ℚ_[l]) ≠ 0 := by exact_mod_cast (Fact.out : l.Prime).ne_zero
   have hc2Impl : 2 ≤ c := by have := d.ok.1.1; omega
@@ -650,13 +650,13 @@ theorem iffHqMulMem {X : Type} [MulAction Γ X] (Q : Subgroup Γ) {y z : X} (h :
 theorem yMembership_30 {X : Type} [MulAction Γ X] (Q : Subgroup Γ) (y : X) : y ∈ relIndexSubgroupOf Q y :=
   ⟨1, Q.one_mem, one_smul _ _⟩
 
-theorem kEqCard (H subgroupInProof_7 ZsImpl subgroupSubgroup_2 P subgroupSubgroup_3 : Subgroup Γ) (t : Γ) (ValuationCondition : Γ → Prop) (R : Γ → Γ → Prop)
+theorem kEqCard (H subgroupInProof_7 ZsImpl subgroupSubgroup_2 P subgroupSubgroup_3 : Subgroup Γ) (t : Γ) (argumentInProof_520 : Γ → Prop) (R : Γ → Γ → Prop)
     (A GaussianRealDistCondition mulIdentityEqMatrix AlgebraicNumbersIsCMCondition_2 submoduleMatrix : ℕ) (hA : 0 < A)
     (hHK : H ≤ subgroupInProof_7) (coeffInProof_61 : P ≤ H) (hTMembership_3 : t ∈ ZsImpl) (hSubgroupBound : subgroupSubgroup_2 ≤ subgroupInProof_7) (hLe_135 : subgroupSubgroup_2 ≤ ZsImpl)
     (hGMembership : ∀ g ∈ subgroupInProof_7, g ∈ ZsImpl → g ∈ subgroupSubgroup_2)
-    (hdec : ∀ k ∈ P, ∃ m ∈ subgroupSubgroup_2, ∃ u, ValuationCondition u ∧ (m * u * t)⁻¹ * (k * t) ∈ H)
-    (hgu : ∀ u, ValuationCondition u → u ∈ subgroupSubgroup_3) (hconj : ∀ m ∈ subgroupSubgroup_2, ∀ g ∈ subgroupSubgroup_3, m * g * m⁻¹ ∈ subgroupSubgroup_3)
-    (valuationCondition_99 : ∀ u, ValuationCondition u →
+    (hdec : ∀ k ∈ P, ∃ m ∈ subgroupSubgroup_2, ∃ u, argumentInProof_520 u ∧ (m * u * t)⁻¹ * (k * t) ∈ H)
+    (hgu : ∀ u, argumentInProof_520 u → u ∈ subgroupSubgroup_3) (hconj : ∀ m ∈ subgroupSubgroup_2, ∀ g ∈ subgroupSubgroup_3, m * g * m⁻¹ ∈ subgroupSubgroup_3)
+    (valuationCondition_99 : ∀ u, argumentInProof_520 u →
       A ≤ GaussianRealDistCondition * subgroupInProof_7.relIndex (ZsImpl ⊓ MulAction.stabilizer Γ ((u * t : Γ) : Γ ⧸ H)) ∧
       (subgroupSubgroup_2.map (MulAut.conj t).toMonoidHom).relIndex (ZsImpl ⊓ MulAction.stabilizer Γ ((u * t : Γ) : Γ ⧸ H)) ≤ mulIdentityEqMatrix)
     (hRelIndexDistinct : ∀ S : Subgroup Γ, S ≤ ZsImpl → subgroupSubgroup_2.relIndex S ≠ 0 → S.relIndex subgroupSubgroup_2 ≠ 0 →
@@ -732,7 +732,7 @@ theorem kEqCard (H subgroupInProof_7 ZsImpl subgroupSubgroup_2 P subgroupSubgrou
       intro z h1 h2
       exact h ⟨z, h1, h2⟩
   have hsum := imageEqCard W MonoCondition hMonoConditionIdentity_5 hMonoConditionIdentity_4
-  have hY' : ∀ y ∈ Y, ∃ m ∈ subgroupSubgroup_2, ∃ u, ValuationCondition u ∧ ((m * u * t : Γ) : Γ ⧸ H) = y := by
+  have hY' : ∀ y ∈ Y, ∃ m ∈ subgroupSubgroup_2, ∃ u, argumentInProof_520 u ∧ ((m * u * t : Γ) : Γ ⧸ H) = y := by
     intro y hy
     obtain ⟨k, hk, rfl⟩ := (hY y).1 hy
     obtain ⟨m, hm, u, hu, hmuImpl⟩ := hdec k hk
@@ -763,7 +763,7 @@ theorem kEqCard (H subgroupInProof_7 ZsImpl subgroupSubgroup_2 P subgroupSubgrou
     obtain ⟨hRelIndexSubgroupOf_7, hRelIndexSubgroupOf_8⟩ := hrep y hy (hMonoConditionEqBy y hy)
     set y₀ := rep (MonoCondition y) with hy₀
     set u := MemToSubringFacToSubringData y₀
-    have hgood : ValuationCondition u := hUf y₀ hRelIndexSubgroupOf_7
+    have hgood : argumentInProof_520 u := hUf y₀ hRelIndexSubgroupOf_7
     set y' : Γ ⧸ H := ((u * t : Γ) : Γ ⧸ H)
     have hRelIndexSubgroupOf : y₀ = Mf y₀ • y' := by
       calc y₀ = ((Mf y₀ * u * t : Γ) : Γ ⧸ H) := (hMU y₀ hRelIndexSubgroupOf_7).symm
@@ -940,7 +940,7 @@ variable {n : ℕ} {l : ℕ} [Fact l.Prime]
 theorem mulMemSubgroup_4 (hC : GeneralPositionCountCondition_2) (L : LieLattice n) (i j : ℕ) (hj : l = 3 → 0 < j) :
     ∃ s : Finset (SubsemiringDepSubringCondition n l), s.card ≤ l ^ ((2 * i + j) * n ^ 2) ∧
       ∀ g ∈ G L ℚ_[l], Bd (subIffIdeal l) ((l : ℝ) ^ i) g → ∃ a ∈ s, a⁻¹ * g ∈ subgroupInProof_7 L l := by
-  have hAlgebraMapNeZero : (0 : ℝ) < l := by exact_mod_cast (Fact.out : l.Prime).pos
+  have argumentInProof_405 : (0 : ℝ) < l := by exact_mod_cast (Fact.out : l.Prime).pos
   obtain ⟨s, hs, h⟩ := hC n L l i j
   refine ⟨s, hs, fun g hg hb => ?_⟩
   obtain ⟨a, ha, h'⟩ := h g hg hb

@@ -1,5 +1,5 @@
 module
-public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.ScalarColumnImage
+public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.LocalBoxSumDefect
 public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.RedBound
 public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.Matrix2
 public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.SubBound
@@ -94,10 +94,10 @@ theorem ker_congr (h : X ≤ comap (t - t') ⊥) : X ⊓ comap t ⊥ = X ⊓ com
   simp only [subMatrixEq, Submodule.mem_inf, submoduleSystemIffArithmeticAction, subIff_89]
   exact and_congr_right fun hx => by rw [arithmeticActionIdentity_88 h hx]
 
-theorem directSumSubmodulesEqComap_4 [DecidableEq ι'] (X : M.Sub ι) (X' : M.Sub ι') (t : Matrix κ ι R) (t' : Matrix κ ι' R) :
+theorem directSumEqComap_4 [DecidableEq ι'] (X : M.Sub ι) (X' : M.Sub ι') (t : Matrix κ ι R) (t' : Matrix κ ι' R) :
     (X.directSum X' ⊓ comap (fromCols t t') ⊥).map (fromCols (0 : Matrix ι' ι R) (1 : Matrix ι' ι' R)) =
       X' ⊓ comap t' (X.map t) := SubmoduleSystem.Sub.ext fun y => by
-  simp only [specIffTop, subMatrixEq, Submodule.mem_inf, submoduleSystemIffArithmeticAction, directSumSubmodulesIffInl, subIff_89, arithmeticActionIdentity_6,
+  simp only [specIffTop, subMatrixEq, Submodule.mem_inf, submoduleSystemIffArithmeticAction, directSumIffInl, subIff_89, arithmeticActionIdentity_6,
     arithmeticActionEqZero, arithmeticActionEqEval, zero_add]
   constructor
   · rintro ⟨z, ⟨⟨hl, hr⟩, h0⟩, rfl⟩
@@ -107,10 +107,10 @@ theorem directSumSubmodulesEqComap_4 [DecidableEq ι'] (X : M.Sub ι) (X' : M.Su
     show arithmeticAction M.W t (-x) + arithmeticAction M.W t' y = 0
     rw [map_neg, e, neg_add_cancel]
 
-theorem directSumSubmodulesEqComap_3 [DecidableEq ι'] (X : M.Sub ι) (X' : M.Sub ι') (t : Matrix κ ι R) (t' : Matrix κ ι' R) :
+theorem directSumEqComap_3 [DecidableEq ι'] (X : M.Sub ι) (X' : M.Sub ι') (t : Matrix κ ι R) (t' : Matrix κ ι' R) :
     X.directSum X' ⊓ comap (fromCols t t') ⊥ ⊓ comap (fromCols (0 : Matrix ι' ι R) (1 : Matrix ι' ι' R)) ⊥ =
       (X ⊓ comap t ⊥).directSum ⊥ := SubmoduleSystem.Sub.ext fun z => by
-  simp only [subMatrixEq, Submodule.mem_inf, submoduleSystemIffArithmeticAction, directSumSubmodulesIffInl, subIff_89, arithmeticActionIdentity_6, arithmeticActionEqZero,
+  simp only [subMatrixEq, Submodule.mem_inf, submoduleSystemIffArithmeticAction, directSumIffInl, subIff_89, arithmeticActionIdentity_6, arithmeticActionEqZero,
     arithmeticActionEqEval, zero_add]
   constructor
   · rintro ⟨⟨⟨hl, -⟩, h0⟩, hr⟩
@@ -118,9 +118,9 @@ theorem directSumSubmodulesEqComap_3 [DecidableEq ι'] (X : M.Sub ι) (X' : M.Su
   · rintro ⟨⟨hl, h0⟩, hr⟩
     exact ⟨⟨⟨hl, by simp [hr]⟩, by simp [hr, h0]⟩, hr⟩
 
-theorem directSumSubmodulesEqComap_2 (X : M.Sub ι) (X' : M.Sub ι') (t : Matrix κ ι R) (t' : Matrix κ' ι' R) :
+theorem directSumEqComap_2 (X : M.Sub ι) (X' : M.Sub ι') (t : Matrix κ ι R) (t' : Matrix κ' ι' R) :
     X.directSum X' ⊓ comap (fromBlocks t 0 0 t') ⊥ = (X ⊓ comap t ⊥).directSum (X' ⊓ comap t' ⊥) := SubmoduleSystem.Sub.ext fun z => by
-  simp only [subMatrixEq, Submodule.mem_inf, submoduleSystemIffArithmeticAction, directSumSubmodulesIffInl, subIff_89, arithmeticActionEqElim_2, arithmeticActionEqZero,
+  simp only [subMatrixEq, Submodule.mem_inf, submoduleSystemIffArithmeticAction, directSumIffInl, subIff_89, arithmeticActionEqElim_2, arithmeticActionEqZero,
     add_zero, zero_add, elimIff_2]
   exact and_and_and_comm
 end Ring
@@ -148,7 +148,7 @@ theorem evalDistinctIdentity (s : Matrix μ κ ℤ) (t : Matrix κ ι ℤ) (S : 
 theorem evalDistinctIdentity_4 (s : Matrix μ κ ℤ) (t : Matrix κ ι ℤ) (S : A.M.Sub ι) :
     rationalImage t (restrictedKernel (s * t) S) = restrictedKernel s (rationalImage t S) := by
   show (S ⊓ comap (intMatrixCast ℚ (s * t)) ⊥).map (intMatrixCast ℚ t) = S.map (intMatrixCast ℚ t) ⊓ comap (intMatrixCast ℚ s) ⊥
-  rw [castIdentity_3, ← comapEqV, comapSubmoduleIdentity_2]
+  rw [castIdentity_3, ← comapEqV, comapIdentity_2]
 
 theorem submoduleSystemIdentity_8 (s : Matrix μ κ ℤ) (t : Matrix κ ι ℤ) (S : A.M.Sub ι) : restrictedKernel t (restrictedKernel (s * t) S) = restrictedKernel t S := by
   have h : comap (intMatrixCast ℚ t) (⊥ : A.M.Sub κ) ≤ comap (intMatrixCast ℚ (s * t)) ⊥ := by
@@ -191,13 +191,13 @@ theorem elimEqX {W : Type} (x : ι ⊕ κ → W) : Sum.elim (fun i => x (.inl i)
 theorem matrixEqEvalDistinct (X : A.M.Sub (ι ⊕ κ)) : restrictedKernel (projLeftMatrix ι κ) X = directSumSubspace ⊥ (flat X) := SubmoduleSystem.Sub.ext fun x => by
   show x ∈ (X ⊓ comap (intMatrixCast ℚ (projLeftMatrix ι κ)) ⊥).1 ↔
     x ∈ ((⊥ : A.M.Sub ι).directSum (comap (intMatrixCast ℚ (inclRightMatrix ι κ)) X)).1
-  simp only [subMatrixEq, Submodule.mem_inf, submoduleSystemIffArithmeticAction, directSumSubmodulesIffInl, subIff_89, arithmeticActionEqInl, arithmeticActionCastRingHom]
+  simp only [subMatrixEq, Submodule.mem_inf, submoduleSystemIffArithmeticAction, directSumIffInl, subIff_89, arithmeticActionEqInl, arithmeticActionCastRingHom]
   rw [and_comm]
   exact and_congr_right fun h0 => by rw [← h0, elimEqX]
 
 theorem evalDistinctEqBot (X : A.M.Sub κ) : rationalImage (inclRightMatrix ι κ) X = directSumSubspace ⊥ X := SubmoduleSystem.Sub.ext fun y => by
   show y ∈ (X.map (intMatrixCast ℚ (inclRightMatrix ι κ))).1 ↔ y ∈ ((⊥ : A.M.Sub ι).directSum X).1
-  simp only [specIffTop, arithmeticActionCastRingHom, directSumSubmodulesIffInl, subIff_89]
+  simp only [specIffTop, arithmeticActionCastRingHom, directSumIffInl, subIff_89]
   exact ⟨by rintro ⟨x, hx, rfl⟩; exact ⟨rfl, hx⟩, fun ⟨h0, hx⟩ => ⟨_, hx, by rw [← h0, elimEqX]⟩⟩
 
 theorem submatrixIdentity_11 (e : ι ≃ ι') (f : κ ≃ κ') (t : Matrix κ ι ℚ) (S : A.M.Sub ι) :
@@ -209,7 +209,7 @@ theorem submatrixIdentity_11 (e : ι ≃ ι') (f : κ ≃ κ') (t : Matrix κ ι
   funext k
   simp [Function.comp_def]
 
-theorem comapSubmoduleIdentity_37 (e : ι ≃ ι') (f : κ ≃ κ') (t : Matrix κ ι ℚ) (S : A.M.Sub ι) :
+theorem comapIdentity_37 (e : ι ≃ ι') (f : κ ≃ κ') (t : Matrix κ ι ℚ) (S : A.M.Sub ι) :
     reindexSubspace e S ⊓ comap (t.submatrix f.symm e.symm) ⊥ = reindexSubspace e (S ⊓ comap t ⊥) := SubmoduleSystem.Sub.ext fun z => by
   simp only [subMatrixEq, Submodule.mem_inf, iffSub, submoduleSystemIffArithmeticAction, subIff_89, arithmeticActionIdentity_18, Equiv.symm_symm,
     Function.comp_def]
@@ -263,7 +263,7 @@ theorem subEqDeg (J : Type) [Fintype J] : ∀ S : J → A.M.Sub ι, (∀ j, A.Is
         fun p => p.2.elim (.inr p.1) fun a => .inl (p.1, a),
         by rintro (⟨_, _⟩ | _) <;> rfl, by rintro ⟨_, _ | _⟩ <;> rfl⟩
     rw [degIdentity_8 d e (submoduleSystemDirectSumSubmodules (submoduleSystemSub_3 fun a => hS (some a)) (hS none)) fun x => by
-        simp only [submoduleSystemIff, directSumSubmodulesIffInl, Option.forall]
+        simp only [submoduleSystemIff, directSumIffInl, Option.forall]
         exact and_comm,
       d.directSum _ _ (submoduleSystemSub_3 fun a => hS (some a)) (hS none), ih _ fun a => hS (some a),
       Fintype.sum_option]

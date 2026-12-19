@@ -102,9 +102,9 @@ theorem isSymmIff_3 (s : Pt (g₁ + r₁)) (T : Pt (g + r)) : (boundedDegreeMemb
     rw [transposeApplyEq_2, h1.eq, h2.eq]
 
 theorem addIff_5 (s : Pt (g₁ + r₁)) (T : Pt (g + r)) :
-    boundedDegreeMembership s T ∈ detEqUniv (g₁ + g) (r₁ + r) ↔ s ∈ detEqUniv g₁ r₁ ∧ T ∈ detEqUniv g r := by
+    boundedDegreeMembership s T ∈ upperLeftSiegelDomain (g₁ + g) (r₁ + r) ↔ s ∈ upperLeftSiegelDomain g₁ r₁ ∧ T ∈ upperLeftSiegelDomain g r := by
   have e : (boundedDegreeMembership s T).submatrix (Fin.castAdd (r₁ + r)) (Fin.castAdd (r₁ + r)) = DDImpl (rankLeMinpoly s) (rankLeMinpoly T) := submatrixIdentityEq s T
-  simp only [detEqUniv, Set.mem_setOf_eq, pNeEval]
+  simp only [upperLeftSiegelDomain, Set.mem_setOf_eq, pNeEval]
   rw [e, castAddEq _ (by simp), posDefIff_2, isSymmIff_2, isSymmIff_3]
   simp only [rankLeMinpoly]
   tauto
@@ -120,14 +120,14 @@ theorem castAddIdentity_16 {m₁ m₂ : ℕ} (A : Matrix (Fin m₁) (Fin m₁) �
 theorem isUnitDet_23 {k : ℕ} {τ : Pt k} (h : τ ∈ pNeEval k) : IsUnit (τ.map im).det :=
   isUnit_iff_ne_zero.2 (ne_of_gt h.2.det_pos)
 
-theorem morGtEqFromRows {s : Pt (g₁ + r₁)} {T : Pt (g + r)} (hs : s ∈ detEqUniv g₁ r₁) (hT : T ∈ detEqUniv g r) :
+theorem morGtEqFromRows {s : Pt (g₁ + r₁)} {T : Pt (g + r)} (hs : s ∈ upperLeftSiegelDomain g₁ r₁) (hT : T ∈ upperLeftSiegelDomain g r) :
     morGt (boundedDegreeMembership s T) = fromRows (DDImpl (morGt s).toRows₁ (morGt T).toRows₁) (DDImpl (morGt s).toRows₂ (morGt T).toRows₂) := by
   have h1 : IsUnit ((rankLeMinpoly s).map im).det := isUnitDet_23 hs.2
   have h2 : IsUnit ((rankLeMinpoly T).map im).det := isUnitDet_23 hT.2
   simp only [morGt, submatrixIdentityEq, submatrixNatAddEq, castAddEq _ Complex.zero_re, castAddEq _ Complex.zero_im, matrixInvEqLeftInvEq _ _ h1 h2, mulIdentity_585,
     subIdentity_165, matrixEq_8, toRows₁_fromRows, toRows₂_fromRows]
 
-theorem morGtToRowsEq {s : Pt (g₁ + r₁)} {T : Pt (g + r)} (hs : s ∈ detEqUniv g₁ r₁) (hT : T ∈ detEqUniv g r) :
+theorem morGtToRowsEq {s : Pt (g₁ + r₁)} {T : Pt (g + r)} (hs : s ∈ upperLeftSiegelDomain g₁ r₁) (hT : T ∈ upperLeftSiegelDomain g r) :
     ssImpl (boundedDegreeMembership s T) = DDImpl (ssImpl s) (ssImpl T) := by
   have e : (morGt (boundedDegreeMembership s T)).toRows₂ = DDImpl (morGt s).toRows₂ (morGt T).toRows₂ := by rw [morGtEqFromRows hs hT, toRows₂_fromRows]
   simp only [ssImpl, e, matrixInProof_12, castAddEq _ Complex.ofReal_zero, matrixFromBlocksOneEq, submatrixNatAddEq, mulIdentity_585, addIdentity_490, matrixEq_7, submatrixIdentity_52]
@@ -161,7 +161,7 @@ theorem diagPosAddCases {m₁ m₂ : ℕ} {c : ℝ} {τ₁ : Pt m₁} {τ₂ : P
 
 theorem addIffAddCases (c : ℝ) (s : Pt (g₁ + r₁)) (T : Pt (g + r)) (hs : MorGtSubmoduleCondition c s) (hT : MorGtSubmoduleCondition c T) :
     MorGtSubmoduleCondition c (boundedDegreeMembership s T) := by
-  have hm : boundedDegreeMembership s T ∈ detEqUniv (g₁ + g) (r₁ + r) := (addIff_5 s T).2 ⟨hs.1, hT.1⟩
+  have hm : boundedDegreeMembership s T ∈ upperLeftSiegelDomain (g₁ + g) (r₁ + r) := (addIff_5 s T).2 ⟨hs.1, hT.1⟩
   refine ⟨hm, ?_, ?_, ?_⟩
   · rw [submatrixIdentityEq]; exact diagPosAddCases hs.2.1 hT.2.1 (submatrixIdentityEq s T ▸ hm.2)
   · rw [morGtEqFromRows hs.1 hT.1]

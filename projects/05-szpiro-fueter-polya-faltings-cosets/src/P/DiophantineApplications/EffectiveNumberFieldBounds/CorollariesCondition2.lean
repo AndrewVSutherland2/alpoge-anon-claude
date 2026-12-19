@@ -9,7 +9,7 @@ noncomputable section
 
 namespace Corollaries.EffectiveNumberFieldBounds
 
-open NumberField Module AbcStatement Arithmetic.V.EffectiveForm HeightOneSpectrumIsDedekindDomainTheory
+open NumberField Module AbcStatement Arithmetic.V.EffectiveForm RationalDistanceHeights
 
 def NumberFieldCardCondition_14 (G : ℕ → ℕ) : Prop :=
   ∀ (g : ℕ) (F : Type) [Field F] [NumberField F] (p q : Finset F), FinrankDiscrCondition_3 g F →

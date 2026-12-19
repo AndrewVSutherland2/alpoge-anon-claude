@@ -1,4 +1,4 @@
-import P.SpecialClosureComplexity.AuxiliaryModularForms.SubmoduleSystem
+import P.SpecialClosureComplexity.AuxiliaryModularForms.StabilizerModPow
 
 set_option autoImplicit false
 noncomputable section

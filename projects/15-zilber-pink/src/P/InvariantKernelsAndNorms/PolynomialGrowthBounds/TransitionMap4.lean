@@ -1,4 +1,4 @@
-import P.InvariantKernelsAndNorms.TraceFormEmbeddings.StatementEqProofType
+import P.InvariantKernelsAndNorms.TraceFormEmbeddings.InvolutionEqOfFixedLocusEq
 
 set_option autoImplicit false
 noncomputable section
@@ -49,10 +49,10 @@ theorem transitionMapImpl (mulNonsingInvCancelLeftDetSmul : SubsemiringDepMatrix
   obtain ⟨c₃, addBoundMvPolynomial⟩ := addBoundMvPolynomial q' n g q
   obtain ⟨e, he⟩ := traceLePow (.X + (3 * .X + 2) ^ c₁ + (.X + (3 * .X + 2) ^ c₁ + 2) ^ c₃ + (.X + (3 * .X + 2) ^ c₁ + 2) ^ c)
   simp only [Polynomial.eval_add, Polynomial.eval_pow, Polynomial.eval_mul, Polynomial.eval_X, Polynomial.eval_ofNat] at he
-  refine ⟨e, fun M N b a D ι X t α l l₀ r τ 𝒥 Γ s totalDegreeIffEval toAffinePoint ex ia la instNoIndexOfNat o => ?_⟩
-  obtain ⟨H, φ, ι', u, d1, e1, hToBlocks, kl, ilImpl, l2Impl, dl, lv, sp⟩ := mulNonsingInvCancelLeftDetSmul D ι X t X α l s totalDegreeIffEval toAffinePoint ex ia la
+  refine ⟨e, fun M N b a D ι X t α l l₀ r τ 𝒥 Γ s argumentInProof_518 toAffinePoint ex ia la instNoIndexOfNat o => ?_⟩
+  obtain ⟨H, φ, ι', u, d1, e1, hToBlocks, kl, ilImpl, l2Impl, dl, lv, sp⟩ := mulNonsingInvCancelLeftDetSmul D ι X t X α l s argumentInProof_518 toAffinePoint ex ia la
   obtain ⟨Γ', natAbsInProof_2, g1, g2⟩ := lv Γ X o.lv
-  obtain ⟨hl, j, matrixMvPolynomial, hForallMemImage, hj⟩ := expMemC_2 D H l φ _ totalDegreeIffEval s ilImpl l2Impl u kl
+  obtain ⟨hl, j, matrixMvPolynomial, hForallMemImage, hj⟩ := expMemC_2 D H l φ _ argumentInProof_518 s ilImpl l2Impl u kl
   generalize aevalIff_2 (α * ι) c₀ = z at *
   obtain ⟨ψ, lieLeNorm⟩ := mulEqOne_8 u
   have fx : ∀ y ∈ H.X, aevalIff_2 φ y + z ∈ subgroupRingAut D (matrixInProof_6 l) := fun y m => u.evalDistinct.le ⟨y, m, rfl⟩
@@ -74,8 +74,8 @@ theorem transitionMapImpl (mulNonsingInvCancelLeftDetSmul : SubsemiringDepMatrix
         H.castGt (adjoinEqA H γ') y ^ (N * (p' * a) * k) * j y ^ (a * N * k) := fun γ m γ' a b y v k => by
     rw [mul_comm N, mul_comm N, mul_assoc p, mul_assoc p, mul_assoc p', mul_assoc p', pow_mul _ p, pow_mul _ p', ← mul_pow, ← mul_pow,
       (hj y v).2 γ (o.lv.1 m) γ' a b]
-  refine ⟨H, φ, ι', _, fun y => 𝒥 (aevalIff_2 φ y + z) * j y ^ a, Γ', u, d1, e1, u.hom.2.1.ge.trans ((rank_le_height φ).trans totalDegreeIffEval), by omega,
-    impOfNatLe_3 hToBlocks (by omega), ⟨ilImpl, l2Impl⟩, ⟨submonoidEnd_6 (addBoundMvPolynomial D l₀ r τ (X + (3 * X + 2) ^ c₁) totalDegreeIffEval s (impOfNatLe_3 toAffinePoint (by omega)).2.2.2.2.1
+  refine ⟨H, φ, ι', _, fun y => 𝒥 (aevalIff_2 φ y + z) * j y ^ a, Γ', u, d1, e1, u.hom.2.1.ge.trans ((rank_le_height φ).trans argumentInProof_518), by omega,
+    impOfNatLe_3 hToBlocks (by omega), ⟨ilImpl, l2Impl⟩, ⟨submonoidEnd_6 (addBoundMvPolynomial D l₀ r τ (X + (3 * X + 2) ^ c₁) argumentInProof_518 s (impOfNatLe_3 toAffinePoint (by omega)).2.2.2.2.1
       (submonoidEnd_6 o.comapIffValuation (by omega)) l H φ z pairIdentity ilImpl l2Impl (impDenIdentity dl (by omega)) u d1 kl) (by omega),
       ⟨hfMulApply ((hl _).2 ⟨𝒥, o.finrankEqProd.1, fun _ _ => rfl⟩) matrixMvPolynomial.1 a, o.finrankEqProd.2.imp fun C k => ⟨k.1, fun y m => ?_⟩⟩,
       ⟨natAbsInProof_2.1, natAbsInProof_2.2.1, natAbsInProof_2.2.2.trans ((Nat.pow_le_pow_left (by omega) _).trans (show (3 * X + 2) ^ c₁ ≤ _ by omega))⟩,

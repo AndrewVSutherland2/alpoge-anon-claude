@@ -137,7 +137,7 @@ theorem applyNatCastLeOneNotGe : ArithmeticSubmoduleMatrixCondition_12 := by
     rw [← S.polynomialMvPolynomial i a₀, hΘ]; exact evalIdentity_91 c t (𝒜.polynomialMvPolynomial g i) ϑ
   obtain ⟨θ, e', e, vp, β, hValuationIdentity_2, leMaxRight, hq⟩ := hN L η ζ A E (ptsIdentity 𝒜 g c t) S a₀ (𝒜.multiplicityLeMul g)
     (Ps.image fun p : Nat.Primes => (p : ℕ)) w' (fun q => padicValNat q V) hptImpl.field.1 hA hE
-    hptImpl.theoremProved.2.1 (by
+    hptImpl.relations_ne_separable.2.1 (by
       intro q hq
       obtain ⟨p, hp, rfl⟩ := Finset.mem_image.mp hq
       obtain ⟨aevalSubalgebraCoe_2, hyv, hzvImpl, hcrImpl⟩ := hPs p hp

@@ -64,7 +64,7 @@ structure DualDualConeConditionFreeRingData : Prop where
   specIdentity : Dual.FilterCondition
   dualInProof_4 : Dual.DerivationValuationCondition
   dualInProof_66 : Dual.ExpConditionCondition_5
-  dualInProof_14 : Dual.MatrixSiegelCondition_74
+  dualInProof_14 : Dual.ThetaCharTranslateMul
   dualInProof_29 : Dual.ArithmeticAbelianHeightsCondition_44
   dualInProof_60 : Dual.ArithmeticAbelianHeightsCondition_51
   dualInProof_45 : Dual.SurjectiveNsmulAddMonoidHomCondition

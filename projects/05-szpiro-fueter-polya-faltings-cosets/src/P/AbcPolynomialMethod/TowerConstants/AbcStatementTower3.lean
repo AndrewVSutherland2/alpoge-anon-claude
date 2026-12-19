@@ -1,5 +1,5 @@
-import P.AbcPolynomialMethod.TowerConstants.AbcStatementTower4
-import P.AbcPolynomialMethod.TowerConstants.AbcStatementTower2
+import P.AbcPolynomialMethod.TowerConstants.ConstantZeroBlockSizeLeTower
+import P.AbcPolynomialMethod.TowerConstants.MonicConditionBlockSizeLeTower
 import P.AbcPolynomialMethod.TowerConstants.UnfoldMonicCondition
 import P.AbcPolynomialMethod.TowerConstants.DegreeBelow2
 import P.AbcPolynomialMethod.TowerConstants.CardMaxCandidateOrder
@@ -18,7 +18,7 @@ open Arithmetic.BinaryForms
 theorem constantZeroLeAbcStatement {q : ℕ} (hq : 3 ≤ q) (d t : ℕ) :
     blockSizeBoundSize arithmeticInProof_8 E.constantZero blockSize (MonicCondition.arithmeticMonicCondition q) (MonicCondition.sizeDepthFactorial q) (MonicCondition.factorialInProof_7 q) d q t ≤
       AbcStatement.tower 9 (d + 50 * (q + 6) ^ 2 * (t + 2)) :=
-  abcStatementBound_7 unfoldMonicCondition degreeBelow cardMaxCandidateOrder_2 monicConditionGcongrLe mulLeMulLeftZeroLe hq d t
+  constantZeroBlockSize_le_tower unfoldMonicCondition degreeBelow cardMaxCandidateOrder_2 monicConditionGcongrLe mulLeMulLeftZeroLe hq d t
 
 theorem abcStatementTower_9 {q : ℕ} (hq : 3 ≤ q) (d t : ℕ) :
     NumberFieldFinrankCondition_23 d q (1 / (t + 1)) (AbcStatement.tower 9 (d + 50 * (q + 6) ^ 2 * (t + 2)) : ℕ) :=

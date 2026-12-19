@@ -4,7 +4,7 @@ public import P.ResidueBoxFamilies.OrderReduction.FamZMod
 public import P.ResidueBoxFamilies.OrderReduction.DistComm
 public import P.GaloisReductionEstimates.EquivariantFamilies.FamIdentity2
 public import P.ResidueBoxFamilies.OrderReduction.BoxValCastOfLt
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.ProductSubmodules
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
 
 @[expose] public section
 
@@ -36,31 +36,31 @@ theorem distLeSqrt_9 {w : PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepD
     dist ((ActProdCommTheory.famZMod_9 N s.y).Y X) (w.spanUniv_7 N J fun k ω => X ω k) ≤
       (ε + 2 / sc.T) * Real.sqrt ((Fintype.card τ * N : ℕ) : ℝ) := by
   have hT0Impl : 0 ≤ 2 / sc.T := div_nonneg (by norm_num) (by linarith [sc.tEqLeSelfPowLe])
-  have sinInProof_4 : CondSuccCondition (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (FamImpl.productSubmodules fun α => (s.ζ α).toFamImpl)
+  have sinInProof_4 : CondSuccCondition (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (FamImpl.pi fun α => (s.ζ α).toFamImpl)
       (2 / sc.T * Real.sqrt (Fintype.card τ)) := by
-    have := CondSuccCondition.productSubmodules fun α => (NEqSqrtTheory.distComm hT hq (hQ α) (s.ζ α) (J α)).2
+    have := CondSuccCondition.pi fun α => (NEqSqrtTheory.distComm hT hq (hQ α) (s.ζ α) (J α)).2
     rwa [sqrtIdentity_23 τ hT0Impl] at this
   let V : MixedSampleSpace → Fin N → ∀ α : τ, ZMod (2 ^ e) := fun o i α => X o (α, i)
   have hV : IsUniformLocal V :=
     comapGt (boxInProof_12 N (q := fun _ : τ => 2 ^ e)) _
       (comapGt (FamilyOperations.uniqueApplySymmApply (ActProdCommTheory.zMod_111 N τ (2 ^ e))) X hX)
-  have h1 : dist ((FamImpl.productSubmodules fun _ : Fin N => s.y).Y V)
-      ((FamImpl.productSubmodules fun _ : Fin N => FamImpl.productSubmodules fun α => (s.ζ α).toFamImpl).Y V) ≤
+  have h1 : dist ((FamImpl.pi fun _ : Fin N => s.y).Y V)
+      ((FamImpl.pi fun _ : Fin N => FamImpl.pi fun α => (s.ζ α).toFamImpl).Y V) ≤
         Real.sqrt (∑ _i : Fin N, (ε * Real.sqrt (Fintype.card τ)) ^ 2) :=
-    CondSuccCondition.productSubmodules (fun _ : Fin N => s.isOpenMemTarget) V hV
-  have h2 : dist ((FamImpl.productSubmodules fun _ : Fin N => FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y V)
-      ((FamImpl.productSubmodules fun _ : Fin N => FamImpl.productSubmodules fun α => (s.ζ α).toFamImpl).Y V) ≤
+    CondSuccCondition.pi (fun _ : Fin N => s.isOpenMemTarget) V hV
+  have h2 : dist ((FamImpl.pi fun _ : Fin N => FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y V)
+      ((FamImpl.pi fun _ : Fin N => FamImpl.pi fun α => (s.ζ α).toFamImpl).Y V) ≤
         Real.sqrt (∑ _i : Fin N, (2 / sc.T * Real.sqrt (Fintype.card τ)) ^ 2) :=
-    CondSuccCondition.productSubmodules (fun _ : Fin N => sinInProof_4) V hV
-  have h3 := CutOutInWeightImpl.SubringCondition_2.MeanFixTheory_2.famIdentity_4 (q := fun _ : τ => 2 ^ e) N J X hX
+    CondSuccCondition.pi (fun _ : Fin N => sinInProof_4) V hV
+  have h3 := ProductFamilyEstimates.SubringCondition_2.MeanFixTheory_2.famIdentity_4 (q := fun _ : τ => 2 ^ e) N J X hX
   rw [sqrtIdentity_9 N _ hε0] at h1
   rw [sqrtIdentity_9 N _ hT0Impl] at h2
-  change dist ((FamImpl.productSubmodules fun _ : Fin N => s.y).Y V) _ ≤ _
+  change dist ((FamImpl.pi fun _ : Fin N => s.y).Y V) _ ≤ _
   rw [← h3]
-  have ht := dist_triangle ((FamImpl.productSubmodules fun _ : Fin N => s.y).Y V)
-    ((FamImpl.productSubmodules fun _ : Fin N => FamImpl.productSubmodules fun α => (s.ζ α).toFamImpl).Y V)
-    ((FamImpl.productSubmodules fun _ : Fin N => FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y V)
-  rw [dist_comm ((FamImpl.productSubmodules fun _ : Fin N => FamImpl.productSubmodules fun α => (s.ζ α).toFamImpl).Y V)] at ht
+  have ht := dist_triangle ((FamImpl.pi fun _ : Fin N => s.y).Y V)
+    ((FamImpl.pi fun _ : Fin N => FamImpl.pi fun α => (s.ζ α).toFamImpl).Y V)
+    ((FamImpl.pi fun _ : Fin N => FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y V)
+  rw [dist_comm ((FamImpl.pi fun _ : Fin N => FamImpl.pi fun α => (s.ζ α).toFamImpl).Y V)] at ht
   have e' : (ε + 2 / sc.T) * Real.sqrt ((Fintype.card τ * N : ℕ) : ℝ) =
       ε * Real.sqrt ((Fintype.card τ * N : ℕ) : ℝ) + 2 / sc.T * Real.sqrt ((Fintype.card τ * N : ℕ) : ℝ) := by ring
   rw [e']

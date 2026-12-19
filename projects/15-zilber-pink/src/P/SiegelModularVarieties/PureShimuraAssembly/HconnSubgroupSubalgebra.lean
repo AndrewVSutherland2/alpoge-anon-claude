@@ -7,7 +7,7 @@ noncomputable section
 namespace PureShimura.H.IsPrimeMvPolynomialCondition
 open Matrix PureShimura.MonodromyFramework PureShimura.L
 
-theorem hconnSubgroupSubalgebra (lv : F.CanonicalHeightsImpl) (dimInProof_2 : F.LieValuationPrimesCondition) (subringInProof_26 : BasisDifferentiableCondition) (keyHconn : MvPolynomialIsConnectedCondition_2) (subgroupZMod_3 : SubringSubmoduleConditionCondition) : MvPolynomialIsConnectedCondition_3 := by
+theorem hconnSubgroupSubalgebra (lv : F.MemCongruenceSubgroupIff) (dimInProof_2 : F.LieValuationPrimesCondition) (subringInProof_26 : BasisDifferentiableCondition) (keyHconn : MvPolynomialIsConnectedCondition_2) (subgroupZMod_3 : SubringSubmoduleConditionCondition) : MvPolynomialIsConnectedCondition_3 := by
   intro D g P d e _ _ h S Γ j hcov hconn
   obtain ⟨-, R, r1, r2⟩ := PureShimura.MonodromyBounds.FderivRestrictScalarsSubAddTheory.continuousOnIdentity subringInProof_26 subgroupZMod_3 P j
   have hX : ∀ x ∈ S, x.2.1 ∈ g.X := fun x hx => (hcov.mem x hx).2 1 (one_mem _)

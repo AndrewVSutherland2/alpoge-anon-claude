@@ -1,6 +1,6 @@
 module
-public import P.ResidueConePoints.ProfileLinks.ConeToNNReal
-public import P.ResidueConePoints.ProfileLinks.ConeRevLeSpan
+public import P.ResidueConePoints.ProfileLinks.AffineProfileNsmul
+public import P.ResidueConePoints.ProfileLinks.IsBoundedWeightApply
 public import P.ResidueConePoints.ProfileLinks.MatrixConditionSpanUniv
 public import P.ResidueConePoints.ProfileLinks.SpanUnivLeCone
 public import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.FlatPar
@@ -43,29 +43,29 @@ private theorem submoduleMatrixSpan_10 {Γ : Type} {Y : MixedSampleSpace → Γ}
     exact ShareDistSmulTheory.submoduleMatrixGt (hl a (by simp)) (ih fun i hi => hl i (by simp [hi]))
 
 private theorem hmHB {a b : ℕ → ℝ → ℝ≥0} (ha : ZeroFreeHalfPlane.MeasurableCondition n a) (hb : ZeroFreeHalfPlane.MeasurableCondition n b) :
-    MeasurableConditionCondition n (artinLSeries_21 r a b) := by
+    MeasurableConditionCondition n (affineProfileNsmul r a b) := by
   intro i
   obtain ⟨hm, ⟨B, hB⟩, hd, hz⟩ := ha
   obtain ⟨hm', ⟨B', hB'⟩, hd', hz'⟩ := hb
   refine ⟨fun m => ((hm m).const_smul _).add (hm' m), ⟨(r - (i : ℕ)) • B + B', fun m μ => ?_⟩,
     fun m μ => ?_, fun m hm => ?_⟩
-  · simp only [artinLSeries_21, Pi.add_apply, Pi.smul_apply]
+  · simp only [affineProfileNsmul, Pi.add_apply, Pi.smul_apply]
     exact add_le_add (nsmul_le_nsmul_right (hB m μ) _) (hB' m μ)
-  · simp only [artinLSeries_21, Pi.add_apply, Pi.smul_apply]
+  · simp only [affineProfileNsmul, Pi.add_apply, Pi.smul_apply]
     exact add_le_add (nsmul_le_nsmul_right (hd m μ) _) (hd' m μ)
-  · simp only [artinLSeries_21, hz m hm, hz' m hm, _root_.smul_zero, add_zero]
+  · simp only [affineProfileNsmul, hz m hm, hz' m hm, _root_.smul_zero, add_zero]
 
-private theorem artinLSeries_65 {a : ℕ → ℝ → ℝ≥0} (ha : ZeroFreeHalfPlane.MeasurableCondition n a) (j : ℕ) : IsBoundedWeight p (a j) := by
+private theorem isBoundedWeight_apply {a : ℕ → ℝ → ℝ≥0} (ha : ZeroFreeHalfPlane.MeasurableCondition n a) (j : ℕ) : IsBoundedWeight p (a j) := by
   obtain ⟨hm, ⟨B, hB⟩, -, -⟩ := ha
   exact ⟨hm j, ⟨B, by rintro _ ⟨μ, -, rfl⟩; exact hB j μ⟩⟩
 
 private theorem hmHB_2 {a b : ℕ → ℝ → ℝ≥0} (ha : ZeroFreeHalfPlane.MeasurableCondition n a) (hb : ZeroFreeHalfPlane.MeasurableCondition n b) (j : ℕ)
-    (i : Fin (r + 1)) : IsBoundedWeight p (artinLSeries_45 r (a j) (b j) i) := by
+    (i : Fin (r + 1)) : IsBoundedWeight p (affineWeight r (a j) (b j) i) := by
   obtain ⟨hm, ⟨B, hB⟩, -, -⟩ := ha
   obtain ⟨hm', ⟨B', hB'⟩, -, -⟩ := hb
   refine ⟨((hm j).const_smul _).add (hm' j), ⟨(r - (i : ℕ)) • B + B', ?_⟩⟩
   rintro _ ⟨μ, -, rfl⟩
-  simp only [artinLSeries_45, Pi.add_apply, Pi.smul_apply]
+  simp only [affineWeight, Pi.add_apply, Pi.smul_apply]
   exact add_le_add (nsmul_le_nsmul_right (hB j μ) _) (hB' j μ)
 
 private theorem zModGt_96 {j k : ℕ} (hjk : j < k) (hknImpl : k ≤ n) :
@@ -108,7 +108,7 @@ private theorem submoduleMatrixLeRange (hW : ZeroFreeHalfPlane.IooCondition) (hZ
     (ℓ : OnePoint (ZMod p) → SpecAlgebraicClosureCarrier) (hℓ : ∀ v, (ℓ v).idealInclusion p = v) (s : OnePoint (ZMod p)) (k : ℕ) :
     k ≤ n → ∀ {y : OnePoint (ZMod p) → W.M.F}, (∀ v ∈ N, IsFixedByStabilizer Z' (y v)) →
       radius (fibZMod p N (fun v => boxSum (Finset.range k) (fun j =>
-              spanUniv_26 D (artinLSeries_45 r (ω v j) (c v j)) (submoduleZMod_78 Z j) (ℓ v)) ⊞₂ y v) s) ^ 2 ≤
+              spanUniv_26 D (affineWeight r (ω v j) (c v j)) (submoduleZMod_78 Z j) (ℓ v)) ⊞₂ y v) s) ^ 2 ≤
         ∑ j ∈ Finset.range k, coneToNNReal p r N ω c j + radius (fibZMod p N y s) ^ 2 := by
   induction k with
   | zero =>
@@ -118,14 +118,14 @@ private theorem submoduleMatrixLeRange (hW : ZeroFreeHalfPlane.IooCondition) (hZ
     intro hk y hy
     have hknImpl : k < n := hk
     have hsplit : ∀ v ∈ N,
-        boxSum (Finset.range (k + 1)) (fun j => spanUniv_26 D (artinLSeries_45 r (ω v j) (c v j)) (submoduleZMod_78 Z j) (ℓ v)) ⊞₂ y v =
-          spanUniv_26 D (artinLSeries_45 r (ω v k) (c v k)) (submoduleZMod_78 Z k) (ℓ v) ⊞₂
-            (boxSum (Finset.range k) (fun j => spanUniv_26 D (artinLSeries_45 r (ω v j) (c v j)) (submoduleZMod_78 Z j) (ℓ v)) ⊞₂ y v) := by
+        boxSum (Finset.range (k + 1)) (fun j => spanUniv_26 D (affineWeight r (ω v j) (c v j)) (submoduleZMod_78 Z j) (ℓ v)) ⊞₂ y v =
+          spanUniv_26 D (affineWeight r (ω v k) (c v k)) (submoduleZMod_78 Z k) (ℓ v) ⊞₂
+            (boxSum (Finset.range k) (fun j => spanUniv_26 D (affineWeight r (ω v j) (c v j)) (submoduleZMod_78 Z j) (ℓ v)) ⊞₂ y v) := by
       intro v hvImpl
       obtain ⟨𝒦, spanInProof_19, hmem, hprop⟩ := spanUnivMemMatrixCondition (D := D) hZImpl (ℓ v)
-      have hP : ∀ j < n, spanUniv_26 D (artinLSeries_45 r (ω v j) (c v j)) (submoduleZMod_78 Z j) (ℓ v) ∈ 𝒦 :=
+      have hP : ∀ j < n, spanUniv_26 D (affineWeight r (ω v j) (c v j)) (submoduleZMod_78 Z j) (ℓ v) ∈ 𝒦 :=
         fun j hj => hmem _ (hmHB_2 (hω v) (hc v) j) j hj
-      have hB : boxSum (Finset.range k) (fun j => spanUniv_26 D (artinLSeries_45 r (ω v j) (c v j)) (submoduleZMod_78 Z j) (ℓ v)) ∈ 𝒦 :=
+      have hB : boxSum (Finset.range k) (fun j => spanUniv_26 D (affineWeight r (ω v j) (c v j)) (submoduleZMod_78 Z j) (ℓ v)) ∈ 𝒦 :=
         spanInProof_19.spanMembership fun j hj => hP j (by simp at hj; omega)
       rw [IndepIsDenseTheory.spanIdentity_22 spanInProof_19 (fun j hj => hP j (by omega)), boxMidIdentityEq (boxSum _ _)]
       have h := (distIdentity_2 indepInProof_43 (hprop _ (hP k hknImpl)).1 (hprop _ hB).1
@@ -134,7 +134,7 @@ private theorem submoduleMatrixLeRange (hW : ZeroFreeHalfPlane.IooCondition) (hZ
       rw [boxEqTop, xIdentity] at h
       exact h.symm
     have hSubmoduleMatrix_2 : ∀ v ∈ N, IsFixedByStabilizer (pairVariables Z' (zModQ k fun α ω => Z ω α))
-        (boxSum (Finset.range k) (fun j => spanUniv_26 D (artinLSeries_45 r (ω v j) (c v j)) (submoduleZMod_78 Z j) (ℓ v)) ⊞₂ y v) := by
+        (boxSum (Finset.range k) (fun j => spanUniv_26 D (affineWeight r (ω v j) (c v j)) (submoduleZMod_78 Z j) (ℓ v)) ⊞₂ y v) := by
       intro v hvImpl
       refine ShareDistSmulTheory.submoduleMatrixGt (submoduleMatrixSpan_10 _ _ fun j hj => ?_)
         ((hy v hvImpl).mono (ExportDependsOnTheory.submoduleInjective _ _))
@@ -142,7 +142,7 @@ private theorem submoduleMatrixLeRange (hW : ZeroFreeHalfPlane.IooCondition) (hZ
       exact (((matrixConditionSpanUniv (D := D) (zModToFun_3 hZImpl (by omega)) (hmHB_2 (hω v) (hc v) j)
         (ℓ v)).2.mono (zModGt_96 hj' hknImpl.le))).mono (ExportDependsOnTheory.submoduleInjective_2 _ _)
     have hValueEqZero_19 := spanUnivLeCone (D := D) hW S (zModToFun_3 hZImpl hknImpl) (indepGt_31 hZImpl indepInProof_43 hknImpl) N
-      (fun v => ω v k) (fun v => c v k) (fun v => artinLSeries_65 (hω v) k) (fun v => artinLSeries_65 (hc v) k)
+      (fun v => ω v k) (fun v => c v k) (fun v => isBoundedWeight_apply (hω v) k) (fun v => isBoundedWeight_apply (hc v) k)
       ℓ hℓ hSubmoduleMatrix_2 s
     have hb : coneToNNReal p r N (fun v => ZeroFreeHalfPlane.Cone.coneInProof_2 1 (ω v k)) (fun v => ZeroFreeHalfPlane.Cone.coneInProof_2 1 (c v k)) 0 =
         coneToNNReal p r N ω c k := by
@@ -156,9 +156,9 @@ theorem coneRevLeRange (hW : ZeroFreeHalfPlane.IooCondition) (hn : 1 ≤ n) (hZI
     (hω : ∀ v, ZeroFreeHalfPlane.MeasurableCondition n (ω v)) (hc : ∀ v, ZeroFreeHalfPlane.MeasurableCondition n (c v))
     (ℓ : OnePoint (ZMod p) → SpecAlgebraicClosureCarrier) (hℓ : ∀ v, (ℓ v).idealInclusion p = v) {y : OnePoint (ZMod p) → W.M.F}
     (hy : ∀ v ∈ N, IsFixedByStabilizer Z' (y v)) (s : OnePoint (ZMod p)) :
-    radius (fibZMod p N (fun v => coneRev S n (artinLSeries_21 r (ω v) (c v)) Z (ℓ v) ⊞₂ y v) s) ^ 2 ≤
+    radius (fibZMod p N (fun v => coneRev S n (affineProfileNsmul r (ω v) (c v)) Z (ℓ v) ⊞₂ y v) s) ^ 2 ≤
       ∑ j ∈ Finset.range n, coneToNNReal p r N ω c j + radius (fibZMod p N y s) ^ 2 := by
-  have h1 := coneRevLeSpan (D := D) S hZImpl indepInProof_43 N (fun v => artinLSeries_21 r (ω v) (c v))
+  have h1 := coneRevLeSpan (D := D) S hZImpl indepInProof_43 N (fun v => affineProfileNsmul r (ω v) (c v))
     (fun v => hmHB (hω v) (hc v)) ℓ hy s
   exact (pow_le_pow_left₀ (valueNonneg _) h1 2).trans
     (submoduleMatrixLeRange (D := D) S hW hZImpl indepInProof_43 N ω c hω hc ℓ hℓ s n le_rfl hy)

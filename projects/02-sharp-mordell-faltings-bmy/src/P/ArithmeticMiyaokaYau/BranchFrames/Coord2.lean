@@ -3,7 +3,7 @@ import P.ArithmeticMiyaokaYau.SlopeInequalities.DimNonunits
 
 noncomputable section
 
-namespace Arithmetic.Parshin.DataImpl
+namespace Arithmetic.Parshin.BranchFrames
 
 open Module FunctionFieldCurves IntermediateField SpecialisationHeights UnivFilterCondition Filter DynamicalSetting Val
 open scoped Classical NNReal
@@ -108,4 +108,4 @@ def SubmoduleSubgroupEquivCondition : Prop := ∀ (g n n₀ n₁ A N L₁ J m s 
 
 end SubringOrderExponentTestData
 
-end Arithmetic.Parshin.DataImpl
+end Arithmetic.Parshin.BranchFrames

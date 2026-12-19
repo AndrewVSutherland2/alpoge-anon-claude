@@ -5,7 +5,7 @@ import P.ClassFieldTheory.LSeriesContinuation.DifferentiableEqMul
 import P.ClassFieldTheory.LSeriesContinuation.FractionalIdealIdentity
 import P.ClassFieldTheory.LSeriesContinuation.ExpBound
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace LSeriesContinuation
 
@@ -154,4 +154,4 @@ theorem discrIdentity_5 (K : Type) [Field K] [NumberField K] : ∃ ξ : ℂ → 
 
 end LSeriesContinuation
 
-end DeductionImpl
+end ClassFieldTheory

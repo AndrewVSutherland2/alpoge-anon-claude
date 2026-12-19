@@ -52,7 +52,7 @@ theorem isIntegralInProof_91 {k : Type*} [Field k] [IsAlgClosed k] [Algebra k F]
     (isTranscendenceBasisEqTrdeg : ∀ W : Submodule k F, W.FG → ∀ f : F →ₗ[k] k, ∃ c, ∀ y ∈ W, y ∈ O → V.valuation (f y) ≤ V.valuation c)
     (degreeEqPow : ∀ b : L, IsIntegral R b → ∃ c : F, IsIntegral R' (c • b) ∧ ∃ W : Submodule k F, W.FG ∧ ∀ η ∈ V, ∀ a ∈ R, ∀ a' ∈ R',
       ∀ o ∈ O, c * a - a' = η • o → ∃ w ∈ W, ∃ o' ∈ O, a - w = η • o')
-    {π : k} (hAlgebraMapNeZero_2 : π ≠ 0) (hVMembership_5 : π ∈ V) (arch : ∀ ε, ε ≠ 0 → ∃ m : ℕ, V.valuation (π ^ m) < V.valuation ε)
+    {π : k} (argumentInProof_406 : π ≠ 0) (hVMembership_5 : π ∈ V) (arch : ∀ ε, ε ≠ 0 → ∃ m : ℕ, V.valuation (π ^ m) < V.valuation ε)
     {e e' : L} (he : IsIntegral R e) (heImpl : IsIntegral R' e') (h : IsIntegral O (π⁻¹ • (e ^ 2 - e)))
     (h' : IsIntegral O (π⁻¹ • (e - e'))) : IsIntegral O (π⁻¹ • e) ∨ IsIntegral O (π⁻¹ • (e - 1)) := by
   classical
@@ -64,7 +64,7 @@ theorem isIntegralInProof_91 {k : Type*} [Field k] [IsAlgClosed k] [Algebra k F]
   let ϖ : B := ⟨_, spanSubmoduleZMod π hVMembership_5⟩
   have comapIffValuation : ∀ (m : ℕ) (w : B), (ϖ ^ m * w).1 = (π ^ m) • w.1 := fun m w => by rw [Algebra.smul_def, map_pow]; rfl
   have natDegreeBound : ∀ x : B, π⁻¹ • x.1 ∈ B → ϖ ∣ x := fun x hx =>
-    ⟨⟨_, hx⟩, Subtype.ext (by rw [← pow_one ϖ, comapIffValuation, pow_one, smul_inv_smul₀ hAlgebraMapNeZero_2])⟩
+    ⟨⟨_, hx⟩, Subtype.ext (by rw [← pow_one ϖ, comapIffValuation, pow_one, smul_inv_smul₀ argumentInProof_406])⟩
   let N : B → B := fun x => 3 * x ^ 2 - 2 * x ^ 3
   set E : B := ⟨e, isIntegralInProof_6 l he⟩
   set E' : B := ⟨e', isIntegralInProof_6 l' heImpl⟩
@@ -96,7 +96,7 @@ theorem isIntegralInProof_91 {k : Type*} [Field k] [IsAlgClosed k] [Algebra k F]
         exact ⟨c, fun y => hc _ ⟨y, y.2.1, rfl⟩ (traceMembership (mul_mem y.2.2 (addBound_13 i)))⟩
     exact ⟨c, fun y h h' => by simpa only [Finset.sum_apply, ← map_sum, ← ex] using hc ⟨y, h, h'⟩⟩)
     (Submodule.span k {1} ⊔ ⨆ i, (W i).map (t i))
-    ((Submodule.fg_span_singleton _).sup (Submodule.fg_iSup _ fun i => (fg i).map _)) hAlgebraMapNeZero_2
+    ((Submodule.fg_span_singleton _).sup (Submodule.fg_iSup _ fun i => (fg i).map _)) argumentInProof_406
   obtain ⟨ε', hLow, hε'⟩ := small V ![ε, 1] (by simp [Fin.forall_fin_two, ε0])
   obtain ⟨m, hm⟩ := arch (ε' * d) (mul_ne_zero hLow d0)
   have hValuationEqBy_55 : V.valuation (π ^ m / d) < V.valuation ε' := by
@@ -120,7 +120,7 @@ theorem isIntegralInProof_91 {k : Type*} [Field k] [IsAlgClosed k] [Algebra k F]
   generalize ∑ i, o i • d • u i = g at *
   have hIsIntegralEqMapOfCompEq_2 := sinInProof _ hPowEqValuationLeOneIff _ gBImpl
   have ofApplyExtIffEq := sub_mem aevalSubalgebraCoe (sinInProof _ hVMembership_5 _ hIsIntegralEqMapOfCompEq_2)
-  have pi : algebraMap k L π⁻¹ * algebraMap k L π = 1 := by rw [← map_mul, inv_mul_cancel₀ hAlgebraMapNeZero_2, map_one]
+  have pi : algebraMap k L π⁻¹ * algebraMap k L π = 1 := by rw [← map_mul, inv_mul_cancel₀ argumentInProof_406, map_one]
   have ddImpl : algebraMap k L (π ^ m / d) * algebraMap k L d = algebraMap k L π ^ m := by
     rw [← map_mul, div_mul_cancel₀ _ d0, map_pow]
   refine (hε _ derivationGt _ (sub_mem derivationGt (Submodule.mem_sup_left (Submodule.mem_span_singleton_self 1))) ofApplyExtIffEq (sub_mem ofApplyExtIffEq (one_mem _)) _

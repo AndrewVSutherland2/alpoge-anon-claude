@@ -16,26 +16,26 @@ variable {R : Type} [CommRing R] {M : FiniteMassSubmoduleSystem.{0} R} {ι κ : 
 theorem subEqCard_2 (X : M.Sub Unit) : rank (M := M) (X.pow ι) = Fintype.card ι * rank X := by
   rw [rank, ← subEqBot_8 (ι := ι), M.relEqCard, ENNReal.toReal_mul, ENNReal.toReal_natCast, rank]
 
-theorem comapSubmoduleInfLeInfLeft (X : M.Sub Unit) (t : Matrix κ ι R) (A : M.Sub ι) :
+theorem comapInfLeInfLeft (X : M.Sub Unit) (t : Matrix κ ι R) (A : M.Sub ι) :
     rank (M := M) (A ⊓ X.pow ι) ≤ rank (M := M) (A ⊓ comap t ⊥ ⊓ X.pow ι) + rank (M := M) (A.map t ⊓ X.pow κ) := by
   have h : rank (M := M) ((A ⊓ X.pow ι).map t) ≤ rank (M := M) (A.map t ⊓ X.pow κ) :=
     powLePowLeftSuccLeSuccLe ((leInfInfLeLeftLe t _ _).trans (inf_le_inf_left _ (arithmeticActionSumMemLe t X)))
   rw [rank_eq_rank_map_add_rank_inf_ker t, inf_right_comm]
   linarith
 
-theorem comapSubmoduleEqSub_2 (t : Matrix κ ι R) (B : M.Sub κ) :
+theorem comapEqSub_2 (t : Matrix κ ι R) (B : M.Sub κ) :
     rank (M := M) (⊤ : M.Sub ι) + rank (M := M) (B ⊓ map t ⊤) = rank (M := M) (B.comap t) + rank (M := M) (map t ⊤) := by
-  rw [rank_eq_rank_map_add_rank_inf_ker t (B.comap t), rank_eq_rank_map_add_rank_inf_ker t ⊤, comapSubmoduleEqSub, ← comapSubmoduleIdentity_3, inf_bot_eq, top_inf_eq, inf_comm B]
+  rw [rank_eq_rank_map_add_rank_inf_ker t (B.comap t), rank_eq_rank_map_add_rank_inf_ker t ⊤, comapEqSub, ← comapIdentity_3, inf_bot_eq, top_inf_eq, inf_comm B]
   ring
 
-theorem comapSubmoduleLeInf (X : M.Sub Unit) (t : Matrix κ ι R) (B : M.Sub κ) :
+theorem comapLeInf (X : M.Sub Unit) (t : Matrix κ ι R) (B : M.Sub κ) :
     rank (M := M) (⊤ ⊓ X.pow ι) + rank (M := M) (B ⊓ map t ⊤ ⊓ X.pow κ) ≤
       rank (M := M) (B.comap t ⊓ X.pow ι) + rank (M := M) (map t ⊤ ⊓ X.pow κ) := by
   have le : (X.pow ι).map t ≤ map t ⊤ ⊓ X.pow κ := le_inf (monoIdentity t le_top) (arithmeticActionSumMemLe t X)
   have h₁ := RealValuedLattice.subLeAdd (L := M.Sub κ) B le
   have h₂ := rank_eq_rank_map_add_rank_inf_ker (M := M) t (X.pow ι)
   have h₃ := rank_eq_rank_map_add_rank_inf_ker (M := M) t (X.pow ι ⊓ B.comap t)
-  rw [comapSubmoduleIdentity_2, inf_assoc, ← comapSubmoduleIdentity_3, inf_bot_eq, inf_comm _ B] at h₃
+  rw [comapIdentity_2, inf_assoc, ← comapIdentity_3, inf_bot_eq, inf_comm _ B] at h₃
   simp only [subCardEq] at h₁
   rw [top_inf_eq, inf_assoc, inf_comm (B.comap t)]
   linarith
@@ -143,21 +143,21 @@ theorem addBound_281 (x : M.F) (A B : M.Sub ι) : stepSub x A + stepSub x B ≤ 
     simpa only [inf_comm (X.pow ι), subCardEq] using RealValuedLattice.addBound_41 (L := M.Sub ι) (X.pow ι) A B)
     (rank_sup_add_rank_inf A B).symm
 
-theorem comapSubmoduleBound_8 (x : M.F) (t : Matrix κ ι R) (A : M.Sub ι) :
+theorem comapBound_8 (x : M.F) (t : Matrix κ ι R) (A : M.Sub ι) :
     stepSub x A ≤ stepSub x (A ⊓ comap t ⊥ : M.Sub ι) + stepSub x (A.map t : M.Sub κ) := by
   have := integralAdd (x := x) (A := A) (B := (⊥ : M.Sub ι)) (C := A ⊓ comap t ⊥) (D := A.map t)
-    (fun X => by simpa [FiniteMassSubmoduleSystem.rank_bot] using comapSubmoduleInfLeInfLeft X t A) (by rw [FiniteMassSubmoduleSystem.rank_bot, rank_eq_rank_map_add_rank_inf_ker t A]; ring)
+    (fun X => by simpa [FiniteMassSubmoduleSystem.rank_bot] using comapInfLeInfLeft X t A) (by rw [FiniteMassSubmoduleSystem.rank_bot, rank_eq_rank_map_add_rank_inf_ker t A]; ring)
   rwa [subEqZero_17, add_zero] at this
 
-theorem subLeComapSubmodule (x : M.F) (t : Matrix κ ι R) (B : M.Sub κ) : stepSub x (⊤ : M.Sub ι) + stepSub x (B ⊓ map t ⊤ : M.Sub κ) ≤
+theorem subLeComap (x : M.F) (t : Matrix κ ι R) (B : M.Sub κ) : stepSub x (⊤ : M.Sub ι) + stepSub x (B ⊓ map t ⊤ : M.Sub κ) ≤
     stepSub x (B.comap t : M.Sub ι) + stepSub x (map t ⊤ : M.Sub κ) :=
-  integralAdd (fun X => comapSubmoduleLeInf X t B) (comapSubmoduleEqSub_2 t B)
+  integralAdd (fun X => comapLeInf X t B) (comapEqSub_2 t B)
 
 theorem valueEqZero_301 {𝒰 : Set (M.Sub Unit)} {x : M.F} (hm : x.firstMoment = 0)
     (le : ∀ (ι : Type) [Fintype ι] (S : M.Sub ι), GeneratedBy 𝒰 ι S → stepSub x S ≤ 0) (gen : ∀ U ∈ 𝒰, stepSub x U = 0)
     {S : M.Sub ι} (hS : GeneratedBy 𝒰 ι S) : stepSub x S = 0 := by
   have top : ∀ (ι : Type) [Fintype ι], stepSub x (⊤ : M.Sub ι) = 0 := fun ι _ => by rw [subEqCard_5, hm, mul_zero]
-  have weierstrassPIdentity : ∀ (ι : Type) [Fintype ι] (A B : M.Sub ι), GeneratedBy 𝒰 ι A → GeneratedBy 𝒰 ι B → stepSub x A = 0 → stepSub x B = 0 →
+  have argumentInProof_523 : ∀ (ι : Type) [Fintype ι] (A B : M.Sub ι), GeneratedBy 𝒰 ι A → GeneratedBy 𝒰 ι B → stepSub x A = 0 → stepSub x B = 0 →
       stepSub x (A ⊔ B) = 0 ∧ stepSub x (A ⊓ B) = 0 := fun ι _ A B a b ha hb => by
     have h₁ := addBound_281 x A B
     have h₂ := le _ _ (a.sup b)
@@ -165,20 +165,20 @@ theorem valueEqZero_301 {𝒰 : Set (M.Sub Unit)} {x : M.F} (hm : x.firstMoment 
     constructor <;> linarith
   have evalDistinct : ∀ (ι κ : Type) [Fintype ι] [Fintype κ] (t : Matrix κ ι R) (A : M.Sub ι), GeneratedBy 𝒰 ι A → stepSub x A = 0 →
       stepSub x (A.map t : M.Sub κ) = 0 := fun ι κ _ _ t A a ha => by
-    have h₁ := comapSubmoduleBound_8 x t A
+    have h₁ := comapBound_8 x t A
     have h₂ := le _ _ (a.inf ((GeneratedBy.bot κ).comap t))
     have h₃ := le _ _ (a.map t)
     linarith
   induction hS with
   | gen h => exact gen _ h
   | bot => exact subEqZero_17 x
-  | inf a b ha hb => exact (weierstrassPIdentity _ _ _ a b ha hb).2
-  | sup a b ha hb => exact (weierstrassPIdentity _ _ _ a b ha hb).1
+  | inf a b ha hb => exact (argumentInProof_523 _ _ _ a b ha hb).2
+  | sup a b ha hb => exact (argumentInProof_523 _ _ _ a b ha hb).1
   | map t a ha => exact evalDistinct _ _ t _ a ha
   | @comap ι κ _ _ t B b hb =>
     have h₀ := evalDistinct _ _ t ⊤ (.top ι) (top ι)
-    have h₁ := subLeComapSubmodule x t B
-    have h₂ := (weierstrassPIdentity _ _ _ b ((GeneratedBy.top ι).map t) hb h₀).2
+    have h₁ := subLeComap x t B
+    have h₂ := (argumentInProof_523 _ _ _ b ((GeneratedBy.top ι).map t) hb h₀).2
     have h₃ := le _ _ (b.comap t)
     have h₄ := top ι
     linarith
@@ -188,11 +188,11 @@ theorem matrixEqZero_56 {𝒰 : Set (M.Sub Unit)} {x : M.F} (hm : x.firstMoment 
   have step : ∀ a, conePairing (L2Filtration.ofLatticeElement (y.step a)) x = 0 := fun a => by
     refine abs_nonpos_iff.1 (le_of_forall_pos_le_add fun ε hε => ?_)
     have hn : 0 < radius x + 1 := by linarith [valueNonneg x]
-    obtain ⟨S, hS, isOpenMemTarget⟩ := hy a ((ε / (radius x + 1)) ^ 2) (by positivity)
+    obtain ⟨S, hS, argumentInProof_479⟩ := hy a ((ε / (radius x + 1)) ^ 2) (by positivity)
     have h₁ := matrixLeDist_2 x (L2Filtration.ofLatticeElement (y.step a)) (L2Filtration.ofLatticeElement S)
     rw [matrixIdentity x (L2Filtration.ofLatticeElement S), ← matrixIdentity_250, h S hS, sub_zero, matrixIdentity] at h₁
-    rw [← L2Filtration.distIdentity_19] at isOpenMemTarget
-    have h₂ := (lt_div_iff₀ hn).1 (lt_of_pow_lt_pow_left₀ 2 (by positivity) isOpenMemTarget)
+    rw [← L2Filtration.distIdentity_19] at argumentInProof_479
+    have h₂ := (lt_div_iff₀ hn).1 (lt_of_pow_lt_pow_left₀ 2 (by positivity) argumentInProof_479)
     nlinarith [dist_nonneg (x := L2Filtration.ofLatticeElement (y.step a)) (y := L2Filtration.ofLatticeElement S)]
   simp [matrixIdentity x, L2Filtration.integrableEqStep y, step, hm]
 

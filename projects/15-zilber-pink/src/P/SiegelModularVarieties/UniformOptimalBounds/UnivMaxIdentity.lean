@@ -29,7 +29,7 @@ theorem univMembership_6 {ι : Type} {δ : ℕ} (Z : ι → Set (Pt g)) (h : ∀
       exact (mul_eq_zero.1 ((map_mul _ P Q).symm.trans (c.2 _ ⟨P, hP, Q, hQ, rfl⟩))).resolve_left e
 
 theorem univInProof_31 (f : subgroupRingAut) {𝒯} (hl : MatrixZModCondition g M 𝒯) {Γ : Subgroup (submoduleAddSubmonoid g)} (hΓ : ∀ γ : submoduleAddSubmonoid g, CoreCondition M γ.1 1 → γ ∈ Γ) {ω R : ℕ}
-    (hR : ContainsSpecialLinearImpl R) (hM : M ^ (2 * g) ≤ R) (hM' : M ≤ R) (hω : ω ≤ R) {W : Set (Pt g)} (hW : ClosedCondition (formsImpl Γ) W)
+    (hR : IsLarge R) (hM : M ^ (2 * g) ≤ R) (hM' : M ≤ R) (hω : ω ≤ R) {W : Set (Pt g)} (hW : ClosedCondition (formsImpl Γ) W)
     (hd : MvPolynomialEvalCondition_10 Set.univ M (dim (formsImpl Γ) W) ω W) : MvPolynomialEvalCondition_9 Set.univ M (iteratedTower 12 R) W := by
   classical
   have hno := (f.coeffX_2 _ _ _ _ _ (f.coeffX_7 g M 𝒯 hl)).1
@@ -40,7 +40,7 @@ theorem univInProof_31 (f : subgroupRingAut) {𝒯} (hl : MatrixZModCondition g 
     ⟨arithmeticActionIdentity_39 f.coeffX hidx hinv Γ hW, fun γ _ => hclImpl γ W hW⟩
   obtain ⟨Y, hY, rfl⟩ := naturalInProof_48.closedConditionIdentity (f.coeffX_13 g M 𝒯 hl Γ hΓ) f.submoduleMatrix_13 hno ia arrGt hW
   have hs := naturalInProof_48.wSubsetX hY.1
-  have e : dim (formsImpl Γ) _ = U.zilberPinkConjectureEqToL M Y := naturalInProof_48.dimIdentity_2 (f.coeffX_13 g M 𝒯 hl Γ hΓ) f.submoduleMatrix_13 hno ia arrGt hY
+  have e : dim (formsImpl Γ) _ = U.algDim M Y := naturalInProof_48.dimIdentity_2 (f.coeffX_13 g M 𝒯 hl Γ hΓ) f.submoduleMatrix_13 hno ia arrGt hY
   rw [e] at hd
   have c := U.SubringContainsSpecialLinear.univInProof_25 f.submoduleMatrix_25 f.coeffX_3 f.coeffX_2 f.coeffX_7 hl hR hM hω hY fun c => by
     obtain ⟨n, P, p1, p2, p3Impl, primrecGtPair⟩ := hd c
@@ -53,7 +53,7 @@ theorem univInProof_31 (f : subgroupRingAut) {𝒯} (hl : MatrixZModCondition g 
   · obtain ⟨⟨n, a, b⟩, d⟩ := a1 P h
     refine ⟨⟨n, a.trans (Le.mul (j := 11) (Le.lamInProof_2 ((Finset.card_le_univ _).trans
       (Nat.card_eq_fintype_card.symm.trans_le (indexBound f.submoduleMatrix_17 f.coeffX hl))) ?_) (fun _ => le_rfl) hR), b⟩, d⟩
-    exact Le.pow (j := 9) (Le.mul (j := 8) (.subInProof_2 hM) (Le.mul (j := 7) .ackBound (Le.pow (j := 5) (.subInProof_2 hM') .ackBound)))
+    exact Le.pow (j := 9) (Le.mul (j := 8) (.subInProof_2 hM) (Le.mul (j := 7) .of_le_65536 (Le.pow (j := 5) (.subInProof_2 hM') .of_le_65536)))
       (.subInProof_2 hM)
   · simp only [Set.mem_iUnion, Finset.mem_filter, Finset.mem_univ, true_and]
     constructor

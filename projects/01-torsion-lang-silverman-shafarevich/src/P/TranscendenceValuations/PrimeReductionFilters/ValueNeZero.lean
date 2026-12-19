@@ -5,7 +5,7 @@ namespace UniformBounds.EssFiniteTypeIffFgTopIffTheory
 open Submodule
 variable {Ω R : Type} [Field Ω] [Field R] [Algebra Ω R]
 
-theorem detIdentity_2 {t₁ t₂ t₃ d sz equivPerm topIdentity_2 cardSubmodule xl xA xM bddSigmaLe eB vAddRingChar P G H v o ω : R} (d0 : d ≠ 0) (s0 : topIdentity_2 ≠ 0) (g0Impl : G ≠ 0) (starIdentitySubEqAddNeg : o ≠ 0) (finsuppStrictBound : ω ≠ 0) (e : topIdentity_2 * (H * G) = eB * vAddRingChar * o) :
+theorem detIdentity_2 {t₁ t₂ t₃ d sz equivPerm topIdentity_2 cardSubmodule xl xA xM bddSigmaLe eB vAddRingChar P G H v o ω : R} (d0 : d ≠ 0) (s0 : topIdentity_2 ≠ 0) (g0Impl : G ≠ 0) (starIdentitySubEqAddNeg : o ≠ 0) (argumentInProof_399 : ω ≠ 0) (e : topIdentity_2 * (H * G) = eB * vAddRingChar * o) :
     t₁ * t₂ * t₃ * (sz * equivPerm) * (cardSubmodule * xl * xA * xM * bddSigmaLe) * v / (o * ω) * (P * H * ω) = t₁ * (sz * (t₂ * (cardSubmodule * equivPerm / topIdentity_2 * (xl * vAddRingChar) * (xA * eB * (xM * P / (d * G))) * v * bddSigmaLe))) * (t₃ * d) := by
   have a : (o * ω)⁻¹ * (H * ω) = topIdentity_2⁻¹ * (eB * vAddRingChar) * ((d * G)⁻¹ * d) := by
     field_simp
@@ -19,7 +19,7 @@ theorem powMemSpan {S V : Submodule Ω R} {θ d s topIdentity_2 X E v P G H Y ω
     (ms : s ∈ S) (gMemIdeal : X ∈ V) (matrixSumApply : X ^ l * E ∈ V ^ l) (finsuppAntidiagIffDegree : X * s / topIdentity_2 ∈ V) (mv : v ∈ V ^ N) (s0 : topIdentity_2 ≠ 0) (zMod_11 : topIdentity_2 = E * (ω / Y) ^ m) (logInProof_5 : H * G = Y ^ Q)
     (endInProof_4 : X ^ A * E ^ B * (X ^ (m * (c * a + 1) * q) * P / (d * G)) ∈ V ^ A) :
     (θ ^ a * s * X ^ (l + 2) * v / ω) ^ (Q + 1) * (P * H * ω) ∈ (span Ω {θ ^ a} * S * V ^ a) ^ J * span Ω {θ ^ (m * (c * a + 1) * q) * d} := by
-  obtain ⟨finsuppStrictBound, y0Impl⟩ := div_ne_zero_iff.1 ((pow_ne_zero_iff m0.ne').1 (right_ne_zero_of_mul (zMod_11.symm.trans_ne s0)))
+  obtain ⟨argumentInProof_399, y0Impl⟩ := div_ne_zero_iff.1 ((pow_ne_zero_iff m0.ne').1 (right_ne_zero_of_mul (zMod_11.symm.trans_ne s0)))
   obtain ⟨m, rfl⟩ := Nat.exists_eq_add_one_of_ne_zero m0.ne'
   obtain ⟨r, hr⟩ := Nat.exists_eq_add_of_le hq
   obtain ⟨w', hw⟩ := Nat.exists_eq_add_of_le (hB.trans (Nat.le_mul_of_pos_left j (c * a).succ_pos))
@@ -54,7 +54,7 @@ theorem powMemSpan {S V : Submodule Ω R} {θ d s topIdentity_2 X E v P G H Y ω
     rw [mul_pow, mul_pow, ← pow_mul V, ← pow_mul S, ← mul_assoc (S ^ _), ← pow_add, ← finiteIndexInProof_19, mul_assoc]
   rw [div_pow, mul_pow, mul_pow] at hTopIdentityEqBy
   rw [eT, div_pow, mul_pow, mul_pow, mul_pow, e₁, e₃, pow_succ ω, show s ^ (Q + 1) = s ^ (m * (B + w') + 1) * s ^ (B + w') by rw [epImpl, pow_add],
-    detIdentity_2 d0 (pow_ne_zero _ s0) (right_ne_zero_of_mul (logInProof_5.trans_ne (pow_ne_zero Q y0Impl))) (pow_ne_zero Q finsuppStrictBound) finsuppStrictBound e₅]
+    detIdentity_2 d0 (pow_ne_zero _ s0) (right_ne_zero_of_mul (logInProof_5.trans_ne (pow_ne_zero Q y0Impl))) (pow_ne_zero Q argumentInProof_399) argumentInProof_399 e₅]
   exact mul_mem_mul (mul_mem_mul (pow_mem_pow _ (mem_span_singleton_self _) _) (mul_mem_mul (pow_mem_pow _ ms _)
     (le (mul_mem_mul (pow_mem_pow _ (mem_span_singleton_self _) _) hTopIdentityEqBy)))) (mem_span_singleton_self _)
 theorem detLeCard {κ : Type} {P : MvPolynomial κ Ω} {q : ℕ} (l : P.totalDegree < q + 1) {γ : κ →₀ ℕ} (m : γ ∈ P.support) (i : κ) : γ i ≤ q :=

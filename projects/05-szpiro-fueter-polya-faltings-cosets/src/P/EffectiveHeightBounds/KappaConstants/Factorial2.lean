@@ -188,8 +188,8 @@ theorem factorialInProof_102 : NumberFieldFinitePlaceCondition_9 factorialInProo
       ∀ j, j ∉ Set.range fr → ∀ i, v (L (fr i) ⬝ᵥ x) ≤ v (L j ⬝ᵥ x) := fun v =>
     existsInjectiveRange hLeOfLtIdentity_2 (fun j => v (L j ⬝ᵥ x))
   choose infinitePlaceInProof_42 posLogInProof_5 posLogInProof_6 using hInfinitePlaceInjective
-  choose submoduleZMod_2 submoduleZMod_149 submoduleZMod_146 using hFinitePlaceInjective
-  refine ⟨T, infinitePlaceInProof_42, submoduleZMod_2, ⟨fun w => hgen _ (posLogInProof_5 w), fun v _ => hgen _ (submoduleZMod_149 v)⟩, ?_⟩
+  choose argumentInProof_439 submoduleZMod_149 submoduleZMod_146 using hFinitePlaceInjective
+  refine ⟨T, infinitePlaceInProof_42, argumentInProof_439, ⟨fun w => hgen _ (posLogInProof_5 w), fun v _ => hgen _ (submoduleZMod_149 v)⟩, ?_⟩
   have hInfinitePlace_17 : ∀ w : InfinitePlace K,
       ∑ j, Real.log (infiniteNorm w x * infiniteNorm w (L j) / w (L j ⬝ᵥ x)) ≤
         ∑ i, Real.log (infiniteNorm w x / w (L (infinitePlaceInProof_42 w i) ⬝ᵥ x)) +
@@ -202,12 +202,12 @@ theorem factorialInProof_102 : NumberFieldFinitePlaceCondition_9 factorialInProo
       (mul_pos (Nat.cast_pos.mpr hn) (Nat.cast_pos.mpr (Nat.factorial_pos n)))
   have hFinitePlace_16 : ∀ v : FinitePlace K,
       ∑ j, Real.log (finiteNorm v x * finiteNorm v (L j) / v (L j ⬝ᵥ x)) ≤
-        ∑ i, Real.log (finiteNorm v x / v (L (submoduleZMod_2 v i) ⬝ᵥ x)) +
+        ∑ i, Real.log (finiteNorm v x / v (L (argumentInProof_439 v i) ⬝ᵥ x)) +
           ((n : ℝ) + ((q - n : ℕ) : ℝ) * ((n : ℝ) + 1)) * Real.log (max 1 (⨆ j, finiteNorm v (L j))) +
           ((q - n : ℕ) : ℝ) * (Real.log ((1 : ℝ) * 1) -
-            Real.log (v (Matrix.of fun i j => L (submoduleZMod_2 v i) j).det)) := fun v =>
+            Real.log (v (Matrix.of fun i j => L (argumentInProof_439 v i) j).det)) := fun v =>
     logBound_150 v.1 (fun _ => (1 : ℝ)) (fun _ => zero_le_one)
-      (fun t f B hB h => sumLeM v t f B hB h) hn L x hx hOneLeLog (submoduleZMod_2 v) (submoduleZMod_149 v) (submoduleZMod_146 v)
+      (fun t f B hB h => sumLeM v t f B hB h) hn L x hx hOneLeLog (argumentInProof_439 v) (submoduleZMod_149 v) (submoduleZMod_146 v)
       (FinitePlace.pos_iff.mpr (hdetImpl _ (submoduleZMod_149 v))) (mul_pos one_pos one_pos)
   have hLogEqInfinitePlace : Real.log (relativeLogHeight x) = ∑ w : InfinitePlace K, (w.mult : ℝ) * Real.log (infiniteNorm w x) +
       ∑ v ∈ U, Real.log (finiteNorm v x) := logEqInfinitePlace_2 x U (hInjectiveIdentity_15 x hx) (hFiniteNormEqBy x hx) hxU
@@ -255,9 +255,9 @@ theorem factorialInProof_102 : NumberFieldFinitePlaceCondition_9 factorialInProo
           refine Finset.sum_congr rfl fun w _ => ?_
           rw [mul_add, Finset.mul_sum]
   have hMap_2 : ∑ v ∈ T, ∑ j : Fin q, Real.log (finiteNorm v x * finiteNorm v (L j) / v (L j ⬝ᵥ x)) ≤
-      ∑ v ∈ T, ∑ i, Real.log (finiteNorm v x / v (L (submoduleZMod_2 v i) ⬝ᵥ x)) +
+      ∑ v ∈ T, ∑ i, Real.log (finiteNorm v x / v (L (argumentInProof_439 v i) ⬝ᵥ x)) +
         ∑ v ∈ T, (((n : ℝ) + ((q - n : ℕ) : ℝ) * ((n : ℝ) + 1)) * Real.log (max 1 (⨆ j, finiteNorm v (L j))) +
-          ((q - n : ℕ) : ℝ) * (Real.log ((1 : ℝ) * 1) - Real.log (v (Matrix.of fun i j => L (submoduleZMod_2 v i) j).det))) := by
+          ((q - n : ℕ) : ℝ) * (Real.log ((1 : ℝ) * 1) - Real.log (v (Matrix.of fun i j => L (argumentInProof_439 v i) j).det))) := by
     rw [← Finset.sum_add_distrib]
     exact Finset.sum_le_sum fun v _ => by linarith [hFinitePlace_16 v]
   have ha0 : 0 ≤ (n : ℝ) + ((q - n : ℕ) : ℝ) * ((n : ℝ) + 1) := by positivity
@@ -272,15 +272,15 @@ theorem factorialInProof_102 : NumberFieldFinitePlaceCondition_9 factorialInProo
       Finset.single_le_sum (f := fun (s : Fin n → Fin q) => Real.posLog (w (Matrix.of fun i j => L (s i) j).det)⁻¹)
         (fun s _ => Real.posLog_nonneg) (Finset.mem_univ (infinitePlaceInProof_42 w))
     linarith
-  have hDF : ∀ v : FinitePlace K, -Real.log (v (Matrix.of fun i j => L (submoduleZMod_2 v i) j).det) ≤
+  have hDF : ∀ v : FinitePlace K, -Real.log (v (Matrix.of fun i j => L (argumentInProof_439 v i) j).det) ≤
       ∑ s : Fin n → Fin q, Real.posLog (v (Matrix.of fun i j => L (s i) j).det)⁻¹ := by
     intro v
-    have h0 := Real.posLog_sub_posLog_inv (x := v (Matrix.of fun i j => L (submoduleZMod_2 v i) j).det)
-    have h1 := Real.posLog_nonneg (x := v (Matrix.of fun i j => L (submoduleZMod_2 v i) j).det)
-    have h2 : Real.posLog (v (Matrix.of fun i j => L (submoduleZMod_2 v i) j).det)⁻¹ ≤
+    have h0 := Real.posLog_sub_posLog_inv (x := v (Matrix.of fun i j => L (argumentInProof_439 v i) j).det)
+    have h1 := Real.posLog_nonneg (x := v (Matrix.of fun i j => L (argumentInProof_439 v i) j).det)
+    have h2 : Real.posLog (v (Matrix.of fun i j => L (argumentInProof_439 v i) j).det)⁻¹ ≤
         ∑ s : Fin n → Fin q, Real.posLog (v (Matrix.of fun i j => L (s i) j).det)⁻¹ :=
       Finset.single_le_sum (f := fun (s : Fin n → Fin q) => Real.posLog (v (Matrix.of fun i j => L (s i) j).det)⁻¹)
-        (fun s _ => Real.posLog_nonneg) (Finset.mem_univ (submoduleZMod_2 v))
+        (fun s _ => Real.posLog_nonneg) (Finset.mem_univ (argumentInProof_439 v))
     linarith
   have hInfinitePlaceMult_4 : ∑ w : InfinitePlace K, (w.mult : ℝ) *
         (((n : ℝ) + ((q - n : ℕ) : ℝ) * ((n : ℝ) + 1)) * Real.log (max 1 (⨆ j, infiniteNorm w (L j))) +
@@ -310,7 +310,7 @@ theorem factorialInProof_102 : NumberFieldFinitePlaceCondition_9 factorialInProo
             ← Finset.mul_sum, ← Finset.mul_sum, ← Finset.mul_sum, hmult]
           ring
   have hSumMemLog : ∑ v ∈ T, (((n : ℝ) + ((q - n : ℕ) : ℝ) * ((n : ℝ) + 1)) * Real.log (max 1 (⨆ j, finiteNorm v (L j))) +
-          ((q - n : ℕ) : ℝ) * (Real.log ((1 : ℝ) * 1) - Real.log (v (Matrix.of fun i j => L (submoduleZMod_2 v i) j).det))) ≤
+          ((q - n : ℕ) : ℝ) * (Real.log ((1 : ℝ) * 1) - Real.log (v (Matrix.of fun i j => L (argumentInProof_439 v i) j).det))) ≤
       ((n : ℝ) + ((q - n : ℕ) : ℝ) * ((n : ℝ) + 1)) * ∑ v ∈ U, Real.log (max 1 (⨆ j, finiteNorm v (L j))) +
         ((q - n : ℕ) : ℝ) * ∑ v ∈ U, ∑ s : Fin n → Fin q, Real.posLog (v (Matrix.of fun i j => L (s i) j).det)⁻¹ := by
     have hLogIdentity_211 : Real.log ((1 : ℝ) * 1) = 0 := by norm_num
@@ -353,17 +353,17 @@ theorem factorialInProof_102 : NumberFieldFinitePlaceCondition_9 factorialInProo
   have permInProof_12 : 1 + listHeight L ≤ listHeightLog L := by unfold listHeightLog; linarith
   have hC0Impl : (0 : ℝ) ≤ factorialInProof_108 n q := Nat.cast_nonneg _
   set matrixInProof_34 := ∑ w : InfinitePlace K, (w.mult : ℝ) * Real.log (max 1 (⨆ j, infiniteNorm w (L j))) with hSI
-  set SmoothHypersurfacesImpl := ∑ v ∈ U, Real.log (max 1 (⨆ j, finiteNorm v (L j))) with modMonomialInProof
-  have hMatrixEqBy_20 : 0 ≤ matrixInProof_34 + SmoothHypersurfacesImpl := by
+  set argumentInProof_158 := ∑ v ∈ U, Real.log (max 1 (⨆ j, finiteNorm v (L j))) with modMonomialInProof
+  have hMatrixEqBy_20 : 0 ≤ matrixInProof_34 + argumentInProof_158 := by
     rw [hSI, modMonomialInProof]
     exact add_nonneg (Finset.sum_nonneg fun w _ => mul_nonneg (Nat.cast_nonneg _) (Real.log_nonneg (le_max_left _ _)))
       (Finset.sum_nonneg fun v _ => Real.log_nonneg (le_max_left _ _))
   have hn0Impl : (0 : ℝ) ≤ n := Nat.cast_nonneg _
   have hAevalGtElim : (0 : ℝ) ≤ (q : ℝ) ^ n := by positivity
-  have h1 : ((n : ℝ) + ((q - n : ℕ) : ℝ) * ((n : ℝ) + 1)) * (matrixInProof_34 + SmoothHypersurfacesImpl) ≤
+  have h1 : ((n : ℝ) + ((q - n : ℕ) : ℝ) * ((n : ℝ) + 1)) * (matrixInProof_34 + argumentInProof_158) ≤
       ((n : ℝ) + ((q - n : ℕ) : ℝ) * ((n : ℝ) + 1)) * (q * ((Module.finrank ℚ K : ℝ) * listHeight L)) :=
     mul_le_mul_of_nonneg_left hSM ha0
-  have h3 : ((q - n : ℕ) : ℝ) * ((q : ℝ) ^ n * ((Module.finrank ℚ K : ℝ) * Real.log n.factorial + n * (matrixInProof_34 + SmoothHypersurfacesImpl))) ≤
+  have h3 : ((q - n : ℕ) : ℝ) * ((q : ℝ) ^ n * ((Module.finrank ℚ K : ℝ) * Real.log n.factorial + n * (matrixInProof_34 + argumentInProof_158))) ≤
       ((q - n : ℕ) : ℝ) * ((q : ℝ) ^ n * ((Module.finrank ℚ K : ℝ) * Real.log n.factorial +
         n * (q * ((Module.finrank ℚ K : ℝ) * listHeight L)))) :=
     mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (add_le_add (le_refl _) (mul_le_mul_of_nonneg_left hSM hn0Impl)) hAevalGtElim) hMvPolynomialNonneg
@@ -371,20 +371,20 @@ theorem factorialInProof_102 : NumberFieldFinitePlaceCondition_9 factorialInProo
   have h4 := mul_le_mul_of_nonneg_left (hErrBound.trans (mul_le_mul_of_nonneg_left permInProof_12 hC0Impl)) hd0Impl.le
   have hkeyImpl : (q : ℝ) * Real.log (relativeLogHeight x) ≤
       ((∑ w : InfinitePlace K, ∑ i, (w.mult : ℝ) * Real.log (infiniteNorm w x / w (L (infinitePlaceInProof_42 w i) ⬝ᵥ x))) +
-        ∑ v ∈ T, ∑ i, Real.log (finiteNorm v x / v (L (submoduleZMod_2 v i) ⬝ᵥ x))) +
+        ∑ v ∈ T, ∑ i, Real.log (finiteNorm v x / v (L (argumentInProof_439 v i) ⬝ᵥ x))) +
       finitePlaceMin L x * (Module.finrank ℚ K : ℝ) - (n.choose 2 : ℝ) * Real.log (idealAbsNorm T) +
       (factorialInProof_108 n q : ℝ) * listHeightLog L * (Module.finrank ℚ K : ℝ) := by
     linarith [hA, hNormEqLog_2, hI2, hMap_2, hInfinitePlaceMult_4, hSumMemLog, h1, h2, h3, h4]
   have hdd : (Module.finrank ℚ K : ℝ) * (Module.finrank ℚ K : ℝ)⁻¹ = 1 := mul_inv_cancel₀ hd0Impl.ne'
   show (q : ℝ) * (Real.log (relativeLogHeight x) / (Module.finrank ℚ K : ℝ)) ≤
     ((∑ w : InfinitePlace K, ∑ i, (w.mult : ℝ) * Real.log (infiniteNorm w x / w (L (infinitePlaceInProof_42 w i) ⬝ᵥ x))) +
-        ∑ v ∈ T, ∑ i, Real.log (finiteNorm v x / v (L (submoduleZMod_2 v i) ⬝ᵥ x))) / (Module.finrank ℚ K : ℝ) +
+        ∑ v ∈ T, ∑ i, Real.log (finiteNorm v x / v (L (argumentInProof_439 v i) ⬝ᵥ x))) / (Module.finrank ℚ K : ℝ) +
       finitePlaceMin L x - (n.choose 2 : ℝ) * (Real.log (idealAbsNorm T) / (Module.finrank ℚ K : ℝ)) +
       (factorialInProof_108 n q : ℝ) * listHeightLog L
   calc (q : ℝ) * (Real.log (relativeLogHeight x) / (Module.finrank ℚ K : ℝ)) =
         (q : ℝ) * Real.log (relativeLogHeight x) * (Module.finrank ℚ K : ℝ)⁻¹ := by ring
     _ ≤ (((∑ w : InfinitePlace K, ∑ i, (w.mult : ℝ) * Real.log (infiniteNorm w x / w (L (infinitePlaceInProof_42 w i) ⬝ᵥ x))) +
-        ∑ v ∈ T, ∑ i, Real.log (finiteNorm v x / v (L (submoduleZMod_2 v i) ⬝ᵥ x))) +
+        ∑ v ∈ T, ∑ i, Real.log (finiteNorm v x / v (L (argumentInProof_439 v i) ⬝ᵥ x))) +
       finitePlaceMin L x * (Module.finrank ℚ K : ℝ) - (n.choose 2 : ℝ) * Real.log (idealAbsNorm T) +
       (factorialInProof_108 n q : ℝ) * listHeightLog L * (Module.finrank ℚ K : ℝ)) * (Module.finrank ℚ K : ℝ)⁻¹ :=
         mul_le_mul_of_nonneg_right hkeyImpl (inv_nonneg.mpr hd0Impl.le)

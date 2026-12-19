@@ -1,4 +1,4 @@
-import P.MilnorWoodMethod.RootMonodromy.Curves
+import P.MilnorWoodMethod.RootMonodromy.RootMonodromyInputs
 import P.MilnorWoodMethod.RootMonodromy.Separable
 import P.MilnorWoodMethod.RootMonodromy.DistStrictBound
 
@@ -224,7 +224,7 @@ private lemma continuousGtEval_5 (i : Fin n) :
   simp only [AddOfLeftResultantEqZeroIffTheory.evalEqSum_4]
   fun_prop
 
-private lemma colIdentity_19 (fieldEqCorollaries : CurvesImpl) (hJImpl : ContinuousAllCondition) (Q : AllAllEqColData k d n)
+private lemma colIdentity_19 (fieldEqCorollaries : RootMonodromyInputs) (hJImpl : ContinuousAllCondition) (Q : AllAllEqColData k d n)
     {u₀ : TopologicalSpaceCarrier k (d + 2) n} {L : ℕ} {a : ℕ → ℝ} {β : ℕ → ℂ} (hCutEqMin : SubalgebraEndTopIntIdemData u₀.1 L a β)
     (hptImpl : ∀ i, ∃ t < L, (u₀.2 i).1 = β t) {δ : ℝ} (hδ : 0 < δ)
     (hAddStrictBound_2 : ∀ t < L, a t + δ < (β t).re ∧ (β t).re + δ < a (t + 1)) {t : ℕ} (ht : t < L) :

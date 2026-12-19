@@ -55,7 +55,7 @@ theorem inrIdentity_8 {i : M} (hi : i ∉ Set.range j) (a : 𝓑.CardCarrier) :
     add_zero]
 
 theorem valuationIdentityEqEqn {o i : M} (a₀ a₁ : 𝓑.CardCarrier) (hi : i ∉ Set.range j) (inlInProof_59 : o ≠ i)
-    (hValueNeZero_38 : subalgebraOpensDualNumber P j a₀ i ≠ 0) (hValueNeZero_54 : subalgebraOpensDualNumber P j a₀ o ≠ 0) (hValueNeZero_44 : subalgebraOpensDualNumber P j a₁ o ≠ 0) :
+    (argumentInProof_434 : subalgebraOpensDualNumber P j a₀ i ≠ 0) (hValueNeZero_54 : subalgebraOpensDualNumber P j a₀ o ≠ 0) (hValueNeZero_44 : subalgebraOpensDualNumber P j a₁ o ≠ 0) :
     Corollaries.Curves.valuationIdentity_5 P j o a₀ a₁ i = subalgebraOpensDualNumber P j a₀ o / subalgebraOpensDualNumber P j a₁ o *
       (subalgebraOpensDualNumber P j a₀ i * P.pd (.inr i) (subalgebraOpensDualNumber P j a₁ i) -
         subalgebraOpensDualNumber P j a₁ i * P.pd (.inr i) (subalgebraOpensDualNumber P j a₀ i)) / subalgebraOpensDualNumber P j a₀ i ^ 3 := by

@@ -80,20 +80,20 @@ theorem submoduleMvPolynomial_4 {M : ℕ → ℕ} {C : ℕ → ℕ → ℕ} (h :
   have hc := fun g o d (o' : d ≤ D) => ((s o').trans le_add_self).trans (q g o)
   have he := fun g o => le_self_add.trans (q g o)
   have hE : D ≤ E := le_self_add.trans p
-  have τ : towerConstImpl D ≤ towerConstImpl E := by
+  have τ : discrBoundConst D ≤ discrBoundConst E := by
     have : D ^ D ≤ E ^ E := E.eq_zero_or_pos.elim (fun o => by rw [o, show D = 0 by omega])
       fun o => (Nat.pow_le_pow_left hE _).trans (Nat.pow_le_pow_right o hE)
-    unfold towerConstImpl
+    unfold discrBoundConst
     generalize D ^ D = u, E ^ E = v at this ⊢
     gcongr
-  generalize y : towerConstImpl E * _ = Y
+  generalize y : discrBoundConst E * _ = Y
   clear p
   intro K _ A σ U t u hb hA hK good x
   have g₁ : 8 * GaloisIsCommMonObjOfIsProperOfTheory.dim A ≤ 32 * β := by omega
   have g₄ : 8 * GaloisIsCommMonObjOfIsProperOfTheory.dim A * 4 ≤ 32 * β := by omega
   obtain ⟨Ω, factor, own, k⟩ := matrixNumberField β n K A σ U t u hb hA hK good x
-  obtain ⟨j, mapsToIdentity, pr⟩ := existsMatrixOfReal factor.1
-  refine ⟨Ω, j, factor, ?_, mapsToIdentity, ?_⟩
+  obtain ⟨j, argumentInProof_484, pr⟩ := existsMatrixOfReal factor.1
+  refine ⟨Ω, j, factor, ?_, argumentInProof_484, ?_⟩
   · obtain ⟨M₀, h8Impl, θ⟩ := h (8 * GaloisIsCommMonObjOfIsProperOfTheory.dim A)
     obtain ⟨L, _, z, rfl, deg, metricStrictBound⟩ := own _ (factorialInProof_21 β + m) M₀ h8Impl
       (le_add_right (le_add_left (by omega))) (le_add_left (hm _ g₁))
@@ -105,13 +105,13 @@ theorem submoduleMvPolynomial_4 {M : ℕ → ℕ} {C : ℕ → ℕ → ℕ} (h :
   obtain ⟨Λ, p, T, hT⟩ := k _ (finrankIdentity_13 (b := factorialInProof_21 β + m) M₀ h8Impl le_self_add
     (le_add_left (hm _ g₄)))
   refine (existsIsIntegralFunctionField _ j _ _ (le_add_left (by rw [Fintype.card_sum, Fintype.card_fin]; omega)) pr
-    (mapsToIdentity.existsSubalgebraAlgebraicIndependent.formDet (H := 3 ^ (E * (1 + Y) + E)) M₀ h8Impl (level _) (le_add_right ?_)
-      fun V ⟨hV, N, hN, weierstrassPIdentity⟩ => ?_)).mono le_self_add
+    (argumentInProof_484.existsSubalgebraAlgebraicIndependent.formDet (H := 3 ^ (E * (1 + Y) + E)) M₀ h8Impl (level _) (le_add_right ?_)
+      fun V ⟨hV, N, hN, argumentInProof_523⟩ => ?_)).mono le_self_add
   · rw [sumInProof_5, ← sumInProof_2]
     exact (Nat.pow_le_pow_left (Nat.le_succ _) _).trans (Nat.pow_le_pow_right (Nat.succ_pos _) (he _ g₄))
   obtain ⟨L, _, z, rfl, deg, metricStrictBound⟩ := p V ((N.toLinearEquiv' (N.invertibleOfIsUnitDet hN.isUnit)).trans T.symm)
     hV fun z => by
-      rw [weierstrassPIdentity, ← iffAddSubgroupMatrix, ← hT, LinearEquiv.trans_apply, T.apply_symm_apply]
+      rw [argumentInProof_523, ← iffAddSubgroupMatrix, ← hT, LinearEquiv.trans_apply, T.apply_symm_apply]
       rfl
   rw [hD] at deg metricStrictBound
   exact ⟨L, ‹_›, z, rfl, (le_add_left (deg.trans hE)).trans (Nat.lt_pow_self (by decide)).le,
@@ -124,8 +124,8 @@ theorem MatrixCondition_6.factorialInProof_45 (s : MatrixCondition_6 β n S) (k 
   unfold factorialInProof_44
   generalize ackConditionFactorial = F, factorialInProof_29 = Q at f q ⊢
   intro K _ A σ U t u hb hA hK good x Ω ⟨mvPowerSeriesPderiv, N, hN, ker, exp⟩
-  obtain ⟨W, j, factor, low, mapsToIdentity, span⟩ := s K A σ U t u hb hA hK good x
-  have inside := f _ _ (S + 16 * β + k) _ W j Ω (by omega) factor mapsToIdentity (span.mono (by omega))
+  obtain ⟨W, j, factor, low, argumentInProof_484, span⟩ := s K A σ U t u hb hA hK good x
+  have inside := f _ _ (S + 16 * β + k) _ W j Ω (by omega) factor argumentInProof_484 (span.mono (by omega))
     ⟨mvPowerSeriesPderiv, N, hN, ker, fun v hvImpl => by
       obtain ⟨a, ha⟩ := Nat.factorial_dvd_factorial (Nat.le_add_left k (S + 16 * β))
       rw [ha, mul_nsmul]
@@ -154,17 +154,17 @@ theorem MatrixCondition_6.complexGt (s : MatrixCondition_6 β n S) {t : ℕ} (ht
   intro K _ A e g F hb hd hK good
   have dim := F.dim_eq
   subst dim
-  obtain ⟨Ω, j, fac, -, mapsToIdentity, span⟩ := s K A _ _ _ _ hb hd hK good F.parameterExp
+  obtain ⟨Ω, j, fac, -, argumentInProof_484, span⟩ := s K A _ _ _ _ hb hd hK good F.parameterExp
   obtain ⟨j', powEqU, pr⟩ := existsMatrixOfReal fac.1
-  obtain rfl : j = j' := mapsToIdentity.equivEqZero (mapsToIdentity.1.trans powEqU.1.symm)
+  obtain rfl : j = j' := argumentInProof_484.equivEqZero (argumentInProof_484.1.trans powEqU.1.symm)
   have card : Fintype.card (Fin (8 * GaloisIsCommMonObjOfIsProperOfTheory.dim A) ⊕ Fin (8 * GaloisIsCommMonObjOfIsProperOfTheory.dim A)) ≤ t := by
     rw [Fintype.card_sum, Fintype.card_fin]
     omega
   replace span : SubringMatrixAddSubgroupCondition j (-J _ ℤ) t := fun T hT => (span T hT).imp fun _ h =>
     ⟨h.1, AddSubgroup.closure_mono (fun _ => And.imp_right (·.trans (Nat.cast_le.2 (by omega)))) h.2⟩
-  exact ⟨(MatrixAddSubgroupCondition.adjointNorm fac F.periodComplex F.kernel mapsToIdentity (MatrixSquareAlternatingBlockData.adjointNorm pr card span)).actionInProof
+  exact ⟨(MatrixAddSubgroupCondition.adjointNorm fac F.periodComplex F.kernel argumentInProof_484 (MatrixSquareAlternatingBlockData.adjointNorm pr card span)).actionInProof
     (Nat.factorial_dvd_factorial (Nat.le_add_right _ _)), (MatrixDetCondition_5.existsIsUnitDet
-      (fac.altPos mapsToIdentity (Nat.factorial_ne_zero _) (mulEqFactorial _ j _ _ card pr span))
+      (fac.altPos argumentInProof_484 (Nat.factorial_ne_zero _) (mulEqFactorial _ j _ _ card pr span))
       (Nat.factorial_ne_zero _) F.periodComplex F.kernel).imp
       fun E h => h.actionInProof (Nat.dvd_factorial (by positivity) (Nat.le_add_left _ _))⟩
 
@@ -226,7 +226,7 @@ theorem MatrixCondition_6.mulIdentity_79 (s : MatrixCondition_6 β n S) (t : ℕ
   replace metricStrictBound := natAbsLeFactorial hK size metricStrictBound
   replace eq := eq.trans eq'
   have minpolyIdentity := eq' ▸ Y.minpolyIdentity
-  generalize 3 ^ (towerConstImpl D * _) = x₁, 3 ^ (towerConstImpl _ * _) = x₂, factorialInProof_4 _ = x₃ at b deg metricStrictBound hFix_2
+  generalize 3 ^ (discrBoundConst D * _) = x₁, 3 ^ (discrBoundConst _ * _) = x₂, factorialInProof_4 _ = x₃ at b deg metricStrictBound hFix_2
   have hL : finrank ℚ L ≤ B := deg.trans (by omega)
   have ht := q _ _ 1 M B L z _ (by omega) one_ne_zero M₀ hL z.pNeEval (eq ▸ low.mono (by omega)) (leRfl_8 _)
   obtain ⟨ω, l₁, o₁, f₁⟩ := existsRangeRingAut z.i hL (metricStrictBound.trans (by omega))

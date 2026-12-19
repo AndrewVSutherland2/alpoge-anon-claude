@@ -8,7 +8,7 @@ public import P.RationalPointApproximation.RationalPointSteps.NeZeroSubmoduleZMo
 
 noncomputable section
 open scoped NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field
 
 structure GaloisPrimeEstimateInputs : Prop where
@@ -41,7 +41,7 @@ theorem arithDegree (h : GaloisPrimeEstimateInputs) (L : Type) [Field L] [Number
       algebraMapInProof := algebraMapInProof
       m0 := m0
       algebraMapInProof_5 := hframesInProof
-      fueterPolyaConjectureStatement := h.params
+      window_spec := h.params
       core := core
       digits := digits
       sys := fun P hP => (ArithmeticProofFramework.PrimePowerModules.nonempty_primePowerFiltrationSystem_of_seven_le (digits P) hP).some
@@ -52,4 +52,4 @@ theorem arithDegree (h : GaloisPrimeEstimateInputs) (L : Type) [Field L] [Number
       primesInProof_2 := fun P hP => absurd hP (hE P)
       hPrimesZModIdentity := fun P hP => absurd hP (hE P) }, hle⟩
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

@@ -8,21 +8,21 @@ open Matrix PureShimura PureShimura.L
 open SymplecticEmbeddingZilberPink (UniformlyEncardCondition)
 open SymplecticEmbeddingZilberPink.B (continuousLinearMapProj_2 lowOnePoint mulIdentity_146 injectiveInProof_30 matrixIdentity_208 commuteInProof_5 commuteInProof_14 toRIdentity_6 toRIdentity_8)
 open SiegelModularVarieties (Pt matrixSymplecticGroup idealMvPowerSeries_2 ofRealIdentity toR matrixInProof_33 SubringIsHomogeneousOneData coefficientNormInProof_2 submoduleIdentityLie)
-open SiegelOptimalBounds (ContainsSpecialLinearImpl E Le)
+open SiegelOptimalBounds (IsLarge E Le)
 open SiegelOptimalBounds.U.IdealInjectiveCondition (φ iffMulIdentityMapMul coeffIdentityMapZero finProdFinEquivIdentity injectiveInProof_66 mulMembership_4 coeffMembershipOfRealGt e2)
 variable {D : Dt} {g m R : ℕ} (c : UniformlyEncardCondition D.L D.y₀ g m) {x y v : MatrixMvPolynomialCondition D.n ℝ} {σ : Pt g}
 
 theorem normLeBoundedContinuousFunction {e : FlipCondition D.n ℝ} (i : e * e = e) (h : ∀ x, e * ad D.L ℝ x = ad D.L ℝ x * e) (hx : x ∈ D.X) (hy : y ∈ D.X) :
     e *ᵥ x + (1 - e) *ᵥ y ∈ D.X := by
   have h' : ∀ x, (1 - e) * ad D.L ℝ x = ad D.L ℝ x * (1 - e) := fun x => by rw [sub_mul, mul_sub, h, one_mul, mul_one]
-  have k : ∀ x ∈ D.X, e *ᵥ x + (1 - e) *ᵥ y ∈ pts D.L := fun x hx => by
+  have k : ∀ x ∈ D.X, e *ᵥ x + (1 - e) *ᵥ y ∈ periodPoints D.L := fun x hx => by
     obtain ⟨a1, a2⟩ := yMemPts hx
     obtain ⟨b1Impl, b2Impl⟩ := yMemPts hy
     have ha := h x
     have hb := h y
     have t := mulIdentity_603 h
-    rw [pts, Set.mem_setOf, addIdentity_2, mulIdentity_622 h, mulIdentity_622 h']
-    generalize ad D.L ℝ x = a, ad D.L ℝ y = b, isKillingDistinct D.L ℝ = κ at *
+    rw [periodPoints, Set.mem_setOf, addIdentity_2, mulIdentity_622 h, mulIdentity_622 h']
+    generalize ad D.L ℝ x = a, ad D.L ℝ y = b, killingMatrix D.L ℝ = κ at *
     have m : ∀ a b a' b' : FlipCondition D.n ℝ, e * a = a * e → e * b = b * e →
         (e * a + (1 - e) * b) * (e * a' + (1 - e) * b') = e * (a * a') + (1 - e) * (b * b') := fun a b a' b' p q => by
       linear_combination (norm := noncomm_ring) (i * (a - b) - e * p - (1 - e) * q) * (a' - b')
@@ -124,7 +124,7 @@ theorem evalEqZero_3 (lin : CardCondition_2) (on : SymplecticEmbeddingZilberPink
     ⟨(Finset.Ioc 0 (g + g) ×ˢ Finset.Ioc 0 (5 * D.n)).image fun p => p.1 / p.2, Finset.card_image_le.trans (by simp), fun a => by
       simp only [Finset.mem_image, Finset.mem_product, Finset.mem_Ioc, Prod.exists, and_assoc, eq_comm]⟩
   have x1 : Le 1 R (g + g) := .add (.subInProof_2 s.1) (.subInProof_2 s.1)
-  have x2Impl : Le 1 R (5 * D.n) := .mul .ackBound (.subInProof_2 n1)
+  have x2Impl : Le 1 R (5 * D.n) := .mul .of_le_65536 (.subInProof_2 n1)
   have : ∀ a : Q, ∃ (μ : ℕ) (e : FlipCondition D.n ℚ), 0 < μ ∧ μ ≤ (g + g).factorial * (5 * D.n) ∧ μ * a.1 = (g + g).factorial ∧ ProjectiveVarietiesCondition_4 10 (E 4 R) e ∧
       ∀ y (C : subalgebraValuationSubring (matrixInProof_17 D.L y) (subringIdentity c ℝ)), matrixInProof_4 e = C.E a.1 := fun ⟨a, ha⟩ => by
     obtain ⟨i, k, i0, i1Impl, mvPolynomialInProof, k1Impl, e⟩ := (q2Impl a).1 ha
@@ -133,7 +133,7 @@ theorem evalEqZero_3 (lin : CardCondition_2) (on : SymplecticEmbeddingZilberPink
       Nat.le_add_left_of_le k1Impl, by simpa using e⟩) (SiegelOptimalBounds.up (SiegelOptimalBounds.integralBoundEqMin b (x1.add x2Impl).mono))) .ackMembership)
     obtain ⟨G, g1, g2⟩ := lin _ _ (E 3 R) _ (b.E 3) (SiegelOptimalBounds.cardLeMinpoly 3 l) (SiegelOptimalBounds.cardLeMinpoly 3 l) fun x y => (ν.mul (b.E 2) (SiegelOptimalBounds.cardLeMinpoly 2 l) ν x y).polynomialIdentity_2 b
     have ν' : ProjectiveVarietiesCondition_4 0 (E 4 R) (subringIdentity c ℚ - a • 1) := fun x y => .subInProof_2 ((ν x y).polynomialIdentity_2 b) (SiegelOptimalBounds.up le_rfl)
-    have valueNeZero_2 : 0 < μ := Nat.pos_of_mul_pos_left (hμ ▸ Nat.factorial_pos _)
+    have argumentInProof_443 : 0 < μ := Nat.pos_of_mul_pos_left (hμ ▸ Nat.factorial_pos _)
     rw [SiegelOptimalBounds.addIdentity_3] at g2
     refine ⟨μ * k, 1 - (subringIdentity c ℚ - a • 1) * G * (subringIdentity c ℚ - a • 1), by positivity, Nat.mul_le_mul (hμ ▸ Nat.le_mul_of_pos_left _ i0) k1Impl,
       by simp only [hμ, e]; push_cast; field_simp, ProjectiveVarietiesCondition_4.ackMembership.intermediateFieldGt ((ν'.mul (b.E 4) (SiegelOptimalBounds.cardLeMinpoly 4 l) fun x y => .subInProof_2 (g2 x y) le_rfl).mul (b.E 4)
@@ -147,7 +147,7 @@ theorem evalEqZero_3 (lin : CardCondition_2) (on : SymplecticEmbeddingZilberPink
     simp only [mulIdentity_4, r] at g1
     rw [← continuousLinearMapProj C g1, ← r, ← mulIdentity_4, ← mulIdentity_4, ← matrixEqOne]
     exact Matrix.map_sub _ Rat.cast_sub _ _
-  choose μ e valueNeZero_2 μ1 μ2 e1 e2 using this
+  choose μ e argumentInProof_443 μ1 μ2 e1 e2 using this
   have e0 : matrixInProof_4 (1 - ∑ a, e a) = 1 - ∑ a, matrixInProof_4 (e a) := by
     rw [← matrixEqOne]; ext; simp only [matrixInProof_4, map_apply, Matrix.sub_apply, Matrix.sum_apply, Rat.cast_sub, Rat.cast_sum]
   have traceEqZero := fun y (hy : y ∈ D.X) => mulEqOneCommMatrix (matrixPosDef (yMemPts hy)) (subringIdentityEqMatrix_2 c y)
@@ -164,9 +164,9 @@ theorem evalEqZero_3 (lin : CardCondition_2) (on : SymplecticEmbeddingZilberPink
   have isAdicCompleteIdeal : Le 2 R (Fintype.card Q) := (x1.mul x2Impl).lamInProof_2 (by simpa using q1Impl)
   let π := (Fintype.equivFin (Option (Σ a : Q, Fin (μ a)))).symm
   refine ⟨_, SiegelOptimalBounds.integralBoundEqMin b ?_, fun i => (π i).elim (1 - ∑ a, e a) fun p => e p.1, (g + g).factorial, Nat.factorial_pos _,
-    SiegelOptimalBounds.integralBoundEqMin b x1.primrecGtFactorial.mono, fun i => ?_, fun x h => ?_, fun y hy v p => ?_⟩
+    SiegelOptimalBounds.integralBoundEqMin b x1.factorial.mono, fun i => ?_, fun x h => ?_, fun y hy v p => ?_⟩
   · simp only [Fintype.card_option, Fintype.card_sigma, Fintype.card_fin]
-    exact Le.add (Le.mprInProof isAdicCompleteIdeal.mono fun a _ => ((x1.primrecGtFactorial.mul x2Impl.mono).lamInProof_2 (μ1 a)).mono) .ackBound
+    exact Le.add (Le.mprInProof isAdicCompleteIdeal.mono fun a _ => ((x1.factorial.mul x2Impl.mono).lamInProof_2 (μ1 a)).mono) .of_le_65536
   · beta_reduce
     obtain _ | p := π i
     · refine ⟨?_, fun x => ?_, fun x y => (ProjectiveVarietiesCondition_4.ackMembership.intermediateFieldGt (ProjectiveVarietiesCondition_4.mprInProof (b.E 4) (SiegelOptimalBounds.up (SiegelOptimalBounds.integralBoundEqMin b isAdicCompleteIdeal.mono)) e1) x y).polynomialIdentity_2 b⟩ <;>
@@ -175,7 +175,7 @@ theorem evalEqZero_3 (lin : CardCondition_2) (on : SymplecticEmbeddingZilberPink
       · simp only [sub_mul, mul_sub, Finset.sum_mul, Finset.mul_sum, singleIdentity, one_mul, mul_one]
     · exact ⟨(eeImpl _ _).trans (if_pos rfl), singleIdentity _, fun x y => (e1 _ x y).polynomialIdentity_2 b⟩
   · have h0 := h (π.symm none)
-    have h1 := fun a => h (π.symm (some ⟨a, 0, valueNeZero_2 a⟩))
+    have h1 := fun a => h (π.symm (some ⟨a, 0, argumentInProof_443 a⟩))
     simp only [π.apply_symm_apply, Option.elim] at h0 h1
     simpa [sub_mulVec, sum_mulVec, h1] using h0
   obtain ⟨C⟩ := traceEqZero y hy
@@ -286,6 +286,6 @@ theorem sumBoundExistsPowLtOfLtOne (on : SymplecticEmbeddingZilberPink.ForAllDat
     have e : matrixInProof_4 (ε i) *ᵥ subringIdentity c ℝ *ᵥ matrixInProof_4 (ε i) *ᵥ v = subringIdentity c ℝ *ᵥ matrixInProof_4 (ε i) *ᵥ v := injectiveLieAlgebra D.mem (by
       rw [mulIdentity_622 (h1 i).2.1, (h1 i).2.1, mulIdentity_622 (subringIdentityIdentity_27 c), mulIdentity_622 (h1 i).2.1, (h1 i).2.1, mul_assoc, mul_assoc, (h1 i).1])
     rw [Pi.mul_apply, ← coeffIdentity_73, ← subringIdentityIdentity_29, ← mulVec_mulVec, ← vecMul_transpose (matrixInProof_4 (ε i)) v, ← dotProduct_mulVec, vecMul_transpose,
-      mulVec_mulVec _ _ (isKillingDistinct D.L ℝ), mulIdentity_603 (h1 i).2.1, ← mulVec_mulVec, e]
+      mulVec_mulVec _ _ (killingMatrix D.L ℝ), mulIdentity_603 (h1 i).2.1, ← mulVec_mulVec, e]
 
 end PureShimuraBounds.B

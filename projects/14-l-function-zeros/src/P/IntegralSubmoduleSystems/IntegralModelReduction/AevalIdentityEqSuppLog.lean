@@ -2,7 +2,7 @@ module
 public import P.GaloisGeometryBaseChange.ResidueStepBounds.AevalIdentity
 import P.IntegralSubmoduleSystems.IntegralModelReduction.IntegralMatricesOverCommRings
 import P.Framework.GaussianModels.StepRankIntegrals.GeometryPlace
-import P.Framework.ArakelovDegreeBounds.FiltrationHeights.BoundedDegree
+import P.Framework.ArakelovDegreeBounds.FiltrationHeights.NearUnitLattice
 import P.Framework.GaussianModels.StepRankIntegrals.GrpOverStep
 import P.Framework.PointHyperplaneModels.ModelAxioms.DistLeMeasure
 import P.Framework.PointHyperplaneModels.EmbeddingsAndLimits.MatrixIdentity

@@ -138,7 +138,7 @@ theorem starIdentityConeIdentityEq (i : SubAppZModLeComapData a b) (X : PointHyp
 theorem evalIdentityIdentity_16 (X : PointHyperplaneModel a) : X.evalIdentity_3.S = X.S := by
   obtain ⟨γ, h⟩ := evalIdentityEqSetoid (K := K) (p := p)
   rw [matrixIdentity_178, matrixIdentity_178, funext (h X), matrixIdentity_216]
-theorem finrankBoundIdentity_9 (X : PointHyperplaneModel a) (ι) : (X.finrankBound ι).S = X.S := by
+theorem finrankBoundIdentity_9 (X : PointHyperplaneModel a) (ι) : (X.reindex ι).S = X.S := by
   obtain ⟨g, h⟩ := finrankBoundEqSetoid (a := a) ι
   rw [matrixIdentity_178, matrixIdentity_178, funext (h X)]
   exact appOnePoint _ _ _
@@ -232,7 +232,7 @@ theorem iffSetoidIffSetoidIdentity (i : SubAppZModLeComapData a b) : (X.topNullC
 theorem IsStarExtremal.evalIdentity_3 (h : X.IsStarExtremal) : X.evalIdentity_3.IsStarExtremal := by
   obtain ⟨γ, hγ⟩ := evalIdentityEqSetoid (K := K) (p := p)
   rwa [setoidIff_3, evalIdentityIdentity_16 hM, hγ, setoidIdentity_4 X _ OnePoint.infty]
-theorem IsStarExtremal.finrankBound (h : X.IsStarExtremal) (ι) : (X.finrankBound ι).IsStarExtremal := by
+theorem IsStarExtremal.reindex (h : X.IsStarExtremal) (ι) : (X.reindex ι).IsStarExtremal := by
   obtain ⟨g, hg⟩ := finrankBoundEqSetoid (a := a) ι
   rwa [setoidIff_3, finrankBoundIdentity_9 hM, hg, Action.smul, coneIdentity_4]
 omit [IsAlgClosed K] hM [Infinite K] [CharP K p] [PerfectRing K p] [Algebra (ZMod p) K] in

@@ -173,20 +173,20 @@ theorem arithmeticActionEqSym (j2Impl : SequenceOfBlowupsCondition.NumberFieldIs
   exact (congrArg (· * _) (fromRows_inj b).1).trans (mul_nonsing_inv_cancel_right _ _ a.isUnit)
 
 theorem injectiveMatrix_14 : SymCondition_3 := by
-  intro j2Impl _ dbImpl k1Impl oneLtLog g d e _ _ h S Γ ρ hc hH cn fromBlocksIdentity f4
+  intro j2Impl _ dbImpl k1Impl oneLtLog g d e _ _ h S Γ ρ hc hH cn argumentInProof_473 f4
   obtain ⟨b1Impl, -, b2Impl, b⟩ := dbImpl g
   choose π hπ using b1Impl
   have ijImpl : ∀ j, Function.Injective (matrixInProof_73 j : nonUnitalSubalgebra g → _) := fun j =>
     Sum.map_injective.2 ⟨fun _ _ e => (supIdentityIff.1 e).2, fun _ _ e => (supIdentityIff.1 e).2⟩
   have idealSpan : ∀ p ∈ S, p.2.1 = fromBlocksSym fun j => symSubmatrix j p.2.1 := fun p a => by
-    obtain ⟨v, x⟩ := fromBlocksIdentity.1 p a; simp only [x, (b v).1]
+    obtain ⟨v, x⟩ := argumentInProof_473.1 p a; simp only [x, (b v).1]
   have B := fun p a => (b _).2 fun j => b2Impl j (hH p a)
   have rangeInProof_5 : ∀ p ∈ S, ∀ j, evalFinrankIdentity (matrixInProof_73 j) (castAddNatAdd p.2.1) (ofRealIdentity (sym (symSubmatrix j p.2.1))) := fun p a j =>
     ((congrArg castAddNatAdd (idealSpan p a)).trans (B p a).2.1).symm ▸ matrixInProof_569 (fun j => castAddNatAdd (symSubmatrix j p.2.1)) j
-  have hMatrixIdentity_67 : ∀ (γ : Γ) j, evalFinrankIdentity (matrixInProof_73 j) γ.1.1 (ρ j γ).1 := fun γ j => (fromBlocksIdentity.2 γ).symm ▸ matrixInProof_569 _ j
+  have hMatrixIdentity_67 : ∀ (γ : Γ) j, evalFinrankIdentity (matrixInProof_73 j) γ.1.1 (ρ j γ).1 := fun γ j => (argumentInProof_473.2 γ).symm ▸ matrixInProof_569 _ j
   have bi : ∀ (γ : Γ) j, evalFinrankIdentity (matrixInProof_73 j) (γ.1⁻¹).1 ((ρ j γ)⁻¹).1 := fun γ j => map_inv (ρ j) γ ▸ hMatrixIdentity_67 γ⁻¹ j
   have hAckBound : ∀ (γ : Γ) j, evalFinrankIdentity (matrixInProof_73 j) (castMatrix ℝ γ.1) (castMatrix ℝ (ρ j γ)) := fun γ j => by
-    rw [castMatrix, fromBlocksIdentity.2 γ, matrixMapApplyGt Int.cast Int.cast_zero]; exact matrixInProof_569 _ j
+    rw [castMatrix, argumentInProof_473.2 γ, matrixMapApplyGt Int.cast Int.cast_zero]; exact matrixInProof_569 _ j
   have bAImpl : ∀ (γ : Γ) j Z, (castMatrixMatrix ℝ γ.1 Z).submatrix (matrixInProof_73 j) (matrixInProof_73 j) = castMatrixMatrix ℝ (ρ j γ) (Z.submatrix (matrixInProof_73 j) (matrixInProof_73 j)) := fun γ j Z => by
     rw [castMatrixMatrix, castMatrixMatrix, ← map_inv, ← (hAckBound γ j).submatrixIdentity (ijImpl j), ← (hAckBound γ⁻¹ j).r (ijImpl j)]; rfl
   have b1Impl : ∀ j, evalFinrankIdentity (matrixInProof_73 j) (1 : matrixSymplecticGroup (g + g) ℝ) 1 := fun j => (ofLinearMapToFun g ℝ).map_one ▸ matrixInProof_569 1 j
@@ -194,7 +194,7 @@ theorem injectiveMatrix_14 : SymCondition_3 := by
   · rintro _ ⟨p, a, rfl⟩ j; exact b2Impl j (hH p a)
   · rintro γ _ ⟨p, a, rfl⟩
     refine ⟨_, hc.intermediateFieldAlgebraicNumbers γ γ.2 p a, funext fun j => Eq.trans (congrArg sym ?_) (arithmeticActionEqSym j2Impl _ (b2Impl j (hH p a))).symm⟩
-    exact (congrArg (symSubmatrix j) ((congrArg _ (idealSpan p a)).trans ((B p a).2.2.1 _ _ (fromBlocksIdentity.2 γ)))).trans ((b _).1 j)
+    exact (congrArg (symSubmatrix j) ((congrArg _ (idealSpan p a)).trans ((B p a).2.2.1 _ _ (argumentInProof_473.2 γ)))).trans ((b _).1 j)
   · simp only [← hπ]
     exact (submoduleInProof_100 g).continuous_of_finiteDimensional.comp (by fun_prop)
   · simpa [← (hMatrixIdentity_67 γ j).1, Matrix.one_apply, (ijImpl j).eq_iff] using f4 γ γ.2 (matrixInProof_73 j p) (matrixInProof_73 j q)

@@ -108,7 +108,7 @@ private theorem InlCondition.lamGt (h : S.InlCondition y x.1) : L2Filtration.Fil
   simp only [distIdentity_160]
   exact (h.tendstoGtDist rep).eventually_le_const close
 
-theorem InlCondition.supIdentityIdentity_11 (h : S.InlCondition y x.1) : L2Filtration.FilterDistCondition R.U (S.hySumMem y) ∧ S.hyperfilterNeMul.mvPolynomialIffHyperfilter (S.hySumMem y) = S.supIdentity x := by
+theorem InlCondition.supIdentityIdentity_11 (h : S.InlCondition y x.1) : L2Filtration.FilterDistCondition R.U (S.hySumMem y) ∧ S.hyperfilterNeMul.ultralimitFiltration (S.hySumMem y) = S.supIdentity x := by
   refine ⟨h.lamGt, dist_eq_zero.1 ?_⟩
   have lim := S.hyperfilterNeMul.tendstoGtDist h.lamGt (InlCondition.lamGt (S.inlConditionRep x))
   simp only [distIdentity_160] at lim
@@ -160,7 +160,7 @@ private theorem matrixInProof_24.filterLeDeg (h : S.matrixInProof_24 T) (h' : S.
   refine ⟨C + C' + 1, ?_⟩
   filter_upwards [hC, hC', cLeLam_2 (S := S) 4] with i hi hi' four
   have main := S.d.degBoundInProof (h.word i) (h'.word i)
-  have polynomialMvPolynomial_2 : 0 ≤ ∑' ℓ : Nat.Primes, Real.log ℓ * S.A.localJoinDefect ℓ (T i) (T' i) :=
+  have argumentInProof_496 : 0 ≤ ∑' ℓ : Nat.Primes, Real.log ℓ * S.A.localJoinDefect ℓ (T i) (T' i) :=
     tsum_nonneg fun ℓ => mul_nonneg (Real.log_natCast_nonneg _) ENNReal.toReal_nonneg
   rw [Fintype.card_unit, Nat.cast_one] at main
   linarith
@@ -230,12 +230,12 @@ private theorem matrixInProof_24.wordSmul (h : S.matrixInProof_24 T) : S.Integra
     rw [lamIdentity_47, Real.norm_of_nonneg pos.le, norm_neg, norm_mul, Real.norm_natCast]
     exact (mul_le_mul_of_nonneg_left hi (Nat.cast_nonneg _)).trans_eq (by ring)
 
-theorem matrixInProof_24.inlCondition_3 (h : S.matrixInProof_24 T) : S.InlCondition (S.lamNatAbs T) (S.isAlgClosedIsLocalRing T).1 := by
+theorem matrixInProof_24.inlCondition_3 (h : S.matrixInProof_24 T) : S.InlCondition (S.lamNatAbs T) (S.representedPointOrZero T).1 := by
   obtain ⟨w, hw⟩ := h.wordSmul.idealBound_2 ⟨1, .of_forall fun i => by
     simpa only [one_mul] using (supportMonomialLam T i).existsComputableEffectiveCase.filterLeB (Nat.cast_nonneg _) (TransIsBigOCeilLtAddOneTheory.matrixIdentity_7 S.A).le⟩
   have bdd : w ∈ S.lamInProof_5 1 := ⟨_, hw, .of_forall fun i => by simpa using supportMonomialLam T i⟩
   have ex : ∃ x : S.X, S.InlCondition (S.lamNatAbs T) x.1 := ⟨⟨w, lamInProof_5.powDvdIdeal bdd⟩, hw⟩
-  rw [isAlgClosedIsLocalRing, dite_eq_left ex]
+  rw [representedPointOrZero, dite_eq_left ex]
   exact ex.choose_spec
 
 theorem matrixInProof_24.negCongrEq (h : S.matrixInProof_24 T) : S.ht (S.lamNatAbs T) = -S.ringHomEqSupport T := by
@@ -243,7 +243,7 @@ theorem matrixInProof_24.negCongrEq (h : S.matrixInProof_24 T) : S.ht (S.lamNatA
   filter_upwards [S.lamBound_3] with i h₁
   rw [lamIdentity_47, sq, mul_assoc, neg_div, mul_div_mul_left _ _ (by linarith)]
 
-theorem matrixInProof_24.inlConditionTransEqLe (h : S.matrixInProof_24 T) : S.D (S.isAlgClosedIsLocalRing T) ≤ -S.ringHomEqSupport T := (S.csInfLeInlConditionLe h.inlCondition_3).trans_eq h.negCongrEq
+theorem matrixInProof_24.inlConditionTransEqLe (h : S.matrixInProof_24 T) : S.D (S.representedPointOrZero T) ≤ -S.ringHomEqSupport T := (S.csInfLeInlConditionLe h.inlCondition_3).trans_eq h.negCongrEq
 
 private theorem natAbsIdentity_27 (T : S.subalgebraInProof_3) {i : ℕ} (hi : (1 : ℝ) ≤ S.lam i) : S.hySumMem (S.lamNatAbs T) i =
     (L2Filtration.ofLatticeElement (T i)).shift (-(((⌊(S.lam i : ℝ) * FiniteMassSubmoduleSystem.rank (T i)⌋ : ℤ) : ℝ) / S.lam i)) := by
@@ -265,15 +265,15 @@ private theorem tendstoGtLam_29 (T : S.subalgebraInProof_3) : Tendsto (fun i => 
   field_simp
   ring
 
-theorem matrixInProof_24.supIdentityEqIdealInclusion (h : S.matrixInProof_24 T) : S.supIdentity (S.isAlgClosedIsLocalRing T) = (L2Filtration.ofLatticeElement (S.idealInclusion T)).shiftByNegFirstMoment := by
+theorem matrixInProof_24.supIdentityEqIdealInclusion (h : S.matrixInProof_24 T) : S.supIdentity (S.representedPointOrZero T) = (L2Filtration.ofLatticeElement (S.idealInclusion T)).shiftByNegFirstMoment := by
   rw [← h.inlCondition_3.supIdentityIdentity_11.2, S.hyperfilterNeMul.limsupCongrMonoEq (S.lamBound_3.mono fun _ => natAbsIdentity_27 T),
     (S.hyperfilterNeMul.natAbsIdentity_18 (S.hyperfilterNeMul.clsIdentity_3 T).1 (tendstoGtLam_29 T).neg).2, (S.hyperfilterNeMul.clsIdentity_3 T).2, L2Filtration.shiftByNegFirstMoment,
     L2Filtration.matrixIdentityEq]
 
-theorem matrixInProof_24.matrixIdentity_370 (h : S.matrixInProof_24 T) (x : S.X) : MetricSpaceZeroMulActionCombClass.matrixInProof (S.isAlgClosedIsLocalRing T) x = RadialMetricAction.conePairing (L2Filtration.ofLatticeElement (S.idealInclusion T)) (S.supIdentity x) := by
+theorem matrixInProof_24.matrixIdentity_370 (h : S.matrixInProof_24 T) (x : S.X) : MetricSpaceZeroMulActionCombClass.matrixInProof (S.representedPointOrZero T) x = RadialMetricAction.conePairing (L2Filtration.ofLatticeElement (S.idealInclusion T)) (S.supIdentity x) := by
   rw [← supIdentity_8.matrixInProof, h.supIdentityEqIdealInclusion, L2Filtration.shiftByNegFirstMoment, L2Filtration.matrixIdentity_33, supIdentityEqZero, mul_zero, add_zero]
 
-theorem matrixInProof_24.distLeIdealInclusion (h : S.matrixInProof_24 T) (h' : S.matrixInProof_24 T') : dist (S.isAlgClosedIsLocalRing T) (S.isAlgClosedIsLocalRing T') ^ 2 ≤ rankDistance (S.idealInclusion T) (S.idealInclusion T') := by
+theorem matrixInProof_24.distLeIdealInclusion (h : S.matrixInProof_24 T) (h' : S.matrixInProof_24 T') : dist (S.representedPointOrZero T) (S.representedPointOrZero T') ^ 2 ≤ rankDistance (S.idealInclusion T) (S.idealInclusion T') := by
   rw [← supIdentity_8.distIdentity_32, h.supIdentityEqIdealInclusion, h'.supIdentityEqIdealInclusion, ← L2Filtration.distIdentity_19]
   exact pow_le_pow_left₀ dist_nonneg (L2Filtration.distBound_2 oneIdentity_61 _ _) 2
 
@@ -282,7 +282,7 @@ private theorem addIdentityNegAddRevEq {L : Type*} [CompleteRankLattice L] (u v 
     L2Filtration.natAbsIdentity, L2Filtration.addIdentity, neg_add_rev]
 
 theorem matrixInProof_24.supIdentityBoxEq (h : S.matrixInProof_24 T) (h' : S.matrixInProof_24 T') :
-    (S.isAlgClosedIsLocalRing T ⊞ S.isAlgClosedIsLocalRing T' : S.X) = S.isAlgClosedIsLocalRing (T ⊔ T') ⊞ S.isAlgClosedIsLocalRing (T ⊓ T') := by
+    (S.representedPointOrZero T ⊞ S.representedPointOrZero T' : S.X) = S.representedPointOrZero (T ⊔ T') ⊞ S.representedPointOrZero (T ⊓ T') := by
   refine injectiveSupIdentity ?_
   rw [supIdentity_8.box, supIdentity_8.box, h.supIdentityEqIdealInclusion, h'.supIdentityEqIdealInclusion, (h.submoduleEqTop h').supIdentityEqIdealInclusion, (h.degreeOfLeN h').supIdentityEqIdealInclusion, addIdentityNegAddRevEq, addIdentityNegAddRevEq,
     S.idealInclusionIdentity, S.idealInclusionIdentity_2, L2Filtration.iInfMonoEq]

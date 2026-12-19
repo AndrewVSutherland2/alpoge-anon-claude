@@ -1,5 +1,5 @@
 import P.DiophantineApplications.PlaneOcticHeights.ExpInjWithZero
-import P.DiophantineApplications.PlaneOcticHeights.ArithmeticCondition
+import P.DiophantineApplications.PlaneOcticHeights.NondegeneratePowerSumHeightBound
 
 noncomputable section
 
@@ -13,14 +13,14 @@ open Polynomial IntermediateField
 theorem powNeAlgebraMap {k : Type} [Field k] [IsAlgClosed k] (f : k[X]) (hf : Squarefree f)
     (hd : 0 < f.natDegree) : ∀ b : RatFunc k, b ^ 2 ≠ algebraMap k[X] (RatFunc k) f := by
   intro b hb
-  have rEqZero : f ≠ 0 := ne_zero_of_natDegree_gt hd
+  have argumentInProof_438 : f ≠ 0 := ne_zero_of_natDegree_gt hd
   obtain ⟨a, ha⟩ := IsAlgClosed.exists_root f (by
-    rw [Polynomial.degree_eq_natDegree rEqZero]; exact_mod_cast hd.ne')
+    rw [Polynomial.degree_eq_natDegree argumentInProof_438]; exact_mod_cast hd.ne')
   have h1 : rootMultiplicity a f = 1 := by
-    have hpos : 0 < rootMultiplicity a f := (rootMultiplicity_pos rEqZero).2 ha
+    have hpos : 0 < rootMultiplicity a f := (rootMultiplicity_pos argumentInProof_438).2 ha
     have hle : rootMultiplicity a f ≤ 1 := by
       by_contra h
-      have h2 : (X - C a) ^ 2 ∣ f := (le_rootMultiplicity_iff rEqZero).1 (by omega)
+      have h2 : (X - C a) ^ 2 ∣ f := (le_rootMultiplicity_iff argumentInProof_438).1 (by omega)
       exact not_isUnit_X_sub_C a (hf (X - C a) (by rwa [← pow_two]))
     omega
   have hinj : Function.Injective (algebraMap k[X] (RatFunc k)) := IsFractionRing.injective _ _
@@ -37,12 +37,12 @@ theorem powNeAlgebraMap {k : Type} [Field k] [IsAlgClosed k] (f : k[X]) (hf : Sq
     rw [h0] at key
     have : f * b.denom ^ 2 = 0 := by rw [← key]; ring
     rcases mul_eq_zero.1 this with h | h
-    · exact rEqZero h
+    · exact argumentInProof_438 h
     · exact hq (pow_eq_zero_iff two_ne_zero |>.1 h)
   have e1 : rootMultiplicity a (b.num ^ 2) = 2 * rootMultiplicity a b.num := by
     rw [pow_two, rootMultiplicity_mul (mul_ne_zero hp hp)]; ring
   have e2 : rootMultiplicity a (f * b.denom ^ 2) = 1 + 2 * rootMultiplicity a b.denom := by
-    rw [rootMultiplicity_mul (mul_ne_zero rEqZero (pow_ne_zero 2 hq)), h1, pow_two,
+    rw [rootMultiplicity_mul (mul_ne_zero argumentInProof_438 (pow_ne_zero 2 hq)), h1, pow_two,
       rootMultiplicity_mul (mul_ne_zero hq hq)]; ring
   have e3Impl := congrArg (rootMultiplicity a) key
   omega

@@ -24,7 +24,7 @@ theorem aevalDistinctPolynomialIdentity : AevalConditionCondition_5 := fun aeval
     ⟨intermediateFieldFrame _ ⊓ (⨅ j, ((cardDistinct fun n => S.m n j).map RatFunc.C).comap (θ j)).toIntermediateField fun c => Subfield.mem_iInf.2
       fun j => ⟨_, idealIdentityIffFilter.2 fun _ => .of_forall fun n => by rw [algebraMapEqZero_6]; exact Nat.zero_le _, (hc j c).symm⟩,
       fun a => IntermediateField.mem_inf.trans (and_congr_right' Subfield.mem_iInf)⟩
-  have totalDegreeIffEval : ∀ {a j} {w : ℕ → Φ}, a ∈ O → θ j a = RatFunc.C (idealIdentity Φ w) → ∀ c, ∀ᶠ n in filterInProof_6, c * asIdealEqP AlgebraicClosureCarrier (w n) ≤ S.m n j :=
+  have argumentInProof_518 : ∀ {a j} {w : ℕ → Φ}, a ∈ O → θ j a = RatFunc.C (idealIdentity Φ w) → ∀ c, ∀ᶠ n in filterInProof_6, c * asIdealEqP AlgebraicClosureCarrier (w n) ≤ S.m n j :=
     fun {a j w} m e => let ⟨_, x, y⟩ := ((hO a).1 m).2 j; idealIdentityIffFilter.1 (RatFunc.C_injective (y.trans e) ▸ x)
   obtain ⟨ρ, hρ⟩ : ∃ ρ : frameInProof S.AlgebraicClosureMvPolynomialCarrier →+* frameInProof S.AlgebraicClosureMvPolynomialCarrier, ∀ A B, ρ (finrankIdentity A B) = finrankIdentity (f.pull A) (f.pull B) :=
     ⟨IsFractionRing.lift (g := (algebraMap _ _).comp f.pull.toRingHom) ((IsFractionRing.injective _ _).comp f.injectivePull),
@@ -73,7 +73,7 @@ theorem aevalDistinctPolynomialIdentity : AevalConditionCondition_5 := fun aeval
     fun A B m => ?_, fun r d A h s li i => (hO _).2 ⟨finrankIdentityMembership (h i).2.2 (h 0).2.2, fun j =>
       ⟨_, idealIdentityIffFilter.2 fun c => ?_, (hq j _ _ d (h i).2.2 (h 0).2.2).symm⟩⟩⟩
   · obtain ⟨n, a, b, c⟩ := ((eXImpl 0).and ((ijImpl 0 1).and (eventually_all.2 fun i =>
-      totalDegreeIffEval (l (finrankIdentityMembership (x1 i) (x1 0))) (hq 0 _ _ 1 (x1 i) (x1 0)) 4))).exists
+      argumentInProof_518 (l (finrankIdentityMembership (x1 i) (x1 0))) (hq 0 _ _ 1 (x1 i) (x1 0)) 4))).exists
     have := (aevalEqMul_3 (S.degreeOfEqMinpoly n 0).hom.1 (S.degreeOfEqMinpoly n 0).nz).ge.trans (FunctionFieldHeights.sumBound_54 _ (j := 0) fun z => X_ne_zero 0
       (b _ (isHomogeneous_X _ 0) (by rwa [bind₁_X_right])))
     simp only [Pi.div_apply, a] at c
@@ -96,7 +96,7 @@ theorem aevalDistinctPolynomialIdentity : AevalConditionCondition_5 := fun aeval
     refine (hO _).2 ⟨(key 0 _ ((hO _).1 m).1).1, fun j => ?_⟩
     obtain ⟨-, w, a1, a2⟩ := key j _ ((hO _).1 m).1
     refine ⟨_, idealIdentityIffFilter.2 fun c => ?_, a2.symm⟩
-    filter_upwards [totalDegreeIffEval m a1 (c * δ), hφ j, st j] with n x ⟨y, _⟩ ⟨_, _, z, _⟩
+    filter_upwards [argumentInProof_518 m a1 (c * δ), hφ j, st j] with n x ⟨y, _⟩ ⟨_, _, z, _⟩
     rw [y]
     exact Nat.le_of_mul_le_mul_left (c := δ) (by nlinarith [Nat.mul_le_mul_left (padicIntIffValuation S n j) x]) (two_pos.trans_le S.two)
   · obtain ⟨K, boundedDegreeRename_2⟩ := aevalLeCard r (Nat.pos_of_ne_zero (by rintro rfl; exact (h 0).2.1 (by simpa using s)))

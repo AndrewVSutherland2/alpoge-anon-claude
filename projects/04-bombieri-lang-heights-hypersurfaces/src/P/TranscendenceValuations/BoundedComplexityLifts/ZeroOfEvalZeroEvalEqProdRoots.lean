@@ -45,40 +45,40 @@ theorem valuationLtOne_3 (h : ∀ i, subringInProof_13 O (p.coeff i) (p'.coeff i
 theorem polynomialEqMvPolynomial (c : AlgebraicNumbersImpl) : (p'.map (algebraMap AlgebraicNumbersImpl Ω)).eval (algebraMap AlgebraicNumbersImpl Ω c) = algebraMap AlgebraicNumbersImpl Ω (p'.eval c) := by
   rw [Polynomial.eval_map, Polynomial.eval₂_at_apply]
 section
-variable (coeffEqSupport : ∀ c, algebraMap AlgebraicNumbersImpl Ω c ∈ O)
-include coeffEqSupport
-theorem le1Impl (c : AlgebraicNumbersImpl) : O.valuation (algebraMap AlgebraicNumbersImpl Ω c) ≤ 1 := (O.valuation_le_one_iff _).2 (coeffEqSupport c)
-theorem valuationEqOne_5 (h : c ≠ 0) : O.valuation (algebraMap AlgebraicNumbersImpl Ω c) = 1 := (le1Impl coeffEqSupport c).antisymm (not_lt.1 fun l => by
-  have := smImpl l (le1Impl coeffEqSupport c⁻¹)
+variable (argumentInProof_455 : ∀ c, algebraMap AlgebraicNumbersImpl Ω c ∈ O)
+include argumentInProof_455
+theorem le1Impl (c : AlgebraicNumbersImpl) : O.valuation (algebraMap AlgebraicNumbersImpl Ω c) ≤ 1 := (O.valuation_le_one_iff _).2 (argumentInProof_455 c)
+theorem valuationEqOne_5 (h : c ≠ 0) : O.valuation (algebraMap AlgebraicNumbersImpl Ω c) = 1 := (le1Impl argumentInProof_455 c).antisymm (not_lt.1 fun l => by
+  have := smImpl l (le1Impl argumentInProof_455 c⁻¹)
   rw [← map_mul, mul_inv_cancel₀ h, map_one, map_one] at this
   exact this.false)
 theorem le (h : subringInProof_13 O u c) : O.valuation u ≤ 1 := by
-  have := O.valuation.map_add_le (le_of_lt h) (le1Impl coeffEqSupport c)
+  have := O.valuation.map_add_le (le_of_lt h) (le1Impl argumentInProof_455 c)
   rwa [sub_add_cancel] at this
 theorem ackMembership (h : subringInProof_13 O u c) (n : c ≠ 0) : O.valuation u = 1 :=
-  (O.valuation.map_eq_of_sub_lt (lt_of_lt_of_eq h (valuationEqOne_5 coeffEqSupport n).symm)).trans (valuationEqOne_5 coeffEqSupport n)
+  (O.valuation.map_eq_of_sub_lt (lt_of_lt_of_eq h (valuationEqOne_5 argumentInProof_455 n).symm)).trans (valuationEqOne_5 argumentInProof_455 n)
 theorem mul (h : subringInProof_13 O u c) (h' : subringInProof_13 O u' c') : subringInProof_13 O (u * u') (c * c') := by
   unfold subringInProof_13
   rw [show u * u' - algebraMap AlgebraicNumbersImpl Ω (c * c') = (u - algebraMap AlgebraicNumbersImpl Ω c) * u' + (u' - algebraMap AlgebraicNumbersImpl Ω c') * algebraMap AlgebraicNumbersImpl Ω c by
     rw [map_mul]; ring]
-  exact O.valuation.map_add_lt (smImpl h (le coeffEqSupport h')) (smImpl h' (le1Impl coeffEqSupport c))
+  exact O.valuation.map_add_lt (smImpl h (le argumentInProof_455 h')) (smImpl h' (le1Impl argumentInProof_455 c))
 theorem fderivIdentity (h : subringInProof_13 O u c) (n : c ≠ 0) : subringInProof_13 O u⁻¹ c⁻¹ := by
-  have e := ackMembership coeffEqSupport h n
+  have e := ackMembership argumentInProof_455 h n
   have u0 : u ≠ 0 := by rintro rfl; simp at e
   have c0 := (map_ne_zero (algebraMap AlgebraicNumbersImpl Ω)).2 n
   unfold subringInProof_13
   rw [show u⁻¹ - algebraMap AlgebraicNumbersImpl Ω c⁻¹ = (u - algebraMap AlgebraicNumbersImpl Ω c) * -(u⁻¹ * algebraMap AlgebraicNumbersImpl Ω c⁻¹) by rw [map_inv₀]; field_simp; ring]
-  exact smImpl h (by rw [Valuation.map_neg, map_mul, map_inv₀, e, inv_one, one_mul]; exact le1Impl coeffEqSupport _)
+  exact smImpl h (by rw [Valuation.map_neg, map_mul, map_inv₀, e, inv_one, one_mul]; exact le1Impl argumentInProof_455 _)
 theorem valuationStrictBound {R κ : Type} [CommRing R] {_ : Algebra R AlgebraicNumbersImpl} {_ : Algebra R Ω} (e : ∀ a, algebraMap R Ω a = algebraMap AlgebraicNumbersImpl Ω (algebraMap R AlgebraicNumbersImpl a))
     {w : κ → Ω} {ξ : κ → AlgebraicNumbersImpl} (h : ∀ l, subringInProof_13 O (w l) (ξ l)) (P : MvPolynomial κ R) : subringInProof_13 O (aeval w P) (aeval ξ P) := by
   induction P using MvPolynomial.induction_on with
   | C a => rw [MvPolynomial.aeval_C, MvPolynomial.aeval_C, e]; exact self _
   | add p q hp hq => rw [map_add, map_add]; exact add hp hq
-  | mul_X p i hp => rw [map_mul, map_mul, MvPolynomial.aeval_X, MvPolynomial.aeval_X]; exact mul coeffEqSupport hp (h i)
+  | mul_X p i hp => rw [map_mul, map_mul, MvPolynomial.aeval_X, MvPolynomial.aeval_X]; exact mul argumentInProof_455 hp (h i)
 theorem idealMvPolynomial {κ : Type} {_ : Algebra ℤ AlgebraicNumbersImpl} {_ : Algebra ℤ Ω} {w : κ → Ω} {ξ : κ → AlgebraicNumbersImpl} (h : ∀ l, subringInProof_13 O (w l) (ξ l)) (P : MvPolynomial κ ℤ) :
-    subringInProof_13 O (aeval w P) (aeval ξ P) := valuationStrictBound coeffEqSupport (fun a => by rw [eq_intCast, eq_intCast, map_intCast]) h P
+    subringInProof_13 O (aeval w P) (aeval ξ P) := valuationStrictBound argumentInProof_455 (fun a => by rw [eq_intCast, eq_intCast, map_intCast]) h P
 theorem evalIdentity_12 (h : ∀ i, subringInProof_13 O (p.coeff i) (p'.coeff i)) (c : AlgebraicNumbersImpl) : subringInProof_13 O (p.eval (algebraMap AlgebraicNumbersImpl Ω c)) (p'.eval c) := by
-  have := valuationLtOne_3 h (le1Impl coeffEqSupport c)
+  have := valuationLtOne_3 h (le1Impl argumentInProof_455 c)
   rwa [polynomialEqMvPolynomial] at this
 theorem pNeNatDegree (h : ∀ i, subringInProof_13 O (p.coeff i) (p'.coeff i)) (n : p' ≠ 0) (e : p.eval u = 0) (l : O.valuation u ≤ 1) : ∃ c, subringInProof_13 O u c :=
   by_contra fun m => by
@@ -87,18 +87,18 @@ theorem pNeNatDegree (h : ∀ i, subringInProof_13 O (p.coeff i) (p'.coeff i)) (
   have b := aevalIdentity_5 (O := O) (u := u) ((IsAlgClosed.splits p').map (algebraMap AlgebraicNumbersImpl Ω)) (fun z s => by
     rw [(IsAlgClosed.splits p').roots_map] at s
     obtain ⟨c, -, rfl⟩ := Multiset.mem_map.1 s
-    exact not_lt.1 fun v => m ⟨c, v⟩) (O.valuation.map_sub_le (le1Impl coeffEqSupport c) l)
+    exact not_lt.1 fun v => m ⟨c, v⟩) (O.valuation.map_sub_le (le1Impl argumentInProof_455 c) l)
   rw [e, zero_sub, Valuation.map_neg] at a
-  rw [polynomialEqMvPolynomial, valuationEqOne_5 coeffEqSupport hc] at b
+  rw [polynomialEqMvPolynomial, valuationEqOne_5 argumentInProof_455 hc] at b
   exact a.not_ge b
 theorem lift [IsAlgClosed Ω] (h : ∀ i, subringInProof_13 O (p.coeff i) (p'.coeff i)) (n : p' ≠ 0) (e : p'.eval c = 0) : ∃ z, p.eval z = 0 ∧ subringInProof_13 O z c :=
   by_contra fun m => by
   obtain ⟨c', hc⟩ := not_forall.1 (mt (Polynomial.zero_of_eval_zero p') n)
-  have a := evalIdentity_12 coeffEqSupport h c
+  have a := evalIdentity_12 argumentInProof_455 h c
   have b := aevalIdentity_5 (O := O) (IsAlgClosed.splits p) (fun z s => not_lt.1 fun v => m ⟨z, Polynomial.isRoot_of_mem_roots s,
-    (O.valuation.map_sub_swap _ _).trans_lt v⟩) (O.valuation.map_sub_le (le1Impl coeffEqSupport c') (le1Impl coeffEqSupport c))
+    (O.valuation.map_sub_swap _ _).trans_lt v⟩) (O.valuation.map_sub_le (le1Impl argumentInProof_455 c') (le1Impl argumentInProof_455 c))
   rw [subringInProof_13, e, map_zero, sub_zero] at a
-  rw [ackMembership coeffEqSupport (evalIdentity_12 coeffEqSupport h c') hc] at b
+  rw [ackMembership argumentInProof_455 (evalIdentity_12 argumentInProof_455 h c') hc] at b
   exact a.not_ge b
 end
 

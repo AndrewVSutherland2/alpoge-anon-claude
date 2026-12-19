@@ -10,7 +10,7 @@ open PureShimuraBounds.subalgebraInProof_2 (subgroupInProof Sc subgroupBound exi
 open SubgroupZModCondition (SingleSubmoduleSpanCoprimeData)
 open Decompositions (ProjectiveVarietiesCondition diagonalFMembershipDiagonal StdIsUnitSepKaData subringPadicAlgCl)
 open IsLocalRing MvPolynomial
-theorem _root_.PureShimuraBounds.subalgebraInProof_2.existsSubgroupMvPolynomial {n l : ℕ} (H : SingleSubmoduleSpanCoprimeData n l) (σ : Std H) {R₀ : ℕ} (hR : PureShimuraBounds.ContainsSpecialLinearImpl R₀) (sz : Sc R₀ H.L) : ∃ c ≤ subgroupInProof R₀ 5, 0 < c ∧ ∀ _ : LtImpl l,
+theorem _root_.PureShimuraBounds.subalgebraInProof_2.existsSubgroupMvPolynomial {n l : ℕ} (H : SingleSubmoduleSpanCoprimeData n l) (σ : Std H) {R₀ : ℕ} (hR : PureShimuraBounds.IsLarge R₀) (sz : Sc R₀ H.L) : ∃ c ≤ subgroupInProof R₀ 5, 0 < c ∧ ∀ _ : LtImpl l,
     ∃ 𝒬 : Finset (MvPolynomial (Fin n) ℤ), (∀ Q ∈ 𝒬, Q.totalDegree ≤ PureShimuraBounds.subalgebraInProof_2.submoduleInProof_12 R₀ 3 ∧ ∀ m, |Q.coeff m| ≤ PureShimuraBounds.subalgebraInProof_2.submoduleInProof_12 R₀ 3) ∧ ∀ (k : Type) [Field k], SubringLamCondition c (⊤ : Subring k) →
   (∀ P ∈ 𝒬, ∀ g ∈ H.K (⊤ : Subring k), ∀ y, MvPolynomial.aeval (g *ᵥ y) P = MvPolynomial.aeval y P) ∧ ∀ y y' : MatrixMvPolynomialCondition _ k,
     AddSubgroupIsOpenDifferentiableOn H y → AddSubgroupIsOpenDifferentiableOn H y' → (∀ P ∈ 𝒬, MvPolynomial.aeval y P = MvPolynomial.aeval y' P) → ∃ w ∈ N H ⊤ (⊤ : Subring k), y' = w *ᵥ y := by
@@ -94,7 +94,7 @@ end PureShimura.ChevalleyGroups
 namespace PureShimura.IntegralLieConnections
 open Matrix
 open matrixInProof_3 (idealEqFinrank)
-theorem _root_.PureShimuraBounds.subalgebraInProof_2.subalgebraMembership_18 {N l : ℕ} (H : SubgroupZModCondition.SingleSubmoduleSpanCoprimeData N l) (hs : ChevalleyGroups.Std H) {R₀ : ℕ} (hR : PureShimuraBounds.ContainsSpecialLinearImpl R₀) (sz : PureShimuraBounds.subalgebraInProof_2.Sc R₀ H.L) : ∃ c ≤ PureShimuraBounds.subalgebraInProof_2.subgroupInProof R₀ 3, ∀ (k : Type) [Field k] [IsAlgClosed k],
+theorem _root_.PureShimuraBounds.subalgebraInProof_2.subalgebraMembership_18 {N l : ℕ} (H : SubgroupZModCondition.SingleSubmoduleSpanCoprimeData N l) (hs : ChevalleyGroups.Std H) {R₀ : ℕ} (hR : PureShimuraBounds.IsLarge R₀) (sz : PureShimuraBounds.subalgebraInProof_2.Sc R₀ H.L) : ∃ c ≤ PureShimuraBounds.subalgebraInProof_2.subgroupInProof R₀ 3, ∀ (k : Type) [Field k] [IsAlgClosed k],
     ChevalleyGroups.SubringLamCondition c (⊤ : Subring k) → ∀ ψ : FlipCondition N k, Lie.IsUnitCondition H.L ψ → (∀ y, ChevalleyGroups.AddSubgroupIsOpenDifferentiableOn H y → ψ *ᵥ y = y) → ψ ∈ ChevalleyGroups.G H ⊤ (⊤ : Subring k) := by
   obtain ⟨c, b, -, c1⟩ := PureShimuraBounds.subalgebraInProof_2.existsSubgroupIsUnit hs sz (PureShimuraBounds.subalgebraInProof_2.rBound_8 hR)
   refine ⟨c, b, fun k _ _ ok ψ a f => ?_⟩
@@ -104,7 +104,7 @@ theorem _root_.PureShimuraBounds.subalgebraInProof_2.subalgebraMembership_18 {N 
   have e := congrFun₂ (a.2 h) i j
   rw [f h h0, hd, mul_diagonal, diagonal_mul, mul_comm, eq_comm, ← sub_eq_zero, ← sub_mul] at e
   exact (d2 i j (sub_ne_zero.1 t)).mul_right_eq_zero.1 e
-theorem _root_.PureShimuraBounds.subalgebraInProof_2.gMemSubalgebra {N l : ℕ} (H : SubgroupZModCondition.SingleSubmoduleSpanCoprimeData N l) (hs : ChevalleyGroups.Std H) {R₀ : ℕ} (hR : PureShimuraBounds.ContainsSpecialLinearImpl R₀) (sz : PureShimuraBounds.subalgebraInProof_2.Sc R₀ H.L) :
+theorem _root_.PureShimuraBounds.subalgebraInProof_2.gMemSubalgebra {N l : ℕ} (H : SubgroupZModCondition.SingleSubmoduleSpanCoprimeData N l) (hs : ChevalleyGroups.Std H) {R₀ : ℕ} (hR : PureShimuraBounds.IsLarge R₀) (sz : PureShimuraBounds.subalgebraInProof_2.Sc R₀ H.L) :
     ∃ c ≤ PureShimuraBounds.subalgebraInProof_2.subgroupInProof R₀ 3, ∀ (k : Type) [Field k], ChevalleyGroups.SubringLamCondition c (⊤ : Subring k) → ∀ (μ : Fin l → ℤ) (g : FlipCondition N k),
       g ∈ ChevalleyGroups.G H ⊤ (⊤ : Subring k) → SubringCondition_20 H μ g → g ∈ ChevalleyGroups.G H (ChevalleyGroups.evalGt ⊤ μ) (⊤ : Subring k) := by
   obtain ⟨c1, _ : c1 ≤ PureShimuraBounds.subalgebraInProof_2.subgroupInProof R₀ 3, -, hc1⟩ := PureShimuraBounds.subalgebraInProof_2.rel N l H hs R₀ hR sz
@@ -157,7 +157,7 @@ theorem _root_.PureShimuraBounds.subalgebraInProof_2.gMemSubalgebra {N l : ℕ} 
       rw [h3, Matrix.one_apply_ne (fun e => hd (by rw [e]))]
   have : g = m := by rw [← one_mul m, ← key, mul_assoc, hMulEqMulEqOneComm_3, mul_one]
   rw [this]; exact hm
-theorem _root_.PureShimuraBounds.subalgebraInProof_2.subalgebraIffLie {N l : ℕ} (H : SubgroupZModCondition.SingleSubmoduleSpanCoprimeData N l) (hs : ChevalleyGroups.Std H) {R₀ : ℕ} (hR : PureShimuraBounds.ContainsSpecialLinearImpl R₀) (sz : PureShimuraBounds.subalgebraInProof_2.Sc R₀ H.L) :
+theorem _root_.PureShimuraBounds.subalgebraInProof_2.subalgebraIffLie {N l : ℕ} (H : SubgroupZModCondition.SingleSubmoduleSpanCoprimeData N l) (hs : ChevalleyGroups.Std H) {R₀ : ℕ} (hR : PureShimuraBounds.IsLarge R₀) (sz : PureShimuraBounds.subalgebraInProof_2.Sc R₀ H.L) :
     ∃ c ≤ PureShimuraBounds.subalgebraInProof_2.subgroupInProof R₀ 7, ∃ 𝒬 : Finset (MvPolynomial (Fin N) ℤ), (∀ Q ∈ 𝒬, Q.totalDegree ≤ PureShimuraBounds.subalgebraInProof_2.submoduleInProof_12 R₀ 3 ∧ ∀ m, |Q.coeff m| ≤ PureShimuraBounds.subalgebraInProof_2.submoduleInProof_12 R₀ 3) ∧
       ∀ (k : Type) [Field k] [IsAlgClosed k], ChevalleyGroups.SubringLamCondition c (⊤ : Subring k) → ∀ g : FlipCondition N k,
         (g ∈ ChevalleyGroups.G H ⊤ ⊤ ↔ Lie.IsUnitCondition H.L g ∧ ∀ Q ∈ 𝒬, constantCoeffEqAdd (Int.castRingHom k) g Q = MvPolynomial.map (Int.castRingHom k) Q) := by

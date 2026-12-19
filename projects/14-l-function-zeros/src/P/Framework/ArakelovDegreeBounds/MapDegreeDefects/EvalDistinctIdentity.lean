@@ -190,7 +190,7 @@ theorem flatIdentity_7 (X : A.M.Sub (ι ⊕ κ)) (Y : A.M.Sub (ι' ⊕ κ')) :
   refine and_congr (iff_of_eq (congrArg (· ∈ X.1) ?_)) (iff_of_eq (congrArg (· ∈ Y.1) ?_)) <;>
     funext a <;> rcases a with a | a <;> rfl
 
-theorem comapSubmoduleIdentity_81 (S : A.M.Sub ι) (S' : A.M.Sub κ) : directSumSubspace S S' =
+theorem comapIdentity_81 (S : A.M.Sub ι) (S' : A.M.Sub κ) : directSumSubspace S S' =
     S.comap (intMatrixCast ℚ (projLeftMatrix ι κ)) ⊓ S'.comap (intMatrixCast ℚ (projLeftMatrix κ ι) * reindexMatrix ℚ (.sumComm ι κ)) := by
   refine sIdentity_6 fun y => ?_
   rw [inlIff, iffIff, submoduleSystemIffArithmeticAction, submoduleSystemIffArithmeticAction, arithmeticActionIdentity, arithmeticActionIdentity_15, arithmeticActionEqInl, arithmeticActionEqInl]
@@ -198,7 +198,7 @@ theorem comapSubmoduleIdentity_81 (S : A.M.Sub ι) (S' : A.M.Sub κ) : directSum
 
 theorem appIdentity_23 (φ : A.M.toSubmoduleSystem.Hom A.M.toSubmoduleSystem) (S : A.M.Sub ι) (S' : A.M.Sub κ) :
     φ.app (ι ⊕ κ) (directSumSubspace S S') = directSumSubspace (φ.app ι S) (φ.app κ S') := by
-  rw [comapSubmoduleIdentity_81, comapSubmoduleIdentity_81, map_inf, φ.app_comap, φ.app_comap]
+  rw [comapIdentity_81, comapIdentity_81, map_inf, φ.app_comap, φ.app_comap]
 
 theorem valueNonneg_29 (t : Matrix κ ι ℤ) {S : A.M.Sub ι} (h : A.IsStepGenerated S) : 0 ≤ A.globalImageDefect t S :=
   tsum_nonneg fun ℓ => mul_nonneg (Real.log_nonneg (by exact_mod_cast ℓ.2.one_lt.le)) ENNReal.toReal_nonneg
@@ -228,7 +228,7 @@ theorem mulLeEvalDistinct_2 (s : Matrix μ κ ℤ) (t : Matrix κ ι ℤ) {S : A
   rw [ArithmeticGaussianGeometry.primesENNRealIdentity h₁, ArithmeticGaussianGeometry.primesENNRealIdentity h₂, ArithmeticGaussianGeometry.primesENNRealIdentity h₃, ← ENNReal.toReal_add h₂ h₁]
   exact ENNReal.toReal_mono (ENNReal.add_ne_top.2 ⟨h₂, h₁⟩) hle
 
-private theorem submoduleSystemEqOne [DecidableEq ι] {t : Matrix κ ι ℤ} (ht : Function.Injective t.mulVec) :
+private theorem exists_mul_eq_det_smul_one [DecidableEq ι] {t : Matrix κ ι ℤ} (ht : Function.Injective t.mulVec) :
     ∃ s : Matrix ι κ ℤ, s * t = (t.transpose * t).det • (1 : Matrix ι ι ℤ) ∧ (t.transpose * t).det ≠ 0 := by
   refine ⟨(t.transpose * t).adjugate * t.transpose, by rw [Matrix.mul_assoc, Matrix.adjugate_mul], fun h0 => ?_⟩
   obtain ⟨v, hvImpl, hEqInProof_36⟩ := Matrix.exists_mulVec_eq_zero_iff.2 h0
@@ -241,7 +241,7 @@ private theorem submoduleSystemEqOne [DecidableEq ι] {t : Matrix κ ι ℤ} (ht
 theorem evalDistinctIdentity_2 {t : Matrix κ ι ℤ} (ht : Function.Injective t.mulVec) (S : A.M.Sub ι) :
     FiniteMassSubmoduleSystem.rank (rationalImage t S) = FiniteMassSubmoduleSystem.rank S := by
   classical
-  obtain ⟨s, hst, hq⟩ := submoduleSystemEqOne ht
+  obtain ⟨s, hst, hq⟩ := exists_mul_eq_det_smul_one ht
   set q := (t.transpose * t).det
   have hq' : (q : ℚ) ≠ 0 := by exact_mod_cast hq
   have hinv : ((q : ℚ)⁻¹ • intMatrixCast ℚ s) * intMatrixCast ℚ t = 1 := by

@@ -23,7 +23,7 @@ theorem tendstoBound_8 (F : Flat) {q : ℕ} (n : ℕ → Fin q → ℕ) (e : Fin
           (𝓝 (r.N (Tag.map (fun ξ => WithLp.toLp 2 fun i => ξ i * √(e i)) ∘ b)
             (Tag.map (fun ξ => WithLp.toLp 2 fun i => ξ i * √(e i)) ∘ a) m)) := by
   have hle : (elimDistinct : Filter ℕ) ≤ atTop := Nat.cofinite_eq_atTop ▸ hyperfilter_le_cofinite
-  have hsh : TendstoIdealMembershipCondition (elimDistinct : Filter ℕ) (logCard_13 n e) := fun c => (atTopLogCard n e c).mono_left hle
+  have hsh : LabelRadiusTendstoZero (elimDistinct : Filter ℕ) (logCard_13 n e) := fun c => (atTopLogCard n e c).mono_left hle
   obtain ⟨r, hr, hs⟩ := existsDataAtToNNReal F elimDistinct one_pos (logCard_13 n e) (logCard_13 n e) hsh hsh fun c k =>
       ⟨_, ((tendstoGtLogCard F he hn c k).eventually
         (eventually_le_nhds (lt_add_one _))).filter_mono hle⟩

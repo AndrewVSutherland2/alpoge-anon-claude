@@ -8,7 +8,7 @@ import P.EllipticGaloisImages.SerreUniformityAndFreyMazur.RationalTheorems
 #print axioms Arithmetic.ComputableAckLeAckTheory.sIntegralPoints_card_le
 #check @freyMazurOverNumberFields
 #print axioms freyMazurOverNumberFields
-#check @Arithmetic.SubTranscendentalCondition.ToBlocksCondition.serreAndFreyMazurRatAbove
-#print axioms Arithmetic.SubTranscendentalCondition.ToBlocksCondition.serreAndFreyMazurRatAbove
+#check @Arithmetic.EllipticCurveBounds.GaloisImageBounds.serreAndFreyMazurRatAbove
+#print axioms Arithmetic.EllipticCurveBounds.GaloisImageBounds.serreAndFreyMazurRatAbove
 #check @freyMazurRatAbove
 #print axioms freyMazurRatAbove

@@ -64,7 +64,7 @@ theorem existsCutOutInWeightSubMembership (finrankEqProd : PtsTailGtCondition) {
     (arithmeticActionMembership v.lv (t β i) m.1))) (wittVector ⟨β, i⟩) this
 
 theorem iocLeB (zp : ZilberPink) (fb : IdealMvPolynomialCondition_3) (sc : SubsemiringDepAlgebraMapCondition) (comapIffValuation : SubringCharZeroCondition) (finrankEqProd : PtsTailGtCondition) (supportEqUpdate : SubMembershipIsFormCondition) (dg : BinaryPolynomialIsAlgClosedCondition) (c2 : SubgroupInrBoundCondition) (toAffinePoint : BaseCutOutInWeightCondition)
-    (S : EvenAevalIdentityValuationData) (ar : DimCondition D.L D.y₀ Γ) : UniformImpl D.L D.y₀ Γ := by
+    (S : EvenAevalIdentityValuationData) (ar : Arithmetic D.L D.y₀ Γ) : UniformImpl D.L D.y₀ Γ := by
   have h := maxIdentity v ar
   refine ⟨fun V ⟨T, t, e⟩ => ?_, fun δ => ?_⟩
   · obtain ⟨_, ⟨δ, rfl⟩, m⟩ := h.n.wf (range fun δ : ℕ => {J ∈ D.X | ∀ f ∈ {f ∈ T | ∃ k ≤ δ, IsForm D.L D.y₀ Γ k f},

@@ -7,7 +7,7 @@ open Matrix Finset
 variable {n Q : ℕ} {ψ a e : M n ℚ} {A C : Subalgebra ℚ (M n ℚ)} {U : Fin 2 → Submodule ℚ (M n ℚ)} {Ψ : M n (MvPolynomial (Fin n × Fin n) ℚ)}
   {S S' : Set (M n ℚ)}
 def MatrixSymCondition (Q : ℕ) (A : Subalgebra ℚ (M n ℚ)) : Prop := ∃ r ≤ Q, ∃ b b' : Fin r → M n ℚ, CsImpl A.toSubmodule b b' ∧ ∀ i, ValuationMatrixCondition 7 Q (b i) ∧ ValuationMatrixCondition 7 Q (b' i)
-variable (g₀ : SiegelOptimalBounds.ContainsSpecialLinearImpl Q) (hMulLeQ : n * n ≤ Q) (lin : MatrixContainsSpecialLinearCondition_4)
+variable (g₀ : SiegelOptimalBounds.IsLarge Q) (hMulLeQ : n * n ≤ Q) (lin : MatrixContainsSpecialLinearCondition_4)
 include g₀ hMulLeQ lin
 theorem primeBound (f : modularFormInProof ψ a e A C U Ψ) (sBImpl : MatrixSymCondition Q (B a)) (sAImpl : MatrixSymCondition Q A) (intermediateFieldSubmatrix : ∀ x ∈ C, x ∈ Submodule.span ℚ {y | y ∈ C ∧ ValuationMatrixCondition 6 Q y})
     (starIdentity_2 : ValuationMatrixCondition 0 Q e) (insertSubring : ∀ i j m, ((Ψ i j).coeff m).den ≤ Q) : ∃ (S S' : Set (M n ℚ)) (c₀ : ℕ),
@@ -19,7 +19,7 @@ theorem primeBound (f : modularFormInProof ψ a e A C U Ψ) (sBImpl : MatrixSymC
       (∀ c ∈ C, Commute (κ c) G) ∧ ∀ j (W : Submodule ℚ R), (∀ z, (∀ y, Commute y z) → ∀ y ∈ U j, (z + star z) * κ y ∈ W) →
         ∀ x ∈ U j, G * κ x * star G ∈ W := by
   have sk := f.fx.sk
-  obtain ⟨AB, CardBoxCondition, ofRealIdentity_2, UniformBoundsImpl⟩ := f.le
+  obtain ⟨AB, CardBoxCondition, ofRealIdentity_2, argumentInProof_165⟩ := f.le
   obtain ⟨e1, e2, eCImpl⟩ := f.eeImpl
   obtain ⟨_, lb, b, b', hb, constantCoeffEqAdd⟩ := sBImpl
   obtain ⟨ν, n1, n2Impl, derivationInProof_137⟩ := sumEqCommute g₀ hMulLeQ lin f.fx lb hb constantCoeffEqAdd
@@ -35,9 +35,9 @@ theorem primeBound (f : modularFormInProof ψ a e A C U Ψ) (sBImpl : MatrixSymC
     exact Submodule.subset_span ⟨⟨C.mul_mem (C.mul_mem eCImpl r.1) eCImpl, show e * (e * y * e) * e = e * y * e by
       rw [← mul_assoc, ← mul_assoc, e1, mul_assoc, e1]⟩, ofRealIdentity_4 g₀ hMulLeQ (ofRealIdentity_4 g₀ hMulLeQ starIdentity_2.mono r.2) starIdentity_2.mono⟩
   obtain ⟨_, ld, d₁, d₂, hd₁, sd⟩ := unpairEqZero g₀ hMulLeQ lin submoduleInProof_339 toSubmoduleSubtype fun _ p => p.2
-  have finsuppStrictBound : ∀ i, 0 < (ringHomEqSupport ψ (d i) * d i).trace⁻¹ := fun i => inv_pos.2 (f.pos _ (hd.m i).1 (hd.m i).2 fun z => d0 i (by simp [z]))
+  have argumentInProof_399 : ∀ i, 0 < (ringHomEqSupport ψ (d i) * d i).trace⁻¹ := fun i => inv_pos.2 (f.pos _ (hd.m i).1 (hd.m i).2 fun z => d0 i (by simp [z]))
   generalize hw : (fun i => (ringHomEqSupport ψ (d i) * d i).trace⁻¹) = w
-  simp only [congrFun hw] at hd finsuppStrictBound
+  simp only [congrFun hw] at hd argumentInProof_399
   have hLinearMapEqInfLeLeft : ∀ y, (∀ x ∈ A, Commute x y) → ∀ x ∈ C₀, y * x ∈ C₀ ∧ x * y ∈ C₀ := fun y p x r => by
     have : e * x * e = x := r.2
     exact ⟨⟨C.mul_mem (f.mvPolynomialNeAeval y p).1 r.1, show e * (y * x) * e = y * x by
@@ -63,7 +63,7 @@ theorem primeBound (f : modularFormInProof ψ a e A C U Ψ) (sBImpl : MatrixSymC
     · exact (tEq i).2.mono
     exact (congrArg (ValuationMatrixCondition 15 Q) (hd.iffPairIdentityAevalIdentity hd₁ (c' i))).mpr (scaleRootsIffEval g₀ ld fun j => ofRealIdentity_4 g₀ hMulLeQ (ofRealIdentity_4 g₀ hMulLeQ (sd j).1.2 (tEq i).2.mono).mono (sd j).2)
   · rw [s1, prod_const, card_univ]
-    exact SiegelOptimalBounds.polynomialIdentity_2 g₀ (SiegelOptimalBounds.Le.mono (j := 6) (.mul .ackBound (.mul (.primrecGtFactorial (.subInProof_2 le_rfl)) (.pow (.primrecGtFactorial (.subInProof_2 (SiegelOptimalBounds.rBound 7 Q)))
+    exact SiegelOptimalBounds.polynomialIdentity_2 g₀ (SiegelOptimalBounds.Le.mono (j := 6) (.mul .of_le_65536 (.mul (.factorial (.subInProof_2 le_rfl)) (.pow (.factorial (.subInProof_2 (SiegelOptimalBounds.rBound 7 Q)))
       (.subInProof_2 (SiegelOptimalBounds.cardLeMinpoly 7 (by simpa using hMulLeQ)))))))
   · rintro _ ((rfl | rfl) | ⟨i, rfl⟩ | ⟨i, rfl⟩)
     exacts [one_mem _, sum_mem fun i _ => mul_mem (dBImpl i).2 (dBImpl i).1, hb.m i, (B a).mul_mem (hb.m' i) (n2Impl a (Commute.refl a))]
@@ -119,7 +119,7 @@ theorem primeBound (f : modularFormInProof ψ a e A C U Ψ) (sBImpl : MatrixSymC
   have maxInProof_7 : ∀ x ∈ C₀, Commute (κ x) g := fun x p => by
     obtain ⟨-, -, j, hj⟩ := r.st _ (add_mem (mul_mem (colIdentityMemValuationSubring _ (r.st u hSInlInr).1) hAddMemIdentity) (nsmul_mem (mul_mem (colIdentityMemValuationSubring 1 (one_mem _)) hSInlInr) q))
     have := starStarMulEq r.existsSubalgebraIsAlgebraic r.pos (w := w) (k := fun i => κ (d i)) (k' := fun i => star g * κ (d i) * g) (N := q ^ 3 * N) (t := -j)
-      (fun i => ⟨finsuppStrictBound i, (inlInProof_2 _ (hd.m i).1 (hd.m i).2).1, (inlInProof_2 _ (hd.m i).1 (hd.m i).2).2, by
+      (fun i => ⟨argumentInProof_399 i, (inlInProof_2 _ (hd.m i).1 (hd.m i).2).1, (inlInProof_2 _ (hd.m i).1 (hd.m i).2).2, by
         simp only [star_mul, star_star, mul_assoc, r.algebraMapIdentity_3 (star g), g2, mul_one, ← mul_assoc g, one_mul]⟩) (by
         have p1 := hP 1
         have p2 := congrArg (· * g) (hP (star g))
@@ -188,7 +188,7 @@ theorem primeBound (f : modularFormInProof ψ a e A C U Ψ) (sBImpl : MatrixSymC
     simpa only [univ_unique, sum_singleton, map_one, star_one, one_smul, one_mul, k.one] using factorialBound _ (.inl (.inl rfl)) 2
   have e3Impl : 1 + s x + grpOver (s x) = 1 + (q ^ 3 * N) • q ^ 5 • (s u + grpOver (s u)) := by
     simp only [← hx, map_nsmul]; module
-  have rangeMeasure : s x * up Z e = s x := by rw [← (t.sl (CardBoxCondition eCImpl) x).2, ← hx, smul_mul_assoc, valuationIdentity_15]
+  have argumentInProof_501 : s x * up Z e = s x := by rw [← (t.sl (CardBoxCondition eCImpl) x).2, ← hx, smul_mul_assoc, valuationIdentity_15]
   obtain ⟨h1, h2, h3, h4⟩ := f.pull (O := O) τ (fun z m => ⟨(isIntegral_algHom_iff (algebraMap Z R).toIntAlgHom inj).1 (r.st _ m).2.1,
     fun h => by_contra fun z0 => by
       obtain ⟨v, hvImpl⟩ := (r.cenImpl _ fun _ => (Algebra.commutes z _).symm).2 m ((map_ne_zero_iff _ inj).2 z0)
@@ -200,9 +200,9 @@ theorem primeBound (f : modularFormInProof ψ a e A C U Ψ) (sBImpl : MatrixSymC
       simp only [map_mul, map_add, map_one] at prodEqMul
       rw [map_add, map_add, sk.ackMembership, ← t.hStarEqGrpOver, show ringHomEqSupport ψ (s x) = grpOver (s (star x)) by rw [t.hStarEqGrpOver, mapMatrixIdentity_11, grpOverIdentity_11]]
       linear_combination (norm := noncomm_ring) m1 + prodEqMul + oneMemPow (star x) x + powBoundInProof (star x) x) (by
-      have := congrArg grpOver rangeMeasure
+      have := congrArg grpOver argumentInProof_501
       rw [map_mul, mapMatrixIdentity_4] at this
-      linear_combination (norm := noncomm_ring) -rangeMeasure - this) fun y p h => by
+      linear_combination (norm := noncomm_ring) -argumentInProof_501 - this) fun y p h => by
       have := sc (CardBoxCondition p) (hx ▸ (submoduleInProof_54 (maxInProof_7 y ⟨p, h⟩)).smul_right _ : Commute (κ y) x)
       exact ((Commute.one_right _).add_right this).add_right (by simpa only [mapMatrixIdentity_4] using this.map grpOver)
   have bG : grpOver (subringInProof_10 Ψ (1 + s x + grpOver (s x))) = subringInProof_10 Ψ (1 + s x + grpOver (s x)) := by
@@ -237,9 +237,9 @@ theorem primeBound (f : modularFormInProof ψ a e A C U Ψ) (sBImpl : MatrixSymC
   have hBp := congrArg grpOver ez
   simp only [map_mul, mapMatrixIdentity_11, bG, mapMatrixIdentity_4, map_sum, grpOverEqStar] at hBp
   refine (W.smul_mem_iff (two_ne_zero (α := ℚ))).1 ?_
-  rw [monoMvPolynomial, ← t.pu (UniformBoundsImpl j y p), ← t.pm aG, ← t.pm (aG.mul_right (Commute.map (UniformBoundsImpl j y p) (up Z))), two_smul, ← map_add,
+  rw [monoMvPolynomial, ← t.pu (argumentInProof_165 j y p), ← t.pm aG, ← t.pm (aG.mul_right (Commute.map (argumentInProof_165 j y p) (up Z))), two_smul, ← map_add,
     congrArg₂ (· + ·) ez hBp, ← sum_add_distrib, map_sum]
-  exact sum_mem fun i _ => by simpa only [← add_smul, map_smul, t.pu (UniformBoundsImpl j _ (hvImpl i)), ← algebraMap_star_comm, ← map_add,
+  exact sum_mem fun i _ => by simpa only [← add_smul, map_smul, t.pu (argumentInProof_165 j _ (hvImpl i)), ← algebraMap_star_comm, ← map_add,
     ← Algebra.smul_def] using h _ (fun _ => (Algebra.commutes (z i) _).symm) _ (hvImpl i)
 
 theorem commuteIdentity_3 (f : modularFormInProof ψ a e (Algebra.adjoin ℚ S') C U Ψ) (hS : B a = Algebra.adjoin ℚ S) (modularFormEta : ∀ s ∈ S, ValuationMatrixCondition 0 Q s) (hMem_54 : ∀ s ∈ S', ValuationMatrixCondition 0 Q s)
@@ -255,10 +255,10 @@ theorem commuteIdentity_3 (f : modularFormInProof ψ a e (Algebra.adjoin ℚ S')
     (adjoinMemInsert g₀ hMulLeQ lin p r).imp fun _ k => ⟨k.1, k.2.imp fun _ k => k.imp fun _ k => ⟨k.1, fun i => (k.2 i).2⟩⟩
   obtain ⟨T, T', c₀, t1, t2, t3Impl, univPiFinset, c0, h⟩ := primeBound g₀ hMulLeQ lin f (hS ▸ smImpl boxSubmoduleZMod modularFormEta) (smImpl f.nd hMem_54) intermediateFieldSubmatrix starIdentity_2 insertSubring
   obtain ⟨c, subalgebraMatrixOfReal, cl⟩ : ∃ c, c ≤ SiegelOptimalBounds.E 18 Q ∧ SiegelOptimalBounds.E 17 Q < c :=
-    ⟨_, le_rfl, SiegelOptimalBounds.polynomialIdentity_2 g₀ (SiegelOptimalBounds.Le.mono (j := 1) (.add (.subInProof_2 le_rfl) (b := 1) .ackBound))⟩
+    ⟨_, le_rfl, SiegelOptimalBounds.polynomialIdentity_2 g₀ (SiegelOptimalBounds.Le.mono (j := 1) (.add (.subInProof_2 le_rfl) (b := 1) .of_le_65536))⟩
   have c1 : c₀ ≤ c := (SiegelOptimalBounds.up t2).trans cl.le
   have c2 : 2 ≤ c := (le_trans (by norm_num) (g₀.E 17)).trans cl.le
-  obtain ⟨tb, ltOfLeOfNeSubAddCancel, htbImpl⟩ : ∃ tb ≤ c, ∀ x ∈ T, ∀ m (X : M m ℚ), x.charpoly.aeval X = 0 → X.trace ≤ m * tb :=
+  obtain ⟨tb, argumentInProof_482, htbImpl⟩ : ∃ tb ≤ c, ∀ x ∈ T, ∀ m (X : M m ℚ), x.charpoly.aeval X = 0 → X.trace ≤ m * tb :=
     ⟨n * SiegelOptimalBounds.E 15 Q, (SiegelOptimalBounds.up (SiegelOptimalBounds.polynomialIdentity_2 g₀ (SiegelOptimalBounds.Le.mono (j := 1) (.mul (.subInProof_2 (SiegelOptimalBounds.cardLeMinpoly 15 ((Nat.le_mul_self n).trans hMulLeQ)))
       (.subInProof_2 le_rfl))))).trans cl.le, fun x p m => traceLeMul_2 fun i j => PureShimuraBounds.B.arithmeticActionLeC (t1 x (.inl p) i j)⟩
   have d1 := fun x p => powMembership_24 g₀ hMulLeQ lin hS.ge boxSubmoduleZMod modularFormEta (hS.le (t3Impl p)) (t1 x (.inl p)) cl
@@ -306,7 +306,7 @@ theorem commuteIdentity_3 (f : modularFormInProof ψ a e (Algebra.adjoin ℚ S')
         have := htbImpl x p m (κ x) ((Polynomial.aeval_algHom_apply (AlgHom.ofLinearMap (κ ∘ₗ (B a).val.toLinearMap) k.one fun x y =>
           k.mul x.2 y.2) ⟨x, t3Impl p⟩ _).trans ((congrArg κ ((Polynomial.aeval_algHom_apply (B a).val _ _).symm.trans
             (aeval_self_charpoly x))).trans (map_zero κ)))
-        have l : m * tb ≤ q ^ c := (Nat.mul_le_mul mvPolynomialInProof_5 ((ltOfLeOfNeSubAddCancel.trans c.self_le_factorial).trans (Nat.le_of_dvd q0 natDegreeBound))).trans
+        have l : m * tb ≤ q ^ c := (Nat.mul_le_mul mvPolynomialInProof_5 ((argumentInProof_482.trans c.self_le_factorial).trans (Nat.le_of_dvd q0 natDegreeBound))).trans
           ((sq q).ge.trans (Nat.pow_le_pow_right q0 c2))
         exact (Rat.cast_le.2 this).trans (by exact_mod_cast l)⟩) (fun x p => d2 x p _ _ θ q hk.one hk.mul natDegreeBound e4) N ⟨g, elimMono⟩ ⟨u, auImpl⟩ inlInr_2
     (Subtype.ext eg) hSInlInr (Subtype.ext g1) (Subtype.ext (mul_eq_one_comm.1 g1)) (Subtype.ext g2) continuousLinearMapInProof

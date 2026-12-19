@@ -6,13 +6,13 @@ namespace Arithmetic.Variants.LogDerivativeLemmas.HGIterateSuccApplyTheory
 open Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives mvPolynomialMatrix
 
 private theorem baseZeroAdd {A G : ℕ → ℕ} (base : ValuationConditionLocalCondition A) (k : ℕ)
-    (hG : ∀ b, jump^[k] A b ≤ G b) : ExistsLiftAllPowGtLangData G :=
+    (hG : ∀ b, jump^[k] A b ≤ G b) : HeightBoundSteps G :=
   base.2.1 G fun b => by
-    have h := base.1.jumpLeRoot 0 k b
+    have h := base.1.jump_iterate_le_add 0 k b
     rw [Nat.zero_add] at h
     exact h.trans (hG b)
 
-private theorem liftInProof_37 {K G : ℕ → ℕ} (hK : ValuationCondition K) (hG : ∀ b, jump K b ≤ G b) :
+private theorem liftInProof_37 {K G : ℕ → ℕ} (hK : IsGrowthFunction K) (hG : ∀ b, jump K b ≤ G b) :
     Lift K^[99] G := by
   refine ⟨hK.iterate (by norm_num), fun b => ?_⟩
   have e : 99 * 99 = 99 ^ 2 := by norm_num
@@ -20,13 +20,13 @@ private theorem liftInProof_37 {K G : ℕ → ℕ} (hK : ValuationCondition K) (
   exact (hK.powLeJump (by norm_num) b).trans (hG b)
 
 theorem arithmeticInProof_259 : JumpConditionCondition → Arithmetic.V.EffectiveLogDerivatives.ValuationLiftCondition → JumpConditionCondition_12 := by
-  intro all algebraicIndependentIdentity A base G' hG'
-  have hK : ValuationCondition (jump^[9] A) := base.1.valuationConditionEffectiveForm 9
+  intro all argumentInProof_448 A base G' hG'
+  have hK : IsGrowthFunction (jump^[9] A) := base.1.valuationConditionEffectiveForm 9
   have subfieldImp : ArithmeticCondition_20 (jump^[9] A) := all A base _ fun _ => le_rfl
-  have hJumpEqBase : ExistsLiftAllPowGtLangData (jump^[9] A) := baseZeroAdd base 9 fun _ => le_rfl
-  have hJumpIdentity_7 : ExistsLiftAllPowGtLangData (jump^[9] A)^[99] :=
+  have hJumpEqBase : HeightBoundSteps (jump^[9] A) := baseZeroAdd base 9 fun _ => le_rfl
+  have hJumpIdentity_7 : HeightBoundSteps (jump^[9] A)^[99] :=
     baseZeroAdd base 9 fun b => by
-      have h := hK.powLeSize (i := 1) (j := 99) (b := b) (b' := b) (by norm_num) le_rfl
+      have h := hK.iterate_mono (i := 1) (j := 99) (b := b) (b' := b) (by norm_num) le_rfl
       rw [Function.iterate_one] at h
       exact h
   have hJumpIdentity_6 : MvPolynomialCardCondition_24 (jump^[9] A)^[99] :=
@@ -35,6 +35,6 @@ theorem arithmeticInProof_259 : JumpConditionCondition → Arithmetic.V.Effectiv
     have h := hG' b
     rw [Function.iterate_succ_apply'] at h
     exact h
-  exact algebraicIndependentIdentity Arithmetic.V.valuationInProof.hzeroSingle _ _ lift hJumpIdentity_6 hJumpIdentity_7.maximalIdealEqLog hJumpIdentity_7.mvPolynomialInProof_49
+  exact argumentInProof_448 Arithmetic.V.valuationInProof.hzeroSingle _ _ lift hJumpIdentity_6 hJumpIdentity_7.maximalIdealEqLog hJumpIdentity_7.mvPolynomialInProof_49
 
 end Arithmetic.Variants.LogDerivativeLemmas.HGIterateSuccApplyTheory

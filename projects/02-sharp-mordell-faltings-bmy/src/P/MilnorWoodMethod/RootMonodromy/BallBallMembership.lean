@@ -208,8 +208,8 @@ private lemma divMulCancelDivPowEq {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1 / 
     rw [ht₂, mul_pow, pow_succ ξ, hPowEqDivPow, one_mul, mul_comm ξ, mul_assoc] at h
     exact mul_left_cancel₀ (pow_ne_zero _ h₁) h
   by_contra hNeInProof
-  have hValueEqZero_25 : ξ ≠ 1 := fun h' => hNeInProof (by rw [ht₂, h', one_mul])
-  have h4 := hsep ξ hPowEqDivPow hValueEqZero_25
+  have argumentInProof_424 : ξ ≠ 1 := fun h' => hNeInProof (by rw [ht₂, h', one_mul])
+  have h4 := hsep ξ hPowEqDivPow argumentInProof_424
   have hlowImpl : 3 / 4 ≤ ‖w₂‖ := by
     have := norm_sub_norm_le (1 : ℂ) w₂
     rw [norm_one, norm_sub_rev] at this

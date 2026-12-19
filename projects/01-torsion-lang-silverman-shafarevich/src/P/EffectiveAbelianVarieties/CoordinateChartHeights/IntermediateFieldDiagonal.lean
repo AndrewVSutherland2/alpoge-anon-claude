@@ -33,7 +33,7 @@ noncomputable def intermediateFieldDiagonal_2 (τ : ℂ) (r : ℕ) (m n : ℤ) :
 theorem intermediateFieldEqToFinset (h : 0 < τ.im) (ne : ∀ s t, mulMemOfReal s t ≠ mulMemOfReal 1 1 → intermediateFieldDiagonal s t τ ≠ 0) (x : V Unit) :
     4 * intermediateFieldInProof (diagonal fun _ => τ) ((1 / 2 : ℝ) • x) ^ 4 = ∑ b ∈ [(0, 0), (0, 1), (1, 0)].toFinset, intermediateFieldDiagonal b.1 b.2 τ ^ 3 *
       (valuationIdentity_4 2 (diagonal fun _ => τ) x (mulMemOfReal b.1 b.2) + valuationIdentity_4 2 (diagonal fun _ => τ) (-x) (mulMemOfReal b.1 b.2)) := by
-  have h₁ := siegelGtMul (ν := Unit) h
+  have h₁ := siegel_diagonal_of_im_pos (ν := Unit) h
   obtain ⟨e₁, e₂⟩ := powIdentity_109 h
   obtain ⟨c, hc, hc'⟩ := cardEqSym h₁
   have sum : ∀ f : toLexInProof Unit 2 → ℂ, ∑ b, f b = f (mulMemOfReal 0 0) + f (mulMemOfReal 0 1) + (f (mulMemOfReal 1 0) + f (mulMemOfReal 1 1)) := fun f => by
@@ -62,7 +62,7 @@ theorem intermediateFieldEqToFinset (h : 0 < τ.im) (ne : ∀ s t, mulMemOfReal 
 theorem normStrictBound_8 (h : 0 < τ.im) (n₁ : intermediateFieldDiagonal 1 0 τ ≠ 0) (small : ‖j (intermediateFieldDiagonal 1 0 τ)‖ < ‖j (intermediateFieldDiagonal 0 0 τ)‖) (k : ℕ)
     (m n : ℤ) : ‖j (intermediateFieldDiagonal_2 τ (2 ^ k) m n)‖ ≤ ‖j (intermediateFieldDiagonal 0 0 τ)‖ ∧
       (Odd m → ‖j (intermediateFieldDiagonal_2 τ (2 ^ k) m n)‖ < ‖j (intermediateFieldDiagonal 0 0 τ)‖) := by
-  have h₁ := siegelGtMul (ν := Unit) h
+  have h₁ := siegel_diagonal_of_im_pos (ν := Unit) h
   obtain ⟨e₁, e₂⟩ := powIdentity_109 h
   have pos := (norm_nonneg _).trans_lt small
   have eq : ‖j (intermediateFieldDiagonal 0 1 τ)‖ = ‖j (intermediateFieldDiagonal 0 0 τ)‖ := (pow_left_inj₀ (norm_nonneg _) pos.le four_ne_zero).1 (by
@@ -190,7 +190,7 @@ theorem ringEquivToRingHom : NumberFieldDimCondition_11 := by
   rw [map_div₀, norm_div, div_lt_one (norm_pos_iff.2 ((map_ne_zero j).2 n₀))] at small
   have := AlgebraicClosure.isAlgebraic ℚ
   let e : AlgebraicNumberSetting.AlgebraicNumbers →+* ℂ := (IsAlgClosed.lift : AlgebraicNumberSetting.AlgebraicNumbers →ₐ[ℚ] ℂ)
-  obtain ⟨K, _, A, F, cover⟩ := existsNumberFieldExp (siegelGtMul h) key e
+  obtain ⟨K, _, A, F, cover⟩ := existsNumberFieldExp (siegel_diagonal_of_im_pos h) key e
   obtain ⟨L, _, _, z, hz⟩ := key 8 (by decide) (by decide)
   obtain ⟨κ, infinitePlaceInProof, hκ⟩ := z.addSubgroupInProof_4
   choose y hy using fun b => xIdentity_10 e

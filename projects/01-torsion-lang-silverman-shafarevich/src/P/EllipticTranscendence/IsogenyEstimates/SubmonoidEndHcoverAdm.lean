@@ -1,5 +1,5 @@
 import Mathlib
-import P.EllipticTranscendence.IsogenyEstimates.AffineHeight
+import P.EllipticTranscendence.IsogenyEstimates.AbsoluteLogHeight
 import P.EllipticTranscendence.IsogenyEstimates.RatFuncDenom
 import P.EllipticTranscendence.IsogenyEstimates.PeriodPairIsElliptic
 import P.EllipticTranscendence.DifferentialElimination.IsAlgebraicAlgebraMap
@@ -170,16 +170,16 @@ theorem submonoidEndHcoverAdm : NumberFieldWeierstrassCurveCondition_17 := by
   have hΔ : (weierstrassCurveSubmodule l).Δ ≠ 0 := by
     rw [← hcoverAdm, WeierstrassCurve.variableChange_Δ]
     exact mul_ne_zero (pow_ne_zero _ (Units.ne_zero _)) (WeierstrassCurve.isUnit_Δ _).ne_zero
-  have hValueNeZero_15 := hΔ
+  have argumentInProof_429 := hΔ
   rw [IsUnitAbsMulHeightTheory.powIdentity_732] at hΔ
-  have hAlgebraMapNeZero : l ≠ 0 := by rintro rfl; apply hΔ; ring
+  have argumentInProof_405 : l ≠ 0 := by rintro rfl; apply hΔ; ring
   have hl1Impl : l - 1 ≠ 0 := by intro h; apply hΔ; rw [h]; ring
   have hj : algebraMap K (AlgebraicClosure K) W.j = 256 * (l ^ 2 - l + 1) ^ 3 / (l ^ 2 * (l - 1) ^ 2) := by
     have e1 : (W.baseChange (AlgebraicClosure K)).j = algebraMap K (AlgebraicClosure K) W.j := WeierstrassCurve.map_j _ _
     rw [← e1, ← WeierstrassCurve.variableChange_j (W.baseChange (AlgebraicClosure K)) submonoidEnd_2, IsUnitAbsMulHeightTheory.powIdentity_1170,
       hcoverAdm, IsUnitAbsMulHeightTheory.powIdentity_907, IsUnitAbsMulHeightTheory.powIdentity_732]
-    rw [div_eq_div_iff (by rw [← IsUnitAbsMulHeightTheory.powIdentity_732]; exact hValueNeZero_15)
-      (mul_ne_zero (pow_ne_zero _ hAlgebraMapNeZero) (pow_ne_zero _ hl1Impl))]
+    rw [div_eq_div_iff (by rw [← IsUnitAbsMulHeightTheory.powIdentity_732]; exact argumentInProof_429)
+      (mul_ne_zero (pow_ne_zero _ argumentInProof_405) (pow_ne_zero _ hl1Impl))]
     ring
   have hint : IsIntegral ℚ l := isIntegral_trans (R := ℚ) (A := K) l (Algebra.IsIntegral.isIntegral l)
   let _ : FiniteDimensional ℚ ℚ⟮l⟯ := adjoin.finiteDimensional hint
@@ -187,7 +187,7 @@ theorem submonoidEndHcoverAdm : NumberFieldWeierstrassCurveCondition_17 := by
   set g := AdjoinSimple.gen ℚ l
   have hg : algebraMap ℚ⟮l⟯ (AlgebraicClosure K) g = l := AdjoinSimple.algebraMap_gen ℚ l
   have hg0 : g ≠ 0 := by
-    intro h; apply hAlgebraMapNeZero; rw [← hg, h, map_zero]
+    intro h; apply argumentInProof_405; rw [← hg, h, map_zero]
   have hg1 : g - 1 ≠ 0 := by
     intro h; apply hl1Impl; rw [← hg, ← map_one (algebraMap ℚ⟮l⟯ (AlgebraicClosure K)), ← map_sub, h, map_zero]
   set J := 256 * (g ^ 2 - g + 1) ^ 3 / (g ^ 2 * (g - 1) ^ 2)
@@ -203,7 +203,7 @@ theorem submonoidEndHcoverAdm : NumberFieldWeierstrassCurveCondition_17 := by
   rw [hAlgebraMapIdentity_76, IsogenyEstimates.G.affineHeightIdentity_2 K (AlgebraicClosure K) (algebraMap K (AlgebraicClosure K)) W.j] at h2
   have hd : (0 : ℝ) < Module.finrank ℚ ℚ⟮l⟯ := by
     have := Module.finrank_pos (R := ℚ) (M := ℚ⟮l⟯); exact_mod_cast this
-  have differentiableOnEqExp : Real.log 2 < 1 := by
+  have argumentInProof_397 : Real.log 2 < 1 := by
     have := Real.log_two_lt_d9; linarith
   rw [h1, h2]
   rw [div_le_iff₀ hd, add_mul, div_mul_cancel₀ _ hd.ne']

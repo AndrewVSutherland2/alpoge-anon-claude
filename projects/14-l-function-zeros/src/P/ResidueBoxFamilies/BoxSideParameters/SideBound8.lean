@@ -33,7 +33,7 @@ theorem sideBound_6 : ∀ (C cp ϑ A₁ a : ℝ) (c : ℕ), ∃ sideBound_14 : �
       (o ≤ T ^ (-(6 / 10 : ℝ))) ∧
       (T ^ (1 / 1000 : ℝ) / 10 ≤ U) ∧
       (U ≤ T ^ (1 / 1000 : ℝ) / 2) ∧
-      (C * ε + artinLSeries_36 T ≤ 1) ∧
+      (C * ε + toleranceNine T ≤ 1) ∧
       ((120 : ℝ) ≤ T ^ (1 / 100 : ℝ)) ∧
       (C ^ 2 * (r + 1) ≤ subringMvPolynomial_2 * r) ∧
       (C * Real.sqrt (r + 1) * Real.log T ≤ x) := by
@@ -42,7 +42,7 @@ theorem sideBound_6 : ∀ (C cp ϑ A₁ a : ℝ) (c : ℕ), ∃ sideBound_14 : �
   intro padicIntDistinct algebraMapInProof_149 B
   have e1 : ∀ᶠ T : ℝ in Filter.atTop, (120 : ℝ) ≤ T ^ (1 / 100 : ℝ) :=
     (tendsto_rpow_atTop (by norm_num : (0 : ℝ) < 1 / 100)).eventually_ge_atTop 120
-  have e2 : ∀ᶠ T : ℝ in Filter.atTop, artinLSeries_36 T < 1 / 2 :=
+  have e2 : ∀ᶠ T : ℝ in Filter.atTop, toleranceNine T < 1 / 2 :=
     (tendsto_rpow_neg_atTop (by norm_num : (0 : ℝ) < (1 / 3) ^ 9)).eventually
       (gt_mem_nhds (by norm_num))
   have e3Impl : ∀ᶠ T : ℝ in Filter.atTop, (c : ℝ) * Real.log T ≤ T ^ (1 / 1000 : ℝ) / 20 := by
@@ -186,12 +186,12 @@ theorem sideBound_6 : ∀ (C cp ϑ A₁ a : ℝ) (c : ℕ), ∃ sideBound_14 : �
     have : ⌊Real.log (x ^ (-A₁)) / η⌋ < 1 := Int.floor_lt.mpr (by push_cast; linarith)
     omega
   · rw [hW.hProdIdentity]
-    have hp : (0 : ℝ) < artinLSeries_33 a x ^ 25 := pow_pos (Real.rpow_pos_of_pos hx0 _) 25
+    have hp : (0 : ℝ) < firstScale a x ^ 25 := pow_pos (Real.rpow_pos_of_pos hx0 _) 25
     have := Nat.ceil_pos.mpr hp
     unfold algebraMapNeZero
     omega
-  · rw [hW.hArtinLSeriesIdentity]
-    unfold artinLSeries_33 hasDerivAtGtAeval
+  · rw [hW.eq_firstScale]
+    unfold firstScale hasDerivAtGtAeval
     exact hH.hTotalDegreeLeN.trans (Real.rpow_le_rpow_of_exponent_le hx1 (by linarith [le_max_left a 4]))
   · have h4 : (4 : ℝ) ≤ n := by linarith
     have expInProof_148 : (16 : ℝ) ≤ (n : ℝ) ^ 2 :=

@@ -6,7 +6,7 @@ import P.ClassFieldTheory.ArtinReciprocity.GalKeyEq
 import P.ClassFieldTheory.IdealLSeries.IdealAlgebraMap
 import P.ClassFieldTheory.IdealLSeries.ExistsGal
 
-namespace DeductionImpl.InfinitePlaceIsMaximalTheory
+namespace ClassFieldTheory.InfinitePlaceIsMaximalTheory
 
 open NumberField NumberField.InfinitePlace Complex
 
@@ -82,4 +82,4 @@ theorem submonoidDepIdentity_3 (hr : NumberFieldIsGaloisCondition) (hhk : Number
 
 end
 
-end DeductionImpl.InfinitePlaceIsMaximalTheory
+end ClassFieldTheory.InfinitePlaceIsMaximalTheory

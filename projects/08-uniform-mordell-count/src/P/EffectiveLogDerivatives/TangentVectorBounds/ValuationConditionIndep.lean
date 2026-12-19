@@ -14,7 +14,7 @@ theorem valuationConditionIndep : LiftDualConditionCondition_6 := by
   intro G G' liftInProof_38 hL hR hF g P T B _ u logHeightInProof_8 finrankInProof_22 hB hu hJImpl
   classical
   obtain ⟨hCol_6, hCone_2, -, -, -, -, hCompInProof_10, wittVector_118, -⟩ := hL
-  have hG : ValuationCondition G := liftInProof_38.1
+  have hG : IsGrowthFunction G := liftInProof_38.1
   let E : FieldCharZeroCharZeroQuotData := { K := P.K, τ := Fin P.n, y := P.x ∘ T, indep := logHeightInProof_8.2.1 }
   have hx : ∀ b, AlgOfSize g E.y (P.x b) := logHeightInProof_8.2.2.1
   have hT : Function.Injective T := logHeightInProof_8.2.1.injective.of_comp

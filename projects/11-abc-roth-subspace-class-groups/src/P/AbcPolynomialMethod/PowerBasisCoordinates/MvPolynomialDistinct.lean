@@ -58,7 +58,7 @@ private theorem houseLePow_5 (θ : F) (f : ℤ[X]) {d : ℕ} (hdegImpl : f.natDe
     exact (pow_le_pow_left₀ (house_nonneg _) hθ _).trans (pow_le_pow_right₀ hH (by omega))
 
 private theorem arithmeticLePow_3 {d : ℕ} (hd : 0 < d) {N : ℤ} {H L : ℝ} (hH : 1 ≤ H)
-    (hL : 1 ≤ L) (differentiableOnEqExp : Real.log H ≤ 2 * (d + 1) * L)
+    (hL : 1 ≤ L) (argumentInProof_397 : Real.log H ≤ 2 * (d + 1) * L)
     (hN : |(N : ℝ)| ≤ (d * (d * (H ^ d * 2 ^ d) * H ^ (d - 1))) ^ d) :
     Arithmetic.intLogHeight N ≤ 4 * (d + 1) ^ 3 * L := by
   have hd1Impl : (1 : ℝ) ≤ d := by exact_mod_cast hd
@@ -77,7 +77,7 @@ private theorem arithmeticLePow_3 {d : ℕ} (hd : 0 < d) {N : ℤ} {H L : ℝ} (
   have hl2Impl : Real.log 2 ≤ 1 := by linarith [Real.log_two_lt_d9]
   have hReduceOrderEqRange : 2 * Real.log d + d * Real.log 2 + (2 * d - 1) * Real.log H ≤
       (4 * (d : ℝ) ^ 2 + 5 * d - 2) * L := by
-    nlinarith [mul_le_mul_of_nonneg_left differentiableOnEqExp (by linarith : (0 : ℝ) ≤ 2 * d - 1),
+    nlinarith [mul_le_mul_of_nonneg_left argumentInProof_397 (by linarith : (0 : ℝ) ≤ 2 * d - 1),
       mul_le_mul_of_nonneg_left hl2Impl (by positivity : (0 : ℝ) ≤ d)]
   calc Arithmetic.intLogHeight N ≤ Real.log ((d * (d * (H ^ d * 2 ^ d) * H ^ (d - 1))) ^ d) :=
         Real.log_le_log (by positivity) (max_le (one_le_pow₀ hB) hN)

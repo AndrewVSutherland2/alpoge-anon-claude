@@ -28,7 +28,7 @@ theorem vEqZero_6 {V : Type} [AddCommGroup V] [Module ℚ V] [FiniteDimensional 
   have e' : B x y = -1 := by rw [s, e]
   have p : ∀ u ∈ U, u + B x u • y - B y u • x ∈ U ⊓ (LinearMap.ker (B x) ⊓ LinearMap.ker (B y)) := fun u mu =>
     ⟨sub_mem (add_mem mu (U.smul_mem _ my)) (U.smul_mem _ valuationBound), by simp [s0, e'], by simp [s0, e]⟩
-  obtain ⟨g, existsCastSubmatrix, b, b1Impl, b2Impl, b3Impl⟩ := ih (j + 2) (U ⊓ (LinearMap.ker (B x) ⊓ LinearMap.ker (B y)))
+  obtain ⟨g, argumentInProof_466, b, b1Impl, b2Impl, b3Impl⟩ := ih (j + 2) (U ⊓ (LinearMap.ker (B x) ⊓ LinearMap.ker (B y)))
     (Nat.le_of_lt_succ (lt_of_lt_of_le (finrank_lt_finrank_of_lt (lt_of_le_of_ne inf_le_left fun q => one_ne_zero (e.symm.trans (q.ge valuationBound).2.2))) l))
     (fun v m => by
       have := (span_le (p := comap (LinearMap.id + (B x).smulRight y - (B y).smulRight x) (span ℚ _))).2 (fun u q =>

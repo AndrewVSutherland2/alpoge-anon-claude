@@ -23,10 +23,10 @@ open ArithmeticProofFramework RadialMetricAction IsCompleteCAT0 ResidueGeometry 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {h : SubmoduleMaskElimMaskData L} {c : ExtSpecSubgroupEquivToExtData h.toExt} {p : valuationSubringInProof L}
   (S : LamDenseIsDenseLamData h c p)
 
-theorem matrixBound_136 {u u' : h.W.M.F} (hu : QuantitativeImpl.QuantitativeCondition h u) (hu' : QuantitativeImpl.QuantitativeCondition h u') (ihInProof_2 : L2Filtration.IsOpposite u u')
+theorem matrixBound_136 {u u' : h.W.M.F} (hu : GaloisPrimeEstimates.QuantitativeCondition h u) (hu' : GaloisPrimeEstimates.QuantitativeCondition h u') (ihInProof_2 : L2Filtration.IsOpposite u u')
     (y : h.W.M.F) : conePairing (S.polynomialIdentity u) (S.polynomialIdentity y) ≤ -conePairing u' y := by
-  have hu0 := QuantitativeImpl.QuantitativeCondition.valueEqZero_6 hu
-  have hCoeffEqHu := QuantitativeImpl.QuantitativeCondition.valueEqZero_6 hu'
+  have hu0 := GaloisPrimeEstimates.QuantitativeCondition.valueEqZero_6 hu
+  have hCoeffEqHu := GaloisPrimeEstimates.QuantitativeCondition.valueEqZero_6 hu'
   have hmM : totalRank (h.W.M.Sub Unit) = 1 := S.surjectiveIffValuation.totalRank_eq_one
   have hMultiplicityEqBy : totalRank (S.R.Sub Unit) = 1 := by rw [FiniteMassSubmoduleSystem.matrixEqRange]; exact S.res.hOneIdentity_5
   have hResEqResIdentity : (S.res.resInProof u).firstMoment = 0 := (DepSubalgebraEndDegreeDepData.resIdentity_2 S.res u).1.trans hu0
@@ -102,7 +102,7 @@ theorem matrixBound_136 {u u' : h.W.M.F} (hu : QuantitativeImpl.QuantitativeCond
   show conePairing (S.res.resInProof y) (S.res.resInProof u) ≤ -conePairing y u' + ε
   linarith [s1, s2, s3Impl, h0Impl]
 
-theorem polynomialIdentity_12 {u u' : h.W.M.F} (hu : QuantitativeImpl.QuantitativeCondition h u) (hu' : QuantitativeImpl.QuantitativeCondition h u') (ihInProof_2 : L2Filtration.IsOpposite u u') :
+theorem polynomialIdentity_12 {u u' : h.W.M.F} (hu : GaloisPrimeEstimates.QuantitativeCondition h u) (hu' : GaloisPrimeEstimates.QuantitativeCondition h u') (ihInProof_2 : L2Filtration.IsOpposite u u') :
     L2Filtration.IsOpposite (S.polynomialIdentity u) (S.polynomialIdentity u') := by
   have hvImpl : conePairing (S.res.resInProof u) (S.res.resInProof u') ≤ -conePairing u' u' := matrixBound_136 S hu hu' ihInProof_2 u'
   have hk := (ihInProof_2.sEqStep u').1 ihInProof_2.constSmulConst
@@ -116,7 +116,7 @@ theorem polynomialIdentity_12 {u u' : h.W.M.F} (hu : QuantitativeImpl.Quantitati
   unfold DepSubalgebraEndDegreeDepData.resInProof
   exact ihInProof_2.isometryOfDistEq _ _ _ (L2Filtration.distIdentity_50 _ _ _ e)
 
-theorem resEqMatrix {u u' y : h.W.M.F} (hu : QuantitativeImpl.QuantitativeCondition h u) (hu' : QuantitativeImpl.QuantitativeCondition h u') (ihInProof_2 : L2Filtration.IsOpposite u u')
+theorem resEqMatrix {u u' y : h.W.M.F} (hu : GaloisPrimeEstimates.QuantitativeCondition h u) (hu' : GaloisPrimeEstimates.QuantitativeCondition h u') (ihInProof_2 : L2Filtration.IsOpposite u u')
     (hk : L2Filtration.PairingsCancelOnSteps u u' y) :
     L2Filtration.PairingsCancelOnSteps (S.polynomialIdentity u) (S.polynomialIdentity u') (S.polynomialIdentity y) ∧ conePairing (S.polynomialIdentity y) (S.polynomialIdentity u) = conePairing y u ∧
       S.polynomialIdentity (y ⊞₂ u) = S.polynomialIdentity y ⊞₂ S.polynomialIdentity u := by

@@ -8,7 +8,7 @@ open MvPolynomial SmoothHypersurfaces.EffectiveFormImpl
 theorem uniformPoints_19 (matrixInProof_23 : SmoothHypersurfaces.EffectiveFormImpl.PrimrecFactorialCondition) (wd : SmoothHypersurfaces.EffectiveFormImpl.MvPolynomialTotalDegreeCondition_9) (ch : SmoothHypersurfaces.EffectiveFormImpl.PrimrecNumberFieldCondition) (grw : UniformPoints.ValAlgCondition) : UniformPoints.ComputableLangCondition := by
   obtain ⟨E₀, p0, k, mulIdentity_5, H⟩ := ch
   refine ⟨fun b => E₀ b + 3 ^ 2 ^ k b, ((matrixInProof_23 _ _).2 p0.to_comp ((matrixInProof_23 _ _).2 (Computable.const 3) ((matrixInProof_23 _ _).2 (Computable.const 2) mulIdentity_5).2.2.1).2.2.1).1, ?_⟩
-  rintro b m p c τ u f ⟨p1, pb, cbImpl, submoduleInProof_8, fr, pairIdentity, t0, v, hvImpl, comapIffValuation⟩
+  rintro b m p c τ u f ⟨p1, pb, cbImpl, argumentInProof_510, fr, pairIdentity, t0, v, hvImpl, comapIffValuation⟩
   have b1Impl : 1 ≤ b := le_trans p1 pb
   obtain ⟨q, q1Impl, q2Impl, q3Impl, q4Impl⟩ : ∃ q : Bool ⊕ Fin p ⊕ Fin c × Fin p → ℚ, q (.inl true) = f ∧ q (.inl false) = 1 ∧ (∀ a, q (.inr (.inl a)) = τ a) ∧
       ∀ j i, q (.inr (.inr (j, i))) = u j i := ⟨Sum.elim (_root_.cond · f 1) (Sum.elim τ fun x => u x.1 x.2), rfl, rfl, fun _ => rfl, fun _ _ => rfl⟩
@@ -22,7 +22,7 @@ theorem uniformPoints_19 (matrixInProof_23 : SmoothHypersurfaces.EffectiveFormIm
     · rw [y2, Int.cast_natCast, Rat.den_mul_eq_num, ← y1Impl]
       exact valuationLtOne_9 _
   have traceEqZero : ValConditionCondition (E₀ b) b (fun x => (y x : ℚ)) τ := by
-    refine ⟨c, cbImpl, m, submoduleInProof_8, u, v, fun _ => 1, f, fun P w => fr P (((wd _ P _).2.2 w).1 _ (Nat.le_add_right _ _)), pairIdentity, q1Impl ▸ aLePow _,
+    refine ⟨c, cbImpl, m, argumentInProof_510, u, v, fun _ => 1, f, fun P w => fr P (((wd _ P _).2.2 w).1 _ (Nat.le_add_right _ _)), pairIdentity, q1Impl ▸ aLePow _,
       fun a => ⟨t0 a, q3Impl a ▸ aLePow _⟩, fun j => ⟨one_ne_zero, (hvImpl j).1, q2Impl ▸ aLePow _, fun i => ⟨q4Impl j i ▸ aLePow _, (hvImpl j).2 i⟩⟩,
       fun k => comapIffValuation fun j => .inl (k j), fun k => ?_⟩
     obtain ⟨N, n1, n2Impl, Q, h1, h2⟩ := comapIffValuation k

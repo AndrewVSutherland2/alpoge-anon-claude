@@ -19,7 +19,7 @@ theorem oneLtLog {c r c₀ : ℕ} {X H : ℝ} (l : r ≤ c₀) (xNeZeroIsHomogen
   rw [valuationLePow, valuationLePow, ← mul_assoc, mul_pow (2 * X)]
   exact mul_le_mul_of_nonneg_left (pow_le_pow_right₀ H1 (Nat.pow_le_pow_left (Nat.mul_le_mul_left 2 l) c)) (by positivity)
 
-theorem sMemEval (o : CramerGeneratesSolutionsGlobalData) (fromBlocksIdentity : SmoothHypersurfacesEffectiveForm) {s N n d a b : ℕ} {K : Type} [Field K] [NumberField K] {F : LieSubmoduleSubmoduleCondition_2 s N K} (hF : ArithmeticActionMvPolynomial n d a b F)
+theorem sMemEval (o : CramerGeneratesSolutionsGlobalData) (argumentInProof_473 : SmoothHypersurfacesEffectiveForm) {s N n d a b : ℕ} {K : Type} [Field K] [NumberField K] {F : LieSubmoduleSubmoduleCondition_2 s N K} (hF : ArithmeticActionMvPolynomial n d a b F)
     {r σ q c₁ c₂ cm c₆ M c : ℕ} {matrixInProof_11 : ℕ → ℕ} {Δ : ℝ} (r1 : 1 ≤ r) (hRBound_6 : r ≤ σ) (a2 : 1 ≤ Δ) (hM : 0 < M) (q0 : 0 < q)
     (hG : subalgebraMvPolynomial M fun O => SubgroupConditionComapCondition n d a b O F)
     (hq : ∀ F' : LieSubmoduleSubmoduleCondition_2 s N K, ArithmeticActionMvPolynomial n d a b F' → subalgebraMvPolynomial q fun O => SubgroupConditionComapCondition n d a b O F' → MvPolynomialSubtypeCondition (N - (n + 1)) d O F')
@@ -32,19 +32,19 @@ theorem sMemEval (o : CramerGeneratesSolutionsGlobalData) (fromBlocksIdentity : 
       ValuationSubringValuationCondition_6 (M * t) 1 g ∧ ∀ α, CardNatAbsCondition (valuationLePow (matrixInProof_11 c₀) r (M * Δ * H)) ((aevalInProof g.val F).coeff α))
     (hm : ∀ c ≤ c₂, matrixInProof_11 c ≤ cm) (hc : 2 * c₆ + 2 * cm + 2 * c₂ + q + c₁ + 11 ≤ c) :
     ∃ g : GL (Fin N) K, ∀ α, DerivationMvPolynomialCondition (valuationLePow c r (M * Δ)) ((aevalInProof g.val F).coeff α) := by
-  have submoduleInProof_8 := o.aevalInProof
+  have argumentInProof_510 := o.aevalInProof
   have a1 : (1 : ℝ) ≤ M := by exact_mod_cast hM
   have hX : (1 : ℝ) ≤ M * Δ := one_le_mul_of_one_le_of_one_le a1 a2
-  have l1 : ∀ c (H : ℝ), 1 ≤ H → H ≤ valuationLePow c r H := fun c H h => (fromBlocksIdentity c 0 r r 0 H H r1 h).1
-  have l2Impl : ∀ k : ℕ, (k : ℝ) ≤ valuationLePow k r (M * Δ) := fun k => (fromBlocksIdentity 0 0 r r k _ 1 r1 hX).2.1
-  have expLeNorm : ∀ {c c' : ℕ} {H H' : ℝ}, 1 ≤ H → c ≤ c' → H ≤ H' → valuationLePow c r H ≤ valuationLePow c' r H' := fun h l l' => (fromBlocksIdentity _ _ r r 0 _ _ r1 h).2.2.1 l le_rfl l'
+  have l1 : ∀ c (H : ℝ), 1 ≤ H → H ≤ valuationLePow c r H := fun c H h => (argumentInProof_473 c 0 r r 0 H H r1 h).1
+  have l2Impl : ∀ k : ℕ, (k : ℝ) ≤ valuationLePow k r (M * Δ) := fun k => (argumentInProof_473 0 0 r r k _ 1 r1 hX).2.1
+  have expLeNorm : ∀ {c c' : ℕ} {H H' : ℝ}, 1 ≤ H → c ≤ c' → H ≤ H' → valuationLePow c r H ≤ valuationLePow c' r H' := fun h l l' => (argumentInProof_473 _ _ r r 0 _ _ r1 h).2.2.1 l le_rfl l'
   have B1Impl : ∀ c, 1 ≤ valuationLePow c r (M * Δ) := fun c => hX.trans (l1 c _ hX)
   have matrixIdentity_5 : ∀ {c c' : ℕ} {x y : ℝ}, 0 ≤ y → x ≤ valuationLePow c r (M * Δ) → y ≤ valuationLePow c' r (M * Δ) → x * y ≤ valuationLePow (c + c' + 1) r (M * Δ) := fun y0Impl h h' =>
-    (mul_le_mul h h' y0Impl (zero_le_one.trans (B1Impl _))).trans (fromBlocksIdentity _ _ r r 0 _ 1 r1 hX).2.2.2.1
+    (mul_le_mul h h' y0Impl (zero_le_one.trans (B1Impl _))).trans (argumentInProof_473 _ _ r r 0 _ 1 r1 hX).2.2.2.1
   have cp : ∀ {c c' c'' : ℕ} {x : ℝ}, 1 ≤ x → x ≤ valuationLePow c' r (M * Δ) → c ≤ c'' → valuationLePow c r x ≤ valuationLePow (c'' * (1 + 1) + c' + 1) r (M * Δ) := fun x1 h l =>
-    (expLeNorm x1 l h).trans ((fromBlocksIdentity _ _ r r 1 _ 1 r1 hX).2.2.2.2.2.2.1 (one_mul r).ge).1
-  have finrankEqSubmodule : ∀ (c k : ℕ), valuationLePow c r (M * Δ) ^ k ≤ valuationLePow (c + k) r (M * Δ) := fun c k => (fromBlocksIdentity c 0 r r k _ 1 r1 hX).2.2.2.2.1
-  obtain ⟨m, ⟨g, t, t0, t1, integrableGt, sz⟩, aevalEqZero⟩ := WellFounded.has_min wellFounded_lt {m : ℕ | ∃ (g : GL (Fin N) K) (t : ℕ), 0 < t ∧
+    (expLeNorm x1 l h).trans ((argumentInProof_473 _ _ r r 1 _ 1 r1 hX).2.2.2.2.2.2.1 (one_mul r).ge).1
+  have finrankEqSubmodule : ∀ (c k : ℕ), valuationLePow c r (M * Δ) ^ k ≤ valuationLePow (c + k) r (M * Δ) := fun c k => (argumentInProof_473 c 0 r r k _ 1 r1 hX).2.2.2.2.1
+  obtain ⟨m, ⟨g, t, t0, t1, integrableGt, sz⟩, argumentInProof_447⟩ := WellFounded.has_min wellFounded_lt {m : ℕ | ∃ (g : GL (Fin N) K) (t : ℕ), 0 < t ∧
       (t : ℝ) ≤ valuationLePow c₁ r Δ ∧ ValuationSubringValuationCondition_6 (M * t) 1 g ∧ ∀ α, CardNatAbsCondition (m + 1 : ℕ) ((aevalInProof g.val F).coeff α)} (by
     obtain ⟨m, h⟩ := SzWellFoundedTheory.all (aevalInProof (1 : GL (Fin N) K).val F)
     refine ⟨m, 1, 1, one_pos, Nat.cast_one.trans_le (a2.trans (l1 _ _ a2)), fun O _ i j => ?_, h⟩
@@ -76,7 +76,7 @@ theorem sMemEval (o : CramerGeneratesSolutionsGlobalData) (fromBlocksIdentity : 
   obtain ⟨g', t', u0, u1, hIntegrableEqIntegrableGt, sz'⟩ := h1 c₀ hValueNeZero_32 (valuationLePow e r (M * Δ) * H) (one_le_mul_of_one_le_of_one_le (B1Impl e) H1)
     ⟨L, inferInstance, inferInstance, inferInstance, Matrix.GeneralLinearGroup.map (algebraMap K L) g * g₁, hL, fun α => by
       have := hS α
-      rw [((submoduleInProof_8 s N K F).2.2.2.2.2.1 L _).1, (submoduleInProof_8 s N L _).2.1] at this
+      rw [((argumentInProof_510 s N K F).2.2.2.2.2.1 L _).1, (argumentInProof_510 s N L _).2.1] at this
       exact SzWellFoundedTheory.mono this (mul_le_mul_of_nonneg_right hMap_6 H0)⟩
   have hXLeY : 1 ≤ M * Δ * valuationLePow e r (M * Δ) := one_le_mul_of_one_le_of_one_le hX (B1Impl e)
   have primrecGtUnpair : 1 ≤ H ^ (2 * c₀) ^ matrixInProof_11 c₀ := one_le_pow₀ H1
@@ -87,13 +87,13 @@ theorem sMemEval (o : CramerGeneratesSolutionsGlobalData) (fromBlocksIdentity : 
       (cp hXLeY (matrixIdentity_5 (zero_le_one.trans (B1Impl e)) (l1 0 _ hX) le_rfl) (hm _ analyticAtInProof)) (zero_le_one.trans primrecGtUnpair))
   rw [mul_comm 2, pow_mul] at logInProof_5
   generalize H ^ (2 * c₀) ^ matrixInProof_11 c₀ = u at logInProof_5 primrecGtUnpair uniformPointsIffValuationSubring
-  have le : (m : ℝ) ≤ valuationLePow z r (M * Δ) * u := (Nat.le_floor_iff (mul_nonneg (zero_le_one.trans (B1Impl z)) (zero_le_one.trans primrecGtUnpair))).1 (not_lt.1 (aevalEqZero _
+  have le : (m : ℝ) ≤ valuationLePow z r (M * Δ) * u := (Nat.le_floor_iff (mul_nonneg (zero_le_one.trans (B1Impl z)) (zero_le_one.trans primrecGtUnpair))).1 (not_lt.1 (argumentInProof_447 _
     ⟨g', t', u0, u1, hIntegrableEqIntegrableGt, fun α => SzWellFoundedTheory.mono (sz' α) (uniformPointsIffValuationSubring.trans (by rw [Nat.cast_succ]; exact (Nat.lt_floor_add_one _).le))⟩))
   have fin : ((m + 1 : ℕ) : ℝ) ≤ valuationLePow (2 + z + 1 + 2) r (M * Δ) := logInProof_5.ge.trans ((pow_le_pow_left₀ (zero_le_one.trans primrecGtUnpair)
     ((sNeMass primrecGtUnpair (B1Impl z) (logInProof_5.trans (Nat.cast_succ m)) le).trans (matrixIdentity_5 (zero_le_one.trans (B1Impl z)) (l2Impl 2) le_rfl)) 2).trans (finrankEqSubmodule _ 2))
-  obtain ⟨w, finsuppStrictBound, -, hT⟩ := h6Impl _ hF' _ (B1Impl _) fun α => SzWellFoundedTheory.mono (sz α) fin
-  have w1Impl : (w : K) ≠ 0 := Nat.cast_ne_zero.2 finsuppStrictBound.ne'
-  rw [← ((submoduleInProof_8 s N K _).2.2.2.1 d hF.valueEqZero_17).2.1] at hT
+  obtain ⟨w, argumentInProof_399, -, hT⟩ := h6Impl _ hF' _ (B1Impl _) fun α => SzWellFoundedTheory.mono (sz α) fin
+  have w1Impl : (w : K) ≠ 0 := Nat.cast_ne_zero.2 argumentInProof_399.ne'
+  rw [← ((argumentInProof_510 s N K _).2.2.2.1 d hF.valueEqZero_17).2.1] at hT
   exact ⟨⟨(w : K) • g.val, (w : K)⁻¹ • (g⁻¹).val, by
     rw [Matrix.smul_mul, Matrix.mul_smul, smul_smul, mul_inv_cancel₀ w1Impl, one_smul, Units.mul_inv], by
     rw [Matrix.smul_mul, Matrix.mul_smul, smul_smul, inv_mul_cancel₀ w1Impl, one_smul, Units.inv_mul]⟩, fun α => NsmulGeneralLinearGroupTheory.mono (hT α)

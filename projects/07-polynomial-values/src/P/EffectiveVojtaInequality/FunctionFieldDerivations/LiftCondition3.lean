@@ -15,17 +15,17 @@ open Fintype (card)
 
 namespace LiftCondition_61
 
-theorem aBound_26 {G : ℕ → ℕ} (hG : ValuationCondition G) {a b : ℕ} (h : a ≤ 4 * b + 4) : a ≤ G b := by
+theorem aBound_26 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {a b : ℕ} (h : a ≤ 4 * b + 4) : a ≤ G b := by
   have h2 : (b + 2) ^ 2 ≤ (b + 2) ^ (b + 2) := Nat.pow_le_pow_right (by omega) (by omega)
   have := hG.2 b
   nlinarith
 
-theorem mulBoundInProof_380 {G : ℕ → ℕ} (hG : ValuationCondition G) {a c b : ℕ} (ha : a ≤ b) (hc : c ≤ b) : a * c ≤ G b := by
+theorem mulBoundInProof_380 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {a c b : ℕ} (ha : a ≤ b) (hc : c ≤ b) : a * c ≤ G b := by
   have h2 : (b + 2) ^ 2 ≤ (b + 2) ^ (b + 2) := Nat.pow_le_pow_right (by omega) (by omega)
   have := hG.2 b
   nlinarith [Nat.mul_le_mul ha hc]
 
-theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : ValuationCondition G) {i j : ℕ} (h : i ≤ j) (b : ℕ) : G^[i] b ≤ G^[j] b := by
+theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j : ℕ} (h : i ≤ j) (b : ℕ) : G^[i] b ≤ G^[j] b := by
   obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le h
   clear h
   rw [add_comm, Function.iterate_add_apply]
@@ -35,11 +35,11 @@ theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : ValuationCondition G) {i j : �
     rw [Function.iterate_succ_apply']
     exact ih.trans (aBound_26 hG (by omega))
 
-theorem powBoundInProof_278 {G : ℕ → ℕ} (hG : ValuationCondition G) {a k b : ℕ} (h : a ≤ 4 * G^[k] b + 4) : a ≤ G^[k + 1] b := by
+theorem powBoundInProof_278 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {a k b : ℕ} (h : a ≤ 4 * G^[k] b + 4) : a ≤ G^[k + 1] b := by
   rw [Function.iterate_succ_apply']
   exact aBound_26 hG h
 
-theorem mulLePow_36 {G : ℕ → ℕ} (hG : ValuationCondition G) {a c k b : ℕ} (ha : a ≤ G^[k] b) (hc : c ≤ G^[k] b) :
+theorem mulLePow_36 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {a c k b : ℕ} (ha : a ≤ G^[k] b) (hc : c ≤ G^[k] b) :
     a * c ≤ G^[k + 1] b := by
   rw [Function.iterate_succ_apply']
   exact mulBoundInProof_380 hG ha hc
@@ -152,7 +152,7 @@ theorem algOfSizeAeval_3 (bGt : SizeCalculus.ModelCondition G) (E : FieldCharZer
     (hw : ∀ l, AlgOfSize k E.y (w l)) {P : MvPolynomial ι ℤ} (hP : Bounded k P) : AlgOfSize (G k) E.y (aeval w P) :=
   (bGt.2.1 E k ι).1 w _ hw ⟨P, 1, hP, boundedDegreeMvPolynomial_2 k, by simp, by simp⟩
 
-theorem algOfSizeGt_3 (hG : ValuationCondition G) (bGt : SizeCalculus.ModelCondition G) (deriv : DerivationSizedCondition G) {g : ℕ} {X : FieldCharZeroCharZeroContractionData} {τ γ ι : Type}
+theorem algOfSizeGt_3 (hG : IsGrowthFunction G) (bGt : SizeCalculus.ModelCondition G) (deriv : DerivationSizedCondition G) {g : ℕ} {X : FieldCharZeroCharZeroContractionData} {τ γ ι : Type}
     [Fintype τ] [Fintype γ] [Fintype ι] {y : τ → X.K} {c : γ → X.K} {w : ι → X.K} (hS : SizedImpl g X y c w)
     (hs : 0 < X.s) (u : Fin X.s → X.K) (hu : ∀ i, AlgOfSize g y (u i)) :
     AlgOfSize (G^[4] g) y (matrixDet_2 X.D u) := by
@@ -196,7 +196,7 @@ theorem liftCondition_11 : LiftCondition_61 := by
   have lv : ∀ i j, i ≤ j → G^[i] g ≤ G^[j] g := fun i j h => powBoundInProof_6 hG h g
   have up : ∀ {i j : ℕ} {x : X.K}, i ≤ j → AlgOfSize (G^[i] g) y x → AlgOfSize (G^[j] g) y x :=
     fun h hx => algOfSize (lv _ _ h) hx
-  have cardLeMinpoly : ∀ {j : ℕ} {x : X.K}, AlgOfSize g y x → AlgOfSize (G^[j] g) y x :=
+  have argumentInProof_453 : ∀ {j : ℕ} {x : X.K}, AlgOfSize g y x → AlgOfSize (G^[j] g) y x :=
     fun hx => algOfSize (lv 0 _ (Nat.zero_le _)) hx
   have hsg : X.s ≤ g := by have := hS.card_le; omega
   have hCardLeG_3 : card γ ≤ g := by have := hS.card_le; omega
@@ -228,9 +228,9 @@ theorem liftCondition_11 : LiftCondition_61 := by
         rw [derivationEqAeval]
         refine algOfSizeAeval_3 bGt E _ (fun l => ?_) hQ
         rcases l with j | (_ | i)
-        · exact cardLeMinpoly (j := 2) (hS.size.1 j)
-        · exact cardLeMinpoly (j := 2) (hSupportMembership_2 _ _)
-        · exact cardLeMinpoly (j := 2) (hSupportMembership_2 _ _)
+        · exact argumentInProof_453 (j := 2) (hS.size.1 j)
+        · exact argumentInProof_453 (j := 2) (hSupportMembership_2 _ _)
+        · exact argumentInProof_453 (j := 2) (hSupportMembership_2 _ _)
       have hd : ∀ i, Bounded (G^[2] g) (pderiv i P) := fun i =>
         boundedDegree (powBoundInProof_278 hG (k := 1) (b := g) (by simp only [Function.iterate_one]; omega))
           (boundedDegreeMvPolynomial_5 hPb i)
@@ -253,8 +253,8 @@ theorem liftCondition_11 : LiftCondition_61 := by
       (boundedDegree ?_ (boundedDegreeMemRange_2 _ _ _ (boundedDegreePolynomial_3 hsizeInProof_2)))
     · rcases o with _ | j | i
       · exact hMulEqMatrix_10
-      · exact cardLeMinpoly (j := 2) (hS.size.1 j)
-      · exact cardLeMinpoly (j := 2) (hS.size.2.2 i)
+      · exact argumentInProof_453 (j := 2) (hS.size.1 j)
+      · exact argumentInProof_453 (j := 2) (hS.size.2.2 i)
     · have := hsizeInProof_2.1
       exact powBoundInProof_278 hG (k := 1) (b := g) (by simp only [Function.iterate_one]; omega)
   let EsImpl : Finset X.K := (Finset.univ.image fun p : B' × Fin X.s => η p.1 p.2) ∪
@@ -265,7 +265,7 @@ theorem liftCondition_11 : LiftCondition_61 := by
     simp only [EsImpl, Finset.mem_union, Finset.mem_image, Finset.mem_univ, true_and, Finset.mem_insert,
       Finset.mem_singleton] at hx
     rcases hx with (((⟨p, rfl⟩ | ⟨β, rfl⟩) | ⟨β, rfl⟩) | ⟨β, rfl⟩) | rfl | rfl | rfl
-    · exact ⟨(hη p.1).2.1 p.2, cardLeMinpoly (hSupportMembership_2 _ _)⟩
+    · exact ⟨(hη p.1).2.1 p.2, argumentInProof_453 (hSupportMembership_2 _ _)⟩
     · exact ⟨(hη β).1, hlj β⟩
     · exact ⟨hZeroLtOneDistinct_2 β, up (by norm_num) (hcasesInProof_4 β)⟩
     · exact ⟨hcasesInProof_2 β, up (by norm_num) (hcasesInProof_5 β)⟩
@@ -388,8 +388,8 @@ theorem liftCondition_11 : LiftCondition_61 := by
     rw [derivationEqAeval]
     refine algOfSizeAeval_3 bGt E _ (fun l => ?_) integerInProof_32
     rcases l with j | i
-    · exact cardLeMinpoly (j := 7) (hS.size.1 j)
-    · exact cardLeMinpoly (j := 7) (hS.size.2.2 i)
+    · exact argumentInProof_453 (j := 7) (hS.size.1 j)
+    · exact argumentInProof_453 (j := 7) (hS.size.2.2 i)
   have hAlgOfSizeEqBGt : AlgOfSize (G^[9] g) y (derivationInProof_2 c X.T dl)⁻¹ := (bGt.1 E _ _ _ hAlgOfSizeEqBy_10 hAlgOfSizeEqBy_10).2.2.2.1
   have hbig : G^[9] g ≤ G' g := (lv 9 99 (by norm_num)).trans (hL.2 g)
   have hFs : ∀ x ∈ F, AlgOfSize (G' g) y x := by

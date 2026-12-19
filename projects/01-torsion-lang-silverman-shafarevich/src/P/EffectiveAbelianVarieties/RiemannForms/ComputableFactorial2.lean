@@ -1,4 +1,4 @@
-import P.EffectiveAbelianVarieties.RiemannForms.IsForm
+import P.EffectiveAbelianVarieties.RiemannForms.IsNormalizedPeriodMatrix
 import P.EffectiveAbelianVarieties.RiemannForms.ComputableMatrixCondition
 import P.EffectiveAbelianVarieties.ComputableUniformBounds.FlatMapComputableGt
 import P.EffectiveAbelianVarieties.RiemannForms.DegGood
@@ -26,14 +26,14 @@ theorem finrankIdentity_147 {n b M : ℕ} (hM : M ≠ 0) (h8Impl : 8 ∣ M) (hn 
     IntermediateFieldAlgebraicClosure_2 n fun {g} Λ => ∀ (W : Matrix (Fin g) (Fin g) ℂ) (T : (Fin g → ℂ) ≃ₗ[ℂ] (Fin g → ℂ)),
       ThetaCharacteristics.K.subringMvPolynomial W → (∀ z, z ∈ addSubgroupInProof_3 W ↔ T z ∈ Λ) → ∃ (L : snocLast) (_ : NumberField L) (z : MatrixRootIntermediateFieldData g M L), z.Ω = W ∧
         finrank ℚ L ≤ factorialInProof_4 b ∧
-          Real.log |(discr L : ℝ)| ≤ (towerConstImpl (factorialInProof_4 b) * (n * n.factorial + n + 1) : ℕ) := by
-  rintro K _ A σ U t u hK hA good x W T hW weierstrassPIdentity
+          Real.log |(discr L : ℝ)| ≤ (discrBoundConst (factorialInProof_4 b) * (n * n.factorial + n + 1) : ℕ) := by
+  rintro K _ A σ U t u hK hA good x W T hW argumentInProof_523
   obtain ⟨S, out, size⟩ := unionEqNumberField K n
   obtain ⟨e, ε, _, _, X, ρ, k, rfl, -, q⟩ := inlInrDet (A := comapIffValuation A) (g := GaloisIsCommMonObjOfIsProperOfTheory.dim A) (u := u)
     (N := LinearMap.toMatrix' T.toLinearMap) rfl ⟨x.1, x.2, x.3, x.4⟩ hW
     (by rw [LinearMap.det_toMatrix']; exact T.isUnit_det'.ne_zero) one_ne_zero
-    (fun z o => ((weierstrassPIdentity z).2 (by rwa [LinearMap.toMatrix'_mulVec] at o)).imp fun _ => Eq.symm)
-    fun a => by rw [one_smul, LinearMap.toMatrix'_mulVec]; exact (weierstrassPIdentity _).1 ⟨a, rfl⟩
+    (fun z o => ((argumentInProof_523 z).2 (by rwa [LinearMap.toMatrix'_mulVec] at o)).imp fun _ => Eq.symm)
+    fun a => by rw [one_smul, LinearMap.toMatrix'_mulVec]; exact (argumentInProof_523 _).1 ⟨a, rfl⟩
   obtain ⟨L, _, y, e, deg, metricStrictBound⟩ := liftNumberField (hK.1.trans hn) (hA.trans hn) hM hb h8Impl
     (fun w hw γ i => i.elim fun E _ => good w E (out w hw E) γ i) (k.detNeAlgebraMap one_ne_zero q) (by omega) one_ne_zero
     (by omega) fun _ => k.natDegreeEqQ one_ne_zero q
@@ -47,10 +47,10 @@ theorem computableFactorial_28 (h : ComputableMatrixCondition_8) : ComputableMat
   obtain ⟨Ω, factor, k⟩ := h (n + M) K A σ U t u ⟨hK.1.trans le_self_add, hK.2.trans le_self_add⟩
     (hA.trans le_self_add) (fun w E c => good w E (by omega)) x
   obtain ⟨Λ, p, T, hT⟩ := k _ (finrankIdentity_147 (b := H (n + M) + (n + M)) hM h8Impl le_self_add (by omega))
-  refine ⟨Ω, factor, fun W ⟨hW, N, hN, weierstrassPIdentity⟩ => ?_⟩
+  refine ⟨Ω, factor, fun W ⟨hW, N, hN, argumentInProof_523⟩ => ?_⟩
   obtain ⟨L, _, z, e, deg, metricStrictBound⟩ := p W ((N.toLinearEquiv' (N.invertibleOfIsUnitDet hN.isUnit)).trans T.symm)
     hW fun z => by
-      rw [weierstrassPIdentity, ← iffAddSubgroupMatrix, ← hT, LinearEquiv.trans_apply, T.apply_symm_apply]
+      rw [argumentInProof_523, ← iffAddSubgroupMatrix, ← hT, LinearEquiv.trans_apply, T.apply_symm_apply]
       rfl
   exact ⟨L, inferInstance, z, e, (deg.trans (Nat.le_add_right _ _)).trans (Nat.le_mul_of_pos_right _ (Nat.succ_pos _)),
     metricStrictBound.trans (Nat.cast_le.2 (Nat.mul_le_mul_right _ (Nat.le_add_left _ _)))⟩

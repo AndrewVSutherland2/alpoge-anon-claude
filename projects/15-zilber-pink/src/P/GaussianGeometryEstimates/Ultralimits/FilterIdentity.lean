@@ -27,7 +27,7 @@ theorem matrixInProof_149 {w₁ w₂ v₁ v₂ : S.TorCondition} (h : S.CondSucc
     S.CondSuccCondition (fun p => w₁ p ⊞₂ v₁ p) fun p => w₂ p ⊞₂ v₂ p :=
   tendstoGtDist_6 (IsLittleO.add h h') (.of_forall fun _ => distBound _ _ _ _)
 
-theorem rootFilterPrimesGt {Z : Unit → submoduleProjectiveVarieties} {E E'} (h : R.FilterPrimesPrimesCondition Z E) (h' : R.FilterPrimesPrimesCondition Z E') (a) :
+theorem rootFilterPrimesGt {Z : Unit → IntVariableSeq} {E E'} (h : R.FilterPrimesPrimesCondition Z E) (h' : R.FilterPrimesPrimesCondition Z E') (a) :
     S.CondSuccCondition (fun p => S.ζ p (E p) a) fun p => S.ζ p (E' p) a := by
   have lim := ((tendstoGtFilterPrimes h h').sqrt.const_mul (4 * ∑ j, (a ((), j) : ℝ)))
   rw [Real.sqrt_zero, mul_zero] at lim
@@ -73,10 +73,10 @@ theorem filterPrimesLeLam (hE : ∀ᶠ p in R.filterPrimes, IsUniformLocal fun �
 
 theorem filterIdentity_2 {y : ℕ → S.A.M.F} (adm : S.IntegralIdentityLogCondition y) (hE : ∀ᶠ p in R.filterPrimes,
     IsUniformLocal fun ω α => E p α ω) {a}
-    (isOpenMemTarget : S.CondSuccCondition (fun p => S.A.reduceFiltration p.2 (y p.1)) fun p => S.ζ p (E p) a) : ∃ x : S.X,
+    (argumentInProof_479 : S.CondSuccCondition (fun p => S.A.reduceFiltration p.2 (y p.1)) fun p => S.ζ p (E p) a) : ∃ x : S.X,
         S.InlCondition y x.1 := by
   obtain ⟨c, hc⟩ := filterPrimesLeLam (S := S) hE a
-  have close (ε : ℝ) (hε : 0 < ε) := primeLtOne (hc.and ((isLittleO_iff.1 isOpenMemTarget hε).and
+  have close (ε : ℝ) (hε : 0 < ε) := primeLtOne (hc.and ((isLittleO_iff.1 argumentInProof_479 hε).and
     ((lamStrictBound (S := S)).and (S.lamInProof_3.and hE))))
   obtain ⟨x, rep⟩ := adm.idealBound_2 ⟨c + 1, (close 1 one_pos).mono fun i ⟨P, hn, hd, _⟩ => by
     rw [← ArithmeticGaussianGeometry.resIdentity_3 P, add_mul, one_mul]

@@ -3,7 +3,7 @@ import P.PureShimuraVarieties.SymplecticEmbeddings.ResidueIdentity
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl.W
+namespace PureShimura.MatrixLieAlgebras.W
 open Matrix Module PureShimura.L
 open Lie (Sub)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
@@ -143,7 +143,7 @@ theorem lieAlgebraIsKilling_3 {τ : MatrixMvPolynomialCondition n K →ₗ[K] Ma
     (q _ ⟨⟨a, p⟩, rfl⟩ _ ⟨⟨b, r⟩, rfl⟩)) x.2) (by rintro _ ⟨x, rfl⟩ a; exact u _ x.2 fun y p => a _ ⟨⟨y, p⟩, rfl⟩)
 
 include hs in
-theorem mvPolynomialIffHyperfilter (matrixInProof_6 : CharZeroIsAlgClosedCondition_34) {J} (hJImpl : J ∈ pts L) (hQ : ∀ q : ℚ, (q : K) ∈ O) {t : K} (ht : t ∉ O) {c₀ : ℕ} {U : subringInProof_5 n K}
+theorem mvPolynomialIffHyperfilter (matrixInProof_6 : CharZeroIsAlgClosedCondition_34) {J} (hJImpl : J ∈ periodPoints L) (hQ : ∀ q : ℚ, (q : K) ∈ O) {t : K} (ht : t ∉ O) {c₀ : ℕ} {U : subringInProof_5 n K}
     (d : Loc L ι c₀ O 1 U) (o : SingleLieSubalgebraCases O (fun γ : d.Γ => γ.1.2.1) (d.ρ '' U)) : submonoidInProof_5 L O 1 U := by
   obtain ⟨Z, 𝔢, 𝔰, e, ρ, Γ, ⟨⟨vIdentity_4, kUImpl, codRestrictDual, le⟩, ⟨matrixInProof_81, subalgebraMatrixOfReal⟩, it, fx⟩, ⟨he, subIdentity_4, 𝔱, tendstoGtCoeff, existsSubalgebraIsAlgebraic, mapMulMulNeZeroEq⟩, ⟨_, subInProof_14⟩, ⟨inj, rep⟩, grp⟩ := d
   dsimp only at o
@@ -162,7 +162,7 @@ theorem mvPolynomialIffHyperfilter (matrixInProof_6 : CharZeroIsAlgClosedConditi
     (fun y _ a => vEqZero_19 hJImpl fun z _ => (traceIdentityTraceMulCommEq z y).trans (a z ((hs.comp_left z).imp fun _ e => ⟨trivial, e⟩))) x trivial
     fun a _ p => traceIdentity (L := L) x a ▸ tr h (a1 p)
   have a3 : ∀ s ∈ 𝔱 ⊔ Z, ∀ c, Zd c (ad L K s) → subalgebraInProof O s := fun s m c z => a2 ((traceLeCard he subIdentity_4 (mapMulMulNeZeroEq s m)).1 c z)
-  have or : ∀ u ∈ U, ∀ a ∈ 𝔢, u ⬝ᵥ isKillingDistinct L K *ᵥ a = 0 := fun u p a q => (traceIdentityTraceMulCommEq u a).trans (vIdentity_4.perfectFieldResidueField (Q := valuationLtOne_3 L u)
+  have or : ∀ u ∈ U, ∀ a ∈ 𝔢, u ⬝ᵥ killingMatrix L K *ᵥ a = 0 := fun u p a q => (traceIdentityTraceMulCommEq u a).trans (vIdentity_4.perfectFieldResidueField (Q := valuationLtOne_3 L u)
     (fun a p' b _ => (vecMulTransposeDotProductMulVecEq a b u).trans (by rw [show ad L K a *ᵥ u = 0 from subalgebraMatrixOfReal a p' u p]; simp)) q :)
   obtain ⟨π, p1, p2⟩ : ∃ π : End K (MatrixMvPolynomialCondition n K), (∀ a ∈ 𝔢, π a = 0) ∧ ∀ u ∈ U, π u = u := by
     obtain ⟨C, l, c⟩ := (Submodule.disjoint_def.2 fun x p q => kUImpl.2 x q fun y r => subalgebraMatrixOfReal x p _ (kUImpl.1 x q y r)).exists_isCompl
@@ -316,4 +316,4 @@ theorem mvPolynomialIffHyperfilter (matrixInProof_6 : CharZeroIsAlgClosedConditi
   rw [← sub_add_cancel a (π a), mulVec_add, dotProduct_add, or x p _ (p3Impl a q).2.1, zero_add]
   exact h _ (p3Impl a q).1 ((p3Impl a q).2.2.1 r)
 
-end PureShimura.BinaryPolynomialImpl.W
+end PureShimura.MatrixLieAlgebras.W

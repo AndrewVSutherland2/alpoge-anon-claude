@@ -14,7 +14,7 @@ variable {A : ArithmeticGaussianGeometry} {σ : Type} [Fintype σ] [DecidableEq 
 
 structure SubmoduleTranslationSubgroupEquiv (Z : σ → submoduleInProof_63) (α γ : σ) (y : A.M.F) (ρ k : ℕ) (N : Fin k → ℤ) (H : ℕ)
     (π' : ℝ) where
-  translation : Fin k → subgroupEquiv
+  translation : Fin k → mixedRenamingGroup
   hTranslationEqOne : ∀ v, N v = 0 → translation v = 1
   curToF : ∀ v, ExplicitBoundsCondition (submoduleInProof_91 (translation v) Z) (submoduleInProof_131 Z α γ 1 (N v)) π'
   dataExtIff : ArithmeticGaussianGeometry.SupportMonomialDataMatrixDegData A k
@@ -60,7 +60,7 @@ def SubmoduleInjectiveCondition_2 : Prop :=
 theorem keySubgroupEquiv_2 : SubmoduleInjectiveCondition_2 := by
   intro A σ _ _ Z z α γ y ρ k H N π hC hαγ hinj hle _ hfin hint
   classical
-  have key : ∀ v, ∃ g : subgroupEquiv, (N v = 0 → g = 1) ∧
+  have key : ∀ v, ∃ g : mixedRenamingGroup, (N v = 0 → g = 1) ∧
       ExplicitBoundsCondition (submoduleInProof_91 g Z) (submoduleInProof_131 Z α γ 1 (N v)) (2 * π + 2 * H * Real.exp (z γ - z
           α)) := by
     intro v

@@ -133,12 +133,12 @@ private lemma swapIdentity_21 {a b : Fin d} (hab : (b : ℕ) = a + 1) {φ : MulA
       φ (matrixNeNatAbs (l.filter (· ∈ Q))) = matrixNeNatAbs (l.filter (· ∈ Q)) := fun l hl Q =>
     nilConsEq_9 φ _ fun x hx => hφ.2.2.2 x (hl x (List.mem_of_mem_filter hx)).1
       (hl x (List.mem_of_mem_filter hx)).2
-  have statement_eq_proof_type : ∀ l : List (Fin d), (∀ x ∈ l, x ≠ a ∧ x ≠ b) →
+  have argumentInProof_159 : ∀ l : List (Fin d), (∀ x ∈ l, x ≠ a ∧ x ≠ b) →
       l.filter (· ∈ P.map (swap a b).toEmbedding) = l.filter (· ∈ P) := fun l hl =>
     List.filter_congr fun x hx => by
       simp [swap_apply_of_ne_of_ne (hl x hx).1 (hl x hx).2]
   rw [filterIdentity_42 e, filterIdentity_42 e, map_mul, map_mul, map_mul, fix l₁ hValueNeZero_3,
-    fix l₂ hValueNeZero_6, statement_eq_proof_type l₁ hValueNeZero_3, statement_eq_proof_type l₂ hValueNeZero_6]
+    fix l₂ hValueNeZero_6, argumentInProof_159 l₁ hValueNeZero_3, argumentInProof_159 l₂ hValueNeZero_6]
   simp only [swapIff_2, swap_apply_left, swap_apply_right]
   by_cases ha : a ∈ P <;> by_cases hb : b ∈ P
   · simp [ha, hb, hφ.2.1, hφ.2.2.1, mul_assoc, genEqX_2]

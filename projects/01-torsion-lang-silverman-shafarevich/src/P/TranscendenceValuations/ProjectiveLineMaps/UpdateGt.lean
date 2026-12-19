@@ -13,7 +13,7 @@ open scoped Classical
 namespace EvalDistinctExpSymCondition
 
 theorem cNeArithmeticAction {K : Type} [Field K] {de : ℕ} (f : ProjectiveLineEndomorphism K de) (x : Option K) (n : ℕ) :
-    ∃ c : K, c ≠ 0 ∧ f.arithmeticActionImpl^[n] (homogeneousCoords x) = c • homogeneousCoords ((evalDistinct f)^[n] x) := by
+    ∃ c : K, c ≠ 0 ∧ f.evalVec^[n] (homogeneousCoords x) = c • homogeneousCoords ((evalDistinct f)^[n] x) := by
   obtain ⟨-, -, -, -, -, -, -, ne, smImpl⟩ := M.mvPolynomialModel K de f
   induction n with
   | zero => exact ⟨1, one_ne_zero, (one_smul _ _).symm⟩
@@ -89,10 +89,10 @@ def updateGt_6 {K : Type} [Field K] (W : WeierstrassCurve K) [W.IsElliptic] : Pr
       · linear_combination h₂
       · ring
 
-theorem updateGtEqPow {K : Type} [Field K] (W : WeierstrassCurve K) [W.IsElliptic] (x z : K) : (updateGt_6 W).arithmeticActionImpl ![x, z] =
+theorem updateGtEqPow {K : Type} [Field K] (W : WeierstrassCurve K) [W.IsElliptic] (x z : K) : (updateGt_6 W).evalVec ![x, z] =
     ![x ^ 4 - W.b₄ * x ^ 2 * z ^ 2 - 2 * W.b₆ * x * z ^ 3 - W.b₈ * z ^ 4,
       4 * x ^ 3 * z + W.b₂ * x ^ 2 * z ^ 2 + 2 * W.b₄ * x * z ^ 3 + W.b₆ * z ^ 4] := by
-  rw [ProjectiveLineEndomorphism.arithmeticActionImpl, updateGt_6]
+  rw [ProjectiveLineEndomorphism.evalVec, updateGt_6]
   simp only [M.mvPolynomialEqSum_3]
   congr 1
   · simp [Fin.sum_univ_five]; ring

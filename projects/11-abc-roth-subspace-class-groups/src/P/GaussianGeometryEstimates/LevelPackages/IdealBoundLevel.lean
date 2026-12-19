@@ -106,7 +106,7 @@ theorem bLeLogFinrank (h : K.AddBoundPowBoundLevelLamLevelData) (hs : DepCardDep
   have t3Impl : K.logFinrank_3 40 * K.J ≤ K.logFinrank_3 40 * (K.levelLam * K.J) := by
     nlinarith [mul_le_mul_of_nonneg_left hlam (mul_nonneg (h.logFinrankPos 40).le hJImpl.le)]
   have univPiFinset := mul_le_mul_of_nonneg_right (h.logFinrankBound (show 9 < 49 by norm_num)) hP
-  have ltOfLeOfNeSubAddCancel := mul_le_mul_of_nonneg_right (h.logFinrankBound (show 9 < 40 by norm_num)) hP
+  have argumentInProof_482 := mul_le_mul_of_nonneg_right (h.logFinrankBound (show 9 < 40 by norm_num)) hP
   have powBoundInProof_10 := mul_le_mul_of_nonneg_right (h.logFinrankBound (show 8 < 9 by norm_num)) hP
   refine ⟨c, ?_, ?_, ?_⟩
   · have : (⌊b⌋ : ℝ) + 1 ≤ c := by exact_mod_cast hc1

@@ -286,10 +286,10 @@ theorem formHeightHlead : ArithmeticConditionCondition_91 := by
           (qExpansion p ⇑(efImpl (a ᵥ* (red γ).1)) + qExpansion p ⇑(efImpl (b ᵥ* (red γ).1)))) +
         (-(lam * intermediateFieldSubmatrix)) • PowerSeries.map (Int.castRingHom ℂ) (PowerSeries.X ^ (p * r) * ZmultiplesCarrier) := by
     intro γ
-    obtain ⟨hPolynomialEqZero_2, hGLeMul_2⟩ := hBasisKaehlerEqBy γ
+    obtain ⟨argumentInProof_417, hGLeMul_2⟩ := hBasisKaehlerEqBy γ
     obtain ⟨hPa, realInProof_31⟩ := hQExpansionEqPowerSeries_3 γ
     obtain ⟨hQa, hQq⟩ := hExpEqLogLeIffLeExp_2 γ
-    have hpowImpl := analyticAtEqQExpansion p _ hPolynomialEqZero_2 (12 * p - 1)
+    have hpowImpl := analyticAtEqQExpansion p _ argumentInProof_417 (12 * p - 1)
     rw [show 12 * p - 1 + 1 = 12 * p by omega] at hpowImpl
     have hEa := analyticAtCuspFunction (hper (a ᵥ* (red γ).1)) (hper (b ᵥ* (red γ).1))
     have hpreimageSub := analyticAtCuspFunction_2 hPa hEa

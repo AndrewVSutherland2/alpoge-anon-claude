@@ -82,7 +82,7 @@ theorem heightNonnegPowBound : CorollariesCurvesCondition_11 := by
   have hitImpl := inlConditionLog hD hH0 hf (inlCondition_18 hinv hP hD hdegImpl hH) m
   have hle := powBoundInProof_761 g
   refine inlCondition hitImpl (Nat.mul_le_mul_right _ hle) ?_
-  have differentiableOnEqExp : 0 ≤ Real.log ((m : ℝ) + 1) :=
+  have argumentInProof_397 : 0 ≤ Real.log ((m : ℝ) + 1) :=
     Real.log_nonneg (by linarith [(m.cast_nonneg : (0 : ℝ) ≤ m)])
   have hle' : (corollariesCurves_10 g (arithmeticVariants_2 g) : ℝ) ≤ (corollariesCurves_2^[4] (g + 1) : ℕ) := by
     exact_mod_cast hle

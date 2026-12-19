@@ -39,7 +39,7 @@ theorem hcardHBdef : CardFilterCondition_2 := by
     rw [hBdefImpl, Nat.le_div_iff_mul_le hJ0Impl]
     nlinarith
   have hB0 : 0 < B := lt_of_lt_of_le hJ0Impl hJB
-  have hBLeSubmoduleSystem : B * J ≤ t := Nat.div_mul_le_self t J
+  have argumentInProof_276 : B * J ≤ t := Nat.div_mul_le_self t J
   set S' := S.filter (fun i => i ≤ B * J) with vecMulVecInProof_3
   have hlt : S.card < S'.card + J := cardLtFilter hJ0Impl S hS
   have hmaps : ∀ i ∈ S', (i - 1) / J ∈ Finset.range B := by
@@ -71,7 +71,7 @@ theorem hcardHBdef : CardFilterCondition_2 := by
     have hbasisInr : (0 : ℝ) < B := by exact_mod_cast hB0
     rw [le_div_iff₀ hbasisInr]
     have hLtDivMulAdd : (J : ℝ) ≤ B := by exact_mod_cast hJB
-    have hMulIdentity_463 : (B : ℝ) * J ≤ t := by exact_mod_cast hBLeSubmoduleSystem
+    have hMulIdentity_463 : (B : ℝ) * J ≤ t := by exact_mod_cast argumentInProof_276
     have hCardIdentity_131 : (S.card : ℝ) < S'.card + J := by exact_mod_cast hlt
     have hexpImpl : ((J : ℝ) / 7 - 1) * B = (B * J) / 7 - B := by ring
     rw [hexpImpl]

@@ -150,7 +150,7 @@ theorem rMemSubmoduleDep_2 {n : ℕ} (y : Fin n → IhCases r) (N : Fin n → �
 
 end Algebra
 
-section NumberFieldLogHeightCondition
+section Auxiliary
 
 theorem submoduleLePow_10 {s l m e : ℕ} (he : 2 ≤ e) (hl : 5 * s + 2 ≤ l) :
     (((e - 1) * submoduleInProof_77 s l m : ℕ) : ℝ) ≤
@@ -192,7 +192,7 @@ theorem powBoundInProof_218 {q r s l m κ : ℕ} (hq : 1 ≤ q) (hr : 2 ≤ r) :
 
 def hcoeffHnorm (q r m : ℕ) : ℝ := (m + 1) * q + q + ((r : ℝ) ^ 2 + 1) * r ^ 2 + 1 + m * q
 
-end NumberFieldLogHeightCondition
+end Auxiliary
 
 end PrimeCharPCondition_37
 

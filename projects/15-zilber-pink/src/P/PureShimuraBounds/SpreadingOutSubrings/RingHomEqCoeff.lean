@@ -42,7 +42,7 @@ theorem mvPolynomialAlgebraMap_8 (h : modelInProof_2 m R) {f : T.R} (p : submodu
   rfl
 theorem matrixIdentity_256 (h : modelInProof_2 m R) (i : m.κ) : submoduleAddSubmonoid m R (m.z i) := ⟨X i, matrixMvPolynomial_2 (starIdentity h.1) i, (aeval_X _ _).symm⟩
 variable {D : Dt} {K : GaloisActionOnPoints.HasDerivAtCondition D} {μ : IdealMembershipIsOpenIsCompactData K} {n N : ℕ} (c : IntegralLieConnections.LstSubgroupCondition μ n) {y : MatrixMvPolynomialCondition D.n ℝ}
-theorem ofApplyEqRange (w w' : Fin N → List (Fin n)) (b b' : Fin N → Fin n) (i j) : ((of fun i => c.row (w i) (b i)) * (isKillingDistinct D.L μ.M)⁻¹ *
+theorem ofApplyEqRange (w w' : Fin N → List (Fin n)) (b b' : Fin N → Fin n) (i j) : ((of fun i => c.row (w i) (b i)) * (killingMatrix D.L μ.M)⁻¹ *
     (of fun i => c.row (w' i) (b' i))ᵀ) i j = cardEqT c (w i) (b i) (w' j) (b' j) := by
   rw [Matrix.mul_assoc]; rfl
 theorem ringHomEqCoeff_2 (hy : y ∈ D.X) {S : FlipCondition N μ.M} {S'} (h : SubringMatrixCondition_7 μ y S S') (Q : MvPolynomial (Fin N) ℤ) (e) :

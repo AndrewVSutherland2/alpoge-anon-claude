@@ -15,7 +15,7 @@ noncomputable section
 namespace ArtinLSeries.ProjectiveLineCones.FloorAddNatCastDivEqMulOneDivTheory
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction ArithmeticProofFramework.BinaryForms
 
-variable {p : ℕ} [Fact p.Prime] {M : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} {N : MatrixZModCondition M}
+variable {p : ℕ} [Fact p.Prime] {M : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} {N : OppositeFiltrationPair M}
 
 theorem subfieldPos {y : M.F} {A : ℝ} (htop : ∀ a, a < -A → y.step a = ⊤)
     (hbot : ∀ a, A < a → y.step a = ⊥) {D₀ : ℕ} {c : ℝ} (hfp : ∀ D, D₀ ≤ D → N.TorCondition p D c y) :

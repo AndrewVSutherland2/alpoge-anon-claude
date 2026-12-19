@@ -1,6 +1,6 @@
 module
 
-public import P.ArtinLFunctions.ArtinLSeriesFactorization.ArtinLSeriesCondition
+public import P.ArtinLFunctions.ArtinLSeriesFactorization.TrivialCharIndicator
 public import P.ArtinLFunctions.ArtinLSeriesFactorization.ToFunIdentity
 public import P.ArtinLFunctions.ArtinLSeriesFactorization.ExpEqDedekindZeta2
 public import P.ArtinLFunctions.ArtinLSeriesFactorization.NormLeC
@@ -8,7 +8,7 @@ public import P.ArtinLFunctions.ArtinLSeriesFactorization.ExpEqDedekindZeta
 
 @[expose] public section
 
-namespace ArtinLSeries.FiniteDimensionalSubalgebraCondition.DedekindZetaResiduePosDedekindZetaTheory
+namespace ArtinLSeries.FiniteDimensionalSubalgebraCondition.CharacterTriviality
 
 open NumberField IsDedekindDomain Filter Topology
 
@@ -49,7 +49,7 @@ variable [IsGalois F M]
 theorem asIdealNeBotMem (ψ : Gal(M/F) →* ℂˣ) (c : NumberFieldToFunIdealModulusData F) (hc : IdealIsMaximalCondition_2 ψ c) (hP : c.CharZeroSchemeCondition)
     (v : HeightOneSpectrum (𝓞 F)) (hvImpl : IsCoprime v.asIdeal c.modulus) (j : ℕ) (hj : 1 ≤ j) :
     ∀ x ∈ idealGal (L := M) v j, ψ x.2 = 1 := by
-  have hloc := GalIsDedekindDomainTheory.toFunIdentity_2 ψ c hc v j hj
+  have hloc := LogEulerProduct.toFunIdentity_2 ψ c hc v j hj
   rw [hP v.asIdeal v.ne_bot hvImpl, one_pow] at hloc
   simp only [idealGalNcard] at hloc
   have hn : (idealGal (L := M) v j).ncard ≠ 0 := by
@@ -119,7 +119,7 @@ theorem idealLePow_3 (v : HeightOneSpectrum (𝓞 F)) (j : ℕ) {s : ℂ} (hs : 
     _ = (1 / 2 : ℝ) ^ j := by rw [Real.rpow_natCast, one_div, inv_pow]
 
 theorem ptsLeEval (ψ : Gal(M/F) →* ℂˣ) (c : NumberFieldToFunIdealModulusData F) (hc : IdealIsMaximalCondition_2 ψ c)
-    (hP : c.CharZeroSchemeCondition) : ∃ C : ℝ, ∀ s : ℂ, 1 < s.re → ‖artinLSeries_6 (polynomialMvPolynomial_2 ψ.ker) s‖ ≤ C := by
+    (hP : c.CharZeroSchemeCondition) : ∃ C : ℝ, ∀ s : ℂ, 1 < s.re → ‖logArtinLSeries (polynomialMvPolynomial_2 ψ.ker) s‖ ≤ C := by
   classical
   obtain ⟨S, hS⟩ : ∃ S : Finset (HeightOneSpectrum (𝓞 F)),
       S = (heightOneSpectrumIsCoprime c).toFinset := ⟨_, rfl⟩
@@ -163,15 +163,15 @@ theorem ptsLeEval (ψ : Gal(M/F) →* ℂˣ) (c : NumberFieldToFunIdealModulusDa
       rw [if_neg hvImpl, zero_mul]
   have hsn : Summable fun vj => ‖idealAbsNorm_4 (polynomialMvPolynomial_2 ψ.ker) s vj‖ :=
     Summable.of_nonneg_of_le (fun _ => norm_nonneg _) hle hb
-  calc ‖artinLSeries_6 (polynomialMvPolynomial_2 ψ.ker) s‖ = ‖∑' vj, idealAbsNorm_4 (polynomialMvPolynomial_2 ψ.ker) s vj‖ := rfl
+  calc ‖logArtinLSeries (polynomialMvPolynomial_2 ψ.ker) s‖ = ‖∑' vj, idealAbsNorm_4 (polynomialMvPolynomial_2 ψ.ker) s vj‖ := rfl
     _ ≤ ∑' vj, ‖idealAbsNorm_4 (polynomialMvPolynomial_2 ψ.ker) s vj‖ := norm_tsum_le_tsum_norm hsn
     _ ≤ _ := hsn.tsum_le_tsum hle hb
 
 open scoped Classical in
 theorem galEqIndex (H : Subgroup Gal(M/F)) {s : ℂ} (hs : 1 < s.re) :
-    artinLSeries_6 (fun g : Gal(M/F) => if g ∈ H then (H.index : ℂ) else 0) s =
-      (H.index : ℂ) * artinLSeries_6 (fun _ : Gal(M/F) => (1 : ℂ)) s + artinLSeries_6 (polynomialMvPolynomial_2 H) s := by
-  have h := GalIsDedekindDomainTheory.sumIdentity_65 (K := F) (L := M) (Finset.univ : Finset (Fin 2))
+    logArtinLSeries (fun g : Gal(M/F) => if g ∈ H then (H.index : ℂ) else 0) s =
+      (H.index : ℂ) * logArtinLSeries (fun _ : Gal(M/F) => (1 : ℂ)) s + logArtinLSeries (polynomialMvPolynomial_2 H) s := by
+  have h := LogEulerProduct.sumIdentity_65 (K := F) (L := M) (Finset.univ : Finset (Fin 2))
     ![(H.index : ℂ), 1] ![fun _ => (1 : ℂ), polynomialMvPolynomial_2 H] hs
   simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
     one_mul, mul_one] at h
@@ -236,7 +236,7 @@ theorem nLeOne (K K' : Type) [Field K] [NumberField K] [Field K'] [NumberField K
   have hpos : 0 < B * (r / 2) ^ n := by positivity
   linarith
 
-end ArtinLSeries.FiniteDimensionalSubalgebraCondition.DedekindZetaResiduePosDedekindZetaTheory
+end ArtinLSeries.FiniteDimensionalSubalgebraCondition.CharacterTriviality
 
 namespace ArtinLSeries.FiniteDimensionalSubalgebraCondition
 
@@ -245,18 +245,18 @@ open NumberField
 theorem oneIdentity_88 {F M : Type} [Field F] [NumberField F] [Field M] [NumberField M]
     [Algebra F M] [IsGalois F M] (ψ : Gal(M/F) →* ℂˣ) (c : NumberFieldToFunIdealModulusData F) (hc : IdealIsMaximalCondition_2 ψ c)
     (hP : c.CharZeroSchemeCondition) : ψ = 1 := by
-  obtain ⟨C, hC⟩ := DedekindZetaResiduePosDedekindZetaTheory.ptsLeEval ψ c hc hP
+  obtain ⟨C, hC⟩ := CharacterTriviality.ptsLeEval ψ c hc hP
   have hidx : ψ.ker.index ≤ 1 := by
-    refine DedekindZetaResiduePosDedekindZetaTheory.nLeOne F (IntermediateField.fixedField ψ.ker) ψ.ker.index
+    refine CharacterTriviality.nLeOne F (IntermediateField.fixedField ψ.ker) ψ.ker.index
       (Real.exp_pos (-C)) fun s hs1 _ => ?_
     have hs : 1 < (s : ℂ).re := by simpa using hs1
-    have hexpImpl : Real.exp (-C) ≤ ‖Complex.exp (artinLSeries_6 (DedekindZetaResiduePosDedekindZetaTheory.polynomialMvPolynomial_2 ψ.ker) s)‖ := by
+    have hexpImpl : Real.exp (-C) ≤ ‖Complex.exp (logArtinLSeries (CharacterTriviality.polynomialMvPolynomial_2 ψ.ker) s)‖ := by
       rw [Complex.norm_exp]
       have h1 := hC s hs
-      have h2 := abs_le.mp (Complex.abs_re_le_norm (artinLSeries_6 (DedekindZetaResiduePosDedekindZetaTheory.polynomialMvPolynomial_2 ψ.ker) s))
+      have h2 := abs_le.mp (Complex.abs_re_le_norm (logArtinLSeries (CharacterTriviality.polynomialMvPolynomial_2 ψ.ker) s))
       exact Real.exp_le_exp.mpr (by linarith [h2.1])
-    rw [← NormalAutEquivQuotientRestrictTheory.expEqDedekindZeta_3 ψ.ker hs, DedekindZetaResiduePosDedekindZetaTheory.galEqIndex ψ.ker hs,
-      Complex.exp_add, Complex.exp_nat_mul, GalIsDedekindDomainTheory.expEqDedekindZeta (L := M) hs, norm_mul, norm_pow,
+    rw [← NormalAutEquivQuotientRestrictTheory.expEqDedekindZeta_3 ψ.ker hs, CharacterTriviality.galEqIndex ψ.ker hs,
+      Complex.exp_add, Complex.exp_nat_mul, LogEulerProduct.expEqDedekindZeta (L := M) hs, norm_mul, norm_pow,
       mul_comm]
     exact mul_le_mul_of_nonneg_left hexpImpl (by positivity)
   have htop : ψ.ker = ⊤ := Subgroup.index_eq_one.mp

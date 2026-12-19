@@ -222,11 +222,11 @@ theorem Q : ∀ T : Finset F, 0 ∉ T → T.Nonempty →
       · rw [Finset.mem_singleton.mp hz]; exact ha
     · simp [hC, hba]
   have colIdentityMemValuationSubring := sub _ s1 ⟨a, by simp⟩
-  have BinaryPolynomialImpl := sub _ s2 ⟨b, by simp⟩
+  have argumentInProof_136 := sub _ s2 ⟨b, by simp⟩
   have subIff := sub _ s3Impl ⟨a, by simp⟩
   have e := readCondition_13 (K := K) (L := L) (Ω := Ω) hAuxBnd powBoundInProof_14 mulIdentityNatAbs_2
   rw [← hT] at e
-  exact P.logBound_15 (memUnionLeft (memUnionLeft (hAuxBnd.mul powBoundInProof_14))) (((colIdentityMemValuationSubring.add BinaryPolynomialImpl).add subIff).congr
+  exact P.logBound_15 (memUnionLeft (memUnionLeft (hAuxBnd.mul powBoundInProof_14))) (((colIdentityMemValuationSubring.add argumentInProof_136).add subIff).congr
     fun V hV => (e V hV).symm)
 
 end Closed

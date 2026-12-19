@@ -349,9 +349,9 @@ lemma supportMatrix_3 {D K : ℕ} (hr : 0 < r) (hD : ∀ i, (ρ i).totalDegree �
     have hK1 : (D + 1) ^ K ≤ K * (D + 1) ^ K := Nat.le_mul_of_pos_left _ (by omega)
     exact hc.trans (hK1.trans ((Nat.le_add_right _ _).trans (Nat.lt_two_pow_self).le))
 
-lemma supportMatrixRelativeInequalityAt (x : Fin s ⊕ Fin r → ℚ) (V : Matrix (Fin s) (Fin s ⊕ Fin r) ℚ) (hx : ∀ l, x l ≠ 0)
+lemma supportMatrixEtalePointTangentFrames (x : Fin s ⊕ Fin r → ℚ) (V : Matrix (Fin s) (Fin s ⊕ Fin r) ℚ) (hx : ∀ l, x l ≠ 0)
     (hzeroImpl : ∀ i, aeval x (ρ i) = 0) (hjacImpl : aeval x (matrixDependent ρ) ≠ 0) (htan : EqnCondition ρ x V) :
-    (supportMatrix ρ).RelativeInequalityAt x V V where
+    (supportMatrix ρ).EtalePointTangentFrames x V V where
   ne_zero := hx
   zero i := by rw [derivationEqAeval_8]; exact hzeroImpl i
   hAevalNeZero := by rw [aevalIdentity_407]; exact hjacImpl
@@ -465,7 +465,7 @@ theorem hgateTotalDegree : ArithmeticRelativeFormCondition_3 := by
         rw [matrixEqCastRingHom]
         exact (mvPolynomialLeTotalDegree _ _).trans (hD i))
       (by rw [hl]; exact powBoundInProof_137 K k L hKStrictBound) hl.symm.le le_rfl (hg ▸ supportMatrix_3 ρ hr hD hK)
-      (supportMatrixRelativeInequalityAt ρ x V hx (fun i => (hρ i).2) hjacImpl htan) (supportMatrix_4 ρ x V htan g)
+      (supportMatrixEtalePointTangentFrames ρ x V hx (fun i => (hρ i).2) hjacImpl htan) (supportMatrix_4 ρ x V htan g)
       (by rw [← hE]; exact hJcImpl) hsum hSphereMembership
     rw [← hE] at h
     exact h

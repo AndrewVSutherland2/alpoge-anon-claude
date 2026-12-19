@@ -21,7 +21,7 @@ theorem TrdegOverCondition.evalIffFilter (boundedDegreePolynomial : SubringBaseC
   obtain ⟨C, h⟩ := mvPolynomialEqAdjoin W d
   refine B.model.ne y m (funext fun i => norm_eq_zero.1 (pow_eq_zero_iff d.1.ne' |>.1 (le_antisymm ?_ (by positivity))))
   simpa [z, W.1.ne'] using h y m i
-theorem existsDvdRflFull (lv : F.CanonicalHeightsImpl) (boundedDegreePolynomial : SubringBaseCondition) (it : mvPolynomialInProof_2.MvPolynomialTopCondition) (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition) {Γ Y} (L : MatrixZModCondition D Γ Y)
+theorem existsDvdRflFull (lv : F.MemCongruenceSubgroupIff) (boundedDegreePolynomial : SubringBaseCondition) (it : mvPolynomialInProof_2.MvPolynomialTopCondition) (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition) {Γ Y} (L : MatrixZModCondition D Γ Y)
     (h : ∀ i, mvPowerSeries_2 D Γ 1 k (a · i) ∧ mvPowerSeries_2 D Γ 1 k (b · i)) (d : TrdegOverCondition D k b) (e : ∀ y ∈ D.X, ∀ i j, a y i * b y j = a y j * b y i) :
     ∃ t : ℂ, ∀ y ∈ D.X, a y = t • b y := by
   simp only [arithmeticActionIff] at h
@@ -63,6 +63,6 @@ theorem existsDvdRflFull (lv : F.CanonicalHeightsImpl) (boundedDegreePolynomial 
     (Polynomial.finite_setOfPred_isRoot (m.map (eval 0)).ne_zero).isDiscrete ((ho D).2.1 _ H).1 (fun x v => ?_) u
       (mem_connectedComponentIn D.mem)))⟩
   simpa using p 0 x v
-theorem submoduleMemSubring (lv : F.CanonicalHeightsImpl) (boundedDegreePolynomial : SubringBaseCondition) (it : mvPolynomialInProof_2.MvPolynomialTopCondition) (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition) : ValCondition_29 := fun _ _ _ _ _ _ _ => existsDvdRflFull lv boundedDegreePolynomial it ho
+theorem submoduleMemSubring (lv : F.MemCongruenceSubgroupIff) (boundedDegreePolynomial : SubringBaseCondition) (it : mvPolynomialInProof_2.MvPolynomialTopCondition) (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition) : ValCondition_29 := fun _ _ _ _ _ _ _ => existsDvdRflFull lv boundedDegreePolynomial it ho
 
 end PureShimuraBounds.CanonicalModels.MaxSizeSynthInstanceTheory

@@ -55,7 +55,7 @@ theorem detIdentity_2 (gb : SubringGenCondition) (fb : IdealAlgebraMapCondition)
     f ∈ detLog (eval₂Hom (algebraMap F k) x) (gen G) ∨ g ∈ detLog (eval₂Hom (algebraMap F k) x) (gen G) := by
   obtain ⟨e1, e2, -⟩ := (gb N F _ G).2.2.2 k (algebraMap F k)
   obtain ⟨P, p, hP⟩ := lp N c k (toAffinePoint (algebraMap F k) G) κ x (fun j => (eval_map _ _ _).trans (h j)) (by rw [e2, eval_map]; exact n)
-  have totalDegreeIffEval : ∀ f, map (algebraMap F k) f ∈ P → f ∈ detLog (eval₂Hom (algebraMap F k) x) (gen G) := fun f m => by
+  have argumentInProof_518 : ∀ f, map (algebraMap F k) f ∈ P → f ∈ detLog (eval₂Hom (algebraMap F k) x) (gen G) := fun f m => by
     obtain ⟨u, u0, m⟩ := (hP _).1 m
     obtain ⟨π, hπ⟩ := T2Impl.evalNeZero_7 (K := F) x u u0
     obtain ⟨v, a, b⟩ := (fb N F k (gen G)).2.2 Unit Unit (fun _ _ => f) (fun _ => u) π fun _ => by
@@ -64,7 +64,7 @@ theorem detIdentity_2 (gb : SubringGenCondition) (fb : IdealAlgebraMapCondition)
     rw [Fintype.sum_unique, mul_comm] at this
     exact ⟨v default, hπ _ (a _), this⟩
   obtain ⟨u, u0, m⟩ := m
-  refine (p.mem_or_mem ((hP _).2 ⟨map (algebraMap F k) u, by rw [eval_map]; exact u0, ?_⟩)).imp (totalDegreeIffEval f) (totalDegreeIffEval g)
+  refine (p.mem_or_mem ((hP _).2 ⟨map (algebraMap F k) u, by rw [eval_map]; exact u0, ?_⟩)).imp (argumentInProof_518 f) (argumentInProof_518 g)
   rw [← map_mul, ← map_mul, e1]
   exact Ideal.mem_map_of_mem _ m
 

@@ -3,7 +3,7 @@ public import P.SerreUniformityBounds.TorsionPointValuations.BaseChangeAlgebraMa
 public import P.SerreUniformityBounds.TorsionPointValuations.AbsoluteValueHfdef
 public import P.SerreUniformityBounds.TorsionPointValuations.ValuationValuation
 public import P.SerreUniformityBounds.TorsionPointValuations.MapZeroExpNeZero
-public import P.SerreUniformityBounds.TorsionPointValuations.LiftCondition
+public import P.SerreUniformityBounds.TorsionPointValuations.ShiftedX
 public import P.SerreUniformityBounds.TorsionPointValuations.ToAlgebraToAffine
 public import P.SerreUniformityBounds.TorsionPointValuations.Corollaries
 public import P.SerreUniformityBounds.TorsionPointValuations.MemIcoSmulSmul

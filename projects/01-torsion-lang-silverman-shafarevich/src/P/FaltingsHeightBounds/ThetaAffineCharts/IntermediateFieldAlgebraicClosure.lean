@@ -69,11 +69,11 @@ public theorem intermediateFieldAlgebraicClosure_4 : IntermediateFieldAlgebraicC
   have hai : IsIntegral K a := (IsIntegral.of_finite K α).map (IsScalarTower.toAlgHom K SubgroupZModCondition _)
   set f := minpoly K a
   have hfα : minpoly K α = f := IntermediateField.minpoly_eq α
-  have rEqZero : f ≠ 0 := minpoly.ne_zero hai
+  have argumentInProof_438 : f ≠ 0 := minpoly.ne_zero hai
   have hsep : f.Separable := (minpoly.irreducible hai).separable
   have hsplit : (f.map (algebraMap K (AlgebraicClosure ℚ))).Splits := IsAlgClosed.splits _
   set E := adjoin K (f.rootSet (AlgebraicClosure ℚ))
-  have haE : a ∈ f.rootSet (AlgebraicClosure ℚ) := mem_rootSet.2 ⟨rEqZero, minpoly.aeval K a⟩
+  have haE : a ∈ f.rootSet (AlgebraicClosure ℚ) := mem_rootSet.2 ⟨argumentInProof_438, minpoly.aeval K a⟩
   have hAlgebraicClosure_7 : SubgroupZModCondition = K⟮a⟯ := by
     have h := congrArg (IntermediateField.map SubgroupZModCondition.val) hα
     rwa [adjoin_map, Set.image_singleton, ← AlgHom.fieldRange_eq_map, fieldRange_val, eq_comm] at h
@@ -106,7 +106,7 @@ public theorem intermediateFieldAlgebraicClosure_4 : IntermediateFieldAlgebraicC
     refine adjoinMembership_20 σ hσ (fun r hr => subset_adjoin _ _ ?_) x hx
     let hKEquiv : AlgebraicClosure ℚ →ₐ[K] AlgebraicClosure ℚ :=
       { (σ : AlgebraicClosure ℚ →+* AlgebraicClosure ℚ) with commutes' := fun x => hσ x }
-    refine mem_rootSet.2 ⟨rEqZero, ?_⟩
+    refine mem_rootSet.2 ⟨argumentInProof_438, ?_⟩
     have h := Polynomial.aeval_algHom_apply hKEquiv r f
     rw [(mem_rootSet.1 hr).2, map_zero] at h
     exact h

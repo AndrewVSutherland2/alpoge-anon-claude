@@ -96,9 +96,9 @@ theorem algebraMapPowerSeries {K : Type} [Field K]
   set D := PowerSeries.derivative (R := O) with denInProof_12
   simp only [pderiv_map, evalEqAlgebraMap_6] at evalAlgebraMapInProof_5 evalPderiv_4 ht
   obtain ⟨j, hj⟩ := hY π hπ
-  obtain ⟨analyticAtInProof, hAlgebraMapNeZero⟩ := evalPderiv_4
+  obtain ⟨analyticAtInProof, argumentInProof_405⟩ := evalPderiv_4
   have hfin : ∃ k, ∃ l, ¬ π ^ (k + 1) ∣ aeval Y (pderiv l G) := by
-    obtain ⟨n, hn⟩ := FiniteMultiplicity.of_not_isUnit hπ.not_isUnit hAlgebraMapNeZero
+    obtain ⟨n, hn⟩ := FiniteMultiplicity.of_not_isUnit hπ.not_isUnit argumentInProof_405
     exact ⟨n, analyticAtInProof, hn⟩
   obtain ⟨e, he, l1, hl1Impl⟩ := powDivisibility_65 π (fun l => aeval Y (pderiv l G)) hfin
   set w : Fin 3 → PowerSeries O := fun k => Y j * D (Y k) - D (Y j) * Y k with hw
@@ -113,13 +113,13 @@ theorem algebraMapPowerSeries {K : Type} [Field K]
       by_contra hle
       push Not at hle
       exact hk1Impl ((pow_dvd_pow π hle).trans (hμ k1Impl))
-    choose finsuppStrictBound hw0 using hμ
-    have hMatrixIdentity_3 : ¬ π ∣ finsuppStrictBound mvPolynomialInProof := by
+    choose argumentInProof_399 hw0 using hμ
+    have hMatrixIdentity_3 : ¬ π ∣ argumentInProof_399 mvPolynomialInProof := by
       intro h
       apply hk0Impl
       rw [hw0 mvPolynomialInProof, pow_succ]
       exact mul_dvd_mul_left _ h
-    have hH : ∀ l, π ∣ ∑ k, aeval Y (pderiv k (pderiv l G)) * finsuppStrictBound k := by
+    have hH : ∀ l, π ∣ ∑ k, aeval Y (pderiv k (pderiv l G)) * argumentInProof_399 k := by
       intro l
       obtain ⟨h, hh⟩ := he l
       have hD : D (aeval Y (pderiv l G)) = ∑ k, aeval Y (pderiv k (pderiv l G)) * D (Y k) :=
@@ -141,10 +141,10 @@ theorem algebraMapPowerSeries {K : Type} [Field K]
         simp only [nsmul_eq_mul]
         ring
       have h2 : ∑ k, aeval Y (pderiv k (pderiv l G)) * w k =
-          π ^ μ * ∑ k, aeval Y (pderiv k (pderiv l G)) * finsuppStrictBound k := by
+          π ^ μ * ∑ k, aeval Y (pderiv k (pderiv l G)) * argumentInProof_399 k := by
         simp only [hw0, Fin.sum_univ_three]
         ring
-      have h3 : π ^ μ * π ∣ π ^ μ * ∑ k, aeval Y (pderiv k (pderiv l G)) * finsuppStrictBound k := by
+      have h3 : π ^ μ * π ∣ π ^ μ * ∑ k, aeval Y (pderiv k (pderiv l G)) * argumentInProof_399 k := by
         rw [← pow_succ, ← h2, h1]
         exact dvd_mul_of_dvd_left (pow_dvd_pow π hSingleEqFinsupp) _
       exact (mul_dvd_mul_iff_left (pow_ne_zero _ hπ.ne_zero)).mp h3
@@ -166,12 +166,12 @@ theorem algebraMapPowerSeries {K : Type} [Field K]
       intro P
       rw [aeval_def, eval₂_map, hring, aeval_def, eval₂_comp_left]
     have he1 : 1 ≤ e := by omega
-    have hy := isLocalRingResidue_6 L (ψ ∘ Y) (ψ ∘ finsuppStrictBound) j ?_ ?_ ?_ ?_ ?_
+    have hy := isLocalRingResidue_6 L (ψ ∘ Y) (ψ ∘ argumentInProof_399) j ?_ ?_ ?_ ?_ ?_
     · exact hMatrixIdentity_3 ((hψ _).mp (congrFun hy mvPolynomialInProof))
     · exact fun h => hj ((hψ _).mp h)
     · have hwjImpl : w j = 0 := by simp only [hw]; ring
       rw [hw0 j] at hwjImpl
-      have : finsuppStrictBound j = 0 := (mul_eq_zero.mp hwjImpl).resolve_left (pow_ne_zero _ hπ.ne_zero)
+      have : argumentInProof_399 j = 0 := (mul_eq_zero.mp hwjImpl).resolve_left (pow_ne_zero _ hπ.ne_zero)
       simp [this]
     · rw [hcomp, evalAlgebraMapInProof_5, map_zero]
     · funext l

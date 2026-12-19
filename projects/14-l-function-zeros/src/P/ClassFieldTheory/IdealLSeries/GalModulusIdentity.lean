@@ -1,7 +1,7 @@
 import Mathlib
 import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.KummerIndexBounds.NumberFieldCondition
-import P.ClassFieldTheory.IdealLSeries.DifferentiableDedekindZetaCondition
+import P.ClassFieldTheory.IdealLSeries.LSeriesDividesDedekindZeta
 import P.ClassFieldTheory.IdealLSeries.IdealAbsNorm2
 import P.ClassFieldTheory.IdealLSeries.DifferentiableNeValuationIdentity
 import P.ClassFieldTheory.IdealLSeries.MulEqExp
@@ -13,7 +13,7 @@ import P.ClassFieldTheory.IdealLSeries.DedekindZetaExpIdentity
 import P.ClassFieldTheory.ArtinReciprocity.OneLeCardIdeal
 import P.ClassFieldTheory.IdealLSeries.LSeriesLeFinrank
 
-namespace DeductionImpl.InfinitePlaceIsMaximalTheory
+namespace ClassFieldTheory.InfinitePlaceIsMaximalTheory
 
 open NumberField NumberField.InfinitePlace Complex
 
@@ -28,10 +28,10 @@ private lemma logBound_662 (x : ℂ) (n : ℕ) :
   have h2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
   rcases Nat.lt_or_ge n 2 with hn | hn
   · interval_cases n <;> simp <;> positivity
-  · have differentiableOnEqExp : Real.log 2 ≤ Real.log n := Real.log_le_log (by norm_num) (by exact_mod_cast hn)
-    rw [norm_div, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (h2.trans_le differentiableOnEqExp),
+  · have argumentInProof_397 : Real.log 2 ≤ Real.log n := Real.log_le_log (by norm_num) (by exact_mod_cast hn)
+    rw [norm_div, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (h2.trans_le argumentInProof_397),
       inv_mul_eq_div]
-    exact div_le_div_of_nonneg_left (norm_nonneg x) h2 differentiableOnEqExp
+    exact div_le_div_of_nonneg_left (norm_nonneg x) h2 argumentInProof_397
 
 private lemma lSeriesSummable_4 {f g : ℕ → ℂ} {s : ℂ} (hg : LSeriesSummable g s) (C : ℝ)
     (h : ∀ n, ‖f n‖ ≤ C * ‖g n‖) : LSeriesSummable f s := by
@@ -84,9 +84,9 @@ theorem galModulusIdentity (hr : NumberFieldIsGaloisCondition) (hhk : NumberFiel
     exact Nat.prime_of_mem_primeFactors hp
   have hT : ∀ p : Ideal (𝓞 K), p.IsMaximal → ArtinReciprocity.IdealIsMaximalCondition K K' p →
       ∃ ℓ ∈ T, (ℓ : 𝓞 K) ∈ p := by
-    intro p hp isDedekindDomainHeightOneSpectrum_8
+    intro p hp argumentInProof_385
     obtain ⟨ℓ, hℓ, hmem⟩ := pMembership_14 p hp
-    exact ⟨ℓ, Finset.mem_biUnion.mpr ⟨p, (hR p).2 ⟨hp, isDedekindDomainHeightOneSpectrum_8⟩, hℓ⟩, hmem⟩
+    exact ⟨ℓ, Finset.mem_biUnion.mpr ⟨p, (hR p).2 ⟨hp, argumentInProof_385⟩, hℓ⟩, hmem⟩
   obtain ⟨A', hHA_2, hMatrixNeHA_2, hAevalIdentityTotalDegree⟩ := mulEqExp c' T hPowEqPolynomial
   choose A gam_3 hA0Impl hMatrixNonneg using fun χ : Gal(K'/K) →* ℂˣ => mulEqExp (d χ) T hPowEqPolynomial
   obtain ⟨f', -, hLSeries⟩ := differentiableNeValuationIdentity hhk c'
@@ -149,4 +149,4 @@ theorem galModulusIdentity (hr : NumberFieldIsGaloisCondition) (hhk : NumberFiel
 
 end
 
-end DeductionImpl.InfinitePlaceIsMaximalTheory
+end ClassFieldTheory.InfinitePlaceIsMaximalTheory

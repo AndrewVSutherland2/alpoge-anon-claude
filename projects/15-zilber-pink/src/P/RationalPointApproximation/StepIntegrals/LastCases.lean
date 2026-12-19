@@ -84,8 +84,8 @@ private theorem topEqRes_2 {A : ArithmeticGaussianGeometry} {T : ℝ} {N : ℕ} 
     (X : MixedSampleSpace → ZMod N) (T₀ : MixedSampleSpace → carrierInProof_13) (T₁ : MixedSampleSpace → carrierInProof_14) (hNormLeT : IsUniformLocal fun ω => (X ω, T₀ ω, T₁ ω))
     (hN : (N : ℝ) ≤ Real.exp T) (cardInProof_129 : (Fintype.card carrierInProof_13 : ℝ) ≤ Real.exp T)
     (cardInProof_131 : (Fintype.card carrierInProof_14 : ℝ) ≤ Real.exp T) (U : MixedSampleSpace → ℤ) (hU : IsDeterminedBy U T₁) (P : Nat.Primes) :
-    ∃ evalFinrankIdentity : FamElimInrDepNilData, radius (evalFinrankIdentity.top A.toGaussianGeometry) ^ 2 ≤ 3 * T ∧
-      A.reduceFiltration P (evalFinrankIdentity.top A.toGaussianGeometry) ⊞₂ A.reduceFiltration P (evalFinrankIdentity.existsCharZeroIsAlgClosed A.toGaussianGeometry) = 0 ∧
+    ∃ evalFinrankIdentity : RenamedBlock, radius (evalFinrankIdentity.top A.toGaussianGeometry) ^ 2 ≤ 3 * T ∧
+      A.reduceFiltration P (evalFinrankIdentity.top A.toGaussianGeometry) ⊞₂ A.reduceFiltration P (evalFinrankIdentity.smulNegCoordinateFiltration A.toGaussianGeometry) = 0 ∧
       ∀ u : ℤ, A.reduceFiltration P (entropyFiltration A.toGaussianGeometry T₁) ⊞₂
         A.reduceFiltration P (entropyFiltration A.toGaussianGeometry fun ω => (mvPolynomialPolynomial_2 X (fun ω => u * U ω) ω, T₀ ω)) = A.reduceFiltration P (evalFinrankIdentity.top A.toGaussianGeometry) := by
   classical
@@ -98,7 +98,7 @@ private theorem topEqRes_2 {A : ArithmeticGaussianGeometry} {T : ℝ} {N : ℕ} 
     rw [Real.exp_zero] at this
     linarith only [h2, this]
   refine ⟨evalFinrankIdentity, ?_, ?_, ?_⟩
-  · rw [FamElimInrDepNilData.Is.top topInProof_63, radius_sq_entropyFiltration_eq_entropy hNormLeT.1]
+  · rw [RenamedBlock.Is.top topInProof_63, radius_sq_entropyFiltration_eq_entropy hNormLeT.1]
     refine (logBound_3 hNormLeT.1).trans ?_
     rcases Nat.eq_zero_or_pos (Fintype.card (ZMod N × carrierInProof_13 × carrierInProof_14)) with h0 | h0
     · rw [h0]
@@ -118,9 +118,9 @@ private theorem topEqRes_2 {A : ArithmeticGaussianGeometry} {T : ℝ} {N : ℕ} 
             Real.log_le_log (by exact_mod_cast h0) hc
         _ = 3 * T := Real.log_exp _
   · have htop : A.reduceFiltration P (evalFinrankIdentity.top A.toGaussianGeometry) = evalFinrankIdentity.top (A.res P) := by
-      rw [FamElimInrDepNilData.Is.top topInProof_63, FamElimInrDepNilData.Is.top topInProof_63, resIdentity_4 P hNormLeT.1]
-    have hneg : A.reduceFiltration P (evalFinrankIdentity.existsCharZeroIsAlgClosed A.toGaussianGeometry) = evalFinrankIdentity.existsCharZeroIsAlgClosed (A.res P) := by
-      unfold FamElimInrDepNilData.existsCharZeroIsAlgClosed negCoordinateFiltration
+      rw [RenamedBlock.Is.top topInProof_63, RenamedBlock.Is.top topInProof_63, resIdentity_4 P hNormLeT.1]
+    have hneg : A.reduceFiltration P (evalFinrankIdentity.smulNegCoordinateFiltration A.toGaussianGeometry) = evalFinrankIdentity.smulNegCoordinateFiltration (A.res P) := by
+      unfold RenamedBlock.smulNegCoordinateFiltration negCoordinateFiltration
       rw [resIdentity_7]
       congr 1
       exact ArithmeticGaussianGeometry.resIdentity_8 A P (submoduleCondition _)
@@ -144,7 +144,7 @@ private theorem topEqRes_2 {A : ArithmeticGaussianGeometry} {T : ℝ} {N : ℕ} 
       funext ω
       simp [e, mvPolynomialPolynomial_2, hf ω]
     rw [hY] at hYLePow hBallMembership_6
-    rw [resIdentity_4 P coefficientNormInProof.1, resIdentity_4 P hYLePow.1, FamElimInrDepNilData.Is.top topInProof_63, resIdentity_4 P hNormLeT.1,
+    rw [resIdentity_4 P coefficientNormInProof.1, resIdentity_4 P hYLePow.1, RenamedBlock.Is.top topInProof_63, resIdentity_4 P hNormLeT.1,
       ← (entropyFiltration_pair_and_orthogonal_of_indep (W := A.res P) hBallMembership_6.symm).1]
     apply leAntisymmSetoidBoundEq
     · intro ω ω' h
@@ -174,7 +174,7 @@ theorem lastCasesInProof (hT : 100 ≤ T) (hn : ∀ P ∈ ω.S, n * Real.log P �
     (hlo : 1 ≤ lo) (hlh : lo ≤ hi) (hhi : hi ≤ matrixInProof_20) (hV : ∀ α, Loc (V α))
     (submoduleZMod_7 : ∀ P ∈ ω.S, ∃ E : Option (σ₀ ⊕ σ₁) → MixedSampleSpace → ZMod ((P : ℕ) ^ n), SubmoduleCondition_2 τ E V)
     (hτ : 0 ≤ τ) (hLe_10 : τ ≤ matrixInProof_981) (hCardBound_5 : 8 * Fintype.card (Option (σ₀ ⊕ σ₁)) * matrixInProof_981 ≤ 1 / 2)
-    (hc : Function.Injective c) (differentiableOnEqExp : ∀ v, Real.log (1 + |(c v : ℝ)|) ≤ T ^ 2)
+    (hc : Function.Injective c) (argumentInProof_397 : ∀ v, Real.log (1 + |(c v : ℝ)|) ≤ T ^ 2)
     (hInjectiveGt : ω.EvalGtNcardCondition ε fun P => Function.Injective fun v => (c v : ZMod P))
     (hg : ∀ v, D.g v = zMod_9 (c v)) (hR : ∀ v, (D.R v : ℝ) ≤ R) (hfin : ∀ v, w.A.IsFiniteStepGenerated (D.z v))
     (hD : ∀ v, w.d.D (D.z v) ≤ B)
@@ -211,12 +211,12 @@ theorem lastCasesInProof (hT : 100 ≤ T) (hn : ∀ P ∈ ω.S, n * Real.log P �
     obtain ⟨E, hE⟩ := submoduleZMod_7 P' hP'
     exact dist_nonneg.trans (hQ E hE)
   obtain ⟨hNormIdentity_7, hHcardHsupp, hznImpl, hNatDegreeEqNatDegreeComp, hneg⟩ := inrLeMatrix_2 w j b V c D hT hn hcard hb hMatrixBound_4 hMatrixBound_2 he₁ hMatrixLeR hsupp realInProof_4
-    hint hk hMatrixBound (by linarith only [hlo]) hlh hhi hV submoduleZMod_7 hτ hLe_10 hCardBound_5 hc differentiableOnEqExp hInjectiveGt hg hR hfin hD hlab hε hΛ
+    hint hk hMatrixBound (by linarith only [hlo]) hlh hhi hV submoduleZMod_7 hτ hLe_10 hCardBound_5 hc argumentInProof_397 hInjectiveGt hg hR hfin hD hlab hε hΛ
   obtain ⟨y, -, hIsIntegralIdentity_2, distInProof_13, hynImpl, hLastIdentityHcard⟩ := lastIdentity_4 w j b V c D hT hn hcard hb hMatrixBound_4 hMatrixBound_2 he₁ hMatrixLeR hsupp realInProof_4
-    hint hk hMatrixBound hlo hlh hhi hV submoduleZMod_7 hτ hLe_10 hCardBound_5 hc differentiableOnEqExp hInjectiveGt hg hR hfin hD hlab hε hΛ X T₀ T₁ hNormLeT hN cardInProof_129 cardInProof_131
+    hint hk hMatrixBound hlo hlh hhi hV submoduleZMod_7 hτ hLe_10 hCardBound_5 hc argumentInProof_397 hInjectiveGt hg hR hfin hD hlab hε hΛ X T₀ T₁ hNormLeT hN cardInProof_129 cardInProof_131
     hEqInProof_39 locInl hV₁
   have hptImpl := fun v : ZMod P => matrixLeMatrixCard w j b V c D hT hn hcard hb hMatrixBound_4 hMatrixBound_2 he₁ hMatrixLeR hsupp realInProof_4
-    hint hk hMatrixBound hlo hlh hhi hV submoduleZMod_7 hτ hLe_10 hCardBound_5 hc differentiableOnEqExp hInjectiveGt hg hR hfin hD hlab hε hΛ X T₀ T₁ hNormLeT hN cardInProof_129 cardInProof_131
+    hint hk hMatrixBound hlo hlh hhi hV submoduleZMod_7 hτ hLe_10 hCardBound_5 hc argumentInProof_397 hInjectiveGt hg hR hfin hD hlab hε hΛ X T₀ T₁ hNormLeT hN cardInProof_129 cardInProof_131
     hEqInProof_39 locInl hV₁ (ul v) (logInProof_173 v) (hv' v) (hInrGt_2 v)
   choose x _ isIntegralInProof_186 hxd hxn lastCasesInProof_5 using hptImpl
   obtain ⟨evalFinrankIdentity, topInProof_63, hMulLeT_2, uniformPoints_4⟩ := topEqRes_2 (A := w.A) X T₀ T₁ hNormLeT hN cardInProof_129 cardInProof_131 (V (some (.inr j))) (hV₁ j) P
@@ -321,11 +321,11 @@ theorem lastCasesInProof (hT : 100 ≤ T) (hn : ∀ P ∈ ω.S, n * Real.log P �
   have hbbImpl : -(k * (hi.toNNReal : ℝ) * (rangeIoi_3 n (fun b' : σ₁ => b (some (.inr b'))) +
       (rangeIoi_2 n (b none) + rangeIoi_3 n (fun a : σ₀ => b (some (.inl a)))))) -
       matrixCard_2 matrixInProof_20 T matrixInProof_981 e₁ (Fintype.card (Option (σ₀ ⊕ σ₁))) k ≤
-      (hi.toNNReal : ℝ) * ∑ w', conePairing (D.z w') (evalFinrankIdentity.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) := by
+      (hi.toNNReal : ℝ) * ∑ w', conePairing (D.z w') (evalFinrankIdentity.smulNegCoordinateFiltration w.A.toGaussianGeometry) := by
     rw [hToNNRealEqCoeToNNReal_10]
     set M := rangeIoi_3 n (fun b' : σ₁ => b (some (.inr b'))) +
       (rangeIoi_2 n (b none) + rangeIoi_3 n (fun a : σ₀ => b (some (.inl a))))
-    have hsum : (k : ℝ) * (-M - 10 * (e₁ + 3) * T) ≤ ∑ w', conePairing (D.z w') (evalFinrankIdentity.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) := by
+    have hsum : (k : ℝ) * (-M - 10 * (e₁ + 3) * T) ≤ ∑ w', conePairing (D.z w') (evalFinrankIdentity.smulNegCoordinateFiltration w.A.toGaussianGeometry) := by
       calc (k : ℝ) * (-M - 10 * (e₁ + 3) * T) = ∑ matrixInProof_993 : Fin k, (-M - 10 * (e₁ + 3) * T) := by
             rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
         _ ≤ _ := Finset.sum_le_sum fun w' _ => hneg evalFinrankIdentity topInProof_63 w'

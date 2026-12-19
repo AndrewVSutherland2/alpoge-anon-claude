@@ -19,8 +19,8 @@ theorem logEqExp (E : LocalResolutionData L) :
       (Fintype.card E.w.D : ℝ) ≤ E.Z ∧ E.w.algebraMapInProof ^ 4 ≤ E.Z := by
   have hZImpl : (100 : ℝ) ≤ E.Z := E.hZBound
   have ncardInProof_6 : (5 : ℝ) ≤ (E.P : ℝ) := by exact_mod_cast E.mBound
-  have hd1Impl : 1 ≤ Fintype.card E.w.D := ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.oneLeCard E.w
-  have hCardEqFinrankPos : (Fintype.card E.w.D : ℝ) ≤ E.w.algebraMapInProof := ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.cardLeAlgebraMap E.w
+  have hd1Impl : 1 ≤ Fintype.card E.w.D := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.oneLeCard E.w
+  have hCardEqFinrankPos : (Fintype.card E.w.D : ℝ) ≤ E.w.algebraMapInProof := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.cardLeAlgebraMap E.w
   have hOneLeC_2 : (1 : ℝ) ≤ E.w.algebraMapInProof := le_trans (by exact_mod_cast hd1Impl) hCardEqFinrankPos
   have hAlgebraMapEqLogBound := E.algebraMapLeS
   refine ⟨hZImpl, ncardInProof_6, ?_, hd1Impl, ?_, ?_⟩

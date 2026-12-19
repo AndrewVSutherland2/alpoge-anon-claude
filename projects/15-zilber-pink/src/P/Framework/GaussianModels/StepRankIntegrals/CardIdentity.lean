@@ -2,7 +2,7 @@ module
 
 public import P.Framework.GaussianModelRealization.GaussianModels.Closed
 public import P.GaloisGaussianGeometry.RelativeSizeBounds.FoundationsLemmas
-import P.Framework.GaussianModels.StepRankIntegrals.SubLeCard
+import P.Framework.GaussianModels.StepRankIntegrals.ColumnImageBound10
 import P.Framework.BinaryFormFiltrations.LocalConditionsAtPoints.SqEqSqValueNonnegLe
 
 @[expose] public section

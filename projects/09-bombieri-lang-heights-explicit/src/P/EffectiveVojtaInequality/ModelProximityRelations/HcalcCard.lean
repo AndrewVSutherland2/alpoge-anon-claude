@@ -40,7 +40,7 @@ private theorem normLeFinrank {F : Type} [Field F] [NumberField F] (x : 𝓞 F) 
         Real.log_le_log (by positivity) hmax
     _ = finrank ℚ F * varLocalHeight x := by rw [Real.log_pow]; rfl
 
-private theorem addLePow_5 {G : ℕ → ℕ} (hG : ValuationCondition G) {b d k : ℕ} (hb : 2 ≤ b) (hd : d ≤ b)
+private theorem addLePow_5 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {b d k : ℕ} (hb : 2 ≤ b) (hd : d ≤ b)
     (hk : k ≤ b) : 5 * k * (d + 1) * b ≤ G b := by
   have h4 : (b + 2) ^ 4 ≤ (b + 2) ^ (b + 2) := Nat.pow_le_pow_right (by omega) (by omega)
   have hp : 5 * k * (d + 1) * b ≤ (b + 2) ^ 4 := by
@@ -50,7 +50,7 @@ private theorem addLePow_5 {G : ℕ → ℕ} (hG : ValuationCondition G) {b d k 
     omega
   exact hp.trans (h4.trans (hG.2 b))
 
-private theorem addLePow_194 {G : ℕ → ℕ} (hG : ValuationCondition G) {b K : ℕ} (hK : K ≤ G b) :
+private theorem addLePow_194 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {b K : ℕ} (hK : K ≤ G b) :
     G K + 1 ≤ G^[99] b := by
   have hlt : ∀ x, x < G x := fun x => (Nat.lt_succ_self x).trans_le
     ((Nat.le_add_right _ 1).trans ((Nat.le_self_pow (by omega) _).trans (hG.2 x)))

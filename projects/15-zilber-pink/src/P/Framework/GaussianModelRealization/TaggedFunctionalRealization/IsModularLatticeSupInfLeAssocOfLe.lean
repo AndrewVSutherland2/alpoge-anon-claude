@@ -136,14 +136,14 @@ theorem relBound_29 {η Λ : ℝ} (hη : 0 ≤ η) {k l n p q : ℕ} (hk : k ≤
   have hs := h.hs
   have ht := h.ht
   have hMulEqMulNegOfNegOfPos : 0 ≤ (k : ℝ) * η := by positivity
-  have subMembership : ∀ i j : ℕ, s * (i * (η / s)) + t * (j * (η / t)) = (i + j : ℕ) * η := by
+  have argumentInProof_508 : ∀ i j : ℕ, s * (i * (η / s)) + t * (j * (η / t)) = (i + j : ℕ) * η := by
     intro i j; push_cast; field_simp <;> ring
   set m := (P₀ (l * η) ⊔ B) ⊓ (P₁ (l * η) ⊔ B) with hm
   have up : (z (l + 1)).2 ≤ Q (l * η + η) := by
     refine (Prod.le_def.1 (hz.le (l + 1) hl (⊤, Q (l * η + η)) (fun i _ j _ e => ?_)
       (fun i _ e => ?_) (fun j _ e => ?_))).2 <;> refine Prod.le_def.2 ⟨le_top, ?_⟩
     · have := h.castTrace (Λ := Λ) (b := l * η + η) (by positivity) (by positivity)
-        ((subMembership i j).le.trans (le_of_eq (by rw [e]; push_cast; ring)))
+        ((argumentInProof_508 i j).le.trans (le_of_eq (by rw [e]; push_cast; ring)))
       simp only [evalEqZero, Prod.snd_inf]
       order
     · have := h.addBound_279 hη hq (by omega : i + q + k ≤ n)
@@ -159,7 +159,7 @@ theorem relBound_29 {η Λ : ℝ} (hη : 0 ≤ η) {k l n p q : ℕ} (hk : k ≤
       (fun i _ j _ e => Prod.le_def.2 ⟨?_, bot_le⟩) (fun _ => Prod.le_def.2 ⟨?_, bot_le⟩)
       (fun _ => Prod.le_def.2 ⟨?_, bot_le⟩))).1
     · have := h.col (i * (η / s)) (j * (η / t))
-      rw [subMembership, show i + j = l by omega] at this
+      rw [argumentInProof_508, show i + j = l by omega] at this
       simp only [evalEqZero, Prod.fst_sup, hm]
       rcases le_total (l * η : ℝ) (i * (η / s)) with hi | hi
       · have := h.monotoneInProof_30 hi
@@ -168,7 +168,7 @@ theorem relBound_29 {η Λ : ℝ} (hη : 0 ≤ η) {k l n p q : ℕ} (hk : k ≤
           by_contra! hc
           have h5 := mul_lt_mul_of_pos_left hc ht
           have h6Impl := mul_le_mul_of_nonneg_left hi hs.le
-          have h7 := subMembership i j
+          have h7 := argumentInProof_508 i j
           rw [show i + j = l by omega] at h7
           have h8Impl : (s + t) * (l * η) = l * η := by rw [h.hst, one_mul]
           linarith

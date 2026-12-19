@@ -21,7 +21,7 @@ theorem hJHQ {d : ℕ} {ι κ : Type} [Fintype ι] [Fintype κ] {n s k J₀ Q J�
     (fun i => ⟨(h4 i).1, fun a => (mul_le_mul_of_nonneg_right hQ'
       (Real.log_nonneg (le_max_left _ _))).trans ((h4 i).2.1 a), (h4 i).2.2⟩) h5 h6Impl h7
 
-theorem effectiveFormValuationCondition (B blockSizeImpl : ℕ → ℕ) : ValuationCondition (baseBound B blockSizeImpl) := by
+theorem effectiveFormValuationCondition (B blockSizeImpl : ℕ → ℕ) : IsGrowthFunction (baseBound B blockSizeImpl) := by
   refine ⟨fun a b hab => ?_, fun b => Nat.le_add_right _ _⟩
   unfold baseBound
   refine Nat.add_le_add ?_ (Finset.sum_le_sum_of_subset (Finset.range_mono (by omega)))

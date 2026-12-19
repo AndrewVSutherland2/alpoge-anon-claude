@@ -15,7 +15,7 @@ theorem liftCondition_63 : LiftCondition_124 := by
   intro dual ext lift powMemO G G' hL hS hC hE hV X g b J ξ D t hR hSupportEqBy_9 transcendentalAlgebraMap_9 hξ ht ht' w
   classical
   obtain ⟨hAdd, toSInProof, -, -, -, -, -, ofSymmApply, -⟩ := hS
-  have hG : ValuationCondition G := hL.1
+  have hG : IsGrowthFunction G := hL.1
   obtain ⟨heightLeFinrank, -, -, hgen⟩ := hR
   let E₀ : FieldCharZeroCharZeroQuotData := { K := X.K, τ := Fin X.m ⊕ Fin X.s, y := X.y, indep := heightLeFinrank.indep }
   have hcard := heightLeFinrank.card_le
@@ -29,7 +29,7 @@ theorem liftCondition_63 : LiftCondition_124 := by
     rw [← X.basis.cardinalMk_eq_trdeg] at h
     simpa using h
   have hitImpl : ∀ k, G (G^[k] g) = G^[k + 1] g := fun k => (Function.iterate_succ_apply' G k g).symm
-  have hlev : ∀ {k k' : ℕ}, k ≤ k' → G^[k] g ≤ G^[k'] g := fun h => hG.powLeSize h le_rfl
+  have hlev : ∀ {k k' : ℕ}, k ≤ k' → G^[k] g ≤ G^[k'] g := fun h => hG.iterate_mono h le_rfl
   have hmono : ∀ {k k' : ℕ} {x : X.K}, k ≤ k' → AlgOfSize (G^[k] g) X.y x → AlgOfSize (G^[k'] g) X.y x :=
     fun h hx => algOfSize (hlev h) hx
   have mvPolynomialCastRingHom_6 : ∀ {k : ℕ} {x : X.K}, k ≤ 99 → AlgOfSize (G^[k] g) X.y x → x ∈ X.z.A :=
@@ -64,7 +64,7 @@ theorem liftCondition_63 : LiftCondition_124 := by
   have hDx : ∀ {k : ℕ} {x : X.K} (j : Fin X.s), 1 ≤ k → AlgOfSize (G^[k] g) X.y x →
       AlgOfSize (G^[k + 1] g) X.y (D j x) := by
     intro k x j hk hx
-    have h := ofSymmApply E₀ (G^[k] g) (D j) x ⟨hyg.trans (hG.bLePow k g), hyg.trans (hG.bLePow k g),
+    have h := ofSymmApply E₀ (G^[k] g) (D j) x ⟨hyg.trans (hG.le_iterate k g), hyg.trans (hG.le_iterate k g),
       fun i => hmono hk (hDy j i)⟩ hx
     rwa [hitImpl] at h
   have hjacImpl : ∀ (u : Fin b → X.K) (B : Fin b → Fin X.s), (∀ k, AlgOfSize (G^[1] g) X.y (u k)) →
@@ -73,9 +73,9 @@ theorem liftCondition_63 : LiftCondition_124 := by
     have hNormLeX : ∀ a i, AlgOfSize (G^[4] g) X.y ((D ∘ B) a (u i) / u i) := fun a i =>
       hdivImpl (hDx (B a) le_rfl (hu i)) (hmono (by norm_num) (hu i))
     have h := (toSInProof E₀ (G^[4] g) (Fin b)).2 (Matrix.of fun a i => (D ∘ B) a (u i) / u i)
-      (by rw [Fintype.card_fin]; exact hbs.trans (hsg.trans (hG.bLePow 4 g))) fun a i => hNormLeX a i
+      (by rw [Fintype.card_fin]; exact hbs.trans (hsg.trans (hG.le_iterate 4 g))) fun a i => hNormLeX a i
     rwa [hitImpl] at h
-  obtain ⟨hFinrankEqNatDegree, hNcardEqBy⟩ := hC E₀ (G^[1] g) (hyg.trans (hG.bLePow 1 g))
+  obtain ⟨hFinrankEqNatDegree, hNcardEqBy⟩ := hC E₀ (G^[1] g) (hyg.trans (hG.le_iterate 1 g))
   have hSfinImpl : {f : X.K | f ∈ intermediateFieldInProof_19 X.κ t ∧ f ≠ 0 ∧ AlgOfSize (G^[1] g) X.y f}.Finite :=
     hFinrankEqNatDegree.subset fun f hf => hf.2.2
   let hSfinToFinset : Finset X.K := hSfinImpl.toFinset
@@ -92,12 +92,12 @@ theorem liftCondition_63 : LiftCondition_124 := by
     have hDt : ∀ k l, hDualSubtype ⟨t k, hBallEqBallSubsetBall_4 ⟨k, rfl⟩⟩ (t l) = if k = l then 1 else 0 := by
       intro k l
       have h := hPeriodPairIdentity_4.2 ⟨t k, hBallEqBallSubsetBall_4 ⟨k, rfl⟩⟩ ⟨t l, hBallEqBallSubsetBall_4 ⟨l, rfl⟩⟩
-      by_cases existsDenCast : k = l
-      · subst existsDenCast
+      by_cases argumentInProof_398 : k = l
+      · subst argumentInProof_398
         simpa using h
       · have hNeInProof : (⟨t k, hBallEqBallSubsetBall_4 ⟨k, rfl⟩⟩ : BsImpl) ≠ ⟨t l, hBallEqBallSubsetBall_4 ⟨l, rfl⟩⟩ :=
-          fun e => existsDenCast (ht.injective (congrArg Subtype.val e))
-        simpa [existsDenCast, hNeInProof] using h
+          fun e => argumentInProof_398 (ht.injective (congrArg Subtype.val e))
+        simpa [argumentInProof_398, hNeInProof] using h
     have h := matrixAlgebraMap_2 X.κ ext hValueNeZero_22 hSupportEqBy_9 (L := X.K) (fun k => hDualSubtype ⟨t k, hBallEqBallSubsetBall_4 ⟨k, rfl⟩⟩)
       (fun k => hPeriodPairIdentity_4.1 _) t
     have hdiag : (Matrix.of fun a i => hDualSubtype ⟨t a, hBallEqBallSubsetBall_4 ⟨a, rfl⟩⟩ (t i) / algebraMap X.K X.K (t i)) =
@@ -243,13 +243,13 @@ theorem liftCondition_63 : LiftCondition_124 := by
     · exact hbdImpl a _ (Set.mem_univ _) (hAlgOfSizeIff_2.2 (hξ j))
   have hCardLePow_6 : ∀ {α : Type} [Fintype α] (a : α → X.K), Fintype.card α ≤ G^[7] g →
       (∀ i, AlgOfSize (G^[7] g) X.y (a i)) → E₀.FamImpl (G^[7] g) a := fun _ hc hs =>
-    ⟨hyg.trans (hG.bLePow 7 g), hc, hs⟩
+    ⟨hyg.trans (hG.le_iterate 7 g), hc, hs⟩
   have hcard1 : Fintype.card (Fin b × hSfinToFinset) ≤ G^[3] g := by
     rw [Fintype.card_prod, Fintype.card_fin]
-    exact hG.mulLeMax (hbs.trans (hsg.trans (hG.bLePow 2 g))) hCardEqBy_88
+    exact hG.mul_le_iterate_succ (hbs.trans (hsg.trans (hG.le_iterate 2 g))) hCardEqBy_88
   have hcard2 : Fintype.card (Fin b → Fin X.s) ≤ G^[1] g := by
     rw [Fintype.card_fun, Fintype.card_fin, Fintype.card_fin]
-    exact hG.derivIdealSheafIterate_pow_le (i := 0) hsg (hbs.trans hsg)
+    exact hG.pow_le_iterate_succ (i := 0) hsg (hbs.trans hsg)
   have hAlgOfSizeIdentity_41 : ∀ B : Fin b → Fin X.s, AlgOfSize (G^[7] g) X.y (matrixDet_2 (D ∘ B) finiteIndexInProof_31) := fun B =>
     hmono (by norm_num) (hjacImpl finiteIndexInProof_31 B fun k => ((hIntermediateFieldIff _).1 (hMemPiFinsetIdentity k)).2.2)
   have hPowIdentity_608 : AlgOfSizeCondition (G (G^[7] g)) E₀.y X.z := fun f hf => mvPolynomialCastRingHom_6 (k := 8) (by norm_num) (by rwa [hitImpl] at hf)
@@ -261,7 +261,7 @@ theorem liftCondition_63 : LiftCondition_124 := by
     ℚ X.z (absoluteValueInProof w) hPowIdentity_608 fun p => hrle p.1 p.2
   simp only [absoluteValueIdentity] at hB₁
   have hOneBound_40 : (1 : ℝ) ≤ G' g := by
-    have h := (hG.addLeMax 99 g).trans (hL.2 g)
+    have h := (hG.add_le_iterate 99 g).trans (hL.2 g)
     exact_mod_cast (show 1 ≤ G' g by omega)
   have hMatrixDetEqBy : 1 ≤ (G' g : ℝ) * elimPadicNorm w (X.z.val (matrixDet_2 (D ∘ B₁) finiteIndexInProof_31)) := by
     have hslImpl : evalNeTop (absoluteValueInProof w) (G (G^[7] g) : ℝ) ≤ G (G^[7] g) ∧ 0 ≤ evalNeTop (absoluteValueInProof w) (G (G^[7] g) : ℝ) := by
@@ -271,7 +271,7 @@ theorem liftCondition_63 : LiftCondition_124 := by
       unfold evalNeTop
       split_ifs <;> constructor <;> linarith
     have hprodImpl : (N : ℝ) * evalNeTop (absoluteValueInProof w) (G (G^[7] g) : ℝ) ≤ G' g := by
-      have h := hG.mulLeMax (i := 8) (hitImpl 7 ▸ hNle) (le_refl (G^[8] g))
+      have h := hG.mul_le_iterate_succ (i := 8) (hitImpl 7 ▸ hNle) (le_refl (G^[8] g))
       have h' : ((N * G^[8] g : ℕ) : ℝ) ≤ G' g := by exact_mod_cast hL.le h (by norm_num)
       push_cast at h'
       have h8Impl : (G (G^[7] g) : ℝ) = G^[8] g := by rw [hitImpl]
@@ -310,12 +310,12 @@ theorem liftCondition_63 : LiftCondition_124 := by
           else if 1 < elimPadicNorm w (X.z.val (f : X.K)) then (f : X.K)⁻¹ else 0
     have hCNotMemAdjoin : Fintype.card ((Fin b × hSfinToFinset) ⊕ ((Fin X.s ⊕ Fin X.s) ⊕ (Fin b → Fin X.s))) ≤ G^[7] g := by
       rw [Fintype.card_sum, Fintype.card_sum, Fintype.card_sum, Fintype.card_fin]
-      have hEquivIdentity : X.s ≤ G^[3] g := hsg.trans (hG.bLePow 3 g)
-      exact (hG.add_memInProof (hcard1.trans (hlev (by norm_num))) (hG.add_memInProof (hG.add_memInProof hEquivIdentity hEquivIdentity)
+      have hEquivIdentity : X.s ≤ G^[3] g := hsg.trans (hG.le_iterate 3 g)
+      exact (hG.add_le_iterate_succ (hcard1.trans (hlev (by norm_num))) (hG.add_le_iterate_succ (hG.add_le_iterate_succ hEquivIdentity hEquivIdentity)
         (hcard2.trans (hlev (by norm_num))))).trans (hlev (by norm_num))
     have hCBound_2 : Fintype.card ((Fin b × hSfinToFinset) ⊕ hSfinToFinset) ≤ G^[7] g := by
       rw [Fintype.card_sum]
-      exact (hG.add_memInProof hcard1 (hCardEqBy_88.trans (hlev (by norm_num)))).trans (hlev (by norm_num))
+      exact (hG.add_le_iterate_succ hcard1 (hCardEqBy_88.trans (hlev (by norm_num)))).trans (hlev (by norm_num))
     have hsA : ∀ i, AlgOfSize (G^[7] g) X.y (a₂ i) := by
       rintro ((⟨a, f⟩) | ((j | j) | B))
       · exact hAlgOfSizeIdentity_21 a f

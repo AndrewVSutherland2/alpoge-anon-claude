@@ -4,7 +4,7 @@ import P.ClassFieldTheory.LSeriesContinuation.AevalIdentity
 import P.ClassFieldTheory.LSeriesContinuation.EmbeddingOfIsRealExp
 import P.ClassFieldTheory.LSeriesContinuation.IntegrableEqGamma
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace LSeriesContinuation
 
@@ -198,4 +198,4 @@ theorem integrableEqNrComplexPlaces (A : Finset {v : InfinitePlace K // v.IsReal
 
 end LSeriesContinuation
 
-end DeductionImpl
+end ClassFieldTheory

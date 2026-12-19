@@ -18,7 +18,7 @@ def sInfLog (F : TensorValuation P) (ℓ : ℕ) (G : ℝ) (T : (∀ v, X v) → 
     (∀ j, t j ≠ 0 ∧ PadicNormCondition ℓ (m j) (t j)) ∧
     T = ∑ j, t j ∧ r = G * Real.log (∑ j, Real.exp ((F.val (labelledTensor (t j) y) - m j) / G))}
 
-def isAlgClosedIsLocalRing (F : TensorValuation P) (ℓ : ℕ) (G : ℝ) (T : (∀ v, X v) → ℚ) (y : V → P) : ℝ :=
+def asymptoticSInfLog (F : TensorValuation P) (ℓ : ℕ) (G : ℝ) (T : (∀ v, X v) → ℚ) (y : V → P) : ℝ :=
   sInf {r | ∃ n : ℕ, 0 < n ∧ r = sInfLog F ℓ G (tensorPower n T) y / n}
 
 structure SInfData (V : Type) where
@@ -30,10 +30,10 @@ def SInfData.evalEqSum (z : SInfData V) : (V → ∀ i, Fin (z.n i + 1)) → ℚ
   integralInProof (X := fun i _ => Fin (z.n i + 1)) fun i => equalityTensor (z.S i)
 
 def sInfPolynomial (F : TensorValuation P) (ℓ : ℕ) (G : ℝ) (T : (∀ v, X v) → ℚ) (y : V → P) : ℝ :=
-  sInf {r | ∃ z : SInfData V, r = isAlgClosedIsLocalRing F ℓ G (tensorKroneckerProduct T z.evalEqSum) y - F.val (labelledTensor z.evalEqSum y)}
+  sInf {r | ∃ z : SInfData V, r = asymptoticSInfLog F ℓ G (tensorKroneckerProduct T z.evalEqSum) y - F.val (labelledTensor z.evalEqSum y)}
 
 def lamInProof (F : TensorValuation P) (ℓ : ℕ) (G : ℝ) (y : V → P) : Prop :=
-  ∀ z : SInfData V, F.val (labelledTensor z.evalEqSum y) ≤ isAlgClosedIsLocalRing F ℓ G z.evalEqSum y
+  ∀ z : SInfData V, F.val (labelledTensor z.evalEqSum y) ≤ asymptoticSInfLog F ℓ G z.evalEqSum y
 
 theorem SInfData.valueNeZero_31 (z : SInfData V) : z.evalEqSum ≠ 0 :=
   integralNeZero fun _ => neIffArbitrary _

@@ -6,7 +6,7 @@ open Set Filter Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PointedCurveAlgebra
-open GenusImpl
+open PointedCurveNormalForms
 
 theorem aevalIdentityMulMem : ArithmeticCondition_38 := by
   intro hL g k R _ C φ hC hk hφ hm

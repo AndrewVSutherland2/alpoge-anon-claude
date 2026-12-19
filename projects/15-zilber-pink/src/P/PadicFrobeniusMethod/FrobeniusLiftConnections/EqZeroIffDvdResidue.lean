@@ -140,24 +140,24 @@ theorem rangeMembership_2 {𝒳 : Set (R →+* V)} (hp : p.Prime) (coeffIffRange
   obtain ⟨a, D, e, d0⟩ : ∃ a D, Dt i (.id R) 0 (Δ 1) = C (C (p : R)) ^ a * D ∧ ¬ C (C (p : R)) ∣ D :=
     ⟨_, (FiniteMultiplicity.not_iff_forall.not_right.2 fun c => by
       obtain ⟨x, m, t⟩ := d h₁ h1
-      obtain ⟨-, F, W, γ, -, -, -, -, g0Impl, finsuppStrictBound, e, -⟩ := PT x m t
+      obtain ⟨-, F, W, γ, -, -, -, -, g0Impl, argumentInProof_399, e, -⟩ := PT x m t
       simp only [← map_pow, C_dvd_iff_dvd_coeff] at c
       rw [← explicitBounds_10, show Dt i (.id R) 0 (Δ 1) = 0 from ext fun a => ext fun b => rEqPow.1 _ fun k => c k a b, map_zero] at e
-      exact mul_ne_zero (by simpa) (mul_ne_zero (X_sub_C_ne_zero _) fun o => finsuppStrictBound (by simp [o])) e.symm).exists_eq_pow_mul_and_not_dvd⟩
+      exact mul_ne_zero (by simpa) (mul_ne_zero (X_sub_C_ne_zero _) fun o => argumentInProof_399 (by simp [o])) e.symm).exists_eq_pow_mul_and_not_dvd⟩
   simp only [C_dvd_iff_dvd_coeff, not_forall] at d0
   obtain ⟨a1, a2, d0⟩ := d0
   have PT : ∀ x ∈ 𝒳, IsUnit (x h₁) → ∃ (x' : B →+* V) (F : Fin r → V), x'.comp ι = x ∧ SubringAlgebraMapCondition i ι g F₀ x' ∧
       (∀ j, x' (g j) = x' (g i) * F j) ∧ residue V ∘ F = residue V ∘ x ∘ F₀ ∧ (prodEqMul x D).eval (natDegreeNeEval_2 F) = 0 ∧
       (IsUnit (x ((D.coeff a1).coeff a2)) → ((prodEqMul x D).derivative.eval (natDegreeNeEval_2 F)).map (residue V) ≠ 0) ∧
       ∀ β, (Dt i x (natDegreeNeEval_2 F) (Δ β)).coeff 1 = C (p ^ a * x' β) * (prodEqMul x D).derivative.eval (natDegreeNeEval_2 F) := fun x m t => by
-    obtain ⟨x', F, W, γ, b1Impl, b2Impl, b3Impl, b4Impl, g0Impl, finsuppStrictBound, o, pointSubmoduleLePow⟩ := PT x m t
+    obtain ⟨x', F, W, γ, b1Impl, b2Impl, b3Impl, b4Impl, g0Impl, argumentInProof_399, o, pointSubmoduleLePow⟩ := PT x m t
     rw [← explicitBounds_10, e, map_mul, show prodEqMul x (C (C (p : R)) ^ a) = C (C ((p : V) ^ a)) by simp] at o
     have oneMemPow := congrArg (fun E => E.derivative.eval (natDegreeNeEval_2 F)) o
     simp only [derivative_mul, derivative_C, derivative_sub, derivative_X, zero_mul, zero_add, sub_zero, one_mul, eval_mul,
       eval_add, eval_C, eval_sub, eval_X, sub_self, add_zero] at oneMemPow
     refine ⟨x', F, b1Impl, b2Impl, b3Impl, b4Impl, (mul_eq_zero_iff_left (C_ne_zero.2 (pow_ne_zero a p0))).1 (by
       simpa only [eval_mul, eval_C, eval_sub, eval_X, sub_self, zero_mul, mul_zero] using congrArg (eval (natDegreeNeEval_2 F)) o),
-      fun c z => finsuppStrictBound ?_, fun β => by rw [pointSubmoduleLePow, map_mul, map_mul, mul_right_comm, ← oneMemPow, mul_right_comm]⟩
+      fun c z => argumentInProof_399 ?_, fun β => by rw [pointSubmoduleLePow, map_mul, map_mul, mul_right_comm, ← oneMemPow, mul_right_comm]⟩
     obtain ⟨w, hw⟩ : γ ∣ p ^ a := c.dvd_mul_right.1 ⟨_, by
       simpa only [coeff_C_mul, coe_mapRingHom, coeff_map] using congrArg (fun E => (E.coeff a1).coeff a2) o⟩
     rw [hw, map_mul, mul_assoc] at oneMemPow

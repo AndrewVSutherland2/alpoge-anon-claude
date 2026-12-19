@@ -102,11 +102,11 @@ theorem ackMembership (canonicalHeights_27 : FiniteDimensionalFinrankCondition_4
 end CanonicalHeights.P.ContDiffPosOutBoundedContinuousData
 
 open CanonicalHeights CanonicalHeights.P.ContDiffPosOutBoundedContinuousData Set in
-theorem CanonicalHeights.P.cardEqLinearMap (canonicalHeights_6 : CanonicalHeights.FactorialAckCondition) (mod : CanonicalHeights.CharZeroCardCondition) (proveClosedDistanceConstraints : CanonicalHeights.ValuationSubringCondition_2) (canonicalHeights_27 : CanonicalHeights.FiniteDimensionalFinrankCondition_4) (matrixInProof_26 : CanonicalHeights.MatrixLogAddSubgroupCondition) (subgroupInProof_5 : CanonicalHeights.AddSubgroupRowCondition) (cardMemIdeal : CanonicalHeights.CutOutInWeightRowCondition) (overSpec : CanonicalHeights.FiniteDimensionalFinrankCondition) : CanonicalHeights.FinrankSubringCondition := by
+theorem CanonicalHeights.P.cardEqLinearMap (canonicalHeights_6 : CanonicalHeights.FactorialAckCondition) (mod : CanonicalHeights.CharZeroCardCondition) (argumentInProof_154 : CanonicalHeights.ValuationSubringCondition_2) (canonicalHeights_27 : CanonicalHeights.FiniteDimensionalFinrankCondition_4) (matrixInProof_26 : CanonicalHeights.MatrixLogAddSubgroupCondition) (subgroupInProof_5 : CanonicalHeights.AddSubgroupRowCondition) (cardMemIdeal : CanonicalHeights.CutOutInWeightRowCondition) (overSpec : CanonicalHeights.FiniteDimensionalFinrankCondition) : CanonicalHeights.FinrankSubringCondition := by
   intro ι T D _ _ _ k R β x ξ τ M s Z S t U singleMembership hZImpl smImpl hU polynomialMvPolynomial b hb _
   have := M.fd
   obtain ⟨L, G, E, starIdentitySubEqAddNeg, -⟩ := mod ι T D k R β x ξ τ M
-  have addPos := (proveClosedDistanceConstraints ι T x L E.expIdentity).2 k E.subalgebraInProof_26
+  have addPos := (argumentInProof_154 ι T x L E.expIdentity).2 k E.subalgebraInProof_26
   have pMemIdeal : ∀ a ∈ AddSubgroup.closure S, subringMvPolynomial_3 k (x a) := fun a m => by
     induction m using AddSubgroup.closure_induction with
     | mem a m => exact (smImpl.2.2.1 a m).1

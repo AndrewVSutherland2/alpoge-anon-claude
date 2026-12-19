@@ -4,7 +4,7 @@ import P.ArithmeticMiyaokaYau.SlopeInequalities.NumberFieldFinrankCondition
 
 noncomputable section
 
-namespace Arithmetic.Parshin.DataImpl
+namespace Arithmetic.Parshin.BranchFrames
 
 open Module FunctionFieldCurves IntermediateField SpecialisationHeights UnivFilterCondition MvPolynomial
 open scoped Classical
@@ -168,4 +168,4 @@ def GenusDimCondition (g n₀ n₁ A : ℕ) : Prop := GenusCondition_2 fun L Ω 
       EtaleCoordinatesGenusCondition L X β ξ ((2 * g - 2) * (θ + valuationEqOne_2 (fun a => β a) b u r - valuationEqOne_2 (fun a => β a) b u 1) +
         3 * ν * rankLeMinpoly (fun a => β a) q + A * δ)
 
-end Arithmetic.Parshin.DataImpl
+end Arithmetic.Parshin.BranchFrames

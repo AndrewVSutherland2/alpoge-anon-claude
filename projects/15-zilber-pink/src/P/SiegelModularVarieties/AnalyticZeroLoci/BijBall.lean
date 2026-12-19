@@ -151,7 +151,7 @@ theorem bijAnalyticAtPiIff (tb : SiegelModularVarieties.ElimPolynomialCondition)
       exact h.self_of_nhds
   let A : CoeffConstantZeroCondition D.n → Set (CsImpl s) := fun U => {w | c.pt (z w) - p ∈ submoduleInProof_2 U ∧ D.SubSubmoduleCondition U p ∧ ∀ (ρ : ℕ) (g : Fin ρ → FlipCondition D.n ℂ) (b : Fin ρ → ℂ),
     (∀ᶠ w in 𝓝 w₀, ∑ a, b a * D.castGt (g a) (c.pt (z w)) = 0) → ∀ x ∈ D.submoduleSubmodule U p, ∑ a, b a * D.castGt (g a) x = 0}
-  have evalEqFderiv : ∀ w ∈ ball w₀ (ε / 2) \ {w₀}, ∃ U, w ∈ A U := fun w ⟨w1Impl, w2Impl⟩ => by
+  have argumentInProof_463 : ∀ w ∈ ball w₀ (ε / 2) \ {w₀}, ∃ U, w ∈ A U := fun w ⟨w1Impl, w2Impl⟩ => by
     obtain ⟨l, hl⟩ : ∃ l : ℂ → CsImpl s, l = fun t => w₀ + t • ((2 : ℂ) • (w - w₀)) := ⟨_, rfl⟩
     have analyticAtInProof : l 0 = w₀ := by simp [hl]
     have l1 : l 2⁻¹ = w := by simp [hl]
@@ -190,7 +190,7 @@ theorem bijAnalyticAtPiIff (tb : SiegelModularVarieties.ElimPolynomialCondition)
       rintro (_ | U)
       exacts [op.isClosed_compl, isClosed_closure]) (Set.eq_univ_of_forall fun w => Set.mem_iUnion.2 (by
       by_cases h : w ∈ ball w₀ (ε / 2) \ {w₀}
-      · obtain ⟨U, hU⟩ := evalEqFderiv w h
+      · obtain ⟨U, hU⟩ := argumentInProof_463 w h
         exact ⟨some U, subset_closure hU⟩
       · exact ⟨none, h⟩))).inter_open_nonempty _ op MatrixDecData
   obtain ⟨_ | U, maxLeMaxRightMap⟩ := Set.mem_iUnion.1 prodEqMul

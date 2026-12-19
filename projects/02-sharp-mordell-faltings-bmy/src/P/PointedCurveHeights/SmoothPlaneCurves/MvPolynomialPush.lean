@@ -106,7 +106,7 @@ private lemma exists_liftImpl {O : Type} [CommRing O] [IsLocalRing O] [Finite (R
     rwa [Submodule.mem_comap, hπ] at this
 
 theorem mvPolynomialPush : ArithmeticCondition_448 := by
-  intro hSqImpl δ Δ hδ hΔ O _ _ _ G hG hvalImpl L _ _ x y i hxi hyi hEvalNeZero evalPderiv_4 adjoinRoot_17
+  intro hSqImpl δ Δ hδ hΔ O _ _ _ G hG hvalImpl L _ _ x y i hxi hyi argumentInProof_412 evalPderiv_4 adjoinRoot_17
   by_contra hy
   obtain ⟨mvPolynomialInProof, hk0Impl⟩ : ∃ mvPolynomialInProof, y mvPolynomialInProof ≠ 0 := by
     by_contra h; push Not at h; exact hy (funext h)
@@ -128,7 +128,7 @@ theorem mvPolynomialPush : ArithmeticCondition_448 := by
   have hMapMulDistinct_2 : x' i ≠ 0 := fun h => hfQImpl (by simp [map_mul, x'] at h ⊢; exact Or.inl h)
   have hMvPolynomialNeMapMul : y' mvPolynomialInProof ≠ 0 := fun h => hfQImpl (by simp [map_mul, y'] at h ⊢; exact Or.inr h)
   have hAdjoinRoot_6 : y' i = 0 := hf _ (by simpa [v] using hyi)
-  have hG1Impl : aeval x' G' = 0 := by rw [hx']; exact hf _ (by rw [hvImpl]; exact hEvalNeZero)
+  have hG1Impl : aeval x' G' = 0 := by rw [hx']; exact hf _ (by rw [hvImpl]; exact argumentInProof_412)
   have hG2Impl : ∀ j, aeval x' (pderiv j G') = 0 := fun j => by
     rw [hx']; exact hf _ (by rw [hvImpl]; exact congrFun evalPderiv_4 j)
   have hG3 : ∀ j ≠ i, ∑ k, aeval x' (pderiv k (pderiv j G')) * y' k = 0 := fun j hj => by

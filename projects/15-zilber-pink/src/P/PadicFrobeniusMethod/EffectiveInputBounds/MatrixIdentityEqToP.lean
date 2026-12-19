@@ -24,10 +24,10 @@ theorem matrixIdentityEqToP (ty : PointsUniformCondition) (nat : MatrixCondition
   obtain ⟨-, r1, -⟩ := h3 p e q (by omega) P b γ bs
   have finrankEqProd := (h4 p e q (by omega)).1
   obtain ⟨-, valueEqZero_191, mulNeZero_2⟩ := h5 p e q (by omega)
-  obtain ⟨natDegreeEqQ, residueEqZero⟩ := emptyMembershipSubtype E bs
-  have pairIdentity := (mulNeZero_2 P 1 natDegreeEqQ).1 _ _ _ _ residueEqZero
+  obtain ⟨natDegreeEqQ, argumentInProof_503⟩ := emptyMembershipSubtype E bs
+  have pairIdentity := (mulNeZero_2 P 1 natDegreeEqQ).1 _ _ _ _ argumentInProof_503
   rw [inv_one, Matrix.one_mul] at pairIdentity
-  obtain ⟨fl, zilberPinkConjectureEqToL, -⟩ := addBoundMatrixSubset D e.tosubmoduleInProof_7 U t P.y Λ P.E ⟨ge, pairIdentity, ad⟩
+  obtain ⟨fl, argumentInProof_167, -⟩ := addBoundMatrixSubset D e.tosubmoduleInProof_7 U t P.y Λ P.E ⟨ge, pairIdentity, ad⟩
   obtain ⟨i, G, gi, boundedDegreePolynomial⟩ := h7 p e q (by omega) P 1 natDegreeEqQ
   obtain ⟨J, LamAlgebraicNumbersCondition, rfl⟩ := E.subInProof_6.1 ((r1 η j pp.1).2 pp.2.1).1
   have powIdentity_7 : ∀ n, J ^ n * J⁻¹ ^ n = 1 ∧ DerivationSubmoduleDiagonalCondition e.H ⊤ (J ^ n) ∧ DerivationSubmoduleDiagonalCondition e.H ⊤ (J⁻¹ ^ n) := fun n =>
@@ -53,8 +53,8 @@ theorem matrixIdentityEqToP (ty : PointsUniformCondition) (nat : MatrixCondition
       exact Matrix.ext fun a b => by simp [one_apply, apply_ite e.ι, sub_eq_add_neg]⟩
   have hIdealIdentity_43 := (E.K ⊤).valuationLtOne _ _ E.v.2 (Ideal.mem_span_singleton_self _)
   have inlEqMvPolynomial := L.submoduleSpanInduction ge.1
-  obtain ⟨N, totalDegreeIffEval⟩ := (addBound_3 D U P.y inlEqMvPolynomial).1
-  obtain ⟨v, idealSpan⟩ := ((addBound_3 D U P.y inlEqMvPolynomial).2.1 N).1 totalDegreeIffEval
+  obtain ⟨N, argumentInProof_518⟩ := (addBound_3 D U P.y inlEqMvPolynomial).1
+  obtain ⟨v, idealSpan⟩ := ((addBound_3 D U P.y inlEqMvPolynomial).2.1 N).1 argumentInProof_518
   obtain ⟨c, PP, cp, fractionRingAlgebraMap⟩ := fractionRingAlgebraMap D
   have fin := PP.finite_toSet.biUnion fun P' _ => fd D P' c N cp
   have lv : SubgroupZModCondition.subringInProof p 3 := ⟨three_pos, dvd_rfl, K.c3Impl E.submoduleSubgroup⟩
@@ -69,7 +69,7 @@ theorem matrixIdentityEqToP (ty : PointsUniformCondition) (nat : MatrixCondition
     rw [hM] at f
     have s := st _ (ε0 n)
     have ga := subgroupZModMembership s.1
-    obtain ⟨d', β, cd, hk, k, residueEqZero⟩ : ∃ d β, Nat.Coprime d p ∧ DenEqvCondition D D d β ∧ matrixInProof_10 p β * η ^ ε n ∈ existsSingle D p 3 ∧ ∃ P' ∈ PP, D.KillingFormToSubmoduleCondition P' c (algebraicIndependentEqZero β P.y) := by
+    obtain ⟨d', β, cd, hk, k, argumentInProof_503⟩ : ∃ d β, Nat.Coprime d p ∧ DenEqvCondition D D d β ∧ matrixInProof_10 p β * η ^ ε n ∈ existsSingle D p 3 ∧ ∃ P' ∈ PP, D.KillingFormToSubmoduleCondition P' c (algebraicIndependentEqZero β P.y) := by
       obtain ⟨-, d, α, cd, u, k⟩ := (h2 p e q (by omega)).2.2.1 _ ga
       obtain ⟨γ', g, P', m, r⟩ := fractionRingAlgebraMap _ ((addIff u).2.1.2 _ pairIdentity.1)
       exact ⟨1 * d, _, (one_mul d).symm ▸ cd, mulApplyOfRealAdd (subMembershipAddIff g) (addIff u), by
@@ -82,7 +82,7 @@ theorem matrixIdentityEqToP (ty : PointsUniformCondition) (nat : MatrixCondition
       obtain ⟨⟨c', x', h', a⟩, b⟩ := E.hk P c _ _ toSubmoduleInProof_3.2.1 _ s.1
       obtain ⟨k, k1Impl, k2Impl, k3⟩ := b _ _ _ a
       obtain ⟨w, j, G', rfl, j1Impl, hHwHu⟩ := E.uEqSubalgebra toSubmoduleInProof_3 s.1 a
-      obtain rfl := (E.relativeInequalityAtIff a hHwHu.2.1 rangeIoiDivisorsImage_2.reflImpl).2
+      obtain rfl := (E.presentedInChartIff a hHwHu.2.1 rangeIoiDivisorsImage_2.reflImpl).2
       obtain ⟨h, m', rfl⟩ := E.subInProof_6.1 m
       rw [← map_mul] at a k3
       exact ⟨isUnit_one, c', _, (h * j).map e.ι, (aevalIdentity_7 (E.subgroupEquiv_2 (.id _) (mul_mem m' j1Impl)).1 _).1, fun u v o => Subtype.ext (aIdentityAddMem (k := matrixInProof_23 e (padicIntDistinct e (h * j))) k2Impl
@@ -94,8 +94,8 @@ theorem matrixIdentityEqToP (ty : PointsUniformCondition) (nat : MatrixCondition
     have smImpl : ∀ {Z : MatrixMvPolynomialCondition e.s.N e.w.V}, SubmoduleCondition e.H e.μ Λ Z → (∀ i, (p : e.w.V) ∣ Z i) → subringInProof_5 e 1 (e.w.V.subtype ∘ Z) := fun h d =>
       ⟨(pow_three _).trans ((hIdealIdentity_43.map e.w.V.subtype).triImpl (lc h) (lc h) (lc h)), fun i => (rootsIffNatDegree.1 (d i)).trans_eq (valuationLePow_4.trans (pow_one _).symm)⟩
     have subIsSymm := smImpl y fun i => dvd_mul_right _ _
-    obtain ⟨T, natDegreeEqEval⟩ := ((mulNeZero_2 _ 1 complexCondition).2 _ (smImpl z fun i => hY i ▸ (dvd_pow_self _ two_ne_zero).mul_right _)).1
-    obtain ⟨y', F', aevalIff_2⟩ := (valueEqZero_191 3 1 _ _ _ lv rp').2.1 T natDegreeEqEval.1.1 (let ⟨_, _, _, _, _, _, a, _⟩ := existsRelativeInequalityAtToLoc natDegreeEqEval.1; a.2.1)
+    obtain ⟨T, argumentInProof_493⟩ := ((mulNeZero_2 _ 1 complexCondition).2 _ (smImpl z fun i => hY i ▸ (dvd_pow_self _ two_ne_zero).mul_right _)).1
+    obtain ⟨y', F', aevalIff_2⟩ := (valueEqZero_191 3 1 _ _ _ lv rp').2.1 T argumentInProof_493.1.1 (let ⟨_, _, _, _, _, _, a, _⟩ := existsPresentedInChartToLoc argumentInProof_493.1; a.2.1)
     obtain ⟨w, lw⟩ := ((memConnectedComponentInMem D _ _ _ ((mulNeZero_2 _ 1 complexCondition).1 _ _ _ _ rp')).2.2.2.2 _ subIsSymm.1).1
     obtain ⟨i₀, -, li⟩ := h6Impl p e q (by omega) 3 1 _ 1 _ _ _ w lv complexCondition rp' subIsSymm lw
     choose S s1 s2 using fun a => li 1 (C.θ 3 · a) ⟨(C.base 3 three_pos dvd_rfl).1.differentiableAtGtTop a, fun y _ => (Q.leCiSupBddAboveRangeLe_2 e.v y a).trans_eq (pow_one _).symm,
@@ -113,8 +113,8 @@ theorem matrixIdentityEqToP (ty : PointsUniformCondition) (nat : MatrixCondition
     obtain ⟨t1, t2⟩ := boundedDegreePolynomial ev (T.finrankIdentity (padicIntDistinct e (J⁻¹ ^ ε n))) y' (matrixInProof_23 e (padicIntDistinct e (J⁻¹ ^ ε n)) * F') ⟨by
       have := (finrankEqProd _ _ s.2.2).2.2.2.1 (padicIntDistinct e (J⁻¹ ^ ε n))
       rw [finrankIdentityIdentity_10, ← map_pow, ← map_mul, mul_eq_one_comm.1 (powIdentity_7 _).1, map_one, finrankIdentityEqP] at this
-      exact E.trans (finrankEqProd _ _ this).1 ((finrankEqProd _ _ natDegreeEqEval.1).2.2.2.1 _), by
-      have := matrixMvPolynomial_5.1 ((memConnectedComponentInMem D _ _ _ (matrixMvPolynomial_5.2 natDegreeEqEval.2)).2.1 (comapIffValuation e _) (aevalIdentity_7 (addMemIsUnitNonsingInvIff (addMemIsUnitNonsingInvIff (ln liftInProof).2.1 (aevalIdentity_7 (powIdentity_7 _).2.2 _)) (ln z).1) _).1 (kerRange f _))
+      exact E.trans (finrankEqProd _ _ this).1 ((finrankEqProd _ _ argumentInProof_493.1).2.2.2.1 _), by
+      have := matrixMvPolynomial_5.1 ((memConnectedComponentInMem D _ _ _ (matrixMvPolynomial_5.2 argumentInProof_493.2)).2.1 (comapIffValuation e _) (aevalIdentity_7 (addMemIsUnitNonsingInvIff (addMemIsUnitNonsingInvIff (ln liftInProof).2.1 (aevalIdentity_7 (powIdentity_7 _).2.2 _)) (ln z).1) _).1 (kerRange f _))
       have id : comapIffValuation e (ex e.H (-supIdentity e.toLoc fun k => p * ev (.X k)) * (J⁻¹ ^ ε n).map e.ι * ex e.H Z) * ex e.H (-(e.w.V.subtype ∘ Z)) =
           ex e.H (-(e.w.V.subtype ∘ supIdentity e.toLoc fun k => p * ev (.X k))) * matrixInProof_23 e (padicIntDistinct e (J⁻¹ ^ ε n)) := by
         rw [← (ln z).2.2.2.2, ← map_mul, mul_assoc, (ln z).2.2.1, mul_one, map_mul, (ln liftInProof).2.2.2.2]
@@ -125,8 +125,8 @@ theorem matrixIdentityEqToP (ty : PointsUniformCondition) (nat : MatrixCondition
       exact ⟨this.1, (congrArg (matrixInProof_3.Frame e.s T.y) ((Matrix.mul_assoc _ _ _).symm.trans ((congrArg (· * T.E) id).trans
         (Matrix.mul_assoc _ _ _)))).mp this.2⟩⟩ ⟨oneMemExistsSingle, aevalIff_2.2.imp fun a u => ⟨u.1, finrankIdentity_5 u.2 _⟩⟩
     rw [map_prod]
-    refine Finset.prod_eq_zero (fin.mem_toFinset.2 (residueEqZero.elim fun P' u => Set.mem_biUnion u.1 ⟨den E.submoduleSubgroup idealSpan hk cd ga k fun a m => ?_, _, u.2, n1⟩))
-      ((congrArg (eval · _) (funext fun j => (t2 _).symm)).trans (r _ _ am (toNNRealSubmodule.trans (zilberPinkConjectureEqToL.symm.trans (Nat.card_congr ?_))) _ t1 fun F m s s0 => ?_))
+    refine Finset.prod_eq_zero (fin.mem_toFinset.2 (argumentInProof_503.elim fun P' u => Set.mem_biUnion u.1 ⟨den E.submoduleSubgroup idealSpan hk cd ga k fun a m => ?_, _, u.2, n1⟩))
+      ((congrArg (eval · _) (funext fun j => (t2 _).symm)).trans (r _ _ am (toNNRealSubmodule.trans (argumentInProof_167.symm.trans (Nat.card_congr ?_))) _ t1 fun F m s s0 => ?_))
     · induction ε n with
       | zero => rw [pow_zero, one_mulVec]; exact Submodule.subset_span ⟨a, m, rfl⟩
       | succ k ih =>

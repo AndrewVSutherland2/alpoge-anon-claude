@@ -14,7 +14,7 @@ def finsuppAntidiagUniv (n d : ℕ) : Finset (FilterExpCondition_2 n) := Finset.
 section Defs
 variable {n p : ℕ} {A : Type} [CommRing A]
 
-def arithmeticActionImpl (Y : Matrix (Fin n) (Fin n) A) (F : MvPolynomial (Fin n) A) : MvPolynomial (Fin n) A :=
+def lieAction (Y : Matrix (Fin n) (Fin n) A) (F : MvPolynomial (Fin n) A) : MvPolynomial (Fin n) A :=
   ∑ i, ∑ j, C (Y i j) * (X j * pderiv i F)
 
 def coeffIdentity_6 {k : Type} [CommRing k] [Algebra k A] (D : Derivation k A A) (F : MvPolynomial (Fin n) A) :
@@ -79,10 +79,10 @@ def MvPolynomialIsHomogeneousCondition_3 : Prop := ∀ (n : ℕ) (A : Type) [Com
   (∀ (a : A) g d, F.IsHomogeneous d → subst (a • g) F = C (a ^ d) * subst g F) ∧
   (∀ g : GL (Fin n) A, IsSmoothForm F → IsSmoothForm (subst g.val F)) ∧
   (∀ (B : Type) [CommRing B] (f : A →+* B), (∀ g, map f (subst g F) = subst (g.map f) (map f F)) ∧
-    (∀ Y, map f (arithmeticActionImpl Y F) = arithmeticActionImpl (Y.map f) (map f F)) ∧ (∀ I, trans I (map f F) = (trans I F).map f) ∧
+    (∀ Y, map f (lieAction Y F) = lieAction (Y.map f) (map f F)) ∧ (∀ I, trans I (map f F) = (trans I F).map f) ∧
     (∀ φ, val (map f F) φ = f (val F φ)) ∧
     (IsSmoothForm F → IsSmoothForm (map f F))) ∧
-  (∀ Y I q, (arithmeticActionImpl Y F).coeff (I q) = ∑ r, trans I F q r * Y r.1 r.2) ∧
+  (∀ Y I q, (lieAction Y F).coeff (I q) = ∑ r, trans I F q r * Y r.1 r.2) ∧
   (∀ g x j, eval x (pderiv j (subst g F)) = ∑ i, g i j * eval (g.mulVec x) (pderiv i F)) ∧
   (∀ (S : Subring A) (g : Matrix (Fin n) (Fin n) A), (∀ α, F.coeff α ∈ S) → (∀ i j, g i j ∈ S) →
     ∀ α, (subst g F).coeff α ∈ S) ∧
@@ -90,7 +90,7 @@ def MvPolynomialIsHomogeneousCondition_3 : Prop := ∀ (n : ℕ) (A : Type) [Com
     (∀ d, F.IsHomogeneous d → (coeffIdentity_6 D F).IsHomogeneous d) ∧
     (∀ g : Matrix (Fin n) (Fin n) A, coeffIdentity_6 D (subst g F) =
       subst g (coeffIdentity_6 D F) + ∑ i, ∑ j, C (D (g i j)) * (X j * subst g (pderiv i F))) ∧
-    ∀ g : GL (Fin n) A, coeffIdentity_6 D (subst g.val F) = subst g.val (coeffIdentity_6 D F) + arithmeticActionImpl ((g⁻¹).val * g.val.map D) (subst g.val F)
+    ∀ g : GL (Fin n) A, coeffIdentity_6 D (subst g.val F) = subst g.val (coeffIdentity_6 D F) + lieAction ((g⁻¹).val * g.val.map D) (subst g.val F)
 
 def ValuationSubringMvPolynomial_4 : Prop := ∀ (n d : ℕ) (e : MvPolynomialCertIsHomogeneousData n d) (L : Type) [Field L] (O : ValuationSubring L)
   (F : MvPolynomial (Fin n) L), F.IsHomogeneous d → O.valuation (d : L) = 1 →
@@ -128,7 +128,7 @@ def ValuationSubringMvPolynomial_3 : Prop := ∀ (n : ℕ) (k L : Type) [Field k
   (∀ α, F.coeff α ∈ O) → (∀ α, ∃ c : FilterExpCondition_2 n → L, (∀ β, c β ∈ O) ∧ ∀ D : Derivation k L L,
       D ((subst g.val F).coeff α) = ∑ β ∈ F.support, c β * D (F.coeff β)) ∧
     (∀ D : Derivation k L L, coeffIdentity_6 D F = 0 → ∀ i j, D (g.val i j) = 0) ∧
-    ∀ (D : Derivation k L L) (Y : Matrix (Fin n) (Fin n) L), coeffIdentity_6 D (subst g.val F) = arithmeticActionImpl Y (subst g.val F) →
+    ∀ (D : Derivation k L L) (Y : Matrix (Fin n) (Fin n) L), coeffIdentity_6 D (subst g.val F) = lieAction Y (subst g.val F) →
       coeffIdentity_6 D (subst g.val F) = 0
 
 def Base : Prop := ∀ (n d : ℕ) (k K : Type) [Field k] [CharZero k] [Field K] [Algebra k K] (F : MvPolynomial (Fin n) K),

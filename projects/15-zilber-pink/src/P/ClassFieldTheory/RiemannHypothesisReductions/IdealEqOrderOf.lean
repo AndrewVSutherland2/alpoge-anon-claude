@@ -1,9 +1,9 @@
 import Mathlib
 import P.ClassFieldTheory.RiemannHypothesisReductions.Dslope
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
-namespace SchemeSettingImpl
+namespace CyclotomicZetaFactorization
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
 
@@ -20,6 +20,6 @@ theorem idealEqOrderOf (v : HeightOneSpectrum (𝓞 K)) {p : ℕ} (hp : p.Prime)
   rw [← Ideal.pow_inertiaDeg p v.asIdeal,
     IsCyclotomicExtension.Rat.inertiaDeg_eq_of_not_dvd p K v.asIdeal coprimeCard]
 
-end SchemeSettingImpl
+end CyclotomicZetaFactorization
 
-end DeductionImpl
+end ClassFieldTheory

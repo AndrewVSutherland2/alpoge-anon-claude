@@ -15,9 +15,9 @@ noncomputable section
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.CurToNNRealTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.CurToNNRealTheory
 
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -68,9 +68,9 @@ section ValuationFilterCondition
 
 variable {w : PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {c : ℕ} {σ₀ σ₁ : Type} [Fintype σ₀] [DecidableEq σ₀]
   [Fintype σ₁] [DecidableEq σ₁] {carrierInProof_13 carrierInProof_14 : Type} [Fintype carrierInProof_13] [DecidableEq carrierInProof_13] [Fintype carrierInProof_14] [DecidableEq carrierInProof_14]
-  {N : ℕ} [NeZero N] {AlgebraicNumbersImpl : σ₀ ⊕ σ₁ → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)]
+  {N : ℕ} [NeZero N] {argumentInProof_130 : σ₀ ⊕ σ₁ → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)]
 
-theorem divisorsImageIdentity_3 (divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c σ₀ σ₁ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl) (hA : 0 ≤ divisorsImage.matrixInProof_19) (i) :
+theorem divisorsImageIdentity_3 (divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c σ₀ σ₁ carrierInProof_13 carrierInProof_14 N argumentInProof_130) (hA : 0 ≤ divisorsImage.matrixInProof_19) (i) :
     rangeIoi_2 sc.n (divisorsImage.b i) = divisorsImage.matrixInProof_19 * rangeIoi_2 sc.n (divisorsImage.a i) := by
   simp only [rangeIoi_2, NeZeroAlgebraicNumbersNoneData.b, NNReal.coe_mul, Real.coe_toNNReal _ hA, mul_div_assoc,
     integral_const_mul, Finset.mul_sum]
@@ -79,7 +79,7 @@ theorem valueNonneg_220 (n : ℕ) (a : ℕ → ℝ → ℝ≥0) : 0 ≤ rangeIoi
   Finset.sum_nonneg fun _ _ =>
     setIntegral_nonneg measurableSet_Ioi fun _ hμ => div_nonneg (NNReal.coe_nonneg _) (le_of_lt hμ)
 
-theorem divisorsImageIdentity_4 (divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c σ₀ σ₁ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl) {lo hi t : ℝ} (hIcoInclusion : divisorsImage.AddMonoidAlgebraCondition lo hi)
+theorem divisorsImageIdentity_4 (divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c σ₀ σ₁ carrierInProof_13 carrierInProof_14 N argumentInProof_130) {lo hi t : ℝ} (hIcoInclusion : divisorsImage.AddMonoidAlgebraCondition lo hi)
     (ht : hi ≤ t) :
     divisorsImage.singleIdentityLeD t ∅ = t * ∑ τ', rangeIoi_2 sc.n (divisorsImage.b (some (.inr divisorsImage.j), τ')) + divisorsImage.D₁ := by
   unfold NeZeroAlgebraicNumbersNoneData.singleIdentityLeD NeZeroAlgebraicNumbersNoneData.D₁ rangeIoi_7
@@ -102,14 +102,14 @@ namespace DataImpl
 
 variable {w : PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {c : ℕ} {σ₀ : Type} [Fintype σ₀] [DecidableEq σ₀]
   {carrierInProof_13 carrierInProof_14 : Type} [Fintype carrierInProof_13] [DecidableEq carrierInProof_13] [Fintype carrierInProof_14] [DecidableEq carrierInProof_14] {N : ℕ} [NeZero N]
-  {AlgebraicNumbersImpl : σ₀ ⊕ Unit → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)] {C : Type} [Fintype C] [DecidableEq C] {p : valuationSubringInProof L}
-  (D : DataImpl w sc g c σ₀ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl C p)
+  {argumentInProof_130 : σ₀ ⊕ Unit → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)] {C : Type} [Fintype C] [DecidableEq C] {p : valuationSubringInProof L}
+  (D : DataImpl w sc g c σ₀ carrierInProof_13 carrierInProof_14 N argumentInProof_130 C p)
 
 theorem distBound_200 {Γ : Type} {Z : MixedSampleSpace → Γ} (hZImpl : Loc Z) (t : ℝ≥0) (y : w.W.M.F)
     (hy : dist y ((t : ℝ).toNNReal • entropyFiltration w.W Z) ≤ 3) :
     dist (t • entropyFiltration (w.A.res p.1.P) Z) ((w.res p).resInProof y) ≤ 3 := by
   rw [Real.toNNReal_coe] at hy
-  rw [← ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.resIdentity_4 w.toSubmoduleMaskElimMaskData p hZImpl]
+  rw [← ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.resIdentity_4 w.toSubmoduleMaskElimMaskData p hZImpl]
   change dist (t • (w.res p).resInProof (entropyFiltration w.W Z)) _ ≤ 3
   rw [← (w.res p).resIdentity t, dist_comm]
   exact (ZeroFreeHalfPlane.Field.SubmoduleMaskElimMaskData.distBound_3 w.toSubmoduleMaskElimMaskData p y _).trans hy
@@ -136,7 +136,7 @@ theorem mulLeSubmonoidEnd (t : ℝ≥0) (ht1Impl : 1 ≤ t) (ht : D.hi ≤ t) (h
   have hA0Impl : 0 < D.divisorsImage.matrixInProof_19 := lt_of_lt_of_le hβ D.divisorsImage.hMatrixBound_3
   have hCoeffEqAlgebraMap : (1 : ℝ) ≤ t := by exact_mod_cast ht1Impl
   have hY : IsUniformLocal D.Y := D.divisorsImage.noneInProof (.inr ())
-  obtain ⟨y, hyI, distInProof_13, hyg⟩ := D.cur.hTLePow (t : ℝ) hCoeffEqAlgebraMap ht' (expIdentity w.D (AlgebraicNumbersImpl (.inr ())))
+  obtain ⟨y, hyI, distInProof_13, hyg⟩ := D.cur.hTLePow (t : ℝ) hCoeffEqAlgebraMap ht' (expIdentity w.D (argumentInProof_130 (.inr ())))
     (cardLeExp_5 hT0Impl.le (D.divisorsImage.hPowLeAlgebraicNumbers (.inr ())).2) D.Y hY (fun x => lieLeNorm (w.linearIndependentMemSubmodule 1) x)
     (rBound_19 (fun o h => h rfl) (by positivity)) ∅ (Finset.notMem_empty _) (by simp)
   have hdetImpl : (toidealMvPowerSeries !![0, 1; -1, 0] : Matrix (Fin 2) (Fin 2) (𝓞 L)).det = 1 := by
@@ -191,4 +191,4 @@ theorem submonoidEndBound (t : ℝ≥0) (ht1Impl : 1 ≤ t) (ht : D.hi ≤ t) (h
 
 end DataImpl
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.CurToNNRealTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.CurToNNRealTheory

@@ -1,6 +1,6 @@
 module
 
-public import P.BoxTileEstimates.TiledBoxFamilies.SubmoduleZMod2
+public import P.BoxTileEstimates.TiledBoxFamilies.ProfilesInterlace
 public import P.GaloisPrimeEstimates.ScaleParameters.TowerConstants
 public import P.GaloisPrimeEstimates.ScaleParameters.SpanUniv
 public import P.GaloisPrimeEstimates.ScaleParameters.RangeIoi
@@ -21,7 +21,7 @@ theorem cardSubmodule_8 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultraf
     (J : ∀ α, w.AtTopMeasureCondition sc (Q α) (st α)) (u : ℤ) (V : MixedSampleSpace → Box Q) (hV : IsUniformLocal V) :
     |radius ((famBox e (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) u).Y V) ^ 2 - rangeIoi_4 sc.n st| ≤
       Fintype.card σ * (100 * sc.e * sc.T) := by
-  set X : MixedSampleSpace → Box Q := fun o => e.mvPolynomialDvdAeval u (V o) with hX
+  set X : MixedSampleSpace → Box Q := fun o => e.boxShearEquiv u (V o) with hX
   have hXLeExp : IsUniformLocal X := FamilyOperations.comapGt (e.submoduleCondition_3 u) V hV
   have hpi := iffCardSubmoduleIndep.mp (show IsUniformLocal fun ω α => (fun α ω => X ω α) α ω from hXLeExp)
   have hc : ∀ α, ((J α).Y (fun o => X o α)).firstMoment = 0 ∧ IsFixedByStabilizer (fun o => X o α) ((J α).Y (fun o => X o α)) :=

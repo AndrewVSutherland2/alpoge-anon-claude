@@ -41,9 +41,9 @@ theorem icoGe_2 (hM : M.mass = 1) (T : Finset (OnePoint K)) (z : OnePoint K → 
   have hDistLeMulOfLe_2 {x} (h₁ : L2Filtration.PairingsCancelOnSteps α α' x) (h₂ : L2Filtration.PairingsCancelOnSteps β β' x) : L2Filtration.PairingsCancelOnSteps (α ⊞₂ β) (α' ⊞₂ β') x :=
     hDistLeMulOfLe.iffStepAddComm.2 (hNeSubmodule x (H.stepInProof_3.iffStepAddComm.1 h₂) (H.hValueEqZero_2.iffStepAddComm.1 h₁))
   have fib (t) : L2Filtration.PairingsCancelOnSteps (α ⊞₂ β) (α' ⊞₂ β') ((submoduleInProof_34 p T z).ringHomBound t) := submoduleIdentity_2 p T z t ▸ onePointLab p T z t hDistLeMulOfLe hz
-  obtain ⟨hFibre, J, hJImpl, isOpenMemTarget⟩ := zIdentityLeMul hM H hβ (submoduleInProof_34 p T z) fib (0 : K) (half_pos hε)
+  obtain ⟨hFibre, J, hJImpl, argumentInProof_479⟩ := zIdentityLeMul hM H hβ (submoduleInProof_34 p T z) fib (0 : K) (half_pos hε)
   obtain ⟨j₁, refine⟩ := distGe_4 (p := p) hM T z H.hValueEqZero_2 (max realInProof_75 hFibre) (half_pos hε)
-  obtain ⟨e, c, comapBound, -, normLeBoundedContinuousFunction, sum⟩ := isOpenMemTarget (max realInProof_75 hFibre) (le_max_right _ _) (max j₀ j₁)
+  obtain ⟨e, c, comapBound, -, normLeBoundedContinuousFunction, sum⟩ := argumentInProof_479 (max realInProof_75 hFibre) (le_max_right _ _) (max j₀ j₁)
   have : Nonempty (Fin J) := ⟨⟨0, hJImpl⟩⟩
   obtain ⟨i, -, hi⟩ := Finset.exists_le_of_sum_le (g := fun _ => ε / 2) Finset.univ_nonempty
     (sum.trans_eq (by simp))

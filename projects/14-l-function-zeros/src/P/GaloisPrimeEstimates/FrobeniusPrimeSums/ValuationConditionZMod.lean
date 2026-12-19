@@ -8,7 +8,7 @@ public import P.GaloisPrimeEstimates.FrobeniusPrimeSums.SurjectiveEqIdeal
 
 noncomputable section
 open scoped BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ZeroFreeHalfPlane.Field
 
 section underInProof_2
@@ -126,4 +126,4 @@ theorem powIff_4 {P : Nat.Primes} (hP : P ∈ submoduleAddSubmonoid) (n : ℕ) (
 
 end PairMemDomUpperData
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

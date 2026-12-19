@@ -92,9 +92,9 @@ private theorem trdegLeCardinal_3 {E L m p : Type} [Field E] [Field L] [Algebra 
   classical
   set F := IntermediateField.adjoin E (Set.range (Sum.elim v g))
   have hFInProof_2 : ∀ j, v j ∈ F := fun j => IntermediateField.subset_adjoin E _ ⟨Sum.inl j, rfl⟩
-  have constantHImpl : ∀ j, g j ∈ F := fun j => IntermediateField.subset_adjoin E _ ⟨Sum.inr j, rfl⟩
+  have argumentInProof_140 : ∀ j, g j ∈ F := fun j => IntermediateField.subset_adjoin E _ ⟨Sum.inr j, rfl⟩
   let v' : m → F := fun j => ⟨v j, hFInProof_2 j⟩
-  let g' : p → F := fun j => ⟨g j, constantHImpl j⟩
+  let g' : p → F := fun j => ⟨g j, argumentInProof_140 j⟩
   set F₀ := IntermediateField.adjoin E (Set.range g')
   have hmapImpl : F₀.map F.val = IntermediateField.adjoin E (Set.range g) := by
     rw [IntermediateField.adjoin_map, ← Set.range_comp]
@@ -142,7 +142,7 @@ private theorem isAlgebraicIntermediateField_26 {E L L' : Type} [Field E] [Field
   exact IsAlgebraic.tower_top_of_subalgebra_le (A := (IntermediateField.adjoin E (f '' s)).toSubalgebra)
     (B := (IntermediateField.adjoin E s').toSubalgebra) (IntermediateField.adjoin.mono E _ _ hs) h1
 
-section MeasureProdCondition
+section Auxiliary
 
 variable (S : UltrafilterTendstoTendstoCharZero) {C L K₂ : Type} [Field C] [Algebra S.k C] [Algebra S.E C] [IsScalarTower S.k S.E C]
   [Field L] [Algebra S.k L] [Algebra S.E L] [IsScalarTower S.k S.E L]
@@ -241,7 +241,7 @@ private theorem intermediateFieldMembership_14 (i : C →ₐ[S.E] K₂) (i' : L 
   rw [hxl, eq_inv_of_mul_eq_one_left hu]
   exact mul_mem (inv_mem (hmem _)) (hmem _)
 
-end MeasureProdCondition
+end Auxiliary
 
 variable (S : UltrafilterTendstoTendstoCharZero) {Ω C : Type} [Field Ω] [Algebra S.k Ω] [Algebra S.E Ω] [IsScalarTower S.k S.E Ω]
   [Field C] [Algebra S.k C] [Algebra S.E C] [IsScalarTower S.k S.E C] [Algebra C Ω] [IsScalarTower S.E C Ω]

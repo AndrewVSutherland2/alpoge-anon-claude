@@ -18,10 +18,10 @@ import P.VojtaSharpForm.GermDepthBounds.UnfoldLeSelfPow
 import P.VojtaSharpForm.GermDepthBounds.HlengthErr
 import P.VojtaSharpForm.GermDepthBounds.AdjoinRange2
 import P.VojtaSharpForm.GermDepthBounds.HcardToFinset
-import P.VojtaSharpForm.GermDepthBounds.LangCondition3
-import P.VojtaSharpForm.GermDepthBounds.LangCondition
-import P.VojtaSharpForm.GermDepthBounds.LangCondition4
-import P.VojtaSharpForm.GermDepthBounds.LangCondition2
+import P.VojtaSharpForm.GermDepthBounds.IteratedDerivativeSizeBound
+import P.VojtaSharpForm.GermDepthBounds.PlaceNonvanishingBound
+import P.VojtaSharpForm.GermDepthBounds.ValuationCoverPlaceBound
+import P.VojtaSharpForm.GermDepthBounds.PlaceLogJacobianBound
 import P.VojtaSharpForm.GermDepthBounds.PlaceNorm
 import P.VojtaSharpForm.GermDepthBounds.ArithmeticPoint
 import P.VarietiesOverNumberFields.SpecialisationAtPlaces.ErrCondition
@@ -34,11 +34,11 @@ open Arithmetic.CompleteVarieties (NumberFieldClosedsCondition NumberFieldClosed
 
 theorem parametersRegUnfoldHJdef : ComplementOneConditionOneCondition :=
   ⟨parametersReg, hcompHspan, numDen_6, equivOfBijective_5,
-    oneCondition, oneCondition_2, hcoordSizeDim, injectiveBasisHsurjInjective, langCondition_11, unfoldHJdef, subringLogMax, sqrtBound_22,
+    oneCondition, oneCondition_2, hcoordSizeDim, injectiveBasisHsurjInjective, exceptionalOrDiscrBound, unfoldHJdef, subringLogMax, sqrtBound_22,
     dsimpFinrank, logHcard, unfoldLeSelfPow⟩
 
 theorem adjoinRange_14 : HlengthErrErrConditionAdjoinRange :=
-  ⟨hlengthErr, adjoinRange_3, hcardToFinset, langCondition_9, langCondition_5, langCondition_6, langCondition_7,
+  ⟨hlengthErr, adjoinRange_3, hcardToFinset, rangeDerivationSizeBound, placeNonvanishingBound, existsChartBoundedAtPlace, placeLogJacobianBound,
     placeNorm, arithmeticPointIff, errCondition_2, errCondition_3, hsizeIndependent, hbalancedTower⟩
 
 theorem towerCondition_5 : TowerCondition_5 := towerCondition_2 hGGIndepHspanHsize boundedParameters parametersRegUnfoldHJdef

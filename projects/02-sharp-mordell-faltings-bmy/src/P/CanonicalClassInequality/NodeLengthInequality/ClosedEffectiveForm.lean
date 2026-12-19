@@ -48,7 +48,7 @@ theorem powBoundInProof_951 {A C T : ℝ≥0} (hA : 0 < A) (hC : 0 < C) (hT : 1 
   have hn : (0 : ℝ) ≤ n := by positivity
   nlinarith [mul_le_mul_of_nonneg_left h hn]
 
-theorem effectiveForm_20 (prodEqZero : UnderRingsCentreRedData) (hL : ElimInrCondition L t) [IsAlgClosed K] : EffectiveFormImpl L Ω (ringHomBound K t) := by
+theorem effectiveForm_20 (prodEqZero : UnderRingsCentreRedData) (hL : ElimInrCondition L t) [IsAlgClosed K] : IsEffective L Ω (ringHomBound K t) := by
   refine LatticeChernInequality.valuationBound_29.2 ⟨1, one_ne_zero, fun V hV => ?_⟩
   obtain ⟨b, hb⟩ := ((prodEqZero.under L Ω t hL K V).1).1 hV
   obtain ⟨τ, inlInProof_57, hτ, hf⟩ := maxDistinct_2 (t := t) hb
@@ -57,22 +57,22 @@ theorem effectiveForm_20 (prodEqZero : UnderRingsCentreRedData) (hL : ElimInrCon
 
 theorem effectiveForm_13 (k : SchemeBranchSmoothCurveIntegralData) (prodEqZero : UnderRingsCentreRedData) (hL : ElimInrCondition L t) [IsAlgClosed K] (N : IsPrimeTrdegCondition K) (c : FieldPointAbsoluteValueStrictData L t → Ω)
     (hc : ∀ b, c b ≠ 0) (hs : SubmoduleColIdentityCondition fun b => -logLeNatAbs (b.1 (c b)))
-    (hN : ∀ b V, ValuationConditionConjCondition b.1 V → ∀ u, GeneralPositionImpl N V u → algebraMap Ω K (c b) / u ∈ V) (q : ℚ)
-    (hq : (q : ℝ) < eNNRealLeBall fun b : FieldPointAbsoluteValueStrictData L t => -logLeNatAbs (b.1 (c b))) : EffectiveFormImpl L Ω (N - q • ringHomBound K t) := by
+    (hN : ∀ b V, ValuationConditionConjCondition b.1 V → ∀ u, IsLocalEquation N V u → algebraMap Ω K (c b) / u ∈ V) (q : ℚ)
+    (hq : (q : ℝ) < eNNRealLeBall fun b : FieldPointAbsoluteValueStrictData L t => -logLeNatAbs (b.1 (c b))) : IsEffective L Ω (N - q • ringHomBound K t) := by
   obtain ⟨hT, hTm, -⟩ := prodEqZero.redInProof_3 L Ω t hL
-  have aevalEqZero := k.meanInProof hL
+  have argumentInProof_447 := k.meanInProof hL
   have hPowEqLeTrans_14 : SubmoduleColIdentityCondition fun b : FieldPointAbsoluteValueStrictData L t => (q : ℝ) * logLeNatAbs (max 1 (b.1 t)) :=
-    SubmoduleColIdentityCondition.map₂ aevalEqZero.both (fun y _ => (q : ℝ) * y) (by simp) hT hT
+    SubmoduleColIdentityCondition.map₂ argumentInProof_447.both (fun y _ => (q : ℝ) * y) (by simp) hT hT
   have hψ : SubmoduleColIdentityCondition fun b : FieldPointAbsoluteValueStrictData L t => -logLeNatAbs (b.1 (c b)) + (q : ℝ) * logLeNatAbs (max 1 (b.1 t)) :=
-    SubmoduleColIdentityCondition.map₂ aevalEqZero.both (· + ·) (by simp) hs hPowEqLeTrans_14
+    SubmoduleColIdentityCondition.map₂ argumentInProof_447.both (· + ·) (by simp) hs hPowEqLeTrans_14
   have hm : eNNRealLeBall (fun b : FieldPointAbsoluteValueStrictData L t => -logLeNatAbs (b.1 (c b)) + (q : ℝ) * logLeNatAbs (max 1 (b.1 t))) =
       (eNNRealLeBall fun b : FieldPointAbsoluteValueStrictData L t => -logLeNatAbs (b.1 (c b))) - q := by
     have h1 : eNNRealLeBall (fun b : FieldPointAbsoluteValueStrictData L t => -logLeNatAbs (b.1 (c b)) + (q : ℝ) * logLeNatAbs (max 1 (b.1 t))) =
         (eNNRealLeBall fun b : FieldPointAbsoluteValueStrictData L t => -logLeNatAbs (b.1 (c b))) + eNNRealLeBall fun b : FieldPointAbsoluteValueStrictData L t => (q : ℝ) * logLeNatAbs (max 1 (b.1 t)) :=
-      aevalEqZero.vInProof.add _ _ hs hPowEqLeTrans_14
+      argumentInProof_447.vInProof.add _ _ hs hPowEqLeTrans_14
     have h2 : (eNNRealLeBall fun b : FieldPointAbsoluteValueStrictData L t => (q : ℝ) * logLeNatAbs (max 1 (b.1 t))) =
         (q : ℝ) * eNNRealLeBall fun b : FieldPointAbsoluteValueStrictData L t => logLeNatAbs (max 1 (b.1 t)) :=
-      aevalEqZero.vInProof.smul (q : ℝ) _ hT
+      argumentInProof_447.vInProof.smul (q : ℝ) _ hT
     rw [h1, h2, hTm]
     ring
   obtain ⟨a, ha0, ha⟩ := prodEqZero.bijectiveKer L Ω t hL _ hψ (by rw [hm]; linarith)

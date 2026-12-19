@@ -138,10 +138,10 @@ theorem existsSubmoduleNeZero_2 (hH : NeZeroMeasurableConditionCondition) : ∃ 
   rcases isEmpty_or_nonempty σ with hσ | ⟨⟨α₀⟩⟩
   · have hk0Impl : Fintype.card σ = 0 := Fintype.card_eq_zero
     have hA : A = ∅ := Finset.eq_empty_of_isEmpty A
-    have hArtinLSeriesIdentity_3 : w.spanUniv_7 N J X = 0 := by
+    have argumentInProof_266 : w.spanUniv_7 N J X = 0 := by
       unfold PairMemDomUpperData.spanUniv_7 PairMemDomUpperData.spanUniv_2
       rw [Finset.univ_eq_empty, spanEqZero_8]
-    rw [hk0Impl, hA, hArtinLSeriesIdentity_3]
+    rw [hk0Impl, hA, argumentInProof_266]
     simp [PairMemDomUpperData.rootInProof_3, ZeroFreeHalfPlane.boundedDegreeMvPolynomial_7]
   have hk1Impl : (1 : ℝ) ≤ Fintype.card σ := by exact_mod_cast Fintype.card_pos_iff.mpr ⟨α₀⟩
   have hkS : (Fintype.card σ : ℝ) ≤ S := hF.card_le

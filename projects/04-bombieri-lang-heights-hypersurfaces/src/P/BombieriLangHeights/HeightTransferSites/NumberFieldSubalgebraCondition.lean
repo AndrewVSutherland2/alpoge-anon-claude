@@ -140,7 +140,7 @@ theorem algebraMapEqMatrixDependent (two : NumberFieldSubalgebraCondition_7) {ρ
     by rw [div_mul_cancel₀ s₁ n₂]; exact reg _ n₁ r₁⟩
 
 theorem containsSpecialLinear_9 {G : ℕ → ℕ} (law : SizeCalculus.FamIsAlgebraicCondition G) {g : ℕ} (hM : M + 1 ≤ g) (hX : X.CardNatAbsCondition g) {s φ : X.K}
-    (hs : s ≠ 0) (hφ : Transcendental ℚ φ) (h : RegularImpl X 1 s) (h' : RegularImpl X 1 (φ * s)) : ContainsSpecialLinearImpl X ((M + 1) * G g) := by
+    (hs : s ≠ 0) (hφ : Transcendental ℚ φ) (h : RegularImpl X 1 s) (h' : RegularImpl X 1 (φ * s)) : CanonicalGeHyperplane X ((M + 1) * G g) := by
   refine containsSpecialLinear_8 fun b => ?_
   by_cases hb : IsAlgebraic ℚ (X.x b)
   · exact subEqOfMul hs h h' ((minpoly.monic hb.isIntegral).map (algebraMap ℚ X.K)).ne_zero

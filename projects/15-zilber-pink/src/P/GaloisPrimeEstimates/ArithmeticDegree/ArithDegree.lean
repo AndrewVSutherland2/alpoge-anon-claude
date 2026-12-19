@@ -23,7 +23,7 @@ open ArithmeticProofFramework.ZerosVariant
 @[expose] public section
 
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 theorem lamQuantitativeMaxLt (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (hw : AlgebraMapCondition_11 L) :
     ∀ δ : ℝ, 0 < δ → δ < 1 / 2 → TruncatedWeightedPrimeSumBound (frobeniusWeight L) (identityFrobeniusPrimes L) δ := by
@@ -40,4 +40,4 @@ theorem all_regularizedZeta_zeroFree_of_primeEstimateInputs (h : GaloisPrimeEsti
     weightedPrimeSumBound_of_truncated (primeConditionPrimeDiscr L) hValueNonneg hδ.le
       (lamQuantitativeMaxLt L (arithDegree h L) δ hValueNonneg hδ)
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

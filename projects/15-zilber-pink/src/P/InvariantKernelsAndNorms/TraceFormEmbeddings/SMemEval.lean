@@ -27,7 +27,7 @@ theorem sMemEval (f : modularFormInProof ψ a e A C U Ψ) : ∃ (S S' : Set (M n
       (∀ c ∈ C, Commute (κ c) G) ∧ ∀ j (W : Submodule ℚ R), (∀ z, (∀ y, Commute y z) → ∀ y ∈ U j, (z + star z) * κ y ∈ W) →
         ∀ x ∈ U j, G * κ x * star G ∈ W := by
   have sk := f.fx.sk
-  obtain ⟨AB, CardBoxCondition, ofRealIdentity_2, UniformBoundsImpl⟩ := f.le
+  obtain ⟨AB, CardBoxCondition, ofRealIdentity_2, argumentInProof_165⟩ := f.le
   obtain ⟨e1, e2, eCImpl⟩ := f.eeImpl
   obtain ⟨_, b, b', ν, hb, n1, n2Impl⟩ := f.fx.isUnitIffEval
   obtain ⟨toSubringInProof, c, c', hc, -⟩ := traceEqOne f.nd
@@ -36,9 +36,9 @@ theorem sMemEval (f : modularFormInProof ψ a e A C U Ψ) : ∃ (S S' : Set (M n
     simpa only [sk.mul, e2, ← mul_assoc] using! congrArg (ringHomEqSupport ψ) (show e * x * e = x from p.2)⟩
   obtain ⟨_, d, hd, d0⟩ := traceNeZero_2 (U := C₀) (ringHomEqSupport ψ) modularFormDiscriminant_2 sk.ddImpl (fun x y => by rw [← sk.algebraicIndependentEqZero, sk.mul, sk.ddImpl]) fun x p h => by_contra fun z =>
     (f.pos x p.1 p.2 z).ne' ((trace_mul_comm _ _).trans (h _ (modularFormDiscriminant_2 x p)))
-  have finsuppStrictBound : ∀ i, 0 < (ringHomEqSupport ψ (d i) * d i).trace⁻¹ := fun i => inv_pos.2 (f.pos _ (hd.m i).1 (hd.m i).2 fun z => d0 i (by simp [z]))
+  have argumentInProof_399 : ∀ i, 0 < (ringHomEqSupport ψ (d i) * d i).trace⁻¹ := fun i => inv_pos.2 (f.pos _ (hd.m i).1 (hd.m i).2 fun z => d0 i (by simp [z]))
   generalize hw : (fun i => (ringHomEqSupport ψ (d i) * d i).trace⁻¹) = w
-  simp only [congrFun hw] at hd finsuppStrictBound
+  simp only [congrFun hw] at hd argumentInProof_399
   have hLinearMapEqInfLeLeft : ∀ y, (∀ x ∈ A, Commute x y) → ∀ x ∈ C₀, y * x ∈ C₀ ∧ x * y ∈ C₀ := fun y p x r => by
     have : e * x * e = x := r.2
     exact ⟨⟨C.mul_mem (f.mvPolynomialNeAeval y p).1 r.1, show e * (y * x) * e = y * x by
@@ -105,7 +105,7 @@ theorem sMemEval (f : modularFormInProof ψ a e A C U Ψ) : ∃ (S S' : Set (M n
   have maxInProof_7 : ∀ x ∈ C₀, Commute (κ x) g := fun x p => by
     obtain ⟨-, -, j, hj⟩ := r.st _ (add_mem (mul_mem (colIdentityMemValuationSubring _ (r.st u hSInlInr).1) hAddMemIdentity) (nsmul_mem (mul_mem (colIdentityMemValuationSubring 1 (one_mem _)) hSInlInr) q))
     have := starStarMulEq r.existsSubalgebraIsAlgebraic r.pos (w := w) (k := fun i => κ (d i)) (k' := fun i => star g * κ (d i) * g) (N := q ^ 3 * N) (t := -j)
-      (fun i => ⟨finsuppStrictBound i, (inlInProof_2 _ (hd.m i).1 (hd.m i).2).1, (inlInProof_2 _ (hd.m i).1 (hd.m i).2).2, by
+      (fun i => ⟨argumentInProof_399 i, (inlInProof_2 _ (hd.m i).1 (hd.m i).2).1, (inlInProof_2 _ (hd.m i).1 (hd.m i).2).2, by
         simp only [star_mul, star_star, mul_assoc, r.algebraMapIdentity_3 (star g), g2, mul_one, ← mul_assoc g, one_mul]⟩) (by
         have p1 := hP 1
         have p2 := congrArg (· * g) (hP (star g))
@@ -174,7 +174,7 @@ theorem sMemEval (f : modularFormInProof ψ a e A C U Ψ) : ∃ (S S' : Set (M n
     simpa only [univ_unique, sum_singleton, map_one, star_one, one_smul, one_mul, k.one] using factorialBound _ (.inl (.inl rfl)) 2
   have e3Impl : 1 + s x + grpOver (s x) = 1 + (q ^ 3 * N) • q ^ 5 • (s u + grpOver (s u)) := by
     simp only [← hx, map_nsmul]; module
-  have rangeMeasure : s x * up Z e = s x := by rw [← (t.sl (CardBoxCondition eCImpl) x).2, ← hx, smul_mul_assoc, valuationIdentity_15]
+  have argumentInProof_501 : s x * up Z e = s x := by rw [← (t.sl (CardBoxCondition eCImpl) x).2, ← hx, smul_mul_assoc, valuationIdentity_15]
   obtain ⟨h1, h2, h3, h4⟩ := f.pull (O := O) τ (fun z m => ⟨(isIntegral_algHom_iff (algebraMap Z R).toIntAlgHom inj).1 (r.st _ m).2.1,
     fun h => by_contra fun z0 => by
       obtain ⟨v, hvImpl⟩ := (r.cenImpl _ fun _ => (Algebra.commutes z _).symm).2 m ((map_ne_zero_iff _ inj).2 z0)
@@ -186,9 +186,9 @@ theorem sMemEval (f : modularFormInProof ψ a e A C U Ψ) : ∃ (S S' : Set (M n
       simp only [map_mul, map_add, map_one] at prodEqMul
       rw [map_add, map_add, sk.ackMembership, ← t.hStarEqGrpOver, show ringHomEqSupport ψ (s x) = grpOver (s (star x)) by rw [t.hStarEqGrpOver, mapMatrixIdentity_11, grpOverIdentity_11]]
       linear_combination (norm := noncomm_ring) m1 + prodEqMul + oneMemPow (star x) x + powBoundInProof (star x) x) (by
-      have := congrArg grpOver rangeMeasure
+      have := congrArg grpOver argumentInProof_501
       rw [map_mul, mapMatrixIdentity_4] at this
-      linear_combination (norm := noncomm_ring) -rangeMeasure - this) fun y p h => by
+      linear_combination (norm := noncomm_ring) -argumentInProof_501 - this) fun y p h => by
       have := sc (CardBoxCondition p) (hx ▸ (submoduleInProof_54 (maxInProof_7 y ⟨p, h⟩)).smul_right _ : Commute (κ y) x)
       exact ((Commute.one_right _).add_right this).add_right (by simpa only [mapMatrixIdentity_4] using this.map grpOver)
   have bG : grpOver (subringInProof_10 Ψ (1 + s x + grpOver (s x))) = subringInProof_10 Ψ (1 + s x + grpOver (s x)) := by
@@ -223,9 +223,9 @@ theorem sMemEval (f : modularFormInProof ψ a e A C U Ψ) : ∃ (S S' : Set (M n
   have hBp := congrArg grpOver ez
   simp only [map_mul, mapMatrixIdentity_11, bG, mapMatrixIdentity_4, map_sum, grpOverEqStar] at hBp
   refine (W.smul_mem_iff (two_ne_zero (α := ℚ))).1 ?_
-  rw [monoMvPolynomial, ← t.pu (UniformBoundsImpl j y p), ← t.pm aG, ← t.pm (aG.mul_right (Commute.map (UniformBoundsImpl j y p) (up Z))), two_smul, ← map_add,
+  rw [monoMvPolynomial, ← t.pu (argumentInProof_165 j y p), ← t.pm aG, ← t.pm (aG.mul_right (Commute.map (argumentInProof_165 j y p) (up Z))), two_smul, ← map_add,
     congrArg₂ (· + ·) ez hBp, ← sum_add_distrib, map_sum]
-  exact sum_mem fun i _ => by simpa only [← add_smul, map_smul, t.pu (UniformBoundsImpl j _ (hvImpl i)), ← algebraMap_star_comm, ← map_add,
+  exact sum_mem fun i _ => by simpa only [← add_smul, map_smul, t.pu (argumentInProof_165 j _ (hvImpl i)), ← algebraMap_star_comm, ← map_add,
     ← Algebra.smul_def] using h _ (fun _ => (Algebra.commutes (z i) _).symm) _ (hvImpl i)
 
 end PureShimura.MulLeftRightNsmulMemTheory

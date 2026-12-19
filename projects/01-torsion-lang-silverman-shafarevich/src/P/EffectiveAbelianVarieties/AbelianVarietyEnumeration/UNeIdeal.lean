@@ -49,19 +49,19 @@ theorem SubmoduleCondition_3.aEqAdd (h : SubmoduleCondition_3 ι X.θ a₀) (t :
       (∀ c b, subIffIdeal 9 (fun s => ρ (w s)) (fun c => ρ (ϑ c)) c b = ρ (x c b)) ∧ ∀ c b, subIffIdeal 9 E X.θ c b = X.θ a₀ * x c b :=
     ⟨fun c b => w (subIsSymm (natDegreeEqEval b) (9 • c)) * ϑ (9 • c + natDegreeEqEval b), fun c b => (map_mul ρ _ _).symm, fun c b => by
       rw [subIffIdeal, hθ (9 • c + natDegreeEqEval b), mul_left_comm, MulMemClass.coe_mul]⟩
-  have isOpenMemTarget (b) : ‖ι (x a b - κ * x a' b)‖ < 1 := by
+  have argumentInProof_479 (b) : ‖ι (x a b - κ * x a' b)‖ < 1 := by
     have := k b
     rwa [v', v', mul_left_comm, ← mul_sub, map_mul, norm_mul, mul_lt_iff_lt_one_right pos] at this
   have law : ComplexTori.T.LawMvPolynomialIsWeightedData 3 (subIffIdeal 9 (fun s => ρ (w s)) fun c => ρ (ϑ c)) := ComplexTori.T.ringAut matrixInProof_21 (by decide) three supp
   have κ₁ : κ ∈ R := by
     obtain ⟨b, hb⟩ := Function.ne_iff.1 (law.ne a')
     rw [v] at hb
-    have := (hR _).1 (R.sub_mem (x a b).2 ((hR _).2 (isOpenMemTarget b).le))
+    have := (hR _).1 (R.sub_mem (x a b).2 ((hR _).2 (argumentInProof_479 b).le))
     rw [sub_sub_cancel, map_mul, norm_mul] at this
     exact (hR _).2 ((le_mul_of_one_le_right (norm_nonneg _) (not_lt.1 (mt (hρ _).2 hb))).trans this)
   obtain ⟨d, hd⟩ := ComplexTori.T.SubSubEqAddSubDvdOfPowEqOneTheory.addIdentity_350 law (a := a) (a' := a') (c := ρ ⟨κ, κ₁⟩) (funext fun b => by
     rw [Pi.smul_apply, v, v, smul_eq_mul, ← map_mul, ← sub_eq_zero, ← map_sub]
-    exact (hρ _).2 (isOpenMemTarget b)) (-a')
+    exact (hρ _).2 (argumentInProof_479 b)) (-a')
   rw [add_neg_cancel, ← sub_eq_add_neg] at hd
   exact ComplexTori.T.aMemSubmodule_9 matrixInProof_21 Nat.prime_three three supp prim (mt (CharP.cast_eq_zero_iff F p N).1 n) o hd
 

@@ -43,8 +43,8 @@ theorem maxIdentity (boundedDegreePolynomial : SiegelModularVarieties.SubringBas
 theorem coreConditionEqArithmeticAction (up : CoreConditionArithmeticAction) (s : IsStarProjectionCondition D) (h : submonoidEnd_2 D 1 r τ B q) {N : ℕ} (n : 0 < N) : ∃ Γ Y, MatrixZModCondition D Γ Y ∧ ∀ γ ∈ Γ, ∃ δ : SiegelModularVarieties.submoduleAddSubmonoid g,
     SiegelModularVarieties.CoreCondition N δ.1 1 ∧ ∀ y ∈ D.X, τ (arithmeticAction γ y) = SiegelModularVarieties.arithmeticActionImpl δ.1 (τ y) := by
   obtain ⟨c, up⟩ := up D.n g q
-  have l : B ≤ B + (isKillingDistinct D.L ℤ).det.natAbs := Nat.le_add_right _ _
-  exact (up D 1 r τ (B + (isKillingDistinct D.L ℤ).det.natAbs) le_rfl s ((Int.natCast_natAbs _).ge.trans (Nat.cast_le.2 (Nat.le_add_left _ _))) (submonoidEnd_6 h l) rfl N n).imp fun _ a => ⟨_, a⟩
+  have l : B ≤ B + (killingMatrix D.L ℤ).det.natAbs := Nat.le_add_right _ _
+  exact (up D 1 r τ (B + (killingMatrix D.L ℤ).det.natAbs) le_rfl s ((Int.natCast_natAbs _).ge.trans (Nat.cast_le.2 (Nat.le_add_left _ _))) (submonoidEnd_6 h l) rfl N n).imp fun _ a => ⟨_, a⟩
 
 variable (h : submonoidEnd_2 D 1 r τ B q)
 include h

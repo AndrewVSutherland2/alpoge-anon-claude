@@ -2,7 +2,7 @@ module
 
 public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.ResidueField
 public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.Subring2
-public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.ExistsLocalResolutionDataArtin
+public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.ExistsAdmReduced
 public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.ExpIdentityLePow
 public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.PowEqRange
 public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.MatrixLePow
@@ -20,13 +20,13 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMet
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem expIdentityLeSpanUniv (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem expIdentityLeSpanUniv (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ F : E.NeZeroSubmoduleExpIdentityMLeNData, (F.M : ℝ) ≤ E.Z ^ κ → ∀ X₀ : MixedSampleSpace → expIdentity E.w.D F.q,
       IsUniformLocal (fun ω => (X₀ ω, fun k => F.elimInProof_4 k ω)) →
       E.S.b (spanUniv_25 F X₀) (E.mLeN_2 (E.ℛ.fractionRingAlgebraMap F.residueIdentity F.q X₀ ⊞₂ spanUniv_13 F)) - E.g.β * (E.Z ^ k)⁻¹ ≤
         E.S.b (spanUniv_25 F X₀) (E.mLeN_2 (residueFieldInProof F X₀)) := by
   intro κ k
-  obtain ⟨c₁, hc₁⟩ := IsGaloisMeasureTheoryTheory.existsLocalResolutionDataArtin (L := L)
+  obtain ⟨c₁, hc₁⟩ := IsGaloisMeasureTheoryTheory.exists_adm_reduced (L := L)
   obtain ⟨c₂, hc₂⟩ := IsGaloisMeasureTheoryTheory.expIdentityLePow_5 (L := L) κ
   refine ⟨c₁ + c₂ + κ + k + 8, ?_⟩
   intro E hE F hM X₀ hU

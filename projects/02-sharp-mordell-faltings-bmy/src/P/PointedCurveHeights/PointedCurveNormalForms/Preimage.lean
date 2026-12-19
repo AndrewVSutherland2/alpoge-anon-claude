@@ -4,7 +4,7 @@ noncomputable section
 
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.BaseChange
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.BaseChange
 open HahnSeries (single)
 
 variable {R R' : Type} [CommRing R] [CommRing R'] {g : ℕ}
@@ -18,7 +18,7 @@ def toFunAlgebraMap (ρ : R →+* R') : R⸨X⸩ →+* R'⸨X⸩ where
 
 theorem arithmeticGenusEq (ρ : R →+* R') (y : R⸨X⸩) : toFunAlgebraMap ρ y = y.map ρ := rfl
 
-theorem submoduleSystemIdentity_3 (ρ : R →+* R') (a : R) (y : R⸨X⸩) : (a • y).map ρ = ρ a • y.map ρ := by
+theorem laurentSeries_map_smul (ρ : R →+* R') (a : R) (y : R⸨X⸩) : (a • y).map ρ = ρ a • y.map ρ := by
   ext n; simp
 
 theorem singleIdentity_28 (ρ : R →+* R') (n : ℤ) (a : R) : (single n a).map ρ = single n (ρ a) := by
@@ -66,7 +66,7 @@ theorem algebraMapMemSubmodule (ρ : R →+* R') {s : Set R⸨X⸩} {y : R⸨X�
   | mem x hx => exact Submodule.subset_span ⟨x, hx, rfl⟩
   | zero => rw [← arithmeticGenusEq, map_zero]; exact zero_mem _
   | add x z _ _ hx hz => rw [← arithmeticGenusEq, map_add]; exact add_mem hx hz
-  | smul a x _ hx => rw [submoduleSystemIdentity_3]; exact Submodule.smul_mem _ _ hx
+  | smul a x _ hx => rw [laurentSeries_map_smul]; exact Submodule.smul_mem _ _ hx
 
 theorem isAdmissibleInProof_2 (ρ : R →+* R') {C : MvPolynomialPolynomialConstBallData R g} (hC : C.IsAdmissibleImpl) : (C.map ρ).IsAdmissibleImpl where
   card := hC.card
@@ -185,7 +185,7 @@ theorem existsIsAdmissible {R₀ : Type} [CommRing R₀] (ρ : R₀ →+* R) (h�
       apply hinj
       show P₀.map ρ = (∑ᶠ l : ℕ, P₀.coeff (-(l : ℤ)) • C₀.f l).map ρ
       rw [← arithmeticGenusEq, ← arithmeticGenusEq, map_finsum (toFunAlgebraMap ρ) hfin]
-      simp only [arithmeticGenusEq, submoduleSystemIdentity_3, hf]
+      simp only [arithmeticGenusEq, laurentSeries_map_smul, hf]
       rw [hP, (hdec _).1 hmem]
       congr 1
       ext1 l
@@ -203,4 +203,4 @@ theorem existsIsAdmissible {R₀ : Type} [CommRing R₀] (ρ : R₀ →+* R) (h�
     rw [hcoeff, map_zero]
     exact hE j w hw
 
-end Arithmetic.MilnorWood.GenusImpl.BaseChange
+end Arithmetic.MilnorWood.PointedCurveNormalForms.BaseChange

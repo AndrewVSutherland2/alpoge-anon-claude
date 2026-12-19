@@ -88,7 +88,7 @@ theorem reprIff {n : ℕ} (d : Module.finrank K 𝔤 = n) : ∃ B : Module.Basis
         simp [sum_lie, b.lie_h_f, ← Int.cast_smul_eq_zsmul K, smul_smul, ← Finset.sum_smul, hc]) m).elim
         fun k e => ⟨_, neg_ne_zero.2 (Nat.cast_add_one_ne_zero k), by rw [neg_smul, ← e, neg_lie, neg_neg]⟩
   let Q := (Rat.castHom K).fieldRange
-  have hMap : ∀ j, ∀ y ∈ cl s, killingForm K 𝔤 (b.h j) y ∈ Q := fun j =>
+  have argumentInProof_413 : ∀ j, ∀ y ∈ cl s, killingForm K 𝔤 (b.h j) y ∈ Q := fun j =>
     (mBound_2 (Q.toAddSubgroup.comap (killingForm K 𝔤 (b.h j)).toAddMonoidHom)).2 fun y m => by
       change killingForm K 𝔤 (b.h j) y ∈ Q
       obtain ⟨i, rfl⟩ | m := cs y m
@@ -110,7 +110,7 @@ theorem reprIff {n : ℕ} (d : Module.finrank K 𝔤 = n) : ∃ B : Module.Basis
     | s i _ ih => exact fun y k => traceForm_apply_lie_apply' K 𝔤 𝔤 (b'.e i) _ y ▸ neg_mem (ih _ (colIdentity _ (a' i) y k))
   have matrixInProof_58 : ∀ j, ∀ y ∈ cl s, ∃ q : ℚ, (q : K) = killingForm K 𝔤 (B j) y := fun j => by
     obtain ⟨i, e⟩ | m | m := cs _ (b2Impl j)
-    exacts [e ▸ hMap i, km b hMap (fun i => s2 _ (.g i)) _ m, km b.symm (fun j y k => by simpa using hMap j y k)
+    exacts [e ▸ argumentInProof_413 i, km b argumentInProof_413 (fun i => s2 _ (.g i)) _ m, km b.symm (fun j y k => by simpa using argumentInProof_413 j y k)
       (fun i => s3Impl _ (.g i)) _ m]
   choose G g using fun i j => matrixInProof_58 i _ (sc (b2Impl j))
   have nd : ∀ y, (∀ j, killingForm K 𝔤 (B j) y = 0) → y = 0 := fun y k => (IsKilling.ker_killingForm_eq_bot K 𝔤).le

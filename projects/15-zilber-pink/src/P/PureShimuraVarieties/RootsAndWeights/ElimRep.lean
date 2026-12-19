@@ -34,12 +34,12 @@ theorem InlCondition.valuationIdentity_6 (R : InlCondition L J E ι) (cm : Finit
   obtain ⟨τ, p, q⟩ := isSymmEqFromRows (e _ rfl).1 (e _ rfl).2
   exact ⟨g, _, ⟨⟨ρ, z, t, τ, Fintype.linearIndependent_iff.2 fun c u => congrFun (R.cEqZero_7 ((singleIdentity_20 _ _).trans ((a c).1 u))),
     fun i j => (a _).2 i j (by rw [← R.lie, singleIdentity_20]; simp only [singleIdentity_36, Rat.cast_intCast]), b, c, d, p, q⟩⟩⟩
-theorem existsZeroPowTwoNeZero (h : 0 ∈ pts L) : ∃ g m, Nonempty (SymplecticEmbeddingZilberPink.UniformlyEncardCondition L 0 g m) := by
-  obtain ⟨z, T, a, b, c, d⟩ := ofRealEqFromRows (Q := -isKillingDistinct L ℚ) (by
+theorem existsZeroPowTwoNeZero (h : 0 ∈ periodPoints L) : ∃ g m, Nonempty (SymplecticEmbeddingZilberPink.UniformlyEncardCondition L 0 g m) := by
+  obtain ⟨z, T, a, b, c, d⟩ := ofRealEqFromRows (Q := -killingMatrix L ℚ) (by
     have := h.2
     rw [valueEqZero, zero_pow two_ne_zero, smul_zero, add_zero, mul_one] at this
     convert this using 1
-    ext; simp [isKillingDistinct])
+    ext; simp [killingMatrix])
   have s : ∀ x : MatrixMvPolynomialCondition n ℚ, ad L ℚ x = ∑ k, x k • ad L ℚ (Pi.single k 1) := fun x => by
     conv_lhs => rw [pi_eq_sum_univ' x]
     simp only [sumIdentity_2, matrixMapSmulEq]
@@ -80,7 +80,7 @@ theorem conNeIff (h : TwoNegPosLieSubalgebraData A) {l μ : Fin r → ℤ} (z : 
   simpa only [zero_vecMul, sub_zero] using q j m o 0 .z
 
 attribute [local instance 100] LieRing.ofAssociativeRing in
-theorem rangeIdentity_27 (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤) (hJImpl : J ∈ pts L) (cm : FiniteDimensionalStarCondition E) (z : J ≠ 0) {g m} (C : SymplecticEmbeddingZilberPink.UniformlyEncardCondition L J g m) :
+theorem rangeIdentity_27 (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤) (hJImpl : J ∈ periodPoints L) (cm : FiniteDimensionalStarCondition E) (z : J ≠ 0) {g m} (C : SymplecticEmbeddingZilberPink.UniformlyEncardCondition L J g m) :
     Ab A (Set.range P.μ) := by
   let φ : SiegelModularVarieties.matrixSymplecticGroup g ℚ →+* SiegelModularVarieties.matrixSymplecticGroup g ℂ := (Rat.castHom ℂ).mapMatrix
   obtain ⟨ρ, hρ⟩ : ∃ ρ : MatrixMvPolynomialCondition n ℂ →ₗ[ℂ] SiegelModularVarieties.matrixSymplecticGroup g ℂ, ∀ x, ρ x = ∑ k, x k • φ (C.ρ k) :=
@@ -113,7 +113,7 @@ theorem rangeIdentity_27 (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤) 
     rw [ofRealIdentity, add_lie, smul_lie, lie, u, map_smul, smul_smul, hρ y]
     simp only [sum_lie, lie_sum, smul_lie, lie_smul, Ring.lie_def (φ _), ← map_mul, (C.cenImpl _).1, sub_self, smul_zero,
       Finset.sum_const_zero, add_zero]
-  have mapDomainEqDegree : ∀ σ, KeepKeepData A l (P.μ σ) := fun σ => by
+  have argumentInProof_483 : ∀ σ, KeepKeepData A l (P.μ σ) := fun σ => by
     have a := fun i => And.intro ((axImpl _ _ (P.torsionPoints σ i)).trans (congrArg (· • _) (by ring : _ = P.μ σ i * (2 * I))))
       ((axImpl _ _ (PullBindCondition.relIndexIdentity P cm σ i)).trans (congrArg (· • _) (by ring : _ = -(P.μ σ i * (2 * I)))))
     obtain ⟨c, w⟩ := FiniteDimensionalLieModuleCondition.z (A := A) (l := l) (v := σ ∘ v) a (fun u => v0 (funext fun i => σ.map_eq_zero_iff.1 (congrFun u i)))
@@ -131,7 +131,7 @@ theorem rangeIdentity_27 (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤) 
       | s m i _ ih => exact ih.s (pderivGt σ) P.aevalIff_3.1.two (ne σ) a i
     exact fun m m' o o' => (k m o).starIdentity (fun w => (mulVec_mulVec _ _ _).trans (by rw [sq, neg_mulVec, one_mulVec])) (k m' o')
   obtain ⟨σ, u⟩ := valueNeZero_34 P hJImpl z
-  exact ⟨l, ⟨analyticAtInProof, conNeIff P.aevalIff_3.1 u (mapDomainEqDegree σ)⟩, Set.forall_mem_range.2 mapDomainEqDegree⟩
+  exact ⟨l, ⟨analyticAtInProof, conNeIff P.aevalIff_3.1 u (argumentInProof_483 σ)⟩, Set.forall_mem_range.2 argumentInProof_483⟩
 
 theorem elimRep : SubringCharZeroCondition := fun _ _ _ hJImpl _ _ _ P cm => ⟨fun h => h.elim (fun e => by subst e; exact existsZeroPowTwoNeZero hJImpl) fun a =>
   let ⟨_, _, ⟨R⟩⟩ := rep P hJImpl cm a; R.valuationIdentity_6 cm, fun ⟨_, _, ⟨C⟩⟩ => or_iff_not_imp_left.2 fun z => rangeIdentity_27 P hJImpl cm z C⟩

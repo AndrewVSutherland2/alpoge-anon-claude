@@ -1,5 +1,5 @@
 import P.TranscendenceValuations.ProjectiveEndomorphisms.BindCondition
-import P.TranscendenceValuations.ProjectiveEndomorphisms.SubmoduleSystem
+import P.TranscendenceValuations.ProjectiveEndomorphisms.PreperiodicUpToScalar
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
 
@@ -14,13 +14,13 @@ theorem aNonpos {a C : ℝ} (e2 : 2 ≤ e) (h : ∀ n, ∃ m, n ≤ m ∧ (e : �
   obtain ⟨n, hn⟩ := exists_nat_gt (C / a)
   obtain ⟨m, l, h⟩ := h n
   exact (((le_div_iff₀ a0).2 h).trans_lt hn).not_ge (by exact_mod_cast l.trans (Nat.lt_pow_self e2).le)
-theorem arithmeticActionLeC (f : EncPrimrecCondition K N e) : ∃ C, ∀ z, |ht (f.arithmeticActionImpl z) - e * ht z| ≤ C := by
+theorem arithmeticActionLeC (f : EncPrimrecCondition K N e) : ∃ C, ∀ z, |ht (f.evalVec z) - e * ht z| ≤ C := by
   obtain ⟨C, h⟩ := FunctionFieldHeights.logHeightLeC f.F e f.hom f.wEqZero
   refine ⟨C / finrank ℚ K, fun z => ?_⟩
   rw [ht, ht, ← mul_div_assoc, ← sub_div, abs_div, Nat.abs_cast]
   exact div_le_div_of_nonneg_right (h z) (finrankStrictBound_2 K).le
 theorem impGcongrSubset (h : ε ≤ ε') : arithmeticActionSubring f ε ⊆ arithmeticActionSubring f ε' := fun _ a => ⟨a.1, a.2.imp fun _ b n => (b n).trans (by gcongr)⟩
-theorem arithmeticActionMembership_20 (n : ℕ) (h : (e ^ n : ℕ) * ε ≤ ε') : ∀ x ∈ arithmeticActionSubring f ε, (f.isHomogeneousEqMatrix n).arithmeticActionImpl x ∈ arithmeticActionSubring f ε' := fun x a =>
+theorem arithmeticActionMembership_20 (n : ℕ) (h : (e ^ n : ℕ) * ε ≤ ε') : ∀ x ∈ arithmeticActionSubring f ε, (f.isHomogeneousEqMatrix n).evalVec x ∈ arithmeticActionSubring f ε' := fun x a =>
   impGcongrSubset h ⟨EncPrimrecCondition.arithmeticActionNeZero _ a.1, a.2.imp fun _ b m => by
     rw [EncPrimrecCondition.arithmeticActionIdentity_35, ← Function.iterate_add_apply]
     exact (b _).trans_eq (by push_cast; ring)⟩
@@ -39,12 +39,12 @@ theorem conjIdentity_2 (u : GL (Fin (N + 1)) K) : arithmeticActionSubring (f.con
   obtain ⟨C, h⟩ := arithmeticActionLeC (EncPrimrecCondition.natDegreeNeEval u)
   simp only [EncPrimrecCondition.arithmeticActionIdentity_33, Nat.cast_one, one_mul, abs_le] at h
   simp only [arithmeticActionSubring, Set.mem_ofPred_eq, ← s, i.ne_iff' (mulVec_zero _)]
-  exact and_congr_right fun _ => ⟨fun ⟨c, a⟩ => ⟨c + C, fun n => by linarith [a n, (h (f.arithmeticActionImpl^[n] x)).1]⟩,
-    fun ⟨c, a⟩ => ⟨c + C, fun n => by linarith [a n, (h (f.arithmeticActionImpl^[n] x)).2]⟩⟩
-theorem arithmeticActionSucc_2 (e2 : 2 ≤ e) {C : ℝ} (C0 : 0 ≤ C) (h : ∀ z, z ≠ 0 → e * ht z ≤ ht (f.arithmeticActionImpl z) + C) : SubmoduleCondition (C + ε) (arithmeticActionSubring f ε) := by
+  exact and_congr_right fun _ => ⟨fun ⟨c, a⟩ => ⟨c + C, fun n => by linarith [a n, (h (f.evalVec^[n] x)).1]⟩,
+    fun ⟨c, a⟩ => ⟨c + C, fun n => by linarith [a n, (h (f.evalVec^[n] x)).2]⟩⟩
+theorem arithmeticActionSucc_2 (e2 : 2 ≤ e) {C : ℝ} (C0 : 0 ≤ C) (h : ∀ z, z ≠ 0 → e * ht z ≤ ht (f.evalVec z) + C) : SubmoduleCondition (C + ε) (arithmeticActionSubring f ε) := by
   rintro x ⟨a, c, b⟩
   have e1 : (2 : ℝ) ≤ e := by exact_mod_cast e2
-  have s : ∀ n, (e : ℝ) ^ n * (ht x - C) ≤ ht (f.arithmeticActionImpl^[n] x) - C := fun n => by
+  have s : ∀ n, (e : ℝ) ^ n * (ht x - C) ≤ ht (f.evalVec^[n] x) - C := fun n => by
     induction n with
     | zero => simp
     | succ n ih =>
@@ -57,7 +57,7 @@ theorem existsExistsNatGeAbsNonneg (e2 : 2 ≤ e) : ∃ U : ℕ, SubmoduleCondit
   obtain ⟨U, hU⟩ := exists_nat_ge (C + ε)
   exact ⟨U, fun x a => ⟨a.1, (arithmeticActionSucc_2 e2 ((abs_nonneg _).trans (h 0))
     (fun z _ => neg_le_sub_iff_le_add.1 (abs_le.1 (h z)).1) x a).2.trans hU⟩⟩
-theorem matrixLeAddRight (e2 : 2 ≤ e) {V : ℝ} (valueEqZero_27 : 0 ≤ V) (h : e * ε ≤ ε') (h' : ε ≤ ε') (o : subalgebraMvPolynomial k (arithmeticActionSubring f ε') fun x => ht x ≤ V)
+theorem matrixLeAddRight (e2 : 2 ≤ e) {V : ℝ} (argumentInProof_442 : 0 ≤ V) (h : e * ε ≤ ε') (h' : ε ≤ ε') (o : subalgebraMvPolynomial k (arithmeticActionSubring f ε') fun x => ht x ≤ V)
     (g : GeneralPositionImpl (2 * (ProjectiveDynamics.X.submoduleInProof_8 N e + e) + (k + e * k)) (arithmeticActionSubring f ε)) : SubmoduleCondition (coeffEqSupport N (ProjectiveDynamics.X.submoduleInProof_8 N e + e) * (V + 1) + 1) (arithmeticActionSubring f 1) :=
   arithmeticActionSucc_2 e2 (by positivity) fun _ => mulLeArithmeticAction (Y := {x ∈ arithmeticActionSubring f ε' | ht x ≤ V}) (fun i => by
       obtain ⟨A, -, w⟩ := ProjectiveDynamics.X.matrixInProof_125 f (by omega) (Nat.le_add_right _ _) (isHomogeneous_X_pow i _)
@@ -71,7 +71,7 @@ theorem xMemXIdentity (e2 : 2 ≤ e) (f : ProjectiveEndomorphism K N e) {x : MvP
   have C0 := (abs_nonneg _).trans (h 0)
   have e1 : (2 : ℝ) ≤ e := by exact_mod_cast e2
   have p : ∀ n, (0 : ℝ) < e ^ n := fun n => by positivity
-  obtain ⟨H, hH⟩ : ∃ H : ℕ → ℝ, H = fun n => Height.logHeight (f.arithmeticActionImpl^[n] x) := ⟨_, rfl⟩
+  obtain ⟨H, hH⟩ : ∃ H : ℕ → ℝ, H = fun n => Height.logHeight (f.evalVec^[n] x) := ⟨_, rfl⟩
   replace h : ∀ n, -C ≤ H (n + 1) - e * H n ∧ H (n + 1) - e * H n ≤ C := fun n => by
     simp only [hH, Function.iterate_succ_apply']; exact abs_le.1 (h _)
   have m : Monotone fun n => (H n - C) / e ^ n := monotone_nat_of_le_succ fun n => by
@@ -102,7 +102,7 @@ theorem integrableOnGtRel : BindCondition := fun top => by
   · obtain ⟨G, m, a, b, c, z⟩ := not_not.1 (h K f.xIdentity_2 0 (by simp))
     obtain ⟨U, hU⟩ := lowEqZero_2 (f := f.xIdentity_2) d
     exact ⟨G, m, a, b, c, fun x y w => by_contra (z x ⟨y, U, fun n => by
-      rw [zero_mul, zero_add, ← EncPrimrecCondition.arithmeticActionIdentity_35]; exact (hU _ (arithmeticActionMemSubmoduleSystem n x ⟨y, w⟩)).2⟩)⟩
+      rw [zero_mul, zero_add, ← EncPrimrecCondition.arithmeticActionIdentity_35]; exact (hU _ (iterate_mem_preperiodicUpToScalar n x ⟨y, w⟩)).2⟩)⟩
 
 end
 end DynamicalSmallPoints

@@ -75,7 +75,7 @@ theorem matrixIdentity_1053 {α : Matrix (Fin D.n) (Fin D₁.n) ℚ} (l : Top.KI
 variable {𝔱 U : CoeffConstantZeroCondition D.n} {differentiableAtInProof_34 : CoeffConstantZeroCondition D₁.n} {φ : Matrix (Fin D.n) (Fin D₁.n) ℤ}
 omit ch in
 theorem matrixEqCast_5 : matrixInProof_4 (φ.map Int.cast) = φ.map Int.cast := Matrix.ext fun _ _ => Rat.cast_intCast _
-theorem differentiableAtGt_5 (auImpl : N.SubfieldCountableCondition) (rangeLeStar : N.NumberFieldSubmoduleCondition) (l : IntermediateFieldSubmoduleMatrixData c 𝔱 U D₁ differentiableAtInProof_34 φ z) (a : D.MetricBallCondition w) (finsuppStrictBound : w 0 = c) (m : ∀ t ∈ Metric.ball (0 : ℂ) 1, w t ∈ D.submoduleSubmodule U c) :
+theorem differentiableAtGt_5 (auImpl : N.SubfieldCountableCondition) (rangeLeStar : N.NumberFieldSubmoduleCondition) (l : IntermediateFieldSubmoduleMatrixData c 𝔱 U D₁ differentiableAtInProof_34 φ z) (a : D.MetricBallCondition w) (argumentInProof_399 : w 0 = c) (m : ∀ t ∈ Metric.ball (0 : ℂ) 1, w t ∈ D.submoduleSubmodule U c) :
     ∃ w₁ : ℂ → MatrixMvPolynomialCondition D₁.n ℝ, w₁ 0 = D₁.y₀ ∧ (∀ t ∈ Metric.ball (0 : ℂ) 1, w₁ t ∈ D₁.X ∧ φ.map Int.cast *ᵥ w₁ t + z = w t) ∧
       ∀ F, D₁.OpensDifferentiableAtToMulData F → DifferentiableAt ℂ (fun t => F (w₁ t)) 0 := by
   rw [l.pt.2] at m
@@ -89,11 +89,11 @@ theorem differentiableAtGt_5 (auImpl : N.SubfieldCountableCondition) (rangeLeSta
     rw [Matrix.mul_assoc]
     exact (congrArg _ Matrix.map_mul.symm).trans (nonsing_inv_mul _ ((Int.castRingHom ℝ).map_det (φᵀ * φ) ▸ (Int.cast_ne_zero.2 this).isUnit))
   refine ⟨w₁, ?_, fun t b => ⟨m1 t b, prodEqMul t b⟩, fun F h => differentiableAtGt_3 h m1 ?_⟩
-  · simpa only [mulVec_mulVec, e, one_mulVec] using congrArg (ψ *ᵥ ·) (add_right_cancel ((prodEqMul 0 (Metric.mem_ball_self one_pos)).trans (finsuppStrictBound.trans l.pt.1)))
+  · simpa only [mulVec_mulVec, e, one_mulVec] using congrArg (ψ *ᵥ ·) (add_right_cancel ((prodEqMul 0 (Metric.mem_ball_self one_pos)).trans (argumentInProof_399.trans l.pt.1)))
   refine (((ψ.map ofReal).mulVecLin.toContinuousLinearMap.differentiableAt).comp 0 (differentiableAtEqToP ch auImpl rangeLeStar a)).congr_of_eventuallyEq ?_
   filter_upwards [Metric.ball_mem_nhds (0 : ℂ) one_pos] with t b
   show _ = ψ.map ofReal *ᵥ D.co (w 0) (w t)
-  rw [finsuppStrictBound, l.pt.1, ← prodEqMul t b, ← matrixEqCast_5, matrixIdentity_1053 ch l.natDegreeEqQ.1 (mem_connectedComponentIn D₁.mem) (m1 t b), mulVec_mulVec, matrixEqCast_5]
+  rw [argumentInProof_399, l.pt.1, ← prodEqMul t b, ← matrixEqCast_5, matrixIdentity_1053 ch l.natDegreeEqQ.1 (mem_connectedComponentIn D₁.mem) (m1 t b), mulVec_mulVec, matrixEqCast_5]
   exact ((congrArg (· *ᵥ _) ((Matrix.map_mul (f := ofRealHom)).symm.trans ((congrArg (Matrix.map · ofReal) e).trans
     (Matrix.map_one _ ofReal_zero ofReal_one)))).trans (one_mulVec _)).symm
 omit ch in

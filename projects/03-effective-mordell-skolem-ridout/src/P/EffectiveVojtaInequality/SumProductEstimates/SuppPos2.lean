@@ -86,7 +86,7 @@ theorem suppPos (bGt : MatrixLogCondition) (ε : ℝ) (hε : 0 < ε) (hSubMemPow
     rw [this]
     unfold matrixInProof_18.arithmeticOrder
     simpa using hμ.2
-  have mapsToIdentity : ∀ l ∈ μ.supp.image c, ∑ g : Prop, ((μ.arithmeticOrder fun ω => x ω ∧ Y ω = (g, l)) * -Real.log (Q (g, l)) +
+  have argumentInProof_484 : ∀ l ∈ μ.supp.image c, ∑ g : Prop, ((μ.arithmeticOrder fun ω => x ω ∧ Y ω = (g, l)) * -Real.log (Q (g, l)) +
       (μ.arithmeticOrder fun ω => ¬ x ω ∧ Y ω = (g, l)) * -Real.log (1 - Q (g, l))) ≤
       μ.arithmeticOrder (fun ω => c ω = l) * (3 * ε / 256 * (logInProof_22
         (μ.arithmeticOrder (fun ω => c ω = l ∧ 0 < Z ω) / μ.arithmeticOrder (fun ω => c ω = l)) + w) + η) := by
@@ -146,7 +146,7 @@ theorem suppPos (bGt : MatrixLogCondition) (ε : ℝ) (hε : 0 < ε) (hSubMemPow
   calc μ.suppInProof x W ≤ _ := step1Impl.trans step2Impl
     _ ≤ _ := by convert step3 using 3
     _ ≤ ∑ l ∈ μ.supp.image c, μ.arithmeticOrder (fun ω => c ω = l) * (3 * ε / 256 * (logInProof_22
-        (μ.arithmeticOrder (fun ω => c ω = l ∧ 0 < Z ω) / μ.arithmeticOrder (fun ω => c ω = l)) + w) + η) := Finset.sum_le_sum mapsToIdentity
+        (μ.arithmeticOrder (fun ω => c ω = l ∧ 0 < Z ω) / μ.arithmeticOrder (fun ω => c ω = l)) + w) + η) := Finset.sum_le_sum argumentInProof_484
     _ = _ := by
       simp_rw [mul_add, Finset.sum_add_distrib, ← Finset.sum_mul, hLogBound_61, one_mul, Finset.mul_sum]
       congr 2

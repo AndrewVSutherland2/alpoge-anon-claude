@@ -23,7 +23,7 @@ open NumberField
 
 noncomputable section
 
-theorem torsionPointsGal (hG : ArtinLSeriesCondition_13) (hH : NumberFieldDifferentiableCondition) (hZImpl : NumberFieldDifferentiableCondition_2) (hR : NumberFieldIsGaloisCondition)
+theorem torsionPointsGal (hG : CharacterTheoryFacts) (hH : NumberFieldDifferentiableCondition) (hZImpl : NumberFieldDifferentiableCondition_2) (hR : NumberFieldIsGaloisCondition)
     (nhdsInProof : ZeroFreeHalfPlane.AllRegularizedZetaZeroFreeRightOfHalf)
     (hQ : ∀ (L : Type) [Field L] [NumberField L] [IsGalois ℚ L],
       Nonempty (MatrixInProof_3 (ZeroFreeHalfPlane.frobeniusWeight L)) → PowerSeriesCondition (ZeroFreeHalfPlane.frobeniusWeight L)) :
@@ -33,9 +33,9 @@ theorem torsionPointsGal (hG : ArtinLSeriesCondition_13) (hH : NumberFieldDiffer
   obtain ⟨M, _, _, _, _, _, _, _⟩ := MulLeMulOfNonnegLeftCeilMonoTheory.isAlgebraicIdentity K L
   obtain ⟨W, _, _, _, ρ', hLamBound_4, hdim⟩ := MulLeMulOfNonnegLeftCeilMonoTheory.characterEqFinrank (M := M) hI ρ
   obtain ⟨ι, _, H, ψ, n, hdec⟩ := hB Gal(M/ℚ) W ρ'
-  have hχ : ∀ g, galInProof_5 M ρ g = ∑ i, (n i : ℂ) * artinLSeries_3 (H i) (ψ i) g := fun g => by
+  have hχ : ∀ g, galInProof_5 M ρ g = ∑ i, (n i : ℂ) * inducedLinearCharacter (H i) (ψ i) g := fun g => by
     rw [← hLamBound_4 g, hdec g]
-  have hpos : ArtinLSeriesCondition_12 (galInProof_5 M ρ) := fun θ hθ => by
+  have hpos : NonnegAgainstPositiveType (galInProof_5 M ρ) := fun θ hθ => by
     have h := hdInProof Gal(M/ℚ) W ρ' θ hθ
     simp_rw [hLamBound_4] at h
     exact h
@@ -48,26 +48,26 @@ theorem torsionPointsGal (hG : ArtinLSeriesCondition_13) (hH : NumberFieldDiffer
     fun D h0 _ γ => D.aevalIdentity_278 (hQ M ⟨D⟩) (ZeroFreeHalfPlane.primeConditionPrimeDiscr M) h0 γ
   obtain ⟨f, hf, hfz, hfe⟩ := FiniteDimensionalSubalgebraCondition.expEqPow_2 hH hR hZImpl nhdsInProof errInProof_14 torsionPoints_3 hMI hE H ψ n _ hχ hpos _ hm
   refine ⟨f, hf, hfz, fun s hs => ?_⟩
-  have h := GalIsDedekindDomainTheory.hasProdGtIdeal ρ P hP hs
+  have h := LogEulerProduct.hasProdGtIdeal ρ P hP hs
   rwa [unfoldEqInProof_13 (M := M) ρ hs, hfe s hs] at h
 
-theorem artinLSeries_61 (hG : ArtinLSeriesCondition_13) (hH : NumberFieldDifferentiableCondition) (hZImpl : NumberFieldDifferentiableCondition_2)
+theorem artinLSeries_61 (hG : CharacterTheoryFacts) (hH : NumberFieldDifferentiableCondition) (hZImpl : NumberFieldDifferentiableCondition_2)
     (hR : NumberFieldIsGaloisCondition) (nhdsInProof : ZeroFreeHalfPlane.AllRegularizedZetaZeroFreeRightOfHalf)
     (hQ : ∀ (L : Type) [Field L] [NumberField L] [IsGalois ℚ L],
       Nonempty (MatrixInProof_3 (ZeroFreeHalfPlane.frobeniusWeight L)) → PowerSeriesCondition (ZeroFreeHalfPlane.frobeniusWeight L)) :
     RegularizedArtinHolomorphy := by
   intro K L _ _ _ _ _ _ V _ _ _ ρ
-  refine ⟨fun v => GalIsDedekindDomainTheory.existsIsEulerFactor ρ v, fun P hP => ?_⟩
+  refine ⟨fun v => LogEulerProduct.existsIsEulerFactor ρ v, fun P hP => ?_⟩
   obtain ⟨f, hf, -, hfe⟩ := torsionPointsGal hG hH hZImpl hR nhdsInProof hQ K L V ρ P hP
   exact ⟨f, hf, hfe⟩
 
-theorem artinConjecture_2 (hG : ArtinLSeriesCondition_13) (hH : NumberFieldDifferentiableCondition) (hZImpl : NumberFieldDifferentiableCondition_2)
+theorem artinConjecture_2 (hG : CharacterTheoryFacts) (hH : NumberFieldDifferentiableCondition) (hZImpl : NumberFieldDifferentiableCondition_2)
     (hR : NumberFieldIsGaloisCondition) (nhdsInProof : ZeroFreeHalfPlane.AllRegularizedZetaZeroFreeRightOfHalf)
     (hQ : ∀ (L : Type) [Field L] [NumberField L] [IsGalois ℚ L],
       Nonempty (MatrixInProof_3 (ZeroFreeHalfPlane.frobeniusWeight L)) → PowerSeriesCondition (ZeroFreeHalfPlane.frobeniusWeight L)) :
     ArtinConjectureImpl := by
   intro K L _ _ _ _ _ _ V _ _ _ ρ _ hirr hnt
-  refine ⟨fun v => GalIsDedekindDomainTheory.existsIsEulerFactor ρ v, fun P hP => ?_⟩
+  refine ⟨fun v => LogEulerProduct.existsIsEulerFactor ρ v, fun P hP => ?_⟩
   obtain ⟨f, hf, -, hfe⟩ := torsionPointsGal hG hH hZImpl hR nhdsInProof hQ K L V ρ P hP
   have hinv : ∀ g, ∀ x ∈ ρ.invariants, ρ g x ∈ ρ.invariants := by
     intro g x hx h

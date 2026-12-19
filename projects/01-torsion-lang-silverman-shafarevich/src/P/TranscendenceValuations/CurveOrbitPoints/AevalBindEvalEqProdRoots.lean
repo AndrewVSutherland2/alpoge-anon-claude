@@ -164,7 +164,7 @@ theorem PrImpl.existsDifferentiableOnEval (h : PrImpl m ι q) (f : EncPrimrecCon
   have h4 : ∀ (U : Fin 2 → Ω) i, aeval (φ.eNNRealIdentity U) (ι' i) = algebraMap κ Ω c * f.eNNRealIdentity (mvPolynomialEqAeval ι U) i := fun U i => by
     rw [← φ.aevalIdentity_22, hs, map_mul, aeval_C, aeval_bind₁]
     rfl
-  obtain ⟨μ, valueNeZero_2, hμ⟩ := existsNeIffSubringAeval hO f (Y := mvPolynomialEqAeval ι T) (Y' := algebraMap κ Ω a'⁻¹ • mvPolynomialEqAeval ι T') (fun i => subringAeval_3 hO tNotMem (ι i))
+  obtain ⟨μ, argumentInProof_443, hμ⟩ := existsNeIffSubringAeval hO f (Y := mvPolynomialEqAeval ι T) (Y' := algebraMap κ Ω a'⁻¹ • mvPolynomialEqAeval ι T') (fun i => subringAeval_3 hO tNotMem (ι i))
     (fun i => by
       have := (subringAlgebraMap O a'⁻¹).mul hO (subringAeval_3 hO hSubringIdentity_8 (ι i))
       rwa [show aeval t' (ι i) = a' * mvPolynomialEqAeval ι t i from congrFun h2 i, inv_mul_cancel_left₀ a0] at this) y0Impl hj
@@ -183,7 +183,7 @@ theorem PrImpl.existsDifferentiableOnEval (h : PrImpl m ι q) (f : EncPrimrecCon
   have h9Impl : aeval (mvPolynomialEqAeval ι T) A ≠ 0 := fun e => h5 ((h.mulIdentity_10 hA).1 (hT _ _ (hA.aeval ι h.hom.1) ((aeval_bind₁ T ι A).trans e)))
   have := (((hSubringIdentity_8 0).mul hO (tNotMem 1)).intermediateFieldGt ((hSubringIdentity_8 1).mul hO (tNotMem 0))).mvPolynomialIdentity hO hD
   rw [show T' 0 * T 1 - T' 1 * T 0 = 0 from mul_right_cancel₀ (mul_ne_zero (pow_ne_zero n (mul_ne_zero
-    ((map_ne_zero (algebraMap κ Ω)).2 a0) valueNeZero_2)) h9Impl) (by
+    ((map_ne_zero (algebraMap κ Ω)).2 a0) argumentInProof_443)) h9Impl) (by
       linear_combination T 1 * h8Impl - T' 1 * (algebraMap κ Ω a' * μ) ^ n * h7 T), map_zero] at this
   exact zero_ne_one this
 

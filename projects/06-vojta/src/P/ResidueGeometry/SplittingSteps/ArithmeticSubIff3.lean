@@ -20,7 +20,7 @@ private theorem injectiveGt_9 (A : Type) [Ring A] (p : ℕ) [CharP A p] {k : ℕ
   exact Fin.ext (((CharP.natCast_eq_natCast A p).1 e).eq_of_lt_of_lt (v.2.trans_le hk) (w.2.trans_le hk))
 
 theorem stepConditionNeToReal (n : ℕ) {C₀ : ℕ} (h₀ : 10 ≤ C₀) : ∀ᶠ s : Sc in subIff_2, ∀ (p : submoduleInProof_12 C₀ s.J) (W : ResidueGaussianGeometry p.1) [W.IsDense]
-    (T : TowerConstantsImpl W n s.lam s.subringMembership) (L : SubBoundedLatticeHomData W.M W.mass) (j : ℕ), j < n → ∀ E₁ E₂, IsUniformLocal (pairVariables E₁ E₂) →
+    (T : DigitLevelRules W n s.lam s.subringMembership) (L : SubBoundedLatticeHomData W.M W.mass) (j : ℕ), j < n → ∀ E₁ E₂, IsUniformLocal (pairVariables E₁ E₂) →
     ∃ χ : L2Filtration L.S, StepCondition χ (s.lam ^ 2) ∧ L.stepSub_2 χ ≠ ∞ ∧ (L.stepSub_2 χ).toReal ≤ s.lam ^ 4 ∧ ∀ i : ℤ,
       dist (L.evalIdentity_14 (i : AlgebraicClosure (ZMod (p.1 : ℕ))) χ)
         (T.q j (isHomogeneousMemAlgebraMap E₁ E₂ i) ⊞₂ hiN s.subringMembership s.lam • T.G j E₂) ≤ 3 := by
@@ -35,21 +35,21 @@ theorem stepConditionNeToReal (n : ℕ) {C₀ : ℕ} (h₀ : 10 ≤ C₀) : ∀�
   have R₃ : (⌈s.lam * s.t⌉₊ : ℝ) ≤ s.lam ^ 2 := by
     nlinarith [mul_le_mul_of_nonneg_left hl₂ (show 0 ≤ s.lam by linarith)]
   have root : √(windowMass s.subringMembership) ≤ 1 / 10 := Real.sqrt_le_iff.2 ⟨by norm_num, by linarith⟩
-  obtain ⟨χ, range, fin, dg, isOpenMemTarget⟩ := existsRootLam L p.1 (by omega) (injectiveGt_9 _ p.1 mvPolynomialIff) (polynomialInProof_2 T j E₁ E₂) ⌈s.lam * s.t⌉₊
+  obtain ⟨χ, range, fin, dg, argumentInProof_479⟩ := existsRootLam L p.1 (by omega) (injectiveGt_9 _ p.1 mvPolynomialIff) (polynomialInProof_2 T j E₁ E₂) ⌈s.lam * s.t⌉₊
     (β := 7 / 10) (fun c => clip p W T j hj _ (Nat.le_ceil _)
       (R₃.trans (pow_le_pow_right₀ (by linarith) (by norm_num))) E₁ E₂ c hE) fun c =>
     (T.distLeMul_6 j hj _ _ c E₁ E₂ k₃ (injectiveGt_9 _ p.1 mvPolynomialIff) hE).trans <|
       calc 7 * s.lam * √(windowMass s.subringMembership) ≤ 7 * ⌈s.lam⌉₊ * (1 / 10) := by gcongr
         _ = _ := by ring
-  refine ⟨χ, range.mono R₃, fin, dg.trans ?_, fun i => (isOpenMemTarget i).trans (by linarith)⟩
+  refine ⟨χ, range.mono R₃, fin, dg.trans ?_, fun i => (argumentInProof_479 i).trans (by linarith)⟩
   calc _ ≤ 2 * s.lam * (2 * (s.lam * s.t)) ^ 2 / 4 := by gcongr
     _ = s.lam ^ 3 * (2 * s.t ^ 2) := by ring
     _ ≤ s.lam ^ 3 * s.lam := by gcongr
     _ = s.lam ^ 4 := by ring
 
 private theorem submoduleMatrixLeFinrankBound (n : ℕ) {C₀ : ℕ} (h₀ : 10 ≤ C₀) (a : ℕ) : ∀ᶠ s : Sc in subIff_2, ∀ (p : submoduleInProof_12 C₀ s.J) (W : ResidueGaussianGeometry p.1)
-    [W.IsDense] (T : TowerConstantsImpl W n s.lam s.subringMembership) (L : SubBoundedLatticeHomData W.M W.mass) (j : ℕ), j < n →
-    ∀ {q' : ℕ} (X : MixedSampleSpace → ZMod (s.logHeightLeFinrank_2 n C₀ (ex n j + 1))) (Y : MixedSampleSpace → ZMod q') (E : MixedSampleSpace → ZMod ((p.1 : ℕ) ^ n)) yo (δ : ℝ)
+    [W.IsDense] (T : DigitLevelRules W n s.lam s.subringMembership) (L : SubBoundedLatticeHomData W.M W.mass) (j : ℕ), j < n →
+    ∀ {q' : ℕ} (X : MixedSampleSpace → ZMod (s.powAddTwo n C₀ (ex n j + 1))) (Y : MixedSampleSpace → ZMod q') (E : MixedSampleSpace → ZMod ((p.1 : ℕ) ^ n)) yo (δ : ℝ)
     (y : W.M.F) (ξ : L2Filtration L.S), submoduleInProof_7 T j δ yo → IsUniformLocal X → IsUniformLocal E → Indep X (pairVariables Y E) → IsFixedByStabilizer E y →
     dist y (hiN s.subringMembership s.lam • T.G j E) ≤ s.tiImpl 17 →
     (∀ v ≤ s.boxSubmoduleZMod C₀ + 1, eventProbability (fun ω => finrankBound p.1 n (X ω) + ((v : ℤ) : ZMod _) * E ω ≠
@@ -77,8 +77,8 @@ private theorem submoduleMatrixLeFinrankBound (n : ℕ) {C₀ : ℕ} (h₀ : 10 
       (hLamIdentity_26.trans_le (lt.trans (pow (by norm_num))))
       (fun E₁ E₂ c => modLog_2 p W T j hj _ hLamIdentity_26.ge (hLamIdentity_26.trans_le (lt.trans (pow (by norm_num)))) E₁ E₂ c)
       (fun E₁ E₂ hE => ?_) (fun i => wrap _ i.2) (mod p W T j hj) X' hX' F hF fractionRingMvPolynomial_13).trans (by linarith)
-    obtain ⟨χ, hFin, fin, dg, isOpenMemTarget⟩ := aevalEqAlgebraMap p W T L j hj E₁ E₂ hE
-    exact ⟨χ, hFin.mono (pow (by norm_num)), fin, (mul_le_mul_of_nonneg_left dg hValuePos_4.le).trans torsionPoints, isOpenMemTarget⟩
+    obtain ⟨χ, hFin, fin, dg, argumentInProof_479⟩ := aevalEqAlgebraMap p W T L j hj E₁ E₂ hE
+    exact ⟨χ, hFin.mono (pow (by norm_num)), fin, (mul_le_mul_of_nonneg_left dg hValuePos_4.le).trans torsionPoints, argumentInProof_479⟩
   · refine (locGtLam h hX iX f closeInProof hu hs (a := (s.t ^ 2).toNNReal) ?_ (by linarith) (fun X' hX' => ?_) F F' hF).trans
       (by linarith)
     · rw [hToNNRealEqCoeToNNReal_8]
@@ -89,8 +89,8 @@ private theorem submoduleMatrixLeFinrankBound (n : ℕ) {C₀ : ℕ} (h₀ : 10 
       nlinarith
 
 theorem arithmeticSubIff_12 (n : ℕ) {C₀ : ℕ} (h₀ : 10 ≤ C₀) (a : ℕ) : ∀ᶠ s : Sc in subIff_2, ∀ (p : submoduleInProof_12 C₀ s.J) (submoduleInProof_29 : ResidueGaussianGeometry p.1)
-    (S : LamDenseIsDenseLamData submoduleInProof_29 n s.lam s.subringMembership) (j : ℕ), j < n → ∀ (B : Box (s.logHeightLeFinrank_2 n C₀ (ex n j + 1)) (s.logHeightLeFinrank_2 n C₀ (ex n j)))
-    (yo : (MixedSampleSpace → ZMod (s.logHeightLeFinrank_2 n C₀ (ex n j + 1))) → S.W.M.F) (δ R e : ℝ) (r : ℕ) (subringInProof_19 : submoduleInProof_29.M.F),
+    (S : LamDenseIsDenseLamData submoduleInProof_29 n s.lam s.subringMembership) (j : ℕ), j < n → ∀ (B : Box (s.powAddTwo n C₀ (ex n j + 1)) (s.powAddTwo n C₀ (ex n j)))
+    (yo : (MixedSampleSpace → ZMod (s.powAddTwo n C₀ (ex n j + 1))) → S.W.M.F) (δ R e : ℝ) (r : ℕ) (subringInProof_19 : submoduleInProof_29.M.F),
     submoduleInProof_7 S.T j δ yo → StepCondition (yo B.X) R → radius (yo B.X) ≤ s.t ^ 2 * s.lam → R + 3 * s.lam * s.t ≤ r * s.polynomialMvPolynomial 16 →
     (r : ℝ) * s.polynomialMvPolynomial 16 ≤ s.lam ^ 4 → StepStepConditionCondition subringInProof_19 (s.polynomialMvPolynomial 16) (r * s.polynomialMvPolynomial 16) →
     (∀ E, FilterPrimesPrimesCondition s E (lieLeNorm B.Y) → dist subringInProof_19 (S.evalEqZero_2 (yo B.X ⊞₂ hiN s.subringMembership s.lam • S.T.G j E)) ≤ e) →
@@ -110,7 +110,7 @@ theorem arithmeticSubIff_12 (n : ℕ) {C₀ : ℕ} (h₀ : 10 ≤ C₀) (a : ℕ
   rw [polynomialMvPolynomial] at hr hr'
   have coe : (s.t.toNNReal : ℝ) = s.t := Real.coe_toNNReal _ (by linarith)
   set y := hiN s.subringMembership s.lam • (S.T.G j E).truncate s.t.toNNReal
-  have xEqZero : IsFixedByStabilizer E y := submoduleMatrix_7 (fun g hg => by rw [actStepConditionEq, (S.T.eqvReflSubmoduleMatrix j hj.le).eqv.aevalEqU hE.1 g hg]) _
+  have argumentInProof_444 : IsFixedByStabilizer E y := submoduleMatrix_7 (fun g hg => by rw [actStepConditionEq, (S.T.eqvReflSubmoduleMatrix j hj.le).eqv.aevalEqU hE.1 g hg]) _
   have ry : StepCondition y (2 * s.lam * s.t) := ((stepCondition_2 _ _).smul _).mono (by rw [coe]; gcongr)
   have hy : dist y (hiN s.subringMembership s.lam • S.T.G j E) ≤ s.tiImpl 17 := by
     rw [RadialMetricAction.distIdentity, dist_comm]
@@ -125,14 +125,14 @@ theorem arithmeticSubIff_12 (n : ℕ) {C₀ : ℕ} (h₀ : 10 ≤ C₀) (a : ℕ
     (stepCondition_3 (δ := 0) _).1 subringInProof_507
   have onePointInfinite : (fun i : Fin (s.boxSubmoduleZMod C₀ + 1) => B.g (i + 1) • (yo B.X ⊞₂ y)) =
       fun i : Fin (s.boxSubmoduleZMod C₀ + 1) => yo (mvPolynomialPolynomial_2 B.X fun ω => ((i : ℕ) + 1 : ℕ) * lieLeNorm B.Y ω) ⊞₂ y :=
-    funext fun i => by rw [isometrySmulLipschitzWithEq, h.eqv _ _ hX, B.mvPolynomialInl, xEqZero _ (inlInProof_2 _)]
+    funext fun i => by rw [isometrySmulLipschitzWithEq, h.eqv _ _ hX, B.mvPolynomialInl, argumentInProof_444 _ (inlInProof_2 _)]
   have hJ₀ : 0 ≤ s.J⁻¹ := inv_nonneg.2 (by linarith)
   obtain ⟨ξ, hξ, range⟩ := L.existsMatrixIsUnit (cardBound p) hValuePos_4 (by positivity)
     (le_trans (by gcongr; linarith [show 0 ≤ s.lam ^ 5 by positivity]) hπ) _ algebraMapEqSingle
   obtain ⟨err, e₀, e₁, e₂⟩ := differentialEqAevalAeval S L (ϑ := s.polynomialMvPolynomial 16) (r := r) (by rw [← NNReal.coe_pos, polynomialMvPolynomial]; exact hValuePos_4) (cardBound p) hJ₀
     (cellInProof r hr').1 (by positivity) (by rw [polynomialMvPolynomial]; linarith) (fun i => B.g (i + 1)) subringInProof_507 hz (polynomialMvPolynomial ▸ hξ)
   refine ⟨L.evalIdentity_14 0 ξ, err, e₀, e₁, (L.stepConditionIff 0).2 range, ?_, fun σ hσ => (e₂ σ hσ).trans ?_⟩
-  · refine shadow p S.W S.T L j hj B.X B.Y E yo δ y ξ h hX hE.1 hBoundedDegreeIdentity_2 xEqZero hy wrap (fun i => ?_) (onePointInfinite ▸ hξ)
+  · refine shadow p S.W S.T L j hj B.X B.Y E yo δ y ξ h hX hE.1 hBoundedDegreeIdentity_2 argumentInProof_444 hy wrap (fun i => ?_) (onePointInfinite ▸ hξ)
       (range.mono small)
     rw [← onePointInfinite]
     refine ⟨(algebraMapEqSingle i).mono small, ?_⟩

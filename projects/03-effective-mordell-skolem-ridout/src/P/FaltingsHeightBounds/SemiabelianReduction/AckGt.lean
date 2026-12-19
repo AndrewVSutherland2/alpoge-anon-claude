@@ -13,15 +13,15 @@ theorem degreeBelowIff {L : IntermediateField ℚ (AlgebraicClosure ℚ)} [Numbe
   obtain hN | rfl := hN
   swap
   · exact hgenCoeff_2 L A m 𝒩 hm (.inl h) H
-  obtain ⟨F, _, _, ψ, hψ, evalEqFderiv, bound⟩ := generalTypeHgenCoeff L A m hm
+  obtain ⟨F, _, _, ψ, hψ, argumentInProof_463, bound⟩ := generalTypeHgenCoeff L A m hm
   have : IsLocalization (⊥ : Submonoid (𝓞 L)) (𝓞 L) := IsLocalization.self bot_le
   obtain ⟨B, -⟩ := MatrixPrimesCondition.kaehlerDifferentialIdentity _ m.isTranscendenceBasis.1
     (IntermediateField.isAlgebraic_adjoin_iff_top.2 m.isTranscendenceBasis.isAlgebraic)
   have rank : finrank A.functionField Ω[A.functionField⁄L] = A.dim := by
     rw [finrank_eq_card_basis B, Fintype.card_fin]
   rw [AckWithReducibleTheory_2.ackGt L (𝓞 L) ⊥ A 𝒩 (.inl hN) _ rank]
-  have ne := hgenCoeff L _ F _ ψ hψ _ m evalEqFderiv
-  refine ⟨submoduleCarrier_6 _ L _ m _ H (dualInProof_18 L _ F _ ψ hψ _ m evalEqFderiv) ne subset_rfl, fun st => ?_⟩
+  have ne := hgenCoeff L _ F _ ψ hψ _ m argumentInProof_463
+  refine ⟨submoduleCarrier_6 _ L _ m _ H (dualInProof_18 L _ F _ ψ hψ _ m argumentInProof_463) ne subset_rfl, fun st => ?_⟩
   let 𝔞 : Submodule (𝓞 L) L :=
     { carrier := smoothMultipliers L (𝓞 L) (m.algebraMapCoeff L A.functionField)
       zero_mem' := fun _ _ _ => by rw [map_zero, zero_smul]; exact NumberFieldTopFormModelCondition_2.regularOn_3 _

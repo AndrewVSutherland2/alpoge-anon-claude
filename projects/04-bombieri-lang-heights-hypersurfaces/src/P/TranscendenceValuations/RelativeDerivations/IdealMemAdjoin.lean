@@ -1,5 +1,5 @@
 import P.TranscendenceValuations.ResidueMaps.SubmoduleConditionUniformBounds
-import P.TranscendenceValuations.TaylorEmbeddings.ArtinLSeries
+import P.TranscendenceValuations.TaylorEmbeddings.TaylorEmbeddingStatements
 import P.TranscendenceValuations.ResidueMaps.UniformBounds
 import P.TranscendenceValuations.RelativeDerivations.ValueGroupIsWeightedHomogeneous
 

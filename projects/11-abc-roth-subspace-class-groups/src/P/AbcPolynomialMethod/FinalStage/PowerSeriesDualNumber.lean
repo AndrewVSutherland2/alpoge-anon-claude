@@ -141,13 +141,13 @@ theorem lmulCharpolyPowerSeries : ArithmeticRelativeFormCondition_4 := by
     have hmem : s ∈ rangeCoeffSymbols (φ ∘ γ) := List.mem_append_left _ hs
     rw [extInProof_4.1 _ _ φ d γ] at hmem
     obtain ⟨f, hf, rfl⟩ := List.mem_map.1 hmem
-    have rEqZero : PowerSeries.coeff 0 f = 0 := by
+    have argumentInProof_438 : PowerSeries.coeff 0 f = 0 := by
       apply (algebraMap ℚ L).injective
       simpa [φ] using h0
-    rw [subgroupSubgroupEquiv_5.2 f hf rEqZero, map_zero]
-  obtain ⟨a, hPolynomialEqZero_2, -, hValuationIff⟩ := hRootInProof_3 L d G (monicEqD _).1 (monicEqD _).2 hsym
+    rw [subgroupSubgroupEquiv_5.2 f hf argumentInProof_438, map_zero]
+  obtain ⟨a, argumentInProof_417, -, hValuationIff⟩ := hRootInProof_3 L d G (monicEqD _).1 (monicEqD _).2 hsym
   have hconst : ∏ j, (X - C (PowerSeries.coeff 0 (a j))) = ∏ i, (X - C (σ i x₀)) := by
-    have h := congrArg (Polynomial.map (PowerSeries.constantCoeff (R := L))) hPolynomialEqZero_2
+    have h := congrArg (Polynomial.map (PowerSeries.constantCoeff (R := L))) argumentInProof_417
     have h1 : ∀ l, PowerSeries.constantCoeff (PowerSeries.map (algebraMap ℚ L) (γ l)) =
         algebraMap ℚ L (t l) :=
       fun l => by rw [← (subgroupSubgroupEquiv_5.1 l).1, ← PowerSeries.coeff_zero_eq_constantCoeff_apply,
@@ -161,7 +161,7 @@ theorem lmulCharpolyPowerSeries : ArithmeticRelativeFormCondition_4 := by
     rw [← rootsEqMultiset, hconst, rootsEqMultiset]
   obtain ⟨e, he⟩ := existsCardCardSubtype _ _ hroots.symm
   refine ⟨fun i => a (e i), ?_, fun i => ⟨he i, ?_⟩⟩
-  · rw [hPolynomialEqZero_2]
+  · rw [argumentInProof_417]
     exact (Equiv.prod_comp e fun j => X - C (a j)).symm
   set y := σ i x₀ with hy
   set m := rootMultiplicity x₀ ((arithmeticOne_3 t).map (algebraMap ℚ F)) with hm
@@ -174,7 +174,7 @@ theorem lmulCharpolyPowerSeries : ArithmeticRelativeFormCondition_4 := by
     rw [hLogLeL]
     exact Multiset.one_le_count_iff_mem.2 (Multiset.mem_map_of_mem _ (Finset.mem_univ i))
   have hdvd : (X - C (a (e i))) ^ m ∣ G := by
-    rw [hPolynomialEqZero_2, ← Finset.prod_filter_mul_prod_filter_not Finset.univ
+    rw [argumentInProof_417, ← Finset.prod_filter_mul_prod_filter_not Finset.univ
       (fun j => PowerSeries.coeff 0 (a j) = y)]
     refine Dvd.dvd.mul_right (dvd_of_eq ?_) _
     have h : ∀ j ∈ Finset.univ.filter (fun j => PowerSeries.coeff 0 (a j) = y),

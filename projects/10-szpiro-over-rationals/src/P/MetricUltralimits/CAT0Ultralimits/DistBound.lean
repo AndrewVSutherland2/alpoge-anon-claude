@@ -45,10 +45,10 @@ theorem distLeR_6 [Fintype ι] {w : ι → ℝ} (hw : ∀ a, 0 < w a) {K : ∀ a
         (ofLpIdentity p q ht a).trans (pIdentityDist (X := X a) _ _ _ ht)
       exact e ▸ (hK a).convex _ (hp a) _ (hq a) t ht
   have tendstoGtAtTop : 0 ≤ r := le_trans (Finset.sum_nonneg fun a _ => mul_nonneg (hw a).le (sq_nonneg _)) (hr 1)
-  obtain ⟨p, hp, fix, isOpenMemTarget⟩ := distLeR_2 (G := G) conv (WithLp.toLp 2 x) √r hx fun g =>
+  obtain ⟨p, hp, fix, argumentInProof_479⟩ := distLeR_2 (G := G) conv (WithLp.toLp 2 x) √r hx fun g =>
     Real.le_sqrt_of_sq_le ((distEqSubmodule _ _).trans_le (hr g))
   exact ⟨c p, hp, fun g a => congrArg (fun q => c q a) (fix g),
-    (distEqSubmodule p (WithLp.toLp 2 x)).symm.trans_le ((Real.le_sqrt dist_nonneg tendstoGtAtTop).1 isOpenMemTarget)⟩
+    (distEqSubmodule p (WithLp.toLp 2 x)).symm.trans_le ((Real.le_sqrt dist_nonneg tendstoGtAtTop).1 argumentInProof_479)⟩
 
 theorem distBound_87 (s : Finset ι) {w : ι → ℝ} (hw : ∀ a ∈ s, 0 < w a) {K : ∀ a, Set (X a)}
     (hK : ∀ a, IsClosedConvexNonempty (K a)) (o : ∀ a, X a) (ho : ∀ (g : G) a, g • o a = o a) (x : ∀ a, X a)
@@ -63,13 +63,13 @@ theorem distBound_87 (s : Finset ι) {w : ι → ℝ} (hw : ∀ a ∈ s, 0 < w a
     have h := dist_triangle_right (g • x a) (x a) (o a)
     rw [← ho g a, dist_smul, ho g a, ← two_mul] at h
     exact pow_le_pow_left₀ dist_nonneg h 2
-  have isOpenMemTarget : ∃ g₀, ∀ g, f g ≤ 2 * f g₀ := by
+  have argumentInProof_479 : ∃ g₀, ∀ g, f g ≤ 2 * f g₀ := by
     have one : f 1 = 0 := by simp [f]
     rcases (one.ge.trans (le_ciSup bdd 1)).eq_or_lt with h | h
     · exact ⟨1, fun g => by rw [one, mul_zero, h]; exact le_ciSup bdd g⟩
     · obtain ⟨g₀, h₀⟩ := exists_lt_of_lt_ciSup (half_lt_self h)
       exact ⟨g₀, fun g => by linarith [le_ciSup bdd g]⟩
-  obtain ⟨g₀, h₀⟩ := isOpenMemTarget
+  obtain ⟨g₀, h₀⟩ := argumentInProof_479
   obtain ⟨p, mem, fix, le⟩ := distLeR_6 (G := G) (X := fun a : s => X a) (w := fun a => w a)
     (fun a => hw a a.2) (fun a => hK a) (fun a => x a) (fun g a => hx g a) (r := 2 * f g₀)
     fun g => (Finset.sum_coe_sort s fun a => w a * dist (g • x a) (x a) ^ 2).trans_le (h₀ g)

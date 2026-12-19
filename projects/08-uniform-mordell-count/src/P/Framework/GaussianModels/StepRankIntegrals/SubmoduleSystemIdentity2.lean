@@ -94,13 +94,13 @@ theorem appEqMove (a : R.T.Action (renamingGroup N)) (ha : ∀ (g : renamingGrou
       PartitionPath.evalIffEqMove, subInProof_76]
   have := a.appInProof_3 g (Set.forall_mem_range.2 (R.infMemMemMem hQ hx β)) (R.subConditionRange hQ hf hp hx β)
   rw [← Set.range_comp, show a.app g ∘ R.subInProof_76 x β = _ from funext e] at this
-  exact this.isomorphicImpl (R.subConditionRange hQ hf hp (hQ.move hx g.2) β)
+  exact this.unique (R.subConditionRange hQ hf hp (hQ.move hx g.2) β)
 private theorem tendstoGtSubmoduleSystem {ρ κ : Type} [Fintype ρ] [Fintype κ] (v : Matrix ρ κ ℤ) {y : κ → PartitionPath N}
     (hy : ∀ i, Q (y i)) (b : κ → ℝ) (φ : ℝ) :
     Tendsto (fun t => R.T.normLeN (SubmoduleSystem.Sub.isUnitGtElim v fun i => R.subInProof_76 (y i) (b i) t) φ) atTop
       (𝓝 (R.T.normLeN (SubmoduleSystem.Sub.isUnitGtElim v fun i => R.mvPolynomialEqLam (y i) (b i)) φ)) :=
   ClosedSubmoduleSystem.tendstoGt_23 (ClosedSubmoduleSystem.submoduleSystemMembership_2 v fun i => R.atTopClosedMem hQ hf hp (hy i) _)
-    (fun t => Finset.sup_mono_fun fun i _ => SubmoduleSystem.Sub.scalarColumnImageInclusion _ (R.atTopClosedLe hQ hf hp (hy i) _ t))
+    (fun t => Finset.sup_mono_fun fun i _ => SubmoduleSystem.Sub.columnImageInclusion _ (R.atTopClosedLe hQ hf hp (hy i) _ t))
     (ClosedSubmoduleSystem.submoduleSystemGt_2 v fun i => R.atTopGt_5 hQ hf hp (hy i) _ φ)
 set_option linter.unusedVariables false in
 theorem submoduleSystemIdentity_9 {infinitePlaceInProof : Type} (x x' : infinitePlaceInProof → PartitionPath N) (hx : ∀ a, Q (x a)) (hx' : ∀ a, Q (x' a))

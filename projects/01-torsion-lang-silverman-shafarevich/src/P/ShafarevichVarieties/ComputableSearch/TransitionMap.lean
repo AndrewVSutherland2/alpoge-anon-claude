@@ -9,8 +9,8 @@ open IooHasDerivAtCondition
 
 theorem IooHasDerivAtCondition.rangeEqIdeal (o : CramerGeneratesSolutionsGlobalData) (wd : MvPolynomialTotalDegreeCondition_9) (traceEqZero : AtTopCondition_5) {s N n d a b T : ℕ} (y : Fin T → ℂ) (G : Fin (s + 1) → AddSubmonoidSubmoduleCarrier N (Subfield.closure (Set.range y)))
     (hG : ∀ j, (G j).IsHomogeneous d) (hn : n + 1 ≤ N) (g : ArithmeticActionMvPolynomial n d a b (inrGt_2 G)) : ∃ k, EffectiveFormValCondition n a b k (toAffinePoint (algebraMap _ ℂ) G) y := by
-  have totalDegreeIffEval := fun T f => den y (T := T) f
-  generalize Subfield.closure (Set.range y) = K at G hG g totalDegreeIffEval
+  have argumentInProof_518 := fun T f => den y (T := T) f
+  generalize Subfield.closure (Set.range y) = K at G hG g argumentInProof_518
   obtain ⟨-, -, p3Impl, primrecGtPair, -⟩ := o.inrGt_2 s N d K G hG
   obtain ⟨α, hα⟩ := ne_zero_iff.1 g.ne
   have ge : gen G = gen (valueEqZero_11 d (inrGt_2 G)) := le_antisymm
@@ -23,7 +23,7 @@ theorem IooHasDerivAtCondition.rangeEqIdeal (o : CramerGeneratesSolutionsGlobalD
   obtain ⟨ψ⟩ : Nonempty (AlgebraicClosure K →ₐ[K] ℂ) := ⟨IsAlgClosed.lift⟩
   choose S dualInProof_2 hS using fun t : AlgebraicClosure K => optionEquivLeftEqZero ((Algebra.IsIntegral.isIntegral (R := K) t).map ψ)
   have fin : (T₁ ∪ ⋃ u : Fin N × Fin N, S (P u.1 u.2) ∪ S (P' u.1 u.2)).Finite := f₁.union (Set.finite_iUnion fun u => (dualInProof_2 _).union (dualInProof_2 _))
-  obtain ⟨U, u0, hU⟩ := totalDegreeIffEval _ fin
+  obtain ⟨U, u0, hU⟩ := argumentInProof_518 _ fin
   obtain ⟨k, ⟨⟨k1Impl, k2Impl⟩, k3, k4⟩, k5⟩ := (((h₁.and (eventually_ge_atTop e')).and ((wd _ U 0).2.1.and ((eventually_all_finite fin).2 fun t m =>
     (hU t m).elim fun Q q => (wd _ Q 0).2.1.mono fun k w => (⟨Q, w, q⟩ : EffectiveFormImpl.Val k y (aeval y U * t))))).and
       (eventually_all.2 fun u : Fin N × Fin N => (hS (P u.1 u.2)).and (hS (P' u.1 u.2)))).exists

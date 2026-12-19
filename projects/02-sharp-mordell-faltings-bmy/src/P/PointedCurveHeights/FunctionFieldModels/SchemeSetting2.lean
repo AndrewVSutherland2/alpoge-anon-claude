@@ -3,7 +3,7 @@ import P.PointedCurveHeights.CurvesDiscsAndForms.PlaneModel
 
 namespace Arithmetic.MilnorWood.Field
 
-theorem schemeSetting_8 (m : ForAllDataFrameCondition_3) (n : PlaneCurves.IsDomainIsIntegrallyClosedCondition_2) (o : PlaneCurves.NumberFieldCondition_19) : SchemeSettingImpl := by
+theorem schemeSetting_8 (m : ForAllDataFrameCondition_3) (n : PlaneCurves.IsDomainIsIntegrallyClosedCondition_2) (o : PlaneCurves.NumberFieldCondition_19) : PointedCurveGoodReduction := by
   intro F K _ _ _ _ g j pos hK ht
   obtain ⟨cardLeDistBound, ⟨C, hC, hd, e⟩, good⟩ := m F K g j pos hK ht
   refine ⟨⟨e ▸ n F g C pos (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _)).isUnit hC hd, cardLeDistBound⟩, fun w hw h => ?_⟩

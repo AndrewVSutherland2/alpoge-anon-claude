@@ -23,21 +23,21 @@ theorem aevalIdentityDistinct_3 (k : Fin (n + 1 + 3)) : aevalIdentity_46 (aevalI
   simp only [aevalIdentity_46, SubmoduleSubmoduleConditionCondition, Fin.ext_iff, ne_eq]
   split_ifs <;> omega
 theorem existsCartanMatrix (h : BsImpl (CartanMatrix.D (n + 1 + 3))) (x : submoduleZMod_13 (n + 1 + 3)) : ∃ y ∈ {y | ∃ ξ, subsemiringMvPolynomial y ξ}, submoduleResidueField (CartanMatrix.D (n + 1 + 3)) x y := by
-  obtain ⟨e, weierstrassPIdentity⟩ := cartanMatrixEqMatrix (n + 1)
+  obtain ⟨e, argumentInProof_523⟩ := cartanMatrixEqMatrix (n + 1)
   rw [e] at h ⊢
-  obtain ⟨P, p1, -⟩ := algebraMapIdentity_22 (O := fun _ _ => False) (fun _ _ _ a => a.elim) ⟨h.two, h.pos, .rfl⟩ 0 weierstrassPIdentity
+  obtain ⟨P, p1, -⟩ := algebraMapIdentity_22 (O := fun _ _ => False) (fun _ _ _ a => a.elim) ⟨h.two, h.pos, .rfl⟩ 0 argumentInProof_523
   have k : ∀ ξ η : Fin (n + 1 + 3) → ℤ, P *ᵥ x = ξ + (2 : ℤ) • η → Even (∑ i, η i) → (ξ = 0 ∨ ξ = Pi.single 0 2 ∨ ξ = aevalIdentity_2 n 1 ∨ ξ = aevalIdentity_2 n (-1)) →
       ∃ y ∈ {y | ∃ ξ, subsemiringMvPolynomial y ξ}, submoduleResidueField (matrixInProof_3 (n + 1) * (matrixInProof_3 (n + 1))ᵀ) x y := fun ξ η a ⟨c, b⟩ d => by
     obtain ⟨v, q⟩ : η ∈ LinearMap.range (matrixInProof_3 (n + 1)).vecMulLinear := by
       convert (LinearMap.range (matrixInProof_3 (n + 1)).vecMulLinear).add_mem (sum_mem fun i (_ : i ∈ univ) =>
-        Submodule.smul_mem _ (η i) (weierstrassPIdentity i 0).2) (Submodule.smul_mem _ c (weierstrassPIdentity 0 0).1)
+        Submodule.smul_mem _ (η i) (argumentInProof_523 i 0).2) (Submodule.smul_mem _ c (argumentInProof_523 0 0).1)
       simp only [smul_sub, sum_sub_distrib, ← sum_smul, b, ← pi_eq_sum_univ' η]
       module
     exact ⟨x - matrixInProof_3 (n + 1) *ᵥ η, ⟨ξ, by rw [smul_sub, ← p1, a, mulVec_add, mulVec_smul, add_sub_cancel_right], d⟩, v, by
       rw [sub_sub_cancel, ← mulVec_mulVec, mulVec_transpose, ← q]; rfl⟩
   have k2Impl : ∀ ξ finiteIndexInProof : Fin (n + 1 + 3) → ℤ, finiteIndexInProof = ξ + Pi.single 0 2 → (∀ i, ξ i % 2 = (P *ᵥ x) 0 % 2) → _ → _ → _ := fun ξ finiteIndexInProof a b c d => by
     have q : P *ᵥ x = ξ + (2 : ℤ) • fun i => ((P *ᵥ x) i - ξ i) / 2 := funext fun i => by
-      obtain ⟨v, q⟩ := (weierstrassPIdentity i 0).2
+      obtain ⟨v, q⟩ := (argumentInProof_523 i 0).2
       have := dotProduct_mulVec v (matrixInProof_3 (n + 1)) (P *ᵥ x)
       have := b i
       simp only [p1, q, sub_dotProduct, single_dotProduct, dotProduct_smul, Pi.add_apply, Pi.smul_apply, smul_eq_mul] at *
@@ -75,13 +75,13 @@ theorem kIdentity_20 {k k' : Fin (n + 1 + 3)} {ε ε' : ℤ} (a : ¬ SubmoduleSu
 set_option maxHeartbeats 400000 in
 theorem signType_5 {𝓝 : Set (submoduleZMod_13 (n + 1 + 3))} (h : BsImpl (CartanMatrix.D (n + 1 + 3))) (l : 𝓝 ⊆ {y | ∃ ξ, subsemiringMvPolynomial y ξ})
     (z : ∀ i, ∃ y ∈ 𝓝, y ≠ 0 ∧ (n ≠ 0 ∨ ∃ ξ, subsemiringMvPolynomial y ξ ∧ lam n i ⬝ᵥ ξ = 0)) : MatrixInProof (CartanMatrix.D (n + 1 + 3)) 𝓝 := by
-  obtain ⟨e, weierstrassPIdentity⟩ := cartanMatrixEqMatrix (n + 1)
+  obtain ⟨e, argumentInProof_523⟩ := cartanMatrixEqMatrix (n + 1)
   have g1 := cartanMatrixIdentity (n := n)
   have g2 := univIdentity_2 (n := n)
   have col := minIff (n := n)
   have continuousLinearMapInProof := fun i => g2 i ▸ differentialEqAevalAeval (g1 i) (by omega)
   rw [show CartanMatrix.D (n + 1 + 3) = _ from e] at h g1 continuousLinearMapInProof col ⊢
-  obtain ⟨P, -, p2, -⟩ := algebraMapIdentity_22 (O := fun _ _ => False) (fun _ _ _ a => a.elim) ⟨h.two, h.pos, .rfl⟩ 0 weierstrassPIdentity
+  obtain ⟨P, -, p2, -⟩ := algebraMapIdentity_22 (O := fun _ _ => False) (fun _ _ _ a => a.elim) ⟨h.two, h.pos, .rfl⟩ 0 argumentInProof_523
   have mk : ∀ a k ε, (matrixInProof_3 (n + 1) *ᵥ Pi.single k ε) a = (if min a.1 (n + 2) = k then ε else 0) +
       (if a.1 = n + 3 then 1 else -1) * if min (a.1 + 1) (n + 3) = k then ε else 0 := fun a k ε => by
     simp only [matrixEqMin_15, Pi.single_apply, Fin.ext_iff]
@@ -148,12 +148,12 @@ theorem signType_5 {𝓝 : Set (submoduleZMod_13 (n + 1 + 3))} (h : BsImpl (Cart
     rcases c with rfl | rfl | rfl | rfl
     · exact d (by simpa using b.symm)
     all_goals simp [aevalIdentity_2, Pi.single_apply, Fin.ext_iff] at p p'
-  choose V v using fun k => (weierstrassPIdentity k (aevalIdentity_46 k)).1
+  choose V v using fun k => (argumentInProof_523 k (aevalIdentity_46 k)).1
   have v1 : ∀ k u, V k ⬝ᵥ matrixInProof_3 (n + 1) *ᵥ u = u k + u (aevalIdentity_46 k) := fun k u => by simp [dotProduct_mulVec, v]
   have v2 : ∀ k u, u ⬝ᵥ (matrixInProof_3 (n + 1) * (matrixInProof_3 (n + 1))ᵀ) *ᵥ V k = (u ᵥ* matrixInProof_3 (n + 1)) k + (u ᵥ* matrixInProof_3 (n + 1)) (aevalIdentity_46 k) := fun k u => by
     rw [h.supportEqUpdate, ← mulVec_mulVec, mulVec_transpose, v1]
   choose W w using fun i k => show ∃ m, Pi.single 0 1 - m ᵥ* matrixInProof_3 (n + 1) = Pi.single k (lam n i k) from (l1 i k).elim
-    (fun q => (weierstrassPIdentity 0 k).2.imp fun m a => by simp [a, q]) fun q => (weierstrassPIdentity 0 k).1.imp fun m a => by simp [a, q, Pi.single_neg]
+    (fun q => (argumentInProof_523 0 k).2.imp fun m a => by simp [a, q]) fun q => (argumentInProof_523 0 k).1.imp fun m a => by simp [a, q, Pi.single_neg]
   have cd : ∀ i, #(univ : Finset (Fin (n + 1 + 3))) = #{m ∈ s | Even (primrecSucc (univ.erase (matrixCons n i)) m + 0)} := fun i =>
     card_bij (fun k _ => W i k) (fun k _ => mem_filter.2 ((addLePow_2 i _).2 ⟨k, w i k⟩)) (fun k _ k' _ q => by_contra fun d => by
       have := congrFun ((w i k).symm.trans (q ▸ w i k')) k

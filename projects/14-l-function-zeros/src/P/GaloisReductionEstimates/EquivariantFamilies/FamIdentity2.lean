@@ -1,6 +1,6 @@
 module
 public import P.BoxTileEstimates.ModulusFrames.Frame
-public import P.GaloisReductionEstimates.EquivariantFamilies.ComapSubmodule
+public import P.GaloisReductionEstimates.EquivariantFamilies.Comap
 public import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.BoxInner
 public import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.SpanIdentity
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.MatrixCondition
@@ -12,14 +12,14 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.MeanFixTheory_2
+namespace ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.MeanFixTheory_2
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory
 
 theorem famIdentity_4 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {τ : Type} [Fintype τ] [DecidableEq τ] {q : τ → ℕ}
     [∀ α, NeZero (q α)] (N : ℕ) {a : τ → ℕ → ℝ → ℝ≥0} (J : ∀ α, w.AtTopMeasureCondition sc (q α) (a α))
     (X : MixedSampleSpace → ∀ k : τ × Fin N, ZMod (q k.1)) (hX : IsUniformLocal X) :
-    (FamImpl.productSubmodules fun _ : Fin N => FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun o i α => X o (α, i)) =
+    (FamImpl.pi fun _ : Fin N => FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun o i α => X o (α, i)) =
       w.spanUniv_7 N J (fun k ω => X ω k) := by
   obtain ⟨hU, hI⟩ := (iffCardSubmoduleIndep (E := fun k ω => X ω k)).mp hX
   have hx : ∀ k : τ × Fin N, IsPolarToInvariants ((J k.1).toNeZeroSubmoduleZModDigitsData.toFamImpl.Y fun ω => X ω k) ∧
@@ -32,6 +32,6 @@ theorem famIdentity_4 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultrafil
     (fun α _ i _ => hmem (α, i))
   exact (hp.trans hc).symm
 
-end ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.MeanFixTheory_2
+end ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.MeanFixTheory_2
 
 end

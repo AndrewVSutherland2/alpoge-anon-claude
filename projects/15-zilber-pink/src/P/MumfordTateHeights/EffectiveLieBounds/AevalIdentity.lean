@@ -1,5 +1,5 @@
 import P.MumfordTateHeights.EffectiveLieBounds.MulLeMulOff
-import P.MumfordTateHeights.EffectiveLieBounds.ComapSubmodule
+import P.MumfordTateHeights.EffectiveLieBounds.OfMap
 
 set_option autoImplicit false
 
@@ -10,7 +10,7 @@ open OptimalSubvarieties.ThetaGaloisOrbits (snocLast sInfAlg AlgImpl rtImpl subm
 open ThetaFunctions (finrankIdentity toSubmoduleInProof subringInProof_7)
 variable {g r : ℕ}
 
-lemma finrankIdentityIdentity_15 (E : Ext) (M : ℕ) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) (k : elimAddCases g r M) :
+lemma finrankIdentityIdentity_15 (E : Ext) (M : ℕ) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) (k : elimAddCases g r M) :
     co M T k = polynomialMvPolynomial_3 T (finrankIdentity M fun i => ((k.2 i : ℕ) : ℤ)) (evalIff_4 k.1) := by
   rw [(((E.b.2.1 g r).1 T hT).2.2.2 M k).1, polynomialMvPolynomial_3, ringHomBound]
   simp only [← evalIffEqInlIdentity, Rat.cast_intCast]
@@ -36,8 +36,8 @@ theorem aevalIdentity_28 : EffectiveLieBounds.ExtSubmoduleFieldCondition_4 := by
   obtain ⟨c₁, b₁⟩ := ((((EffectiveLieBounds.PrImpl.const (2 * M)).mul (EffectiveLieBounds.PrImpl.idImpl.pow 2)).add EffectiveLieBounds.PrImpl.starIdentity).pow c).add
     (((EffectiveLieBounds.PrImpl.const (c * (r ^ 2 + 1))).mul (EffectiveLieBounds.PrImpl.const (C + 1 + Fintype.card (elimAddCases g r M)))).add
       ((EffectiveLieBounds.PrImpl.starIdentity.mul EffectiveLieBounds.PrImpl.idImpl).pow (Fintype.card (idealMvPowerSeries_2 g))))
-  refine ⟨c₁, fun T k α D mulIdentity_5 natDegreeEqEval ⟨D0Impl, A, hA⟩ => ?_⟩
-  obtain ⟨γ, hγ, b, s, hs, rfl⟩ := (((E.matrixIdentity_5.2.1 g r).1 ℚ).1 α).1 natDegreeEqEval
+  refine ⟨c₁, fun T k α D mulIdentity_5 argumentInProof_493 ⟨D0Impl, A, hA⟩ => ?_⟩
+  obtain ⟨γ, hγ, b, s, hs, rfl⟩ := (((E.matrixIdentity_5.2.1 g r).1 ℚ).1 α).1 argumentInProof_493
   have hT := mulIdentity_5.1
   have hτ : rankLeMinpoly T ∈ pNeEval g := hT.2
   obtain ⟨eT, hTMembership, -⟩ := (E.matrixIdentity_5.2.2.1 g r).1 T hT

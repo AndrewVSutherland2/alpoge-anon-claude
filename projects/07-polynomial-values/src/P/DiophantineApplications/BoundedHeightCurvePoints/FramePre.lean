@@ -90,10 +90,10 @@ theorem framePre : TopIntSmulSubData := by
       Finset.range (⌊2 * R⌋₊ + 1) ×ˢ Finset.range (⌊12 / θ⌋₊ + 1) ×ˢ Finset.range (⌊12 / θ⌋₊ + 1) := by
     intro c hc
     obtain ⟨a, ha, rfl⟩ := Finset.mem_image.mp hc
-    obtain ⟨hNeInProof, differentiableOnEqExp⟩ := hT a ha
-    obtain ⟨⟨-, h1⟩, -, h2⟩ := expLogBound (R := R) hθ hNeInProof differentiableOnEqExp
+    obtain ⟨hNeInProof, argumentInProof_397⟩ := hT a ha
+    obtain ⟨⟨-, h1⟩, -, h2⟩ := expLogBound (R := R) hθ hNeInProof argumentInProof_397
     simp only [matrixSubmoduleSubmodule, Finset.mem_product, Finset.mem_range, Nat.lt_add_one_iff]
-    exact ⟨(expBound_242 hNeInProof differentiableOnEqExp).2.2, Nat.floor_le_floor h1, Nat.floor_le_floor h2⟩
+    exact ⟨(expBound_242 hNeInProof argumentInProof_397).2.2, Nat.floor_le_floor h1, Nat.floor_le_floor h2⟩
   have hcard : T.card ≤ M * ((⌊2 * R⌋₊ + 1) * ((⌊12 / θ⌋₊ + 1) * (⌊12 / θ⌋₊ + 1))) := by
     calc T.card ≤ M * (T.image (fun a => matrixSubmoduleSubmodule R θ (f a))).card := by
           refine Finset.card_le_mul_card_image T M fun c _ => hM _ (Finset.filter_subset _ _) ?_

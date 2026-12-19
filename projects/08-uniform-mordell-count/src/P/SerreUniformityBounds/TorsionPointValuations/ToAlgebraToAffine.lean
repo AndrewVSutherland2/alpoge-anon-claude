@@ -284,7 +284,7 @@ private lemma icoEqPow_2 (hU : WeierstrassCurvePeriodPairCondition) (hA : Weiers
   have hc₄ : (weierstrassCurve_4 W p (φ t)).c₄ = W.c₄ + 120 * icoXRep_2 W p (φ t) := by
     simp only [weierstrassCurve_4, c₄, b₂, b₄]
     ring
-  have hValueNeZero_19 : (weierstrassCurve_4 W p (φ t)).c₆ =
+  have argumentInProof_432 : (weierstrassCurve_4 W p (φ t)).c₆ =
       W.c₆ + 252 * W.b₂ * icoXRep_2 W p (φ t) + 3024 * icoXRep_3 W p (φ t) := by
     simp only [weierstrassCurve_4, c₆, b₂, b₄, b₆]
     ring
@@ -293,7 +293,7 @@ private lemma icoEqPow_2 (hU : WeierstrassCurvePeriodPairCondition) (hA : Weiers
     have : 60 * Λ.G 4 = W.c₄ / 12 := hg₂
     linear_combination this
   have hPeriodPairIdentity_5 : Λ'.g₃ = (weierstrassCurve_4 W p (φ t)).c₆ / 216 := by
-    rw [PeriodPair.g₃, hG 6 (by norm_num), hValueNeZero_19]
+    rw [PeriodPair.g₃, hG 6 (by norm_num), argumentInProof_432]
     have : 140 * Λ.G 6 = W.c₆ / 216 := hg₃
     linear_combination this - 14 * hω
   have hPowIdentity_632 : Λ.g₂ ^ 3 - 27 * Λ.g₃ ^ 2 = W.Δ := by

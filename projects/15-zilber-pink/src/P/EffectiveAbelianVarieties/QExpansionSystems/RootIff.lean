@@ -91,9 +91,9 @@ private theorem evalLeNorm {P : MvPolynomial ι ℂ} {k : ℕ} (hP : P.IsHomogen
       refine ⟨l₁, (hm _ (X.valueMemCone s' l₁)).trans ?_⟩
       gcongr
       exact l₂ s'
-  have mvPolynomialInProof_4 := expBound_116 X.pos hk
+  have argumentInProof_490 := expBound_116 X.pos hk
   have fin : ‖eval (X.value s' η) P‖ ≤ m * (1 / 2) * ‖X.value s' η‖ ^ k := by
-    refine key.trans ((le_of_eq ?_).trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left mvPolynomialInProof_4 m0)
+    refine key.trans ((le_of_eq ?_).trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left argumentInProof_490 m0)
       (by positivity)))
     ring
   rw [e, smul_smul, mvPolynomialIdentity_5 hP, norm_mul, norm_pow, norm_smul, mul_pow, mul_left_comm]

@@ -96,7 +96,7 @@ end hMap_88
 
 open MatrixNatCastNatAbsTheory in
 theorem matrixComputableMap_2 : PrimrecFactorialCondition → SmoothHypersurfacesEffectiveForm → MvPolynomialIsHomogeneousCondition_3 → CharZeroValuationSubringCondition → NumberFieldExpCondition → NumberFieldMvPolynomialCondition_83 → ValuationSubringMvPolynomial_5 → AddSubmonoidIsHomogeneousCondition_6 → NumberFieldIsGaloisCondition_26 → FinrankDiscrCondition_2 → FinrankDiscrCondition := by
-  intro matrixInProof_23 fromBlocksIdentity constantCoeffEqAdd ilImpl sh ⟨c₂, k₂, h2⟩ normedFieldEqNorm ⟨c₃, k₃, h3⟩ ⟨c₄, k₄, h4⟩ ⟨c₀, k₀, h0⟩
+  intro matrixInProof_23 argumentInProof_473 constantCoeffEqAdd ilImpl sh ⟨c₂, k₂, h2⟩ normedFieldEqNorm ⟨c₃, k₃, h3⟩ ⟨c₄, k₄, h4⟩ ⟨c₀, k₀, h0⟩
   have A := fun {f g : ℕ → ℕ} (a : Computable f) (b : Computable g) => ((matrixInProof_23 f g).2 a b).1
   have P := fun {f g : ℕ → ℕ} (a : Computable f) (b : Computable g) => ((matrixInProof_23 f g).2 a b).2.1
   refine ⟨fun σ => (c₂ σ + 3) * (c₀ σ + 1) + (c₃ σ + (c₄ σ + σ)) + (2 + 13 * σ), A (A (P (A k₂ (.const 3)) (A k₀ (.const 1))) (A k₃ (A k₄ .id)))
@@ -112,7 +112,7 @@ theorem matrixComputableMap_2 : PrimrecFactorialCondition → SmoothHypersurface
       exact_mod_cast this
     exact one_le_mul_of_one_le_of_one_le a1 a2
   have r1 : 1 ≤ finrank ℚ K := finrank_pos
-  have hH := hM.trans (fromBlocksIdentity (c₀ σ) 0 _ 0 0 _ 0 r1 hM).1
+  have hH := hM.trans (argumentInProof_473 (c₀ σ) 0 _ 0 0 _ 0 r1 hM).1
   have hFs : IsSmoothForm F := by
     obtain ⟨F₀, e, hs⟩ := hG ⊤ ((valuationIff_15 _ _).2 ⟨Nat.cast_ne_zero.2 hN.ne', ValuationSubring.mem_top _,
       ValuationSubring.mem_top _⟩)
@@ -131,16 +131,16 @@ theorem matrixComputableMap_2 : PrimrecFactorialCondition → SmoothHypersurface
     rw [Matrix.smul_mul, Matrix.mul_smul, smul_smul, mul_inv_cancel₀ hb', one_smul, Units.mul_inv], by
     rw [Matrix.smul_mul, Matrix.mul_smul, smul_smul, inv_mul_cancel₀ hb', one_smul, Units.inv_mul]⟩
   rw [map_mul, map_C, map_pow, map_natCast, ← e1, ← (constantCoeffEqAdd n L' _).2.2.2.1 _ _ _ hF'] at hT
-  have u0 := zero_le_one.trans (fromBlocksIdentity (c₄ σ) 0 _ 0 0 1 0 r1 le_rfl).1
+  have u0 := zero_le_one.trans (argumentInProof_473 (c₄ σ) 0 _ 0 0 1 0 r1 le_rfl).1
   obtain ⟨γ, hγ⟩ := hMap_88.sMemEval constantCoeffEqAdd ilImpl sh normedFieldEqNorm hd (h3 σ n hn d hσ) (mul_nonneg u0 (by positivity)) (h4 σ n hn K L') N D _ F h hN hD realInProof_52 hF hG hT
-  refine ⟨γ, fun α => ⟨(hγ α).1, fun ι => ((hγ α).2 ι).trans (le_trans ?_ (fromBlocksIdentity _ 0 _ 0 _ _ 0 r1 hM).2.2.2.2.1)⟩⟩
-  obtain ⟨b1Impl, b2Impl⟩ := (fromBlocksIdentity (c₂ σ) (c₀ σ) _ _ _ _ 0 r1 hM).2.2.2.2.2.2.1 hL
+  refine ⟨γ, fun α => ⟨(hγ α).1, fun ι => ((hγ α).2 ι).trans (le_trans ?_ (argumentInProof_473 _ 0 _ 0 _ _ 0 r1 hM).2.2.2.2.1)⟩⟩
+  obtain ⟨b1Impl, b2Impl⟩ := (argumentInProof_473 (c₂ σ) (c₀ σ) _ _ _ _ 0 r1 hM).2.2.2.2.2.2.1 hL
   have finsuppAntidiagIffDegree := fun {c : ℕ} (l : c ≤ (c₂ σ + 3) * (c₀ σ + 1) + (c₃ σ + (c₄ σ + σ))) {x : ℝ} (a : 1 ≤ x) (b : x ≤ N * |(discr K : ℝ)|) =>
-    (fromBlocksIdentity c _ _ _ 0 x _ r1 a).2.2.1 l le_rfl b
-  have oneLtValuation := fun {c : ℕ} (l : c ≤ (c₂ σ + 3) * (c₀ σ + 1) + (c₃ σ + (c₄ σ + σ))) => (fromBlocksIdentity 0 0 _ 0 c _ 0 r1 hM).2.1.trans (finsuppAntidiagIffDegree l hM le_rfl)
+    (argumentInProof_473 c _ _ _ 0 x _ r1 a).2.2.1 l le_rfl b
+  have oneLtValuation := fun {c : ℕ} (l : c ≤ (c₂ σ + 3) * (c₀ σ + 1) + (c₃ σ + (c₄ σ + σ))) => (argumentInProof_473 0 0 _ 0 c _ 0 r1 hM).2.1.trans (finsuppAntidiagIffDegree l hM le_rfl)
   have e : (c₂ σ + 3) * (c₀ σ + 1) = c₂ σ * (c₀ σ + 1) + 3 * (c₀ σ + 1) := add_mul _ _ _
   exact hMap_88.ackBound (Nat.cast_ofNat.symm.trans_le (oneLtValuation (c := 2) (by omega))) hσ ((Nat.cast_nonneg D).trans realInProof_52) (Nat.cast_nonneg _) u0 (Nat.cast_nonneg _) (Nat.cast_nonneg _)
     (zero_le_one.trans hM) (oneLtValuation (by omega)) (b1Impl.trans (finsuppAntidiagIffDegree (by omega) hM le_rfl)) (finsuppAntidiagIffDegree (by omega) le_rfl hM) ((Nat.cast_le.2 hL').trans (b2Impl.trans (finsuppAntidiagIffDegree (by omega) hM le_rfl)))
-    (oneLtValuation (by omega)) (fromBlocksIdentity _ 0 _ 0 0 _ 0 r1 hM).1
+    (oneLtValuation (by omega)) (argumentInProof_473 _ 0 _ 0 0 _ 0 r1 hM).1
 
 end SmoothHypersurfaces.EffectiveFormImpl

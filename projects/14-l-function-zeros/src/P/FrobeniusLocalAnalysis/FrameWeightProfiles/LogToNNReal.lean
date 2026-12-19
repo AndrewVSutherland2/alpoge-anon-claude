@@ -21,7 +21,7 @@ def TopCondition (m r q : ℕ) : Prop :=
   E.sc.Y ^ m * (E.Υ : ℝ) ^ 4 ≤ q ∧ E.P ^ r * E.Υ ^ 4 ≤ q ∧ (q * E.Υ ≤ E.top ∨ q = E.top)
 
 open Classical in
-def artinLSeriesLocalResolutionData (τ : L ≃ₐ[ℚ] L) (i f : ℕ) : MvPolynomialSubringCondition L := fun τ' j => if τ' = τ ∧ j = i then f else 0
+def singleAt (τ : L ≃ₐ[ℚ] L) (i f : ℕ) : MvPolynomialSubringCondition L := fun τ' j => if τ' = τ ∧ j = i then f else 0
 
 open Classical in
 def toNNRealInProof_13 (σ : ℕ → ℝ) (r : ℕ) (V : (L ≃ₐ[ℚ] L) × ℕ) : PrimesResLargeErrData L :=

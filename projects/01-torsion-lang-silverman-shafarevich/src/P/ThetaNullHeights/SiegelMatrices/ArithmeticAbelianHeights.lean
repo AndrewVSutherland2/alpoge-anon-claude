@@ -1,7 +1,7 @@
 module
 public import P.ThetaNullHeights.SiegelMatrices.ArithmeticAbelianHeightsCondition
 public import P.ThetaNullHeights.SiegelMatrices.ConeCondition2
-public import P.ThetaNullHeights.SiegelMatrices.MatrixSiegelCondition
+public import P.ThetaNullHeights.SiegelMatrices.ThetaNullBoundFromFrames
 
 @[expose] public section
 
@@ -114,8 +114,8 @@ theorem logHeightLeLog_10 {M₁ : ℕ → ℕ → ℕ} {C₁ : ℕ → ℕ → �
 
 theorem constantZeroInProof_3 {M₁ : ℕ → ℕ → ℕ} {C₁ : ℕ → ℕ → ℕ → ℕ → ℕ} {M₂ naturalInProof_74 : ℕ → ℕ}
     {C₈ : ℕ → ℕ → ℕ → ℕ → ℕ} (h₁ : ArithmeticAbelianHeightsCondition_32 M₁ C₁) (h₂ : ConeCondition_4 M₂)
-    (h₈ : ArithmeticAbelianHeightsCondition_37 naturalInProof_74 C₈) (hd : MatrixSiegelCondition_47) :
-    MatrixSiegelCondition_21 (arithmeticAbelianHeights_89 M₁ M₂ naturalInProof_74) (arithmeticAbelianHeights_90 C₁ C₈) := by
+    (h₈ : ArithmeticAbelianHeightsCondition_37 naturalInProof_74 C₈) (hd : ThetaConstDiagonalProduct) :
+    ThetaNullHeightBoundWith (arithmeticAbelianHeights_89 M₁ M₂ naturalInProof_74) (arithmeticAbelianHeights_90 C₁ C₈) := by
   intro g n
   rcases Nat.lt_or_ge g 2 with hg | hg
   · interval_cases g
@@ -235,7 +235,7 @@ theorem computableComputableGt_2 {M₁ : ℕ → ℕ → ℕ} {C₁ : ℕ → �
     (computableInProof_151 : Computable M₂) (computableInProof_156 : Computable naturalInProof_74)
     (hComputableGt_10 : Computable fun x : ℕ × ℕ × ℕ × ℕ => C₈ x.1 x.2.1 x.2.2.1 x.2.2.2)
     (h₁ : ArithmeticAbelianHeightsCondition_32 M₁ C₁) (h₂ : ConeCondition_4 M₂) (h₈ : ArithmeticAbelianHeightsCondition_37 naturalInProof_74 C₈)
-    (hd : MatrixSiegelCondition_47) : ComputableCondition_16 :=
+    (hd : ThetaConstDiagonalProduct) : ComputableCondition_16 :=
   ⟨_, _, computableInProof_34 computableInProof_153 computableInProof_151 computableInProof_156, computableGt_197 hComputableGt_8 hComputableGt_10,
     constantZeroInProof_3 h₁ h₂ h₈ hd⟩
 

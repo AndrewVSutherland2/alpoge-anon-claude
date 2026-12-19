@@ -9,7 +9,7 @@ namespace Arithmetic.AllDegreesForm
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules RadialMetricAction ResidueGeometry
 
 private def towerImpl {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p} [W.IsDense] {D : PrimeDigitModel W} {n : ℕ} {η l : ℝ}
-    (T : SubReadSurjReadData D n η l) (h : ResidueGeometry.IsAdmissibleWindow p η l) : TowerConstantsImpl W n l η where
+    (T : SubReadSurjReadData D n η l) (h : ResidueGeometry.IsAdmissibleWindow p η l) : DigitLevelRules W n l η where
   G := T.G
   q := T.q
   f := T.f
@@ -85,14 +85,14 @@ private theorem distLeLam_9 [W.IsDense] {D : PrimeDigitModel W} (S : PrimePowerF
     (hE : IsUniformLocal (fun ω α => E α ω)) :
     dist (S.gramEqDet (gam (submoduleInProof_132 η Λ)) n E a) (Ultralimits.tendstoGtElimDistinct 𝒥 E a) ^ 2 ≤
       n * (∑ q, (a q : ℝ)) ^ 2 * ((η * lam) ^ 2 * (Λ.card * windowMass η)) := by
-  obtain ⟨-, -, isOpenMemTarget⟩ := measurePrimeIdentity_4 h hl
+  obtain ⟨-, -, argumentInProof_479⟩ := measurePrimeIdentity_4 h hl
   have link : ∀ (l : Λ) (j : Fin n) E, IsUniformLocal E → 𝒥.comb (fun _ : Unit => E)
       (fun q => if q.2 = (l, j) then 1 else 0) = S.G (windowIndicator η l) n (j + 1) E := fun l j E hE => by
     rw [e l j E hE]
     exact (S.link η l (h.par l l.2) (hI l l.2) (L l) _ _ (PrimeCharPCondition_3.polynomialIdentity_4 j.2 hE)).symm
   have steps : IsWindowRangeWeight p (∑ l ∈ Λ, (lo η l).toNNReal • windowIndicator η l) := IsWindowRangeWeight.mprInProof fun l hl => (filterIndicatorBase (hI l hl)).smul _
   rw [S.toNNRealIdentity_5 hI 𝒥 link hE a]
-  exact (S.distLeSum ok.pf steps hE a).trans (mul_le_mul_of_nonneg_left isOpenMemTarget (by positivity))
+  exact (S.distLeSum ok.pf steps hE a).trans (mul_le_mul_of_nonneg_left argumentInProof_479 (by positivity))
 
 end Windows
 
@@ -113,10 +113,10 @@ theorem coreExpBound : ArithmeticAllDegreesFormCondition_71 := by
     ⟨D, L l, hT l⟩, fun j E hE => (e' _ _).trans (congrArg c.evalEqZero_2 (e l j E hE))⟩⟩
   have ok := gamSubmodule hw hNeInProof hI hlam
   obtain ⟨ξ, hξ⟩ := sc p W c D S (submoduleInProof_132 η Λ) lam m isOpenSubmodule (submoduleInclusion hI) ok
-  obtain ⟨zilberPinkHeightsIdentity, subringMembership_3⟩ := gamIdentity_33 hw hlam
+  obtain ⟨argumentInProof_168, subringMembership_3⟩ := gamIdentity_33 hw hlam
   have zeta := S.lamInProof_3 (n := m + 1) ok.pf ok.le
-  rw [zilberPinkHeightsIdentity, subringMembership_3] at zeta
-  rw [zilberPinkHeightsIdentity] at hξ
+  rw [argumentInProof_168, subringMembership_3] at zeta
+  rw [argumentInProof_168] at hξ
   refine ⟨backInProof c (S.gramEqDet (gam (submoduleInProof_132 η Λ)) (m + 1)), ξ, smulGram c zeta, hξ, fun E a hE => ?_⟩
   have tendstoGtElimDistinct : Ultralimits.tendstoGtElimDistinct zetaInProof_4 E a = c.evalEqZero_2 (Ultralimits.tendstoGtElimDistinct 𝒥 E a) := e' _ _
   rw [tendstoGtElimDistinct]

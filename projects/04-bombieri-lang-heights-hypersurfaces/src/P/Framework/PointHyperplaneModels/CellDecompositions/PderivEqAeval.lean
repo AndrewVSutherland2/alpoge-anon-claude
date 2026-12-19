@@ -48,7 +48,7 @@ theorem icoEqTop {ε : ℝ} (hε : 0 < ε) : ∃ j₀ realInProof_75, ∀ j ≥ 
             finsuppEqAdd := h.finsuppEqAdd.trans (add_le_add le_rfl hMulLeMulOfNonnegRightIdentity_3) }, rfl, fun Z hZImpl => ?_, fun Y hY => ?_,
     fun N φ hφ n n' hn hk => ?_⟩
   · simpa using h.aIdentity hZImpl
-  · refine (h.existsArithmeticAbelianHeights hY).trans (add_le_add le_rfl (hMulLeMulOfNonnegRightIdentity_4.trans ?_))
+  · refine (h.radius_sq_le_of_isBalancedAt hY).trans (add_le_add le_rfl (hMulLeMulOfNonnegRightIdentity_4.trans ?_))
     exact le_mul_of_one_le_right hε.le (one_le_pow₀ (le_add_of_nonneg_right (valueNonneg _)))
   · simpa using appCone_5 X j θ ϱ φ (hφ Unit) hn hk
 theorem topEqSetoid (j θ ϱ) : X.topInProof_22 j θ ϱ (e p 0) ⊞₂ (((p : ℝ≥0) + 1) / 2) • X.V' =
@@ -61,11 +61,11 @@ theorem subgroupZModEqSetoid (h : L2Filtration.IsOpposite (X.h 1) (X.f 1)) (j θ
     a.smul (subgroupZMod_5 p 0 1) (X.evalIdentity_3.topInProof_22 j θ ϱ (e p 0) ⊞₂ (((p : ℝ≥0) + 1) / 2) • X.evalIdentity_3.V') =
       (univInvFun_2 X.pointFiltration).subInProof_12 j (0 : K) (supportMonomial_3 p h j θ ϱ) := by
   obtain ⟨γ, h₁, h₂⟩ := onePointIdentity_14 (p := p) (neg_ne_zero.2 one_ne_zero)
-  have topInProof := (coneInProof_5 (a.hom (subgroupZMod_5 p 0 1)) (a.rank_hom_app _ Unit)).2 X.evalIdentity_3.antipodal
-  have cells := appSupportMonomial (p := p) X.evalIdentity_3.antipodal j θ ϱ _ _ topInProof
+  have argumentInProof_516 := (coneInProof_5 (a.hom (subgroupZMod_5 p 0 1)) (a.rank_hom_app _ Unit)).2 X.evalIdentity_3.antipodal
+  have cells := appSupportMonomial (p := p) X.evalIdentity_3.antipodal j θ ϱ _ _ argumentInProof_516
   have hf : a.smul (subgroupZMod_5 p 0 1) (X.evalIdentity_3.f 0) = X.h 1 := by rw [evalIdentityIdentity, equivIdentity_3, Equiv.swap_apply_left]
   have hh : a.smul (subgroupZMod_5 p 0 1) (X.evalIdentity_3.h 0) = X.f 1 := by rw [evalIdentityIdentity_3, equivIdentity_2, Equiv.swap_apply_left]
-  rw [supportMonomialIdentity_3 (p := p) topInProof h hf hh] at cells
+  rw [supportMonomialIdentity_3 (p := p) argumentInProof_516 h hf hh] at cells
   have setoidMembership : (fun s => FiniteMassSubmoduleSystem.mapFiltration (a.hom (subgroupZMod_5 p 0 1)) (a.rank_hom_app _ Unit) (X.evalIdentity_3.pointFiltration s)) = fun s => X.pointFiltration (γ • s) :=
     funext (evalIdentityEqSetoid_2 X h₁ h₂)
   rw [topEqSetoid hM, Action.smul, appHz_2 _ _ _ _ _ _ _ cells.1 cells.2, setoidMembership, ← zModEqOnePoint (p := p), subAppGt,

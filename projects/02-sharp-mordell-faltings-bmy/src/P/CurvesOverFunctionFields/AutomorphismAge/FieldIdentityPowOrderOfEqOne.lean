@@ -17,10 +17,10 @@ theorem fieldIdentity (hC : CardInjectiveSupportMonomialPrimes) : Nonempty (Fram
   obtain ⟨D, hD⟩ := hC.frameCondition L K x fun c h => hx (h ▸ isAlgebraic_algebraMap c)
   exact ⟨⟨x, D, hD⟩⟩
 
-theorem aevalIdentityIdentity_21 (toBlocksInProof_3 : ClosedAppSubAppData) (X : Frame L K) (ψ : K ≃ₐ[L] K) (P : PlaceImpl L K) (hP : arithmeticActionImpl ψ P = P) (n : ℕ) :
-    arithmeticActionImpl (ψ ^ n) P = P ∧ aevalIdentity_12 (ψ ^ n) P = aevalIdentity_12 ψ P ^ n := by
+theorem aevalIdentityIdentity_21 (toBlocksInProof_3 : ClosedAppSubAppData) (X : Frame L K) (ψ : K ≃ₐ[L] K) (P : PlaceImpl L K) (hP : mapPlace ψ P = P) (n : ℕ) :
+    mapPlace (ψ ^ n) P = P ∧ aevalIdentity_12 (ψ ^ n) P = aevalIdentity_12 ψ P ^ n := by
   obtain ⟨h1, -, hm⟩ := toBlocksInProof_3 L K X
-  have hfix : ∀ n : ℕ, arithmeticActionImpl (ψ ^ n) P = P := fun n => by
+  have hfix : ∀ n : ℕ, mapPlace (ψ ^ n) P = P := fun n => by
     rw [((hm ψ ψ).2.2.1 n).1]; exact Function.iterate_fixed hP n
   refine ⟨hfix n, ?_⟩
   induction n with
@@ -29,7 +29,7 @@ theorem aevalIdentityIdentity_21 (toBlocksInProof_3 : ClosedAppSubAppData) (X : 
     rw [pow_succ', ((hm ψ (ψ ^ n)).2.2.2.2.2.2 P hP).2.2 (hfix n), ih, pow_succ']
 
 theorem cEqOne (hC : CardInjectiveSupportMonomialPrimes) (toBlocksInProof_3 : ClosedAppSubAppData) (X : Frame L K) (ψ : K ≃ₐ[L] K) (P : PlaceImpl L K)
-    (hfin : IsOfFinOrder ψ) (hP : arithmeticActionImpl ψ P = P) (hr : aevalIdentity_12 ψ P = 1) : ψ = 1 := by
+    (hfin : IsOfFinOrder ψ) (hP : mapPlace ψ P = P) (hr : aevalIdentity_12 ψ P = 1) : ψ = 1 := by
   have := IrreducibleSubmoduleCondition.charZeroInProof (k := L) (F := K)
   obtain ⟨-, -, hm⟩ := toBlocksInProof_3 L K X
   by_contra hNeInProof

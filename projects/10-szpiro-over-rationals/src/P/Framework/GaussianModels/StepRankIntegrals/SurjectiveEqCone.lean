@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.GaussianModels.StepRankIntegrals.NumberFieldFinrankCondition
+public import P.Framework.GaussianModels.StepRankIntegrals.GaussianGeometryReduction
 import P.Framework.GaussianModels.StepRankIntegrals.IntCastSurjectiveAct
 import P.Framework.GaussianModels.StepRankIntegrals.AppEqRel
 
@@ -15,7 +15,7 @@ set_option warn.classDefReducibility false
 universe u
 
 theorem PowerInvariantGaussianModel.LocalImpl.surjectiveEqCone {Z : PowerInvariantGaussianModel} (P : Nat.Primes) (D : Z.LocalImpl P) :
-    Nonempty (NumberFieldFinrankCondition Z.massRep D.grpOverPrimes_2 (AlgebraicClosureZMod P)) :=
+    Nonempty (GaussianGeometryReduction Z.massRep D.grpOverPrimes_2 (AlgebraicClosureZMod P)) :=
   haveI : Fact P.1.Prime := ⟨P.2⟩
   D.zMod_81.elim fun r => r.appEqRel (K' := AlgebraicClosure (ZMod P.1))
 

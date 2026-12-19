@@ -7,9 +7,9 @@ noncomputable section
 namespace PureShimura.HeckeFrobenius.Q
 open Matrix PureShimura.L PureShimura.GradedRingModels PureShimura.GradedRingModels.subgroupInProof PureShimura.GradedRingModels.subgroupInProof.AlgebraicNumbersMatrixIntermediate PureShimura.IntegralExpansions
 open PureShimura.HeckeFrobenius.P hiding mvPolynomialInProof_3
-open PureShimura.AdelicGaloisAction.SubmoduleSystem (mulIdentity_7 injectiveInProof_5)
+open PureShimura.AdelicGaloisAction.ShimuraDatumOperations (mulIdentity_7 injectiveInProof_5)
 open PureShimura.AdelicGaloisAction (PrimrecConstCondition isAlgebraicIff mapMatrixIdentity_8 expSym_3 isSymmInProof expSym_2 expSym_5 expSym_4 linExpSym matrixEqZero_4 subMembershipLePow)
-open PureShimura.matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv subalgebraMvPolynomial DimFinrankCondition ContainsSpecialLinearImpl idealEqFinrank algebraicIndependentEqZero mvPolynomialInProof_3 ActValidCondition MvPolynomialIsHomogeneousCondition_4 submoduleAddSubmonoid)
+open PureShimura.matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv subalgebraMvPolynomial DimFinrankCondition IsAdaptedMaximalAbelian idealEqFinrank algebraicIndependentEqZero mvPolynomialInProof_3 ActValidCondition MvPolynomialIsHomogeneousCondition_4 submoduleAddSubmonoid)
 variable {D : Dt} {p d M N j e : ℕ} {v : valuationSubringInProof p} {V : ValuationSubring ℂ} {C : D.BaseBaseIsAlgebraicYData} {T : subgroupInProof} {o : SubgroupMatRangeMatData T D} {m : T.AlgebraicNumbersMatrixIntermediate} {g g' : T.G}
   {γ γ' : memPts D.n} {A : Subgroup T.G} {x x' : T.X} {σ : ℂ ≃+* ℂ} {u : ℕ → FlipCondition D.n ℤ} {E : FlipCondition D.n ℂ} {c y y' : MatrixMvPolynomialCondition D.n ℝ} {𝔱 : CoeffConstantZeroCondition D.n}
 
@@ -29,7 +29,7 @@ theorem matIdentity_2 (is : Is o 1 C M m) (h : γ ∈ D.subMembership M) : ∃ g
 theorem botLtIdentity (D : Dt) : DenEqvCondition D D 1 1 := by
   have h : D.Hom D 1 := ⟨by simp, fun y hy => by simpa using hy⟩
   exact ⟨one_pos, h, 1, h, one_mul _, one_mul _, fun i j => by simp only [one_apply]; split_ifs <;> simp⟩
-theorem towerImpl (detMatrix : MatrixMatrixCondition_3) (C : D.BaseBaseIsAlgebraicYData) : ∃ (T : subgroupInProof) (o : SubgroupMatRangeMatData T D) (m : T.AlgebraicNumbersMatrixIntermediate), Is o 1 C 3 m :=
+theorem exists_level_three_model (detMatrix : MatrixMatrixCondition_3) (C : D.BaseBaseIsAlgebraicYData) : ∃ (T : subgroupInProof) (o : SubgroupMatRangeMatData T D) (m : T.AlgebraicNumbersMatrixIntermediate), Is o 1 C 3 m :=
   let ⟨T, o, h⟩ := detMatrix D 1 (fun _ => D) (fun _ => C) (fun _ => 1) (fun _ => 3) one_pos fun _ => ⟨⟨1, botLtIdentity D⟩, three_pos, dvd_rfl⟩
   ⟨T, o, h 0⟩
 theorem unfoldEqInProof {t : ℂˣ} (h : ∀ i, T.ev (t • x) (m.z i) = T.ev x (m.z i)) : t = 1 := by
@@ -107,7 +107,7 @@ theorem existsHaveIAdjoinMembership (G : TwoFamGenSymData m V p) : ∃ (κ : Typ
   exact ⟨a, a', rfl⟩
 theorem matrixMapApply {h δ} (k : M ∣ N) (t : DimFinrankCondition v 𝔱 N h δ) : DimFinrankCondition v 𝔱 M h δ := ⟨t.1, t.2.1, eqvInProof_21 k t.2.2.1, t.2.2.2⟩
 theorem coprimeGtThreePosGt : expAevalIdentity fun p _ => p ≠ 3 := impMulPos (coprimeGt three_pos) fun p _ _ h => by rintro rfl; simp at h
-theorem existsRationalPointAlgebraicNumbers_2 (inj : ValuationSubringAevalCondition) (ofNatCond : logHeightDistinct) (injKey : ProConditionFamCondition) (aevalMemSubmodule : StarCastGtCondition) (tor : TorsionPointsIsOfFinAddOrder) (t1 : ContainsSpecialLinearComapIdentity) (logLeNatAbs : SubmoduleCompletionCoprimeCondition) (one : One D 𝔱) (ρ : SubmoduleMatrixCondition D 𝔱)
+theorem existsRationalPointAlgebraicNumbers_2 (inj : ValuationSubringAevalCondition) (ofNatCond : logHeightDistinct) (injKey : ProConditionFamCondition) (aevalMemSubmodule : StarCastGtCondition) (tor : TorsionPointsIsOfFinAddOrder) (t1 : ContainsSpecialLinearComapIdentity) (argumentInProof_481 : SubmoduleCompletionCoprimeCondition) (one : One D 𝔱) (ρ : SubmoduleMatrixCondition D 𝔱)
     (is : Is o 1 C 3 m) : ∃ x, o.pr x = D.y₀ ∧ m.RationalPointInProof AlgebraicNumbersImpl x ∧ (expAevalIdentity fun p v => TwoFamGenSymData m v.V p ∧ m.DifferentiableExpCondition_2 v.V ∧ m.Pt v.V x) ∧ FiniteDimensionalValuationSubring fun p v =>
       ∃ δ, PrimrecPrimrecRelCondition v D.y₀ 𝔱 (o.mat δ) ∧ (∀ (t : ℂˣ) I τ, OverValuationCondition m v.V (t • x) I τ → m.RationalPointInProof AlgebraicNumbersImpl (t • x) → ∃ s Φ, endInProof m v.V p s δ Φ (t • x) I τ) ∧
         ∀ (N : ℕ) j A, N.Coprime p → SubalgebraCondition_5 v o (3 * N) j A → subringInProof m A → m.Et v.V A := by
@@ -115,8 +115,8 @@ theorem existsRationalPointAlgebraicNumbers_2 (inj : ValuationSubringAevalCondit
   have r' : m.RationalPointInProof AlgebraicNumbersImpl x := fun i => mem_algebraicClosure_iff.2 ((Algebra.IsAlgebraic.isAlgebraic (⟨_, r i⟩ : K)).algHom K.val)
   refine ⟨x, pxImpl, r', impMulPos (impPrimeGt h) fun _ _ _ a => ⟨a.1, a.2.1, a.2.2.1⟩, impValuationSubring (maxGt (maxGt (onePosMatrixGt K)
     (tor D _ 𝔱 (3 * d) one.1 (by positivity))) (primeImp (maxGt_2 (maxGt_2 (impPrimeGt h) coprimeGtThreePosGt)
-      ((logLeNatAbs D C 3 T o m three_pos dvd_rfl is).2.2 _ 𝔱 one.1)))) ?_⟩
-  rintro p v hp ⟨⟨sp, tr⟩, ⟨⟨G, -, pt, -, h⟩, p3Impl⟩, logLeNatAbs⟩
+      ((argumentInProof_481 D C 3 T o m three_pos dvd_rfl is).2.2 _ 𝔱 one.1)))) ?_⟩
+  rintro p v hp ⟨⟨sp, tr⟩, ⟨⟨G, -, pt, -, h⟩, p3Impl⟩, argumentInProof_481⟩
   have w : ∀ s i, ∃ l : ℤ, ad D.L ℂ (ρ.e (s, 1)) *ᵥ ρ.e i = (l : ℂ) • ρ.e i := fun s i =>
     ⟨if s = i.1 then 1 - i.2.1 else 0, by rw [ρ.wt]; split_ifs <;> simp⟩
   choose δ' h' using fun j : Fin T.n => tr _ (submoduleSpanMono_2 ρ.e (ρ.tor (ρ.J (j.cast o.can.2))) (w _))
@@ -146,42 +146,42 @@ theorem existsRationalPointAlgebraicNumbers_2 (inj : ValuationSubringAevalCondit
   refine ⟨_, ty, b, fun N j A c l L => ?_⟩
   obtain ⟨I, τ, t⟩ := (inj T m v.V p G _).1 ((one_smul ℂˣ x).symm ▸ pt : m.Pt v.V ((1 : ℂˣ) • x))
   obtain ⟨s', Φ', B⟩ := b 1 I τ t ((one_smul ℂˣ x).symm ▸ r')
-  exact aevalMemSubmodule T m v.V p G _ _ _ _ _ _ A B L (logLeNatAbs N j A _ c l ty)
+  exact aevalMemSubmodule T m v.V p G _ _ _ _ _ _ A B L (argumentInProof_481 N j A _ c l ty)
 theorem detMatrixInj_3 (epImpl : GaloisActionOnPoints.IsAlgebraicSubringCondition_2) (e2 : GaloisActionOnPoints.OfRealCondition) : SubgroupZModModelCondition_3 := by
-  intro _ tendstoGtAtTop_2 detMatrix powDvdIdeal _ inj roots ofNatCond injKey aevalMemSubmodule selSubDep tor aIdentityImp _ _ t1 logLeNatAbs submoduleSubfieldSubgroup commuteInProof_4 D C 𝔱 one
+  intro _ tendstoGtAtTop_2 detMatrix powDvdIdeal _ inj roots ofNatCond injKey aevalMemSubmodule selSubDep tor aIdentityImp _ _ t1 argumentInProof_481 submoduleSubfieldSubgroup commuteInProof_4 D C 𝔱 one
   obtain ⟨ρ⟩ := roots D 𝔱 one
-  obtain ⟨T, o, m, is⟩ := towerImpl detMatrix C
-  obtain ⟨x, pxImpl, r, h1, h2⟩ := existsRationalPointAlgebraicNumbers_2 inj ofNatCond injKey aevalMemSubmodule tor t1 logLeNatAbs one ρ is
+  obtain ⟨T, o, m, is⟩ := exists_level_three_model detMatrix C
+  obtain ⟨x, pxImpl, r, h1, h2⟩ := existsRationalPointAlgebraicNumbers_2 inj ofNatCond injKey aevalMemSubmodule tor t1 argumentInProof_481 one ρ is
   obtain ⟨K, _, hGt_21, fx⟩ := evalEqZero_22 is r
   obtain ⟨E, P, h3⟩ := continuousLinearMapProj epImpl e2 tendstoGtAtTop_2 D
   have h := maxGt_2 (maxGt_2 (maxGt_2 h1 h3) (maxGt_2 (aIdentityImp.1 K ‹_›) coprimeGtThreePosGt))
-    (maxGt_2 (logLeNatAbs D C 3 T o m three_pos dvd_rfl is).2.1 (submoduleSubfieldSubgroup D C 3 T o m three_pos dvd_rfl is))
+    (maxGt_2 (argumentInProof_481 D C 3 T o m three_pos dvd_rfl is).2.1 (submoduleSubfieldSubgroup D C 3 T o m three_pos dvd_rfl is))
   choose N₀ inlInr_2 cm using fun g : T.G => commuteInProof_4 D 3 _ three_pos dvd_rfl (ixImpl m m g).factorial_pos one.2.1
   rw [← pxImpl] at h2 ⊢
   refine ⟨impMulPos (maxGt_2 h (impPrimeGt (primeFactorsCardMem D.n (inlInr_2 1)))) ?_, impValuationSubring (maxGt (primeImp h) (maxGt h2 (onePosMatrixGt K))) ?_⟩
-  · rintro p v hp ⟨⟨⟨⟨⟨G, cp, pt⟩, i⟩, f, p3Impl⟩, logLeNatAbs, mk⟩, al⟩ M a σ u F n
+  · rintro p v hp ⟨⟨⟨⟨⟨G, cp, pt⟩, i⟩, f, p3Impl⟩, argumentInProof_481, mk⟩, al⟩ M a σ u F n
     obtain ⟨I, τ, t⟩ := (inj T m v.V p G _).1 pt
     obtain ⟨u', wf, -⟩ := (matrixEqZero_4 D (linExpSym C) σ _ _ u n).1
-    obtain ⟨A, l, L, ixImpl, -⟩ := logLeNatAbs _ 0 (coprimeInProof hp (subringCard_2 a al))
+    obtain ⟨A, l, L, ixImpl, -⟩ := argumentInProof_481 _ 0 (coprimeInProof hp (subringCard_2 a al))
     have := (cm 1 p v 0 _ 0 _ u u' hp (by simp) (by simpa using botLtIdentity D) (by rw [map_one]; exact eqvInProof_2) p3Impl wf (tendstoGtAtTop_2 D C σ _ _ u n)).1 M a.1
       (factorialMat P i selSubDep is G cp mk (algEquivRefl inj G t r) (by simpa using F) (fx σ (f σ (.inl F)) x hGt_21) n (coprimeInProof hp (subringCard_2 a al)) l L
         (powDvdIdeal T m v.V p G A L (ixImpl rfl (subringCard_2 a al))))
     exact ⟨by simpa using this, matrixEqOne_5 (n := D.n) ▸ valueNeZero_57 P i⟩
-  rintro p v hp ⟨⟨⟨⟨⟨G, cp, pt⟩, i⟩, f, p3Impl⟩, logLeNatAbs, mk⟩, ⟨δ, ty, b, etaleLam⟩, sp⟩ M j a
+  rintro p v hp ⟨⟨⟨⟨⟨G, cp, pt⟩, i⟩, f, p3Impl⟩, argumentInProof_481, mk⟩, ⟨δ, ty, b, etaleLam⟩, sp⟩ M j a
   obtain ⟨I, τ, t⟩ := (inj T m v.V p G _).1 pt
   have key : ∀ e s g Φ k, endInProof m v.V (p ^ e) s g Φ x I τ → DenEqvCondition D D (p ^ k) (o.mat g) → Eqv p 3 (o.mat g) 1 →
       (∀ σ, IsAlgebraicCoeffCondition v.V (p ^ e) σ → ∀ a ∈ K, σ a = a) → unpairPair v C (o.pr x) (p ^ e) (o.mat g) M j := fun e s g Φ k B hk ev f σ u F n => by
     obtain ⟨u', wf, -⟩ := (matrixEqZero_4 D (linExpSym C) σ _ _ u n).1
     obtain ⟨w, N₁, n1, n2Impl⟩ := Nat.exists_eq_pow_mul_and_not_dvd (inlInr_2 g).ne' p hp.ne_one
     have c : ∀ (N : ℕ) j, N.Coprime p → numberFieldHeight v 3 (ixImpl m m g).factorial N j (o.mat g) u := fun N j c =>
-      let ⟨A, l, L, _⟩ := logLeNatAbs N j c; factorialMat P i selSubDep is G cp mk B F (fx σ (f σ F) x hGt_21) n c l L (etaleLam N j A c l L)
+      let ⟨A, l, L, _⟩ := argumentInProof_481 N j c; factorialMat P i selSubDep is G cp mk B F (fx σ (f σ F) x hGt_21) n c l L (etaleLam N j A c l L)
     have := cm g p v w N₁ k _ u u' hp n2Impl hk ev p3Impl wf (tendstoGtAtTop_2 D C σ _ _ u n)
     exact (powIffEqv P i hp (nPos hp a) (zModIdentity n)).2 ⟨this.1 M (nPos hp a) (c _ 0 (a.mul_left ((hp.coprime_iff_not_dvd.2 n1).symm))),
       this.2 (fun j => c 1 j (Nat.coprime_one_left p)) j⟩
   have mvPolynomialInProof := key 0 _ _ _ 0 (algEquivRefl inj G t r) (by simpa using botLtIdentity D) (by rw [map_one]; exact eqvInProof_2) fun σ F =>
     f σ (.inl (by simpa using F))
   refine ⟨by simpa using mvPolynomialInProof, fun δ' ty' => ?_⟩
-  have cc := t1 D _ 𝔱 (pxImpl ▸ one.1 : ContainsSpecialLinearImpl D (o.pr x) 𝔱)
+  have cc := t1 D _ 𝔱 (pxImpl ▸ one.1 : IsAdaptedMaximalAbelian D (o.pr x) 𝔱)
   obtain rfl := (cc.2 p v 3 _ _ _ _ hp p3Impl cc.1 cc.1 ty ty').2 dvd_rfl rfl
   obtain ⟨s, Φ, B⟩ := b 1 I τ (by rwa [one_smul]) (by rwa [one_smul])
   simpa using key 1 s δ Φ _ (by simpa using B) ty.1.choose_spec ty.2.2.1 fun σ F => f σ (.inr ⟨sp, by simpa using F⟩)

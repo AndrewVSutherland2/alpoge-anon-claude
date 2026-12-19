@@ -9,7 +9,7 @@ namespace Corollaries.Curves
 open NumberField Module Polynomial IntermediateField Arithmetic.V Arithmetic.V.EffectiveForm AbcStatement Corollaries.ModelValuationSubringFieldAdjoinData
 
 def HspanFinrankMatrixCondition : Prop :=
-  ValuationConditionJumpCondition → MvPolynomialBoundedDegreeCondition → DerivationValuationCondition → CardNatAbsCondition_2 → PowerSeriesMatrixCondition →
+  GrowthIterationLaws → MvPolynomialBoundedDegreeCondition → DerivationValuationCondition → CardNatAbsCondition_2 → PowerSeriesMatrixCondition →
   NormedAddCommGroupInnerProduct_3 hspanFinrank → NumberFieldFinrankCondition_20 → CharZeroPointCondition_4 → CharZeroPointCondition_3 → CharZeroBirationalCondition → NumberFieldIsIntegralCondition → CharZeroTranscendentalCondition →
   CharZeroLinearIndependentCondition → CharZeroTranscendentalCondition_2 → CharZeroDerivationCondition_4 → DerivationRangeCondition → CharZeroAdjoinCondition → CharZeroCardCarrierCondition_4 → MatrixInProof_4 →
   CharZeroCardCarrierCondition_3 → CharZeroCardCarrierCondition_2 → CardCarrierPowerSeriesCondition → DerivationLinearIndependentCondition → CharZeroCardCarrierCondition → SpaceAnalyticAtCondition.CharZeroIsAlgClosedCondition_13 →

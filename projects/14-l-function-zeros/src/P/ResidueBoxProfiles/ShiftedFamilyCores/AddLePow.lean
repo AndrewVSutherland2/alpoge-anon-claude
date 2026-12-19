@@ -54,13 +54,13 @@ theorem coreEqAevalIdentity (P : Nat.Primes) (h : 7 ≤ (P : ℕ)) (n : ℕ) (b 
     (Z : MixedSampleSpace → Fin (r + 1) → ZMod ((P : ℕ) ^ n)) (u : ℤ) :
     (w.core P).evalEqZero_2 (coneRev (w.sys P h) n b Z (some u)) =
       w.lNeCard P n b (fun i o => aevalIdentity_6 (u : ZMod ((P : ℕ) ^ n)) (Z o) i) := by
-  simp only [coneRev, coneAevalIdentity, Cone.lNeCard, PairMemDomUpperData.lNeCard, PairMemDomUpperData.coneImpl, h, ↓reduceDIte]
+  simp only [coneRev, coneAevalIdentity, Cone.lNeCard, PairMemDomUpperData.lNeCard, PairMemDomUpperData.localDigitFiltration, h, ↓reduceDIte]
   exact ZeroFreeHalfPlane.spanIdentity_10 (w.core P) _ _
 
 theorem coreEqRev (P : Nat.Primes) (h : 7 ≤ (P : ℕ)) (n : ℕ) (b : FinSignTypeAttributeData r)
     (Z : MixedSampleSpace → Fin (r + 1) → ZMod ((P : ℕ) ^ n)) :
     (w.core P).evalEqZero_2 (coneRev (w.sys P h) n b Z none) = w.lNeCard P n (b ∘ Fin.rev) (fun i o => Z o i) := by
-  simp only [coneRev, coneRev_2, Cone.lNeCard, PairMemDomUpperData.lNeCard, PairMemDomUpperData.coneImpl, h, ↓reduceDIte]
+  simp only [coneRev, coneRev_2, Cone.lNeCard, PairMemDomUpperData.lNeCard, PairMemDomUpperData.localDigitFiltration, h, ↓reduceDIte]
   exact ZeroFreeHalfPlane.spanIdentity_10 (w.core P) _ _
 
 theorem distCore_2 (P : Nat.Primes) (n : ℕ) (v : SpecAlgebraicClosureCarrier) (a : Φ → FinSignTypeAttributeData r)

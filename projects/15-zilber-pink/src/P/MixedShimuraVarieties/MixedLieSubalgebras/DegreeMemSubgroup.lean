@@ -35,7 +35,7 @@ theorem baseVarOneMem (l : submoduleFrame) (g : ℕ) {𝔲 : Sub r} {N : ℕ} (h
     exact c
 
 theorem addIffSubmoduleSubmodule_3 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) {𝔲 : Sub r} (hu : ∀ S ∈ 𝔲, S.IsSymm) {N₀ : ℕ} (hs : SubmoduleSpanCondition 𝔲 N₀) : ∀ (𝔥 : Lie (g + r)) T₀ N, IntegralIdentityLogCondition 𝔥 T₀ → TotalDegreeCondition 𝔥 N →
-    ∃ lieInProof_140, TotalDegreeCondition lieInProof_140 (N + N₀) ∧ ∀ T ∈ detEqUniv g r, IntegralIdentityLogCondition lieInProof_140 T ↔ ∃ T' ∈ submoduleSubmodule (detNeAlgebraMap g 𝔲) T, IntegralIdentityLogCondition 𝔥 T' := by
+    ∃ lieInProof_140, TotalDegreeCondition lieInProof_140 (N + N₀) ∧ ∀ T ∈ upperLeftSiegelDomain g r, IntegralIdentityLogCondition lieInProof_140 T ↔ ∃ T' ∈ submoduleSubmodule (detNeAlgebraMap g 𝔲) T, IntegralIdentityLogCondition 𝔥 T' := by
   obtain ⟨a1, -, a3, -⟩ := l.extInProof_7 g r
   obtain ⟨γ₀, g0Impl, g1⟩ := baseVarOneMem l g hs
   have ce : ∀ γ : submoduleAddSubmonoid (g + r), baseVarInProof γ → ∀ A ∈ detNeAlgebraMap g 𝔲, derivationInProof γ.1 * A * derivationInProof γ⁻¹.1 = A := fun γ h A hA => by
@@ -97,7 +97,7 @@ theorem addIffSubmoduleSubmodule_3 (G : DomIntegralIdentityFinFaceData) (l : sub
     rw [dvdRflAlg, ← hRLeY]; simpa using y2⟩
 
 theorem addIffSubmoduleSubmodule (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) {𝔲 : Sub r} (hu : ∀ S ∈ 𝔲, S.IsSymm) {N₀ : ℕ} (hn : SubmoduleSpanCondition 𝔲 N₀) (g₁ r₁ : ℕ) :
-    ∀ (𝔥 : Lie ((g₁ + g) + (r₁ + r))) X N, IntegralIdentityLogCondition 𝔥 X → TotalDegreeCondition 𝔥 N → ∃ lieInProof_140, TotalDegreeCondition lieInProof_140 (N + N₀) ∧ ∀ s ∈ detEqUniv g₁ r₁, ∀ T ∈ detEqUniv g r,
+    ∀ (𝔥 : Lie ((g₁ + g) + (r₁ + r))) X N, IntegralIdentityLogCondition 𝔥 X → TotalDegreeCondition 𝔥 N → ∃ lieInProof_140, TotalDegreeCondition lieInProof_140 (N + N₀) ∧ ∀ s ∈ upperLeftSiegelDomain g₁ r₁, ∀ T ∈ upperLeftSiegelDomain g r,
       IntegralIdentityLogCondition lieInProof_140 (boundedDegreeMembership s T) ↔ ∃ T' ∈ submoduleSubmodule (detNeAlgebraMap g 𝔲) T, IntegralIdentityLogCondition 𝔥 (boundedDegreeMembership s T') := by
   have hu' : ∀ S ∈ 𝔲.map (arithmeticActionIdentity_3 ℚ r₁ r), S.IsSymm := by
     rintro _ ⟨S, h, rfl⟩
@@ -106,14 +106,14 @@ theorem addIffSubmoduleSubmodule (G : DomIntegralIdentityFinFaceData) (l : submo
     rw [submoduleMatrix_6, submoduleMatrix_6, Submodule.map_span, Submodule.map_coe, Set.image_image, Set.image_image]
     refine congrArg (fun f => Submodule.span ℂ (f '' _)) (funext fun S => Matrix.ext fun i j => ?_)
     induction i using Fin.addCases <;> induction j using Fin.addCases <;> simp [arithmeticActionIdentity_3]
-  have e2 : ∀ (s : Pt (g₁ + r₁)) (T : Pt (g + r)) S, boundedDegreeMembership s (T + distBound_6 g S) = boundedDegreeMembership s T + distBound_6 (g₁ + g) (arithmeticActionIdentity_3 ℂ r₁ r S) :=
+  have e2 : ∀ (s : Pt (g₁ + r₁)) (T : Pt (g + r)) S, boundedDegreeMembership s (T + lowerRightBlock g S) = boundedDegreeMembership s T + lowerRightBlock (g₁ + g) (arithmeticActionIdentity_3 ℂ r₁ r S) :=
     fun s T S => by
-      rw [← one_smul ℂ (distBound_6 g S), addIdentity_279, one_smul]
+      rw [← one_smul ℂ (lowerRightBlock g S), addIdentity_279, one_smul]
       congr 1
       ext i j
       obtain ⟨i | i, rfl⟩ := (elimBoxEq g₁ r₁ g r).surjective i <;> obtain ⟨j | j, rfl⟩ := (elimBoxEq g₁ r₁ g r).surjective j <;>
         rw [boundedDegreeMembership, reindex_apply, submatrix_apply, Equiv.symm_apply_apply, Equiv.symm_apply_apply] <;>
-        induction i using Fin.addCases <;> induction j using Fin.addCases <;> simp [arithmeticActionIdentity_3, distBound_6, elimBoxEq]
+        induction i using Fin.addCases <;> induction j using Fin.addCases <;> simp [arithmeticActionIdentity_3, lowerRightBlock, elimBoxEq]
   have hn' : SubmoduleSpanCondition (𝔲.map (arithmeticActionIdentity_3 ℚ r₁ r)) N₀ := mulVecLinInProof_5 (arithmeticActionIdentity_3 ℚ r₁ r) (fun i j => by
     obtain ⟨i | i, rfl⟩ := finSumFinEquiv.surjective i <;> obtain ⟨j | j, rfl⟩ := finSumFinEquiv.surjective j
     exacts [.inl fun A => by simp [arithmeticActionIdentity_3], .inl fun A => by simp [arithmeticActionIdentity_3], .inl fun A => by simp [arithmeticActionIdentity_3],
@@ -124,7 +124,7 @@ theorem addIffSubmoduleSubmodule (G : DomIntegralIdentityFinFaceData) (l : submo
   exact ⟨fun ⟨_, ⟨_, ⟨S, a, rfl⟩, rfl⟩, b⟩ => ⟨_, ⟨S, a, rfl⟩, e2 s T S ▸ b⟩,
     fun ⟨_, ⟨S, a, rfl⟩, b⟩ => ⟨_, ⟨_, ⟨S, a, rfl⟩, rfl⟩, e2 s T S ▸ b⟩⟩
 
-theorem degreeMemSubgroup (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (X : OptimalSubvarieties.B.RealDepData) {M : ℕ} (hM : 0 < M) (hd : 2 ∣ M) {𝒯 : Finset (Finset (toLexInProof g M))} (submoduleInProof_8 : OffMonoBaseVarTData g r M 𝒯) {𝔲 : Sub r}
+theorem degreeMemSubgroup (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (X : OptimalSubvarieties.B.RealDepData) {M : ℕ} (hM : 0 < M) (hd : 2 ∣ M) {𝒯 : Finset (Finset (toLexInProof g M))} (argumentInProof_510 : OffMonoBaseVarTData g r M 𝒯) {𝔲 : Sub r}
     (Z : mvPowerSeries_2 g r M 𝔲) {γ : submoduleAddSubmonoid (g + r)} (hγ : baseVarInProof γ) : ∃ Z' : mvPowerSeries_2 g r M 𝔲, (∀ i, (Z'.β' i).degree = 4 * M * (Z.β' i).degree) ∧ ∀ δ ∈ subgroupInProof_5 g r M, ∀ T ∈ Z.idealMvPowerSeries ∩ Z.Z,
       arithmeticActionImpl (γ * δ).1 T ∈ Z'.idealMvPowerSeries ∩ Z'.Z := by
   obtain ⟨π, n, h2⟩ := X.arithmeticActionDistinct_3 hM hd hγ
@@ -140,18 +140,18 @@ theorem degreeMemSubgroup (G : DomIntegralIdentityFinFaceData) (l : submoduleFra
   refine ⟨⟨_, _, fun i => (t _).1.trans ((congrArg _ (Z.deg i)).trans (t _).1.symm), fun S hS a => Z.ind S hS fun i =>
     ⟨Z.deg i, fun S' b => mul_left_cancel₀ (Nat.cast_ne_zero.2 e0.ne') (((t _).2.1 fun o => inlIdentity o ⬝ᵥ S' *ᵥ inlIdentity o).symm.trans
       (((a i).2 S' b).trans ((t _).2.1 fun o => inlIdentity o ⬝ᵥ S' *ᵥ inlIdentity o)))⟩⟩, fun i => (t _).1, fun δ hδ T ⟨⟨a, b⟩, c⟩ => ?_⟩
-  obtain ⟨d1, d2⟩ := (submoduleInProof_8.mem δ).1 hδ
+  obtain ⟨d1, d2⟩ := (argumentInProof_510.mem δ).1 hδ
   obtain ⟨u, -, d3⟩ := d2 T a
   obtain ⟨s, -, mulLePow⟩ := h2 _ (arithmeticActionMembership G l d1 a)
   rw [← arithmeticActionIdentity G l d1 hγ a, d3] at mulLePow
   have m := arithmeticActionMembership G l (baseVarInProof_5 l hγ d1) a
   have valuationIdentity_8 : ∀ k : elimAddCases g r M, co M (arithmeticActionImpl (γ * δ).1 T) (k.1, π k.2) ^ e = (s * u) ^ e * co M T k ^ e := fun k => by
     rw [mulLePow, Pi.smul_apply, smul_eq_mul, mul_pow, mul_pow, h1, mul_one, mul_pow, mul_pow, mul_assoc]
-  have valueEqZero_18 : (s * u) ^ e ≠ 0 := fun z => ((submoduleInProof_8.off _ m).2 none).elim fun k hk => pow_ne_zero e hk (by
+  have argumentInProof_441 : (s * u) ^ e ≠ 0 := fun z => ((argumentInProof_510.off _ m).2 none).elim fun k hk => pow_ne_zero e hk (by
     simpa [z] using valuationIdentity_8 (none, π.symm k))
   have hPrimrecGtZip := fun β => (t β).2.2 _ _ _ valuationIdentity_8
-  exact ⟨⟨m, fun i => ⟨(hPrimrecGtZip _).trans_ne (mul_ne_zero (pow_ne_zero _ valueEqZero_18) (pow_ne_zero _ (b i).1)), (hPrimrecGtZip _).trans_ne
-    (mul_ne_zero (pow_ne_zero _ valueEqZero_18) (pow_ne_zero _ (b i).2))⟩⟩, m, funext fun i => (hPrimrecGtZip _).trans
+  exact ⟨⟨m, fun i => ⟨(hPrimrecGtZip _).trans_ne (mul_ne_zero (pow_ne_zero _ argumentInProof_441) (pow_ne_zero _ (b i).1)), (hPrimrecGtZip _).trans_ne
+    (mul_ne_zero (pow_ne_zero _ argumentInProof_441) (pow_ne_zero _ (b i).2))⟩⟩, m, funext fun i => (hPrimrecGtZip _).trans
       ((congrArg₂ (_ ^ · * · ^ e) (Z.deg i) (congrFun c.2 i)).trans (hPrimrecGtZip _).symm)⟩
 
 end OptimalSubvarieties.hFMembershipIdentity

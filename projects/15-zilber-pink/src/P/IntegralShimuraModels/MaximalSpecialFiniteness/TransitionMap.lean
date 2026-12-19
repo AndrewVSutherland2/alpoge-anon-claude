@@ -9,8 +9,8 @@ open PureShimura.HeckeFrobenius.Q (denIffCastRingHom zModIdentity primeFactorsCa
 open PureShimura.LT.A (B fderivIdentityEvalEq adjoinEqA matrixInProof_49 mulIdentity_14)
 open PureShimura.matrixInProof_3.TopAdjoinIUnionTheory (integralBoundLeLinearMap)
 open PureShimura.AdelicGaloisAction (PrimrecConstCondition isAlgebraicIff castInProof injectiveMatrix existsElimInl_2 HdImpl linExpSym expSym_4 isSymmInProof expSym_2 subDivisibility)
-open PureShimura.AdelicGaloisAction.SubmoduleSystem (mulIdentity_7)
-open PureShimura.matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv subalgebraMvPolynomial DimFinrankCondition ValuationPrimesFinrankCondition ContainsSpecialLinearImpl idealEqFinrank ActValidCondition MvPolynomialIsHomogeneousCondition_4 ValuationSubringIdealCondition)
+open PureShimura.AdelicGaloisAction.ShimuraDatumOperations (mulIdentity_7)
+open PureShimura.matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv subalgebraMvPolynomial DimFinrankCondition ValuationPrimesFinrankCondition IsAdaptedMaximalAbelian idealEqFinrank ActValidCondition MvPolynomialIsHomogeneousCondition_4 ValuationSubringIdealCondition)
 open PureShimura.Top.MulVecNegTopTheory (aEqB_15 linearMapEqBot injectiveMatrix_8 matrixEqCast_2 uEqSubmodule)
 
 variable {N M d j p : ℕ} {D D₁ : Dt} {c z : MatrixMvPolynomialCondition D.n ℝ} {𝔱 U : CoeffConstantZeroCondition D.n} {differentiableAtInProof_34 : CoeffConstantZeroCondition D₁.n} {φ : PrimrecConstCondition D.n D₁.n ℤ} {v : valuationSubringInProof p}
@@ -80,7 +80,7 @@ theorem residueIffSub {ψ : PrimrecConstCondition D₁.n D.n ℤ} (h2 : ∀ x �
   exact (injectiveMatrix_8 iq (add_right_cancel q)).subst (motive := (· ∈ D₁.X)) u'
 theorem finrankBound {δ : FlipCondition D.n ℚ} (t : PrimrecPrimrecRelCondition v c 𝔱 δ) : ∃ δ₁ : FlipCondition D₁.n ℚ, PrimrecPrimrecRelCondition v D₁.y₀ differentiableAtInProof_34 δ₁ ∧ δ * isAlgebraicIff φ = isAlgebraicIff φ * δ₁ := by
   obtain ⟨ψ, h1, h2⟩ := maxLeRange l
-  obtain ⟨⟨j, j0Impl, hm, β, hb, i1Impl, i2Impl, totalDegreeIffEval⟩, f, ⟨k, A, e⟩, ty⟩ := t
+  obtain ⟨⟨j, j0Impl, hm, β, hb, i1Impl, i2Impl, argumentInProof_518⟩, f, ⟨k, A, e⟩, ty⟩ := t
   obtain ⟨a1, a2⟩ := residueIffSub l h2 hm f
   obtain ⟨b1Impl, b2Impl⟩ := residueIffSub l h2 hb fun a u => (congrArg (β *ᵥ ·) (f a u)).symm.trans (by rw [mulVec_mulVec, i1Impl, one_mulVec])
   have q1Impl : isAlgebraicIff ψ * isAlgebraicIff φ = 1 := by rw [← mulIdentity_7, h1]; exact Matrix.map_one _ Int.cast_zero Int.cast_one
@@ -88,7 +88,7 @@ theorem finrankBound {δ : FlipCondition D.n ℚ} (t : PrimrecPrimrecRelConditio
     fun X h => let ⟨A, e⟩ := denIffCastRingHom.1 h; denIffCastRingHom.2 ⟨ψ * A * φ, by rw [mulIdentity_7, mulIdentity_7, e, Matrix.mul_smul, Matrix.smul_mul]⟩
   refine ⟨_, ⟨⟨j, j0Impl, a2, _, b2Impl, by rw [Matrix.mul_assoc, ← a1, Matrix.mul_assoc, ← Matrix.mul_assoc β, i1Impl, Matrix.one_mul, q1Impl],
     by rw [Matrix.mul_assoc, ← b1Impl, Matrix.mul_assoc, ← Matrix.mul_assoc δ, i2Impl, Matrix.one_mul, q1Impl],
-    fun i k => ⟨sc δ (fun i k => (totalDegreeIffEval i k).1) i k, sc β (fun i k => (totalDegreeIffEval k i).2) k i⟩⟩, fun a u => by
+    fun i k => ⟨sc δ (fun i k => (argumentInProof_518 i k).1) i k, sc β (fun i k => (argumentInProof_518 k i).2) k i⟩⟩, fun a u => by
       rw [← mulVec_mulVec, ← mulVec_mulVec, f (isAlgebraicIff φ *ᵥ a) (l.tor.le ⟨a, u, rfl⟩).2, mulVec_mulVec, q1Impl, one_mulVec],
     ⟨k, ψ * A * φ, ?_⟩, fun x r s x0 w w' => ty (matrixInProof_49 φ *ᵥ x) r s (mt (injectiveOfReal l) x0) ?_ ?_⟩, a1⟩
   · show _ = _ • isAlgebraicIff _
@@ -121,7 +121,7 @@ theorem expSym_18 (addBound_3 : F.LieSubmoduleCondition) (addBound_2 : AdelicGal
 end
 
 theorem subalgebraMatrix_14 : subalgebraMatrix D 1 := ⟨one_mul _, fun x => by simp⟩
-variable (hp : p.Prime) (b : ContainsSpecialLinearImpl D c 𝔱) (G : GeneralPositionImpl c 𝔱 d) (dp : d.Coprime p) {C : D.BaseBaseIsAlgebraicYData} {σ : ℂ ≃+* ℂ} {u : ℕ → FlipCondition D.n ℤ}
+variable (hp : p.Prime) (b : IsAdaptedMaximalAbelian D c 𝔱) (G : ContainsScaledLattice c 𝔱 d) (dp : d.Coprime p) {C : D.BaseBaseIsAlgebraicYData} {σ : ℂ ≃+* ℂ} {u : ℕ → FlipCondition D.n ℤ}
   (m : C.SrcTgtCoreConditionToRData σ c c u)
 include hp b G dp m
 theorem elimMono {E} (ce : subalgebraMatrix D E) (kl : ∀ x, intermediateFieldInProof_12 D x ↔ E *ᵥ x = x) (zMod_11 : ∀ i j, E i j ∈ v.V) {δ : FlipCondition D.n ℚ} (hm : MvPolynomialIsHomogeneousCondition D.L δ)

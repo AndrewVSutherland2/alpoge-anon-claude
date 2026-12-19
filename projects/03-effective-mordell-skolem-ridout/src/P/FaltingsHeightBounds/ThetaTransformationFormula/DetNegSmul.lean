@@ -38,8 +38,8 @@ private theorem detNeZero_60 {τ : Matrix (Fin g) (Fin g) ℂ} (hτ : SiegelImpl
     ring
   have hY : Y.PosDef := hτ.2
   have hPosSemidefIdentity := hY.posSemidef.dotProduct_mulVec_nonneg a
-  have nonnegativeInProof_10 := hY.posSemidef.dotProduct_mulVec_nonneg b
-  simp only [star_trivial] at hPosSemidefIdentity nonnegativeInProof_10
+  have argumentInProof_387 := hY.posSemidef.dotProduct_mulVec_nonneg b
+  simp only [star_trivial] at hPosSemidefIdentity argumentInProof_387
   have hab : a ≠ 0 ∨ b ≠ 0 := by
     by_contra hc
     simp only [not_or, not_not] at hc

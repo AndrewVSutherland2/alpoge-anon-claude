@@ -3,7 +3,7 @@ public import Mathlib
 
 @[expose] public section
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.IsGaloisNeZeroTheory_6
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.IsGaloisNeZeroTheory_6
 
 theorem submoduleNonneg_12 {T β submoduleInProof_35 algebraMapInProof R : ℝ} (hT : 100 ≤ T) (hβ : 1 ≤ β) (hN1 : 1 ≤ submoduleInProof_35) (cardInProof_125 : submoduleInProof_35 ≤ T)
     (hc0 : 0 ≤ algebraMapInProof) (hcTImpl : algebraMapInProof ≤ T) (hR : 1 ≤ R) :
@@ -19,7 +19,7 @@ theorem submoduleNonneg_12 {T β submoduleInProof_35 algebraMapInProof R : ℝ} 
     apply Real.log_nonneg
     have : 1 ≤ T ^ 200 := one_le_pow₀ (by linarith)
     nlinarith
-  have differentiableOnEqExp : Real.log (2 * (submoduleInProof_35 * (R + 2)) / (T ^ 200)⁻¹) ≤ 6 * T ^ 201 * R := by
+  have argumentInProof_397 : Real.log (2 * (submoduleInProof_35 * (R + 2)) / (T ^ 200)⁻¹) ≤ 6 * T ^ 201 * R := by
     rw [div_inv_eq_mul]
     refine (Real.log_le_self (by positivity)).trans ?_
     have h1 : T ^ 201 = T * T ^ 200 := by ring
@@ -33,8 +33,8 @@ theorem submoduleNonneg_12 {T β submoduleInProof_35 algebraMapInProof R : ℝ} 
     mul_le_mul cardInProof_126 hA (by linarith) (by positivity)
   have hAlgebraMapEqMulNonneg_4 : 0 ≤ algebraMapInProof * submoduleInProof_35 * (submoduleInProof_35 * (R + 2)) := mul_nonneg hNatDegreeDistinct (by linarith)
   have h2 : algebraMapInProof * submoduleInProof_35 * (submoduleInProof_35 * (R + 2)) * submoduleInProof_23 ≤ T * T * (3 * T * R) * (6 * T ^ 201 * R) :=
-    mul_le_mul hAlgebraMapIdentity_181 differentiableOnEqExp hLogNonneg (by positivity)
-  have memComplSingletonIff : 0 ≤ algebraMapInProof * submoduleInProof_35 * (submoduleInProof_35 * (R + 2)) * submoduleInProof_23 := mul_nonneg hAlgebraMapEqMulNonneg_4 hLogNonneg
+    mul_le_mul hAlgebraMapIdentity_181 argumentInProof_397 hLogNonneg (by positivity)
+  have argumentInProof_436 : 0 ≤ algebraMapInProof * submoduleInProof_35 * (submoduleInProof_35 * (R + 2)) * submoduleInProof_23 := mul_nonneg hAlgebraMapEqMulNonneg_4 hLogNonneg
   have h3 : submoduleInProof_35 * (β * R) ≤ T * (β * R) := mul_le_mul_of_nonneg_right cardInProof_125 (by positivity)
   have hPowBound_74 : 0 ≤ submoduleInProof_35 * (β * R) := by positivity
   have e : T * T * (3 * T * R) * (6 * T ^ 201 * R) = 18 * (T ^ 204 * R ^ 2) := by ring
@@ -143,4 +143,4 @@ theorem matrixLePow_17 {T β submoduleInProof_35 algebraMapInProof matrixInProof
   rw [e]
   exact mul_le_mul_of_nonneg_right hb (by positivity)
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.IsGaloisNeZeroTheory_6
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.IsGaloisNeZeroTheory_6

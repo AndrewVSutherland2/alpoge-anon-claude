@@ -221,7 +221,7 @@ theorem hbasicHsupp : ArithmeticHyperbolicCondition_24 := by
     unfold endInProof_2; fun_prop
   set K : Set (Space n) := closedBall 0 (R + 1)
   have hKc : IsCompact K := isCompact_closedBall 0 (R + 1)
-  have hConstantCoeffEqZero := hφ.continuous
+  have argumentInProof_407 := hφ.continuous
   obtain ⟨M, hM⟩ := hKc.exists_bound_of_continuousOn
     (f := fun y => ‖fderiv ℝ (fderiv ℝ φ) y‖ * Real.exp (-φ y)) (by fun_prop)
   obtain ⟨N, hN⟩ := hKc.exists_bound_of_continuousOn

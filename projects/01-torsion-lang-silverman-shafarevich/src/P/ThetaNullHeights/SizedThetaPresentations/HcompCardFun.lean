@@ -51,14 +51,14 @@ private theorem powBoundInProof_468 (n : ℕ) : 4 ^ n * (2 * n + 1) ≤ (n + 2) 
   · rw [pow_add]
     exact Nat.mul_le_mul (Nat.pow_le_pow_left (by omega) n) (by nlinarith)
 
-theorem cardBound_59 {G : ℕ → ℕ} (hG : ValuationCondition G) {s : ℕ} (hs : g ≤ s) : 4 ^ g ≤ G s := by
+theorem cardBound_59 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {s : ℕ} (hs : g ≤ s) : 4 ^ g ≤ G s := by
   have h := powBoundInProof_468 s
   calc 4 ^ g ≤ 4 ^ s := Nat.pow_le_pow_right (by norm_num) hs
     _ ≤ 4 ^ s * (2 * s + 1) := Nat.le_mul_of_pos_right _ (by omega)
     _ ≤ (s + 2) ^ (s + 2) := h
     _ ≤ G s := hG.2 s
 
-theorem cardInProof_80 {G : ℕ → ℕ} (hG : ValuationCondition G) {s : ℕ} (hs : g + M ≤ s) :
+theorem cardInProof_80 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {s : ℕ} (hs : g + M ≤ s) :
     card (CharZeroDerivationRankGermData g 2 → CharZeroDerivationRankGermData g M) ≤ G (G s) := by
   set B := G s
   have hB : (s + 2) ^ (s + 2) ≤ B := hG.2 s

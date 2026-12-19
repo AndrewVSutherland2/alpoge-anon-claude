@@ -73,13 +73,13 @@ theorem addEqMul_69 (g : M [⋀^Fin 2]→ₗ[R] N) (P Q : M) (a b c d : R) :
     rw [← updateIdentity_34 u v (r • u), g.map_update_smul, updateIdentity_34]
   have smul₁ : ∀ (r : R) u v, g ![u, r • v] = r • g ![u, v] := fun r u v => by
     rw [← updateIdentity_30 u v (r • v), g.map_update_smul, updateIdentity_30]
-  have statement_eq_proof_type : ∀ u, g ![u, u] = 0 := fun u => g.map_eq_zero_of_eq ![u, u] (i := 0) (j := 1) rfl (by decide)
+  have argumentInProof_159 : ∀ u, g ![u, u] = 0 := fun u => g.map_eq_zero_of_eq ![u, u] (i := 0) (j := 1) rfl (by decide)
   have swap : g ![Q, P] = -g ![P, Q] := by
     have := g.map_swap ![P, Q] (i := 0) (j := 1) (by decide)
     rw [← this]
     congr 1
     ext i; fin_cases i <;> rfl
-  rw [hAddIdentity_397, hAntiIdentity_3, hAntiIdentity_3, smul₀, smul₀, smul₀, smul₀, smul₁, smul₁, smul₁, smul₁, statement_eq_proof_type, statement_eq_proof_type, swap]
+  rw [hAddIdentity_397, hAntiIdentity_3, hAntiIdentity_3, smul₀, smul₀, smul₀, smul₀, smul₁, smul₁, smul₁, smul₁, argumentInProof_159, argumentInProof_159, swap]
   module
 
 end Alternating

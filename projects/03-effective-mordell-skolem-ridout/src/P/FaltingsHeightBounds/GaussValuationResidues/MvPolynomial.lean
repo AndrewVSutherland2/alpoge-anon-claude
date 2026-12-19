@@ -146,25 +146,25 @@ theorem aevalEqZero_143 (hx : IntermediateFieldAdjoinCondition_16 τ hM x) (hτ 
         rw [hMatrixIdentity_243]
         rfl
       rw [e, (hA k).2.1 κ (algebraMap AlgebraicClosureCarrier ℂ ∘ fun p => y (hOrd p) p.1.2), aeval_algebraMap_apply]
-    have hRangeEqSumNonneg : ∀ finsuppStrictBound : Fin g → ℂ,
-        ∑ k, algebraMap AlgebraicClosureCarrier ℂ (α k) * aeval (fun c => expInProof_2 M τ finsuppStrictBound c) (polynomialMvPolynomial_6 k) = 0 := by
-      intro finsuppStrictBound
-      let w : J → Fin g → ℂ := fun b' => if h : b' = j then finsuppStrictBound else mapsToIdentity τ (q ⟨b', h⟩)
+    have hRangeEqSumNonneg : ∀ argumentInProof_399 : Fin g → ℂ,
+        ∑ k, algebraMap AlgebraicClosureCarrier ℂ (α k) * aeval (fun c => expInProof_2 M τ argumentInProof_399 c) (polynomialMvPolynomial_6 k) = 0 := by
+      intro argumentInProof_399
+      let w : J → Fin g → ℂ := fun b' => if h : b' = j then argumentInProof_399 else mapsToIdentity τ (q ⟨b', h⟩)
       have := hG w
       rw [submoduleInProof_679] at this
       have vAddRingChar : (fun p : {p : J × CharZeroDerivationRankGermData g M // p.1 ≠ j} => expInProof_2 M τ (w p.1.1) p.1.2) =
           fun p => expInProof_2 M τ (mapsToIdentity τ (q (hOrd p))) p.1.2 := funext fun p => by
         show expInProof_2 M τ (w p.1.1) p.1.2 = expInProof_2 M τ (mapsToIdentity τ (q ⟨p.1.1, p.2⟩)) p.1.2
         rw [show w p.1.1 = mapsToIdentity τ (q ⟨p.1.1, p.2⟩) from dif_neg p.2]
-      have e2 : w j = finsuppStrictBound := by simp [w]
+      have e2 : w j = argumentInProof_399 := by simp [w]
       simp only [vAddRingChar, evalEqNatDegree, e2, mul_assoc] at this
       rw [← Finset.mul_sum] at this
       exact (mul_eq_zero.1 this).resolve_left (Finset.prod_ne_zero_iff.2 fun b _ => pow_ne_zero _ (hκ b))
     let Q : MvPolynomial (CharZeroDerivationRankGermData g M) AlgebraicClosureCarrier := ∑ k, α k • polynomialMvPolynomial_6 k
-    have hQrel : Q ∈ idealMvPolynomial_3 AlgebraicClosureCarrier (algebraMap AlgebraicClosureCarrier ℂ) τ M := (algebraMapIffAeval Q).2 fun finsuppStrictBound => by
+    have hQrel : Q ∈ idealMvPolynomial_3 AlgebraicClosureCarrier (algebraMap AlgebraicClosureCarrier ℂ) τ M := (algebraMapIffAeval Q).2 fun argumentInProof_399 => by
       simp only [Q, map_sum, map_smul]
       simp only [Algebra.smul_def]
-      exact hRangeEqSumNonneg finsuppStrictBound
+      exact hRangeEqSumNonneg argumentInProof_399
     have hHomogeneousComponentIsHomogeneous : Q.IsHomogeneous D :=
       IsHomogeneous.sum _ _ _ fun k _ => by rw [smul_eq_C_mul]; exact (hIsHomogeneousEqAevalIdentity k).C_mul _
     have hQx : aeval x Q = 0 := (hx.2.2 Q D hHomogeneousComponentIsHomogeneous).2 hQrel

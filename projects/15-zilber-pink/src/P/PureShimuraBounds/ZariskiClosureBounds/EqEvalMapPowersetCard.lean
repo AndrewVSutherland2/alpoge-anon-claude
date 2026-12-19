@@ -40,7 +40,7 @@ theorem generalPositionEqOne (m : T.AlgebraicNumbersMatrixIntermediate) : ∃ ξ
   obtain ⟨φ, i⟩ := existsInjective (k := AlgebraicNumbersImpl) (B := (aeval m.z : _ →ₐ[AlgebraicNumbersImpl] T.R).range)
   obtain ⟨w, e⟩ : ∃ w : m.κ → ℂ, ∀ P : MvPolynomial m.κ AlgebraicNumbersImpl, aeval w P = 0 ↔ aeval m.z P = 0 := ⟨_, fun P => by
     rw [← aeval_unique (φ.comp (aeval m.z).rangeRestrict)]; exact (map_eq_zero_iff φ i).trans Subtype.ext_iff⟩
-  obtain ⟨x, -⟩ := not_forall.1 (mt gEqZero_2 T.hNeInProof_2.1)
+  obtain ⟨x, -⟩ := not_forall.1 (mt gEqZero_2 T.nu_ne_zero_and_weight_one.1)
   obtain ⟨c, u, v⟩ := ((m.pts _).1 ⟨x, rfl⟩).1
   obtain ⟨ξ, rfl⟩ := (m.pts w).2 ⟨⟨c, u, fun l y o => v l y (by
     have := (e (X l)).1 (by rwa [aeval_X]); rw [aeval_X] at this; rw [this, map_zero])⟩, fun P => (e P).2⟩
@@ -97,12 +97,12 @@ theorem maxIdentity (h : subsemiringMvPolynomial n m.z f) : ∃ A, HeckeFrobeniu
     exact congrArg Subtype.val (Equiv.congr_fun y ⟨f, a⟩)
   · rw [Subgroup.relIndex, k, Subgroup.index_ker]
     exact (Subgroup.card_subgroup_dvd_card _).trans (by rw [Nat.card_perm, Nat.card_eq_fintype_card, Fintype.card_coe]; exact Nat.factorial_dvd_factorial d)
-theorem sumMemUniv_2 {σ τ : Type} [Fintype σ] [Fintype τ] (b : ContainsSpecialLinearImpl R) (s : Fintype.card σ ≤ R) (t : Fintype.card τ ≤ R) {a : σ → ℂ} {c : τ → ℂ}
+theorem sumMemUniv_2 {σ τ : Type} [Fintype σ] [Fintype τ] (b : IsLarge R) (s : Fintype.card σ ≤ R) (t : Fintype.card τ ≤ R) {a : σ → ℂ} {c : τ → ℂ}
     (h : ∀ x, SubmoduleMatrixCondition ℂ R a (c x)) (k : ℕ) : subsemiringMvPolynomial (A 18 R) a (∑ t ∈ Finset.univ.powersetCard k, ∏ x ∈ t, -c x) := by
   have : mulIdentity (sAImpl b) _ 0 := ⟨s⟩
   have : mulIdentity (sAImpl b) _ 0 := ⟨t⟩
-  have : mulIdentity (sAImpl b) (Fintype.card (Finset τ)) 1 := ⟨Fintype.card_finset.trans_le (subgroupEquivEval (sAImpl b) _ 1)⟩
-  exact liftMatrixIff (aevalIdentity_145 b (instMulIdentityMax s) (instMulIdentityMax t) (subgroupEquivEval (sAImpl b) _ 0) (f := fun w => ∑ t ∈ Finset.univ.powersetCard k, ∏ x ∈ t, -w.2 x) (natDegreeNeEval_2 (sAImpl b) 8)
+  have : mulIdentity (sAImpl b) (Fintype.card (Finset τ)) 1 := ⟨Fintype.card_finset.trans_le (le_seq_of_le (sAImpl b) _ 1)⟩
+  exact liftMatrixIff (aevalIdentity_145 b (instMulIdentityMax s) (instMulIdentityMax t) (le_seq_of_le (sAImpl b) _ 0) (f := fun w => ∑ t ∈ Finset.univ.powersetCard k, ∏ x ∈ t, -w.2 x) (natDegreeNeEval_2 (sAImpl b) 8)
     fun x => h x.1 ()) ()
 variable (h : modelInProof_2 m R)
 include h
@@ -144,8 +144,8 @@ theorem existsMvPolynomialAlgebraicNumbers (r : subsemiringMvPolynomial R m.z f)
   have e1 : f = aeval m.z (∑ j ∈ (T.gam f).support, homogeneousComponent j P) := by
     refine (gamEqF f).symm.trans ?_
     rw [map_sum, Polynomial.eval_eq_sum]; simp only [one_pow, mul_one, ← gamEqAeval, e]; rfl
-  have D := (logDet.subringLinearMap (s := sAImpl b) (rangeGt_17 h (u := fun _ : Unit => f) (subgroupEquivEval (sAImpl b) _ 0) fun _ => r)).comp _
-    (fun w : (m.κ → ℂ) × ℂ => (w.1, fun _ => w.2)) _ (h' := .mk' (h' := .productSubmodules))
+  have D := (logDet.subringLinearMap (s := sAImpl b) (rangeGt_17 h (u := fun _ : Unit => f) (le_seq_of_le (sAImpl b) _ 0) fun _ => r)).comp _
+    (fun w : (m.κ → ℂ) × ℂ => (w.1, fun _ => w.2)) _ (h' := .mk' (h' := .pi))
   obtain ⟨Q, s, t, v⟩ := rep (bAImpl b 27) (nBound_7 _ h.2.1) (aMembership_2 (sAImpl b) 27 (h := D)) (P := map (algebraMap AlgebraicNumbersImpl ℂ) _) (nBound_7 _ ((Finset.sup_mono (support_map_subset ..)).trans
     ((totalDegree_finset_sum ..).trans (Finset.sup_le fun j y => (homogeneousComponent_isHomogeneous j P).totalDegree_le.trans
       ((Polynomial.le_natDegree_of_mem_supp j y).trans (multiplicativeIff r)))))) fun w ⟨x, y⟩ => by
@@ -180,7 +180,7 @@ theorem replaceCardCoe (r : subsemiringMvPolynomial R m.z f) : SubringMonoCondit
 omit h
 variable (g : submoduleCompletion F)
 include g
-theorem mulIdentityNBound : SubringMatrixCondition_5 (casesZero F) := fun _ _ _ _ R b p q _ _ _ u v => impMatrix_2 (K.R.mulIdentityNBound b p q (subgroupEquivEval (sAImpl b) _ 0) u v) (powBoundMvPolynomial_2 g R 18)
+theorem mulIdentityNBound : SubringMatrixCondition_5 (casesZero F) := fun _ _ _ _ R b p q _ _ _ u v => impMatrix_2 (K.R.mulIdentityNBound b p q (le_seq_of_le (sAImpl b) _ 0) u v) (powBoundMvPolynomial_2 g R 18)
 theorem coeffIdentity_23 : CardConditionCardCondition F := fun _ _ _ _ _ R _ b s t h p a l V v L k => K.R.coeffIdentity_23 b s ForAllDataInProof.flat t h p a (((monotoneIterateOfIdLeLtAckRight_2 (j := 9)).trans (g.le R)).trans_lt l) V v L
   fun _ z => k (IntermediateField.subset_adjoin _ _ z)
 theorem existsAddSubgroup : AddSubgroupMatrixCondition_2 (casesZero F) := fun _ _ R h _ _ _ c r => eqvAddSubmonoid (rangeGt_17 h c fun i => elimPolynomial (r i) (.id _ _)) (powBoundMvPolynomial_2 g R 25)

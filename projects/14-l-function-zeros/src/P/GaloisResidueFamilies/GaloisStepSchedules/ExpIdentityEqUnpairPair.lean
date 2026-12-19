@@ -13,7 +13,7 @@ public import P.Framework.PrimePowerFiltrations.EquivariantRules.MatrixCondition
 noncomputable section
 open scoped NNReal BigOperators NumberField
 namespace ArtinLSeries.ResidueInvariance.FstSurjectiveBijectiveOfFiniteTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ArtinLSeries.ResidueInvariance ArtinLSeries.ResidueInvariance.CardLeToExtTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArtinLSeries.ResidueInvariance ArtinLSeries.ResidueInvariance.CardLeToExtTheory
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -37,7 +37,7 @@ theorem spanEqZero_12 {w : PairMemDomUpperData L} {σ : Type} (s : Finset σ) (u
       rw [L2Filtration.addIdentity, hl a List.mem_cons_self, ih fun i hi => hl i (List.mem_cons_of_mem _ hi), add_zero]
   exact key _ fun i hi => hu i (Finset.mem_toList.1 hi)
 
-theorem spanIdentity_137 {X : Type} [MetricSpace X] [RadialMetricAction X] [IsCompleteCAT0 X] {K : Set X} (hK : SmulBoxMatrixInfixlData K)
+theorem spanIdentity_137 {X : Type} [MetricSpace X] [RadialMetricAction X] [IsCompleteCAT0 X] {K : Set X} (hK : IsPairingAdditiveCone K)
     (n : ℕ) (u : ℕ → X) (hu : ∀ j < n, u j ∈ K) :
     (boxSum Finset.univ fun i : Fin n => u i) = boxSum (Finset.range n) u := by
   classical
@@ -64,7 +64,7 @@ theorem spanIdentity_137 {X : Type} [MetricSpace X] [RadialMetricAction X] [IsCo
 end ArtinLSeries.ResidueInvariance.FstSurjectiveBijectiveOfFiniteTheory
 
 namespace ArtinLSeries.ResidueInvariance.CardLeToExtTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ArtinLSeries.ResidueInvariance ArtinLSeries.ResidueInvariance.FstSurjectiveBijectiveOfFiniteTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArtinLSeries.ResidueInvariance ArtinLSeries.ResidueInvariance.FstSurjectiveBijectiveOfFiniteTheory
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -96,11 +96,11 @@ theorem expIdentityEqUnpairPair (c : ℕ) (w : PairMemDomUpperData L) (cp : ExtS
     have h0 := G.valuationIdentity_2.comp (cardEqFintypeCardCardSubtype (AddMonoidHom.fst _ _) Prod.fst_surjective)
     exact h0
   have extInProof : IsUniformLocal fun o (k : Fin G.n) => moveVar γ₀ (moveVar γ (G.X k)) o := (hEvalAddMonoidHomIdentity.locInProof γ).locInProof γ₀
-  have hU2Impl : IsUniformLocal fun o (k : Fin G.n) => expIdentity_2 (w.linearIndependentMemSubmodule 1) (G.submoduleInProof_18 k) (G.small (zMod_18 w 1 ConstAlgebraMapMemCondition) k o) :=
+  have argumentInProof_197 : IsUniformLocal fun o (k : Fin G.n) => expIdentity_2 (w.linearIndependentMemSubmodule 1) (G.submoduleInProof_18 k) (G.small (zMod_18 w 1 ConstAlgebraMapMemCondition) k o) :=
     expIdentityGt_10 w G ConstAlgebraMapMemCondition hValueEqZero_16 1
   obtain ⟨hu1, hI1⟩ := (iffCardSubmoduleIndep (E := fun k : Fin G.n => moveVar γ₀ (moveVar γ (G.X k)))).1 extInProof
   obtain ⟨hu2, hI2⟩ := (iffCardSubmoduleIndep
-    (E := fun (k : Fin G.n) o => expIdentity_2 (w.linearIndependentMemSubmodule 1) (G.submoduleInProof_18 k) (G.small (zMod_18 w 1 ConstAlgebraMapMemCondition) k o))).1 hU2Impl
+    (E := fun (k : Fin G.n) o => expIdentity_2 (w.linearIndependentMemSubmodule 1) (G.submoduleInProof_18 k) (G.small (zMod_18 w 1 ConstAlgebraMapMemCondition) k o))).1 argumentInProof_197
   have trdegEqAdd := ℛ.submoduleZMod_16 m (fun k : Fin G.n => C.coneAckMembershipNe (G.n - k)) (fun k => G.submoduleInProof_18 k)
     (fun k => moveVar γ₀ (moveVar γ (G.X k))) (fun _ => 1) hcard hEqInProof_37 gam_3 hu1 (fun _ => le_rfl)
   have trdegEqM := ℛ.submoduleZMod_16 m (fun k : Fin G.n => C.coneAckMembershipNe (G.n - k)) (fun k => G.submoduleInProof_18 k)
@@ -183,7 +183,7 @@ theorem expIdentityEqUnpairPair (c : ℕ) (w : PairMemDomUpperData L) (cp : ExtS
         _ ≤ sc.τ / 32 := hX
         _ ≤ sc.τ / 4 := by linarith [sc.valuePos_2]
     exact ⟨E, hE.1, fun α τ' => (hE.2 α τ').trans hErrBound⟩
-  have hdist := ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.SubmoduleZModCondition.filterLeDist w trdegEqAdd trdegEqM hω hc hVV expIdentityBound
+  have hdist := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.SubmoduleZModCondition.filterLeDist w trdegEqAdd trdegEqM hω hc hVV expIdentityBound
   ·
     haveI : w.W.IsDense := w.toSubmoduleMaskElimMaskData.toExt.isDense
     obtain ⟨K1, hK1, hmem1Impl, -⟩ := matrixConditionMembership (W := w.W) hI1

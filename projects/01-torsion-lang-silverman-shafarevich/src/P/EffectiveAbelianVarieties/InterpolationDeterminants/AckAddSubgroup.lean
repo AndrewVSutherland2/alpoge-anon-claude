@@ -5,7 +5,7 @@ noncomputable section
 namespace CanonicalHeights
 open Module Matrix
 open Fintype (card)
-section uniformMordellCountSharpEqRoot
+section Auxiliary
 variable {ι κ T Z : Type}
 def submoduleInProof_419 (e : ℕ) (y : Z → ι → Q) : Submodule Q (Z → Q) := .span Q (Set.range fun w z => optionEquivLeftEqZero e (y z) w)
 def finrankLeMinpoly (e : ℕ) (y : Z → ι → Q) (S : Set Z) : ℕ := finrank Q (submoduleInProof_419 e fun z : S => y z)
@@ -30,7 +30,7 @@ def AddSubgroupEncardCondition (x : T → ι → Q) (R : ℕ) : Prop := (∀ K :
   ∀ l : ℕ, 0 < l → {b : T | l • b = 0}.encard ≤ (l ^ R : ℕ)
 def subringInProof_5 (k : intermediateFieldAlgebraicNumbers_2) (x : T → ι → Q) (S : Set T) (t U : ℝ) : Prop :=
   0 ≤ t ∧ 1 ≤ U ∧ (∀ a ∈ S, subringMvPolynomial_3 k (x a) ∧ subringMonomial (ht ∘ x) a ≤ t) ∧ ∀ a, ht (x a) ≤ subringMonomial (ht ∘ x) a + U
-end uniformMordellCountSharpEqRoot
+end Auxiliary
 
 def MatrixDetCondition_7 : Prop := ∀ (v : AlgebraicNumbersAddMonoidEndData) (r r' : ℕ) (A A' : Matrix (Fin r) (Fin r) Q) (S T : Matrix (Fin r) (Fin r') Q) (l l' : Fin r → Q) (α α' : ℝ),
   A.det ≠ 0 → A'.det ≠ 0 → Function.Injective T.mulVec → (∀ i, l i ≠ 0) → A * S = diagonal l * A * T → A' * S = diagonal l' * A' * T →

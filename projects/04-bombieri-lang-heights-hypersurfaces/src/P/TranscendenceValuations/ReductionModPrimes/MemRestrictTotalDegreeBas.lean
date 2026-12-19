@@ -147,7 +147,7 @@ theorem submoduleMemPow_2 (m : g ∈ S.V ^ j) : S.submoduleInProof_4 n j g ∈ S
   induction n generalizing j g with
   | zero => rwa [pow_zero, mul_one]
   | succ n ih => rw [pow_succ', ← mul_assoc]; exact ih (h.lamMemPow m)
-theorem powMembership_38 (f : S.FullImpl a n e) (l : a ≤ j) (m : g ∈ S.V ^ (j * ν.δ - a) * S.E n a) : S.T j g ∈ S.V ^ (j - a) * S.E n a := by
+theorem powMembership_38 (f : S.StableWithDenominator a n e) (l : a ≤ j) (m : g ∈ S.V ^ (j * ν.δ - a) * S.E n a) : S.T j g ∈ S.V ^ (j - a) * S.E n a := by
   obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le l
   rw [Nat.add_sub_cancel_left]
   clear l
@@ -167,9 +167,9 @@ theorem powMembership_38 (f : S.FullImpl a n e) (l : a ≤ j) (m : g ∈ S.V ^ (
     rw [pow_one] at this
     rw [pow_succ', mul_assoc S.V]
     exact (congrArg (· ∈ _) this).mpr (mul_mem_mul p (ih q))
-theorem powBoundInProof_877 (f : S.FullImpl a n e) (l : a ≤ j) (l' : i + (ν.κ + 1) ≤ j) : S.V ^ i ≤ S.V ^ (j - a) * S.E n a :=
+theorem powBoundInProof_877 (f : S.StableWithDenominator a n e) (l : a ≤ j) (l' : i + (ν.κ + 1) ≤ j) : S.V ^ i ≤ S.V ^ (j - a) * S.E n a :=
   (h.mono (by have := f.le; omega)).trans ((pow_add _ _ _).trans_le (mul_le_mul_right powBoundInProof_208 _))
-theorem powMembership_46 (f : S.FullImpl a n e) (l : a ≤ j) {r : ℕ} (l' : i + (ν.κ + 1) ≤ j * ν.δ ^ r) (m : g ∈ S.V ^ i) :
+theorem powMembership_46 (f : S.StableWithDenominator a n e) (l : a ≤ j) {r : ℕ} (l' : i + (ν.κ + 1) ≤ j * ν.δ ^ r) (m : g ∈ S.V ^ i) :
     S.Tn r j g ∈ S.V ^ (j - a) * S.E n a := by
   induction r generalizing j with
   | zero => exact h.powBoundInProof_877 f l (by rwa [pow_zero, mul_one] at l') m

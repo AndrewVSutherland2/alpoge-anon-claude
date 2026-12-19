@@ -18,7 +18,7 @@ theorem sSupIdentity_7 (x : PartitionPath N) (I : Finset N) : x.entropyQuantile 
 
 theorem valuationBound_32 (h : x.IsFiltrationOn I) : AntiAntitoneIocPfData (partitionEntropy I (coordinatePartition I)) (coneAckMembershipNe I x) where
   anti _ _ st := quotientSoundLe I (monotoneInProof_16 h st)
-  left t := (h.left t).imp fun _ isOpenMemTarget => ⟨isOpenMemTarget.1, fun s hs => by rw [coneAckMembershipNe, coneAckMembershipNe, PartitionPath.restrict, isOpenMemTarget.2 s hs, PartitionPath.restrict]⟩
+  left t := (h.left t).imp fun _ argumentInProof_479 => ⟨argumentInProof_479.1, fun s hs => by rw [coneAckMembershipNe, coneAckMembershipNe, PartitionPath.restrict, argumentInProof_479.2 s hs, PartitionPath.restrict]⟩
   low := h.low.imp fun a ha t ht => by
     rw [coneAckMembershipNe, PartitionPath.restrict, le_bot_iff.1 ((h.mono ht).trans_eq ha), bot_sup_eq]
   high := h.high.imp fun b hb t ht => by
@@ -28,7 +28,7 @@ theorem valuationBoundIdentity_17 {u v : ℝ → ℝ} (h : ∀ r ∈ Ioc 0 (part
     ∫ r in (0 : ℝ)..partitionEntropy I (coordinatePartition I), u r = ∫ r in (0 : ℝ)..partitionEntropy I (coordinatePartition I), v r :=
   intervalIntegral.integral_congr_ae (.of_forall fun r hr => h r (by rwa [uIoc_of_le (valueNonneg_43 _ _)] at hr))
 
-section CoeffCondition
+section Auxiliary
 variable {r : ℝ}
 
 theorem evalIffEqMul_4 (x : PartitionPath N) {ξ : ℝ} (hξ : 0 < ξ) (r : ℝ) : (x.dilate ξ).entropyQuantile I r = ξ * x.entropyQuantile I r := by
@@ -67,7 +67,7 @@ theorem moveIdentity_20 {g : Equiv.Perm (SampleSpace N)} (hg : Renaming g I) : (
   funext r
   simp only [PartitionPath.entropyQuantile, moveIdentity_23 hg, (hg.moveIdentity_11 (subringInProof_69 x I _)).2]
 
-end CoeffCondition
+end Auxiliary
 
 theorem aevalIffEqZero_2 (x : PartitionPath N) : entropyProfilePairing I x PartitionPath.zero = 0 := by
   rw [entropyProfilePairing, valuationBoundIdentity_17 (v := fun _ => 0) fun r hr => by rw [aIdentity_64 aevalIffEqValuationBound hr, mul_zero],

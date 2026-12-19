@@ -6,11 +6,11 @@ open CategoryTheory AlgebraicGeometry Module Height
 theorem moveFib : CellConditionSystemCondition_2 := by
   intro Γ move fib config Φ n N f isHomogeneousIdentity
   obtain ⟨c, hc⟩ := config Φ n N f isHomogeneousIdentity
-  refine ⟨c * (n + 2), fun E _ _ φ x y H inj hx hy H0 ⟨E', L, _, _, _, _, _, e, z, G, polynomialEqMvPolynomial, top, pl, tr, ht, pts⟩ α val => ?_⟩
+  refine ⟨c * (n + 2), fun E _ _ φ x y H inj hx hy H0 ⟨E', L, _, _, _, _, _, e, z, G, polynomialEqMvPolynomial, top, pl, tr, ht, argumentInProof_498⟩ α val => ?_⟩
   obtain ⟨gen, one, base, sp⟩ := fib _ E φ
   obtain ⟨w, hw⟩ := (Γ.words' E φ.C).2.2.2
   let Y : Fin (n + 1) → φ.C.Point := Fin.cons x y
-  choose W mem small using fun j => pts (Y j) (Fin.range_cons x y ▸ Set.mem_range_self j)
+  choose W mem small using fun j => argumentInProof_498 (Y j) (Fin.range_cons x y ▸ Set.mem_range_self j)
   have pos : (0 : ℝ) < finrank E E' := Nat.cast_pos.2 finrank_pos
   choose a ha using fun j => show ∃ a, (z 0 ∉ W j ∨ (W j).valuation (z 0 - algebraMap E' L a) < 1) ∧
       logHeight₁ a ≤ finrank E E' * H from (small j).elim (fun h => ⟨0, .inl h, by simpa using mul_nonneg pos.le H0⟩)

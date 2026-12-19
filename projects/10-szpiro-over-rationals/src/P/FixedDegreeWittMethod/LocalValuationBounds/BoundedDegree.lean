@@ -30,7 +30,7 @@ def NumberFieldIsGaloisCondition_42 {γ σ ν η ζ φ : Type} [Fintype η] [Fin
       S.Θ a₀ = ϑ ∧ Fintype.card A ≤ δ ∧ (∀ i, Fintype.card (E i) ≤ δ) ∧ 0 < V ∧ Real.log V ≤ e * J ∧
       (∀ (w : PrImpl L) (q : ℕ), Over w q →
         let v : ℚ[X] → L → L := fun a x => aeval x a / ((ptsIdentity 𝒜 g c t).D : L)
-        BoundedDegreeImpl S.Θ w q (padicValNat q V) ∧ (∀ i, BoundedDegreeImpl (S.ρ i) w q (padicValNat q V)) ∧
+        BoundedSeparated S.Θ w q (padicValNat q V) ∧ (∀ i, BoundedSeparated (S.ρ i) w q (padicValNat q V)) ∧
         (∀ a, WithTopCondition w q (-(padicValNat q V : ℤ)) (v (ptsIdentity 𝒜 g c t).be (S.Θ a)) ∧
           ∀ j, WithTopCondition w q (-(padicValNat q V : ℤ)) (v ((ptsIdentity 𝒜 g c t).y j) (S.Θ a))) ∧
         (∀ i σ, WithTopCondition w q (-(padicValNat q V : ℤ)) (v ((ptsIdentity 𝒜 g c t).zzImpl i) (S.ρ i σ))) ∧

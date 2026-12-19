@@ -11,12 +11,12 @@ namespace ArithmeticProofFramework.ResidueGeometry
 open RadialMetricAction
 
 theorem matrixIdentity_183 {K : Type} [Field K] {W : GaussianGeometry K} [W.IsDense] {σ : Type} [Fintype σ] {Γ : σ → Type}
-    {Z : ∀ α, MixedSampleSpace → Γ α} (h : MutuallyIndependent Z) {𝒦 : σ → Set W.M.F} (flat : ∀ α, SmulBoxMatrixInfixlData (𝒦 α))
-    (hN : ∀ α, ∀ x ∈ 𝒦 α, IsPolarToInvariants x ∧ IsFixedByStabilizer (Z α) x) : ∃ ℒ : Set W.M.F, SmulBoxMatrixInfixlData ℒ ∧ (∀ α, 𝒦 α ⊆ ℒ) ∧
+    {Z : ∀ α, MixedSampleSpace → Γ α} (h : MutuallyIndependent Z) {𝒦 : σ → Set W.M.F} (flat : ∀ α, IsPairingAdditiveCone (𝒦 α))
+    (hN : ∀ α, ∀ x ∈ 𝒦 α, IsPolarToInvariants x ∧ IsFixedByStabilizer (Z α) x) : ∃ ℒ : Set W.M.F, IsPairingAdditiveCone ℒ ∧ (∀ α, 𝒦 α ⊆ ℒ) ∧
       (∀ x ∈ ℒ, IsPolarToInvariants x ∧ IsFixedByStabilizer (fun ω α => Z α ω) x) ∧ ∀ x x' : σ → W.M.F, (∀ α, x α ∈ 𝒦 α) → (∀ α, x' α ∈ 𝒦 α) →
         conePairing (boxSum Finset.univ x) (boxSum Finset.univ x') = ∑ α, conePairing (x α) (x' α) := by
   classical
-  obtain ⟨Z', -, ind⟩ := isRatLeSqrt Unit (Loc.productSubmodules h.1)
+  obtain ⟨Z', -, ind⟩ := isRatLeSqrt Unit (Loc.pi h.1)
   have prod := fun {x x' : σ → W.M.F} (hx : ∀ α, x α ∈ 𝒦 α) (hx' : ∀ α, x' α ∈ 𝒦 α) =>
     matrixConditionEqDist h ind.symm (fun α => (flat α).coneGen) hN hx hx' (submoduleMatrixIsClosed Z').1.zero (submoduleMatrixIsClosed Z').1.zero
   simp only [boxEqTop, matrixEqZero_2, add_zero] at prod
@@ -53,7 +53,7 @@ theorem submoduleIdentityUnivUniqueGt (E : MixedSampleSpace → ZMod (p ^ n)) (a
 variable [DecidableEq σ] [W.IsDense] (h : ParDisjointSpanSpanData p η Λ) {E : σ → MixedSampleSpace → ZMod (p ^ n)} (hE : IsUniformLocal fun ω α => E α ω)
 include h hE
 
-theorem spanUnivEqMatrix : ∃ ℒ : Set W.M.F, SmulBoxMatrixInfixlData ℒ ∧ (∀ α a, spanUniv_10 T a (E α) ∈ ℒ) ∧
+theorem spanUnivEqMatrix : ∃ ℒ : Set W.M.F, IsPairingAdditiveCone ℒ ∧ (∀ α a, spanUniv_10 T a (E α) ∈ ℒ) ∧
     (∀ x ∈ ℒ, IsPolarToInvariants x ∧ IsFixedByStabilizer (fun ω α => E α ω) x) ∧
     ∀ a b, conePairing (gramEqDet T E a) (gramEqDet T E b) = ∑ α, conePairing (spanUniv_10 T (fun q => a (α, q)) (E α))
       (spanUniv_10 T (fun q => b (α, q)) (E α)) := by
@@ -154,14 +154,14 @@ private theorem spanGe (hp : 3 ≤ p) (a : σ × Λ × Fin n → ℝ≥0) : ∃ 
     exact ⟨_, _, coneAckMembershipNe, this⟩
 
 theorem integrableLeDoubleFactorial (hp : 3 ≤ p) (a : σ × Λ × Fin n → ℝ≥0) : IntegrableDoubleFactorialCondition (gramEqDet T E a) := by
-  obtain ⟨Ξ, γ, hγ, isOpenMemTarget⟩ := spanGe T h hE hp a
+  obtain ⟨Ξ, γ, hγ, argumentInProof_479⟩ := spanGe T h hE hp a
   have digits := zModGt hE
   obtain ⟨𝒦, flat, mem, -⟩ := D.flat (E := fun q : σ × Fin n => digitAt p q.2 ∘ E q.1) digits
   have sub := D.spanGtIndicatorIdentity hp (E := fun q : σ × Fin n => digitAt p q.2 ∘ E q.1) digits (fun q => γ q.1 q.2) fun q => hγ _ _
   rw [flat.spanIdentity_15 fun q => mem _ q (hγ _ _)] at sub
   rw [spanIdentity (u := fun α => digitFiltration D n (γ α) (E α)) fun α _ =>
-    flat.spanIdentity_38 fun i hi => mem _ (α, ⟨i, hi⟩) (hγ α i)] at isOpenMemTarget
-  rwa [IntegrableDoubleFactorialCondition, isOpenMemTarget.castGtNeSec.1, isOpenMemTarget.castGtNeSec.2.1]
+    flat.spanIdentity_38 fun i hi => mem _ (α, ⟨i, hi⟩) (hγ α i)] at argumentInProof_479
+  rwa [IntegrableDoubleFactorialCondition, argumentInProof_479.castGtNeSec.1, argumentInProof_479.castGtNeSec.2.1]
 
 end IsDenseHjTheory
 end ArithmeticProofFramework.ResidueGeometry

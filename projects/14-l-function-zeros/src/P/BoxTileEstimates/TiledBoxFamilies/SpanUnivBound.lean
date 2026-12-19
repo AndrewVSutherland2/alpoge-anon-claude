@@ -101,7 +101,7 @@ theorem spanUnivBound (ST : LabNeZeroOfApplyScData w sc g S hi q J P s cS)
     (hOneBound_33 α) (hXIdentity_5 α)
   choose C Y' hCf indepInProof_40 hXInProof_6 xInProof_15 hIndepEqIndepIff cf cg hcf hcg using hcvImpl
   have hLocIdentity_50 : ∀ α, Loc (pairVariables (fun ω => X'' ω α) (fun ω => Y₀ ω α)) := fun α => (hXIdentity_5 α).1
-  have hM : ∀ α, ∃ M : ℕ, ∀ ω, C α ω ≤ M := fun α => mBound_38 ((hLocIdentity_50 α).rootSharpMordellConjecture (hCf α))
+  have hM : ∀ α, ∃ M : ℕ, ∀ ω, C α ω ≤ M := fun α => mBound_38 ((hLocIdentity_50 α).of_isDeterminedBy (hCf α))
   choose M hM using hM
   let subringMvPolynomial_2 : ∀ α, MixedSampleSpace → Fin (M α + 1) := fun α ω => ⟨C α ω, Nat.lt_succ_of_le (hM α ω)⟩
   have hIntegrableGtMul : ∀ α, IsDeterminedBy (subringMvPolynomial_2 α) (C α) := fun α ω ω' h => Fin.ext h
@@ -133,7 +133,7 @@ theorem spanUnivBound (ST : LabNeZeroOfApplyScData w sc g S hi q J P s cS)
     linarith
   have hLogNonneg : ∀ α, 0 ≤ Real.log (q α) + Real.log (ST.D α) := fun α =>
     add_nonneg (Real.log_nonneg (by exact_mod_cast NeZero.one_le)) (Real.log_nonneg (by exact_mod_cast NeZero.one_le))
-  have differentiableOnEqExp : ∀ α, Real.log (q α) + Real.log (ST.D α) ≤ 2 * sc.T := fun α => by
+  have argumentInProof_397 : ∀ α, Real.log (q α) + Real.log (ST.D α) ≤ 2 * sc.T := fun α => by
     have a := Real.log_le_log (hNNRealIdentity α) (hAdjoinMembership_3 α)
     linarith [hq α]
   have hφ : ∀ α, dist (entropyFiltration w.A.toGaussianGeometry (pairVariables (fun ω => X'' ω α) (subringMvPolynomial_2 α)))
@@ -156,7 +156,7 @@ theorem spanUnivBound (ST : LabNeZeroOfApplyScData w sc g S hi q J P s cS)
     have hcd := distLeLog_11 w.A.toGaussianGeometry (hXIdentity_5 α) (C α) (Y' α) (hCf α) (hXInProof_6 α) ((hτ α).trans hτ2)
       (cf α) (cg α) (hcf α) (hcg α)
     refine hcd.trans (mul_le_mul_of_nonneg_left
-      (unfoldSqrtLeSqrtLe_2 (by positivity) (hτ α) hτ2 (hLogNonneg α) (differentiableOnEqExp α)) (by norm_num))
+      (unfoldSqrtLeSqrtLe_2 (by positivity) (hτ α) hτ2 (hLogNonneg α) (argumentInProof_397 α)) (by norm_num))
   have hSpanUnivIdentity_3 : w.spanUniv_2 ST.labOfApply (fun α ω => X ω α) = w.spanUniv_2 J (fun α ω => X ω α) := by
     simp only [PairMemDomUpperData.spanUniv_2, ST.sumIdentity_23]
   have hSpanUnivIdentity_5 : w.spanUniv_6 J (fun _ => 1) (fun α ω => X ω α) = w.spanUniv_2 J (fun α ω => X ω α) := by
@@ -170,7 +170,7 @@ theorem spanUnivBound (ST : LabNeZeroOfApplyScData w sc g S hi q J P s cS)
   have ho : ∀ α, -(200 * (Fintype.card σ : ℝ) * ST.scInProof.e * sc.T) ≤
       conePairing (w.spanUniv_2 J (fun α ω => X ω α)) (entropyFiltration w.A.toGaussianGeometry (subringMvPolynomial_2 α)) := by
     intro α
-    have hLoc : Loc (subringMvPolynomial_2 α) := (hLocIdentity_50 α).rootSharpMordellConjecture (hXIdentity_17 α)
+    have hLoc : Loc (subringMvPolynomial_2 α) := (hLocIdentity_50 α).of_isDeterminedBy (hXIdentity_17 α)
     have hH : H (subringMvPolynomial_2 α) ≤ ST.scInProof.T := by
       have a1 := logIdentityCardBoundLe (hLocIdentity_50 α) (hXIdentity_17 α)
       have a2 := (hXIdentity_5 α).H
@@ -178,7 +178,7 @@ theorem spanUnivBound (ST : LabNeZeroOfApplyScData w sc g S hi q J P s cS)
       rw [ST.hMulIdentity.2.2.2.2]
       simp only [Fintype.card_prod, ZMod.card, Nat.cast_mul] at a1
       rw [Real.log_mul (hCastPosIdentity α).ne' (hNNRealIdentity α).ne'] at a1
-      linarith [differentiableOnEqExp α]
+      linarith [argumentInProof_397 α]
     have := w.cardLeMatrix_3 ST.labOfApply (fun α ω => X ω α) hHyx_2 (subringMvPolynomial_2 α) hLoc hH
     rw [hSpanUnivIdentity_3, ST.hMulIdentity.2.2.2.2] at this
     linarith

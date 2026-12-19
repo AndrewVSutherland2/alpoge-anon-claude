@@ -21,7 +21,7 @@ theorem AddSubgroupDifferentiableData.lNeAlgebraMap (h : AddSubgroupDifferentiab
   let φ (x : ℂ × (Fin g → ℂ)) : ι → ℂ := x.1 • f x.2
   have analyticAtGtPolynomial (x) : AnalyticAt ℂ φ x := analyticAt_fst.smul
     ((analyticOnNhdInProof isOpen_univ h.differentiable.differentiableOn x.2 trivial).comp analyticAt_snd)
-  have isOpenMemTarget {x : ℂ × (Fin g → ℂ)} (hx : x.1 ≠ 0) : ∀ᶠ y in 𝓝 x, φ y ∈ φ '' {x | x.1 ≠ 0} :=
+  have argumentInProof_479 {x : ℂ × (Fin g → ℂ)} (hx : x.1 ≠ 0) : ∀ᶠ y in 𝓝 x, φ y ∈ φ '' {x | x.1 ≠ 0} :=
     (continuous_fst.continuousAt.eventually_ne hx).mono fun y hy => ⟨y, hy, rfl⟩
   have closed : closure (φ '' {x | x.1 ≠ 0}) ⊆ {x | ∃ z, ∃ a : ℂ, x = a • f z} :=
     closure_minimal (by rintro _ ⟨x, -, rfl⟩; exact ⟨x.2, x.1, rfl⟩) h.isClosedIdentity_3
@@ -30,7 +30,7 @@ theorem AddSubgroupDifferentiableData.lNeAlgebraMap (h : AddSubgroupDifferentiab
     (by rintro _ ⟨x, hx, rfl⟩ c hc; exact ⟨(c * x.1, x.2), mul_ne_zero hc hx, mul_smul _ _ _⟩)
     (by
       rintro _ ⟨⟨c, z⟩, hc, rfl⟩
-      refine ⟨φ, (c, z), analyticAtGtPolynomial _, rfl, isOpenMemTarget hc, ?_⟩
+      refine ⟨φ, (c, z), analyticAtGtPolynomial _, rfl, argumentInProof_479 hc, ?_⟩
       rintro ⟨a, t⟩ hvImpl
       rw [show fderiv ℂ φ (c, z) = _ from ((hasFDerivAt_fst (𝕜 := ℂ) (p := (c, z))).smul
         ((h.differentiable z).hasFDerivAt.comp (c, z) hasFDerivAt_snd)).fderiv] at hvImpl
@@ -47,7 +47,7 @@ theorem AddSubgroupDifferentiableData.lNeAlgebraMap (h : AddSubgroupDifferentiab
       rintro G _ ⟨x, hx, rfl⟩ hG _ ⟨y, -, rfl⟩
       exact AnalyticOnNhd.eqOn_zero_of_preconnected_of_eventuallyEq_zero (f := fun x => eval (φ x) G)
         (fun x _ => (AnalyticOnNhd.eval_mvPolynomial G _ trivial).comp (analyticAtGtPolynomial x)) isPreconnected_univ (z₀ := x) trivial
-        ((tendsto_nhdsWithin_iff.2 ⟨(analyticAtGtPolynomial x).continuousAt, isOpenMemTarget hx⟩).eventually hG) trivial)
+        ((tendsto_nhdsWithin_iff.2 ⟨(analyticAtGtPolynomial x).continuousAt, argumentInProof_479 hx⟩).eventually hG) trivial)
     fun L => (dep L).imp fun Q k => ⟨k.1, k.2.1, by
       rintro _ ⟨x, -, rfl⟩
       rw [map_smul, ExplicitAbelianVarieties.mvPolynomialIdentity_5 k.2.1, k.2.2, mul_zero]⟩

@@ -15,21 +15,21 @@ open PureShimuraBounds.K (sAImpl mulIdentity CsImpl aMembership_2)
 variable {F : ℕ → ℕ} {R R' k : ℕ} {σ τ : Type} {E : IntermediateField ℚ ℂ}
 def submoduleInProof_32 (R : ℕ) {σ K : Type} [CommRing K] (x : σ → K) : Prop := ∀ i, IsAlgebraicSubringCondition R (x i)
 def subringInProof_5 (R : ℕ) {σ τ K : Type} [CommRing K] (M : Matrix σ τ K) : Prop := ∀ i j, IsAlgebraicSubringCondition R (M i j)
-theorem b2Impl (b : ContainsSpecialLinearImpl R) (h : k ≤ 65536 := by omega) : k ≤ R := h.trans b
+theorem b2Impl (b : IsLarge R) (h : k ≤ 65536 := by omega) : k ≤ R := h.trans b
 theorem semiconjByMatrix (h : k ≤ R) : k + 1 ≤ finrankEqSubmodule R := by nlinarith [idealLeValuationBound R]
 theorem submoduleInProof_32.mono {x : σ → ℂ} (l : R ≤ R') (h : submoduleInProof_32 R x) : submoduleInProof_32 R' x := fun i => subringMono (h i) l
 theorem submoduleIff_15 [Fintype σ] {x : σ → ℂ} : MvPolynomialMatrixCondition ℂ R x ↔ submoduleInProof_32 R x := ⟨fun h i => h (i, ()), fun h j => h j.1⟩
-theorem submoduleSingle {K : Type} [CommRing K] [DecidableEq σ] (b : ContainsSpecialLinearImpl R) (i : σ) : submoduleInProof_32 R (Pi.single i 1 : σ → K) := fun j => by
+theorem submoduleSingle {K : Type} [CommRing K] [DecidableEq σ] (b : IsLarge R) (i : σ) : submoduleInProof_32 R (Pi.single i 1 : σ → K) := fun j => by
   rw [Pi.single_apply]
   split_ifs
   exacts [Int.cast_one (R := K) ▸ subringInProof_14 (Int.ofNat_le.2 (b2Impl b (k := 1))) (b2Impl b), subringCard (b2Impl b)]
-theorem logLeFinrank {β : Type} [LstSubgroupCondition ℂ β] {S : β → Prop} (b : ContainsSpecialLinearImpl R) (c : contDiffAtEqFderiv ℂ β ≤ R) (d : ElimCardValuationSubringCondition R S) (h : {x | S x}.Countable) {x : β} (s : S x) :
+theorem logLeFinrank {β : Type} [LstSubgroupCondition ℂ β] {S : β → Prop} (b : IsLarge R) (c : contDiffAtEqFderiv ℂ β ≤ R) (d : ElimCardValuationSubringCondition R S) (h : {x | S x}.Countable) {x : β} (s : S x) :
     MvPolynomialMatrixCondition ℂ (A 3 R) x :=
   PureShimuraBounds.K.OptMemAlgebraicClosureIffTheory.algebraicIndependentAlgebraic_2.1 Unit β (A 2 R) (b.trans (rBound_3 2 R)) (Nat.zero_le _) (c.trans (rBound_3 2 R)) () x (·.elim)
     ((PureShimuraBounds.primePadicAlgCl_2.intermediateFieldInProof_10 Unit β R b (Nat.zero_le _) c (fun _ p => S p.2) (fun _ _ _ _ e => d _ _ _ _ (eqvInProof_15 e)) () () x s).2 h).1
 variable [Fintype σ]
 theorem cardIdentity_17 (c : Fintype.card σ ≤ R) : contDiffAtEqFderiv ℂ (σ → ℂ) ≤ R := ((Fintype.card_prod σ Unit).trans (mul_one _)).trans_le c
-theorem submoduleInProof_508 (b : ContainsSpecialLinearImpl R) (c : Fintype.card σ ≤ R) {𝓔 : Set (MvPolynomial σ ℂ)} {x : σ → ℂ} (p : ∀ P ∈ 𝓔, matrixInProof_9 R P)
+theorem submoduleInProof_508 (b : IsLarge R) (c : Fintype.card σ ≤ R) {𝓔 : Set (MvPolynomial σ ℂ)} {x : σ → ℂ} (p : ∀ P ∈ 𝓔, matrixInProof_9 R P)
     (h : {y | ∀ P ∈ 𝓔, eval y P = 0}.Countable) (s : ∀ P ∈ 𝓔, eval x P = 0) : submoduleInProof_32 (A 3 R) x :=
   submoduleIff_15.1 (logLeFinrank (S := fun y => ∀ P ∈ 𝓔, eval y P = 0) b (cardIdentity_17 c) (fun _ y _ y' e u P m => by
     have k : ∀ y : σ → ℂ, ev (K := ℂ) y (rename (fun i => (i, ())) P) = eval y P := fun y =>
@@ -40,7 +40,7 @@ theorem submoduleInProof_508 (b : ContainsSpecialLinearImpl R) (c : Fintype.card
     exact this.1 (u P m)) h s)
 set_option synthInstance.maxSize 9999 in
 set_option synthInstance.maxHeartbeats 200000 in
-theorem mulEqDiagonal_2 [DecidableEq σ] (b : ContainsSpecialLinearImpl R) (c : Fintype.card σ ≤ R) {M : Matrix σ σ ℂ} {l : ℂ} {x : σ → ℂ} (m : subringInProof_5 R M) (x0 : x ≠ 0) (e : M *ᵥ x = l • x) :
+theorem mulEqDiagonal_2 [DecidableEq σ] (b : IsLarge R) (c : Fintype.card σ ≤ R) {M : Matrix σ σ ℂ} {l : ℂ} {x : σ → ℂ} (m : subringInProof_5 R M) (x0 : x ≠ 0) (e : M *ᵥ x = l • x) :
     IsAlgebraicSubringCondition (A 43 R) l := by
   have := PureShimuraBounds.K.SubringEqvCondition.sAImpl PureShimuraBounds.primePadicAlgCl_2.intermediateFieldInProof_11 b
   have : mulIdentity (sAImpl b) (Fintype.card σ) 0 := ⟨c⟩
@@ -48,13 +48,13 @@ theorem mulEqDiagonal_2 [DecidableEq σ] (b : ContainsSpecialLinearImpl R) (c : 
   have d : ElimCardValuationSubringCondition (A 40 R) fun l : ℂ => ∃ x : σ → ℂ, ¬ x = 0 ∧ M *ᵥ x = l • x := aMembership_2 (sAImpl b) 40
   exact addIdentity_4 3 40 R ▸ logLeFinrank (β := ℂ) (S := fun l => ∃ x : σ → ℂ, ¬ x = 0 ∧ M *ᵥ x = l • x) (b.trans (rBound_3 40 R)) ((b2Impl b (k := 1)).trans (rBound_3 40 R)) d ((Module.End.finite_hasEigenvalue M.mulVecLin).countable.mono
     fun l ⟨x, a, e⟩ => Module.End.hasEigenvalue_of_hasEigenvector ⟨Module.End.mem_eigenspace_iff.2 e, a⟩) ⟨x, x0, e⟩ ()
-theorem bindEqAdd (g : ContainsSpecialLinearImpl R) (c : Fintype.card σ ≤ R) {M : Matrix τ σ ℂ} {b : τ → ℂ} (m : subringInProof_5 R M) (v : submoduleInProof_32 R b) (e : ∀ i, b i ∈ E ∧ ∀ j, M i j ∈ E)
+theorem bindEqAdd (g : IsLarge R) (c : Fintype.card σ ≤ R) {M : Matrix τ σ ℂ} {b : τ → ℂ} (m : subringInProof_5 R M) (v : submoduleInProof_32 R b) (e : ∀ i, b i ∈ E ∧ ∀ j, M i j ∈ E)
     {x : σ → ℂ} (h : M *ᵥ x = b) : ∃ y, M *ᵥ y = b ∧ submoduleInProof_32 (A 4 R) y ∧ (∀ j, y j ∈ E) ∧ ∀ j, x j = 0 → y j = 0 := by
-  obtain ⟨y, ⟨y1Impl, y2⟩, aevalEqZero⟩ := (InvImage.wf Function.support (wellFounded_lt (α := Set σ))).has_min
+  obtain ⟨y, ⟨y1Impl, y2⟩, argumentInProof_447⟩ := (InvImage.wf Function.support (wellFounded_lt (α := Set σ))).has_min
     {y : σ → ℂ | M *ᵥ y = b ∧ ∀ j, x j = 0 → y j = 0} ⟨x, h, fun _ => id⟩
   have u : ∀ z, M *ᵥ z = b → (∀ j, y j = 0 → z j = 0) → z = y := fun z p q => funext fun i => by_contra fun n => by
     have w : ∀ j, y j = 0 → (y - (y i / (z i - y i)) • (z - y)) j = 0 := fun j a => by simp [a, q j a]
-    refine aevalEqZero _ ⟨by rw [mulVec_sub, mulVec_smul, mulVec_sub, p, y1Impl, sub_self, smul_zero, sub_zero], fun j a => w j (y2 j a)⟩
+    refine argumentInProof_447 _ ⟨by rw [mulVec_sub, mulVec_smul, mulVec_sub, p, y1Impl, sub_self, smul_zero, sub_zero], fun j a => w j (y2 j a)⟩
       ⟨fun j a z => a (w j z), fun s => s (fun a => n ((q i a).trans a.symm) : y i ≠ 0) ?_⟩
     simp [div_mul_cancel₀ _ (sub_ne_zero.2 n)]
   obtain ⟨φ, f⟩ := Module.Projective.exists_dual_eq_one E (one_ne_zero' ℂ)
@@ -80,7 +80,7 @@ theorem bindEqAdd (g : ContainsSpecialLinearImpl R) (c : Fintype.card σ ≤ R) 
     rw [mul_one, f, OneMemClass.coe_one, mul_one] at this
     rw [← this, ← y1Impl]
     simp only [mulVec, dotProduct, map_sum, AddSubmonoidClass.coe_finset_sum, k _ ((e i).2 _)]
-theorem mulIdentity_41 (h : ∀ R, A 9 R ≤ F R) {M : Matrix τ σ ℂ} {b : τ → ℂ} (g : ContainsSpecialLinearImpl R) (c : Fintype.card σ ≤ R) (m : subringInProof_5 R M) (v : submoduleInProof_32 R b) :
+theorem mulIdentity_41 (h : ∀ R, A 9 R ≤ F R) {M : Matrix τ σ ℂ} {b : τ → ℂ} (g : IsLarge R) (c : Fintype.card σ ≤ R) (m : subringInProof_5 R M) (v : submoduleInProof_32 R b) :
     ((∀ i, b i ∈ E ∧ ∀ j, M i j ∈ E) → (∀ x, M *ᵥ x = 0 → x ∈ Submodule.span ℂ {y | M *ᵥ y = 0 ∧ submoduleInProof_32 (F R) y ∧ ∀ j, y j ∈ E}) ∧
       ∀ x, M *ᵥ x = b → ∃ y, M *ᵥ y = b ∧ submoduleInProof_32 (F R) y ∧ ∀ j, y j ∈ E) ∧
     ∀ x : σ → ℚ, M *ᵥ (fun j => (x j : ℂ)) = b → ∃ y : σ → ℚ, M *ᵥ (fun j => (y j : ℂ)) = b ∧ submoduleInProof_32 (F R) y := by

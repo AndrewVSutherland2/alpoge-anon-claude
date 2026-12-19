@@ -47,7 +47,7 @@ theorem suppLogLeLog {B : ℕ} [NeZero B] {I : Fin B → Finset MixedAlphabetInd
     (hI : Pairwise fun i j => Disjoint (I i) (I j)) (ν : CharZeroInjectiveCondition A) (c : Nat.Primes → Fin B) {a : ℝ}
     (fixed : ∀ ℓ ∈ ν.supp, ∀ h ∈ adjoinLeSubmodule (coordinatePartition (I (c ℓ))), h • ν.n ℓ = ν.n ℓ)
     (size_le : ∀ i, CastRingHomSeparableCondition.size ν c i ≤ a) {C : ℝ} (hC : 18 * 96 + 33 ≤ C)
-    {y : A.M.F} {R : ℕ} (xEqZero : A.IsFiniteStepGenerated y) (realInProof_63 : ∀ N : ℕ, 0 < N → StepLogCondition y (N : ℝ)⁻¹ R)
+    {y : A.M.F} {R : ℕ} (argumentInProof_444 : A.IsFiniteStepGenerated y) (realInProof_63 : ∀ N : ℕ, 0 < N → StepLogCondition y (N : ℝ)⁻¹ R)
     (hctr : radius y.shiftByNegFirstMoment ≤ R) :
     -d.suppLog ν y ≤ 5 * (B : ℝ) ^ (3 / 4 : ℝ) * a * radius y.shiftByNegFirstMoment +
       C * (B : ℝ) ^ (3 / 2 : ℝ) * R * Real.log (2 + R * B * a) := by
@@ -61,7 +61,7 @@ theorem suppLogLeLog {B : ℕ} [NeZero B] {I : Fin B → Finset MixedAlphabetInd
   have hl2Impl : (1 / 2 : ℝ) ≤ Real.log 2 := by have := Real.log_two_gt_d9; linarith
   have hℓ : (1 / 2 : ℝ) ≤ Real.log (2 + R * B * a) := le_trans hl2Impl hLogIdentity_3
   have finsuppSingle_53 : -d.suppLog ν y ≤ B * a * radius y.shiftByNegFirstMoment := by
-    have := CastRingHomSeparableCondition.suppLogLeMul d ν c size_le Finset.univ xEqZero
+    have := CastRingHomSeparableCondition.suppLogLeMul d ν c size_le Finset.univ argumentInProof_444
     rwa [CastRingHomSeparableCondition.univEqFinrankIdentity] at this
   have coefficientNormInProof : 0 ≤ 5 * (B : ℝ) ^ (3 / 4 : ℝ) * a * radius y.shiftByNegFirstMoment := by positivity
   have hC0Impl : (0 : ℝ) ≤ C := by linarith
@@ -117,7 +117,7 @@ theorem suppLogLeLog {B : ℕ} [NeZero B] {I : Fin B → Finset MixedAlphabetInd
       have : 0 ≤ 96 * (((R * N : ℕ) : ℝ) * δ) * Real.log (2 * (((R * N : ℕ) : ℝ) * δ) / δ) / 2 := by
         positivity
       linarith
-    have hz : y ∈ CastRingHomSeparableCondition.TendstoFinsetSumCondition A δ (((R * N : ℕ) : ℝ) * δ) := ⟨xEqZero, by rw [hAevalEqNeZero]; exact realInProof_63 N hN⟩
+    have hz : y ∈ CastRingHomSeparableCondition.TendstoFinsetSumCondition A δ (((R * N : ℕ) : ℝ) * δ) := ⟨argumentInProof_444, by rw [hAevalEqNeZero]; exact realInProof_63 N hN⟩
     obtain ⟨t, ht, hbdImpl⟩ := CastRingHomSeparableCondition.ptsLeEval d ν c hI fixed size_le (sumRed d le_rfl) hδ hΛ hε hr
       le_rfl hz
     have hPowIdentity_66 : β ^ 2 = (B : ℝ) * √(B : ℝ) := by rw [hBBound_7, hPowBound_176]
@@ -181,7 +181,7 @@ theorem suppLogLeLog {B : ℕ} [NeZero B] {I : Fin B → Finset MixedAlphabetInd
     linarith
 
 theorem fixedSizeLe {C : ℝ} (hC : 18 * 96 + 33 ≤ C) : d.SubgroupEquivPrimesCondition C := by
-  intro B I g ν c a hI hfix hsize y R xEqZero hy
+  intro B I g ν c a hI hfix hsize y R argumentInProof_444 hy
   haveI : NeZero B := ⟨by rintro rfl; exact (c ⟨2, Nat.prime_two⟩).elim0⟩
   have hCastToBlocks : ∀ ℓ ∈ (CastRingHomSeparableCondition.move ν g⁻¹).supp, ∀ h ∈ adjoinLeSubmodule (coordinatePartition (I (c ℓ))),
       h • (CastRingHomSeparableCondition.move ν g⁻¹).n ℓ = (CastRingHomSeparableCondition.move ν g⁻¹).n ℓ := by
@@ -194,10 +194,10 @@ theorem fixedSizeLe {C : ℝ} (hC : 18 * 96 + 33 ≤ C) : d.SubgroupEquivPrimesC
   have hsize' : ∀ i, CastRingHomSeparableCondition.size (CastRingHomSeparableCondition.move ν g⁻¹) c i ≤ a := fun i => by
     rw [CastRingHomSeparableCondition.sizeIdentity_4]; exact hsize i
   have key := suppLogLeLog d hI (CastRingHomSeparableCondition.move ν g⁻¹) c hCastToBlocks hsize' hC
-    (y := A.toGaussianGeometry.actFiltration g⁻¹ y) (xEqZero.valuationStrictBound g⁻¹)
+    (y := A.toGaussianGeometry.actFiltration g⁻¹ y) (argumentInProof_444.valuationStrictBound g⁻¹)
     (fun N hN => CastRingHomSeparableCondition.actApp_2 g⁻¹ (inlInrCastPos hN hy))
     (by rw [CastRingHomSeparableCondition.isometryDistEqEq_3]; exact IsCoprimePadicValIntTheory.rBound_2 hy)
-  rw [CastRingHomSeparableCondition.suppLogIdentity d ν g⁻¹ xEqZero, CastRingHomSeparableCondition.isometryDistEqEq_3] at key
+  rw [CastRingHomSeparableCondition.suppLogIdentity d ν g⁻¹ argumentInProof_444, CastRingHomSeparableCondition.isometryDistEqEq_3] at key
   exact key
 
 end ZeroFreeHalfPlane.ModelCondition

@@ -69,7 +69,7 @@ theorem mulIdentity_733 {i : ℕ} (l : 3 ∣ M) (r : subsemiringMvPolynomial M k
   have i := bMemExistsSingle h3 (mulMemExistsSingle (kMemSubmonoid l u) m) (q ▸ mulMemExistsSingle (kMemSubmonoid l u') m')
   exact ⟨β' * α * β, ⟨addIffPosOfMulPosLeft (mul_right_comm d' _ d ▸ mulApplyOfRealAdd (mulApplyOfRealAdd k3 k2Impl) k1Impl) (c'.mul_left c) i, existsSingleIff h3 u u' m m' i (q ▸ expSym_3)⟩,
     by rw [mulIdentity_6, mulIdentity_6, t1, r1, s1], by rw [castEqMatrix, castEqMatrix, ← Matrix.mul_assoc, ← Matrix.mul_assoc, t3Impl, addBound, s3Impl]⟩
-theorem subringEqMul_5 (l : 3 ∣ M) (r : subsemiringMvPolynomial M k P y F) (u : RelativeInequalityAt P c x h) : ∃ F₀, c.subringInProof_3 x y F₀ ∧ F = h * F₀ := by
+theorem subringEqMul_5 (l : 3 ∣ M) (r : subsemiringMvPolynomial M k P y F) (u : PresentedInChart P c x h) : ∃ F₀, c.subringInProof_3 x y F₀ ∧ F = h * F₀ := by
   obtain ⟨m, a, v, w⟩ := r
   obtain ⟨y₀, a₀, F₀, w', v', o⟩ := mulMemExistsSingle_2 u
   obtain ⟨γ, g, rfl, t⟩ := (subMembershipIff_4 h3 (k := 1) ⟨three_pos, dvd_rfl, c3Impl h3⟩ ⟨oneMemExistsSingle, _, mulMemExistsSingle (kMemSubmonoid l v) m, by rwa [mul_one]⟩).1
@@ -86,7 +86,7 @@ theorem mulIdentity_384 (lx : MatrixLieCondition_2) {s : submoduleInProof_7} {F 
   ((lx D _ _ _ h).2.2.1 F' h').imp fun _ a => a.2
 theorem matrixInProof_451 (o : c.subringInProof_3 x y F) : matrixInProof_9 e.tosubmoduleInProof_7 F 0 y :=
   ⟨yMembership_3 (subringMatrix_2 o), by rw [neg_zero, TwoFamGenSymData.oneIdentity, Matrix.one_mul]; exact (c.fr _ _ _ o).2.1⟩
-theorem matrixIff_21 (lx : MatrixLieCondition_2) (u : RelativeInequalityAt P c x h) (q : g * h = κ) (t : Lie.IsUnitCondition e.H.L κ) : matrixInProof_9 e.tosubmoduleInProof_7 (g * P.E) 0 P.y ↔ AddSubgroupMonoEqZeroOfNegEqZeroOf e.H e.μ κ := by
+theorem matrixIff_21 (lx : MatrixLieCondition_2) (u : PresentedInChart P c x h) (q : g * h = κ) (t : Lie.IsUnitCondition e.H.L κ) : matrixInProof_9 e.tosubmoduleInProof_7 (g * P.E) 0 P.y ↔ AddSubgroupMonoEqZeroOfNegEqZeroOf e.H e.μ κ := by
   obtain ⟨y, a, F, w, -, o⟩ := mulMemExistsSingle_2 u
   refine ⟨fun s => ?_, fun f => ?_⟩
   · obtain ⟨d, -, α, hk, (rfl : y = _), -, (r : h * F * _ = _)⟩ := w
@@ -111,18 +111,18 @@ theorem toRingHomConstantCoeff {R σ : Type} [CommRing R] (ψ : R →+* MvPowerS
 variable (e) in
 structure NormedAddCommGroupNormedSpaceAddData : Prop extends ackIterateSuccApply e where
   lx : MatrixLieCondition_2
-  finrankEqProd : ∀ {P Q : Pt e}, subringInProof_13 P Q → subringInProof_13 Q P ∧ ∀ c x h c' x' h', RelativeInequalityAt P c x h → RelativeInequalityAt Q c' x' h' → IsUnit h → AddSubgroupMonoEqZeroOfNegEqZeroOf e.H e.μ (h⁻¹ * h') → PadicFrobenius.Eq P Q
+  finrankEqProd : ∀ {P Q : Pt e}, subringInProof_13 P Q → subringInProof_13 Q P ∧ ∀ c x h c' x' h', PresentedInChart P c x h → PresentedInChart Q c' x' h' → IsUnit h → AddSubgroupMonoEqZeroOfNegEqZeroOf e.H e.μ (h⁻¹ * h') → PadicFrobenius.Eq P Q
 namespace NormedAddCommGroupNormedSpaceAddData
 variable (E : NormedAddCommGroupNormedSpaceAddData e)
 include E
 theorem valuationLtOne : TwoFamGenSymData e.H e.μ e.w.V := (E.K ⊤).valuationLtOne _ _ E.v.2 (Ideal.mem_span_singleton_self _)
 theorem idealSpan : RangeIsAlgClosedCondition p (Ideal.span {(p : e.w.V)}) p := factorialMemIdeal mvPolynomialIsHomogeneous E.submoduleSubgroup E.v
-theorem aevalIdentity_5 {x'} (u : RelativeInequalityAt P c x h) (v : RelativeInequalityAt P c' x' h') : ∃ j, DerivationSubmoduleDiagonalCondition e.H ⊤ j ∧ AddSubgroupMonoEqZeroOfNegEqZeroOf e.H e.μ j ∧ h = h' * comapIffValuation e j := by
+theorem aevalIdentity_5 {x'} (u : PresentedInChart P c x h) (v : PresentedInChart P c' x' h') : ∃ j, DerivationSubmoduleDiagonalCondition e.H ⊤ j ∧ AddSubgroupMonoEqZeroOfNegEqZeroOf e.H e.μ j ∧ h = h' * comapIffValuation e j := by
   obtain ⟨j, j1Impl, j2Impl, hValuationSubringGtPowerSeries⟩ := (E.hk P c _ _ u 1 oneMembership_2).2 _ _ _ ((hk1Impl P).symm ▸ v)
   obtain ⟨_, a, t⟩ := E.G
   obtain ⟨j, j0Impl, rfl⟩ := (ChevalleyGroups.subringIdentity_2 (H := e.H) e.w.V.toSubring (a.two (R := e.w.V) (map_natCast e.ι _ ▸ t.map e.ι)) ⊤).ge j1Impl
   exact ⟨j, (E.subgroupEquiv_2 e.ι j0Impl).1, iffSubtypeKerRange.1 j2Impl, hValuationSubringGtPowerSeries⟩
-theorem psImpl (t : ad e.H.L _ Z ^ 3 = 0) (i : IsUnit h) (a : DerivationSubmoduleDiagonalCondition e.H ⊤ j) (u : RelativeInequalityAt Q c x (h * comapIffValuation e j)) :
+theorem psImpl (t : ad e.H.L _ Z ^ 3 = 0) (i : IsUnit h) (a : DerivationSubmoduleDiagonalCondition e.H ⊤ j) (u : PresentedInChart Q c x (h * comapIffValuation e j)) :
     matrixInProof_9 e.tosubmoduleInProof_7 (h⁻¹ * Q.E) (morGt e Z) Q.y ↔ AddSubgroupMonoEqZeroOfNegEqZeroOf e.H e.μ (ex e.H (-Z) * j) := by
   rw [← matrixIff_9, ← Matrix.mul_assoc, ← iffSubtypeKerRange]
   exact matrixIff_21 E.lx u (by
@@ -137,7 +137,7 @@ theorem eq (n : subringInProof_13 P Q) (l : KInProof P h) (l' : KInProof Q h) : 
   exact mulEqSubmodule (insertDistinct (kerRange f _) ((isUnit_iff_isUnit_det _).1 t)) (kerRange f' _)
 theorem natDegreeEqQ (t : ad e.H.L _ Z ^ 3 = 0) (l : KInProof P h) (s : ElimInrCondition_2 P h (morGt e Z) Q) : KInProof Q (h * ex e.H (morGt e Z)) := by
   obtain ⟨i, c, x, j, a, f, u⟩ := l
-  obtain ⟨c', z, z', g, Y, v, v', y⟩ := existsRelativeInequalityAtToLoc s.1
+  obtain ⟨c', z, z', g, Y, v, v', y⟩ := existsPresentedInChartToLoc s.1
   obtain ⟨r, r1, r2, addBound⟩ := E.aevalIdentity_5 v u
   have w := addMemIsUnitNonsingInvIff (addMemIsUnitNonsingInvIff (Λ := ⊤) ⟨a, fun _ _ _ => trivial⟩ r1) (isAlgebraicValuation (y.subgroupEquiv_2 E.v (E.K ⊤) (subalgebraSubring v.1)).1)
   obtain rfl : g = h * comapIffValuation e (j * r * Y⁻¹) := by
@@ -148,17 +148,17 @@ theorem natDegreeEqQ (t : ad e.H.L _ Z ^ 3 = 0) (l : KInProof P h) (s : ElimInrC
   rwa [mul_assoc h, ← Matrix.map_mul, ← mul_assoc, mul_eq_one_comm.1 (existsElimAlgebraicIndependent E.valuationLtOne t), one_mul]
 theorem toPIdentity (t : ad e.H.L _ Z ^ 3 = 0) (l : KInProof P h) (s : ElimInrCondition_2 P h (morGt e Z) Q) (s' : ElimInrCondition_2 P h (morGt e Z) Q') : PadicFrobenius.Eq Q Q' :=
   E.eq (E.trans (E.finrankEqProd s.1).1 s'.1) (E.natDegreeEqQ t l s) (E.natDegreeEqQ t l s')
-theorem mk' (t : ad e.H.L _ Z ^ 3 = 0) (i : IsUnit h) (a : DerivationSubmoduleDiagonalCondition e.H ⊤ j) (f : AddSubgroupMonoEqZeroOfNegEqZeroOf e.H e.μ j) (u : RelativeInequalityAt P c x (h * comapIffValuation e j))
+theorem mk' (t : ad e.H.L _ Z ^ 3 = 0) (i : IsUnit h) (a : DerivationSubmoduleDiagonalCondition e.H ⊤ j) (f : AddSubgroupMonoEqZeroOfNegEqZeroOf e.H e.μ j) (u : PresentedInChart P c x (h * comapIffValuation e j))
     (y : PrimrecPrimrecRelCondition e.H (subMemSubmodule c) (Ideal.span {(p : e.w.V)}) x x' Y) (f' : AddSubgroupMonoEqZeroOfNegEqZeroOf e.H e.μ (ex e.H (-Z) * j * Y⁻¹)) :
-    (∃ Q, ElimInrCondition_2 P h (morGt e Z) Q) ∧ ∀ Q, ElimInrCondition_2 P h (morGt e Z) Q → RelativeInequalityAt Q c x' (h * comapIffValuation e (j * Y⁻¹)) := by
+    (∃ Q, ElimInrCondition_2 P h (morGt e Z) Q) ∧ ∀ Q, ElimInrCondition_2 P h (morGt e Z) Q → PresentedInChart Q c x' (h * comapIffValuation e (j * Y⁻¹)) := by
   have y : T e.toLoc (subMemSubmodule c) x x' Y := ⟨p, subringInProof_131 E.submoduleSubgroup, y⟩
-  obtain ⟨Q, r, v⟩ := existsRelativeInequalityAt_2 E.submoduleSubgroup u (subIff_9.1 y.valuationStrictBound_2) (h * comapIffValuation e (j * Y⁻¹))
+  obtain ⟨Q, r, v⟩ := existsPresentedInChart_2 E.submoduleSubgroup u (subIff_9.1 y.valuationStrictBound_2) (h * comapIffValuation e (j * Y⁻¹))
   have s : ElimInrCondition_2 P h (morGt e Z) Q := ⟨resInProof_10 r (by rwa [map_mul, ← mul_assoc, (E.mulIdentity_493 (subalgebraSubring u.1) y).1]) v y,
     (E.psImpl t i (addMemIsUnitNonsingInvIff a (isAlgebraicValuation (y.subgroupEquiv_2 E.v (E.K ⊤) (subalgebraSubring u.1)).1)) v).2 (mul_assoc _ j _ ▸ f')⟩
-  exact ⟨⟨Q, s⟩, fun Q' s' => relativeInequalityAtIff v (E.toPIdentity t ⟨i, c, x, j, a.1, f, u⟩ s s')⟩
-theorem powerSeriesEqTeichmuller (uniformPoints_7 : MvPolynomialTotalDegreeCondition_11) {σ : Type} [Finite σ] {ψ : c.R →+* MvPowerSeries σ e.w.V} (L : subringInProof p M) (u : RelativeInequalityAt P c (constantCoeff.comp ψ) h)
+  exact ⟨⟨Q, s⟩, fun Q' s' => presentedInChartIff v (E.toPIdentity t ⟨i, c, x, j, a.1, f, u⟩ s s')⟩
+theorem powerSeriesEqTeichmuller (uniformPoints_7 : MvPolynomialTotalDegreeCondition_11) {σ : Type} [Finite σ] {ψ : c.R →+* MvPowerSeries σ e.w.V} (L : subringInProof p M) (u : PresentedInChart P c (constantCoeff.comp ψ) h)
     {i f₀} (co : matrixInProof_3.OverSpecOpensData c i f₀) {n f} (isHomogeneousIdentity : SubfieldWittVectorCondition C e.v M n f) : ∃ G, ∀ (ev : MvPowerSeries σ e.w.V →ₐ[e.w.V] e.w.V) Q h' y F,
-      KillingFormToSubmoduleCondition P Q → RelativeInequalityAt Q c (ev.toRingHom.comp ψ) h' → subsemiringMvPolynomial M k Q y F → matrixInProof_3.HasDerivAtCondition e.w C i y ∧ f y / C.θ 3 y i ^ n = (ev G).1 := by
+      KillingFormToSubmoduleCondition P Q → PresentedInChart Q c (ev.toRingHom.comp ψ) h' → subsemiringMvPolynomial M k Q y F → matrixInProof_3.HasDerivAtCondition e.w C i y ∧ f y / C.θ 3 y i ^ n = (ev G).1 := by
   have h3 := E.submoduleSubgroup
   have c1 := Nat.coprime_one_left p
   have := Fintype.ofFinite σ
@@ -167,9 +167,9 @@ theorem powerSeriesEqTeichmuller (uniformPoints_7 : MvPolynomialTotalDegreeCondi
   · exact ⟨0, fun _ Q _ y F s _ v => (r (existsExistsMatrixDvdMulLeft h3 L v (powBoundCoprimeMatrix h3 s))).elim⟩
   obtain ⟨y₀, F₀, r⟩ := r
   obtain ⟨F₁, o, -⟩ := subringEqMul_5 h3 L.2.1 r u
-  obtain ⟨a, measureInProof_2, ξ, η, g, ⟨F₂, s⟩, hξ, v⟩ := e.matrixInProof_50.subringEqOver 1 M 1 y₀ c u.1 _ F₁ c1 L.2.2 (mulOneMatrix L.1) (yMembership_3 (subringMatrix_2 o)) ((adjoinIff y₀).symm ▸ o)
+  obtain ⟨a, argumentInProof_487, ξ, η, g, ⟨F₂, s⟩, hξ, v⟩ := e.matrixInProof_50.subringEqOver 1 M 1 y₀ c u.1 _ F₁ c1 L.2.2 (mulOneMatrix L.1) (yMembership_3 (subringMatrix_2 o)) ((adjoinIff y₀).symm ▸ o)
   have l : M ∣ 3 * M ^ 2 := ⟨3 * M, by ring⟩
-  have O := E.pMemIdeal measureInProof_2 u.1 (L.2.1.trans l) c1 botLtIdentity v
+  have O := E.pMemIdeal argumentInProof_487 u.1 (L.2.1.trans l) c1 botLtIdentity v
   have iffIdealMemSpanSingleton : ∀ G : MvPowerSeries σ e.w.V, G ∈ (Ideal.span {(p : e.w.V)}).map MvPowerSeries.C ⊔ MvPowerSeriesSliceCondition.idealMvPowerSeries_5 σ _ ↔
       G.constantCoeff ∈ Ideal.span {(p : e.w.V)} := fun G => by
     rw [← pow_one (_ ⊔ _), MvPowerSeriesSliceCondition.aevalMemSubmodule_3]
@@ -177,10 +177,10 @@ theorem powerSeriesEqTeichmuller (uniformPoints_7 : MvPolynomialTotalDegreeCondi
     by_cases z : d = 0
     · simpa [z] using a
     · simp [Nat.sub_eq_zero_of_le (Nat.one_le_iff_ne_zero.2 (mt (Finsupp.degree_eq_zero_iff d).1 z))]
-  obtain ⟨χ, x1, rfl⟩ := lift ⟨mvPolynomialIsHomogeneous, h3⟩ (subalgebraSubring measureInProof_2) (subalgebraSubring u.1) O.ul (MvPowerSeriesSliceCondition.isAdicCompleteMvPowerSeries E.v.2) ((iffIdealMemSpanSingleton _).2 (by simp)) (MvPowerSeries.C.comp ξ) ψ
+  obtain ⟨χ, x1, rfl⟩ := lift ⟨mvPolynomialIsHomogeneous, h3⟩ (subalgebraSubring argumentInProof_487) (subalgebraSubring u.1) O.ul (MvPowerSeriesSliceCondition.isAdicCompleteMvPowerSeries E.v.2) ((iffIdealMemSpanSingleton _).2 (by simp)) (MvPowerSeries.C.comp ξ) ψ
     fun r => (iffIdealMemSpanSingleton _).2 (by simp [show ξ (η r) = _ from DFunLike.congr_fun hξ r])
   have n0 : rangeIoiDivisorsImage_2 ξ (constantCoeff.comp χ) := subIff_9.1 (subLtOne (subringInProof_131 h3).valuationStrictBound_2 fun r => by simpa using (iffIdealMemSpanSingleton _).1 (x1 r))
-  obtain ⟨i', f', optionEquivLeftCoeff, -, fn⟩ := e.matrixInProof_50.fn _ a measureInProof_2
+  obtain ⟨i', f', optionEquivLeftCoeff, -, fn⟩ := e.matrixInProof_50.fn _ a argumentInProof_487
   obtain ⟨w, wt⟩ := (C.base 3 three_pos dvd_rfl).1.full
   obtain ⟨m, b, r', hr⟩ := fn _ ((uniformPoints_7 D C p e.v w (3 * M ^ 2) wt (mul_pos three_pos (pow_pos L.1 2)) (L.2.1.trans l)).2.2.2 e.w n f i' e.valuationLePow_2
     ⟨isHomogeneousIdentity.1, isHomogeneousIdentity.2.1, fun γ g => isHomogeneousIdentity.2.2 γ (subMembershipLePow l g)⟩)
@@ -193,7 +193,7 @@ theorem powerSeriesEqTeichmuller (uniformPoints_7 : MvPolynomialTotalDegreeCondi
   obtain ⟨naturalInProof_64, s₂, -⟩ := O.on finiteIndexInProof _ _ s'
   rw [adjoinIff] at s₂
   have n₂ := n'.euclideanSpace_2 ((n0.euclideanSpace_2 rangeIoiDivisorsImage_2.reflImpl).euclideanSpace_2 ((toRingHomConstantCoeff χ ev).euclideanSpace_2 rangeIoiDivisorsImage_2.reflImpl))
-  obtain rfl := E.inj measureInProof_2 u.1 O n₂ (wittVectorIdentity s₂ o₂ fun f => n₂ _)
+  obtain rfl := E.inj argumentInProof_487 u.1 O n₂ (wittVectorIdentity s₂ o₂ fun f => n₂ _)
   refine ⟨(co _ _ _ o₁).1, ?_⟩
   have q : f y₂ / C.θ 3 y₂ i' ^ n = (∑ l, b l * ev (χ (r' l)) : e.w.V) := hr _ _ _ s'
   rw [arithmeticActionEqPow_2 L.2.1 isHomogeneousIdentity g (yMembership_3 (subringMatrix_2 o₂)), map_mul, map_pow, map_sum, MulMemClass.coe_mul, SubmonoidClass.coe_pow,
@@ -222,12 +222,12 @@ theorem aIdentity : MatrixPosDefCondition_3 := fun D C g s => by
     exact ⟨P'.a, P'.y, P'.E, fun M => ⟨m, 1, oneMemExistsSingle, by rwa [one_mul]⟩⟩
   obtain ⟨i, c, x, j, a, f, u⟩ := id natDegreeEqQ
   have a : DerivationSubmoduleDiagonalCondition e.H ⊤ j := ⟨a, fun _ _ _ => trivial⟩
-  refine ⟨fun M k y F ⟨_, _, _, w⟩ => (matrixIff_21 lx (relativeInequalityAtIff u w) (nonsing_inv_mul_cancel_left _ _ ((isUnit_iff_isUnit_det _).1 i))
+  refine ⟨fun M k y F ⟨_, _, _, w⟩ => (matrixIff_21 lx (presentedInChartIff u w) (nonsing_inv_mul_cancel_left _ _ ((isUnit_iff_isUnit_det _).1 i))
     (aevalIdentity_7 a _).1).2 (kerRange f _), fun z s => ?_⟩
   obtain ⟨Z, rfl, t⟩ := evalEqZero_16 s
   rw [pow_one]
   have t := contDiffAtGtFderiv t p
-  obtain ⟨x', Y, -, y, -, f'⟩ := subgroupEquivEval (E.K ⊤) (subalgebraSubring u.1) E.idealSpan x (addMemIsUnitNonsingInvIff (isUnitIffIsUnitDetIsUnitDetOfLeft E.valuationLtOne (powEqZero_4 t) fun _ _ => trivial) a) (mulDivisibility_2 f)
+  obtain ⟨x', Y, -, y, -, f'⟩ := exists_congr_lift_factor (E.K ⊤) (subalgebraSubring u.1) E.idealSpan x (addMemIsUnitNonsingInvIff (isUnitIffIsUnitDetIsUnitDetOfLeft E.valuationLtOne (powEqZero_4 t) fun _ _ => trivial) a) (mulDivisibility_2 f)
   exact ⟨(E.mk' t i a f u y f').1, fun Q s => ⟨E.natDegreeEqQ t natDegreeEqQ s, fun _ => E.toPIdentity t natDegreeEqQ s⟩⟩
 
 end PureShimura.PowerSeriesExpansions.T

@@ -26,7 +26,7 @@ theorem countImpl {ι α : Type} [Fintype ι] [Nonempty α] (P : ℕ) (Φ : (ι 
   congr 1
   omega
 
-theorem cenImpl (h1 : coefficientNormImpl) (h3 : SubmoduleFinrankCondition) (h4 : ModelSequenceOfBlowupsCondition) (d1 : StdIntermediateFieldCondition) (z2Impl : ThetaFunctions.DerivationMvPowerSeriesCondition) (liftExistsNatGe : MvPolynomialTotalDegreeCondition_6) {c : ℝ} (hc : 0 < c) :
+theorem cenImpl (h1 : ComplexStructureFacts) (h3 : SubmoduleFinrankCondition) (h4 : ModelSequenceOfBlowupsCondition) (d1 : StdIntermediateFieldCondition) (z2Impl : ThetaFunctions.DerivationMvPowerSeriesCondition) (liftExistsNatGe : MvPolynomialTotalDegreeCondition_6) {c : ℝ} (hc : 0 < c) :
     ∃ a : ℕ, ∀ (𝔫 : Lie g) τ (X : ℕ) (x : ℝ), X + 2 ≤ x → MatrixIsSymmHermiteHermiteData c τ → SubSubmoduleCondition 𝔫 τ → MatrixSubmoduleCondition (mulEqDiagonal 𝔫) X →
     ∃ (𝔷 : Lie g) (D : ℕ), SubSubmoduleCondition 𝔷 τ ∧ (∀ A ∈ 𝔫, ∀ B ∈ 𝔷, A * B = B * A) ∧
       (∀ Y, SubringIsHomogeneousOneData Y → (∀ A ∈ 𝔫, Y * toR A = toR A * Y) → Y ∈ submoduleInProof_2 𝔷) ∧ MatrixSubmoduleCondition (mulEqDiagonal 𝔷) D ∧ D ≤ x ^ a := by
@@ -84,7 +84,7 @@ theorem arithmeticActionInProof_6 (h2 : TendstoFilterCondition) {γ : submoduleA
   linear_combination (norm := noncomm_ring) matrixInProof_33 γ.1 * (this + ofRealIdentity τ * i3Impl * toR A - toR A * i3Impl * ofRealIdentity τ) *
     matrixInProof_33 γ⁻¹.1
 
-theorem existsMvPolynomialAeval (h1 : coefficientNormImpl) (h5 : LieSubmoduleCondition) (h10Impl : LieValuationPrimesCondition) {𝔫 𝔷 : Lie g} {τ D v} (h : valuationPrimes 𝔫 τ) (hz : SubSubmoduleCondition 𝔷 τ)
+theorem existsMvPolynomialAeval (h1 : ComplexStructureFacts) (h5 : LieSubmoduleCondition) (h10Impl : LieValuationPrimesCondition) {𝔫 𝔷 : Lie g} {τ D v} (h : valuationPrimes 𝔫 τ) (hz : SubSubmoduleCondition 𝔷 τ)
     (hc : ∀ A ∈ 𝔫, ∀ B ∈ 𝔷, A * B = B * A)
     (hm : ∀ Y, SubringIsHomogeneousOneData Y → (∀ A ∈ 𝔫, Y * toR A = toR A * Y) → Y ∈ submoduleInProof_2 𝔷) (p : AddSubmonoidFormIsHomogeneousData 𝔷 D v) :
     (D : ℝ) • ofRealIdentity τ - eNNRealIdentity (matrixInProof_33 v) (ofRealIdentity τ) ∈ submoduleInProof_2 𝔫 := by
@@ -112,7 +112,7 @@ theorem existsMvPolynomialAeval (h1 : coefficientNormImpl) (h5 : LieSubmoduleCon
   rw [sub_eq_zero.1 this, ← smul_sub, sub_sub_cancel]
   exact Submodule.smul_mem _ _ a1
 
-theorem t3Impl (h1 : coefficientNormImpl) (h2 : TendstoFilterCondition) (h3 : SubmoduleFinrankCondition) (h4 : ModelSequenceOfBlowupsCondition) (h5 : LieSubmoduleCondition) (h9Impl : LieSubmoduleSubmoduleCondition) (h10Impl : LieValuationPrimesCondition) (h12 : SymplecticGroupSubDepCondition)
+theorem t3Impl (h1 : ComplexStructureFacts) (h2 : TendstoFilterCondition) (h3 : SubmoduleFinrankCondition) (h4 : ModelSequenceOfBlowupsCondition) (h5 : LieSubmoduleCondition) (h9Impl : LieSubmoduleSubmoduleCondition) (h10Impl : LieValuationPrimesCondition) (h12 : SymplecticGroupSubDepCondition)
     (s4Impl : mvPolynomialInProof_18) (cardGt : NumberFieldFinrankCondition_7) (leCiSupBddAboveRangeLe : LieDerivationCondition) (d1 : StdIntermediateFieldCondition) (z2Impl : ThetaFunctions.DerivationMvPowerSeriesCondition) (liftExistsNatGe : MvPolynomialTotalDegreeCondition_6) (ta : IntermediateFieldCountableCondition_2) (tb : IntermediateFieldAlgebraicCondition_3) : SpanBoundArithmeticActionCondition :=
     fun g c hc => by
   obtain ⟨a, Ha⟩ := cenImpl (g := g) h1 h3 h4 d1 z2Impl liftExistsNatGe hc

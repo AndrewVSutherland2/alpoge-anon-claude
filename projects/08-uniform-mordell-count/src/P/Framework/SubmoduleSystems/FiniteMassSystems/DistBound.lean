@@ -80,9 +80,9 @@ theorem relBound_69 (O S T : L) : rel S T ≤ rel (isLocalRingResidueField O ⊤
 
 theorem distBound_110 (x y : L2Filtration L) {ε : ℝ} (hε : 0 < ε) : ∃ δ > 0, ∀ O : L, val O ≤ δ →
     dist x y ≤ dist (finrankBound O ⊤ x) (finrankBound O ⊤ y) + ε := by
-  have isOpenMemTarget : ∀ z : L2Filtration L, ∀ᶠ R : ℝ≥0 in atTop, dist (truncate R z) z < ε / 5 := fun z =>
+  have argumentInProof_479 : ∀ z : L2Filtration L, ∀ᶠ R : ℝ≥0 in atTop, dist (truncate R z) z < ε / 5 := fun z =>
     Metric.tendsto_nhds.1 (tendstoGeAtTop z) _ (by positivity)
-  obtain ⟨R, hx, hy⟩ := ((isOpenMemTarget x).and (isOpenMemTarget y)).exists
+  obtain ⟨R, hx, hy⟩ := ((argumentInProof_479 x).and (argumentInProof_479 y)).exists
   refine ⟨(ε / 5) ^ 2 / (16 * R ^ 2 + 1), by positivity, fun O hO => ?_⟩
   have small : 16 * (R : ℝ) ^ 2 * val O ≤ (ε / 5) ^ 2 := by
     rw [le_div_iff₀ (by positivity)] at hO

@@ -1,6 +1,6 @@
 import P.MumfordTateHeights.SymplecticBlockEmbeddings.SubIsSymm
 import P.MixedShimuraVarieties.MixedShimuraData.ConjOfAssociativeAlgebra
-import P.MumfordTateHeights.ThetaFunctions.StatementEqProofType
+import P.MumfordTateHeights.ThetaFunctions.ExistsSubCommuteOfSliceEq
 set_option autoImplicit false
 
 namespace OptimalSubvarieties.G

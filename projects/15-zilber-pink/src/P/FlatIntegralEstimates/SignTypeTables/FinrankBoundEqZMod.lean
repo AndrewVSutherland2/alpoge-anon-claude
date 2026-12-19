@@ -75,7 +75,7 @@ theorem SignTypeAtomData.forAllData_7 (hk : k.SignTypeAtomData) : k.k₂.ForAllD
     exact ⟨⟨hk.forAllData_21, hk.forAllData_9 v⟩, forAllData_22 (by linarith [hk.valuePos_254, hk.θ])⟩
 
 theorem SignTypeAtomData.forAllDataGt (hk : k.SignTypeAtomData) (R : UltrafilterFilterAtTopUniformOnData) {x : submoduleInProof_6 (IhCases (Pt ℤ))}
-    (hx : x.ForAllDataInProof IhCases.SubringLamCondition) : (up uniformOnInProof x).ForAllDataInProof fun y => y.SubringLamCondition ∧ y.IntegralIdentityLogCondition R k.τ := by
+    (hx : x.ForAllDataInProof IhCases.SubringLamCondition) : (up IntSeq x).ForAllDataInProof fun y => y.SubringLamCondition ∧ y.IntegralIdentityLogCondition R k.τ := by
   refine forAllData_11 (fun y hy => ?_) hx
   cases y <;> exact ⟨hy, by first | exact tendstoFilterGt R hk.valuePos_2 _ | trivial⟩
 
@@ -96,7 +96,7 @@ theorem toSubmoduleIdentity_5 (hl : l ∈ ackMembership) (h4 : (l : ℕ) < 4) : 
 end Points
 
 theorem finrankBoundEqZMod_5 (i m : ℕ) (x : submoduleInProof_6 (IhCases (Pt ℤ))) :
-    (up uniformOnInProof x).map (IhCases.map (finrankBound i m)) = up (ZMod m) x := by
+    (up IntSeq x).map (IhCases.map (finrankBound i m)) = up (ZMod m) x := by
   induction x with
   | atom y => cases y <;> rfl
   | sup x y hx hy => exact congrArg₂ submoduleInProof_6.sup hx hy

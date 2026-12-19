@@ -32,7 +32,7 @@ theorem spanEqZero_7 {A : ArithmeticGaussianGeometry} {σ : Type} (s : Finset σ
 namespace PrimesSubmoduleZModTopData
 variable (L : PrimesSubmoduleZModTopData)
 
-theorem truncGt (w : PairMemDomUpperData) {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {Lp : ℕ} (t : TowerConstantsImpl g Lp) {c : ℕ} {G₀ e₀ ε₀ : ℝ}
+theorem truncGt (w : PairMemDomUpperData) {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {Lp : ℕ} (t : AntitoneWindowProfile g Lp) {c : ℕ} {G₀ e₀ ε₀ : ℝ}
     (hF : L.SignIdentityWittVectorCondition c sc g t G₀ e₀ ε₀) (hnpos : 0 < L.n)
     (submoduleSubmoduleZMod : ∀ r k, w.NeZeroSubmoduleZModDigitsData sc.ω (L.submoduleInProof_18 k) sc.n (t.trunc r).of_applyInProof G₀ G₀ e₀ sc.τ ε₀)
     (Z : ∀ k, MixedSampleSpace → ZMod (L.submoduleInProof_18 k)) (hZImpl : ∀ k < L.n, IsUniformLocal (Z k)) (V : Fin L.n → MixedSampleSpace → ℤ)
@@ -79,7 +79,7 @@ theorem truncGt (w : PairMemDomUpperData) {sc : UltrafilterTendstoAtTopRepData} 
   rw [hptImpl] at key
   exact key
 
-theorem distLeMul_15 (w : PairMemDomUpperData) {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {Lp : ℕ} (t : TowerConstantsImpl g Lp) {c : ℕ} {G₀ e₀ ε₀ : ℝ}
+theorem distLeMul_15 (w : PairMemDomUpperData) {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {Lp : ℕ} (t : AntitoneWindowProfile g Lp) {c : ℕ} {G₀ e₀ ε₀ : ℝ}
     (hF : L.SignIdentityWittVectorCondition c sc g t G₀ e₀ ε₀) (hnpos : 0 < L.n)
     (submoduleSubmoduleZMod : ∀ r k, w.NeZeroSubmoduleZModDigitsData sc.ω (L.submoduleInProof_18 k) sc.n (t.trunc r).of_applyInProof G₀ G₀ e₀ sc.τ ε₀) (γ γ₀ : mixedRenamingGroup)
     (hγ : ∀ k < L.n, moveVar γ (L.X k) = mvPolynomialPolynomial_2 (L.X k) fun ω => (L.q₀ : ℤ) ^ (L.n - k) * lieLeNorm L.R ω)

@@ -246,22 +246,22 @@ theorem _root_.Arithmetic.V.UltrafilterLogDerivatives.SubmoduleMatrixFrameData.l
     have h0 : addLeCard (surjectiveIffValuation w) (mvPolynomialIffEval X Φ (arithmeticInProof_54 X v) i w) = 0 := Real.iSup_of_isEmpty _
     rw [hDerivBound] at h0
     linarith
-  obtain ⟨pairIdentity, rEqZero⟩ := exists_eq_ciSup_of_finite
+  obtain ⟨pairIdentity, argumentInProof_438⟩ := exists_eq_ciSup_of_finite
     (f := fun f : Fin r → Φ => surjectiveIffValuation w (Matrix.of fun b a => mvPolynomialIffEval X Φ (arithmeticInProof_54 X v) i w (f b) a).det)
-  have hValueEqZero_26 : surjectiveIffValuation w (Matrix.of fun b a => mvPolynomialIffEval X Φ (arithmeticInProof_54 X v) i w (pairIdentity b) a).det = V := by
-    rw [← hDerivBound]; exact rEqZero
+  have argumentInProof_425 : surjectiveIffValuation w (Matrix.of fun b a => mvPolynomialIffEval X Φ (arithmeticInProof_54 X v) i w (pairIdentity b) a).det = V := by
+    rw [← hDerivBound]; exact argumentInProof_438
   have hPairIdentityEqBy : ∀ k, X.CharZeroCondition_4 i w (pairIdentity k) := by
     intro k
     by_contra hk
     have h0 : (Matrix.of fun b a => mvPolynomialIffEval X Φ (arithmeticInProof_54 X v) i w (pairIdentity b) a).det = 0 :=
       Matrix.det_eq_zero_of_row_eq_zero k fun a => by simp [mvPolynomialIffEval, hk]
-    rw [h0, map_zero] at hValueEqZero_26
+    rw [h0, map_zero] at argumentInProof_425
     linarith
   let subfieldInProof_4 : Fin r → X.K := fun k => pairIdentity k
   have hPairIdentityEqMemFilter : subfieldInProof_4 ∈ P := Fintype.mem_piFinset.2 fun k => (pairIdentity k).2
   have hSubfieldEqMemPiFinset : subfieldInProof_4 ∈ P' := Fintype.mem_piFinset.2 fun k => hsub (pairIdentity k).2
   have hdet0 : surjectiveIffValuation w (𝒮.𝔸.val i (X.ι (matrixInProof_224 v subfieldInProof_4).det)) = V := by
-    rw [hMatrixIdentity_93 subfieldInProof_4 hSubfieldEqMemPiFinset, ← hValueEqZero_26, mulLeAdd Φ pairIdentity hPairIdentityEqBy]
+    rw [hMatrixIdentity_93 subfieldInProof_4 hSubfieldEqMemPiFinset, ← argumentInProof_425, mulLeAdd Φ pairIdentity hPairIdentityEqBy]
   have hdetne : (matrixInProof_224 v subfieldInProof_4).det ≠ 0 := by
     intro h
     rw [h, map_zero, e0, map_zero] at hdet0

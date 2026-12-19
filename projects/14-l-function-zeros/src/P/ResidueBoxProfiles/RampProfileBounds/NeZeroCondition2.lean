@@ -15,7 +15,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.HPosCardEqZeroIffTheory
+namespace ArtinLSeries.ProductFamilyEstimates.HPosCardEqZeroIffTheory
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones
 
@@ -23,21 +23,21 @@ def NeZeroCondition_5 : Prop :=
   ∃ c : ℕ, ∃ C : ℝ, 0 ≤ C ∧ ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {h η β : ℝ} {r : ℕ} {Φ : Type} [Fintype Φ] [DecidableEq Φ] {k₀ : ℤ}
     {Θ z lo U envInProof US zc : ℝ} {FixMemMvPolynomialSymplecticGroup Q Q₂ q₂ : ℕ} [NeZero FixMemMvPolynomialSymplecticGroup] [NeZero Q] [NeZero Q₂] [NeZero q₂] {R₀ : ℕ},
     PowBoundAddBoundLamSqLeData h η β r k₀ → ParWidthFactorialBoundTestData c Θ w sc h η β r Φ k₀ z lo U envInProof US zc 0 0 0 0 0 →
-    4 ^ artinLSeriesCutOutInWeight β r * (artinLSeriesCutOutInWeight β r + 1) * sc.T ^ 10 * Q ≤ FixMemMvPolynomialSymplecticGroup → h * sc.T ^ 2 * Q₂ ≤ Q → envInProof ≤ Real.log FixMemMvPolynomialSymplecticGroup →
+    4 ^ stepCount β r * (stepCount β r + 1) * sc.T ^ 10 * Q ≤ FixMemMvPolynomialSymplecticGroup → h * sc.T ^ 2 * Q₂ ≤ Q → envInProof ≤ Real.log FixMemMvPolynomialSymplecticGroup →
     Real.log FixMemMvPolynomialSymplecticGroup ≤ US → 2 * Real.log FixMemMvPolynomialSymplecticGroup ≤ sc.T ^ (1 / 1000 : ℝ) → zc ≤ Real.log Q₂ → envInProof ≤ Real.log Q₂ →
     Real.log Q₂ ≤ US → 10 * sc.Y ^ sc.n * sc.T ^ 2 ≤ sc.τ * Q₂ → zc ≤ Real.log q₂ → (q₂ : ℝ) * sc.T ^ 10 ≤ Q₂ →
-    artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r * sc.G ^ 2 + 2 ≤ R₀ → (R₀ : ℝ) ≤ sc.G ^ 4 →
+    centerScale h * interpDenominator β r * sc.G ^ 2 + 2 ≤ R₀ → (R₀ : ℝ) ≤ sc.G ^ 4 →
     ∀ J : ∀ x : SubringOrderExponentTestData Φ β r, w.AtTopMeasureCondition sc FixMemMvPolynomialSymplecticGroup ((matrixInProof_93 (β := β) h η k₀ x).of_applyInProof h η),
       ∀ ζ₂ : ∀ x : SubringOrderExponentTestData Φ β r, NeZeroFamZModCellData w sc q₂ ((matrixInProof_145 (β := β) h η k₀ x).of_applyInProof h η), (∀ x, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ₂ x)) →
-        Le zMod_2 (famBox_3 h Q R₀ (FamImpl.productSubmodules fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl)) (FamImpl.productSubmodules fun x => (ζ₂ x).toFamImpl)
+        Le zMod_2 (famBox_3 h Q R₀ (FamImpl.pi fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl)) (FamImpl.pi fun x => (ζ₂ x).toFamImpl)
           ((C * ResidueFamilyEstimates.oneInProof sc 8 + C * η * Real.sqrt (r * Θ)) * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r)))
 
 set_option maxHeartbeats 800000 in
 theorem gamSublatticeSub : NeZeroCondition_5 := by
-  obtain ⟨cH, EqvSymCondition, hH⟩ := maxMono
+  obtain ⟨cH, argumentInProof_462, hH⟩ := maxMono
   obtain ⟨gam_2, TorsionValuationSubringCondition, isOpenInProof_32⟩ := subfieldIdentityCoefficientNorm
   obtain ⟨cS, sublatticeSub, hCS, toBlocksInProof_2⟩ := EnvOneLeSqrtTheory.cardHMdef
-  refine ⟨max cH (max gam_2 cS), 2 * |EqvSymCondition| + |TorsionValuationSubringCondition| * sublatticeSub + |TorsionValuationSubringCondition|, by positivity, ?_⟩
+  refine ⟨max cH (max gam_2 cS), 2 * |argumentInProof_462| + |TorsionValuationSubringCondition| * sublatticeSub + |TorsionValuationSubringCondition|, by positivity, ?_⟩
   intro w sc h η β r Φ _ _ k₀ Θ z lo U envInProof US zc FixMemMvPolynomialSymplecticGroup Q Q₂ q₂ _ _ _ _ R₀ hN hR hOneLeMul_3 hQ hA1 hA2 hA3 hB1 hB2 frameInProof_3 hY
     hq1Impl hq2Impl hR₀ hPowBound_89 J ζ₂ hζ₂
   have nhdsInProof := ParWidthFactorialBoundTestData.mono (le_max_left _ _) hR
@@ -45,10 +45,10 @@ theorem gamSublatticeSub : NeZeroCondition_5 := by
   have hRS := ParWidthFactorialBoundTestData.mono (le_max_of_le_right (le_max_right _ _)) hR
   obtain ⟨h1, -, h3⟩ := hH hN nhdsInProof hOneLeMul_3 hQ hA1 hA2 hA3 hB1 hB2 frameInProof_3 hY hR₀ hPowBound_89 J
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := by linarith [sc.tEqLeSelfPowLe]
-  have hMod := hrUnfold (q' := Q) hN.h_pos hN.hOneLeR R₀ (FamImpl.productSubmodules fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl) le_rfl
-  have ha : 0 ≤ 2 / (artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r) := by
+  have hMod := hrUnfold (q' := Q) hN.h_pos hN.hOneLeR R₀ (FamImpl.pi fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl) le_rfl
+  have ha : 0 ≤ 2 / (centerScale h * interpDenominator β r) := by
     have hh := hN.h_pos
-    unfold artinLSeriesCutOutInWeight_3
+    unfold centerScale
     positivity
   have hTsubC := isOpenInProof_32 (σ := SubringOrderExponentTestData Φ β r) (g := matrixInProof_145 (β := β) h η k₀) hRT.env hRT.logInProof_10
     (fun x => PermCondition.ltSuccIffIsLt_3 hN.h_pos hN.hValuePos_2 hN.hValuePos hN.hLe_12 hN.hOneLeR hN.hValueNonpos x)
@@ -83,13 +83,13 @@ theorem gamSublatticeSub : NeZeroCondition_5 := by
   have hp : 0 ≤ η * Real.sqrt (r * Θ) := mul_nonneg hN.hValuePos_2.le (Real.sqrt_nonneg _)
   have hκ : 0 ≤ ZeroFreeHalfPlane.toFunToLex (Fintype.card (SubringOrderExponentTestData Φ β r) * sc.T ^ (-10 : ℝ)) (Real.log (∏ _x : SubringOrderExponentTestData Φ β r, (FixMemMvPolynomialSymplecticGroup : ℝ))) :=
     Real.sqrt_nonneg _
-  have a1 : EqvSymCondition * ResidueFamilyEstimates.oneInProof sc 6 * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) ≤
-      |EqvSymCondition| * ResidueFamilyEstimates.oneInProof sc 8 * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) :=
-    mul_le_mul_of_nonneg_right (mul_le_mul (le_abs_self EqvSymCondition) hPowEqPowLePowLeft_4 hLogHeightEqBy (abs_nonneg _)) hs
-  have a2 : EqvSymCondition * (η * Real.sqrt (r * Θ)) * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) ≤
-      |EqvSymCondition| * (η * Real.sqrt (r * Θ)) * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) :=
+  have a1 : argumentInProof_462 * ResidueFamilyEstimates.oneInProof sc 6 * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) ≤
+      |argumentInProof_462| * ResidueFamilyEstimates.oneInProof sc 8 * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) :=
+    mul_le_mul_of_nonneg_right (mul_le_mul (le_abs_self argumentInProof_462) hPowEqPowLePowLeft_4 hLogHeightEqBy (abs_nonneg _)) hs
+  have a2 : argumentInProof_462 * (η * Real.sqrt (r * Θ)) * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) ≤
+      |argumentInProof_462| * (η * Real.sqrt (r * Θ)) * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) :=
     mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_abs_self _) hp) hs
-  have a3 : TorsionValuationSubringCondition * (2 / (artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r) + 2 * ZeroFreeHalfPlane.toFunToLex (Fintype.card (SubringOrderExponentTestData Φ β r) * sc.T ^ (-10 : ℝ))
+  have a3 : TorsionValuationSubringCondition * (2 / (centerScale h * interpDenominator β r) + 2 * ZeroFreeHalfPlane.toFunToLex (Fintype.card (SubringOrderExponentTestData Φ β r) * sc.T ^ (-10 : ℝ))
         (Real.log (∏ _x : SubringOrderExponentTestData Φ β r, (FixMemMvPolynomialSymplecticGroup : ℝ)))) ≤
       |TorsionValuationSubringCondition| * (sublatticeSub * ResidueFamilyEstimates.oneInProof sc 8 * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ)) :=
     (mul_le_mul_of_nonneg_right (le_abs_self _) (by positivity)).trans
@@ -97,14 +97,14 @@ theorem gamSublatticeSub : NeZeroCondition_5 := by
   have a4Impl : TorsionValuationSubringCondition * ResidueFamilyEstimates.oneInProof sc 5 * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) ≤
       |TorsionValuationSubringCondition| * ResidueFamilyEstimates.oneInProof sc 8 * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) :=
     mul_le_mul_of_nonneg_right (mul_le_mul (le_abs_self TorsionValuationSubringCondition) hPowEqPowLePowRight_12 hSubalgebraEqLeTrans_2 (abs_nonneg _)) hs
-  have hIntegrableGtMul : |EqvSymCondition| ≤ 2 * |EqvSymCondition| + |TorsionValuationSubringCondition| * sublatticeSub + |TorsionValuationSubringCondition| := by
+  have hIntegrableGtMul : |argumentInProof_462| ≤ 2 * |argumentInProof_462| + |TorsionValuationSubringCondition| * sublatticeSub + |TorsionValuationSubringCondition| := by
     have := abs_nonneg TorsionValuationSubringCondition
     have := mul_nonneg (abs_nonneg TorsionValuationSubringCondition) hCS
-    linarith [abs_nonneg EqvSymCondition]
-  have ackBound_2 : |EqvSymCondition| * (η * Real.sqrt (r * Θ)) * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) ≤
-      (2 * |EqvSymCondition| + |TorsionValuationSubringCondition| * sublatticeSub + |TorsionValuationSubringCondition|) * (η * Real.sqrt (r * Θ)) * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) :=
+    linarith [abs_nonneg argumentInProof_462]
+  have ackBound_2 : |argumentInProof_462| * (η * Real.sqrt (r * Θ)) * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) ≤
+      (2 * |argumentInProof_462| + |TorsionValuationSubringCondition| * sublatticeSub + |TorsionValuationSubringCondition|) * (η * Real.sqrt (r * Θ)) * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) :=
     mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hIntegrableGtMul hp) hs
   refine FamilyOperations.actInProof hTsubC ?_
   linarith [a1, a2, a3, a4Impl, ackBound_2]
 
-end ArtinLSeries.CutOutInWeightImpl.HPosCardEqZeroIffTheory
+end ArtinLSeries.ProductFamilyEstimates.HPosCardEqZeroIffTheory

@@ -27,7 +27,7 @@ def CharZeroMvPolynomialCondition_8 : Prop := ∀ (ι R F : Type) [Fintype ι] [
       AevalPderivCondition (T.erase j) (Function.update ρ j (rename Subtype.val (ℓ.foldr (fun i P => pderiv i P) μ))) x
 
 def HermiteCondition (X : EtaleCoordinates) {τ : Type} [Fintype τ] (ω : τ → ℚ) (S : MvPolynomialSmallAevalIsLeftData (Fin X.s ⊕ τ)) (c : S.γ → ℚ) : Prop :=
-  S.RelativeInequalityAt c (Sum.elim (X.z.val ∘ X.T) ω) ∧ (∀ i, .inl i ∈ S.T) ∧
+  S.IsEtalePoint c (Sum.elim (X.z.val ∘ X.T) ω) ∧ (∀ i, .inl i ∈ S.T) ∧
     ∃ a : Fin X.m ↪ S.γ, ∀ k, a k ∈ S.U ∧ c (a k) = X.z.val (X.c (X.j k))
 
 def EtaleCoordinatesCardCondition_3 : Prop := ∀ (X : EtaleCoordinates) (g : ℕ) (τ : Type) [Fintype τ] (ω : τ → ℚ) (S : MvPolynomialSmallAevalIsLeftData (Fin X.s ⊕ τ))
@@ -73,8 +73,8 @@ def EtaleCoordinatesCondition_7 : Prop := ∃ X : EtaleCoordinates, ∀ (G : ℕ
 def DualConditionLiftCondition_3 : Prop := DualCondition_2 → CharZeroPointCondition → Field.MvPolynomialSpecialisesCondition → ∀ G G', Lift G G' → SizeCalculus.ModelCondition G →
   EtaleCoordinatesCardCondition_3 G'
 def LiftCondition_82 : Prop := CharZeroMvPolynomialCondition_8 → ∀ G G', Lift G G' → NumberFieldQuotOfSizeCondition G → EtaleCoordinatesCardCondition_4 G'
-def LiftCondition_58 : Prop := ∀ G G', ClosedConditionDimCondition 1 G G' → EtaleCoordinatesCardCondition_3 G → EtaleCoordinatesCardCondition_4 G → EtaleCoordinatesCardCondition_5 G G'
-def LiftCondition_9 : Prop := ∀ G H G', ClosedConditionDimCondition 1 H G' → EtaleCoordinatesCardCondition_5 G H → EtaleCoordinatesCardCondition G G'
+def LiftCondition_58 : Prop := ∀ G G', JumpLift 1 G G' → EtaleCoordinatesCardCondition_3 G → EtaleCoordinatesCardCondition_4 G → EtaleCoordinatesCardCondition_5 G G'
+def LiftCondition_9 : Prop := ∀ G H G', JumpLift 1 H G' → EtaleCoordinatesCardCondition_5 G H → EtaleCoordinatesCardCondition G G'
 def LiftCondition_12 : Prop := ∀ G G', Lift G G' → NumberFieldQuotOfSizeCondition G → NumberFieldMvPolynomialCondition_40 G'
 def LiftCondition_6 : Prop := ∀ G G', Lift G G' → NumberFieldMvPolynomialCondition_40 G → NumberFieldMvPolynomialCondition_41 G'
 def LiftCondition_64 : Prop := DerivationCharZeroTheory.CharZeroIntermediateFieldCondition_5 → UltrafilterLogDerivatives.ContinuousDifferentiableAtCondition.CharZeroIntermediateFieldCondition_6 → ∀ G G', Lift G G' →

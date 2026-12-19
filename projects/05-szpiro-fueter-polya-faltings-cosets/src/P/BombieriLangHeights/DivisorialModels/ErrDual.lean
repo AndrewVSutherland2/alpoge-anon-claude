@@ -11,7 +11,7 @@ open AbcStatement NumberField Height Module MvPolynomial Arithmetic.V Arithmetic
 
 namespace LiftLangCondition_2
 
-theorem hgHgg_2 {G G' : ℕ → ℕ} (hL : Lift G G') (hS : LangImpl.PairAlgebraicIndependentCondition_2 G)
+theorem hgHgg_2 {G G' : ℕ → ℕ} (hL : Lift G G') (hS : PairHeightBounds.PairAlgebraicIndependentCondition_2 G)
     (hV : RegularConditionCondition G) : LangVojtaWith G' := by
   intro g P T m f distCone hLinearIndependentGt hind F _ _ y hy
   obtain ⟨p, q, hpq, hyS⟩ := specialisesLeLogHeight hS distCone hind
@@ -37,7 +37,7 @@ theorem hgHgg_2 {G G' : ℕ → ℕ} (hL : Lift G G') (hS : LangImpl.PairAlgebra
   have h8Impl : (0 : ℝ) ≤ G (2 * g) * Real.log |(discr F : ℝ)| := mul_nonneg hA.le hL0Impl
   nlinarith
 
-theorem hgHgg_3 {G G' : ℕ → ℕ} (hL : Lift G G') (hS : LangImpl.PairAlgebraicIndependentCondition_2 G)
+theorem hgHgg_3 {G G' : ℕ → ℕ} (hL : Lift G G') (hS : PairHeightBounds.PairAlgebraicIndependentCondition_2 G)
     (hV : PairMvPolynomialCondition G) : RegularPairCondition G' := by
   intro g P T m f distCone hLinearIndependentGt hind F _ _ y hy
   obtain ⟨p, q, hpq, hyS⟩ := specialisesLeLogHeight hS distCone hind

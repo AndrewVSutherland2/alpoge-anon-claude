@@ -1,4 +1,4 @@
-import P.PadicFrobeniusMethod.LocalFrobeniusData.RelativeInequalityAt
+import P.PadicFrobeniusMethod.LocalFrobeniusData.PresentedInChart
 
 set_option autoImplicit false
 noncomputable section
@@ -47,7 +47,7 @@ structure InjectiveInlCondition : Prop where
       (Γ.map PowerSeries.constantCoeff) → matrixPowerSeries e N a a' κ (PowerSeries.C.comp j) x x' Γ
   alg : SubmonoidEndCondition e fun {M} a O _ j _ => ∀ N, ∀ a' ∈ e.𝒜 M, ∀ κ x x' Γ, HsInProof e N a a' κ j x x' Γ →
     (∀ i, IsAlgebraic ↥(x.range ⊔ j.range) (x' (a'.t i))) ∧ ∀ i i', IsAlgebraic ↥(x.range ⊔ j.range) (Γ i i')
-  proveClosedDistanceConstraints : ∀ M, M.Coprime p → ∀ a ∈ e.𝒜 (3 * M), ∀ a' ∈ e.𝒜 (3 * M), ∀ N κ ξ finiteIndexInProof Γ, HsInProof e N a a' κ e.ι ξ finiteIndexInProof Γ →
+  exists_of_mem_zariskiClosure : ∀ M, M.Coprime p → ∀ a ∈ e.𝒜 (3 * M), ∀ a' ∈ e.𝒜 (3 * M), ∀ N κ ξ finiteIndexInProof Γ, HsInProof e N a a' κ e.ι ξ finiteIndexInProof Γ →
     ∃ α y, ConstVarSaturationData e N a a' κ α y ξ finiteIndexInProof Γ
 def RangeAlgebraMapCondition : Prop := SubgroupTopCondition_2 fun e _ => InjectiveInlCondition e
 

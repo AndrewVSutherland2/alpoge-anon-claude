@@ -1,5 +1,5 @@
 import P.SiegelModularVarieties.EtaleCoordinates.AllData
-import P.SiegelModularVarieties.UniformOptimalBounds.AbcStatementUniform
+import P.SiegelModularVarieties.UniformOptimalBounds.UniformOptimalBounds
 
 set_option autoImplicit false
 namespace SiegelOptimalBounds
@@ -12,6 +12,6 @@ theorem rangeIdentity_2 : subgroupRingAut :=
    allDataHcomapRange ⟨⟩, powerSeriesCoefficientNorm ⟨⟩, submoduleMatrix_42 ⟨⟩, hselfUnfoldMvPolynomial ⟨⟩, hselfUnfoldMvPolynomial_3 ⟨⟩, submoduleMatrixHselfUnfold_4 ⟨⟩,
    submoduleMatrixSubgroup_6 ⟨⟩, coefficientNormHselfUnfold_3 ⟨⟩⟩
 theorem fieldIdentityRangeIdentity : SequenceOfBlowupsSubmoduleCondition := fieldIdentity rangeIdentity_2
-theorem iocLeB : UniformImpl := abcStatementUniform rangeIdentity_2 (schemeSettingHcHbase ⟨⟩) (coefficientNormInProof_7 ⟨⟩) (countLie ⟨⟩) (subIffBoundBound ⟨⟩)
+theorem iocLeB : UniformImpl := uniform_optimalBounds rangeIdentity_2 (schemeSettingHcHbase ⟨⟩) (coefficientNormInProof_7 ⟨⟩) (countLie ⟨⟩) (subIffBoundBound ⟨⟩)
 
 end SiegelOptimalBounds

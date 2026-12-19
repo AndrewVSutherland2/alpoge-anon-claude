@@ -112,11 +112,11 @@ private theorem derivativeIdentity_21 (a b : K⟦X⟧) :
   rw [Derivation.leibniz, smul_eq_mul, smul_eq_mul]
 
 private theorem powDvdSub_12 [CharZero K] {j₀ : ℤ} (hMulLeAdd : j₀ = 0 ∨ j₀ = 1728) {u : K}
-    (hu : u ≠ 0) {φ ψ : K⟦X⟧} (hConstantCoeffEqZero : constantCoeff φ = 0) (hφ1 : coeff 1 φ = u)
+    (hu : u ≠ 0) {φ ψ : K⟦X⟧} (argumentInProof_407 : constantCoeff φ = 0) (hφ1 : coeff 1 φ = u)
     (hφ : derivativeInProof_14 (j₀ : K) φ = 0) {m : ℕ} (hn : (X : K⟦X⟧) ^ (m + 2) ∣ ψ - φ)
     (hψ : (X : K⟦X⟧) ^ (m + 4) ∣ derivativeInProof_14 (j₀ : K) ψ) : (X : K⟦X⟧) ^ (m + 3) ∣ ψ - φ := by
   obtain ⟨D, hD⟩ := hn
-  obtain ⟨s0, hs0⟩ : (X : K⟦X⟧) ∣ φ := X_dvd_iff.mpr hConstantCoeffEqZero
+  obtain ⟨s0, hs0⟩ : (X : K⟦X⟧) ∣ φ := X_dvd_iff.mpr argumentInProof_407
   have hConstantCoeffIdentity : constantCoeff s0 = u := by
     have h1 := congrArg (coeff 1) hs0
     rw [hφ1, coeff_succ_X_mul, coeff_zero_eq_constantCoeff_apply] at h1
@@ -231,13 +231,13 @@ private theorem powDvdSub_12 [CharZero K] {j₀ : ℤ} (hMulLeAdd : j₀ = 0 ∨
 
 theorem powDvdSub_3 [CharZero K] {j₀ : ℤ} (hMulLeAdd : j₀ = 0 ∨ j₀ = 1728) {u : K} (hu : u
   ≠ 0)
-    {φ ψ : K⟦X⟧} (hConstantCoeffEqZero : constantCoeff φ = 0) (hφ1 : coeff 1 φ = u) (finsuppSingle_54 : constantCoeff ψ = 0)
+    {φ ψ : K⟦X⟧} (argumentInProof_407 : constantCoeff φ = 0) (hφ1 : coeff 1 φ = u) (finsuppSingle_54 : constantCoeff ψ = 0)
     (hCoeffEqU : coeff 1 ψ = u) (hφ : derivativeInProof_14 (j₀ : K) φ = 0) {N : ℕ}
     (hψ : (X : K⟦X⟧) ^ N ∣ derivativeInProof_14 (j₀ : K) ψ) : (X : K⟦X⟧) ^ (N - 1) ∣ ψ - φ := by
   have h2 : (X : K⟦X⟧) ^ 2 ∣ ψ - φ := by
     refine X_pow_dvd_iff.mpr fun i hi => ?_
     interval_cases i
-    · simp [coeff_zero_eq_constantCoeff_apply, hConstantCoeffEqZero, finsuppSingle_54]
+    · simp [coeff_zero_eq_constantCoeff_apply, argumentInProof_407, finsuppSingle_54]
     · simp [hφ1, hCoeffEqU]
   have key : ∀ m : ℕ, m + 3 ≤ N → (X : K⟦X⟧) ^ (m + 2) ∣ ψ - φ := by
     intro m
@@ -245,7 +245,7 @@ theorem powDvdSub_3 [CharZero K] {j₀ : ℤ} (hMulLeAdd : j₀ = 0 ∨ j₀ = 1
     | zero => exact fun _ => h2
     | succ m ih =>
       intro hm
-      exact powDvdSub_12 hMulLeAdd hu hConstantCoeffEqZero hφ1 hφ (ih (by omega))
+      exact powDvdSub_12 hMulLeAdd hu argumentInProof_407 hφ1 hφ (ih (by omega))
         ((pow_dvd_pow _ (by omega)).trans hψ)
   rcases Nat.lt_or_ge N 3 with h | h
   · exact (pow_dvd_pow _ (by omega)).trans h2

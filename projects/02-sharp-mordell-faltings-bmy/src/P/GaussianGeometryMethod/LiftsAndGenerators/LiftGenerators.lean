@@ -70,7 +70,7 @@ def SubmoduleCondition_15 : Prop := ∀ {A : SubmoduleMaskElimMaskData} {n : ℕ
   S.MatrixConditionZModCondition P (Sum.elim Z Z') (inlInr_4 w w') (inlInr_5 a a') (y ⊞₂ y') (e + e' + t) p
 def SubmoduleSubgroupEquivCondition : Prop := ∀ {A : SubmoduleMaskElimMaskData} {n : ℕ} (L : LiftData A n), L.LamLowDepData → ∀ {𝒜 σ : Type} [Fintype 𝒜] [DecidableEq 𝒜] [Fintype σ] [DecidableEq σ] {𝒜' : Type} [Fintype 𝒜']
   [DecidableEq 𝒜'] (Z : 𝒜 → submoduleInProof_16) (Z' : 𝒜' → submoduleInProof_16) (φ : (𝒜 → ℤ) → 𝒜' → ℤ) (w : σ → 𝒜 → A.idealMvPowerSeries) (w' : σ → 𝒜' → A.idealMvPowerSeries)
-  (a : σ × Fin n → ℝ≥0) (y : A.M.F) (g : subgroupEquiv) (k : ℝ≥0) (D e m : ℝ), 0 < k → A.RangeStepCondition y → A.D y ≤ k * D →
+  (a : σ × Fin n → ℝ≥0) (y : A.M.F) (g : mixedRenamingGroup) (k : ℝ≥0) (D e m : ℝ), 0 < k → A.RangeStepCondition y → A.D y ≤ k * D →
   L.S.SubmoduleFinrankBoundCondition Z w (k • a) y (k * e) (90 * L.π) m → L.S.FamImpl Z L.π → (∀ α, Loc (Z α)) → subalgebraMvPolynomial (submoduleInProof_21 g (eNNRealIdentity φ Z)) Z' L.π →
   TopBotCondition φ w' w → Fintype.card 𝒜' ≤ L.N → ∑ q, (a q : ℝ) ≤ L.U →
   ∃ y', A.FamIsClosedIInterData L.ρ D y' ∧ L.S.SubmoduleFinrankBoundCondition Z' w' a y' (e + L.ε / 2) (100 * L.π) m

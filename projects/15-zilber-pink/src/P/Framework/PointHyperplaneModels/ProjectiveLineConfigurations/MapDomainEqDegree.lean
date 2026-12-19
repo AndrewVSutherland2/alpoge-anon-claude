@@ -28,10 +28,10 @@ theorem xMembership_23 [DecidableEq ι] {t : Matrix ι ι K} (ht : t.det ≠ 0) 
 theorem subBound_3 (t : Matrix κ ι K) (A : M.Sub ι) : rank (M := M) (A.map t) ≤ rank A := by
   linarith [rank_eq_rank_map_add_rank_inf_ker t A, valueNonneg_5 (A ⊓ SubmoduleSystem.Sub.comap t ⊥)]
 
-theorem comapSubmoduleSupLeLe (t : Matrix κ ι K) {A : M.Sub ι} {B Z : M.Sub κ} (h : A.map t ≤ B ⊔ Z) :
+theorem comapSupLeLe (t : Matrix κ ι K) {A : M.Sub ι} {B Z : M.Sub κ} (h : A.map t ≤ B ⊔ Z) :
     rank A ≤ rank (M := M) (A ⊓ Z.comap t) + rank B := by
   have h₂ := rank_eq_rank_map_add_rank_inf_ker t (A ⊓ Z.comap t)
-  rw [SubmoduleSystem.Sub.comapSubmoduleIdentity_2, inf_assoc, inf_eq_right.2 (SubmoduleSystem.Sub.monotoneSetoid t bot_le)] at h₂
+  rw [SubmoduleSystem.Sub.comapIdentity_2, inf_assoc, inf_eq_right.2 (SubmoduleSystem.Sub.monotoneSetoid t bot_le)] at h₂
   linarith [rank_eq_rank_map_add_rank_inf_ker t A, rank_sup_add_rank_inf (A.map t) Z, rank_sup_add_rank_inf B Z, valueNonneg_5 (B ⊓ Z),
     powLePowLeftSuccLeSuccLe (sup_le h le_sup_right : A.map t ⊔ Z ≤ B ⊔ Z)]
 
@@ -55,7 +55,7 @@ theorem rangeBound_14 {a : GradedFamily M} {p : K × K} (hp : p ≠ 0)
   | succ e ih =>
     have hk : a (e + 1) ⊓ comap (monomialRow p (e + 1)) ⊥ =
         (comap (linearMulMatrix p.2 (-p.1) e) (a (e + 1))).map (linearMulMatrix p.2 (-p.1) e) := by
-      rw [submoduleSystemSub_2 hp, inf_comm, ← SubmoduleSystem.Sub.comapSubmoduleIdentity_2, top_inf_eq]
+      rw [submoduleSystemSub_2 hp, inf_comm, ← SubmoduleSystem.Sub.comapIdentity_2, top_inf_eq]
     have h₁ := rank_eq_rank_map_add_rank_inf_ker (monomialRow p (e + 1)) (a (e + 1))
     rw [hk] at h₁
     rw [Finset.sum_range_succ]
@@ -140,8 +140,8 @@ theorem rangeBound_17 (S : M.Sub Unit) (i : ℕ) {p : K × K} (hp : p ≠ 0) (e 
       rw [matrixIdentity_30, matrixIdentity_30,
         matrixIdentity_908 _ (by linarith [natDegree_linear_le (a := (1 : K)) (b := -s)]),
         matrixIdentity_908 _ (by linarith [natDegreeLeMul D i]), mul_comm (matrixMatrix_14 D i)]
-    rw [mapDomainEqDegree, mapDomainEqDegree, ← add_assoc, SubmoduleSystem.Sub.comapEqV, hc, ← SubmoduleSystem.Sub.comapEqV, SubmoduleSystem.Sub.comapSubmoduleIdentity_3,
-      D.comapSubmoduleIdentity_5 hoff,
+    rw [mapDomainEqDegree, mapDomainEqDegree, ← add_assoc, SubmoduleSystem.Sub.comapEqV, hc, ← SubmoduleSystem.Sub.comapEqV, SubmoduleSystem.Sub.comapIdentity_3,
+      D.comapIdentity_5 hoff,
       GradedFamily.famGt_2 S 1 (-s) (k * i + e) fun h => one_ne_zero (congrArg Prod.fst h)]
   refine (rangeBound_14 hq hsatImpl e).trans (Finset.sum_le_sum fun r _ => ?_)
   set n := k * i + (r + 1) with hn
@@ -157,8 +157,8 @@ theorem rangeBound_17 (S : M.Sub Unit) (i : ℕ) {p : K × K} (hp : p ≠ 0) (e 
       rw [Data.sectionCoeffCountAt, Int.ceil_sub_natCast, Int.ceil_natCast]
       omega
     rw [D.stepIdentity_4, hidx, inf_comm]
-    exact le_inf (SaturatedFamily.iSupMonoSubmoduleSystemLe (SaturatedFamily.iffIffConst.2 fun _ => inf_le_left) p)
-      ((SaturatedFamily.iSupMonoSubmoduleSystemLe (SaturatedFamily.iffIffConst.2 fun _ => inf_le_right) p).trans (SaturatedFamily.constEqS S p).le)
+    exact le_inf (SaturatedFamily.fiber_mono (SaturatedFamily.iffIffConst.2 fun _ => inf_le_left) p)
+      ((SaturatedFamily.fiber_mono (SaturatedFamily.iffIffConst.2 fun _ => inf_le_right) p).trans (SaturatedFamily.constEqS S p).le)
   calc _ ≤ rank (b.fiber (s, 1)) := powLePowLeftSuccLeSuccLe hvalImpl
     _ = rank (b.fiber p) := by rw [SaturatedFamily.tendstoNhdsUniqueEq b hq, SaturatedFamily.tendstoNhdsUniqueEq b hp]
     _ ≤ _ := powLePowLeftSuccLeSuccLe hSLeUniv

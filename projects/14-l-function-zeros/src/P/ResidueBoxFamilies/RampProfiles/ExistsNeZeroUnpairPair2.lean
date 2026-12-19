@@ -35,7 +35,7 @@ theorem existsToNNReal {w : PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRe
 end PowLeRpowNatCastTheory
 
 
-theorem existsNeZeroUnpairPair (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSeries.CoefficientNets.ArtinLSeriesCondition) : ∃ naturalInProof_34 : ℕ, ∀ ce : ℕ, naturalInProof_34 ≤ ce → ∃ C : ℝ, 1 ≤ C ∧ ∃ c : ℕ,
+theorem existsNeZeroUnpairPair (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSeries.CoefficientNets.ExistsCoefficientNetWithTransfer) : ∃ naturalInProof_34 : ℕ, ∀ ce : ℕ, naturalInProof_34 ≤ ce → ∃ C : ℝ, 1 ≤ C ∧ ∃ c : ℕ,
     ∀ (Θ B x : ℝ) (w : PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (h η : ℝ) (m r : ℕ) (G : Type) [Fintype G] [DecidableEq G]
       (κ : ℕ) (g : G × Fin κ → ℤ → ℕ) (ε₁ : ℝ) (q q' q₁ : ℕ) [NeZero q] [NeZero q'] [NeZero q₁] (unpairPair : ℕ)
       (D R o ε U δ : ℝ),
@@ -50,7 +50,7 @@ theorem existsNeZeroUnpairPair (hH : NeZeroMeasurableConditionCondition) (hT : A
     ∀ ζ₁ : ∀ α : (G × Fin κ) × Fin (r + 1), NeZeroFamZModCellData w sc q₁ ((matrixInProof_139 r η ⌊Real.log ε₁ / η⌋ α.2).of_applyInProof h η),
       (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ₁ α)) →
       Le zMod_2 (famBox_10 r S.st.y q' (Real.toNNReal (2 / 5 * h)) unpairPair)
-        (FamilyOperations.add (FamImpl.filterLocal (1 / 2)) (FamImpl.smul (1 / 2) (FamImpl.productSubmodules fun α => (ζ₁ α).toFamImpl)))
+        (FamilyOperations.add (FamImpl.filterLocal (1 / 2)) (FamImpl.smul (1 / 2) (FamImpl.pi fun α => (ζ₁ α).toFamImpl)))
         ((C * r ^ 3 * Real.sqrt ε₁ + C * r ^ 2 * o + ResidueFamilyEstimates.oneInProof sc 9) *
           Real.sqrt (Fintype.card ((G × Fin κ) × Fin (r + 1)))) := by
   obtain ⟨c₀, hTS⟩ := hT
@@ -106,16 +106,16 @@ theorem existsNeZeroUnpairPair (hH : NeZeroMeasurableConditionCondition) (hT : A
   have hLogBound_38 : Real.log N ≤ max Θ TorsionValuationSubringCondition := by
     have inlInr : (0 : ℝ) < N := by exact_mod_cast hN1
     exact (Real.log_le_log inlInr (hPowEqLeCeil_3.trans realInProof_54)).trans (logInProof_150.trans (le_max_left _ _))
-  set kl : ℕ := ⌈Real.log ε₁⁻¹ / η⌉₊ with existsDenCast
-  set hMap : ℕ := ⌈Real.log 2 / η⌉₊ with hLogIdentity_7
+  set kl : ℕ := ⌈Real.log ε₁⁻¹ / η⌉₊ with argumentInProof_398
+  set argumentInProof_413 : ℕ := ⌈Real.log 2 / η⌉₊ with hLogIdentity_7
   have hToNNRealEqCoeToNNReal_9 : ((Real.toNNReal (2 / 5 * h) : ℝ≥0) : ℝ) = 2 / 5 * h := Real.coe_toNNReal _ (by positivity)
   obtain ⟨𝓔, -, hinj, heightLeFinrank, hallImpl⟩ := hQInProof_3 w sc grImpl invLeInv hStepIdentity_2 liftInProof_38 hPowEqPowLePowRight hS.fderivEqElim hByIdentity ε₁ (max Θ TorsionValuationSubringCondition) r κ hε0 hSubMemPow
     (by rw [hEqInProof_45]; linarith) hκ hr1 (hrm.trans (by exact_mod_cast hmn)) realInProof_61 hLe_51 hCarrierIdentity_2 (hSt.oneLeMulOfOneLeOfOneLe.trans (le_max_left _ _)) hmarkedImpl realInProof_72 hPowBound_3
-    (Real.toNNReal (2 / 5 * h)) kl kl hMap le_rfl (by rw [hToNatIdentity]) (by rw [hToNNRealEqCoeToNNReal_9, hEqInProof_45, hHIdentity]) (by rw [hEqInProof_45])
+    (Real.toNNReal (2 / 5 * h)) kl kl argumentInProof_413 le_rfl (by rw [hToNatIdentity]) (by rw [hToNNRealEqCoeToNNReal_9, hEqInProof_45, hHIdentity]) (by rw [hEqInProof_45])
     (by rw [hEqInProof_45]) N hN2 hLogBound_38
   obtain ⟨-, -, -, hupImpl⟩ := hallImpl R₀ (by rw [hToNNRealEqCoeToNNReal_9]; exact hOneBound_53) (by rw [hToNNRealEqCoeToNNReal_9]; exact hAddEqBy_16)
   have hF : (fun α : (G × Fin κ) × Fin (r + 1) => (matrixInProof_139 r η ⌊Real.log ε₁ / η⌋ α.2).of_applyInProof h η) =
-      fun α => CoefficientNets.icoIndicator_3 grImpl kl kl hMap (α.1.2, α.2) :=
+      fun α => CoefficientNets.icoIndicator_3 grImpl kl kl argumentInProof_413 (α.1.2, α.2) :=
     funext fun α => PowLeRpowNatCastTheory.logIdentity_71 grImpl h η ε₁ r κ hr1 hEqInProof_45 hε0 hSubMemPow hHIdentity α.1.2 α.2
   obtain ⟨ζ, hcellInProof, hClosureIdentity⟩ := PowLeRpowNatCastTheory.existsToNNReal hF ζ₁ hζ₁
   have hsq1 : (1 : ℝ) ≤ √(Fintype.card ((G × Fin κ) × Fin (r + 1)) : ℝ) := by
@@ -134,7 +134,7 @@ theorem existsNeZeroUnpairPair (hH : NeZeroMeasurableConditionCondition) (hT : A
       unpairPair_7 hD0 hD1 hR1 ⟨⟨Classical.arbitrary G, ⟨0, by omega⟩⟩⟩ hONonneg_2 hPrimrecSuccIdentity hValueNonneg hU S v
   have hle : ∀ v : ProjectiveLineCones.SpecAlgebraicClosureCarrier, Le (CoefficientNets.zMod_51 (G := G) 𝓔 N)
       (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : (G × Fin κ) × Fin (r + 1) => q') v 0 (famBox_5 r S.st.y))
-      (FamImpl.productSubmodules fun _ : G => FamilyOperations.distDistBound ((0 : ℕ) : ℝ≥0) id (Filter.famInProof (w := w) r v (Filter.matrixInProof_47 𝓔 N)))
+      (FamImpl.pi fun _ : G => FamilyOperations.distDistBound ((0 : ℕ) : ℝ≥0) id (Filter.famInProof (w := w) r v (Filter.matrixInProof_47 𝓔 N)))
       (ResidueFamilyEstimates.oneInProof sc 5 * √(Fintype.card ((G × Fin κ) × Fin (r + 1)) : ℝ)) := fun v =>
     FamilyOperations.actInProof (by
       have hl := CoefficientNets.RangeFactorizationToNatEqMaxTheory.zMod_124 hByIdentity v 𝓔 N _ Θ hinj heightLeFinrank hPowBound_4 realInProof_54 logInProof_150 hSt.ge 0

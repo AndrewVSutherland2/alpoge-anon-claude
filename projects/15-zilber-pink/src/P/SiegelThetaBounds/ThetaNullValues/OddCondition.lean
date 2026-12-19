@@ -9,7 +9,7 @@ open SiegelModularVarieties.GaloisOrbitLemmas (LtImpl aevalIdentity_2 matrixInPr
 variable {g r M m n : ℕ}
 
 theorem arithmeticActionIdentity_149 (hA : SubgroupCoreConditionCondition_2) (lw : Lw g M) {c₀ : toLexInProof g M} {γ : submoduleAddSubmonoid (g + r)} (hγ : mvPolynomialInProof_2 M γ) {l : ℕ} (hl : 0 < l)
-    {T T' : Pt (g + r)} (h : T ∈ detEqUniv g r) (h0 : OptimalSubvarieties.co M T (none, c₀) ≠ 0) (h' : T' ∈ detEqUniv g r)
+    {T T' : Pt (g + r)} (h : T ∈ upperLeftSiegelDomain g r) (h0 : OptimalSubvarieties.co M T (none, c₀) ≠ 0) (h' : T' ∈ upperLeftSiegelDomain g r)
     (h0Impl : OptimalSubvarieties.co M T' (none, c₀) ≠ 0) (e : ∀ a, submoduleInProof_39 l a → mulNotMemNonunits l c₀ T a = mulNotMemNonunits l c₀ T' a) (b : LtImpl (g + r)) (hb : submoduleInProof_39 l b) :
     mulNotMemNonunits l c₀ (arithmeticActionImpl γ.1 T) b = mulNotMemNonunits l c₀ (arithmeticActionImpl γ.1 T') b := by
   obtain ⟨-, -, k, hk⟩ := hA g r M lw c₀ γ hγ.1 fun a b => dvd_trans (by norm_num) (hγ.2 a b)
@@ -78,9 +78,9 @@ theorem oddCondition (withReducibleInProof_5 : SequenceOfBlowupsCondition.Submod
   obtain ⟨MatrixCenDecData, 𝒮, Γ, ρ, hC, s, hs, s1, rfl, rfl, s4Impl⟩ :=
     modInProof_9 𝕃 I c₀ t T₁ T₂ S X Z T ξ ev N hD isIntegralInProof_181 ((finrankEqSubmodule (by omega)).trans hZImpl)
   replace hC := sizeExpLeExp hC (finrankEqSubmodule (Nat.le_add_right c1 1))
-  obtain ⟨s₀, y, k, β, mapsToIdentity, R, hP, hG⟩ := intCard_5 (Fin m) (mvPolynomialInProof_26 MatrixCenDecData) 𝒮 Γ ρ
+  obtain ⟨s₀, y, k, β, argumentInProof_484, R, hP, hG⟩ := intCard_5 (Fin m) (mvPolynomialInProof_26 MatrixCenDecData) 𝒮 Γ ρ
     ⟨MvPolynomial.rename (finSuccEquiv n) MatrixCenDecData, by simp [mvPolynomialInProof_26]⟩ hC.comapIffValuation
-  have hL := conjInProof_10 g r M m n lw 𝕃 I c₀ C' t S X Z T ξ ev N c1 _ MatrixCenDecData 𝒮 Γ ρ s₀ y k β mapsToIdentity R hD hC hP
+  have hL := conjInProof_10 g r M m n lw 𝕃 I c₀ C' t S X Z T ξ ev N c1 _ MatrixCenDecData 𝒮 Γ ρ s₀ y k β argumentInProof_484 R hD hC hP
   have hκ : ∀ i, ∃ κ, (∃ q, 0 < q ∧ TendstoComapCondition (fun u => (β i u).2 I.z) q) → endInProof ρ (fun u => (β i u).1) κ (R i) t := fun i => by
     by_cases h : ∃ q, 0 < q ∧ TendstoComapCondition (fun u => (β i u).2 I.z) q
     · exact ((hL i).2 h).imp fun _ h _ => h
@@ -149,7 +149,7 @@ theorem oddCondition (withReducibleInProof_5 : SequenceOfBlowupsCondition.Submod
     rw [map_one] at this
     exact absurd h (not_lt.2 this))
   have colIdentityReplace := fun i (γ : Γ) n₁ 𝓗 (h : SubgroupConditionCondition.valuation ((β i u₀).2 I.z) < 1) =>
-    modInProof_8 g r M m n lw 𝕃 I c₀ C' t S X Z T ξ ev N c1 _ MatrixCenDecData 𝒮 Γ ρ s₀ y k β mapsToIdentity R i γ (κ i) u₀ SubgroupConditionCondition l n₁ 𝓗 hD hC hP hOrdNonneg h
+    modInProof_8 g r M m n lw 𝕃 I c₀ C' t S X Z T ξ ev N c1 _ MatrixCenDecData 𝒮 Γ ρ s₀ y k β argumentInProof_484 R i γ (κ i) u₀ SubgroupConditionCondition l n₁ 𝓗 hD hC hP hOrdNonneg h
       (colIdentity i h) lp LowGenExceptionalUncurryData
   have hDown_2 := fun i γ => colIdentityReplace i γ 1
   simp only [pow_one] at hDown_2
@@ -158,7 +158,7 @@ theorem oddCondition (withReducibleInProof_5 : SequenceOfBlowupsCondition.Submod
   have hIsLeft : ∀ i a b, AtTopCondition l t.isLeft a b → 𝓗 i b → 𝓗 i a := fun i a b h ⟨h1, γ', h2, h3⟩ => ⟨h1, γ', mulLeftMulOne h h2, h3⟩
   choose 𝓑 memUnivPi using fun i => SiegelModularVarieties.GaloisOrbitLemmas.subIdentity_9 fun ι : G.K l T ξ →ₐ[submoduleMatrix_5 T] 𝕃 => ∃ s' : 𝕃 ≃ₐ[submoduleMatrix_5 T] 𝕃,
     (∀ a : G.K l T ξ, s' a ∈ SubgroupConditionCondition.comap G.j ↔ ι a ∈ SubgroupConditionCondition.comap G.j) ∧ (SubgroupConditionCondition.comap G.j).valuation (s' (ξ I.z)) < 1 ∧
-      SubmoduleSystem l (𝓗 i) (ξ I.ζ) (ξ I.z) (G.U l) (G.U' l) (SiegelModularVarieties.GaloisOrbitLemmas.natDegreeNeEval_2 (SubgroupConditionCondition.comap G.j) s') t
+      ThetaSymplecticWitness l (𝓗 i) (ξ I.ζ) (ξ I.z) (G.U l) (G.U' l) (SiegelModularVarieties.GaloisOrbitLemmas.natDegreeNeEval_2 (SubgroupConditionCondition.comap G.j) s') t
   have sat : ∀ i, IsSaturatedImpl (SubgroupConditionCondition.comap G.j) (𝓑 i) := fun i ι h ι' h2 => by
     obtain ⟨s', a1, a2⟩ := (memUnivPi i ι).1 h
     exact (memUnivPi i ι').2 ⟨s', fun a => (a1 a).trans (h2 a), a2⟩
@@ -175,7 +175,7 @@ theorem oddCondition (withReducibleInProof_5 : SequenceOfBlowupsCondition.Submod
   have logLeFinrank : ∀ i, (𝓑 i).card * K ≤ c3Impl * Module.finrank (submoduleMatrix_5 T) (G.K l T ξ) := fun i => by
     have hSubIdentity_12 : ∀ i' γ, finrankBound (G.K l T ξ) (σ i' γ) ∈ (𝓑 i : Set _) → 𝓗 i (avImpl ρ (κ i') (R i') γ t) := fun i' γ h => by
       obtain ⟨s', a1, a2, a3⟩ := (memUnivPi i _).1 h
-      have b := comapIffSubmoduleSystem hA lw I (down (matrixInProof_152 i' γ)) a1
+      have b := thetaSymplecticWitness_iff_of_comap hA lw I (down (matrixInProof_152 i' γ)) a1
       exact (hDown_2 i' γ _ (b.1.1 a2) (hIsLeft i)).1 ((b.2 _ _).1 a3)
     have u := rangeBound_58 (K := K) (c' := c3Impl) withReducibleInProof_5 matrixIdentity_5 hA hCoeffInProof_8 downInProof lw hC lp.pos hq (fun i γ => down (matrixInProof_152 i γ)) (𝓑 i) fun i' => by
       by_cases h : ∃ a, finrankBound (G.K l T ξ) (σ i' a) ∈ (𝓑 i : Set _)
@@ -219,8 +219,8 @@ theorem oddCondition (withReducibleInProof_5 : SequenceOfBlowupsCondition.Submod
     obtain ⟨ι, h1, h2⟩ := (modInProof_7 n 𝕃 T hb (G.K (l ^ n₀) T ξ) _ I₁ pMemIdeal hI₁).1 (finrankBound _ s')
     obtain ⟨s₁, h3, rfl⟩ := (hI₁ _).1 h1
     obtain ⟨i, γ, v⟩ := fixedFieldMemIcc s₁ h3
-    have b := comapIffSubmoduleSystem hA lw I v h2
-    have b' := comapIffSubmoduleSystem (σ' := s') hA lw I (down v) fun a => h2 ⟨a, sub a.2⟩
+    have b := thetaSymplecticWitness_iff_of_comap hA lw I v h2
+    have b' := thetaSymplecticWitness_iff_of_comap (σ' := s') hA lw I (down v) fun a => h2 ⟨a, sub a.2⟩
     have ac := b.1.1 h
     refine ⟨fun tendstoGtCoeff => ?_, fun p => Finset.mem_biUnion.2 ⟨i, Finset.mem_univ _, (memUnivPi i _).2 ⟨s', fun _ => Iff.rfl, h,
       (b'.2 _ _).2 ((hDown_2 i γ _ ac (hIsLeft i)).2 ⟨ac, γ, isCoprimeOneLeftMulLeft, (colIdentityReplace i γ n₀ _ ac submoduleInProof_340).1 ((b.2 _ _).1 p)⟩)⟩⟩⟩

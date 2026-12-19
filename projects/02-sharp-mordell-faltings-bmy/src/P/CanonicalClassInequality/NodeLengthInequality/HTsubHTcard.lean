@@ -44,7 +44,7 @@ theorem hTsubHTcard : PointsSpanCondition := by
     rw [hxx']
   · intro ψ hψ
     have hreg : ∀ (q : X.R 2 0) β, (y β).oneLeFinrank 0 (q.1 * M.gen X β ^ 2) := fun q β =>
-      PointsImpl.genInProof_13 hK hB X b hM.pre q.2 (hy β)
+      DualSpannedByPlaceEvals.genInProof_13 hK hB X b hM.pre q.2 (hy β)
     let e := B.equivFin
     let ev : X.R 2 0 →ₗ[Ω] Fin B.card → Ω :=
       { toFun := fun q k => (y (e.symm k).1).val (q.1 * M.gen X (e.symm k).1 ^ 2)
@@ -56,13 +56,13 @@ theorem hTsubHTcard : PointsSpanCondition := by
           funext k
           simp only [Submodule.coe_smul, smul_mul_assoc, RingHom.id_apply, Pi.smul_apply, smul_eq_mul]
           exact (y _).algebraMapIdentity_12 hC a (hreg q _) }
-    have hbound : ∀ q, b.1 (ψ q) ≤ PointsImpl.univSup b.1 (ev q) := by
+    have hbound : ∀ q, b.1 (ψ q) ≤ DualSpannedByPlaceEvals.univSup b.1 (ev q) := by
       intro q
-      refine (hψ q).trans ((PointsImpl.univBound hK hB hg X b hM T hT hcard y hspImpl q.2).trans ?_)
+      refine (hψ q).trans ((DualSpannedByPlaceEvals.univBound hK hB hg X b hM T hT hcard y hspImpl q.2).trans ?_)
       refine Finset.sup_le fun β hβ => ?_
       have := Finset.le_sup (f := fun k => b.1 (ev q k)) (Finset.mem_univ (e ⟨β, hβ⟩))
-      simpa [ev, e, PointsImpl.univSup] using this
-    obtain ⟨c, hc1, hc2Impl⟩ := PointsImpl.castSuccEqLast b.1 (hK.spanRange_3.norm Ω _ _ b.1) ev ψ hbound
+      simpa [ev, e, DualSpannedByPlaceEvals.univSup] using this
+    obtain ⟨c, hc1, hc2Impl⟩ := DualSpannedByPlaceEvals.castSuccEqLast b.1 (hK.spanRange_3.norm Ω _ _ b.1) ev ψ hbound
     refine ⟨fun x => if h : M.sp x ∈ B then c (e ⟨M.sp x, h⟩) else 0, fun x => ?_, fun q => ?_⟩
     · dsimp only
       split_ifs

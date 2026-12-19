@@ -67,7 +67,7 @@ end SubmoduleConditionCondition_22
 
 open SubmoduleConditionCondition_22 in
 theorem closedMatrixZMod : ArithmeticCondition_245 := by
-  intro evalEqPow prodEqZero existsCastSubmatrix nb L Ω K _ _ _ _ _ t x hL mvPowerSeriesPderiv A A' hD r κ ν P G D IsOpenIsConnectedCondition MatrixPderivGtNotAndCases hS
+  intro evalEqPow prodEqZero argumentInProof_466 nb L Ω K _ _ _ _ _ t x hL mvPowerSeriesPderiv A A' hD r κ ν P G D IsOpenIsConnectedCondition MatrixPderivGtNotAndCases hS
   have := mvPowerSeriesPderiv.closed
   intro w hw m hm s hs H
   by_cases hρ : matrixZMod κ w = 0
@@ -83,7 +83,7 @@ theorem closedMatrixZMod : ArithmeticCondition_245 := by
       have hH : ValuationConditionConjCondition b.1 V := fun a _ => hfull a
       obtain ⟨c, u, hc, hu, hwl, h1, -, h3⟩ := H V (overInProof_7 hH)
       obtain ⟨u', θ, x', hu', hθ, hx', -, p, -, ⟨c', p₀, -, rfl⟩, w', hspanImpl⟩ := hS.shape b V hH
-      obtain ⟨-, hgen, -⟩ := existsCastSubmatrix K V
+      obtain ⟨-, hgen, -⟩ := argumentInProof_466 K V
       have hu0 := (hgen D u hu).1
       have hCoeffEqHu := (hgen D u' hu').1
       have hValuePos_26 := (hgen IsOpenIsConnectedCondition θ hθ).1
@@ -132,7 +132,7 @@ theorem closedMatrixZMod : ArithmeticCondition_245 := by
     obtain ⟨Ψ, hΨ⟩ := hS.log
     refine nb L Ω K t x hL mvPowerSeriesPderiv A A' hD Ψ (matrixZMod κ w) m s hρ hm hs fun V hV => ?_
     obtain ⟨c, u, hc, hu, hwl, h1, h2, h3⟩ := H V hV
-    have hu0 := ((existsCastSubmatrix K V).2.1 D u hu).1
+    have hu0 := ((argumentInProof_466 K V).2.1 D u hu).1
     refine ⟨c, hc, ?_, h1, h2, h3⟩
     have submoduleSpanInProof_52 : ∀ z ∈ weierstrassPIdentity G V, matrixZMod κ z ∈ Submodule.span V ((fun f => u • matrixIdentity_10 A A' f) '' (Ψ : Set K)) := by
       intro z hz

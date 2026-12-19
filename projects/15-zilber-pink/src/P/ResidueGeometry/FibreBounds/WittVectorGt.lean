@@ -11,8 +11,8 @@ namespace Arithmetic.AllDegreesForm.ModFibreTransportBotData.InnerProductAndFibr
 section Omega
 variable {p m : ℕ} [Fact p.Prime] {Ω : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} {κ : ℝ} (X : SubfieldActSubgroupZModModulesData m Ω κ)
 
-private theorem torEqY_4 {n : MatrixZModCondition Ω} {y : Ω.F} (h : n.DifferentiableOnIccCondition y) (D : ℕ) (t : (PrimeFieldClosure p)ˣ) : subgroupSub (n.tor p D t) • y = y :=
-  subgroupSubEqX fun a => MatrixZModCondition.stabInProof (h a) _
+private theorem torEqY_4 {n : OppositeFiltrationPair Ω} {y : Ω.F} (h : n.PairingsCancelOnSteps y) (D : ℕ) (t : (PrimeFieldClosure p)ˣ) : subgroupSub (n.tor p D t) • y = y :=
+  subgroupSubEqX fun a => OppositeFiltrationPair.stabInProof (h a) _
 
 theorem isHomogeneousIdentity_4 {M : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} {φ : Ω.toSubmoduleSystem.Hom M.toSubmoduleSystem} (h : FiniteMassSubmoduleSystem.SubAppCondition φ) (D : ℕ) (x : WittVectorSubfieldCarrier p) (y : Ω.F) :
     isHomogeneousInProof h (subgroupSub (ofFnTorUnits X.finsuppEqAdd D x) • y) = subgroupSub (ofFnTorUnits (fun z => (X.finsuppEqAdd z).map h) D x) • isHomogeneousInProof h y := by
@@ -67,7 +67,7 @@ theorem zModEqAevalIdentity (D : ℕ) (τ : PrimeFieldClosure p) :
 
 theorem subfieldEqTor (D : ℕ) (t : (PrimeFieldClosure p)ˣ) :
     X.finrankEqSubmodule D [(basisVec 1, (t : PrimeFieldClosure p))] = subgroupSub ((X.nlImpl 0).tor p D t)⁻¹ • X.ζ (aevalIdentity_2 (basisVec 0 + basisVec 1)) := by
-  have hk : (X.nlImpl 0).DifferentiableOnIccCondition (X.nlImpl 0).up := (X.powBoundInProof_86 _ _).1
+  have hk : (X.nlImpl 0).PairingsCancelOnSteps (X.nlImpl 0).up := (X.powBoundInProof_86 _ _).1
   rw [SubfieldActSubgroupZModModulesData.finrankEqSubmodule, SubfieldActSubgroupZModModulesData.subInProof_6]
   simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, mul_one]
   rw [SubfieldActSubgroupZModModulesData.gam, dite_eq_right t.ne_zero]
@@ -138,7 +138,7 @@ private theorem subfieldEqPolynomial {a b : ℕ} (h : a ≠ b) : ValNegFgSpanSin
 
 theorem subfieldEqAevalIdentity : ValNegFgSpanSingletonTheory.wfDvdMonoidComap X 0 1 ((0 : PrimeFieldClosure p) : OnePoint (PrimeFieldClosure p)) =
     X.ζ (aevalIdentity_2 (basisVec 0)) ⊞₂ X.ζ (aevalIdentity_2 ((p : ZMod (p ^ (m + 1))) • basisVec 1)) := by
-  have e := (ValNegFgSpanSingletonTheory.matrixInProof_152 X 0 1).topInProof.equivEqZero (ValNegFgSpanSingletonTheory.matrixInProof_415 X zero_ne_one _)
+  have e := (ValNegFgSpanSingletonTheory.matrixInProof_152 X 0 1).isOpposite.equivEqZero (ValNegFgSpanSingletonTheory.matrixInProof_415 X zero_ne_one _)
     (ValNegFgSpanSingletonTheory.matrixPolynomial_2 X zero_ne_one 0) ((ValNegFgSpanSingletonTheory.matrixIdentity_215 X zero_ne_one _).symm.trans (subfieldEqPolynomial X zero_ne_one))
   rw [e, distIdentity_55 X zero_ne_one, zero_smul, add_zero]
 
@@ -180,18 +180,18 @@ theorem aevalIdentityIdentity_35 : ValNegFgSpanSingletonTheory.wfDvdMonoidComap 
   have keep := ValNegFgSpanSingletonTheory.matrixPolynomial_2 X one_ne_zero 0
   have equivPerm := subfieldEqPolynomial X one_ne_zero
   rw [hvImpl] at keep equivPerm
-  have e := (ValNegFgSpanSingletonTheory.matrixInProof_152 X 0 1).topInProof.equivEqZero (ValNegFgSpanSingletonTheory.matrixInProof_415 X zero_ne_one _) keep
+  have e := (ValNegFgSpanSingletonTheory.matrixInProof_152 X 0 1).isOpposite.equivEqZero (ValNegFgSpanSingletonTheory.matrixInProof_415 X zero_ne_one _) keep
     ((ValNegFgSpanSingletonTheory.matrixIdentity_215 X zero_ne_one _).symm.trans ((subfieldIdentity_23 X).trans equivPerm))
   rw [e, distIdentity_55 X one_ne_zero, zero_smul, add_zero]
 
-private theorem torEqY_3 {n : MatrixZModCondition Ω} {y : Ω.F} (h : n.DifferentiableOnIccCondition y) (D : ℕ) (t : (PrimeFieldClosure p)ˣ) :
+private theorem torEqY_3 {n : OppositeFiltrationPair Ω} {y : Ω.F} (h : n.PairingsCancelOnSteps y) (D : ℕ) (t : (PrimeFieldClosure p)ˣ) :
     subgroupSub (n.tor p D t)⁻¹ • y = y := by
   rw [map_inv, inv_smul_eq_iff, torEqY_4 h]
 
 theorem wittVectorGt_4 (hp : p ≠ 2) (hX : SubmoduleSubfieldSubfieldCondition_2 X) (t : (PrimeFieldClosure p)ˣ) :
     AtTopCondition_2 p (fun D => subgroupSub (ofFnTorUnits X.finsuppEqAdd D (WittVector.teichmuller p (subfieldInProof_7 (D + m) (t : PrimeFieldClosure p)))) •
         X.ζ (aevalIdentity_2 (basisVec 0)) ⊞₂ X.ζ (aevalIdentity_2 ((p : ZMod (p ^ (m + 1))) • basisVec 1))) (ValNegFgSpanSingletonTheory.wfDvdMonoidComap X 0 1 (t : PrimeFieldClosure p)) := by
-  have hKLePow : (X.nlImpl 0).DifferentiableOnIccCondition (X.ζ (aevalIdentity_2 ((p : ZMod (p ^ (m + 1))) • basisVec 1))) := by
+  have hKLePow : (X.nlImpl 0).PairingsCancelOnSteps (X.ζ (aevalIdentity_2 ((p : ZMod (p ^ (m + 1))) • basisVec 1))) := by
     rw [← X.mvPolynomialIdentity_33]
     exact X.mvPolynomialInProof_196 0 (.inl (Submodule.fg_span_singleton _))
       ((Submodule.span_singleton_le_iff_mem _ _).2 (subgroupZModIff.2 (by simp)))
@@ -199,19 +199,19 @@ theorem wittVectorGt_4 (hp : p ≠ 2) (hX : SubmoduleSubfieldSubfieldCondition_2
     (-((2⁻¹ : ZMod (p ^ (m + 1))) • basisVec 1), -(t : PrimeFieldClosure p))] [((basisVec 1 : VectorModPow p m), (t : PrimeFieldClosure p))] (by simp) (by simp)
     (zModRealZMODCondition hp t)
   refine ⟨c + 3, hc.mono fun D hD => ?_⟩
-  have isOpenMemTarget := subfieldTor (ValNegFgSpanSingletonTheory.valueEqZero_306 X 0) (ValNegFgSpanSingletonTheory.polynomialIdentity_27 X zero_ne_one) D (adjoinRoot D t)
+  have argumentInProof_479 := subfieldTor (ValNegFgSpanSingletonTheory.valueEqZero_306 X 0) (ValNegFgSpanSingletonTheory.polynomialIdentity_27 X zero_ne_one) D (adjoinRoot D t)
   have e : ((adjoinRoot D t : (PrimeFieldClosure p)ˣ) : PrimeFieldClosure p) = subfieldInProof_7 D t := rfl
   have hR : subgroupSub ((X.nlImpl 0).tor p D (adjoinRoot D t))⁻¹ • ValNegFgSpanSingletonTheory.polynomialInProof_2 X 0 1 1 =
       X.finrankEqSubmodule D [((basisVec 1 : VectorModPow p m), ((adjoinRoot D t : (PrimeFieldClosure p)ˣ) : PrimeFieldClosure p))] ⊞₂ X.ζ (aevalIdentity_2 ((p : ZMod (p ^ (m + 1))) • basisVec 1)) := by
     rw [distIdentity_55 X zero_ne_one, one_smul, subgroupInProof_17.boxIdentity, torEqY_3 hKLePow, subfieldEqTor]
-  rw [e, powEqT, hR] at isOpenMemTarget
+  rw [e, powEqT, hR] at argumentInProof_479
   have hw : X.finrankEqSubmodule D (submoduleSubfieldSubfield D [((2⁻¹ : ZMod (p ^ (m + 1))) • (basisVec 1 : VectorModPow p m), (t : PrimeFieldClosure p)),
       (-((2⁻¹ : ZMod (p ^ (m + 1))) • basisVec 1), -(t : PrimeFieldClosure p))]) =
       subgroupSub (ofFnTorUnits X.finsuppEqAdd D (WittVector.teichmuller p (subfieldInProof_7 (D + m) (t : PrimeFieldClosure p)))) • X.ζ (aevalIdentity_2 (basisVec 0)) := by
     rw [wittVectorIdentity_114, ← zModEqAevalIdentity]
     simp [submoduleSubfieldSubfield, subfieldInProof_7]
   rw [hw] at hD
-  have key := (hD.box (CondSuccCondition.reflImpl (X.ζ (aevalIdentity_2 ((p : ZMod (p ^ (m + 1))) • basisVec 1))) le_rfl)).trans isOpenMemTarget.symm
+  have key := (hD.box (ShiftClose.reflImpl (X.ζ (aevalIdentity_2 ((p : ZMod (p ^ (m + 1))) • basisVec 1))) le_rfl)).trans argumentInProof_479.symm
   refine key.mono (le_of_eq ?_)
   simp only [add_zero, add_div]
 

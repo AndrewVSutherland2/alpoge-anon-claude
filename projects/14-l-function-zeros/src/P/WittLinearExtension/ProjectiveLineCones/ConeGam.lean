@@ -1,8 +1,8 @@
 module
-public import P.WittLinearExtension.ProjectiveLineCones.Bound
+public import P.WittLinearExtension.ProjectiveLineCones.AffineProfileNsmul
 public import P.WittLinearExtension.ProjectiveLineCones.GamSubmoduleZMod
 
-public import P.WittLinearExtension.ProjectiveLineCones.Bound
+public import P.WittLinearExtension.ProjectiveLineCones.AffineProfileNsmul
 public import P.WittLinearExtension.ProjectiveLineCones.GamSubmoduleZMod
 public import P.WittLinearExtension.ProjectiveLineCones.SpanRangeGam2
 public import P.WittLinearExtension.TeichmullerFibres.AddIdentity
@@ -33,7 +33,7 @@ variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} [W.IsDense] {D
 
 
 theorem rangeImageSubring {a : FinSignTypeAttributeData r} (ha : MeasurableConditionCondition 1 a) (ι : ℕ ↪ ℕ) (w : SpecAlgebraicClosureCarrier) :
-    (FamElimInrDepNilData.cardLeMul (coordIndices (p ^ (0 + 1)) ι (r + 1))).subringInProof_3 (coneRev S 1 a (submoduleZMod_53 ι r) w) := by
+    (RenamedBlock.ofFinset (coordIndices (p ^ (0 + 1)) ι (r + 1))).subringInProof_3 (coneRev S 1 a (submoduleZMod_53 ι r) w) := by
   have hfix := submoduleMatrix_22 S ha (IsOpenIsDenseTheory.subgroupZModFinrankIdentity (p := p) (ι := ι) (r := r)) w
   have hDepPos_3 : DependsOn (submoduleZMod_53 (p := p) ι r) ((coordIndices (p ^ (0 + 1)) ι (r + 1) : Finset MixedAlphabetIndex) : Set MixedAlphabetIndex) := by
     intro x y h
@@ -43,7 +43,7 @@ theorem rangeImageSubring {a : FinSignTypeAttributeData r} (ha : MeasurableCondi
   exact LevelLift.subringIff.2 (hfix.renamingZIdentity hDepPos_3)
 
 theorem zMod_8 {a b : FinSignTypeAttributeData r} (ha : MeasurableConditionCondition 1 a) (hb : MeasurableConditionCondition 1 b) (ι : ℕ ↪ ℕ) (w : SpecAlgebraicClosureCarrier) {y : W.M.F}
-    (hy : (FamElimInrDepNilData.cardLeMul (coordIndices (p ^ (0 + 1)) ι (r + 1))).subalgebraMvPolynomial W y) :
+    (hy : (RenamedBlock.ofFinset (coordIndices (p ^ (0 + 1)) ι (r + 1))).InvSmulStepsMemDisjointStepClosure W y) :
     coneRev S 1 (a + b) (submoduleZMod_53 ι r) w ⊞₂ y = coneRev S 1 a (submoduleZMod_53 ι r) w ⊞₂ (coneRev S 1 b (submoduleZMod_53 ι r) w ⊞₂ y) := by
   have hZImpl : IsUniformLocal (submoduleZMod_53 (p := p) ι r) := IsOpenIsDenseTheory.subgroupZModFinrankIdentity (p := p) (ι := ι) (r := r)
   have hsmImpl : ∀ (c : ℝ≥0) (t : FinSignTypeAttributeData r), MeasurableConditionCondition 1 t → MeasurableConditionCondition 1 (c • t) := by
@@ -73,45 +73,45 @@ theorem zMod_8 {a b : FinSignTypeAttributeData r} (ha : MeasurableConditionCondi
           exact add_le_add (h3 m μ) (h3Impl m μ)
         · simp only [Pi.add_apply, h4 m hm, h4Impl m hm, add_zero]
       exact ⟨t + t', httImpl, (addIdentity_40 S ht ht' hZImpl w).symm⟩
-  have hN : ∀ x ∈ K, IsPolarToInvariants x ∧ (FamElimInrDepNilData.cardLeMul (coordIndices (p ^ (0 + 1)) ι (r + 1))).subringInProof_3 x := by
+  have hN : ∀ x ∈ K, IsPolarToInvariants x ∧ (RenamedBlock.ofFinset (coordIndices (p ^ (0 + 1)) ι (r + 1))).subringInProof_3 x := by
     rintro x ⟨t, ht, rfl⟩
     exact ⟨matrixCondition_10 S ht hZImpl w, rangeImageSubring S ht ι w⟩
-  have h0 : (FamElimInrDepNilData.cardLeMul (coordIndices (p ^ (0 + 1)) ι (r + 1))).subalgebraMvPolynomial W (0 : W.M.F) := (FamElimInrDepNilData.isClosedInProof_4 _).1.zero
+  have h0 : (RenamedBlock.ofFinset (coordIndices (p ^ (0 + 1)) ι (r + 1))).InvSmulStepsMemDisjointStepClosure W (0 : W.M.F) := (RenamedBlock.isClosedInProof_4 _).1.zero
   have h := (distIdentity_23 hK hN ⟨a, ha, rfl⟩ ⟨b, hb, rfl⟩ h0 hy).2.2
   rw [boxEqTop, xIdentity] at h
   rw [addIdentity_40 S ha hb hZImpl w, h]
 
 theorem coneIdentity_51 (f f' g g' : ℝ → ℝ≥0) :
-    artinLSeries_15 r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (f + f')) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (g + g')) =
-      artinLSeries_15 r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 f) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 g) + artinLSeries_15 r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 f') (ZeroFreeHalfPlane.Cone.coneInProof_2 1 g') := by
+    affineProfileNsmul r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (f + f')) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (g + g')) =
+      affineProfileNsmul r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 f) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 g) + affineProfileNsmul r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 f') (ZeroFreeHalfPlane.Cone.coneInProof_2 1 g') := by
   funext i j μ
-  simp only [artinLSeries_15, ZeroFreeHalfPlane.Cone.coneInProof_2, Pi.add_apply]
+  simp only [affineProfileNsmul, ZeroFreeHalfPlane.Cone.coneInProof_2, Pi.add_apply]
   split_ifs <;> simp [smul_add, Pi.add_apply] <;> ring
 
 theorem coneInProof_26 {f g : ℝ → ℝ≥0} (hf : Measurable f) (hg : Measurable g) (hfb : ∃ B : ℝ≥0, ∀ μ, f μ ≤ B)
-    (hgb : ∃ B : ℝ≥0, ∀ μ, g μ ≤ B) : MeasurableConditionCondition 1 (artinLSeries_15 r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 f) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 g)) := by
+    (hgb : ∃ B : ℝ≥0, ∀ μ, g μ ≤ B) : MeasurableConditionCondition 1 (affineProfileNsmul r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 f) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 g)) := by
   obtain ⟨FInProof, hBf⟩ := hfb
   obtain ⟨KerIsOfFinAddOrderRangeKerData, hBg⟩ := hgb
   intro i
   refine ⟨fun m => ?_, ⟨(r : ℝ≥0) * FInProof + KerIsOfFinAddOrderRangeKerData, fun m μ => ?_⟩, fun m μ => ?_, fun m hm => ?_⟩
-  · simp only [artinLSeries_15, ZeroFreeHalfPlane.Cone.coneInProof_2]
+  · simp only [affineProfileNsmul, ZeroFreeHalfPlane.Cone.coneInProof_2]
     split_ifs
     · exact (hf.const_smul _).add hg
     · exact ((measurable_const).const_smul _).add measurable_const
-  · simp only [artinLSeries_15, ZeroFreeHalfPlane.Cone.coneInProof_2]
+  · simp only [affineProfileNsmul, ZeroFreeHalfPlane.Cone.coneInProof_2]
     split_ifs
     · rw [Pi.add_apply, Pi.smul_apply, nsmul_eq_mul]
       refine add_le_add (mul_le_mul (by exact_mod_cast Nat.sub_le r i) (hBf μ) zero_le zero_le) (hBg μ)
     · simp
   · have hm' : ¬ m + 1 < 1 := by omega
-    simp [artinLSeries_15, ZeroFreeHalfPlane.Cone.coneInProof_2, hm']
+    simp [affineProfileNsmul, ZeroFreeHalfPlane.Cone.coneInProof_2, hm']
   · have hm' : ¬ m < 1 := by omega
-    simp [artinLSeries_15, ZeroFreeHalfPlane.Cone.coneInProof_2, hm']
+    simp [affineProfileNsmul, ZeroFreeHalfPlane.Cone.coneInProof_2, hm']
 
 omit [Fact p.Prime] in
-theorem addApplySmulApply (ω c : ℕ → ℝ → ℝ≥0) : UnivFilterCondition_2 p (artinLSeries_15 r ω c) := by
+theorem addApplySmulApply (ω c : ℕ → ℝ → ℝ≥0) : UnivFilterCondition_2 p (affineProfileNsmul r ω c) := by
   intro i j μ _
-  simp only [artinLSeries_15, Pi.add_apply, Pi.smul_apply]
+  simp only [affineProfileNsmul, Pi.add_apply, Pi.smul_apply]
   refine add_le_add (nsmul_le_nsmul_left zero_le ?_) le_rfl
   simp only [Fin.val_succ, Fin.val_castSucc]
   omega

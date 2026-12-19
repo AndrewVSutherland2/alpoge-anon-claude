@@ -2,7 +2,7 @@ import P.PointedCurveHeights.CellHeightBounds.MaximalCells
 
 noncomputable section
 
-namespace Arithmetic.MilnorWood.GenusImpl.CellHeightBounds.DegreeNegLiftsIffLiftsRingTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds.DegreeNegLiftsIffLiftsRingTheory
 
 theorem intermediateFieldLtOne (maximalInProof : ValuationSubringPolynomialCondition_3) {L K : Type} [Field L] [Field K] [Algebra L K]
     (V : ValuationSubring K) {g : ℕ} (hg : 0 < g) (y z : K) (w : L) (hw : w ≠ 0) (G : MvPolynomial (Fin 2) L)
@@ -153,4 +153,4 @@ theorem intermediateFieldLtOne (maximalInProof : ValuationSubringPolynomialCondi
   obtain ⟨q, hq⟩ := hres h hh
   exact ⟨algebraMap K₁ K q, q.2, hq⟩
 
-end Arithmetic.MilnorWood.GenusImpl.CellHeightBounds.DegreeNegLiftsIffLiftsRingTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds.DegreeNegLiftsIffLiftsRingTheory

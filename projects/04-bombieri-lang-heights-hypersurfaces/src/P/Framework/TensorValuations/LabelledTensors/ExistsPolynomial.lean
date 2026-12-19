@@ -26,13 +26,13 @@ private theorem logEqCoeff (A : ∀ v, X v → Y v → Polynomial ℤ) (k : ℕ)
 private theorem polynomialBound_41 (A : ∀ v, X v → Y v → Polynomial ℤ) (k : ℕ) {N : ℕ}
     (hN : ∀ (x : ∀ v, X v) (z : ∀ v, Y v), (∏ v, A v (x v) (z v)).natDegree ≤ N) (t : (∀ v, Y v) → ℚ) :
     F.val (labelledTensor (logInProof_108 A k t) y) ≤ F.val (labelledTensor t y) + F.g y * Real.log (N + 1) := by
-  have differentiableOnEqExp : 0 ≤ F.g y * Real.log (N + 1) := mul_nonneg (F.valueNonneg_17 y) (Real.log_nonneg (by simp))
+  have argumentInProof_397 : 0 ≤ F.g y * Real.log (N + 1) := mul_nonneg (F.valueNonneg_17 y) (Real.log_nonneg (by simp))
   rcases isEmpty_or_nonempty V with hV | hV
   · rw [F.const _ y fun u => hV.elim u, F.const t y fun u => hV.elim u]
-    simpa using differentiableOnEqExp
+    simpa using argumentInProof_397
   by_cases h0 : logInProof_108 A k t = 0
   · rw [h0, F.zero]
-    exact add_nonneg (F.valueNonneg_3 _) differentiableOnEqExp
+    exact add_nonneg (F.valueNonneg_3 _) argumentInProof_397
   have hsum : logInProof_108 A k t = ∑ j : Fin (N + 1), (ProdIteEqNatDegreeProdLeTheory.zeroLocusNeEval j).coeff k •
       applyTensorMaps (fun v a b => ((A v a b).map (Int.castRingHom ℚ)).eval (ProdIteEqNatDegreeProdLeTheory.existsIdealMvPolynomial j)) t := funext fun x => by
     have hdegImpl : (polynomialInProof_19 A t x).natDegree < N + 1 := by
@@ -58,7 +58,7 @@ private theorem ExpPolynomialCondition.logInProof_108 (A : ∀ v, X v → Y v �
       (add_le_add le_rfl (mul_le_mul_of_nonneg_right hG (Real.log_nonneg (by simp))))
 
 theorem ExpPolynomialCondition.rBound_12 {A : ∀ v, X v → Y v → Polynomial ℤ} {e : ℕ} (hA : CastRingHomCondition A e S T) (h0 : S ≠ 0)
-    (h : ExpPolynomialCondition F ℓ G y T r) : isAlgClosedIsLocalRing F ℓ G S y ≤ r := by
+    (h : ExpPolynomialCondition F ℓ G y T r) : asymptoticSInfLog F ℓ G S y ≤ r := by
   obtain ⟨D, hD⟩ := Finite.exists_le fun p : (∀ v, X v) × ∀ v, Y v => (∏ v, A v (p.1 v) (p.2 v)).natDegree
   refine aLeB_8 (C := G) (n := D) fun n _ => ExpPolynomialCondition.mulLeR hG0Impl ?_ h0
   have hn := (h.finrankEqSubmodule hG0Impl n).logInProof_108 hG hG0Impl (fun v (a : Fin n → X v) (b : Fin n → Y v) => ∏ i, A v (a i) (b i))

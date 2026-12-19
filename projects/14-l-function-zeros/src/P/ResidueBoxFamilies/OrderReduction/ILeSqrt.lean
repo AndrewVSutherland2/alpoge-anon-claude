@@ -119,10 +119,10 @@ theorem iLeSqrt {T Θ θ I R P S ν C : ℝ} (hT : (10 : ℝ) ^ 5000 ≤ T) (hΘ
           rw [div_pow, one_pow, le_div_iff₀ (by positivity)]
           exact hx
       _ = 1 / Q := Real.sqrt_sq (by positivity)
-  have differentiableOnEqExp : (1 / 2 : ℝ) < Real.log 2 := by
+  have argumentInProof_397 : (1 / 2 : ℝ) < Real.log 2 := by
     have := Real.log_two_gt_d9
     linarith
-  have hMulLeMulOfNonnegLeftIdentity_67 : ν ≤ u := by nlinarith [mul_le_mul_of_nonneg_left differentiableOnEqExp.le realInProof_32]
+  have hMulLeMulOfNonnegLeftIdentity_67 : ν ≤ u := by nlinarith [mul_le_mul_of_nonneg_left argumentInProof_397.le realInProof_32]
   have hCuImpl : C ≤ u := by
     have : Θ ≤ Θ ^ 3 := le_self_pow₀ hOneStrictBound_2 (by norm_num)
     linarith

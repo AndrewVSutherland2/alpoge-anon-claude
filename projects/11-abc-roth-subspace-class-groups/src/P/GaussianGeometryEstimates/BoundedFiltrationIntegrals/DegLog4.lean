@@ -1,4 +1,4 @@
-import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.ScalarColumnImage
+import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.LocalBoxSumDefect
 import P.LocalDegreesAtPrimes.PrimeWeightedDegrees.ArithmeticBox2
 import P.LocalDegreesAtPrimes.PrimeWeightedDegrees.ArithmeticFinRange2
 

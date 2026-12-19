@@ -69,17 +69,17 @@ theorem distLeStep_4 {j : ℝ} (h₀ : a < j) (h₁ : j ≤ a + k) (t : ℝ≥0)
   have unit : RadialMetricAction.radius (ofLatticeElement (y.step j)).shiftByNegFirstMoment ≤ 1 := (rBound_2 hm _).trans <| by
     nlinarith [powIdentity_5 (y.step j), (RealValuedLattice.strictMonotoneLe_2 (le_top (a := y.step j))).trans_eq hm,
       (dist_nonneg : 0 ≤ RadialMetricAction.radius (ofLatticeElement (y.step j)))]
-  have isOpenMemTarget := Real.abs_le_sqrt (distLeStep_2 (y := y) h₀ h₁)
-  rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq k.coe_nonneg, abs_of_nonneg dist_nonneg] at isOpenMemTarget
+  have argumentInProof_479 := Real.abs_le_sqrt (distLeStep_2 (y := y) h₀ h₁)
+  rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq k.coe_nonneg, abs_of_nonneg dist_nonneg] at argumentInProof_479
   rw [midNatAbs, natAbsIdentity_6 hm]
   refine (dist_triangle _ ((k : ℝ≥0) • ofLatticeElement (y.step j)).shiftByNegFirstMoment _).trans
-    (add_le_add ((distBound_2 hm _ _).trans isOpenMemTarget) ?_)
-  rw [eqOrNeFieldSimpEq, eqOrNeFieldSimpEq, RadialMetricAction.dist_smul_smul_eq_abs_sub]
+    (add_le_add ((distBound_2 hm _ _).trans argumentInProof_479) ?_)
+  rw [eqOrNeFieldSimpEq, eqOrNeFieldSimpEq, RadialMetricAction.dist_smul_smul_eq_abs_sub_mul]
   exact mul_le_of_le_one_right (abs_nonneg _) unit
 
 end Shift
 
-section OnePointZModCondition
+section Auxiliary
 variable {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K} {y : M.F} {ρ : ℕ} (a : ℤ) (k : ℕ)
 
 theorem supportMonomialMid (h : BinaryForms.IsIntegerStepWithin y ρ) : BinaryForms.IsIntegerStepWithin (mid a k y) k := by
@@ -109,7 +109,7 @@ theorem supportMonomial_24 (hm : ArithmeticProofFramework.totalRank (M.Sub Unit)
   push_cast
   ring
 
-end OnePointZModCondition
+end Auxiliary
 
 section HyperbolicUniformPointsCondition
 variable {R : UltrafilterFilterAtTopUniformOnData} {S : IndepCondition R} {y : S.A.M.F} {ρ : ℕ} (a : ℤ) (k : ℕ)

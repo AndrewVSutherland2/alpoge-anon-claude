@@ -251,7 +251,7 @@ theorem sizeLog : ArithmeticAllDegreesFormCondition_31 := by
   classical
   obtain ⟨hValueNonneg_25, hMulBound_27, hΛ⟩ := hP.size
   have hs := hP.normLeHeight
-  have differentiableOnEqExp : 0 ≤ Real.log (expLog F) := by unfold expLog; rw [Real.log_exp]; positivity
+  have argumentInProof_397 : 0 ≤ Real.log (expLog F) := by unfold expLog; rw [Real.log_exp]; positivity
   have hr0 : (0 : ℝ) ≤ r := Nat.cast_nonneg r
   have hLogEqBy_23 : logInProof_4 F ≤ Λ := by linarith
   have realInProof_47 : 1 ≤ Λ := (oneBound_57 F).trans hLogEqBy_23

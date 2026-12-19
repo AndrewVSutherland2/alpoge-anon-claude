@@ -16,7 +16,7 @@ import P.Framework.PrimePowerFiltrations.EquivariantRules.MatrixCondition
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 namespace InnerScTheory_2
@@ -76,7 +76,7 @@ theorem matrixConditionEqSubmoduleMatrix [NeZero w.m0] (D : AdjoinMembershipNeZe
     funext i
     show zModExpIdentity w.m0 (D.M i.1) (D.v₁ * D.v' i.1) (X i o) = zModExpIdentity w.m0 (D.M i.1) (D.v₁ * D.v' i.1) (X i o')
     rw [show X i o = X i o' from congrFun h i]
-  have hLocIdentity_41 : Loc (fun o i => D.toNNRealInProof_11 X i o) := hX.1.rootSharpMordellConjecture hToNNRealIdentity_7
+  have hLocIdentity_41 : Loc (fun o i => D.toNNRealInProof_11 X i o) := hX.1.of_isDeterminedBy hToNNRealIdentity_7
   have hk' : ∀ i : κ × Fin D.N, IsFixedByStabilizer (submoduleExpIdentity_11 D X i) (w.pderivIdentity (J i.1) (submoduleExpIdentity_11 D X i)) ∧ IsPolarToInvariants (w.pderivIdentity (J i.1) (submoduleExpIdentity_11 D X i)) :=
     fun i => (submoduleMatrix_19 w.toSubmoduleMaskElimMaskData (submoduleExpIdentity_11 D X i)).spanInProof fun τ' _ =>
       ⟨(PairMemDomUpperData.NeZeroSubmoduleZModDigitsData.eqvRefl w (J i.1 τ').toNeZeroSubmoduleZModDigitsData).eqv.aevalEqU (hmid i),
@@ -179,4 +179,4 @@ theorem matrixConditionEqSubmoduleMatrix [NeZero w.m0] (D : AdjoinMembershipNeZe
   exact InnerScTheory_2.addLePow_82 hLeTransIdentity_6 hsq hH2
 
 end TilesIsGaloisTheory
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

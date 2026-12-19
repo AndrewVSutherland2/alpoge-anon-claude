@@ -12,7 +12,7 @@ variable {s : ℕ} {w : CsImpl s} {D : Dt} {c : MatrixIsOpenConvexIsConnectedDat
   {𝒯 : Finset (Finset κ)} {k i ρ ρ' : ℕ} {g : Fin ρ → FlipCondition D.n ℂ} {P : Fin ρ' → MvPolynomial (Fin c.N) ℂ} {σ : ColDetAbsoluteValueColData s i ≃ Fin ρ ⊕ Fin ρ'}
   {T : Finset κ} {c₁ : κ} {p y : MatrixMvPolynomialCondition D.n ℝ} {W : Set (MatrixMvPolynomialCondition D.n ℝ)}
 
-lemma instConjActToConjAct {a t x g E V C C' X X' : ℝ} {τ k e₀ e e' : ℕ} (t0 : 0 ≤ t) (ta : t ≤ a) (x0 : 0 ≤ x) (rangeMeasure : x ≤ E * a ^ τ) (g0Impl : 0 ≤ g)
+lemma instConjActToConjAct {a t x g E V C C' X X' : ℝ} {τ k e₀ e e' : ℕ} (t0 : 0 ≤ t) (ta : t ≤ a) (x0 : 0 ≤ x) (argumentInProof_501 : x ≤ E * a ^ τ) (g0Impl : 0 ≤ g)
     (g1 : g ≤ 1) (subalgebraInProof_4 : 0 ≤ E) (xNeZeroIsHomogeneousXNotMem : 0 ≤ X) (injectiveNeSubmatrix : 0 ≤ X') (b1Impl : V ^ 2 ≤ C * g * X' ^ e)
     (b2Impl : E * X' ^ (e * (k * (1 + 2 * τ) + e₀)) ≤ C' * X ^ e') : t * x ^ 2 * V ^ (2 * (k * (1 + 2 * τ) + e₀)) ≤
       |C| ^ (k * (1 + 2 * τ) + e₀) * |C'| * X ^ e' * (E * (1 + a ^ 2 * g ^ k) ^ (1 + 2 * τ)) * g ^ e₀ := by
@@ -97,7 +97,7 @@ lemma subringMembershipIdentity_2 (h : 𝒜 0 = 1) (c₁ : Fin (C.r 3)) (y : Mat
     (subringMembership C M 𝒜 c₀ y ∘ fun j => .inr (0, c₁, j)) = totalDegreeEqAeval (C.θ 3) c₁ y :=
   congrArg (totalDegreeEqAeval (C.θ 3) c₁) ((congrArg (valuationStrictBound D · y) h).trans (nIdentity_2 y))
 lemma toLinearMapToAddMonoidHom {c₁ : Fin (C.r 3)} {F : (CsImpl s → CsImpl c.N) → CsImpl s → ℂ} {q m e : ℕ} {Ψ : MatrixMvPolynomialCondition D.n ℝ → ℝ} (K : existsSingle_2 (C.θ 3) i c₁ W F q m e Ψ)
-    (hValueNonneg_93 : ∀ y, 0 ≤ Ψ y) (L : MatrixZModCondition M 𝒜) (A0Impl : 𝒜 0 = 1) (evalEqFderiv : ∀ α, SubalgebraEndFilterRelData D q α → ∃ i, ∃ δ ∈ D.subMembership 3, α = algebraMapIffMul δ * 𝒜 i)
+    (hValueNonneg_93 : ∀ y, 0 ≤ Ψ y) (L : MatrixZModCondition M 𝒜) (A0Impl : 𝒜 0 = 1) (argumentInProof_463 : ∀ α, SubalgebraEndFilterRelData D q α → ∃ i, ∃ δ ∈ D.subMembership 3, α = algebraMapIffMul δ * 𝒜 i)
     (h : KInProof c z 𝒜 c₀ β w) {A} {x : ℝ} (monotoneIterateOfIdLeAckLe : AnalyticAt ℂ A w) (x1 : 1 ≤ x) (finValuation : ∀ j, ‖β w j‖ ≤ 1 → FrameValuationCondition A i (fun w => β w j) w x)
     (j : Fin (C.r 3)) {γ} (hγ : γ ∈ D.subMembership M) :
     ‖(of (A w)).det ^ m * matrixGtCoeff c W F (arithmeticActionBij c γ z) w * β w (.inr (0, c₁, j))‖ ≤ x ^ e * Ψ (arithmeticAction γ (c.pt (z w))) := by
@@ -108,7 +108,7 @@ lemma toLinearMapToAddMonoidHom {c₁ : Fin (C.r 3)} {F : (CsImpl s → CsImpl c
   unfold matrixGtCoeff
   split_ifs with v
   · obtain ⟨α, i₀, dq, le, valuationLePow⟩ := K z w a1 a2 v
-    obtain ⟨l, δ, d, rfl⟩ := evalEqFderiv α dq
+    obtain ⟨l, δ, d, rfl⟩ := argumentInProof_463 α dq
     have e := fun j => h.mono fun w' k => (congrFun k.2.2.2 (.inr (l, i₀, j))).symm.trans (mulIdentity_769 (topEqAlg L l) d (bijSubMembershipMem k.2.1) i₀ j).symm
     rw [← a4Impl, show subringMembership C M 𝒜 c₀ _ _ = _ from congrFun (subringMembershipIdentity_2 A0Impl c₁ _) j]
     exact valuationLePow A x monotoneIterateOfIdLeAckLe x1 (fun j => (finValuation _ ((congrArg norm (e j).self_of_nhds).trans_le (le j))).congr (e j)) j
@@ -120,7 +120,7 @@ def endInProof (I : Fin s → κ) (z : CsImpl s → CsImpl c.N) : Prop := Analyt
 lemma pairIdentitySecEq (sec : ValuationConditionSubCondition) (mvPolynomialEqT : CardAlgOfSizeCondition) (b : D.Base 3 θ 𝒯) (hp : p ∈ D.X) (n : θ p c₁ ≠ 0) {I : Fin s → κ} (bas : MvPolynomialMemEvalIsPrimeData (totalDegreeEqAeval θ c₁ p) I)
     {z' : CsImpl s → CsImpl c.N} (h : endInProof c θ c₁ p I z) (h' : endInProof c θ c₁ p I z') : z' =ᶠ[𝓝 (totalDegreeEqAeval θ c₁ p ∘ I)] z := by
   obtain ⟨f, pairIdentity, hf⟩ := sec s κ _ I bas
-  obtain ⟨β, -, u, -⟩ := hf _ artinLSeriesLocalResolutionDataEq pairIdentity
+  obtain ⟨β, -, u, -⟩ := hf _ mem_zeroLocus_vanishingIdeal_self pairIdentity
   obtain ⟨p1, p2, -⟩ := c.bij.2 p hp
   exact toPIdentity mvPolynomialEqT three_pos dvd_rfl b h.1 h'.1 (h.2.1 ▸ p1) (by rwa [h.2.1, p2]) (h'.2.1.trans h.2.1.symm)
     ((h'.2.2.toPIdentity (β' := β) (by simpa only [h'.2.1, p2] using u)).trans (h.2.2.toPIdentity (by simpa only [h.2.1, p2] using u)).symm)
@@ -134,12 +134,12 @@ lemma injectiveFderiv (minpolyIdentity : MonodromyFramework.CharZeroCardConditio
   have := (a.differentiableAt.hasFDerivAt.comp _ h.1.differentiableAt.hasFDerivAt).unique
     ((hasFDerivAt_id _).congr_of_eventuallyEq (h.2.2.2.mono fun _ k => k.2))
   exact Function.LeftInverse.injective (g := fderiv ℂ (fun v => totalDegreeEqAeval θ c₁ (c.pt v) ∘ I) _) fun v => DFunLike.congr_fun this v
-lemma uniformBounds_33 (mvPolynomialEqT : CardAlgOfSizeCondition) (subMembership : SubringSubCondition) (L : MatrixZModCondition M 𝒜) (A0Impl : 𝒜 0 = 1) (hp : p ∈ D.X) (p0 : C.θ M p c₀ ≠ 0) {c₁ : Fin (C.r 3)}
+lemma uniformBounds_33 (mvPolynomialEqT : CardAlgOfSizeCondition) (argumentInProof_508 : SubringSubCondition) (L : MatrixZModCondition M 𝒜) (A0Impl : 𝒜 0 = 1) (hp : p ∈ D.X) (p0 : C.θ M p c₀ ≠ 0) {c₁ : Fin (C.r 3)}
     {I : Fin s → Fin (C.r 3)} (h : mvPowerSeries_2 (subringMembership C M 𝒜 c₀ p) (fun b => .inr (0, c₁, I b)) β w) (e : β w = subringMembership C M 𝒜 c₀ p) :
     w = totalDegreeEqAeval (C.θ 3) c₁ p ∘ I ∧ ∃ z, KInProof c z 𝒜 c₀ β w ∧ endInProof c (C.θ 3) c₁ p I z := by
   obtain rfl : w = totalDegreeEqAeval (C.θ 3) c₁ p ∘ I := by rw [← h.2.self_of_nhds.2, e, ← subringMembershipIdentity_2 (c₀ := c₀) A0Impl]; rfl
   obtain ⟨T, hT, t0⟩ := (baseInProof_5 L C).model.aevalIdentity_3 p hp
-  obtain ⟨z, l, z0⟩ := lift (c := c) L mvPolynomialEqT subMembership hp p0 hT h (e ▸ Finset.prod_ne_zero_iff.2 fun j hj =>
+  obtain ⟨z, l, z0⟩ := lift (c := c) L mvPolynomialEqT argumentInProof_508 hp p0 hT h (e ▸ Finset.prod_ne_zero_iff.2 fun j hj =>
     div_ne_zero (Finset.prod_ne_zero_iff.1 t0 j hj) p0) hp p0 e.symm
   have := mvPowerSeries_2.comp (fun j => Sum.inr (0, c₁, j)) (I' := I) h
   rw [subringMembershipIdentity_2 A0Impl] at this

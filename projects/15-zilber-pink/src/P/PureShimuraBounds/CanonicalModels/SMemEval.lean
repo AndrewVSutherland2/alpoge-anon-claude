@@ -9,7 +9,7 @@ open W (existsFderivContDiff aevalIff_2)
 open MaxSizeSynthInstanceTheory (hom)
 variable {D : Dt} {κ : Type} {M w r Z Δ d₀ : ℕ} {β : Fin (existsFderivContDiff D) → MatrixMvPolynomialCondition D.n ℂ} {cd : MatrixMvPolynomialCondition D.n ℝ → Fin (existsFderivContDiff D) → ℂ} {y₀ : MatrixMvPolynomialCondition D.n ℝ}
   {η : MatrixMvPolynomialCondition D.n ℝ → Fin r → ℂ} {𝒞 : MatrixMvPolynomialCondition D.n ℝ → Prop}
-theorem sMemEval (c : subalgebraInProof_5 D β cd) (it : GaloisActionOnPoints.DifferentiableAnalyticOnNhdCondition) (pr : InvariantKernel.ClosureRangeCondition) (z : ContainsSpecialLinearImpl Z) (M0 : 0 < M) (M3Impl : 3 ∣ M) (submoduleInProof_3 : mvPolynomialInProof_2.submoduleInProof_3 D M η w) {α q δ} {k : ℂ} {j : ℕ}
+theorem sMemEval (c : subalgebraInProof_5 D β cd) (it : GaloisActionOnPoints.DifferentiableAnalyticOnNhdCondition) (pr : InvariantKernel.ClosureRangeCondition) (z : IsLarge Z) (M0 : 0 < M) (M3Impl : 3 ∣ M) (submoduleInProof_3 : mvPolynomialInProof_2.submoduleInProof_3 D M η w) {α q δ} {k : ℂ} {j : ℕ}
     (h : DenEqvCondition β α q δ) (q0 : 0 < q) (mvPolynomialInProof : k ≠ 0) (c₀ : 𝒞 y₀) (fx : aevalIff_2 α y₀ = y₀) (li : ∀ u a, GaloisActionOnPoints.AnalyticAtCondition_2 D u y₀ → u y₀ ≠ 0 →
       (∀ᶠ x in 𝓝[D.X] y₀, u (aevalIff_2 α x) = a * u x) → ∀ᶠ x in 𝓝[D.X] y₀, u x = u y₀) (I₀ : Fin (existsFderivContDiff D + 1) → Fin r)
     (n₀ : W.pderivDivisibility D β (fun x => η x ∘ I₀) y₀ ≠ 0) (hd : d₀ = (existsFderivContDiff D + 1) * (Δ * (w * (existsFderivContDiff D + 1) + 1) ^ existsFderivContDiff D + 1)) (hj : j = w * (existsFderivContDiff D + 1) + 1)

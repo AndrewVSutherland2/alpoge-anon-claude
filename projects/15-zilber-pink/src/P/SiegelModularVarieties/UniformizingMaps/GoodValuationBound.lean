@@ -58,17 +58,17 @@ theorem lamInProof_47 {G : ℕ} {m : Type} [Fintype m] {U : IooCarrierCondition 
         · exact le_add_of_nonneg_left (by positivity)
 
 theorem pairIdentityValuationBound_2 : InlInrCondition_6 := by
-  intro submoduleInProof_8 n0 differentiableAtGtFderiv pairIdentity_2 valuationBound mulNotMemNonunits isAlgebraicInProof_11 elimIsOpen evalIdentity_18 g r M c 𝒯 hG f e N C hd hinv hgr
-  refine ⟨{Φ ∈ F.isHomogeneousIdentity (co M) | ∀ T ∈ detEqUniv g r, f T = 0 → Φ T = 0}, fun _ h => h.1, Set.ext fun powerSeries =>
+  intro argumentInProof_510 n0 differentiableAtGtFderiv pairIdentity_2 valuationBound mulNotMemNonunits isAlgebraicInProof_11 elimIsOpen evalIdentity_18 g r M c 𝒯 hG f e N C hd hinv hgr
+  refine ⟨{Φ ∈ F.isHomogeneousIdentity (co M) | ∀ T ∈ upperLeftSiegelDomain g r, f T = 0 → Φ T = 0}, fun _ h => h.1, Set.ext fun powerSeries =>
     ⟨fun h => ⟨h.1, fun Φ hΦ => hΦ.2 _ h.1 h.2⟩, fun h => ⟨h.1, by_contra fun hf => ?_⟩⟩⟩
   obtain ⟨hT0Impl, hallImpl⟩ := h
-  obtain ⟨𝒰, hbig, h𝒰⟩ := containsSpecialLinearIff ((submoduleInProof_8 g r M c 𝒯 hG).off powerSeries hT0Impl)
+  obtain ⟨𝒰, hbig, h𝒰⟩ := containsSpecialLinearIff ((argumentInProof_510 g r M c 𝒯 hG).off powerSeries hT0Impl)
   obtain ⟨c₀, hc₀⟩ := hbig.2 none
   obtain ⟨U, ⟨-, mvPowerSeriesPderiv, hx⟩, hU, hZImpl⟩ := (mulNotMemNonunits g r M c 𝒯 hG).2 𝒰 hbig _ hc₀
-  have hO : ∀ v, v ∈ U.Ω ↔ sym v ∈ elimCard_4 (detEqUniv g r) (co M) 𝒰 := fun v => by rw [mvPowerSeriesPderiv]; rfl
+  have hO : ∀ v, v ∈ U.Ω ↔ sym v ∈ elimCard_4 (upperLeftSiegelDomain g r) (co M) 𝒰 := fun v => by rw [mvPowerSeriesPderiv]; rfl
   have hxp : ∀ v, U.x v = elimCard_2 (co M) (none, c₀) 𝒰 (sym v) := fun v => by rw [hx]
-  have hSqrtEqMulNonneg_3 : powerSeries ∈ elimCard_4 (detEqUniv g r) (co M) 𝒰 := ⟨hT0Impl, Finset.prod_ne_zero_iff.2 fun k hk => (h𝒰 k).1 hk⟩
-  have hcrImpl : ∀ T ∈ elimCard_4 (detEqUniv g r) (co M) 𝒰, isTranscendenceBasisEqTrdeg T ∈ U.Ω := fun T h => by rwa [hO, symIdentity_2 h.1.1]
+  have hSqrtEqMulNonneg_3 : powerSeries ∈ elimCard_4 (upperLeftSiegelDomain g r) (co M) 𝒰 := ⟨hT0Impl, Finset.prod_ne_zero_iff.2 fun k hk => (h𝒰 k).1 hk⟩
+  have hcrImpl : ∀ T ∈ elimCard_4 (upperLeftSiegelDomain g r) (co M) 𝒰, isTranscendenceBasisEqTrdeg T ∈ U.Ω := fun T h => by rwa [hO, symIdentity_2 h.1.1]
   have hNeInProof : ∀ v ∈ U.Ω, co M (sym v) (none, c₀) ≠ 0 := fun v hvImpl => Finset.prod_ne_zero_iff.1 ((hO v).1 hvImpl).2 _ hc₀
   obtain ⟨P, hP⟩ := hZImpl ⟨_, hcrImpl _ hSqrtEqMulNonneg_3⟩
   obtain ⟨k, hk⟩ := (mulNotMemNonunits g r M c 𝒯 hG).1 (none, c₀) (isTranscendenceBasisEqTrdeg powerSeries) (hU.mem _ (hcrImpl _ hSqrtEqMulNonneg_3)) (hNeInProof _ (hcrImpl _ hSqrtEqMulNonneg_3))
@@ -138,7 +138,7 @@ theorem pairIdentityValuationBound_2 : InlInrCondition_6 := by
     congr 2
     funext j
     rcases j with j | j <;> simp
-  obtain ⟨Φ, hΦ, mvPowerSeriesConstantCoeff_4⟩ := (pairIdentity_2 _ _ (detEqUniv g r) (co M) 𝒰 _ hc₀).1
+  obtain ⟨Φ, hΦ, mvPowerSeriesConstantCoeff_4⟩ := (pairIdentity_2 _ _ (upperLeftSiegelDomain g r) (co M) 𝒰 _ hc₀).1
     (MvPolynomial.aeval (Sum.elim MvPolynomial.X fun o => MvPolynomial.C (ζ o)) Q)
   refine (mvPowerSeriesConstantCoeff_4 powerSeries hT0Impl).2 ⟨hSqrtEqMulNonneg_3, by rwa [hq, ← symIdentity_2 hT0Impl.1, ← hxp]⟩ (hallImpl Φ ⟨hΦ, fun T hT h0 => by_contra fun h1 => ?_⟩)
   obtain ⟨h2, h3⟩ := (mvPowerSeriesConstantCoeff_4 T hT).1 h1
@@ -153,7 +153,7 @@ theorem spanBoundIdentity {g r : ℕ} (M : ℕ) (T : Pt (g + r)) (c : toLexInPro
   simp [dotProduct, mulVec, Fin.sum_univ_add, rankLeMinpoly]
 
 theorem goodValuationBound : SymConditionCondition_2 := by
-  intro good _ submoduleInProof_8 coreInProof_12 valuationBound mulNotMemNonunits goodSubmodule_3 goodSubmodule weightInProof goodSubmodule_4 equivFinMatrix evalIdentity_18 g
+  intro good _ argumentInProof_510 coreInProof_12 valuationBound mulNotMemNonunits goodSubmodule_3 goodSubmodule weightInProof goodSubmodule_4 equivFinMatrix evalIdentity_18 g
   classical
   obtain ⟨M₀, hM0Impl, hlev⟩ := good g
   refine ⟨M₀, hM0Impl, fun M hM hd r c₀ => ⟨M * M, Nat.mul_pos hM hM, dvd_mul_right _ _, ?_⟩⟩
@@ -167,15 +167,15 @@ theorem goodValuationBound : SymConditionCondition_2 := by
     simp only [co, up, this]
   obtain ⟨-, -, 𝓗, hH, -, -, hcoImpl, hpure⟩ := valuationBound g r
   let Ok : Finset (elimAddCases g r (M * M)) × (matrixInProof_34 (g + r) → elimAddCases g r M) × toLexInProof g M × (Fin g → toLexInProof g M) × (Fin r → toLexInProof g M) →
-      submoduleInProof_9 (g + r) → Prop := fun i v => (ContainsSpecialLinearImpl finiteSet i.1 ∧ up c₀ ∈ i.1 ∧ up (none, i.2.2.1) ∈ i.1) ∧
-    sym v ∈ elimCard_4 (detEqUniv g r) (co (M * M)) i.1 ∧ (addCasesSym M i.2.2.1 i.2.2.2.1 i.2.2.2.2 v).det ≠ 0 ∧
+      submoduleInProof_9 (g + r) → Prop := fun i v => (IsAdmissibleIndexSet finiteSet i.1 ∧ up c₀ ∈ i.1 ∧ up (none, i.2.2.1) ∈ i.1) ∧
+    sym v ∈ elimCard_4 (upperLeftSiegelDomain g r) (co (M * M)) i.1 ∧ (addCasesSym M i.2.2.1 i.2.2.2.1 i.2.2.2.2 v).det ≠ 0 ∧
       Function.Injective (fderiv ℂ (fun y p => F.totalDegreeEqAeval (co M) c₀ (sym y) (i.2.1 p)) v)
   have key : ∀ i : {i // ∃ v, Ok i v}, ∃ X : MatrixIsOpenConvexIsConnectedData g r M (M * M) c₀, ∀ v, Ok i.1 v → v ∈ X.U.Ω := by
     rintro ⟨⟨𝒰, f, θ, y, k⟩, v1, ⟨hbig, hc₀, hθ⟩, hv1⟩
     obtain ⟨U, hIdealEqTop_4, hU, hZImpl⟩ := (mulNotMemNonunits g r _ c' finiteSet hG').2 𝒰 hbig _ hc₀
     obtain ⟨𝓜, hmodImpl, hinv, primeFactorsInProof_6, hM'⟩ := goodSubmodule_3 g r _ c' finiteSet hG' 𝒰 hbig _ hc₀ U hIdealEqTop_4 hU
     obtain ⟨hΓ, mvPowerSeriesPderiv, hx⟩ := hIdealEqTop_4
-    have hO : ∀ v, v ∈ U.Ω ↔ sym v ∈ elimCard_4 (detEqUniv g r) (co (M * M)) 𝒰 := fun v => by rw [mvPowerSeriesPderiv]; rfl
+    have hO : ∀ v, v ∈ U.Ω ↔ sym v ∈ elimCard_4 (upperLeftSiegelDomain g r) (co (M * M)) 𝒰 := fun v => by rw [mvPowerSeriesPderiv]; rfl
     have hxr : ∀ v j, U.x v (some (up j)) = F.totalDegreeEqAeval (co M) c₀ (sym v) j := fun v j => by
       rw [hx]
       simp only [elimCard_2, Option.elim, F.totalDegreeEqAeval, hupImpl]
@@ -243,9 +243,9 @@ theorem goodValuationBound : SymConditionCondition_2 := by
       exact hok v h
   choose X hX using key
   refine ⟨Set.range X, Set.finite_range X, fun v hvImpl h0 => ?_⟩
-  obtain ⟨𝒰, hbig, h𝒰⟩ := containsSpecialLinearIff ((submoduleInProof_8 g r _ c' finiteSet hG').off _ hvImpl)
+  obtain ⟨𝒰, hbig, h𝒰⟩ := containsSpecialLinearIff ((argumentInProof_510 g r _ c' finiteSet hG').off _ hvImpl)
   obtain ⟨f, hf⟩ := (mulNotMemNonunits g r M c 𝒯 hG).1 c₀ v hvImpl h0
-  choose k hk using ((submoduleInProof_8 g r M c 𝒯 hG).off _ hvImpl).2
+  choose k hk using ((argumentInProof_510 g r M c 𝒯 hG).off _ hvImpl).2
   have h2 : sym (isTranscendenceBasisEqTrdeg (rankLeMinpoly (sym v))) = rankLeMinpoly (sym v) := symIdentity_2 hvImpl.2.1
   obtain ⟨y, hy⟩ := (goodSubmodule g M hM hMBound_9).1 (isTranscendenceBasisEqTrdeg (rankLeMinpoly (sym v))) (by show sym _ ∈ pNeEval g; rw [h2]; exact hvImpl.2)
   rw [h2] at hy

@@ -13,7 +13,7 @@ open MvPolynomial Arithmetic.V.EffectiveForm
 
 def resultantIffRoots (G : ℕ → ℕ) (g : ℕ) : ℕ := G^[20] (g + (g + 1) * (g + 1) + 1) + G (g + g) + g + g
 
-theorem powLeCard_5 {G G' : ℕ → ℕ} (h : ClosedConditionDimCondition 1 G G') (g : ℕ) :
+theorem powLeCard_5 {G G' : ℕ → ℕ} (h : JumpLift 1 G G') (g : ℕ) :
     (resultantIffRoots G g + 1) ^ g ≤ G' g ∧ G (resultantIffRoots G g) ≤ G' g := by
   obtain ⟨hlt, -, -, hmono, hHmonoArithmetic, h9Impl, -⟩ := iterateSuccPos G h.1
   have up : ∀ {x i j : ℕ}, x ≤ G^[i] g → i ≤ j → x ≤ G^[j] g := fun hx hij => hx.trans (hmono _ _ _ _ hij le_rfl)

@@ -8,9 +8,9 @@ public import P.Framework.GaussianModelRealization.PartitionPaths.IsUniformLocal
 noncomputable section
 open scoped BigOperators
 
-namespace ArtinLSeries.LocalImpl.ZeroEmodSubEmodTheory.MeasureSubgroupEquivCondition
+namespace ArtinLSeries.ResidueTowers.ZeroEmodSubEmodTheory.MeasureSubgroupEquivCondition
 
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field ArtinLSeries.LocalImpl.ZeroEmodSubEmodTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field ArtinLSeries.ResidueTowers.ZeroEmodSubEmodTheory
 
 variable {S : LogCondition_3} {D : Type} [Fintype D] [DecidableEq D] (L : RedData S D)
 
@@ -36,4 +36,4 @@ theorem finrankBoundGt_3 : IsUniformLocal fun ω => (L.finrankBound S.r ω, L.V 
   show ((L.submoduleExpIdentity_2 ω c).val : ZMod (S.P ^ S.r)) = ZMod.cast (L.submoduleExpIdentity_2 ω c)
   rw [ZMod.cast_eq_val]
 
-end ArtinLSeries.LocalImpl.ZeroEmodSubEmodTheory.MeasureSubgroupEquivCondition
+end ArtinLSeries.ResidueTowers.ZeroEmodSubEmodTheory.MeasureSubgroupEquivCondition

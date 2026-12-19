@@ -1,5 +1,5 @@
 import P.EffectiveAbelianVarieties.UniformTorsionBounds.HImageDisjoint
-import P.SiegelModularVarieties.UniformOptimalBounds.DetIdentityLeM
+import P.SiegelModularVarieties.UniformOptimalBounds.LeastSpecialLieHullBound
 
 set_option autoImplicit false
 noncomputable section
@@ -7,7 +7,7 @@ namespace TorsionPoints.P
 open SiegelModularVarieties SiegelModularVarieties.MumfordTateBounds SiegelZilberPink Matrix Complex IntermediateField
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 
-theorem centerInvariantContainsSpecial.centerInvariant (impLieMem : MinpolyIdentitySubDepCondition) {g M R₀ : ℕ} (hR : SiegelOptimalBounds.ContainsSpecialLinearImpl R₀) (hκ : g ≤ R₀) (evalMemMul : SiegelOptimalBounds.SubalgebraSubIffCondition g M R₀) (lt : SiegelOptimalBounds.SubalgebraValuationPrimesCondition_2 g M R₀)
+theorem centerInvariantContainsSpecial.centerInvariant (impLieMem : MinpolyIdentitySubDepCondition) {g M R₀ : ℕ} (hR : SiegelOptimalBounds.IsLarge R₀) (hκ : g ≤ R₀) (evalMemMul : SiegelOptimalBounds.SubalgebraSubIffCondition g M R₀) (lt : SiegelOptimalBounds.SubalgebraValuationPrimesCondition_2 g M R₀)
     (ht : SiegelOptimalBounds.SubalgebraSubIffCondition_2 g M R₀) : ∃ b ≤ SiegelOptimalBounds.E 2 R₀, ∀ (τ : Pt g) k, subalgebraInProof M k τ →
       ∃ N, EncArrTopEncData τ N ∧ N ≤ (Module.finrank ℚ k + 2) ^ b := by
   have key : ∀ r : ℕ, ∃ b : ℕ, b ≤ SiegelOptimalBounds.iteratedTower (99 * r) R₀ ∧ ∀ (τ : Pt g) k, subalgebraInProof M k τ → Module.finrank ℚ (subDep τ) < r →
@@ -22,7 +22,7 @@ theorem centerInvariantContainsSpecial.centerInvariant (impLieMem : MinpolyIdent
         (R₀ + (1 + (R₀ + 1 + 1) * R₀ + 1 + 1) * b + 1 + 1 + 1) * R₀) := ⟨_, rfl⟩
       have hb := nLePow_5 a
       refine ⟨(2 + (2 * (a + 1) + 1) * (a + 1)) * 2, SiegelOptimalBounds.aLeAdd_2 hR (by
-        rw [singleIdentity]; have := SiegelOptimalBounds.xBound (99 * r) R₀; repeat' first | exact SiegelOptimalBounds.Le.subInProof_2 (by with_reducible assumption) | exact SiegelOptimalBounds.AbsOfNonnegLeRflCondition.polynomialInProof (by with_reducible assumption) (by positivity) | exact SiegelOptimalBounds.AbsOfNonnegLeRflCondition.sqrtInProof_2 (by with_reducible assumption) | (with_reducible first | apply SiegelOptimalBounds.Le.add | apply SiegelOptimalBounds.Le.mul | apply SiegelOptimalBounds.Le.pow | apply SiegelOptimalBounds.Le.primrecGtFactorial | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.ofRealIdentity_3 | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.add | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mul | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.pow | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.evalLePow | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.intermediateFieldGt | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mulIdentityNatAbs | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.valuationBound_8 | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mulInvRoot | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.rootInvPow | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.rootInvDiv) | exact SiegelOptimalBounds.Le.ackBound | exact SiegelOptimalBounds.AbsOfNonnegLeRflCondition.ackBound), fun τ k hk hr => ?_⟩
+        rw [singleIdentity]; have := SiegelOptimalBounds.xBound (99 * r) R₀; repeat' first | exact SiegelOptimalBounds.Le.subInProof_2 (by with_reducible assumption) | exact SiegelOptimalBounds.AbsOfNonnegLeRflCondition.polynomialInProof (by with_reducible assumption) (by positivity) | exact SiegelOptimalBounds.AbsOfNonnegLeRflCondition.sqrtInProof_2 (by with_reducible assumption) | (with_reducible first | apply SiegelOptimalBounds.Le.add | apply SiegelOptimalBounds.Le.mul | apply SiegelOptimalBounds.Le.pow | apply SiegelOptimalBounds.Le.factorial | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.ofRealIdentity_3 | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.add | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mul | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.pow | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.evalLePow | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.intermediateFieldGt | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.abs | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.valuationBound_8 | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mulInvRoot | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.rootInvPow | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.rootInvDiv) | exact SiegelOptimalBounds.Le.of_le_65536 | exact SiegelOptimalBounds.AbsOfNonnegLeRflCondition.of_abs_le_65536), fun τ k hk hr => ?_⟩
       clear β
       have e := (impLieMem g τ hk.1).1
       have hN := Nat.find_spec e
@@ -56,7 +56,7 @@ theorem centerInvariantContainsSpecial.centerInvariant (impLieMem : MinpolyIdent
           (addLePow_3 p2 (addLePow_3 p2 hX e2) p1) _).trans (pow_le_pow_right₀ (by linarith) (by omega))))
   obtain ⟨b, β, key⟩ := key (Module.finrank ℚ (matrixSymplecticGroup g ℚ) + 1)
   replace β := β.trans (SiegelOptimalBounds.valuationConditionContainsSpecialLe (SiegelOptimalBounds.integralBoundEqMin hR (by
-    simp only [Module.finrank_matrix, Module.finrank_self, Fintype.card_sum, Fintype.card_fin]; repeat' first | exact SiegelOptimalBounds.Le.subInProof_2 (by with_reducible assumption) | exact SiegelOptimalBounds.AbsOfNonnegLeRflCondition.polynomialInProof (by with_reducible assumption) (by positivity) | exact SiegelOptimalBounds.AbsOfNonnegLeRflCondition.sqrtInProof_2 (by with_reducible assumption) | (with_reducible first | apply SiegelOptimalBounds.Le.add | apply SiegelOptimalBounds.Le.mul | apply SiegelOptimalBounds.Le.pow | apply SiegelOptimalBounds.Le.primrecGtFactorial | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.ofRealIdentity_3 | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.add | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mul | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.pow | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.evalLePow | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.intermediateFieldGt | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mulIdentityNatAbs | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.valuationBound_8 | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mulInvRoot | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.rootInvPow | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.rootInvDiv) | exact SiegelOptimalBounds.Le.ackBound | exact SiegelOptimalBounds.AbsOfNonnegLeRflCondition.ackBound)))
+    simp only [Module.finrank_matrix, Module.finrank_self, Fintype.card_sum, Fintype.card_fin]; repeat' first | exact SiegelOptimalBounds.Le.subInProof_2 (by with_reducible assumption) | exact SiegelOptimalBounds.AbsOfNonnegLeRflCondition.polynomialInProof (by with_reducible assumption) (by positivity) | exact SiegelOptimalBounds.AbsOfNonnegLeRflCondition.sqrtInProof_2 (by with_reducible assumption) | (with_reducible first | apply SiegelOptimalBounds.Le.add | apply SiegelOptimalBounds.Le.mul | apply SiegelOptimalBounds.Le.pow | apply SiegelOptimalBounds.Le.factorial | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.ofRealIdentity_3 | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.add | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mul | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.pow | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.evalLePow | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.intermediateFieldGt | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.abs | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.valuationBound_8 | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mulInvRoot | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.rootInvPow | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.rootInvDiv) | exact SiegelOptimalBounds.Le.of_le_65536 | exact SiegelOptimalBounds.AbsOfNonnegLeRflCondition.of_abs_le_65536)))
   exact ⟨b, β, fun τ k hk => key τ k hk (Nat.lt_succ_of_le (Submodule.finrank_le (subDep τ).toSubmodule))⟩
 
 open SiegelOptimalBounds in
@@ -81,7 +81,7 @@ theorem leRflSubMembership (num : PrimrecPrimrecRelCondition_2) : MatrixSubgroup
   replace hβ : β ≤ R := (up hβ).trans kkImpl
   obtain ⟨C, hC, univPiFinset⟩ := T.univPiFinset_2 zmultiplesInProof (subIff_32 ⟨⟩) (cardMembership.hF1Impl cardMembership.hcomapImpl) g M _ _ valuationLtOne.base hM b factorialBoundIdentity valuationLtOne.le.1 valuationLtOne.le.2
   have htFinrankBound : 8 * M ^ 2 * C ≤ R := le_trans (up (polynomialIdentity_2 (k := 1) factorialBoundIdentity
-    (Le.mul (Le.mul Le.ackBound (Le.pow (Le.subInProof_2 (cardLeMinpoly 1 valuationLtOne.le.1)) Le.ackBound)) (Le.subInProof_2 hC)))) kkImpl
+    (Le.mul (Le.mul Le.of_le_65536 (Le.pow (Le.subInProof_2 (cardLeMinpoly 1 valuationLtOne.le.1)) Le.of_le_65536)) (Le.subInProof_2 hC)))) kkImpl
   clear kkImpl h e1 e2 hC
   have pr := isPrimitiveRoot_2 hM
   have existsEqNegOfNatSmul : IsIntegral ℚ _ := (pr.isIntegral (by positivity)).tower_top
@@ -105,8 +105,8 @@ theorem leRflSubMembership (num : PrimrecPrimrecRelCondition_2) : MatrixSubgroup
   obtain ⟨γ, hγ⟩ := valuationLtOne.red.1 τ o.1
   have fractionRingAlgebraMap := valuationLtOne.red.2.1 _ hγ
   obtain ⟨𝔥, a1, a2⟩ := (subIffSubgroup ⟨⟩ g γ τ).1 N cN
-  have residueEqZero : (0 : ℝ) < SiegelModularVarieties.N.polynomialIdentity g := by exact_mod_cast SiegelModularVarieties.N.polynomialIdentityPos g
-  obtain ⟨κ, hκ, liftExistsNatGe⟩ := leRfl_6 submoduleInProof_102 coefficientNormSubmodule g _ (one_div_pos.2 residueEqZero) R s.1 (by omega)
+  have argumentInProof_503 : (0 : ℝ) < SiegelModularVarieties.N.polynomialIdentity g := by exact_mod_cast SiegelModularVarieties.N.polynomialIdentityPos g
+  obtain ⟨κ, hκ, liftExistsNatGe⟩ := leRfl_6 submoduleInProof_102 coefficientNormSubmodule g _ (one_div_pos.2 argumentInProof_503) R s.1 (by omega)
     (by rw [one_div, inv_inv]; exact_mod_cast q2Impl)
   have l : (N + 2) ^ κ ≤ finrankEqSubmodule 16 R (Module.finrank ℚ k) := (Nat.pow_le_pow_right (by omega) hκ).trans
     (num.1 13 2 16 R _ _ s.1 (by omega) (by omega) hN)

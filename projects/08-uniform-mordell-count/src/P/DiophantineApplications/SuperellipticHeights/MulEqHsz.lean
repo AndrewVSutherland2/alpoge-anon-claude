@@ -269,12 +269,12 @@ theorem NumberFieldDerivationIndepMulEqData.derivativeInProof_18 {M n c : ℕ} {
   have hP1 := fun a => (hP a).monoMulLeMulOfNonnegRight_2 hA hc
   have IsNoetherianRingIsAlgebraicCondition := 𝓒.mulEq_3.monoMulLeMulOfNonnegRight_2 hA hc
   have valuationSubringInProof_4 := IsNoetherianRingIsAlgebraicCondition.idealQuotient_3 hA le_rfl (le_refl 1) (show 1 ≤ 2 by norm_num) hβ
-  have BinaryPolynomialImpl := (hP1 a).idealQuotient_3 hA le_rfl (le_refl 1) (show 1 ≤ 2 by norm_num) hβ
+  have argumentInProof_136 := (hP1 a).idealQuotient_3 hA le_rfl (le_refl 1) (show 1 ≤ 2 by norm_num) hβ
   have derivationSubmodule := ((hP1 a).derivativeInProof_16 hA hn hβ).idealQuotient_3 hA le_rfl (le_refl 2) (le_refl 2) hβ
   have matrixLog_2 := (IsNoetherianRingIsAlgebraicCondition.derivativeInProof_16 hA hn hβ).idealQuotient_3 hA le_rfl (le_refl 2) (le_refl 2) hβ
   have m1 := (NatDegreeCoeffCondition_10.castAddNatAdd_2 hA hn hβ valuationSubringInProof_4 derivationSubmodule).idealQuotient_3 hA (d' := 2 * n) (K' := 12) (k' := 3)
     (by omega) (by norm_num) (by norm_num) hβ
-  have prodEqMul := (NatDegreeCoeffCondition_10.castAddNatAdd_2 hA hn hβ matrixLog_2 BinaryPolynomialImpl).idealQuotient_3 hA (d' := 2 * n) (K' := 12) (k' := 3)
+  have prodEqMul := (NatDegreeCoeffCondition_10.castAddNatAdd_2 hA hn hβ matrixLog_2 argumentInProof_136).idealQuotient_3 hA (d' := 2 * n) (K' := 12) (k' := 3)
     (by omega) (by norm_num) (by norm_num) hβ
   have A1 := NatDegreeCoeffCondition_10.mulEq_5 𝓒.ε_eq (NatDegreeCoeffCondition_10.hpMono hA hβ m1 prodEqMul)
   have A2 := (NatDegreeCoeffCondition_10.sumMembership_66 (β := M + n + c + 2) Finset.univ

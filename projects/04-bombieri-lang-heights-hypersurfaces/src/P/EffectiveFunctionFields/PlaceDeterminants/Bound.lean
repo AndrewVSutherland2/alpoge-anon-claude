@@ -106,12 +106,12 @@ theorem stepValuationConditionGt (values : DerivationValuationCondition) (rootIn
     (fderivIdentity_2 : FieldRangeSubfieldCondition) (cardMembership : DerivationLamCondition) (space : DerivationCondition_2) (maximalIdealEqLog : NumberFieldPlaceCondition) (pivot : AbsoluteValueMatrixCondition_6)
     (normLeEval : ValuationIdentityLiftCondition) (transfer : SeminormMatrixCondition) (lattice : PrimesMatrixCondition_10) (short : ArithmeticCondition_171)
     (bracket : CharZeroDerivationCondition_3) (matrixCard : ArithmeticCondition_165) (limit : LiftConditionDualConditionCondition) (sum : LiftCondition_53)
-    (adjoin : LiftCondition_9) (schemeInProof_4 : LiftCondition_16) (integralIdentityCoeffIdentity : LiftCondition_54) (mvPolynomialInProof_4 : LiftBoundConditionCondition_2)
+    (adjoin : LiftCondition_9) (schemeInProof_4 : LiftCondition_16) (integralIdentityCoeffIdentity : LiftCondition_54) (argumentInProof_490 : LiftBoundConditionCondition_2)
     (mono : DerivationConditionLiftCondition) (dichotomy : LiftBoundConditionCondition) (step : BoundConditionCondition) (free : SubmoduleConditionDerivation) : CharZeroCondition_6 :=
   let liftCondition_4 := limit values maximalIdealEqLog expansion
   let matrixEqFinitePlace := integralIdentityCoeffIdentity values fderivIdentity_2 expansion (schemeInProof_4 dual expansion) liftCondition_4 (sum values maximalIdealEqLog) (normLeEval pivot).2.2
   free fderivIdentity_2 (dichotomy values rootInProof maximalIdealEqLog liftCondition_4 (short transfer lattice)) (mono matrixEqFinitePlace)
     (step values (adjoin fderivIdentity_2) (schemeInProof_4 dual expansion) (matrixCard bracket) matrixEqFinitePlace
-      (mvPolynomialInProof_4 values maximalIdealEqLog liftCondition_4 (sum values maximalIdealEqLog) (normLeEval pivot).1 (normLeEval pivot).2.1 bracket)) cardMembership space
+      (argumentInProof_490 values maximalIdealEqLog liftCondition_4 (sum values maximalIdealEqLog) (normLeEval pivot).1 (normLeEval pivot).2.1 bracket)) cardMembership space
 
 end Arithmetic.V.UltrafilterLogDerivatives.PlaceDeterminants

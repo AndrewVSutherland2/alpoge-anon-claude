@@ -19,7 +19,7 @@ def BijOnRangeCondition_2 (f : BinaryPolynomial) (α : ℝ) : Prop :=
 
 def BinaryPolynomialTotalDegreeCondition_5 : Prop := ∀ (f : BinaryPolynomial) (q : ℚ), 0 < q → 3 ≤ f.totalDegree → IsHomogeneousEvalCondition_2 f (arithmeticDeduction q) ∨ ArithmeticActionCondition f (arithmeticDeduction q)
 
-def MatrixConditionQuantitativeCondition_2 : Prop := MatrixCondition_5 → QuantitativeImpl → BinaryPolynomialTotalDegreeCondition_5
+def MatrixConditionQuantitativeCondition_2 : Prop := MatrixCondition_5 → QuadrantPowerSaving → BinaryPolynomialTotalDegreeCondition_5
 
 def BinaryPolynomialTotalDegreeCondition_10 : Prop := ∀ (f : BinaryPolynomial) (a : ℝ), 3 ≤ f.totalDegree → 0 < a → finInf f 1 f.totalDegree a = 0 →
   AtTopHQCondition (TopIdentitySignIdentityCondition 1 a) (IsHomogeneousEvalCondition_2 f)

@@ -1,5 +1,5 @@
 import Mathlib
-import P.SpecialClosureComplexity.AdicGaloisRepresentations.ArtinLSeries
+import P.SpecialClosureComplexity.AdicGaloisRepresentations.GaloisRepresentationSteps
 import P.PureShimuraVarieties.AdelicGaloisAction.ArithmeticAction
 
 set_option autoImplicit false
@@ -254,7 +254,7 @@ variable {n : ℕ} {L : LieLattice n} {S : Submodule ℂ (MatrixMvPolynomialCond
 theorem matrixMulVecMulVecEq_3 (hH : PureShimura.L.MvPolynomialIsHomogeneousCondition L G) (h : G * G' = 1) (x y : MatrixMvPolynomialCondition n ℂ) :
     PureShimura.SpecialClosureComplexity.R.lamNeZero_2 L (G *ᵥ x) (G *ᵥ y) = PureShimura.SpecialClosureComplexity.R.lamNeZero_2 L x y := by
   have k := hH.isKillingDistinct h
-  calc PureShimura.SpecialClosureComplexity.R.lamNeZero_2 L (G *ᵥ x) (G *ᵥ y) = x ⬝ᵥ (Gᵀ * isKillingDistinct L ℂ * G) *ᵥ y := by
+  calc PureShimura.SpecialClosureComplexity.R.lamNeZero_2 L (G *ᵥ x) (G *ᵥ y) = x ⬝ᵥ (Gᵀ * killingMatrix L ℂ * G) *ᵥ y := by
         rw [← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec, Matrix.dotProduct_mulVec x, Matrix.vecMul_transpose]
     _ = PureShimura.SpecialClosureComplexity.R.lamNeZero_2 L x y := by rw [k]
 
@@ -370,7 +370,7 @@ theorem CardConditionSubmonoidEndCondition (dimInProof_2 : F.LieValuationPrimesC
       have hex : e *ᵥ x = x := by
         obtain ⟨c, hc⟩ := hV hxV
         rw [← hc]; exact f.eeImpl c
-      exact f.min V (fun a ha c hc qIdentity => by rw [f.arithmeticActionImpl s (s.sub a ha) qIdentity]; exact hinv a c hc) x hxV hex hx0 b
+      exact f.min V (fun a ha c hc qIdentity => by rw [f.ad_apply_eq_ad_proj_apply s (s.sub a ha) qIdentity]; exact hinv a c hc) x hxV hex hx0 b
   · exact (isIntegral_trans (A := (⊥ : IntermediateField ℚ ℂ)) _ (IsAlgebraic.isIntegral
       ((SiegelModularVarieties.F.isAlgebraicFinrankBoundMap SiegelModularVarieties.F.cardinalInProof (⊥ : IntermediateField ℚ ℂ).toSubfield
         (IntermediateField.botEquiv ℚ ℂ).injective.countable).2.1 _

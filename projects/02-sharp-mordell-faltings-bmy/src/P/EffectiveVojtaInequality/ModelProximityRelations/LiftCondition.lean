@@ -11,17 +11,17 @@ open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoo
 open Arithmetic.WittVectorMethod.Core (ModelInProof)
 open Fintype (card)
 
-private theorem powBoundInProof_1772 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : (b + 1) ^ 3 ≤ G b := by
+private theorem powBoundInProof_1772 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : (b + 1) ^ 3 ≤ G b := by
   refine le_trans ?_ (hG.2 b)
   rcases Nat.eq_zero_or_pos b with rfl | hb
   · norm_num
   · calc (b + 1) ^ 3 ≤ (b + 2) ^ 3 := Nat.pow_le_pow_left (by omega) 3
       _ ≤ (b + 2) ^ (b + 2) := Nat.pow_le_pow_right (by omega) (by omega)
 
-private theorem bBound_2 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b ≤ G b :=
+private theorem bBound_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b :=
   (Nat.le_succ b).trans ((Nat.le_self_pow (by norm_num) _).trans (powBoundInProof_1772 hG b))
 
-private theorem powLePowLeftPowLePowRightLe_4 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : 4 ≤ G b :=
+private theorem powLePowLeftPowLePowRightLe_4 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : 4 ≤ G b :=
   calc 4 = 2 ^ 2 := by norm_num
     _ ≤ (b + 2) ^ 2 := Nat.pow_le_pow_left (by omega) 2
     _ ≤ (b + 2) ^ (b + 2) := Nat.pow_le_pow_right (by omega) (by omega)
@@ -49,7 +49,7 @@ private theorem boundedDegree_34 {γ ι ζ φ : Type} {𝒜 : UniformlyEncardCon
   ⟨boundedDegree_8 h hA.1, boundedDegree_29 h hA.2.1, fun f i => boundedDegree_29 h (hA.2.2.1 f i),
     fun f => boundedDegree_29 h (hA.2.2.2 f)⟩
 
-private theorem addBound_752 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : 2 * (b * b) + 3 * b + 1 ≤ G b := by
+private theorem addBound_752 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : 2 * (b * b) + 3 * b + 1 ≤ G b := by
   refine le_trans ?_ (powBoundInProof_1772 hG b)
   have : 0 ≤ b * b * b := Nat.zero_le _
   nlinarith
@@ -128,9 +128,9 @@ theorem liftCondition_27 : LiftCondition_31 := by
   have hMonoIdentity_64 : e ≤ g₂ := hExpIdentity_6.trans (mono (mono (mono (mono (mono hgg')))))
   have hHgg : 4 ≤ g₂ := powLePowLeftPowLePowRightLe_4 subgroupNormSq _
   have hHzint : g₂ ≤ G g₂ := hself g₂
-  have hMaxCard : n + max e p₀ + e + d + card γ + card (Fin s) + card Bool + card (TowerConstantsImpl Φ s) +
+  have hMaxCard : n + max e p₀ + e + d + card γ + card (Fin s) + card Bool + card (FrameCoordIndex Φ s) +
       card 𝒞 ≤ G g₂ := by
-    simp only [TowerConstantsImpl, Fintype.card_sum, Fintype.card_option, Fintype.card_fin, Fintype.card_bool]
+    simp only [FrameCoordIndex, Fintype.card_sum, Fintype.card_option, Fintype.card_fin, Fintype.card_bool]
     have h1 := addBound_752 subgroupNormSq g₂
     have h2 : max e p₀ ≤ e + p₀ := max_le (by omega) (by omega)
     have h3 : 4 * g₂ ≤ g₂ * g₂ := Nat.mul_le_mul_right g₂ hHgg
@@ -138,7 +138,7 @@ theorem liftCondition_27 : LiftCondition_31 := by
   have hMulBound_24 : (g : ℝ) ≤ G g₂ := by exact_mod_cast hgg'.trans (hBBound_16.trans (hAddEqBy_31.trans hHzint))
   have hCoeToNNRealIdentity_4 : (g' : ℝ) ≤ G g₂ := by exact_mod_cast hBBound_16.trans (hAddEqBy_31.trans hHzint)
   have hr0 : 0 < r := pos_of_mul_pos_right (by linarith) (Nat.cast_nonneg g')
-  obtain ⟨ρ, hρ, hDenIdentity_3⟩ := product γ (Fin s) Bool (TowerConstantsImpl Φ s) 𝒞 𝒜 I n (max e p₀) e d (G g₂) 1
+  obtain ⟨ρ, hρ, hDenIdentity_3⟩ := product γ (Fin s) Bool (FrameCoordIndex Φ s) 𝒞 𝒜 I n (max e p₀) e d (G g₂) 1
     (max (max C C') 0) r trivial hn (hEt I elimPos) unitInProof_2 hMaxCard (boundedDegree_34 hHzint hFormHeightCover_2)
     (by rw [mul_one]; exact_mod_cast (hHgg.trans hHzint).trans' (by norm_num))
     (max_le (max_le (hExpSymNonneg.trans hMulBound_24) (hC'.trans hCoeToNNRealIdentity_4)) (Nat.cast_nonneg _))

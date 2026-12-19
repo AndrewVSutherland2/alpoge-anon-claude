@@ -6,11 +6,11 @@ namespace ProjectiveVarieties
 open MvPolynomial Arithmetic Arithmetic.Hyperbolic
 
 theorem subringFieldMap : SubmonoidCondition_3 → PtsDetIdentityCondition → IdealAddSubmonoidCondition := by
-  intro evalEqFderiv subringInProof_22 N P u y B k pr hUNotMemP differentiableAtGtTop grImpl
+  intro argumentInProof_463 subringInProof_22 N P u y B k pr hUNotMemP differentiableAtGtTop grImpl
   obtain ⟨K, _, _, π, mvPolynomialIff, fr⟩ := sourceInProof_5.field P pr
   obtain ⟨n, ξ, hIsTranscendenceBasisEqBy_2⟩ := sourceInProof_5.valuationEqOne_4 fr
   obtain ⟨x, x0, x1, x2Impl⟩ := sourceInProof_5.cardIdentity fr
-  obtain ⟨t, Δ, Z, ⟨hd, ⟨Q, hQ, -, natDegreeBound⟩, -⟩, hS⟩ := evalEqFderiv ℂ K (Option (Fin N)) n ξ (fun o => o.elim (π u)⁻¹ fun i => π (X i))
+  obtain ⟨t, Δ, Z, ⟨hd, ⟨Q, hQ, -, natDegreeBound⟩, -⟩, hS⟩ := argumentInProof_463 ℂ K (Option (Fin N)) n ξ (fun o => o.elim (π u)⁻¹ fun i => π (X i))
     ⟨⟨N, x, x0, x1, x2Impl⟩⟩ hIsTranscendenceBasisEqBy_2
   choose S hS using hS
   have hd' : Δ = Z.metricStrictBound := (hd.trans (map_id Δ)).symm

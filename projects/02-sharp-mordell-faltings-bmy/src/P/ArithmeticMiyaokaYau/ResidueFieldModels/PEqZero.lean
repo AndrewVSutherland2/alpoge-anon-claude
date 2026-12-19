@@ -91,7 +91,7 @@ theorem pEqZero (hK : CMFieldPropertiesCentreSmoothCurve) (hL : CardInjectiveSup
       rw [map_mul, map_mul] at h5
       linear_combination -h5
     · exact ⟨1, b, 0, one_ne_zero, fun s a _ h2 h3 => absurd ⟨s, a, h2, h3⟩ h1⟩
-  choose w b s₀ finsuppStrictBound hw using elimBound
+  choose w b s₀ argumentInProof_399 hw using elimBound
   choose Z hZImpl using fun l => (hB.patch (i l)).fin.out
   obtain ⟨A, φ, h1, h2⟩ := formallySmoothIsLocalRing ρ ((residue Q).comp ι) (Finset.univ.image c ∪
     (Finset.univ.image (fun p : Fin r × Fin r => w p.1 p.2) ∪ Finset.univ.biUnion fun l => (Z l).image (e l)))
@@ -116,7 +116,7 @@ theorem pEqZero (hK : CMFieldPropertiesCentreSmoothCurve) (hL : CardInjectiveSup
     have h6Impl := congrArg φ (show (⟨_, mem l' s⟩ * ⟨_, w1Impl⟩ : A) = ⟨_, mem l' (s₀ l l')⟩ * (⟨_, mem l' s⟩ * ⟨_, mem l (b l l')⟩ -
       ⟨_, mem l' a⟩) from Subtype.ext (hw l l' s a hl (fun h7 => h3 ((congrArg φ (Subtype.ext h7)).trans (map_zero φ))) h4))
     rw [map_mul, map_mul, map_sub, map_mul] at h6Impl
-    exact mul_ne_zero h3 (w2Impl (finsuppStrictBound l l')) (h6Impl.trans (mul_eq_zero_of_right _ (sub_eq_zero.2 h5)))
+    exact mul_ne_zero h3 (w2Impl (argumentInProof_399 l l')) (h6Impl.trans (mul_eq_zero_of_right _ (sub_eq_zero.2 h5)))
   · have h3 := congrArg φ (show ∑ l, (⟨_, c1 l⟩ * ⟨_, mem l (g (i l) j)⟩ : A) = 0 from Subtype.ext (by
       simpa using congrFun hc j))
     simp only [map_sum, map_mul, map_zero] at h3

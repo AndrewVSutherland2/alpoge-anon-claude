@@ -26,8 +26,8 @@ theorem powBoundInProof_179 (p1 : IntegralClosureBounds.colIdentityMemValuationS
   rw [Int.abs_eq_natAbs] at this
   exact_mod_cast this
 
-theorem leMulOfPosRight (p1 : IntegralClosureBounds.colIdentityMemValuationSubring) {E₀ G : ℕ → ℕ} (h : Arithmetic.PointsImpl.MvPolynomialCardCondition_8 E₀)
-    (hG : ∀ Z, ContainsSpecialLinearImpl Z → E₀ (4 * Z) * (3 * (E₀ (4 * Z)).factorial) ≤ G Z) : H.MvPolynomialContainsSpecialLinear_2 G := by
+theorem leMulOfPosRight (p1 : IntegralClosureBounds.colIdentityMemValuationSubring) {E₀ G : ℕ → ℕ} (h : Arithmetic.ExplicitTowerBounds.MvPolynomialCardCondition_8 E₀)
+    (hG : ∀ Z, IsLarge Z → E₀ (4 * Z) * (3 * (E₀ (4 * Z)).factorial) ≤ G Z) : H.MvPolynomialContainsSpecialLinear_2 G := by
   intro σ ν _ _ _ _ ρ Z hZImpl hc hρ F _ _ x v hT hI A B A1 B1Impl
   classical
   have b2Impl := hG Z hZImpl
@@ -46,7 +46,7 @@ theorem leMulOfPosRight (p1 : IntegralClosureBounds.colIdentityMemValuationSubri
   have subgroupInProof_2 : Bounded g (1 : MvPolynomial (σ ⊕ ν) ℤ) := smImpl _ fun t r h1 h2 => by
     rw [map_one, norm_one, pow_one]; push_cast; linarith
   have g0Impl : Z * Z + Z ≤ 2 ^ 2 ^ g := by
-    have h1 := idealLeValuationBound hZImpl
+    have h1 := mul_self_le_two_pow_of_isLarge hZImpl
     have h2 := Z.lt_two_pow_self
     have h3 : 2 ^ (Z + 1) ≤ 2 ^ 2 ^ g := Nat.pow_le_pow_right two_pos (le_trans (by omega) g.lt_two_pow_self.le)
     rw [pow_succ] at h3
@@ -102,12 +102,12 @@ theorem leMulOfPosRight (p1 : IntegralClosureBounds.colIdentityMemValuationSubri
     nlinarith
 
 theorem arithmeticPoints_7 (p1 : IntegralClosureBounds.colIdentityMemValuationSubring) : H.MvPolynomialContainsSpecialLinear_2 (iteratedTower 40) :=
-  leMulOfPosRight p1 (Arithmetic.PointsImpl.hcardHv Arithmetic.AllDegreesForm.UniformVojtaSteps.valueNonnegUnfold _ Arithmetic.PointsImpl.towerCondition) fun Z hZImpl => by
+  leMulOfPosRight p1 (Arithmetic.ExplicitTowerBounds.hcardHv Arithmetic.AllDegreesForm.UniformVojtaSteps.valueNonnegUnfold _ Arithmetic.ExplicitTowerBounds.towerCondition) fun Z hZImpl => by
     have e : ∀ x, AbcStatement.tower 3 x = 2 ^ 2 ^ 2 ^ x := fun _ => rfl
     have hn := le_refl Z
     refine (?_ : Le 40 Z _) hZImpl
     beta_reduce
     rw [e]
-    repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.primrecGtFactorial | apply Le.max | apply Le.intermediateFieldGt | apply lamDivLeSelf) | exact Le.ackBound
+    repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.factorial | apply Le.max | apply Le.sub | apply lamDivLeSelf) | exact Le.of_le_65536
 
 end MixedSiegelBounds.G

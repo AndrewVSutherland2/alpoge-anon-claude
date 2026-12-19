@@ -59,7 +59,7 @@ theorem fieldToAlgebra_2 (k : CMFieldPropertiesCentreSmoothCurve) (c : CardInjec
   obtain ⟨n, B, θ, hA, hN⟩ :=
     valuationConditionIff k (isDiscreteValuationRingHrestMap k closedCondition (closedCondition_6 k) (closedCondition_5 k) rootArithmetic (hrangeToAlgebra k)) hS hONeTop hd hM
   exact iffFinitePlaceValuationSubring closedCondition (hdiscConst k closedCondition) (evalEqUniv_2 k c).schemeInProof_3
-    (closedCondition_10 closedCondition closedCondition_7 (closedCondition_3 k) closedCondition_12) F C.field (k.uniformMordellCountSharpEqRoot F C).1 K X d hcongInProof_4.2 ⟨t, ht⟩ hXD l O n B θ μ q v
+    (closedCondition_10 closedCondition closedCondition_7 (closedCondition_3 k) closedCondition_12) F C.field (k.functionFieldGenusAndPoints F C).1 K X d hcongInProof_4.2 ⟨t, ht⟩ hXD l O n B θ μ q v
     hONeTop hd hg hPowEqMapMul hvImpl q0 q1Impl hq hA hN
 
 end Arithmetic.Parshin.SlopeInequality

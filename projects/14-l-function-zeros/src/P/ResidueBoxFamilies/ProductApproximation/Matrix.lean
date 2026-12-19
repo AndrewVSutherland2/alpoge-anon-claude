@@ -8,7 +8,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.LieSubNormalizerClsData
+namespace ArtinLSeries.ProductFamilyEstimates.LieSubNormalizerClsData
 
 open ArtinLSeries.BoxShearEstimates
 
@@ -23,4 +23,4 @@ def matrixInProof_374 (h₀ : ℕ) (P : σ → MatrixInProof) : σ × Fin (2 ^ h
 def matrixInProof_171 (h₀ : ℕ) (P : σ → MatrixInProof) : σ × Fin (2 ^ h₀) → MatrixInProof := fun x j k =>
   if ((x.2 : ℕ) : ℝ≥0) + 1 ≤ (2 : ℝ≥0) ^ h₀ * P x.1 j k then 1 else 0
 
-end ArtinLSeries.CutOutInWeightImpl.LieSubNormalizerClsData
+end ArtinLSeries.ProductFamilyEstimates.LieSubNormalizerClsData

@@ -3,7 +3,7 @@ import P.DiophantineApplications.FourTermFunctionFields.ArithmeticCondition
 
 noncomputable section
 namespace Arithmetic.LevelSeven.Field
-open Classical MvPolynomial Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Arithmetic.LevelSeven.ExplicitInequalitiesImpl IntermediateField NumberField Height Module
+open Classical MvPolynomial Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Arithmetic.LevelSeven.ExplicitInequalitiesImpl IntermediateField NumberField Height Module
 open IsDedekindDomain TwoAdicEighthPowers
 
 section SectionsConesFramesSeparatesData
@@ -39,7 +39,7 @@ def bound (k n d : ℕ) (G G' : ℕ → ℕ) (A : ℕ → ℕ → ℕ → ℕ �
     A p.1 (oneLeMulOfOneLeOfOneLe_3 n) p.2 (2 * boundRangeBound_2 n)) * (1 + G' (d * boundRangeBound G n) * (1 + boundRangeBound G n)) + (boundRangeBound G n + boundRange n) ^ 7)
 def ArithmeticCondition_3 (e : ℕ → ℕ) (C : ℕ → ℕ → ℕ) (G G' : ℕ → ℕ) (A : ℕ → ℕ → ℕ → ℕ → ℕ) : Prop :=
   ∀ (F : Type) [Field F] [NumberField F] (s : Fin 4 → F), IsNondegenerateZeroSum s →
-    (BoxCondition_2 fun i => algebraMap F (AlgebraicClosure F) (s i)) ∨ logHeight s ≤ (2 * boundRangeBound_2 ((e 3 + 3) ^ 3) : ℕ) * countHeightOneSpectrum s +
+    (IsExceptionalEighthPowers fun i => algebraMap F (AlgebraicClosure F) (s i)) ∨ logHeight s ≤ (2 * boundRangeBound_2 ((e 3 + 3) ^ 3) : ℕ) * countHeightOneSpectrum s +
       bound (C 3 (finrank ℚ F)) ((e 3 + 3) ^ 3) (finrank ℚ F) G G' A * (1 + Real.log |(discr F : ℝ)|)
 
 section
@@ -63,8 +63,8 @@ structure CardSubmoduleCondition_3 (L : Type) [Field L] [Algebra k L] (x y : L) 
   cover : MatrixDerivationCondition n f ∧ ElimCondition_2 c f Φ
   field : IsCurveFunctionField k L ∧ Transcendental k x ∧ k⟮x, y⟯ = ⊤ ∧ aeval ![x, y] Φ = 0 ∧ IsNondegenerateZeroSum (natDegreeNeEval c 1 x y)
 def FormsNcardCondition {L : Type} [Field L] [Algebra k L] (x y : L) : Prop := ∃ (T : Finset (Valuation L Γ))
-  (cl : _ → Fin 4 × Fin 7), (∀ v, v ∈ T ↔ PlaceImpl k v ∧ (∃ t, primrecSucc (v t) = 1) ∧ v (Polynomial.aeval x f) < 1) ∧
-  (∀ v ∈ T, (cl v).2 = 0 ∨ primrecSucc (v (natDegreeNeEval c 1 x y (cl v).1)) = (cl v).2) ∧
+  (cl : _ → Fin 4 × Fin 7), (∀ v, v ∈ T ↔ PlaceImpl k v ∧ (∃ t, ord (v t) = 1) ∧ v (Polynomial.aeval x f) < 1) ∧
+  (∀ v ∈ T, (cl v).2 = 0 ∨ ord (v (natDegreeNeEval c 1 x y (cl v).1)) = (cl v).2) ∧
   ∑ v ∈ T, 84 / finInf (cl v).2 + 168 * Φ.totalDegree < 84 * Φ.totalDegree * f.natDegree
 def sumsTailGt (P : MvPolynomial (Fin 2) k) : Prop := SubringLamCondition n k Q P ∧ ∃ r : Fin n → Polynomial k,
   (∀ j, SubringLamCondition n k Q (Polynomial.aeval (X 0) (r j))) ∧
@@ -95,11 +95,11 @@ def AnalyticOnNhdSubfieldCondition : Prop := TagMatrixIccData fun n Ψ c _ _ _ =
 def ArithmeticCondition : Prop := TagMatrixIccData fun n Ψ c _ _ _ => ∀ f, MatrixDerivationCondition n f → ElimCondition_2 c f (map (Int.castRingHom ℂ) Ψ) →
   MvPolynomialCastRingHomCondition_3 n Ψ fun Φ : MvPolynomial (Fin 2) ℂ => ∃ (L : Type) (_ : Field L) (_ : Algebra ℂ L) (x y : L), CardSubmoduleCondition_3 n c f Φ L x y
 def CountImpl : Prop := ∀ n c f (Φ : MvPolynomial (Fin 2) ℂ) (L : Type) [Field L] [Algebra ℂ L] (x y : L),
-  CardSubmoduleCondition_3 n c f Φ L x y → FormsNcardCondition c f Φ x y ∨ BoxCondition_2 fun i => algebraMap L (AlgebraicClosure L) (natDegreeNeEval c 1 x y i)
+  CardSubmoduleCondition_3 n c f Φ L x y → FormsNcardCondition c f Φ x y ∨ IsExceptionalEighthPowers fun i => algebraMap L (AlgebraicClosure L) (natDegreeNeEval c 1 x y i)
 def CharZeroIsAlgClosedCondition_9 : Prop := ∀ n c f (Φ : MvPolynomial (Fin 2) ℂ) (L : Type) [Field L] [Algebra ℂ L] (x y : L),
   CardSubmoduleCondition_3 n c f Φ L x y → FormsNcardCondition c f Φ x y → MonicCondition n c f Φ fun _ => True
 def ArithmeticActionCondition : Prop := TagMatrixIccData fun {F} _ _ _ Ψ c s _ _ => ∀ (L : Type) [Field L] [CharZero L] (x y : L),
-  Transcendental ℚ x → aeval ![x, y] Ψ = 0 → BoxCondition_2 (natDegreeNeEval c 1 x y) → BoxCondition_2 fun i => algebraMap F (AlgebraicClosure F) (s i)
+  Transcendental ℚ x → aeval ![x, y] Ψ = 0 → IsExceptionalEighthPowers (natDegreeNeEval c 1 x y) → IsExceptionalEighthPowers fun i => algebraMap F (AlgebraicClosure F) (s i)
 def ConeConeCondition : Prop := TagMatrixIccData fun n Ψ c _ _ _ => ∀ G f, MvPolynomialCardCondition_15 G → MatrixDerivationCondition n f →
   (MvPolynomialCastRingHomCondition_3 n Ψ fun Φ : MvPolynomial (Fin 2) ℂ => MonicCondition n c f Φ fun _ => True) →
   ∃ (E : Type) (_ : Field E) (_ : NumberField E), NumberFieldFinrankCondition_76 (boundRangeBound G n) (boundRangeBound G n) E ∧

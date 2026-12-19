@@ -177,7 +177,7 @@ theorem submoduleSubsetSpan_3 : ModelConditionCondition_92 := by
   obtain ⟨l, hl⟩ := exists_nat_gt ((c + 1) / (ε / 2))
   have hclImpl : (c : ℝ) + 1 ≤ l * (ε / 2) := ((div_lt_iff₀ hε2).1 hl).le
   have hLogEqMulPos : (0 : ℝ) < l := lt_of_le_of_lt (by positivity) hl
-  have hAlgebraMapNeZero : 0 < l := by exact_mod_cast hLogEqMulPos
+  have argumentInProof_405 : 0 < l := by exact_mod_cast hLogEqMulPos
   obtain ⟨r, W, hW, hHfhol_10⟩ := hdom l
   have key : ∀ D : ℝ, 0 ≤ D → (∀ k : ℕ, 1 ≤ k → (dim (U.isBoundedAtImInftyGtModularForm ((k : ℝ) • (l : ℝ) • φ')) : ℝ) ≤
       D * ((k + (n + 1)).choose (n + 1) : ℕ)) → (l : ℝ) ^ (n + 1) * U.integralIdentity φ ≤ D := by
@@ -229,7 +229,7 @@ theorem submoduleSubsetSpan_3 : ModelConditionCondition_92 := by
     intro x hx
     rw [hBaseChangeDistinct] at hx
     exact hx.1
-  refine ⟨V, l, hAlgebraMapNeZero, ⟨⟨J, hUV⟩, h', ?_, hExpEqMulPos⟩, ?_⟩
+  refine ⟨V, l, argumentInProof_405, ⟨⟨J, hUV⟩, h', ?_, hExpEqMulPos⟩, ?_⟩
   · obtain ⟨t2SpaceInProof_4, hoff, C, hC⟩ := hHfhol_11
     refine ⟨t2SpaceInProof_4, hoff, max C 0, fun x hx => ?_⟩
     have hle : ((l : ℝ) • φ' + (c : ℝ) • U.α + U.α - V.α) x ≤ ((l : ℝ) • (φ + ε • U.α) - V.α) x := by

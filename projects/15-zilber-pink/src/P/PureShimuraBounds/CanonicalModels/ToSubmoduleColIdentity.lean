@@ -15,13 +15,13 @@ theorem evalIdentity_270 {σ : Type} [Fintype σ] {j : ℕ} {P : MvPolynomial σ
   have : ∑ i, d i = j := by rw [← p (mem_support_iff.1 hd), Finsupp.weight_apply, Finsupp.sum_fintype _ _ (by simp)]; simp
   simp only [mul_pow, Finset.prod_mul_distrib, Finset.prod_pow_eq_pow_sum, this]
   ring
-theorem aevalInProof_7 {Z r : ℕ} {P : MvPolynomial (Fin r) ℂ} (z : ContainsSpecialLinearImpl Z) (l : r ≤ Z) (p : matrixInProof_9 Z P) {x : Fin r → ℂ} (s : ∀ i, IsAlgebraicSubringCondition Z (x i)) :
+theorem aevalInProof_7 {Z r : ℕ} {P : MvPolynomial (Fin r) ℂ} (z : IsLarge Z) (l : r ≤ Z) (p : matrixInProof_9 Z P) {x : Fin r → ℂ} (s : ∀ i, IsAlgebraicSubringCondition Z (x i)) :
     IsAlgebraicSubringCondition (A 1 Z) (eval x P) := by
   have : mulIdentity (cardGt z) r 0 := ⟨l⟩
   have : CsImpl ℂ (cardGt z) x 0 := ⟨fun y => s y.1⟩
   have := valuationSubringInProof.aevalEqEval (s := cardGt z) p
   exact impOfNatLe (K.integralBound (K := ℂ) (cardGt z) 99 (b := eval x P) (by decide) ()) (cardGtMvPolynomial z 99)
-theorem mulIdentityCardGt_5 {Z j r : ℕ} (z : ContainsSpecialLinearImpl Z) (l : j ≤ Z) {x : Fin r → ℂ} (s : ∀ i, IsAlgebraicSubringCondition Z (x i)) (I : Fin j → Fin r) :
+theorem mulIdentityCardGt_5 {Z j r : ℕ} (z : IsLarge Z) (l : j ≤ Z) {x : Fin r → ℂ} (s : ∀ i, IsAlgebraicSubringCondition Z (x i)) (I : Fin j → Fin r) :
     IsAlgebraicSubringCondition (A 1 Z) (∏ l, x (I l)) := by
   have : mulIdentity (cardGt z) j 0 := ⟨l⟩
   have : ∀ i, CsImpl ℂ (cardGt z) (x i) 0 := fun i => ⟨fun _ => s i⟩
@@ -43,7 +43,7 @@ theorem toSubmoduleColIdentity (boundedDegreePolynomial : SubringBaseCondition) 
   obtain ⟨k, k1Impl, e, u, θ, u0, normIff, hθ⟩ := IsHomogeneousMaxSizeTheory.evalDistinct_14 normLeC v.1 v.2.1 primeInProof.2 (Nat.succ_pos _) (Q := P) (fun I => ⟨(hP I).1, fun t' =>
     IsHomogeneousMaxSizeTheory.valuationBound_31 (pr D M w r η β I v.1 v.2.1 (IsHomogeneousMaxSizeTheory.subringGt_2 primeInProof.2) hβ).2.1 (t' / t) fun y x =>
       ((congrArg (t' / t * ·) ((hP I).2.2 y x)).trans (by rw [← mul_assoc, div_mul_cancel₀ _ t0])).symm⟩) nz
-  have b : ContainsSpecialLinearImpl (F B) := q.sd.1.trans (l.trans (succHG g B))
+  have b : IsLarge (F B) := q.sd.1.trans (l.trans (succHG g B))
   have : mulIdentity (cardGt b) w 0 := ⟨le_of_add_le_left sz⟩
   have : mulIdentity (cardGt b) r 0 := ⟨le_of_add_le_right sz⟩
   have : mulIdentity (cardGt b) (W.existsFderivContDiff D) 0 := ⟨((Nat.div_le_self _ _).trans (Matrix.rank_le_width _)).trans (q.sd.2.1.1.trans (l.trans (succHG g B)))⟩
@@ -58,7 +58,7 @@ theorem toSubmoduleColIdentity (boundedDegreePolynomial : SubringBaseCondition) 
     exact q1Impl.coeff_eq_zero (by simp)
   obtain ⟨-, s, s0, hs⟩ := va B' l' y cm
   have m1 : G (F B) ≤ G (F B') := subgroupNormSq.mono (g.mono l')
-  have z : ContainsSpecialLinearImpl (G (F B')) := b.trans ((succHG subgroupNormSq _).trans m1)
+  have z : IsLarge (G (F B')) := b.trans ((succHG subgroupNormSq _).trans m1)
   have hs' := fun i => impOfNatLe (hs i) (succHG subgroupNormSq _)
   refine ⟨s ^ (w * (W.existsFderivContDiff D + 1) + 1) / u, div_ne_zero (pow_ne_zero _ s0) u0, fun i =>
     impOfNatLe (R := A 1 (G (F B'))) ?_ ((a1 _).trans ((subgroupNormSq.mono (subgroupNormSq.mono (subgroupInProof_16 B'))).trans (top B')))⟩

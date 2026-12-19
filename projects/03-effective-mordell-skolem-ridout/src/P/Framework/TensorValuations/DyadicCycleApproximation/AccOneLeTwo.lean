@@ -9,12 +9,12 @@ open Finset
 namespace ArithmeticProofFramework.ForAllDataTranscendentalCondition
 open DyadicCycleBound
 
-variable {X : Type} {a : X → ℤ} {ValuationCondition zMod_275 : (X → ℤ) → Prop} {J J' lo hi acc z b : ℕ}
+variable {X : Type} {a : X → ℤ} {argumentInProof_520 zMod_275 : (X → ℤ) → Prop} {J J' lo hi acc z b : ℕ}
 
-theorem MvPolynomialHouseExpHouseData.imageLeTrans {ι : Type} (s : Finset ι) (h0 : ValuationCondition 0) (hhi : 0 < hi) (hJImpl : #s ≤ J)
-    (t : ι → X → ℤ) (h : ι → ℤ) (E Z : X → ℤ) (ht : ∀ j ∈ s, ValuationCondition (t j) ∧ -(lo : ℤ) ≤ h j ∧ h j < hi)
+theorem MvPolynomialHouseExpHouseData.imageLeTrans {ι : Type} (s : Finset ι) (h0 : argumentInProof_520 0) (hhi : 0 < hi) (hJImpl : #s ≤ J)
+    (t : ι → X → ℤ) (h : ι → ℤ) (E Z : X → ℤ) (ht : ∀ j ∈ s, argumentInProof_520 (t j) ∧ -(lo : ℤ) ≤ h j ∧ h j < hi)
     (H : ∀ x, (a x : ℚ) = ∑ j ∈ s, (2 : ℚ) ^ h j * t j x + E x / (2 : ℚ) ^ lo + (2 : ℚ) ^ hi * Z x ∧
-      |(E x : ℚ) / (2 : ℚ) ^ lo| ≤ 1 / 2 ^ acc ∧ |Z x| ≤ 2 ^ z) : MvPolynomialHouseExpHouseData a ValuationCondition J lo hi acc z := by
+      |(E x : ℚ) / (2 : ℚ) ^ lo| ≤ 1 / 2 ^ acc ∧ |Z x| ≤ 2 ^ z) : MvPolynomialHouseExpHouseData a argumentInProof_520 J lo hi acc z := by
   obtain ⟨e⟩ := Function.Embedding.nonempty_of_card_le (α := s) (β := Fin J) (by simpa using hJImpl)
   have he := e.injective
   refine ⟨Function.extend e (fun j => t j) 0, Function.extend e (fun j => h j) 0, E, Z, fun j => ?_, fun x => ?_⟩
@@ -94,11 +94,11 @@ private theorem mulBoundInProof_79 {a Z : ℤ} {t : Fin J → ℤ} {h : Fin J �
     nlinarith
   exact_mod_cast (le_of_mul_le_mul_left h5 (by positivity)).trans h4
 
-theorem valuationConditionAcc {X : Type} {a : X → ℤ} {ValuationCondition : (X → ℤ) → Prop} (h0 : ValuationCondition 0) {J J' lo hi acc z b : ℕ}
-    (hhi : 0 < hi) (t : Fin J → X → ℤ) (ht : ∀ j, ValuationCondition (t j)) (h : Fin J → ℕ) (Z : X → ℤ)
+theorem valuationConditionAcc {X : Type} {a : X → ℤ} {argumentInProof_520 : (X → ℤ) → Prop} (h0 : argumentInProof_520 0) {J J' lo hi acc z b : ℕ}
+    (hhi : 0 < hi) (t : Fin J → X → ℤ) (ht : ∀ j, argumentInProof_520 (t j)) (h : Fin J → ℕ) (Z : X → ℤ)
     (hb : ∀ x, |a x| ≤ 2 ^ b ∧ ∑ j, |t j x| ≤ 2 ^ b) (hlo : acc + b + 1 ≤ lo) (hz : b + 2 ≤ z) (hJImpl : J ≤ J')
     (H : ∀ x, |(1 / 2 ^ hi : ℝ) * a x - ∑ j, (t j x : ℝ) / 2 ^ h j - Z x| ≤ 1 / 2 ^ (hi + acc + 1)) :
-    MvPolynomialHouseExpHouseData a ValuationCondition J' lo hi acc z := by
+    MvPolynomialHouseExpHouseData a argumentInProof_520 J' lo hi acc z := by
   set s : Finset (Fin J) := {j | 0 < h j ∧ h j ≤ hi + lo} with hs
   set W : X → ℤ := fun x => Z x + ∑ j with h j = 0, t j x with hW
   set E : X → ℤ := fun x => 2 ^ lo * (a x - 2 ^ hi * W x) - ∑ j ∈ s, 2 ^ (hi + lo - h j) * t j x with hE
@@ -125,9 +125,9 @@ theorem valuationConditionAcc {X : Type} {a : X → ℤ} {ValuationCondition : (
     push_cast at h1 ⊢
     simpa only [hW, Int.cast_add, Int.cast_sum] using h1
 
-theorem MvPolynomialHouseExpHouseData.accInProof {X : Type} {a : X → ℤ} {ValuationCondition zMod_275 : (X → ℤ) → Prop} {J lo hi acc z : ℕ}
-    (hsum : ∀ (t : Fin J → X → ℤ) (s : Finset (Fin J)), (∀ j, ValuationCondition (t j)) → zMod_275 (∑ j ∈ s, t j))
-    (h : MvPolynomialHouseExpHouseData a ValuationCondition J lo hi acc z) : MvPolynomialHouseExpHouseData a zMod_275 (lo + hi) lo hi acc z := by
+theorem MvPolynomialHouseExpHouseData.accInProof {X : Type} {a : X → ℤ} {argumentInProof_520 zMod_275 : (X → ℤ) → Prop} {J lo hi acc z : ℕ}
+    (hsum : ∀ (t : Fin J → X → ℤ) (s : Finset (Fin J)), (∀ j, argumentInProof_520 (t j)) → zMod_275 (∑ j ∈ s, t j))
+    (h : MvPolynomialHouseExpHouseData a argumentInProof_520 J lo hi acc z) : MvPolynomialHouseExpHouseData a zMod_275 (lo + hi) lo hi acc z := by
   obtain ⟨t, h, E, Z, ht, H⟩ := h
   let g : Fin J → Fin (lo + hi) := fun j => ⟨(h j + lo).toNat, by have := (ht j).2; omega⟩
   refine ⟨fun e => ∑ j with g j = e, t j, fun e => (e : ℤ) - lo, E, Z,

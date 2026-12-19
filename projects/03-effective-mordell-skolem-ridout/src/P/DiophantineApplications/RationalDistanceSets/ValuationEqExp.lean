@@ -93,7 +93,7 @@ private theorem valuationEqOne_187 (hk : ∀ c : k, P.valuation L (algebraMap k 
       · exact ⟨p, hp.irreducible, hAevalEqPow⟩
       · rw [le_antisymm (valuationLeOne_28 v hk hw p) (not_lt.1 hAevalEqPow), one_mul] at hlt
         exact ih hf hlt
-  obtain ⟨g, hg, hEvalEqZero⟩ := key g0Impl hValueNeZero_55 hg0
+  obtain ⟨g, hg, argumentInProof_411⟩ := key g0Impl hValueNeZero_55 hg0
   obtain ⟨a, b, hab⟩ := hg.separable
   have hAevalIdentity_117 : v (aeval w (derivative g)) = 1 := by
     refine le_antisymm (valuationLeOne_28 v hk hw _) (not_lt.1 fun hlt => ?_)
@@ -102,12 +102,12 @@ private theorem valuationEqOne_187 (hk : ∀ c : k, P.valuation L (algebraMap k 
     have h2 := congrArg v h1
     rw [map_one] at h2
     refine absurd ((h2.symm.le.trans (v.map_add _ _)).trans_lt (max_lt ?_ ?_)) (lt_irrefl 1)
-    · rw [map_mul]; exact (mul_le_of_le_one_left' (valuationLeOne_28 v hk hw a)).trans_lt hEvalEqZero
+    · rw [map_mul]; exact (mul_le_of_le_one_left' (valuationLeOne_28 v hk hw a)).trans_lt argumentInProof_411
     · rw [map_mul]; exact (mul_le_of_le_one_left' (valuationLeOne_28 v hk hw b)).trans_lt hlt
   refine ⟨g, ?_, ?_⟩
   · rw [← sub_add_cancel (aeval u g) (aeval w g)]
     exact (v.map_add _ _).trans_lt
-      (max_lt ((aevalLeSub_2 v hk hu hw g).trans_lt huw) hEvalEqZero)
+      (max_lt ((aevalLeSub_2 v hk hu hw g).trans_lt huw) argumentInProof_411)
   · rw [← add_sub_cancel (aeval w (derivative g)) (aeval u (derivative g)),
       v.map_add_eq_of_lt_left, hAevalIdentity_117]
     rw [hAevalIdentity_117]
@@ -147,13 +147,13 @@ private theorem valuationLeMax_3 (δ : Derivation k L L)
     obtain ⟨g, hg, hg'⟩ := valuationEqOne_187 P hk hres hu
     set realInProof_14 := algebraMap B L π
     have hValuationLtOne : v realInProof_14 = exp (-1) := by rw [P.valuation_of_algebraMap, hπ]
-    have hValueNeZero : realInProof_14 ≠ 0 := fun h0 => by rw [h0, map_zero] at hValuationLtOne; exact exp_ne_zero hValuationLtOne.symm
+    have argumentInProof_428 : realInProof_14 ≠ 0 := fun h0 => by rw [h0, map_zero] at hValuationLtOne; exact exp_ne_zero hValuationLtOne.symm
     set w := aeval u g / realInProof_14
     have hw : v w ≤ 1 := by
       rw [map_div₀, hValuationLtOne]; exact (div_le_one₀ exp_pos).2 (aLeWithZero hg)
-    have hEvalEqZero : aeval u g = realInProof_14 * w := by simp only [w]; field_simp
+    have argumentInProof_411 : aeval u g = realInProof_14 * w := by simp only [w]; field_simp
     have hd : aeval u (derivative g) * δ u = w * δ realInProof_14 + realInProof_14 * δ w := by
-      rw [← smul_eq_mul, ← Derivation.map_aeval, hEvalEqZero, Derivation.leibniz, smul_eq_mul,
+      rw [← smul_eq_mul, ← Derivation.map_aeval, argumentInProof_411, Derivation.leibniz, smul_eq_mul,
         smul_eq_mul]
       ring
     have h2 := congrArg v hd
@@ -177,7 +177,7 @@ theorem valuationEqExp_5 (δ : Derivation k L L)
   set realInProof_14 := algebraMap B L π
   set V := v (δ realInProof_14)
   have hValuationLtOne : v realInProof_14 = exp (-1) := by rw [P.valuation_of_algebraMap, hπ]
-  have hValueNeZero : realInProof_14 ≠ 0 := fun h0 => by rw [h0, map_zero] at hValuationLtOne; exact exp_ne_zero hValuationLtOne.symm
+  have argumentInProof_428 : realInProof_14 ≠ 0 := fun h0 => by rw [h0, map_zero] at hValuationLtOne; exact exp_ne_zero hValuationLtOne.symm
   have hα1 : v α ≤ 1 := by rw [hValuationEqExp, ← exp_zero, exp_le_exp]; omega
   have hD : ∀ (N : ℕ) {u : L}, v u ≤ 1 → v (δ u) ≤ max V (M * exp (-(N : ℤ))) :=
     fun N _ hu => valuationLeMax_3 P δ hk hres hM hπ N hu

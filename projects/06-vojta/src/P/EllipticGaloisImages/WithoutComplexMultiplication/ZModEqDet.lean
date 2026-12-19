@@ -19,13 +19,13 @@ private theorem zModDistinct_11 {p : ℕ} (hp : p.Prime) {l : ℕ} (hl : 4 * l <
     fun i j => by rw [← h, Matrix.map_apply]
   have mulIdentity_22 := e 0 0
   have hPermIdentity := e 0 1
-  have subNeZero := e 1 0
+  have argumentInProof_440 := e 1 0
   have e11 := e 1 1
   simp only [Matrix.smul_apply, smul_eq_mul, Matrix.one_apply_eq, mul_one,
     Matrix.one_apply_ne (show (0 : Fin 2) ≠ 1 by decide),
-    Matrix.one_apply_ne (show (1 : Fin 2) ≠ 0 by decide), mul_zero] at mulIdentity_22 hPermIdentity subNeZero e11
+    Matrix.one_apply_ne (show (1 : Fin 2) ≠ 0 by decide), mul_zero] at mulIdentity_22 hPermIdentity argumentInProof_440 e11
   obtain ⟨u, hu⟩ := (ZMod.intCast_zmod_eq_zero_iff_dvd _ p).mp hPermIdentity
-  obtain ⟨u', hu'⟩ := (ZMod.intCast_zmod_eq_zero_iff_dvd _ p).mp subNeZero
+  obtain ⟨u', hu'⟩ := (ZMod.intCast_zmod_eq_zero_iff_dvd _ p).mp argumentInProof_440
   obtain ⟨w, hw⟩ := (ZMod.intCast_zmod_eq_zero_iff_dvd (A 0 0 - A 1 1) p).mp
     (by push_cast; rw [mulIdentity_22, e11, sub_self])
   rw [Matrix.det_fin_two] at hA

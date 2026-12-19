@@ -57,9 +57,9 @@ theorem wLeZ (W Z : Submodule K L) (A : Subalgebra K L) (B : Set L) (hB : B.Fini
   have hkerImpl : LinearMap.ker Ψ ≠ ⊥ := by
     intro h
     exact hA (Module.Finite.of_injective Ψ (LinearMap.ker_eq_bot.mp h))
-  obtain ⟨f, hf, rEqZero⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hkerImpl
+  obtain ⟨f, hf, argumentInProof_438⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hkerImpl
   intro q hq
-  obtain ⟨q', hPolynomialConditionIdentity, hq'⟩ := carrierInProof_18 f f.2 (by simpa using rEqZero) q hq
+  obtain ⟨q', hPolynomialConditionIdentity, hq'⟩ := carrierInProof_18 f f.2 (by simpa using argumentInProof_438) q hq
   have h0 : Ψ f (Z'.mkQ ⟨q', hPolynomialConditionIdentity⟩) = 0 := by rw [LinearMap.mem_ker.mp hf]; rfl
   have hfq : f * q' ∈ Z := by
     have := (Submodule.Quotient.mk_eq_zero Z').mp h0

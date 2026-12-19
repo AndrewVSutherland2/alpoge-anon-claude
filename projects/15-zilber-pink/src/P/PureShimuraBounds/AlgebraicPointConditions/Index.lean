@@ -1,5 +1,5 @@
 import P.PureShimuraBounds.AlgebraicPointConditions.Measure
-import P.PureShimuraBounds.AlgebraicPointConditions.AbcStatementUniform
+import P.PureShimuraBounds.AlgebraicPointConditions.UniformOptimalBounds
 import P.PureShimuraBounds.AlgebraicPointConditions.Restrict2
 import P.PureShimuraBounds.AlgebraicPointConditions.DifferentiableOnIdentity
 import P.MixedShimuraVarieties.MixedShimuraData.ToBlocksFromBlocksN
@@ -32,7 +32,7 @@ open PureShimura PureShimura.mvPolynomialInProof_2 Matrix MvPolynomial PureShimu
 open SiegelOptimalBounds (MvPolynomialEvalCondition_5 SubfieldWittVectorCondition)
 def NumberFieldValuationSubringCondition_4 : Prop := BaseCondition fun D M κ' _ θ' => ∀ (κ : Type) [Fintype κ] (θ : _ → κ → ℂ) 𝒯 k 𝔉 c, D.Base 3 θ 𝒯 → (∀ i, D.subringInProof_4 M k (θ' · i)) →
   UnivCastCondition D θ 𝔉 c → UnivCastCondition D θ' 𝔉 fun δ e => 2 ^ M ^ D.n ^ 2 * c ((M ^ D.n ^ 2) ^ 2 * (k * (δ + Fintype.card κ'))) e
-variable (lv : PureShimura.F.CanonicalHeightsImpl) {D : Dt} {M δ : ℕ} {κ : Type} [Fintype κ] {θ : MatrixMvPolynomialCondition D.n ℝ → κ → ℂ} {𝒯 : Finset (Finset κ)} {V : Set (MatrixMvPolynomialCondition D.n ℝ)}
+variable (lv : PureShimura.F.MemCongruenceSubgroupIff) {D : Dt} {M δ : ℕ} {κ : Type} [Fintype κ] {θ : MatrixMvPolynomialCondition D.n ℝ → κ → ℂ} {𝒯 : Finset (Finset κ)} {V : Set (MatrixMvPolynomialCondition D.n ℝ)}
 include lv
 theorem index (M0 : 0 < M) : Index D.L D.y₀ (D.subMembership M) (M ^ D.n ^ 2) := by
   classical
@@ -64,7 +64,7 @@ theorem univInProof_6 (psImpl : SubMembershipClosedCondition) (B : D.Base M θ �
   exact ⟨fun h f v => (derivationRatFunc_2 y u).elim fun F w => (p2 f v y F w).1 (h f v F w), fun h f v F w => (p2 f v y F w).2 (h v)⟩
 theorem pNeNatDegree_2 (ch : BasisDifferentiableCondition) (nu : PrimrecPrimrecRelCondition_2) (M0 : 0 < M) (B : D.Base M θ 𝒯) {k : ℕ} (w : ∀ i, D.subringInProof_4 M k (θ · i))
     (h : MvPolynomialEvalCondition_5 D.X θ Set.univ δ V) : CutOutInWeight D.L D.y₀ (D.subMembership M) (k * (δ + Fintype.card κ)) V := by
-  obtain ⟨d, d0, derivationRatFunc_2, -, totalDegreeIffEval⟩ := AlgebraicNumbersMatrixIntermediate.subfieldIff lv fr ho (Γ := D.subMembership M) fun _ u => subMembershipMembership lv (subgroupEquiv_2 lv u)
+  obtain ⟨d, d0, derivationRatFunc_2, -, argumentInProof_518⟩ := AlgebraicNumbersMatrixIntermediate.subfieldIff lv fr ho (Γ := D.subMembership M) fun _ u => subMembershipMembership lv (subgroupEquiv_2 lv u)
   obtain ⟨𝒢, g, rfl⟩ := h
   have : ∀ p : 𝒢 × 𝒯, ∃ f, (∃ j ≤ k * (δ + Fintype.card κ), IsForm D.L D.y₀ (D.subMembership M) j f) ∧ ∀ y F, IsFrame D.L D.y₀ y F →
       (f F = 0 ↔ (∏ i ∈ p.2.1, θ y i) * eval (θ y) p.1.1 = 0) := fun ⟨⟨P, u⟩, T, v⟩ => by
@@ -72,7 +72,7 @@ theorem pNeNatDegree_2 (ch : BasisDifferentiableCondition) (nu : PrimrecPrimrecR
     have la : matrixInProof_18 D (D.subMembership M) (k * (j + T.card)) fun y => (∏ i ∈ T, θ y i) * eval (θ y) P := fun γ a y b => by
       have : θ (arithmeticAction γ y) = D.castGt (AutomorphicForms.adjoinEqA D γ) y ^ k • θ y := funext fun i => (w i).2 γ a y b
       simp only [this, OptimalSubvarieties.mvPolynomialIdentity_2 p, Pi.smul_apply, smul_eq_mul, Finset.prod_mul_distrib, Finset.prod_const]; ring
-    obtain ⟨f, a, b⟩ := totalDegreeIffEval _ _ ((minpolyIdentity D).mul_mem (prodDistinct fun i _ => B.differentiableAtGtTop i) (mvPolynomialMemMinpolyIdentity B.differentiableAtGtTop P)).1 la
+    obtain ⟨f, a, b⟩ := argumentInProof_518 _ _ ((minpolyIdentity D).mul_mem (prodDistinct fun i _ => B.differentiableAtGtTop i) (mvPolynomialMemMinpolyIdentity B.differentiableAtGtTop P)).1 la
       (AlgebraicNumbersMatrixIntermediate.differentiableOnIdentity_2 lv ch nu M0 B v (mvPolynomialMemMinpolyIdentity B.differentiableAtGtTop P).2 la fun _ => rfl)
     exact ⟨f, ⟨_, Nat.mul_le_mul_left k (Nat.add_le_add l T.card_le_univ), a⟩, fun y F x => by
       rw [b y F x, div_eq_zero_iff, or_iff_left (pow_ne_zero _ (d0 y F x))]; rfl⟩

@@ -125,7 +125,7 @@ def boxSumStep (A : ℕ → ℕ → ℕ → ℕ → ℕ) (b : ℕ) : ℕ :=
 
 def iterate99Pow (G : ℕ → ℕ) (k : ℕ) : ℕ → ℕ := G^[99 ^ k]
 
-theorem valuationCondition_10 (A : ℕ → ℕ → ℕ → ℕ → ℕ) : ValuationCondition (boxSumStep A) := by
+theorem valuationCondition_10 (A : ℕ → ℕ → ℕ → ℕ → ℕ) : IsGrowthFunction (boxSumStep A) := by
   refine ⟨fun b b' h => ?_, fun b => Nat.le_add_right _ _⟩
   have hr : Finset.range (b + 1) ⊆ Finset.range (b' + 1) := Finset.range_mono (by omega)
   have key {u u' : ℕ → ℕ} (hu : ∀ i, u i ≤ u' i) :

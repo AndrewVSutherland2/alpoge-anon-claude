@@ -1,6 +1,6 @@
 import P.PointedCurveHeights.PointedCurveCells.CellsTrunc
 
-namespace Arithmetic.MilnorWood.GenusImpl.PointedCurveCells.IterateZeroApplyMonotoneNatOfLeTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells.IterateZeroApplyMonotoneNatOfLeTheory
 
 theorem monotoneInProof_8 : Monotone ex := by
   intro a b h
@@ -134,4 +134,4 @@ theorem smallBound_3 {g : ℕ} (hg : 0 < g) : (ex (arithmeticGenus g) + 2) * (sm
     _ ≤ ex^[k + 5] g := hstepImpl
     _ ≤ powLeAck_2 g := powBoundInProof_1717 hg (by omega)
 
-end Arithmetic.MilnorWood.GenusImpl.PointedCurveCells.IterateZeroApplyMonotoneNatOfLeTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells.IterateZeroApplyMonotoneNatOfLeTheory

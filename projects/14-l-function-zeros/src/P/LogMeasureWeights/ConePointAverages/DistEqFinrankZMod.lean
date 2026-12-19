@@ -33,12 +33,12 @@ theorem distEqFinrankZMod_2 (ha : MeasurableCondition n a) (hc : MeasurableCondi
   have h1 := IsUniformLocal.computableGt hl
   have h2 := IsUniformLocal.snd hl
   have fx := fun {x : ℕ → ℝ → ℝ≥0} (hx : MeasurableCondition n x) => ((S.coneMatrixCondition h1).2 _ (coneSpanRange S (E := onePointZMod E₁ E₂ v) hx)).2
-  have xEqZero := fun {x : ℕ → ℝ → ℝ≥0} (hx : MeasurableCondition n x) => ((S.coneMatrixCondition h2).2 _ (coneSpanRange S (E := onePointZMod_2 E₁ E₂ v) hx)).2
+  have argumentInProof_444 := fun {x : ℕ → ℝ → ℝ≥0} (hx : MeasurableCondition n x) => ((S.coneMatrixCondition h2).2 _ (coneSpanRange S (E := onePointZMod_2 E₁ E₂ v) hx)).2
   have hsum : IsPolarToInvariants (spanRange S n a (onePointZMod E₁ E₂ v) ⊞₂ spanRange S n b (onePointZMod E₁ E₂ v)) := by
     rw [← addEqCastAdd S ha hb h1]
     exact (spanRange_4 S (measurableCondition_9 ha hb)).isCentered _ h1
   obtain ⟨hd, -, -⟩ := distIdentity_2 (IsUniformLocal.pEqZero hl) ((spanRange_4 S ha).isCentered _ h1) ((spanRange_4 S hb).isCentered _ h1) hsum
-    (fx ha) (fx hb) (xEqZero hc) (xEqZero he)
+    (fx ha) (fx hb) (argumentInProof_444 hc) (argumentInProof_444 he)
   simp only [labSpanRange, lab]
   rw [hd, distEqFinrankZMod S ha hb h1, distEqFinrankZMod S hc he h2]
 

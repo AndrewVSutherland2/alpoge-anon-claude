@@ -15,16 +15,16 @@ namespace MonotoneOnToRealTheory
 
 structure ValuationCondition (x : submonoidEnd_2 Λ M) (f : ℕ) (𝔟 : SaturatedFamily M) (ε : ℝ) : Prop where
   fin : 𝔟.HasFiniteDegree
-  isOpenMemTarget : rankDistance x (submonoidEnd_2.gen Λ f 𝔟 fin) ≤ ε
+  rankDistance_le : rankDistance x (submonoidEnd_2.gen Λ f 𝔟 fin) ≤ ε
   dg : 𝔟.degree / Λ.Q f ≤ x.ringHomEqSupport.toReal + ε
 
 theorem ValuationCondition.mono {x : submonoidEnd_2 Λ M} {f : ℕ} {𝔟 : SaturatedFamily M} {ε ε' : ℝ} (h : ValuationCondition x f 𝔟 ε) (le : ε ≤ ε') :
     ValuationCondition x f 𝔟 ε' :=
-  ⟨h.fin, h.isOpenMemTarget.trans le, by linarith [h.dg]⟩
+  ⟨h.fin, h.rankDistance_le.trans le, by linarith [h.dg]⟩
 
 theorem ValuationCondition.pull {x : submonoidEnd_2 Λ M} {f : ℕ} {𝔟 : SaturatedFamily M} {ε : ℝ} (h : ValuationCondition x f 𝔟 ε) :
     ValuationCondition x (f + 1) (𝔟.pull Λ) ε := by
-  refine ⟨(𝔟.pullIdentity_2 Λ).2.1.2 h.fin, by rw [submonoidEnd_2.subfieldEqAlgebraMap]; exact h.isOpenMemTarget, le_of_eq_of_le ?_ h.dg⟩
+  refine ⟨(𝔟.pullIdentity_2 Λ).2.1.2 h.fin, by rw [submonoidEnd_2.subfieldEqAlgebraMap]; exact h.rankDistance_le, le_of_eq_of_le ?_ h.dg⟩
   have hq : (0 : ℝ) < Λ.q := by exact_mod_cast Λ.q_pos
   rw [(𝔟.pullIdentity_2 Λ).2.2, show ((Λ.Q (f + 1) : ℝ≥0) : ℝ) =
       Λ.q * Λ.Q f by simp [Frobenius.Q, pow_succ, mul_comm],
@@ -34,7 +34,7 @@ private theorem submonoidEndIff_2 {x : submonoidEnd_2 Λ M} {f : ℕ} {𝔟 : Sa
     rankDistance x (submonoidEnd_2.gen Λ f 𝔟 h) ≤ ε ↔ CondSuccCondition Λ x.1 f 𝔟 ε :=
   (submonoidEnd_2.iffSubBoundMonotone _ _ ε).trans ⟨fun H => ⟨h, H⟩, fun H => H.2⟩
 
-theorem latticeNeDerivWeierstrassPExcept {x : submonoidEnd_2 Λ M} (hx : x.ringHomEqSupport ≠ ∞) {ε : ℝ} (hε : 0 < ε) :
+theorem eventually_exists_saturatedApproximation {x : submonoidEnd_2 Λ M} (hx : x.ringHomEqSupport ≠ ∞) {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ f in atTop, ∃ 𝔟, ValuationCondition x f 𝔟 ε := by
   obtain ⟨f₀, -, 𝔟, hn, hd⟩ := submonoidEnd_2.genEqAeval x hx hε 0
   refine eventually_atTop.2 ⟨f₀, fun f hf => ?_⟩
@@ -87,16 +87,16 @@ theorem appEqRel {x y : submonoidEnd_2 Λ M} (le : y ≤ x) (hx : x.ringHomEqSup
   have h1 := min_le_left η (ε / 3)
   have h2 := min_le_right η (ε / 3)
   have hδ : 0 < min η (ε / 3) / 2 := by positivity
-  refine ⟨_, hδ, (latticeNeDerivWeierstrassPExcept hy hδ).mono fun f ⟨monoInProof_31, h₀⟩ 𝔠
+  refine ⟨_, hδ, (eventually_exists_saturatedApproximation hy hδ).mono fun f ⟨monoInProof_31, h₀⟩ 𝔠
       hc => ⟨monoInProof_31.degreeOfLeN 𝔠, SaturatedFamily.iffIffConst.2 fun e => inf_le_right,
     h₀.fin.degreeOfLeN hc.fin, ?_, ?_⟩⟩
   · have h := addBound_497 y x (submonoidEnd_2.gen Λ f monoInProof_31 h₀.fin) (submonoidEnd_2.gen Λ f 𝔠 hc.fin)
     rw [inf_eq_left.2 le, ← submonoidEnd_2.genIdentity_2 f h₀.fin hc.fin] at h
-    linarith [h₀.isOpenMemTarget, hc.isOpenMemTarget]
+    linarith [h₀.rankDistance_le, hc.rankDistance_le]
   have join : rankDistance x (submonoidEnd_2.gen Λ f (monoInProof_31.algebraicIndependentAlgebraic 𝔠) (h₀.fin.algebraicIndependentAlgebraic hc.fin)) ≤ η := by
     have h := addBound_503 y x (submonoidEnd_2.gen Λ f monoInProof_31 h₀.fin) (submonoidEnd_2.gen Λ f 𝔠 hc.fin)
     rw [sup_eq_right.2 le, ← submonoidEnd_2.genIdentity_8 f h₀.fin hc.fin] at h
-    linarith [h₀.isOpenMemTarget, hc.isOpenMemTarget]
+    linarith [h₀.rankDistance_le, hc.rankDistance_le]
   have comapInProof := SaturatedFamily.drop h₀.fin hc.fin ∅
   rw [Finset.sum_empty, add_zero] at comapInProof
   have hQ : (0 : ℝ) < Λ.Q f := by exact_mod_cast Λ.starPos f
@@ -129,7 +129,7 @@ theorem monotoneOnMemValuationCondition (s : Finset (submonoidEnd_2 Λ M)) (chai
     chain.mono (Finset.coe_subset.2 (Finset.erase_subset y s))
   have ht : ∀ x ∈ s.erase y, x.ringHomEqSupport ≠ ∞ := fun x hx => hs x (Finset.mem_of_mem_erase hx)
   rcases (s.erase y).eq_empty_or_nonempty with mapMulMulNeZeroEq | toPNeZero
-  · refine (latticeNeDerivWeierstrassPExcept (hs y hy) hε).mono fun f
+  · refine (eventually_exists_saturatedApproximation (hs y hy) hε).mono fun f
       ⟨𝔟, hConstBound⟩ => ⟨fun _ => 𝔟, fun _ _ _ _ _ => le_rfl, fun x hx => ?_⟩
     obtain rfl : x = y := by_contra fun e => by simpa [mapMulMulNeZeroEq] using Finset.mem_erase.2 ⟨e, hx⟩
     exact hConstBound

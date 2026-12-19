@@ -14,8 +14,8 @@ theorem linearIndependentMemSubmodule (E : RankMatrixCondition D M w z Δ) (k : 
   exact ⟨ρ, h, fun y i => (J i).1 y, fun i => (J i).2, fun f hf => (h1 J hJImpl ⟨f, hf⟩).imp fun a ha y hy => ha ⟨y, hy⟩⟩
 variable (c : subalgebraInProof_5 D β cd) (E : RankMatrixCondition D M w z Δ)
 include c E
-theorem subalgebraInProof_5.algebIdentity [Fintype σ] (bs : SubringBaseCondition) (totalDegreeIffEval : IdealMvPolynomialCondition_14) (pr : InvariantKernel.ClosureRangeCondition) (sd : IsOpenDifferentiableOnCondition_4) (S : IsSymmSubCondition M w z wt u ι) (hd : TotalDegreeTopCondition D.X wt u (existsFderivContDiff D) Y)
-    (finsuppStrictBound : ∀ o, 0 < wt o) {lam : ℂ} (analyticAtInProof : lam ≠ 0) (G : (Fin (existsFderivContDiff D + 1) → Fin r → ℂ) → MvPolynomial σ ℂ)
+theorem subalgebraInProof_5.algebIdentity [Fintype σ] (bs : SubringBaseCondition) (argumentInProof_518 : IdealMvPolynomialCondition_14) (pr : InvariantKernel.ClosureRangeCondition) (sd : IsOpenDifferentiableOnCondition_4) (S : IsSymmSubCondition M w z wt u ι) (hd : TotalDegreeTopCondition D.X wt u (existsFderivContDiff D) Y)
+    (argumentInProof_399 : ∀ o, 0 < wt o) {lam : ℂ} (analyticAtInProof : lam ≠ 0) (G : (Fin (existsFderivContDiff D + 1) → Fin r → ℂ) → MvPolynomial σ ℂ)
     (hG : ∀ A, IsWeightedHomogeneous wt (G A) (w * (existsFderivContDiff D + 1) + 1) ∧ ∀ y ∈ D.X, eval (u y) (G A) = lam * pderivDivisibility D β (sAImpl z A) y ^ w)
     (N : ℕ) (hN : ∑ o, Y * (existsFderivContDiff D + 1) ^ existsFderivContDiff D * (Y * (existsFderivContDiff D + 1) ^ existsFderivContDiff D * (w * (existsFderivContDiff D + 1) + 1)) * wt o < N)
     (hm : w * (existsFderivContDiff D + 1) + 1 ≤ N) (hy : y ∈ D.X) : ∃ q : MvPolynomial (Fin (existsFderivContDiff D + 1) × Fin r) ℂ, q ≠ 0 ∧
@@ -35,14 +35,14 @@ theorem subalgebraInProof_5.algebIdentity [Fintype σ] (bs : SubringBaseConditio
   obtain ⟨n, n1, H, h1, h2, -, h3⟩ := c.aevalEquivEqMinpoly E S hd h0 (hG A).1
   have hp : eval (fun o : Option _ => o.elim 0 (Fin.cons 1 0 : Fin (existsFderivContDiff D + 1) → ℂ)) H ≠ 0 := fun hp => by
     obtain ⟨v, v1, v2, v3⟩ := h3 _ hp
-    obtain ⟨x, hx, l, rfl⟩ := c.comapIdentity_2 bs totalDegreeIffEval E S (S.isHomogeneousMemAlgebraMap (A 0)) (by simpa only [evalIdentity_69, S.eq] using a3) v1
+    obtain ⟨x, hx, l, rfl⟩ := c.comapIdentity_2 bs argumentInProof_518 E S (S.isHomogeneousMemAlgebraMap (A 0)) (by simpa only [evalIdentity_69, S.eq] using a3) v1
       (by rw [evalIdentity_69, v3]; exact one_ne_zero)
     have gLePow : ∀ j, l * sAImpl z A x j = (Fin.cons 1 0 : Fin (existsFderivContDiff D + 1) → ℂ) j := fun j => by
       simpa only [S.one, S.eq, pow_one, Finset.mul_sum, mul_left_comm l, Option.elim_some] using v3 j
-    have isDedekindDomainHeightOneSpectrum := mul_ne_zero_iff.1 ((gLePow 0).trans_ne one_ne_zero)
-    refine mul_ne_zero (pow_ne_zero _ isDedekindDomainHeightOneSpectrum.1) ?_ ((NsmulLeNsmulLeftAddNsmulTheory.evalIff (RingHom.id ℂ) (hG A).1 l (u x)).symm.trans v2)
+    have argumentInProof_181 := mul_ne_zero_iff.1 ((gLePow 0).trans_ne one_ne_zero)
+    refine mul_ne_zero (pow_ne_zero _ argumentInProof_181.1) ?_ ((NsmulLeNsmulLeftAddNsmulTheory.evalIff (RingHom.id ℂ) (hG A).1 l (u x)).symm.trans v2)
     exact ((hG A).2 x hx).trans_ne (mul_ne_zero analyticAtInProof (pow_ne_zero _ (a4Impl x hx (fun j =>
-      (mul_eq_zero.1 (gLePow j.succ)).resolve_left isDedekindDomainHeightOneSpectrum.1) isDedekindDomainHeightOneSpectrum.2)))
+      (mul_eq_zero.1 (gLePow j.succ)).resolve_left argumentInProof_181.1) argumentInProof_181.2)))
   obtain ⟨q, q1Impl, q2Impl, q3Impl⟩ := idealMembership_2 hd g _ hg (w * (existsFderivContDiff D + 1) + 2) (fun x hx o => by
     cases o with
     | none =>
@@ -58,7 +58,7 @@ theorem subalgebraInProof_5.algebIdentity [Fintype σ] (bs : SubringBaseConditio
       (Ideal.subset_span ⟨none, rfl⟩) (fun j => Ideal.subset_span ⟨some j.succ, by
         show polynomialMvPolynomial_6 D.X wt u (C (sAImpl z A y 0) * isHomogeneousMemAlgebraMap ι (A j.succ) - C (sAImpl z A y j.succ) * isHomogeneousMemAlgebraMap ι (A 0)) = _
         rw [a2]; simp⟩) hp
-      (h4.finrankEqSubmodule (finsuppStrictBound o) _ _ (aevalEqZero_14 _ ((h5 H').2 dvd_rfl)))
+      (h4.finrankEqSubmodule (argumentInProof_399 o) _ _ (aevalEqZero_14 _ ((h5 H').2 dvd_rfl)))
     rw [← pow_mul] at this
     exact Ideal.pow_mem_of_pow_mem _ this (Nat.mul_le_mul n2Impl (Nat.mul_le_mul_right _ n1))) hN)
   refine ⟨q, fun e => q1Impl (by rw [e, map_zero]), q2Impl, fun B hB v v1 v2 v3 i => ?_⟩
@@ -85,7 +85,7 @@ theorem subalgebraInProof_5.valueNeZero_33 {A : Fin (existsFderivContDiff D + 1)
 def derivLogDeriv {R : Type} [Semiring R] (e : ℕ) (Y : R) : R :=
   Y * ((Y + Y * Y) * (Y * (e + 1) ^ e * (Y * (e + 1) ^ e * Y)) + Y + 1) ^ e * (Y + 1)
 set_option maxHeartbeats 800000 in
-theorem subalgebraInProof_5.algebraMapLeMul (bs : SubringBaseCondition) (totalDegreeIffEval : IdealMvPolynomialCondition_14) (pr : InvariantKernel.ClosureRangeCondition) (sd : IsOpenDifferentiableOnCondition_4) {lam : ℂ} (analyticAtInProof : lam ≠ 0) (y1Impl : Δ * M ^ D.n ^ 2 * w ^ existsFderivContDiff D ≤ Y)
+theorem subalgebraInProof_5.algebraMapLeMul (bs : SubringBaseCondition) (argumentInProof_518 : IdealMvPolynomialCondition_14) (pr : InvariantKernel.ClosureRangeCondition) (sd : IsOpenDifferentiableOnCondition_4) {lam : ℂ} (analyticAtInProof : lam ≠ 0) (y1Impl : Δ * M ^ D.n ^ 2 * w ^ existsFderivContDiff D ≤ Y)
     (y2 : w * (existsFderivContDiff D + 1) + 1 ≤ Y) (hRLeY : r ≤ Y) (maxInProof : Δ * M ^ D.n ^ 2 * (w * (w * (existsFderivContDiff D + 1) + 1) + 1) ^ existsFderivContDiff D ≤ Y)
     (Ξ : Finset (MatrixMvPolynomialCondition D.n ℝ)) (powerSeriesCoeff_13 : ↑Ξ ⊆ D.X) : ∃ A : Fin (existsFderivContDiff D + 1) → Fin r → ℕ, (∀ j i, A j i ≤ (Ξ.card + 1) * derivLogDeriv (existsFderivContDiff D) Y) ∧
       AddSubgroupEncardCondition z (fun j i => A j i) ∧ ∃ n ≤ Y * (existsFderivContDiff D + 1) ^ existsFderivContDiff D, ∃ H, subringInProof_17 (w * (existsFderivContDiff D + 1) + 1) n H ∧
@@ -104,7 +104,7 @@ theorem subalgebraInProof_5.algebraMapLeMul (bs : SubringBaseCondition) (totalDe
   generalize hn : Y * (existsFderivContDiff D + 1) ^ existsFderivContDiff D = n₀
   have e1 : derivLogDeriv (existsFderivContDiff D) Y = Y * ((Y + Y * Y) * (n₀ * (n₀ * Y)) + Y + 1) ^ existsFderivContDiff D * (Y + 1) := by rw [← hn]; rfl
   have ContainsSpecialLinearPtsCondition : 0 < Y := by omega
-  choose! q q0 q1Impl q2Impl using fun y hy => c.algebIdentity E bs totalDegreeIffEval pr sd S hd (fun o => by cases o <;> simp) analyticAtInProof _ hG
+  choose! q q0 q1Impl q2Impl using fun y hy => c.algebIdentity E bs argumentInProof_518 pr sd S hd (fun o => by cases o <;> simp) analyticAtInProof _ hG
     ((Y + Y * Y) * (n₀ * (n₀ * Y)) + Y) (by
       rw [← Finset.mul_sum, hn, mul_comm]
       refine lt_add_of_le_of_pos (Nat.mul_le_mul ?_ (by gcongr)) ContainsSpecialLinearPtsCondition
@@ -133,7 +133,7 @@ theorem subalgebraInProof_5.algebraMapLeMul (bs : SubringBaseCondition) (totalDe
     exact h5 (funext fun j => (gLePow j).symm.trans (Finset.sum_eq_zero fun i _ => by rw [h4 i, mul_zero]))
 def pointSubmoduleLePow (e : ℕ) (Y L B : ℝ) : ℝ := (Y + 1) * b4Impl e (Y * (e + 1) ^ e) Y (Y * ((e + 1) * (L + 2 * derivLogDeriv e Y * Y) + B)) +
   (L + 2 * derivLogDeriv e Y * Y) + Y * (e + 1) ^ e * Y
-theorem subalgebraInProof_5.chartImpl (bs : SubringBaseCondition) (totalDegreeIffEval : IdealMvPolynomialCondition_14) (pr : InvariantKernel.ClosureRangeCondition) (sd : IsOpenDifferentiableOnCondition_4) (evalEqFderiv : SubringCharZeroCondition) {lam : ℂ} {Q : ℕ} {B : ℝ} (constantZeroImpl : 0 ≤ B)
+theorem subalgebraInProof_5.chartImpl (bs : SubringBaseCondition) (argumentInProof_518 : IdealMvPolynomialCondition_14) (pr : InvariantKernel.ClosureRangeCondition) (sd : IsOpenDifferentiableOnCondition_4) (argumentInProof_463 : SubringCharZeroCondition) {lam : ℂ} {Q : ℕ} {B : ℝ} (argumentInProof_141 : 0 ≤ B)
     (hL : submoduleRatFunc D M w z β lam Q B) (y1Impl : Δ * M ^ D.n ^ 2 * w ^ existsFderivContDiff D ≤ Y) (y2 : w * (existsFderivContDiff D + 1) + 1 ≤ Y) (hRLeY : r ≤ Y)
     (maxInProof : Δ * M ^ D.n ^ 2 * (w * (w * (existsFderivContDiff D + 1) + 1) + 1) ^ existsFderivContDiff D ≤ Y) (hQ : Y * (Y * (existsFderivContDiff D + 1) ^ existsFderivContDiff D * Y) ≤ Q)
     (Ξ : Finset (MatrixMvPolynomialCondition D.n ℝ)) (powerSeriesCoeff_13 : ↑Ξ ⊆ D.X) {B' : ℝ} (hB : pointSubmoduleLePow (existsFderivContDiff D) Y (Real.log (1 + Ξ.card)) B ≤ B') :
@@ -141,11 +141,11 @@ theorem subalgebraInProof_5.chartImpl (bs : SubringBaseCondition) (totalDegreeIf
       SubmoduleMvPolynomialCondition D.X B' (w * (existsFderivContDiff D + 1) + 1) (fun y => d * (lam * pderivDivisibility D β s y ^ w)) s := by
   classical
   obtain ⟨-, analyticAtInProof, S, s1, s2⟩ := hL
-  obtain ⟨A, a1, singleMembership, n, n1, H, h1, h2, h3⟩ := c.algebraMapLeMul E bs totalDegreeIffEval pr sd analyticAtInProof y1Impl y2 hRLeY maxInProof (insert D.y₀ Ξ)
+  obtain ⟨A, a1, singleMembership, n, n1, H, h1, h2, h3⟩ := c.algebraMapLeMul E bs argumentInProof_518 pr sd analyticAtInProof y1Impl y2 hRLeY maxInProof (insert D.y₀ Ξ)
     (by rw [Finset.coe_insert]; exact Set.insert_subset AutomorphicForms.P.mvPolynomialEqSum powerSeriesCoeff_13)
-  have finsuppStrictBound := E.pos.2.2.2.1
+  have argumentInProof_399 := E.pos.2.2.2.1
   have intermediateFieldSubsetAdjoin_3 : w ≤ Y := (Nat.le_mul_of_pos_right _ (by omega)).trans (Nat.le_of_succ_le y2)
-  have hMap_4 : (1 : ℝ) ≤ Y := by exact_mod_cast finsuppStrictBound.trans_le intermediateFieldSubsetAdjoin_3
+  have hMap_4 : (1 : ℝ) ≤ Y := by exact_mod_cast argumentInProof_399.trans_le intermediateFieldSubsetAdjoin_3
   have hLNonneg : 0 ≤ Real.log (1 + Ξ.card) := Real.log_nonneg (by simp)
   rw [pointSubmoduleLePow, show derivLogDeriv (existsFderivContDiff D) (Y : ℝ) = (derivLogDeriv (existsFderivContDiff D) Y : ℕ) by simp [derivLogDeriv], show (Y : ℝ) * (existsFderivContDiff D + 1) ^ existsFderivContDiff D =
     (Y * (existsFderivContDiff D + 1) ^ existsFderivContDiff D : ℕ) by simp] at hB
@@ -174,7 +174,7 @@ theorem subalgebraInProof_5.chartImpl (bs : SubringBaseCondition) (totalDegreeIf
   have smImpl : ∀ k a, D.subringInProof_4 M (w * k) a → (∀ y ∈ S, ∀ l, (∀ i, PowLePowRightOneLeTwoCondition B (l * z y i)) → (∀ J, PowLePowRightOneLeTwoCondition B (l ^ (w * (existsFderivContDiff D + 1) + 1) *
       (lam * pderivDivisibility D β (fun x => z x ∘ J) y ^ w))) → PowLePowRightOneLeTwoCondition B₂ (l ^ k * a y)) → subringInProof_5 D.X (valuationSubringInProof_3 k) (fun y o => o.elim (a y) (s y)) (existsFderivContDiff D) Y
         (Y * (existsFderivContDiff D + 1) ^ existsFderivContDiff D * Y) B₂ := fun k a ha h => by
-    refine c.smImpl E E.pos.2.1 finsuppStrictBound (fun o => ?_) s1 ((Nat.mul_le_mul_right _ intermediateFieldSubsetAdjoin_3).trans hQ) (fun y hy => ?_) y1Impl
+    refine c.smImpl E E.pos.2.1 argumentInProof_399 (fun o => ?_) s1 ((Nat.mul_le_mul_right _ intermediateFieldSubsetAdjoin_3).trans hQ) (fun y hy => ?_) y1Impl
     · cases o
       exacts [ha, (mul_one w).symm ▸ fs _]
     · obtain ⟨l, l1, l2Impl, expLeNorm⟩ := s2 y hy
@@ -185,9 +185,9 @@ theorem subalgebraInProof_5.chartImpl (bs : SubringBaseCondition) (totalDegreeIf
         have := ConsInjectiveIffLinearIndependentTheory.mono (ConsInjectiveIffLinearIndependentTheory.natDegreeNeEval Finset.univ (fun i => (A j i : ℤ)) _ (fun i _ => l2Impl i) (a2 j)) b2Impl
         simpa [hs, Finset.mul_sum, mul_left_comm] using this
   obtain ⟨d, d0, d1, d2, d3⟩ := dNeCoeff (smImpl _ _ subgroupInProof_16 fun y hy l _ expLeNorm => by
-    obtain ⟨ζ, hζ⟩ := IsAlgClosed.exists_pow_nat_eq (l ^ (w * (existsFderivContDiff D + 1) + 1) * lam) finsuppStrictBound
+    obtain ⟨ζ, hζ⟩ := IsAlgClosed.exists_pow_nat_eq (l ^ (w * (existsFderivContDiff D + 1) + 1) * lam) argumentInProof_399
     have := ConsInjectiveIffLinearIndependentTheory.pow (ConsInjectiveIffLinearIndependentTheory.natDegreeNeEval (B' := (existsFderivContDiff D + 1 : ℕ) * B₁) Finset.univ (fun J : Fin (existsFderivContDiff D + 1) → Fin r => ∏ j, (A j (J j) : ℤ))
-      (fun J => ζ * pderivDivisibility D β (fun x => z x ∘ J) y) (fun J _ => natAbsInProof_3 finsuppStrictBound constantZeroImpl (by rw [mul_pow, hζ, mul_assoc]; exact expLeNorm J)) (by
+      (fun J => ζ * pderivDivisibility D β (fun x => z x ∘ J) y) (fun J _ => natAbsInProof_3 argumentInProof_399 argumentInProof_141 (by rw [mul_pow, hζ, mul_assoc]; exact expLeNorm J)) (by
         simp only [Int.cast_prod, Finset.abs_prod]
         rw [← Fintype.piFinset_univ, ← Finset.prod_univ_sum (fun _ => Finset.univ) fun j i => |((A j i : ℤ) : ℝ)|, Real.exp_nat_mul]
         exact (Finset.prod_le_prod₀ (fun _ _ => by positivity) fun j _ => a2 j).trans (by simp))) w
@@ -197,11 +197,11 @@ theorem subalgebraInProof_5.chartImpl (bs : SubringBaseCondition) (totalDegreeIf
     gcongr) (by linarith) h1 n1 y2 le_rfl h2
   have hz : ∀ i, ∃ d, d ≠ 0 ∧ PowLePowRightOneLeTwoCondition (b4Impl (existsFderivContDiff D) (Y * (existsFderivContDiff D + 1) ^ existsFderivContDiff D : ℕ) Y B₂) d ∧
       SubmoduleMvPolynomialCondition D.X (b4Impl (existsFderivContDiff D) (Y * (existsFderivContDiff D + 1) ^ existsFderivContDiff D : ℕ) Y B₂) 1 (fun y => d * z y i) s := fun i => by
-    obtain ⟨n', n2Impl, H', h4, -, h5, -⟩ := c.aevalEquivEqMinpoly E (mulOneSubring E) (asIdealEqP E E.pos.2.1 finsuppStrictBound (mulOneSubring E).isHomogeneousIdentity y1Impl) (xMemT_2 E E.pos.2.1 (mulOneSubring E) singleMembership)
+    obtain ⟨n', n2Impl, H', h4, -, h5, -⟩ := c.aevalEquivEqMinpoly E (mulOneSubring E) (asIdealEqP E E.pos.2.1 argumentInProof_399 (mulOneSubring E).isHomogeneousIdentity y1Impl) (xMemT_2 E E.pos.2.1 (mulOneSubring E) singleMembership)
       ((mulOneSubring E).x i)
     simp only [eval_X] at h5
     obtain ⟨d, a, b, e, -⟩ := dNeCoeff (smImpl 1 _ ((mulOneSubring E).isHomogeneousIdentity i) fun y _ l l2Impl _ => ConsInjectiveIffLinearIndependentTheory.mono (by simpa using l2Impl i) (by linarith))
-      (by linarith) h4 n2Impl (finsuppStrictBound.trans_le intermediateFieldSubsetAdjoin_3) le_rfl h5
+      (by linarith) h4 n2Impl (argumentInProof_399.trans_le intermediateFieldSubsetAdjoin_3) le_rfl h5
     exact ⟨d, a, b, e⟩
   choose t t0 t1 t2 using hz
   have n2Impl : ((n * (w * (existsFderivContDiff D + 1) + 1) : ℕ) : ℝ) ≤ (Y * (existsFderivContDiff D + 1) ^ existsFderivContDiff D : ℕ) * Y := by exact_mod_cast Nat.mul_le_mul n1 y2
@@ -217,7 +217,7 @@ theorem subalgebraInProof_5.chartImpl (bs : SubringBaseCondition) (totalDegreeIf
   have univPiFinset : ∀ i, SubmoduleMvPolynomialCondition D.X B' 1 (fun y => (∏ i, t i) * z y i) s := fun i => by
     simp only [← Finset.prod_erase_mul _ _ (Finset.mem_univ i), mul_assoc]
     exact dimBound_4 (addGtMul_4 (t2 i) (t3Impl _)) (by linarith)
-  have ltOfLeOfNeSubAddCancel := Finset.prod_ne_zero_iff.2 fun i (_ : i ∈ Finset.univ) => t0 i
+  have argumentInProof_482 := Finset.prod_ne_zero_iff.2 fun i (_ : i ∈ Finset.univ) => t0 i
   have ev : ∀ x, eval x (C d * (optionEquivLeft ℂ _ H).coeff 0) ≠ 0 ↔ eval (fun o : Option _ => o.elim 0 x) H ≠ 0 := fun x => by
     rw [map_mul, eval_C, evalIdentity_120, mul_ne_zero_iff_left d0]
   have hh := (h1.co 0).C_mul d
@@ -225,21 +225,21 @@ theorem subalgebraInProof_5.chartImpl (bs : SubringBaseCondition) (totalDegreeIf
   have h4 := (h2 _ H h1.hom).2 dvd_rfl
   refine ⟨s, C d * (optionEquivLeft ℂ _ H).coeff 0, ⟨⟨fun j i => A j i, fun j i => (Finset.single_le_sum (f := fun i =>
     |((A j i : ℤ) : ℝ)|) (fun _ _ => abs_nonneg _) (Finset.mem_univ i)).trans ((a2 j).trans (Real.exp_le_exp.2 (by linarith))),
-    fun y => funext fun j => Finset.sum_congr rfl fun i _ => congrArg (· * _) (Int.cast_natCast _).symm⟩, ⟨_, ltOfLeOfNeSubAddCancel, ConsInjectiveIffLinearIndependentTheory.mono (t3Impl _) (by linarith), univPiFinset⟩,
+    fun y => funext fun j => Finset.sum_congr rfl fun i _ => congrArg (· * _) (Int.cast_natCast _).symm⟩, ⟨_, argumentInProof_482, ConsInjectiveIffLinearIndependentTheory.mono (t3Impl _) (by linarith), univPiFinset⟩,
     by rw [aevalLeMul]; exact n2Impl.trans (by linarith), aevalLeMul.symm ▸ hh, fun μ => ?_, fun y hy => (ev _).2 (h3 y (Finset.mem_insert_of_mem hy)),
     ?_⟩, ?_, d, d0, ConsInjectiveIffLinearIndependentTheory.mono d1 (by linarith), dimBound_4 d2 (by linarith)⟩
   · rw [coeff_C_mul, optionEquivLeft_coeff_coeff]
     exact ConsInjectiveIffLinearIndependentTheory.mono (d3 _) (by linarith)
   · simp only [ev]
-    refine c.valuationIdentity_6 evalEqFderiv E fs (by omega) subgroupInProof_16 (c.addGtLam E _ lam) (fun y _ h => by simp [h, finsuppStrictBound.ne']) H (fun y hy l => ?_)
+    refine c.valuationIdentity_6 argumentInProof_463 E fs (by omega) subgroupInProof_16 (c.addGtLam E _ lam) (fun y _ h => by simp [h, argumentInProof_399.ne']) H (fun y hy l => ?_)
       (C := Real.exp B' / ‖∏ i, t i‖) (by positivity) fun y hy => (pi_norm_le_iff_of_nonneg (by positivity)).2 fun i => ?_
     · refine Eq.trans (congrArg (fun x => eval x H) (funext fun o => ?_))
         ((NsmulLeNsmulLeftAddNsmulTheory.evalIff (RingHom.id ℂ) h1.hom l _).trans (mul_eq_zero_of_right _ (h4 y hy)))
       cases o <;> simp
     · obtain ⟨P, -, -, p1, p2⟩ := univPiFinset i
-      rw [div_mul_eq_mul_div, le_div_iff₀' (norm_pos_iff.2 ltOfLeOfNeSubAddCancel), ← norm_mul, ← pow_one ‖s y‖]
+      rw [div_mul_eq_mul_div, le_div_iff₀' (norm_pos_iff.2 argumentInProof_482), ← norm_mul, ← pow_one ‖s y‖]
       exact p2 (RingEquiv.refl ℂ) _ _ (p1 y hy)
-  · obtain ⟨w, rfl⟩ := Nat.exists_eq_add_one_of_ne_zero finsuppStrictBound.ne'
+  · obtain ⟨w, rfl⟩ := Nat.exists_eq_add_one_of_ne_zero argumentInProof_399.ne'
     obtain ⟨n, rfl⟩ := Nat.exists_eq_add_one_of_ne_zero h1.pos.ne'
     refine ⟨_, c.bs, ⟨_, subringGtMul (subringGtMul_2 (-d * lam) (subringGtPow submoduleInProof_37 w)) (sumIdentity_26 (k := (w + 1) * (n * ((w + 1) * (existsFderivContDiff D + 1) + 1)))
       (Finset.range (n + 1))
@@ -263,7 +263,7 @@ omit c in
 theorem matrixBound_106 {n : ℕ} (hn : D.n ≤ n) (hM : M ≤ Δ) : existsFderivContDiff D ≤ n ∧ Δ * M ^ D.n ^ 2 * w ^ existsFderivContDiff D ≤ matrixInProof_43 n Δ ∧ w * (existsFderivContDiff D + 1) + 1 ≤ matrixInProof_43 n Δ ∧
     r ≤ matrixInProof_43 n Δ ∧ Δ * M ^ D.n ^ 2 * (w * (w * (existsFderivContDiff D + 1) + 1) + 1) ^ existsFderivContDiff D ≤ matrixInProof_43 n Δ := by
   have h1 : existsFderivContDiff D ≤ n := (Nat.div_le_self _ _).trans ((rank_le_width _).trans hn)
-  obtain ⟨-, M0, -, finsuppStrictBound, h2⟩ := E.pos
+  obtain ⟨-, M0, -, argumentInProof_399, h2⟩ := E.pos
   have h3 : w ≤ Δ := by omega
   have h4 : Δ * M ^ D.n ^ 2 * (w * (w * (existsFderivContDiff D + 1) + 1) + 1) ^ existsFderivContDiff D ≤ matrixInProof_43 n Δ := le_trans (Nat.mul_le_mul (Nat.mul_le_mul_left _
     ((Nat.pow_le_pow_left hM _).trans (Nat.pow_le_pow_right (by omega) (Nat.pow_le_pow_left hn _))))
@@ -274,18 +274,18 @@ theorem matrixBound_106 {n : ℕ} (hn : D.n ≤ n) (hM : M ≤ Δ) : existsFderi
     le_trans (by gcongr) h5, by omega, h4⟩
 omit c E in
 theorem chartImpl : T2SpaceCondition_2 := by
-  intro bs adjoinIffDetMatrix pr totalDegreeIffEval evalEqFderiv sd n
+  intro bs adjoinIffDetMatrix pr argumentInProof_518 argumentInProof_463 sd n
   obtain ⟨k, hk⟩ := valuationIdentity_2 (P := fun e c => (∀ x : ℝ, x ≥ 0 → |matrixInProof_43 n x * (matrixInProof_43 n x * (e + 1) ^ e * matrixInProof_43 n x)| ≤ (x + 2) ^ c) ∧
       ∀ x : ℝ, x ≥ 0 → |pointSubmoduleLePow e (matrixInProof_43 n x) x x| ≤ (x + 2) ^ c) (fun e => by
     refine Eventually.and (show valuationSubringInProof _ from ?_) (show valuationSubringInProof _ from ?_) <;> simp only [pointSubmoduleLePow, b4Impl, derivLogDeriv, matrixInProof_43] <;>
       with_reducible_and_instances repeat' first | exact valuationSubringInProof.idImpl | exact valuationSubringInProof.const _ | apply valuationSubringInProof.add | apply valuationSubringInProof.mul | apply valuationSubringInProof.pow) n
-  refine ⟨k, fun D r M w z Δ hn hM E β lam B constantZeroImpl hL Ξ powerSeriesCoeff_13 => ?_⟩
+  refine ⟨k, fun D r M w z Δ hn hM E β lam B argumentInProof_141 hL Ξ powerSeriesCoeff_13 => ?_⟩
   obtain ⟨cd, c⟩ := ex adjoinIffDetMatrix hL.1
   obtain ⟨y0Impl, y1Impl, y2, hRLeY, maxInProof⟩ := matrixBound_106 E hn hM
   have e1 : ((matrixInProof_43 n Δ : ℕ) : ℝ) = matrixInProof_43 n (Δ : ℝ) := by simp [matrixInProof_43]
   have hLNonneg : 0 ≤ Real.log (1 + Ξ.card) := Real.log_nonneg (by simp)
   have D0Impl : (0 : ℝ) ≤ Δ := Nat.cast_nonneg _
-  refine c.chartImpl E bs totalDegreeIffEval pr sd evalEqFderiv constantZeroImpl hL y1Impl y2 hRLeY maxInProof ?_ Ξ powerSeriesCoeff_13 (le_trans ?_ ((le_abs_self _).trans ((hk _ y0Impl).2 _ (by positivity))))
+  refine c.chartImpl E bs argumentInProof_518 pr sd argumentInProof_463 argumentInProof_141 hL y1Impl y2 hRLeY maxInProof ?_ Ξ powerSeriesCoeff_13 (le_trans ?_ ((le_abs_self _).trans ((hk _ y0Impl).2 _ (by positivity))))
   · have := (le_abs_self _).trans ((hk _ y0Impl).1 _ D0Impl)
     rw [← e1] at this
     exact_mod_cast this

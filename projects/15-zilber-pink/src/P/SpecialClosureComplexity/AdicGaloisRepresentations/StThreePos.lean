@@ -22,7 +22,7 @@ theorem castLeMatrix (h : mvPowerSeries_3 D a) (l : a ≤ b) : mvPowerSeries_3 D
   ⟨h.1.trans l, ⟨h.2.1.1.trans l, fun i j k => (h.2.1.2 i j k).trans (Int.ofNat_le.2 l)⟩, fun j => impOfNatLe_2 (h.2.2 j) l⟩
 theorem ofNatLeNatCastNatAbs (h : mvPowerSeries_3 D R) : ValInvImpTheory.TotalDegreeCondition D R := ⟨h.2.1.1, fun i k m => Int.ofNat_le.1 ((Int.natCast_natAbs _).trans_le (h.2.1.2 i k m))⟩
 theorem containsSpecialLinearPowIdentity (g : submoduleCompletion F) (nm : ExplicitInequalitiesImpl F S) {y} (sd : mvPowerSeries_3 D R) (cm : CanonicalModels.subgroupEquiv_3 D R y) : CanonicalModels.expAevalIdentity (A 5 (F R)) ((S.C D).θ 3 y) := by
-  have factorialBoundIdentity : ContainsSpecialLinearImpl (F R) := sd.1.trans ((powIdentity_2 le_rfl).trans (g.le R))
+  have factorialBoundIdentity : IsLarge (F R) := sd.1.trans ((powIdentity_2 le_rfl).trans (g.le R))
   have lv : subringInProof 3 R := ⟨three_pos, dvd_rfl, le_trans (by decide) sd.1⟩
   have addBound := (nm.nm D 3 R sd lv).r
   have h := nm.grImpl D D 0 y 3 3 R sd sd lv lv (fun _ _ => ⟨Polynomial.X, Polynomial.X_ne_zero, by simpa using le_trans (by decide) sd.1,
@@ -45,7 +45,7 @@ theorem containsSpecialLinearPowIdentity (g : submoduleCompletion F) (nm : Expli
   have := a (.inr (i, ()))
   simp only [matrixInProof_4, addIdentity_4, Matrix.map_zero _ Rat.cast_zero, zero_mulVec, zero_add] at this
   exact this
-theorem factorialInProof_169 (factorialBoundIdentity : ContainsSpecialLinearImpl b) {z : ℂ} (h : IsAlgebraicSubringCondition b z) : W.PowLePowRightOneLeTwoCondition (A 2 b : ℕ) (b.factorial * z) := ⟨(K.ForAllDataInProof.denIsIntegral b z h).2.2.2.2.1, fun σ => by
+theorem factorialInProof_169 (factorialBoundIdentity : IsLarge b) {z : ℂ} (h : IsAlgebraicSubringCondition b z) : W.PowLePowRightOneLeTwoCondition (A 2 b : ℕ) (b.factorial * z) := ⟨(K.ForAllDataInProof.denIsIntegral b z h).2.2.2.2.1, fun σ => by
   rw [map_mul, map_natCast, norm_mul, Complex.norm_natCast]
   refine (mul_le_mul_of_nonneg_left (K.ForAllDataInProof.denIsIntegral b _ ((K.ForAllDataInProof.denIsIntegral b z h).2.2.2.1 σ)).1 (Nat.cast_nonneg _)).trans
     (le_trans ?_ ((le_add_of_nonneg_right zero_le_one).trans (Real.add_one_le_exp _)))
@@ -64,7 +64,7 @@ theorem mulLeftCommMapDiv (g : submoduleCompletion F) (nm : ExplicitInequalities
   obtain ⟨y, m, c⟩ := cm D R _ sd le_rfl
   have l := J.idLeG g R
   have l' := J.idLeG g (F R)
-  have factorialBoundIdentity : ContainsSpecialLinearImpl (A 5 (F (F R))) := factorialBound ((sd.1.trans l).trans l')
+  have factorialBoundIdentity : IsLarge (A 5 (F (F R))) := factorialBound ((sd.1.trans l).trans l')
   obtain ⟨-, s, s0, p⟩ := containsSpecialLinearPowIdentity g nm (castLeMatrix sd l) ⟨⟨m.1, c.2⟩, c.1⟩
   have a : ∀ z ∈ insert ((S.C D).ζ 3) (Set.range fun i => s * (S.C D).θ 3 y i), IsAlgebraicSubringCondition (A 5 (F (F R))) z :=
     Set.forall_mem_insert.2 ⟨impOfNatLe_2 (nm.nm D 3 R sd ⟨three_pos, dvd_rfl, le_trans (by decide) sd.1⟩).ζ (powIdentity_2 l'), Set.forall_mem_range.2 p⟩

@@ -29,14 +29,14 @@ theorem evalEqZero_7 {A L : Type} [CommRing A] [Field L] [Algebra A L] (O : Valu
 theorem mvPolynomialIdentity {L : Type} [Field L] (O : ValuationSubring L) {z : L} (h : z ≠ 0) : O.valuation z = 1 ↔ z ∈ O ∧ z⁻¹ ∈ O := by
   rw [← O.valuation_le_one_iff, ← O.valuation_le_one_iff, map_inv₀, inv_le_one₀ (zero_lt_iff.2 ((map_ne_zero _).2 h)), le_antisymm_iff]
 
-theorem rangeEqIdeal (o : SmoothHypersurfacesProjectiveData) (optionEquivLeftEqPolynomial : SubalgebraIsFractionRingCondition_5) (aevalEqZero : ∀ {L : Type} [Field L] (O : ValuationSubring L) {p q : ℕ} (T : Matrix (Fin p) (Fin q) L)
+theorem rangeEqIdeal (o : SmoothHypersurfacesProjectiveData) (optionEquivLeftEqPolynomial : SubalgebraIsFractionRingCondition_5) (argumentInProof_447 : ∀ {L : Type} [Field L] (O : ValuationSubring L) {p q : ℕ} (T : Matrix (Fin p) (Fin q) L)
       (S : Matrix (Fin q) (Fin p) L), T * S = 1 → ∃ (I : Fin p → Fin q) (M : Matrix (Fin p) (Fin p) L),
         M * T.submatrix id I = 1 ∧ ∀ b i, (M * T) b i ∈ O)
     (k K K' : Type) [Field k] [CharZero k] [Field K] [Field K'] [Algebra k K] [Algebra k K'] [Algebra k AlgebraicClosureCarrier] [Algebra AlgebraicClosureCarrier K']
     [Algebra K K'] [Algebra K' (AlgebraicClosure K)] [IsScalarTower k AlgebraicClosureCarrier K'] [IsScalarTower k K K']
     [IsScalarTower k K' (AlgebraicClosure K)] [IsScalarTower K K' (AlgebraicClosure K)] [Algebra.IsAlgebraic k AlgebraicClosureCarrier]
     (top : adjoin AlgebraicClosureCarrier (range (algebraMap K K')) = ⊤) (p m : ℕ) (𝒯 : Set (Set K)) (τ : Fin p → K) (π : (Fin m → Fin p) → K)
-    (fg : UniformBounds.IntermediateFieldCharZeroCondition k K) (fin : 𝒯.Finite) (hT : ∀ T ∈ 𝒯, T.Finite ∧ adjoin k T = ⊤) (algebraicIndependentElim : AlgebraicIndependent k τ) (hAlgebraMapNeZero_2 : π ≠ 0)
+    (fg : UniformBounds.IntermediateFieldCharZeroCondition k K) (fin : 𝒯.Finite) (hT : ∀ T ∈ 𝒯, T.Finite ∧ adjoin k T = ⊤) (algebraicIndependentElim : AlgebraicIndependent k τ) (argumentInProof_406 : π ≠ 0)
     (fr : ∀ O : ValuationSubring K, Over k O → DerivationAckMembershipCondition k O {z | (∃ T ∈ 𝒯, T ⊆ O) → O.valuation z = 1} τ π) :
     ∃ (M : ℕ) (f : K), f ≠ 0 ∧ ∀ O : ValuationSubring K, Over k O →
       ∃ ρ, Frame k O {z | (∃ T ∈ 𝒯, T ⊆ O) → O.valuation z = 1} τ ρ ∧ ∀ i, f * ackMembership τ i * ρ ^ M ∈ O := by
@@ -69,7 +69,7 @@ theorem rangeEqIdeal (o : SmoothHypersurfacesProjectiveData) (optionEquivLeftEqP
         exact Algebra.adjoin_le (S := ((Algebra.adjoin AlgebraicClosureCarrier (algebraMap K K' '' S)).restrictScalars k).comap
           (IsScalarTower.toAlgHom k K K')) (fun s q => Algebra.subset_adjoin (R := AlgebraicClosureCarrier) ⟨s, q, rfl⟩) (h ▸ hx : x ∈ Algebra.adjoin k S))
     ((algebraicIndependentElim.map' (f := IsScalarTower.toAlgHom k K K') (algebraMap K K').injective).extendScalars AlgebraicClosureCarrier)
-    (fun h => hAlgebraMapNeZero_2 (funext fun I => (map_eq_zero _).1 (congrFun h I))) fun O pMemIdeal => by
+    (fun h => argumentInProof_406 (funext fun I => (map_eq_zero _).1 (congrFun h I))) fun O pMemIdeal => by
       obtain ⟨q', y, t, a1, a2, a3⟩ := fr (O.comap (algebraMap K K')) fun a => by
         rw [ValuationSubring.mem_comap, ← IsScalarTower.algebraMap_apply, IsScalarTower.algebraMap_apply k AlgebraicClosureCarrier K']
         exact pMemIdeal _
@@ -81,7 +81,7 @@ theorem rangeEqIdeal (o : SmoothHypersurfacesProjectiveData) (optionEquivLeftEqP
       · have := a3 i I
         rw [ValuationSubring.mem_comap] at this
         simpa [singleIdentity_2, ackMembershipEqAlgebraMap] using this
-  have mapDomainEqDegree := IsScalarTower.algebraMap_apply K K' (AlgebraicClosure K)
+  have argumentInProof_483 := IsScalarTower.algebraMap_apply K K' (AlgebraicClosure K)
   simp only [ackMembershipEqAlgebraMap] at c1 c2
   obtain ⟨r, g, g0Impl, hn⟩ := o.smoothHypersurfaces_8 k K p M τ (algebraMap K' _ f) M0 ((map_ne_zero _).2 pairIdentity) algebraicIndependentElim.ne_zero
   refine ⟨r, g, g0Impl, fun O pMemIdeal => hn O _ ?_⟩
@@ -101,7 +101,7 @@ theorem rangeEqIdeal (o : SmoothHypersurfacesProjectiveData) (optionEquivLeftEqP
     simp only [B] at c3Impl
     generalize z ⟨T, t1⟩ ν = z, D ⟨T, t1⟩ ν = D at isHomogeneousIdentity k1Impl
     obtain ⟨δ, hδ⟩ := (uniformPointsSucc k K).2.1 p τ algebraicIndependentElim
-    obtain ⟨I, N, e1, e2⟩ := aevalEqZero O' (of fun a i => algebraMap K _ (D i (τ a))) (of fun i b => algebraMap K _ (δ b (z i))) (by
+    obtain ⟨I, N, e1, e2⟩ := argumentInProof_447 O' (of fun a i => algebraMap K _ (D i (τ a))) (of fun i b => algebraMap K _ (δ b (z i))) (by
       ext a b
       have := congrArg (algebraMap K (AlgebraicClosure K)) (((uniformPointsSucc k K).2.2 K).2 _ z D isHomogeneousIdentity.tb isHomogeneousIdentity.dual (δ b) (τ a))
       simpa [hδ, mul_apply, one_apply, apply_ite (algebraMap K (AlgebraicClosure K)), eq_comm] using this)
@@ -115,7 +115,7 @@ theorem rangeEqIdeal (o : SmoothHypersurfacesProjectiveData) (optionEquivLeftEqP
       induction h using Algebra.adjoin_induction with
       | mem x h =>
         obtain ⟨x, h, rfl⟩ := h
-        rw [ValuationSubring.mem_comap, ← mapDomainEqDegree]
+        rw [ValuationSubring.mem_comap, ← argumentInProof_483]
         exact hν h
       | algebraMap c => exact hOverIdentity_6 c
       | add x y _ _ u v => exact add_mem u v
@@ -140,8 +140,8 @@ theorem rangeEqIdeal (o : SmoothHypersurfacesProjectiveData) (optionEquivLeftEqP
         rw [← d, evalInProof, RingHom.map_det]
         congr 2
         ext a b
-        simp [hD, ← mapDomainEqDegree]
-      simp only [map_mul, map_pow, ← mapDomainEqDegree]
+        simp [hD, ← argumentInProof_483]
+      simp only [map_mul, map_pow, ← argumentInProof_483]
       rw [mul_assoc, ← mul_pow, d', one_pow, mul_one]
   · obtain ⟨y, N, v2, v1⟩ := c1 _ hOverIdentity_6
     choose q' z c' c1 c3Impl using fun b => o.smoothHypersurfaces_6 k K O' (algebraMap K' _ (y b)) hOverIdentity
@@ -151,7 +151,7 @@ theorem rangeEqIdeal (o : SmoothHypersurfacesProjectiveData) (optionEquivLeftEqP
     · split_ifs
       · exact (c1 x.1 x.2).2
       · exact O'.zero_mem
-    · simpa [← mapDomainEqDegree] using up (N b) (fun a => algebraMap K K' (τ a)) (fun _ : Unit => 1) (fun _ => y b) (fun D => by
+    · simpa [← argumentInProof_483] using up (N b) (fun a => algebraMap K K' (τ a)) (fun _ : Unit => 1) (fun _ => y b) (fun D => by
         obtain ⟨D₂, h⟩ := derivationInProof (Q := AlgebraicClosureCarrier) uniformPointsSucc D
         simpa [h] using (v2 b).2 D₂) D
     · have := v1 i
@@ -159,10 +159,10 @@ theorem rangeEqIdeal (o : SmoothHypersurfacesProjectiveData) (optionEquivLeftEqP
       obtain ⟨x, hx⟩ := (ValuationSubring.valuation_le_iff _ _ _).1 this
       refine (O'.valuation_le_iff _ _).2 ⟨⟨_, x.2⟩, ?_⟩
       have := congrArg (algebraMap K' (AlgebraicClosure K)) hx
-      rw [map_mul, map_mul, map_pow, RingHom.map_det, ← mapDomainEqDegree] at this
+      rw [map_mul, map_mul, map_pow, RingHom.map_det, ← argumentInProof_483] at this
       exact this
 
-theorem top (o : SmoothHypersurfacesProjectiveData) (optionEquivLeftEqPolynomial : SubalgebraIsFractionRingCondition_5) (aevalEqZero : ∀ {L : Type} [Field L] (O : ValuationSubring L) {p q : ℕ} (T : Matrix (Fin p) (Fin q) L)
+theorem top (o : SmoothHypersurfacesProjectiveData) (optionEquivLeftEqPolynomial : SubalgebraIsFractionRingCondition_5) (argumentInProof_447 : ∀ {L : Type} [Field L] (O : ValuationSubring L) {p q : ℕ} (T : Matrix (Fin p) (Fin q) L)
       (S : Matrix (Fin q) (Fin p) L), T * S = 1 → ∃ (I : Fin p → Fin q) (M : Matrix (Fin p) (Fin p) L),
         M * T.submatrix id I = 1 ∧ ∀ b i, (M * T) b i ∈ O) : CharZeroAdjoinCondition_2 := by
   intro K _ _
@@ -171,7 +171,7 @@ theorem top (o : SmoothHypersurfacesProjectiveData) (optionEquivLeftEqPolynomial
   let K' := adjoin AlgebraicClosureCarrier (range (algebraMap K (AlgebraicClosure K)))
   letI : Algebra K K' := ((algebraMap K (AlgebraicClosure K)).codRestrict K' fun x => subset_adjoin _ _ ⟨x, rfl⟩).toAlgebra
   letI : Algebra ℚ K' := ((algebraMap K K').comp (algebraMap ℚ K)).toAlgebra
-  exact @rangeEqIdeal o optionEquivLeftEqPolynomial aevalEqZero ℚ K K' _ _ _ _ _ _ _ _ _ _ (IsScalarTower.of_algebraMap_eq' (Subsingleton.elim _ _))
+  exact @rangeEqIdeal o optionEquivLeftEqPolynomial argumentInProof_447 ℚ K K' _ _ _ _ _ _ _ _ _ _ (IsScalarTower.of_algebraMap_eq' (Subsingleton.elim _ _))
     (IsScalarTower.of_algebraMap_eq' (Subsingleton.elim _ _)) (IsScalarTower.of_algebraMap_eq' (Subsingleton.elim _ _))
     (IsScalarTower.of_algebraMap_eq fun _ => rfl) al (lift_injective K' (by
       rw [lift_adjoin, lift_top, ← range_comp]

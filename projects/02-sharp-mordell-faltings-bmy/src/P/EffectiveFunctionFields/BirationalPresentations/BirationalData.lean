@@ -48,10 +48,10 @@ def LiftValuationConditionCondition_5 : Prop := NumberFieldMaxCondition → ∀ 
   SizedNumberFieldCondition G → MvPolynomialCardCondition_56 G'
 def LiftValuationConditionCondition_3 : Prop := NumberFieldMaxCondition → BallEtaleSizedIteratesData → ∀ G G', Lift G G' → CardNumberFieldCondition G → MvPolynomialCardCondition_56 G →
   MvPolynomialCardCondition_11 G'
-def ValuationConditionCondition_47 : Prop := NumberFieldMaxCondition → ∀ G, ValuationCondition G → MvPolynomialCardCondition_11 G → IdealMvPolynomialCondition_17
+def ValuationConditionCondition_47 : Prop := NumberFieldMaxCondition → ∀ G, IsGrowthFunction G → MvPolynomialCardCondition_11 G → IdealMvPolynomialCondition_17
 
 structure BirationalData : Prop where
-  bGt : ValuationConditionJumpCondition
+  bGt : GrowthIterationLaws
   house : NumberFieldMaxCondition
   hGGIndepHspanHsize : BallEtaleSizedIteratesData
   finrankCastPos : NumberFieldIdealCondition
@@ -87,33 +87,33 @@ structure BirationalData : Prop where
   integral : LiftValuationConditionCondition_5
   point : LiftValuationConditionCondition_3
 
-theorem jumpLift (bGt : ValuationConditionJumpCondition) {G : ℕ → ℕ} (hG : ValuationCondition G) (i j : ℕ) :
-    ClosedConditionDimCondition 1 (jump^[i] G) (jump^[1 + j + i] G) ∧ Lift (jump^[i] G) (jump^[1 + j + i] G) := by
-  have good : ∀ i, ValuationCondition (jump^[i] G) := fun i => by
+theorem jumpLift (bGt : GrowthIterationLaws) {G : ℕ → ℕ} (hG : IsGrowthFunction G) (i j : ℕ) :
+    JumpLift 1 (jump^[i] G) (jump^[1 + j + i] G) ∧ Lift (jump^[i] G) (jump^[1 + j + i] G) := by
+  have good : ∀ i, IsGrowthFunction (jump^[i] G) := fun i => by
     induction i with
     | zero => exact hG
     | succ i ih => rw [Function.iterate_succ_apply']; exact (bGt _ ih).2.2.1
-  have h : ClosedConditionDimCondition 1 (jump^[i] G) (jump^[1 + j + i] G) := by
+  have h : JumpLift 1 (jump^[i] G) (jump^[1 + j + i] G) := by
     rw [Function.iterate_add_apply]
     exact (bGt _ (good i)).2.2.2.2.2.2.2.2.2.1 1 j
   exact ⟨h, ((bGt _ (good i)).2.2.2.2.2.2.2.2.2.2 0 _ h).1⟩
 
-theorem jumpInProof_13 (s : BirationalData) {G : ℕ → ℕ} (hG : ValuationCondition G) (maxInProof_9 : CardCondition_16 G) :
+theorem jumpInProof_13 (s : BirationalData) {G : ℕ → ℕ} (hG : IsGrowthFunction G) (maxInProof_9 : CardCondition_16 G) :
     MvPolynomialCardCondition_11 (jump^[7] G) := by
   have L := fun i j => (jumpLift s.bGt hG i j).2
   have J := fun i j => (jumpLift s.bGt hG i j).1
   have det := s.determinant s.power _ _ (L 0 0)
   have inlEqMvPolynomial := s.birationalInProof_13 _ _ (L 0 0)
-  have mvPolynomialLeFinrank := s.mvPolynomialLeFinrank _ _ (L 0 0)
+  have argumentInProof_491 := s.mvPolynomialLeFinrank _ _ (L 0 0)
   have powerSeriesEqTeichmuller := fun j => s.rootIff _ _ (L 0 j)
   have form := s.normal s.components s.root s.simple s.reduced _ _ (L 2 0) (powerSeriesEqTeichmuller 1)
     (s.one s.components _ _ (L 1 0) (powerSeriesEqTeichmuller 0)) (s.zero s.components s.power _ _ (L 1 0) (powerSeriesEqTeichmuller 0))
   have kill := s.kill s.components (s.retraction s.components) _ _ (L 3 0) (powerSeriesEqTeichmuller 2) form
   have diag := s.diagonal s.house s.hGGIndepHspanHsize s.components _ _ (L 4 0) (s.wide _ _ (L 0 3) maxInProof_9)
     (s.specialize _ _ (L 0 3)) (powerSeriesEqTeichmuller 3) kill (s.algebra s.hGGIndepHspanHsize s.components _ _ (L 0 3))
-  have chartImpl := s.chartImpl s.extract _ _ (J 2 2) (s.transfer _ _ (L 1 0) det inlEqMvPolynomial) (s.step _ _ (L 1 0) det inlEqMvPolynomial mvPolynomialLeFinrank)
+  have chartImpl := s.chartImpl s.extract _ _ (J 2 2) (s.transfer _ _ (L 1 0) det inlEqMvPolynomial) (s.step _ _ (L 1 0) det inlEqMvPolynomial argumentInProof_491)
   have proj := s.projection _ _ (J 2 2)
-    (s.arithmeticEffectiveForm_2 s.root _ _ (L 1 0) (s.componentsInProof s.power _ _ (L 0 0)) det inlEqMvPolynomial mvPolynomialLeFinrank)
+    (s.arithmeticEffectiveForm_2 s.root _ _ (L 1 0) (s.componentsInProof s.power _ _ (L 0 0)) det inlEqMvPolynomial argumentInProof_491)
   exact s.point s.house s.hGGIndepHspanHsize _ _ (L 6 0)
     (s.merge s.finrankCastPos s.denominator _ _ (L 1 4) (s.flowInProof_2 s.dual _ _ (L 0 0)).1)
     (s.integral s.house _ _ (L 5 0) proj chartImpl diag)

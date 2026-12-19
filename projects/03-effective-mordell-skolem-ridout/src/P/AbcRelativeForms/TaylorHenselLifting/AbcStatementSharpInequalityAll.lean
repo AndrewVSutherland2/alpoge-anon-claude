@@ -18,7 +18,7 @@ import P.AbcPolynomialMethod.DerivativeIdealElimination.Elim
 namespace Arithmetic.One
 open Arithmetic.V Arithmetic.V.GrowthSteps Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveForm.ModelProximityRelations Arithmetic.Variants.Toolkit
 
-theorem unfoldPassHcalcCard (a : ℕ) : ChainLiftValidData (existsLogCard a 7) (ModelIsAdmissibleCondition_2 a) :=
+theorem unfoldPassHcalcCard (a : ℕ) : HoldsAbove (existsLogCard a 7) (ModelIsAdmissibleCondition_2 a) :=
   bGtCardMembership arithmeticInProof_17 succIterateSuccApply hstepAevalHstepHsize unfoldPass hcalcCard_3
     hstepWide hstepNumBound trueGtMerge powBoundArithmetic addBoundSuccPos
     hstepLogBound liftHstep clearElim AbcPolynomialMethod.cardConditionArithmetic_2 blockSizeInProof
@@ -29,9 +29,9 @@ theorem arithmeticArithmetic_4 {i : ℕ} (hi : 8 ≤ i) (a : ℕ) : NumberFieldC
     evalIdentityAevalCoeff (fun a => arithmeticInProof_32 (UniformEffectiveAlgebra.bGtHeight arithmeticInProof_17) a Arithmetic.V.EffectiveLogDerivatives.TopologicalSpaceENNRealCondition.hdownHliftIdealSpan MvPolynomialPolynomialRootClsData.unfoldMvPolynomial
       MvPolynomialPolynomialRootClsData.unfoldHunit) unfoldPassHcalcCard hi a
 
-theorem integerSimpleLeRfl : NumberFieldRelativeInequalityAt := MvPolynomialReflMoveIntegerCases.integerSimple.submoduleLeSum arithmeticInProof_17 expSymConstantZero (arithmeticArithmetic_4 le_rfl)
+theorem integerSimpleLeRfl : ExplicitVanishingPolynomial := MvPolynomialReflMoveIntegerCases.integerSimple.submoduleLeSum arithmeticInProof_17 expSymConstantZero (arithmeticArithmetic_4 le_rfl)
 
-theorem elimInProof_3 : (∀ d n : ℕ, AbcStatement.SharpInequalityAt d (1 / (n + 1)) (abcStatementSharpInequalityAll d n)) ∧ AbcStatement.SharpInequalityAtTowerCondition :=
+theorem elimInProof_3 : (∀ d n : ℕ, AbcStatement.SharpInequalityAt d (1 / (n + 1)) (iteratedSizeConstant d n)) ∧ AbcStatement.SharpInequalityAtTowerCondition :=
   MvPolynomialReflMoveIntegerCases.abcStatementSharpInequalityAt_2 arithmeticInProof_17 (arithmeticArithmetic_4 le_rfl) SymbolBound.rangeCoeff_2 aevalDerivationLeRfl WittVectorMethod.NumberFieldSide.abcStatementLtLog
 
 end Arithmetic.One

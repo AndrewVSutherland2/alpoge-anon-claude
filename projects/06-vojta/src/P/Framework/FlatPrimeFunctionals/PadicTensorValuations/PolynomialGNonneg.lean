@@ -83,7 +83,7 @@ theorem sSupBound_4 {S : (∀ v, X v) → ℚ} {T : (∀ v, Y v) → ℚ} {A : �
 theorem sSupBound_2 {S : (∀ v, X v) → ℚ} {T : (∀ v, Y v) → ℚ} (f : ∀ v, X v → Y v) (h : ∀ x, S x = T fun v => f v (x v))
     (h0 : S ≠ 0) {ws : ∀ v, X v → ℝ} {wt : ∀ v, Y v → ℝ} (hw : ∀ v a, ws v a ≤ wt v (f v a)) :
     φ.sSupInProof_2 S ws ≤ φ.sSupInProof_2 T wt :=
-  φ.sSupBound_17 ((PolynomialCondition.reflImpl _ _).comapSubmodule f (fun _ _ => True) (fun x _ => h x) (by simp)
+  φ.sSupBound_17 ((PolynomialCondition.reflImpl _ _).comap f (fun _ _ => True) (fun x _ => h x) (by simp)
     fun _ _ => sum_le_sum fun _ _ => hw _ _) h0
 
 theorem sSupBound_12 {S : (∀ v, X v) → ℚ} {T : (∀ v, Y v) → ℚ} (hS : S ≠ 0) (hT : T ≠ 0) (ws : ∀ v, X v → ℝ)
@@ -118,7 +118,7 @@ theorem sSupIdentity_3 {T : (∀ v, X v) → ℚ} (h0 : T ≠ 0) (wt : ∀ v, X 
   refine le_antisymm (φ.sBound_5 (valueNeZero_8 h0 n) fun m σ hp => ?_) ?_
   · rw [← mul_assoc, ← Nat.cast_mul]
     refine φ.addLeMul_5 (PolynomialCondition.zMemRange (fun _ a => a) _ ?_) hp
-    exact (PolynomialCondition.reflImpl _ _).comapSubmodule (fun v => matrixInProof_137 (X v) m n) (fun _ _ => True) (fun z _ => (matrixIdentity_246 T z).symm)
+    exact (PolynomialCondition.reflImpl _ _).comap (fun v => matrixInProof_137 (X v) m n) (fun _ _ => True) (fun z _ => (matrixIdentity_246 T z).symm)
       (by simp) fun z _ => (sum_congr rfl fun v _ => (matrixEqSum_6 (wt v) (z v)).symm).le
   · rcases n.eq_zero_or_pos with rfl | hn
     · have := φ.sSupIdentity_2 (valueNeZero_8 h0 0)

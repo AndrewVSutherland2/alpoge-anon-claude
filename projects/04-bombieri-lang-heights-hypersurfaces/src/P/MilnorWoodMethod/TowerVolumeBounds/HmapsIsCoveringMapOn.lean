@@ -97,11 +97,11 @@ section Tower
 
 variable {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
 
-private def principalInProof (A : TowerConstantsImpl X) (ι : Y → X) (g : A.G) (q : {q : Y × A.Z // ι q.1 = A.π q.2}) :
+private def principalInProof (A : CoveringTower X) (ι : Y → X) (g : A.G) (q : {q : Y × A.Z // ι q.1 = A.π q.2}) :
     {q : Y × A.Z // ι q.1 = A.π q.2} :=
   ⟨(q.1.1, g • q.1.2), by rw [A.principal.inv]; exact q.2⟩
 
-private theorem continuousPrincipal (A : TowerConstantsImpl X) (ι : Y → X) (g : A.G) :
+private theorem continuousPrincipal (A : CoveringTower X) (ι : Y → X) (g : A.G) :
     Continuous (principalInProof A ι g) :=
   Continuous.subtype_mk ((continuous_fst.comp continuous_subtype_val).prodMk
     ((A.principal.cont g).comp (continuous_snd.comp continuous_subtype_val))) _
@@ -224,9 +224,9 @@ theorem hmapsIsCoveringMapOn : ModelConditionCondition_60 := by
       (coreInProof_63 ι (A.proj j) ⁻¹' C.Ω) z :=
     (isPreconnected_connectedComponent.image Φ hΦ.continuousOn).subset_connectedComponentIn
       ⟨e, mem_connectedComponent, hEuclideanDomainIdentity⟩ (by rintro _ ⟨e', -, rfl⟩; exact e'.2)
-  let pts : Fin (N + 1) → {q : Y × A.GenElimCondition j // ι q.1 = A.proj j q.2} :=
+  let argumentInProof_498 : Fin (N + 1) → {q : Y × A.GenElimCondition j // ι q.1 = A.proj j q.2} :=
     fun a => Φ (act (h' ^ (a : ℕ)) e)
-  have hpts : range pts ⊆ ((C.pull (coreInProof_63 ι (A.proj j))).comp z).detLogIff ξ := by
+  have hpts : range argumentInProof_498 ⊆ ((C.pull (coreInProof_63 ι (A.proj j))).comp z).detLogIff ξ := by
     rintro _ ⟨a, rfl⟩
     exact ⟨himage (mem_image_of_mem _ (hg a)), rfl⟩
   have hNeInProof : ∀ a b : ℕ, b < a → a ≤ N → Φ (act (h' ^ a) e) ≠ Φ (act (h' ^ b) e) := by
@@ -246,7 +246,7 @@ theorem hmapsIsCoveringMapOn : ModelConditionCondition_60 := by
     have := (A.residual.1 j).1.conj_mem _ hmem g⁻¹
     simp only [inv_inv, mul_assoc, inv_mul_cancel_left, inv_mul_cancel, mul_one] at this
     exact hj k (Finset.mem_Icc.2 ⟨by omega, by omega⟩) this
-  have hInjectiveEqBy_29 : Function.Injective pts := by
+  have hInjectiveEqBy_29 : Function.Injective argumentInProof_498 := by
     intro a b hab
     rcases lt_trichotomy (a : ℕ) b with hlt | heq | hgt
     · exact absurd hab.symm (hNeInProof b a hlt (Nat.lt_succ_iff.1 b.2))

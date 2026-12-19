@@ -65,11 +65,11 @@ theorem submoduleExtEtaleCoordinates_2 [PureShimuraBounds.T.Sc] (distCone : Pure
   have hEImpl := hCE n L ℚ_[l] (subIffIdeal l) _ d.ok.1
   have hg : SubringAdjoinCondition L l β RangeStepCondition_2 c := inclInProof_2 n L ℚ_[l] (subIffIdeal l) _ d.ok.1
   intro k hk
-  have hAlgebraMapNeZero : (0 : ℝ) < l := by exact_mod_cast (Fact.out : l.Prime).pos
+  have argumentInProof_405 : (0 : ℝ) < l := by exact_mod_cast (Fact.out : l.Prime).pos
   have hLogEqLogNonneg_7 : (1 : ℝ) < l := by exact_mod_cast (Fact.out : l.Prime).one_lt
   have hb1 : (1 : ℝ) ≤ (l : ℝ) ^ β := powBoundInProof_255 β
   have hb0Impl : (0 : ℝ) ≤ (l : ℝ) ^ β := by positivity
-  have hUnderIdentity : (0 : ℝ) < (l : ℝ) ^ (C * β) := pow_pos hAlgebraMapNeZero _
+  have hUnderIdentity : (0 : ℝ) < (l : ℝ) ^ (C * β) := pow_pos argumentInProof_405 _
   obtain ⟨hMulNonneg, hMemUnitsIff_3, -, hValMul, hValMul_5⟩ := kMemMvPolynomial d hk
   obtain ⟨hKMembership_2, hk1Impl, hki⟩ := gMemMatrix hMulNonneg
   obtain ⟨hPowEqBy_40, hMatrix_36⟩ := matrixInProof_668 hMulNonneg
@@ -96,7 +96,7 @@ theorem submoduleExtEtaleCoordinates_2 [PureShimuraBounds.T.Sc] (distCone : Pure
   have hSubmoduleExtEqBy : ((l : ℝ) ^ β) ^ submoduleExt ≤ (l : ℝ) ^ (C * β) := by
     rw [← pow_mul]; exact pow_le_pow_right₀ lBound_9 (by rw [mul_comm C β]; exact Nat.mul_le_mul_left β (by omega))
   have hbrImpl : ((l : ℝ) ^ β) ^ submoduleExt * ((l : ℝ) ^ (a + C * β))⁻¹ < 1 := by
-    rw [mul_inv_lt_iff₀ (pow_pos hAlgebraMapNeZero _), one_mul]
+    rw [mul_inv_lt_iff₀ (pow_pos argumentInProof_405 _), one_mul]
     exact hSubmoduleExtEqBy.trans_lt (pow_lt_pow_right₀ hLogEqLogNonneg_7 (by have := d.ok.2; omega))
   have argumentInProof_6 : ∀ i, CondSuccCondition (subIffIdeal l) ((l : ℝ) ^ (a + C * β))⁻¹
       (LinearMap.range d.e.mulVecLin ⊓ lo L (k⁻¹.1 *ᵥ d.h) i) (lo L d.h i) ∧
@@ -143,7 +143,7 @@ theorem submoduleExtEtaleCoordinates_2 [PureShimuraBounds.T.Sc] (distCone : Pure
     rw [show w * (k * u * u') = (w * k) * u * u' by group, hwk]; group
   have e2 : k * (w * u) * u' = k * u * (w * u') := by rw [mulIdentity_518 d hEImpl.2.1 hu]; group
   have e3Impl : k * u * (w * u') = k * u * u' * w := by rw [mulIdentity_518 d hEImpl.2.1 hu']; group
-  have hEvalEqZero : w * (k * u * u') = (k * u * u') * w := e1.trans (e2.trans e3Impl)
+  have argumentInProof_411 : w * (k * u * u') = (k * u * u') * w := e1.trans (e2.trans e3Impl)
   have hPowStrictBound_2 : ((l : ℝ) ^ β) ^ (prodMapInProof + submoduleExt + 1) * ((l : ℝ) ^ (C * β))⁻¹ * (l : ℝ) ^ β ≤ ‖(3 : ℚ_[l])‖ := by
     have := powLeNorm_2 d (prodMapInProof + submoduleExt + 2) C (by omega)
     rw [div_eq_mul_inv] at this
@@ -181,7 +181,7 @@ theorem submoduleExtEtaleCoordinates_2 [PureShimuraBounds.T.Sc] (distCone : Pure
   have hDir_3 : matrixInProof_25 (subIffIdeal l) (((l : ℝ) ^ β) ^ (prodMapInProof + submoduleExt + 1) * ((l : ℝ) ^ (C * β))⁻¹) ((k * u * u')⁻¹.1 - 1) := by
     rw [show (k * u * u')⁻¹ = (u'⁻¹ * u⁻¹) * k⁻¹ by group, Units.val_mul]
     simpa using matrixMax (matrixInProof_667 hvu hIsCoprimeIffSupEq) hOneIdentity_14 hvu hε0 hε0
-  obtain ⟨m₁, hm₁, hValMul_6⟩ := subgroupEqAdd d hDerivativeIdentity_2 hgh hEvalEqZero hε0 hg1 hDir_3 hPowStrictBound_2
+  obtain ⟨m₁, hm₁, hValMul_6⟩ := subgroupEqAdd d hDerivativeIdentity_2 hgh argumentInProof_411 hε0 hg1 hDir_3 hPowStrictBound_2
   have hSubmoduleExtEqBy_2 : ((l : ℝ) ^ β) ^ submoduleExt * (((l : ℝ) ^ (C * β))⁻¹ * (l : ℝ) ^ β) ≤ ((l : ℝ) ^ (C / 2 * β))⁻¹ := by
     have hh : C / 2 + (submoduleExt + 1) ≤ C := by omega
     have key : (l : ℝ) ^ (C / 2 * β) * ((l : ℝ) ^ β) ^ (submoduleExt + 1) ≤ (l : ℝ) ^ (C * β) := by
@@ -190,7 +190,7 @@ theorem submoduleExtEtaleCoordinates_2 [PureShimuraBounds.T.Sc] (distCone : Pure
         calc C / 2 * β + β * (submoduleExt + 1) = (C / 2 + (submoduleExt + 1)) * β := by ring
           _ ≤ C * β := Nat.mul_le_mul_right β hh)
     calc _ = ((l : ℝ) ^ β) ^ (submoduleExt + 1) * ((l : ℝ) ^ (C * β))⁻¹ := by ring
-      _ ≤ _ := by rw [mul_inv_le_iff₀ hUnderIdentity, le_inv_mul_iff₀ (pow_pos hAlgebraMapNeZero _)]; exact key
+      _ ≤ _ := by rw [mul_inv_le_iff₀ hUnderIdentity, le_inv_mul_iff₀ (pow_pos argumentInProof_405 _)]; exact key
   have hUn := subfieldInProof_90 hHUIdentity_2.2.2.1 hSubmoduleExtEqBy_2
 
   obtain ⟨realInProof_49, -⟩ := subgroupMemInfMem d

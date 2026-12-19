@@ -39,7 +39,7 @@ theorem univInProof_3 {T : Pt (g + r)} {𝔥 𝔨 : Lie g} {B : Submodule ℚ (O
     (hk : 𝔨.toSubmodule = 𝔥.toSubmodule.map (matrixInProof_89 ε)) (sk : MatrixMatrixCondition 𝔨) (boundedDegreeRename_2 : ∀ b ∈ B, analyticAtIdentity 0 0 (ε * b) 0 ∈ lieInProof_2 (subInProof_28 r) T)
     (matrixIdentityEqToP : matrixInProof_23 ℝ ε * ofRealIdentity (rankLeMinpoly T) ∈ submoduleInProof_2 𝔨) (hvImpl : morGt T - matrixInProof_23 ℝ ((q : ℚ)⁻¹ • v₀.map Int.cast) ∈ submoduleMatrix_6 ℝ B)
     (w1Impl : SiegelModularVarieties.submoduleSubmodule 𝔨 (rankLeMinpoly T) ⊆ SiegelModularVarieties.submoduleSubmodule (SiegelModularVarieties.subDep (rankLeMinpoly T)) (rankLeMinpoly T)) (w2Impl : ∃ τ' ∈ SiegelModularVarieties.submoduleSubmodule 𝔨 (rankLeMinpoly T), τ' ≠ rankLeMinpoly T) :
-    CutOutInWeightImpl (q₁ * q * ((Fintype.card (idealMvPowerSeries_2 g) + 1) * (K * K))) T := by
+    IdempotentSliceWitness (q₁ * q * ((Fintype.card (idealMvPowerSeries_2 g) + 1) * (K * K))) T := by
   have k1Impl : Fintype.card (idealMvPowerSeries_2 g) * (K * K) ≤ (Fintype.card (idealMvPowerSeries_2 g) + 1) * (K * K) := by gcongr; omega
   have k2Impl : K ≤ (Fintype.card (idealMvPowerSeries_2 g) + 1) * (K * K) := by nlinarith [Nat.le_mul_self K]
   generalize (Fintype.card (idealMvPowerSeries_2 g) + 1) * (K * K) = Q at *
@@ -105,7 +105,7 @@ theorem existsCastMatrixCoeffMembership_2 (F : frameInProof) (logLeMul : ModelSe
     (hc : 0 < c₀) : ∃ c : ℕ, ∀ (G : Type) [Group G] (ρ : Bool → G →* submoduleAddSubmonoid (g + r)) π 𝒯 (R : G) (N : ℕ), MemBaseVarCoeffMembershipData ρ π 𝒯 →
     (castMatrix ℚ (ρ true R) - 1) * (castMatrix ℚ (ρ true R) - 1) = 0 → SubringIsHomogeneousOneData (castMatrix ℚ (ρ true R) - 1) → coeffMembership (castMatrix ℚ (ρ true R) - 1) ≠ 0 →
     ∀ a ∈ 𝒯, (∀ j, MorGtSubmoduleCondition c₀ (a j)) → TotalDegreeCondition (closedBallMembership ⊥ (powIdentity_2 a)) N → (∀ T ∈ 𝒯, OptimalSubvarieties.IntegralIdentityLogCondition (closedBallMembership ⊥ (powIdentity_2 a)) (powIdentity_2 T)) → ∀ s ∈ 𝒯,
-    (∀ γ, castMatrix ℚ (ρ true (γ * R * γ⁻¹)) - 1 ∈ closedBallMembership (subInProof_28 r) (s true)) → ∃ N' ≤ (N + 2) ^ c, CutOutInWeightImpl N' (s true) := by
+    (∀ γ, castMatrix ℚ (ρ true (γ * R * γ⁻¹)) - 1 ∈ closedBallMembership (subInProof_28 r) (s true)) → ∃ N' ≤ (N + 2) ^ c, IdempotentSliceWitness N' (s true) := by
   obtain ⟨c₁, continuousLinearMapProj⟩ := F.continuousLinearMapProj evalIdentity_55 g r hc
   obtain ⟨c₂, matrixMembership⟩ := F.matrixMembership lieInProof_5 ms g r hc
   obtain ⟨c₃, hDerivationIdentityCardFactorial_2⟩ := derivationIdentity_67 F.l1 cardFactorial_4 g
@@ -178,8 +178,8 @@ theorem existsCastMatrixCoeffMembership_2 (F : frameInProof) (logLeMul : ModelSe
     obtain ⟨v, S'', -, -, univPiFinset⟩ := F.coeffMembershipIdentity_6 (mulIdentity_5 γ)
     rw [map_one, xIdentity_13, neg_sub, univPiFinset, existsIsUnitFactorial_2, F.mulEqAdd_4 _ _ _ _ _ _ (xs γ) filterUpwardsEventuallyGeAtTopGt] at t3Impl
     simp only [mul_zero, zero_mul, sub_zero, Matrix.zero_mul, zero_smul, add_zero, neg_zero] at t3Impl
-    obtain ⟨_, ltOfLeOfNeSubAddCancel⟩ := F.lieMembership (m s hs _) t3Impl
-    exact F.lieMembership_2 (m s hs _) ltOfLeOfNeSubAddCancel
+    obtain ⟨_, argumentInProof_482⟩ := F.lieMembership (m s hs _) t3Impl
+    exact F.lieMembership_2 (m s hs _) argumentInProof_482
   · obtain ⟨y1Impl, y2⟩ := toRIdentity F.l2Impl (π true (1 * R * 1⁻¹)) evalEqOne.1
     have hRLeY : castMatrix ℝ (π true (1 * R * 1⁻¹)) - 1 ∈ submoduleInProof_2 𝒰 := matrixEqCastMatrix_3 (K := ℝ) _ ▸ toRMemSubmodule_2 (u1.ge (Submodule.subset_span ⟨1, rfl⟩))
     have maxInProof := neg_mem (submoduleMembership_17 evalEqOne.2.2 _ hRLeY)

@@ -3,21 +3,21 @@ import P.AbcPolynomialMethod.NullSpaceVanishing.EvalDistinctCardCondition
 
 open scoped NNReal BigOperators
 noncomputable section
-namespace Arithmetic.E.ConstantHAbcStatementCondition
+namespace Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial
 
 section
 variable {ι κ φ : Type} {s : ℕ} (p : ℕ) [Fact p.Prime] (K : Type) [CommRing K]
 
 def inlInr_3 (n k : ℕ) (τ : ι → ℝ) : ArithmeticCarrier ι φ s → ℝ
-  | Sum.inl l => zilberPinkHeightsIdentity n k τ l
+  | Sum.inl l => varWeight n k τ l
   | Sum.inr (Sum.inl _) => 1
   | Sum.inr (Sum.inr _) => 0
 
 def tendstoAtTop (n : ℕ) (hn : 0 < n) : elimInr (fun _ : ArithmeticCarrier ι φ s => n) := ⟨(aevalIff_5, 0), hn⟩
 
 def inlInr_14 (n k : ℕ) (τ : ι → ℝ) : ArithmeticCarrier ι φ s → ℕ
-  | Sum.inl l => zilberPinkHeightsIdentity n k τ l
+  | Sum.inl l => varWeight n k τ l
   | Sum.inr (Sum.inl _) => 1
   | Sum.inr (Sum.inr _) => 0
 
@@ -37,7 +37,7 @@ def wittVector_5 (n kkImpl : ℕ) : WittVector p (idealMvPowerSeries K (fun _ : 
   ∑ i ∈ Finset.range n, (((-1 : ℤ) ^ i * ((kkImpl + i - 1).choose i : ℤ) : ℤ) : WittVector p _) * wittVector_26 (ι := ι) (φ := φ) (s := s) p K n ^ i
 
 def aevalIdentityInl_3 (n k : ℕ) (τ : ι → ℝ) : idealMvPowerSeries K (fun _ : ι => n) →ₐ[K] idealMvPowerSeries K (fun _ : ArithmeticCarrier ι φ s => n) :=
-  ev K (fun _ : ι => n) (fun l => aevalIdentity p (fun _ : ArithmeticCarrier ι φ s => n) K (Sum.inl l) * wittVector_5 p K n (zilberPinkHeightsIdentity n k τ l))
+  ev K (fun _ : ι => n) (fun l => aevalIdentity p (fun _ : ArithmeticCarrier ι φ s => n) K (Sum.inl l) * wittVector_5 p K n (varWeight n k τ l))
 
 def arithmeticInProof_15 (n k : ℕ) (γ : ℕ → ℝ) (j : ℕ) : ℕ := ⌈(mvPolynomialSupport n k : ℝ) * γ j⌉₊ + n * k
 
@@ -54,8 +54,8 @@ end
 
 def CardMvPolynomialCondition_10 : Prop := ∀ (ι κ φ : Type) [Fintype ι] [Fintype κ] [Fintype φ] (n s k : ℕ) (hn : 0 < n),
   Fintype.card ι ≤ k → Fintype.card κ ≤ k → Fintype.card φ ≤ k → n ≤ k → s ≤ k →
-  ∀ (AevalIdentitySubmoduleSystem : ℕ) (J : ℝ) (z : ι → ℤ) (ρ : κ → MvPolynomial ι ℤ) (u : ℕ → φ → MvPolynomial ι ℤ) (g : ℕ → φ → ℕ)
-    (τ : ι → ℝ) (γ : ℕ → ℝ), 0 < J → ConstantTuple.EvalPairwiseCondition s k AevalIdentitySubmoduleSystem J z ρ u g τ γ →
+  ∀ (argumentInProof_169 : ℕ) (J : ℝ) (z : ι → ℤ) (ρ : κ → MvPolynomial ι ℤ) (u : ℕ → φ → MvPolynomial ι ℤ) (g : ℕ → φ → ℕ)
+    (τ : ι → ℝ) (γ : ℕ → ℝ), 0 < J → ConstantTuple.EvalPairwiseCondition s k argumentInProof_169 J z ρ u g τ γ →
   ∀ (p : ℕ) [Fact p.Prime], ∀ i < s,
   ∀ P ∈ ConstantTuple.submoduleSubfield_8 p n k (subfieldInProof_49 p n ρ) τ γ (subfieldInProof_33 p n u g) i,
     aevalIdentityInl_3 (s := s) (φ := φ) p (ResidueGeometry.PrimeFieldClosure p) n k τ P ∈ submoduleDep p _ (ResidueGeometry.PrimeFieldClosure p) (inlInr_3 (s := s) n k τ) (arithmeticInProof_15 n k γ i) ∧
@@ -72,4 +72,4 @@ def MvPolynomialPrimeCondition_12 : Prop := ∀ (ι φ : Type) [Fintype ι] [Fin
 
 def ArithmeticCondition_329 : Prop := CardMvPolynomialCondition_10 → MvPolynomialPrimeCondition_12 → CardMvPolynomialCondition_4
 
-end Arithmetic.E.ConstantHAbcStatementCondition
+end Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget

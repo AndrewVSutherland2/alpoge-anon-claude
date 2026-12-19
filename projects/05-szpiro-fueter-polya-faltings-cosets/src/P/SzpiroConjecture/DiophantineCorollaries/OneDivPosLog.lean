@@ -33,10 +33,10 @@ theorem oneDivPosLog_2 : CorollariesCondition_110 := by
   set J := logCurveHeight A B
   set s := ∑ p ∈ S, Real.log p
   have fieldRangeInProof_3 : Real.log 2 ≤ J := logBound_105 A B
-  have differentiableOnEqExp : (2 : ℝ) / 3 < Real.log 2 := by
+  have argumentInProof_397 : (2 : ℝ) / 3 < Real.log 2 := by
     have := Real.log_two_gt_d9
     linarith
-  have hLtOfLtOfLeIdentity_38 : (2 : ℝ) / 3 < J := lt_of_lt_of_le differentiableOnEqExp fieldRangeInProof_3
+  have hLtOfLtOfLeIdentity_38 : (2 : ℝ) / 3 < J := lt_of_lt_of_le argumentInProof_397 fieldRangeInProof_3
   have hJImpl : 0 < J := by linarith
   have hs : 0 ≤ s := logNonneg_14 S
   have hc : (0 : ℝ) ≤ c := Nat.cast_nonneg c

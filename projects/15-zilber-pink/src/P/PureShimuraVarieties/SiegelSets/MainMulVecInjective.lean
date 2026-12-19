@@ -39,12 +39,12 @@ theorem main' {Φ : Type} {ρ : Φ → G →+ G} {φ₁ : Φ} (R : SubmoduleMatr
       (∀ x ∈ X, ∀ N ∈ addSubgroupToAffine κ (θ x₀) x₀ w 0, ∃ y', T N x y' ∧ matrixInProof_56 κ (θ x) (y' + (2 : ℝ)⁻¹ • N) (y' + (2 : ℝ)⁻¹ • N) ≤ B) ∧
       ∀ (m : ℕ) (k : Fin m → ℕ) (c : Fin m → G →ₗ[ℝ] ℝ), (∀ j, k j < r ∧ 0 < c j (s (k j)) ∧ ∀ v ∈ U (k j) ⊓ S, c j v = 0) →
         ∀ R : ℝ, ∀ O ∈ 𝓝 x₀, ∀ᶠ y in (𝒰 : Filter G), ∃ x ∈ O, x ∈ X ∧ x - z ∈ S ∧ ∃ Y ∈ U r ⊓ S, (∀ j, R ≤ c j Y) ∧ T Y x y := by
-  obtain ⟨a, ψ, x, x₀, m0, F, D, lim, a0, add, signIdentity, existsNumberFieldFinrank, subalgebraInProof_46⟩ := M.existsSubmoduleDual bs 𝒰 c0 h0 sub inlEqMvPolynomial red
+  obtain ⟨a, ψ, x, x₀, m0, F, D, lim, a0, add, signIdentity, argumentInProof_468, subalgebraInProof_46⟩ := M.existsSubmoduleDual bs 𝒰 c0 h0 sub inlEqMvPolynomial red
   have P := M.existsFiniteDimensionalFinrank x₀ m0
   obtain ⟨r, e, b, valuationLtOne_3, O, E, analyticAtGtPolynomial, hb, e0, id⟩ := M.fieldIdentity R F D (fun b φ v m => bBound.2 fun i n =>
     bBound.1 m i fun k => n (zMod_4 φ v i k)) m0
   obtain ⟨l1, l2Impl⟩ := tendsto_nhdsWithin_iff.1 lim
-  have z0 : x₀ - z ∈ S := S.closed_of_finiteDimensional.mem_of_tendsto (l1.sub_const z) (existsNumberFieldFinrank.mono fun _ => And.left)
+  have z0 : x₀ - z ∈ S := S.closed_of_finiteDimensional.mem_of_tendsto (l1.sub_const z) (argumentInProof_468.mono fun _ => And.left)
   have eSImpl := subalgebraInProof_46 x₀ m0 z0 r b e analyticAtGtPolynomial (fun i => ⟨(hb i).1, (hb i).2.2⟩) e0
   obtain ⟨σ, hσ⟩ : ∃ σ : ℕ → Finset (Fin r), ∀ k i, i ∈ σ k ↔ i.1 < k :=
     ⟨fun k => Finset.univ.filter fun i => i.1 < k, by simp⟩
@@ -84,18 +84,18 @@ theorem main' {Φ : Type} {ρ : Φ → G →+ G} {φ₁ : Φ} (R : SubmoduleMatr
   have aevalMemSubmodule : ∀ i, b i ∈ Set.range a ∧ -b i ∈ Set.range a := fun i => ⟨bMemRange P.toAddSubgroupIsOpenDifferentiableOn F D _ _ (hb i).2.2 (hb i).2.1,
     bMemRange P.toAddSubgroupIsOpenDifferentiableOn F D _ _ (matrixNegEqZeroMem P.toAddSubgroupIsOpenDifferentiableOn (hb i).2.2) fun n => (hb i).2.1 (by rw [← P.sq (e i), n, map_zero])⟩
   have univPiFinset : ∀ᶠ q in 𝓕, ∀ k (i : Fin r), i.1 < k → ex q.2 (e i) ∈ ev (frameInProof.submoduleSubmodule e (θ x₀ ∘ e) (σ k)) 2 ⊓ S := by
-    filter_upwards [t3Impl, t1.eventually existsNumberFieldFinrank] with q h1 h2 k i n
+    filter_upwards [t3Impl, t1.eventually argumentInProof_468] with q h1 h2 k i n
     refine ⟨M.subgroupInProof_5 _ _ ((id k).1 _ h1.1) _ ((toFunFinsupp k i).2 n), subalgebraInProof_46 _ (M.mem q.2 _ m0) (h1.2 ▸ h2.1) r b (fun i => ex q.2 (e i)) analyticAtGtPolynomial
       (fun i => ⟨(hb i).1, M.subgroupMemComapMem (F.subgroupInProof_5 h1.1) (hb i).2.2⟩) ?_ i⟩
     simpa only [map_sub, map_sum, map_add, M.mapAddMapSmulEq] using M.subgroupMemComapMem (F.subgroupInProof_5 h1.1) e0
-  have ltOfLeOfNeSubAddCancel := eventually_all.2 fun j => (lead (τ := fun q i => ψ q.1 (b i)) (γ := fun q i => -2 * c j (ex q.2 (e i)))
+  have argumentInProof_482 := eventually_all.2 fun j => (lead (τ := fun q i => ψ q.1 (b i)) (γ := fun q i => -2 * c j (ex q.2 (e i)))
     (k := ⟨k j, (hc j).1⟩) (by simpa only [(add _).1, sub_zero, Function.comp_def] using (signIdentity _ (aevalMemSubmodule _).1 _ ⟨none, a0⟩ (hb _).1).comp t1)
     (fun i h => (signIdentity _ (aevalMemSubmodule _).1 _ (aevalMemSubmodule i).1 (analyticAtGtPolynomial h)).comp t1) (fun i => ((((c j).continuous_of_finiteDimensional.comp
       (M.cont (e i))).tendsto 0).comp t2).const_mul _) (fun i h => univPiFinset.mono fun q u => by
         rw [(hc j).2.2 _ (u _ i h), mul_zero]) (by
       simpa only [sk _ (hc j).1, map_smul, map_add, (hc j).2.2 _ (sU _), add_zero, Function.comp_apply, M.valueNeZero_15, smul_eq_mul]
         using (hc j).2.1)).eventually_ge_atTop R
-  filter_upwards [t3Impl, univPiFinset, ltOfLeOfNeSubAddCancel, t1.eventually existsNumberFieldFinrank, t1.eventually (l1.eventually hO), t1.eventually l2Impl]
+  filter_upwards [t3Impl, univPiFinset, argumentInProof_482, t1.eventually argumentInProof_468, t1.eventually (l1.eventually hO), t1.eventually l2Impl]
     with q h1 h2 h3 ⟨h4, g, g1, g2⟩ h5 h6Impl
   have k := M.matrixEqExp q.2 _ _ _ (M.mulIdentityCard x₀ m0 r e (fun i => Real.exp (ψ q.1 (b i))) valuationLtOne_3 fun i => Real.exp_pos _)
   refine ⟨_, h5, h6Impl, h4, ex q.2 (∑ i, (-2 * (Real.exp (ψ q.1 (b i)) - 1)) • e i), ?_, fun j => (h3 j).trans_eq ?_, ?_⟩
@@ -108,11 +108,11 @@ theorem main' {Φ : Type} {ρ : Φ → G →+ G} {φ₁ : Φ} (R : SubmoduleMatr
   have u0 := g2 _ _ (M.subgroupMemComapMem (F.subgroupInProof_5 h1.1) e0)
   have u1 := fun i => g2 _ _ (M.subgroupMemComapMem (F.subgroupInProof_5 h1.1) (hb i).2.2)
   have primrecGtUnpair := fun i => g2 _ _ (M.subgroupMemComapMem (F.subgroupInProof_5 h1.1) (matrixNegEqZeroMem P.toAddSubgroupIsOpenDifferentiableOn (hb i).2.2))
-  have primrecSucc : ∀ i, ψ q.1 (-b i) = -ψ q.1 (b i) := fun i => by
+  have argumentInProof_497 : ∀ i, ψ q.1 (-b i) = -ψ q.1 (b i) := fun i => by
     have := (add q.1).2 _ (aevalMemSubmodule i).1 _ (aevalMemSubmodule i).2 ⟨none, by simpa using a0⟩
     rw [add_neg_cancel, (add _).1] at this
     linarith
-  simp only [map_sub, map_sum, map_add, map_smul, u1, primrecGtUnpair, primrecSucc, ← g1, (add _).1, Real.exp_zero, one_smul, Real.exp_neg,
+  simp only [map_sub, map_sum, map_add, map_smul, u1, primrecGtUnpair, argumentInProof_497, ← g1, (add _).1, Real.exp_zero, one_smul, Real.exp_neg,
     sub_smul, Finset.sum_add_distrib, Finset.sum_sub_distrib] at u0 ⊢
   linear_combination (norm := abel) u0
 end SubmoduleMvPolynomialCondition
@@ -155,7 +155,7 @@ theorem existsBasisRepr (s2 : SiegelModularVarieties.S2Impl) (P : memPts D.n) {c
   · have := b i u
     rwa [k, single_dotProduct, one_mul] at this
 
-theorem denProdPos : DifferentiableAtMatrixCondition D := zilberPinkConjectureEqToL specInProof_9 connectedComponentInSubsetMatrix logSym AddMonoidHomLeftExpContinuousTheory.isNilpotentIdentity
+theorem denProdPos : DifferentiableAtMatrixCondition D := hermitianDomain_axioms specInProof_9 connectedComponentInSubsetMatrix logSym AddMonoidHomLeftExpContinuousTheory.isNilpotentIdentity
   (HasStrictFDerivAtExpZeroMapExpTheory.valuationLtOne_13 continuousContinuous comapIdentityConnectedComponentIn (MatchScalarsInterMemTheory.fixedFieldMemIcc continuousContinuous comapIdentityConnectedComponentIn) AddMonoidHomLeftExpContinuousTheory.isNilpotentIdentity)
 section
 variable {x₀ E w : MatrixMvPolynomialCondition D.n ℝ} (M : DifferentiableAtMatrixCondition D) (m0 : x₀ ∈ D.X) (T : A.ConstVarSaturationData (matrixGtEval D x₀) x₀ E w)
@@ -218,7 +218,7 @@ theorem existsSubmoduleIdealIdentity (P : memPts D.n) {c : ℝ} (c0 : 0 < c) (�
   obtain ⟨p1, p2, -, primrecGtPair⟩ := T.evalIffAeval (M.existsFiniteDimensionalFinrank x₀ m0) rfl f5
   choose finrankIdentity_2 u u1 primrecGtUnpair using finrankIdentity_2
   have e := fun k => submoduleEqS_2 (finrankIdentity_2 k)
-  obtain ⟨m, N, k, c, a1, a2, a3⟩ := ContinuousSmulEventuallyMemNhdsIffTheory.coneImpl _ r (fun k => constantCoeffEqAdd (V k)) s (fun k => interior (O k)) (fun _ _ u _ v => finsuppAntidiagIffDegree u v)
+  obtain ⟨m, N, k, c, a1, a2, a3⟩ := ContinuousSmulEventuallyMemNhdsIffTheory.exists_flagAdaptedIntegerBasis _ r (fun k => constantCoeffEqAdd (V k)) s (fun k => interior (O k)) (fun _ _ u _ v => finsuppAntidiagIffDegree u v)
     (le_bot_iff.1 (submoduleIff_2.1 ((e 0).le.trans (v0.le.trans bot_le)))) fun i u =>
       ⟨(e _).ge (hs i u).1.1, fun n => (hs i u).2.1 ((e _).le n), interior_mem_nhds.2 (hs i u).2.2.1⟩
   refine ⟨{i | a (some i) < 0}, A.submoduleInProof_29 bs a 0, m, fun o => o.elim w fun j => u (k j + 1), fun j => isAdicCompleteIdeal (zeroLocusGt (N j)), A.addSubgroupToAffine (mvPolynomialIff D) (matrixGtEval D x₀) x₀ w 0,
@@ -248,7 +248,7 @@ theorem existsMatrixSubmodule_2 {D : Dt} {x h : MatrixMvPolynomialCondition D.n 
   have hx := t.mem
   obtain ⟨g, g', hg, eg, eXImpl⟩ := t.cjImpl hX e
   have hSubEqGam := mul_eq_one_comm.1 eg
-  obtain ⟨c⟩ := mulEqOneCommMatrix (hg.pts eg hx).2 (matrixIdentity_240 (h := isAdicCompleteIdeal X) (hg.pts eg hx) (by
+  obtain ⟨c⟩ := mulEqOneCommMatrix (hg.mulVec_mem_periodPoints eg hx).2 (matrixIdentity_240 (h := isAdicCompleteIdeal X) (hg.mulVec_mem_periodPoints eg hx) (by
     rw [eXImpl, hg.matrixInProof_21 eg, mulVec_mulVec, mul_assoc, hSubEqGam, mul_one, ← mulVec_mulVec, t.p, mulVec_neg]))
   have hs : ∀ s ∈ c.s, ∃ i, s = mulEqZero i := fun s m => by
     obtain ⟨v, v0, hvImpl⟩ := c.mulEqDiagonal_2 s m

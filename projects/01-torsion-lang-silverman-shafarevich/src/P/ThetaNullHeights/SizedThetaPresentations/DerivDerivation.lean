@@ -85,7 +85,7 @@ theorem depIdentity_90 {B K ι : Type} [CommRing B] [Field K] [Algebra B K] (D :
       h0, Finset.mul_sum, hsum]
     ring
 
-theorem derivDerivation {G : ℕ → ℕ} (hG : ValuationCondition G) (hA : ArithmeticAbelianHeightsCondition_8 G) {s : ℕ} {T : ConeConeFrameData g M}
+theorem derivDerivation {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hA : ArithmeticAbelianHeightsCondition_8 G) {s : ℕ} {T : ConeConeFrameData g M}
     (hL : ArithmeticAbelianHeightsCondition_13 g M) (hs : LevelCardFrameConeData T s) {N : ℕ} (inlInr : 0 < N) (hN : (G^[10] s)! ∣ N) (k : Fin T.r)
     (P : DerivDerivationVolumeMinorData (T.ConeCarrier N k) (CharZeroDerivationRankGermData g M) g (algebraMapSubalgebraOpens (g := g) M))
     (hNatDegreeLeN : ∀ j f, P.deriv j f = derivationInProof_9 j f) (hPc : P.carrierInProof_2 = subalgebraOpens_13 M)
@@ -102,29 +102,29 @@ theorem derivDerivation {G : ℕ → ℕ} (hG : ValuationCondition G) (hA : Arit
   set word : Fin n × (CharZeroDerivationRankGermData g M × CharZeroDerivationRankGermData g M) → Fin (n + 2) → CharZeroDerivationRankGermData g M :=
     fun x => Fin.append (Function.update β x.1 c₀) ![x.2.1, x.2.2] with injectiveWord
   have hgs : g ≤ s := by have := hs.level; omega
-  have hmapSpan : (G^[2] s)! ≤ G^[3] s := ValuationCondition.factorialLeExp hG le_rfl
+  have hmapSpan : (G^[2] s)! ≤ G^[3] s := IsGrowthFunction.factorial_le_iterate_succ hG le_rfl
   have hDvdIdentity : m ≤ G^[5] s := by
     have h2g : 2 ^ g ≤ G^[4] s := (pow_le_pow_right₀ (by norm_num) hgs).trans
-      ((ValuationCondition.powLeExp hG (i := 0) le_rfl).trans (ValuationCondition.powLeSize hG (by norm_num) le_rfl))
-    have frameCondition_2 : ((G^[2] s)!) ^ 2 ≤ G^[4] s := by rw [sq]; exact ValuationCondition.mulLeMax hG hmapSpan hmapSpan
-    exact ValuationCondition.mulLeMax hG h2g frameCondition_2
+      ((IsGrowthFunction.powLeExp hG (i := 0) le_rfl).trans (IsGrowthFunction.iterate_mono hG (by norm_num) le_rfl))
+    have frameCondition_2 : ((G^[2] s)!) ^ 2 ≤ G^[4] s := by rw [sq]; exact IsGrowthFunction.mul_le_iterate_succ hG hmapSpan hmapSpan
+    exact IsGrowthFunction.mul_le_iterate_succ hG h2g frameCondition_2
   have hmpos : 0 < m := by positivity
   refine ⟨fun γ => ∑ x, if word x = γ then C (m : ℤ) * Q (β x.1) x.2 else 0, 2, m, fun γ => ?_, ?_, hmpos,
-    Nat.dvd_factorial hmpos (hDvdIdentity.trans (ValuationCondition.powLeSize hG (by norm_num) le_rfl)), ?_⟩
+    Nat.dvd_factorial hmpos (hDvdIdentity.trans (IsGrowthFunction.iterate_mono hG (by norm_num) le_rfl)), ?_⟩
   · have hcard : Fintype.card (Fin n × (CharZeroDerivationRankGermData g M × CharZeroDerivationRankGermData g M)) ≤ G^[22] s := by
       rw [Fintype.card_prod (Fin n), Fintype.card_prod (CharZeroDerivationRankGermData g M) (CharZeroDerivationRankGermData g M), Fintype.card_fin]
       have hcc := hs.cardLeS_2
       have h1 : card (CharZeroDerivationRankGermData g M) * card (CharZeroDerivationRankGermData g M) ≤ G^[21] s :=
-        (Nat.mul_le_mul hcc hcc).trans ((ValuationCondition.mulLeMax hG (i := 0) le_rfl le_rfl).trans
-          (ValuationCondition.powLeSize hG (by norm_num) le_rfl))
-      exact ValuationCondition.mulLeMax hG hn h1
+        (Nat.mul_le_mul hcc hcc).trans ((IsGrowthFunction.mul_le_iterate_succ hG (i := 0) le_rfl le_rfl).trans
+          (IsGrowthFunction.iterate_mono hG (by norm_num) le_rfl))
+      exact IsGrowthFunction.mul_le_iterate_succ hG hn h1
     have htermImpl : ∀ x : Fin n × (CharZeroDerivationRankGermData g M × CharZeroDerivationRankGermData g M),
         Bounded (G^[8] s) (C (m : ℤ) * Q (β x.1) x.2) := fun x =>
-      boundedDegree_126 (ValuationCondition.add_memInProof hG (hDvdIdentity.trans (ValuationCondition.powLeSize hG (by norm_num) le_rfl)) le_rfl)
+      boundedDegree_126 (IsGrowthFunction.add_le_iterate_succ hG (hDvdIdentity.trans (IsGrowthFunction.iterate_mono hG (by norm_num) le_rfl)) le_rfl)
         (boundedDegree_83 m (hQb (β x.1) x.2))
-    exact boundedDegree_126 ((ValuationCondition.add_memInProof hG (ValuationCondition.powLeSize hG (show 8 ≤ 22 by norm_num) le_rfl) hcard).trans
-      (ValuationCondition.powLeSize hG (by norm_num) le_rfl)) (boundedDegreeCard_26 _ _ htermImpl)
-  · exact (show 2 ≤ 1000 by norm_num).trans ((ValuationCondition.powBoundInProof_7 hG s).trans (ValuationCondition.powLeSize hG (by norm_num) le_rfl))
+    exact boundedDegree_126 ((IsGrowthFunction.add_le_iterate_succ hG (IsGrowthFunction.iterate_mono hG (show 8 ≤ 22 by norm_num) le_rfl) hcard).trans
+      (IsGrowthFunction.iterate_mono hG (by norm_num) le_rfl)) (boundedDegreeCard_26 _ _ htermImpl)
+  · exact (show 2 ≤ 1000 by norm_num).trans ((IsGrowthFunction.powBoundInProof_7 hG s).trans (IsGrowthFunction.iterate_mono hG (by norm_num) le_rfl))
   · have hDepIdentity_15 : ∀ x, depInProof_12 (algebraMapSubalgebraOpens (g := g) M) (word x) =
         depInProof_12 (algebraMapSubalgebraOpens (g := g) M) (Function.update β x.1 c₀) *
           (algebraMapSubalgebraOpens M x.2.1 * algebraMapSubalgebraOpens M x.2.2) := by

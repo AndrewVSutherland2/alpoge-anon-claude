@@ -41,7 +41,7 @@ theorem cardIdentity_2 (d : ℕ) : ∀ {G : addSubmonoidInProof AlgebraicClosure
       c fun x m y => k x (Finset.mem_insert_of_mem m) (mulIffEval.2 (.inr (.inl y)))]
 variable {e : ℕ} (Ψ : ProjectiveDynamics.EncPrimrecCondition AlgebraicClosureCarrier 1 e)
 def aevalEquivEqMinpoly (a : colIdentityMemValuationSubring) : colIdentityMemValuationSubring := mk AlgebraicClosureCarrier _ (Ψ.arithmeticActionNeZero a.rep_nonzero)
-theorem cNeRep (a : colIdentityMemValuationSubring) : ∃ c : AlgebraicClosureCarrier, c ≠ 0 ∧ (aevalEquivEqMinpoly Ψ a).rep = c • Ψ.arithmeticActionImpl a.rep :=
+theorem cNeRep (a : colIdentityMemValuationSubring) : ∃ c : AlgebraicClosureCarrier, c ≠ 0 ∧ (aevalEquivEqMinpoly Ψ a).rep = c • Ψ.evalVec a.rep :=
   let ⟨c, h⟩ := Projectivization.exists_smul_eq_mk_rep AlgebraicClosureCarrier _ (Ψ.arithmeticActionNeZero a.rep_nonzero)
   ⟨c, c.ne_zero, h.symm⟩
 structure addSubgroupInProof (g : colIdentityMemValuationSubring → colIdentityMemValuationSubring) (e : ℕ) (addSubgroupInProof_2 : Finset colIdentityMemValuationSubring) (repEqZero : colIdentityMemValuationSubring → Finset colIdentityMemValuationSubring) : Prop where
@@ -58,7 +58,7 @@ theorem aevalNeIdeal (e0 : 0 < e) : ∃ addSubgroupInProof_2 repEqZero, addSubgr
     intro G d h a
     obtain ⟨c, c0, e⟩ := cNeRep Ψ a
     have p : ∀ j, eval a.rep (pderiv j (bind₁ Ψ.F G)) =
-        ∑ i, eval (Ψ.arithmeticActionImpl a.rep) (pderiv i G) * eval a.rep (pderiv j (Ψ.F i)) := fun j => by
+        ∑ i, eval (Ψ.evalVec a.rep) (pderiv i G) * eval a.rep (pderiv j (Ψ.F i)) := fun j => by
       refine (congrArg _ ((toD Ψ e0).pderivEqPull G j)).trans ?_
       rw [map_sum]
       exact Finset.sum_congr rfl fun i _ => (map_mul _ _ _).trans (congrArg (· * _) (Ψ.evalIdentity_56 _ _))

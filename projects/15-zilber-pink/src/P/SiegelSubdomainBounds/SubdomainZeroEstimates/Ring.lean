@@ -31,16 +31,16 @@ theorem finOfFinite (ackBound_3 : SiegelModularVarieties.CardBallCondition) : Fi
     (hw a p).trans (congrArg _ (funext fun i => f2 a 1 _ (A.one.2 i) p hp))
   have toSubringInProof : ∀ a, IsCompact (A.K a ∩ w a ⁻¹' Set.Ici ε) := fun a => (A.top a).1.of_isClosed_subset
     (((hContinuousOnOfForallContinuousAt a).mono (A.top a).2.2.1).preimage_isClosed_of_isClosed (A.top a).1.isClosed isClosed_Ici) Set.inter_subset_left
-  have totalDegreeIffEval : ∀ j, ∀ f ∈ A.R j, ∀ s, (∀ a, ∀ p ∈ A.K a ∩ w a ⁻¹' Set.Ici ε, ‖F a j f p‖ ≤ s * w a p ^ j) →
+  have argumentInProof_518 : ∀ j, ∀ f ∈ A.R j, ∀ s, (∀ a, ∀ p ∈ A.K a ∩ w a ⁻¹' Set.Ici ε, ‖F a j f p‖ ≤ s * w a p ^ j) →
       ∀ x, ‖f x‖ ≤ s * ‖fun i => A.t i x‖ ^ j := fun j f hf s h x => by
-    obtain ⟨a, p, hp, μ, valueNeZero_2, e⟩ := A.evalEqFderiv x
+    obtain ⟨a, p, hp, μ, argumentInProof_443, e⟩ := A.evalEqFderiv x
     have m : p ∈ A.O a ∩ A.G a := ⟨(A.top a).2.2.1 hp.1, hp.2⟩
     have := h a p ⟨hp.1, (lo a p hp).trans_eq (by rw [matrixInProof_104 a p m, pow_one, ← norm_smul]; rfl)⟩
     rw [f2 a j f hf p m, matrixInProof_104 a p m, aevalEqPolynomial_2 A ((A.top a).2.2.2.2 p hp.2)] at this
-    rwa [e j f hf, funext fun i => e 1 _ (A.one.2 i), aevalEqPolynomial_2 A valueNeZero_2]
+    rwa [e j f hf, funext fun i => e 1 _ (A.one.2 i), aevalEqPolynomial_2 A argumentInProof_443]
   have valuationLePow : ∀ j, ∀ f ∈ A.R j, ∃ B : ℝ, ∀ x, ‖f x‖ ≤ B * ‖fun i => A.t i x‖ ^ j := fun j f hf => by
     choose B hB using fun a => (A.top a).1.exists_bound_of_continuousOn ((f1 a j f hf).continuousOn.mono (A.top a).2.2.1)
-    refine ⟨‖B‖ / ε ^ j, totalDegreeIffEval j f hf _ fun a p hp => ((hB a p hp.1).trans ((le_abs_self _).trans
+    refine ⟨‖B‖ / ε ^ j, argumentInProof_518 j f hf _ fun a p hp => ((hB a p hp.1).trans ((le_abs_self _).trans
       (norm_le_pi_norm B a))).trans ?_⟩
     rw [div_mul_eq_mul_div, le_div_iff₀ (pow_pos ε0 j)]
     exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ ε0.le hp.2 j) (norm_nonneg _)
@@ -63,7 +63,7 @@ theorem finOfFinite (ackBound_3 : SiegelModularVarieties.CardBallCondition) : Fi
   have inj : Function.Injective L := (injective_iff_map_eq_zero L).2 fun f h => Subtype.ext (funext fun x => by
     obtain ⟨B, hB⟩ := valuationLePow j f f.2
     have : ∀ (n : ℕ) x, ‖f.1 x‖ ≤ B * (1 / 2) ^ n * ‖fun i => A.t i x‖ ^ j := fun n => n.rec (by simpa using hB)
-      fun n ih => totalDegreeIffEval j f f.2 _ fun a p hp => (e3Impl a j _ _ ((f1 a j f f.2).differentiableOn.mono Set.inter_subset_left)
+      fun n ih => argumentInProof_518 j f f.2 _ fun a p hp => (e3Impl a j _ _ ((f1 a j f f.2).differentiableOn.mono Set.inter_subset_left)
         (fun p hp => congrFun h ⟨a, p, hp⟩) (fun p hp => charpolyIdentity A hp.1 (f1 a j f f.2 p hp.1).continuousAt.norm
           (continuousAt_const.mul ((analyticAtEqDet a p hp.1).pow j)) fun q hq => by
             rw [f2 a j f f.2 q hq, Pi.mul_apply, Pi.pow_apply, matrixInProof_104 a q hq, aevalEqPolynomial_2 A ((A.top a).2.2.2.2 q hq.2)]
@@ -104,9 +104,9 @@ theorem comapLinearMap {j f} (h : f ∈ A.R j) (n : ℕ) : f ^ n ∈ A.R (j * n)
 
 theorem detLogNeZero (x) : ∃ i, A.t i x ≠ 0 := by
   obtain ⟨ε, ε0, lo⟩ := A.low
-  obtain ⟨a, p, hp, μ, valueNeZero_2, e⟩ := A.evalEqFderiv x
+  obtain ⟨a, p, hp, μ, argumentInProof_443, e⟩ := A.evalEqFderiv x
   obtain ⟨i, hi⟩ := Function.ne_iff.1 (norm_ne_zero_iff.1 (right_ne_zero_of_mul (ε0.trans_le (lo a p hp)).ne'))
-  exact ⟨i, (e 1 _ (A.one.2 i)).trans_ne (mul_ne_zero (pow_ne_zero _ valueNeZero_2) hi)⟩
+  exact ⟨i, (e 1 _ (A.one.2 i)).trans_ne (mul_ne_zero (pow_ne_zero _ argumentInProof_443) hi)⟩
 
 theorem aevalIff_39 {b : κ → ℕ} {u : κ → Y → ℂ} (h : ∀ k, u k ∈ A.R (b k)) (P : MvPolynomial κ ℂ) :
     aeval (fun k => finsuppAntidiagIffDegree (h k)) P = 0 ↔ ∀ (s : ℂ) x, aeval (fun k => s ^ b k * u k x) P = 0 := by
@@ -207,7 +207,7 @@ theorem zEqPow (fl : SiegelModularVarieties.IdealMvPolynomialCondition_4) (d : F
     obtain ⟨a, ⟨s, p⟩, hp, e⟩ := Set.mem_iUnion.1 (closure_minimal (t := ⋃ a, (fun q k => q.1 ^ b k * U a k q.2) ''
       (Metric.closedBall (0 : ℂ) ρ ×ˢ A.K a)) (by
         rintro _ ⟨z1Impl, s, x, rfl⟩
-        obtain ⟨a, p, hp, μ, valueNeZero_2, e⟩ := A.evalEqFderiv x
+        obtain ⟨a, p, hp, μ, argumentInProof_443, e⟩ := A.evalEqFderiv x
         have analyticAtInProof := (A.top a).2.2.2.2 p hp.2
         have k : ∀ k, s ^ b k * u k x = (s * μ) ^ b k * u k (A.π a p) := fun k => by rw [e _ _ (h k), mul_pow, mul_assoc]
         refine Set.mem_iUnion.2 ⟨a, (s * μ / A.l a p, p), ⟨mem_closedBall_zero_iff.2 (le_of_not_gt fun g => ?_), hp.1⟩,

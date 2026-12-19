@@ -9,7 +9,7 @@ open ThetaFunctions (isAlgebraicIff)
 
 abbrev cardIdentity_2 {ι : Type} (a : Matrix ι ι ℤ) : Matrix ι ι ℝ := a.map Int.cast
 
-theorem cardEqLinearMap {n R : ℕ} (g : SiegelOptimalBounds.ContainsSpecialLinearImpl R) (l : n ≤ R) : ∃ c ≤ SiegelOptimalBounds.E 1 R, CutOutInWeightContainsSpecial n c := by
+theorem cardEqLinearMap {n R : ℕ} (g : SiegelOptimalBounds.IsLarge R) (l : n ≤ R) : ∃ c ≤ SiegelOptimalBounds.E 1 R, CutOutInWeightContainsSpecial n c := by
   obtain ⟨c, lc, H⟩ := ThetaFunctions.Z.submoduleExistsFunFinFinrankSpanEq (Fin n) R g ((Fintype.card_fin n).trans_le l)
   refine ⟨c, lc, fun W X ⟨S, b, e⟩ x hx => ?_⟩
   have t : ∀ (A : FlipCondition n ℚ) s, (A * diagonal s).trace = A.diag ⬝ᵥ s := fun A s => by simp [trace, dotProduct]
@@ -90,7 +90,7 @@ theorem ackBound (n m c x : ℕ) : n * (((1 + m) ^ (n * m) * (m * (m * x)) ^ 2 +
   exact le_trans (show _ ≤ (K + 1) * (x + 2) ^ 2 by nlinarith [Nat.zero_le (K * x), Nat.zero_le (x ^ 2)]) (Nat.mul_le_mul_right ((x + 2) ^ 2) (a K))
 
 open SiegelModularVarieties SiegelOptimalBounds in
-theorem rangeEqIdeal (h R x : ℕ) (τ : Pt h) (U : Submodule ℚ (matrixSymplecticGroup h ℚ)) (factorialBound : SiegelOptimalBounds.ContainsSpecialLinearImpl R) (hR : 4 * h ≤ R) (hτ : τ ∈ pNeEval h)
+theorem rangeEqIdeal (h R x : ℕ) (τ : Pt h) (U : Submodule ℚ (matrixSymplecticGroup h ℚ)) (factorialBound : SiegelOptimalBounds.IsLarge R) (hR : 4 * h ≤ R) (hτ : τ ∈ pNeEval h)
     (hU : ∀ z ∈ U, SubringIsHomogeneousOneData z ∧ ofRealIdentity τ * toR z = toR z * ofRealIdentity τ) (hs : ThetaFunctions.MatrixDerivationCondition (U : Set (matrixSymplecticGroup h ℚ)) x) :
     ThetaFunctions.MatrixDerivationCondition {z | z ∈ U ∧ (ofRealIdentity τ * toR z).trace = 0} ((x + 2) ^ E 5 R : ℕ) := by
   obtain ⟨j1Impl, j2Impl, hValuationSubringGtPowerSeries, -⟩ := (coefficientNormInProof_2 h).1 τ hτ
@@ -119,8 +119,8 @@ theorem rangeEqIdeal (h R x : ℕ) (τ : Pt h) (U : Submodule ℚ (matrixSymplec
   rw [Fintype.card_fin] at g1
   have hm' := hm.trans (rBound 2 R)
   refine cardDistinct (V := U ⊓ LinearMap.ker l) ε (PureShimura.ProjectiveEmbedding.MapBindKerTheory.intermediateFieldGt toSubringInProof _ A G x _ a1 g1 (fun v hvImpl => (a3 v).1 hvImpl.1) fun s => ?_) ((ackBound _ m c x).trans
-    (Nat.pow_le_pow_right (by omega) (up (polynomialIdentity_2 (k := 2) factorialBound (.add (.mul (.subInProof_2 hm') (.subInProof_2 hm')) (.add (.mul (.add (.mul (.pow (.add .ackBound (.subInProof_2 hm'))
-      (.mul (.mul (.subInProof_2 hm') (.subInProof_2 hm')) (.subInProof_2 hm'))) (.pow (.subInProof_2 hm') .ackBound)) .ackBound) (.subInProof_2 lc)) .ackBound))))))
+    (Nat.pow_le_pow_right (by omega) (up (polynomialIdentity_2 (k := 2) factorialBound (.add (.mul (.subInProof_2 hm') (.subInProof_2 hm')) (.add (.mul (.add (.mul (.pow (.add .of_le_65536 (.subInProof_2 hm'))
+      (.mul (.mul (.subInProof_2 hm') (.subInProof_2 hm')) (.subInProof_2 hm'))) (.pow (.subInProof_2 hm') .of_le_65536)) .of_le_65536) (.subInProof_2 lc)) .of_le_65536))))))
   rw [← g2]
   have : ∑ j, s j • ∑ k, t j k = Complex.I / 2 * (l (valuationBound ε (s ᵥ* ThetaFunctions.isAlgebraicIff A)) : ℝ) := by
     simp only [zModMatrix, map_sum, map_smul, q4Impl, Rat.smul_def]

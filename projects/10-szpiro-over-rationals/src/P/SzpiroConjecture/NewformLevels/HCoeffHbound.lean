@@ -40,13 +40,13 @@ private theorem maxBound_45 (hRP : WeierstrassCurveMaxCondition) (hSP : Weierstr
   have oneLeExpExp : 0 < S ^ (1 / 12 : ℝ) := Real.rpow_pos_of_pos hSPos _
   have hneg : S ^ (-(1 / 12 : ℝ)) = (S ^ (1 / 12 : ℝ))⁻¹ := Real.rpow_neg hSPos.le _
   have hlowImpl : 1 / 3 * (S ^ (1 / 12 : ℝ))⁻¹ ≤ Ω := by
-    rcases mvPowerSeriesPderiv with rfl | ⟨ω, hω, hValueNeZero_18, rfl⟩
+    rcases mvPowerSeriesPderiv with rfl | ⟨ω, hω, argumentInProof_431, rfl⟩
     · have hAevalEqInr : (W.map (Int.castRingHom ℝ)).Δ ≠ 0 := by
         rw [WeierstrassCurve.map_Δ]
         simpa using hΔ
       have h := hRP _ hAevalEqInr
       rwa [← castRingHomEqMax W, ← hS, hneg] at h
-    · have h := hSP _ L hL ω hω hValueNeZero_18
+    · have h := hSP _ L hL ω hω argumentInProof_431
       rw [hneg] at h
       have hinv : 0 ≤ (S ^ (1 / 12 : ℝ))⁻¹ := inv_nonneg.mpr oneLeExpExp.le
       linarith

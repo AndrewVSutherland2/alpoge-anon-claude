@@ -512,7 +512,7 @@ public theorem inlInrCastNonneg : ArithmeticAbelianHeightsCondition_320 := by
     linarith
   have h := logHeightBound_58 𝒞 (fun b => (q b).natDegree) R hRI hIsWeightedHomogeneousGtOne hRs hc hB supportCoeff_37
     supportCoeff_38 L L' t y hI
-  have differentiableOnEqExp : Real.log (arithmeticAbelianHeights_71 N) ≤ arithmeticAbelianHeights_71 N :=
+  have argumentInProof_397 : Real.log (arithmeticAbelianHeights_71 N) ≤ arithmeticAbelianHeights_71 N :=
     (Real.log_le_sub_one_of_pos (by linarith)).trans (by linarith)
   linarith
 

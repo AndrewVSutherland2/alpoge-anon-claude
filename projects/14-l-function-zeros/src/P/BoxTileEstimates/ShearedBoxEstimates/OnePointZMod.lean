@@ -18,7 +18,7 @@ noncomputable section
 
 namespace ArtinLSeries.BoxTileEstimates.CardInsertEqIteEiTheory
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.WiExistsFinSuccTheory ArtinLSeries.BoxTileEstimates.SubmoduleSystemSubCondition ArtinLSeries.BoxShearEstimates ArtinLSeries.BoxTileEstimates ArtinLSeries.BoxTileEstimates.BoxNeZeroTheory
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.WiExistsFinSuccTheory ArtinLSeries.BoxTileEstimates.IntegerPointFiber ArtinLSeries.BoxShearEstimates ArtinLSeries.BoxTileEstimates ArtinLSeries.BoxTileEstimates.BoxNeZeroTheory
 
 open Classical in
 def onePointZMod_12 (P : Nat.Primes) {k : ℕ} (ν : Fin k → ℤ) : Finset (OnePoint (ZMod (P : ℕ))) :=
@@ -28,7 +28,7 @@ open ZeroFreeHalfPlane.Cone in
 open Classical in
 theorem cardInProof_106 (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) {Pl rInProof_4 σ : Type} [Fintype Pl] [Fintype rInProof_4] [Fintype σ]
     [DecidableEq σ] (e : InjectiveElimCondition Pl rInProof_4 σ) (st : σ → ℕ → ℝ → ℝ≥0)
-    (hst : ∀ α, MeasurableCondition sc.n (st α)) (hle : ∀ α j μ, st α j μ ≤ 1) (hplImpl : ArtinLSeriesCondition_5 e st)
+    (hst : ∀ α, MeasurableCondition sc.n (st α)) (hle : ∀ α j μ, st α j μ ≤ 1) (hplImpl : ProfilesInterlace e st)
     (lo hi : ℝ) (hsupp : ∀ α j μ, st α j μ ≠ 0 → lo ≤ μ ∧ μ ≤ hi)
     (hs1 : ∀ α j μ, st α j μ ≠ 0 → 1 < μ) (hhi : hi ≤ 19 / 10 * lo) (hlh : lo ≤ hi)
     (σ' : ℝ≥0) (hσ1 : 1 ≤ σ') (realInProof_65 : (σ' : ℝ) ≤ lo)
@@ -258,19 +258,19 @@ theorem existsNeZeroInjective_3 (hS : NeZeroMeasurableConditionCondition) (c₁ 
   obtain ⟨-, -, hCStrictBound, hHNcard_3, -, -, -, hOneIdentity_12⟩ := id invLeInv.2
   have hAddBound_15 : 1 ≤ g.β := (one_le_pow₀ coefficientNormInProof).trans hCStrictBound
   have logInProof_149 : 1 ≤ g.β * sc.T := one_le_mul_of_one_le_of_one_le hAddBound_15 coefficientNormInProof
-  have hMvPolynomialEqZero_2 := sc.existsComputableEffectiveCase P errInProof_14
+  have argumentInProof_415 := sc.existsComputableEffectiveCase P errInProof_14
   have hByIdentity_108 : (100 : ℝ) ≤ sc.lo := by
     have h1 : sc.T ≤ g.β * sc.T := by nlinarith
     have h2 : g.β * sc.T ≤ (g.β * sc.T) ^ c := le_self_pow₀ logInProof_149 (by omega)
     linarith
   have naturalInProof_35 : 7 ≤ (P : ℕ) := by
-    have : (7 : ℝ) ≤ (P : ℕ) := by linarith [hMvPolynomialEqZero_2.1]
+    have : (7 : ℝ) ≤ (P : ℕ) := by linarith [argumentInProof_415.1]
     exact_mod_cast this
-  have hY0Impl : 0 ≤ sc.Y := by linarith [hMvPolynomialEqZero_2.2]
+  have hY0Impl : 0 ≤ sc.Y := by linarith [argumentInProof_415.2]
   have hδ₁ : (sc.T ^ c₁)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ (one_le_pow₀ coefficientNormInProof)
   have hValueNonneg_65 : 0 ≤ (sc.T ^ c₁)⁻¹ := by positivity
   obtain ⟨hp, realInProof_45⟩ := ArtinLSeries.BoxTileEstimates.SqrtLeSqrtSqrtSqTheory.powBoundInProof_426 (c := c) (n := sc.n) (k := k) (p := ((P : ℕ) : ℝ)) (by omega) hT hIndepGt
-    hEquivMapDomain sc.logLe_3 hExpEqBy_9 hHiNonneg hMulLeCard hSubringEqBy_3 hLe_61 hδ₁ hΛ sc.powBoundInProof_91 hY0Impl (hOneIdentity_12.trans (mul_le_mul_of_nonneg_left hMvPolynomialEqZero_2.1 (by norm_num)))
+    hEquivMapDomain sc.logLe_3 hExpEqBy_9 hHiNonneg hMulLeCard hSubringEqBy_3 hLe_61 hδ₁ hΛ sc.powBoundInProof_91 hY0Impl (hOneIdentity_12.trans (mul_le_mul_of_nonneg_left argumentInProof_415.1 (by norm_num)))
   have hq : ∀ α, (Fintype.card σ : ℝ) * (10 * sc.Y ^ sc.n / Q α) ≤ sc.τ / 4 := by
     intro α
     have hQ := hsetImpl.hPowBound_17 α

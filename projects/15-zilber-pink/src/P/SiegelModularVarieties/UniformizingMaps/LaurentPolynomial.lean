@@ -11,12 +11,12 @@ theorem homeomorphRefl : MvPolynomialCondition_11 := by
   intro G d e _ _ h S Γ L hS
   let φ : inrIdentitySubmodule G d e ≃ₜ inrIdentitySubmodule G d e :=
     (Homeomorph.refl _).prodCongr ((Homeomorph.refl _).prodCongr L.toHomeomorph)
-  refine ⟨hS.ne, ?_, ?_, fun finsuppStrictBound hw0 => ?_, ?_⟩
+  refine ⟨hS.ne, ?_, ?_, fun argumentInProof_399 hw0 => ?_, ?_⟩
   · rintro _ ⟨p, hp, rfl⟩
     exact hS.mem p hp
   · rintro γ hγ _ ⟨p, hp, rfl⟩
     exact ⟨_, hS.intermediateFieldAlgebraicNumbers γ hγ p hp, rfl⟩
-  · obtain ⟨r, hr, 𝓑, hfin, hB, hc⟩ := hS.loc finsuppStrictBound hw0
+  · obtain ⟨r, hr, 𝓑, hfin, hB, hc⟩ := hS.loc argumentInProof_399 hw0
     refine ⟨r, hr, (fun σ w => ((σ w).1, L (σ w).2)) '' 𝓑, hfin.image _, ?_, ?_⟩
     · rintro _ ⟨σ, hσ, rfl⟩
       exact ⟨fun w hw => (analyticAt_fst.comp ((hB σ hσ).1 w hw)).prod

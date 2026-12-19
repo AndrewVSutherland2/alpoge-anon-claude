@@ -1,5 +1,5 @@
 import P.IntegralShimuraModels.HeckeFrobenius.MvPowerSeriesValuation
-import P.IntegralShimuraModels.IntegralExpansions.ComapSubmodule
+import P.IntegralShimuraModels.IntegralExpansions.Comap
 import P.IntegralShimuraModels.HeckeFrobenius.SubringMvPowerSeries
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,6 @@
 import P.EffectiveAbelianVarieties.AbelianVarietyEncoding.DetNeIsForm
 import P.EffectiveAbelianVarieties.AbelianVarietyEncoding.ExistsNeIffEvenTwo
-import P.EffectiveAbelianVarieties.RiemannForms.OriginPoints
+import P.EffectiveAbelianVarieties.RiemannForms.MatrixLinearIndependentConditionComap
 
 namespace ExplicitAbelianVarieties
 
@@ -60,7 +60,7 @@ variable {N N' : Matrix (Fin g) (Fin g) ℂ} {T T' : (ComplexCarrier g → ℝ) 
   {U : V (Fin g) →ₗ[ℝ] V (Fin g)}
 
 omit [NumberField K] in
-private theorem AlgebraicNumbersChartOpensComplex.IsFormImpl.natAbsIff (form : F.IsFormImpl Y.cover.Ω N T E)
+private theorem AlgebraicNumbersChartOpensComplex.IsSymplecticBasisChange.natAbsIff (form : F.IsSymplecticBasisChange Y.cover.Ω N T E)
     (map : ∀ x, Y.cover.map x = F.exp (N *ᵥ mapsToIdentity Y.cover.Ω x)) {x : ComplexCarrier g → ℝ} (hx : Y.cover.map (T x) = 0) :
     ∃ c : ComplexCarrier g → ℤ, x = fun i => (c i : ℝ) := by
   rw [map, form.linear, F.kernel] at hx
@@ -69,8 +69,8 @@ private theorem AlgebraicNumbersChartOpensComplex.IsFormImpl.natAbsIff (form : F
 
 theorem AlgebraicNumbersChartOpensComplex.IsThetaGenEvalIdentityActionData.kernelCover (h : F.IsThetaGenEvalIdentityActionData Y) (h' : F'.IsThetaGenEvalIdentityActionData Y') (hN : N.det ≠ 0) (hN' : N'.det ≠ 0)
     (map : ∀ x, Y.cover.map x = F.exp (N *ᵥ mapsToIdentity Y.cover.Ω x))
-    (map' : ∀ x, Y'.cover.map x = F'.exp (N' *ᵥ mapsToIdentity Y'.cover.Ω x)) (form : F.IsFormImpl Y.cover.Ω N T E)
-    (sumIdentity_21 : F'.IsFormImpl Y'.cover.Ω N' T' E') (linear : ComplexCondition_2 F.complex F'.complex a)
+    (map' : ∀ x, Y'.cover.map x = F'.exp (N' *ᵥ mapsToIdentity Y'.cover.Ω x)) (form : F.IsSymplecticBasisChange Y.cover.Ω N T E)
+    (sumIdentity_21 : F'.IsSymplecticBasisChange Y'.cover.Ω N' T' E') (linear : ComplexCondition_2 F.complex F'.complex a)
     (conjugate : ∀ s, ComplexCondition_3 (F.law s) (F'.law s) a a) (hU : ∀ x, U (T x) = T' (a.map (↑) *ᵥ x)) :
     Y.LinearMatrixCoverCoverData Y' U := by
   have kernel (v) (hvImpl : Y.cover.map v = 0) : Y'.cover.map (U v) = 0 := by
@@ -117,11 +117,11 @@ theorem AlgebraicNumbersChartOpensComplex.IsThetaGenEvalIdentityActionData.kerne
 
 omit [NumberField K] in
 theorem SubgroupRingAutCoverCoverData.LinearMatrixCoverCoverData.existsCastSubLtPowSelf (u : Y.LinearMatrixCoverCoverData Y' U) (hN : N.det ≠ 0)
-    (map : ∀ x, Y.cover.map x = F.exp (N *ᵥ mapsToIdentity Y.cover.Ω x)) (form : F.IsFormImpl Y.cover.Ω N T E)
-    (sumIdentity_21 : F'.IsFormImpl Y'.cover.Ω N' T' E') (hE : MatrixAlternatingPosDefComplexData F.complex E k) (alt : E'ᵀ = -E')
+    (map : ∀ x, Y.cover.map x = F.exp (N *ᵥ mapsToIdentity Y.cover.Ω x)) (form : F.IsSymplecticBasisChange Y.cover.Ω N T E)
+    (sumIdentity_21 : F'.IsSymplecticBasisChange Y'.cover.Ω N' T' E') (hE : MatrixAlternatingPosDefComplexData F.complex E k) (alt : E'ᵀ = -E')
     (hU : ∀ x, U (T x) = T' (a.map (↑) *ᵥ x)) {H : ℕ}
     (small : (F.complexᵀ * (H • E - aᵀ * E' * a).map ((↑) : ℤ → ℝ)).PosSemidef) :
-    ∃ G, Y.ArithmeticAbelianHeightsCondition_4 Y' (4 ^ H) (Y.evalDistinctEqComapSubmodule Y' U) G := by
+    ∃ G, Y.ArithmeticAbelianHeightsCondition_4 Y' (4 ^ H) (Y.graph Y' U) G := by
   have split : (4 ^ H • E - aᵀ * E' * a).map ((↑) : ℤ → ℝ) =
       ((4 ^ H - H : ℕ) : ℝ) • E.map (↑) + (H • E - aᵀ * E' * a).map (↑) := by
     ext i j

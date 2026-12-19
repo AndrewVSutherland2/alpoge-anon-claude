@@ -2,13 +2,13 @@ import P.ArithmeticMiyaokaYau.BranchFrames.FrameConst
 
 noncomputable section
 
-namespace Arithmetic.Parshin.DataImpl
+namespace Arithmetic.Parshin.BranchFrames
 
 open Module FunctionFieldCurves IntermediateField SpecialisationHeights UnivFilterCondition Filter DynamicalSetting Val
 open scoped Classical NNReal
 
 theorem twoFin : ValRegularCondition := by
-  intro cl va fderivEqAdd la re k K _ _ _ _ X s b hb β L w hw hf h1 φ hφ t ht hy
+  intro cl va argumentInProof_470 la re k K _ _ _ _ X s b hb β L w hw hf h1 φ hφ t ht hy
   have := IrreducibleSubmoduleCondition.charZeroInProof (k := k) K
   have : Nonempty (Fin s) := ⟨⟨0, by have := hb.two; omega⟩⟩
   obtain ⟨-, -, -, fin, -⟩ := va.cardIffValuationIdentity k K X s b hb
@@ -40,7 +40,7 @@ theorem twoFin : ValRegularCondition := by
     unfold AtTopMeasureCondition at hf
     omega
   obtain ⟨l1, l2Impl⟩ := Finset.mem_filter.mp hl
-  rw [fderivEqAdd k K X s b hb _ (fun y hy => by simpa using algebraMapSucc cl (r1 y hy) (n + 1)) _ l2Impl]
+  rw [argumentInProof_470 k K X s b hb _ (fun y hy => by simpa using algebraMapSucc cl (r1 y hy) (n + 1)) _ l2Impl]
   refine (congrArg (logHeightLeFinrank_2 β) (finsum_mem_eq_finite_toFinset_sum _ (fin _))).trans_le ?_
   refine Finset.sum_induction _ (fun a => logHeightLeFinrank_2 β a ≤ _) (fun a a' h h' => (isNonarchimedeanInProof β a a').trans (max_le h h'))
     (by simpa [logHeightLeFinrank_2] using pow_nonneg powerSeries _) fun y hy' => ?_
@@ -63,4 +63,4 @@ theorem twoFin : ValRegularCondition := by
   rw [map_mul]
   exact mul_le_of_le_one_left hρ.le ((isNonarchimedeanInProof β).apply_natCast_le_one (by simp) (by simp))
 
-end Arithmetic.Parshin.DataImpl
+end Arithmetic.Parshin.BranchFrames

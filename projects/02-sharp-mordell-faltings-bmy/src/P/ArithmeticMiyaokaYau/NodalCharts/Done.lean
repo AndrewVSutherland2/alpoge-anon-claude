@@ -40,7 +40,7 @@ theorem done (g : ConeFintypeDecEqLabelData.DomIntegralIdentityFinFaceData) (der
   have h0 : ¬SchemeIsIntegralCondition_2 C (l.maximalIdeal.valuation ℚ).valuationSubring 0 := fun h => by
     obtain ⟨n, z, G, hG⟩ := ConeFintypeDecEqLabelData.isAlgebraicField g.schemeInProof ℚ C
     obtain ⟨K', _, _, _, _, j, P, prodEqZero, gen, -, -, rat⟩ :=
-      ConeFintypeDecEqLabelData.schemeTower g.schemeInProof g.schemeInProof_5 g.detIdentityLeM g.schemeInProof_3 g.schemeInProof_6 g.towerImpl ℚ C n z G hG
+      ConeFintypeDecEqLabelData.schemeTower g.schemeInProof g.schemeInProof_5 g.detIdentityLeM g.schemeInProof_3 g.schemeInProof_6 g.common_extension ℚ C n z G hG
     let ι : K →+* K' := j.comp e.symm.toRingEquiv.toRingHom
     have e2 : ι y ^ 2 = ι x ^ 8 - 25 * ι x ^ 6 - ι x ^ 2 + 25 := by
       rw [← map_pow, hd.2.2.1, valuationSubringEqPow]

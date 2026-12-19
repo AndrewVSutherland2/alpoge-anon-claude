@@ -81,14 +81,14 @@ theorem existsCardValuationCondition [Val] {frameInProof : Frame} {h i x w s C E
     (hσ : 8 * (x + 2) * σ ≤ 2 ^ T * W * N) (hΔ : frameInProof.Δ ≤ 2 ^ T * W * N * w)
     (hm : W * (E * N * w + E * N * (s + w) + E * N * (p.m + 2)) ≤ m)
     (inrInProof_2 : ∀ (J' : Type) [Fintype J'], card J' ≤ 100 * (x + 2) ^ 2 * N →
-      ∃ ValuationCondition : (zMod T × Q × J' → F) → Prop, (∀ S, wt S ≤ 64 * N * W * 2 ^ T → ValuationCondition S) ∧
+      ∃ argumentInProof_520 : (zMod T × Q × J' → F) → Prop, (∀ S, wt S ≤ 64 * N * W * 2 ^ T → argumentInProof_520 S) ∧
         Box frameInProof h (i + 3) p' fun y : zMod T → Q × J' × ((Bool ⊕ Fin (τ + C)) ⊕ Fin w) → F =>
-          adjoinEqTop (ValuationCondition fun r => y r.1 (r.2.1, r.2.2, .inl (.inl true))) * submoduleInProof_87 y) :
+          adjoinEqTop (argumentInProof_520 fun r => y r.1 (r.2.1, r.2.2, .inl (.inl true))) * submoduleInProof_87 y) :
     Box frameInProof h i (⟨3, m + W * (E * N * w), 4 * (10 ^ 5 * (W * (E * N) + (T + 1) ^ 2)) + W * (E * N * (s + w)) +
       W * (E * N * w), 0, W * (N * (x * w))⟩ + p') (submoduleInProof_87 (T := T) (Q := Q) (J := J) (submoduleSubmonoidEnd := submoduleSubmonoidEnd) (Kv := addSubgroupInProof x w)) := by
   obtain ⟨A₁, A₂, J', dualNumber, matrixInProof_2, _, _, _, _, _, F₁, IsOpenIsConnectedCondition, r, f₁, f₂, nm, isAdicCompleteIdeal_2, subringInProof_20, cF, cN, hL, hOneLeLog_2, hr, E₁, E₂, hnm, hCutEqMin⟩ :=
     HI J submoduleSubmonoidEnd N k τ hJImpl hN hK hk ((Nat.mul_le_mul_right _ hC).trans hw)
-  obtain ⟨ValuationCondition, hG, hB⟩ := inrInProof_2 J' subringInProof_20
+  obtain ⟨argumentInProof_520, hG, hB⟩ := inrInProof_2 J' subringInProof_20
   choose b hb boxInProof_32 using hCutEqMin
   have hCNImpl : C * N ≤ E * N := Nat.mul_le_mul_right _ hC
   have hImageEqCardImageOfInjective : card (A₁ ⊕ A₂) ≤ E * N * w := by simpa using isAdicCompleteIdeal_2.trans (Nat.mul_le_mul_right _ hCNImpl)
@@ -96,7 +96,7 @@ theorem existsCardValuationCondition [Val] {frameInProof : Frame} {h i x w s C E
   have hCardIdentity_107 : card (zMod T × Q) ≤ 2 ^ T * W := by simpa using hQ
   have hCardEqMulLeMul_7 : card (Q × dualNumber) ≤ W * (E * N) := by simpa using Nat.mul_le_mul hQ (cF.trans hCNImpl)
   have realInProof_41 : ∀ z, CoeffSupportCondition 0 (i + 2) (IsOpenIsConnectedCondition z * PrImpl (r z)) ∧ idealEqLog frameInProof.D (IsOpenIsConnectedCondition z * PrImpl (r z)) ≤ 2 ^ (E * N * (s + w)) := fun z =>
-    ⟨((hOneLeLog_2 z).1.mono (by omega) le_rfl).mul (SignTypeExactsCondition.adjoinEqTop _).maxWronskianRatio, mulLeCard.trans ((mul_le_of_le_one_right
+    ⟨((hOneLeLog_2 z).1.mono (by omega) le_rfl).mul (SignTypeExactsCondition.adjoinEqTop _).epImpl, mulLeCard.trans ((mul_le_of_le_one_right
       (valueNonneg _ _) (oneBound_3 _)).trans ((hOneLeLog_2 z).2.trans (pow_le_pow_right₀ one_le_two cs)))⟩
   let fl : Bool × Bool → dualNumber → A₁ ⊕ A₂ := fun c j => cond c.1 (.inr (f₂ c.2 j)) (.inl (f₁ c.2 j))
   refine boxLePow (Box.primesENNRealLeX (m := m) (e := 3) _ (fun y p => r (fun v => y (elimInl_13 supIdentity p.1 v)) p.2) (fun p => (hr p.2).supportEqAlgebraMap _)
@@ -107,7 +107,7 @@ theorem existsCardValuationCondition [Val] {frameInProof : Frame} {h i x w s C E
     refine pow_le_pow_right₀ one_le_two ((Nat.mul_le_mul cs hCardIdentity_107).trans ?_)
     rw [mul_comm (2 ^ T), ← mul_assoc, mul_comm _ W]
     exact Nat.mul_le_mul_right _ (le_trans (Nat.mul_le_mul_left _ (by omega)) hm)
-  · exact (SignTypeExactsCondition.adjoinEqTop _).maxWronskianRatio.mul (CoeffSupportCondition.inlMemInr fun _ _ => (hOneLeLog_2 _).1.mono (by omega) (by omega))
+  · exact (SignTypeExactsCondition.adjoinEqTop _).epImpl.mul (CoeffSupportCondition.inlMemInr fun _ _ => (hOneLeLog_2 _).1.mono (by omega) (by omega))
   · have hc' : c + card (zMod T × Q) * (E * N * w + E * N * (s + w) + E * N * (p.m + 2)) + frameInProof.s ≤ h := by
       refine le_trans (Nat.add_le_add_right (Nat.add_le_add_left ((Nat.mul_le_mul_right _ hCardIdentity_107).trans ?_) _) _) hc
       rw [mul_assoc, mul_comm]
@@ -120,7 +120,7 @@ theorem existsCardValuationCondition [Val] {frameInProof : Frame} {h i x w s C E
       (fun z a => IsOpenIsConnectedCondition (submoduleMembership_2 z a) * PrImpl (r (submoduleMembership_2 z a))) (fun z a => nm (submoduleMembership_2 z a)) b (fun _ _ => realInProof_41 _)
       (m' := E * N * w) (by rw [cardIdentity_53, ZMod.card]; exact Nat.pow_le_pow_right two_pos hImageEqCardImageOfInjective)
       (by rw [mul_add] at hc'; omega) (fun ν c => (hb ν c).congr fun z => sumEqElim _) (fun _ y => Bd fl σ y)
-      (fun z y => ValuationCondition fun t => r (submoduleMembership_2 (z (t.1, t.2.1)) (y (t.1, t.2.1))) (t.2.2, .inl (.inl true)))
+      (fun z y => argumentInProof_520 fun t => r (submoduleMembership_2 (z (t.1, t.2.1)) (y (t.1, t.2.1))) (t.2.2, .inl (.inl true)))
       (fun z y z' y' e => ⟨fun H c => ?_, fun H => ?_⟩) fun z y valuationLePow valuationSubringInProof_2 nz => ?_
     · refine (R₁.trans (R₂.congr (fun z a a' => ?_) fun _ _ _ => rfl)).congr (fun z a a' => mulEqInl ..)
         fun z a a' => ?_

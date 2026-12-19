@@ -7,7 +7,7 @@ public import P.EffectiveFaltingsCosets.EffectiveSpecialisation.ExistsLogHeightM
 @[expose] public section
 
 noncomputable section
-namespace Arithmetic.V.EffectiveForm.LangImpl
+namespace Arithmetic.V.EffectiveForm.PairHeightBounds
 open AbcStatement NumberField Height MvPolynomial Module Filter
 
 private theorem atTopBoundedDegree {σ : Type} (H : MvPolynomial σ ℤ) :
@@ -151,7 +151,7 @@ private theorem existsAlgebraicIndependentIs (P : Pair) :
     exact hT.isAlgebraic.isAlgebraic y
 
 theorem hquotAtTop : ArithmeticEffectiveFormCondition_16 := by
-  intro e coeffEqSupport hL P m f hn hf hind F _ _ B
+  intro e argumentInProof_455 hL P m f hn hf hind F _ _ B
   classical
   obtain ⟨T, hT, halg⟩ := existsAlgebraicIndependentIs P
   let 𝒞 := (PairForm.hunitPrimeSpectrum P m 0 (P.n + 1) f hf).some
@@ -174,7 +174,7 @@ theorem hquotAtTop : ArithmeticEffectiveFormCondition_16 := by
         atTopBoundedDegree _).and
       (eventually_all.2 fun t => eventually_all.2 fun a => eventually_all.2 fun l =>
         eventually_all.2 fun i => hquot _)))).and (eventually_all.2 fun i => hquot _))).exists
-  set H₀ : ℝ := finrank ℚ F * (e g * B + coeffEqSupport g (finrank ℚ F) * (1 + Real.log |(discr F : ℝ)|))
+  set H₀ : ℝ := finrank ℚ F * (e g * B + argumentInProof_455 g (finrank ℚ F) * (1 + Real.log |(discr F : ℝ)|))
   have hfin := Northcott.finite_le (h := (logHeight₁ : F → ℝ)) H₀
   set j₀ : Fin P.n := ⟨0, hn⟩
   have htrImpl : Transcendental ℚ (P.x (T j₀)) := hT.transcendental j₀
@@ -214,7 +214,7 @@ theorem hquotAtTop : ArithmeticEffectiveFormCondition_16 := by
   rw [div_le_iff₀ hd] at hineq
   have hy : logHeight y ≤ H₀ := by
     calc logHeight y ≤ _ := hineq
-      _ ≤ ((e g : ℝ) * B + coeffEqSupport g (finrank ℚ F) * (1 + Real.log |(discr F : ℝ)|)) * finrank ℚ F := by
+      _ ≤ ((e g : ℝ) * B + argumentInProof_455 g (finrank ℚ F) * (1 + Real.log |(discr F : ℝ)|)) * finrank ℚ F := by
         gcongr
       _ = H₀ := mul_comm _ _
   have hy₀ : y 0 = 1 := by
@@ -244,4 +244,4 @@ theorem hquotAtTop : ArithmeticEffectiveFormCondition_16 := by
   rw [← Polynomial.aeval_algHom_apply]
   exact minpoly.aeval ℚ _
 
-end Arithmetic.V.EffectiveForm.LangImpl
+end Arithmetic.V.EffectiveForm.PairHeightBounds

@@ -14,7 +14,7 @@ public import P.GaloisPrimeEstimates.ResidueMeasureConditions.SumLeSumOfSubsetOf
 
 namespace ArtinLSeries.SubTranscendentalCondition
 
-open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
+open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
 open scoped NNReal
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]

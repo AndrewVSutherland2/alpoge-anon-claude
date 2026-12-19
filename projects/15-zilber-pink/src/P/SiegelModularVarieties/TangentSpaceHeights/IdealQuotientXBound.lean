@@ -1,10 +1,10 @@
 import P.SiegelModularVarieties.SiegelSpaceAction.SymFromRows
-import P.SiegelModularVarieties.TangentSpaceHeights.ArtinLSeries
+import P.SiegelModularVarieties.TangentSpaceHeights.TangentArcHeightSteps
 set_option autoImplicit false
 noncomputable section
 namespace MixedSiegelBounds.ThetaHeightBounds
 open SiegelModularVarieties SiegelModularVarieties.IntegralClosureBounds Filter Topology MvPolynomial
-open SiegelOptimalBounds (ContainsSpecialLinearImpl iteratedTower Le)
+open SiegelOptimalBounds (IsLarge iteratedTower Le)
 open MixedSiegelBounds.H (comapIdentity)
 variable {ι σ : Type}
 
@@ -42,7 +42,7 @@ theorem analyticAtGtEval [Fintype ι] {y : ℂ → ι → ℂ} (h : AnalyticAt �
   ((Complex.analyticAt_iff_eventually_differentiableAt.1 h).mono fun _ a => (hasDerivAtGtAeval_6 a.hasDerivAt f).differentiableAt)
 theorem addIff_12 {F : Type} [Field F] {X X' Z : ℕ} {z : ι → F} {I : σ → ι} {P} (h : HasDerivAtCondition X Z z I P) (l : X ≤ X') : HasDerivAtCondition X' Z z I P :=
   ⟨h.ind, fun j => (h.sz j).mono l, h.root, h.sep, h.free⟩
-theorem addBound_457 {X : ℕ} (h : ContainsSpecialLinearImpl X) : X + X * X ≤ iteratedTower 4 X := ((Le.subInProof_2 le_rfl).add ((Le.subInProof_2 (j := 2) le_rfl).mul (Le.subInProof_2 le_rfl))) h
+theorem addBound_457 {X : ℕ} (h : IsLarge X) : X + X * X ≤ iteratedTower 4 X := ((Le.subInProof_2 le_rfl).add ((Le.subInProof_2 (j := 2) le_rfl).mul (Le.subInProof_2 le_rfl))) h
 theorem aevalIdentity_672 [Fintype ι] {k : OptimalSubvarieties.ThetaGaloisOrbits.snocLast} (z : ι → k) (f : MvPolynomial ι ℤ) : aeval (comapIdentity z) f = ((aeval z f : k) : ℂ) :=
   (aevalIdentity_96 (v := z) (algebraMap k ℂ) f).1.symm
 
@@ -53,7 +53,7 @@ theorem tanPairIdentity (p3Impl : subIff) (gen : SubfieldSubringCondition) : MvP
   obtain ⟨ρ, n, J, I, P, -, ch, -⟩ := valuationConditionIff (γ := Empty) st.adjoinLeSubmodule (le_trans (by norm_num) st.factorialBound)
     (idealQuotient.trans (SiegelOptimalBounds.xBound 40 Y)) Empty.elim
   obtain ⟨q, q1Impl, q2Impl, q3Impl, -⟩ := gen _ _ k (iteratedTower 5 Y) _ z _ P (addIff_12 ch ((addBound_457 st.factorialBound).trans (st.le.trans (SiegelOptimalBounds.xBound 5 Y))))
-    (toNNRealInProof_4.mapDomainEqDegree 5) (st.card.trans (idealQuotient.trans (SiegelOptimalBounds.xBound 5 Y))) (by rw [SiegelOptimalBounds.addIdentity_19]; exact SiegelOptimalBounds.monotoneNatOfLeSuccAddBoundLe (by norm_num) Y)
+    (toNNRealInProof_4.iteratedTower 5) (st.card.trans (idealQuotient.trans (SiegelOptimalBounds.xBound 5 Y))) (by rw [SiegelOptimalBounds.addIdentity_19]; exact SiegelOptimalBounds.monotoneNatOfLeSuccAddBoundLe (by norm_num) Y)
   replace q3Impl := q3Impl 𝒟 fun j => q2Impl _ (fun t r r1 r2 => ?_) (by
     rw [aevalIdentity_210]; exact tan _ (submoduleRename ((ch.sz j).mono (addBound_457 st.factorialBound)) _) (by rw [aeval_rename, ch.root]))
   · have maxMatrix : AnalyticAt ℂ y 0 := Complex.analyticAt_iff_eventually_differentiableAt.2 (hy.mono fun _ a => a.differentiableAt)
@@ -130,7 +130,7 @@ theorem idealQuotientXBound (c0 : SequenceOfBlowupsCondition.addSubgroupToAffine
   have p0 : ∀ j, aeval (y 0 ∘ elimIdentity_3 I j) (pderiv none (P j)) ≠ 0 := fun j => by
     rw [y0Impl]; exact (aevalIdentity_672 (z ∘ elimIdentity_3 I j) _).trans_ne (mvPolynomialNeZero_2 (ch.sep j))
   have zMod_4 := eventually_all.2 fun j => (pa j).continuousAt.eventually_ne (p0 j)
-  have bindEqAdd : ∀ (a u : γ ⊕ ν → ℂ) j, aeval (a ∘ elimIdentity_3 I j) (pderiv none (P j)) ≠ 0 → natDegreeBound a u (rename (elimIdentity_3 I j) (P j)) = 0 →
+  have argumentInProof_452 : ∀ (a u : γ ⊕ ν → ℂ) j, aeval (a ∘ elimIdentity_3 I j) (pderiv none (P j)) ≠ 0 → natDegreeBound a u (rename (elimIdentity_3 I j) (P j)) = 0 →
       u j = ∑ s, u (I s) * fderivEqZero a I P s j := fun a u j h1 h2 => by
     rw [renameEqAeval_2] at h2
     simp only [fderivEqZero, ← mul_div_assoc, ← Finset.sum_div, mul_neg, Finset.sum_neg_distrib]
@@ -145,7 +145,7 @@ theorem idealQuotientXBound (c0 : SequenceOfBlowupsCondition.addSubgroupToAffine
       exact (hasDerivAt_pi.1 hu (I s)).unique (a2.congr_of_eventuallyEq a3)
     refine hu.congr_deriv (funext fun j => ?_)
     have a4Impl : (fun t => aeval (y t) (rename (elimIdentity_3 I j) (P j))) =ᶠ[𝓝 t] fun _ => 0 := t3Impl.mono fun _ h => h j
-    simpa only [a1] using bindEqAdd _ u j (univPiFinset j) ((hasDerivAtGtAeval_6 hu _).unique ((hasDerivAt_const t 0).congr_of_eventuallyEq a4Impl))
+    simpa only [a1] using argumentInProof_452 _ u j (univPiFinset j) ((hasDerivAtGtAeval_6 hu _).unique ((hasDerivAt_const t 0).congr_of_eventuallyEq a4Impl))
   have hideal : ∀ f, subringInProof_5 Y f → aeval z f = 0 → ∀ᶠ t in 𝓝 (0 : ℂ), aeval (y t) f = 0 := fun f s pairIdentity => by
     refine valuationIdentity (σ := Fin ρ ⊕ Fin n) ((fun f s => aeval (y s) f) '' q) ?_ _ ⟨f, q2Impl f s pairIdentity, rfl⟩
     rintro _ ⟨f, hf, rfl⟩
@@ -180,7 +180,7 @@ theorem idealQuotientXBound (c0 : SequenceOfBlowupsCondition.addSubgroupToAffine
   refine ⟨fun t i => y t (.inr i), analyticAt_pi_iff.2 fun i => analyticAt_pi_iff.1 maxMatrix _,
     funext fun i => by simp only [y0Impl, hz]; rfl, hasDerivAt_pi.2 fun i => (hasDerivAt_pi.1 hboundaryEq.self_of_nhds _).congr_deriv ?_,
     fun f s pairIdentity => ?_⟩
-  · refine (bindEqAdd (y 0) (comapIdentity w) _ (p0 _) ?_).symm.trans (by rw [hw]; rfl)
+  · refine (argumentInProof_452 (y 0) (comapIdentity w) _ (p0 _) ?_).symm.trans (by rw [hw]; rfl)
     rw [y0Impl]
     refine (aevalIdentity_96 (algebraMap k ℂ) _).2.symm.trans ?_
     rw [hvImpl _ (submoduleRename ((ch.sz _).mono (addBound_457 st.factorialBound)) _) (by rw [aeval_rename, ch.root]), map_zero]

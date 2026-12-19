@@ -1,6 +1,6 @@
 module
 
-public import P.ArtinLFunctions.ArtinLSeriesFactorization.ArtinLSeriesCondition
+public import P.ArtinLFunctions.ArtinLSeriesFactorization.TrivialCharIndicator
 
 @[expose] public section
 
@@ -75,7 +75,7 @@ theorem cardGt_20 [DecidableEq G] (τ : G) :
     nlinarith
   linarith
 
-theorem cardNonneg_8 {G : Type} [Group G] [Fintype G] (χ : G → ℂ) (hχ : ArtinLSeriesCondition_12 χ) (τ : G)
+theorem cardNonneg_8 {G : Type} [Group G] [Fintype G] (χ : G → ℂ) (hχ : NonnegAgainstPositiveType χ) (τ : G)
     (hτ : τ * τ = 1) :
     0 ≤ ((χ 1 - χ τ) / 2).re ∧ 0 ≤ ((χ 1 + χ τ) / 2 - (Nat.card G : ℂ)⁻¹ * ∑ g, χ g).re := by
   classical

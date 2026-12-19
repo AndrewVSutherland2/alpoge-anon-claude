@@ -24,12 +24,12 @@ theorem hbasisInrDsimp : ArithmeticCondition_122 := by
     have := Fintype.card_pos_iff.2 ⟨i₀⟩
     have := hU.1
     omega
-  have memComplSingletonIff : 20 ≤ dimInProof a 2 := by
+  have argumentInProof_436 : 20 ≤ dimInProof a 2 := by
     unfold dimInProof
     exact le_trans (by norm_num) (Nat.pow_le_pow_left (by omega : 1000 ≤ 1000 * (a + 1)) 2)
   have hc4Impl : 20 * dimInProof a 2 ≤ dimInProof a 4 := by
     rw [show 4 = 2 + 2 from rfl, dimIdentity_6]
-    exact Nat.mul_le_mul_right _ memComplSingletonIff
+    exact Nat.mul_le_mul_right _ argumentInProof_436
   have hMaxEqLeMaxRight_4 : dimInProof a 1 ≤ dimInProof a 2 := dimBound_2 a (by norm_num)
   have hDimEqDimBound_2 : dimInProof a 0 ≤ dimInProof a 2 := dimBound_2 a (by norm_num)
   have mono : ∀ {L₁ L₂ : ℕ} {x : 𝒢.K}, L₁ ≤ L₂ → 𝒢.CoeffEvalCondition X L₁ x → 𝒢.CoeffEvalCondition X L₂ x :=

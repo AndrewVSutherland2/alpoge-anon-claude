@@ -39,11 +39,11 @@ theorem mulBoundInProof_51 {x T u : ℝ} (h0 : 0 ≤ x) (hu : 0 ≤ u) (h12 : x 
 end ZeroFreeHalfPlane.Field.NegMulLogDefBinEntropyEqNegMulLogTheory
 
 namespace ZeroFreeHalfPlane.Field.BasisPrimesNeZeroData
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field.QuantitativeImpl
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem SignIdentityWittVectorCondition.coefficientNormPowLePowRight {w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L} {G : BasisPrimesNeZeroData (w.linearIndependentMemSubmodule 1) w.algebraMapInProof} {c c' : ℕ} (hcc : c ≤ c') {sc : UltrafilterTendstoAtTopRepData}
+theorem SignIdentityWittVectorCondition.coefficientNormPowLePowRight {w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L} {G : BasisPrimesNeZeroData (w.linearIndependentMemSubmodule 1) w.algebraMapInProof} {c c' : ℕ} (hcc : c ≤ c') {sc : UltrafilterTendstoAtTopRepData}
     {g : TendstoFinsetSumCondition} {p₀ : valuationSubringInProof L} {τ₀ τ₁ : L ≃ₐ[ℚ] L} {G₀ e₀ ε₀ : ℝ} (h : G.SignIdentityWittVectorCondition w c' sc g p₀ τ₀ τ₁ G₀ e₀ ε₀) :
     G.SignIdentityWittVectorCondition w c sc g p₀ τ₀ τ₁ G₀ e₀ ε₀ := by
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := by linarith [sc.tEqLeSelfPowLe]
@@ -52,7 +52,7 @@ theorem SignIdentityWittVectorCondition.coefficientNormPowLePowRight {w : ZeroFr
   have logInProof_149 : 1 ≤ g.β * sc.T := by nlinarith
   have hPrimeFactorsIdentity : (g.β * sc.T) ^ c ≤ (g.β * sc.T) ^ c' := pow_le_pow_right₀ logInProof_149 hcc
   exact { h with
-    logBound := ⟨ZeroFreeHalfPlane.ParWidthFactorialBoundTestData.mono hcc h.logBound.1, ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.AlgebraMapCondition_4.oneLePowOneLeMulOfOneLeOfOneLe w h.logBound.2 coefficientNormInProof hcc⟩
+    logBound := ⟨ZeroFreeHalfPlane.ParWidthFactorialBoundTestData.mono hcc h.logBound.1, ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.AlgebraMapCondition_4.oneLePowOneLeMulOfOneLeOfOneLe w h.logBound.2 coefficientNormInProof hcc⟩
     hCardBound_2 := le_trans hpowImpl h.hCardBound_2
     hPowBound_12 := le_trans (mul_le_mul_of_nonneg_left hPrimeFactorsIdentity (pow_nonneg sc.valueNonneg_42 _)) h.hPowBound_12 }
 

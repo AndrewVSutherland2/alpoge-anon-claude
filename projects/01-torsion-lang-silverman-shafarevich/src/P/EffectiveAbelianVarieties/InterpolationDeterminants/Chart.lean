@@ -58,7 +58,7 @@ theorem existsDifferentiableOnMetric [IsAlgClosed k] (m : ℕ) : ∀ (D : ℕ) (
       simpa only [not_forall, exists_prop] using mt (h x) n
     obtain ⟨x, n⟩ := Infinite.exists_notMem_finset V
     obtain ⟨f, f1, f2, f3Impl⟩ := h x n
-    obtain ⟨w, finsuppStrictBound, hw⟩ := top (f := f) (by rintro rfl; exact f3Impl (map_zero _))
+    obtain ⟨w, argumentInProof_399, hw⟩ := top (f := f) (by rintro rfl; exact f3Impl (map_zero _))
     choose φ p1 p2 using intermediateFieldGt w
     have p3Impl : ∀ g i, ((φ g).coeff i).totalDegree ≤ g.totalDegree := fun g i => (eq_or_ne ((φ g).coeff i) 0).elim (fun z => by simp [z]) fun z => le_of_add_le_left (p2 g i z)
     have primrecGtPair : ∀ g y, ((φ g).map (eval y)).natDegree ≤ g.totalDegree := fun g y => Polynomial.natDegree_map_le.trans
@@ -72,7 +72,7 @@ theorem existsDifferentiableOnMetric [IsAlgClosed k] (m : ℕ) : ∀ (D : ℕ) (
       exact a
     have c0 : ∀ y, (φ f).map (eval y) ≠ 0 := fun y z => c y (by rw [z, Polynomial.coeff_zero])
     obtain ⟨ρ, r1, r2⟩ : ∃ ρ : (Fin (m + 1) → k) → Fin m → k, (∀ x, Fin.cons 0 (ρ x) + (x 0 / w 0) • w = x) ∧ ∀ y (t : k), ρ (Fin.cons 0 y + t • w) = y :=
-      ⟨fun x i => x i.succ - x 0 / w 0 * w i.succ, fun x => funext fun i => by induction i using Fin.cases <;> simp [finsuppStrictBound], fun y t => funext fun i => by simp [finsuppStrictBound]⟩
+      ⟨fun x i => x i.succ - x 0 / w 0 * w i.succ, fun x => funext fun i => by induction i using Fin.cases <;> simp [argumentInProof_399], fun y t => funext fun i => by simp [argumentInProof_399]⟩
     have addBound : ∀ x ∈ V, x 0 / w 0 ∈ ((φ f).map (eval (ρ x))).roots := fun x u => (Polynomial.mem_roots (c0 _)).2 (by rw [Polynomial.IsRoot, p1, r1, f2 x u])
     have s1 : #V ≤ D * #(V.image ρ) := card_le_mul_card_image V D fun y _ => (card_le_card_of_injOn (t := ((φ f).map (eval y)).roots.toFinset) (fun x => x 0 / w 0)
       (fun x u => by

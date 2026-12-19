@@ -4,7 +4,7 @@ noncomputable section
 
 open PowerSeries Finset
 
-namespace Arithmetic.MilnorWood.GenusImpl.PointedCurveCells.SumIcoIcoCommCoeffZeroXMulTheory_2
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells.SumIcoIcoCommCoeffZeroXMulTheory_2
 
 variable {R : Type} [CommRing R]
 
@@ -195,4 +195,4 @@ theorem powBoundInProof_375 {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ 1) (n : ℕ) 
     rw [pow_succ, pow_succ]
     nlinarith
 
-end Arithmetic.MilnorWood.GenusImpl.PointedCurveCells.SumIcoIcoCommCoeffZeroXMulTheory_2
+end Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells.SumIcoIcoCommCoeffZeroXMulTheory_2

@@ -1,4 +1,4 @@
-import P.AbcPolynomialMethod.FinalStage.AbcStatementTowerCondition
+import P.AbcPolynomialMethod.FinalStage.SharpInequalityOfSteps
 
 section
 
@@ -239,7 +239,7 @@ private lemma linearIndependentMatrix {X b s r d : ℕ} {a : Fin d → ℚ} (S :
     _ = 0 := by simp [h0]
 
 theorem subInProof_40 : LiftCondition := by
-  intro extInProof_4 supportCoeff_37 factorialInProof_190 hInfLeLeftIdentity hGLeMul withTopInProof_4 htraceInProof d n L m X s r F _ _ x₀ S hd hx0 hx1 hsr hs hX hL hContradiction hLogLeAbcStatement
+  intro extInProof_4 supportCoeff_37 factorialInProof_190 hInfLeLeftIdentity hGLeMul withTopInProof_4 htraceInProof d n L m X s r F _ _ x₀ S hd hx0 hx1 hsr hs hX hL hContradiction argumentInProof_292
   have toAffineInProof_5 := unfoldFactorialLe d
   have carrierInProof_16 := powBoundInProof_191 d
   have hbase := powBoundInProof_799 d L
@@ -281,8 +281,8 @@ theorem subInProof_40 : LiftCondition := by
     exact addBound_308 (by omega)
   have hSumNeZero : 0 ≤ Real.log X := Real.log_nonneg (by exact_mod_cast hX1)
   have hLogEqLogLeLog_10 : Real.log 2 ≤ Real.log X := Real.log_le_log (by norm_num) (by exact_mod_cast hX)
-  have hJ0Impl : 0 ≤ AbcStatement.ht x₀ := le_trans (mul_nonneg (Nat.cast_nonneg _) hSumNeZero) hLogLeAbcStatement
-  obtain ⟨hJC, hJ1⟩ := addBound_345 toAffineInProof_5 hT2Impl hLogEqLogLeLog_10 hLogLeAbcStatement
+  have hJ0Impl : 0 ≤ AbcStatement.ht x₀ := le_trans (mul_nonneg (Nat.cast_nonneg _) hSumNeZero) argumentInProof_292
+  obtain ⟨hJC, hJ1⟩ := addBound_345 toAffineInProof_5 hT2Impl hLogEqLogLeLog_10 argumentInProof_292
   by_cases hz : ∃ i, S.imLmEqReLm i = 0
   · obtain ⟨i, hi⟩ := hz
     refine ⟨MvPolynomial.X i, X_ne_zero i,
@@ -305,7 +305,7 @@ theorem subInProof_40 : LiftCondition := by
     obtain ⟨H, hH0, ⟨coeffInProof_60, hOneLeTwoPow⟩, hHt⟩ := hrel
     rw [← hcoords]
     refine ⟨H, hH0, ⟨coeffInProof_60.trans hValueNonneg_22, fun a => ?_⟩, hHt⟩
-    exact mulLeJ_4 (coeffLeLog H a hX1 hOneLeTwoPow) coefficientNormInProof hSumNeZero hLogLeAbcStatement
+    exact mulLeJ_4 (coeffLeLog H a hX1 hOneLeTwoPow) coefficientNormInProof hSumNeZero argumentInProof_292
   ·
     have hG := hSphereMembership F x₀ s (Matrix.of (inlInr_33 S' w)) hd hx0 hx1
       (linearIndependentMatrix S' w) hHeightOneSpectrumAsIdeal
@@ -340,7 +340,7 @@ theorem subInProof_40 : LiftCondition := by
       simp only [Fintype.card_sum, Fintype.card_fin]
       omega
     have hsum := sumLePow_13 (fun l => Height.logHeight₁ (x l)) htermImpl hcard
-        (by omega) carrierInProof_16 hJ1 hSumNeZero coefficientNormMvPolynomial hLogLeAbcStatement
+        (by omega) carrierInProof_16 hJ1 hSumNeZero coefficientNormMvPolynomial argumentInProof_292
     have hk : 2 * (n + 2) ≤ 2 ^ (L + 8 * (d + 3)) :=
       calc 2 * (n + 2) ≤ 2 * 2 ^ (n + 2) := Nat.mul_le_mul_left _ Nat.lt_two_pow_self.le
         _ = 2 ^ (n + 3) := by rw [pow_succ]; ring
@@ -354,7 +354,7 @@ theorem subInProof_40 : LiftCondition := by
       ⟨sizeInProof_2 hX1 (hbase.trans (Nat.pow_le_pow_right (by norm_num) hexpImpl)) (hρ i).1, (hρ i).2⟩
     have hrel := htraceInProof (factorialInProof_3 d ^ 3) (2 * (n + 2)) (L + 8 * (d + 3)) m
         (by omega) hk s r' X ρ x V
-      (AbcStatement.ht x₀) hs hr' hsK hX hLamBound_4 hjacImpl hx htan hLogLeAbcStatement hsum hG'
+      (AbcStatement.ht x₀) hs hr' hsK hX hLamBound_4 hjacImpl hx htan argumentInProof_292 hsum hG'
     have e : (fun i => x (.inl i)) = S.imLmEqReLm := funext fun i => (hHr_2 i).trans (congrFun hcoords i)
     rw [e] at hrel
     exact hrel

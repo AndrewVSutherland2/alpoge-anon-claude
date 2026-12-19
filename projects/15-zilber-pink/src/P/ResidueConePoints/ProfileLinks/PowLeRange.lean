@@ -81,7 +81,7 @@ private theorem tsubLeSelf {α β : ℝ → ℝ≥0} (hα : IsBoundedWeight p α
   exact tsub_le_self.trans (hB ⟨μ, hμ, rfl⟩)
 
 private theorem indicatorIdentityMembership_2 (hE : IsUniformLocal (pairVariables E₁ E₂)) (v : OnePoint (ZMod p)) :
-    ∃ 𝒦 : Set W.M.F, SmulBoxMatrixInfixlData 𝒦 ∧
+    ∃ 𝒦 : Set W.M.F, IsPairingAdditiveCone 𝒦 ∧
       (∀ γ i, IsBoundedWeight p γ → i < n → D.weightedFiltration γ (onePointZMod (digitAt p i ∘ E₁) (digitAt p i ∘ E₂) v) ∈ 𝒦 ∧
         D.weightedFiltration γ (onePointZMod_2 (digitAt p i ∘ E₁) (digitAt p i ∘ E₂) v) ∈ 𝒦) ∧
       ∀ x ∈ 𝒦, IsPolarToInvariants x ∧ ResidueGeometry.IsFixedByStabilizer (pairVariables E₁ E₂) x := by

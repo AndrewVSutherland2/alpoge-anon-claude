@@ -109,12 +109,12 @@ theorem hboundCard : SubmoduleConditionCondition_37 := by
     have hD : 0 < elimPadicNorm w C.det := by rw [← hP.1]; exact (PlaceDeterminants.surjectiveIffValuation w).pos hC0Impl
     have hE : 0 < elimPadicNorm w B.det := by rw [← hP.1]; exact (PlaceDeterminants.surjectiveIffValuation w).pos hB
     have hk := elimFactorialPos n w
-    have differentiableOnEqExp := Real.log_le_log (by positivity) (detLeElimFactorial_2 hP (hbound w) hC)
+    have argumentInProof_397 := Real.log_le_log (by positivity) (detLeElimFactorial_2 hP (hbound w) hC)
     rw [Real.log_mul (by positivity) hE.ne', Real.log_pow, Real.log_mul hk.ne' (Real.exp_pos _).ne',
-      Real.log_exp] at differentiableOnEqExp
+      Real.log_exp] at argumentInProof_397
     have hn : ((card β : ℕ) : ℝ) = n := rfl
-    rw [hn] at differentiableOnEqExp
+    rw [hn] at argumentInProof_397
     calc elimPadicNorm w C.det = Real.exp (Real.log (elimPadicNorm w C.det)) := (Real.exp_log hD).symm
-      _ ≤ _ := Real.exp_le_exp.2 (by push_cast at differentiableOnEqExp ⊢; linarith)
+      _ ≤ _ := Real.exp_le_exp.2 (by push_cast at argumentInProof_397 ⊢; linarith)
 
 end Arithmetic.V.SharpForm

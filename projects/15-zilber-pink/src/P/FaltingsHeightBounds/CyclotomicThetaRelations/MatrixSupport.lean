@@ -349,12 +349,12 @@ private theorem expGt_39 {τ : Matrix (Fin g) (Fin g) ℂ} (hτ : SiegelImpl τ)
     refine Real.exp_le_exp.mpr ?_
     have : 0 ≤ ∑ j, |idx n j| := Finset.sum_nonneg fun j _ => abs_nonneg _
     nlinarith
-  have rEqZero : Summable fun n => cexpInProof_5 τ (idx n) shift z :=
+  have argumentInProof_438 : Summable fun n => cexpInProof_5 τ (idx n) shift z :=
     (hprodImpl.of_nonneg_of_le (fun n => norm_nonneg _) hnorm).of_norm
   have hD := hasFDerivAt_tsum_of_isPreconnected (hprodImpl.mul_left (2 * π)) Metric.isOpen_ball
     (convex_ball z 1).isPreconnected
     (fun n x _ => hasFDerivAtGt τ (idx n) shift x)
-    (fun n x hx => cexpLeExp_2 τ hq _ _ x (hball x hx)) hz rEqZero hz
+    (fun n x hx => cexpLeExp_2 τ hq _ _ x (hball x hx)) hz argumentInProof_438 hz
   have boundedDegree_140 : Summable fun n =>
       cexpInProof_5 τ (idx n) shift z •
         ((2 * π * Complex.I) • continuousLinearMapProj_4 fun j => (idx n j : ℂ)) :=

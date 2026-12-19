@@ -15,13 +15,13 @@ noncomputable def subringIdentity (W : DistGtValuationSubringFilterDepth R a b c
 def sqrtBound (d : DistGtValuationSubringFilterDepth.BaseRedAlgebraMapOnFunData R) : Set (ℕ → ℝ) :=
   Set.range fun p : d.σ × ℕ => fun i => d.z p.1 i + p.2 * Real.log (2 * R.J i ^ 2 * R.P₀ i)
 
-theorem unionEqNumberField (W : DistGtValuationSubringFilterDepth R a b c) (d : DistGtValuationSubringFilterDepth.BaseRedAlgebraMapOnFunData R) {N : ℕ → ℕ} (hN : R.FilterExpCondition_2 (coeffEqSupport N))
+theorem unionEqNumberField (W : DistGtValuationSubringFilterDepth R a b c) (d : DistGtValuationSubringFilterDepth.BaseRedAlgebraMapOnFunData R) {N : ℕ → ℕ} (hN : R.FilterExpCondition_2 (castNatSeq N))
     (inlInr : ∀ i, 0 < N i) {m : ℕ} (l : Fin m → d.ι) {w : ℝ} (hw : 0 < w) {r : ℕ} (hr : 0 < r)
     (ht : ∀ k, ∑ β with l β = k, r * w < d.t k) :
     ∃ (u : Fin m → ℕ → ℕ) (pt : ∀ β, W.B (.fin (u β))), (∀ β, (valuationSubringInProof.fin (u β)).SubringLamCondition R ∧ (valuationSubringInProof.fin (u β)).depth R = w) ∧
       (∀ i, Pairwise fun β β' => Nat.Coprime (u β i) (u β' i)) ∧ (∀ β i, Squarefree (u β i)) ∧
       (∀ β i, Nat.Coprime (u β i) (N i)) ∧
-      (∃ H : Fin m → Set ProjectiveVarietiesImpl, UltrafilterFilterAtTopUniformOnData.ProjectiveVarietiesPairwiseCondition H ∧ ∀ β, ∀ g ∈ H β, g • pt β = pt β) ∧
+      (∃ H : Fin m → Set RenamingSeq, UltrafilterFilterAtTopUniformOnData.IsDisjointBlockStabilizerFamily H ∧ ∀ β, ∀ g ∈ H β, g • pt β = pt β) ∧
       ∀ β, dist (pt β) (W.ν _ ((r : ℝ≥0) • subringIdentity W d (l β))) ≤ depthInProof_6 R.n r * r * √W.toConeActMulActionDepthData.z2Impl := by
   classical
   obtain ⟨𝒢, h𝒢, hDepGtIdentity, hgood⟩ := W.good (sqrtBound d) (Set.countable_range _)
@@ -40,12 +40,12 @@ theorem unionEqNumberField (W : DistGtValuationSubringFilterDepth R a b c) (d : 
     intro β
     obtain ⟨K, hK⟩ := hH.projectiveVarietiesIdentity β
     have fderivInProof_22 : ∀ g, g ∈ K ↔ g ∈ H β := fun g => by rw [← SetLike.mem_coe, hK]
-    obtain ⟨p, fix, isOpenMemTarget⟩ := mvPolynomialIdentity_10 W.toConeActMulActionDepthData (Ps := Ps β) (hIcoInclusion β)
+    obtain ⟨p, fix, argumentInProof_479⟩ := mvPolynomialIdentity_10 W.toConeActMulActionDepthData (Ps := Ps β) (hIcoInclusion β)
       (fun P hP => hgood P (hP.mono fun i hi => hsub β i hi)) (finInProof_6 hw (hTendstoGtLog β))
       (σ := {α // d.detEqFromCols α = l β}) (by rw [Fintype.card_subtype]; exact d.card _)
       (fun α => ⟨fun k => ⟨(α.1, k), rfl⟩, d.valuePos_32 α⟩) (d.hElimGt (l β)) hr K
       fun g hg α => edgeInProof_6 β g ((fderivInProof_22 g).1 hg) α α.2
-    exact ⟨p, fun g hg => fix g ((fderivInProof_22 g).2 hg), isOpenMemTarget⟩
+    exact ⟨p, fun g hg => fix g ((fderivInProof_22 g).2 hg), argumentInProof_479⟩
   choose pt hfix valuationAlgebraMap_5 using hptImpl
   refine ⟨u, pt, fun β => ⟨finInProof_6 hw (hTendstoGtLog β), UltrafilterFilterAtTopUniformOnData.limsupENNRealIdentity (hTendstoGtLog β)⟩, hcop, fun β i => ?_,
     fun β i => Nat.Coprime.prod_left fun P hP =>
@@ -56,15 +56,15 @@ theorem unionEqNumberField (W : DistGtValuationSubringFilterDepth R a b c) (d : 
     fun P hP => (hprime β i P hP).squarefree
 
 theorem matrixBound_96 (W : ConeActMulActionDepthData R) {𝔭 : valuationSubringInProof} (h : 𝔭.SubringLamCondition R) (x ω : W.X) (r : ℝ≥0) {p : W.B 𝔭} {e : ℝ}
-    (isOpenMemTarget : dist p (W.ν 𝔭 (r • ω)) ≤ e) : r * matrixInProof x ω - idealEqLog x * e ≤ W.limUnderAtTop 𝔭 x p := by
+    (argumentInProof_479 : dist p (W.ν 𝔭 (r • ω)) ≤ e) : r * matrixInProof x ω - idealEqLog x * e ≤ W.limUnderAtTop 𝔭 x p := by
   have hb := W.matrixBound_9 𝔭 x (r • ω) h
   have hl := W.lamLeDist h x (W.ν 𝔭 (r • ω)) p
   rw [MetricSpaceZeroMulActionCombClass.matrixIdentity_90] at hb
   rw [dist_comm] at hl
-  nlinarith [mul_le_mul_of_nonneg_left isOpenMemTarget (show 0 ≤ idealEqLog x from dist_nonneg)]
+  nlinarith [mul_le_mul_of_nonneg_left argumentInProof_479 (show 0 ≤ idealEqLog x from dist_nonneg)]
 
 theorem distLeAdd_21 (W : ConeActMulActionDepthData R) {𝔭 : valuationSubringInProof} (h : 𝔭.SubringLamCondition R) (ω : W.X) (r : ℝ≥0) {p : W.B 𝔭} {e : ℝ}
-    (isOpenMemTarget : dist p (W.ν 𝔭 (r • ω)) ≤ e) : dist p (W.ν 𝔭 0) ≤ r * idealEqLog ω + e := by
+    (argumentInProof_479 : dist p (W.ν 𝔭 (r • ω)) ≤ e) : dist p (W.ν 𝔭 0) ≤ r * idealEqLog ω + e := by
   have ht := dist_triangle p (W.ν 𝔭 (r • ω)) (W.ν 𝔭 0)
   rw [W.hDistIdentity_3 𝔭 (r • ω) h, MetricSpaceZeroMulActionCombClass.valuationIdentity_3] at ht
   linarith
@@ -81,7 +81,7 @@ theorem subringIdentityLeMatrix (W : DistGtValuationSubringFilterDepth R a b c) 
   rw [Finset.sum_sub_distrib] at this
   simpa [DistGtValuationSubringFilterDepth.submoduleRatFunc, subringIdentity, Finset.sum_mul, Finset.mul_sum, mul_assoc] using this
 
-theorem tNeZMod (W : DistGtValuationSubringFilterDepth R a b c) (d : DistGtValuationSubringFilterDepth.BaseRedAlgebraMapOnFunData R) {N : ℕ → ℕ} (hN : R.FilterExpCondition_2 (coeffEqSupport N))
+theorem tNeZMod (W : DistGtValuationSubringFilterDepth R a b c) (d : DistGtValuationSubringFilterDepth.BaseRedAlgebraMapOnFunData R) {N : ℕ → ℕ} (hN : R.FilterExpCondition_2 (castNatSeq N))
     (inlInr : ∀ i, 0 < N i) {r : ℕ} (hr : 0 < r) {v : ℝ} (hvImpl : 0 < v) :
     ∃ τ : W.toConeActMulActionDepthData.CharZeroInjectiveCondition, (∀ k i, Nat.Coprime (τ.u k i) (N i)) ∧ τ.m * v ≤ ∑ k, d.t k ∧
       τ.𝔞 = v * (∑ k, idealEqLog (subringIdentity W d k) + depthInProof_6 R.n r * √W.toConeActMulActionDepthData.z2Impl) ∧

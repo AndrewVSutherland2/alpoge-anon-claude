@@ -161,7 +161,7 @@ public theorem hmultEventually : ArithmeticAbelianHeightsCondition_356 := by
   have hIdealEqBy : (0 : ℝ) < ((FractionalIdeal.absNorm J : ℚ) : ℝ) := by
     have h0 : FractionalIdeal.absNorm J ≠ 0 := FractionalIdeal.absNorm_eq_zero_iff.not.mpr hJImpl
     exact_mod_cast lt_of_le_of_ne (FractionalIdeal.absNorm_nonneg J) (Ne.symm h0)
-  have differentiableOnEqExp : (finrank L L' : ℝ) * Real.log ((FractionalIdeal.absNorm J : ℚ) : ℝ) ≤
+  have argumentInProof_397 : (finrank L L' : ℝ) * Real.log ((FractionalIdeal.absNorm J : ℚ) : ℝ) ≤
       n * Real.log ((FractionalIdeal.absNorm I : ℚ) : ℝ) := by
     rw [← Real.log_pow, ← Real.log_pow, ← hFractionalIdeal_5]
     refine Real.log_le_log ?_ (by exact_mod_cast hle)
@@ -178,7 +178,7 @@ public theorem hmultEventually : ArithmeticAbelianHeightsCondition_356 := by
   have h1 : Real.log ((FractionalIdeal.absNorm J : ℚ) : ℝ) / (n * finrank ℚ L) ≤
       Real.log ((FractionalIdeal.absNorm I : ℚ) : ℝ) / (finrank ℚ L * finrank L L') := by
     rw [div_le_div_iff₀ (mul_pos hnpos hNNRealIdentity) (mul_pos hNNRealIdentity hELeL)]
-    nlinarith [mul_le_mul_of_nonneg_left differentiableOnEqExp hNNRealIdentity.le]
+    nlinarith [mul_le_mul_of_nonneg_left argumentInProof_397 hNNRealIdentity.le]
   have h2 : -(Real.log ((FractionalIdeal.absNorm J : ℚ) : ℝ) / n +
       ∑ σ : L →+* ℂ, Real.log (m.eNNReal σ).toReal / 2) / finrank ℚ L =
       -(Real.log ((FractionalIdeal.absNorm J : ℚ) : ℝ) / (n * finrank ℚ L)) -

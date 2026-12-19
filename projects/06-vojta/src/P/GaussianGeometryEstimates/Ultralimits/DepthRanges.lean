@@ -1,6 +1,6 @@
 module
 
-public import P.GaussianGeometryEstimates.Ultralimits.ProjectiveVarietiesRealConditionData
+public import P.GaussianGeometryEstimates.Ultralimits.ShearWitness
 public import P.GaussianGeometryEstimates.Ultralimits.TrivMain
 import P.GaussianGeometryEstimates.Ultralimits.LamBound
 
@@ -18,10 +18,10 @@ theorem injectiveGtZMod_2 (k : ℕ) : Function.Injective (rangeBound k) := fun v
   simp only [rangeBound] at h
   exact Fin.ext (by omega)
 
-def den : valuationSubringInProof → uniformOnInProof
+def den : valuationSubringInProof → IntSeq
   | .fin _ => 1
-  | .inf u => coeffEqSupport u
-theorem evalIdentity_11 (𝔭 : valuationSubringInProof) (X Y : submoduleProjectiveVarieties) : 𝔭.natDegreeIdentity X Y = den 𝔭 • X + 𝔭.finInf • Y := by
+  | .inf u => castNatSeq u
+theorem evalIdentity_11 (𝔭 : valuationSubringInProof) (X Y : IntVariableSeq) : 𝔭.natDegreeIdentity X Y = den 𝔭 • X + 𝔭.finInf • Y := by
   cases 𝔭 <;> simp [valuationSubringInProof.natDegreeIdentity, den, valuationSubringInProof.finInf]
 theorem finInfDen {𝔭 : valuationSubringInProof} (h : 𝔭.SubringLamCondition R) : R.FilterExpCondition_2 𝔭.finInf ∧ R.FilterExpCondition_2 (den 𝔭) := by
   cases 𝔭
@@ -63,8 +63,8 @@ theorem powLeG_3 {x c : S.X} {y z : ℕ → S.A.M.F} (hy : S.InlCondition y x.1)
   refine le_of_eq_of_le ?_ (div_le_div_of_nonneg_right hi (by positivity))
   ring
 
-variable {σ : Type} [Fintype σ] [DecidableEq σ] {Z : σ → submoduleProjectiveVarieties} {α γ : σ} {w : σ × Fin R.n → ℝ≥0} {k : ℕ} {a : ℝ≥0}
-  (F : S.ProjectiveVarietiesRealConditionData Z α γ w (k + 1) (rangeBound k) a)
+variable {σ : Type} [Fintype σ] [DecidableEq σ] {Z : σ → IntVariableSeq} {α γ : σ} {w : σ × Fin R.n → ℝ≥0} {k : ℕ} {a : ℝ≥0}
+  (F : S.ShearWitness Z α γ w (k + 1) (rangeBound k) a)
 
 abbrev mulMemLinearMap (S : IndepCondition R) (a : ℝ≥0) (i : ℕ) : ℕ := ⌈((2 * a : ℝ≥0) : ℝ) * S.lam i⌉₊
 
@@ -93,10 +93,10 @@ theorem valuationSubringBound_6 {u : ℕ → ℕ} (hu : (valuationSubringInProof
     (valuationSubringInProof.fin u).depth R * idealEqLog x ^ 2 - k * ((valuationSubringInProof.fin u).depth R * idealEqLog (S.inlConditionLeDist a (S.K Z w)) * idealEqLog x) + S.ht y -
       (k + 1) * S.ht F.mvPolynomialInProof_7 ≤ (valuationSubringInProof.fin u).depth R * (S.surjectiveIffValuation _).limUnderAtTop x ((S.surjectiveIffValuation (.fin u)).ν (S.inlConditionLeDist a (S.K Z w))) := by
   have zero : (valuationSubringInProof.fin 1).depth R = 0 := by
-    simpa [valuationSubringInProof.depth, valuationSubringInProof.u, UltrafilterFilterAtTopUniformOnData.logHeightLeFinrank_2] using UltrafilterFilterAtTopUniformOnData.limsupENNRealIdentity (R := R) (tendsto_const_nhds (x := (0 : ℝ)))
-  have mvPolynomialInProof_4 := S.valuationSubringIdentity_4 u 1 u 1 x (S.inlConditionLeDist a (S.K Z w)) (by simp) hu zero (UltrafilterFilterAtTopUniformOnData.cGt 1) (by simp)
-  rw [Nat.cast_one, one_smul] at mvPolynomialInProof_4
-  rw [← mvPolynomialInProof_4]
+    simpa [valuationSubringInProof.depth, valuationSubringInProof.u, UltrafilterFilterAtTopUniformOnData.scaledUltralimit] using UltrafilterFilterAtTopUniformOnData.limsupENNRealIdentity (R := R) (tendsto_const_nhds (x := (0 : ℝ)))
+  have argumentInProof_490 := S.valuationSubringIdentity_4 u 1 u 1 x (S.inlConditionLeDist a (S.K Z w)) (by simp) hu zero (UltrafilterFilterAtTopUniformOnData.cGt 1) (by simp)
+  rw [Nat.cast_one, one_smul] at argumentInProof_490
+  rw [← argumentInProof_490]
   refine powLeG_3 hy F.rep (tendstoGtLog hu).1 (S.tendstoGtMvPolynomial_2 hu.2.1 hy F.rep) (tendstoGtLam_7 F) k ?_
   filter_upwards [e, hu.1] with i e hi
   rw [e]

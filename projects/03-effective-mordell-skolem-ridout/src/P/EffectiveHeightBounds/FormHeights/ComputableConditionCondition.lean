@@ -1,7 +1,7 @@
 module
-public import P.EffectiveHeightBounds.FormHeights.ArithmeticRoth8
-public import P.EffectiveHeightBounds.FormHeights.ArithmeticRoth5
-public import P.EffectiveHeightBounds.FormHeights.ArithmeticRoth
+public import P.EffectiveHeightBounds.FormHeights.SimultaneousApproximationSetup
+public import P.EffectiveHeightBounds.FormHeights.RootApproximationSetup
+public import P.EffectiveHeightBounds.FormHeights.ManyTermAbcCorollarySteps
 public import P.EffectiveHeightBounds.FormHeights.AlgebraMap3
 public import P.EffectiveHeightBounds.FormHeights.Kappa40
 
@@ -17,11 +17,11 @@ def ComputableCondition_111 : Prop :=
 
 def ComputableCondition_110 : Prop :=
   ∀ A : ℕ × ℕ × ℕ × ℕ → ℕ, Computable A →
-    Computable fun p : ℕ × ℕ × ℕ => arithmeticRoth_47 (fun n R d t => A (n, R, d, t)) p.1 p.2.1 p.2.2
+    Computable fun p : ℕ × ℕ × ℕ => simultaneousApproxConst (fun n R d t => A (n, R, d, t)) p.1 p.2.1 p.2.2
 
 def ComputableCondition_120 : Prop :=
   ∀ A : ℕ × ℕ × ℕ → ℕ, Computable A →
-    Computable fun p : ℕ × ℕ × ℕ => arithmeticRoth_48 (fun n d t => A (n, d, t)) p.1 p.2.1 p.2.2
+    Computable fun p : ℕ × ℕ × ℕ => algebraicApproxConst (fun n d t => A (n, d, t)) p.1 p.2.1 p.2.2
 
 def ComputableCondition_117 : Prop :=
   ∀ A : ℕ × ℕ × ℕ → ℕ, Computable A →
@@ -29,8 +29,8 @@ def ComputableCondition_117 : Prop :=
 
 def ComputableCondition_112 : Prop :=
   ∀ A : ℕ × ℕ × ℕ → ℕ, Computable A →
-    (Computable fun p : ℕ × ℕ => arithmeticRoth_46 (fun n d t => A (n, d, t)) p.1 p.2) ∧
-      Computable fun n : ℕ => arithmeticRoth_49 (fun n d t => A (n, d, t)) n
+    (Computable fun p : ℕ × ℕ => sUnitHeightConst (fun n d t => A (n, d, t)) p.1 p.2) ∧
+      Computable fun n : ℕ => radicalBoundExponent (fun n d t => A (n, d, t)) n
 
 def AlgebraMapComputableCondition : Prop :=
   ∀ (A : ℕ × ℕ × ℕ → ℕ) (algebraMapInProof : ℕ → ℕ), Computable A → Computable algebraMapInProof →

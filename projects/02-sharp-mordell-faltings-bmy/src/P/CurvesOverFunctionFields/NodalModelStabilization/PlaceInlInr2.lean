@@ -8,11 +8,11 @@ open scoped Classical
 
 variable {L Ω F : Type} [Field L] [Field Ω] [Field F] [Algebra L Ω] [Algebra Ω F]
 
-def placeInlInr_6 {S : FintFieldAlgRedData L} (M : EtaleCoordinates Ω F S) (E : Finset S.endInProof) (C : E → CutOutInWeightImpl L Ω F) (x : PlaceImpl Ω F) :
+def placeInlInr_6 {S : FintFieldAlgRedData L} (M : EtaleCoordinates Ω F S) (E : Finset S.endInProof) (C : E → RationalComponent L Ω F) (x : PlaceImpl Ω F) :
     Σ i, PlaceImpl L (S.inlInr_54 C i) :=
   if h : ∃ e : E, M.Over x e.1 then S.placeInlInr C h.choose ((C h.choose).τ x) else S.toLexIdentity C (M.sp x)
 
-def placeInlInr_2 {S : FintFieldAlgRedData L} (M : EtaleCoordinates Ω F S) (E : Finset S.endInProof) (C : E → CutOutInWeightImpl L Ω F) :
+def placeInlInr_2 {S : FintFieldAlgRedData L} (M : EtaleCoordinates Ω F S) (E : Finset S.endInProof) (C : E → RationalComponent L Ω F) :
     (Σ i, PlaceImpl L (S.inlInr_54 C i)) → F
   | ⟨.inl i, P⟩ => M.par ⟨i, P⟩
   | ⟨.inr e, P⟩ => if P = (C e).pt none then (C e).z⁻¹

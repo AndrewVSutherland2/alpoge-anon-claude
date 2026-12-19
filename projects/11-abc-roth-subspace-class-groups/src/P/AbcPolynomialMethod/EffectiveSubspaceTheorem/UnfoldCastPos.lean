@@ -1,4 +1,4 @@
-import P.AbcPolynomialMethod.EffectiveSubspaceTheorem.NcardConditionCondition
+import P.AbcPolynomialMethod.EffectiveSubspaceTheorem.WittWeight
 import P.AbcPolynomialMethod.WittCoordinatePolynomials.MvPolynomialIffAeval
 import P.AbcPolynomialMethod.WittCoordinatePolynomials.PderivEqZero
 import P.AbcPolynomialMethod.EffectiveSubspaceTheorem.ElimInrDep

@@ -21,8 +21,8 @@ open ArithmeticProofFramework.ZerosVariant
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.CtxZpowNonnegTheory
-open ArithmeticProofFramework ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.CtxZpowNonnegTheory
+open ArithmeticProofFramework ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -52,10 +52,10 @@ theorem inrIdentity_33 {κ : Type} {Ps : Finset (valuationSubringInProof L)} {n 
     (inlInr_18 p n a : QuantitativeCarrier κ Ps n) = Sum.inr (p, a, ⟨(n - 1) % (2 * n + 1), Nat.mod_lt _ (Nat.succ_pos _)⟩) := by
   simp only [inlInr_18, if_neg (show n ≠ 0 by omega)]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.CtxZpowNonnegTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.CtxZpowNonnegTheory
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -126,10 +126,10 @@ theorem existsNeZeroLeRfl_4 (hH : NeZeroMeasurableConditionCondition L) : ∃ ct
   have hSDivisibility : s₀ ∣ ω := by
     simp only [hs₀, hω, findInProof_4]
     exact dvd_mul_right _ _
-  have hValueNeZero_18 : ω ≠ 0 := by
+  have argumentInProof_431 : ω ≠ 0 := by
     simp only [hω, findInProof_4, findInProof_2]
     positivity
-  haveI : NeZero ω := ⟨hValueNeZero_18⟩
+  haveI : NeZero ω := ⟨argumentInProof_431⟩
   obtain ⟨W, hW⟩ := PiCongrLeftPiEquivPiSubtypeProdTheory.finsuppIdentity U ω
   have evalInProof_31 : IsUniformLocal (fun o γ => U.lv.hExpIdentityIdentity γ o) := PiCongrLeftPiEquivPiSubtypeProdTheory.letIInProof_12 U
   have hcnImpl := hNormLtOne c (by omega) w sc g σ κ iA tA S q J Θ X V Ps s hyp U
@@ -228,4 +228,4 @@ theorem existsNeZeroLeRfl_4 (hH : NeZeroMeasurableConditionCondition L) : ∃ ct
       rw [mul_add, hsum2]; ring
     _ ≤ _ := by linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses

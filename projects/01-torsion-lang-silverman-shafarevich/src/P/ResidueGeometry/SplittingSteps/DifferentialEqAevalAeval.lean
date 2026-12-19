@@ -22,11 +22,11 @@ theorem zModEqE {s : Sc} (B : Box q q') {E₀ : MixedSampleSpace → ZMod m} (h�
   classical
   have locInProof_4 : Loc B.Y := ⟨_, dependsOnCoord _ _⟩
   have unit : Indep E₀ fun _ => () := ⟨h₀.1.1, ⟨∅, fun _ _ _ => rfl⟩, fun c z => by simp [eventProbability]⟩
-  obtain ⟨E, U, hd, hE, -, isOpenMemTarget, submoduleZMod⟩ := disjointBound (V := submoduleInProof_2 m (lieLeNorm B.Y))
-    (locInProof_4.rootSharpMordellConjecture fun _ _ e => by simp only [submoduleInProof_2, lieLeNorm, e]) h₀.1 unit B.I
+  obtain ⟨E, U, hd, hE, -, argumentInProof_479, submoduleZMod⟩ := disjointBound (V := submoduleInProof_2 m (lieLeNorm B.Y))
+    (locInProof_4.of_isDeterminedBy fun _ _ e => by simp only [submoduleInProof_2, lieLeNorm, e]) h₀.1 unit B.I
   have hAdjoinIdentity : IsDeterminedBy E (pairVariables B.Y (submoduleSize U)) := fun _ _ e => submoduleZMod _ _ <| by
     simp only [pairVariables, submoduleInProof_2, lieLeNorm, (Prod.mk.inj e).1, (Prod.mk.inj e).2]
-  refine ⟨E, ⟨hE, isOpenMemTarget.trans h₀.2⟩, ?_, fun v => locEqZ hAdjoinIdentity (funext fun ω => Prod.ext
+  refine ⟨E, ⟨hE, argumentInProof_479.trans h₀.2⟩, ?_, fun v => locEqZ hAdjoinIdentity (funext fun ω => Prod.ext
     (congrFun (B.mvPolynomialInl_2 v) ω) (congrFun (Renaming.zIdentity_2 (B.supportEqAlgebraMap v) hd (dependsOnSubmoduleSize U)) ω))⟩
   refine (indepInProof (Z' := pairVariables B.Y (submoduleSize U)) (I' := insert (coordIndex q' B.naturalInProof_2) U) (dependsOnCoord _ _)
     (fun ω ω' h => Prod.ext (dependsOnCoord _ _ fun n hn => h n ?_) (dependsOnSubmoduleSize U fun n hn => h n ?_)) ?_).mono
@@ -57,7 +57,7 @@ theorem zModLeSubmodule_5 {X : MixedSampleSpace → ZMod q} {Y : MixedSampleSpac
 end ResidueFamilyEstimates
 
 theorem zModLeFinrankBound (n : ℕ) {C₀ : ℕ} (h₀ : 10 ≤ C₀) : ∀ᶠ s : Sc in subIff_2, ∀ (p : submoduleInProof_12 C₀ s.J) (k : ℕ), k ≠ 0 →
-    ∀ B : Box (s.logHeightLeFinrank_2 n C₀ (k + 1)) (s.logHeightLeFinrank_2 n C₀ k), ∃ E : MixedSampleSpace → ZMod ((p.1 : ℕ) ^ n), FilterPrimesPrimesCondition s E (lieLeNorm B.Y) ∧
+    ∀ B : Box (s.powAddTwo n C₀ (k + 1)) (s.powAddTwo n C₀ k), ∃ E : MixedSampleSpace → ZMod ((p.1 : ℕ) ^ n), FilterPrimesPrimesCondition s E (lieLeNorm B.Y) ∧
       Indep B.X (pairVariables B.Y E) ∧ (∀ v, moveVar (B.g v) E = E) ∧ ∀ v ≤ s.boxSubmoduleZMod C₀ + 1,
       eventProbability (fun ω => finrankBound p.1 n (B.X ω) + ((v : ℤ) : ZMod _) * E ω ≠ finrankBound p.1 n (mvPolynomialPolynomial_2 B.X (fun ω => v * lieLeNorm B.Y ω) ω)) ≤
         s.J⁻¹ ^ 3 := by
@@ -66,28 +66,28 @@ theorem zModLeFinrankBound (n : ℕ) {C₀ : ℕ} (h₀ : 10 ≤ C₀) : ∀ᶠ 
   obtain ⟨E₀, distInProof_12⟩ := hat (mulEqCard _ B.Y ((Nat.le_self_pow hk _).trans (Nat.le_add_right _ _)) hY) p
   obtain ⟨E, hE, hBoundedDegreeIdentity_2, inlInProof_2⟩ := zModEqE B distInProof_12
   refine ⟨E, hE, hBoundedDegreeIdentity_2, inlInProof_2, fun v hvImpl => (zModLeSubmodule_5 hX hi v).trans ?_⟩
-  calc _ ≤ s.J⁻¹ ^ 4 + ((s.boxSubmoduleZMod C₀ + 1 : ℕ) * (s.logHeightLeFinrank_2 n C₀ k : ℝ)) / s.logHeightLeFinrank_2 n C₀ (k + 1) := by gcongr; exact hE.2
+  calc _ ≤ s.J⁻¹ ^ 4 + ((s.boxSubmoduleZMod C₀ + 1 : ℕ) * (s.powAddTwo n C₀ k : ℝ)) / s.powAddTwo n C₀ (k + 1) := by gcongr; exact hE.2
     _ ≤ s.J⁻¹ ^ 3 * (2 * s.J⁻¹) := by linarith [wrap k]
     _ ≤ s.J⁻¹ ^ 3 := mul_le_of_le_one_right (by positivity) (by rw [← div_eq_mul_inv, div_le_one]        <;> linarith)
 
 theorem distBound_63 (n C₀ : ℕ) : ∀ᶠ s : Sc in subIff_2, ∀ (p : submoduleInProof_12 C₀ s.J) (W : ResidueGaussianGeometry p.1) [W.IsDense]
-    (T : TowerConstantsImpl W n s.lam s.subringMembership), ∀ j < n, ∀ L L', IsUniformLocal L → IsUniformLocal L' → eventProbability (fun ω => L ω ≠ L' ω) ≤ s.J⁻¹ ^ 3 →
+    (T : DigitLevelRules W n s.lam s.subringMembership), ∀ j < n, ∀ L L', IsUniformLocal L → IsUniformLocal L' → eventProbability (fun ω => L ω ≠ L' ω) ≤ s.J⁻¹ ^ 3 →
     dist (T.q j L) (T.q j L') ≤ 1 := by
   filter_upwards [nLeLam 2, logBound_50 n C₀, lamBound_16, cLeLam 8, cBound 2] with s binEntropyBound log ⟨_, hi⟩ hl hJImpl p W _
     T j hj L L' hL hL' h
   have mulMemOfReal : s.J⁻¹ ^ 3 ≤ 1 / 2 :=
     calc s.J⁻¹ ^ 3 ≤ 2⁻¹ ^ 3 := by gcongr
       _ ≤ 1 / 2 := by norm_num
-  have isOpenMemTarget := distLeBinEntropy (T.hLtInProof_2 j hj).eqv (valuationIffComap.1 (T.diagonalLePow j hj)) hL hL' h mulMemOfReal
+  have argumentInProof_479 := distLeBinEntropy (T.hLtInProof_2 j hj).eqv (valuationIffComap.1 (T.diagonalLePow j hj)) hL hL' h mulMemOfReal
   have dimInProof := binEntropyBound _ _ (by positivity) le_rfl (log p)
   have small : s.tiImpl 2 ≤ 1 := pow_le_one₀ (by positivity) (inv_le_one_of_one_le₀ (by linarith))
-  rw [ZMod.card, mul_zero, zero_add] at isOpenMemTarget
-  refine isOpenMemTarget.trans (le_trans ?_ (dimInProof.trans small))
+  rw [ZMod.card, mul_zero, zero_add] at argumentInProof_479
+  refine argumentInProof_479.trans (le_trans ?_ (dimInProof.trans small))
   gcongr
   nlinarith
 
 theorem distBound_64 (n C₀ : ℕ) : ∀ᶠ s : Sc in subIff_2, ∀ (p : submoduleInProof_12 C₀ s.J) (W : ResidueGaussianGeometry p.1) [W.IsDense]
-    (T : TowerConstantsImpl W n s.lam s.subringMembership), ∀ j < n, ∀ a : ℝ≥0, s.lam * s.t ≤ a → a ≤ s.lam ^ 17 → ∀ E₁ E₂ c, IsUniformLocal (pairVariables E₁ E₂) →
+    (T : DigitLevelRules W n s.lam s.subringMembership), ∀ j < n, ∀ a : ℝ≥0, s.lam * s.t ≤ a → a ≤ s.lam ^ 17 → ∀ E₁ E₂ c, IsUniformLocal (pairVariables E₁ E₂) →
     dist (polynomialInProof_2 T j E₁ E₂ c) ((polynomialInProof_2 T j E₁ E₂ c).truncate a) ≤ s.tiImpl 17 := by
   filter_upwards [distBound_23 17, lamBound_16, lamBound_2, evalEqDep (1600 * (n + 1))] with s clip ⟨hw, hi⟩ ⟨h2, hl, _⟩ ht p W _
     T j hj a ha ha' E₁ E₂ c hE
@@ -111,9 +111,9 @@ theorem distBound_64 (n C₀ : ℕ) : ∀ᶠ s : Sc in subIff_2, ∀ (p : submod
 theorem lamBound_24 : ∀ᶠ s : Sc in subIff_2, ∀ {L : Type} [CompleteRankLattice L] (x : L2Filtration L) (a : ℝ≥0), IntegrableDoubleFactorialCondition x → (a : ℝ) ≤ s.lam ^ 2 →
     100 * s.t * radius x ^ 2 ≤ a ^ 2 → hiN s.subringMembership s.lam * dist x (x.truncate a) ≤ s.tiImpl 17 := by
   filter_upwards [distBound_23 19, lamBound_4 2 1 17, lamBound_16, lamBound_2] with s clip tiImpl ⟨_, hi⟩ ⟨h2, hl, _⟩ L _ x a hx ha h
-  have isOpenMemTarget := clip x a hx (ha.trans (pow_le_pow_right₀ (by linarith) (by norm_num))) <|
+  have argumentInProof_479 := clip x a hx (ha.trans (pow_le_pow_right₀ (by linarith) (by norm_num))) <|
     (abs_le_of_sq_le_sq' (by rw [mul_pow, mul_pow, Real.sq_sqrt (by linarith)]; linarith) a.coe_nonneg).2
-  exact (mul_le_mul hi isOpenMemTarget dist_nonneg (by linarith)).trans (by simpa using tiImpl)
+  exact (mul_le_mul hi argumentInProof_479 dist_nonneg (by linarith)).trans (by simpa using tiImpl)
 
 theorem differentialEqAevalAeval {p : ℕ} [Fact p.Prime] [NeZero p] {submoduleInProof_29 : ResidueGaussianGeometry p} {n : ℕ} {lam η : ℝ} (S : LamDenseIsDenseLamData submoduleInProof_29 n lam η)
     (L : SubBoundedLatticeHomData S.W.M S.W.mass) {ι : Type} [Fintype ι] [Nonempty ι] {ν : ι → AlgebraicClosure (ZMod p)} {ϑ : ℝ≥0}

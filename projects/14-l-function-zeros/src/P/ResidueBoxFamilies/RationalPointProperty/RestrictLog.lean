@@ -10,7 +10,7 @@ public import P.ResidueBoxFamilies.UniformVariables.ActGt
 public import P.ResidueBoxFamilies.OrderReduction.RationalPointFamZMod
 public import P.ResidueBoxFamilies.UniformVariables.RangeLeCard
 public import P.ResidueBoxFamilies.UniformVariables.FamGtCard
-public import P.ResidueBoxFamilies.UniformVariables.ComapSubmodule3
+public import P.ResidueBoxFamilies.UniformVariables.LargeModulusShiftComparison
 
 @[expose] public section
 
@@ -40,8 +40,8 @@ private theorem zModGtRestrict_3 (hT : TendstoNhdsCondition sc) (hσ : (Fintype.
     (inrInProof_38 : ∀ α, (q α : ℝ) * sc.T ^ 10 ≤ Q₀ α) (hQ : ∀ α, (Q α : ℝ) * sc.T ^ 4 ≤ Q₀ α)
     (realInProof_98 : ∀ α, (q' α : ℝ) * sc.T ^ 4 ≤ Q α) (logInProof_167 : ∀ α, Real.log (Q₀ α) ≤ sc.T ^ (1 / 1000 : ℝ))
     (J₀ : ∀ α, w.AtTopMeasureCondition sc (Q₀ α) (p α)) (J : ∀ α, w.AtTopMeasureCondition sc (Q α) (p α))
-    (h₀ : Le zMod_2 (FamImpl.productSubmodules fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl) y (δ * √(Fintype.card σ))) :
-    Le zMod_2 (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (restrictImpl 1 q' y)
+    (h₀ : Le zMod_2 (FamImpl.pi fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl) y (δ * √(Fintype.card σ))) :
+    Le zMod_2 (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (restrictImpl 1 q' y)
       ((δ + oneInProof sc 1) * √(Fintype.card σ)) := by
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := le_trans (one_le_pow₀ (by norm_num : (1 : ℝ) ≤ 10)) hT.1
   have hT0Impl : (0 : ℝ) < sc.T := by linarith
@@ -64,7 +64,7 @@ private theorem zModGtRestrict_3 (hT : TendstoNhdsCondition sc) (hσ : (Fintype.
       le_trans (le_mul_of_one_le_right (hCastPosIdentity α).le (one_le_pow₀ coefficientNormInProof)) (inrInProof_38 α)
     exact le_trans (Real.log_le_log (hCastPosIdentity α) hLogLeIffLeExp) (le_trans (logInProof_167 α) hPowEqPowLePowRight_4)
   have h₁ := ValAddOfLtValCastOfLtTheory.zModGt_44 (sc := sc) q' J₀ y h₀ hPowEqBy_381 hAddBound_31 hqQ hLogLePow_13
-  have hn := ValAddOfLtValCastOfLtTheory.comapSubmodule_6 hT hσ hQ logInProof_167 J₀ J
+  have hn := ValAddOfLtValCastOfLtTheory.comap_shift_close_comap_snd hT hσ hQ logInProof_167 J₀ J
   have hMod := ValAddOfLtValCastOfLtTheory.famGtCard_3 hT hσ logInProof_167 J₀ (S := ∑ α, Real.log (Q₀ α)) le_rfl
   have hw := ValAddOfLtValCastOfLtTheory.rangeLeCard (Q₀ := Q₀) coefficientNormInProof hq realInProof_98
   have inlInProof_57 : (0 : ℝ) ≤ 2 * Fintype.card σ * (sc.T ^ 4)⁻¹ := by positivity

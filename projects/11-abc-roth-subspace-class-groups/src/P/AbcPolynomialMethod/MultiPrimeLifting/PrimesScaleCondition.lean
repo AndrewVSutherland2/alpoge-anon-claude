@@ -6,7 +6,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits ArithmeticPro
 
 def PrimesScaleCondition_2 : Prop := ∀ {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} (W : RootAckScaleLargeScaleData d n),
   ∀ P ∈ primesInProof_5 W.scale,
-  SubmoduleZModSmulOnePointData (W.matrixNeZero P) (zilberPinkHeightsIdentity W.scale W.subringMembershipScale_3) (subringMembership_3 W.scale W.subringMembershipScale_3)
+  SubmoduleZModSmulOnePointData (W.matrixNeZero P) (windowSecondMoment W.scale W.subringMembershipScale_3) (subringMembership_3 W.scale W.subringMembershipScale_3)
     (leCeilPrimes W.naturalInProof_14 W.scale) ∧
   PrimePowerModules.ValuationSubringMvPolynomial (W.hResIdentity P) (PrimePowerModules.zetaInProof (subringMembership W.scale) W.subringMembershipScale_3) ∧
   (∀ {σ : Type} [Fintype σ] [DecidableEq σ] (E : σ → MixedSampleSpace → ZMod ((P : ℕ) ^ n))
@@ -24,12 +24,12 @@ theorem hPMemIcc : PrimesScaleCondition_2 := by
   have hhi : ((P : ℕ) : ℝ) ≤ 2 * W.scale ^ 10 := (Nat.le_floor_iff h₀).1 hP'.2
   obtain ⟨𝒥, measurableSetInProof_35, -⟩ := W.logInProof_11.matrixNeZero
   have topInProof_65 := (measurableSetInProof_35 P hlo hhi).2
-  have hComapSubmoduleIdentity_2 := W.comapSubmodule_3 P hlo hhi
-  refine ⟨?_, hComapSubmoduleIdentity_2.exact, fun E a hE => ?_, fun E a β hE => ?_⟩
+  have argumentInProof_281 := W.side_at_prime P hlo hhi
+  refine ⟨?_, argumentInProof_281.exact, fun E a hE => ?_, fun E a β hE => ?_⟩
   · rw [topInProof_65]
     exact sumMembership_5 _ _ (valueNonneg_19 W.logInProof_11.largeImpl) fun x hx =>
       ⟨(W.logInProof_11.mem x hx).1, (W.logInProof_11.mem x hx).2.trans logBound_17⟩
-  · refine (hComapSubmoduleIdentity_2.isOpenMemTarget E a hE).trans_eq ?_
+  · refine (argumentInProof_281.isOpenMemTarget E a hE).trans_eq ?_
     rw [RootAckScaleLargeScaleData.subringMembershipScale]
     push_cast
     ring

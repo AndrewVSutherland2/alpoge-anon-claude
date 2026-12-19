@@ -9,9 +9,9 @@ open scoped Nat
 private lemma subLeFactorization {n p : ℕ} (hp : p.Prime) (hpn : p ≤ n) :
     (n : ℝ) / p - 1 ≤ ((n !).factorization p : ℝ) := by
   have hn : 1 ≤ n := hp.one_le.trans hpn
-  have differentiableOnEqExp : Nat.log p n < n + 1 := Nat.lt_succ_of_le (Nat.log_le_self p n)
+  have argumentInProof_397 : Nat.log p n < n + 1 := Nat.lt_succ_of_le (Nat.log_le_self p n)
   have hfl : (n / p : ℕ) ≤ (n !).factorization p := by
-    rw [Nat.factorization_factorial hp differentiableOnEqExp]
+    rw [Nat.factorization_factorial hp argumentInProof_397]
     have hmem : 1 ∈ Finset.Ico 1 (n + 1) := Finset.mem_Ico.mpr ⟨le_rfl, by omega⟩
     simpa using Finset.single_le_sum (f := fun i => n / p ^ i) (fun _ _ => Nat.zero_le _) hmem
   have hRangeFilterMembership : ((n / p : ℕ) : ℝ) = ⌊(n : ℝ) / p⌋₊ := by rw [Nat.floor_div_eq_div]
@@ -29,14 +29,14 @@ private lemma primesBelowLeLog (n : ℕ) :
     rw [Finsupp.prod, Nat.support_factorization]
     push_cast
     rfl
-  have differentiableOnEqExp : Real.log ((n ! : ℕ) : ℝ) =
+  have argumentInProof_397 : Real.log ((n ! : ℕ) : ℝ) =
       ∑ p ∈ (n !).primeFactors, ((n !).factorization p : ℝ) * Real.log p := by
     rw [hprodImpl, Real.log_prod]
     · exact Finset.sum_congr rfl fun p _ => Real.log_pow _ _
     · intro p hp
       have : (p : ℝ) ≠ 0 := by exact_mod_cast (Nat.prime_of_mem_primeFactors hp).ne_zero
       exact pow_ne_zero _ this
-  rw [differentiableOnEqExp]
+  rw [argumentInProof_397]
   refine Finset.sum_le_sum_of_subset_of_nonneg ?_ ?_
   · intro p hp
     rw [Nat.mem_primesBelow] at hp

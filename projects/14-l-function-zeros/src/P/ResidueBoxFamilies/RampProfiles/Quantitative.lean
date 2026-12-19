@@ -13,9 +13,9 @@ theorem coefficientNormLamNon : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondi
   ZeroFreeHalfPlane.coefficientNormInProof_9 (ZeroFreeHalfPlane.lamNon
     (ZeroFreeHalfPlane.hCdefLeRfl (ZeroFreeHalfPlane.lamInProof_24 ZeroFreeHalfPlane.notNonemptyIffEqEmptySumEmpty)))
 
-theorem quantitativeInProof_19 (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] : ZeroFreeHalfPlane.Field.QuantitativeImpl.NeZeroMeasurableConditionCondition L :=
-  ZeroFreeHalfPlane.Field.QuantitativeImpl.coefficientNormInProof_9 (ZeroFreeHalfPlane.Field.QuantitativeImpl.lamNon L
-    (ZeroFreeHalfPlane.Field.QuantitativeImpl.hCdefLeRfl
-      (ZeroFreeHalfPlane.Field.QuantitativeImpl.lamInProof_24 (ZeroFreeHalfPlane.Field.QuantitativeImpl.notNonemptyIffEqEmptySumEmpty L))))
+theorem quantitativeInProof_19 (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L :=
+  ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.coefficientNormInProof_9 (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.lamNon L
+    (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.hCdefLeRfl
+      (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.lamInProof_24 (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.notNonemptyIffEqEmptySumEmpty L))))
 
 end ArtinLSeries

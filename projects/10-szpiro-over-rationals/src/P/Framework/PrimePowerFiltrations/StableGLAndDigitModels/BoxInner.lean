@@ -25,15 +25,15 @@ theorem spanEqZero_3 (h : ∀ i ∈ s, u i = 0) : boxSum s u = 0 := by
 
 end ArithmeticProofFramework.ResidueGeometry
 
-namespace ArithmeticProofFramework.RadialMetricAction.SmulBoxMatrixInfixlData
+namespace ArithmeticProofFramework.RadialMetricAction.IsPairingAdditiveCone
 open ResidueGeometry
 variable {X : Type} [MetricSpace X] [RadialMetricAction X] [IsCompleteCAT0 X] {σ : Type} {s : Finset σ} {u v : σ → X} {𝒦 : Set X}
-  (h : SmulBoxMatrixInfixlData 𝒦)
+  (h : IsPairingAdditiveCone 𝒦)
 include h
 
 theorem coneGen : SmulBoxSpanDisjointUnionRightData 𝒦 := ⟨h.zero, h.smul, h.box⟩
 theorem spanMembership (hu : ∀ i ∈ s, u i ∈ 𝒦) : boxSum s u ∈ 𝒦 := h.coneGen.spanInProof hu
-theorem elimCone {setInProof_5 : Set X} (h' : SmulBoxSpanDisjointUnionRightData setInProof_5) (sub : setInProof_5 ⊆ 𝒦) : SmulBoxMatrixInfixlData setInProof_5 :=
+theorem elimCone {setInProof_5 : Set X} (h' : SmulBoxSpanDisjointUnionRightData setInProof_5) (sub : setInProof_5 ⊆ 𝒦) : IsPairingAdditiveCone setInProof_5 :=
   ⟨h'.zero, h'.smul, h'.box, fun x hx y hy z hz => h.add x (sub hx) y (sub hy) z (sub hz)⟩
 set_option linter.unusedSectionVars false in
 theorem ext {x y : X} (hx : x ∈ 𝒦) (hy : y ∈ 𝒦) (e : ∀ z ∈ 𝒦, conePairing z x = conePairing z y) : x = y := by
@@ -92,4 +92,4 @@ theorem spanIdentity_6 [Fintype σ] [DecidableEq σ] {a b : σ} (hab : a ≠ b) 
     ← spanIdentity_4 h (Finset.notMem_erase b _) fun i _ => hu i, Finset.insert_erase hb,
     ← spanIdentity_4 h (Finset.notMem_erase a _) fun i _ => hu i, Finset.insert_erase (Finset.mem_univ a)]
 
-end ArithmeticProofFramework.RadialMetricAction.SmulBoxMatrixInfixlData
+end ArithmeticProofFramework.RadialMetricAction.IsPairingAdditiveCone

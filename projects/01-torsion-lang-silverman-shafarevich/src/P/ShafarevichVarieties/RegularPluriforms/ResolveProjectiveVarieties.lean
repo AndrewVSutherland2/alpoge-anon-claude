@@ -1,5 +1,5 @@
 import P.ShafarevichVarieties.RegularPluriforms.TangentTangentSmoothHypersurfaces
-import P.ShafarevichVarieties.HormanderL2Estimates.ProjectiveVarieties
+import P.ShafarevichVarieties.HormanderL2Estimates.HyperbolicityAndL2Inputs2
 import P.ShafarevichVarieties.FlatIntegralModels.SzpiroCount
 import P.ShafarevichVarieties.HermiteMinkowskiFiniteness.MonodromyGenerationSmooth
 import P.TranscendenceValuations.SeparableDerivations.AddSubgroup
@@ -14,15 +14,15 @@ theorem resolveProjectiveVarieties : RingsProductRootAdaptData :=
   have u := uniformBoundsTop
   have q := valuationSubringMatrixCondition
   have y := resolveProjectiveVarieties_2
-  have z := qualitativeNaturalAbc_13
+  have z := hyperbolicityAndL2Inputs
   have l := projectiveVarietiesSmooth
   have w := W.bGtDegBound
   have e := E.smoothHypersurfacesHeightTransfer.searchInProof
   have globalInProof_21 := y.resolve z
   have globalInProof_18 := y.projectiveVarieties_6 z o.smoothHypersurfaces
-  have globalInProof_20 := y.qualitativeNaturalAbc_7 z (q.null o) (y.qualitativeNaturalAbc_5 z)
-  have globalInProof_17 := y.hMap_152 (q.hMap_50 o) (q.hMap_92 o) (y.qualitativeNaturalAbc_5 z)
-    (y.qualitativeNaturalAbc_2 z (y.arithmeticInProof_45 z (y.qualitativeNaturalAbc_3 z) (y.qualitativeNaturalAbc_6 z))) (y.qualitativeNaturalAbc_4 z)
+  have globalInProof_20 := y.sub_mean_value_le_integral z (q.null o) (y.le_leviForm_of_isLocalMax_sub z)
+  have globalInProof_17 := y.hMap_152 (q.hMap_50 o) (q.hMap_92 o) (y.le_leviForm_of_isLocalMax_sub z)
+    (y.exists_polynomial_of_weight_bound z (y.arithmeticInProof_45 z (y.weighted_L2_dbar_estimate z) (y.exists_subseq_tendsto_holomorphic z))) (y.exists_cover_parametrizing_points z)
   have hGlobal_4 := q.qMemAlgebraMap o
   have hProjectiveVarietiesIdentity := q.projectiveVarieties_4 o u
   have hProjectiveVarietiesIdentity_2 := q.projectiveVarieties_5 o u hProjectiveVarietiesIdentity

@@ -15,7 +15,7 @@ variable {D : Dt} {J : MatrixMvPolynomialCondition D.n ℝ} {E : dualNumber} {ι
   {z : FlipCondition m ℝ} {n : valuationSubringArithmeticAction → ℤ} {K : SchemeBranchSmoothCurveIntegralData E} {γ : Matrix (Fin m) ι ℂ} {α δ : ℂ} {X : valuationSubringArithmeticAction → PrimrecConstCondition ι} {c : FlipCondition m ℂ}
 
 open NormedSpace in
-theorem expIdentity_192 {k : ℕ} {L : LieLattice k} {J y : MatrixMvPolynomialCondition k ℝ} {t : FlipCondition k ℝ} (hJImpl : J ∈ pts L) (hy : y ∈ hermitianDomain L J) (b : MvPolynomialIsHomogeneousCondition L t) (s : t * t = 1)
+theorem expIdentity_192 {k : ℕ} {L : LieLattice k} {J y : MatrixMvPolynomialCondition k ℝ} {t : FlipCondition k ℝ} (hJImpl : J ∈ periodPoints L) (hy : y ∈ hermitianDomain L J) (b : MvPolynomialIsHomogeneousCondition L t) (s : t * t = 1)
     (u : t *ᵥ J = J) (v : t *ᵥ y = y) : ∃ Y, t *ᵥ Y = Y ∧ y = exp (ad L ℝ Y) *ᵥ J := by
   obtain ⟨Y, p, -, rfl⟩ := (lieInProof_3 _ L J hJImpl).2.2.2.2.2.1 y hy
   replace p : PureShimura.L.PpImpl L J Y := by
@@ -43,7 +43,7 @@ theorem mulEqAdd_49 (R : subringInProof_27 D J E h ν 𝔪 ρ) {U t} (A : AdImpl
 theorem mulIdentity_978 {U t x} (A : AdImpl ρ (fderivEqAdd U) t) (e : matrixInProof_8 t *ᵥ x = x) (σ : valuationSubringArithmeticAction) : ρ (σ ∘ x) * inlGtInr U = inlGtInr U * ρ (σ ∘ x) :=
   mulIff_17.1 (by rw [← A, ← matrixIdentity_169, e])
 open NormedSpace in
-theorem submoduleCanonicalHeights : SubringSubsemiringDepCondition := fun D J E ι _ _ h ν 𝔪 ρ m β ϱ ψ a z n M submoduleInProof_681 U t e N N' lv A iso fromRowsEqMul r cp mapDomainEqDegree tr => by
+theorem submoduleCanonicalHeights : SubringSubsemiringDepCondition := fun D J E ι _ _ h ν 𝔪 ρ m β ϱ ψ a z n M submoduleInProof_681 U t e N N' lv A iso fromRowsEqMul r cp argumentInProof_483 tr => by
   obtain ⟨K, γ, α, δ, k⟩ := subfieldInProof_5 M
   have R := M.algebraMapEqSingle.1
   have q := matrixGt_27 r
@@ -74,7 +74,7 @@ theorem submoduleCanonicalHeights : SubringSubsemiringDepCondition := fun D J E 
     have y := k.matrixInProof_4 (subIffIdeal ℂ ((1 + t) *ᵥ Pi.single l 1))
     exact congrArg _ (k.f.inj (w.mul y) (y.mul w) (by
       rw [← matrixIdentity_420, ← ofRealIdentity_7, v _ (by rw [mulVec_mulVec, mul_add, s, mul_one, add_comm]), ofRealIdentity_7]) (.refl ℂ) :)
-  have hJImpl : J ∈ pts D.L := connectedComponentIn_subset _ _ R.mem.1
+  have hJImpl : J ∈ periodPoints D.L := connectedComponentIn_subset _ _ R.mem.1
   have ht : MvPolynomialIsHomogeneousCondition D.L (matrixInProof_6 t) := Top.U.SubalgebraMatrixCondition_2.ofRealIdentity_3 ℝ iso.2.2.1
   obtain ⟨Y, algebraMapTrace, rfl⟩ := expIdentity_192 hJImpl ((connectedComponentIn_eq R.mem.1).le hy) ht
     ((Top.U.mvPolynomialIdentity_15 t t).symm.trans (s ▸ Top.U.mvPolynomialEqOne)) fromRowsEqMul ty
@@ -111,7 +111,7 @@ theorem submoduleCanonicalHeights : SubringSubsemiringDepCondition := fun D J E 
       simp only [ringHomEqSupport, inlGtInr, ← diagonal_smul, diagonal_mul_diagonal, diagonal_neg]
       congr; funext l
       split_ifs with d
-      · rcases mapDomainEqDegree σ l d with b | b <;> simp [b] <;> linear_combination I_mul_I
+      · rcases argumentInProof_483 σ l d with b | b <;> simp [b] <;> linear_combination I_mul_I
       · simp), mul_neg, neg_mul, ← g2, mul_assoc, decayLog, mul_one]
   · rw [j, ← mul_assoc, ← mul_assoc, subgroupInProof_2, mul_assoc, mul_assoc, ← mulVec_mulVec, dotProduct_mulVec, vecMul_transpose, ← mul_assoc,
       ← mulVec_mulVec]
@@ -122,7 +122,7 @@ theorem submoduleCanonicalHeights : SubringSubsemiringDepCondition := fun D J E 
       show (matrixInProof_6 e).map ofReal = _ from matrixIdentity_55 e, q, ← mulVec_mulVec, inlGtInr, mulVec_diagonal] at d
     have := k.sg σ l
     generalize σ (δ * h l) = x at this ⊢
-    rcases mapDomainEqDegree σ l (by_contra fun o => d (by simp [o])) with b | b
+    rcases argumentInProof_483 σ l (by_contra fun o => d (by simp [o])) with b | b
     · rw [b, Even.neg_one_zpow ⟨_, rfl⟩] at this
       simpa [b] using this
     · rw [b, Odd.neg_one_zpow ⟨n σ, by ring⟩] at this

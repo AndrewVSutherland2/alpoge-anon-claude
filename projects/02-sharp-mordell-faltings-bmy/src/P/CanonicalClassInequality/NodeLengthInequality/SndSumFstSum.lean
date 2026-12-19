@@ -88,16 +88,16 @@ theorem mEqTop_3 {M : Submodule K (submoduleAddSubmonoid K r)} (E : Set (Fin r �
   rw [hvc]
   exact M.add_mem (M.smul_mem _ hw) (hbase _)
 
-theorem submoduleEqTop_2 {L : Type} [Field L] [Algebra L Ω] {t : Ω} {x : K} (k : SchemeBranchSmoothCurveIntegralData) (existsCastSubmatrix : CharZeroIsHomogeneousCondition_2) (hL : ElimInrCondition L t)
+theorem submoduleEqTop_2 {L : Type} [Field L] [Algebra L Ω] {t : Ω} {x : K} (k : SchemeBranchSmoothCurveIntegralData) (argumentInProof_466 : CharZeroIsHomogeneousCondition_2) (hL : ElimInrCondition L t)
     (hx : ElimInrCondition Ω x) {A A' : Derivation ℤ K K} {κ : Fin r → Ω} {ν : FieldPointAbsoluteValueStrictData L t → (Fin r → Ω) → ℝ≥0}
     {P : Finset (Fin r → Ω)} {G : Finset (submoduleAddSubmonoid K r)} {D IsOpenIsConnectedCondition MatrixPderivGtNotAndCases : IsPrimeTrdegCondition K} (hS : submoduleInProof_7 A A' κ ν P G D IsOpenIsConnectedCondition MatrixPderivGtNotAndCases) :
     Submodule.span K (G : Set (submoduleAddSubmonoid K r)) = ⊤ := by
   have := hx.closed
   obtain ⟨b⟩ := k.algebraMapIff_4 hL
   obtain ⟨u, θ, y, hu, hθ, hy, -, p, -, -, w, hG⟩ := hS.shape b ⊤ fun _ _ => ValuationSubring.mem_top _
-  have hu0 := ((existsCastSubmatrix K ⊤).2.1 D u hu).1
-  have hValuePos_26 := ((existsCastSubmatrix K ⊤).2.1 IsOpenIsConnectedCondition θ hθ).1
-  have hy0 := ((existsCastSubmatrix K ⊤).2.1 (-MatrixPderivGtNotAndCases) y hy).1
+  have hu0 := ((argumentInProof_466 K ⊤).2.1 D u hu).1
+  have hValuePos_26 := ((argumentInProof_466 K ⊤).2.1 IsOpenIsConnectedCondition θ hθ).1
+  have hy0 := ((argumentInProof_466 K ⊤).2.1 (-MatrixPderivGtNotAndCases) y hy).1
   set M := Submodule.span K (G : Set (submoduleAddSubmonoid K r))
   have key : ∀ s, s ∈ Submodule.span (⊤ : ValuationSubring K) (G : Set (submoduleAddSubmonoid K r)) → s ∈ M := by
     intro s hs
@@ -130,5 +130,5 @@ theorem submoduleEqTop_2 {L : Type} [Field L] [Algebra L Ω] {t : Ω} {x : K} (k
 end SubmoduleConditionSubmoduleCondition_2
 
 theorem sndSum : ArithmeticCondition_325 := by
-  intro k sndSum_2 existsCastSubmatrix L Ω K _ _ _ _ _ t x hL hx A A' _hA r κ ν P G D IsOpenIsConnectedCondition MatrixPderivGtNotAndCases hS
-  exact ⟨SubmoduleConditionSubmoduleCondition_2.submoduleEqTop_2 k existsCastSubmatrix hL hx hS, fun ε hε => SubmoduleConditionSubmoduleCondition_2.sumEqUniv ε hε⟩
+  intro k sndSum_2 argumentInProof_466 L Ω K _ _ _ _ _ t x hL hx A A' _hA r κ ν P G D IsOpenIsConnectedCondition MatrixPderivGtNotAndCases hS
+  exact ⟨SubmoduleConditionSubmoduleCondition_2.submoduleEqTop_2 k argumentInProof_466 hL hx hS, fun ε hε => SubmoduleConditionSubmoduleCondition_2.sumEqUniv ε hε⟩

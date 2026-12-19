@@ -3,7 +3,7 @@ import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.ArtinReciprocity.NumberFieldIsGaloisCondition
 import P.ClassFieldTheory.ArtinReciprocity.IsArithFrobAtValuationBound
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -47,13 +47,13 @@ private theorem inertiaEqBot_3 {K E L : Type} [Field K] [NumberField K] [Field E
 private theorem notUnderIdeal {K E L : Type} [Field K] [NumberField K] [Field E]
     [NumberField E] [Field L] [NumberField L] [Algebra K E] [Algebra E L] [Algebra K L]
     [IsScalarTower K E L] [IsGalois K L] [IsGalois E L] {p : Ideal (𝓞 K)}
-    (isDedekindDomainHeightOneSpectrum_8 : ¬ IdealIsMaximalCondition K L p) (Y : Ideal (𝓞 E)) (hY : Y.under (𝓞 K) = p) :
+    (argumentInProof_385 : ¬ IdealIsMaximalCondition K L p) (Y : Ideal (𝓞 E)) (hY : Y.under (𝓞 K) = p) :
     ¬ IdealIsMaximalCondition E L Y := by
   rintro ⟨Q, hQ, hMulIdentity_19, hNeInProof⟩
   have hQp : Q.under (𝓞 K) = p := by
     rw [← Ideal.under_under (B := 𝓞 E), hMulIdentity_19, hY]
   have := hQ
-  exact hNeInProof (inertiaEqBot_3 Q (inertiaEqBot isDedekindDomainHeightOneSpectrum_8 Q hQp))
+  exact hNeInProof (inertiaEqBot_3 Q (inertiaEqBot argumentInProof_385 Q hQp))
 
 
 private theorem cardIdentity_146 {K E L : Type} [Field K] [NumberField K] [Field E]
@@ -95,22 +95,22 @@ private theorem cardIdentity_146 {K E L : Type} [Field K] [NumberField K] [Field
 
 theorem idealEqIntermediateField {K L' : Type} [Field K] [NumberField K] [Field L'] [NumberField L']
     [Algebra K L'] [IsGalois K L'] (hab : ∀ a b : Gal(L'/K), a * b = b * a)
-    (H : Subgroup Gal(L'/K)) {p : Ideal (𝓞 K)} (hp : p.IsMaximal) (isDedekindDomainHeightOneSpectrum_8 : ¬ IdealIsMaximalCondition K L' p)
+    (H : Subgroup Gal(L'/K)) {p : Ideal (𝓞 K)} (hp : p.IsMaximal) (argumentInProof_385 : ¬ IdealIsMaximalCondition K L' p)
     (hF : valuationBound_3 K L' p ∈ H) (P' : Ideal (𝓞 L')) [P'.IsMaximal] (hP' : P'.under (𝓞 K) = p) :
     Ideal.relNorm (𝓞 K) (P'.under (𝓞 (IntermediateField.fixedField H))) = p ∧
       ¬ IdealIsMaximalCondition (IntermediateField.fixedField H) L' (P'.under (𝓞 (IntermediateField.fixedField H))) ∧
       (valuationBound_3 (IntermediateField.fixedField H) L'
         (P'.under (𝓞 (IntermediateField.fixedField H)))).restrictScalars K = valuationBound_3 K L' p := by
-  have hσ : IsArithFrobAt (𝓞 K) (valuationBound_3 K L' p) P' := isArithFrobAtValuationBound hab hp isDedekindDomainHeightOneSpectrum_8 P' hP'
+  have hσ : IsArithFrobAt (𝓞 K) (valuationBound_3 K L' p) P' := isArithFrobAtValuationBound hab hp argumentInProof_385 P' hP'
   have hfix : ∀ x : IntermediateField.fixedField H,
       valuationBound_3 K L' p (algebraMap (IntermediateField.fixedField H) L' x) =
         algebraMap (IntermediateField.fixedField H) L' x :=
     fun x => (IntermediateField.mem_fixedField_iff H _).mp x.2 _ hF
   have hcard := cardIdentity_146 (E := IntermediateField.fixedField H) (valuationBound_3 K L' p) hfix P' hσ
-  have hinImpl : P'.inertia Gal(L'/K) = ⊥ := inertiaEqBot isDedekindDomainHeightOneSpectrum_8 P' hP'
+  have hinImpl : P'.inertia Gal(L'/K) = ⊥ := inertiaEqBot argumentInProof_385 P' hP'
   have hUnderIdentity : (P'.under (𝓞 (IntermediateField.fixedField H))).under (𝓞 K) = p := by
     rw [Ideal.under_under, hP']
-  refine ⟨?_, notUnderIdeal isDedekindDomainHeightOneSpectrum_8 _ hUnderIdentity, ?_⟩
+  refine ⟨?_, notUnderIdeal argumentInProof_385 _ hUnderIdentity, ?_⟩
   · have : (P'.under (𝓞 (IntermediateField.fixedField H))).LiesOver p := ⟨hUnderIdentity.symm⟩
     obtain ⟨s, hs⟩ := Ideal.exists_relNorm_eq_pow_of_isPrime
       (P'.under (𝓞 (IntermediateField.fixedField H))) p
@@ -137,4 +137,4 @@ end
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

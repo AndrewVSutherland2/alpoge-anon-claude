@@ -23,9 +23,9 @@ theorem OnePointTopPlaceData.existsSub_4 (hM : M.mass = 1) {L : OnePoint K → O
   have small : ∀ n, DiracSFiniteTheory.subalgebraGt p i₀ 0 - DiracSFiniteTheory.subalgebraGt p i₀ n ≤ (⟨ε, hε.le⟩ : ℝ≥0) := fun n => by
     have : DiracSFiniteTheory.subalgebraGt p i₀ 0 < ε := by simpa [DiracSFiniteTheory.subalgebraGt] using hi
     exact (sub_le_self _ (DiracSFiniteTheory.subalgebraGtPos i₀ n).le).trans this.le
-  obtain ⟨M', φ, hφ, L', setoidGt, aevalIdentityEqZero_2, isOpenMemTarget, comapBoundZeroLeOneLe⟩ := DiracSFiniteTheory.valuedLeMultiplicative (𝒰 := hyperfilter ℕ)
+  obtain ⟨M', φ, hφ, L', setoidGt, aevalIdentityEqZero_2, argumentInProof_479, comapBoundZeroLeOneLe⟩ := DiracSFiniteTheory.valuedLeMultiplicative (𝒰 := hyperfilter ℕ)
     (fun n => (DiracSFiniteTheory.subalgebraGt_3 hM hL i₀ n).some) small (fun n => ⟨_, mul_pos two_pos (DiracSFiniteTheory.subalgebraGtPos i₀ n),
       Nat.hyperfilter_le_atTop <| (eventually_ge_atTop n).mono fun _ =>
         DiracSFiniteTheory.measureInProof_13 (fun j => (DiracSFiniteTheory.subalgebraGtPos i₀ j).le) (DiracSFiniteTheory.subalgebraGtBound i₀)⟩) hM
-  exact ⟨M', φ, hφ, L', setoidGt, aevalIdentityEqZero_2, fun s => isOpenMemTarget _, comapBoundZeroLeOneLe⟩
+  exact ⟨M', φ, hφ, L', setoidGt, aevalIdentityEqZero_2, fun s => argumentInProof_479 _, comapBoundZeroLeOneLe⟩
 end ArithmeticProofFramework.ResidueGeometry

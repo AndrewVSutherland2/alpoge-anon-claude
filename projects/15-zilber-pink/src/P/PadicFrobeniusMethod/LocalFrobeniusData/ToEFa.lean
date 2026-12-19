@@ -6,12 +6,12 @@ open Matrix PadicFrobenius PadicFrobenius.K PadicFrobenius.A PadicFrobenius.Frob
 open Lie (IsUnitCondition)
 open Ideal (mem_span_singleton)
 
-def S2Impl : Prop := SubgroupTopCondition_2 fun {_ _ p _} e _ => ∀ N, ∃ s : Finset (submoduleSystemCoprime e), ↑s ⊆ PeriodPairMatrixPrimData p e.H e.μ e.toRingHomSubtype N ∧ MatrixLiftCondition_4 e (4 * N + 1) fun {L _ U _} I =>
+def S2Impl : Prop := SubgroupTopCondition_2 fun {_ _ p _} e _ => ∀ N, ∃ s : Finset (WMatrix e), ↑s ⊆ PeriodPairMatrixPrimData p e.H e.μ e.toRingHomSubtype N ∧ MatrixLiftCondition_4 e (4 * N + 1) fun {L _ U _} I =>
   ∀ a' ∈ e.𝒜 L, ∀ κ (z : U.S →+* e.W) x' Γ, SubmonoidExistsSingleCondition N a' κ (z.comp I.x) x' Γ → ∃ n ∈ s, ∃ g, IsUnit g ∧ Γ = g * n * I.e.map z
-theorem valuationBound_18 (w : SubringCountableCondition) (idealMvPolynomial : SubalgebraEvalGtCondition) (matrixInProof_23 : MatrixLiftCondition_2) (fb : MvPolynomialSubringCondition_2) (cn : IsUnitSubringCondition) (existsCastSubmatrix : ValuationSubringIsHomogeneous) (lt : SubmoduleCondition_11) (rtImpl : LogHeightCondition) : S2Impl := submoduleAbsLeGt (toE idealMvPolynomial) <| submoduleAbsLeGt matrixInProof_23 <|
-    submoduleAbsLeGt (toE (toP fb)) <| submoduleAbsLeGt (toE (toP cn)) <| submoduleAbsLeGt (toE existsCastSubmatrix) <| submoduleAbsLeGt (toE lt) <| submoduleAbsLeGt rtImpl <|
-    langSilvermanConjectureCanonical fun D C p _ e _ h3 _ ⟨E₀, rtImpl⟩ _ lt _ existsCastSubmatrix _ cn _ fb _ matrixInProof_23 _ idealMvPolynomial N => by
-  obtain ⟨s, s1, s2⟩ := (existsCastSubmatrix N).2
+theorem valuationBound_18 (w : SubringCountableCondition) (idealMvPolynomial : SubalgebraEvalGtCondition) (matrixInProof_23 : MatrixLiftCondition_2) (fb : MvPolynomialSubringCondition_2) (cn : IsUnitSubringCondition) (argumentInProof_466 : ValuationSubringIsHomogeneous) (lt : SubmoduleCondition_11) (rtImpl : LogHeightCondition) : S2Impl := submoduleAbsLeGt (toE idealMvPolynomial) <| submoduleAbsLeGt matrixInProof_23 <|
+    submoduleAbsLeGt (toE (toP fb)) <| submoduleAbsLeGt (toE (toP cn)) <| submoduleAbsLeGt (toE argumentInProof_466) <| submoduleAbsLeGt (toE lt) <| submoduleAbsLeGt rtImpl <|
+    largePrimes_of_forall_gt_three fun D C p _ e _ h3 _ ⟨E₀, rtImpl⟩ _ lt _ argumentInProof_466 _ cn _ fb _ matrixInProof_23 _ idealMvPolynomial N => by
+  obtain ⟨s, s1, s2⟩ := (argumentInProof_466 N).2
   refine ⟨s, s1, fun M c a m U φ I l _ a' m' κ z x' Γ ⟨α, y, o, t⟩ => ?_⟩
   obtain ⟨-, finrankEqSubmodule, -, hCardIdentity_7, -⟩ := w.2 p e.toLoc
   have ok := ((matrixInProof_23 _ a m).2 _ l).1
@@ -64,7 +64,7 @@ theorem valuationBound_18 (w : SubringCountableCondition) (idealMvPolynomial : S
 
 theorem sumIdentity_13 (w : SubringCountableCondition) (epImpl : EtaleIsNoetherianRingCondition) (cl : ValuationSubringCondition_2) (toAffinePoint : PrimeMatrixCondition) (mvPolynomialSubring : IsHausdorffCondition) (un : IsIntegralComapCondition) (nb : mulIdentityEqMatrix) (rtImpl : LogHeightCondition) (psImpl : InjectiveCondition) (isHomogeneousIdentity : SubgroupEquivMatrixCondition) (sp : PolynomialNatDegreeCondition) (coeffIffRange : IsOfFinAddOrderLinearIndependent)
     (pr : IsMaximalCondition) (q1Impl : matrixInProof_59) (q2Impl : S2Impl) : NormedAddCommGroupNormedSpace_12 := submoduleAbsLeGt nb <| submoduleAbsLeGt rtImpl <| submoduleAbsLeGt psImpl <| submoduleAbsLeGt isHomogeneousIdentity <| submoduleAbsLeGt sp <| submoduleAbsLeGt coeffIffRange <| submoduleAbsLeGt pr <| submoduleAbsLeGt q1Impl <| submoduleAbsLeGt q2Impl <|
-    langSilvermanConjectureCanonical fun D _ p _ e _ h3 _ q2Impl _ q1Impl _ pr _ coeffIffRange _ sp _ isHomogeneousIdentity _ psImpl _ ⟨E₀, rtImpl⟩ _ nb N M c a m U φ I l instIsUltrametricDistMatrix a' m' κ hAlgebraMapIdentity_17 O _ χ z x' Γ o h => by
+    largePrimes_of_forall_gt_three fun D _ p _ e _ h3 _ q2Impl _ q1Impl _ pr _ coeffIffRange _ sp _ isHomogeneousIdentity _ psImpl _ ⟨E₀, rtImpl⟩ _ nb N M c a m U φ I l instIsUltrametricDistMatrix a' m' κ hAlgebraMapIdentity_17 O _ χ z x' Γ o h => by
   have valuationSubringInProof_3 := valuationSubringInProof_3 w e.toLoc
   obtain ⟨s, s1, s2⟩ := q2Impl N
   haveI := o.2.1.isPrime
@@ -91,9 +91,9 @@ theorem sumIdentity_13 (w : SubringCountableCondition) (epImpl : EtaleIsNoetheri
       v.comp π = i.comp z ∧ ∀ k, (F k).eval₂ v (Sum.elim (i.comp x') fun r => Γ.map i r.1 r.2) ∣ (p : T) ^ d ∧ ∀ t ∈ V.mvPowerSeries_2, ∀ ξ u, IsUnit u →
         SubmonoidExistsSingleCondition N a' κ (t.comp (π.comp I.x)) ξ (u * n.1 * I.e.map (t.comp π)) →
           (p : e.W) ^ k ∣ (F k).eval₂ t (Sum.elim ξ fun r => (u * n.1 * I.e.map (t.comp π)) r.1 r.2) := fun n => by
-    obtain ⟨submoduleInProof_8, mk', hm, elimMono, fa⟩ := id (sh n)
+    obtain ⟨argumentInProof_510, mk', hm, elimMono, fa⟩ := id (sh n)
     obtain ⟨i₁, f₁, c₁, -⟩ := e.matrixInProof_50.fn _ a' m'
-    obtain ⟨i₂, f₂, c₂, -⟩ := e.matrixInProof_50.fn _ _ submoduleInProof_8
+    obtain ⟨i₂, f₂, c₂, -⟩ := e.matrixInProof_50.fn _ _ argumentInProof_510
     by_cases auxTerm : ∀ r r', (v n).comp (y n) (f₂ r) * i.comp x' (f₁ r') = (v n).comp (y n) (f₂ r') * i.comp x' (f₁ r)
     swap
     · obtain ⟨r, auxTerm⟩ := not_forall.1 auxTerm
@@ -102,15 +102,15 @@ theorem sumIdentity_13 (w : SubringCountableCondition) (epImpl : EtaleIsNoetheri
       refine ⟨V n, π n, v n, d, fun _ => C (y n (f₂ r)) * X (.inl (f₁ r')) - C (y n (f₂ r')) * X (.inl (f₁ r)), hm, hvImpl n, fun k =>
         ⟨by simpa using hd, fun t t0 ξ u u0 q => ?_⟩⟩
       obtain ⟨_, -, q⟩ := P0 _ _ _ _ _ _ _ (sh n) t t0 ξ u u0 q
-      have := (sp M c a' m' _ _ valuationSubringInProof_3.2.1 _ (mulMemExistsSingle mk' (existsSingleMembership h3 hAlgebraMapIdentity_17))).1 _ submoduleInProof_8 _ _ _ _ _ _ _ q c₁ c₂ r' r
+      have := (sp M c a' m' _ _ valuationSubringInProof_3.2.1 _ (mulMemExistsSingle mk' (existsSingleMembership h3 hAlgebraMapIdentity_17))).1 _ argumentInProof_510 _ _ _ _ _ _ _ q c₁ c₂ r' r
       simp only [eval₂_sub, eval₂_mul, eval₂_C, eval₂_X, Sum.elim_inl, mul_comm (t _)]
       exact sub_eq_zero.2 this ▸ dvd_zero _
-    have fkImpl := isHomogeneousIdentity M c a m _ submoduleInProof_8 N _ _ _ _ _ fa
+    have fkImpl := isHomogeneousIdentity M c a m _ argumentInProof_510 N _ _ _ _ _ fa
     have jjImpl : i.comp (z.comp U.j) = (v n).comp (V n).j := by rw [← hm.jjImpl, hvImpl n]; rfl
     haveI := algebraMapInProof_10.2.1
-    obtain ⟨γ, hγ, c', matrixInProof_8, η, η', G, G', ζ, oneMemPow, powBoundInProof, oneBound, mulBoundInProof_4, powBoundInProof_18⟩ := e.matrixInProof_50.idealEqP M c _ submoduleInProof_8 a' m' i₂ f₂ i₁ f₁ c₂ c₁ T _ _ _ _ algebraMapInProof_10.1.2 inferInstance
-      (fun c' matrixInProof_8 x _ _ r _ k => ((nb M c c' matrixInProof_8).1 r k).1 x) ((colIdentityMemValuationSubring _ _ _).1 (pr M c a m _ submoduleInProof_8 N _ T _ _ _ _ algebraMapInProof_10.1 algebraMapInProof_10.2.1
-        (((psImpl _ N a m _ submoduleInProof_8 _ _ _ _ _ _).2 fkImpl.1).1 T (v n)))) ((colIdentityMemValuationSubring _ _ _).1 (jjImpl ▸ pr M c a m a' m' N κ T _ _ _ _ algebraMapInProof_10.1 algebraMapInProof_10.2.1 hT)) auxTerm
+    obtain ⟨γ, hγ, c', matrixInProof_8, η, η', G, G', ζ, oneMemPow, powBoundInProof, oneBound, mulBoundInProof_4, powBoundInProof_18⟩ := e.matrixInProof_50.idealEqP M c _ argumentInProof_510 a' m' i₂ f₂ i₁ f₁ c₂ c₁ T _ _ _ _ algebraMapInProof_10.1.2 inferInstance
+      (fun c' matrixInProof_8 x _ _ r _ k => ((nb M c c' matrixInProof_8).1 r k).1 x) ((colIdentityMemValuationSubring _ _ _).1 (pr M c a m _ argumentInProof_510 N _ T _ _ _ _ algebraMapInProof_10.1 algebraMapInProof_10.2.1
+        (((psImpl _ N a m _ argumentInProof_510 _ _ _ _ _ _).2 fkImpl.1).1 T (v n)))) ((colIdentityMemValuationSubring _ _ _).1 (jjImpl ▸ pr M c a m a' m' N κ T _ _ _ _ algebraMapInProof_10.1 algebraMapInProof_10.2.1 hT)) auxTerm
     obtain ⟨V', π', ζ', v', r1, r2, rfl, -, fa'⟩ := fkImpl.2.2.2.2.2.2 a' m' c' matrixInProof_8 γ hγ η G η' G' oneMemPow powBoundInProof T (v n) ζ algebraMapInProof_10.1.2 oneBound
     have prodEqMul := mulMemExistsSingle (kMemExistsSingle h3 (matrixMembership_2 hγ)) mk'
     have hSubmoduleEqSubmoduleMatrix : submoduleInProof_7 N a' _ I n V' (π'.comp (π n)) (ζ'.comp η') ((G' * G⁻¹).1.map ζ' * (g n).map π') := ⟨m', prodEqMul, hm.comp r1, (addMemIsUnitNonsingInvIff (aevalIdentity_7 (by
@@ -144,7 +144,7 @@ theorem sumIdentity_13 (w : SubringCountableCondition) (epImpl : EtaleIsNoetheri
       exact nd (dvd_zero _)
   choose V π v d F w1Impl w2Impl submoduleExpSym using W
   obtain ⟨V', τ, ρ, t1, t2, t3Impl⟩ := linearIndependentGtPow_2 valuationSubringInProof_3 toAffinePoint mvPolynomialSubring V π w1Impl .univ
-  obtain ⟨t, univPiFinset, ltOfLeOfNeSubAddCancel⟩ := t3Impl T _ v algebraMapInProof_10.1.2 w2Impl
+  obtain ⟨t, univPiFinset, argumentInProof_482⟩ := t3Impl T _ v algebraMapInProof_10.1.2 w2Impl
   have := existsZModIsOfFinAddOrder valuationSubringInProof_3 epImpl cl a.etaleLam (xIdentity_51 w m) (x := τ.comp I.x) (instIsUltrametricDistMatrix.pull t1).1 t algebraMapInProof_10.1 algebraMapInProof_10.2.1 (Sum.elim (i.comp x') fun r => Γ.map i r.1 r.2)
     (fun ξ o => ∃ finiteIndexInProof Γ', SubmonoidExistsSingleCondition N a' κ ξ finiteIndexInProof Γ' ∧ o = Sum.elim finiteIndexInProof fun r => Γ' r.1 r.2) (∑ n, d n + 1) (fun f k => by
       rw [← t1.jjImpl, ← RingHom.comp_assoc, univPiFinset]
@@ -157,12 +157,12 @@ theorem sumIdentity_13 (w : SubringCountableCondition) (epImpl : EtaleIsNoetheri
       rw [← t2 ⟨n, n1⟩ (Finset.mem_univ _)] at q t1 ⊢
       rw [eval₂_map]
       exact (submoduleExpSym ⟨n, n1⟩ _).2 _ (((w1Impl _).jjImpl _).symm.trans ((t1.jjImpl r).trans tendstoGtAtTop)) ξ u u0 q)
-  simp only [eval₂_prod, eval₂_map, ltOfLeOfNeSubAddCancel] at this
+  simp only [eval₂_prod, eval₂_map, argumentInProof_482] at this
   obtain ⟨r, hr⟩ := this.trans ((Finset.prod_dvd_prod_of_dvd _ _ fun n _ => (submoduleExpSym n _).1).trans (Finset.prod_pow_eq_pow_sum _ _ _).dvd)
   exact algebraMapInProof_10.2.1.ne_top ((Ideal.eq_top_iff_one _).2 (mem_span_singleton.2 ⟨r, (algebraMapInProof_10.1.1.pow _).1
     ((mul_one _).trans (hr.trans (by rw [pow_succ, mul_assoc])))⟩))
 theorem sumIdentityValuationBound (w : SubringCountableCondition) (rel : ChevalleyGroups.MvPolynomialCardCondition) (epImpl : EtaleIsNoetherianRingCondition) (cl : ValuationSubringCondition_2) (toAffinePoint : PrimeMatrixCondition) (e1 : ProdSymCondition) (mvPolynomialSubring : IsHausdorffCondition) (un : IsIntegralComapCondition) (fb : MvPolynomialSubringCondition_2) (matrixInProof_23 : MatrixLiftCondition_2) (psImpl : InjectiveCondition)
-    (cn : IsUnitSubringCondition) (existsCastSubmatrix : ValuationSubringIsHomogeneous) (lt : SubmoduleCondition_11) (nb : mulIdentityEqMatrix) (rtImpl : LogHeightCondition) (isHomogeneousIdentity : SubgroupEquivMatrixCondition) (on : SubringPullCondition_2) (sp : PolynomialNatDegreeCondition) (coeffIffRange : IsOfFinAddOrderLinearIndependent) : NormedAddCommGroupNormedSpace_12 :=
-  sumIdentity_13 w epImpl cl toAffinePoint mvPolynomialSubring un nb rtImpl psImpl isHomogeneousIdentity sp coeffIffRange (valuationSubringToLoc_2 w epImpl cl toAffinePoint e1 nb rtImpl) (intermediateFieldBound isHomogeneousIdentity on) (valuationBound_18 w (relImp w rel) matrixInProof_23 fb cn existsCastSubmatrix lt rtImpl)
+    (cn : IsUnitSubringCondition) (argumentInProof_466 : ValuationSubringIsHomogeneous) (lt : SubmoduleCondition_11) (nb : mulIdentityEqMatrix) (rtImpl : LogHeightCondition) (isHomogeneousIdentity : SubgroupEquivMatrixCondition) (on : SubringPullCondition_2) (sp : PolynomialNatDegreeCondition) (coeffIffRange : IsOfFinAddOrderLinearIndependent) : NormedAddCommGroupNormedSpace_12 :=
+  sumIdentity_13 w epImpl cl toAffinePoint mvPolynomialSubring un nb rtImpl psImpl isHomogeneousIdentity sp coeffIffRange (valuationSubringToLoc_2 w epImpl cl toAffinePoint e1 nb rtImpl) (intermediateFieldBound isHomogeneousIdentity on) (valuationBound_18 w (relImp w rel) matrixInProof_23 fb cn argumentInProof_466 lt rtImpl)
 
 end PureShimura.PadicEtaleCharts.adjoinFiniteDimensional

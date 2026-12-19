@@ -94,19 +94,19 @@ theorem boundedDegree_45 {σ : Type} {g : ℕ} {P : MvPolynomial σ ℤ} (h : Bo
   · rw [supportIdentity_32]
     exact h.2.trans (Nat.pow_le_pow_right (by norm_num) (Nat.le_add_right _ _))
 
-theorem mulLePow_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b ≤ G b := by
+theorem mulLePow_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b := by
   have h1 : b + 2 ≤ (b + 2) ^ (b + 2) := Nat.le_self_pow (by omega) _
   have h2 := hG.2 b
   omega
 
-theorem addLeMul_2 {G : ℕ → ℕ} (hG : ValuationCondition G) {a b c : ℕ} (ha : a ≤ c) (hb : b ≤ c) :
+theorem addLeMul_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {a b c : ℕ} (ha : a ≤ c) (hb : b ≤ c) :
     a + b ≤ G c := by
   have h1 : (c + 2) ^ 2 ≤ (c + 2) ^ (c + 2) := Nat.pow_le_pow_right (by omega) (by omega)
   have h2 := hG.2 c
   have h3 : 2 * c ≤ (c + 2) ^ 2 := by nlinarith
   omega
 
-theorem addBound_40 {G : ℕ → ℕ} (hG : ValuationCondition G) {a b c : ℕ} (ha : a ≤ c) (hb : b ≤ c) :
+theorem addBound_40 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {a b c : ℕ} (ha : a ≤ c) (hb : b ≤ c) :
     a * b ≤ G c := by
   have h1 : (c + 2) ^ 2 ≤ (c + 2) ^ (c + 2) := Nat.pow_le_pow_right (by omega) (by omega)
   have h2 := hG.2 c
@@ -115,7 +115,7 @@ theorem addBound_40 {G : ℕ → ℕ} (hG : ValuationCondition G) {a b c : ℕ} 
       _ ≤ (c + 2) ^ 2 := by nlinarith
   omega
 
-theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : ValuationCondition G) {i j b b' : ℕ} (hij : i ≤ j)
+theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j b b' : ℕ} (hij : i ≤ j)
     (hb : b ≤ b') : G^[i] b ≤ G^[j] b' := by
   obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hij
   have hd : ∀ c, c ≤ G^[d] c := by
@@ -167,7 +167,7 @@ theorem genIdentity_16 {ι K : Type} [Fintype ι] [Field K] [CharZero K] (w : ι
     · rw [← cardIdentity_49 w w i h]
       exact IntermediateField.subset_adjoin _ _ ⟨_, rfl⟩
 
-def rootSharpMordellConjecture_2 {K : Type} [Field K] [CharZero K] {ι : Type} [Fintype ι] (w : ι → K)
+def pairOfGenerators {K : Type} [Field K] [CharZero K] {ι : Type} [Fintype ι] (w : ι → K)
     (hw : gen w = ⊤) {n : ℕ} (aevalEqPolynomial : Basis (Fin n) K (Derivation ℚ K K)) : Pair where
   K := K
   M := Nat.card (ArithmeticSchemeSettingCarrier_2 w)
@@ -185,22 +185,22 @@ def rootSharpMordellConjecture_2 {K : Type} [Field K] [CharZero K] {ι : Type} [
 
 theorem cardBound_81 {K : Type} [Field K] [CharZero K] {ι : Type} [Fintype ι] (w : ι → K)
     (hw : gen w = ⊤) {n : ℕ} (aevalEqPolynomial : Basis (Fin n) K (Derivation ℚ K K)) :
-    (rootSharpMordellConjecture_2 w hw aevalEqPolynomial).M ≤ Fintype.card ι :=
+    (pairOfGenerators w hw aevalEqPolynomial).M ≤ Fintype.card ι :=
   (Finite.card_subtype_le _).trans (Nat.card_eq_fintype_card).le
 
 theorem valueEqZero_284 {K : Type} [Field K] [CharZero K] {ι : Type} [Fintype ι]
     (w : ι → K) (hw : gen w = ⊤) {n : ℕ} (aevalEqPolynomial : Basis (Fin n) K (Derivation ℚ K K)) {F : Type}
-    [Field F] [NumberField F] (y : Fin ((rootSharpMordellConjecture_2 w hw aevalEqPolynomial).M + 1) → F) :
-    (rootSharpMordellConjecture_2 w hw aevalEqPolynomial).heightOneSpectrumValuation y = 0 := by
+    [Field F] [NumberField F] (y : Fin ((pairOfGenerators w hw aevalEqPolynomial).M + 1) → F) :
+    (pairOfGenerators w hw aevalEqPolynomial).heightOneSpectrumValuation y = 0 := by
   unfold Pair.heightOneSpectrumValuation
   have h : ∀ v : IsDedekindDomain.HeightOneSpectrum (𝓞 F), ¬ (∀ j, ∃ b,
-      v.valuation F (aeval y ((rootSharpMordellConjecture_2 w hw aevalEqPolynomial).g j)) <
-        v.valuation F (y b) ^ (rootSharpMordellConjecture_2 w hw aevalEqPolynomial).deg j) := by
+      v.valuation F (aeval y ((pairOfGenerators w hw aevalEqPolynomial).g j)) <
+        v.valuation F (y b) ^ (pairOfGenerators w hw aevalEqPolynomial).deg j) := by
     intro v hvImpl
-    obtain ⟨b, hb⟩ := hvImpl ⟨0, by simp [rootSharpMordellConjecture_2]⟩
-    have h1 : aeval y ((rootSharpMordellConjecture_2 w hw aevalEqPolynomial).g ⟨0, by simp [rootSharpMordellConjecture_2]⟩) = 1 := map_one _
+    obtain ⟨b, hb⟩ := hvImpl ⟨0, by simp [pairOfGenerators]⟩
+    have h1 : aeval y ((pairOfGenerators w hw aevalEqPolynomial).g ⟨0, by simp [pairOfGenerators]⟩) = 1 := map_one _
     rw [h1, map_one] at hb
-    simp [rootSharpMordellConjecture_2] at hb
+    simp [pairOfGenerators] at hb
   rw [finsum_eq_zero_of_forall_eq_zero fun v => ?_, zero_div]
   have : IsEmpty _ := ⟨h v⟩
   exact finsum_of_isEmpty _

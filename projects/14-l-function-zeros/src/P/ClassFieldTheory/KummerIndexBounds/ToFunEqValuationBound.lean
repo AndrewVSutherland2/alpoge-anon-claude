@@ -26,7 +26,7 @@ import P.ClassFieldTheory.KummerIndexBounds.IndexNeZero
 import P.ClassFieldTheory.KummerIndexBounds.ToFunEqOne
 import P.ClassFieldTheory.KummerIndexBounds.CardEqSubgroupOf
 
-namespace DeductionImpl.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition
+namespace ClassFieldTheory.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition
 
 open NumberField NumberField.InfinitePlace Complex
 
@@ -205,11 +205,11 @@ theorem toFunEqValuationBound_3 {n : ℕ} (hn : 3 ≤ n) {ζ : K} (hζ : IsPrimi
   have hinj : Function.Injective Θ := by
     intro χ χ' hχ
     refine monoidHomIdealEq hab χ χ' (∏ q ∈ S, q) (prodNeBot S hExistsMaxImageCard) ?_
-    intro p hp hpa isDedekindDomainHeightOneSpectrum_8
+    intro p hp hpa argumentInProof_385
     obtain ⟨-, hpr, hpb⟩ := hpS p hp hpa
     apply Units.ext
-    rw [← toFunEqValuationBound hab χ p hp isDedekindDomainHeightOneSpectrum_8,
-      ← toFunEqValuationBound hab χ' p hp isDedekindDomainHeightOneSpectrum_8, ← hΘ χ ρ hρ p hpb hpr,
+    rw [← toFunEqValuationBound hab χ p hp argumentInProof_385,
+      ← toFunEqValuationBound hab χ' p hp argumentInProof_385, ← hΘ χ ρ hρ p hpb hpr,
       ← hΘ χ' ρ hρ p hpb hpr, hχ]
   obtain ⟨ψ, hψ⟩ := surjectiveInProof_19 hab Θ hinj hCardEqBy_21 realInProof_69
   refine ⟨L, fL, idealInProof_5, hIdeal_11, hIdeal_9, hab, ψ, ∏ q ∈ S, q, prodNeBot S hExistsMaxImageCard, ?_, ?_⟩
@@ -217,11 +217,11 @@ theorem toFunEqValuationBound_3 {n : ℕ} (hn : 3 ≤ n) {ζ : K} (hζ : IsPrimi
     exact hSumNonnegIdentity_10 q hq ((prodIff_7 S hExistsMaxImageCard q (hT0Impl q hq).1).mp hle)
   · intro p hp hpa
     obtain ⟨hnS, hpr, hpb⟩ := hpS p hp hpa
-    have isDedekindDomainHeightOneSpectrum_8 := hIsUnramifiedInEqBy p hp hnS
-    refine ⟨isDedekindDomainHeightOneSpectrum_8, ?_⟩
+    have argumentInProof_385 := hIsUnramifiedInEqBy p hp hnS
+    refine ⟨argumentInProof_385, ?_⟩
     rw [← hPolynomialEqZero_3 ρ hρ p hpb hpr, ← hψ, hΘ ψ ρ hρ p hpb hpr,
-      toFunEqValuationBound hab ψ p hp isDedekindDomainHeightOneSpectrum_8]
+      toFunEqValuationBound hab ψ p hp argumentInProof_385]
 
 end
 
-end DeductionImpl.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition
+end ClassFieldTheory.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition

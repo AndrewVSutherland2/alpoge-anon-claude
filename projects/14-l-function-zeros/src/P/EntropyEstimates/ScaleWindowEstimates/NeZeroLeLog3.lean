@@ -17,37 +17,37 @@ namespace ArtinLSeries.Filter
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.ProjectiveLineCones
 
 theorem neZeroLeLog_8 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition), padicAlgCl c sc g →
-    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl hMap : ℕ),
-      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl hMap →
+    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl argumentInProof_413 : ℕ),
+      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl argumentInProof_413 →
     ∀ 𝓔 : Finset (matrixInProof_2 κ m → ℤ), Function.Injective (matrixInProof_47 𝓔 N) →
     ∀ qInProof : ℝ, (∀ x α, |(matrixInProof_47 𝓔 N x α : ℝ)| ≤ qInProof) → Real.log qInProof ≤ Θ ^ 2 →
     ∀ (Q : Fin (m + 1) → ℕ) [∀ i, NeZero (Q i)], (∀ i, qInProof * sc.T ^ c ≤ Q i) →
       (∀ i, Real.log (Q i) ≤ sc.T ^ (1 / 1000 : ℝ) / 2) →
-    ∀ J : ∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc (Q α.2) (icoIndicator_2 g i₀ kl hMap α),
+    ∀ J : ∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc (Q α.2) (icoIndicator_2 g i₀ kl argumentInProof_413 α),
     ∀ (Q' : Fin (m + 1) → ℕ) [∀ i, NeZero (Q' i)], (∀ i, qInProof * sc.T ^ c ≤ Q' i) →
       (∀ i, Real.log (Q' i) ≤ sc.T ^ (1 / 1000 : ℝ) / 2) →
       UnivFilterCondition_2 ((g.β * sc.T) ^ c) Q' →
-    ∀ J' : ∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc (Q' α.2) (icoIndicator_2 g i₀ kl hMap α),
+    ∀ J' : ∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc (Q' α.2) (icoIndicator_2 g i₀ kl argumentInProof_413 α),
     ∀ (ξ : FamImpl w (AffineHeightSubfieldCondition (κ := κ) Q')) (y : FamImpl w (CoeffEvalCondition 𝓔 N)) (δ : ℝ), Le (zMod_19 1) ξ y δ →
     ∀ (X : MixedSampleSpace → CoeffEvalCondition 𝓔 N) (B : MixedSampleSpace → AffineHeightSubfieldCondition (κ := κ) Q'), IsUniformLocal X → IsUniformLocal B →
-      conePairing (ξ.Y B) ((FamImpl.productSubmodules fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B) - δ * Θ ^ C -
-               ResidueFamilyEstimates.oneInProof sc 5 * (1 + FamilyOperations.submoduleInProof_46 ξ + FamilyOperations.submoduleInProof_46 y) ≤
+      conePairing (ξ.Y B) ((FamImpl.pi fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B) - δ * Θ ^ C -
+               ResidueFamilyEstimates.oneInProof sc 5 * (1 + FamilyOperations.uniformRadius ξ + FamilyOperations.uniformRadius y) ≤
         conePairing (y.Y X) ((arithmeticSearchHeights 𝓔 fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y X) := by
   classical
   obtain ⟨C₁, c₁, hBs⟩ := RpowLeRpowRLeTheory.neZeroLeLog_14 hH
   obtain ⟨C₂, c₂, hMdImpl⟩ := RpowLeRpowRLeTheory.neZeroLeLog_7 hH
   refine ⟨max (max C₁ C₂) 4, max c₁ c₂, ?_⟩
-  intro w sc g hMaxEqBy_2 ε Θ r κ m N _ ϖ i₀ kl hMap hS 𝓔 hinj qInProof matrixInProof_955 hLogLePow_15 Q _ hQ hLogLePow_11 J Q' _ hQ' hLogLePow_19 hQInProof_13 J'
+  intro w sc g hMaxEqBy_2 ε Θ r κ m N _ ϖ i₀ kl argumentInProof_413 hS 𝓔 hinj qInProof matrixInProof_955 hLogLePow_15 Q _ hQ hLogLePow_11 J Q' _ hQ' hLogLePow_19 hQInProof_13 J'
     ξ y δ hLe X B hXLeExp hBuImpl
   have hC₁ : C₁ ≤ max (max C₁ C₂) 4 := le_trans (le_max_left _ _) (le_max_left _ _)
   have hC₂ : C₂ ≤ max (max C₁ C₂) 4 := le_trans (le_max_right _ _) (le_max_left _ _)
   have submoduleMatrix_21 : 4 ≤ max (max C₁ C₂) 4 := le_max_right _ _
-  have hLeMaxLeftIdentity_23 := hBs _ _ hC₁ (le_max_left c₁ c₂) w sc g hMaxEqBy_2 ε Θ r κ m N ϖ i₀ kl hMap hS 𝓔 hinj qInProof matrixInProof_955 hLogLePow_15
+  have hLeMaxLeftIdentity_23 := hBs _ _ hC₁ (le_max_left c₁ c₂) w sc g hMaxEqBy_2 ε Θ r κ m N ϖ i₀ kl argumentInProof_413 hS 𝓔 hinj qInProof matrixInProof_955 hLogLePow_15
     Q' hQ' hLogLePow_19 J'
-  have hMod := hMdImpl _ _ hC₂ (le_max_right c₁ c₂) w sc g hMaxEqBy_2 ε Θ r κ m N ϖ i₀ kl hMap hS 𝓔 hinj qInProof matrixInProof_955 hLogLePow_15
+  have hMod := hMdImpl _ _ hC₂ (le_max_right c₁ c₂) w sc g hMaxEqBy_2 ε Θ r κ m N ϖ i₀ kl argumentInProof_413 hS 𝓔 hinj qInProof matrixInProof_955 hLogLePow_15
     Q hQ hLogLePow_11 J Q' hQ' hLogLePow_19 J'
   have hPowEqBy := hMaxEqBy_2.subfieldIdentity_2.1
-  set G' : FamImpl w (AffineHeightSubfieldCondition (κ := κ) Q') := FamImpl.productSubmodules fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl with hG'
+  set G' : FamImpl w (AffineHeightSubfieldCondition (κ := κ) Q') := FamImpl.pi fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl with hG'
   set W' := arithmeticSearchHeights (N := N) 𝓔 fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl with hW'
   set W := arithmeticSearchHeights (N := N) 𝓔 fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl with hW
   obtain ⟨B₀, hP1InProof_2, hPowBound_119⟩ := ResidueGeometry.isRatLeSqrt (AffineHeightSubfieldCondition (κ := κ) Q') hXLeExp.1
@@ -74,8 +74,8 @@ theorem neZeroLeLog_8 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ,
     refine matrixCondition_2 (A := w.A) ?_
     rw [L2Filtration.addIdentity, ξ.mean B₀ hP1InProof_2, linkInProof_3.eNNRealLeBall, add_zero]
   have colIdentityMemValuationSubring := (distIdentity_2 hPowBound_119 hMeanIdentity_4 linkInProof_3 hMatrixConditionEqBy_10 (ξ.fix B₀ hP1InProof_2) hSubmoduleMatrixIdentity (y.fix X hXLeExp) (W'.fix X hXLeExp)).2.1
-  have BinaryPolynomialImpl := (distIdentity_2 hPowBound_119 hMeanIdentity_4 linkInProof_3 hMatrixConditionEqBy_10 (ξ.fix B₀ hP1InProof_2) hSubmoduleMatrixIdentity (y.fix X hXLeExp) (ResidueFamilyEstimates.InvLeInvMulLtMulTheory.submoduleMatrix_12 X)).2.1
-  rw [boxEqTop, matrixEqZero, add_zero] at BinaryPolynomialImpl
+  have argumentInProof_136 := (distIdentity_2 hPowBound_119 hMeanIdentity_4 linkInProof_3 hMatrixConditionEqBy_10 (ξ.fix B₀ hP1InProof_2) hSubmoduleMatrixIdentity (y.fix X hXLeExp) (ResidueFamilyEstimates.InvLeInvMulLtMulTheory.submoduleMatrix_12 X)).2.1
+  rw [boxEqTop, matrixEqZero, add_zero] at argumentInProof_136
   have hMatrixConditionIdentity_16 : IsPolarToInvariants (ξ.Y BtImpl) := matrixCondition_2 (A := w.A) (ξ.mean BtImpl hIsUnitEqMatrix_3)
   have hMatrixConditionIdentity_7 : IsPolarToInvariants (G'.Y BtImpl) := matrixCondition_2 (A := w.A) (G'.mean BtImpl hIsUnitEqMatrix_3)
   have hMatrixConditionEqBy_6 : IsPolarToInvariants (ξ.Y BtImpl ⊞₂ G'.Y BtImpl) := by
@@ -95,32 +95,32 @@ theorem neZeroLeLog_8 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ,
   rw [matrixIdentity (G'.Y BtImpl) Y, matrixIdentity (G'.Y BtImpl) (ξ.Y BtImpl ⊞₂ y.Y X), subIff] at i3Impl
   have i4Impl := matrixLeDist_2 (y.Y X) (W.Y X) (W'.Y X)
   have transcendentalAlgebraMap_9 : conePairing (ξ.Y BtImpl) (G'.Y BtImpl) = conePairing (ξ.Y B) (G'.Y B) := RpowLeRpowRLeTheory.matrixIdentity_729 ξ G' BtImpl B hIsUnitEqMatrix_3 hBuImpl
-  have hLtOfLtOfLeIdentity_8 : FamilyOperations.submoduleInProof_46 ξ = radius (ξ.Y B₀) := FamilyOperations.submoduleIdentity_5 ξ B₀ hP1InProof_2
-  have hny : FamilyOperations.submoduleInProof_46 y = radius (y.Y X) := FamilyOperations.submoduleIdentity_5 y X hXLeExp
-  have logInProof_151 : radius Y ≤ FamilyOperations.submoduleInProof_46 ξ + FamilyOperations.submoduleInProof_46 y := by
+  have hLtOfLtOfLeIdentity_8 : FamilyOperations.uniformRadius ξ = radius (ξ.Y B₀) := FamilyOperations.submoduleIdentity_5 ξ B₀ hP1InProof_2
+  have hny : FamilyOperations.uniformRadius y = radius (y.Y X) := FamilyOperations.submoduleIdentity_5 y X hXLeExp
+  have logInProof_151 : radius Y ≤ FamilyOperations.uniformRadius ξ + FamilyOperations.uniformRadius y := by
     rw [hLtOfLtOfLeIdentity_8, hny]
     exact ResidueFamilyEstimates.InvLeInvMulLtMulTheory.spanLeCard (ξ.Y B₀) (y.Y X)
   have hOneStrictBound_2 : (1 : ℝ) ≤ Θ := by linarith [hS.leTransLe]
   have hAddSubgroupDistinct : radius (G'.Y BtImpl) ≤ Θ ^ (max (max C₁ C₂) 4) :=
-    (RpowLeRpowRLeTheory.famProductSubmodules_2 hMaxEqBy_2.subfieldIdentity_2 hS J' BtImpl hIsUnitEqMatrix_3).trans (pow_le_pow_right₀ hOneStrictBound_2 submoduleMatrix_21)
-  have hs0 : 0 ≤ FamilyOperations.submoduleInProof_46 ξ + FamilyOperations.submoduleInProof_46 y := by
+    (RpowLeRpowRLeTheory.radius_pi_le_pow_four hMaxEqBy_2.subfieldIdentity_2 hS J' BtImpl hIsUnitEqMatrix_3).trans (pow_le_pow_right₀ hOneStrictBound_2 submoduleMatrix_21)
+  have hs0 : 0 ≤ FamilyOperations.uniformRadius ξ + FamilyOperations.uniformRadius y := by
     rw [hLtOfLtOfLeIdentity_8, hny]
     exact add_nonneg (valueNonneg _) (valueNonneg _)
   have hT0Impl : (0 : ℝ) ≤ sc.T := le_trans (by positivity) hPowEqBy
   have hBijectiveKerEqSpanEq : 0 ≤ ResidueFamilyEstimates.oneInProof sc 4 := Real.rpow_nonneg hT0Impl _
   have hExpIdentity_6 : 0 ≤ ResidueFamilyEstimates.oneInProof sc 5 := Real.rpow_nonneg hT0Impl _
   have hErrBound := RpowLeRpowRLeTheory.mulBoundInProof_250 sc hPowEqBy
-  have b1Impl : radius Y * dist (G'.Y BtImpl ⊞₂ F) (W'.Y X ⊞₂ F) ≤ (FamilyOperations.submoduleInProof_46 ξ + FamilyOperations.submoduleInProof_46 y) * ResidueFamilyEstimates.oneInProof sc 4 :=
+  have b1Impl : radius Y * dist (G'.Y BtImpl ⊞₂ F) (W'.Y X ⊞₂ F) ≤ (FamilyOperations.uniformRadius ξ + FamilyOperations.uniformRadius y) * ResidueFamilyEstimates.oneInProof sc 4 :=
     mul_le_mul logInProof_151 hHImpl dist_nonneg hs0
   have b3Impl : radius (G'.Y BtImpl) * dist Y (ξ.Y BtImpl ⊞₂ y.Y X) ≤ Θ ^ (max (max C₁ C₂) 4) * δ :=
     mul_le_mul hAddSubgroupDistinct hDistIdentity_15 dist_nonneg (by positivity)
-  have b4Impl : radius (y.Y X) * dist (W.Y X) (W'.Y X) ≤ FamilyOperations.submoduleInProof_46 y * ResidueFamilyEstimates.oneInProof sc 4 := by
+  have b4Impl : radius (y.Y X) * dist (W.Y X) (W'.Y X) ≤ FamilyOperations.uniformRadius y * ResidueFamilyEstimates.oneInProof sc 4 := by
     rw [hny]
     exact mul_le_mul_of_nonneg_left argumentInProof_6 (valueNonneg _)
-  have pointSubmoduleLePow : (FamilyOperations.submoduleInProof_46 ξ + FamilyOperations.submoduleInProof_46 y) * (2 * ResidueFamilyEstimates.oneInProof sc 4) ≤ (FamilyOperations.submoduleInProof_46 ξ + FamilyOperations.submoduleInProof_46 y) * ResidueFamilyEstimates.oneInProof sc 5 :=
+  have pointSubmoduleLePow : (FamilyOperations.uniformRadius ξ + FamilyOperations.uniformRadius y) * (2 * ResidueFamilyEstimates.oneInProof sc 4) ≤ (FamilyOperations.uniformRadius ξ + FamilyOperations.uniformRadius y) * ResidueFamilyEstimates.oneInProof sc 5 :=
     mul_le_mul_of_nonneg_left hErrBound hs0
-  have phiInProof : 0 ≤ FamilyOperations.submoduleInProof_46 y * ResidueFamilyEstimates.oneInProof sc 4 := mul_nonneg (by rw [hny]; exact valueNonneg _) hBijectiveKerEqSpanEq
-  have phiInProof_2 : 0 ≤ FamilyOperations.submoduleInProof_46 ξ * ResidueFamilyEstimates.oneInProof sc 4 := mul_nonneg (by rw [hLtOfLtOfLeIdentity_8]; exact valueNonneg _) hBijectiveKerEqSpanEq
+  have phiInProof : 0 ≤ FamilyOperations.uniformRadius y * ResidueFamilyEstimates.oneInProof sc 4 := mul_nonneg (by rw [hny]; exact valueNonneg _) hBijectiveKerEqSpanEq
+  have phiInProof_2 : 0 ≤ FamilyOperations.uniformRadius ξ * ResidueFamilyEstimates.oneInProof sc 4 := mul_nonneg (by rw [hLtOfLtOfLeIdentity_8]; exact valueNonneg _) hBijectiveKerEqSpanEq
   have a1 := abs_le.1 i1Impl
   have a3 := abs_le.1 i3Impl
   have a4Impl := abs_le.1 i4Impl

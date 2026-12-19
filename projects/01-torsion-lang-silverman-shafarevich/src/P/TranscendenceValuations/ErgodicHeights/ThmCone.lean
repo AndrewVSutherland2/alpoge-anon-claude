@@ -23,7 +23,7 @@ def PolynomialDifferentiableCondition : Prop := MvPolynomialSubringCondition_3 f
 def ExpCondition_3 {t : ℕ} (n : ℕ) (s : Fin t → ℂ) : Prop := ∀ j, exp (n * s j) = 1
 
 section hom
-variable {M D : ℕ} {θ : MvPolynomialIsHomogeneousAlgebraic ℂ M D} {B : Set (Fin (M + 1) → ℂ)} (H : HomogeneousImpl θ B)
+variable {M D : ℕ} {θ : MvPolynomialIsHomogeneousAlgebraic ℂ M D} {B : Set (Fin (M + 1) → ℂ)} (H : GroupUniformization θ B)
 abbrev V := Fin H.g → ℂ
 abbrev U := Fin H.t → ℂ
 def addSubgroupInProof_6 (l : V H) (a : V H → U H) : Prop := ∀ z u, ∃ c : ℂ, H.Φ (z + l, u + a z) = c • H.Φ (z, u)
@@ -84,7 +84,7 @@ def FinrankConditionCondition_4 : Prop := InjectiveSubmoduleCondition → BasisA
 def FinrankConditionCondition_5 : Prop := InjectiveSubmoduleCondition → BasisAevalIdentityCondition → SubsemiringDepFderivCondition → DenseDenseConditionCondition → AddSubgroupCondition_8 → IsOfFinOrderExpCondition → IsOfFinOrderExpCondition_2
 def FinrankConditionHomogeneousCondition : Prop := HomogeneousIntermediateField fun H => ∀ S p₀ L, DimFinrankCondition H S p₀ L → ∃ L' σ r N, ∃ n m : Fin r → _, FinrankCondition H L L' σ N n m
 def HomogeneousSubmoduleCondition : Prop := ExpBasisCondition → LieCardCondition → SubmoduleCondition_73 → SubmoduleExpCondition_5 → BasisAevalIdentityCondition → ratFuncAlgebraicClosure → FinrankConditionHomogeneousCondition
-def FinrankConditionDimCondition (P : ∀ {M D : ℕ} {θ : MvPolynomialIsHomogeneousAlgebraic ℂ M D} {B : Set (Fin (M + 1) → ℂ)} (H : HomogeneousImpl θ B), V H × U H → Submodule ℂ (V H × U H) → Submodule ℂ (V H) →
+def FinrankConditionDimCondition (P : ∀ {M D : ℕ} {θ : MvPolynomialIsHomogeneousAlgebraic ℂ M D} {B : Set (Fin (M + 1) → ℂ)} (H : GroupUniformization θ B), V H × U H → Submodule ℂ (V H × U H) → Submodule ℂ (V H) →
     (V H →ₗ[ℂ] U H) → ∀ {r : ℕ}, (Fin r → Fin H.t → ℤ) → Prop) : Prop :=
   HomogeneousIntermediateField fun H => ∀ S p₀ L L' σ r N (n m : Fin r → _), DimFinrankCondition H S p₀ L → FinrankCondition H L L' σ N n m → P H p₀ L L' σ n
 def DimFinrankCondition_2 : Prop := FinrankConditionDimCondition fun H p₀ _ L' σ _ n => dim (ZcImpl ((H.Φ <| p₀ + ·) '' {v | v.1 ∈ L'})) ≤ finrank ℂ L' + H.t + 1 ∧
@@ -106,7 +106,7 @@ theorem all (neBotIffMemIff : IdealValuationSubringCondition_2) (dom : IsAlgClos
     (thmInProof : ValuationSubringIdealCondition_12) (mulIdentity_519 : IdealValuationSubringCondition_2 → ValuationSubringIdealCondition_11) (matrixInProof_78 : MaximalInrCondition_2) (isLocallyConstantInProof : IdealValuationSubringCondition_2 → SubringPullCondition → MaximalInrCondition) (existsDifferentiableOnMetric : IdealValuationSubringCondition_2 → IsAlgClosedDenCondition → SubringPrimeCondition) (constInProof_6 : IsNoetherianRingSubmoduleCondition) (subringMatrix_4 : DimCondition_8) (idealSpan_3 : ContinuousFderivCondition) 
     (q2Impl : ContinuousFderivCondition → DifferentiableAnalyticOnNhdCondition → IntermediateFieldFderivCondition_2) (triv : ContinuousFderivCondition → IntermediateFieldFderivCondition_2 → IntermediateFieldLogCondition) (root : DifferentiableAnalyticOnNhdCondition → PolynomialDifferentiableCondition)
     (zc : ExpBasisCondition) (cone : SubmonoidCondition → LieCardCondition → BasisAevalIdentityCondition) (imm : AddSubgroupMatrixCondition_9) (grp : SubmoduleDifferentiableCondition_2) (countableInProof : DifferentiableCondition_6) (zeroLocusGt : DensCondition) (singleEqAdd : DenseConditionDenseCondition) (mvPolynomialEqSupport_5 : DenseConditionAevalIdentityCondition) (hz : DenseConditionSubsemiringDep) (faceInProof_3 : DenseConditionSubsemiringDep_2) (metricStrictBound : AddSubgroupCondition_13) (rk : AddSubgroupCondition_6)
-    (boundBoundZeroMem : AddSubgroupCondition_11) (isLocalizationLift : IsOfFinOrderExpCondition_3) (relativeInequalityAtMono : FinrankConditionCondition_4) (pre : FinrankConditionCondition_5) (filterMembership_4 : HomogeneousSubmoduleCondition) (toSubtypeValuationIdentity : SubmoduleDimCondition_4) (chartSubgroupEq : ExpConditionCondition_16) (thmCondition : ThmCondition_4) (addBound_2 : ThmCondition_5) (subringInProof_26 : ThmCondition)
+    (boundBoundZeroMem : AddSubgroupCondition_11) (isLocalizationLift : IsOfFinOrderExpCondition_3) (argumentInProof_187 : FinrankConditionCondition_4) (pre : FinrankConditionCondition_5) (filterMembership_4 : HomogeneousSubmoduleCondition) (toSubtypeValuationIdentity : SubmoduleDimCondition_4) (chartSubgroupEq : ExpConditionCondition_16) (thmCondition : ThmCondition_4) (addBound_2 : ThmCondition_5) (subringInProof_26 : ThmCondition)
     (faceInProof_2 : ThmCondition_2) (conv : ThmCondition_3) : IntermediateFieldFderivCondition ∧ SubmoduleFinrankCondition_4 ∧ ratFuncAlgebraicClosure ∧ IsOfFinOrderExpCondition_2 ∧ TorsionValuationSubringCondition ∧ ValuationSubringIdealCondition_8 ∧ BasisDifferentiableCondition ∧ StdSingleCondition ∧ AtTopSubmoduleCondition := by
   have fact := fact vanishingIdealEqIdeal_2
   have hMap_318 := hMap_318 vanishingIdealEqIdeal_2 dim
@@ -122,7 +122,7 @@ theorem all (neBotIffMemIff : IdealValuationSubringCondition_2) (dom : IsAlgClos
   have hz := hz impCoprimeFactorialOfLt cone imm zeroLocusGt mvPolynomialEqSupport_5
   have metricStrictBound := metricStrictBound hIntegrableGt_3 cone imm mvPolynomialEqSupport_5
   have rk := rk zc dim fact (submoduleInProof_140 vanishingIdealEqIdeal_2 dim) hMap_318 cone metricStrictBound
-  have pre := pre mulEqPrime cone imm mvPolynomialEqSupport_5 (boundBoundZeroMem mvPolynomialIffAeval cone hz metricStrictBound) (relativeInequalityAtMono mulEqPrime cone grp mvPolynomialEqSupport_5 (isLocalizationLift cone))
+  have pre := pre mulEqPrime cone imm mvPolynomialEqSupport_5 (boundBoundZeroMem mvPolynomialIffAeval cone hz metricStrictBound) (argumentInProof_187 mulEqPrime cone grp mvPolynomialEqSupport_5 (isLocalizationLift cone))
   have toSubtypeValuationIdentity := toSubtypeValuationIdentity zc dim hMap_318 cone rk
   have addBound_2 := addBound_2 vanishingIdealEqIdeal_2 cone (filterMembership_4 zc dim submoduleCondition_67 char cone rk) toSubtypeValuationIdentity (chartSubgroupEq zc dim vanishingIdealEqIdeal_2 rat cone rk) (thmCondition idealSpan_3 (root vanishingIdealEqIdeal_2) cone pre toSubtypeValuationIdentity)
   exact ⟨impIntermediateField q2Impl, faceInProof_3 impCoprimeFactorialOfLt idealSpan_3 cone imm singleEqAdd hz, rk, pre, addBound_2, 

@@ -58,7 +58,7 @@ theorem distIdentity_111 {x z : S.filterInProof_6} {c c' : ℕ} {y y' : ℕ → 
     (T2SpaceCeilNatCastTheory.lamInProof_33 sl' (le_max_right c c'))
 theorem mvPolynomialEqAeval_6 : ∃ ι : S.X → L2Filtration P.𝔏, MetricSpaceMatrixSlData ι ∧ (∀ x, (ι x).shiftByNegFirstMoment = ι x) ∧
     ∀ (x : S.X) c y, S.InlCondition y x.1 → S.A.SubmoduleSubmoduleConditionCondition_2 S.lam c y → ι x = P.cls y := by
-  set D : Set S.X := ⋃ a, S.isBoundedAtImInftyGtModularForm a
+  set D : Set S.X := ⋃ a, S.integerStepWithin a
   have ex : ∀ d : D, ∃ c y, S.InlCondition y d.1.1 ∧ S.A.SubmoduleSubmoduleConditionCondition_2 S.lam c y := fun d =>
     let ⟨c, y, _, _, hy, _, _, _, sl, _⟩ := lamIdentity_18 d.2 d.2; ⟨c, y, hy, sl⟩
   choose c q hq hslImpl using ex

@@ -9,7 +9,7 @@ public import P.GaloisReductionEstimates.PrimeDigitCones.DivLeDivIffLe
 noncomputable section
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.HmodltModAddDivTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.HmodltModAddDivTheory
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory RadialMetricAction ZeroFreeHalfPlane.Field
 
 theorem addBound_408 {q : ℕ} [NeZero q] {X : MixedSampleSpace → ZMod q} (hX : IsUniformLocal X) {s : MixedSampleSpace → ℤ} {a : ℝ} (ha : 0 ≤ a)
@@ -171,4 +171,4 @@ theorem reprLeCard (T : w.IdealPrimesAlgebraMapAbsNormEqData ω Y ζ) (β : L �
           rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mvPowerSeriesSlice]
           field_simp
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.HmodltModAddDivTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.HmodltModAddDivTheory

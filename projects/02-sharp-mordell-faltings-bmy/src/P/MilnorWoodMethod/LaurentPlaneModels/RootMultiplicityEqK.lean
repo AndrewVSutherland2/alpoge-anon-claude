@@ -7,7 +7,7 @@ open Set Filter Topology Metric Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PointedCurveAlgebra
-open GenusImpl
+open PointedCurveNormalForms
 
 variable {B : Subalgebra ℂ ℂ⸨X⸩} {k d : ℕ} {φ f : B} {b : Fin k → B} {u : ComputableIrreducibleCondition k d}
   {Δ : MvPolynomial (Fin 1) ℂ} {x : ℂ × ℂ → B →ₐ[ℂ] ℂ}
@@ -77,7 +77,7 @@ theorem rootMultiplicityEqN {D : ℂ[X]} {β c : ℂ} {n : ℤ} (hc : c ≠ 0)
     field_simp
 
 theorem MvPolynomialPosIndexPosIndexPosData.rootMultiplicityEqK (hE : MvPolynomialPosIndexPosIndexPosData u Δ β e σ r) (H : CoeffDegreeCondition φ f b u Δ x)
-    (hM : TopologicalSpaceMvPolynomial) (hD : CountImpl.CardDifferentiableAtCondition) {D : ℂ[X]} {c : ℂ} (hc : c ≠ 0)
+    (hM : TopologicalSpaceMvPolynomial) (hD : L2RiemannRoch.CardDifferentiableAtCondition) {D : ℂ[X]} {c : ℂ} (hc : c ≠ 0)
     (hg : ∀ T, (pts φ T).ncard = k → cardEqT φ b T = c * D.eval T) : D.rootMultiplicity β + Fintype.card ι = k := by
   obtain ⟨c', hc', hlim⟩ := hD ι (Fin k) e (fun _ => 0) (fun a i s => x (σ i s) (b a)) hE.index_pos
     ((Fintype.card_fin k).trans hE.sum.symm) (fun a i => by

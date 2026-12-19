@@ -4,7 +4,7 @@ set_option autoImplicit false
 noncomputable section
 namespace PureShimura.AdelicGaloisAction.arithmeticActionSubring
 open Matrix SymplecticEmbeddingZilberPink.B
-open SiegelModularVarieties (matrixSymplecticGroup Pt idealMvPowerSeries_2 submoduleAddSubmonoid SubringIsHomogeneousOneData pNeEval ofRealIdentity derivationInProof toR CoreCondition coefficientNormImpl TendstoFilterCondition ModelSequenceOfBlowupsCondition)
+open SiegelModularVarieties (matrixSymplecticGroup Pt idealMvPowerSeries_2 submoduleAddSubmonoid SubringIsHomogeneousOneData pNeEval ofRealIdentity derivationInProof toR CoreCondition ComplexStructureFacts TendstoFilterCondition ModelSequenceOfBlowupsCondition)
 variable {g n : ℕ} {b : Fin n → matrixSymplecticGroup g ℤ}
 theorem existsRangeInclusion_2 (inj : Function.Injective (rangeInclusion ℤ b)) (sp : ∀ i, SubringIsHomogeneousOneData (b i)) (surjectiveMulVec : ∀ A, SubringIsHomogeneousOneData A → ∃ a, rangeInclusion ℤ b a = A) : ∃ L, LtImpl L b := by
   choose c hc using fun i j => surjectiveMulVec (b i * b j - b j * b i) (transposeSubTransposeMul (sp i) (sp j))
@@ -21,7 +21,7 @@ theorem existsRangeInclusion_2 (inj : Function.Injective (rangeInclusion ℤ b))
   simp only [← mul_smul_comm, ← Finset.mul_sum]
   rw [← z (c i j), hc]
   noncomm_ring
-theorem existsRangeInclusion (l1 : coefficientNormImpl) (logLeMul : ModelSequenceOfBlowupsCondition) (pt : SymplecticEmbeddingZilberPink.FamIsAlgClosedCondition) (on : SymplecticEmbeddingZilberPink.ForAllDataFrameCondition_2) {L : LieLattice n} (h : LtImpl L b) : ∃ y m π, InjectiveLinearMapCondition ⟨n, L, y, m⟩ (rangeInclusion ℚ b) π := by
+theorem existsRangeInclusion (l1 : ComplexStructureFacts) (logLeMul : ModelSequenceOfBlowupsCondition) (pt : SymplecticEmbeddingZilberPink.FamIsAlgClosedCondition) (on : SymplecticEmbeddingZilberPink.ForAllDataFrameCondition_2) {L : LieLattice n} (h : LtImpl L b) : ∃ y m π, InjectiveLinearMapCondition ⟨n, L, y, m⟩ (rangeInclusion ℚ b) π := by
   have p0 : ∀ τ, ∃ x, τ ∈ pNeEval g → ofRealIdentity τ = (2 : ℝ) • rangeInclusion ℝ b x := fun τ => by
     by_cases t : τ ∈ pNeEval g
     · obtain ⟨x, hx⟩ := h.rangeInclusionEqA ((l1 g).1 τ t).2.1
@@ -41,7 +41,7 @@ theorem existsRangeInclusion (l1 : coefficientNormImpl) (logLeMul : ModelSequenc
     rw [cardEqAdd, castInProof_10, Fin.sum_univ_zero, add_zero, castInProof_3, rangeInclusionCast]; simp only [c, derivationCast]
   have pMemIdeal : ∀ τ ∈ pNeEval g, c.subringMvPolynomial_3 τ (π τ) := fun τ t => matrixMembershipSubIff c l1 t ((hπ τ t).trans (io _).symm)
   have o := pMemIdeal _ t₀
-  have m : π τ₀ ∈ pts L := open SymplecticEmbeddingZilberPink.VecDotProductVecVecEqZeroIffTheory in
+  have m : π τ₀ ∈ periodPoints L := open SymplecticEmbeddingZilberPink.VecDotProductVecVecEqZeroIffTheory in
     ⟨expIdentity c (matrixIdentity_453 l1 o), .of_dotProduct_mulVec_pos (wIdentity_2 matrixCastEq (addEqZero _)) fun y y0Impl => by
       rw [star_trivial, neg_mulVec, dotProduct_neg, ← mulVec_mulVec, traceIdentity, ← trace_neg, ← mul_neg]
       refine tracePos (posDefInProof_10 l1 logLeMul o) ?_ fun e => y0Impl (h.injectiveRangeInclusion ((xEqZero_4 (h.castMatrix y) fun u _ => ?_).trans (map_zero _).symm))

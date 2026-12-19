@@ -36,7 +36,7 @@ theorem existsUniv (no : F.EmptyClosedUnionDimData (pNeEval g) (univSubgroup M))
   exact v (m ⟨⟨_, univIdentity_100 (univInProof_2 (le_max_left b e) c) ⟨⟨e, le_max_right b e, p⟩, q⟩⟩, fun x y => ⟨l y, w x y⟩⟩ (sep_subset _ _) u).2
 theorem topIdentity_2 (l2Impl : TendstoFilterCondition) (E : Set (Pt g)) : E ⊆ fixedFieldMemIcc (adjoinLeSubmodule g M) E := fun x u => ⟨1, one_mem _, x, u, (arithmeticActionEqLinearMap l2Impl x).symm⟩
 
-theorem traceIdentity_3 (f : SiegelOptimalBounds.subgroupRingAut) (alg : LieSubmoduleSubmoduleCondition_6) : SubringContainsSpecialLinear_4 := fun g M a C S V L _ le mvPolynomialLeFinrank s c l o => by
+theorem traceIdentity_3 (f : SiegelOptimalBounds.subgroupRingAut) (alg : LieSubmoduleSubmoduleCondition_6) : SubringContainsSpecialLinear_4 := fun g M a C S V L _ le argumentInProof_491 s c l o => by
   obtain ⟨-, n2Impl, toNNRealSubmodule, powBoundInProof_3, addLePow⟩ := f.submoduleMatrix_13 _ _ _ (f.coeffX_2 _ _ _ _ _ (f.coeffX_7 g M _ L.1)).1
   have d : dim (univSubgroup M) S < g ^ 2 + 2 := by
     obtain ⟨τ, t⟩ := s.2.1
@@ -47,7 +47,7 @@ theorem traceIdentity_3 (f : SiegelOptimalBounds.subgroupRingAut) (alg : LieSubm
       (Nat.div_lt_of_lt_mul ?_)
     nlinarith [Nat.le_mul_self g]
   obtain ⟨t1, t2, t3Impl⟩ := ncardLePow (O := fun Z => {W | NcardUnivCondition M Z W}) (T := fun Y => {W | NcardUnivCondition M V W ∧ W ⊆ Y}) (P := fun Y => Sub M Y ∧ Y ⊆ S)
-    (MvPolynomialTotalDegreeCondition := MvPolynomialEvalCondition_9 univ M) (r := dim (univSubgroup M)) (a := a) le univInProof_2 mvPolynomialLeFinrank (fun b Y u p y => (em (Y ⊆ V)).imp (fun v W w => ⟨w.1.1, w.2, fun W' i j k => w.1.2.2 W' i j (k.trans v)⟩)
+    (MvPolynomialTotalDegreeCondition := MvPolynomialEvalCondition_9 univ M) (r := dim (univSubgroup M)) (a := a) le univInProof_2 argumentInProof_491 (fun b Y u p y => (em (Y ⊆ V)).imp (fun v W w => ⟨w.1.1, w.2, fun W' i j k => w.1.2.2 W' i j (k.trans v)⟩)
       fun v => by
         obtain ⟨Θ, t, ⟨σ, m, n⟩, z⟩ := o.2 Y p.1 p.2 v
         have k := univIdentity_100 y (univInProof_32 u t)
@@ -87,7 +87,7 @@ end
 
 open PureShimura
 open SiegelModularVarieties (adjoinLeSubmodule univSubgroup)
-theorem cardIdentityIdentity_15 {D : Dt} {Λ : Subgroup (memPts D.n)} (auImpl : ∀ γ ∈ Λ, ArithmeticActionCondition_2 D.L D.y₀ γ) {k f} (h : IsForm D.L D.y₀ Λ k f) :
+theorem cardIdentityIdentity_15 {D : Dt} {Λ : Subgroup (memPts D.n)} (auImpl : ∀ γ ∈ Λ, IsAut D.L D.y₀ γ) {k f} (h : IsForm D.L D.y₀ Λ k f) :
     fixedFieldMemIcc Λ (cardIdentity_2 D f) = cardIdentity_2 D f := by
   have o : ∀ y : MatrixMvPolynomialCondition D.n ℝ, arithmeticAction 1 y = y := fun y => by simp [arithmeticAction]
   refine Subset.antisymm ?_ fun y m => ⟨1, one_mem _, y, m, (o y).symm⟩
@@ -96,8 +96,8 @@ theorem cardIdentityIdentity_15 {D : Dt} {Λ : Subgroup (memPts D.n)} (auImpl : 
   have := SymplecticEmbeddingZilberPink.ToROfAssociativeAlgebraTheory.ofRealIdentity_11 (auImpl _ (inv_mem l)) b
   rwa [← TorCondition.arithmeticActionIdentity, inv_mul_cancel, o] at this
 
-theorem pullIdentity (f : SiegelOptimalBounds.subgroupRingAut) (l1 : SiegelModularVarieties.coefficientNormImpl) (logLeMul : SiegelModularVarieties.ModelSequenceOfBlowupsCondition) (fkImpl : SiegelModularVarieties.IsCompactRelBoundCondition) (lv : PureShimura.F.CanonicalHeightsImpl) (pts : SymplecticEmbeddingZilberPink.FamIsAlgClosedCondition) (mulIdentity_75 : SymplecticEmbeddingZilberPink.UniformBoundsIsTranscendenceBasis) : CharZeroIsAlgClosedCondition_3 := by
-  intro D g m c τ M Λ a w F natDegreeEqQ L lam measureInProof_2 wl mulIdentity_9 off mvPolynomialLeFinrank
+theorem pullIdentity (f : SiegelOptimalBounds.subgroupRingAut) (l1 : SiegelModularVarieties.ComplexStructureFacts) (logLeMul : SiegelModularVarieties.ModelSequenceOfBlowupsCondition) (fkImpl : SiegelModularVarieties.IsCompactRelBoundCondition) (lv : PureShimura.F.MemCongruenceSubgroupIff) (argumentInProof_498 : SymplecticEmbeddingZilberPink.FamIsAlgClosedCondition) (mulIdentity_75 : SymplecticEmbeddingZilberPink.UniformBoundsIsTranscendenceBasis) : CharZeroIsAlgClosedCondition_3 := by
+  intro D g m c τ M Λ a w F natDegreeEqQ L lam argumentInProof_487 wl mulIdentity_9 off argumentInProof_491
   have l2Impl := f.coeffX
   have minpolyIdentity := f.coeffX_7 g M _ L.1
   have no := (f.coeffX_2 _ _ _ _ _ minpolyIdentity).1
@@ -106,8 +106,8 @@ theorem pullIdentity (f : SiegelOptimalBounds.subgroupRingAut) (l1 : SiegelModul
   obtain ⟨x1, x2Impl, -⟩ := mulIdentity_75 _ _ _ _ _ c D.mem
   have y0Impl := natDegreeEqQ _ (mem_connectedComponentIn D.mem)
   have on : ∀ σ ∈ SiegelModularVarieties.existsSurjectiveMapRingHom c.prodMemF, ∃ x ∈ D.X, τ x = σ := fun σ h =>
-    let ⟨x, u, o⟩ := pts _ _ _ _ _ c D.mem σ h; ⟨x, u, (l1 g).2.1 (natDegreeEqQ x u).1.1 h.1 ((natDegreeEqQ x u).2.trans o.2.symm)⟩
-  have auImpl : ∀ γ ∈ Λ, ArithmeticActionCondition_2 D.L D.y₀ γ := fun γ h => let ⟨_, _, t⟩ := (lam.1 γ).1 h; (((lv D 3).1 γ).1 t.1).1
+    let ⟨x, u, o⟩ := argumentInProof_498 _ _ _ _ _ c D.mem σ h; ⟨x, u, (l1 g).2.1 (natDegreeEqQ x u).1.1 h.1 ((natDegreeEqQ x u).2.trans o.2.symm)⟩
+  have auImpl : ∀ γ ∈ Λ, IsAut D.L D.y₀ γ := fun γ h => let ⟨_, _, t⟩ := (lam.1 γ).1 h; (((lv D 3).1 γ).1 t.1).1
   have axImpl : ∀ γ ∈ Λ, ∀ x ∈ D.X, arithmeticAction γ x ∈ D.X := fun γ h x u => (auImpl γ h).2.le ⟨x, u, rfl⟩
   have key : ∀ E ⊆ D.X, isPullbackSpec D.X τ (SiegelModularVarieties.fixedFieldMemIcc (adjoinLeSubmodule g M) (τ '' E)) = fixedFieldMemIcc Λ E := fun E h => Set.ext fun x => by
     constructor
@@ -119,7 +119,7 @@ theorem pullIdentity (f : SiegelOptimalBounds.subgroupRingAut) (l1 : SiegelModul
     · rintro ⟨γ, l, y, v, rfl⟩
       obtain ⟨δ, d, t⟩ := (lam.1 γ).1 l
       exact ⟨axImpl γ l y (h v), δ, d, _, ⟨y, v, rfl⟩, t.2 y (h v)⟩
-  have im : ∀ 𝔨 ≤ c.prodMemF, ∀ U, (∀ σ x, c.subringMvPolynomial_3 σ x → (σ ∈ SiegelModularVarieties.existsSurjectiveMapRingHom 𝔨 ↔ x ∈ existsSurjectiveMapRingHom D.L D.y₀ U)) → τ '' existsSurjectiveMapRingHom D.L D.y₀ U = SiegelModularVarieties.existsSurjectiveMapRingHom 𝔨 :=
+  have im : ∀ 𝔨 ≤ c.prodMemF, ∀ U, (∀ σ x, c.subringMvPolynomial_3 σ x → (σ ∈ SiegelModularVarieties.existsSurjectiveMapRingHom 𝔨 ↔ x ∈ domain D.L D.y₀ U)) → τ '' domain D.L D.y₀ U = SiegelModularVarieties.existsSurjectiveMapRingHom 𝔨 :=
     fun 𝔨 l U k => Subset.antisymm (image_subset_iff.2 fun x u => (k _ x (natDegreeEqQ x u.1)).2 u) fun σ u => by
       obtain ⟨x, v, rfl⟩ := on σ (generalPositionDominates l u)
       exact ⟨x, (k _ x (natDegreeEqQ x v)).1 u, rfl⟩
@@ -160,10 +160,10 @@ theorem pullIdentity (f : SiegelOptimalBounds.subgroupRingAut) (l1 : SiegelModul
     fun δ ⟨T, t, e⟩ => ?_⟩
   clear e₀
   obtain ⟨v1, v2⟩ := mk T fun f u => (t f u).imp fun _ k => k.2
-  obtain ⟨f1, f2, f3Impl⟩ := mvPolynomialLeFinrank δ _ (sep_subset _ _) ⟨v1, fun Y y s n => by
+  obtain ⟨f1, f2, f3Impl⟩ := argumentInProof_491 δ _ (sep_subset _ _) ⟨v1, fun Y y s n => by
     obtain ⟨f, i, j⟩ := not_forall₂.1 fun v : ∀ f ∈ T, Y ⊆ SiegelModularVarieties.fixedFieldMemIcc (adjoinLeSubmodule g M) (τ '' cardIdentity_2 D f) => n fun σ u => ⟨s u, fun f i => v f i u⟩
     obtain ⟨k, l, q⟩ := t f i
-    exact ((off k f q).2 Y y s j).imp fun Θ v => ⟨univInProof_32 (measureInProof_2 l) v.1, v.2.1, fun σ u => v.2.2 σ ⟨u.1, u.2.2 f i⟩⟩⟩
+    exact ((off k f q).2 Y y s j).imp fun Θ v => ⟨univInProof_32 (argumentInProof_487 l) v.1, v.2.1, fun σ u => v.2.2 σ ⟨u.1, u.2.2 f i⟩⟩⟩
   have i := topEqAlg (X := D.X) (τ := τ) (submoduleResidueField := Closed D.L D.y₀ Λ) (subgroupInProof_128 := SiegelModularVarieties.ClosedImpl (univSubgroup M)) (S := S) (fun Z z => (existsUniv no z).elim fun b k => (mulIdentity_9 b Z k).imp fun _ u =>
     ⟨fun f i => (u.1 f i).imp fun _ k => k.2, u.2⟩) (fun Y ⟨T, t, e⟩ => ⟨_, (mk T t).1, sep_subset _ _, (mk T t).2.trans e.symm⟩)
     le no.empty no.union sp hS (fun T t => (s0.1 T t).1) s0.2 (f.submoduleMatrix_13 _ _ _ no).2.2.2.1 v1 (sep_subset _ _)

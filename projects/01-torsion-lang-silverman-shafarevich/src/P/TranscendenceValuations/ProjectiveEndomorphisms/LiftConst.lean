@@ -67,11 +67,11 @@ section
 variable {σ : K →+* AlgebraicClosureCarrier} {f : EncPrimrecCondition K N e} {g : FunctionFieldHeights.EncPrimrecCondition AlgebraicClosureCarrier N}
 theorem isAlgebraicLeN (σ : K →+* AlgebraicClosureCarrier) (f : EncPrimrecCondition K N e) (h : 0 < e) : ∃ g, Lift σ f g :=
   ⟨⟨(f.map σ).F, e, h, (f.map σ).hom, fun _ a => by_contra fun n => (f.map σ).arithmeticActionNeZero n (funext a)⟩, rfl, fun _ => rfl⟩
-theorem arithmeticActionIdentity_138 (h : Lift σ f g) (x : MvPolynomialCarrier K N) : g.eNNRealIdentity (σ ∘ x) = σ ∘ f.arithmeticActionImpl x :=
+theorem arithmeticActionIdentity_138 (h : Lift σ f g) (x : MvPolynomialCarrier K N) : g.eNNRealIdentity (σ ∘ x) = σ ∘ f.evalVec x :=
   funext fun i => (congrArg _ (h.2 i)).trans (evalEqAeval σ _ x)
-theorem denEqArithmeticAction (h : Lift σ f g) (a : Fin N → K) : den g (σ ∘ a) = σ (f.arithmeticActionImpl (mvPolynomialIsHomogeneous_2 a) 0) := by
+theorem denEqArithmeticAction (h : Lift σ f g) (a : Fin N → K) : den g (σ ∘ a) = σ (f.evalVec (mvPolynomialIsHomogeneous_2 a) 0) := by
   rw [den, mapMatrixInProof, arithmeticActionIdentity_138 h]; rfl
-theorem arithmeticActionIdentity_171 (h : Lift σ f g) (a : Fin N → K) : arithmeticActionImpl g (σ ∘ a) = σ ∘ afImpl (f.arithmeticActionImpl (mvPolynomialIsHomogeneous_2 a)) := by
+theorem arithmeticActionIdentity_171 (h : Lift σ f g) (a : Fin N → K) : affineChartMap g (σ ∘ a) = σ ∘ afImpl (f.evalVec (mvPolynomialIsHomogeneous_2 a)) := by
   rw [← mapDivMulDivMulLeftEq_3, ← arithmeticActionIdentity_138 h, ← mapMatrixInProof]; rfl
 theorem liftInProof_35 {s : K →+* L} {j : L →+* AlgebraicClosureCarrier} (h : Lift (j.comp s) f g) : Lift j (f.map s) g :=
   ⟨h.1, fun i => (h.2 i).trans (map_map _ _ _).symm⟩

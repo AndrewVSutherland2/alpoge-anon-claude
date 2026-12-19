@@ -16,7 +16,7 @@ theorem primeLtOne {q : ℕ × Nat.Primes → Prop} (h : ∀ᶠ p in R.filterPri
     ((R.tendstoFilterPrimes.eventually (Ultrafilter.eventually_not.2 hNeInProof)).and h).exists
   exact hp ⟨p.2, hq⟩
 
-theorem subsingletonElimInProof_3 {σ : Type} [Fintype σ] (d d' : DecidableEq σ) {Z : σ → submoduleProjectiveVarieties} {E}
+theorem subsingletonElimInProof_3 {σ : Type} [Fintype σ] (d d' : DecidableEq σ) {Z : σ → IntVariableSeq} {E}
     (h : @UltrafilterFilterAtTopUniformOnData.FilterPrimesPrimesCondition R σ _ d Z E) : @UltrafilterFilterAtTopUniformOnData.FilterPrimesPrimesCondition R σ _ d' Z E := by
   obtain rfl := Subsingleton.elim d d'
   exact h
@@ -54,12 +54,12 @@ theorem tendstoGtAtTop_18 {D : ∀ p : ℕ × Nat.Primes, MixedSampleSpace → Z
     simpa only [one_div, Function.comp_def] using
       tendsto_inv_atTop_zero.comp ((UltrafilterFilterAtTopUniformOnData.tendstoFilter (R := R)).comp R.tendstoFilterPrimes)
   have hε : Tendsto (fun p => eventProbability fun ω => D p ω ≠ 0) R.filterPrimes (𝓝 0) := h.trans_tendsto hJ0Impl
-  have differentiableOnEqExp : Tendsto (fun p => (eventProbability fun ω => D p ω ≠ 0) * Real.log (((p.2 : ℕ) ^ R.n : ℕ) : ℝ))
+  have argumentInProof_397 : Tendsto (fun p => (eventProbability fun ω => D p ω ≠ 0) * Real.log (((p.2 : ℕ) ^ R.n : ℕ) : ℝ))
       R.filterPrimes (𝓝 0) := by
     refine (h.mul (isBigO_refl
       (fun p : ℕ × Nat.Primes => Real.log (((p.2 : ℕ) ^ R.n : ℕ) : ℝ)) _)).trans_tendsto ?_
     exact (tendstoGtLog_6 (R := R)).congr fun p => by ring
-  have hsum := ((Real.binEntropy_continuous.tendsto 0).comp hε).add differentiableOnEqExp
+  have hsum := ((Real.binEntropy_continuous.tendsto 0).comp hε).add argumentInProof_397
   rw [Real.binEntropy_zero, zero_add] at hsum
   refine squeeze_zero' (Eventually.of_forall fun p => ResidueGeometry.valueNonneg_20 _) ?_ hsum
   filter_upwards [l] with p hp
@@ -67,7 +67,7 @@ theorem tendstoGtAtTop_18 {D : ∀ p : ℕ × Nat.Primes, MixedSampleSpace → Z
   rw [ZMod.card] at hF
   exact hF
 
-theorem tendstoGtFilterPrimes {Z : Unit → submoduleProjectiveVarieties} {E E'} (h : R.FilterPrimesPrimesCondition Z E) (h' : R.FilterPrimesPrimesCondition Z E') :
+theorem tendstoGtFilterPrimes {Z : Unit → IntVariableSeq} {E E'} (h : R.FilterPrimesPrimesCondition Z E) (h' : R.FilterPrimesPrimesCondition Z E') :
     Tendsto (fun p => ResidueGeometry.H fun ω => E p () ω - E' p () ω) R.filterPrimes (𝓝 0) := by
   refine tendstoGtAtTop_18 ?_ ?_
   · filter_upwards [h.1, h'.1] with p hp hp'

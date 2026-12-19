@@ -1,4 +1,4 @@
-import P.ArithmeticHyperbolicity.BranchedCovers.Algebraic
+import P.ArithmeticHyperbolicity.BranchedCovers.BranchedCoverInputs
 
 noncomputable section
 
@@ -67,7 +67,7 @@ private theorem isLocalHomeomorphInlIdentity {A : Subalgebra k K} {n M : ℕ} (z
     (unfoldEqInProof_43 φ 1).trans (map_one (show A →ₐ[k] ℂ from φ))
   have hmem : ∀ w : Fin n ⊕ Fin M → ℂ, (∀ j, MvPolynomial.aeval w (f j) = 0) →
       MvPolynomial.aeval w g ≠ 0 → w ∈ range e := by
-    intro w hw hEvalEqZero
+    intro w hw argumentInProof_411
     rw [hrange]
     intro h hh
     have hkerImpl : Ideal.span (range f) ≤ RingHom.ker (MvPolynomial.aeval w : _ →ₐ[k] ℂ) := by
@@ -76,7 +76,7 @@ private theorem isLocalHomeomorphInlIdentity {A : Subalgebra k K} {n M : ℕ} (z
       exact hw j
     have h0 := hkerImpl (hrel h hh)
     rw [RingHom.mem_ker, map_mul] at h0
-    exact (mul_eq_zero.mp h0).resolve_left hEvalEqZero
+    exact (mul_eq_zero.mp h0).resolve_left argumentInProof_411
   let F : (Fin n ⊕ Fin M → ℂ) → Fin n ⊕ Fin M → ℂ := fun u s =>
     Sum.elim (fun i => u (Sum.inl i)) (fun j => MvPolynomial.aeval u (f j)) s
   let ι : Space n → Fin n ⊕ Fin M → ℂ := fun ζ => Sum.elim ζ fun _ => 0

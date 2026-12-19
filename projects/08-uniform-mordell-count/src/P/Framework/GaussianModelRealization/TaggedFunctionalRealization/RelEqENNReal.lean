@@ -15,12 +15,12 @@ variable {R : Type} [CommRing R] {M : SubmoduleSystem.{u} R} {ρ κ : Type} [Fin
 
 theorem matrixIdentity_133 [DecidableEq ρ] (V : M.Sub Unit) : isUnitGtElim (1 : Matrix ρ ρ R) (fun _ => V) = V.pow ρ := by
   refine le_antisymm (Finset.sup_le fun i _ x hx => ?_) fun x hx => ?_
-  · obtain ⟨w, hw, rfl⟩ := scalarColumnImageIff.1 hx
+  · obtain ⟨w, hw, rfl⟩ := columnImageIff.1 hx
     exact aevalMemSubmodule_3.2 fun j => V.1.smul_mem _ hw
   · rw [← Finset.univ_sum_single x]
     refine Submodule.sum_mem _ fun i _ => ?_
     refine Finset.le_sup (f := fun i => columnImage (fun j => (1 : Matrix ρ ρ R) j i) V) (Finset.mem_univ i) ?_
-    refine scalarColumnImageIff.2 ⟨x i, aevalMemSubmodule_3.1 hx i, funext fun j => ?_⟩
+    refine columnImageIff.2 ⟨x i, aevalMemSubmodule_3.1 hx i, funext fun j => ?_⟩
     simp [Pi.single_apply, Matrix.one_apply]
 
 theorem matrixIdentity_663 [DecidableEq ρ] (v : Matrix ρ κ R) (U : κ → M.Sub Unit) (V : M.Sub Unit) :

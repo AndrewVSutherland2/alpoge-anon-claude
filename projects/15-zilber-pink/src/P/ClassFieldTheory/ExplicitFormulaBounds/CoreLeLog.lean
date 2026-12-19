@@ -8,7 +8,7 @@ import P.ClassFieldTheory.ExplicitFormulaBounds.VonMangoldtArithmeticFunction
 import P.ClassFieldTheory.ExplicitFormulaBounds.LogDerivLeLog
 import P.ClassFieldTheory.ExplicitFormulaBounds.LSeriesLeMul
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace VonMangoldtArithmeticFunctionTheory
 
 open Complex
@@ -32,7 +32,7 @@ private lemma depBound_2 (m a b : ℕ) (Q : ℝ) (c : ℕ → ℂ)
   have h2 : ((Real.log Q : ℂ) / 2).re = Real.log Q / 2 := by
     have e : (Real.log Q : ℂ) / 2 = ((Real.log Q / 2 : ℝ) : ℂ) := by push_cast; ring
     rw [e, Complex.ofReal_re]
-  have differentiableOnEqExp : Real.log ((1 / 2 + α) / (2 * Real.pi)) ≤ Real.log ((α + 3 / 2) / (2 * Real.pi)) :=
+  have argumentInProof_397 : Real.log ((1 / 2 + α) / (2 * Real.pi)) ≤ Real.log ((α + 3 / 2) / (2 * Real.pi)) :=
     Real.log_le_log (div_pos algebraMapInProof_146 hpi) (div_le_div_of_nonneg_right (by linarith) hpi.le)
   have h3 : ((a : ℂ) * logDeriv Gammaℝ ((1 / 2 + α : ℝ) : ℂ)).re ≤
       (a : ℝ) * (Real.log ((α + 3 / 2) / (2 * Real.pi)) / 2) := by
@@ -83,4 +83,4 @@ theorem coreLeLog {ι : Type*} (S : Finset ι) (F : ι → ℂ → ℂ) (c : ι 
         Finset.sum_mul]
 
 end VonMangoldtArithmeticFunctionTheory
-end DeductionImpl
+end ClassFieldTheory

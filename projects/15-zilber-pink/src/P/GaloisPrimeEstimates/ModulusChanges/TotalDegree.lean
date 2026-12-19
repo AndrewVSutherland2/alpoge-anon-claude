@@ -21,7 +21,7 @@ open ArithmeticProofFramework.ZerosVariant
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 namespace PairMemDomUpperData
@@ -183,7 +183,7 @@ theorem logEqSpan {ω : TotalDegreeRegularCondition} {β : L ≃ₐ[ℚ] L} {q n
   · intro X hX
     have hallImpl := TotalDegreeRegularCondition.inductionOnEmptyMem ω s (fun _ => ε₀)
       (fun i P => ∀ E : MixedSampleSpace → ZMod ((P : ℕ) ^ n), w.DigitsCondition P n τ E (fun o => lieLeNorm (w.linearIndependentMemSubmodule β) (X o)) →
-        dist (w.polynomialIdentity P ((J i).Y X)) (w.derivationInProof.coneImpl P n (a i) E) ≤ e₀)
+        dist (w.polynomialIdentity P ((J i).Y X)) (w.derivationInProof.localDigitFiltration P n (a i) E) ≤ e₀)
       fun i _ => (J i).names X hX
     unfold PairMemDomUpperData.NameSpanChartKindData
     refine TotalDegreeRegularCondition.EvalGtNcardCondition.mono ω (TotalDegreeRegularCondition.EvalGtNcardCondition.depGt ω hallImpl (hsum X hX).2) ?_ fun P _ hP E hE => ?_
@@ -192,12 +192,12 @@ theorem logEqSpan {ω : TotalDegreeRegularCondition} {β : L ≃ₐ[ℚ] L} {q n
     · obtain ⟨h1, h2⟩ := hP
       have hEImpl : IsUniformLocal E ∧ _ := hE
       show dist (w.polynomialIdentity P (boxSum s fun i => c i • (J i).Y X))
-        (w.derivationInProof.coneImpl P n (fun m μ => ∑ i ∈ s, c i * a i m μ) E) ≤ _
+        (w.derivationInProof.localDigitFiltration P n (fun m μ => ∑ i ∈ s, c i * a i m μ) E) ≤ _
       rw [w.derivationInProof.sumEqY P s a c ha hEImpl.1]
-      have h3 : dist (boxSum s fun i => c i • w.polynomialIdentity P ((J i).Y X)) (boxSum s fun i => c i • w.derivationInProof.coneImpl P n (a i) E) ≤
+      have h3 : dist (boxSum s fun i => c i • w.polynomialIdentity P ((J i).Y X)) (boxSum s fun i => c i • w.derivationInProof.localDigitFiltration P n (a i) E) ≤
           s.card * e₀ := by
         refine (distBound_7 s _ _).trans ?_
-        calc ∑ i ∈ s, dist (c i • w.polynomialIdentity P ((J i).Y X)) (c i • w.derivationInProof.coneImpl P n (a i) E) ≤ ∑ _i ∈ s, e₀ := by
+        calc ∑ i ∈ s, dist (c i • w.polynomialIdentity P ((J i).Y X)) (c i • w.derivationInProof.localDigitFiltration P n (a i) E) ≤ ∑ _i ∈ s, e₀ := by
               refine Finset.sum_le_sum fun i hi => ?_
               erw [ArithmeticProofFramework.RadialMetricAction.distIdentity]
               have hci : (c i : ℝ) ≤ 1 := by exact_mod_cast hc i hi
@@ -236,7 +236,7 @@ private theorem addLeAlgebraMap_2 {d algebraMapInProof N T G e Λ G₀ e₀ : �
   have frameInProof_2 : S ≤ 3 * N * G₀ := by rw [hSdef]; nlinarith
   have hLogNonneg : 0 ≤ Real.log (2 * S / e₀) := Real.log_nonneg ((le_div_iff₀ he₀).2 (by nlinarith))
   have hLogBound_38 : Real.log N ≤ T := (Real.log_le_iff_le_exp (by linarith)).2 hN'
-  have differentiableOnEqExp : Real.log (2 * S / e₀) ≤ 3 * T := by
+  have argumentInProof_397 : Real.log (2 * S / e₀) ≤ 3 * T := by
     have h6Impl : 2 * S / e₀ ≤ 6 * N * (G₀ / e₀) := by
       rw [div_le_iff₀ he₀, mul_assoc, div_mul_cancel₀ _ he₀.ne']
       linarith
@@ -250,7 +250,7 @@ private theorem addLeAlgebraMap_2 {d algebraMapInProof N T G e Λ G₀ e₀ : �
           linarith
       _ ≤ 3 * T := by linarith
   have hmid : algebraMapInProof * N * S * Real.log (2 * S / e₀) ≤ algebraMapInProof * N * (3 * N * G₀) * (3 * T) :=
-    mul_le_mul (mul_le_mul_of_nonneg_left frameInProof_2 (by positivity)) differentiableOnEqExp hLogNonneg (by positivity)
+    mul_le_mul (mul_le_mul_of_nonneg_left frameInProof_2 (by positivity)) argumentInProof_397 hLogNonneg (by positivity)
   have hDistGt : algebraMapInProof * N * (3 * N * G₀) * (3 * T) = 9 * (algebraMapInProof * N ^ 2 * T * G₀) := by ring
   have hH : N * G₀ + algebraMapInProof * N * S * Real.log (2 * S / e₀) ≤ G := by
     linarith [hMulBound_25, hAlgebraMapEqBy_28, hmid, hDistGt, hG, hClosedBallMembership]
@@ -356,8 +356,8 @@ theorem NeZeroSubmoduleZModDigitsData.totalDegreeInProof {ω : TotalDegreeRegula
   have hpr : eventProbability (fun o => (ArithmeticProofFramework.ResidueGeometry.lowDigits (P : ℕ) 1 ∘ E) o ≠ w.fractionRingAlgebraMap P 1 (lieLeNorm (w.linearIndependentMemSubmodule β) (X o))) ≤
       eventProbability (fun o => E o ≠ w.fractionRingAlgebraMap P n (lieLeNorm (w.linearIndependentMemSubmodule β) (X o))) :=
     MeasureTheory.measureReal_mono (fun o h h' => h (hred o h')) (MeasureTheory.measure_ne_top _ _)
-  have hcone : w.derivationInProof.coneImpl P n a E = w.derivationInProof.coneImpl P 1 a (ArithmeticProofFramework.ResidueGeometry.lowDigits (P : ℕ) 1 ∘ E) := by
-    unfold ZeroFreeHalfPlane.PairMemDomUpperData.coneImpl
+  have hcone : w.derivationInProof.localDigitFiltration P n a E = w.derivationInProof.localDigitFiltration P 1 a (ArithmeticProofFramework.ResidueGeometry.lowDigits (P : ℕ) 1 ∘ E) := by
+    unfold ZeroFreeHalfPlane.PairMemDomUpperData.localDigitFiltration
     by_cases h7 : 7 ≤ (P : ℕ)
     · simp only [dif_pos h7]
       rw [(Cone.submoduleMatrixEqSpanRange (w.derivationInProof.sys P h7) ha hn hEImpl.1).2]
@@ -369,4 +369,4 @@ theorem NeZeroSubmoduleZModDigitsData.totalDegreeInProof {ω : TotalDegreeRegula
 
 end PairMemDomUpperData
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

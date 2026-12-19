@@ -213,7 +213,7 @@ def ArithmeticEffectiveFormCondition_46 : Prop := SharpInequalityReduction.Prime
 def ArithmeticEffectiveFormCondition_34 : Prop := ∀ G G', Arithmetic.V.EffectiveForm.Lift G G' → MvPolynomialBoundedDegreeCondition_2 G'
 def ArithmeticEffectiveFormCondition_32 : Prop := AddSubgroupMatrixCondition_5 → ∀ G G', Arithmetic.V.EffectiveForm.Lift G G' →
   NumberFieldFinrankCondition_36 G' ∧ CardNumberFieldCondition_8 G'
-def ArithmeticEffectiveFormCondition_58 : Prop := NumberFieldIdealCondition_4 → ∀ G G', Arithmetic.V.EffectiveForm.ClosedConditionDimCondition 1 G G' →
+def ArithmeticEffectiveFormCondition_58 : Prop := NumberFieldIdealCondition_4 → ∀ G G', Arithmetic.V.EffectiveForm.JumpLift 1 G G' →
     CardNumberFieldCondition_14 G → PrimeDenCondition G → CardNumberFieldCondition_8 G →
     MvPolynomialBoundedDegreeCondition_2 G → DenMvPolynomialCondition_5 G'
 def ArithmeticEffectiveFormCondition_49 : Prop := SharpInequalityReduction.PrimeCharPCondition_47 → ∀ G G', Arithmetic.V.EffectiveForm.Lift G G' →

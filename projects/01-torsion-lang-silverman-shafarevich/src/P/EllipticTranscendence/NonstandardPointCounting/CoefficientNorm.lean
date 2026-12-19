@@ -685,7 +685,7 @@ def isTranscendenceBasisEqTrdeg {Λ R I ArithmeticSubmoduleMatrixCarrier : Type}
 def inlInr_133 {Λ I ArithmeticSubmoduleMatrixCarrier : Type} (v : (Λ ⊕ I) ⊕ ArithmeticSubmoduleMatrixCarrier → ℂ) : (Λ → ℂ) × (I → ℂ) × (ArithmeticSubmoduleMatrixCarrier → ℂ) :=
   (fun a => v (Sum.inl (Sum.inl a)), fun i => v (Sum.inl (Sum.inr i)), fun j => v (Sum.inr j))
 
-def coefficientNormImpl {Λ R I ArithmeticSubmoduleMatrixCarrier : Type} (w : (Λ → ℂ) × (R → ℂ) × (I → ℂ) × (ArithmeticSubmoduleMatrixCarrier → ℂ)) : (Λ ⊕ I) ⊕ ArithmeticSubmoduleMatrixCarrier → ℂ :=
+def sumElimDropSecond {Λ R I ArithmeticSubmoduleMatrixCarrier : Type} (w : (Λ → ℂ) × (R → ℂ) × (I → ℂ) × (ArithmeticSubmoduleMatrixCarrier → ℂ)) : (Λ ⊕ I) ⊕ ArithmeticSubmoduleMatrixCarrier → ℂ :=
   Sum.elim (Sum.elim w.1 w.2.2.1) w.2.2.2
 
 theorem analyticAtInlInr_2 (extInProof_102 : MvPowerSeriesCondition_2) (sumFinsuppEquivProdFinsuppInProof_6 : MvPowerSeriesCondition_3) (sumFinsuppEquivProdFinsuppInProof_7 : MvPowerSeriesCondition_4) (sumFinsuppEquivProdFinsuppInProof_5 : NormedCommRingNormedAlgebraCondition) (sumFinsuppEquivProdFinsuppInProof_4 : AnalyticAtCondition_6) (extInProof_101 : MvPowerSeriesElimCondition)
@@ -763,7 +763,7 @@ theorem analyticAtInlInr_2 (extInProof_102 : MvPowerSeriesCondition_2) (sumFinsu
     have hs0 : finsuppSumFinsuppEquivProdFinsupp (0 : Λ ⊕ Fin r →₀ ℕ) (0 : I ⊕ ArithmeticSubmoduleMatrixCarrier →₀ ℕ) = 0 := by simp [finsuppSumFinsuppEquivProdFinsupp]
     rw [hs0] at h1
     rw [h1]; simp
-  · have hL1Impl : Tendsto (coefficientNormImpl (Λ := Λ) (R := Fin r) (I := I) (ArithmeticSubmoduleMatrixCarrier := ArithmeticSubmoduleMatrixCarrier)) (𝓝 0) (𝓝 0) :=
+  · have hL1Impl : Tendsto (sumElimDropSecond (Λ := Λ) (R := Fin r) (I := I) (ArithmeticSubmoduleMatrixCarrier := ArithmeticSubmoduleMatrixCarrier)) (𝓝 0) (𝓝 0) :=
       tendstoGt_27 _ (fun x y => by funext k; rcases k with (i | i) | i <;> rfl)
         (fun c x => by funext k; rcases k with (i | i) | i <;> rfl)
     have hMvPolynomialIdentity_12 := hL1Impl.eventually hEuclideanDomainIdentity

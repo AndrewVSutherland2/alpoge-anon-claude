@@ -14,7 +14,7 @@ open scoped WithZero Polynomial.Bivariate
 namespace Arithmetic.CurveReduction
 
 variable {s : BasisBranchData} {A : Type} [CommRing A] {u : CoreBranchComputableGtBranchData s A} {P : ModelMvPolynomialDualIsHomogeneous A} {c c' : s.σ.Γ} {e : ℕ}
-  {G : ℕ → ℕ} (hG : ValuationCondition G) {i b : ℕ}
+  {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b : ℕ}
 include hG
 
 private theorem powBoundInProof_1712 {l : ℕ} {Q : A[X][Y]} (hQ : (sizeSizeZero A).finsuppEqAdd.size Q ≤ G^[l] b) :
@@ -23,7 +23,7 @@ private theorem powBoundInProof_1712 {l : ℕ} {Q : A[X][Y]} (hQ : (sizeSizeZero
   have h2 : (Q.support.sup fun k => (Q.coeff k).natDegree) ≤ G^[l + 1] b := Finset.sup_le fun k _ => by
     have := (sizeSizeZero A).starRingEndEqPadicAlgCl.aevalIdentityLeMax hG hQ k
     rwa [sizeEqNatDegree] at this
-  exact hG.add_memInProof (i := l + 1) (hG.up h1 (by omega)) h2
+  exact hG.add_le_iterate_succ (i := l + 1) (hG.up h1 (by omega)) h2
 
 theorem ModelMvPolynomialDualIsHomogeneous.LeadingDenominatorCondition.primeEqSubmodule (h : P.LeadingDenominatorCondition u c c' e) (he₀ : 0 < e) (he : e ≤ G^[i] b)
     (hs : s.SizePolyCentreClassesData (G^[i] b)) (hu : u.SizePolyCentreClassesData (sizeSizeZero A) (G^[i] b)) (hP : P.SizePolyCentreClassesData (sizeSizeZero A) (G^[i] b)) :
@@ -50,7 +50,7 @@ theorem ModelMvPolynomialDualIsHomogeneous.LeadingDenominatorCondition.primeEqSu
     rw [sizeEqNatDegree] at this
     exact hG.up this (by omega)
   have hpn : (P.lcInvCoeff ^ e).natDegree ≤ G^[i + 20] b := by
-    have := (sizeSizeZero A).starRingEndEqPadicAlgCl.derivIdealSheafIterate_pow_le hG (hP.sizeLePow_13 hG) (hG.up he (by omega))
+    have := (sizeSizeZero A).starRingEndEqPadicAlgCl.size_pow_le_iterate_succ hG (hP.sizeLePow_13 hG) (hG.up he (by omega))
     rw [sizeEqNatDegree] at this
     exact hG.up this (by omega)
   have hd1Impl : 1 ≤ G^[i + 20] b := hG.logBound_2
@@ -58,11 +58,11 @@ theorem ModelMvPolynomialDualIsHomogeneous.LeadingDenominatorCondition.primeEqSu
     have h1 : G^[i + 20] b + 1 ≤ G^[i + 21] b := hG.succLeCastSucc le_rfl
     have h2 : (G^[i + 20] b + 1) ^ 2 ≤ G^[i + 22] b := by
       rw [sq]
-      exact hG.mulLeMax h1 h1
+      exact hG.mul_le_iterate_succ h1 h1
     have h3 : G^[i + 20] b * (G^[i + 20] b + 1) ^ 2 ≤ G^[i + 23] b :=
-      hG.mulLeMax (i := i + 22) (hG.up le_rfl (by omega)) h2
+      hG.mul_le_iterate_succ (i := i + 22) (hG.up le_rfl (by omega)) h2
     have h4 : 14 * (G^[i + 20] b * (G^[i + 20] b + 1) ^ 2) ≤ G^[i + 24] b :=
-      hG.mulLeMax (i := i + 23) (hG.subalgebraBound (i := i + 21) (by norm_num)) h3
+      hG.mul_le_iterate_succ (i := i + 23) (hG.subalgebraBound (i := i + 21) (by norm_num)) h3
     exact hG.up (hG.succLeCastSucc h4) (by omega)
   generalize G^[i + 20] b = d at hNdImpl detFinThree_13 hnum hden hpc hwc hn ha hpn hd1Impl hk
   refine ⟨14 * (d * (d + 1) ^ 2) + 1, hk, fun p _ j j' m hm => ?_⟩
@@ -115,12 +115,12 @@ theorem ModelMvPolynomialDualIsHomogeneous.LeadingDenominatorCondition.primeEqSu
   have hAddEqMulLeMulRight : 4 * m ≤ p + 1 := (Nat.mul_le_mul_right m hMemIccIdentity).trans (by omega)
   have hmp : (m : ℤ) + p + 2 ≤ 4 * p := by omega
   have hD0 : (0 : ℤ) ≤ (d : ℤ) * ((d : ℤ) + 1) ^ 2 := by positivity
-  have hr' : D.valueImpl B (p + 1) ∈ Φ.F ((14 * (d * (d + 1) ^ 2) * p : ℕ) : ℤ) 1 := by
+  have hr' : D.traceResidue B (p + 1) ∈ Φ.F ((14 * (d * (d + 1) ^ 2) * p : ℕ) : ℤ) 1 := by
     refine Φ.sMemSubmodule hr ?_ le_rfl
     push_cast
     nlinarith [mul_le_mul_of_nonneg_right hmp hD0]
   rw [hΦ, subfieldCarrierIffSubmodule] at hr'
-  refine ⟨D.valueImpl B (p + 1), monotoneInProof_3 subset_rfl (le_of_eq (by ring)) hr', fun x C => ?_⟩
+  refine ⟨D.traceResidue B (p + 1), monotoneInProof_3 subset_rfl (le_of_eq (by ring)) hr', fun x C => ?_⟩
   rw [h.subfieldEqMatrix he₀ C hm]
   set ev := Pi.evalRingHom (fun _ : IsPointWittVectorCondition p A => ResidueGeometry.PrimeFieldClosure p) x with logHeightLeFinrank
   have hz : ev.comp (toFunCoeff.comp g) = toFunCoeff.comp x.matrixInProof_168 := by
@@ -133,7 +133,7 @@ theorem ModelMvPolynomialDualIsHomogeneous.LeadingDenominatorCondition.primeEqSu
   have hordle : B.map (mapRingHom ev) = (P.basisInProof_2 u c j j' m (p + 1)).map (mapRingHom x.existsPresheafStalk) := by
     rw [hBdefImpl, Polynomial.map_map, mapRingHom_comp]
     rfl
-  change _ = ev (D.valueImpl B (p + 1))
+  change _ = ev (D.traceResidue B (p + 1))
   rw [NumDenMapRingHomData.valueEqEval_2 D monicInProof_33 hm' ev B (p + 1), hDx, hordle]
 
 end Arithmetic.CurveReduction

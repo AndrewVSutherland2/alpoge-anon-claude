@@ -42,8 +42,8 @@ theorem coeffEqSupport [IsAddTorsionFree W] (w : valuationSubringInProof_5 p W) 
   obtain ⟨-, -, valuationBound, -, -, n, ε, o, pr⟩ := e1 p W m U w
   obtain ⟨-, d, d1, d2, -⟩ := e3Impl p W m U w
   have hW := w.2.1.2.toIsHausdorff
-  have hS : IsHausdorff (idealValuationSubring p (PadicFrobenius.SubmoduleSystemMatrixCondition m W)) (PadicFrobenius.SubmoduleSystemMatrixCondition m W) := ⟨fun f h => MvPowerSeries.ext fun s => mvPowerSeriesDvdDiagonal hW fun i => by
-    obtain ⟨g, rfl⟩ : (p : PadicFrobenius.SubmoduleSystemMatrixCondition m W) ^ i ∣ f := by
+  have hS : IsHausdorff (idealValuationSubring p (PadicFrobenius.FinMvPowerSeries m W)) (PadicFrobenius.FinMvPowerSeries m W) := ⟨fun f h => MvPowerSeries.ext fun s => mvPowerSeriesDvdDiagonal hW fun i => by
+    obtain ⟨g, rfl⟩ : (p : PadicFrobenius.FinMvPowerSeries m W) ^ i ∣ f := by
       simpa only [SModEq.zero, smul_eq_mul, Ideal.mul_top, Ideal.span_singleton_pow, mem_span_singleton] using h i
     rw [← map_natCast MvPowerSeries.C, ← map_pow, MvPowerSeries.coeff_C_mul]
     exact dvd_mul_right _ _⟩

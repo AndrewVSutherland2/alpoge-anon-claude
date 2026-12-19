@@ -13,10 +13,10 @@ noncomputable section
 namespace PureShimuraBounds.W.ExistsNormLeMemClosedBallIffNormTheory
 open Matrix PureShimura PureShimura.InvariantKernel PureShimuraBounds.submoduleInProof_47
 open PureShimura.W (idealEqLog matrixInProof_6 aevalIff_2 SecNilIsNilpotentSecData subgroupRingAut IsStarProjectionCondition PrimeMatrixCondition TrdegOverCondition_2)
-open PureShimuraBounds.K (sAImpl mulIdentity subgroupEquivEval)
+open PureShimuraBounds.K (sAImpl mulIdentity le_seq_of_le)
 
 def SubalgebraSubmoduleCondition_2 : Prop := ∀ (D₀ : Dt) y₀ (s : FlipCondition D₀.n ℚ) P₀ n R, mvPowerSeries_3 D₀ R → n ≤ R → MvPolynomialMatrixCondition ℝ R y₀ → subalgebraInProof_3 R s → IsStarProjectionCondition D₀ → y₀ ∈ D₀.X →
-  (∀ ω ∈ TrdegOverCondition_2 D₀, ω * s = s * ω) → idealMvPolynomial_6 D₀ P₀ → (∀ W : Submodule ℝ (MatrixMvPolynomialCondition D₀.n ℝ), (∀ x ∈ W, P₀ *ᵥ x = x ∧ x ⬝ᵥ isKillingDistinct D₀.L ℝ *ᵥ x = 0 ∧
+  (∀ ω ∈ TrdegOverCondition_2 D₀, ω * s = s * ω) → idealMvPolynomial_6 D₀ P₀ → (∀ W : Submodule ℝ (MatrixMvPolynomialCondition D₀.n ℝ), (∀ x ∈ W, P₀ *ᵥ x = x ∧ x ⬝ᵥ killingMatrix D₀.L ℝ *ᵥ x = 0 ∧
     ∀ v ∈ D₀.pp y₀, matrixInProof_6 s *ᵥ v = v → ad D₀.L ℝ v *ᵥ x ∈ W) → W = ⊥) → ∀ (D : Dt) ι (Y : ℕ) (t : FlipCondition D.n ℚ), IsStarProjectionCondition D → D.n ≤ n → PrimeMatrixCondition D₀ D ι Y Y →
   t * ι = ι * s → (∀ ω ∈ TrdegOverCondition_2 D, ω * t = t * ω) → ∀ l α, N.IsUnitCondition D α → l * α = α * matrixInProof_6 t → IsAlgebraicInlIdentityCondition D l (α *ᵥ aevalIff_2 ι y₀) → ∀ (Z k : ℕ) f, 0 < k → D.OpensDifferentiableAtToMulData f →
   (∀ x ∈ subgroupRingAut D l, idealEqLog D k f x ≤ 1) → ∀ x ∈ subgroupRingAut D l, SecNilIsNilpotentSecData D Z x →
@@ -32,8 +32,8 @@ theorem mulIdentityAckMonoRight (nd : submoduleInProof_47.PolynomialEvalConditio
   obtain ⟨P₂, i₂, r₂⟩ := InvLeIffOneLeMulNormLePiNormTheory.uniformPoints_13 D₀ D ι Y Y _ y₀ s t P₁ s₀ s₁ toAffinePoint m e c c' i₁ r₁
   obtain ⟨i₃, r₃⟩ := InvLeIffOneLeMulNormLePiNormTheory.mulNonsingInvMulAssoc D _ _ _ u P₂ α a e' i₂ r₂
   have dt := toAffinePoint.2.2.2.2.1
-  exact nd D _ u _ (A 891 R) _ _ Y Z k (countableMvPolynomial D.n) f (notBallCountable _ _ (subgroupEquivEval (sAImpl b) _ 891)) (Nat.cast_le.2 (by
-    unfold countableMvPolynomial SiegelModularVarieties.N.polynomialIdentity; exact subgroupEquivEval (sAImpl b) _ 891)) (lamBinEntropy fractionRingAlgebraMap l2Impl _) (subgroupEquivEval (sAImpl b) _ 891) (existsMemPtsSubMembership _ D Y le_rfl s₁ dt) s₁ dt v i₃ r₃
+  exact nd D _ u _ (A 891 R) _ _ Y Z k (countableMvPolynomial D.n) f (notBallCountable _ _ (le_seq_of_le (sAImpl b) _ 891)) (Nat.cast_le.2 (by
+    unfold countableMvPolynomial SiegelModularVarieties.N.polynomialIdentity; exact le_seq_of_le (sAImpl b) _ 891)) (lamBinEntropy fractionRingAlgebraMap l2Impl _) (le_seq_of_le (sAImpl b) _ 891) (existsMemPtsSubMembership _ D Y le_rfl s₁ dt) s₁ dt v i₃ r₃
     ((powBoundCastLeLe (ValInvImpTheory.coeffEqSupport b (by omega))).trans_eq (congrArg _ ValInvImpTheory.addIdentity_4))
 
 theorem matrixEqOne_128 {n : ℕ} : matrixInProof_6 (1 : FlipCondition n ℚ) = 1 := Matrix.map_one _ Rat.cast_zero Rat.cast_one
@@ -52,7 +52,7 @@ theorem subIdentity_39 (s₀ : IsStarProjectionCondition D₀) (D : Dt) (ι) (X 
   rw [one_apply]
   split_ifs
   exacts [⟨this, this⟩, ⟨R.zero_le, this⟩]
-theorem mulIdentityPolynomialIdentity (toAffinePoint : FixedLocusForms.ContainsSpecialLinearAevalIff) (hk : FixedLocusForms.SubsemiringDepMatrixCondition_3) {y₀ t₀} (c : InvariantKernel.CutOutInWeightImpl D₀ y₀ t₀) (ay : MvPolynomialMatrixCondition ℝ R y₀) (sq : ∀ i, subalgebraInProof_3 R (t₀ i)) (D : Dt) (ι X t) (s : IsStarProjectionCondition D)
+theorem mulIdentityPolynomialIdentity (toAffinePoint : FixedLocusForms.ContainsSpecialLinearAevalIff) (hk : FixedLocusForms.SubsemiringDepMatrixCondition_3) {y₀ t₀} (c : InvariantKernel.FixingInvolutionPair D₀ y₀ t₀) (ay : MvPolynomialMatrixCondition ℝ R y₀) (sq : ∀ i, subalgebraInProof_3 R (t₀ i)) (D : Dt) (ι X t) (s : IsStarProjectionCondition D)
     (l' : D.n ≤ n) (b : PrimeMatrixCondition D₀ D ι X X) (e : W.matrixInProof_7 D ι t₀ t) (i : Fin 2) : FixedLocusForms.MatrixCondition_45 (A 892 R) D X t i := by
   intro B Z k f mvPolynomialInProof hf u natDegreeEqQ x m valuationLePow polynomialMvPolynomial
   obtain ⟨_, _, -, hB⟩ := toAffinePoint D₀ y₀ t₀ c n

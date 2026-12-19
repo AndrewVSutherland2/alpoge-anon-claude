@@ -2,7 +2,7 @@ import Mathlib
 import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.LSeriesContinuation.AevalIdentity
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace LSeriesContinuation
 
@@ -59,4 +59,4 @@ theorem fractionalIdealDistinct {ι : Type*} [Fintype ι] (J : ι → (Ideal (�
 
 end LSeriesContinuation
 
-end DeductionImpl
+end ClassFieldTheory

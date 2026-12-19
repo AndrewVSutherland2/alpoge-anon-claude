@@ -8,7 +8,7 @@ open Module Submodule Matrix
 theorem mulMemOfReal (n : ℤ) : (n : ℝ) ≠ 1 / 2 := fun h => by
   have : (2 * n : ℤ) = 1 := by exact_mod_cast (show (2 * n : ℝ) = 1 by rw [h]; norm_num)
   omega
-theorem fueterPolyaConjectureStatement {c : ℝ} (h : ∀ f : ℝ →ₗ[ℚ] ℚ, f 1 = 0 ∨ f 1 = 1 → ∃ n : ℤ, (n : ℝ) = f c) : ∃ n : ℤ, (n : ℝ) = c := by
+theorem exists_int_eq_of_forall_rat_dual {c : ℝ} (h : ∀ f : ℝ →ₗ[ℚ] ℚ, f 1 = 0 ∨ f 1 = 1 → ∃ n : ℤ, (n : ℝ) = f c) : ∃ n : ℤ, (n : ℝ) = c := by
   by_cases m : c ∈ span ℚ {(1 : ℝ)}
   · obtain ⟨q, rfl⟩ := mem_span_singleton.1 m
     obtain ⟨f, e⟩ := Module.Projective.exists_dual_eq_one ℚ (one_ne_zero (α := ℝ))
@@ -35,7 +35,7 @@ theorem residualByPow (f : ℝ →ₗ[ℚ] ℚ) : ∃ T : E →+ E, (∀ z j, b.
 theorem aevalEqZero_3 (b' : Basis ι' ℝ E') (hb' : ∀ z, z ∈ Λ' ↔ ∀ i, ∃ n : ℤ, (n : ℝ) = b'.repr z i) (U : Submodule ℝ (E × E'))
     (rat : ∀ w ∈ U, w ∈ span ℝ {w | w ∈ U ∧ w.1 ∈ Λ ∧ w.2 ∈ Λ'}) (K : ∀ l ∈ Λ, ∀ z, (l, z) ∈ U → ∀ m : ℕ, m ≠ 0 → m • z ∈ Λ' → z ∈ Λ') :
     (∀ l ∈ Λ, ∀ z, (l, z) ∈ U → z ∈ Λ') ∧ ∀ z, (0, z) ∈ U → z = 0 := by
-  have k : ∀ l ∈ Λ, ∀ z, (l, z) ∈ U → z ∈ Λ' := fun l m z u => (hb' z).2 fun j => fueterPolyaConjectureStatement fun f o => by
+  have k : ∀ l ∈ Λ, ∀ z, (l, z) ∈ U → z ∈ Λ' := fun l m z u => (hb' z).2 fun j => exists_int_eq_of_forall_rat_dual fun f o => by
     obtain ⟨T, -, t⟩ := residualByPow b hb f
     obtain ⟨T', s', t'⟩ := residualByPow b' hb' f
     have a : ∀ r : ℝ, (T (r • l), T' (r • z)) ∈ U := span_induction (p := fun w _ => ∀ r : ℝ, (T (r • w.1), T' (r • w.2)) ∈ U)
@@ -64,7 +64,7 @@ theorem eNNRealIdentity (g g' : ℕ) : ∃ A : ((Fin g → ℂ) × (Fin g' → �
       map_add' := fun v w => funext fun i => Fin.addCases (fun i => by simp) (fun i => by simp) i
       map_smul' := fun c w => funext fun i => Fin.addCases (fun i => by simp) (fun i => by simp) i }, fun _ => rfl⟩
 
-theorem evalDistinctEqComapSubmodule {g g' : ℕ} {G ι ι' : Type} [AddCommGroup G] [Fintype ι] [Fintype ι'] {Λ : AddSubgroup (Fin g → ℂ)} {Λ' : AddSubgroup (Fin g' → ℂ)}
+theorem exists_matrix_lattice_compat {g g' : ℕ} {G ι ι' : Type} [AddCommGroup G] [Fintype ι] [Fintype ι'] {Λ : AddSubgroup (Fin g → ℂ)} {Λ' : AddSubgroup (Fin g' → ℂ)}
     {u : AddSubgroup ((Fin g → ℂ) × G)} {u' : AddSubgroup ((Fin g' → ℂ) × G)} (b : Basis ι ℝ (Fin g → ℂ)) (hb : ∀ z, z ∈ Λ ↔ ∀ i, ∃ n : ℤ, (n : ℝ) = b.repr z i)
     (b' : Basis ι' ℝ (Fin g' → ℂ)) (hb' : ∀ z, z ∈ Λ' ↔ ∀ i, ∃ n : ℤ, (n : ℝ) = b'.repr z i) (on : ∀ a, ∃ z, (z, a) ∈ u) (hcovInProof : ∀ a, ∃ z, (z, a) ∈ u')
     (k : ∀ z, (z, 0) ∈ u ↔ z ∈ Λ) (k' : (∀ z, (z, 0) ∈ u' ↔ z ∈ Λ') ∧ ∀ a, (0, a) ∈ u' → a = 0) (tor : ∀ z (n : ℕ), n ≠ 0 → n • z ∈ Λ' → ∃ a, (z, a) ∈ u')

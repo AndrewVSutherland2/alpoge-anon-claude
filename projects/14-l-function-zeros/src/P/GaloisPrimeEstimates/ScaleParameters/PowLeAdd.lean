@@ -16,8 +16,8 @@ variable (w : PairMemDomUpperData) {sc : UltrafilterTendstoAtTopRepData}
 
 theorem PairMemDomUpperData.matrixEqCone (P : Nat.Primes) (h7 : 7 ≤ (P : ℕ)) {n : ℕ} {a b : ℕ → ℝ → ℝ≥0} (ha : MeasurableCondition n a)
     (hb : MeasurableCondition n b) {E : MixedSampleSpace → ZMod ((P : ℕ) ^ n)} (hE : IsUniformLocal E) :
-    conePairing (w.coneImpl P n a E) (w.coneImpl P n b E) = Cone.cardEqT P n a b := by
-  unfold PairMemDomUpperData.coneImpl
+    conePairing (w.localDigitFiltration P n a E) (w.localDigitFiltration P n b E) = Cone.cardEqT P n a b := by
+  unfold PairMemDomUpperData.localDigitFiltration
   rw [dif_pos h7, dif_pos h7, ((w.core P).isometryDistEqEq_2 _ _).1]
   exact Cone.matrixIdentity_47 (w.sys P h7) ha hb hE
 

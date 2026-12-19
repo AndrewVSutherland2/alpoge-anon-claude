@@ -1,5 +1,5 @@
 module
-public import P.EffectiveHeightBounds.FormHeights.ComputableComputableCondition2
+public import P.EffectiveHeightBounds.FormHeights.IsNondegenerateBases
 
 @[expose] public section
 
@@ -31,7 +31,7 @@ def AddSubgroupCondition_7 {k : ℕ} (E : Set (Fin k → ℤ)) : Prop :=
 def CardCondition_22 {ι R : Type} [AddCommMonoid R] (y : ι → R) (I : Finset ι) : Prop :=
   2 ≤ I.card ∧ (∀ i ∈ I, y i ≠ 0) ∧ ∑ i ∈ I, y i = 0 ∧ ∀ J ⊂ I, J.Nonempty → ∑ i ∈ J, y i ≠ 0
 
-def ArithmeticRothCondition_43 {s L D : ℕ} (q : Fin s → ℕ) (C : Fin L → Fin s → ℤ) (C' : Fin L → Fin D → ℤ)
+def SolvesPowerLinearSystem {s L D : ℕ} (q : Fin s → ℕ) (C : Fin L → Fin s → ℤ) (C' : Fin L → Fin D → ℤ)
     (b : Fin L → ℤ) (n : Fin s → ℕ) (z : Fin D → ℤ) : Prop :=
   ∀ r, ∑ i, C r i * (q i : ℤ) ^ n i + ∑ d, C' r d * z d = b r
 
@@ -47,11 +47,11 @@ def rangeInProof_27 (A : ℕ → ℕ) (s G P : ℕ) : ℕ :=
 def succMaxLe (A : ℕ → ℕ) (s L H : ℕ) : ℕ :=
   factorialInProof_34 L H + (factorialInProof_34 L H).factorial + (s + 2) * rangeInProof_27 A s (factorialInProof_126 L H) (H + 1)
 
-def arithmeticRoth_73 (A : ℕ → ℕ) (s L H : ℕ) : ℕ := (H + 1) + s * (H + 1) * (H + 1) ^ succMaxLe A s L H
+def linearRhsBound (A : ℕ → ℕ) (s L H : ℕ) : ℕ := (H + 1) + s * (H + 1) * (H + 1) ^ succMaxLe A s L H
 
 def factorialInProof_68 (A : ℕ → ℕ) (s L D H : ℕ) : ℕ :=
   succMaxLe A s L H + factorialInProof_34 L H +
-    L * factorialInProof_34 L H * (arithmeticRoth_73 A s L H + D * (H + 1) * factorialInProof_34 L H)
+    L * factorialInProof_34 L H * (linearRhsBound A s L H + D * (H + 1) * factorialInProof_34 L H)
 
 section htsInProof_4
 

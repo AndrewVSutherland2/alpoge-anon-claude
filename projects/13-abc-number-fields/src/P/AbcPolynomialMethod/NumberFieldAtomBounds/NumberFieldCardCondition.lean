@@ -311,10 +311,10 @@ open scoped NNReal BigOperators
 noncomputable section
 namespace Arithmetic.ConstantTuple.RuleSystem.Over
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial NumberField Arithmetic.AllDegreesForm Arithmetic.AllDegreesForm.MvPolynomialEvalCondition_2
-  ConstantTuple.PlaceImpl ConstantTuple.ContainsSpecialLinearNumberField
+  ConstantTuple.BottomCoordinate ConstantTuple.ContainsSpecialLinearNumberField
 open ArithmeticProofFramework.PrimePowerModules (submoduleInProof_6 finrankInProof)
 
-section uniformMordellCountSharpEqRoot
+section Auxiliary
 variable {L V : Type} [DecidableEq L] {p : ℕ} [Fact p.Prime] {dep : L → ℕ} {N : ℝ}
   {y : V → L → WittVectorSubfieldCarrier p}
 
@@ -348,7 +348,7 @@ private theorem qMemSubmoduleSubfield_3 {v : V} {T : Finset L} {θ : ℝ} {Q : i
     (hQ : Q ∈ submoduleDep_4 dep (ResidueGeometry.PrimeFieldClosure p) (y v) (valuationLtOne_2 T) (θ * N)) :
     Q ∈ submoduleSubfield_18 p dep N y (.atom (.t v T θ)) :=
   submoduleSubfieldIffDep_2.2 ⟨h, hQ⟩
-end uniformMordellCountSharpEqRoot
+end Auxiliary
 
 private theorem depEqCoeff_3 {L : Type} {dep : L → ℕ} {p : ℕ} [Fact p.Prime]
     (y : Pt p L (ResidueGeometry.PrimeFieldClosure p)) (l : L)

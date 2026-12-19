@@ -98,7 +98,7 @@ theorem TranscendentalTranscendentalMonic.mvPolynomialIffPowerSeries (h : Transc
   · rintro ⟨w, rfl⟩
     rw [map_mul, h.aeval_eq_zero, zero_mul]
 
-theorem TranscendentalTranscendentalMonic.isomorphicImpl {G' : k[X][Y]} (h : TranscendentalTranscendentalMonic x y G) (h' : TranscendentalTranscendentalMonic x y G') :
+theorem TranscendentalTranscendentalMonic.unique {G' : k[X][Y]} (h : TranscendentalTranscendentalMonic x y G) (h' : TranscendentalTranscendentalMonic x y G') :
     G = G' :=
   eq_of_monic_of_associated h.monic h'.monic <| associated_of_dvd_dvd
     (h.mvPolynomialIffPowerSeries.1 h'.aeval_eq_zero) (h'.mvPolynomialIffPowerSeries.1 h.aeval_eq_zero)

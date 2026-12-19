@@ -14,13 +14,13 @@ theorem mNeMul {x : ℂ} (h : IsAlgebraic ℚ x) : ∃ (m : ℤ) (c : ℕ), m �
   · exact (aeval_algHom_apply σ.toRingHom.toIntAlgHom _ _).trans (by rw [minpoly.aeval, map_zero])
   · linarith [Nat.le_ceil C, Real.add_one_le_exp (⌈C⌉₊ : ℝ)]
 
-theorem submoduleEqTop_2 {G : Set ℂ} {B : ℝ} (constantZeroImpl : 0 ≤ B) (h : ∀ x ∈ G, PowLePowRightOneLeTwoCondition B x) [FiniteDimensional ℚ (IntermediateField.adjoin ℚ G)] :
+theorem submoduleEqTop_2 {G : Set ℂ} {B : ℝ} (argumentInProof_141 : 0 ≤ B) (h : ∀ x ∈ G, PowLePowRightOneLeTwoCondition B x) [FiniteDimensional ℚ (IntermediateField.adjoin ℚ G)] :
     Submodule.span ℚ {x : IntermediateField.adjoin ℚ G | PowLePowRightOneLeTwoCondition (finrank ℚ (IntermediateField.adjoin ℚ G) * B) x} = ⊤ := by
   obtain ⟨V, hV⟩ : ∃ V : ℕ → Submodule ℚ (IntermediateField.adjoin ℚ G), ∀ j, V j = Submodule.span ℚ {x | PowLePowRightOneLeTwoCondition (j * B) x.1} :=
     ⟨_, fun _ => rfl⟩
   have finsuppAntidiagIffDegree : Monotone V := fun i j l => by
     rw [hV, hV]
-    exact Submodule.span_mono fun x a => W.ConsInjectiveIffLinearIndependentTheory.mono a (mul_le_mul_of_nonneg_right (Nat.cast_le.2 l) constantZeroImpl)
+    exact Submodule.span_mono fun x a => W.ConsInjectiveIffLinearIndependentTheory.mono a (mul_le_mul_of_nonneg_right (Nat.cast_le.2 l) argumentInProof_141)
   obtain ⟨j, hj, e⟩ : ∃ j ≤ finrank ℚ (IntermediateField.adjoin ℚ G), V (j + 1) ≤ V j := by
     by_contra n
     push Not at n
@@ -84,7 +84,7 @@ theorem baseThreePos_4 (S : EvenAevalIdentityValuationData) : SubalgebraNumberFi
   refine ⟨c + 7, fun y k η ⟨hy, fd, aevalIdentity_14, rk⟩ ⟨hValuePos_3, s, s0, hs⟩ => ?_⟩
   obtain ⟨j, z⟩ := Function.ne_iff.1 (bs.model.ne y hy)
   obtain ⟨N, w, inlInr_2, e, hw, -⟩ := idealEqLog (hs j).1 (hs j).2 (mul_ne_zero s0 z)
-  have finsuppStrictBound : w * s ≠ 0 := mul_ne_zero (by rintro rfl; exact Int.cast_ne_zero.2 inlInr_2 (e.symm.trans (mul_zero _))) s0
+  have argumentInProof_399 : w * s ≠ 0 := mul_ne_zero (by rintro rfl; exact Int.cast_ne_zero.2 inlInr_2 (e.symm.trans (mul_zero _))) s0
   have hb : ∀ i, PowLePowRightOneLeTwoCondition (finrank ℚ k * η) (w * s * (S.C D).θ 3 y i) := fun i =>
     (mul_assoc w s _).symm ▸ W.ConsInjectiveIffLinearIndependentTheory.mono (W.ConsInjectiveIffLinearIndependentTheory.mul hw (hs i).2) (le_of_eq (by ring))
   obtain ⟨G, hG⟩ : ∃ G : Set ℂ, G = insert (m * (S.C D).ζ 3) (Set.range fun i => w * s * (S.C D).θ 3 y i) := ⟨_, rfl⟩
@@ -98,11 +98,11 @@ theorem baseThreePos_4 (S : EvenAevalIdentityValuationData) : SubalgebraNumberFi
       rwa [show s * (S.C D).θ 3 y j * w * ((S.C D).θ 3 y i / (S.C D).θ 3 y j) = w * s * (S.C D).θ 3 y i by field_simp] at this)
   haveI := FiniteDimensional.of_injective (IntermediateField.inclusion le).toLinearMap (IntermediateField.inclusion_injective le)
   haveI : NumberField (IntermediateField.adjoin ℚ G) := ⟨⟩
-  have submoduleInProof_8 : ∀ i, w * s * (S.C D).θ 3 y i ∈ IntermediateField.adjoin ℚ G := fun i =>
+  have argumentInProof_510 : ∀ i, w * s * (S.C D).θ 3 y i ∈ IntermediateField.adjoin ℚ G := fun i =>
     IntermediateField.subset_adjoin _ _ (hG ▸ Or.inr ⟨i, rfl⟩)
   have p0 : 0 ≤ finrank ℚ k * η := by positivity
-  refine ⟨_, inferInstance, le, ⟨hy, inferInstance, ?_, fun i i' => mul_div_mul_left _ _ finsuppStrictBound ▸ div_mem (submoduleInProof_8 i) (submoduleInProof_8 i')⟩,
-    ⟨p0, _, finsuppStrictBound, fun i => ⟨submoduleInProof_8 i, hb i⟩⟩, (discrLeFinrank_2 (submoduleEqTop_2 (B := finrank ℚ k * η + c) (by positivity) ?_)).trans ?_⟩
+  refine ⟨_, inferInstance, le, ⟨hy, inferInstance, ?_, fun i i' => mul_div_mul_left _ _ argumentInProof_399 ▸ div_mem (argumentInProof_510 i) (argumentInProof_510 i')⟩,
+    ⟨p0, _, argumentInProof_399, fun i => ⟨argumentInProof_510 i, hb i⟩⟩, (discrLeFinrank_2 (submoduleEqTop_2 (B := finrank ℚ k * η + c) (by positivity) ?_)).trans ?_⟩
   · have := div_mem (IntermediateField.subset_adjoin ℚ G (hG.ge (Or.inl rfl))) (intCast_mem _ m)
     rwa [mul_div_cancel_left₀ _ (Int.cast_ne_zero.2 m0)] at this
   · rw [hG]

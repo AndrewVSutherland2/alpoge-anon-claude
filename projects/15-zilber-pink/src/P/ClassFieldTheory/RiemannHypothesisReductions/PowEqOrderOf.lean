@@ -4,9 +4,9 @@ import P.ClassFieldTheory.RiemannHypothesisReductions.IsPrimePowIdeal
 import P.ClassFieldTheory.RiemannHypothesisReductions.IdealEqOrderOf
 import P.ClassFieldTheory.RiemannHypothesisReductions.HeightOneSpectrumEqTotient
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
-namespace SchemeSettingImpl
+namespace CyclotomicZetaFactorization
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
 
@@ -14,13 +14,13 @@ variable {N : ℕ} [NeZero N] {K : Type*} [Field K] [NumberField K] [IsCyclotomi
 
 theorem powEqOrderOf {p k : ℕ} (hp : p.Prime) (coprimeCard : ¬ p ∣ N)
     (hk : 1 ≤ k) :
-    InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumIcc_2 K (p ^ k) =
+    DedekindZetaLogDeriv.heightOneSpectrumIcc_2 K (p ^ k) =
       if orderOf (p : ZMod N) ∣ k then (N.totient : ℝ) * Real.log p else 0 := by
   classical
   have hcard := heightOneSpectrumEqTotient (K := K) hp coprimeCard
   set f := orderOf (p : ZMod N) with hf
   have coeffInProof_52 : 0 < N.totient := Nat.totient_pos.mpr (NeZero.pos N)
-  have rEqZero : 0 < f := by
+  have argumentInProof_438 : 0 < f := by
     rcases Nat.eq_zero_or_pos f with h | h
     · rw [h, mul_zero] at hcard; omega
     · exact h
@@ -52,14 +52,14 @@ theorem powEqOrderOf {p k : ℕ} (hp : p.Prime) (coprimeCard : ¬ p ∣ N)
         · intro j _ hj
           rw [if_neg]
           intro h
-          exact hj (Nat.eq_of_mul_eq_mul_left rEqZero h)
+          exact hj (Nat.eq_of_mul_eq_mul_left argumentInProof_438 h)
         · intro hm'
           exfalso
           apply hm'
           rw [Finset.mem_Icc]
           refine ⟨hm, ?_⟩
           calc m ≤ p ^ m := (Nat.lt_pow_self hp.one_lt).le
-            _ ≤ p ^ (f * m) := Nat.pow_le_pow_right hp.pos (Nat.le_mul_of_pos_left m rEqZero)
+            _ ≤ p ^ (f * m) := Nat.pow_le_pow_right hp.pos (Nat.le_mul_of_pos_left m argumentInProof_438)
       · apply Finset.sum_eq_zero
         intro j _
         rw [if_neg]
@@ -71,7 +71,7 @@ theorem powEqOrderOf {p k : ℕ} (hp : p.Prime) (coprimeCard : ¬ p ∣ N)
       rw [if_neg]
       intro h
       exact hvImpl (asIdealMembership_2 v hp (Finset.mem_Icc.mp hj).1 h)
-  rw [InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumIcc_2, finsum_congr hinner]
+  rw [DedekindZetaLogDeriv.heightOneSpectrumIcc_2, finsum_congr hinner]
   rw [finsum_eq_sum_of_support_subset (s := hS.toFinset)]
   · rw [Finset.sum_congr rfl (g := fun _ => if f ∣ k then (f : ℝ) * Real.log p else 0)
       (fun v hvImpl => if_pos (show (p : 𝓞 K) ∈ v.asIdeal from (Set.Finite.mem_toFinset hS).mp hvImpl))]
@@ -89,6 +89,6 @@ theorem powEqOrderOf {p k : ℕ} (hp : p.Prime) (coprimeCard : ¬ p ∣ N)
     exact hvImpl (if_neg h)
 
 
-end SchemeSettingImpl
+end CyclotomicZetaFactorization
 
-end DeductionImpl
+end ClassFieldTheory

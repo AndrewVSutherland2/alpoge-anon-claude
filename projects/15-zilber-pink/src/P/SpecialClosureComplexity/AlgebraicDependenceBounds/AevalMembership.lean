@@ -8,7 +8,7 @@ open MvPolynomial W W.LtPowSelfAddOneLeExpTheory A K
 def subringIdentity {e : ℕ} (s : Fin (e + 1) → ℂ) (a G : ℂ) (m : ℕ) (o : Option (Option (Fin e))) : ℂ :=
   o.elim (G / s 0 ^ m) (·.elim (a / s 0) fun j => s j.succ / s 0)
 
-theorem evalNeZero_8 {α : Type} {Y : Set α} {e : ℕ} {s : α → Fin (e + 1) → ℂ} (h : AlgebraicIndependentIntermediate Y s) (F : MvPolynomial (Fin e) ℂ)
+theorem eq_zero_of_forall_eval_div_eq_zero {α : Type} {Y : Set α} {e : ℕ} {s : α → Fin (e + 1) → ℂ} (h : AlgebraicIndependentIntermediate Y s) (F : MvPolynomial (Fin e) ℂ)
     (k : ∀ x ∈ Y, s x 0 ≠ 0 → eval (fun j => s x j.succ / s x 0) F = 0) : F = 0 := by
   obtain ⟨N, R, a, b⟩ : ∃ N, ∃ R : MvPolynomial (Fin (e + 1)) ℂ, R.IsHomogeneous N ∧ ∀ x : Fin (e + 1) → ℂ, x 0 ≠ 0 →
       eval x R = x 0 ^ N * eval (fun j => x j.succ / x 0) F := by
@@ -75,12 +75,12 @@ variable (w z β A lam d₁ d₂ i) in
 abbrev aevalMembership (x : MatrixMvPolynomialCondition D.n ℝ) : Option (Option (Fin (existsFderivContDiff D))) → ℂ :=
   subringIdentity (sAImpl z A x) (d₁ * z x i) (d₂ * (lam * pderivDivisibility D β (sAImpl z A) x ^ w)) (w * (existsFderivContDiff D + 1) + 1)
 
-theorem aevalMembershipDistinct_2 (bs : SubringBaseCondition) (totalDegreeIffEval : IdealMvPolynomialCondition_14) (pr : InvariantKernel.ClosureRangeCondition) (c : subalgebraInProof_5 D β cd) (E : RankMatrixCondition D M w z Δ) (singleMembership : AddSubgroupEncardCondition z A) {v}
+theorem aevalMembershipDistinct_2 (bs : SubringBaseCondition) (argumentInProof_518 : IdealMvPolynomialCondition_14) (pr : InvariantKernel.ClosureRangeCondition) (c : subalgebraInProof_5 D β cd) (E : RankMatrixCondition D M w z Δ) (singleMembership : AddSubgroupEncardCondition z A) {v}
     (ld : ∀ P, (∀ x ∈ D.X, sAImpl z A x 0 ≠ 0 → eval (aevalMembership w z β A lam d₁ d₂ i x) P = 0) → eval v P = 0) (v0 : v none ≠ 0) :
     ∃ x ∈ D.X, sAImpl z A x 0 ≠ 0 ∧ v = aevalMembership w z β A lam d₁ d₂ i x :=
   have S : IsSymmSubCondition M w z (valuationSubringInProof_3 (w * (existsFderivContDiff D + 1) + 1)) (fun x o => o.elim (lam * pderivDivisibility D β (sAImpl z A) x ^ w) (z x)) some :=
     ⟨fun o => o.casesOn (subringGtMul_2 lam (subringGtPow (subringPderivDivisibility_2 pr E c.bs A) w)) fun k => (mul_one w).symm ▸ E.isHomogeneousIdentity k, fun _ => rfl, fun _ _ => rfl⟩
-  subringIdentityDistinct (s := sAImpl z A) (fun _ _ => rfl) (xMemT_2 E E.pos.2.1 S singleMembership) (fun t a b => c.comapIdentity_2 bs totalDegreeIffEval E S (isWeightedHomogeneous_X ℂ _ none)
+  subringIdentityDistinct (s := sAImpl z A) (fun _ _ => rfl) (xMemT_2 E E.pos.2.1 S singleMembership) (fun t a b => c.comapIdentity_2 bs argumentInProof_518 E S (isWeightedHomogeneous_X ℂ _ none)
     (by simp only [eval_X]; exact c.addGtLam E A lam) a (by rwa [eval_X])) ld v0
 
 end PureShimura.AlgebraicCoordinates.H.NcardLeNcardElimNoneTheory

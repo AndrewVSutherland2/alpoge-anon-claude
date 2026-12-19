@@ -16,26 +16,26 @@ public import P.GaloisPrimeEstimates.PiecewiseProfileBounds.PowLeLam
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 open Classical in
-private lemma valuationConditionLeAdd {Θ : Type} [Fintype Θ] [Nonempty Θ] (ω : TotalDegreeRegularCondition) (ValuationCondition : Θ → Nat.Primes → Prop)
+private lemma valuationConditionLeAdd {Θ : Type} [Fintype Θ] [Nonempty Θ] (ω : TotalDegreeRegularCondition) (argumentInProof_520 : Θ → Nat.Primes → Prop)
     (ddImpl : Θ → Nat.Primes → ℝ) {o K : ℝ} (hK : 0 ≤ K)
-    (h1 : ∀ P ∈ ω.S, ((Finset.univ.filter fun θ => ¬ ValuationCondition θ P).card : ℝ) / Fintype.card Θ ≤ o)
-    (h2 : ∀ P ∈ ω.S, (∑ θ, if ValuationCondition θ P then ddImpl θ P else 0) / Fintype.card Θ ≤ o) :
-    ∃ θ, ∑ P ∈ ω.S, ω.w P * (if ValuationCondition θ P then ddImpl θ P else K) ≤ (1 + K) * o := by
+    (h1 : ∀ P ∈ ω.S, ((Finset.univ.filter fun θ => ¬ argumentInProof_520 θ P).card : ℝ) / Fintype.card Θ ≤ o)
+    (h2 : ∀ P ∈ ω.S, (∑ θ, if argumentInProof_520 θ P then ddImpl θ P else 0) / Fintype.card Θ ≤ o) :
+    ∃ θ, ∑ P ∈ ω.S, ω.w P * (if argumentInProof_520 θ P then ddImpl θ P else K) ≤ (1 + K) * o := by
   have hNpos : (0 : ℝ) < Fintype.card Θ := by exact_mod_cast Fintype.card_pos
-  have hc : ∀ P ∈ ω.S, ∑ θ, (if ValuationCondition θ P then ddImpl θ P else K) ≤ (Fintype.card Θ : ℝ) * ((1 + K) * o) := by
+  have hc : ∀ P ∈ ω.S, ∑ θ, (if argumentInProof_520 θ P then ddImpl θ P else K) ≤ (Fintype.card Θ : ℝ) * ((1 + K) * o) := by
     intro P hP
-    have e1 : ∀ θ, (if ValuationCondition θ P then ddImpl θ P else K) =
-        (if ValuationCondition θ P then ddImpl θ P else 0) + (if ¬ ValuationCondition θ P then K else 0) := by
+    have e1 : ∀ θ, (if argumentInProof_520 θ P then ddImpl θ P else K) =
+        (if argumentInProof_520 θ P then ddImpl θ P else 0) + (if ¬ argumentInProof_520 θ P then K else 0) := by
       intro θ
-      by_cases h : ValuationCondition θ P <;> simp [h]
-    have e2 : ∑ θ, (if ¬ ValuationCondition θ P then K else 0) =
-        ((Finset.univ.filter fun θ => ¬ ValuationCondition θ P).card : ℝ) * K := by
+      by_cases h : argumentInProof_520 θ P <;> simp [h]
+    have e2 : ∑ θ, (if ¬ argumentInProof_520 θ P then K else 0) =
+        ((Finset.univ.filter fun θ => ¬ argumentInProof_520 θ P).card : ℝ) * K := by
       rw [← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul]
     rw [Finset.sum_congr rfl (fun θ _ => e1 θ), Finset.sum_add_distrib, e2]
     have a1 := h1 P hP
@@ -43,12 +43,12 @@ private lemma valuationConditionLeAdd {Θ : Type} [Fintype Θ] [Nonempty Θ] (ω
     rw [div_le_iff₀ hNpos] at a1 a2
     have a3 := mul_le_mul_of_nonneg_right a1 hK
     nlinarith
-  have hsum : ∑ θ, ∑ P ∈ ω.S, ω.w P * (if ValuationCondition θ P then ddImpl θ P else K) ≤ ∑ matrixInProof_961 : Θ, (1 + K) * o := by
+  have hsum : ∑ θ, ∑ P ∈ ω.S, ω.w P * (if argumentInProof_520 θ P then ddImpl θ P else K) ≤ ∑ matrixInProof_961 : Θ, (1 + K) * o := by
     have e3Impl : ∑ matrixInProof_961 : Θ, (1 + K) * o = (Fintype.card Θ : ℝ) * ((1 + K) * o) := by
       rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
     rw [e3Impl, Finset.sum_comm]
-    calc ∑ P ∈ ω.S, ∑ θ, ω.w P * (if ValuationCondition θ P then ddImpl θ P else K)
-        = ∑ P ∈ ω.S, ω.w P * ∑ θ, (if ValuationCondition θ P then ddImpl θ P else K) := by
+    calc ∑ P ∈ ω.S, ∑ θ, ω.w P * (if argumentInProof_520 θ P then ddImpl θ P else K)
+        = ∑ P ∈ ω.S, ω.w P * ∑ θ, (if argumentInProof_520 θ P then ddImpl θ P else K) := by
           simp_rw [Finset.mul_sum]
       _ ≤ ∑ P ∈ ω.S, ω.w P * ((Fintype.card Θ : ℝ) * ((1 + K) * o)) :=
           Finset.sum_le_sum fun P hP => mul_le_mul_of_nonneg_left (hc P hP) (ω.nonneg P)
@@ -82,7 +82,7 @@ theorem PairMemDomUpperData.toNNRealGt (w : PairMemDomUpperData L) {ω : TotalDe
     have : (1 : ℝ) ≤ S ^ 50 := one_le_pow₀ hS1
     linarith
   have hG0Impl : 0 < G := by linarith
-  obtain ⟨y, f, hy, rEqZero, hSupportIdentity, hf⟩ := h
+  obtain ⟨y, f, hy, argumentInProof_438, hSupportIdentity, hf⟩ := h
   set ρ₀ : ℝ := 40 * σ * (1 + Real.log (σ * G ^ 2)) + 4 with lenInProof_14
   have hLogEqLogNonneg_68 : 0 ≤ Real.log (σ * G ^ 2) := Real.log_nonneg (by nlinarith)
   have hLe_95 : 4 ≤ ρ₀ := by nlinarith
@@ -209,7 +209,7 @@ theorem PairMemDomUpperData.toNNRealGt (w : PairMemDomUpperData L) {ω : TotalDe
     intro P; simp only [hCEqAdd]; split_ifs
     · exact dist_nonneg
     · exact hK0
-  obtain ⟨hValueNonneg_98, hSmoothHypersurfacesEqIdx, finsuppSingle_53, nonnegativeInProof_9⟩ := ZeroFreeHalfPlane.RealToNNRealCoeNnrealRealTheory.powLeLam_4 (k := (resInProof_30.k : ℝ)) hSBound_3 hSLeSubmoduleCompletion ho ht₀ hLamBound_8 hk0Impl.le
+  obtain ⟨hValueNonneg_98, hSmoothHypersurfacesEqIdx, finsuppSingle_53, argumentInProof_388⟩ := ZeroFreeHalfPlane.RealToNNRealCoeNnrealRealTheory.powLeLam_4 (k := (resInProof_30.k : ℝ)) hSBound_3 hSLeSubmoduleCompletion ho ht₀ hLamBound_8 hk0Impl.le
     hKMembership_2 hLe_95 hPowIdentity_172
   have hENNRealGt : ArithmeticProofFramework.totalRank (w.W.M.Sub Unit) = 1 := by rw [FiniteMassSubmoduleSystem.matrixEqRange]; exact w.W.mass
   have hPolynomialIdentityIdentity_4 : ∀ P ∈ ω.S, radius (w.polynomialIdentity P w₂) ≤ S ^ 3 + ρ₀ + 5 := fun P hP => by
@@ -323,7 +323,7 @@ theorem PairMemDomUpperData.toNNRealGt (w : PairMemDomUpperData L) {ω : TotalDe
         exact (dist_triangle _ 0 _).trans (le_of_eq (by congr 1; exact dist_comm _ _))
       have hcP : c P = K := by simp only [hCEqAdd, hgood, if_false]
       have := hPolynomialIdentityIdentity_4 P hP
-      have := rEqZero P
+      have := argumentInProof_438 P
       have : (0 : ℝ) ≤ S⁻¹ ^ 2 := by positivity
       rw [hcP, hLogIdentity_4]
       linarith
@@ -338,8 +338,8 @@ theorem PairMemDomUpperData.toNNRealGt (w : PairMemDomUpperData L) {ω : TotalDe
   have hAddEqBy_21 : e' + 1 / S ≤ S + 1 := by
     have : 1 / S ≤ 1 := by rw [div_le_one hS0]; linarith
     linarith
-  have hfin := w.oneDivLeOneDivOfLeSqrtLog hreg ht' hw₂ nonnegativeInProof_9 IsAlgebraicSubringCondition_2 hMap_7 (fun P => add_nonneg (rEqZero P) (hc0 P)) hAddEqBy_21 hgeImpl aevalInProof_80
+  have hfin := w.oneDivLeOneDivOfLeSqrtLog hreg ht' hw₂ argumentInProof_388 IsAlgebraicSubringCondition_2 hMap_7 (fun P => add_nonneg (argumentInProof_438 P) (hc0 P)) hAddEqBy_21 hgeImpl aevalInProof_80
   convert hfin using 1
   ring
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

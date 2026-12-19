@@ -3,9 +3,9 @@ import P.InvariantKernelsAndNorms.TraceFormEmbeddings.CenterInvariant
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.FixedLocusForms.OperatorTraceMulCommTheory
-open Matrix Polynomial SubmoduleSystem InvariantKernel.A
+open Matrix Polynomial TraceFormEmbeddings InvariantKernel.A
 open W (aevalIff_2 matrixInProof_6 subgroupInProof_4 Pair)
-theorem mulEqPow_2 : SubalgebraEndCondition_2 := fun _ m => ⟨0, fun D ρ ψ a z y t e X q _ R fderivEqAdd => by
+theorem mulEqPow_2 : SubalgebraEndCondition_2 := fun _ m => ⟨0, fun D ρ ψ a z y t e X q _ R argumentInProof_470 => by
   obtain ⟨p, a0, evalIdentity_4⟩ := R.pair
   have hy := R.cut.2.1
   let φ := (ofRealIdentity.restrictScalars ℚ).comp (matrixInProof_82 (m := m))
@@ -45,7 +45,7 @@ theorem mulEqPow_2 : SubalgebraEndCondition_2 := fun _ m => ⟨0, fun D ρ ψ a 
     exact Complex.ofReal_injective ((c 0).trans ((Finset.sum_congr rfl fun l k => by rw [d l k]).trans (c 1).symm))
   push Not at d
   obtain ⟨l₀, h₀, d⟩ := d
-  choose! ε e1 e2 using fun i l => centerInvariant p hy R.cut.2.2.2 fderivEqAdd s1 (fun l h => ⟨(hs l h).1, (hs l h).2.2.2⟩) (l := l) h₀
+  choose! ε e1 e2 using fun i l => centerInvariant p hy R.cut.2.2.2 argumentInProof_470 s1 (fun l h => ⟨(hs l h).1, (hs l h).2.2.2⟩) (l := l) h₀
     (Fin.forall_fin_two.2 ⟨d, d.symm⟩) i
   choose u hu hvImpl using fun i => mk s1 hs' (e1 i)
   refine ⟨fun i => u (i + 1), fun i => hu _, fun h e' x H k => .inr ?_⟩
@@ -72,8 +72,8 @@ theorem mulEqPow_2 : SubalgebraEndCondition_2 := fun _ m => ⟨0, fun D ρ ψ a 
     · rw [mulVec_mulVec, ← map_mul, ← mul_assoc, w, map_mul, map_mul, ← mulVec_mulVec, ← mulVec_mulVec, gLePow, mulVec_zero]
     · rw [map_sub, sub_mulVec, hvImpl i c cs ci _ a1, mv _ _ (hx i ▸ (mulIdentity_211 p l' y).symm), v3, mulVec_smul, sub_self]
   have C := fun i => logLeFinrank (s := s) fun c cs => (hs' c cs).2.2.lt_or_gt.elim (fun ci => by
-    obtain ⟨w, finsuppStrictBound, w1Impl, w2Impl, submoduleExpSym, submoduleInProof_20⟩ := W i _ (hs' c cs).2.1 (by simpa using ci)
-    exact ⟨star w, star_ne_zero.2 finsuppStrictBound, by rw [starIdentity_10, w1Impl]; simp, by rw [starIdentity_10, w2Impl], by rw [starIdentity_10, submoduleExpSym, star_zero],
+    obtain ⟨w, argumentInProof_399, w1Impl, w2Impl, submoduleExpSym, submoduleInProof_20⟩ := W i _ (hs' c cs).2.1 (by simpa using ci)
+    exact ⟨star w, star_ne_zero.2 argumentInProof_399, by rw [starIdentity_10, w1Impl]; simp, by rw [starIdentity_10, w2Impl], by rw [starIdentity_10, submoduleExpSym, star_zero],
       by rw [starIdentity_10, submoduleInProof_20, star_zero]⟩) (W i c cs)
   simp only [← map_mul, matrixIdentity_81, sc] at C
   simp only [← matrixIdentity_81, (matrixEqRank _).1] at C

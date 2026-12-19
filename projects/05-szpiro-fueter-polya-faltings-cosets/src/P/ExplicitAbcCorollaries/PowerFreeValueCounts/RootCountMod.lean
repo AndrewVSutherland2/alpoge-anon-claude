@@ -20,13 +20,13 @@ def iccEval (f : ℤ[X]) (n X : ℕ) : ℕ := {m ∈ Finset.Icc 1 X | (n : ℤ) 
 def powerFreeDensity (f : ℤ[X]) (k : ℕ) : ℝ :=
   ∑' d : ℕ, (ArithmeticFunction.moebius d : ℝ) * rootCountMod f (d ^ k) / (d : ℝ) ^ k
 
-def EvalPrimeCondition (f : ℤ[X]) (m : ℕ) : Prop :=
+def HasLargePrimeSquareDivisor (f : ℤ[X]) (m : ℕ) : Prop :=
   f.eval ((m : ℕ) : ℤ) ≠ 0 ∧ ∃ p : ℕ, p.Prime ∧ m < p ^ 2 ∧ (p : ℤ) ^ 2 ∣ f.eval ((m : ℕ) : ℤ)
 
 open scoped Classical in
-def heightOneSpectrumValuation_4 (f : ℤ[X]) (X : ℕ) : ℕ := {m ∈ Finset.Icc 1 X | EvalPrimeCondition f m}.card
+def largePrimeSquareCount (f : ℤ[X]) (X : ℕ) : ℕ := {m ∈ Finset.Icc 1 X | HasLargePrimeSquareDivisor f m}.card
 
-def subalgebraEnd_4 (f : ℤ[X]) (S : Finset ℤ) : ℤ[X] := ∏ s ∈ S, f.comp (X + C s)
+def productOfShifts (f : ℤ[X]) (S : Finset ℤ) : ℤ[X] := ∏ s ∈ S, f.comp (X + C s)
 
 def NatDegreeCastRingHomCondition (n : ℕ) (δ A : ℝ) : Prop :=
   ∀ g : ℤ[X], g.natDegree = n → (g.map (Int.castRingHom ℚ)).Separable → ∀ B : ℝ,

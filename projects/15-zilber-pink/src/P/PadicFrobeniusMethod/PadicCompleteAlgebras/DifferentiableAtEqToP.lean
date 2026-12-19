@@ -50,8 +50,8 @@ theorem orderBound {s : PowerSeries K} {a : LaurentSeries K} (h : psImpl K s * a
   rw [HahnSeries.order_mul (left_ne_zero_of_mul h) (right_ne_zero_of_mul h), le_add_iff_nonneg_left]
   exact not_lt.1 fun l => left_ne_zero_of_mul h (HahnSeries.coeff_order_eq_zero.1 ((PowerSeries.coeff_coe s _).trans (if_pos l)))
 
-theorem differentiableAtEqToP (w : SubringCountableCondition) (el : IdealIsAdicCompleteCondition) (mulIdentity_5 : InjectiveCondition) (hc : FiniteIndexCondition) (isHomogeneousIdentity : SubgroupEquivMatrixCondition) (etaleLam : SubmoduleSystemOverCondition) : DetCondition_2 := submoduleAbsLeGt mulIdentity_5 <| submoduleAbsLeGt hc <| submoduleAbsLeGt isHomogeneousIdentity <| submoduleAbsLeGt etaleLam <|
-    langSilvermanConjectureCanonical fun D 𝒞 p _ e _ h3 _ etaleLam _ isHomogeneousIdentity _ hc _ mulIdentity_5 N k M countableMvPolynomial a m U φ I _ _ n a' κ V π x' g ⟨m', hExistsSingleMembership_2, hm, elimMono, F⟩ O K _ _ _ ρ z pa injectiveIdentity ke matrixInProof => by
+theorem differentiableAtEqToP (w : SubringCountableCondition) (el : IdealIsAdicCompleteCondition) (mulIdentity_5 : InjectiveCondition) (hc : FiniteIndexCondition) (isHomogeneousIdentity : SubgroupEquivMatrixCondition) (etaleLam : OverIsEtaleModP) : DetCondition_2 := submoduleAbsLeGt mulIdentity_5 <| submoduleAbsLeGt hc <| submoduleAbsLeGt isHomogeneousIdentity <| submoduleAbsLeGt etaleLam <|
+    largePrimes_of_forall_gt_three fun D 𝒞 p _ e _ h3 _ etaleLam _ isHomogeneousIdentity _ hc _ mulIdentity_5 N k M countableMvPolynomial a m U φ I _ _ n a' κ V π x' g ⟨m', hExistsSingleMembership_2, hm, elimMono, F⟩ O K _ _ _ ρ z pa injectiveIdentity ke matrixInProof => by
   have valuationBound : (idealValuationSubring p O).IsMaximal := ke ▸ RingHom.ker_isMaximal_of_surjective ρ injectiveIdentity
   have p0 : (p : O) ∈ RingHom.ker ρ := ke.ge (Ideal.mem_span_singleton_self _)
   obtain ⟨Q, _, ι, 𝒪, ijImpl, hValuationBound_9⟩ := injectiveIffRange pa valuationBound ke
@@ -68,7 +68,7 @@ theorem differentiableAtEqToP (w : SubringCountableCondition) (el : IdealIsAdicC
   have f1 : x' (f i) = 1 := sub_eq_zero.1 (by
     simpa [val] using H (X (.inr (.inl (f i))) - 1) fun α y ξ finiteIndexInProof Γ ⟨_, _, _, _, _, u, _⟩ => by simp [val, singleIdentity_45 o u])
   obtain ⟨T, hT, t⟩ := ((hc M countableMvPolynomial a m a' m' N κ).2 Q _ _ _ _ ((mulIdentity_5.1 Q (ι.comp z)).1 H)).2.2 i f 𝒪 o fun r => (hValuationBound_9 _).2 ⟨_, matrixInProof r, rfl⟩
-  obtain ⟨b, submoduleInProof_8, c, matrixInProof_8, η, η', g₁, g₂, ξ, ζ, o₁, o₂, e₁, e₂⟩ := e.matrixInProof_50.constantCoeffEqAlgebraMap _ a' m' i f o K (ρ.comp (z.comp x')) ⟨T, hT, fun l u => by
+  obtain ⟨b, argumentInProof_510, c, matrixInProof_8, η, η', g₁, g₂, ξ, ζ, o₁, o₂, e₁, e₂⟩ := e.matrixInProof_50.constantCoeffEqAlgebraMap _ a' m' i f o K (ρ.comp (z.comp x')) ⟨T, hT, fun l u => by
     have k : ∀ l', ∃ s, ρ (z (x' (f l'))) = psImpl K s * ρ (z (x' (f l))) := fun l' => by
       obtain ⟨r, ⟨s, h⟩, v⟩ := (hValuationBound_9 _).1 ((t l u).2 l')
       refine ⟨s, ?_⟩
@@ -85,9 +85,9 @@ theorem differentiableAtEqToP (w : SubringCountableCondition) (el : IdealIsAdicC
     (RingHom.ker ρ) (ke ▸ pa.2) p0 (z.comp x') (q.symm.toRingHom.comp ξ)
     (RingHom.ext fun r => q.symm_apply_eq.2 (RingHom.congr_fun e₁ r))
   have oneMemPow : matrixInProof_3.isAlgebraicIff (1 : memPts D.n).1 = 1 := matrixEqOne_5
-  obtain ⟨V', π', ζ', z', h', v1, v2, -, F'⟩ := P.2.2.2.2.2.2 b submoduleInProof_8 c matrixInProof_8 1 (one_mem _) η g₁ η' g₂ o₁ (oneMemPow ▸ o₂) O z ζ₁ pa.2 z2Impl
+  obtain ⟨V', π', ζ', z', h', v1, v2, -, F'⟩ := P.2.2.2.2.2.2 b argumentInProof_510 c matrixInProof_8 1 (one_mem _) η g₁ η' g₂ o₁ (oneMemPow ▸ o₂) O z ζ₁ pa.2 z2Impl
   rw [oneMemPow, matrixIdentity_22, one_mul, Matrix.map_mul, Matrix.map_mul, ← mul_assoc, ← mul_assoc, Matrix.map_map, ← RingHom.coe_comp, h'.1] at F'
-  refine ⟨V', z', b, π', _, _, h', ⟨submoduleInProof_8, hExistsSingleMembership_2, hm.comp h', ?_, F'⟩, v1, fun r => ⟨ζ r, ?_⟩⟩
+  refine ⟨V', z', b, π', _, _, h', ⟨argumentInProof_510, hExistsSingleMembership_2, hm.comp h', ?_, F'⟩, v1, fun r => ⟨ζ r, ?_⟩⟩
   · rw [Units.val_mul, coe_units_inv]
     exact (addMemIsUnitNonsingInvIff (aevalIdentity_7 (addMemIsUnitNonsingInvIff (coeffGt (isUnitOneSmul_2 o₂).1) (isAlgebraicValuation (coeffGt (isUnitOneSmul_2 o₁).1))) _) (aevalIdentity_7 (coeffGt elimMono) _)).1
   · rw [← RingHom.comp_assoc, v2]

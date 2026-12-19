@@ -56,11 +56,11 @@ theorem pderivIdentity_3 (a : SubmoduleFrameSubalgebraEmbGraphData) (t : BaseVar
       exact ⟨z, x, w, (sep _ (m x (s w)) _ z).2 ⟨γ, u, δ, v, _, rfl, rfl⟩⟩)
   have ul : ∀ {W Z}, W ⊆ MixedShimura.hermitianDomain D μ₀ → SiegelModularVarieties.F.ClosedImpl (B.X r) (isHomogeneousIdentity Θ) Z → (∀ x ∈ W, e.σ x ∈ Z) → inrBound (B.X r) Θ e.σ W ⊆ Z :=
     fun s c h T ⟨t, x, u, q⟩ => (ackMembershipMembership c (m x (s u)) t q).2 (h x u)
-  have sU : ∀ U, MixedShimura.mvPolynomialInProof_2.EmbeddingDimAddSubgroupToOverData D.numberFieldEqOne U → (MixedShimura.existsSurjectiveMapRingHom D.numberFieldEqOne μ₀ U).Nonempty → subMembershipSubalgebra M ⊥ (inrBound (B.X r) Θ e.σ (MixedShimura.existsSurjectiveMapRingHom D.numberFieldEqOne μ₀ U)) ∧
-      inrBound (B.X r) Θ e.σ (OptimalSubvarieties.isGaloisLeFinrank (Eqv D.numberFieldEqOne Γ) (MixedShimura.existsSurjectiveMapRingHom D.numberFieldEqOne μ₀ U)) = inrBound (B.X r) Θ e.σ (MixedShimura.existsSurjectiveMapRingHom D.numberFieldEqOne μ₀ U) := fun U u ⟨μ, v⟩ =>
-    have s : subMembershipSubalgebra M ⊥ (inrBound (B.X r) Θ e.σ (MixedShimura.existsSurjectiveMapRingHom D.numberFieldEqOne μ₀ U)) := ⟨_, _, (d3 U u.1 μ v).1, botBound _,
-      (topIdentity_2 (MixedShimura.existsSurjectiveMapRingHom D.numberFieldEqOne μ₀ U) fun _ x => x.1).trans (congrArg (SubmoduleFinAttributeCandData.fixedFieldMemIcc M) (d3 U u.1 μ v).2.2.symm)⟩
-    have c : OptimalSubvarieties.isGaloisLeFinrank (Eqv D.numberFieldEqOne Γ) (MixedShimura.existsSurjectiveMapRingHom D.numberFieldEqOne μ₀ U) ⊆ MixedShimura.hermitianDomain D μ₀ := fun x ⟨y, q, w⟩ => by
+  have sU : ∀ U, MixedShimura.mvPolynomialInProof_2.EmbeddingDimAddSubgroupToOverData D.numberFieldEqOne U → (MixedShimura.domain D.numberFieldEqOne μ₀ U).Nonempty → subMembershipSubalgebra M ⊥ (inrBound (B.X r) Θ e.σ (MixedShimura.domain D.numberFieldEqOne μ₀ U)) ∧
+      inrBound (B.X r) Θ e.σ (OptimalSubvarieties.hull (Eqv D.numberFieldEqOne Γ) (MixedShimura.domain D.numberFieldEqOne μ₀ U)) = inrBound (B.X r) Θ e.σ (MixedShimura.domain D.numberFieldEqOne μ₀ U) := fun U u ⟨μ, v⟩ =>
+    have s : subMembershipSubalgebra M ⊥ (inrBound (B.X r) Θ e.σ (MixedShimura.domain D.numberFieldEqOne μ₀ U)) := ⟨_, _, (d3 U u.1 μ v).1, botBound _,
+      (topIdentity_2 (MixedShimura.domain D.numberFieldEqOne μ₀ U) fun _ x => x.1).trans (congrArg (SubmoduleFinAttributeCandData.fixedFieldMemIcc M) (d3 U u.1 μ v).2.2.symm)⟩
+    have c : OptimalSubvarieties.hull (Eqv D.numberFieldEqOne Γ) (MixedShimura.domain D.numberFieldEqOne μ₀ U) ⊆ MixedShimura.hermitianDomain D μ₀ := fun x ⟨y, q, w⟩ => by
       obtain ⟨γ, i, rfl⟩ := eqvIffCast.1 w
       exact MixedShimura.mvPolynomialInProof_2.valuationSubringArithmeticAction.zModIff (γ := γ) (gp.1.1 γ i) q.1
     ⟨s, Subset.antisymm (ul c (s0.1 _ s).1 fun x v => v.elim fun y q => ⟨m x (c v), y, q.1, (valuationLtOne_3 _ q.1.1 _ (c v)).2 q.2⟩)
@@ -72,8 +72,8 @@ theorem pderivIdentity_3 (a : SubmoduleFrameSubalgebraEmbGraphData) (t : BaseVar
     exact (sU U ⟨u, u'⟩ v).1
   · have := @MixedShimura.mvPolynomialInProof_2.logLeFinrank
     have c := s0.1 Z s
-    obtain ⟨_, ⟨U, ⟨u, v, l⟩, rfl⟩, q⟩ := PureShimura.TorCondition.wSubsetZ a.G.f.binaryPolynomial minpolyIdentity (𝒞 := (fun U => inrBound (B.X r) Θ e.σ (MixedShimura.existsSurjectiveMapRingHom D.numberFieldEqOne μ₀ U)) ''
-      {U | MixedShimura.mvPolynomialInProof_2.EmbeddingDimAddSubgroupToOverData D.numberFieldEqOne U ∧ (MixedShimura.existsSurjectiveMapRingHom D.numberFieldEqOne μ₀ U).Nonempty ∧ ∀ x ∈ MixedShimura.existsSurjectiveMapRingHom D.numberFieldEqOne μ₀ U, e.σ x ∈ Z}) c ((to_countable _).image _)
+    obtain ⟨_, ⟨U, ⟨u, v, l⟩, rfl⟩, q⟩ := PureShimura.TorCondition.wSubsetZ a.G.f.binaryPolynomial minpolyIdentity (𝒞 := (fun U => inrBound (B.X r) Θ e.σ (MixedShimura.domain D.numberFieldEqOne μ₀ U)) ''
+      {U | MixedShimura.mvPolynomialInProof_2.EmbeddingDimAddSubgroupToOverData D.numberFieldEqOne U ∧ (MixedShimura.domain D.numberFieldEqOne μ₀ U).Nonempty ∧ ∀ x ∈ MixedShimura.domain D.numberFieldEqOne μ₀ U, e.σ x ∈ Z}) c ((to_countable _).image _)
       (forall_mem_image.2 fun U u => (s0.1 _ (sU U u.1 u.2.1).1).1) fun T i => by
         obtain ⟨j, x, v, q⟩ := z i
         replace i := (ackMembershipMembership c.1 (m x v) j q).1 i
@@ -82,5 +82,5 @@ theorem pderivIdentity_3 (a : SubmoduleFrameSubalgebraEmbGraphData) (t : BaseVar
         obtain ⟨U, u, u', k⟩ := mulLePow l' x v w.1 (botBound _)
         have o := k.ge ⟨v, ((((l1 g r B).2 _ _).1 w.1).2 _).2 w.1⟩
         exact ⟨_, ⟨U, ⟨⟨u, u'⟩, ⟨x, o⟩, fun y z => w.2 (k.le z).2⟩, rfl⟩, j, x, o, q⟩
-    exact ⟨_, ⟨U, u.1, u.2, v, rfl⟩, (q.antisymm (ul (W := MixedShimura.existsSurjectiveMapRingHom D.numberFieldEqOne μ₀ U) (fun _ x => x.1) c.1 l)).trans (sU U u v).2.symm⟩
+    exact ⟨_, ⟨U, u.1, u.2, v, rfl⟩, (q.antisymm (ul (W := MixedShimura.domain D.numberFieldEqOne μ₀ U) (fun _ x => x.1) c.1 l)).trans (sU U u v).2.symm⟩
 end MixedShimuraBounds.CharZeroSubmoduleCondition

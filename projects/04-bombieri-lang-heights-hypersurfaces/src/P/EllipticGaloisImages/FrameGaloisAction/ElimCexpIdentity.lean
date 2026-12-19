@@ -120,10 +120,10 @@ theorem elimCexpIdentity_2 (f : Frame W p L) (hj : jInv W ≠ 0) (hj' : jInv W �
     rw [elimCexpIdentity_6 p cardInProof_133 hc₁ hLatticeIff_5 v,
       elimCexpIdentity_6 p cardInProof_135 hc₂ hLatticeIff_3 (f.S s a *ᵥ v)] at key
     have hc₄ : τ Wa.c₄ = submoduleInProof_29.c₄ := by rw [← h]; exact (WeierstrassCurve.map_c₄ Wa (τ : ℂ →+* ℂ)).symm
-    have hValueNeZero_19 : τ Wa.c₆ = submoduleInProof_29.c₆ := by rw [← h]; exact (WeierstrassCurve.map_c₆ Wa (τ : ℂ →+* ℂ)).symm
+    have argumentInProof_432 : τ Wa.c₆ = submoduleInProof_29.c₆ := by rw [← h]; exact (WeierstrassCurve.map_c₆ Wa (τ : ℂ →+* ℂ)).symm
     have hd : τ Wa.Δ = submoduleInProof_29.Δ := by rw [← h]; exact (WeierstrassCurve.map_Δ Wa (τ : ℂ →+* ℂ)).symm
     have hb₂ : τ Wa.b₂ = submoduleInProof_29.b₂ := by rw [← h]; exact (WeierstrassCurve.map_b₂ Wa (τ : ℂ →+* ℂ)).symm
-    simp only [map_mul, map_div₀, map_add, map_ofNat, hc₄, hValueNeZero_19, hd, hb₂] at key
+    simp only [map_mul, map_div₀, map_add, map_ofNat, hc₄, argumentInProof_432, hd, hb₂] at key
     exact add_right_cancel (mul_left_cancel₀ hK key)
   have hpmImpl : ∀ v, matrixZMod_9 e₁ e₂ (toAffinePoint_11 (τ : ℂ →+* ℂ) h) *ᵥ v = f.S s a *ᵥ v ∨
       matrixZMod_9 e₁ e₂ (toAffinePoint_11 (τ : ℂ →+* ℂ) h) *ᵥ v = -(f.S s a *ᵥ v) := by

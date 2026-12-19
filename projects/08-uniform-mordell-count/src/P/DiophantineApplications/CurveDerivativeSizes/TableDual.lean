@@ -147,7 +147,7 @@ theorem logBound_441 {𝓑 : MatrixIsSymmHermiteHermiteData F K} {P₀ : F[X][X]
     have hc0 : (0 : ℝ) ≤ Fintype.card 𝓑.CardCarrier := Nat.cast_nonneg _
     calc _ ≤ (g : ℝ) * ((g : ℝ) * (g * H)) := by gcongr
       _ = _ := by ring
-  have differentiableOnEqExp : Real.log ((Fintype.card 𝓑.CardCarrier + 1 : ℕ) : ℝ) ≤ Real.log (g + 1) := by
+  have argumentInProof_397 : Real.log ((Fintype.card 𝓑.CardCarrier + 1 : ℕ) : ℝ) ≤ Real.log (g + 1) := by
     apply Real.log_le_log (by positivity)
     push_cast
     linarith
@@ -220,21 +220,21 @@ theorem logBound_426 {𝓑 : MatrixIsSymmHermiteHermiteData F K} {P₀ : F[X][X]
   have hn : Fintype.card 𝓑.CardCarrier ≤ g := hS.card_le
   set L := Real.log (2 * g + 2) with hL
   have hL0Impl : 0 ≤ L := Real.log_nonneg (by linarith)
-  have differentiableOnEqExp : ∀ x : ℝ, 0 ≤ x → x ≤ 2 * g + 2 → Real.log x ≤ L := by
+  have argumentInProof_397 : ∀ x : ℝ, 0 ≤ x → x ≤ 2 * g + 2 → Real.log x ≤ L := by
     intro x hx0 hx
     rcases hx0.eq_or_lt with rfl | hx0
     · simpa using hL0Impl
     · exact Real.log_le_log hx0 hx
   have hLogIdentity_247 : ∀ e : ℕ, e ≤ g → Real.log e ≤ L := fun e he =>
-    differentiableOnEqExp e (Nat.cast_nonneg e) (by have : (e : ℝ) ≤ g := by exact_mod_cast he
-                                                    linarith)
-  have hLogIdentity_3 : Real.log 2 ≤ L := differentiableOnEqExp 2 (by norm_num) (by linarith)
+    argumentInProof_397 e (Nat.cast_nonneg e) (by have : (e : ℝ) ≤ g := by exact_mod_cast he
+                                                  linarith)
+  have hLogIdentity_3 : Real.log 2 ≤ L := argumentInProof_397 2 (by norm_num) (by linarith)
   have hnatImpl : ∀ e : ℕ, e ≤ g → ht ((e : ℕ) : F) ≤ L := by
     intro e he
     have h := natAbsBound (F := F) (e : ℤ)
     rw [Int.cast_natCast] at h
     rw [h]
-    apply differentiableOnEqExp _ (le_trans zero_le_one (le_max_right _ _))
+    apply argumentInProof_397 _ (le_trans zero_le_one (le_max_right _ _))
     have : (e : ℝ) ≤ g := by exact_mod_cast he
     simp only [Int.cast_natCast, Nat.abs_cast]
     exact max_le (by linarith) (by linarith)
@@ -312,7 +312,7 @@ theorem logBound_426 {𝓑 : MatrixIsSymmHermiteHermiteData F K} {P₀ : F[X][X]
           have h1 := ((hq j).2.2 (𝓑.dual l) (Or.inr (Or.inr (Or.inr ⟨l, rfl⟩)))).2
           have h2 := tableLeLog hS l b a e
           have h3 := hLogIdentity_247 e heImpl
-          have h4 : Real.log (2 * g + 1) ≤ L := differentiableOnEqExp _ (by positivity) (by linarith)
+          have h4 : Real.log (2 * g + 1) ≤ L := argumentInProof_397 _ (by positivity) (by linarith)
           have h5 : g * (2 * g + 1) * Real.log e ≤ g * (2 * g + 1) * L := by
             apply mul_le_mul_of_nonneg_left h3; positivity
           linarith
@@ -324,7 +324,7 @@ theorem logBound_426 {𝓑 : MatrixIsSymmHermiteHermiteData F K} {P₀ : F[X][X]
           exact le_rfl
         have hcard : Real.log ((Finset.univ : Finset (Fin (𝓑.m + 1))).card) ≤ L := by
           rw [Finset.card_univ, Fintype.card_fin]
-          exact differentiableOnEqExp _ (by positivity) (by push_cast; linarith)
+          exact argumentInProof_397 _ (by positivity) (by push_cast; linarith)
         have hd := hdiff j e heImpl
         have hinner : 0 ≤ H + ((2 * g + 1) * H + g * (2 * g + 1) * L + L) := by positivity
         have hmul : ((𝓑.m : ℝ) + 1) * (H + ((2 * g + 1) * H + g * (2 * g + 1) * L + L)) ≤
@@ -339,7 +339,7 @@ theorem logBound_426 {𝓑 : MatrixIsSymmHermiteHermiteData F K} {P₀ : F[X][X]
         have := hfin 0 0 le_rfl le_rfl (by nlinarith) (by nlinarith)
         linarith
   · refine (logBound_441 hS hq a j).trans ?_
-    have h1 : Real.log (g + 1) ≤ L := differentiableOnEqExp _ (by positivity) (by linarith)
+    have h1 : Real.log (g + 1) ≤ L := argumentInProof_397 _ (by positivity) (by linarith)
     have h2 : (g : ℝ) * Real.log (g + 1) ≤ g * L := mul_le_mul_of_nonneg_left h1 (by positivity)
     have := hfin (2 * g ^ 3) (2 * g) (by positivity) (by positivity) (by nlinarith) (by nlinarith)
     nlinarith

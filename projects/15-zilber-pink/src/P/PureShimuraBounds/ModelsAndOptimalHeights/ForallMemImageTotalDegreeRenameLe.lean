@@ -36,14 +36,14 @@ theorem aevalEqSupport {ι : Type} (σ : ℂ ≃+* ℂ) {ζ : ℂ} (h : σ ζ = 
 theorem fin : MvPolynomialEvalCondition_4 := fun isUnitComap pa lv n L J M s m sl M0 M3Impl l Γ ixImpl => by
   obtain ⟨r, r', Θ, θ, g, ζ, Z, gi, lamBinEntropy, finsuppAntidiagIffDegree, cn⟩ := pa n L J M s m sl M0 M3Impl l Γ ixImpl
   have k := sBound_7 s
-  obtain ⟨fromBlocksIdentity, el⟩ := lv n L J M (ackermannBound s) m ⟨sl.1.trans k, fun a b c => (sl.2 a b c).trans (Int.ofNat_le.2 k)⟩ M0 M3Impl (l.trans k) r θ ζ finsuppAntidiagIffDegree
+  obtain ⟨argumentInProof_473, el⟩ := lv n L J M (ackermannBound s) m ⟨sl.1.trans k, fun a b c => (sl.2 a b c).trans (Int.ofNat_le.2 k)⟩ M0 M3Impl (l.trans k) r θ ζ finsuppAntidiagIffDegree
   have im : ∀ y ∈ hermitianDomain L J, ∀ p : (Fin r → ℂ) → Prop, (∀ x ∈ cone L J θ {y}, p x) ↔ ∀ x ∈ cone L J Θ {y}, p (x ∘ g) := fun y u p => by
     rw [(cn y u).1, (cn y u).2]
     exact ⟨fun h _ ⟨z, a, t, b, e⟩ => h _ ⟨z, a, t, b, congrArg (· ∘ g) e⟩, fun h _ ⟨z, a, t, b, e⟩ => by
       rw [e]; exact h (t • Z z) ⟨z, a, t, b, rfl⟩⟩
   refine ⟨r', Θ, ζ, lamBinEntropy, fun V c => ⟨isUnitComap n L J r' Θ _ _ ζ Γ V lamBinEntropy inf_le_left c, fun δ d e K e0 f z matrixInProof_23 => ?_⟩,
     fun Γ' a S => ⟨fun ω c => ?_, (el Γ' a S).2⟩⟩
-  · have comapIffValuation : UniformlyEncardCondition L J θ (Γ ⊓ congruenceSubgroup L J M) Θ K (ackermannBound s) := ⟨lamBinEntropy.form.imp fun _ u => ⟨u.2.1, u.2.2.1⟩, lamBinEntropy.sep, fun σ fx y u => by
+  · have comapIffValuation : CompatibleSeparatingForms L J θ (Γ ⊓ congruenceSubgroup L J M) Θ K (ackermannBound s) := ⟨lamBinEntropy.form.imp fun _ u => ⟨u.2.1, u.2.2.1⟩, lamBinEntropy.sep, fun σ fx y u => by
       obtain ⟨𝓔, 𝓧, -, eq⟩ := lamBinEntropy.eqn
       have w := fun P x => aevalEqSupport (ι := Fin r') σ (fx ζ z) x P
       obtain ⟨y₀, a, b⟩ := (cn y u).1.ge ⟨y, rfl, 1, one_ne_zero, (one_smul _ _).symm⟩
@@ -55,7 +55,7 @@ theorem fin : MvPolynomialEvalCondition_4 := fun isUnitComap pa lv n L J M s m s
       refine ⟨_, u', ?_⟩
       rw [(cn _ u).1, (cn _ u).2, (cn _ u').1, (cn _ u').2]
       exact ⟨mapMulMulAssocEq σ (Z := fun x => Z x ∘ g) t0 (congrArg (· ∘ g) e), mapMulMulAssocEq σ t0 e⟩⟩
-    obtain ⟨a1, a2, a3⟩ := fromBlocksIdentity Γ ⟨ixImpl.1, ixImpl.2.imp fun _ t => ⟨t.1.trans k, t.2⟩⟩ V c r' Θ δ d e K e0 f z comapIffValuation matrixInProof_23
+    obtain ⟨a1, a2, a3⟩ := argumentInProof_473 Γ ⟨ixImpl.1, ixImpl.2.imp fun _ t => ⟨t.1.trans k, t.2⟩⟩ V c r' Θ δ d e K e0 f z comapIffValuation matrixInProof_23
     refine ⟨a1, a2, fun W o => ⟨?_, (a3 W o).2⟩⟩
     obtain ⟨Y, ⟨𝒢, g1, g2⟩, c⟩ := (a3 W o).1
     refine ⟨Y, ⟨rename g '' 𝒢, Set.forall_mem_image.2 fun P p => ⟨(Nat.cast_le.2 (totalDegree_rename_le g P)).trans (g1 P p).1,

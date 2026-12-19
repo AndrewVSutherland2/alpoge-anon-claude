@@ -21,7 +21,7 @@ theorem submoduleFgSpanIffFgSpanFinset_2 {S : Set (M m ℝ)} (i : ∀ x ∈ S, x
     have a := i x u; have b := i y v; have d := c x u y v
     simp only [sub_mul, mul_sub, a, b, ← d, mul_assoc]
     rw [← mul_assoc x x y, a]; abel
-  rw [← sub_eq_zero, ← q, (SubmoduleSystem.traceLeCard (by rw [← mul_assoc, q])).2 (z _ (sub_mem (Submodule.subset_span u) (Submodule.subset_span v))), zero_mul]
+  rw [← sub_eq_zero, ← q, (TraceFormEmbeddings.traceLeCard (by rw [← mul_assoc, q])).2 (z _ (sub_mem (Submodule.subset_span u) (Submodule.subset_span v))), zero_mul]
 theorem rankBound_2 (A : M m ℝ) : ∀ᶠ B in 𝓝 A, A.rank ≤ B.rank := by
   have r : ∀ B : M m ℝ, (toLin' B).rank = B.rank := fun B => (finrank_eq_rank ℝ _).symm
   have := ((isOpen_setOf_nat_le_rank A.rank).preimage (LinearMap.toContinuousLinearMap.toLinearMap ∘ₗ
@@ -65,7 +65,7 @@ theorem mulIdentity_235 (s : aᵀ * Q = -(Q * a)) (u : IsUnit a) (subalgebraMatr
   have e' : Q * T = Eᵀ * Q * E + (1 - N)ᵀ * Q * (1 - N) := by simp only [e, mul_add, mul_assoc, mul_nonsing_inv_cancel_left _ _ d]
   have gam_2 : ∀ y ∈ Algebra.adjoin ℝ {T}, Commute a y := fun y h => Algebra.commute_of_mem_adjoin_singleton_of_commute h
     (e ▸ ((ad E subalgebraMatrixOfReal).mul_right subalgebraMatrixOfReal).add_right ((ad _ c1).mul_right c1))
-  obtain ⟨f, memSupportIffCoeffSum, rangeIdentity_3, z, y, my, sqrtInProof_4⟩ := SymplecticEmbeddings.mulEqCard T
+  obtain ⟨f, memSupportIffCoeffSum, argumentInProof_500, z, y, my, sqrtInProof_4⟩ := SymplecticEmbeddings.mulEqCard T
   have z1Impl : ∀ (k : ℕ) (F : M m ℝ), T ^ k * F = 0 → T * F = 0 := fun k => by
     induction k with
     | zero => exact fun F h => by rw [← one_mul F, ← pow_zero T, h, mul_zero]

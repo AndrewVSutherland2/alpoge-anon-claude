@@ -23,11 +23,11 @@ theorem logIcc {B₁ A : ℕ} (hB₁ : 2 ≤ B₁) (hA : 0 < A) {μ : ℝ} (hμ 
     have : (2 : ℝ) ≤ B₁ := by exact_mod_cast hB₁
     simp only [memIcc]; push_cast; linarith
   have hm : (0 : ℝ) < memIcc B₁ := by linarith
-  have differentiableOnEqExp : 0 < Real.log (memIcc B₁ : ℝ) := Real.log_pos (by linarith)
+  have argumentInProof_397 : 0 < Real.log (memIcc B₁ : ℝ) := Real.log_pos (by linarith)
   have mvPowerSeriesPderiv : 0 < logInProof_9 B₁ := by unfold logInProof_9; positivity
   have hLogEqUnfold : Real.log (memIcc B₁ : ℝ) ≤ logInProof_9 B₁ := by unfold logInProof_9; linarith
   have hf : Antitone fun c => depth (memIcc B₁) c μ := antitoneGtDepth hm μ
-  have rEqZero : ∀ c, 0 ≤ depth (memIcc B₁) c μ := fun c => ENNReal.toReal_nonneg
+  have argumentInProof_438 : ∀ c, 0 ≤ depth (memIcc B₁) c μ := fun c => ENNReal.toReal_nonneg
   set h := logInProof_9 B₁ / A with hHEqSum
   have hh : 0 ≤ h := by positivity
   have coeffInProof_56 : (A : ℝ) * h = logInProof_9 B₁ := by rw [hHEqSum]; field_simp
@@ -44,7 +44,7 @@ theorem logIcc {B₁ A : ℕ} (hB₁ : 2 ≤ B₁) (hA : 0 < A) {μ : ℝ} (hμ 
     rw [← hSeqEqRange]; exact hR2Impl
   have hF0 : F 0 ≤ (memIcc B₁ : ℝ) * min μ 1 / 8 := by
     simp only [hF]; exact depthLeMin hm hμ
-  have analyticAtInProof_74 : 0 ≤ F A := rEqZero _
+  have analyticAtInProof_74 : 0 ≤ F A := argumentInProof_438 _
   have hint := integrableOnGtDepth hm hμ
   have hsplit : ∫ c in Ioi 0, depth (memIcc B₁) c μ =
       (∫ c in (0 : ℝ)..logInProof_9 B₁, depth (memIcc B₁) c μ) +
@@ -53,7 +53,7 @@ theorem logIcc {B₁ A : ℕ} (hB₁ : 2 ≤ B₁) (hA : 0 < A) {μ : ℝ} (hμ 
       (hint.mono_set Ioc_subset_Ioi_self) (hint.mono_set (Ioi_subset_Ioi mvPowerSeriesPderiv.le)),
       Ioc_union_Ioi_eq_Ioi mvPowerSeriesPderiv.le]
   have hSumEqSumNonneg : 0 ≤ ∫ c in Ioi (logInProof_9 B₁), depth (memIcc B₁) c μ :=
-    setIntegral_nonneg measurableSet_Ioi (fun c _ => rEqZero c)
+    setIntegral_nonneg measurableSet_Ioi (fun c _ => argumentInProof_438 c)
   have hTorsionPointsIdentity := ioiLeMin (by linarith : (1 : ℝ) ≤ memIcc B₁) hμ hLogEqUnfold
   have coeffInProof_52 := ioiEqMax hm hμ
   rw [← mulEqMax_2 μ] at coeffInProof_52

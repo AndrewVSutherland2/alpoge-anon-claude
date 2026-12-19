@@ -33,7 +33,7 @@ private theorem hKKSubset {A κ : Type} (θ : A → κ → ℂ) {K₁ K₂ : Set
 
 end SiegelModularVarieties.F
 
-theorem SiegelModularVarieties.F.submoduleMatrixBinaryPolynomial_4 : SiegelModularVarieties.F.submoduleMatrix → SiegelModularVarieties.F.submoduleMatrix_9 → SiegelModularVarieties.F.ModelClosedConditionCondition_2 → SiegelModularVarieties.F.ModelClosedConditionCondition → SiegelModularVarieties.F.BinaryPolynomialImpl → SiegelModularVarieties.F.subIff → SiegelModularVarieties.F.AlgebraicNumbersSubgroupCondition := by
+theorem SiegelModularVarieties.F.submoduleMatrixBinaryPolynomial_4 : SiegelModularVarieties.F.submoduleMatrix → SiegelModularVarieties.F.submoduleMatrix_9 → SiegelModularVarieties.F.ModelClosedConditionCondition_2 → SiegelModularVarieties.F.ModelClosedConditionCondition → SiegelModularVarieties.F.GenericPointDimEqTrdeg → SiegelModularVarieties.F.subIff → SiegelModularVarieties.F.AlgebraicNumbersSubgroupCondition := by
   open SiegelModularVarieties.F MvPolynomial in
   intro hN1 _ _ hMulDistinct_2 hP2 hdimLe A κ _ X θ 𝒯 subMembershipSubalgebra sp EncArrTopEncData ζ hM hS K hKc infinitePlaceInProof_44 V hV p hp hopt c₀ j hc₀ hind
   rintro ⟨W, hW, hpW, hWV, distInProof_16, hspImpl⟩

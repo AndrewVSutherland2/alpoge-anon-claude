@@ -1,4 +1,4 @@
-import P.MilnorWoodMethod.HurwitzSystems.OrderAndNormalFormInputs
+import P.MilnorWoodMethod.HurwitzSystems.TranspositionSystemFacts
 
 namespace Arithmetic.MilnorWood.MarkedCurves.TranspositionSystemsProof
 open Arithmetic.MilnorWood.Order Arithmetic.MilnorWood.TranspositionSystems
@@ -63,7 +63,7 @@ private theorem arithmeticEq_14 (v : V) (g : Order.DualNumberInProof (d + 2)) : 
   ((hW d V ε v).2.2.2.2 g).2.1
 
 private theorem hprodGroupEq (hS : ForAllDataIsDiagCondition) (hε : ∀ i, ¬(ε i).IsDiag) {T : Finset (Fin (d + 2))}
-    (hT : ∀ v, ClosedImpl ε T v) (w : V) {g g' : Order.DualNumberInProof (d + 2)} (hg : g ∈ intermediateFieldGt T) (hg' : g' ∈ intermediateFieldGt T)
+    (hT : ∀ v, HasTrivialCocyclePower ε T v) (w : V) {g g' : Order.DualNumberInProof (d + 2)} (hg : g ∈ intermediateFieldGt T) (hg' : g' ∈ intermediateFieldGt T)
     (h : subalgebraMatrixInl ε w g = subalgebraMatrixInl ε w g') : endInProof_2 ε w g = endInProof_2 ε w g' := by
   have hprodImpl : g' = g * (g⁻¹ * g') := by group
   have hend : subalgebraMatrixInl ε (subalgebraMatrixInl ε w g) (g⁻¹ * g') = subalgebraMatrixInl ε w g := by
@@ -72,7 +72,7 @@ private theorem hprodGroupEq (hS : ForAllDataIsDiagCondition) (hε : ∀ i, ¬(�
   rw [hprodImpl, mulIdentity_382 hW, honeImpl, mul_one]
 
 private theorem orderGt (hS : ForAllDataIsDiagCondition) (hε : ∀ i, ¬(ε i).IsDiag) {T : Finset (Fin (d + 2))}
-    (hT : ∀ v, ClosedImpl ε T v) (w : V) : ((fun g => endInProof_2 ε w g) '' (intermediateFieldGt T : Set (Order.DualNumberInProof (d + 2)))).Finite := by
+    (hT : ∀ v, HasTrivialCocyclePower ε T v) (w : V) : ((fun g => endInProof_2 ε w g) '' (intermediateFieldGt T : Set (Order.DualNumberInProof (d + 2)))).Finite := by
   apply Set.Finite.of_finite_image (f := subalgebraMatrixInl ε w) (Set.toFinite _)
   rintro _ ⟨g, hg, rfl⟩ _ ⟨g', hg', rfl⟩ h
   simp only [arithmeticEq_14 hW] at h
@@ -81,10 +81,10 @@ private theorem orderGt (hS : ForAllDataIsDiagCondition) (hε : ∀ i, ¬(ε i).
 end
 
 theorem eraseUnfold : CMFieldPropertiesCondition_2 := by
-  intro uniformMordellCountSharpEqRoot erase eraseInProof_5
+  intro argumentInProof_166 erase eraseInProof_5
   unfold ClosedRangeCondition ArithmeticGeneratorsCondition_14
   intro d D V _ _ j ε ε' fIdentity S hclosed hmonomial v
-  have hW := uniformMordellCountSharpEqRoot.arithmeticCondition_4
+  have hW := argumentInProof_166.arithmeticCondition_4
   set T : Finset (Fin (d + 2)) := {i | j i ∈ S} with hTdef
   have hε : ∀ i, ¬(ε i).IsDiag := fun i => (fIdentity.1 i).2
   obtain ⟨π, σ, hgen, -, -, hAddIdentity_44⟩ := erase d D V j ε ε' fIdentity
@@ -159,7 +159,7 @@ theorem eraseUnfold : CMFieldPropertiesCondition_2 := by
       (Set.finite_iUnion fun _ => Set.finite_iUnion fun u =>
         (orderGt hW ε eraseInProof_5 hε hclosed v).image2 _ (orderGt hW ε eraseInProof_5 hε hclosed u))
   by_contra hnc
-  refine Set.infinite_range_of_injective ((uniformMordellCountSharpEqRoot.chain D V ε' S v).1 hnc).1 (hF.subset ?_)
+  refine Set.infinite_range_of_injective ((argumentInProof_166.chain D V ε' S v).1 hnc).1 (hF.subset ?_)
   rintro _ ⟨n, rfl⟩
   rcases hinv _ (zpow_mem (unfoldSubgroupMem S) n) with
     ⟨g, hg, -, hx⟩ | ⟨p, -, -, u, -, g, hg, rfl, g', hg', -, hx⟩

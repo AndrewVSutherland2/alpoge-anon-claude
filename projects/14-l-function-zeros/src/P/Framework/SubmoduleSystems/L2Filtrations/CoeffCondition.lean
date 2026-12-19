@@ -59,7 +59,7 @@ theorem strictMonoEqUniv {x : L2Filtration L} (hx : (range x.step).Finite) :
     refine le_bot_iff.1 (iSup₂_le fun j hj => absurd hj (not_le.2 ?_))
     exact lt_of_le_of_lt (hβ.monotone (Fin.le_last j)) ha
 
-theorem CoeffCondition.numberFieldEqOne {x : L2Filtration L} {n : ℕ} {β : Fin (n + 1) → ℝ} (h : CoeffCondition x β) :
+theorem CoeffCondition.exists_step_eq_bot {x : L2Filtration L} {n : ℕ} {β : Fin (n + 1) → ℝ} (h : CoeffCondition x β) :
     ∃ a, x.step a = ⊥ :=
   ⟨β (Fin.last n) + 1, h.high _ (lt_add_one _)⟩
 

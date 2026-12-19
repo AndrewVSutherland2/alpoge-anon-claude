@@ -16,11 +16,11 @@ theorem rootIff : NormedAddCommGroupInnerProduct_4 := by
   have c0 : ∀ {X Y : Module.End ℂ S}, X * X = 0 → Commute X (X * Y + Y * X) := fun {X Y} e => by
     change X * _ = _ * X
     rw [mul_add, add_mul, ← mul_assoc, e, mul_assoc Y, e, zero_mul, mul_zero, zero_add, add_zero, mul_assoc]
-  have countablePolynomial := h.comm P (K.relativeInequalityAtDet ▸ c0 K.Psq)
-  have hCommIdentity := h.comm P' (K.relativeInequalityAtDet ▸ add_comm (P' * P) (P * P') ▸ c0 K.hMulEqZero_5)
+  have countablePolynomial := h.comm P (K.laplacian_eq ▸ c0 K.Psq)
+  have hCommIdentity := h.comm P' (K.laplacian_eq ▸ add_comm (P' * P) (P * P') ▸ c0 K.hMulEqZero_5)
   have continuousGtFderiv := h.comm h.D (c0 h.sq)
   have sp : ∀ u, h.H u + (h.D (h.D' (h.G u)) + h.D' (h.D (h.G u))) = u := fun u => LinearMap.congr_fun h.split u
-  have lp : ∀ u, P (P' u) + P' (P u) = h.D (h.D' u) + h.D' (h.D u) := fun u => LinearMap.congr_fun K.relativeInequalityAtDet u
+  have lp : ∀ u, P (P' u) + P' (P u) = h.D (h.D' u) + h.D' (h.D u) := fun u => LinearMap.congr_fun K.laplacian_eq u
   have polynomialMvPolynomial_31 : ∀ u, P (h.H u) = 0 ∧ P' (h.H u) = 0 := fun u => by
     have e := congrArg (fun v => RCLike.re ⟪h.H u, v⟫_ℂ) (lp (h.H u))
     simp only [ap h.hMulEqZero_2, ap h.hMulEqZero_4, map_zero, add_zero, inner_zero_right, inner_add_right, ← K.kahlerInProof_2 (h.H u),

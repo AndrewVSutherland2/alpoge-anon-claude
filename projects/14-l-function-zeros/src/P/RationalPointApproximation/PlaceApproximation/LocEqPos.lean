@@ -17,7 +17,7 @@ noncomputable section
 
 namespace ArtinLSeries.PlaceApproximation
 
-open ArithmeticProofFramework ArithmeticProofFramework.RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field ArtinLSeries.PlaceApproximation.ClosedImpl
+open ArithmeticProofFramework ArithmeticProofFramework.RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field ArtinLSeries.PlaceApproximation.UnitLatticeChange
 open scoped NNReal NumberField
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -90,7 +90,7 @@ theorem locEqPos : ∃ c₀ : ℝ, 1 ≤ c₀ ∧ ∀ (h : SubmoduleMaskElimMask
     · obtain ⟨hMap_8, I₀, hrec⟩ := isRatLeAlgebraMap_2 hL ℓ (R := R₁) (B := Bp) (o := o) hR₁ hValuationEqZeroLtIff hMinLeLeftIdentity_3
         (fun i => ⟨(logHeightLeNum i).1.mono (le_max_left _ _) (le_max_left _ _),
           (logHeightLeNum i).2.mono (le_max_left _ _) (le_max_left _ _)⟩) hpr
-      have differentiableOnEqExp : algebraMapInProof * R₁ * Real.log (2 * R₁ / δ) ≤ R' * Real.log (2 * R' * (1 + w * matrixInProof_25) / naturalInProof_38) := by
+      have argumentInProof_397 : algebraMapInProof * R₁ * Real.log (2 * R₁ / δ) ≤ R' * Real.log (2 * R' * (1 + w * matrixInProof_25) / naturalInProof_38) := by
         apply mul_le_mul_of_nonneg_left _ (by linarith)
         apply Real.log_le_log (div_pos (by linarith) hValuationEqZeroLtIff)
         rw [hδ, div_div_eq_mul_div]
@@ -100,7 +100,7 @@ theorem locEqPos : ∃ c₀ : ℝ, 1 ≤ c₀ ∧ ∀ (h : SubmoduleMaskElimMask
       refine ⟨hMap_8, I₀, (algebraMapInProof + 2) * o, mul_pos (by linarith only [hAlgebraMapLeT]) ho, by linarith only [hgood, hcoImpl, ho],
         by linarith only [hcoImpl, ho], fun i => ?_⟩
       obtain ⟨hlv, ⟨hr1, hr2Impl⟩, ⟨hd1Impl, hd2Impl⟩, ⟨hp1, hp2⟩⟩ := hrec i
-      have hB1 : Bp + algebraMapInProof * R₁ * Real.log (2 * R₁ / δ) ≤ mvPolynomialInProof_1023 := by rw [coeffInProof_57]; linarith only [differentiableOnEqExp]
+      have hB1 : Bp + algebraMapInProof * R₁ * Real.log (2 * R₁ / δ) ≤ mvPolynomialInProof_1023 := by rw [coeffInProof_57]; linarith only [argumentInProof_397]
       have hCardLeR : algebraMapInProof * R₁ ≤ R' := le_of_eq resCoeff.symm
       refine ⟨hlv, ⟨hr1.mono hCardLeR hB1, hr2Impl.mono hCardLeR hB1⟩,
         ⟨by linarith only [hd1Impl, hPrimrecSuccEqZero_13], by linarith only [hd2Impl, hPrimrecSuccEqZero_13]⟩, ⟨?_, ?_⟩, ⟨hp1, hp2⟩⟩
@@ -110,14 +110,14 @@ theorem locEqPos : ∃ c₀ : ℝ, 1 ≤ c₀ ∧ ∀ (h : SubmoduleMaskElimMask
         linarith only [this, hd2Impl, (hℓ i).2, hPrimrecSuccEqZero_13, hgood, ho, hcoImpl]
     · push_neg at hgood
       have h0 : h.IsRat (0 : h.W.M.F) R' mvPolynomialInProof_1023 := Ext.IsRat.aevalIff.mono (by linarith only [hR']) hByIdentity_342
-      have hAlgebraMapNeZero : RenamingDisjointCondition (∅ : Finset MixedAlphabetIndex) (0 : h.W.M.F) := fun g _ _ _ => h.W.existsFilter g
+      have argumentInProof_405 : RenamingDisjointCondition (∅ : Finset MixedAlphabetIndex) (0 : h.W.M.F) := fun g _ _ _ => h.W.existsFilter g
       have hSubIdentity_8 : o ≤ ρ / 2 := by
         have : ρ⁻¹ ≤ ρ / 2 := by linarith only [algebraMapInProof_151, hρ]
         linarith only [this, hOBound_4]
       refine ⟨fun _ => (0, 0), ∅, o + ρ / 2, by linarith only [ho, hρ], by linarith only [hSubIdentity_8],
         by linarith only [hgood, hcoImpl, ho], fun i => ?_⟩
       have hd : ∀ y : h.W.M.F, dist 0 y = radius y := fun y => dist_comm 0 y
-      refine ⟨⟨hAlgebraMapNeZero, hAlgebraMapNeZero⟩, ⟨h0, h0⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩⟩
+      refine ⟨⟨argumentInProof_405, argumentInProof_405⟩, ⟨h0, h0⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩⟩
       · simp only [hd]; linarith only [(hℓ i).1]
       · simp only [hd]; linarith only [(hℓ i).2]
       · simp only [valueEqZero_8]; linarith only [hρ]
@@ -214,7 +214,7 @@ theorem locEqPos : ∃ c₀ : ℝ, 1 ≤ c₀ ∧ ∀ (h : SubmoduleMaskElimMask
     · obtain ⟨i, rfl | rfl⟩ := hMvPolynomialIdentity_4 q hq
       · exact ⟨hHahnSeriesIdentity i, hOneIdentity_12 i, hb2 i⟩
       · exact ⟨hHahnSeriesIdentity i, hY0Impl, ⟨0, (Ext.IsRat.aevalIff (h := h.toExt)).range⟩⟩
-  have hadm : MatrixCondition_29 Y r' κ (artinLSeries_12 h.toExt r') := by
+  have hadm : MatrixCondition_29 Y r' κ (centeredStepBall h.toExt r') := by
     intro z hz
     obtain ⟨hzcImpl, hzb, hznImpl, J, hJImpl, hzJ⟩ := hz
     refine ⟨hzcImpl, hzb, hznImpl, fun y hy => ?_⟩
@@ -254,7 +254,7 @@ theorem locEqPos : ∃ c₀ : ℝ, 1 ≤ c₀ ∧ ∀ (h : SubmoduleMaskElimMask
     rw [max_eq_left hValueNonneg_109] at h1
     exact h1.trans (CharZeroIsAlgClosedCondition_9.algebraMapLeLog_3 hGdef.symm hE submoduleMatrix_8 (by linarith only [hAlgebraMapLeT]) algebraMapInProof_211 hR' hPowBound_121 hValueNonneg_109 hMaxLeIdentity_5)
   have hValueNonneg_55 : 0 ≤ r' := by linarith only [hMaxEqMaxLt]
-  have hbound : ∀ n ∈ (PairCondition.subInProof_54 (h.detEqFromCols p)).relationGt (artinLSeries_12 h.toExt r') L2Point.o (2 * K),
+  have hbound : ∀ n ∈ (PairCondition.subInProof_54 (h.detEqFromCols p)).relationGt (centeredStepBall h.toExt r') L2Point.o (2 * K),
       ∀ y ∈ Y, (PairCondition.subInProof_54 (h.detEqFromCols p)).b y n ≤ H := by
     intro n hn y hy
     obtain ⟨s, hsn, -, hslImpl, -⟩ := MvPolynomialSmallAevalIsLeftData.mulIdentity_555 hValueNonneg_55 (fun z hz => hz) hn
@@ -284,7 +284,7 @@ theorem locEqPos : ∃ c₀ : ℝ, 1 ≤ c₀ ∧ ∀ (h : SubmoduleMaskElimMask
     linarith only [this]
   have he0 : 0 < (10 ^ 6 * G ^ 13)⁻¹ ^ 4 := pow_pos (inv_pos.mpr (mul_pos (by norm_num) (pow_pos hG0Impl 13))) 4
   obtain ⟨Λ, hΛ, hst⟩ := MetricSpaceStepConditionConcaveOn.existsRelationGt (PairCondition.subInProof_54 (h.detEqFromCols p)) L2Point.o Y PrImpl
-    (artinLSeries_12 h.toExt r') (4 * G) (2 * G ^ 2) r' H (100 * G ^ 3)⁻¹ ((10 ^ 6 * G ^ 13)⁻¹ ^ 4) κ K
+    (centeredStepBall h.toExt r') (4 * G) (2 * G ^ 2) r' H (100 * G ^ 3)⁻¹ ((10 ^ 6 * G ^ 13)⁻¹ ^ 4) κ K
     closedNIdentityMem hPowEqBy_680 hLocGt hPc hadm hbound hb0Impl (by linarith only [hG1Impl]) (by linarith only [hG2Impl])
     hMaxEqMaxLt hH0 hε0 hSubMemPow he0 (CharZeroIsAlgClosedCondition_9.addLeLog coefficientNormInProof_5) hValueNonneg_22 hK1 hK2
   obtain ⟨s, hSummableIdentity_2, -, hslImpl, -⟩ := MvPolynomialSmallAevalIsLeftData.mulIdentity_555 hValueNonneg_55 (fun z hz => hz) hΛ

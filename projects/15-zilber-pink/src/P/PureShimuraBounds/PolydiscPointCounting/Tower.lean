@@ -212,7 +212,7 @@ theorem AlgImpl.polynomialIdentity_2 (hb : AlgImpl U n b) (hc : AlgImpl (insert 
     rw [← s2, coe_evalRingHom, ← mul_assoc _ _ (c ^ j), t3Impl, evalEqRange_12 fun i hi => t1 k j i (p1.trans hi), sum_mul, mul_sum]
     exact sum_congr rfl fun i _ => by ring
 
-theorem AlgImpl.towerImpl (G : Finset A) : ∀ n, (∀ g ∈ G, AlgImpl U n g) → AlgImpl (U ∪ G) n c → AlgImpl U ((ack 5)^[2 * G.card] n) c := by
+theorem AlgImpl.of_union_finset (G : Finset A) : ∀ n, (∀ g ∈ G, AlgImpl U n g) → AlgImpl (U ∪ G) n c → AlgImpl U ((ack 5)^[2 * G.card] n) c := by
   induction G using Finset.cons_induction with
   | empty => exact fun n _ h => by simpa using h
   | cons g G hg ih =>

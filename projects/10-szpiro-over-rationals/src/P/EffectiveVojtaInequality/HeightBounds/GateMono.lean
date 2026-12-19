@@ -16,7 +16,7 @@ namespace UltrafilterLogDerivatives
 
 theorem dualDualCondition (gate : MatrixDetNumberFieldCondition {1}) : CharZeroCondition_6 :=
   PlaceDeterminants.dualDualCondition SubmoduleMatrixFrameData.dualHaveIPrime
-    (DerivationCondition_2.derivationCondition_11 PlaceDeterminants.haveIPrime.2.2 (ContinuousDifferentiableAtCondition.comapSubmoduleIdentity_7.2.2 DerivationCharZeroTheory.dualCondition gate))
+    (DerivationCondition_2.derivationCondition_11 PlaceDeterminants.haveIPrime.2.2 (ContinuousDifferentiableAtCondition.ultraproduct_exists_and_placeSum_le.2.2 DerivationCharZeroTheory.dualCondition gate))
 
 theorem abcStatementPairCondition (gate : MatrixDetNumberFieldCondition {1}) : AbcStatement.PairCondition_3 := mvPolynomialMatrix.abcStatementPairCondition_2 (dualDualCondition gate)
 

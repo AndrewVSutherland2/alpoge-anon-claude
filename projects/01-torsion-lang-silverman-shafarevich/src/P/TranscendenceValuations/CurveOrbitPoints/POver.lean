@@ -101,7 +101,7 @@ theorem PlaceImpl.AlgebraMapCondition_3.aevalIff_9 {x : ι → k} (h : v.Algebra
   rw [PlaceImpl.aevalIff_9 hA, show r * v.logUniv_3 y + 1 = 1 - v.valuationIdentity (c ^ r) by rw [PlaceImpl.orderIdentity_3]; linear_combination r * h5,
     ← PlaceImpl.mulIffValuationIdentity (pow_ne_zero _ h3), ← mvPolynomialIdentity_14 hA, ← v.algebraMapIff_6]
   exact ⟨fun h => by simpa using h.intermediateFieldGt h6Impl, fun h => by simpa using h6Impl.add h⟩
-theorem PlaceImpl.AlgebraMapCondition_3.isomorphicImpl {x x' : ι → k} (h : v.AlgebraMapCondition_3 y x) (h' : v.AlgebraMapCondition_3 y x') : ∃ c : k, x' = c • x := existsNeIffIsHomogeneousCMulX h.1 fun _ hA h0 => (h'.aevalIff_9 hA).1 ((h.aevalIff_9 hA).2 h0)
+theorem PlaceImpl.AlgebraMapCondition_3.exists_eq_smul {x x' : ι → k} (h : v.AlgebraMapCondition_3 y x) (h' : v.AlgebraMapCondition_3 y x') : ∃ c : k, x' = c • x := existsNeIffIsHomogeneousCMulX h.1 fun _ hA h0 => (h'.aevalIff_9 hA).1 ((h.aevalIff_9 hA).2 h0)
 variable [IsAlgClosed k] [CharZero k] [IrreducibleSubmoduleCondition k Φ]
 theorem PlaceImpl.aevalEqMvPolynomial (v : PlaceImpl k Φ) (hy : y ≠ 0) : ∃ x, v.AlgebraMapCondition_3 y x := by
   choose x hx using fun i => v.bNeMvPolynomial (v.normInProof_2 y i)

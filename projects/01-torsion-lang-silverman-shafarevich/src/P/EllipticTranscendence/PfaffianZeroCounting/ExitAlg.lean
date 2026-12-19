@@ -31,8 +31,8 @@ structure MvPolynomialSubringCondition (c : ℕ) where
 
 section
 variable {ι : Type} [Fintype ι] [DecidableEq ι]
-def EvenAevalIdentityValuationData {c : ℕ} (K : MvPolynomialSubringCondition c) {A : Type} (S : ℕ) (L : List (submoduleInProof_4 ι)) (H : ι → submoduleInProof_4 ι) (IdealIndRenameBindData : Finset ι) (pt : A → ι → ℝ) (P : Finset A) : Prop :=
-  K.ok S L ∧ (∀ i, H i ∈ W L ^ S) ∧ ∀ a ∈ P, (∀ i, i ∉ IdealIndRenameBindData → H i (pt a) = 0) ∧ CoeffEvalCondition H (pt a)
+def EvenAevalIdentityValuationData {c : ℕ} (K : MvPolynomialSubringCondition c) {A : Type} (S : ℕ) (L : List (submoduleInProof_4 ι)) (H : ι → submoduleInProof_4 ι) (argumentInProof_476 : Finset ι) (pt : A → ι → ℝ) (P : Finset A) : Prop :=
+  K.ok S L ∧ (∀ i, H i ∈ W L ^ S) ∧ ∀ a ∈ P, (∀ i, i ∉ argumentInProof_476 → H i (pt a) = 0) ∧ CoeffEvalCondition H (pt a)
 def Bd {A μ : Type} [Fintype μ] (S : ℕ) (L : List (submoduleInProof_4 ι)) (F : μ → submoduleInProof_4 ι) (pt : A → ι → ℝ) (P : Finset A) : Prop :=
   Fintype.card μ ≤ S ∧ (∀ l, F l ∈ W L ^ S) ∧ ∀ a ∈ P, ∀ l, |F l (pt a)| < 1
 end
@@ -81,18 +81,18 @@ def LamIooCondition : Prop :=
 
 def SubmoduleIsSaturatedCondition : Prop :=
   ∀ (c : ℕ) (K : MvPolynomialSubringCondition c) (ι A μ : Type) [Fintype ι] [DecidableEq ι] [Fintype μ] (S κ : ℕ) (ρ : ℝ) (L : List (submoduleInProof_4 ι)) (H : ι → submoduleInProof_4 ι)
-    (IdealIndRenameBindData : Finset ι) (F : μ → submoduleInProof_4 ι) (pt : A → ι → ℝ) (P : Finset A), EvenAevalIdentityValuationData K S L H IdealIndRenameBindData pt P → Bd S L F pt P →
-    IdealIndRenameBindData.Nonempty → κ < S → 0 < ρ → ρ ≤ 1 / 2 → P.Nonempty →
+    (argumentInProof_476 : Finset ι) (F : μ → submoduleInProof_4 ι) (pt : A → ι → ℝ) (P : Finset A), EvenAevalIdentityValuationData K S L H argumentInProof_476 pt P → Bd S L F pt P →
+    argumentInProof_476.Nonempty → κ < S → 0 < ρ → ρ ≤ 1 / 2 → P.Nonempty →
     ∃ (L' : List (submoduleInProof_4 (Option (ι ⊕ ι)))) (H' : Option (ι ⊕ ι) → submoduleInProof_4 (Option (ι ⊕ ι))) (finiteSet_12 : Finset (Option (ι ⊕ ι)))
       (F' : Fin (κ + 1) × μ → submoduleInProof_4 (Option (ι ⊕ ι))) (pt' : A → Option (ι ⊕ ι) → ℝ) (P' : Finset A),
-      CardSubmoduleCondition_3 (iteratedTower 2 S / ρ ^ 2) P P' ∧ EvenAevalIdentityValuationData K (2 ^ S) L' H' finiteSet_12 pt' P' ∧ Bd (2 ^ S) L' F' pt' P' ∧ finiteSet_12.card + 1 = IdealIndRenameBindData.card ∧
+      CardSubmoduleCondition_3 (iteratedTower 2 S / ρ ^ 2) P P' ∧ EvenAevalIdentityValuationData K (2 ^ S) L' H' finiteSet_12 pt' P' ∧ Bd (2 ^ S) L' F' pt' P' ∧ finiteSet_12.card + 1 = argumentInProof_476.card ∧
       ∀ a ∈ P', ∃ b : Fin (κ + 1) → ℝ, ∑ i, |b i| ≤ iteratedTower 2 S ∧
         ∀ l, |F l (pt a) - ∑ i, b i * F' (i, l) (pt' a)| ≤ iteratedTower 2 S * ρ ^ (κ + 1)
 
 def SubmoduleCardCondition_2 : Prop :=
   ∀ (c : ℕ) (K : MvPolynomialSubringCondition c) (m : ℕ) (ι A μ : Type) [Fintype ι] [DecidableEq ι] [Fintype μ] (S κ : ℕ) (ρ : ℝ) (L : List (submoduleInProof_4 ι)) (H : ι → submoduleInProof_4 ι)
-    (IdealIndRenameBindData : Finset ι) (F : μ → submoduleInProof_4 ι) (pt : A → ι → ℝ) (P : Finset A), EvenAevalIdentityValuationData K S L H IdealIndRenameBindData pt P → Bd S L F pt P →
-    IdealIndRenameBindData.card = m → κ < S → 0 < ρ → ρ ≤ 1 / 2 → ∃ P', CardSubmoduleCondition_3 (iteratedTower (m + c) S ^ (m + 1) / ρ ^ (2 * m)) P P' ∧
+    (argumentInProof_476 : Finset ι) (F : μ → submoduleInProof_4 ι) (pt : A → ι → ℝ) (P : Finset A), EvenAevalIdentityValuationData K S L H argumentInProof_476 pt P → Bd S L F pt P →
+    argumentInProof_476.card = m → κ < S → 0 < ρ → ρ ≤ 1 / 2 → ∃ P', CardSubmoduleCondition_3 (iteratedTower (m + c) S ^ (m + 1) / ρ ^ (2 * m)) P P' ∧
       SubmoduleFinrankCondition_6 ((κ + 1) ^ m) ((2 * iteratedTower (m + c) S) ^ m * ρ ^ (κ + 1)) (fun a l => F l (pt a)) P'
 
 def CardFiniteDimensionalCondition : Prop :=
@@ -102,22 +102,22 @@ def CardFiniteDimensionalCondition : Prop :=
       ∃ c : μ → ℝ, c ≠ 0 ∧ ∀ a ∈ P, ∑ l, c l * y a l = 0
 
 def IsOfFinAddOrderLinearIndependent : Prop :=
-  ∀ (ι : Type) [Fintype ι] [DecidableEq ι] (g : submoduleInProof_4 ι) (IdealIndRenameBindData : Finset ι) (P : Finset (ι → ℝ)) (δ : ℝ), subringInProof_5 g →
-    (∀ x, 0 ≤ g x) → 0 < δ → (∀ p ∈ P, g p = 0 ∧ ∀ᶠ x in 𝓝 p, g x = 0 → (∀ i ∈ IdealIndRenameBindData, x i = p i) → x = p) →
-      ∃ (c : ι → ℝ) (pt : (ι → ℝ) → ι → ℝ), ∀ p ∈ P, dist (pt p) p < δ ∧ (∀ i, i ∉ IdealIndRenameBindData → pderivEqTotalDegree i g (pt p) = c i) ∧
-        CoeffEvalCondition (fun i x => if i ∈ IdealIndRenameBindData then x i else pderivEqTotalDegree i g x - c i) (pt p)
+  ∀ (ι : Type) [Fintype ι] [DecidableEq ι] (g : submoduleInProof_4 ι) (argumentInProof_476 : Finset ι) (P : Finset (ι → ℝ)) (δ : ℝ), subringInProof_5 g →
+    (∀ x, 0 ≤ g x) → 0 < δ → (∀ p ∈ P, g p = 0 ∧ ∀ᶠ x in 𝓝 p, g x = 0 → (∀ i ∈ argumentInProof_476, x i = p i) → x = p) →
+      ∃ (c : ι → ℝ) (pt : (ι → ℝ) → ι → ℝ), ∀ p ∈ P, dist (pt p) p < δ ∧ (∀ i, i ∉ argumentInProof_476 → pderivEqTotalDegree i g (pt p) = c i) ∧
+        CoeffEvalCondition (fun i x => if i ∈ argumentInProof_476 then x i else pderivEqTotalDegree i g x - c i) (pt p)
 
 def MvPolynomialTotalDegreeCondition_21 {ι : Type} (D : ℕ) (J : Finset ι) (P : Finset (ι → ℝ)) : Prop :=
   ∃ G : MvPolynomial ι ℝ, G ≠ 0 ∧ G.totalDegree ≤ D ∧ (∀ i ∈ G.vars, i ∈ J) ∧ ∀ p ∈ P, MvPolynomial.eval p G = 0
 
 def CountUniformBoundsCondition : Prop :=
-  ∀ (c : ℕ) (K : MvPolynomialSubringCondition c) (ι : Type) [Fintype ι] [DecidableEq ι] (S e : ℕ) (L : List (submoduleInProof_4 ι)) (g : submoduleInProof_4 ι) (IdealIndRenameBindData : Finset ι) (l : ι) (T : ℝ)
-    (P : Finset (ι → ℝ)), K.ok S L → g ∈ W L ^ S → (∀ x, 0 ≤ g x) → 1 ≤ T → l ∉ IdealIndRenameBindData → 1 ≤ e →
-    (2 * e) ^ (IdealIndRenameBindData.card + 1) ^ 2 ≤ S →
-    (∀ p ∈ P, g p = 0 ∧ (∀ᶠ x in 𝓝 p, g x = 0 → (∀ i ∈ IdealIndRenameBindData, x i = p i) → x = p) ∧
-      ∀ i ∈ insert l IdealIndRenameBindData, |p i| ≤ T ∧ ∃ k : ℤ, p i = k) →
-      ∃ P', CardSubmoduleCondition_3 (iteratedTower (IdealIndRenameBindData.card + c + 3) S * T ^ (8 * (IdealIndRenameBindData.card + 1 : ℝ) ^ 2 / e)) P P' ∧
-        MvPolynomialTotalDegreeCondition_21 ((2 * e) ^ (IdealIndRenameBindData.card + 1)) (insert l IdealIndRenameBindData) P'
+  ∀ (c : ℕ) (K : MvPolynomialSubringCondition c) (ι : Type) [Fintype ι] [DecidableEq ι] (S e : ℕ) (L : List (submoduleInProof_4 ι)) (g : submoduleInProof_4 ι) (argumentInProof_476 : Finset ι) (l : ι) (T : ℝ)
+    (P : Finset (ι → ℝ)), K.ok S L → g ∈ W L ^ S → (∀ x, 0 ≤ g x) → 1 ≤ T → l ∉ argumentInProof_476 → 1 ≤ e →
+    (2 * e) ^ (argumentInProof_476.card + 1) ^ 2 ≤ S →
+    (∀ p ∈ P, g p = 0 ∧ (∀ᶠ x in 𝓝 p, g x = 0 → (∀ i ∈ argumentInProof_476, x i = p i) → x = p) ∧
+      ∀ i ∈ insert l argumentInProof_476, |p i| ≤ T ∧ ∃ k : ℤ, p i = k) →
+      ∃ P', CardSubmoduleCondition_3 (iteratedTower (argumentInProof_476.card + c + 3) S * T ^ (8 * (argumentInProof_476.card + 1 : ℝ) ^ 2 / e)) P P' ∧
+        MvPolynomialTotalDegreeCondition_21 ((2 * e) ^ (argumentInProof_476.card + 1)) (insert l argumentInProof_476) P'
 
 def SubmoduleSubsemiringDepCondition : Prop :=
   ∀ (c : ℕ) (K : MvPolynomialSubringCondition c) (ι : Type) [Fintype ι] [DecidableEq ι] (S : ℕ) (L : List (submoduleInProof_4 ι)) (g : submoduleInProof_4 ι) (Λ : Finset ι) (T : ℝ)

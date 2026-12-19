@@ -3,7 +3,7 @@ public import P.ThetaIntegralModels.SiegelModularForms.BoundedDegree
 public import P.ThetaIntegralModels.SiegelModularForms.SumProductHasSumFintype
 public import P.ThetaIntegralModels.SiegelModularForms.FinsuppEquivFunOnFinite
 public import P.ThetaIntegralModels.SiegelModularForms.CardDistinct
-public import P.ThetaIntegralModels.SiegelModularForms.SiegelAct
+public import P.ThetaIntegralModels.SiegelModularForms.ThetaTransformationPullback
 public import P.ThetaIntegralModels.SiegelModularForms.EquivPerm
 
 @[expose] public section

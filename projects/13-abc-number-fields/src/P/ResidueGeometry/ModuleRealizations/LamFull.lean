@@ -49,16 +49,16 @@ theorem matrixFinrank_2 [NeZero p] (y : WittVectorSubfieldCarrier p) : Orthonorm
 
 variable [NeZero p] {W : ResidueGeometry.ResidueGaussianGeometry p} {n : ℕ} {ξ : SubmoduleZModCarrier W n}
   {V : Bool → MixedSampleSpace → ZMod (p ^ n)}
-  {L : ZMod (p ^ n) → MatrixZModCondition W.M}
+  {L : ZMod (p ^ n) → OppositeFiltrationPair W.M}
 
 theorem atTopGtProd (hU : ZModMatrixFinrankCondition ξ V L) (a : Unit × Fin n → ℝ≥0)
     (l : List (ZMod (p ^ n) × PrimeFieldClosure p)) (y : WittVectorSubfieldCarrier p) :
-    ∃ c : ℝ, ∀ᶠ D in atTop, CondSuccCondition (subgroupSub (l.map fun q => torUnits L D q.1 (subfieldInProof_7 D q.2)).prod • ξ V
+    ∃ c : ℝ, ∀ᶠ D in atTop, ShiftClose (subgroupSub (l.map fun q => torUnits L D q.1 (subfieldInProof_7 D q.2)).prod • ξ V
         (matrixFinrank y) a)
       (ξ V (matrixFinrank (y + (l.map fun q => WittVector.teichmuller p q.2 * (q.1.val : WittVectorSubfieldCarrier p)).sum)) a)
           (c / (p : ℝ) ^ D) := by
   induction l generalizing y with
-  | nil => exact ⟨0, .of_forall fun D => by simpa using CondSuccCondition.reflImpl _ le_rfl⟩
+  | nil => exact ⟨0, .of_forall fun D => by simpa using ShiftClose.reflImpl _ le_rfl⟩
   | cons q l ih =>
     obtain ⟨c₁, h₁⟩ := ih y
     obtain ⟨c₂, h₂⟩ := hU q.1 q.2 (y + (l.map fun q =>
@@ -142,15 +142,15 @@ theorem lamToNat : LamSubfieldCondition_2 := by
   intro p _ _ W _ D S U lam o hU hI ok ξ ι Ω X φ hφ hξ val
   refine ⟨submoduleZModGt_6 ι, fun z => ?_⟩
   let i : Bool ↪ ℕ := ⟨Bool.toNat, fun a b h => by cases a <;> cases b <;> simp_all⟩
-  obtain ⟨N, hN, up, totalDegreeIffEval⟩ := hξ.1.2 ι i false (fun k => if k then z else 1) rfl
+  obtain ⟨N, hN, up, argumentInProof_518⟩ := hξ.1.2 ι i false (fun k => if k then z else 1) rfl
   have hNX : N = (X.finsuppEqAdd z).map hφ := by
-    refine MatrixZModCondition.ext ?_ ?_
+    refine OppositeFiltrationPair.ext ?_ ?_
     · rw [up]
       change _ = isHomogeneousInProof hφ (X.finsuppEqAdd z).up
       rw [SubfieldActSubgroupZModModulesData.algebraMapEqFinrank, isHomogeneousInProof, val _ (.inl (submoduleFgSpanSingleton _ _)), submoduleSubfieldEqAevalIdentity]
       rfl
-    · rw [totalDegreeIffEval]
-      change _ = isHomogeneousInProof hφ (X.finsuppEqAdd z).totalDegreeIffEval
+    · rw [argumentInProof_518]
+      change _ = isHomogeneousInProof hφ (X.finsuppEqAdd z).down
       rw [SubfieldActSubgroupZModModulesData.stabEq_2, isHomogeneousInProof, val _ (.inr (filterUpwardsEventuallyNeAtTop _ _))]
       rfl
   rw [← hNX, ← updateEqSubmoduleZMod ι z]
@@ -375,11 +375,11 @@ theorem lamFull : LamGamCondition_5 := by
               (hnInProof b ω).symm
       _ = _ := (hAevalIffEval.2.zMod_5 _ _ _ g hV0 (matrixFinrank_2 z)).symm
   refine ⟨c, hc.mono fun D hD x hx => ?_⟩
-  have isOpenMemTarget := (isHomogeneousIff (W.rank_act g)).2 (hD x hx)
-  rw [isHomogeneousEqSubgroupSub (W.rank_act g), unitsIdentity _ _ (W.rank_act g)] at isOpenMemTarget
+  have argumentInProof_479 := (isHomogeneousIff (W.rank_act g)).2 (hD x hx)
+  rw [isHomogeneousEqSubgroupSub (W.rank_act g), unitsIdentity _ _ (W.rank_act g)] at argumentInProof_479
   beta_reduce
   rw [rhs]
-  exact isOpenMemTarget
+  exact argumentInProof_479
 
 end Arithmetic.AllDegreesForm.ModFibreTransportBotData
 

@@ -87,7 +87,7 @@ theorem zModLeCard {σ Γ T : Type} [Fintype σ] [DecidableEq σ] [Fintype T] [D
     funext α
     cases α <;> rfl
   · have hloc : Loc (fun ω => E β ω ≠ t β ω) :=
-      (Loc.evalEqZero (hE.1.comp fun s => s β) (hZImpl.rootSharpMordellConjecture (ht β))).comp fun p : ZMod m × ZMod m => p.1 ≠ p.2
+      (Loc.evalEqZero (hE.1.comp fun s => s β) (hZImpl.of_isDeterminedBy (ht β))).comp fun p : ZMod m × ZMod m => p.1 ≠ p.2
     have : (fun ω => (Sum.elim (fun β => E₁ ω β) (fun τ => euclideanSpaceSpace b ρ (F () ω) τ) (Sum.inl β)) ≠ t β ω) =
         moveVar g (fun ω => E β ω ≠ t β ω) := by
       funext ω

@@ -66,10 +66,10 @@ theorem infinitePlaceMult_9 : NumberFieldIdealCondition_7 := by
   set N : ℝ := (Ideal.absNorm I : ℝ) with hXIdentity_2
   have hd : 0 < finrank ℚ F := finrank_pos
   by_cases h0 : ∃ w, ρ w = 0
-  · obtain ⟨finsuppStrictBound, hw0⟩ := h0
+  · obtain ⟨argumentInProof_399, hw0⟩ := h0
     have hsub : S ⊆ {0} := by
       intro s hs
-      have h1 := hs.2 finsuppStrictBound
+      have h1 := hs.2 argumentInProof_399
       rw [hw0] at h1
       by_contra hNeInProof
       have hne' : (s : F) ≠ 0 := by exact_mod_cast hNeInProof

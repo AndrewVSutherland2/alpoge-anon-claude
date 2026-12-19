@@ -26,11 +26,11 @@ theorem matrixCondition_6 {x : PartitionPath MixedAlphabetIndex} (h : x.IsFinite
 
 theorem matrixCondition {Z : MixedSampleSpace → Γ} (h : Loc Z) : IsPolarToInvariants (entropyFiltration W Z) := matrixCondition_32 (setoidKer h)
 
-theorem FamElimInrDepNilData.topInProof_2 (B : FamElimInrDepNilData) : IsPolarToInvariants (B.top W) ∧ IsPolarToInvariants (B.existsCharZeroIsAlgClosed W) := by
+theorem RenamedBlock.topInProof_2 (B : RenamedBlock) : IsPolarToInvariants (B.top W) ∧ IsPolarToInvariants (B.smulNegCoordinateFiltration W) := by
   have hloc := ExportDependsOnTheory.locSubmoduleSize B.I
   have hMatrixNonneg_4 : (PartitionPath.negativeStep ⊤ B.I).IsFinitelySupportedFiltration := ⟨B.I, PartitionPath.submoduleCondition_2 le_top⟩
   refine ⟨?_, show IsPolarToInvariants (B.g • negCoordinateFiltration _ B.I) from ?_⟩
-  · rw [FamElimInrDepNilData.topEqSubmoduleSize, locIdentity _ hloc]; exact matrixCondition (Loc.locInProof hloc _)
+  · rw [RenamedBlock.topEqSubmoduleSize, locIdentity _ hloc]; exact matrixCondition (Loc.locInProof hloc _)
   · rw [negCoordinateFiltration, moveIdentity_2 _ hMatrixNonneg_4]
     exact matrixCondition_6 (aevalIffImpMap.move hMatrixNonneg_4 B.g.property)
 
@@ -71,23 +71,23 @@ theorem IsAsymptotic.topInProof_2 {Ξ hyInProof_2 x y : W.M.F} (powerSeriesCoeff
 variable [W.IsDense]
 
 theorem adjoinEqTop {I : Finset MixedAlphabetIndex} {U : W.M.Sub Unit} (hU : U ∈ stepSubspacesOn PartitionPath.IsFinitelySupportedFiltration W.F I) {ι : Type}
-    [Fintype ι] {S : W.M.Sub ι} (hS : StepIntegrableCondition_2 W I S) :
+    [Fintype ι] {S : W.M.Sub ι} (hS : MemDisjointStepClosure W I S) :
     FiniteMassSubmoduleSystem.rank (M := W.M) (S ⊓ SubmoduleSystem.Sub.pow ι U) = FiniteMassSubmoduleSystem.rank S * FiniteMassSubmoduleSystem.rank U :=
   stepWord hU hS
 
-theorem matrixEqZero_8 {B : FamElimInrDepNilData} {x y : W.M.F} (hN : IsPolarToInvariants x) (hx : B.subringInProof_3 x) (hy : B.subalgebraMvPolynomial W y) : conePairing x y = 0 :=
+theorem matrixEqZero_8 {B : RenamedBlock} {x y : W.M.F} (hN : IsPolarToInvariants x) (hx : B.subringInProof_3 x) (hy : B.InvSmulStepsMemDisjointStepClosure W y) : conePairing x y = 0 :=
   matrixIdentity_11 B.g⁻¹ x y ▸ matrixEqZero_36 (IsPolarToInvariants.g hN _) hx hy
 
 theorem matrixEqZero_6 {I I' : Finset MixedAlphabetIndex} (hd : Disjoint I I') {x y : W.M.F} (hN : IsPolarToInvariants x)
     (hx : RenamingDisjointCondition I x) (hy : RenamingDisjointCondition I' y) : conePairing x y = 0 :=
   matrixEqZero_36 hN hx (RenamingDisjointCondition.existsMvPolynomialAeval hy hd)
 
-private theorem subringInProof_441 {Γ : Type} {Z : MixedSampleSpace → Γ} {x : W.M.F} (hx : IsFixedByStabilizer Z x) {B : FamElimInrDepNilData}
+private theorem subringInProof_441 {Γ : Type} {Z : MixedSampleSpace → Γ} {x : W.M.F} (hx : IsFixedByStabilizer Z x) {B : RenamedBlock}
     (hB : B.SetoidKerCondition Z) : B.subringInProof_3 x := by
   have hvar := ExportDependsOnTheory.moveLoc_2 hB B.g⁻¹
   rw [ExportDependsOnTheory.moveIdentity_10] at hvar
   have hDepPos_3 : DependsOn (moveVar B.g⁻¹ Z) ↑B.I := dependsOnIffElimInr.2 (by
-    simpa [FamElimInrDepNilData.SetoidKerCondition, FamElimInrDepNilData.existsArithmeticAbelianHeights, FamElimInrDepNilData.cardLeMul, SamplePartition.tagIdentity_3, SamplePartition.IsSupportedOn] using hvar)
+    simpa [RenamedBlock.SetoidKerCondition, RenamedBlock.movedCoordinatePartition, RenamedBlock.ofFinset, SamplePartition.tagIdentity_3, SamplePartition.IsSupportedOn] using hvar)
   have hc := isClosedIdentity_2 (X := W.M.F) {g | moveVar g (moveVar B.g⁻¹ Z) = moveVar B.g⁻¹ Z}
   have h : projFixedByStabilizer (moveVar B.g⁻¹ Z) (B.g⁻¹ • x) = B.g⁻¹ • x := IsCompleteCAT0.projEqX
     (SmulBoxSpanDisjointUnionRightData.projIdentitySmul hc.1 hc.2) (fun g hg => IsFixedByStabilizer.smul hx B.g⁻¹ g hg)
@@ -98,14 +98,14 @@ theorem matrixEqZero_3 {Z : MixedSampleSpace → Γ} {Z' : MixedSampleSpace → 
   let ⟨_, hdiscInProof_2, onePointInfty_2⟩ := Indep.rangeIdentity h
   matrixEqZero_8 hN (subringInProof_441 hx hdiscInProof_2) (IsFixedByStabilizer.existsMvPolynomialAeval hy onePointInfty_2)
 
-private theorem disjointEmptyRight_2 {p : W.M.F} (hp : IsRenamingInvariant p) (I : Finset MixedAlphabetIndex) : StepIntegrableCondition W I p :=
+private theorem disjointEmptyRight_2 {p : W.M.F} (hp : IsRenamingInvariant p) (I : Finset MixedAlphabetIndex) : StepsMemDisjointStepClosure W I p :=
   RenamingDisjointCondition.existsMvPolynomialAeval (I := ∅) (fun g _ _ _ => hp g) (Finset.disjoint_empty_right I)
 
 theorem IsPolarToInvariants.matrixEqZero_10 {x p : W.M.F} (hN : IsPolarToInvariants x) (hx : SubmoduleMatrixSubmoduleSize_2 x) (hp : IsRenamingInvariant p) : conePairing x p = 0 :=
   matrixEqZero_36 hN hx.choose_spec (disjointEmptyRight_2 hp _)
 
-private theorem distIdentity_157 {B : FamElimInrDepNilData} {x x' y y' : W.M.F} (hx : IsPolarToInvariants x) (hxB : B.subringInProof_3 x)
-    (hx' : x' = x ∨ x' = 0) (hy : FamElimInrDepNilData.subalgebraMvPolynomial W B y) (hy' : FamElimInrDepNilData.subalgebraMvPolynomial W B y') :
+private theorem distIdentity_157 {B : RenamedBlock} {x x' y y' : W.M.F} (hx : IsPolarToInvariants x) (hxB : B.subringInProof_3 x)
+    (hx' : x' = x ∨ x' = 0) (hy : RenamedBlock.InvSmulStepsMemDisjointStepClosure W B y) (hy' : RenamedBlock.InvSmulStepsMemDisjointStepClosure W B y') :
     dist (x ⊞₂ y) (x' ⊞₂ y') ^ 2 = dist x x' ^ 2 + dist y y' ^ 2 ∧
       conePairing (x ⊞₂ y) (x' ⊞₂ y') = conePairing x x' + conePairing y y' ∧
       (x ⊞₂ y) ⊞₂ (x' ⊞₂ y') = (x ⊞₂ x') ⊞₂ (y ⊞₂ y') := by
@@ -114,13 +114,13 @@ private theorem distIdentity_157 {B : FamElimInrDepNilData} {x x' y y' : W.M.F} 
       smul := fun c _ ⟨a, ha⟩ => ⟨c * a, by rw [ha, mul_smul]⟩
       box := fun _ ⟨a, ha⟩ _ ⟨b, hb⟩ => ⟨a + b, by
         simpa only [ha, hb, xIdentity] using addIdentity_28 0 x a b⟩ }
-  refine distIdentity_39 hcone (FamElimInrDepNilData.isClosedInProof_4 B).1 ?_ ⟨1, (one_smul _ x).symm⟩
+  refine distIdentity_39 hcone (RenamedBlock.isClosedInProof_4 B).1 ?_ ⟨1, (one_smul _ x).symm⟩
     (by rcases hx' with rfl | rfl; exacts [⟨1, (one_smul _ _).symm⟩, hcone.zero]) hy hy'
   rintro _ ⟨a, rfl⟩ z hz
   rw [matrixIdentity_4, matrixEqZero_8 hx hxB hz, mul_zero]
 
-theorem distIdentity_21 {B : FamElimInrDepNilData} {x y y' : W.M.F} (hN : IsPolarToInvariants x) (hx : B.subringInProof_3 x) (hy : B.subalgebraMvPolynomial W y)
-    (hy' : B.subalgebraMvPolynomial W y') :
+theorem distIdentity_21 {B : RenamedBlock} {x y y' : W.M.F} (hN : IsPolarToInvariants x) (hx : B.subringInProof_3 x) (hy : B.InvSmulStepsMemDisjointStepClosure W y)
+    (hy' : B.InvSmulStepsMemDisjointStepClosure W y') :
     dist (x ⊞₂ y) (x ⊞₂ y') = dist y y' ∧ x ⊞₂ (y ⊞₂ y') = (x ⊞₂ y) ⊞₂ y' := by
   refine ⟨(pow_left_inj₀ dist_nonneg dist_nonneg two_ne_zero).1 ?_, ?_⟩
   · simpa using (distIdentity_157 hN hx (Or.inl rfl) hy hy').1
@@ -132,18 +132,18 @@ theorem distIdentity_3 {Z : MixedSampleSpace → Γ} {Z' : MixedSampleSpace → 
   let ⟨_, hdiscInProof_2, onePointInfty_2⟩ := Indep.rangeIdentity h
   distIdentity_21 hN (subringInProof_441 hx hdiscInProof_2) (IsFixedByStabilizer.existsMvPolynomialAeval hy onePointInfty_2) (IsFixedByStabilizer.existsMvPolynomialAeval hy' onePointInfty_2)
 
-theorem matrixCondition_30 {B : FamElimInrDepNilData} {x y : W.M.F} (hN : IsPolarToInvariants x) (hx : B.subringInProof_3 x) (hy : B.subalgebraMvPolynomial W y) (hN' : IsPolarToInvariants y) :
+theorem matrixCondition_30 {B : RenamedBlock} {x y : W.M.F} (hN : IsPolarToInvariants x) (hx : B.subringInProof_3 x) (hy : B.InvSmulStepsMemDisjointStepClosure W y) (hN' : IsPolarToInvariants y) :
     IsPolarToInvariants (x ⊞₂ y) := fun p hp => by
   have e := (distIdentity_157 hN hx (Or.inr rfl) hy (y' := p) <| by
-    show StepIntegrableCondition W B.I (B.g⁻¹ • p); rw [hp]; exact disjointEmptyRight_2 hp _).2.1
+    show StepsMemDisjointStepClosure W B.I (B.g⁻¹ • p); rw [hp]; exact disjointEmptyRight_2 hp _).2.1
   rw [xIdentity, matrixEqZero, zero_add] at e
   exact e ▸ hN' p hp
 
-theorem distIdentity_23 {B : FamElimInrDepNilData} {𝒦 : Set W.M.F} (spanInProof_19 : SmulBoxSpanDisjointUnionRightData 𝒦) (hN : ∀ x ∈ 𝒦, IsPolarToInvariants x ∧ B.subringInProof_3 x)
-    {x x' y y' : W.M.F} (hx : x ∈ 𝒦) (hx' : x' ∈ 𝒦) (hy : B.subalgebraMvPolynomial W y) (hy' : B.subalgebraMvPolynomial W y') :
+theorem distIdentity_23 {B : RenamedBlock} {𝒦 : Set W.M.F} (spanInProof_19 : SmulBoxSpanDisjointUnionRightData 𝒦) (hN : ∀ x ∈ 𝒦, IsPolarToInvariants x ∧ B.subringInProof_3 x)
+    {x x' y y' : W.M.F} (hx : x ∈ 𝒦) (hx' : x' ∈ 𝒦) (hy : B.InvSmulStepsMemDisjointStepClosure W y) (hy' : B.InvSmulStepsMemDisjointStepClosure W y') :
     dist (x ⊞₂ y) (x' ⊞₂ y') ^ 2 = dist x x' ^ 2 + dist y y' ^ 2 ∧
     conePairing (x ⊞₂ y) (x' ⊞₂ y') = conePairing x x' + conePairing y y' ∧ (x ⊞₂ y) ⊞₂ (x' ⊞₂ y') = (x ⊞₂ x') ⊞₂ (y ⊞₂ y') :=
-  distIdentity_39 spanInProof_19 (FamElimInrDepNilData.isClosedInProof_4 B).1 (fun u hu _ hvImpl => matrixEqZero_8 (hN u hu).1 (hN u hu).2 hvImpl)
+  distIdentity_39 spanInProof_19 (RenamedBlock.isClosedInProof_4 B).1 (fun u hu _ hvImpl => matrixEqZero_8 (hN u hu).1 (hN u hu).2 hvImpl)
     hx hx' hy hy'
 
 theorem distIdentity_2 {Z : MixedSampleSpace → Γ} {Z' : MixedSampleSpace → Δ} (h : Indep Z Z') {x x' y y' : W.M.F} (hN : IsPolarToInvariants x)
@@ -262,7 +262,7 @@ end
 
 theorem matrixConditionMembership {σ : Type} [Fintype σ] {Γ : σ → Type} {Z : ∀ α, MixedSampleSpace → Γ α} (h : MutuallyIndependent Z)
     {x : σ → W.M.F} (hx : ∀ α, IsPolarToInvariants (x α) ∧ IsFixedByStabilizer (Z α) (x α)) :
-    ∃ 𝒦 : Set W.M.F, SmulBoxMatrixInfixlData 𝒦 ∧ (∀ α, x α ∈ 𝒦) ∧ ∀ y ∈ 𝒦, IsPolarToInvariants y := by
+    ∃ 𝒦 : Set W.M.F, IsPairingAdditiveCone 𝒦 ∧ (∀ α, x α ∈ 𝒦) ∧ ∀ y ∈ 𝒦, IsPolarToInvariants y := by
   classical
   obtain ⟨l, hl, hσ⟩ : ∃ l : List σ, l.Nodup ∧ ∀ α, α ∈ l :=
     ⟨Finset.univ.toList, Finset.nodup_toList _, by simp⟩
@@ -297,8 +297,8 @@ private theorem matrixIdentityTop {a a' y : W.M.F} (h : L2Filtration.IsOpposite 
   ⟨(L2Filtration.IsOpposite.sEqStep h y).2 (by rw [RadialMetricAction.matrixIdentity y a, RadialMetricAction.matrixIdentity y a', hy, hy', add_zero]),
     hy, hy'⟩
 
-theorem matrixIdentity_58 {B : FamElimInrDepNilData} {a a' y : W.M.F} (h : L2Filtration.IsOpposite a a') (ha : IsPolarToInvariants a ∧ B.subringInProof_3 a)
-    (ha' : IsPolarToInvariants a' ∧ B.subringInProof_3 a') (hy : B.subalgebraMvPolynomial W y) : L2Filtration.PairingsCancelOnSteps a a' y ∧ conePairing a y = 0 ∧ conePairing a' y = 0 :=
+theorem matrixIdentity_58 {B : RenamedBlock} {a a' y : W.M.F} (h : L2Filtration.IsOpposite a a') (ha : IsPolarToInvariants a ∧ B.subringInProof_3 a)
+    (ha' : IsPolarToInvariants a' ∧ B.subringInProof_3 a') (hy : B.InvSmulStepsMemDisjointStepClosure W y) : L2Filtration.PairingsCancelOnSteps a a' y ∧ conePairing a y = 0 ∧ conePairing a' y = 0 :=
   matrixIdentityTop h (matrixEqZero_8 ha.1 ha.2 hy) (matrixEqZero_8 ha'.1 ha'.2 hy)
 
 theorem matrixIdentity_97 {a a' p : W.M.F} (h : L2Filtration.IsOpposite a a') (ha : IsPolarToInvariants a ∧ SubmoduleMatrixSubmoduleSize_2 a) (ha' : IsPolarToInvariants a' ∧ SubmoduleMatrixSubmoduleSize_2 a')
@@ -318,27 +318,27 @@ theorem matrixCondition_5 {a a' x : W.M.F} (h : L2Filtration.IsOpposite a a') (h
     (hx : IsPolarToInvariants x) (hk : L2Filtration.PairingsCancelOnSteps a a' x) (c : ℝ≥0) : IsPolarToInvariants (x ⊞₂ c • a) ∧ IsPolarToInvariants (x ⊞₂ c • a') :=
   ⟨matrixCondition_69 h ha ha' hx hk c, matrixCondition_69 (L2Filtration.IsOpposite.symm h) ha' ha hx hk.symm c⟩
 
-theorem aevalIdentity_5 {B : FamElimInrDepNilData} {x pointSubmodule : W.M.F} (hx : IsPolarToInvariants x ∧ B.subringInProof_3 x) (hxc : IsPolarToInvariants pointSubmodule ∧ B.subringInProof_3 pointSubmodule)
+theorem aevalIdentity_5 {B : RenamedBlock} {x pointSubmodule : W.M.F} (hx : IsPolarToInvariants x ∧ B.subringInProof_3 x) (hxc : IsPolarToInvariants pointSubmodule ∧ B.subringInProof_3 pointSubmodule)
     (h : x ⊞₂ pointSubmodule = B.top W) :
-    L2Filtration.IsOpposite x (pointSubmodule ⊞₂ B.existsCharZeroIsAlgClosed W) ∧ IsPolarToInvariants (pointSubmodule ⊞₂ B.existsCharZeroIsAlgClosed W) ∧ B.subringInProof_3 (pointSubmodule ⊞₂ B.existsCharZeroIsAlgClosed W) ∧
-    ∀ u, B.subringInProof_3 u → (L2Filtration.PairingsCancelOnSteps x (pointSubmodule ⊞₂ B.existsCharZeroIsAlgClosed W) u ↔ conePairing u (B.top W) ≤ conePairing u x + conePairing u pointSubmodule) := by
-  have ihInProof_2 := (FamElimInrDepNilData.topInProof (W := W) B).symm
-  have toSubringInProof := (FamElimInrDepNilData.topInProof_3 hxc.2).symm
-  have topInProof : L2Filtration.IsOpposite x (box pointSubmodule (FamElimInrDepNilData.existsCharZeroIsAlgClosed W B)) := by
+    L2Filtration.IsOpposite x (pointSubmodule ⊞₂ B.smulNegCoordinateFiltration W) ∧ IsPolarToInvariants (pointSubmodule ⊞₂ B.smulNegCoordinateFiltration W) ∧ B.subringInProof_3 (pointSubmodule ⊞₂ B.smulNegCoordinateFiltration W) ∧
+    ∀ u, B.subringInProof_3 u → (L2Filtration.PairingsCancelOnSteps x (pointSubmodule ⊞₂ B.smulNegCoordinateFiltration W) u ↔ conePairing u (B.top W) ≤ conePairing u x + conePairing u pointSubmodule) := by
+  have ihInProof_2 := (RenamedBlock.topInProof (W := W) B).symm
+  have toSubringInProof := (RenamedBlock.topInProof_3 hxc.2).symm
+  have argumentInProof_516 : L2Filtration.IsOpposite x (box pointSubmodule (RenamedBlock.smulNegCoordinateFiltration W B)) := by
     unfold L2Filtration.IsOpposite
-    rw [← L2Filtration.IsOpposite.elimShiftEq ihInProof_2 (FamElimInrDepNilData.topInProof_3 hx.2).symm toSubringInProof, h]
-    exact FamElimInrDepNilData.topInProof B
-  have hSubringTopIdentity := (FamElimInrDepNilData.subringTop (W := W) B).2
-  refine ⟨topInProof, fun p hp => ?_, (subringIsClosed (X := W.M.F) B).1.box _ hxc.2 _ hSubringTopIdentity,
+    rw [← L2Filtration.IsOpposite.elimShiftEq ihInProof_2 (RenamedBlock.topInProof_3 hx.2).symm toSubringInProof, h]
+    exact RenamedBlock.topInProof B
+  have hSubringTopIdentity := (RenamedBlock.subringTop (W := W) B).2
+  refine ⟨argumentInProof_516, fun p hp => ?_, (subringIsClosed (X := W.M.F) B).1.box _ hxc.2 _ hSubringTopIdentity,
     fun u hu => ?_⟩
-  · have hoff : FamElimInrDepNilData.subalgebraMvPolynomial W B p := IsFixedByStabilizer.existsMvPolynomialAeval (IsRenamingInvariant.aevalEqU hp fun _ => ())
+  · have hoff : RenamedBlock.InvSmulStepsMemDisjointStepClosure W B p := IsFixedByStabilizer.existsMvPolynomialAeval (IsRenamingInvariant.aevalEqU hp fun _ => ())
       ⟨⟨∅, fun _ _ _ => rfl⟩, fun _ _ _ => rfl⟩
-    rw [matrixIdentity, L2Filtration.IsOpposite.matrixBound ihInProof_2 toSubringInProof (FamElimInrDepNilData.lamInProof_4 hoff).symm, matrixIdentity p, matrixIdentity p]
-    linarith [matrixEqZero_8 hxc.1 hxc.2 hoff, matrixEqZero_8 (FamElimInrDepNilData.topInProof_2 B).2 hSubringTopIdentity hoff]
-  · have e := (L2Filtration.IsOpposite.sEqStep (FamElimInrDepNilData.topInProof B) u).1 (FamElimInrDepNilData.topInProof_3 hu)
-    have le := L2Filtration.IsOpposite.matrixNonpos topInProof u
-    rw [L2Filtration.IsOpposite.sEqStep topInProof]
-    rw [L2Filtration.IsOpposite.matrixBound ihInProof_2 toSubringInProof (FamElimInrDepNilData.topInProof_3 hu).symm] at le ⊢
+    rw [matrixIdentity, L2Filtration.IsOpposite.matrixBound ihInProof_2 toSubringInProof (RenamedBlock.lamInProof_4 hoff).symm, matrixIdentity p, matrixIdentity p]
+    linarith [matrixEqZero_8 hxc.1 hxc.2 hoff, matrixEqZero_8 (RenamedBlock.topInProof_2 B).2 hSubringTopIdentity hoff]
+  · have e := (L2Filtration.IsOpposite.sEqStep (RenamedBlock.topInProof B) u).1 (RenamedBlock.topInProof_3 hu)
+    have le := L2Filtration.IsOpposite.matrixNonpos argumentInProof_516 u
+    rw [L2Filtration.IsOpposite.sEqStep argumentInProof_516]
+    rw [L2Filtration.IsOpposite.matrixBound ihInProof_2 toSubringInProof (RenamedBlock.topInProof_3 hu).symm] at le ⊢
     constructor <;> intro h <;> linarith
 
 

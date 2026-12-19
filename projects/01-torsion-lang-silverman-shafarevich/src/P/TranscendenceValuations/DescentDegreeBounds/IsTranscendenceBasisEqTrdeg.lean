@@ -26,9 +26,9 @@ theorem isTranscendenceBasisEqTrdeg : MvPolynomialBoundedDegreeCondition_8 := fu
       rw [z H h.1, z H' h'.1]
   rw [Set.encard_coe_eq_coe_finsetCard, Fintype.card_piFinset, Finset.prod_const, Finset.card_univ, Fintype.card_fun, Fintype.card_fin,
     Int.card_Icc, show (((2 ^ e : ℕ) : ℤ) + 1 - -(2 ^ e : ℕ)).toNat = 2 ^ e + 2 ^ e + 1 by generalize 2 ^ e = x; omega, Nat.cast_le]
-  have a : e ≤ T 0 (e + card σ) := cardLeMinpoly 0
-  have b : card σ ≤ T 0 (e + card σ) := cardLeMinpoly 0
-  exact cMFieldProperties 6 0 (Le.pow (Le.add (Le.add (Le.pow (.mvPolynomialOfNat (by decide)) (.subInProof_2 a)) (Le.pow (.mvPolynomialOfNat (by decide)) (.subInProof_2 a))) (.mvPolynomialOfNat (by decide)))
-    (Le.pow (Le.add (.subInProof_2 a) (.mvPolynomialOfNat (by decide))) (.subInProof_2 b)))
+  have a : e ≤ T 0 (e + card σ) := le_T_of_le 0
+  have b : card σ ≤ T 0 (e + card σ) := le_T_of_le 0
+  exact le_T_of_tower_bound 6 0 (Le.pow (Le.add (Le.add (Le.pow (.of_le_65536' (by decide)) (.subInProof_2 a)) (Le.pow (.of_le_65536' (by decide)) (.subInProof_2 a))) (.of_le_65536' (by decide)))
+    (Le.pow (Le.add (.subInProof_2 a) (.of_le_65536' (by decide))) (.subInProof_2 b)))
 
 end EffectiveElimination.B.LtRootMultiplicityIffIsRootIterateTheory

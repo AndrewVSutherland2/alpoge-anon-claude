@@ -36,12 +36,12 @@ theorem iteratedPreimage (matrixInProof_23 : GermMassFormDensityData) (tendstoGt
       rw [hS.2.2.2 ξ hξ]
       exact ((matrixInProof_23.second.spaceInProof_5 n t t _ _ ξ _ _).1 EventuallyEq.rfl
         (((hG.fderivIdentity_2 O (σ j) hS).2 ξ hξ).fun_comp φ)).symm
-    have hAbcAndLogarithmicRadicalBound : ContDiffOn ℝ ∞ (φ ∘ σ j) O := (hG.smooth ℝ φ hφ).2 O (σ j) hS
+    have argumentInProof_210 : ContDiffOn ℝ ∞ (φ ∘ σ j) O := (hG.smooth ℝ φ hφ).2 O (σ j) hS
     have hMemLpIdentity : MemLp (α ∘ σ j) 2 (volume.restrict O) :=
       ((hM.fderivIdentity_2 (Space n) O (σ j) α hS).2 2).1 (hα.restrict _)
     have hbSImpl : MemLp (b ∘ σ j) 2 (volume.restrict O) :=
       ((hM.fderivIdentity_2 ℂ O (σ j) b hS).2 2).1 (hb.restrict _)
-    obtain ⟨hint, hle⟩ := tendstoGtCoeff n O (φ ∘ σ j) t (α ∘ σ j) (b ∘ σ j) hO hAbcAndLogarithmicRadicalBound ht hMemLpIdentity hbSImpl
+    obtain ⟨hint, hle⟩ := tendstoGtCoeff n O (φ ∘ σ j) t (α ∘ σ j) (b ∘ σ j) hO argumentInProof_210 ht hMemLpIdentity hbSImpl
       (hclImpl O (σ j) hS) (hdivImpl O (σ j) hS)
     have hint' : IntegrableOn (fun ξ => G (σ j ξ)) O := hint.congr_fun heq hO.measurableSet
     refine ⟨?_, ?_⟩

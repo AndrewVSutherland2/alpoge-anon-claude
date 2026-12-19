@@ -21,7 +21,7 @@ public import P.GaloisPrimeEstimates.ResidueMeasureConditions.AttachDifNeg
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 private theorem measurableCondition_25 {γ : ℝ → ℝ≥0} (hγ : Measurable γ) {B : ℝ≥0} (hB : ∀ μ, γ μ ≤ B) :
@@ -41,10 +41,10 @@ private theorem measurableCondition_25 {γ : ℝ → ℝ≥0} (hγ : Measurable 
     simp [show m ≠ 0 by omega]
 
 private theorem primesGt (ω : TotalDegreeRegularCondition) {S : ℝ} (hS : 1 ≤ S) {γ : ℝ → ℝ≥0} (hγ : Measurable γ)
-    {B : ℝ≥0} (hB : ∀ μ, γ μ ≤ B) (hBS : (B : ℝ) ≤ S) (differentiableOnEqExp : ∀ P ∈ ω.S, Real.log P ≤ S) :
+    {B : ℝ≥0} (hB : ∀ μ, γ μ ≤ B) (hBS : (B : ℝ) ≤ S) (argumentInProof_397 : ∀ P ∈ ω.S, Real.log P ≤ S) :
     MeasurableConditionCardCondition ω S 1 (fun (_ : Nat.Primes) (_ : Unit) => digitsInProof γ) := by
   refine ⟨fun P _ => ⟨fun _ => measurableCondition_25 hγ hB, fun _ m μ => ?_⟩, by simpa using hS,
-    fun P hP => by simpa using differentiableOnEqExp P hP⟩
+    fun P hP => by simpa using argumentInProof_397 P hP⟩
   dsimp only [digitsInProof]
   split_ifs
   · exact (NNReal.coe_le_coe.2 (hB μ)).trans hBS
@@ -252,9 +252,9 @@ theorem expBound_19 (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (hP : 
       (hl j hjm).2 hY hG hW hT hb hlb elimSym_2 hbq (hqz.trans hz)
   have hBj : ∀ j ∈ Finset.Ico j₁ j₂, 0 ≤ (l * Real.exp ((j : ℝ) * h) * (∫ x, (measurableNNRealHbase Ls (maxMinToNNReal η) x : ℝ)) * Real.log q + l * Real.exp ((j : ℝ) * h) * Ls ^ c₁) ∧ (l * Real.exp ((j : ℝ) * h) * (∫ x, (measurableNNRealHbase Ls (maxMinToNNReal η) x : ℝ)) * Real.log q + l * Real.exp ((j : ℝ) * h) * Ls ^ c₁) ≤ 2 * (l * Real.exp (((j₂ : ℝ) + icc_2 η h) * h)) * S := by
     intro j hjm
-    have hAlgebraMapNeZero : 0 ≤ l * Real.exp ((j : ℝ) * h) := mul_nonneg hLogEqMulPos.le (Real.exp_pos _).le
+    have argumentInProof_405 : 0 ≤ l * Real.exp ((j : ℝ) * h) := mul_nonneg hLogEqMulPos.le (Real.exp_pos _).le
     have hla := (hl j hjm).2
-    refine ⟨add_nonneg (mul_nonneg (mul_nonneg hAlgebraMapNeZero hI0) hLqNonneg) (mul_nonneg hAlgebraMapNeZero (pow_nonneg hL0Impl.le _)), ?_⟩
+    refine ⟨add_nonneg (mul_nonneg (mul_nonneg argumentInProof_405 hI0) hLqNonneg) (mul_nonneg argumentInProof_405 (pow_nonneg hL0Impl.le _)), ?_⟩
     have e1 : l * Real.exp ((j : ℝ) * h) * (∫ x, (measurableNNRealHbase Ls (maxMinToNNReal η) x : ℝ)) ≤ (l * Real.exp (((j₂ : ℝ) + icc_2 η h) * h)) * 1 := mul_le_mul hla hI1 hI0 (by linarith)
     have e2 := mul_le_mul e1 hLogEqDerivation hLqNonneg (by linarith)
     have e3Impl := mul_le_mul hla hPowEqPowLePowRight_30 (pow_nonneg hL0Impl.le _) (by linarith)
@@ -307,7 +307,7 @@ theorem expBound_19 (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (hP : 
       _ ≤ G := by rw [← sq]; exact haG
   have hE1 : ∀ j ∈ Finset.Ico j₁ j₂, (c0 : ℝ) * (Ls ^ c₁ / S) ≤ 1 := fun j _ =>
     (mul_le_of_le_one_left (div_nonneg (pow_nonneg hL0Impl.le _) hS0.le) hHh).trans ((div_le_one hS0).2 hPowEqPowLePowRight_30)
-  have hsum := ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.FamilyCondition.mprInProof hreg (Finset.Ico j₁ j₂) (hcard ▸ derivationInProof_134) primeFactorsInProof_6 hLamGt_2 hbasisApply hSumMemIco hE1 hA
+  have hsum := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.FamilyCondition.mprInProof hreg (Finset.Ico j₁ j₂) (hcard ▸ derivationInProof_134) primeFactorsInProof_6 hLamGt_2 hbasisApply hSumMemIco hE1 hA
   rw [primesIdentity_3] at hsum
   have hvalImpl : ∀ μ, ((∑ j ∈ Finset.Ico j₁ j₂, c0 * γ j μ : ℝ≥0) : ℝ) =
       ∑ j ∈ Finset.Ico j₁ j₂, (fun x => (measurableNNRealHbase Ls (maxMinToNNReal η) x : ℝ)) (μ / (l * Real.exp ((j : ℝ) * h))) / (iccExp (fun x => (measurableNNRealHbase Ls (maxMinToNNReal η) x : ℝ)) η h) := by
@@ -371,4 +371,4 @@ theorem expBound_19 (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (hP : 
   · rw [Finset.sum_const, nsmul_eq_mul, hcard]
     exact powBoundInProof_204 c₁ hL hS0 hK1 hHh hh.le hη (Real.sqrt_nonneg _)
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

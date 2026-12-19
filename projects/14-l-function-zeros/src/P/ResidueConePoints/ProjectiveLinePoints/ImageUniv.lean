@@ -7,8 +7,8 @@ import P.ResidueConePoints.ProjectiveLinePoints.RangeEqRangeIoi
 
 noncomputable section
 open scoped NNReal NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.IsGaloisHouseTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.IsGaloisHouseTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -78,4 +78,4 @@ theorem coneRangeEqLab (hW : IooCondition) {p n : ℕ} [Fact p.Prime] {σ₀ σ�
   simp only [hMeasurePrimeGtLab]
   ring
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.IsGaloisHouseTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.IsGaloisHouseTheory

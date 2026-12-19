@@ -31,13 +31,13 @@ lemma centerInvariant {A : Type*} (σ : A → ℕ) (x : ℝ≥0∞) :
 
 end SiegelImpl
 
-theorem actionEqY {A C k : Type*} [Field k] (σ : A → ℕ) (subMembership : C → ℕ) {x : ℝ≥0∞} (hx0 : 0 < x)
-    (hx : x < 1) (h : ∑' c, x ^ subMembership c < ∑' a, x ^ σ a) (M : C → A → k)
-    (hM : ∀ c a, M c a ≠ 0 → subMembership c ≤ σ a) :
+theorem actionEqY {A C k : Type*} [Field k] (σ : A → ℕ) (argumentInProof_508 : C → ℕ) {x : ℝ≥0∞} (hx0 : 0 < x)
+    (hx : x < 1) (h : ∑' c, x ^ argumentInProof_508 c < ∑' a, x ^ σ a) (M : C → A → k)
+    (hM : ∀ c a, M c a ≠ 0 → argumentInProof_508 c ≤ σ a) :
     ∃ u : A →₀ k, u ≠ 0 ∧ ∀ c, (u.sum fun a t => t * M c a) = 0 := by
   classical
   set MulIdentityElimBoundCondition : ℕ → ℝ≥0∞ := fun s => ∑' a, if σ a ≤ s then (1:ℝ≥0∞) else 0 with hNoetherian
-  set setoidSmul : ℕ → ℝ≥0∞ := fun s => ∑' c, if subMembership c ≤ s then (1:ℝ≥0∞) else 0 with hNCImpl
+  set setoidSmul : ℕ → ℝ≥0∞ := fun s => ∑' c, if argumentInProof_508 c ≤ s then (1:ℝ≥0∞) else 0 with hNCImpl
   have h1x : (1 - x)⁻¹ ≠ 0 := ENNReal.inv_ne_zero.2 (ENNReal.sub_ne_top ENNReal.one_ne_top)
   have hSubNeENNReal : (1 - x)⁻¹ ≠ ⊤ := ENNReal.inv_ne_top.2 (tsub_pos_of_lt hx).ne'
   have hlt : ∑' s, x ^ s * setoidSmul s < ∑' s, x ^ s * MulIdentityElimBoundCondition s := by
@@ -46,10 +46,10 @@ theorem actionEqY {A C k : Type*} [Field k] (σ : A → ℕ) (subMembership : C 
   obtain ⟨s, hs⟩ : ∃ s, setoidSmul s < MulIdentityElimBoundCondition s := by
     by_contra hNeInProof; push Not at hNeInProof
     exact hlt.not_ge (ENNReal.tsum_le_tsum fun s => mul_le_mul_right (hNeInProof s) _)
-  have hfin : {c | (1:ℝ≥0∞) ≤ if subMembership c ≤ s then 1 else 0}.Finite :=
+  have hfin : {c | (1:ℝ≥0∞) ≤ if argumentInProof_508 c ≤ s then 1 else 0}.Finite :=
     ENNReal.finite_const_le_of_tsum_ne_top (hs.trans_le le_top).ne one_ne_zero
   set CsImpl := hfin.toFinset with toFinsetErase
-  have hCs : ∀ c, c ∈ CsImpl ↔ subMembership c ≤ s := by
+  have hCs : ∀ c, c ∈ CsImpl ↔ argumentInProof_508 c ≤ s := by
     intro c; simp only [toFinsetErase, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
     split_ifs with hc <;> simp [hc]
   have hSetoidSmulEqCard : setoidSmul s = CsImpl.card := by

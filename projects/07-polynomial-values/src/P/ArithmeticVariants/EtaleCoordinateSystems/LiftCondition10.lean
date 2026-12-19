@@ -35,7 +35,7 @@ private theorem evalEqLeadingCoeff {K : Type} [Field K] [IsAlgClosed K] [Decidab
   simp [hb]
 
 theorem liftCondition_39 : LiftCondition_75 := by
-  intro G G' hL hS hR E _ g γ _ c f hc hf rEqZero hfsImpl
+  intro G G' hL hS hR E _ g γ _ c f hc hf argumentInProof_438 hfsImpl
   classical
   have hG := hL.1
   obtain ⟨phiInProof_4, toSInProof, -, -, hQ, -⟩ := hS
@@ -48,7 +48,7 @@ theorem liftCondition_39 : LiftCondition_75 := by
     | C n => simp [ψ]
     | add p q hp hq => rw [map_add, map_add, map_add, hp, hq]
     | mul_X p i hp => rw [map_mul, map_mul, map_mul, hp]; simp [ψ]
-  have hw : ∀ l, AlgOfSize (G g) E.y ((c ∘ some) l) := fun l => algOfSize (hG.valuationStrictBound_2 g).le (hc.2.2 (some l))
+  have hw : ∀ l, AlgOfSize (G g) E.y ((c ∘ some) l) := fun l => algOfSize (hG.lt_apply g).le (hc.2.2 (some l))
   have key : ∀ P : MvPolynomial (Option γ) ℤ, Bounded (G g) P → aeval c P ≠ 0 →
       ∃ p : Polynomial E.K, p.eval (c none) = aeval c P ∧ p ≠ 0 ∧ p.natDegree ≤ G g ∧
         AlgOfSize (G (G g)) E.y p.leadingCoeff ∧ p.leadingCoeff ∈ L ∧
@@ -77,12 +77,12 @@ theorem liftCondition_39 : LiftCondition_75 := by
     · rw [Polynomial.leadingCoeff, Polynomial.coeff_map]
       exact (q.coeff _).2
     · have oneLeExpExp := (Polynomial.mem_roots hp0).1 hb
-      exact hR E (G (G g)) _ b (hc.1.trans ((hG.valuationStrictBound_2 g).le.trans (hG.valuationStrictBound_2 _).le)) hp0
-        (hdegImpl.trans (hG.valuationStrictBound_2 _).le) hsize oneLeExpExp
+      exact hR E (G (G g)) _ b (hc.1.trans ((hG.lt_apply g).le.trans (hG.lt_apply _).le)) hp0
+        (hdegImpl.trans (hG.lt_apply _).le) hsize oneLeExpExp
     · refine ⟨q, fun h => hp0 (by rw [h, Polynomial.map_zero]), ?_⟩
       rw [Polynomial.aeval_def, ← Polynomial.eval_map]
       exact (Polynomial.mem_roots hp0).1 hb
-  have hADistinct_2 : aeval c A ≠ 0 := by rw [← hAB]; exact mul_ne_zero hBDistinct rEqZero
+  have hADistinct_2 : aeval c A ≠ 0 := by rw [← hAB]; exact mul_ne_zero hBDistinct argumentInProof_438
   obtain ⟨pAImpl, mvPowerSeriesCoeff, hSubmoduleSubfieldKey, dA, submoduleSubfield_3, hSubmoduleSubfieldKey_2, submoduleValuationSubring⟩ := key A hA hADistinct_2
   obtain ⟨pB, polynomialAlgebraicNumbers, constantZeroInProof_6, dBImpl, linearIndependentInProof_56, hConstantZeroKey, arithmeticConstantTuple⟩ := key B hB hBDistinct
   set x := c none
@@ -112,14 +112,14 @@ theorem liftCondition_39 : LiftCondition_75 := by
     rw [zpow_sub₀ (hNeInProof b hb), zpow_natCast, zpow_natCast]
   · calc R.card ≤ pAImpl.roots.toFinset.card + pB.roots.toFinset.card := Finset.card_union_le _ _
       _ ≤ G g + G g := add_le_add (hcard pAImpl dA) (hcard pB dBImpl)
-      _ ≤ G' g := hL.le (hG.add_memInProof (i := 1) le_rfl le_rfl) (by norm_num)
+      _ ≤ G' g := hL.le (hG.add_le_iterate_succ (i := 1) le_rfl le_rfl) (by norm_num)
   · have heightLeFinrank : AlgOfSize (G (G (G g))) E.y b := by
       rcases Finset.mem_union.1 hb with hb | hb
       · exact (submoduleValuationSubring b (Multiset.mem_toFinset.1 hb)).1
       · exact (arithmeticConstantTuple b (Multiset.mem_toFinset.1 hb)).1
     exact algOfSize (hL.le (i := 3) le_rfl (by norm_num)) heightLeFinrank
   · have hinv := (phiInProof_4 E _ _ _ linearIndependentInProof_56 linearIndependentInProof_56).2.2.2.1
-    have hlead := algOfSize (hG.valuationStrictBound_2 _).le submoduleSubfield_3
+    have hlead := algOfSize (hG.lt_apply _).le submoduleSubfield_3
     exact algOfSize (hL.le (i := 4) le_rfl (by norm_num)) (phiInProof_4 E _ _ _ hlead hinv).2.1
   · exact isAlgebraic_algebraMap (⟨_, mul_mem hSubmoduleSubfieldKey_2 (inv_mem hConstantZeroKey)⟩ : L)
   · rcases Finset.mem_union.1 hb with hb | hb

@@ -135,7 +135,7 @@ private theorem measurableGtSum_2 (ha : ∀ m, Measurable (a m)) (hc : ∀ m, Me
     Finset.measurable_sum N fun _ _ => (ha m).add (hc m)
   exact (hs.sub hg).div_const _
 
-private theorem cardLeMeasurePrime (charZeroSubEqZero : ∀ m, Measurable (a m)) (hmcImpl : ∀ m, Measurable (c m)) (hk : 3 ≤ N.card)
+private theorem cardLeMeasurePrime (argumentInProof_395 : ∀ m, Measurable (a m)) (hmcImpl : ∀ m, Measurable (c m)) (hk : 3 ≤ N.card)
     {matrixInProof_20 lo hi : ℝ} (hMatrixBound_2 : ∀ m μ, (a m μ : ℝ) ≤ matrixInProof_20) (hca : ∀ m μ, c m μ ≤ a m μ)
     (hMatrixBound : ∀ m μ, (a m μ : ℝ) - c m μ ≠ 0 → (lo ≤ μ ∧ μ ≤ hi) ∧ 2 * μ / N.card ≤ (a m μ : ℝ) - c m μ ∧
       (a m μ : ℝ) - c m μ ≤ μ)
@@ -174,11 +174,11 @@ private theorem cardLeMeasurePrime (charZeroSubEqZero : ∀ m, Measurable (a m))
     have := NNReal.coe_le_coe.2 (min_le_left lo.toNNReal μ.toNNReal)
     rwa [Real.coe_toNNReal _ hlo.le] at this
   have hmSImpl : Measurable (coneInProof_7 N (fun _ => a) (fun _ => c) m) :=
-    (measurableGtSum_2 (N := N) charZeroSubEqZero hmcImpl m).indicator measurableSetInProof_19
+    (measurableGtSum_2 (N := N) argumentInProof_395 hmcImpl m).indicator measurableSetInProof_19
   have hmM : Measurable fun μ : ℝ => min lo.toNNReal μ.toNNReal := by fun_prop
-  have i1Impl := integrableGtVolume (p := p) (charZeroSubEqZero m) (hMatrixBound_2 m)
+  have i1Impl := integrableGtVolume (p := p) (argumentInProof_395 m) (hMatrixBound_2 m)
   have i2Impl := integrableGtVolume (p := p) hmSImpl hS
-  have i3Impl := integrableGtMeasure_11 (p := p) (measurableGtCone (N := N) charZeroSubEqZero hmcImpl m) hmM hG hM
+  have i3Impl := integrableGtMeasure_11 (p := p) (measurableGtCone (N := N) argumentInProof_395 hmcImpl m) hmM hG hM
   have hconst : ∫ _μ, matrixInProof_20 ^ 2 ∂logMeasure p = matrixInProof_20 ^ 2 * Real.log p := by
     simp only [integral_const, smul_eq_mul, ZeroFreeHalfPlane.ComplexCarrier.measureEqLog]
     ring
@@ -226,7 +226,7 @@ theorem cardLeToNNReal_2 {n : ℕ} (ha : MeasurableCondition n a) (hc : Measurab
   have hk1Impl : 1 ≤ N.card := by omega
   have hMulNonneg : (3 : ℝ) ≤ N.card := by exact_mod_cast hk
   have hMatrixNonneg_2 : 0 ≤ matrixInProof_20 := (NNReal.coe_nonneg _).trans (hMatrixBound_2 0 0)
-  have differentiableOnEqExp : 0 ≤ Real.log p := Real.log_nonneg (by exact_mod_cast (Fact.out : p.Prime).one_lt.le)
+  have argumentInProof_397 : 0 ≤ Real.log p := Real.log_nonneg (by exact_mod_cast (Fact.out : p.Prime).one_lt.le)
   rw [Real.coe_toNNReal _ hlo.le]
   have hsum := Finset.sum_le_sum fun m (_ : m ∈ Finset.range n) =>
     cardLeMeasurePrime (N := N) (p := p) ha.1 hc.1 hk hMatrixBound_2 hca hMatrixBound hlo hlh hhi m

@@ -1,8 +1,8 @@
 module
-public import P.GaussianGeometryEstimates.Ultralimits.ProjectiveVarietiesRealConditionData
+public import P.GaussianGeometryEstimates.Ultralimits.ShearWitness
 public import P.GaussianGeometryEstimates.Ultralimits.ZeroSmulLast
 public import P.GaussianGeometryEstimates.Ultralimits.DistBound2
-import P.GaussianGeometryEstimates.Ultralimits.IsCoprimeOneRightUpper
+import P.GaussianGeometryEstimates.Ultralimits.FinitePlaceUpdateInvariance
 
 @[expose] public section
 
@@ -17,7 +17,7 @@ namespace IndepCondition
 variable {R : UltrafilterFilterAtTopUniformOnData} (S : IndepCondition R)
 
 private theorem filterCondition_9 {𝔖 : Set (ℕ → ℝ)} (count : 𝔖.Countable) (m : ℕ)
-    {Q : (Fin m → submoduleProjectiveVarieties) → (Fin m → ℕ → ℝ) → (ℕ → ℕ) → Prop}
+    {Q : (Fin m → IntVariableSeq) → (Fin m → ℕ → ℝ) → (ℕ → ℕ) → Prop}
     (h : ∀ Z z, R.LocMeasureCondition_2 Z z → R.FilterCondition (Q Z z)) : R.FilterCondition fun P => ∀ z : Fin m → ℕ → ℝ,
       (∀ α, z α ∈ 𝔖) → (∀ α, R.FilterLogCondition (z α)) → ∃ Z, R.LocMeasureCondition_2 Z z ∧ Q Z z P := by
   have : Countable 𝔖 := count.to_subtype
@@ -31,7 +31,7 @@ private theorem filterCondition_9 {𝔖 : Set (ℕ → ℝ)} (count : 𝔖.Count
 private theorem filterConditionGtFin_4 {𝔖 : Set (ℕ → ℝ)} (count : 𝔖.Countable) :
     R.FilterCondition fun P => S.valuationLePow_3.RangeValuationSubringCondition (.fin P) 𝔖 := by
   have hm : ∀ m : ℕ, R.FilterCondition fun P => ∀ z : Fin m → ℕ → ℝ, (∀ α, z α ∈ 𝔖) → (∀ α, R.FilterLogCondition (z α)) →
-      ∃ Z, R.LocMeasureCondition_2 Z z ∧ S.valuationLePow_3.ScalarColumnImageDepCondition (.fin P) (Set.range (S.valuationLePow_3.K Z)) :=
+      ∃ Z, R.LocMeasureCondition_2 Z z ∧ S.valuationLePow_3.IsClean (.fin P) (Set.range (S.valuationLePow_3.K Z)) :=
     fun m => filterCondition_9 count m fun Z _ hZImpl =>
       DivAtTopTendstoConstNhdsTheory.filterConditionGtFin_2 (S := S) (ConeActMulActionDepthData.FamImpl.famInProof_2 hZImpl)
   refine ((UltrafilterFilterAtTopUniformOnData.FilterCondition.all hm).depGt UltrafilterFilterAtTopUniformOnData.filterConditionGtFin).mono fun P hP => ?_
@@ -45,12 +45,12 @@ private theorem filterConditionGtFin_4 {𝔖 : Set (ℕ → ℝ)} (count : 𝔖.
   rwa [e'] at h
 
 private theorem filterLeExp {𝔖 : Set (ℕ → ℝ)} (count : 𝔖.Countable) :
-    R.FilterCondition fun P => ∀ (Z : Fin 2 → submoduleProjectiveVarieties) z, R.LocMeasureCondition_2 Z z → (∀ α, z α ∈ 𝔖) →
+    R.FilterCondition fun P => ∀ (Z : Fin 2 → IntVariableSeq) z, R.LocMeasureCondition_2 Z z → (∀ α, z α ∈ 𝔖) →
       (∀ᶠ i in (R.U : Filter ℕ), R.J i * Real.exp (z 1 i) ≤ Real.exp (z 0 i)) →
-      S.valuationLePow_3.ScalarColumnImageDepCondition (.fin P) (Set.range (S.valuationLePow_3.K ![Z 0 + Z 1, Z 0])) := by
+      S.valuationLePow_3.IsClean (.fin P) (Set.range (S.valuationLePow_3.K ![Z 0 + Z 1, Z 0])) := by
   have h2 := filterCondition_9 count 2 (Q := fun Z z P =>
       (∀ᶠ i in (R.U : Filter ℕ), R.J i * Real.exp (z 1 i) ≤ Real.exp (z 0 i)) →
-      S.valuationLePow_3.ScalarColumnImageDepCondition (.fin P) (Set.range (S.valuationLePow_3.K ![Z 0 + Z 1, Z 0])))
+      S.valuationLePow_3.IsClean (.fin P) (Set.range (S.valuationLePow_3.K ![Z 0 + Z 1, Z 0])))
     fun Z z hZImpl => UltrafilterFilterAtTopUniformOnData.FilterCondition.instMaxInProof fun hz => DivAtTopTendstoConstNhdsTheory.filterConditionGtFin_2 (S := S) (ConeActMulActionDepthData.famInProof_22 hZImpl hz)
   refine (h2.depGt UltrafilterFilterAtTopUniformOnData.filterConditionGtFin).mono fun P hP Z z hZImpl hz hJImpl => ?_
   obtain ⟨Z₀, dependsOnInProof_13, hc⟩ := hP.1 z hz hZImpl.2.1
@@ -60,7 +60,7 @@ private theorem filterConditionFin (hn : 0 < R.n) {𝔖 : Set (ℕ → ℝ)} (co
     R.FilterCondition fun P => ∀ w ∈ 𝔖, ∀ w' ∈ 𝔖, DivAtTopTendstoConstNhdsTheory.FilterExpCondition_3 R w w' → S.valuationLePow_3.MatrixTranslateIsSymmPhaseCases (.fin P) 𝔖 w w' := by
   have hm : ∀ m : ℕ, R.FilterCondition fun P => ∀ z : Fin m → ℕ → ℝ, (∀ α, z α ∈ 𝔖) → (∀ α, R.FilterLogCondition (z α)) →
       ∃ Z, R.LocMeasureCondition_2 Z z ∧ ∀ α γ : Fin m, α ≠ γ → DivAtTopTendstoConstNhdsTheory.FilterExpCondition_3 R (z α) (z γ) →
-        S.valuationLePow_3.UpdateCondition_3 (.fin P) (coeffEqSupport P) Z α γ :=
+        S.valuationLePow_3.UpdateCondition_3 (.fin P) (castNatSeq P) Z α γ :=
     fun m => filterCondition_9 count m fun Z z hZImpl =>
       UltrafilterFilterAtTopUniformOnData.FilterCondition.all fun α => UltrafilterFilterAtTopUniformOnData.FilterCondition.all fun γ =>
       UltrafilterFilterAtTopUniformOnData.FilterCondition.instMaxInProof fun hNeInProof => UltrafilterFilterAtTopUniformOnData.FilterCondition.instMaxInProof fun completionIdentity => DivAtTopTendstoConstNhdsTheory.finGt hn hZImpl hNeInProof completionIdentity
@@ -93,7 +93,7 @@ include count
 omit count in
 theorem algebIdentity (hn : 0 < R.n) :
     ∀ 𝔖 : Set (ℕ → ℝ), 𝔖.Countable → ∃ 𝒢 : ℕ → Finset ℕ, (∀ i, 𝒢 i ⊆ R.subInProof i) ∧
-    {p : ℕ × ℕ | p.2 ∈ 𝒢 p.1} ∈ R.algebraMapGt ∧ ∀ P : ℕ → ℕ, (∀ᶠ i in (R.U : Filter ℕ), P i ∈ 𝒢 i) →
+    {p : ℕ × ℕ | p.2 ∈ 𝒢 p.1} ∈ R.primeDensityFilter ∧ ∀ P : ℕ → ℕ, (∀ᶠ i in (R.U : Filter ℕ), P i ∈ 𝒢 i) →
       S.valuationLePow_3.ValuationCondition 𝔖 P := by
   intro 𝔖 count
   obtain ⟨𝒢, h𝒢, hDepGtIdentity, hgood⟩ := ((filterConditionGtFin_4 S count).depGt

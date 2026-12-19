@@ -162,7 +162,7 @@ theorem sumBound_53 (P : Nat.Primes) (s : Finset (valuationSubringInProof L)) (h
             (subInProof_33 (h.A.pl P).T h.ω t (h.A.realize P (h.e κ S)) ⊓ h.subInProof_155 P hP 𝔓 κ') := by
         refine Finset.sum_le_sum fun 𝔓 hIdealMembership => ?_
         haveI := (hs' 𝔓 hIdealMembership).1
-        have rEqZero : 0 < logIdeal_5 L P 𝔓 := (logIdealIdentity 𝔓 (hs' 𝔓 hIdealMembership).2).1
+        have argumentInProof_438 : 0 < logIdeal_5 L P 𝔓 := (logIdealIdentity 𝔓 (hs' 𝔓 hIdealMembership).2).1
         have hF : ∀ p ∈ s.filter (fun p : valuationSubringInProof L => p.1.isPrimeIffEval = 𝔓),
             (logIdeal_5 L P 𝔓 : ℝ≥0∞) * (h.pairCondition p).rankLeMinpoly t S =
               (h.A.pl P).T.rel (h.A.realize P (h.e κ' (S.map (toF t))) ⊓ h.subInProof_155 P hP 𝔓 κ')
@@ -171,7 +171,7 @@ theorem sumBound_53 (P : Nat.Primes) (s : Finset (valuationSubringInProof L)) (h
           rw [Finset.mem_filter] at hp
           exact h.logIdealEqRel P hP 𝔓 p (hs p hp.1) hp.2 t S
         have hcard := filterLeLogIdeal P s hs 𝔓
-        have h0 : (logIdeal_5 L P 𝔓 : ℝ≥0∞) ≠ 0 := by exact_mod_cast rEqZero.ne'
+        have h0 : (logIdeal_5 L P 𝔓 : ℝ≥0∞) ≠ 0 := by exact_mod_cast argumentInProof_438.ne'
         have htop : (logIdeal_5 L P 𝔓 : ℝ≥0∞) ≠ ⊤ := ENNReal.natCast_ne_top _
         have hmul : (logIdeal_5 L P 𝔓 : ℝ≥0∞) * ∑ p ∈ s with p.1.isPrimeIffEval = 𝔓, (h.pairCondition p).rankLeMinpoly t S ≤
             (logIdeal_5 L P 𝔓 : ℝ≥0∞) * (h.A.pl P).T.rel (h.A.realize P (h.e κ' (S.map (toF t))) ⊓ h.subInProof_155 P hP 𝔓 κ')

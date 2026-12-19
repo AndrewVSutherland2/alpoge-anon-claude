@@ -3,7 +3,7 @@ set_option autoImplicit false
 noncomputable section
 namespace OptimalSubvarieties.EffectiveLieBounds
 open Matrix Complex SiegelModularVarieties NumberField
-open OptimalSubvarieties.ThetaGaloisOrbits (snocLast sInfAlg AlgImpl rtImpl IsSymmSubCondition LieTCondition SubValuationSubringCondition ArtinLSeriesCarrier SubNumberFieldCondition NumberFieldSubCondition submoduleField subInProof_28 ht submoduleInProof_3 NotInPrimeSubalgebraCondition IsAlgebraicValuationCondition MvPolynomialAevalCondition SubNumberFieldCondition_2 kroneckerMapTraceEnd ValuationCondition_3 DimFinrankCondition PrimrecConstCondition idealSpan_2)
+open OptimalSubvarieties.ThetaGaloisOrbits (snocLast sInfAlg AlgImpl rtImpl IsSymmSubCondition LieTCondition SubValuationSubringCondition HasSliceWitness SubNumberFieldCondition NumberFieldSubCondition submoduleField subInProof_28 ht submoduleInProof_3 NotInPrimeSubalgebraCondition IsAlgebraicValuationCondition MvPolynomialAevalCondition SubNumberFieldCondition_2 kroneckerMapTraceEnd ValuationCondition_3 DimFinrankCondition PrimrecConstCondition idealSpan_2)
 open OptimalSubvarieties.ThetaValueBounds (SubmoduleMatrixCondition valuationLePow Ext PolynomialMonicCondition OnePointCenterInvariantCondition SubmoduleSubmonoidMatrixCondition NumberFieldFiniteDimensional MatrixSubmoduleMatrixCondition)
 open OptimalSubvarieties.ThetaGaloisOrbits.G (matrixInProof_23 submoduleMatrixMembership vMembership_3 submoduleMatrixIff aMemU submoduleMatrixMembership_2 lieInProof_8 wMembership normalizerIffMul_2 ddImpl atTopElim pp ConeCondition)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
@@ -53,7 +53,7 @@ theorem addIdentity_66 {R : Type} [CommRing R] {f : Fin g₀ → Fin g} {h : Fin
   rw [up, up, Matrix.mul_one, Matrix.mul_one, ← Matrix.mul_assoc, Matrix.mul_assoc _ X, Matrix.mul_assoc (evalEqZero_2 R f), this,
     Matrix.mul_zero, Matrix.zero_mul]
 theorem natAddIdentity_4 (E : Ext) {𝔫 : Lie ((g₀ + g₁) + r)} (nil : ConeConditionCastAddCondition (Fin.castAdd g₁) 𝔫) {W : Pt ((g₀ + g₁) + r)}
-    (maxInProof_2 : W ∈ detEqUniv (g₀ + g₁) r) {A : matrixSymplecticGroup (g₀ + r) ℂ} (n : grImpl W - up (ih r (Fin.castAdd g₁)) A ∈ OptimalSubvarieties.integralBound 𝔫) :
+    (maxInProof_2 : W ∈ upperLeftSiegelDomain (g₀ + g₁) r) {A : matrixSymplecticGroup (g₀ + r) ℂ} (n : grImpl W - up (ih r (Fin.castAdd g₁)) A ∈ OptimalSubvarieties.integralBound 𝔫) :
     ofRealIdentity (rankLeMinpoly W) * up (Fin.natAdd g₀) 1 = up (Fin.natAdd g₀) 1 * ofRealIdentity (rankLeMinpoly W) := by
   obtain ⟨v, S, -, e, -⟩ := isSymmEqMatrix_2 E maxInProof_2
   have pu : ∀ x y, grImpl W (Sum.map (Fin.castAdd r) (Fin.castAdd r) x) (Sum.map (Fin.castAdd r) (Fin.castAdd r) y) =
@@ -81,27 +81,27 @@ theorem insFib : ExtTUConditionCondition := by
   have sizeInProof := E.matrixIdentity_5.2.2.2.2.1
   have valuationBound := ((hCardBound_3 g₀ r g₀ r).1 imageInProof_22 T₀).1.1 ad.1
   have nil := lieInProof_24 E t.1 hh castAddNeNatAdd
-  have base : ∀ X₀ ∈ detEqUniv g₀ r, ∀ X₁ ∈ detEqUniv g₁ r, grImpl (morSubalgebraEndGt X₀ X₁) - up (ih r (Fin.castAdd g₁)) (grImpl X₀) =
+  have base : ∀ X₀ ∈ upperLeftSiegelDomain g₀ r, ∀ X₁ ∈ upperLeftSiegelDomain g₁ r, grImpl (morSubalgebraEndGt X₀ X₁) - up (ih r (Fin.castAdd g₁)) (grImpl X₀) =
       up (ih r (Fin.natAdd g₀)) (grImpl X₁ - I • OptimalSubvarieties.toC (submatrixIdentity_2 g₁ r)) := fun X₀ x X₁ y => by
     rw [((hD g₀ g₁ r).1 X₀ x X₁ y).2.2.2.2.1, subIdentity_45, algebraMapIdentity_30, ← toCIdentity_17, submatrixIdentity_2, submatrixIdentity_2, mulIdentity_155, onePointIdentity_2, Matrix.mul_zero]
     abel
   have sumLeMul := (integralBoundIff_6 (injectiveInProof_35 hh)).2 ⟨_, toCMemIntegralBound_4 E t.1 a, base _ valuationBound.2 _ a.1⟩
   have na' := (integralBoundIff_6 (injectiveInProof_35 hh)).2 ⟨_, toCMemIntegralBound_4 E t'.1 a', base _ valuationBound.1 _ a'.1⟩
-  have measureInProof_2 := ((hD g₀ g₁ r).1 _ valuationBound.2 _ a.1).1
+  have argumentInProof_487 := ((hD g₀ g₁ r).1 _ valuationBound.2 _ a.1).1
   have ma' := ((hD g₀ g₁ r).1 _ valuationBound.1 _ a'.1).1
-  have gb : ∀ {G : ℕ} {X X' : Pt (G + r)}, X ∈ detEqUniv G r → X' ∈ detEqUniv G r →
-      boundedDegreeMembership X X' ∈ detEqUniv _ _ ∧ grImpl (boundedDegreeMembership X X') = rootMultiplicityEqD (grImpl X) (grImpl X') := fun x y =>
+  have gb : ∀ {G : ℕ} {X X' : Pt (G + r)}, X ∈ upperLeftSiegelDomain G r → X' ∈ upperLeftSiegelDomain G r →
+      boundedDegreeMembership X X' ∈ upperLeftSiegelDomain _ _ ∧ grImpl (boundedDegreeMembership X X') = rootMultiplicityEqD (grImpl X) (grImpl X') := fun x y =>
     ⟨((hCardBound_3 _ r _ r).1 _ _).1.2 ⟨x, y⟩, ((hCardBound_3 _ r _ r).1 _ _).2.2 (((hCardBound_3 _ r _ r).1 _ _).1.2 ⟨x, y⟩)⟩
   obtain ⟨𝔮, par, z, isAdicCompleteIdeal⟩ := integralBoundIff_3 hf nil (lieInProof_24 E t'.1 hh castAddNeNatAdd) ad.2.1 (prodLeDegree sz (Nat.le_add_left N₀ N))
     (wordInProof (lieToSubmodule (injectiveInProof_35 hh) (toSubmoduleInProof_5 E t)) (Nat.le_add_right N N₀))
     (wordInProof (lieToSubmodule (injectiveInProof_35 hh) (toSubmoduleInProof_5 E t')) (Nat.le_add_right N N₀))
-  refine ⟨𝔮, N + N₀, by push_cast; linarith, ⟨(gb ma' measureInProof_2).1, par, (gb ma' measureInProof_2).2 ▸ (isAdicCompleteIdeal _ _).2
+  refine ⟨𝔮, N + N₀, by push_cast; linarith, ⟨(gb ma' argumentInProof_487).1, par, (gb ma' argumentInProof_487).2 ▸ (isAdicCompleteIdeal _ _).2
     ⟨_, _, (gb valuationBound.1 valuationBound.2).2 ▸ ad.2.2, na', sumLeMul⟩⟩, z, fun U ⟨mU, hU⟩ W maxInProof_2 addLtR => ?_⟩
   obtain ⟨A', A, hA, n', n⟩ := (isAdicCompleteIdeal _ _).1 ((gb mU maxInProof_2).2 ▸ addLtR.2.2)
   have subIsSymm := submoduleMemSup hu t.1.2.1
   have affineInProof : detNeAlgebraMap g₀ L ≤ detNeAlgebraMap g₀ (𝔲 ⊔ L) := fun _ x =>
     ((isUnitIff E).1 x).elim fun S s => (isUnitIff E).2 ⟨S, Submodule.mem_sup_right s.1, s.2⟩
-  obtain ⟨X', mX', rfl, hHmonoIdentity_3⟩ : ∃ X' ∈ detEqUniv g₀ r, grImpl X' = A' ∧ grImpl X' - grImpl imageInProof_22 ∈ OptimalSubvarieties.integralBound (detNeAlgebraMap g₀ (𝔲 ⊔ L)) := by
+  obtain ⟨X', mX', rfl, hHmonoIdentity_3⟩ : ∃ X' ∈ upperLeftSiegelDomain g₀ r, grImpl X' = A' ∧ grImpl X' - grImpl imageInProof_22 ∈ OptimalSubvarieties.integralBound (detNeAlgebraMap g₀ (𝔲 ⊔ L)) := by
     obtain ⟨S, s, e⟩ := (integralBoundIffSubmoduleMatrix E).1 hU
     have x : A' - grImpl imageInProof_22 ∈ OptimalSubvarieties.integralBound (detNeAlgebraMap g₀ (𝔲 ⊔ L)) := by
       have := add_mem ((integralBoundIffSubmoduleMatrix E (g := g₀)).2 ⟨S, submoduleMatrixBound_2 le_sup_left s, rfl⟩)
@@ -116,7 +116,7 @@ theorem insFib : ExtTUConditionCondition := by
     obtain ⟨X', y, w⟩ := polynomialEqEval E valuationBound.1 (isSymmInProof_3 subIsSymm s')
     have : grImpl X' = A' := by rw [w, ← e', add_sub_cancel]
     exact ⟨X', y, this, this ▸ x⟩
-  obtain ⟨X, gMemIdeal, rfl⟩ : ∃ X ∈ detEqUniv g₀ r, grImpl X = A := by
+  obtain ⟨X, gMemIdeal, rfl⟩ : ∃ X ∈ upperLeftSiegelDomain g₀ r, grImpl X = A := by
     obtain ⟨X₀, x₀, X₁, x₁, rfl⟩ := (hD g₀ g₁ r).2 W maxInProof_2 (natAddIdentity_4 E nil maxInProof_2 n)
     obtain ⟨v₁, S₁, s₁, -, e₁⟩ := isSymmEqMatrix_2 E x₁
     obtain ⟨S₂, s₂, e₂⟩ := (integralBoundIffSubmoduleMatrix E).1 (integralBoundMembership_13 E t.1 hh castAddNeNatAdd n)
@@ -131,9 +131,9 @@ theorem insFib : ExtTUConditionCondition := by
     abel
   have hFibIdentity := (fib X' ⟨mX', hHmonoIdentity_3⟩ X gMemIdeal ⟨(gb mX' gMemIdeal).1, ad.2.1, (gb mX' gMemIdeal).2 ▸ hA⟩).2
   obtain ⟨p1, p2, -, -, -, p3Impl⟩ := (sizeInProof g₀ r).2.2 T₀ valuationBound.2
-  obtain ⟨q1Impl, -, q2Impl, q3Impl, -, q4Impl⟩ := (sizeInProof _ r).2.2 _ measureInProof_2
+  obtain ⟨q1Impl, -, q2Impl, q3Impl, -, q4Impl⟩ := (sizeInProof _ r).2.2 _ argumentInProof_487
   have existsIsUnitFactorial_2 : ∀ x ∈ lieInProof_16 (ih r (Fin.natAdd g₀)) (mk false 𝔨 B L), LowLieCondition x := fun x y => ThetaGaloisOrbits.G.aevalIff_7.2 ⟨0, (nil x y).1⟩
-  have inlEqMvPolynomial : OptimalSubvarieties.SubSubmoduleCondition (lieInProof_16 (ih r (Fin.natAdd g₀)) (mk false 𝔨 B L)) (morSubalgebraEndGt T₀ T₁) := ⟨measureInProof_2, existsIsUnitFactorial_2, fun x y => by
+  have inlEqMvPolynomial : OptimalSubvarieties.SubSubmoduleCondition (lieInProof_16 (ih r (Fin.natAdd g₀)) (mk false 𝔨 B L)) (morSubalgebraEndGt T₀ T₁) := ⟨argumentInProof_487, existsIsUnitFactorial_2, fun x y => by
     have := add_mem (mulMemIntegralBound_2 (isNilpotentInProof_7 hf nil p1.2.1) ((integralBoundIff_6 hi).2 ⟨_, p1.2.2, rfl⟩) (toCMemIntegralBound_2 y))
       (mulMemIntegralBound_2 (fun _ a _ b => wMembership a b) sumLeMul (toCMemIntegralBound_2 y))
     convert this using 1

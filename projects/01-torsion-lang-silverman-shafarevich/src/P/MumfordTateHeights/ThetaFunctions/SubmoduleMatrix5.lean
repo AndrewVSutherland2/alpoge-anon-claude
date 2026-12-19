@@ -19,7 +19,7 @@ private theorem differentiableEqProd_2 (F : ℂ → ℂ) (hF : Differentiable �
       have h' : (a : ℂ) = j := sub_eq_zero.mp h
       have h'' : a = j := by exact_mod_cast h'
       exact h'' ▸ hj
-    have hPolynomialEqZero_2 : G a = 0 := by
+    have argumentInProof_417 : G a = 0 := by
       have h := hFG a
       rw [hz a] at h
       exact (mul_eq_zero.mp h.symm).resolve_left hPa
@@ -28,7 +28,7 @@ private theorem differentiableEqProd_2 (F : ℂ → ℂ) (hF : Differentiable �
       have hd : DifferentiableOn ℂ (dslope G (a : ℂ)) Set.univ :=
         (Complex.differentiableOn_dslope Filter.univ_mem).mpr hG.differentiableOn
       exact (hd z (Set.mem_univ z)).differentiableAt Filter.univ_mem
-    · have h := sub_smul_dslope_of_zero hPolynomialEqZero_2 z
+    · have h := sub_smul_dslope_of_zero argumentInProof_417 z
       rw [smul_eq_mul] at h
       rw [Finset.prod_insert ha, hFG z, ← h]
       ring

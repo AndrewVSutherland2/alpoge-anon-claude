@@ -5,11 +5,11 @@ noncomputable section
 namespace ThetaFunctions
 open Matrix Complex
 
-def ContainsSpecialLinearLogCondition_2 : Prop := ∀ n : ℕ, ∀ R₀ : ℕ, SiegelOptimalBounds.ContainsSpecialLinearImpl R₀ → n ≤ R₀ → ∃ c : ℕ, c ≤ SiegelOptimalBounds.E 1 R₀ ∧
+def ContainsSpecialLinearLogCondition_2 : Prop := ∀ n : ℕ, ∀ R₀ : ℕ, SiegelOptimalBounds.IsLarge R₀ → n ≤ R₀ → ∃ c : ℕ, c ≤ SiegelOptimalBounds.E 1 R₀ ∧
   ∀ (d : ℕ) (η s : ℝ), 0 ≤ η → 0 < s → ∃ M : ℕ, 0 < M ∧
   2 * 2 ^ n * d * (Real.log (2 * M ^ n + 1) + η) + Real.log 3 < M ^ 2 / (90 * s) ∧
   (2 * M ^ n : ℝ) ≤ (d + η + s + 2) ^ c
-def ContainsSpecialLinearCardCondition_39 : Prop := ∀ (ι : Type) [Fintype ι] [DecidableEq ι], ∀ R₀ : ℕ, SiegelOptimalBounds.ContainsSpecialLinearImpl R₀ → Fintype.card ι ≤ R₀ → ∃ c : ℕ, c ≤ SiegelOptimalBounds.E 2 R₀ ∧
+def ContainsSpecialLinearCardCondition_39 : Prop := ∀ (ι : Type) [Fintype ι] [DecidableEq ι], ∀ R₀ : ℕ, SiegelOptimalBounds.IsLarge R₀ → Fintype.card ι ≤ R₀ → ∃ c : ℕ, c ≤ SiegelOptimalBounds.E 2 R₀ ∧
   ∀ (E : Matrix ι ι ℤ) (J : Matrix ι ι ℝ)
   (θ : (ι → ℝ) → ℂ) (k : IntermediateField ℚ ℂ) [FiniteDimensional ℚ k] (η : ℝ)
   (L : AddSubgroup (ι → ℤ)) (N' : ℕ) (ω : ι → ℤ) (W : Submodule ℝ (ι → ℝ)), intermediateFieldInProof E J θ → SubmoduleMvPolynomialCondition k θ η →

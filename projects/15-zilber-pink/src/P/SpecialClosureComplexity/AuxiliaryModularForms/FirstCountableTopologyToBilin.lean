@@ -55,17 +55,17 @@ theorem notBallCountable (h : IsStarProjectionCondition D) : E.SubfieldExplicitI
       ad D.L ℝ D.y₀ *ᵥ v = 0)).trans (zero_mulVec v).symm
 theorem proj {V : Submodule ℝ (MatrixMvPolynomialCondition D.n ℝ)} (i : ∀ b, ∀ a ∈ V, ad D.L ℝ b *ᵥ a ∈ V) : ∃ p : FlipCondition D.n ℝ, GaloisActionOnPoints.TraceZeroMulVecInjectiveTheory.subalgebraMatrix D p ∧
     (∀ v ∈ V, p *ᵥ v = 0) ∧ ∀ v, v - p *ᵥ v ∈ V := by
-  have c := (LinearMap.BilinForm.isCompl_orthogonal_iff_disjoint (B := toBilin' (isKillingDistinct D.L ℝ)) (W := V) fun a b h => by
+  have c := (LinearMap.BilinForm.isCompl_orthogonal_iff_disjoint (B := toBilin' (killingMatrix D.L ℝ)) (W := V) fun a b h => by
     rwa [toBilin'_apply', traceIdentityTraceMulCommEq, ← toBilin'_apply']).2 (Submodule.disjoint_def.2 fun v a b => by_contra fun z =>
       ((TorCondition.posDefInProof AutomorphicForms.P.mvPolynomialEqSum).dotProduct_mulVec_pos z).ne' (by
         rw [star_trivial, TorCondition.traceIdentity_2, neg_eq_zero, traceIdentityTraceMulCommEq, ← toBilin'_apply']
         refine b _ ?_
         rw [matrixInProof_21, add_mulVec, one_mulVec, smul_mulVec, pow_two, ← mulVec_mulVec]
         exact add_mem a (V.smul_mem _ (i _ _ (i _ _ a)))))
-  have i' : ∀ b, ∀ a ∈ (toBilin' (isKillingDistinct D.L ℝ)).orthogonal V, ad D.L ℝ b *ᵥ a ∈ (toBilin' (isKillingDistinct D.L ℝ)).orthogonal V :=
-    fun b a m v u => show toBilin' (isKillingDistinct D.L ℝ) v _ = 0 by
+  have i' : ∀ b, ∀ a ∈ (toBilin' (killingMatrix D.L ℝ)).orthogonal V, ad D.L ℝ b *ᵥ a ∈ (toBilin' (killingMatrix D.L ℝ)).orthogonal V :=
+    fun b a m v u => show toBilin' (killingMatrix D.L ℝ) v _ = 0 by
       rw [toBilin'_apply', ← neg_eq_zero, ← vecMulTransposeDotProductMulVecEq, ← toBilin'_apply']; exact m _ (i b v u)
-  generalize (toBilin' (isKillingDistinct D.L ℝ)).orthogonal V = V' at c i'
+  generalize (toBilin' (killingMatrix D.L ℝ)).orthogonal V = V' at c i'
   obtain ⟨p, p1, p2⟩ : ∃ p : FlipCondition D.n ℝ, (∀ v ∈ V, p *ᵥ v = 0) ∧ ∀ v ∈ V', p *ᵥ v = v :=
     ⟨LinearMap.toMatrix' (LinearMap.ofIsCompl c 0 V'.subtype), fun v m => (LinearMap.toMatrix'_mulVec _ _).trans
       (LinearMap.ofIsCompl_apply_left c ⟨v, m⟩), fun v m => (LinearMap.toMatrix'_mulVec _ _).trans
@@ -148,9 +148,9 @@ theorem wLeMatrix (cardIdentityEqZero : ChevalleyGroups.CharZeroSubmoduleConditi
   replace t := t.comp hMeasurableIdentity_2.tendsto_atTop
   replace hTraceIdentity_2 : Tendsto (fun k => ‖δ (φ k)‖⁻¹ • (p * (matrixInProof_4 (g (φ k)) - 1))) atTop (𝓝 (of d)) :=
     Tendsto.congr (fun k => congrArg (‖δ (φ k)‖⁻¹ • ·) (hδ _)) hTraceIdentity_2
-  have fderivEqAdd := fun v : MatrixMvPolynomialCondition D.n ℝ => ((continuous_id.matrix_mulVec (continuous_const (y := v))).tendsto (of d)).comp hTraceIdentity_2
+  have argumentInProof_470 := fun v : MatrixMvPolynomialCondition D.n ℝ => ((continuous_id.matrix_mulVec (continuous_const (y := v))).tendsto (of d)).comp hTraceIdentity_2
   obtain ⟨Y, hY⟩ := existsIsUnitTraceLinearMap D.mem (δ := of d) fun x => eq_sub_of_add_eq (by
-    have := ((((matrixInProof_14 D.L ℝ).continuous_of_finiteDimensional.tendsto _).comp (fderivEqAdd x)).mul t).add (hTraceIdentity_2.const_mul (ad D.L ℝ x))
+    have := ((((matrixInProof_14 D.L ℝ).continuous_of_finiteDimensional.tendsto _).comp (argumentInProof_470 x)).mul t).add (hTraceIdentity_2.const_mul (ad D.L ℝ x))
     rw [mul_one] at this
     refine tendsto_nhds_unique this ((hTraceIdentity_2.mul_const _).congr fun k => ?_)
     simp only [Function.comp_apply, id, ← matrixIdentity_13, smul_mulVec, matrixMapSmulEq, ← mulVec_mulVec, p0.ad, sub_mulVec, one_mulVec, subIdentity,
@@ -160,7 +160,7 @@ theorem wLeMatrix (cardIdentityEqZero : ChevalleyGroups.CharZeroSubmoduleConditi
   have m : Y ∈ degreeEqValuation 𝒲 := fderivEqZero_8.2 fun F b y v => by
     rw [← hY]
     refine fderivEqZero_3 (b.1 y (c1 v)).differentiableAt (c := fun k => ‖δ (φ k)‖⁻¹) (d := fun k => (p * (matrixInProof_4 (g (φ k)) - 1)) *ᵥ y) ?_
-      (fun k => ?_) ((fderivEqAdd y).congr fun k => smul_mulVec _ _ _)
+      (fun k => ?_) ((argumentInProof_470 y).congr fun k => smul_mulVec _ _ _)
     · simpa [Function.comp_def] using ((continuous_id.matrix_mulVec (continuous_const (y := y))).tendsto _).comp
         ((t.sub_const 1).const_mul p)
     · rw [← mulVec_mulVec, sub_mulVec, one_mulVec, b.2 _ (B y v _ ((h _).2.2 y v)), b.2 y v]

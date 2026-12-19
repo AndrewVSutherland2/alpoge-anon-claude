@@ -22,15 +22,15 @@ theorem rNeEval (l : (D.n : ℝ) ≤ b) (t : 2 ≤ b) (c : ∀ i j k, |(D.L.c i 
   have a : ∀ i, ElimInlCondition b 6 (ad D.L ℝ x i) := fun i j => by
     have := vandermondeGtDet l p (v := fun k => (D.L.c k i j : ℝ)) (j := 1) fun k => c k i j
     simpa [ad, Matrix.sum_apply, dotProduct] using this
-  have k : ∀ i, ElimInlCondition b 4 (isKillingDistinct D.L ℝ i) := fun i j => by
+  have k : ∀ i, ElimInlCondition b 4 (killingMatrix D.L ℝ i) := fun i j => by
     have := vandermondeGtDet l (u := fun _ => 1) (i := 0) (v := fun k => (fun m => (D.L.c i k m : ℝ)) ⬝ᵥ fun m => (D.L.c j m k : ℝ)) (j := 3)
       (fun _ => by simp) fun k => vandermondeGtDet (i := 1) (j := 1) l (c i k) fun m => c j m k
-    simpa [isKillingDistinct, trace, mul_apply, dotProduct] using this
+    simpa [killingMatrix, trace, mul_apply, dotProduct] using this
   have h : ElimInlCondition b 15 (ad D.L ℝ x *ᵥ ad D.L ℝ x *ᵥ v) := fun i => vandermondeGtDet (j := 8) l (a i) fun j => vandermondeGtDet l (a j) q
   have w : ElimInlCondition b 17 (matrixInProof_21 D.L x *ᵥ v) := fun i => by
     rw [matrixInProof_21, add_mulVec, one_mulVec, smul_mulVec, sq, ← mulVec_mulVec, two_smul]
     exact (abs_add_le _ _).trans (linearMapAddApply (i := 16) t ((q i).trans (idealBound t (by norm_num))) ((abs_add_le _ _).trans (linearMapAddApply t (h i) (h i))))
-  exact (neg_le_abs (v ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ matrixInProof_21 D.L x *ᵥ v)).trans (vandermondeGtDet (j := 22) l q fun i => vandermondeGtDet l (k i) w)
+  exact (neg_le_abs (v ⬝ᵥ killingMatrix D.L ℝ *ᵥ matrixInProof_21 D.L x *ᵥ v)).trans (vandermondeGtDet (j := 22) l q fun i => vandermondeGtDet l (k i) w)
 end
 variable {D : Dt} {b i j : ℕ} {x : MatrixMvPolynomialCondition D.n ℝ}
 theorem contDiffAtEqFderiv {P : memPts D.n} (r : D.KillingFormToSubmoduleCondition P (1 / b) x) (h : SecNilIsNilpotentSecData D (b ^ i) x) (b0Impl : (0 : ℝ) < b) (m : MatrixMvPolynomialCondition D.n ℤ)

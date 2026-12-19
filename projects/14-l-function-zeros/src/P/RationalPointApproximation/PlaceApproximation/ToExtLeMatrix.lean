@@ -12,7 +12,7 @@ noncomputable section
 
 namespace ArtinLSeries.PlaceApproximation
 
-open ArithmeticProofFramework ArithmeticProofFramework.RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field ArtinLSeries.PlaceApproximation.ClosedImpl
+open ArithmeticProofFramework ArithmeticProofFramework.RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field ArtinLSeries.PlaceApproximation.UnitLatticeChange
 open scoped NNReal NumberField
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {h : SubmoduleMaskElimMaskData L} {p : valuationSubringInProof L} {ι : Type}
@@ -34,7 +34,7 @@ theorem toExtLeMatrix (U : IndepCondition h p ℓ A ρ o) (hρ : 1 ≤ ρ) {γ :
   have hyg : dist y (g • (ℓ i).1) ≤ o := hHKK_2
   have hθ : 0 < U.θ := U.hValuePos_15
   have hmM : totalRank (h.W.M.Sub Unit) = 1 := U.s.toExtInProof_2.surjectiveIffValuation.totalRank_eq_one
-  have hΛ : U.s.mvPolynomialEqAeval ∈ (PairCondition.subInProof_54 (h.detEqFromCols p)).relationGt (artinLSeries_12 h.toExt U.r') U.s.mvPolynomialEqAeval 2 := by
+  have hΛ : U.s.mvPolynomialEqAeval ∈ (PairCondition.subInProof_54 (h.detEqFromCols p)).relationGt (centeredStepBall h.toExt U.r') U.s.mvPolynomialEqAeval 2 := by
     simp [MetricSpaceStepConditionConcaveOn.relationGt]
   have he : 0 ≤ U.e := by
     have := U.intermediateFieldAlgebraicNumbers.subBound_2 _ hΛ _ (U.mem i).1
@@ -53,7 +53,7 @@ theorem toExtLeMatrix (U : IndepCondition h p ℓ A ρ o) (hρ : 1 ≤ ρ) {γ :
     have t3Impl : 0 ≤ 5 * U.r * √(U.r' + 1) * (U.e + 2 * U.κ) ^ (1 / 4 : ℝ) :=
       mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hr) (Real.sqrt_nonneg _))
         (Real.rpow_nonneg (by linarith) _)
-    have ltOfLeOfNeSubAddCancel : 0 ≤ (U.r + 2 * (ρ + U.θ)) * √(2 * (U.e + U.κ)) :=
+    have argumentInProof_482 : 0 ≤ (U.r + 2 * (ρ + U.θ)) * √(2 * (U.e + U.κ)) :=
       mul_nonneg (by linarith) (Real.sqrt_nonneg _)
     rw [hB]; linarith
   have h9Impl : 0 ≤ 9 * U.θ * (ρ + U.θ + 1) := mul_nonneg (mul_nonneg (by norm_num) hθ.le) (by linarith)

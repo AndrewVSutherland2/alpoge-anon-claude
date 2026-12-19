@@ -34,7 +34,7 @@ theorem inrLeMatrix_2 (hT : 100 ≤ T) (hn : ∀ P ∈ ω.S, n * Real.log P ≤ 
     (hlo : 0 < lo) (hlh : lo ≤ hi) (hhi : hi ≤ matrixInProof_20) (hV : ∀ α, Loc (V α))
     (submoduleZMod_7 : ∀ P ∈ ω.S, ∃ E : Option (σ₀ ⊕ σ₁) → MixedSampleSpace → ZMod ((P : ℕ) ^ n), SubmoduleCondition_2 τ E V)
     (hτ : 0 ≤ τ) (hLe_10 : τ ≤ matrixInProof_981) (hCardBound_5 : 8 * Fintype.card (Option (σ₀ ⊕ σ₁)) * matrixInProof_981 ≤ 1 / 2)
-    (hc : Function.Injective c) (differentiableOnEqExp : ∀ v, Real.log (1 + |(c v : ℝ)|) ≤ T ^ 2)
+    (hc : Function.Injective c) (argumentInProof_397 : ∀ v, Real.log (1 + |(c v : ℝ)|) ≤ T ^ 2)
     (hInjectiveGt : ω.EvalGtNcardCondition ε fun P => Function.Injective fun v => (c v : ZMod P))
     (hg : ∀ v, D.g v = zMod_9 (c v)) (hR : ∀ v, (D.R v : ℝ) ≤ R) (hfin : ∀ v, w.A.IsFiniteStepGenerated (D.z v))
     (hD : ∀ v, w.d.D (D.z v) ≤ B)
@@ -44,12 +44,12 @@ theorem inrLeMatrix_2 (hT : 100 ≤ T) (hn : ∀ P ∈ ω.S, n * Real.log P ≤ 
     0 ≤ rangeIoi_9 n b ∧ √(rangeIoi_9 n b) ≤ matrixInProof_20 * T ∧ (∀ v, radius (D.z v) ≤ √(rangeIoi_9 n b) + e₁) ∧
     (k : ℝ) ^ 2 * rangeIoi_9 n b - 2 * k * rangeIoi_7 n (b none) (b (some (.inr j))) -
         matrixCard_2 matrixInProof_20 T matrixInProof_981 e₁ (Fintype.card (Option (σ₀ ⊕ σ₁))) k ≤ radius (D.saturatedFiltration.fiber (0, 1)) ^ 2 ∧
-    ∀ evalFinrankIdentity : FamElimInrDepNilData, radius (evalFinrankIdentity.top w.A.toGaussianGeometry) ^ 2 ≤ 3 * T → ∀ v,
+    ∀ evalFinrankIdentity : RenamedBlock, radius (evalFinrankIdentity.top w.A.toGaussianGeometry) ^ 2 ≤ 3 * T → ∀ v,
       -(rangeIoi_3 n (fun b' : σ₁ => b (some (.inr b'))) + (rangeIoi_2 n (b none) +
         rangeIoi_3 n (fun a : σ₀ => b (some (.inl a))))) - 10 * (e₁ + 3) * T ≤
-        conePairing (D.z v) (evalFinrankIdentity.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) := by
-  have h1 := SysCoreTheory_2.rangeIoiNonneg_2 w j b V c D hT hn hcard hb hMatrixBound_4 hMatrixBound_2 he₁ hMatrixLeR hsupp realInProof_4 hint hk hMatrixBound hlo hlh hhi hV submoduleZMod_7 hτ hLe_10 hCardBound_5 hc differentiableOnEqExp hInjectiveGt hg hR hfin hD hlab hε hΛ
-  exact ⟨h1.1, h1.2.1, h1.2.2, SysCoreTheory_2.rangeIoiLePow w j b V c D hT hn hcard hb hMatrixBound_4 hMatrixBound_2 he₁ hMatrixLeR hsupp realInProof_4 hint hk hMatrixBound hlo hlh hhi hV submoduleZMod_7 hτ hLe_10 hCardBound_5 hc differentiableOnEqExp hInjectiveGt hg hR hfin hD hlab hε hΛ,
-    SysCoreTheory_2.inrLeMatrix w j b V c D hT hn hcard hb hMatrixBound_4 hMatrixBound_2 he₁ hMatrixLeR hsupp realInProof_4 hint hk hMatrixBound hlo hlh hhi hV submoduleZMod_7 hτ hLe_10 hCardBound_5 hc differentiableOnEqExp hInjectiveGt hg hR hfin hD hlab hε hΛ⟩
+        conePairing (D.z v) (evalFinrankIdentity.smulNegCoordinateFiltration w.A.toGaussianGeometry) := by
+  have h1 := SysCoreTheory_2.rangeIoiNonneg_2 w j b V c D hT hn hcard hb hMatrixBound_4 hMatrixBound_2 he₁ hMatrixLeR hsupp realInProof_4 hint hk hMatrixBound hlo hlh hhi hV submoduleZMod_7 hτ hLe_10 hCardBound_5 hc argumentInProof_397 hInjectiveGt hg hR hfin hD hlab hε hΛ
+  exact ⟨h1.1, h1.2.1, h1.2.2, SysCoreTheory_2.rangeIoiLePow w j b V c D hT hn hcard hb hMatrixBound_4 hMatrixBound_2 he₁ hMatrixLeR hsupp realInProof_4 hint hk hMatrixBound hlo hlh hhi hV submoduleZMod_7 hτ hLe_10 hCardBound_5 hc argumentInProof_397 hInjectiveGt hg hR hfin hD hlab hε hΛ,
+    SysCoreTheory_2.inrLeMatrix w j b V c D hT hn hcard hb hMatrixBound_4 hMatrixBound_2 he₁ hMatrixLeR hsupp realInProof_4 hint hk hMatrixBound hlo hlh hhi hV submoduleZMod_7 hτ hLe_10 hCardBound_5 hc argumentInProof_397 hInjectiveGt hg hR hfin hD hlab hε hΛ⟩
 
 end ZeroFreeHalfPlane

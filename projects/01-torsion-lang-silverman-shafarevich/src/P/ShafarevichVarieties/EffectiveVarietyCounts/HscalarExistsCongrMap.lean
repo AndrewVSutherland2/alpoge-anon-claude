@@ -1,5 +1,5 @@
 import P.ShafarevichVarieties.EffectiveVarietyCounts.GaugeEffectiveData
-import P.ShafarevichVarieties.ComputableSearch.RelativeInequalityAt
+import P.ShafarevichVarieties.ComputableSearch.RationalMapSendsTo
 
 set_option autoImplicit false
 noncomputable section

@@ -31,27 +31,27 @@ theorem factorialBound (E Bc : ℝ) (K₀ : ℕ) : ∃ x₀ : ℝ, 3 ≤ x₀ �
   have hLogIdentity_3 : 2 ≤ Real.log x := by
     have := Real.log_le_log (Real.exp_pos 2) he2Impl
     rwa [Real.log_exp] at this
-  have differentiableOnEqExp : Real.log x ≤ 2 * Real.sqrt x := by
+  have argumentInProof_397 : Real.log x ≤ 2 * Real.sqrt x := by
     have h := Real.log_le_rpow_div hx0.le (by norm_num : (0 : ℝ) < 1 / 2)
     rw [← Real.sqrt_eq_rpow] at h
     linarith
   have hss : Real.sqrt x * Real.sqrt x = x := Real.mul_self_sqrt hx0.le
   have hs0 : 0 ≤ Real.sqrt x := Real.sqrt_nonneg x
-  generalize Real.sqrt x = s at differentiableOnEqExp hss hs0
-  generalize Real.log x = l at differentiableOnEqExp hLogIdentity_3 ⊢
+  generalize Real.sqrt x = s at argumentInProof_397 hss hs0
+  generalize Real.log x = l at argumentInProof_397 hLogIdentity_3 ⊢
   subst hss
   have hM : 2 * c + 4 * e + 6 * b + 1 ≤ s := by
     nlinarith [hM2, hs0, hc, he, hb]
   have hs1 : 1 ≤ s := by linarith
   have hByIdentity_53 : 1 ≤ s * s := by nlinarith
-  have hAlgebraMapNeZero : 0 ≤ l := by linarith
+  have argumentInProof_405 : 0 ≤ l := by linarith
   have h1 : 2 * Real.log K₀ + Real.log 2 + E * l ≤ c + e * (2 * s) := by
-    have h1b : E * l ≤ e * l := mul_le_mul_of_nonneg_right hE hAlgebraMapNeZero
-    have lamInProof_88 : e * l ≤ e * (2 * s) := mul_le_mul_of_nonneg_left differentiableOnEqExp he
+    have h1b : E * l ≤ e * l := mul_le_mul_of_nonneg_right hE argumentInProof_405
+    have lamInProof_88 : e * l ≤ e * (2 * s) := mul_le_mul_of_nonneg_left argumentInProof_397 he
     linarith
   have h2 : Bc * l ≤ b * (2 * s) := by
-    have h2b : Bc * l ≤ b * l := mul_le_mul_of_nonneg_right hB hAlgebraMapNeZero
-    have h2InProof_4 : b * l ≤ b * (2 * s) := mul_le_mul_of_nonneg_left differentiableOnEqExp hb
+    have h2b : Bc * l ≤ b * l := mul_le_mul_of_nonneg_right hB argumentInProof_405
+    have h2InProof_4 : b * l ≤ b * (2 * s) := mul_le_mul_of_nonneg_left argumentInProof_397 hb
     linarith
   have hpos : 0 ≤ c + e * (2 * s) := add_nonneg hc (mul_nonneg he (by linarith))
   have h3 : (s * s + 1) * (2 * Real.log K₀ + Real.log 2 + E * l) ≤

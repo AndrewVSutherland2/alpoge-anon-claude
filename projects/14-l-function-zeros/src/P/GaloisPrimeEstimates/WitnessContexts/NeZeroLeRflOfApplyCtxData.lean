@@ -6,8 +6,8 @@ public import P.GaloisReductionEstimates.AlgebraicWitnessBounds.MeasurableCondit
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -24,4 +24,4 @@ structure NeZeroLeRflOfApplyCtxData (w : PairMemDomUpperData L) (c c₂ cF : ℕ
   hCtxEqFind : ∀ p (hp : p ∈ Ps), (ctx p hp).Γ = findInProof (quantitativeInProof p) (quantitativeInProof_5 g sc.T)
   hCtxIdentity : ∀ p (hp : p ∈ Ps), (ctx p hp).MeasurableConditionAlgebraic (elimFind (Ps := Ps) g sc.T sc.n q) (inlLeRfl g σ sc.n iA tA S)
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses

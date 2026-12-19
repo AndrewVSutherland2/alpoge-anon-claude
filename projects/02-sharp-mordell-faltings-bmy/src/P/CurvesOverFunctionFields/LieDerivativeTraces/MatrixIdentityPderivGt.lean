@@ -43,7 +43,7 @@ theorem matrixIdentityPderivGt : RedConditionCondition_2 := by
   refine ⟨fun β => ⟨(hM.par β).2.1, ?_⟩, fun x hx => logLeLogHeight x hx 1, fun β hβ c hc => ?_⟩
   · split_ifs with c1 c2
     · obtain ⟨x, hx, rfl⟩ := Finset.mem_image.1 c1
-      refine ((cbImpl _).2.2.2.2.1 _ _).2 fun l hl => (logLeLogHeight x hx l).isomorphicImpl ?_
+      refine ((cbImpl _).2.2.2.2.1 _ _).2 fun l hl => (logLeLogHeight x hx l).unique ?_
       rw [((co Ω F X x _ (hI.rangeMemNonunits.1 x hx).1).2.2.2.2.1 _ _).1 (hI.rangeMemNonunits.1 x hx).2 l hl]
       simp [CondSuccCondition]
     · refine ((cbImpl _).2.2.2.2.1 _ _).2 fun l hl => ?_

@@ -38,7 +38,7 @@ theorem low (h0 : AddSubmonoidCoeffCondition) (h3 : AddSubmonoidIsFormCondition_
   rwa [add_sub_cancel] at h4
 
 theorem centerInvariant (h5 : MatrixMvPolynomialCondition_7) (d2 : 2 ≤ d) {g h : Matrix (Fin n) (Fin n) ℂ} (hg : h * g = 1) {Q : addSubmonoidInProof n} {ε B b : ℝ}
-    (ε0 : 0 < ε) (constantZeroImpl : 0 ≤ B) (b0Impl : 0 ≤ b)
+    (ε0 : 0 < ε) (argumentInProof_141 : 0 ≤ B) (b0Impl : 0 ≤ b)
     (lo : ∀ x : Fin n → ℂ, ε * ‖x‖ ^ (d - 1) * ‖x‖ ≤ ‖fun i => eval x (pderiv i (subst h Q))‖ * ‖x‖)
     (up : ∀ i j, ‖eval (Pi.single j 1 : Fin n → ℂ) (pderiv i Q)‖ ≤ B) (hb : ∀ i j, ‖h i j‖ ≤ b) (i j : Fin n) :
     ε * ‖g i j‖ ^ (d - 1) ≤ n * B * b := by
@@ -50,7 +50,7 @@ theorem centerInvariant (h5 : MatrixMvPolynomialCondition_7) (d2 : 2 ≤ d) {g h
     rw [(h5 ℂ n d h h Q).2.2.2.2.1 l, map_sum]
     refine (norm_sum_le _ _).trans ((Finset.sum_le_card_nsmul _ _ (B * b) fun m _ => ?_).trans_eq ?_)
     · rw [smul_eval, (h5 ℂ n d h h (pderiv m Q)).2.2.2.2.2.1 y, hy, norm_mul, mul_comm]
-      exact mul_le_mul (up m j) (hb m l) (norm_nonneg _) constantZeroImpl
+      exact mul_le_mul (up m j) (hb m l) (norm_nonneg _) argumentInProof_141
     · rw [Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_assoc]
   have h2 : ‖g i j‖ ≤ ‖y‖ := by
     rw [← e]
@@ -78,7 +78,7 @@ theorem intermediateFieldGt {φ : ℕ → ℕ} (hφ : StrictMono φ) (h : IsHomo
 
 theorem formsLtDim (h0 : AddSubmonoidCoeffCondition) (h3 : AddSubmonoidIsFormCondition_3) (h5 : MatrixMvPolynomialCondition_7) (h6Impl : MatrixAddSubmonoidCondition) : IsCompactDomainCondition := by
   intro n d Φ g F G d3 hF hG tFImpl analyticAtId
-  obtain ⟨B, constantZeroImpl, bindEqAlgebraMap⟩ := logHeightBound h0 tFImpl
+  obtain ⟨B, argumentInProof_141, bindEqAlgebraMap⟩ := logHeightBound h0 tFImpl
   obtain ⟨B', hElimIdentity_12, bG⟩ := logHeightBound h0 analyticAtId
   obtain ⟨ε, ε0, lF⟩ := low h0 h3 (by omega) hF tFImpl
   obtain ⟨ε', hLow, hPowLeG⟩ := low h0 h3 (by omega) hG analyticAtId
@@ -106,7 +106,7 @@ theorem formsLtDim (h0 : AddSubmonoidCoeffCondition) (h3 : AddSubmonoidIsFormCon
       exact ackBound ε0 d3 c1 c2 (centerInvariant h5 (by omega) (g k).inv_val ε0 hElimIdentity_12 b0Impl.le (by rw [e]; exact a3) a2 primrecGtUnpair i j)
     have v2 : ‖(x k).2‖ < ‖x k‖ := (pi_norm_lt_iff b0Impl).2 fun i => (pi_norm_lt_iff b0Impl).2 fun j => by
       rw [x2Impl]
-      exact ackBound hLow d3 c1 c3Impl (centerInvariant h5 (by omega) (g k).val_inv hLow constantZeroImpl b0Impl.le a4Impl a1 u1 i j)
+      exact ackBound hLow d3 c1 c3Impl (centerInvariant h5 (by omega) (g k).val_inv hLow argumentInProof_141 b0Impl.le a4Impl a1 u1 i j)
     exact (max_lt v1 v2).ne (Prod.norm_def (x k)).symm
   obtain ⟨a, -, φ, hφ, ht⟩ := tendsto_subseq_of_frequently_bounded Metric.isBounded_closedBall ev.frequently
   subst hx

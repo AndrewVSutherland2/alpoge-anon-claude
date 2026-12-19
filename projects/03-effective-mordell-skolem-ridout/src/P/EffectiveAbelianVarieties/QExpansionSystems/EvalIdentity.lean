@@ -33,8 +33,8 @@ private theorem degreeEqEval {K : ℝ} {e : ℕ} (hK : 0 ≤ K) {S : Set ℂ} (h
     obtain ⟨p, hp, eq⟩ := degreeEqEval_2 hK (fun s => hd s id) fun s => hb s id
     exact ⟨p, hp, fun s _ => eq s⟩
   | @insert c S hc hS ih =>
-    have isOpenMemTarget : Sᶜ ∈ 𝓝 c := hS.isClosed.isOpen_compl.mem_nhds hc
-    have ball : Sᶜ ∩ Metric.ball c 1 ∈ 𝓝 c := inter_mem isOpenMemTarget (Metric.ball_mem_nhds c one_pos)
+    have argumentInProof_479 : Sᶜ ∈ 𝓝 c := hS.isClosed.isOpen_compl.mem_nhds hc
+    have ball : Sᶜ ∩ Metric.ball c 1 ∈ 𝓝 c := inter_mem argumentInProof_479 (Metric.ball_mem_nhds c one_pos)
     have off {s : ℂ} (h₁ : s ∉ S) (h₂ : s ≠ c) : s ∉ insert c S := fun q => q.elim h₂ h₁
     have hDifferentiableOnUpdateLimUnderOf := (Complex.differentiableOn_update_limUnder_of_bddAbove ball
       (fun s hs => (hd s (off hs.1.1 hs.2)).differentiableWithinAt) ⟨K * (1 + (‖c‖ + 1)) ^ e, by
@@ -53,7 +53,7 @@ private theorem degreeEqEval {K : ℝ} {e : ℕ} (hK : 0 ≤ K) {S : Set ℂ} (h
       · have cont : Continuous fun t : ℂ => K * (1 + ‖t‖) ^ e := by fun_prop
         refine le_of_tendsto_of_tendsto (b := 𝓝[≠] s) (hDifferentiableOnUpdateLimUnderOf.continuousAt.norm.mono_left nhdsWithin_le_nhds)
           (cont.continuousAt.mono_left nhdsWithin_le_nhds) ?_
-        filter_upwards [self_mem_nhdsWithin, mem_nhdsWithin_of_mem_nhds isOpenMemTarget] with t h₁ h₂
+        filter_upwards [self_mem_nhdsWithin, mem_nhdsWithin_of_mem_nhds argumentInProof_479] with t h₁ h₂
         rw [Function.update_of_ne h₁]
         exact hb t (off h₂ h₁)
       · rw [Function.update_of_ne ne]

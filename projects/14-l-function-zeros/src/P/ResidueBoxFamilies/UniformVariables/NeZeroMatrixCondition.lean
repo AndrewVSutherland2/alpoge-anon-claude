@@ -11,7 +11,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.ProdEqMulProdComplEqSelfIffTrueTheory
+namespace ArtinLSeries.ProductFamilyEstimates.ProdEqMulProdComplEqSelfIffTrueTheory
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations
 
@@ -163,9 +163,9 @@ theorem mulBoundInProof_339 {sc : UltrafilterTendstoAtTopRepData} (hT : ResidueF
   rw [hsplit]
   nlinarith
 
-end ArtinLSeries.CutOutInWeightImpl.ProdEqMulProdComplEqSelfIffTrueTheory
+end ArtinLSeries.ProductFamilyEstimates.ProdEqMulProdComplEqSelfIffTrueTheory
 
-namespace ArtinLSeries.CutOutInWeightImpl
+namespace ArtinLSeries.ProductFamilyEstimates
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones
 
@@ -175,10 +175,10 @@ def NeZeroMatrixCondition_7 : Prop :=
     {ξ : FamImpl w (BoxShearEstimates.Box fun _ : σ => Q)} {δ δ' S Λ e : ℝ},
     BoxShearEstimates.padicAlgCl c Θ sc h η (Fintype.card σ) → BoxShearEstimates.NumberFieldFinrankCondition_9 w sc h η m k₀ k₁ lo U zc → (∀ α, (g α).SubringLamCondition m k₀ k₁) →
     zc ≤ Real.log q₂ → (q₂ : ℝ) * sc.T ^ 10 ≤ Q₂ → lo ≤ Real.log Q₂ → Real.log Q₂ ≤ U → U ≤ sc.T ^ (1 / 1000 : ℝ) → 0 ≤ e → 0 ≤ Λ →
-    (∀ J : ∀ α, w.AtTopMeasureCondition sc Q₂ ((g α).of_applyInProof h η), Le zMod_2 ξ (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) δ) →
+    (∀ J : ∀ α, w.AtTopMeasureCondition sc Q₂ ((g α).of_applyInProof h η), Le zMod_2 ξ (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) δ) →
     Le (fun a d => zMod_2 a (-d)) ξ (FamImpl.filterLocal 1 : FamImpl w (BoxShearEstimates.Box fun _ : σ => Q₂)) δ' → distLeAdd ξ S Λ e →
     ∀ ζ : ∀ α, NeZeroFamZModCellData w sc q₂ ((g α).of_applyInProof h η), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
-      Le zMod_2 ξ (FamImpl.productSubmodules fun α => (ζ α).toFamImpl)
+      Le zMod_2 ξ (FamImpl.pi fun α => (ζ α).toFamImpl)
         (δ + δ' + C * (e + Λ * ZeroFreeHalfPlane.toFunToLex (Fintype.card σ * sc.T ^ (-10 : ℝ)) S) +
           C * ResidueFamilyEstimates.oneInProof sc 5 * Real.sqrt (Fintype.card σ))
 
@@ -200,12 +200,12 @@ theorem subfieldIdentityCoefficientNorm : NeZeroMatrixCondition_7 := by
   have hLogLePow_11 : Real.log Q₂ ≤ sc.T ^ (1 / 1000 : ℝ) := hLU.trans hUT
   let J : ∀ α, w.AtTopMeasureCondition sc Q₂ ((g α).of_applyInProof h η) := fun α =>
     Classical.choice ((hSup (g α) (hg α)).1 Q₂ hlo hLU)
-  let R := famZMod_5 1 (fun _ : σ => q₂) (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)
+  let R := famZMod_5 1 (fun _ : σ => q₂) (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)
   have hf : SubmoduleCondition_3 (fun V : (BoxShearEstimates.Box fun _ : σ => q₂) × (BoxShearEstimates.Box fun _ : σ => Q₂) =>
       (zMod_2 V.2 V.1 : BoxShearEstimates.Box fun _ : σ => Q₂)) := ProdEqMulProdComplEqSelfIffTrueTheory.zModGt_22
   have h1 := ProdEqMulProdComplEqSelfIffTrueTheory.actInProof_14 (y' := R)
     (actInProof_6 (actGt (hJImpl J) hf)
-      (FamilyOperations.comapSubmodule Prod.snd FamilyOperations.toFunInvFunMap (FamImpl.filterLocal 1 : FamImpl w (BoxShearEstimates.Box fun _ : σ => Q₂)))) rfl
+      (FamilyOperations.comap Prod.snd FamilyOperations.toFunInvFunMap (FamImpl.filterLocal 1 : FamImpl w (BoxShearEstimates.Box fun _ : σ => Q₂)))) rfl
   have logHeightInProof_10 : ∀ Z : MixedSampleSpace → BoxShearEstimates.Box (fun _ : σ => Q₂),
       entropyFiltration w.A.toGaussianGeometry (fun o => (Equiv.neg (BoxShearEstimates.Box fun _ : σ => Q₂)) (Z o)) = entropyFiltration w.A.toGaussianGeometry Z := by
     intro Z
@@ -215,9 +215,9 @@ theorem subfieldIdentityCoefficientNorm : NeZeroMatrixCondition_7 := by
   have h2 := ProdEqMulProdComplEqSelfIffTrueTheory.actInProof_14 (y' := R)
     (actInProof_6 (actGt (actGt hP (FamilyOperations.uniqueApplySymmApply (Equiv.neg (BoxShearEstimates.Box fun _ : σ => Q₂))))
       (FamilyOperations.toFunInvFunMap (Φ := BoxShearEstimates.Box fun _ : σ => q₂)))
-      (FamilyOperations.comapSubmodule _ hf (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl))) (by
+      (FamilyOperations.comap _ hf (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl))) (by
         funext V
-        simp only [R, FamilyOperations.add, FamImpl.famInProof_4, FamilyOperations.comapSubmodule, FamImpl.comapSubmodule, FamImpl.filterLocal, famZMod_5, logHeightInProof_10]
+        simp only [R, FamilyOperations.add, FamImpl.famInProof_4, FamilyOperations.comap, FamImpl.comap, FamImpl.filterLocal, famZMod_5, logHeightInProof_10]
         exact RadialMetricAction.boxMidIdentityEq _ _)
   let back : (BoxShearEstimates.Box fun _ : σ => Q) → (BoxShearEstimates.Box fun _ : σ => q₂) × (BoxShearEstimates.Box fun _ : σ => Q₂) →
       BoxShearEstimates.Box fun _ : σ => Q := fun a V α => a α - (((V.2 α).val : ℕ) : ZMod Q)
@@ -275,4 +275,4 @@ theorem subfieldIdentityCoefficientNorm : NeZeroMatrixCondition_7 := by
     (Real.sqrt_nonneg (Fintype.card σ : ℝ))
   linarith
 
-end ArtinLSeries.CutOutInWeightImpl
+end ArtinLSeries.ProductFamilyEstimates

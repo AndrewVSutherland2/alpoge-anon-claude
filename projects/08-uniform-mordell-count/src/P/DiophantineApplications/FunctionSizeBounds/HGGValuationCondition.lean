@@ -142,13 +142,13 @@ section Main
 variable {F K : Type} [Field F] [NumberField F] [Field K] [Algebra F K]
 variable {G : ℕ → ℕ} {g : ℕ} {H : ℝ}
 
-private theorem bNeAeval (hG : ValuationCondition G) (hH : 0 ≤ H) {t y f : K} (h : InlCondition F t y g H f) :
+private theorem bNeAeval (hG : IsGrowthFunction G) (hH : 0 ≤ H) {t y f : K} (h : InlCondition F t y g H f) :
     ∃ (A : F[X][X]) (B : F[X]), B ≠ 0 ∧ CorollariesCurvesCondition_22 G g 1 H A ∧ CorollariesCurvesCondition_20 G g 1 H B ∧
       aeval t B * f = A.eval₂ (aeval t : F[X] →ₐ[F] K).toRingHom y := by
   obtain ⟨A, B, hB, hA, hBd, coeffInProof_56, coeffInProof_57, hAB⟩ := h
-  have hg : g ≤ G^[1] g := hG.bLePow 1 g
+  have hg : g ≤ G^[1] g := hG.le_iterate 1 g
   have h1 : 1 ≤ G^[1] g := by
-    rw [Function.iterate_one]; exact Nat.one_le_of_lt (hG.valuationStrictBound_2 g)
+    rw [Function.iterate_one]; exact Nat.one_le_of_lt (hG.lt_apply g)
   have h1Impl : (1 : ℝ) ≤ ((G^[1] g : ℕ) : ℝ) := by exact_mod_cast h1
   have hLogBound_65 : H ≤ ((G^[1] g : ℕ) : ℝ) * (1 + H) := by nlinarith
   exact ⟨A, B, hB,
@@ -169,7 +169,7 @@ end Main
 
 theorem hGGValuationCondition_3 : LiftCondition_179 := by
   intro G G' hGG' F K _ _ _ _ 𝓑 P y g H hC hM hmonImpl hdegImpl hFinrankIdentity hd
-  have hG : ValuationCondition G := hGG'.1
+  have hG : IsGrowthFunction G := hGG'.1
   have hG' : ∀ k ≤ 99, G^[k] g ≤ G' g := fun k hk => (hG.up le_rfl hk).trans (hGG'.2 g)
   have hNatDegreeEqNatDegreeComp : 0 ≤ height P :=
     Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun j _ => valueNonneg_2 _
@@ -189,7 +189,7 @@ theorem hGGValuationCondition_3 : LiftCondition_179 := by
   have hnm : P.natDegree = 𝓑.m + 1 := by
     rw [hM.natDegree_eq, Module.finrank_eq_card_basis 𝓑.ω, Fintype.card_fin]
   have : CharZero K := charZero_of_injective_algebraMap (algebraMap F K).injective
-  have hg1 : ∀ k, g ≤ G^[k] g := fun k => hG.bLePow k g
+  have hg1 : ∀ k, g ≤ G^[k] g := fun k => hG.le_iterate k g
   have hm1 : 𝓑.m + 1 ≤ G^[1] g := by rw [← hnm]; exact hdegImpl.1.trans (hg1 1)
   refine ⟨fun b hb => ?_, fun hω => ?_⟩
   · obtain ⟨A, B, hB, hA, hbasisInl, hAB⟩ := bNeAeval hG hH0 hb
@@ -270,7 +270,7 @@ theorem hGGValuationCondition_3 : LiftCondition_179 := by
       by_cases h0 : 𝓑.table l l' a = 0
       · rw [h0, natDegree_zero]; exact Nat.zero_le _
       · have h1 := 𝓑.hTableLeAdd l l' a h0
-        have h2 : g + g ≤ G^[1] g := hG.add_memInProof le_rfl le_rfl
+        have h2 : g + g ≤ G^[1] g := hG.add_le_iterate_succ le_rfl le_rfl
         exact hG.up (by linarith [hd l, hd l']) (by norm_num : 1 ≤ 38)
     have hq := leRflAddMem_6 hG hH0 (mul_ne_zero (mul_ne_zero (hB l) (hB l')) hdetImpl) hD hquotInProof_2.2 hQ heq
     exact (hq.2 j).trans (mul_le_mul_of_nonneg_right (by exact_mod_cast hG' 43 (by norm_num))

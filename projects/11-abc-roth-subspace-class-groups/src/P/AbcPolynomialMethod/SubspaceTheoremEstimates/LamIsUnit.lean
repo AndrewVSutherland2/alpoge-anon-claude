@@ -1,4 +1,4 @@
-import P.AbcPolynomialMethod.SubspaceTheoremEstimates.ArithmeticRothCondition
+import P.AbcPolynomialMethod.SubspaceTheoremEstimates.InitialSpansAndLeadingCoords
 import P.AbcPolynomialMethod.SubspaceTheoremEstimates.Kappa32
 section
 
@@ -36,7 +36,7 @@ theorem lamBound_43 {A : EvenAevalIdentityValuationData K n} {a : FinitePlace K 
 theorem matrixPolyLeMin (A : EvenAevalIdentityValuationData K n) (a : FinitePlace K → Fin n → ℕ)
     (b : InfinitePlace K → Fin n → ℝ) (x : Fin n → Fin n → K) (lam : Fin n → ℝ)
     (hx : LinearIndependentLamCondition A a b x lam) (π : InfinitePlace K → Equiv.Perm (Fin n))
-    (hπ : ∀ w, ArithmeticRothCondition_30 (matrixPoly A b w) (fun l => embeddingInProof_3 w (x l)) (π w))
+    (hπ : ∀ w, LeadingCoordsDominate (matrixPoly A b w) (fun l => embeddingInProof_3 w (x l)) (π w))
     (hA : ∀ w, IsUnit (A.inf w)) (E : ℝ) (hE : 0 ≤ E)
     (hcov : ∀ ξ : InfinitePlace K → ℂ, (∀ w, w.IsReal → (ξ w).im = 0) →
       ∃ c : K, IsIntegral ℤ c ∧ ∀ w, ‖ξ w - w.embedding c‖ ≤ E) :
@@ -108,9 +108,9 @@ theorem matrixPolyLeMin (A : EvenAevalIdentityValuationData K n) (a : FinitePlac
       have aevalInProof_80 : ∀ l w, ‖w.embedding (s' l) - ξ l w‖ ≤ E := fun l w => by
         by_cases hl : l.val < j
         · rw [hs' l, if_pos hl, norm_sub_rev]; exact hsintInProof_2 l w
-        · have hValueNeZero_17 : ξ l w = 0 := by
+        · have argumentInProof_430 : ξ l w = 0 := by
             rw [hξ, inlInProof_57 w l (not_lt.mp hl)]; simp
-          rw [hFinitePlaceIdentity_2 l (not_lt.mp hl), hValueNeZero_17, map_zero, sub_zero, norm_zero]; exact hE
+          rw [hFinitePlaceIdentity_2 l (not_lt.mp hl), argumentInProof_430, map_zero, sub_zero, norm_zero]; exact hE
       have hGj : ∀ l : Fin n, l.val < j → G l ∈ isIntegralInProof_34 x j := fun l hl => by
         have h1 := isIntegralInclusion (show l.val + 1 ≤ j by omega) (isIntegralMembership_3 x l)
         have h2 := isIntegralInclusion (show l.val ≤ j by omega) (hG l hl).2.1
@@ -249,12 +249,12 @@ end NormedAddCommGroupInnerProduct_5
 theorem lamIsUnit {C : ℕ → ℕ} (hP : MatrixEquivCondition_2) (hC :
     NumberFieldFinrankCondition_189 C) :
     NumberFieldFinrankCondition_38 (kappa33 C) := by
-  intro n R d K _ _ hd L h₁ _ hh₁ T infinitePlaceInProof_42 submoduleZMod_2 hF a b x lam hx
-  have hA : ∀ w, IsUnit ((EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 submoduleZMod_2).inf w) := fun w =>
+  intro n R d K _ _ hd L h₁ _ hh₁ T infinitePlaceInProof_42 argumentInProof_439 hF a b x lam hx
+  have hA : ∀ w, IsUnit ((EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 argumentInProof_439).inf w) := fun w =>
     Matrix.linearIndependent_rows_iff_isUnit.mp (hF.1 w)
   choose π hπ using fun w =>
-    hP n (matrixPoly (EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 submoduleZMod_2) b w) (fun l => embeddingInProof_3 w (x l))
-  obtain ⟨g, hg⟩ := matrixPolyLeMin (EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 submoduleZMod_2) a b x lam hx π hπ hA _
+    hP n (matrixPoly (EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 argumentInProof_439) b w) (fun l => embeddingInProof_3 w (x l))
+  obtain ⟨g, hg⟩ := matrixPolyLeMin (EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 argumentInProof_439) a b x lam hx π hπ hA _
     (Real.exp_pos _).le (hC d K hd)
   refine ⟨g, π, fun j => (hg j).1, fun j => ?_, fun w i j => ?_⟩
   · obtain ⟨t, ht, ht0Impl, hteqImpl⟩ := (hg j).2.1

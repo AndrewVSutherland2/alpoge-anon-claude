@@ -145,18 +145,18 @@ open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricA
 
 namespace ExplicitInequalitiesCondition
 variable {A : SubmoduleMaskElimMaskData} {q : Nat.Primes}
-theorem mulBoundInProof_265 (midpoint : PlaceMatrixCondition) {c : ℝ} (mapDomainEqDegree : PrimesSubgroupEquivPolynomialData A c) {U T : A.M.F} {h : subgroupEquiv}
+theorem mulBoundInProof_265 (midpoint : PlaceMatrixCondition) {c : ℝ} (argumentInProof_483 : PrimesSubgroupEquivPolynomialData A c) {U T : A.M.F} {h : mixedRenamingGroup}
     {R N : ℕ} {μ : ℝ≥0}
     {B θ η ε : ℝ} (fin : A.RangeStepCondition U) (lab : BinaryForms.IsIntegerStepWithin U R) (hθ : 0 < θ) (hθ₁ : θ ≤ 1)
     (hN : (N : ℝ) * θ ^ 4 = 1)
     (hB : μ * radius U.shiftByNegFirstMoment ≤ B) (hη : μ * η ≤ B ^ 2 * θ ^ 4 / 2)
-    (c₁ : A.B.scalarColumnImage q ((N : ℝ≥0) • U) (h • U) ≤ η)
-    (c₂ : A.B.scalarColumnImage q ((N : ℝ≥0) • h • U) U ≤ η) (hT : dist T (h • T) ≤ ε) :
+    (c₁ : A.B.localBoxSumDefect q ((N : ℝ≥0) • U) (h • U) ≤ η)
+    (c₂ : A.B.localBoxSumDefect q ((N : ℝ≥0) • h • U) U ≤ η) (hT : dist T (h • T) ≤ ε) :
     (A.natDegreeNeEval_2 q).b T ((A.natDegreeNeEval_2 q).isUnitIffEval (μ • U)) - ε * B - 2 * θ * B * radius T.shiftByNegFirstMoment ≤
       (A.natDegreeNeEval_2 q).b T ((A.natDegreeNeEval_2 q).isUnitIffEval ((2⁻¹ * μ) • (U ⊞₂ h • U))) := by
   have inlInr_2 : 0 < N := Nat.pos_of_ne_zero fun e => by simp [e] at hN
   have s0 : 0 ≤ μ * radius U.shiftByNegFirstMoment := mul_nonneg μ.2 (valueNonneg _)
-  have constantZeroImpl : 0 ≤ B := s0.trans hB
+  have argumentInProof_141 : 0 ≤ B := s0.trans hB
   have existsMatrixFull : ∀ y z : A.M.F, (A.natDegreeNeEval_2 q).isUnitIffEval (h • y) = h • (A.natDegreeNeEval_2 q).isUnitIffEval y ∧
       (A.natDegreeNeEval_2 q).b (h • z) (h • (A.natDegreeNeEval_2 q).isUnitIffEval y) = (A.natDegreeNeEval_2 q).b z ((A.natDegreeNeEval_2 q).isUnitIffEval y) :=
           fun y z => A.placeEq q h y z _
@@ -166,9 +166,9 @@ theorem mulBoundInProof_265 (midpoint : PlaceMatrixCondition) {c : ℝ} (mapDoma
       (A.integralIdentityIdentity_3 q h L2Point.o).2]
   have cross : ∀ w Θ : A.M.F, A.RangeStepCondition w → A.RangeStepCondition Θ → BinaryForms.IsIntegerStepWithin w R → BinaryForms.IsIntegerStepWithin Θ R → radius Θ.shiftByNegFirstMoment =
       radius U.shiftByNegFirstMoment →
-      A.B.scalarColumnImage q ((N : ℝ≥0) • w) Θ ≤ η → A.B.matrixSupportMonomial q (μ • Θ) (μ • w) ≤ B ^ 2 * θ ^ 4 :=
+      A.B.localBoxSumDefect q ((N : ℝ≥0) • w) Θ ≤ η → A.B.matrixSupportMonomial q (μ • Θ) (μ • w) ≤ B ^ 2 * θ ^ 4 :=
           fun w Θ f f' l l' e hc => by
-    refine (mapDomainEqDegree.cross q w Θ R N μ f f' l l' inlInr_2).trans ?_
+    refine (argumentInProof_483.cross q w Θ R N μ f f' l l' inlInr_2).trans ?_
     have inv : (2 * N : ℝ)⁻¹ = θ ^ 4 / 2 := inv_eq_of_mul_eq_one_right (by linarith)
     have h₁ := mul_le_mul_of_nonneg_left hc μ.coe_nonneg
     have h₂ := mul_le_mul_of_nonneg_right (pow_le_pow_left₀ s0 hB 2) (pow_pos hθ 4).le
@@ -189,12 +189,12 @@ theorem mulBoundInProof_265 (midpoint : PlaceMatrixCondition) {c : ℝ} (mapDoma
   have evalBoundInProof := (abs_le.1 (((A.natDegreeNeEval_2 q).integralIdentityIdentity T (h • T)).2.2.2.2 ((A.natDegreeNeEval_2 q).isUnitIffEval (μ • h • U)) L2Point.o
     ((A.natDegreeNeEval_2 q).integralIdentityIdentity _ T).2.1 (A.natDegreeNeEval_2 q).integralIdentityEqZero)).1
   rw [(A.natDegreeNeEval_2 q).valueEqZero_16, (A.natDegreeNeEval_2 q).valueEqZero_16, (A.natDegreeNeEval_2 q).distIdentity_5, L2Filtration.eqOrNeFieldSimpEq, valuationIdentity_3, norm] at evalBoundInProof
-  have statement_eq_proof_type : (A.natDegreeNeEval_2 q).b (h • T) ((A.natDegreeNeEval_2 q).isUnitIffEval (μ • h • U)) =
+  have argumentInProof_159 : (A.natDegreeNeEval_2 q).b (h • T) ((A.natDegreeNeEval_2 q).isUnitIffEval (μ • h • U)) =
       (A.natDegreeNeEval_2 q).b T ((A.natDegreeNeEval_2 q).isUnitIffEval (μ • U)) := by
     rw [swap, (existsMatrixFull (μ • U) T).1, (existsMatrixFull (μ • U) T).2]
   have prod := mul_le_mul ((L2Filtration.distBound_2 (L := A.M.Sub Unit) A.eNNRealLeMetric T (h • T)).trans hT) hB s0
       (dist_nonneg.trans hT)
-  have e0 := mul_nonneg (dist_nonneg.trans hT) constantZeroImpl
+  have e0 := mul_nonneg (dist_nonneg.trans hT) argumentInProof_141
   have := mul_le_mul_of_nonneg_left err (valueNonneg T.shiftByNegFirstMoment)
   rw [mul_smul, boxIdentity μ]
   linarith
@@ -271,7 +271,7 @@ theorem midpointGram : DepConditionCondition_28 := by
     linarith
   have powerSeries := valueNonneg T.shiftByNegFirstMoment
   have j0Impl : (K.j₀ : ℝ) ≤ (K.Q : ℝ) ^ 2 := by exact_mod_cast hN.depth.2.2
-  have constantZeroImpl : 0 ≤ B := hB ▸ by positivity
+  have argumentInProof_141 : 0 ≤ B := hB ▸ by positivity
   have tot : (A.natDegreeNeEval_2 q).b T (R.mvPolynomialEqAeval q m) ≤ m *
       ((K.lam + 2 * K.erImpl 2) * radius T.shiftByNegFirstMoment + (K.Q : ℝ) ^ 23 * K.lam * ε) := by
     have h₁ := mul_le_mul_of_nonneg_left
@@ -324,11 +324,11 @@ namespace DepPrimesCondition_5
 theorem logLePow_20 {c : ℝ} (hc : 0 ≤ c) {R : ℕ} (hR : 1 ≤ R) :
     c * R * Real.log (2 * R) ≤ 2 * c * (R : ℝ) ^ 2 := by
   have hR' : (1 : ℝ) ≤ R := by exact_mod_cast hR
-  have differentiableOnEqExp : Real.log (2 * R) ≤ 2 * R := by
+  have argumentInProof_397 : Real.log (2 * R) ≤ 2 * R := by
     have := Real.log_le_sub_one_of_pos (by positivity : (0 : ℝ) < 2 * R)
     linarith
   have hcR : 0 ≤ c * R := mul_nonneg hc (by positivity)
-  calc c * R * Real.log (2 * R) ≤ c * R * (2 * R) := mul_le_mul_of_nonneg_left differentiableOnEqExp hcR
+  calc c * R * Real.log (2 * R) ≤ c * R * (2 * R) := mul_le_mul_of_nonneg_left argumentInProof_397 hcR
     _ = 2 * c * (R : ℝ) ^ 2 := by ring
 
 end DepPrimesCondition_5
@@ -337,10 +337,10 @@ theorem varArithmeticLattice : DepConditionCondition_17 := by
   intro lattice denDom A n ι _ _ K dep τ hK hS R q m hG
   obtain ⟨-, hfix, -⟩ := lattice K dep τ hK hS R q m hG
   have hvol : (A.natDegreeNeEval_2 q).integralIdentity (R.mvPolynomialEqAeval q m) = 0 := ((A.natDegreeNeEval_2 q).integralIdentityIdentity _ 0).2.1
-  have mapDomainEqDegree := K.S.bGt.twist
+  have argumentInProof_483 := K.S.bGt.twist
   refine ⟨?_, ?_, ?_⟩
   · intro y z hy hz
-    have h := mapDomainEqDegree.box q (R.mvPolynomialEqAeval q m) y z K.S.ratFuncSubmodule hvol K.S.one_le hy.1 hz.1 hy.2.1 hz.2.1
+    have h := argumentInProof_483.box q (R.mvPolynomialEqAeval q m) y z K.S.ratFuncSubmodule hvol K.S.one_le hy.1 hz.1 hy.2.1 hz.2.1
     have hm := DepPrimesCondition_5.logLePow_20 K.S.bGt.nonneg K.S.one_le
     have hmgImpl := hK.lamBinEntropy
     simp only [SubReadSurjReadData.lamBinEntropy] at hmgImpl
@@ -355,9 +355,9 @@ theorem varArithmeticLattice : DepConditionCondition_17 := by
         simp [subalgebraMvPolynomial, ResidueGeometry.eventProbability]
       exact h0.trans hK.arithmeticOrder.1.le
     have hd := hfix g edgeInProof_6
-    have e1 := (mapDomainEqDegree.inv q g (g⁻¹ • R.mvPolynomialEqAeval q m)).2 y hy.1
+    have e1 := (argumentInProof_483.inv q g (g⁻¹ • R.mvPolynomialEqAeval q m)).2 y hy.1
     rw [smul_inv_smul] at e1
-    have e2 := (mapDomainEqDegree.evalBoundInProof q (g⁻¹ • R.mvPolynomialEqAeval q m) (R.mvPolynomialEqAeval q m) ((A.integralIdentityIdentity_3 q g⁻¹ _).1.trans hvol) hvol).2.1 y
+    have e2 := (argumentInProof_483.evalBoundInProof q (g⁻¹ • R.mvPolynomialEqAeval q m) (R.mvPolynomialEqAeval q m) ((A.integralIdentityIdentity_3 q g⁻¹ _).1.trans hvol) hvol).2.1 y
     have hdist : dist (g⁻¹ • R.mvPolynomialEqAeval q m) (R.mvPolynomialEqAeval q m) = dist (g • R.mvPolynomialEqAeval q m) (R.mvPolynomialEqAeval q m) := by
       rw [← dist_smul g, smul_inv_smul, dist_comm]
     have logInProof_150 : 0 ≤ Real.log ((q : ℕ) : ℝ) := Real.log_nonneg (by exact_mod_cast q.2.one_lt.le)
@@ -407,7 +407,7 @@ private theorem matrixLeAffineHeight (hR : DepCondition_3) (hG : DepCondition_5)
     {K : RealDepData A n} {dep : ι → ℕ} {τ : ι → ℝ≥0} (a : DepPrimesMatrixDepData K dep τ) (hK : K.Std)
     (hS : DepTauCardDepData K dep τ) (s t : FamElimInrDepNilData dep → ℝ≥0) (hst : ∀ β, s β ≤ 1 ∧ t β ≤ 1) :
     ∃ y : A.M.F, A.RangeStepCondition y ∧ K.SubmoduleSubmoduleConditionCondition_2 y ∧ K.subsemiringMvPolynomial a.F (K.mvPolynomialIffEval (matrixInProof_2 dep)) (G.wt dep s t) y (K.erImpl 60) 100 1 ∧
-      A.D y ≤ K.affineHeightImpl a.wittVector_4 (G.wt dep s t) + K.erImpl 60 * K.lam * K.J ∧ radius y.shiftByNegFirstMoment ≤ K.Q * K.lam ∧
+      A.D y ≤ K.depthWeightedSum a.wittVector_4 (G.wt dep s t) + K.erImpl 60 * K.lam * K.J ∧ radius y.shiftByNegFirstMoment ≤ K.Q * K.lam ∧
       A.logInProof_2 a.q a.Λ y ≤ 2 * K.erImpl 9 * K.lam * K.J := by
   have hN := hK.num
   have injectiveAlgebraMap_25 := hR K dep τ hN hS
@@ -448,7 +448,7 @@ theorem hKDep : DepConditionCondition_20 := by
   have hN := hK.num
   have hx : ∀ s t : FamElimInrDepNilData dep → ℝ≥0, ∃ y : A.M.F, A.RangeStepCondition y ∧ ((∀ β, s β ≤ 1 ∧ t β ≤ 1) →
       K.SubmoduleSubmoduleConditionCondition_2 y ∧ K.subsemiringMvPolynomial a.F (K.mvPolynomialIffEval (matrixInProof_2 dep)) (G.wt dep s t) y (K.erImpl 60) 100 1 ∧
-      A.D y ≤ K.affineHeightImpl a.wittVector_4 (G.wt dep s t) + K.erImpl 60 * K.lam * K.J ∧ radius y.shiftByNegFirstMoment ≤ K.Q * K.lam ∧
+      A.D y ≤ K.depthWeightedSum a.wittVector_4 (G.wt dep s t) + K.erImpl 60 * K.lam * K.J ∧ radius y.shiftByNegFirstMoment ≤ K.Q * K.lam ∧
       A.logInProof_2 a.q a.Λ y ≤ 2 * K.erImpl 9 * K.lam * K.J) := by
     intro s t
     by_cases hst : ∀ β, s β ≤ 1 ∧ t β ≤ 1
@@ -468,8 +468,8 @@ theorem hKDep : DepConditionCondition_20 := by
       have h1 := Int.ceil_lt_add_one (b * K.sig)
       have h2 := hN.oneBound_7 (i := 4) (by norm_num)
       linarith
-  choose subMembership hDep subMembership_52 subMembership_53 using hl
-  exact ⟨⟨x, subMembership, hxf, hxr, fun s t b => ⟨hDep s t b, subMembership_52 s t b⟩, subMembership_53⟩⟩
+  choose argumentInProof_508 hDep subMembership_52 subMembership_53 using hl
+  exact ⟨⟨x, argumentInProof_508, hxf, hxr, fun s t b => ⟨hDep s t b, subMembership_52 s t b⟩, subMembership_53⟩⟩
 
 end Arithmetic.AllDegreesForm.GaussianGeometryMethod.BoundedDegreeImpl
 

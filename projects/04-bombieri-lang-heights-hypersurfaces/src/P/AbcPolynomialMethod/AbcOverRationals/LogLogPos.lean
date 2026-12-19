@@ -27,13 +27,13 @@ private lemma abcStatementLeLog_9 (n c : ℕ) (hc : 4 ≤ c)
   have hM2 : (2 : ℝ) ≤ (2 : ℝ) ^ 2 ^ n := by
     calc (2 : ℝ) = 2 ^ 1 := by norm_num
       _ ≤ 2 ^ 2 ^ n := pow_le_pow_right₀ (by norm_num) (Nat.one_le_two_pow)
-  have differentiableOnEqExp : Real.log c = Real.log 2 * Real.logb 2 c := by
+  have argumentInProof_397 : Real.log c = Real.log 2 * Real.logb 2 c := by
     rw [← Real.log_div_log]
     field_simp
   have hl2Impl : (1 / 2 : ℝ) < Real.log 2 := by
     have := Real.log_two_gt_d9
     linarith
-  rw [hM, differentiableOnEqExp]
+  rw [hM, argumentInProof_397]
   push_cast
   rw [hsq] at h3
   nlinarith [mul_le_mul_of_nonneg_left h3 (le_of_lt (lt_trans (by norm_num) hl2Impl))]

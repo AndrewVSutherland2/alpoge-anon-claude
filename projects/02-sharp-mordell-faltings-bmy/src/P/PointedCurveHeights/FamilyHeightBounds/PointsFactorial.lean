@@ -41,7 +41,7 @@ theorem detLogIff (Γ : NodalFamilyLemmas.PowersChainRestrictData) (σ : P.Split
   · obtain ⟨i, k⟩ := (Set.ext_iff.1 σ.divisor w).1 m
     exact ⟨i.succ, k⟩
 
-theorem finrankEqLogHeight (Γ : NodalFamilyLemmas.PowersChainRestrictData) (idealSpan : NodalFamilyLemmas.SmoothCurveSpecCondition) (σ : P.Split E n) {S} (good : P.PrimeIsDedekindDomainCondition S) {c : P.C.X}
+theorem finrankEqLogHeight (Γ : NodalFamilyLemmas.PowersChainRestrictData) (idealSpan : NodalFamilyLemmas.SmoothCurveSpecCondition) (σ : P.Split E n) {S} (good : P.IsGoodOutside S) {c : P.C.X}
     (m : c ∈ insert P.x.valuationLtOne_4 (P.Δ : Set P.C.X)) (ev : P.C.X.presheaf.stalk c →+* E) [IsLocalHom ev]
     (const : ∀ a s, algebraMap _ P.C.field s = algebraMap F _ a → ev s = algebraMap F E a)
     {G : MvPolynomial (Fin 2) F} {s : Fin 2 → P.C.X.presheaf.stalk c}
@@ -82,8 +82,8 @@ theorem pointsFactorial (Γ : NodalFamilyLemmas.PowersChainRestrictData) (St : N
   obtain ⟨z, G, pl, vanishingIdealEqIdeal, ht⟩ := ackGt_2 F P.C S hd gen fun l o =>
     let ⟨Y, _, t, i, _, a, b, c, _⟩ := good l o
     ⟨Y, t, i, a, b, c⟩
-  have rangeIdentity_3 := (Γ.words' F P.C).1
-  obtain ⟨z, G, pl, vanishingIdealEqIdeal, tr, e⟩ := swap pl vanishingIdealEqIdeal ((St.restrictInProof_27 Γ _ _ N z G).1 pl ⟨rangeIdentity_3.1.imp fun _ h => h.1⟩)
+  have argumentInProof_500 := (Γ.words' F P.C).1
+  obtain ⟨z, G, pl, vanishingIdealEqIdeal, tr, e⟩ := swap pl vanishingIdealEqIdeal ((St.restrictInProof_27 Γ _ _ N z G).1 pl ⟨argumentInProof_500.1.imp fun _ h => h.1⟩)
   rw [← e] at ht
   have s0 : 0 ≤ ∑ v ∈ S, Real.log (Ideal.absNorm v.asIdeal) := Finset.sum_nonneg fun _ _ => Real.log_natCast_nonneg _
   have d0 (K : Type) [Field K] [NumberField K] : 0 ≤ Real.log |(discr K : ℝ)| := by
@@ -105,7 +105,7 @@ theorem pointsFactorial (Γ : NodalFamilyLemmas.PowersChainRestrictData) (St : N
   · rw [algebraMapEqFinrank Γ.restrictInProof_7]
     exact mul_le_mul_of_nonneg_left (by linarith) (Nat.cast_nonneg _)
   have mem (f) : f ∈ (w y).1 ↔ f ∈ localRing y.valuationLtOne_4 := SetLike.ext_iff.1 (hw y) f
-  obtain ⟨ρ, _, rc, val⟩ := valueImpl (w y)
+  obtain ⟨ρ, _, rc, val⟩ := exists_residue_ringHom (w y)
   refine ⟨(w y).1, mem, or_iff_not_imp_left.2 fun a => ⟨ρ ⟨_, not_not.1 a⟩, val ⟨_, _⟩, ?_⟩⟩
   by_cases b : i (z 1) ∈ (w y).1
   swap
@@ -138,7 +138,7 @@ theorem pointsFactorial (Γ : NodalFamilyLemmas.PowersChainRestrictData) (St : N
   obtain ⟨⟨D, p, ch⟩, k⟩ := Γ.arithmeticSmoothCurve F (AlgebraicClosure ℚ) P.C
   obtain ⟨i', hTopField, top', -⟩ := Γ.fieldInProof_2 F _ P.C D p ch
   obtain ⟨hTopInProof_56, hTopInProof_54⟩ := algebraMapTranscendental hTopField top' pl tr
-  have := Γ.dimensionInProof_24 F _ rangeIdentity_3.1 rangeIdentity_3 (AlgebraicClosure ℚ)
+  have := Γ.dimensionInProof_24 F _ argumentInProof_500.1 argumentInProof_500 (AlgebraicClosure ℚ)
   rw [hM] at deg
   have key := points L τ (G.map (algebraMap F L)) D _ α ((finrank_mul_finrank ℚ F L).ge.trans (Nat.mul_le_mul hd deg))
     (by rw [(k D p ch).1, gen]; exact hg) (by rw [map_map]; exact hTopInProof_56)

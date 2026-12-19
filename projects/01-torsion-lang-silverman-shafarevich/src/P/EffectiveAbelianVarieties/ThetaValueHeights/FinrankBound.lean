@@ -87,7 +87,7 @@ private theorem SubgroupRingAutMatrixActionData.aevalAevalEqEvalEval {Γ : Subgr
     · exact (Finset.dvd_prod_of_mem _ (Finset.mem_univ i)).mul_left _
   have m₀ : k * n ≠ 0 := mul_ne_zero X.ne_zero n₀
   have m₁ : 2 * (k * n) ≠ 0 := mul_ne_zero two_ne_zero m₀
-  obtain ⟨a', h⟩ := relativeInequalityAtGtInl (X := X) σ m₁ a
+  obtain ⟨a', h⟩ := exists_matrixAlgCondition (X := X) σ m₁ a
   have h₁ := MatrixAlgCondition.actionInProof m₁ (one_dvd _) h
   rw [MatrixAlgCondition, Nat.cast_one, inv_one, one_smul, one_smul, ha] at h₁
   obtain ⟨l, hl, rfl⟩ : ∃ l ∈ X.lattice, a' = a + l := ⟨_, QuotientAddGroup.eq.1 h₁, (add_neg_cancel_left _ _).symm⟩

@@ -236,7 +236,7 @@ private theorem labToNNReal {x : PrimePowerFiltrationRule W n} (hx : x = (lowDig
   simp only [pairVariables, Prod.mk.injEq, Function.comp] at e ⊢
   exact ⟨by rw [e.1], by rw [e.2]⟩
 
-private theorem toNNRealLePow {ρ : ℝ≥0} (hρ : 1 ≤ ρ) (isOpenMemTarget : ∀ L, IsUniformLocal L →
+private theorem toNNRealLePow {ρ : ℝ≥0} (hρ : 1 ≤ ρ) (argumentInProof_479 : ∀ L, IsUniformLocal L →
       dist (shiftProj W l.toNNReal (fun E => ρ • q E) L) (l.toNNReal • G' L) ^ 2 ≤ l ^ 2 / ρ) :
     IsCenteredEquivariant (shiftProj W l.toNNReal (PrimePowerFiltrationRule.mul ρ (q.up n))) ∧ ∀ E, IsUniformLocal E →
       dist (shiftProj W l.toNNReal (PrimePowerFiltrationRule.mul ρ (q.up n)) E) (l.toNNReal • G'.up n E) ^ 2 ≤ l ^ 2 / ρ := by
@@ -249,7 +249,7 @@ private theorem toNNRealLePow {ρ : ℝ≥0} (hρ : 1 ≤ ρ) (isOpenMemTarget :
   · rw [e E hE]
     exact M.isCenteredEquivariant.isCentered _ (polynomialIdentity_4 hj hE)
   · rw [e E hE]
-    exact isOpenMemTarget _ (polynomialIdentity_4 hj hE)
+    exact argumentInProof_479 _ (polynomialIdentity_4 hj hE)
 
 private theorem labDist (C : Finset (OnePoint (ZMod p))) (s) (hE : IsUniformLocal (pairVariables E₁ E₂)) (hC : 3 ≤ C.card) :
     let Φ := lab (q.up n) (PrimePowerFiltrationRule.mul (hiEndNNReal η l) (G.up n)) E₁ E₂

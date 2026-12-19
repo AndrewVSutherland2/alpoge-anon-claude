@@ -27,7 +27,7 @@ theorem addIdentity_1174 {σ : Type} [DecidableEq σ] (Z : σ → submoduleInPro
     simp [submoduleInProof_42]
   · simp [submoduleInProof_42, hx, Function.update_of_ne hx]
 
-theorem submoduleEqZ_6 {σ : Type} (g : subgroupEquiv) (Z : σ → submoduleInProof_16) : submoduleInProof_21 g⁻¹ (submoduleInProof_21 g Z) = Z := by
+theorem submoduleEqZ_6 {σ : Type} (g : mixedRenamingGroup) (Z : σ → submoduleInProof_16) : submoduleInProof_21 g⁻¹ (submoduleInProof_21 g Z) = Z := by
   funext α
   exact ArithmeticProofFramework.ResidueGeometry.ILeSqrtOfSqLeTheory.eIdentity g (Z α)
 
@@ -81,7 +81,7 @@ theorem varArithmeticDep_8 : DepConditionLiouvilleCondition_6 := by
   have mk := arithmeticCondition K hN
   have rk := liouvilleInProof_2 K hN (matrixInProof_2 dep)
   have pderivGt := liouvilleInProof K dep τ hN shape
-  have existsCastSubmatrix := liouvilleInProof_4 K dep τ hN shape
+  have argumentInProof_466 := liouvilleInProof_4 K dep τ hN shape
   obtain ⟨-, -, locSubmodule, -, unfoldLeTrans, -⟩ := varArithmetic.var
   obtain ⟨e1, e2, -⟩ := varArithmetic.steps
   have powBoundInProof_10 := varArithmetic.exact.powBoundInProof_10
@@ -97,7 +97,7 @@ theorem varArithmeticDep_8 : DepConditionLiouvilleCondition_6 := by
     rw [e₁, e₀]
     exact pderivGt.lamBound_6 b₀ 0
   have hsum : ∑ x, (G.wt (n := n) dep s 0 x : ℝ) ≤ (K.Q : ℝ) ^ 28 := by
-    have h₁ := (existsCastSubmatrix.depInProof_13 1 s 0 hwk).2
+    have h₁ := (argumentInProof_466.depInProof_13 1 s 0 hwk).2
     have h₂ := hN.powLeF (i := 1) (j := 28) (by norm_num)
     have h₃ := hN.starPos
     rw [pow_one] at h₂
@@ -145,7 +145,7 @@ theorem varArithmeticDep_8 : DepConditionLiouvilleCondition_6 := by
   have hkInProof : 0 < K.k := by omega
   have hValueEqZero_15 : (0 : ℝ) < K.k := by exact_mod_cast hkInProof
   obtain ⟨hC₁, hC₂, hCPos, -⟩ := hN.mulBoundInProof_13
-  have hConstantCoeffEqZero : 0 ≤ g * K.sig := mul_nonneg hg0 hN.sigPosInProof.le
+  have argumentInProof_407 : 0 ≤ g * K.sig := mul_nonneg hg0 hN.sigPosInProof.le
   have hOneBoundIdentity_6 : 1 ≤ K.erImpl 4 := hN.oneBound_7 (by norm_num)
   have hMulEqBy_21 : (K.k : ℝ) * (2 * K.erImpl 60) ≤ K.k * K.erImpl 52 := by
     have h₁ := hN.mulBoundInProof_6 (i := 59) (j := 60) (by norm_num)
@@ -189,7 +189,7 @@ theorem varArithmeticDep_8 : DepConditionLiouvilleCondition_6 := by
   have hw₁ := V.subInProof s 0 b
   have hw₂ := V.subInProof s 0 (b - g)
   have hG₁ : g * K.sig ≤ (⌈g * K.sig⌉₊ : ℝ) := Nat.le_ceil _
-  have hG₂ : (⌈g * K.sig⌉₊ : ℝ) < g * K.sig + 1 := Nat.ceil_lt_add_one hConstantCoeffEqZero
+  have hG₂ : (⌈g * K.sig⌉₊ : ℝ) < g * K.sig + 1 := Nat.ceil_lt_add_one argumentInProof_407
   have hSigIdentity : (((c - (⌈g * K.sig⌉₊ : ℤ) * (K.k : ℤ) : ℤ)) : ℝ) = (c : ℝ) - (⌈g * K.sig⌉₊ : ℝ) * (K.k : ℝ) := by
     push_cast
     ring
@@ -267,7 +267,7 @@ theorem varArithmeticDep_8 : DepConditionLiouvilleCondition_6 := by
       rw [e]
       linarith
     exact le_of_mul_le_mul_left key (mul_pos hValueEqZero_15 (hN.valuePos_4 4))
-  have hmono := (powBoundInProof_10 A d a.q _ _ ts₁.1 ts₂.1).1 u (g * K.sig) _ hConstantCoeffEqZero hG₁
+  have hmono := (powBoundInProof_10 A d a.q _ _ ts₁.1 ts₂.1).1 u (g * K.sig) _ argumentInProof_407 hG₁
   have hsigImpl : K.sig ≤ K.lam := by linarith [hN.lamLeSig.2, hN.lamStrictBound]
   have hMvPolynomialIdentity_23 : g * K.sig ≤ K.Q * K.lam := mul_le_mul hgQImpl hsigImpl hN.sigPosInProof.le hN.starPos.le
   have hw : (1 : ℝ) / (K.Q : ℝ) ^ 32 ≤ 1 / (K.Q : ℝ) ^ 4 / 100 := by
@@ -276,7 +276,7 @@ theorem varArithmeticDep_8 : DepConditionLiouvilleCondition_6 := by
   have hw' : (1 : ℝ) / (K.Q : ℝ) ^ 60 ≤ 1 / (K.Q : ℝ) ^ 4 / 100 := by
     have := hN.powBoundInProof_20 (x := 1) zero_le_one (i := 4) (j := 60) (by norm_num)
     linarith
-  have hAlgebraMapNeZero := hN.lamStrictBound.ne'
+  have argumentInProof_405 := hN.lamStrictBound.ne'
   have hq4 := (hN.powStrictBound_2 4).ne'
   have hq3 := (hN.powStrictBound_2 3).ne'
   have hr₁ : 2 * (2 * K.erImpl 4) / K.lam = 4 * (1 / (K.Q : ℝ) ^ 4) := by
@@ -306,7 +306,7 @@ theorem varArithmeticDep_8 : DepConditionLiouvilleCondition_6 := by
   have shrinkInProof : Real.log u * (g * K.sig) * (RealValuedLattice.rel (V.val ⟨z, s, 0, b⟩) ((h 0).step c) + RealValuedLattice.rel ((h s₀).step ((c : ℝ) - ⌈g * K.sig⌉₊ * K.k)) (V.val ⟨0, s, 0, b - g⟩)) ≤
       90 * K.erImpl 3 * K.J := by
     have h₁ : Real.log u * (g * K.sig) ≤ 3 * K.J * (K.Q * K.lam) :=
-      mul_le_mul logNumberField_4 hMvPolynomialIdentity_23 hConstantCoeffEqZero (by linarith [hN.valuePos_3])
+      mul_le_mul logNumberField_4 hMvPolynomialIdentity_23 argumentInProof_407 (by linarith [hN.valuePos_3])
     have h₂ := mul_le_mul h₁ hrel hrel0
       (by have := hN.valuePos_3; have := hN.starPos; have := hN.lamStrictBound; positivity)
     have e : 3 * K.J * (K.Q * K.lam) * (30 * (1 / (K.Q : ℝ) ^ 4)) = 90 * K.erImpl 3 * K.J := by
@@ -321,14 +321,14 @@ theorem varArithmeticDep_8 : DepConditionLiouvilleCondition_6 := by
     linarith
   calc BoundCondition.logRel A u (g * K.sig) (V.val ⟨z, s, 0, b⟩) (V.val ⟨0, s, 0, b - g⟩)
       ≤ BoundCondition.logRel A u (g * K.sig) (V.val ⟨z, s, 0, b⟩) ((h 0).step c) + BoundCondition.logRel A u (g * K.sig) ((h 0).step c) (V.val ⟨0, s, 0, b - g⟩) :=
-        e2 A u (g * K.sig) _ _ _ hConstantCoeffEqZero
+        e2 A u (g * K.sig) _ _ _ argumentInProof_407
     _ ≤ BoundCondition.logRel A u (g * K.sig) (V.val ⟨z, s, 0, b⟩) ((h 0).step c) +
         (BoundCondition.logRel A u (g * K.sig) ((h 0).step c) ((h s₀).step ((c : ℝ) - ⌈g * K.sig⌉₊ * K.k)) + BoundCondition.logRel A u (g * K.sig) ((h s₀).step ((c : ℝ) - ⌈g * K.sig⌉₊ * K.k)) (V.val ⟨0, s, 0, b - g⟩)) :=
-        add_le_add le_rfl (e2 A u (g * K.sig) _ _ _ hConstantCoeffEqZero)
+        add_le_add le_rfl (e2 A u (g * K.sig) _ _ _ argumentInProof_407)
     _ ≤ Real.log u * (g * K.sig) * RealValuedLattice.rel (V.val ⟨z, s, 0, b⟩) ((h 0).step c) +
         (5 * K.erImpl 5 * K.J + Real.log u * (g * K.sig) * RealValuedLattice.rel ((h s₀).step ((c : ℝ) - ⌈g * K.sig⌉₊ * K.k)) (V.val ⟨0, s, 0, b - g⟩)) :=
-        add_le_add (e1 A u (g * K.sig) _ _ hConstantCoeffEqZero).2
-          (add_le_add (hmono.trans hmid) (e1 A u (g * K.sig) _ _ hConstantCoeffEqZero).2)
+        add_le_add (e1 A u (g * K.sig) _ _ argumentInProof_407).2
+          (add_le_add (hmono.trans hmid) (e1 A u (g * K.sig) _ _ argumentInProof_407).2)
     _ = Real.log u * (g * K.sig) * (RealValuedLattice.rel (V.val ⟨z, s, 0, b⟩) ((h 0).step c) + RealValuedLattice.rel ((h s₀).step ((c : ℝ) - ⌈g * K.sig⌉₊ * K.k)) (V.val ⟨0, s, 0, b - g⟩)) +
         5 * K.erImpl 5 * K.J := by ring
     _ ≤ 90 * K.erImpl 3 * K.J + 5 * K.erImpl 5 * K.J := by linarith

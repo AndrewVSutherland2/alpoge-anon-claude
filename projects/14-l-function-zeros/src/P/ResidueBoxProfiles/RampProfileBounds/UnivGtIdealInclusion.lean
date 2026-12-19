@@ -13,9 +13,9 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.HPosMeasureTheoryTheory
+namespace ArtinLSeries.ProductFamilyEstimates.HPosMeasureTheoryTheory
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.CutOutInWeightImpl
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.ProductFamilyEstimates
 
 private theorem idealInclusionEqU (p : ℕ) [NeZero p] (u : OnePoint (ZMod p)) : ∃ s : SpecAlgebraicClosureCarrier, s.idealInclusion p = u := by
   induction u using OnePoint.rec with
@@ -84,4 +84,4 @@ theorem univGtIdealInclusion {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Φ : T
   funext φ
   exact (coneRevEq (w.sys P h7) (mulLeAdd φ) (t * c) (TableGenTheory.addGt_30 P n hE φ) _).symm
 
-end ArtinLSeries.CutOutInWeightImpl.HPosMeasureTheoryTheory
+end ArtinLSeries.ProductFamilyEstimates.HPosMeasureTheoryTheory

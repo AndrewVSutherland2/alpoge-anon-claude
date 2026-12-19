@@ -1,5 +1,5 @@
 module
-public import P.EffectiveVojtaInequality.UltrafilterFrames.TowerConstants
+public import P.EffectiveVojtaInequality.UltrafilterFrames.TranscendenceBasisDerivations
 public import P.EffectiveVojtaInequality.UltrafilterFrames.MvPolynomialAeval
 
 @[expose] public section
@@ -295,13 +295,13 @@ theorem logBound_196 {Φ : Type} [Fintype Φ] (R : ℕ) (f : Φ → ℚ) : ∃ (
     mul_ne_zero (by simpa using Rat.num_ne_zero.2 (hf φ)) (f φ).den_nz
   have inlInr : N ≠ 0 := hN ▸ Finset.prod_ne_zero_iff.2 fun φ _ => hNeInProof φ
   have hdvd : ∀ φ, (f φ).num.natAbs * (f φ).den ∣ N := fun φ => hN ▸ Finset.dvd_prod_of_mem _ (Finset.mem_univ φ)
-  have differentiableOnEqExp : Real.log N ≤ 2 * ∑ φ, ht (f φ) := by
+  have argumentInProof_397 : Real.log N ≤ 2 * ∑ φ, ht (f φ) := by
     rw [hN, Nat.cast_prod, Real.log_prod fun φ _ => Nat.cast_ne_zero.2 (hNeInProof φ), Finset.mul_sum]
     exact Finset.sum_le_sum fun φ _ => logLeAbcStatement _
   refine ⟨(Real.log_le_log (Nat.cast_pos.2 hu)
-    (Nat.cast_le.2 (Nat.le_of_dvd (Nat.pos_of_ne_zero inlInr) (Nat.prod_primeFactors_dvd N)))).trans differentiableOnEqExp, ?_,
+    (Nat.cast_le.2 (Nat.le_of_dvd (Nat.pos_of_ne_zero inlInr) (Nat.prod_primeFactors_dvd N)))).trans argumentInProof_397, ?_,
     fun q hq => ?_⟩
-  · refine le_trans (le_of_eq (congrArg ((R : ℝ) * ·) ?_)) ((infinitePlaceLeC N R).trans differentiableOnEqExp)
+  · refine le_trans (le_of_eq (congrArg ((R : ℝ) * ·) ?_)) ((infinitePlaceLeC N R).trans argumentInProof_397)
     exact Finset.sum_subtype_of_mem (fun p : ℕ => Real.log p) fun p hp =>
       Nat.prime_of_mem_primeFactors (Finset.mem_filter.1 hp).1
   haveI : Fact (q : ℕ).Prime := ⟨q.2⟩

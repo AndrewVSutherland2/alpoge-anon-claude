@@ -12,9 +12,9 @@ noncomputable section
 
 open scoped NNReal NumberField
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.PowAbsReprSumSelfTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.PowAbsReprSumSelfTheory
 
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -60,12 +60,12 @@ theorem reprLeAlgebraMap_2 (w : PairMemDomUpperData L) {q : ℕ} [NeZero q] (u :
 theorem neZeroLeDivisorsImage : ∃ c₃ : ℕ, ∀ c : ℕ, c₃ ≤ c → ∀ (w : PairMemDomUpperData L) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition), w.RpowNonnegCondition c sc g →
     ∀ (σ₀ σ₁ : Type) [Fintype σ₀] [DecidableEq σ₀] [Fintype σ₁] [DecidableEq σ₁]
       (carrierInProof_13 carrierInProof_14 : Type) [Fintype carrierInProof_13] [DecidableEq carrierInProof_13] [Fintype carrierInProof_14] [DecidableEq carrierInProof_14]
-      (N : ℕ) [NeZero N] (AlgebraicNumbersImpl : σ₀ ⊕ σ₁ → ℕ) [∀ γ, NeZero (AlgebraicNumbersImpl γ)] (divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c σ₀ σ₁ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl)
+      (N : ℕ) [NeZero N] (argumentInProof_130 : σ₀ ⊕ σ₁ → ℕ) [∀ γ, NeZero (argumentInProof_130 γ)] (divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c σ₀ σ₁ carrierInProof_13 carrierInProof_14 N argumentInProof_130)
       (u : 𝓞 L), NumberField.house (u : L) ≤ sc.T ^ 62 →
       eventProbability (fun o => w.submoduleInProof_5 1 (w.submoduleSubfieldZMod 1 divisorsImage.X (fun o => u * w.submoduleInProof_5 1 (divisorsImage.U (.inr divisorsImage.j)) o)) o ≠
         w.submoduleInProof_5 1 divisorsImage.X o + u * w.submoduleInProof_5 1 (divisorsImage.U (.inr divisorsImage.j)) o) ≤ (sc.T ^ 901)⁻¹ := by
   refine ⟨1000, ?_⟩
-  intro c hc w sc g hR σ₀ σ₁ _ _ _ _ carrierInProof_13 carrierInProof_14 _ _ _ _ N _ AlgebraicNumbersImpl _ divisorsImage u hu
+  intro c hc w sc g hR σ₀ σ₁ _ _ _ _ carrierInProof_13 carrierInProof_14 _ _ _ _ N _ argumentInProof_130 _ divisorsImage u hu
   have hT := sc.tEqLeSelfPowLe
   have hT0Impl : 0 < sc.T := by linarith
   have coefficientNormInProof : 1 ≤ sc.T := by linarith
@@ -84,7 +84,7 @@ theorem neZeroLeDivisorsImage : ∃ c₃ : ℕ, ∀ c : ℕ, c₃ ≤ c → ∀ 
         _ ≤ |w.algebraMapInProof| ^ 10 := pow_le_pow_right₀ h (by norm_num)
         _ = w.algebraMapInProof ^ 10 := by rw [pow_abs, abs_of_nonneg (by positivity)]
         _ ≤ sc.T := hAlgebraMapLeT
-  set q : ℕ := AlgebraicNumbersImpl (.inr divisorsImage.j) with hq
+  set q : ℕ := argumentInProof_130 (.inr divisorsImage.j) with hq
   set r : ℝ := w.algebraMapInProof ^ 2 * Fintype.card w.D * sc.T ^ 62 * q with hr
   have hr0 : 0 ≤ r := by positivity
   have hB : ∀ o, univSup_2 (w.linearIndependentMemSubmodule 1) (u * w.submoduleInProof_5 1 (divisorsImage.U (.inr divisorsImage.j)) o) ≤ ⌈r⌉₊ := by
@@ -128,4 +128,4 @@ theorem neZeroLeDivisorsImage : ∃ c₃ : ℕ, ∀ c : ℕ, c₃ ≤ c → ∀ 
     _ = q * sc.T ^ c := by ring
     _ ≤ N := hN
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.PowAbsReprSumSelfTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.PowAbsReprSumSelfTheory

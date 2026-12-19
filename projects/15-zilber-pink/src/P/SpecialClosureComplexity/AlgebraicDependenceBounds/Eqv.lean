@@ -114,20 +114,20 @@ omit fn b E E' hLNonneg d d' in
 theorem totalDegreeEqAeval (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (dq : SiegelModularVarieties.GaloisOrbitLemmas.SubfieldCountableCondition_3) (c2 : F.C2Impl) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) : MvPolynomialSubgroupCondition_22 := fun colIdentity _ _ fn _ S D D' r r' M M' w w' z z' Δ N inlInr_2 E E' Z Z' => by
   replace E := eqvInProof_5 colIdentity addBound_2 E Z
   replace E' := eqvInProof_5 colIdentity addBound_2 E' Z'
-  have mvPolynomialInProof : ∀ D : Dt, 0 < (isKillingDistinct D.L ℤ).det.natAbs := fun D =>
+  have mvPolynomialInProof : ∀ D : Dt, 0 < (killingMatrix D.L ℤ).det.natAbs := fun D =>
     Int.natAbs_pos.2 (Int.cast_ne_zero.1 ((Int.cast_det _).trans_ne (detNeZero (R := ℚ) D.mem)))
   have hLNonneg := mul_pos (mul_pos (mul_pos (mul_pos (pow_pos inlInr_2 2) (mvPolynomialInProof D)) (mvPolynomialInProof D')) E.pos.1) E'.pos.1
-  obtain ⟨L, hL⟩ : ∃ L, L = N ^ 2 * (isKillingDistinct D.L ℤ).det.natAbs * (isKillingDistinct D'.L ℤ).det.natAbs * M * M' := ⟨_, rfl⟩
-  have d1 : N ^ 2 * (isKillingDistinct D'.L ℤ).det.natAbs * M ∣ L := ⟨(isKillingDistinct D.L ℤ).det.natAbs * M', by rw [hL]; ring⟩
-  have d2 : N ^ 2 * (isKillingDistinct D'.L ℤ).det.natAbs * M' ∣ L := ⟨(isKillingDistinct D.L ℤ).det.natAbs * M, by rw [hL]; ring⟩
+  obtain ⟨L, hL⟩ : ∃ L, L = N ^ 2 * (killingMatrix D.L ℤ).det.natAbs * (killingMatrix D'.L ℤ).det.natAbs * M * M' := ⟨_, rfl⟩
+  have d1 : N ^ 2 * (killingMatrix D'.L ℤ).det.natAbs * M ∣ L := ⟨(killingMatrix D.L ℤ).det.natAbs * M', by rw [hL]; ring⟩
+  have d2 : N ^ 2 * (killingMatrix D'.L ℤ).det.natAbs * M' ∣ L := ⟨(killingMatrix D.L ℤ).det.natAbs * M, by rw [hL]; ring⟩
   have d3 := (dvd_mul_left _ _).trans d1
   have mulLePow := (dvd_mul_left _ _).trans d2
   have valuationIdentity_8 := E.pos.2.trans d3
   rw [← hL] at hLNonneg ⊢
   have : NeZero L := ⟨hLNonneg.ne'⟩
   have := (finrankLeNcard D.n (L := L)).1
-  refine ⟨_, Nat.card_pos, (finrankLeNcard D.n).2, fun α I totalDegreeIffEval => ?_⟩
-  obtain ⟨α', b⟩ := existsDetNatAbs_3 I totalDegreeIffEval
+  refine ⟨_, Nat.card_pos, (finrankLeNcard D.n).2, fun α I argumentInProof_518 => ?_⟩
+  obtain ⟨α', b⟩ := existsDetNatAbs_3 I argumentInProof_518
   have cjImpl : ∀ σ : ℂ ≃+* ℂ, (∀ a ∈ AlgebraicNumbersImpl, σ a = a) → ∀ y ∈ D'.X, ∃ y' ∈ D'.X, ∃ t : ℂ, t ≠ 0 ∧ ∀ i j,
       z (aevalIff_2 α y') i * z' y' j = t * σ (z (aevalIff_2 α y) i * z' y j) := fun σ s y hy => by
     obtain ⟨y', u, m, g⟩ := ((S.C D').ex L σ hLNonneg valuationIdentity_8 (baseMvPolynomialEq s hLNonneg valuationIdentity_8)).1 y hy

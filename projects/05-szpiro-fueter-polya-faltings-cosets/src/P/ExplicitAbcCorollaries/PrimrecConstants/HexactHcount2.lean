@@ -25,10 +25,10 @@ private lemma primeFactorsLeSqrt (hBornologyLeLog : SqrtFibCondition) (n : ℕ) 
   have hφ := sqrtStrictBound_4
   set φ := (1 + Real.sqrt 5) / 2
   have hstepImpl : ∀ l ∈ n.primeFactors, (Nat.fib (n / l) : ℝ) ≤ φ ^ (n / l) := fun l hl => by
-    have hAlgebraMapNeZero : 0 < l := Nat.pos_of_mem_primeFactors hl
+    have argumentInProof_405 : 0 < l := Nat.pos_of_mem_primeFactors hl
     have hle : l ≤ n := Nat.le_of_dvd (Nat.pos_of_ne_zero (by rintro rfl; simp at hl))
       (Nat.dvd_of_mem_primeFactors hl)
-    exact (hBornologyLeLog (n / l) (Nat.div_pos hle hAlgebraMapNeZero)).2
+    exact (hBornologyLeLog (n / l) (Nat.div_pos hle argumentInProof_405)).2
   calc ((∏ l ∈ n.primeFactors, Nat.fib (n / l) : ℕ) : ℝ)
       = ∏ l ∈ n.primeFactors, (Nat.fib (n / l) : ℝ) := by push_cast; rfl
     _ ≤ ∏ l ∈ n.primeFactors, φ ^ (n / l) :=

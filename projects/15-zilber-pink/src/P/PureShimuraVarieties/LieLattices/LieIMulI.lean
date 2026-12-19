@@ -84,7 +84,7 @@ lemma comapIdentityEqOfRealHom_2 (y : MatrixMvPolynomialCondition n ℝ) : ad L 
   ext p q; simp [ad, comapIdentity, Matrix.sum_apply]
 lemma comapIdentityIdentity_10 (y x : MatrixMvPolynomialCondition n ℝ) : ad L ℂ (comapIdentity y) *ᵥ comapIdentity x = comapIdentity (ad L ℝ y *ᵥ x) := by
   rw [comapIdentityEqOfRealHom_2]; exact funext fun i => (RingHom.map_mulVec ofRealHom _ x i).symm
-lemma expIdentity {y : MatrixMvPolynomialCondition n ℝ} (h : y ∈ pts L) (x : MatrixMvPolynomialCondition n ℂ) :
+lemma expIdentity {y : MatrixMvPolynomialCondition n ℝ} (h : y ∈ periodPoints L) (x : MatrixMvPolynomialCondition n ℂ) :
     ad L ℂ (comapIdentity y) *ᵥ ad L ℂ (comapIdentity y) *ᵥ ad L ℂ (comapIdentity y) *ᵥ x = -(ad L ℂ (comapIdentity y) *ᵥ x) := by
   rw [mulVec_mulVec, mulVec_mulVec, ← pow_three', comapIdentityEqOfRealHom_2, ← map_pow, h.1, map_neg, neg_mulVec]
 lemma shift {a ξ : MatrixMvPolynomialCondition n ℂ} {s : ℂ} (h : ad L ℂ a *ᵥ ξ = s • ξ) (x : MatrixMvPolynomialCondition n ℂ) :
@@ -110,10 +110,10 @@ lemma lieIdentity_3 {J : MatrixMvPolynomialCondition n ℝ} {ξ : MatrixMvPolyno
   rw [comapIdentityEqA, comapIdentityEqA] at a
   rw [sublatticeSubEqB, sublatticeSubEqB] at b
   exact ⟨idealIffPow.2 (by rw [a, b]), by rw [Lie.xiImpl, Lie.colIdentity, a, ← xEqComapIdentity]⟩
-lemma powIdentity_189 {J b : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ pts L) (h : b ∈ Lie.pp L J) :
+lemma powIdentity_189 {J b : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ periodPoints L) (h : b ∈ Lie.pp L J) :
     (1 + (2 : ℝ) • ad L ℝ J ^ 2) * ad L ℝ b = -(ad L ℝ b * (1 + (2 : ℝ) • ad L ℝ J ^ 2)) :=
   normLeSingle hJImpl.1 (by rw [← mulIdentity_3, ← mulIdentity_3, idealIffPow.1 h, matrixIdentity_13, map_neg, ← matrixIdentity_13])
-lemma sym {J b : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ pts L) (h : b ∈ Lie.pp L J) : (ad L ℝ b)ᵀ * Lie.matrixInProof_17 L J = Lie.matrixInProof_17 L J * ad L ℝ b := by
+lemma sym {J b : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ periodPoints L) (h : b ∈ Lie.pp L J) : (ad L ℝ b)ᵀ * Lie.matrixInProof_17 L J = Lie.matrixInProof_17 L J * ad L ℝ b := by
   rw [Lie.matrixInProof_17, mul_neg, neg_mul, mul_assoc, powIdentity_189 hJImpl h, ← mul_assoc, eq_neg_of_add_eq_zero_left (addEqZero b), neg_mul, mul_neg,
     mul_assoc]
 lemma mvPolynomialIdentity {J b : MatrixMvPolynomialCondition n ℝ} (h : b ∈ Lie.tailGt L J) : (1 - ad L ℝ b).det ≠ 0 := by
@@ -123,20 +123,20 @@ lemma mvPolynomialIdentity {J b : MatrixMvPolynomialCondition n ℝ} (h : b ∈ 
 end
 
 variable {D : Dt}
-lemma yMemPts_2 {y : MatrixMvPolynomialCondition D.n ℝ} (h : y ∈ D.X) : y ∈ pts D.L := connectedComponentIn_subset _ _ h
+lemma yMemPts_2 {y : MatrixMvPolynomialCondition D.n ℝ} (h : y ∈ D.X) : y ∈ periodPoints D.L := connectedComponentIn_subset _ _ h
 lemma memConnectedComponentInMemMem : D.y₀ ∈ D.X := mem_connectedComponentIn D.mem
-lemma canonicalHeightsMulNonneg {M : ℕ} {γ : memPts D.n} (h : γ ∈ D.subMembership M) : ArithmeticActionCondition_2 D.L D.y₀ γ :=
+lemma canonicalHeightsMulNonneg {M : ℕ} {γ : memPts D.n} (h : γ ∈ D.subMembership M) : IsAut D.L D.y₀ γ :=
   (Subgroup.closure_le (SymplecticEmbeddingZilberPink.matrixInProof_7.submoduleMembership_2 D.L D.y₀)).2 (fun _ h => h.1) h
-lemma arithmeticActionMembership {γ : memPts D.n} (h : ArithmeticActionCondition_2 D.L D.y₀ γ) {y : MatrixMvPolynomialCondition D.n ℝ} (hy : y ∈ D.X) : arithmeticAction γ y ∈ D.X := h.2.le ⟨y, hy, rfl⟩
+lemma arithmeticActionMembership {γ : memPts D.n} (h : IsAut D.L D.y₀ γ) {y : MatrixMvPolynomialCondition D.n ℝ} (hy : y ∈ D.X) : arithmeticAction γ y ∈ D.X := h.2.le ⟨y, hy, rfl⟩
 lemma ofRealIdentity_9 (y : MatrixMvPolynomialCondition D.n ℝ) (x : MatrixMvPolynomialCondition D.n ℂ) : D.pm y *ᵥ x = (2 : ℂ)⁻¹ • (I • D.ofRealIdentity_2 y *ᵥ x - D.ofRealIdentity_2 y *ᵥ D.ofRealIdentity_2 y *ᵥ x) := by
   rw [Dt.pm, smul_mulVec, sub_mulVec, smul_mulVec, pow_two, mulVec_mulVec]
 lemma addIdentity_116 (y : MatrixMvPolynomialCondition D.n ℝ) (x : MatrixMvPolynomialCondition D.n ℂ) : D.natDegreeNeEval_2 y *ᵥ x = -((2 : ℂ)⁻¹ • (I • D.ofRealIdentity_2 y *ᵥ x + D.ofRealIdentity_2 y *ᵥ D.ofRealIdentity_2 y *ᵥ x)) := by
   rw [Dt.natDegreeNeEval_2, neg_mulVec, smul_mulVec, add_mulVec, smul_mulVec, pow_two, mulVec_mulVec]
 variable {y y₁ : MatrixMvPolynomialCondition D.n ℝ}
-lemma mulVecSmulMulVecSubEq (h : y ∈ pts D.L) (x : MatrixMvPolynomialCondition D.n ℂ) : D.ofRealIdentity_2 y *ᵥ D.pm y *ᵥ x = -I • D.pm y *ᵥ x := by
+lemma mulVecSmulMulVecSubEq (h : y ∈ periodPoints D.L) (x : MatrixMvPolynomialCondition D.n ℂ) : D.ofRealIdentity_2 y *ᵥ D.pm y *ᵥ x = -I • D.pm y *ᵥ x := by
   rw [ofRealIdentity_9, mulVec_smul, mulVec_sub, mulVec_smul, show D.ofRealIdentity_2 y *ᵥ D.ofRealIdentity_2 y *ᵥ D.ofRealIdentity_2 y *ᵥ x = -(D.ofRealIdentity_2 y *ᵥ x) from expIdentity h x]
   linear_combination (norm := module) I_mul_I • (2 : ℂ)⁻¹ • D.ofRealIdentity_2 y *ᵥ x
-lemma addIdentityMulVecNegEq (h : y ∈ pts D.L) (x : MatrixMvPolynomialCondition D.n ℂ) : D.ofRealIdentity_2 y *ᵥ D.natDegreeNeEval_2 y *ᵥ x = I • D.natDegreeNeEval_2 y *ᵥ x := by
+lemma addIdentityMulVecNegEq (h : y ∈ periodPoints D.L) (x : MatrixMvPolynomialCondition D.n ℂ) : D.ofRealIdentity_2 y *ᵥ D.natDegreeNeEval_2 y *ᵥ x = I • D.natDegreeNeEval_2 y *ᵥ x := by
   rw [addIdentity_116, mulVec_neg, mulVec_smul, mulVec_add, mulVec_smul,
     show D.ofRealIdentity_2 y *ᵥ D.ofRealIdentity_2 y *ᵥ D.ofRealIdentity_2 y *ᵥ x = -(D.ofRealIdentity_2 y *ᵥ x) from expIdentity h x]
   linear_combination (norm := module) I_mul_I • (2 : ℂ)⁻¹ • D.ofRealIdentity_2 y *ᵥ x
@@ -146,9 +146,9 @@ lemma xIdentity_16 {x : MatrixMvPolynomialCondition D.n ℂ} (e : D.ofRealIdenti
 lemma vIdentity_6 {x : MatrixMvPolynomialCondition D.n ℂ} (e : D.ofRealIdentity_2 y *ᵥ x = I • x) : D.natDegreeNeEval_2 y *ᵥ x = x := by
   rw [addIdentity_116, e, mulVec_smul, e]
   linear_combination (norm := module) -(I_mul_I • x)
-lemma mulIdentity_73 (h : y ∈ pts D.L) : D.natDegreeNeEval_2 y * D.natDegreeNeEval_2 y = D.natDegreeNeEval_2 y := mvPolynomialIdentity_4 fun u v => by rw [← mulVec_mulVec, vIdentity_6 (addIdentityMulVecNegEq h v)]
+lemma mulIdentity_73 (h : y ∈ periodPoints D.L) : D.natDegreeNeEval_2 y * D.natDegreeNeEval_2 y = D.natDegreeNeEval_2 y := mvPolynomialIdentity_4 fun u v => by rw [← mulVec_mulVec, vIdentity_6 (addIdentityMulVecNegEq h v)]
 lemma memOfValuationLeOne_2 : -I * -I = -1 := by simp
-lemma mulEqOne_11 (h : y ∈ pts D.L) {ξ : MatrixMvPolynomialCondition D.n ℂ} (e : D.ofRealIdentity_2 y *ᵥ ξ = -I • ξ) : D.e2 (-ξ) * D.e2 ξ = 1 := by
+lemma mulEqOne_11 (h : y ∈ periodPoints D.L) {ξ : MatrixMvPolynomialCondition D.n ℂ} (e : D.ofRealIdentity_2 y *ᵥ ξ = -I • ξ) : D.e2 (-ξ) * D.e2 ξ = 1 := by
   have z : ad D.L ℂ ξ * (ad D.L ℂ ξ * ad D.L ℂ ξ) = 0 := mvPolynomialIdentity_4 fun u v => by
     rw [← mulVec_mulVec, ← mulVec_mulVec, zero_mulVec]
     exact congrArg _ (submoduleExpSym (E := (D.ofRealIdentity_2 y).mulVecLin) (W := (ad D.L ℂ ξ).mulVecLin) memOfValuationLeOne_2 (expIdentity h) (shift e) v)

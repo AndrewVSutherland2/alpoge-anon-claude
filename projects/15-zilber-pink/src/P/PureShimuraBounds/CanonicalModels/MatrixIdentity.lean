@@ -7,7 +7,7 @@ set_option synthInstance.maxHeartbeats 400000
 namespace PureShimuraBounds.CanonicalModels.MaxSizeSynthInstanceTheory
 open PureShimura PureShimuraBounds.K Matrix MvPolynomial
 open InvariantKernel.J (subMembership_6 maxIdentity)
-variable {D : Dt} {κ : Type} [Fintype κ] {F : ℕ → ℕ} {M w r j k R B Z : ℕ} (lv : PureShimura.F.CanonicalHeightsImpl) (boundedDegreePolynomial : SubringBaseCondition) (it : mvPolynomialInProof_2.MvPolynomialTopCondition) (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition)
+variable {D : Dt} {κ : Type} [Fintype κ] {F : ℕ → ℕ} {M w r j k R B Z : ℕ} (lv : PureShimura.F.MemCongruenceSubgroupIff) (boundedDegreePolynomial : SubringBaseCondition) (it : mvPolynomialInProof_2.MvPolynomialTopCondition) (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition)
 open GaloisActionOnPoints.EqOfNhdsWithinFgIffTheory (subMembershipLePow existsSubringIdeal subringIdentity_9)
 open MonodromyFramework.AlgImpl (canonicalHeightsMulNonneg)
 open AckLeAckLtAckRightTheory K.P
@@ -17,7 +17,7 @@ theorem matrixIdentity_152 {x : κ → ℂ} {c : ℂ} (h : expAevalIdentity Z x)
   let ⟨s, a, b⟩ := h.2
   ⟨fun e => h.1 (funext fun i => (mul_eq_zero.1 (congrFun e i)).resolve_left n), s * c⁻¹, mul_ne_zero a (inv_ne_zero n), fun i => by
     rw [mul_assoc, inv_mul_cancel_left₀ n]; exact b i⟩
-theorem valuationStrictBound {G : Matrix (Fin r) (Fin r) ℝ} {y : Fin r → ℝ} (z : ContainsSpecialLinearImpl Z) (l : r ≤ Z) (a : MvPolynomialMatrixCondition ℝ Z G) (b : MvPolynomialMatrixCondition ℝ Z y) :
+theorem valuationStrictBound {G : Matrix (Fin r) (Fin r) ℝ} {y : Fin r → ℝ} (z : IsLarge Z) (l : r ≤ Z) (a : MvPolynomialMatrixCondition ℝ Z G) (b : MvPolynomialMatrixCondition ℝ Z y) :
     MvPolynomialMatrixCondition ℝ (A 1 Z) (G *ᵥ y) :=
   have : mulIdentity (cardGt z) r 0 := ⟨l⟩
   have : CsImpl ℝ (cardGt z) G 0 := ⟨a⟩
@@ -25,7 +25,7 @@ theorem valuationStrictBound {G : Matrix (Fin r) (Fin r) ℝ} {y : Fin r → ℝ
   monotoneIterateOfIdLe (K.integralBound (cardGt z) 99) (cardGtMvPolynomial z 99)
 variable (addBound_3 : PureShimura.F.LieSubmoduleCondition) (mulVecLinArithmeticAction : PureShimura.F.SymplecticGroupSubDepCondition) (lieClosure : PureShimura.F.LieClosureCondition)
 include lv addBound_3 mulVecLinArithmeticAction lieClosure
-theorem subgroupEquivArithmeticAction {γ : memPts D.n} {y} (z : ContainsSpecialLinearImpl Z) (n : D.n ≤ Z) (h : γ ∈ D.subMembership M) (s : ∀ i j, |γ.1 i j| ≤ Z) (c : subgroupEquiv_3 D Z y) :
+theorem subgroupEquivArithmeticAction {γ : memPts D.n} {y} (z : IsLarge Z) (n : D.n ≤ Z) (h : γ ∈ D.subMembership M) (s : ∀ i j, |γ.1 i j| ≤ Z) (c : subgroupEquiv_3 D Z y) :
     subgroupEquiv_3 D (A 1 Z) (arithmeticAction γ y) := by
   obtain ⟨-, -, a, b, -⟩ := mulVecLinArithmeticAction D D _ _ y ((lv D 3).2 γ (canonicalHeightsMulNonneg h))
     (L.submoduleSpanInduction (addBound_3 D ⊤ y ⟨c.1.1, fun _ _ _ _ => trivial, fun _ _ => L.yMemSubmodule⟩).2.2.2.2.1)
@@ -34,7 +34,7 @@ theorem subgroupEquivArithmeticAction {γ : memPts D.n} {y} (z : ContainsSpecial
     valuationStrictBound z n (fun x => subringInProof_14 (s x.1 x.2.1) (le_trans (by decide) z)) c.2⟩
 include boundedDegreePolynomial it ho
 theorem matrixIdentity_107 (cn : AutomorphicForms.BasisAevalIdentityCondition) (mulBoundInProof : AutomorphicForms.SubalgebraCastGtCondition) (g : submoduleCompletion F) : SubringCoreConditionCondition F := fun D R q B b M w r η m l u v γ h => by
-  have z : ContainsSpecialLinearImpl B := le_trans q.sd.1 b
+  have z : IsLarge B := le_trans q.sd.1 b
   have a1 := succHG g B
   have a2 := succHG g (F B)
   have a3 := succHG g (F (F B))
@@ -85,13 +85,13 @@ theorem matrixIdentity_107 (cn : AutomorphicForms.BasisAevalIdentityCondition) (
   have ackBound_2 := CanonicalModels.rBound_3 4 (F (F (F (F B))))
   have e : A 5 (A 4 (F (F (F (F B))))) ≤ F^[9] B := (addIdentity_20 _ _ _).trans_le ((g.le _).trans (matrixEqTrace g (j := 5) (k := 9) (by omega) B))
   generalize A 4 _ = Y at n1 ackBound_2 e
-  have y : ContainsSpecialLinearImpl Y := le_trans z (by omega)
+  have y : IsLarge Y := le_trans z (by omega)
   refine ⟨τ • N, fun i a => ?_, n2Impl⟩
   have : mulIdentity (cardGt y) r 0 := ⟨show r ≤ Y by omega⟩
   have : mulIdentity (cardGt y) n 0 := ⟨show n ≤ Y by omega⟩
   have : CsImpl ℂ (cardGt y) N 0 := ⟨fun x => n1 x.1 x.2.1⟩
   have evalIdentity_4 : addSubmonoidInProof ℂ ((cardGt y).mvPolynomialInProof_3 99) fun p : Unit × ℂ => (p.2 ^ r * N.det) ^ n - 1 := natDegreeNeEval_2 _ 99
-  have : CsImpl ℂ (sAImpl y) τ 2 := ⟨monotoneIterateOfIdLe (ForAllDataInProof.algebraicIndependentAlgebraic_2.1 Unit ℂ _ ((cardGt y).factorialBoundIdentity 99) (Nat.zero_le _) (subgroupEquivEval _ _ 99) () τ (·.elim)
+  have : CsImpl ℂ (sAImpl y) τ 2 := ⟨monotoneIterateOfIdLe (ForAllDataInProof.algebraicIndependentAlgebraic_2.1 Unit ℂ _ ((cardGt y).factorialBoundIdentity 99) (Nat.zero_le _) (le_seq_of_le _ _ 99) () τ (·.elim)
     (polynomialNotForall evalIdentity_4 (sub_eq_zero.2 dt) ⟨0, by simp [i.pos.ne', n0.ne']⟩)) ((monotoneInProof_9 1 (cardGtMvPolynomial y 99)).trans_eq (addIdentity_20 1 1 Y))⟩
   have : CsImpl ℂ (sAImpl y) (N i a) 0 := ⟨fun _ => n1 i a⟩
   have := K.integralBound (K := ℂ) (sAImpl y) 5 (b := τ * N i a)

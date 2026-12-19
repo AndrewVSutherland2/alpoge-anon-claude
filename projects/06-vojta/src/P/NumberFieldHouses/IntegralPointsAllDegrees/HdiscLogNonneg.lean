@@ -126,7 +126,7 @@ theorem valueNonnegSuccLeOfLt : NumberFieldFinrankCondition_152 := by
     by_contra hni
     rw [inlInProof_58.monic.irreducible_iff_natDegree] at hni
     push Not at hni
-    obtain ⟨f, g, hf, hg, hfg, rEqZero, hg0⟩ := hni fun h1 => by
+    obtain ⟨f, g, hf, hg, hfg, argumentInProof_438, hg0⟩ := hni fun h1 => by
       have := inlInProof_58.deg; rw [h1, natDegree_one] at this; omega
     obtain ⟨hDivNeZeroDistinct, hcaseImpl⟩ := hp D.natDegreeNatDegreeMul (PrimeFieldClosure p) p a N _ f g hfg.symm hf hg (by omega) (by omega)
       inlInProof_58.deg hNLeP (submoduleInProof_351 inlInProof_58)

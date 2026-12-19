@@ -166,7 +166,7 @@ theorem pNeNatDegree_6 {T : Subalgebra ℂ R} {n : ℕ} (h : CardMonoCondition x
   refine ⟨∑ i, monomial i.1 (P i), fun z => p0 (funext fun i => ?_), natDegree_sum_le_of_forall_le _ _ fun i _ =>
     (natDegree_monomial_le _).trans (Nat.le_of_lt_succ i.2), by simpa [eval₂_finset_sum] using p⟩
   simpa [coeff_monomial, Fin.val_inj] using congrArg (·.coeff i.1) z
-theorem isDedekindDomainNeIsIntegral (h : recInl V x δ 𝔇 d) (K : Subring ℂ) {P : Prop} (H : ∀ (Ω F F₀ : Type) [Field Ω] [IsAlgClosed Ω] [Field F] [Field F₀]
+theorem of_algebraTower (h : recInl V x δ 𝔇 d) (K : Subring ℂ) {P : Prop} (H : ∀ (Ω F F₀ : Type) [Field Ω] [IsAlgClosed Ω] [Field F] [Field F₀]
     [CharZero F] [CharZero F₀] [IsDomain R] [CharZero R] [Algebra 𝔸 R] [Algebra (MvPolynomial σ K) R]
     [IsScalarTower (MvPolynomial σ K) 𝔸 R] [Algebra R Ω] [Algebra 𝔸 Ω] [Algebra (MvPolynomial σ K) Ω] [IsScalarTower 𝔸 R Ω]
     [IsScalarTower (MvPolynomial σ K) R Ω] [IsScalarTower (MvPolynomial σ K) 𝔸 Ω] [Algebra 𝔸 F] [IsFractionRing 𝔸 F]

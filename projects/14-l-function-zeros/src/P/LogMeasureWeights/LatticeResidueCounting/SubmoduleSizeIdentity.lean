@@ -7,7 +7,7 @@ public import P.GaloisPrimeEstimates.ResidueMeasureConditions.QBound
 noncomputable section
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.AddRightCancelHUTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.AddRightCancelHUTheory
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : PairMemDomUpperData L} {ω : TotalDegreeRegularCondition} {Y : ℕ} {ζ : ℝ}
@@ -48,4 +48,4 @@ theorem submoduleSizeIdentity_10 (T : w.IdealPrimesAlgebraMapAbsNormEqData ω Y 
   have hU' : T.submoduleExpIdentity_8 β N' o = T.submoduleExpIdentity_8 β N' o' := w.injectiveGt_3 β hb
   exact T.submoduleSize_2 β hY hN o o' (by rw [pairVariables, hU, hU'])
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.AddRightCancelHUTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.AddRightCancelHUTheory

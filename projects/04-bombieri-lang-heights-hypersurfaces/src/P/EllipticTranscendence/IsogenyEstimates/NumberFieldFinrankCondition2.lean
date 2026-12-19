@@ -1,5 +1,5 @@
 import Mathlib
-import P.EllipticTranscendence.IsogenyEstimates.AffineHeight
+import P.EllipticTranscendence.IsogenyEstimates.AbsoluteLogHeight
 import P.EllipticTranscendence.IsogenyEstimates.NumberFieldWeierstrassCurveCondition
 
 set_option autoImplicit false
@@ -11,14 +11,14 @@ noncomputable section
 
 def NumberFieldFinrankCondition_143 (D : ℕ) (A : ℝ) (B : ℕ) : Prop :=
   ∀ (F : Type) [Field F] [NumberField F], Module.finrank ℚ F ≤ D → ∀ (t : F), t ≠ 0 → t ≠ 1 →
-    affineHeightImpl t ≤ A * (Module.finrank ℚ F : ℝ) ^ B * (1 + logFinrank_8 F t + logNumberField_2 F)
+    absoluteLogHeight t ≤ A * (Module.finrank ℚ F : ℝ) ^ B * (1 + logFinrank_8 F t + logNumberField_2 F)
 
 def NumberFieldFinrankCondition_278 : Prop :=
   ∀ (A : ℝ) (B : ℕ), 1 ≤ A →
     ∀ (K : Type) [Field K] [NumberField K], NumberFieldFinrankCondition_143 (6 * Module.finrank ℚ K) A B →
     ∀ (W : WeierstrassCurve K) [W.IsElliptic] (N : ℕ), AddOrderOfAlgebraicClosureCondition W N →
         N ≤ CutOutInWeightContainsSpecial A B (Module.finrank ℚ K) ^ k1Impl ∨
-          affineHeightImpl W.j ≤ (CutOutInWeightContainsSpecial A B (Module.finrank ℚ K) : ℝ) ^ k1Impl * Real.log (6 * N)
+          absoluteLogHeight W.j ≤ (CutOutInWeightContainsSpecial A B (Module.finrank ℚ K) : ℝ) ^ k1Impl * Real.log (6 * N)
 
 def NumberFieldFinrankCondition_230 : Prop :=
   ∀ (A : ℝ) (B : ℕ) (c κ : ℝ), 1 ≤ A → 1 ≤ c → 1 ≤ κ → NumberFieldWeierstrassCurveCondition_53 c κ →

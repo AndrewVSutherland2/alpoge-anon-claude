@@ -7,7 +7,7 @@ import P.PointedCurveHeights.CurvesAndFunctionFields.DimensionSections
 
 noncomputable section
 namespace Arithmetic.SmoothCurve
-open MilnorWood MilnorWood.Field MilnorWood.SharpnessExamples GenusImpl GenusImpl.NormalForms Module NumberField IsDedekindDomain
+open MilnorWood MilnorWood.Field MilnorWood.SharpnessExamples PointedCurveNormalForms PointedCurveNormalForms.NormalForms Module NumberField IsDedekindDomain
 open scoped LaurentSeries
 
 variable {F : Type} [Field F] [NumberField F]
@@ -18,38 +18,38 @@ theorem finitePlaceEqImage (S : Finset (FinitePlace F)) : primeSum (S : Set (Fin
   rfl
 
 theorem EffectiveCaseTorsionCondition.finitePlaceIffField (T : EffectiveCaseTorsionCondition) (C : SmoothCurve F) (S : Finset (FinitePlace F)) :
-    C.PrimeIsDedekindDomainCondition (S.map FinitePlace.equivHeightOneSpectrum.toEmbedding) ↔
+    C.IsGoodOutside (S.map FinitePlace.equivHeightOneSpectrum.toEmbedding) ↔
       ∀ w ∉ S, ValuationSubringAlgebraMapCondition_6 C.field C.genus w.1 := by
   refine (FinitePlace.equivHeightOneSpectrum.forall_congr fun w => imp_congr ?_ ?_).symm
   · exact not_congr (Finset.mem_map' FinitePlace.equivHeightOneSpectrum.toEmbedding).symm
-  exact (T.szpiroCount_4 F C w _ fun a => by simpa using T.valuationSubringInProof_16 F w.maximalIdeal a).symm
+  exact (T.goodReduction_iff_functionField F C w _ fun a => by simpa using T.valuationSubringInProof_16 F w.maximalIdeal a).symm
 
 theorem EffectiveCaseTorsionCondition.pNeNatDegree_2 (T : EffectiveCaseTorsionCondition) (back : LaurentSeriesOrderTheory.NumberFieldSubalgebraCondition_9) {g : ℕ} (pos : 0 < g) {A : Subalgebra F F⸨X⸩}
     (h : IsPointedCurve g A) : ∃ (C : SmoothCurve F) (x : C.Point) (j : C.field →ₐ[F] F⸨X⸩), C.genus = g ∧
       OrderLocalRingCondition x j ∧ regularOff j = A ∧ ∀ w : FinitePlace F, GoodReduction g A w.1 → ValuationSubringAlgebraMapCondition_6 C.field g w.1 := by
   obtain ⟨K, _, _, j, gen, ⟨t, ht⟩, rfl, red⟩ := back F g A pos h
-  obtain ⟨C, ⟨e⟩⟩ := T.detCastDet F K (((T.szpiroCount_5 F K).1 g).1 gen).1
+  obtain ⟨C, ⟨e⟩⟩ := T.detCastDet F K (((T.genus_iff_finrank_differentials F K).1 g).1 gen).1
   obtain ⟨up, hHEven, off⟩ := T.transport F _ K e g
-  obtain ⟨x, hx⟩ := (T.szpiroCount_3 F C).2.1 (j.comp (e : _ →ₐ[F] K)) ⟨e.symm t, by simpa using ht⟩
+  obtain ⟨x, hx⟩ := (T.points_laurentExpansions F C).2.1 (j.comp (e : _ →ₐ[F] K)) ⟨e.symm t, by simpa using ht⟩
   refine ⟨C, x, _, ?_, hx, off j, fun w hw => hHEven _ (red w hw)⟩
-  exact (((T.szpiroCount_5 F _).1 _).1 (T.uniformMordellCountSharpEqRoot F C).2.2.1).2.symm.trans (((T.szpiroCount_5 F _).1 g).1 (up gen)).2
+  exact (((T.genus_iff_finrank_differentials F _).1 _).1 (T.functionFieldGenusAndPoints F C).2.2.1).2.symm.trans (((T.genus_iff_finrank_differentials F _).1 g).1 (up gen)).2
 
 theorem goodRed (T : EffectiveCaseTorsionCondition) (back : LaurentSeriesOrderTheory.NumberFieldSubalgebraCondition_9) {g r : ℕ} {a b B : ℝ} (pos : 0 < g)
     (h : HeightWith g r a b B) : NumberFieldFinrankCondition_49 g r a b B := by
-  intro F E _ _ _ _ _ hr A S aevalEqAlgebraMap good m hm
-  obtain ⟨C, x, j, rfl, hx, rfl, red⟩ := T.pNeNatDegree_2 back pos aevalEqAlgebraMap
+  intro F E _ _ _ _ _ hr A S argumentInProof_446 good m hm
+  obtain ⟨C, x, j, rfl, hx, rfl, red⟩ := T.pNeNatDegree_2 back pos argumentInProof_446
   exact finitePlaceEqImage S ▸ h F E C x j _ hr rfl hx ((T.finitePlaceIffField C S).2 fun w hw => red w (good w hw)) m hm
 
-theorem smallInProof_6 (T : EffectiveCaseTorsionCondition) (placeDistinct : SchemeSettingImpl) {g r : ℕ} {a b B : ℝ} (pos : 0 < g) (h0 : 0 ≤ a)
+theorem smallInProof_6 (T : EffectiveCaseTorsionCondition) (placeDistinct : PointedCurveGoodReduction) {g r : ℕ} {a b B : ℝ} (pos : 0 < g) (h0 : 0 ≤ a)
     (h : NumberFieldFinrankCondition_49 g r a b B) : HeightWith g r a b (B + a * (r * small g)) := by
   classical
   rintro F E _ _ _ _ _ C x j S hr rfl hx good m hm η θ h₁ h₂ h₃
   obtain ⟨S, rfl⟩ := FinitePlace.equivHeightOneSpectrum.finsetCongr.surjective S
-  obtain ⟨aevalEqAlgebraMap, reduce⟩ := placeDistinct F _ _ j pos (T.uniformMordellCountSharpEqRoot F C).2.2.1 hx.1
+  obtain ⟨argumentInProof_446, reduce⟩ := placeDistinct F _ _ j pos (T.functionFieldGenusAndPoints F C).2.2.1 hx.1
   have hpos : 0 < small C.genus := by unfold small; positivity
   have hT : {w : FinitePlace F | w (small C.genus) ≠ 1}.Finite :=
     FinitePlace.hasFiniteMulSupport (K := F) (Nat.cast_ne_zero.mpr hpos.ne')
-  refine (h F E hr _ (S ∪ hT.toFinset) aevalEqAlgebraMap (fun w hw => ?_) m hm η θ h₁ h₂ h₃).trans
+  refine (h F E hr _ (S ∪ hT.toFinset) argumentInProof_446 (fun w hw => ?_) m hm η θ h₁ h₂ h₃).trans
     (mul_le_mul_of_nonneg_left ?_ (by positivity))
   · rw [Finset.mem_union, not_or, Set.Finite.mem_toFinset] at hw
     exact reduce w (not_not.mp hw.2) ((T.finitePlaceIffField C S).1 good w hw.1)
@@ -72,8 +72,8 @@ theorem computableCurves (T : EffectiveCaseTorsionCondition) (back : LaurentSeri
 
 theorem posRed (T : EffectiveCaseTorsionCondition) (back : LaurentSeriesOrderTheory.NumberFieldSubalgebraCondition_9) (good : NumberFieldCondition_18) (h : MilnorWood.IntermediateFieldAlgebraicClosure) : IntermediateFieldAlgebraicClosure := by
   intro F _ _ g pos
-  obtain ⟨A, -, -, aevalEqAlgebraMap, -⟩ := h F g pos
-  obtain ⟨C, x, j, rfl, -, -, red⟩ := T.pNeNatDegree_2 back pos aevalEqAlgebraMap
-  exact ⟨C, _, rfl, ⟨x⟩, (T.finitePlaceIffField C (good F _ A pos aevalEqAlgebraMap).toFinset).2 fun w hw => red w (by simpa using hw)⟩
+  obtain ⟨A, -, -, argumentInProof_446, -⟩ := h F g pos
+  obtain ⟨C, x, j, rfl, -, -, red⟩ := T.pNeNatDegree_2 back pos argumentInProof_446
+  exact ⟨C, _, rfl, ⟨x⟩, (T.finitePlaceIffField C (good F _ A pos argumentInProof_446).toFinset).2 fun w hw => red w (by simpa using hw)⟩
 
 end Arithmetic.SmoothCurve

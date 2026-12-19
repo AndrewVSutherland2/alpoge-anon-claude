@@ -1,5 +1,5 @@
 import P.IntegralShimuraModels.FrobeniusCongruences.Submodule
-import P.PureShimuraVarieties.RootsAndWeights.ProductSubmodules
+import P.PureShimuraVarieties.RootsAndWeights.LeftInverseMulVec
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
@@ -47,7 +47,7 @@ theorem detEqN {ι : Type} [Fintype ι] (e : Module.Basis ι ℂ (MatrixMvPolyno
     by_cases q : i = j <;> simp [LinearMap.toMatrix_apply, h, q])
 theorem mulEqOne_42 {𝔱} (ρ : SubmoduleMatrixCondition D 𝔱) (g : L.MvPolynomialIsHomogeneousCondition D.L G) (i : G * G' = 1) {l : _ → ℂ} (h : ∀ k, G *ᵥ ρ.e k = l k • ρ.e k) (σ) :
     l (σ, 2) * l (σ, 0) = 1 := by_contra fun z => by
-  have k : ∀ j, ρ.e j ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ ρ.e (σ, 0) = 0 := fun j => by_contra fun d => by
+  have k : ∀ j, ρ.e j ⬝ᵥ killingMatrix D.L ℂ *ᵥ ρ.e (σ, 0) = 0 := fun j => by_contra fun d => by
     have t := vecMulTransposeDotProductMulVecEq (L := D.L) (ρ.e (σ, 1)) (ρ.e j) (ρ.e (σ, 0))
     rw [ρ.wt, ρ.wt, smul_dotProduct, mulVec_smul, dotProduct_smul, ← neg_smul, smul_eq_mul, smul_eq_mul, mul_left_inj' d] at t
     obtain ⟨τ, c⟩ := j

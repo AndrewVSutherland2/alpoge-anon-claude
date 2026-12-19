@@ -39,10 +39,10 @@ theorem subalgebraMvPolynomial_2 {s : Sc} {n b i : ℕ} (w : List (FlipCondition
   have t := K.P.starIdentity (k := 2) (s.factorialBoundIdentity (i + 6))
   rw [q]
   refine subringMono (subringCard_2 (subringInProof_14 ((c x y).trans ?_) (by omega)) (subringFderivIdentity (subringInProof_14 ?_ (by omega))) t) (s.mulEqDiagonal _ 4)
-  · exact_mod_cast K.subgroupEquivEval s ((n * (b.factorial * (b + 1)) + 1) ^ w.length) (i + 6)
-  · exact (Nat.abs_cast _).trans_le (Int.ofNat_le.2 (K.subgroupEquivEval s _ (i + 6)))
+  · exact_mod_cast K.le_seq_of_le s ((n * (b.factorial * (b + 1)) + 1) ^ w.length) (i + 6)
+  · exact (Nat.abs_cast _).trans_le (Int.ofNat_le.2 (K.le_seq_of_le s _ (i + 6)))
 
-theorem idealIdentityIdentity_6 (f3Impl : AdelicGaloisAction.hscalarImpl) (pderivGt : HeckeFrobenius.matrixInProof_72) (totalDegreeIffEval : ValuationSubringOneCondition) {F : ℕ → ℕ} {S : EvenAevalIdentityValuationData} (G : submoduleCompletion F) (ch : RationalPointAlgebraicNumbers_5 F) (mulIdentity_8 : SubsemiringDepMatrixCondition_3 F S) (fkImpl : ContainsSpecialLinearExistsSingle F) (tor : TorsionPointsIsOfFinAddOrder F)
+theorem idealIdentityIdentity_6 (f3Impl : AdelicGaloisAction.hscalarImpl) (pderivGt : HeckeFrobenius.matrixInProof_72) (argumentInProof_518 : ValuationSubringOneCondition) {F : ℕ → ℕ} {S : EvenAevalIdentityValuationData} (G : submoduleCompletion F) (ch : RationalPointAlgebraicNumbers_5 F) (mulIdentity_8 : SubsemiringDepMatrixCondition_3 F S) (fkImpl : ContainsSpecialLinearExistsSingle F) (tor : TorsionPointsIsOfFinAddOrder F)
     (mulLePow_8 : mulIdentityEqMatrix F) (existsSubalgebraIsAlgebraic : ValuationSubringPrimeCondition_6 F) (fractionRingAlgebraMap : SubmoduleIsHomogeneousCondition F) : RationalPointAlgebraicNumbers_2 (casesZero F) S := by
   intro D M T o m R z 𝔱 ρ submoduleInProof_2
   obtain ⟨sd, -, lv, ms, -⟩ := z.sz
@@ -56,15 +56,15 @@ theorem idealIdentityIdentity_6 (f3Impl : AdelicGaloisAction.hscalarImpl) (pderi
   choose δ t using fun σ => t _ (NumberFieldValuationCondition_2.X.submoduleSpanMono ρ σ)
   replace u : ∀ σ, δ σ ∈ ρ.H w.V r M σ := fun σ => by
     simpa using (u σ).2 w.lt 1 1 1 (δ σ) (Nat.coprime_one_left r) (mulOneMatrix one_pos) (mul_one 1) (.one_left _) (by simpa using t σ)
-  have subMembership : ∀ g, g ∈ m.Γ ↔ ∃ γ ∈ D.subMembership M, o.mat g = isAlgebraicIff γ.1 := fun g => by simpa using z.is.subMembership g
+  have argumentInProof_508 : ∀ g, g ∈ m.Γ ↔ ∃ γ ∈ D.subMembership M, o.mat g = isAlgebraicIff γ.1 := fun g => by simpa using z.is.subMembership g
   have lieLeNorm : ∀ g, o.mat g⁻¹ * o.mat g = 1 := fun g => by rw [← map_mul, inv_mul_cancel, map_one]
   let E := {g | Commute (o.mat g) (isAlgebraicIff ρ.ω) ∧ subalgebraInProof_3 (F (F (F (F R)))) (o.mat g) ∧ subalgebraInProof_3 (F (F (F (F R)))) (o.mat g⁻¹)}
   have e1 : ∀ g, Commute (o.mat g) (isAlgebraicIff ρ.ω) → subalgebraInProof_3 (F (F (F R))) (o.mat g) → g ∈ E := fun g c q =>
     ⟨c, powBoundInProof_34 q, G.instInvMatrix q (lieLeNorm g) ((Fintype.card_fin _).trans_le (by omega))⟩
   have e2 : ∀ γ ∈ D.subMembership M, subringMvPolynomial (F R) γ → ∀ g, o.mat g = isAlgebraicIff γ.1 → g ∈ E ∩ m.Γ := fun γ a c g e => ⟨e1 g (e ▸ (mulIdentity_7 ..).symm.trans
-    ((congrArg isAlgebraicIff (mulIdentity_85 f3Impl lv.2.1 a ρ.cenImpl.2.1)).trans (mulIdentity_7 ..))) (e ▸ powBoundInProof_34 fun i j => subringInProof_14 (c i j).1 (by omega)), (subMembership g).2 ⟨γ, a, e⟩⟩
+    ((congrArg isAlgebraicIff (mulIdentity_85 f3Impl lv.2.1 a ρ.cenImpl.2.1)).trans (mulIdentity_7 ..))) (e ▸ powBoundInProof_34 fun i j => subringInProof_14 (c i j).1 (by omega)), (argumentInProof_508 g).2 ⟨γ, a, e⟩⟩
   have l : m.Γ ≤ .closure (E ∩ m.Γ) := fun g a => by
-    obtain ⟨γ, a, e⟩ := (subMembership g).1 a
+    obtain ⟨γ, a, e⟩ := (argumentInProof_508 g).1 a
     obtain ⟨g', a', e'⟩ : ∃ g' ∈ Subgroup.closure (E ∩ m.Γ), o.mat g' = isAlgebraicIff γ.1 := by
       have := ((fractionRingAlgebraMap D R sd).2.2 M lv.1 lv.2.2).1 a
       clear a e
@@ -89,7 +89,7 @@ theorem idealIdentityIdentity_6 (f3Impl : AdelicGaloisAction.hscalarImpl) (pderi
   have v : ∀ y, T.ev y f = 0 ↔ T.ev (o.sec (o.pr y)) f = 0 := fun y => by
     obtain ⟨s, e⟩ := isAlgebraicInProof_150.xEqSec o y
     conv_lhs => rw [e, isAlgebraicInProof_150.ringHomEqSupport dg, mul_eq_zero, or_iff_right (pow_ne_zero _ s.ne_zero)]
-  refine gEqZero_2 fun y => (v y).2 (totalDegreeIffEval D 𝔱 ρ M r w δ _ submoduleInProof_2.1 lv.1 lv.2.1 hr t (isAlgebraicInProof_150.differentiableAtInProof_3 o dg) (fun τ a γ c => ?_) _ (isAlgebraicInProof_150.stepMembershipMem o y))
+  refine gEqZero_2 fun y => (v y).2 (argumentInProof_518 D 𝔱 ρ M r w δ _ submoduleInProof_2.1 lv.1 lv.2.1 hr t (isAlgebraicInProof_150.differentiableAtInProof_3 o dg) (fun τ a γ c => ?_) _ (isAlgebraicInProof_150.stepMembershipMem o y))
   obtain ⟨g, a', rfl⟩ : ∃ g ∈ Subgroup.closure E, o.mat g = τ := by
     induction a using Submonoid.closure_induction with
     | mem _ a =>
@@ -100,7 +100,7 @@ theorem idealIdentityIdentity_6 (f3Impl : AdelicGaloisAction.hscalarImpl) (pderi
     | one => exact ⟨1, one_mem _, map_one _⟩
     | mul _ _ _ _ p q => exact p.elim fun a p => q.elim fun c q => ⟨_, mul_mem p.1 q.1, by rw [map_mul, p.2, q.2]⟩
   obtain ⟨g', e⟩ := (o.inj.2 _).2 ⟨1, IntegralExpansions.P.subMembershipAddIff c⟩
-  have := (v _).1 (k _ (mul_mem a' (Subgroup.closure_mono Set.inter_subset_left (l ((subMembership g').2 ⟨γ, c, e⟩)))))
+  have := (v _).1 (k _ (mul_mem a' (Subgroup.closure_mono Set.inter_subset_left (l ((argumentInProof_508 g').2 ⟨γ, c, e⟩)))))
   rwa [mul_smul, o.eqv, o.eqv, pxImpl, e, traceIdentity_6] at this
 
 end PureShimuraBounds.M.CardCondition_7

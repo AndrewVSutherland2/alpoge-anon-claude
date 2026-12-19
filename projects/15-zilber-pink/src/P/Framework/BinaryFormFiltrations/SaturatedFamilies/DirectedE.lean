@@ -16,7 +16,7 @@ variable {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K}
 section Directed
 variable {ι κ J : Type} [Fintype ι] [Fintype κ] [Nonempty J]
 
-theorem comapSubmoduleIdentity_71 (t : Matrix κ ι K) {A : J → M.Sub κ} (h : Directed (· ≤ ·) A) :
+theorem comapIdentity_71 (t : Matrix κ ι K) {A : J → M.Sub κ} (h : Directed (· ≤ ·) A) :
     comap t (⨆ j, A j : M.Sub κ) = (⨆ j, (A j).comap t : M.Sub ι) := by
   refine CompleteRankLattice.monotoneDirectedEq (f := fun B : M.Sub κ => (B.comap t : M.Sub ι))
     (fun _ _ hxy => SubmoduleSystem.Sub.monotoneSetoid t hxy) (C := 1) (fun x y hxy => ?_) h
@@ -75,46 +75,46 @@ theorem rootIffIdentity (a : GradedFamily M) (e : ℕ) : a.famInProof_9 e = ⨆ 
     obtain ⟨l, hl, rfl⟩ := ConsDirectedCases.prodIdentity_13 (q := q) (m := m) hq
     exact le_iSup_of_le m (le_iSup_of_le l (le_iSup_of_le hl le_rfl))
 
-theorem comapSubmoduleBound_2 {q : K[X]} {m e e' : ℕ} (h : ConsDirectedCases q m) (he : e' = e + m) :
+theorem comapBound_2 {q : K[X]} {m e e' : ℕ} (h : ConsDirectedCases q m) (he : e' = e + m) :
     (a e').comap (polyMulMatrix q e e') ≤ a.famInProof_9 e := by
   subst he
   rw [rootIffIdentity]
   exact le_iSup (rootIff_2 a e) ⟨(q, m), h⟩
 
 theorem famBound_2 (a : GradedFamily M) (e : ℕ) : a e ≤ a.famInProof_9 e := by
-  have h := comapSubmoduleBound_2 (a := a) (ConsDirectedCases.one (K := K)) (Nat.add_zero e).symm
+  have h := comapBound_2 (a := a) (ConsDirectedCases.one (K := K)) (Nat.add_zero e).symm
   rwa [oneIdentity_11, SubmoduleSystem.Sub.comapIffValuation_4] at h
 
-theorem comapSubmoduleLeE (h : a.FamIsSaturatedCondition) {q q' : K[X]} {e e' e'' : ℕ} (hq : q.natDegree + e ≤ e')
+theorem comapLeE (h : a.FamIsSaturatedCondition) {q q' : K[X]} {e e' e'' : ℕ} (hq : q.natDegree + e ≤ e')
     (hq' : q'.natDegree + e' ≤ e'') : (a e').comap (polyMulMatrix q e e') ≤ (a e'').comap (polyMulMatrix (q' * q) e e'') := by
   rw [← eIdentity_2 q' hq e'', ← SubmoduleSystem.Sub.comapEqV]
-  exact SubmoduleSystem.Sub.monotoneSetoid _ (SubmoduleSystem.Sub.comapSubmoduleIff.1 (eqZeroOrPosSubsingletonLe h fun j hj => by omega))
+  exact SubmoduleSystem.Sub.monotoneSetoid _ (SubmoduleSystem.Sub.comapIff.1 (eqZeroOrPosSubsingletonLe h fun j hj => by omega))
 
 theorem directedLeRootIff (h : a.FamIsSaturatedCondition) (e : ℕ) : Directed (· ≤ ·) (rootIff_2 a e) := by
   rintro ⟨⟨q, m⟩, hq⟩ ⟨⟨q', m'⟩, hq'⟩
   have : q.natDegree ≤ m := hq.minpolyBound
   have : q'.natDegree ≤ m' := hq'.minpolyBound
   refine ⟨⟨(q' * q, m + m'), hq'.mul hq⟩, ?_, ?_⟩ <;> dsimp only [rootIff_2]
-  · exact comapSubmoduleLeE h (by omega) (by omega)
+  · exact comapLeE h (by omega) (by omega)
   · simp only [mul_comm q' q]
-    exact comapSubmoduleLeE h (by omega) (by omega)
+    exact comapLeE h (by omega) (by omega)
 
 theorem isSaturated_5 (h : a.FamIsSaturatedCondition) : a.famInProof_9.IsSaturated := by
   intro α β e h₀
   have hle : (C α * X + C β).natDegree + e ≤ e + 1 := by have := natDegreeLeOne α β; omega
   refine le_antisymm ?_ ?_
-  · rw [rootIffIdentity a (e + 1), comapSubmoduleIdentity_71 _ (directedLeRootIff h (e + 1))]
+  · rw [rootIffIdentity a (e + 1), comapIdentity_71 _ (directedLeRootIff h (e + 1))]
     refine iSup_le fun ⟨⟨q, m⟩, hq⟩ => ?_
     dsimp only [rootIff_2]
     rw [SubmoduleSystem.Sub.comapEqV, matrixIdentity_30, eIdentity_2 (e := e) (e' := e + 1) q hle (e + 1 + m), mul_comm q]
-    exact comapSubmoduleBound_2 (hq.cons h₀) (by omega)
+    exact comapBound_2 (hq.cons h₀) (by omega)
   · rw [rootIffIdentity a e]
     refine iSup_le fun ⟨⟨q, m⟩, hq⟩ => ?_
     have := hq.minpolyBound
     dsimp only [rootIff_2] at *
-    refine le_trans ?_ (SubmoduleSystem.Sub.monotoneSetoid (linearMulMatrix α β e) (comapSubmoduleBound_2 (e := e + 1) hq rfl))
+    refine le_trans ?_ (SubmoduleSystem.Sub.monotoneSetoid (linearMulMatrix α β e) (comapBound_2 (e := e + 1) hq rfl))
     rw [SubmoduleSystem.Sub.comapEqV, matrixIdentity_30, eIdentity_2 (e := e) (e' := e + 1) q hle (e + 1 + m), mul_comm q]
-    exact comapSubmoduleLeE h (e' := e + m) (by omega) (by omega)
+    exact comapLeE h (e' := e + m) (by omega) (by omega)
 
 end CompatPerfectRingTheory_2
 
@@ -132,11 +132,11 @@ theorem famGt_2 (S : M.Sub Unit) : GradedFamily.IsSaturated fun e => piSubspace 
   show (piSubspace fun _ : Fin (e + 1) => S).comap (linearMulMatrix α β e) = piSubspace fun _ : Fin e => S
   rw [univSub, univSub]
   obtain ⟨s, hs⟩ := matrixEqOne_15 (isCoprimeInProof_14 h₀) e
-  refine le_antisymm ?_ (SubmoduleSystem.Sub.comapSubmoduleIff.1 (SubmoduleSystem.Sub.arithmeticActionSumMemLe _ S))
+  refine le_antisymm ?_ (SubmoduleSystem.Sub.comapIff.1 (SubmoduleSystem.Sub.arithmeticActionSumMemLe _ S))
   calc _ = ((S.pow (Fin (e + 1))).comap (linearMulMatrix α β e)).map (s * linearMulMatrix α β e) := by
         rw [hs, SubmoduleSystem.Sub.matrixEqS]
     _ ≤ (S.pow (Fin (e + 1))).map s := by
-        rw [← SubmoduleSystem.Sub.hIdentity]; exact SubmoduleSystem.Sub.monoIdentity s (SubmoduleSystem.Sub.comapSubmoduleIff.2 le_rfl)
+        rw [← SubmoduleSystem.Sub.hIdentity]; exact SubmoduleSystem.Sub.monoIdentity s (SubmoduleSystem.Sub.comapIff.2 le_rfl)
     _ = S.pow (Fin e) := SubmoduleSystem.Sub.powEqObj hs S
 
 theorem addIdentity_104 (g : Matrix (Fin 2) (Fin 2) K) (α β : K) (e : ℕ) :
@@ -155,9 +155,9 @@ theorem addIdentity_104 (g : Matrix (Fin 2) (Fin 2) K) (α β : K) (e : ℕ) :
   simp only [rowPolynomial, C_add, C_mul]
   ring
 
-theorem matrixEqComapSubmodule_2 (γ : GL (Fin 2) K) {e : ℕ} (A : M.Sub (Fin e)) :
+theorem matrixEqComap_2 (γ : GL (Fin 2) K) {e : ℕ} (A : M.Sub (Fin e)) :
     A.map (symPowMatrix (γ : Matrix (Fin 2) (Fin 2) K) e) = A.comap (symPowMatrix (γ⁻¹ : GL (Fin 2) K) e) :=
-  SubmoduleSystem.Sub.comapSubmoduleIdentity (by rw [← matrixIdentity_16, Units.inv_mul, matrixEqOne_3])
+  SubmoduleSystem.Sub.comapIdentity (by rw [← matrixIdentity_16, Units.inv_mul, matrixEqOne_3])
     (by rw [← matrixIdentity_16, Units.mul_inv, matrixEqOne_3]) A
 
 private theorem valueNeZero_82 {g : Matrix (Fin 2) (Fin 2) K} (hd : g.det ≠ 0) {α β : K} (h : (α, β) ≠ 0) :
@@ -169,7 +169,7 @@ private theorem valueNeZero_82 {g : Matrix (Fin 2) (Fin 2) K} (hd : g.det ≠ 0)
   · linear_combination g 1 1 * h₁ - g 1 0 * h₂
   · linear_combination g 0 0 * h₂ - g 0 1 * h₁
 
-theorem famGtComapSubmodule (γ : GL (Fin 2) K) {a : GradedFamily M} (h : a.IsSaturated) :
+theorem famGtComap (γ : GL (Fin 2) K) {a : GradedFamily M} (h : a.IsSaturated) :
     GradedFamily.IsSaturated fun e => (a e).comap (symPowMatrix (γ : Matrix (Fin 2) (Fin 2) K) e) := by
   intro α β e h₀
   dsimp only
@@ -178,7 +178,7 @@ theorem famGtComapSubmodule (γ : GL (Fin 2) K) {a : GradedFamily M} (h : a.IsSa
 
 theorem famGtMatrix (γ : GL (Fin 2) K) {a : GradedFamily M} (h : a.IsSaturated) :
     GradedFamily.IsSaturated fun e => (a e).map (symPowMatrix (γ : Matrix (Fin 2) (Fin 2) K) e) := by
-  simpa only [matrixEqComapSubmodule_2] using famGtComapSubmodule γ⁻¹ h
+  simpa only [matrixEqComap_2] using famGtComap γ⁻¹ h
 
 end ValCastSuccValSuccTheory
 end BinaryForms

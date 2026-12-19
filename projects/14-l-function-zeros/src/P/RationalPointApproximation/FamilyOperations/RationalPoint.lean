@@ -295,7 +295,7 @@ theorem rationalPoint_3 {sc : UltrafilterTendstoAtTopRepData} (hscImpl : Residue
         _ = k * t * sc.G ^ 20 := by
           rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]; ring
     have hN : (((2 * R + 1 : ℕ) : ℕ) : ℝ) ≤ 3 * sc.G ^ 4 := by push_cast; linarith
-    have differentiableOnEqExp : Real.log (2 * ((Finset.univ.sup fun v => maxEntryNatAbs (matrixInProof_13 (ν v)) : ℕ) : ℝ) *
+    have argumentInProof_397 : Real.log (2 * ((Finset.univ.sup fun v => maxEntryNatAbs (matrixInProof_13 (ν v)) : ℕ) : ℝ) *
         ((k : ℝ) * ((2 * R + 1 : ℕ) : ℝ))) ≤ 2 * ((Finset.univ.sup fun v => maxEntryNatAbs (matrixInProof_13 (ν v)) : ℕ) : ℝ) *
         ((k : ℝ) * ((2 * R + 1 : ℕ) : ℝ)) := Real.log_le_self (by positivity)
     have hD2Impl : w.d.D (D'.saturatedFiltration.fiber ((pt.1 : ℚ), (pt.2 : ℚ))) ≤ ∑ v, w.d.D (y v) +

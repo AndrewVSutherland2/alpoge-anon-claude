@@ -41,7 +41,7 @@ theorem isIntegralCoeff (hT : KroneckerSymmetricSeparationData) (k : Fin 3) (p l
     (m : Option (Fin 2 → ZMod p) →₀ ℕ) : IsIntegral ℤ ((mvPolynomialZMod_2 k p l τ₀).coeff m / l) := by
   classical
   obtain ⟨hPowEqMatrix, hexpImpl⟩ := hT.kronecker k p l hl hOneBound_36
-  have hAlgebraMapNeZero : (l : ℂ) ≠ 0 := Nat.cast_ne_zero.2 hl.ne_zero
+  have argumentInProof_405 : (l : ℂ) ≠ 0 := Nat.cast_ne_zero.2 hl.ne_zero
   have hinj : ∀ γ : SL(2, ℤ), Function.Injective
       (Option.map ((γ.1.map ((↑) : ℤ → ZMod p)).mulVec ·)) := fun γ =>
     Option.map_injective (injectiveZMod_6 γ)

@@ -102,7 +102,7 @@ theorem algebraMapEqAeval_12 {L K L' K' : Type} [Field L] [Field K] [Algebra L K
 
 theorem valuationLeOne_104 {L' K' : Type} [Field L'] [NumberField L'] [Field K'] [Algebra L' K'] {g : ℕ}
     (distCone : CharZeroMatrixCondition) {w' : HeightOneSpectrum (𝓞 L')} {O' : Subalgebra (𝓞 L') K'} {T : Fin g → K'} {φ : K'}
-    (hchart : Neron.CommGroupTopologicalSpaceOpenData w' O' T) (hConstantCoeffEqZero : φ ≠ 0) (hφ' : φ⁻¹ ∈ O') {c : L'}
+    (hchart : Neron.CommGroupTopologicalSpaceOpenData w' O' T) (argumentInProof_407 : φ ≠ 0) (hφ' : φ⁻¹ ∈ O') {c : L'}
     (hc : c ∈ Neron.smoothMultipliers L' (𝓞 L')
       (φ • exteriorPower.ιMulti K' g fun j => KaehlerDifferential.D L' K' (T j))) :
     w'.valuation L' c ≤ 1 := by
@@ -117,7 +117,7 @@ theorem valuationLeOne_104 {L' K' : Type} [Field L'] [NumberField L'] [Field K']
   rw [smul_smul, ← sub_eq_zero, ← sub_smul, smul_eq_zero] at heq
   have hAddBound_29 : algebraMap L' K' c * φ = G := sub_eq_zero.1 (heq.resolve_right hι)
   have hOneBound_27 : algebraMap L' K' c ∈ O' := by
-    have : algebraMap L' K' c = G * φ⁻¹ := by rw [← hAddBound_29, mul_assoc, mul_inv_cancel₀ hConstantCoeffEqZero, mul_one]
+    have : algebraMap L' K' c = G * φ⁻¹ := by rw [← hAddBound_29, mul_assoc, mul_inv_cancel₀ argumentInProof_407, mul_one]
     rw [this]
     exact O'.mul_mem hG hφ'
   exact (hchart.above c).1 hOneBound_27

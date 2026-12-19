@@ -1,5 +1,5 @@
 import P.TranscendenceValuations.BoundedComplexityLifts.Grp
-import P.TranscendenceValuations.BoundedComplexityLifts.ProveClosedDistanceConstraints2
+import P.TranscendenceValuations.BoundedComplexityLifts.RelAlgClosure
 set_option autoImplicit false
 open IntermediateField FunctionFieldHeights GrpAlgebraicClosureTheory EquationIffNonsingularOfEventuallyTheory EffectiveEliminationInputs.EffectiveForm
 open Fintype (card)

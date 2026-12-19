@@ -29,11 +29,11 @@ def TopologicalSpaceContinuousOn_5 : Prop := ∀ (n : ℕ) (X : Type) [Topologic
     (U.aevalNeIdeal L).eNNRealLeMetric (fun x => ENNReal.ofReal (Real.exp (φ x + n * (U.aevalNeIdeal L).α x))) < ⊤
 
 def FrameFinrankCondition : Prop := ∀ (X : Type) [TopologicalSpace X] (C : SpaceMvPolynomialIsCoveringMapOnData X 1) (B : X → ℝ) (m : ℕ), C.MvPolynomialEvalCondition →
-  C.LinearIndependentCondition B → 1 ≤ m → (dim (C.countableLeIntermediateField (B + (m : ℝ) • C.α)) : ℝ) = m * C.asIdealEqP + C.transcendentalEqFinrank B + C.genusImpl
+  C.LinearIndependentCondition B → 1 ≤ m → (dim (C.countableLeIntermediateField (B + (m : ℝ) • C.α)) : ℝ) = m * C.asIdealEqP + C.transcendentalEqFinrank B + C.l2DimSubDegree
 
 def TopologicalSpaceENNRealCondition : Prop := ∀ (X : Type) [TopologicalSpace X] (C : SpaceMvPolynomialIsCoveringMapOnData X 1) (κ θ : X → ℝ) (ε : ℝ), C.MvPolynomialEvalCondition →
   C.IsCoveringMapOnCondition κ → C.IsCoveringMapOnCondition θ → C.Le 0 θ → 0 ≤ ε →
-  C.eNNRealLeMetric (fun x => ENNReal.ofReal (Real.exp (κ x - ε * θ x))) < ⊤ → C.transcendentalEqFinrank κ - (1 + ε) * C.transcendentalEqFinrank θ ≤ 2 * C.genusImpl
+  C.eNNRealLeMetric (fun x => ENNReal.ofReal (Real.exp (κ x - ε * θ x))) < ⊤ → C.transcendentalEqFinrank κ - (1 + ε) * C.transcendentalEqFinrank θ ≤ 2 * C.l2DimSubDegree
 
 def TopologicalSpaceCondition_2 : Prop := ∀ (n : ℕ) (X : Type) [TopologicalSpace X] (U : SpaceMvPolynomialIsCoveringMapOnData X n), U.MvPolynomialEvalCondition → ∃ c : ℕ,
   ∀ x₀ ∈ U.Ω, ∃ f ∈ U.isBoundedAtImInftyGtModularForm ((c : ℝ) • U.α), f x₀ = 1 ∧ ∀ x ∈ U.detLogIff (U.p x₀), x ≠ x₀ → f x = 0

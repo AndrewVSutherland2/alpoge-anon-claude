@@ -8,13 +8,13 @@ public import P.GaloisPrimeEstimates.ArithmeticDegree.ArithDegree
 @[expose] public section
 
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 theorem galoisPrimeEstimateInputs : GaloisPrimeEstimateInputs :=
-  ⟨ZeroFreeHalfPlane.exists_arithmeticGeometry_with_frobenius_and_stepJoins, ZeroFreeHalfPlane.existsLift.degree, ZeroFreeHalfPlane.existsLift.bGt, ZeroFreeHalfPlane.existsLift.fueterPolyaConjectureStatement,
+  ⟨ZeroFreeHalfPlane.exists_arithmeticGeometry_with_frobenius_and_stepJoins, ZeroFreeHalfPlane.existsLift.degree, ZeroFreeHalfPlane.existsLift.bGt, ZeroFreeHalfPlane.existsLift.window_spec,
     ZeroFreeHalfPlane.Field.basisFinrank_5 ZeroFreeHalfPlane.existsLift.degree⟩
 
 theorem _root_.ZeroFreeHalfPlane.all_regularizedZeta_zeroFree_rightOfHalf : ZeroFreeHalfPlane.AllRegularizedZetaZeroFreeRightOfHalf :=
   all_regularizedZeta_zeroFree_of_primeEstimateInputs galoisPrimeEstimateInputs
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

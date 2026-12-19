@@ -63,7 +63,7 @@ theorem localResolutionDataNeZero_15 : ∀ κ : ℕ, ∃ c : ℕ, ∀ E : LocalR
   simp only [one_smul, h0, RadialMetricAction.boxEqTop] at ht
   exact ht
 
-theorem powBoundInProof_767 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem powBoundInProof_767 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ {ι : Type} [Fintype ι] [DecidableEq ι] (m r₁ r₂ : ℕ) (F F' : ℕ → MvPolynomialSubringCondition L) (t : ι → ℕ × ℕ)
       (q : ι → ℕ) [∀ z, NeZero (q z)] (X : ∀ z, MixedSampleSpace → expIdentity E.w.D (q z)) (x : ι),
       (Fintype.card ι : ℝ) ≤ E.Z ^ κ → UltrafilterTendstoTendstoCharZero E m r₁ r₂ F F' → primeAlgebraicNumbers E m r₁ r₂ t q → E.LocalResolutionDataCondition X →

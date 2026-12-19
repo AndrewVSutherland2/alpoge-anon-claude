@@ -53,7 +53,7 @@ private theorem pderivEqZero_4 {σ ν : Type} (Q : MvPolynomial σ ℚ) (j : ν)
   obtain ⟨k, -, hk⟩ := Finset.mem_image.1 (vars_rename _ _ h)
   exact Sum.inl_ne_inr hk
 
-theorem elimInl_2 : RelativeInequalityAtBoundedDegree := by
+theorem elimInl_2 : EtalePointTangentFramesBoundedDegree := by
   intro σ γ' _ _ r g 𝓛 c' x V A hS hA
   classical
   have hF : ∀ l, subst (Sum.elim 𝓛.c c') (mvPolynomialInProof_104 𝓛 γ' (.inl l)) = rename Sum.inl (subst 𝓛.c (𝓛.R l)) :=

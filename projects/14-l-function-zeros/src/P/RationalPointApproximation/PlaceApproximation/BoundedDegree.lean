@@ -14,8 +14,8 @@ namespace ArtinLSeries.PlaceApproximation.LeOfRealIffToRealLeTendstoOfRealTheory
 open ArithmeticProofFramework
 
 theorem boundedDegree_64 {T : ClosedSubmoduleSystem} {x : ℕ → T.toLatticeSystem.X} {x₀ : T.toLatticeSystem.X}
-    (hx : Tendsto x atTop (𝓝 x₀)) {φ : ℝ} (hb : ∀ k, T.BoundedDegreeImpl (x k).pt.1 φ) :
-    T.BoundedDegreeImpl x₀.pt.1 φ := by
+    (hx : Tendsto x atTop (𝓝 x₀)) {φ : ℝ} (hb : ∀ k, T.NearUnitLattice (x k).pt.1 φ) :
+    T.NearUnitLattice x₀.pt.1 φ := by
   have hd : Tendsto (fun k => ENNReal.ofReal (dist (x k) x₀)) atTop (𝓝 0) := by
     rw [← ENNReal.ofReal_zero]
     exact ENNReal.tendsto_ofReal (tendsto_iff_dist_tendsto_zero.mp hx)

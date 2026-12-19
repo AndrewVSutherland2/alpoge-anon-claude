@@ -1,5 +1,5 @@
 module
-public import P.ThetaIntegralModels.ThetaConstants.Siegel
+public import P.ThetaIntegralModels.ThetaConstants.ThetaWithCharacteristics
 
 @[expose] public section
 
@@ -26,7 +26,7 @@ def ArithmeticAbelianHeightsCondition_3 {ι : Type} [DecidableEq ι] (n : ℕ) (
 def ExpCondition_9 (M : ℕ) (τ τ' : Matrix (Fin g) (Fin g) ℂ) : Prop :=
   ∃ κ : ℂ, κ ≠ 0 ∧ expInProof M τ' = κ • expInProof M τ
 
-def SymplecticGroupSiegelCondition (M : ℕ) (γ : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℤ) : Prop :=
+def FixesThetaNullPoints (M : ℕ) (γ : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℤ) : Prop :=
   γ ∈ symplecticGroup (Fin g) ℤ ∧ ∀ σ, SiegelImpl σ → ExpCondition_9 M σ (matrixInProof_64 γ σ)
 
 variable (g) in

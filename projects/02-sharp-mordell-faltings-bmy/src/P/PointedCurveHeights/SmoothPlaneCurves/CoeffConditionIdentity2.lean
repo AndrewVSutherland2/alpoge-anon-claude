@@ -5,7 +5,7 @@ noncomputable section
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PlaneCurves.SupportSmulSubsetLeftSmulFinsumTheory
-open GenusImpl GenusImpl.NormalForms Function
+open PointedCurveNormalForms PointedCurveNormalForms.NormalForms Function
 
 variable {K : Type} [Field K]
 
@@ -197,8 +197,8 @@ theorem coeffConditionIdentity_2 (cells : TopIntSmulSubData) {F E : Type} [Field
       (submoduleSubfieldZMod_2 f).leadingCoeff = ((Units.mk0 μ hμ : Eˣ) : E) ^ f.1.order * f.1.leadingCoeff := by
     intro f
     rw [hLeSupLeftIdentity, Units.val_mk0]
-    by_cases rEqZero : f.1 = 0
-    · rw [rEqZero, map_zero]
+    by_cases argumentInProof_438 : f.1 = 0
+    · rw [argumentInProof_438, map_zero]
       simp
     set S := (supportGtCoeff_4 f.1).toFinset
     have hSsubImpl : support (fun k : ℕ => f.1.coeff (-(k : ℤ))) ⊆ S := by rw [Set.Finite.coe_toFinset]
@@ -210,7 +210,7 @@ theorem coeffConditionIdentity_2 (cells : TopIntSmulSubData) {F E : Type} [Field
     set T := S.filter fun k => k ∉ C.cardLeDistBound
     have hT : T.Nonempty := by
       by_contra hT
-      apply rEqZero
+      apply argumentInProof_438
       rw [hfE]
       refine Finset.sum_eq_zero fun k hk => ?_
       by_cases hKLeG : k ∈ C.cardLeDistBound

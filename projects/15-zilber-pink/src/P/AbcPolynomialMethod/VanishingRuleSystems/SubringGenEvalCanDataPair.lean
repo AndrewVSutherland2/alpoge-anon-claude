@@ -1,7 +1,7 @@
 module
 
 public import P.AbcPolynomialMethod.VanishingRuleSystems.SubalgebraMvPolynomial
-public import P.AbcPolynomialMethod.RankDimensionComparison.ElimInrGe
+public import P.AbcPolynomialMethod.RankDimensionComparison.ColumnImageBound8
 public import P.CellFunctionalCalculus.CellBoxCounting.AppIdentity
 public import P.AbcPolynomialMethod.VanishingRuleSystems.PrimeSubmodule
 import P.AbcPolynomialMethod.RankDimensionComparison.Submodule
@@ -106,7 +106,7 @@ theorem forAllDataGtPair (dep : ι → ℕ) :
       Module.finrank (intermediateFieldAlgebraicClosure S.p) (WittCoordinatePolynomials.DualSubmoduleDepCarrier S.p dep (intermediateFieldAlgebraicClosure S.p) S.P.N))| ≤
         C * (subalgebraMvPolynomial_2 x + subalgebraMvPolynomial_2 y) * S.P.ε * S.X.analyticAtInProof S.P := by
   obtain ⟨C₀, ε₀, -, hε₀, gen⟩ := appIdentity_2 dep
-  obtain ⟨C₁, ε₁, hC₁, hε₁, isOpenMemTarget⟩ := subDepLeMax dep C₀
+  obtain ⟨C₁, ε₁, hC₁, hε₁, argumentInProof_479⟩ := subDepLeMax dep C₀
   obtain ⟨C₂, ε₂, -, hε₂, existsAlgebraicIndepOnInjective⟩ := zBound dep C₀
   obtain ⟨C₃, ε₃, -, hENNRealIdentity_6, tot⟩ := disjointUnionImpl dep C₀
   refine ⟨6 * max C₁ (max C₂ C₃), min ε₀ (min ε₁ (min ε₂ ε₃)), by positivity,
@@ -118,7 +118,7 @@ theorem forAllDataGtPair (dep : ι → ℕ) :
   have k₂ := S.analyticAtBound ((le_max_left C₂ C₃).trans (le_max_right C₁ _))
   have k₃ := S.analyticAtBound ((le_max_right C₂ C₃).trans (le_max_right C₁ _))
   have pair : ∀ a, S.Pair (Z a) (b a) → _ := fun a h =>
-    (isOpenMemTarget S s₁ t ht (Z a) (b a) h).imp_right fun d => d.trans k₁
+    (argumentInProof_479 S s₁ t ht (Z a) (b a) h).imp_right fun d => d.trans k₁
   have rel := relEval (O := S.X.idealMvPowerSeries S.P) (M := S.X.M S.P) (c := rank (S.X.idealMvPowerSeries S.P))
     (fun A _ h => S.liftInfMatrixDepEq t A h) (fun A h₁ h₂ => (existsAlgebraicIndepOnInjective S s₂ t ht A h₁ h₂).trans k₂)
     (hx.mono pair) (hy.mono pair)

@@ -35,7 +35,7 @@ theorem adjoinRootIdentity_3 (D : ℕ) : adjoinRoot D (-1 : (PrimeFieldClosure p
 
 variable {W : ResidueGaussianGeometry p} {n : ℕ}
 
-theorem torUnitsEqTor (L : ZMod (p ^ n) → MatrixZModCondition W.M) (D : ℕ) (w : ZMod (p ^ n)) (u : (PrimeFieldClosure p)ˣ) :
+theorem torUnitsEqTor (L : ZMod (p ^ n) → OppositeFiltrationPair W.M) (D : ℕ) (w : ZMod (p ^ n)) (u : (PrimeFieldClosure p)ˣ) :
     subgroupSub (torUnits L D w (subfieldInProof_7 D (u : PrimeFieldClosure p))) =
       subgroupSub ((L 0).tor p D (adjoinRoot D u⁻¹)) * subgroupSub ((L (w * 2⁻¹)).tor p D (adjoinRoot D (-1))) *
         subgroupSub ((L 0).tor p D (adjoinRoot D (-1))) * subgroupSub ((L 0).tor p D (adjoinRoot D u)) := by
@@ -58,7 +58,7 @@ theorem hruleOfForall : PrimeNeZeroCondition_64 := by
     have root : subfieldInProof_7 D (0 : PrimeFieldClosure p) = 0 := map_zero _
     beta_reduce
     simp only [root, torUnitsEqOne, map_one, one_smul, zero_div, WittVector.teichmuller_zero, zero_mul, add_zero]
-    exact CondSuccCondition.reflImpl _ le_rfl
+    exact ShiftClose.reflImpl _ le_rfl
   · set u := Units.mk0 t ht
     have step := hcFilterUpwardsGt (hcFilterUpwardsGt (hcFilterUpwardsGt (hT 0 u y a) (hT 0 (-1) _ a))
       (hT (w * 2⁻¹) (-1) _ a)) (hT 0 u⁻¹ _ a)

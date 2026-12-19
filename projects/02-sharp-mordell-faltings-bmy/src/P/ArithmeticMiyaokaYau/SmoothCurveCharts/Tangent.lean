@@ -109,7 +109,7 @@ theorem both {R S : Type} [CommRing R] [CommRing S] {f : R →+* S} (h : f.Forma
   algebraize [f]
   exact ⟨inferInstanceAs (Algebra.FormallyUnramified R S), inferInstanceAs (Algebra.FormallySmooth R S)⟩
 
-theorem tangentImpl [Algebra k K] [IsScalarTower k B' K] (v : (MvPolynomial (Fin n) k ⧸ Ideal.span {φ}) →ₐ[k] B')
+theorem exists_derivation_of_pderiv_eq_zero [Algebra k K] [IsScalarTower k B' K] (v : (MvPolynomial (Fin n) k ⧸ Ideal.span {φ}) →ₐ[k] B')
     (hvImpl : v.toRingHom.FormallyEtale) (h : ∀ j, algebraMap B' K (v (Ideal.Quotient.mk _ (pderiv j φ))) = 0)
     (c : Fin n → K) : ∃ D : Derivation k B' K, ∀ i, D (v (Ideal.Quotient.mk _ (X i))) = c i := by
   algebraize [v.toRingHom, (algebraMap B' K).comp v.toRingHom]
@@ -202,7 +202,7 @@ theorem SubfieldWittVectorCondition.kerEqIdeal {v : (MvPolynomial (Fin n) k ⧸ 
   have t3Impl : IsScalarTower k T C := .of_algebraMap_eq fun a =>
     ((congr($e1 (algebraMap k _ a))).trans (congrArg l (((evalGtIdentity A k B B').comp p).commutes a))).symm
   have univPiFinset : IsScalarTower k C K := .of_algebraMap_eq fun a => (congr($e2 (algebraMap k B' a))).symm
-  have ltOfLeOfNeSubAddCancel : IsScalarTower T C K := .of_algebraMap_eq fun a => rfl
+  have argumentInProof_482 : IsScalarTower T C K := .of_algebraMap_eq fun a => rfl
   have powBoundInProof_10 : IsScalarTower k T K := .to₁₂₄ k T C K
   have hm : (evalGtIdentity A k S T).toRingHom = f := RingHom.ext fun z => by
     induction z with
@@ -212,7 +212,7 @@ theorem SubfieldWittVectorCondition.kerEqIdeal {v : (MvPolynomial (Fin n) k ⧸ 
   have hv' : v'.toRingHom.FormallyEtale := h.right.comp l1
   choose x hx using fun i => hψ (v' (Ideal.Quotient.mk _ (X i)))
   have hD : ∀ D : Derivation k T K, (∀ i, D (x i) = 0) → D = 0 := frames (hm ▸ (both f1).1) g hg x fun c => by
-    obtain ⟨D, hD⟩ := tangentImpl (K := K) v' hv' (fun j => (RingHom.congr_fun e2 (v _)).trans (h.elimInProof_7 j)) c
+    obtain ⟨D, hD⟩ := exists_derivation_of_pderiv_eq_zero (K := K) v' hv' (fun j => (RingHom.congr_fun e2 (v _)).trans (h.elimInProof_7 j)) c
     exact ⟨D.compAlgebraMap T, fun i => (congrArg D (hx i)).trans (hD i)⟩
   have : Algebra.EssFiniteType k T := .comp k (k ⊗[A] S) T
   have un := formallyUnramifiedLocalization x hu hD

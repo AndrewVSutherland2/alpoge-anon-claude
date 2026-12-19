@@ -4,8 +4,8 @@ public import P.ResidueBoxFamilies.RampProfiles.NeZeroMatrixSubringBoxData
 public import P.ResidueBoxFamilies.RampProfiles.ThinNEq
 public import P.ResidueBoxFamilies.RampProfiles.AddBoundThinThinData
 public import P.ResidueBoxFamilies.RampProfiles.Quantitative
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition2
+public import P.ResidueBoxFamilies.RampProfiles.ExistsApproximant
+public import P.ResidueBoxFamilies.RampProfiles.ExistsCoefficientNetWithTransfer
 
 @[expose] public section
 
@@ -79,7 +79,7 @@ theorem powLeMax_15 (TorsionValuationSubringCondition gam_2 : ℕ) : ∃ c₀ : 
     calc max Θ (TorsionValuationSubringCondition : ℝ) ^ n ≤ (Θ ^ (TorsionValuationSubringCondition + 1)) ^ n := pow_le_pow_left₀ hSubmonoidEqMapZero hMaxEqMaxLe_6 n
       _ = Θ ^ ((TorsionValuationSubringCondition + 1) * n) := by rw [← pow_mul]
       _ ≤ sc.T := hPowEqHc_2 _ (le_trans (Nat.mul_le_mul_left _ hn) (by omega))
-  have differentiableOnEqExp : Real.log sc.Y ≤ max Θ (TorsionValuationSubringCondition : ℝ) := by
+  have argumentInProof_397 : Real.log sc.Y ≤ max Θ (TorsionValuationSubringCondition : ℝ) := by
     by_cases hY : Real.log sc.Y ≤ 0
     · linarith
     · have hn2 : (2 : ℝ) ≤ sc.n := by exact_mod_cast hS.hNBound
@@ -103,7 +103,7 @@ theorem powLeMax_15 (TorsionValuationSubringCondition gam_2 : ℕ) : ∃ c₀ : 
   have hDivLeIffIdentity := aLePow_8 (by positivity) (by norm_num) hPowEqLeTrans_8
   have hPowEqLeTrans_65 := aLePow_8 (by positivity) (by norm_num) hLogEqLogLeLog_13
   push_cast at hDivLeIffIdentity hPowEqLeTrans_65
-  refine ⟨realInProof_61.trans hMaxEqLeMaxLeft_5, hLe_51.trans hMaxEqLeMaxLeft_5, hLe_78.trans hMaxEqLeMaxLeft_5, differentiableOnEqExp, hΘ.trans hMaxEqLeMaxLeft_5, hSumEqDen, hPrimeFactorsIdentity gam_2 (by omega), hR,
+  refine ⟨realInProof_61.trans hMaxEqLeMaxLeft_5, hLe_51.trans hMaxEqLeMaxLeft_5, hLe_78.trans hMaxEqLeMaxLeft_5, argumentInProof_397, hΘ.trans hMaxEqLeMaxLeft_5, hSumEqDen, hPrimeFactorsIdentity gam_2 (by omega), hR,
     realInProof_61.trans hPowBound_3, hNBound_8.trans hPowBound_3, hOneStrictBound_3, ?_, ?_⟩
   · simp only [NNReal.coe_zero, add_zero]
     rw [show (1 / 100 : ℝ) = (100 : ℝ)⁻¹ by norm_num]

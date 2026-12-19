@@ -17,19 +17,19 @@ variable {R : UltrafilterFilterAtTopUniformOnData} {S : IndepCondition R} {x x' 
 
 theorem cBound_12 (h : S.InlCondition y x) (fin : ∀ i, S.A.IsFiniteStepGenerated (y' i)) {ρ : ℕ → ℕ} (lab : ∀ i, BinaryForms.IsIntegerStepWithin (y' i) (ρ i))
     (hρ : (fun i => (ρ i : ℝ)) =O[(R.U : Filter ℕ)] fun i => R.J i ^ (1 / 10 : ℝ))
-    (isOpenMemTarget : Tendsto (fun i => dist (y i) (y' i) / S.lam i) (R.U : Filter ℕ) (𝓝 0)) {c : ℝ}
+    (argumentInProof_479 : Tendsto (fun i => dist (y i) (y' i) / S.lam i) (R.U : Filter ℕ) (𝓝 0)) {c : ℝ}
     (height : ∀ ε > 0, ∀ᶠ i in (R.U : Filter ℕ), S.d.D (y' i) / ((S.lam i : ℝ) ^ 2 * R.J i) ≤ c + ε) :
     S.InlCondition y' x ∧ S.ht y' ≤ c := by
   have diff : (fun i => (y i).firstMoment - (y' i).firstMoment) =O[(R.U : Filter ℕ)] fun i => dist (y i) (y' i) :=
     .of_bound' (.of_forall fun i => (L2Filtration.subLeDist_2 (matrixIdentity_7 S.A) _ _).trans (le_abs_self _))
   have mean : (fun i => (y' i).firstMoment) =o[(R.U : Filter ℕ)] fun i => (S.lam i : ℝ) := by
-    simpa using h.1.mean.sub (diff.trans_isLittleO (fEqFilter S isOpenMemTarget))
+    simpa using h.1.mean.sub (diff.trans_isLittleO (fEqFilter S argumentInProof_479))
   have bound : (fun i => S.d.D (y' i)) =O[(R.U : Filter ℕ)] fun i => (S.lam i : ℝ) ^ 2 * R.J i := by
     refine .of_bound (c + 1) ?_
     filter_upwards [height 1 one_pos, lamPos S] with i hi pos
     rwa [Real.norm_of_nonneg (S.d.valueNonneg_4 (fin i)), Real.norm_of_nonneg pos.le, ← div_le_iff₀ pos]
   have adm : S.IntegralIdentityLogCondition y' := ⟨fin, ⟨ρ, lab, hρ⟩, mean, bound⟩
-  exact ⟨h.rootFilter adm isOpenMemTarget,
+  exact ⟨h.rootFilter adm argumentInProof_479,
     le_of_forall_pos_le_add fun ε hε => le_of_tendsto (IndepCondition.IntegralIdentityLogCondition.tendstoBound_3 adm).1 (height ε hε)⟩
 
 theorem xIdentity_115 (h : S.InlCondition y x) (h' : S.InlCondition y x') : x = x' :=

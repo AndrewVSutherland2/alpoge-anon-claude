@@ -602,7 +602,7 @@ theorem trdegEqN_5 {K : Type} [Field K] {n : ℕ} (f : MvPolynomial (Fin n) K)
     (hf : Prime f) :
     Algebra.trdeg K (MvPolynomial (Fin n) K ⧸ Ideal.span {f}) + 1 = n := by
   classical
-  have rEqZero := hf.ne_zero
+  have argumentInProof_438 := hf.ne_zero
   obtain ⟨j, hj⟩ : ∃ j, f.degreeOf j ≠ 0 := by
     by_contra! h
     have hvImpl : f.vars = ∅ := Finset.eq_empty_of_forall_notMem fun i hi =>
@@ -613,8 +613,8 @@ theorem trdegEqN_5 {K : Type} [Field K] {n : ℕ} (f : MvPolynomial (Fin n) K)
     refine IsUnit.map C (IsUnit.mk0 _ ?_)
     intro h0
     rw [h0, C_0] at hvImpl
-    exact rEqZero hvImpl
-  have : (Ideal.span {f}).IsPrime := (Ideal.span_singleton_prime rEqZero).mpr hf
+    exact argumentInProof_438 hvImpl
+  have : (Ideal.span {f}).IsPrime := (Ideal.span_singleton_prime argumentInProof_438).mpr hf
   have hind := algebraicIndependentGtIdeal_3 (K := K) hj
   have hbasis : IsTranscendenceBasis K
       (fun i : {b // b ≠ j} => Ideal.Quotient.mk (Ideal.span {f}) (X i.1)) := by
@@ -646,8 +646,8 @@ theorem trdegEqN_2 {K : Type} [Field K] {n : ℕ} (q : Ideal (MvPolynomial (Fin 
   have hp : q.IsPrincipal := UniqueFactorizationMonoid.isPrincipal_of_height_eq_one hq
   obtain ⟨f, rfl⟩ := hp.principal
   have hq0Impl : Ideal.span {f} ≠ ⊥ := Ideal.ne_bot_of_height_eq_one hq
-  have rEqZero : f ≠ 0 := by simpa using hq0Impl
-  exact trdegEqN_5 f ((Ideal.span_singleton_prime rEqZero).mp inferInstance)
+  have argumentInProof_438 : f ≠ 0 := by simpa using hq0Impl
+  exact trdegEqN_5 f ((Ideal.span_singleton_prime argumentInProof_438).mp inferInstance)
 
 theorem trdegEqN_4 {K : Type} [Field K] {n : ℕ} {B : Type} [CommRing B] [IsDomain B]
     [IsNoetherianRing B] [Algebra K B] (φ : MvPolynomial (Fin n) K →ₐ[K] B)
@@ -2062,14 +2062,14 @@ theorem ncardLePow_5 {D : Ideal S.R} (h : D.IsPrime) (h' : S.I ≤ D) {m : ℕ} 
       aeval y (P a) = ∑ i, c a i • S.eNNRealIdentity^[u] y (.inl i) := by
     intro K' _ _ y a
     simp [P, map_sum, map_smul, hG]
-  have hMvPolynomialEqZero_2 : (fun a => aeval y₀ (P a)) = w := funext fun a => by rw [hP]; exact hc a
+  have argumentInProof_415 : (fun a => aeval y₀ (P a)) = w := funext fun a => by rw [hP]; exact hc a
   have hn : IsIntegrallyClosed (Algebra.adjoin k (Set.range fun a => aeval y₀ (P a))) := by
-    rw [hMvPolynomialEqZero_2]
+    rw [argumentInProof_415]
     exact IsIntegrallyClosed.of_equiv hind.aevalEquiv.toRingEquiv
   have hi : ∀ i, IsIntegral (Algebra.adjoin k (Set.range fun a => aeval y₀ (P a))) (y₀ i) := by
-    rw [hMvPolynomialEqZero_2]; exact hIsIntegralIdentity_10
+    rw [argumentInProof_415]; exact hIsIntegralIdentity_10
   have hcard := ValuationHeightToolkit.D.aevalEqEncard y₀ P hn hi Ω' (fun a => ∑ i, c a i • z (.inl i))
-  rw [hMvPolynomialEqZero_2] at hcard
+  rw [argumentInProof_415] at hcard
   have hsub : {y | D ≤ colLeSpan k y ∧ S.eNNRealIdentity^[u] y = z} ⊆
       {y' : S.ι → Ω' | colLeSpan k y₀ ≤ colLeSpan k y' ∧ ∀ a, aeval y' (P a) = ∑ i, c a i • z (.inl i)} := by
     rintro y ⟨hy1, hy2⟩
@@ -2678,7 +2678,7 @@ theorem gMembership_37 [IsAlgClosed Ω] {z : S.ι → Ω} (j : ℕ) :
       (minpoly.aeval _ _)
 
 
-theorem detIdentityLeM [IsAlgClosed Ω] (l : ℕ) {z : S.ι → Ω} (hz : S.subringInProof_3 z) : ∃ (M : IntermediateField k Ω) (h : S.detIdentity_2 z ≤ M),
+theorem exists_isGalois_ge_adjoin_preimages [IsAlgClosed Ω] (l : ℕ) {z : S.ι → Ω} (hz : S.subringInProof_3 z) : ∃ (M : IntermediateField k Ω) (h : S.detIdentity_2 z ≤ M),
     IsGalois (S.detIdentity_2 z) (extendScalars h) ∧ (((S.detIdentity_2 z).relfinrank M : ℕ) : k) ≠ 0 ∧
       ∀ w, S.subringInProof_3 w → S.eNNRealIdentity^[l] w = z → S.detIdentity_2 w ≤ M := by
   obtain ⟨G, hfin, hMem_20, hdegImpl, hmem⟩ := S.gMembership_37 hS (z := z) l
@@ -3635,11 +3635,11 @@ theorem existsIsAlgClosedSubring : ∃ Δ ∉ S.I, (∀ (Ω : Type) [Field Ω] [
     show {y | S.subringInProof_3 y ∧ S.eNNRealIdentity^[1] y = z}.ncard = S.d ^ S.n
     rw [Set.ncard_eq_toFinset_card _ (S.sMembership 1 z)]
     refine le_antisymm hle ?_
-    have rEqZero : χ.map (aeval z).toRingHom ≠ 0 := (hmonImpl.map _).ne_zero
+    have argumentInProof_438 : χ.map (aeval z).toRingHom ≠ 0 := (hmonImpl.map _).ne_zero
     have hroots : (χ.map (aeval z).toRingHom).roots.toFinset ⊆
         (S.sMembership 1 z).toFinset.image fun y => aeval y θ := by
       intro a ha
-      rw [Multiset.mem_toFinset, Polynomial.mem_roots rEqZero, Polynomial.IsRoot, hmapImpl,
+      rw [Multiset.mem_toFinset, Polynomial.mem_roots argumentInProof_438, Polynomial.IsRoot, hmapImpl,
         Polynomial.eval_prod, Finset.prod_eq_zero_iff] at ha
       obtain ⟨y, hy, hy0⟩ := ha
       rw [Polynomial.eval_pow, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_C] at hy0
@@ -4522,7 +4522,7 @@ theorem detIdentityIdentity_21 [IsAlgClosed Ω] {l e : ℕ} {y : S.ι → Ω} (h
   · rw [(hr.eNNRealIdentity hc.1 S hy'.2.2.2.1 l).1, (hr.eNNRealIdentity hc.1 S hc.2.1 l).1, hy'.2.1]
   choose ζ z1Impl z2Impl using fun i => hs (b i)
   obtain rfl : r ∘ ζ = b := funext z2Impl
-  have isOpenMemTarget : ∀ {a b : S.ι → Ω}, (∀ i, b i ∈ O) → (∀ i, O.valuation (a i - b i) < 1) → (∀ i, a i ∈ O) ∧ r ∘ a = r ∘ b :=
+  have argumentInProof_479 : ∀ {a b : S.ι → Ω}, (∀ i, b i ∈ O) → (∀ i, O.valuation (a i - b i) < 1) → (∀ i, a i ∈ O) ∧ r ∘ a = r ∘ b :=
     fun {a b} hb hab => by
       have ha : ∀ i, a i ∈ O := fun i => by simpa using add_mem ((O.valuation_le_one_iff _).1 (hab i).le) (hb i)
       exact ⟨ha, funext fun i => (hr.valuationIff_9 (ha i) (hb i)).2 (hab i)⟩
@@ -4530,14 +4530,14 @@ theorem detIdentityIdentity_21 [IsAlgClosed Ω] {l e : ℕ} {y : S.ι → Ω} (h
     (fun P hP => ((hr.isMaximalIffAlgebraMap hc.1 z1Impl).2.2 P).1 ((hb.1.trans h0).ge (hI hP))) fun i =>
       (hr.valuationIff_9 ((hr.eNNRealIdentity hc.1 S z1Impl l).2 i) ((hr.eNNRealIdentity hc.1 S hc.2.1 l).2 i)).1
         (congrFun ((hr.eNNRealIdentity hc.1 S z1Impl l).1.symm.trans (hb.2.trans (hr.eNNRealIdentity hc.1 S hc.2.1 l).1)) i)
-  obtain ⟨a4Impl, ackBound_2⟩ := isOpenMemTarget z1Impl a3
+  obtain ⟨a4Impl, ackBound_2⟩ := argumentInProof_479 z1Impl a3
   have isMaximalIffAlgebraMap : ∀ {a : S.ι → Ω}, (∀ i, a i ∈ O) → r ∘ a = r ∘ ζ → OverValuationCondition O a D := fun {a} ha e => by
     have := hr.isMaximalIffAlgebraMap hc.1 ha
     rwa [e, hb.1, h0] at this
   refine Eq.trans (congrArg Set.ncard ?_) (h Ω y' O ((S.subringIffGeneralPosition_2 a1 l).2.1 (by rw [a2]; exact hg)) (isMaximalIffAlgebraMap a4Impl ackBound_2))
   refine Set.ext fun a => ⟨fun ha => ⟨ha.1.1, ha.1.2.1.trans a2.symm, fun i => ?_⟩, fun ha => ?_⟩
   · exact (hr.valuationIff_9 (ha.1.2.2.2.1 i) (a4Impl i)).1 (congrFun (ha.2.trans ackBound_2.symm) i)
-  · obtain ⟨b1Impl, b2Impl⟩ := isOpenMemTarget a4Impl ha.2.2
+  · obtain ⟨b1Impl, b2Impl⟩ := argumentInProof_479 a4Impl ha.2.2
     exact ⟨⟨ha.1, ha.2.1.trans a2, isMaximalIffAlgebraMap b1Impl (b2Impl.trans ackBound_2)⟩, b2Impl.trans ackBound_2⟩
 theorem eIdentity_31 {l e e₀ : ℕ} {y : S.ι → Ω} (hy : S.GeneralPositionImpl y) (ht : S.detIdentity_2 y = ⊤) {D} (hD : S.IsPrimeTrdegCondition D) {w : PlaceImpl k Ω}
     (hc : OverValuationCondition (valuationSubringInProof_12 w) y D) (h : S.Loc l D e) {v : PlaceImpl k (S.detIdentity_2 (S.eNNRealIdentity^[l] y))}
@@ -4552,10 +4552,10 @@ theorem eIdentity_31 {l e e₀ : ℕ} {y : S.ι → Ω} (hy : S.GeneralPositionI
   have hcvImpl : OverValuationCondition (valuationSubringInProof_12 v) (aLeCard.transitionMapImpl k (S.eNNRealIdentity^[l] y)) (S.push^[l] D) := by
     rw [← hvw]
     exact (aLeCard.comapIff (S.detIdentity_2 (S.eNNRealIdentity^[l] y)).val (aLeCard.transitionMapImpl k (S.eNNRealIdentity^[l] y)) _).2 (aLeCard.pushInProof_8 S hc l)
-  have fderivEqAdd := (aLeCard.resConditionValuationSubring v).top (aLeCard.yIdentity_7 v) hcvImpl (S.placeIffAeval ((aLeCard.evalIffIdealEq _).trans ((S.subringIffGeneralPosition_2 hy.ge l).2.2 hy)) (aLeCard.adjoinEqTop_7 (S.eNNRealIdentity^[l] y))
+  have argumentInProof_470 := (aLeCard.resConditionValuationSubring v).top (aLeCard.yIdentity_7 v) hcvImpl (S.placeIffAeval ((aLeCard.evalIffIdealEq _).trans ((S.subringIffGeneralPosition_2 hy.ge l).2.2 hy)) (aLeCard.adjoinEqTop_7 (S.eNNRealIdentity^[l] y))
     (S.pushInProof_23 hD l) hcvImpl).2
   have lw := (S.placeIffAeval hy ht hD hc).2
-  have mapDomainEqDegree := (aLeCard.resConditionValuationSubring w).top (aLeCard.yIdentity_7 w) hc lw
+  have argumentInProof_483 := (aLeCard.resConditionValuationSubring w).top (aLeCard.yIdentity_7 w) hc lw
   obtain ⟨ψ, hψ⟩ := polynomialIdentityIdentity_15 _ hl
   obtain ⟨O, hO, -⟩ := comapEqMvPolynomial (L := AlgebraicClosure Ω) (valuationSubringInProof_12 w) (Empty.elim : Empty → AlgebraicClosure Ω)
     (algebraicIndependent_empty_type_iff.2 (algebraMap Ω (AlgebraicClosure Ω)).injective)
@@ -4582,8 +4582,8 @@ theorem eIdentity_31 {l e e₀ : ℕ} {y : S.ι → Ω} (hy : S.GeneralPositionI
   have c3Impl : S.detIdentity_2 (S.eNNRealIdentity^[l] (polynomialIdentity w ∘ y)) = ψ.fieldRange := by
     rw [((aLeCard.resConditionValuationSubring w).eNNRealIdentity hc.1 S hc.2.1 l).1, show polynomialIdentity w ∘ S.eNNRealIdentity^[l] y = ψ ∘ polynomialIdentity v ∘ aLeCard.transitionMapImpl k (S.eNNRealIdentity^[l] y) from
       funext fun i => (hψ (aLeCard.transitionMapImpl k (S.eNNRealIdentity^[l] y) i)).symm, S.detIdentityIdentity_25, AlgHom.fieldRange_eq_map]
-    exact congrArg (IntermediateField.map ψ) fderivEqAdd
-  rw [← hj, aLeCard.powIdentity_249 S j, S.detIdentityIdentity_25 j, S.detIdentityIdentity_25 j, relfinrank_map_map, c3Impl, show S.detIdentity_2 (polynomialIdentity w ∘ y) = ⊤ from mapDomainEqDegree,
+    exact congrArg (IntermediateField.map ψ) argumentInProof_470
+  rw [← hj, aLeCard.powIdentity_249 S j, S.detIdentityIdentity_25 j, S.detIdentityIdentity_25 j, relfinrank_map_map, c3Impl, show S.detIdentity_2 (polynomialIdentity w ∘ y) = ⊤ from argumentInProof_483,
     relfinrank_top_right] at c1 c2
   have ofNatCond := ValuationHeightToolkit.D.comapEqMul O v (by
     rw [IsScalarTower.algebraMap_eq _ Ω (AlgebraicClosure Ω), ← ValuationSubring.comap_comap, hO, hvw]) w e₀ hl ψ hψ
@@ -6551,7 +6551,7 @@ theorem ValuationSubringMvPolynomial.detIdentityIntermediateField [IsAlgClosed �
     have f4 := xIdentity_141 τ₁ hMaxLeMaxLeft_5 x₂ hx₂
     simp only [RingHom.coe_coe] at e
     rwa [f1, f2, f3Impl, f4] at e
-  obtain ⟨M, hM, hG, hp, hw⟩ := S.detIdentityLeM hS (b - min a b).toNat (z := y (min a b)) (h.trdegInProof.1 _).ge
+  obtain ⟨M, hM, hG, hp, hw⟩ := S.exists_isGalois_ge_adjoin_preimages hS (b - min a b).toNat (z := y (min a b)) (h.trdegInProof.1 _).ge
   have h₁ : S.detIdentity_2 (y (min a b)) ≤ S.detIdentity_2 (y b) := by
     have := S.detIdentityBound_20 (y := y b) (b - min a b).toNat
     rwa [uniformPoints_2] at this
@@ -6898,9 +6898,9 @@ theorem ValuationSubringMvPolynomial.trans [IsAlgClosed Ω] {y y' y'' : ℤ → 
   have hfr : ∀ {E : Ideal S.R}, S.LeadInlCarrier (C ∪ C' ∪ S.push '' {c | S.IsPrimeTrdegCondition c ∧ S.LocGeneralPositionCondition c}) E →
       S.LeadInlCarrier (C ∪ C') E ∧ S.LeadInlCarrier (S.push '' {c | S.IsPrimeTrdegCondition c ∧ S.LocGeneralPositionCondition c}) E :=
     fun hE => ⟨fun j c hc => hE j c (Or.inl hc), fun j c hc => hE j c (Or.inr hc)⟩
-  obtain ⟨m, charZeroSubEqZero, hDistEqBy_6, hmb⟩ : ∃ m, m ≤ a ∧ m ≤ a' ∧ m ≤ b :=
+  obtain ⟨m, argumentInProof_395, hDistEqBy_6, hmb⟩ : ∃ m, m ≤ a ∧ m ≤ a' ∧ m ≤ b :=
     ⟨min (min a a') b, by omega, by omega, by omega⟩
-  have hm : y m = y' m := toNatPowIdentityEq S hy hy' ha charZeroSubEqZero
+  have hm : y m = y' m := toNatPowIdentityEq S hy hy' ha argumentInProof_395
   obtain ⟨j0Impl, rfl⟩ : ∃ j : ℕ, b = m + j := ⟨(b - m).toNat, by omega⟩
   have hcmImpl : OverValuationCondition O (y m) (S.push^[j0Impl] D) := by
     have := pushInProof_17 S hc j0Impl
@@ -7024,20 +7024,20 @@ theorem mvPolynomialIffAeval_3 {L L' J : Type} [Field L] [Algebra k L] [Field L'
     refine (injective_iff_map_eq_zero isUnitDet_2).2 fun a ha => ?_
     obtain ⟨p, rfl⟩ := Ideal.Quotient.mk_surjective a
     exact Ideal.Quotient.eq_zero_iff_mem.2 ((RingHom.mem_ker).2 ha)
-  have hEvalEqZero : Function.Injective subInProof_6 := by
+  have argumentInProof_411 : Function.Injective subInProof_6 := by
     refine (injective_iff_map_eq_zero subInProof_6).2 fun a ha => ?_
     obtain ⟨p, rfl⟩ := Ideal.Quotient.mk_surjective a
     exact Ideal.Quotient.eq_zero_iff_mem.2 (hq ▸ (RingHom.mem_ker).2 ha)
   let K := FractionRing (MvPolynomial J k ⧸ colLeSpan k u)
   let primeInProof : K →+* L' := IsFractionRing.lift hgu
-  let submoduleInProof_37 : K →+* L := IsFractionRing.lift hEvalEqZero
+  let submoduleInProof_37 : K →+* L := IsFractionRing.lift argumentInProof_411
   have hu : ∀ P : MvPolynomial J k,
       primeInProof (algebraMap _ K (Ideal.Quotient.mk (colLeSpan k u) P)) = aeval u P := fun P => by
     show IsFractionRing.lift hgu _ = _
     rw [IsFractionRing.lift_algebraMap]; rfl
   have hw : ∀ P : MvPolynomial J k,
       submoduleInProof_37 (algebraMap _ K (Ideal.Quotient.mk (colLeSpan k u) P)) = aeval w P := fun P => by
-    show IsFractionRing.lift hEvalEqZero _ = _
+    show IsFractionRing.lift argumentInProof_411 _ = _
     rw [IsFractionRing.lift_algebraMap]; rfl
   let R := O.comap primeInProof
   obtain ⟨O₁, withBoundary_2, hloc⟩ := IsLocalRing.exists_factor_valuationRing (submoduleInProof_37.comp (algebraMap R K))
@@ -7317,10 +7317,10 @@ theorem trdegStrictBound_5 {κ A : Type} [Field κ] [CommRing A] [IsDomain A] [A
       ← MvPolynomial.comp_aeval_apply, hf]
     exact Ideal.Quotient.eq_zero_iff_mem.mpr hBNotMemRoots
   rw [hcomp] at hmkImpl
-  have rEqZero : f = 0 := hs.1 (by rw [hmkImpl, map_zero])
+  have argumentInProof_438 : f = 0 := hs.1 (by rw [hmkImpl, map_zero])
   apply hb0Impl
   apply Subtype.ext
-  simp [← hf, rEqZero]
+  simp [← hf, argumentInProof_438]
 
 theorem trdegStrictBound {κ σ : Type} [Field κ] [Finite σ] {P Q : Ideal (MvPolynomial σ κ)}
     [P.IsPrime] [Q.IsPrime] (h : P < Q) :
@@ -7560,7 +7560,7 @@ theorem actEqX {K β : Type} [Field K] [IsAlgClosed K] (T : Set β) (hT : T.Fini
     (x : β) (hx : ∀ a, a ≠ 0 → act a x ∈ T) (a : K) (ha : a ≠ 0) : act a x = x := by
   classical
   set N := hT.toFinset.card
-  have mapsToIdentity : ∀ μ : K, μ ≠ 0 → ∀ i j, i < j → j ≤ N → act (μ ^ i) x = act (μ ^ j) x →
+  have argumentInProof_484 : ∀ μ : K, μ ≠ 0 → ∀ i j, i < j → j ≤ N → act (μ ^ i) x = act (μ ^ j) x →
       act (μ ^ N.factorial) x = x := by
     intro μ hμ i j hij hj he
     have hp : act (μ ^ (j - i)) x = x := by
@@ -7582,8 +7582,8 @@ theorem actEqX {K β : Type} [Field K] [IsAlgClosed K] (T : Set β) (hT : T.Fini
       (fun j _ => by simpa using hx _ (pow_ne_zero j hμ))
     rw [Finset.mem_range] at hi hj
     rcases lt_or_gt_of_ne hij with hlt | hlt
-    · exact mapsToIdentity μ hμ i j hlt (by omega) he
-    · exact mapsToIdentity μ hμ j i hlt (by omega) he.symm
+    · exact argumentInProof_484 μ hμ i j hlt (by omega) he
+    · exact argumentInProof_484 μ hμ j i hlt (by omega) he.symm
   obtain ⟨μ, hμ⟩ := IsAlgClosed.exists_pow_nat_eq a (Nat.factorial_pos N)
   have hμ0 : μ ≠ 0 := by
     rintro rfl

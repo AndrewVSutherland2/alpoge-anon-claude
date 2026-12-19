@@ -43,7 +43,7 @@ theorem continuousLinearMapProj {K v g g' : FlipCondition n A} (u : IsUnit K.det
 end
 
 variable {p : ℕ} {e : Loc p} (v : IsRegularIsAdicCompleteCondition p e.w.V) {π : e.w.V} {Λ : ChevalleyGroups.LtImpl e.l}
-theorem subgroupEquivEval {ι : Type} [Finite ι] {f : ι → e.w.V} {r : ℝ} (tendstoGtAtTop : 0 ≤ r) (h : ∀ i, e.v.ν (f i) ≤ r) : ∃ t : e.w.V, e.v.ν t ≤ r ∧ ∀ i, t ∣ f i :=
+theorem exists_common_divisor_le {ι : Type} [Finite ι] {f : ι → e.w.V} {r : ℝ} (tendstoGtAtTop : 0 ≤ r) (h : ∀ i, e.v.ν (f i) ≤ r) : ∃ t : e.w.V, e.v.ν t ≤ r ∧ ∀ i, t ∣ f i :=
   let ⟨t, a, _, b⟩ := valuationBound 0 f; ⟨t, a.elim (fun u => u ▸ (map_zero e.v.ν).trans_le tendstoGtAtTop) fun ⟨i, u⟩ => u ▸ h i, b⟩
 variable (e) in
 def supIdentity {A : Type} [CommRing A] (w : Fin e.s.m → A) : MatrixMvPolynomialCondition e.s.N A := ∑ k, w k • Pi.single (e.s.low k).1 1
@@ -91,7 +91,7 @@ theorem bindEqAdd {n : ℕ} (d : (p : e.w.V) ∣ π) (T : MatrixMvPolynomialCond
   convert c i using 1
   simp only [Pi.sub_apply] at hb u
   linear_combination hb + u
-theorem evalDistinctEqComapSubmodule (γ : TwoFamGenSymData e.H e.μ e.w.V) (d : (p : e.w.V) ∣ π) {M : FlipCondition e.s.N e.w.V} (a : DerivationSubmoduleDiagonalCondition e.H ⊤ (1 + π • M)) (Λ : ChevalleyGroups.LtImpl e.l) :
+theorem exists_parabolic_exp_factorization (γ : TwoFamGenSymData e.H e.μ e.w.V) (d : (p : e.w.V) ∣ π) {M : FlipCondition e.s.N e.w.V} (a : DerivationSubmoduleDiagonalCondition e.H ⊤ (1 + π • M)) (Λ : ChevalleyGroups.LtImpl e.l) :
     ∃ ζ ω : MatrixMvPolynomialCondition e.s.N e.w.V → MatrixMvPolynomialCondition e.s.N e.w.V, ∀ z, SubmoduleCondition e.H e.μ Λ z → SubmoduleCondition e.H e.μ Λ (ζ z) ∧ SubmoduleCondition e.H e.μ ⊤ (ω z) ∧
       AddSubgroupMonoEqZeroOfNegEqZeroOf e.H e.μ (ex e.H (-ω z) * (1 + π • M) * ex e.H (ζ z)) ∧
       (∀ i, (e.H.wt i ∈ Λ → ω z i = z i) ∧ π ∣ (ω z - z) i ∧ π ∣ (ζ z - z) i) ∧ ∀ t z', SubmoduleCondition e.H e.μ Λ z' →
@@ -105,7 +105,7 @@ theorem evalDistinctEqComapSubmodule (γ : TwoFamGenSymData e.H e.μ e.w.V) (d :
       refine comapValuation _ ?_
       rw [← ringHomMapMulVecEq _ (ex _ _), ← ringHomMapMulVecEq _ (ex _ _), γ.expIdentity_6, γ.expIdentity_6, mapNegComapValuationEq k, comapValuation M (coeffIdentity rfl h)]
   have lo : ∀ {Z : MatrixMvPolynomialCondition e.s.N e.w.V} (c : e.w.V) Z' W, SubmoduleCondition e.H e.μ Λ Z → SubmoduleCondition e.H e.μ ⊤ (Z + c • Ψ Z' W) := fun c Z' W h =>
-    matrixMulVecDiagonal (by rw [hΨ, mulVec_add, matrixEqZ h, mulVec_smul, mulVec_mulVec _ _ (matrixInProof_40 _ _ _), SubmoduleSystem]) fun _ _ => trivial
+    matrixMulVecDiagonal (by rw [hΨ, mulVec_add, matrixEqZ h, mulVec_smul, mulVec_mulVec _ _ (matrixInProof_40 _ _ _), weightProjection_mul_self]) fun _ _ => trivial
   obtain ⟨A, hA⟩ : ∃ A : FlipCondition e.s.N e.w.V, ∀ x i, (A *ᵥ x) i = if e.H.wt i ∈ Λ then x i else 0 :=
     ⟨diagonal fun i => if e.H.wt i ∈ Λ then 1 else 0, fun x i => by simp [mulVec_diagonal]⟩
   have a1 : ∀ {x}, SubmoduleCondition e.H e.μ Λ x → A *ᵥ x = x := fun h => funext fun i => (hA _ i).trans
@@ -139,7 +139,7 @@ theorem evalDistinctEqComapSubmodule (γ : TwoFamGenSymData e.H e.μ e.w.V) (d :
     · rw [Matrix.map_mul, Matrix.map_mul, show (1 + π • M).map (mk _) = (1 : FlipCondition _ e.w.V).map (mk _) from Matrix.ext fun i j =>
         (map_add _ _ _).trans (add_eq_left.2 (z _)), γ.expIdentity_6 _ (-W), mapNegComapValuationEq (show mk _ ∘ W = mk _ ∘ Z from q' ▸ funext fun i =>
         (map_add _ _ _).trans (add_eq_left.2 (z _))), ← γ.expIdentity_6, ← Matrix.map_mul, ← Matrix.map_mul, mul_one, γ.unfoldExpNegEq l1, ← sumIdentity_24, renameEqCoeff,
-        mul_one, SubmoduleSystem, add_sub_cancel]
+        mul_one, weightProjection_mul_self, add_sub_cancel]
       exact isUnit_one.map (mk _).mapMatrix
     · rw [← mulVec_mulVec, ← mulVec_mulVec, γ.addIdentity_65 l1, add_mulVec, one_mulVec, smul_mulVec, mulVec_add, mulVec_add, mulVec_smul,
         mulVec_smul, ← hΨ, mulVec_add, γ.addIdentity_65 logLeMul, γ.mulEqComap logLeMul expLeNorm, mulVec_add, mulVec_add, γ.matrixEqZero_42, matrixEqZ logLeMul, matrixEqZ expLeNorm, add_assoc, q']

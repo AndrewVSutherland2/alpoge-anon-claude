@@ -123,13 +123,13 @@ theorem liftCondition_152 : LiftCondition_10 := by
   have hG := hL.1
   have hJImpl : ((G^[99] g : ℕ) : ℝ) ≤ J := by
     obtain ⟨g', hg', iffInProof_2, -⟩ := hTypeInProof_9.2.2
-    exact le_trans (by exact_mod_cast (hG.powLeSize le_rfl hg').trans (hL.2 g')) iffInProof_2.1
+    exact le_trans (by exact_mod_cast (hG.iterate_mono le_rfl hg').trans (hL.2 g')) iffInProof_2.1
   have hJ0Impl : 0 ≤ J := le_trans (Nat.cast_nonneg _) hJImpl
-  have hle2 : g ≤ G g := (hG.valuationStrictBound_2 g).le
-  have hle3 : G g ≤ G (G g) := (hG.valuationStrictBound_2 _).le
+  have hle2 : g ≤ G g := (hG.lt_apply g).le
+  have hle3 : G g ≤ G (G g) := (hG.lt_apply _).le
   have hByIdentity_204 : X.DisjointSubgroupEquivCondition G (G (G g)) J :=
     hGHsize G G' X g (G (G g)) 2 J hG (hle2.trans hle3) le_rfl
-      (fun b _ => (hG.powLeSize (by norm_num) le_rfl).trans (hL.2 b)) hTypeInProof_9
+      (fun b _ => (hG.iterate_mono (by norm_num) le_rfl).trans (hL.2 b)) hTypeInProof_9
   have hFinsumAddDistrib := (val X (G (G g)) J).1 hByIdentity_204
   have hSizeDimIdentity_2 : X.IntermediateFieldValMaskMaskData (G g) (G (G g)) J := by
     unfold EtaleCoordinates.IntermediateFieldValMaskMaskData at hFinsumAddDistrib ⊢
@@ -173,10 +173,10 @@ theorem liftCondition_152 : LiftCondition_10 := by
   have hM : G (G g) * (G (G g) + 2) * (2 * (g + 1)) ≤ G^[99] g := by
     have a : G (G g) ≤ G^[2] g := le_rfl
     have two : 2 ≤ G^[2] g := le_trans (by norm_num) (hG.powBoundInProof_7 g)
-    have c : G (G g) + 2 ≤ G^[3] g := hG.add_memInProof a two
-    have d : G (G g) * (G (G g) + 2) ≤ G^[4] g := hG.mulLeMax (hG.up a (by norm_num)) c
+    have c : G (G g) + 2 ≤ G^[3] g := hG.add_le_iterate_succ a two
+    have d : G (G g) * (G (G g) + 2) ≤ G^[4] g := hG.mul_le_iterate_succ (hG.up a (by norm_num)) c
     have e : 2 * (g + 1) ≤ G^[4] g := hG.up (i := 1) hN2 (by norm_num)
-    exact hG.up (hG.mulLeMax d e) (by norm_num)
+    exact hG.up (hG.mul_le_iterate_succ d e) (by norm_num)
   have hg1 : (0 : ℝ) < g + 1 := by positivity
   have hLogBound : (2 : ℝ) * (g + 1) ≤ G (G g) + 1 := by
     exact_mod_cast (by omega : 2 * (g + 1) ≤ G (G g) + 1)

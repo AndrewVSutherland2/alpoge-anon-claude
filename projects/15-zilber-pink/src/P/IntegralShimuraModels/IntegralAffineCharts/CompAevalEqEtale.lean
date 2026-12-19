@@ -40,7 +40,7 @@ theorem aevalEqZero_6 [IsDomain B] [CharZero B] (d : Derivation ℤ B B) {r : B}
 variable {s : DepTauCardDepData} {P : RangeIsAlgClosedCondition A s.N n} {φ : A →+* B} {g : FlipCondition s.N B}
 include ψ in
 theorem subfieldInProof_18 (h : subfieldInProof_2 s B) : subfieldInProof_2 s B' := ⟨map_ofNat ψ 2 ▸ h.1.map ψ, by
-  rw [show isKillingDistinct s.L B' = ψ.mapMatrix (isKillingDistinct s.L B) from Matrix.ext fun _ _ => (map_intCast ψ _).symm, ← RingHom.map_det]
+  rw [show killingMatrix s.L B' = ψ.mapMatrix (killingMatrix s.L B) from Matrix.ext fun _ _ => (map_intCast ψ _).symm, ← RingHom.map_det]
   exact h.2.map ψ⟩
 theorem mapMatrixMulIdentity (h : matrixSubmoduleZMod P φ g) : matrixSubmoduleZMod P (ψ.comp φ) (g.map ψ) := by
   refine ⟨h.1.map ψ.mapMatrix, fun x => (mulIdentity_161 ψ h.2.1 x).trans (congrArg (fun c => continuousInProof_2 c _ * _) (funext fun i =>

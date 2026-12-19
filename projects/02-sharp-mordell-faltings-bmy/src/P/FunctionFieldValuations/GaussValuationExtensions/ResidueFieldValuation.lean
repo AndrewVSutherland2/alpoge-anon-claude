@@ -55,7 +55,7 @@ theorem valuationIdentity_249 [IsAlgClosed K] (V : OrderEmbOfFinCondition L W) {
   refine ⟨b, aEqB_12 (Nat.succ_ne_zero m) ?_⟩
   rw [h3, ← map_pow, ← map_pow, hb, map_div₀, map_div₀]
 
-theorem valueImpl [IsAlgClosed K] [AlgebraicFunctionFields.V.submoduleInProof_4 K L] [IsAlgClosed (ResidueField W)] (V : OrderEmbOfFinCondition L W) (x : L) :
+theorem exists_valuation_eq_algebraMap [IsAlgClosed K] [AlgebraicFunctionFields.V.submoduleInProof_4 K L] [IsAlgClosed (ResidueField W)] (V : OrderEmbOfFinCondition L W) (x : L) :
     ∃ a : K, V.V.valuation x = V.V.valuation (algebraMap K L a) := by
   classical
   rcases eq_or_ne x 0 with rfl | x0

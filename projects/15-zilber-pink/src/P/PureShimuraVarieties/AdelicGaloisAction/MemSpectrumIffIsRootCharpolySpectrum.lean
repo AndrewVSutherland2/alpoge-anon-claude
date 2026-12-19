@@ -25,7 +25,7 @@ theorem matrixSumApplyEq_4 (x : MatrixMvPolynomialCondition n K) : ad L K' (toRi
   show ad L K' (τ ∘ x) i j = _ by simp [ad, Matrix.sum_apply]
 theorem mulVecDotProductEq_21 (x y : MatrixMvPolynomialCondition n K) : ad L K' (toRingHomInProof τ x) *ᵥ toRingHomInProof τ y = toRingHomInProof τ (ad L K x *ᵥ y) := by rw [mulVecDotProductEq_29, matrixSumApplyEq_4]
 theorem mulVecDotProductEq_23 (x y : MatrixMvPolynomialCondition n K) : subalgebraInProof_15 L (toRingHomInProof τ x) (toRingHomInProof τ y) = τ (subalgebraInProof_15 L x y) :=
-  show (τ ∘ x) ⬝ᵥ isKillingDistinct L K' *ᵥ (τ ∘ y) = τ (x ⬝ᵥ isKillingDistinct L K *ᵥ y) by simp [isKillingDistinct, mulVec, dotProduct]
+  show (τ ∘ x) ⬝ᵥ killingMatrix L K' *ᵥ (τ ∘ y) = τ (x ⬝ᵥ killingMatrix L K *ᵥ y) by simp [killingMatrix, mulVec, dotProduct]
 theorem rangeIdentityMembership_2 (m : x ∈ rangeIdentity_2 L h) : toRingHomInProof τ x ∈ rangeIdentity_2 L (toRingHomInProof τ h) := Submodule.mem_comap.1 (vMemW _ (fun i _ v e => Submodule.mem_comap.2
   (rangeIdentityIffSubgroup.2 (vMemSubgroup_2 (i := i) trivial (by rw [mulVecDotProductEq_21, e, Int.cast_smul_eq_zsmul, Int.cast_smul_eq_zsmul, map_zsmul])))) (rangeIdentityIffSubgroup.1 m))
 theorem rangeIdentityIff : toRingHomInProof τ x ∈ rangeIdentity_2 L (toRingHomInProof τ h) ↔ x ∈ rangeIdentity_2 L h := ⟨fun m => by simpa only [xIdentity_209] using rangeIdentityMembership_2 τ.symm m, rangeIdentityMembership_2 τ⟩
@@ -58,13 +58,13 @@ theorem polynomialInProof_3.mvPolynomialIsHomogeneous_2 {ε : FlipCondition n K}
   rw [p.colIdentity, (p.pr x).2.2, (p.pr x).2.2, (p.pr _).2.1 (p.pr y).1]
 theorem polynomialInProof_3.idImpl {ε : FlipCondition n K} (p : polynomialInProof_3 L U V a ε) : idealMvPolynomial_6 L U := fun x y m => by rw [← (p.pr y).2.1 m, ← (p.pr x).2.2]; exact (p.pr _).1
 variable (L U V a) in
-def PostCarrier : Prop := ∃ x, x ∈ V ∧ ad L K a *ᵥ x = 0 ∧ (¬ ∀ v, v ∈ U → v ∈ rangeIdentity_2 L x) ∧ ∃ W : adjoinFiniteDimensional n K, (∀ v, v ∈ W → v ∈ U ∧ v ∈ rangeIdentity_2 L x) ∧
+def HasInvariantSubspaceWithNilpotent : Prop := ∃ x, x ∈ V ∧ ad L K a *ᵥ x = 0 ∧ (¬ ∀ v, v ∈ U → v ∈ rangeIdentity_2 L x) ∧ ∃ W : adjoinFiniteDimensional n K, (∀ v, v ∈ W → v ∈ U ∧ v ∈ rangeIdentity_2 L x) ∧
   (∀ u v, u ∈ V → v ∈ W → ad L K u *ᵥ v ∈ W) ∧ ∃ z, z ∈ W ∧ ¬ z = 0 ∧ IsNilpotent (ad L K z)
-theorem PostCarrier.map (o : PostCarrier L (U.comap (toRingHomInProof τ.symm)) (V.comap (toRingHomInProof τ.symm)) (toRingHomInProof τ a)) : PostCarrier L U V a := by
-  simp only [PostCarrier, (surjectiveInProof_43 τ).forall, (surjectiveInProof_43 τ).exists, Submodule.mem_comap, mulVecDotProductEq_21, xIdentity_209, iffXIdentityMapZero, rangeIdentityIff] at o
+theorem HasInvariantSubspaceWithNilpotent.map (o : HasInvariantSubspaceWithNilpotent L (U.comap (toRingHomInProof τ.symm)) (V.comap (toRingHomInProof τ.symm)) (toRingHomInProof τ a)) : HasInvariantSubspaceWithNilpotent L U V a := by
+  simp only [HasInvariantSubspaceWithNilpotent, (surjectiveInProof_43 τ).forall, (surjectiveInProof_43 τ).exists, Submodule.mem_comap, mulVecDotProductEq_21, xIdentity_209, iffXIdentityMapZero, rangeIdentityIff] at o
   obtain ⟨x, x1, x2Impl, powBoundInProof_2, W, w1Impl, w2Impl, z, z1Impl, z2Impl, powMemAddSubmonoid⟩ := o
   exact ⟨x, x1, x2Impl, powBoundInProof_2, W.comap (toRingHomInProof τ), w1Impl, w2Impl, z, z1Impl, z2Impl, (IsNilpotent.map_iff τ.mapMatrix.injective).1 (by rwa [matrixSumApplyEq_4] at powMemAddSubmonoid)⟩
-variable [CharZero K] [IsAlgClosed K] (hJImpl : J ∈ pts L)
+variable [CharZero K] [IsAlgClosed K] (hJImpl : J ∈ periodPoints L)
 include hJImpl
 theorem isNilpotentIdentity_4 (s : ∀ v ∈ V, ad L K x *ᵥ v ∈ V) (m : x ∈ V) (m' : y ∈ V) (d : ad L K x *ᵥ y ≠ 0) :
     ∃ z, z ∈ V ∧ ¬ z = 0 ∧ IsNilpotent (ad L K z) := by
@@ -82,7 +82,7 @@ theorem isNilpotentIdentity_4 (s : ∀ v ∈ V, ad L K x *ᵥ v ∈ V) (m : x �
     obtain rfl : t = 0 := by_contra fun z => k (rtImpl w x t z g.symm)
     rw [← neg_eq_zero, ← vecMulTransposeDotProductMulVecEq, valueEqZero_82 (g.symm.trans (zero_smul K x)), zero_dotProduct]
 theorem polynomialIff_9 {ε : FlipCondition n K} (e1 : ε * ε = ε) (e2 : ∀ a, ε * ad L K a = ad L K a * ε) (e3Impl : IsComplToBilinCondition L (LinearMap.range ε.mulVecLin))
-    (measureInProof_2 : a ∈ LinearMap.range ε.mulVecLin) (H : PlaceSubmoduleCondition L (LinearMap.range ε.mulVecLin) U a h V) :
+    (argumentInProof_487 : a ∈ LinearMap.range ε.mulVecLin) (H : PlaceSubmoduleCondition L (LinearMap.range ε.mulVecLin) U a h V) :
     ∃ c, polynomialInProof_3 L (LinearMap.range ε.mulVecLin) V c ε ∧ ∀ x, x ∈ isMaximalIffAlgebraMap L (LinearMap.range ε.mulVecLin) a ↔ x ∈ V ∧ ad L K c *ᵥ x = 0 := by
   classical
   have pr : ∀ x, ε *ᵥ x ∈ LinearMap.range ε.mulVecLin ∧ (x ∈ LinearMap.range ε.mulVecLin → ε *ᵥ x = x) ∧
@@ -113,7 +113,7 @@ theorem polynomialIff_9 {ε : FlipCondition n K} (e1 : ε * ε = ε) (e2 : ∀ a
     rw [mulIdentityNegZeroEq, ← sub_add_cancel y (M *ᵥ ad L K a *ᵥ y), map_add, LinearMap.add_apply, t2 _ (Submodule.mem_sup_left
       ⟨sub_mem o (adjoinLeSubmodule m1 (i a) _ (i a y o)), (prodEqMul y).1⟩), (prodEqMul y).2, mulIdentity_83, mulVec_sub, g, valueEqZero_82 (valueEqZero_130 hJImpl t1.2 caImpl)]
     simp
-  have ac : ∀ x, ad L K c *ᵥ x = 0 → ad L K a *ᵥ x = 0 := fun x => valueEqZero_130 hJImpl (k a measureInProof_2 (valueEqZero_5 a) caImpl).2
+  have ac : ∀ x, ad L K c *ᵥ x = 0 → ad L K a *ᵥ x = 0 := fun x => valueEqZero_130 hJImpl (k a argumentInProof_487 (valueEqZero_5 a) caImpl).2
   have q : ∀ x, x ∈ isMaximalIffAlgebraMap L I a ↔ x ∈ V ∧ ad L K c *ᵥ x = 0 := fun x => ⟨fun f => ⟨((tor x).1 f).1, valueEqZero_82 (valueEqZero_130 hJImpl f.2 (valueEqZero_82 caImpl))⟩,
     fun f => (tor x).2 ⟨f.1, ac x f.2⟩⟩
   obtain ⟨N, -, n2Impl⟩ := c2.fderivIdentity 0
@@ -122,13 +122,13 @@ theorem polynomialIff_9 {ε : FlipCondition n K} (e1 : ε * ε = ε) (e2 : ∀ a
     topIff_5.2 fun x y e => ⟨f x y e.1, i x y e.2⟩⟩ inf_le_right o).1, ⟨fun x f => (v1 f).1, fun f => v2 (le_antisymm
       (v1.trans inf_le_left) f), spanBoundSubmodule, fun x y f g => s x f y g⟩, nd, fun x => ⟨fun f => by rw [← n2Impl, f, mulVec_zero],
     fun y f g => valueEqZero_130 hJImpl (k x f (ac x g) g).2⟩, fun x f g => ((q x).1 ((tor x).2 ⟨f, valueEqZero_82 (g a
-      ((tor a).1 ⟨measureInProof_2, Algebra.self_mem_adjoin_singleton K _⟩).1 caImpl)⟩)).2, fun W f x g g' => Submodule.span_le.2
+      ((tor a).1 ⟨argumentInProof_487, Algebra.self_mem_adjoin_singleton K _⟩).1 caImpl)⟩)).2, fun W f x g g' => Submodule.span_le.2
     (fun t o => f t ((q t).1 o.1).1 ((q t).1 o.1).2 (Submodule.eq_top_iff'.1 o.2)) (it ((q x).2 ⟨g, g'⟩))⟩, q⟩
 end
 
 section
 open LieAlgebra
-variable (hJImpl : J ∈ pts L) {U V : adjoinFiniteDimensional n ℂ} {a : MatrixMvPolynomialCondition n ℂ} {ε : FlipCondition n ℂ} (p : polynomialInProof_3 L U V a ε)
+variable (hJImpl : J ∈ periodPoints L) {U V : adjoinFiniteDimensional n ℂ} {a : MatrixMvPolynomialCondition n ℂ} {ε : FlipCondition n ℂ} (p : polynomialInProof_3 L U V a ε)
 include hJImpl p
 theorem killingFormIdentity_2 {w : MatrixMvPolynomialCondition n ℂ} (ne : ε *ᵥ w ≠ 0) : ∃ (G : Type) (_ : LieRing G) (_ : LieAlgebra ℂ G) (_ : FiniteDimensional ℂ G)
     (_ : IsSimple ℂ G) (_ : IsKilling ℂ G) (j : G →ₗ[ℂ] MatrixMvPolynomialCondition n ℂ) (π : MatrixMvPolynomialCondition n ℂ →ₗ[ℂ] G), (∀ x, π (j x) = x) ∧ (∀ v, j (π v) = ε *ᵥ v) ∧
@@ -142,9 +142,9 @@ theorem killingFormIdentity_2 {w : MatrixMvPolynomialCondition n ℂ} (ne : ε *
   have hVNotMem : ∀ x y, π (PureShimura.ad L ℂ x *ᵥ y) = ⁅π x, π y⁆ := fun x y => Subtype.ext (p.mvPolynomialIsHomogeneous_2 x y)
   have cenImpl : ∀ x : G, (∀ y : G, ⁅x, y⁆ = 0) → x.1 = 0 := fun x f => wEqZero_4 hJImpl p.idImpl x.2 fun y g => congrArg Subtype.val (f ⟨y, g⟩)
   have : IsSimple ℂ G := ⟨fun N => or_iff_not_imp_left.2 fun z => by
-    obtain ⟨w, w1Impl, finsuppStrictBound⟩ : ∃ w ∈ N, w ≠ 0 := by simpa [LieSubmodule.eq_bot_iff] using z
+    obtain ⟨w, w1Impl, argumentInProof_399⟩ : ∃ w ∈ N, w ≠ 0 := by simpa [LieSubmodule.eq_bot_iff] using z
     refine eq_top_iff.2 fun x _ => isUnitInProof_122 x ▸ (p.min (N.toSubmodule.comap π) (fun x y f => show π _ ∈ N by
-      rw [hVNotMem]; exact N.lie_mem f) w (show π _ ∈ N by rwa [isUnitInProof_122]) w.2).resolve_left (fun f => finsuppStrictBound (Subtype.ext f)) x x.2,
+      rw [hVNotMem]; exact N.lie_mem f) w (show π _ ∈ N by rwa [isUnitInProof_122]) w.2).resolve_left (fun f => argumentInProof_399 (Subtype.ext f)) x x.2,
     fun f => ne (cenImpl (π _) (f.trivial _))⟩
   exact ⟨G, inferInstance, inferInstance, inferInstance, this, Top.U.isKillingInProof G, U.subtype, π, isUnitInProof_122, fun _ => rfl, fun _ _ => rfl,
     fun x y => (LinearMap.congr_fun₂ (G.killingForm_eq ℂ _) x y).trans (letIInProof_13 L ℂ _ _)⟩
@@ -159,7 +159,7 @@ theorem lIdentity (σ : valuationSubringArithmeticAction) {c : ℂ} (e : c ∈ s
   exact (pow_three' c).trans (smul_left_injective ℂ v0 t)
 theorem aevalIffInj (mulMemToSubmodule : RangeBoundLieSubalgebraCondition) (minpolyIdentity : CharZeroCardCondition) {E r} {A : Matrix (Fin r) (Fin r) ℤ} (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤) (cm : FiniteDimensionalStarCondition E)
     (sumLeMul : ¬ Ab A (Set.range P.μ)) {σ₀ : valuationSubringArithmeticAction} (u : P.μ σ₀ ≠ 0) (ne : ∀ i, ε *ᵥ P.e i ≠ 0)
-    (e : ∀ σ, ∃ x, x ∈ V ∧ PureShimura.ad L ℂ a *ᵥ x = 0 ∧ AtTopCondition L (ε *ᵥ S σ (-I • comapIdentity J)) x) : PostCarrier L U V a := by
+    (e : ∀ σ, ∃ x, x ∈ V ∧ PureShimura.ad L ℂ a *ᵥ x = 0 ∧ AtTopCondition L (ε *ᵥ S σ (-I • comapIdentity J)) x) : HasInvariantSubspaceWithNilpotent L U V a := by
   obtain ⟨G, _, _, _, _, _, j, π, j1Impl, j2Impl, hValuationSubringGtPowerSeries, hPowerSeriesGt⟩ := killingFormIdentity_2 hJImpl p (ne ⟨0, P.aevalIff_3.2⟩)
   have inj : Function.Injective j := Function.LeftInverse.injective j1Impl
   have j0Impl : ∀ x, j x = 0 ↔ x = 0 := fun x => map_eq_zero_iff j inj
@@ -259,15 +259,15 @@ theorem comapIdentity_56 {x y : MatrixMvPolynomialCondition D.n ℝ} (a : x ∈ 
     refine Submodule.smul_mem _ _ (neg_mem (vMemSubgroup_2 (i := 1) one_pos ?_))
     rw [matrixMapSmulEq, smul_mulVec, show ad D.L ℂ (comapIdentity _) *ᵥ _ = _ from comapIdentityIdentity_16 (yMemPts b) c, smul_smul]; simp
 
-theorem measureMem (l1 : SiegelModularVarieties.coefficientNormImpl) (on : SymplecticEmbeddingZilberPink.ForAllDataFrameCondition_2) (fullEqSingle : PtsCondition) (evalEqFderiv : SubringCharZeroCondition) (minpolyIdentity : CharZeroCardCondition) (mulMemToSubmodule : RangeBoundLieSubalgebraCondition) : PrimeIntermediateFieldCondition := by
-  intro D l _ ε U a measureInProof_2 h V y hy smImpl notBallCountable ⟨e1, e2, e3Impl⟩ H ht
+theorem measureMem (l1 : SiegelModularVarieties.ComplexStructureFacts) (on : SymplecticEmbeddingZilberPink.ForAllDataFrameCondition_2) (fullEqSingle : PtsCondition) (argumentInProof_463 : SubringCharZeroCondition) (minpolyIdentity : CharZeroCardCondition) (mulMemToSubmodule : RangeBoundLieSubalgebraCondition) : PrimeIntermediateFieldCondition := by
+  intro D l _ ε U a argumentInProof_487 h V y hy smImpl notBallCountable ⟨e1, e2, e3Impl⟩ H ht
   obtain ⟨J, j1Impl, E, r, A, cm, P, -⟩ := fullEqSingle D.n D.L D.y₀ D.mem ⟨Nat.pos_of_ne_zero fun z => smImpl.1
     (funext fun i => (Fin.cast z i).elim0), smImpl.2⟩
   have hJImpl := yMemPts j1Impl
-  obtain ⟨J0Impl, sumLeMul⟩ := not_or.1 fun f => notBallCountable (((evalEqFderiv _ _ J hJImpl E r A P cm).1 f).imp fun g => Exists.imp fun m ⟨c⟩ =>
+  obtain ⟨J0Impl, sumLeMul⟩ := not_or.1 fun f => notBallCountable (((argumentInProof_463 _ _ J hJImpl E r A P cm).1 f).imp fun g => Exists.imp fun m ⟨c⟩ =>
     Top.U.connectedComponentInNonemptyIffMem l1 on c ((connectedComponentInEqPtsEq j1Impl).ge (mem_connectedComponentIn D.mem)))
   obtain ⟨σ₀, u⟩ := Top.U.valueNeZero_34 P hJImpl J0Impl
-  obtain ⟨c, p, q⟩ := polynomialIff_9 hJImpl e1 e2 e3Impl measureInProof_2 H
+  obtain ⟨c, p, q⟩ := polynomialIff_9 hJImpl e1 e2 e3Impl argumentInProof_487 H
   obtain ⟨τ, i, ne⟩ : ∃ (τ : SpecialClosureComplexity.intermediateFieldInProof_12 l ≃+* ℂ) (i : Fin r), ε.map τ *ᵥ P.e i ≠ 0 := by
     obtain ⟨τ⟩ := PureShimura.E.ContinuousMapMemZmultiplesOfPrimeTheory.exists_iso (p := l)
     by_contra! z
@@ -282,7 +282,7 @@ theorem measureMem (l1 : SiegelModularVarieties.coefficientNormImpl) (on : Sympl
     {i | ε.map τ *ᵥ P.e i ≠ 0} ⟨i, ne⟩ fun i f j g z => smul_ne_zero (Int.cast_ne_zero (α := ℂ).2 g) f (by
       rw [← mulVec_smul, ← (triImpl P).he, fderivIdentityEvalEq, fderivIdentityEvalEq, ← p'.colIdentity, ← p'.colIdentity, z, valueEqZero, zero_mulVec, valueEqZero, zero_mulVec]))) fun σ => by
     obtain ⟨s, Z, z1Impl, z2Impl⟩ := ht (σ.trans τ.symm)
-    obtain ⟨x, x1, x2Impl⟩ := measureTor _ D.L _ _ ⟨J, hJImpl⟩ e3Impl U a measureInProof_2 h V H _ z2Impl
+    obtain ⟨x, x1, x2Impl⟩ := measureTor _ D.L _ _ ⟨J, hJImpl⟩ e3Impl U a argumentInProof_487 h V H _ z2Impl
     have k : ∀ t : List (FlipCondition D.n ℂ), (∀ M ∈ t, ∀ v, AtTopCondition D.L (M *ᵥ v) v) → AtTopCondition D.L (t.prod *ᵥ (-I • comapIdentity y)) (-I • comapIdentity J) := fun t => by
       induction t with
       | nil => exact fun _ => by rw [List.prod_nil, one_mulVec]; exact comapIdentity_56 j1Impl hy

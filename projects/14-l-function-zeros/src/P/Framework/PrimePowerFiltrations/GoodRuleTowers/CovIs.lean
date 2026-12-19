@@ -18,7 +18,7 @@ theorem finsuppLapply_2 (i : ℕ) : IsNonzeroFinitelySupported p (Finsupp.lapply
   · simpa using LinearMap.congr_fun h (Finsupp.single i 1)
   · simp [e, Finsupp.single_apply, hn.symm]
 theorem finsuppLapply_4 (hγ : IsBoundedWeight p γ) (hy : B.SuccCondition y) {i : ℕ} (hd : d i ≠ 0) :
-    RadialMetricAction.IdealIndRenameBindData (B.F γ d) (B.H γ (Finsupp.lapply i)) y :=
+    RadialMetricAction.ConePairingsCancelAt (B.F γ d) (B.H γ (Finsupp.lapply i)) y :=
   ((B.topInProof hγ (finsuppLapply_2 i) hd).sEqStep y).1 ((hy.coneAckMembershipNe hγ).2.2 d _ (finsuppLapply_2 i) hd)
 theorem dFunLikeNeIffEq (hγ : IsBoundedWeight p γ) (hy : B.SuccCondition y) (hy' : B.SuccCondition y') (hd : d ≠ 0) :
     (y ⊞₂ B.F γ d) ⊞₂ y' = (y ⊞₂ y') ⊞₂ B.F γ d := by
@@ -26,20 +26,20 @@ theorem dFunLikeNeIffEq (hγ : IsBoundedWeight p γ) (hy : B.SuccCondition y) (h
     by_contra! h0
     exact hd (Finsupp.ext h0)
   have o := B.topInProof hγ (finsuppLapply_2 i) hi
-  rw [boxMidIdentityEq _ y', ← RadialMetricAction.IdealIndRenameBindData.elimInProof o (finsuppLapply_4 hγ hy' hi) (finsuppLapply_4 hγ hy hi),
+  rw [boxMidIdentityEq _ y', ← RadialMetricAction.ConePairingsCancelAt.elimInProof o (finsuppLapply_4 hγ hy' hi) (finsuppLapply_4 hγ hy hi),
     boxMidIdentityEq y' y]
 theorem indNeZeroEq (hγ : IsBoundedWeight p γ) (hy : B.SuccCondition y) (hy' : B.SuccCondition y')
     (ind : LinearIndependent (ZMod p) ![d, d']) {i : ℕ} (hd : d i ≠ 0) (hd' : d' i = 0) :
     (y ⊞₂ B.F γ d) ⊞₂ (y' ⊞₂ B.F γ d') = (y ⊞₂ y') ⊞₂ (B.F γ d ⊞₂ B.F γ d') := by
   have hIndDistinct : d' ≠ 0 := by simpa using ind.ne_zero 1
   have o := B.topInProof hγ (finsuppLapply_2 i) hd
-  have q : RadialMetricAction.IdealIndRenameBindData (B.F γ d) (B.H γ (Finsupp.lapply i)) (B.F γ d') := by
-    rw [RadialMetricAction.IdealIndRenameBindData, matrixIdentity, B.matrixEqZero_7 hγ hγ ind,
+  have q : RadialMetricAction.ConePairingsCancelAt (B.F γ d) (B.H γ (Finsupp.lapply i)) (B.F γ d') := by
+    rw [RadialMetricAction.ConePairingsCancelAt, matrixIdentity, B.matrixEqZero_7 hγ hγ ind,
       B.matrixEqZero_13 hγ hγ (finsuppLapply_2 i) hIndDistinct (by simpa using hd'), add_zero]
-  have hz := RadialMetricAction.IdealIndRenameBindData.box o (finsuppLapply_4 hγ hy' hd) q
-  have hyyImpl := RadialMetricAction.IdealIndRenameBindData.box o (finsuppLapply_4 hγ hy' hd) (finsuppLapply_4 hγ hy hd)
-  rw [boxMidIdentityEq (y ⊞₂ B.F γ d), ← RadialMetricAction.IdealIndRenameBindData.elimInProof o hz (finsuppLapply_4 hγ hy hd),
-    dFunLikeNeIffEq hγ hy' hy hIndDistinct, RadialMetricAction.IdealIndRenameBindData.elimInProof o hyyImpl q, boxMidIdentityEq y' y, boxMidIdentityEq (B.F γ d')]
+  have hz := RadialMetricAction.ConePairingsCancelAt.box o (finsuppLapply_4 hγ hy' hd) q
+  have hyyImpl := RadialMetricAction.ConePairingsCancelAt.box o (finsuppLapply_4 hγ hy' hd) (finsuppLapply_4 hγ hy hd)
+  rw [boxMidIdentityEq (y ⊞₂ B.F γ d), ← RadialMetricAction.ConePairingsCancelAt.elimInProof o hz (finsuppLapply_4 hγ hy hd),
+    dFunLikeNeIffEq hγ hy' hy hIndDistinct, RadialMetricAction.ConePairingsCancelAt.elimInProof o hyyImpl q, boxMidIdentityEq y' y, boxMidIdentityEq (B.F γ d')]
 end WeightedProjectiveModel
 
 private theorem iffSubmoduleValuationBound {I : Finset MixedAlphabetIndex} {a b : MixedSampleSpace} : outsidePartition I a b ↔ ∀ n ∉ I, a n = b n :=
@@ -94,14 +94,14 @@ theorem subfieldInProof_3.topInProof_2 (hΦ : subfieldInProof_3 O u Φ) : IsPola
   have on : RenamingDisjointCondition (flatInProof p j 0 1) (submoduleZMod_27 D η l j) :=
     (isClosedInProof _).1.box _ (((generalPositionSubmoduleZMod_2 0).renamingZIdentity (n₀.eqv.aevalEqU u₀)).mono Finset.subset_union_left) _
       (((generalPositionSubmoduleZMod_2 1).renamingZIdentity (n₁.eqv.aevalEqU u₁)).mono Finset.subset_union_right)
-  have isOpenMemTarget : IsAsymptotic Ξ Φ (submoduleZMod_27 D η l j) := by
+  have argumentInProof_479 : IsAsymptotic Ξ Φ (submoduleZMod_27 D η l j) := by
     rw [IsAsymptotic, R.two 0 (by norm_num) 1 (by norm_num) zero_ne_one Φ _ hΦ.on on]
     exact hΦ.isOpenMemTarget
   have comapBoundZeroLeOneLe : L2Filtration.PairingsCancelOnSteps Ξ hyInProof_2 (submoduleZMod_27 D η l j) :=
     (evalIffSmul R.topInProof).box _
       (R.submoduleZMod_35 D (exactsConst (unfoldFunProp η l)) (a := 0) (by norm_num)) _
       (R.submoduleZMod_35 D (exactsConst zero) (a := 1) (by norm_num))
-  have := IsAsymptotic.topInProof_2 R.topInProof comapBoundZeroLeOneLe isOpenMemTarget (matrixCondition_12 n₀ n₁ (generalPositionSubmoduleZMod zero_ne_one).valuationIdentity_2) R.inv 0
+  have := IsAsymptotic.topInProof_2 R.topInProof comapBoundZeroLeOneLe argumentInProof_479 (matrixCondition_12 n₀ n₁ (generalPositionSubmoduleZMod zero_ne_one).valuationIdentity_2) R.inv 0
   simpa using this
 include h hG
 theorem eqvSubfieldEq (g : stableGLModPow p j) {a : VectorModPow p j} (ha : reduceModP a ≠ 0) :
@@ -119,7 +119,7 @@ theorem subfieldInProof_3.move (hΦ : subfieldInProof_3 O u Φ) (g : stableGLMod
     rw [← subgroupZModEqMatrixZMod, ← O.T.stepEq, ← LiftingModel.embed, hΦ.grImpl, zModSubmoduleZMod, zModSubmoduleZMod, hb, hs, hb,
       eqvSubfieldEq h hG g (zModNeZero_2 0), eqvSubfieldEq h hG g (zModNeZero_2 1),
       O.actEqMove h hG (unfoldFunProp η l) g (zModNeZero_2 0)]
-  · simp only [FamElimInrDepNilData.subringInProof_3, matrixZModSubgroupZMod_2, inv_smul_smul]
+  · simp only [RenamedBlock.subringInProof_3, matrixZModSubgroupZMod_2, inv_smul_smul]
     exact hΦ.on
 theorem submoduleZModMembership (O : LiftingModel D η l G) (g : stableGLModPow p j) (a : ℕ) :
     G.up (j + 1) (evenForm (column g a)) ∈ subInProof_15 G g :=
@@ -134,7 +134,7 @@ theorem finrankIdentityEqSubmoduleZMod (g : stableGLModPow p j) (a b c d : ℕ) 
   rw [(distIdentity_9 h hG O.T (k.box _ (m a) _ (m b)) (k.box _ (m c) _ (m d))).2.1,
     (distIdentity_9 h hG O.T (m a) (m b)).2.1, (distIdentity_9 h hG O.T (m c) (m d)).2.1]
 private theorem submoduleZModMembership_2 (g : stableGLModPow p j) (s : Finset ℕ) :
-    ∃ K : Set W.M.F, SmulBoxMatrixInfixlData K ∧ ∀ l ∈ s, G.up (j + 1) (evenForm (column g l)) ∈ K := by
+    ∃ K : Set W.M.F, IsPairingAdditiveCone K ∧ ∀ l ∈ s, G.up (j + 1) (evenForm (column g l)) ∈ K := by
   obtain ⟨K, f, m, -⟩ := matrixConditionMembership (SupportSingleSubsetIsDenseTheory.linearIndependentZMod g s)
     (x := fun i : s => G.up (j + 1) (evenForm (column g i))) fun i =>
       ⟨(leSuccSubmoduleZMod h hG).isCentered _ (ConjMetricSpaceTheory.submoduleZModFinrankIdentity_7 g i), (leSuccSubmoduleZMod h hG).eqv.aevalEqU (ConjMetricSpaceTheory.submoduleZModFinrankIdentity_7 g i)⟩
@@ -247,13 +247,13 @@ theorem subfieldInProof_3.aevalEqU (hΦ : subfieldInProof_3 O u Φ) : IsFixedByS
   have hRenaming : ∀ (δ : mixedRenamingGroup) (I : Finset MixedAlphabetIndex), Renaming δ.1 I →
       Disjoint (flatInProof p j (2 * m + 2) (2 * m + 3)) I →
       ∀ (g : stableGLModPow p j) {y : W.M.F}, (matrixZModSubgroupZMod_2 g 0 1).subringInProof_3 y →
-      (matrixZModSubgroupZMod_2 g 0 1).evalEqFderiv = outsidePartition (flatInProof p j (2 * m + 2) (2 * m + 3)) →
+      (matrixZModSubgroupZMod_2 g 0 1).movedOutsidePartition = outsidePartition (flatInProof p j (2 * m + 2) (2 * m + 3)) →
       (∀ ω, evenForm (column g 0) (δ.1 ω) = evenForm (column g 0) ω) → (∀ ω, evenForm (column g 1) (δ.1 ω) = evenForm (column g 1) ω) →
       δ • y = y := by
     intro δ I hδ hd g y hy hc e₀ e₁
     refine yIdentity_8 hy (fun ω => ?_) (fun a b hab => ?_)
     · have e := submoduleZModFinrankIdentity_5 g (zero_ne_one (α := ℕ))
-      rw [FamElimInrDepNilData.Is] at e
+      rw [RenamedBlock.Is] at e
       rw [← e]
       show pairVariables (evenForm (column g 0)) (evenForm (column g 1)) (δ.1 ω) = pairVariables (evenForm (column g 0)) (evenForm (column g 1)) ω
       simp only [pairVariables, e₀, e₁]
@@ -288,9 +288,9 @@ theorem subfieldInProof_3.aevalEqU (hΦ : subfieldInProof_3 O u Φ) : IsFixedByS
     have := congrArg (γ • ·) fl
     simp only [isometrySmulLipschitzWithEq, zIdentity_18, isCartanSubalgebraEqC] at this
     rw [← this, fl]
-  have hFlatIdentity_4 : StepIntegrableCondition W (flatInProof p j (2 * m + 2) (2 * m + 3)) (γ • Φ) :=
+  have hFlatIdentity_4 : StepsMemDisjointStepClosure W (flatInProof p j (2 * m + 2) (2 * m + 3)) (γ • Φ) :=
     ((hΦ.on.mono (Finset.subset_union_right (s₁ := J))).renaming (renamingInProof_5 hJImpl _)).existsMvPolynomialAeval hLeRflIdentity_20
-  have := (distIdentity_21 (B := FamElimInrDepNilData.cardLeMul _) ((subfieldInProof_3.topInProof_2 hΦ).g _) (subringIff.2 hLtSuccSelfIdentity) (iffInvOneOneSmul.2 hFlatIdentity_4)
+  have := (distIdentity_21 (B := RenamedBlock.ofFinset _) ((subfieldInProof_3.topInProof_2 hΦ).g _) (subringIff.2 hLtSuccSelfIdentity) (iffInvOneOneSmul.2 hFlatIdentity_4)
     (iffInvOneOneSmul.2 (hΦ.on.existsMvPolynomialAeval signIdentity.2))).1
   rw [boxMidIdentityEq _ (γ • Φ), boxMidIdentityEq _ Φ, e, dist_self] at this
   exact dist_eq_zero.1 this.symm

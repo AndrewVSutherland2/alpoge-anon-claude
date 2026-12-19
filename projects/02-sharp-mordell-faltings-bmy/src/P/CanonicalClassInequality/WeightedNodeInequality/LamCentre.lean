@@ -114,9 +114,9 @@ theorem lamCentre : CountConditionCondition_6 := by
     set gen := M.gen E.X β' with genInProof_28
     set A : F := ∑ j, E.κ j • lam β' j with hAEqAdd
     have hw0 := hO _ (hc.lift β')
-    set finsuppStrictBound := τ • (A - q) / gen with argInProof_23
+    set argumentInProof_399 := τ • (A - q) / gen with argInProof_23
     have hsplit : matrixZMod E.κ (G β • inrLeValuation E.X M P lam β') =
-        (G β * matrixLog M P β') • (q / gen, 1 / gen) + (G β * (matrixLog M P β' * finsuppStrictBound / algebraMap Ω F τ), 0) := by
+        (G β * matrixLog M P β') • (q / gen, 1 / gen) + (G β * (matrixLog M P β' * argumentInProof_399 / algebraMap Ω F τ), 0) := by
       simp only [matrixZMod, inrLeValuation, Prod.smul_mk, smul_eq_mul, Prod.mk_add_mk, add_zero, Pi.smul_apply]
       rw [argInProof_23, Algebra.smul_def]
       refine Prod.ext ?_ ?_
@@ -134,8 +134,8 @@ theorem lamCentre : CountConditionCondition_6 := by
       · rw [hgen, h, smul_zero]; exact T.zero_mem
     · obtain ⟨j, hj, hPowerSeriesIdentity_5, hAevalIdentity_23, -, hinv⟩ := hd.smooth β' hn
       have hk := hO _ (hc.keep β' j.φ hPowerSeriesIdentity_5)
-      have hConstantCoeffEqZero : j.φ ≠ 0 := fun h => hAevalIdentity_23 (by simp [h])
-      rw [genIdentity_23 E.a E.X.D j.φ q gen (τ • (E.a j.φ - q * E.X.D j.φ)) (algebraMap Ω F τ) hAlgebraMapDistinct_5 hConstantCoeffEqZero hAevalIdentity_23
+      have argumentInProof_407 : j.φ ≠ 0 := fun h => hAevalIdentity_23 (by simp [h])
+      rw [genIdentity_23 E.a E.X.D j.φ q gen (τ • (E.a j.φ - q * E.X.D j.φ)) (algebraMap Ω F τ) hAlgebraMapDistinct_5 argumentInProof_407 hAevalIdentity_23
         (Algebra.smul_def _ _)]
       rw [smul_sub]
       refine T.sub_mem ?_ ?_

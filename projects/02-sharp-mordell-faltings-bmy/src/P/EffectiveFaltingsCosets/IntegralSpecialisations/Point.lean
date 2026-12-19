@@ -83,7 +83,7 @@ def PairCondition_12 (𝒟 : Set ℕ) : Prop := ∀ (P : Pair) (m k N : ℕ) (f 
 
 def UnivDualConditionCondition : Prop := ArithmeticCondition_64 → ∀ d, MatrixDetNumberFieldCondition {d}
 def UnivDualConditionCondition_2 : Prop := ArithmeticCondition_64 → MatrixDetNumberFieldCondition Set.univ
-def AbcRelativeFixedDegreeCondition : Prop := DualCondition_2 → CharZeroIntermediateFieldCondition_11 → ∀ 𝒟, MatrixDetNumberFieldCondition 𝒟 → PairNumberFieldCondition_2 𝒟 fun C L => C * (1 + L)
+def PairInequalityOfAuxPolynomial : Prop := DualCondition_2 → CharZeroIntermediateFieldCondition_11 → ∀ 𝒟, MatrixDetNumberFieldCondition 𝒟 → PairNumberFieldCondition_2 𝒟 fun C L => C * (1 + L)
 def GermCondition : Prop := ∀ 𝒟, (PairNumberFieldCondition_2 𝒟 fun C L => C * (1 + L)) → PairCondition_12 𝒟
 def UniformCondition_4 : Prop := (∀ d, PairNumberFieldCondition_2 {d} fun C L => L + C) → PairCondition_3
 def UniformCondition_15 : Prop := PairCondition_2 → IsCMConditionCurvesCondition
@@ -92,13 +92,13 @@ def MonotoneConditionExplicitCondition : Prop := IsCMConditionCurvesCondition �
 def UniformCondition : Prop := (PairCondition_2 → UniformImpl) ∧ (PairCondition_3 → SharpInequalityAtCondition)
 
 theorem dualContraction_3 (maxInProof_9 : ArithmeticCondition_64) (dual : DualCondition_2) (contraction : CharZeroIntermediateFieldCondition_11) (gate : UnivDualConditionCondition)
-    (algebraicIndependentGtIdeal : AbcRelativeFixedDegreeCondition) (valuationConditionIff : GermCondition) : PairCondition_2 := fun P m k N f hf d ε hε =>
+    (algebraicIndependentGtIdeal : PairInequalityOfAuxPolynomial) (valuationConditionIff : GermCondition) : PairCondition_2 := fun P m k N f hf d ε hε =>
   let ⟨U, hU⟩ := valuationConditionIff _ (algebraicIndependentGtIdeal dual contraction _ (gate maxInProof_9 d)) P m k N f hf ε hε
   let ⟨C, hC⟩ := hU d rfl
   ⟨U, C, hC⟩
 
 theorem dualContraction_2 (maxInProof_9 : ArithmeticCondition_64) (dual : DualCondition_2) (contraction : CharZeroIntermediateFieldCondition_11) (gate : UnivDualConditionCondition_2)
-    (algebraicIndependentGtIdeal : AbcRelativeFixedDegreeCondition) (valuationConditionIff : GermCondition) : PairCondition_4 := fun P m k N f hf ε hε =>
+    (algebraicIndependentGtIdeal : PairInequalityOfAuxPolynomial) (valuationConditionIff : GermCondition) : PairCondition_4 := fun P m k N f hf ε hε =>
   let ⟨U, hU⟩ := valuationConditionIff _ (algebraicIndependentGtIdeal dual contraction _ (gate maxInProof_9)) P m k N f hf ε hε
   ⟨U, fun d => hU d trivial⟩
 

@@ -15,9 +15,9 @@ open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ArithmeticProofFramework Arithmet
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem SubalgebraGamPrimitiveElementData.expIdentityMemSubalgebra (hH : ZeroFreeHalfPlane.Field.QuantitativeImpl.NeZeroMeasurableConditionCondition L) :
-    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 primitiveElementConstantImpl c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
-    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl), x₀ ≤ subalgebraInProof.x →
+theorem SubalgebraGamPrimitiveElementData.expIdentityMemSubalgebra (hH : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) :
+    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 argumentInProof_152 c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
+    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152), x₀ ≤ subalgebraInProof.x →
     ∃ v : R.supp → Fin subalgebraInProof.I → LocalResolutionData.PrimesResLargeErrData L, (∀ p b, (R.L' p).SubringLocalResolutionDataCondition subalgebraInProof.mvPolynomialInProof_5 (subalgebraInProof.bMembership p.1) (v p b)) ∧
     ∀ (X : R.cardCharZero → MixedSampleSpace → expIdentity subalgebraInProof.w.D subalgebraInProof.q) (Xb : Fin subalgebraInProof.I → MixedSampleSpace → expIdentity subalgebraInProof.w.D R.q'), R.HaveISubalgebraCondition X Xb →
       (∀ p ∈ R.logLeFinrank,
@@ -32,9 +32,9 @@ theorem SubalgebraGamPrimitiveElementData.expIdentityMemSubalgebra (hH : ZeroFre
   intro β₀ A a K₀ Q cH
   obtain ⟨c₁, h₁⟩ := SubalgebraGamPrimitiveElementData.expIdentityMemSubalgebra_2 hH β₀ A a K₀ Q cH
   obtain ⟨c₂, h₂⟩ := SubalgebraGamPrimitiveElementData.expIdentityMemSupp hH β₀ A a K₀ Q cH
-  refine ⟨max c₁ c₂, fun gamPrimitiveElementConstant_8 hc gam_2 primitiveElementConstantImpl c B => ?_⟩
-  obtain ⟨x₁, hx₁⟩ := h₁ gamPrimitiveElementConstant_8 (le_of_max_le_left hc) gam_2 primitiveElementConstantImpl c B
-  obtain ⟨x₂, hx₂⟩ := h₂ gamPrimitiveElementConstant_8 (le_of_max_le_right hc) gam_2 primitiveElementConstantImpl c B
+  refine ⟨max c₁ c₂, fun gamPrimitiveElementConstant_8 hc gam_2 argumentInProof_152 c B => ?_⟩
+  obtain ⟨x₁, hx₁⟩ := h₁ gamPrimitiveElementConstant_8 (le_of_max_le_left hc) gam_2 argumentInProof_152 c B
+  obtain ⟨x₂, hx₂⟩ := h₂ gamPrimitiveElementConstant_8 (le_of_max_le_right hc) gam_2 argumentInProof_152 c B
   refine ⟨max x₁ x₂, fun subalgebraInProof R hx => ?_⟩
   obtain ⟨v, hvImpl, hg⟩ := hx₁ subalgebraInProof R (le_of_max_le_left hx)
   exact ⟨v, hvImpl, fun X Xb hJU => ⟨hg X Xb hJU, hx₂ subalgebraInProof R (le_of_max_le_right hx) X Xb hJU⟩⟩

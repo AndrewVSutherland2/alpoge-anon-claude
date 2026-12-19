@@ -13,13 +13,13 @@ structure subgroupRingAut : Prop where
   subgroupInProof_21 : SiegelModularVarieties.F.subgroupInProof_7
   coeffX_2 : SiegelModularVarieties.F.ModelClosedConditionCondition
   submoduleMatrix_13 : SiegelModularVarieties.F.submoduleMatrix
-  binaryPolynomial : SiegelModularVarieties.F.BinaryPolynomialImpl
+  binaryPolynomial : SiegelModularVarieties.F.GenericPointDimEqTrdeg
   subIff_5 : SiegelModularVarieties.F.subIff
   coeffX_15 : SiegelModularVarieties.F.AlgebraicNumbersSubgroupCondition
   coeffX_11 : SiegelModularVarieties.F.IsDomainFiniteTypeCondition
 variable {D z w : ℕ} {K : Subfield ℂ} {ζ : ℂ}
 theorem generalPosition_5 (hz : 0 < z) (hζ : ζ ∈ K) (A : Type) [Field A] [Algebra A ℂ] (s : Fin w → ℂ)
-    (h : ∀ L : IntermediateField A ℂ, (K : Set ℂ) ⊆ L ∧ ∀ i, s i ∈ L) : GeneralPositionImpl A z (EsImpl K ζ s) := by
+    (h : ∀ L : IntermediateField A ℂ, (K : Set ℂ) ⊆ L ∧ ∀ i, s i ∈ L) : InExtensionOfDegreeLe A z (EsImpl K ζ s) := by
   obtain ⟨L, h1, h2, -⟩ := generalPosition (A := A) hz (one_pow z)
   refine ⟨L, h1, h2, (Subfield.closure_le (t := L.toSubfield)).2 (Set.union_subset (Set.union_subset (h L).1
     (Set.singleton_subset_iff.2 ((h L).1 hζ))) ?_)⟩
@@ -27,7 +27,7 @@ theorem generalPosition_5 (hz : 0 < z) (hζ : ζ ∈ K) (A : Type) [Field A] [Al
   exact (h L).2 i
 
 theorem existsAlgebraicIndependentGeneral (hK : AlgebraicIndependentGeneralCondition D K) (hz : 0 < z) (hζ : ζ ∈ K) {s : Fin w → ℂ} (hs : AlgebraicIndependent K s) :
-    ∃ (r : ℕ) (b : Fin r → ℂ), AlgebraicIndependent ℚ b ∧ GeneralPositionImpl (adjoin ℚ (Set.range b)) (D * z) (EsImpl K ζ s) := by
+    ∃ (r : ℕ) (b : Fin r → ℂ), AlgebraicIndependent ℚ b ∧ InExtensionOfDegreeLe (adjoin ℚ (Set.range b)) (D * z) (EsImpl K ζ s) := by
   obtain ⟨r, t, ht, htKImpl, hG⟩ := hK
   have hle : Algebra.adjoin ℚ (Set.range t) ≤ (K.toIntermediateField fun q => by simp).toSubalgebra :=
     Algebra.adjoin_le (by rintro _ ⟨i, rfl⟩; exact htKImpl i)

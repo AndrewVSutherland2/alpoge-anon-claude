@@ -1,7 +1,7 @@
 module
 
 public import P.Framework.TensorValuations.LabelSpaceGeometry.FinrankBoundIffToSubring
-public import P.Framework.TensorValuations.LabelSpaceGeometry.ComapSubmodule
+public import P.Framework.TensorValuations.LabelSpaceGeometry.TensorValuationComap
 import P.Framework.TensorValuations.LabelSpaceGeometry.SubProtected
 
 @[expose] public section

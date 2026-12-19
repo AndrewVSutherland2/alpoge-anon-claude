@@ -1,5 +1,5 @@
 module
-public import P.WittLinearExtension.ProjectiveLineCones.Bound
+public import P.WittLinearExtension.ProjectiveLineCones.AffineProfileNsmul
 public import P.WittLinearExtension.ProjectiveLineCones.GamSubmoduleZMod
 public import P.WittLinearExtension.ProjectiveLineCones.ToNNRealGt
 public import P.WittLinearExtension.ProjectiveLineCones.ConeRevLeBound
@@ -18,13 +18,13 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry Arithmeti
 variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} [W.IsDense] {D : PrimeDigitModel W} (S : PrimePowerFiltrationSystem D) {r : ℕ}
 
 private theorem coneIdentity_74 (X Y : ℝ → ℝ≥0) (i : Fin (r + 1)) :
-    artinLSeries_15 r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 X) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 Y) i = ZeroFreeHalfPlane.Cone.coneInProof_2 1 ((r - (i : ℕ)) • X + Y) := by
+    affineProfileNsmul r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 X) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 Y) i = ZeroFreeHalfPlane.Cone.coneInProof_2 1 ((r - (i : ℕ)) • X + Y) := by
   funext m
-  simp only [artinLSeries_15, ZeroFreeHalfPlane.Cone.coneInProof_2]
+  simp only [affineProfileNsmul, ZeroFreeHalfPlane.Cone.coneInProof_2]
   split_ifs <;> simp
 
 private theorem coneInProof_26 {X Y : ℝ → ℝ≥0} (hX : MeasurableCondition_4 X) (hY : MeasurableCondition_4 Y) :
-    MeasurableConditionCondition 1 (artinLSeries_15 r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 X) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 Y)) := by
+    MeasurableConditionCondition 1 (affineProfileNsmul r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 X) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 Y)) := by
   intro i
   rw [coneIdentity_74]
   obtain ⟨hXm, TrdegSubmoduleCondition, hBX⟩ := hX
@@ -58,14 +58,14 @@ private theorem valuationEqOne_21 (hW : ZeroFreeHalfPlane.IooCondition) (ω c : 
     ∃ (κ : Type) (_ : Fintype κ) (U : κ → Set ℝ) (a b : OnePoint (ZMod p) → κ → ℝ≥0),
       (∀ k, IsOpen (U k) ∧ U k ⊆ windowRange p ∧ ∃ lam : ℝ≥0, SubringLamCondition p (gam (U k)) lam) ∧
       Pairwise (Function.onFun Disjoint U) ∧
-      (∀ v, ∑ i, ZeroFreeHalfPlane.Cone.finrankZMod p 1 (artinLSeries_15 r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (ω v)) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (c v)) i)
-        (artinLSeries_15 r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (∑ k, a v k • gam (U k))) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (∑ k, b v k • gam (U k))) i) ≤ δ) ∧
+      (∀ v, ∑ i, ZeroFreeHalfPlane.Cone.finrankZMod p 1 (affineProfileNsmul r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (ω v)) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (c v)) i)
+        (affineProfileNsmul r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (∑ k, a v k • gam (U k))) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (∑ k, b v k • gam (U k))) i) ≤ δ) ∧
       (∀ v, ZeroFreeHalfPlane.Cone.finrankZMod p 1 (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (ω v)) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (∑ k, a v k • gam (U k))) ≤ δ) ∧
       (∀ v, ZeroFreeHalfPlane.Cone.finrankZMod p 1 (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (c v)) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (∑ k, b v k • gam (U k))) ≤ δ) := by
   let A : Fin 3 × OnePoint (ZMod p) → FinSignTypeAttributeData r := fun j =>
-    if j.1 = 0 then artinLSeries_15 r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (ω j.2)) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (c j.2))
+    if j.1 = 0 then affineProfileNsmul r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (ω j.2)) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (c j.2))
     else if j.1 = 1 then fun _ => ZeroFreeHalfPlane.Cone.coneInProof_2 1 (ω j.2) else fun _ => ZeroFreeHalfPlane.Cone.coneInProof_2 1 (c j.2)
-  have hA0Impl : ∀ v, A (0, v) = artinLSeries_15 r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (ω v)) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (c v)) := fun v => by
+  have hA0Impl : ∀ v, A (0, v) = affineProfileNsmul r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (ω v)) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (c v)) := fun v => by
     simp [A]
   have hA1 : ∀ v, A (1, v) = fun _ => ZeroFreeHalfPlane.Cone.coneInProof_2 1 (ω v) := fun v => by simp [A]
   have hA2 : ∀ v, A (2, v) = fun _ => ZeroFreeHalfPlane.Cone.coneInProof_2 1 (c v) := fun v => by simp [A]
@@ -82,8 +82,8 @@ private theorem valuationEqOne_21 (hW : ZeroFreeHalfPlane.IooCondition) (ω c : 
     hU, hdisj, fun v => ?_, fun v => ?_, fun v => ?_⟩
   · beta_reduce
     have h := happ (0, v)
-    have e : ∀ i, ∑ k, gam_2 (filterRange (artinLSeries_15 r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (ω v)) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (c v))) (μ k)) (U k) i =
-        artinLSeries_15 r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (∑ k, (ω v (μ k) / (μ k).toNNReal) • gam (U k)))
+    have e : ∀ i, ∑ k, gam_2 (filterRange (affineProfileNsmul r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (ω v)) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (c v))) (μ k)) (U k) i =
+        affineProfileNsmul r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (∑ k, (ω v (μ k) / (μ k).toNNReal) • gam (U k)))
           (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (∑ k, (c v (μ k) / (μ k).toNNReal) • gam (U k))) i := fun i => by
       rw [gamEqCone U μ (fun i => (r - (i : ℕ)) • ω v + c v) (fun i => coneIdentity_74 _ _ i),
         coneIdentity_74, toNNRealIdentity_28]
@@ -168,10 +168,10 @@ private theorem coneRevIdentity_10 {n : ℕ} {a b : FinSignTypeAttributeData r} 
 
 omit [Fact p.Prime] in
 private theorem coneIdentity_77 (X Y : ℝ → ℝ≥0) (i : Fin (r + 1)) (m : ℕ) :
-    ZeroFreeHalfPlane.aevalEqRange p (artinLSeries_15 r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 X) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 Y) i m) =
-      ZeroFreeHalfPlane.aevalEqRange p (artinLSeries_15 r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (ZeroFreeHalfPlane.aevalEqRange p X)) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (ZeroFreeHalfPlane.aevalEqRange p Y)) i m) := by
+    ZeroFreeHalfPlane.aevalEqRange p (affineProfileNsmul r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 X) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 Y) i m) =
+      ZeroFreeHalfPlane.aevalEqRange p (affineProfileNsmul r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (ZeroFreeHalfPlane.aevalEqRange p X)) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (ZeroFreeHalfPlane.aevalEqRange p Y)) i m) := by
   funext μ
-  simp only [artinLSeries_15, ZeroFreeHalfPlane.Cone.coneInProof_2, ZeroFreeHalfPlane.aevalEqRange, Set.indicator]
+  simp only [affineProfileNsmul, ZeroFreeHalfPlane.Cone.coneInProof_2, ZeroFreeHalfPlane.aevalEqRange, Set.indicator]
   split_ifs <;> simp_all
 
 omit [Fact p.Prime] in
@@ -230,13 +230,13 @@ private theorem aLeB_36 {a b C : ℝ} (hC : 0 ≤ C) (h : ∀ δ : ℝ, 0 < δ �
 private theorem sMemEval (hW : ZeroFreeHalfPlane.IooCondition) (N : Finset (OnePoint (ZMod p)))
     (ω c : OnePoint (ZMod p) → ℝ → ℝ≥0) (hω : ∀ v, MeasurableCondition_4 (ω v)) (hc : ∀ v, MeasurableCondition_4 (c v))
     (ι : ℕ ↪ ℕ) (ℓ : OnePoint (ZMod p) → SpecAlgebraicClosureCarrier) (hℓ : ∀ v, (ℓ v).idealInclusion p = v)
-    {Δ : Type} {Z' : MixedSampleSpace → Δ} (hZ' : (FamElimInrDepNilData.cardLeMul (coordIndices (p ^ (0 + 1)) ι (r + 1))).LocSetoidCondition Z')
+    {Δ : Type} {Z' : MixedSampleSpace → Δ} (hZ' : (RenamedBlock.ofFinset (coordIndices (p ^ (0 + 1)) ι (r + 1))).LocSetoidCondition Z')
     {y : OnePoint (ZMod p) → W.M.F} (hy : ∀ v ∈ N, IsFixedByStabilizer Z' (y v)) (s : OnePoint (ZMod p)) :
-    radius (fibZMod p N (fun v => coneRev S 1 (artinLSeries_15 r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (ω v)) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (c v)))
+    radius (fibZMod p N (fun v => coneRev S 1 (affineProfileNsmul r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (ω v)) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (c v)))
             (submoduleZMod_53 ι r) (ℓ v) ⊞₂ y v) s) ^ 2 ≤
       bound p r N (fun v => ZeroFreeHalfPlane.Cone.coneInProof_2 1 (ω v)) (fun v => ZeroFreeHalfPlane.Cone.coneInProof_2 1 (c v)) 0 +
         radius (fibZMod p N y s) ^ 2 := by
-  set F := radius (fibZMod p N (fun v => coneRev S 1 (artinLSeries_15 r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (ω v)) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (c v)))
+  set F := radius (fibZMod p N (fun v => coneRev S 1 (affineProfileNsmul r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (ω v)) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (c v)))
         (submoduleZMod_53 ι r) (ℓ v) ⊞₂ y v) s) with hF
   set G := bound p r N (fun v => ZeroFreeHalfPlane.Cone.coneInProof_2 1 (ω v)) (fun v => ZeroFreeHalfPlane.Cone.coneInProof_2 1 (c v)) 0 with hG
   set Y := radius (fibZMod p N y s) ^ 2 with hY
@@ -254,8 +254,8 @@ private theorem sMemEval (hW : ZeroFreeHalfPlane.IooCondition) (N : Finset (OneP
     have hB' : ∀ v, MeasurableCondition_4 (∑ k, b v k • gam (U k)) := fun v =>
       gam_13 hW U (fun k => ⟨(hU k).1, (hU k).2.1⟩) (b v)
     have h1 := coneRevBound S N ι ℓ y s
-      (a := fun v => artinLSeries_15 r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (ω v)) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (c v)))
-      (a' := fun v => artinLSeries_15 r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (∑ k, a v k • gam (U k)))
+      (a := fun v => affineProfileNsmul r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (ω v)) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (c v)))
+      (a' := fun v => affineProfileNsmul r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (∑ k, a v k • gam (U k)))
         (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (∑ k, b v k • gam (U k))))
       (fun v => coneInProof_26 (hω v) (hc v)) (fun v => coneInProof_26 (hA' v) (hB' v)) hT
     have h2 := coneRevLeBound_2 S hW U hU hdisj N a b ι ℓ hℓ hZ' hy s
@@ -284,14 +284,14 @@ private theorem sMemEval (hW : ZeroFreeHalfPlane.IooCondition) (N : Finset (OneP
 theorem coneRevLeBound (hW : ZeroFreeHalfPlane.IooCondition) (N : Finset (OnePoint (ZMod p)))
     (ω c : OnePoint (ZMod p) → ℝ → ℝ≥0) (hω : ∀ v, IsBoundedWeight p (ω v)) (hc : ∀ v, IsBoundedWeight p (c v))
     (ι : ℕ ↪ ℕ) (ℓ : OnePoint (ZMod p) → SpecAlgebraicClosureCarrier) (hℓ : ∀ v, (ℓ v).idealInclusion p = v)
-    {Δ : Type} {Z' : MixedSampleSpace → Δ} (hZ' : (FamElimInrDepNilData.cardLeMul (coordIndices (p ^ (0 + 1)) ι (r + 1))).LocSetoidCondition Z')
+    {Δ : Type} {Z' : MixedSampleSpace → Δ} (hZ' : (RenamedBlock.ofFinset (coordIndices (p ^ (0 + 1)) ι (r + 1))).LocSetoidCondition Z')
     {y : OnePoint (ZMod p) → W.M.F} (hy : ∀ v ∈ N, IsFixedByStabilizer Z' (y v)) (s : OnePoint (ZMod p)) :
-    radius (fibZMod p N (fun v => coneRev S 1 (artinLSeries_15 r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (ω v)) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (c v)))
+    radius (fibZMod p N (fun v => coneRev S 1 (affineProfileNsmul r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (ω v)) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (c v)))
             (submoduleZMod_53 ι r) (ℓ v) ⊞₂ y v) s) ^ 2 ≤
       bound p r N (fun v => ZeroFreeHalfPlane.Cone.coneInProof_2 1 (ω v)) (fun v => ZeroFreeHalfPlane.Cone.coneInProof_2 1 (c v)) 0 +
         radius (fibZMod p N y s) ^ 2 := by
-  have hL : (fun v => coneRev S 1 (artinLSeries_15 r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (ω v)) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (c v)))
-        (submoduleZMod_53 ι r) (ℓ v) ⊞₂ y v) = (fun v => coneRev S 1 (artinLSeries_15 r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (ZeroFreeHalfPlane.aevalEqRange p (ω v)))
+  have hL : (fun v => coneRev S 1 (affineProfileNsmul r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (ω v)) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (c v)))
+        (submoduleZMod_53 ι r) (ℓ v) ⊞₂ y v) = (fun v => coneRev S 1 (affineProfileNsmul r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (ZeroFreeHalfPlane.aevalEqRange p (ω v)))
         (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (ZeroFreeHalfPlane.aevalEqRange p (c v)))) (submoduleZMod_53 ι r) (ℓ v) ⊞₂ y v) := funext fun v => by
     rw [coneRevIdentity_10 S (coneIdentity_77 (ω v) (c v))]
   rw [hL, boundIdentity_5 hW N ω c]

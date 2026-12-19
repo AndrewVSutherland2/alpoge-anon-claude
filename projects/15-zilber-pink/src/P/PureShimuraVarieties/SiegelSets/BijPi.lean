@@ -39,7 +39,7 @@ theorem differentiableAtGtTop (c : MatrixIsOpenConvexIsConnectedData D) {θ : Ma
     fun v m => ⟨_, (c.bij.1 v m).1, e v m⟩).congr fun v m => (k _ (c.bij.1 v m).1).trans (congrArg φ (e v m))
 
 section
-variable (B : ContainsSpecialLinearImpl R)
+variable (B : IsLarge R)
 include B
 theorem subalgebraInProof_241 : {α : FlipCondition D.n ℚ | subalgebraInProof_3 R α}.Finite :=
   Set.Finite.pi' fun _ => Set.Finite.pi' fun _ => (((ForAllDataInProof.detIdentity_2 R {z | IsAlgebraicSubringCondition R z} B fun _ => id).1.preimage
@@ -59,7 +59,7 @@ theorem small (l : r ≤ R) (l' : j ≤ R) {G : (Fin r → ℂ) × (Fin r → �
   have : mulIdentity (sAImpl B) j 0 := ⟨l'⟩
   have := (logDet.subringLinearMap (s := sAImpl B) h).comp
   have d : ElimCardValuationSubringCondition (A 12 R) fun w : Fin r → ℂ => (∃ v, G (v, w)) ∧ w i = 1 := aMembership_2 (sAImpl B) 12
-  have k := ((ncardBound_3 (ValInvImpTheory.factorialBound B) (subgroupEquivEval (sAImpl B) _ 12) d ⟨x, inv_mul_cancel₀ n⟩).2 ((Set.countable_singleton ((u i)⁻¹ • u)).mono
+  have k := ((ncardBound_3 (ValInvImpTheory.factorialBound B) (le_seq_of_le (sAImpl B) _ 12) d ⟨x, inv_mul_cancel₀ n⟩).2 ((Set.countable_singleton ((u i)⁻¹ • u)).mono
     fun w ⟨⟨v, p⟩, q⟩ => by
       obtain ⟨s, (rfl : w = _)⟩ := e _ p
       exact congrArg (· • u) (eq_inv_of_mul_eq_one_left q))).1
@@ -76,7 +76,7 @@ theorem natDegreeNeEval {μ : Type} [Fintype μ] (l : Fintype.card μ ≤ R) {W 
   have : mulIdentity (sAImpl B) n 0 := ⟨hn.trans l⟩
   have : K.CsImpl ℂ (sAImpl B) M 0 := ⟨fun y => h _ (w y.2.1) (y.1, y.2.2)⟩
   have d : ElimCardValuationSubringCondition (A 12 R) fun N : Matrix (Fin n) μ ℂ => N * M = 1 := aMembership_2 (sAImpl B) 12
-  obtain ⟨N', e', k⟩ := (ncardBound_3 (ValInvImpTheory.factorialBound B) (subgroupEquivEval (sAImpl B) _ 12) d e).1
+  obtain ⟨N', e', k⟩ := (ncardBound_3 (ValInvImpTheory.factorialBound B) (le_seq_of_le (sAImpl B) _ 12) d e).1
   rw [aaImpl] at k
   exact ⟨n, hn.trans l, logHeightBound e' (fun a i => (ForAllDataInProof.denIsIntegral _ _ (k (a, i, ()))).1.trans_eq (Nat.cast_succ _).symm) (fun a => hc _ (w a)) hm⟩
 end
@@ -101,9 +101,9 @@ theorem aevalIdentity_5 (g : submoduleCompletion F) (N : ExplicitInequalitiesImp
   have : mulIdentity (monoMvPolynomial g sd.1) k 1 := ⟨hk⟩
   have : mulIdentity (monoMvPolynomial g sd.1) ((S.C D).r 3) 1 := ⟨hr⟩
   have mulIdentity_5 : ∀ u : MatrixMvPolynomialCondition D.n ℝ, ‖u‖ ≤ (F^[1] R : ℕ) + 2 → natDegreeNeEval_2 (F^[2] R) u ≤ (F^[5] R : ℕ) := fun u h =>
-    powBoundInProof_53 (a := F^[1] R + 2) (by exact_mod_cast h) (subgroupEquivEval (monoMvPolynomial g sd.1) _ 5)
+    powBoundInProof_53 (a := F^[1] R + 2) (by exact_mod_cast h) (le_seq_of_le (monoMvPolynomial g sd.1) _ 5)
   have r2 : ∀ {n : ℕ}, F^[2] R ≤ n → ((F^[1] R : ℕ) : ℝ) + 2 ≤ n := fun h => by
-    exact_mod_cast (subgroupEquivEval (monoMvPolynomial g sd.1) (F^[1] R + 2) 2).trans h
+    exact_mod_cast (le_seq_of_le (monoMvPolynomial g sd.1) (F^[1] R + 2) 2).trans h
   obtain ⟨z, subringInProof_19, matrixInProof_62, zc⟩ := cm.at g sd 0 1
   obtain ⟨c, -, -, ch⟩ := (subringInProof_26.at g sd 0 1).1
   obtain ⟨α₁, ⟨a1, a2⟩, valuationBound⟩ := Set.exists_max_image {α | TrdegGeneralTypeCondition D (F^[2] R) α ∧ ‖valuationStrictBound D α z - z‖ ≤ 1 / (F^[1] R : ℕ)}
@@ -135,11 +135,11 @@ theorem aevalIdentity_5 (g : submoduleCompletion F) (N : ExplicitInequalitiesImp
         rw [(c.bij.2 w hFibIdentity).2.1]
         exact hb' _ (c.bij.1 v p).1 (by linarith [norm_sub_norm_le (c.pt v) w]))
       ((c2 u m).trans (mul_le_mul_of_nonneg_left (h.trans (one_div_le_one_div_of_le (by positivity)
-        (by exact_mod_cast subgroupEquivEval (monoMvPolynomial g sd.1) (4 * F^[5] R ^ 3) 7))) valuePos_23.le))
+        (by exact_mod_cast le_seq_of_le (monoMvPolynomial g sd.1) (4 * F^[5] R ^ 3) 7))) valuePos_23.le))
     rw [(c.bij.2 w hFibIdentity).2.1, (c.bij.2 u m).2.1] at this
     exact factorialBound s0 this
   obtain ⟨countablePolynomial, ePImpl⟩ := rep hP
-  obtain ⟨n, hn, fin⟩ := natDegreeNeEval (ackBoundZeroLe g sd 13).1 (subgroupEquivEval (monoMvPolynomial g sd.1) _ 13) (v := optionEquivLeftEqZero j (θ y)) (c := countablePolynomial) (s := (4 / ‖θ w‖) ^ j * s)
+  obtain ⟨n, hn, fin⟩ := natDegreeNeEval (ackBoundZeroLe g sd 13).1 (le_seq_of_le (monoMvPolynomial g sd.1) _ 13) (v := optionEquivLeftEqZero j (θ y)) (c := countablePolynomial) (s := (4 / ‖θ w‖) ^ j * s)
     (W := {v | ∃ α, TrdegGeneralTypeCondition D (F^[8] R) α ∧ ‖valuationStrictBound D α w - w‖ ≤ 1 / (F^[7] R : ℕ) ∧ ∃ i, θ (valuationStrictBound D α w) i ≠ 0 ∧
       ‖(θ (valuationStrictBound D α w) i)⁻¹‖ ≤ 4 / ‖θ w‖ ∧ v = optionEquivLeftEqZero j ((θ (valuationStrictBound D α w) i)⁻¹ • θ (valuationStrictBound D α w))})
     (by
@@ -153,7 +153,7 @@ theorem aevalIdentity_5 (g : submoduleCompletion F) (N : ExplicitInequalitiesImp
         (fun _ ⟨_, _, _, t, _, _, e⟩ => ⟨t, congrArg Prod.snd e⟩) n ⟨_, w, hFibIdentity, 1, _, one_ne_zero, inv_ne_zero n, rfl⟩) (powBoundInProof_22 g R))
     (fun c' h => by
       obtain ⟨Q, hQ, eQImpl⟩ := mapsToIdentity c'
-      have := subringEqOne.at g sd 7 8 (by decide) _ (subgroupEquivEval (monoMvPolynomial g sd.1) _ 7) _ 0 (GaloisActionOnPoints.K.subringGtMvPolynomial isHomogeneousIdentity hQ) w
+      have := subringEqOne.at g sd 7 8 (by decide) _ (le_seq_of_le (monoMvPolynomial g sd.1) _ 7) _ 0 (GaloisActionOnPoints.K.subringGtMvPolynomial isHomogeneousIdentity hQ) w
         ⟨hFibIdentity, by linarith [r2 (up (k := 7) (by decide))]⟩ (fun α p q => by
           obtain ⟨i, n, e⟩ := finrankEqProd _ (p.1.2.2.2 w hFibIdentity) q
           have := h _ ⟨α, p, q, i, n, e, rfl⟩
@@ -171,7 +171,7 @@ theorem aevalIdentity_5 (g : submoduleCompletion F) (N : ExplicitInequalitiesImp
   rw [ePImpl]
   refine algebraMapMemEval s0 ((norm_nonneg _).trans (hs z (impCastMul (powBoundInProof_31 g l) subringInProof_19))) (norm_nonneg _) (by positivity) (Nat.cast_nonneg _) fin
     (hb' x hx.1 (by linarith [(impCastMul (up (i := 0) (k := 1) (by decide)) hx).2])) ?_
-  exact_mod_cast (subgroupEquivEval (monoMvPolynomial g sd.1) (n * (Fintype.card (Fin j → Fin ((S.C D).r 3)) * ((A 17 (F^[13] R) + 1) * (4 * F^[5] R) ^ j))) 30).trans
+  exact_mod_cast (le_seq_of_le (monoMvPolynomial g sd.1) (n * (Fintype.card (Fin j → Fin ((S.C D).r 3)) * ((A 17 (F^[13] R) + 1) * (4 * F^[5] R) ^ j))) 30).trans
     (powBoundInProof_31 g l)
 
 end PureShimuraBounds.SiegelSetBounds.NormSubNormLePiNormLeIffOfNonnegTheory

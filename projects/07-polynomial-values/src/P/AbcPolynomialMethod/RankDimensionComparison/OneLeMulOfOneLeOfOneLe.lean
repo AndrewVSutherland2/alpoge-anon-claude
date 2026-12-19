@@ -71,7 +71,7 @@ theorem maxSqrtBound {b n : ℕ} {e E : ℝ} (hb : 1 ≤ b) (hn : 1 ≤ n) (he0 
   have hnR : (1:ℝ) ≤ n := by exact_mod_cast hn
   have hDivLeIffIdentity_4 : 1 / e ≤ E := by rw [div_le_iff₀ he0]; linarith
   have hie : 1 ≤ 1 / e := by rw [le_div_iff₀ he0]; linarith
-  have differentiableOnEqExp : Real.log (1 / e) ≤ E := by
+  have argumentInProof_397 : Real.log (1 / e) ≤ E := by
     have := Real.log_le_sub_one_of_pos (by positivity : (0:ℝ) < 1 / e); linarith
   have hLogNonneg : 0 ≤ Real.log (1 / e) := Real.log_nonneg hie
   have hLogIdentity_5 : Real.log 3 ≤ 2 := by
@@ -95,7 +95,7 @@ theorem maxSqrtBound {b n : ℕ} {e E : ℝ} (hb : 1 ≤ b) (hn : 1 ≤ n) (he0 
   have hL0Impl : 0 ≤ L := by
     rw [← hAddLeL]; exact add_nonneg (mul_nonneg (by positivity) hLogNonneg) (mul_nonneg (by positivity) hLogEqLogNonneg_84)
   have logDiscr_23 : L ≤ ((b:ℝ) + 2) * E + 2 * b := by
-    have h1 := mul_le_mul_of_nonneg_left differentiableOnEqExp (by positivity : (0:ℝ) ≤ (b:ℝ) + 2)
+    have h1 := mul_le_mul_of_nonneg_left argumentInProof_397 (by positivity : (0:ℝ) ≤ (b:ℝ) + 2)
     have h2 := mul_le_mul_of_nonneg_left hLogIdentity_5 (by positivity : (0:ℝ) ≤ (b:ℝ))
     rw [← hAddLeL]; linarith
   have hsq : Real.sqrt L ≤ 1 + L := by

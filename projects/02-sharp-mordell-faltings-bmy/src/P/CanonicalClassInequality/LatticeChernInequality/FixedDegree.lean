@@ -13,8 +13,8 @@ def ArithmeticConditionCondition_85 (p : ∀ (L Ω K F : Type) [Field L] [Field 
     [IrreducibleSubmoduleCondition Ω F], p L Ω K F t
 
 def SubfieldWittVectorCondition : Prop := IsFormCondition fun L Ω K _ _ _ _ _ t x B => B (ringHomBound K t) (ringHomBound K t) = 0 ∧
-  (∀ D, ∃ q : ℚ, B (ringHomBound K t) D = q) ∧ B (ringHomBound K t) (isAlgClosedIsLocalRing K ({1, x} : Finset K)) = 1 ∧ EffectiveFormImpl L Ω (ringHomBound K t) ∧
-  ∀ D, EffectiveFormImpl L Ω D → 0 ≤ B (ringHomBound K t) D
+  (∀ D, ∃ q : ℚ, B (ringHomBound K t) D = q) ∧ B (ringHomBound K t) (isAlgClosedIsLocalRing K ({1, x} : Finset K)) = 1 ∧ IsEffective L Ω (ringHomBound K t) ∧
+  ∀ D, IsEffective L Ω D → 0 ≤ B (ringHomBound K t) D
 
 def PlaceValuationSubringCondition : Prop := ArithmeticConditionCondition_85 fun L Ω K F _ _ _ _ _ _ _ _ t => ∀ (P : PlaceImpl Ω F) (b : FieldPointAbsoluteValueStrictData L t),
   ∃ V : ValuationSubring K, AlgebraMapCondition_2 b.1 V ∧ ∀ a : F, algebraMap F K a ∈ V ↔ P.oneLeFinrank 0 a ∧ b.1 (P.val a) ≤ 1
@@ -37,17 +37,17 @@ def ProjectiveVarietiesCondition_8 : Prop := ∀ (Ω F : Type) [Field Ω] [Field
 
 def ValuationCondition : Prop := ArithmeticConditionCondition_85 fun L Ω _ F _ _ _ _ _ _ _ _ t => ∀ S : Finset F, rootsInProof S → 0 < (natDegreeBound Ω S).asIdealEqP →
   ∀ Q : Finset (S → L), 0 ∉ Q → ∃ (l : S → L) (a : F) (Z : Finset (PlaceImpl Ω F)), (∀ z ∈ Q, l ⬝ᵥ z ≠ 0) ∧
-    a = ∑ s : S, coeffEqSupport Ω (l s) * (s : F) ∧ CutOutInWeightImpl L S a Z ∧ ∀ b : FieldPointAbsoluteValueStrictData L t, ∃ P : PlaceImpl Ω F,
+    a = ∑ s : S, coeffEqSupport Ω (l s) * (s : F) ∧ IsReducedZeroDivisor L S a Z ∧ ∀ b : FieldPointAbsoluteValueStrictData L t, ∃ P : PlaceImpl Ω F,
       b.1 (P.val (a * P.aevalIff_4 ^ natDegreeBound Ω S P)) = detLog (fun s : S => (s : F)) P b.1
 
 def ToLinearMapSmulEqZModAddRightData : Prop := AlgebraMapCondition fun L Ω K F _ _ _ _ _ _ _ _ t y B => ∀ E (l : IsPrimeTrdegCondition K → PlaceImpl Ω F → FieldPointAbsoluteValueStrictData L t → ℝ≥0),
   Loc y B E l → ∀ S : Finset F, rootsInProof S → 0 < (natDegreeBound Ω S).asIdealEqP → ∀ (J : Type) [Fintype J] (R : J → Finset F),
-    (∀ j, rootsInProof (R j)) → ∃ a Z, CutOutInWeightImpl L S a Z ∧ ∀ α : J →₀ ℕ, inlIdentity_2 Ω y B (mono (fun j => isAlgClosedIsLocalRing K (R j)) α) (isAlgClosedIsLocalRing K S) =
+    (∀ j, rootsInProof (R j)) → ∃ a Z, IsReducedZeroDivisor L S a Z ∧ ∀ α : J →₀ ℕ, inlIdentity_2 Ω y B (mono (fun j => isAlgClosedIsLocalRing K (R j)) α) (isAlgClosedIsLocalRing K S) =
       -∑ P ∈ Z, eNNRealLeBall fun b => logLeNatAbs (l (isAlgClosedIsLocalRing K (∏ j, R j ^ α j)) P b)
 
 def PlaceSumIdentityCondition : Prop := AlgebraMapCondition fun L Ω K F _ _ _ _ _ _ _ _ t y B => ∀ E (l : IsPrimeTrdegCondition K → PlaceImpl Ω F → FieldPointAbsoluteValueStrictData L t → ℝ≥0),
   Loc y B E l → ∀ N (u : F), ElimInrCondition_2 L t y B N → AlgebraMapCondition_6 Ω [u] → {c : L | ¬∃ Z : Finset (PlaceImpl Ω F),
-    CutOutInWeightImpl L {1, u} (u - coeffEqSupport Ω c) Z ∧ (∀ P ∈ Z, P.valuationIdentity (u - coeffEqSupport Ω c) = 1 ∧ natDegreeBound Ω {1, u} P = 0 ∧
+    IsReducedZeroDivisor L {1, u} (u - coeffEqSupport Ω c) Z ∧ (∀ P ∈ Z, P.valuationIdentity (u - coeffEqSupport Ω c) = 1 ∧ natDegreeBound Ω {1, u} P = 0 ∧
       ∀ b, l (isAlgClosedIsLocalRing K {1, u}) P b = 1) ∧ -∑ P ∈ Z, eNNRealLeBall (fun b => logLeNatAbs (l N P b)) ≤ inlIdentity_2 Ω y B N (isAlgClosedIsLocalRing K {1, u})}.Finite
 
 def IdealIsPrimeCondition : Prop := AlgebraMapCondition fun L Ω K F _ _ _ _ _ _ _ _ t y B => ∀ E (l : IsPrimeTrdegCondition K → PlaceImpl Ω F → FieldPointAbsoluteValueStrictData L t → ℝ≥0),
@@ -60,14 +60,14 @@ def SubgroupEquivBoxPminData : Prop := AlgebraMapCondition fun L Ω K F _ _ _ _ 
     (finrank Ω U : ℝ) = rangeInclusion t y B (N + (j : ℚ) • isAlgClosedIsLocalRing K {1, u}) → integralIdentity_2 ν U ≤ j * inlIdentity_2 Ω y B N (isAlgClosedIsLocalRing K {1, u}) + C
 
 def PlaceLocCondition : Prop := AlgebraMapCondition fun L Ω K F _ _ _ _ _ _ _ _ t y B => ∀ E (l : IsPrimeTrdegCondition K → PlaceImpl Ω F → FieldPointAbsoluteValueStrictData L t → ℝ≥0),
-  Loc y B E l → ∀ (S₀ S : Finset F) a Z, SubringOrderExponentTestData Ω S₀ S → CutOutInWeightImpl L S a Z → ∃ C : ℝ, ∀ (R : Finset F) N N', rootsInProof R →
+  Loc y B E l → ∀ (S₀ S : Finset F) a Z, SubringOrderExponentTestData Ω S₀ S → IsReducedZeroDivisor L S a Z → ∃ C : ℝ, ∀ (R : Finset F) N N', rootsInProof R →
     ElimInrCondition_2 L t y B N → ReadCondition L Ω N' (N + isAlgClosedIsLocalRing K S) → ReadCondition L Ω N' (isAlgClosedIsLocalRing K S₀ + isAlgClosedIsLocalRing K R) →
     ∀ (ν ν' : FieldPointAbsoluteValueStrictData L t → F → ℝ≥0) U U', ValuationBoundUltrafilterCarrier (aevalNeIdeal F N) ν U → (finrank Ω U : ℝ) = rangeInclusion t y B N →
       ValuationBoundUltrafilterCarrier (aevalNeIdeal F N') ν' U' → (∀ φ ∈ U, a * φ ∈ U' ∧ ∀ b, ν' b (a * φ) ≤ ν b φ) →
       ValuationConditionConjCondition ν' U' (S₀ * R : Finset F) → (finrank Ω U' : ℝ) = rangeInclusion t y B N' ∧
         integralIdentity_2 ν U - ∑ P ∈ Z, eNNRealLeBall (fun b => logLeNatAbs (l (isAlgClosedIsLocalRing K R) P b)) - C ≤ integralIdentity_2 ν' U'
 
-def FixedDegreeImpl : Prop := AlgebraMapCondition fun L Ω K F _ _ _ _ _ _ _ _ t y B => ∀ (J : Type) [Fintype J] (S₀ : Finset F) (S : J → Finset F),
+def DegreeMinusHalfSquareStep : Prop := AlgebraMapCondition fun L Ω K F _ _ _ _ _ _ _ _ t y B => ∀ (J : Type) [Fintype J] (S₀ : Finset F) (S : J → Finset F),
   (∀ j, SubringOrderExponentTestData Ω S₀ (S j)) → ∃ C : ℝ, ∀ j, ∃ (l : S j → L) (a : F), a = ∑ s : S j, coeffEqSupport Ω (l s) * (s : F) ∧
     ∀ α β : J →₀ ℕ, β = α + Finsupp.single j 1 → ∀ (ν ν' : FieldPointAbsoluteValueStrictData L t → F → ℝ≥0) U U',
       ValuationBoundUltrafilterCarrier (aevalNeIdeal F (subMembership K S₀ S α)) ν U → (finrank Ω U : ℝ) = rangeInclusion t y B (subMembership K S₀ S α) →
@@ -150,7 +150,7 @@ def AddSubgroupSubmoduleCondition : Prop := IsFormCondition fun L Ω K _ _ _ _ _
 
 def ArithmeticAllDegreesFormCondition_29 : Prop := Base → UniformlyEncardCondition → ProjectiveVarietiesCondition_8 → SubfieldWittVectorCondition
 def BaseLocalCondition_2 : Prop := Base → PlaceValuationSubringCondition
-def AbcStatementRelativeInequalityAt : Prop := Base → ValuationSubringAlgebraMapCondition_14 → ProjectiveVarietiesCondition_8 → PlaceValuationSubringCondition → LocalImpl
+def ExistsLocOfBase : Prop := Base → ValuationSubringAlgebraMapCondition_14 → ProjectiveVarietiesCondition_8 → PlaceValuationSubringCondition → LocalImpl
 def BaseSubringCondition : Prop := Base → subringInProof_10
 def ArithmeticCondition_134 : Prop := Base → ProjectiveVarietiesCondition_8
 def BaseValuationConditionCondition : Prop := Base → MvPolynomialTotalDegreeCondition_8 → ProjectiveVarietiesCondition_8 → ValuationCondition
@@ -159,12 +159,12 @@ def ValIsCMConditionCondition : Prop := Base → ProjectiveVarietiesCondition_8 
 def GroundAvoidsCentersCondition : Prop := Base → ValuationSubringAlgebraMapCondition_14 → IdealIsPrimeCondition
 def CardCarrierCondition : Prop := Base → NumberFieldFinitePlaceSetupData → subringInProof_10 → ProjectiveVarietiesCondition_8 → LocalImpl → PlaceSumIdentityCondition → IdealIsPrimeCondition → SubgroupEquivBoxPminData
 def BaseSubringCondition_2 : Prop := Base → NumberFieldFinitePlaceSetupData → subringInProof_10 → ProjectiveVarietiesCondition_8 → IdealIsPrimeCondition → PlaceLocCondition
-def ValuationConditionJumpCondition_2 : Prop := Base → ProjectiveVarietiesCondition_8 → LocalImpl → ToLinearMapSmulEqZModAddRightData → PlaceLocCondition → FixedDegreeImpl
-def BaseLocalCondition_4 : Prop := Base → ProjectiveVarietiesCondition_2 → ProjectiveVarietiesCondition_8 → LocalImpl → IdealIsPrimeCondition → FixedDegreeImpl → SubMembershipProdsCondition
+def ValuationConditionJumpCondition_2 : Prop := Base → ProjectiveVarietiesCondition_8 → LocalImpl → ToLinearMapSmulEqZModAddRightData → PlaceLocCondition → DegreeMinusHalfSquareStep
+def BaseLocalCondition_4 : Prop := Base → ProjectiveVarietiesCondition_2 → ProjectiveVarietiesCondition_8 → LocalImpl → IdealIsPrimeCondition → DegreeMinusHalfSquareStep → SubMembershipProdsCondition
 def BaseLocalCondition_5 : Prop := Base → ValuationSubringAlgebraMapCondition_14 → LinearOrderSubmoduleCondition → LocalImpl → IdealIsPrimeCondition → ProjectiveVarietiesMeasurableSet
 def BoundedDegreeCondition_6 : Prop := SubfieldWittVectorCondition → SubmoduleFinrankCondition_7 → ProjectiveVarietiesMeasurableSet → SubgroupEquivBoxPminData → SubalgebraValuationSubringCondition
 def BaseLocalCondition_3 : Prop := SubfieldWittVectorCondition → SubalgebraValuationSubringCondition → ArithmeticCondition_557
-def BaseLocalCondition : Prop := Base → SubTranscendentalCondition → ProjectiveVarietiesCondition_8 → LocalImpl → FixedDegreeImpl → ArithmeticCondition_557 → SubgroupEquivBoxPminData → ReadConditionSumCondition
+def BaseLocalCondition : Prop := Base → SubTranscendentalCondition → ProjectiveVarietiesCondition_8 → LocalImpl → DegreeMinusHalfSquareStep → ArithmeticCondition_557 → SubgroupEquivBoxPminData → ReadConditionSumCondition
 def BaseTopCondition_3 : Prop := Base → ProjectiveVarietiesCondition_8 → RootsCondition
 def BaseTopCondition_2 : Prop := BelowFinsuppCondition → MonoClosedCondition
 def BaseTopCondition : Prop := SystemCharZeroCondition

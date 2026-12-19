@@ -34,18 +34,18 @@ theorem fieldIdentity (gp : NormedAddCommGroupInnerProduct_7) {N n : ℕ} (x : E
   let x' : T' := ⟨WithLp.toLp 2 x, (mem _).2 hx⟩
   obtain ⟨ν, hν⟩ : ∃ ν, ν = ‖x'‖ := ⟨_, rfl⟩
   have hValuePos_28 : 0 < ν := hν ▸ norm_pos_iff.2 fun h => h0 (congrArg (fun v : T' => v.1.ofLp) h)
-  have hNeInProof_2 : (ν : ℂ) ≠ 0 := by exact_mod_cast hValuePos_28.ne'
+  have argumentInProof_195 : (ν : ℂ) ≠ 0 := by exact_mod_cast hValuePos_28.ne'
   have x0 : 0 < ‖x‖ := norm_pos_iff.2 h0
   obtain ⟨b, hb⟩ := Orthonormal.exists_orthonormalBasis_extension_of_card_eq (𝕜 := ℂ) (E := T') (ι := Fin (n + 1))
     (by rw [Fintype.card_fin, ← hT]; exact LinearEquiv.finrank_map_eq L T) (v := fun _ => (ν⁻¹ : ℂ) • x') (s := {0})
     (orthonormal_subsingleton_iff.2 fun i => by simp [norm_smul, ← hν, abs_of_pos hValuePos_28, hValuePos_28.ne', -Submodule.coe_norm, -AddSubgroupClass.coe_norm])
-  have b0Impl : (ν : ℂ) • b 0 = x' := by rw [hb 0 rfl, smul_inv_smul₀ hNeInProof_2]
+  have b0Impl : (ν : ℂ) • b 0 = x' := by rw [hb 0 rfl, smul_inv_smul₀ argumentInProof_195]
   have io : ∀ a c, matrixInProof ((ν : ℂ) • b a).1.ofLp ((ν : ℂ) • b c).1.ofLp = if a = c then (ν : ℂ) ^ 2 else 0 := fun a c => by
     rw [subIdentity_4, ← Submodule.coe_inner, inner_smul_left, inner_smul_right, orthonormal_iff_ite.1 b.orthonormal]
     split_ifs <;> simp [sq]
   have matrixLog : matrixInProof x x = (ν : ℂ) ^ 2 := by simpa only [b0Impl, ite_true] using io 0 0
   refine ⟨fun a => ((ν : ℂ) • b a).1.ofLp, ν / ‖x‖, by positivity, ?_, by simp only [b0Impl]; rfl, fun a => (mem _).1 (Subtype.prop _), by rw [matrixLog]; exact io,
-    by rw [matrixLog]; exact pow_ne_zero _ hNeInProof_2, fun v hvImpl => ?_, fun S => ?_⟩
+    by rw [matrixLog]; exact pow_ne_zero _ argumentInProof_195, fun v hvImpl => ?_, fun S => ?_⟩
   · rw [div_pow, div_le_iff₀ (by positivity), hν, Submodule.coe_norm, EuclideanSpace.norm_sq_eq]
     calc _ ≤ ∑ _i : Fin N, ‖x‖ ^ 2 := Finset.sum_le_sum fun i _ => pow_le_pow_left₀ (norm_nonneg _) (norm_le_pi_norm x i) _
       _ = _ := by simp
@@ -53,7 +53,7 @@ theorem fieldIdentity (gp : NormedAddCommGroupInnerProduct_7) {N n : ℕ} (x : E
     refine ⟨fun c => b.repr v' c / ν, ?_⟩
     have := congrArg (fun v : T' => v.1.ofLp) (b.sum_repr v')
     refine Eq.trans this.symm ?_
-    simp [smul_smul, hNeInProof_2, -Complex.coe_smul]
+    simp [smul_smul, argumentInProof_195, -Complex.coe_smul]
   · obtain ⟨-, -, p, -, q, -⟩ := gp (EuclideanSpace ℂ (Fin N)) (n + 1) fun a => ((ν : ℂ) • b a).1
     have q := q fun a => EuclideanSpace.single (S a) 1
     have nb : ∀ a, ‖((ν : ℂ) • b a).1‖ = ν := fun a => by

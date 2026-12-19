@@ -18,12 +18,12 @@ open ArithmeticProofFramework.ZerosVariant
 open scoped NNReal BigOperators NumberField
 noncomputable section
 namespace ZeroFreeHalfPlane.Field.BasisPrimesNeZeroData
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field.QuantitativeImpl
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 set_option maxHeartbeats 800000 in
-theorem existsScTowerConstants (hR : ZeroFreeHalfPlane.Field.QuantitativeImpl.PrimesCardCondition L) : ∃ c : ℕ, ∀ (w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L) (sc sc' : UltrafilterTendstoAtTopRepData)
+theorem existsScTowerConstants (hR : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PrimesCardCondition L) : ∃ c : ℕ, ∀ (w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L) (sc sc' : UltrafilterTendstoAtTopRepData)
     (g : TendstoFinsetSumCondition) (p₀ : valuationSubringInProof L) (τ₀ τ₁ : L ≃ₐ[ℚ] L) (G : BasisPrimesNeZeroData (w.linearIndependentMemSubmodule 1) w.algebraMapInProof)
     (C : MvPolynomialReflMoveIntegerCases g sc'.n G.n τ₀ τ₁ (((G.q₀ : ℕ) : ℝ) * (1 - 1 / sc'.T))) (G₀ e₀ ε₀ : ℝ),
     G.SignIdentityWittVectorCondition w c sc' g p₀ τ₀ τ₁ G₀ e₀ ε₀ →
@@ -136,7 +136,7 @@ theorem existsScTowerConstants (hR : ZeroFreeHalfPlane.Field.QuantitativeImpl.Pr
     exact scHT
   have hε : (0 : ℝ) < (sc.T ^ 3)⁻¹ := by positivity
   have hSubMemPow : (sc.T ^ 3)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ (one_le_pow₀ coefficientNormInProof)
-  have hsum := ZeroFreeHalfPlane.Field.QuantitativeImpl.mulLeDist w p₀ _ hvol (fun (j : Fin G.N) => Yc j) hYLePow hT0Impl.le hCardIdentity_32 hε hSubMemPow (fun j => hcop j j.2)
+  have hsum := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.mulLeDist w p₀ _ hvol (fun (j : Fin G.N) => Yc j) hYLePow hT0Impl.le hCardIdentity_32 hε hSubMemPow (fun j => hcop j j.2)
   have hX : radius (G.toAffinePoint_7 w (fun r τ' => (C.S r τ').of_applyInProof) submoduleSubmoduleZMod) ≤ (G.n * d) * (2 * √sc.T) := by
     unfold BasisPrimesNeZeroData.toAffinePoint_7
     have h0 := ZeroFreeHalfPlane.spanEqZero_9 (X := w.W.M.F) (Finset.range G.n ×ˢ (Finset.univ : Finset (L ≃ₐ[ℚ] L)))

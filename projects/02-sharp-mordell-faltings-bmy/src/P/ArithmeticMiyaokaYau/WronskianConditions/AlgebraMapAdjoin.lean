@@ -10,7 +10,7 @@ open scoped NNReal Classical
 theorem algebraMapAdjoin : FinrankConditionCutOutInWeight_3 := by
   intro T hb hI hm hL hc L Ω F _ _ _ _ _ _ t₀ hB hg X b S M hM E μ hE A hA hf
   have hC := T.evalEqPow.aevalEqAlgebraMap
-  have fromBlocksIdentity := hb L Ω F t₀ hB X b S M hM.pre 2
+  have argumentInProof_473 := hb L Ω F t₀ hB X b S M hM.pre 2
   have id := hI L Ω F t₀ hB X b S M hM.pre
   have li := hL L Ω F t₀ hB hg X b S M hM hE.primInProof
   have nd : ∀ β ∈ E, β ∈ S.rangeBound := fun β h => (Finset.mem_filter.mp (hE.mulMemOfReal.1 h)).1
@@ -36,9 +36,9 @@ theorem algebraMapAdjoin : FinrankConditionCutOutInWeight_3 := by
       rw [map_div₀, lt_div_iff₀ (pos_iff_ne_zero.mpr μb)]
       exact mul_lt_of_lt_one_right (pos_iff_ne_zero.mpr d0) hE.small.2) (c2 _ (.inl rfl))
     refine ⟨c, fun _ => ⟨hd ▸ c3Impl, fun a ha => ⟨_, c2 _ (.inr ⟨a, ha, rfl⟩), ?_⟩, fun φ hφ h => ?_⟩⟩
-    · have m := (fromBlocksIdentity.1 a).mp (hA ha) β
+    · have m := (argumentInProof_473.1 a).mp (hA ha) β
       exact (l2Impl _ ((M.ring hC β).sub_mem m (M.algebraMapMembership_3 hC hM.toValuationAlgebraMapInjRedData β (logLeMul _ m)))).2.mpr (by simp [expLeNorm])
-    have m := (fromBlocksIdentity.1 φ).mp hφ β
+    have m := (argumentInProof_473.1 φ).mp hφ β
     have k1Impl : b.1 (l (φ * M.gen X β ^ 2)) ≤ b.1 c := by
       by_cases h1 : b.1 c < 1
       · obtain ⟨e, e1, e2⟩ := h h1
@@ -57,7 +57,7 @@ theorem algebraMapAdjoin : FinrankConditionCutOutInWeight_3 := by
       have k3 : l (a * M.gen X β ^ 2) ≠ 0 := (map_ne_zero _).mp (zero_le.trans_lt c3Impl).ne'
       refine ⟨_, spanIdentityEq k2Impl (aMembership_8 ha), ?_⟩
       rw [sub_mul, smul_mul_assoc, smul_mul_assoc,
-        (l2Impl _ ((M.ring hC β).sub_mem m1 ((id β).2.2.2.2.2.1 _ k2Impl _ ((fromBlocksIdentity.1 a).mp (hA ha) β)))).2]
+        (l2Impl _ ((M.ring hC β).sub_mem m1 ((id β).2.2.2.2.2.1 _ k2Impl _ ((argumentInProof_473.1 a).mp (hA ha) β)))).2]
       simp [mul_assoc, k3]
   choose c hc' using main
   have sub := Finset.filter_subset (fun β => b.1 (c β) < 1) E

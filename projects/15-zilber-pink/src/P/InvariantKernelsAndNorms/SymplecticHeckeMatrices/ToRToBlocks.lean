@@ -31,7 +31,7 @@ structure intermediateFieldInProof (p b : ℕ) (𝒥 : MatrixMvPolynomialConditi
   eqv : ∀ γ ∈ D.subMembership 3, ∀ δ : SiegelModularVarieties.submoduleAddSubmonoid g, SiegelModularVarieties.CoreCondition 3 δ.1 1 → isAlgebraicIff γ * l = l * isAlgebraicIff γ → (∀ y ∈ subgroupRingAut D (matrixInProof_6 l), τ (arithmeticAction γ y) = SiegelModularVarieties.arithmeticActionImpl δ.1 (τ y)) →
     ∀ y ∈ subgroupRingAut D (matrixInProof_6 l), 𝒥 (arithmeticAction γ y) * (SiegelModularVarieties.den δ.1 (τ y)).det ^ b = D.castGt (adjoinEqA D γ) y ^ p * 𝒥 y
 def mulIdentity_5 (B₀ : FrameMatrix D.L D.y₀) (y : MatrixMvPolynomialCondition D.n ℝ) (S : Matrix (Fin D.n) (Fin (existsFderivContDiff D)) ℤ) : ℂ :=
-  Matrix.det ((S.map (Int.cast : ℤ → ℂ))ᵀ * isKillingDistinct D.L ℂ * mvPolynomialInProof_2.starIdentity_3 D B₀ y :)
+  Matrix.det ((S.map (Int.cast : ℤ → ℂ))ᵀ * killingMatrix D.L ℂ * mvPolynomialInProof_2.starIdentity_3 D B₀ y :)
 def psImpl (σ : Pt g) (S : Matrix (idealMvPowerSeries_2 g) (Fin g) ℤ) : ℂ := Matrix.det (matrixInProof_36 σ * S.map (Int.cast : ℤ → ℂ) :)
 def BtImpl (B₀ : FrameMatrix D.L D.y₀) (p b : ℕ) (𝒥 : MatrixMvPolynomialCondition D.n ℝ → ℂ) (y : MatrixMvPolynomialCondition D.n ℝ) (T : ℕ) (B : ℝ) : Prop := CardCondition B (Sum.elim
   (fun S : {S : Matrix (Fin D.n) (Fin (existsFderivContDiff D)) ℤ // ∀ j, instValuationSubringMax D y (cardIdentity_2 (Sᵀ j)) ≤ T} => 𝒥 y * mulIdentity_5 D B₀ y S ^ p)
@@ -45,7 +45,7 @@ end
 def ArithmeticActionDenCondition (g M b : ℕ) : Prop := ∀ (δ : SiegelModularVarieties.submoduleAddSubmonoid g) (s : ℂ), ∀ τ ∈ pNeEval g, δ ∈ SiegelModularVarieties.adjoinLeSubmodule g M → spanBound M (SiegelModularVarieties.arithmeticActionImpl δ.1 τ) = s • spanBound M τ →
   s ^ (2 * b) = (SiegelModularVarieties.den δ.1 τ).det ^ b
 def ElimInrCondition_3 (P : ℕ → ℚ → ∀ (D : Dt) {g : ℕ}, FlipCondition D.n ℚ → (Fin D.n → matrixSymplecticGroup g ℚ) → (MatrixMvPolynomialCondition D.n ℝ → Pt g) → ℕ → Prop) : Prop :=
-  ∀ n g q, ∃ c : ℕ, ∀ (D : Dt) l r τ B, D.n ≤ n → IsStarProjectionCondition D → |(isKillingDistinct D.L ℤ).det| ≤ (B : ℕ) → submonoidEnd_2 (g := g) D l r τ B q → P c q D l r τ B
+  ∀ n g q, ∃ c : ℕ, ∀ (D : Dt) l r τ B, D.n ≤ n → IsStarProjectionCondition D → |(killingMatrix D.L ℤ).det| ≤ (B : ℕ) → submonoidEnd_2 (g := g) D l r τ B q → P c q D l r τ B
 
 def SubringSubalgebraCondition_2 : Prop := ∀ g, PrimesPminLogPminData fun M => (∃ b > 0, ArithmeticActionDenCondition g M b) ∧ ∀ δ : SiegelModularVarieties.submoduleAddSubmonoid g, SiegelModularVarieties.CoreCondition (2 * M ^ 2) δ.1 1 → δ ∈ SiegelModularVarieties.adjoinLeSubmodule g M
 def SymplecticGroupDenCondition : Prop := ∀ g, PrimesPminLogPminData fun M => ∃ c : ℕ, ∀ N : ℕ, 0 < N → ∀ α ∈ symplecticGroup (Fin g) ℚ, (∀ i j, (α i j).den ∣ N) →
@@ -110,7 +110,7 @@ def MvPolynomialMemEvalIsPrimeData (l : FlipCondition D.n ℚ) (k : ℕ) : Prop 
   Span D (subgroupRingAut D (matrixInProof_6 l)) (mvPowerSeries_2 D Γ l (p * k)) φ ∧ ∀ T y, aevalIff_2 l y = y → submoduleAddSubmonoid D T y →
     CardCondition ((B + T + k + 2) ^ c) (Sum.elim (fun i => fderivEqAdd D τ M b 𝒥 y i ^ k) (φ y))
 end
-def GeneralTypeCardCondition : Prop := ∀ g, PrimesPminLogPminData fun M => ∀ D₀ n q p b c₁, IsStarProjectionCondition D₀ → ContainsSpecialLinearImpl D₀ → 0 < b → ArithmeticActionDenCondition g M b → ∃ c : ℕ, ∀ D ι r τ B 𝒥 Γ d k,
+def GeneralTypeCardCondition : Prop := ∀ g, PrimesPminLogPminData fun M => ∀ D₀ n q p b c₁, IsStarProjectionCondition D₀ → HasNonscalarCommutant D₀ → 0 < b → ArithmeticActionDenCondition g M b → ∃ c : ℕ, ∀ D ι r τ B 𝒥 Γ d k,
   IsStarProjectionCondition D → D.n ≤ n → PrimeMatrixCondition D₀ D ι B B → submonoidEnd_2 (g := g) D 1 r τ B q → intermediateFieldInProof D 1 τ p b 𝒥 → MatrixZModCondition D Γ B → d ≤ B →
   SubmoduleLiftCondition D 1 τ (fun _ => Γ) D.X d → ModelEmbZetaZetaData D τ M p b 𝒥 Γ B c₁ → MvPolynomialMemEvalIsPrimeData D τ M p b 𝒥 Γ B c 1 k
 def SubmonoidEndIntermediateField_6 : Prop := SiegelModularVarieties.SubringBaseCondition → SubringSubalgebraCondition_2 → CardConditionSpanBoundCondition → CastTraceCondition → MatrixInjOnCondition → CoreConditionArithmeticAction → IsAlgClosedMvPolynomialCondition → SmoothAdjoinCondition → IsHomogeneousAdjoinCondition → LieCardCondition → ContainsSpecialLinearCondition_2 → FlipConditionCondition_2 → RangeFinrankCondition → GeneralTypeCardCondition

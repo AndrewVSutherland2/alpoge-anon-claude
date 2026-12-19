@@ -90,7 +90,7 @@ theorem hcardRootAck : ExplicitBoundsCondition_38 := by
     realInProof_18 := 11 * W.logScale_3
     hLogBound_17 := fun P hP => ⟨(hIcoInclusion P (mem P hP)).2.2.1, (hIcoInclusion P (mem P hP)).2.2.2⟩
     lam := leCeilPrimes W.naturalInProof_14 W.scale
-    κ := zilberPinkHeightsIdentity W.scale W.subringMembershipScale_3
+    κ := windowSecondMoment W.scale W.subringMembershipScale_3
     κ₁ := subringMembership_3 W.scale W.subringMembershipScale_3
     κ' := PrimePowerModules.zetaInProof (subringMembership W.scale) W.subringMembershipScale_3
     hValueNonneg_3 := le_trans (by positivity) hK.1

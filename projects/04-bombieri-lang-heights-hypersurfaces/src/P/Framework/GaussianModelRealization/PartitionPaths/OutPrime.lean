@@ -27,15 +27,15 @@ theorem iNotMem_3 (ι : ℕ ↪ ℕ) (I : Finset MixedAlphabetIndex) : ∀ᶠ l 
   have inj : Function.Injective fun l => coordIndex p (ι l) := fun _ _ h => ι.injective (congrArg Prod.snd h)
   exact Nat.cofinite_eq_atTop ▸ inj.tendsto_cofinite.eventually I.eventually_cofinite_notMem
 
-theorem isUnitLeMul (ι : ℕ ↪ ℕ) {n : ℕ} {B : FamElimInrDepNilData} {E : Fin n → MixedSampleSpace → ZMod p} (hE : IsUniformLocal fun ω α => E α ω)
+theorem isUnitLeMul (ι : ℕ ↪ ℕ) {n : ℕ} {B : RenamedBlock} {E : Fin n → MixedSampleSpace → ZMod p} (hE : IsUniformLocal fun ω α => E α ω)
     (hB : B.Is fun ω α => E α ω) : ∃ g : mixedRenamingGroup,
       (∀ d, IsSupportedBelow p n d → moveVar g (linearForm p ι d) = fun ω => ∑ α : Fin n, d α * E α ω) ∧
-        g • negCoordinateFiltration W (cardLeMul p ι (Finset.range n)) = B.existsCharZeroIsAlgClosed W := by
-  obtain ⟨g, hg, evalEqFderiv⟩ := FamElimInrDepNilData.mvPolynomialEqAlgOfSize logHeightLeLog hB hE (Fin.valEmbedding.trans ι)
+        g • negCoordinateFiltration W (cardLeMul p ι (Finset.range n)) = B.smulNegCoordinateFiltration W := by
+  obtain ⟨g, hg, argumentInProof_463⟩ := RenamedBlock.mvPolynomialEqAlgOfSize logHeightLeLog hB hE (Fin.valEmbedding.trans ι)
   refine ⟨g, fun d hd => ?_, ?_⟩
   · simp only [rangeIdentity_13 hd, ← hg]
     rfl
-  · rw [← FamElimInrDepNilData.subIdentityBackEq evalEqFderiv, FamElimInrDepNilData.existsCharZeroIsAlgClosed]
+  · rw [← RenamedBlock.subIdentityBackEq argumentInProof_463, RenamedBlock.smulNegCoordinateFiltration]
     congr 2
     ext m
     simp [cardLeMul, Fin.exists_iff]
@@ -67,7 +67,7 @@ variable [W.IsDense]
 def outPrime (W : ResidueGaussianGeometry p) [W.IsDense] (ι : ℕ ↪ ℕ) : WeightedProjectiveModel p W.M where
   M₀ := W.M
   mass := W.mass
-  a := arithmeticActionImpl W ι
+  a := eventuallyFixingGLAction W ι
   X := rootIff_2 W ι
   B := (measurableSetEqIoc W.mass (rootIff_2 W ι)).some
   φ := SubmoduleSystem.Hom.idImpl _
@@ -131,15 +131,15 @@ theorem outPrimeIdentity (W : ResidueGaussianGeometry p) [W.IsDense] (ι ι' : �
   have h₀ : e p 0 ≠ 0 := Finsupp.single_ne_zero.2 one_ne_zero
   refine Measure.ext fun I hI => ?_
   have coneAckMembershipNe := (constIndicatorBase (p := p)).indicatorInProof hI
-  have statement_eq_proof_type := (continuousGtMatrix.tendsto _).comp ((lim _ coneAckMembershipNe _ h₀).prodMk_nhds (lim 1 constIndicatorBase _ h₀))
+  have argumentInProof_159 := (continuousGtMatrix.tendsto _).comp ((lim _ coneAckMembershipNe _ h₀).prodMk_nhds (lim 1 constIndicatorBase _ h₀))
   have mass : ∀ ι, conePairing ((outPrime W ι).F (I.indicator 1) (e p 0)) ((outPrime W ι).F 1 (e p 0)) = (outPrime W ι).m.real I :=
     fun ι => by
       rw [WeightedProjectiveModel.matrixEqIntegral _ coneAckMembershipNe constIndicatorBase h₀, ← integral_indicator_one hI]
       refine integral_congr_ae (.of_forall fun μ => ?_)
       by_cases h : μ ∈ I <;> simp [h]
-  simp only [Function.comp_def, matrixIdentity_11, mass] at statement_eq_proof_type
+  simp only [Function.comp_def, matrixIdentity_11, mass] at argumentInProof_159
   exact (measureReal_eq_measureReal_iff (by finiteness) (by finiteness)).1
-    (tendsto_nhds_unique tendsto_const_nhds statement_eq_proof_type)
+    (tendsto_nhds_unique tendsto_const_nhds argumentInProof_159)
 
 theorem outPrimeEqLoc (ι ι' : ℕ ↪ ℕ) {d : FpSpace p} (hd : d ≠ 0) :
     (outPrime W ι').F γ d = locInProof_3 (linearForm p ι (e p 0)) ((outPrime W ι).F γ (e p 0)) (linearForm p ι' d) := by

@@ -6,7 +6,7 @@ namespace Arithmetic.SmoothCurve
 
 open MilnorWood
 
-theorem generateInProof : GenerateImpl := by
+theorem generateInProof : ExistsDominatingValuation := by
   intro O F _ _ _ _ _ _ E _ _ _ _ _ C hC hNeInProof
   classical
   obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible O

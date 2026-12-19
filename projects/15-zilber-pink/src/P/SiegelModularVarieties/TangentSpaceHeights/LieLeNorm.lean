@@ -24,7 +24,7 @@ def filterInProof_4 (𝒟 : toLexInProof g M → toLexInProof g M → toLexInPro
       (Sum.elim (fun χ => ∑ o, e χ o * MvPolynomial.rename (fun j => .inl (o, true, j)) (W (c₀ o)) +
         MvPolynomial.X (.inr (.inr (.inr χ)))) fun _ => 0))
 def lieLeNorm : elimAddCases g r M ⊕ X → CanonicalHeightsSubMembership g r M X := Sum.elim (fun p => .inl (p.1, true, some (3, p.2))) fun χ => .inr (.inl χ)
-variable {T Δ : Pt (g + r)} {S : Pt r} (hT : T ∈ detEqUniv g r) (hΔ : Δ.IsSymm ∧ rankLeMinpoly Δ = 0) (hS : S.IsSymm)
+variable {T Δ : Pt (g + r)} {S : Pt r} (hT : T ∈ upperLeftSiegelDomain g r) (hΔ : Δ.IsSymm ∧ rankLeMinpoly Δ = 0) (hS : S.IsSymm)
 include hT hΔ hS
 omit [Fintype X] in
 theorem genIdentityIdentity (s : ℂ) : comapIffValuation c₀ e T Δ S s ∘ lieLeNorm = genIdentity c₀ e (constantCoeffEqAlgebraMap T Δ S s) := by
@@ -134,18 +134,18 @@ theorem SubmoduleParSubalgebraMatrixBindData.aevalIff_8 (L : SubmoduleParSubalge
           ∀ᶠ s in 𝓝 (0 : ℂ), aeval (genIdentity D.c₀ D.e (constantCoeffEqAlgebraMap (T m) (Δ m) (Z m) s)) f = 0 := by
   obtain ⟨Z, hZImpl, tr⟩ := L.totalDegreeEqTrace G h1 h2
   have ci := fun m => genIdentityIdentity D.c₀ D.e (L.mem m) (G.1 m) (hZImpl m)
-  have primrecSucc : ∀ m, ∀ᶠ s in 𝓝 (0 : ℂ), HasDerivAt (comapIffValuation D.c₀ D.e (T m) (Δ m) (Z m)) (fun j =>
+  have argumentInProof_497 : ∀ m, ∀ᶠ s in 𝓝 (0 : ℂ), HasDerivAt (comapIffValuation D.c₀ D.e (T m) (Δ m) (Z m)) (fun j =>
       aeval (comapIffValuation D.c₀ D.e (T m) (Δ m) (Z m) s) (MvPolynomial.map (algebraMap ℚ K) (filterInProof_4 D.c₀ D.e 𝒟 D.W j))) s := fun m =>
     (eventually_all.2 fun o => valueNeZero_13 (L.mem m).2 _ (valueNonpos (Δ m) o) (L.valueNonposIff.2 (L.ne m o))).mono fun s hs =>
       hasDerivAt_pi.2 fun j => (expIdentity_11 _ _ (L.mem m) (G.1 m) (hZImpl m) (L.jt m) hs j).congr_deriv
         (MvPolynomial.aeval_map_algebraMap K _ _).symm
   refine ⟨Z, hZImpl, fun j => ?_, (flow S.𝒰 K _ (fun m => comapIffValuation D.c₀ D.e (T m) (Δ m) (Z m) 0) _ (δ.restrictScalars ℤ)
     {f | ∀ m, aeval (comapIffValuation D.c₀ D.e (T m) (Δ m) (Z m) 0) f = 0} (fun a ha => CardSubMembershipCondition.toSubringInProof δ (hK a ha))
-    (fun j => germFilterIdentity (tr j) (.of_forall fun m => hasDerivAt_pi.1 (primrecSucc m).self_of_nhds j)) fun _ h => h).mono
+    (fun j => germFilterIdentity (tr j) (.of_forall fun m => hasDerivAt_pi.1 (argumentInProof_497 m).self_of_nhds j)) fun _ h => h).mono
       fun m hm f hf => ?_⟩
   · simp only [← ci]
     exact tr (lieLeNorm j)
-  · refine (hm _ (analyticAt_iff_eventually_differentiableAt.2 ((primrecSucc m).mono fun s h => h.differentiableAt)) rfl (primrecSucc m)
+  · refine (hm _ (analyticAt_iff_eventually_differentiableAt.2 ((argumentInProof_497 m).mono fun s h => h.differentiableAt)) rfl (argumentInProof_497 m)
       (MvPolynomial.rename lieLeNorm f) fun m => ?_).mono fun s h => ?_
     · rw [MvPolynomial.aeval_rename, ci, tIdentity, hf]
     · rwa [MvPolynomial.aeval_rename, ci] at h

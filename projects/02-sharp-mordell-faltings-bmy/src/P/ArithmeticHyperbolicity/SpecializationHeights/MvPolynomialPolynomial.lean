@@ -74,8 +74,8 @@ theorem polynomialNeMvPolynomial {r : ℕ} (a b H : MvPolynomial (Fin r) ℚ) (h
     have h1 : b ∣ φ.symm g' * a := ⟨φ.symm f', by rw [← hfg', mul_comm]⟩
     simpa using map_dvd φ (hab.symm.dvd_of_dvd_mul_right h1)
   have hAIdentity_3 : f' = 0 → a = 0 := by
-    intro rEqZero
-    rw [rEqZero, zero_mul, eq_comm, mul_eq_zero] at hfg
+    intro argumentInProof_438
+    rw [argumentInProof_438, zero_mul, eq_comm, mul_eq_zero] at hfg
     rcases hfg with hg0 | ha0
     · exact absurd hg0 hg'
     · exact φ.injective (ha0.trans (map_zero φ).symm)
@@ -85,9 +85,9 @@ theorem polynomialNeMvPolynomial {r : ℕ} (a b H : MvPolynomial (Fin r) ℚ) (h
     refine mul_ne_zero (mul_ne_zero (mul_ne_zero hρ ?_) ?_) ?_
     · exact Polynomial.leadingCoeff_ne_zero.mpr hg'
     · exact Polynomial.leadingCoeff_ne_zero.mpr (hContinuousAtDistinct_2 H hH)
-    · split_ifs with rEqZero
+    · split_ifs with argumentInProof_438
       · exact one_ne_zero
-      · exact Polynomial.leadingCoeff_ne_zero.mpr rEqZero
+      · exact Polynomial.leadingCoeff_ne_zero.mpr argumentInProof_438
   obtain ⟨t'', ht''⟩ := mvPolynomialNeZero_28 D hD0
   set s : {k // k ≠ j} → ℚ := fun i => (t'' i : ℚ) with hs
   set ev := MvPolynomial.eval s
@@ -113,13 +113,13 @@ theorem polynomialNeMvPolynomial {r : ℕ} (a b H : MvPolynomial (Fin r) ℚ) (h
   obtain ⟨M, hM⟩ := ((Polynomial.finite_setOfPred_isRoot listHeightLog).preimage
     (Nat.cast_injective (R := ℚ)).injOn).bddAbove
   refine ⟨t', f, g, M + 1, hcop, ?_, ?_, ?_⟩
-  · by_cases rEqZero : f' = 0
-    · rw [hAIdentity_3 rEqZero, MvPolynomial.degreeOf_zero]
+  · by_cases argumentInProof_438 : f' = 0
+    · rw [hAIdentity_3 argumentInProof_438, MvPolynomial.degreeOf_zero]
       exact Nat.zero_le _
-    · simp only [rEqZero, ↓reduceIte] at hfsImpl
+    · simp only [argumentInProof_438, ↓reduceIte] at hfsImpl
       rw [hf, Polynomial.natDegree_map_of_leadingCoeff_ne_zero ev hfsImpl,
         ← natDegreeEqDegreeOf_3]
-      exact Polynomial.natDegree_le_of_dvd hByIdentity_638 rEqZero
+      exact Polynomial.natDegree_le_of_dvd hByIdentity_638 argumentInProof_438
   · rw [hg, Polynomial.natDegree_map_of_leadingCoeff_ne_zero ev hgs,
       ← natDegreeEqDegreeOf_3]
     exact Polynomial.natDegree_le_of_dvd hByIdentity_457 hg'
@@ -150,9 +150,9 @@ theorem polynomialNeMvPolynomial {r : ℕ} (a b H : MvPolynomial (Fin r) ℚ) (h
       have hgn : g.eval (n : ℚ) ≠ 0 := by
         intro hg0
         rw [hg0, zero_mul, mul_eq_zero] at hrel
-        rcases hrel with rEqZero | hb0Impl
+        rcases hrel with argumentInProof_438 | hb0Impl
         · apply hLogEqS
-          rw [← hbz, rEqZero, hg0]
+          rw [← hbz, argumentInProof_438, hg0]
           ring
         · exact hbnImpl hb0Impl
       refine ⟨hgn, ?_⟩

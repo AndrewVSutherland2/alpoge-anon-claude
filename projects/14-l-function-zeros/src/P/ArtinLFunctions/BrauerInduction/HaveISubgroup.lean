@@ -1,6 +1,6 @@
 module
 
-public import P.ArtinLFunctions.BrauerInduction.ArtinLSeriesCondition
+public import P.ArtinLFunctions.BrauerInduction.CharacterTheoryFacts
 public import Mathlib.GroupTheory.FiniteAbelian.Duality
 public import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 public import Mathlib.Analysis.Complex.Polynomial.Basic
@@ -121,7 +121,7 @@ theorem haveISubgroup_2 : SubgroupZpowersCondition_2 := by
       intro h
       exact hx (h ▸ Subgroup.mem_zpowers σ)
   rw [finsum_eq_sum_of_fintype]
-  simp only [artinLSeries_3, subtypeToMonoidHom]
+  simp only [inducedLinearCharacter, subtypeToMonoidHom]
   simp_rw [Finset.mul_sum, mul_left_comm (starRingEnd ℂ _) ((Nat.card _ : ℂ)⁻¹)]
   rw [Finset.sum_comm]
   simp_rw [← Finset.mul_sum, key]

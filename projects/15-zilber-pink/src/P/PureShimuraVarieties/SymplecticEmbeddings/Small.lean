@@ -1,8 +1,8 @@
-import P.PureShimuraVarieties.SymplecticEmbeddings.ScalarColumnImage
+import P.PureShimuraVarieties.SymplecticEmbeddings.ToLinRep
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl.W
+namespace PureShimura.MatrixLieAlgebras.W
 open LieAlgebra LieModule Module
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {𝔤 𝔲 κ : Type} [LieRing 𝔤] [LieAlgebra ℂ 𝔤] [LieRing 𝔲] [LieAlgebra ℂ 𝔲]
@@ -193,7 +193,7 @@ omit [IsKilling ℂ 𝔤] in
 theorem sMemEval [IsSimple ℂ 𝔤] (cjImpl : NumberFieldValuationSubringCondition) (traceEqZero : LieLieSubalgebraCondition) {𝔲 : LieSubalgebra ℂ 𝔤} [IsKilling ℂ 𝔲] {𝔥 : LieSubalgebra ℂ 𝔲} {𝓜}
     (d : SubmoduleCondition_10 𝔥 𝓜) (c : ∀ μ ∈ 𝓜, LieAlgebra.ad ℂ 𝔤 μ.1 ^ 3 = LieAlgebra.ad ℂ 𝔤 μ.1) {a : 𝔤} (h : ∀ x ∈ 𝔥, ⁅x.1, a⁆ = 0) (x : 𝔲) :
     ⁅x.1, a⁆ = 0 := by
-  have := (injectiveScalarColumnImage 𝔲 𝔥 𝓜 d).1
+  have := (injectiveToLinRep 𝔲 𝔥 𝓜 d).1
   obtain ⟨y, _⟩ := exists_isCartanSubalgebra_engel ℂ 𝔥
   choose! α a1 a2 using fun μ (m : μ ∈ 𝓜) => withLpEqStar cjImpl (LieSubalgebra.engel ℂ y) ⟨μ, d.mem m⟩
     (isSemisimple (LinearMap.ext fun z => Subtype.ext (Subtype.ext (LinearMap.congr_fun (c μ m) z.1.1))))
@@ -233,7 +233,7 @@ theorem finrankStrongInductionOn_2 : BinaryPolynomialCondition_2 := fun cjImpl t
   by_cases s : IsSimple ℂ 𝔤
   · have := isKillingInProof_3 f.rangeRestrict.kerᶜ
     have := (LieEquiv.ofBijective _ (bijectiveKer _ f.surjective_rangeRestrict)).isKilling
-    exact sMemEval ih cjImpl traceEqZero ((injectiveScalarColumnImage 𝔲 𝔥 𝓜 d).2.2 _ _ f.surjective_rangeRestrict) (Set.forall_mem_image.2 c)
+    exact sMemEval ih cjImpl traceEqZero ((injectiveToLinRep 𝔲 𝔥 𝓜 d).2.2 _ _ f.surjective_rangeRestrict) (Set.forall_mem_image.2 c)
       (fun _ ⟨y, m, e⟩ => e ▸ h y m) (f.rangeRestrict x)
   have k : ∀ I : LieIdeal ℂ 𝔤, I ≠ ⊥ → ∀ a : 𝔤, (∀ y ∈ I, ⁅y, a⁆ = 0) → (∀ x ∈ 𝔥, ⁅f x, a⁆ = 0) → ⁅f x, a⁆ = 0 :=
       fun I n a m h => by
@@ -250,4 +250,4 @@ theorem finrankStrongInductionOn_2 : BinaryPolynomialCondition_2 := fun cjImpl t
     (fun y m => (inf_compl_eq_bot (a := I)).le ⟨I.lie_mem (q a).1, lie_mem_left ℂ 𝔤 _ _ _ m⟩) fun x m => by
       rw [lie_sub, h x m, r x m, sub_zero], add_zero]
 
-end PureShimura.BinaryPolynomialImpl.W
+end PureShimura.MatrixLieAlgebras.W

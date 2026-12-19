@@ -60,8 +60,8 @@ theorem errImp : ErrLogConditionCondition := by
     ((CuspFormClass.holo f).slash 2 (γ : GL (Fin 2) ℝ)).continuous
   have hT : ∀ τ : ℍ, f (ModularGroup.T • τ) = f τ := by
     intro τ
-    have hIsDedekindDomainIff : ModularGroup.T ∈ Gamma0 M := Gamma0_mem.2 (by simp [ModularGroup.T])
-    rw [SlashInvariantForm.slash_action_eqn_SL'' f hIsDedekindDomainIff]
+    have argumentInProof_289 : ModularGroup.T ∈ Gamma0 M := Gamma0_mem.2 (by simp [ModularGroup.T])
+    rw [SlashInvariantForm.slash_action_eqn_SL'' f argumentInProof_289]
     simp [denom, ModularGroup.coe_T]
   let A : Set ℍ := ModularGroup.fd ∩ {τ | τ.im ≤ 2 * M}
   let B : SL(2, ℤ) ⧸ Gamma0 M → ℕ × S → Set ℍ := fun σ p =>

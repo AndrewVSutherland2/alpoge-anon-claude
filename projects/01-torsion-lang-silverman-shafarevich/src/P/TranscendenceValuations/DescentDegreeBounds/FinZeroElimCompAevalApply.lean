@@ -151,19 +151,19 @@ theorem rangeNeDet [CharZero Ω] {V : Type} [AddCommGroup V] [Module Ω V] (I : 
   obtain ⟨i, n⟩ : ∃ i, φ (U c i.1 (x i)) ≠ 0 := by
     by_contra! n
     obtain ⟨w, e⟩ : ∃ w, w = u - ∑ i, u i.1 • U c i.1 (x i) := ⟨_, rfl⟩
-    have finsuppStrictBound : ∀ i ∉ Set.range c, w i = 0 := fun i p => by
+    have argumentInProof_399 : ∀ i ∉ Set.range c, w i = 0 := fun i p => by
       rw [e, Pi.sub_apply, Finset.sum_apply, Finset.sum_eq_single_of_mem ⟨i, p⟩ (Finset.mem_univ _) fun i' _ q => by
         rw [Pi.smul_apply, addApplySumApplyEq p, if_neg fun t => q (Subtype.ext t.symm), smul_zero], Pi.smul_apply, addApplySumApplyEq p, if_pos rfl, smul_eq_mul, mul_one,
         sub_self]
     have w1Impl : ∀ a, ∑ l, w (c l) • v a (c l) = 0 := fun a => by
-      rw [Fintype.sum_of_injective c c.2 _ (fun l => w l • v a l) (fun i p => by rw [finsuppStrictBound i p, zero_smul]) fun _ => rfl,
+      rw [Fintype.sum_of_injective c c.2 _ (fun l => w l • v a l) (fun i p => by rw [argumentInProof_399 i p, zero_smul]) fun _ => rfl,
         ← Fintype.linearCombination_apply, e, map_sub, map_sum]
       simp only [map_smul, Fintype.linearCombination_apply, k, k', smul_zero, Finset.sum_const_zero, sub_zero]
     have w2Impl := eq_zero_of_mulVec_eq_zero (v := fun l => algebraMap Ω _ (w (c l))) d (funext fun j => by
       have := congrArg (σ j <| J ·) (w1Impl (α j))
       simp only [map_sum, Algebra.smul_def, map_mul, AlgHom.commutes, AlgEquiv.commutes, map_zero, mul_comm] at this
       exact this)
-    have submoduleExpSym : w = 0 := funext fun i => (em (i ∈ Set.range c)).elim (fun ⟨l, p⟩ => p ▸ (_root_.map_eq_zero _).1 (congrFun w2Impl l)) (finsuppStrictBound i)
+    have submoduleExpSym : w = 0 := funext fun i => (em (i ∈ Set.range c)).elim (fun ⟨l, p⟩ => p ▸ (_root_.map_eq_zero _).1 (congrFun w2Impl l)) (argumentInProof_399 i)
     refine u0 ?_
     simpa only [submoduleExpSym, map_sub, map_sum, map_smul, n, smul_zero, Finset.sum_const_zero, sub_zero, map_zero] using (congrArg φ e).symm
   refine ⟨r, fun j => (σ j).toAlgHom.comp J, α, c, i, x i, i.2, fun j t => (sh j ⟨_, m ⟨t, rfl⟩⟩).imp fun _ => And.right, n, k' i, d, fun l => ?_⟩

@@ -30,15 +30,15 @@ theorem gamIdentity_4 {M : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} 
   have zMod_5 : ∀ g N, ModulesCondition N → a.smul g (isOfFinOrderInProof_8 N) = isOfFinOrderInProof_8 (valuationStrictBound g N) := fun g N hN => by
     rw [hDiteEqLeftIdentity_2 hN, hDiteEqLeftIdentity_2 (hN.valuationStrictBound g), move]
   refine ⟨Ω, ⟨⟨a.toAction, a.rank_hom_app⟩, isOfFinOrderInProof_8, h.pull φ (hφ Unit) e mass, zMod_5, fun g l j hj => ?_⟩, φ, hφ, e⟩
-  have logLeNatAbs : FiniteMassSubmoduleSystem.SubAppCondition (φ.comp (a.hom g⁻¹)) := FiniteMassSubmoduleSystem.SubAppCondition.comp (a.rank_hom_app g⁻¹) hφ
-  have back : ∀ N, ModulesCondition N → FiniteMassSubmoduleSystem.mapFiltration (φ.comp (a.hom g⁻¹)) (logLeNatAbs Unit) (isOfFinOrderInProof_8 N) = ζ (valuationStrictBound g⁻¹ N) := fun N hN => by
+  have argumentInProof_481 : FiniteMassSubmoduleSystem.SubAppCondition (φ.comp (a.hom g⁻¹)) := FiniteMassSubmoduleSystem.SubAppCondition.comp (a.rank_hom_app g⁻¹) hφ
+  have back : ∀ N, ModulesCondition N → FiniteMassSubmoduleSystem.mapFiltration (φ.comp (a.hom g⁻¹)) (argumentInProof_481 Unit) (isOfFinOrderInProof_8 N) = ζ (valuationStrictBound g⁻¹ N) := fun N hN => by
     rw [← e _ (hN.valuationStrictBound g⁻¹), ← zMod_5 g⁻¹ N hN]
     rfl
   have line : ∀ i, valuationStrictBound g⁻¹ (isHomogeneousMemAlgebraMap (ResidueGeometry.column g l) i) = isHomogeneousMemAlgebraMap (ResidueGeometry.column (1 : stableGLModPow p m) l) i := fun i => by
     rw [spanIdentityImageSingletonEq, ← inv_mul_cancel g]
     rfl
-  obtain ⟨o, topInProof, comapBound⟩ := zMod_10 l j hj
-  refine ⟨M, φ.comp (a.hom g⁻¹), logLeNatAbs, o, by rwa [back _ (.inl (submoduleFgSpanSingleton _ _)), line], fun N hN => ?_⟩
+  obtain ⟨o, argumentInProof_516, comapBound⟩ := zMod_10 l j hj
+  refine ⟨M, φ.comp (a.hom g⁻¹), argumentInProof_481, o, by rwa [back _ (.inl (submoduleFgSpanSingleton _ _)), line], fun N hN => ?_⟩
   rw [back _ (.inl (submoduleFgSpanSingleton _ _)), line]
   rcases hN with ⟨i, hi, rfl⟩ | hN
   · rw [back _ (.inl (submoduleFgSpanSingleton _ _)), line]

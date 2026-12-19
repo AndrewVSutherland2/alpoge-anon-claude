@@ -10,7 +10,7 @@ public import P.GaloisPrimeEstimates.ResidueMeasureConditions.QBound
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 namespace resLog
@@ -90,7 +90,7 @@ theorem generalPositionCore (β : L ≃ₐ[ℚ] L) {N' : ℕ} [NeZero Y] [NeZero
     (algebraMapInProof_158 : (2 * w.algebraMapInProof ^ 3 * w.cardInProof_9 Y S) ^ Fintype.card w.D < P)
     (hk : 2 * w.cardInProof_9 Y S ^ Fintype.card w.D + k ≤ (P : ℕ))
     (sqrtLog_7 : Real.sqrt (2 * Real.log ((Y : ℝ) * w.cardInProof_5 Y N')) ≤ S) :
-    GeneralPositionImpl.AbsoluteValueCastCondition (w.core P).W' n (E 0) (T.submoduleZMod_23 P n (E 1)) (w.cardInProof_6 Y N') (T.zMod_49 β P n (w.cardInProof_9 Y S) k)
+    ProjectiveLinePointBounds.AbsoluteValueCastCondition (w.core P).W' n (E 0) (T.submoduleZMod_23 P n (E 1)) (w.cardInProof_6 Y N') (T.zMod_49 β P n (w.cardInProof_9 Y S) k)
       (w.rangeCardLog S P n Y N') (w.cardAlgebraMap Y S) (1 / (w.cardInProof_9 Y S : ℝ)) S
       (w.subfieldInProof_6 β (H' := w.cardInProof_9 Y S)) (w.reprInProof β (H' := w.cardInProof_9 Y S)) (T.reprInProof_3 β P (H' := w.cardInProof_9 Y S))
       (T.idealInProof P n) (T.subringInProof β N') := by
@@ -124,7 +124,7 @@ theorem generalPositionCore (β : L ≃ₐ[ℚ] L) {N' : ℕ} [NeZero Y] [NeZero
   refine
     { zMod_36 := ⟨(false, fun _ => ⟨0, h0⟩)⟩
       zMod_68 := ⟨fun _ => ⟨0, h0⟩⟩
-      statement_eq_proof_type := ?_, edge := ?_, topIdentity := ?_, law := ?_, atom := ?_, off := ?_, hMBound_4 := ?_, submoduleInProof_187 := ?_ }
+      sl_cast_eq := ?_, edge := ?_, topIdentity := ?_, law := ?_, atom := ?_, off := ?_, hMBound_4 := ?_, submoduleInProof_187 := ?_ }
   · intro j
     have e := hIdealIdentity_37 (w.reprInProof_2 β j + T.u P)
     rw [add_sub_cancel_right] at e
@@ -158,4 +158,4 @@ theorem generalPositionCore (β : L ≃ₐ[ℚ] L) {N' : ℕ} [NeZero Y] [NeZero
 
 end PairMemDomUpperData.IdealPrimesAlgebraMapAbsNormEqData
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

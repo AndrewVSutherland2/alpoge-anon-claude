@@ -16,7 +16,7 @@ abbrev submoduleZMod_39 (i : ℕ) (E : σ → MixedSampleSpace → ZMod (p ^ n))
   fun ω a => digitAt p a.1.2 (E a.1.1 ω)
 
 structure SubmoduleZModFlatFlatData (D : PrimeDigitModel W) (E : σ → MixedSampleSpace → ZMod (p ^ n)) (𝒦 : Set W.M.F) : Prop where
-  flat : SmulBoxMatrixInfixlData 𝒦
+  flat : IsPairingAdditiveCone 𝒦
   indicatorIdentity : ∀ {γ}, IsBoundedWeight p γ → ∀ α, ∀ i < n, D.weightedFiltration γ (digitAt p i ∘ E α) ∈ 𝒦
   topInProof_2 : ∀ x ∈ 𝒦, IsPolarToInvariants x
   fix : ∀ x ∈ 𝒦, IsFixedByStabilizer (fun ω α => E α ω) x
@@ -97,28 +97,28 @@ theorem submoduleZModIdentity_9 {i : ℕ} (hi : i ≤ n) : entropyFiltration W (
   · exact (polynomialIdentityIffZMod_2 hi _ _).1 (congrFun (congrArg Prod.fst e) α) k hk
   · exact congrFun (congrArg Prod.snd e) ⟨(α, k), hk⟩
 
-theorem pointSubmoduleMatrixCondition {B : FamElimInrDepNilData} {x pointSubmodule : W.M.F} (hxc : IsPolarToInvariants pointSubmodule ∧ B.subringInProof_3 pointSubmodule) (hx : B.subringInProof_3 x) {ϱ : ℝ≥0}
-    (h : x ⊞₂ pointSubmodule = ϱ • B.top W) : L2Filtration.IsOpposite x (pointSubmodule ⊞₂ ϱ • B.existsCharZeroIsAlgClosed W) ∧ IsPolarToInvariants (pointSubmodule ⊞₂ ϱ • B.existsCharZeroIsAlgClosed W) ∧
-      B.subringInProof_3 (pointSubmodule ⊞₂ ϱ • B.existsCharZeroIsAlgClosed W) ∧
-      ∀ u, B.subringInProof_3 u → ϱ * conePairing u (B.top W) ≤ conePairing u x + conePairing u pointSubmodule → L2Filtration.PairingsCancelOnSteps x (pointSubmodule ⊞₂ ϱ • B.existsCharZeroIsAlgClosed W) u := by
-  have topInProof : ϱ • B.existsCharZeroIsAlgClosed W ⊞₂ ϱ • B.top W = 0 := valueEqZero_12 ((boxMidIdentityEq _ _).trans B.topInProof) ϱ
-  have par : ∀ u : W.M.F, B.subringInProof_3 u → RadialMetricAction.IdealIndRenameBindData (ϱ • B.existsCharZeroIsAlgClosed W) (ϱ • B.top W) u := fun u hu =>
-    (RadialMetricAction.IdealIndRenameBindData.symm ((B.topInProof.sEqStep u).1 (FamElimInrDepNilData.topInProof_3 hu))).stepCondition ϱ
-  have valueEqZero_32 : L2Filtration.IsOpposite x (pointSubmodule ⊞₂ ϱ • B.existsCharZeroIsAlgClosed W) := by
-    rw [L2Filtration.IsOpposite, ← RadialMetricAction.IdealIndRenameBindData.elimInProof topInProof (par x hx) (par pointSubmodule hxc.2), h, boxMidIdentityEq]
-    exact topInProof
+theorem pointSubmoduleMatrixCondition {B : RenamedBlock} {x pointSubmodule : W.M.F} (hxc : IsPolarToInvariants pointSubmodule ∧ B.subringInProof_3 pointSubmodule) (hx : B.subringInProof_3 x) {ϱ : ℝ≥0}
+    (h : x ⊞₂ pointSubmodule = ϱ • B.top W) : L2Filtration.IsOpposite x (pointSubmodule ⊞₂ ϱ • B.smulNegCoordinateFiltration W) ∧ IsPolarToInvariants (pointSubmodule ⊞₂ ϱ • B.smulNegCoordinateFiltration W) ∧
+      B.subringInProof_3 (pointSubmodule ⊞₂ ϱ • B.smulNegCoordinateFiltration W) ∧
+      ∀ u, B.subringInProof_3 u → ϱ * conePairing u (B.top W) ≤ conePairing u x + conePairing u pointSubmodule → L2Filtration.PairingsCancelOnSteps x (pointSubmodule ⊞₂ ϱ • B.smulNegCoordinateFiltration W) u := by
+  have argumentInProof_516 : ϱ • B.smulNegCoordinateFiltration W ⊞₂ ϱ • B.top W = 0 := valueEqZero_12 ((boxMidIdentityEq _ _).trans B.topInProof) ϱ
+  have par : ∀ u : W.M.F, B.subringInProof_3 u → RadialMetricAction.ConePairingsCancelAt (ϱ • B.smulNegCoordinateFiltration W) (ϱ • B.top W) u := fun u hu =>
+    (RadialMetricAction.ConePairingsCancelAt.symm ((B.topInProof.sEqStep u).1 (RenamedBlock.topInProof_3 hu))).stepCondition ϱ
+  have valueEqZero_32 : L2Filtration.IsOpposite x (pointSubmodule ⊞₂ ϱ • B.smulNegCoordinateFiltration W) := by
+    rw [L2Filtration.IsOpposite, ← RadialMetricAction.ConePairingsCancelAt.elimInProof argumentInProof_516 (par x hx) (par pointSubmodule hxc.2), h, boxMidIdentityEq]
+    exact argumentInProof_516
   refine ⟨valueEqZero_32, (matrixCondition_5 B.topInProof ⟨B.topInProof_2.1, B.subringTop.1.monoSubsetUnionLeft⟩ ⟨B.topInProof_2.2, B.subringTop.2.monoSubsetUnionLeft⟩ hxc.1
-    (FamElimInrDepNilData.topInProof_3 hxc.2) ϱ).2, (subringIsClosed B).1.box _ hxc.2 _ ((subringIsClosed B).1.smul _ _ B.subringTop.2), fun u hu e => ?_⟩
+    (RenamedBlock.topInProof_3 hxc.2) ϱ).2, (subringIsClosed B).1.box _ hxc.2 _ ((subringIsClosed B).1.smul _ _ B.subringTop.2), fun u hu e => ?_⟩
   have h₁ := matrixBound u x pointSubmodule
-  have h₂ : conePairing u (ϱ • B.existsCharZeroIsAlgClosed W) + conePairing u (ϱ • B.top W) = 0 := par u hu
+  have h₂ : conePairing u (ϱ • B.smulNegCoordinateFiltration W) + conePairing u (ϱ • B.top W) = 0 := par u hu
   rw [h] at h₁
-  rw [valueEqZero_32.sEqStep, RadialMetricAction.IdealIndRenameBindData.matrixBound topInProof (par pointSubmodule hxc.2) (par u hu)]
+  rw [valueEqZero_32.sEqStep, RadialMetricAction.ConePairingsCancelAt.matrixBound argumentInProof_516 (par pointSubmodule hxc.2) (par u hu)]
   rw [matrixIdentity_2 _ u (B.top W)] at h₁ h₂
   linarith
 
-theorem existsSpanUnivMatrixCondition (hE : IsUniformLocal fun ω α => E α ω) {B : FamElimInrDepNilData} (hB : B.Is fun ω α => E α ω) :
+theorem existsSpanUnivMatrixCondition (hE : IsUniformLocal fun ω α => E α ω) {B : RenamedBlock} (hB : B.Is fun ω α => E α ω) :
     ∃ hyInProof_2, L2Filtration.IsOpposite (spanUniv_4 W n E) hyInProof_2 ∧ (IsPolarToInvariants (spanUniv_4 W n E) ∧ B.subringInProof_3 (spanUniv_4 W n E)) ∧
-      (IsPolarToInvariants hyInProof_2 ∧ B.subringInProof_3 hyInProof_2) ∧ (∀ y, B.subalgebraMvPolynomial W y → L2Filtration.PairingsCancelOnSteps (spanUniv_4 W n E) hyInProof_2 y) ∧
+      (IsPolarToInvariants hyInProof_2 ∧ B.subringInProof_3 hyInProof_2) ∧ (∀ y, B.InvSmulStepsMemDisjointStepClosure W y → L2Filtration.PairingsCancelOnSteps (spanUniv_4 W n E) hyInProof_2 y) ∧
       ∀ i < n, ∀ y, IsFixedByStabilizer (fun ω α => digitAt p i (E α ω)) y → L2Filtration.PairingsCancelOnSteps (spanUniv_4 W n E) hyInProof_2 y := by
   obtain ⟨D⟩ := nonempty_primeDigitModel (W := W)
   obtain ⟨𝒦, h⟩ := existsFlatIndicatorIdentity D hE
@@ -129,8 +129,8 @@ theorem existsSpanUnivMatrixCondition (hE : IsUniformLocal fun ω α => E α ω)
     rw [spanUnivEqSpan hE, ← h.flat.spanIdentity_5 (fun i hi => h.low (le i hi)) fun i _ => h.high i,
       spanIdentity fun i hi => (entropyFiltration_pair_and_orthogonal_of_indep (indepSubmoduleZMod hE (le i hi))).1.symm.trans (submoduleZModIdentity_9 (le i hi)),
       spanEqCard, Finset.card_range, hB.top]
-  obtain ⟨topInProof, topInProof_2, hcovInProof, comapBound⟩ := pointSubmoduleMatrixCondition (on _ high) (on _ h.subgroupInProof_22).2 sum
-  refine ⟨_, topInProof, on _ h.subgroupInProof_22, ⟨topInProof_2, hcovInProof⟩, fun y hy => (matrixIdentity_58 topInProof (on _ h.subgroupInProof_22) ⟨topInProof_2, hcovInProof⟩ hy).1, fun i hi y hy => ?_⟩
+  obtain ⟨argumentInProof_516, topInProof_2, hcovInProof, comapBound⟩ := pointSubmoduleMatrixCondition (on _ high) (on _ h.subgroupInProof_22).2 sum
+  refine ⟨_, argumentInProof_516, on _ h.subgroupInProof_22, ⟨topInProof_2, hcovInProof⟩, fun y hy => (matrixIdentity_58 argumentInProof_516 (on _ h.subgroupInProof_22) ⟨topInProof_2, hcovInProof⟩ hy).1, fun i hi y hy => ?_⟩
   refine comapBound y ((hy.mono fun ω ω' e => funext fun α => congrArg _ (congrFun e α)).on hB.ge) ?_
   have powNeZero : ∀ k ∈ Finset.range n, conePairing y (B.top W) = conePairing y (entropyFiltration W (zModQ k E)) + conePairing y (entropyFiltration W (submoduleZMod_39 k E)) := by
     intro k hk

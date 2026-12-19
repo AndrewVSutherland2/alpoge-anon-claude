@@ -67,9 +67,9 @@ theorem mulEqZeroZeroMul : SubringIsHomogeneousOneData (mvPolynomialEqEval j φ 
   have h : ∀ c, (0, c) ∈ mvPolynomialEqEval j φ z x → c = 0 := fun c ⟨d, f, g, a, _, n, u, v⟩ =>
     (mul_eq_zero.1 (v.trans (H f d a (u.symm.trans (zero_mul _))))).resolve_right n
   refine ⟨h, fun w c m e => ?_⟩
-  have finsuppStrictBound : w ≠ 0 := fun q => e (h c (q ▸ m))
+  have argumentInProof_399 : w ≠ 0 := fun q => e (h c (q ▸ m))
   obtain ⟨d, f, g, a, b, n, u, v⟩ := m
-  exact ⟨d, g, f, b, a, v ▸ mul_ne_zero e n, by rw [← u]; exact inv_mul_cancel_left₀ finsuppStrictBound _, by rw [← v]; exact inv_mul_cancel_left₀ e _⟩
+  exact ⟨d, g, f, b, a, v ▸ mul_ne_zero e n, by rw [← u]; exact inv_mul_cancel_left₀ argumentInProof_399 _, by rw [← v]; exact inv_mul_cancel_left₀ e _⟩
 
 theorem evalMembership_5 {f g : MvPolynomial σ A} {d : ℕ} (a : f.IsHomogeneous d) (b : g.IsHomogeneous d) (n : eval₂ φ x g ≠ 0) :
     (eval₂ j z f / eval₂ j z g, eval₂ φ x f / eval₂ φ x g) ∈ mvPolynomialEqEval j φ z x :=

@@ -5,7 +5,7 @@ noncomputable section
 namespace Arithmetic.AllDegreesForm.WeightedHomogenization
 open NumberField
 open Arithmetic.modularFormCard (varLocalHeight)
-open Arithmetic.E.ConstantHAbcStatementCondition (traceEqMul mvPolynomialSupport_2 inrAevalIff_2)
+open Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget (traceEqMul mvPolynomialSupport_2 inrAevalIff_2)
 
 namespace ProdUnivEqProdRangeProdRangeSuccTheory
 

@@ -1,4 +1,4 @@
-import P.PadicFrobeniusMethod.FrobeniusEigenvalues.RelativeInequalityAt
+import P.PadicFrobeniusMethod.FrobeniusEigenvalues.LargePrimePredAt
 
 set_option autoImplicit false
 noncomputable section
@@ -152,15 +152,15 @@ theorem powLtCoprime (n κ : ℕ) (padicAlgCl_21 : 0 < κ) : ∀ (p m B Q : ℕ)
       ∃ i ∈ s, ∃ j ∈ s, i ≠ j ∧ ∀ q : primesSubringMonomial p, ¬ q.1.1 ∣ F i * F j → PosLinMonLinData q 1 (aLePow p ((x i ^ κ)⁻¹ * x j ^ κ)).1) →
     ∃ F Δ : ℕ, 0 < F ∧ F.Coprime Q ∧ F ≤ (Q * B * m) ^ subringMvPowerSeries_2 n κ ∧ 0 < Δ ∧ Δ ≤ (Q * B * m) ^ subringMvPowerSeries_2 n κ ∧
       ∀ q : primesSubringMonomial p, ¬ q.1.1 ∣ F → ∀ o ∈ submonoidInProof_24 δ, PosLinMonLinData q 1 ((Δ : expAevalIdentity p) • matrixInProof_10 p o) := by
-  have evalEqZero_3 := PureShimura.hMap_11.isIntegralLePolynomial rangeIdentity_2 n κ padicAlgCl_21
+  have argumentInProof_464 := PureShimura.hMap_11.isIntegralLePolynomial rangeIdentity_2 n κ padicAlgCl_21
   unfold subringMvPowerSeries_2
-  generalize polynomialInProof_5 n κ = c at evalEqZero_3 ⊢
-  intro p m B Q δ s c3Impl m0 constantZeroImpl valuationSubringInProof_4 h cn
+  generalize polynomialInProof_5 n κ = c at argumentInProof_464 ⊢
+  intro p m B Q δ s c3Impl m0 argumentInProof_141 valuationSubringInProof_4 h cn
   obtain ⟨V, _, _, l, l1, l2Impl⟩ := detNePow c3Impl
   have matrixInProof_11 : (SubmoduleMatrixCondition δ).card ≤ n := (Set.ncard_eq_toFinset_card _ _).symm.trans_le ((ncard_rootSet_le _ _).trans
     ((natDegree_le_of_dvd δ.minpoly_dvd_charpoly δ.charpoly_monic.ne_zero).trans_eq (δ.charpoly_natDegree_eq_dim.trans (Fintype.card_fin n))))
   have hR := fun (σ : ℂ ≃+* ℂ) b (m : b ∈ SubmoduleMatrixCondition δ) => matrixInProof_60.2 (SpecialPointFrobenius.onePointSubfield_5 σ (matrixInProof_60.1 m))
-  obtain ⟨θ, F, f⟩ := evalEqZero_3 _ m V l matrixInProof_11 hR m0 h l1 l2Impl
+  obtain ⟨θ, F, f⟩ := argumentInProof_464 _ m V l matrixInProof_11 hR m0 h l1 l2Impl
   have z2Impl : ∀ i, 2 ≤ Q * (i + 1) := fun i => valuationSubringInProof_4.trans (Nat.le_mul_of_pos_right _ i.succ_pos)
   choose f1 f2 f3Impl f4 f5 pairIdentity_2 valueEqZero_24 using fun i => f _ (z2Impl i)
   choose P hP using fun i => mvPolynomialEqEval_4 (f4 i)
@@ -178,7 +178,7 @@ theorem powLtCoprime (n κ : ℕ) (padicAlgCl_21 : 0 < κ) : ∀ (p m B Q : ℕ)
         (d j).trans' (Set.encard_le_encard fun _ ⟨_, b, b', a, e⟩ => ⟨b', b, a.symm, by rw [mul_comm, e, mul_comm]⟩)⟩
     rw [Finset.card_range] at this
     omega
-  have logLeSubmodule : 2 ≤ Q * B * m := valuationSubringInProof_4.trans ((Nat.le_mul_of_pos_right _ constantZeroImpl).trans (Nat.le_mul_of_pos_right _ m0))
+  have logLeSubmodule : 2 ≤ Q * B * m := valuationSubringInProof_4.trans ((Nat.le_mul_of_pos_right _ argumentInProof_141).trans (Nat.le_mul_of_pos_right _ m0))
   have valuationLePow : ∀ i ∈ Finset.range (B * (2 * c + 1) + 1), (Q * (i + 1) * m) ^ c ≤ (Q * B * m) ^ ((2 * c + 3) * c) := fun i auxTerm => by
     rw [pow_mul, pow_succ]
     refine Nat.pow_le_pow_left (le_trans ?_ (Nat.mul_le_mul_right _ (Nat.lt_pow_self logLeSubmodule).le)) _

@@ -13,7 +13,7 @@ private theorem negAddRevEq {L : Type*} [CompleteRankLattice L] (u v : L2Filtrat
   rw [L2Filtration.shiftByNegFirstMoment, L2Filtration.shiftByNegFirstMoment, L2Filtration.shiftByNegFirstMoment, L2Filtration.natAbsIdentity_2, RadialMetricAction.boxMidIdentityEq, L2Filtration.natAbsIdentity_2, RadialMetricAction.boxMidIdentityEq,
     L2Filtration.natAbsIdentity, L2Filtration.addIdentity, neg_add_rev]
 
-private theorem mulBoundInProof_113 {A : SubmoduleMaskElimMaskData} (g : subgroupEquiv) (y : A.M.F) :
+private theorem mulBoundInProof_113 {A : SubmoduleMaskElimMaskData} (g : mixedRenamingGroup) (y : A.M.F) :
     RadialMetricAction.radius (y ⊞₂ g • y).shiftByNegFirstMoment ≤ 2 * RadialMetricAction.radius y.shiftByNegFirstMoment := by
   have hg : dist (g • y).shiftByNegFirstMoment 0 = dist y.shiftByNegFirstMoment 0 := by
     change dist (A.toMassActSubmoduleSystemChainData.actFiltration g y).shiftByNegFirstMoment 0 = _
@@ -50,10 +50,10 @@ theorem haBGt : HeightTransferCondition_20 := by
   induction j with
   | zero =>
     intro y ρ D δ e m hy hρ hD hsym hδ he hm
-    obtain ⟨xEqZero, ly, algebraMapIdentity_8⟩ := hy
+    obtain ⟨argumentInProof_444, ly, algebraMapIdentity_8⟩ := hy
     simp only [pow_zero, one_mul] at hρ hD
     push_cast at hm
-    have low : S.SubmoduleCondition y := ⟨xEqZero, ly.mono hρ, by linarith⟩
+    have low : S.SubmoduleCondition y := ⟨argumentInProof_444, ly.mono hρ, by linarith⟩
     have homogeneousComponentMemMove := (numInProof_5 S I y δ e m low hsym).2 (by linarith)
     have hε : 0 ≤ 2 * δ + 2 * e + S.algebraicIndependentEqZero := by linarith
     have hle := hΦ.le y _ low hε fun l => homogeneousComponentMemMove (h l)
@@ -63,8 +63,8 @@ theorem haBGt : HeightTransferCondition_20 := by
     linarith
   | succ j ih =>
     intro y ρ D δ e m hy hρ hD hsym hδ he hm
-    obtain ⟨xEqZero, ly, algebraMapIdentity_8⟩ := hy
-    have D0Impl : 0 ≤ A.D y := A.valueNonneg_4 xEqZero
+    obtain ⟨argumentInProof_444, ly, algebraMapIdentity_8⟩ := hy
+    have D0Impl : 0 ≤ A.D y := A.valueNonneg_4 argumentInProof_444
     have hRStrictBound : ρ ≤ S.ratFuncSubmodule := le_trans (Nat.le_mul_of_pos_left ρ (by positivity)) hρ
     have algebraMapInProof_151 : 2 ^ j * (2 * ρ) ≤ S.ratFuncSubmodule := by rw [← mul_assoc, ← pow_succ]; exact hρ
     have hpj : (1 : ℝ) ≤ 2 ^ j := one_le_pow₀ (by norm_num)
@@ -72,23 +72,23 @@ theorem haBGt : HeightTransferCondition_20 := by
       have e2 : (2 : ℝ) ^ j * ((2 * D + S.lamBinEntropy) + S.lamBinEntropy) = 2 ^ (j + 1) * (D + S.lamBinEntropy) := by ring
       rw [e2]; exact hD
     have hMaxBound_2 : D + S.lamBinEntropy ≤ S.TrdegOverCondition := by nlinarith
-    have low : S.SubmoduleCondition y := ⟨xEqZero, ly.mono hRStrictBound, by linarith⟩
+    have low : S.SubmoduleCondition y := ⟨argumentInProof_444, ly.mono hRStrictBound, by linarith⟩
     obtain ⟨⟨g, hoff, hIsSymmEqMatrix⟩, -⟩ := numInProof_5 S I y δ e m low hsym
-    have fg : A.RangeStepCondition (g • y) := xEqZero.valuationStrictBound g
-    have logLeNatAbs : BinaryForms.IsIntegerStepWithin (g • y) ρ := Ultralimits.TransIsBigOCeilLtAddOneTheory.mapTopMapBot ly g
-    have Dg : A.D (g • y) = A.D y := A.actNatAbsEq g xEqZero
-    have hMonoIdentity_8 : S.SubmoduleCondition (g • y) := ⟨fg, logLeNatAbs.mono hRStrictBound, by rw [Dg]; exact low.2.2⟩
+    have fg : A.RangeStepCondition (g • y) := argumentInProof_444.valuationStrictBound g
+    have argumentInProof_481 : BinaryForms.IsIntegerStepWithin (g • y) ρ := Ultralimits.TransIsBigOCeilLtAddOneTheory.mapTopMapBot ly g
+    have Dg : A.D (g • y) = A.D y := A.actNatAbsEq g argumentInProof_444
+    have hMonoIdentity_8 : S.SubmoduleCondition (g • y) := ⟨fg, argumentInProof_481.mono hRStrictBound, by rw [Dg]; exact low.2.2⟩
     obtain ⟨hDz, -⟩ := hT S y (g • y) low hMonoIdentity_8
     have hb := hΦ.box y (g • y) low hMonoIdentity_8
     have hi := hΦ.inv g y hoff low
-    have mvPolynomialInProof_15 : BinaryForms.IsIntegerStepWithin (y ⊞₂ g • y) (2 * ρ) := by rw [two_mul]; exact ly.box logLeNatAbs
+    have mvPolynomialInProof_15 : BinaryForms.IsIntegerStepWithin (y ⊞₂ g • y) (2 * ρ) := by rw [two_mul]; exact ly.box argumentInProof_481
     have SizedSubringUnivDescPochhammerClass : A.D (y ⊞₂ g • y) ≤ 2 * D + S.lamBinEntropy := by linarith
     have heImpl : 0 ≤ 2 * e + S.algebraicIndependentEqZero := by linarith
     have hLe_2 : 0 ≤ √2 * δ := mul_nonneg (Real.sqrt_nonneg 2) hδ
     push_cast at hm ⊢
     have hm' : m + S.lamBinEntropy_2 + ((j : ℝ) + 1) * S.lamBinEntropy_2 < S.card := by linarith
     have IH := ih (y ⊞₂ g • y) (2 * ρ) (2 * D + S.lamBinEntropy) (√2 * δ) (2 * e + S.algebraicIndependentEqZero) (m + S.lamBinEntropy_2)
-      ⟨xEqZero.box fg, mvPolynomialInProof_15, SizedSubringUnivDescPochhammerClass⟩ algebraMapInProof_151 hD2Impl hIsSymmEqMatrix hLe_2 heImpl hm'
+      ⟨argumentInProof_444.box fg, mvPolynomialInProof_15, SizedSubringUnivDescPochhammerClass⟩ algebraMapInProof_151 hD2Impl hIsSymmEqMatrix hLe_2 heImpl hm'
     rw [powIdentity_200] at IH
     set q := 2 * δ / √2 ^ (j + 1)
     set Y := RadialMetricAction.radius y.shiftByNegFirstMoment

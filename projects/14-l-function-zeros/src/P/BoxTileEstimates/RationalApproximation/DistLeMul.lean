@@ -50,7 +50,7 @@ theorem addGtDist_2 (w : PairMemDomUpperData) {sc : UltrafilterTendstoAtTopRepDa
   rintro P hP ⟨h1, h2⟩
   obtain ⟨E, hE⟩ := existsSubmoduleZMod_8 w J hX hP
   calc dist (w.A.reduceFiltration P (J.Y X)) (w.A.reduceFiltration P (K.Y X))
-      ≤ dist (w.A.reduceFiltration P (J.Y X)) (w.coneImpl P sc.n a E) + dist (w.A.reduceFiltration P (K.Y X)) (w.coneImpl P sc.n a E) :=
+      ≤ dist (w.A.reduceFiltration P (J.Y X)) (w.localDigitFiltration P sc.n a E) + dist (w.A.reduceFiltration P (K.Y X)) (w.localDigitFiltration P sc.n a E) :=
         dist_triangle_right _ _ _
     _ ≤ sc.e + e₁ := add_le_add (h1 E hE) (h2 E (hE.mono hτ))
 

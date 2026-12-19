@@ -12,7 +12,7 @@ namespace ArithmeticExplicitInequalities_17
 private lemma onePosAbsurd (k : ℕ) : ArithmeticAbelianHeightsCondition_11 k 1 :=
   ⟨Nat.one_pos, fun _ hl hdvd => absurd hdvd hl.not_dvd_one⟩
 
-private lemma szpiroConjectureEqRoot :
+private lemma one_sub_inv_sum_eq :
     (1 - (1 + 1 / 10) * ((1 : ℝ) / (3 : ℕ) + 1 / (2 : ℕ) + 1 / (100 : ℕ))) = 217 / 3000 := by
   norm_num
 
@@ -46,7 +46,7 @@ private lemma powLeK_4 {K : ℝ} (hK : GcdNatAbsCondition (1 / 10) K) {n : ℕ}
     push_cast
     rw [neg_one_mul, abs_neg, abs_of_nonneg (by positivity)]
   have hC : |((1 : ℤ) : ℝ) * ((-1 : ℤ) : ℝ) * ((1 : ℤ) : ℝ)| ^ (2 + 1 / 10 : ℝ) = 1 := by norm_num
-  rw [szpiroConjectureEqRoot, hC, mul_one] at h
+  rw [one_sub_inv_sum_eq, hC, mul_one] at h
   exact le_trans (Real.rpow_le_rpow (by positivity) hM (by norm_num)) h
 
 private lemma powLeK_3 {K : ℝ} (hK : GcdNatAbsCondition (1 / 10) K) {m : ℕ}

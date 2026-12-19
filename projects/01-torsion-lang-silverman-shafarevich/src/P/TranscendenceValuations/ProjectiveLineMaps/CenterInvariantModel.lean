@@ -20,7 +20,7 @@ private theorem sizeBound (m0 : modelInProof_2) (maxLeMaxRightMap : M3Impl) (mod
   obtain ⟨C₃, -, maxLeMaxRightMap⟩ := maxLeMaxRightMap de hde
   have d0 : 0 < finrank ℚ K := finrank_pos
   have d1 : (1 : ℝ) ≤ finrank ℚ K := by exact_mod_cast d0
-  have ne : ∀ (g : ProjectiveLineEndomorphism K de) v, v ≠ 0 → g.arithmeticActionImpl v ≠ 0 := fun g => (m0 K de g).2.2.2.2.2.2.2.1
+  have ne : ∀ (g : ProjectiveLineEndomorphism K de) v, v ≠ 0 → g.evalVec v ≠ 0 := fun g => (m0 K de g).2.2.2.2.2.2.2.1
   obtain ⟨u, hu⟩ := f1 K AlgebraicNumbersImpl σ σ' a b c e X' (by
     have := (card_le_card fun x (hx : x ∈ T₀) => (h₀ x hx).1).trans card_image_le
     omega) hNeInProof rel
@@ -67,11 +67,11 @@ private theorem sizeBound (m0 : modelInProof_2) (maxLeMaxRightMap : M3Impl) (mod
 
 private theorem instConjActToConjAct {w s h C : ℝ} (w1Impl : 1 ≤ w) (hs : 0 ≤ s) (hC : 1 ≤ C) (a : h ≤ w * (s / w ^ 1000)) :
     w ^ 413 * w ^ 9 * h ≤ 2 * C * s := by
-  have finsuppStrictBound : 0 < w := by linarith
-  have a' : s / w ^ 1000 ≤ s / w ^ 423 := div_le_div_of_nonneg_left hs (pow_pos finsuppStrictBound _) (pow_le_pow_right₀ w1Impl (by norm_num))
-  have a'' := (le_div_iff₀' (pow_pos finsuppStrictBound _)).1 a'
+  have argumentInProof_399 : 0 < w := by linarith
+  have a' : s / w ^ 1000 ≤ s / w ^ 423 := div_le_div_of_nonneg_left hs (pow_pos argumentInProof_399 _) (pow_le_pow_right₀ w1Impl (by norm_num))
+  have a'' := (le_div_iff₀' (pow_pos argumentInProof_399 _)).1 a'
   rw [← pow_add]
-  refine (mul_le_mul_of_nonneg_left a (pow_pos finsuppStrictBound _).le).trans ?_
+  refine (mul_le_mul_of_nonneg_left a (pow_pos argumentInProof_399 _).le).trans ?_
   rw [← mul_assoc, ← pow_succ]
   exact a''.trans (le_mul_of_one_le_left hs (by linarith))
 
@@ -136,7 +136,7 @@ theorem centerInvariantModel : CenterInvariant → modelInProof_2 → M3Impl →
   have s2 : C * logHeightLeFinrank_2 f ≤ 2 * C * size f / finrank ℚ K * finrank ℚ K := by
     rw [toFunFinsupp]; exact (mul_le_mul_of_nonneg_left heightLeFinrank (by linarith)).trans (le_of_eq (by ring))
   have U1Impl : 1 ≤ 2 * C * size f / finrank ℚ K := by rw [le_div_iff₀ (by linarith)]; linarith
-  have ne : ∀ (g : ProjectiveLineEndomorphism K de) v, v ≠ 0 → g.arithmeticActionImpl v ≠ 0 := fun g => (m0 K de g).2.2.2.2.2.2.2.1
+  have ne : ∀ (g : ProjectiveLineEndomorphism K de) v, v ≠ 0 → g.evalVec v ≠ 0 := fun g => (m0 K de g).2.2.2.2.2.2.2.1
   have finrankEqSubmodule : ∀ n, ∃ j, de ^ j = W ^ n := fun n => ⟨i * n, by rw [pow_mul, ← hW]⟩
   intro smImpl hσ polynomialMvPolynomial
   obtain ⟨i₀, p₀⟩ := finrankEqSubmodule 9
@@ -152,7 +152,7 @@ theorem centerInvariantModel : CenterInvariant → modelInProof_2 → M3Impl →
     · obtain ⟨x, hx, rfl⟩ := mem_image.1 hy
       rw [sizeIdentity_5, evalDistinct, (maxLeMaxRightMap K f _ (ne f _ (Pt.valueNeZero_10 x))).2.2.2.2.2, (maxLeMaxRightMap K f _ (Pt.valueNeZero_10 x)).2.2.2.1]
       exact mul_le_mul (Nat.cast_le.2 weierstrassCurve_3) (smImpl x hx) (maxLeMaxRightMap K f _ (Pt.valueNeZero_10 x)).2.1 (Nat.cast_nonneg _)
-  have mulEqCard : ∀ x ∈ ((T ∪ T.image (evalDistinct f)).filter fun y => evalDistinct minSqrt y ≠ none).eraseNone, f.arithmeticActionImpl^[J] ![x, 1] 1 ≠ 0 ∧
+  have mulEqCard : ∀ x ∈ ((T ∪ T.image (evalDistinct f)).filter fun y => evalDistinct minSqrt y ≠ none).eraseNone, f.evalVec^[J] ![x, 1] 1 ≠ 0 ∧
       P.E * P.s₀ * hvImpl f ![x, 1] ≤ 2 * C * size f / finrank ℚ K * finrank ℚ K := fun x hx => by
     obtain ⟨h₁, h₂⟩ := mem_filter.1 (mem_eraseNone.1 hx)
     refine ⟨fun h => h₂ (by rw [evalDistinct, hJImpl, homogeneousCoords, abelianVarietyGrpProper, if_pos h]), ?_⟩

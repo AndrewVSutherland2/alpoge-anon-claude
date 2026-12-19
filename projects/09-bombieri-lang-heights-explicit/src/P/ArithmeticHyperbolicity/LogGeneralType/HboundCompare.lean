@@ -73,10 +73,10 @@ private theorem logLeCircleAverage_2 (hL : SpaceContDiffAtCondition) (hD : Close
         fderivInProof (fun y : Space N => Real.log (detIdentity y)) (w z) (fderiv ℂ w z 1) :=
       hL.2.1 ℂ (Space N) (fun y => Real.log (detIdentity y)) w z 1 (hf (w z) (hNeInProof z hz')) (hw z hz')
     have hBallMembership_7 := ((hG N 0).2 (w z) (hNeInProof z hz')).2 (fderiv ℂ w z 1)
-    have differentiableOnEqExp : 0 ≤ -Real.log ‖z‖ :=
+    have argumentInProof_397 : 0 ≤ -Real.log ‖z‖ :=
       neg_nonneg.2 (Real.log_nonpos (norm_nonneg z) (by simpa using (mem_ball_zero_iff.1 hz).le))
     rw [hBallMembership_4, hBallMembership_7.1]
-    exact mul_nonneg (mul_nonneg (by positivity) differentiableOnEqExp) hBallMembership_7.2.1
+    exact mul_nonneg (mul_nonneg (by positivity) argumentInProof_397) hBallMembership_7.2.1
   linarith
 
 private theorem logLeCircleAverage_3 (hL : SpaceContDiffAtCondition) (hD : ClosedBallContDiffAtCondition) (hG : DepLamAllDepData) {N k : ℕ}
@@ -102,7 +102,7 @@ private theorem logLeCircleAverage_3 (hL : SpaceContDiffAtCondition) (hD : Close
     have h1 := hPosIffNeZeroIdentity z hz
     rw [h] at h1
     simp [detIdentity] at h1
-  have differentiableOnEqExp : ∀ z ∈ closedBall (0 : ℂ) 1,
+  have argumentInProof_397 : ∀ z ∈ closedBall (0 : ℂ) 1,
       Real.log (cardEqT (B z)) = Real.log (detIdentity (w z)) - Real.log k.factorial := fun z hz => by
     rw [← transvectionInProof_6 z, Real.log_mul hfac.ne' (hpos z hz).ne']
     ring
@@ -110,8 +110,8 @@ private theorem logLeCircleAverage_3 (hL : SpaceContDiffAtCondition) (hD : Close
     have hz' : z ∈ closedBall (0 : ℂ) 1 := sphere_subset_closedBall hz
     ((contDiffGt.continuous.continuousAt.comp (hw z hz').continuousAt).log (hPosIffNeZeroIdentity z hz').ne').continuousWithinAt
   have key := logLeCircleAverage_2 hL hD hG hw hwne
-  rw [differentiableOnEqExp 0 (by simp), Real.circleAverage_congr_sphere (f₂ := fun z => Real.log (detIdentity (w z)) - Real.log k.factorial)
-    (fun z hz => differentiableOnEqExp z (sphere_subset_closedBall (by simpa using hz))),
+  rw [argumentInProof_397 0 (by simp), Real.circleAverage_congr_sphere (f₂ := fun z => Real.log (detIdentity (w z)) - Real.log k.factorial)
+    (fun z hz => argumentInProof_397 z (sphere_subset_closedBall (by simpa using hz))),
     Real.circleAverage_fun_sub (hcont.circleIntegrable zero_le_one) (circleIntegrable_const _ _ _),
     Real.circleAverage_const]
   linarith

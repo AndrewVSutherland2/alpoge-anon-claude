@@ -25,7 +25,7 @@ theorem infinitePlaceLeLogHeight (δ : FinitePlace F → ℝ) (D : ℝ) (hD : �
     exact prod_abs_eq_one hβ
   have hpos : ∀ w : FinitePlace F, w β ≠ 0 := fun w => (FinitePlace.pos_iff.2 hβ).ne'
   have hPosIffDistinct : ∀ w : InfinitePlace F, w β ≠ 0 := fun w => (w.pos_iff.2 hβ).ne'
-  have differentiableOnEqExp : ∑ w : InfinitePlace F, (w.mult : ℝ) * Real.log (w β) + ∑ w ∈ S, Real.log (w β) = 0 := by
+  have argumentInProof_397 : ∑ w : InfinitePlace F, (w.mult : ℝ) * Real.log (w β) + ∑ w ∈ S, Real.log (w β) = 0 := by
     have h := congrArg Real.log hprodImpl
     rw [Real.log_mul (Finset.prod_ne_zero_iff.2 fun w _ => pow_ne_zero _ (hPosIffDistinct w))
       (Finset.prod_ne_zero_iff.2 fun w _ => hpos w), Real.log_prod (fun w _ => pow_ne_zero _ (hPosIffDistinct w)),

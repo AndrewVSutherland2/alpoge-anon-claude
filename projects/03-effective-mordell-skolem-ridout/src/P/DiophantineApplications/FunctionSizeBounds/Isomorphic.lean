@@ -131,7 +131,7 @@ theorem MvPolynomialSupportCondition_3.coeffIdentity_5 (h : MvPolynomialSupportC
   obtain ⟨hf, rfl⟩ := h
   simp [primeAlgebraicNumbers.coeff, hf]
 
-theorem MvPolynomialSupportCondition_3.isomorphicImpl (hF : MvPolynomialSupportCondition_3 𝒪 p f F) (hG : MvPolynomialSupportCondition_3 𝒪 p f G) : F = G := by
+theorem MvPolynomialSupportCondition_3.unique (hF : MvPolynomialSupportCondition_3 𝒪 p f F) (hG : MvPolynomialSupportCondition_3 𝒪 p f G) : F = G := by
   obtain ⟨_, rfl⟩ := hF
   obtain ⟨_, rfl⟩ := hG
   rfl
@@ -198,7 +198,7 @@ theorem aevalIffEqOne {q : 𝓑.CardCarrier ⊕ ι} (h : p ≠ q) :
   refine ⟨_, hG, ?_⟩
   have h1 := hG.mul (aevalIff_75 𝒪 p q)
   rw [inv_mul_cancel₀ (𝒪.hAevalIffNeZero q)] at h1
-  exact h1.isomorphicImpl oneMemMapOne
+  exact h1.unique oneMemMapOne
 
 variable {𝒪 p}
 
@@ -209,7 +209,7 @@ theorem MvPolynomialSupportCondition_3.detLogMembership_2 (h : MvPolynomialSuppo
   have h1 := h0.mul (aevalIff_70 𝒪 p)
   rw [div_mul_cancel₀ _ (𝒪.hAevalIffNeZero p)] at h1
   refine ⟨hmem, mul_right_cancel₀ (X_ne_zero (R := P.L)) ?_⟩
-  rw [(h1.isomorphicImpl ⟨hf, hfG⟩), mul_comm]
+  rw [(h1.unique ⟨hf, hfG⟩), mul_comm]
 
 theorem MvPolynomialSupportCondition_3.powerSeriesAevalIff_2 : ∀ (N : ℕ) {G : PowerSeries P.L}, MvPolynomialSupportCondition_3 𝒪 p f (X ^ N * G) →
     MvPolynomialSupportCondition_3 𝒪 p (f / Y.aevalIff_4 p ^ N) G

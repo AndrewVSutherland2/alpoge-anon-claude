@@ -83,7 +83,7 @@ theorem matrixNumberField (b n : ℕ) : NumberFieldDimCondition_5 b n fun {g} Λ
     (∀ M c, M ≠ 0 → 8 ∣ M → b ≤ c → M ≤ c →
       ∃ (L : intermediateFieldAlgebraicClosure_2) (_ : NumberField L) (z : MatrixRootIntermediateFieldData (8 * g) M L), z.Ω = Ω ∧
       finrank ℚ L ≤ BotLtDvdMulTheory.factorialInProof_4 c ∧
-        Real.log |(discr L : ℝ)| ≤ (BotLtDvdMulTheory.towerConstImpl (BotLtDvdMulTheory.factorialInProof_4 c) *
+        Real.log |(discr L : ℝ)| ≤ (BotLtDvdMulTheory.discrBoundConst (BotLtDvdMulTheory.factorialInProof_4 c) *
           (n * n.factorial + n + 1) : ℕ)) ∧
     ∀ P : ∀ {g}, AddSubgroup (Fin g → ℂ) → Prop, NumberFieldDimCondition_5 (factorialInProof_21 b) (towerConstFactorial_2 b n) P →
       ∃ Λ', P Λ' ∧ AddSubgroupCondition_2 Λ' (addSubgroupInProof_3 (matrixInProof_220 Ω)) := by
@@ -176,17 +176,17 @@ theorem finrankIdentity_13 {a n b M : ℕ} (hM : M ≠ 0) (h8Impl : 8 ∣ M) (hn
       IsSymmPosDefCondition W → (∀ z, z ∈ addSubgroupInProof_3 W ↔ T z ∈ Λ) →
         ∃ (L : intermediateFieldAlgebraicClosure_2) (_ : NumberField L) (z : MatrixRootIntermediateFieldData g M L), z.Ω = W ∧
         finrank ℚ L ≤ BotLtDvdMulTheory.factorialInProof_4 b ∧
-          Real.log |(discr L : ℝ)| ≤ (BotLtDvdMulTheory.towerConstImpl (BotLtDvdMulTheory.factorialInProof_4 b) *
+          Real.log |(discr L : ℝ)| ≤ (BotLtDvdMulTheory.discrBoundConst (BotLtDvdMulTheory.factorialInProof_4 b) *
             (n * n.factorial + n + 1) : ℕ) := by
-  rintro K _ A σ U t u ha hA hK good x W T hW weierstrassPIdentity
+  rintro K _ A σ U t u ha hA hK good x W T hW argumentInProof_523
   obtain ⟨S, out, size⟩ := unionEqNumberField K n
   obtain ⟨e, ε, _, _, X, ρ, k, rfl, -, q⟩ :=
     IsAlgClosedValuationPrimesCondition.inlInrDet_2 (A := IsAlgClosedValuationPrimesCondition.grpProper A) (g := topologicalKrullDimUnbotD A)
     (u := u)
     (N := LinearMap.toMatrix' T.toLinearMap) rfl ⟨x.1, x.2, x.3, x.4⟩ hW
     (by rw [LinearMap.det_toMatrix']; exact T.isUnit_det'.ne_zero) one_ne_zero
-    (fun z o => ((weierstrassPIdentity z).2 (by rwa [LinearMap.toMatrix'_mulVec] at o)).imp fun _ => Eq.symm)
-    fun a => by rw [one_smul, LinearMap.toMatrix'_mulVec]; exact (weierstrassPIdentity _).1 ⟨a, rfl⟩
+    (fun z o => ((argumentInProof_523 z).2 (by rwa [LinearMap.toMatrix'_mulVec] at o)).imp fun _ => Eq.symm)
+    fun a => by rw [one_smul, LinearMap.toMatrix'_mulVec]; exact (argumentInProof_523 _).1 ⟨a, rfl⟩
   obtain ⟨L, _, y, e, deg, metricStrictBound⟩ :=
     grpProperLift (ha.trans hn) (hA.trans hn) hM hb h8Impl
     (fun w hw γ i => i.elim fun E _ => good w E (out w hw E) γ i)

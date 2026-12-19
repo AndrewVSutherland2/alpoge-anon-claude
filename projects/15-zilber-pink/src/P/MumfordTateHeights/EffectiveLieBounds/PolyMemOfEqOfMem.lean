@@ -64,7 +64,7 @@ theorem submoduleMatrixMembership_5 {B : Submodule ℚ (subringInProof_9 g r ℚ
     ∀ x ∈ submoduleMatrix_6 ℝ B, ∀ y ∈ submoduleMatrix_6 ℝ B, bkImpl x y ∈ submoduleMatrix_6 ℝ L := fun x hx => nMembership _ (subringSubalgebra ℝ x) fun y hy =>
   nMembership _ ((subringSubalgebra ℝ).flip (matrixInProof_4 y)) (fun z hz => Set.mem_of_eq_of_mem (matrixIdentity_221 z y).symm (matrixMemSubmoduleMatrix (h z hz y hy))) x hx
 
-theorem evalEqUniv_2 (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (addBound_3 : LieSubmoduleCondition) (s1 : matrixInProof_59) (s3Impl : NumberFieldIndepConditionCondition) (s4Impl : mvPolynomialInProof_18) (cardGt : NumberFieldFinrankCondition_7) (m1 : SubringSubalgebraCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (lieInProof_5 : IsSymmSubDepCondition)
+theorem evalEqUniv_2 (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (addBound_3 : LieSubmoduleCondition) (s1 : matrixInProof_59) (s3Impl : NumberFieldIndepConditionCondition) (s4Impl : mvPolynomialInProof_18) (cardGt : NumberFieldFinrankCondition_7) (m1 : SubringSubalgebraCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (lieInProof_5 : IsSymmSubDepCondition)
     (g r : ℕ) {c : ℝ} (hc : 0 < c) : ∃ f, Poly f ∧ ∀ (𝔨 𝔪 : Lie (g + r)) T (γ : submoduleAddSubmonoid g) b s N, s.IsSymm →
       numberFieldHeight (mulMembership (derivationInProof γ.1) b s) 𝔨 𝔪 → SubmoduleSpanCondition 𝔪.toSubmodule N → SubSubmoduleCondition 𝔨 T → MatrixIsSymmHermiteHermiteData c (rankLeMinpoly T) → submatrixIdentity_2 g r ∈ 𝔨.normalizer →
       SubmoduleSpanCondition (valuationBound_7 𝔨).toSubmodule (f N) ∧ SubmoduleSpanCondition (valuationEqOne_3 𝔨) (f N) ∧ SubmoduleSpanCondition (subInProof_7 𝔨) (f N) := by
@@ -73,7 +73,7 @@ theorem evalEqUniv_2 (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition
   have hc3 : 0 < min (min c1 c2) 1 := by positivity
   obtain ⟨tendstoGtAtTop, polynomialIff, hr0⟩ := polynomialIdentity s1 s3Impl cardGt (idealMvPowerSeries_2 g) (idealMvPowerSeries_2 g) hc3
   obtain ⟨r1, inlEqA, hr1⟩ := polynomialIdentity s1 s3Impl cardGt (idealMvPowerSeries_2 g) (Fin r) hc3
-  obtain ⟨pairIdentity, tLeFinrank, rEqZero⟩ := existsPoly (submoduleInProof_105 (g := g) (r := r) m1 ⊥ ⊤ ⊤)
+  obtain ⟨pairIdentity, tLeFinrank, argumentInProof_438⟩ := existsPoly (submoduleInProof_105 (g := g) (r := r) m1 ⊥ ⊤ ⊤)
   obtain ⟨f1, pf1Impl, hf1⟩ := existsPoly (submoduleInProof_105 (g := g) (r := r) m1 ⊥ ⊥ ⊤)
   obtain ⟨f2, pf2, hf2⟩ := existsPoly (submoduleInProof_105 (g := g) (r := r) m1 ⊥ ⊥ ⊥)
   have mvPolynomialInProof := tLeFinrank.comp (polyCardFactorial (idealMvPowerSeries_2 (g + r) × idealMvPowerSeries_2 (g + r)))
@@ -89,9 +89,9 @@ theorem evalEqUniv_2 (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition
   obtain ⟨-, a2, a3, -⟩ := lieInProof_5 g r T hN.1
   obtain ⟨t1, -, -, univPiFinset⟩ := a3 𝔨 hp hw
   obtain ⟨n1, n2Impl, -⟩ := (a2 _ _ _ t1).2.1 (univPiFinset hN).1
-  have finsuppStrictBound := (h4 _ hr).1
-  have w1Impl := (s3Impl _ Unit c1 _ _ hc1 finsuppStrictBound).1 _ hc3 ((min_le_left _ _).trans (min_le_left _ _))
-  have w2Impl := (s3Impl _ Unit c2 _ _ hc2Impl (h1 _ _ finsuppStrictBound).2).1 _ hc3 ((min_le_left _ _).trans (min_le_right _ _))
+  have argumentInProof_399 := (h4 _ hr).1
+  have w1Impl := (s3Impl _ Unit c1 _ _ hc1 argumentInProof_399).1 _ hc3 ((min_le_left _ _).trans (min_le_left _ _))
+  have w2Impl := (s3Impl _ Unit c2 _ _ hc2Impl (h1 _ _ argumentInProof_399).2).1 _ hc3 ((min_le_left _ _).trans (min_le_right _ _))
   have submoduleExpSym := (s3Impl (Fin r) Unit 1 1 (fun _ => 1) one_pos ⟨isSymm_one, fun _ => one_pos, fun i j => by
     rw [one_apply]; split_ifs <;> simp, fun m => by simp [dotProduct, sq]⟩).1 _ hc3 (min_le_right _ _)
   have e := cardFactorial_8 hm
@@ -107,7 +107,7 @@ theorem evalEqUniv_2 (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition
       ((Nat.le_add_left _ _).trans (Nat.le_add_right _ _)), wordInProof (fun x hx => ?_) (Nat.le_add_left _ _)⟩
   · have h2 := (cjImpl _).1 ((valuationBoundIff_2 m1 hp).1 hx)
     rw [mulMembershipEqAdd prodEqMul hγ b hs 0 (t1.1 x hx)] at h2
-    refine Set.mem_of_eq_of_mem ?_ (push (rEqZero _ _ e) (mulRightLinearMap _ ℚ (derivationInProof γ.1) ∘ₗ
+    refine Set.mem_of_eq_of_mem ?_ (push (argumentInProof_438 _ _ e) (mulRightLinearMap _ ℚ (derivationInProof γ.1) ∘ₗ
       mulLeftLinearMap _ ℚ (derivationInProof γ.1)⁻¹ ∘ₗ depInProof_5 ℚ) (fun B hB hB' => ?_) _
       ⟨h2, (submoduleIff_31 m1).2 ⟨0, rfl, _, trivial, _, trivial, _, rfl⟩⟩)
     · show x = (derivationInProof γ.1)⁻¹ * depInProof_5 ℚ _ * derivationInProof γ.1

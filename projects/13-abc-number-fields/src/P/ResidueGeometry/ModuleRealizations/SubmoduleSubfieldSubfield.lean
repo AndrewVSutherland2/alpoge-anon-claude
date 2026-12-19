@@ -34,13 +34,13 @@ namespace Arithmetic.AllDegreesForm.ModFibreTransportBotData.IsAlgClosedCharZero
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricAction ArithmeticProofFramework.PrimePowerModules Arithmetic.AllDegreesForm
 open ArithmeticProofFramework.ResidueGeometry (PrimeFieldClosure VectorModPow stableGLModPow basisVec)
 
-def ArithmeticAllDegreesFormCondition_33 : Prop := ∀ (L : Type) [CompleteRankLattice L] (x y : L2Filtration L), CondSuccCondition x y 0 → x = y
+def ArithmeticAllDegreesFormCondition_33 : Prop := ∀ (L : Type) [CompleteRankLattice L] (x y : L2Filtration L), ShiftClose x y 0 → x = y
 
 def PrimeSubfieldCondition_17 : Prop := ∀ (p : ℕ) [Fact p.Prime] (m : ℕ) (Ω : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)) (κ : ℝ)
     (X : SubfieldActSubgroupZModModulesData m Ω κ) (x y : Ω.F) (k : ℕ) (c : ℝ),
   k ≤ m + 1 → X.Over {N | FinrankIdentityCondition 1 0 N} x → X.Over {N | FinrankIdentityCondition 1 0 N} y →
-  CondSuccCondition ((x ⊞₂ X.ζ (isHomogeneousMemAlgebraMap (basisVec 0) k)) ⊞₂ X.ζ (aevalIdentity_2 (basisVec 0)))
-      ((y ⊞₂ X.ζ (isHomogeneousMemAlgebraMap (basisVec 0) k)) ⊞₂ X.ζ (aevalIdentity_2 (basisVec 0))) c → CondSuccCondition x y c
+  ShiftClose ((x ⊞₂ X.ζ (isHomogeneousMemAlgebraMap (basisVec 0) k)) ⊞₂ X.ζ (aevalIdentity_2 (basisVec 0)))
+      ((y ⊞₂ X.ζ (isHomogeneousMemAlgebraMap (basisVec 0) k)) ⊞₂ X.ζ (aevalIdentity_2 (basisVec 0))) c → ShiftClose x y c
 
 def PrimeSubfieldCondition_15 : Prop := ∀ (p : ℕ) [Fact p.Prime] (m : ℕ) (Ω : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)) (κ : ℝ)
     (X : SubfieldActSubgroupZModModulesData m Ω κ) (𝒩 : Set (subringInProof_5 p m)) (x : ℕ → Ω.F) (y : Ω.F),
@@ -131,20 +131,20 @@ private theorem supportEqZero (v : IsUnitRealZMODConditionCarrier p) : v (v.supp
 
 theorem limUniq (digits : PrimeSubfieldCondition_4) (zero : ArithmeticAllDegreesFormCondition_33) (cancel : PrimeSubfieldCondition_17)
     (cancelInProof_2 : PrimeSubfieldCondition_15)
-    (uniformMordellCountSharpEqRoot : ArithmeticAllDegreesFormCondition_16) (existsIsAlgebraicFieldIntermediate : PrimeSubfieldCondition_12) (base : PrimeSubfieldCondition_7) (move : PrimeSubfieldCondition_11) (submoduleLeSum : PrimeSubfieldCondition_13)
+    (argumentInProof_166 : ArithmeticAllDegreesFormCondition_16) (existsIsAlgebraicFieldIntermediate : PrimeSubfieldCondition_12) (base : PrimeSubfieldCondition_7) (move : PrimeSubfieldCondition_11) (submoduleLeSum : PrimeSubfieldCondition_13)
     (spanBoundGt : PrimeSubfieldCondition_14) (cancelInProof : PrimeSubgroupZModCondition) (rangeIoc : PrimeSubfieldCondition_10) (relationGt : PrimeSubmoduleSubfieldCondition) :
         ArithmeticAllDegreesFormCondition_17 := by
   intro lim vAddRingChar traceEqZero p _ m Ω κ X _ ⟨O⟩
   have uniq : ∀ v j y y', OverAevalIdentityCondition O v j y → OverAevalIdentityCondition O v j y' → y = y' := fun v j y y' hy hy' =>
     zero _ y y' (cancel p m Ω κ X y y' (m + 1 - j) 0 (Nat.sub_le _ _) hy.1 hy'.1
-      (by rw [hy.2, hy'.2]; exact CondSuccCondition.reflImpl _ le_rfl))
+      (by rw [hy.2, hy'.2]; exact ShiftClose.reflImpl _ le_rfl))
   let line : IsUnitRealZMODConditionCarrier p → ℕ → Ω.F := fun v j => @Classical.epsilon Ω.F ⟨0⟩ (OverAevalIdentityCondition O v j)
   have updateIdentity_5 : ∀ {v j y}, OverAevalIdentityCondition O v j y → line v j = y := fun {v j y} hy =>
     uniq v j _ y (@Classical.epsilon_spec Ω.F (OverAevalIdentityCondition O v j) ⟨y, hy⟩) hy
   have hRealZMODCondition : ∀ v v' j, v 0 = 0 → v' 0 = 0 → v.RealZMODCondition (m + 1) v' →
       O.pt ((p : WittVectorSubfieldCarrier p) ^ (m + 1 - j) • v) = O.pt ((p : WittVectorSubfieldCarrier p) ^ (m + 1 - j) • v') :=
           fun v v' j h0 h0Impl hc =>
-    existsIsAlgebraicFieldIntermediate lim (uniformMordellCountSharpEqRoot digits) p m Ω κ X O _ _ (valueEqZero_360 _ h0) (valueEqZero_360 _ h0Impl)
+    existsIsAlgebraicFieldIntermediate lim (argumentInProof_166 digits) p m Ω κ X O _ _ (valueEqZero_360 _ h0) (valueEqZero_360 _ h0Impl)
             (realZMODCondition_3 _ hc)
   let C : ℕ → Set (IsUnitRealZMODConditionCarrier p) := fun i =>
       {v | v 0 = 0 → v i = 0 → ∀ j ≤ m + 1, ∃ y, OverAevalIdentityCondition O v j y ∧
@@ -243,7 +243,7 @@ namespace PrimeSubfieldCondition_17
 
 variable {p : ℕ} [Fact p.Prime] {m : ℕ} {Ω : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} {κ : ℝ} {X : SubfieldActSubgroupZModModulesData m Ω κ}
 
-theorem finsuppSingle_24 {N : subringInProof_5 p m} (h : FinrankIdentityCondition 1 0 N) : ConstantHAbcStatementCondition (Finsupp.single 0 1) N := by
+theorem finsuppSingle_24 {N : subringInProof_5 p m} (h : FinrankIdentityCondition 1 0 N) : IsHomogeneous (Finsupp.single 0 1) N := by
   rcases h with ⟨-, le⟩ | ⟨-, mem⟩
   · simpa using SpanSingletonEqRangeMapComapEqSelfTheory.finsuppSingle_8 (N' := ⊥) le bot_le 1
   · have line : aevalIdentity_2 (basisVec 0) ≤ N := (Submodule.span_singleton_le_iff_mem _ _).2 mem
@@ -254,13 +254,13 @@ theorem finsuppSingle_24 {N : subringInProof_5 p m} (h : FinrankIdentityConditio
     rw [split]
     exact SpanSingletonEqRangeMapComapEqSelfTheory.finsuppSingle_8 inf_le_left le_rfl 1
 
-theorem comapBoundSubmoduleSystem {x : Ω.F} (hx : X.Over {N | FinrankIdentityCondition 1 0 N} x) : (X.nlImpl 0).DifferentiableOnIccCondition x := by
+theorem pairingsCancelOnSteps_of_over {x : Ω.F} (hx : X.Over {N | FinrankIdentityCondition 1 0 N} x) : (X.nlImpl 0).PairingsCancelOnSteps x := by
   have comapBound := hx Ω (SubmoduleSystem.Hom.idImpl Ω.toSubmoduleSystem) (FiniteMassSubmoduleSystem.SubAppCondition.idImpl Ω) (X.nlImpl 0) fun N hN =>
     X.powBoundInProof_24 hN.inlInr_11 (finsuppSingle_24 hN)
-  have statement_eq_proof_type : isHomogeneousInProof (FiniteMassSubmoduleSystem.SubAppCondition.idImpl Ω) x = x := L2Filtration.ext rfl
-  rwa [statement_eq_proof_type] at comapBound
+  have argumentInProof_159 : isHomogeneousInProof (FiniteMassSubmoduleSystem.SubAppCondition.idImpl Ω) x = x := L2Filtration.ext rfl
+  rwa [argumentInProof_159] at comapBound
 
-theorem evalDistinctBotLe_2 (k : ℕ) : (X.nlImpl 0).DifferentiableOnIccCondition (X.ζ (isHomogeneousMemAlgebraMap (basisVec 0) k)) := by
+theorem evalDistinctBotLe_2 (k : ℕ) : (X.nlImpl 0).PairingsCancelOnSteps (X.ζ (isHomogeneousMemAlgebraMap (basisVec 0) k)) := by
   have evalDistinct_2 := SpanSingletonEqRangeMapComapEqSelfTheory.finsuppSingle_8 (p := p) (m := m) (N := ⊥) bot_le
       (SpanSingletonEqRangeMapComapEqSelfTheory.aevalIdentityBound_2 (basisVec 0) k) 1
   rw [bot_sup_eq] at evalDistinct_2
@@ -271,14 +271,14 @@ end PrimeSubfieldCondition_17
 open PrimeSubfieldCondition_17 in
 theorem aevalIdentityTop : PrimeSubfieldCondition_17 := by
   intro p _ m Ω κ X x y k c hk hx hy h
-  have hz : L2Filtration.IsOpposite (X.ζ (aevalIdentity_2 (basisVec 0))) (X.nlImpl 0).totalDegreeIffEval := X.aevalIdentityIdentity_2 0 ▸ (X.nlImpl 0).topInProof
-  have topInProof_12 := (X.nlImpl 0).topInProof.stepInProof (comapBoundSubmoduleSystem hx) (evalDistinctBotLe_2 k)
-  have topInProof_13 := (X.nlImpl 0).topInProof.stepInProof (comapBoundSubmoduleSystem hy) (evalDistinctBotLe_2 k)
+  have hz : L2Filtration.IsOpposite (X.ζ (aevalIdentity_2 (basisVec 0))) (X.nlImpl 0).down := X.aevalIdentityIdentity_2 0 ▸ (X.nlImpl 0).isOpposite
+  have topInProof_12 := (X.nlImpl 0).isOpposite.stepInProof (pairingsCancelOnSteps_of_over hx) (evalDistinctBotLe_2 k)
+  have topInProof_13 := (X.nlImpl 0).isOpposite.stepInProof (pairingsCancelOnSteps_of_over hy) (evalDistinctBotLe_2 k)
   rw [X.aevalIdentityIdentity_2 0] at topInProof_12 topInProof_13
-  have isOpenMemTarget := h.equivEqZero hz topInProof_12 topInProof_13
+  have argumentInProof_479 := h.equivEqZero hz topInProof_12 topInProof_13
   have sup : (⊥ : subringInProof_5 p m) ⊔ isHomogeneousMemAlgebraMap (ResidueGeometry.column 1 0) k = isHomogeneousMemAlgebraMap (basisVec 0) k := bot_sup_eq _
-  rw [← sup] at isOpenMemTarget
-  have hSubmoduleIdentity_29 := SubfieldActSubgroupZModModulesData.hNTop (g := 1) (l := 0) hk Submodule.fg_bot bot_le hx hy isOpenMemTarget
+  rw [← sup] at argumentInProof_479
+  have hSubmoduleIdentity_29 := SubfieldActSubgroupZModModulesData.hNTop (g := 1) (l := 0) hk Submodule.fg_bot bot_le hx hy argumentInProof_479
   simpa [X.bGt.bot, boxEqTop] using hSubmoduleIdentity_29
 
 end Arithmetic.AllDegreesForm.ModFibreTransportBotData.IsAlgClosedCharZeroCondition
@@ -294,7 +294,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules Arithme
 
 variable {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K}
 
-private theorem comapBoundCellIff (n : MatrixZModCondition M) {ι : Type} (S : ι → M.Sub Unit)
+private theorem comapBoundCellIff (n : OppositeFiltrationPair M) {ι : Type} (S : ι → M.Sub Unit)
     (h : ∀ i, n.MeasurableSetCellCondition (S i)) :
     n.MeasurableSetCellCondition (⨅ i, S i) := by
   obtain ⟨C, -, -, comapBound⟩ := n.cellIff
@@ -303,27 +303,27 @@ private theorem comapBoundCellIff (n : MatrixZModCondition M) {ι : Type} (S : �
   exact stabInProof_11 ((comapBound (S i)).2 (h i)) _
 
 private theorem stepIdentity_57 {L : Type} [CompleteRankLattice L] (z : ℕ → L2Filtration L) (w : L2Filtration L) (e : ℕ → ℝ)
-    (he : Tendsto e atTop (𝓝 0)) (isOpenMemTarget : ∀ D, CondSuccCondition (z D) w (e D)) (a : ℝ) :
+    (he : Tendsto e atTop (𝓝 0)) (argumentInProof_479 : ∀ D, ShiftClose (z D) w (e D)) (a : ℝ) :
     w.step a = ⨅ D, (z D).step (a - e D) := by
-  refine le_antisymm (le_iInf fun D => (isOpenMemTarget D).2 a) ?_
+  refine le_antisymm (le_iInf fun D => (argumentInProof_479 D).2 a) ?_
   rw [w.left a]
   refine le_iInf₂ fun b hb => ?_
   obtain ⟨D, hD⟩ := (he.eventually (gt_mem_nhds (half_pos (sub_pos.2 (Set.mem_Iio.1 hb))))).exists
-  refine (iInf_le _ D).trans (((isOpenMemTarget D).1 (a - e D)).trans (w.anti ?_))
+  refine (iInf_le _ D).trans (((argumentInProof_479 D).1 (a - e D)).trans (w.anti ?_))
   linarith
 
-private theorem limEventuallyAtTop {p : ℕ} (hp : 1 < p) (n : MatrixZModCondition M) {z : ℕ → M.F} {w : M.F}
-    (hz : ∀ D, n.DifferentiableOnIccCondition (z D)) (lim : AtTopCondition_2 p z w) : n.DifferentiableOnIccCondition w := by
+private theorem limEventuallyAtTop {p : ℕ} (hp : 1 < p) (n : OppositeFiltrationPair M) {z : ℕ → M.F} {w : M.F}
+    (hz : ∀ D, n.PairingsCancelOnSteps (z D)) (lim : AtTopCondition_2 p z w) : n.PairingsCancelOnSteps w := by
   obtain ⟨c, hc⟩ := lim
   obtain ⟨D₀, hFactorialIdentity⟩ := eventually_atTop.1 hc
   have pos : (1 : ℝ) < p := by exact_mod_cast hp
   have he : Tendsto (fun D : ℕ => |c| / (p : ℝ) ^ (D + D₀)) atTop (𝓝 0) :=
     tendsto_const_nhds.div_atTop ((tendsto_pow_atTop_atTop_of_one_lt pos).comp
         (tendsto_add_atTop_nat D₀))
-  have isOpenMemTarget : ∀ D, CondSuccCondition (z (D + D₀)) w (|c| / (p : ℝ) ^ (D + D₀)) := fun D =>
+  have argumentInProof_479 : ∀ D, ShiftClose (z (D + D₀)) w (|c| / (p : ℝ) ^ (D + D₀)) := fun D =>
     (hFactorialIdentity _ (Nat.le_add_left D₀ D)).mono (div_le_div_of_nonneg_right (le_abs_self c) (by positivity))
   intro a
-  rw [stepIdentity_57 (fun D => z (D + D₀)) w _ he isOpenMemTarget a]
+  rw [stepIdentity_57 (fun D => z (D + D₀)) w _ he argumentInProof_479 a]
   exact comapBoundCellIff n _ fun D => hz (D + D₀) _
 
 theorem limOut : PrimeSubfieldCondition_15 := by
@@ -391,8 +391,8 @@ theorem supportToList_2 : ArithmeticAllDegreesFormCondition_16 := by
         List.mem_map,
       List.mem_range] at hx
     obtain ⟨l, hl, c, -, rfl⟩ := hx
-    have hAlgebraMapNeZero : l ≠ 0 := fun h => hl (h ▸ hw0)
-    simp [hAlgebraMapNeZero]
+    have argumentInProof_405 : l ≠ 0 := fun h => hl (h ▸ hw0)
+    simp [argumentInProof_405]
   · intro l
     rw [flatMapEqSum, Finset.sum_map_toList w.support fun i =>
         wittVectorTeichmuller (submoduleSubfieldSubfield_3 (m := m) i (t i) (m + 1))]

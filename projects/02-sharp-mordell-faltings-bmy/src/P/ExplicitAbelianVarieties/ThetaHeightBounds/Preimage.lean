@@ -191,7 +191,7 @@ theorem factorialFunProp : ComputableNumberFieldCondition_6 := by
         ((pIdentity_5 fin).imp fun S k γ => k (restrictImpl le₁ γ))
   obtain ⟨Y, -, hY, -⟩ :=
     z.cardIdentity (le₁.trans le₂) fun γ => lift _ ⟨(fix (restrictImpl le₂ γ)).1 γ.2, γ.2 _ (le₂ hζ)⟩
-  obtain ⟨Z, weierstrassPIdentity, hZImpl⟩ := latticeEqSubmodule Y
+  obtain ⟨Z, argumentInProof_523, hZImpl⟩ := latticeEqSubmodule Y
   choose! a ha using k.gEqInl
   refine ⟨_, Z, submoduleMatrixDistinct.1, submoduleMatrixDistinct.2.trans (logSubmatrixDet.trans (Nat.mul_le_mul_left _ (logInProof_16.trans
     (Nat.mul_le_mul_right _ (le_add_self.trans ht))))), Set.encard_le_encard_of_injOn (f := fun P =>
@@ -199,7 +199,7 @@ theorem factorialFunProp : ComputableNumberFieldCondition_6 := by
       (fun P hP => hZImpl _ fun γ => hY γ _ _ fun i => ?_) fun P hP Q hQ h => ?_⟩
   · rcases factor i (a P) with h | h <;> rw [h]
     exacts [by rw [ha P hP.1]; exact hP.2 _, by rw [map_zero, smul_zero]]
-  rw [QuotientAddGroup.eq_iff_sub_mem, weierstrassPIdentity, ← map_sub] at h
+  rw [QuotientAddGroup.eq_iff_sub_mem, argumentInProof_523, ← map_sub] at h
   replace h := inj _ h
   rwa [map_sub, sub_eq_zero, ha P hP.1, ha Q hQ.1] at h
 
@@ -234,7 +234,7 @@ theorem SubgroupRingAutMatrixActionData.preimageImpl (X : SubgroupRingAutMatrixA
   have power (f : ι → ℂ) : expInProof_3 (∑ i, f i) = ∏ i, expInProof_3 (f i) := by
     rw [expInProof_3, Finset.mul_sum, Complex.exp_sum]
     rfl
-  have atTopAlgebraMap (n : ι → ℕ) (n₀ : ∀ i, n i ≠ 0) (s : ℕ) {a a'} (m : MatrixAlgCondition u ((∏ i, n i) * l) a a')
+  have argumentInProof_451 (n : ι → ℕ) (n₀ : ∀ i, n i ≠ 0) (s : ℕ) {a a'} (m : MatrixAlgCondition u ((∏ i, n i) * l) a a')
     (i) :
       MatrixAlgCondition (X.action σ) (n i) (s • φ i a) (s • φ i a') := by
     have z := Finset.prod_ne_zero_iff.2 fun i (_ : i ∈ Finset.univ) => n₀ i
@@ -251,14 +251,14 @@ theorem SubgroupRingAutMatrixActionData.preimageImpl (X : SubgroupRingAutMatrixA
     refine ⟨(∏ i, n i) * l, mul_ne_zero (Finset.prod_ne_zero_iff.2 fun i _ => n₀ i) l₀,
       fun a' b' ha hb => ?_⟩
     rw [← isometry, ← isometry a', Rat.cast_sum, Rat.cast_sum, power, power, map_prod]
-    exact Finset.prod_congr rfl fun i _ => hn i _ _ (by simpa using atTopAlgebraMap n n₀ 1 ha i) (by
-      simpa using atTopAlgebraMap n n₀ 1 hb i)
+    exact Finset.prod_congr rfl fun i _ => hn i _ _ (by simpa using argumentInProof_451 n n₀ 1 ha i) (by
+      simpa using argumentInProof_451 n n₀ 1 hb i)
   obtain ⟨r, r₀, F, F₀, F', hF, hF', c⟩ := X.conjugate σ
   obtain ⟨t, ht⟩ := not_forall.1 (mt (fEqZero X.pNeEval hF.1) F₀)
   obtain ⟨m, m₀, hm⟩ : ∃ m : ℕ, m ≠ 0 ∧ m • t ∈ X.lattice :=
     (mNeSubmodule t).elim fun m hm =>
     ⟨k * m, mul_ne_zero X.ne_zero hm.1, mul_smul k m t ▸ X.exponent _ hm.2⟩
-  obtain ⟨t', move⟩ := X.relativeInequalityAtGtInl σ (mul_ne_zero two_ne_zero m₀) t
+  obtain ⟨t', move⟩ := X.exists_matrixAlgCondition σ (mul_ne_zero two_ne_zero m₀) t
   have hm' : m • t' ∈ X.lattice := by
     have := MatrixAlgCondition.actionInProof (mul_ne_zero two_ne_zero m₀) (one_dvd _) move
     simp only [MatrixAlgCondition, Nat.cast_one, inv_one, one_smul] at this
@@ -314,7 +314,7 @@ theorem SubgroupRingAutMatrixActionData.preimageImpl (X : SubgroupRingAutMatrixA
   refine ⟨(∏ i, n i) * l, mul_ne_zero (Finset.prod_ne_zero_iff.2 fun i _ => n₀ i) l₀, fun a' ha =>
     ?_⟩
   simp only [map_prod, hT]
-  exact Finset.prod_congr rfl fun i _ => hn i _ (atTopAlgebraMap n n₀ _ ha i)
+  exact Finset.prod_congr rfl fun i _ => hn i _ (argumentInProof_451 n n₀ _ ha i)
 
 end ExplicitAbelianVarieties
 

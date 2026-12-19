@@ -32,20 +32,20 @@ def valuationInProof : Prop := ForAllDataInProof fun L _ _ _ _ Z v => ∀ (z : L
 
 def BoundCondition : Prop := ForAllDataInProof fun _ _ _ _ _ Z v => (∀ i, 1 ≤ Z.powerSeries_16 v (Z.x i) (v (Z.x i - Z.x (i + 1)))) ∧
   (∀ i, Z.powerSeries_16 v (Z.x i) (v (Z.x i - Z.x (i + 1))) = 1 → ∀ a, v (Z.x a - Z.x i) ≤ v (Z.x i - Z.x (i + 1))) ∧
-  1 ≤ ∏ t, Z.powerSeries_16 v (Z.x t) (Z.nonnegativeInProof v t) ∧
+  1 ≤ ∏ t, Z.powerSeries_16 v (Z.x t) (Z.minDist v t) ∧
   ∀ a, v (Z.x a - Z.x 0) ≤ v (Z.x 0 - Z.x 1) * ∏ i, Z.powerSeries_16 v (Z.x i) (v (Z.x i - Z.x (i + 1)))
 
-def FrameValuationCondition_2 : Prop := ForAllDataInProof fun _ _ _ n _ Z v => (1 < v Z.finInf ∨ ∃ idealMembership, Z.MvPolynomialReflMoveIntegerCases v idealMembership) ∧
+def FrameValuationCondition_2 : Prop := ForAllDataInProof fun _ _ _ n _ Z v => (1 < v Z.finInf ∨ ∃ argumentInProof_477, Z.MvPolynomialReflMoveIntegerCases v argumentInProof_477) ∧
   ∀ (b : ℕ → ZMod n) (s : ℕ → ℝ), (∀ k, 0 < s k ∧ Z.rangeConditionImage v (Z.x (b (k + 1))) (s (k + 1)) = s k ∧
-    v (Z.x (b (k + 1) + 1) - Z.x (b k)) ≤ s k) → (1 < v Z.finInf → ∃ k, s k < Z.nonnegativeInProof v (b k)) ∧
-    ∀ idealMembership, Z.MvPolynomialReflMoveIntegerCases v idealMembership → idealMembership (b 0) ≤ s 0 → ∀ ε > 0, ∃ k, |s k - idealMembership (b k)| < ε
+    v (Z.x (b (k + 1) + 1) - Z.x (b k)) ≤ s k) → (1 < v Z.finInf → ∃ k, s k < Z.minDist v (b k)) ∧
+    ∀ argumentInProof_477, Z.MvPolynomialReflMoveIntegerCases v argumentInProof_477 → argumentInProof_477 (b 0) ≤ s 0 → ∀ ε > 0, ∃ k, |s k - argumentInProof_477 (b k)| < ε
 
-def WittVectorData : Prop := ForAllDataInProof fun _ _ _ n _ Z v => ∀ idealMembership, Z.MvPolynomialReflMoveIntegerCases v idealMembership →
-  (∀ a b, v (Z.x a - Z.x b) ≤ idealMembership a → idealMembership b = idealMembership a ∧ v (Z.x (a - 1) - Z.x (b - 1)) ≤ idealMembership (a - 1)) ∧
-  ∀ a₀ b₀, a₀ ≠ b₀ → v (Z.x a₀ - Z.x b₀) < idealMembership a₀ → (∀ a j, idealMembership a ≤ v (Z.x a - Z.c j)) ∧ ∃ m : ℕ, m ∣ n ∧ m < n ∧
-    (∀ a b, v (Z.x a - Z.x b) < idealMembership a ↔ ∃ k : ℕ, b = a + (k * m : ℕ)) ∧
-    (∀ a b, a ≠ b → v (Z.x a - Z.x b) < idealMembership a → v (Z.x a - Z.x b) = Z.nonnegativeInProof v a) ∧
-    ∀ a, v (Z.finInf - 1) ≤ (Z.nonnegativeInProof v a / idealMembership a) ^ (n / m)
+def WittVectorData : Prop := ForAllDataInProof fun _ _ _ n _ Z v => ∀ argumentInProof_477, Z.MvPolynomialReflMoveIntegerCases v argumentInProof_477 →
+  (∀ a b, v (Z.x a - Z.x b) ≤ argumentInProof_477 a → argumentInProof_477 b = argumentInProof_477 a ∧ v (Z.x (a - 1) - Z.x (b - 1)) ≤ argumentInProof_477 (a - 1)) ∧
+  ∀ a₀ b₀, a₀ ≠ b₀ → v (Z.x a₀ - Z.x b₀) < argumentInProof_477 a₀ → (∀ a j, argumentInProof_477 a ≤ v (Z.x a - Z.c j)) ∧ ∃ m : ℕ, m ∣ n ∧ m < n ∧
+    (∀ a b, v (Z.x a - Z.x b) < argumentInProof_477 a ↔ ∃ k : ℕ, b = a + (k * m : ℕ)) ∧
+    (∀ a b, a ≠ b → v (Z.x a - Z.x b) < argumentInProof_477 a → v (Z.x a - Z.x b) = Z.minDist v a) ∧
+    ∀ a, v (Z.finInf - 1) ≤ (Z.minDist v a / argumentInProof_477 a) ^ (n / m)
 
 def Dual : Prop := ∀ (L ι : Type) [Field L] [IsAlgClosed L] [Fintype ι] [Nonempty ι] (v : AbsoluteValue L ℝ)
   (B r : ι → L) (κ : ℝ), lamInProof v → Injective B → ∑ p, r p = 0 → 0 ≤ κ →
@@ -55,7 +55,7 @@ def ForAllDataZModCondition_4 : Prop := ForAllDataInProof fun L _ _ n _ Z v => �
   ∃ M, 0 < M ∧ MatrixDerivationCondition v Z.x r M ∧ ∃ a s, Z.Top v r M a s
 
 def MvPolynomialWittVectorDegJacData : Prop := ForAllDataInProof fun L _ _ n _ Z v => ∀ (r : ZMod n → L) (M : ℝ) (a : ZMod n), 0 < M → MatrixDerivationCondition v Z.x r M →
-  (∀ s < Z.nonnegativeInProof v a, ¬ Z.Top v r M a s) ∧
+  (∀ s < Z.minDist v a, ¬ Z.Top v r M a s) ∧
   (∀ t : L, t ≠ 0 → ¬ Z.Top v r M a (v t) → ∀ᶠ s in 𝓝 (v t), ¬ Z.Top v r M a s) ∧
   ∀ s (T : Finset L), Z.Top v r M a s → ∃ z, v (z - Z.x a) = s ∧ localizationAwayMap v Z.x z = s ∧
     v (valuationEqOne_2 Z.x r z) * s ^ 2 = M ∧ ∀ y ∈ T, s ≤ v (z - y)
@@ -72,9 +72,9 @@ def Lift : Prop := ForAllDataInProof fun _ _ _ _ _ Z v => ∀ z, (∀ p, Z.f.eva
 
 def NumberFieldSubalgebraCondition_9 : Prop := ForAllDataInProof fun _ _ _ _ _ Z v => ∀ r M a s', Z.CondSuccCondition v r M → Z.Top v r M a s' →
   ∃ b s, Z.Top v r M b s ∧ Z.rangeConditionImage v (Z.x b) s = s' ∧ v (Z.x (b + 1) - Z.x a) ≤ s'
-def ForAllDataIdealMembershipCondition : Prop := ForAllDataInProof fun _ _ _ _ _ Z v => ∀ r M idealMembership, Z.CondSuccCondition v r M → Z.MvPolynomialReflMoveIntegerCases v idealMembership → ∀ a, ¬ Z.Top v r M a (idealMembership a)
-def BelowInProof : Prop := ForAllDataInProof fun _ _ _ _ _ Z v => ∀ r M idealMembership, Z.CondSuccCondition v r M → Z.MvPolynomialReflMoveIntegerCases v idealMembership →
-  (∀ a, ¬ Z.Top v r M a (idealMembership a)) → ∀ a s, s < idealMembership a → ¬ Z.Top v r M a s
+def ForAllDataIdealMembershipCondition : Prop := ForAllDataInProof fun _ _ _ _ _ Z v => ∀ r M argumentInProof_477, Z.CondSuccCondition v r M → Z.MvPolynomialReflMoveIntegerCases v argumentInProof_477 → ∀ a, ¬ Z.Top v r M a (argumentInProof_477 a)
+def BelowInProof : Prop := ForAllDataInProof fun _ _ _ _ _ Z v => ∀ r M argumentInProof_477, Z.CondSuccCondition v r M → Z.MvPolynomialReflMoveIntegerCases v argumentInProof_477 →
+  (∀ a, ¬ Z.Top v r M a (argumentInProof_477 a)) → ∀ a s, s < argumentInProof_477 a → ¬ Z.Top v r M a s
 def ForAllDataCondition_6 : Prop := ForAllDataInProof fun _ _ _ _ _ Z v => ∀ r κ, ∑ a, r a = 0 → 0 ≤ κ → MatrixDerivationCondition v Z.B (Z.zMod_187 r) κ →
   MatrixDerivationCondition v Z.x r κ
 
@@ -96,25 +96,25 @@ def SmoothImpl : Prop := ∀ (L : Type) [Field L] [CharZero L] (e n : ℕ) [NeZe
   (g : Fin e → L[X]) (β : Fin e → ZMod n → L), lamInProof v → Z.OrderDualCondition v →
   (∀ i, Z.TangentImpl (g i) (β i) ∧ (∀ k, v ((g i).coeff k) ≤ 1) ∧ ∀ a, v (β i a) ≤ 1) → v (matrixCons_5 Z.f g) ≤ v (Z.finInf - 1)
 
-def CountImpl : Prop := ∀ u w : Multiset ℝ, u.card = w.card → (∀ y ∈ u, 0 < y) → (∀ y ∈ w, 0 < y) →
+def ProdLeOfOrderStatLe : Prop := ∀ u w : Multiset ℝ, u.card = w.card → (∀ y ∈ u, 0 < y) → (∀ y ∈ w, 0 < y) →
   (∀ τ, (w.filter (· ≤ τ)).card ≤ (u.filter (· ≤ τ)).card) → u.prod ≤ w.prod ∧ (u.prod = w.prod → u = w)
 
 def ForAllDataZModCondition_2 : Prop := ForAllDataInProof fun _ _ e n _ Z v => ∀ p ∈ zMod_104 e n,
   Z.bound v * v (Z.homogeneousComponentMemV p.2) * Z.mvPolynomialInProof_4 v p ≤ 1 ∧ (Z.bound v * v (Z.homogeneousComponentMemV p.2) * Z.mvPolynomialInProof_4 v p = 1 → Z.valuationPrimes v p.2)
 
-def ForAllDataPlaceCondition : Prop := ForAllDataInProof fun _ _ e n _ Z v => ∀ q W, Z.PlaceImpl v q W → ∀ p ∈ zMod_104 e n,
+def ForAllDataPlaceCondition : Prop := ForAllDataInProof fun _ _ e n _ Z v => ∀ q W, Z.NormalizedAt v q W → ∀ p ∈ zMod_104 e n,
   Z.size v W p ≤ q ∨ ∃ m : ℕ, Z.FinInfCondition v q m ∧ ∀ a ∈ p.2, a + m ∉ p.2
 
-def AddSubmonoidIsFormCondition : Prop := ForAllDataInProof fun _ _ e n _ Z v => ∀ q W S, Z.PlaceImpl v q W → GenusBoxCondition e n S →
+def AddSubmonoidIsFormCondition : Prop := ForAllDataInProof fun _ _ e n _ Z v => ∀ q W S, Z.NormalizedAt v q W → IsAdmissibleSubset e n S →
   W ^ n * v (Z.aevalIdentity_4 S) ≤ q ^ n ∧ (∀ m, Z.FinInfCondition v q m → W ^ n * v (Z.aevalIdentity_4 S) ≤ q ^ (n + 1)) ∧
   ∀ k, W ^ n * v (Z.aevalIdentity_4 S) * v (Z.x k) ≤ 1
 
-def VariantsImpl : Prop := ForAllDataInProof fun _ _ e n _ Z v => ∀ q W k, Z.PlaceImpl v q W → 1 < v (Z.x k) →
+def SmallSizeOfNonintegralPoint : Prop := ForAllDataInProof fun _ _ e n _ Z v => ∀ q W k, Z.NormalizedAt v q W → 1 < v (Z.x k) →
   ∃ p ∈ zMod_104 e n, Z.size v W p ≤ q ^ 2
 
-def RegularImpl : Prop := ForAllDataInProof fun _ _ e n _ Z v => ∀ q W S k, Z.PlaceImpl v q W → GenusBoxCondition e n S →
+def RegularImpl : Prop := ForAllDataInProof fun _ _ e n _ Z v => ∀ q W S k, Z.NormalizedAt v q W → IsAdmissibleSubset e n S →
   (W ^ expBound e n * v (Z.existsMatrixTrace S)) ^ (expBound e n + 1) * max 1 (v (Z.x k)) ≤ q ^ (expBound e n * (expBound e n + 1))
 
-def NeZeroCondition : Prop := ∀ (e n : ℕ) [NeZero n], 2 ≤ e → e + 3 ≤ n → ∃ S, GenusBoxCondition e n S
+def NeZeroCondition : Prop := ∀ (e n : ℕ) [NeZero n], 2 ≤ e → e + 3 ≤ n → ∃ S, IsAdmissibleSubset e n S
 
 end Arithmetic.MinimalPeriodExistsTheory

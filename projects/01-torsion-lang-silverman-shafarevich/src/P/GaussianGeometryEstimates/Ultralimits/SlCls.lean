@@ -57,7 +57,7 @@ theorem distIdentity_111 {x z : S.filterInProof_6} {c c' : ℕ} {y y' : ℕ → 
 
 theorem mvPolynomialEqAeval_6 : ∃ ι : S.X → L2Filtration P.𝔏, MetricSpaceMatrixSlData ι ∧ (∀ x, (ι x).shiftByNegFirstMoment = ι x) ∧
     ∀ (x : S.X) c y, S.InlCondition y x.1 → S.A.SubmoduleSubmoduleConditionCondition_2 S.lam c y → ι x = P.cls y := by
-  have rep : ∀ x : (⋃ a, S.isBoundedAtImInftyGtModularForm a), ∃ y c, S.InlCondition y x.1.1 ∧ S.A.SubmoduleSubmoduleConditionCondition_2 S.lam c y := fun x => by
+  have rep : ∀ x : (⋃ a, S.integerStepWithin a), ∃ y c, S.InlCondition y x.1.1 ∧ S.A.SubmoduleSubmoduleConditionCondition_2 S.lam c y := fun x => by
     obtain ⟨c, y, -, -, hy, -, -, -, sl, -⟩ := lamIdentity_18 x.2 x.2
     exact ⟨y, c, hy, sl⟩
   choose r c hr sl using rep

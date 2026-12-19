@@ -11,7 +11,7 @@ public import P.GaloisReductionEstimates.RationalPointHeights.DistLeLab
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.RadialMetricAction ZeroFreeHalfPlane.Field
 
 namespace PairMemDomUpperData
@@ -24,9 +24,9 @@ theorem distLeLab {β : L ≃ₐ[ℚ] L} {q hLogBound_2 : ℕ} [NeZero q] [NeZer
     {maxMatrix depGtSubring wz : w.W.M.F} (hda : dist maxMatrix (lab_2.Y U₀) ≤ sc.e)
     (distLab : dist wz (lab_2.Y U₀ ⊞₂ entropyFiltration w.W Z) ≤ 3 * sc.e) {P : Nat.Primes} (hP : P ∈ sc.ω.S)
     (h1 : ∀ E : MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), w.DigitsCondition P sc.n sc.τ E (w.submoduleInProof_5 β X) →
-      dist (w.polynomialIdentity P (J.Y X)) (w.derivationInProof.coneImpl P sc.n b E) ≤ sc.e)
+      dist (w.polynomialIdentity P (J.Y X)) (w.derivationInProof.localDigitFiltration P sc.n b E) ≤ sc.e)
     (h2 : ∀ E : MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), w.DigitsCondition P sc.n sc.τ E (w.submoduleInProof_5 β U₀) →
-      dist (w.polynomialIdentity P (lab_2.Y U₀)) (w.derivationInProof.coneImpl P sc.n a E) ≤ sc.e)
+      dist (w.polynomialIdentity P (lab_2.Y U₀)) (w.derivationInProof.localDigitFiltration P sc.n a E) ≤ sc.e)
     (h3 : dist (w.polynomialIdentity P wz) (w.polynomialIdentity P maxMatrix ⊞₂ w.polynomialIdentity P depGtSubring) ≤ sc.e)
     (h4 : dist (w.polynomialIdentity P depGtSubring) (entropyFiltration (w.A.res P) Z) ≤ sc.e) :
     dist (w.polynomialIdentity P (J.Y X)) (w.polynomialIdentity P (lab_2.Y U₀ ⊞₂ entropyFiltration w.W Z)) ^ 2 ≤
@@ -113,9 +113,9 @@ theorem distLeLab {β : L ≃ₐ[ℚ] L} {q hLogBound_2 : ℕ} [NeZero q] [NeZer
     have hn0Impl : (0 : ℝ) ≤ sc.n := by positivity
     nlinarith
   have hCardEqBy := addBound_167 hDloc hpr hValueNonneg_50 isSymmInProof_32 hτ.le hτ1 logInProof_153
-  set cbImpl : (w.A.res P).M.F := w.derivationInProof.coneImpl P sc.n b SubmonoidSubmoduleCondition
-  set mvPolynomialInProof_57 : (w.A.res P).M.F := w.derivationInProof.coneImpl P sc.n a SubmonoidSubmoduleCondition ⊞₂ entropyFiltration (w.A.res P) Z
-  set cUImpl : (w.A.res P).M.F := w.derivationInProof.coneImpl P sc.n a supportSup
+  set cbImpl : (w.A.res P).M.F := w.derivationInProof.localDigitFiltration P sc.n b SubmonoidSubmoduleCondition
+  set mvPolynomialInProof_57 : (w.A.res P).M.F := w.derivationInProof.localDigitFiltration P sc.n a SubmonoidSubmoduleCondition ⊞₂ entropyFiltration (w.A.res P) Z
+  set cUImpl : (w.A.res P).M.F := w.derivationInProof.localDigitFiltration P sc.n a supportSup
   have hG : rangeIoi sc.n b a ≤ conePairing cbImpl mvPolynomialInProof_57 :=
     w.derivationInProof.matrixBound_39 P h7 (by exact_mod_cast hlo) lab_2.of_applyInProof J.of_applyInProof lab_2.supp J.supp hLogEqBy_44.1 hZImpl
   set u := w.polynomialIdentity P (J.Y X)
@@ -159,4 +159,4 @@ theorem distLeLab {β : L ≃ₐ[ℚ] L} {q hLogBound_2 : ℕ} [NeZero q] [NeZer
 
 end PairMemDomUpperData
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

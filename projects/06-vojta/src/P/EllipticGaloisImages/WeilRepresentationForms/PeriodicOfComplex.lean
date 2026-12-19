@@ -22,14 +22,14 @@ private lemma hasSumGtUpperHalfPlane {f : ℍ → ℂ} {g : ℕ → ℂ} {y₀ :
   have hτ : y₀ < τ.im := by
     change y₀ < (Function.Periodic.invQParam p q).im
     rw [Function.Periodic.im_invQParam]
-    have differentiableOnEqExp : Real.log ‖q‖ < -2 * π * y₀ / p := by
+    have argumentInProof_397 : Real.log ‖q‖ < -2 * π * y₀ / p := by
       rw [Real.log_lt_iff_lt_exp (norm_pos_iff.mpr hq0Impl)]
       exact hqyImpl
     have hc : 0 < (p : ℝ) / (2 * π) := by positivity
     have key : y₀ = -((p : ℝ) / (2 * π)) * (-2 * π * y₀ / p) := by
       field_simp
     rw [key, neg_div]
-    exact mul_lt_mul_of_neg_left differentiableOnEqExp (neg_neg_of_pos hc)
+    exact mul_lt_mul_of_neg_left argumentInProof_397 (neg_neg_of_pos hc)
   have hF : UpperHalfPlane.cuspFunction p f q = f τ := by
     simpa [UpperHalfPlane.cuspFunction, UpperHalfPlane.ofComplex_apply_of_im_pos h1] using
       Function.Periodic.cuspFunction_eq_of_nonzero (p : ℝ) (f ∘ ofComplex) hq0Impl

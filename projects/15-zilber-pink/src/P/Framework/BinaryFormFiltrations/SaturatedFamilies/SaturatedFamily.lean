@@ -18,12 +18,12 @@ theorem GradedFamily.IsSaturated.mul {a : GradedFamily M} (h : a.IsSaturated) : 
   by_cases hNeInProof : (α, β) = 0
   · simp [(Prod.mk_eq_zero.1 hNeInProof).1, (Prod.mk_eq_zero.1 hNeInProof).2,
       show linearMulMatrix (0 : K) 0 e = 0 by ext; simp [linearMulMatrix]]
-  · exact SubmoduleSystem.Sub.comapSubmoduleIff.2 (h α β e hNeInProof).ge
+  · exact SubmoduleSystem.Sub.comapIff.2 (h α β e hNeInProof).ge
 theorem GradedFamily.FamIsSaturatedCondition.submoduleEqTop {a a' : GradedFamily M} (h : a.FamIsSaturatedCondition) (h' : a'.FamIsSaturatedCondition) : GradedFamily.FamIsSaturatedCondition fun e => a e ⊔ a' e :=
-  fun α β e => (SubmoduleSystem.Sub.subDirectSumSubmodules _ _ _).trans_le (sup_le_sup (h α β e) (h' α β e))
+  fun α β e => (SubmoduleSystem.Sub.map_sup _ _ _).trans_le (sup_le_sup (h α β e) (h' α β e))
 theorem GradedFamily.IsSaturated.degreeOfLeN {a a' : GradedFamily M} (h : a.IsSaturated) (h' : a'.IsSaturated) : GradedFamily.IsSaturated fun e => a e ⊓ a' e :=
   fun α β e hNeInProof => by
-    rw [SubmoduleSystem.Sub.comapSubmoduleIdentity_3, h α β e hNeInProof, h' α β e hNeInProof]
+    rw [SubmoduleSystem.Sub.comapIdentity_3, h α β e hNeInProof, h' α β e hNeInProof]
 theorem GradedFamily.famGt_2 (S : M.Sub Unit) : GradedFamily.IsSaturated fun e => piSubspace fun _ : Fin e => S :=
   ValCastSuccValSuccTheory.famGt_2 S
 theorem GradedFamily.FamIsSaturatedCondition.valueNonnegPolynomialLe {N : FiniteMassSubmoduleSystem.{0} K} (d : FiniteMassSubmoduleSystem.LaxHom M N) {a : GradedFamily M} (h : a.FamIsSaturatedCondition) :
@@ -59,7 +59,7 @@ def fiber (p : K × K) : M.Sub Unit := ⨆ e, (𝔟.b e).map (monomialRow p e)
 def rank : ℝ := ⨆ e, (FiniteMassSubmoduleSystem.rank (𝔟.b (e + 1)) - FiniteMassSubmoduleSystem.rank (𝔟.b e))
 def HasFiniteDegree : Prop := BddAbove (Set.range fun e : ℕ => e * 𝔟.rank - FiniteMassSubmoduleSystem.rank (𝔟.b e))
 def degree : ℝ := ⨆ e : ℕ, (e * 𝔟.rank - FiniteMassSubmoduleSystem.rank (𝔟.b e))
-def supportMemIdeal (g : Matrix (Fin 2) (Fin 2) K) (q : ℕ) : M.Sub (Fin q) :=
+def truncComap (g : Matrix (Fin 2) (Fin 2) K) (q : ℕ) : M.Sub (Fin q) :=
   ⨆ e, ((𝔟.b e).comap (symPowMatrix g e)).map (trunc K q e)
 
 end SaturatedFamily

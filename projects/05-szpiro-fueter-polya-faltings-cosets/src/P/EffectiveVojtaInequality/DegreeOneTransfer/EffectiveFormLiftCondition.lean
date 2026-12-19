@@ -155,7 +155,7 @@ def EffectiveFormLiftCondition_6 : Prop := BallEtaleSizedIteratesData → ∀ G 
 def LiftSubmoduleMatrixCondition : Prop := ∀ G G', Lift G G' → MvPolynomialBoundedDegreeCondition_2 G'
 def SubmoduleMatrixCoreCondition_4 : Prop := WittVectorMethod.Core.AddSubgroupMatrixCondition_5 → ∀ G G', Lift G G' →
   NumberFieldFinrankCondition_36 G' ∧ CardNumberFieldCondition_4 G'
-def EffectiveFormLiftCondition_7 : Prop := NumberFieldIdealCondition → ∀ G G', ClosedConditionDimCondition 1 G G' → CardNumberFieldCondition_10 G → PrimeDenCondition G →
+def EffectiveFormLiftCondition_7 : Prop := NumberFieldIdealCondition → ∀ G G', JumpLift 1 G G' → CardNumberFieldCondition_10 G → PrimeDenCondition G →
   CardNumberFieldCondition_4 G → MvPolynomialBoundedDegreeCondition_2 G → DenMvPolynomialCondition_5 G'
 def LiftCondition_84 : Prop := BallEtaleSizedIteratesData → ∀ G G', Lift G G' → PrimeCharPCondition_23 G'
 def LiftCondition_15 : Prop := ∀ G G', Lift G G' → PrimeCharPCondition_23 G → MvPolynomialBoundedDegreeCondition_2 G → DenMvPolynomialCondition_5 G →

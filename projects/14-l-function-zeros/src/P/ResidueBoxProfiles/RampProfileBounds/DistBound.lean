@@ -8,7 +8,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.HPosMeasureTheoryTheory
+namespace ArtinLSeries.ProductFamilyEstimates.HPosMeasureTheoryTheory
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction ArtinLSeries.ProjectiveLineCones
 
@@ -16,4 +16,4 @@ theorem distBound_54 {w : ZeroFreeHalfPlane.PairMemDomUpperData} (P : Nat.Primes
     dist (c • x) (c • y) ≤ c * dist x y := by
   exact (ArithmeticProofFramework.RadialMetricAction.distIdentity c x y).le
 
-end ArtinLSeries.CutOutInWeightImpl.HPosMeasureTheoryTheory
+end ArtinLSeries.ProductFamilyEstimates.HPosMeasureTheoryTheory

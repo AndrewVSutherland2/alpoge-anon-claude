@@ -69,11 +69,11 @@ def corollariesInProof_121 (K : ℕ) : ℕ :=
 
 def maxRangeFactorial (K : ℕ) : ℕ := max rangeFactorial_9 (corollariesInProof_121 K)
 
-noncomputable def jumpVojtaConst (K : ℕ) : ℝ := 1 / (maxRangeFactorial K : ℝ)
+noncomputable def canonicalHeightLowerConst (K : ℕ) : ℝ := 1 / (maxRangeFactorial K : ℝ)
 
-noncomputable def corollariesInProof_114 (K : ℕ) : ℝ := jumpVojtaConst K / 6
+noncomputable def corollariesInProof_114 (K : ℕ) : ℝ := canonicalHeightLowerConst K / 6
 
-noncomputable def corollariesInProof_145 (K : ℕ) : ℝ := jumpVojtaConst K / 78
+noncomputable def corollariesInProof_145 (K : ℕ) : ℝ := canonicalHeightLowerConst K / 78
 
 def corollariesInProof_157 : ℕ := 160 * corollariesInProof_57 + 2
 
@@ -90,7 +90,7 @@ def maxMaxFactorial (K c : ℕ) : ℕ :=
   max (4 * (c + corollariesInProof_13) * maxRangeFactorial K + 1) (maxFactorial_2 K ^ 2)
 
 def CorollariesCondition_40 : Prop :=
-  ∀ K : ℕ, PrimeConditionMaxCondition (1 / 50) K → PrimeConditionIsOfFinAddOrder_2 (jumpVojtaConst K)
+  ∀ K : ℕ, PrimeConditionMaxCondition (1 / 50) K → PrimeConditionIsOfFinAddOrder_2 (canonicalHeightLowerConst K)
 
 def CorollariesCondition_197 : Prop :=
   ∀ K : ℕ, PrimeConditionMaxCondition (1 / 50) K → PrimeConditionIsOfFinAddOrder_3 (corollariesInProof_114 K)

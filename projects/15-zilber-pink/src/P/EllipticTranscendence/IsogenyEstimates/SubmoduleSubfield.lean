@@ -218,7 +218,7 @@ theorem valuationIsUnit (hyuImpl : IsogenyEstimates.C.SubmoduleCharZeroCondition
   obtain ⟨P, hPdef⟩ : ∃ P, P = Point.some x1 y1Impl h := ⟨_, rfl⟩
   rw [← hPdef] at hordImpl
   obtain ⟨valuationInProof_104, -, hvl, hAddX⟩ := hU
-  have hAlgebraMapNeZero : analyticAtInProof ≠ 0 := by rintro rfl; simp at hvl
+  have argumentInProof_405 : analyticAtInProof ≠ 0 := by rintro rfl; simp at hvl
   have hl1Impl : analyticAtInProof ≠ 1 := by rintro rfl; simp at hAddX
   have hNpos : 0 < N := by omega
   have wittVector_115 : N • P = 0 := hordImpl ▸ addOrderOf_nsmul_eq_zero _
@@ -241,7 +241,7 @@ theorem valuationIsUnit (hyuImpl : IsogenyEstimates.C.SubmoduleCharZeroCondition
     have hMulEqMulNsmul : (2 * N) • P = 0 := by rw [mul_nsmul', wittVector_115, smul_zero]
     have := hdiff L O analyticAtInProof (2 * N) (by omega) hValuationIdentity_87 hvl hAddX _ _ hMulEqMulNsmul hQ hP0 hAevalGtElim hNeInProof hne'
     rw [hPdef] at this; exact this
-  have hvx : O.valuation x1 = 1 := by simpa using hDifferentiableIdentity 0 (toAffineNonsingular_2 hAlgebraMapNeZero)
+  have hvx : O.valuation x1 = 1 := by simpa using hDifferentiableIdentity 0 (toAffineNonsingular_2 argumentInProof_405)
   have he1 : (weierstrassCurveSubmodule analyticAtInProof).toAffine.Nonsingular 1 0 := by
     rw [nonsingular_iff']
     refine ⟨by rw [equation_iff]; simp only [weierstrassCurveSubmodule, arrIdentity]; ring, Or.inl ?_⟩

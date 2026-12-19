@@ -49,7 +49,7 @@ theorem hEval_3 : CorollariesCondition_141 := by
   have hFinrankIdentity : 0 ≤ ht j := div_nonneg (Height.zero_le_logHeight₁ _) (Nat.cast_nonneg _)
   have hnum := hquotInProof_2 (finrank ℚ L) p T (ht j) (by omega) coefficientNormInProof hT hFinrankIdentity
   have hp1 : (1 : ℝ) ≤ p := by exact_mod_cast (show 1 ≤ p by omega)
-  have hAlgebraMapNeZero : 0 ≤ l := by
+  have argumentInProof_405 : 0 ≤ l := by
     have := Real.log_nonneg hp1
     simp only [hl, evalIff]
     positivity
@@ -58,7 +58,7 @@ theorem hEval_3 : CorollariesCondition_141 := by
     have h1 : (1 : ℝ) ≤ (p : ℝ) ^ 10 := one_le_pow₀ hp1
     have h2 : (1 : ℝ) ≤ (14 * (T : ℝ) ^ 2) ^ T := one_le_pow₀ (by nlinarith)
     nlinarith
-  have differentiableOnEqExp : Real.log (∑ m ∈ (mvPolynomialInProof_204 Q S b a k).support,
+  have argumentInProof_397 : Real.log (∑ m ∈ (mvPolynomialInProof_204 Q S b a k).support,
       |((mvPolynomialInProof_204 Q S b a k).coeff m : ℝ)|) ≤ Real.log (7 * (p : ℝ) ^ 10 * (14 * (T : ℝ) ^ 2) ^ T) := by
     rw [supportEqComputableGt]
     exact logBound_73 hB (by exact_mod_cast hlen)
@@ -66,7 +66,7 @@ theorem hEval_3 : CorollariesCondition_141 := by
   have hsum : (finrank ℚ L : ℝ) * Real.log (∑ m ∈ (mvPolynomialInProof_204 Q S b a k).support,
       |((mvPolynomialInProof_204 Q S b a k).coeff m : ℝ)|) + l / 10 * (mvPolynomialInProof_204 Q S b a k).totalDegree ≤
       l ^ 2 * T / 10 := by
-    have h1 := mul_le_mul_of_nonneg_left differentiableOnEqExp (Nat.cast_nonneg (finrank ℚ L) : (0 : ℝ) ≤ finrank ℚ L)
+    have h1 := mul_le_mul_of_nonneg_left argumentInProof_397 (Nat.cast_nonneg (finrank ℚ L) : (0 : ℝ) ≤ finrank ℚ L)
     have h2 := mul_le_mul_of_nonneg_left coeffInProof_54 (by positivity : (0 : ℝ) ≤ l / 10)
     linarith
   have hpos : 0 < ‖((γ : AlgebraicImpl) : ℂ)‖ := by

@@ -67,14 +67,14 @@ private lemma boundedDegreeMvPolynomial_5 {σ : Type} {g : ℕ} {P : MvPolynomia
           rw [two_mul, pow_add]
           exact Nat.mul_le_mul_right _ Nat.lt_two_pow_self.le
 
-private lemma mulLePow_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b ≤ G b :=
+private lemma mulLePow_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b :=
   ((Nat.le_add_right b 2).trans (Nat.le_self_pow (by omega) _)).trans (hG.2 b)
 
-private lemma powLeSize {G : ℕ → ℕ} (hG : ValuationCondition G) {i j a b : ℕ} (hij : i ≤ j) (hab : a ≤ b) :
+private lemma powLeSize {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j a b : ℕ} (hij : i ≤ j) (hab : a ≤ b) :
     G^[i] a ≤ G^[j] b :=
   (Function.monotone_iterate_of_id_le (mulLePow_3 hG) hij a).trans (hG.1.iterate j hab)
 
-private lemma addLePow_177 {G : ℕ → ℕ} (hG : ValuationCondition G) {i j b x y : ℕ} (hij : i < j)
+private lemma addLePow_177 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j b x y : ℕ} (hij : i < j)
     (hx : x ≤ G^[i] b) (hy : y ≤ G^[i] b) : x + y ≤ G^[j] b ∧ x * y ≤ G^[j] b := by
   suffices h : x + y ≤ G^[i + 1] b ∧ x * y ≤ G^[i + 1] b from
     ⟨h.1.trans (powLeSize hG hij le_rfl), h.2.trans (powLeSize hG hij le_rfl)⟩
@@ -177,7 +177,7 @@ private lemma mvPolynomialIdentity_9 {K ι : Type} [Field K] [CharZero K] [Finty
     rw [map_mul, aeval_X, Derivation.leibniz, smul_eq_mul, smul_eq_mul, hp, hsum]
     ring
 
-private lemma exceptionalLeLogHeight_5 {e : ℕ → ℕ} {coeffEqSupport : ℕ → ℕ → ℕ} (hF : MvPolynomialCardCondition_4 e coeffEqSupport) (P : Pair)
+private lemma exceptionalLeLogHeight_5 {e : ℕ → ℕ} {argumentInProof_455 : ℕ → ℕ → ℕ} (hF : MvPolynomialCardCondition_4 e argumentInProof_455) (P : Pair)
     (T : Fin P.n → Fin (P.M + 1)) (hD : ArithmeticEffectiveFormCondition P T) {B : Type} [Fintype B]
     (u : B → Fin P.n → P.K) (addSubmonoidInProof : B × Fin P.n → MvPolynomial (Option (Fin P.n)) ℤ) (valuationLtIsAlgebraic : ℕ)
     (hcard : P.n + card B * P.n ≤ valuationLtIsAlgebraic) (hb : ∀ p, Bounded valuationLtIsAlgebraic (addSubmonoidInProof p))
@@ -190,7 +190,7 @@ private lemma exceptionalLeLogHeight_5 {e : ℕ → ℕ} {coeffEqSupport : ℕ �
       infinitePlaceMult (fun β ↦ z.val (P.matrixDet (u β))) (fun β i ↦ z.val (u β i)) a b ≤
         (1 / (valuationLtIsAlgebraic + 1) : ℝ) * (∑ t, logHeight₁ (z.val (P.x (T t))) +
           ∑ p : B × Fin P.n, logHeight₁ (z.val (u p.1 p.2))) +
-        coeffEqSupport valuationLtIsAlgebraic (finrank ℚ F) * (1 + Real.log |(discr F : ℝ)|) := by
+        argumentInProof_455 valuationLtIsAlgebraic (finrank ℚ F) * (1 + Real.log |(discr F : ℝ)|) := by
   classical
   have hu0 : ∀ β i, u β i ≠ 0 := fun β i h ↦ hJImpl β (by
     have h' : P.matrixDet (u β) = 0 := Matrix.det_eq_zero_of_row_eq_zero i fun j ↦ by simp [h]

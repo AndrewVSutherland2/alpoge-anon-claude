@@ -110,15 +110,15 @@ theorem qNeVars [DecidableEq ι] (j : ι) (P : MvPolynomial ι ℤ) (hP : P ≠ 
   refine ⟨Q, ?_, ?_, ?_, ?_, ?_⟩
   · obtain ⟨a, ha, haK⟩ := Finset.exists_mem_eq_sup P.support (support_nonempty.2 hP) fun m => m j
     have haj : a j = K := by rw [hK, degreeOf_eq_sup, haK]
-    obtain ⟨m, charZeroSubEqZero⟩ : ∃ m, m + Finsupp.single j K = a :=
+    obtain ⟨m, argumentInProof_395⟩ : ∃ m, m + Finsupp.single j K = a :=
       ⟨a - Finsupp.single j K, tsub_add_cancel_of_le (Finsupp.single_le_iff.2 haj.ge)⟩
     have hMLeD : m ∈ D.support := by
-      rw [mem_support_iff, hD, pderivEqCoeff, charZeroSubEqZero]
+      rw [mem_support_iff, hD, pderivEqCoeff, argumentInProof_395]
       refine mul_ne_zero (mem_support_iff.1 ha) ?_
       exact_mod_cast (Nat.descFactorial_pos.2 (Nat.le_add_left K (m j))).ne'
     intro hQ
     have h := hcoeff m
-    simp only [hMLeD, ↓reduceIte, charZeroSubEqZero, hQ] at h
+    simp only [hMLeD, ↓reduceIte, argumentInProof_395, hQ] at h
     exact mem_support_iff.1 ha (by simpa using h.symm)
   · intro i hi
     obtain ⟨d, hd, hidImpl⟩ := (mem_vars_iff_mem_support i).1 hi

@@ -19,7 +19,7 @@ theorem termIdentity_5 (T : Pt (g + r)) (y : idealMvPowerSeries_2 (g + r) → �
   congr 1
   generalize zeroLocusGt (rankIdentity r n) - _ = w
   simp [dotProduct, sub_eq_add_neg, neg_div]
-theorem summableGtTerm_3 (hT : T ∈ detEqUniv g r) (y : idealMvPowerSeries_2 (g + r) → ℂ) : Summable fun n => ‖ThetaGaloisAction.term T y (rankIdentity r n)‖ := by
+theorem summableGtTerm_3 (hT : T ∈ upperLeftSiegelDomain g r) (y : idealMvPowerSeries_2 (g + r) → ℂ) : Summable fun n => ‖ThetaGaloisAction.term T y (rankIdentity r n)‖ := by
   have : ∀ z n, ThetaGaloisAction.inrIdentityIntermediateField T z (rankIdentity r n) = ThetaGaloisAction.inrIdentityIntermediateField (rankLeMinpoly T) (z ∘ Fin.castAdd r) n := fun z n => by
     simp [ThetaGaloisAction.inrIdentityIntermediateField, dotProduct, mulVec, Fin.sum_univ_add, rankIdentity, rankLeMinpoly, ThetaGaloisAction.matrixMatrixEq]
   simp only [ThetaGaloisAction.inlEqMonomial hT.1, norm_mul, this]; exact (ThetaGaloisAction.summableGtNorm_4 hT.2 _).mul_left _
@@ -33,7 +33,7 @@ theorem inlIdentity_85 (i) : EEImpl g₁ r₁ g r (.inl (.inl i)) = .inl (elimBo
 theorem inlEqInr_9 (i) : EEImpl g₁ r₁ g r (.inl (.inr i)) = .inr (elimBoxEq g₁ r₁ g r (.inl i)) := rfl
 theorem inrEqInl_7 (i) : EEImpl g₁ r₁ g r (.inr (.inl i)) = .inl (elimBoxEq g₁ r₁ g r (.inr i)) := rfl
 theorem inrIdentity_57 (i) : EEImpl g₁ r₁ g r (.inr (.inr i)) = .inr (elimBoxEq g₁ r₁ g r (.inr i)) := rfl
-theorem inlIdentity_71 {s : Pt (g₁ + r₁)} (hs : s ∈ detEqUniv g₁ r₁) (hT : T ∈ detEqUniv g r) (y : idealMvPowerSeries_2 ((g₁ + g) + (r₁ + r)) → ℚ) :
+theorem inlIdentity_71 {s : Pt (g₁ + r₁)} (hs : s ∈ upperLeftSiegelDomain g₁ r₁) (hT : T ∈ upperLeftSiegelDomain g r) (y : idealMvPowerSeries_2 ((g₁ + g) + (r₁ + r)) → ℚ) :
     linearIndependentEqInl (boundedDegreeMembership s T) y = linearIndependentEqInl s (fun i => y (EEImpl g₁ r₁ g r (.inl i))) * linearIndependentEqInl T fun i => y (EEImpl g₁ r₁ g r (.inr i)) := by
   rw [termIdentity_5, termIdentity_5, termIdentity_5, tsum_mul_tsum_of_summable_norm (summableGtTerm_3 hs _) (summableGtTerm_3 hT _),
     ← (Fin.appendEquiv g₁ g).tsum_eq]
@@ -65,7 +65,7 @@ theorem addIdentity_706 (k : ℤ) : k • J (Fin ((g₁ + g) + (r₁ + r))) ℤ 
   rw [fromBlocksIdentity_8]
   rcases p with (p | p) | (p | p) <;> rcases q with (q | q) | (q | q) <;>
     simp [J, inlIdentity_85, inlEqInr_9, inrEqInl_7, inrIdentity_57, one_apply, -zsmul_eq_mul]
-theorem srcTgtGt (l1 : coefficientNormImpl) (hCardBound_3 : LieCondition) (b1Impl : B1Impl) (m : SrcTgtPureClsData σ T T' u) {s s' : Pt (g₁ + r₁)} {u₁ : ℕ → matrixSymplecticGroup (g₁ + r₁) ℤ}
+theorem srcTgtGt (l1 : ComplexStructureFacts) (hCardBound_3 : LieCondition) (b1Impl : B1Impl) (m : SrcTgtPureClsData σ T T' u) {s s' : Pt (g₁ + r₁)} {u₁ : ℕ → matrixSymplecticGroup (g₁ + r₁) ℤ}
     (m₁ : SrcTgtPureClsData σ s s' u₁) : SrcTgtPureClsData σ (boundedDegreeMembership s T) (boundedDegreeMembership s' T') fun N => rootMultiplicityEqD (u₁ N) (u N) := by
   have a := ((hCardBound_3 g₁ r₁ g r).1 s T).1.2 ⟨m₁.src, m.src⟩
   have b := ((hCardBound_3 g₁ r₁ g r).1 s' T').1.2 ⟨m₁.tgt, m.tgt⟩
@@ -94,7 +94,7 @@ theorem srcTgtGt (l1 : coefficientNormImpl) (hCardBound_3 : LieCondition) (b1Imp
       simp only [mulVec, dotProduct, ← (EEImpl g₁ r₁ g r).sum_comp, fromBlocksIdentity_8, Fintype.sum_sum_type (α₁ := idealMvPowerSeries_2 (g₁ + r₁)),
         fromBlocks_apply₁₁, fromBlocks_apply₁₂, fromBlocks_apply₂₁, fromBlocks_apply₂₂, Matrix.zero_apply, zero_mul,
         Finset.sum_const_zero, add_zero, zero_add]
-theorem tSrc (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (hCardBound_3 : LieCondition) (b1Impl : B1Impl) : CoreConditionTCondition := by
+theorem tSrc (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (hCardBound_3 : LieCondition) (b1Impl : B1Impl) : CoreConditionTCondition := by
   refine fun g r => ⟨fun σ T T' u m => ⟨?_, fun σ' T'' u' m' => hTInrIff l1 b1Impl m.src m'.tgt ?_,
     fun _ _ _ _ _ m₁ => srcTgtGt l1 hCardBound_3 b1Impl m m₁, fun _ D => pullEqCoeffMembership l1 maxLeMaxRightMap b1Impl m D⟩,
     fun γ a b _ hT => ringEquivGt_3 l1 l2Impl prodEqMul maxLeMaxRightMap b1Impl γ a b hT⟩

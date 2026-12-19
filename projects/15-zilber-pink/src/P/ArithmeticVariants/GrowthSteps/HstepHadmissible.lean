@@ -1,7 +1,7 @@
 import P.ArithmeticVariants.GrowthSteps.ClsPrimesCondition
 
 noncomputable section
-namespace Arithmetic.Variants.PointsImpl.HeightTransferCondition_4
+namespace Arithmetic.Variants.GrowthSteps.HeightTransferCondition_4
 open MvPolynomial Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.GrowthSteps
 open Fintype (card)
 
@@ -66,4 +66,4 @@ theorem hstepHadmissible_2 : HeightTransferNumberFieldCondition := by
     rw [Function.comp_assoc, Sum.elim_comp_inl] at hY
     exact Or.inr hY
 
-end Arithmetic.Variants.PointsImpl.HeightTransferCondition_4
+end Arithmetic.Variants.GrowthSteps.HeightTransferCondition_4

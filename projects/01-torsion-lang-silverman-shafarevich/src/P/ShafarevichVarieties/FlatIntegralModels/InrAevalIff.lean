@@ -142,7 +142,7 @@ theorem existsMoveVal (hS : SmoothHypersurfaces.MvPolynomialIsHomogeneousConditi
     exact h1
   · intro k _ φ x hx0 hxI
     obtain ⟨hy0, hyI⟩ := ((hM N A I g).2.2.2.2.2.2.1 k φ x).1.mp ⟨hx0, hxI⟩
-    obtain ⟨finsuppStrictBound, c, hli, hspImpl, hc, hvImpl⟩ := hγ.2 k φ _ hy0 hyI
+    obtain ⟨argumentInProof_399, c, hli, hspImpl, hc, hvImpl⟩ := hγ.2 k φ _ hy0 hyI
     have hgh : (g.val.map φ) * ((g⁻¹ : GL (Fin N) A).val.map φ) = 1 := by
       rw [← Matrix.map_mul, Units.mul_inv, Matrix.map_one _ φ.map_zero φ.map_one]
     have hMulEqOne_3 : ((g⁻¹ : GL (Fin N) A).val.map φ) * (g.val.map φ) = 1 := by
@@ -152,14 +152,14 @@ theorem existsMoveVal (hS : SmoothHypersurfaces.MvPolynomialIsHomogeneousConditi
     have hMatrixIdentity_104 : ∀ u, ((g⁻¹ : GL (Fin N) A).val.map φ).mulVec ((g.val.map φ).mulVec u) = u := fun u => by
       rw [Matrix.mulVec_mulVec, hMulEqOne_3, Matrix.one_mulVec]
     have htan := ((hM N A I g).2.2.2.2.2.2.1 k φ x).2
-    refine ⟨fun i => ((g⁻¹ : GL (Fin N) A).val.map φ).mulVec (finsuppStrictBound i), c, ?_, ?_, hc, ?_⟩
+    refine ⟨fun i => ((g⁻¹ : GL (Fin N) A).val.map φ).mulVec (argumentInProof_399 i), c, ?_, ?_, hc, ?_⟩
     · have hinj : Function.Injective ((g⁻¹ : GL (Fin N) A).val.map φ).mulVec := fun u u' hIdealGtElim => by
         calc u = (g.val.map φ).mulVec (((g⁻¹ : GL (Fin N) A).val.map φ).mulVec u) := (hback u).symm
           _ = (g.val.map φ).mulVec (((g⁻¹ : GL (Fin N) A).val.map φ).mulVec u') := by rw [hIdealGtElim]
           _ = u' := hback u'
       exact hli.map' (Matrix.mulVecLin _) (LinearMap.ker_eq_bot.mpr hinj)
-    · have hr : Set.range (fun i => ((g⁻¹ : GL (Fin N) A).val.map φ).mulVec (finsuppStrictBound i)) =
-          Matrix.mulVecLin ((g⁻¹ : GL (Fin N) A).val.map φ) '' Set.range finsuppStrictBound := by
+    · have hr : Set.range (fun i => ((g⁻¹ : GL (Fin N) A).val.map φ).mulVec (argumentInProof_399 i)) =
+          Matrix.mulVecLin ((g⁻¹ : GL (Fin N) A).val.map φ) '' Set.range argumentInProof_399 := by
         rw [← Set.range_comp]; rfl
       ext v
       rw [SetLike.mem_coe, hr, Submodule.span_image, Submodule.mem_map, htan]

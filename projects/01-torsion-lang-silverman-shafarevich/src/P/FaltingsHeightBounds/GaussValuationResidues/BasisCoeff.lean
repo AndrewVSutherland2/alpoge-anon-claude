@@ -30,16 +30,16 @@ public theorem basisCoeffInProof : ValuationDerivationCondition_2 := by
     exact ha j
   refine ⟨D, fun i j =>
     coeff (T i) (fun j => if i = j then 1 else 0) (by simp [ite_smul, Finset.sum_ite_eq]) j, hint, fun j f hf => ?_⟩
-  by_cases rEqZero : f = 0
-  · simp [rEqZero]
-  obtain ⟨K, π, hSK, -, hValueNeZero, primrecSuccPolynomial, hvalImpl⟩ := hvImpl.level {f}
-  obtain ⟨n, hn⟩ := hvalImpl f (hSK (by simp)) rEqZero
-  have hq0Impl : 0 < s.v π := pos_iff_ne_zero.2 ((Valuation.ne_zero_iff _).2 hValueNeZero)
+  by_cases argumentInProof_438 : f = 0
+  · simp [argumentInProof_438]
+  obtain ⟨K, π, hSK, -, argumentInProof_428, primrecSuccPolynomial, hvalImpl⟩ := hvImpl.level {f}
+  obtain ⟨n, hn⟩ := hvalImpl f (hSK (by simp)) argumentInProof_438
+  have hq0Impl : 0 < s.v π := pos_iff_ne_zero.2 ((Valuation.ne_zero_iff _).2 argumentInProof_428)
   have hn1 : 0 < n := (zpow_lt_one_iff_right_of_lt_one₀ hq0Impl primrecSuccPolynomial).1 (hn ▸ hf)
   obtain ⟨m, rfl⟩ := Int.eq_ofNat_of_zero_le hn1.le
   rw [zpow_natCast] at hn
   have hm : m ≠ 0 := by omega
-  have hc : π ^ m ≠ 0 := pow_ne_zero _ hValueNeZero
+  have hc : π ^ m ≠ 0 := pow_ne_zero _ argumentInProof_428
   have hvc : v (algebraMap AlgebraicClosureCarrier F (π ^ m)) = s.v π ^ m := by rw [hvImpl.const, map_pow]
   obtain ⟨u, hu⟩ : ∃ u, u = (algebraMap AlgebraicClosureCarrier F (π ^ m))⁻¹ * f := ⟨_, rfl⟩
   have hfu : f = π ^ m • u := by

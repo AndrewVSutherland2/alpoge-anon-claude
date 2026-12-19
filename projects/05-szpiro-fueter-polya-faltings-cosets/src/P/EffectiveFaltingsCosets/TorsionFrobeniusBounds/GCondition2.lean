@@ -115,30 +115,30 @@ def CharZeroIsAlgClosedCondition_90 : Prop :=
         (∀ τ ∈ F.fixingSubgroup, S.arithmeticActionImpl τ (n • x) = n • x) → ∀ τ ∈ F.fixingSubgroup, (∀ t ∈ V, τ t = t) →
           R • (S.arithmeticActionImpl τ x - x) ∈ Ψ.H
 
-def GPointConditionCondition_4 : Prop := IntermediateFieldAdjoinCondition_9 → ∀ G G', ClosedConditionDimCondition 1 G G' → IsAlgClosedLawCondition G'
+def GPointConditionCondition_4 : Prop := IntermediateFieldAdjoinCondition_9 → ∀ G G', JumpLift 1 G G' → IsAlgClosedLawCondition G'
 def GPointConditionCondition_5 : Prop := IntermediateFieldAdjoinCondition_9 → PointCondition → AddSubgroupPointCondition → ValuationSubringAddSubgroupCondition →
-  ∀ G G', ClosedConditionDimCondition 1 G G' → IsAlgClosedLawCondition G → ValuationSubringPolynomialCondition_5 G'
-def GPointConditionCondition_6 : Prop := ∀ G G' G'', ClosedConditionDimCondition 1 G G' → ClosedConditionDimCondition 1 G' G'' → BallEtaleSizedIteratesData G → CharZeroCardCondition_2 G G' → PointCardCondition G →
+  ∀ G G', JumpLift 1 G G' → IsAlgClosedLawCondition G → ValuationSubringPolynomialCondition_5 G'
+def GPointConditionCondition_6 : Prop := ∀ G G' G'', JumpLift 1 G G' → JumpLift 1 G' G'' → BallEtaleSizedIteratesData G → CharZeroCardCondition_2 G G' → PointCardCondition G →
   PointCondition_3 G → PointCondition_6 G''
-def PointConditionCondition_4 : Prop := ∀ G G', ClosedConditionDimCondition 1 G G' → BallEtaleSizedIteratesData G → ValuationSubringCondition_20 G'
-def PointConditionCondition_6 : Prop := ∀ G G', ClosedConditionDimCondition 1 G G' → NumberFieldIsAlgClosureCondition_6 G'
-def PointConditionCondition_2 : Prop := ∀ G G', ClosedConditionDimCondition 1 G G' → BallEtaleSizedIteratesData G → SizeCalculus.FamAlgebraicIndependentCondition G → MvPolynomialTotalDegreeCondition_14 G → CharZeroIsAlgClosedCondition_39 G'
-def PointConditionCondition_12 : Prop := ∀ G G', ClosedConditionDimCondition 1 G G' → BallEtaleSizedIteratesData G → CharZeroIsAlgClosedCondition_39 G → PointCondition_3 G'
-def PointConditionCondition_3 : Prop := AddSubgroupPointCondition → ∀ G G', ClosedConditionDimCondition 1 G G' → BallEtaleSizedIteratesData G → CharZeroIsAlgClosedCondition_31 G → CharZeroIsAlgClosedCondition_30 G →
+def PointConditionCondition_4 : Prop := ∀ G G', JumpLift 1 G G' → BallEtaleSizedIteratesData G → ValuationSubringCondition_20 G'
+def PointConditionCondition_6 : Prop := ∀ G G', JumpLift 1 G G' → NumberFieldIsAlgClosureCondition_6 G'
+def PointConditionCondition_2 : Prop := ∀ G G', JumpLift 1 G G' → BallEtaleSizedIteratesData G → SizeCalculus.FamAlgebraicIndependentCondition G → MvPolynomialTotalDegreeCondition_14 G → CharZeroIsAlgClosedCondition_39 G'
+def PointConditionCondition_12 : Prop := ∀ G G', JumpLift 1 G G' → BallEtaleSizedIteratesData G → CharZeroIsAlgClosedCondition_39 G → PointCondition_3 G'
+def PointConditionCondition_3 : Prop := AddSubgroupPointCondition → ∀ G G', JumpLift 1 G G' → BallEtaleSizedIteratesData G → CharZeroIsAlgClosedCondition_31 G → CharZeroIsAlgClosedCondition_30 G →
   CharZeroIsAlgClosedCondition_39 G → CharZeroIsAlgClosedCondition_62 G'
 def PointConditionCondition : Prop :=
-  ∀ G G', ClosedConditionDimCondition 1 G G' → BallEtaleSizedIteratesData G → MvPolynomialTotalDegreeCondition_14 G → PointSupportMatrixCondition_3 G → CharZeroIsAlgClosedCondition_39 G → PointAddSubgroupCondition_2 G'
-def PointConditionGCondition : Prop := ValuationSubringAddSubgroupCondition → SubringGeneratesReducedActionData → EndPrimeCondition → ∀ G G', ClosedConditionDimCondition 1 G G' → BallEtaleSizedIteratesData G →
+  ∀ G G', JumpLift 1 G G' → BallEtaleSizedIteratesData G → MvPolynomialTotalDegreeCondition_14 G → PointSupportMatrixCondition_3 G → CharZeroIsAlgClosedCondition_39 G → PointAddSubgroupCondition_2 G'
+def PointConditionGCondition : Prop := ValuationSubringAddSubgroupCondition → SubringGeneratesReducedActionData → EndPrimeCondition → ∀ G G', JumpLift 1 G G' → BallEtaleSizedIteratesData G →
   ValuationSubringPolynomialCondition_5 G → PointCondition_6 G → ValuationSubringCondition_20 G → NumberFieldIsAlgClosureCondition_6 G → PointCondition_3 G → PointAddSubgroupCondition_2 G →
   CharZeroIsAlgClosedCondition_77 G'
-def GPointConditionCondition_9 : Prop := ∀ G G', ClosedConditionDimCondition 1 G G' → CharZeroIsAlgClosedCondition_51 G'
-def GPointConditionCondition_3 : Prop := PointGeneratesCondition → PointLamCondition → ∀ G G' G'', ClosedConditionDimCondition 1 G G' → ClosedConditionDimCondition 1 G' G'' → BallEtaleSizedIteratesData G →
+def GPointConditionCondition_9 : Prop := ∀ G G', JumpLift 1 G G' → CharZeroIsAlgClosedCondition_51 G'
+def GPointConditionCondition_3 : Prop := PointGeneratesCondition → PointLamCondition → ∀ G G' G'', JumpLift 1 G G' → JumpLift 1 G' G'' → BallEtaleSizedIteratesData G →
   CharZeroCardCondition_2 G G' → MvPolynomialCardCondition_14 G → PointCondition_3 G → PointCardCondition G → CharZeroIsAlgClosedCondition_51 G → CharZeroIsAlgClosedCondition_56 G''
-def GCondition_11 : Prop := ∀ G G', ClosedConditionDimCondition 1 G G' → BallEtaleSizedIteratesData G → PointCardCondition G'
-def GCondition_7 : Prop := ∀ G G', ClosedConditionDimCondition 1 G G' → NumberFieldIntermediateField_6 G'
+def GCondition_11 : Prop := ∀ G G', JumpLift 1 G G' → BallEtaleSizedIteratesData G → PointCardCondition G'
+def GCondition_7 : Prop := ∀ G G', JumpLift 1 G G' → NumberFieldIntermediateField_6 G'
 def GCondition_12 : Prop :=
-  ∀ G G', ClosedConditionDimCondition 1 G G' → CharZeroIsAlgClosedCondition_77 G → CharZeroIsAlgClosedCondition_56 G → CharZeroIsAlgClosedCondition_90 G'
-def GCondition_2 : Prop := ∀ G G' G'', ClosedConditionDimCondition 1 G G' → ClosedConditionDimCondition 1 G' G'' → BallEtaleSizedIteratesData G → CharZeroCardCondition_2 G G' →
+  ∀ G G', JumpLift 1 G G' → CharZeroIsAlgClosedCondition_77 G → CharZeroIsAlgClosedCondition_56 G → CharZeroIsAlgClosedCondition_90 G'
+def GCondition_2 : Prop := ∀ G G' G'', JumpLift 1 G G' → JumpLift 1 G' G'' → BallEtaleSizedIteratesData G → CharZeroCardCondition_2 G G' →
   PointCondition_2 G → PointCardCondition G → CharZeroIsAlgClosedCondition_62 G → CharZeroIsAlgClosedCondition_90 G → CharZeroIsAlgClosedCondition_31 G → PointSupportMatrixCondition G →
   CharZeroLamCondition G → NumberFieldIntermediateField_6 G → NumberFieldMvPolynomialCondition_45 G''
 

@@ -240,12 +240,12 @@ public theorem hTypePowLePowRight : CorollariesCondition_374 := by
   have hbig : 2 ^ 2 ^ 20 ≤ p := powLeP_3 hp
   have h5 : (2 : ℕ) ^ 5 ≤ 2 ^ 2 ^ 20 :=
     Nat.pow_le_pow_right (by norm_num) (by norm_num)
-  have memComplSingletonIff : 20 ≤ p := ((by norm_num : (20 : ℕ) ≤ 2 ^ 5).trans h5).trans hbig
+  have argumentInProof_436 : 20 ≤ p := ((by norm_num : (20 : ℕ) ≤ 2 ^ 5).trans h5).trans hbig
   refine or_iff_not_imp_right.mpr fun hz => ?_
   push Not at hz
   obtain ⟨ι, τ, μ, hmodImpl, hNeInProof⟩ := hz
   obtain ⟨e, f, ζ, he, hf, hζ, hσ, infinitePlaceInProof_41⟩ :=
-    hTypeInProof_17 F W p n s k κ ρ ι τ μ hΔ memComplSingletonIff hType signThresholdEffective_3 finrankInProof_25 hmodImpl
+    hTypeInProof_17 F W p n s k κ ρ ι τ μ hΔ argumentInProof_436 hType signThresholdEffective_3 finrankInProof_25 hmodImpl
   obtain ⟨a, b, ha, hb, ha0, hb0Impl, hd⟩ := existsIsUnitEval he hT
   have hsum : zMod_28 ρ (matrixMvPolynomial_12 a b) (expInProof_4 κ τ) ≠ 0 := by
     refine hNeInProof (matrixMvPolynomial_12 a b) a b 1 one_ne_zero ha0 hb0Impl ?_ ?_ ?_ ?_

@@ -1,6 +1,6 @@
 import Mathlib
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms.MetricBallTheory.CharZeroValuationSubringCondition_2.ExistsEqPowRootMultiplicityMulAndTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.MetricBallTheory.CharZeroValuationSubringCondition_2.ExistsEqPowRootMultiplicityMulAndTheory
 
 open MvPolynomial
 
@@ -120,4 +120,4 @@ theorem rangeAeval_2 [IsDomain A] (y z : A) (hy : ∀ t : L, y ≠ algebraMap L 
     rw [pow_two]
     exact Ideal.mul_mem_mul hmem hx
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms.MetricBallTheory.CharZeroValuationSubringCondition_2.ExistsEqPowRootMultiplicityMulAndTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.MetricBallTheory.CharZeroValuationSubringCondition_2.ExistsEqPowRootMultiplicityMulAndTheory

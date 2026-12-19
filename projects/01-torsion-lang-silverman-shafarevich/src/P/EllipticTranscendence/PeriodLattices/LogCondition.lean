@@ -11,7 +11,7 @@ noncomputable section
 
 def IntermediateFieldFiniteDimensional_18 : Prop :=
   ∀ F : IntermediateField ℚ ℂ, FiniteDimensional ℚ F → ∀ x : F,
-    Real.log ‖(x : ℂ)‖ ≤ (Module.finrank ℚ F : ℝ) * IsogenyEstimates.affineHeightImpl x
+    Real.log ‖(x : ℂ)‖ ≤ (Module.finrank ℚ F : ℝ) * IsogenyEstimates.absoluteLogHeight x
 
 def IntermediateFieldFiniteDimensional_14 : Prop :=
   ∀ F : IntermediateField ℚ ℂ, FiniteDimensional ℚ F → ∀ r : ℂ, r ^ 2 ∈ F →

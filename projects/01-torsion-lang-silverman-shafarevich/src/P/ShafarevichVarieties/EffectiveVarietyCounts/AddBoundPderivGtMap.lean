@@ -24,7 +24,7 @@ theorem addBoundPderivGtMap : ConductorGenConditionEffectiveData → CharZeroAlg
   swap
   · exact ⟨0, fun _ p q _ _ r t => (h3 ⟨p, q, r, t⟩).elim⟩
   obtain ⟨⟨a0, hN⟩, hG, gt, rc⟩ := h3
-  have smImpl := (o.shafarevichVarietiesIffRoot N d ℂ _ G hG _).2 h1
+  have smImpl := (o.local_jacobian_gen_iff_truncated N d ℂ _ G hG _).2 h1
   have pr := (ii N d ℂ _ G hG _ smImpl).2 h2
   have fa : IsHomogeneousGenCondition n d 0 0 G := ⟨hG, smImpl, 0, (o.genCondition N d ℂ _ G hG n 0 0 0 hN smImpl).1 ⟨fun _ _ => 1,
     fun _ _ => by simpa using isHomogeneous_one (Fin N) ℂ, fun x _ => ⟨⟨⟨n, hN⟩, Fin.elim0, by simp⟩,

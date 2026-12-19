@@ -156,7 +156,7 @@ theorem hasDerivAtGtAeval : submoduleMatrix_10 := fun D C s K T o m ε W ψ _ _ 
     exact ⟨by rwa [t.is.2.2, ← w], b⟩
   · obtain ⟨g, rfl⟩ := matIdentity_7 o h
     obtain ⟨g', rfl⟩ := matIdentity_7 o h'
-    refine ⟨fun i l => inj ψ ?_, fun γ k => funext fun l => inj ψ (mul_right_cancel₀ (valueNeZero_63 T.hNeInProof_2.1) ?_)⟩
+    refine ⟨fun i l => inj ψ ?_, fun γ k => funext fun l => inj ψ (mul_right_cancel₀ (valueNeZero_63 T.nu_ne_zero_and_weight_one.1) ?_)⟩
     · rw [← map_mul, zzImpl t, t.pi, z1Impl t, map_div₀, isFractionRingRingEquivOfRingEquivEq, isFractionRingRingEquivOfRingEquivEq, mul_inv_rev, mulIdentity_26]; rfl
     · obtain ⟨c, u, w⟩ := maxIdentitySubgroup t.is.1.subMembership k
       rw [← w, ← map_mul, t.subringInProof_18, t.subringInProof_18, mul_inv_rev, mulIdentity_26, m.fMembership_2 _ _ (inv_mem u)]

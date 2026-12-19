@@ -1,6 +1,6 @@
 import P.SiegelModularVarieties.AnalyticDiscs.ContainsSpecialLinearLieCondition
 import P.SiegelModularVarieties.AnalyticDiscs.PolynomialCondition
-import P.SiegelModularVarieties.AnalyticDiscs.SubmoduleSystem
+import P.SiegelModularVarieties.AnalyticDiscs.FixesLowWithBlock
 import P.SiegelModularVarieties.ProductLieSubalgebras.GLin
 set_option autoImplicit false
 noncomputable section
@@ -36,16 +36,16 @@ theorem onePosFactorialBound (j2Impl : SequenceOfBlowupsCondition.NumberFieldIsC
       | with_reducible apply SiegelOptimalBounds.Le.add
       | with_reducible apply SiegelOptimalBounds.Le.mul
       | with_reducible apply SiegelOptimalBounds.Le.pow
-      | with_reducible apply SiegelOptimalBounds.Le.primrecGtFactorial
+      | with_reducible apply SiegelOptimalBounds.Le.factorial
       | with_reducible apply SiegelOptimalBounds.Le.max
-      | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.primeLogbPrime
+      | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.natCeil
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.ofRealIdentity_3
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.add
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mul
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.pow
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.max
-      | (apply SiegelOptimalBounds.Le.mvPolynomialOfNat; decide)
-      | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mvPolynomialOfNat; norm_num; done)), ?_⟩
+      | (apply SiegelOptimalBounds.Le.of_le_65536'; decide)
+      | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.of_abs_le_65536'; norm_num; done)), ?_⟩
   clear k₁ k₂ k₃ k₄ hCBound_3 hF₀
   intro Γ _ ρ π 𝒯 A B ε N 𝔥 𝔮 T₀ F hA hB hN hS hspImpl hq h0 hm hb hact valuationBound_4 hε hsmImpl
   have inlEqMvPolynomial : ∀ τ, SiegelModularVarieties.IntegralIdentityLogCondition 𝔥 τ → SiegelModularVarieties.SubSubmoduleCondition 𝔥 τ := fun τ h => ((dimInProof_5 g τ).2.1 𝔥 h).1
@@ -66,7 +66,7 @@ theorem onePosFactorialBound (j2Impl : SequenceOfBlowupsCondition.NumberFieldIsC
   generalize B ^ (e + 1) = X at x1 b3Impl hsmImpl
   have hX : 2 ≤ X := hB.trans x1
   obtain ⟨Φ, hΦ, castAddCard_2⟩ := hF (GaloisOrbitLemmas.spanInsert v)
-  have hw : ∀ T ∈ detEqUniv g r, SequenceOfBlowupsCondition.isTranscendenceBasisEqTrdeg (rankLeMinpoly T) ∈ submoduleInProof_11 g ∧ castAddNatAdd (SequenceOfBlowupsCondition.isTranscendenceBasisEqTrdeg (rankLeMinpoly T)) = ofRealIdentity (rankLeMinpoly T) := fun T hT => by
+  have hw : ∀ T ∈ upperLeftSiegelDomain g r, SequenceOfBlowupsCondition.isTranscendenceBasisEqTrdeg (rankLeMinpoly T) ∈ submoduleInProof_11 g ∧ castAddNatAdd (SequenceOfBlowupsCondition.isTranscendenceBasisEqTrdeg (rankLeMinpoly T)) = ofRealIdentity (rankLeMinpoly T) := fun T hT => by
     have e1 := (j2Impl g).1 (rankLeMinpoly T) hT.2
     exact ⟨by change sym _ ∈ pNeEval g; rw [e1]; exact hT.2, congrArg ofRealIdentity e1⟩
   have key := h₂ Γ (fun _ => π) 𝒯 A X (X ^ cF * (X ^ cF * X * ε)) v F hA hX
@@ -95,7 +95,7 @@ open SiegelModularVarieties.GaloisOrbitLemmas (Bd AnalyticOnNhdBallMapsToKroneck
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g r : ℕ}
 open SiegelModularVarieties.GaloisOrbitLemmas.G
-theorem factorialBoundCardSum (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (adm : SubringSubalgebraCondition_7) (logLeFinrank : BinaryPolynomialTopCondition_2) (singleSubmoduleIdentity : SubringLieCondition_4) : ContainsSpecialLinearSubmodule_4 := by
+theorem factorialBoundCardSum (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (adm : SubringSubalgebraCondition_7) (logLeFinrank : BinaryPolynomialTopCondition_2) (singleSubmoduleIdentity : SubringLieCondition_4) : ContainsSpecialLinearSubmodule_4 := by
   intro g r R₀ hF₀
   obtain ⟨e₁, k₁, h₁⟩ := singleSubmoduleIdentity g r R₀ hF₀
   obtain ⟨e₂, k₂, h₂⟩ := logLeFinrank (idealMvPowerSeries_2 g) (Fin r) R₀ hF₀.factorialBound (by
@@ -120,16 +120,16 @@ theorem factorialBoundCardSum (l1 : coefficientNormImpl) (l2Impl : TendstoFilter
       | with_reducible apply SiegelOptimalBounds.Le.add
       | with_reducible apply SiegelOptimalBounds.Le.mul
       | with_reducible apply SiegelOptimalBounds.Le.pow
-      | with_reducible apply SiegelOptimalBounds.Le.primrecGtFactorial
+      | with_reducible apply SiegelOptimalBounds.Le.factorial
       | with_reducible apply SiegelOptimalBounds.Le.max
-      | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.primeLogbPrime
+      | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.natCeil
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.ofRealIdentity_3
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.add
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mul
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.pow
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.max
-      | (apply SiegelOptimalBounds.Le.mvPolynomialOfNat; decide)
-      | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mvPolynomialOfNat; norm_num; done)), ?_⟩
+      | (apply SiegelOptimalBounds.Le.of_le_65536'; decide)
+      | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.of_abs_le_65536'; norm_num; done)), ?_⟩
   clear k₁ k₂ k₃ k₄ hF₀
   rintro B ε N q v₀ s₀ 𝔥 U L 𝔮 T₀ γ hB hN ⟨hq, hNatDegreeBound, hs₀, hvImpl, hs, ht, hj, -, sU, linearMapFstAdd⟩ h0 hγ ⟨⟨hT₁, -, rangeInProof_5, -⟩, valuationBound_4⟩ hA hcomm hε hsmImpl
   obtain ⟨P, p1, p2, p3Impl⟩ := h₁ 𝔥 U _ B hB hA rangeInProof_5 ht.2.2.1
@@ -169,7 +169,7 @@ theorem factorialBoundCardSum (l1 : coefficientNormImpl) (l2Impl : TendstoFilter
     exact subalgebraInProof.map v₀
   generalize algebraMapIdentity_5 q v₀ = b₀ at ad hfb hem hI
   generalize algebraMapIdentity_5 q s₀ = c₀ at ad hfb hem
-  have ge := fun T (hT : T ∈ detEqUniv g r) (h : SiegelModularVarieties.IntegralIdentityLogCondition 𝔥 (rankLeMinpoly T)) =>
+  have ge := fun T (hT : T ∈ upperLeftSiegelDomain g r) (h : SiegelModularVarieties.IntegralIdentityLogCondition 𝔥 (rankLeMinpoly T)) =>
     aMemIntermediateField l1 maxLeMaxRightMap hT P (fun j k => mulIdentity_32 (p3Impl j k).2 h.2.2) (idealEqFinrank b₀) (idealEqFinrank c₀)
   have aMembership : ∀ x, subringInProof_161 (fun j k => idealEqFinrank (P j k)) (idealEqFinrank x) = idealEqFinrank (matrixInProof_44 P x) := fun x => (matrixIdentity_157 (Rat.castHom ℂ) P x).symm
   have fix : ∀ y ∈ submoduleMatrix_6 ℂ U, subringInProof_161 (fun j k => idealEqFinrank (P j k)) y = y := fun y hy => sub_eq_zero.1
@@ -294,7 +294,7 @@ open SiegelModularVarieties.GaloisOrbitLemmas (Bd AnalyticOnNhdBallMapsToKroneck
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g r : ℕ}
 open SiegelModularVarieties.GaloisOrbitLemmas.G
-theorem logPos_47 (c₀ p R₀ : ℕ) (hR₀ : SiegelOptimalBounds.ContainsSpecialLinearImpl R₀) (k₁ : c₀ ≤ R₀) (k₂ : p ≤ R₀) : ∃ m c : ℕ, m ≤ SiegelOptimalBounds.E 1 R₀ ∧ c ≤ SiegelOptimalBounds.E 1 R₀ ∧
+theorem logPos_47 (c₀ p R₀ : ℕ) (hR₀ : SiegelOptimalBounds.IsLarge R₀) (k₁ : c₀ ≤ R₀) (k₂ : p ≤ R₀) : ∃ m c : ℕ, m ≤ SiegelOptimalBounds.E 1 R₀ ∧ c ≤ SiegelOptimalBounds.E 1 R₀ ∧
     ∀ Y Z R : ℝ, 2 ≤ Y → Y ≤ Z → Real.exp (-Y) ≤ R → ∃ Q J : ℕ, 0 < Q ∧ J ≤ Q ∧
     (∀ j < J, (j : ℝ) / Q ≤ R / 18) ∧ (Y + Real.log Q) ^ c₀ ≤ Z ^ c ∧ (Y + Real.log Q) ^ c₀ ≤ Real.exp Z ^ (m + 1) ∧
     (Real.exp Z ^ (m + 1)) ^ p * Real.exp Z ≤ J := by
@@ -315,16 +315,16 @@ theorem logPos_47 (c₀ p R₀ : ℕ) (hR₀ : SiegelOptimalBounds.ContainsSpeci
       | with_reducible apply SiegelOptimalBounds.Le.add
       | with_reducible apply SiegelOptimalBounds.Le.mul
       | with_reducible apply SiegelOptimalBounds.Le.pow
-      | with_reducible apply SiegelOptimalBounds.Le.primrecGtFactorial
+      | with_reducible apply SiegelOptimalBounds.Le.factorial
       | with_reducible apply SiegelOptimalBounds.Le.max
-      | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.primeLogbPrime
+      | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.natCeil
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.ofRealIdentity_3
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.add
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mul
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.pow
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.max
-      | (apply SiegelOptimalBounds.Le.mvPolynomialOfNat; decide)
-      | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mvPolynomialOfNat; norm_num; done)), (by
+      | (apply SiegelOptimalBounds.Le.of_le_65536'; decide)
+      | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.of_abs_le_65536'; norm_num; done)), (by
     have b0Impl := fun j => SiegelOptimalBounds.Le.subInProof_2 (j := j) (SiegelOptimalBounds.cardLeMinpoly 0 k₁)
     have b1Impl := fun j => SiegelOptimalBounds.Le.subInProof_2 (j := j) (SiegelOptimalBounds.cardLeMinpoly 0 k₂)
     refine SiegelOptimalBounds.up (SiegelOptimalBounds.polynomialIdentity_2 (k := 0) hR₀ ?_)
@@ -335,16 +335,16 @@ theorem logPos_47 (c₀ p R₀ : ℕ) (hR₀ : SiegelOptimalBounds.ContainsSpeci
       | with_reducible apply SiegelOptimalBounds.Le.add
       | with_reducible apply SiegelOptimalBounds.Le.mul
       | with_reducible apply SiegelOptimalBounds.Le.pow
-      | with_reducible apply SiegelOptimalBounds.Le.primrecGtFactorial
+      | with_reducible apply SiegelOptimalBounds.Le.factorial
       | with_reducible apply SiegelOptimalBounds.Le.max
-      | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.primeLogbPrime
+      | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.natCeil
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.ofRealIdentity_3
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.add
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mul
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.pow
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.max
-      | (apply SiegelOptimalBounds.Le.mvPolynomialOfNat; decide)
-      | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mvPolynomialOfNat; norm_num; done)), fun Y Z R hY algebraMapInProof_154 b3Impl => ?_⟩
+      | (apply SiegelOptimalBounds.Le.of_le_65536'; decide)
+      | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.of_abs_le_65536'; norm_num; done)), fun Y Z R hY algebraMapInProof_154 b3Impl => ?_⟩
   clear k₁ k₂ k₃ k₄ hR₀
   have hR : 0 < R := (Real.exp_pos _).trans_le b3Impl
   set E := Real.exp Z with hEImpl
@@ -436,16 +436,16 @@ theorem redFactorialBound (red : ContainsSpecialLinearArithmetic) (j2Impl : Sequ
       | with_reducible apply SiegelOptimalBounds.Le.add
       | with_reducible apply SiegelOptimalBounds.Le.mul
       | with_reducible apply SiegelOptimalBounds.Le.pow
-      | with_reducible apply SiegelOptimalBounds.Le.primrecGtFactorial
+      | with_reducible apply SiegelOptimalBounds.Le.factorial
       | with_reducible apply SiegelOptimalBounds.Le.max
-      | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.primeLogbPrime
+      | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.natCeil
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.ofRealIdentity_3
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.add
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mul
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.pow
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.max
-      | (apply SiegelOptimalBounds.Le.mvPolynomialOfNat; decide)
-      | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mvPolynomialOfNat; norm_num; done))
+      | (apply SiegelOptimalBounds.Le.of_le_65536'; decide)
+      | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.of_abs_le_65536'; norm_num; done))
   obtain ⟨m, c1, hDerivative_5, hLogPosFactorialBound, hp⟩ := logPos_47 c₀ ((a3 + 2) * eCImpl) (SiegelOptimalBounds.E 27 R₀) (hF₀.factorialBound.E 27) (SiegelOptimalBounds.cardLeMinpoly 27 k₀) (by
     have b0Impl := fun j => SiegelOptimalBounds.Le.subInProof_2 (j := j) (SiegelOptimalBounds.up (k := 26) k₂)
     have b1Impl := fun j => SiegelOptimalBounds.Le.subInProof_2 (j := j) (SiegelOptimalBounds.up (k := 26) (EEImpl k₃))
@@ -463,16 +463,16 @@ theorem redFactorialBound (red : ContainsSpecialLinearArithmetic) (j2Impl : Sequ
       | with_reducible apply SiegelOptimalBounds.Le.add
       | with_reducible apply SiegelOptimalBounds.Le.mul
       | with_reducible apply SiegelOptimalBounds.Le.pow
-      | with_reducible apply SiegelOptimalBounds.Le.primrecGtFactorial
+      | with_reducible apply SiegelOptimalBounds.Le.factorial
       | with_reducible apply SiegelOptimalBounds.Le.max
-      | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.primeLogbPrime
+      | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.natCeil
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.ofRealIdentity_3
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.add
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mul
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.pow
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.max
-      | (apply SiegelOptimalBounds.Le.mvPolynomialOfNat; decide)
-      | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mvPolynomialOfNat; norm_num; done))
+      | (apply SiegelOptimalBounds.Le.of_le_65536'; decide)
+      | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.of_abs_le_65536'; norm_num; done))
   obtain ⟨c2, k', h2⟩ := SiegelOptimalBounds.powBoundInProof_26 (((m + 1) * a3 : ℕ) : ℝ) 1
   refine ⟨c1 + c2, (by
     have b0Impl := fun j => SiegelOptimalBounds.Le.subInProof_2 (j := j) (SiegelOptimalBounds.up (k := 28) hJumpEqJumpLift_3)
@@ -487,16 +487,16 @@ theorem redFactorialBound (red : ContainsSpecialLinearArithmetic) (j2Impl : Sequ
       | with_reducible apply SiegelOptimalBounds.Le.add
       | with_reducible apply SiegelOptimalBounds.Le.mul
       | with_reducible apply SiegelOptimalBounds.Le.pow
-      | with_reducible apply SiegelOptimalBounds.Le.primrecGtFactorial
+      | with_reducible apply SiegelOptimalBounds.Le.factorial
       | with_reducible apply SiegelOptimalBounds.Le.max
-      | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.primeLogbPrime
+      | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.natCeil
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.ofRealIdentity_3
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.add
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mul
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.pow
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.max
-      | (apply SiegelOptimalBounds.Le.mvPolynomialOfNat; decide)
-      | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mvPolynomialOfNat; norm_num; done)), fun Γ _ ρ π 𝒯 A a lam Y Z δ D hδ hb algebraMapInProof_154 => ?_⟩
+      | (apply SiegelOptimalBounds.Le.of_le_65536'; decide)
+      | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.of_abs_le_65536'; norm_num; done)), fun Γ _ ρ π 𝒯 A a lam Y Z δ D hδ hb algebraMapInProof_154 => ?_⟩
   clear k₀ k₁ k₂ k₃ k₄ hCBound_3 hJumpEqJumpLift hJumpEqJumpLift_3 hDerivative_5 hLogPosFactorialBound k' hF₀
   obtain ⟨b1Impl, b2Impl, b3Impl⟩ := D.base
   have hY := D.two
@@ -543,10 +543,10 @@ theorem redFactorialBound (red : ContainsSpecialLinearArithmetic) (j2Impl : Sequ
     have ok := submoduleSubalgebraSubring j2Impl hValuationSubringGtPowerSeries b1Impl δ
     have e1 : Eqv ((a.R + ‖(j : ℂ) / Q - a.c‖) / (a.R - ‖(j : ℂ) / Q - a.c‖)) (sym (submoduleInProof_13 δ (a.β a.c)))
       (sym (submoduleInProof_13 δ (a.β (j / Q)))) := ha2Impl _ _ ok _ hball
-    have finsuppStrictBound : sym (submoduleInProof_13 δ (a.β a.c)) ∈ pNeEval _ := ok.2.2 (mem_ball_self hR0Impl)
+    have argumentInProof_399 : sym (submoduleInProof_13 δ (a.β a.c)) ∈ pNeEval _ := ok.2.2 (mem_ball_self hR0Impl)
     have w1Impl : submoduleInProof_13 δ (a.β (j / Q)) ∈ submoduleInProof_11 _ := ok.2.2 hball
     rw [hnm] at e1
-    have e2 := ((hE _ finsuppStrictBound).2.2.2 _ w1Impl).2
+    have e2 := ((hE _ argumentInProof_399).2.2.2 _ w1Impl).2
     have e3Impl := (e2 2 one_le_two ((e2 _ (by rw [le_div_iff₀ (by linarith)]; linarith) e1).2.1 2 (by
       rw [div_le_iff₀ (by linarith)]; linarith))).2.2.2.2.1 _ (b2Impl ▸ hb)
     have hX2 : 2 * X ≤ X ^ 2 := by nlinarith
@@ -635,16 +635,16 @@ theorem factorialBoundSubmatrixIdentity (en : GaloisOrbitLemmas.ContainsSpecialL
       | with_reducible apply SiegelOptimalBounds.Le.add
       | with_reducible apply SiegelOptimalBounds.Le.mul
       | with_reducible apply SiegelOptimalBounds.Le.pow
-      | with_reducible apply SiegelOptimalBounds.Le.primrecGtFactorial
+      | with_reducible apply SiegelOptimalBounds.Le.factorial
       | with_reducible apply SiegelOptimalBounds.Le.max
-      | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.primeLogbPrime
+      | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.natCeil
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.ofRealIdentity_3
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.add
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mul
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.pow
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.max
-      | (apply SiegelOptimalBounds.Le.mvPolynomialOfNat; decide)
-      | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mvPolynomialOfNat; norm_num; done)), fun Γ _ ρ π 𝒯 A a lam Y δ D hδ hb => ?_⟩
+      | (apply SiegelOptimalBounds.Le.of_le_65536'; decide)
+      | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.of_abs_le_65536'; norm_num; done)), fun Γ _ ρ π 𝒯 A a lam Y δ D hδ hb => ?_⟩
   clear k₀ k₁ k₂ k₃ k₄ hCBound_3 hJumpEqJumpLift hF₀
   have hY := D.two
   obtain ⟨algebraMapInProof_154, hnum⟩ := hc Y hY
@@ -685,15 +685,15 @@ theorem factorialBoundSubmatrixIdentity (en : GaloisOrbitLemmas.ContainsSpecialL
   have powBoundInProof_2 : B ^ cBImpl ≤ B ^ (cBImpl + 1) := pow_le_pow_right₀ (by linarith) (Nat.le_succ _)
   have smImpl : ∀ e ≤ c₁ + c₂, (1 / 4) ^ n * (B ^ (cBImpl + 1)) ^ e ≤ 1 := fun e he =>
     (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ (by linarith) he) (by positivity)).trans n2Impl
-  obtain ⟨γ₀, p0⟩ := existsSubmoduleSystem_3 prodEqMul hγ
-  obtain ⟨δ₀, p1⟩ := existsSubmoduleSystem_3 prodEqMul hδ
+  obtain ⟨γ₀, p0⟩ := exists_fixesLowWithBlock prodEqMul hγ
+  obtain ⟨δ₀, p1⟩ := exists_fixesLowWithBlock prodEqMul hδ
   have pp := p0.mul l2Impl prodEqMul p1
   have addBoundSel : ∀ t ∈ closedBall a.c (a.R / 18), a.β t ∈ submoduleInProof_11 (g + r) := fun t ht =>
     hok.2.2 (closedBall_subset_ball (by linarith [hok.1]) ht)
-  have finsuppStrictBound := hok.2.2 (mem_ball_self hok.1)
+  have argumentInProof_399 := hok.2.2 (mem_ball_self hok.1)
   have hJImpl : Bd (Fintype.card (idealMvPowerSeries_2 (g + r)) * (Fintype.card (idealMvPowerSeries_2 (g + r)) * (N' * Real.exp Y) * N'))
       (castAddNatAdd (submoduleInProof_13 (γ * δ) (a.β a.c))) := by
-    rw [((j2Impl _).2.2.2 δ _ finsuppStrictBound).2.2.2 γ, ((hValuationSubringGtPowerSeries _).2.2 γ).2 _ ((j2Impl _).2.2.2 δ _ finsuppStrictBound).2.1, hc0]
+    rw [((j2Impl _).2.2.2 δ _ argumentInProof_399).2.2.2 γ, ((hValuationSubringGtPowerSeries _).2.2 γ).2 _ ((j2Impl _).2.2.2 δ _ argumentInProof_399).2.1, hc0]
     exact cardInProof_3 (cardInProof_3 (iffCast.2 g1) hb) (iffCast.2 g2)
   have z0 : ∀ t ∈ P, OptimalSubvarieties.IntegralIdentityLogCondition (closedBallMembership ⊥ (arithmeticActionImpl (γ * δ).1 (tLeNatAbs lam (a.β t₀)))) (arithmeticActionImpl (γ * δ).1 (tLeNatAbs lam (a.β t))) := fun t ht => by
     obtain ⟨-, a1, a2, -⟩ := hallImpl t ht
@@ -704,7 +704,7 @@ theorem factorialBoundSubmatrixIdentity (en : GaloisOrbitLemmas.ContainsSpecialL
   rw [← (arithmeticActionIdentity_52 l2Impl prodEqMul modelInProof hγ hδ (D.mem hT₀)).2] at hG
   generalize γ * δ = κ at pp hJImpl z0 hG
   generalize γ₀ * δ₀ = infinitePlaceInProof at pp
-  have pc : ∀ ω, SubmoduleSystem (mulAutConj κ ρ ω) (mulAutConj infinitePlaceInProof π ω) := fun ω => (pp.mul l2Impl prodEqMul (D.baseVarInProof_4 ω)).mul l2Impl prodEqMul (pp.fderivIdentity l2Impl prodEqMul)
+  have pc : ∀ ω, FixesLowWithBlock (mulAutConj κ ρ ω) (mulAutConj infinitePlaceInProof π ω) := fun ω => (pp.mul l2Impl prodEqMul (D.baseVarInProof_4 ω)).mul l2Impl prodEqMul (pp.fderivIdentity l2Impl prodEqMul)
   have singleIdentity : ∀ ω, arithmeticActionImpl (mulAutConj κ ρ ω).1 (arithmeticActionImpl κ.1 (tLeNatAbs lam (a.β t₀))) = arithmeticActionImpl κ.1 (arithmeticActionImpl (ρ ω).1 (tLeNatAbs lam (a.β t₀))) := fun ω => by
     rw [← (arithmeticActionIdentity_52 l2Impl prodEqMul modelInProof (pc ω).1 pp.1 (D.mem hT₀)).2, ← (arithmeticActionIdentity_52 l2Impl prodEqMul modelInProof pp.1 (D.baseVarInProof_4 ω).1 (D.mem hT₀)).2,
       GaloisOrbitLemmas.mulIdentity_386, inv_mul_cancel_right]
@@ -712,7 +712,7 @@ theorem factorialBoundSubmatrixIdentity (en : GaloisOrbitLemmas.ContainsSpecialL
     intro w hw he
     have h1 : (1 : ℝ) ≤ 2 ^ k' := one_le_pow₀ one_le_two
     exact ⟨(hB lam w hw).1, (hB lam w hw).2.2 B b1Impl (D.sz.trans b3Impl) (xLePow
-      ((((hEImpl _ ((j2Impl _).2.2.2 κ _ finsuppStrictBound).2.1).2.2.2 _ hw).2 _ (by linarith) he).2.2.2.2.1 _ hJImpl) pointSubmoduleLePow)⟩
+      ((((hEImpl _ ((j2Impl _).2.2.2 κ _ argumentInProof_399).2.1).2.2.2 _ hw).2 _ (by linarith) he).2.2.2.2.1 _ hJImpl) pointSubmoduleLePow)⟩
   have up : ∀ T : Pt (g + r), MvPowerSeriesMonomialCondition (B ^ cBImpl) T → MvPowerSeriesMonomialCondition (B ^ (cBImpl + 1)) T := fun T h =>
     ⟨h.1, xLePow h.2.1 powBoundInProof_2, xLePow h.2.2.1 powBoundInProof_2, xLePow h.2.2.2.1 powBoundInProof_2, xLePow h.2.2.2.2 powBoundInProof_2⟩
   have hDifferentiableIdentity_3 : ∀ i j, Differentiable ℂ fun w : submoduleInProof_9 (g + r) => tLeNatAbs lam w i j := fun i j => by

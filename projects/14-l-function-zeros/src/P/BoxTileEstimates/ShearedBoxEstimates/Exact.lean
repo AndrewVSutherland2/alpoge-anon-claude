@@ -95,14 +95,14 @@ private theorem powBoundInProof_383 {K a c : ℕ} (hc : a + K ≤ c) {Θ : ℝ} 
     exact le_trans h2 (pow_le_pow_left₀ (by norm_num) hΘ _)
   exact mul_le_mul_of_nonneg_right h1 (pow_nonneg (by linarith) _)
 
-private theorem powBoundInProof_1056 {k σ S Dg existsNumberFieldFinrank ny evalTaylor_4 T powBoundAlgebraMap_2 stdInProof_6 Φ frameInProof_99 M algebraMapInProof hi ϖ hDim_4 hLogIdentity_108 : ℝ}
+private theorem powBoundInProof_1056 {k σ S Dg argumentInProof_468 ny evalTaylor_4 T powBoundAlgebraMap_2 stdInProof_6 Φ frameInProof_99 M algebraMapInProof hi ϖ hDim_4 hLogIdentity_108 : ℝ}
     (hk1Impl : 1 ≤ k) (hσ : 1 ≤ σ) (hT : 0 < T) (coefficientNormInProof : 1 ≤ T) (hM : 1 ≤ M) (hValueNonneg_173 : 0 ≤ hLogIdentity_108) (hMBound_13 : hLogIdentity_108 ≤ M) (hLe_89 : σ ≤ hDim_4)
     (hhi : 0 ≤ hi) (hϖ : 0 ≤ ϖ) (hAlgebraMapLeT : 0 ≤ algebraMapInProof) (hValueNonneg_67 : 0 ≤ powBoundAlgebraMap_2) (hValueNonneg_112 : 0 ≤ stdInProof_6) (hTBound_3 : powBoundAlgebraMap_2 ≤ Φ) (hLe_122 : stdInProof_6 ≤ Φ)
     (castAddCard : 1 ≤ Φ) (coeffInProof_58 : (14 * algebraMapInProof + 4) * Φ ≤ frameInProof_99)
-    (hupImpl : existsNumberFieldFinrank ≤ k ^ 2 * σ ^ 2 * S - 2 * k * σ * Dg + stdInProof_6 * M * (hi ^ 2 + M * k ^ 2 * hDim_4 + k ^ 2 * σ ^ 2 / T))
+    (hupImpl : argumentInProof_468 ≤ k ^ 2 * σ ^ 2 * S - 2 * k * σ * Dg + stdInProof_6 * M * (hi ^ 2 + M * k ^ 2 * hDim_4 + k ^ 2 * σ ^ 2 / T))
     (hcs : ny ≤ S + T⁻¹)
     (hlowImpl : k * σ * S - Dg - (algebraMapInProof * powBoundAlgebraMap_2 * (M * (hi * ϖ + k) + (k + 1) * (2 + σ / T ^ 2) * hLogIdentity_108) + k * σ * T⁻¹) ≤ evalTaylor_4) :
-    existsNumberFieldFinrank + (k * σ) ^ 2 * ny - 2 * (k * σ) * evalTaylor_4 ≤
+    argumentInProof_468 + (k * σ) ^ 2 * ny - 2 * (k * σ) * evalTaylor_4 ≤
       frameInProof_99 * M * (k * hi * σ * ϖ + hi ^ 2 + M * k ^ 2 * hDim_4 + k ^ 2 * σ ^ 2 / T) := by
   have hk0Impl : 0 ≤ k := by linarith
   have algebraMapInProof_146 : 0 ≤ σ := by linarith
@@ -131,7 +131,7 @@ private theorem powBoundInProof_1056 {k σ S Dg existsNumberFieldFinrank ny eval
     rw [← hMulNonneg_2]; ring
   have e0 : k ^ 2 * σ ^ 2 * S = (k * σ) ^ 2 * S := by ring
   have mulIdentity_22 : 2 * k * σ * Dg = 2 * (k * σ) * Dg := by ring
-  have h1 : existsNumberFieldFinrank + (k * σ) ^ 2 * ny - 2 * (k * σ) * evalTaylor_4 ≤
+  have h1 : argumentInProof_468 + (k * σ) ^ 2 * ny - 2 * (k * σ) * evalTaylor_4 ≤
       stdInProof_6 * M * (hi ^ 2 + M * k ^ 2 * hDim_4 + k ^ 2 * σ ^ 2 / T) + 3 * (k ^ 2 * σ ^ 2 / T) + 2 * (k * σ) * E +
         2 * (k * σ) * E3 := by
     linarith
@@ -219,7 +219,7 @@ theorem exact (hS : NeZeroMeasurableConditionCondition) :
       (st : σ → ℕ → ℝ → ℝ≥0) (m l L q₀ : ℕ) (N Q : σ → ℕ) [∀ α, NeZero (N α)] [∀ α, NeZero (Q α)] (H : ℝ),
       PrimePrimeLogPosTilesData c sc g e st m l L q₀ N Q H →
     ∀ (lo hi : ℝ), (∀ α j μ, st α j μ ≠ 0 → lo ≤ μ ∧ μ ≤ hi) → hi ≤ 19 / 10 * lo → lo ≤ hi →
-    ∀ (CoprimeSupportSupMatrixToEData : ℝ), 2 ≤ CoprimeSupportSupMatrixToEData → ArtinLSeriesCondition_2 e N 1 CoprimeSupportSupMatrixToEData → ∀ Θ : ℝ, (m : ℝ) ≤ Θ → (∀ α, Real.log (Q α) ≤ Θ) →
+    ∀ (CoprimeSupportSupMatrixToEData : ℝ), 2 ≤ CoprimeSupportSupMatrixToEData → SideRatioBound e N 1 CoprimeSupportSupMatrixToEData → ∀ Θ : ℝ, (m : ℝ) ≤ Θ → (∀ α, Real.log (Q α) ≤ Θ) →
       sc.n * Real.log sc.Y ≤ Θ → Real.log H ≤ Θ → Real.log (g.β * sc.T) ≤ Θ →
     ∀ (J : ∀ α, w.AtTopMeasureCondition sc (Q α) (st α)) {k : ℕ} (ν : Fin k → ℤ), Function.Injective ν → 3 ≤ k → (k : ℝ) ≤ sc.T ^ ((1 : ℝ) / 100) →
       (∀ u, (|ν u| : ℝ) ≤ H) → (∀ u, ν u ≠ 0 ∧ ν u ≠ 1) → ∀ (σ' : ℝ≥0), 1 ≤ σ' → (σ' : ℝ) ≤ lo → 4 * hi ≤ k * σ' → ((σ' : ℝ) * sc.G * sc.T) ^ c ≤ sc.ω.Λ →

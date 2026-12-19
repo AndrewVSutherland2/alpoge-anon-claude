@@ -1,4 +1,4 @@
-import P.AbcPolynomialMethod.FinalStage.AbcStatementTowerCondition
+import P.AbcPolynomialMethod.FinalStage.SharpInequalityOfSteps
 import P.AbcPolynomialMethod.FinalStage.RangeIdentity
 
 section
@@ -36,22 +36,22 @@ theorem powBoundInProof_588 {b : ℕ} (hb : 16 ≤ b) : SharpInequalityReduction
   have := p (by norm_num : 1 ≤ 8)
   omega
 
-theorem dualContractionCoordinateCompare : AbcRelativeFixedDegreeCondition := by
+theorem dualContractionCoordinateCompare : SharpInequalityOfSteps := by
   intro hD hZImpl hM hS d n F _ _ hd x₀ h0 h1
   by_contra hlt
   rw [not_le] at hlt
   have pos : ∀ s L, 0 < sizeMvPolynomial d n s L := by
     rintro (_ | s) L
     exacts [Nat.succ_pos _, Nat.pow_pos (Nat.succ_pos _)]
-  have mapDomainEqDegree : ∀ {L L' : ℕ}, L ≤ L' → 2 ^ 2 ^ L ≤ 2 ^ 2 ^ L' := fun h =>
+  have argumentInProof_483 : ∀ {L L' : ℕ}, L ≤ L' → 2 ^ 2 ^ L ≤ 2 ^ 2 ^ L' := fun h =>
     Nat.pow_le_pow_right two_pos (Nat.pow_le_pow_right two_pos h)
   have factorialBound : ∀ L : ℕ, L < 2 ^ 2 ^ L := fun L => Nat.lt_two_pow_self.trans Nat.lt_two_pow_self
   have ContainsSpecialLinearPtsCondition : 0 ≤ AbcStatement.logarithmicRadical x₀ + Real.log |(discr F : ℝ)| / d :=
     add_nonneg (abcStatementNonneg x₀) (div_nonneg
         (Real.log_nonneg (by exact_mod_cast Int.one_le_abs (discr_ne_zero F)))
       (Nat.cast_nonneg d))
-  have C0 : (0 : ℝ) ≤ abcStatementSharpInequalityAll d n := Nat.cast_nonneg _
-  have hC : (abcStatementSharpInequalityAll d n : ℝ) ≤ AbcStatement.ht x₀ := by
+  have C0 : (0 : ℝ) ≤ iteratedSizeConstant d n := Nat.cast_nonneg _
+  have hC : (iteratedSizeConstant d n : ℝ) ≤ AbcStatement.ht x₀ := by
     have : 0 ≤ (1 + 1 / ((n : ℝ) + 1)) * (AbcStatement.logarithmicRadical x₀ + Real.log |(discr F : ℝ)| / d) := by
       positivity
     linarith
@@ -99,10 +99,10 @@ theorem dualContractionCoordinateCompare : AbcRelativeFixedDegreeCondition := by
           exact Nat.mul_lt_mul_of_pos_left (by omega) (by positivity))
           (SharpInequalityReduction.FinrankBoundMonotoneCondition.leMulOfPosRightLeSucc s.succ_pos (by omega) hX' hX2
               (step (low (Nat.pow_le_pow_left (by omega) _))))
-      obtain ⟨S', hS'⟩ := hM.1 _ _ _ _ _ _ _ _ S hX ecInProof_2 (mapDomainEqDegree (by omega : L ≤ L' + 1))
+      obtain ⟨S', hS'⟩ := hM.1 _ _ _ _ _ _ _ _ S hX ecInProof_2 (argumentInProof_483 (by omega : L ≤ L' + 1))
       obtain ⟨S''⟩ := hD X' _ s r d _ S' hr hX' (by have := factorialBound (L' + 1); omega) (hS' ▸ hrel)
       obtain ⟨S₃, -⟩ := hM.1 _ _ _ (2 ^ 2 ^ (L' + 6)) _ _ _ _ S'' hX' le_rfl
-        ((powBoundInProof_588 (mapDomainEqDegree (by omega : 2 ≤ L' + 1))).trans (by
+        ((powBoundInProof_588 (argumentInProof_483 (by omega : 2 ≤ L' + 1))).trans (by
           rw [← pow_mul]
           exact Nat.pow_le_pow_right two_pos
               (by rw [show L' + 6 = L' + 1 + 5 by ring, pow_add _ _ 5]; omega)))
@@ -171,7 +171,7 @@ theorem finrankBound_8 (d n s : ℕ) : ∀ L, d + 2 ≤ L →
       _ ≤ _ := Nat.pow_le_pow_right two_pos
           (Nat.pow_le_pow_right two_pos (Nat.pow_le_pow_right two_pos (by omega)))
 
-theorem finrankBoundPowLePowRight : AbcStatementTowerCondition_4 := fun d n => by
+theorem finrankBoundPowLePowRight : IteratedSizeConstantLeTower := fun d n => by
   refine (finrankBound_8 d n d _ (by omega)).trans
     (Nat.pow_le_pow_right two_pos (Nat.pow_le_pow_right two_pos (Nat.pow_le_pow_right two_pos ?_)))
   have f : d + 3 ≤ (d + 3).factorial := Nat.self_le_factorial _

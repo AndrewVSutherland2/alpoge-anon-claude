@@ -5,7 +5,7 @@ noncomputable section
 
 namespace Arithmetic.EffectiveFormImpl
 
-open Module FunctionFieldCurves IntermediateField DynamicalSetting Parshin Parshin.DataImpl Parshin.UnivFilterCondition
+open Module FunctionFieldCurves IntermediateField DynamicalSetting Parshin Parshin.BranchFrames Parshin.UnivFilterCondition
 open scoped Classical
 
 theorem LiftConeConditionCondition.asIdealEqP {n : ℕ} {C : FieldAlgTopParData} {a : Fin (n + 1) × Fin (n + 1) → ℂ} (h : ModelInProof a C.z) : C.TotalDegreeTopCondition (2 * n) := by

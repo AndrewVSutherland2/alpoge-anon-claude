@@ -80,7 +80,7 @@ theorem sumLeRange {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {h : Su
     (Polynomial.natDegree_prod_le _ _).trans
       (Finset.sum_le_sum fun v _ => ValInjValAddNatTheory.natDegreeLeN _ 0 _)
   have ht := submoduleSystemSub_5 (M := h.W.M) hq e (∑ v, s v) hdegImpl
-  have hlg := ComapEqTruncTheory.comapSubmoduleInfCommEq ht hJImpl (subInProof_20 E s (n + 1) (e + ∑ v, s v))
+  have hlg := ComapEqTruncTheory.comapInfCommEq ht hJImpl (subInProof_20 E s (n + 1) (e + ∑ v, s v))
   have hc : SubmoduleSystem.Sub.comap (polyMulMatrix (∏ v, rowPolynomial (E.g v) 0 ^ s v) e (e + ∑ v, s v))
       (subInProof_20 E s (n + 1) (e + ∑ v, s v)) = subInProof_20 E s n e := submoduleSystemIdentity_6 E s n e
   rw [hlg, hc, add_comm]

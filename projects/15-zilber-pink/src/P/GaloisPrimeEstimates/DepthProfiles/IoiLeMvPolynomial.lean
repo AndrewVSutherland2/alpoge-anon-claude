@@ -100,10 +100,10 @@ theorem DepTauCardDepData.minBound_3 {g : TendstoFinsetSumCondition} (S : DepTau
   have topInProof_65 : g.tendstoGtElimDistinct i = Set.Ioc lo (lo * Real.exp g.η) := by rw [← hupImpl]; rfl
   rw [topInProof_65] at hint ⊢
   set m := min ((S.f i : ℝ) * lo) s with hMulEqUnits
-  have hConstantCoeffEqZero : (0 : ℝ) ≤ S.φ i := NNReal.coe_nonneg _
+  have argumentInProof_407 : (0 : ℝ) ≤ S.φ i := NNReal.coe_nonneg _
   have hφ1 : (S.φ i : ℝ) ≤ 1 := by exact_mod_cast S.hOneBound_4 i
-  have rEqZero : (0 : ℝ) ≤ S.f i := Nat.cast_nonneg _
-  have hm0 : 0 ≤ m := le_min (mul_nonneg rEqZero hlo.le) hs
+  have argumentInProof_438 : (0 : ℝ) ≤ S.f i := Nat.cast_nonneg _
+  have hm0 : 0 ≤ m := le_min (mul_nonneg argumentInProof_438 hlo.le) hs
   have hms : m ≤ s := min_le_right _ _
   have he1 : 1 ≤ Real.exp g.η := Real.one_le_exp hη.le
   have hptImpl : ∀ μ ∈ Set.Ioc lo (lo * Real.exp g.η),
@@ -114,14 +114,14 @@ theorem DepTauCardDepData.minBound_3 {g : TendstoFinsetSumCondition} (S : DepTau
       rcases le_total ((S.f i : ℝ) * lo) s with h | h
       · rw [hMulEqUnits, min_eq_left h]
         calc min ((S.f i : ℝ) * μ) s ≤ (S.f i : ℝ) * μ := min_le_left _ _
-          _ ≤ (S.f i : ℝ) * (lo * Real.exp g.η) := mul_le_mul_of_nonneg_left hμ.2 rEqZero
+          _ ≤ (S.f i : ℝ) * (lo * Real.exp g.η) := mul_le_mul_of_nonneg_left hμ.2 argumentInProof_438
           _ = Real.exp g.η * ((S.f i : ℝ) * lo) := by ring
       · rw [hMulEqUnits, min_eq_right h]
         calc min ((S.f i : ℝ) * μ) s ≤ s := min_le_right _ _
           _ ≤ Real.exp g.η * s := le_mul_of_one_le_left hs he1
     rw [div_eq_mul_inv]
     calc (S.φ i : ℝ) * min ((S.f i : ℝ) * μ) s * μ⁻¹ ≤ (S.φ i : ℝ) * (Real.exp g.η * m) * μ⁻¹ :=
-          mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left h1 hConstantCoeffEqZero) (inv_nonneg.mpr hμ0.le)
+          mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left h1 argumentInProof_407) (inv_nonneg.mpr hμ0.le)
       _ = ((S.φ i : ℝ) * Real.exp g.η * m) * μ⁻¹ := by ring
   have hContinuousIdentity_2 : IntegrableOn (fun μ : ℝ => ((S.φ i : ℝ) * Real.exp g.η * m) * μ⁻¹)
       (Set.Ioc lo (lo * Real.exp g.η)) := by

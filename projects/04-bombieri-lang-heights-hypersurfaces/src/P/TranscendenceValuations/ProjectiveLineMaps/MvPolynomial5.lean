@@ -195,30 +195,30 @@ theorem mvPolynomialInProof_549 (h5 : ProjectiveLineDynamics.mvPolynomialInProof
       exact ⟨(s, s'), fun _ => ⟨hNeInProof, hPowEqMatrix⟩⟩
     · exact ⟨(submoduleMatrix_6 σ₀, submoduleMatrix_6 σ₀), fun h' => absurd h' h⟩
   choose matrixInProof_17 hqf using pairInProof_27
-  let natDegreeEqEval : FinitePlace F → (K →+* AlgebraicNumbersImpl) × (K →+* AlgebraicNumbersImpl) := fun w => (j.comp (matrixInProof_17 w).1, j.comp (matrixInProof_17 w).2)
+  let argumentInProof_493 : FinitePlace F → (K →+* AlgebraicNumbersImpl) × (K →+* AlgebraicNumbersImpl) := fun w => (j.comp (matrixInProof_17 w).1, j.comp (matrixInProof_17 w).2)
   let mvPolynomialLeCard : Finset ((K →+* AlgebraicNumbersImpl) × (K →+* AlgebraicNumbersImpl)) := Finset.univ.filter (fun q => q.1 ≠ q.2)
-  have hmaps : ∀ w ∈ W, natDegreeEqEval w ∈ mvPolynomialLeCard := by
+  have hmaps : ∀ w ∈ W, argumentInProof_493 w ∈ mvPolynomialLeCard := by
     intro w hw
     rw [Finset.mem_filter]
     refine ⟨Finset.mem_univ _, fun h => (hqf w (hWmem w hw)).1 (hInjectiveEqToRingHom _ _ h)⟩
   let l : FinitePlace F → ℝ := fun w => -Real.log (w ((pf w : ℕ) : F))
   have hA : ∑ w ∈ W, l w ≤ (d : ℝ) ^ 2 * (θ * finrank ℚ F) := by
     rw [← Finset.sum_fiberwise_of_maps_to hmaps l]
-    have zetaInProof_5 : ∀ q ∈ mvPolynomialLeCard, ∑ w ∈ W with natDegreeEqEval w = q, l w ≤ θ * finrank ℚ F := by
+    have zetaInProof_5 : ∀ q ∈ mvPolynomialLeCard, ∑ w ∈ W with argumentInProof_493 w = q, l w ≤ θ * finrank ℚ F := by
       intro q hq
       have hq' : q.1 ≠ q.2 := (Finset.mem_filter.mp hq).2
-      have hS : ∀ w ∈ W.filter (fun w => natDegreeEqEval w = q), ∃ p ∈ setInProof_11, w (p : F) < 1 ∧ pf w = p := by
+      have hS : ∀ w ∈ W.filter (fun w => argumentInProof_493 w = q), ∃ p ∈ setInProof_11, w (p : F) < 1 ∧ pf w = p := by
         intro w hw
         obtain ⟨p, hp, hwp⟩ := hWmem w (Finset.mem_filter.mp hw).1
         exact ⟨p, hp, hwp, hpf w p hp hwp⟩
-      have hValuationIff : ∀ w ∈ W.filter (fun w => natDegreeEqEval w = q), matrixInProof_17 w = (submoduleMatrix_6 q.1, submoduleMatrix_6 q.2) := by
+      have hValuationIff : ∀ w ∈ W.filter (fun w => argumentInProof_493 w = q), matrixInProof_17 w = (submoduleMatrix_6 q.1, submoduleMatrix_6 q.2) := by
         intro w hw
         have he := (Finset.mem_filter.mp hw).2
         have h1 : j.comp (matrixInProof_17 w).1 = j.comp (submoduleMatrix_6 q.1) := by rw [hj]; exact congrArg Prod.fst he
         have h2 : j.comp (matrixInProof_17 w).2 = j.comp (submoduleMatrix_6 q.2) := by rw [hj]; exact congrArg Prod.snd he
         exact Prod.ext (hInjectiveEqToRingHom _ _ h1) (hInjectiveEqToRingHom _ _ h2)
       let Λ : SrcSubMembershipConstSrcData (submoduleMatrix_6 q.1) (submoduleMatrix_6 q.2) p₀ :=
-        { S := W.filter (fun w => natDegreeEqEval w = q)
+        { S := W.filter (fun w => argumentInProof_493 w = q)
           p := pf
           prime := fun w hw => by
             obtain ⟨p, hp, _, he⟩ := hS w hw
@@ -234,7 +234,7 @@ theorem mvPolynomialInProof_549 (h5 : ProjectiveLineDynamics.mvPolynomialInProof
             rw [hValuationIff w hw] at hPowEqMatrix
             exact hPowEqMatrix a ha }
       exact (hwt q hq' _ _ (hj q.1) (hj q.2) Λ).le
-    calc ∑ q ∈ mvPolynomialLeCard, ∑ w ∈ W with natDegreeEqEval w = q, l w
+    calc ∑ q ∈ mvPolynomialLeCard, ∑ w ∈ W with argumentInProof_493 w = q, l w
         ≤ ∑ q ∈ mvPolynomialLeCard, θ * finrank ℚ F := Finset.sum_le_sum zetaInProof_5
       _ = mvPolynomialLeCard.card * (θ * finrank ℚ F) := by rw [Finset.sum_const, nsmul_eq_mul]
       _ ≤ (d : ℝ) ^ 2 * (θ * finrank ℚ F) := by

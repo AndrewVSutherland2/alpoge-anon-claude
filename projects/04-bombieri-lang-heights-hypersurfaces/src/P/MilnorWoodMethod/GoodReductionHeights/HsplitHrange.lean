@@ -86,8 +86,8 @@ theorem hsplitHrange_2 : SystemConditionCondition := by
   intro hT Q hQ hW K L _ _ _ _ n c j e x D hn hx hgen hsplit hc
   obtain ⟨P, ⟨t, ht⟩, hP, hrange, hvalImpl⟩ := hW K L c x hx hgen hsplit hc
   have hfin := finiteDimensionalIntermediateField_7 Q hQ x hx hgen (P.w 4) hrange
-  obtain ⟨f, rEqZero, hf⟩ := hT ℚ K n Q.E (j * t) e P D hn hfin hP
-  refine ⟨f, rEqZero, fun O hO => ?_⟩
+  obtain ⟨f, argumentInProof_438, hf⟩ := hT ℚ K n Q.E (j * t) e P D hn hfin hP
+  refine ⟨f, argumentInProof_438, fun O hO => ?_⟩
   set φ := algebraMap K L with hφ
   have hO' : ∀ q : ℚ, algebraMap ℚ K q ∈ O.comap φ := fun q => by
     rw [ValuationSubring.mem_comap]

@@ -204,7 +204,7 @@ private theorem aevalNeZero_38 {n : ℕ} (Y : submoduleInProof_4 n) {H : MvPolyn
   have h2 := Y.basis.1.eq_zero_of_aeval_eq_zero _ h1
   exact map_injective _ (algebraMap ℤ ℚ).injective_int (h2.trans (map_zero _).symm)
 
-private theorem addLePow_227 {G : ℕ → ℕ} (hG : ValuationCondition G) : ∀ k b, b + 2 * k ≤ G^[k] b
+private theorem addLePow_227 {G : ℕ → ℕ} (hG : IsGrowthFunction G) : ∀ k b, b + 2 * k ≤ G^[k] b
   | 0, b => by simp
   | k + 1, b => by
     rw [Function.iterate_succ_apply]
@@ -212,7 +212,7 @@ private theorem addLePow_227 {G : ℕ → ℕ} (hG : ValuationCondition G) : ∀
     have h2 : b + 2 ≤ G b := (Nat.le_self_pow (by omega) (b + 2)).trans (hG.2 b)
     omega
 
-private theorem powBoundInProof_1703 {G : ℕ → ℕ} (hG : ValuationCondition G) {i j : ℕ} (h : i ≤ j) (b : ℕ) :
+private theorem powBoundInProof_1703 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j : ℕ} (h : i ≤ j) (b : ℕ) :
     G^[i] b ≤ G^[j] b := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le h
   rw [Function.iterate_add_apply]
@@ -302,8 +302,8 @@ theorem hGPowBound_2 : LiftAvoidsCentersCondition_2 := by
           _ ≤ (b w ^ (s + 2 ^ (s + 1)) * M w ^ s) * (b w ^ 2 ^ (g + 1) * M w ^ g) :=
             mul_le_mul oneLeExpExp hc' ((hP E).1 w _ 0).2.2.1 (by positivity)
           _ = b w ^ k₁ * M w ^ k₂ := by rw [hk₁, hk₂]; ring
-      have differentiableOnEqExp := log_le_log (mul_pos (realInProof_46 w) (by linarith)) hNormEqBy_12
-      rw [log_mul (realInProof_46 w).ne' (by linarith), hbMImpl] at differentiableOnEqExp
+      have argumentInProof_397 := log_le_log (mul_pos (realInProof_46 w) (by linarith)) hNormEqBy_12
+      rw [log_mul (realInProof_46 w).ne' (by linarith), hbMImpl] at argumentInProof_397
       simp only [c]
       linarith
   have hSupportEqBy_26 : (Function.support fun w : Place E => log (b w)).Finite := by

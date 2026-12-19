@@ -2,9 +2,9 @@ import Mathlib
 import P.ClassFieldTheory.RiemannHypothesisReductions.Dslope
 import P.ClassFieldTheory.RiemannHypothesisReductions.HasSumEqLog
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
-namespace SchemeSettingImpl
+namespace CyclotomicZetaFactorization
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
 
@@ -43,9 +43,9 @@ private lemma coeffIdentity_5 (N : ℕ) (hN : N ≠ 0) (n : ℕ) :
       have h2 := idealBound_3 v
       have hlt : (1 : ℝ) < (Ideal.absNorm v.asIdeal : ℝ) := by
         exact_mod_cast (by omega : 1 < Ideal.absNorm v.asIdeal)
-      have differentiableOnEqExp : Real.log (Ideal.absNorm v.asIdeal : ℝ) ≠ 0 := (Real.log_pos hlt).ne'
+      have argumentInProof_397 : Real.log (Ideal.absNorm v.asIdeal : ℝ) ≠ 0 := (Real.log_pos hlt).ne'
       have hLogDistinct : ((Real.log (Ideal.absNorm v.asIdeal : ℝ) : ℝ) : ℂ) ≠ 0 :=
-        Complex.ofReal_ne_zero.mpr differentiableOnEqExp
+        Complex.ofReal_ne_zero.mpr argumentInProof_397
       have hk0Impl : (k : ℂ) ≠ 0 := by exact_mod_cast (by omega : k ≠ 0)
       rw [Nat.cast_pow, Real.log_pow, Complex.ofReal_mul, Complex.ofReal_natCast]
       field_simp
@@ -87,6 +87,6 @@ theorem lSeriesEqHeightOneSpectrum {N : ℕ} (hN : N ≠ 0) {s : ℂ} (hs : 0 < 
     by_contra integralClosureAdjoin
     exact hvImpl (ite_eq_right integralClosureAdjoin)
 
-end SchemeSettingImpl
+end CyclotomicZetaFactorization
 
-end DeductionImpl
+end ClassFieldTheory

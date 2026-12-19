@@ -27,7 +27,7 @@ def corollariesInProof_286 : ℕ := 2 * (2 ^ 11000 + 4) ^ 2 + 4 ^ 50
 private theorem logLogPow (B : ℕ) (hB : ∀ b : ℕ, B ≤ b → ∀ a : ℕ, a ≤ b →
       Real.log (a.factorial : ℝ) ≤ (padicValNat 2 a.factorial : ℝ) * (Real.log b - 9 / 10))
     (n m b : ℕ) (l : List ℕ) (hn : 2 * (B + 4) ^ 2 + 4 ^ 50 ≤ n) (hMulLtN : 2 * m < n)
-    (hbmImpl : b + m ≤ n) (differentiableOnEqExp : 10 * Real.logb 2 n < m) (hl : ∀ a ∈ l, 2 ≤ a ∧ a ≤ b) (hbl : b ∈ l)
+    (hbmImpl : b + m ≤ n) (argumentInProof_397 : 10 * Real.logb 2 n < m) (hl : ∀ a ∈ l, 2 ≤ a ∧ a ≤ b) (hbl : b ∈ l)
     (hprodImpl : (l.map Nat.factorial).prod = n.descFactorial m) : False := by
   have hl2Impl := Real.log_two_gt_d9
   have hLogEqLogNonneg := Real.log_two_lt_d9
@@ -45,7 +45,7 @@ private theorem logLogPow (B : ℕ) (hB : ∀ b : ℕ, B ≤ b → ∀ a : ℕ, 
     linarith
   set lam := L / Real.log 2 with hlam
   have hLogEqBy_24 : Real.logb 2 n = lam := rfl
-  rw [hLogEqBy_24] at differentiableOnEqExp
+  rw [hLogEqBy_24] at argumentInProof_397
   have hLamNonneg_2 : 0 ≤ lam := div_nonneg (by linarith) (by linarith)
   have hLogEqBy_87 : lam ≤ 3 / 2 * L := by
     rw [hlam, div_le_iff₀ (by linarith)]; nlinarith
@@ -149,9 +149,9 @@ private theorem logLogPow (B : ℕ) (hB : ∀ b : ℕ, B ≤ b → ∀ a : ℕ, 
     linarith
 
 theorem hprodInProof_2 (n m b : ℕ) (l : List ℕ) (hn : corollariesInProof_286 ≤ n) (hMulLtN : 2 * m < n)
-    (hbmImpl : b + m ≤ n) (differentiableOnEqExp : 10 * Real.logb 2 n < m) (hl : ∀ a ∈ l, 2 ≤ a ∧ a ≤ b) (hbl : b ∈ l)
+    (hbmImpl : b + m ≤ n) (argumentInProof_397 : 10 * Real.logb 2 n < m) (hl : ∀ a ∈ l, 2 ≤ a ∧ a ≤ b) (hbl : b ∈ l)
     (hprodImpl : (l.map Nat.factorial).prod = n.descFactorial m) : False := by
-  exact logLogPow (2 ^ 11000) (fun _ hc _ ha => logLePadicValNat hc ha) n m b l hn hMulLtN hbmImpl differentiableOnEqExp
+  exact logLogPow (2 ^ 11000) (fun _ hc _ ha => logLePadicValNat hc ha) n m b l hn hMulLtN hbmImpl argumentInProof_397
     hl hbl hprodImpl
 
 end Corollaries

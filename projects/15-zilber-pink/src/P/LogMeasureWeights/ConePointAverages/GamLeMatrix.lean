@@ -169,11 +169,11 @@ theorem measurableConditionEqMin (hW : IooCondition) {U : Set ℝ} (hU : Measura
   have fx := (S.coneMatrixCondition hL).2 _ (coneSpanRange S hAlgDistinct (E := L))
   have fx' := (S.coneMatrixCondition hL).2 _ (coneSpanRange S ha' (E := L))
   have hFxInProof := (S.coneMatrixCondition hL).2 _ (coneSpanRange S ha (E := L))
-  have xEqZero := (S.coneMatrixCondition hL').2 _ (coneSpanRange S hFxInProof_2 (E := L'))
+  have argumentInProof_444 := (S.coneMatrixCondition hL').2 _ (coneSpanRange S hFxInProof_2 (E := L'))
   have closeInProof := (S.coneMatrixCondition hL').2 _ (coneSpanRange S hc' (E := L'))
   rw [spanRangeIdentity_6 S hb he hint hE hF, boxIdentity, ← matrixMatrixMembershipMem S hb θ hL, ← matrixMatrixMembershipMem S he θ hL', hA, hC]
   rw [hA] at hFxInProof
-  exact (distIdentity_2 hi fx.1 fx'.1 hFxInProof.1 fx.2 fx'.2 xEqZero.2 closeInProof.2).2.2.symm
+  exact (distIdentity_2 hi fx.1 fx'.1 hFxInProof.1 fx.2 fx'.2 argumentInProof_444.2 closeInProof.2).2.2.symm
 
 theorem gamLeMatrix (hW : IooCondition) {U : Set ℝ} (hU : MeasurableSet U) (hUI : U ⊆ windowRange p) {m : ℕ} (hm : m < n)
     (hk : 3 ≤ N.card) (hE : IsUniformLocal (pairVariables E₁ E₂)) {v : OnePoint (ZMod p)} {L L' : MixedSampleSpace → ZMod (p ^ n)} (hF : MatrixCondition_2 E₁ E₂ v L L')

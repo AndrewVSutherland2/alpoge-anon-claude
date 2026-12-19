@@ -22,34 +22,34 @@ structure matrixInProof_2 (y : MatrixMvPolynomialCondition n ℝ) (N : Seminorm 
   cs : ∀ u v, |u ⬝ᵥ matrixInProof_17 L y *ᵥ v| ≤ N u * N v
   z : ∀ v, N v ≤ 0 → v = 0
   colIdentity : ∀ v w, N (ad L ℝ v *ᵥ w) ≤ N v * N w
-  kl : ∀ u v, |u ⬝ᵥ isKillingDistinct L ℝ *ᵥ v| ≤ N u * N v
+  kl : ∀ u v, |u ⬝ᵥ killingMatrix L ℝ *ᵥ v| ≤ N u * N v
   J : ∀ w, N (ad L ℝ y *ᵥ w) ≤ N w
-  pp : ∀ v, PpImpl L y v → N (ad L ℝ v *ᵥ y) = N v ∧ N v ^ 2 = v ⬝ᵥ isKillingDistinct L ℝ *ᵥ v
+  pp : ∀ v, PpImpl L y v → N (ad L ℝ v *ᵥ y) = N v ∧ N v ^ 2 = v ⬝ᵥ killingMatrix L ℝ *ᵥ v
   top : ∀ v, (∀ w, N (ad L ℝ v *ᵥ w) ≤ N w) → N v ^ 2 ≤ n
   mulMemOfReal : ∀ v w, PpImpl L y v → PpImpl L y w → 2 * N (ad L ℝ v *ᵥ w) ^ 2 ≤ N v ^ 2 * N w ^ 2
-theorem idealIdentity_4 (u v : MatrixMvPolynomialCondition n ℝ) : u ⬝ᵥ matrixInProof_17 L y *ᵥ v = -(u ⬝ᵥ isKillingDistinct L ℝ *ᵥ matrixInProof_21 L y *ᵥ v) := by
+theorem idealIdentity_4 (u v : MatrixMvPolynomialCondition n ℝ) : u ⬝ᵥ matrixInProof_17 L y *ᵥ v = -(u ⬝ᵥ killingMatrix L ℝ *ᵥ matrixInProof_21 L y *ᵥ v) := by
   rw [mulVec_mulVec, ← dotProduct_neg, ← neg_mulVec, matrixInProof_17]
 theorem absLeOfSqLeSqPts {a b : ℝ} (h : a ^ 2 ≤ b ^ 2) (z : 0 ≤ b := by positivity) : a ≤ b := (abs_le_of_sq_le_sq' h z).2
-theorem matrixIdentity_1072 (h : y ∈ pts L) (v : MatrixMvPolynomialCondition n ℝ) : (ad L ℝ v)ᵀ * matrixInProof_17 L y = matrixInProof_17 L y * ad L ℝ (-(matrixInProof_21 L y *ᵥ v)) := by
-  rw [matrixInProof_17, mul_neg, ← mul_assoc, mulIdentity_13, matrixMapNegEq, neg_mul, neg_neg, neg_mul_neg, mul_assoc, mul_assoc, matrixInProof_71 h.1, sumIffAeval h]
-theorem existsMatrix_4 (h : y ∈ pts L) : ∃ N, matrixInProof_2 L y N := by
+theorem matrixIdentity_1072 (h : y ∈ periodPoints L) (v : MatrixMvPolynomialCondition n ℝ) : (ad L ℝ v)ᵀ * matrixInProof_17 L y = matrixInProof_17 L y * ad L ℝ (-(matrixInProof_21 L y *ᵥ v)) := by
+  rw [matrixInProof_17, mul_neg, ← mul_assoc, mulIdentity_13, matrixMapNegEq, neg_mul, neg_neg, neg_mul_neg, mul_assoc, mul_assoc, matrixInProof_71 h.1, mulVec_mulVec_eq_self h]
+theorem existsMatrix_4 (h : y ∈ periodPoints L) : ∃ N, matrixInProof_2 L y N := by
   obtain ⟨N, n1, n2Impl, toNNRealSubmodule⟩ := traceBound (matrixPosDef h)
-  have kl : ∀ u v, |u ⬝ᵥ isKillingDistinct L ℝ *ᵥ v| ≤ N u * N v := fun u v => by
+  have kl : ∀ u v, |u ⬝ᵥ killingMatrix L ℝ *ᵥ v| ≤ N u * N v := fun u v => by
     have := n2Impl u (matrixInProof_21 L y *ᵥ v)
-    rwa [idealIdentity_4, sumIffAeval h, abs_neg, (pow_left_inj₀ (apply_nonneg N (matrixInProof_21 L y *ᵥ v)) (apply_nonneg N v) two_ne_zero).1 (by
-      rw [n1, n1, idealIdentity_4, idealIdentity_4, sumIffAeval h, traceIdentityTraceMulCommEq])] at this
+    rwa [idealIdentity_4, mulVec_mulVec_eq_self h, abs_neg, (pow_left_inj₀ (apply_nonneg N (matrixInProof_21 L y *ᵥ v)) (apply_nonneg N v) two_ne_zero).1 (by
+      rw [n1, n1, idealIdentity_4, idealIdentity_4, mulVec_mulVec_eq_self h, traceIdentityTraceMulCommEq])] at this
   have j : ∀ w, N (ad L ℝ y *ᵥ w) ^ 2 = -(w ⬝ᵥ matrixInProof_17 L y *ᵥ ad L ℝ y *ᵥ ad L ℝ y *ᵥ w) := fun w => by
     rw [n1, countableLeIntermediateField (matrixIdentity_1072 h y), matrixEqY, matrixMapNegEq, neg_mulVec, mulVec_neg, dotProduct_neg]
-  have mulIdentity_5 : ∀ v, PpImpl L y v → N v ^ 2 = v ⬝ᵥ isKillingDistinct L ℝ *ᵥ v := fun v p => by rw [n1, idealIdentity_4, p, mulVec_neg, dotProduct_neg, neg_neg]
+  have mulIdentity_5 : ∀ v, PpImpl L y v → N v ^ 2 = v ⬝ᵥ killingMatrix L ℝ *ᵥ v := fun v p => by rw [n1, idealIdentity_4, p, mulVec_neg, dotProduct_neg, neg_neg]
   refine ⟨N, n1, n2Impl, fun v l => by_contra fun o => ?_, fun v w => absLeOfSqLeSqPts ?_, kl, fun w => absLeOfSqLeSqPts ?_, fun v p => ⟨?_, mulIdentity_5 v p⟩,
     fun v l => ?_, fun v w p q => ?_⟩
   · have : 0 < v ⬝ᵥ _ := (matrixPosDef h).dotProduct_mulVec_pos o
     rw [← n1, le_antisymm l (apply_nonneg N v)] at this
     simp at this
   · have := (toNNRealSubmodule _ _ (matrixIdentity_1072 h (-(matrixInProof_21 L y *ᵥ v)))).1 w
-    rwa [mulVec_neg, sumIffAeval h, neg_neg, ← traceIdentity, mulVec_neg, dotProduct_neg, ← idealIdentity_4, ← n1, ← mul_pow] at this
+    rwa [mulVec_neg, mulVec_mulVec_eq_self h, neg_neg, ← traceIdentity, mulVec_neg, dotProduct_neg, ← idealIdentity_4, ← n1, ← mul_pow] at this
   · have a := idealIdentity_4 (L := L) (y := y) w (matrixInProof_21 L y *ᵥ w)
-    rw [sumIffAeval h, matrixInProof_21, add_mulVec, one_mulVec, smul_mulVec, sq, ← mulVec_mulVec, mulVec_add, mulVec_smul, dotProduct_add,
+    rw [mulVec_mulVec_eq_self h, matrixInProof_21, add_mulVec, one_mulVec, smul_mulVec, sq, ← mulVec_mulVec, mulVec_add, mulVec_smul, dotProduct_add,
       dotProduct_smul, smul_eq_mul, ← n1] at a
     linarith [j w, (abs_le.1 (kl w w)).2]
   · refine (pow_left_inj₀ (apply_nonneg N _) (apply_nonneg N v) two_ne_zero).1 ?_
@@ -83,7 +83,7 @@ theorem subIdentity_50 (k : b ∈ fromBlocksIdentity L y) : primrecGtUnpair_2 L 
   have := (evalIff_5 (z := y) k).1 rfl
   rw [sub_mulVec, add_mulVec, one_mulVec, one_mulVec] at this
   rw [mulVec_sub]; linear_combination (norm := module) this
-theorem matrixInProof_2.xiImpl (m : matrixInProof_2 L y N) (h : y ∈ pts L) (p : PpImpl L y b) :
+theorem matrixInProof_2.xiImpl (m : matrixInProof_2 L y N) (h : y ∈ periodPoints L) (p : PpImpl L y b) :
     ‖star (Lie.xiImpl L y b) ⬝ᵥ (matrixInProof_17 L y).map ofReal *ᵥ Lie.xiImpl L y b‖ = 2 * N b ^ 2 := by
   have e : ∀ u v, star (comapIdentity u) ⬝ᵥ (matrixInProof_17 L y).map ofReal *ᵥ comapIdentity v = (u ⬝ᵥ matrixInProof_17 L y *ᵥ v : ℝ) := fun u v => by
     rw [← comapIdentityEqOfReal]; simp [comapIdentity, dotProduct]
@@ -95,7 +95,7 @@ theorem matrixInProof_2.xiImpl (m : matrixInProof_2 L y N) (h : y ∈ pts L) (p 
     dotProduct_smul, e, s b (_ *ᵥ b), ← m.sq, j, smul_eq_mul, star_def, conj_I]
   push_cast
   linear_combination -(N b : ℂ) ^ 2 * I_mul_I
-theorem matrixInProof_2.finrankIdentity (m : matrixInProof_2 L y N) (h : y ∈ pts L) (k : b ∈ fromBlocksIdentity L y) {s : ℕ} {t : Fin s → ℝ} {c} (f : Lie.subringInProof_4 L y b t c)
+theorem matrixInProof_2.finrankIdentity (m : matrixInProof_2 L y N) (h : y ∈ periodPoints L) (k : b ∈ fromBlocksIdentity L y) {s : ℕ} {t : Fin s → ℝ} {c} (f : Lie.subringInProof_4 L y b t c)
     (l : ∀ a, 1 - t a ^ 2 ≠ 0) : (∀ a, 2 ≤ N (c a) ^ 2) ∧ ∑ a, N (c a) ^ 2 ≤ n ∧ N (primrecGtUnpair_2 L y b - y) ^ 2 =
       ∑ a, 4 * (t a ^ 2 / (1 - t a ^ 2)) * (1 + 2 * (t a ^ 2 / (1 - t a ^ 2))) * N (c a) ^ 2 ∧
       (primrecGtUnpair_2 L y b - y) ⬝ᵥ matrixInProof_17 L y *ᵥ y = ∑ a, 2 * (t a ^ 2 / (1 - t a ^ 2)) * N (c a) ^ 2 := by
@@ -155,12 +155,12 @@ end
 variable {D : Dt} {x y : MatrixMvPolynomialCondition D.n ℝ}
 open AutomorphicForms.P in
 theorem subInProof_11 {b : MatrixMvPolynomialCondition D.n ℝ} (h : b ∈ Lie.tailGt D.L D.y₀) {s : ℕ} {t : Fin s → ℝ} {c} (f : Lie.subringInProof_4 D.L D.y₀ b t c)
-    (q : ∀ i, 0 < 1 - t i ^ 2) : AutomorphicForms.cardEqT D (primrecGtUnpair_2 D.L D.y₀ b) = ∏ a, (1 - t a ^ 2) ^ (c a ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ c a) := by
+    (q : ∀ i, 0 < 1 - t i ^ 2) : AutomorphicForms.cardEqT D (primrecGtUnpair_2 D.L D.y₀ b) = ∏ a, (1 - t a ^ 2) ^ (c a ⬝ᵥ killingMatrix D.L ℝ *ᵥ c a) := by
   obtain ⟨B, hB⟩ := fieldIdentity (D := D)
   have e := lieInProof_13 _ D.L _ D.mem b h s t c f B hB
   have a := detIdentity_9 hB (ringHomEqSupport D (Lie.expBound_7 D.L (Lie.xiImpl D.L D.y₀ b)) * Lie.expBound_7 D.L (Lie.xiImpl D.L D.y₀ b))
   rw [Matrix.mul_assoc (ringHomEqSupport _ _), ← Matrix.mul_assoc _ (ringHomEqSupport _ _), Matrix.mul_assoc _ _ (ringHomEqSupport _ _),
-    show ∀ M, isKillingDistinct D.L ℂ * ringHomEqSupport D M = Mᴴ * isKillingDistinct D.L ℂ from fun M => mul_nonsing_inv_cancel_left _ _ isUnitDet_3,
+    show ∀ M, killingMatrix D.L ℂ * ringHomEqSupport D M = Mᴴ * killingMatrix D.L ℂ from fun M => mul_nonsing_inv_cancel_left _ _ isUnitDet_3,
     ← Matrix.mul_assoc (of B)ᴴ, ← conjTranspose_mul, e] at a
   rw [ofApplyEqRange, E, lieIdentity D.mem ((lieIdentity_4 D.mem).le h)]
   refine (congrArg norm (mul_right_cancel₀ (SymplecticEmbeddingZilberPink.RankConjTransposeMulSelfMatrixConjTheory.cardEqT hB) a)).trans ?_
@@ -187,7 +187,7 @@ theorem topEqLam (hx : x ∈ D.X) (hy : y ∈ D.X) {c : ℕ} (hc : 8 * D.n < c) 
   rw [r, f4]
   exact ⟨this.1, this.2, sum_nonneg fun a _ => by have := q a; positivity⟩
 
-theorem matrixInProof_2.valuationLePow {N} (m : matrixInProof_2 D.L y N) (h : y ∈ pts D.L) {b} (k : b ∈ fromBlocksIdentity D.L y) : N b ^ 2 ≤ D.n ∧ N b ≤ N (primrecGtUnpair_2 D.L y b - y) := by
+theorem matrixInProof_2.valuationLePow {N} (m : matrixInProof_2 D.L y N) (h : y ∈ periodPoints D.L) {b} (k : b ∈ fromBlocksIdentity D.L y) : N b ^ 2 ≤ D.n ∧ N b ≤ N (primrecGtUnpair_2 D.L y b - y) := by
   have A : ∀ w, N (ad D.L ℝ b *ᵥ w) ≤ N w := fun w => absLeOfSqLeSqPts (by
     have : 0 ≤ w ⬝ᵥ (matrixInProof_17 D.L y * (1 - ad D.L ℝ b ^ 2)) *ᵥ w := ((lieIdentity_4 h).ge k).2.posSemidef.dotProduct_mulVec_nonneg w
     rwa [← mulVec_mulVec, sub_mulVec, one_mulVec, pow_two, ← mulVec_mulVec, mulVec_sub, dotProduct_sub, ← countableLeIntermediateField (k.1.sym h), ← m.sq,
@@ -229,7 +229,7 @@ theorem evalGt : InvariantKernel.CharZeroFamCondition_2 := fun _ => ⟨400, by n
   have e : ∀ v, derivLogDeriv D x v = N (v - x) ^ 2 := fun v => (m.sq _).symm
   have hValuePos_3 := apply_nonneg N (v - x)
   have η : N (v - x) ≤ 1 / 20 := absLeOfSqLeSqPts (by rw [e] at hvImpl; push_cast at hvImpl; linarith)
-  have H : ∀ z ∈ D.X, -(z ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ v) ≤ -(x ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ v) → N (z - x) ≤ 3 * N (v - x) := fun z hz l => by
+  have H : ∀ z ∈ D.X, -(z ⬝ᵥ killingMatrix D.L ℝ *ᵥ v) ≤ -(x ⬝ᵥ killingMatrix D.L ℝ *ᵥ v) → N (z - x) ≤ 3 * N (v - x) := fun z hz l => by
     obtain ⟨-, a, b⟩ := topEqLam hz hx (Nat.lt_succ_self _)
     have c : (z - x) ⬝ᵥ matrixInProof_17 D.L x *ᵥ x ≤ N (z - x) * N (v - x) := le_trans (by
       rw [idealIdentity_4, matrixEqY, mulVec_sub, dotProduct_sub, sub_dotProduct z x (_ *ᵥ v)]; linarith) (abs_le.1 (m.kl (z - x) (v - x))).2
@@ -238,8 +238,8 @@ theorem evalGt : InvariantKernel.CharZeroFamCondition_2 := fun _ => ⟨400, by n
     have := pow_le_pow_left₀ b (c.trans (mul_le_mul_of_nonneg_left η d)) 2
     by_contra o
     nlinarith
-  have cf : Continuous fun z => -(z ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ v) := (continuous_id.dotProduct continuous_const).neg
-  obtain ⟨y, ⟨hy, y1Impl⟩, aevalEqZero⟩ := (existsValuationSubringAlgebraMap (matrixPosDef h) ((1 + N x) ^ 2) (S := {z ∈ D.X | -(z ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ v) ≤ -(x ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ v)})
+  have cf : Continuous fun z => -(z ⬝ᵥ killingMatrix D.L ℝ *ᵥ v) := (continuous_id.dotProduct continuous_const).neg
+  obtain ⟨y, ⟨hy, y1Impl⟩, argumentInProof_447⟩ := (existsValuationSubringAlgebraMap (matrixPosDef h) ((1 + N x) ^ 2) (S := {z ∈ D.X | -(z ⬝ᵥ killingMatrix D.L ℝ *ᵥ v) ≤ -(x ⬝ᵥ killingMatrix D.L ℝ *ᵥ v)})
     ((isClosedIdentity D.mem).2.inter (isClosed_le cf continuous_const)) fun z hz => (m.sq z).ge.trans (pow_le_pow_left₀ (apply_nonneg _ _) (by
       have := map_add_le_add N (z - x) x
       rw [sub_add_cancel] at this
@@ -247,12 +247,12 @@ theorem evalGt : InvariantKernel.CharZeroFamCondition_2 := fun _ => ⟨400, by n
   have h' := yMemPts hy
   have y2 := H y hy y1Impl
   have hRLeY : ad D.L ℝ y *ᵥ v = 0 := eq_zero_of_mulVec_eq_zero (detNeZero h) (dotProduct_eq_zero _ fun w => by
-    have : -((ad D.L ℝ w * 1 + 1 * 0) *ᵥ y ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ v) = 0 := ArithmeticBoundConditionCondition.existsMonicNatDegree (ad D.L ℝ w) 0 1
-      ⟨⟨fun M => -(M *ᵥ y ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ v), fun A B => by rw [add_mulVec, add_dotProduct, neg_add]⟩, fun r A => by
+    have : -((ad D.L ℝ w * 1 + 1 * 0) *ᵥ y ⬝ᵥ killingMatrix D.L ℝ *ᵥ v) = 0 := ArithmeticBoundConditionCondition.existsMonicNatDegree (ad D.L ℝ w) 0 1
+      ⟨⟨fun M => -(M *ᵥ y ⬝ᵥ killingMatrix D.L ℝ *ᵥ v), fun A B => by rw [add_mulVec, add_dotProduct, neg_add]⟩, fun r A => by
         simp only [smul_mulVec, smul_dotProduct, smul_neg, RingHom.id_apply]⟩ fun s => by
       rw [smul_zero, NormedSpace.exp_zero, mul_one, mul_one, ← matrixMapSmulEq]
-      refine (congrArg (fun z => -(z ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ v)) (one_mulVec y)).trans_le ?_
-      exact (le_total _ _).elim (fun o => aevalEqZero ⟨expMembership _ hy, o⟩) y1Impl.trans
+      refine (congrArg (fun z => -(z ⬝ᵥ killingMatrix D.L ℝ *ᵥ v)) (one_mulVec y)).trans_le ?_
+      exact (le_total _ _).elim (fun o => argumentInProof_447 ⟨expMembership _ hy, o⟩) y1Impl.trans
     rwa [mul_one, mul_zero, add_zero, mulVecDotProductEq, neg_dotProduct, neg_neg, vecMulTransposeDotProductMulVecEq, neg_eq_zero, dotProduct_comm] at this)
   have maxInProof : ad D.L ℝ v *ᵥ y = 0 := by rw [mulVecDotProductEq, hRLeY, neg_zero]
   obtain ⟨N', m'⟩ := existsMatrix_4 h'

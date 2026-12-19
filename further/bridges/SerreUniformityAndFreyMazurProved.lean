@@ -12,6 +12,6 @@ theorem freyMazurRatAbove_agree :
 theorem theoremProved : SerreUniformityAndFreyMazur.Statement := by
   intro k l hk hl
   rw [serreUniformityRatAbove_agree, freyMazurRatAbove_agree]
-  exact Arithmetic.SubTranscendentalCondition.ToBlocksCondition.serreAndFreyMazurRatAbove hk hl
+  exact Arithmetic.EllipticCurveBounds.GaloisImageBounds.serreAndFreyMazurRatAbove hk hl
 
 end SerreUniformityAndFreyMazurProof

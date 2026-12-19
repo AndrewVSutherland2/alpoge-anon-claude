@@ -5,7 +5,7 @@ public import P.ArithmeticVariants.ParameterDependence.ConvLhsAsSumMap
 @[expose] public section
 
 noncomputable section
-namespace Arithmetic.Variants.Toolkit.ParameterDependence.ConstantHAbcStatementCondition
+namespace Arithmetic.Variants.Toolkit.ParameterDependence.Homogenization
 open Polynomial Arithmetic.V.EffectiveForm Arithmetic.Variants.Toolkit.ParameterDependence.SmulModByMonicModByMonicHomApplyTheory
 
 variable {τ ι : Type} [Fintype ι]
@@ -109,4 +109,4 @@ theorem sizedEvalDistinct {d b D : ℕ} (ρ : MvPolynomial ι ℤ) (hρ : Bounde
   have h := sizedMembership_3 ρ.support (fun m => ρ.coeff m) (e := D) hρ.2 _ htermImpl
   exact sizedInProof h le_rfl (by omega)
 
-end Arithmetic.Variants.Toolkit.ParameterDependence.ConstantHAbcStatementCondition
+end Arithmetic.Variants.Toolkit.ParameterDependence.Homogenization

@@ -3,7 +3,7 @@ import P.ArithmeticVariants.ExplicitTowerBounds.ElimSucc
 import P.ArithmeticVariants.ExplicitTowerBounds.BoundedDegree
 
 noncomputable section
-namespace Arithmetic.PointsImpl
+namespace Arithmetic.ExplicitTowerBounds
 open NumberField Height MvPolynomial Module Arithmetic.V Arithmetic.AllDegreesForm Arithmetic.AllDegreesForm.UniformVojtaSteps
 open Arithmetic.V.EffectiveForm (Exceptional)
 open AbcStatement (tower)
@@ -110,4 +110,4 @@ theorem unfoldLeSelfPow : TowerConditionTowerCondition_2 := by
   exact finitePlaceBound_7 (fun g => tower 3 (10 ^ 15 * ((g + 1) ^ 3 + 1) ^ 5) + 1) (hValuationIff_3 hS _ hF) hn hDerivativeIdentity_2
     (by omega) F hT₀ (UnivGcdCondition.logLeTower hS hn F) x
 
-end Arithmetic.PointsImpl
+end Arithmetic.ExplicitTowerBounds

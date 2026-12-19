@@ -8,14 +8,14 @@ public import P.GaloisGeometryBaseChange.MatrixMoveHeightBounds.IsRatExt
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 structure PairMemDomUpperData (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] extends SubmoduleMaskElimMaskData L where
   algebraMapInProof : ℝ
   m0 : ℕ
   algebraMapInProof_5 : ModelCondition toSubmoduleMaskElimMaskData algebraMapInProof m0
-  fueterPolyaConjectureStatement : IooCondition
+  window_spec : IooCondition
   core : ∀ P : Nat.Primes, Core (A.res P)
   digits : ∀ P : Nat.Primes, PrimeDigitModel (p := (P : ℕ)) (core P).W'
   sys : ∀ P : Nat.Primes, 7 ≤ (P : ℕ) → ArithmeticProofFramework.PrimePowerModules.PrimePowerFiltrationSystem (digits P)
@@ -31,7 +31,7 @@ structure PairMemDomUpperData (L : Type) [Field L] [NumberField L] [IsGalois ℚ
 namespace PairMemDomUpperData
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : PairMemDomUpperData L)
 
-def derivationInProof : ZeroFreeHalfPlane.PairMemDomUpperData := ⟨w.A, w.deg, w.bGt, w.exact, w.fueterPolyaConjectureStatement, w.core, w.digits, w.sys⟩
+def derivationInProof : ZeroFreeHalfPlane.PairMemDomUpperData := ⟨w.A, w.deg, w.bGt, w.exact, w.window_spec, w.core, w.digits, w.sys⟩
 
 open Classical in
 def fractionRingAlgebraMap (P : Nat.Primes) (n : ℕ) : 𝓞 L →+ ZMod ((P : ℕ) ^ n) :=
@@ -59,7 +59,7 @@ def DigitsCondition (P : Nat.Primes) (n : ℕ) [NeZero ((P : ℕ) ^ n)] (τ : �
 def NameSpanChartKindData (ω : TotalDegreeRegularCondition) (n : ℕ) (a : ℕ → ℝ → ℝ≥0) (β : L ≃ₐ[ℚ] L) {q : ℕ}
     (X : MixedSampleSpace → expIdentity w.D q) (x : w.W.M.F) (e τ ε : ℝ) : Prop :=
   ω.EvalGtNcardCondition ε fun P => ∀ E : MixedSampleSpace → ZMod ((P : ℕ) ^ n), w.DigitsCondition P n τ E (fun o => lieLeNorm (w.linearIndependentMemSubmodule β) (X o)) →
-    dist (w.polynomialIdentity P x) (w.derivationInProof.coneImpl P n a E) ≤ e
+    dist (w.polynomialIdentity P x) (w.derivationInProof.localDigitFiltration P n a E) ≤ e
 
 structure NeZeroSubmoduleZModDigitsData (ω : TotalDegreeRegularCondition) (β : L ≃ₐ[ℚ] L) (q : ℕ) [NeZero q] (n : ℕ)
     (a : ℕ → ℝ → ℝ≥0) (R B e τ ε : ℝ) where
@@ -72,4 +72,4 @@ structure NeZeroSubmoduleZModDigitsData (ω : TotalDegreeRegularCondition) (β :
 
 end PairMemDomUpperData
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

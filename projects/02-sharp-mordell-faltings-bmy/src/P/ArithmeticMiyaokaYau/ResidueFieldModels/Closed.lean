@@ -9,7 +9,7 @@ namespace Arithmetic.Parshin.Scheme
 open Module FunctionFieldCurves IntermediateField NumberField DynamicalSetting SmoothCurve KaehlerDifferential AlgebraicGeometry IsLocalRing
 open scoped Classical TensorProduct
 
-theorem closedInProof_22 : IsDiscreteValuationRingLinear → ClosedImpl → SubmoduleSpanCondition_13 → ValuationSubringAbsoluteValue → FinitePlaceValuationSubringCondition_2 := by
+theorem closedInProof_22 : IsDiscreteValuationRingLinear → AlmostAllCentersClosed → SubmoduleSpanCondition_13 → ValuationSubringAbsoluteValue → FinitePlaceValuationSubringCondition_2 := by
   intro hTB hHquot_2 hAlgebraMapMemO nonunitsInProof_2 F K₀ _ _ _ _ logHeightInProof_9 K _ _ _ _ _ _ _ _ X d hadj hx hD n' C l O _ n B θ ch s hONeTop hd hg hO toSInProof hA
   obtain ⟨ν, m, MatrixAevalIffCondition, hν, hm, hs, hBaseMembership, hvan, hcoImpl⟩ := hTB F K₀ logHeightInProof_9 O d hONeTop hd n B θ ch s _ hA
     fun w hw => (hAlgebraMapMemO F K₀ logHeightInProof_9 K X d hadj hx hD w).2.2 hw hg

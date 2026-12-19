@@ -31,22 +31,22 @@ include h
 theorem matrixGeneralLinearGroup : TagMatrixIccData r.matrixGeneralLinearGroup where
   matrixInProof_95 := h.matrixInProof_95.matrixGeneralLinearGroup
   tagMatrix b a m ξ finiteIndexInProof β β' θ hθ := by
-    have e : ∀ t : Tag E, (Tag.existsCharZeroIsAlgClosed ∘ fun o => o.elim t a) = fun o : Option _ => o.elim t.existsCharZeroIsAlgClosed (Tag.existsCharZeroIsAlgClosed ∘ a) :=
+    have e : ∀ t : Tag E, (Tag.neg ∘ fun o => o.elim t a) = fun o : Option _ => o.elim t.neg (Tag.neg ∘ a) :=
       fun t => funext fun o => by cases o <;> rfl
-    have := h.tagMatrix_2 (Tag.existsCharZeroIsAlgClosed ∘ a) (Tag.existsCharZeroIsAlgClosed ∘ b) m.transpose ξ finiteIndexInProof (-β) (-β') θ hθ
+    have := h.tagMatrix_2 (Tag.neg ∘ a) (Tag.neg ∘ b) m.transpose ξ finiteIndexInProof (-β) (-β') θ hθ
     rw [(by ring : (1 - θ) * -β + θ * -β' = -((1 - θ) * β + θ * β'))] at this
     simp only [PreorderMatrixColTagData.tagIdentity, e]
     exact this
   tagMatrix_2 b a m ξ finiteIndexInProof β β' θ hθ := by
-    have e : ∀ t : Tag E, (Tag.existsCharZeroIsAlgClosed ∘ fun o => o.elim t b) = fun o : Option _ => o.elim t.existsCharZeroIsAlgClosed (Tag.existsCharZeroIsAlgClosed ∘ b) :=
+    have e : ∀ t : Tag E, (Tag.neg ∘ fun o => o.elim t b) = fun o : Option _ => o.elim t.neg (Tag.neg ∘ b) :=
       fun t => funext fun o => by cases o <;> rfl
-    have := h.tagMatrix (Tag.existsCharZeroIsAlgClosed ∘ a) (Tag.existsCharZeroIsAlgClosed ∘ b) m.transpose ξ finiteIndexInProof (-β) (-β') θ hθ
+    have := h.tagMatrix (Tag.neg ∘ a) (Tag.neg ∘ b) m.transpose ξ finiteIndexInProof (-β) (-β') θ hθ
     rw [(by ring : (1 - θ) * -β + θ * -β' = -((1 - θ) * β + θ * β'))] at this
     simp only [PreorderMatrixColTagData.tagIdentity, e]
     exact this
   pair ξ ζ := by
     rw [norm_sub_rev, ← h.pair, PreorderMatrixColTagData.ackMembership, PreorderMatrixColTagData.tagIdentity, Matrix.transpose_one]
-    simp only [PreorderMatrixColTagData.ackMembership, Function.comp_def, Tag.existsCharZeroIsAlgClosed, neg_zero]
+    simp only [PreorderMatrixColTagData.ackMembership, Function.comp_def, Tag.neg, neg_zero]
 
 theorem ackMembershipEqExp (ξ ζ : E) (c d : ℝ) : r.ackMembership ⟨ζ, d⟩ ⟨ξ, c⟩ = Real.exp (c - d + ‖ξ - ζ‖ ^ 2 / 2) := by
   have hc := h.matrixInProof_95.col (fun _ : Unit => (⟨ζ, d⟩ : Tag E)) (fun _ : Unit => (⟨ξ, 0⟩ : Tag E)) 1 c
@@ -105,27 +105,27 @@ private def subInProof_152 : IsModularLatticeSupLeSupRightTheory.NormedAddCommGr
 
 private def subInProof_159 : IsModularLatticeSupLeSupRightTheory.NormedAddCommGroupInnerProductData_2 E (ρ.Sub Unit)ᵒᵈ where
   __ := (IsModularLatticeSupLeSupRightTheory.subInProof_129 ρ.M).evalIdentity_3
-  U t := OrderDual.toDual (ρ.K t.existsCharZeroIsAlgClosed)
-  K t := OrderDual.toDual (ρ.U t.existsCharZeroIsAlgClosed)
+  U t := OrderDual.toDual (ρ.K t.neg)
+  K t := OrderDual.toDual (ρ.U t.neg)
   monotoneInProof_7 _ _ h := ρ.monotoneInProof_10 ⟨h.1.symm, neg_le_neg h.2⟩
   monotoneInProof_10 _ _ h := ρ.monotoneInProof_7 ⟨h.1.symm, neg_le_neg h.2⟩
-  pair ξ ζ c d := (ρ.relEqENNReal_3 _ _).trans (by rw [Tag.existsCharZeroIsAlgClosed, Tag.existsCharZeroIsAlgClosed, h.ackMembershipEqExp, norm_sub_rev]; congr 2; ring)
+  pair ξ ζ c d := (ρ.relEqENNReal_3 _ _).trans (by rw [Tag.neg, Tag.neg, h.ackMembershipEqExp, norm_sub_rev]; congr 2; ring)
   addLeLow ξ finiteIndexInProof c c' θ hθ := by
     rintro _ ⟨κ, _, b, rfl⟩
-    exact (h.addBound_219 ρ ξ finiteIndexInProof (-c) (-c') hθ (Tag.existsCharZeroIsAlgClosed ∘ b)).trans (ρ.monotoneInProof_10 ⟨rfl, by simp only [Tag.existsCharZeroIsAlgClosed]; linarith⟩)
+    exact (h.addBound_219 ρ ξ finiteIndexInProof (-c) (-c') hθ (Tag.neg ∘ b)).trans (ρ.monotoneInProof_10 ⟨rfl, by simp only [Tag.neg]; linarith⟩)
   addBound_219 ζ ζ' d d' θ hθ := by
     rintro _ ⟨ι, _, a, rfl⟩
-    have := h.addLeLow ρ ζ ζ' (-d) (-d') hθ (Tag.existsCharZeroIsAlgClosed ∘ a)
+    have := h.addLeLow ρ ζ ζ' (-d) (-d') hθ (Tag.neg ∘ a)
     rw [(by ring : (1 - θ) * -d + θ * -d' = -((1 - θ) * d + θ * d'))] at this
     exact this
   scale u c := by
     rintro _ ⟨κ, _, b, rfl⟩
-    have := IsModularLatticeSupLeSupRightTheory.relEqOfReal_2 h.matrixInProof_95 ρ (-c) (Tag.existsCharZeroIsAlgClosed ∘ b) (fun _ : Unit => u.existsCharZeroIsAlgClosed)
+    have := IsModularLatticeSupLeSupRightTheory.relEqOfReal_2 h.matrixInProof_95 ρ (-c) (Tag.neg ∘ b) (fun _ : Unit => u.neg)
     simp only [PreorderSubMonotoneTagData.low, univ_unique, inf_singleton, Function.comp_apply, neg_neg, ← IsModularLatticeSupLeSupRightTheory.tagNegAddEq] at this
     exact this
   shift u₀ u₁ u k _ _ b i hi c := by
     have := IsModularLatticeSupLeSupRightTheory.relIdentity_44 (IsModularLatticeSupLeSupRightTheory.pullEqMul_2 h.matrixInProof_95 (-c)) ρ (ρ.pull (IsModularLatticeSupLeSupRightTheory.tagInProof_5 E (-c)) (IsModularLatticeSupLeSupRightTheory.tagInProof_5 E (-c)))
-      u₀.existsCharZeroIsAlgClosed u₁.existsCharZeroIsAlgClosed u.existsCharZeroIsAlgClosed k.existsCharZeroIsAlgClosed (Tag.existsCharZeroIsAlgClosed ∘ b) i ⟨hi.1.symm, neg_le_neg hi.2⟩
+      u₀.neg u₁.neg u.neg k.neg (Tag.neg ∘ b) i ⟨hi.1.symm, neg_le_neg hi.2⟩
     simp only [Function.comp_def, IsModularLatticeSupLeSupRightTheory.tagNegAddEq]
     exact this
 
@@ -143,7 +143,7 @@ theorem lowBound_6 (ξ e : E) (c β : ℝ) (b : κ → Tag E) :
 theorem addBound_230 (ζ e : E) (d β : ℝ) (a : ι → Tag E) :
     (ρ.high a ⊓ ρ.K ⟨ζ + e, d - β⟩ ⊔ ρ.K ⟨ζ, d⟩) ⊓ (ρ.high a ⊓ ρ.K ⟨ζ - e, d + β⟩ ⊔ ρ.K ⟨ζ, d⟩) ≤ ρ.K ⟨ζ, d⟩ := by
   have hS : IsModularLatticeSupLeSupRightTheory.NumberFieldLogHeightCondition_3 (h.subInProof_159 ρ).K (OrderDual.toDual (ρ.high a)) :=
-    ⟨_, _, Tag.existsCharZeroIsAlgClosed ∘ a, congrArg (fun a => OrderDual.toDual (ρ.high a)) (funext fun i => Tag.ext rfl (neg_neg _).symm)⟩
+    ⟨_, _, Tag.neg ∘ a, congrArg (fun a => OrderDual.toDual (ρ.high a)) (funext fun i => Tag.ext rfl (neg_neg _).symm)⟩
   have key : (ρ.K ⟨ζ, - -d⟩ ⊓ ρ.high a ⊔ ρ.K ⟨ζ + e, -(-d - -β)⟩ ⊓ ρ.high a) ⊓
       (ρ.K ⟨ζ, - -d⟩ ⊓ ρ.high a ⊔ ρ.K ⟨ζ - e, -(-d + -β)⟩ ⊓ ρ.high a) ≤ ρ.K ⟨ζ, - -d⟩ :=
     (h.subInProof_159 ρ).split ζ e (-d) (-β) hS

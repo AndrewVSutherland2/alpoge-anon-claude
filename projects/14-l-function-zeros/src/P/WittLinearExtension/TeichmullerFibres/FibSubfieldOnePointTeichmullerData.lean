@@ -5,7 +5,7 @@ public import P.WittLinearExtension.TeichmullerFibres.OnePointEqSubmonoidEnd
 public import P.WittLinearExtension.TeichmullerFibres.SubgroupSubGt2
 public import P.WittLinearExtension.TeichmullerFibres.GamEqZero
 public import P.WittLinearExtension.TeichmullerFibres.HcellTsubMul
-public import P.Framework.SubmoduleSystems.FiniteMassSystems.ComapSubmodule2
+public import P.Framework.SubmoduleSystems.FiniteMassSystems.CompHom
 
 @[expose] public section
 
@@ -29,9 +29,9 @@ structure FibSubfieldOnePointTeichmullerData (ξ : SubmoduleZModCarrier W (m + 1
   fib : ∀ s : (PrimeFieldClosure p)ˣ, (s : PrimeFieldClosure p) ≠ 1 →
     η.ringHomBound ((s : PrimeFieldClosure p) : OnePoint (PrimeFieldClosure p)) = ξ (encodeBound ι r) (matrixInProof_53 r (WittVector.teichmuller p (s : PrimeFieldClosure p))) (evalEqZero_2 (m + 1) c)
   encardIdentity : submonoidEnd.isIntegralToSubring ((0 : PrimeFieldClosure p) : OnePoint (PrimeFieldClosure p)) (powBoundFinsuppSingle hφ (X := X) r).up η =
-    -conePairing (powBoundFinsuppSingle hφ (X := X) r).totalDegreeIffEval (gamEncodeBound (U := U) (m := m) S ι c)
-  hSubmonoidEndEqMatrix : submonoidEnd.isIntegralToSubring OnePoint.infty (powBoundFinsuppSingle hφ (X := X) r).totalDegreeIffEval η = -conePairing (powBoundFinsuppSingle hφ (X := X) r).up (gamEncodeBound (U := U) (m := m) S ι c)
-  dg : η.ringHomEqSupport ≤ -conePairing (powBoundFinsuppSingle hφ (X := X) r).up (gamEncodeBound (U := U) (m := m) S ι c) - conePairing (powBoundFinsuppSingle hφ (X := X) r).totalDegreeIffEval (gamEncodeBound (U := U) (m := m) S ι c)
+    -conePairing (powBoundFinsuppSingle hφ (X := X) r).down (gamEncodeBound (U := U) (m := m) S ι c)
+  hSubmonoidEndEqMatrix : submonoidEnd.isIntegralToSubring OnePoint.infty (powBoundFinsuppSingle hφ (X := X) r).down η = -conePairing (powBoundFinsuppSingle hφ (X := X) r).up (gamEncodeBound (U := U) (m := m) S ι c)
+  dg : η.ringHomEqSupport ≤ -conePairing (powBoundFinsuppSingle hφ (X := X) r).up (gamEncodeBound (U := U) (m := m) S ι c) - conePairing (powBoundFinsuppSingle hφ (X := X) r).down (gamEncodeBound (U := U) (m := m) S ι c)
 
 theorem existsMeasurePrimeGam (hr : 1 ≤ r) (hU : IsOpen U) (hUI : U ⊆ windowRange p) (ok : SubringLamCondition p (gam U) lam)
     (hξ : LamGamCondition S U lam m ξ)

@@ -18,12 +18,12 @@ variable {k L : Type} [Field k] [IsAlgClosed k] [CharZero k] [Field L] [Algebra 
 private theorem valuationIdentityLeNatDegree {U V : L} {G : k[X][Y]} (hplImpl : TranscendentalTranscendentalMonic U V G) {P : valuationSubringInProof k L}
     (hU : P.1 U ≤ 1) : valuationIdentity_12 k U P ≤ G.natDegree - 1 := by
   have hs := valuationSubringInProof.specMapIdentity P hU
-  have rEqZero : U - algebraMap k L (P.ev U) ≠ 0 := fun h0 =>
+  have argumentInProof_438 : U - algebraMap k L (P.ev U) ≠ 0 := fun h0 =>
     hplImpl.transcendental (by rw [sub_eq_zero.1 h0]; exact isAlgebraic_algebraMap _)
-  have hpos : 0 < P.valuationIdentity (U - algebraMap k L (P.ev U)) := (P.valuationIdentityPos rEqZero).2 hs
+  have hpos : 0 < P.valuationIdentity (U - algebraMap k L (P.ev U)) := (P.valuationIdentityPos argumentInProof_438).2 hs
   have hle := valuationIdentityLeFinrank hplImpl.transcendental P (P.ev U)
   rw [← hplImpl.natDegree_eq] at hle
-  have hordImpl := (valuationIdentityDistinct_2 P rEqZero (Int.cast_ne_zero.2 hpos.ne')).2
+  have hordImpl := (valuationIdentityDistinct_2 P argumentInProof_438 (Int.cast_ne_zero.2 hpos.ne')).2
   rw [map_sub, Derivation.map_algebraMap, sub_zero] at hordImpl
   rw [valuationIdentity_12, hordImpl]
   omega

@@ -150,7 +150,7 @@ private lemma isEvenlyCoveredToIsEvenlyCovered {m : ℕ} (U : SpaceMvPolynomialI
     isOpen_univ, (Homeomorph.prodUnique _ Unit).symm, fun _ => rfl⟩
 
 private lemma dimBound_48 (l : ModelCondition) (logBound_15 : TopologicalSpaceIccCondition) (diamondInProof_3 : TopologicalSpaceDimCondition_2) (U : SpaceMvPolynomialIsCoveringMapOnData X (n + 1))
-    (hU : U.IsConnectedCondition) {φ β : X → ℝ} (hφ : U.ContinuousOnClosedBallCondition φ) (hβ : U.ContinuousOnClosedBallCondition β) (effectiveForm_25 : U.EffectiveFormImpl β) {t : ℝ} (ht : 0 ≤ t)
+    (hU : U.IsConnectedCondition) {φ β : X → ℝ} (hφ : U.ContinuousOnClosedBallCondition φ) (hβ : U.ContinuousOnClosedBallCondition β) (effectiveForm_25 : U.IsEffective β) {t : ℝ} (ht : 0 ≤ t)
     {ε ε' : ℝ} (hLtInProof_22 : ε < ε') : ∀ᶠ s : ℝ in atTop,
       dim (U.countableLeIntermediateField (s • (φ + ε • U.α))) ≤ dim (U.countableLeIntermediateField (s • ((φ + t • β) + ε' • U.α))) := by
   obtain ⟨k, hk, h, hh, hNeInProof⟩ := effectiveForm_25
@@ -190,7 +190,7 @@ private lemma dimBound_48 (l : ModelCondition) (logBound_15 : TopologicalSpaceIc
   nlinarith
 
 private lemma integralIdentityBound_7 (l : ModelCondition) (logBound_15 : TopologicalSpaceIccCondition) (diamondInProof_3 : TopologicalSpaceDimCondition_2) (U : SpaceMvPolynomialIsCoveringMapOnData X (n + 1))
-    (hU : U.IsConnectedCondition) {φ β : X → ℝ} (hφ : U.ContinuousOnClosedBallCondition φ) (hβ : U.ContinuousOnClosedBallCondition β) (effectiveForm_25 : U.EffectiveFormImpl β) {t : ℝ} (ht : 0 ≤ t) :
+    (hU : U.IsConnectedCondition) {φ β : X → ℝ} (hφ : U.ContinuousOnClosedBallCondition φ) (hβ : U.ContinuousOnClosedBallCondition β) (effectiveForm_25 : U.IsEffective β) {t : ℝ} (ht : 0 ≤ t) :
     U.integralIdentity φ ≤ U.integralIdentity (φ + t • β) := by
   refine aLeIntegralIdentity U _ fun η hη => (integralIdentityBound_8 U φ (half_pos hη)).trans ?_
   exact limsupLeLimsupFactorialLe l U hU.1 (Submodule.add_mem _ hφ (Submodule.smul_mem _ _ hβ)) _ _
@@ -201,7 +201,7 @@ private lemma indicatorInProof_10 {m : ℕ} (U : SpaceMvPolynomialIsCoveringMapO
   refine (hf O σ hσ).congr fun ξ hξ => ?_
   simp only [Function.comp_apply, Set.indicator_of_mem (hσ.2.2 ξ hξ).1]
 
-private lemma effectiveForm_21 {m : ℕ} (U : SpaceMvPolynomialIsCoveringMapOnData X m) (hU : U.IsConnectedCondition) {B : X → ℝ} (hB : U.LinearIndependentCondition B) : U.EffectiveFormImpl B := by
+private lemma effectiveForm_21 {m : ℕ} (U : SpaceMvPolynomialIsCoveringMapOnData X m) (hU : U.IsConnectedCondition) {B : X → ℝ} (hB : U.LinearIndependentCondition B) : U.IsEffective B := by
   obtain ⟨r, W, hW, hpos⟩ := hB
   obtain ⟨x, hx⟩ := hU.2.nonempty
   obtain ⟨i, hi⟩ : ∃ i, W i x ≠ 0 := by
@@ -214,7 +214,7 @@ private lemma effectiveForm_21 {m : ℕ} (U : SpaceMvPolynomialIsCoveringMapOnDa
     exact Finset.single_le_sum (f := fun j => ‖W j y‖ ^ 2) (fun j _ => by positivity) (Finset.mem_univ i)
   · simpa [Set.indicator_of_mem hx] using congrFun h0 x
 
-private lemma effectiveForm_12 {m : ℕ} (U : SpaceMvPolynomialIsCoveringMapOnData X m) (hU : U.IsConnectedCondition) {φ : X → ℝ} (h : U.Le 0 φ) : U.EffectiveFormImpl φ := by
+private lemma effectiveForm_12 {m : ℕ} (U : SpaceMvPolynomialIsCoveringMapOnData X m) (hU : U.IsConnectedCondition) {φ : X → ℝ} (h : U.Le 0 φ) : U.IsEffective φ := by
   obtain ⟨C, hC⟩ := h
   obtain ⟨x, hx⟩ := hU.2.nonempty
   refine ⟨1, one_pos, U.Ω.indicator 1, ⟨indicatorInProof_10 U fun O σ _ => differentiableOn_const 1,
@@ -229,18 +229,18 @@ private lemma fNeZero_8 {A : Set (X → ℂ)} (h : dim A ≠ 0) : ∃ f ∈ A, f
   exact h (by rw [dim, Submodule.span_eq_bot.2 h', finrank_bot])
 
 private lemma effectiveForm_23 (diamondInProof_5 : TopologicalSpaceAtTopCondition) (U : SpaceMvPolynomialIsCoveringMapOnData X (n + 1)) (hU : U.MvPolynomialEvalCondition) {φ : X → ℝ}
-    (hφ : U.ContinuousOnClosedBallCondition φ) (hvImpl : 0 < U.integralIdentity φ) {ε : ℝ} (hε : 0 < ε) : U.EffectiveFormImpl (φ + ε • U.α) := by
+    (hφ : U.ContinuousOnClosedBallCondition φ) (hvImpl : 0 < U.integralIdentity φ) {ε : ℝ} (hε : 0 < ε) : U.IsEffective (φ + ε • U.α) := by
   obtain ⟨k, hk, hk1Impl⟩ := (((diamondInProof_5 n X U φ (U.integralIdentity φ / 2) hU hφ).2 (half_lt_self hvImpl) ε hε).and_eventually
     (eventually_ge_atTop 1)).exists
-  obtain ⟨f, hf, rEqZero⟩ := fNeZero_8 fun h0 => by
+  obtain ⟨f, hf, argumentInProof_438⟩ := fNeZero_8 fun h0 => by
     rw [h0] at hk
     have : 0 < U.integralIdentity φ / 2 * (k : ℝ) ^ (n + 1) := mul_pos (half_pos hvImpl) (pow_pos (by exact_mod_cast hk1Impl) _)
     simp at hk
     linarith
-  exact ⟨k, hk1Impl, f, hf, rEqZero⟩
+  exact ⟨k, hk1Impl, f, hf, argumentInProof_438⟩
 
 private lemma effectiveForm_24 (l : ModelCondition) (logBound_15 : TopologicalSpaceIccCondition) {m : ℕ} (U : SpaceMvPolynomialIsCoveringMapOnData X m) (hU : U.MvPolynomialEvalCondition) {φ : X → ℝ}
-    (hφ : U.ContinuousOnClosedBallCondition φ) {c : ℝ} (hc : 0 < c) (he : U.EffectiveFormImpl φ) {ε : ℝ} (hε : 0 < ε) : U.EffectiveFormImpl (c • φ + ε • U.α) := by
+    (hφ : U.ContinuousOnClosedBallCondition φ) {c : ℝ} (hc : 0 < c) (he : U.IsEffective φ) {ε : ℝ} (hε : 0 < ε) : U.IsEffective (c • φ + ε • U.α) := by
   obtain ⟨k, hk, h, ⟨t2SpaceInProof_4, hz, C, hC⟩, h0⟩ := he
   have hα : U.ContinuousOnClosedBallCondition U.α := Submodule.subset_span (l.detIdentityZeroLeOne m X U hU).2.2.2.2.2.2.1
   have hχ : U.ContinuousOnClosedBallCondition ((k : ℝ) • φ) := Submodule.smul_mem _ _ hφ
@@ -282,13 +282,13 @@ private lemma effectiveForm_24 (l : ModelCondition) (logBound_15 : TopologicalSp
     ⟨⟨_, Submodule.subset_span hg⟩, fun h' => h0 (funext fun y => by
       have := congrFun (congrArg Subtype.val h') y
       simpa using this)⟩
-  obtain ⟨f, hf, rEqZero⟩ := fNeZero_8
+  obtain ⟨f, hf, argumentInProof_438⟩ := fNeZero_8
     (((hc₀ ψ hψ t ht).2.trans_lt' hpos).ne' : dim (U.isBoundedAtImInftyGtModularForm (ψ + (c₀ : ℝ) • U.α)) ≠ 0)
-  refine ⟨k', Nat.succ_pos _, f, ?_, rEqZero⟩
+  refine ⟨k', Nat.succ_pos _, f, ?_, argumentInProof_438⟩
   simpa [ψ] using hf
 
 private lemma effectiveForm_13 (l : ModelCondition) {m : ℕ} (U : SpaceMvPolynomialIsCoveringMapOnData X m) (hU : U.IsConnectedCondition) {φ : X → ℝ} (hφ : U.ContinuousOnClosedBallCondition φ) :
-    ∃ c : ℕ, U.EffectiveFormImpl ((c : ℝ) • U.α - φ) := by
+    ∃ c : ℕ, U.IsEffective ((c : ℝ) • U.α - φ) := by
   have hmodImpl := l.detIdentityZeroLeOne m X U hU.1
   obtain ⟨a, C, hC⟩ := (hmodImpl.2.2.2.2.2.2.2.2 φ hφ).2
   obtain ⟨x, hx⟩ := hU.2.nonempty

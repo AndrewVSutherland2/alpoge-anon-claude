@@ -129,13 +129,13 @@ theorem inj {L' : Type} [Field L'] [Algebra k L'] {ξ : ν → L} {finiteIndexIn
     (N : ∀ P : MvPolynomial ν k, aeval finiteIndexInProof P = 0 → O.valuation (aeval ξ P) < 1)
     (U : ∀ Q : MvPolynomial σ k, Q ≠ 0 → O.valuation (aeval (ξ ∘ f) Q) = 1) (P : MvPolynomial ν k)
     (h : O.valuation (aeval ξ P) < 1) : aeval finiteIndexInProof P = 0 := by
-  by_contra finsuppStrictBound
+  by_contra argumentInProof_399
   have a : ∀ P : MvPolynomial ν k, IsAlgebraic (aeval (finiteIndexInProof ∘ f) : _ →ₐ[k] L').range (aeval finiteIndexInProof P) := fun P => by
     induction P using MvPolynomial.induction_on with
     | C a => rw [aeval_C]; exact isAlgebraic_algebraMap (algebraMap k (aeval (finiteIndexInProof ∘ f) : _ →ₐ[k] L').range a)
     | add p q hp hq => rw [map_add]; exact hp.add hq
     | mul_X p i hp => rw [map_mul, aeval_X]; exact hp.mul (al i)
-  obtain ⟨t, mt, ⟨_, Q, rfl⟩, tendstoGtAtTop, e⟩ := (a P).exists_nonzero_eq_adjoin_mul (mem_nonZeroDivisors_of_ne_zero finsuppStrictBound)
+  obtain ⟨t, mt, ⟨_, Q, rfl⟩, tendstoGtAtTop, e⟩ := (a P).exists_nonzero_eq_adjoin_mul (mem_nonZeroDivisors_of_ne_zero argumentInProof_399)
   obtain ⟨T, rfl⟩ : t ∈ (aeval finiteIndexInProof : _ →ₐ[k] L').range := Algebra.adjoin_induction (fun x hx => ⟨P, hx.symm⟩)
     (fun ⟨_, Q, e⟩ => ⟨rename f Q, (aeval_rename _ _ _).trans e⟩) (fun _ _ _ _ => add_mem) (fun _ _ _ _ => mul_mem) mt
   have := N (P * T - rename f Q) (by rw [map_sub, map_mul, aeval_rename]; exact sub_eq_zero.2 e)
@@ -238,7 +238,7 @@ theorem sMemEval (c : ι → Ω) (top : IntermediateField.adjoin k (range c) = �
       MvPolynomial.ext _ _ fun α => by rw [coeff_map]; exact z α, map_zero])
   choose α hα using this
   refine ⟨∏ j, (sumAlgEquiv k σ ι (D j)).coeff (α j), by rw [map_prod]; exact Finset.prod_ne_zero_iff.2 fun j _ => hα j,
-    fun c' L' _ _ finiteIndexInProof s0 spec pts valuationSubringRatFunc_4 k₀ c₀ => ?_⟩
+    fun c' L' _ _ finiteIndexInProof s0 spec argumentInProof_498 valuationSubringRatFunc_4 k₀ c₀ => ?_⟩
   rw [map_prod, Finset.prod_ne_zero_iff] at s0
   obtain ⟨O, rfl, G⟩ := ValuationHeightToolkit.comapEqMvPolynomial valuationSubringRatFunc_4 _ ind
   have v := comapAlgebraMap_2 (algebraMap Ω L) O
@@ -269,7 +269,7 @@ theorem sMemEval (c : ι → Ω) (top : IntermediateField.adjoin k (range c) = �
   have hξ : ∀ j, ξ j ∈ O := fun j => pNeNatDegree _ (evalEqMatrix hk (Sum.forall.2 ⟨fun i => (O.valuation_le_one_iff _).1 (by
     simpa using (U (X i) (X_ne_zero i)).le), isAdicCompleteSpan⟩)) (mvPolynomialInProof_5 j) (e j) (submoduleZMod_60 j)
   have N : ∀ P : MvPolynomial ν k, aeval finiteIndexInProof P = 0 → O.valuation (aeval ξ P) < 1 := fun P z =>
-    spanBound hk hc hξ P fun x hx => pts x hx P z
+    spanBound hk hc hξ P fun x hx => argumentInProof_498 x hx P z
   have cp : ∀ {M : Type} (a : ι → M) (b : ν → M), Sum.elim a b ∘ Sum.elim (.inr ∘ f) .inl = Sum.elim (b ∘ f) a := fun a b =>
     funext fun o => by cases o <;> rfl
   refine ⟨O, rfl, hξ, fun P => ⟨inj hk hξ f (fun j => ?_) N U P, N P⟩, fun τ t ht P p0 => ?_⟩
@@ -338,7 +338,7 @@ theorem pre {R μ : Type} [Field R] [Finite μ] [Algebra Ω R] [Algebra R L] [Al
   obtain ⟨s, s0, h⟩ := sMemEval c top ξ (Subtype.val : Y → ν) i1Impl al
   have ev : ∀ P : MvPolynomial μ k, algebraMap R L (aeval η P) = aeval ξ (rename e P) := fun P => by
     rw [aeval_rename, ← aeval_algebraMap_apply, show algebraMap R L ∘ η = ξ ∘ e from funext hη]
-  refine ⟨s, s0, fun c' L' _ _ finiteIndexInProof s1 spec pts => ⟨fun P z => ?_, fun eq P => ?_, fun valuationSubringRatFunc_4 k₀ c₀ => ?_⟩⟩
+  refine ⟨s, s0, fun c' L' _ _ finiteIndexInProof s1 spec argumentInProof_498 => ⟨fun P z => ?_, fun eq P => ?_, fun valuationSubringRatFunc_4 k₀ c₀ => ?_⟩⟩
   · have := spec (rename .inl P) (by rw [aeval_rename, Sum.elim_comp_inl, aeval_algebraMap_apply, z, map_zero])
     rwa [aeval_rename, Sum.elim_comp_inl, aeval_algebraMap_apply, _root_.map_eq_zero] at this
   · rw [← _root_.map_eq_zero (algebraMap R L), ev, ← aeval_rename]
@@ -348,9 +348,9 @@ theorem pre {R μ : Type} [Field R] [Finite μ] [Algebra Ω R] [Algebra R L] [Al
       rwa [aeval_rename, Sum.elim_comp_inr] at this
     by_contra n
     exact (spanBound (O := ⊤) (fun _ => ValuationSubring.mem_top _) (c := algebraMap Ω L ∘ c) (c' := c') (fun i => by
-      simp [eq i, ← IsScalarTower.algebraMap_apply]) (fun _ => ValuationSubring.mem_top _) _ fun x hx => pts x hx _ z).ne
+      simp [eq i, ← IsScalarTower.algebraMap_apply]) (fun _ => ValuationSubring.mem_top _) _ fun x hx => argumentInProof_498 x hx _ z).ne
         (detNeAlgebraMap n (ValuationSubring.mem_top _) (ValuationSubring.mem_top _))
-  obtain ⟨O, rfl, hξ, N, U⟩ := h c' L' finiteIndexInProof s1 spec pts valuationSubringRatFunc_4 k₀ c₀
+  obtain ⟨O, rfl, hξ, N, U⟩ := h c' L' finiteIndexInProof s1 spec argumentInProof_498 valuationSubringRatFunc_4 k₀ c₀
   have v := comapAlgebraMap_2 (algebraMap R L) O
   refine ⟨O.comap (algebraMap R L), fun a ha => v.lt_one_iff_lt_one.2 ?_, fun m => (hη m ▸ hξ (e m) : algebraMap R L (η m) ∈ O),
     fun P => v.lt_one_iff_lt_one.trans ?_, fun τ t i ht P p0 n => v.eq_one_iff_eq_one.2 ?_⟩

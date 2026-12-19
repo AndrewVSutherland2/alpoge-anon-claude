@@ -1,4 +1,4 @@
-import P.PureShimuraVarieties.ProjectiveEmbeddings.StatementEqProofType
+import P.PureShimuraVarieties.ProjectiveEmbeddings.ExistsTranslateEqOfSaturationEq
 import P.PureShimuraVarieties.ProjectiveEmbeddings.AMemAlgebraicClosure
 
 set_option autoImplicit false

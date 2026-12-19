@@ -26,7 +26,7 @@ private theorem dEqE_5 {d e : ℕ} {x : FractionRingSubalgebraOpensCarrier g} (h
   simp only [↓reduceIte] at h
   exact hx h
 
-private theorem oneLePow_9 {G : ℕ → ℕ} (hG : ValuationCondition G) (s : ℕ) : 1 ≤ G^[2] s ∧ s ≤ G^[2] s := by
+private theorem oneLePow_9 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (s : ℕ) : 1 ≤ G^[2] s ∧ s ≤ G^[2] s := by
   have hle : ∀ b, b + 2 ≤ G b := fun b => (Nat.le_self_pow (by omega) (b + 2)).trans (hG.2 b)
   simp only [Function.iterate_succ, Function.iterate_zero, Function.comp_apply, Function.id_def]
   constructor <;> linarith [hle s, hle (G s)]
@@ -60,7 +60,7 @@ private theorem isWeightedHomogeneousEqAlgebraMap_2 {P : GenRootAlgebraMapWeight
     have h := isWeightedHomogeneous_X ℤ P.expBound (Sum.inr y : P.CardCarrier)
     rwa [show P.expBound (Sum.inr y) = d from hwt] at h
 
-theorem mvPolynomialEqAlgebraMap_17 {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : ArithmeticAbelianHeightsCondition_8 G) {P : GenRootAlgebraMapWeightedData g M} {s : ℕ}
+theorem mvPolynomialEqAlgebraMap_17 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hT : ArithmeticAbelianHeightsCondition_8 G) {P : GenRootAlgebraMapWeightedData g M} {s : ℕ}
     (hP : LevelSizedElimConeData P s) (hgood : ArithmeticAbelianHeightsCondition_13 g M) :
     ∃ c : ℕ, 0 < c ∧ c ≤ G^[2] s ∧ ∃ W : Frame g M → MvPolynomial P.CardCarrier ℤ,
       (∀ f, (W f).IsWeightedHomogeneous P.expBound (arithmeticAbelianHeights_2 g) ∧ Bounded (G^[2] s) (W f)) ∧

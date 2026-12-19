@@ -248,11 +248,11 @@ theorem tendstoGtAtTop_41 (u : ℕ → L2Filtration L)
       ((eventually_ge_atTop m).mono fun j hj => (eNNRealBound_27 _ _).trans
         (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_left (h m m j le_rfl hj).le
           (Real.sqrt_nonneg _))))
-  have hAlgebraMapNeZero : Tendsto (fun m => ∫ a, rankDistance ((u m).step a) ((L2Filtration.ofIsL2Filtration y hy).step a)) atTop (𝓝 0) :=
+  have argumentInProof_405 : Tendsto (fun m => ∫ a, rankDistance ((u m).step a) ((L2Filtration.ofIsL2Filtration y hy).step a)) atTop (𝓝 0) :=
     squeeze_zero (fun m => integral_nonneg fun a => valueNonneg_8 _ _) hl
       (by simpa using aMemIntermediateField.const_mul (√(totalRank L)))
   exact ⟨L2Filtration.ofIsL2Filtration y hy, squeeze_zero (fun n => ioiNonneg _ _) (fun n => cBound_15
-    (v := u) (by positivity) hAlgebraMapNeZero ((eventually_ge_atTop n).mono fun m hm => (h n n m le_rfl hm).le))
+    (v := u) (by positivity) argumentInProof_405 ((eventually_ge_atTop n).mono fun m hm => (h n n m le_rfl hm).le))
     aMemIntermediateField⟩
 
 end ArithmeticProofFramework.IntegrableSqMeasureTheory

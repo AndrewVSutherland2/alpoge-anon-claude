@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 noncomputable section
 namespace ProjectiveLineBounds
-open ProjectiveLineDynamics ProjectiveLineDynamics.SchemeSettingImpl NumberField Height MvPolynomial Module Arithmetic.V Arithmetic.PointsImpl
+open ProjectiveLineDynamics ProjectiveLineDynamics.PairedDifferenceHeights NumberField Height MvPolynomial Module Arithmetic.V Arithmetic.ExplicitTowerBounds
 open Arithmetic.V.EffectiveForm (Bounded Exceptional matrixDet_3 boundedDegree_2)
 
 theorem toFinsetLePow (m e : ℕ) : (mvPolynomialBoundedDegree (Fin m) e).toFinset.card ≤ (2 ^ (e + 2)) ^ (e + 1) ^ m := by
@@ -84,10 +84,10 @@ theorem hcardCard_12 {E : ℕ → ℕ} (hQ : MvPolynomialCardCondition_8 E) {m g
   have hQ' := hQ g (Fin m) Empty (Fin m × Fin (m + 3)) (fun e => e.elim)
     (fun q => valuationIdentity_4 m (vEqAlgebraicIndependent q.1) - valuationIdentity_4 m q.2) (fun _ => 1) hcard (fun e => e.elim) (fun q => ⟨hb q, hb1⟩)
     F (Sum.elim (fun k => z (vEqAlgebraicIndependent k)) fun e => e.elim)
-    (fun s => Sum.elim (fun t => if s = t then 1 else 0) fun e => e.elim) (fun q => z (vEqAlgebraicIndependent q.1) - z q.2) (ProjectiveLineDynamics.SchemeSettingImpl.valuationIdentity_5 F)
+    (fun s => Sum.elim (fun t => if s = t then 1 else 0) fun e => e.elim) (fun q => z (vEqAlgebraicIndependent q.1) - z q.2) (ProjectiveLineDynamics.PairedDifferenceHeights.valuationIdentity_5 F)
     ⟨fun e => e.elim, by rw [Matrix.det_isEmpty]; exact one_ne_zero, fun s t => rfl, fun s e => e.elim⟩
     (fun q => by simp [hptImpl])
-    (fun s q => by simp [ProjectiveLineDynamics.SchemeSettingImpl.valuationIdentity_5, Fintype.sum_sum_type, pderivIdentity_23, apply_ite (aeval _)])
+    (fun s q => by simp [ProjectiveLineDynamics.PairedDifferenceHeights.valuationIdentity_5, Fintype.sum_sum_type, pderivIdentity_23, apply_ite (aeval _)])
   have hInrEqEval := fun v => valuationIdentityEqProd (fun q => z (vEqAlgebraicIndependent q.1) - z q.2) (a v) fun k => (ha v k).1
   have hJb := fun w => valuationIdentityEqProd (fun q => z (vEqAlgebraicIndependent q.1) - z q.2) (b w) fun k => (hb' w k).1
   have h := hQ'.resolve_left (fun h => hz (hH F _ h)) (fun v k => (k, a v k)) (fun w k => (k, b w k))

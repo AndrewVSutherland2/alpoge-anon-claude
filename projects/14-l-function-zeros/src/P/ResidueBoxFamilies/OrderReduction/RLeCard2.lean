@@ -3,7 +3,7 @@ module
 public import P.ResidueBoxFamilies.OrderReduction.BoxNatCastZmodVal
 public import P.ResidueBoxFamilies.OrderReduction.ElimBoundHRData
 public import P.ResidueBoxFamilies.RampProfiles.FamZMod
-import P.ResidueBoxFamilies.FamilyClosenessBounds.ProductSubmodules
+import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
 import P.ResidueBoxFamilies.UniformVariables.ActGt
 import P.Framework.PrimePowerFiltrations.EquivariantRules.MatrixCondition
 import P.Framework.GaussianModelRealization.PartitionPaths.IsUniformLocalComp
@@ -32,12 +32,12 @@ private theorem matrixEqOfApply_5 {f : ℝ≥0 → ℝ≥0} (hf : f 0 = 0) (P : 
 
 private theorem matrixInProof_564 {f : ℝ≥0 → ℝ≥0} (hf : MonotoneCondition_7 f) {P : MatrixInProof} {m : ℕ} {k₀ k₁ : ℤ}
     (hP : P.SubringLamCondition m k₀ k₁) : (matrixInProof_652 f P).SubringLamCondition m k₀ k₁ := by
-  obtain ⟨rEqZero, hfm, hf1⟩ := hf
+  obtain ⟨argumentInProof_438, hfm, hf1⟩ := hf
   obtain ⟨ha, hl, hz, hs⟩ := hP
   refine ⟨fun k => hfm.comp_antitone (ha k), fun j k => hf1 _ (hl j k), fun j k hj => ?_,
     fun j k hNeInProof => hs j k fun h0 => hNeInProof ?_⟩
-  · simp [matrixInProof_652, hz j k hj, rEqZero]
-  · simp [matrixInProof_652, h0, rEqZero]
+  · simp [matrixInProof_652, hz j k hj, argumentInProof_438]
+  · simp [matrixInProof_652, h0, argumentInProof_438]
 
 private theorem monotoneConditionGtMin (θ : ℝ≥0) : MonotoneCondition_7 fun x => min x θ :=
   ⟨by simp, fun _ _ h => min_le_min_right θ h, fun x hx => (min_le_left x θ).trans hx⟩
@@ -87,12 +87,12 @@ private theorem castInProof_32 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc :
     ResidueFamilyEstimates.NeZeroSubmoduleZModData (cast (congrArg (NeZeroFamZModCellData w sc n) e) ζ) := by
   subst e; exact hζ
 
-private theorem comapSubmoduleEqFam {w : ZeroFreeHalfPlane.PairMemDomUpperData} {σ : Type} [Fintype σ] [DecidableEq σ] {q q' : σ → ℕ}
+private theorem comapEqFam {w : ZeroFreeHalfPlane.PairMemDomUpperData} {σ : Type} [Fintype σ] [DecidableEq σ] {q q' : σ → ℕ}
     [∀ α, NeZero (q α)] [∀ α, NeZero (q' α)] (F : ∀ s : σ ⊕ σ, FamImpl w (ZMod (Sum.elim q q' s)))
     (X : MixedSampleSpace → ∀ s : σ ⊕ σ, ZMod (Sum.elim q q' s)) (hX : IsUniformLocal X) :
-    (comapSubmodule (Equiv.sumPiEquivProdPi fun s => ZMod (Sum.elim q q' s)) (ResidueGeometry.uniqueApplySymmApply _)
-      (FamImpl.box (FamImpl.productSubmodules fun α => F (Sum.inl α)) (FamImpl.productSubmodules fun α => F (Sum.inr α)))).Y X =
-        (FamImpl.productSubmodules F).Y X := by
+    (comap (Equiv.sumPiEquivProdPi fun s => ZMod (Sum.elim q q' s)) (ResidueGeometry.uniqueApplySymmApply _)
+      (FamImpl.box (FamImpl.pi fun α => F (Sum.inl α)) (FamImpl.pi fun α => F (Sum.inr α)))).Y X =
+        (FamImpl.pi F).Y X := by
   obtain ⟨hZImpl, overIndep_2⟩ := iffCardSubmoduleIndep.1 (show IsUniformLocal fun ω s => X ω s from hX)
   have hxNImpl : ∀ s, IsPolarToInvariants ((F s).Y fun o => X o s) ∧ IsFixedByStabilizer (fun o => X o s) ((F s).Y fun o => X o s) :=
     fun s => ⟨matrixCondition_4 w.A.prod ((F s).mean _ (hZImpl s)), (F s).fix _ (hZImpl s)⟩
@@ -208,8 +208,8 @@ theorem rLeCard : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData} {
   have hExpEqCastPow : ∀ α, lo ≤ Real.log (hExpLog α) := fun α => by linarith [hLeMaxLeftIdentity_21 α, hLogIdentity_178 α]
   have hLogIdentity_26 : ∀ α, Real.log (hExpLog α) ≤ U + 30 * Real.log sc.T := fun α => by
     linarith [hLogIdentity_208 α, hMU α]
-  have hErrBound : ResidueFamilyEstimates.artinLSeries_4 sc ≤ o₁ sc := by
-    unfold ResidueFamilyEstimates.artinLSeries_4 o₁ ResidueFamilyEstimates.oneInProof; exact Real.rpow_le_rpow_of_exponent_le coefficientNormInProof (by norm_num)
+  have hErrBound : ResidueFamilyEstimates.tRpowNegInv27 sc ≤ o₁ sc := by
+    unfold ResidueFamilyEstimates.tRpowNegInv27 o₁ ResidueFamilyEstimates.oneInProof; exact Real.rpow_le_rpow_of_exponent_le coefficientNormInProof (by norm_num)
   have ho₁ : 0 ≤ o₁ sc := by unfold o₁ ResidueFamilyEstimates.oneInProof; positivity
   choose minInProof_14 minInProof_15 using fun α => matrixSubmoduleSubmodule _ (monotoneConditionGtSub θ) α (q α) (hzcImpl α) (logInProof_150 α)
   choose minInProof_17 minInProof_16 using fun α => matrixSubmoduleSubmodule _ monotoneConditionGtMul α (q α) (hzcImpl α) (logInProof_150 α)
@@ -230,25 +230,25 @@ theorem rLeCard : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData} {
       hLoLeLog _ (monotoneConditionGtAdd (monotoneConditionGtSub θ)) α (matrixInProof_56 α) (hPosOfNeZeroIdentity α) (hLogIdentity_16 α)⟩)
     hExpLog hQ₂ (fun α => (hLogIdentity_26 α).trans hNormLeExp)
     (fun α => hLoLeLog _ (monotoneConditionGtMin θ) α (hExpLog α) (hExpEqCastPow α) (hLogIdentity_26 α))
-  rw [show (FamImpl.productSubmodules fun α => (cast (congrArg (NeZeroFamZModCellData w sc (q α)) (hstm α)) (hMinGt α)).toFamImpl) =
-      FamImpl.productSubmodules fun α => (hMinGt α).toFamImpl from congrArg FamImpl.productSubmodules (funext fun α => castIdentity_14 (hstm α) (hMinGt α)),
-    show (FamImpl.productSubmodules fun α => (cast (congrArg (NeZeroFamZModCellData w sc (q' α)) (hOfApplyIdentity_6 α)) (hZeroGe_5 α)).toFamImpl) =
-      FamImpl.productSubmodules fun α => (hZeroGe_5 α).toFamImpl from congrArg FamImpl.productSubmodules (funext fun α => castIdentity_14 (hOfApplyIdentity_6 α) (hZeroGe_5 α))] at hn2
+  rw [show (FamImpl.pi fun α => (cast (congrArg (NeZeroFamZModCellData w sc (q α)) (hstm α)) (hMinGt α)).toFamImpl) =
+      FamImpl.pi fun α => (hMinGt α).toFamImpl from congrArg FamImpl.pi (funext fun α => castIdentity_14 (hstm α) (hMinGt α)),
+    show (FamImpl.pi fun α => (cast (congrArg (NeZeroFamZModCellData w sc (q' α)) (hOfApplyIdentity_6 α)) (hZeroGe_5 α)).toFamImpl) =
+      FamImpl.pi fun α => (hZeroGe_5 α).toFamImpl from congrArg FamImpl.pi (funext fun α => castIdentity_14 (hOfApplyIdentity_6 α) (hZeroGe_5 α))] at hn2
   have hc2Impl : √(Fintype.card (σ ⊕ σ) : ℝ) = √2 * √(Fintype.card σ : ℝ) := by
     rw [Fintype.card_sum, Nat.cast_add, ← Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 2)]; congr 1; ring
   have hsq2 : (1 : ℝ) ≤ √2 := by
     rw [show (1 : ℝ) = √1 from Real.sqrt_one.symm]; exact Real.sqrt_le_sqrt (by norm_num)
-  have valuationAlgebraMap_5 : CondSuccCondition (ResidueFamilyEstimates.famZMod_8 θ q' s.y) (FamImpl.productSubmodules fun s => (hXInProof_4 s).toFamImpl)
+  have valuationAlgebraMap_5 : CondSuccCondition (ResidueFamilyEstimates.famZMod_8 θ q' s.y) (FamImpl.pi fun s => (hXInProof_4 s).toFamImpl)
       ((ε + o₁ sc) * √(Fintype.card (σ ⊕ σ) : ℝ)) := by
     intro X hX
     have heX : IsUniformLocal fun o => (Equiv.sumPiEquivProdPi fun s => ZMod (Sum.elim q q' s)) (X o) :=
       comapGt (ResidueGeometry.uniqueApplySymmApply _) X hX
     have a1 := ResidueFamilyEstimates.CondSuccCondition.famZMod_4 θ (q' := q') s.isOpenMemTarget _ heX
     have a2 := hn2 _ heX
-    rw [← comapSubmoduleEqFam (q := q) (q' := q') (fun s => (hXInProof_4 s).toFamImpl) X hX]
+    rw [← comapEqFam (q := q) (q' := q') (fun s => (hXInProof_4 s).toFamImpl) X hX]
     change dist ((ResidueFamilyEstimates.famZMod_4 θ q' s.y).Y _)
-      ((FamImpl.box (FamImpl.productSubmodules fun α => (hMinGt α).toFamImpl) (FamImpl.productSubmodules fun α => (hZeroGe_5 α).toFamImpl)).Y _) ≤ _
-    refine (dist_triangle _ ((ResidueFamilyEstimates.famZMod_4 θ q' (FamImpl.productSubmodules fun α => (s.ζ α).toFamImpl)).Y
+      ((FamImpl.box (FamImpl.pi fun α => (hMinGt α).toFamImpl) (FamImpl.pi fun α => (hZeroGe_5 α).toFamImpl)).Y _) ≤ _
+    refine (dist_triangle _ ((ResidueFamilyEstimates.famZMod_4 θ q' (FamImpl.pi fun α => (s.ζ α).toFamImpl)).Y
       fun o => (Equiv.sumPiEquivProdPi fun s => ZMod (Sum.elim q q' s)) (X o)) _).trans ?_
     have hCardEqLeTrans : 0 ≤ ε * √(Fintype.card σ : ℝ) := le_trans dist_nonneg a1
     have hscImpl := Real.sqrt_nonneg (Fintype.card σ : ℝ)

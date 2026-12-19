@@ -1,4 +1,4 @@
-import P.SiegelModularVarieties.TangentSpaceHeights.ArtinLSeries
+import P.SiegelModularVarieties.TangentSpaceHeights.TangentArcHeightSteps
 
 set_option autoImplicit false
 set_option linter.deprecated false
@@ -6,7 +6,7 @@ noncomputable section
 namespace MixedSiegelBounds.ThetaHeightBounds
 open Matrix Complex SiegelModularVarieties OptimalSubvarieties Filter Topology
 open MvPolynomial (aeval pderiv)
-open SiegelOptimalBounds (ContainsSpecialLinearImpl iteratedTower)
+open SiegelOptimalBounds (IsLarge iteratedTower)
 open SiegelModularVarieties.IntegralClosureBounds (submoduleInProof_10)
 open OptimalSubvarieties.ThetaGaloisOrbits (snocLast PrimrecConstCondition tendstoGtAtTop_2 derivLogDeriv hasDerivAtGtEval)
 open OptimalSubvarieties.ThetaGaloisOrbits.AffineHeightSubfieldCondition
@@ -66,9 +66,9 @@ end Pa
 
 theorem addEqHasDerivAt (a b : ℂ) : a + 0 * b = a ∧ HasDerivAt (fun s : ℂ => a + s * b) b 0 :=
   ⟨by rw [zero_mul, add_zero], (hasDerivAt_mul_const b).const_add a⟩
-theorem aBound_9 {a Y : ℕ} (h : ContainsSpecialLinearImpl Y) (l : a ≤ 99 * Y) : a ≤ iteratedTower 9 Y :=
+theorem aBound_9 {a Y : ℕ} (h : IsLarge Y) (l : a ≤ 99 * Y) : a ≤ iteratedTower 9 Y :=
   (l.trans (Nat.mul_le_mul_right _ (le_trans (by norm_num) h))).trans
-    ((SiegelOptimalBounds.idealLeValuationBound h).trans (SiegelOptimalBounds.monotoneNatOfLeSuccAddBoundLe (a := 1) (by norm_num) Y))
+    ((SiegelOptimalBounds.mul_self_le_two_pow_of_isLarge h).trans (SiegelOptimalBounds.monotoneNatOfLeSuccAddBoundLe (a := 1) (by norm_num) Y))
 
 namespace EncArrTopEncData
 variable {g r M N : ℕ} {k : snocLast} {X α ι : Type} [Fintype X] [Fintype α] {D : EncArrTopEncData g r M k X α} {δ : D.expSymElim → k} {Δ : Pt (g + r)}
@@ -115,12 +115,12 @@ theorem elimPairIdentity : SubringCardCondition_3 := by
   rw [← hψ]
   refine submoduleMembership_22.2 fun f sf pairIdentity => ?_
   let y : ℂ → γ' ⊕ D.expSymElim ⊕ D.Φ → ℂ := fun s => Sum.elim (comapIdentity κ') (Sum.elim (comapIdentity D.x) fun j => D.rangeIdentity_3 δ j + s * φ j)
-  have coeffEqSupport : ∀ a ∈ Set.range κ ∪ Set.range (D.submoduleInProof δ), ∃ j, ∀ s, y s j = a := fun a ha =>
+  have argumentInProof_455 : ∀ a ∈ Set.range κ ∪ Set.range (D.submoduleInProof δ), ∃ j, ∀ s, y s j = a := fun a ha =>
     let ⟨i, e⟩ := hκ' ha
     ⟨.inl i, fun _ => congrArg Subtype.val e⟩
   have G : ∀ j, Pa y (3 * N + 2) fun s => 2 ^ N * (δ j + s * ψ j) := by
     rintro ⟨c, ⟨o, b⟩ | χ⟩
-    · obtain ⟨h, a1, a2⟩ := ok.supportMemIdeal t (fun i => coeffEqSupport _ (.inl (hκ ⟨i, rfl⟩))) (fun p => coeffEqSupport _ (.inr ⟨p, rfl⟩)) o (c.1 o) b
+    · obtain ⟨h, a1, a2⟩ := ok.supportMemIdeal t (fun i => argumentInProof_455 _ (.inl (hκ ⟨i, rfl⟩))) (fun p => argumentInProof_455 _ (.inr ⟨p, rfl⟩)) o (c.1 o) b
         (z := fun _ => valueNonpos D.T o) fun e => ⟨.inr (.inl (c, .inl (o, e))), fun _ => ok.inlEqValueNonpos_2 c o e⟩
       refine (a1.mono (Nat.le_succ _)).congr fun s => ?_
       rw [a2 s (ok.valueNonposIff c o), (t.2.2 c).1, show (ψ (c, .inl (o, b)) : ℂ) = 0 by rw [hψ]; rfl, mul_zero, add_zero]
@@ -131,7 +131,7 @@ theorem elimPairIdentity : SubringCardCondition_3 := by
         2 ^ N * (_ + s * ((D.x (c, .inr χ) : ℂ) * φ (c, χ)))
       rw [mul_add (D.x (c, .inr χ) : ℂ), mul_inv_cancel_left₀ (ok.algebraMapDistinct_6 c χ), mul_left_comm _ s]
   have P : ∀ j, Pa y (Y + Y) fun _ => aeval (comapIdentity (Sum.elim κ D.x)) (pderiv (.inr j) f) := fun j =>
-    Pa.supportEqAlgebraMap (w := fun _ => comapIdentity (Sum.elim κ D.x)) (Sum.rec (fun i => coeffEqSupport _ (.inl ⟨i, rfl⟩)) fun j => ⟨.inr (.inl j), fun _ => rfl⟩)
+    Pa.supportEqAlgebraMap (w := fun _ => comapIdentity (Sum.elim κ D.x)) (Sum.rec (fun i => argumentInProof_455 _ (.inl ⟨i, rfl⟩)) fun j => ⟨.inr (.inl j), fun _ => rfl⟩)
       (submoduleInProof_10.mono ((IntegralClosureBounds.subgroupInProof_6.p3Impl _ _ _ _ _).1 sf) (Nat.le_add_right _ _) (pow_add _ _ _).ge)
   have e : ∀ v : D.expSymElim → k, ∑ j, (v j : ℂ) * aeval (comapIdentity (Sum.elim κ D.x)) (pderiv (.inr j) f) =
       algebraMap k ℂ (natDegreeBound (Sum.elim κ D.x) (Sum.elim 0 v) f) := fun v => by
@@ -161,7 +161,7 @@ theorem memFactorialBound : SubringRangeCondition := by
   let y : ℂ → γ ⊕ D.expSymElim ⊕ D.Φ → ℂ := fun s => Sum.elim (comapIdentity κ) (Sum.elim (fun j => j.2.elim (fun p =>
     tendstoGtAtTop_2 M (rankLeMinpoly D.T) p.2 (valueNonpos D.T p.1 + s • valueNonpos Δ p.1) / tendstoGtAtTop_2 M (rankLeMinpoly D.T) (j.1.1 p.1) (valueNonpos D.T p.1 + s • valueNonpos Δ p.1))
       fun _ => D.x j + s * δ j) fun j => D.rangeIdentity_3 δ j + s * φ j)
-  have coeffEqSupport : ∀ a ∈ Set.range κ, ∃ j, ∀ s, y s j = a := fun a ⟨i, e⟩ => ⟨.inl i, fun _ => congrArg Subtype.val e⟩
+  have argumentInProof_455 : ∀ a ∈ Set.range κ, ∃ j, ∀ s, y s j = a := fun a ⟨i, e⟩ => ⟨.inl i, fun _ => congrArg Subtype.val e⟩
   have K : ∀ {Y h h' d}, Pa y Y h → Y ≤ 99 * N → h =ᶠ[𝓝 0] h' → h' 0 = 0 → HasDerivAt h' d 0 → d = 0 := fun a l =>
     (a.mono (aBound_9 ok.factorialBound l)).centerInvariant (submoduleMembership_22.1 hφ) (by
       rintro (i | ⟨c, ⟨o, b⟩ | χ⟩ | j)
@@ -175,7 +175,7 @@ theorem memFactorialBound : SubringRangeCondition := by
   obtain ⟨ψ, hψ⟩ : ∃ ψ : expSym M D.T → X → ℂ, ∀ c χ,
     ψ c χ = φ (c, χ) - ∑ o, D.e χ o * hasDerivAtGtEval M (rankLeMinpoly D.T) (c.1 o) (valueNonpos D.T o) (valueNonpos Δ o) := ⟨_, fun _ _ => rfl⟩
   have a : ∀ c χ, ψ c χ = ψ D.c₀ χ := fun c χ => by
-    choose h a1 a2 using fun o => ok.supportMemIdeal t (fun i => coeffEqSupport _ (hκ ⟨i, rfl⟩)) (fun p => coeffEqSupport _ (hκ' ⟨p, rfl⟩)) o (D.c₀.1 o) (c.1 o)
+    choose h a1 a2 using fun o => ok.supportMemIdeal t (fun i => argumentInProof_455 _ (hκ ⟨i, rfl⟩)) (fun p => argumentInProof_455 _ (hκ' ⟨p, rfl⟩)) o (D.c₀.1 o) (c.1 o)
       (z := fun s => valueNonpos D.T o + s • valueNonpos Δ o) fun e => ⟨.inr (.inl (D.c₀, .inl (o, e))), fun _ => rfl⟩
     have k1Impl := K ((((Pa.starIdentity (Y := N)).mul ((V (c, χ)).intermediateFieldGt (V (D.c₀, χ)))).mono (show _ ≤ 9 * N by omega)).intermediateFieldGt
       ((Pa.mprInProof Finset.univ fun o => (Pa.isIntegralIff ((ok.e χ).2 o)).mul

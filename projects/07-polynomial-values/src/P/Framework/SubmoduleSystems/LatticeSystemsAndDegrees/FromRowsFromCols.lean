@@ -48,12 +48,12 @@ theorem matrixEqInl (v : Matrix ι κ R) (v' : Matrix ι κ' R) (U : κ → M.Su
   simp only [isUnitGtElim, Finset.sup_le_iff, Finset.mem_univ, forall_true_left, Sum.forall, sup_le_iff]
   rfl
 
-theorem fromBlocksEqDirectSumSubmodules_2 (v : Matrix ι κ R) (v' : Matrix ι' κ' R) (U : κ → M.Sub Unit) (U' : κ' → M.Sub Unit) :
+theorem fromBlocksEqDirectSum_2 (v : Matrix ι κ R) (v' : Matrix ι' κ' R) (U : κ → M.Sub Unit) (U' : κ' → M.Sub Unit) :
     isUnitGtElim (fromBlocks v 0 0 v') (Sum.elim U U') = (isUnitGtElim v U).directSum (isUnitGtElim v' U') := by
   classical
   have e : (1 : Matrix (ι ⊕ ι') (ι ⊕ ι') R) = fromCols (fromRows 1 0) (fromRows 0 1) := by
     rw [fromCols_fromRows_eq_fromBlocks, fromBlocks_one]
-  rw [← Sub.matrixEqS (Sub.directSum _ _), e, directSumSubmodulesIdentity, algebraMapMemSubmodule_3, algebraMapMemSubmodule_3, ← matrixEqInl, fromRows_mul, fromRows_mul,
+  rw [← Sub.matrixEqS (Sub.directSum _ _), e, directSumIdentity, algebraMapMemSubmodule_3, algebraMapMemSubmodule_3, ← matrixEqInl, fromRows_mul, fromRows_mul,
     fromCols_fromRows_eq_fromBlocks]
   simp only [Matrix.one_mul, Matrix.zero_mul]
 
@@ -64,13 +64,13 @@ theorem subEqSel (U : κ → M.Sub Unit) : Sub.pi U = isUnitGtElim (selImpl R Pr
     simp [selImpl, Matrix.one_apply, Prod.ext_iff, eq_comm]
   rw [subIdentity_17, e, Sub.matrixEqS]
 
-theorem directSumSubmodulesEqComap_5 (X : M.Sub ι) (X' : M.Sub ι') (k : Matrix κ ι R) (k' : Matrix κ' ι' R) (p : Matrix μ ι R)
+theorem directSumEqComap_5 (X : M.Sub ι) (X' : M.Sub ι') (k : Matrix κ ι R) (k' : Matrix κ' ι' R) (p : Matrix μ ι R)
     (p' : Matrix μ ι' R) :
     (X.directSum X' ⊓ comap (fromRows (fromBlocks k 0 0 k') (fromCols p (-p'))) ⊥).map (fromCols p 0) =
       (X ⊓ comap k ⊥).map p ⊓ (X' ⊓ comap k' ⊥).map p' := by
   refine aEqB fun y => ?_
   have elim : ∀ (a : κ → M.W) (b : κ' → M.W), Sum.elim a b = 0 ↔ a = 0 ∧ b = 0 := fun a b => by simp [funext_iff]
-  simp only [subIdentity_33, specIffTop, iffIff, directSumSubmodulesIffInl, submoduleSystemIffArithmeticAction, subIff_3, arithmeticActionEqElim_2, arithmeticActionIdentity_6, arithmeticActionEqZero,
+  simp only [subIdentity_33, specIffTop, iffIff, directSumIffInl, submoduleSystemIffArithmeticAction, subIff_3, arithmeticActionEqElim_2, arithmeticActionIdentity_6, arithmeticActionEqZero,
     arithmeticActionIdentity_11, add_zero, zero_add, add_neg_eq_zero, elim]
   constructor
   · rintro ⟨x, ⟨⟨h, h'⟩, ⟨hk, hk'⟩, e⟩, rfl⟩
@@ -107,7 +107,7 @@ variable (U : A → M.Sub Unit)
 theorem genIdentity_9 (a : A) : (gen a).eval U = U a := by
   change (isUnitGtElim (intMatrixCast R (1 : Matrix Unit Unit ℤ)) (fun _ => U a) ⊓ comap (intMatrixCast R (0 : Matrix Unit Unit ℤ)) ⊥).map
     (intMatrixCast R (1 : Matrix Unit Unit ℤ)) = U a
-  rw [matrixEqOne_10, matrixEqZero_103, comapSubmoduleEqTop, inf_top_eq, Sub.matrixEqS, isUnitGtElim, Finset.univ_unique, Finset.sup_singleton]
+  rw [matrixEqOne_10, matrixEqZero_103, comapEqTop, inf_top_eq, Sub.matrixEqS, isUnitGtElim, Finset.univ_unique, Finset.sup_singleton]
   exact Sub.matrixEqS _
 
 theorem evalIdentity_17 (t : Matrix κ ι ℤ) (d : PosSubmoduleEquivTendstoLocallyData A ι) : (d.map t).eval U = (d.eval U).map (intMatrixCast R t) := by
@@ -116,7 +116,7 @@ theorem evalIdentity_17 (t : Matrix κ ι ℤ) (d : PosSubmoduleEquivTendstoLoca
 theorem evalIdentity_20 (d d' : PosSubmoduleEquivTendstoLocallyData A ι) : (d.degreeOfLeN d').eval U = d.eval U ⊓ d'.eval U := by
   have e : (fun i => U (Sum.elim d.a d'.a i)) = Sum.elim (fun i => U (d.a i)) fun i => U (d'.a i) := by
     funext i; cases i <;> rfl
-  rw [eval, eval, eval, ← directSumSubmodulesEqComap_5, ← fromBlocksEqDirectSumSubmodules_2, ← e, ← fromBlocksIdentity_14, ← fromBlocksIdentity_14, ← selIdentitySelEq,
+  rw [eval, eval, eval, ← directSumEqComap_5, ← fromBlocksEqDirectSum_2, ← e, ← fromBlocksIdentity_14, ← fromBlocksIdentity_14, ← selIdentitySelEq,
     ← matrixIdentity_406, ← fromRowsIdentity_4, ← matrixEqZero_103, ← matrixIdentity_406]
   rfl
 
@@ -127,7 +127,7 @@ theorem evalEqX {M : SubmoduleSystem.{u} ℚ} {U : A → M.Sub Unit} (top : ∃ 
   obtain ⟨c, k', hc, rfl⟩ := isUnitIdentity_4 k
   obtain ⟨c', p', hc', rfl⟩ := isUnitIdentity_4 p
   refine ⟨⟨Unit × Fin n, Fin n, Fin m, selImpl ℤ Prod.snd, a, k', p'⟩, ?_⟩
-  rw [smulMemMapSmulEq hc', comapSubmoduleIdentity_6 hc, subEqSel, ← funext ha, ← selIdentity_2 (R := ℚ)]
+  rw [smulMemMapSmulEq hc', comapIdentity_6 hc, subEqSel, ← funext ha, ← selIdentity_2 (R := ℚ)]
   rfl
 
 theorem existsMatrixSub {M : FiniteMassSubmoduleSystem.{u} R} (U : A → M.Sub Unit) (d : PosSubmoduleEquivTendstoLocallyData A ι) : FiniteMassSubmoduleSystem.rank (M := M) (d.eval U) =

@@ -13,7 +13,7 @@ private theorem logBound_423 {n : ℕ} (f : Fin (n + 1) → ℝ) (hf : ∀ r, 0 
     ((n : ℝ) + 1) * Real.log (f k) - ∑ r, Real.log (f r) - n * Real.log c ≤
       ∑ i : Fin n, Real.log (a / f (k.succAbove i)) := by
   have ha0 : 0 < a := pos_of_mul_pos_right ((hf k).trans_le ha) hc.le
-  have differentiableOnEqExp : Real.log (f k) ≤ Real.log c + Real.log a := by
+  have argumentInProof_397 : Real.log (f k) ≤ Real.log c + Real.log a := by
     rw [← Real.log_mul hc.ne' ha0.ne']
     exact Real.log_le_log (hf k) ha
   have hsplit : ∑ r, Real.log (f r) = Real.log (f k) + ∑ i : Fin n, Real.log (f (k.succAbove i)) :=
@@ -24,7 +24,7 @@ private theorem logBound_423 {n : ℕ} (f : Fin (n + 1) → ℝ) (hf : ∀ r, 0 
       Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
   have hn : (0 : ℝ) ≤ n := Nat.cast_nonneg n
   rw [hdivImpl, hsplit]
-  nlinarith [mul_le_mul_of_nonneg_left differentiableOnEqExp hn]
+  nlinarith [mul_le_mul_of_nonneg_left argumentInProof_397 hn]
 
 omit [NumberField K] in
 private theorem linearIndependentGt_10 (n : ℕ) (k : Fin (n + 1)) :

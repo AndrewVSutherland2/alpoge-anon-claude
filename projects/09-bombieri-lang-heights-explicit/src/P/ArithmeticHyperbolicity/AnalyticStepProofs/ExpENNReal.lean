@@ -215,7 +215,7 @@ theorem expENNReal : ArithmeticHyperbolicCondition_3 := by
       _ ≤ ‖z - y‖ + ‖y‖ := norm_add_le _ _
       _ < R := by linarith
   set f : Space n → ℝ := fun z => ‖h z‖ ^ 2 * Real.exp (-v z)
-  have rEqZero : ∀ z, 0 ≤ f z := fun z => by simp only [f]; positivity
+  have argumentInProof_438 : ∀ z, 0 ≤ f z := fun z => by simp only [f]; positivity
   have hfc : ContinuousOn f (ball 0 R) :=
     (hContDiffOnIdentity.norm.pow 2).mul (Real.continuous_exp.comp_continuousOn hvc.neg)
   have hfi : ∀ y ∈ ball (0 : Space n) (R - 1), IntegrableOn f (ball y 1) := fun y hy =>
@@ -252,7 +252,7 @@ theorem expENNReal : ArithmeticHyperbolicCondition_3 := by
       _ = E * (‖h z‖ ^ 2 * Real.exp (-v z)) := by ring
   have hBallSpace : ∀ y ∈ ball (0 : Space n) (R - 1),
       ∫ z in ball y 1, f z = (∫⁻ z in ball y 1, ENNReal.ofReal (f z)).toReal := fun y hy =>
-    integral_eq_lintegral_of_nonneg_ae (Filter.Eventually.of_forall rEqZero) (hfi y hy).aestronglyMeasurable
+    integral_eq_lintegral_of_nonneg_ae (Filter.Eventually.of_forall argumentInProof_438) (hfi y hy).aestronglyMeasurable
   have hMetricIdentity_2 : (0 : Space n) ∈ ball (0 : Space n) (R - 1) := mem_ball_self (by linarith)
   have hfz : 1 / 4 ≤ f 0 := by
     have h4 : ‖g 0‖ ^ 2 ≤ 4 * ‖h 0‖ ^ 2 := by nlinarith [norm_nonneg (g 0)]

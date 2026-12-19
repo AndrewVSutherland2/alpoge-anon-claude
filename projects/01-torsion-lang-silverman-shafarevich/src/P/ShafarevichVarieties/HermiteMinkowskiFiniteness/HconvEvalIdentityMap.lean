@@ -106,7 +106,7 @@ theorem continuousOnIdentity_3 [Finite G] (hc : ChartMvPolynomialChartAtSourceDa
     T2Space.of_injective_continuous (fun φ ψ h => AlgHom.ext fun b => congrFun h b) hcoe
   have logHeightLeFinrank : ∀ b, Continuous fun φ : B →ₐ[k] ℂ => φ b := fun b => (continuous_apply b).comp hcoe
   have hx : ∀ g, ρ g x = x := (hc.fixed x).2 (Algebra.subset_adjoin rfl)
-  have evalEqFderiv : IsCoveringMapOn (fun φ : B →ₐ[k] ℂ => φ x) U := fun t ht => by
+  have argumentInProof_463 : IsCoveringMapOn (fun φ : B →ₐ[k] ℂ => φ x) U := fun t ht => by
     obtain ⟨W, Φ, hW, htWImpl, hΦ⟩ := hloc t (hUV ht)
     refine isEvenlyCovered_3 (G := G) (logHeightLeFinrank x) (hW.inter hU) ⟨htWImpl, ht⟩
       (fun g τ => (Φ τ).comp (ρ g : B ≃ₐ[k] B).toAlgHom) (fun g => ?_) (fun g τ => ?_) fun e he => ?_
@@ -120,7 +120,7 @@ theorem continuousOnIdentity_3 [Finite G] (hc : ChartMvPolynomialChartAtSourceDa
   haveI : LocallyPathConnectedSpace U := hU.locallyPathConnectedSpace
   obtain ⟨t₀, ht₀⟩ := hNeInProof
   obtain ⟨W, Φ, -, htWImpl, hΦ⟩ := hloc t₀ (hUV ht₀)
-  obtain ⟨F, ⟨-, hF⟩, -⟩ := evalEqFderiv.existsUnique_continuousMap_lifts (⟨Subtype.val, continuous_subtype_val⟩ : C(U, ℂ))
+  obtain ⟨F, ⟨-, hF⟩, -⟩ := argumentInProof_463.existsUnique_continuousMap_lifts (⟨Subtype.val, continuous_subtype_val⟩ : C(U, ℂ))
     (a₀ := ⟨t₀, ht₀⟩) (e₀ := Φ t₀) (hΦ.1 _ htWImpl) fun a => a.2
   refine ⟨fun t => if h : t ∈ U then F ⟨t, h⟩ else Φ t₀, fun t ht => ?_, fun b => ?_⟩
   · simp only [dif_pos ht]

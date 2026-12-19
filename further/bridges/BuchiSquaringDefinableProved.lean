@@ -85,6 +85,6 @@ theorem BuchiDefinesSquaring_agree : @BuchiSquaringDefinable.BuchiDefinesSquarin
 theorem theoremProved : BuchiSquaringDefinable.Statement := by
   unfold BuchiSquaringDefinable.Statement
   rw [BuchiDefinesSquaring_agree, valueRunBound_agree, polyValueAbcConstant_agree]
-  exact Arithmetic.AckermannBounds.NatCastFloorEqFloorLeFloorTheory.squaring_buchiDefinable
+  exact Arithmetic.AckermannBounds.ExplicitConsequences.squaring_buchiDefinable
 
 end BuchiSquaringDefinableProof

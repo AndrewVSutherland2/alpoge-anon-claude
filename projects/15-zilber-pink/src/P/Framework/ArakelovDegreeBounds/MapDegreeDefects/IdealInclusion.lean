@@ -49,7 +49,7 @@ theorem wordInProof_6 ⦃x x' : FamIsClosedIInterData A⦄ (h : x ≈ x') ⦃y y
     (⟨_, directSumSubspace x.S y.S, submoduleSystemDirectSumSubmodules x.word y.word⟩ : FamIsClosedIInterData A) ≈
       ⟨_, directSumSubspace x'.S y'.S, submoduleSystemDirectSumSubmodules x'.word y'.word⟩ :=
   Exists.elim h fun e he => Exists.elim h' fun f hf => ⟨e.sumCongr f, SubmoduleSystem.Sub.ext fun _ => by
-    simp only [iffSub, SubmoduleSystem.Sub.directSumSubmodulesIffInl, ← he, ← hf]; rfl⟩
+    simp only [iffSub, SubmoduleSystem.Sub.directSumIffInl, ← he, ← hf]; rfl⟩
 
 instance : Add (subsemiringDep A) :=
   ⟨Quotient.map₂ (fun x y => ⟨_, directSumSubspace x.S y.S, submoduleSystemDirectSumSubmodules x.word y.word⟩) wordInProof_6⟩

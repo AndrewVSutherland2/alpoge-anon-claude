@@ -406,10 +406,10 @@ theorem finiteDimensionalAlgebraicNumbers : NumberFieldAlgebraicNumbersCondition
   · intro h hIsHomogeneousIdentity_3 adjoinRoot_13
     obtain ⟨k, hk⟩ := hIsHomogeneousIdentity_3
     obtain ⟨m, hm⟩ := adjoinRoot_13
-    have hValueNeZero_15 := hΔ
-    rw [hk, map_mul] at hValueNeZero_15
-    have listHeightLog : algebraicNumbersEval h ≠ 0 := left_ne_zero_of_mul hValueNeZero_15
-    have hk0Impl : algebraicNumbersEval k ≠ 0 := right_ne_zero_of_mul hValueNeZero_15
+    have argumentInProof_429 := hΔ
+    rw [hk, map_mul] at argumentInProof_429
+    have listHeightLog : algebraicNumbersEval h ≠ 0 := left_ne_zero_of_mul argumentInProof_429
+    have hk0Impl : algebraicNumbersEval k ≠ 0 := right_ne_zero_of_mul argumentInProof_429
     have hmkImpl : algebraicNumbersEval m = algebraicNumbersEval k * ν := by
       have := hΦ
       rw [hk, hm, map_mul, map_mul, mul_assoc] at this

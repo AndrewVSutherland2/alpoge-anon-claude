@@ -1,4 +1,4 @@
-import P.SpecialClosureComplexity.AdicGaloisRepresentations.ArtinLSeries
+import P.SpecialClosureComplexity.AdicGaloisRepresentations.GaloisRepresentationSteps
 import P.SpecialClosureComplexity.AdicGaloisRepresentations.FiniteSpectrumSpectrum
 import P.PureShimuraVarieties.AdelicGaloisAction.ArithmeticAction
 import P.PureShimuraVarieties.HermitianSymmetricDomains.ExpMembership
@@ -59,11 +59,11 @@ theorem mNePolynomial (mvPolynomialBound_4 : Commute X A) (cN : Commute N A) (k 
   have d := c' (c (.refl A)).symm
   have t1 := z ((Commute.refl X).sub_right (c mvPolynomialBound_4)) h
   have t3Impl := z ((Commute.refl _).sub_right (c' (cN.add_left mvPolynomialBound_4))) h'
-  have ltOfLeOfNeSubAddCancel := z ((c (cN.add_left mvPolynomialBound_4)).symm.sub_right d) h'
+  have argumentInProof_482 := z ((c (cN.add_left mvPolynomialBound_4)).symm.sub_right d) h'
   have powBoundInProof_10 := z ((c' mvPolynomialBound_4).symm.sub_right d.symm) h
   simp only [mul_sub, mul_add, add_mul, trace_add, trace_sub, trace_mul_comm X N, (c mvPolynomialBound_4).eq, (c' mvPolynomialBound_4).eq, (c' cN).eq, d.eq,
-    z (c cN).symm k, z (c' cN).symm k, z (.refl N) k] at t1 t3Impl ltOfLeOfNeSubAddCancel powBoundInProof_10
-  linear_combination (t3Impl - t1 + powBoundInProof_10 - ltOfLeOfNeSubAddCancel) / 2
+    z (c cN).symm k, z (c' cN).symm k, z (.refl N) k] at t1 t3Impl argumentInProof_482 powBoundInProof_10
+  linear_combination (t3Impl - t1 + powBoundInProof_10 - argumentInProof_482) / 2
 theorem mEqZero (d : matrixInProof_16 A) (d' : matrixInProof_16 B) (c : Commute B A) (h : ∀ (μ ν : ℂ) v, A *ᵥ v = μ • v → B *ᵥ v = ν • v → M *ᵥ v = 0) : M = 0 := by
   classical
   refine d.ext fun μ v e => ?_
@@ -155,7 +155,7 @@ theorem bMemLinearMap (s : SubringCoeffCondition L S) (d : matrixInProof_16 (ad 
       ← mulVec_mulVec, ← mulVec_mulVec, sub_add_cancel]
   have t : Tendsto (fun t : ℂ => u + t • (x - u)) (𝓝 0) (𝓝 u) := Continuous.tendsto' (by fun_prop) _ _ (by simp)
   have gg : g * (1 - g) = 0 := by rw [mul_sub, mul_one, subringInProof_22.1, sub_self]
-  obtain ⟨w, finsuppStrictBound, k⟩ := exists_mulVec_eq_zero_iff.2 (aevalNeIdeal (A := g + ad L ℂ u * (1 - g)) (B := ad L ℂ (x - u) * (1 - g))
+  obtain ⟨w, argumentInProof_399, k⟩ := exists_mulVec_eq_zero_iff.2 (aevalNeIdeal (A := g + ad L ℂ u * (1 - g)) (B := ad L ℂ (x - u) * (1 - g))
     ((t.eventually o).mono fun t ⟨v, k⟩ => by
       obtain ⟨y, y1Impl, k⟩ : ∃ y ∈ S, NormedSpace.exp (ad L ℂ y) *ᵥ (u + (1 - M * ad L ℂ a * e) *ᵥ v) = u + t • (x - u) :=
         ⟨-(M * e) *ᵥ v, by rw [neg_mulVec, ← mulVec_mulVec]; exact neg_mem (adjoinLeSubmodule p N _ (valuationLtOne_3.le v)), k⟩
@@ -173,7 +173,7 @@ theorem bMemLinearMap (s : SubringCoeffCondition L S) (d : matrixInProof_16 (ad 
   simp only [mulVec_mulVec, mul_add, ← mul_assoc, ← (cg x m).eq, subringInProof_22.1, mulVec_zero] at g0Impl
   rw [mul_assoc, gg, mul_zero, add_zero] at g0Impl
   rw [add_mulVec, ← mulVec_mulVec, sub_mulVec, g0Impl, zero_add, sub_zero, one_mulVec] at k
-  exact finsuppStrictBound ((subringInProof_22.zModIff.1 (r w k)).symm.trans g0Impl)
+  exact argumentInProof_399 ((subringInProof_22.zModIff.1 (r w k)).symm.trans g0Impl)
 
 variable {D : Dt} {V : CoeffConstantZeroCondition D.n}
 theorem integralBoundIffColIdentity : integralBound (D.cenImpl V) = addSubgroupLam D.L (integralBound V) := by

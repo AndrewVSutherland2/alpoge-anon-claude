@@ -31,7 +31,7 @@ def finsuppAntidiagIffDegree (o : Ox r) : Fin r → ℝ := cardIdentity_2 (evalI
 def fderivGt (S : Pt r) (o : Ox r) : ℂ := fderivEqZero (finsuppAntidiagIffDegree o) ⬝ᵥ S *ᵥ fderivEqZero (finsuppAntidiagIffDegree o)
 def ringHomEqSupport (j : Fin r) : Ox r := some ⟨(j, j), le_rfl⟩
 
-theorem morGtIdentity {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) (o : Ox r) (c : toLexInProof g M) :
+theorem morGtIdentity {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) (o : Ox r) (c : toLexInProof g M) :
     co M T (o, c) = ringHomBound M (rankLeMinpoly T) (morGt T *ᵥ finsuppAntidiagIffDegree o) c * ex (fderivGt (ssImpl T) o / 2) := by
   rw [addIdentity_11 hT, inlIdentityEqCardIdentity]; rfl
 
@@ -81,10 +81,10 @@ theorem baseVarInProof_5 (h1 : baseVarInProof γ) (h2 : baseVarInProof δ) : bas
   let ⟨P, h⟩ := (X.prodEqMul g r).2.1; (h _).1 (P.mul_mem ((h _).2 h1) ((h _).2 h2))
 theorem baseVarInProof_3 (h1 : baseVarInProof γ) : baseVarInProof γ⁻¹ := let ⟨P, h⟩ := (X.prodEqMul g r).2.1; (h _).1 (P.inv_mem ((h _).2 h1))
 
-theorem arithmeticActionMembership (h : baseVarInProof γ) (hT : T ∈ detEqUniv g r) : arithmeticActionImpl γ.1 T ∈ detEqUniv g r := by
+theorem arithmeticActionMembership (h : baseVarInProof γ) (hT : T ∈ upperLeftSiegelDomain g r) : arithmeticActionImpl γ.1 T ∈ upperLeftSiegelDomain g r := by
   rw [(X.l2Impl _).1]; exact ((X.modelInProof g r T hT).2.2.2 _ ((X.prodEqMul g r).2.2.1 γ h).1).1
 
-theorem arithmeticActionIdentity (h : baseVarInProof γ) (h' : baseVarInProof δ) (hT : T ∈ detEqUniv g r) : arithmeticActionImpl (γ * δ).1 T = arithmeticActionImpl γ.1 (arithmeticActionImpl δ.1 T) := by
+theorem arithmeticActionIdentity (h : baseVarInProof γ) (h' : baseVarInProof δ) (hT : T ∈ upperLeftSiegelDomain g r) : arithmeticActionImpl (γ * δ).1 T = arithmeticActionImpl γ.1 (arithmeticActionImpl δ.1 T) := by
   have e : derivationInProof (γ * δ).1 = derivationInProof γ.1 * derivationInProof δ.1 := Matrix.map_mul (f := Int.castRingHom ℚ)
   rw [(X.l2Impl _).1, (X.l2Impl _).1, (X.l2Impl _).1, e]
   exact ((X.modelInProof g r T hT).2.2.2 _ ((X.prodEqMul g r).2.2.1 δ h').1).2.2 _ ((X.prodEqMul g r).2.2.1 γ h).1
@@ -105,14 +105,14 @@ theorem isSymmInProof_10 (h : baseVarInProof γ) (e : derivationInProof γ.1 = m
     ((mulMembershipEqMul (derivationInProof γ₀.1) (b.map Int.cast) c i j).symm.trans (by rw [e', mulMembershipEqMul]))
   exact hc
 
-theorem arithmeticActionIdentity_9 (h : baseVarInProof γ) (e : derivationInProof γ.1 = mulMembership (derivationInProof γ₀.1) (b.map Int.cast) c) (hT : T ∈ detEqUniv g r) :
+theorem arithmeticActionIdentity_9 (h : baseVarInProof γ) (e : derivationInProof γ.1 = mulMembership (derivationInProof γ₀.1) (b.map Int.cast) c) (hT : T ∈ upperLeftSiegelDomain g r) :
     arithmeticActionImpl γ.1 T = mvPolynomialEqAeval (arithmeticActionImpl γ₀.1 (rankLeMinpoly T)) (toR (derivationInProof γ₀.1) * morGt T + matrixInProof_4 (b.map Int.cast))
       (ssImpl T + matrixInProof_12 (matrixInProof_4 c + (2 : ℝ)⁻¹ • bkImpl (matrixInProof_4 (b.map Int.cast)) (toR (derivationInProof γ₀.1) * morGt T))) := by
   obtain ⟨a1, a2, -⟩ := (X.maxLeMaxRightMap g r).1 T hT
   have := ((X.maxLeMaxRightMap g r).2.1 (rankLeMinpoly T) hT.2 (morGt T) _ a2).2.2.2.2 _ ((X.l2Impl g).2.1 γ₀).1 (b.map Int.cast) c (X.isSymmInProof_10 h e)
   rwa [a1, ← e, ← (X.l2Impl _).1, ← (X.l2Impl _).1] at this
 
-theorem arithmeticActionIdentity_69 (h : baseVarInProof γ) (e : derivationInProof γ.1 = mulMembership (derivationInProof γ₀.1) (b.map Int.cast) c) (hT : T ∈ detEqUniv g r) :
+theorem arithmeticActionIdentity_69 (h : baseVarInProof γ) (e : derivationInProof γ.1 = mulMembership (derivationInProof γ₀.1) (b.map Int.cast) c) (hT : T ∈ upperLeftSiegelDomain g r) :
     rankLeMinpoly (arithmeticActionImpl γ.1 T) = arithmeticActionImpl γ₀.1 (rankLeMinpoly T) ∧ morGt (arithmeticActionImpl γ.1 T) = toR (derivationInProof γ₀.1) * morGt T + matrixInProof_4 (b.map Int.cast) ∧
       ssImpl (arithmeticActionImpl γ.1 T) = ssImpl T + matrixInProof_12 (matrixInProof_4 c + (2 : ℝ)⁻¹ • bkImpl (matrixInProof_4 (b.map Int.cast)) (toR (derivationInProof γ₀.1) * morGt T)) := by
   obtain ⟨-, b2Impl, b3Impl, b4Impl, -⟩ := (X.maxLeMaxRightMap g r).2.1 _ (X.arithmeticActionMembership_12 γ₀ (τ := rankLeMinpoly T) hT.2)
@@ -123,7 +123,7 @@ theorem arithmeticActionIdentity_69 (h : baseVarInProof γ) (e : derivationInPro
   rw [X.arithmeticActionIdentity_9 h e hT]
   exact ⟨b2Impl, b3Impl, b4Impl⟩
 
-theorem arithmeticActionEqEvalIff (h : baseVarInProof γ) (e : derivationInProof γ.1 = mulMembership (derivationInProof γ₀.1) (b.map Int.cast) c) (hT : T ∈ detEqUniv g r) (o : Ox r)
+theorem arithmeticActionEqEvalIff (h : baseVarInProof γ) (e : derivationInProof γ.1 = mulMembership (derivationInProof γ₀.1) (b.map Int.cast) c) (hT : T ∈ upperLeftSiegelDomain g r) (o : Ox r)
     (k : toLexInProof g M) : co M (arithmeticActionImpl γ.1 T) (o, k) =
       ex (mulEqSubmonoid (b *ᵥ evalIff_4 o) / 2 + (aevalMembership (b *ᵥ evalIff_4 o) (ixImpl k) : ℂ) / M + fderivGt (matrixInProof_12 (matrixInProof_4 c)) o / 2) *
         ringHomBound M (arithmeticActionImpl γ₀.1 (rankLeMinpoly T)) (toR (derivationInProof γ₀.1) *ᵥ morGt T *ᵥ finsuppAntidiagIffDegree o) k * ex (fderivGt (ssImpl T) o / 2) := by
@@ -136,7 +136,7 @@ theorem arithmeticActionEqEvalIff (h : baseVarInProof γ) (e : derivationInProof
   push_cast; ring
 
 theorem arithmeticActionDistinct_3 (hM : 0 < M) (h2 : 2 ∣ M) (h : baseVarInProof γ) : ∃ (π : toLexInProof g M ≃ toLexInProof g M) (n : elimAddCases g r M → ℤ),
-    ∀ T ∈ detEqUniv g r, ∃ s : ℂ, s ≠ 0 ∧ ∀ k, co M (arithmeticActionImpl γ.1 T) (k.1, π k.2) = s * ex (n k / (4 * M)) * co M T k := by
+    ∀ T ∈ upperLeftSiegelDomain g r, ∃ s : ℂ, s ≠ 0 ∧ ∀ k, co M (arithmeticActionImpl γ.1 T) (k.1, π k.2) = s * ex (n k / (4 * M)) * co M T k := by
   obtain ⟨-, γ₀, b, c, -, e⟩ := (X.prodEqMul g r).2.2.1 γ h
   obtain ⟨π, n, H⟩ := arithmeticActionDistinct_2 X.law hM h2 γ₀
   have hM' : (M : ℂ) ≠ 0 := Nat.cast_ne_zero.2 hM.ne'
@@ -155,7 +155,7 @@ theorem arithmeticActionDistinct_3 (hM : 0 < M) (h2 : 2 ∣ M) (h : baseVarInPro
   refine k1Impl _ _ _ _ _ ?_
   push_cast; field_simp; ring
 
-theorem coeffMembershipIdentity_2 (hM : 0 < M) (h2 : 2 ∣ M) (h : baseVarInProof γ) {T' : Pt (g + r)} (hT : T ∈ detEqUniv g r) (hT' : T' ∈ detEqUniv g r)
+theorem coeffMembershipIdentity_2 (hM : 0 < M) (h2 : 2 ∣ M) (h : baseVarInProof γ) {T' : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) (hT' : T' ∈ upperLeftSiegelDomain g r)
     (hp : IdealIndRenameBindData (co M T) (co M T')) : IdealIndRenameBindData (co M (arithmeticActionImpl γ.1 T)) (co M (arithmeticActionImpl γ.1 T')) := by
   obtain ⟨π, n, H⟩ := X.arithmeticActionDistinct_3 hM h2 h
   obtain ⟨s, hs, e⟩ := H T hT
@@ -167,7 +167,7 @@ theorem coeffMembershipIdentity_2 (hM : 0 < M) (h2 : 2 ∣ M) (h : baseVarInProo
   field_simp
 
 theorem subgroupIffBaseVar (γ : submoduleAddSubmonoid (g + r)) :
-    γ ∈ subgroupInProof_5 g r M ↔ baseVarInProof γ ∧ ∀ T ∈ detEqUniv g r, IdealIndRenameBindData (co M T) (co M (arithmeticActionImpl γ.1 T)) := by
+    γ ∈ subgroupInProof_5 g r M ↔ baseVarInProof γ ∧ ∀ T ∈ upperLeftSiegelDomain g r, IdealIndRenameBindData (co M T) (co M (arithmeticActionImpl γ.1 T)) := by
   refine ⟨fun h => ?_, fun h => Subgroup.subset_closure h⟩
   induction h using Subgroup.closure_induction with
   | mem γ h => exact h
@@ -215,7 +215,7 @@ theorem baseVarMembership (hM : 0 < M) (h2 : 2 ∣ M) : ∃ G : Finset (submodul
 
 theorem mono {c₀ : ℝ} {𝒯 : Finset (Finset (toLexInProof g M))} (hG : ValuationCondition g M c₀ 𝒯) : ∃ e : ℕ, 0 < e ∧ ∀ γ : submoduleAddSubmonoid (g + r), baseVarInProof γ →
     ∃ (π : Ox r → toLexInProof g M ≃ toLexInProof g M) (ζ : elimAddCases g r M → ℂ), (∀ k, ζ k ^ e = 1) ∧ (∀ o, π o = π none) ∧
-      ∀ T ∈ detEqUniv g r, ∃ s : ℂ, s ^ (2 * e) = (den γ.1 T).det ^ e ∧
+      ∀ T ∈ upperLeftSiegelDomain g r, ∃ s : ℂ, s ^ (2 * e) = (den γ.1 T).det ^ e ∧
         ∀ k, co M (arithmeticActionImpl γ.1 T) (k.1, π k.1 k.2) = s * ζ k * co M T k := by
   classical
   have hM := hG.maxIdentity.1

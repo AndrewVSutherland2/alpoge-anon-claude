@@ -18,7 +18,7 @@ theorem infUniv (hn : 0 < R.n) {u : ℕ → ℕ} (h : (valuationSubringInProof.i
     W.toConeActMulActionDepthData.MatrixTranslateIsSymmPhaseCases (.inf u) Set.univ w w' := by
   intro σ _ _ Z z α γ a hNeInProof hZImpl hPowEqAeval_2 hAlgebraMapDistinct_8 _ hI
   subst hPowEqAeval_2 hAlgebraMapDistinct_8
-  change W.ν _ (W.K (Function.update Z α (Z α + (1 : uniformOnInProof) • Z γ)) a) = _
+  change W.ν _ (W.K (Function.update Z α (Z α + (1 : IntSeq) • Z γ)) a) = _
   rw [one_smul]
   let y : Fin 2 → Fin R.n → ℝ≥0 := ![fun j => a (α, j), fun j => a (γ, j)]
   refine dist_le_zero.1 (ConeActMulActionDepthData.distLeE_2 W.toConeActMulActionDepthData h _ _ 0 (Real.sqrt (∑ b, ∑ j : Fin R.n,

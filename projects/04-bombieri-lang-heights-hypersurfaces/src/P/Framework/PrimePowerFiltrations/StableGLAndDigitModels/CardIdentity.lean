@@ -30,8 +30,8 @@ theorem sumBound_10 (u : M.F) : ∑ v ∈ C, conePairing u (z v) ≤ conePairing
   exact this
 
 open Classical in
-theorem cardIdentity_13 {n n' : M.F} (hn : n ⊞₂ n' = 0) (hk : ∀ v ∈ C, RadialMetricAction.IdealIndRenameBindData n n' (z v)) :
-    RadialMetricAction.IdealIndRenameBindData n n' (fibZMod p C z s) ∧
+theorem cardIdentity_13 {n n' : M.F} (hn : n ⊞₂ n' = 0) (hk : ∀ v ∈ C, RadialMetricAction.ConePairingsCancelAt n n' (z v)) :
+    RadialMetricAction.ConePairingsCancelAt n n' (fibZMod p C z s) ∧
       ∀ a ∈ C, fibZMod p C (fun v => if v = a then z v ⊞₂ n else z v) s = fibZMod p C z s ⊞₂ n := by
   have comapBound := subfieldInvFunMem_2 fun v hvImpl => (L2Filtration.IsOpposite.sEqStep hn _).2 (hk v hvImpl)
   refine ⟨(L2Filtration.IsOpposite.sEqStep hn _).1 (onePointLab p _ _ _ hn comapBound), fun a ha => ?_⟩
@@ -52,19 +52,19 @@ theorem cardIdentity_18 {P : Set M.F} (hP : SmulBoxSpanDisjointUnionRightData P)
     | insert a D ha ih =>
       intro hD
       obtain ⟨y, hy, e⟩ := ih ((Finset.subset_insert a D).trans hD)
-      obtain ⟨n', topInProof, par⟩ := (hx a).lamEqFinrankIdentity
+      obtain ⟨n', argumentInProof_516, par⟩ := (hx a).lamEqFinrankIdentity
       have mem : ∀ v ∈ C, (if v ∈ D then z v ⊞₂ x v else z v) ∈ P := fun v hvImpl => by
         split_ifs
         exacts [hP.box _ (hz v hvImpl) _ (hx v).mem, hz v hvImpl]
       refine ⟨y ⊞₂ x a, (hy.box hP (hx a)).congr fun u _ => by rw [Finset.sum_insert ha, add_comm], ?_⟩
-      rw [← RadialMetricAction.IdealIndRenameBindData.elimInProof topInProof (cardIdentity_13 topInProof fun v hvImpl => par _ (hz v hvImpl)).1 (par y hy.mem), ← e,
-        ← (cardIdentity_13 topInProof fun v hvImpl => par _ (mem v hvImpl)).2 a (hD (Finset.mem_insert_self a D))]
+      rw [← RadialMetricAction.ConePairingsCancelAt.elimInProof argumentInProof_516 (cardIdentity_13 argumentInProof_516 fun v hvImpl => par _ (hz v hvImpl)).1 (par y hy.mem), ← e,
+        ← (cardIdentity_13 argumentInProof_516 fun v hvImpl => par _ (mem v hvImpl)).2 a (hD (Finset.mem_insert_self a D))]
       refine memMapInvFunEq fun v _ => ?_
       by_cases hvImpl : v = a
       · simp [hvImpl, ha]
       · simp [hvImpl]
   obtain ⟨y', hy', e⟩ := part C subset_rfl
-  rw [hy.isomorphicImpl hy' fun _ _ => rfl, ← e]
+  rw [hy.eq_of_eqOn hy' fun _ _ => rfl, ← e]
   exact memMapInvFunEq fun v hvImpl => (ite_eq_left hvImpl).symm
 
 end ArithmeticProofFramework.ResidueGeometry.RenamingSupportSingleSubsetTheory

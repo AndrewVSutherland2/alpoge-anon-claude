@@ -9,10 +9,10 @@ open Parshin Parshin.PluricanonicalDegree
 open Module FunctionFieldCurves NumberField DynamicalSetting
 open scoped Classical
 
-private theorem instConjActToConjAct {V m e IsAlgebraicSubringCondition tendstoGtCoeff ty Y c psumInProof_6 η A B t : ℝ} (he : 0 < e) (hm : 2 ≤ m)
-    (hη : 0 ≤ η) (hA : psumInProof_6 ≤ A) (h1 : e * (V - IsAlgebraicSubringCondition) ≤ tendstoGtCoeff) (h2 : tendstoGtCoeff ≤ m * (m - 1) / 2 * ty + e * (B + t))
+private theorem instConjActToConjAct {V m e argumentInProof_478 tendstoGtCoeff ty Y c psumInProof_6 η A B t : ℝ} (he : 0 < e) (hm : 2 ≤ m)
+    (hη : 0 ≤ η) (hA : psumInProof_6 ≤ A) (h1 : e * (V - argumentInProof_478) ≤ tendstoGtCoeff) (h2 : tendstoGtCoeff ≤ m * (m - 1) / 2 * ty + e * (B + t))
     (h3 : ty ≤ e * (Y + c + psumInProof_6 * η)) : 
-    V ≤ m * (m - 1) / 2 * (Y + A * η) + (IsAlgebraicSubringCondition + m * (m - 1) / 2 * c) + B + t := by
+    V ≤ m * (m - 1) / 2 * (Y + A * η) + (argumentInProof_478 + m * (m - 1) / 2 * c) + B + t := by
   have b1Impl : m * (m - 1) / 2 * ty ≤ m * (m - 1) / 2 * (e * (Y + c + psumInProof_6 * η)) :=
     mul_le_mul_of_nonneg_left h3 (by nlinarith)
   have b2Impl : m * (m - 1) / 2 * (Y + c + psumInProof_6 * η) ≤ m * (m - 1) / 2 * (Y + c + A * η) :=
@@ -40,8 +40,8 @@ theorem psumLam : LamConditionCondition_5 := by
   have hS : 0 ≤ ∑ s ∈ Finset.range (N₀ + 1), HasDerivAtCondition s := Finset.sum_nonneg fun s _ => pderivInProof_11 s
   refine ⟨expAevalIdentity * (d * d + 1) + ∑ s ∈ Finset.range (N₀ + 1), HasDerivAtCondition s + (2 * g - 2) * N₀, by simp only [eA, eCImpl],
     by positivity, fun m hm => ?_⟩
-  obtain ⟨IsAlgebraicSubringCondition, eL, hleft⟩ := hc₂ N₀ m (dim g m) (by omega)
-  refine ⟨IsAlgebraicSubringCondition + m * (m - 1) / 2 * ((2 * g - 2) * Real.log N₀.factorial + (2 * g - 2) * (N₀ * N₀)), by rw [eL], ?_⟩
+  obtain ⟨argumentInProof_478, eL, hleft⟩ := hc₂ N₀ m (dim g m) (by omega)
+  refine ⟨argumentInProof_478 + m * (m - 1) / 2 * ((2 * g - 2) * Real.log N₀.factorial + (2 * g - 2) * (N₀ * N₀)), by rw [eL], ?_⟩
   clear eA eCImpl eL hc₁ hc₂ hc₃
   intro F K _ _ _ _ _ _ n C E _ _ _ Y n₀ n₁ s r b u e R f γ γ' A₀ η ε B hFE hd hgen h₀ h₁ hodd hrs hη hsmImpl hmo algebraMapInProof_147
     hR hspImpl hno

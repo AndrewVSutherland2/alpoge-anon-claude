@@ -2,7 +2,7 @@ import P.ArithmeticMiyaokaYau.BranchFrames.Tangent2
 
 noncomputable section
 
-namespace Arithmetic.Parshin.DataImpl
+namespace Arithmetic.Parshin.BranchFrames
 
 open Module FunctionFieldCurves IntermediateField SpecialisationHeights UnivFilterCondition Filter DynamicalSetting Val
 open scoped Classical NNReal
@@ -90,4 +90,4 @@ theorem subfieldInProof_3.gramEqDet {I : Type} {U : Ultrafilter I} {k' : Type} {
     eventually_all.mpr fun j => h.comm (c j)] with i h1 h2
   simp only [Algebra.smul_def, h1, h2]
 
-end Arithmetic.Parshin.DataImpl
+end Arithmetic.Parshin.BranchFrames

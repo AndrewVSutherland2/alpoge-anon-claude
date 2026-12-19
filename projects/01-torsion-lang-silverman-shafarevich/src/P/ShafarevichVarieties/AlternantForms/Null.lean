@@ -1,4 +1,4 @@
-import P.ShafarevichVarieties.AlternantForms.ScalarColumnImage
+import P.ShafarevichVarieties.AlternantForms.ExistsDetNeZeroOfLinearIndependent
 
 set_option autoImplicit false
 noncomputable section

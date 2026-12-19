@@ -9,7 +9,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.SumPiEquivProdPiMinLeMinRightTheory
+namespace ArtinLSeries.ProductFamilyEstimates.SumPiEquivProdPiMinLeMinRightTheory
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations
 
@@ -83,4 +83,4 @@ theorem logStrictBound_11 {σ : Type} {T lo U : ℝ} (hT : 10 ≤ T) (q : σ →
     rw [hprodImpl]
     exact ⟨by linarith, by linarith⟩
 
-end ArtinLSeries.CutOutInWeightImpl.SumPiEquivProdPiMinLeMinRightTheory
+end ArtinLSeries.ProductFamilyEstimates.SumPiEquivProdPiMinLeMinRightTheory

@@ -36,7 +36,7 @@ theorem logBound_9 {T β z : ℝ} (hT : 100 ≤ T) (hβ : T ^ 35 ≤ β) (hz : 0
       Real.log_le_log (by positivity) (mul_le_mul_of_nonneg_left hPowBound_72 filterInProof_54.le)
     rw [Real.log_mul filterInProof_54.ne' filterInProof_54.ne'] at h1
     linarith
-  have differentiableOnEqExp : Real.log ((β * T) ^ 2) ≤ 8 * s := by
+  have argumentInProof_397 : Real.log ((β * T) ^ 2) ≤ 8 * s := by
     rw [Real.log_pow]
     push_cast
     linarith
@@ -58,7 +58,7 @@ theorem logBound_9 {T β z : ℝ} (hT : 100 ≤ T) (hβ : T ^ 35 ≤ β) (hz : 0
   have hExpBound_10 : 0 ≤ T ^ 10 := by positivity
   calc 2 * 10 ^ 8 * (1024 * T ^ 10) * Real.log ((β * T) ^ 2) * z
       ≤ 2 * 10 ^ 8 * (1024 * T ^ 10) * (8 * s) * T := by
-        apply mul_le_mul (mul_le_mul_of_nonneg_left differentiableOnEqExp (by positivity)) hzT hz.le (by positivity)
+        apply mul_le_mul (mul_le_mul_of_nonneg_left argumentInProof_397 (by positivity)) hzT hz.le (by positivity)
     _ = (16384 * 10 ^ 8 * T ^ 11) * s := by ring
     _ ≤ s * s := mul_le_mul_of_nonneg_right hK hs0.le
     _ = β := by rw [← hss]; ring

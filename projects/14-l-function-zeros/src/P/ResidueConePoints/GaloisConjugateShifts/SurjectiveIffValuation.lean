@@ -1,6 +1,6 @@
 module
 
-public import P.GaloisPrimeEstimates.GaloisConjugateShifts.ArtinLSeries
+public import P.GaloisPrimeEstimates.GaloisConjugateShifts.ShiftedStepProfile
 public import P.ResidueConePoints.PrimewiseSpans.SrcCompatAevalIffTgtData
 public import P.ResidueConePoints.PrimewiseSpans.MeasurableConditionCardCondition
 public import P.GaloisPrimeEstimates.PrimeFamilies.ExtendGt
@@ -14,7 +14,7 @@ noncomputable section
 
 namespace ArtinLSeries.GaloisConjugateShifts
 
-open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
+open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -72,7 +72,7 @@ open Classical in
 theorem rangeIdentity_6 {N n M r : ℕ} {κ : Type} [DecidableEq κ] (hn : 0 < n) (f : Fin N → ℤ → ℕ) (h η : ℝ)
     (i : Fin (r + 1)) (ι : κ) (ν : (Fin N × Fin n × Fin M) × Fin (r + 1) × κ) :
     ∑ c ∈ Finset.range (r - (i : ℕ) + n), Function.extend (surjectiveIffValuation i ι c hn) (matrixOfApply f h η) 0 ν =
-      if ν.2 = (i, ι) then artinLSeries f h η r ν.1 i else 0 := by
+      if ν.2 = (i, ι) then shiftedStepProfile f h η r ν.1 i else 0 := by
   obtain ⟨β, i', ι'⟩ := ν
   by_cases hν : (i', ι') = (i, ι)
   · obtain ⟨rfl, rfl⟩ : i' = i ∧ ι' = ι := by simpa using hν
@@ -112,7 +112,7 @@ theorem rangeIdentity_6 {N n M r : ℕ} {κ : Type} [DecidableEq κ] (hn : 0 < n
       rw [Finset.sum_congr rfl htermImpl, Finset.sum_const, Finset.card_range]
     rw [h1, h2]
     funext j μ
-    simp [artinLSeries, artinLSeries_2, nsmul_eq_mul, add_comm]
+    simp [shiftedStepProfile, affineProfile, nsmul_eq_mul, add_comm]
   · rw [if_neg hν]
     apply Finset.sum_eq_zero
     intro c _

@@ -78,9 +78,9 @@ private theorem existsMonoHsupp_2 (w : PairMemDomUpperData) (sc : UltrafilterTen
     (ζ : w.NeZeroSubmoduleZModDigitsData sc.ω q sc.n a R B e τ ε) (hR : R ≤ sc.G) (hB : B ≤ sc.G) (he : e ≤ sc.e) (hτ : sc.τ ≤ τ)
     (hε : ε ≤ sc.e) (hs : MeasurableCondition sc.n a) (hl : ∀ m μ, a m μ ≤ 1)
     (hsupp : ∀ m μ, a m μ ≠ 0 → 1 < μ ∧ μ < sc.lo) (submoduleZMod_124 : 10 * sc.Y ^ sc.n ≤ sc.τ * q)
-    (differentiableOnEqExp : Real.log q ≤ sc.T) : ∃ J : w.AtTopMeasureCondition sc q a, J.Y = ζ.Y := by
+    (argumentInProof_397 : Real.log q ≤ sc.T) : ∃ J : w.AtTopMeasureCondition sc q a, J.Y = ζ.Y := by
   obtain ⟨ζ', h⟩ := ζ.mono w hR hB he hτ hε
-  exact ⟨⟨ζ', hs, hl, hsupp, submoduleZMod_124, differentiableOnEqExp⟩, h⟩
+  exact ⟨⟨ζ', hs, hl, hsupp, submoduleZMod_124, argumentInProof_397⟩, h⟩
 
 private def nBound_26 (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition) (cS ch : ℕ) (hβ : 1 ≤ g.β)
     (hΛ : ((g.β * sc.T) ^ (2 * ch + 3 * cS + 40) / (sc.T ^ (3 * cS + 3))⁻¹) ^ 20 ≤ sc.ω.Λ) : UltrafilterTendstoAtTopRepData where

@@ -42,10 +42,10 @@ theorem mapDomainNonneg (sp : valuationSubringInProof k L → valuationSubringIn
 theorem MapDomainCondition.cardFactorialEqMapDomain_4 (hspImpl : R.MapDomainCondition sp) {f : L} (hf : R.valuationValueGroup f = 1) :
     natDegreeBound cardFactorial (R.existsPresheafStalk f) = (natDegreeBound k f).mapDomain sp := by
   have hfb : R.existsPresheafStalk f ≠ 0 := isLocalRingIff.2 hf
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     rintro rfl
     exact hfb coeffEqZero_4
-  have hmem : f ∈ pImpl (-natDegreeBound k f) := (addIff_4 rEqZero).2 (by simp)
+  have hmem : f ∈ pImpl (-natDegreeBound k f) := (addIff_4 argumentInProof_438).2 (by simp)
   have hle := (addIff_4 hfb).1 (hspImpl _ f hmem)
   have hn : Finsupp.mapDomain sp (-natDegreeBound k f) = -Finsupp.mapDomain sp (natDegreeBound k f) :=
     map_neg (Finsupp.mapDomain.addMonoidHom sp) _

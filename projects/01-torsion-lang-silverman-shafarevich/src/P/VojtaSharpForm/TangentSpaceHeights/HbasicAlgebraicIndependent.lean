@@ -247,7 +247,7 @@ theorem hbasicAlgebraicIndependent : VariantsHeightTransferCondition := by
     have h := hparImpl F γ' (σ ⊕ Fin r) 𝒢 a X (L + 2 * dimInProof a 2) c' ξ θ hsa (by omega) hX (by omega)
       (hHspec_3.2.1.trans hN) hFinrankIdentity (fun l => 𝒢.sizedInProof_2 (by omega) le_rfl (by omega) (hU.2 l).1) (boundedDegree hθ hN)
     rwa [show L + 2 * dimInProof a 2 + dimInProof a 2 = L + 3 * dimInProof a 2 by ring] at h
-  have hValueNeZero_17 : ∀ l, ξ l ≠ 0 := fun l h => (hU.2 l).2 (by rw [h]; exact valueEqZero_2 𝒢.z)
+  have argumentInProof_430 : ∀ l, ξ l ≠ 0 := fun l h => (hU.2 l).2 (by rw [h]; exact valueEqZero_2 𝒢.z)
   have hcoord : ∀ l, FieldCharZeroCharZeroData.coordImpl (⟨W, B, A, hmonImpl⟩ : FieldCharZeroCharZeroData γ' s (σ ⊕ Fin r)) (algebraMap ℚ 𝒢.K ∘ c') (𝒢.T ∘ j)
       (derivationInProof_2 (algebraMap ℚ 𝒢.K ∘ c') ξ θ) l = ξ l := fun l => by
     show evalDerivation _ _ _ (A l) / evalDerivation _ _ _ B = ξ l
@@ -255,7 +255,7 @@ theorem hbasicAlgebraicIndependent : VariantsHeightTransferCondition := by
   refine ⟨γ', hγ', ⟨W, B, A, hmonImpl⟩, c', derivationInProof_2 (algebraMap ℚ 𝒢.K ∘ c') ξ θ,
     ⟨hHspec_3.2.1.trans hN, boundedDegree_7 hsizeInProof_2 hN, boundedDegree_7 hBBound_6 hN, fun l => boundedDegree_7 (hAb l) hN,
       fun _ => ⟨by simp, by simp⟩⟩, hFinrankIdentity, hDimEqBy_9,
-    ⟨hind, hminImpl_2, ⟨hAlgebraMapIdentity_40, derivativeNeZero _ _ _ hmonImpl hAlgebraMapIdentity_40 hminImpl_2, fun l => by rw [hcoord l]; exact hValueNeZero_17 l⟩,
+    ⟨hind, hminImpl_2, ⟨hAlgebraMapIdentity_40, derivativeNeZero _ _ _ hmonImpl hAlgebraMapIdentity_40 hminImpl_2, fun l => by rw [hcoord l]; exact argumentInProof_430 l⟩,
       funext hcoord⟩, fun ρ hρ => FinsetProdPowSubTheory.isAdmissibleInProof_9 _ ρ c' e ξ _ hAlgebraicIndependentIdentity_19 hminImpl hPolynomialGtAlgebraMap hB0 hAx hρ⟩
 
 end Arithmetic.V.SharpForm

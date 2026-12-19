@@ -16,7 +16,7 @@ theorem rNeEval : Countable AlgebraicNumbersImpl ∧ IsAlgClosed AlgebraicNumber
 
 section
 variable {A κ : Type} [Fintype κ] {X V W S : Set A} {θ : A → κ → ℂ} {𝒯 : Finset (Finset κ)} {subMembershipSubalgebra : Set A → Prop} {sp : A → Set A}
-  {EncArrTopEncData : Set A → ℕ → Prop} {ζ : ℂ} {σ : ℂ ≃+* ℂ} {p q : A} (p2 : BinaryPolynomialImpl) (p3Impl : subIff) (m : ModelInProof X θ 𝒯) (s : Spec X θ subMembershipSubalgebra sp EncArrTopEncData ζ)
+  {EncArrTopEncData : Set A → ℕ → Prop} {ζ : ℂ} {σ : ℂ ≃+* ℂ} {p q : A} (p2 : GenericPointDimEqTrdeg) (p3Impl : subIff) (m : ModelInProof X θ 𝒯) (s : Spec X θ subMembershipSubalgebra sp EncArrTopEncData ζ)
 include p2 p3Impl m s
 theorem gen {K : Subfield ℂ} (k : Countable K ∧ IsAlgClosed K) (h : subMembershipSubalgebra S) : ∃ p ∈ S, detLog X θ K p = S ∧ sp p = S := by
   obtain ⟨p, u, l⟩ := (p2 _ _ X θ 𝒯 m).1 S K (s.sub S h).1 (countable_coe_iff.1 k.1)
@@ -89,7 +89,7 @@ theorem primrecGt (a2 : SubfieldCountableCondition_2) (o : ClosedDimCondition X 
   exact mem_biUnion a ⟨valuationBound.1.1, b⟩
 end
 
-theorem subIffSubfield (auImpl : SubfieldCountableCondition) (a2 : SubfieldCountableCondition_2) (s2 : MvPolynomialSubfieldCondition) (n1 : submoduleMatrix) (tr : FlipClosedCondition) (k2Impl : ModelClosedConditionCondition_2) (kroneckerMapEqTrace : ModelClosedConditionCondition) (k3 : subgroupInProof_7) (p2 : BinaryPolynomialImpl) (p3Impl : subIff) (mulVecAddMulVecSmul : AlgebraicNumbersSubgroupCondition) :
+theorem subIffSubfield (auImpl : SubfieldCountableCondition) (a2 : SubfieldCountableCondition_2) (s2 : MvPolynomialSubfieldCondition) (n1 : submoduleMatrix) (tr : FlipClosedCondition) (k2Impl : ModelClosedConditionCondition_2) (kroneckerMapEqTrace : ModelClosedConditionCondition) (k3 : subgroupInProof_7) (p2 : GenericPointDimEqTrdeg) (p3Impl : subIff) (mulVecAddMulVecSmul : AlgebraicNumbersSubgroupCondition) :
     ModelSpecCondition_7 := by
   intro A κ _ X θ 𝒯 subMembershipSubalgebra sp EncArrTopEncData ζ m s o V v ⟨c, k, h⟩
   classical
@@ -103,7 +103,7 @@ theorem subIffSubfield (auImpl : SubfieldCountableCondition) (a2 : SubfieldCount
   have algebraMapIdentity_6 : (E₀ : Set ℂ) ⊆ K := fun x a => mem_algebraicClosure_iff.2 (isAlgebraic_algebraMap (⟨x, a⟩ : E₀))
   have v0 : SiegelModularVarieties.F.ClosedImpl X (mvPolynomialIsHomogeneous_3 θ E₀) V := closedInProof_17 (submoduleMatrixClosedConditionSubset θ (Subfield.closure_mono (Finset.coe_subset.2 (Finset.subset_insert _ _)))) hr
   have z0 : ζ ∈ E₀ := Subfield.subset_closure (by simp)
-  have BinaryPolynomialImpl := (p2 A κ X θ 𝒯 m).2 (s.sub X s.top).2 K kkImpl.2
+  have argumentInProof_136 := (p2 A κ X θ 𝒯 m).2 (s.sub X s.top).2 K kkImpl.2
   choose t ht using (auImpl K kkImpl.1).2
   let E : ℕ → Subfield ℂ := fun w => Subfield.closure ((insert ζ r ∪ Finset.univ.image (t w) : Finset ℂ) : Set ℂ)
   have e0 : ∀ w, E₀ ≤ E w := fun w => Subfield.closure_mono (Finset.coe_subset.2 Finset.subset_union_left)
@@ -117,7 +117,7 @@ theorem subIffSubfield (auImpl : SubfieldCountableCondition) (a2 : SubfieldCount
   obtain ⟨p, u, e1, e2⟩ := gen p2 p3Impl m s kkImpl a.1.1
   have x := (closedIffMvPolynomial.1 v).1 (a.1.2 u)
   obtain ⟨c₀, hc : θ p c₀ ≠ 0⟩ := Function.ne_iff.1 (m.ne p x)
-  obtain ⟨j, hj⟩ := (((BinaryPolynomialImpl p x).2 c₀ hc).2 (SiegelModularVarieties.F.dim X (isHomogeneousIdentity θ) S)).1 (by rw [e1])
+  obtain ⟨j, hj⟩ := (((argumentInProof_136 p x).2 c₀ hc).2 (SiegelModularVarieties.F.dim X (isHomogeneousIdentity θ) S)).1 (by rw [e1])
   obtain ⟨σ, σ1, σ2⟩ := (a2 K kkImpl.1).1 _ (totalDegreeEqAeval θ c₀ p ∘ j) (t _) hj (ht _)
   obtain ⟨q, cjImpl, -⟩ := s.overSpec σ (σ1 ζ (algebraMapIdentity_6 z0)) p x
   have lq : detLog X θ K q = S := (((subIff.2.2 σ (σ1 ζ (algebraMapIdentity_6 z0))).2 p q cjImpl).2 K σ1).1.trans e1
@@ -132,7 +132,7 @@ theorem subIffSubfield (auImpl : SubfieldCountableCondition) (a2 : SubfieldCount
   have al : ∀ c, totalDegreeEqAeval θ c₀ q c ∈ algebraicClosure (E (SiegelModularVarieties.F.dim X (isHomogeneousIdentity θ) S)) ℂ := fun c =>
     aMemAlgebraicClosure_2 (t _)
       (fun k b => isAlgebraicAdjoin_7 (e0 _) (mem_algebraicClosure_iff.1 b)) (mapMulMulNeZeroEq _) (ht _) _ fun i => by
-      have := (((BinaryPolynomialImpl q x').2 c₀ hc').2 (SiegelModularVarieties.F.dim X (isHomogeneousIdentity θ) S + 1)).2 ⟨Fin.cons c j, by rw [Fin.comp_cons, tiImpl]; exact i⟩
+      have := (((argumentInProof_136 q x').2 c₀ hc').2 (SiegelModularVarieties.F.dim X (isHomogeneousIdentity θ) S + 1)).2 ⟨Fin.cons c j, by rw [Fin.comp_cons, tiImpl]; exact i⟩
       rw [lq] at this
       omega
   refine mem_biUnion (x := SiegelModularVarieties.F.dim X (isHomogeneousIdentity θ) S) ((n1 _ _ _ n).2.2.2.1 _ _ (a.1.2.trans (closedIffMvPolynomial.1 v).1)) (mem_iUnion.2 ⟨c₀,

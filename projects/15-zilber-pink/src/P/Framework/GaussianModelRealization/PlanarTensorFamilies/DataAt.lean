@@ -49,7 +49,7 @@ theorem sLeStep (k₀ : K) (hY : (submoduleMembership_2 H K).MeasureSubgroupEqui
   have hP : (Y.recZMod h h).T ≠ 0 := fun h0 => by
     obtain ⟨P, Q, hT, -⟩ := hY
     have h1 : ∀ a b, Y.T a b k₀ H.blank = 0 := fun a b =>
-      congrFun h0 (weierstrassCurveSubmodule.recInProof_4 a b k₀ H.blank)
+      congrFun h0 (ExtendedLeg.recInProof_4 a b k₀ H.blank)
     simpa [submoduleMembership_2, h1] using hT k₀ () k₀ H.blank
   have hvImpl : Y.ex F h h h ≤ (Y.intermediateFieldGt J ⊞ mvPolynomialEqAeval H k₀ g).ex F h h h := by
     have := addBound_160 F (s := h) (Y.intermediateFieldGt J) (mvPolynomialEqAeval H k₀ g) hh le_rfl

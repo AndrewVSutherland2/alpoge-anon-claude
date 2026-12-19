@@ -177,7 +177,7 @@ theorem integralBoundBound_2 {G : ℕ} {𝔩 lieInProof_138 : Lie G} (h : 𝔩 �
 theorem minpolyIdentityBound {G : ℕ} {𝔩 lieInProof_138 : Lie G} (h : 𝔩 ≤ lieInProof_138) (T : Pt G) : minpolyIdentity 𝔩 T ≤ minpolyIdentity lieInProof_138 T :=
   Submodule.finrank_mono (Submodule.span_mono (Set.image_mono h))
 theorem submoduleSubmoduleInclusion {𝔩 lieInProof_138 : Lie (g + r)} (h : 𝔩 ≤ lieInProof_138) (T : Pt (g + r)) : submoduleSubmodule 𝔩 T ⊆ submoduleSubmodule lieInProof_138 T := fun _ a => ⟨a.1, integralBoundBound_2 h a.2⟩
-theorem yMemSubmoduleSubmodule (𝔩 : Lie (g + r)) {T : Pt (g + r)} (h : T ∈ detEqUniv g r) : T ∈ submoduleSubmodule 𝔩 T := ⟨h, by simp⟩
+theorem yMemSubmoduleSubmodule (𝔩 : Lie (g + r)) {T : Pt (g + r)} (h : T ∈ upperLeftSiegelDomain g r) : T ∈ submoduleSubmodule 𝔩 T := ⟨h, by simp⟩
 theorem IntegralIdentityLogCondition.submoduleSubmoduleIff {𝔥 : Lie (g + r)} {T₀ T : Pt (g + r)} (h : IntegralIdentityLogCondition 𝔥 T₀) : T ∈ submoduleSubmodule 𝔥 T₀ ↔ IntegralIdentityLogCondition 𝔥 T :=
   ⟨fun a => ⟨a.1, h.2.1, by simpa using (integralBound 𝔥).add_mem a.2 h.2.2⟩, fun a => ⟨a.1, (integralBound 𝔥).sub_mem a.2.2 h.2.2⟩⟩
 theorem IntegralIdentityLogCondition.matrixIdentity_28 {𝔥 : Lie (g + r)} {T₀ T : Pt (g + r)} (h : IntegralIdentityLogCondition 𝔥 T₀) (h' : IntegralIdentityLogCondition 𝔥 T) : submoduleSubmodule 𝔥 T = submoduleSubmodule 𝔥 T₀ := by
@@ -215,7 +215,7 @@ theorem haInProof (h5 : LieIntegralBoundCondition) (h9Impl : LieSubmoduleSubmodu
   have nb : ∀ T, IntegralIdentityLogCondition 𝔮 T → SubSubmoduleCondition 𝔟 T := fun T h => ((f T h.1).2.2.2.1 𝔟 pb).2 (((f T h.1).2.1 𝔮 h.2.2).trans l2Impl)
   have inlEqMvPolynomial : ∀ 𝔥 T, IntegralIdentityLogCondition 𝔥 T → SubSubmoduleCondition 𝔥 T := fun 𝔥 T h => ((f T h.1).2.2.1 𝔥 h).1
   have aMembership : IntegralIdentityLogCondition 𝔮 a' := ha'.up expLeNorm ha.2.1
-  obtain ⟨hEdge, wbImpl, submoduleInProof_8⟩ := (h9Impl g r 𝔟 a (nb a ha)).2.1 a' hw
+  obtain ⟨hEdge, wbImpl, argumentInProof_510⟩ := (h9Impl g r 𝔟 a (nb a ha)).2.1 a' hw
   obtain ⟨a'', w'', h'', m''⟩ := ex a ha
   have n'' := (h9Impl g r lieInProof_139 a'' (inlEqMvPolynomial _ _ h'')).2.2.2.1 𝔟 (nb _ (h''.up expLeNorm ha.2.1))
   have m' : minpolyIdentity (lieInProof_139 ⊓ 𝔟) a' = Module.finrank ℚ subInProof_23 := by

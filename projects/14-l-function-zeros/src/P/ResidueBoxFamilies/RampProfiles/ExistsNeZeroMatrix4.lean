@@ -4,7 +4,7 @@ public import P.ResidueBoxFamilies.RampProfiles.NeZeroMatrixSubringBoxData
 public import P.ResidueBoxFamilies.RampProfiles.ThinNEq
 public import P.ResidueBoxFamilies.RampProfiles.AddBoundThinThinData
 public import P.ResidueBoxFamilies.RampProfiles.Quantitative
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition
+public import P.ResidueBoxFamilies.RampProfiles.ExistsApproximant
 public import P.ResidueBoxFamilies.RampProfiles.OrderReductionHypotheses
 public import P.ResidueBoxFamilies.RampProfiles.FamZMod
 
@@ -41,7 +41,7 @@ theorem existsNeZeroMatrix_4 (hH : NeZeroMeasurableConditionCondition) : ∃ (na
   have hPowEqPowPos_2 : Θ ^ 4 ≤ sc.T := hPowLeT 4 (by omega)
   have isPreconnectedInProof_12 : ∀ k : ℕ, k ≤ c → sc.T ^ k ≤ sc.T ^ c := fun k hk => pow_le_pow_right₀ coefficientNormInProof hk
   have hh : sc.T ≤ h := by
-    have := hy.isDedekindDomainNeIsIntegral.hPowLeH
+    have := hy.scales.hPowLeH
     exact (by simpa using isPreconnectedInProof_12 1 hc1 : sc.T ≤ sc.T ^ c).trans this
   have hh1Impl : (1 : ℝ) ≤ h := by linarith
   have hhT : (100 : ℝ) ≤ h * sc.T := by nlinarith
@@ -86,7 +86,7 @@ theorem existsNeZeroMatrix_4 (hH : NeZeroMeasurableConditionCondition) : ∃ (na
       linarith
     · refine ⟨sc.ω, ?_⟩
       rw [hS, ← pow_mul]
-      exact (pow_le_pow_right₀ hMulEqOneLeMulOfOneLeOfOneLe (by omega)).trans hy.isDedekindDomainNeIsIntegral.hPowBound
+      exact (pow_le_pow_right₀ hMulEqOneLeMulOfOneLeOfOneLe (by omega)).trans hy.scales.hPowBound
   have hq1Impl : (1 : ℝ) ≤ q := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr (NeZero.ne q)
   have hOneLeIffNeZeroIdentity_7 : (1 : ℝ) ≤ q₂ := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr (NeZero.ne q₂)
   have hExpBound_10 : (1 : ℝ) ≤ sc.T ^ 10 := one_le_pow₀ coefficientNormInProof
@@ -105,7 +105,7 @@ theorem existsNeZeroMatrix_4 (hH : NeZeroMeasurableConditionCondition) : ∃ (na
       mul_le_mul hM (hLogEqLogLeLog_14.trans hlq) hLogEqLogNonneg_136 (by linarith)
     nlinarith
   have hθ : (((1 / 2 : ℝ≥0)) : ℝ) = 1 / 2 := by norm_num
-  have differentiableOnEqExp : Real.log (2 * Θ / δ') ≤ 3 * Θ := by
+  have argumentInProof_397 : Real.log (2 * Θ / δ') ≤ 3 * Θ := by
     have hpos : 0 < 2 * Θ / δ' := by rw [hLe_2]; positivity
     have hle : 2 * Θ / δ' ≤ sc.T ^ 3 := by
       rw [hLe_2, div_le_iff₀ (by positivity)]

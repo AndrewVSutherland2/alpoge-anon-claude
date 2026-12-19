@@ -29,11 +29,11 @@ private theorem addEqCoprime {ε : ℝ} (hε : 0 < ε) (h : ∀ K : ℝ, ∃ a b
   have hle : ((radical (a * b * c) : ℕ) : ℝ) ^ (1 + ε) ≤
       k * ((radical (a * b * c) : ℕ) : ℝ) ^ (1 + ε) :=
     le_mul_of_one_le_left (by linarith) (by exact_mod_cast (by omega : 1 ≤ k))
-  have differentiableOnEqExp : (1 + ε) * Real.log (radical (a * b * c) : ℕ) ≤ Real.log c := by
+  have argumentInProof_397 : (1 + ε) * Real.log (radical (a * b * c) : ℕ) ≤ Real.log c := by
     rw [← Real.log_rpow (by linarith)]
     exact Real.log_le_log (by linarith) (by linarith)
   rcases lt_trichotomy a b with hab | rfl | hab
-  · exact ⟨a, b, c, ⟨ha, hab⟩, habc, hcop, realInProof_40, differentiableOnEqExp⟩
+  · exact ⟨a, b, c, ⟨ha, hab⟩, habc, hcop, realInProof_40, argumentInProof_397⟩
   · rw [Nat.coprime_self] at hcop
     omega
   · exact ⟨b, a, c, ⟨hb, hab⟩, by omega, hcop.symm, realInProof_40, by rwa [mul_comm b a]⟩
@@ -42,7 +42,7 @@ theorem hasSumGtIdeal_2 (h : ¬ RationalAbcWithUnspecifiedConstant) : ∃ (R : U
   rw [RationalAbcWithUnspecifiedConstant] at h
   push Not at h
   obtain ⟨ε, hε, hK⟩ := h
-  choose a b c hab haddImpl hcop hk differentiableOnEqExp using fun i : ℕ => addEqCoprime hε hK (k := i + 2) (by omega)
+  choose a b c hab haddImpl hcop hk argumentInProof_397 using fun i : ℕ => addEqCoprime hε hK (k := i + 2) (by omega)
   refine ⟨⟨hyperfilter ℕ, hyperfilter_le_cofinite.trans Nat.cofinite_eq_atTop.le,
     fun i => 2 * Real.log (c i), ?_, 0⟩, ε / (1 + ε), a, b, c, div_pos hε (by linarith),
     ⟨hab, haddImpl, hcop, fun i => rfl, fun i => ?_⟩⟩
@@ -50,18 +50,18 @@ theorem hasSumGtIdeal_2 (h : ¬ RationalAbcWithUnspecifiedConstant) : ∃ (R : U
       two_pos
     exact tendsto_atTop_mono (fun i => (by have := hk i; omega : i ≤ c i)) tendsto_id
   · have hc : (1 : ℝ) < c i := by exact_mod_cast (by have := hk i; omega : 1 < c i)
-    have hl := differentiableOnEqExp i
+    have hl := argumentInProof_397 i
     rw [show 1 - ε / (1 + ε) = 1 / (1 + ε) by field_simp; ring, div_mul_eq_mul_div, one_mul,
       le_div_iff₀ (by linarith)]
     linarith
 
 private theorem tendstoMemIcc {R : UltrafilterFilterAtTopUniformOnData} {f : ℕ → ℝ} {lo hi : ℝ}
     (h : ∀ i, f i / R.J i ∈ Set.Icc lo hi) :
-    Tendsto (fun i => f i / R.J i) (R.U : Filter ℕ) (𝓝 (R.logHeightLeFinrank_2 f)) ∧ R.logHeightLeFinrank_2 f ∈ Set.Icc lo hi := by
+    Tendsto (fun i => f i / R.J i) (R.U : Filter ℕ) (𝓝 (R.scaledUltralimit f)) ∧ R.scaledUltralimit f ∈ Set.Icc lo hi := by
   obtain ⟨x, hx, hU⟩ := isCompact_Icc.ultrafilter_le_nhds (R.U.map fun i => f i / R.J i)
     (by rw [le_principal_iff, Ultrafilter.coe_map, Filter.mem_map]; exact Filter.univ_mem' h)
   have hT : Tendsto (fun i => f i / R.J i) (R.U : Filter ℕ) (𝓝 x) := hU
-  have e : R.logHeightLeFinrank_2 f = x := hT.limUnder_eq
+  have e : R.scaledUltralimit f = x := hT.limUnder_eq
   exact ⟨e ▸ hT, e ▸ hx⟩
 
 private theorem sumIdentity_522 {ι : Type} [Fintype ι] {d : ι → ℝ} (hd : ∀ f, 0 ≤ d f) (g : ι → ℝ)
@@ -106,7 +106,7 @@ private theorem valuePos_3 (i : ℕ) : 0 < R.J i := by
   rw [h.scale]
   exact mul_pos two_pos (Real.log_pos (by exact_mod_cast (by omega : 1 < c i)))
 
-private theorem expIdentity_26 : R.FilterExpCondition_2 (coeffEqSupport c) :=
+private theorem expIdentity_26 : R.FilterExpCondition_2 (castNatSeq c) :=
   ⟨1 / 2, Eventually.of_forall fun i => by
     have := (h.zModIff 2 i).1
     simp only [Matrix.cons_val] at this
@@ -121,11 +121,11 @@ private theorem ratFuncMembership {u : ℕ → ℕ} (hu : ∀ i, 0 < u i ∧ u i
   calc Real.log (u i) ≤ Real.log (c i) := Real.log_le_log (by linarith) (by exact_mod_cast (hu i).2)
     _ = 1 / 2 * R.J i := h.logEqMul_4 i
 
-theorem valuationSubringIdentity_7 {u : ℕ → ℕ} (hu : ∀ i, 0 < u i ∧ u i ≤ c i) : R.FilterExpCondition_2 (coeffEqSupport u) ∧ 0 ≤ (valuationSubringInProof.fin u).depth R ∧
-    (valuationSubringInProof.fin u).depth R ≤ 1 / 2 ∧ R.logHeightLeFinrank_2 (fun i => Real.log (max 1 |(coeffEqSupport u i : ℝ)|)) = (valuationSubringInProof.fin u).depth R := by
+theorem valuationSubringIdentity_7 {u : ℕ → ℕ} (hu : ∀ i, 0 < u i ∧ u i ≤ c i) : R.FilterExpCondition_2 (castNatSeq u) ∧ 0 ≤ (valuationSubringInProof.fin u).depth R ∧
+    (valuationSubringInProof.fin u).depth R ≤ 1 / 2 ∧ R.scaledUltralimit (fun i => Real.log (max 1 |(castNatSeq u i : ℝ)|)) = (valuationSubringInProof.fin u).depth R := by
   obtain ⟨-, h0, h1⟩ := tendstoMemIcc (h.ratFuncMembership hu)
   refine ⟨monoLeTrans h.expIdentity_26 fun i => (hu i).2, h0, h1, ?_⟩
-  refine congrArg R.logHeightLeFinrank_2 (funext fun i => ?_)
+  refine congrArg R.scaledUltralimit (funext fun i => ?_)
   have : (1 : ℝ) ≤ u i := by exact_mod_cast (hu i).1
   simp [max_eq_right this, valuationSubringInProof.u]
 
@@ -227,7 +227,7 @@ theorem valuationSubringBound_5 {r₀ : ℕ} (hr : 1 ≤ r₀) : ∃ F : FinValu
       le_of_eq_of_le ?_ ((div_le_iff₀ (h.valuePos_3 i)).2 (h.infinitePlaceLeLogHeight (r := r₀) i))
     rw [Finset.sum_div]
     exact Finset.sum_congr rfl fun f _ => by ring
-  · show 1 / 2 + R.logHeightLeFinrank_2 (fun i => Real.log (a i)) + δ / 2 - 3 / r₀ ≤
+  · show 1 / 2 + R.scaledUltralimit (fun i => Real.log (a i)) + δ / 2 - 3 / r₀ ≤
       ∑ f : {f // 0 < d f}, d f * ((ex r₀ f.1.2 : ℝ) - 1)
     rw [sumIdentity_522 hd (fun f => (ex r₀ f.2 : ℝ) - 1)]
     have ha := (tendstoMemIcc (h.ratFuncMembership (u := a) fun i =>
@@ -245,7 +245,7 @@ theorem valuationSubringBound_5 {r₀ : ℕ} (hr : 1 ≤ r₀) : ∃ F : FinValu
 
 end notInPrime
 
-theorem tendstoFilterGt (R : UltrafilterFilterAtTopUniformOnData) {τ : Fin 7 → ℝ≥0} (hτ : ∀ l, 0 < τ l) (y : Pt ℤ) : IntegralIdentityLogCondition R τ fun l => (y l : uniformOnInProof) := by
+theorem tendstoFilterGt (R : UltrafilterFilterAtTopUniformOnData) {τ : Fin 7 → ℝ≥0} (hτ : ∀ l, 0 < τ l) (y : Pt ℤ) : IntegralIdentityLogCondition R τ fun l => (y l : IntSeq) := by
   have hJImpl : Tendsto R.J (R.U : Filter ℕ) atTop := R.hJImpl.mono_left R.hU
   intro l
   refine ⟨⟨|(y l : ℝ)|, (hJImpl.eventually_ge_atTop 1).mono fun i hi => ?_⟩, ?_⟩
@@ -253,11 +253,11 @@ theorem tendstoFilterGt (R : UltrafilterFilterAtTopUniformOnData) {τ : Fin 7 �
     have := Real.add_one_le_exp (|(y l : ℝ)| * R.J i)
     simp only [Pi.intCast_apply, Int.cast_id]
     nlinarith
-  · have : Tendsto (fun i => Real.log (max 1 |((y l : uniformOnInProof) i : ℝ)|) / R.J i)
+  · have : Tendsto (fun i => Real.log (max 1 |((y l : IntSeq) i : ℝ)|) / R.J i)
         (R.U : Filter ℕ) (𝓝 0) := by
       simp only [Pi.intCast_apply, Int.cast_id]
       exact tendsto_const_nhds.div_atTop hJImpl
-    rw [show R.logHeightLeFinrank_2 _ = 0 from this.limUnder_eq]
+    rw [show R.scaledUltralimit _ = 0 from this.limUnder_eq]
     exact_mod_cast hτ l
 
 end ArithmeticProofFramework.PrimePowerModules

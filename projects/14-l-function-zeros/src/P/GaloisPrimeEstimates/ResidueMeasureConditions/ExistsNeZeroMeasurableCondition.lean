@@ -8,7 +8,7 @@ public import P.GaloisPrimeEstimates.ResidueMeasureConditions.AttachDifNeg
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 theorem existsNeZeroMeasurableCondition_2 (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (h : NeZeroMeasurableConditionCondition L) :
@@ -103,4 +103,4 @@ theorem existsNeZeroMeasurableCondition_2 (L : Type) [Field L] [NumberField L] [
   exact ⟨{ toNeZeroSubmoduleZModDigitsData := J', subalgebraInProof_10 := midInProof_2, of_applyInProof := ha, le_one := hle, supp := hsupp, «hat» := submoduleZMod_124,
             hCardBound := hq }⟩
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

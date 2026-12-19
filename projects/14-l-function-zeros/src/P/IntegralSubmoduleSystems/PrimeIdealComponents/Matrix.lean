@@ -128,7 +128,7 @@ theorem subEqMatrix_3 {𝔽 : Type} [Field 𝔽] {M : FiniteMassSubmoduleSystem.
     rw [key]
     exact hxS
   · refine le_inf (𝔟.sat.mul 1 (-(u : 𝔽)) N) ?_
-    rw [SubmoduleSystem.Sub.comapSubmoduleIff, SubmoduleSystem.Sub.comapEqV, addIdentity_258, SubmoduleSystem.Sub.comapSubmoduleEqTop]
+    rw [SubmoduleSystem.Sub.comapIff, SubmoduleSystem.Sub.comapEqV, addIdentity_258, SubmoduleSystem.Sub.comapEqTop]
     exact le_top
 
 theorem matrixBound_235 {𝔽 : Type} [Field 𝔽] {M : FiniteMassSubmoduleSystem.{0} 𝔽} (𝔟 : SaturatedFamily M) (N : ℕ) (u : ℤ) :

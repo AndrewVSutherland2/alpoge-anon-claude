@@ -8,10 +8,10 @@ noncomputable section
 namespace Arithmetic.CurveReduction
 open MvPolynomial NumberField Module AbcStatement
 open Arithmetic.modularFormCard (logDiscr)
-open Arithmetic.V.EffectiveForm (ValuationCondition Bounded)
+open Arithmetic.V.EffectiveForm (IsGrowthFunction Bounded)
 
 def MvPolynomialCardCondition_11 (G : ℕ → ℕ) : Prop :=
-  ValuationCondition G ∧ ∀ (ι ζ φ : Type) [Fintype ι] [Fintype ζ] [Fintype φ] (S : Set (MvPolynomial ι ℤ)) (z : φ → ζ → ι)
+  IsGrowthFunction G ∧ ∀ (ι ζ φ : Type) [Fintype ι] [Fintype ζ] [Fintype φ] (S : Set (MvPolynomial ι ℤ)) (z : φ → ζ → ι)
     (β : φ → ι) (s : ℕ), 0 < s → Fintype.card ι ≤ s → Fintype.card ζ ≤ s → Fintype.card φ ≤ s →
     (∀ q ∈ S, Bounded s q) → PrimeSubfieldCondition_8 (Ideal.span S) z β s →
     ∀ (F : Type) [Field F] [NumberField F], finrank ℚ F ≤ s →

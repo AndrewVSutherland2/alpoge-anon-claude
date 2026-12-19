@@ -6,7 +6,7 @@ noncomputable section
 namespace UniformPoints.ValuationLeOneIffPowLePowLeftTheory.Y
 open Set TensorProduct MvPolynomial IntermediateField UniformPoints.S UniformPoints.RelCardinalTheory.S
 theorem spanBound_4 (uniformPoints_49 : UniformPoints.S.IsAlgClosedAdjoinCondition) (distIdentity_6 : UniformBounds.IsAlgClosedCharZeroCondition_4) (evalEqSum : UniformBounds.MatrixLogAddSubgroupCondition) : UniformPoints.Y.SubmoduleCondition_13 := by
-  intro k _ ac _ L π ρ σ _ _ _ _ _ β i R Z w G fg ir hR p ⟨mp, bp, residueEqZero, ap, dp⟩ q' ⟨mvPolynomialInProof_5, mulSumProdUnivTwo, aevalIff_2, aMembership, dq⟩ gp
+  intro k _ ac _ L π ρ σ _ _ _ _ _ β i R Z w G fg ir hR p ⟨mp, bp, argumentInProof_503, ap, dp⟩ q' ⟨mvPolynomialInProof_5, mulSumProdUnivTwo, aevalIff_2, aMembership, dq⟩ gp
   obtain ⟨F, _, _, η, equivFinInProof, hη⟩ := gen Z ir.2.1 ir.2.2
   obtain ⟨L', _, _, _, _, j, fr⟩ := evalEqSum.2 k L fg F
   have ld := (evalEqSum.1 k F L' L j fg (fun a h => mem_bot.2 (minpoly.mem_range_of_degree_eq_one k a (IsAlgClosed.degree_eq_one_of_irreducible k (minpoly.irreducible h.isIntegral)))) fr).2.1
@@ -22,7 +22,7 @@ theorem spanBound_4 (uniformPoints_49 : UniformPoints.S.IsAlgClosedAdjoinConditi
     rw [hAeval_2]
     exact pderivGt ld hZImpl ⟨q, m, rfl⟩ ((e1 q none).symm ▸ n) (a := fun s => a (some (some s))) h
   have a' : AlgebraicIndependent F (w' ∘ some) := subalgebraIffAlgebraicIndependent.1 (by simpa [Function.comp_def] using r p mp bp (subalgebraIffAlgebraicIndependent.2 ap))
-  have intermediateFieldFrame : map (aeval η : MvPolynomial π k →ₐ[k] F).toRingHom R ≠ 0 := fun z => residueEqZero (MvPolynomial.ext _ _ fun d => by
+  have intermediateFieldFrame : map (aeval η : MvPolynomial π k →ₐ[k] F).toRingHom R ≠ 0 := fun z => argumentInProof_503 (MvPolynomial.ext _ _ fun d => by
     rw [coeff_map]
     exact (hη _).1 ((coeff_map _ R d).symm.trans (congrArg (·.coeff d) z)) p mp)
   have z : aeval w' (map (aeval η : MvPolynomial π k →ₐ[k] F).toRingHom R) = 0 := by
@@ -43,5 +43,5 @@ theorem spanBound_4 (uniformPoints_49 : UniformPoints.S.IsAlgClosedAdjoinConditi
       rw [vAddRingChar]
       exact zModIff ld hZImpl ⟨q, m, rfl⟩ ((e1 q none).symm ▸ n) equivFinInProof this) fun ν _ c matrixInProof_8 h =>
         (up it (fun n => hC.ge (subset_adjoin F _ (mem_image_of_mem j (matrixInProof_8 n)))) (linearIndependentAdjoin_2 (r q m n (subalgebraInProof_32 aMembership h)))).trans (d.trans dq)
-  exact (key p mp bp residueEqZero ap dp).trans (key q' mvPolynomialInProof_5 mulSumProdUnivTwo aevalIff_2 aMembership dq).symm
+  exact (key p mp bp argumentInProof_503 ap dp).trans (key q' mvPolynomialInProof_5 mulSumProdUnivTwo aevalIff_2 aMembership dq).symm
 end UniformPoints.ValuationLeOneIffPowLePowLeftTheory.Y

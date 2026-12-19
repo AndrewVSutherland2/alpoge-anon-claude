@@ -61,8 +61,8 @@ theorem cardBound_292 (E : LocalResolutionData L) {κ : ℕ} (epInProof_3 : E.Su
       have t2 : (64 : ℝ) ≤ E.sc.T ^ 2 := by nlinarith
       have t3Impl := mul_le_mul_of_nonneg_right t2 (by positivity : (0 : ℝ) ≤ E.sc.T ^ 2)
       have univPiFinset : E.sc.T ^ 4 = E.sc.T ^ 2 * E.sc.T ^ 2 := by ring
-      have ltOfLeOfNeSubAddCancel : E.sc.T * E.sc.T = E.sc.T ^ 2 := by ring
-      rw [univPiFinset, ltOfLeOfNeSubAddCancel]
+      have argumentInProof_482 : E.sc.T * E.sc.T = E.sc.T ^ 2 := by ring
+      rw [univPiFinset, argumentInProof_482]
       nlinarith
     nlinarith
   rw [mul_div_assoc', div_le_div_iff₀ hLtOfLtOfLeIdentity_6 (by norm_num)]
@@ -99,7 +99,7 @@ theorem sumIdentity_689 (E : LocalResolutionData L) {ι : Type} [Fintype ι] (G 
     congr 1
     refine Finset.sum_congr rfl fun l _ => ?_
     rcases hEqInProof_59 i l with hg | hg <;> simp [hg]
-  simp only [ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.submoduleInProof_5, ZeroFreeHalfPlane.Field.lieLeNorm, hvalImpl, add_smul, Finset.sum_add_distrib, one_mul,
+  simp only [ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.submoduleInProof_5, ZeroFreeHalfPlane.Field.lieLeNorm, hvalImpl, add_smul, Finset.sum_add_distrib, one_mul,
     Finset.sum_smul, Finset.mul_sum]
   congr 1
   rw [Finset.sum_comm]

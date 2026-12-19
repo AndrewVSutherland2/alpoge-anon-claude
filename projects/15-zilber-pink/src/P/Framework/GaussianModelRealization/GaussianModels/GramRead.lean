@@ -3,7 +3,7 @@ module
 public import P.Framework.GaussianModelRealization.GaussianModels.AevalIff
 import P.Framework.GaussianModelRealization.GaussianModels.TagMove
 import P.Framework.GaussianModelRealization.TaggedFunctionalRealization.MatrixIdentity
-import P.Framework.GaussianModelRealization.GaussianModels.UnivInductionOnGt
+import P.Framework.GaussianModelRealization.GaussianModels.ColumnImageBound4
 
 @[expose] public section
 
@@ -79,7 +79,7 @@ theorem moveEqStep {σ κ : Type} [Fintype σ] [Fintype κ] (v : Matrix σ κ �
   simp only [m.step _ (hc _), m.step _ (hx _)]
   rw [read, read, TagDensLeOneTheory.relIdentity_36 h ρ _ hx a hg]
 
-theorem subEqSubmoduleSystem : HasGaussianChainLaw PartitionPath.IsNonnegativeFiltration m.F := by
+theorem hasGaussianChainLaw : HasGaussianChainLaw PartitionPath.IsNonnegativeFiltration m.F := by
   intro I x x' hx hx' hI p q s hp hq hs a b
   rw [m.step x hx, m.step x' hx']
   have hF := h.chain I (fun j => cond j x' x) (fun j => by cases j <;> assumption) hI

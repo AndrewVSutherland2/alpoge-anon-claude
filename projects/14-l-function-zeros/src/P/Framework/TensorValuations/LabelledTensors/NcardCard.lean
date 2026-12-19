@@ -54,7 +54,7 @@ theorem ncardCardIdentity {S : Finset V} {s₀ : V} (h : s₀ ∈ S) (j : V → 
     (eq_or_ne w s₀).elim (· ▸ rfl) fun e => H w (mem_erase.mpr ⟨e, hw⟩)
   rw [key u hu, key v hvImpl]
 
-theorem szpiroConjectureEqRoot {M D τ h w : ℕ} (hτ : τ ≤ M) (hh : h ≤ M) (hw : h + D = τ + w) :
+theorem sub_sq_add_eq_of_add_eq {M D τ h w : ℕ} (hτ : τ ≤ M) (hh : h ≤ M) (hw : h + D = τ + w) :
     (((M - h) ^ 2 + τ * (M + 2 * D + (M - τ)) + 2 * (M - τ) * w : ℕ) : ℤ) =
       (2 * M * D + M ^ 2 : ℕ) + ((h : ℤ) - τ) ^ 2 := by
   zify [hτ, hh] at hw ⊢
@@ -85,7 +85,7 @@ theorem coeffIdentity_76 {N M D τ h : ℕ} (hτ : τ ≤ M) (hh : h ≤ M) (Q :
   by_cases hLogCard_2 : τ = h
   · subst h
     rw [if_pos rfl, sum_eq_single D]
-    · have hE := szpiroConjectureEqRoot hτ hh (w := D) rfl
+    · have hE := sub_sq_add_eq_of_add_eq hτ hh (w := D) rfl
       rw [sub_self, zero_pow two_ne_zero, add_zero, Nat.cast_inj] at hE
       rw [if_pos rfl, coeff_C_mul_X_pow, hE]
     · intro w _ hw
@@ -98,7 +98,7 @@ theorem coeffIdentity_76 {N M D τ h : ℕ} (hτ : τ ≤ M) (hh : h ≤ M) (Q :
     split_ifs with hw
     · rw [coeff_C_mul_X_pow, if_neg]
       intro heq
-      have h2 := szpiroConjectureEqRoot hτ hh hw
+      have h2 := sub_sq_add_eq_of_add_eq hτ hh hw
       have hp : 0 < ((h : ℤ) - τ) ^ 2 :=
         sq_pos_iff.mpr (sub_ne_zero.mpr (by exact_mod_cast Ne.symm hLogCard_2))
       rw [← heq] at h2

@@ -18,7 +18,7 @@ noncomputable section
 
 namespace ArtinLSeries.AuxHPosTheory
 
-open ArtinLSeries.CutOutInWeightImpl
+open ArtinLSeries.ProductFamilyEstimates
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.SetoidSizeCarrier
 
@@ -37,7 +37,7 @@ private theorem rationalPointGtCard_2 {sc : UltrafilterTendstoAtTopRepData} {σ 
     (hS : 100 ≤ S) (hΛ : S ^ 10 ≤ sc.ω.Λ) (hK0 : 0 ≤ K)
     (hRS : (Fintype.card σ : ℝ) * (sc.G + 1) ≤ S) (hBS : (Fintype.card σ : ℝ) * (sc.G + K) ≤ S)
     (hK : 10 ^ 4 * ((Fintype.card σ : ℝ) * (sc.G + 1) + 1) * Real.log S ≤ K) :
-    RationalPointInProof (FamImpl.productSubmodules fun α => (ζ α).toFamImpl) (Fintype.card σ * (sc.G + 1))
+    RationalPointInProof (FamImpl.pi fun α => (ζ α).toFamImpl) (Fintype.card σ * (sc.G + 1))
       (Fintype.card σ * (sc.G + K)) (Fintype.card σ * ((1 / sc.T) + 1 / S)) := by
   intro X hX
   have hHyx_2 : ∀ α, IsUniformLocal fun o => X o α := ZeroFreeHalfPlane.volumeIco (X := fun α o => X o α) hX
@@ -144,22 +144,22 @@ theorem powLeMatrix_31 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpper
     [DecidableEq Φ] {k₀ : ℤ} {Θ z lo U envInProof US zc : ℝ} {FixMemMvPolynomialSymplecticGroup Q q₁ elimInProof_9 : ℕ} [NeZero FixMemMvPolynomialSymplecticGroup] [NeZero Q] [NeZero q₁]
     [NeZero elimInProof_9] {R₀ : ℕ},
     PowBoundAddBoundLamSqLeData h η β r k₀ → ParWidthFactorialBoundTestData c Θ w sc h η β r Φ k₀ z lo U envInProof US zc 0 0 0 0 0 →
-    Real.log FixMemMvPolynomialSymplecticGroup ≤ US → Real.log q₁ ≤ US → artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r * sc.G ^ 2 + 2 ≤ R₀ →
+    Real.log FixMemMvPolynomialSymplecticGroup ≤ US → Real.log q₁ ≤ US → centerScale h * interpDenominator β r * sc.G ^ 2 + 2 ≤ R₀ →
     ∀ J : ∀ x : SubringOrderExponentTestData Φ β r, w.AtTopMeasureCondition sc FixMemMvPolynomialSymplecticGroup ((matrixInProof_93 (β := β) h η k₀ x).of_applyInProof h η),
     ∀ ζ : ∀ x : SubringOrderExponentTestData Φ β r, NeZeroFamZModCellData w sc q₁ ((matrixInProof_93 (β := β) h η k₀ x).of_applyInProof h η), (∀ x, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ x)) →
     ∀ i : Fin 3,
-      CoeffCondition_3 (setoidInProof (β := β) (some (onePointZMod_3 i)) Q (FamImpl.productSubmodules fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl))
-              (R₀ / (Real.toNNReal (artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r) : ℝ)) (4 * ResidueFamilyEstimates.oneInProof sc 5) ∧
-        CoeffCondition_3 (setoidInProof (β := β) (some (onePointZMod_3 i)) elimInProof_9 (FamImpl.productSubmodules fun x => (ζ x).toFamImpl))
-          (R₀ / (Real.toNNReal (artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r) : ℝ)) (4 * ResidueFamilyEstimates.oneInProof sc 5) := by
+      CoeffCondition_3 (setoidInProof (β := β) (some (onePointZMod_3 i)) Q (FamImpl.pi fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl))
+              (R₀ / (Real.toNNReal (centerScale h * interpDenominator β r) : ℝ)) (4 * ResidueFamilyEstimates.oneInProof sc 5) ∧
+        CoeffCondition_3 (setoidInProof (β := β) (some (onePointZMod_3 i)) elimInProof_9 (FamImpl.pi fun x => (ζ x).toFamImpl))
+          (R₀ / (Real.toNNReal (centerScale h * interpDenominator β r) : ℝ)) (4 * ResidueFamilyEstimates.oneInProof sc 5) := by
   refine ⟨4000, ?_⟩
   intro w sc h η β r Φ _ _ k₀ Θ z lo U envInProof US zc FixMemMvPolynomialSymplecticGroup Q q₁ elimInProof_9 _ _ _ _ R₀ hN hR hlAImpl hl₁ hR₁ J ζ hζ
   have hE := hR.env
-  have kInProof : 0 < artinLSeriesCutOutInWeight_2 β r := by
+  have kInProof : 0 < interpDenominator β r := by
     have := hN.hOneLeR
-    unfold artinLSeriesCutOutInWeight_2
+    unfold interpDenominator
     omega
-  set t : ℝ≥0 := Real.toNNReal (artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r) with adicAbvAddLeMax_2
+  set t : ℝ≥0 := Real.toNNReal (centerScale h * interpDenominator β r) with adicAbvAddLeMax_2
   obtain ⟨hPowLeT_3, hPowEqLeTrans_32, intermediateFieldInProof_131, hG3⟩ := powLeC hE.subfieldIdentity_2.1 hE.maxBound hE.hPowBound_5
   obtain ⟨hu0, hCoeffIdentity_3, logNumberField_3, hIdealGtElim⟩ := powIdentity_150 hE.subfieldIdentity_2.1
   set u : ℝ := sc.T ^ (1 / 1000 : ℝ) with hu
@@ -183,8 +183,8 @@ theorem powLeMatrix_31 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpper
   have hβ := hN.hValuePos
   have hr0 : (0 : ℝ) ≤ r := Nat.cast_nonneg r
   have hr1 : (1 : ℝ) ≤ r := by exact_mod_cast hN.hOneLeR
-  have hByIdentity_125 : (r : ℝ) ≤ artinLSeriesCutOutInWeight β r := by
-    have h1 : 60 * (r : ℝ) / β ≤ artinLSeriesCutOutInWeight β r := Nat.le_ceil _
+  have hByIdentity_125 : (r : ℝ) ≤ stepCount β r := by
+    have h1 : 60 * (r : ℝ) / β ≤ stepCount β r := Nat.le_ceil _
     have h2 : (r : ℝ) ≤ 60 * r / β := by
       rw [le_div_iff₀ hβ]
       have := mul_le_mul_of_nonneg_left hN.hLe_12 hr0
@@ -195,22 +195,22 @@ theorem powLeMatrix_31 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpper
     have h2 : (20 : ℝ) ≤ 1 / β := by rw [le_div_iff₀ hβ]; linarith only [hN.hLe_12]
     linarith only [h1, h2]
   have hPowBound_3 : Θ ^ 2 ≤ sc.T := le_trans (pow_le_pow_right₀ (by linarith only [hValueNonneg_67]) (by norm_num)) hE.hPowBound_10
-  have hRStrictBound : (artinLSeriesCutOutInWeight_2 β r : ℝ) = artinLSeriesCutOutInWeight β r + 2 * r := by simp [artinLSeriesCutOutInWeight_2]
-  have realInProof_71 : (artinLSeriesCutOutInWeight β r : ℝ) + 2 * r ≤ sc.T := by
-    have hLeTransIdentity_8 : (artinLSeriesCutOutInWeight β r : ℝ) ≤ Θ := hR.realInProof_8
+  have hRStrictBound : (interpDenominator β r : ℝ) = stepCount β r + 2 * r := by simp [interpDenominator]
+  have realInProof_71 : (stepCount β r : ℝ) + 2 * r ≤ sc.T := by
+    have hLeTransIdentity_8 : (stepCount β r : ℝ) ≤ Θ := hR.realInProof_8
     have h3 := mul_le_mul_of_nonneg_right hValueNonneg_67 (by linarith only [hValueNonneg_67] : (0 : ℝ) ≤ Θ)
     have e : Θ * Θ = Θ ^ 2 := by ring
     linarith only [hLeTransIdentity_8, h3, e, hPowBound_3, hByIdentity_125, hValueNonneg_67]
-  have algebraMapInProof_148 : (1 : ℝ) ≤ artinLSeriesCutOutInWeight_2 β r := by rw [hRStrictBound]; linarith only [hByIdentity_125, hr1]
-  have hExpEqMinLeRight : (artinLSeriesCutOutInWeight_2 β r : ℝ) ≤ sc.T := by rw [hRStrictBound]; exact realInProof_71
-  have hMulEqMulNonneg_3 : 0 < artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r := by
-    unfold artinLSeriesCutOutInWeight_3; have := hN.h_pos; positivity
+  have algebraMapInProof_148 : (1 : ℝ) ≤ interpDenominator β r := by rw [hRStrictBound]; linarith only [hByIdentity_125, hr1]
+  have hExpEqMinLeRight : (interpDenominator β r : ℝ) ≤ sc.T := by rw [hRStrictBound]; exact realInProof_71
+  have hMulEqMulNonneg_3 : 0 < centerScale h * interpDenominator β r := by
+    unfold centerScale; have := hN.h_pos; positivity
   have ht : 0 < t := by rw [adicAbvAddLeMax_2]; exact Real.toNNReal_pos.mpr hMulEqMulNonneg_3
-  have normAddLe : (t : ℝ) = artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r := Real.coe_toNNReal _ hMulEqMulNonneg_3.le
+  have normAddLe : (t : ℝ) = centerScale h * interpDenominator β r := Real.coe_toNNReal _ hMulEqMulNonneg_3.le
   have hPowEqLeTrans_30 : sc.T ≤ (t : ℝ) := by
     rw [normAddLe]
     refine intermediateFieldInProof_131.trans ?_
-    unfold artinLSeriesCutOutInWeight_3
+    unfold centerScale
     have := hN.h_pos
     nlinarith only [algebraMapInProof_148, this]
   have hMulBoundIdentity : 1 / sc.T ≤ ResidueFamilyEstimates.oneInProof sc 5 := by
@@ -219,7 +219,7 @@ theorem powLeMatrix_31 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpper
     exact Real.rpow_le_rpow_of_exponent_le coefficientNormInProof (by norm_num)
   have hValuationEqBy : sc.G ^ 2 ≤ R₀ / (t : ℝ) := by
     rw [le_div_iff₀ (by rw [normAddLe]; exact hMulEqMulNonneg_3), normAddLe]
-    have e : sc.G ^ 2 * (artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r) = artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r * sc.G ^ 2 := by ring
+    have e : sc.G ^ 2 * (centerScale h * interpDenominator β r) = centerScale h * interpDenominator β r * sc.G ^ 2 := by ring
     linarith only [e, hR₁]
   have htT : (1 / t : ℝ) ≤ ResidueFamilyEstimates.oneInProof sc 5 := (one_div_le_one_div_of_le hT0Impl hPowEqLeTrans_30).trans hMulBoundIdentity
   have hLogLeS_2 : Real.log sc.G ≤ sc.G := (Real.log_le_sub_one_of_pos hG0Impl).trans (by linarith only)
@@ -237,10 +237,10 @@ theorem powLeMatrix_31 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpper
     apply Real.log_nonneg
     rw [hPowEqFieldSimp_4]
     exact one_le_mul_of_one_le_of_one_le coefficientNormInProof (one_le_pow₀ hG1Impl)
-  obtain ⟨hBox_28, hBox_31, hBox_34, hBox_30, hBox_32⟩ := addLePow_39 (T := sc.T) (G := sc.G) (M := M) (ρ := (artinLSeriesCutOutInWeight_2 β r : ℝ))
+  obtain ⟨hBox_28, hBox_31, hBox_34, hBox_30, hBox_32⟩ := addLePow_39 (T := sc.T) (G := sc.G) (M := M) (ρ := (interpDenominator β r : ℝ))
     (L := Real.log (sc.T / (1 / sc.G ^ 2))) hPowLeT_3 hG3 hIndepGt hMaxEqLeMaxRight_2 hLogLePow_14 algebraMapInProof_148 hExpEqMinLeRight hL0Impl monicInProof_37
   set K : ℝ := 10 ^ 4 * (M * (sc.G + 1) + 1) * Real.log (sc.G ^ 3) with hK
-  obtain ⟨hK0, hBDistinct_2, hLogNonneg_8⟩ := logNonneg_33 (T := sc.T) (G := sc.G) (M := M) (ρ := (artinLSeriesCutOutInWeight_2 β r : ℝ))
+  obtain ⟨hK0, hBDistinct_2, hLogNonneg_8⟩ := logNonneg_33 (T := sc.T) (G := sc.G) (M := M) (ρ := (interpDenominator β r : ℝ))
     hPowLeT_3 hG3 hIndepGt hMaxEqLeMaxRight_2 hLogLePow_14 algebraMapInProof_148 hExpEqMinLeRight hK
   have he2Impl : sc.e ≤ (sc.T ^ 2)⁻¹ :=
     hE.addLeLog.trans (inv_anti₀ (by positivity) (pow_le_pow_right₀ coefficientNormInProof (by norm_num)))
@@ -265,13 +265,13 @@ theorem powLeMatrix_31 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpper
   refine ⟨?_, ?_⟩
   · have hH : Real.log (∏ _α : SubringOrderExponentTestData Φ β r, (FixMemMvPolynomialSymplecticGroup : ℝ)) ≤ sc.T ^ 2 := by
       rw [hprodImpl]; exact (hLogEqBy_33 hLogEqLogLeLog_4).trans hPowEqMulLeMul_7
-    have hl := ArtinLSeries.CutOutInWeightImpl.CoeInvBoxTheory.rationalPointSetoid hr (some (onePointZMod_3 i)) Q (Y := FamImpl.productSubmodules fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl)
+    have hl := ArtinLSeries.ProductFamilyEstimates.CoeInvBoxTheory.rationalPointSetoid hr (some (onePointZMod_3 i)) Q (Y := FamImpl.pi fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl)
       (σ := sc.T) hN.hOneLeR coefficientNormInProof hPowEqLeSelfPow_22 hH (hExpEqMinLeRight.trans hPowEqLeSelfPow_22) hBox_28 hBox_34 hLogNonneg_8 hpi
     exact coeffCondition_57 (ArtinLSeries.BoxShearEstimates.coeffCondition_7 hl) (fun _ => rfl) (hBox_30.trans hValuationEqBy)
       (by linarith only [hPowBoundValuePos_2, hMulBoundIdentity, hExpIdentity_6])
   · have hH : Real.log (∏ _α : SubringOrderExponentTestData Φ β r, (q₁ : ℝ)) ≤ sc.T ^ 2 := by
       rw [hprodImpl]; exact (hLogEqBy_33 (hl₁.trans hR.hUSLePow)).trans hPowEqMulLeMul_7
-    have hl := ArtinLSeries.CutOutInWeightImpl.CoeInvBoxTheory.rationalPointSetoid hr (some (onePointZMod_3 i)) elimInProof_9 (Y := FamImpl.productSubmodules fun x => (ζ x).toFamImpl)
+    have hl := ArtinLSeries.ProductFamilyEstimates.CoeInvBoxTheory.rationalPointSetoid hr (some (onePointZMod_3 i)) elimInProof_9 (Y := FamImpl.pi fun x => (ζ x).toFamImpl)
       (σ := sc.T) hN.hOneLeR coefficientNormInProof hPowEqLeSelfPow_22 hH (hExpEqMinLeRight.trans hPowEqLeSelfPow_22) hBox_28 hBox_34 hLogNonneg_8 hPowIdentity_529
     exact coeffCondition_57 (ArtinLSeries.BoxShearEstimates.coeffCondition_7 hl) (fun _ => rfl) (hBox_30.trans hValuationEqBy) hAuxInProof_4
 

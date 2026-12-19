@@ -323,7 +323,7 @@ theorem schemeSettingP1 : SymCondition_6 := by
     generalize Fintype.card (toLexInProof g M) = m at a1
     generalize Fintype.card (matrixInProof_34 g) = n at a3
     repeat' first
-      | exact Le.subInProof_2 a1 | exact Le.subInProof_2 a2 | exact Le.subInProof_2 le_rfl | exact a3 _ | (apply Le.mvPolynomialOfNat; decide) | apply Le.add
+      | exact Le.subInProof_2 a1 | exact Le.subInProof_2 a2 | exact Le.subInProof_2 le_rfl | exact a3 _ | (apply Le.of_le_65536'; decide) | apply Le.add
       | apply Le.mul | apply Le.pow
   · have hT : powerSeries M v ≠ 0 := intermediateFieldNeZero_5 mvPolynomialSubring hL ⟨(v, 0), hvImpl⟩ none
     have : (optionEquivLeft ℂ _ Q).map (eval fun o : Option (matrixInProof_34 g) => o.elim (f v / f' v) fun p => ex (v p + maxLeRange M v p)) = 0 := by

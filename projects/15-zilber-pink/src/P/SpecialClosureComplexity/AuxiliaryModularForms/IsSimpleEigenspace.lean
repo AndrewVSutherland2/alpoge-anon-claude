@@ -70,7 +70,7 @@ theorem subalgebraValuationSubring.lieSub (h : subalgebraValuationSubring L S e)
     fun x => Subtype.ext x.2, fun _ => rfl, fun _ _ => rfl⟩
   obtain ⟨z, z1Impl, z2Impl⟩ := (Submodule.ne_bot_iff I.toSubmodule).1 (mt (LieSubmodule.toSubmodule_eq_bot I).1 d)
   obtain ⟨c, c1, c2⟩ := h.min (I.toSubmodule.map K.incl.toLinearMap) (fun a u _ ⟨c, v, w⟩ t => ⟨⁅(⟨_, h.eeImpl a⟩ : K), c⁆,
-    I.lie_mem v, (congrArg (colIdentity L _) w).trans (h.arithmeticActionImpl s (s.sub a u) t).symm⟩) z ⟨z, z1Impl, rfl⟩ z.2 (fun d => z2Impl (Subtype.ext d)) b
+    I.lie_mem v, (congrArg (colIdentity L _) w).trans (h.ad_apply_eq_ad_proj_apply s (s.sub a u) t).symm⟩) z ⟨z, z1Impl, rfl⟩ z.2 (fun d => z2Impl (Subtype.ext d)) b
   exact (Subtype.ext (c2.trans b.2) : c = b) ▸ c1
 variable (L S T) in
 def MvPolynomialTotalDegreeCondition : Prop := (∀ t ∈ T, (∀ b ∈ S, colIdentity L t b ∈ S) ∧ ∀ t' ∈ T, colIdentity L t t' = 0) ∧ ∀ z ∈ S, (∀ t ∈ T, colIdentity L t (colIdentity L t z) = 0) → z ∈ T
@@ -82,7 +82,7 @@ theorem subalgebraValuationSubring.linearIndependentMemSubmodule (h : subalgebra
       (∀ x, x ∈ H ↔ j x ∈ T) ∧ ∀ a, (∀ b ∈ S, colIdentity L a b ∈ S) → ∀ y, j ⁅p a, y⁆ = colIdentity L a (j y) := by
   obtain ⟨𝔤, _, _, _, _, j, p, j1Impl, j2Impl, hValuationSubringGtPowerSeries⟩ := h.lieSub s
   have hPowerSeriesGt : ∀ x, e *ᵥ j x = j x := fun x => by rw [← j2Impl, j1Impl]
-  have gcdCondition_10 : ∀ a, (∀ b ∈ S, colIdentity L a b ∈ S) → ∀ y, j ⁅p a, y⁆ = colIdentity L a (j y) := fun a u y => by rw [hValuationSubringGtPowerSeries, j2Impl, ← h.arithmeticActionImpl s u (hPowerSeriesGt y)]
+  have gcdCondition_10 : ∀ a, (∀ b ∈ S, colIdentity L a b ∈ S) → ∀ y, j ⁅p a, y⁆ = colIdentity L a (j y) := fun a u y => by rw [hValuationSubringGtPowerSeries, j2Impl, ← h.ad_apply_eq_ad_proj_apply s u (hPowerSeriesGt y)]
   have hMulLeMulOfNonnegLeftIdentity_7 : ∀ x y, j x ∈ T → j y ∈ T → ⁅x, y⁆ = 0 := fun x y u v => by rw [← j1Impl ⁅x, y⁆, hValuationSubringGtPowerSeries, (c.1 _ u).2 _ v, map_zero]
   obtain ⟨r, ⟨b⟩⟩ := R.linearIndependentMemSubmodule (H := ⟨T.comap j, fun u v => Set.mem_of_eq_of_mem (hMulLeMulOfNonnegLeftIdentity_7 _ _ u v) (zero_mem (T.comap j))⟩)
     (fun x u y v => hMulLeMulOfNonnegLeftIdentity_7 x y u v) fun y k => c.2 _ (hPowerSeriesGt y ▸ h.le _) fun t u => by
@@ -163,7 +163,7 @@ theorem colIdentityEqFinrank (ty : SubalgebraEndCondition_2) (minpolyIdentity : 
     obtain ⟨μ, v, -⟩ := (ac σ).min (b' := b') singleMembership (isUnitComap σ)
     exact (r2 _ μ ⟨_, ⟨σ, rfl⟩, fun k => ((ac σ).efImpl k).1.trans (by rw [v, Int.cast_smul_eq_zsmul])⟩ v).imp fun X k =>
       ⟨k.1, fun y => (k.2 _).trans (congrArg (fun z => (2 * I) • ρ z) (powDivisibility _ (c₀.1 _ (m1 σ).1).1 y).symm)⟩
-  obtain ⟨t1, t2, -, t3Impl, _, ⟨σ, rfl⟩, ν, univPiFinset, ltOfLeOfNeSubAddCancel, powBoundInProof_10, submoduleIffSubalgebra⟩ := ty 𝔤 H r b 𝔰 H' r' b' f _
+  obtain ⟨t1, t2, -, t3Impl, _, ⟨σ, rfl⟩, ν, univPiFinset, argumentInProof_482, powBoundInProof_10, submoduleIffSubalgebra⟩ := ty 𝔤 H r b 𝔰 H' r' b' f _
     (fun z => n1.elim fun x u => u.2 (LT.cenIff.2 fun y => by simp [z]))
     (fun _ ⟨z, u, v⟩ => (hPowerSeriesGt _).2 (((congrArg j v).symm.trans (f1 z)) ▸ l ((i4Impl z).1 u))) (Set.forall_mem_range.2 fun σ =>
       ⟨(hPowerSeriesGt _).2 (j2Impl _ ▸ h₀.tor s.top c _ (l (m1 σ).1)), isUnitComap σ, (LieSubalgebra.mem_normalizer_iff _ _).2 fun _ ⟨z, u⟩ =>
@@ -179,7 +179,7 @@ theorem colIdentityEqFinrank (ty : SubalgebraEndCondition_2) (minpolyIdentity : 
     rw [hMulLeMulOfNonnegLeftIdentity_7, j1Impl, xMemSpan b t1 (fun t => (v _ ((hPowerSeriesGt _).1 t.2)).imp (Exists.imp fun z k => j1Impl a ▸ Module.End.mem_eigenspace_iff.1
       ((k4 _ z).2 k)) (Exists.imp fun z k => Module.End.mem_eigenspace_iff.1 ((k4 _ z).2 k))) (mt (hPowerSeriesGt _).1 w) (mt (hPowerSeriesGt _).1 w'),
       map_zero]
-  · rw [k5, ltOfLeOfNeSubAddCancel, Submodule.comap_top]
+  · rw [k5, argumentInProof_482, Submodule.comap_top]
   · rwa [← j2Impl, k6, k1Impl, k2Impl, frameInProof_6, ← Submodule.map_inf _ mulIdentity_23, frameInProof_7, frameInProof_7]
   · rw [k1Impl, k2Impl, k3, ← t.2, ← k5]
     refine iSup_congr fun k => Submodule.ext fun y => ?_

@@ -16,22 +16,22 @@ theorem existsValFrame : ∃ l, 1 ≤ l ∧ ∀ [Val] {frameInProof : Frame} {T 
     [Fintype J], card Q ≤ W → card J ≤ 2 ^ j * 64 * N → N ≤ 2 ^ k → 2 ^ (T / 2 + 1 + j) ≤ W → W ≤ 2 ^ T → 2 * j ≤ T →
     T ≤ N * w → τ + 1 ≤ w → k + 6 ≤ w → j + τ ≤ τ' → 64 * l ^ 2 * (j + 1) ^ 5 * W ≤ l * (j + 1) * 2 ^ j * 64 * W' →
     HFCondition frameInProof T h i p W' (l * (j + 1) * 2 ^ j * 64 * N) τ' w →
-    ∃ ValuationCondition : (zMod T × Q × J → F) → Prop, (∀ S, wt S ≤ 64 * N * W * 2 ^ T → ValuationCondition S) ∧
+    ∃ argumentInProof_520 : (zMod T × Q × J → F) → Prop, (∀ S, wt S ≤ 64 * N * W * 2 ^ T → argumentInProof_520 S) ∧
       Box frameInProof h i (p + ⟨0, l * 8 ^ j * 64 * (W * N) * (2 * w),
           l * 8 ^ j * 64 * (W * N) * (3 * w) + l * 8 ^ j * 64 * (W * N) * (2 * w), 0, 0⟩)
         fun y : zMod T → Q × J × ((Bool ⊕ Fin τ) ⊕ Fin w) → F =>
-          adjoinEqTop (ValuationCondition fun r => y r.1 (r.2.1, r.2.2, .inl (.inl true))) * submoduleInProof_87 y := by
+          adjoinEqTop (argumentInProof_520 fun r => y r.1 (r.2.1, r.2.2, .inl (.inl true))) * submoduleInProof_87 y := by
   obtain ⟨l₀, inrInProof_2⟩ := existsCardValuationCondition_2
   refine ⟨l₀ + 1, by omega, fun {_ frameInProof T h i W W' N j k τ τ' w p} Q J _ _ hQ hJImpl hN hW hWT hj hT hτ hk hτ' hc pb => ?_⟩
   have hl : l₀ ≤ l₀ + 1 := by omega
   have analyticAtInProof : 0 < l₀ + 1 := by omega
   generalize l₀ + 1 = l at *
-  obtain ⟨Q', J', _, _, ValuationCondition, a1, a2, a3, a4Impl⟩ := inrInProof_2 T W (64 * N) j (k + 6) Q J (Fin τ) (Fin w) hQ
+  obtain ⟨Q', J', _, _, argumentInProof_520, a1, a2, a3, a4Impl⟩ := inrInProof_2 T W (64 * N) j (k + 6) Q J (Fin τ) (Fin w) hQ
     (hJImpl.trans_eq (mul_assoc ..)) (by rw [pow_add]; omega) hW hWT hj
     (hT.trans (Nat.mul_le_mul (by omega) (by simp; omega)))
   have integralIdentity : l₀ * 8 ^ j * W * (64 * N) ≤ l * 8 ^ j * 64 * (W * N) :=
     le_trans (le_of_eq (by ring)) (Nat.mul_le_mul_right (8 ^ j * 64 * (W * N)) hl) |>.trans_eq (by ring)
-  refine ⟨ValuationCondition, a3, Box.use (a4Impl.mono (Nat.mul_le_mul integralIdentity (by simp; omega)) le_rfl
+  refine ⟨argumentInProof_520, a3, Box.use (a4Impl.mono (Nat.mul_le_mul integralIdentity (by simp; omega)) le_rfl
     (Nat.mul_le_mul integralIdentity (by simp; omega))) (pb Q' J' _ _ ?_ ?_ (by simpa using hτ') (by simp))⟩
   · refine Nat.le_of_mul_le_mul_left (le_trans ?_ hc) (by positivity)
     calc _ = 64 * l * (j + 1) * (2 ^ j * card Q') := by ring

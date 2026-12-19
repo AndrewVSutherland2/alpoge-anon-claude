@@ -24,8 +24,8 @@ theorem hsmImpl {ι : Type} {F : MvPolynomial ι k} (h : F.IsHomogeneous δ) (c 
   ring
 variable (D : Fin n → Derivation k K K)
 def algebraMapLeMul (r w : Fin (n + 2) → K) : Matrix (Fin (n + 2)) (Fin (n + 2)) K := Matrix.of (Fin.cons r (Fin.cons w fun a b => D a (w b)))
-theorem relativeInequalityAtDet {O : ValuationSubring K} (o : Over k O) {r w : Fin (n + 2) → K} (hr : ∀ i, r i ∈ O) (hw : ∀ i, w i ∈ O) : RelativeInequalityAt D O 1 (algebraMapLeMul D r w).det 1 := by
-  have s : ∀ (e : ℕ) (a g : K), a ∈ O → RelativeInequalityAt D O 1 g 1 → RelativeInequalityAt D O 1 ((-1) ^ e * a * g) 1 := fun e a g h q =>
+theorem boundedByJacobianPowDet {O : ValuationSubring K} (o : Over k O) {r w : Fin (n + 2) → K} (hr : ∀ i, r i ∈ O) (hw : ∀ i, w i ∈ O) : BoundedByJacobianPow D O 1 (algebraMapLeMul D r w).det 1 := by
+  have s : ∀ (e : ℕ) (a g : K), a ∈ O → BoundedByJacobianPow D O 1 g 1 → BoundedByJacobianPow D O 1 ((-1) ^ e * a * g) 1 := fun e a g h q =>
     q.smul ((mul_one _).trans_le ((O.valuation_le_one_iff _).2 (mul_mem (pow_mem (neg_mem (one_mem O)) e) h)))
   rw [det_succ_row_zero]
   refine (submoduleInProof_104 D 1 1 k o).sum_mem fun j _ => s _ _ _ (hr j) ?_
@@ -85,7 +85,7 @@ theorem idealMemAdjoin {w : Fin (n + 2) → K} (w1Impl : w 1 = 1) (du : ∀ a b,
   rw [linearIndependentMemSubmodule D w1Impl du c0, g'] at q
   obtain ⟨t, rfl⟩ := Nat.exists_eq_add_of_lt l
   have isAdicCompleteSpan : c ∈ O := by simpa [w1Impl] using m 1
-  obtain ⟨u, hu, v⟩ := (relativeInequalityAtDet D o (fun i => spanInProof_21 (H i)) m).smul (g' := c ^ t * (c * w i)) ((mul_one _).trans_le ((O.valuation_le_one_iff _).2 (mul_mem (pow_mem isAdicCompleteSpan t) (m i))))
+  obtain ⟨u, hu, v⟩ := (boundedByJacobianPowDet D o (fun i => spanInProof_21 (H i)) m).smul (g' := c ^ t * (c * w i)) ((mul_one _).trans_le ((O.valuation_le_one_iff _).2 (mul_mem (pow_mem isAdicCompleteSpan t) (m i))))
   rw [one_mul, ← map_pow, O.valuation_le_iff] at v
   obtain ⟨a, ha⟩ := v
   refine ⟨a, fun i => ⟨u i, hu i⟩, (Eq.trans ha ?_).symm⟩
@@ -114,14 +114,14 @@ theorem totalDegreeEqAeval {y : ι → K} {o : ι} {e : μ → ι} (h : Algebrai
   rw [algebraicIndependent_iff.1 h Q a, map_zero]
 theorem mvPolynomialIdentity {A B : MvPolynomial ι k} (h : (A * B).IsHomogeneous δ) (z : A * B ≠ 0) (a : eval 0 A ≠ 0) : IsUnit A := by
   classical
-  obtain ⟨m, hm, aevalEqZero⟩ := B.support.exists_min_image Finsupp.degree (support_nonempty.2 (right_ne_zero_of_mul z))
+  obtain ⟨m, hm, argumentInProof_447⟩ := B.support.exists_min_image Finsupp.degree (support_nonempty.2 (right_ne_zero_of_mul z))
   have a' : A.coeff 0 ≠ 0 := by simpa [constantCoeff_eq] using a
   have c : (A * B).coeff m = A.coeff 0 * B.coeff m := by
     rw [coeff_mul]
     refine Finset.sum_eq_single (0, m) (fun p hp ne => ?_) (by simp)
     by_contra q
     have e : p.1 + p.2 = m := by simpa using hp
-    have l := aevalEqZero _ (mem_support_iff.2 (right_ne_zero_of_mul q))
+    have l := argumentInProof_447 _ (mem_support_iff.2 (right_ne_zero_of_mul q))
     rw [← e, map_add] at l
     have p0 : p.1 = 0 := (Finsupp.degree_eq_zero_iff _).1 (by omega)
     exact ne (Prod.ext p0 (by rw [← e, p0, zero_add]))

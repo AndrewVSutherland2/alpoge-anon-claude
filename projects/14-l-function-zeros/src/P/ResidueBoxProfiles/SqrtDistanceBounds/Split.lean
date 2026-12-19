@@ -11,9 +11,9 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.EnvBoxTheory.EnvBoxTheory_2
+namespace ArtinLSeries.ProductFamilyEstimates.EnvBoxTheory.EnvBoxTheory_2
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.CutOutInWeightImpl
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.ProductFamilyEstimates
 
 variable {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Φ : Type} [Fintype Φ] [DecidableEq Φ] {β : ℝ} {r : ℕ}
 
@@ -72,4 +72,4 @@ theorem split {Q₂ Q elimInProof_9 : ℕ} [NeZero Q₂] [NeZero Q] [NeZero elim
   · have := (distIdentity_2 hI' hMatrixConditionIdentity_2 hMatrixConditionIdentity_2 hMatrixConditionGt_2 hFixIdentity hFixIdentity hs h0).2.1
     rwa [boxEqTop, matrixIdentity _ (0 : w.A.M.F), matrixEqZero_2, add_zero, matrixEqPow] at this
 
-end ArtinLSeries.CutOutInWeightImpl.EnvBoxTheory.EnvBoxTheory_2
+end ArtinLSeries.ProductFamilyEstimates.EnvBoxTheory.EnvBoxTheory_2

@@ -19,7 +19,7 @@ theorem isRatGt (num : DenseGeometryEstimates.SubringSubmoduleCondition) (zero :
     (small : DenseGeometryEstimates.SubringArithmeticCondition_2) (𝒮 : Arithmetic.ScaleRegime.FamImpl A n 10 s) (hA : d.NumberFieldAlgebraMapCondition C)
     (adm : NatAbsMinCondition n 6 s)
     (hMem_30 : ∀ p, CoeffConditionCondition_2 (𝒮 p)) {j : ℕ} (hj : j ≤ n) (V : MixedSampleSpace → ℤ) (hV : MatrixPosCardBitsData s n 10 V)
-    (sz : ∀ ω, |(V ω : ℝ)| ≤ s.logHeightLeFinrank_2 n 10 (ex n j)) :
+    (sz : ∀ ω, |(V ω : ℝ)| ≤ s.powAddTwo n 10 (ex n j)) :
     ∃ y, IsRat d y (sumIffAeval s + 1) (s.lam ^ 256) ∧
         Arithmetic.ScaleRegime.RedAlgebraMapMapAlgebraMapOnFunData 𝒮 (erImpl s 6) (erImpl s 6) y (fun p => (𝒮 p).T.G j) V := by
   have pos := Arithmetic.ScaleRegime.iffSubIffSubring.1 Arithmetic.ScaleRegime.lamBound_2 s adm.ok
@@ -53,7 +53,7 @@ theorem numSucc : ArithmeticCondition_91 := by
   have hL := submoduleInProof_83 (J := s.J) (z := z) (by linarith) (by linarith) 0
   have one : (1 : ℝ) ≤ s.algebraMapIdentity n 10 := le_trans (one_le_mul_of_one_le_of_one_le
     (one_le_pow₀ (by linarith [one_le_pow₀ (n := 10) hJImpl])) (one_le_pow₀ hJImpl)) hbase
-  have size : Real.exp z ≤ s.logHeightLeFinrank_2 n 10 (ex n j) :=
+  have size : Real.exp z ≤ s.powAddTwo n 10 (ex n j) :=
     calc Real.exp z ≤ Real.exp ((30 : ℕ) * s.logSubIff n 10) := Real.exp_le_exp.2 (by exact_mod_cast hz')
       _ = (s.algebraMapIdentity n 10 : ℝ) ^ 30 := by rw [Real.exp_nat_mul, Sc.logSubIff, Real.exp_log (by linarith)]
       _ ≤ (s.algebraMapIdentity n 10 : ℝ) ^ ex n j := pow_le_pow_right₀ one (by unfold ex; omega)
@@ -88,7 +88,7 @@ private theorem exceptionalLeLogHeight {R x L r : ℝ} (hx : 1 ≤ x) (hL : 0 �
 
 private theorem mulLeLog_7 {J Δ : ℝ} (hJImpl : 1 ≤ J) (hΔ : 1 ≤ 30 * Δ) :
     2 * J ≤ 30 * Δ * (5 / 3) ^ ⌊2 * Real.log J + 3⌋₊ := by
-  have differentiableOnEqExp : 0 ≤ Real.log J := Real.log_nonneg hJImpl
+  have argumentInProof_397 : 0 ≤ Real.log J := Real.log_nonneg hJImpl
   have hN : 2 * Real.log J + 2 ≤ ⌊2 * Real.log J + 3⌋₊ := by
     linarith [Nat.lt_floor_add_one (2 * Real.log J + 3)]
   have mulMemOfReal : Real.exp (1 / 2) ≤ 5 / 3 := by

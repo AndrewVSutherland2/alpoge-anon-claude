@@ -81,8 +81,8 @@ def evalEqZero_4 {s r : ℕ} {φ R : Type} [CommRing R] (ρ : Fin r → MvPolyno
 
 def LenCondition (G : ℕ → ℕ → ℕ) : Prop := ∀ m D : ℕ, ∃ e ≤ G m (D + 1), ∀ (s r W T θ B t g : ℕ) (φ : Type) (P : ShapeKindData s r φ),
   P.NumberFieldLogHeightCondition W T θ g → D + 1 ≤ T → 2 * (s + r) ^ 2 * (D + 1) < B → m + s + r + W + T + B + t + G m (D + 1) ≤ g →
-  ∃ len ≤ 10 * (m + 1) * ((s + r + 1) * (D + 2)) ^ 3, ∃ evalEqZero_3 : ℕ → Option (Fin (s + 1)),
-    (∀ a j, evalEqZero_3 a = some j → P.j₁ ≤ j.val) ∧ ∀ (p : ℕ) [Fact p.Prime], g < p →
+  ∃ len ≤ 10 * (m + 1) * ((s + r + 1) * (D + 2)) ^ 3, ∃ argumentInProof_464 : ℕ → Option (Fin (s + 1)),
+    (∀ a j, argumentInProof_464 a = some j → P.j₁ ≤ j.val) ∧ ∀ (p : ℕ) [Fact p.Prime], g < p →
     ∀ (K S η : Type) [Field K] [CharP K p] [Infinite K] [Field S] [Algebra K S]
       (ρ : Fin r → MvPolynomial (Fin s ⊕ Fin r) (WittVector p K)) (Q : MatrixCoeffCarrier K (m + 1) (Fin s ⊕ Fin r))
       (z : IterateClass s r φ (WittVector p S)) (w : η → WittVector p S), (∀ i, (ρ i).totalDegree ≤ g) →
@@ -90,7 +90,7 @@ def LenCondition (G : ℕ → ℕ → ℕ) : Prop := ∀ m D : ℕ, ∃ e ≤ G 
       P.FieldIdentitySubmatrixCondition z (FilterAevalIdentityCondition p m K w g) → FilterAevalIdentityCondition p m K w g (mvPolynomialWittVector p K z.x (matrixDependent ρ)) →
       P.EvalIdentityShapeCondition z (OfEquivEquivCondition p K (m + 1) w g) → ∀ k ≥ (g + 2) ^ 100, SubmoduleLenCondition (submoduleInProof_17 p K (m + 1) w k)
         (submoduleInProof_57 p K (m + 1) k (evalEqZero_4 (fun i => (ρ i).map (WittVector.map (algebraMap K S))) z))
-        (fun a f => Submodule.span K {(z.β (evalEqZero_3 a) f).coeff 0 ^ p ^ m} * submoduleInProof_17 p K (m + 1) (P.evalIdentity_2 z (evalEqZero_3 a) f) k) len
+        (fun a f => Submodule.span K {(z.β (argumentInProof_464 a) f).coeff 0 ^ p ^ m} * submoduleInProof_17 p K (m + 1) (P.evalIdentity_2 z (argumentInProof_464 a) f) k) len
 
 def CardCondition_65 : Prop := ∀ (s r D W T θ e t g : ℕ) (φ : Type) [Fintype φ] (P : ShapeKindData s r φ) (𝓛 : IsAlgClosedCharZeroCondition_2 (Fin s) r),
   P.NumberFieldLogHeightCondition W T θ g → 𝓛.CardNatAbsCondition g → s + r + D + W + T + e + t + card φ ≤ g →
@@ -150,7 +150,7 @@ def MatrixVecMulCondition_2 {F σ ι : Type} [Field F] [NumberField F] [Fintype 
 def NumberFieldFactorialCondition_3 (G : ℕ → ℕ) : Prop := ∀ (F : Type) [Field F] [NumberField F] (K k s r D W T θ y g : ℕ) (𝓛 : IsAlgClosedCharZeroCondition_2 (Fin s) r)
   (c : 𝓛.γ → F) (x : Fin s ⊕ Fin r → F) V A (J : ℝ), 0 < k → 0 < s → s + r ≤ K → D + 1 ≤ T → T ≤ W → (K + 1) ^ K ≤ W →
   r * T + 3 ≤ θ + y → 20 * k * (K + 1) ^ 2 * (2 ^ s * (s + 2).factorial * (y + 12 * (K + 1))) ≤ T → W ≤ g → 𝓛.CardNatAbsCondition g →
-  RelativeInequalityAt 𝓛 c x V A → G g * (heightImpl c + cfInProof_2 F) ≤ J → ∑ l, ht (x l) ≤ K * J → ¬ MatrixVecMulCondition_2 x V (J / k) →
+  EtalePointTangentFrames 𝓛 c x V A → G g * (heightImpl c + cfInProof_2 F) ≤ J → ∑ l, ht (x l) ≤ K * J → ¬ MatrixVecMulCondition_2 x V (J / k) →
   ∃ (φ : Type) (_ : Fintype φ) (P : ShapeKindData s r φ), card φ ≤ (W + 2) ^ (4 * K) ∧ P.NumberFieldLogHeightCondition W T θ (G g) ∧ ∀ e : ℕ,
     ∃ (z : IterateClass s r φ F) (a : InfinitePlace F → φ) (b : FinitePlace F → φ), z.x = x ∧ P.SignIdentityWittVectorCondition z D W T e (G g) ∧
       P.FieldIdentitySubmatrixCondition z (· ≠ 0) ∧ P.EvalIdentityShapeCondition z (ht · ≤ G g * J) ∧ (∀ i, evalEqZero_4 (fun i => subst c (𝓛.ρ i)) z i = 0) ∧
@@ -159,8 +159,8 @@ def NumberFieldFactorialCondition_3 (G : ℕ → ℕ) : Prop := ∀ (F : Type) [
 
 def factorialInProof_16 (K k L s : ℕ) : ℕ := 10 ^ 25 * k * (K + 1) ^ 7 * (2 ^ s * (s + 2).factorial) * (L + 1)
 
-def NumberFieldRelativeInequalityAt_4 : Prop := ∀ (F : Type) [Field F] [NumberField F] (K k L s r : ℕ) (𝓛 : IsAlgClosedCharZeroCondition_2 (Fin s) r) (c : 𝓛.γ → F)
-  (x : Fin s ⊕ Fin r → F) V A (J : ℝ), 0 < k → k ≤ 2 ^ L → 0 < s → 0 < r → s + r ≤ K → 𝓛.CardNatAbsCondition (2 ^ 2 ^ L) → RelativeInequalityAt 𝓛 c x V A →
+def NumberFieldEtalePointTangentFrames_4 : Prop := ∀ (F : Type) [Field F] [NumberField F] (K k L s r : ℕ) (𝓛 : IsAlgClosedCharZeroCondition_2 (Fin s) r) (c : 𝓛.γ → F)
+  (x : Fin s ⊕ Fin r → F) V A (J : ℝ), 0 < k → k ≤ 2 ^ L → 0 < s → 0 < r → s + r ≤ K → 𝓛.CardNatAbsCondition (2 ^ 2 ^ L) → EtalePointTangentFrames 𝓛 c x V A →
   (2 ^ 2 ^ factorialInProof_16 K k L s : ℕ) * (heightImpl c + logFinrank (2 ^ factorialInProof_16 K k L s) F) ≤ J → ∑ l, ht (x l) ≤ K * J →
   MatrixVecMulCondition_2 x V (J / k)
 
@@ -179,9 +179,9 @@ def CardConditionLenConditionCondition_4 : Prop := NumberFieldAbcStatementCondit
 def CardConditionLenConditionCondition : Prop := MonotoneConditionCondition → MvPolynomialBoundedDegreeCondition → NumberFieldAbcStatementCondition → NumberFieldQuotOfSizeCondition (existsLogCard 0 1) → AbsoluteValueMatrixCondition → NumberFieldCardCondition_31 →
   NumberFieldMatrixCondition_28 → MatrixLeadCondition → NumberFieldFactorialCondition_3 (existsLogCard 0 2)
 def CardConditionLenConditionCondition_3 : Prop := NumberFieldLogFinrankCondition → MonotoneConditionCondition → UniformlyEncardCondition.PrimeCharPCondition_2 → CardCondition_3 → (LenCondition fun m d => existsLogCard (m + 2) 2 d) →
-  CardCondition_65 → NumberFieldFactorialCondition_3 (existsLogCard 0 2) → (LenCardCondition fun y => (y + 2) ^ 10 ^ 20) → NumberFieldRelativeInequalityAt_4
-def AbcRelativeFixedDegreeCondition_2 : Prop := NumberFieldLogFinrankCondition → MonotoneConditionCondition → ArithmeticRelativeFormCondition_2 → (∀ d, NumberFieldMatrixCondition_15 d (existsLogCard d 3)) → NumberFieldMatrixCondition_6 →
-  NumberFieldFinrankCondition_26 → MvPolynomialEffectiveFormCondition → NumberFieldRelativeInequalityAt_4 → NumberFieldFinrankCondition_24
+  CardCondition_65 → NumberFieldFactorialCondition_3 (existsLogCard 0 2) → (LenCardCondition fun y => (y + 2) ^ 10 ^ 20) → NumberFieldEtalePointTangentFrames_4
+def CharpolyHypersurfaceOfSteps : Prop := NumberFieldLogFinrankCondition → MonotoneConditionCondition → ArithmeticRelativeFormCondition_2 → (∀ d, NumberFieldMatrixCondition_15 d (existsLogCard d 3)) → NumberFieldMatrixCondition_6 →
+  NumberFieldFinrankCondition_26 → MvPolynomialEffectiveFormCondition → NumberFieldEtalePointTangentFrames_4 → NumberFieldFinrankCondition_24
 def AbcRelativeFixedDegreeCondition : Prop := NumberFieldLogFinrankCondition → MonotoneConditionCondition → NumberFieldCardCondition_2 → (∀ d, NumberFieldHeightCondition_2 d (existsLogCard d 3)) → NumberFieldFinrankCondition_26 →
   NumberFieldFinrankCondition_24 → AbcRelativeFixedDegree
 

@@ -6,7 +6,7 @@ namespace Arithmetic.MilnorWood.SharpnessExamples
 
 open NumberField Module Polynomial MeasureTheory Height IntermediateField
 open scoped LaurentSeries ENNReal Real
-open Arithmetic.MilnorWood.Field Arithmetic.MilnorWood.GenusImpl
+open Arithmetic.MilnorWood.Field Arithmetic.MilnorWood.PointedCurveNormalForms
 
 theorem aevalMemS_4 {L : Type} [Field L] (S : Subring L) (p : ℤ[X]) (x : L)
     (hx : x ∈ S) : aeval x p ∈ S := by
@@ -38,7 +38,7 @@ theorem subfieldClosure_5 : SpecAlgebraicClosureCarrier := by
   · exact ⟨x, hxcl, by simp [hDx]⟩
   by_cases hc : O.valuation y ≤ O.valuation (aeval x (derivative G))
   · refine ⟨y, hSubfieldIdentity_2, ?_⟩
-    have memComplSingletonIff : (2 : L) ≠ 0 := by
+    have argumentInProof_436 : (2 : L) ≠ 0 := by
       intro h; rw [h, map_zero] at h2; exact zero_ne_one h2
     have e1 : D y / y = aeval x (derivative G) * D x / (2 * (y * y)) := by
       rw [← hDy]; field_simp

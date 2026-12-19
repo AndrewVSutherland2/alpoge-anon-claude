@@ -1,7 +1,7 @@
 import P.ArithmeticVariants.ExplicitTowerBounds.FiniteDimensionalFinrankCondition
 
 noncomputable section
-namespace Arithmetic.Variants.PointsImpl.HeightTransferCondition_3
+namespace Arithmetic.Variants.GrowthSteps.HeightTransferCondition_3
 open MvPolynomial NumberField Module Arithmetic.V Arithmetic.V.GrowthSteps Arithmetic.AllDegreesForm
 open AbcStatement (ht)
 open Fintype (card)
@@ -67,6 +67,6 @@ def CharZeroFiniteDimensionalCondition_17 : Prop := ∀ (F γ σ E : Type) [Fiel
 def ArithmeticVariantsCondition_68 : Prop := NumberFieldIsIntegralCondition → CharZeroFiniteDimensionalCondition_17
 
 def SubmoduleMatrixCoreCondition_2 : Prop := AlgebraicNumbersGenusCondition → NumberFieldFiniteDimensional_3 → FiniteDimensionalFinrankCondition_5 → CharZeroFiniteDimensionalCondition_17 → ConeNumberFieldCondition_3 →
-  Arithmetic.PointsImpl.NumberFieldCardCondition_27
+  Arithmetic.ExplicitTowerBounds.NumberFieldCardCondition_27
 
-end Arithmetic.Variants.PointsImpl.HeightTransferCondition_3
+end Arithmetic.Variants.GrowthSteps.HeightTransferCondition_3

@@ -75,8 +75,8 @@ theorem eqOrNeIsAlgebraicZero (hU : WeierstrassCurvePeriodPairCondition) (hF : P
       rw [hL₂.2] at h3
       have hc := (W₂.map σ).c_relation
       have hc₄ : (W₂.map σ).c₄ = 0 := by linear_combination 12 * h2
-      have hValueNeZero_19 : (W₂.map σ).c₆ = 0 := by linear_combination 216 * h3
-      rw [hc₄, hValueNeZero_19, map_Δ] at hc
+      have argumentInProof_432 : (W₂.map σ).c₆ = 0 := by linear_combination 216 * h3
+      rw [hc₄, argumentInProof_432, map_Δ] at hc
       exact (map_eq_zero σ).1 (by linear_combination hc / 1728)
     refine IsAlgebraic.of_pow (n := 6) (by norm_num) (mem_algebraicClosure_iff.1 ?_)
     rw [show α ^ 6 = α ^ 6 * L₂.g₃ / L₂.g₃ by field_simp]

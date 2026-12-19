@@ -16,7 +16,7 @@ variable {α β γ : Type} [MeasurableSpace α] [MeasurableSpace β] [Measurable
 
 theorem addBound_339 {p : Measure α} {q : Measure β} {r : Measure γ} [IsProbabilityMeasure p]
     [IsProbabilityMeasure q] [IsProbabilityMeasure r] {f : α → β} {g : β → γ} {ε ε' : ℝ}
-    (h : fderivEqAdd (p.map f) q ≤ ε) (h' : fderivEqAdd (q.map g) r ≤ ε') : fderivEqAdd (p.map fun x => g (f x)) r ≤ ε + ε' := by
+    (h : tvDist (p.map f) q ≤ ε) (h' : tvDist (q.map g) r ≤ ε') : tvDist (p.map fun x => g (f x)) r ≤ ε + ε' := by
   have h₁ := ciSupLeMapMeasureRealApplyLe (p.map f) q g
   rw [Measure.map_map Measurable.of_discrete Measurable.of_discrete] at h₁
   exact (addBound_17 _ (q.map g) _).trans (add_le_add (h₁.trans h) h')
@@ -34,13 +34,13 @@ variable [Countable α] [Countable β] [Countable γ]
 omit [Countable γ] in
 theorem prodBound_20 (p : Measure α) (p' : Measure γ) (q : Measure β) [IsProbabilityMeasure p]
     [IsProbabilityMeasure p'] [IsProbabilityMeasure q] (f : α → γ) :
-    fderivEqAdd ((p.prod q).map (Prod.map f id)) (p'.prod q) ≤ fderivEqAdd (p.map f) p' := by
+    tvDist ((p.prod q).map (Prod.map f id)) (p'.prod q) ≤ tvDist (p.map f) p' := by
   rw [← Measure.map_prod_map _ _ Measurable.of_discrete measurable_id, Measure.map_id]
   simpa using prodLeAdd (p.map f) p' q q
 
 theorem prodBound_23 (p : Measure α) (q : Measure β) (q' : Measure γ) [IsProbabilityMeasure p]
     [IsProbabilityMeasure q] [IsProbabilityMeasure q'] (f : β → γ) :
-    fderivEqAdd ((p.prod q).map (Prod.map id f)) (p.prod q') ≤ fderivEqAdd (q.map f) q' := by
+    tvDist ((p.prod q).map (Prod.map id f)) (p.prod q') ≤ tvDist (q.map f) q' := by
   rw [← Measure.map_prod_map _ _ measurable_id Measurable.of_discrete, Measure.map_id]
   simpa using prodLeAdd p p (q.map f) q'
 
@@ -73,10 +73,10 @@ theorem measureIdentity_44 {Q a : ℤ} (hQ : 1 ≤ Q) (ha : IsCoprime Q a) (m : 
     (((Set.finite_Ico _ _).injOn_iff_bijOn_of_mapsTo hmaps).1 hinj).image_eq]
 
 theorem measureBound_4 (p : Measure ℤ) [IsProbabilityMeasure p] {Q : ℤ} (hQ : 1 ≤ Q) (m : ℤ) :
-    fderivEqAdd (p.map fun x => (m - x) % Q) (measureInProof_6 Q) ≤ fderivEqAdd (p.map fun x => x % Q) (measureInProof_6 Q) := by
+    tvDist (p.map fun x => (m - x) % Q) (measureInProof_6 Q) ≤ tvDist (p.map fun x => x % Q) (measureInProof_6 Q) := by
   have := isProbabilityMeasureMeasure hQ
   have h := addBound_339 (p := p) (f := fun x => x % Q) le_rfl
-    ((congrArg (fderivEqAdd · _) (measureIdentity_44 hQ (a := -1) isCoprime_one_right.neg_right m)).trans (valueEqZero_39 _)).le
+    ((congrArg (tvDist · _) (measureIdentity_44 hQ (a := -1) isCoprime_one_right.neg_right m)).trans (valueEqZero_39 _)).le
   rw [add_zero] at h
   convert h using 3
   funext x
@@ -84,14 +84,14 @@ theorem measureBound_4 (p : Measure ℤ) [IsProbabilityMeasure p] {Q : ℤ} (hQ 
 
 theorem prodLeMeasure_2 (p q : Measure ℤ) [IsProbabilityMeasure p] [IsProbabilityMeasure q] {Q Q' : ℤ} (hQ : 1 ≤ Q)
     (hQ' : 1 ≤ Q') (g : ℤ → ℤ) :
-    fderivEqAdd ((p.prod q).map fun v => (v.1 % Q, (g v.1 - v.2) % Q')) ((measureInProof_6 Q).prod (measureInProof_6 Q')) ≤
-      fderivEqAdd (p.map fun x => x % Q) (measureInProof_6 Q) + fderivEqAdd (q.map fun x => x % Q') (measureInProof_6 Q') := by
+    tvDist ((p.prod q).map fun v => (v.1 % Q, (g v.1 - v.2) % Q')) ((measureInProof_6 Q).prod (measureInProof_6 Q')) ≤
+      tvDist (p.map fun x => x % Q) (measureInProof_6 Q) + tvDist (q.map fun x => x % Q') (measureInProof_6 Q') := by
   have := isProbabilityMeasureMeasure hQ
   have := isProbabilityMeasureMeasure hQ'
-  have h₀ : fderivEqAdd ((p.prod q).map Prod.swap) (q.prod p) ≤ 0 := by rw [Measure.prod_swap, valueEqZero_39]
+  have h₀ : tvDist ((p.prod q).map Prod.swap) (q.prod p) ≤ 0 := by rw [Measure.prod_swap, valueEqZero_39]
   have h₁ := prodLeReal q (measureInProof_6 Q') p (fun v x => (g v - x) % Q') ∅ (valueNonneg_27 _ _)
     fun v _ => measureBound_4 q hQ' (g v)
-  have h₂ : fderivEqAdd (((measureInProof_6 Q').prod p).map Prod.swap) (p.prod (measureInProof_6 Q')) ≤ 0 := by rw [Measure.prod_swap, valueEqZero_39]
+  have h₂ : tvDist (((measureInProof_6 Q').prod p).map Prod.swap) (p.prod (measureInProof_6 Q')) ≤ 0 := by rw [Measure.prod_swap, valueEqZero_39]
   have h := addBound_339 (addBound_339 (addBound_339 h₀ h₁) h₂) (prodBound_20 p (measureInProof_6 Q) (measureInProof_6 Q') fun x => x % Q)
   rw [measureReal_empty, zero_add, add_zero, add_zero, add_comm] at h
   exact h
@@ -111,7 +111,7 @@ private theorem expHc {y : ℝ} {a c : ℕ} (hc : 1 ≤ c) {v : ℤ} (hvImpl : |
   constructor <;> linarith
 
 theorem measureLeExp_9 (x y : ℝ) {a c : ℕ} (hc : 1 ≤ c) (hac : Nat.Coprime a c) :
-    fderivEqAdd (((measureInProof_4 x).prod (measureInProof_4 y)).map fun v => ((c : ℤ) * v.1 + a * v.2, v.2 / (c : ℤ)))
+    tvDist (((measureInProof_4 x).prod (measureInProof_4 y)).map fun v => ((c : ℤ) * v.1 + a * v.2, v.2 / (c : ℤ)))
       ((measureInProof_4 (x + Real.log c)).prod (measureInProof_4 (y - Real.log c))) ≤
       2 * (a * Real.exp y / c + 1) / Real.exp x + 2 * c / Real.exp y + 2 * c / Real.exp (x + Real.log c) := by
   have hc1 : (1 : ℤ) ≤ c := by exact_mod_cast hc
@@ -121,11 +121,11 @@ theorem measureLeExp_9 (x y : ℝ) {a c : ℕ} (hc : 1 ≤ c) (hac : Nat.Coprime
       (measureLeExp_2 x _).trans (by gcongr; exact expHc hc (not_lt.1 hvImpl))
   rw [measureReal_def, ArithmeticAbelianHeightsCondition_6.measureEqZero_2, ENNReal.toReal_zero, add_zero] at h₁
   have h₂ := (prodBound_23 (measureInProof_4 x) (measureInProof_4 y) (measureInProof_10 y c) _).trans (measureLeExp_4 y hc)
-  have h₃ : fderivEqAdd (((measureInProof_4 x).prod (measureInProof_10 y c)).map (Prod.map id (Prod.map id fun r => (a * r + 0) % (c : ℤ))))
+  have h₃ : tvDist (((measureInProof_4 x).prod (measureInProof_10 y c)).map (Prod.map id (Prod.map id fun r => (a * r + 0) % (c : ℤ))))
       ((measureInProof_4 x).prod (measureInProof_10 y c)) ≤ 0 := by
     refine (prodBound_23 _ _ _ _).trans ((prodBound_23 _ _ _ _).trans ?_)
     rw [measureIdentity_44 hc1 (Nat.isCoprime_iff_coprime.2 hac.symm), valueEqZero_39]
-  have h₄ : fderivEqAdd (((measureInProof_4 x).prod (measureInProof_10 y c)).map fun v => ((v.1, v.2.2), v.2.1))
+  have h₄ : tvDist (((measureInProof_4 x).prod (measureInProof_10 y c)).map fun v => ((v.1, v.2.2), v.2.1))
       ((measureInProof_10 (x + Real.log c) c).prod (measureInProof_4 (y - Real.log c))) ≤ 0 := by
     rw [prodIdentity_83, measureInProof_10, add_sub_cancel_right, valueEqZero_39]
   have h₅ := (prodBound_20 _ _ (measureInProof_4 (y - Real.log c)) _).trans (measureLeExp_3 (x + Real.log c) hc)
@@ -139,17 +139,17 @@ theorem measureLeExp_9 (x y : ℝ) {a c : ℕ} (hc : 1 ≤ c) (hac : Nat.Coprime
   linarith
 
 theorem measureLeExp_7 (x y : ℝ) {a c : ℕ} (hc : 1 ≤ c) (hac : Nat.Coprime a c) :
-    fderivEqAdd (((measureInProof_4 x).prod (measureInProof_4 y)).map fun v => (c : ℤ) * v.1 + a * v.2) (measureInProof_4 (x + Real.log c)) ≤
+    tvDist (((measureInProof_4 x).prod (measureInProof_4 y)).map fun v => (c : ℤ) * v.1 + a * v.2) (measureInProof_4 (x + Real.log c)) ≤
       2 * (a * Real.exp y / c + 1) / Real.exp x + 2 * c / Real.exp y + 2 * c / Real.exp (x + Real.log c) := by
-  have h₁ : fderivEqAdd (((measureInProof_4 (x + Real.log c)).prod (measureInProof_4 (y - Real.log c))).map Prod.fst)
+  have h₁ : tvDist (((measureInProof_4 (x + Real.log c)).prod (measureInProof_4 (y - Real.log c))).map Prod.fst)
       (measureInProof_4 (x + Real.log c)) ≤ 0 := by rw [Measure.map_fst_prod, measure_univ, one_smul, valueEqZero_39]
   simpa only [add_zero] using addBound_339 (measureLeExp_9 x y hc hac) h₁
 
 theorem measureLeExp_5 (x y : ℝ) {u : ℕ} (hu : 1 ≤ u) {Q Q' : ℤ} (hQ : 1 ≤ Q) (hQ' : 1 ≤ Q') :
-    fderivEqAdd (((measureInProof_4 x).prod (measureInProof_4 y)).map fun v => ((u * v.1 + v.2) % Q, v.1 % Q')) ((measureInProof_6 Q).prod (measureInProof_6 Q')) ≤
+    tvDist (((measureInProof_4 x).prod (measureInProof_4 y)).map fun v => ((u * v.1 + v.2) % Q, v.1 % Q')) ((measureInProof_6 Q).prod (measureInProof_6 Q')) ≤
       (2 * ((1 : ℕ) * Real.exp y / u + 1) / Real.exp x + 2 * u / Real.exp y + 2 * u / Real.exp (x + Real.log u)) +
-        (fderivEqAdd ((measureInProof_4 (x + Real.log u)).map fun t => t % Q) (measureInProof_6 Q) +
-          fderivEqAdd ((measureInProof_4 (y - Real.log u)).map fun t => t % Q') (measureInProof_6 Q')) := by
+        (tvDist ((measureInProof_4 (x + Real.log u)).map fun t => t % Q) (measureInProof_6 Q) +
+          tvDist ((measureInProof_4 (y - Real.log u)).map fun t => t % Q') (measureInProof_6 Q')) := by
   have := isProbabilityMeasureMeasure hQ
   have := isProbabilityMeasureMeasure hQ'
   have h := addBound_339 (measureLeExp_9 x y hu (Nat.coprime_one_left u)) (prodLeMeasure_2 _ _ hQ hQ' fun t => t / (u : ℤ))
@@ -179,10 +179,10 @@ theorem measureIdentity_34 (μ : κ ⊕ κ ⊕ τ → Measure ℤ) [∀ s, IsPro
 
 theorem measureLeInl (μ ν : κ ⊕ κ ⊕ τ → Measure ℤ) [∀ s, IsProbabilityMeasure (μ s)] [∀ s, IsProbabilityMeasure (ν s)]
     (φ : κ → ℤ × ℤ → ℤ × ℤ) (ψ : τ → ℤ → ℤ) :
-    fderivEqAdd ((Measure.pi μ).map fun v =>
+    tvDist ((Measure.pi μ).map fun v =>
              linearIndependentIdentity (fun k => φ k (v (.inl k), v (.inr (.inl k))), fun β => ψ β (v (.inr (.inr β))))) (Measure.pi ν) ≤
-      ∑ k, fderivEqAdd (((μ (.inl k)).prod (μ (.inr (.inl k)))).map (φ k)) ((ν (.inl k)).prod (ν (.inr (.inl k)))) +
-        ∑ β, fderivEqAdd ((μ (.inr (.inr β))).map (ψ β)) (ν (.inr (.inr β))) := by
+      ∑ k, tvDist (((μ (.inl k)).prod (μ (.inr (.inl k)))).map (φ k)) ((ν (.inl k)).prod (ν (.inr (.inl k)))) +
+        ∑ β, tvDist ((μ (.inr (.inr β))).map (ψ β)) (ν (.inr (.inr β))) := by
   have h := ciSupLeMapMeasureRealApplyLe
     (((Measure.pi fun k => (μ (.inl k)).prod (μ (.inr (.inl k)))).prod (Measure.pi fun β => μ (.inr (.inr β)))).map
       (Prod.map (fun p k => φ k (p k)) fun w β => ψ β (w β)))

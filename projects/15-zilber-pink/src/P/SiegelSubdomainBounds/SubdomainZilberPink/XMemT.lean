@@ -20,8 +20,8 @@ theorem mvPolynomialIdentity (s : D.n ≤ R ∧ ∀ i j k, |D.L.c i j k| ≤ R) 
   have a : ∀ j k, |ad D.L ℝ y j k| ≤ R * (R * R) := fun j k => by
     rw [show ad D.L ℝ y j k = ∑ u, y u * (D.L.c u j k : ℝ) by simp [ad, Matrix.sum_apply]]
     exact absSumLeSumAbsSumLeCardNsmul_2 s.1 intermediateFieldFrame intermediateFieldFrame h fun u => c u j k
-  have k : ∀ j, |isKillingDistinct D.L ℝ i j| ≤ R * (1 * (R * (R * R))) := fun j => by
-    rw [show isKillingDistinct D.L ℝ i j = ∑ u, 1 * ∑ v, (D.L.c i u v : ℝ) * (D.L.c j v u : ℝ) by simp [isKillingDistinct, trace, mul_apply]]
+  have k : ∀ j, |killingMatrix D.L ℝ i j| ≤ R * (1 * (R * (R * R))) := fun j => by
+    rw [show killingMatrix D.L ℝ i j = ∑ u, 1 * ∑ v, (D.L.c i u v : ℝ) * (D.L.c j v u : ℝ) by simp [killingMatrix, trace, mul_apply]]
     exact absSumLeSumAbsSumLeCardNsmul_2 s.1 zero_le_one (by positivity) (fun _ => abs_one.le) fun u => absSumLeSumAbsSumLeCardNsmul_2 s.1 intermediateFieldFrame intermediateFieldFrame (c i u) fun v => c j v u
   have t : ∀ j, |(1 + (2 : ℝ) • ad D.L ℝ y ^ 2 : FlipCondition D.n ℝ) j i| ≤ 1 + 2 * (R * (R * (R * R) * (R * (R * R)))) := fun j => by
     rw [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, sq, mul_apply]

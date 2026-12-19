@@ -1,5 +1,5 @@
 module
-public import P.IntegralSubmoduleSystems.IntegralModelReduction.FilterGt
+public import P.IntegralSubmoduleSystems.IntegralModelReduction.MatrixEqComap3
 
 @[expose] public section
 
@@ -68,7 +68,7 @@ theorem monotoneGtValuationIdentity {𝔟 : SaturatedFamily M} (h : 𝔟.HasFini
   refine monotone_nat_of_le_succ fun q => ?_
   have hsplit := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (trunc (AlgebraicClosureZMod P) q (q + 1)) (Z.resSub_2 𝔟 x (q + 1))
   rw [Z.truncIdentity_13] at hsplit
-  have hJImpl := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (trunc (AlgebraicClosureZMod P) q (q + 1)) ((Z.resInProof_4 𝔟).supportMemIdeal (toZeroMatrix x) (q + 1))
+  have hJImpl := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (trunc (AlgebraicClosureZMod P) q (q + 1)) ((Z.resInProof_4 𝔟).truncComap (toZeroMatrix x) (q + 1))
   rw [(Z.resInProof_4 𝔟).truncIdentity hg (Nat.le_succ q), (Z.resInProof_4 𝔟).mulIdentity_17 hg, (Z.resInProof_4 𝔟).mulIdentity_17 hg,
     (Z.resIdentity_11 h).2.1] at hJImpl
   have hk := FiniteMassSubmoduleSystem.strictMono_rank.monotone
@@ -91,7 +91,7 @@ theorem valuationIdentityEqZero_9 (x : OnePoint (AlgebraicClosureZMod P)) (q : �
     refine top_unique (le_iSup_of_le q ?_)
     rw [hF]
     unfold matrixInProof_66
-    rw [← SubmoduleSystem.Sub.hIdentity, SubmoduleSystem.Sub.comapSubmoduleIdentity (Matrix.nonsing_inv_mul _ hu) (Matrix.mul_nonsing_inv _ hu),
+    rw [← SubmoduleSystem.Sub.hIdentity, SubmoduleSystem.Sub.comapIdentity (Matrix.nonsing_inv_mul _ hu) (Matrix.mul_nonsing_inv _ hu),
       SubmoduleSystem.Sub.subEqTop_2, htsImpl, SubmoduleSystem.Sub.matrixEqS]
   unfold valuationIdentity
   rw [hJImpl, FiniteMassSubmoduleSystem.rank_top_eq_card_mul_mass, SaturatedFamily.constIdentity_3, FiniteMassSubmoduleSystem.rank_top_eq_card_mul_mass, subEq_5 Z]

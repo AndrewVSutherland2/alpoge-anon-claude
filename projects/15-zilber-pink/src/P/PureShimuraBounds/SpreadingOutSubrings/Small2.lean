@@ -4,7 +4,7 @@ set_option autoImplicit false
 noncomputable section
 namespace PureShimuraBounds.C.J
 open Matrix PureShimura PureShimura.IntegralLieConnections
-open K (mulIdentity sAImpl monoMvPolynomial subgroupEquivEval)
+open K (mulIdentity sAImpl monoMvPolynomial le_seq_of_le)
 open GradedRingModels (subgroupInProof SubgroupMatRangeMatData Is AlgebraicNumbersImpl)
 open matrixInProof_3 (idealEqFinrank)
 open M (inlEqPow modelInProof_2 GeneralPositionImpl submoduleAddSubmonoid SubringMonoCondition)
@@ -108,7 +108,7 @@ theorem small (zModIdentity_9 : GenNeBotCondition) (h0 : modelInProof_2 m R) (la
     (mvPolynomialBound_2 : MvPolynomialMatrixCondition ℂ R (inlEqPow m x)) (r1 : SubmoduleMatrixCondition ℂ R (inlEqPow m ξ) (inlEqPow m ξ)) (r2 : SubmoduleMatrixCondition ℂ R (inlEqPow m ξ) (inlEqPow m (g • ξ)))
     {Q : RangeIsAlgClosedCondition (subringInProof_95 T m.Γ x) N n} (ok : Q.SubringLamCondition) (re : IntegralLieConnections.Real c Q (ψ.comp (subringInProof_95 T m.Γ x).subtype) (of fun i => c.row (w i) (b i)))
     (hw : ∀ i, (w i).length ≤ 2 ∧ Q.supportMemIdeal (w i) (b i) = Pi.single i 1) {Y : FlipCondition N (subringInProof_95 T m.Γ x)}
-    (kl : (of fun i => c.row (w i) (b i)) * (isKillingDistinct D.L μ.M)⁻¹ * (of fun i => c.row (w i) (b i))ᵀ *
+    (kl : (of fun i => c.row (w i) (b i)) * (killingMatrix D.L μ.M)⁻¹ * (of fun i => c.row (w i) (b i))ᵀ *
       Y.map (ψ.comp (subringInProof_95 T m.Γ x).subtype) = 1)
     (hj : ∀ u k, ψ (j u k) = cardEqT c (derivMemW u) u.2 (w k) (b k) ∧ subringMvPolynomial_3 R m a (fun _ => True) (j u k))
     (complexInProof_30 : SubmoduleMatrixCondition ℂ R (inlEqPow m ξ) fun u v => ε (κ u v)) (valInProof_35 : ∀ u v, ∃ z, Val ⊥ x (κ u v) z) (hκ : ∀ u, (π' ∘ c.row (derivMemW u) u.2) ᵥ*
@@ -125,7 +125,7 @@ theorem small (zModIdentity_9 : GenNeBotCondition) (h0 : modelInProof_2 m R) (la
   obtain ⟨r, hr⟩ : ∃ r, r = of fun u : submoduleInProof_6 n => Q.supportMemIdeal (derivMemW u) u.2 := ⟨_, rfl⟩
   have e1 : r.map (ψ.comp (subringInProof_95 T m.Γ x).subtype) * (of fun i => c.row (w i) (b i)) = of fun u => c.row (derivMemW u) u.2 :=
     hr ▸ funext fun u => P.rowIdentity_3 re _ _
-  have e2 : j.map ψ = (of fun u : submoduleInProof_6 n => c.row (derivMemW u) u.2) * ((isKillingDistinct D.L μ.M)⁻¹ * (of fun i => c.row (w i) (b i))ᵀ) :=
+  have e2 : j.map ψ = (of fun u : submoduleInProof_6 n => c.row (derivMemW u) u.2) * ((killingMatrix D.L μ.M)⁻¹ * (of fun i => c.row (w i) (b i))ᵀ) :=
     Matrix.ext fun u k => (hj u k).1
   have tr := fun V W => cardBoundGt (j := j) (V := V) (W := W) (κ := κ) hc pl matInProof_15 wi
   have logMax_2 := fun j v => evalEqZero_21 (j := j) (v := v) (ε := ε) prodEqZero hc pl matInProof_15 zModIdentity_9 wi iso finrankEqProd coeffIffRange hx lieLeNorm valInProof_35
@@ -133,7 +133,7 @@ theorem small (zModIdentity_9 : GenNeBotCondition) (h0 : modelInProof_2 m R) (la
   have e3Impl : j.map ψ * Y.map (ψ.comp (subringInProof_95 T m.Γ x).subtype) = r.map (ψ.comp (subringInProof_95 T m.Γ x).subtype) := by
     rw [e2, ← e1, Matrix.mul_assoc _ 𝓔, Matrix.mul_assoc, ← Matrix.mul_assoc 𝓔, kl, Matrix.mul_one]
   have e4 : j * Y.map (↑) = r.map (↑) := Matrix.map_injective ψ.injective ((Matrix.map_mul (f := ψ)).trans e3Impl)
-  replace tr := tr (Y.map (ψ.comp (subringInProof_95 T m.Γ x).subtype) * 𝓔) ((isKillingDistinct D.L μ.M)⁻¹ * 𝓔ᵀ) (by rw [← Matrix.mul_assoc, e3Impl, e1])
+  replace tr := tr (Y.map (ψ.comp (subringInProof_95 T m.Γ x).subtype) * 𝓔) ((killingMatrix D.L μ.M)⁻¹ * 𝓔ᵀ) (by rw [← Matrix.mul_assoc, e3Impl, e1])
     (by rw [Matrix.mul_assoc, ← Matrix.mul_assoc 𝓔, mul_eq_one_comm.1 kl]) hκ
   have hC : ∀ v : Matrix (submoduleInProof_6 n) (Fin N) ℂ, (∀ u i, Val ⊥ x (j u i) (v u i)) → Cc I v := fun v hvImpl => by
     have := (subringInProof_164 T m.Γ x).charZero
@@ -168,7 +168,7 @@ theorem small (zModIdentity_9 : GenNeBotCondition) (h0 : modelInProof_2 m R) (la
     fun x' w' k' h1 h2 d => (algebraMapIdentity_4 ψ (w := fun o => j.map (iSqEval π a.d o)) h1 h2 d fun _ => tr).1
   obtain ⟨Z, z, e5⟩ := logMax_2 j' v hvImpl comapIffValuation q
   have e6 : j' * Z = r.map (↑) := Matrix.map_injective ψ.injective (by
-    have := congrArg (· * (isKillingDistinct D.L μ.M)⁻¹ * 𝓔ᵀ * Y.map (ψ.comp (subringInProof_95 T m.Γ x).subtype)) (e5.trans e1.symm)
+    have := congrArg (· * (killingMatrix D.L μ.M)⁻¹ * 𝓔ᵀ * Y.map (ψ.comp (subringInProof_95 T m.Γ x).subtype)) (e5.trans e1.symm)
     simp only [Matrix.mul_assoc] at this kl
     rwa [kl, Matrix.mul_one, Matrix.mul_one] at this)
   have := isAlgClosedIsLocalRing H h0.1 (22 + 1) (submoduleGtSubmatrix _ I) (rBound_26 h0.2.1) (impAevalIff rj (Function.iterate_add_apply F 17 6 R).ge)

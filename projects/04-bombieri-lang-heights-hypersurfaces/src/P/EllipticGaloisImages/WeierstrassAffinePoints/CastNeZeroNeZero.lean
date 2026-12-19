@@ -71,7 +71,7 @@ theorem castNeZeroNeZero_2 : CorollariesCondition_411 := by
   intro hU hG hN hS W p hΔ hp hp3
   have := Fact.mk hp
   obtain ⟨L, hL⟩ := hU W hΔ
-  obtain ⟨φ, hasCompactSupportInProof_6, hConstantCoeffEqZero, sumSubtypeAddSumSubtype_2⟩ := hG W L hL
+  obtain ⟨φ, hasCompactSupportInProof_6, argumentInProof_407, sumSubtypeAddSumSubtype_2⟩ := hG W L hL
   have hp0 : (p : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hp.ne_zero
   obtain ⟨L', hL', hdisc⟩ := hS L p hp0
   have hLattice : corollariesInProof_11 L = W.Δ := by
@@ -112,7 +112,7 @@ theorem castNeZeroNeZero_2 : CorollariesCondition_411 := by
   have hkeyImpl : (p : ℂ) ^ 12 * (∏ t ∈ s₀, L.derivWeierstrassP t) ^ 4 = W.Δ ^ (p ^ 2 - 1) :=
     mul_right_cancel₀ hΔ (by linear_combination hnorm)
   have hInjectiveEqHahnSeries : Set.InjOn φ s₀ := fun t ht t' ht' h ↦
-    hinj t ht t' ht' ((hConstantCoeffEqZero _).mp (by rw [map_sub, h, sub_self]))
+    hinj t ht t' ht' ((argumentInProof_407 _).mp (by rw [map_sub, h, sub_self]))
   have hTwoCubicEqAdd : ∀ t ∈ s₀, twoCubic W ((φ t).xRep 0) = L.derivWeierstrassP t ^ 2 := by
     intro t ht
     rw [sumSubtypeAddSumSubtype_2 t (hmem t ht).2, L.derivWeierstrassP_sq t (hmem t ht).2, twoCubic, hL.1, hL.2]
@@ -122,16 +122,16 @@ theorem castNeZeroNeZero_2 : CorollariesCondition_411 := by
   · rw [addOrderOf_eq_prime_iff, Finset.mem_image]
     constructor
     · rintro ⟨t, ht, rfl⟩
-      refine ⟨?_, fun h ↦ (hmem t ht).2 ((hConstantCoeffEqZero t).mp h)⟩
-      rw [← map_nsmul, hConstantCoeffEqZero, nsmul_eq_mul]
+      refine ⟨?_, fun h ↦ (hmem t ht).2 ((argumentInProof_407 t).mp h)⟩
+      rw [← map_nsmul, argumentInProof_407, nsmul_eq_mul]
       exact (hL' t).mp (hmem t ht).1
     · rintro ⟨hT, hT0Impl⟩
       obtain ⟨z, rfl⟩ := hasCompactSupportInProof_6 T
-      rw [← map_nsmul, hConstantCoeffEqZero, nsmul_eq_mul] at hT
+      rw [← map_nsmul, argumentInProof_407, nsmul_eq_mul] at hT
       obtain hz | ⟨t, ht, hzt⟩ := hcover z ((hL' z).mpr hT)
-      · exact absurd ((hConstantCoeffEqZero z).mpr hz) hT0Impl
+      · exact absurd ((argumentInProof_407 z).mpr hz) hT0Impl
       · refine ⟨t, ht, ?_⟩
-        rw [← sub_eq_zero, ← map_sub, hConstantCoeffEqZero]
+        rw [← sub_eq_zero, ← map_sub, argumentInProof_407]
         simpa using neg_mem hzt
   · rw [Finset.prod_image hInjectiveEqHahnSeries, Finset.prod_congr rfl fun t ht ↦ by rw [hTwoCubicEqAdd t ht]]
     simp_rw [← pow_mul]

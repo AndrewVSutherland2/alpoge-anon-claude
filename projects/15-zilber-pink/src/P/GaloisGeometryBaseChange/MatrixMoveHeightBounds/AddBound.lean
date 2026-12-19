@@ -2,7 +2,7 @@ module
 public import P.GaloisGeometryBaseChange.MatrixMoveHeightBounds.IsRatExt
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.ValueEqZero
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.LimUnderLeMatrix
-public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.RootSharpMordellConjecture
+public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.SaturatedFiltrationOfMonotone
 
 namespace ArithmeticProofFramework.ZerosVariant
 end ArithmeticProofFramework.ZerosVariant
@@ -39,7 +39,7 @@ theorem comapDistinctEqAdd_2 {j : ℕ} {a : ℝ} (ha : a ∈ Set.Ioc ((E.sumR : 
 
 theorem rangeBound_6 : ∑ j ∈ Finset.range (2 * E.sumR), (E.toData.saturatedHull (j + 1)).degree ≤ E.saturatedFiltration.ringHomEqSupport := by
   set f : ℝ → ℝ := fun a => (E.saturatedFiltration.step a).degree with hf
-  have rEqZero : ∀ a, 0 ≤ f a := fun a => BinaryForms.SaturatedFamily.valueNonneg_33 _
+  have argumentInProof_438 : ∀ a, 0 ≤ f a := fun a => BinaryForms.SaturatedFamily.valueNonneg_33 _
   have hint : Integrable f := BinaryForms.MonotoneOnToRealTheory.integrableGtStep_6 E.saturatedFiltration
   set s : ℕ → Set ℝ := fun j => Set.Ioc ((E.sumR : ℝ) - j - 1) (E.sumR - j) with hs
   have hdisj : Set.Pairwise (↑(Finset.range (2 * E.sumR)) : Set ℕ) (Function.onFun Disjoint s) := by
@@ -62,7 +62,7 @@ theorem rangeBound_6 : ∑ j ∈ Finset.range (2 * E.sumR), (E.toData.saturatedH
       = ∑ j ∈ Finset.range (2 * E.sumR), ∫ a in s j, f a := Finset.sum_congr rfl fun j _ => (hvalImpl j).symm
     _ = ∫ a in ⋃ j ∈ Finset.range (2 * E.sumR), s j, f a :=
         (integral_biUnion_finset _ (fun _ _ => measurableSet_Ioc) hdisj fun _ _ => hint.integrableOn).symm
-    _ ≤ ∫ a, f a := setIntegral_le_integral hint (Filter.Eventually.of_forall rEqZero)
+    _ ≤ ∫ a, f a := setIntegral_le_integral hint (Filter.Eventually.of_forall argumentInProof_438)
     _ = E.saturatedFiltration.ringHomEqSupport := rfl
 
 theorem aevalIdentityIdentity_6 (hg : ∀ v, E.existsIsUnitFactorial v = !![1, ((v : ℕ) : 𝓞 L); 0, 1]) (v : Fin k) (i j : Fin 2) :
@@ -95,11 +95,11 @@ theorem addLePow_16 {d k R : ℝ} (hd1Impl : 1 ≤ d) (hk1Impl : 1 ≤ k) (hR1 :
   have e1 : d * (k * R) ≤ d * (k ^ 2 * R) := by nlinarith
   nlinarith
 
-theorem addBound_99 {c1 dEqAdd K Λ linearIndependentInProof_56 : ℝ} (hc1 : 0 ≤ c1) (hK : 0 ≤ K) (hCardLeR : dEqAdd = K) (hR2Impl : dEqAdd + 1 ≤ 2 * K)
-    (hValueNonneg_145 : 0 ≤ linearIndependentInProof_56) (hLogBound_43 : linearIndependentInProof_56 ≤ 2 * Λ) : 2 * dEqAdd * (c1 * (dEqAdd + 1) * linearIndependentInProof_56) ≤ 8 * c1 * K ^ 2 * Λ := by
+theorem addBound_99 {c1 argumentInProof_457 K Λ linearIndependentInProof_56 : ℝ} (hc1 : 0 ≤ c1) (hK : 0 ≤ K) (hCardLeR : argumentInProof_457 = K) (hR2Impl : argumentInProof_457 + 1 ≤ 2 * K)
+    (hValueNonneg_145 : 0 ≤ linearIndependentInProof_56) (hLogBound_43 : linearIndependentInProof_56 ≤ 2 * Λ) : 2 * argumentInProof_457 * (c1 * (argumentInProof_457 + 1) * linearIndependentInProof_56) ≤ 8 * c1 * K ^ 2 * Λ := by
   subst hCardLeR
-  have h1 : (dEqAdd + 1) * linearIndependentInProof_56 ≤ (2 * dEqAdd) * (2 * Λ) := mul_le_mul hR2Impl hLogBound_43 hValueNonneg_145 (by linarith)
-  have h2 : 0 ≤ 2 * dEqAdd * c1 := by positivity
+  have h1 : (argumentInProof_457 + 1) * linearIndependentInProof_56 ≤ (2 * argumentInProof_457) * (2 * Λ) := mul_le_mul hR2Impl hLogBound_43 hValueNonneg_145 (by linarith)
+  have h2 : 0 ≤ 2 * argumentInProof_457 * c1 := by positivity
   have := mul_le_mul_of_nonneg_left h1 h2
   nlinarith
 

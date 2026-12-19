@@ -10,7 +10,7 @@ noncomputable section
 
 namespace ArtinLSeries.PlaceApproximation
 
-open ArithmeticProofFramework ArithmeticProofFramework.RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field ArtinLSeries.PlaceApproximation.ClosedImpl
+open ArithmeticProofFramework ArithmeticProofFramework.RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field ArtinLSeries.PlaceApproximation.UnitLatticeChange
 open scoped NNReal NumberField
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {h : SubmoduleMaskElimMaskData L} {p : valuationSubringInProof L} {ι : Type}
@@ -46,8 +46,8 @@ theorem drop (U : IndepCondition h p ℓ A ρ o) {γ : ℝ}
     change dist w₁ 0 ≤ ρ at hLe_49
     change dist w₂ 0 ≤ ρ + U.θ
     linarith
-  have hToExtIdentity_8 : z₂ ∈ artinLSeries_12 h.toExt U.r' := ⟨hGamIdentity_11, hDistBoundToExt_16, by linarith, J, hJImpl, hDistBoundToExt_11⟩
-  have hToExtEqBy_7 : A • w₂ ∈ artinLSeries_12 h.toExt U.r' := by
+  have hToExtIdentity_8 : z₂ ∈ centeredStepBall h.toExt U.r' := ⟨hGamIdentity_11, hDistBoundToExt_16, by linarith, J, hJImpl, hDistBoundToExt_11⟩
+  have hToExtEqBy_7 : A • w₂ ∈ centeredStepBall h.toExt U.r' := by
     obtain ⟨a, ha⟩ := hDistBoundToExt_10
     refine ⟨MetricSpaceStepConditionConcaveOn.unfoldMulIdentity hDistBoundToExt_17 A, ⟨A * a, ha.smul A⟩, ?_, J, hJImpl, DistTriangleDistCommTheory.toExtInProof_8 A hDistBoundToExt_15⟩
     rw [RadialMetricAction.valuationIdentity_3]

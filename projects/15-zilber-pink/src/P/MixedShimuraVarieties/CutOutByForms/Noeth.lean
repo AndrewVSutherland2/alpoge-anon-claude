@@ -49,7 +49,7 @@ theorem algebraicIndependentElim_2 {σ τ : Type} {x : ℕ → σ → ℂ} {y : 
 variable (G : DomIntegralIdentityFinFaceData) (k : ConjData)
 include G
 theorem noeth (S : FinModelModelPData) : EmptyClosedUnionDimData S.X (isHomogeneousIdentity S.θ) := (G.f.coeffX_2 _ _ _ S.θ S.𝒯 S.model).1
-theorem mono {W W' : Set S.A} (h : W ⊆ W') : S.zilberPinkConjectureEqToL W ≤ S.zilberPinkConjectureEqToL W' := (G.f.submoduleMatrix_13 _ _ _ (noeth G S)).2.2.2.1 W W' h
+theorem mono {W W' : Set S.A} (h : W ⊆ W') : S.algDim W ≤ S.algDim W' := (G.f.submoduleMatrix_13 _ _ _ (noeth G S)).2.2.2.1 W W' h
 theorem closedAlgebraicNumbers_2 (h : x ∈ S.X) : ClosedImpl S.X (mvPolynomialIsHomogeneous_3 S.θ AlgebraicNumbersImpl) (S.sp x) :=
   have h := S.spec.sub _ (S.spec.least x h).1.1
   ((G.f.subgroupInProof_21 _ _ S.X S.θ).1 _ h.1.1).2.1 _ h.2
@@ -63,7 +63,7 @@ theorem subfieldInProof_3.ev (h : S.subfieldInProof_3 K 𝒰 p q) (hp : ∀ m, p
   exact ((eventually_all_finite s2).2 fun f hf => (h.2 f (s1 hf).1).1 (s1 hf).2).mono fun m y =>
     ⟨hp m, fun f hf h0 => s3Impl _ (hp m) y f ⟨hf, h0⟩⟩
 include k
-theorem prodIdentityIdentity [i : IsAlgClosed K] (h : x ∈ S.X) : S.zilberPinkConjectureEqToL (S.prodIdentity_3 K x) = finrankLeMinpoly K (S.θ x) := by
+theorem prodIdentityIdentity [i : IsAlgClosed K] (h : x ∈ S.X) : S.algDim (S.prodIdentity_3 K x) = finrankLeMinpoly K (S.θ x) := by
   have n := S.model.ne x h
   obtain ⟨c, hc⟩ := Function.ne_iff.1 n
   exact eq_of_forall_le_iff fun r => ((((G.f.binaryPolynomial _ _ _ S.θ S.𝒯 S.model).2 S.derivLogDeriv K i x h).2 c hc).2 r).trans
@@ -94,7 +94,7 @@ theorem addBound_87 (R : S.ValuationSubmonoidCondition S') (𝒰 : Ultrafilter �
     simpa using OptimalSubvarieties.evalIffFilter_2 (hξ.comp Sum.inr) b2Impl h1 h2 id (t := fun _ => 1) fun _ => AlgebraicNumbersImpl.one_mem
   have n1 := S.model.ne q a1
   have n2Impl := S'.model.ne q' b1Impl
-  obtain ⟨-, -, al, -, totalDegreeIffEval⟩ := R.mem q q' r
+  obtain ⟨-, -, al, -, argumentInProof_518⟩ := R.mem q q' r
   obtain ⟨j, -, hj⟩ := (Ultrafilter.eventually_exists_mem_iff (f := 𝒰)
     (P := fun (j : Fin n → S.κ) m => AlgebraicIndependent AlgebraicNumbersImpl fun i => totalDegreeEqAeval S.θ c₀ (p m) (j i)) Set.finite_univ).1 (by
       filter_upwards [hn, ev] with m u v
@@ -135,10 +135,10 @@ theorem sMemEval (G : DomIntegralIdentityFinFaceData) (k : ConjData) : SubringPu
   induction s with
   | zero => exact fun _ _ _ _ h => absurd h (Nat.not_lt_zero _)
   | succ s ih =>
-  have BinaryPolynomialImpl := fun a => (G.f.binaryPolynomial _ _ _ (S a).θ (S a).𝒯 (S a).model).1
+  have argumentInProof_136 := fun a => (G.f.binaryPolynomial _ _ _ (S a).θ (S a).𝒯 (S a).model).1
   have subIff := fun a => (G.f.subIff_5 _ _ _ (S a).θ (S a).𝒯 _ _ _ _ (S a).model (S a).spec).2.2
-  have gen : ∀ a W, Subvariety (S a).X (isHomogeneousIdentity (S a).θ) W → W ⊆ (S a).X → ∃ w ∈ W, W ⊆ (S a).prodIdentity_3 AlgebraicNumbersImpl w ∧ (S a).zilberPinkConjectureEqToL W ≤ (S a).aevalLeMul w :=
-    fun a W w1Impl w2Impl => (BinaryPolynomialImpl a W AlgebraicNumbersImpl w1Impl OptimalSubvarieties.algebraicNumbersCountable_2).imp fun w u => ⟨u.1, u.2, (mono G u.2).trans (prodIdentityIdentity G k (w2Impl u.1)).le⟩
+  have gen : ∀ a W, Subvariety (S a).X (isHomogeneousIdentity (S a).θ) W → W ⊆ (S a).X → ∃ w ∈ W, W ⊆ (S a).prodIdentity_3 AlgebraicNumbersImpl w ∧ (S a).algDim W ≤ (S a).aevalLeMul w :=
+    fun a W w1Impl w2Impl => (argumentInProof_136 a W AlgebraicNumbersImpl w1Impl OptimalSubvarieties.algebraicNumbersCountable_2).imp fun w u => ⟨u.1, u.2, (mono G u.2).trans (prodIdentityIdentity G k (w2Impl u.1)).le⟩
   have pos : ∀ a (𝒰 : Ultrafilter ℕ) (p : ℕ → (S a).A) q, (S a).sd q < s + 1 → (∀ m, p m ∈ (S a).X) → (S a).subfieldInProof_3 AlgebraicNumbersImpl 𝒰 p q →
       (∀ᶠ m in (𝒰 : Filter ℕ), 0 < (S a).aevalLeMul (p m)) →
       ∀ᶠ m in (𝒰 : Filter ℕ), (S a).sd q + (S a).aevalLeMul (p m) ≤ (S a).sd (p m) + (S a).aevalLeMul q := by
@@ -147,7 +147,7 @@ theorem sMemEval (G : DomIntegralIdentityFinFaceData) (k : ConjData) : SubringPu
     obtain ⟨⟨i, e⟩, -, hi⟩ := (Ultrafilter.eventually_exists_mem_iff (f := 𝒰) (P := fun (i : Fin n × ℕ) m =>
       ∃ x : (S a).A × (S (b i.1)).A, (x.1 ∈ (S a).prodIdentity_3 AlgebraicNumbersImpl q ∧ (R i.1).R x.1 x.2 ∧ 0 < i.2 ∧ i.2 ≤ (S a).aevalLeMul x.1 ∧ (S (b i.1)).aevalLeMul x.2 = 0) ∧
         (R i.1).R (p m) x.2 ∧ (S (b i.1)).sd x.2 + (R i.1).lam + (S a).aevalLeMul (p m) ≤ (S a).sd (p m) + i.2)
-      (Set.finite_univ.prod (Set.finite_Iic ((S a).zilberPinkConjectureEqToL ((S a).prodIdentity_3 AlgebraicNumbersImpl q))))).1 (by
+      (Set.finite_univ.prod (Set.finite_Iic ((S a).algDim ((S a).prodIdentity_3 AlgebraicNumbersImpl q))))).1 (by
         filter_upwards [ev, lim.ev G hp] with m u v
         obtain ⟨i, p', W, w1Impl, w2Impl, submoduleExpSym, submoduleInProof_20, hValuationEqMax, mvPolynomialEval, valuationMapAddEqOfLtLeftEq⟩ := hR _ v u
         obtain ⟨w, x1, -, x2Impl⟩ := gen a W w1Impl fun _ y => (submoduleExpSym y).1
@@ -207,10 +207,10 @@ theorem sMemEval (G : DomIntegralIdentityFinFaceData) (k : ConjData) : SubringPu
       (Eventually.of_forall fun m => (w1Impl m).2)] with m u v
     omega
   obtain ⟨t₁, t1, t2, t3Impl⟩ := OptimalSubvarieties.closedInclusion (noeth G (S a)) (xMemDetLog _ _ AlgebraicNumbersImpl q) AlgebraicNumbersImpl.zero_mem
-  obtain ⟨t₂, univPiFinset, ltOfLeOfNeSubAddCancel, powBoundInProof_10⟩ := OptimalSubvarieties.closedInclusion (noeth G (S (b j))) (xMemDetLog _ _ AlgebraicNumbersImpl q') AlgebraicNumbersImpl.zero_mem
+  obtain ⟨t₂, univPiFinset, argumentInProof_482, powBoundInProof_10⟩ := OptimalSubvarieties.closedInclusion (noeth G (S (b j))) (xMemDetLog _ _ AlgebraicNumbersImpl q') AlgebraicNumbersImpl.zero_mem
   obtain ⟨E, E1Impl, E2, E3⟩ := OptimalSubvarieties.finiteDimensionalLeAlgebraic ((((t1.union univPiFinset).insert ζ).insert (S a).ζ).insert (S (b j)).ζ)
     (Set.insert_subset (OptimalSubvarieties.algebraicNumbersIffIsAlgebraic.2 (S _).alg) (Set.insert_subset (OptimalSubvarieties.algebraicNumbersIffIsAlgebraic.2 (S a).alg)
-      (Set.insert_subset (OptimalSubvarieties.algebraicNumbersIffIsAlgebraic.2 z1Impl) (Set.union_subset t2 ltOfLeOfNeSubAddCancel))))
+      (Set.insert_subset (OptimalSubvarieties.algebraicNumbersIffIsAlgebraic.2 z1Impl) (Set.union_subset t2 argumentInProof_482))))
   simp only [Set.insert_subset_iff, Set.union_subset_iff] at E2
   obtain ⟨z2Impl, powMemAddSubmonoid, finCasesExacts, connInProof, connInProof_2⟩ := E2
   have cVImpl := closedInProof connInProof t3Impl
@@ -231,8 +231,8 @@ theorem sMemEval (G : DomIntegralIdentityFinFaceData) (k : ConjData) : SubringPu
       filter_upwards [hl, e1, ju, hx, ev, lim.ev G hp] with m x1 x2Impl powBoundInProof_2 powBoundInProof_8 valuePos_6 powBoundAddBoundLe
       simp only [not_forall] at powBoundInProof_8
       obtain ⟨σ, hσ, y, c1, d, hd, notBallCountable⟩ := powBoundInProof_8
-      obtain ⟨valuationIdentity_8, valueEqZero_18⟩ := ((((subIff _ σ (hσ _ z2Impl)).2 _ _ c1).2 E hσ).2 _ hContinuousAtEqDeriv)
-      obtain ⟨σ', y', hσ', c2, id⟩ := (hA d y (valuationIdentity_8.1 x1) hd fun j => powBoundInProof_2 (valueEqZero_18 j)).resolve_left notBallCountable
+      obtain ⟨valuationIdentity_8, argumentInProof_441⟩ := ((((subIff _ σ (hσ _ z2Impl)).2 _ _ c1).2 E hσ).2 _ hContinuousAtEqDeriv)
+      obtain ⟨σ', y', hσ', c2, id⟩ := (hA d y (valuationIdentity_8.1 x1) hd fun j => powBoundInProof_2 (argumentInProof_441 j)).resolve_left notBallCountable
       obtain ⟨x, c3Impl, -⟩ := (S a).spec.overSpec σ (hσ _ powMemAddSubmonoid) _ (hp m)
       obtain ⟨x', ofNatCond, -⟩ := (S a).spec.overSpec σ' (hσ' _ powMemAddSubmonoid) _ c3Impl.2.1
       obtain ⟨j', m1, prodEqMul, maxLeMaxRightMap⟩ := hF _ _ (g2 σ' (hσ' _ finCasesExacts) _ _ _ _ (g2 σ (hσ _ finCasesExacts) _ _ _ _ x2Impl.1 c3Impl c1) ofNatCond c2) id
@@ -283,7 +283,7 @@ theorem overComap (G : DomIntegralIdentityFinFaceData) (k : ConjData) : ClsCondi
   have pV : ∀ m, p m ∈ V := fun m => (W m).2.2.1 (p1 m)
   have hp := fun m => VX (pV m)
   have lo : ∀ m, ((S a).sd (p m) : ℤ) - finrankLeMinpoly K ((S a).θ (p m)) ≤ defect _ _ (S a).subMembershipSubalgebra (W m).1 := fun m => by
-    have e2 : (S a).zilberPinkConjectureEqToL (W m).1 ≤ _ := (mono G (p2 m)).trans (prodIdentityIdentity G k (hp m)).le
+    have e2 : (S a).algDim (W m).1 ≤ _ := (mono G (p2 m)).trans (prodIdentityIdentity G k (hp m)).le
     rw [differentiableOnGtEval _ (hp m) _ (p1 m) (p2 m)]
     exact sub_le_sub_left (by exact_mod_cast e2) _
   obtain ⟨b, e, e1, e2⟩ := em n κ K k1Impl k2Impl k4 k5

@@ -136,7 +136,7 @@ theorem aevalNeIdeal {ψ : matrixZMod_2 p} (d : ψ.det = 0) {w : Fin 2 → ZMod 
   rw [Pi.smul_apply, smul_eq_mul, div_mul_eq_mul_div, eq_div_iff hi]
   fin_cases i <;> fin_cases j <;> simp [k]
 
-theorem rangeIdentity_5 : GenusBoxCondition := fun F _ _ W _ p _ _ c => ⟨submoduleMembership_2 W.isUnit_Δ.ne_zero, fun h => by
+theorem rangeIdentity_5 : ImageDichotomy := fun F _ _ W _ p _ _ c => ⟨submoduleMembership_2 W.isUnit_Δ.ne_zero, fun h => by
   obtain ⟨f, τ, e, r, b, hr, S⟩ := valuationIdentity_4 (p := p) W.isUnit_Δ.ne_zero c
   suffices ∃ (K : IntermediateField F (AlgebraicClosure F)) (φ : matrixZMod_2 p), 0 < finrank F K ∧ finrank F K ≤ 60 ∧
       φ ≠ 0 ∧ φ.trace = 0 ∧ (∀ g ∈ K.fixingSubgroup, ∃ t : ZMod p, (r g).1 * φ = t • (φ * (r g).1)) ∧

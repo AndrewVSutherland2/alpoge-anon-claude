@@ -158,7 +158,7 @@ theorem SpacePtsConditionCondition.IsAdmissibleImpl.derivationIdentity [NumberFi
     rwa [show Q = R from inj (by rw [hR, ha, q, (cancel r₀ _).2])]
 
 theorem SpacePtsConditionCondition.IsAdmissibleImpl.iffCoverInfinitePlace {K : snocLast} [NumberField K] {g k m n : ℕ} {c : SpacePtsConditionCondition g k m} (v : c.IsAdmissibleImpl K n)
-    (nine : 9 ∣ k) (mvPolynomialDistinct : ∀ B : OverSpecGrpGaloisData K, dim B = g → c.DenMinpolyCondition B → TableCondition B) {A : OverSpecGrpGaloisData K} (d : c.DenMinpolyCondition A)
+    (nine : 9 ∣ k) (argumentInProof_488 : ∀ B : OverSpecGrpGaloisData K, dim B = g → c.DenMinpolyCondition B → TableCondition B) {A : OverSpecGrpGaloisData K} (d : c.DenMinpolyCondition A)
     (x : 𝓞 K) : c.AlgebraicNumbersDistIdentityTable K ((3 * x : 𝓞 K) : K) ↔
       ∀ (w : MatrixSubmoduleArithmeticAction K) (E : RankMatrixCondition w), ‖E.e ((3 * x : 𝓞 K) : K)‖ = 1 → MvPolynomialSubtypeCondition A w := by
   obtain ⟨B, e, F, Ω, κ, d', cover, infinitePlaceInProof, table, xIdentity_26⟩ := v.derivationIdentity
@@ -182,7 +182,7 @@ theorem SpacePtsConditionCondition.IsAdmissibleImpl.iffCoverInfinitePlace {K : s
     exact ⟨(isomorphicInProof b a (fun y => (hb y).trans (ha y).symm) b₀ a₀).mapNsmulMapZero,
       (isomorphicInProof a b (fun y => (ha y).trans (hb y).symm) a₀ b₀).mapNsmulMapZero⟩
   have good {w : MatrixSubmoduleArithmeticAction K} (E : RankMatrixCondition w) (h : ‖E.e ((3 * x : 𝓞 K) : K)‖ = 1) := (iso w).trans
-    (F.pIdentity_21 k₀ cover rep (mvPolynomialDistinct B F.dim_eq d') fun o =>
+    (F.pIdentity_21 k₀ cover rep (argumentInProof_488 B F.dim_eq d') fun o =>
       (normIffAsIdeal E _).1 h (w.asIdeal.mul_mem_right x (by simpa [Dv] using o)))
   have three := xIdentity_26 3 (16 * denseInProof_2 g (9 * k) / 3) three_ne_zero
     (Nat.div_mul_cancel ⟨16 * (16 * (3 * k) * denseInProof g (16 * (9 * k))), by rw [denseInProof_2]; ring⟩)

@@ -53,7 +53,7 @@ theorem updateEqMul_3 (z : Fin n → L) (i : Fin n) (w : L) : degreeOfEqMinpoly 
   rw [degreeOfEqMinpoly, show Finset.univ.filter (fun j : Fin n => j.1 < i + 1) = insert i (Finset.univ.filter fun j : Fin n => j.1 < i.1) by
     ext j; simp [Fin.ext_iff, -Fin.val_fin_lt]; omega, Finset.prod_insert (by simp), Function.update_self]
   exact congrArg _ (Finset.prod_congr rfl fun j b => Function.update_of_ne (Fin.ne_of_lt (Finset.mem_filter.1 b).2) _ _)
-theorem towerImpl [CharZero k] [IsAlgClosed L] (hy : AlgebraicIndependent k y) (j : ℕ) : j ≤ n → ∀ O : ValuationSubring L, subringMvPolynomial_3 k O →
+theorem exists_generic_valuationSubring [CharZero k] [IsAlgClosed L] (hy : AlgebraicIndependent k y) (j : ℕ) : j ≤ n → ∀ O : ValuationSubring L, subringMvPolynomial_3 k O →
     (∃ a ∈ intermediateFieldInProof_12 k y j, a ∉ O) → ∀ (l : ℕ) (H : Fin l → L), (∀ i, H i ∈ intermediateFieldInProof_12 k y j) →
     (∀ z : Fin n → L, (∀ i : Fin n, y i - z i ∈ intermediateFieldInProof_12 k y i) → ∀ i, O.valuation (H i) ≤ O.valuation (degreeOfEqMinpoly z j)) →
     ∃ (O' : ValuationSubring L) (z a : Fin n → L) (i₀ : Fin n), subringMvPolynomial_3 k O' ∧ i₀.1 < j ∧ (∀ i : Fin n, y i - z i ∈ intermediateFieldInProof_12 k y i ∧ a i ∈ intermediateFieldInProof_12 k y i ∧ a i ≠ 0) ∧

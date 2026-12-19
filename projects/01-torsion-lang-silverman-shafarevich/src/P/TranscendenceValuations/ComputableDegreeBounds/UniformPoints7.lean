@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.ComputableDegreeBounds.ScalarColumnImage
+import P.TranscendenceValuations.ComputableDegreeBounds.PairBlock
 import P.TranscendenceValuations.ComputableDegreeBounds.FinSuccEquivMemRestrictTotalDegree
 set_option autoImplicit false
 
@@ -17,7 +17,7 @@ theorem supportEqAlgebraMap {L μ ν : Type} [Field L] {C : ℕ} {y : ν → L} 
     exact c u
 
 open UniformBounds UniformBoundedness.ReductionModP.J IntermediateField in
-theorem uniformPoints_86 (rel : UniformPoints.MvPolynomialCardCondition) (uniformPoints_12 : UniformPoints.LinearIndependentMatrixCondition) (uniformPoints_33 : UniformPoints.IsAlgClosedUniformBoundsCondition) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (uniformBounds_2 : UniformBounds.RelativeInequalityAtCardCondition) (wd : SmoothHypersurfaces.EffectiveFormImpl.MvPolynomialTotalDegreeCondition_9) (normIff : UniformPoints.AdjoinRangeCondition_9) : UniformPoints.IntermediateFieldCondition_6 := by
+theorem uniformPoints_86 (rel : UniformPoints.MvPolynomialCardCondition) (uniformPoints_12 : UniformPoints.LinearIndependentMatrixCondition) (uniformPoints_33 : UniformPoints.IsAlgClosedUniformBoundsCondition) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (uniformBounds_2 : UniformBounds.BoundedByJacobianPowCardCondition) (wd : SmoothHypersurfaces.EffectiveFormImpl.MvPolynomialTotalDegreeCondition_9) (normIff : UniformPoints.AdjoinRangeCondition_9) : UniformPoints.IntermediateFieldCondition_6 := by
   obtain ⟨c₀, h₀, normIff⟩ := normIff
   obtain ⟨c₁, h₁, rel⟩ := rel
   obtain ⟨c₂, h₂, uniformPoints_12⟩ := uniformPoints_12
@@ -29,11 +29,11 @@ theorem uniformPoints_86 (rel : UniformPoints.MvPolynomialCardCondition) (unifor
     have := AdjoinEqBotIffEqBotOfIsAlgClosedOfTheory.valuationStrictBound_2 (B := τ + 2 + c₁ τ + c₂ (τ + c₁ τ)) le_rfl
     omega
   refine ⟨le.trans lc, ?_⟩
-  intro k _ _ _ L W _ _ _ _ N hN X ξ cut gen hEvalEqBy subMembership ne submoduleInProof_24
-  obtain ⟨w, top, H⟩ := normIff k L W N hN X ξ cut gen hEvalEqBy subMembership ne
+  intro k _ _ _ L W _ _ _ _ N hN X ξ cut gen hEvalEqBy argumentInProof_508 ne submoduleInProof_24
+  obtain ⟨w, top, H⟩ := normIff k L W N hN X ξ cut gen hEvalEqBy argumentInProof_508 ne
   obtain ⟨j₀⟩ := ne
   have sumLeMul : ¬ Algebra.IsAlgebraic k W := fun _ => submoduleInProof_24 (eq_bot_of_isAlgClosed_of_isAlgebraic ⊤)
-  obtain ⟨n, z, D₀, m, g, tendstoGtAtTop_2, du, m0, hm, g0Impl, tendstoGtAtTop, r1⟩ := subMembership
+  obtain ⟨n, z, D₀, m, g, tendstoGtAtTop_2, du, m0, hm, g0Impl, tendstoGtAtTop, r1⟩ := argumentInProof_508
   have nN : n ≤ N := by
     obtain ⟨Y, hY⟩ := IntermediateFieldAllSubringXData.linearIndependentMemSubmodule ξ hEvalEqBy
     simpa using ((tendstoGtAtTop_2.1.map' j₀.injective).cardinalMk_le_trdeg.trans hY.cardinalMk_eq_trdeg.ge).trans (Cardinal.mk_set_le Y)

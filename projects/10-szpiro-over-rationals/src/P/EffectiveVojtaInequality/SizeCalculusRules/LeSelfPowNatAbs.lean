@@ -101,7 +101,7 @@ private theorem algOfSizeAeval {ι : Type} {g : ℕ} (w : ι → E.K) {P : MvPol
 
 end BoundCondition
 
-private theorem powBoundInProof_38 {G' : ℕ → ℕ} (hJImpl : ClosedConditionDimCondition 1 G G') {g n : ℕ}
+private theorem powBoundInProof_38 {G' : ℕ → ℕ} (hJImpl : JumpLift 1 G G') {g n : ℕ}
     (hn : n ≤ (g + 2) ^ (g + 2) + 1) : G^[n] g ≤ G' g := by
   have hlt : ∀ b, b + 2 ≤ G b := fun b => (Nat.le_self_pow (by omega) (b + 2)).trans (hJImpl.1.2 b)
   have hG : id ≤ G := fun b => by have := hlt b; simp only [id]; omega

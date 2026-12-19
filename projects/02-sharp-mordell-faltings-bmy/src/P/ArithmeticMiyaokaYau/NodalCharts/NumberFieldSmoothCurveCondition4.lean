@@ -29,7 +29,7 @@ def EtaleCoordinatesPrimesCondition_2 [NumberField F] (m : ℕ) (h : ℝ) : Prop
 def NumberFieldSmoothCurveCondition_6 : Prop := ∀ (g d : ℕ) (ε : ℝ), 2 ≤ g → 0 < ε → ∃ m₀ : ℕ, ∀ m ≥ m₀, ∃ A : ℝ, ∀ (F E : Type) [Field F]
   [NumberField F] [Field E] [NumberField E] [Algebra F E] (C : SmoothCurve F) (C' : SmoothCurve E) (p : C'.X ⟶ C.X)
   (S : Finset (HeightOneSpectrum (𝓞 F))) (r : HeightOneSpectrum (𝓞 F) → ℕ), finrank ℚ F ≤ d → C.genus = g →
-  IsPullbackSpecCondition p → C.PrimeIsDedekindDomainCondition S →
+  IsPullbackSpecCondition p → C.IsGoodOutside S →
   (∀ l ∈ S, 2 * g - 2 ≤ r l ∨ ∃ ν, SchemeIsIntegralCondition_2 C (l.valuation F).valuationSubring ν ∧ 3 * ν ≤ r l) →
     EtaleCoordinatesPrimesCondition_2 C' m (finrank F E * (m ^ 2 / 2 * (∑ l ∈ S, (r l + ε) * Real.log (Ideal.absNorm l.asIdeal) +
       (2 * g - 2 + ε) * Real.log |(discr F : ℝ)|) + A))

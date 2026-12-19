@@ -406,7 +406,7 @@ theorem weightEqPow {w' : ElimInrCarrier m → ℕ} (hMvPolynomialEqK : ∀ l,
 
 end special
 
-section algebraMapIff
+section Auxiliary
 variable {p : ℕ} [Fact p.Prime] {K : Type} [Field K] {r m : ℕ}
   {ρ : Fin 5 → MvPolynomial (IhCases r) (WittVector p K)}
   {w : WittVector p (idealMvPowerSeries K (arithmeticInProof_2 r m))} {c' : WittVector p K} {j₀ : Fin 5}
@@ -421,7 +421,7 @@ theorem finsuppIdentity_29 (d : ElimInrCarrier m →₀ ℕ) :
     Finsupp.weight_apply, Finsupp.sum_fintype _ _ (by simp), Fintype.sum_sum_type]
   simp [finsuppEquivFunOnFinite_3, supportSup_2, Finset.sum_div, mul_div_assoc]
 
-end algebraMapIff
+end Auxiliary
 
 end PrimeMvPolynomialCondition_4
 

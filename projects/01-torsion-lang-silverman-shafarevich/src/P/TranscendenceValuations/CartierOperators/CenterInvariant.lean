@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.CartierOperators.ComapSubmodule
+import P.TranscendenceValuations.CartierOperators.Comap
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
@@ -108,7 +108,7 @@ theorem aevalEqSpan (hz : IsTranscendenceBasis ℤ z) {R ι S : Type} [CommRing 
     refine (a.and (zModIff hz (ψ c))).mono fun _ h O g y γ l => ?_
     rw [dotProduct_smul, smul_eq_mul, map_mul, map_mul]
     exact (mul_le_of_le_one_left' ((O.valuation_le_one_iff _).2 (h.2 O g))).trans (h.1 O g y γ l)
-theorem isDedekindDomainNeIsIntegral (k : Type) [Field k] [CharZero k] [Algebra.IsAlgebraic ℚ k] : ∃ (_ : Algebra k (AlgebraicClosure ℚ))
+theorem exists_embedding_placesOverPrimes (k : Type) [Field k] [CharZero k] [Algebra.IsAlgebraic ℚ k] : ∃ (_ : Algebra k (AlgebraicClosure ℚ))
     (V : ℕ → ValuationSubring (AlgebraicClosure ℚ)), Normal k (AlgebraicClosure ℚ) ∧ Algebra.IsAlgebraic ℤ k ∧
       ∀ p : ℕ, p.Prime → (V p).valuation p < 1 := by
   let := (IsAlgClosed.lift : k →ₐ[ℚ] AlgebraicClosure ℚ).toRingHom.toAlgebra
@@ -395,6 +395,6 @@ theorem valuationEqValuationSubring [CharZero K'] [Algebra k K'] (r' : CardMonoC
   obtain ⟨f, b⟩ := powIdentityIsTranscendenceBasis r
   obtain ⟨f', b'⟩ := powIdentityIsTranscendenceBasis r'
   exact ((valuationBound_15 b' (b.1.map' (f := (α : K →+* K').toIntAlgHom) α.injective)).and (aIdentity_10 r no b)).mono fun p h q l =>
-    h.2 _ _ ⟨subgroupInProof_8.comapSubmodule (α := (α : K →+* K')) (h.1 _ (matrixValuationSubring r' q l).1), by rw [ValuationSubring.comap_comap, α.comp_algebraMap]; exact (matrixValuationSubring r' q l).2⟩
+    h.2 _ _ ⟨subgroupInProof_8.comap (α := (α : K →+* K')) (h.1 _ (matrixValuationSubring r' q l).1), by rw [ValuationSubring.comap_comap, α.comp_algebraMap]; exact (matrixValuationSubring r' q l).2⟩
       (matrixValuationSubring r q l)
 end UniformBoundedness.RelativeReductionModP.M

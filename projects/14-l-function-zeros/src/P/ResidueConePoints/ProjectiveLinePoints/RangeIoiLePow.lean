@@ -46,7 +46,7 @@ private def matrixCast_13 (w : PairMemDomUpperData) {k : ℕ} (c : Fin k → ℤ
 private theorem logBound_334 (w : PairMemDomUpperData) {ω : TotalDegreeRegularCondition} {k : ℕ} (c : Fin k → ℤ) (D : BinaryForms.Data w.A.M k)
     (hg : ∀ v, D.g v = zMod_9 (c v)) (hfin : ∀ v, w.A.IsFiniteStepGenerated (D.z v)) {T R B : ℝ} (hT : 100 ≤ T)
     (hk : 3 ≤ k) (hR1 : 1 ≤ R) (hB0 : 0 ≤ B) (hR : ∀ v, (D.R v : ℝ) ≤ R) (hD : ∀ v, w.d.D (D.z v) ≤ B)
-    (differentiableOnEqExp : ∀ v, Real.log (1 + |(c v : ℝ)|) ≤ T ^ 2) (hΛ : ((k + 2) * (R + B + T + 100)) ^ 80 ≤ ω.Λ) :
+    (argumentInProof_397 : ∀ v, Real.log (1 + |(c v : ℝ)|) ≤ T ^ 2) (hΛ : ((k + 2) * (R + B + T + 100)) ^ 80 ≤ ω.Λ) :
     2 * logInProof_19 w.d (matrixCast_13 w c D hg hfin) / ω.Λ ≤ 1 / 4 := by
   obtain ⟨X, hX⟩ : ∃ X : ℝ, X = ((k : ℝ) + 2) * (R + B + T + 100) := ⟨_, rfl⟩
   rw [← hX] at hΛ
@@ -84,7 +84,7 @@ private theorem logBound_334 (w : PairMemDomUpperData) {ω : TotalDegreeRegularC
     push_cast
     calc ∑ v, (((c v).natAbs : ℝ) + 1) ≤ ∑ _v : Fin k, Real.exp (T ^ 2) := Finset.sum_le_sum fun v _ => by
           have h1 : (0 : ℝ) < 1 + |(c v : ℝ)| := by positivity
-          have h2 := (Real.log_le_iff_le_exp h1).1 (differentiableOnEqExp v)
+          have h2 := (Real.log_le_iff_le_exp h1).1 (argumentInProof_397 v)
           rw [Nat.cast_natAbs, Int.cast_abs]
           linarith only [h2]
       _ = k * Real.exp (T ^ 2) := by simp
@@ -141,7 +141,7 @@ theorem rangeIoiLePow (hT : 100 ≤ T) (hn : ∀ P ∈ ω.S, n * Real.log P ≤ 
     (hlo : 0 < lo) (hlh : lo ≤ hi) (hhi : hi ≤ matrixInProof_20) (hV : ∀ α, Loc (V α))
     (submoduleZMod_7 : ∀ P ∈ ω.S, ∃ E : Option (σ₀ ⊕ σ₁) → MixedSampleSpace → ZMod ((P : ℕ) ^ n), SubmoduleCondition_2 τ E V)
     (hτ : 0 ≤ τ) (hLe_10 : τ ≤ matrixInProof_981) (hCardBound_5 : 8 * Fintype.card (Option (σ₀ ⊕ σ₁)) * matrixInProof_981 ≤ 1 / 2)
-    (hc : Function.Injective c) (differentiableOnEqExp : ∀ v, Real.log (1 + |(c v : ℝ)|) ≤ T ^ 2)
+    (hc : Function.Injective c) (argumentInProof_397 : ∀ v, Real.log (1 + |(c v : ℝ)|) ≤ T ^ 2)
     (hInjectiveGt : ω.EvalGtNcardCondition ε fun P => Function.Injective fun v => (c v : ZMod P))
     (hg : ∀ v, D.g v = zMod_9 (c v)) (hR : ∀ v, (D.R v : ℝ) ≤ R) (hfin : ∀ v, w.A.IsFiniteStepGenerated (D.z v))
     (hD : ∀ v, w.d.D (D.z v) ≤ B)
@@ -157,7 +157,7 @@ theorem rangeIoiLePow (hT : 100 ≤ T) (hn : ∀ P ∈ ω.S, n * Real.log P ≤ 
   have hB0 : 0 ≤ B := le_trans (w.d.valueNonneg_4 (hfin ⟨0, by omega⟩)) (hD _)
   set E := matrixCast_13 w c D hg hfin with hBallIdentity_2
   have hexc : 2 * logInProof_19 w.d E / ω.Λ ≤ 1 / 4 :=
-    logBound_334 w c D hg hfin hT hk (by nlinarith only [hMatrixLeR]) hB0 hR hD differentiableOnEqExp hΛ
+    logBound_334 w c D hg hfin hT hk (by nlinarith only [hMatrixLeR]) hB0 hR hD argumentInProof_397 hΛ
   have hUnivIdentity_9 : ω.EvalGtNcardCondition (∑ _v : Fin k, ε) fun P => ∀ v ∈ (Finset.univ : Finset (Fin k)),
       ∀ E : Option (σ₀ ⊕ σ₁) → MixedSampleSpace → ZMod ((P : ℕ) ^ n), SubmoduleCondition_2 τ E V →
         dist (w.A.reduceFiltration P (D.z v)) (w.lNeCard P n b (submoduleZMod_3 E none (some (.inr j)) (c v : ZMod ((P : ℕ) ^ n)))) ≤ e₁ :=
@@ -184,7 +184,7 @@ theorem rangeIoiLePow (hT : 100 ≤ T) (hn : ∀ P ∈ ω.S, n * Real.log P ≤ 
   have hCardIdentity_28 : N'.card = k := by
     rw [hAddIdentity_18, Finset.card_image_of_injective _ hinjImpl]
     simp
-  have supportCoeff_38 := inrZMOD (w.sys P naturalInProof_35) j b N' w.fueterPolyaConjectureStatement (by linarith only [hT]) (hn P errInProof_14) hcard hb hMatrixBound_2
+  have supportCoeff_38 := inrZMOD (w.sys P naturalInProof_35) j b N' w.window_spec (by linarith only [hT]) (hn P errInProof_14) hcard hb hMatrixBound_2
     (fun α m μ h => ⟨(hsupp α m μ h).1, lt_of_lt_of_le (hsupp α m μ h).2 (realInProof_4 P errInProof_14)⟩) hint
     (by simp [hAddIdentity_18]) (by rw [hCardIdentity_28]; exact hk) (by rw [hCardIdentity_28]; exact hMatrixBound) hlo hlh hhi optionInProof_2 idealSpan_49.1
   obtain ⟨hcong, hnorm, hPolynomialMembership, -⟩ := supportCoeff_38
@@ -270,8 +270,8 @@ theorem rangeIoiLePow (hT : 100 ≤ T) (hn : ∀ P ∈ ω.S, n * Real.log P ≤ 
     rfl
   have hPosLog : ∀ α m μ, b α m μ ≠ 0 → 1 < μ ∧ μ < ((P : ℕ) : ℝ) :=
     fun α m μ h => ⟨(hsupp α m μ h).1, lt_of_lt_of_le (hsupp α m μ h).2 (realInProof_4 P errInProof_14)⟩
-  have hNS := (rangeIoiIdentity (p := (P : ℕ)) w.fueterPolyaConjectureStatement b hb hPosLog).1
-  have hBallMembership_3 := rangeEqRangeIoi (p := (P : ℕ)) w.fueterPolyaConjectureStatement (b none) (b (some (.inr j))) (hb _) (hb _)
+  have hNS := (rangeIoiIdentity (p := (P : ℕ)) w.window_spec b hb hPosLog).1
+  have hBallMembership_3 := rangeEqRangeIoi (p := (P : ℕ)) w.window_spec (b none) (b (some (.inr j))) (hb _) (hb _)
     (hPosLog none) (hPosLog _)
   have hErrBound : 0 ≤ matrixCard_3 matrixInProof_20 T matrixInProof_981 (Fintype.card (Option (σ₀ ⊕ σ₁))) k := by
     unfold matrixCard_3 binEntropyBound
@@ -282,7 +282,7 @@ theorem rangeIoiLePow (hT : 100 ≤ T) (hn : ∀ P ∈ ω.S, n * Real.log P ≤ 
     rw [hCardIdentity_28, hNS, hBallMembership_3, ← computableGtIdentity] at h
     exact h
   have hTrdegIdentity : radius (frobeniusLimit (P : ℕ) (N'.map ρ) z s0) ^ 2 ≤ radius (D.saturatedFiltration.fiber (0, 1)) ^ 2 + 1 := hTraceIntermediateField
-  have rEqZero : 0 ≤ radius (frobeniusLimit (P : ℕ) (N'.map ρ) z s0) := valueNonneg _
+  have argumentInProof_438 : 0 ≤ radius (frobeniusLimit (P : ℕ) (N'.map ρ) z s0) := valueNonneg _
   have ha0 : 0 ≤ radius (frobeniusLimit (P : ℕ) (N'.map ρ) z' s0) := valueNonneg _
   have hfaImpl : radius (frobeniusLimit (P : ℕ) (N'.map ρ) z' s0) ≤ radius (frobeniusLimit (P : ℕ) (N'.map ρ) z s0) + k * e₁ := by
     have h := dist_triangle (frobeniusLimit (P : ℕ) (N'.map ρ) z' s0) (frobeniusLimit (P : ℕ) (N'.map ρ) z s0) 0

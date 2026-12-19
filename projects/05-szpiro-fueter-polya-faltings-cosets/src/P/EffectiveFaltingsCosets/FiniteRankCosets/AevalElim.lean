@@ -111,9 +111,9 @@ theorem uEqZero_13 (hO : S.MvPolynomialSubtypeCondition O) {u : S.G.Point S.E} {
   set x' : Fin (S.r + 1) → S.E := (x o)⁻¹ • x with lawInProof_7
   have h0 : (0 : S.G.Point S.E).SrcCompatAevalIffTgtData e := hy.smul (inv_ne_zero hHo_2)
   have hu : u.SrcCompatAevalIffTgtData x' := hx.smul (inv_ne_zero hHo)
-  have hMulEqZero_10 : e o = 1 := by simp [measurableEquivPiFinSuccAbove, hHo_2]
+  have argumentInProof_414 : e o = 1 := by simp [measurableEquivPiFinSuccAbove, hHo_2]
   have hHsucc : x' o = 1 := by simp [lawInProof_7, hHo]
-  have he : S.ω.AevalCondition o e := ⟨ho, hMulEqZero_10, LogForms.Point.SrcCompatAevalIffTgtData.aevalIffEval S.homogeneous h0⟩
+  have he : S.ω.AevalCondition o e := ⟨ho, argumentInProof_414, LogForms.Point.SrcCompatAevalIffTgtData.aevalIffEval S.homogeneous h0⟩
   have hOMembership_5 : ∀ l, e l ∈ O := fun l => by
     have hinv : (y o)⁻¹ ∈ O := by rw [← O.valuation_le_one_iff, map_inv₀, hyo, inv_one]
     simp only [measurableEquivPiFinSuccAbove, Pi.smul_apply, smul_eq_mul]
@@ -140,7 +140,7 @@ theorem uEqZero_13 (hO : S.MvPolynomialSubtypeCondition O) {u : S.G.Point S.E} {
       ∀ l, O.valuation (z l - e l - k * (x' l - e l)) ≤ γ * γ := by
     intro k
     induction k with
-    | zero => exact ⟨e, by rw [zero_smul]; exact h0, hMulEqZero_10, fun l => by simp, fun l => by simp⟩
+    | zero => exact ⟨e, by rw [zero_smul]; exact h0, argumentInProof_414, fun l => by simp, fun l => by simp⟩
     | succ k ih =>
       obtain ⟨z, hz, hzo, hSubringMemDep, hzkImpl⟩ := ih
       obtain ⟨z', hz', hHzIdentity, hBallSubsetBallIdentity_2⟩ := addEqValuation hO he h0 hOMembership_5 hz hu hzo hHsucc hγ hγ hSubringMemDep hle
@@ -156,7 +156,7 @@ theorem uEqZero_13 (hO : S.MvPolynomialSubtypeCondition O) {u : S.G.Point S.E} {
       exact (mul_le_of_le_one_left' ((O.valuation_le_one_iff _).2 (natCast_mem O _))).trans (hle l)
   obtain ⟨z, hz, hzo, -, hzmImpl⟩ := step m
   rw [hmuImpl] at hz
-  have hSubringMemDep : z = e := pEqQ_7 hz h0 hzo hMulEqZero_10
+  have hSubringMemDep : z = e := pEqQ_7 hz h0 hzo argumentInProof_414
   have finsuppSingle_53 : ∀ l, O.valuation (x' l - e l) ≤ γ * γ := fun l => by
     have h := hzmImpl l
     rwa [hSubringMemDep, sub_self, zero_sub, Valuation.map_neg, map_mul, hm, one_mul] at h

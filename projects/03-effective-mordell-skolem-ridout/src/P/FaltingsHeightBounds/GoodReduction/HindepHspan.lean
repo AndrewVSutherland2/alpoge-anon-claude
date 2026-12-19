@@ -9,7 +9,7 @@ namespace Arithmetic.AbelianHeights.Neron.NumberFieldSubalgebraCondition_2
 
 open NumberField IsDedekindDomain
 
-theorem hindepHspan_2 (hF : PerfectFieldIsLocalRingCondition) (hA : NumberFieldHeightOneSpectrum_57) (hV : IsDedekindDomainSubalgebraCondition)
+theorem hindepHspan_2 (hF : PerfectFieldIsLocalRingCondition) (hA : NumberFieldHeightOneSpectrum_57) (hV : ExistsValuationPrimeOver)
     (hW : NumberFieldHeightOneSpectrum_56) (hI : IsCompositumAlgebraMapCondition_4) : NumberFieldSubalgebraCondition_2 := by
   intro L K _ _ _ _ g w O T hO L' K' _ _ _ _ _ _ w' hc hw
   obtain ⟨⟨hvalImpl, cotInProof, flatAlgebraMap⟩, isAbovePlace_4, hmem, hindep, hspanImpl⟩ := hO

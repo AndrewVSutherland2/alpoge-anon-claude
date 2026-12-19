@@ -17,7 +17,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMet
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem localResolutionDataLeSpanUniv_3 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem localResolutionDataLeSpanUniv_3 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ F : E.LocalLogConditionRLeTopLeData, E.NeZeroSubmoduleCondition F.m F.r (E.Z ^ k')⁻¹ (E.coneAckMembershipNe F.v) →
       E.S.b F.B (E.S.isUnitIffEval (REqIsGaloisTheory_2.spanUniv_9 F ⊞₂ F.spanUniv_14)) - E.g.β * (E.Z ^ k)⁻¹ ≤ E.S.b F.B (E.S.isUnitIffEval (F.spanUniv_14)) := by
   intro k
@@ -39,11 +39,11 @@ theorem localResolutionDataLeSpanUniv_3 (hH : QuantitativeImpl.NeZeroMeasurableC
     have hβ := E.g.hValuePos
     have hZImpl : (0 : ℝ) < E.Z := by linarith [E.hZBound]
     exact (Real.toNNReal_pos.mpr (mul_pos hβ hZImpl)).ne'
-  have hR' : ∀ i, ToExtBigOperatorsTheory.artinLSeriesLocalResolutionData_7 F i ∈ 𝒦 := by
+  have hR' : ∀ i, ToExtBigOperatorsTheory.term F i ∈ 𝒦 := by
     intro i
     by_cases hi : i < F.S.r
     · exact hR i hi
-    · rw [ToExtBigOperatorsTheory.artinLSeriesLocalResolutionData_7, dif_neg hi]
+    · rw [ToExtBigOperatorsTheory.term, dif_neg hi]
       exact spanInProof_19.zero
   have hmem : ∀ u : ℕ → E.w.W.M.F, (∀ i, u i ∈ 𝒦) → ∀ n, boxSum (Finset.range n) u ∈ 𝒦 := by
     intro u hu n
@@ -58,7 +58,7 @@ theorem localResolutionDataLeSpanUniv_3 (hH : QuantitativeImpl.NeZeroMeasurableC
     intro x y z hx hy hz
     have e := IndepIsDenseTheory.shiftElimEq spanInProof_19 hx hy spanInProof_19.zero hz
     simpa using e
-  have hsplit : ∀ j < F.S.r, ToExtBigOperatorsTheory.tendstoGtCoeff F j = ToExtBigOperatorsTheory.artinLSeriesLocalResolutionData_7 F j ⊞₂ ToExtBigOperatorsTheory.tendstoGtCoeff F (j + 1) := by
+  have hsplit : ∀ j < F.S.r, ToExtBigOperatorsTheory.tendstoGtCoeff F j = ToExtBigOperatorsTheory.term F j ⊞₂ ToExtBigOperatorsTheory.tendstoGtCoeff F (j + 1) := by
     intro j hj
     obtain ⟨n, hn⟩ : ∃ n, F.S.r - j = n + 1 := ⟨F.S.r - j - 1, by omega⟩
     have hn' : F.S.r - (j + 1) = n := by omega
@@ -75,12 +75,12 @@ theorem localResolutionDataLeSpanUniv_3 (hH : QuantitativeImpl.NeZeroMeasurableC
   have key : E.S.b F.B (E.S.isUnitIffEval (E.A • (ToExtBigOperatorsTheory.tendstoGtCoeff F 0 ⊞₂ (E.A)⁻¹ • F.spanUniv_14))) -
       (F.S.r : ℝ) * ((E.A : ℝ) * E.γ) ≤
       E.S.b F.B (E.S.isUnitIffEval (E.A • (ToExtBigOperatorsTheory.tendstoGtCoeff F F.S.r ⊞₂ (E.A)⁻¹ • F.spanUniv_14))) :=
-    ToExtBigOperatorsTheory.mulBoundInProof_155 E.indep F.B hB F.S.r (ToExtBigOperatorsTheory.artinLSeriesLocalResolutionData_7 F) (ToExtBigOperatorsTheory.artinLSeriesLocalResolutionData_7 F) (ToExtBigOperatorsTheory.wt F)
+    ToExtBigOperatorsTheory.mulBoundInProof_155 E.indep F.B hB F.S.r (ToExtBigOperatorsTheory.term F) (ToExtBigOperatorsTheory.term F) (ToExtBigOperatorsTheory.wt F)
       (fun j => E.S.isUnitIffEval (E.A • (ToExtBigOperatorsTheory.tendstoGtCoeff F j ⊞₂ (E.A)⁻¹ • F.spanUniv_14)))
       (fun j hj => ToExtBigOperatorsTheory.polynomialMvPolynomial_10 E F j hj) hw hap
       (fun j hj => by
         show E.S.isUnitIffEval (E.A • (ToExtBigOperatorsTheory.tendstoGtCoeff F j ⊞₂ (E.A)⁻¹ • F.spanUniv_14)) =
-          E.S.isUnitIffEval (E.A • (ToExtBigOperatorsTheory.artinLSeriesLocalResolutionData_7 F j ⊞₂ (ToExtBigOperatorsTheory.tendstoGtCoeff F (j + 1) ⊞₂ (E.A)⁻¹ • F.spanUniv_14)))
+          E.S.isUnitIffEval (E.A • (ToExtBigOperatorsTheory.term F j ⊞₂ (ToExtBigOperatorsTheory.tendstoGtCoeff F (j + 1) ⊞₂ (E.A)⁻¹ • F.spanUniv_14)))
         rw [hsplit j hj, hassoc _ _ _ (hR' j) (htlImpl _) ht])
       (fun j _ => rfl)
   have err := ToExtBigOperatorsTheory.mulLePow_73 k E hk F.S.r realInProof_42
@@ -95,7 +95,7 @@ theorem localResolutionDataLeSpanUniv_3 (hH : QuantitativeImpl.NeZeroMeasurableC
     rw [IndepIsDenseTheory.spanIdentity_31 spanInProof_19 (fun i _ => hR' i)]
     apply IndepIsDenseTheory.spanIdentity
     intro i _
-    rw [ToExtBigOperatorsTheory.artinLSeriesLocalResolutionData_7, dif_pos i.isLt]
+    rw [ToExtBigOperatorsTheory.term, dif_pos i.isLt]
   rw [hlast, hOneBound_24] at key
   linarith
 

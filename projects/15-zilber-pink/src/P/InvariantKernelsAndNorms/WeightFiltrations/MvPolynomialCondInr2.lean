@@ -21,7 +21,7 @@ variable {D : Dt} {M k : ℕ}
 theorem mvPolynomialCondInr_2 (boundedDegreePolynomial : SubringBaseCondition) (addBound_3 : F.LieSubmoduleCondition) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (withLpEqStar : FixedLocusForms.SubsemiringDepCoprimeCondition) (nu : MvPolynomialTopCondition_10) (mvPolynomialInProof_15 : MatrixSubringCondition) (isUnitMemMaximalIdeal : MatrixSubringCondition_9) (algebraMapInProof_10 : MvPolynomialTopCondition_58) (up : FinrankAddSubgroupCondition) (valuationSubringInProof_2 : DetCardCondition) :
     InvariantKernel.MvPolynomialTopCondition_35 := fun n => by
   obtain ⟨c₂, k, mvPolynomialInProof, condInr⟩ := subringLeMatrixZMod withLpEqStar nu mvPolynomialInProof_15 algebraMapInProof_10 (P.addBoundNonnegOfMulNonnegLeft distBound_5 addBound_2) n
-  obtain ⟨c₁, isUnitMemMaximalIdeal⟩ := (isUnitMemMaximalIdeal n).matrixRelativeInequalityAt 1 n
+  obtain ⟨c₁, isUnitMemMaximalIdeal⟩ := (isUnitMemMaximalIdeal n).matrixSizeBoundAt 1 n
   refine ⟨(1 + c₁ * c₂) * n ^ 2 + k, fun D X l sp dX M M0 M3Impl => ?_⟩
   obtain ⟨𝒯, -, isUnitMemMaximalIdeal⟩ := isUnitMemMaximalIdeal D X l sp dX l
   obtain ⟨Φ, condInr⟩ := condInr D l sp

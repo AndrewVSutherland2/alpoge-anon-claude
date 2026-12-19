@@ -1,4 +1,4 @@
-import P.PureShimuraVarieties.RootsAndWeights.ProductSubmodules
+import P.PureShimuraVarieties.RootsAndWeights.LeftInverseMulVec
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
@@ -16,7 +16,7 @@ theorem submoduleIdentity_11 {R : Type} [Field R] [CharZero R] : Submodule.span 
   rw [Submodule.map_span, Submodule.map_coe, Set.image_image, Set.image_image]
   simp only [mulVecLin_apply, mvPolynomialIdentity_22]
 theorem spanMembership_2 (P : IntermediateFieldMatrixSubmoduleData L J E A U) (h : SubalgebraMatrixCondition_2 L L' α) (hJImpl : matrixInProof_4 α * ad L ℝ J = ad L' ℝ J' * matrixInProof_4 α) (ne : ∀ i, mvPolynomialInProof_5 ℂ α *ᵥ P.e i ≠ 0)
-    {U' : CoeffConstantZeroCondition m} (e : U.map α.mulVecLin = U') : ∃ P' : IntermediateFieldMatrixSubmoduleData L' J' E A U', P'.μ = P.μ ∧ (P.FullImpl → P'.FullImpl) := by
+    {U' : CoeffConstantZeroCondition m} (e : U.map α.mulVecLin = U') : ∃ P' : IntermediateFieldMatrixSubmoduleData L' J' E A U', P'.μ = P.μ ∧ (P.ConjugatesCommute → P'.ConjugatesCommute) := by
   subst e
   have b : ∀ x y, colIdentity L' ℂ (mvPolynomialInProof_5 ℂ α *ᵥ x) (mvPolynomialInProof_5 ℂ α *ᵥ y) = mvPolynomialInProof_5 ℂ α *ᵥ colIdentity L ℂ x y := fun x y => ((h.ofRealIdentity_3 ℂ).colIdentity x y).symm
   have j : ∀ y, colIdentity L' ℂ (comapIdentity J') (mvPolynomialInProof_5 ℂ α *ᵥ y) = mvPolynomialInProof_5 ℂ α *ᵥ colIdentity L ℂ (comapIdentity J) y := fun y => by
@@ -67,7 +67,7 @@ theorem conj (σ σ' : ℂ ≃+* ℂ) (h : ∀ a ∈ E, σ' a = star (σ a)) : P
   have t : I * (P.μ σ' i : ℂ) = I * ((-P.μ σ i : ℤ) : ℂ) := by simpa using this
   exact Int.cast_injective (mul_left_cancel₀ I_ne_zero t)
 end PullBindCondition
-theorem valueNeZero_34 (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤) (a : J ∈ pts L) (b : J ≠ 0) : ∃ σ, P.μ σ ≠ 0 := not_forall.1 fun h => b (by
+theorem valueNeZero_34 (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤) (a : J ∈ periodPoints L) (b : J ≠ 0) : ∃ σ, P.μ σ ≠ 0 := not_forall.1 fun h => b (by
   have : _ ≤ LinearMap.ker (ad L ℂ (comapIdentity J)).mulVecLin := P.gen.2 ⟨fun x u y v => by
     rw [LinearMap.mem_ker, mulVecLin_apply] at u v ⊢
     rw [colIdentity, arithmeticEqMvPolynomial, u, v, valueEqZero, zero_mulVec, mulVec_zero, add_zero], fun σ i => (P.torsionPoints σ i).trans (by simp [h])⟩

@@ -1,6 +1,6 @@
 module
 
-public import P.ResidueBoxFamilies.ProductApproximation.ArtinLSeriesCutOutInWeight
+public import P.ResidueBoxFamilies.ProductApproximation.StepLevelIndex
 
 @[expose] public section
 
@@ -8,15 +8,15 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.PostCarrier
+namespace ArtinLSeries.ProductFamilyEstimates.PostCarrier
 
-open ZeroFreeHalfPlane ArtinLSeries.FilterExpCondition ArtinLSeries.CutOutInWeightImpl.PermCondition
+open ZeroFreeHalfPlane ArtinLSeries.FilterExpCondition ArtinLSeries.ProductFamilyEstimates.PermCondition
 
 def minInProof_7 (β₀ : ℝ) : ℝ := min (β₀ / 3) (1 / 500)
 
-def topEqMatrix_2 (β : ℝ) (r h₀ : ℕ) : ℕ := (artinLSeriesCutOutInWeight β r + 1) * 2 ^ h₀
+def topEqMatrix_2 (β : ℝ) (r h₀ : ℕ) : ℕ := (stepCount β r + 1) * 2 ^ h₀
 
-def finProdFinEquivInProof_3 (β : ℝ) (r h₀ : ℕ) : Fin (topEqMatrix_2 β r h₀) ≃ Fin (artinLSeriesCutOutInWeight β r + 1) × Fin (2 ^ h₀) :=
+def finProdFinEquivInProof_3 (β : ℝ) (r h₀ : ℕ) : Fin (topEqMatrix_2 β r h₀) ≃ Fin (stepCount β r + 1) × Fin (2 ^ h₀) :=
   finProdFinEquiv.symm
 
 def rangeFilter_10 (η β : ℝ) (r h₀ : ℕ) (t : Fin (topEqMatrix_2 β r h₀)) : ℤ → ℕ :=
@@ -24,4 +24,4 @@ def rangeFilter_10 (η β : ℝ) (r h₀ : ℕ) (t : Fin (topEqMatrix_2 β r h�
 
 def logInProof_87 (η β : ℝ) : ℤ := ⌈Real.log (7 / 5 * (1 - β)) / η⌉
 
-end ArtinLSeries.CutOutInWeightImpl.PostCarrier
+end ArtinLSeries.ProductFamilyEstimates.PostCarrier

@@ -128,7 +128,7 @@ theorem low (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (model : Unif
   exact ⟨n, (cert k (B n) (intermediateFieldInProof_27 (top n)) κ _ (D' n) (hD' n p0) M (fun i => x' i n) (θ' n) m N ⟨insert_subset p2 (range_subset_iff.2 p3Impl),
     top_le_iff.1 ((top n).ge.trans (adjoin_le_iff.2 (range_subset_iff.2 primrecGtPair))), primrecGt, minpolyIdentity.pos, p1⟩).1⟩
 
-theorem mvPolynomialIffHyperfilter (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (sub : UniformBounds.GeneralTypeIsAlgebraicCondition) (model : UniformBounds.GeneralTypeCardCondition) (cert : UniformBounds.GeneralTypeCardCondition_2) (evalEqZero_3 : UniformBounds.ElimAlgebraMapCondition) {Q k ι ν : Type} [Field Q] [CharZero Q] [Field k]
+theorem mvPolynomialIffHyperfilter (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (sub : UniformBounds.GeneralTypeIsAlgebraicCondition) (model : UniformBounds.GeneralTypeCardCondition) (cert : UniformBounds.GeneralTypeCardCondition_2) (argumentInProof_464 : UniformBounds.ElimAlgebraMapCondition) {Q k ι ν : Type} [Field Q] [CharZero Q] [Field k]
     [Algebra Q k] [IsAlgClosed k] [Finite ι] [Fintype ν] {T : Set (MvPolynomial (ι ⊕ ν) Q)} {g : Prop} {c : ℕ → ι → k}
     (a : ∀ n, Dt (maxLeRange (c n) '' T) g) : ∃ (F : Type) (_ : Field F) (_ : IsAlgClosed F) (_ : Algebra Q F) (z : ι → F),
       (∀ P : MvPolynomial ι Q, aeval z P = 0 ↔ ∀ᶠ n in hyperfilter ℕ, aeval (c n) P = 0) ∧ Dt (maxLeRange z '' T) g := by
@@ -143,10 +143,10 @@ theorem mvPolynomialIffHyperfilter (vEqZero : UniformBounds.MatrixIsHomogeneousC
   exact ⟨F, _, l.nontrivialTensorProduct, _, fun i => π fun n => c n i, l.starIffHyperfilter (RingHom.id F) (γ := algebraMap Q F) (g := fun _ => algebraMap Q k) hq
     (z := c) (y := fun i => π fun n => c n i) fun _ => rfl, E, _, _, y, t, p,
     fun q => (low vEqZero model cert l hPowLeG ρ h hy top b (hyperfilterIsTranscendenceBasis l hPowLeG ρ h hy top pt b) q).elim fun n => (e n).1,
-    fun q => (generalTypeIff sub t).1 (generalTypeAdjoin_2 sub evalEqZero_3 l hPowLeG ρ h hk hy pt id (fun _ => rfl) fun n => (generalTypeIff sub (top n)).2 ((e n).2 q))⟩
+    fun q => (generalTypeIff sub t).1 (generalTypeAdjoin_2 sub argumentInProof_464 l hPowLeG ρ h hk hy pt id (fun _ => rfl) fun n => (generalTypeIff sub (top n)).2 ((e n).2 q))⟩
 
 theorem logGtRec : UniformBounds.GeneralPositionUniformBounds := by
-  intro vEqZero sub down evalEqSum model cert evalEqZero_3 _ ι ν _ _ T p hp
+  intro vEqZero sub down evalEqSum model cert argumentInProof_464 _ ι ν _ _ T p hp
   by_contra H
   obtain ⟨s, s0, hs⟩ := rNeAlgebraMap p hp
   obtain ⟨M, _, _, _, hM⟩ := aevalIdentity ℚ ι
@@ -161,7 +161,7 @@ theorem logGtRec : UniformBounds.GeneralPositionUniformBounds := by
       simp only [forall_mem_image, aevalIdentity_227]
       exact forall_congr' fun x => ⟨fun a b => a fun A m => b m, fun a b => a fun A m => b A m⟩
     choose c c1 c2 c3Impl using this
-    obtain ⟨F, _, _, _, z, z1Impl, z2Impl⟩ := mvPolynomialIffHyperfilter vEqZero sub model cert evalEqZero_3 c3Impl
+    obtain ⟨F, _, _, _, z, z1Impl, z2Impl⟩ := mvPolynomialIffHyperfilter vEqZero sub model cert argumentInProof_464 c3Impl
     refine ⟨F, inferInstance, inferInstance, inferInstance, z, fun P => (z1Impl P).trans ⟨fun a => by_contra fun w => ?_, fun m => .of_forall fun n => c1 n P m⟩, z2Impl⟩
     obtain ⟨m, hm⟩ := hs P w
     obtain ⟨n, q, r⟩ := (a.and (mLeN_3 m)).exists

@@ -139,11 +139,11 @@ private lemma analyticOnNhdEqOne (hL : AnalyticOnNhdSphereCondition_2) {X : ℂ 
       (Finset.mem_univ i))
   have hf : AnalyticOnNhd ℝ (fun z => -Complex.log (∑ i, conj (X z i) * X z i)) (sphere 0 1) := by
     intro z hz
-    have hValueEqZero_22 : AnalyticAt ℝ X z := (hX z (sphere_subset_closedBall hz)).restrictScalars
+    have argumentInProof_423 : AnalyticAt ℝ X z := (hX z (sphere_subset_closedBall hz)).restrictScalars
     have hs : AnalyticAt ℝ (fun t => ∑ i, conj (X t i) * X t i) z := by
       refine Finset.analyticAt_fun_sum _ fun i _ => ?_
       have hi : AnalyticAt ℝ (fun t => X t i) z :=
-        ((ContinuousLinearMap.proj i : Space N →L[ℝ] ℂ).analyticAt _).comp hValueEqZero_22
+        ((ContinuousLinearMap.proj i : Space N →L[ℝ] ℂ).analyticAt _).comp argumentInProof_423
       exact (((conjCLE : ℂ ≃L[ℝ] ℂ) : ℂ →L[ℝ] ℂ).analyticAt _ |>.comp hi).mul hi
     have hmem : (∑ i, conj (X z i) * X z i) ∈ slitPlane := by
       rw [hsum]; exact ofReal_mem_slitPlane.mpr (hpos z hz)
@@ -189,9 +189,9 @@ private lemma contDiffAtEqConj {Y : ℂ → Space N} {h : ℂ → ℂ} {z : ℂ}
       ((ContinuousLinearMap.smulRight (1 : ℂ →L[ℂ] ℂ) (deriv Y z i)).restrictScalars ℝ)) z := fun i => by
     simpa [Function.comp_def] using (conjCLE : ℂ →L[ℝ] ℂ).hasFDerivAt.comp z (matroidIsBaseIff i)
   have hw := HasFDerivAt.fun_sum (u := Finset.univ) fun i _ => (hcf i).fun_mul (matroidIsBaseIff i)
-  have differentiableOnEqExp := (hasStrictDerivAt_log hConjEqOfRealMemSlitPlane).hasDerivAt.comp_hasFDerivAt z hw
+  have argumentInProof_397 := (hasStrictDerivAt_log hConjEqOfRealMemSlitPlane).hasDerivAt.comp_hasFDerivAt z hw
   have hhf := (hh.differentiableAt.hasDerivAt.hasFDerivAt).restrictScalars ℝ
-  have hg : HasFDerivAt (fun t => Complex.log (∑ i, conj (Y t i) * Y t i) * h t) _ z := differentiableOnEqExp.fun_mul hhf
+  have hg : HasFDerivAt (fun t => Complex.log (∑ i, conj (Y t i) * Y t i) * h t) _ z := argumentInProof_397.fun_mul hhf
   unfold fderivInProof_2
   rw [hg.fderiv]
   simp [hwz]

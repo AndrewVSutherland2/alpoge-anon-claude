@@ -68,9 +68,9 @@ theorem mapInvInvLtOneOfOneLt : DerivativeConditionCondition := by
     have hDerivation_12 : logLeNatAbs (b.1 t⁻¹) = 1 := by
       rw [map_inv₀, logInvEq, hinf]
       norm_num
-    obtain ⟨differentiableOnEqExp, hres⟩ := ld L Ω t ht b ((-t) • d) t⁻¹ (fun c => ⟨0, by simp [algebraMapInProof_150]⟩)
+    obtain ⟨argumentInProof_397, hres⟩ := ld L Ω t ht b ((-t) • d) t⁻¹ (fun c => ⟨0, by simp [algebraMapInProof_150]⟩)
       (inv_ne_zero ht0Impl) hbu (by rw [hValuationEqOne])
-    refine ⟨-t, differentiableOnEqExp, fun c hc => ?_, fun τ ρ h => ⟨fun _ => h, fun c hc => ?_⟩⟩
+    refine ⟨-t, argumentInProof_397, fun c hc => ?_, fun τ ρ h => ⟨fun _ => h, fun c hc => ?_⟩⟩
     · obtain ⟨ρ, h1, h2⟩ := hres (fun c => by simp [algebraMapInProof_150]) hValuationEqOne c hc
       refine ⟨ρ, by rw [h1, hDerivation_12, mul_one], ?_⟩
       simpa [Derivation.smul_apply] using h2
@@ -80,9 +80,9 @@ theorem mapInvInvLtOneOfOneLt : DerivativeConditionCondition := by
     have hu0 : t - algebraMap L Ω c₀ ≠ 0 := fun h => by simp [h, logLeNatAbs] at hc₀
     have hValuationEqOne : ((t - algebraMap L Ω c₀) • d) (t - algebraMap L Ω c₀) = t - algebraMap L Ω c₀ := by
       rw [Derivation.smul_apply, map_sub, hdt, algebraMapInProof_150, sub_zero, smul_eq_mul, mul_one]
-    obtain ⟨differentiableOnEqExp, hres⟩ := ld L Ω t ht b ((t - algebraMap L Ω c₀) • d) (t - algebraMap L Ω c₀)
+    obtain ⟨argumentInProof_397, hres⟩ := ld L Ω t ht b ((t - algebraMap L Ω c₀) • d) (t - algebraMap L Ω c₀)
       (fun c => ⟨0, by simp [algebraMapInProof_150]⟩) hu0 hbu (by rw [hValuationEqOne])
-    refine ⟨t - algebraMap L Ω c₀, differentiableOnEqExp, fun c hc => ?_, fun τ ρ h => ⟨fun hinf => ?_, fun c hc => ?_⟩⟩
+    refine ⟨t - algebraMap L Ω c₀, argumentInProof_397, fun c hc => ?_, fun τ ρ h => ⟨fun hinf => ?_, fun c hc => ?_⟩⟩
     · obtain ⟨ρ, h1, h2⟩ := hres (fun c => by simp [algebraMapInProof_150]) hValuationEqOne c hc
       refine ⟨ρ, by rw [h1, hc₀, mul_one], ?_⟩
       simpa [Derivation.smul_apply] using h2

@@ -72,7 +72,7 @@ theorem mvPolynomialInProof_200 (denIsIntegral : PureShimuraBounds.K.IsIntegralF
   rw [inv_one, o, one_mul, mul_one]
   exact Matrix.ext fun u v => (hk (u, v)).1⟩
 theorem containsSpecialLinearLeSelfAdd (a : SubmoduleFrameSubalgebraEmbGraphData) (denIsIntegral : PureShimuraBounds.K.IsIntegralFactorialCondition) (li : PureShimuraBounds.B.CardCondition_2) (s : AevalIffMatrixCondition e R) : AdelicGaloisAction.SubmoduleSpanCondition (e.lieSubalgebraLieSpan ⊤).2 (E 4 R) := by
-  have hAckBound : SiegelOptimalBounds.ContainsSpecialLinearImpl R := s.2.2.1.1.1
+  have hAckBound : SiegelOptimalBounds.IsLarge R := s.2.2.1.1.1
   have matrixGeneralLinearGroup_2 : g ≤ R := le_self_add.trans s.2.1
   have cd : Fintype.card (SiegelModularVarieties.idealMvPowerSeries_2 g × SiegelModularVarieties.idealMvPowerSeries_2 g) ≤ E 1 R := by
     simp only [Fintype.card_sum, Fintype.card_prod, Fintype.card_fin]
@@ -103,5 +103,5 @@ theorem containsSpecialLinearLeSelfAdd (a : SubmoduleFrameSubalgebraEmbGraphData
   refine aevalEqSpan (b := E 3 R) (fun i => ?_) x
   obtain ⟨k, hk⟩ := valuationEqAeval (h i)
   exact ⟨Submodule.smul_mem _ _ (Submodule.subset_span ⟨_, trivial, _, hc i, rfl⟩), k, funext fun j => (hk j).1.symm,
-    fun j => (hk j).2.trans (Nat.cast_le.2 (SiegelOptimalBounds.polynomialIdentity_2 (k := 3) hAckBound (.mul (.primrecGtFactorial (.subInProof_2 le_rfl)) (.subInProof_2 le_rfl))))⟩
+    fun j => (hk j).2.trans (Nat.cast_le.2 (SiegelOptimalBounds.polynomialIdentity_2 (k := 3) hAckBound (.mul (.factorial (.subInProof_2 le_rfl)) (.subInProof_2 le_rfl))))⟩
 end MixedShimuraBounds.LeSelfAddLeOfAddLeftLeTheory

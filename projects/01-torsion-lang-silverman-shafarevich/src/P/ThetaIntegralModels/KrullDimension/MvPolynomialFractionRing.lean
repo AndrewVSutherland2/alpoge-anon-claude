@@ -227,11 +227,11 @@ private lemma inrMemRingHom [𝔭.IsPrime] {y : η} {P Q : MvPolynomial σ ℚ}
     MulMemClass.coe_mul, hy, Subalgebra.coe_algebraMap, Subalgebra.coe_algebraMap]
   exact sub_eq_zero.mpr (div_mul_cancel₀ _ fun h0 => hQ ((iffRingHomCompApply 𝔭 Q).mp h0))
 
-private lemma surjectiveIteratedPreimage {rangeEqTop : Finset
+private lemma surjectiveIteratedPreimage {argumentInProof_499 : Finset
       (integralClosure (MvPolynomial σ ℚ ⧸ 𝔭) (FractionRing (MvPolynomial σ ℚ ⧸ 𝔭)))}
-    (submoduleSpanInProof_54 : Submodule.span (MvPolynomial σ ℚ ⧸ 𝔭) (rangeEqTop : Set (integralClosure
+    (submoduleSpanInProof_54 : Submodule.span (MvPolynomial σ ℚ ⧸ 𝔭) (argumentInProof_499 : Set (integralClosure
       (MvPolynomial σ ℚ ⧸ 𝔭) (FractionRing (MvPolynomial σ ℚ ⧸ 𝔭)))) = ⊤)
-    (hmem : ∀ g ∈ rangeEqTop, g ∈ (mvPolynomialIntegralClosure 𝔭 iteratedPreimage).range) :
+    (hmem : ∀ g ∈ argumentInProof_499, g ∈ (mvPolynomialIntegralClosure 𝔭 iteratedPreimage).range) :
     Function.Surjective (mvPolynomialIntegralClosure 𝔭 iteratedPreimage) := by
   intro x
   have hx := submoduleSpanInProof_54 ▸ Submodule.mem_top (x := x)
@@ -283,9 +283,9 @@ theorem mvPolynomialFractionRing_6 : ArithmeticAbelianHeightsCondition_398 := by
   intro hfin hValuationIdentity σ _ w 𝔭 hWeightedHomogeneousComponent hhom
   obtain ⟨hmodImpl, -, hic, -⟩ := hfin ℚ (MvPolynomial σ ℚ ⧸ 𝔭)
     (FractionRing (MvPolynomial σ ℚ ⧸ 𝔭)) (FractionRing (MvPolynomial σ ℚ ⧸ 𝔭))
-  obtain ⟨rangeEqTop, submoduleSpanInProof_54⟩ := hmodImpl.fg_top
-  choose h d hh hHNotMem T s hs hsum hint using fun g : rangeEqTop => hValuationIdentity σ w 𝔭 hhom (g : _) g.1.2
-  let iteratedPreimage (y : Σ g : rangeEqTop, T g) :
+  obtain ⟨argumentInProof_499, submoduleSpanInProof_54⟩ := hmodImpl.fg_top
+  choose h d hh hHNotMem T s hs hsum hint using fun g : argumentInProof_499 => hValuationIdentity σ w 𝔭 hhom (g : _) g.1.2
+  let iteratedPreimage (y : Σ g : argumentInProof_499, T g) :
       integralClosure (MvPolynomial σ ℚ ⧸ 𝔭) (FractionRing (MvPolynomial σ ℚ ⧸ 𝔭)) :=
     ⟨adjoinRootAlgebraMap_2 𝔭 (s y.1 y.2) / adjoinRootAlgebraMap_2 𝔭 (h y.1), hint y.1 y.2 y.2.2⟩
   have hsurj : Function.Surjective (mvPolynomialIntegralClosure 𝔭 iteratedPreimage) := by
@@ -294,7 +294,7 @@ theorem mvPolynomialFractionRing_6 : ArithmeticAbelianHeightsCondition_398 := by
     rw [map_sum, AddSubmonoidClass.coe_finsetSum]
     simp only [iteratedPreimageIdentity_5, iteratedPreimage]
     exact (Finset.sum_attach _ _).trans (hsum ⟨g, hg⟩).symm
-  exact ⟨Σ g : rangeEqTop, T g, inferInstance, fun y => y.2 - d y.1,
+  exact ⟨Σ g : argumentInProof_499, T g, inferInstance, fun y => y.2 - d y.1,
     RingHom.ker (mvPolynomialIntegralClosure 𝔭 iteratedPreimage), RingHom.ker_isPrime _, ringHomIdentity_9 𝔭 iteratedPreimage,
     fun P hP m => weightedHomogeneousComponentMem_3 𝔭 iteratedPreimage w _ hhom
       (fun y => algebraMapIdentity_373 hhom (hs y.1 y.2) (hh y.1) (hHNotMem y.1) (hint y.1 y.2 y.2.2)) hP m,

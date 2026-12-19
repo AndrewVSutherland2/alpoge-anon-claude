@@ -12,27 +12,27 @@ def corollariesIntegral_6 (G : ℕ → ℕ) (d H : ℕ) : ℕ :=
   let D := G d * (1 + 10100 * (1 + B) + H)
   2 * G g + 20 + G (d + 100 * (1 + 10100 * (1 + B) + (10100 * (1 + B) + H + 2 * D + 2 * G g + 10))) ^ 2
 
-private lemma xLePow_4 {G : ℕ → ℕ} (hG : ValuationCondition G) {b x i : ℕ} (j : ℕ) (hx : x ≤ G^[i] b)
+private lemma xLePow_4 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {b x i : ℕ} (j : ℕ) (hx : x ≤ G^[i] b)
     (hij : i ≤ j := by norm_num) : x ≤ G^[j] b :=
   hx.trans ((iterateSuccPos G hG).2.2.2.1 i j b b hij le_rfl)
 
-private lemma corollariesIntegral_8 {G : ℕ → ℕ} (hG : ValuationCondition G) (b c : ℕ) (hc : c ≤ 10 ^ 9 := by norm_num) :
+private lemma corollariesIntegral_8 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b c : ℕ) (hc : c ≤ 10 ^ 9 := by norm_num) :
     c ≤ G^[3] b :=
   hc.trans ((iterateSuccPos G hG).2.2.2.2.2.1 b)
 
-private lemma addLeMax {G : ℕ → ℕ} (hG : ValuationCondition G) {b x y i j : ℕ} (k : ℕ) (hx : x ≤ G^[i] b)
+private lemma addLeMax {G : ℕ → ℕ} (hG : IsGrowthFunction G) {b x y i j : ℕ} (k : ℕ) (hx : x ≤ G^[i] b)
     (hy : y ≤ G^[j] b) (hi : i ≤ k := by norm_num) (hj : j ≤ k := by norm_num) : x + y ≤ G^[k + 1] b :=
   ((iterateSuccPos G hG).2.2.2.2.1 k b x y (xLePow_4 hG k hx hi) (xLePow_4 hG k hy hj)).1
 
-private lemma mulLeMax_2 {G : ℕ → ℕ} (hG : ValuationCondition G) {b x y i j : ℕ} (k : ℕ) (hx : x ≤ G^[i] b)
+private lemma mulLeMax_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {b x y i j : ℕ} (k : ℕ) (hx : x ≤ G^[i] b)
     (hy : y ≤ G^[j] b) (hi : i ≤ k := by norm_num) (hj : j ≤ k := by norm_num) : x * y ≤ G^[k + 1] b :=
   ((iterateSuccPos G hG).2.2.2.2.1 k b x y (xLePow_4 hG k hx hi) (xLePow_4 hG k hy hj)).2.1
 
-private lemma powLeMax_4 {G : ℕ → ℕ} (hG : ValuationCondition G) {b x y i j : ℕ} (k : ℕ) (hx : x ≤ G^[i] b)
+private lemma powLeMax_4 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {b x y i j : ℕ} (k : ℕ) (hx : x ≤ G^[i] b)
     (hy : y ≤ G^[j] b) (hi : i ≤ k := by norm_num) (hj : j ≤ k := by norm_num) : x ^ y ≤ G^[k + 1] b :=
   ((iterateSuccPos G hG).2.2.2.2.1 k b x y (xLePow_4 hG k hx hi) (xLePow_4 hG k hy hj)).2.2.1
 
-private lemma powBoundInProof_131 {G : ℕ → ℕ} (hG : ValuationCondition G) {b x i : ℕ} (k : ℕ) (hx : x ≤ G^[i] b)
+private lemma powBoundInProof_131 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {b x i : ℕ} (k : ℕ) (hx : x ≤ G^[i] b)
     (hi : i ≤ k := by norm_num) : G x ≤ G^[k + 1] b :=
   ((iterateSuccPos G hG).2.2.2.2.1 k b x x (xLePow_4 hG k hx hi)
     (xLePow_4 hG k hx hi)).2.2.2.2.2

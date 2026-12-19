@@ -35,7 +35,7 @@ theorem injectiveLeMul (hB : ElimInrCondition L t) (hM : BothOffVData L t) (N : 
   have hminImpl : ∀ j, 0 < j → j < m → ¬∀ c ∈ N.1, (⇑γ')^[j] c = c :=
     fun j hj hjm h => Nat.find_min hex hjm ⟨hj, h⟩
   obtain ⟨hpos, ⟨π, hπ, hExpIdentity_14⟩, -⟩ := hM.valuationIdentity_2 N b
-  have hValueNeZero : π ≠ 0 := by rintro rfl; rw [map_zero, valueEqZero_57] at hExpIdentity_14; linarith
+  have argumentInProof_428 : π ≠ 0 := by rintro rfl; rw [map_zero, valueEqZero_57] at hExpIdentity_14; linarith
   set P := ∏ j ∈ Finset.range m, (⇑γ')^[j] π with lmulCharpoly_5
   have hPowBound_76 : P ∈ M.1 := prod_mem fun j _ => hGLeM j π (hNM hπ)
   have hgPImpl : γ' P = P := by
@@ -48,11 +48,11 @@ theorem injectiveLeMul (hB : ElimInrCondition L t) (hM : BothOffVData L t) (N : 
       simp only [Function.iterate_zero, id_eq] at h3
       rw [← h3, h4, hm.2 π hπ]
     rw [h1]
-    exact mul_right_cancel₀ hValueNeZero h2
+    exact mul_right_cancel₀ argumentInProof_428 h2
   have hBNotMemRoots : b.1 P = b.1 π ^ m := by
     rw [lmulCharpoly_5, map_prod]
     simp only [hgb, Finset.prod_const, Finset.card_range]
-  have hValuationDistinct_10 : b.1 π ≠ 0 := (Valuation.ne_zero_iff _).2 hValueNeZero
+  have hValuationDistinct_10 : b.1 π ≠ 0 := (Valuation.ne_zero_iff _).2 argumentInProof_428
   have hPowPosIdentity_3 : 0 < b.1 P := by rw [hBNotMemRoots]; exact pow_pos (pos_iff_ne_zero.2 hValuationDistinct_10) m
   obtain ⟨a', ha', hlt⟩ := happ P hPowBound_76 hgPImpl (b.1 P) hPowPosIdentity_3
   have hba : b.1 a' = b.1 P := by

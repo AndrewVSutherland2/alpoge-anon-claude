@@ -403,11 +403,11 @@ theorem primeLeNatDegree (f : ℤ[X]) (hf : f.Monic) (hn : 1 ≤ f.natDegree) {H
     ∃ (r : ℕ) (s : ℤ), r.Prime ∧ ¬ r ∣ L ∧ (r : ℤ) ∣ f.eval s ∧
       r ≤ (f.natDegree + 1) * H * ((f.natDegree + (f.natDegree + 1) * H * (f.natDegree + 1) ^ f.natDegree
         * L * (f.natDegree + 1)) + 1) ^ f.natDegree := by
-  have rEqZero : f ≠ 0 := hf.ne_zero
+  have argumentInProof_438 : f ≠ 0 := hf.ne_zero
   obtain ⟨x₀, hx₀, hc⟩ : ∃ x₀ : ℕ, x₀ ≤ f.natDegree ∧ f.eval (x₀ : ℤ) ≠ 0 := by
     by_contra hcon
     push Not at hcon
-    apply rEqZero
+    apply argumentInProof_438
     exact eq_zero_of_natDegree_lt_card_of_eval_eq_zero f (f := fun i : Fin (f.natDegree + 1) => ((i : ℕ) : ℤ))
       (fun i j h => Fin.ext (by simpa using h)) (fun i => hcon i (Nat.lt_succ_iff.1 i.2)) (by simp)
   have hcb : (f.eval (x₀ : ℤ)).natAbs ≤ (f.natDegree + 1) * H * (f.natDegree + 1) ^ f.natDegree := by
@@ -546,7 +546,7 @@ theorem isIntegralTowerTop (minpolyInProof_5 : K.ContainsSpecialLinearNcardCondi
     intro h0; apply hNeInProof; rw [h0, map_zero]
   have hByIdentity_875 : 0 < A 1 R := by
     have : R ≤ A 1 R := by simpa [A] using (lt_ack_right 6 R).le
-    unfold ContainsSpecialLinearImpl at hR; omega
+    unfold IsLarge at hR; omega
   have eReal_13 : ∀ i, ((minpoly ℤ ζ).coeff i).natAbs ≤ (A 1 R + 1 + 1) ^ (minpoly ℤ ζ).natDegree *
       2 ^ (minpoly ℤ ζ).natDegree * A 1 R ∧ ((derivative (minpoly ℤ ζ)).coeff i).natAbs ≤
       (A 1 R + 1 + 1) ^ (minpoly ℤ ζ).natDegree * 2 ^ (minpoly ℤ ζ).natDegree * A 1 R := by

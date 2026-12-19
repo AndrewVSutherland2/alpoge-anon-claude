@@ -13,7 +13,7 @@ open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
 namespace ArtinLSeries.GaloisConjugateShifts.MeasureTheoryBigOperatorsTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ArtinLSeries.GaloisConjugateShifts
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArtinLSeries.GaloisConjugateShifts
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -26,7 +26,7 @@ theorem univEqRes (w : PairMemDomUpperData L) (P : Nat.Primes) (h7 : 7 ≤ (P : 
     (hbs : ∀ β j μ, b β j μ ≠ 0 → μ ∈ ArithmeticProofFramework.PrimePowerModules.windowRange (P : ℕ) ∧ (a : ℝ) ≤ μ ∧ μ ≤ 1.4 * a)
     (hcb : ∀ β j μ, b β j μ + c β (j + 1) μ ≤ c β j μ) (z : OnePoint (AlgebraicClosureZMod P) → (w.A.res P).M.F)
     (hz : ∀ v : Fin 3, z ((((v.val + 1 : ℕ) : ℤ) : AlgebraicClosureZMod P) : OnePoint (AlgebraicClosureZMod P)) =
-      resInProof_7 w P n (fun β i => (a • artinLSeries_2 r (b β) (c β)) i)
+      resInProof_7 w P n (fun β i => (a • affineProfile r (b β) (c β)) i)
         (fun _ => (((v.val + 1 : ℕ) : ℤ) : ZMod ((P : ℕ) ^ n))) E)
     (u : ZMod ((P : ℕ) ^ n)) :
     frobeniusLimit (P : ℕ) (Finset.univ.image fun v : Fin 3 => ((((v.val + 1 : ℕ) : ℤ) : AlgebraicClosureZMod P) : OnePoint (AlgebraicClosureZMod P))) z
@@ -73,7 +73,7 @@ theorem univEqRes (w : PairMemDomUpperData L) (P : Nat.Primes) (h7 : 7 ≤ (P : 
     rw [← ZeroFreeHalfPlane.PairMemDomUpperData.coneIdentity_12 w.derivationInProof P n hEquiv_2 (a := fun x : (κ × (L ≃ₐ[ℚ] L)) × Fin (r + 1) => T x.1.1 x.2)
       (fun x => hT _ _) (E := fun x ω => ArtinLSeries.ProjectiveLineCones.aevalIdentity_6 s (fun i => E ((x.1.1, i), x.1.2) ω) x.2) hU]
     rfl
-  have hK1 : ∀ β i, MeasurableCondition n ((a • artinLSeries_2 r (b β) (c β)) i) := fun β i =>
+  have hK1 : ∀ β i, MeasurableCondition n ((a • affineProfile r (b β) (c β)) i) := fun β i =>
     ArtinLSeries.GaloisConjugateShifts.UnivProductUnivToNNRealLeToNNRealTheory.measurableInProof_8 a (hb β) (hc β) i
   have hK2 : ∀ β i, MeasurableCondition n (((3 * a) • matrixZModToNNReal r a (b β) (c β)) i) := fun β i =>
     ArtinLSeries.GaloisConjugateShifts.UnivProductUnivToNNRealLeToNNRealTheory.matrixZModToNNReal_2 ha (hb β) (hc β) (hb01 β) (fun j μ h => (hbs β j μ h).2) i

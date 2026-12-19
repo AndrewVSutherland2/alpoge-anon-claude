@@ -7,7 +7,7 @@ namespace OptimalSubvarieties.matrixInProof_45
 open SiegelModularVarieties Matrix
 variable {g r : ℕ}
 
-theorem mulMembership_4 : ∀ (j : ℕ) (p : Fin j → Pt (g + r)), (∀ i, p i ∈ detEqUniv g r) → fromBlocksIdentity j p ∈ detEqUniv (g * j) (r * j)
+theorem mulMembership_4 : ∀ (j : ℕ) (p : Fin j → Pt (g + r)), (∀ i, p i ∈ upperLeftSiegelDomain g r) → fromBlocksIdentity j p ∈ upperLeftSiegelDomain (g * j) (r * j)
   | 0, _, _ => ⟨isSymm_zero, isSymm_zero, PosDef.of_dotProduct_mulVec_pos (Matrix.ext fun i => i.elim0)
       fun _ h => absurd (funext fun i => i.elim0) h⟩
   | j + 1, p, h => (LT.ReindexApplyFromBlocksTheory.addIff_5 (fromBlocksIdentity j (Fin.init p)) (p (Fin.last j))).2 ⟨mulMembership_4 j _ fun _ => h _, h _⟩

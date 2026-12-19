@@ -331,10 +331,10 @@ theorem haAffineHeight : NumberFieldFinrankCondition_64 := by
     intro w
     rw [← InfinitePlace.norm_embedding_eq, map_sub]
     exact hβ w
-  obtain ⟨g, constantHImpl⟩ : ∃ g : 𝓞 F, (g : F) = ((s : F) + t * jjImpl) * ξ₁ + t * ξ₂ :=
+  obtain ⟨g, argumentInProof_140⟩ : ∃ g : 𝓞 F, (g : F) = ((s : F) + t * jjImpl) * ξ₁ + t * ξ₂ :=
     ⟨(s + t * jjImpl) * ξ₁ + t * ξ₂, by push_cast; ring⟩
   have hμg : μ * (g : F) = N := by
-    rw [constantHImpl]
+    rw [argumentInProof_140]
     rw [hAddIdentity_109, ha, ha'] at hMonoIdentity_20
     linear_combination hMonoIdentity_20
   have hHouse_5 : ((s - β' * cc : 𝓞 F) : F) = ((s : F) / cc - β) * cc := by
@@ -421,7 +421,7 @@ theorem haAffineHeight : NumberFieldFinrankCondition_64 := by
     have hInlIdentity_3 : M w = w μ * max (w (ξ₁ : F)) (w (ξ₂ : F)) := by
       simp only [hMdefImpl, ha, ha', map_mul]
       exact (mul_max_of_nonneg _ _ finsuppWeight_36.le).symm
-    have hEvalEqZero : w (g : F) * M w ≤ Real.exp (C * s0) * Real.exp L := by
+    have argumentInProof_411 : w (g : F) * M w ≤ Real.exp (C * s0) * Real.exp L := by
       have e : w (g : F) * M w = N * max (w (ξ₁ : F)) (w (ξ₂ : F)) := by
         rw [hInlIdentity_3, ← mul_assoc, mul_comm (w (g : F)), ← map_mul, hμg, padicNormIdentity]
       rw [e]
@@ -430,7 +430,7 @@ theorem haAffineHeight : NumberFieldFinrankCondition_64 := by
       (Real.exp_le_exp.2 (by linarith)).trans (hExpIdentity_30 w)
     calc w (g : F) = w (g : F) * M w / M w := by field_simp [(hMPos w).ne']
       _ ≤ Real.exp (C * s0) * Real.exp L / Real.exp (-(((d : ℝ) - 1) * (C * s0))) :=
-          div_le_div₀ (by positivity) hEvalEqZero (Real.exp_pos _) lamInProof_80
+          div_le_div₀ (by positivity) argumentInProof_411 (Real.exp_pos _) lamInProof_80
       _ = Real.exp (L + (d : ℝ) * (C * s0)) := by
           rw [← Real.exp_add, ← Real.exp_sub]; ring_nf
       _ ≤ Real.exp (L + logDiscr_4 F d) := Real.exp_le_exp.2 (by linarith)

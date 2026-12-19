@@ -1,6 +1,6 @@
 module
 
-public import P.CellFunctionalCalculus.CellStabilisers.OrderIsoSymmApplyLe
+public import P.CellFunctionalCalculus.CellStabilisers.SystemEndAlgebra
 
 @[expose] public section
 
@@ -11,7 +11,7 @@ open ArithmeticProofFramework.ResidueGeometry
 variable {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K}
 
 section General
-variable {e f g : mvPolynomialMatrix M} {A B : M.Sub Unit}
+variable {e f g : systemEndAlgebra M} {A B : M.Sub Unit}
 
 theorem aIdentity_91 (he : e * e = e) (h : A ≤ integrableGtNorm e) : A.subInProof_3 e = A := by
   have fix : ∀ x ∈ A.1, (fun i => e.1 (x i)) = x :=
@@ -22,7 +22,7 @@ theorem aIdentity_91 (he : e * e = e) (h : A ≤ integrableGtNorm e) : A.subInPr
 theorem evalIffRingHom : A ≤ SubmoduleSystem.Sub.subInProof_18 f ⊥ ↔ A.subInProof_3 f = ⊥ :=
   (SubmoduleSystem.Sub.galoisConnectionSub f A ⊥).symm.trans le_bot_iff
 
-theorem subLeCard (f : mvPolynomialMatrix M) (A B : M.Sub Unit) :
+theorem subLeCard (f : systemEndAlgebra M) (A B : M.Sub Unit) :
     RealValuedLattice.rankDistance (L := M.Sub Unit) (A.subInProof_3 f) (B.subInProof_3 f) ≤ RealValuedLattice.rankDistance A B := by
   have key : ∀ A B : M.Sub Unit, RealValuedLattice.rel (A.subInProof_3 f) (B.subInProof_3 f) ≤ RealValuedLattice.rel A B :=
     fun A B => by
@@ -42,31 +42,31 @@ theorem relKer (h : B.subInProof_3 g = ⊥) (A : M.Sub Unit) :
   show _ ≤ FiniteMassSubmoduleSystem.rank A - FiniteMassSubmoduleSystem.rank (A ⊓ B)
   linarith
 
-theorem subLeRel_2 (he : e * e = e) (f : mvPolynomialMatrix M) :
+theorem subLeRel_2 (he : e * e = e) (f : systemEndAlgebra M) :
     FiniteMassSubmoduleSystem.finrankLeMinpoly (f - e) ≤ RealValuedLattice.rel (integrableGtNorm f) (integrableGtNorm e) + RealValuedLattice.rel (integrableGtNorm (1 - f)) (integrableGtNorm (1 - e)) := by
   have heImpl : IsIdempotentElem e := he
   rw [show f - e = (1 - e) * f + -(e * (1 - f)) by noncomm_ring]
   refine (FiniteMassSubmoduleSystem.addLeS _ _).trans ?_
-  rw [FiniteMassSubmoduleSystem.subBoundSubmoduleSystemEq, ← stabEq, ← stabEq, mulIdentity_48, mulIdentity_48]
+  rw [FiniteMassSubmoduleSystem.rank_image_top_neg, ← stabEq, ← stabEq, mulIdentity_48, mulIdentity_48]
   exact add_le_add (relKer (by rw [← mulIdentity_48, heImpl.one_sub_mul_self, botIff]) _)
     (relKer (by rw [← mulIdentity_48, heImpl.mul_one_sub_self, botIff]) _)
 
-theorem leadBound_2 (f g h : mvPolynomialMatrix M) : FiniteMassSubmoduleSystem.finrankLeMinpoly (f - h) ≤ FiniteMassSubmoduleSystem.finrankLeMinpoly (f - g) + FiniteMassSubmoduleSystem.finrankLeMinpoly (g - h) := by
+theorem leadBound_2 (f g h : systemEndAlgebra M) : FiniteMassSubmoduleSystem.finrankLeMinpoly (f - h) ≤ FiniteMassSubmoduleSystem.finrankLeMinpoly (f - g) + FiniteMassSubmoduleSystem.finrankLeMinpoly (g - h) := by
   have := FiniteMassSubmoduleSystem.addLeS (f - g) (g - h)
   rwa [sub_add_sub_cancel] at this
 
-theorem subIdentity_74 (f g : mvPolynomialMatrix M) : FiniteMassSubmoduleSystem.finrankLeMinpoly (f - g) = FiniteMassSubmoduleSystem.finrankLeMinpoly (g - f) := by
-  rw [← neg_sub, FiniteMassSubmoduleSystem.subBoundSubmoduleSystemEq]
+theorem subIdentity_74 (f g : systemEndAlgebra M) : FiniteMassSubmoduleSystem.finrankLeMinpoly (f - g) = FiniteMassSubmoduleSystem.finrankLeMinpoly (g - f) := by
+  rw [← neg_sub, FiniteMassSubmoduleSystem.rank_image_top_neg]
 
-theorem submoduleSystemSubLe_5 (c : K) (f : mvPolynomialMatrix M) : FiniteMassSubmoduleSystem.finrankLeMinpoly (c • f) ≤ FiniteMassSubmoduleSystem.finrankLeMinpoly f :=
+theorem submoduleSystemSubLe_5 (c : K) (f : systemEndAlgebra M) : FiniteMassSubmoduleSystem.finrankLeMinpoly (c • f) ≤ FiniteMassSubmoduleSystem.finrankLeMinpoly f :=
   FiniteMassSubmoduleSystem.powLePowLeftSuccLeSuccLe (SubmoduleSystem.Sub.smulMemLe c f ⊤)
 end General
 
-variable (G : SubalgebraEndIdemSupportIdentityData_2 M) {φ ψ : mvPolynomialMatrix M} {S T : M.Sub Unit}
+variable (G : SubalgebraEndIdemSupportIdentityData_2 M) {φ ψ : systemEndAlgebra M} {S T : M.Sub Unit}
 
-def stabInProof_16 (φ : mvPolynomialMatrix M) : mvPolynomialMatrix M := (G.existsSpanUniv fun i => G.π i * φ).choose
+def stabInProof_16 (φ : systemEndAlgebra M) : systemEndAlgebra M := (G.existsSpanUniv fun i => G.π i * φ).choose
 
-theorem stabEqMul (φ : mvPolynomialMatrix M) (i : ℤ) : stabInProof_16 G φ * G.π i = G.π i * φ * G.π i :=
+theorem stabEqMul (φ : systemEndAlgebra M) (i : ℤ) : stabInProof_16 G φ * G.π i = G.π i * φ * G.π i :=
   (G.existsSpanUniv fun i => G.π i * φ).choose_spec i
 
 theorem oneIdentity_63 : stabInProof_16 G 1 = 1 :=
@@ -75,13 +75,13 @@ theorem oneIdentity_63 : stabInProof_16 G 1 = 1 :=
 theorem stabEqZero : stabInProof_16 G 0 = 0 :=
   G.fEqG fun i => by simp [stabEqMul]
 
-theorem addIdentity_198 (φ ψ : mvPolynomialMatrix M) : stabInProof_16 G (φ + ψ) = stabInProof_16 G φ + stabInProof_16 G ψ :=
+theorem addIdentity_198 (φ ψ : systemEndAlgebra M) : stabInProof_16 G (φ + ψ) = stabInProof_16 G φ + stabInProof_16 G ψ :=
   G.fEqG fun i => by simp [stabEqMul, add_mul, mul_add]
 
-theorem subIdentity_81 (φ ψ : mvPolynomialMatrix M) : stabInProof_16 G (φ - ψ) = stabInProof_16 G φ - stabInProof_16 G ψ :=
+theorem subIdentity_81 (φ ψ : systemEndAlgebra M) : stabInProof_16 G (φ - ψ) = stabInProof_16 G φ - stabInProof_16 G ψ :=
   G.fEqG fun i => by simp [stabEqMul, sub_mul, mul_sub]
 
-theorem smulMulAssocMulSmulCommEq (c : K) (φ : mvPolynomialMatrix M) : stabInProof_16 G (c • φ) = c • stabInProof_16 G φ :=
+theorem smulMulAssocMulSmulCommEq (c : K) (φ : systemEndAlgebra M) : stabInProof_16 G (c • φ) = c • stabInProof_16 G φ :=
   G.fEqG fun i => by simp [stabEqMul, smul_mul_assoc, mul_smul_comm]
 
 theorem iciEqZero (i : ℤ) : G.π i * G.degreeOfEqMinpoly (Set.Ici (i + 1)) = 0 :=
@@ -210,10 +210,10 @@ theorem transEqLe (h : ∀ i, Stab φ (G.oneLeFinrank i)) : FiniteMassSubmoduleS
   (FiniteMassSubmoduleSystem.powLePowLeftSuccLeSuccLe (topIdentityLe h)).trans (monoMonotoneEq G _).le
 
 variable {G} in
-theorem mulIdentityUnitsEq {u : (mvPolynomialMatrix M)ˣ} (h : ∀ i, Stab u.1 (G.oneLeFinrank i))
+theorem mulIdentityUnitsEq {u : (systemEndAlgebra M)ˣ} (h : ∀ i, Stab u.1 (G.oneLeFinrank i))
     (h' : ∀ i, Stab u⁻¹.1 (G.oneLeFinrank i)) (S : M.Sub Unit) :
     (subInProof_117 G S).subInProof_3 (stabInProof_16 G u.1) = subInProof_117 G (S.subInProof_3 u.1) := by
-  let v : (mvPolynomialMatrix M)ˣ := ⟨stabInProof_16 G u.1, stabInProof_16 G u⁻¹.1,
+  let v : (systemEndAlgebra M)ˣ := ⟨stabInProof_16 G u.1, stabInProof_16 G u⁻¹.1,
     by rw [← mulIdentity_320 h h', u.mul_inv, oneIdentity_63], by rw [← mulIdentity_320 h' h, u.inv_mul, oneIdentity_63]⟩
   refine FiniteMassSubmoduleSystem.aEqB_4 (subIdentityISupMonoLe h S) ?_
   rw [monoMonotoneEq, appIdentitySubalgebraEnd u, ← monoMonotoneEq G S]

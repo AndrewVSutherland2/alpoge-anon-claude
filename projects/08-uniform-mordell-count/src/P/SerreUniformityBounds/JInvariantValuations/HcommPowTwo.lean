@@ -46,14 +46,14 @@ private lemma gEqAdd_2 {p : ℕ} [Fact p.Prime] {J g : Matrix (Fin 2) (Fin 2) (Z
     rw [trace_fin_two] at this
     linear_combination this
   have mulIdentity_22 := congrFun (congrFun hcomm 0) 0
-  have subNeZero := congrFun (congrFun hcomm 1) 0
-  simp only [mul_apply, Fin.sum_univ_two] at mulIdentity_22 subNeZero
+  have argumentInProof_440 := congrFun (congrFun hcomm 1) 0
+  simp only [mul_apply, Fin.sum_univ_two] at mulIdentity_22 argumentInProof_440
   refine ⟨g 0 0 - J 0 0 * (g 1 0 / J 1 0), g 1 0 / J 1 0, ?_⟩
   ext i j
   fin_cases i <;> fin_cases j <;> simp <;> field_simp
   · ring
   · linear_combination mulIdentity_22
-  · linear_combination subNeZero
+  · linear_combination argumentInProof_440
 
 private lemma mulEqDet_8 {p : ℕ} {J : Matrix (Fin 2) (Fin 2) (ZMod p)} (htrImpl : J.trace = 0) :
     J * J = (-J.det) • (1 : Matrix (Fin 2) (Fin 2) (ZMod p)) := by
@@ -94,9 +94,9 @@ theorem hcommPowTwo : PrimeMatrixCondition_14 := by
   rw [detIdentity_58 hJImpl.1] at hdetImpl
   have hc := valueNeZero_403 hJImpl
   have mulIdentity_22 := congrFun (congrFun toIntegerInProof 0) 0
-  have subNeZero := congrFun (congrFun toIntegerInProof 1) 0
-  simp at mulIdentity_22 subNeZero
-  have hQ : 3 * x ^ 2 * y - J.det * y ^ 3 = 0 := subNeZero.resolve_right hc
+  have argumentInProof_440 := congrFun (congrFun toIntegerInProof 1) 0
+  simp at mulIdentity_22 argumentInProof_440
+  have hQ : 3 * x ^ 2 * y - J.det * y ^ 3 = 0 := argumentInProof_440.resolve_right hc
   rw [hQ, zero_mul, add_zero] at mulIdentity_22
   by_cases hy : y = 0
   · subst hy

@@ -94,7 +94,7 @@ private theorem powLeExp_6 {t σ a : ℝ} (ht : 2 ≤ t) (ha : 0 < a) (hσ : 0 �
 theorem distBound_23 (c : ℕ) : ∀ᶠ s : Sc in subIff_2, ∀ {L : Type} [CompleteRankLattice L] (x : L2Filtration L) (a : ℝ≥0), IntegrableDoubleFactorialCondition x →
     (a : ℝ) ≤ s.lam ^ c → 10 * √s.t * radius x ≤ a → dist x (x.truncate a) ≤ s.tiImpl c := by
   filter_upwards [lamBound_2, lamBound 1 (4 * c), antitoneStrictBound] with s ⟨ht, hl, hJImpl⟩ hJcImpl ⟨_, _, tiImpl, _⟩ L _ x a hx ha hσ
-  have hAlgebraMapNeZero : 0 < s.lam := by linarith
+  have argumentInProof_405 : 0 < s.lam := by linarith
   have hJ0Impl : 0 < s.J := by linarith
   rcases eq_or_lt_of_le (zero_le (a := a)) with rfl | pos
   · have root : 0 < 10 * √s.t := by positivity
@@ -139,9 +139,9 @@ theorem StepCondition.projSubmoduleMatrix {K : Type} [Field K] {W : GaussianGeom
   have cc := (submoduleMatrixIsClosed (X := W.M.F) Z).1.projIdentitySmul (submoduleMatrixIsClosed Z).2
   have fix : IsFixedByStabilizer Z ((ResidueGeometry.projFixedByStabilizer Z u).truncate R) := fun g hg =>
     (actStepConditionEq g R _).trans (congrArg _ (IsCompleteCAT0.projMembership cc u g hg))
-  have isOpenMemTarget := (L2Filtration.lipschitzWithGtLam R).dist_le_mul u (ResidueGeometry.projFixedByStabilizer Z u)
-  rw [h.lamIdentity_2, NNReal.coe_one, one_mul] at isOpenMemTarget
-  rw [ResidueGeometry.projFixedByStabilizer, ← IsCompleteCAT0.pEqProj cc fix isOpenMemTarget]
+  have argumentInProof_479 := (L2Filtration.lipschitzWithGtLam R).dist_le_mul u (ResidueGeometry.projFixedByStabilizer Z u)
+  rw [h.lamIdentity_2, NNReal.coe_one, one_mul] at argumentInProof_479
+  rw [ResidueGeometry.projFixedByStabilizer, ← IsCompleteCAT0.pEqProj cc fix argumentInProof_479]
   exact stepCondition_2 R _
 theorem stepCondition_6 {L L' : Type*} [CompleteRankLattice L] [CompleteRankLattice L'] (f : L →o L') (hvImpl : ∀ a, val (f a) = val a) (ht : f ⊤ = ⊤)
     {u : L2Filtration L} {δ R : ℝ} : (StepCondition u R → StepCondition (L2Filtration.mapRankPreserving f hvImpl ht u) R) ∧

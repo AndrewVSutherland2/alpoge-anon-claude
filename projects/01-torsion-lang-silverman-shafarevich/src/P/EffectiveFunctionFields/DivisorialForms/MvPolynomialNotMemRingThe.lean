@@ -187,7 +187,7 @@ private theorem isSMulRegularIdeal {R : Type*} [CommRing R] {F : Ideal R} {a b :
   rw [← sub_eq_zero, ← map_sub, ← map_sub, idealIff_12]
   exact h _ hz
 
-theorem mvPolynomialNotMemRingThe {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : ArithmeticAbelianHeightsCondition_8 G) {P : GenRootAlgebraMapWeightedData g M}
+theorem mvPolynomialNotMemRingThe {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hT : ArithmeticAbelianHeightsCondition_8 G) {P : GenRootAlgebraMapWeightedData g M}
     {s B : ℕ} (hP : LevelSizedElimConeData P s) (hsB : s ≤ B) (hgood : ArithmeticAbelianHeightsCondition_13 g M)
     {σ₀ : CharZeroDerivationRankGermData g 2 → CharZeroDerivationRankGermData g M} {n₂ : (CharZeroDerivationRankGermData g 2 → CharZeroDerivationRankGermData g M) → ℤ}
     (pairInProof_27 : ExpAlgebraMapCondition P σ₀ n₂)
@@ -221,14 +221,14 @@ theorem mvPolynomialNotMemRingThe {G : ℕ → ℕ} (hG : ValuationCondition G) 
   have hg2 : 2 ≤ g := hgood.1
   have hM0Impl : 0 < M := hgood.2.1
   have hslImpl := hP.level
-  have hBBound_6 : B ≤ b := hG.bLePow 2 B
+  have hBBound_6 : B ≤ b := hG.le_iterate 2 B
   have hsbImpl : s ≤ b := hsB.trans hBBound_6
   have h8Impl : 8 ≤ G^[1] B := by
     refine le_trans ?_ (hG.2 B)
     calc 8 ≤ (B + 2) ^ 2 := by nlinarith
       _ ≤ (B + 2) ^ (B + 2) := Nat.pow_le_pow_right (by omega) (by omega)
-  have hLogIdentity_129 : M ^ 2 ≤ G^[1] B := hG.derivIdealSheafIterate_pow_le (i := 0) (by simp; omega) (by simp; omega)
-  have hPowEqMulLeMulOfNonnegLeft : 8 * M ^ 2 ≤ b := hG.mulLeMax (i := 1) h8Impl hLogIdentity_129
+  have hLogIdentity_129 : M ^ 2 ≤ G^[1] B := hG.pow_le_iterate_succ (i := 0) (by simp; omega) (by simp; omega)
+  have hPowEqMulLeMulOfNonnegLeft : 8 * M ^ 2 ≤ b := hG.mul_le_iterate_succ (i := 1) h8Impl hLogIdentity_129
   have hFamEqBy_5 : MatrixMulApplyCondition.FamImpl b w := by
     refine ⟨hfam.1.trans hsbImpl, le_trans ?_ (hfam.2.1.trans hsbImpl), fun l => algOfSize hsbImpl (hfam.2.2 (Sum.inl l))⟩
     exact Fintype.card_le_of_injective Sum.inl Sum.inl_injective
@@ -260,7 +260,7 @@ theorem mvPolynomialNotMemRingThe {G : ℕ → ℕ} (hG : ValuationCondition G) 
   refine ⟨(G^[3] B)!, Nat.factorial_pos _, dvd_rfl, fun p hp coprimeCard => ?_⟩
   have hbpImpl : b < p := by
     by_contra hle
-    exact coprimeCard (Nat.dvd_factorial hp.pos ((not_lt.1 hle).trans (hBaseMembership ▸ (hG.valuationStrictBound_2 b).le)))
+    exact coprimeCard (Nat.dvd_factorial hp.pos ((not_lt.1 hle).trans (hBaseMembership ▸ (hG.lt_apply b).le)))
   have hPBound_5 : ¬p ∣ 8 * M ^ 2 := fun h => absurd (Nat.le_of_dvd (by positivity) h) (by omega)
   refine ⟨?_, fun k _ _ ω hω => ?_⟩
   · have := Fact.mk hp

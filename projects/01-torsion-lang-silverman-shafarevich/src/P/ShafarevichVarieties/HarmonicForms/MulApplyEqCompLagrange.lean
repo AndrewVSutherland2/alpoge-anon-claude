@@ -76,7 +76,7 @@ open MinpolyIdentitySubDepCondition
 
 theorem subringMapInProof : ProjectiveVarietiesCondition_7 → SingleCondition → TopCondition_2 := by
   intro pl dl n V _ _ _ G
-  obtain ⟨d1, d2, -, -, -, valueEqZero_18, hPrimrecGtZip, -, hPowEqDvd, hZModIdentity_16, hDistBound_14, derivationMatrixGt, hWittVectorEqBy⟩ := dl n V G
+  obtain ⟨d1, d2, -, -, -, argumentInProof_441, hPrimrecGtZip, -, hPowEqDvd, hZModIdentity_16, hDistBound_14, derivationMatrixGt, hWittVectorEqBy⟩ := dl n V G
   have ii : ∀ w w', subringInProof_2 (G.lieLeNorm w) (G.lieLeNorm w') ∧ subringInProof_2 (G.singleInProof_2 w) (G.lieLeNorm w') ∧ subringInProof_2 (G.singleInProof_2 w) (G.singleInProof_2 w') := fun w w' =>
     have p := fun X => subringInProof_2.elimEqMonomial (G.ii w' X) (G.ii (I • w') X) (1 / 2) I
     ⟨(subringInProof_2.elimEqMonomial (p w).2.symm (p _).2.symm _ _).2, (subringInProof_2.elimEqMonomial (p w).2.symm (p _).2.symm _ _).1, (subringInProof_2.elimEqMonomial (p w).1.symm (p _).1.symm _ _).1⟩
@@ -113,7 +113,7 @@ theorem subringMapInProof : ProjectiveVarietiesCondition_7 → SingleCondition �
     simp [e, cardLeIntermediateField]
   · have k : G.flipCondition Y G.top = ∑ j, G.e (totalDegreeEqElim j ∘L normLeSingle Y) (G.a' j G.top) := sum_apply _ _ _
     have mvPolynomialAddBound : ∀ ξ, submoduleInProof_3 G.h (G.e ξ) 1 := fun ξ => by
-      rw [submoduleInProof_3, valueEqZero_18, sub_mul, mul_sub, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, sub_sub_sub_cancel_right, d2, one_smul, ContinuousLinearMap.comp_id]
+      rw [submoduleInProof_3, argumentInProof_441, sub_mul, mul_sub, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, sub_sub_sub_cancel_right, d2, one_smul, ContinuousLinearMap.comp_id]
     have h0 : G.h (G.flipCondition Y G.top) = 0 := by
       rw [k, map_sum]
       exact Finset.sum_eq_zero fun j _ => by simp [wt (mvPolynomialAddBound _), wt (hPrimrecGtZip j).2.2.2.2.2.2.1, hZModIdentity_16]

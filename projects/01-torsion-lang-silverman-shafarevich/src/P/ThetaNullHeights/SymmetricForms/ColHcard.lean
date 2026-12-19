@@ -77,10 +77,10 @@ theorem aevalNeZero_59 {g n : ℕ} {E F : Type} [Fintype E] [Field F] (H : E →
 theorem logLeN {G G' : ℕ → ℕ} (h : Lift G G') (s d : ℕ) :
     Real.log (2 ^ (G s * d)) ≤ G' s * d := by
   rw [Real.log_pow]
-  have differentiableOnEqExp : Real.log 2 ≤ 1 := by linarith [Real.log_le_sub_one_of_pos (zero_lt_two' ℝ)]
+  have argumentInProof_397 : Real.log 2 ≤ 1 := by linarith [Real.log_le_sub_one_of_pos (zero_lt_two' ℝ)]
   have hMvPolynomialEqZero : (G s : ℝ) ≤ G' s := by exact_mod_cast h.le (i := 1) (by simp) (by norm_num)
   push_cast
-  calc (G s : ℝ) * d * Real.log 2 ≤ (G s * d) * 1 := mul_le_mul_of_nonneg_left differentiableOnEqExp (by positivity)
+  calc (G s : ℝ) * d * Real.log 2 ≤ (G s * d) * 1 := mul_le_mul_of_nonneg_left argumentInProof_397 (by positivity)
     _ ≤ G' s * d := by rw [mul_one]; exact mul_le_mul_of_nonneg_right hMvPolynomialEqZero (by positivity)
 
 end LiftCondition_139

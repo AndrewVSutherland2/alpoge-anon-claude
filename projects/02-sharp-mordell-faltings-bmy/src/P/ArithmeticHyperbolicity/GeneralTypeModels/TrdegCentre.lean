@@ -36,16 +36,16 @@ theorem trdegCentre : ArithmeticCondition_396 := by
       finiteSupport L K X a fun h0 => hMultiset (h0 ▸ ha)) ?_
     rintro O ⟨hO, a, ha, hvImpl⟩
     exact Set.mem_biUnion (x := a) ha ⟨hO, hvImpl⟩
-  let valuationSubringValuation : ValuationSubring K → Fin (p - 1) → E := fun O =>
+  let argumentInProof_521 : ValuationSubring K → Fin (p - 1) → E := fun O =>
     if h : IsDivisorial L p (O.comap (algebraMap E K)) then Classical.choose h.2.2 else 0
   have hzf : ∀ O, IsDivisorial L p (O.comap (algebraMap E K)) →
-      LinearIndependentCondition L (O.comap (algebraMap E K)) (valuationSubringValuation O) := by
+      LinearIndependentCondition L (O.comap (algebraMap E K)) (argumentInProof_521 O) := by
     intro O h
     have hs := (Classical.choose_spec h.2.2).2
-    have he : valuationSubringValuation O = Classical.choose h.2.2 := by simp only [valuationSubringValuation, h, dite_true]
+    have he : argumentInProof_521 O = Classical.choose h.2.2 := by simp only [argumentInProof_521, h, dite_true]
     rw [he]
     exact hs
-  let ExpCondition_3 : Finset E := hS.toFinset.biUnion fun O => Finset.univ.image (valuationSubringValuation O)
+  let ExpCondition_3 : Finset E := hS.toFinset.biUnion fun O => Finset.univ.image (argumentInProof_521 O)
   obtain ⟨Y₁, hExpCondition_2, hCoeffMemExpBound_2⟩ := refine L E Y₀ ExpCondition_3
   obtain ⟨Y, hY, hBaseField⟩ := baseFieldInProof_4 L E Y₁
   refine ⟨Y, hY, fun O hO => ?_⟩
@@ -83,15 +83,15 @@ theorem trdegCentre : ArithmeticCondition_396 := by
     have hordBound : O ∈ {O : ValuationSubring K | LocalRingCondition X O ∧ ∃ a ∈ T, O.valuation a ≠ 1} :=
       ⟨hO, a, ha, hva⟩
     have transcendentalAlgebraMap_9 := hzf O (restriction L K E n p O hn hp hdivImpl htop)
-    refine cellsInProof_3 L E Y p b _ (valuationSubringValuation O) hp hY htop hchart transcendentalAlgebraMap_9 fun i => ?_
-    have hmem : valuationSubringValuation O i ∈ ExpCondition_3 := Finset.mem_biUnion.2
+    refine cellsInProof_3 L E Y p b _ (argumentInProof_521 O) hp hY htop hchart transcendentalAlgebraMap_9 fun i => ?_
+    have hmem : argumentInProof_521 O i ∈ ExpCondition_3 := Finset.mem_biUnion.2
       ⟨O, hS.mem_toFinset.2 hordBound, Finset.mem_image_of_mem _ (Finset.mem_univ i)⟩
-    have hunit : (O.comap (algebraMap E K)).valuation (valuationSubringValuation O i) = 1 := by
+    have hunit : (O.comap (algebraMap E K)).valuation (argumentInProof_521 O i) = 1 := by
       have := transcendentalAlgebraMap_9 (MvPolynomial.X i) (MvPolynomial.X_ne_zero i)
       rwa [MvPolynomial.aeval_X] at this
     rcases hCoeffMemExpBound_2 b₁ _ hmem with h | h
-    · exact ⟨valuationSubringValuation O i, hb₁ h, 1, one_mem _, map_one _, (div_one _).symm⟩
-    · refine ⟨1, one_mem _, (valuationSubringValuation O i)⁻¹, hb₁ h, ?_, ?_⟩
+    · exact ⟨argumentInProof_521 O i, hb₁ h, 1, one_mem _, map_one _, (div_one _).symm⟩
+    · refine ⟨1, one_mem _, (argumentInProof_521 O i)⁻¹, hb₁ h, ?_, ?_⟩
       · rw [map_inv₀, hunit, inv_one]
       · rw [one_div, inv_inv]
 

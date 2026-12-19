@@ -16,9 +16,9 @@ theorem ringHomEqBot {A : Type} [CommRing A] [IsDomain A] [IsNoetherianRing A] (
   obtain ⟨n, hn⟩ := monotone_stabilizes_iff_noetherian.2 (inferInstance : IsNoetherian A A)
     ⟨fun n => RingHom.ker (φ ^ n), monotone_nat_of_le_succ fun n => (h2 n).symm ▸ Ideal.comap_mono (f := φ ^ n) bot_le⟩
   refine eq_bot_iff.2 fun x hx => by_contra fun h0 => ?_
-  obtain ⟨P, colIdentityMemValuationSubring, BinaryPolynomialImpl⟩ := h1 n x
+  obtain ⟨P, colIdentityMemValuationSubring, argumentInProof_136⟩ := h1 n x
   exact (Ideal.comap_lt_comap_of_root_mem_sdiff (f := φ ^ n) (I := ⊥) bot_le ⟨hx, h0⟩
-    (haveI := Ideal.Quotient.nontrivial_iff.2 (Ideal.comap_ne_top (φ ^ n) bot_ne_top); (colIdentityMemValuationSubring.map _).ne_zero) BinaryPolynomialImpl).ne
+    (haveI := Ideal.Quotient.nontrivial_iff.2 (Ideal.comap_ne_top (φ ^ n) bot_ne_top); (colIdentityMemValuationSubring.map _).ne_zero) argumentInProof_136).ne
     ((hn (n + 1) n.le_succ).trans (h2 n))
 theorem mvPolynomialIdentity_10 {k A : Type} [Field k] [IsAlgClosed k] [CommRing A] [Algebra k A] [Algebra.FiniteType k A] (Q : Ideal A)
     (hQ : Q.IsMaximal) : ∃ χ : A →ₐ[k] k, ∀ a, χ a = 0 ↔ a ∈ Q := by
@@ -40,11 +40,11 @@ theorem isIntegralElemInProof_5 {A ι : Type} [CommRing A] [IsDomain A] [Fintype
     rw [map_mul, map_mul]
     exact (mul_le_of_le_one_right' ((V.1.valuation_le_one_iff _).2 (V.2 ⟨_, rfl⟩))).trans (hm j hj)
   rw [← RingHom.coe_range, Subring.closure_eq] at h1
-  obtain ⟨P, colIdentityMemValuationSubring, BinaryPolynomialImpl⟩ := h1
+  obtain ⟨P, colIdentityMemValuationSubring, argumentInProof_136⟩ := h1
   obtain ⟨P', e1, -, e2⟩ := Polynomial.lifts_and_natDegree_eq_and_monic (f := (f.comp φ).rangeRestrict)
     ((Polynomial.mem_lifts P).2 (Polynomial.map_surjective _ (f.comp φ).rangeRestrict_surjective P)) colIdentityMemValuationSubring
   refine ⟨P', e2, IsFractionRing.injective A (FractionRing A) ?_⟩
-  rw [Polynomial.hom_eval₂, map_zero, ← BinaryPolynomialImpl, ← e1, Polynomial.eval₂_map]
+  rw [Polynomial.hom_eval₂, map_zero, ← argumentInProof_136, ← e1, Polynomial.eval₂_map]
   rfl
 end ComapLtComapOfRootMemSdiffMonotoneTheory
 

@@ -9,8 +9,8 @@ public import P.LogMeasureWeights.LatticeResidueCounting.AddBound
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.SqSumLeCardMulSumSqExpectEqSumDivTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.SqSumLeCardMulSumSqExpectEqSumDivTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 theorem cardLeSqrt_5 {ι : Type} [Fintype ι] [Nonempty ι] (f : ι → ℝ) (hf : ∀ i, 0 ≤ f i) :
     (∑ i, f i) / Fintype.card ι ≤ Real.sqrt ((∑ i, f i ^ 2) / Fintype.card ι) := by
@@ -29,7 +29,7 @@ theorem idealSubring {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : 
     (h7 : 7 ≤ (P : ℕ)) {n : ℕ} (hIn : w.subalgebraInProof ω) (hP : P ∈ ω.S) (hn : 1 ≤ n) {S t e : ℝ} {k i₀ : ℕ}
     {om : ℕ → ℝ → ℝ≥0} {E : Fin 2 → MixedSampleSpace → ZMod ((P : ℕ) ^ n)} (hE : IsUniformLocal (pairVariables (E 0) (E 1)))
     {G : Subgroup mixedRenamingGroup} [Fintype G] {ε₁ δ' δ η specCommRingCat_9 ζ' : ℝ}
-    (F : GeneralPositionImpl.SubmoduleZModLamOnePointData (w.sys P h7) n (E 0) (T.submoduleZMod_23 P n (E 1)) t ((k : ℝ) * t) e S k i₀ om (w.cardInProof_6 Y N') G
+    (F : ProjectiveLinePointBounds.SubmoduleZModLamOnePointData (w.sys P h7) n (E 0) (T.submoduleZMod_23 P n (E 1)) t ((k : ℝ) * t) e S k i₀ om (w.cardInProof_6 Y N') G
       (T.zMod_49 β P n (w.cardInProof_9 Y S) k) (w.subfieldInProof_6 β (H' := w.cardInProof_9 Y S)) (w.reprInProof β (H' := w.cardInProof_9 Y S))
       (T.reprInProof_3 β P (H' := w.cardInProof_9 Y S)) (T.idealInProof P n) (T.subringInProof β N') ε₁ δ' δ S η specCommRingCat_9 ζ' (1 / (w.cardInProof_9 Y S : ℝ)))
     (hY : 2 ≤ Y) (hN : 2 ≤ N') (hD : 0 < Fintype.card w.D) (hk : k ≤ w.cardInProof_9 Y S)
@@ -53,12 +53,12 @@ theorem idealSubring {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : 
   set H' := w.cardInProof_9 Y S with hHImpl
   set rangeNatDegree_2 := T.sqrtCard (G := G) β N' t (1 / 2 + e.toNNReal) hY hN hD hk hθ hθ₁ logMax_18 flagInProof with hDx
   set SubalgebraFinrankCondition : (Fin k → (Bool × (w.D → Fin H')) × G) → Prop := fun x =>
-    InjectiveClsCondition (GeneralPositionImpl.onePointSubfield_3 (P : ℕ) (T.idealInProof P n ∘ w.subfieldInProof_6 β) G) (GeneralPositionImpl.onePointSubfield_4 (P : ℕ) (T.zMod_49 β P n H' k)) x
+    InjectiveClsCondition (ProjectiveLinePointBounds.onePointSubfield_3 (P : ℕ) (T.idealInProof P n ∘ w.subfieldInProof_6 β) G) (ProjectiveLinePointBounds.onePointSubfield_4 (P : ℕ) (T.zMod_49 β P n H' k)) x
     with hcompG
   have hValuationConditionIdentity_5 : ∀ x, SubalgebraFinrankCondition x → (rangeNatDegree_2 x).ValuationCondition P := fun x hx =>
     (T.sqrtCardIffGeneralPosition β hY hN hD hk hθ hθ₁ logMax_18 flagInProof hIn hP hn F.lifts.off x).2
       (by rw [T.injectiveSubfieldEqX β hk hx]; exact hx)
-  have hSmoothHypersurfacesEqIdx := GeneralPositionImpl.addBound_83 (G := G) (k := k) F.lifts.atom F.lifts.off
+  have hSmoothHypersurfacesEqIdx := ProjectiveLinePointBounds.addBound_83 (G := G) (k := k) F.lifts.atom F.lifts.off
   have := F.lifts.zMod_36
   have hcardpos : (0 : ℝ) < Fintype.card (Fin k → (Bool × (w.D → Fin H')) × G) := by
     exact_mod_cast Fintype.card_pos
@@ -97,8 +97,8 @@ theorem idealSubring {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : 
       rw [T.derivationEqCore h7 hIn hP hn hst.1 hst.2 hE, sysInProof_2, (w.core P).coneIdentityMatrixEq]
       rfl
     set d : (Fin k → (Bool × (w.D → Fin H')) × G) → ℝ := fun y => dist (((k : ℝ) * t).toNNReal⁻¹ •
-        (submoduleUniv (P : ℕ) (GeneralPositionImpl.onePointSubfield_3 (P : ℕ) (T.idealInProof P n ∘ w.subfieldInProof_6 β) G)
-          (GeneralPositionImpl.toNNRealInProof_8 (w.sys P h7) n om (E 0) (T.submoduleZMod_23 P n (E 1)) t e (w.cardInProof_6 Y N') G (T.subringInProof β N' ∘ w.subfieldInProof_6 β))
+        (submoduleUniv (P : ℕ) (ProjectiveLinePointBounds.onePointSubfield_3 (P : ℕ) (T.idealInProof P n ∘ w.subfieldInProof_6 β) G)
+          (ProjectiveLinePointBounds.toNNRealInProof_8 (w.sys P h7) n om (E 0) (T.submoduleZMod_23 P n (E 1)) t e (w.cardInProof_6 Y N') G (T.subringInProof β N' ∘ w.subfieldInProof_6 β))
             y).ringHomBound ((0 : PrimeFieldClosure (P : ℕ)) : OnePoint (PrimeFieldClosure (P : ℕ)))) spanRangeSys with hd
     have hstepImpl : ∀ x, (rangeNatDegree_2 x).ValuationCondition P → dist ((rangeNatDegree_2 x).logSqrt P (w.A.res P) (w.derivationInProof.lNeCard P n ![om, om] E))
         (w.derivationInProof.lNeCard P n ![ZeroFreeHalfPlane.toNNRealInProof_2 (minMaxMaxLam t ((k : ℝ) * t)) e om, ZeroFreeHalfPlane.toNNRealInProof_3 e om] E) =
@@ -106,7 +106,7 @@ theorem idealSubring {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : 
       intro x hx
       rw [hDx, T.toNNRealValuationCondition β h7 hIn hP hn hom hE hY hN hD hk hθ hθ₁ logMax_18 flagInProof x hx, hConeIdentity_2,
         (w.core P).isometryInProof.dist_eq]
-    have hNonZeroDivisorsDistinct : ∀ y, d y ≤ 20 * S ^ 2 := fun y => GeneralPositionImpl.distLePow_5 F y
+    have hNonZeroDivisorsDistinct : ∀ y, d y ≤ 20 * S ^ 2 := fun y => ProjectiveLinePointBounds.distLePow_5 F y
     have hd0Impl : ∀ y, 0 ≤ d y := fun y => dist_nonneg
     have hValueNonneg_28 : (0 : ℝ) ≤ 20 * S ^ 2 := by positivity
     have htermImpl : ∀ x, (if (rangeNatDegree_2 x).ValuationCondition P then dist ((rangeNatDegree_2 x).logSqrt P (w.A.res P) (w.derivationInProof.lNeCard P n ![om, om] E))
@@ -125,7 +125,7 @@ theorem idealSubring {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : 
         20 * S ^ 2 * (Finset.univ.filter fun x => ¬ SubalgebraFinrankCondition x).card := by
       rw [Finset.sum_ite, Finset.sum_const_zero, zero_add, Finset.sum_const, nsmul_eq_mul]; ring
     rw [h2] at hsum
-    have polynomialPadicAlgCl_2 := GeneralPositionImpl.distLePow_7 F
+    have polynomialPadicAlgCl_2 := ProjectiveLinePointBounds.distLePow_7 F
     rw [Finset.expect_eq_sum_div_card, Finset.card_univ] at polynomialPadicAlgCl_2
     have hj := cardLeSqrt_5 (fun x => if SubalgebraFinrankCondition x then d x else 0)
       (fun x => by by_cases hx : SubalgebraFinrankCondition x <;> simp only [hx, if_true, if_false] <;> [exact hd0Impl x; exact le_rfl])
@@ -154,4 +154,4 @@ theorem idealSubring {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : 
       _ ≤ S⁻¹ ^ 8 / 2 + S⁻¹ ^ 8 / 2 := add_le_add hA hB
       _ = S⁻¹ ^ 8 := by ring
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.SqSumLeCardMulSumSqExpectEqSumDivTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.SqSumLeCardMulSumSqExpectEqSumDivTheory

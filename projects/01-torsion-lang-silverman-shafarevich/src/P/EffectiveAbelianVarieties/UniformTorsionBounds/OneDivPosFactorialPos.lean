@@ -6,7 +6,7 @@ noncomputable section
 namespace TorsionPoints.P.subsemiringDep
 open Matrix
 open SiegelModularVarieties (submoduleInProof_3)
-open SiegelOptimalBounds (ContainsSpecialLinearImpl)
+open SiegelOptimalBounds (IsLarge)
 open Fintype (card)
 
 variable {Γ ι κ μ : Type} [Group Γ] [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
@@ -56,10 +56,10 @@ theorem TorsionPoints.P.topEqAlg (h1 : TorsionPoints.IsSaturatedAddSubmonoidCond
   obtain ⟨γ', L₁', E', w', hγ', hHEHw, hEImpl, hw'⟩ := h2 Γ κ L' χ hP'
   have hS := (h1 Γ ι κ L L').2.2.2.1 L₁ L₁' (hTSubgroup γ hγ) (hTSubgroup γ' hγ')
   obtain ⟨N, hNX, hN⟩ := hF _ hS
-  have hB : SiegelOptimalBounds.ContainsSpecialLinearImpl (SiegelOptimalBounds.E 1 R) := hR.E 1
+  have hB : SiegelOptimalBounds.IsLarge (SiegelOptimalBounds.E 1 R) := hR.E 1
   have hn' : Fintype.card ι + Fintype.card κ ≤ SiegelOptimalBounds.E 1 R := SiegelOptimalBounds.cardLeMinpoly 1 hn
   have hf : (Fintype.card ι + Fintype.card κ + 1).factorial ≤ SiegelOptimalBounds.E 1 R :=
-    SiegelOptimalBounds.integralBoundEqMin hR (SiegelOptimalBounds.Le.primrecGtFactorial (SiegelOptimalBounds.Le.add (j := 0) (SiegelOptimalBounds.Le.subInProof_2 hn) SiegelOptimalBounds.Le.ackBound)).mono
+    SiegelOptimalBounds.integralBoundEqMin hR (SiegelOptimalBounds.Le.factorial (SiegelOptimalBounds.Le.add (j := 0) (SiegelOptimalBounds.Le.subInProof_2 hn) SiegelOptimalBounds.Le.of_le_65536)).mono
   have hsmImpl := h3 Γ ι κ L₁ L₁' (SiegelOptimalBounds.E 1 R) N (1 / (Fintype.card ι + Fintype.card κ + 1).factorial) χ E E' w w' Δ hB hn'
     (one_div_pos.2 (Nat.cast_pos.2 (Nat.factorial_pos _))) (by rw [one_div, inv_inv]; exact_mod_cast hf)
     hE hEImpl (eNNRealLeMul (by omega) hw) (eNNRealLeMul (by omega) hw') hN

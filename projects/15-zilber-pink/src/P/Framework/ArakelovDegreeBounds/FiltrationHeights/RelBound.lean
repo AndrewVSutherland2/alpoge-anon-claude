@@ -59,7 +59,7 @@ theorem relBound_50 (U : M.toSubmoduleSystem.Sub Unit) (V : J → M.toSubmoduleS
         ⟨Pi.single a (u ()), by
           simp only [Y, subMatrixEq, infIdentity, Finset.inf_eq_iInf, Submodule.mem_inf,
             Submodule.mem_iInf]
-          refine ⟨aevalMemSubmodule_3.2 fun i => ?_, fun j hj => comapSubmoduleIff_2.2 ?_⟩ <;>
+          refine ⟨aevalMemSubmodule_3.2 fun i => ?_, fun j hj => comapIff_2.2 ?_⟩ <;>
             simp only [Pi.single_apply, Function.comp_def] <;> split_ifs with e
           exacts [hu, U.1.zero_mem, absurd (e ▸ hj) ha, (V j).1.zero_mem], by ext; simp⟩
       rw [Finset.sum_insert ha,
@@ -67,7 +67,7 @@ theorem relBound_50 (U : M.toSubmoduleSystem.Sub Unit) (V : J → M.toSubmoduleS
         M.rel_add inf_le_left inf_le_left, M.rel_inf (Y s), add_comm]
       exact add_le_add ih ((M.relBound_3 hU _).trans_eq (M.relIdentity_6 _ _ _))
   exact (key _).trans <| (M.relBound _ <| le_inf inf_le_left <| Finset.le_inf fun j _ =>
-    inf_le_right.trans <| Sub.iffIffConst.2 fun x hx => comapSubmoduleIff_2.2 (h x hx j)).trans_eq
+    inf_le_right.trans <| Sub.iffIffConst.2 fun x hx => comapIff_2.2 (h x hx j)).trans_eq
     (M.rel_inf _ _)
 
 end MeasuredSubmoduleSystem

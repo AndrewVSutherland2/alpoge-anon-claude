@@ -92,7 +92,7 @@ theorem rangeEqIdeal (absoluteValueInProof_13 : NumberFieldFinitePlaceCondition_
       positivity
     · rcases hV2 ⟨.inr (.inr i), hi1, hi2Impl⟩ with h | h
       · left
-        have htan := D.tangentImpl hom V hV1 hrel ⟨.inr (.inr i), hi1, hi2Impl⟩
+        have htan := D.tangent_coord_eq_quotient_rule hom V hV1 hrel ⟨.inr (.inr i), hi1, hi2Impl⟩
         intro heq
         apply h
         rw [htan]

@@ -15,8 +15,8 @@ open ArithmeticProofFramework.ZerosVariant
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 variable {ν : Type} [Fintype ν] [DecidableEq ν]
@@ -39,21 +39,21 @@ def matrixInProof_57 (x y : ν) (hxy : x ≠ y) : Option (TopGoodCutEqnData x y 
       · subst h'; simp [hxy.symm]
       · simp [h, h']
 
-abbrev rowIdealSpan (AlgebraicNumbersImpl : ν → ℕ) (x y : ν) : TopGoodCutEqnData x y ⊕ Unit → ℕ := Sum.elim (fun γ => AlgebraicNumbersImpl γ.1) fun _ => AlgebraicNumbersImpl y
+abbrev rowIdealSpan (argumentInProof_130 : ν → ℕ) (x y : ν) : TopGoodCutEqnData x y ⊕ Unit → ℕ := Sum.elim (fun γ => argumentInProof_130 γ.1) fun _ => argumentInProof_130 y
 
-instance instNeZeroAlgebraicNumbers_2 (AlgebraicNumbersImpl : ν → ℕ) [∀ γ, NeZero (AlgebraicNumbersImpl γ)] (x y : ν) : ∀ i, NeZero (rowIdealSpan AlgebraicNumbersImpl x y i)
-  | .inl γ => inferInstanceAs (NeZero (AlgebraicNumbersImpl γ.1))
-  | .inr _ => inferInstanceAs (NeZero (AlgebraicNumbersImpl y))
+instance instNeZeroAlgebraicNumbers_2 (argumentInProof_130 : ν → ℕ) [∀ γ, NeZero (argumentInProof_130 γ)] (x y : ν) : ∀ i, NeZero (rowIdealSpan argumentInProof_130 x y i)
+  | .inl γ => inferInstanceAs (NeZero (argumentInProof_130 γ.1))
+  | .inr _ => inferInstanceAs (NeZero (argumentInProof_130 y))
 
-abbrev ExpIdentityAlgebraicNumbersCarrier (w : PairMemDomUpperData L) (AlgebraicNumbersImpl : ν → ℕ) (x y : ν) : Type := ∀ γ : TopGoodCutEqnData x y, expIdentity w.D (AlgebraicNumbersImpl γ.1)
+abbrev ExpIdentityAlgebraicNumbersCarrier (w : PairMemDomUpperData L) (argumentInProof_130 : ν → ℕ) (x y : ν) : Type := ∀ γ : TopGoodCutEqnData x y, expIdentity w.D (argumentInProof_130 γ.1)
 
-variable {w : PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {AlgebraicNumbersImpl : ν → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)]
+variable {w : PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {argumentInProof_130 : ν → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)]
 
-def DivisorsImageMatrixCondition {c : ℕ} (x y : ν) (hxy : x ≠ y) (X : ∀ γ, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ)) (a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0)
+def DivisorsImageMatrixCondition {c : ℕ} (x y : ν) (hxy : x ≠ y) (X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)) (a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0)
     (τ : L ≃ₐ[ℚ] L) (matrixInProof_19 : ℝ)
-    (divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c (TopGoodCutEqnData x y) Unit (ExpIdentityAlgebraicNumbersCarrier w AlgebraicNumbersImpl x y) (expIdentity w.D (AlgebraicNumbersImpl y)) (AlgebraicNumbersImpl x) (rowIdealSpan AlgebraicNumbersImpl x y)) :
+    (divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c (TopGoodCutEqnData x y) Unit (ExpIdentityAlgebraicNumbersCarrier w argumentInProof_130 x y) (expIdentity w.D (argumentInProof_130 y)) (argumentInProof_130 x) (rowIdealSpan argumentInProof_130 x y)) :
     Prop :=
   divisorsImage.τ = τ ∧ divisorsImage.matrixInProof_19 = matrixInProof_19 ∧ divisorsImage.X = X x ∧ (divisorsImage.T₀ = fun o (γ : TopGoodCutEqnData x y) => X γ.1 o) ∧ divisorsImage.T₁ = X y ∧
     divisorsImage.U (.inr ()) = X y ∧ (∀ γ, divisorsImage.U (.inl γ) = X γ.1) ∧ ∀ i, divisorsImage.a i = a (matrixInProof_57 x y hxy i.1, i.2)
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory

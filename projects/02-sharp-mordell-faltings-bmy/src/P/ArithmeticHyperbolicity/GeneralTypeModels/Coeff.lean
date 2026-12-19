@@ -305,7 +305,7 @@ theorem intermediateFieldAdjoin_36 : ArithmeticCondition_436 := by
       ENNReal.div_le_of_le_mul (le_mul_of_one_le_right' hμ1)
     simpa using this
   by_cases hRangeEqBy : t' ∈ D
-  · have hIsDedekindDomainIff : t' ^ 6 - 1 ∈ D := sub_mem (pow_mem hRangeEqBy 6) (one_mem D)
+  · have argumentInProof_289 : t' ^ 6 - 1 ∈ D := sub_mem (pow_mem hRangeEqBy 6) (one_mem D)
     by_cases hT : D.valuation (t' ^ 6 - 1) < 1
     · have hU := intermediateFieldAdjoin_36.aevalValuation_2 t' ht' hE D hderivLift hRangeEqBy hT
       have coeffFinsupp_4 := intermediateFieldAdjoin_36.logHeightLeLog hquotInProof hyp X D hAlgebraMapEqT hU
@@ -319,7 +319,7 @@ theorem intermediateFieldAdjoin_36 : ArithmeticCondition_436 := by
       simpa using h2
     · have powLePowIffRightOfLtOne : (t' ^ 6 - 1)⁻¹ ∈ D := by
         refine (D.valuation_le_one_iff _).1 ?_
-        rw [map_inv₀, le_antisymm ((D.valuation_le_one_iff _).2 hIsDedekindDomainIff) (not_lt.1 hT), inv_one]
+        rw [map_inv₀, le_antisymm ((D.valuation_le_one_iff _).2 argumentInProof_289) (not_lt.1 hT), inv_one]
       exact ⟨π, 0, hπ.1, hENNRealBound_5, intermediateFieldAdjoin_36.isRegularOnCoeff hRangeEqBy powLePowIffRightOfLtOne i⟩
   · have hs : t'⁻¹ ∈ D := (D.mem_or_inv_mem t').resolve_left hRangeEqBy
     have hs1 : D.valuation t'⁻¹ < 1 :=

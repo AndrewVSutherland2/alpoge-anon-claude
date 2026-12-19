@@ -39,13 +39,13 @@ theorem sumDistinct_19 {K κ L : Type} [Field K] [Fintype κ] (v : L → κ → 
     (hspanImpl : Submodule.span K (Set.range v) ≠ ⊤) :
     ∃ a : κ → K, a ≠ 0 ∧ ∀ l, ∑ i, a i * v l i = 0 := by
   classical
-  obtain ⟨f, rEqZero, hf⟩ :=
+  obtain ⟨f, argumentInProof_438, hf⟩ :=
     Submodule.exists_dual_map_eq_bot_of_lt_top (lt_top_iff_ne_top.2 hspanImpl) inferInstance
   let a : κ → K := fun i => f fun j => if i = j then 1 else 0
   have hfaImpl : ∀ u : κ → K, f u = ∑ i, a i * u i := fun u => by
     rw [LinearMap.pi_apply_eq_sum_univ f u]
     exact Finset.sum_congr rfl fun i _ => by rw [smul_eq_mul, mul_comm]
-  refine ⟨a, fun ha0 => rEqZero (LinearMap.ext fun u => ?_), fun l => ?_⟩
+  refine ⟨a, fun ha0 => argumentInProof_438 (LinearMap.ext fun u => ?_), fun l => ?_⟩
   · rw [hfaImpl u, ha0]
     simp
   · rw [← hfaImpl]

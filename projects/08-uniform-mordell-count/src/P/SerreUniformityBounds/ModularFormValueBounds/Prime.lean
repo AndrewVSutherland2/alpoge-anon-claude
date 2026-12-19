@@ -39,7 +39,7 @@ theorem primeInProof_19 : ArithmeticVariantsCondition_73 := by
   intro hExpGt wittVector_117 hTypeInProof_24 hTypeInProof_26 hTypeInProof_27 hTypeInProof_25 sumElimInProof_5 hTypeInProof_23 hTypeInProof_21 hquotInProof signThresholdEffective_3 finrankInProof_25 hMod hInt naturalInProof_50 hTypeInProof_20
     schemeInProof_20 hTypeInProof_29 argumentInProof_10 hTypeInProof_30 F _ _ W p hΔ hp hFieldTermLeMul hdegImpl hN
   have : Fact p.Prime := ⟨hp⟩
-  have memComplSingletonIff : 20 ≤ p := corollariesBound_2.trans hFieldTermLeMul
+  have argumentInProof_436 : 20 ≤ p := corollariesBound_2.trans hFieldTermLeMul
   have hodd : p % 2 = 1 := by
     rcases Nat.even_or_odd p with he | ho
     · rcases hp.eq_one_or_self_of_dvd 2 (even_iff_two_dvd.mp he) with h' | h' <;> omega
@@ -62,7 +62,7 @@ theorem primeInProof_19 : ArithmeticVariantsCondition_73 := by
   · exact Or.inl finsuppSingle_53
   right
   obtain ⟨J, L, _, _, _, complexInProof_27, z, hcyc, hJImpl, hcompat, hz⟩ :=
-    wittVector_117 schemeInProof_20 F W p n s k κ ρ ι τ μ hΔ memComplSingletonIff hType hκ hρ hμ hN
+    wittVector_117 schemeInProof_20 F W p n s k κ ρ ι τ μ hΔ argumentInProof_436 hType hκ hρ hμ hN
   have hcoord : AlgebraMapZModCondition_2 W p s k κ ρ J z := by
     refine ⟨complexInProof_27, τ, μ, ?_, hz⟩
     rw [hcompat, hcompat]
@@ -83,7 +83,7 @@ theorem primeInProof_19 : ArithmeticVariantsCondition_73 := by
   have onePointData := hTypeInProof_24 hInt (hTypeInProof_27 hMod (hTypeInProof_25 hMod))
   have haveILimUnder := hTypeInProof_26 hMod naturalInProof_50 hTypeInProof_20 (hTypeInProof_25 hMod) sumElimInProof_5 hTypeInProof_23 hTypeInProof_21 hquotInProof
   exact ⟨L, inferInstance, inferInstance, inferInstance, z x, hcyc, hzx,
-    fun w => onePointData F W p n s k κ ρ J L z hΔ memComplSingletonIff hType hκ hρ hcyc hcoord w x,
+    fun w => onePointData F W p n s k κ ρ J L z hΔ argumentInProof_436 hType hκ hρ hcyc hcoord w x,
     fun σ => haveILimUnder F W p n s k κ ρ J L z hΔ hFieldTermLeMul hType hκ hρ hcoord σ x⟩
 
 end Arithmetic.Variants.ModularFormHeights

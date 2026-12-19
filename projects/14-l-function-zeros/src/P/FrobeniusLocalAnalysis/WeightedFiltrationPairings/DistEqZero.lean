@@ -55,7 +55,7 @@ theorem xLeSqrt {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) (h : x ^ 2 ≤ y ^ 2) 
   nlinarith
 
 open NeZeroSubmoduleExpIdentityMLeNData in
-theorem distEqZero (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ κ K : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.NeZeroSubmoduleExpIdentityMLeNData,
+theorem distEqZero (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ κ K : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.NeZeroSubmoduleExpIdentityMLeNData,
     (F.M : ℝ) ≤ E.Z ^ κ → dist F.grpOver F.x' ≤ E.g.β * (E.Z ^ K)⁻¹ ∧ E.S.integralIdentity F.grpOver = 0 := by
   intro κ K
   obtain ⟨ofNatCond_2, h5⟩ := matrixBound_209 hH κ (2 * K + 3)
@@ -126,9 +126,9 @@ theorem distEqZero (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) 
   have hxK : ∀ j, F.commuteIdentity j ∈ {n ∈ E.S.surjectiveIffValuation.B | E.S.surjectiveIffValuation.integralIdentity n = 0} ∩
       Metric.closedBall L2Point.o ((E.A : ℝ) * E.Z ^ (κ + 2)) :=
     fun j => ⟨⟨E.S.surjectiveIffValuation.integralIdentityMem _, integralIdentityEqZero_5 _⟩, Metric.mem_closedBall.2 (hxo j)⟩
-  have hKc := E.S.surjectiveIffValuation.integralIdentityIdentity_5.aevalIdentity_24 (LocalImpl.MetricSpaceDivPowTheory.metricClosedBall L2Point.o hR)
+  have hKc := E.S.surjectiveIffValuation.integralIdentityIdentity_5.aevalIdentity_24 (ResidueTowers.MetricSpaceDivPowTheory.metricClosedBall L2Point.o hR)
     ⟨F.commuteIdentity ⟨0, F.addBound_30⟩, hxK _⟩
-  have hEqInProof_34 := LocalImpl.MetricSpaceDivPowTheory.kMembership_11 hKc hs (fun j _ => hxK j)
+  have hEqInProof_34 := ResidueTowers.MetricSpaceDivPowTheory.kMembership_11 hKc hs (fun j _ => hxK j)
   have hIntegralIdentityIdentity_6 : E.S.integralIdentity F.grpOver = 0 := hEqInProof_34.1.2
   have hDistEqMetric : dist F.grpOver L2Point.o ≤ E.A * E.Z ^ (κ + 2) := Metric.mem_closedBall.1 hEqInProof_34.2
   have hVAddEqB := h6Impl E (hO dvdRflAlg (by omega)) F hPowEqPowLePowRight_196 F.grpOver hIntegralIdentityIdentity_6 hDistEqMetric

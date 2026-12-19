@@ -178,7 +178,7 @@ theorem numberFieldFinrank_2 :
       ((Nat.sub_le _ _).trans (Nat.sub_le _ _)))
     hLogIdentity_119 (fun i m => logLeAdd_29 hSubMemIdeal hstrictPullback.a1 hlam hΛ rangeConst hValueEqZero_28 hSumIdentity_3 hclImpl i m)
   set l : ℝ := (cr : ℝ) * (1 + L)
-  have hAlgebraMapNeZero : 0 ≤ l := by positivity
+  have argumentInProof_405 : 0 ≤ l := by positivity
   have hentry : ∀ P : MvPolynomial (Fin 2) (𝓞 F), ∀ n, P.IsHomogeneous n →
       (∀ m, Real.log (max 1 (house ((P.coeff m : 𝓞 F) : F))) ≤ l) →
       ∀ k, Real.log (max 1 (house (((ExplicitBounds.mvPolynomialPolynomial_5 P).coeff k : 𝓞 F) : F))) ≤ l := by
@@ -195,18 +195,18 @@ theorem numberFieldFinrank_2 :
       split_ifs
       · exact hentry _ _ hMvPolynomialAlgebraMap hDerivativeIdentity_10 _
       · rw [logEqZero_3]
-        exact hAlgebraMapNeZero
+        exact argumentInProof_405
     | right j =>
       simp only [A, matrixInProof_245, Matrix.of_apply, addCasesInProof, Fin.addCases_right]
       rw [Polynomial.coeff_X_pow_mul']
       split_ifs
       · exact hentry _ _ hIsHomogeneousIdentity_2 hMapMulDistinct _
       · rw [logEqZero_3]
-        exact hAlgebraMapNeZero
-  obtain ⟨E₁, hCoeffMemExpBound, hAddBound_38, hHouse_16⟩ := finrankEqMatrix d F hd (e + D) (e + D) A l hAlgebraMapNeZero hAb
+        exact argumentInProof_405
+  obtain ⟨E₁, hCoeffMemExpBound, hAddBound_38, hHouse_16⟩ := finrankEqMatrix d F hd (e + D) (e + D) A l argumentInProof_405 hAb
   set A₀ : Matrix (Fin 1) (Fin 1) (𝓞 F) := Matrix.of fun _ _ => (ExplicitBounds.mvPolynomialPolynomial_5 Δ).coeff D
   obtain ⟨E₂, monicInProof_35, naturalInProof_80, hHentry_2⟩ :=
-    finrankEqMatrix d F hd 1 1 A₀ l hAlgebraMapNeZero (fun _ _ => hentry _ _ hMvPolynomialAlgebraMap hDerivativeIdentity_10 D)
+    finrankEqMatrix d F hd 1 1 A₀ l argumentInProof_405 (fun _ _ => hentry _ _ hMvPolynomialAlgebraMap hDerivativeIdentity_10 D)
   refine ⟨E₁ * E₂, mul_ne_zero hCoeffMemExpBound monicInProof_35, ?_, ?_⟩
   ·
     have hS : arithmeticInProof_74 a N = e + D := by rw [arithmeticInProof_74, he, hD]

@@ -68,7 +68,7 @@ theorem normalizerInProof_2 (sizeInProof : LieIntegralBoundCondition) (modelInPr
   · simpa only [mul_assoc, nonsing_inv_nonsing_inv _ u, nonsing_inv_mul_cancel_left _ _ u, nonsing_inv_mul _ u, mul_one]
       using symplecticGroupSymplecticDet (modelInProof_3 g r α h).1 H
 
-theorem sumIdentity_13 (x : Ext) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) {𝔲 : Sub r} (subIsSymm : IsSymmSubCondition 𝔲) : ∃ v s U L, s.IsSymm ∧
+theorem sumIdentity_13 (x : Ext) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) {𝔲 : Sub r} (subIsSymm : IsSymmSubCondition 𝔲) : ∃ v s U L, s.IsSymm ∧
     ConstVarSaturationData (SiegelModularVarieties.subDep (rankLeMinpoly T)) U L ∧ numberFieldHeight (mulMembership 1 v s) (lieInProof_2 𝔲 T) (mk true (SiegelModularVarieties.subDep (rankLeMinpoly T)) U L) := by
   obtain ⟨f, -, -, ⟨m1, prodEqMul, maxLeMaxRightMap, modelInProof, sizeInProof, modelInProof_3, lieInProof_5⟩, -⟩ := x
   obtain ⟨v, s, hs, hw⟩ := (lieInProof_5 g r T hT).1
@@ -99,14 +99,14 @@ theorem sumIdentity_13 (x : Ext) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) {�
     exact this ▸ add_mem (le_sup_left (a := OptimalSubvarieties.subDep T₁) (q.ge ((a _).2 ⟨c, h, m, hm, w, hw, R, hR, rfl⟩)))
       (le_sup_right (b := detNeAlgebraMap g 𝔲) (((m1 g r).2.2.1 𝔲 _).2 ⟨S', hS', rfl⟩))
 
-theorem lieIff (x : Ext) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) {𝔲 : Sub r} (subIsSymm : IsSymmSubCondition 𝔲) {𝔩} (hl : PlaceSubmoduleCondition 𝔩 (rankLeMinpoly T)) (A) :
+theorem lieIff (x : Ext) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) {𝔲 : Sub r} (subIsSymm : IsSymmSubCondition 𝔲) {𝔩} (hl : PlaceSubmoduleCondition 𝔩 (rankLeMinpoly T)) (A) :
     (A ∈ closedBallMembership 𝔲 T → LowLieCondition A ∧ (∀ Y ∈ sMemEval (lieInProof_2 𝔲 T), A * Y - Y * A ∈ sMemEval (lieInProof_2 𝔲 T)) ∧ ∃ b ∈ 𝔩, coeffMembership A - b ∈ subalgebraEnd_2 (-ofRealIdentity (rankLeMinpoly T))) ∧
     (LowLieCondition A → (∀ Y ∈ sMemEval (lieInProof_2 𝔲 T), A * Y - Y * A ∈ lieInProof_2 𝔲 T) → (∃ b ∈ 𝔩, coeffMembership A - b ∈ subalgebraEnd_2 (-ofRealIdentity (rankLeMinpoly T))) → A ∈ closedBallMembership 𝔲 T) := by
   obtain ⟨v, s, U, L, hs, t, c⟩ := sumIdentity_13 x hT subIsSymm
   have l2Impl := triMem x g r _ 𝔩 U L hl t
   obtain ⟨f, -, -, ⟨m1, prodEqMul, -, -, sizeInProof, modelInProof_3, -⟩, -⟩ := x
-  have natDegreeEqEval := mulMembership_14 prodEqMul v hs
-  have u := SymplecticGroup.symplectic_det natDegreeEqEval.1
+  have argumentInProof_493 := mulMembership_14 prodEqMul v hs
+  have u := SymplecticGroup.symplectic_det argumentInProof_493.1
   have valuationLtOne_3 := fun c a v S => ((m1 g r).1 ℚ c 0 0 a 0 v 0 S 0).2.2.1
   have colIdentity := fun c c' a a' v v' S S' => ((m1 g r).1 ℚ c c' 0 a a' v v' S S').2.2.2.2
   have mem := ((m1 g r).2.2.2 true _ _ _ t).1
@@ -126,9 +126,9 @@ theorem lieIff (x : Ext) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) {𝔲 : Sub
     have h := (c _).2 (e.symm ▸ (mem _).2 ⟨d, by simp, a, ha, w, hw, 0, zero_mem _, rfl⟩)
     obtain ⟨_, _, _, -, e'⟩ := dec _ (pm _ h)
     exact ⟨_, h, (valuationLtOne_3 _ _ _ _).symm.trans ((congrArg coeffMembership (e'.symm.trans e)).trans (valuationLtOne_3 _ _ _ _)), e⟩
-  refine ⟨fun h => ?_, fun p H no => (normalizerInProof_2 sizeInProof modelInProof_3 natDegreeEqEval c A).2 ((l2Impl _).2 ?_)⟩
+  refine ⟨fun h => ?_, fun p H no => (normalizerInProof_2 sizeInProof modelInProof_3 argumentInProof_493 c A).2 ((l2Impl _).2 ?_)⟩
   · have p := (iffLieSubalgebraLieSpanEq sizeInProof A).1 h.2
-    obtain ⟨_, a, _, -, _, -, e, -, ⟨b, hb, no⟩, -⟩ := (l2Impl _).1 ((normalizerInProof_2 sizeInProof modelInProof_3 natDegreeEqEval c A).1 h)
+    obtain ⟨_, a, _, -, _, -, e, -, ⟨b, hb, no⟩, -⟩ := (l2Impl _).1 ((normalizerInProof_2 sizeInProof modelInProof_3 argumentInProof_493 c A).1 h)
     obtain ⟨_, _, _, -, e'⟩ := dec A p
     obtain rfl : coeffMembership A = a := (valuationLtOne_3 _ _ _ _).symm.trans ((congrArg coeffMembership (e'.symm.trans e)).trans (valuationLtOne_3 _ _ _ _))
     refine ⟨p, fun Y hY => ⟨(normalizerIffMul _ _).1 h.1 Y hY.1, Submodule.subset_span ?_⟩, b, hb, no⟩

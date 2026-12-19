@@ -46,11 +46,11 @@ private theorem existsTendstoAtTop_2 {c : ℕ → ℝ}
     (h : ∀ ε > 0, ∃ (c' : ℕ → ℝ) (m : ℝ), Tendsto c' atTop (𝓝 m) ∧ ∀ q, |c q - c' q| ≤ ε) :
     ∃ m, Tendsto c atTop (𝓝 m) := by
   refine cauchySeq_tendsto_of_complete (Metric.cauchySeq_iff'.2 fun ε hε => ?_)
-  obtain ⟨c', m, lim, isOpenMemTarget⟩ := h (ε / 3) (by positivity)
+  obtain ⟨c', m, lim, argumentInProof_479⟩ := h (ε / 3) (by positivity)
   obtain ⟨N, hN⟩ := Metric.cauchySeq_iff'.1 lim.cauchySeq (ε / 3) (by positivity)
   refine ⟨N, fun q hq => ?_⟩
-  have h₁ := abs_le.1 (isOpenMemTarget q)
-  have h₂ := abs_le.1 (isOpenMemTarget N)
+  have h₁ := abs_le.1 (argumentInProof_479 q)
+  have h₂ := abs_le.1 (argumentInProof_479 N)
   have h₃ := abs_lt.1 (hN q hq)
   rw [Real.dist_eq, abs_lt]
   constructor <;> linarith [h₁.1, h₁.2, h₂.1, h₂.2, h₃.1, h₃.2]
@@ -87,14 +87,14 @@ namespace SaturatedFamily
 variable (𝔟 : SaturatedFamily M) {g : Matrix (Fin 2) (Fin 2) K}
 
 def matrixInProof_209 (g : Matrix (Fin 2) (Fin 2) K) (z : M.F) (q : ℕ) : ℝ :=
-  conePairing (subInProof_25 z q) (L2Filtration.ofLatticeElement (𝔟.supportMemIdeal g q)) - conePairing (subInProof_25 (0 : M.F) q) (L2Filtration.ofLatticeElement (𝔟.supportMemIdeal g q))
+  conePairing (subInProof_25 z q) (L2Filtration.ofLatticeElement (𝔟.truncComap g q)) - conePairing (subInProof_25 (0 : M.F) q) (L2Filtration.ofLatticeElement (𝔟.truncComap g q))
 
 def stepInProof_5 (g : Matrix (Fin 2) (Fin 2) K) (q : ℕ) (z : M.F) (a : ℝ) : ℝ := 𝔟.truncInProof g q fun i => z.step (a - i)
 
 theorem integrableGtStep_11 (g : Matrix (Fin 2) (Fin 2) K) (q : ℕ) (z z' : M.F) :
     Integrable fun a => 𝔟.stepInProof_5 g q z a - 𝔟.stepInProof_5 g q z' a := by
-  have := (L2Filtration.integrableGtStep (𝔟.supportMemIdeal g q) (subInProof_25 z q)).sub
-    (L2Filtration.integrableGtStep (𝔟.supportMemIdeal g q) (subInProof_25 z' q))
+  have := (L2Filtration.integrableGtStep (𝔟.truncComap g q) (subInProof_25 z q)).sub
+    (L2Filtration.integrableGtStep (𝔟.truncComap g q) (subInProof_25 z' q))
   exact this.congr (.of_forall fun a => sub_sub_sub_cancel_right _ _ _)
 
 theorem matrixEqStep (g : Matrix (Fin 2) (Fin 2) K) (z z' : M.F) (q : ℕ) :
@@ -154,7 +154,7 @@ theorem matrixDist (z z' : M.F) (q : ℕ) :
   · simp only [Nat.cast_zero, div_zero, sub_zero, abs_zero]
     positivity
   have hq' : (0 : ℝ) < q := by exact_mod_cast hq
-  have h := matrixLeDist_2 (L2Filtration.ofLatticeElement (𝔟.supportMemIdeal g q)) (subInProof_25 z q) (subInProof_25 z' q)
+  have h := matrixLeDist_2 (L2Filtration.ofLatticeElement (𝔟.truncComap g q)) (subInProof_25 z q) (subInProof_25 z' q)
   rw [← Real.sqrt_sq (valueNonneg _), L2Filtration.powIdentity_5, FiniteMassSubmoduleSystem.subCardEq, 𝔟.mulIdentity_17 hg, distIdentity_40,
     Real.sqrt_mul hq'.le, mul_mul_mul_comm, Real.mul_self_sqrt hq'.le] at h
   rw [← sub_div, abs_div, abs_of_pos hq', div_le_iff₀' hq', matrixInProof_209, matrixInProof_209, sub_sub_sub_cancel_right, matrixIdentity,

@@ -18,13 +18,13 @@ theorem maxInProof_3 (tb : ElimInrCoeffCondition) {A B : Type} [CommRing A] [Com
 theorem valuationBound_6 (constantCoeffEqAdd : AevalCondition_4) (ib : FiniteTypeDerivationCondition) {a₀ b₀ : ℕ} {c : ℝ} {θ : AddSubmonoidIsFormCondition N (CardZModCondition s N d)}
     (idealIdentity : PosContContinuousOnAnalyticOnNhdData n d a₀ b₀ c θ) (e : MvPolynomialCertIsHomogeneousData s N (N - (n + 1)) d) (l : Fin e.t) (A : Subalgebra k E) [Algebra.FiniteType k A]
     (δ : Fin p → Derivation k E E) (δ' : Fin p → Derivation k A A) (hδ : ∀ i (a : A), (δ' i a : E) = δ i a) (G : LieSubmoduleSubmoduleCondition_2 s N A)
-    (hG : SupportElimInrCondition d G) (evalEqZero_3 : IsHomogeneousGenCondition n d a₀ b₀ (valueEqZero_11 d G)) (G₀ : LieSubmoduleSubmoduleCondition_2 s N E) (e0 : map (A.val : A →+* E) G = G₀)
+    (hG : SupportElimInrCondition d G) (argumentInProof_464 : IsHomogeneousGenCondition n d a₀ b₀ (valueEqZero_11 d G)) (G₀ : LieSubmoduleSubmoduleCondition_2 s N E) (e0 : map (A.val : A →+* E) G = G₀)
     (h0 : mvPolynomialElimInr_2 G₀ (e.φ l) ≠ 0) :
     Bd A (maxLeRange d θ δ' G) fun O w m => (∀ α, G₀.coeff α ∈ O) → O.valuation (mvPolynomialElimInr_2 G₀ (e.φ l)) = 1 →
       ∃ α : Fin p → elimInr s N →₀ ℕ, O.valuation w ≤ O.valuation (Matrix.of fun b a => δ a (G₀.coeff (α b))).det ^ m := by
   classical
   obtain ⟨a, a', B, hB⟩ := ib s N n d a₀ b₀ p c θ e idealIdentity
-  replace hB := fun φ R => hB k A δ' G φ l R hG evalEqZero_3
+  replace hB := fun φ R => hB k A δ' G φ l R hG argumentInProof_464
   replace hG : G.support ⊆ elimInr_3 s N d := hG
   generalize elimInr_3 s N d = S at hB hG
   have hvImpl : mvPolynomialElimInr_2 G₀ (e.φ l) = (mvPolynomialElimInr_2 G (e.φ l) : A) := e0 ▸ ((constantCoeffEqAdd s N A G).2.2.2.2.2.1 E (A.val : A →+* E)).2.2.2.1 _
@@ -77,8 +77,8 @@ theorem coreInProof_39 : InrGtFlowData → SmoothHypersurfacesCondition → Smoo
   have : CharZero E := charZero_of_injective_algebraMap (algebraMap k E).injective
   have constantCoeffEqAdd := evalEqPow.aevalInProof
   obtain ⟨e⟩ := eeImpl s N (N - (n + 1)) d
-  obtain ⟨hF, evalEqZero_3, -⟩ := 𝒞.basic E F hP
-  obtain ⟨hIdealIdentity_97, f₇, h₇⟩ := cbImpl s N n d a₀ b₀ p c θ k E F idealIdentity evalEqZero_3
+  obtain ⟨hF, argumentInProof_464, -⟩ := 𝒞.basic E F hP
+  obtain ⟨hIdealIdentity_97, f₇, h₇⟩ := cbImpl s N n d a₀ b₀ p c θ k E F idealIdentity argumentInProof_464
   obtain ⟨hTEqSubmodule, hCoeffIdentity_104, h₈⟩ := 𝒞.inj p k E F δ hP fun v Y hvImpl => by
     have ap : ∀ x, (∑ a, v a • δ a : Derivation k E E) x = ∑ a, v a * δ a x := fun x => by
       have := map_sum (Derivation.coeFnAddMonoidHom : Derivation k E E →+ E → E) (fun a => v a • δ a) Finset.univ
@@ -87,9 +87,9 @@ theorem coreInProof_39 : InrGtFlowData → SmoothHypersurfacesCondition → Smoo
     have := ap (τ b)
     rw [inj _ Y hvImpl] at this
     simpa [hδ] using this.symm
-  obtain ⟨hUnionInProof, hUnionInProof_2, h₉⟩ := evalEqPow.hMap_13 N n d a₀ b₀ E _ _ evalEqZero_3
+  obtain ⟨hUnionInProof, hUnionInProof_2, h₉⟩ := evalEqPow.hMap_13 N n d a₀ b₀ E _ _ argumentInProof_464
   choose T f hT' using fun j => evalEqPow.hMap_13 N n d a₀ b₀ E _ _ (𝒞.basic E _ (𝒞.move E F (h j) hP)).2.1
-  obtain ⟨q, A', ε, D, z, lc, evalEqFderiv⟩ := natDegreeEqQ k E p τ hIdealIdentity_97 fg tb f₇
+  obtain ⟨q, A', ε, D, z, lc, argumentInProof_463⟩ := natDegreeEqQ k E p τ hIdealIdentity_97 fg tb f₇
   have ex : ∀ (D : Derivation k E E) x, D x = ∑ a, D (τ a) * δ a x := fun D x =>
     (((uniformPointsSucc k E).2.2 E).2 p τ δ tb hδ D x).trans (Finset.sum_congr rfl fun a _ => mul_comm _ _)
   choose g hg using fun ν => (lc ν).1.1
@@ -101,9 +101,9 @@ theorem coreInProof_39 : InrGtFlowData → SmoothHypersurfacesCondition → Smoo
       (Set.finite_range _)).union F.coeffs.finite_toSet).union (Set.finite_range _)).union (Set.finite_range _)).union
       hCoeffIdentity_104).union hUnionInProof_2).union (Set.finite_iUnion f))
   simp only [Set.union_subset_iff, Set.range_subset_iff, Set.iUnion_subset_iff] at hT
-  obtain ⟨⟨⟨⟨⟨⟨⟨⟨⟨t1, t2⟩, t3Impl⟩, univPiFinset⟩, ltOfLeOfNeSubAddCancel⟩, powBoundInProof_10⟩, submoduleIffSubalgebra⟩, t8⟩, t9⟩, t10⟩ := hT
+  obtain ⟨⟨⟨⟨⟨⟨⟨⟨⟨t1, t2⟩, t3Impl⟩, univPiFinset⟩, argumentInProof_482⟩, powBoundInProof_10⟩, submoduleIffSubalgebra⟩, t8⟩, t9⟩, t10⟩ := hT
   have : Algebra.FiniteType k A := (Subalgebra.fg_iff_finiteType A).1 specInProof
-  obtain ⟨F', iooCarrier⟩ := (mem_range_map_iff_coeffs_subset (f := (A.val : A →+* E)) (x := F)).2 fun x hx => ⟨⟨x, ltOfLeOfNeSubAddCancel hx⟩, rfl⟩
+  obtain ⟨F', iooCarrier⟩ := (mem_range_map_iff_coeffs_subset (f := (A.val : A →+* E)) (x := F)).2 fun x hx => ⟨⟨x, argumentInProof_482 hx⟩, rfl⟩
   have hF' : SupportElimInrCondition d F' := fun α hα => hF (by
     rwa [← iooCarrier, support_map_of_injective F' (f := (A.val : A →+* E)) Subtype.val_injective])
   have instFam : IsHomogeneousGenCondition n d a₀ b₀ (valueEqZero_11 d F') := h₉ A (A.val : A →+* E) _ Subtype.val_injective (fun x hx => ⟨⟨x, t9 hx⟩, rfl⟩)
@@ -150,7 +150,7 @@ theorem coreInProof_39 : InrGtFlowData → SmoothHypersurfacesCondition → Smoo
   have hq := fun j => (hs O hO i j).elim fun β hβ => hQ j O _ m β hβ
   rw [zMod_11] at hq
   refine ⟨?_, fun j valuationLtOne => ?_⟩
-  · obtain ⟨ν, u, v⟩ := evalEqFderiv O hO
+  · obtain ⟨ν, u, v⟩ := argumentInProof_463 O hO
     exact ⟨z ν, hq (.inl ν) u v⟩
   · obtain ⟨u, l, v⟩ := (e.good E O _ (((constantCoeffEqAdd s N E F).2.2.2.1 d hF).1 _)).1 valuationLtOne
     exact hq (.inr ⟨(j, l), fun w => by simp [w] at v⟩) u v

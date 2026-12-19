@@ -127,16 +127,16 @@ theorem dLeLam : ∃ C' : ℕ, ∀ᶠ s : Sc in subIff_2, ∀ (y₁ y₂ : A.M.F
   rw [pow_one] at hl
   have hlo : 0 ≤ lo s.subringMembership s.lam := by linarith [hw.mulBoundInProof_2]
   have hSubringMembershipIdentity : ((toNNRealSubmodule_2 s.subringMembership s.lam : ℝ≥0) : ℝ) = lo s.subringMembership s.lam := Real.coe_toNNReal _ hlo
-  obtain ⟨w, hLogLeR, -, algebraMapGt⟩ := box y₁ y₂ _ _ D₁ D₂ h₁ h₂ (by rw [pow_one]; linarith)
+  obtain ⟨w, hLogLeR, -, argumentInProof_449⟩ := box y₁ y₂ _ _ D₁ D₂ h₁ h₂ (by rw [pow_one]; linarith)
     (by rw [pow_one]; linarith) hPowBound_73 hPowBound_75
   have hs := hLogLeR.smul hA (toNNRealSubmodule_2 s.subringMembership s.lam)
   rw [hSubringMembershipIdentity] at hs
   set ρ := ⌈lo s.subringMembership s.lam * (s.t + 1 + (s.t + 1) + 1)⌉₊ + 2 with hρ
   have hOneBound_25 : 0 ≤ lo s.subringMembership s.lam * (s.t + 1 + (s.t + 1) + 1) := by positivity
-  obtain ⟨z, fin, cellInProof, hD, isOpenMemTarget, mean⟩ := hs.inlBound hA (R' := ρ) one_pos (by
+  obtain ⟨z, fin, cellInProof, hD, argumentInProof_479, mean⟩ := hs.inlBound hA (R' := ρ) one_pos (by
     rw [hρ]; push_cast; linarith [Nat.le_ceil (lo s.subringMembership s.lam * (s.t + 1 + (s.t + 1) + 1))])
   refine ⟨z, ρ, fin, supportMonomialIff.1 cellInProof, ?_, by linarith, hD,
-    algebraMapGt.mono le_rfl fun p hp a b => ?_⟩
+    argumentInProof_449.mono le_rfl fun p hp a b => ?_⟩
   · have hc := Nat.ceil_lt_add_one hOneBound_25
     have := mul_le_mul_of_nonneg_right hw.lo_le (show 0 ≤ s.t + 1 + (s.t + 1) + 1 by linarith)
     rw [hρ]
@@ -172,7 +172,7 @@ theorem sumLeDist (C₁ : ℝ) : ∀ᶠ s : Sc in subIff_2, ∀ (𝒮 : FamImpl 
     refine (Real.log_le_self (by positivity)).trans ?_
     nlinarith
   have t1 : s.tiImpl 1 ≤ 1 := by rw [Sc.tiImpl, pow_one]; exact inv_le_one_of_one_le₀ (by linarith)
-  have ltOfLeOfNeSubAddCancel := fibInProof_2 (by norm_num : 1 ≤ 5)
+  have argumentInProof_482 := fibInProof_2 (by norm_num : 1 ≤ 5)
   refine ((fib E (by rw [hCardLeR]; nlinarith) hFinrankIdentity_3 hD).depGt (nd k Q hQ hk differentiableOnEqExp)).mono (by linarith)
     fun p hp x => ?_
   obtain ⟨hp₁, hp₂⟩ := hp

@@ -62,7 +62,7 @@ theorem logBound_146 {C B a ε : ℝ} (hC : 0 ≤ C) (hB : 0 ≤ B) (ha : 0 ≤ 
     nlinarith [mul_nonneg hB ha]
   have hL : Real.log (2 + ρ * B * (a * (S.lam i * R.J i))) ≤
       Real.log (2 + B * a) + 12 * R.J i ^ (1 / 4 : ℝ) := by
-    have differentiableOnEqExp : Real.log (R.J i) ≤ R.J i ^ (1 / 4 : ℝ) / (1 / 4) :=
+    have argumentInProof_397 : Real.log (R.J i) ≤ R.J i ^ (1 / 4 : ℝ) / (1 / 4) :=
       Real.log_le_rpow_div hJ0Impl.le (by norm_num)
     calc _ ≤ Real.log ((2 + B * a) * R.J i ^ 3) := Real.log_le_log (by linarith) hx
       _ = Real.log (2 + B * a) + 3 * Real.log (R.J i) := by

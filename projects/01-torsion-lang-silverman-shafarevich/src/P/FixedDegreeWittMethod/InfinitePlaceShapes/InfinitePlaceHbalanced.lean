@@ -5,11 +5,11 @@ namespace Arithmetic.FixedDegree
 open NumberField Arithmetic.V.GrowthSteps Arithmetic.RelativeForm
 open Arithmetic.One (AbsoluteValueMatrixCondition)
 
-theorem infinitePlaceHbalanced (hz : NumberFieldMatrixCondition_11) (hh : NumberFieldRelativeInequalityAt_2)
+theorem infinitePlaceHbalanced (hz : NumberFieldMatrixCondition_11) (hh : NumberFieldEtalePointTangentFrames_2)
     (hb : NumberFieldFactorialCondition) (hfc : NumberFieldMatrixCondition_19) (hn : CardBoundCondition) (hfi : CardBoundCondition_4)
     (hu : CardBoundCondition_3) (he : CardBoundCondition_2) (hrel : NumberFieldFinitePlaceCondition_12) (hinf : InfinitePlaceCardBoundCondition)
     (hfin : FinitePlaceCardBoundCondition) (heightOneSpectrum_6 : FinrankCondition_3) (hg : FinrankSizeCondition) (hm : SizeLogCondition)
-    (hx : NumberFieldInfinitePlaceCondition_9) (hend : FinrankCondition_4) (hMulEqZero_10 : NumberFieldInfinitePlaceCondition_7) : ArithmeticFixedDegreeCondition_6 := by
+    (hx : NumberFieldInfinitePlaceCondition_9) (hend : FinrankCondition_4) (argumentInProof_414 : NumberFieldInfinitePlaceCondition_7) : ArithmeticFixedDegreeCondition_6 := by
   intro hF hB hBD hQ hP hD hC F _ _ K k s r D W T θ y g 𝓛 c x V A J u infinitePlaceInProof κ₁ S ν L hk hs hK hbalanced
     hTSubsetIcc hKW hθ hT hTotalDegreeLeG hL isIntegralInProof_181 hJImpl hxJ hsvImpl hAevalIdentity_26 hUnivEqCardLeUniv hminImpl hPowBound_81
   obtain ⟨hKLeG, hsg, hJ0Impl⟩ := hb F K k s r W T y g 𝓛.γ c J hk hs hK hTSubsetIcc hKW hT hTotalDegreeLeG hJImpl
@@ -27,7 +27,7 @@ theorem infinitePlaceHbalanced (hz : NumberFieldMatrixCondition_11) (hh : Number
   let cls : DepTauCardDepData (Fin s ⊕ Fin r) → (Fin (s + 1) → (Fin (s + r) ≃ Fin s ⊕ Fin r)) → φ :=
     fun κ' τ' => if h : κ'.ShiftCondition W then (hsurj κ' h τ').choose else Classical.choice hNeInProof
   let ch : ShapeOrderClsShapeData s r φ := ⟨π, l₁, κ, τ, cls⟩
-  have hp : FactorialRelativeInequalityAt d k θ g 𝓛 c V A S :=
+  have hp : FactorialEtalePointTangentFrames d k θ g 𝓛 c V A S :=
     ⟨hk, hs, hr, hK, hbalanced, hTSubsetIcc, hKW, hθ, hT, hTotalDegreeLeG, hL, isIntegralInProof_181, hJImpl, hxJ, hsvImpl, hAevalIdentity_26, hUnivEqCardLeUniv, hminImpl, hPowBound_81,
       rfl⟩
   have hc : ShapeClsCondition d g ch := by
@@ -48,7 +48,7 @@ theorem infinitePlaceHbalanced (hz : NumberFieldMatrixCondition_11) (hh : Number
       hinf hP hD F s r φ d k θ g 𝓛 c V A S ch hp hc e,
       hfin hP hD F s r φ d k θ g 𝓛 c V A S ch hp hc e, fun j hj => ?_⟩⟩
   cases j with
-  | none => exact hend hMulEqZero_10 F s r φ d k θ g 𝓛 c V A S ch hp hc e
+  | none => exact hend argumentInProof_414 F s r φ d k θ g 𝓛 c V A S ch hp hc e
   | some j' => exact heightOneSpectrum_6 hP hD hg hm hx F s r φ d k θ g 𝓛 c V A S ch hp hc e j' (hj j' rfl)
 
 end Arithmetic.FixedDegree

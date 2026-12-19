@@ -20,9 +20,9 @@ theorem arithmeticActionIff {Γ : Subgroup (memPts D.n)} {k : ℕ} {f : MatrixMv
   simp only [mvPowerSeries_2, distLeAdd, this, mul_one, one_mul, forall_const]
   rfl
 theorem arithmeticActionLeNorm_2 (cn : BasisAevalIdentityCondition) (a : D.IsCompactIndLinearIndependentYData) {ψ : MatrixMvPolynomialCondition D.n ℝ → ℂ} {k : ℕ} {S : ℝ} (h : ∀ x ∈ a.K, ∀ t : Fin a.m → ℝ, (∀ j, 0 ≤ t j) →
-    ‖val ψ k x (a.subringExt fun j => I * t j)‖ ≤ S) : ∀ᶠ n : ℕ in atTop, ∀ y ∈ D.X, ∀ γ, ArithmeticActionCondition_2 D.L D.y₀ γ → arithmeticAction γ y ∈ a.set →
+    ‖val ψ k x (a.subringExt fun j => I * t j)‖ ≤ S) : ∀ᶠ n : ℕ in atTop, ∀ y ∈ D.X, ∀ γ, IsAut D.L D.y₀ γ → arithmeticAction γ y ∈ a.set →
       ‖ψ (arithmeticAction γ y)‖ ≤ n * (1 + ‖y‖) ^ n := by
-  obtain ⟨B, b, constantZeroImpl, hB⟩ := AutomorphicForms.Y.castGtNonneg a cn
+  obtain ⟨B, b, argumentInProof_141, hB⟩ := AutomorphicForms.Y.castGtNonneg a cn
   obtain ⟨C₁, C1, h1⟩ := Z.idealMvPolynomial_2.trdegEqCardinal a
   obtain ⟨C₂, h2⟩ := Z.submonoidCondition.linearIndependentEqInl cn D a
   filter_upwards [eventually_ge_atTop (b * k), tendsto_natCast_atTop_atTop.eventually_ge_atTop
@@ -39,7 +39,7 @@ theorem arithmeticActionLeNorm_2 (cn : BasisAevalIdentityCondition) (a : D.IsCom
   have z' : 1 + ‖fun j => I * t j‖ ≤ (1 + C₁ + C₁ * |C₂|) * (1 + ‖y‖) := by
     linarith [(h1 t t0 x hx _ tr).1, mul_le_mul_of_nonneg_left l C1.le, norm_nonneg y, mul_nonneg C1.le (norm_nonneg y)]
   refine (v.trans (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg _) ((hB _ x (a.existsValuationSubringAlgebraMap.2 hx)).trans (mul_le_mul_of_nonneg_left
-    (pow_le_pow_left₀ (by positivity) z' b) constantZeroImpl)) k) S0)).trans ?_
+    (pow_le_pow_left₀ (by positivity) z' b) argumentInProof_141)) k) S0)).trans ?_
   rw [mul_pow _ (1 + ‖y‖), ← mul_assoc, mul_pow _ (_ ^ b), ← pow_mul, ← mul_assoc]
   exact mul_le_mul n2Impl (pow_le_pow_right₀ (logBound_2 y) n1) (by positivity) n.cast_nonneg
 
@@ -47,8 +47,8 @@ theorem addBoundCanonicalHeights (cn : BasisAevalIdentityCondition) (addBound_2 
   rw [arithmeticActionIff] at hf hg ⊢
   obtain ⟨c, -⟩ := addBound_2 D
   have subringInProof_501 := (addBoundIdeal cn addBound_2 L.canonicalHeights D).2.2
-  have auImpl : ∀ {γ}, γ ∈ Γ → ArithmeticActionCondition_2 D.L D.y₀ γ := fun h => canonicalHeightsMulNonneg (lv.1 h)
-  have mvPolynomialSubring : ∀ {γ}, ArithmeticActionCondition_2 D.L D.y₀ γ → ∀ y ∈ D.X, idealInProof D γ (k + k') f y = idealInProof D γ k φ y * idealInProof D γ k' g y := fun a y hy => by
+  have auImpl : ∀ {γ}, γ ∈ Γ → IsAut D.L D.y₀ γ := fun h => canonicalHeightsMulNonneg (lv.1 h)
+  have mvPolynomialSubring : ∀ {γ}, IsAut D.L D.y₀ γ → ∀ y ∈ D.X, idealInProof D γ (k + k') f y = idealInProof D γ k φ y * idealInProof D γ k' g y := fun a y hy => by
     rw [idealInProof, idealInProof, idealInProof, e _ (arithmeticActionMembership a hy), pow_add, mul_div_mul_comm]
   have l : ∀ γ ∈ Γ, ∀ y ∈ D.X, φ (arithmeticAction γ y) = D.castGt (adjoinEqA D γ) y ^ k * φ y := fun γ m y hy => (idealIffArithmeticAction cn (auImpl m) hy).1
     (vanishingIdealEqIdeal_2 c (idealInProof_27 cn c (auImpl m) hφ) hφ hg.1.1 (fun y hy => by
@@ -59,7 +59,7 @@ theorem addBoundCanonicalHeights (cn : BasisAevalIdentityCondition) (addBound_2 
       have p := (Subgroup.pow_mem_of_relIndex_ne_zero_of_dvd lv.2.1.ne' (mul_mem (mul_mem d m) (inv_mem d)) fun m m0 m1 =>
         Nat.dvd_factorial m0 (m1.trans lv.2.2)).1
       rw [updateEqArithmeticAction cn (canonicalHeightsMulNonneg (pow_mem m _)) hy, ← isSl2TripleInProof cn (auImpl p) (canonicalHeightsMulNonneg d) (h _ p) hy, conj_pow, inv_mul_cancel_right]
-  obtain ⟨𝒞, fin, grImpl, evalEqFderiv⟩ := redMemPts D
+  obtain ⟨𝒞, fin, grImpl, argumentInProof_463⟩ := redMemPts D
   have : Finite (D.subMembership 3 ⧸ Γ.subgroupOf (D.subMembership 3)) := Nat.finite_of_card_ne_zero lv.2.1.ne'
   obtain ⟨n, hn⟩ := (eventually_all.2 fun q : D.subMembership 3 ⧸ Γ.subgroupOf (D.subMembership 3) => (eventually_all_finite fin).2 fun a ha => by
     have d := (q.out⁻¹).2
@@ -69,11 +69,11 @@ theorem addBoundCanonicalHeights (cn : BasisAevalIdentityCondition) (addBound_2 
         obtain ⟨y, hy, n⟩ := n0
         obtain ⟨x, hx, rfl⟩ := t.2.ge hy
         exact ⟨x, hx, div_ne_zero n (pow_ne_zero _ (valuationSubringValuation cn t hx).1)⟩) s b (grImpl a ha)
-    exact arithmeticActionLeNorm_2 cn a hS : ∀ᶠ n : ℕ in atTop, ∀ q : D.subMembership 3 ⧸ Γ.subgroupOf (D.subMembership 3), ∀ a ∈ 𝒞, ∀ y ∈ D.X, ∀ γ, ArithmeticActionCondition_2 D.L D.y₀ γ →
+    exact arithmeticActionLeNorm_2 cn a hS : ∀ᶠ n : ℕ in atTop, ∀ q : D.subMembership 3 ⧸ Γ.subgroupOf (D.subMembership 3), ∀ a ∈ 𝒞, ∀ y ∈ D.X, ∀ γ, IsAut D.L D.y₀ γ →
       arithmeticAction γ y ∈ a.set → ‖idealInProof D (q.out⁻¹ : D.subMembership 3) k φ (arithmeticAction γ y)‖ ≤ n * (1 + ‖y‖) ^ n).exists
   obtain ⟨C, r, C0, hC⟩ := oneLeCastGt (D := D) cn
   refine ⟨C ^ k * n, r * k + n, fun y hy => ?_⟩
-  obtain ⟨γ, m, a, ha, p⟩ := evalEqFderiv y hy
+  obtain ⟨γ, m, a, ha, p⟩ := argumentInProof_463 y hy
   obtain ⟨h, submoduleGt_4⟩ := QuotientGroup.mk_out_eq_mul (Γ.subgroupOf (D.subMembership 3)) ⟨γ, m⟩
   have v := hn (QuotientGroup.mk ⟨γ, m⟩) a ha y hy γ (canonicalHeightsMulNonneg m) p
   have hi : (((⟨γ, m⟩ * h.1)⁻¹ : D.subMembership 3) : memPts D.n) * γ ∈ Γ := by

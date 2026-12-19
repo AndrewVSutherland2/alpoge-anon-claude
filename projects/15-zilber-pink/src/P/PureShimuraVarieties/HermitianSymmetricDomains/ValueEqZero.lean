@@ -18,7 +18,7 @@ theorem valueEqZero_346 (grImpl : MvPolynomialExpCondition_2) (k₀ : ℕ) : ∃
     (2 * (Polynomial.X * (12 + 3 * Polynomial.X + 2 * Polynomial.X + Polynomial.X ^ c₁ + 1) + Polynomial.X)))
   simp only [Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_C, Polynomial.eval_X, Polynomial.eval_ofNat,
     Polynomial.eval_one] at hc
-  refine ⟨c, fun κ θ V y e X W Y logLeSubmodule hValuationIdentityIdentity_4 uniformPointsIffValuationSubring expNatMul ⟨m, I, Ψ, aevalEqZero, d, b, r, p⟩ => ⟨I, fun j Φ hΦ z => ?_⟩⟩
+  refine ⟨c, fun κ θ V y e X W Y logLeSubmodule hValuationIdentityIdentity_4 uniformPointsIffValuationSubring expNatMul ⟨m, I, Ψ, argumentInProof_447, d, b, r, p⟩ => ⟨I, fun j Φ hΦ z => ?_⟩⟩
   have j0Impl : (0 : ℝ) ≤ j := j.cast_nonneg
   have mvPolynomialInProof_8 : (j : ℝ) + 2 ≤ X + j := by linarith
   replace hValuationIdentityIdentity_4 : Y ≤ X + j := by linarith
@@ -32,7 +32,7 @@ theorem valueEqZero_346 (grImpl : MvPolynomialExpCondition_2) (k₀ : ℕ) : ∃
     refine mul_le_mul (mul_le_mul (mul_le_mul (ex 12) ((pow_le_pow_left₀ (by linarith) expNatMul 3).trans_eq (Real.exp_nat_mul Z 3).symm)
       (by positivity) (by positivity)) ((pow_le_pow_left₀ (by positivity) (le_trans (by linarith) (ex Z)) 2).trans_eq
         (Real.exp_nat_mul Z 2).symm) (by positivity) (by positivity)) (Real.exp_le_exp.2 ((pow_le_pow_left₀ (by positivity) mvPolynomialInProof_8 _).trans
-          (pow_le_pow_right₀ (by linarith) (h1 ⟨m, Nat.lt_succ_of_le aevalEqZero⟩)))) (by positivity) (by positivity)
+          (pow_le_pow_right₀ (by linarith) (h1 ⟨m, Nat.lt_succ_of_le argumentInProof_447⟩)))) (by positivity) (by positivity)
   have u0 : 0 ≤ 12 + 3 * Z + 2 * Z + Z ^ c₁ := by positivity
   generalize 12 + 3 * Z + 2 * Z + Z ^ c₁ = u at l1 u0 hc
   have l2Impl : (⌈Real.exp u⌉₊ : ℝ) ≤ Real.exp (u + 1) := by

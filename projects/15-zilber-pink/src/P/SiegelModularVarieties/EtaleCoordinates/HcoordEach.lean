@@ -74,9 +74,9 @@ theorem hcoordEach_4 : hcoordEach := by
     RingHom.ker_isMaximal_of_surjective _ fun c => ⟨MvPolynomial.C c, eval_C c⟩
   have hInjectiveIdentity_8 : Function.Injective (algebraMap (MvPolynomial d ℂ) C) :=
     fun a b hab => hinj (congrArg Subtype.val hab :)
-  obtain ⟨AevalIdentitySubmoduleSystem, -, hQ⟩ := Ideal.exists_ideal_over_maximal_of_isIntegral (S := C) toSubmoduleInProof_3
+  obtain ⟨argumentInProof_169, -, hQ⟩ := Ideal.exists_ideal_over_maximal_of_isIntegral (S := C) toSubmoduleInProof_3
     (((RingHom.injective_iff_ker_eq_bot _).1 hInjectiveIdentity_8).symm ▸ bot_le)
-  have hmapImpl : ∀ t ∈ Ideal.map (rename i) toSubmoduleInProof_3, ∃ N : ℕ, ∃ c ∈ AevalIdentitySubmoduleSystem,
+  have hmapImpl : ∀ t ∈ Ideal.map (rename i) toSubmoduleInProof_3, ∃ N : ℕ, ∃ c ∈ argumentInProof_169,
       (c : Z → ℂ) = algebraMap (MvPolynomial d ℂ) (Z → ℂ) Q.h ^ N * Φ t := by
     intro t ht
     change t ∈ Submodule.span _ _ at ht
@@ -84,22 +84,22 @@ theorem hcoordEach_4 : hcoordEach := by
     | mem x hx =>
       obtain ⟨r, hr, rfl⟩ := hx
       refine ⟨0, algebraMap _ C r, ?_, ?_⟩
-      · have : r ∈ AevalIdentitySubmoduleSystem.under (MvPolynomial d ℂ) := hQ ▸ hr
+      · have : r ∈ argumentInProof_169.under (MvPolynomial d ℂ) := hQ ▸ hr
         exact this
       · rw [pow_zero, one_mul, hAevalIdentity_4]; rfl
-    | zero => exact ⟨0, 0, AevalIdentitySubmoduleSystem.zero_mem, by simp⟩
+    | zero => exact ⟨0, 0, argumentInProof_169.zero_mem, by simp⟩
     | add x y _ _ hx hy =>
       obtain ⟨N, a, ha, hae⟩ := hx
       obtain ⟨M, b, hb, hbe⟩ := hy
       refine ⟨N + M, algebraMap _ C Q.h ^ M * a + algebraMap _ C Q.h ^ N * b,
-        AevalIdentitySubmoduleSystem.add_mem (AevalIdentitySubmoduleSystem.mul_mem_left _ ha) (AevalIdentitySubmoduleSystem.mul_mem_left _ hb), ?_⟩
+        argumentInProof_169.add_mem (argumentInProof_169.mul_mem_left _ ha) (argumentInProof_169.mul_mem_left _ hb), ?_⟩
       simp only [Subalgebra.coe_add, Subalgebra.coe_mul, Subalgebra.coe_pow,
         Subalgebra.coe_algebraMap, hae, hbe, map_add]
       ring
     | smul a x _ hx =>
       obtain ⟨N, c, hc, hce⟩ := hx
       obtain ⟨K, hK⟩ := hgen a
-      refine ⟨K + N, ⟨_, hK⟩ * c, AevalIdentitySubmoduleSystem.mul_mem_left _ hc, ?_⟩
+      refine ⟨K + N, ⟨_, hK⟩ * c, argumentInProof_169.mul_mem_left _ hc, ?_⟩
       simp only [Subalgebra.coe_mul, hce, smul_eq_mul, map_mul]
       ring
   have hNeInProof : vanishingIdeal ℂ Z ⊔ Ideal.map (rename i) toSubmoduleInProof_3 ≠ ⊤ := by

@@ -332,7 +332,7 @@ theorem finsuppBound_4 {k N : ℕ} (hN : 0 < N) {Q : MatrixCoeffCarrier K n (Fin
     refine Finset.sum_congr rfl fun J _ => ?_
     rw [mul_left_comm, coeff_C_mul, mul_comm]
   · intro J hc
-    have hLogLeAbcStatement : (x.coeff 0 ^ p ^ (n - 1)) ^ (n * k) ∈ (mvPolynomialDep_3 p K s n).F 0 := by
+    have argumentInProof_292 : (x.coeff 0 ^ p ^ (n - 1)) ^ (n * k) ∈ (mvPolynomialDep_3 p K s n).F 0 := by
       have h0 : x.coeff 0 ∈ (mvPolynomialDep_3 p K s n).F 0 := by
         have := hxJ 0 (Nat.zero_le _)
         rwa [zero_mul] at this
@@ -340,7 +340,7 @@ theorem finsuppBound_4 {k N : ℕ} (hN : 0 < N) {Q : MatrixCoeffCarrier K n (Fin
       rwa [mul_zero, mul_zero] at this
     have hELeJ := depMemFinsupp (mvPolynomialDep_3 p K s n) monotoneMvPolynomial_2 algebraMapMembership_26 hSubIdentity_10 J
     have dependsOnInProof_18 := depMemFinsupp (depInProof_76 p K s n) m1 algebraMapMemDep_3 hOneBound_22 J
-    have hprodJ := (mvPolynomialDep_3 p K s n).mul hLogLeAbcStatement hELeJ
+    have hprodJ := (mvPolynomialDep_3 p K s n).mul argumentInProof_292 hELeJ
     have hDepIdentity_11 := (depInProof_76 p K s n).mul
         (fMemDep_2 ((x.coeff 0 ^ p ^ (n - 1)) ^ (n * k))) dependsOnInProof_18
     refine ⟨?_, ?_⟩

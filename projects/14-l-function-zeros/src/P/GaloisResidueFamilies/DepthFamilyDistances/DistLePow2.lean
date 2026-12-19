@@ -14,7 +14,7 @@ open scoped BigOperators NumberField NNReal
 namespace ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.SumToFinsetLeDivSelfTheory
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData
 
-variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {c : ℕ} {B : ℝ}
+variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {c : ℕ} {B : ℝ}
   (R : QuantitativeNeZeroSubmoduleDepthData w sc c B)
 
 theorem distLeAdd_64 (hω : w.subalgebraInProof sc.ω) (hcTImpl : w.algebraMapInProof ≤ sc.T) {x x' : w.W.M.F} {R' B' e' η ε : ℝ}
@@ -77,22 +77,22 @@ theorem distLeMul_91 {m q : ℕ} [NeZero q] {a a' : MeasurableBddAboveCarrier L}
     obtain ⟨E, hE⟩ := ToListSingletonFoldrNilTheory.zModLePow_3 hc haaImpl hq hX P hP
     have hEImpl := submoduleCondition_12 (sc := sc) hE
     have e0 : dist (w.polynomialIdentity P (R.fractionRingAlgebraMap (a + a') q X))
-        (boxSum Finset.univ fun p : Unit × (L ≃ₐ[ℚ] L) => w.derivationInProof.coneImpl P m ((a + a') p.2) (E p)) ≤ sc.e := d0 E hEImpl
+        (boxSum Finset.univ fun p : Unit × (L ≃ₐ[ℚ] L) => w.derivationInProof.localDigitFiltration P m ((a + a') p.2) (E p)) ≤ sc.e := d0 E hEImpl
     have e1 : dist (w.polynomialIdentity P (R.fractionRingAlgebraMap a q X))
-        (boxSum Finset.univ fun p : Unit × (L ≃ₐ[ℚ] L) => w.derivationInProof.coneImpl P m (a p.2) (E p)) ≤ sc.e := d1 E hEImpl
+        (boxSum Finset.univ fun p : Unit × (L ≃ₐ[ℚ] L) => w.derivationInProof.localDigitFiltration P m (a p.2) (E p)) ≤ sc.e := d1 E hEImpl
     have e2 : dist (w.polynomialIdentity P (R.fractionRingAlgebraMap a' q X))
-        (boxSum Finset.univ fun p : Unit × (L ≃ₐ[ℚ] L) => w.derivationInProof.coneImpl P m (a' p.2) (E p)) ≤ sc.e := d2 E hEImpl
+        (boxSum Finset.univ fun p : Unit × (L ≃ₐ[ℚ] L) => w.derivationInProof.localDigitFiltration P m (a' p.2) (E p)) ≤ sc.e := d2 E hEImpl
     have hCA := SysDifNegTheory.spanIdentity_111 (w := w) P (measurableCondition_72 ha) (measurableCondition_72 ha') E (by convert hE.1)
     replace e0 : dist (w.polynomialIdentity P (R.fractionRingAlgebraMap (a + a') q X))
-        ((boxSum Finset.univ fun p : Unit × (L ≃ₐ[ℚ] L) => w.derivationInProof.coneImpl P m (a p.2) (E p)) ⊞₂
-          (boxSum Finset.univ fun p : Unit × (L ≃ₐ[ℚ] L) => w.derivationInProof.coneImpl P m (a' p.2) (E p))) ≤ sc.e :=
+        ((boxSum Finset.univ fun p : Unit × (L ≃ₐ[ℚ] L) => w.derivationInProof.localDigitFiltration P m (a p.2) (E p)) ⊞₂
+          (boxSum Finset.univ fun p : Unit × (L ≃ₐ[ℚ] L) => w.derivationInProof.localDigitFiltration P m (a' p.2) (E p))) ≤ sc.e :=
       (congrArg (dist (w.polynomialIdentity P (R.fractionRingAlgebraMap (a + a') q X))) hCA.symm).trans_le e0
     have e12Impl := distBound (w.polynomialIdentity P (R.fractionRingAlgebraMap a q X)) (w.polynomialIdentity P (R.fractionRingAlgebraMap a' q X))
-      (boxSum Finset.univ fun p : Unit × (L ≃ₐ[ℚ] L) => w.derivationInProof.coneImpl P m (a p.2) (E p))
-      (boxSum Finset.univ fun p : Unit × (L ≃ₐ[ℚ] L) => w.derivationInProof.coneImpl P m (a' p.2) (E p))
+      (boxSum Finset.univ fun p : Unit × (L ≃ₐ[ℚ] L) => w.derivationInProof.localDigitFiltration P m (a p.2) (E p))
+      (boxSum Finset.univ fun p : Unit × (L ≃ₐ[ℚ] L) => w.derivationInProof.localDigitFiltration P m (a' p.2) (E p))
     have t1 := dist_triangle (w.polynomialIdentity P (R.fractionRingAlgebraMap (a + a') q X))
-      ((boxSum Finset.univ fun p : Unit × (L ≃ₐ[ℚ] L) => w.derivationInProof.coneImpl P m (a p.2) (E p)) ⊞₂
-        (boxSum Finset.univ fun p : Unit × (L ≃ₐ[ℚ] L) => w.derivationInProof.coneImpl P m (a' p.2) (E p)))
+      ((boxSum Finset.univ fun p : Unit × (L ≃ₐ[ℚ] L) => w.derivationInProof.localDigitFiltration P m (a p.2) (E p)) ⊞₂
+        (boxSum Finset.univ fun p : Unit × (L ≃ₐ[ℚ] L) => w.derivationInProof.localDigitFiltration P m (a' p.2) (E p)))
       (w.polynomialIdentity P (R.fractionRingAlgebraMap a q X) ⊞₂ w.polynomialIdentity P (R.fractionRingAlgebraMap a' q X))
     have t2 := dist_triangle (w.polynomialIdentity P (R.fractionRingAlgebraMap (a + a') q X)) (w.polynomialIdentity P (R.fractionRingAlgebraMap a q X) ⊞₂ w.polynomialIdentity P (R.fractionRingAlgebraMap a' q X))
       (w.polynomialIdentity P (R.fractionRingAlgebraMap a q X ⊞₂ R.fractionRingAlgebraMap a' q X))
@@ -112,7 +112,7 @@ theorem distLeMul_90 {m q : ℕ} [NeZero q] {a : MeasurableBddAboveCarrier L} {�
   have hT := sc.tEqLeSelfPowLe
   have he0 := sc.valuePos
   have hG : 100 ≤ sc.G := hT.trans sc.maxBound
-  have hA := ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.valueNonnegFin w (R.approx X ha hq hX) hκ (by linarith)
+  have hA := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.valueNonnegFin w (R.approx X ha hq hX) hκ (by linarith)
   have hM := TotalDegreeRegularCondition.EvalGtNcardCondition.depGt sc.ω M0 M1Impl
   have hkeyImpl : sc.ω.EvalGtNcardCondition (1 / 10 + 1 / 10) fun P =>
       dist (w.polynomialIdentity P (R.fractionRingAlgebraMap (κ • a) q X)) (w.polynomialIdentity P (κ • R.fractionRingAlgebraMap a q X)) ≤ 2 * sc.e := by
@@ -121,20 +121,20 @@ theorem distLeMul_90 {m q : ℕ} [NeZero q] {a : MeasurableBddAboveCarrier L} {�
     obtain ⟨E, hE⟩ := ToListSingletonFoldrNilTheory.zModLePow_3 hc ha hq hX P hP
     have hEImpl := submoduleCondition_12 (sc := sc) hE
     have e0 : dist (w.polynomialIdentity P (R.fractionRingAlgebraMap (κ • a) q X))
-        (boxSum Finset.univ fun p : Unit × (L ≃ₐ[ℚ] L) => w.derivationInProof.coneImpl P m ((κ • a) p.2) (E p)) ≤ sc.e := d0 E hEImpl
+        (boxSum Finset.univ fun p : Unit × (L ≃ₐ[ℚ] L) => w.derivationInProof.localDigitFiltration P m ((κ • a) p.2) (E p)) ≤ sc.e := d0 E hEImpl
     have e1 : dist (w.polynomialIdentity P (R.fractionRingAlgebraMap a q X))
-        (boxSum Finset.univ fun p : Unit × (L ≃ₐ[ℚ] L) => w.derivationInProof.coneImpl P m (a p.2) (E p)) ≤ sc.e := d1 E hEImpl
+        (boxSum Finset.univ fun p : Unit × (L ≃ₐ[ℚ] L) => w.derivationInProof.localDigitFiltration P m (a p.2) (E p)) ≤ sc.e := d1 E hEImpl
     have hCS := SysPowLeOneTheory.spanIdentity_133 w P (measurableCondition_72 ha) κ E (by convert hE.1)
     replace e0 : dist (w.polynomialIdentity P (R.fractionRingAlgebraMap (κ • a) q X))
-        (κ • boxSum Finset.univ fun p : Unit × (L ≃ₐ[ℚ] L) => w.derivationInProof.coneImpl P m (a p.2) (E p)) ≤ sc.e :=
+        (κ • boxSum Finset.univ fun p : Unit × (L ≃ₐ[ℚ] L) => w.derivationInProof.localDigitFiltration P m (a p.2) (E p)) ≤ sc.e :=
       (congrArg (dist (w.polynomialIdentity P (R.fractionRingAlgebraMap (κ • a) q X))) hCS.symm).trans_le e0
-    rw [ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.polynomialIdentityEqResidue]
+    rw [ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.polynomialIdentityEqResidue]
     have e1' : dist (κ • w.polynomialIdentity P (R.fractionRingAlgebraMap a q X))
-        (κ • boxSum Finset.univ fun p : Unit × (L ≃ₐ[ℚ] L) => w.derivationInProof.coneImpl P m (a p.2) (E p)) ≤ sc.e := by
+        (κ • boxSum Finset.univ fun p : Unit × (L ≃ₐ[ℚ] L) => w.derivationInProof.localDigitFiltration P m (a p.2) (E p)) ≤ sc.e := by
       refine (le_of_eq (ArithmeticProofFramework.RadialMetricAction.distIdentity κ _ _)).trans ?_
       have hκ' : (κ : ℝ) ≤ 1 := by exact_mod_cast hκ
       exact (mul_le_of_le_one_left dist_nonneg hκ').trans e1
-    exact (dist_triangle _ (κ • boxSum Finset.univ fun p : Unit × (L ≃ₐ[ℚ] L) => w.derivationInProof.coneImpl P m (a p.2) (E p))
+    exact (dist_triangle _ (κ • boxSum Finset.univ fun p : Unit × (L ≃ₐ[ℚ] L) => w.derivationInProof.localDigitFiltration P m (a p.2) (E p))
       _).trans ((add_le_add e0 ((dist_comm _ _).trans_le e1')).trans (by linarith))
   have hTe : sc.e / sc.T ^ 2 ≤ sc.e / sc.T := div_le_div_of_nonneg_left he0.le (by linarith) (by nlinarith)
   have branchInProof_26 : sc.G ≤ 100 * sc.G ^ 5 / sc.e := by

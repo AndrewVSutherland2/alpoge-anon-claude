@@ -135,18 +135,18 @@ theorem elimInProof_5 (k : ∀ i, DenEqvCondition D D d (α i)) (r : W.S j ≤ S
   have t : sInf 𝒯 ∈ 𝒯 := ⟨fun a => Subring.mem_sInf.2 fun _ u => u.1 a, fun a => Subring.mem_sInf.2 fun _ u => u.2.1 a,
     fun a => Subring.mem_sInf.2 fun _ u => u.2.2.1 a, fun a b => Subring.mem_sInf.2 fun _ u => u.2.2.2.1 a b,
     Subring.mem_sInf.2 fun _ u => u.2.2.2.2.1, Subring.mem_sInf.2 fun _ u => u.2.2.2.2.2⟩
-  obtain ⟨t1, t2, t3Impl, univPiFinset, ltOfLeOfNeSubAddCancel, powBoundInProof_10⟩ := t
+  obtain ⟨t1, t2, t3Impl, univPiFinset, argumentInProof_482, powBoundInProof_10⟩ := t
   have st : ∀ l, instIntermediateFieldDist (δ l) (sInf 𝒯) ∈ 𝒯 := fun l => by
     obtain ⟨u, v⟩ := tMembership_14 (A.etaleLam j).2.1 (A.etaleLam j).2.2.1.1 (z.xIdentity_2 A r r' k) (fun _ => t1 _) (fun _ => t2 _) univPiFinset l
     have x : ∀ a, (∀ i, W.d j l (a i) = 0) → δ l a ∈ sInf 𝒯 := fun a q => (funext fun i => (hδ l a i).trans (q i) : δ l a = 0) ▸ zero_mem _
     refine ⟨fun a => ⟨t1 a, (funext (hδ l _) : δ l (μ a) = μ ⟨_, h l a⟩) ▸ t1 _⟩, fun a => ⟨t2 a, ?_⟩, fun a => ⟨t3Impl a, x _ fun i => ?_⟩,
-      fun a b => ⟨univPiFinset a b, v a b⟩, bMembership_6 (univMembership fun a b => ⟨univPiFinset a b, v a b⟩) ltOfLeOfNeSubAddCancel z.un, powBoundInProof_10, x _ fun _ => valueEqZero_417 _ n0 ?_⟩
+      fun a b => ⟨univPiFinset a b, v a b⟩, bMembership_6 (univMembership fun a b => ⟨univPiFinset a b, v a b⟩) argumentInProof_482 z.un, powBoundInProof_10, x _ fun _ => valueEqZero_417 _ n0 ?_⟩
     · rw [h' _ μ']; exact sum_mem fun b _ => mul_mem (u b) (t2 _)
     · exact (congrArg _ (Rat.cast_def a)).trans (by simp [Derivation.leibniz_div])
     · exact (map_pow _ ω n).symm.trans (o ▸ map_one _)
   choose δ' q using fun l => derivationInProof_33 (δ l) _ fun a m => (sInf_le (st l) m).2
   refine ⟨(sInf 𝒯 :), _, fun i => (Pi.evalRingHom _ i).comp (sInf 𝒯).subtype, μ.codRestrict _ t1, μ'.codRestrict _ t2, ρ.codRestrict _ t3Impl,
-    of fun a b => ⟨_, univPiFinset a b⟩, ⟨_, ltOfLeOfNeSubAddCancel⟩, ⟨_, powBoundInProof_10⟩, δ', ⟨fun _ u => Subtype.ext (funext u), fun _ => rfl, fun _ => rfl, fun _ => rfl, fun _ => rfl,
+    of fun a b => ⟨_, univPiFinset a b⟩, ⟨_, argumentInProof_482⟩, ⟨_, powBoundInProof_10⟩, δ', ⟨fun _ u => Subtype.ext (funext u), fun _ => rfl, fun _ => rfl, fun _ => rfl, fun _ => rfl,
       fun i l b => (congrFun (q l b) i).trans (hδ l b i), Subtype.ext ((congrArg (c' * ·) ((sInf 𝒯).subtype.map_det _)).trans z.un)⟩,
     fun T a1 a2 a3 a4Impl ackBound_2 ackBound_3 b => ?_⟩
   obtain ⟨b', u, v⟩ := sInf_le (show T.map (sInf 𝒯).subtype ∈ 𝒯 from ⟨fun a => ⟨_, a1 a, rfl⟩, fun a => ⟨_, a2 a, rfl⟩, fun a => ⟨_, a3 a, rfl⟩,
@@ -200,7 +200,7 @@ theorem chartImpl (tendstoGtCompletion : AddSubmonoidProjCondition) (sat : IsAlg
     IsDomain a.R ∧ CharZero a.R ∧ (∀ (b : 𝓞 K) (u : W.S δ.j), u.1 = W.κ b → v.V.valuation (b : K) = 1 → IsUnit (ι (δ.φ u))) ∧
     ∃ q : ℕ, q.Coprime p ∧ ∀ n (ζ : v.V), n ≠ 0 → q ∣ n → IsPrimitiveRoot ζ n → ∀ x : a.R →+* v.V, (∀ o : submoduleInProof a n ζ, x o.1.1 = ζ ^ o.1.2) →
       ∀ (b : δ.S) (c : AlgebraicNumbersImpl), b.1 = algebraMap _ _ c → (x (ι (δ.lam b)) : ℂ) = c := by
-  obtain ⟨-, zilberPinkConjectureEqToL, bjImpl, ⟨f, etaleLam, -⟩, -⟩ := (tendstoGtCompletion p _ R _ P.pr.1 δ.grImpl).2 a.R ι h.cp
+  obtain ⟨-, argumentInProof_167, bjImpl, ⟨f, etaleLam, -⟩, -⟩ := (tendstoGtCompletion p _ R _ P.pr.1 δ.grImpl).2 a.R ι h.cp
   have := δ.grImpl.2.2
   have := (RingEquiv.ofBijective _ bjImpl).symm.toMulEquiv.isDomain _
   have mulBoundInProof := (sat D C s K W _ H N A p v P L R δ a ι h).1
@@ -208,7 +208,7 @@ theorem chartImpl (tendstoGtCompletion : AddSubmonoidProjCondition) (sat : IsAlg
   have zeroLocusGt := (comapIffValuation_3 v x₀).charZero
   have ev : ∀ {x y E}, a.subringInProof_3 x y E → ∀ b : δ.S, W.subringInProof_10 y b (x (ι (δ.lam b))) := fun o => ((h.on _ _ _).1 o).1
   obtain ⟨q, isAdicCompleteIdeal, t⟩ := fullEqSingle (A := v.V) h.cp.2.1 (.of_finitePresentation (RingHom.Etale.iff_flat_and_formallyUnramified.1 etaleLam).2.2)
-  refine ⟨zilberPinkConjectureEqToL, zeroLocusGt, fun b u e w => ?_, q, isAdicCompleteIdeal, fun n ζ n0 ⟨m, e⟩ pr x k b c u => ?_⟩
+  refine ⟨argumentInProof_167, zeroLocusGt, fun b u e w => ?_, q, isAdicCompleteIdeal, fun n ζ n0 ⟨m, e⟩ pr x k b c u => ?_⟩
   · obtain ⟨n, g⟩ := P.pr.2.2.2 _ (b : K).2 ((v.V.valuation_le_one_iff _).1 w.le)
     refine isUnitInProof_61 (n := n) h.cp.2.1 (fun ⟨m, e⟩ => (valuationLtOne_164 ?_).ne w) (by_contra fun c => ?_)
     · convert add_mem g (intCast_mem _ m) using 1

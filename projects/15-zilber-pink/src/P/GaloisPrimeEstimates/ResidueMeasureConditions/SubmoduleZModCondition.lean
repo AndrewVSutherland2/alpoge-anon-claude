@@ -11,7 +11,7 @@ open ArithmeticProofFramework.ZerosVariant
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 namespace PairMemDomUpperData
@@ -70,8 +70,8 @@ def SubmoduleZModCondition {ν : Type} [Fintype ν] (sc : UltrafilterTendstoAtTo
     (V : ν → MixedSampleSpace → 𝓞 L) (x : w.W.M.F) : Prop :=
   x.firstMoment = 0 ∧ w.IsHomogeneousSubalgebraCondition x sc.G sc.G sc.e ∧ sc.ω.EvalGtNcardCondition (1 / 10) fun P =>
     ∀ E : ν × (L ≃ₐ[ℚ] L) → MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), w.ScCondition P sc.n sc.τ E V →
-      dist (w.polynomialIdentity P x) (boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sc.n (a i) (E i)) ≤ sc.e
+      dist (w.polynomialIdentity P x) (boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sc.n (a i) (E i)) ≤ sc.e
 
 end PairMemDomUpperData
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

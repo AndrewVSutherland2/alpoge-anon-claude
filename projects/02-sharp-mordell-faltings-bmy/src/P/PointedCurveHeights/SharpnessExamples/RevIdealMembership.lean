@@ -6,7 +6,7 @@ namespace Arithmetic.MilnorWood.SharpnessExamples
 
 open NumberField Module Polynomial MeasureTheory Height IntermediateField
 open scoped LaurentSeries ENNReal Real
-open Arithmetic.MilnorWood.Field Arithmetic.MilnorWood.GenusImpl
+open Arithmetic.MilnorWood.Field Arithmetic.MilnorWood.PointedCurveNormalForms
 
 namespace revIdealMembership
 
@@ -80,14 +80,14 @@ lemma aevalInProof_2 (res : DerivationValuationSubringCondition) {g : ℕ} {G : 
 end revIdealMembership
 
 theorem revIdealMembership : HeightBelowElimConditionCondition_2 := by
-  intro rev idealMembership res fin isAlgebraicIff_2 low e r G N α β B hN hG hF
+  intro rev argumentInProof_477 res fin isAlgebraicIff_2 low e r G N α β B hN hG hF
   have idealAbsNorm_17 : (N : ℚ) ≠ 0 := Int.cast_ne_zero.mpr hN
   have hdegImpl : G.natDegree ≤ 2 * (e + 1) + 2 := by
     have := (hG ℚ idealAbsNorm_17).2.2.1
     rw [natDegree_map_eq_of_injective (RingHom.injective_int _)] at this
     omega
-  obtain ⟨e1, h1⟩ := idealMembership ℤ G N (fun κ _ ρ h => revIdealMembership.totalDegreeEqAeval_2 hG κ ρ h)
-  obtain ⟨e2, h2⟩ := idealMembership ℤ (reflect (2 * (e + 1) + 2) G) N
+  obtain ⟨e1, h1⟩ := argumentInProof_477 ℤ G N (fun κ _ ρ h => revIdealMembership.totalDegreeEqAeval_2 hG κ ρ h)
+  obtain ⟨e2, h2⟩ := argumentInProof_477 ℤ (reflect (2 * (e + 1) + 2) G) N
     (fun κ _ ρ h => revIdealMembership.reflectSeparable rev hG κ ρ h)
   set E := 2 * (e1 + e2) with hE
   set R : ℕ := (N ^ E).natAbs with hSubmoduleConditionEqMaxSubmodule

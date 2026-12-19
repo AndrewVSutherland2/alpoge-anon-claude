@@ -79,7 +79,7 @@ theorem subfieldClosure_11 : ValuationComapCondition_5 := by
   obtain ⟨a, ha, b, hb, hb1, hxb⟩ := hF x (Set.mem_univ x) (by rwa [Valuation.comap_apply])
   rw [Valuation.comap_apply] at hb1
   have haK := ((subringIffHuHcard l w K).1 (hsub ha)).2
-  have hValueEqZero_18 := ((subringIffHuHcard l w K).1 (hsub hb)).2
+  have argumentInProof_421 := ((subringIffHuHcard l w K).1 (hsub hb)).2
   have hmul : huHcard w (l x) * huHcard w (l b) = huHcard w (l a) := by
     rw [← huHcardIdentity_4 w hx hb1.le, ← map_mul, hxb]
   have hNeInProof : huHcard w (l b) ≠ 0 := fun h => by
@@ -89,6 +89,6 @@ theorem subfieldClosure_11 : ValuationComapCondition_5 := by
   have hx' : huHcard w (l x) = huHcard w (l a) * (huHcard w (l b))⁻¹ := by
     rw [← hmul, mul_inv_cancel_right₀ hNeInProof]
   rw [hx']
-  exact K.mul_mem haK (K.inv_mem hValueEqZero_18)
+  exact K.mul_mem haK (K.inv_mem argumentInProof_421)
 
 end Arithmetic.AbelianHeights.SmoothPlaces.FilterCondition_5

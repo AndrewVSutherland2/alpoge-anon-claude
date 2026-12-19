@@ -18,7 +18,7 @@ variable {D : Dt} {C : D.BaseBaseIsAlgebraicYData} {p : ℕ}
 def MvPolynomialTopCondition_162 : Prop := MvPolynomialTotalDegreeCondition_11 → MatrixSubMembershipCondition → MvPolynomialTopCondition_89
 def MvPolynomialTopCondition_139 : Prop := SubmoduleMatrixCondition_5 (naturalInProof_36 := (PureShimuraBounds.Y.mvPolynomialInProof_3 2)) (Sₜ := PureShimuraBounds.Y.EncArrTopEncData.top) fun {p} e _ => ∀ (R : Type) [CommRing R] (a : HasDerivAtCondition e.s.N e.s.m R) (x : R →+* e.w.V) (Z : MatrixMvPolynomialCondition e.s.N e.w.V),
   a.SubringLamCondition p e.H e.μ ⊤ → ad e.H.L _ Z ^ 3 = 0 → ∃ ψ : R →+* PowerSeries e.w.V, PowerSeries.constantCoeff.comp ψ = x ∧
-    (∀ c, (∀ i, a.d i c = 0) → ψ c = .C (x c)) ∧ SubMatrixRelEqCases e.tosubmoduleInProof_7 a.t a.A ψ ((p : e.w.V) • Z) ∧
+    (∀ c, (∀ i, a.d i c = 0) → ψ c = .C (x c)) ∧ HasFundamentalSolution e.tosubmoduleInProof_7 a.t a.A ψ ((p : e.w.V) • Z) ∧
     ∀ ev : PowerSeries e.w.V →ₐ[e.w.V] e.w.V, ∃ Y, PrimrecPrimrecRelCondition e.H a (Ideal.span {(p : e.w.V)}) x (ev.toRingHom.comp ψ) Y ∧
       AddSubgroupMonoEqZeroOfNegEqZeroOf e.H e.μ (Y * ex e.H ((ev .X * p) • Z))
 variable [Fact p.Prime] {e : padicAlgCl D C p}
@@ -30,9 +30,9 @@ def MvPolynomialTopCondition_66 : Prop := SubgroupTopCondition (naturalInProof_3
   ∀ (P : Pt e) h, KInProof P h → (∀ M k y E, subsemiringMvPolynomial M k P y E → matrixInProof_9 e.tosubmoduleInProof_7 (h⁻¹ * E) 0 y) ∧ ∀ Z, subringInProof_5 e 1 Z →
     (∃ Q, ElimInrCondition_2 P h Z Q) ∧ ∀ Q, ElimInrCondition_2 P h Z Q → KInProof Q (h * ex e.H Z) ∧ ∀ Q', ElimInrCondition_2 P h Z Q' → PadicFrobenius.Eq Q Q'
 def MvPolynomialTopCondition_135 : Prop := SubgroupTopCondition (naturalInProof_36 := (PureShimuraBounds.Y.mvPolynomialInProof_3 15)) (Sₜ := PureShimuraBounds.Y.EncArrTopEncData.top) fun {_ C p _} e _ => ∀ M k (P : Pt e) c h (σ : Type) [Finite σ] (F : c.R →+* MvPowerSeries σ e.w.V), subringInProof p M →
-  RelativeInequalityAt P c (MvPowerSeries.constantCoeff.comp F) h → ∀ i f₀, matrixInProof_3.OverSpecOpensData c i f₀ → ∀ κ f, SubfieldWittVectorCondition C e.v M κ f →
+  PresentedInChart P c (MvPowerSeries.constantCoeff.comp F) h → ∀ i f₀, matrixInProof_3.OverSpecOpensData c i f₀ → ∀ κ f, SubfieldWittVectorCondition C e.v M κ f →
     ∃ G : MvPowerSeries σ e.w.V, ∀ (ev : MvPowerSeries σ e.w.V →ₐ[e.w.V] e.w.V) Q h' y E, KillingFormToSubmoduleCondition P Q →
-      RelativeInequalityAt Q c (ev.toRingHom.comp F) h' → subsemiringMvPolynomial M k Q y E → matrixInProof_3.HasDerivAtCondition e.w C i y ∧ f y / C.θ 3 y i ^ κ = (ev G).1
+      PresentedInChart Q c (ev.toRingHom.comp F) h' → subsemiringMvPolynomial M k Q y E → matrixInProof_3.HasDerivAtCondition e.w C i y ∧ f y / C.θ 3 y i ^ κ = (ev G).1
 def MvPolynomialTopCondition_142 : Prop := SubgroupTopCondition (naturalInProof_36 := (PureShimuraBounds.Y.mvPolynomialInProof_3 16)) (Sₜ := PureShimuraBounds.Y.EncArrTopEncData.top) fun {_ C p _} e _ => ∀ M k (P : Pt e) h y E Z w, subringInProof p M → KInProof P h → subsemiringMvPolynomial M k P y E → subringInProof_5 e 1 Z →
   addSubgroupInProof e.tosubmoduleInProof_7 (h⁻¹ * E) Z w → ∃ i, matrixInProof_3.HasDerivAtCondition e.w C i y ∧ ∀ κ f, SubfieldWittVectorCondition C e.v M κ f → ∃ S : PowerSeries e.w.V,
     SubringDerivationMvPowerSeriesData (fun z => f (w z) / C.θ 3 (w z) i ^ κ) (S.map e.w.V.subtype) ∧ ∀ (ev : PowerSeries e.w.V →ₐ[e.w.V] e.w.V) Q y' E',

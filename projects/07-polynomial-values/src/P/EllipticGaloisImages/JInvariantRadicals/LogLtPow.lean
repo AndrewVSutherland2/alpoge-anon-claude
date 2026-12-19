@@ -28,8 +28,8 @@ theorem logLtPow {d : ℕ} (hd : 1 ≤ d) {X : ℝ} (hX : 10 ^ 50 * d ≤ X) {p 
     have h : 80 * d * 8 = 640 * d := by ring
     rw [h]
     exact hp
-  have differentiableOnEqExp := logLePow_32 hp1 (8 * d + 3)
-  rw [← hq] at differentiableOnEqExp
+  have argumentInProof_397 := logLePow_32 hp1 (8 * d + 3)
+  rw [← hq] at argumentInProof_397
   have hc : (8 * ((8 * d + 3 : ℕ) : ℝ)) ≤ X := by
     push_cast
     have hLamEqZeroLe : (88 : ℝ) ≤ 10 ^ 50 := by norm_num
@@ -38,7 +38,7 @@ theorem logLtPow {d : ℕ} (hd : 1 ≤ d) {X : ℝ} (hX : 10 ^ 50 * d ≤ X) {p 
   have hcXImpl : (8 * ((8 * d + 3 : ℕ) : ℝ)) ^ (8 * d + 3) ≤ X ^ (11 * d) :=
     (pow_le_pow_left₀ hc0 hc _).trans (pow_le_pow_right₀ hX1 (by omega))
   have hFinrankIdentity_3 : log p ^ (8 * d + 3) ≤ X ^ (11 * d) * q :=
-    differentiableOnEqExp.trans (mul_le_mul_of_nonneg_right hcXImpl hq0Impl.le)
+    argumentInProof_397.trans (mul_le_mul_of_nonneg_right hcXImpl hq0Impl.le)
   have expInProof_148 : X ^ (65 * d) * X ^ (11 * d) ≤ X ^ (80 * d) := by
     rw [← pow_add]
     exact pow_le_pow_right₀ hX1 (by omega)

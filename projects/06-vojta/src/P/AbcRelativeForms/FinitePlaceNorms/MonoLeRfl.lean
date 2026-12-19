@@ -23,7 +23,7 @@ private theorem powBoundInProof_680 (hx : x ≤ M ^ i) (j : ℕ) : x ^ j ≤ M ^
 
 end ContainsSpecialLinearTopCondition
 
-section CoeffCondition
+section Auxiliary
 variable {a s : ℕ} {G : ℕ → ℕ}
 
 private theorem addBound_9 (hG : MonotoneCondition a G) {b x E : ℕ} (hE : E ≤ 100) (hx : x ≤ (a + b + 2) ^ E) :
@@ -69,7 +69,7 @@ private theorem powBoundInProof_912 {i : ℕ} : 8 ≤ (a + G^[i] s + 2) ^ 3 := b
   norm_num at this
   exact this
 
-end CoeffCondition
+end Auxiliary
 
 theorem monoLeRfl_5 : EffectiveFormCondition_2 := by
   intro a G G' hS s n k c N hn hk hc hN

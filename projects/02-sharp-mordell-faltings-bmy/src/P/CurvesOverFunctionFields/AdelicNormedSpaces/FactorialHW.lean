@@ -64,14 +64,14 @@ theorem inlBound_2 (hB : ElimInrCondition L t) (hSub : VSubmoduleCondition) (isW
     show f x ∈ Ω ∙ y
     rw [LinearMap.mem_ker.mp (hkf.symm ▸ hx : x ∈ LinearMap.ker f)]
     exact Submodule.zero_mem _
-  have hPolynomialEqZero_2 : SubmoduleSpanCondition_2 ν G := hSub L Ω t hB V V V ν W G hW hAevalNeZero_5
+  have argumentInProof_417 : SubmoduleSpanCondition_2 ν G := hSub L Ω t hB V V V ν W G hW hAevalNeZero_5
   have hGEqMvPolynomial : G.map f = Ω ∙ y := by
     refine le_antisymm ((Submodule.map_mono inf_le_right).trans (Submodule.map_comap_le _ _)) ?_
     rw [Submodule.span_singleton_le_iff_mem]
     obtain ⟨x, hx, hxy⟩ := hy
     exact ⟨x, ⟨hx, show f x ∈ Ω ∙ y by rw [hxy]; exact Submodule.mem_span_singleton_self y⟩, hxy⟩
   have hEBound_2 : G ⊓ LinearMap.ker f = H := by rw [hkf]; exact inf_eq_right.mpr hHG
-  obtain ⟨-, logSc⟩ := quotInProof_4 L Ω t hB V (V ⧸ H) V ν f G hPolynomialEqZero_2
+  obtain ⟨-, logSc⟩ := quotInProof_4 L Ω t hB V (V ⧸ H) V ν f G argumentInProof_417
   rw [hEBound_2, hGEqMvPolynomial] at logSc
   have hcong : integralIdentity_2 (fun b => adjoinRootMaximalIdeal (ν b) f G) (Ω ∙ y) = integralIdentity_2 (fun b => adjoinRootMaximalIdeal (ν b) f W) (Ω ∙ y) := by
     refine integralIdentityIdentity_11 fun b z hz => ?_

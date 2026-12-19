@@ -83,7 +83,7 @@ theorem submoduleEqAdjoin (d : ∀ W, SiegelModularVarieties.F.ClosedImpl D'.X �
 end
 
 omit v in
-theorem submoduleSpanInclusion {n m : ℕ} (L : LieLattice n) (L' : LieLattice m) (P) : subringEqOver L L' P ⊆ submoduleSpanInProof_9 L L' P := by
+theorem submoduleSpanInclusion {n m : ℕ} (L : LieLattice n) (L' : LieLattice m) (P) : lieMapImages L L' P ⊆ submoduleSpanInProof_9 L L' P := by
   rintro _ ⟨U, φ, ⟨a, b⟩, c, rfl⟩
   refine ⟨U.map (LinearMap.id.prod φ.mulVecLin), ?_, ?_, fun t ⟨s, _, k⟩ => ?_⟩
   · rintro _ ⟨s, u, rfl⟩ _ ⟨t, w, rfl⟩
@@ -113,13 +113,13 @@ theorem elimBoundBound {e : Fin D.n ⊕ Fin D'.n ≃ Fin E.n} (h : SubgroupZModC
     exact neg_eq_zero.1 ((L.mulVecLinApplyMulVecMulVecEq w s.2).symm.trans (by rw [this, mulVec_zero]))
 include zp in
 theorem submoduleSpanInterSubsetInterLeft (h : subringInProof D Γ 𝓕) : PtsClosedConditionCondition D.L D.y₀ Γ := fun m L' P p V w => by
-  suffices k : MvPolynomialEvalCondition_8 D.L D.y₀ Γ (submoduleSpanInProof_9 D.L L' P) V → IsLeastCondition_2 D.L D.y₀ Γ V from
+  suffices k : DenseWithin D.L D.y₀ Γ (submoduleSpanInProof_9 D.L L' P) V → IsLeastCondition_2 D.L D.y₀ Γ V from
     ⟨fun d => k fun W c l => d W c ((inter_subset_inter_left _ (submoduleSpanInclusion _ _ P)).trans l), k⟩
   obtain ⟨E, e, valuationLtOne_3⟩ := pderivEqTotalDegree ⟨m, L', P, p⟩ D
   have a := isIntegralDistinct v.lv ((v.ixImpl ⟨m, L', P, p⟩).1 3 three_pos)
   obtain ⟨Δ, g, b⟩ := existsThreePosProd valuationLtOne_3 v a h.ar
   unfold Subvariety at w
-  unfold MvPolynomialEvalCondition_8 IsLeastCondition_2
+  unfold DenseWithin IsLeastCondition_2
   rw [h.e] at w ⊢
   rw [submoduleSubmoduleIdentity_5]
   exact fun d => submoduleEqAdjoin v zp valuationLtOne_3 g (maxIdentity v a) h (maxIdentity v b) (algebraMapIdentity _) w fun W c l => d W c fun y t =>

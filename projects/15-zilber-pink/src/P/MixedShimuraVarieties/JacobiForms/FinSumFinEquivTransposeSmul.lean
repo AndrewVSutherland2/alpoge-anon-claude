@@ -12,12 +12,12 @@ theorem invNeZeroSmulSmul {κ : Type} {x y : κ → ℂ} (h : IdealIndRenameBind
   let ⟨s, a, b⟩ := h; ⟨s⁻¹, inv_ne_zero a, by rw [b, inv_smul_smul₀ a]⟩
 theorem mulNeZeroSmulSmul {κ : Type} {x y z : κ → ℂ} (h : IdealIndRenameBindData x y) (h' : IdealIndRenameBindData y z) : IdealIndRenameBindData x z :=
   let ⟨s, a, b⟩ := h; let ⟨t, c, d⟩ := h'; ⟨t * s, mul_ne_zero c a, by rw [d, b, mul_smul]⟩
-theorem LstSubgroupCondition.isAlgebraicValuation (H : LstSubgroupCondition) {γ : submoduleAddSubmonoid (g + r)} {T : Pt (g + r)} (a : baseVarInProof γ) (t : T ∈ detEqUniv g r) :
+theorem LstSubgroupCondition.isAlgebraicValuation (H : LstSubgroupCondition) {γ : submoduleAddSubmonoid (g + r)} {T : Pt (g + r)} (a : baseVarInProof γ) (t : T ∈ upperLeftSiegelDomain g r) :
     arithmeticActionImpl γ.1 (arithmeticActionImpl γ⁻¹.1 T) = T ∧ arithmeticActionImpl γ⁻¹.1 (arithmeticActionImpl γ.1 T) = T :=
   ⟨by rw [← H.addMemIsUnitNonsingInvIff (baseVarInProof.fderivIdentity a) a t, mul_inv_cancel, colIdentityMemValuationSubring.arithmeticActionEqEval H.l2Impl],
     by rw [← H.addMemIsUnitNonsingInvIff a (baseVarInProof.fderivIdentity a) t, inv_mul_cancel, colIdentityMemValuationSubring.arithmeticActionEqEval H.l2Impl]⟩
 def aevalEqU (H : LstSubgroupCondition) {κ : Type} (θ : Pt (g + r) → κ → ℂ) : Subgroup (submoduleAddSubmonoid (g + r)) where
-  carrier := {γ | baseVarInProof γ ∧ ∀ T ∈ detEqUniv g r, IdealIndRenameBindData (θ T) (θ (arithmeticActionImpl γ.1 T))}
+  carrier := {γ | baseVarInProof γ ∧ ∀ T ∈ upperLeftSiegelDomain g r, IdealIndRenameBindData (θ T) (θ (arithmeticActionImpl γ.1 T))}
   one_mem' := ⟨baseVarInProof.ackMembership, fun T _ => by rw [colIdentityMemValuationSubring.arithmeticActionEqEval H.l2Impl]; exact oneNeZeroOneSmul _⟩
   mul_mem' := fun a b => ⟨baseVarInProof.mul a.1 b.1, fun T t => by
     rw [H.addMemIsUnitNonsingInvIff b.1 a.1 t]; exact mulNeZeroSmulSmul (b.2 T t) (a.2 _ (H.aevalMemO b.1 t))⟩
@@ -57,9 +57,9 @@ theorem tIdentity_3 {t u : ℚ} (h : t * u = 1) (T : Pt (g + r)) : aevalEqPolyno
 theorem castMatrixEq (t : ℚ) (μ : subalgebraInProof_3 r ℚ) (S : Pt r) : charPIsLocalRing μ ((t : ℂ) • S) = charPIsLocalRing (t • μ) S := by
   have : (t • μ).map (Rat.cast : ℚ → ℂ) = (t : ℂ) • μ.map Rat.cast := by ext i j; simp
   rw [charPIsLocalRing, charPIsLocalRing, this, Matrix.mul_smul, Matrix.smul_mul]
-theorem LstSubgroupCondition.pullIdentity_8 (H : LstSubgroupCondition) (t : ℚ) {T : Pt (g + r)} (h : T ∈ detEqUniv g r) : aevalEqPolynomial_2 t T ∈ detEqUniv g r ∧ rankLeMinpoly (aevalEqPolynomial_2 t T) = rankLeMinpoly T ∧
+theorem LstSubgroupCondition.pullIdentity_8 (H : LstSubgroupCondition) (t : ℚ) {T : Pt (g + r)} (h : T ∈ upperLeftSiegelDomain g r) : aevalEqPolynomial_2 t T ∈ upperLeftSiegelDomain g r ∧ rankLeMinpoly (aevalEqPolynomial_2 t T) = rankLeMinpoly T ∧
     ssImpl (aevalEqPolynomial_2 t T) = ((t * t : ℚ) : ℂ) • ssImpl T ∧ aevalEqPolynomial_2 t T = pull (t • 1) T ∧
-    ∀ S, aevalEqPolynomial_2 t (T + distBound_6 g S) = aevalEqPolynomial_2 t T + distBound_6 g (((t * t : ℚ) : ℂ) • S) := by
+    ∀ S, aevalEqPolynomial_2 t (T + lowerRightBlock g S) = aevalEqPolynomial_2 t T + lowerRightBlock g (((t * t : ℚ) : ℂ) • S) := by
   obtain ⟨τ, hτ, v, s, hs, rfl⟩ := H.rep h
   have q1Impl : matrixInProof_12 (matrixInProof_4 (1 : subalgebraInProof_3 r ℚ)) = 1 ∧ matrixInProof_4 (1 : subalgebraInProof_3 r ℚ) = 1 := by simp [matrixInProof_12, matrixInProof_4]
   rw [pull, mulIdentity_574, H.subIsSymmEq hτ v hs, H.morGtEqV hτ v hs, H.sIdentity_12 hτ v hs]
@@ -84,7 +84,7 @@ theorem LstSubgroupCondition.arithmeticActionIdentity_132 (H : LstSubgroupCondit
 theorem matrixIdentity_978 {m n : Type} (N : ℕ) (b : Matrix m n ℤ) : matrixInProof_81 ((N : ℤ) • b) = (N : ℚ) • matrixInProof_81 b := by
   ext i j; simp only [matrixInProof_81, Matrix.map_apply, Matrix.smul_apply, smul_eq_mul, Int.cast_mul, Int.cast_natCast]
 theorem LstSubgroupCondition.integralIdentityIdentity_2 (H : LstSubgroupCondition) {N : ℕ} (inlInr_2 : 0 < N) {γ δ : submoduleAddSubmonoid (g + r)} {γ₀ b c} (d : ProjectiveVarietiesCondition_5 δ γ₀ b c)
-    (e : ProjectiveVarietiesCondition_5 γ γ₀ ((N : ℤ) • b) (((N : ℚ) * N) • c)) {T : Pt (g + r)} (h : T ∈ detEqUniv g r) :
+    (e : ProjectiveVarietiesCondition_5 γ γ₀ ((N : ℤ) • b) (((N : ℚ) * N) • c)) {T : Pt (g + r)} (h : T ∈ upperLeftSiegelDomain g r) :
     aevalEqPolynomial_2 (N : ℚ)⁻¹ (arithmeticActionImpl γ.1 T) = arithmeticActionImpl δ.1 (aevalEqPolynomial_2 (N : ℚ)⁻¹ T) := by
   obtain ⟨τ, hτ, v, s, hs, rfl⟩ := H.rep h
   have n : (N : ℚ) ≠ 0 := Nat.cast_ne_zero.2 inlInr_2.ne'
@@ -123,7 +123,7 @@ theorem LstSubgroupCondition.lift (H : LstSubgroupCondition) (N : ℕ) {δ : sub
   · exact k 0 (by simpa using a)
   · exact k 0 (by simpa [Matrix.one_apply] using a)
 theorem LstSubgroupCondition.drop (H : LstSubgroupCondition) {N : ℕ} (inlInr_2 : 0 < N) {γ : submoduleAddSubmonoid (g + r)} (p : baseVarInProof γ) (h : CoreCondition (N * N) γ.1 1) :
-    ∃ δ, baseVarInProof δ ∧ ∀ T ∈ detEqUniv g r, aevalEqPolynomial_2 (N : ℚ)⁻¹ (arithmeticActionImpl γ.1 T) = arithmeticActionImpl δ.1 (aevalEqPolynomial_2 (N : ℚ)⁻¹ T) := by
+    ∃ δ, baseVarInProof δ ∧ ∀ T ∈ upperLeftSiegelDomain g r, aevalEqPolynomial_2 (N : ℚ)⁻¹ (arithmeticActionImpl γ.1 T) = arithmeticActionImpl δ.1 (aevalEqPolynomial_2 (N : ℚ)⁻¹ T) := by
   obtain ⟨γ₀, b, c, d⟩ := H.mulEqSubring p
   have n : (N : ℚ) * N ≠ 0 := by positivity
   have k : ∀ i j, i ≠ j → ((N * N : ℕ) : ℤ) ∣ γ.1 (e3Impl g r i) (e3Impl g r j) := fun i j e => by

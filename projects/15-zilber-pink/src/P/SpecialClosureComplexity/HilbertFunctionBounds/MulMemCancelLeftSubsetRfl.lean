@@ -24,8 +24,8 @@ theorem submoduleSubmoduleDistinct (dg : BinaryPolynomialIsAlgClosedCondition) (
     ∀ k j (g : Fin (δ * (k + 1) ^ D.minpolyIdentity U x + 1) → MatrixMvPolynomialCondition D.n ℝ → ℂ), ∀ h ∈ finiteDimensionalAdjoin D Γ j, (∃ y ∈ D.submoduleSubmodule U x, h y ≠ 0) →
       (∀ i, g i ∈ finiteDimensionalAdjoin D Γ (j + w * k) ∧ ∃ P : Polynomial (MvPolynomial (Fin r) ℂ), P.Monic ∧ ∀ y ∈ D.submoduleSubmodule U x, ∀ t : ℂ, h y ≠ 0 →
         P.eval₂ (eval (t • z y)) (t ^ k * g i y / h y) = 0) → ∃ a : _ → ℂ, a ≠ 0 ∧ ∀ y ∈ D.submoduleSubmodule U x, ∑ i, a i * g i y = 0 := by
-  obtain ⟨-, -, -, finsuppStrictBound, wd⟩ := E.pos
-  obtain ⟨δ, C, -, a, c⟩ := dg _ _ (finiteDimensionalAdjoin D Γ) _ z w _ δ₀ C₀ (grImpl D Γ) (mulEqZeroImp (addBound_3 D U x h).2.2.2.2.2.2.2.1 ⟨x, yMemSubmoduleSubmodule_2 h.1⟩) finsuppStrictBound
+  obtain ⟨-, -, -, argumentInProof_399, wd⟩ := E.pos
+  obtain ⟨δ, C, -, a, c⟩ := dg _ _ (finiteDimensionalAdjoin D Γ) _ z w _ δ₀ C₀ (grImpl D Γ) (mulEqZeroImp (addBound_3 D U x h).2.2.2.2.2.2.2.1 ⟨x, yMemSubmoduleSubmodule_2 h.1⟩) argumentInProof_399
     (fun i => baseSubMembershipSubset L.2.2.2 (E.isHomogeneousIdentity i)) (fun k f a => (E.int M k f L.1 (baseSubMembershipSubset L.2.2.1 a)).imp fun P p =>
       ⟨p.1, fun m => (p.2.1 m).1, fun y m => p.2.2 y m.1⟩) (ind D 3 w r z Δ U x E h) b
   have k : ∀ t ≤ Δ + D.n, t ^ D.minpolyIdentity U x ≤ (Δ + D.n) ^ D.n := fun t a =>
@@ -34,11 +34,11 @@ theorem submoduleSubmoduleDistinct (dg : BinaryPolynomialIsAlgClosedCondition) (
     (Nat.le_add_left _ _)))) (k w (by omega))).trans_eq (by rw [two_mul, pow_add]))), c⟩
 
 theorem generalTypeAdjoin_2 (ub : FinrankAddSubgroupCondition) (dg : BinaryPolynomialIsAlgClosedCondition) (ind : BallAlgebraicIndependentCondition) (boundedDegreePolynomial : SubringBaseCondition) (al : CharZeroFamCondition) (addBound_3 : F.LieSubmoduleCondition) (arrGt : F.IsOpenSubmoduleSubmoduleCondition) : MemPtsSubMembershipCondition_2 := by
-  intro D w r z Δ Γ M U x d s E L h dl evalEqFderiv
+  intro D w r z Δ Γ M U x d s E L h dl argumentInProof_463
   classical
   obtain ⟨y₀, -, y0Impl, gen⟩ := arrGt D U x _ h isOpen_univ ⟨x, trivial, yMemSubmoduleSubmodule_2 h.1⟩
   obtain ⟨M0, M3Impl, l1, l2Impl⟩ := id L
-  obtain ⟨Q, _, ρ, r1, r2, -⟩ := effectiveFaltingsIffRoot M0 le_rfl (le_refl (D.subMembership 3))
+  obtain ⟨Q, _, ρ, r1, r2, -⟩ := exists_finite_cosetReps M0 le_rfl (le_refl (D.subMembership 3))
   obtain ⟨P, hP⟩ : ∃ P : memPts D.n → Prop, ∀ γ, P γ ↔ ∃ g ∈ Γ, arithmeticAction (g * γ) '' D.submoduleSubmodule U x = D.submoduleSubmodule U x := ⟨_, fun _ => Iff.rfl⟩
   have p1 : ∀ g ∈ Γ, ∀ γ, P (g * γ) → P γ := fun g a γ p =>
     let ⟨g', b, e⟩ := (hP _).1 p; (hP _).2 ⟨g' * g, mul_mem b a, by rwa [mul_assoc]⟩
@@ -77,14 +77,14 @@ theorem generalTypeAdjoin_2 (ub : FinrankAddSubgroupCondition) (dg : BinaryPolyn
     (fun m => powMemAddSubmonoid 1 (one_mem _) ((hP _).2 ⟨1, one_mem _, by rw [one_mul, PureShimura.L.arithmeticActionEqEval]⟩) (by rwa [arithmeticActionEqEval]))
     fun γ u => (em (P γ)).symm.imp (fun n y m => (hZImpl _).2 ⟨γ, u, n, m⟩) fun p => by
       obtain ⟨g, a, e⟩ := (hP _).1 p
-      obtain ⟨t, t1, t2⟩ := evalEqFderiv _ (mul_mem (l2Impl a) u) e
+      obtain ⟨t, t1, t2⟩ := argumentInProof_463 _ (mul_mem (l2Impl a) u) e
       exact ⟨t, Finset.mem_filter.2 ⟨t1, inv_mem_iff.1 ((mul_mem_cancel_left (mul_mem (l2Impl a) u)).1 (l2Impl t2)),
         (hP _).2 ⟨_, t2, by rwa [inv_mul_cancel_right]⟩⟩, (mul_mem_cancel_left a).1 (by rwa [← mul_assoc])⟩
   obtain ⟨δ, -, a, b, -⟩ := submoduleSubmoduleDistinct dg ind addBound_3 E L h (δ₀ := s.card * d) (C₀ := C + 1) fun k => sumDistinctLtSuccOfLe (hC k _ (dl _))
     subset_rfl subset_rfl ((Nat.mul_le_mul_right _ (Finset.card_filter_le _ _)).trans_eq (mul_assoc _ _ _).symm)
   exact fun k => sumDistinctLtSuccOfLe (b k) subset_rfl subset_rfl (Nat.mul_le_mul_right _ (a.trans_eq (mul_assoc _ _ _).symm))
 
-theorem logLeFinrank (k3 : SiegelModularVarieties.F.subgroupInProof_7) (p2 : SiegelModularVarieties.F.BinaryPolynomialImpl) {A κ : Type} [Fintype κ] {X W : Set A} {θ : A → κ → ℂ} {𝒯} (h : SiegelModularVarieties.F.ModelInProof X θ 𝒯)
+theorem logLeFinrank (k3 : SiegelModularVarieties.F.subgroupInProof_7) (p2 : SiegelModularVarieties.F.GenericPointDimEqTrdeg) {A κ : Type} [Fintype κ] {X W : Set A} {θ : A → κ → ℂ} {𝒯} (h : SiegelModularVarieties.F.ModelInProof X θ 𝒯)
     (s : SiegelModularVarieties.F.Subvariety X (isHomogeneousIdentity θ) W) {𝒞 : Set (Set A)} (c : 𝒞.Countable) (cl : ∀ Y ∈ 𝒞, SiegelModularVarieties.F.ClosedImpl X (isHomogeneousIdentity θ) Y) (le : W ⊆ ⋃₀ 𝒞) :
     ∃ Y ∈ 𝒞, W ⊆ Y := by
   choose! t ht using fun Y m => ((k3 A κ X θ).1 Y (cl Y m)).1
@@ -130,7 +130,7 @@ theorem existsSubMembership_3 (cn : BasisAevalIdentityCondition) (c : MatrixIsOp
   · rw [show matrixInProof_4 (δ j) *ᵥ y = _ from e, show z (arithmeticAction γ y) a = _ from (E.isHomogeneousIdentity a).2 γ g y m,
       show z (arithmeticAction γ y) b = _ from (E.isHomogeneousIdentity b).2 γ g y m]
     ring
-theorem maximalGtClosedCondition (al : CharZeroFamCondition) (k3 : SiegelModularVarieties.F.subgroupInProof_7) (p2 : SiegelModularVarieties.F.BinaryPolynomialImpl) (M0 : 0 < M) (M3Impl : 3 ∣ M) {κ : Type} [Fintype κ]
+theorem maximalGtClosedCondition (al : CharZeroFamCondition) (k3 : SiegelModularVarieties.F.subgroupInProof_7) (p2 : SiegelModularVarieties.F.GenericPointDimEqTrdeg) (M0 : 0 < M) (M3Impl : 3 ∣ M) {κ : Type} [Fintype κ]
     {θ : MatrixMvPolynomialCondition D.n ℝ → κ → ℂ} {𝒯} (b : D.Base M θ 𝒯) (m : x ∈ D.X) (h : ∀ j, valuationStrictBound D (δ j) x = x) :
     Maximal (fun W => SiegelModularVarieties.F.Subvariety D.X (isHomogeneousIdentity θ) W ∧ W ⊆ ZsImpl δ) (fixedFieldMemIcc (D.subMembership M) (D.submoduleSubmodule (linearMapKer δ) x)) := by
   have A := al D M _ θ 𝒯 M0 M3Impl b
@@ -188,12 +188,12 @@ theorem mulMembership (ad : SpanBoundMvPolynomialCondition) {A κ ι : Type} [Fi
     _ = _ := by rw [mul_pow, Nat.succ_eq_add_one]; ring
 
 theorem toRingEquivIdentity (cn : BasisAevalIdentityCondition) (ch : MonodromyFramework.BasisDifferentiableCondition) (elimInProof_5 : CutOutInWeightRowCondition) (ad : SpanBoundMvPolynomialCondition) (dg : BinaryPolynomialIsAlgClosedCondition) (ind : BallAlgebraicIndependentCondition) (boundedDegreePolynomial : SubringBaseCondition) (al : CharZeroFamCondition) (addBound_3 : F.LieSubmoduleCondition)
-    (k3 : SiegelModularVarieties.F.subgroupInProof_7) (p2 : SiegelModularVarieties.F.BinaryPolynomialImpl) : MatrixDepGtCondition := by
+    (k3 : SiegelModularVarieties.F.subgroupInProof_7) (p2 : SiegelModularVarieties.F.GenericPointDimEqTrdeg) : MatrixDepGtCondition := by
   refine fun n s => ⟨n * n * s + n + (n.factorial + 2 * n + (1 + n ^ 2 + 3 * n ^ 2)), fun D w r z Δ N M m x δ nn E M0 natDegreeBound h inj => ?_⟩
   classical
   obtain ⟨c, -⟩ := ch D
   have M3Impl := (dvd_mul_right 3 _).trans natDegreeBound
-  obtain ⟨-, -, -, finsuppStrictBound, wd⟩ := E.pos
+  obtain ⟨-, -, -, argumentInProof_399, wd⟩ := E.pos
   obtain ⟨_, θ, 𝒯, b⟩ := boundedDegreePolynomial D M M0 M3Impl
   obtain ⟨K, G⟩ := existsSubMembership b
   have I := fun i j => subsemiringDep_7 ((h i).2 j).2.1.2.1.isUnit ((h i).2 j).1.1 ((h i).2 j).1.2
@@ -206,7 +206,7 @@ theorem toRingEquivIdentity (cn : BasisAevalIdentityCondition) (ch : MonodromyFr
     exact ⟨β, b1Impl, by rw [b2Impl, nonsing_inv_mul_cancel_right _ _ (isUnitDet_4 (I i j))]⟩
   have am := fun i => colIdentitySubmoduleIff (I i) (h i).1 fun j => ((h i).2 j).2.2
   have valuationBound := fun i => maximalGtClosedCondition (I i) (l i) al k3 p2 M0 M3Impl b (h i).1 fun j => ((h i).2 j).2.2
-  have zilberPinkConjectureEqToL := fun i => (al D M _ θ 𝒯 M0 M3Impl b _ _ (L.submoduleSpanInduction (am i))).2
+  have argumentInProof_167 := fun i => (al D M _ θ 𝒯 M0 M3Impl b _ _ (L.submoduleSpanInduction (am i))).2
   obtain ⟨t1, t2⟩ := al D M _ θ 𝒯 M0 M3Impl b ⊤ D.y₀ ⟨AutomorphicForms.P.mvPolynomialEqSum, fun _ _ _ _ => trivial, fun _ _ => L.yMemSubmodule⟩
   rw [show fixedFieldMemIcc (D.subMembership M) (D.submoduleSubmodule ⊤ D.y₀) = D.X from Set.Subset.antisymm (by rintro _ ⟨γ, g, y, n, rfl⟩; exact addSubgroupMembership g n.1)
     fun y n => xMembership ⟨n, L.yMemSubmodule⟩] at t1 t2
@@ -215,7 +215,7 @@ theorem toRingEquivIdentity (cn : BasisAevalIdentityCondition) (ch : MonodromyFr
       e (Δ * M ^ D.n ^ 2 * ((w + w) * w + 1) ^ D.minpolyIdentity ⊤ D.y₀ ^ 2) := fun i e => by
     obtain ⟨T, u, v⟩ := existsSubMembership_3 (I i) (l i) cn c E M3Impl
     rw [← v, ← t2]
-    refine elimInProof_5 _ _ _ θ 𝒯 _ K G _ T _ w _ e t1 (fun k f a => by_contra fun n => ?_) u (by omega) finsuppStrictBound fun y n => ?_
+    refine elimInProof_5 _ _ _ θ 𝒯 _ K G _ T _ w _ e t1 (fun k f a => by_contra fun n => ?_) u (by omega) argumentInProof_399 fun y n => ?_
     · refine (E.dim M k _ f M0 a (Fintype.linearIndependent_iff.2 fun t e => congrFun (by_contra fun t0 => n ⟨t, t0, fun y m =>
         (Finset.sum_apply (⟨y, m⟩ : D.X) Finset.univ fun i => t i • fun y : D.X => f i y).symm.trans (congrFun e _)⟩))).not_gt ?_
       rw [t2, de]
@@ -223,7 +223,7 @@ theorem toRingEquivIdentity (cn : BasisAevalIdentityCondition) (ch : MonodromyFr
     · obtain ⟨a, a0⟩ := Function.ne_iff.1 fun e : z y = 0 => (E.spanBoundLeK y n).elim fun a h => h.1 (by rw [e, dotProduct_zero])
       exact ⟨_, baseSubMembershipSubset (subMembershipLePow M3Impl) (E.isHomogeneousIdentity a), a0⟩
   choose d C _ d1 d2 _ using fun i => submoduleSubmoduleDistinct dg ind addBound_3 E ⟨M0, M3Impl, le_rfl, subMembershipLePow M3Impl⟩ (L.submoduleSpanInduction (am i)) fun k =>
-    sumDistinctLtSuccOfLe (cardMemIdeal i _ k) subset_rfl (fun y n => ⟨_, ⟨zilberPinkConjectureEqToL i, valuationBound i⟩, xMembership n⟩) le_rfl
+    sumDistinctLtSuccOfLe (cardMemIdeal i _ k) subset_rfl (fun y n => ⟨_, ⟨argumentInProof_167 i, valuationBound i⟩, xMembership n⟩) le_rfl
   refine ⟨d, ?_, fun i => ⟨am i, d1 i⟩⟩
   haveI : NeZero M := ⟨M0.ne'⟩
   obtain ⟨Y, hY⟩ : ∃ Y, Y = Δ + M + 2 := ⟨_, rfl⟩
@@ -252,7 +252,7 @@ theorem toRingEquivIdentity (cn : BasisAevalIdentityCondition) (ch : MonodromyFr
   refine (mulMembership (w := w) (C := C) ad G _ (fun i u => ?_) (cardMemIdeal i₀ (D.minpolyIdentity (linearMapKer (δ i₀)) (x i₀)))
     (W := fun i => fixedFieldMemIcc (D.subMembership M) (D.submoduleSubmodule (linearMapKer (δ i)) (x i)))).trans ?_
   · obtain ⟨e1, e2⟩ := k i ((Prod.ext_iff.1 (Finset.mem_filter.1 u).2).imp_right (congrArg Fin.val))
-    refine ⟨(valuationBound i).1.1, Set.subset_sUnion_of_mem ⟨(zilberPinkConjectureEqToL i).trans e1, e2 ▸ valuationBound i⟩, fun j v le => inj (le.antisymm ((valuationBound i).2
+    refine ⟨(valuationBound i).1.1, Set.subset_sUnion_of_mem ⟨(argumentInProof_167 i).trans e1, e2 ▸ valuationBound i⟩, fun j v le => inj (le.antisymm ((valuationBound i).2
       ⟨(valuationBound j).1.1, (valuationBound j).1.2.trans ((k j ((Prod.ext_iff.1 (Finset.mem_filter.1 v).2).imp_right
         (congrArg Fin.val))).2.trans e2.symm).le⟩ le)), fun t => ?_⟩
     rw [← e1]

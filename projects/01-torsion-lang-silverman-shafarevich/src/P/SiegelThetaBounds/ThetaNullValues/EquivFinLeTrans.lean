@@ -168,8 +168,8 @@ theorem equivFinLeTrans (sc : ContainsSpecialLinearCharZero_7) (re : GaloisOrbit
   have R2Impl : 2 ≤ R := le_trans (by norm_num) hR
   obtain ⟨r, X, L, _, _, _, T, ξ, ev, N, -, injectiveNeSubmatrix, logLeSubmodule, minpolyIdentity⟩ := C2Impl ℂ (S ∘ e.symm) R R2Impl
   rw [addIdentity_3] at C1
-  have hb : 9 * X ^ 3 ≤ E 5 R := polynomialIdentity_2 hR (Le.mono (j := 5) (Le.mul Le.ackBound (Le.pow (Le.lamInProof_2 logLeSubmodule
-    (Le.pow (Le.subInProof_2 (rBound 4 R)) (Le.subInProof_2 C1))) Le.ackBound)))
+  have hb : 9 * X ^ 3 ≤ E 5 R := polynomialIdentity_2 hR (Le.mono (j := 5) (Le.mul Le.of_le_65536 (Le.pow (Le.lamInProof_2 logLeSubmodule
+    (Le.pow (Le.subInProof_2 (rBound 4 R)) (Le.subInProof_2 C1))) Le.of_le_65536)))
   have finrankIdentity_2 : ∀ {σ τ : Type} (k : σ → τ) (p : MvPolynomial σ ℤ) D B, submoduleInProof_10 p D B → submoduleInProof_10 (rename k p) D B :=
     fun k p D B hp t ρ h1 h2 => by rw [aeval_rename]; exact hp _ ρ h1 fun i => h2 _
   have inlInr_2 : (N : L) ≠ 0 := Nat.cast_ne_zero.2 minpolyIdentity.pos.ne'
@@ -181,21 +181,21 @@ theorem equivFinLeTrans (sc : ContainsSpecialLinearCharZero_7) (re : GaloisOrbit
     RingHom.congr_fun (MvPolynomial.ringHom_ext
       (f := (subringInProof_12 T).subtype.comp (aeval (fun i => (⟨ξ (k i), aMembership _⟩ : subringInProof_12 T)) : _ →ₐ[ℤ] subringInProof_12 T).toRingHom)
       (g := (aeval (ξ ∘ k) : _ →ₐ[ℤ] L).toRingHom) (fun a => by simp) fun i => by simp) p
-  have totalDegreeIffEval : ∀ p : MvPolynomial (Fin (Fintype.card κ)) ℤ, val ev (aeval ξ p) = aeval (S ∘ e.symm) p := fun p => by
+  have argumentInProof_518 : ∀ p : MvPolynomial (Fin (Fintype.card κ)) ℤ, val ev (aeval ξ p) = aeval (S ∘ e.symm) p := fun p => by
     rw [mvPolynomialIdentity_3 ev aMembership, funext minpolyIdentity.optionEquivLeftEqAeval]
   have up' : ∀ f : MvPolynomial κ ℤ, aeval S f = 0 → aeval ξ (rename e f) = 0 := fun f hf => by
     have := aevalEqZero_105 ev (fun i => (⟨ξ (e i), aMembership _⟩ : subringInProof_12 T)) j
       (by convert hi using 2 with i; rw [← valInProof ev, minpolyIdentity.optionEquivLeftEqAeval]; simp)
       (fun i => by
-        obtain ⟨P, P0, colIdentityMemValuationSubring, BinaryPolynomialImpl⟩ := h i
+        obtain ⟨P, P0, colIdentityMemValuationSubring, argumentInProof_136⟩ := h i
         refine ⟨P, P0, Subtype.ext ((co (fun o : Option ι => e (o.elim i j)) P).trans ?_)⟩
         rw [← aeval_rename]
         refine c2 _ L _ X X _ T ξ ev N minpolyIdentity (R2Impl.trans injectiveNeSubmatrix) le_rfl le_rfl _
           ((finrankIdentity_2 _ _ _ _ colIdentityMemValuationSubring).mono injectiveNeSubmatrix (pow_le_pow_right₀ one_le_two injectiveNeSubmatrix)) ?_
-        rw [aeval_rename, ← BinaryPolynomialImpl]
+        rw [aeval_rename, ← argumentInProof_136]
         exact congrArg (fun y => aeval y P) (funext fun o => by simp))
       f (by
-        rw [← evalIdentity_13 ev, co e, ← aeval_rename, totalDegreeIffEval, aeval_rename, ← hf]
+        rw [← evalIdentity_13 ev, co e, ← aeval_rename, argumentInProof_518, aeval_rename, ← hf]
         exact congrArg (fun y => aeval y f) (funext fun o => by simp))
     rw [aeval_rename, ← co e, this]; rfl
   obtain ⟨𝓔, e1, e2⟩ := (Submodule.fg_span_iff_fg_span_finset_subset
@@ -207,7 +207,7 @@ theorem equivFinLeTrans (sc : ContainsSpecialLinearCharZero_7) (re : GaloisOrbit
     refine (Ideal.span_le (I := RingHom.ker (aeval x : _ →ₐ[ℤ] ℂ).toRingHom)).2 hx
       (show rename e.symm p ∈ Submodule.span _ _ from e2 ▸ Submodule.subset_span ⟨?_, ?_⟩)
     · exact (finrankIdentity_2 _ _ _ _ p1).mono hb (pow_le_pow_right₀ one_le_two hb)
-    · rw [aeval_rename, ← totalDegreeIffEval, p2, valueEqZero_2]) _ (up' f hf)
+    · rw [aeval_rename, ← argumentInProof_518, p2, valueEqZero_2]) _ (up' f hf)
   rw [aeval_rename] at this
   exact Eq.trans (congrArg (fun y => aeval y f) (funext fun o => by simp)) this
 

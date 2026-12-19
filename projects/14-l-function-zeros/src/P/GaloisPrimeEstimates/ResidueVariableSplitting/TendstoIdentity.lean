@@ -7,8 +7,8 @@ public import P.GaloisPrimeEstimates.ResidueVariableSplitting.ResDistSmul
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.InnerScTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.InnerScTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : PairMemDomUpperData L} {c c₁ k : ℕ} {κ : Type} [Fintype κ]
   [DecidableEq κ] {adjoinMembership : κ → ℕ} [∀ α, NeZero (adjoinMembership α)] {powIdentityMembership : ℕ} [NeZero powIdentityMembership]
 
@@ -109,14 +109,14 @@ theorem tendstoIdentity (D : AdjoinMembershipNeZeroScData w c c₁ k κ adjoinMe
       _ ≤ S * S ^ 10 * S ^ 3 := by gcongr; linarith
       _ = S ^ 14 := by ring
       _ ≤ _ := hpowImpl 14 (by omega)
-  · have hA := algebraMapInProof_9 w (Loc.rootSharpMordellConjecture derivInProof_3 hZModEqBy_11) hS1 he0 he1 ((logIdentityCardBoundLe derivInProof_3 hZModEqBy_11).trans hHLeAdd)
+  · have hA := algebraMapInProof_9 w (Loc.of_isDeterminedBy derivInProof_3 hZModEqBy_11) hS1 he0 he1 ((logIdentityCardBoundLe derivInProof_3 hZModEqBy_11).trans hHLeAdd)
     exact PairMemDomUpperData.IsHomogeneousSubalgebraCondition.mono w hA hrange carrierInProof_15 le_rfl
-  · have hA := algebraMapInProof_9 w (Loc.rootSharpMordellConjecture derivInProof_3 hAdjoinMembershipGt) hS1 he0 he1 ((logIdentityCardBoundLe derivInProof_3 hAdjoinMembershipGt).trans hHLeAdd)
+  · have hA := algebraMapInProof_9 w (Loc.of_isDeterminedBy derivInProof_3 hAdjoinMembershipGt) hS1 he0 he1 ((logIdentityCardBoundLe derivInProof_3 hAdjoinMembershipGt).trans hHLeAdd)
     exact PairMemDomUpperData.IsHomogeneousSubalgebraCondition.mono w hA hrange carrierInProof_15 le_rfl
   · have hDivPosIdentity_6 : 0 < e / ρ := div_pos he0 kInProof
     have hDivLeOneIdentity_5 : e / ρ ≤ 1 := (div_le_one kInProof).mpr (he1.trans algebraMapInProof_148)
     have hA := PairMemDomUpperData.IsHomogeneousSubalgebraCondition.smul w
-      (algebraMapInProof_9 w (Loc.rootSharpMordellConjecture derivInProof_3 mvPolynomialEval_2) hS1 hDivPosIdentity_6 hDivLeOneIdentity_5 ((logIdentityCardBoundLe derivInProof_3 mvPolynomialEval_2).trans hHLeAdd)) ((ρ : ℝ).toNNReal)
+      (algebraMapInProof_9 w (Loc.of_isDeterminedBy derivInProof_3 mvPolynomialEval_2) hS1 hDivPosIdentity_6 hDivLeOneIdentity_5 ((logIdentityCardBoundLe derivInProof_3 mvPolynomialEval_2).trans hHLeAdd)) ((ρ : ℝ).toNNReal)
     rw [hr] at hA
     refine PairMemDomUpperData.IsHomogeneousSubalgebraCondition.mono w hA ?_ ?_ ?_
     · have e1 : (ρ : ℝ) * (10 * S ^ 2 / (e / ρ)) = 10 * (ρ : ℝ) ^ 2 * S ^ 2 * S ^ 20 := by
@@ -130,4 +130,4 @@ theorem tendstoIdentity (D : AdjoinMembershipNeZeroScData w c c₁ k κ adjoinMe
     · exact mul_le_mul_of_nonneg_left carrierInProof_15 kInProof.le
     · exact le_of_eq (by field_simp)
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.InnerScTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.InnerScTheory

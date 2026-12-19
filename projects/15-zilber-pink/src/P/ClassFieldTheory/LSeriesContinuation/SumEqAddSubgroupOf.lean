@@ -1,6 +1,6 @@
 import Mathlib
 
-namespace DeductionImpl.LSeriesContinuation.AddSubmonoidIsFormCondition
+namespace ClassFieldTheory.LSeriesContinuation.AddSubmonoidIsFormCondition
 
 open Complex MeasureTheory
 
@@ -52,4 +52,4 @@ theorem sumEqAddSubgroupOf {G : Type*} [AddCommGroup G] (Λ M : AddSubgroup G) (
     finsum_eq_sum_of_fintype]
   exact Finset.sum_congr rfl fun r _ ↦ tsum_congr fun m ↦ rfl
 
-end DeductionImpl.LSeriesContinuation.AddSubmonoidIsFormCondition
+end ClassFieldTheory.LSeriesContinuation.AddSubmonoidIsFormCondition

@@ -8,7 +8,7 @@ import P.ResidueGeometry.UnipotentAveraging.DistBound
 import P.Framework.PrimePowerFiltrations.EquivariantRules.ShiftProj
 import P.Framework.PointHyperplaneModels.EmbeddingsAndLimits.Setoid
 import P.Framework.GaussianModelRealization.PartitionPaths.MvPolynomialEqAlgOfSize
-import P.Framework.GaussianModelRealization.PartitionPaths.ProductSubmodules
+import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 
 @[expose] public section
 
@@ -112,20 +112,20 @@ theorem logInProof_43 {S S₁ δ : ℝ} (hr : ParWidthFactorialBoundTestData S S
     rw [ExportDependsOnTheory.oneIdentity_10 (A := fun ω => (fun _ : MixedSampleSpace => ()) ω = z) (fun _ => Subsingleton.elim _ _), mul_one]
     exact ExportDependsOnTheory.propextSubmoduleEq (fun ω => ⟨fun h => h.1, fun h => ⟨h, Subsingleton.elim _ _⟩⟩)
   obtain ⟨B, hB, -⟩ := IsUniformLocal.rangeIdentity hX hind
-  have hCutEqMin : aevalEqRange w.A.toGaussianGeometry θ x = projFixedByStabilizer X (x ⊞₂ θ • B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) := iocIdentity hB hx θ
+  have hCutEqMin : aevalEqRange w.A.toGaussianGeometry θ x = projFixedByStabilizer X (x ⊞₂ θ • B.smulNegCoordinateFiltration w.A.toGaussianGeometry) := iocIdentity hB hx θ
   have hAddBound_16 : radius (entropyFiltration w.A.toGaussianGeometry X) ≤ σ := by
     have h2 : radius (entropyFiltration w.A.toGaussianGeometry X) ^ 2 ≤ σ ^ 2 := by rw [radius_sq_entropyFiltration_eq_entropy hX.1, IsUniformLocal.H hX]; exact hH
     nlinarith [valueNonneg (entropyFiltration w.A.toGaussianGeometry X)]
-  have hnN : radius (B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) = radius (entropyFiltration w.A.toGaussianGeometry X) := by
-    have ho : B.top w.A.toGaussianGeometry ⊞₂ B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry = 0 := FamElimInrDepNilData.topInProof (W := w.A.toGaussianGeometry) B
-    have e := distIdentity_4 (B.top w.A.toGaussianGeometry) (B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry)
+  have hnN : radius (B.smulNegCoordinateFiltration w.A.toGaussianGeometry) = radius (entropyFiltration w.A.toGaussianGeometry X) := by
+    have ho : B.top w.A.toGaussianGeometry ⊞₂ B.smulNegCoordinateFiltration w.A.toGaussianGeometry = 0 := RenamedBlock.topInProof (W := w.A.toGaussianGeometry) B
+    have e := distIdentity_4 (B.top w.A.toGaussianGeometry) (B.smulNegCoordinateFiltration w.A.toGaussianGeometry)
     rw [ho] at e
     have e2 := distIdentity_4 (0 : w.A.M.F) (B.top w.A.toGaussianGeometry)
     rw [xIdentity] at e2
-    rw [← e, dist_comm, e2, FamElimInrDepNilData.Is.top hB]
+    rw [← e, dist_comm, e2, RenamedBlock.Is.top hB]
   have hMatrixNonneg_4 : ((PartitionPath.negativeStep ⊤ B.I).move B.g.1).IsFinitelySupportedFiltration := (submoduleCondition B.I).move B.g.2
-  have hneg : B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry = w.A.toGaussianGeometry.F ((PartitionPath.negativeStep ⊤ B.I).move B.g.1) := by
-    rw [FamElimInrDepNilData.existsCharZeroIsAlgClosed, negCoordinateFiltration]
+  have hneg : B.smulNegCoordinateFiltration w.A.toGaussianGeometry = w.A.toGaussianGeometry.F ((PartitionPath.negativeStep ⊤ B.I).move B.g.1) := by
+    rw [RenamedBlock.smulNegCoordinateFiltration, negCoordinateFiltration]
     exact moveIdentity_2 B.g (submoduleCondition B.I)
   obtain ⟨s, hs, hsdImpl, -⟩ := isRatLePrimes_2 w.bGt hMatrixNonneg_4 hσ hValueNonneg hδ1 (by
     show radius (w.A.toGaussianGeometry.F _) ≤ σ

@@ -3,7 +3,7 @@ import P.TranscendenceValuations.ConstructibleSets.BorelSpaceCondition
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 noncomputable section
-namespace ErgodicHeights.AtTopMulConstCRkMonoTheory.ContainsSpecialLinearImpl
+namespace ErgodicHeights.AtTopMulConstCRkMonoTheory.BigSystemCriterion
 open ErgodicHeights.A MvPolynomial Filter Topology Classical Set
 variable {Ω : Type} [Field Ω] [Algebra ℂ Ω]
 
@@ -109,7 +109,7 @@ theorem cRkRange : NumberFieldFinrankCondition_111 := by
   have h2 : ∀ {κ : Type} (s : κ → valuationSubringInProof ι), (ValuationHeightToolkit.totalDegreeEqAeval fun k => aeval y (s k)) ⊆ (M Ω).closure (range y) := by
     rintro κ s _ ⟨i, j, rfl⟩
     exact intermediateFieldSubsetClosure _ (div_mem (h1 _) (h1 _))
-  have h3 : ∀ {κ : Type} [Finite κ] (s : κ → valuationSubringInProof ι), (∃ k, aeval y (s k) ≠ 0) → ContainsSpecialLinearImpl (ValuationHeightToolkit.colLeSpan ℂ y) s →
+  have h3 : ∀ {κ : Type} [Finite κ] (s : κ → valuationSubringInProof ι), (∃ k, aeval y (s k) ≠ 0) → IsBigSystem (ValuationHeightToolkit.colLeSpan ℂ y) s →
       range y ⊆ (M Ω).closure (ValuationHeightToolkit.totalDegreeEqAeval fun k => aeval y (s k)) := by
     rintro κ _ s hs h _ ⟨i, rfl⟩
     exact closureIffIsAlgebraic.2 ((hB ι κ _ Ω y s (existsDifferentiableOnMetric ι) hs).1 h _ ⟨some i, none, by simp [existsDifferentiableOnMetric]⟩)
@@ -166,4 +166,4 @@ theorem cRkRange : NumberFieldFinrankCondition_111 := by
   rw [mul_pow]
   field_simp
 
-end ErgodicHeights.AtTopMulConstCRkMonoTheory.ContainsSpecialLinearImpl
+end ErgodicHeights.AtTopMulConstCRkMonoTheory.BigSystemCriterion

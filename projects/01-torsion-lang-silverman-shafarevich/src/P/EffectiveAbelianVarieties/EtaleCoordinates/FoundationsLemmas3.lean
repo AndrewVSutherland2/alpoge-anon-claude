@@ -9,7 +9,7 @@ import P.EffectiveAbelianVarieties.EtaleCoordinates.SubmoduleCondition
 import P.EffectiveAbelianVarieties.EtaleCoordinates.MatrixFrameCondition
 import P.EffectiveAbelianVarieties.EtaleCoordinates.LEqZero
 import P.EffectiveAbelianVarieties.EtaleCoordinates.GrpOver
-import P.EffectiveAbelianVarieties.EtaleCoordinates.FinSuccEquivGtScalarColumnImage
+import P.EffectiveAbelianVarieties.EtaleCoordinates.EventuallyNeZero
 import P.EffectiveAbelianVarieties.EtaleCoordinates.IntermediateField
 import P.EffectiveAbelianVarieties.EtaleCoordinates.NormLeB
 import P.EffectiveAbelianVarieties.EtaleCoordinates.ExistsSubmoduleDual

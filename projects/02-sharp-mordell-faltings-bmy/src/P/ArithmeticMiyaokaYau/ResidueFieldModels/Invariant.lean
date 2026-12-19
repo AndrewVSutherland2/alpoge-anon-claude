@@ -22,13 +22,13 @@ theorem submoduleEqTop_26 (F : Type) [Field F] [NumberField F] [Algebra F Algebr
   classical
   have := isGaloisInProof F
   by_contra hT
-  obtain ⟨f, rEqZero, hf⟩ := Submodule.exists_le_ker_of_lt_top _ (lt_top_iff_ne_top.2 hT)
+  obtain ⟨f, argumentInProof_438, hf⟩ := Submodule.exists_le_ker_of_lt_top _ (lt_top_iff_ne_top.2 hT)
   set Rel : Set (Fin n → AlgebraicClosureCarrier) :=
     {b | b ≠ 0 ∧ ∀ γ : AlgebraicClosureCarrier ≃ₐ[F] AlgebraicClosureCarrier, ∑ j, b j * γ (c j) = 0} with arithmeticAllDegreesForm
   have hex : ∃ k, ∃ b ∈ Rel, (Finset.univ.filter fun j => b j ≠ 0).card = k := by
     refine ⟨_, fun j => f (fun i => if j = i then 1 else 0), ⟨?_, fun γ => ?_⟩, rfl⟩
     · intro h
-      apply rEqZero
+      apply argumentInProof_438
       refine LinearMap.ext fun x => ?_
       rw [LinearMap.pi_apply_eq_sum_univ f x, LinearMap.zero_apply]
       refine Finset.sum_eq_zero fun i _ => ?_
@@ -371,9 +371,9 @@ theorem closedCondition_9 : ClosedCondition_14 := by
     have hsub : X.R w 0 ≤ Submodule.span AlgebraicClosureCarrier (Set.range (algebraMap K₀ K ∘ e0)) := by
       rw [hspanImpl w, Submodule.span_le]
       rintro _ ⟨φ, hφ, rfl⟩
-      have hAbcAndLogarithmicRadicalBound : φ ∈ Submodule.span F (Set.range e0) := by rw [hSubmoduleEqTop_2]; exact (hS φ).2 hφ
+      have argumentInProof_210 : φ ∈ Submodule.span F (Set.range e0) := by rw [hSubmoduleEqTop_2]; exact (hS φ).2 hφ
       have hm : ιF φ ∈ (Submodule.span F (Set.range e0)).map ιF :=
-        Submodule.mem_map_of_mem hAbcAndLogarithmicRadicalBound
+        Submodule.mem_map_of_mem argumentInProof_210
       rw [Submodule.map_span, ← Set.range_comp] at hm
       exact Submodule.span_le_restrictScalars F AlgebraicClosureCarrier _ hm
     calc finrank AlgebraicClosureCarrier (X.R w 0)

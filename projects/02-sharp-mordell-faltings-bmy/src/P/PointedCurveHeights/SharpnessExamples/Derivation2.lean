@@ -6,7 +6,7 @@ namespace Arithmetic.MilnorWood.SharpnessExamples
 
 open NumberField Module Polynomial MeasureTheory Height IntermediateField
 open scoped LaurentSeries ENNReal Real
-open Arithmetic.MilnorWood.Field Arithmetic.MilnorWood.GenusImpl
+open Arithmetic.MilnorWood.Field Arithmetic.MilnorWood.PointedCurveNormalForms
 
 namespace HeightBelowInProof
 
@@ -60,14 +60,14 @@ theorem valuationLtOne_30 {F : Type} [Field F] (w : AbsoluteValue F ℝ) (O : Va
 end HeightBelowInProof
 
 theorem detIdentityPts : EvalConditionSubalgebraCondition_3 := by
-  intro detIdentityPts_2 detIdentity_2 pts gen red powEqZero_6 inrGt_2 matrixLoc sum F _ _ e R G N a b p hN hR evalEvalInProof_15 hb hab hp differentiableOnEqExp
+  intro detIdentityPts_2 detIdentity_2 argumentInProof_498 gen red powEqZero_6 inrGt_2 matrixLoc sum F _ _ e R G N a b p hN hR evalEvalInProof_15 hb hab hp argumentInProof_397
   set G' := G.map (Int.castRingHom F) with hG'
   obtain ⟨K, _, _, x, y, hhyp⟩ := detIdentity_2 F G'
   have hgood : IsSmoothIsSaturatedCondition (e + 1) G' := evalEvalInProof_15 F (by exact_mod_cast hN)
   have hgen : AlgebraMapRangeCondition F K (e + 1) := gen F K (e + 1) G' x y hgood hhyp
   have hb2 : b ^ 2 = G'.eval a := by
     rw [hab, Polynomial.aeval_def, hG', Polynomial.eval_map, algebraMap_int_eq]
-  obtain ⟨j, hj⟩ := pts F K G' x y hgood.1 hgood.2.1 (by rw [hgood.2.2.1]; omega) hhyp a b hb hb2
+  obtain ⟨j, hj⟩ := argumentInProof_498 F K G' x y hgood.1 hgood.2.1 (by rw [hgood.2.2.1]; omega) hhyp a b hb hb2
   have ht : ∃ t, (j t).order = 1 := ⟨x - algebraMap F K a, by
     rw [map_sub, hj.1, AlgHom.commutes, add_sub_cancel_left, HahnSeries.order_single one_ne_zero]⟩
   obtain ⟨hpc, hred⟩ := detIdentityPts_2.placeDistinct F K (e + 1) j (Nat.succ_pos e) hgen ht
@@ -143,7 +143,7 @@ theorem detIdentityPts : EvalConditionSubalgebraCondition_3 := by
           rintro rfl
           exact hvImpl (by simp)
         exact div_ne_zero (mul_ne_zero hR' (pow_ne_zero _ ha)) hb
-    · obtain ⟨hl1Impl, hl2Impl⟩ := differentiableOnEqExp F⸨X⸩ (HeightBelowInProof.derivationInProof_4 D0Impl) O (j x) (j y) hY hOneIdentity_12
+    · obtain ⟨hl1Impl, hl2Impl⟩ := argumentInProof_397 F⸨X⸩ (HeightBelowInProof.derivationInProof_4 D0Impl) O (j x) (j y) hY hOneIdentity_12
       simp only [pow_one]
       by_cases hvImpl : v a < 1
       · obtain ⟨u, hu, hvalImpl⟩ := hl2Impl (HeightBelowInProof.valuationLtOne_30 v.1 O hO a hvImpl)

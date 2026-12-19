@@ -1,5 +1,5 @@
 module
-public import P.FaltingsHeightBounds.ThetaUniformization.ArithmeticAbelianHeightsCondition6
+public import P.FaltingsHeightBounds.ThetaUniformization.PeriodicRatioHolomorphicFactor
 
 @[expose] public section
 
@@ -16,6 +16,6 @@ def DifferentiableCondition_4 : Prop :=
           ∃ C : (Fin g → ℂ) → ℂ, Differentiable ℂ C ∧ ∀ z, B' z = C z * B z
 
 def ArithmeticAbelianHeightsCondition_220 : Prop :=
-  DifferentiableCondition_4 → MatrixSiegelCondition_163
+  DifferentiableCondition_4 → PeriodicRatioHolomorphicFactor
 
 end Arithmetic.AbelianHeights

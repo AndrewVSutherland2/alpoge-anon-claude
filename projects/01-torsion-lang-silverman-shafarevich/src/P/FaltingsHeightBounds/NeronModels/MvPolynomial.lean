@@ -140,7 +140,7 @@ theorem bNeMvPolynomial [IsFractionRing R K] (hinj : ∀ r : R, r ≠ 0 → τ r
     exact absurd hN (not_lt.2 this)
   have hBmax : MvPowerSeriesCoeffCondition (w.valuation L) (mvPolynomialInProof_684 N (τ s) : MvPowerSeries (Fin g) L) bv :=
     ⟨hBle, α₀, by rw [MvPolynomial.coeff_coe, mvPolynomialEqDegree_2, if_pos hDegreeEqBy_2, hα₀]⟩
-  have hMvPolynomialEqIsomorphic : valuationInProof_102 (MvPolynomial.aeval T (mvPolynomialInProof_684 N (τ s))) = bv := (mvPolynomialInProof_1021 _).isomorphicImpl hBmax
+  have hMvPolynomialEqIsomorphic : valuationInProof_102 (MvPolynomial.aeval T (mvPolynomialInProof_684 N (τ s))) = bv := (mvPolynomialInProof_1021 _).unique hBmax
   have hAevalIdentity_66 : valuationInProof_102 (MvPolynomial.aeval T (mvPolynomialInProof_684 N (τ r))) ≤ bv := by
     obtain ⟨α, hα⟩ := (mvPolynomialInProof_1021 (mvPolynomialInProof_684 N (τ r))).2
     rw [← hα]

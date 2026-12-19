@@ -18,7 +18,7 @@ which the statement does not cover), so the question is reduced to a finite sear
   `FC.Erdos672` the name `Set.IsAPOfLengthWith` resolves to the copy `FC.Set.IsAPOfLengthWith`; no other
   change.
 * `PerfectPowerProgressions`: the standalone statement of
-  `Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.perfectPowerProgression_bounded` (project 05), copied
+  `Arithmetic.AckermannBounds.PolynomialValueApplications.perfectPowerProgression_bounded` (project 05), copied
   from further/statements/PerfectPowerProgressions.lean (the copy carries the file's sha256).
 -/
 
@@ -47,7 +47,7 @@ end FC
 
 section StatementCopy
 
--- Copy of further/statements/PerfectPowerProgressions.lean of the repository (sha256 e9bb6b33a663ab035c8684136e98e57130781cbe0f78908ef55fe4ee92bf197e), without its import line.
+-- Copy of further/statements/PerfectPowerProgressions.lean of the repository (sha256 e4b831245cdca2bad38dd6083f20403c5a87b760d091464bb372d1d46bfeef52), without its import line.
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 set_option maxSynthPendingDepth 3
@@ -56,7 +56,7 @@ set_option maxSynthPendingDepth 3
 `l ≥ 2`, `n (n + d) ⋯ (n + (k - 1) d) = y ^ l` in `ℕ`, and `k ≥ 5` or (`k = 4` and `l ≥ 3`), then
 `n, d, k, y, l` are all at most `powerProgressionBound arithmeticInProof_271`.
 The hypotheses are explicit arguments of the internal theorem, so `Statement` quantifies over them.
-Proved in the source as `Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.perfectPowerProgression_bounded`
+Proved in the source as `Arithmetic.AckermannBounds.PolynomialValueApplications.perfectPowerProgression_bounded`
 (project 05). -/
 
 namespace PerfectPowerProgressions

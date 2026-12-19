@@ -83,12 +83,12 @@ theorem transitionMapImpl {σ : ℂ ≃+* ℂ} (powMemAddSubmonoid : σ (C.ζ 3)
   obtain ⟨γ, g, rfl⟩ := (B.sep x c.2.1 y' m').1 (simpAllOneNeZero (B.model.ne x c.2.1) (e.trans (subNeIffGt c).symm))
   rw [mulDivMulLeftEq (arithmeticActionInProof_2 (b3Impl C) (subMembershipLePow M3Impl g) c.2.1), subNeIffGt ((C.ex 3 σ three_pos dvd_rfl powMemAddSubmonoid).2 _ _ _ a (C.wf _ _ _ _ a).2.2.1)]
 
-theorem addBound_530 (a : SubmoduleFrameSubalgebraEmbGraphData) (b : LieCanonicalHeightsAddBoundGraphData) (subMembership : Z.SubringSubCondition) : ∃ c : ℝ, ∀ y (k : snocLast) [NumberField k] (η : Fin (C.r M) × Fin (C.r M) → k) ξ,
+theorem addBound_530 (a : SubmoduleFrameSubalgebraEmbGraphData) (b : LieCanonicalHeightsAddBoundGraphData) (argumentInProof_508 : Z.SubringSubCondition) : ∃ c : ℝ, ∀ y (k : snocLast) [NumberField k] (η : Fin (C.r M) × Fin (C.r M) → k) ξ,
     (∀ i, (η i : ℂ) = rtImpl (C.θ M y) i) → SubalgebraNumberFieldCondition_2 C y k ξ → ht η ≤ c * (ht ξ + 1) := by
   classical
   by_contra h
   simp only [not_exists, not_forall] at h
-  choose y k existsNumberFieldFinrank η ξ hη hξ h using fun m : ℕ => h m
+  choose y k argumentInProof_468 η ξ hη hξ h using fun m : ℕ => h m
   have B := (C.base M M0 M3Impl).1
   have m := fun m => (hξ m).1.1
   obtain ⟨⟨c₀, c₁, T⟩, n⟩ := Ultrafilter.eventually_exists_iff.1 (show ∀ᶠ j in (hyperfilter ℕ : Filter ℕ),
@@ -113,7 +113,7 @@ theorem addBound_530 (a : SubmoduleFrameSubalgebraEmbGraphData) (b : LieCanonica
   have primrecGt : C.θ 3 p c₁ ≠ 0 := fun e => by
     simpa [totalDegreeEqAeval, e] using (congrFun primrecGtPair c₁).symm.trans ((filterIff_2 l (.inr c₁)).2 (n.mono fun j u => div_self u.2.1))
   choose c hc using fun j => show ∃ c : ℝ, ∀ᶠ i in (hyperfilter ℕ : Filter ℕ), decreasingByInProof (η i (j, c₀)) ≤ c * (ht (ξ i) + 1) by
-    obtain ⟨P, P0, e⟩ := (subMembership D C M 0 Fin.elim0 c₀ ⟨M0, ⟨1, by simpa using M3Impl, fun i => i.elim0⟩, fun i => i.elim0⟩ p p1 p2).2
+    obtain ⟨P, P0, e⟩ := (argumentInProof_508 D C M 0 Fin.elim0 c₀ ⟨M0, ⟨1, by simpa using M3Impl, fun i => i.elim0⟩, fun i => i.elim0⟩ p p1 p2).2
       c₁ (.inl j) primrecGt
     choose A hA using fun i => (Algebra.adjoin_range_eq_range_aeval ℚ _).le (P.coeff i).2
     replace hA : ∀ i, aeval (z ∘ .inr) (A i) = P.coeff i := fun i => (congrArg (aeval · _) primrecGtPair).trans (hA i)
@@ -147,8 +147,8 @@ theorem addBound_530 (a : SubmoduleFrameSubalgebraEmbGraphData) (b : LieCanonica
   exact (decreasingByBound_2 _ _).trans (add_le_add (u _) (u _))
 
 omit M0 M3Impl in
-theorem subMembershipBound (a : SubmoduleFrameSubalgebraEmbGraphData) (b : LieCanonicalHeightsAddBoundGraphData) (subMembership : Z.SubringSubCondition) (adjoinIffSubmodule : Z.PrimeOddCondition) : NumberFieldValuationSubringCondition_4 := fun D C M M0 M3Impl => by
-  obtain ⟨c, hc⟩ := addBound_530 C M0 M3Impl a b subMembership
+theorem subMembershipBound (a : SubmoduleFrameSubalgebraEmbGraphData) (b : LieCanonicalHeightsAddBoundGraphData) (argumentInProof_508 : Z.SubringSubCondition) (adjoinIffSubmodule : Z.PrimeOddCondition) : NumberFieldValuationSubringCondition_4 := fun D C M M0 M3Impl => by
+  obtain ⟨c, hc⟩ := addBound_530 C M0 M3Impl a b argumentInProof_508
   obtain ⟨N, inlInr_2, hN⟩ := adjoinIffSubmodule D C M M0 M3Impl
   haveI : NumberField (⊥ : snocLast) := {}
   have := OptimalSubvarieties.ThetaGaloisOrbits.numberFieldIntermediateField ⊥ (η := ![C.ζ 3, C.ζ M]) (Fin.forall_fin_two.2 ⟨(C.base 3 three_pos dvd_rfl).2, (C.base M M0 M3Impl).2⟩)

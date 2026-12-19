@@ -5,7 +5,7 @@ public import P.LogMeasureWeights.WeightFamilyBounds.RangeToNNReal
 public import P.LogMeasureWeights.ConePointApproximation.SpanRangeEqZero
 public import P.PrimeDigitModels.WeightApproximation.CardGam
 public import P.LogMeasureWeights.ConePointApproximation.ConeRange
-public import P.LogMeasureWeights.ConePointApproximation.ArtinLSeriesCondition
+public import P.LogMeasureWeights.ConePointApproximation.WeightNormSqSum
 
 @[expose] public section
 
@@ -50,7 +50,7 @@ theorem subfieldFIff (hW : IooCondition) {a c : ℕ → ℝ → ℝ≥0} (ha : M
     (N : Finset (OnePoint (ZMod p))) (fIff : OnePoint (ZMod p) → Fin 3)
     (hp : 16 * (n : ℝ) ^ 2 * (N.card + 1) * hi ≤ p) (z : OnePoint (ZMod p) → W.M.F)
     (hz : ∀ v ∈ N, ∀ η' : MonotoneCharZeroCondition p W.M, (∀ u : W.M.F, SubmoduleMatrixSubmoduleSize u → 0 ≤ conePairing (submonoidEnd.coeffEqSupport _ u) η') →
-      submonoidEnd.isIntegralToSubring (onePointEmbedding (K := PrimeFieldClosure p) p v) (labSpanRange S n (coneInProof_21 n σ lo hi a (fIff v)) (artinLSeries_38 σ c (fIff v)) E₁ E₂ v) η' ≤
+      submonoidEnd.isIntegralToSubring (onePointEmbedding (K := PrimeFieldClosure p) p v) (labSpanRange S n (coneInProof_21 n σ lo hi a (fIff v)) (smulZeroZero σ c (fIff v)) E₁ E₂ v) η' ≤
         submonoidEnd.isIntegralToSubring (onePointEmbedding (K := PrimeFieldClosure p) p v) (z v) η')
     (s : OnePoint (ZMod p)) (hhs : 8 * √(n : ℝ) * radius (fibZMod p N z s) ≤ p) :
     ∑ v ∈ N, coneRange_2 p n σ lo hi a c (fIff v) -
@@ -95,7 +95,7 @@ theorem subfieldFIff (hW : IooCondition) {a c : ℕ → ℝ → ℝ≥0} (ha : M
     · exact ZeroFreeHalfPlane.HLIndicatorOfNotMemTheory.measurableCondition_7 σ ha
     · exact MeasurableSetConeTheory.LeTsubOfAddLeRightZeroTsubTheory.measurableConditionGt_2 n lo
     · exact MeasurableSetConeTheory.LeTsubOfAddLeRightZeroTsubTheory.measurableConditionGt_2 n hi
-  have hcJ : ∀ j, MeasurableCondition n (artinLSeries_38 σ c j) := by
+  have hcJ : ∀ j, MeasurableCondition n (smulZeroZero σ c j) := by
     intro j
     fin_cases j
     · exact ZeroFreeHalfPlane.HLIndicatorOfNotMemTheory.measurableCondition_7 σ hc
@@ -126,7 +126,7 @@ theorem subfieldFIff (hW : IooCondition) {a c : ℕ → ℝ → ℝ≥0} (ha : M
       calc ((min hi μ.toNNReal : ℝ≥0) : ℝ) ≤ (μ.toNNReal : ℝ) := by exact_mod_cast min_le_right _ _
         _ = μ := Real.coe_toNNReal _ hμ0
   have continuousInProof_99 : ∀ j m, ∀ μ ∈ windowRange p, c m μ < a m μ →
-      artinLSeries_38 σ c j m μ + minToNNReal σ lo hi a c j m μ ≤ coneInProof_21 n σ lo hi a j m μ := by
+      smulZeroZero σ c j m μ + minToNNReal σ lo hi a c j m μ ≤ coneInProof_21 n σ lo hi a j m μ := by
     intro j m μ _ hlt
     have hmn : m < n := by
       by_contra hmn
@@ -142,8 +142,8 @@ theorem subfieldFIff (hW : IooCondition) {a c : ℕ → ℝ → ℝ≥0} (ha : M
       simp [coneInProof_2, hmn]
   have flatAlgebraMap : ∀ j, (∃ t : ℝ≥0, ∀ m, ∀ μ ∈ windowRange p, minToNNReal σ lo hi a c j m μ ≤ t ∧
       t ≤ coneInProof_21 n σ lo hi a j (n - 1) μ) ∨
-      ∀ m, ∀ μ ∈ windowRange p, artinLSeries_38 σ c j m μ ≤ coneInProof_21 n σ lo hi a j m μ ∧
-        coneInProof_21 n σ lo hi a j (m + 1) μ ≤ artinLSeries_38 σ c j m μ := by
+      ∀ m, ∀ μ ∈ windowRange p, smulZeroZero σ c j m μ ≤ coneInProof_21 n σ lo hi a j m μ ∧
+        coneInProof_21 n σ lo hi a j (m + 1) μ ≤ smulZeroZero σ c j m μ := by
     intro j
     fin_cases j
     · right
@@ -158,20 +158,20 @@ theorem subfieldFIff (hW : IooCondition) {a c : ℕ → ℝ → ℝ≥0} (ha : M
       show hi ≤ coneInProof_2 n (fun _ => hi) (n - 1) μ
       simp [coneInProof_2, show n - 1 < n by omega]
   obtain ⟨η, hfin, -, hSLeUniv, -, hMatrixNonneg_4, -, -, hdegImpl⟩ := existsOnePointSubfield S hW hCardEqBy_52 ha hc hac hE hδ
-    (coneInProof_21 n σ lo hi a) (artinLSeries_38 σ c) (minToNNReal σ lo hi a c) haJ hcJ hρ continuousInProof_99 flatAlgebraMap
+    (coneInProof_21 n σ lo hi a) (smulZeroZero σ c) (minToNNReal σ lo hi a c) haJ hcJ hρ continuousInProof_99 flatAlgebraMap
   have hD := hdegImpl N Finset.disjoint_sdiff fIff (fun v => onePointZMod E₁ E₂ v) (fun v => onePointZMod_2 E₁ E₂ v)
     (fun v _ => ZeroFreeHalfPlane.matrixCondition_28 E₁ E₂ v)
-  have hC := subfieldSubmonoidEnd_3 N z (fun v => labSpanRange S n (coneInProof_21 n σ lo hi a (fIff v)) (artinLSeries_38 σ c (fIff v)) E₁ E₂ v) hz
+  have hC := subfieldSubmonoidEnd_3 N z (fun v => labSpanRange S n (coneInProof_21 n σ lo hi a (fIff v)) (smulZeroZero σ c (fIff v)) E₁ E₂ v) hz
     η hfin hMatrixNonneg_4 s (labSpanRange S n a c E₁ E₂ s) (hSLeUniv s)
   have hC' : submonoidEnd.TotalDegreeTopCondition (N.map (onePointEmbedding (K := PrimeFieldClosure p) p)) (fun v => spanRange S n (coneInProof_21 n σ lo hi a
         (fIff (Function.invFun (onePointEmbedding (K := PrimeFieldClosure p) p) v))) (onePointZMod E₁ E₂ (Function.invFun (onePointEmbedding (K := PrimeFieldClosure p) p) v)) ⊞₂
-      spanRange S n (artinLSeries_38 σ c (fIff (Function.invFun (onePointEmbedding (K := PrimeFieldClosure p) p) v)))
+      spanRange S n (smulZeroZero σ c (fIff (Function.invFun (onePointEmbedding (K := PrimeFieldClosure p) p) v)))
         (onePointZMod_2 E₁ E₂ (Function.invFun (onePointEmbedding (K := PrimeFieldClosure p) p) v))) η -
       radius (fibZMod p N z s) * ((N'.card : ℝ)⁻¹ * √(2 * cardEqT p n (a - c) (a - c)) + δ) ≤
       conePairing (fibZMod p N z s) (labSpanRange S n a c E₁ E₂ s) := hC
   have hclImpl : ∑ v ∈ N, (coneRange_2 p n σ lo hi a c (fIff v) - 4 * n * (N'.card : ℝ)⁻¹ * (n * hi)) ≤
-      ∑ v ∈ N, (cardEqT p n (coneInProof_21 n σ lo hi a (fIff v) + artinLSeries_38 σ c (fIff v)) c +
-        ∑ m ∈ Finset.range n, weightInner p (ZeroFreeHalfPlane.aevalEqRange p (artinLSeries_38 σ c (fIff v) m + minToNNReal σ lo hi a c (fIff v) m))
+      ∑ v ∈ N, (cardEqT p n (coneInProof_21 n σ lo hi a (fIff v) + smulZeroZero σ c (fIff v)) c +
+        ∑ m ∈ Finset.range n, weightInner p (ZeroFreeHalfPlane.aevalEqRange p (smulZeroZero σ c (fIff v) m + minToNNReal σ lo hi a c (fIff v) m))
           (ZeroFreeHalfPlane.aevalEqRange p (a m - c m)) -
         4 * n * (N'.card : ℝ)⁻¹ *
           ∑ m ∈ Finset.range n, weightInner p (ZeroFreeHalfPlane.aevalEqRange p (minToNNReal σ lo hi a c (fIff v) m)) (ZeroFreeHalfPlane.aevalEqRange p (a m - c m))) :=
@@ -243,7 +243,7 @@ theorem subfieldSubmonoidEnd (hW : IooCondition) {a c : ℕ → ℝ → ℝ≥0}
         submonoidEnd.isIntegralToSubring (onePointEmbedding (K := PrimeFieldClosure p) p OnePoint.infty) (z OnePoint.infty) η')
     (s : OnePoint (ZMod p))
     (hhs : 8 * √(n : ℝ) * radius (fibZMod p (insert OnePoint.infty N) z s) ≤ p) :
-    N.card * σ * artinLSeries_11 p n a c + hi * eNNRealLeMetric p n c - 2 ≤
+    N.card * σ * weightNormSqSum p n a c + hi * eNNRealLeMetric p n c - 2 ≤
       conePairing (fibZMod p (insert OnePoint.infty N) z s) (labSpanRange S n a c E₁ E₂ s) := by
   classical
   rcases Nat.eq_zero_or_pos n with rfl | hn
@@ -251,7 +251,7 @@ theorem subfieldSubmonoidEnd (hW : IooCondition) {a c : ℕ → ℝ → ℝ≥0}
       unfold labSpanRange lab
       rw [ZeroFreeHalfPlane.Cone.MeasurableConstEqvTheory.spanRangeEqZero_2, ZeroFreeHalfPlane.Cone.MeasurableConstEqvTheory.spanRangeEqZero_2, boxEqTop]
     rw [hl]
-    simp [artinLSeries_11, cardEqT, ZeroFreeHalfPlane.Cone.eNNRealLeMetric]
+    simp [weightNormSqSum, cardEqT, ZeroFreeHalfPlane.Cone.eNNRealLeMetric]
   · have hcard : (insert OnePoint.infty N).card = N.card + 1 := Finset.card_insert_of_notMem hOnePointNotMemN
     have hp' : 16 * (n : ℝ) ^ 2 * ((insert OnePoint.infty N).card + 1) * hi ≤ p := by
       rw [hcard]
@@ -262,7 +262,7 @@ theorem subfieldSubmonoidEnd (hW : IooCondition) {a c : ℕ → ℝ → ℝ≥0}
     have hz' : ∀ v ∈ insert OnePoint.infty N, ∀ η' : MonotoneCharZeroCondition p W.M,
         (∀ u : W.M.F, SubmoduleMatrixSubmoduleSize u → 0 ≤ conePairing (submonoidEnd.coeffEqSupport _ u) η') →
         submonoidEnd.isIntegralToSubring (onePointEmbedding (K := PrimeFieldClosure p) p v) (labSpanRange S n (ClauseZeroTsubTheory.coneInProof_21 n σ lo hi a (fIff v))
-          (ClauseZeroTsubTheory.artinLSeries_38 σ c (fIff v)) E₁ E₂ v) η' ≤ submonoidEnd.isIntegralToSubring (onePointEmbedding (K := PrimeFieldClosure p) p v) (z v) η' := by
+          (ClauseZeroTsubTheory.smulZeroZero σ c (fIff v)) E₁ E₂ v) η' ≤ submonoidEnd.isIntegralToSubring (onePointEmbedding (K := PrimeFieldClosure p) p v) (z v) η' := by
       intro v hvImpl
       rcases Finset.mem_insert.1 hvImpl with rfl | hNMembership
       · rw [hOneBound_32, if_pos rfl]
@@ -275,7 +275,7 @@ theorem subfieldSubmonoidEnd (hW : IooCondition) {a c : ℕ → ℝ → ℝ≥0}
     rw [Finset.sum_insert hOnePointNotMemN] at h
     have hs : ∑ v ∈ N, ClauseZeroTsubTheory.coneRange_2 p n σ lo hi a c (fIff v) = ∑ _v ∈ N, ClauseZeroTsubTheory.coneRange_2 p n σ lo hi a c 0 :=
       Finset.sum_congr rfl fun v hNMembership => by rw [hOneBound_32, if_neg (fun h : v = OnePoint.infty => hOnePointNotMemN (h ▸ hNMembership))]
-    have h0 : ClauseZeroTsubTheory.coneRange_2 p n σ lo hi a c 0 = σ * artinLSeries_11 p n a c := rfl
+    have h0 : ClauseZeroTsubTheory.coneRange_2 p n σ lo hi a c 0 = σ * weightNormSqSum p n a c := rfl
     have h1 : ClauseZeroTsubTheory.coneRange_2 p n σ lo hi a c (fIff OnePoint.infty) =
         hi * ZeroFreeHalfPlane.Cone.eNNRealLeMetric p n c + ∑ m ∈ Finset.range n, ∫ μ in windowRange p, ((a m μ : ℝ) - c m μ) * μ ∂logMeasure p := by
       rw [hOneBound_32, if_pos rfl]

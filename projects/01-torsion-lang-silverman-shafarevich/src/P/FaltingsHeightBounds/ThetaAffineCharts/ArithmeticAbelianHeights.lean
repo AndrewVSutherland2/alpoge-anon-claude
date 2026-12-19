@@ -1,6 +1,6 @@
 module
 
-public import P.FaltingsHeightBounds.ThetaAffineCharts.ArithmeticAbelianHeightsCondition2
+public import P.FaltingsHeightBounds.ThetaAffineCharts.ThetaEntireInZ
 import Mathlib.Analysis.Analytic.Order
 import Mathlib.MeasureTheory.Constructions.Pi
 import Mathlib.MeasureTheory.Topology

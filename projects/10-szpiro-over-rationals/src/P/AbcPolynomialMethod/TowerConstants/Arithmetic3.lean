@@ -7,7 +7,7 @@ open AbcStatement
 theorem arithmeticInProof_129 : AbcStatementTowerCondition_5 := by
   intro n A x hA h
   refine TowerConstantsImpl.naturalInequalityAt ?_ (E.PosMatrixSubData.arithmeticInProof_126 n A h)
-  have h₁ : tower 1 x + 1 ≤ tower 1 (x + 1) := E.LamIdentityAbcStatementCondition.towerBoundInProof_2 1 x 1
+  have h₁ : tower 1 x + 1 ≤ tower 1 (x + 1) := E.ConstantTowerBounds.towerBoundInProof_2 1 x 1
   have h₂ : 2 * tower 2 x ≤ tower 2 (x + 1) :=
     calc 2 * tower 2 x = 2 ^ (tower 1 x + 1) := by rw [pow_succ, mul_comm]; rfl
       _ ≤ 2 ^ tower 1 (x + 1) := Nat.pow_le_pow_right two_pos h₁

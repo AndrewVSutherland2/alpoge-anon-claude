@@ -1,6 +1,6 @@
 import P.ArithmeticMiyaokaYau.GaloisStablePoints.ArithmeticEffectiveFormCondition
-import P.ArithmeticMiyaokaYau.NodalCharts.SzpiroConjectureSharpOverField
-import P.ArithmeticMiyaokaYau.NodalCharts.SzpiroConjectureSharpOverField2
+import P.ArithmeticMiyaokaYau.NodalCharts.SeparatedNodeCountLe
+import P.ArithmeticMiyaokaYau.NodalCharts.NodeCountLe
 
 noncomputable section
 
@@ -172,12 +172,12 @@ theorem maximalIdealIdentity (f : NumberFieldSmoothCurveCondition_3) {c : ℕ ×
   obtain ⟨κ, e, -, -, c1⟩ := SlopeInequality.valuationIdentity_5 hg
   have hk : ∀ l, rangeBound C l ≠ 0 → ∃ k : ℕ, SchemeIsIntegralCondition_4 C (l.valuation F).valuationSubring k ∧
       κ * sInfInsert C l + ε + ε ≤ k := fun l hl => by
-    obtain ⟨ν, h1, h2⟩ := DerivationIntermediateFieldCondition.existsSubalgebraDistCondition mp (hν l hl)
-    have hNeInProof_2 : (1 : ℝ) ≤ ν := Nat.one_le_cast.2 (Nat.pos_of_ne_zero fun h => hl
+    obtain ⟨ν, h1, h2⟩ := DerivationIntermediateFieldCondition.exists_nodeCount mp (hν l hl)
+    have argumentInProof_195 : (1 : ℝ) ≤ ν := Nat.one_le_cast.2 (Nat.pos_of_ne_zero fun h => hl
       (le_antisymm (iInf₂_le 0 (SlopeInequality.castZeroNonposIffEqZero (by simpa [h] using h1))) bot_le))
     have a1 := ((FormsNcardCondition.genusInsert F C l (hC ▸ hg)).2.2 _ h1).trans (FormsNcardCondition.addBoundNonneg (hC ▸ hg) (by positivity)).2
     have a2 := mul_le_mul_of_nonneg_left a1 (show (0 : ℝ) ≤ 2 * g + 1 by positivity)
-    have a3 := mul_le_mul_of_nonneg_left hNeInProof_2 (le_trans (by norm_num) hValuePos_3)
+    have a3 := mul_le_mul_of_nonneg_left argumentInProof_195 (le_trans (by norm_num) hValuePos_3)
     refine ⟨_, h2, le_of_mul_le_mul_left ?_ g1⟩
     simp only [div_eq_mul_inv _ (m : ℝ)] at a2 a3 hValuePos_3
     push_cast

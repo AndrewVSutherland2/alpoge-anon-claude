@@ -89,7 +89,7 @@ public theorem valuationExistsUniformizerMapZero : NumberFieldHeightOneSpectrum_
   intro L K _ _ _ _ w N hN hK
   classical
   obtain ⟨π, hπ⟩ := w.valuation_exists_uniformizer L
-  have hValueNeZero : π ≠ 0 := by
+  have argumentInProof_428 : π ≠ 0 := by
     rintro rfl; rw [map_zero] at hπ; exact WithZero.exp_ne_zero hπ.symm
   have primrecSuccPolynomial : w.valuation L π < 1 := by
     rw [hπ, ← WithZero.exp_zero, WithZero.exp_lt_exp]; norm_num
@@ -185,6 +185,6 @@ public theorem valuationExistsUniformizerMapZero : NumberFieldHeightOneSpectrum_
       rw [he]
       exact div_mem (hmem r) (hmem s)
   exact ⟨E, intermediateFieldAdjoin_56, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, w', π, t,
-    hcomp, isAbovePlace_4, hValueNeZero, primrecSuccPolynomial, hValuationEqBy_22, ht, hgen⟩
+    hcomp, isAbovePlace_4, argumentInProof_428, primrecSuccPolynomial, hValuationEqBy_22, ht, hgen⟩
 
 end Arithmetic.AbelianHeights.Neron.ProCondition_2

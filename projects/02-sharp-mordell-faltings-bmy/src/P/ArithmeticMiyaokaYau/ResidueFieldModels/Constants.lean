@@ -201,19 +201,19 @@ theorem closedCondition_10 : ClosedCondition_11 := by
   let g : ∀ i, Fin N → B i := fun i l => ⟨G l / θ i ^ w, by
     simpa [Pi.single_apply] using (hG.2.2 (Pi.single l 1)).1 (fun l' => by
       by_cases e : l' = l <;> simp [e]) i⟩
-  have hAlgebraMapNeZero_2 : (π : F) ≠ 0 := fun e => hπ.ne_zero (Subtype.ext e)
+  have argumentInProof_406 : (π : F) ≠ 0 := fun e => hπ.ne_zero (Subtype.ext e)
   obtain ⟨i, hi⟩ : ∃ i, ∑ l, a' l ⊗ₜ[O] g i l ∉ Ideal.span {ϖ ⊗ₜ[O] (1 : B i)} := by
     by_contra! h
     have h1 := (hG.2.2 fun l => c l / π).2 (fun i => ?_) j
     · refine hπ.not_isUnit (isUnit_of_mul_isUnit_right (x := ⟨_, h1⟩) ?_)
-      rwa [show (⟨_, h1⟩ * π : O) = c j from Subtype.ext (div_mul_cancel₀ _ hAlgebraMapNeZero_2)]
+      rwa [show (⟨_, h1⟩ * π : O) = c j from Subtype.ext (div_mul_cancel₀ _ argumentInProof_406)]
     obtain ⟨b, hb⟩ := hc' (B i) (g i) (h i)
     have h2 : ∑ l, (c l : F) • (G l / θ i ^ w) = (π : F) • (b : K₀) := by
       have := congrArg (B i).val hb
       rw [map_sum] at this
       exact this
     have h3 : (∑ l, ((c l : F) / π) • G l) / θ i ^ w = b := by
-      rw [← inv_smul_smul₀ hAlgebraMapNeZero_2 (b : K₀), ← h2, Finset.smul_sum, Finset.sum_div]
+      rw [← inv_smul_smul₀ argumentInProof_406 (b : K₀), ← h2, Finset.smul_sum, Finset.sum_div]
       exact Finset.sum_congr rfl fun l _ => by rw [smul_smul, smul_div_assoc, div_eq_inv_mul]
     exact h3 ▸ b.2
   have P := hp i

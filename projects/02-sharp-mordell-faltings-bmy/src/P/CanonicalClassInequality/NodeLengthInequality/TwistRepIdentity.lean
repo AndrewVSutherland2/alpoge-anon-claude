@@ -10,17 +10,17 @@ open scoped NNReal Classical Matrix
 
 theorem twistRepIdentity : RulesConditionUniformCondition := by
   intro k hT hO hA hF hC hP L Ω F _ _ _ _ _ _ t hb hg ρ r E η ξ hE φ ε hφ hc hε
-  have aevalEqZero := k.meanInProof hb
-  obtain ⟨a, ha0, ha⟩ := aevalEqZero.both _ _ hφ.2 (hP L Ω F t hb hg ρ r E η ξ hE).2
+  have argumentInProof_447 := k.meanInProof hb
+  obtain ⟨a, ha0, ha⟩ := argumentInProof_447.both _ _ hφ.2 (hP L Ω F t hb hg ρ r E η ξ hE).2
   have hi : SubmoduleColIdentityCondition fun b : FieldPointAbsoluteValueStrictData L t => if logLeNatAbs (b.1 a) = 0 then (0 : ℝ) else 1 :=
-    aevalEqZero.map₂ (fun u _ => if u = 0 then (0 : ℝ) else 1) _ _ (by simp) (aevalEqZero.product a ha0).1 hφ
+    argumentInProof_447.map₂ (fun u _ => if u = 0 then (0 : ℝ) else 1) _ _ (by simp) (argumentInProof_447.product a ha0).1 hφ
   set χ : FieldPointAbsoluteValueStrictData L t → ℝ := fun b => if logLeNatAbs (b.1 a) = 0 then (0 : ℝ) else 1 with hχ
-  have hm : 0 ≤ eNNRealLeBall χ := aevalEqZero.vInProof.nonneg χ hi fun b => by
+  have hm : 0 ≤ eNNRealLeBall χ := argumentInProof_447.vInProof.nonneg χ hi fun b => by
     simp only [hχ, Pi.zero_apply]
     split_ifs <;> norm_num
   have he : 0 < ε / (eNNRealLeBall χ + 1) := by positivity
-  have hs : SubmoduleColIdentityCondition ((ε / (eNNRealLeBall χ + 1)) • χ) := aevalEqZero.map₂ (fun u _ => (ε / (eNNRealLeBall χ + 1)) * u) _ _ (by simp) hi hi
-  have hy : SubmoduleColIdentityCondition (φ + (ε / (eNNRealLeBall χ + 1)) • χ) := aevalEqZero.map₂ (fun u v => u + v) _ _ (by simp) hφ hs
+  have hs : SubmoduleColIdentityCondition ((ε / (eNNRealLeBall χ + 1)) • χ) := argumentInProof_447.map₂ (fun u _ => (ε / (eNNRealLeBall χ + 1)) * u) _ _ (by simp) hi hi
+  have hy : SubmoduleColIdentityCondition (φ + (ε / (eNNRealLeBall χ + 1)) • χ) := argumentInProof_447.map₂ (fun u v => u + v) _ _ (by simp) hφ hs
   set y := φ + (ε / (eNNRealLeBall χ + 1)) • χ with distInProof_13
   have good : ∀ b : FieldPointAbsoluteValueStrictData L t, b.1 a = 1 → ∀ n ≥ 3, ∃ d, ValuationCondition L t E n b.1 d (y b) := fun b h n hn => by
     obtain ⟨h0, S, M, hM, hS, hc⟩ := ha b h
@@ -41,14 +41,14 @@ theorem twistRepIdentity : RulesConditionUniformCondition := by
   choose n₀ hn₀ using all
   obtain ⟨N₀, hN₀⟩ := hy.1
   obtain ⟨N, j, hN, hj⟩ := hA L Ω F t hb hg ρ r E η ξ hE N₀
-  obtain ⟨s, hs'⟩ := aevalEqZero.finite N (fun b => b.1 a = 1) ⟨a, ha0, fun _ h => h⟩
+  obtain ⟨s, hs'⟩ := argumentInProof_447.finite N (fun b => b.1 a = 1) ⟨a, ha0, fun _ h => h⟩
   refine ⟨y, max 3 (s.sup n₀), hy, ?_, fun b => ?_⟩
-  · rw [distInProof_13, aevalEqZero.vInProof.add _ _ hφ hs, aevalEqZero.vInProof.smul _ _ hi, add_le_add_iff_left, div_mul_eq_mul_div,
+  · rw [distInProof_13, argumentInProof_447.vInProof.add _ _ hφ hs, argumentInProof_447.vInProof.smul _ _ hi, add_le_add_iff_left, div_mul_eq_mul_div,
       div_le_iff₀ (by positivity)]
     nlinarith
   rcases hs' b with h | ⟨b', hb', h⟩
   · exact good b h _ (le_max_left _ _)
-  obtain ⟨γ, hm⟩ := aevalEqZero.conj N b b' h
+  obtain ⟨γ, hm⟩ := argumentInProof_447.conj N b b' h
   obtain ⟨d, h1, z, μ, 𝒱, h2, h3⟩ := hn₀ b' _ ((Finset.le_sup hb').trans (le_max_right 3 _))
   have hm' : b.MatrixAlgCondition (j γ).τ b' := fun a => by rw [hj.base, hm a]
   obtain ⟨p1, p2⟩ := hF L Ω F t hb hg ρ r E η ξ hE _ (hj.fixed γ) b b' _ d hm'

@@ -11,7 +11,7 @@ open ArithmeticProofFramework RadialMetricAction ArithmeticProofFramework.Residu
 
 variable {X : Type} [MetricSpace X] [RadialMetricAction X] [IsCompleteCAT0 X] {K : Set X}
 
-theorem spanMemK (h : SmulBoxMatrixInfixlData K) {σ : Type} (s : Finset σ) {u : σ → X} (hu : ∀ i ∈ s, u i ∈ K) :
+theorem spanMemK (h : IsPairingAdditiveCone K) {σ : Type} (s : Finset σ) {u : σ → X} (hu : ∀ i ∈ s, u i ∈ K) :
     boxSum s u ∈ K := by
   have hl : ∀ l : List X, (∀ x ∈ l, x ∈ K) → l.foldr (· ⊞₂ ·) 0 ∈ K := by
     intro l
@@ -30,7 +30,7 @@ theorem spanEqZero_8 {σ : Type} (u : σ → X) : boxSum (∅ : Finset σ) u = 0
   unfold boxSum
   simp
 
-theorem spanIdentity_58 (h : SmulBoxMatrixInfixlData K) {σ : Type} [DecidableEq σ] {s s' : Finset σ} (hd : Disjoint s s')
+theorem spanIdentity_58 (h : IsPairingAdditiveCone K) {σ : Type} [DecidableEq σ] {s s' : Finset σ} (hd : Disjoint s s')
     {u : σ → X} (hu : ∀ i ∈ s ∪ s', u i ∈ K) : boxSum (s ∪ s') u = boxSum s u ⊞₂ boxSum s' u := by
   induction s using Finset.induction_on with
   | empty => rw [Finset.empty_union, spanEqZero_8, xIdentity]
@@ -53,7 +53,7 @@ theorem spanIdentity_58 (h : SmulBoxMatrixInfixlData K) {σ : Type} [DecidableEq
     have hs' : boxSum s' u ∈ K := spanMemK h s' fun i hi => hu' i (Finset.mem_union_right _ hi)
     exact (h.elimInProof hua hs hs').symm
 
-theorem spanIdentity_68 (h : SmulBoxMatrixInfixlData K) {σ τ : Type} [DecidableEq σ] [DecidableEq τ] (e : σ ↪ τ) (s : Finset σ)
+theorem spanIdentity_68 (h : IsPairingAdditiveCone K) {σ τ : Type} [DecidableEq σ] [DecidableEq τ] (e : σ ↪ τ) (s : Finset σ)
     {u : τ → X} (hu : ∀ i ∈ s.map e, u i ∈ K) : boxSum (s.map e) u = boxSum s (u ∘ e) := by
   induction s using Finset.induction_on with
   | empty => rw [Finset.map_empty, spanEqZero_8, spanEqZero_8]
@@ -67,7 +67,7 @@ theorem spanIdentity_68 (h : SmulBoxMatrixInfixlData K) {σ τ : Type} [Decidabl
         · exact hu (e i) (by rw [Finset.map_insert]; exact Finset.mem_insert_of_mem (Finset.mem_map_of_mem e hi)))]
     rfl
 
-theorem spanIdentity_35 (h : SmulBoxMatrixInfixlData K) {σ ι : Type} [Fintype σ] [Fintype ι] [DecidableEq σ] [DecidableEq ι]
+theorem spanIdentity_35 (h : IsPairingAdditiveCone K) {σ ι : Type} [Fintype σ] [Fintype ι] [DecidableEq σ] [DecidableEq ι]
     (u : σ × ι → X) (hu : ∀ k, u k ∈ K) :
     boxSum Finset.univ u = boxSum Finset.univ fun i => boxSum Finset.univ fun α => u (α, i) := by
   have key : ∀ t : Finset ι, boxSum (Finset.univ ×ˢ t) u = boxSum t fun i => boxSum Finset.univ fun α => u (α, i) := by

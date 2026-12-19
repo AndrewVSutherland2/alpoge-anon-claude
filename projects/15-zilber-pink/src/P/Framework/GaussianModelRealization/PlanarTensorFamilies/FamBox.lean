@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.ProductSubmodules
+public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.Pi
 public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.PolynomialBound2
 import P.Framework.GaussianModelRealization.PlanarTensorFamilies.SSupBound2
 
@@ -9,7 +9,7 @@ import P.Framework.GaussianModelRealization.PlanarTensorFamilies.SSupBound2
 open Finset
 noncomputable section
 namespace ArithmeticProofFramework.FlatRealization.IteNeRightIffFlatTheory
-open kroneckerMapTraceEnd SumFiberwiseProdNeZeroIffTheory
+open WeightedLabelledTensor SumFiberwiseProdNeZeroIffTheory
 open Flat (Vleft)
 
 theorem vleftBound_8 {V : Type} {X : V → Type} [Fintype V] [DecidableEq V] [∀ v, Fintype (X v)]
@@ -68,7 +68,7 @@ theorem vleftBound_8 {V : Type} {X : V → Type} [Fintype V] [DecidableEq V] [�
   have h4 : gNonneg wt τ = ∑ v, b v := rfl
   linarith
 
-variable (F : Flat) (a : kroneckerMapTraceEnd) {M Q : Type} [Fintype M] [Fintype Q] [DecidableEq Q] (v₀ : a.V)
+variable (F : Flat) (a : WeightedLabelledTensor) {M Q : Type} [Fintype M] [Fintype Q] [DecidableEq Q] (v₀ : a.V)
   (c : a.X v₀ → M)
   (q : Q → EuclideanPlane)
 
@@ -83,13 +83,13 @@ private theorem inrEqInl_5 {D : Finset Q} {z : ∀ v, (a.recGt v₀ c q).X v}
   fun p hp => by_contra fun hn => h (by rw [inrInl_37, if_neg fun h' => hn (h' p hp)])
 
 theorem inlIdentity_6 (z : ∀ v, (a.recGt v₀ c q).X v) :
-    (a.recGt v₀ c q).supportLeUniv z = a.supportLeUniv fun v => z (.inl v) := by
-  unfold kroneckerMapTraceEnd.supportLeUniv
+    (a.recGt v₀ c q).totalWeight z = a.totalWeight fun v => z (.inl v) := by
+  unfold WeightedLabelledTensor.totalWeight
   congr 1
-  exact (Fintype.sum_sum_type _).trans (by simp [kroneckerMapTraceEnd.recGt])
+  exact (Fintype.sum_sum_type _).trans (by simp [WeightedLabelledTensor.recGt])
 
 theorem inrInlIdentity_4 : inrInl_37 a v₀ c q univ = (a.recGt v₀ c q).T := by
-  funext z; simp only [inrInl_37, kroneckerMapTraceEnd.recGt]; congr 1; simp
+  funext z; simp only [inrInl_37, WeightedLabelledTensor.recGt]; congr 1; simp
 
 open Classical in
 theorem inrInlEqInr_2 (D : Finset Q) (p : Q) (z : ∀ v, (a.recGt v₀ c q).X v) :
@@ -99,20 +99,20 @@ theorem inrInlEqInr_2 (D : Finset Q) (p : Q) (z : ∀ v, (a.recGt v₀ c q).X v)
 
 theorem disjSumEqInsert (S : Finset a.V) (D : Finset Q) (p : Q) :
     disjSumInProof a v₀ c q S (insert p D) = insert (.inr p) (disjSumInProof a v₀ c q S D) := by
-  unfold disjSumInProof kroneckerMapTraceEnd.recGt
+  unfold disjSumInProof WeightedLabelledTensor.recGt
   ext (v | v) <;> simp
 
 theorem vleftIdentity_7 (S : Finset a.V) :
     (Vleft fun v : disjSumInProof a v₀ c q S ∅ => (a.recGt v₀ c q).y v) = Vleft fun v : S => a.y v :=
-  vleftIdentity_2 _ _ (by ext; unfold disjSumInProof kroneckerMapTraceEnd.recGt; simp [Sum.exists])
+  vleftIdentity_2 _ _ (by ext; unfold disjSumInProof WeightedLabelledTensor.recGt; simp [Sum.exists])
 
 theorem vleftIdentity_10 (S : Finset a.V) :
     (Vleft fun v : disjSumInProof a v₀ c q S univ => (a.recGt v₀ c q).y v) =
       Vleft (Sum.elim (fun v : S => a.y v) q) :=
-  vleftIdentity_2 _ _ (by ext; unfold disjSumInProof kroneckerMapTraceEnd.recGt; simp [Sum.exists])
+  vleftIdentity_2 _ _ (by ext; unfold disjSumInProof WeightedLabelledTensor.recGt; simp [Sum.exists])
 
 theorem inrInl_38 (D : Finset Q) (m₀ : ∀ p ∉ D, M) :
-    a.MatrixTranslateIsSymmPhaseCases ((a.recGt v₀ c q).evalIffShift (inrInl_37 a v₀ c q D)) := by
+    a.MatrixTranslateIsSymmPhaseCases ((a.recGt v₀ c q).withTensor (inrInl_37 a v₀ c q D)) := by
   refine MatrixTranslateIsSymmPhaseCases.eqvInProof_13 ⟨a.V ⊕ Q, Sum.elim a.y q, Sum.inl, id, fun _ => rfl, fun _ => rfl,
     fun z x x' => Sum.elim (fun v => x' (.inl v) = x v)
       (fun p => ∀ hp : p ∉ D, x' (.inr p) = m₀ p hp) z,
@@ -132,7 +132,7 @@ theorem inrInl_38 (D : Finset Q) (m₀ : ∀ p ∉ D, M) :
       · exact Eq.trans (hA1 (.inr p) hp) (Eq.symm (hA2 (.inr p) hp))
   · intro x hx
     refine ⟨fun | .inl v => x v | .inr p => if hp : p ∈ D then c (x v₀) else m₀ p hp, ?_, ?_⟩
-    · simp only [kroneckerMapTraceEnd.evalIffShift]
+    · simp only [WeightedLabelledTensor.withTensor]
       rwa [inrInl_37, if_pos fun p hp => by simp [hp]; rfl]
     · rintro (v | p)
       exacts [rfl, fun hp => dif_neg hp]
@@ -147,21 +147,21 @@ theorem inrInlUniv : a.MatrixTranslateIsSymmPhaseCases (a.recGt v₀ c q) := by
   have := inrInl_38 a v₀ c q univ fun p hp => (hp (mem_univ p)).elim
   rwa [inrInlIdentity_4] at this
 
-def inrInl_39 (D : Finset Q) : ℝ := ((a.recGt v₀ c q).evalIffShift (inrInl_37 a v₀ c q D)).zMod_7 F
+def inrInl_39 (D : Finset Q) : ℝ := ((a.recGt v₀ c q).withTensor (inrInl_37 a v₀ c q D)).flatValue F
 
 private theorem inrInlEqPolynomialGNonneg (D : Finset Q) : inrInl_39 F a v₀ c q D =
-    (polynomialGNonneg F.toTensorValuation (a.recGt v₀ c q).y).sSupInProof_2 (inrInl_37 a v₀ c q D) (a.recGt v₀ c q).wt + a.finsuppStrictBound := rfl
+    (polynomialGNonneg F.toTensorValuation (a.recGt v₀ c q).y).sSupInProof_2 (inrInl_37 a v₀ c q D) (a.recGt v₀ c q).wt + a.weightOffset := rfl
 
-theorem inrInlIdentity_3 (h0 : a.T ≠ 0) : inrInl_39 F a v₀ c q ∅ = a.zMod_7 F := by
+theorem inrInlIdentity_3 (h0 : a.T ≠ 0) : inrInl_39 F a v₀ c q ∅ = a.flatValue F := by
   obtain ⟨x, hx⟩ := Function.ne_iff.1 h0
-  have h1 : ((a.recGt v₀ c q).evalIffShift (inrInl_37 a v₀ c q ∅)).MatrixTranslateIsSymmPhaseCases a :=
+  have h1 : ((a.recGt v₀ c q).withTensor (inrInl_37 a v₀ c q ∅)).MatrixTranslateIsSymmPhaseCases a :=
     MatrixTranslateIsSymmPhaseCases.finiteRangeBddAbove Sum.inl (fun _ => rfl) (fun _ _ => True) (fun _ x => x)
       (fun z _ => if_pos (by simp))
       (fun _ _ _ => trivial) fun z _ => (inlIdentity_6 a v₀ c q z).le
   exact le_antisymm (MatrixTranslateIsSymmPhaseCases.zModBound F h1 (inrInlNeZero a v₀ c q h0 ∅))
     (MatrixTranslateIsSymmPhaseCases.zModBound F (inrInl_38 a v₀ c q ∅ fun _ _ => c (x v₀)) h0)
 
-theorem inrInlIdentity_2 : inrInl_39 F a v₀ c q univ = (a.recGt v₀ c q).zMod_7 F := by
+theorem inrInlIdentity_2 : inrInl_39 F a v₀ c q univ = (a.recGt v₀ c q).flatValue F := by
   rw [inrInl_39, inrInlIdentity_4]; rfl
 
 variable (c : ∀ v, a.X v → M)
@@ -206,7 +206,7 @@ theorem inrInlBound_11 (h0 : a.T ≠ 0) (S : Finset a.V)
 
 theorem vleftBound_5 (h0 : a.T ≠ 0) (S : Finset a.V)
     (hc : ∀ x, a.T x ≠ 0 → ∀ u ∈ S, ∀ v ∈ S, c u (x u) = c v (x v))
-    (h₀ : v₀ ∈ S) : (a.recGt v₀ (c v₀) q).zMod_7 F ≤ a.zMod_7 F +
+    (h₀ : v₀ ∈ S) : (a.recGt v₀ (c v₀) q).flatValue F ≤ a.flatValue F +
       (Vleft (Sum.elim (fun v : S => a.y v) q) - Vleft fun v : S => a.y v) *
       Real.log (Fintype.card M) := by
   rw [← inrInlIdentity_2, ← vleftIdentity_10 a v₀ (c v₀) q S]
@@ -272,8 +272,8 @@ theorem inrInlBound_7 (D : Finset Q) {p : Q} (hp : p ∉ D) : inrInl_39 F a v₀
   simp only [inrInlEqPolynomialGNonneg]
   linarith
 
-theorem vleftBound_6 : a.zMod_7 F + (Vleft (Sum.elim a.y q) - Vleft a.y) * Real.log (Fintype.card M) ≤
-    (a.recGt v₀ (c v₀) q).zMod_7 F := by
+theorem vleftBound_6 : a.flatValue F + (Vleft (Sum.elim a.y q) - Vleft a.y) * Real.log (Fintype.card M) ≤
+    (a.recGt v₀ (c v₀) q).flatValue F := by
   have e1 : Vleft (Sum.elim a.y q) = Vleft (Sum.elim (fun v : (univ : Finset a.V) => a.y v) q) :=
     vleftIdentity_2 _ _ (by ext; simp [Sum.exists])
   have e2 : Vleft a.y = Vleft fun v : (univ : Finset a.V) => a.y v := vleftIdentity_2 _ _ (by ext; simp)

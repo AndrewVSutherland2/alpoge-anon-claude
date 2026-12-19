@@ -144,16 +144,16 @@ private theorem unfoldInProof_15 (hlb : BaseLiftCondition) (hL : L.FieldIdentity
 
 private theorem matrixInProof_570 [DecidableEq σ] (hmkImpl : NumberFieldCondition_3) (hb : SubmoduleFamCondition) (sumBound : MatrixMatrixConditionCondition)
     (hL : L.FieldIdentitySubmatrixCondition) (h : L.CosSinDistCondition z w o D c) (g : Matrix σ σ A.idealMvPowerSeries) (ho : ∀ α, o α ≤ n)
-    (hdetImpl : g.det ≠ 0) (differentiableOnEqExp : normFinrank g.det ≤ L.J) (hg : ∀ α β, g α β ≠ 0 → o α ≤ o β) (hz : ∀ α, L.x ≤ z α)
+    (hdetImpl : g.det ≠ 0) (argumentInProof_397 : normFinrank g.det ≤ L.J) (hg : ∀ α β, g α β ≠ 0 → o α ≤ o β) (hz : ∀ α, L.x ≤ z α)
     (hN : Fintype.card 𝒜 ≤ L.N) : L.CosSinDistCondition z (g * Matrix.of w) o D (c + 1) := by
   unfold LiftData.CosSinDistCondition LiftData.Lift SubReadSurjReadData.SubmoduleFinrankBoundCondition SubReadSurjReadData.MatrixConditionZModCondition at *
   intro Z hZImpl
-  obtain ⟨y, ⟨xEqZero, isIntegralZMod, valueEqZero_14⟩, hr⟩ := h Z hZImpl
+  obtain ⟨y, ⟨argumentInProof_444, isIntegralZMod, valueEqZero_14⟩, hr⟩ := h Z hZImpl
   have hfam := levelInProof_3 hb hL hZImpl hz hN
-  refine ⟨y, ⟨xEqZero, isIntegralZMod, ?_⟩, ?_⟩
+  refine ⟨y, ⟨argumentInProof_444, isIntegralZMod, ?_⟩, ?_⟩
   · push_cast
     linarith [logNonneg_7 hL, valueNonneg_58 hL]
-  · have hunit := (hmkImpl L.S).unit g.det L.J hdetImpl differentiableOnEqExp
+  · have hunit := (hmkImpl L.S).unit g.det L.J hdetImpl argumentInProof_397
     refine (hmkImpl L.S).mono ((hmkImpl L.S).and hr hunit) ?_ ?_
     · push_cast
       linarith [mulBoundInProof_192 hL]
@@ -180,7 +180,7 @@ private theorem arithmeticUnfold_2 (hb : SubmoduleFamCondition) (hf : SubmoduleS
   have hV0 : LocMeasureCondition V z 0 := ⟨fun b => ⟨I, hV.1 b⟩, le_of_eq (by rw [hV.2, valueEqZero_39])⟩
   have hVfImpl : LocMeasureCondition (V ∘ f) (z ∘ f) 0 := unfoldMeasure V z 0 hV0 ⟨f, hf'⟩
   obtain ⟨g, hg⟩ := hZLoc (V ∘ f) Z' (z ∘ f) 0 0 hVfImpl hZ'
-  obtain ⟨y, ⟨xEqZero, -, valueEqZero_14⟩, hr⟩ := h V hV0
+  obtain ⟨y, ⟨argumentInProof_444, -, valueEqZero_14⟩, hr⟩ := h V hV0
   have hD : A.D y ≤ ((1 : ℝ≥0) : ℝ) *
       (L.S.κ * D + ((c + 1 : ℕ) : ℝ) * L.logInProof + ((c + 1 : ℕ) : ℝ) * L.h) := by
     rw [NNReal.coe_one, one_mul]
@@ -198,7 +198,7 @@ private theorem arithmeticUnfold_2 (hb : SubmoduleFamCondition) (hf : SubmoduleS
       hw⟩
   have hcard : Fintype.card 𝒜' ≤ L.N := (Fintype.card_le_of_injective f hf').trans hN
   have hsum : ∑ q, (cardIffValuationIdentity o q : ℝ) ≤ L.U := (algebraMapAdjoinRoot L.S o ho).2.1.trans (by exact_mod_cast hs)
-  obtain ⟨y', hy', hr'⟩ := hf L hL V Z' (fun v => v ∘ f) w w' (cardIffValuationIdentity o) y g 1 _ _ _ one_pos xEqZero hD
+  obtain ⟨y', hy', hr'⟩ := hf L hL V Z' (fun v => v ∘ f) w w' (cardIffValuationIdentity o) y g 1 _ _ _ one_pos argumentInProof_444 hD
     hrep (levelInProof_3 hb hL hV0 hz hN) (fun α => hV0.1 α) hoff hHf_2 hcard hsum
   refine ⟨y', hy', unfoldMulLeMulOfNonnegRight _ hr' ?_ le_rfl ?_⟩
   · push_cast
@@ -256,7 +256,7 @@ theorem sumBoundUnfold : CardConditionCondition_12 := by
   intro hmkImpl _ hb hf hlb hls algebraMapAdjoinRoot sumBound A n L hL 𝒜 σ _ _ _ _ z w o D c
   exact ⟨unfoldInProof_17 hlb hL, fun h => ⟨fun _ _ hD hc => unfoldHc hlb hL h hD hc,
     unfoldLeSucc hlb hL h,
-    fun g ho hdetImpl differentiableOnEqExp hg hz hN => matrixInProof_570 hmkImpl hb sumBound hL h g ho hdetImpl differentiableOnEqExp hg hz hN,
+    fun g ho hdetImpl argumentInProof_397 hg hz hN => matrixInProof_570 hmkImpl hb sumBound hL h g ho hdetImpl argumentInProof_397 hg hz hN,
     fun f hf' ho => unfoldInProof_15 hlb hL h f hf' ho,
     fun f w' hf' hw hz hN ho hs => arithmeticUnfold_2 hb hf algebraMapAdjoinRoot hL h f w' hf' hw hz hN ho hs,
     fun _ _ _ _ _ hok h' => elimInProof_100 hlb hls hL h h' hok⟩⟩

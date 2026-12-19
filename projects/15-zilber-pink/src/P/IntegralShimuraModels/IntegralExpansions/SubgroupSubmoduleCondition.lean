@@ -186,7 +186,7 @@ theorem subringMembership_108 (G : Set T.R) (hG : ∀ g ∈ G, ∃ d, T.matrixIn
 
 end depInProof_18
 
-section tower
+section towerImpl
 variable {T : subgroupInProof} (m : T.AlgebraicNumbersMatrixIntermediate) (V : ValuationSubring ℂ)
 
 theorem topMembership_13 (a : m.A V ⊤) (j : ℕ) : fractionRing_9 T j a.1 ∈ m.A V ⊤ := by
@@ -248,7 +248,7 @@ theorem matrixIdentity_534 {κ : Type} [Field κ] (r : m.A V ⊤ →+* κ) (hr :
     rw [hr0, mul_assoc, hba]
   exact mul_right_cancel₀ hRootNeValuation h3
 
-end tower
+end towerImpl
 
 def SubgroupSubmoduleCondition_5 : Prop := ∀ (T : subgroupInProof) (m : T.AlgebraicNumbersMatrixIntermediate) K π s, m.submoduleInProof_43 K → ∃ (d : ℕ) (D : T.R), T.matrixInProof_16 d D ∧
   ∀ K' V p, K ≤ K' → m.submoduleInProof_43 K' → m.ValuationCondition V K' π s p → ∀ (κ : Type) [Field κ] (r : m.A V ⊤ →+* κ), mvPowerSeries r →

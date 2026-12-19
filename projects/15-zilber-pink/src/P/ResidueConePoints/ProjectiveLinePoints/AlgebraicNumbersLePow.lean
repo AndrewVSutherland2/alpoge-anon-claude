@@ -260,7 +260,7 @@ theorem matrixCardLeCard {T β matrixInProof_981 : ℝ} {card k : ℕ} (hT : 100
       have : (1 : ℝ) ≤ β ^ 2 := one_le_pow₀ hAddBound_15
       have pointsInProof_17 : (1 : ℝ) ≤ T ^ 29 := one_le_pow₀ coefficientNormInProof
       nlinarith
-    have ltOfLeOfNeSubAddCancel : 5 * (β ^ 2 * T ^ 29) ≤ β ^ 2 * T ^ 30 := by
+    have argumentInProof_482 : 5 * (β ^ 2 * T ^ 29) ≤ β ^ 2 * T ^ 30 := by
       have hc : (5 : ℝ) * T ^ 29 ≤ T ^ 30 := powBoundInProof_25 (m := 29) (n := 1) hT0Impl.le (by simp; linarith)
       calc 5 * (β ^ 2 * T ^ 29) = β ^ 2 * (5 * T ^ 29) := by ring
         _ ≤ β ^ 2 * T ^ 30 := by gcongr
@@ -275,9 +275,9 @@ theorem matrixCardLeCard {T β matrixInProof_981 : ℝ} {card k : ℕ} (hT : 100
       exact cLePow_4 (n := 1) hT (by norm_num) (by norm_num)
     linarith
 
-theorem algebraicNumbersLePow_2 {T e τ AlgebraicNumbersImpl submoduleInProof_35 k q : ℝ} {c : ℕ} (hT : 100 ≤ T) (hc : 100000 ≤ c) (he0 : 0 < e)
+theorem algebraicNumbersLePow_2 {T e τ argumentInProof_130 submoduleInProof_35 k q : ℝ} {c : ℕ} (hT : 100 ≤ T) (hc : 100000 ≤ c) (he0 : 0 < e)
     (he : e ≤ (T ^ c)⁻¹) (hτ : τ ≤ (e / T) ^ 4) (hk0Impl : 0 ≤ k) (hk : k ≤ T ^ 61) (hq0Impl : 0 ≤ q) (hq : q ≤ T)
-    (hQb : 0 < AlgebraicNumbersImpl) (polynomialCondition_12 : AlgebraicNumbersImpl * T ^ c ≤ submoduleInProof_35) : τ / 4 + (k + 2 + q) * AlgebraicNumbersImpl / submoduleInProof_35 ≤ (T ^ 900)⁻¹ := by
+    (hQb : 0 < argumentInProof_130) (polynomialCondition_12 : argumentInProof_130 * T ^ c ≤ submoduleInProof_35) : τ / 4 + (k + 2 + q) * argumentInProof_130 / submoduleInProof_35 ≤ (T ^ 900)⁻¹ := by
   have hT0Impl : 0 < T := by linarith
   have coefficientNormInProof : 1 ≤ T := by linarith
   have isPreconnectedInProof_12 : (T ^ c)⁻¹ ≤ (T ^ 1000)⁻¹ := inv_anti₀ (by positivity) (pow_le_pow_right₀ coefficientNormInProof (by omega))
@@ -292,9 +292,9 @@ theorem algebraicNumbersLePow_2 {T e τ AlgebraicNumbersImpl submoduleInProof_35
       _ ≤ e := hEBound
   have hP : 0 < T ^ c := by positivity
   have inlInr : 0 < submoduleInProof_35 := lt_of_lt_of_le (by positivity) polynomialCondition_12
-  have h2 : (k + 2 + q) * AlgebraicNumbersImpl / submoduleInProof_35 ≤ (k + 2 + q) * (T ^ c)⁻¹ := by
+  have h2 : (k + 2 + q) * argumentInProof_130 / submoduleInProof_35 ≤ (k + 2 + q) * (T ^ c)⁻¹ := by
     rw [div_le_iff₀ inlInr]
-    calc (k + 2 + q) * AlgebraicNumbersImpl = (k + 2 + q) * (T ^ c)⁻¹ * (AlgebraicNumbersImpl * T ^ c) := by field_simp
+    calc (k + 2 + q) * argumentInProof_130 = (k + 2 + q) * (T ^ c)⁻¹ * (argumentInProof_130 * T ^ c) := by field_simp
       _ ≤ (k + 2 + q) * (T ^ c)⁻¹ * submoduleInProof_35 := by gcongr
   have hk3 : k + 2 + q ≤ 3 * T ^ 61 := by
     have : T ≤ T ^ 61 := by simpa using pow_le_pow_right₀ coefficientNormInProof (by norm_num : 1 ≤ 61)
@@ -313,7 +313,7 @@ theorem algebraicNumbersLePow_2 {T e τ AlgebraicNumbersImpl submoduleInProof_35
       _ = (T ^ 900)⁻¹ := mul_one _
   have hPowEqLeSelfPow_9 : 1 ≤ T ^ 61 := one_le_pow₀ coefficientNormInProof
   have hI : 0 ≤ (T ^ 1000)⁻¹ := by positivity
-  calc τ / 4 + (k + 2 + q) * AlgebraicNumbersImpl / submoduleInProof_35 ≤ (T ^ 1000)⁻¹ + 3 * T ^ 61 * (T ^ 1000)⁻¹ := by
+  calc τ / 4 + (k + 2 + q) * argumentInProof_130 / submoduleInProof_35 ≤ (T ^ 1000)⁻¹ + 3 * T ^ 61 * (T ^ 1000)⁻¹ := by
         have a1 : τ / 4 ≤ (T ^ 1000)⁻¹ := by linarith [hLe_54.trans (he.trans isPreconnectedInProof_12)]
         have a2 : (k + 2 + q) * (T ^ c)⁻¹ ≤ 3 * T ^ 61 * (T ^ 1000)⁻¹ := by
           gcongr

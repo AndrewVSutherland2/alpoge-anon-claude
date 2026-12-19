@@ -1,6 +1,6 @@
 module
-public import P.AbcPolynomialMethod.WittGroupRepresentations.AevalEqPolynomial
-public import P.AbcPolynomialMethod.WittGroupRepresentations.AffineHeight
+public import P.AbcPolynomialMethod.WittGroupRepresentations.CoeffDMonomial
+public import P.AbcPolynomialMethod.WittGroupRepresentations.WittMonomialWeightsAndLifts
 
 @[expose] public section
 
@@ -76,7 +76,7 @@ theorem linearMapIdentity_27 (h : SubmoduleFinrankBoundCondition p K t) (φ : Mo
       LinearMap.mulLeft_apply, LinearMap.mulRight_apply]
 
 theorem mulEqSupport (h : SubmoduleFinrankBoundCondition p K t) (I J : ProjectiveVarietiesCondition dep) :
-    t I * t J = ∑ L ∈ t.support, aevalEqPolynomial_2 p I J L • t L := by
+    t I * t J = ∑ L ∈ t.support, coeffDMonomial p I J L • t L := by
   refine sub_eq_zero.mp ((Module.forall_dual_apply_eq_zero_iff K _).mp fun φ => ?_)
   have hc := coeffIdentity_32 (p := p) I J (mNePolynomial t φ) (supportInclusion_2 φ)
   simp only [linearMapIdentity_27 h, coeffEqGetD, LinearMap.comp_apply, LinearMap.mulRight_apply] at hc

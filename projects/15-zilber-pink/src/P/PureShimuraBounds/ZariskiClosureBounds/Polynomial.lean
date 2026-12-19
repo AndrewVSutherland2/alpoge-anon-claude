@@ -40,14 +40,14 @@ theorem ncardLePow_3 (R : ℕ) : {z : K | IsAlgebraicSubringCondition R z}.ncard
       (Polynomial.eval_map_algebraMap P z).trans e⟩
   refine (ncard_le_ncard s t.1).trans ((t.2 R (by
       rintro _ ⟨P, p, rfl⟩; exact Polynomial.natDegree_map_le.trans p.1)).trans (ofIsomorphicEquiv ((ncard_image_le f).trans
-        ((ncardBound_6 (finite_Icc _ _) R).trans (derivIdealSheafIterate_pow_le (x := finrankEqSubmodule R) ?_ (by nlinarith)))) (xLePow_2 2 R)))
+        ((ncardBound_6 (finite_Icc _ _) R).trans (pow_le_of_le_add_two (x := finrankEqSubmodule R) ?_ (by nlinarith)))) (xLePow_2 2 R)))
   rw [← Finset.coe_Icc, ncard_coe_finset, Int.card_Icc]
   have : 2 * R ≤ finrankEqSubmodule R := by nlinarith
   omega
 theorem polynomialInProof_59 (c : contDiffAtEqFderiv K α ≤ R) : (polynomialInProof_4 (K := K) R a).Finite ∧ (cardEqNatDegree (K := K) (polynomialInProof_4 R a)).ncard ≤ finrankEqSubmodule^[5] R := by
   obtain ⟨f, n⟩ := countableMemPts (σ := LstSubgroupCondition.ι K α ⊕ Unit) (polynomialBUnionRootsFinite (K := K) R) R
   exact ⟨f.image _, ((ncardBound_5 (f.image _)).2 R (by rintro _ ⟨P, p, rfl⟩; exact (aevalIdentityLeTotalDegree_2 _ P).trans p.1)).trans (ofIsomorphicEquiv
-    ((ncard_image_le f).trans (n.trans (derivIdealSheafIterate_pow_le ((ncardLePow_3 R).trans (Nat.le_add_right _ 2)) ((derivIdealSheafIterate_pow_le (x := R) (by omega)
+    ((ncard_image_le f).trans (n.trans (pow_le_of_le_add_two ((ncardLePow_3 R).trans (Nat.le_add_right _ 2)) ((pow_le_of_le_add_two (x := R) (by omega)
       (by rw [Fintype.card_sum]; exact add_le_add c (by simp))).trans ((xLePow_2 2 _).trans (Nat.le_add_right _ 2)))))) (xLePow_2 4 R))⟩
 theorem ackMembership (o : One (T.r w)) (l : 45 ≤ x) (c : contDiffAtEqFderiv K α < x) (z : K) :
     (z ∈ cardEqNatDegree (polynomialInProof_4 (ack 4 (ack 4 x)) a) ∨ ¬ {z' | Eqv T x w (a, z) w (a, z')}.Countable) ∧

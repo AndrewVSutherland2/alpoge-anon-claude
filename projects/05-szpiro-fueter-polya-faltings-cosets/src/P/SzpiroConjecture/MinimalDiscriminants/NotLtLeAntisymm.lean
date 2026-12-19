@@ -28,7 +28,7 @@ private lemma twoCubicNeZero_2 (W : WeierstrassCurve ℂ) : ∀ᵐ x : ℂ, twoC
   simpa using mvPolynomialInProof_1019
 
 private lemma twoCubicLePow (W : WeierstrassCurve ℂ) {R : ℝ} (hR : 0 < R)
-    (hc₄ : ‖W.c₄‖ ≤ R ^ 2) (hValueNeZero_19 : ‖W.c₆‖ ≤ R ^ 3) {x : ℂ} (hx : x ∈ ball (-(W.b₂ / 12)) R) :
+    (hc₄ : ‖W.c₄‖ ≤ R ^ 2) (argumentInProof_432 : ‖W.c₆‖ ≤ R ^ 3) {x : ℂ} (hx : x ∈ ball (-(W.b₂ / 12)) R) :
     ‖twoCubic W x‖ ≤ 5 * R ^ 3 := by
   set u := x + W.b₂ / 12 with starProjectionInProof
   have hu : ‖u‖ ≤ R := by
@@ -57,10 +57,10 @@ theorem notLtLeAntisymm : CorollariesCondition_252 := by
     have h₆ : ‖W.c₆‖ ^ 2 = 0 :=
       le_antisymm ((le_max_right _ _).trans hle) (by positivity)
     have hc₄ : W.c₄ = 0 := norm_eq_zero.1 (pow_eq_zero_iff (by norm_num) |>.1 h₄)
-    have hValueNeZero_19 : W.c₆ = 0 := norm_eq_zero.1 (pow_eq_zero_iff (by norm_num) |>.1 h₆)
+    have argumentInProof_432 : W.c₆ = 0 := norm_eq_zero.1 (pow_eq_zero_iff (by norm_num) |>.1 h₆)
     apply hΔ
     have h := W.c_relation
-    rw [hc₄, hValueNeZero_19] at h
+    rw [hc₄, argumentInProof_432] at h
     linear_combination h / 1728
   set R := maxInProof_4 W ^ (1 / 6 : ℝ) with maxInProof_118
   have hR : 0 < R := Real.rpow_pos_of_pos hS _
@@ -71,7 +71,7 @@ theorem notLtLeAntisymm : CorollariesCondition_252 := by
     refine (pow_le_pow_iff_left₀ (norm_nonneg _) (by positivity) (by norm_num : (3 : ℕ) ≠ 0)).1 ?_
     rw [← pow_mul, hMonoIdentity_34]
     exact le_max_left _ _
-  have hValueNeZero_19 : ‖W.c₆‖ ≤ R ^ 3 := by
+  have argumentInProof_432 : ‖W.c₆‖ ≤ R ^ 3 := by
     refine (pow_le_pow_iff_left₀ (norm_nonneg _) (by positivity) (by norm_num : (2 : ℕ) ≠ 0)).1 ?_
     rw [← pow_mul, hMonoIdentity_34]
     exact le_max_right _ _
@@ -82,7 +82,7 @@ theorem notLtLeAntisymm : CorollariesCondition_252 := by
     refine setIntegral_mono_on_ae (integrableOn_const measure_ball_lt_top.ne) hf.integrableOn
       measurableSet_ball ?_
     filter_upwards [twoCubicNeZero_2 W] with x hx hxb
-    exact inv_anti₀ (norm_pos_iff.2 hx) (twoCubicLePow W hR hc₄ hValueNeZero_19 hxb)
+    exact inv_anti₀ (norm_pos_iff.2 hx) (twoCubicLePow W hR hc₄ argumentInProof_432 hxb)
   have hBallIdentity_14 : ∫ x in ball (-(W.b₂ / 12)) R, ‖twoCubic W x‖⁻¹ ≤ ∫ x, ‖twoCubic W x‖⁻¹ :=
     setIntegral_le_integral hf (ae_of_all _ fun x ↦ inv_nonneg.2 (norm_nonneg _))
   rw [setIntegral_const, measureReal_def, Complex.volume_ball, smul_eq_mul] at hdisc

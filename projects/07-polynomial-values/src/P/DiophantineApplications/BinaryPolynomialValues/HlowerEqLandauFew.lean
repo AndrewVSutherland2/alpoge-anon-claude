@@ -135,8 +135,8 @@ theorem landauFew_3 (hCV : BinaryPolynomialAevalCondition) (f : BinaryPolynomial
     · exact mul_le_mul (le_max_left _ _) (Real.rpow_le_rpow_of_exponent_le hN1 (by linarith))
         (Real.rpow_nonneg inlInr.le _) (le_max_right _ _)
   have hcard : (T.card : ℝ) ≤ A * N ^ (1 - d) := by rw [hc, toFinsetInProof_2]; linarith
-  have differentiableOnEqExp : 0 < Real.log N := Real.log_pos (by linarith)
-  have hsq : 0 < Real.sqrt (Real.log N) := Real.sqrt_pos.2 differentiableOnEqExp
+  have argumentInProof_397 : 0 < Real.log N := Real.log_pos (by linarith)
+  have hsq : 0 < Real.sqrt (Real.log N) := Real.sqrt_pos.2 argumentInProof_397
   have hpowImpl : N ^ (2 * d) = (N ^ d) ^ 2 := by
     rw [show 2 * d = d * 2 by ring, Real.rpow_mul inlInr.le, Real.rpow_two]
   have hK2 : 1 / (2 * d) ≤ K ^ 2 := by

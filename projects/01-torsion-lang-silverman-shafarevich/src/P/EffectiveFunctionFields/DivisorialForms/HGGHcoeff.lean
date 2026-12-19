@@ -58,7 +58,7 @@ end
 
 theorem hGGHcoeff : LiftCondition_190 := by
   intro G G' hGG' hS hL coeApply hR hMem hVolumeIdentity_2 E g ι _ w u Φ hw hu hΦ hdegImpl hcoeff hPolynomialMembership_2 hC k _ ω hk hω
-  have hG : ValuationCondition G := hGG'.1
+  have hG : IsGrowthFunction G := hGG'.1
   have fac : ∀ j ≤ 99, ((G^[j] g)! : k) ≠ 0 := fun j hj =>
     valueNeZero_289 (hGG'.le (i := j) le_rfl hj) hk
   obtain ⟨M⟩ := coeApply E g ι w hw
@@ -81,8 +81,8 @@ theorem hGGHcoeff : LiftCondition_190 := by
     refine (maps ℂ ω' (aevalInProof_26 w u Φ hΦ hPolynomialMembership_2 hC ℂ ω' hScIdentity_4)).irreducible (hminImpl.1.map _) ?_ ?_ (hC ω' hScIdentity_4)
     · rw [hminImpl.1.natDegree_map]; exact hminImpl.2.1
     · exact fun h => hden0Impl (MvPolynomial.map_injective _ (Int.castRingHom ℂ).injective_int (by rw [h, map_zero]))
-  have ha : g ≤ G^[40] g := hG.bLePow 40 g
-  have hDimEqLeTrans : M.dim ≤ G^[40] g := le_trans M.size.1 (hG.powLeSize (i := 1) (j := 40) (by norm_num) le_rfl)
+  have ha : g ≤ G^[40] g := hG.le_iterate 40 g
+  have hDimEqLeTrans : M.dim ≤ G^[40] g := le_trans M.size.1 (hG.iterate_mono (i := 1) (j := 40) (by norm_num) le_rfl)
   have hPowDistinct_9 : ((G (G^[40] g))! : k) ≠ 0 := by
     rw [← Function.iterate_succ_apply' G 40 g]; exact fac 41 (by norm_num)
   have hirr : Irreducible (W.map (spec k ω)) :=
@@ -100,10 +100,10 @@ theorem hGGHcoeff : LiftCondition_190 := by
     simpa [coeff_map] using this
   set s := G^[42] g with hs_defImpl
   have hs : G g + g + 2 ≤ s := by
-    have h1 : G g + (g + 2) ≤ G^[2] g := hG.add_memInProof (i := 1) le_rfl (hG.addBound_4 g)
-    have h2 : G^[2] g ≤ G^[42] g := hG.powLeSize (by norm_num) le_rfl
+    have h1 : G g + (g + 2) ≤ G^[2] g := hG.add_le_iterate_succ (i := 1) le_rfl (hG.addBound_4 g)
+    have h2 : G^[2] g ≤ G^[42] g := hG.iterate_mono (by norm_num) le_rfl
     omega
-  have hgs : g ≤ s := hG.bLePow 42 g
+  have hgs : g ≤ s := hG.le_iterate 42 g
   have hMvPolynomialEqZero : ((G s)! : k) ≠ 0 := by
     rw [hs_defImpl, ← Function.iterate_succ_apply' G 42 g]; exact fac 43 (by norm_num)
   have hPolynomialEqZero_4 : Polynomial.aeval ω c = 0 := oneLeExpExp c hHcHcoeff
@@ -132,13 +132,13 @@ theorem hGGHcoeff : LiftCondition_190 := by
     have := hMvPolynomialBoundedDegree_5 0 h' hb0Impl hb hq x (by rwa [map_zero, Ideal.span_singleton_eq_bot.2 rfl, sup_bot_eq])
     rwa [map_zero, Ideal.span_singleton_eq_bot.2 rfl, sup_bot_eq] at this
   have hbase : ∀ j, Bounded (G^[40] g) (M.base j) := fun j =>
-    boundedDegree (hG.powLeSize (i := 1) (j := 40) (by norm_num) le_rfl) (M.size.2.2.1 j)
+    boundedDegree (hG.iterate_mono (i := 1) (j := 40) (by norm_num) le_rfl) (M.size.2.2.1 j)
   have hBoundedDegreeEqBy_10 : Bounded s (aeval M.base den) := by
     have h1 := (boundedDegree_2 (Fin M.dim) ι (G^[40] g) (G^[40] g) den den).2.2.2.2.2.2.2.2.2.2.2.1 hDenNum M.base hbase
     refine boundedDegree ?_ h1
-    have h2 : G^[40] g * G^[40] g ≤ G^[41] g := hG.mulLeMax le_rfl le_rfl
-    have h3 : G^[40] g ≤ G^[41] g := hG.powLeSize (by norm_num) le_rfl
-    have h4 : G^[40] g + G^[40] g * G^[40] g ≤ G^[42] g := hG.add_memInProof h3 h2
+    have h2 : G^[40] g * G^[40] g ≤ G^[41] g := hG.mul_le_iterate_succ le_rfl le_rfl
+    have h3 : G^[40] g ≤ G^[41] g := hG.iterate_mono (by norm_num) le_rfl
+    have h4 : G^[40] g + G^[40] g * G^[40] g ≤ G^[42] g := hG.add_le_iterate_succ h3 h2
     exact h4
   have hAevalDistinct_39 : aeval w (aeval M.base den) ≠ 0 := by
     rw [MvPolynomial.comp_aeval_apply, ← aevalIdentity_395]

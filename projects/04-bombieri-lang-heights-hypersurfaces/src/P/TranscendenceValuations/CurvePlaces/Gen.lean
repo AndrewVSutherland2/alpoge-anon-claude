@@ -36,8 +36,8 @@ theorem logLeFinrank {α : Type} (𝒵 : Set (Set α)) (S : Set α) (h : S ⊆ �
   exact hs _ (hf x h) (hx x h) (e ▸ hx y h')
 
 theorem uniformBounds_123 : UniformBounds.GeneralPositionCountCondition_2 := by
-  intro evalEqFderiv k _ _ _ N δ d
-  obtain ⟨B, hB⟩ := evalEqFderiv (fun _ => N) k N δ d
+  intro argumentInProof_463 k _ _ _ N δ d
+  obtain ⟨B, hB⟩ := argumentInProof_463 (fun _ => N) k N δ d
   refine ⟨B, fun t ht K hK X hX hg => ?_⟩
   obtain ⟨𝒵, hc, hu, hz⟩ := hB t ht K hK X hX
   refine (logLeFinrank 𝒵 _ hu fun Z hZImpl => ?_).trans hc

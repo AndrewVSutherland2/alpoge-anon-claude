@@ -6,7 +6,7 @@ noncomputable section
 
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.CoeffNsmulSingleZeroMulEqSmulTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.CoeffNsmulSingleZeroMulEqSmulTheory
 
 open HahnSeries (single)
 
@@ -59,13 +59,13 @@ theorem coeffConditionAddMembership {C : MvPolynomialPolynomialConstBallData R g
 theorem baseChangeMapAddEq {R' : Type} [CommRing R'] (ρ : R →+* R') (C : MvPolynomialPolynomialConstBallData R g) {N : ℕ}
     (t : Fin (4 * g + 1) → Fin (N + 1)) : (arithmeticGenus_2 C t).map ρ = arithmeticGenus_2 (C.map ρ) t := by
   rw [← BaseChange.arithmeticGenusEq, arithmeticGenus_2, arithmeticGenus_2, map_add, map_sum]
-  simp only [BaseChange.arithmeticGenusEq, BaseChange.submoduleSystemIdentity_3, map_natCast]
+  simp only [BaseChange.arithmeticGenusEq, BaseChange.laurentSeries_map_smul, map_natCast]
   rfl
 
 theorem addMembershipIdentity {R' : Type} [CommRing R'] (ρ : R →+* R') (C : MvPolynomialPolynomialConstBallData R g) {N : ℕ}
     (u : Fin (4 * g) → Fin (N + 1)) : (addMembership_3 C u).map ρ = addMembership_3 (C.map ρ) u := by
   rw [← BaseChange.arithmeticGenusEq, addMembership_3, addMembership_3, map_add, map_sum]
-  simp only [BaseChange.arithmeticGenusEq, BaseChange.submoduleSystemIdentity_3, map_natCast]
+  simp only [BaseChange.arithmeticGenusEq, BaseChange.laurentSeries_map_smul, map_natCast]
   rfl
 
 theorem mvPolynomialIdentity_107 {R' : Type} [CommRing R'] (ρ : R →+* R') (P : MvPolynomial (Fin 2) R) (y z : R⸨X⸩) :
@@ -167,4 +167,4 @@ theorem coeffConditionUnit {a b : ℕ} {y z : R⸨X⸩} {F : MvPolynomial (Fin 2
   · rw [HahnSeries.coeff_smul, logHeightLeFinrank, HahnSeries.coeff_add, hDLeCard _ hn.le, HahnSeries.coeff_nsmul, Pi.smul_apply, hza.2 n hn]
     simp
 
-end Arithmetic.MilnorWood.GenusImpl.CoeffNsmulSingleZeroMulEqSmulTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.CoeffNsmulSingleZeroMulEqSmulTheory

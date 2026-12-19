@@ -73,8 +73,8 @@ theorem computableCondition (f : subgroupRingAut) {C : ℕ → ℕ} (hl : subrin
     fun W' hW' => let ⟨W, h1, h2, _⟩ := (hq W' hW').1; ⟨W, h1, h2⟩
   refine ⟨(hfin.image _).subset hsub, (((Set.ncard_le_ncard hsub (hfin.image _)).trans (Set.ncard_image_le hfin)).trans
     hn).trans (Nat.le_self_pow two_ne_zero _), fun W' hW' j => ?_⟩
-  obtain ⟨s, hs⟩ : ∃ s : Finset (Set (Pt g)), ∀ W, W ∈ s ↔ NcardUnivCondition M V W ∧ zilberPinkConjectureEqToL M W = dim (formsImpl Γ) W' :=
-    ⟨hfin.toFinset.filter fun W => zilberPinkConjectureEqToL M W = dim (formsImpl Γ) W', fun W =>
+  obtain ⟨s, hs⟩ : ∃ s : Finset (Set (Pt g)), ∀ W, W ∈ s ↔ NcardUnivCondition M V W ∧ algDim M W = dim (formsImpl Γ) W' :=
+    ⟨hfin.toFinset.filter fun W => algDim M W = dim (formsImpl Γ) W', fun W =>
       Finset.mem_filter.trans (and_congr_left' hfin.mem_toFinset)⟩
   have hd' : ∀ W ∈ s, MvPolynomialEvalCondition_10 Set.univ M (dim (formsImpl Γ) W') (C δ) W := fun W hW => ((hs W).1 hW).2 ▸ hd W ((hs W).1 hW).1
   choose! e P p0 p1 p2 p3Impl using fun W hW => hd' W hW j
@@ -104,16 +104,16 @@ theorem computableConditionGood (f : subgroupRingAut) (hq : ∀ g M, 0 < M → �
   have lo := valuationLtOne.low.trans valuationLtOne.le.1
   have t := algebraMapIdentity_3 g M _ (cardLeMinpoly _ lo) (schemeSetting_2 g M b valuationLtOne)
   rw [addIdentity_3] at t
-  have residueEqZero : (0 : ℝ) < N.polynomialIdentity g := by exact_mod_cast N.polynomialIdentityPos g
-  have k : E 74 b ≤ zilberPinkHeightsIdentity M := by
+  have argumentInProof_503 : (0 : ℝ) < N.polynomialIdentity g := by exact_mod_cast N.polynomialIdentityPos g
+  have k : E 74 b ≤ ackermannBound M := by
     rw [← hb, addIdentity_3]
     exact (ackBound_12 (lt_ack_right 5 M).le _).trans (ack_le_ack le_rfl (by norm_num))
   refine ⟨⟨valuationLtOne.maxIdentity, valuationLtOne.overSpec⟩, (eqn g M b valuationLtOne lv).mono ((up le_rfl).trans k), rangeCast_6 f valuationLtOne.maxIdentity valuationLtOne.overSpec valuationLtOne.as
     (le_trans (by norm_num) (factorialBoundIdentity.E _)) (cardLeMinpoly _ valuationLtOne.le.1) (cardLeMinpoly _ valuationLtOne.le.2) valuationLtOne.red.1 valuationLtOne.red.2.1
-    ((powBoundInProof_36 g _ b factorialBoundIdentity valuationLtOne.subalgebraBound_2 (one_div_pos.2 residueEqZero) (by rw [one_div, inv_inv]; exact_mod_cast valuationLtOne.red.2.2)).mono (castLeRBound le_rfl))
+    ((powBoundInProof_36 g _ b factorialBoundIdentity valuationLtOne.subalgebraBound_2 (one_div_pos.2 argumentInProof_503) (by rw [one_div, inv_inv]; exact_mod_cast valuationLtOne.red.2.2)).mono (castLeRBound le_rfl))
     c (logLeFinrank g M _ hM (cardLeMinpoly _ lo) t) ?_⟩
   unfold submoduleInProof
-  generalize zilberPinkHeightsIdentity M = κ at k
+  generalize ackermannBound M = κ at k
   have x1 : E (3 + (40 + 30)) b ≤ δ + 1 + κ := (up le_rfl).trans (k.trans (Nat.le_add_left _ _))
   have x2Impl : E (1 + 2) b ≤ δ + 1 + κ := (up le_rfl).trans x1
   have powBoundInProof_2 : δ ≤ δ + 1 + κ := by omega

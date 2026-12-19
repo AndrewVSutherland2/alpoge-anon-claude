@@ -90,7 +90,7 @@ theorem unfoldMatrixNonpos (h : IsOpposite x x') {S T : L} (hS : PairingsCancelA
 
 theorem supClosedInclusion (h : IsOpposite x x') : PairingsCancelAt x x' ⊥ ∧ PairingsCancelAt x x' ⊤ ∧
     SupClosed {S | PairingsCancelAt x x' S} ∧ InfClosed {S | PairingsCancelAt x x' S} ∧
-    RealValuedLattice.isAlgClosedIsLocalRing {S | PairingsCancelAt x x' S} ⊆ {S | PairingsCancelAt x x' S} := by
+    RealValuedLattice.rankClosure {S | PairingsCancelAt x x' S} ⊆ {S | PairingsCancelAt x x' S} := by
   refine ⟨by simp [PairingsCancelAt, botEqZero], by simp [PairingsCancelAt, topIdentity_3, negIdentityIntegralMapEq h],
     fun _ hS _ hT => (unfoldMatrixNonpos h hS hT).1, fun _ hS _ hT => (unfoldMatrixNonpos h hS hT).2, fun S hS => ?_⟩
   refine (isClosedInProof_6 x x').closure_subset (a := ofLatticeElement S) (Metric.mem_closure_iff.2 fun ε hε => ?_)

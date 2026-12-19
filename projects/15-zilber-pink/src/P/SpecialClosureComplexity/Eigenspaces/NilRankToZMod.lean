@@ -63,13 +63,13 @@ theorem isNilpotentInProof_20 {K : Type} [Field K] [CharZero K] {X H : FlipCondi
       one_smul, add_mul, smul_mul_assoc, mul_assoc]; abel
 
 omit [Fact l.Prime] in
-theorem mulEqY_4 {k : Type} [Field k] (u : (isKillingDistinct L k).det ≠ 0) {P : FlipCondition n k} (id : P * P = P) (mulBoundInProof : Pᵀ * isKillingDistinct L k = isKillingDistinct L k * P) {y : MatrixMvPolynomialCondition n k}
+theorem mulEqY_4 {k : Type} [Field k] (u : (killingMatrix L k).det ≠ 0) {P : FlipCondition n k} (id : P * P = P) (mulBoundInProof : Pᵀ * killingMatrix L k = killingMatrix L k * P) {y : MatrixMvPolynomialCondition n k}
     (m : P *ᵥ y = y) (c : ad L k y * P = P * ad L k y) (nil : IsNilpotent (ad L k y)) : ∃ h, (ad L k y * P) *ᵥ h = y := by
   by_contra f
-  have kf : ∀ x y, (P *ᵥ x) ⬝ᵥ isKillingDistinct L k *ᵥ y = x ⬝ᵥ isKillingDistinct L k *ᵥ P *ᵥ y := fun x y => by
+  have kf : ∀ x y, (P *ᵥ x) ⬝ᵥ killingMatrix L k *ᵥ y = x ⬝ᵥ killingMatrix L k *ᵥ P *ᵥ y := fun x y => by
     rw [← vecMul_transpose, ← dotProduct_mulVec, mulVec_mulVec, mulVec_mulVec, mulBoundInProof]
   obtain ⟨φ, p, q⟩ := Submodule.exists_dual_map_eq_bot_of_notMem (p := LinearMap.range (ad L k y * P).mulVecLin) f inferInstance
-  obtain ⟨z, hz⟩ : ∃ z, ∀ x, x ⬝ᵥ isKillingDistinct L k *ᵥ z = φ x := ⟨(isKillingDistinct L k)⁻¹ *ᵥ fun i => φ (Pi.single i 1), fun x => by
+  obtain ⟨z, hz⟩ : ∃ z, ∀ x, x ⬝ᵥ killingMatrix L k *ᵥ z = φ x := ⟨(killingMatrix L k)⁻¹ *ᵥ fun i => φ (Pi.single i 1), fun x => by
     rw [mulVec_mulVec, mul_nonsing_inv _ u.isUnit, one_mulVec]
     exact ((congrArg φ (pi_eq_sum_univ' x)).trans (by simp only [map_sum, map_smul]; rfl)).symm⟩
   have e : ad L k y *ᵥ P *ᵥ z = 0 := yEqZero_7 u fun x => by
@@ -82,14 +82,14 @@ theorem mulEqY_4 {k : Type} [Field k] (u : (isKillingDistinct L k).det ≠ 0) {P
   exact (isNilpotent_trace_of_isNilpotent (Commute.isNilpotent_mul_right e' nil)).eq_zero
 
 variable {π : FlipCondition n ℚ_[l]} {V : adjoinFiniteDimensional n ℚ_[l]}
-theorem mulIdentity_963 (u : (isKillingDistinct L ℚ_[l]).det ≠ 0) (h : diagonalFMembership L π V) {y : MatrixMvPolynomialCondition n ℚ_[l]} (m : ∀ x ∈ V, ad L ℚ_[l] y *ᵥ x ∈ V) :
+theorem mulIdentity_963 (u : (killingMatrix L ℚ_[l]).det ≠ 0) (h : diagonalFMembership L π V) {y : MatrixMvPolynomialCondition n ℚ_[l]} (m : ∀ x ∈ V, ad L ℚ_[l] y *ᵥ x ∈ V) :
     ad L ℚ_[l] y * π = π * ad L ℚ_[l] y := ext_iff_mulVec.2 fun x => by
   rw [← mulVec_mulVec, ← mulVec_mulVec, ← xIdentity_50 h (m _ (aevalIdentityMembership_5 h x)), ← sub_eq_zero, ← mulVec_sub, ← mulVec_sub]
   exact yEqZero_7 u fun w => by
     rw [← vecMulTransposeDotProductMulVecEq_2 h, ← neg_eq_zero, ← vecMulTransposeDotProductMulVecEq, ← xIdentity_50 h (m _ (aevalIdentityMembership_5 h w)), vecMulTransposeDotProductMulVecEq_2 h, mulVec_sub π, xIdentity_50 h (aevalIdentityMembership_5 h x), sub_self,
       mulVec_zero, dotProduct_zero]
 
-theorem isNilpotentDistinct (ln : n < l) (u1 : ‖(isKillingDistinct L ℚ_[l]).det‖ = 1) (h : diagonalFMembership L π V) {y : MatrixMvPolynomialCondition n ℚ_[l]} (m : y ∈ V) (n1 : ‖y‖ = 1) {k : ℕ}
+theorem isNilpotentDistinct (ln : n < l) (u1 : ‖(killingMatrix L ℚ_[l]).det‖ = 1) (h : diagonalFMembership L π V) {y : MatrixMvPolynomialCondition n ℚ_[l]} (m : y ∈ V) (n1 : ‖y‖ = 1) {k : ℕ}
     (t : ‖ad L ℚ_[l] y ^ (k + 1)‖ < 1) : ∃ x ∈ V, ∃ z ∈ V, ad L ℚ_[l] x *ᵥ z ≠ 0 ∧ IsNilpotent (ad L ℚ_[l] (ad L ℚ_[l] x *ᵥ z)) := by
   have c := mulIdentity_963 (norm_ne_zero_iff.1 (u1.trans_ne one_ne_zero)) h (h.2.2.2.2 y m)
   obtain ⟨x, valuationBound, casesZero, d⟩ : ∃ x ∈ V, ‖x‖ ≤ 1 ∧ ‖(ad L ℚ_[l] x - 1) *ᵥ y‖ < 1 := by
@@ -100,7 +100,7 @@ theorem isNilpotentDistinct (ln : n < l) (u1 : ‖(isKillingDistinct L ℚ_[l]).
     obtain ⟨x, hx⟩ := mulEqY_4 (L := L) (P := totalDegreeIffEval P) (y := fun i => PadicInt.toZMod (y i)) (by
         rw [← mapMatrixIdentity_6 (PadicInt.toZMod (p := l)), ← RingHom.map_det, Ne, padicIntIffAlgebraMap, RingHom.map_det, mapMatrixIdentity_6, u1]; exact lt_irrefl 1)
       (by rw [← map_mul, injectiveInProof_26 ((map_mul _ _ _).trans h.2.1)]) (by
-        have placeValuationIdentity : Pᵀ * isKillingDistinct L ℤ_[l] = isKillingDistinct L ℤ_[l] * P := injectiveInProof_26 (by rw [map_mul, map_mul, mapMatrixIdentity_6]; exact h.2.2.1)
+        have placeValuationIdentity : Pᵀ * killingMatrix L ℤ_[l] = killingMatrix L ℤ_[l] * P := injectiveInProof_26 (by rw [map_mul, map_mul, mapMatrixIdentity_6]; exact h.2.2.1)
         have := congrArg totalDegreeIffEval placeValuationIdentity
         rw [map_mul, map_mul, mapMatrixIdentity_6] at this
         exact this)
@@ -114,11 +114,11 @@ theorem isNilpotentDistinct (ln : n < l) (u1 : ‖(isKillingDistinct L ℚ_[l]).
     exact (pi_norm_lt_iff one_pos).2 fun i => by
       rw [Pi.sub_apply, ← map_sub, ← padicIntIffAlgebraMap, map_sub, congrFun hx i, sub_self]
   have hColIdentityIdentity := (addGt_3 (L := L) x).trans casesZero
-  obtain ⟨Q, hMulLeQ, mQ, countableAlgebraicNumbers, id, -, cl⟩ := mulEqCard (submatrixIdentity_3 hColIdentityIdentity E.IsRegularIsAdicCompleteCondition.matrixEqN)
+  obtain ⟨Q, hMulLeQ, mQ, argumentInProof_456, id, -, cl⟩ := mulEqCard (submatrixIdentity_3 hColIdentityIdentity E.IsRegularIsAdicCompleteCondition.matrixEqN)
   have sAImpl : ad L ℚ_[l] x - 1 ∈ adjoinLeSubmodule V := sub_mem (h.2.2.2.2 x valuationBound) (one_mem _)
   obtain ⟨z, hz⟩ : ∃ z, z = y - ((ad L ℚ_[l] x - 1) * Q) *ᵥ y := ⟨_, rfl⟩
   have z0 : z ≠ 0 := fun e => by
-    rw [hz, sub_eq_zero, countableAlgebraicNumbers, ← mulVec_mulVec] at e
+    rw [hz, sub_eq_zero, argumentInProof_456, ← mulVec_mulVec] at e
     exact (n1.symm.trans_le ((congrArg norm e).trans_le (normBoundInProof_3 hMulLeQ _))).not_gt d
   have zeroLocusGt := (cl z).1 (by rw [hz, mulVec_sub, mulVec_mulVec, id, sub_self])
   rw [map_sub, toLin'_one, ← End.one_eq_id, ← one_smul ℚ_[l] (1 : End _ _)] at zeroLocusGt
@@ -236,25 +236,25 @@ theorem finrankStrongInductionOn : DetDiagonalFMembershipCondition_2 := by
   generalize j Y = y at *
   have ny := (addGt_3 (L := L) y).trans n1.le
   have subIffAsIdeal := mulIdentity_963 u h (h.2.2.2.2 y (le my))
-  obtain ⟨Q, hMulLeQ, mQ, countableAlgebraicNumbers, id, ⟨k, hk⟩, cl⟩ := mulEqCard ((nlImpl ny _).trans ny)
+  obtain ⟨Q, hMulLeQ, mQ, argumentInProof_456, id, ⟨k, hk⟩, cl⟩ := mulEqCard ((nlImpl ny _).trans ny)
   have c2 : Commute (ad L ℚ_[l] y * ad L ℚ_[l] y) (up P) := Commute.mul_left subIffAsIdeal subIffAsIdeal
   have countablePolynomial : Commute Q (up P) := (mQ (nonUnitalSubalgebra (up P) 0).toSubmodule fun k => ⟨c2.pow_left k, mul_zero _⟩).1
-  have subIsSymm : (ad L ℚ_[l] y * ad L ℚ_[l] y)ᵀ * isKillingDistinct L ℚ_[l] = isKillingDistinct L ℚ_[l] * (ad L ℚ_[l] y * ad L ℚ_[l] y) := by
+  have subIsSymm : (ad L ℚ_[l] y * ad L ℚ_[l] y)ᵀ * killingMatrix L ℚ_[l] = killingMatrix L ℚ_[l] * (ad L ℚ_[l] y * ad L ℚ_[l] y) := by
     rw [transpose_mul, mul_assoc, mulIdentity_13, mul_neg, ← mul_assoc, mulIdentity_13, neg_mul, neg_neg, mul_assoc]
-  have sQ : Qᵀ * isKillingDistinct L ℚ_[l] = isKillingDistinct L ℚ_[l] * Q := mQ (LinearMap.eqLocus (LinearMap.mulRight _ (isKillingDistinct L ℚ_[l]) ∘ₗ
-    (transposeLinearEquiv _ _ _ _).toLinearMap) (LinearMap.mulLeft _ (isKillingDistinct L ℚ_[l]))) fun k =>
-      show ((ad L ℚ_[l] y * ad L ℚ_[l] y) ^ k)ᵀ * isKillingDistinct L ℚ_[l] = isKillingDistinct L ℚ_[l] * (ad L ℚ_[l] y * ad L ℚ_[l] y) ^ k by
+  have sQ : Qᵀ * killingMatrix L ℚ_[l] = killingMatrix L ℚ_[l] * Q := mQ (LinearMap.eqLocus (LinearMap.mulRight _ (killingMatrix L ℚ_[l]) ∘ₗ
+    (transposeLinearEquiv _ _ _ _).toLinearMap) (LinearMap.mulLeft _ (killingMatrix L ℚ_[l]))) fun k =>
+      show ((ad L ℚ_[l] y * ad L ℚ_[l] y) ^ k)ᵀ * killingMatrix L ℚ_[l] = killingMatrix L ℚ_[l] * (ad L ℚ_[l] y * ad L ℚ_[l] y) ^ k by
         rw [transpose_pow]
-        exact (SemiconjBy.pow_right (a := isKillingDistinct L ℚ_[l]) (x := ad L ℚ_[l] y * ad L ℚ_[l] y) subIsSymm.symm k).eq.symm
+        exact (SemiconjBy.pow_right (a := killingMatrix L ℚ_[l]) (x := ad L ℚ_[l] y * ad L ℚ_[l] y) subIsSymm.symm k).eq.symm
   have hContinuousEqContinuousOfFinite : ∀ x, (ad L ℚ_[l] y * ad L ℚ_[l] y * Q) *ᵥ x = 0 ↔ submoduleResidueField (toLin' (ad L ℚ_[l] y)) x := fun x => (cl x).trans (by
     rw [toLin'_mul]
     exact ⟨fun a => subringIdentity_3 (m := 2) (toLinInProof n1.le) (by rw [pow_two]; exact a), fun a => a.mul (Commute.refl _) (toLinInProof n1.le)⟩)
-  have sU : (ad L ℚ_[l] y * ad L ℚ_[l] y * Q)ᵀ * isKillingDistinct L ℚ_[l] = isKillingDistinct L ℚ_[l] * (ad L ℚ_[l] y * ad L ℚ_[l] y * Q) := by
-    rw [transpose_mul, mul_assoc, subIsSymm, ← mul_assoc, sQ, mul_assoc, ← countableAlgebraicNumbers]
+  have sU : (ad L ℚ_[l] y * ad L ℚ_[l] y * Q)ᵀ * killingMatrix L ℚ_[l] = killingMatrix L ℚ_[l] * (ad L ℚ_[l] y * ad L ℚ_[l] y * Q) := by
+    rw [transpose_mul, mul_assoc, subIsSymm, ← mul_assoc, sQ, mul_assoc, ← argumentInProof_456]
   have cUImpl := c2.mul_left countablePolynomial
   obtain ⟨U, hU⟩ := existsElimSingle ((nlImpl ((nlImpl ny _).trans ny) Q).trans hMulLeQ)
   have k1Impl : ∀ x, ad L ℚ_[l] y *ᵥ x = 0 → up U *ᵥ x = 0 := fun x e => by
-    rw [hU, countableAlgebraicNumbers, ← mulVec_mulVec, ← mulVec_mulVec, e, mulVec_zero, mulVec_zero]
+    rw [hU, argumentInProof_456, ← mulVec_mulVec, ← mulVec_mulVec, e, mulVec_zero, mulVec_zero]
   have k2Impl : ∀ x, ad L ℚ_[l] y *ᵥ (ad L ℚ_[l] y * Q) *ᵥ x = up U *ᵥ x := fun x => by rw [hU, mulVec_mulVec, mul_assoc]
   have sz : ∀ x ∈ V, (ad L ℚ_[l] y * Q) *ᵥ x ∈ V := fun x m => by
     rw [← xIdentity_50 h m, mulVec_mulVec, (Commute.mul_left subIffAsIdeal countablePolynomial).eq, ← mulVec_mulVec]; exact aevalIdentityMembership_5 h _

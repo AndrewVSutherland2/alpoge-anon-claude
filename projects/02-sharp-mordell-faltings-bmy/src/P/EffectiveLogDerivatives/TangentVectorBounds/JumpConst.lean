@@ -27,7 +27,7 @@ theorem filterInProof_2 : BirationalData :=
 theorem localResolutionDataNeZero : ExplicitInequalitiesImpl := explicitInequalities_5 filterInProof_2
 
 theorem jumpConst : NumberFieldFinrankCondition_22 (jump const) :=
-  have lift : ∀ G, ValuationCondition G → Lift G (jump G) := fun _ h => ⟨h, h.powLeJump (i := 1) (by norm_num)⟩
+  have lift : ∀ G, IsGrowthFunction G → Lift G (jump G) := fun _ h => ⟨h, h.powLeJump (i := 1) (by norm_num)⟩
   explicitBounds_15 _ _ (lift _ (Variants.LogDerivativeLemmas.HGIterateSuccApplyTheory.hconstJumpBaseHG.1.valuationConditionEffectiveForm 4)) localResolutionDataNeZero.2.2.1
 
 end Arithmetic.TangentVectorBounds

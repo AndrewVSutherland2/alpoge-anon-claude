@@ -106,7 +106,7 @@ theorem updateEqNNReal {m : ℕ} (c : BlockCopies m) (j : Fin m) {x : PartitionP
 
 theorem equivFinCardGt {σ : Type} [Fintype σ] {I : σ → Finset MixedAlphabetIndex} (disjointSpan : Pairwise fun α β => Disjoint (I α) (I β))
     {q : σ → ℕ} (pos : ∀ α, 0 < q α) {g : ∀ α, Fin (q α) → mixedRenamingGroup} {I' : ∀ α, Fin (q α) → Finset MixedAlphabetIndex}
-    (atTopAlgebraMap : ∀ α k, (coordinatePartition (I α)).move (g α k).1 = coordinatePartition (I' α k) ∧ (outsidePartition (I α)).move (g α k).1 = outsidePartition (I' α k))
+    (argumentInProof_451 : ∀ α k, (coordinatePartition (I α)).move (g α k).1 = coordinatePartition (I' α k) ∧ (outsidePartition (I α)).move (g α k).1 = outsidePartition (I' α k))
     (hPairwiseGtDisjoint : Pairwise fun a b : Σ α, Fin (q α) => Disjoint (I' a.1 a.2) (I' b.1 b.2))
     {ρ κ : Type} [Fintype ρ] [Fintype κ] (v : Matrix ρ κ K) (z : κ → W.M.F × W.M.F) (a : κ → ℝ)
     (hz : ∀ i, z i = (0, 0) ∨ ∃ α x, PartitionPath.IsFiltrationOn x (I α) ∧
@@ -114,7 +114,7 @@ theorem equivFinCardGt {σ : Type} [Fintype σ] {I : σ → Finset MixedAlphabet
     submoduleSystemSub_17 v (fun i => (z i).1) a = submoduleSystemSub_17 v (fun i => (z i).2) a := by
   let e := (Fintype.equivFin σ).symm
   let c : BlockCopies (Fintype.card σ) := ⟨fun j => I (e j), fun _ _ ne => disjointSpan (e.injective.ne ne), fun j => q (e j),
-    fun j => pos _, fun j => g (e j), fun j => I' (e j), fun j k => (atTopAlgebraMap _ k).1, fun j k => (atTopAlgebraMap _ k).2,
+    fun j => pos _, fun j => g (e j), fun j => I' (e j), fun j k => (argumentInProof_451 _ k).1, fun j k => (argumentInProof_451 _ k).2,
     fun _ _ ne => hPairwiseGtDisjoint (((Equiv.sigmaCongrLeft (β := fun α => Fin (q α)) e).injective.ne ne))⟩
   have filterLocal : ∀ i, ∃ x : Fin (Fintype.card σ) → PartitionPath MixedAlphabetIndex, (∀ j, (x j).IsFiltrationOn (c.I j)) ∧
       (z i).1 = W.F (PartitionPath.listSum (List.ofFn x)) ∧ (z i).2 = W.F (c.pow x) := fun i => by

@@ -38,8 +38,8 @@ theorem NameSpanChartKindData.evalBoundInProof_4 {ω : TotalDegreeRegularConditi
   · intro P hP
     simp only [Finset.mem_filter] at hP ⊢
     refine ⟨hP.1, fun hQ => hP.2 fun E hE => ?_⟩
-    calc dist (w.A.reduceFiltration P x') (w.coneImpl P n a E)
-        ≤ dist (w.A.reduceFiltration P x') (w.A.reduceFiltration P x) + dist (w.A.reduceFiltration P x) (w.coneImpl P n a E) := dist_triangle _ _ _
+    calc dist (w.A.reduceFiltration P x') (w.localDigitFiltration P n a E)
+        ≤ dist (w.A.reduceFiltration P x') (w.A.reduceFiltration P x) + dist (w.A.reduceFiltration P x) (w.localDigitFiltration P n a E) := dist_triangle _ _ _
       _ ≤ r + e := by
         gcongr
         · exact (distBound_3 P x' x).trans (by rw [dist_comm]; exact hx)

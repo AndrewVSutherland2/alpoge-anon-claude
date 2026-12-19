@@ -88,23 +88,23 @@ def SubmoduleForAllDataCondition_2 (X : matrixInProof_7) (D : primeSubmodule) : 
         |RealValuedLattice.rel (val ((q.1.map (IhCases.map y)).accCard (s.S n))) (val ((q.2.map (IhCases.map y)).accCard (s.S n))) -
           primesInProof_25 * D p n (s.N * σ) (q.1.map (IhCases.map y)) (q.2.map (IhCases.map y))| ≤ η * primesInProof_25
 
-def IntegralIdentityLogCondition (R : UltrafilterFilterAtTopUniformOnData) (τ : Fin 7 → ℝ≥0) (x : Pt uniformOnInProof) : Prop :=
-  ∀ l, R.FilterExpCondition_2 (x l) ∧ R.logHeightLeFinrank_2 (fun i => Real.log (max 1 |(x l i : ℝ)|)) < τ l
+def IntegralIdentityLogCondition (R : UltrafilterFilterAtTopUniformOnData) (τ : Fin 7 → ℝ≥0) (x : Pt IntSeq) : Prop :=
+  ∀ l, R.FilterExpCondition_2 (x l) ∧ R.scaledUltralimit (fun i => Real.log (max 1 |(x l i : ℝ)|)) < τ l
 
-def finrankBound (i m : ℕ) (x : Pt uniformOnInProof) : Pt (ZMod m) := fun l => (x l i : ZMod m)
+def finrankBound (i m : ℕ) (x : Pt IntSeq) : Pt (ZMod m) := fun l => (x l i : ZMod m)
 
 structure TightValInvCornerData (X : matrixInProof_7) (R : UltrafilterFilterAtTopUniformOnData) (τ : Fin 7 → ℝ≥0) : Type 1 where
   𝔏 : Type
   [rk : CompleteRankLattice 𝔏]
-  val : DepTightData (Pt uniformOnInProof) R.n → 𝔏
-  Tight : Pt uniformOnInProof → Set 𝔏
+  val : DepTightData (Pt IntSeq) R.n → 𝔏
+  Tight : Pt IntSeq → Set 𝔏
   ixImpl : (ℕ → ℕ) → ℝ → 𝔏 → 𝔏 → ℝ
   val_inv : ∀ y s t β, IntegralIdentityLogCondition R τ y → s ≤ t → val ⟨y, s, t, β⟩ = val ⟨0, s, t, β⟩
   corner : ∀ (t : FamElimInrDepNilData R.n → ℝ≥0) S, (∀ β, S ≤ val ⟨0, 0, Pi.single β 1, 0⟩) → S ≤ val ⟨0, 0, t, 0⟩
-  valuationPrimesMembership : ∀ x : DepTightData (Pt uniformOnInProof) R.n, IntegralIdentityLogCondition R τ x.y → x.ElimInrCondition_2 → val x ∈ Tight x.y
+  valuationPrimesMembership : ∀ x : DepTightData (Pt IntSeq) R.n, IntegralIdentityLogCondition R τ x.y → x.ElimInrCondition_2 → val x ∈ Tight x.y
   hTightMembership_2 : ∀ z, IntegralIdentityLogCondition R τ z → ∀ S ∈ Tight z, ∀ S' ∈ Tight z, S ⊔ S' ∈ Tight z
   hTightMembership : ∀ z, IntegralIdentityLogCondition R τ z → ∀ S ∈ Tight z, ∀ S' ∈ Tight z, S ⊓ S' ∈ Tight z
-  valuationPrimesIdentity : ∀ y : Pt ℤ, Tight (fun l => (y l : uniformOnInProof)) = Tight 0
+  valuationPrimesIdentity : ∀ y : Pt ℤ, Tight (fun l => (y l : IntSeq)) = Tight 0
   finBound_2 : ∀ u g S S', (valuationSubringInProof.fin u).SubringLamCondition R → 0 ≤ g → ixImpl u g S S' ≤ (valuationSubringInProof.fin u).depth R * g * RealValuedLattice.rel S S'
   addBound_25 : ∀ u g S S' S'', (valuationSubringInProof.fin u).SubringLamCondition R → 0 ≤ g → ixImpl u g S S'' ≤ ixImpl u g S S' + ixImpl u g S' S''
   valuationPrimesLeAdd_2 : ∀ u g z S', (valuationSubringInProof.fin u).SubringLamCondition R → 0 ≤ g → IntegralIdentityLogCondition R τ z → ∀ S₁ ∈ Tight z, ∀ S₂ ∈ Tight z,
@@ -112,7 +112,7 @@ structure TightValInvCornerData (X : matrixInProof_7) (R : UltrafilterFilterAtTo
   valuationPrimesLeAdd : ∀ u g z S, (valuationSubringInProof.fin u).SubringLamCondition R → 0 ≤ g → IntegralIdentityLogCondition R τ z → ∀ S₁ ∈ Tight z, ∀ S₂ ∈ Tight z,
     ixImpl u g S (S₁ ⊓ S₂) ≤ ixImpl u g S S₁ + ixImpl u g S S₂
   con : ∀ u g z s β, (valuationSubringInProof.fin u).SubringLamCondition R → 0 < (valuationSubringInProof.fin u).depth R → 2 * (valuationSubringInProof.fin u).depth R < τ 6 → 0 ≤ g → IntegralIdentityLogCondition R τ z →
-    z 6 = coeffEqSupport u → (∀ b, s b = if FamElimInrDepNilData.submatrixIdentity b = 6 then 1 else 0) → ixImpl u g (val ⟨z, s, 0, β⟩) (val ⟨0, s, 0, β - g⟩) ≤ 0
+    z 6 = castNatSeq u → (∀ b, s b = if FamElimInrDepNilData.submatrixIdentity b = 6 then 1 else 0) → ixImpl u g (val ⟨z, s, 0, β⟩) (val ⟨0, s, 0, β - g⟩) ≤ 0
   finLeSum : ∀ {ι : Type} [Fintype ι] (u : ι → ℕ → ℕ) (g : ι → ℝ) z (ω : Fin 7 → ℝ≥0) (γ : ℝ) S K,
     (∀ f, (valuationSubringInProof.fin (u f)).SubringLamCondition R ∧ 0 ≤ g f) → Pairwise (fun f f' => (valuationSubringInProof.fin (u f)).LinearIndependentCondition_2 R (.fin (u f'))) →
     IntegralIdentityLogCondition R τ z → (∀ l, ω l = τ l ∨ ω l = 0 ∧ z l = 0) → ω ≠ 0 → 0 ≤ γ → S ∈ Tight z → K ∈ Tight 0 →
@@ -125,7 +125,7 @@ structure TightValInvCornerData (X : matrixInProof_7) (R : UltrafilterFilterAtTo
   ex : ∀ᶠ p in R.filterPrimes, X p.2 (W p.2) R.n (ζ p) (σ p ^ 2) ∧ IsUniformLocal fun ω α => E p α ω
   factorialBound : Tendsto σ R.filterPrimes atTop
   small : ∀ C : ℝ, ∀ᶠ p in R.filterPrimes, (C * σ p) ^ 3 ≤ ((p.2 : ℕ) : ℝ)
-  red : ∀ x x' : submoduleInProof_6 (DepTightData (Pt uniformOnInProof) R.n), x.ForAllDataInProof (fun a => IntegralIdentityLogCondition R τ a.y ∧ a.ElimInrCondition_2) →
+  red : ∀ x x' : submoduleInProof_6 (DepTightData (Pt IntSeq) R.n), x.ForAllDataInProof (fun a => IntegralIdentityLogCondition R τ a.y ∧ a.ElimInrCondition_2) →
     x'.ForAllDataInProof (fun a => IntegralIdentityLogCondition R τ a.y ∧ a.ElimInrCondition_2) →
     Tendsto (fun p : ℕ × Nat.Primes => RealValuedLattice.rel ((x.map (DepTightData.map (finrankBound p.1 _))).eval (prodGt_2 (ζ p) (E p) (σ p)))
       ((x'.map (DepTightData.map (finrankBound p.1 _))).eval (prodGt_2 (ζ p) (E p) (σ p)))) R.filterPrimes (𝓝 (RealValuedLattice.rel (x.eval val) (x'.eval val)))

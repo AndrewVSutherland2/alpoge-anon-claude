@@ -1,5 +1,5 @@
 module
-public import P.FaltingsHeightBounds.ThetaMapInjectivity.ArithmeticAbelianHeightsCondition6
+public import P.FaltingsHeightBounds.ThetaMapInjectivity.ThetaFunctionDifferentiable
 
 @[expose] public section
 
@@ -9,7 +9,7 @@ open Matrix
 
 theorem hcongLeRfl (g M : ℕ) (hmul : MatrixSymplecticGroupCondition_9)
     (hfin : MatrixSymplecticGroupCondition_10) (matrixCondition_94 : MatrixCondition_36)
-    (hcong : MatrixCondition_47 g M) : MatrixSiegelCondition_175 g M := by
+    (hcong : MatrixCondition_47 g M) : ThetaNullGroupStabilizerPlusMinusOne g M := by
   intro γ τ hγ hτ hfix
   rcases hcong γ hγ with h | h
   · left
@@ -24,9 +24,9 @@ theorem hcongLeRfl (g M : ℕ) (hmul : MatrixSymplecticGroupCondition_9)
     have h1 : -γ = 1 := matrixCondition_94 _ (-γ) 3 k le_rfl hk hpowImpl h
     rw [← neg_neg γ, h1]
 
-theorem matrixIdentity_375 (hB : MatrixIsSymmCondition_2) (hE : MatrixSiegelCondition_67)
-    (liftInProof_39 : MatrixSiegelCondition_48) (hdescInProof_3 : MatrixSiegelCondition_52) (haffine : MatrixSiegelCondition_32)
-    (hInj : MatrixSiegelCondition_17) (hJImpl : MatrixSiegelCondition_36) (g : ℕ) :
+theorem matrixIdentity_375 (hB : MatrixIsSymmCondition_2) (hE : ThetaTorsionMatchExtends)
+    (liftInProof_39 : ThetaMatchHolomorphicLift) (hdescInProof_3 : ThetaMatchLiftQuasiPeriodic) (haffine : QuasiPeriodicEntireMapIsAffine)
+    (hInj : ThetaFiberIsLatticeCoset) (hJImpl : AffineThetaMatchSymplectic) (g : ℕ) :
     ∃ K : ℕ, 0 < K ∧ ∀ M : ℕ, 0 < M → 2 * K ∣ M →
       ∀ τ τ' : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ → SiegelImpl τ' → ExpCondition_9 M τ τ' →
         ∃ γ : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℤ, γ ∈ symplecticGroup (Fin g) ℤ ∧
@@ -51,10 +51,10 @@ theorem matrixIdentity_375 (hB : MatrixIsSymmCondition_2) (hE : MatrixSiegelCond
     rw [e₁, e₂, smul_smul, div_mul_cancel₀ _ hκ₂]
   exact hJImpl g 2 M τ τ' R b le_rfl hM h2 hτ hτ' hF' hlab
 
-theorem existsMatrixIdentityHaffine (hB : MatrixIsSymmCondition_2) (hE : MatrixSiegelCondition_67)
-    (liftInProof_39 : MatrixSiegelCondition_48) (hdescInProof_3 : MatrixSiegelCondition_52) (haffine : MatrixSiegelCondition_32)
-    (hInj : MatrixSiegelCondition_17) (hJImpl : MatrixSiegelCondition_36) (hS : MatrixSymplecticGroupCondition_24)
-    (g : ℕ) : ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ M : ℕ, 0 < M → M₀ ∣ M → MatrixSiegelCondition_120 g M := by
+theorem existsMatrixIdentityHaffine (hB : MatrixIsSymmCondition_2) (hE : ThetaTorsionMatchExtends)
+    (liftInProof_39 : ThetaMatchHolomorphicLift) (hdescInProof_3 : ThetaMatchLiftQuasiPeriodic) (haffine : QuasiPeriodicEntireMapIsAffine)
+    (hInj : ThetaFiberIsLatticeCoset) (hJImpl : AffineThetaMatchSymplectic) (hS : MatrixSymplecticGroupCondition_24)
+    (g : ℕ) : ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ M : ℕ, 0 < M → M₀ ∣ M → ThetaNullFiberInOrbit g M := by
   obtain ⟨K, hK, hC⟩ := matrixIdentity_375 hB hE liftInProof_39 hdescInProof_3 haffine hInj hJImpl g
   obtain ⟨K₂, hK₂, hS'⟩ := hS g 2 le_rfl
   refine ⟨2 * K * K₂, by positivity, fun M hM hdivImpl τ τ' hτ hτ' hprop => ?_⟩
@@ -66,8 +66,8 @@ theorem existsMatrixIdentityHaffine (hB : MatrixIsSymmCondition_2) (hE : MatrixS
   exact hprop
 
 theorem existsMatrixCondition_2 (hB : MatrixIsSymmCondition_2)
-    (hE : MatrixSiegelCondition_67) (liftInProof_39 : MatrixSiegelCondition_48) (hdescInProof_3 : MatrixSiegelCondition_52)
-    (haffine : MatrixSiegelCondition_32) (hInj : MatrixSiegelCondition_17) (hJImpl : MatrixSiegelCondition_36)
+    (hE : ThetaTorsionMatchExtends) (liftInProof_39 : ThetaMatchHolomorphicLift) (hdescInProof_3 : ThetaMatchLiftQuasiPeriodic)
+    (haffine : QuasiPeriodicEntireMapIsAffine) (hInj : ThetaFiberIsLatticeCoset) (hJImpl : AffineThetaMatchSymplectic)
     (dvdTrans_4 : MatrixSymplecticGroupCondition_8) (hmul : MatrixSymplecticGroupCondition_9) (honeImpl : MatrixMatrixCondition_10)
     (hgen : MatrixSiegelCondition_117) (g : ℕ) :
     ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ M : ℕ, 0 < M → M₀ ∣ M → MatrixCondition_47 g M := by

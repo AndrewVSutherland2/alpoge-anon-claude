@@ -19,7 +19,7 @@ def adjoinRoot (D : ℕ) (t : (PrimeFieldClosure p)ˣ) : (PrimeFieldClosure p)ˣ
   Units.map (iterateFrobeniusEquiv (PrimeFieldClosure p) p D).symm.toMonoidHom t
 
 def AtTopCondition_2 (p : ℕ) {L : Type} [CompleteRankLattice L] (x : ℕ → L2Filtration L) (y : L2Filtration L) : Prop :=
-  ∃ c : ℝ, ∀ᶠ D in atTop, CondSuccCondition (x D) y (c / (p : ℝ) ^ D)
+  ∃ c : ℝ, ∀ᶠ D in atTop, ShiftClose (x D) y (c / (p : ℝ) ^ D)
 
 abbrev IsUnitRealZMODConditionCarrier (p : ℕ) [Fact p.Prime] : Type := ℕ →₀ WittVectorSubfieldCarrier p
 def IsUnitRealZMODConditionCarrier.IsUnitRealZMODConditionCondition (v : IsUnitRealZMODConditionCarrier p) : Prop := ∃ l, IsUnit (v l)
@@ -38,10 +38,10 @@ variable {m : ℕ} {Ω : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} {�
 def SubmoduleSubfieldSubfieldCondition_2 : Prop := ∀ u u' : List (VectorModPow p m × PrimeFieldClosure p), (∀ l ∈ u, l.1 0 = 0) →
     (∀ l ∈ u', l.1 0 = 0) →
   (wittVectorTeichmuller u).RealZMODCondition (m + 1) (wittVectorTeichmuller u') →
-  ∃ c : ℝ, ∀ᶠ D in atTop, CondSuccCondition (X.finrankEqSubmodule D (submoduleSubfieldSubfield D u)) (X.finrankEqSubmodule D (submoduleSubfieldSubfield D u')) (c / (p : ℝ) ^ D)
+  ∃ c : ℝ, ∀ᶠ D in atTop, ShiftClose (X.finrankEqSubmodule D (submoduleSubfieldSubfield D u)) (X.finrankEqSubmodule D (submoduleSubfieldSubfield D u')) (c / (p : ℝ) ^ D)
 
 def SubmoduleSubfieldSubfieldCondition_3 : Prop := ∀ u : List (VectorModPow p m × PrimeFieldClosure p), ∃ c : ℝ, ∀ᶠ D in atTop, ∀ D' ≥ D,
-  CondSuccCondition (X.finrankEqSubmodule D (submoduleSubfieldSubfield D u)) (X.finrankEqSubmodule D' (submoduleSubfieldSubfield D' u)) (c / (p : ℝ) ^ D)
+  ShiftClose (X.finrankEqSubmodule D (submoduleSubfieldSubfield D u)) (X.finrankEqSubmodule D' (submoduleSubfieldSubfield D' u)) (c / (p : ℝ) ^ D)
 
 structure WordSubmoduleSubfieldSubfieldRule where
   pt : IsUnitRealZMODConditionCarrier p → Ω.F
@@ -79,9 +79,9 @@ def PrimeSubfieldCondition_6 (Q : ∀ {p : ℕ} [Fact p.Prime] {m : ℕ} {Ω : F
   ∀ (p : ℕ) [Fact p.Prime] (m : ℕ) (Ω : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)) (κ : ℝ) (X : SubfieldActSubgroupZModModulesData m Ω κ), p ≠ 2 → Q X
 
 def PrimeSubfieldCondition_2 : Prop := ∀ (p : ℕ) [Fact p.Prime] (M : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)) (x : ℕ → M.F),
-  ((∃ c : ℝ, ∀ᶠ D in atTop, ∀ D' ≥ D, CondSuccCondition (x D) (x D') (c / (p : ℝ) ^ D)) → ∃ y, AtTopCondition_2 p x y) ∧
+  ((∃ c : ℝ, ∀ᶠ D in atTop, ∀ D' ≥ D, ShiftClose (x D) (x D') (c / (p : ℝ) ^ D)) → ∃ y, AtTopCondition_2 p x y) ∧
   (∀ y y', AtTopCondition_2 p x y → AtTopCondition_2 p x y' → y = y') ∧
-  ∀ (y y' : M.F) (c : ℝ), M.mass = 1 → 0 ≤ c → CondSuccCondition y y' c → dist y y' ≤ c
+  ∀ (y y' : M.F) (c : ℝ), M.mass = 1 → 0 ≤ c → ShiftClose y y' c → dist y y' ≤ c
 
 def PrimeMatrixCondition_8 : Prop := ∀ (p : ℕ) [Fact p.Prime] (n : ℕ) (A : Type) [Fintype A]
     [DecidableEq A]
@@ -112,8 +112,8 @@ def matrixInProof_90 {A σ : Type} [DecidableEq A] (l : A) (t : (PrimeFieldClosu
 
 def MatrixSubfieldCondition (ζ : BotStepLinesCases W n) (ξ : SubmoduleZModCarrier W n) {A : Type} [Fintype A] [DecidableEq A]
     (Z : A → MixedSampleSpace → ZMod (p ^ n))
-    (l : A) (N : MatrixZModCondition W.M) : Prop :=
-  (∀ a, N.DifferentiableOnIccCondition (ζ Z a)) ∧ ∀ {σ : Type} [Fintype σ] (w : Matrix σ A (WittVectorSubfieldCarrier p)) a (t : (PrimeFieldClosure p)ˣ),
+    (l : A) (N : OppositeFiltrationPair W.M) : Prop :=
+  (∀ a, N.PairingsCancelOnSteps (ζ Z a)) ∧ ∀ {σ : Type} [Fintype σ] (w : Matrix σ A (WittVectorSubfieldCarrier p)) a (t : (PrimeFieldClosure p)ˣ),
       OrthonormalCondition w →
     AtTopCondition_2 p (fun D => subgroupSub (N.tor p D (adjoinRoot D t)) • ξ Z w a) (ξ Z (matrixInProof_90 l t w) a)
 
@@ -129,7 +129,7 @@ structure BaseSubmoduleZModRuleData (ζ : BotStepLinesCases W n) (ξ : Submodule
         ξ Z (w * L.map (Int.cast : ℤ → WittVectorSubfieldCarrier p)) a
   zMod_5 : ∀ {A σ : Type} [Fintype A] [DecidableEq A] [Fintype σ] (Z : A → MixedSampleSpace → ZMod (p ^ n))
       (w : Matrix σ A (WittVectorSubfieldCarrier p)) a
-    (g : subgroupEquiv), IsUniformLocal (fun ω α => Z α ω) → OrthonormalCondition w → g • ξ Z w a = ξ (fun α => moveVar g (Z α)) w a
+    (g : mixedRenamingGroup), IsUniformLocal (fun ω α => Z α ω) → OrthonormalCondition w → g • ξ Z w a = ξ (fun α => moveVar g (Z α)) w a
   congr : ∀ {A σ : Type} [Fintype A] [DecidableEq A] [Fintype σ] (Z : A → MixedSampleSpace → ZMod (p ^ n))
       (w w' : Matrix σ A (WittVectorSubfieldCarrier p)) a,
     IsUniformLocal (fun ω α => Z α ω) → OrthonormalCondition w → (∀ α l, (p : WittVectorSubfieldCarrier p) ^ n ∣ w α l - w' α l) → ξ Z w a =
@@ -160,7 +160,7 @@ def GamZModCondition (ξ : SubmoduleZModCarrier W (m + 1)) : Prop :=
     ∃ N, MatrixSubfieldCondition (S.gramEqDet (gam U) (m + 1)) ξ
         (Function.update (fun k => isHomogeneousIdentity ι (basisVec (i k) : VectorModPow p m)) l
             (isHomogeneousIdentity ι (∑ k, c k • basisVec (i k) : VectorModPow p m))) l N ∧
-      N.up = S.wittVectorLow (gam U) lam ι (aevalIdentity_2 (∑ k, c k • basisVec (i k) : VectorModPow p m)) ∧ N.totalDegreeIffEval =
+      N.up = S.wittVectorLow (gam U) lam ι (aevalIdentity_2 (∑ k, c k • basisVec (i k) : VectorModPow p m)) ∧ N.down =
           S.wittVectorLow (gam U) lam ι (hyp (1 : stableGLModPow p m) (i l))
 
 def LamGamCondition (ξ : SubmoduleZModCarrier W (m + 1)) : Prop :=
@@ -189,7 +189,7 @@ def PrimeNeZeroCondition_3 (Q : ∀ {p : ℕ} [Fact p.Prime] [NeZero p] {W : Res
 def LamSubfieldCondition : Prop := PrimeSubfieldCondition_2 → PrimeNeZeroCondition_3 fun {p} _ _ {W} _ S U lam m =>
   ∀ (ι : ℕ ↪ ℕ) (Ω : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)) (κ : ℝ) (X : SubfieldActSubgroupZModModulesData m Ω κ) (φ : Ω.toSubmoduleSystem.Hom W.M.toSubmoduleSystem)
       (hφ : FiniteMassSubmoduleSystem.SubAppCondition φ)
-    (Λ : LineRealZMODConditionIntRuleData X) (h : subgroupEquiv) (g : stableGLModPow p m) (v : IsUnitRealZMODConditionCarrier p) (j : ℕ),
+    (Λ : LineRealZMODConditionIntRuleData X) (h : mixedRenamingGroup) (g : stableGLModPow p m) (v : IsUnitRealZMODConditionCarrier p) (j : ℕ),
     (∀ N, ModulesCondition N → isHomogeneousInProof hφ (X.ζ N) = S.wittVectorLow (gam U) lam ι N) → v 0 = 0 → v.IsUnitRealZMODConditionCondition → j ≤ m + 1 →
         g.1 (basisVec 0) = basisVec 0 →
     valuationStrictBound g (hyp 1 0) = hyp 1 0 → (∀ l, v l ≠ 0 → moveVar h (isHomogeneousIdentity ι (basisVec l : VectorModPow p m)) = isHomogeneousIdentity ι (g.1 (basisVec l))) →
@@ -232,24 +232,24 @@ def PrimeNeZeroCondition_72 : Prop := ∀ (p : ℕ) [Fact p.Prime] [NeZero p] (W
     ∃ ξ, ModFibreTransportBotData (backInProof c (S.gramEqDet (gam U) (m + 1))) ξ (weightInner p (gam U) (gam U)) lam
 def ArithmeticAllDegreesFormCondition_71 : Prop := PrimeNeZeroCondition_72 → PrimeNeZeroCondition_68
 
-theorem lamOdd_2 (lim : PrimeSubfieldCondition_2) (uniformMordellCountSharpEqRoot : PrimeMatrixCondition_8) (frame : PrimeMatrixCondition_7)
+theorem lamOdd_2 (lim : PrimeSubfieldCondition_2) (argumentInProof_166 : PrimeMatrixCondition_8) (frame : PrimeMatrixCondition_7)
     (congr : PrimeSubfieldCondition_6 fun X => SubmoduleSubfieldSubfieldCondition_2 X) (rangeBound_2 : PrimeSubfieldCondition_6 fun X => SubmoduleSubfieldSubfieldCondition_3 X)
     (orbit : ArithmeticAllDegreesFormCondition_15)
     (line : ArithmeticAllDegreesFormCondition_17) (supportEqAlgebraMap : LamSubfieldCondition) (rule : LamCondition_4) (transport : LamCondition_3)
     (bGt : LamCondition_2)
     (modulus : LamCondition_9) (leaf : LamCondition_8) (cardIffValuationIdentity : LamGamCondition_4) (action : LamGamCondition_2)
-    (aevalEqAlgebraMap : PrimeNeZeroCondition_28)
+    (argumentInProof_446 : PrimeNeZeroCondition_28)
     (fibre : PrimeNeZeroCondition_50) (inc : PrimeNeZeroCondition_63) : PrimeNeZeroCondition_72 := by
   intro p _ _ W c D S U lam m hU hI ok
   have odd : p ≠ 2 := by have := S.seven_le; omega
   have lines : PrimeSubfieldCondition_6 fun X => Nonempty (LineRealZMODConditionIntRuleData X) := fun p _ m Ω κ X h =>
-    line lim uniformMordellCountSharpEqRoot frame p m Ω κ X h (orbit lim p m Ω κ X h (congr p m Ω κ X h)
+    line lim argumentInProof_166 frame p m Ω κ X h (orbit lim p m Ω κ X h (congr p m Ω κ X h)
         (rangeBound_2 p m Ω κ X h))
   have full : ∀ o, ∃ ξ, LamGamCondition S U lam o ξ := fun o => by
     obtain ⟨ξ, hξ⟩ := rule lim supportEqAlgebraMap lines p c.W' D S U lam o hU hI ok
     have ex := S.exact hU hI ok (o + 1)
     exact ⟨ξ, hξ, bGt lim p _ _ _ ξ _ o.succ_pos odd ex hξ.1
-        (transport uniformMordellCountSharpEqRoot frame p _ _ _ ξ _ o.succ_pos odd ex hξ.1)⟩
+        (transport argumentInProof_166 frame p _ _ _ ξ _ o.succ_pos odd ex hξ.1)⟩
   obtain ⟨ξ, hξ⟩ := full m
   have act : SubmoduleZModCondition_8 (S.gramEqDet (gam U) (m + 1)) ξ (weightInner p (gam U) (gam U)) :=
     action p c.W' D S U lam m hU hI ok full
@@ -258,10 +258,10 @@ theorem lamOdd_2 (lim : PrimeSubfieldCondition_2) (uniformMordellCountSharpEqRoo
   have rule' := (inc p W c _ _ ξ (weightInner p (gam U) (gam U))).1 hξ.1.1
   have act' : SubmoduleZModCondition_8 _ (fun Z w a => c.evalEqZero_2 (ξ Z w a)) _ := (inc p W c _ _ ξ _).2 act
   have tr : SubmoduleZModCondition_4 fun Z w a => c.evalEqZero_2 (ξ Z w a) :=
-      transport uniformMordellCountSharpEqRoot frame p _ _ _ _ _ m.succ_pos odd ex rule'
+      transport argumentInProof_166 frame p _ _ _ _ _ m.succ_pos odd ex rule'
   have fr := bGt lim p _ _ _ _ _ m.succ_pos odd ex rule' tr
   have isUnitComap : SubmoduleZModCondition_15 (fun Z w a => c.evalEqZero_2 (ξ Z w a)) _ :=
-      aevalEqAlgebraMap lim p _ _ _ _ _ m.succ_pos odd ex rule' tr fr act'
+      argumentInProof_446 lim p _ _ _ _ _ m.succ_pos odd ex rule' tr fr act'
   exact ⟨_, ex, fr, modulus lim p _ _ _ _ _ m.succ_pos odd ex rule' fr _ _
       (smulGram c (S.lamInProof_3 ok.pf ok.le)), isUnitComap,
     fibre p _ _ _ _ _ m.succ_pos odd ex rule' fr isUnitComap, tr, act'⟩

@@ -32,7 +32,7 @@ private lemma mulLeLog_13 {ε c a : ℝ} (hε : 0 < ε) :
   have haK : |a| ≤ ε * K / 2 := by
     have : ε * K / 2 = |a| + ε / 2 := by rw [hK]; field_simp
     rw [this]; linarith
-  have differentiableOnEqExp : ∀ x : ℝ, 0 < x → log x ≤ log K + x / K := by
+  have argumentInProof_397 : ∀ x : ℝ, 0 < x → log x ≤ log K + x / K := by
     intro x hx
     have h1 := Real.log_le_sub_one_of_pos (div_pos hx hK0)
     rw [Real.log_div hx.ne' hK0.ne'] at h1
@@ -43,11 +43,11 @@ private lemma mulLeLog_13 {ε c a : ℝ} (hε : 0 < ε) :
   have hD := h (max N 1) hD1
   set D : ℕ := max N 1
   have hx : (0 : ℝ) < (D : ℝ) + 1 := by positivity
-  have hAlgebraMapNeZero : 0 ≤ log ((D : ℝ) + 1) := Real.log_nonneg (by linarith [(Nat.cast_nonneg D : (0 : ℝ) ≤ D)])
+  have argumentInProof_405 : 0 ≤ log ((D : ℝ) + 1) := Real.log_nonneg (by linarith [(Nat.cast_nonneg D : (0 : ℝ) ≤ D)])
   have h2 : a * log ((D : ℝ) + 1) ≤ |a| * log ((D : ℝ) + 1) :=
-    mul_le_mul_of_nonneg_right (le_abs_self a) hAlgebraMapNeZero
+    mul_le_mul_of_nonneg_right (le_abs_self a) argumentInProof_405
   have h3 : |a| * log ((D : ℝ) + 1) ≤ |a| * (log K + ((D : ℝ) + 1) / K) :=
-    mul_le_mul_of_nonneg_left (differentiableOnEqExp _ hx) (abs_nonneg a)
+    mul_le_mul_of_nonneg_left (argumentInProof_397 _ hx) (abs_nonneg a)
   have h4 : |a| * (((D : ℝ) + 1) / K) ≤ ε / 2 * ((D : ℝ) + 1) := by
     rw [← mul_div_assoc, div_le_iff₀ hK0]
     nlinarith [mul_le_mul_of_nonneg_right haK hx.le]

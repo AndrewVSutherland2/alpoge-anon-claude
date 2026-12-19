@@ -177,7 +177,7 @@ theorem GenusMvPolynomialNeZeroNatDegreeEq.detLogIff (h : GenusMvPolynomialNeZer
   have hπ : 0 < π.natDegree := h.natDegree_eq ▸ h.pos
   obtain ⟨htrImpl, hfin⟩ := transcendentalEqNatDegree hξ.1 hπ
   have hs := transcendentalAlgebraMap_7 htrImpl b
-  have rEqZero : aeval ξ π - algebraMap k K b ≠ 0 := fun e => hs (e ▸ isAlgebraic_zero)
+  have argumentInProof_438 : aeval ξ π - algebraMap k K b ≠ 0 := fun e => hs (e ▸ isAlgebraic_zero)
   have hdegImpl : (finrank k⟮ξ⟯ K : ℤ) = 8 * genusImpl k K - 8 := by
     rw [← degreeEqFinrank hξ.1, h.zeroAddEq, map_add, pderivLeTotalDegree, zero_add, map_zsmul, (degreeEqGenus hξ).1, smul_eq_mul]
     push_cast
@@ -194,7 +194,7 @@ theorem GenusMvPolynomialNeZeroNatDegreeEq.detLogIff (h : GenusMvPolynomialNeZer
   have hsupp : {P : valuationSubringInProof k K | P.1 f < 1} ⊆ ((natDegreeBound k f)⁺.support : Set (valuationSubringInProof k K)) := by
     intro P hP
     rw [Finset.mem_coe, Finsupp.mem_support_iff, maxIdentity_91]
-    have := (P.valuationIdentityPos rEqZero).2 hP
+    have := (P.valuationIdentityPos argumentInProof_438).2 hP
     omega
   have hcard : ((natDegreeBound k f)⁺.support.card : ℤ) ≤ (natDegreeBound k f)⁺.degree := by
     rw [Finsupp.degree_apply, Finset.card_eq_sum_ones, Nat.cast_sum]
@@ -203,7 +203,7 @@ theorem GenusMvPolynomialNeZeroNatDegreeEq.detLogIff (h : GenusMvPolynomialNeZer
     rw [maxIdentity_91] at this ⊢
     push_cast
     omega
-  refine ⟨rEqZero, by rw [degreeEqFinrank_2 hs, hFinrankEqGenus_2], fun P => hrank ▸ valuationIdentityLeFinrank htrImpl P b,
+  refine ⟨argumentInProof_438, by rw [degreeEqFinrank_2 hs, hFinrankEqGenus_2], fun P => hrank ▸ valuationIdentityLeFinrank htrImpl P b,
     ((natDegreeBound k f)⁺.support.finite_toSet.subset hsupp).to_subtype, ?_⟩
   have hmono : Nat.card {P : valuationSubringInProof k K // P.1 f < 1} ≤ (natDegreeBound k f)⁺.support.card := by
     have := Nat.card_mono (natDegreeBound k f)⁺.support.finite_toSet hsupp

@@ -3,7 +3,7 @@ public import P.GaloisReductionEstimates.LiftingModels.ExpIdentityEqW
 public import P.GaloisReductionEstimates.LiftingModels.PowLtCard
 public import P.GaloisReductionEstimates.LiftingModels.ElimInr
 public import P.GaloisPrimeEstimates.ScaleParameters.CardBound
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.GeneralPosition
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.IsUniformEncoding
 public import P.GaloisReductionEstimates.LiftingModels.ResTop
 public import P.GaloisReductionEstimates.LiftingModels.TopToExt
 public import P.GaloisReductionEstimates.LiftingModels.HuMove
@@ -20,14 +20,14 @@ open ArithmeticProofFramework.ZerosVariant
 noncomputable section
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.TEqIndepTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.KerDefPartTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.TEqIndepTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.KerDefPartTheory
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem quantitativeInProof_25 {Γ Δ : Type} {B : FamElimInrDepNilData} {Z : MixedSampleSpace → Γ} {Z' : MixedSampleSpace → Δ} (h : B.LocSetoidCondition Z) (h' : IsDeterminedBy Z' Z) :
+theorem quantitativeInProof_25 {Γ Δ : Type} {B : RenamedBlock} {Z : MixedSampleSpace → Γ} {Z' : MixedSampleSpace → Δ} (h : B.LocSetoidCondition Z) (h' : IsDeterminedBy Z' Z) :
     B.LocSetoidCondition Z' :=
-  ⟨h.1.rootSharpMordellConjecture h', fun a b hab => h' a b (h.2 hab)⟩
+  ⟨h.1.of_isDeterminedBy h', fun a b hab => h' a b (h.2 hab)⟩
 
 theorem quantitativeInProof_24 {Γ Δ : Type} (Z : MixedSampleSpace → Γ) (Z' : MixedSampleSpace → Δ) : IsDeterminedBy (pairVariables Z' Z) (pairVariables Z Z') := fun a b h => by
   have h1 : Z a = Z b := congrArg Prod.fst h
@@ -81,9 +81,9 @@ theorem rangeIoiLeMatrix (hH : NeZeroMeasurableConditionCondition L) : ∃ c₂ 
   obtain ⟨hTopInProof_3, hMatrixIdentity_9⟩ := topEqZero_4 K N hN (Function.update Ls α L₀) hU' submoduleInProof_70 hoff'
   obtain ⟨CharZeroGeneralTypeCondition, hRangeIdentity_63, hRangeIdentity_61⟩ := IsUniformLocal.rangeIdentity hXLeExp hIsIntegralEqBy_5
   have hSpanUniv := topInProof_26 K N hN Ls hL α CharZeroGeneralTypeCondition hRangeIdentity_63 hRangeIdentity_61
-  have normAddLe : submoduleInProof_70.top w.W = entropyFiltration w.W R := by unfold FamElimInrDepNilData.top entropyFiltration; rw [hSubmoduleRangeIdentity_2]
-  have eNNRealOfReal_9 : CharZeroGeneralTypeCondition.top w.W = entropyFiltration w.W (Ls α) := by unfold FamElimInrDepNilData.top entropyFiltration; rw [hRangeIdentity_63]
-  have hLocIdentity_23 : Loc (submoduleInProof_48 p (Ls α)) := hXLeExp.1.rootSharpMordellConjecture hEX
+  have normAddLe : submoduleInProof_70.top w.W = entropyFiltration w.W R := by unfold RenamedBlock.top entropyFiltration; rw [hSubmoduleRangeIdentity_2]
+  have eNNRealOfReal_9 : CharZeroGeneralTypeCondition.top w.W = entropyFiltration w.W (Ls α) := by unfold RenamedBlock.top entropyFiltration; rw [hRangeIdentity_63]
+  have hLocIdentity_23 : Loc (submoduleInProof_48 p (Ls α)) := hXLeExp.1.of_isDeterminedBy hEX
   have hSubmoduleIdentity_53 : entropyFiltration w.W (Ls α) = entropyFiltration w.W (submoduleInProof_48 p (Ls α)) ⊞₂ submoduleInProof_70.top w.W := by
     rw [normAddLe, ← (entropyFiltration_pair_and_orthogonal_of_indep (W := w.W) hAlgebraMapMembership).1]
     unfold entropyFiltration
@@ -94,33 +94,33 @@ theorem rangeIoiLeMatrix (hH : NeZeroMeasurableConditionCondition L) : ∃ c₂ 
     have h1 : L₀ a = L₀ b := congrArg Prod.fst h
     simp only [submoduleInProof_48, PairMemDomUpperData.submoduleInProof_5, h1]
   have hSubmoduleIdentity_54 : submoduleInProof_70.LocSetoidCondition (submoduleInProof_48 p (Ls α)) := quantitativeInProof_25 hSubmoduleRangeIdentity hE0
-  have hAddLeLog : L2Filtration.PairingsCancelOnSteps (submoduleInProof_70.top w.W) (submoduleInProof_70.existsCharZeroIsAlgClosed w.W) (entropyFiltration w.W (submoduleInProof_48 p (Ls α))) :=
+  have hAddLeLog : L2Filtration.PairingsCancelOnSteps (submoduleInProof_70.top w.W) (submoduleInProof_70.smulNegCoordinateFiltration w.W) (entropyFiltration w.W (submoduleInProof_48 p (Ls α))) :=
     (topEqMatrix w.toSubmoduleMaskElimMaskData submoduleInProof_70 (QuantitativeCondition.topInProof_2 (setoidKer_2 hLocIdentity_23)) (IsFixedByStabilizer.existsMvPolynomialAeval (submoduleMatrix_3 hLocIdentity_23) hSubmoduleIdentity_54)).1
-  have hValueEqZero_15 : L2Filtration.PairingsCancelOnSteps (submoduleInProof_70.top w.W) (submoduleInProof_70.existsCharZeroIsAlgClosed w.W) (submoduleInProof_70.top w.W) := by
+  have hValueEqZero_15 : L2Filtration.PairingsCancelOnSteps (submoduleInProof_70.top w.W) (submoduleInProof_70.smulNegCoordinateFiltration w.W) (submoduleInProof_70.top w.W) := by
     have hon := LevelLift.subringInProof_29 (W := w.W) hSubmoduleRangeIdentity_2 (submoduleMatrix_3 aevalInProof_82.1)
     rw [← normAddLe] at hon
     exact topInProof_7 w.toSubmoduleMaskElimMaskData submoduleInProof_70 hon
-  have realInProof_48 : L2Filtration.PairingsCancelOnSteps (submoduleInProof_70.top w.W) (submoduleInProof_70.existsCharZeroIsAlgClosed w.W) (entropyFiltration w.W (Ls α)) := by
+  have realInProof_48 : L2Filtration.PairingsCancelOnSteps (submoduleInProof_70.top w.W) (submoduleInProof_70.smulNegCoordinateFiltration w.W) (entropyFiltration w.W (Ls α)) := by
     rw [hSubmoduleIdentity_53]
     exact topInProof_10 w.toSubmoduleMaskElimMaskData submoduleInProof_70 hAddLeLog hValueEqZero_15
   have ihInProof_2 := topInProof_6 w.toSubmoduleMaskElimMaskData submoduleInProof_70
-  have hcancelImpl : entropyFiltration w.W (Ls α) ⊞₂ submoduleInProof_70.existsCharZeroIsAlgClosed w.W = entropyFiltration w.W (submoduleInProof_48 p (Ls α)) := by
+  have hcancelImpl : entropyFiltration w.W (Ls α) ⊞₂ submoduleInProof_70.smulNegCoordinateFiltration w.W = entropyFiltration w.W (submoduleInProof_48 p (Ls α)) := by
     rw [hSubmoduleIdentity_53]
     exact ihInProof_2.xIdentity_4 hAddLeLog
-  have hrR : L2Filtration.IsOpposite (w.resInProof p (submoduleInProof_70.existsCharZeroIsAlgClosed w.W)) (w.resInProof p (submoduleInProof_70.top w.W)) := by
+  have hrR : L2Filtration.IsOpposite (w.resInProof p (submoduleInProof_70.smulNegCoordinateFiltration w.W)) (w.resInProof p (submoduleInProof_70.top w.W)) := by
     have h := resTop w.toSubmoduleMaskElimMaskData p submoduleInProof_70 1
     simp only [one_smul] at h
     exact h.symm
-  have hByIdentity_117 : QuantitativeCondition w.toSubmoduleMaskElimMaskData (submoduleInProof_70.existsCharZeroIsAlgClosed w.W) := renamingConditionSubmodule submoduleInProof_70
+  have hByIdentity_117 : QuantitativeCondition w.toSubmoduleMaskElimMaskData (submoduleInProof_70.smulNegCoordinateFiltration w.W) := renamingConditionSubmodule submoduleInProof_70
   have hSubmoduleIdentity_47 : QuantitativeCondition w.toSubmoduleMaskElimMaskData (submoduleInProof_70.top w.W) := by rw [normAddLe]; exact setoidKer_2 aevalInProof_82.1
-  have hSubmoduleIdentity_76 : submoduleInProof_70.existsCharZeroIsAlgClosed w.W ⊞₂ submoduleInProof_70.top w.W = 0 := LevelLift.topEqZero submoduleInProof_70
+  have hSubmoduleIdentity_76 : submoduleInProof_70.smulNegCoordinateFiltration w.W ⊞₂ submoduleInProof_70.top w.W = 0 := LevelLift.topEqZero submoduleInProof_70
   obtain ⟨-, -, hredX⟩ := resEqMatrix w.toSubmoduleMaskElimMaskData p hByIdentity_117 hSubmoduleIdentity_47 ihInProof_2.symm hSubmoduleIdentity_76 realInProof_48.symm hrR
   have hResIdentity_14 : entropyFiltration (w.A.res p.1.P) (submoduleInProof_48 p (Ls α)) =
-      w.resInProof p (entropyFiltration w.W (Ls α)) ⊞₂ w.resInProof p (submoduleInProof_70.existsCharZeroIsAlgClosed w.W) := by
+      w.resInProof p (entropyFiltration w.W (Ls α)) ⊞₂ w.resInProof p (submoduleInProof_70.smulNegCoordinateFiltration w.W) := by
     rw [← resIdentity_4 w.toSubmoduleMaskElimMaskData p hLocIdentity_23, ← hcancelImpl, hredX]
-  have hRepIdentity_2 : CharZeroGeneralTypeCondition.top w.W ⊞₂ CharZeroGeneralTypeCondition.existsCharZeroIsAlgClosed w.W = 0 := by rw [boxMidIdentityEq]; exact LevelLift.topEqZero CharZeroGeneralTypeCondition
+  have hRepIdentity_2 : CharZeroGeneralTypeCondition.top w.W ⊞₂ CharZeroGeneralTypeCondition.smulNegCoordinateFiltration w.W = 0 := by rw [boxMidIdentityEq]; exact LevelLift.topEqZero CharZeroGeneralTypeCondition
   have hTopIdentity_16 : QuantitativeCondition w.toSubmoduleMaskElimMaskData (CharZeroGeneralTypeCondition.top w.W) := by rw [eNNRealOfReal_9]; exact setoidKer_2 hXLeExp.1
-  have hAevalDistinct : L2Filtration.IsOpposite (w.resInProof p (CharZeroGeneralTypeCondition.top w.W)) (w.resInProof p (CharZeroGeneralTypeCondition.existsCharZeroIsAlgClosed w.W)) := by
+  have hAevalDistinct : L2Filtration.IsOpposite (w.resInProof p (CharZeroGeneralTypeCondition.top w.W)) (w.resInProof p (CharZeroGeneralTypeCondition.smulNegCoordinateFiltration w.W)) := by
     have h := resTop w.toSubmoduleMaskElimMaskData p CharZeroGeneralTypeCondition 1
     simp only [one_smul] at h
     exact h
@@ -130,7 +130,7 @@ theorem rangeIoiLeMatrix (hH : NeZeroMeasurableConditionCondition L) : ∃ c₂ 
     rw [← eNNRealOfReal_9, hTorsionPoints, eNNRealOfReal_9]
     exact powLeMatrix_15 K N hN Ls hL α
   obtain ⟨-, hMatrixIdentity_6, -⟩ := resEqMatrix w.toSubmoduleMaskElimMaskData p hByIdentity_117 hSubmoduleIdentity_47 ihInProof_2.symm hSubmoduleIdentity_76 hTopInProof_3.symm hrR
-  have hMatrixIdentity_91 : conePairing (w.resInProof p (K.U.rationalPointEqOne N hN (Function.update Ls α L₀))) (w.resInProof p (submoduleInProof_70.existsCharZeroIsAlgClosed w.W)) = 0 := by
+  have hMatrixIdentity_91 : conePairing (w.resInProof p (K.U.rationalPointEqOne N hN (Function.update Ls α L₀))) (w.resInProof p (submoduleInProof_70.smulNegCoordinateFiltration w.W)) = 0 := by
     rw [hMatrixIdentity_6, matrixIdentity]
     exact hMatrixIdentity_9
   have hTBound_2 : 100 ≤ sc.T := by
@@ -150,23 +150,23 @@ theorem rangeIoiLeMatrix (hH : NeZeroMeasurableConditionCondition L) : ∃ c₂ 
         Real.log_le_log (by exact_mod_cast hpos) hm
       rw [Real.log_pow] at h1
       linarith
-  have sqrtLog_7 : radius (w.resInProof p (submoduleInProof_70.existsCharZeroIsAlgClosed w.W)) ≤ sc.T := by
-    rw [resIdentity_13 w.toSubmoduleMaskElimMaskData p submoduleInProof_70, (matrixIdentity_21 (FamElimInrDepNilData.topInProof (W := w.A.res p.1.P) submoduleInProof_70)).1]
-    have htop : submoduleInProof_70.top (w.A.res p.1.P) = entropyFiltration (w.A.res p.1.P) R := by unfold FamElimInrDepNilData.top entropyFiltration; rw [hSubmoduleRangeIdentity_2]
+  have sqrtLog_7 : radius (w.resInProof p (submoduleInProof_70.smulNegCoordinateFiltration w.W)) ≤ sc.T := by
+    rw [resIdentity_13 w.toSubmoduleMaskElimMaskData p submoduleInProof_70, (matrixIdentity_21 (RenamedBlock.topInProof (W := w.A.res p.1.P) submoduleInProof_70)).1]
+    have htop : submoduleInProof_70.top (w.A.res p.1.P) = entropyFiltration (w.A.res p.1.P) R := by unfold RenamedBlock.top entropyFiltration; rw [hSubmoduleRangeIdentity_2]
     have hsq : radius (submoduleInProof_70.top (w.A.res p.1.P)) ^ 2 ≤ sc.T := by
       rw [htop, radius_sq_entropyFiltration_eq_entropy aevalInProof_82.1, aevalInProof_82.H, Fintype.card_fin]
       exact logInProof_153
     have h0 := valueNonneg (submoduleInProof_70.top (w.A.res p.1.P))
     nlinarith
-  have hlip := matrixLeDist (w.resInProof p (submoduleInProof_70.existsCharZeroIsAlgClosed w.W)) (w.resInProof p (K.U.rationalPointEqOne N hN (Function.update Ls α L₀)))
+  have hlip := matrixLeDist (w.resInProof p (submoduleInProof_70.smulNegCoordinateFiltration w.W)) (w.resInProof p (K.U.rationalPointEqOne N hN (Function.update Ls α L₀)))
     (w.resInProof p (K.U.rationalPointEqOne N hN Ls))
-  rw [matrixIdentity (w.resInProof p (submoduleInProof_70.existsCharZeroIsAlgClosed w.W)) (w.resInProof p (K.U.rationalPointEqOne N hN (Function.update Ls α L₀))), hMatrixIdentity_91] at hlip
-  have hprodImpl : radius (w.resInProof p (submoduleInProof_70.existsCharZeroIsAlgClosed w.W)) *
+  rw [matrixIdentity (w.resInProof p (submoduleInProof_70.smulNegCoordinateFiltration w.W)) (w.resInProof p (K.U.rationalPointEqOne N hN (Function.update Ls α L₀))), hMatrixIdentity_91] at hlip
+  have hprodImpl : radius (w.resInProof p (submoduleInProof_70.smulNegCoordinateFiltration w.W)) *
       dist (w.resInProof p (K.U.rationalPointEqOne N hN (Function.update Ls α L₀))) (w.resInProof p (K.U.rationalPointEqOne N hN Ls)) ≤
       sc.T * (6 * (4 * sc.T ^ (-9 : ℤ))) :=
     mul_le_mul sqrtLog_7 hdist dist_nonneg (by linarith)
   have hb : -(sc.T * (6 * (4 * sc.T ^ (-9 : ℤ)))) ≤
-      conePairing (w.resInProof p (K.U.rationalPointEqOne N hN Ls)) (w.resInProof p (submoduleInProof_70.existsCharZeroIsAlgClosed w.W)) := by
+      conePairing (w.resInProof p (K.U.rationalPointEqOne N hN Ls)) (w.resInProof p (submoduleInProof_70.smulNegCoordinateFiltration w.W)) := by
     rw [matrixIdentity]
     linarith
   have hLtOfLtOfLeIdentity : 0 < sc.T := by linarith
@@ -190,7 +190,7 @@ theorem rangeIoiLeMatrix (hH : NeZeroMeasurableConditionCondition L) : ∃ c₂ 
       ≤ (rangeIoi_2 1 (icoIndicatorLog g (K.iA α) (quantitativeInProof_2 p)) - (sc.T ^ 5)⁻¹) +
           -(sc.T * (6 * (4 * sc.T ^ (-9 : ℤ)))) := by rw [finCasesExacts, hAIdentity]; linarith
     _ ≤ conePairing (w.resInProof p (K.U.rationalPointEqOne N hN Ls)) (w.resInProof p (entropyFiltration w.W (Ls α))) +
-          conePairing (w.resInProof p (K.U.rationalPointEqOne N hN Ls)) (w.resInProof p (submoduleInProof_70.existsCharZeroIsAlgClosed w.W)) := add_le_add coefficientNormInProof hb
+          conePairing (w.resInProof p (K.U.rationalPointEqOne N hN Ls)) (w.resInProof p (submoduleInProof_70.smulNegCoordinateFiltration w.W)) := add_le_add coefficientNormInProof hb
     _ ≤ _ := matrixBound _ _ _
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.TEqIndepTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.TEqIndepTheory

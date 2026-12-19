@@ -23,7 +23,7 @@ structure lamInProof (a : ℕ) (G : ℕ → ℕ) : Prop where
   algOfSizeNatAbs : SizeCalculus.AlgOfSizeNatAbsCondition G
   field : ∀ (K : Type) [Field K] [CharZero K] (n : ℕ) (z : Fin n → K), IsTranscendenceBasis ℚ z → n ≤ a →
     MatrixUpdateCondition a G z
-  root : LangImpl.NumberFieldPolynomialCondition G
+  root : PairHeightBounds.NumberFieldPolynomialCondition G
   height : NumberFieldQuotOfSizeCondition G
 
 def MatrixTranslateIsSymmPhaseCases (a : ℕ) (G G' : ℕ → ℕ) : Prop := lamInProof a G ∧ ∀ b, G^[99] b ≤ G' b

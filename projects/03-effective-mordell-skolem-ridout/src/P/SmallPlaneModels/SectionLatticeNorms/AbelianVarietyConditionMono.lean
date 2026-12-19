@@ -82,7 +82,7 @@ theorem hfIndex {n n' : ℕ} {E E' : Submodule F K} {Λ Λ' : Submodule (𝓞 F)
       _ = Real.exp ((m + 4) * B) := by rw [← Real.exp_add]; ring_nf
   have hc1 := logBound_108 (c j) (Real.one_le_exp (by positivity)) hcvImpl
   rw [Real.log_exp] at hc1
-  have differentiableOnEqExp : Real.log N₀ ≤ B := by
+  have argumentInProof_397 : Real.log N₀ ≤ B := by
     rw [Real.log_le_iff_le_exp (by exact_mod_cast hN₀)]
     exact hIndex_3
   have h3 : 0 ≤ ((m : ℝ) + 3) * B := by positivity

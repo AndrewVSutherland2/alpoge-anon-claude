@@ -19,7 +19,7 @@ variable {X Λ C T matrixSubmodule_2 : Type} [Fintype X] [Fintype Λ] [Fintype C
 variable (st : X → Λ → Option (Option T)) (op : X → C → (Λ → submoduleInProof_6 l) → submoduleInProof_3)
 
 abbrev MatrixSubmoduleArithmeticAction (matrixSubmodule_2 : Type) (J M : ℕ) (j : Fin (J + 1)) : Type := matrixSubmodule_2 × Fin (2 ^ (M - j))
-def arithmeticActionMatrixSubmodule (v : X) : Bool → C ⊕ Λ → Prop := arithmeticActionImpl (st v) (op v)
+def arithmeticActionMatrixSubmodule (v : X) : Bool → C ⊕ Λ → Prop := IsActive (st v) (op v)
 def equivFinMatrixSubmodule (j : matrixSubmodule_2) (p : lstCardFactorial_2 J M) : Option X := equivFinInProof_2 γ (arithmeticActionMatrixSubmodule st op) (MatrixSubmoduleArithmeticAction matrixSubmodule_2 J M) ⟨p.1, j, p.2⟩
 def bindCanonicalHeights (j : matrixSubmodule_2) (s : lstCardFactorial J M) : Option T :=
   (equivFinMatrixSubmodule γ st op j s.1).bind fun v => (canonicalHeights_9 (arithmeticActionMatrixSubmodule st op v true) s.2).bind (integrableOnGtNorm (st v))
@@ -58,7 +58,7 @@ lemma matrixSubmoduleIff_2 (h : MatrixSubmoduleCondition_13 γ st op matrixSubmo
     (∃ (j : matrixSubmodule_2) (s : lstCardFactorial J M), bindCanonicalHeights γ st op j s = some t) ↔ ∃ v i, st v i = some (some t) := by
   refine ⟨fun ⟨j, s, h⟩ => let ⟨v, i, h⟩ := canonicalHeightsIff_3.1 h; ⟨v, i, h.2.2⟩, fun ⟨v, i, hi⟩ => ?_⟩
   obtain ⟨⟨j, p⟩, hp, -⟩ := h v
-  obtain ⟨s, hs⟩ := (canonicalHeightsIff_2 (distBoundLeCond_2 hp true) (.inr i)).1 (by simp [arithmeticActionMatrixSubmodule, arithmeticActionImpl, integrableOnGtNorm, hi])
+  obtain ⟨s, hs⟩ := (canonicalHeightsIff_2 (distBoundLeCond_2 hp true) (.inr i)).1 (by simp [arithmeticActionMatrixSubmodule, IsActive, integrableOnGtNorm, hi])
   exact ⟨j, ⟨p, s⟩, canonicalHeightsIff_3.2 ⟨v, i, hp, hs, hi⟩⟩
 
 lemma matrixSubmoduleIff (h : MatrixSubmoduleCondition_13 γ st op matrixSubmodule_2 J M) (t : T) :
@@ -90,26 +90,26 @@ lemma ofNatEqS (hγ : 1 ≤ γ) (j : Fin (J + 1)) (b : Bool) (s : Fin (2 ^ j.1 *
   Nat.mod_eq_of_lt (s.2.trans (Nat.lt_succ_of_le (Nat.mul_le_mul (subInProof_7 (by omega)) (by cases b <;> simp [hγ]))))
 
 def submoduleInProof_240 (st : X → Λ → Option (Option T)) (op : X → C → (Λ → submoduleInProof_6 l) → submoduleInProof_3) (x : T → submoduleInProof_6 l) (v : X) : submoduleInProof_3 :=
-  ∑ w : Λ → submoduleInProof_6 l, adjoinEqTop (∀ i, IsSaturatedImpl x (st v i) (w i)) * ∏ c, op v c w
+  ∑ w : Λ → submoduleInProof_6 l, adjoinEqTop (∀ i, SatisfiesConstraint x (st v i) (w i)) * ∏ c, op v c w
 
 lemma elimIdentity_68 {cl : Option Λ ↪ (Fin J → F)} (hl : cl none = 0) (hc : cd.Injective) (h0 : ∀ k, cd k ≠ 0) (hγ : 1 ≤ γ)
-    (hopImpl : ∀ v c, op v c = 1 ∨ 𝓜.RelativeInequalityAt Λ (op v c)) (x : T → submoduleInProof_6 l) (j : matrixSubmodule_2) :
+    (hopImpl : ∀ v c, op v c = 1 ∨ 𝓜.IsShiftedBaseInstance Λ (op v c)) (x : T → submoduleInProof_6 l) (j : matrixSubmodule_2) :
     submoduleInProof_138 e cd J M γ (Sum.elim (elimCanonicalHeights e cd γ st op cl j) fun p => (bindCanonicalHeights γ st op j p.1).elim 0 x p.2) =
       ∏ p : lstCardFactorial_2 J M, (equivFinMatrixSubmodule γ st op j p).elim 1 (submoduleInProof_240 st op x) := by
   simp only [submoduleInProof_138, Sum.elim_inl, Sum.elim_inr, elimCanonicalHeights, bindCanonicalHeights, ofNatEqS hγ _ true, ofNatEqS hγ _ false]
   refine prod_congr rfl fun p _ => ?_
   rcases hp : equivFinMatrixSubmodule γ st op j p with _ | v
   · refine (subringEqIsSaturated e cd (C := C) (fun _ => none) (fun _ => 1) (fun _ => none) (fun _ => none) hl hc h0
-      (fun _ => .inl rfl) (by rintro (_ | _) <;> simp [arithmeticActionImpl]) (by rintro (_ | _) <;> simp [arithmeticActionImpl, integrableOnGtNorm]) (by simp)
+      (fun _ => .inl rfl) (by rintro (_ | _) <;> simp [IsActive]) (by rintro (_ | _) <;> simp [IsActive, integrableOnGtNorm]) (by simp)
       x).trans ?_
-    simpa [IsSaturatedImpl, funext_iff] using sumIdentity_4 (K := submoduleInProof_3) (0 : Λ → submoduleInProof_6 l) fun _ => 1
+    simpa [SatisfiesConstraint, funext_iff] using sumIdentity_4 (K := submoduleInProof_3) (0 : Λ → submoduleInProof_6 l) fun _ => 1
   · simp only [Option.elim_some, Option.bind_some]
     exact subringEqIsSaturated e cd (st v) (op v) (fun s : Fin (2 ^ p.1.1 * γ) => canonicalHeights_9 (arithmeticActionMatrixSubmodule st op v false) s)
       (fun s : Fin (2 ^ p.1.1 * 1) => canonicalHeights_9 (arithmeticActionMatrixSubmodule st op v true) s) hl hc h0 (hopImpl v) (canonicalHeightsIff_2 (distBoundLeCond_2 hp false))
       (canonicalHeightsIff_2 (distBoundLeCond_2 hp true)) (fun _ _ _ p q => Fin.ext (iIdentity p q)) x
 
 lemma matrixSubmoduleEqSubmodule (h : MatrixSubmoduleCondition_13 γ st op matrixSubmodule_2 J M) {cl : Option Λ ↪ (Fin J → F)} (hl : cl none = 0) (hc : cd.Injective)
-    (h0 : ∀ k, cd k ≠ 0) (hγ : 1 ≤ γ) (hopImpl : ∀ v c, op v c = 1 ∨ 𝓜.RelativeInequalityAt Λ (op v c)) (x : T → submoduleInProof_6 l) :
+    (h0 : ∀ k, cd k ≠ 0) (hγ : 1 ≤ γ) (hopImpl : ∀ v c, op v c = 1 ∨ 𝓜.IsShiftedBaseInstance Λ (op v c)) (x : T → submoduleInProof_6 l) :
     ∏ j : matrixSubmodule_2, submoduleInProof_138 e cd J M γ (Sum.elim (elimCanonicalHeights e cd γ st op cl j) fun p => (bindCanonicalHeights γ st op j p.1).elim 0 x p.2) =
       ∏ v, submoduleInProof_240 st op x v := by
   simp only [elimIdentity_68 e cd hl hc h0 hγ hopImpl]
@@ -125,7 +125,7 @@ lemma distBoundEqAdd : ∑ v, distBound_5 (arithmeticActionMatrixSubmodule st op
 lemma distBoundIdentity_4 : ∑ v, distBound_5 (arithmeticActionMatrixSubmodule st op v true) = #{p : X × Λ | ∃ t, st p.1 p.2 = some (some t)} := by
   simp only [distBound_5, card_filter, Fintype.sum_sum_type, Fintype.sum_prod_type]
   refine sum_congr rfl fun v _ => ?_
-  simp [arithmeticActionMatrixSubmodule, arithmeticActionImpl, integrableOnGtNorm, Option.ne_none_iff_exists', Option.join_eq_some_iff]
+  simp [arithmeticActionMatrixSubmodule, IsActive, integrableOnGtNorm, Option.ne_none_iff_exists', Option.join_eq_some_iff]
 
 lemma cardBound_87 {submoduleInProof_23 submoduleInProof_49 : Type} [Fintype submoduleInProof_23] {st : X → Λ → Option (Option (submoduleInProof_23 ⊕ submoduleInProof_49))}
     (h : ∀ o, ∃! p : X × Λ, st p.1 p.2 = some (some (.inl o))) :

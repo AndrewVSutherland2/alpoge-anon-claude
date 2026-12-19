@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 open AlgebraicNumberSetting ComplexTori.T ThetaCharacteristics.K ChartsAndUniformization subgroupInProof_3 Matrix CanonicalHeights CanonicalHeights.P.AlgebraicIndependentIntermediate in
 theorem CanonicalHeights.P.adjoinEqTop (valFderiv : CanonicalHeights.AddSubgroupMatrixCondition_3) (alg : CanonicalHeights.CharZeroFamCondition) (canonicalHeights_4 : CanonicalHeights.TypCondition) (mvPolynomialInProof_127 : CanonicalHeights.ToOverIsMonHomCondition) : CanonicalHeights.BallAlgebraicIndependentCondition := by
-  intro K _ A m c s T _ x τ ρ pts
+  intro K _ A m c s T _ x τ ρ argumentInProof_498
   have B := s.emb.base
   have sg := s.emb.tr.sg
   have leAddSelf := s.minpolyIdentity.sg
@@ -16,15 +16,15 @@ theorem CanonicalHeights.P.adjoinEqTop (valFderiv : CanonicalHeights.AddSubgroup
   have ex : ∀ ψ : matrixInProof_25 A.dim (8 * A.dim), ∃ F : MatrixMvPolynomialMatrixZeroLocus A →+ T, ψ ∈ s.Hom → CanonicalHeights.AlgebraicIndependentIntermediate s ρ ψ F ∧ CoeffEvalCondition s.y (x ∘ F) := fun ψ => by
     by_cases h : ψ ∈ s.Hom
     · obtain ⟨N, hN⟩ := h.1
-      obtain ⟨F, a, b⟩ := sMemEval valFderiv alg canonicalHeights_4 B sg leAddSelf pts hπ hΛ t0 t1 t2 t3Impl univPiFinset hN h.2
+      obtain ⟨F, a, b⟩ := sMemEval valFderiv alg canonicalHeights_4 B sg leAddSelf argumentInProof_498 hπ hΛ t0 t1 t2 t3Impl univPiFinset hN h.2
       exact ⟨F, fun _ => ⟨fun N' hN' z p v w e => a z p v w (e.trans (submoduleEqM sg (fun r => (hN' r).symm.trans (hN r)) z)), b⟩⟩
     · exact ⟨0, fun h' => (h h').elim⟩
   choose F hF using ex
   refine ⟨F, fun ψ h => ?_⟩
   obtain ⟨N, hN⟩ := h.1
   have u := (hF ψ h).1 N hN
-  refine ⟨(hF ψ h).1, (hF ψ h).2, fun a => pts.inj ((u _ _ _ (hπ a) (hN a)).trans (pts.tor _).symm), fun k => inj B sg leAddSelf hπ hΛ hN k u,
-    fun ψ' h' => AddMonoidHom.ext fun p => pts.inj ?_, fun f a memSupportIffCoeffSum ha hf p => pts.inj ?_⟩
+  refine ⟨(hF ψ h).1, (hF ψ h).2, fun a => argumentInProof_498.inj ((u _ _ _ (hπ a) (hN a)).trans (argumentInProof_498.tor _).symm), fun k => inj B sg leAddSelf hπ hΛ hN k u,
+    fun ψ' h' => AddMonoidHom.ext fun p => argumentInProof_498.inj ?_, fun f a memSupportIffCoeffSum ha hf p => argumentInProof_498.inj ?_⟩
   · obtain ⟨N', hN'⟩ := h'.1
     have e : ∀ a, mapsToIdentity s.W (existsEncArr ((ψ - ψ') a)) = (N - N') *ᵥ mapsToIdentity s.X.Ω (existsEncArr a) := fun a => by
       rw [sub_mulVec, ← hN, ← hN', hP', hP', hP', ← map_sub]

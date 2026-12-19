@@ -2,7 +2,7 @@ module
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.IndepCondition
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.RangeIoiLeMatrix
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.DistLeAdd2
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.ProductSubmodules
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.SmulIdentity
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.DistBound8
 public import P.ResidueBoxFamilies.FamilyOperations.BoxMatrixEq
@@ -12,7 +12,7 @@ public import P.Framework.SubmoduleSystems.CAT0Geometry.BoxMatrixIdentityEq
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.ShiftProj
 public import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.ProjectionToBaseCongr
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.BinEntropyLogCondition
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.ZilberPinkHeightsIdentity
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.EntropyDistBound
 public import P.GaussianGeometryEstimates.BoundedFiltrationIntegrals.IsRat
 public import P.GaloisPrimeEstimates.ScaleParameters.RangeIoi
 public import P.GaloisPrimeEstimates.WitnessContexts.LogBound
@@ -256,8 +256,8 @@ theorem distLeAdd_50 (H : IndepCondition w sc grImpl q q' p g g' top lam) {Q : �
   have hsh : ∀ V : MixedSampleSpace → ZMod q × ZMod q', IsUniformLocal V →
       IsUniformLocal fun o => (fun v : ZMod q × ZMod q' => v.1 - ((v.2.val : ℕ) : ZMod q)) (V o) :=
     fun V hV => (zModGt_70 (Z := fun o => (V o).1) (X' := fun o => (V o).2) hV).1
-  let y : FamImpl w (ZMod q × ZMod q') := lamInProof_95.toFamImpl.comapSubmodule (fun v : ZMod q × ZMod q' => v.1 - ((v.2.val : ℕ) : ZMod q)) hsh
-  let y' : FamImpl w (ZMod q × ZMod q') := FamilyOperations.comapSubmodule Prod.snd FamilyOperations.toFunInvFunMap lamInProof_99.toFamImpl
+  let y : FamImpl w (ZMod q × ZMod q') := lamInProof_95.toFamImpl.comap (fun v : ZMod q × ZMod q' => v.1 - ((v.2.val : ℕ) : ZMod q)) hsh
+  let y' : FamImpl w (ZMod q × ZMod q') := FamilyOperations.comap Prod.snd FamilyOperations.toFunInvFunMap lamInProof_99.toFamImpl
   have hu : SubmoduleMatrixSubmoduleSize ((distDistBound 1 Prod.snd (distDistBound 1 Prod.fst y)).Y P) :=
     IsFixedByStabilizer.impMono ((distDistBound 1 Prod.snd (distDistBound 1 Prod.fst y)).fix P setoidInProof_19) hloc
   have hu' : SubmoduleMatrixSubmoduleSize ((distDistBound 1 Prod.snd (distDistBound 1 Prod.fst y')).Y P) :=

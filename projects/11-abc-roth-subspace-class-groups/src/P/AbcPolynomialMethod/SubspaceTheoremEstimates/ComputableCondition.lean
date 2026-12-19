@@ -13,7 +13,7 @@ def ComputableCondition_28 : Prop :=
     Computable (fun p : ℕ × ℕ × ℕ × ℕ × ℕ => kappa30 (kappa29 B cF) p.1 p.2.1 p.2.2.1 p.2.2.2.1
         p.2.2.2.2)
 
-theorem computableInProof_6 : Computable arithmeticRoth_21 :=
+theorem computableInProof_6 : Computable orthogonalHeightFactor :=
   show Computable fun n : ℕ => 4 ^ n * n * (n + 1) from
     coeffMemW (coeffMemW (computableGtPow (computableGtC 4) Computable.id) Computable.id) (coeffIdentity Computable.id (computableGtC 1))
 
@@ -23,13 +23,13 @@ theorem computableGtComputable
     (hComputableGt_6 : Computable fun p : ℕ × ℕ × ℕ => finitePlace_24 p.1 p.2.1 p.2.2)
     (hComputableGt_3 : Computable fun p : ℕ × ℕ × ℕ => C₇ p.1 p.2.1 p.2.2)
     (hComputableGt_4 : Computable fun p : ℕ × ℕ × ℕ => Cₛ p.1 p.2.1 p.2.2) (computableInProof_143 : Computable naturalInProof_49)
-    (hH : NumberFieldFinrankCondition_25 IsUnitSubmonoidCondition) (hG : ArithmeticRothCondition_7) (hE : ComputableConditionArithmeticRoth)
+    (hH : NumberFieldFinrankCondition_25 IsUnitSubmonoidCondition) (hG : PluckerHeightOfSteps) (hE : SubspaceInequalityOfSteps)
     (h1 : NumberFieldFinitePlaceCondition_6) (h3 : NumberFieldFinrankCondition_31 C₃) (he : NumberFieldFinrankCondition_38 finitePlace_24) (hcb :
         MatrixMatrixCondition_4) (hdm : AbsoluteValueMatrixCondition_4)
     (hdu : AbsoluteValueMaxCondition_2) (hw : NumberFieldLinearIndependent) (h7 : NumberFieldFinrankCondition_32 C₇) (hrh :
         NumberFieldSubmoduleCondition_2) (hn : NumberFieldSubmoduleCondition_4)
     (hs : NumberFieldFinrankCondition_47 Cₛ) (hp : NumberFieldFinrankCondition_41 naturalInProof_49) : ComputableComputableCondition_3 :=
-  ⟨fun p => matrixBlockSize IsUnitSubmonoidCondition C₃ finitePlace_24 C₇ Cₛ naturalInProof_49 p.1 p.2.1 p.2.2.1 p.2.2.2, arithmeticRoth_21,
+  ⟨fun p => matrixBlockSize IsUnitSubmonoidCondition C₃ finitePlace_24 C₇ Cₛ naturalInProof_49 p.1 p.2.1 p.2.2.1 p.2.2.2, orthogonalHeightFactor,
     computableGt_11 hComputableGt_5 c₃ hComputableGt_6 hComputableGt_3 hComputableGt_4 computableInProof_143 Computable.fst (Computable.fst.comp Computable.snd)
       (Computable.fst.comp (Computable.snd.comp Computable.snd))
       (Computable.snd.comp (Computable.snd.comp Computable.snd)),
@@ -41,14 +41,14 @@ theorem maxPrimrec
     (hComputableGt_6 : Computable fun p : ℕ × ℕ × ℕ => finitePlace_24 p.1 p.2.1 p.2.2)
     (hComputableGt_3 : Computable fun p : ℕ × ℕ × ℕ => C₇ p.1 p.2.1 p.2.2)
     (hComputableGt_4 : Computable fun p : ℕ × ℕ × ℕ => Cₛ p.1 p.2.1 p.2.2) (computableInProof_143 : Computable naturalInProof_49)
-    (hH : NumberFieldFinrankCondition_25 IsUnitSubmonoidCondition) (hG : ArithmeticRothCondition_7) (hE : ComputableConditionArithmeticRoth)
+    (hH : NumberFieldFinrankCondition_25 IsUnitSubmonoidCondition) (hG : PluckerHeightOfSteps) (hE : SubspaceInequalityOfSteps)
     (h1 : NumberFieldFinitePlaceCondition_6) (h3 : NumberFieldFinrankCondition_31 C₃) (he : NumberFieldFinrankCondition_38 finitePlace_24) (hcb :
         MatrixMatrixCondition_4) (hdm : AbsoluteValueMatrixCondition_4)
     (hdu : AbsoluteValueMaxCondition_2) (hw : NumberFieldLinearIndependent) (h7 : NumberFieldFinrankCondition_32 C₇) (hrh :
         NumberFieldSubmoduleCondition_2) (hn : NumberFieldSubmoduleCondition_4)
     (hs : NumberFieldFinrankCondition_47 Cₛ) (hp : NumberFieldFinrankCondition_41 naturalInProof_49) (hF :
         NumberFieldAffineHeightCondition_2) : ComputableComputableCondition_2 :=
-  ⟨fun p => max (matrixBlockSize IsUnitSubmonoidCondition C₃ finitePlace_24 C₇ Cₛ naturalInProof_49 p.1 p.2.1 p.2.2.1 p.2.2.2) (arithmeticRoth_21 p.1),
+  ⟨fun p => max (matrixBlockSize IsUnitSubmonoidCondition C₃ finitePlace_24 C₇ Cₛ naturalInProof_49 p.1 p.2.1 p.2.2.1 p.2.2.2) (orthogonalHeightFactor p.1),
     Primrec.nat_max.to_comp.comp
       (computableGt_11 hComputableGt_5 c₃ hComputableGt_6 hComputableGt_3 hComputableGt_4 computableInProof_143 Computable.fst (Computable.fst.comp Computable.snd)
         (Computable.fst.comp (Computable.snd.comp Computable.snd))
@@ -61,7 +61,7 @@ theorem computableGtComputable_2
     (c₃ : Computable fun p : ℕ × ℕ × ℕ => C₃ p.1 p.2.1 p.2.2)
     (hComputableGt_6 : Computable fun p : ℕ × ℕ × ℕ => finitePlace_24 p.1 p.2.1 p.2.2)
     (hComputableGt_3 : Computable fun p : ℕ × ℕ × ℕ => C₇ p.1 p.2.1 p.2.2) (computableInProof_143 : Computable naturalInProof_49)
-    (hH : NumberFieldFinrankCondition_25 IsUnitSubmonoidCondition) (hG : ArithmeticRothCondition_7) (hE : ComputableConditionCondition_2)
+    (hH : NumberFieldFinrankCondition_25 IsUnitSubmonoidCondition) (hG : PluckerHeightOfSteps) (hE : ComputableConditionCondition_2)
     (h1 : NumberFieldFinitePlaceCondition_6) (h3 : NumberFieldFinrankCondition_31 C₃) (he : NumberFieldFinrankCondition_38 finitePlace_24) (hcb :
         MatrixMatrixCondition_4) (hdm : AbsoluteValueMatrixCondition_4)
     (hdu : AbsoluteValueMaxCondition_2) (hw : NumberFieldLinearIndependent) (h7 : NumberFieldFinrankCondition_32 C₇) (hp :

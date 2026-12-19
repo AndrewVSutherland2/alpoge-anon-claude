@@ -175,7 +175,7 @@ theorem existsArithmeticSubIff (hA : NumberFieldAlgebraMapCondition d C) (h₀ :
   choose z subringInProof_8 idealMvPolynomial SizedSubringUnivDescPochhammerClass nz hSubringMemConsSelf using fun v => (hy v).inlBound hA one_pos algebraicNumbers_3
   have int : ∀ v, BinaryForms.IsIntegerStepWithin (z v) ρ := fun v =>
     ⟨fun a => by simpa using (idealMvPolynomial v).1 a, (idealMvPolynomial v).2.1, (idealMvPolynomial v).2.2 _ (by linarith)⟩
-  obtain ⟨mulMemLinearMap, mean, submoduleInProof_46⟩ := stepConditionEqFin int subringInProof_8
+  obtain ⟨mulMemLinearMap, mean, argumentInProof_509⟩ := stepConditionEqFin int subringInProof_8
   set F := (injectiveGtMatrix z ρ int subringInProof_8).ringHomBound (atTopElim (6, 1)) with hF
   have hByIdentity_188 : |F.firstMoment| ≤ 6 := by
     rw [mean, Fin.sum_univ_three]
@@ -189,24 +189,24 @@ theorem existsArithmeticSubIff (hA : NumberFieldAlgebraMapCondition d C) (h₀ :
       _ = s.lam ^ (3 * c + 1) := by ring
   have up : 100 * s.lam ^ c ≤ s.lam ^ (c + 1) := by rw [pow_succ]; nlinarith
   have H : ((injectiveGtMatrix z ρ int subringInProof_8).H : ℝ) = 3 := by simp [injectiveGtMatrix]
-  have algebraMapGt := fib (injectiveGtMatrix z ρ int subringInProof_8) (by rw [finEqMul]; push_cast; linarith)
+  have argumentInProof_449 := fib (injectiveGtMatrix z ρ int subringInProof_8) (by rw [finEqMul]; push_cast; linarith)
     (by rw [H, finEqMul]; push_cast
         linarith [Real.log_le_self (by positivity : (0 : ℝ) ≤ 2 * 3 * (3 * ρ))])
     (show ∑ v, d.D (z v) ≤ s.J ^ 4 by
       rw [Fin.sum_univ_three]; nlinarith [SizedSubringUnivDescPochhammerClass 0, SizedSubringUnivDescPochhammerClass 1, SizedSubringUnivDescPochhammerClass 2, pow_le_pow_left₀ (by norm_num) hJImpl 3])
   refine ⟨F.shiftByNegFirstMoment, (IsRat.isMaximalIffAlgebraMap hA (ArithmeticGaussianGeometry.imageSubset _ subringInProof_8 _) mulMemLinearMap).mono (by rw [← hF]; push_cast; linarith)
     (by rw [Fin.sum_univ_three] at hIntIdentity_3; linarith [SizedSubringUnivDescPochhammerClass 0, SizedSubringUnivDescPochhammerClass 1, SizedSubringUnivDescPochhammerClass 2]), ?_,
-    algebraMapGt.mono (anti (Nat.le_succ c)) fun p hp yb => ?_⟩
-  · rw [Fin.sum_univ_three] at submoduleInProof_46 ⊢
+    argumentInProof_449.mono (anti (Nat.le_succ c)) fun p hp yb => ?_⟩
+  · rw [Fin.sum_univ_three] at argumentInProof_509 ⊢
     linarith [hCover 0, hCover 1, hCover 2, L2Filtration.rBound_2 (subEqOne A) F]
   have : Fact p.1.1.Prime := ⟨p.1.2⟩
   obtain ⟨E', red, off, eq⟩ := finIdentity p.1 (idealLeOne p) int subringInProof_8
-  have isOpenMemTarget : dist (A.reduceFiltration p.1 F) (E'.ringHomBound ((6 : ℤ), (1 : ℤ))) ≤ s.tiImpl (c + 1) := hp E' red (6, 1) off
+  have argumentInProof_479 : dist (A.reduceFiltration p.1 F) (E'.ringHomBound ((6 : ℤ), (1 : ℤ))) ≤ s.tiImpl (c + 1) := hp E' red (6, 1) off
   have evalBoundInProof := distBound_19 p.1 (injectiveGt_13 p.1 (idealLeOne p)) (fun v => A.reduceFiltration p.1 (z v)) yb 6
   have zeroLocusGt := distIdentity_7 (show totalRank ((A.res p.1).M.Sub Unit) = 1 from (A.res p.1).mass)
     (A.reduceFiltration p.1 F)
   rw [(resIdentity_2 p.1 F).1] at zeroLocusGt
-  rw [eq] at isOpenMemTarget
+  rw [eq] at argumentInProof_479
   have triImpl : ∀ v, dist (A.reduceFiltration p.1 (z v)) (yb v) ≤ dist (A.reduceFiltration p.1 (y v)) (yb v) + 2 := fun v => by
     linarith [dist_triangle (A.reduceFiltration p.1 (z v)) (A.reduceFiltration p.1 (y v)) (yb v), distBound_3 p.1 (z v) (y v),
       nz v]

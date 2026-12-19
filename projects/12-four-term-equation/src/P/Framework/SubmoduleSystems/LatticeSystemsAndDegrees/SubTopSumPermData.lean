@@ -167,7 +167,7 @@ theorem genBot {𝒰 : Set (A.M.Sub Unit)} (h𝒰 : ∀ U ∈ 𝒰, Q Unit U) {S
   | comap t _ h =>
     obtain ⟨c, t', hc, rfl⟩ := isUnitIdentity_4 t
     have := hQ.submoduleSystemSub_4 t' (hQ.coneInProof_10 _) h
-    rwa [top_inf_eq, ← comapSubmoduleIdentity_6 hc] at this
+    rwa [top_inf_eq, ← comapIdentity_6 hc] at this
 end SubTopSumPermData
 
 end ArithmeticGaussianGeometry

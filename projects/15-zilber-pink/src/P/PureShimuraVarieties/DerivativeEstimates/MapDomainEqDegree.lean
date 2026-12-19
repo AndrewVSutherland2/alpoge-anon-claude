@@ -15,7 +15,7 @@ theorem updateRowEqDet_2 {n : Type} [Fintype n] [DecidableEq n] (A Z : Matrix n 
   simp only [← cramer_transpose_apply, cramer_eq_adjugate_mulVec, ← adjugate_transpose, mulVec_transpose]
   refine Eq.trans (b := (A * Z * adjugate A).trace) rfl ?_
   rw [trace_mul_comm, ← mul_assoc, adjugate_mul, Matrix.smul_mul, one_mul, trace_smul, smul_eq_mul]
-theorem subringInProof_77 (lv : F.CanonicalHeightsImpl) {M M' k : ℕ} (d : M ∣ M') {f : MatrixMvPolynomialCondition D.n ℝ → ℂ} (h : D.subringInProof_4 M k f) : D.subringInProof_4 M' k f :=
+theorem subringInProof_77 (lv : F.MemCongruenceSubgroupIff) {M M' k : ℕ} (d : M ∣ M') {f : MatrixMvPolynomialCondition D.n ℝ → ℂ} (h : D.subringInProof_4 M k f) : D.subringInProof_4 M' k f :=
   ⟨h.1, fun γ i => h.2 γ (((lv D M).1 γ).2 ((((lv D M').1 γ).1 i).imp_right fun a p q =>
     (Int.natCast_dvd_natCast.2 d).trans (a p q)))⟩
 theorem subringGtMul {M k k' : ℕ} {f f' : MatrixMvPolynomialCondition D.n ℝ → ℂ} (h : D.subringInProof_4 M k f) (h' : D.subringInProof_4 M k' f') : D.subringInProof_4 M (k + k') fun x => f x * f' x :=
@@ -37,7 +37,7 @@ theorem resultantIffRoots (cn : BasisAevalIdentityCondition) (sl : SL) (c : Matr
   obtain ⟨m1, prodEqMul, -⟩ := c.bij.2 y hy
   obtain ⟨j0Impl, analyticAtGtPolynomial, tr⟩ := (sl D α h).2 c y hy
   have d := fun f (a : D.OpensDifferentiableAtToMulData f) => (((pullIff c).1 a).differentiableAt (c.op.1.mem_nhds m1)).hasFDerivAt
-  obtain ⟨μ, zilberPinkConjectureEqToL⟩ : ∃ μ : (Fin c.N → ℂ) →L[ℂ] ℂ, HasFDerivAt (fun v => 1 / D.castGt (α.map (Rat.cast : ℚ → ℂ)) (c.pt v) ^ k) μ (c.cd y) :=
+  obtain ⟨μ, argumentInProof_167⟩ : ∃ μ : (Fin c.N → ℂ) →L[ℂ] ℂ, HasFDerivAt (fun v => 1 / D.castGt (α.map (Rat.cast : ℚ → ℂ)) (c.pt v) ^ k) μ (c.cd y) :=
     ⟨_, d _ (powGt (f := fun _ => 1) ((subalgebraInProof_6 D).one_mem).1 (castGtMembership cn _).1 (fun x hx => ((sl D α h).2 c x hx).1) k)⟩
   have natDegreeLeIffCoeffEqZeroCoeffEq := analyticAtGtPolynomial.differentiableAt.hasFDerivAt
   rw [← tr e]
@@ -49,7 +49,7 @@ theorem resultantIffRoots (cn : BasisAevalIdentityCondition) (sl : SL) (c : Matr
   have v1 : ∀ p w, fderiv ℂ (fun v => mapDomainEqDegree α k ϑ p (c.pt v)) (c.cd y) w =
       ϑ p.2 y * s * l p.1 w + ϑ p.1 y * (ϑ p.2 y * μ w + s * l p.2 (T w)) := fun p w => by
     have a := (d _ (o p.1)).mul ((HasFDerivAt.comp (g := fun v => ϑ p.2 (c.pt v)) (g' := l p.2) (c.cd y)
-      (by simp only [prodEqMul, e, hl]; exact d _ (o p.2)) natDegreeLeIffCoeffEqZeroCoeffEq).mul zilberPinkConjectureEqToL)
+      (by simp only [prodEqMul, e, hl]; exact d _ (o p.2)) natDegreeLeIffCoeffEqZeroCoeffEq).mul argumentInProof_167)
     rw [(a.congr_of_eventuallyEq (f₁ := fun v => mapDomainEqDegree α k ϑ p (c.pt v)) ((c.op.1.eventually_mem m1).mono fun v hvImpl => by
       simp only [mapDomainEqDegree, Pi.mul_apply, Function.comp, (c.bij.2 (matrixInProof_4 α *ᵥ c.pt v) (h.2.2.2 _ (c.bij.1 v hvImpl).1)).2.1,
         mul_one_div])).fderiv, hl, hs]
@@ -80,7 +80,7 @@ theorem resultantIffRoots (cn : BasisAevalIdentityCondition) (sl : SL) (c : Matr
         (congrFun (mulVec_single_one (LinearMap.toMatrix' T.toLinearMap) p) p).symm.trans
           (congrFun (LinearMap.toMatrix'_mulVec _ _) p))))
 
-theorem aevalNeElim (cn : BasisAevalIdentityCondition) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (lv : F.CanonicalHeightsImpl) (m0 : modelInProof_2) (wz : MinpolyIdentityPderivDivisibility) (disjointCen : SubringPderivDivisibilityCondition) (sl : SL) : UltrafilterDerivationCondition :=
+theorem aevalNeElim (cn : BasisAevalIdentityCondition) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (lv : F.MemCongruenceSubgroupIff) (m0 : modelInProof_2) (wz : MinpolyIdentityPderivDivisibility) (disjointCen : SubringPderivDivisibilityCondition) (sl : SL) : UltrafilterDerivationCondition :=
     fun D C σ α β y y' u a b singleIdentity evalIdentity m un => by
   obtain ⟨c, -⟩ := addBound_2 D
   obtain ⟨hy, hy', -⟩ := C.wf _ _ _ _ m
@@ -112,9 +112,9 @@ theorem aevalNeElim (cn : BasisAevalIdentityCondition) (addBound_2 : MonodromyFr
   have J := disjointCen D C c σ y y' u _ _ _ (mapDomainEqDegree α (k * 1) ϑ) (mapDomainEqDegree β (k * 1) sumSubtypeAddSumSubtype) p d3 m
     (fun i => ⟨subringGtMul (subringInProof_77 lv d3 (f2 i.1).1) (subringInProof_77 lv ⟨3 * M₂ * M₃, by ring⟩ (s₁ _ _ (f2 i.2).1)),
       subringGtMul (subringInProof_77 lv d3 (f2 i.1).2) (subringInProof_77 lv ⟨3 * M₁ * M₃, by ring⟩ (s₂ _ _ (f2 i.2).2))⟩) fun x x' r => by
-      have totalDegreeIffEval := ((m0 D (linExpSym C) σ y y' u m).2.2.2 _ x x' p d3 r).1
-      obtain ⟨s, s0, e⟩ := pa x x' (totalDegreeIffEval 3 d3)
-      obtain ⟨t, t0, e'⟩ := pa _ _ (s₃ x x' (totalDegreeIffEval _ (dvd_mul_left _ _)))
+      have argumentInProof_518 := ((m0 D (linExpSym C) σ y y' u m).2.2.2 _ x x' p d3 r).1
+      obtain ⟨s, s0, e⟩ := pa x x' (argumentInProof_518 3 d3)
+      obtain ⟨t, t0, e'⟩ := pa _ _ (s₃ x x' (argumentInProof_518 _ (dvd_mul_left _ _)))
       obtain ⟨hx, hx', -⟩ := C.wf _ _ _ _ r.choose_spec.1
       have a1 := pow_ne_zero (k * 1) ((map_ne_zero σ).2 ((sl D α a).2 c x hx).1)
       refine ⟨s * t * (_ / _), mul_ne_zero (mul_ne_zero s0 t0) (div_ne_zero a1 (pow_ne_zero (k * 1) ((sl D β b).2 c x' hx').1)),

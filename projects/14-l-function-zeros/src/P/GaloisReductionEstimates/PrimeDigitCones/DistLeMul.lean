@@ -2,7 +2,7 @@ module
 
 public import P.EntropyEstimates.ScaleWindowEstimates.PairFilterLogUpdateCommData
 public import P.GaloisReductionEstimates.RationalPointHeights.DistLeMul
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.GeneralPosition
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.IsUniformEncoding
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.DistBound
 public import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.VarInsertSubsetIff
 public import P.Framework.GaussianModelRealization.PartitionPaths.MvPolynomialEqAlgOfSize
@@ -24,7 +24,7 @@ open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.Residue
 private theorem distLeMul_99 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Γ G : Type} [Fintype Γ] [AddCommGroup G] [Fintype G]
     {ι : Γ → G} (hι : Function.Injective ι) {θ : ℝ≥0} {y : FamImpl w Γ} {δ : ℝ}
     (h : Le (fun (A : G) (x : Γ) => A + ι x) (FamImpl.filterLocal θ) y δ) {I : Finset MixedAlphabetIndex} (E : MixedSampleSpace → Γ)
-    (hE : IsUniformLocal E) (dependsOnInProof_18 : (FamElimInrDepNilData.cardLeMul I).Is E) :
+    (hE : IsUniformLocal E) (dependsOnInProof_18 : (RenamedBlock.ofFinset I).Is E) :
     dist (y.Y E ⊞₂ θ • negCoordinateFiltration w.A.toGaussianGeometry I)
       (projFixedByStabilizer E (y.Y E ⊞₂ θ • negCoordinateFiltration w.A.toGaussianGeometry I)) ≤ 4 * δ := by
   obtain ⟨A, J, hIJ, hA, dependsOnInProof_17⟩ := finsuppIdentity G I
@@ -68,20 +68,20 @@ private theorem distLeMul_99 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Γ G :
   have hSubmoduleMatrixIdentity : IsFixedByStabilizer A (entropyFiltration w.A.toGaussianGeometry A) := by
     have := (FamImpl.filterLocal (w := w) (Γ := G) 1).fix A hA
     simpa [FamImpl.filterLocal] using this
-  have hSubringEqAdd : (FamElimInrDepNilData.cardLeMul (I ∪ J)).subringInProof_3 (y.Y E) := by
+  have hSubringEqAdd : (RenamedBlock.ofFinset (I ∪ J)).subringInProof_3 (y.Y E) := by
     show RenamingDisjointCondition (I ∪ J) ((1 : mixedRenamingGroup)⁻¹ • y.Y E)
     rw [inv_one, one_smul]
     exact subringInProof_508.mono Finset.subset_union_left
-  have hSubringIdentity_17 : (FamElimInrDepNilData.cardLeMul (I ∪ J)).subringInProof_3 (entropyFiltration w.A.toGaussianGeometry A) := by
+  have hSubringIdentity_17 : (RenamedBlock.ofFinset (I ∪ J)).subringInProof_3 (entropyFiltration w.A.toGaussianGeometry A) := by
     show RenamingDisjointCondition (I ∪ J) ((1 : mixedRenamingGroup)⁻¹ • entropyFiltration w.A.toGaussianGeometry A)
     rw [inv_one, one_smul]
     exact (IsFixedByStabilizer.renamingZIdentity hSubmoduleMatrixIdentity hDependsOnIdentity_19).mono Finset.subset_union_right
   have hneg : negCoordinateFiltration w.A.toGaussianGeometry I = entropyFiltration w.A.toGaussianGeometry A ⊞₂ negCoordinateFiltration w.A.toGaussianGeometry (I ∪ J) :=
-    LevelLift.GeneralPositionImpl.unionIdentity ⟨hA, dependsOnInProof_17⟩ hIJ
+    LevelLift.IsUniformEncoding.unionIdentity ⟨hA, dependsOnInProof_17⟩ hIJ
   have hu0 : y.Y E ⊞₂ θ • negCoordinateFiltration w.A.toGaussianGeometry I =
       ((FamImpl.filterLocal θ).Y A ⊞₂ y.Y E) ⊞₂ θ • negCoordinateFiltration w.A.toGaussianGeometry (I ∪ J) := by
     have key := LevelLift.boxIdentityElimEq hSubringEqAdd hSubringIdentity_17 θ
-    simp only [FamElimInrDepNilData.existsCharZeroIsAlgClosed, FamElimInrDepNilData.cardLeMul, one_smul] at key
+    simp only [RenamedBlock.smulNegCoordinateFiltration, RenamedBlock.ofFinset, one_smul] at key
     rw [hneg, key, boxMidIdentityEq (y.Y E)]
     rfl
   have homogeneousComponentMemMove : dist (ς • (y.Y E ⊞₂ θ • negCoordinateFiltration w.A.toGaussianGeometry I)) (y.Y E ⊞₂ θ • negCoordinateFiltration w.A.toGaussianGeometry I) ≤ δ := by
@@ -96,16 +96,16 @@ private theorem distLeMul_99 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Γ G :
 theorem distLeMul_80 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Γ G : Type} [Fintype Γ] [AddCommGroup G] [Fintype G]
     {ι : Γ → G} (hι : Function.Injective ι) {θ : ℝ≥0} {y : FamImpl w Γ} {δ : ℝ}
     (h : Le (fun (A : G) (x : Γ) => A + ι x) (FamImpl.filterLocal θ) y δ) (X : MixedSampleSpace → Γ) (hX : IsUniformLocal X) :
-    ∃ B : FamElimInrDepNilData, B.Is X ∧
-      dist (y.Y X ⊞₂ θ • B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) (projFixedByStabilizer X (y.Y X ⊞₂ θ • B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry)) ≤ 4 * δ := by
+    ∃ B : RenamedBlock, B.Is X ∧
+      dist (y.Y X ⊞₂ θ • B.smulNegCoordinateFiltration w.A.toGaussianGeometry) (projFixedByStabilizer X (y.Y X ⊞₂ θ • B.smulNegCoordinateFiltration w.A.toGaussianGeometry)) ≤ 4 * δ := by
   have : Nonempty Γ := ⟨X (fun _ => 0)⟩
   obtain ⟨B₀, hB₀⟩ := IndepIsDenseTheory.existsIndRangeIdentity hX
   obtain ⟨E, I, -, hE, dependsOnInProof_18⟩ := finsuppIdentity Γ (∅ : Finset MixedAlphabetIndex)
   obtain ⟨g, hSubmoduleSubfieldIdentity_2, -⟩ := ExportDependsOnTheory.locEqMove_2 hB₀ dependsOnInProof_18 hX hE
   subst hSubmoduleSubfieldIdentity_2
-  refine ⟨FamElimInrDepNilData.move g (FamElimInrDepNilData.cardLeMul I), ExportDependsOnTheory.moveLoc dependsOnInProof_18 g, ?_⟩
-  have hneg : (FamElimInrDepNilData.move g (FamElimInrDepNilData.cardLeMul I)).existsCharZeroIsAlgClosed w.A.toGaussianGeometry = g • negCoordinateFiltration w.A.toGaussianGeometry I := by
-    simp [FamElimInrDepNilData.existsCharZeroIsAlgClosed, FamElimInrDepNilData.move, FamElimInrDepNilData.cardLeMul]
+  refine ⟨RenamedBlock.move g (RenamedBlock.ofFinset I), ExportDependsOnTheory.moveLoc dependsOnInProof_18 g, ?_⟩
+  have hneg : (RenamedBlock.move g (RenamedBlock.ofFinset I)).smulNegCoordinateFiltration w.A.toGaussianGeometry = g • negCoordinateFiltration w.A.toGaussianGeometry I := by
+    simp [RenamedBlock.smulNegCoordinateFiltration, RenamedBlock.move, RenamedBlock.ofFinset]
   rw [hneg, ← y.eqv g E hE, ← smul_comm g θ, ← isometrySmulLipschitzWithEq, ← locIdentity_3, _root_.dist_smul]
   exact distLeMul_99 hι h E hE dependsOnInProof_18
 

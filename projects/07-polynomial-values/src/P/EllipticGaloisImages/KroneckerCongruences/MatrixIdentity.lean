@@ -23,9 +23,9 @@ private lemma matrixDetFinTwoEq {l : ℕ} (hl : l.Prime) {B₁ B₂ : Option (Fi
   · exfalso
     have mulIdentity_22 : (l : ℤ) = δ.1 0 0 := by
       simpa [matrixInProof_134, Matrix.mul_apply, Fin.sum_univ_two] using e 0 0
-    have subNeZero : (0 : ℤ) = δ.1 1 0 := by
+    have argumentInProof_440 : (0 : ℤ) = δ.1 1 0 := by
       simpa [matrixInProof_134, Matrix.mul_apply, Fin.sum_univ_two] using e 1 0
-    rw [← subNeZero, ← mulIdentity_22] at hdetImpl
+    rw [← argumentInProof_440, ← mulIdentity_22] at hdetImpl
     exact hnd (δ.1 1 1) (by linarith)
   · exfalso
     have mulIdentity_22 : (1 : ℤ) = δ.1 0 0 * l := by
@@ -33,11 +33,11 @@ private lemma matrixDetFinTwoEq {l : ℕ} (hl : l.Prime) {B₁ B₂ : Option (Fi
     exact hnd (δ.1 0 0) (by linarith)
   · have mulIdentity_22 : (1 : ℤ) = δ.1 0 0 := by
       simpa [matrixInProof_134, Matrix.mul_apply, Fin.sum_univ_two] using e 0 0
-    have subNeZero : (0 : ℤ) = δ.1 1 0 := by
+    have argumentInProof_440 : (0 : ℤ) = δ.1 1 0 := by
       simpa [matrixInProof_134, Matrix.mul_apply, Fin.sum_univ_two] using e 1 0
     have hPermIdentity : (k₁ : ℤ) = δ.1 0 0 * k₂ + δ.1 0 1 * l := by
       simpa [matrixInProof_134, Matrix.mul_apply, Fin.sum_univ_two] using e 0 1
-    rw [← subNeZero, ← mulIdentity_22] at hdetImpl
+    rw [← argumentInProof_440, ← mulIdentity_22] at hdetImpl
     rw [← mulIdentity_22] at hPermIdentity
     have hq : δ.1 0 1 = 0 := by
       rcases lt_trichotomy (δ.1 0 1) 0 with hq | hq | hq
@@ -59,12 +59,12 @@ private lemma mulEqMatrix_4 {l : ℕ} (hl : l.Prime) (M : Matrix (Fin 2) (Fin 2)
   set g := Int.gcd a c with hg
   set x := Int.gcdA a c
   set y := Int.gcdB a c
-  have hAlgebraMapNeZero : (l : ℤ) ≠ 0 := by exact_mod_cast hl.ne_zero
+  have argumentInProof_405 : (l : ℤ) ≠ 0 := by exact_mod_cast hl.ne_zero
   have hg0 : (g : ℤ) ≠ 0 := by
     intro h0
     rw [h0, zero_mul] at ha hc
     rw [ha, hc] at hM
-    exact hAlgebraMapNeZero (by linarith)
+    exact argumentInProof_405 (by linarith)
   have hunit : x * a₀ + y * c₀ = 1 := by
     apply mul_left_cancel₀ hg0
     rw [mul_one]
@@ -88,7 +88,7 @@ private lemma mulEqMatrix_4 {l : ℕ} (hl : l.Prime) (M : Matrix (Fin 2) (Fin 2)
     have hslImpl : a₀ * d - b * c₀ = l := by rw [h1] at hs; simpa using hs
     set t := x * b + y * d
     have hLogEqMulPos : (0 : ℤ) < l := by exact_mod_cast hl.pos
-    have ht0Impl : 0 ≤ t % l := Int.emod_nonneg t hAlgebraMapNeZero
+    have ht0Impl : 0 ≤ t % l := Int.emod_nonneg t argumentInProof_405
     have htlImpl : t % l < l := Int.emod_lt_of_pos t hLogEqMulPos
     let T : SL(2, ℤ) := ⟨!![1, -(t / l); 0, 1], by rw [Matrix.det_fin_two_of]; ring⟩
     refine ⟨T * δ₀, some ⟨(t % l).toNat, by omega⟩, ?_⟩
@@ -101,7 +101,7 @@ private lemma mulEqMatrix_4 {l : ℕ} (hl : l.Prime) (M : Matrix (Fin 2) (Fin 2)
   ·
     have hslImpl : a₀ * d - b * c₀ = 1 := by
       rw [h1] at hs
-      exact mul_left_cancel₀ hAlgebraMapNeZero (by rw [hs, mul_one])
+      exact mul_left_cancel₀ argumentInProof_405 (by rw [hs, mul_one])
     set t := x * b + y * d
     let T : SL(2, ℤ) := ⟨!![1, -t; 0, 1], by rw [Matrix.det_fin_two_of]; ring⟩
     refine ⟨T * δ₀, none, ?_⟩

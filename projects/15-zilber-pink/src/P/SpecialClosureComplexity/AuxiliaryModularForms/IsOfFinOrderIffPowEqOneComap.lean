@@ -70,26 +70,26 @@ theorem isOfFinOrderIffPowEqOneComap : SubfieldOverCondition := by
   intro n L x hx s hK hA hc hfin
   obtain ⟨N, hN, hsN⟩ := isOfFinOrder_iff_pow_eq_one.1 hfin
   set A := ad L ℂ (comapIdentity x) with hAEqAdd
-  set supportFilter_10 : FlipCondition n ℝ := -(isKillingDistinct L ℝ * (1 + (2 : ℝ) • ad L ℝ x ^ 2)) with flipCondition_14
+  set supportFilter_10 : FlipCondition n ℝ := -(killingMatrix L ℝ * (1 + (2 : ℝ) • ad L ℝ x ^ 2)) with flipCondition_14
   have negYInProof : supportFilter_10.PosDef := hx.2
   set Q : FlipCondition n ℂ := Complex.ofRealHom.mapMatrix supportFilter_10 with hQEqAdd
-  have realInProof_40 : Complex.ofRealHom.mapMatrix (isKillingDistinct L ℝ) = isKillingDistinct L ℂ := by
-    ext i j; simp [isKillingDistinct, RingHom.mapMatrix_apply]
+  have realInProof_40 : Complex.ofRealHom.mapMatrix (killingMatrix L ℝ) = killingMatrix L ℂ := by
+    ext i j; simp [killingMatrix, RingHom.mapMatrix_apply]
   have hac : Complex.ofRealHom.mapMatrix (ad L ℝ x) = A := by
     ext i j; simp [hAEqAdd, ad, comapIdentity, RingHom.mapMatrix_apply, Matrix.sum_apply]
-  have hQ : Q = -(isKillingDistinct L ℂ * (1 + (A ^ 2 + A ^ 2))) := by
+  have hQ : Q = -(killingMatrix L ℂ * (1 + (A ^ 2 + A ^ 2))) := by
     rw [hQEqAdd, flipCondition_14, two_smul]
     simp only [map_neg, map_mul, map_add, map_one, map_pow, realInProof_40, hac]
   have hX : Commute s (1 + (A ^ 2 + A ^ 2)) :=
     (Commute.one_right s).add_right ((hA.pow_right 2).add_right (hA.pow_right 2))
   have hinv : sᵀ * Q * s = Q := by
     rw [hQ]
-    calc sᵀ * -(isKillingDistinct L ℂ * (1 + (A ^ 2 + A ^ 2))) * s
-        = -(sᵀ * isKillingDistinct L ℂ * ((1 + (A ^ 2 + A ^ 2)) * s)) := by
+    calc sᵀ * -(killingMatrix L ℂ * (1 + (A ^ 2 + A ^ 2))) * s
+        = -(sᵀ * killingMatrix L ℂ * ((1 + (A ^ 2 + A ^ 2)) * s)) := by
           simp only [Matrix.mul_neg, Matrix.neg_mul, Matrix.mul_assoc]
-      _ = -(sᵀ * isKillingDistinct L ℂ * (s * (1 + (A ^ 2 + A ^ 2)))) := by rw [hX.eq]
-      _ = -((sᵀ * isKillingDistinct L ℂ * s) * (1 + (A ^ 2 + A ^ 2))) := by simp only [Matrix.mul_assoc]
-      _ = -(isKillingDistinct L ℂ * (1 + (A ^ 2 + A ^ 2))) := by rw [hK]
+      _ = -(sᵀ * killingMatrix L ℂ * (s * (1 + (A ^ 2 + A ^ 2)))) := by rw [hX.eq]
+      _ = -((sᵀ * killingMatrix L ℂ * s) * (1 + (A ^ 2 + A ^ 2))) := by simp only [Matrix.mul_assoc]
+      _ = -(killingMatrix L ℂ * (1 + (A ^ 2 + A ^ 2))) := by rw [hK]
   have hpowImpl : ∀ k : ℕ, (s ^ k)ᵀ * Q * s ^ k = Q := by
     intro k
     induction k with

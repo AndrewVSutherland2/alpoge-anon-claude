@@ -7,7 +7,7 @@ public import Mathlib.RingTheory.Ideal.Over
 
 @[expose] public section
 
-namespace ArtinLSeries.GalIsDedekindDomainTheory.AbsNormApplyCardQuotApplyTheory
+namespace ArtinLSeries.LogEulerProduct.AbsNormApplyCardQuotApplyTheory
 
 open NumberField IsDedekindDomain
 
@@ -46,4 +46,4 @@ theorem cardIdentity_113 (v : HeightOneSpectrum (𝓞 K)) (p : HeightOneSpectrum
   refine ⟨n / Module.finrank (𝓞 ℚ ⧸ p.asIdeal) (𝓞 K ⧸ v.asIdeal), ?_⟩
   rw [hcard, ← pow_mul, Nat.mul_div_cancel' hdvd]
 
-end ArtinLSeries.GalIsDedekindDomainTheory.AbsNormApplyCardQuotApplyTheory
+end ArtinLSeries.LogEulerProduct.AbsNormApplyCardQuotApplyTheory

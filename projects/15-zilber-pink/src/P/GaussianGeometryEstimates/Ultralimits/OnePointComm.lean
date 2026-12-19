@@ -28,7 +28,7 @@ theorem distLeMatrix_3 (hM : M.mass = 1) (N N' : Finset (OnePoint K)) (hd : Disj
       RadialMetricAction.radius (frobeniusLimit p N' q s) * (∑ t ∈ N', RadialMetricAction.radius (q t) - RadialMetricAction.radius (frobeniusLimit p N' q s)) ≤
     RadialMetricAction.conePairing (frobeniusLimit p N (fun v => a v ⊞₂ r v) s) (frobeniusLimit p N' q s) := by
   have hg := submoduleInProof_52 p N' q
-  have hValueNeZero_17 : ξ ≠ 0 := by
+  have argumentInProof_430 : ξ ≠ 0 := by
     rintro rfl
     rw [NNReal.coe_zero] at hξ
     linarith [show (3 : ℝ) ≤ N'.card by exact_mod_cast h3]
@@ -36,7 +36,7 @@ theorem distLeMatrix_3 (hM : M.mass = 1) (N N' : Finset (OnePoint K)) (hd : Disj
       dist (a v) (ξ⁻¹ • frobeniusLimit p N' q v) * radius (submoduleInProof_34 p N' q) + ∑ t ∈ N', conePairing (q t) (r v) ≤
       BinaryForms.submonoidEnd.isIntegralToSubring v (a v ⊞₂ r v) (submoduleInProof_34 p N' q) := by
     intro v hvImpl
-    have c1 := matrixBound_19 p N' q (by omega) (Finset.disjoint_left.1 hd hvImpl) ξ hξ hValueNeZero_17 (submoduleInProof_34 p N' q)
+    have c1 := matrixBound_19 p N' q (by omega) (Finset.disjoint_left.1 hd hvImpl) ξ hξ argumentInProof_430 (submoduleInProof_34 p N' q)
     have ofNatCond := hg.le (BinaryForms.submonoidEnd.coeffEqSupport _ (r v)) (by simp [BinaryForms.submonoidEnd.MatrixSubmonoidEndCondition, BinaryForms.submonoidEnd.matrixEqZero_9])
     rw [matrixEqPow] at c1
     rw [BinaryForms.submonoidEnd.matrixIdentity_49] at ofNatCond

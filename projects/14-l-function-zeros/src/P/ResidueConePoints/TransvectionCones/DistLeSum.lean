@@ -17,7 +17,7 @@ variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} [W.IsDense] {D
 
 theorem distLeSum_9 (S : PrimePowerFiltrationSystem D) {n r : ℕ} {ι Θ : Type} [Fintype ι] [DecidableEq ι] [Fintype Θ]
     (rk : ι → Fin (r + 1)) {A : ι → ℕ → ℝ → ℝ≥0} (hA : ∀ x, ZeroFreeHalfPlane.MeasurableCondition n (A x)) {ϱ : ℝ≥0}
-    (hLamBound_3 : ∀ x, ∀ μ ∈ windowRange p, A x 0 μ ≤ ϱ) (B : Fin (r + 1) → FamElimInrDepNilData) {Γ Γ' : Fin (r + 1) → Type}
+    (hLamBound_3 : ∀ x, ∀ μ ∈ windowRange p, A x 0 μ ≤ ϱ) (B : Fin (r + 1) → RenamedBlock) {Γ Γ' : Fin (r + 1) → Type}
     [∀ l, Fintype (Γ l)] [∀ l, Fintype (Γ' l)] (G : ∀ l, MixedSampleSpace → Γ l) (hG : ∀ l, (B l).Is (G l))
     (G' : ∀ l, MixedSampleSpace → Γ' l) (η₁ η₂ : Fin (r + 1) → ℝ) (h₁ : ∀ l, dist (entropyFiltration W (G l)) (entropyFiltration W (G' l)) ≤ η₁ l)
     {V : MixedSampleSpace → Θ} {E : MixedSampleSpace → ι → ZMod (p ^ n)} (hEV : IsUniformLocal (pairVariables E V))
@@ -29,7 +29,7 @@ theorem distLeSum_9 (S : PrimePowerFiltrationSystem D) {n r : ℕ} {ι Θ : Type
     (hyBImpl : ∀ l, ∃ y₀ : W.M.F, (B l).subringInProof_3 y₀ ∧
       dist (ZeroFreeHalfPlane.Cone.lNeCard S n (fun x : {x : ι // rk x < l} => A x)
         fun ω x => (u x : ZMod (p ^ n)) * E ω x + φ x (V ω) (E ω)) y₀ ≤ η₂ l)
-    (algebraMapInProof_155 : ∀ l, ∃ z₀ : W.M.F, (B l).subalgebraMvPolynomial W z₀ ∧
+    (algebraMapInProof_155 : ∀ l, ∃ z₀ : W.M.F, (B l).InvSmulStepsMemDisjointStepClosure W z₀ ∧
       dist (ZeroFreeHalfPlane.Cone.lNeCard S n (fun x : {x : ι // l ≤ rk x} => A x) fun ω x => E ω x) z₀ ≤ η₂ l) :
     dist (finRangeReverse W B ϱ (ZeroFreeHalfPlane.Cone.lNeCard S n A fun ω x => (u x : ZMod (p ^ n)) * E ω x + φ x (V ω) (E ω)))
       (ZeroFreeHalfPlane.Cone.lNeCard S n A E) ≤ ∑ l, (2 * ϱ * η₁ l + 4 * η₂ l) := by
@@ -38,7 +38,7 @@ theorem distLeSum_9 (S : PrimePowerFiltrationSystem D) {n r : ℕ} {ι Θ : Type
       dist (toExtLeMatrix W (B l) ϱ a) (toExtLeMatrix W (B l) ϱ b) ≤ dist a b := by
     intro l a b
     unfold toExtLeMatrix
-    have h1 := distBound (a ⊞₂ ϱ • (B l).top W) (ϱ • (B l).existsCharZeroIsAlgClosed W) (b ⊞₂ ϱ • (B l).top W) (ϱ • (B l).existsCharZeroIsAlgClosed W)
+    have h1 := distBound (a ⊞₂ ϱ • (B l).top W) (ϱ • (B l).smulNegCoordinateFiltration W) (b ⊞₂ ϱ • (B l).top W) (ϱ • (B l).smulNegCoordinateFiltration W)
     have h2 := distBound a (ϱ • (B l).top W) b (ϱ • (B l).top W)
     simp only [dist_self, add_zero] at h1 h2
     exact h1.trans h2

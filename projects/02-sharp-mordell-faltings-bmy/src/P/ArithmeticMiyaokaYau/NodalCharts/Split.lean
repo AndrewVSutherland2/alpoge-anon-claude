@@ -5,7 +5,7 @@ noncomputable section
 
 namespace Arithmetic.Parshin.notInPrime
 
-open Module FunctionFieldCurves IntermediateField NumberField DynamicalSetting Val DataImpl
+open Module FunctionFieldCurves IntermediateField NumberField DynamicalSetting Val BranchFrames
 open scoped NNReal
 
 variable {k K : Type} [Field k] [Field K] [Algebra k K]

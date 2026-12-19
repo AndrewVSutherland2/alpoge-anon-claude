@@ -424,7 +424,7 @@ private lemma existsChartDomain
   change H (ψ (expChartDomain M τ b z₀ I z)) - T (expChartDomain M τ b z₀ I z) = _
   rw [hz]
 
-theorem analyticAtMemUniv : MatrixSiegelCondition_84 := by
+theorem analyticAtMemUniv : ChartJetsMatchAnalytic := by
   intro hT g M τ hτ b z₀ I hJImpl hgen
   have hθ : ∀ c, AnalyticAt ℂ (fun z => expInProof_2 M τ z c) (z₀ : Fin g → ℂ) :=
     fun c => hT g M τ hτ c z₀ (Set.mem_univ _)

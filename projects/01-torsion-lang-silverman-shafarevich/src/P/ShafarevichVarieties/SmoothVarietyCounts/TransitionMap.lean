@@ -130,7 +130,7 @@ theorem valuationEqOne_4 [IsDiscreteValuationRing O] {t : K} (t0 : t ≠ 0) (h :
   simp only [vecMul_vecMul, mul_eq_one_comm.1 o, vecMul_one] at this
   exact congrFun this i ▸ Subtype.prop _
 
-theorem transitionMapImpl {π : O} (hAlgebraMapNeZero_2 : π.1 ≠ 0) (hom : ∀ f ∈ I, ∀ m, homogeneousComponent m f ∈ I) {g : GL (Fin N) K} (gi : ∀ i j, g.val i j ∈ O) (grImpl : ∀ i, subringPadicAlgCl O I 1 (natDegreeNeEval ((g⁻¹).val i)))
+theorem transitionMapImpl {π : O} (argumentInProof_406 : π.1 ≠ 0) (hom : ∀ f ∈ I, ∀ m, homogeneousComponent m f ∈ I) {g : GL (Fin N) K} (gi : ∀ i j, g.val i j ∈ O) (grImpl : ∀ i, subringPadicAlgCl O I 1 (natDegreeNeEval ((g⁻¹).val i)))
     {a : Fin N → O} (h : IsSaturated ((move g I).comap (map O.subtype) ⊔ Ideal.span {C π}) (natDegreeNeEval a)) : subringPadicAlgCl O I 1 (natDegreeNeEval ((π.1⁻¹ • fun i => (a i).1) ᵥ* (g⁻¹).val)) := fun l => by
   obtain ⟨r, m⟩ : natDegreeNeEval (fun j => (⟨_, gi l j⟩ : O)) ∈ (((move g I).comap (map O.subtype) ⊔ Ideal.span {C π}).colon {natDegreeNeEval a}).radical :=
     sum_mem fun j _ => Ideal.mul_mem_left _ _ ((h j).imp fun e q => Submodule.mem_colon_singleton.2 q)
@@ -142,7 +142,7 @@ theorem transitionMapImpl {π : O} (hAlgebraMapNeZero_2 : π.1 ≠ 0) (hom : ∀
   rw [show (fun j => O.subtype ⟨_, gi l j⟩) ᵥ* (g⁻¹).val = Pi.single l 1 from (congrFun g.mul_inv l).trans (padicNormLeOne_2 l), singleIdentity_11, hself ((isHomogeneous_X_pow l r).mul (isHomogeneousInProof_9 _))] at k
   obtain ⟨e, f, u, v⟩ := subringPadicAlgCl.comp (fun i => ⟨isHomogeneousInProof_9 _, grImpl i⟩) (r + 1) c l
   refine ⟨e + r, f, u, ?_⟩
-  have w : (C π.1⁻¹ : AddSubmonoidSubmoduleCarrier N K) * C (O.subtype π) = 1 := by rw [← map_mul]; exact (congrArg C (inv_mul_cancel₀ hAlgebraMapNeZero_2)).trans C_1
+  have w : (C π.1⁻¹ : AddSubmonoidSubmoduleCarrier N K) * C (O.subtype π) = 1 := by rw [← map_mul]; exact (congrArg C (inv_mul_cancel₀ argumentInProof_406)).trans C_1
   convert I.add_mem (I.mul_mem_left (C π.1⁻¹ * X l ^ e) k) v using 1
   rw [smul_vecMul, smulApplyAddApplyEq, show (fun i => O.subtype (a i)) = fun i => (a i).1 from rfl]
   linear_combination (X l ^ e * homogeneousComponent (r + 1) (aeval (fun i => natDegreeNeEval ((g⁻¹).val i)) (map O.subtype c))) * w

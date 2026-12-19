@@ -60,7 +60,7 @@ theorem cardLeSup (𝒜 : Finset (WittCoordinatePolynomials.ProjectiveVarietiesC
     𝒜.card * (rank (S.oneLeValuation t) - rank (S.oneLeValuation t ⊓ S.cardEqLinearMap)) ≤
       rank (𝒜.sup fun a => (S.oneLeValuation t).subInProof_3 (S.h.ϱ (MvPolynomial.monomial a 1))) := by
   classical
-  induction 𝒜 using Finset.induction_on_min_value (WittCoordinatePolynomials.affineHeightImpl (dep := dep) S.p) with
+  induction 𝒜 using Finset.induction_on_min_value (WittCoordinatePolynomials.coordIndexWeight (dep := dep) S.p) with
   | empty => simp [FiniteMassSubmoduleSystem.rank_bot]
   | insert a s hasImpl hminImpl ih =>
     have kill : (s.sup fun a' => (S.oneLeValuation t).subInProof_3 (S.h.ϱ (MvPolynomial.monomial a' 1))) ≤
@@ -106,9 +106,9 @@ theorem ptsLeMatrixDep (ht : ∀ β, t β / (S.p : ℝ) ^ β.1.2 < 3 * S.P.Δ) :
   set F := fin.toFinset.sup fun a => (S.oneLeValuation t).subInProof_3 (S.h.ϱ (MvPolynomial.monomial a 1))
   have inside : F ≤ ((S.oneLeValuation t).pow _).subInProof_34 S.matrixDep_2 := Finset.sup_le fun a ha =>
     singleSubLe S.matrixDep_2 _ ⟨a, (ptsIff.1 (fin.mem_toFinset.1 ha)).trans_le (by linarith)⟩
-  have isOpenMemTarget := Finset.sup_le fun a ha => mvPolynomialLeComap S t ht (ptsIff.1 (fin.mem_toFinset.1 ha))
+  have argumentInProof_479 := Finset.sup_le fun a ha => mvPolynomialLeComap S t ht (ptsIff.1 (fin.mem_toFinset.1 ha))
   have matrixInProof_15 : F ⊓ S.m.lift (S.X.idealMvPowerSeries S.P) = ⊥ := bot_unique <| by
-    refine (inf_le_inf isOpenMemTarget S.liftLeCard_2).trans ?_
+    refine (inf_le_inf argumentInProof_479 S.liftLeCard_2).trans ?_
     rw [← SubalgebraEndIdemSupportIdentityData.interIdentity_3, ← S.m.a.G.emptyEqBot]
     exact S.m.a.G.sBoundSubLe fun d hd _ => lt_irrefl _ (lt_of_lt_of_le (α := ℝ) hd.1 hd.2)
   have add := rank_sup_add_rank_inf F (S.m.lift (S.X.idealMvPowerSeries S.P))

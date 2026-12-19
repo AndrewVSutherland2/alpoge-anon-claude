@@ -138,7 +138,7 @@ theorem indepLeCone_2 (hW : IooCondition) (hT : 1 ≤ T) (hn : n * Real.log p �
     intro ω ω' h; simp only [hMem_26, Prod.mk.injEq] at h; exact h.2.2.2
   have argumentInProof_18 : Indep IsIntegralSubgroupCondition R₁ := Indep.mono hArithmeticConditionEqBy (ExportDependsOnTheory.submoduleInjectiveSubmodule _) hByIdentity_246
   have hTR : Indep T₁ R₁ := Indep.mono hArithmeticConditionEqBy hByIdentity_166 hByIdentity_246
-  have hLocIdentity_38 : Loc T₁ := Loc.rootSharpMordellConjecture argumentInProof_18.1 hByIdentity_166
+  have hLocIdentity_38 : Loc T₁ := Loc.of_isDeterminedBy argumentInProof_18.1 hByIdentity_166
   have hfix : ∀ v ∈ N, IsFixedByStabilizer IsIntegralSubgroupCondition (onePoint_5 (coneSubmoduleZMod S n b E none (some (.inr j))) v) := by
     intro v hvImpl
     induction v using OnePoint.rec with

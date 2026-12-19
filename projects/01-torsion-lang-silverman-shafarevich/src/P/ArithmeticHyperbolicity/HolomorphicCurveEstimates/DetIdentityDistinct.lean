@@ -116,7 +116,7 @@ theorem detIdentityDistinct (hL : SpaceContDiffAtCondition) {m k : ℕ} {g : Spa
       have h1x : 0 < 1 - detIdentity (F y) := by linarith [hy.2]
       have hEqInProof_49 : χ (detIdentity (F y)) * (1 - detIdentity (F y)) = 1 := by
         simp only [hχ]; exact inv_mul_cancel₀ h1x.ne'
-      have hValueEqZero_20 := hInvPosIdentity_2 _ hy.2
+      have argumentInProof_422 := hInvPosIdentity_2 _ hy.2
       have hGPos : 0 < ‖g y‖ ^ 2 := by have := norm_pos_iff.mpr hy.1; positivity
       have hPlaceIdentity_4 : ‖(g y)⁻¹‖ ^ 2 * ‖g y‖ ^ 2 = 1 := by
         rw [norm_inv, inv_pow]; exact inv_mul_cancel₀ hGPos.ne'

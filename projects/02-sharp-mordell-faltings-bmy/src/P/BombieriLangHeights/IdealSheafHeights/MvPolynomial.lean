@@ -4,7 +4,7 @@ public import P.BombieriLangHeights.IdealSheafHeights.ExplicitInequalities
 @[expose] public section
 
 noncomputable section
-namespace Arithmetic.CharZeroIntermediateFieldCondition_4.AlgebraicImpl
+namespace Arithmetic.CharZeroIntermediateFieldCondition_4.LogDerivativeIntegrality
 open AbcStatement NumberField Height MvPolynomial Module Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives Arithmetic.V.EffectiveLogDerivatives.HeightTransferImpl
 open Arithmetic.ExplicitHeights
 
@@ -65,4 +65,4 @@ theorem aevalEqDerivative {K : Type} [Field K] (p : Polynomial K) (x : K) :
 
 end Size
 
-end Arithmetic.CharZeroIntermediateFieldCondition_4.AlgebraicImpl
+end Arithmetic.CharZeroIntermediateFieldCondition_4.LogDerivativeIntegrality

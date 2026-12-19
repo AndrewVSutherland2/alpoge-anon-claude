@@ -79,11 +79,11 @@ theorem allDataHcomapRange (_o : AllData) : SiegelModularVarieties.F.SubfieldCou
   SiegelModularVarieties.F.cardinalInProof
 theorem binaryPolynomialSubmoduleMatrix (o : AllData) : SiegelModularVarieties.F.IdealMvPolynomialCondition_11 :=
   SiegelModularVarieties.F.isNoetherianNoetherianMap (allDataHcomapRange o)
-theorem binaryPolynomial_2 (o : AllData) : SiegelModularVarieties.F.BinaryPolynomialImpl :=
+theorem binaryPolynomial_2 (o : AllData) : SiegelModularVarieties.F.GenericPointDimEqTrdeg :=
   SiegelModularVarieties.F.submoduleMatrixBinaryPolynomial_3 (submoduleMatrix_34 o) (submoduleMatrixHselfUnfold_2 o) (submoduleMatrixHselfUnfold o) (submoduleMatrixCoefficientNorm o) (binaryPolynomialSubmoduleMatrix o)
 theorem lieInProof_11 (_o : AllData) : PureShimura.Lie.PtsBijOnCondition :=
   PureShimura.L.lieInProof_3
-theorem canonicalHeights_7 (_o : AllData) : PureShimura.F.CanonicalHeightsImpl :=
+theorem canonicalHeights_7 (_o : AllData) : PureShimura.F.MemCongruenceSubgroupIff :=
   PureShimura.L.canonicalHeights
 theorem lieInProof_10 (_o : AllData) : PureShimura.Lie.TailGtPolynomialCondition :=
   PureShimura.L.lieInProof_6
@@ -136,7 +136,7 @@ theorem lieLieTheor (o : AllData) : PureShimura.F.LieSubmoduleCondition :=
 theorem mvPolynomialInProof_268 (_o : AllData) : PureShimura.mvPolynomialInProof_2.CanonicalHeightsBaseCondition :=
   PureShimura.mvPolynomialInProof_2.isIntegralToSubring
 theorem schemeSettingSubmoduleMatrix (_o : AllData) : SiegelModularVarieties.SubmoduleMatrixSpanBoundCondition :=
-  SiegelModularVarieties.SchemeSettingImpl.subgroupSubDep
+  SiegelModularVarieties.ThetaCharacteristicMaps.subgroupSubDep
 theorem submoduleMatrixIdealCondition_4 (_o : AllData) : SiegelModularVarieties.IsOpenDifferentiableOnCondition_3 :=
   SiegelModularVarieties.withTopZeroAdd
 theorem submoduleMatrixIdealCondition (o : AllData) : SiegelModularVarieties.IdealMvPolynomialCondition_4 :=
@@ -178,7 +178,7 @@ theorem subringSubmodule (o : AllData) : PureShimura.AutomorphicForms.submoduleI
 theorem subringInProof_133 (_o : AllData) : PureShimura.AutomorphicForms.CanonicalHeightsSubmoduleCondition :=
   PureShimura.AutomorphicForms.Y.redSubring
 theorem schemeSettingHcHbase (_o : AllData) : SiegelModularVarieties.SubmoduleIsHomogeneousCondition :=
-  SiegelModularVarieties.SchemeSettingImpl.minLeLeft
+  SiegelModularVarieties.ThetaCharacteristicMaps.minLeLeft
 theorem schemeSettingCoefficientNorm (_o : AllData) : SiegelModularVarieties.TendstoFilterCondition :=
   SiegelModularVarieties.zmultiplesInProof
 theorem mvPolynomialHcMin (_o : AllData) : SiegelModularVarieties.NumberFieldIndepConditionCondition :=
@@ -329,7 +329,7 @@ theorem hchainDerivInlInr (o : AllData) : SiegelModularVarieties.SequenceOfBlowu
   hchainDeriv_5 o (idealConditionIdealCondition o) (inlInr_41 o) (submoduleMatrix_68 o)
 theorem hchainDeriv_3 (_o : AllData) : SiegelModularVarieties.SequenceOfBlowupsCondition.ConstantZeroMatrixCondition :=
   SiegelModularVarieties.SequenceOfBlowupsCondition.hbasisSubmodule
-theorem constantZeroInProof_5 (_o : AllData) : SiegelModularVarieties.SequenceOfBlowupsCondition.constantZeroImpl :=
+theorem constantZeroInProof_5 (_o : AllData) : SiegelModularVarieties.SequenceOfBlowupsCondition.LinearODEUniqueness :=
   SiegelModularVarieties.SequenceOfBlowupsCondition.constantZeroInProof_2
 theorem hchainDerivConstantZero_2 (o : AllData) : SiegelModularVarieties.SequenceOfBlowupsCondition.MvPowerSeriesCondition_4 :=
   hchainDeriv_3 o (constantZeroInProof_5 o)
@@ -425,7 +425,7 @@ theorem uniformBoundsUniformBounds (_o : AllData) : OptimalSubvarieties.Uniformi
   OptimalSubvarieties.UniformizingMaps.P.analyticAtAnalyticAtConst
 theorem allDataKeyHconn_2 (_o : AllData) : OptimalSubvarieties.UniformizingMaps.MvPolynomialElimCardCondition :=
   OptimalSubvarieties.UniformizingMaps.elimMvPolynomial_2
-theorem uniformBounds_32 (o : AllData) : PureShimura.MonodromyFramework.UniformBoundsImpl :=
+theorem uniformBounds_32 (o : AllData) : PureShimura.MonodromyFramework.AffineCoordinateCharts :=
   lieUniformBounds o (uniformBoundsUniformBounds o) (allDataKeyHconn_2 o) (lieSubringLie o)
 theorem inlInrSubring (_o : AllData) : PureShimura.MonodromyFramework.InlInrSubringCondition :=
   PureShimura.MonodromyFramework.mulEqPosDef

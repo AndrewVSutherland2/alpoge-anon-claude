@@ -70,7 +70,7 @@ theorem hcDivNeZero : NumberFieldMonicCondition_2 := by
   have coeffInProof_52 : logHeight₁ x ≤ finrank ℚ K * Real.log 2 + ∑ q ∈ S, |(valuationIdentity q c' : ℝ) - valuationIdentity q c| * normFinrank q := by
     rw [NumberField.logHeight₁_eq]
     exact add_le_add hinf hfin
-  rw [affineHeightImpl, div_le_iff₀ hd, add_mul, div_mul_cancel₀ _ hd.ne']
+  rw [absoluteLogHeight, div_le_iff₀ hd, add_mul, div_mul_cancel₀ _ hd.ne']
   linarith
 
 end Corollaries.SumProduct

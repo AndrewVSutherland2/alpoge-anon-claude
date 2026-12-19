@@ -187,7 +187,7 @@ theorem distBound_281 {q' r : ℕ} [NeZero q'] [NeZero r] [NeZero (q' * r)]
   have hQ' : (q' : ℝ) * sc.T ^ 10 ≤ Q :=
     le_trans (mul_le_mul_of_nonneg_right hMulEqLeMulOfOneLeRight_15 (by positivity)) hQ
   have hLeTransIdentity_23 : (r : ℝ) ≤ Q := le_trans (hMulEqLeMulOfOneLeLeft_14.trans (le_mul_of_one_le_right (by positivity) hExpBound_10)) hQ
-  have differentiableOnEqExp : Real.log (Fintype.card (ZMod Q × ZMod r)) ≤ sc.T := by
+  have argumentInProof_397 : Real.log (Fintype.card (ZMod Q × ZMod r)) ≤ sc.T := by
     rw [Fintype.card_prod, ZMod.card, ZMod.card, Nat.cast_mul,
       Real.log_mul (by exact_mod_cast NeZero.ne Q) (by exact_mod_cast NeZero.ne r)]
     have := Real.log_le_log (by linarith) hLeTransIdentity_23
@@ -263,7 +263,7 @@ theorem distBound_281 {q' r : ℕ} [NeZero q'] [NeZero r] [NeZero (q' * r)]
         show (B ω + ((q' * (V ω).val : ℕ) : ZMod Q), V ω) = (B ω' + ((q' * (V ω').val : ℕ) : ZMod Q), V ω')
         rw [h1, h2]
     rw [hcg, dist_self]
-  exact (sMemEval hTBound_2 he hLogBound_77 hQ hQ' differentiableOnEqExp _J hζ hζ' hcU evalInProof_31 hXc hB hBc iBInProof_3 indepInProof_48 hU hδ).trans
+  exact (sMemEval hTBound_2 he hLogBound_77 hQ hQ' argumentInProof_397 _J hζ hζ' hcU evalInProof_31 hXc hB hBc iBInProof_3 indepInProof_48 hU hδ).trans
     (addBound_243 sc.T hT.1 (by positivity))
 
 end ArtinLSeries.ResidueFamilyEstimates

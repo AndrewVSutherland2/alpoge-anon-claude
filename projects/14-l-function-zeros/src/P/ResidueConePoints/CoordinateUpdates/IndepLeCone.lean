@@ -49,11 +49,11 @@ theorem indepLeCone (hW : IooCondition) (hT : 1 ≤ T) (hn : n * Real.log p ≤ 
   obtain ⟨c, hc⟩ : ∃ c : ZMod (p ^ n), c = s.elim 0 fun s => (s : ZMod (p ^ n)) := ⟨_, rfl⟩
   obtain ⟨ℓ, hℓ⟩ : ∃ ℓ : I, ℓ = s.elim j fun _ => i := ⟨_, rfl⟩
   obtain ⟨hMap_8, hDecIdentity⟩ : ∃ hMap_8 : I, hMap_8 = s.elim i fun _ => j := ⟨_, rfl⟩
-  have hComapSubmoduleEqPolynomial := ENatCastValTheory.elimEqSubmoduleZMod hij E s
+  have argumentInProof_278 := ENatCastValTheory.elimEqSubmoduleZMod hij E s
   have hfr := fun G : I → MixedSampleSpace → ZMod (p ^ n) => ENatCastValTheory.matrixConditionGtElim (p := p) hij G s
   have hcs := ENatCastValTheory.elimIdentity_31 (i := i) (j := j) s
   have hNeInProof := ENatCastValTheory.elimDistinct_3 hij s
-  rw [← hc, ← hℓ] at hComapSubmoduleEqPolynomial
+  rw [← hc, ← hℓ] at argumentInProof_278
   rw [← hc] at hfr
   rw [← hℓ, ← hDecIdentity] at hcs hNeInProof
   simp only [← hℓ, ← hDecIdentity] at hfr
@@ -94,7 +94,7 @@ theorem indepLeCone (hW : IooCondition) (hT : 1 ≤ T) (hn : n * Real.log p ≤ 
     · have h2 := ENatCastValTheory.sumBound_4 A fun α ω => E α ω ≠ κ α (Z ω)
       have h3 : ∑ α ∈ A, eventProbability (fun ω => E α ω ≠ κ α (Z ω)) ≤ A.card * τ := by
         simpa using Finset.sum_le_sum hA
-      rw [hComapSubmoduleEqPolynomial]
+      rw [argumentInProof_278]
       rw [hx]; linarith
   have hLocIdentity_37 : Loc (pairVariables (fun ω α => E α ω) Z) := Loc.evalEqZero hE.1 hZImpl.1
   obtain ⟨R, aevalInProof_82, hCastSuccIdentity_2⟩ := isRatLeSqrt ({β // β ∈ B} → ZMod (p ^ n)) hLocIdentity_37

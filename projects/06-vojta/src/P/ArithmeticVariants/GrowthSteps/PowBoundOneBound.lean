@@ -1,7 +1,7 @@
 import P.ArithmeticVariants.GrowthSteps.ClsPrimesCondition
 
 noncomputable section
-namespace Arithmetic.Variants.PointsImpl.HeightTransferCondition_4
+namespace Arithmetic.Variants.GrowthSteps.HeightTransferCondition_4
 open Arithmetic.V.GrowthSteps
 open Arithmetic.Variants.Toolkit.ParameterDependence.NumberFieldCardCondition_3 (powBoundInProof_342 powBoundInProof_7)
 
@@ -61,4 +61,4 @@ theorem powBoundOneBound_4 : ArithmeticVariantsCondition_85 := by
   · have : (G g : ℝ) * H ≤ G g * (1 + K) * (H + e₀) := by nlinarith
     linarith
 
-end Arithmetic.Variants.PointsImpl.HeightTransferCondition_4
+end Arithmetic.Variants.GrowthSteps.HeightTransferCondition_4

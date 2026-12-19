@@ -7,11 +7,11 @@ open Arithmetic.AllDegreesForm.UniformVojtaSteps
 
 namespace ExplicitInequalitiesCondition_2
 
-theorem powBoundInProof_1710 {G : ℕ → ℕ} (hG : Arithmetic.V.EffectiveForm.ValuationCondition G) (g : ℕ) : 16 * (g + 4) ^ 4 ≤ G^[6] g := by
-  have hb : g + 4 ≤ G^[4] g := hG.addLeMax 4 g
-  have hp : (g + 4) ^ 4 ≤ G^[5] g := hG.derivIdealSheafIterate_pow_le hb (by omega)
+theorem powBoundInProof_1710 {G : ℕ → ℕ} (hG : Arithmetic.V.EffectiveForm.IsGrowthFunction G) (g : ℕ) : 16 * (g + 4) ^ 4 ≤ G^[6] g := by
+  have hb : g + 4 ≤ G^[4] g := hG.add_le_iterate 4 g
+  have hp : (g + 4) ^ 4 ≤ G^[5] g := hG.pow_le_iterate_succ hb (by omega)
   have hc : 16 ≤ G^[5] g := hG.up (i := 2) ((by norm_num : 16 ≤ 1000).trans (hG.powBoundInProof_7 g)) (by norm_num)
-  exact hG.mulLeMax hc hp
+  exact hG.mul_le_iterate_succ hc hp
 
 theorem logLePow_2 (N k a a' κ E g : ℕ) (h : N + k + a + a' + κ + E ≤ g) :
     (E + 1) * (N + 1) * (κ + 1) * (a' + 1) + a + k ≤ 16 * (g + 4) ^ 4 := by

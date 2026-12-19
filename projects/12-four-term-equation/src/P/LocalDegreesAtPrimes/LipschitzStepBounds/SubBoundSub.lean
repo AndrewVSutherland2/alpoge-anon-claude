@@ -1,7 +1,7 @@
 import P.LocalDegreesAtPrimes.LipschitzStepBounds.PadicValIntPrimes
 import P.LocalDegreesAtPrimes.LipschitzStepBounds.Shift
 import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.Const
-import P.Framework.ArakelovDegreeBounds.FiltrationHeights.MeasureLeScalarColumnImage
+import P.Framework.ArakelovDegreeBounds.FiltrationHeights.LocalBoxSumDefectBound
 import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.MidLeDist
 
 open scoped NNReal BigOperators

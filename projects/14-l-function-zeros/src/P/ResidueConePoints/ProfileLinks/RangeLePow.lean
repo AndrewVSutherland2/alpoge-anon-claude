@@ -1,6 +1,6 @@
 module
 
-public import P.ResidueConePoints.ProfileLinks.ConeToNNReal
+public import P.ResidueConePoints.ProfileLinks.AffineProfileNsmul
 public import P.WittLinearExtension.TeichmullerFibres.AddIdentity
 public import P.ResidueBoxProfiles.ScaleIndicatorProfiles.AddEqRange
 
@@ -21,9 +21,9 @@ open Classical in
 theorem onePointIdentity (hp : 3 < p) :
     ({OnePoint.some (1 : ZMod p), OnePoint.some (2 : ZMod p), OnePoint.some (3 : ZMod p)} : Finset (OnePoint (ZMod p))).card = 3 := by
   have key : ∀ k l : ℕ, k < p → l < p → k ≠ l → (k : ZMod p) ≠ (l : ZMod p) := by
-    intro k l hk hl existsDenCast h
+    intro k l hk hl argumentInProof_398 h
     rw [ZMod.natCast_eq_natCast_iff', Nat.mod_eq_of_lt hk, Nat.mod_eq_of_lt hl] at h
-    exact existsDenCast h
+    exact argumentInProof_398 h
   have h12 : (1 : ZMod p) ≠ 2 := by exact_mod_cast key 1 2 (by omega) (by omega) (by omega)
   have h13 : (1 : ZMod p) ≠ 3 := by exact_mod_cast key 1 3 (by omega) (by omega) (by omega)
   have h23 : (2 : ZMod p) ≠ 3 := by exact_mod_cast key 2 3 (by omega) (by omega) (by omega)

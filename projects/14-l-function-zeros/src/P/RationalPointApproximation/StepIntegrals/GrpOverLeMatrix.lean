@@ -5,7 +5,7 @@ import P.IntegralSubmoduleSystems.PrimeIdealComponents.GrpOverXMembership
 import P.GaloisReductionEstimates.FiltrationReduction.DistBound
 import P.Framework.GaussianModels.StepRankIntegrals.MatrixZMod
 import P.Framework.BinaryFormFiltrations.LocalConditionsAtPoints.CeilSubIntCastStep
-import P.Framework.ArakelovDegreeBounds.FiltrationHeights.MeasureLeScalarColumnImage
+import P.Framework.ArakelovDegreeBounds.FiltrationHeights.LocalBoxSumDefectBound
 import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.MidLeDist
 import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.OfApply
 

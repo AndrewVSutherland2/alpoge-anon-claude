@@ -111,7 +111,7 @@ theorem ValuationSubmonoidCondition.trans {a b c : Matrix ι ι L} (h : Valuatio
   exact mul_eq_zero.2 ((eq_or_ne (κ i) (κ t)).symm.imp (k1Impl i t).2 fun e => (l1 t j).2 fun u => n (e.trans u))
 
 omit sumLeMul in
-theorem analyticAtIdentity {b : Matrix ι ι L} (o : SubringLamCondition F κ b) (p : ι) (w : ι → L) (finsuppStrictBound : w p = 0) (h : ∀ i, w i ∈ F ∧ v (w i) ≤ 1 ∧ (κ i ≠ κ p → w i = 0)) :
+theorem analyticAtIdentity {b : Matrix ι ι L} (o : SubringLamCondition F κ b) (p : ι) (w : ι → L) (argumentInProof_399 : w p = 0) (h : ∀ i, w i ∈ F ∧ v (w i) ≤ 1 ∧ (κ i ≠ κ p → w i = 0)) :
     ValuationSubmonoidCondition v F κ b (of fun i c => b i c - w i * b p c) := by
   refine ⟨fun i c => ⟨sub_mem (o i c).1 (mul_mem (h i).1 (o p c).1), fun n => ?_⟩, (1 : Matrix ι ι L).updateCol p (Pi.single p 1 + w), ?_, ?_, ?_, ?_⟩
   · rw [of_apply, (o i c).2 n, mul_eq_zero.2 ((eq_or_ne (κ i) (κ p)).symm.imp (h i).2.2 fun e => (o p c).2 fun u => n (e.trans u)), sub_zero]
@@ -119,7 +119,7 @@ theorem analyticAtIdentity {b : Matrix ι ι L} (o : SubringLamCondition F κ b)
     have : ∀ t, (1 : Matrix ι ι L).updateCol p (Pi.single p 1 + w) i t = (if i = t then 1 else 0) + if t = p then w i else 0 := fun t => by
       rw [updateCol_apply, one_apply]
       split_ifs with a e e <;> simp_all
-    simp [mul_apply, this, add_mul, Finset.sum_add_distrib, finsuppStrictBound]
+    simp [mul_apply, this, add_mul, Finset.sum_add_distrib, argumentInProof_399]
   · intro i j
     rw [updateCol_apply, one_apply, Pi.add_apply, Pi.single_apply]
     have := h i
@@ -129,7 +129,7 @@ theorem analyticAtIdentity {b : Matrix ι ι L} (o : SubringLamCondition F κ b)
     have := h i
     split_ifs with a e e <;> simp_all
   · rw [← cramer_apply, cramer_one]
-    simp [finsuppStrictBound]
+    simp [argumentInProof_399]
 
 theorem triImpl (n : ι → ℕ) (U : Finset ι) : (∀ i, ∀ j ∈ U, n i < n j → i ∈ U) → ∀ b, SubringLamCondition F κ b → (∀ i, ∀ j ∉ U, i ∈ U ∨ n i < n j → b i j = 0) →
     ∃ c, ValuationSubmonoidCondition v F κ b c ∧ ∀ i j, n i < n j → c i j = 0 := by

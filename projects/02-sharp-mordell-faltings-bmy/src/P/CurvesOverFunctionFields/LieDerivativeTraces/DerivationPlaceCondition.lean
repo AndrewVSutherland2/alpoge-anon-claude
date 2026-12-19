@@ -3,7 +3,7 @@ import P.CurvesOverFunctionFields.LieDerivativeTraces.IsUnitDet
 import P.CurvesOverFunctionFields.LieDerivativeTraces.HliftFMembership
 import P.CurvesOverFunctionFields.LieDerivativeTraces.Split
 
-namespace Arithmetic.FunctionFieldCurves.VariantsImpl
+namespace Arithmetic.FunctionFieldCurves.DifferentialDegreeFormula
 
 open Module LieDerivativeTraces
 open scoped Classical
@@ -283,7 +283,7 @@ theorem haHpMap : CardInjectiveSupportMonomialPrimes → PlaceValuationIdentityC
     rw [lc P hP, ap, (co k F X P _ (hz P hP)).1, (co k F X P _ (hz P hP)).2.1]
     ring
 
-theorem endCondition (fl : EndCondition_3) (fromBlocksIdentity : EndCondition_2) (cc : EtaleCoordinatesSourceCondition) (wi : WittVectorSubfieldCarrier) :
+theorem endCondition (fl : EndCondition_3) (argumentInProof_473 : EndCondition_2) (cc : EtaleCoordinatesSourceCondition) (wi : WittVectorSubfieldCarrier) :
     CardInjectiveSupportMonomialPrimes → PlaceValuationIdentityCondition_4 → DerivationValuationIdentityCondition → EndCondition → PlaceValuationIdentityCondition_16 → PlaceValuationIdentityCondition_20 := by
   intro cl co la matrixInProof_91 cs k F _ _ _ hc X f D z N ⟨Q, hQ⟩ hp
   have := hc.charZeroInProof
@@ -314,7 +314,7 @@ theorem endCondition (fl : EndCondition_3) (fromBlocksIdentity : EndCondition_2)
   rcases hn.eq_or_lt with rfl | hn'
   · have valuationLtOne_3 : ∀ P e, addSubmonoidInProof X 1 P (z' P) e → ∀ j, Y.mNePolynomial (e (j + 1)) = Finsupp.single (P, j + 1) 1 := fun P e he j =>
       Finsupp.ext fun y => by simp [EvenAevalIdentityValuationData.valuationSubringIdentity, hY, prodGtEqAdd X cl co hz' he, Finsupp.single_apply, Prod.ext_iff]
-    have := mulEqAdd_26 fl fromBlocksIdentity cc wi ⟨fun _ _ _ _ h => h, hq.1, fun g hg => (sq g).2 fun P l hl => by
+    have := mulEqAdd_26 fl argumentInProof_473 cc wi ⟨fun _ _ _ _ h => h, hq.1, fun g hg => (sq g).2 fun P l hl => by
         rw [← show valuationSubringInProof_2 (-l - 1).toNat = l by rw [valuationSubringInProof_2]; omega]
         exact DFunLike.congr_fun hg (P, _),
       fun i P j => (sq _).1 (Submodule.subset_span ⟨i, rfl⟩) P _ (by rw [valuationSubringInProof_2]; omega),
@@ -333,4 +333,4 @@ theorem endCondition (fl : EndCondition_3) (fromBlocksIdentity : EndCondition_2)
       exact (hG P 0 _).2 (by simpa [Finsupp.single_eq_of_ne h] using (coeffIff_2 cl).1 (he x hx j).1 P) _
         (by rw [valuationSubringInProof_2]; omega)
 
-end Arithmetic.FunctionFieldCurves.VariantsImpl
+end Arithmetic.FunctionFieldCurves.DifferentialDegreeFormula

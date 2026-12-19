@@ -6,7 +6,7 @@ import P.ClassFieldTheory.IdealLSeries.LogBound
 import P.ClassFieldTheory.IdealLSeries.IdealAbsNorm
 import P.ClassFieldTheory.IdealLSeries.HeightOneSpectrum
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace IicPrimeCardCondition
 
 open NumberField IsDedekindDomain
@@ -21,7 +21,7 @@ theorem heightOneSpectrumIdentity_3 (hr : NumberFieldIsGaloisCondition) (σ : Ga
       if Ideal.absNorm v.asIdeal ^ k = n then
         (Real.log (Ideal.absNorm v.asIdeal) : ℂ) * submonoidDepStarRingEnd hr σ v k else 0 := by
   classical
-  set S := (InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumBound (K := K) n).toFinset with hS
+  set S := (DedekindZetaLogDeriv.heightOneSpectrumBound (K := K) n).toFinset with hS
   have key : ∀ g : HeightOneSpectrum (𝓞 K) → ℕ → ℂ,
       (∑ᶠ v : HeightOneSpectrum (𝓞 K), ∑ k ∈ Finset.Icc 1 n,
         if Ideal.absNorm v.asIdeal ^ k = n then g v k else 0) =
@@ -70,4 +70,4 @@ theorem heightOneSpectrumIdentity_3 (hr : NumberFieldIsGaloisCondition) (σ : Ga
 end
 
 end IicPrimeCardCondition
-end DeductionImpl
+end ClassFieldTheory

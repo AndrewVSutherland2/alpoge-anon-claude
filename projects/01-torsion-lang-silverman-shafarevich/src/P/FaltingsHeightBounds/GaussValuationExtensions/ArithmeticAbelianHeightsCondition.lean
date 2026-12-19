@@ -67,8 +67,8 @@ def FilterConditionCondition_13 : Prop := BijectiveConditionDenseRange → Arith
 def FilterConditionCondition_3 : Prop := BijectiveConditionDenseRange → FilterCondition
 def FilterConditionCondition_2 : Prop := CountableRangeCondition → BijectiveConditionDenseRange → FilterCondition → DerivationValuationCondition
 def FilterConditionCondition_11 : Prop := CountableRangeCondition → BijectiveConditionDenseRange → MatrixEvenCondition → FilterCondition → DerivationValuationCondition → ExpConditionCondition_5
-def FilterConditionCondition_23 : Prop := MatrixSiegelCondition_74
-def FilterConditionCondition_8 : Prop := BijectiveConditionDenseRange → FilterCondition → DerivationValuationCondition → ExpConditionCondition_5 → MatrixSiegelCondition_74 → ArithmeticAbelianHeightsCondition_44
+def FilterConditionCondition_23 : Prop := ThetaCharTranslateMul
+def FilterConditionCondition_8 : Prop := BijectiveConditionDenseRange → FilterCondition → DerivationValuationCondition → ExpConditionCondition_5 → ThetaCharTranslateMul → ArithmeticAbelianHeightsCondition_44
 def FilterConditionCondition_17 : Prop := CountableRangeCondition → BijectiveConditionDenseRange → MatrixEvenCondition → FilterCondition → DerivationValuationCondition → ArithmeticAbelianHeightsCondition_51
 def FilterConditionCondition_12 : Prop := CountableRangeCondition → BijectiveConditionDenseRange → MatrixEvenCondition → FilterCondition → DerivationValuationCondition → SurjectiveNsmulAddMonoidHomCondition
 def FilterConditionCondition_25 : Prop := IntermediateFieldRangeCondition → BijectiveConditionDenseRange → DerivationValuationCondition → ExpConditionCondition_3
@@ -81,8 +81,8 @@ def FilterConditionCondition_26 : Prop :=
 def FilterConditionCondition_6 : Prop := CountableRangeCondition → BijectiveConditionDenseRange → MatrixEvenCondition → FilterCondition → DerivationValuationCondition → ExpConditionCondition_3 → AddSubgroupIntermediateField
 def ArithmeticAbelianHeightsCondition_360 : Prop := BijectiveConditionDenseRange → CharZeroIsIntegralCondition → NumberFieldMvPolynomialCondition_12
 def ValuationConditionCondition_51 : Prop :=
-  CharZeroMatrixCondition → CharZeroAlgebraMapCondition → TopFormModelCoordCondition → RelIndexCondition_2 → NumberFieldCondition_8 → NumberFieldMvPolynomialCondition_12 → MatrixSiegelCondition_72 → MatrixSiegelCondition_71 →
-  MatrixSiegelCondition_116 → MatrixSiegelCondition_58 → MatrixSiegelCondition_95 → ArithmeticAbelianHeightsCondition_27
+  CharZeroMatrixCondition → CharZeroAlgebraMapCondition → TopFormModelCoordCondition → RelIndexCondition_2 → NumberFieldCondition_8 → NumberFieldMvPolynomialCondition_12 → ExistsRegularThetaModelOfRoots → ThetaModelFormsProportional →
+  ThetaModelArchNormEqOfFormEq → TopFormInChartSpanOfWedges → ExistsChartInValuationSubring → ArithmeticAbelianHeightsCondition_27
 def ValuationConditionCondition_39 : Prop := CharZeroMatrixCondition → CharZeroAlgebraMapCondition → TopFormModelCoordCondition → FiniteDimensionalAlgebraMapCondition → ContinuousSurjectiveCondition → ArithmeticAbelianHeightsCondition_81
 def ValuationConditionCondition_38 : Prop := CharZeroMatrixCondition → CharZeroAlgebraMapCondition → TopFormModelCoordCondition → RelIndexCondition_2 → NumberFieldCondition_8 → IntermediateFieldFiniteDimensional_4 → TopFormModelRegularCondition
 def ValuationConditionCondition_7 : Prop :=
@@ -94,7 +94,7 @@ def CharZeroValuationSubringCondition_6 : Prop := MatrixDerivationCondition
 def EvenCondition_2 : Prop := ContinuousEtaleCoordinatesCondition → TopFormModelCoordCondition → RelIndexCondition_2 → NumberFieldCondition_8 → ContinuousSurjectiveCondition → DepMatrixCondition → TopFormModelCoeffCondition_2 →
   NumberFieldMvPolynomialCondition_12 → NumberFieldAbelianVarietyCondition → MatrixDerivationCondition → ∀ (R : ℕ → ℕ → ℕ) (C C₀ C₃ : ℕ → ℕ → ℕ → ℕ) (M₂ : ℕ → ℕ) (C₂ : ℕ → ℕ → ℕ),
     IntermediateFieldNumberField R C → (∀ g n, 0 < R g n ∧ Even (R g n) ∧ M₂ (8 * g) ∣ R g n) →
-    (MatrixSiegelCondition_75 M₂ fun g M => C₂ g M) → EventuallyFunctionFieldCondition C₀ →
+    (ThetaModelDegreeBelowThetaNullHeight M₂ fun g M => C₂ g M) → EventuallyFunctionFieldCondition C₀ →
     (∀ g n d, C g n d + C₂ (8 * g) (R g n) + 1 ≤ C₃ g n d ∧ C₀ g n d ≤ C₃ g n d) → EventuallyFunctionFieldCondition_2 C₃
 def ArithmeticAbelianHeightsCondition_28 : Prop := TopFormModelCoordCondition → TopFormModelRegularCondition → NumberFieldAbelianVarietyCondition → MatrixDerivationCondition → ∀ R C, IntermediateFieldNumberField R C → AllVarietiesOccurInFamilies
 def ArithmeticAbelianHeightsCondition_212 : Prop := IsNeronIsProperCondition → NumberFieldTopFormModelCondition_5 → ∀ C, EventuallyFunctionFieldCondition_2 C →

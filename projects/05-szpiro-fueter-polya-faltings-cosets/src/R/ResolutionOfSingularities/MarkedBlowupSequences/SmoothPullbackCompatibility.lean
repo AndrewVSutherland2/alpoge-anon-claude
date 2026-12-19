@@ -71,7 +71,7 @@ private theorem nontrivialPart_map_comap {X Y : Scheme.{u}} (f : Y ⟶ X)
       simp [AlgebraicGeometry.Scheme.IdealSheafData.comap_top, ih]
     · simp [List.filter_cons, hD, ih]
 
-theorem MarkedIdealWithBoundary.SameNontrivialBoundary.comapSubmodule {X Y : Scheme.{u}} (f : Y ⟶ X)
+theorem MarkedIdealWithBoundary.SameNontrivialBoundary.comap {X Y : Scheme.{u}} (f : Y ⟶ X)
     {E E' : List X.IdealSheafData} (h : MarkedIdealWithBoundary.SameNontrivialBoundary E E') :
     MarkedIdealWithBoundary.SameNontrivialBoundary (E.map fun D => D.comap f) (E'.map fun D => D.comap f) := by
   rw [MarkedIdealWithBoundary.sameNontrivialBoundary_iff] at h ⊢
@@ -202,7 +202,7 @@ theorem markedIdealWithBoundaryGtComap_2 {X Y : Scheme.{u}} (h : Y ⟶ X) (D : X
     MarkedIdealWithBoundary.SameNontrivialBoundary (M'.map fun I => I.comap D'.subschemeι)
       ((M.map fun I => I.comap D.subschemeι).map fun I => I.comap (subschemeMapOfComap h D D' hD)) := by
   rw [← comapIdentity_31 h D D' hD M]
-  exact hM.comapSubmodule D'.subschemeι
+  exact hM.comap D'.subschemeι
 
 def componentsInOrderLocusIdeal {X : Scheme.{u}} (I : X.IdealSheafData) (m : ℕ) (D : X.IdealSheafData) :
     X.IdealSheafData :=

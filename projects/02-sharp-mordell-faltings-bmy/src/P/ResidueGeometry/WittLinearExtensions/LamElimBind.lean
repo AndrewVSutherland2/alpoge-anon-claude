@@ -20,17 +20,17 @@ theorem gamIdentity_5 (ok : SubringLamCondition p (gam U) lam) {m : ℕ} (ι : �
   rw [S.lamEqWittVector (submoduleFgSpanSingleton a i), S.wittVectorEqAdd ok.pf ha hi, (S.eqvReflSubmoduleMatrix ok.pf hi).eqv g _ (lowDependsOn ha)]
 
 theorem existsAtTopGam (hU : IsOpen U) (hI : U ⊆ windowRange p) (ok : SubringLamCondition p (gam U) lam) {o : ℕ} (ι : ℕ ↪ ℕ) {a : VectorModPow p o}
-    (ha : a 0 = 1) (N' : MatrixZModCondition W.M) (hu : N'.up = S.wittVectorLow (gam U) lam ι (aevalIdentity_2 (basisVec 0 : VectorModPow p o)))
-    (hd : N'.totalDegreeIffEval = S.wittVectorLow (gam U) lam ι (hyp (1 : stableGLModPow p o) 0)) :
+    (ha : a 0 = 1) (N' : OppositeFiltrationPair W.M) (hu : N'.up = S.wittVectorLow (gam U) lam ι (aevalIdentity_2 (basisVec 0 : VectorModPow p o)))
+    (hd : N'.down = S.wittVectorLow (gam U) lam ι (hyp (1 : stableGLModPow p o) 0)) :
     ∃ c : ℝ, ∀ᶠ D in atTop, N'.TorCondition p D c (S.wittVectorLow (gam U) lam ι (aevalIdentity_2 a)) := by
   obtain ⟨Ω, X, φ, hφ, e⟩ := S.gamIdentity_4 hU hI ok o ι
-  have hN : N' = (X.nlImpl 0).map hφ := MatrixZModCondition.ext
+  have hN : N' = (X.nlImpl 0).map hφ := OppositeFiltrationPair.ext
     (by rw [hu, ← e _ (.inl (Submodule.fg_span_singleton _)), ← X.aevalIdentityIdentity_2]; rfl)
     (by rw [hd, ← e _ (.inr (filterUpwardsEventuallyNeAtTop _ _)), ← X.submoduleIdentityPowBoundEq]; rfl)
   obtain ⟨c, hc⟩ := X.subringConditionFinsupp ha
   refine ⟨c, hc.mono fun D hD => ?_⟩
   rw [hN, ← e _ (.inl (Submodule.fg_span_singleton _))]
-  exact (MatrixZModCondition.TorCondition.isHomogeneousIff_2 hφ).2 (hD ())
+  exact (OppositeFiltrationPair.TorCondition.isHomogeneousIff_2 hφ).2 (hD ())
 
 end LamSubmoduleCondition_11
 
@@ -72,12 +72,12 @@ theorem lamElimBind : LamSubmoduleCondition_11 := by
       rw [ResidueGeometry.polynomialIdentityEqZMod hle, map_pow, map_natCast]
     rw [ResidueGeometry.polynomialIdentityIdentity_2 hle, ResidueGeometry.polynomialIdentityIdentity hle, ez, e0, e1, hp]
   have up := (IsAlgClosedCharZeroCondition.lamAevalIdentity p W Dg S U lam o hU hI ok ι 0 (o + 1) le_rfl).2 g I hg hd
-  have totalDegreeIffEval := (lamSubmoduleSubfield p W Dg S U lam o ι 0 hU hI ok).2 g I hg hd
-  have hfix : N'.map (W.rank_act g) = N' := MatrixZModCondition.ext (by show g • N'.up = N'.up; rw [hMulEqDivMulLeSelf]; exact up)
-    (by show g • N'.totalDegreeIffEval = N'.totalDegreeIffEval; rw [lamHunif_5]; exact totalDegreeIffEval)
+  have argumentInProof_518 := (lamSubmoduleSubfield p W Dg S U lam o ι 0 hU hI ok).2 g I hg hd
+  have hfix : N'.map (W.rank_act g) = N' := OppositeFiltrationPair.ext (by show g • N'.up = N'.up; rw [hMulEqDivMulLeSelf]; exact up)
+    (by show g • N'.down = N'.down; rw [lamHunif_5]; exact argumentInProof_518)
   obtain ⟨c', hc'⟩ := existsAtTopGam S hU hI ok ι ha N' hMulEqDivMulLeSelf lamHunif_5
   refine ⟨c', hc'.mono fun D hD => ?_⟩
-  have key := (MatrixZModCondition.TorCondition.isHomogeneousIff_2 (W.rank_act g)).2 hD
+  have key := (OppositeFiltrationPair.TorCondition.isHomogeneousIff_2 (W.rank_act g)).2 hD
   rw [hfix] at key
   rw [hy]
   exact key

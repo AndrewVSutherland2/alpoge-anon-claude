@@ -100,11 +100,11 @@ theorem isWeightedHomogeneousGtAdd_4 {p : ℕ} (hp : 1 ≤ p) (a : ℕ) {g u : M
       push_cast
       ring
 
-theorem projGtAdd {p : ℕ} (hp : 1 ≤ p) (a : ℕ) {g finsuppStrictBound u : MatrixDetCondition K} {eg e : ℤ}
+theorem projGtAdd {p : ℕ} (hp : 1 ≤ p) (a : ℕ) {g argumentInProof_399 u : MatrixDetCondition K} {eg e : ℤ}
     (hg : g.IsWeightedHomogeneous (fun v => (mvPolynomialEval a p v : ℤ)) eg)
-    (hw : finsuppStrictBound.IsWeightedHomogeneous (fun v => (mvPolynomialEval a p v : ℤ)) (eg + a))
+    (hw : argumentInProof_399.IsWeightedHomogeneous (fun v => (mvPolynomialEval a p v : ℤ)) (eg + a))
     (hu : u.IsWeightedHomogeneous (fun v => (mvPolynomialEval a p v : ℤ)) e) :
-    (proj p (derivationInProof_12 p K) g finsuppStrictBound u).IsWeightedHomogeneous (fun v => (mvPolynomialEval a p v : ℤ)) (e + 2 * p * eg) := by
+    (proj p (derivationInProof_12 p K) g argumentInProof_399 u).IsWeightedHomogeneous (fun v => (mvPolynomialEval a p v : ℤ)) (e + 2 * p * eg) := by
   unfold proj
   refine MvPolynomial.IsWeightedHomogeneous.add ?_ ?_
   · convert (hg.pow (2 * p)).mul hu using 1
@@ -124,7 +124,7 @@ theorem projGtAdd {p : ℕ} (hp : 1 ≤ p) (a : ℕ) {g finsuppStrictBound u : M
     ring
 
 theorem outPrime_34 : PrimeCharPCondition_134 := by
-  intro p _ K _ _ a eg e g finsuppStrictBound u hg hw hu
+  intro p _ K _ _ a eg e g argumentInProof_399 u hg hw hu
   exact projGtAdd (Fact.out : p.Prime).one_lt.le a hg hw hu
 
 end Arithmetic.D

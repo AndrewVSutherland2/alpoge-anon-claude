@@ -1,4 +1,4 @@
-import P.PureShimuraBounds.ZariskiClosureBounds.ComapSubmodule
+import P.PureShimuraBounds.ZariskiClosureBounds.Comap
 import P.PureShimuraBounds.SpreadingOutSubrings.LiePlaceMaxCondition
 import P.PureShimuraBounds.SpreadingOutSubrings.CongrDerivMat
 
@@ -69,13 +69,13 @@ theorem submoduleInProof_317 (el : AdelicGaloisAction.NumberFieldSubfieldConditi
   obtain ⟨finiteTypeEqSpec, ex, al⟩ := (pt T m s.m).1 a
   have ok := dt.ok
   have coeffIffRange := dt.coeffIffRange
-  have f := fun x ε (h : a.RelativeInequalityAt x ε) => fr D s l H ν 𝒬 E₀ sh coeffEqSign K μ c a.A P _ 𝓔 _ ε ok dt.re (coeffIffRange x (subalgebraInProof_110 a h.1)) (relativeInequalityAt_13 prodEqZero h)
-  have iso : ∀ x ε, a.RelativeInequalityAt x ε → ∃ g, subsemiringDep P 𝒬 ε g := fun x ε h =>
+  have f := fun x ε (h : a.IsEvalAt x ε) => fr D s l H ν 𝒬 E₀ sh coeffEqSign K μ c a.A P _ 𝓔 _ ε ok dt.re (coeffIffRange x (subalgebraInProof_110 a h.1)) (val_eq_of_isEvalAt prodEqZero h)
+  have iso : ∀ x ε, a.IsEvalAt x ε → ∃ g, subsemiringDep P 𝒬 ε g := fun x ε h =>
     let ⟨_, ⟨g, k, p, gi, e⟩, q⟩ := f x ε h; ⟨g, ((q g gi).2 evalIff_6).2 ⟨k, p, e⟩⟩
   have : CharZero μ.M := charZero_of_injective_algebraMap (algebraMap ℂ μ.M).injective
   have : CharZero a.A := (ψ.comp a.A.subtype).charZero
   refine ⟨⟨a, P, ⟨ok, dt.hasImpl, fs s l H ν 𝒬 a.A P sh ok fun ε => ?_⟩, fun y => 𝓔.map (μ.val y), fun x ε h => ⟨iso x ε h,
-    fun g gi => ((f x ε h).2.2 g gi).imp_right fun q => (q evalIff_6).1, fun γ p => ?_, fun elimMono z hd => ?_⟩, fun x w u subringInProof_25 finsuppStrictBound => ?_⟩,
+    fun g gi => ((f x ε h).2.2 g gi).imp_right fun q => (q evalIff_6).1, fun γ p => ?_, fun elimMono z hd => ?_⟩, fun x w u subringInProof_25 argumentInProof_399 => ?_⟩,
     dt, rfl, hW⟩
   · obtain ⟨σ, x, h⟩ := al (fun z => mulEqOneCommIsNilpotent (by rw [z, map_zero])) ε
     obtain ⟨g, g1, g2⟩ := iso x _ h
@@ -126,22 +126,22 @@ theorem submoduleInProof_317 (el : AdelicGaloisAction.NumberFieldSubfieldConditi
         rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, hY, one_mul, mul_one])) ?_))
     rw [gi.2.1, mulVec_mulVec, Matrix.mul_assoc, ← lm, Matrix.mul_assoc, Matrix.mul_assoc, ← finrankEqSubmodule, ← a3]
     exact congrArg (fun M : FlipCondition D.n ℂ => g * (V * M)) (algebraMapIdentity_2 (Rat.castHom ℂ) z).symm
-  · have mapDomainEqDegree : Tendsto w (𝓝 0) (𝓝[D.X] o.pr x) := let ⟨d, e⟩ := differentiableAtIdentity_4 K subringInProof_25 (Metric.mem_ball_self one_pos)
-      finsuppStrictBound ▸ ((GaloisActionOnPoints.Ab.tendstoInProof K.toMatrixIsOpenConvexIsConnectedData (subringInProof_25.2.1 0 (Metric.mem_ball_self one_pos))).comp d.continuousAt).congr' (e.mono fun _ => Eq.symm)
+  · have argumentInProof_483 : Tendsto w (𝓝 0) (𝓝[D.X] o.pr x) := let ⟨d, e⟩ := differentiableAtIdentity_4 K subringInProof_25 (Metric.mem_ball_self one_pos)
+      argumentInProof_399 ▸ ((GaloisActionOnPoints.Ab.tendstoInProof K.toMatrixIsOpenConvexIsConnectedData (subringInProof_25.2.1 0 (Metric.mem_ball_self one_pos))).comp d.continuousAt).congr' (e.mono fun _ => Eq.symm)
     obtain ⟨r, hr⟩ := (o.im.2 _ _).1 (o.sc _ (subalgebraLeftNeZeroOfMulMem o x)).1.symm
     have : Nonempty (a.A →+* ℂ) := (ex x u).nonempty
     choose! ε hε using ex
     have nb := (Metric.isOpen_ball.eventually_mem (Metric.mem_ball_self one_pos)).and (((continuousOnGtSec K o a.hu.1 _
-      (subalgebraLeftNeZeroOfMulMem o x)).tendsto.comp mapDomainEqDegree).eventually_ne (hr ▸ (a.hu.1 r x).trans_ne (mul_ne_zero (pow_ne_zero _ r.ne_zero) u)))
+      (subalgebraLeftNeZeroOfMulMem o x)).tendsto.comp argumentInProof_483).eventually_ne (hr ▸ (a.hu.1 r x).trans_ne (mul_ne_zero (pow_ne_zero _ r.ne_zero) u)))
     refine ⟨fun z => ε (o.sec (w z)), nb.eventually_nhds.mono fun z p => ?_⟩
     obtain ⟨p1, p2⟩ := p.self_of_nhds
     have h := hε _ p2
     have e := (o.sc _ (subringInProof_25.2.1 z p1)).1
     have r := e ▸ coeffIffRange _ (subalgebraInProof_110 a p2)
-    have v := e ▸ relativeInequalityAt_13 prodEqZero h
+    have v := e ▸ val_eq_of_isEvalAt prodEqZero h
     have isBigOInProof := e ▸ (f _ _ h).1
     have q : ∀ b : a.A, (fun z => ε (o.sec (w z)) b) =ᶠ[𝓝 z] fun z => μ.val (w z) (ψ b) := fun b => p.mono fun z p =>
-      (relativeInequalityAt_13 prodEqZero (hε _ p.2) b).2.symm.trans (congrArg (μ.val · _) (o.sc _ (subringInProof_25.2.1 z p.1)).1)
+      (val_eq_of_isEvalAt prodEqZero (hε _ p.2) b).2.symm.trans (congrArg (μ.val · _) (o.sc _ (subringInProof_25.2.1 z p.1)).1)
     have q' := fun j => (q (P.t j)).deriv_eq.trans (congrArg (fun t => deriv (fun z => μ.val (w z) t) z) (dt.re.co j).1)
     simp only [q']
     refine ⟨h, fun b => ((hasDerivAtGtDeriv_3 subringInProof_25 p1 r (v b).1).congr_of_eventuallyEq (q b)).congr_deriv (sum_congr rfl fun j _ => congrArg _

@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.DescentWindows.RelativeInequalityAt
+import P.TranscendenceValuations.DescentWindows.MemRationalImage
 import P.TranscendenceValuations.DualDerivationBases.MvPolynomialEqAdjoin
 set_option autoImplicit false
 

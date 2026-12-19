@@ -68,7 +68,7 @@ theorem GenRootAlgebraMapWeightedData.expNeAlgebraMap (hN2 : SubringCarrier.Infi
     fun σ => ⟨_, hmem σ.1⟩
   obtain ⟨σ₀, hValuationGt, h₀⟩ := expNeZero_5 (M := M) hradImpl
   have hSubmoduleIdentity_66 : ∀ i, χ i ∈ Submodule.span ℚ (Set.range χ) := fun i => Submodule.subset_span ⟨i, rfl⟩
-  have hValueEqZero_20 : χ ⟨σ₀, hValuationGt⟩ ≠ 0 := by
+  have argumentInProof_422 : χ ⟨σ₀, hValuationGt⟩ ≠ 0 := by
     intro h
     apply h₀
     apply IsFractionRing.injective (subalgebraOpens g) (FractionRingSubalgebraOpensCarrier g)
@@ -79,9 +79,9 @@ theorem GenRootAlgebraMapWeightedData.expNeAlgebraMap (hN2 : SubringCarrier.Infi
     refine hQ Q hQp fun σ hσ x hx => ?_
     rw [show x = χ ⟨σ, hσ⟩ from Subtype.ext hx]
     exact hle (Ideal.subset_span ⟨_, rfl⟩)
-  obtain ⟨F, hFV, hreg, -⟩ := hN2 ℚ P.ring χ hprime (χ ⟨σ₀, hValuationGt⟩) (hSubmoduleIdentity_66 _) hValueEqZero_20
+  obtain ⟨F, hFV, hreg, -⟩ := hN2 ℚ P.ring χ hprime (χ ⟨σ₀, hValuationGt⟩) (hSubmoduleIdentity_66 _) argumentInProof_422
   obtain ⟨x, hxV, hx0, hxF⟩ := cDistinct_16 (Submodule.span ℚ (Set.range χ)) F
-    (fun h => hValueEqZero_20 ((Submodule.mem_bot ℚ).mp (h ▸ hSubmoduleIdentity_66 _))) hFV
+    (fun h => argumentInProof_422 ((Submodule.mem_bot ℚ).mp (h ▸ hSubmoduleIdentity_66 _))) hFV
   obtain ⟨q, hq⟩ := (Submodule.mem_span_range_iff_exists_fun ℚ).mp hxV
   obtain ⟨b, hb⟩ := IsLocalization.exist_integer_multiples (nonZeroDivisors ℤ) Finset.univ q
   choose m hm using fun i => hb i (Finset.mem_univ i)

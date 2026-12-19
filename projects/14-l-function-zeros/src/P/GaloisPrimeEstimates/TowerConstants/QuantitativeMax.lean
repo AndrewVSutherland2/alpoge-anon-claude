@@ -18,14 +18,14 @@ public import P.GaloisPrimeEstimates.ParameterInequalities.ParWidthFactorialBoun
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 set_option maxHeartbeats 800000 in
 theorem quantitativeMax (hL : NeZeroLogCondition L) (hP : NeZeroAlgebraMapCondition L) (hR : LamNeZeroCondition L) : AlgebraMapLogCondition L := by
-  obtain ⟨zMod_274, hIdealIdentity_9, absoluteValueInProof_13⟩ := ZeroFreeHalfPlane.Field.QuantitativeImpl.existsNeZeroLogCondition L hP
-  obtain ⟨hQuantitativePowBound, hHbasisApplyFinrankBound, logHeightInProof_8⟩ := ZeroFreeHalfPlane.Field.QuantitativeImpl.powBoundInProof_150 L hL hP hR
+  obtain ⟨zMod_274, hIdealIdentity_9, absoluteValueInProof_13⟩ := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.existsNeZeroLogCondition L hP
+  obtain ⟨hQuantitativePowBound, hHbasisApplyFinrankBound, logHeightInProof_8⟩ := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.powBoundInProof_150 L hL hP hR
   have hκ : 10 ≤ max zMod_274 hQuantitativePowBound := le_trans hIdealIdentity_9 (le_max_left _ _)
   obtain ⟨c, c', hc, hAddLeFoldl⟩ := expBound_41 (max zMod_274 hQuantitativePowBound) hκ
   have hCoefficientNormEqMulPos : 0 < (c' + 1) * max zMod_274 hQuantitativePowBound := Nat.mul_pos (Nat.succ_pos _) (by omega)
@@ -104,10 +104,10 @@ theorem quantitativeMax (hL : NeZeroLogCondition L) (hP : NeZeroAlgebraMapCondit
   · rw [hAEqAdd]; positivity
   · exact subfieldInvFun.powBoundInProof_219.trans (frameInProof_2.trans hmcImpl)
   · have hk := (logBound_124 hEqInProof_38).1
-    have differentiableOnEqExp := subfieldInvFun.logLePow_13 hc2Impl
+    have argumentInProof_397 := subfieldInvFun.logLePow_13 hc2Impl
     have hlm : 0 < Real.log m := Real.log_pos (by linarith)
     calc (m : ℝ) / ℓ ^ c ≤ m / (2000 * Real.log m) :=
-          div_le_div_of_nonneg_left hmpos.le (by positivity) differentiableOnEqExp
+          div_le_div_of_nonneg_left hmpos.le (by positivity) argumentInProof_397
       _ ≤ logInProof_51 m := hk
   · exact (logBound_124 hEqInProof_38).2
   · intro x
@@ -273,4 +273,4 @@ theorem quantitativeMax (hL : NeZeroLogCondition L) (hP : NeZeroAlgebraMapCondit
             mul_le_mul_of_nonneg_left (by linarith) hClosedBallMembership
         _ ≤ ((A * A : ℕ) : ℝ) * m * ((m : ℝ) * wd) * ℓ ^ c := mul_le_mul_of_nonneg_left hLeMaxRightIdentity_15 hClosedBallMembership
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

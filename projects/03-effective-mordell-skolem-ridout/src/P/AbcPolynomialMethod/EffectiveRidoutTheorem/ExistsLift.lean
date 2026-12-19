@@ -12,15 +12,15 @@ section
 variable (p : ℕ) [Fact p.Prime]
 
 def subfieldInProof_106 (n : ℕ) :
-    idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n) →ₐ[ResidueGeometry.PrimeFieldClosure p] idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (fun _ : Option (Fin 3) => n) :=
+    idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n) →ₐ[ResidueGeometry.PrimeFieldClosure p] idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (fun _ : Option (Fin 3) => n) :=
   rename fun v => (⟨(some (Fin.castSucc v.1.1), v.1.2), v.2⟩ : elimInr (fun _ : Option (Fin 3) => n))
 
 def wittVectorSubfield_13 (n : ℕ) : WittVector p (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (fun _ : Option (Fin 3) => n)) :=
   aevalIdentity p _ (ResidueGeometry.PrimeFieldClosure p) (some 2) - aevalIdentity p _ (ResidueGeometry.PrimeFieldClosure p) none
 
-def inlInProof_51 (R d : ℕ) : ArithmeticRothCarrier R → ℕ := fun l => if l = Sum.inl 2 then d else 1
+def inlInProof_51 (R d : ℕ) : RadicalSystemVar R → ℕ := fun l => if l = Sum.inl 2 then d else 1
 
-def arithmeticRoth_124 : Option (Fin 3) → ℕ := fun l => if l = some 2 ∨ l = none then 1 else 0
+def natWeightNoneTwo : Option (Fin 3) → ℕ := fun l => if l = some 2 ∨ l = none then 1 else 0
 
 theorem aevalIdentityEqElimInr_5 {ι : Type} (dep : ι → ℕ) (K : Type) [CommRing K] (l : ι) {j : ℕ} (h : j < dep l) :
     (aevalIdentity p dep K l).coeff j = X (⟨(l, j), h⟩ : elimInr dep) := by
@@ -91,7 +91,7 @@ theorem isWeightedHomogeneousInl (R d : ℕ) (F : MvPolynomial (Fin 2) ℤ) (hF 
     IsWeightedHomogeneous (inlInProof_51 R d) (mvPolynomialInProof_121 F R (Sum.inl 0)) d := by
   simp only [mvPolynomialInProof_121, Sum.elim_inl, Matrix.cons_val_zero]
   refine IsWeightedHomogeneous.sub ?_ ?_
-  · simpa [inlInProof_51] using isWeightedHomogeneous_X ℤ (inlInProof_51 R d) (Sum.inl 2 : ArithmeticRothCarrier R)
+  · simpa [inlInProof_51] using isWeightedHomogeneous_X ℤ (inlInProof_51 R d) (Sum.inl 2 : RadicalSystemVar R)
   · rw [renameEqAeval_6]
     refine StructureWittPolynomialEqSumCMulTheory.polynomialAeval hF fun i => ?_
     have hi : inlCastSucc R i ≠ Sum.inl 2 := by fin_cases i <;> simp [inlCastSucc, Fin.ext_iff]
@@ -99,16 +99,16 @@ theorem isWeightedHomogeneousInl (R d : ℕ) (F : MvPolynomial (Fin 2) ℤ) (hF 
 
 theorem submoduleDepMembership_21 (n R d : ℕ) (F : MvPolynomial (Fin 2) ℤ) (hF : F.IsHomogeneous d)
     (v : elimInr (fun _ : Option (Fin 3) => n)) :
-    subfieldInProof_50 p n R F (X v) ∈ submoduleDep_2 p (fun _ : ArithmeticRothCarrier R => n) (ResidueGeometry.PrimeFieldClosure p) (fun l => (inlInProof_51 R d l : ℝ))
-      (arithmeticRoth_45 d v.1.1 * natDegreeBound p v) := by
+    subfieldInProof_50 p n R F (X v) ∈ submoduleDep_2 p (fun _ : RadicalSystemVar R => n) (ResidueGeometry.PrimeFieldClosure p) (fun l => (inlInProof_51 R d l : ℝ))
+      (weightDNoneTwo d v.1.1 * natDegreeBound p v) := by
   obtain ⟨⟨l, j⟩, hj⟩ := v
   cases l with
   | none =>
-    have h := submoduleDepMemRestrictSupportIff p (ArithmeticRothCarrier R) (inlInProof_51 R d) n d j (mvPolynomialInProof_121 F R (Sum.inl 0))
+    have h := submoduleDepMemRestrictSupportIff p (RadicalSystemVar R) (inlInProof_51 R d) n d j (mvPolynomialInProof_121 F R (Sum.inl 0))
       (isWeightedHomogeneousInl R d F hF) hj
-    have e : arithmeticRoth_45 d (none : Option (Fin 3)) * natDegreeBound p (dep := fun _ : Option (Fin 3) => n) ⟨(none, j), hj⟩ =
+    have e : weightDNoneTwo d (none : Option (Fin 3)) * natDegreeBound p (dep := fun _ : Option (Fin 3) => n) ⟨(none, j), hj⟩ =
         (d : ℝ) * (p : ℝ) ^ (j + 1) / (p : ℝ) ^ n := by
-      simp only [arithmeticRoth_45, natDegreeBound]
+      simp only [weightDNoneTwo, natDegreeBound]
       simp
       ring
     have hx : subfieldInProof_50 p n R F (X ⟨(none, j), hj⟩) = (subfieldInProof_19 p n R F (Sum.inl 0)).coeff j := by
@@ -116,19 +116,19 @@ theorem submoduleDepMembership_21 (n R d : ℕ) (F : MvPolynomial (Fin 2) ℤ) (
     rw [e, hx]
     exact h
   | some i =>
-    have e : arithmeticRoth_45 d (some i) * natDegreeBound p (dep := fun _ : Option (Fin 3) => n) ⟨(some i, j), hj⟩ =
+    have e : weightDNoneTwo d (some i) * natDegreeBound p (dep := fun _ : Option (Fin 3) => n) ⟨(some i, j), hj⟩ =
         (inlInProof_51 R d (inlCastSucc_2 R i) : ℝ) *
-          natDegreeBound p (dep := fun _ : ArithmeticRothCarrier R => n) ⟨(inlCastSucc_2 R i, j), hj⟩ := by
-      have hw : arithmeticRoth_45 d (some i) = (inlInProof_51 R d (inlCastSucc_2 R i) : ℝ) := by
-        fin_cases i <;> simp [arithmeticRoth_45, inlInProof_51, inlCastSucc_2, Fin.ext_iff]
+          natDegreeBound p (dep := fun _ : RadicalSystemVar R => n) ⟨(inlCastSucc_2 R i, j), hj⟩ := by
+      have hw : weightDNoneTwo d (some i) = (inlInProof_51 R d (inlCastSucc_2 R i) : ℝ) := by
+        fin_cases i <;> simp [weightDNoneTwo, inlInProof_51, inlCastSucc_2, Fin.ext_iff]
       rw [hw]
       rfl
     have hx : subfieldInProof_50 p n R F (X ⟨(some i, j), hj⟩) =
-        X (R := ResidueGeometry.PrimeFieldClosure p) (σ := elimInr (fun _ : ArithmeticRothCarrier R => n)) ⟨(inlCastSucc_2 R i, j), hj⟩ := by
+        X (R := ResidueGeometry.PrimeFieldClosure p) (σ := elimInr (fun _ : RadicalSystemVar R => n)) ⟨(inlCastSucc_2 R i, j), hj⟩ := by
       exact aeval_X _ _
     rw [e, hx]
     exact depMembership_12 p (K := ResidueGeometry.PrimeFieldClosure p) (fun l => (inlInProof_51 R d l : ℝ))
-      (dep := fun _ : ArithmeticRothCarrier R => n) ⟨(inlCastSucc_2 R i, j), hj⟩
+      (dep := fun _ : RadicalSystemVar R => n) ⟨(inlCastSucc_2 R i, j), hj⟩
 
 theorem subfieldIdentity_40 (n R : ℕ) (F : MvPolynomial (Fin 2) ℤ) :
     (subfieldInProof_50 p n R F).comp (subfieldInProof_106 p n) = subfieldInProof_27 p n R := by
@@ -147,33 +147,33 @@ section
 variable (p : ℕ) [Fact p.Prime]
 
 theorem wittVectorEqAevalIdentity_8 (n R : ℕ) (i : Fin 2) :
-    WittVector.map (subfieldInProof_27 p n R).toRingHom (aevalIdentity p (arithmeticRoth_2 n) (ResidueGeometry.PrimeFieldClosure p) i) =
-      aevalIdentity p (fun _ : ArithmeticRothCarrier R => n) (ResidueGeometry.PrimeFieldClosure p) (inlCastSucc R i) := by
+    WittVector.map (subfieldInProof_27 p n R).toRingHom (aevalIdentity p (pairDep n) (ResidueGeometry.PrimeFieldClosure p) i) =
+      aevalIdentity p (fun _ : RadicalSystemVar R => n) (ResidueGeometry.PrimeFieldClosure p) (inlCastSucc R i) := by
   refine WittVector.ext fun j => ?_
   rw [WittVector.map_coeff]
   by_cases h : j < n
-  · rw [aevalIdentityEqElimInr_5 p (arithmeticRoth_2 n) _ i h, aevalIdentityEqElimInr_5 p (fun _ : ArithmeticRothCarrier R => n) _ (inlCastSucc R i) h]
+  · rw [aevalIdentityEqElimInr_5 p (pairDep n) _ i h, aevalIdentityEqElimInr_5 p (fun _ : RadicalSystemVar R => n) _ (inlCastSucc R i) h]
     simp only [AlgHom.toRingHom_eq_coe, RingHom.coe_coe]
     exact rename_X (R := ResidueGeometry.PrimeFieldClosure p) _ _
-  · rw [aevalIdentityEqZero_19 p (arithmeticRoth_2 n) _ i h,
-      aevalIdentityEqZero_19 p (fun _ : ArithmeticRothCarrier R => n) _ (inlCastSucc R i) h, map_zero]
+  · rw [aevalIdentityEqZero_19 p (pairDep n) _ i h,
+      aevalIdentityEqZero_19 p (fun _ : RadicalSystemVar R => n) _ (inlCastSucc R i) h, map_zero]
 
 theorem wittVectorEqAevalIdentity_7 (n R : ℕ) (F : MvPolynomial (Fin 2) ℤ) :
     WittVector.map (subfieldInProof_50 p n R F).toRingHom (aevalIdentity p (fun _ : Option (Fin 3) => n) (ResidueGeometry.PrimeFieldClosure p) (some 2)) =
-      aevalIdentity p (fun _ : ArithmeticRothCarrier R => n) (ResidueGeometry.PrimeFieldClosure p) (Sum.inl 2) := by
+      aevalIdentity p (fun _ : RadicalSystemVar R => n) (ResidueGeometry.PrimeFieldClosure p) (Sum.inl 2) := by
   refine WittVector.ext fun j => ?_
   rw [WittVector.map_coeff]
   by_cases h : j < n
   · rw [aevalIdentityEqElimInr_5 p (fun _ : Option (Fin 3) => n) _ (some 2) h,
-      aevalIdentityEqElimInr_5 p (fun _ : ArithmeticRothCarrier R => n) _ (Sum.inl 2) h]
+      aevalIdentityEqElimInr_5 p (fun _ : RadicalSystemVar R => n) _ (Sum.inl 2) h]
     simp only [AlgHom.toRingHom_eq_coe, RingHom.coe_coe]
     exact aeval_X _ _
   · rw [aevalIdentityEqZero_19 p (fun _ : Option (Fin 3) => n) _ (some 2) h,
-      aevalIdentityEqZero_19 p (fun _ : ArithmeticRothCarrier R => n) _ (Sum.inl 2) h, map_zero]
+      aevalIdentityEqZero_19 p (fun _ : RadicalSystemVar R => n) _ (Sum.inl 2) h, map_zero]
 
 theorem coeffEqSubfield (n R : ℕ) (F : MvPolynomial (Fin 2) ℤ) {j : ℕ} (hj : j < n) :
     subfieldInProof_50 p n R F ((wittVectorSubfield_13 p n).coeff j) = subfieldInProof_27 p n R ((wittVectorSubfield_2 p n F).coeff j) := by
-  set U := aevalIdentity p (fun _ : ArithmeticRothCarrier R => n) (ResidueGeometry.PrimeFieldClosure p)
+  set U := aevalIdentity p (fun _ : RadicalSystemVar R => n) (ResidueGeometry.PrimeFieldClosure p)
   have hg : WittVector.truncate n (WittVector.map (subfieldInProof_50 p n R F).toRingHom
       (aevalIdentity p (fun _ : Option (Fin 3) => n) (ResidueGeometry.PrimeFieldClosure p) none)) =
       WittVector.truncate n (subfieldInProof_19 p n R F (Sum.inl 0)) := by
@@ -208,28 +208,28 @@ variable (p : ℕ) [Fact p.Prime]
 
 theorem coeffMemSubmoduleDep_21 (n : ℕ) {j : ℕ} (hj : j < n) :
     (wittVectorSubfield_13 p n).coeff j ∈
-      submoduleDep_2 p (fun _ : Option (Fin 3) => n) (ResidueGeometry.PrimeFieldClosure p) arithmeticRoth_55 ((p : ℝ) ^ (j + 1) / (p : ℝ) ^ n) := by
-  have h1 : IsWeightedHomogeneous arithmeticRoth_124 (X (some 2) : MvPolynomial (Option (Fin 3)) ℤ) 1 := by
-    simpa [arithmeticRoth_124] using isWeightedHomogeneous_X ℤ arithmeticRoth_124 (some 2 : Option (Fin 3))
-  have h2 : IsWeightedHomogeneous arithmeticRoth_124 (X none : MvPolynomial (Option (Fin 3)) ℤ) 1 := by
-    simpa [arithmeticRoth_124] using isWeightedHomogeneous_X ℤ arithmeticRoth_124 (none : Option (Fin 3))
-  have h := submoduleDepMemRestrictSupportIff p (Option (Fin 3)) arithmeticRoth_124 n 1 j _ (h1.sub h2) hj
+      submoduleDep_2 p (fun _ : Option (Fin 3) => n) (ResidueGeometry.PrimeFieldClosure p) weightNoneTwo ((p : ℝ) ^ (j + 1) / (p : ℝ) ^ n) := by
+  have h1 : IsWeightedHomogeneous natWeightNoneTwo (X (some 2) : MvPolynomial (Option (Fin 3)) ℤ) 1 := by
+    simpa [natWeightNoneTwo] using isWeightedHomogeneous_X ℤ natWeightNoneTwo (some 2 : Option (Fin 3))
+  have h2 : IsWeightedHomogeneous natWeightNoneTwo (X none : MvPolynomial (Option (Fin 3)) ℤ) 1 := by
+    simpa [natWeightNoneTwo] using isWeightedHomogeneous_X ℤ natWeightNoneTwo (none : Option (Fin 3))
+  have h := submoduleDepMemRestrictSupportIff p (Option (Fin 3)) natWeightNoneTwo n 1 j _ (h1.sub h2) hj
   have e1 : aeval (aevalIdentity p (fun _ : Option (Fin 3) => n) (ResidueGeometry.PrimeFieldClosure p))
       (X (some 2) - X none : MvPolynomial (Option (Fin 3)) ℤ) = wittVectorSubfield_13 p n := by
     simp [wittVectorSubfield_13]
-  have e2 : (fun l => (arithmeticRoth_124 l : ℝ)) = arithmeticRoth_55 := by
+  have e2 : (fun l => (natWeightNoneTwo l : ℝ)) = weightNoneTwo := by
     funext l
-    simp only [arithmeticRoth_124, arithmeticRoth_55]
+    simp only [natWeightNoneTwo, weightNoneTwo]
     split_ifs <;> simp
   rw [e1, e2, Nat.cast_one, one_mul] at h
   exact h
 
-theorem exists_liftImpl (n R t : ℕ) (F : MvPolynomial (Fin 2) ℤ) {B : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n)}
-    (hB : B ∈ idealDep_2 p (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n) n (wittVectorSubfield_2 p n F) t) :
-    ∃ Q ∈ submoduleDep_3 p (fun _ : Option (Fin 3) => n) (ResidueGeometry.PrimeFieldClosure p) arithmeticRoth_55 t,
+theorem exists_liftImpl (n R t : ℕ) (F : MvPolynomial (Fin 2) ℤ) {B : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n)}
+    (hB : B ∈ idealDep_2 p (ResidueGeometry.PrimeFieldClosure p) (pairDep n) n (wittVectorSubfield_2 p n F) t) :
+    ∃ Q ∈ submoduleDep_3 p (fun _ : Option (Fin 3) => n) (ResidueGeometry.PrimeFieldClosure p) weightNoneTwo t,
       subfieldInProof_50 p n R F Q = subfieldInProof_27 p n R B := by
-  have hnn : ∀ l, 0 ≤ arithmeticRoth_55 l := fun l => by
-    simp only [arithmeticRoth_55]
+  have hnn : ∀ l, 0 ≤ weightNoneTwo l := fun l => by
+    simp only [weightNoneTwo]
     split_ifs <;> norm_num
   induction hB using Submodule.span_induction with
   | mem x hx =>
@@ -238,7 +238,7 @@ theorem exists_liftImpl (n R t : ℕ) (F : MvPolynomial (Fin 2) ℤ) {B : idealM
     · rw [SubalgebraMatrixCondition_3.as_sum, map_sum]
       refine Submodule.sum_mem _ fun a ha => ?_
       have hm := monomialMemSubmoduleDep_7 p (ev (ResidueGeometry.PrimeFieldClosure p) (fun _ : Unit => n) (fun _ => wittVectorSubfield_13 p n))
-        (ω := 1) (ω' := arithmeticRoth_55) (fun v => by
+        (ω := 1) (ω' := weightNoneTwo) (fun v => by
           have e : ev (ResidueGeometry.PrimeFieldClosure p) (fun _ : Unit => n) (fun _ => wittVectorSubfield_13 p n) (X v) =
               (wittVectorSubfield_13 p n).coeff v.1.2 := aeval_X _ _
           rw [e]
@@ -263,7 +263,7 @@ theorem exists_liftImpl (n R t : ℕ) (F : MvPolynomial (Fin 2) ℤ) {B : idealM
   | smul c x _ hx =>
     obtain ⟨Q, hQ, hQx⟩ := hx
     refine ⟨subfieldInProof_106 p n c * Q, ?_, ?_⟩
-    · have h0 : subfieldInProof_106 p n c ∈ submoduleDep_3 p (fun _ : Option (Fin 3) => n) (ResidueGeometry.PrimeFieldClosure p) arithmeticRoth_55 0 :=
+    · have h0 : subfieldInProof_106 p n c ∈ submoduleDep_3 p (fun _ : Option (Fin 3) => n) (ResidueGeometry.PrimeFieldClosure p) weightNoneTwo 0 :=
         depIffSupport_3.2 fun b _ => degreeNonneg hnn b
       simpa using mulMemDep_4 h0 hQ
     · rw [map_mul, ← AlgHom.comp_apply, subfieldIdentity_40, hQx, smul_eq_mul, map_mul]
@@ -274,8 +274,8 @@ theorem existsLiftSupport : PrimeMvPolynomialCondition_62 := by
   intro p _ n d t R F A E hF hA isIntegralInProof_181
   classical
   obtain ⟨Q, elimInProof_170, hOneLeMul_3⟩ := exists_liftImpl p n R t F isIntegralInProof_181
-  set MvPolynomialIsAlgClosedCondition := ∑ a ∈ Q.support.filter (fun a => asIdealEqP p (arithmeticRoth_45 d) a = E), monomial a (Q.coeff a) with hMulEqMulComm
-  set supportFilter_10 := ∑ a ∈ Q.support.filter (fun a => ¬ asIdealEqP p (arithmeticRoth_45 d) a = E), monomial a (Q.coeff a) with negYInProof
+  set MvPolynomialIsAlgClosedCondition := ∑ a ∈ Q.support.filter (fun a => asIdealEqP p (weightDNoneTwo d) a = E), monomial a (Q.coeff a) with hMulEqMulComm
+  set supportFilter_10 := ∑ a ∈ Q.support.filter (fun a => ¬ asIdealEqP p (weightDNoneTwo d) a = E), monomial a (Q.coeff a) with negYInProof
   have hsplit : Q = MvPolynomialIsAlgClosedCondition + supportFilter_10 := by
     rw [hMulEqMulComm, negYInProof, Finset.sum_filter_add_sum_filter_not]
     exact Q.as_sum
@@ -283,14 +283,14 @@ theorem existsLiftSupport : PrimeMvPolynomialCondition_62 := by
   have hsupp : ∀ (a : ProjectiveVarietiesCondition (fun _ : Option (Fin 3) => n)) (c : ResidueGeometry.PrimeFieldClosure p),
       ∀ b ∈ (monomial a c : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (fun _ : Option (Fin 3) => n)).support, b = a :=
     fun a c b hb => Finset.mem_singleton.1 (support_monomial_subset hb)
-  have hPowEqOneLePow_56 : MvPolynomialIsAlgClosedCondition ∈ submoduleDep_2 p (fun _ : Option (Fin 3) => n) (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_45 d) E := by
+  have hPowEqOneLePow_56 : MvPolynomialIsAlgClosedCondition ∈ submoduleDep_2 p (fun _ : Option (Fin 3) => n) (ResidueGeometry.PrimeFieldClosure p) (weightDNoneTwo d) E := by
     rw [hMulEqMulComm]
     refine Submodule.sum_mem _ fun a ha => ?_
     rw [depIffSupport_2]
     intro b hb
     rw [hsupp a _ b hb]
     exact (Finset.mem_filter.1 ha).2
-  have hSubmoduleDepEqBy_12 : MvPolynomialIsAlgClosedCondition ∈ submoduleDep_3 p (fun _ : Option (Fin 3) => n) (ResidueGeometry.PrimeFieldClosure p) arithmeticRoth_55 t := by
+  have hSubmoduleDepEqBy_12 : MvPolynomialIsAlgClosedCondition ∈ submoduleDep_3 p (fun _ : Option (Fin 3) => n) (ResidueGeometry.PrimeFieldClosure p) weightNoneTwo t := by
     rw [hMulEqMulComm]
     refine Submodule.sum_mem _ fun a ha => ?_
     rw [depIffSupport_3]
@@ -299,23 +299,23 @@ theorem existsLiftSupport : PrimeMvPolynomialCondition_62 := by
     exact depIffSupport_3.1 elimInProof_170 a (Finset.mem_filter.1 ha).1
   refine ⟨MvPolynomialIsAlgClosedCondition, Submodule.mem_inf.2 ⟨hPowEqOneLePow_56, hSubmoduleDepEqBy_12⟩, ?_⟩
   have hA3 : subfieldInProof_27 p n R A ∈
-      submoduleDep_2 p (fun _ : ArithmeticRothCarrier R => n) (ResidueGeometry.PrimeFieldClosure p) (fun l => (inlInProof_51 R d l : ℝ)) E := by
+      submoduleDep_2 p (fun _ : RadicalSystemVar R => n) (ResidueGeometry.PrimeFieldClosure p) (fun l => (inlInProof_51 R d l : ℝ)) E := by
     refine submoduleDepMembership_24 p (subfieldInProof_27 p n R) (ω := 1) (fun v => ?_) hA
     obtain ⟨⟨i, j⟩, hj⟩ := v
     have hw : (inlInProof_51 R d (inlCastSucc R i) : ℝ) = 1 := by
       fin_cases i <;> simp [inlInProof_51, inlCastSucc, Fin.ext_iff]
     have hx : subfieldInProof_27 p n R (X ⟨(i, j), hj⟩) =
-        X (R := ResidueGeometry.PrimeFieldClosure p) (σ := elimInr (fun _ : ArithmeticRothCarrier R => n)) ⟨(inlCastSucc R i, j), hj⟩ :=
+        X (R := ResidueGeometry.PrimeFieldClosure p) (σ := elimInr (fun _ : RadicalSystemVar R => n)) ⟨(inlCastSucc R i, j), hj⟩ :=
       rename_X (R := ResidueGeometry.PrimeFieldClosure p) _ _
     have key := depMembership_12 p (K := ResidueGeometry.PrimeFieldClosure p) (fun l => (inlInProof_51 R d l : ℝ))
-      (dep := fun _ : ArithmeticRothCarrier R => n) ⟨(inlCastSucc R i, j), hj⟩
+      (dep := fun _ : RadicalSystemVar R => n) ⟨(inlCastSucc R i, j), hj⟩
     rw [hx]
     convert key using 2
     show (1 : Fin 2 → ℝ) i * _ = (inlInProof_51 R d (inlCastSucc R i) : ℝ) * _
     rw [hw]
     rfl
   have hSubfieldMembership_3 : subfieldInProof_50 p n R F MvPolynomialIsAlgClosedCondition ∈
-      submoduleDep_2 p (fun _ : ArithmeticRothCarrier R => n) (ResidueGeometry.PrimeFieldClosure p) (fun l => (inlInProof_51 R d l : ℝ)) E :=
+      submoduleDep_2 p (fun _ : RadicalSystemVar R => n) (ResidueGeometry.PrimeFieldClosure p) (fun l => (inlInProof_51 R d l : ℝ)) E :=
     submoduleDepMembership_24 p (subfieldInProof_50 p n R F) hgr hPowEqOneLePow_56
   have hRestrictSupportMembership : subfieldInProof_50 p n R F supportFilter_10 ∈ restrictSupport (ResidueGeometry.PrimeFieldClosure p)
       {b | asIdealEqP p (fun l => (inlInProof_51 R d l : ℝ)) b ≠ E} := by

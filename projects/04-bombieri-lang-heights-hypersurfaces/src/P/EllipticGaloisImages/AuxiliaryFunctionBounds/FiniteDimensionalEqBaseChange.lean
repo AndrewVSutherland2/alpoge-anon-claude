@@ -41,14 +41,14 @@ theorem xMemFieldRange (hU : WeierstrassCurvePeriodPairCondition) (pointInProof_
   obtain ⟨isOfFinOrderInProof_8, isPrimitiveRoot_16⟩ := HasEnoughRootsOfUnity.exists_primitiveRoot (AlgebraicClosure K) p
   have hint : ∀ z : AlgebraicClosure K, IsIntegral K z := fun z => Algebra.IsIntegral.isIntegral z
   let f : Polynomial K := minpoly K isOfFinOrderInProof_8 * ∏ i, ∏ v, toAffinePoint_8 (K := K) (e i v)
-  have rEqZero : f ≠ 0 := mul_ne_zero (minpoly.ne_zero (hint _)) (Finset.prod_ne_zero_iff.mpr
+  have argumentInProof_438 : f ≠ 0 := mul_ne_zero (minpoly.ne_zero (hint _)) (Finset.prod_ne_zero_iff.mpr
     fun i _ => Finset.prod_ne_zero_iff.mpr fun v _ => oneNeZeroMulNeZero hint _)
   have hcoord : ∀ i v, toAffinePoint_8 (K := K) (e i v) ∣ f := fun i v =>
     dvd_mul_of_dvd_right ((Finset.dvd_prod_of_mem _ (Finset.mem_univ v)).trans
       (Finset.dvd_prod_of_mem (fun i => ∏ v, toAffinePoint_8 (K := K) (e i v)) (Finset.mem_univ i))) _
   let L := IntermediateField.adjoin K (f.rootSet (AlgebraicClosure K))
   have hL : ∀ z, minpoly K z ∣ f → z ∈ L := fun z hz => IntermediateField.subset_adjoin K _
-    (Polynomial.mem_rootSet.mpr ⟨rEqZero, Polynomial.aeval_eq_zero_of_dvd_aeval_eq_zero hz
+    (Polynomial.mem_rootSet.mpr ⟨argumentInProof_438, Polynomial.aeval_eq_zero_of_dvd_aeval_eq_zero hz
       (minpoly.aeval K z)⟩)
   have hsplit : Polynomial.IsSplittingField K L f :=
     IntermediateField.adjoin_rootSet_isSplittingField (IsAlgClosed.splits _)

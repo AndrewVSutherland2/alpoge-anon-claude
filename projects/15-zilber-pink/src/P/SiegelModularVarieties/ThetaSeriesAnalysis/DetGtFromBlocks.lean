@@ -19,7 +19,7 @@ theorem detGtFromBlocks {D H Ψ : submoduleInProof_9 g → Pt g} (hD : PrimrecCo
   have N := (nonnegativeBound_4 g).2
   obtain ⟨d, A⟩ := (tm g 0 0 0 0).2.2.2 D fun i j => by simpa using ((hD.up tm).le tm : PrimrecConstCondition (-1) 0 0 D) i j
   have A' : PrimrecConstCondition 1 0 0 fun v => (1 + D v)⁻¹ := fun i j => mono tm (A i j) fun _ _ => by
-    simpa using show (2 : ℝ) ≤ nonnegativeInProof g by linarith
+    simpa using show (2 : ℝ) ≤ siegelSetConst g by linarith
   have τ : PrimrecConstCondition 3 0 1 (sym (g := g)) := .polynomialIdentity_2 tm (n := 2) (κ := 3) (by linarith) fun i j => by
     simpa [zpow_ofNat, mul_assoc] using (tm g 0 0 0 0).2.1 i j
   have σ : PrimrecConstCondition 4 1 0 fun v => sym v + Ψ v :=

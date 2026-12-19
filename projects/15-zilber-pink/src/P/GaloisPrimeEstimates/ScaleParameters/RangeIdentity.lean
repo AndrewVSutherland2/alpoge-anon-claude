@@ -24,8 +24,8 @@ private theorem TendstoFinsetSumCondition.expMembership_5 (g : TendstoFinsetSumC
 private theorem TendstoFinsetSumCondition.iEqJ_3 (g : TendstoFinsetSumCondition) {i i' : ℕ} {μ : ℝ} (h : μ ∈ g.tendstoGtElimDistinct i) (h' : μ ∈ g.tendstoGtElimDistinct i') :
     i = i' := by
   have key : ∀ {k l : ℕ}, k < l → μ ∈ g.tendstoGtElimDistinct k → μ ∈ g.tendstoGtElimDistinct l → False := by
-    intro k l existsDenCast hk hl
-    have hKlEqLog : ((k : ℝ) + 1) ≤ l := by exact_mod_cast existsDenCast
+    intro k l argumentInProof_398 hk hl
+    have hKlEqLog : ((k : ℝ) + 1) ≤ l := by exact_mod_cast argumentInProof_398
     have : g.β * Real.exp ((k + 1) * g.η) ≤ g.β * Real.exp (l * g.η) :=
       mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right hKlEqLog g.hValuePos_2.le))
         g.hValuePos.le

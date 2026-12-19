@@ -10,7 +10,7 @@ import P.FaltingsHeightBounds.ThetaCongruenceSubgroups.HcongEqZeroOrPos2
 import P.FaltingsHeightBounds.ThetaCongruenceSubgroups.ExpSucc
 import P.FaltingsHeightBounds.ThetaCongruenceSubgroups.LtOfLtOfLeMinLeRight
 import P.FaltingsHeightBounds.ThetaCongruenceSubgroups.EqZeroOrPosExp
-import P.FaltingsHeightBounds.ThetaCongruenceSubgroups.MatrixSiegel2
+import P.FaltingsHeightBounds.ThetaCongruenceSubgroups.ThetaMultiplierSqFourOfGenerators
 import P.FaltingsHeightBounds.ThetaCongruenceSubgroups.DvdTransCast
 import P.FaltingsHeightBounds.ThetaCongruenceSubgroups.HframeAck
 import P.FaltingsHeightBounds.ThetaCongruenceSubgroups.UnfoldLeMin
@@ -34,15 +34,15 @@ theorem valuePos_70 :
   valuePos_142 hcongEqZeroOrPos_2
     hcongMatrix_3
 
-theorem hcongHunitMatrixSiegel (hInj : MatrixSiegelCondition_18)
-    (hnz : MatrixSiegelCondition_3) : ArithmeticAbelianHeightsCondition_142 :=
-  hcongHunit hcongIsUnitIffNeZero_2 matrixSiegel_6
+theorem thetaFactorSq_mul_det_eq_one (hInj : ThetaFiberIsLatticeCosetEven)
+    (hnz : ThetaVectorNeZeroEven) : ArithmeticAbelianHeightsCondition_142 :=
+  hcongHunit hcongIsUnitIffNeZero_2 thetaMultiplierSq_four_of_generators
     dvdTransCast hcongDvdTrans hInj hnz
 
-theorem valuePos_61 (hInj : MatrixSiegelCondition_18)
-    (hnz : MatrixSiegelCondition_3) :
+theorem valuePos_61 (hInj : ThetaFiberIsLatticeCosetEven)
+    (hnz : ThetaVectorNeZeroEven) :
     ∀ g : ℕ, 0 < 12 ∧ ThetaEmbeddingBounds.MatrixSymplecticGroupCondition_3 g 12 :=
-  valuePos_125 hcongIsUnitIffNeZero_2 matrixSiegel_6
+  valuePos_125 hcongIsUnitIffNeZero_2 thetaMultiplierSq_four_of_generators
     dvdTransCast hcongDvdTrans hInj hnz
 
 theorem expSuccUnfoldExp : MinFactorialAckCondition :=

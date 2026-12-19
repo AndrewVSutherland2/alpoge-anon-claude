@@ -9,7 +9,7 @@ open NumberField Module IntermediateField IsLocalRing IsDedekindDomain.HeightOne
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.Field.LaurentSeriesOrderTheory
-open GenusImpl GenusImpl.NormalForms PlaneCurves.NumberFieldMvPolynomialCondition_88
+open PointedCurveNormalForms PointedCurveNormalForms.NormalForms PlaneCurves.NumberFieldMvPolynomialCondition_88
 
 section
 variable {R S : Type} [CommRing R] [CommRing S] (ρ : R →+* S)
@@ -107,7 +107,7 @@ private theorem finrankEqMul (s : NormedAddCommGroupInnerProduct_4) (hg : 0 < g)
   obtain rfl : φ = ψ y := j.toRingHom.injective (hφ.trans (hψ y).symm)
   rw [finrankIdentity_3 ψ inj div, rank]
 
-private theorem injDiv (s : NormedAddCommGroupInnerProduct_4) (algebraicIndependentIdentity : valuationInProof) (degreeLeGenus : CastPosDefCondition) (hg : 0 < g) (O : ValuationSubring k)
+private theorem injDiv (s : NormedAddCommGroupInnerProduct_4) (argumentInProof_448 : valuationInProof) (degreeLeGenus : CastPosDefCondition) (hg : 0 < g) (O : ValuationSubring k)
     [PerfectField (ResidueField O)] {w : AbsoluteValue k ℝ} (hO : ∀ a, a ∈ O ↔ w a ≤ 1) {D : MvPolynomialPolynomialConstBallData O g} (hD : D.IsAdmissibleImpl)
     (closed : IsIntegrallyClosed (D.map (residue O)).ring) {j : K →ₐ[k] k⸨X⸩}
     (mvPolynomialEqEval : SubringClosureCondition j (D.map O.subtype).ring) : ValuationSubringAlgebraMapCondition_6 K g w := by
@@ -116,7 +116,7 @@ private theorem injDiv (s : NormedAddCommGroupInnerProduct_4) (algebraicIndepend
   letI : Algebra (D.map O.subtype).ring K := ψ.toRingHom.toAlgebra
   haveI : FaithfulSMul (D.map O.subtype).ring K := (faithfulSMul_iff_algebraMap_injective _ _).2 inj
   haveI : IsFractionRing (D.map O.subtype).ring K := .of_field _ _ div
-  obtain ⟨V, red, ker, H⟩ := algebraicIndependentIdentity k K O g D hD
+  obtain ⟨V, red, ker, H⟩ := argumentInProof_448 k K O g D hD
   obtain ⟨valid, -, -, mem, -⟩ := (s.genusInProof O g D hD).2.2.2.2.2.1 k O.subtype
   obtain ⟨valid', -, -, mem', -⟩ := (s.genusInProof O g D hD).2.2.2.2.2.1 _ (residue O)
   have lift : ∀ y ∈ D.ring, ∃ h : V, j h = y.map O.subtype ∧ red h = y.map (residue O) := fun y hy => by
@@ -196,7 +196,7 @@ private theorem injDiv (s : NormedAddCommGroupInnerProduct_4) (algebraicIndepend
     rw [← e', algebraMapEqHahnSeries, HahnSeries.coeff_single_of_ne (by omega)] at one
     exact zero_ne_one one
 
-theorem cellsRootIff_4 (cells : TopIntSmulSubData) (algebraicIndependentIdentity : valuationInProof) (degreeLeGenus : CastPosDefCondition) : NumberFieldSubalgebraCondition_9 := by
+theorem cellsRootIff_4 (cells : TopIntSmulSubData) (argumentInProof_448 : valuationInProof) (degreeLeGenus : CastPosDefCondition) : NumberFieldSubalgebraCondition_9 := by
   intro F _ _ g A hg hA
   have s := cells.rootIff
   obtain ⟨C, Φ, hC, -, -, discr, -, hΦ, good⟩ := cells.extensionsInProof_4 F g A hg hA
@@ -213,15 +213,15 @@ theorem cellsRootIff_4 (cells : TopIntSmulSubData) (algebraicIndependentIdentity
     have h := isIntegrallyClosedInProof_5 s.genusInProof _ hC ((discr _ (algebraMap F (AlgebraicClosure F))).1 ⟨(), by simp⟩)
     rw [← hΦ] at h
     exact .of_equiv (Φ.subalgebraMap A).symm.toRingEquiv
-  obtain ⟨genusImpl, order, regular⟩ := degreeLeGenus F _ g _ A hA.2 closed mvPolynomialEqEval
-  refine ⟨_, inferInstance, inferInstance, _, genusImpl, order, regular, fun w hw => ?_⟩
+  obtain ⟨argumentInProof_179, order, regular⟩ := degreeLeGenus F _ g _ A hA.2 closed mvPolynomialEqEval
+  refine ⟨_, inferInstance, inferInstance, _, argumentInProof_179, order, regular, fun w hw => ?_⟩
   obtain ⟨O, D, μ, Ψ, hO, hD, logLam, iso⟩ := good w hw
   let τ : O →+* valuationSubringAtPrime F w.maximalIdeal :=
     O.subtype.codRestrict _ fun a => (valuationSubringAtPrimeIff w _).2 ((hO _).1 a.2)
   have valid := ((s.genusInProof O g D hD).2.2.2.2.2.1 _ τ).1
   haveI := isLocalRingResidueField_2 w
   let κ := ResidueField (valuationSubringAtPrime F w.maximalIdeal)
-  refine injDiv s algebraicIndependentIdentity degreeLeGenus hg _ (valuationSubringAtPrimeIff w) valid (isIntegrallyClosedInProof_5 s.genusInProof
+  refine injDiv s argumentInProof_448 degreeLeGenus hg _ (valuationSubringAtPrimeIff w) valid (isIntegrallyClosedInProof_5 s.genusInProof
     (algebraMap κ (AlgebraicClosure κ)) ((s.genusInProof _ g _ valid).2.2.2.2.2.1 _ _).1
       ((logLam _ (((algebraMap κ (AlgebraicClosure κ)).comp (residue _)).comp τ)).1
         ⟨(), (map_one _).trans_ne one_ne_zero⟩)) (j := (Φ.trans Ψ).toAlgHom.comp (adjoin F (A : Set F⸨X⸩)).val) ?_

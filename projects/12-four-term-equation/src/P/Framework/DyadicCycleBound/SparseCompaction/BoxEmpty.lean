@@ -46,7 +46,7 @@ def SubmoduleCardCondition_4 (s α a : ℕ) (f : (zMod T → ι → F) → submo
 def submoduleInProof_87 {Q J submoduleSubmonoidEnd Kv : Type} [Fintype Q] (x : zMod T → Q × J × ((Bool ⊕ submoduleSubmonoidEnd) ⊕ Kv) → F) : submoduleInProof_3 :=
   ∏ g, ∏ q, PrImpl fun p => x g (q, p)
 def submoduleInProof_148 {Q J submoduleSubmonoidEnd Kv : Type} [Fintype Q] (x : zMod T → Q × J × (submoduleSubmonoidEnd ⊕ Kv) → F) : submoduleInProof_3 :=
-  ∏ g, ∏ q, DeductionImpl fun p => x g (q, p)
+  ∏ g, ∏ q, functionalDependenceIndicator fun p => x g (q, p)
 def submoduleInProof_93 {J submoduleSubmonoidEnd Kv : Type} (x : zMod T → J × ((Bool ⊕ submoduleSubmonoidEnd) ⊕ Kv) → F) : submoduleInProof_3 :=
   PrImpl (J := zMod T × J) fun p => x p.1.1 (p.1.2, p.2)
 def both (f : (zMod T → ι → F) → submoduleInProof_3) (g : (zMod T → κ → F) → submoduleInProof_3) (x : zMod T → ι ⊕ κ → F) : submoduleInProof_3 :=
@@ -110,7 +110,7 @@ lemma Box.mono (H : Box frameInProof h i p f) (e : p.Le q) (hF : frameInProof.Fl
 lemma Box.congr {f'} (H : Box frameInProof h i p f) (e : ∀ x, f' x = f x) : Box frameInProof h i p f' := by rwa [funext e]
 lemma Box.subringLinearMap (H : @ArgCondition Val.aevalEqZero_2 _ _ s α f) (hf : ∀ x, SignTypeExactsCondition (f x)) : Box frameInProof h i ⟨0, 0, s, α, 0⟩ f :=
   ⟨Empty, inferInstance, fun x => f fun g j => x g (.inl j), by simp, (StarCastGtCondition.liftVal H).supportEqAlgebraMap _,
-    fun x => ⟨by simpa using (hf _).filterLeB, (hf _).maxWronskianRatio⟩, fun c _ =>
+    fun x => ⟨by simpa using (hf _).filterLeB, (hf _).epImpl⟩, fun c _ =>
       (SubmoduleSpanCondition_3.reflImpl _).congr (fun _ _ _ => rfl) fun z a b => by simp [algebraicIndependentAlgebraic, Subsingleton.elim a b]⟩
 
 section
@@ -178,7 +178,7 @@ lemma Box.use (H : SubmoduleCardCondition_4 s α a f g) (H' : Box frameInProof h
     ext (j | j) <;> rfl
   refine (Box.primesENNRealLeX (e := 0) (m := 0) (fun x => L fun g => x g ∘ ρ) (fun x => r (x ∘ ρ))
     (fun j => (hr j).supportEqAlgebraMap ρ) ((StarCastGtCondition.liftVal hL).supportEqAlgebraMap ρ)
-    (fun x => ⟨by simpa using (hs _).filterLeB, (hs _).maxWronskianRatio⟩)
+    (fun x => ⟨by simpa using (hs _).filterLeB, (hs _).epImpl⟩)
     (fun c _ => (SubmoduleSpanCondition_3.reflImpl _).congr (fun _ _ _ => rfl) fun z a b => ?_) H').boxFrame_2 ?_ (add_comm _ _)
   · simp only [hElimIdentity_5, e z, Subsingleton.elim a b, oneIdentity_4, mul_one]
   · change 0 + p.maxWronskianRatio ≤ p.maxWronskianRatio + 0 ∧ 0 + card A + p.cm ≤ p.cm + a ∧ s + card A + p.s ≤ p.s + (s + a) ∧
@@ -218,7 +218,7 @@ lemma Box.mvPolynomialIdentity_6 (H : Box frameInProof h i p f) (S : Type) [Fint
       (fun g j => algebraicIndependentAlgebraic z a b g (ρ j)) = algebraicIndependentAlgebraic z (E a).1 (E b).1 := by
     ext g (j | ⟨_ | _, s⟩) <;> rfl
   refine ⟨fun x => B (fun g j => x g (ρ j)) * adjoinEqTop ((fun g (s : R) => x g (.inr (false, e (.inr s)))) =
-    fun g s => x g (.inr (true, e (.inr s)))), ?_, fun x => ⟨?_, (hn _).2.mul (SignTypeExactsCondition.adjoinEqTop _).maxWronskianRatio⟩, fun c hc => ?_⟩
+    fun g s => x g (.inr (true, e (.inr s)))), ?_, fun x => ⟨?_, (hn _).2.mul (SignTypeExactsCondition.adjoinEqTop _).epImpl⟩, fun c hc => ?_⟩
   · exact ((hB.supportEqAlgebraMap ρ).mul (cardInProof_62 _ _)).mono (Nat.add_le_add_left (Fintype.card_subtype_le _) _) le_rfl
       fun _ _ => rfl
   · exact mulLePow_9 (m := 0) (hn _).1 (by simpa using oneBound_3 _)

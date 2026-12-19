@@ -4,7 +4,7 @@ import P.PureShimuraBounds.ZariskiClosureBounds.term
 set_option autoImplicit false
 noncomputable section
 namespace PureShimuraBounds.SubgroupEquivSubCondition
-open PureShimura PureShimura.BinaryPolynomialImpl PureShimura.BinaryPolynomialImpl.W Matrix PureShimura.L PureShimuraBounds.K
+open PureShimura PureShimura.MatrixLieAlgebras PureShimura.MatrixLieAlgebras.W Matrix PureShimura.L PureShimuraBounds.K
 open PureShimura.Lie (colIdentity)
 
 section

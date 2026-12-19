@@ -28,7 +28,7 @@ theorem valuationSubringIsLocalRing : SpanConditionPointsCondition_2 := by
     exact key j
   have hspanImpl : Submodule.span F (Set.range N) = ⊤ := by
     by_contra hNeInProof
-    obtain ⟨f, rEqZero, hf⟩ := Submodule.exists_le_ker_of_lt_top _ (lt_top_iff_ne_top.2 hNeInProof)
+    obtain ⟨f, argumentInProof_438, hf⟩ := Submodule.exists_le_ker_of_lt_top _ (lt_top_iff_ne_top.2 hNeInProof)
     have hfx : ∀ x : Fin q → F, f x = ∑ j, x j * f (Pi.single j 1) := fun x => by
       conv_lhs => rw [← Finset.univ_sum_single x]
       simp only [map_sum]
@@ -41,7 +41,7 @@ theorem valuationSubringIsLocalRing : SpanConditionPointsCondition_2 := by
       have : f (N a) = 0 := hf (Submodule.subset_span ⟨a, rfl⟩)
       rw [hfx] at this
       simpa only [mul_comm] using this
-    exact rEqZero (LinearMap.ext fun x => by rw [hfx x]; simp [congrFun hz])
+    exact argumentInProof_438 (LinearMap.ext fun x => by rw [hfx x]; simp [congrFun hz])
   obtain ⟨κ, a, -, hspImpl, hli⟩ := exists_linearIndependent' F N
   have hspImpl_2 : ⊤ ≤ Submodule.span F (Set.range (N ∘ a)) := by rw [hspImpl, hspanImpl]
   let e : Fin q ≃ κ := (Pi.basisFun F (Fin q)).indexEquiv (Module.Basis.mk hli hspImpl_2)

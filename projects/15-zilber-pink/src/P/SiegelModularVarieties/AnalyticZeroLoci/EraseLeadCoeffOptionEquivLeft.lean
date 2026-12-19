@@ -9,12 +9,12 @@ noncomputable section
 namespace PureShimuraBounds.Z.EraseLeadNatDegreeLeAuxEraseLeadTheory
 open MvPolynomial PureShimura.Z PureShimuraBounds.IdealMvPolynomialCondition_6 SiegelModularVarieties.IntegralClosureBounds.hMap_9
 open SiegelOptimalBounds (E rBound addIdentity_3)
-open SiegelModularVarieties.IntegralClosureBounds (submoduleInProof_10 mvPolynomialInProof_8 colIdentityMemValuationSubring BinaryPolynomialImpl subIff Indep)
+open SiegelModularVarieties.IntegralClosureBounds (submoduleInProof_10 mvPolynomialInProof_8 colIdentityMemValuationSubring GrowthBoundOfCoeffBound subIff Indep)
 open SiegelModularVarieties.F (AlgebraicNumbersImpl)
 variable {σ ι τ : Type} {T : σ → ℂ} {a z : ℂ} {R Y : ℕ}
 
 def frameInProof (T : σ → ℂ) (a : ℂ) (Y : ℕ) : Prop := ∃ c : ℂ, c ≠ 0 ∧ subringInProof_5 T c Y ∧ subringInProof_5 T (c * a) Y
-theorem finrankIdentity (hY : SiegelOptimalBounds.ContainsSpecialLinearImpl Y) {q : Polynomial (MvPolynomial σ ℤ)} (d : q.natDegree ≤ Y) (h : ∀ k, submoduleInProof_10 (q.coeff k) Y (2 ^ Y))
+theorem finrankIdentity (hY : SiegelOptimalBounds.IsLarge Y) {q : Polynomial (MvPolynomial σ ℤ)} (d : q.natDegree ≤ Y) (h : ∀ k, submoduleInProof_10 (q.coeff k) Y (2 ^ Y))
     (e : q.eval₂ (mvPolynomialInProof_8 T) a = 0) (n : q.map (mvPolynomialInProof_8 T) ≠ 0) : frameInProof T a (E 1 Y) := by
   induction c : q.support.card using Nat.strong_induction_on generalizing q with | _ m ih =>
   by_cases l : mvPolynomialInProof_8 T q.leadingCoeff = 0
@@ -29,7 +29,7 @@ theorem finrankIdentity (hY : SiegelOptimalBounds.ContainsSpecialLinearImpl Y) {
     exacts [matrixMvPolynomial_17, h k]
   · exact ⟨_, l, (adjoinIffIdeal hY (h _)).up 1, lead hY d h e⟩
 theorem frameInProof.mono {Y' : ℕ} (h : frameInProof T a Y) (l : Y ≤ Y') : frameInProof T a Y' := h.imp fun _ h => ⟨h.1, h.2.1.mono l, h.2.2.mono l⟩
-theorem frameInProof_85 (hY : SiegelOptimalBounds.ContainsSpecialLinearImpl Y) (h : IsAlgebraicSubringCondition Y a) : frameInProof T a (E 1 Y) := by
+theorem frameInProof_85 (hY : SiegelOptimalBounds.IsLarge Y) (h : IsAlgebraicSubringCondition Y a) : frameInProof T a (E 1 Y) := by
   obtain ⟨P, P0, d, h, e⟩ := h
   have u : (mvPolynomialInProof_8 T).comp C = algebraMap ℤ ℂ := RingHom.ext_int _ _
   refine finrankIdentity hY (q := P.map C) (Polynomial.natDegree_map_le.trans d) (fun k => ?_) (by rw [Polynomial.eval₂_map, u]; exact e) ?_
@@ -56,7 +56,7 @@ theorem aevalIdentity_17 (p3Impl : subIff) (n : ℕ) {Q : MvPolynomial (Option �
         (v ▸ mt Polynomial.natDegree_eq_zero_of_derivative_eq_zero l.ne') o
     · exact ⟨Q, h.mono le_rfl (le_mul_of_one_le_left b (powBoundInProof_73 _)), e, o⟩
 variable [Fintype σ] [Fintype ι] [Fintype τ]
-theorem den (hY : SiegelOptimalBounds.ContainsSpecialLinearImpl Y) (c : Fintype.card τ ≤ Y) {u : τ → ℂ} (h : ∀ i, frameInProof T (u i) Y) :
+theorem den (hY : SiegelOptimalBounds.IsLarge Y) (c : Fintype.card τ ≤ Y) {u : τ → ℂ} (h : ∀ i, frameInProof T (u i) Y) :
     ∃ Δ : ℂ, Δ ≠ 0 ∧ ∀ o : Option τ, subringInProof_5 T (o.elim Δ fun i => Δ * u i) (E 2 Y) := by
   classical
   choose f pairIdentity f1 f2 using h
@@ -67,7 +67,7 @@ theorem den (hY : SiegelOptimalBounds.ContainsSpecialLinearImpl Y) (c : Fintype.
   · exact (p _).up 1
   · rw [Option.elim_some, ← Finset.prod_erase_mul _ _ (Finset.mem_univ i), mul_assoc]
     exact (p _).mul (hY.E 1) ((f2 i).up 1)
-theorem pNeNatDegree (g : SiegelOptimalBounds.ContainsSpecialLinearImpl R) (c : Fintype.card ι ≤ R) {x : ι → ℂ} (hx : ∀ i, frameInProof T (x i) (E 2 R)) {P : MvPolynomial (ι ⊕ Unit) ℂ}
+theorem pNeNatDegree (g : SiegelOptimalBounds.IsLarge R) (c : Fintype.card ι ≤ R) {x : ι → ℂ} (hx : ∀ i, frameInProof T (x i) (E 2 R)) {P : MvPolynomial (ι ⊕ Unit) ℂ}
     (p : PureShimuraBounds.matrixInProof_9 R P) (e : eval (Sum.elim x fun _ => z) P = 0) {t : ℂ} (n : eval (Sum.elim x fun _ => t) P ≠ 0) : frameInProof T z (E 5 R) := by
   classical
   have s : P.support.card ≤ (R + 1) ^ (R + 1) := (K.CastNeZeroValInjectiveTheory.valueEqZero_7 p.1).trans (Nat.pow_le_pow_right (by omega) (by simpa))
@@ -103,7 +103,7 @@ theorem pNeNatDegree (g : SiegelOptimalBounds.ContainsSpecialLinearImpl R) (c : 
       · exact matrixMvPolynomial_17) ((v z).trans (by rw [e, mul_zero])) fun o => mul_ne_zero (pow_ne_zero _ hAevalGt) n (by
         rw [← v, ← Polynomial.eval_map, o, Polynomial.eval_zero])
   exact ⟨b, b0Impl, (b1Impl.up 2).algebraicIndependentEqZero (g.E 4) (c'.trans (rBound 3 _)) h, (b2Impl.up 2).algebraicIndependentEqZero (g.E 4) (c'.trans (rBound 3 _)) h⟩
-theorem depIdentity_6 (p1 : colIdentityMemValuationSubring) (p2 : BinaryPolynomialImpl) (g : SiegelOptimalBounds.ContainsSpecialLinearImpl R) {s : ℕ} (c : s ≤ R) {w : Fin s → ℂ} (h : rowInProof R w z) : frameInProof w z (E 2 R) := by
+theorem depIdentity_6 (p1 : colIdentityMemValuationSubring) (p2 : GrowthBoundOfCoeffBound) (g : SiegelOptimalBounds.IsLarge R) {s : ℕ} (c : s ≤ R) {w : Fin s → ℂ} (h : rowInProof R w z) : frameInProof w z (E 2 R) := by
   obtain ⟨Q, a, b, d⟩ := h
   obtain ⟨a1, a2⟩ := p1 _ Q _ _ a
   refine finrankIdentity (g.E 1) (q := optionEquivLeft ℤ _ Q) (((natDegree_optionEquivLeft _ _).trans_le (degreeOf_le_totalDegree _ _)).trans
@@ -112,7 +112,7 @@ theorem depIdentity_6 (p1 : colIdentityMemValuationSubring) (p2 : BinaryPolynomi
   · rw [Fintype.card_fin]
     exact_mod_cast (expIdentity_5 g (a := (R + 1) ^ s * 2 ^ R)).trans Nat.lt_two_pow_self.le
   · rw [← optionEquivLeftEqAeval_3, ← (OptMemAlgebraicClosureIffTheory.opt (mvPolynomialInProof_8 w) z Q).2, ← Polynomial.derivative_map, o, Polynomial.derivative_zero, Polynomial.eval_zero]
-theorem finrankIdentity_5 (p3Impl : subIff) (g : SiegelOptimalBounds.ContainsSpecialLinearImpl Y) {s : ℕ} {w : Fin s → ℂ} (i : AlgebraicIndependent ℚ w) (h : frameInProof w z Y) : rowInProof (E 4 Y) w z := by
+theorem finrankIdentity_5 (p3Impl : subIff) (g : SiegelOptimalBounds.IsLarge Y) {s : ℕ} {w : Fin s → ℂ} (i : AlgebraicIndependent ℚ w) (h : frameInProof w z Y) : rowInProof (E 4 Y) w z := by
   obtain ⟨b, b0Impl, b1Impl, b2Impl⟩ := h
   obtain ⟨F, subfieldInProof_4, hcoordEach, NumberFieldLamCondition⟩ := mulIdentity_10 g {b} (by have := reindexFromBlocks g; simp only [Finset.card_singleton]; omega) (by simpa)
   obtain ⟨p, ⟨m, d, k⟩, e⟩ : subringInProof_5 w _ (E 3 Y) := (NumberFieldLamCondition b (Finset.mem_singleton_self b)).mul (g.E 2) (b2Impl.up 2)
@@ -134,14 +134,14 @@ theorem finrankIdentity_5 (p3Impl : subIff) (g : SiegelOptimalBounds.ContainsSpe
     (by rw [v, Ne, Polynomial.comp_C_mul_X_eq_zero_iff (mem_nonZeroDivisors_of_ne_zero pairIdentity)]; exact (m.map _).ne_zero)
     (by rw [← optionEquivLeftEqAeval_3, v, Polynomial.eval_comp, Polynomial.eval_map, Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_X, e])
   exact ⟨Q', h.1.mono (expIdentity_5 g') ((pow_add _ _ _).ge.trans (logHeightLeLog (expIdentity_5 g'))), h.2⟩
-theorem evalElimGt (p1 : colIdentityMemValuationSubring) (p2 : BinaryPolynomialImpl) (p3Impl : subIff) : UniformBoundsCondition fun η I R => ∀ z : ℂ, SubmoduleMatrixCondition ℂ R η z → rowInProof (A 3 R) (η ∘ I) z := fun s κ _ η I R g n h z r => by
+theorem evalElimGt (p1 : colIdentityMemValuationSubring) (p2 : GrowthBoundOfCoeffBound) (p3Impl : subIff) : UniformBoundsCondition fun η I R => ∀ z : ℂ, SubmoduleMatrixCondition ℂ R η z → rowInProof (A 3 R) (η ∘ I) z := fun s κ _ η I R g n h z r => by
   obtain ⟨P, p, e, t, u⟩ := r ()
   have v (t : ℂ) : eval (Sum.elim (fun i : κ × Unit => η i.1) fun _ : Unit => t) P = ev (η, t) P :=
     congrArg (eval · P) (funext fun i => by cases i <;> rfl)
   have c : s ≤ R := (Fintype.card_fin s).ge.trans ((Fintype.card_le_of_injective _ h.1.injective.of_comp).trans n)
-  exact (finrankIdentity_5 p3Impl (SiegelOptimalBounds.ContainsSpecialLinearImpl.E g 5) h.1 (pNeNatDegree g (by simpa) (fun i : κ × Unit => depIdentity_6 p1 p2 g c (h.2 i.1)) p ((v z).trans e)
+  exact (finrankIdentity_5 p3Impl (SiegelOptimalBounds.IsLarge.E g 5) h.1 (pNeNatDegree g (by simpa) (fun i : κ × Unit => depIdentity_6 p1 p2 g c (h.2 i.1)) p ((v z).trans e)
     ((v t).trans_ne u))).mono ((addIdentity_3 4 5 R).trans_le (singleIdentity 9 R g (expIdentity_5 g)))
-theorem subringAddBound (p1 : colIdentityMemValuationSubring) (p2 : BinaryPolynomialImpl) (p3Impl : subIff) : IndepCondition_2 := fun s κ _ η I R g n h z r =>
+theorem subringAddBound (p1 : colIdentityMemValuationSubring) (p2 : GrowthBoundOfCoeffBound) (p3Impl : subIff) : IndepCondition_2 := fun s κ _ η I R g n h z r =>
   (evalElimGt p1 p2 p3Impl s κ η I R g n h z r).mono (monotoneIterateOfIdLeLtAckRightLe_2 (by omega) R)
 
 omit [Fintype ι] in
@@ -151,13 +151,13 @@ theorem lift {P : MvPolynomial ι ℂ} (h : PureShimuraBounds.matrixInProof_9 R 
     obtain ⟨p, p0, -, -, e⟩ := h.2 m
     exact ⟨⟨_, mem_algebraicClosure_iff.2 ((IsFractionRing.isAlgebraic_iff ℤ ℚ ℂ).1 ⟨p, p0, e⟩)⟩, rfl⟩
   exact ⟨P, fun x => (aeval_map_algebraMap ℂ x P).symm⟩
-theorem addSubmonoidGtMul_2 {α : Type} [LstSubgroupCondition ℂ α] (g : ContainsSpecialLinearImpl R) (n : contDiffAtEqFderiv ℂ α ≤ R) (k : ℕ) {f f' : α → ℂ} (h : addSubmonoidInProof ℂ (A k R) f) (h' : addSubmonoidInProof ℂ (A k R) f') :
+theorem addSubmonoidGtMul_2 {α : Type} [LstSubgroupCondition ℂ α] (g : IsLarge R) (n : contDiffAtEqFderiv ℂ α ≤ R) (k : ℕ) {f f' : α → ℂ} (h : addSubmonoidInProof ℂ (A k R) f) (h' : addSubmonoidInProof ℂ (A k R) f') :
     (addSubmonoidInProof ℂ (A (k + 1) R) fun a => f a + f' a) ∧ addSubmonoidInProof ℂ (A (k + 1) R) fun a => f a * f' a := by
   have l := Z.rBound_3 k R
   rw [addEqAck]
   simpa using (K.P.mNePolynomial ℂ α α _ (logLePow_3 g l) (n.trans l) (n.trans l)).2.2.2.2.2.1 Bool Finset.univ (cond · f f')
     (K.P.starIdentity (logLePow_3 g l) (k := 2)) fun i _ => by cases i; exacts [h', h]
-theorem mulEqPow_2 (p1 : colIdentityMemValuationSubring) (p2 : BinaryPolynomialImpl) (p3Impl : subIff) (sp : ProofCondition) : SubalgebraEndCondition_2 := fun s κ _ η I R g n h x hx ind P Q p q => by
+theorem mulEqPow_2 (p1 : colIdentityMemValuationSubring) (p2 : GrowthBoundOfCoeffBound) (p3Impl : subIff) (sp : ProofCondition) : SubalgebraEndCondition_2 := fun s κ _ η I R g n h x hx ind P Q p q => by
   obtain ⟨P', e⟩ := lift p
   obtain ⟨Q', e'⟩ := lift q
   have v (y : κ → ℂ) : aeval y (rename Prod.fst (P' - Q')) = ev y P - ev y Q := by rw [aeval_rename, map_sub, e, e']; rfl

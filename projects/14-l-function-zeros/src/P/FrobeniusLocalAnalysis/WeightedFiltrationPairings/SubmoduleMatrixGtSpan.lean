@@ -19,7 +19,7 @@ open scoped BigOperators NumberField NNReal
 namespace ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field
 
-variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L}
+variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L}
 
 theorem spanIdentity_4 {ν : Type} [Fintype ν] [DecidableEq ν] {Γ : ν → Type} [∀ i, Fintype (Γ i)]
     {X : ∀ i, MixedSampleSpace → Γ i} (hX : IsUniformLocal (fun o i => X i o)) (y : ν → w.W.M.F) (hy : ∀ i, IsPolarToInvariants (y i)) (hf : ∀ i, IsFixedByStabilizer (X i) (y i))
@@ -64,7 +64,7 @@ theorem spanIdentity_75 {ν ν' : Type} [Fintype ν] [DecidableEq ν] [Fintype �
     | nil => simp
     | cons a l ih =>
       simp only [List.map_cons, List.foldr_cons, ih]
-      exact (RadialMetricAction.SmulBoxMatrixInfixlData.elimInProof hK (hIsIntegralIdentity a) (hmem l) hB).symm
+      exact (RadialMetricAction.IsPairingAdditiveCone.elimInProof hK (hIsIntegralIdentity a) (hmem l) hB).symm
   have permInProof_11 : (Finset.univ : Finset (ν ⊕ ν')).toList.Perm
       ((Finset.univ : Finset ν).toList.map Sum.inl ++ (Finset.univ : Finset ν').toList.map Sum.inr) := by
     refine (List.perm_ext_iff_of_nodup (Finset.nodup_toList _) ?_).mpr ?_
@@ -84,7 +84,7 @@ theorem matrixConditionSpan {ν : Type} [Fintype ν] [DecidableEq ν] {Γ : ν �
   have hI : MutuallyIndependent X := (iffCardSubmoduleIndep.mp hX).2
   haveI := w.toExt.isDense
   obtain ⟨hN, -, -, -⟩ := matrixConditionEqDist (W := w.W) (Z' := fun _ : MixedSampleSpace => ()) hI
-    (AbsSubLeExpectEqSumDivCardTheory.indepGt (Loc.productSubmodules hI.1)) (fun i => ZeroFreeHalfPlane.Field.QuantitativeImpl.ToExtLocTheory.submoduleMatrixMatrixCondition w.toSubmoduleMaskElimMaskData (X i))
+    (AbsSubLeExpectEqSumDivCardTheory.indepGt (Loc.pi hI.1)) (fun i => ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ToExtLocTheory.submoduleMatrixMatrixCondition w.toSubmoduleMaskElimMaskData (X i))
     (fun i x hx => ⟨hx.2, hx.1⟩) (x := y) (x' := y) (fun i => ⟨hf i, hy i⟩) (fun i => ⟨hf i, hy i⟩)
     (y := 0) (y' := 0) (MvPolynomialReflMoveIntegerCases.submoduleMatrix_12 _) (MvPolynomialReflMoveIntegerCases.submoduleMatrix_12 _)
   exact hN

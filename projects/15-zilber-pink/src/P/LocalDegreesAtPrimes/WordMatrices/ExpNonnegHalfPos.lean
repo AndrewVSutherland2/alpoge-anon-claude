@@ -162,14 +162,14 @@ theorem mulLePow_70 {δ : ℝ} (hδ : 0 < δ) :
   · simp only [Nat.cast_zero, lamBinEntropy, zero_mul]
     positivity
   have hx : (0 : ℝ) < m := by exact_mod_cast hm
-  have differentiableOnEqExp : Real.log (2 * m) ≤ δ * m / 2 + 3 * δ * a / 4 := by
+  have argumentInProof_397 : Real.log (2 * m) ≤ δ * m / 2 + 3 * δ * a / 4 := by
     have h2 : (2 * m : ℝ) = (δ * m / 2) * (4 / δ) := by field_simp; ring
     rw [h2, Real.log_mul (by positivity) (by positivity), ← lamInProof_78]
     linarith [Real.log_le_sub_one_of_pos (show 0 < δ * m / 2 by positivity),
       le_abs_self (Real.log (4 / δ))]
   have key : 0 ≤ δ / 2 * ((m : ℝ) - a) ^ 2 * (m + a / 2) := by positivity
   unfold lamBinEntropy
-  nlinarith [mul_le_mul_of_nonneg_left differentiableOnEqExp (by positivity : (0 : ℝ) ≤ m * m)]
+  nlinarith [mul_le_mul_of_nonneg_left argumentInProof_397 (by positivity : (0 : ℝ) ≤ m * m)]
 
 theorem SubmoduleSubmoduleConditionCondition_2.filterConditionGtZero (h : SubmoduleSubmoduleConditionCondition_2 σ m) : FilterCondition_4 σ (fun J => m J * lamBinEntropy (m J)) fun _ => 0 := by
   obtain ⟨c, hc⟩ := h

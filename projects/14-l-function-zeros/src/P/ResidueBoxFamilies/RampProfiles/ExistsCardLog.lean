@@ -3,7 +3,7 @@ public import P.ResidueBoxFamilies.RampProfiles.NeZeroMatrixSubringBoxData
 public import P.ResidueBoxFamilies.RampProfiles.ThinNEq
 public import P.ResidueBoxFamilies.RampProfiles.AddBoundThinThinData
 public import P.ResidueBoxFamilies.RampProfiles.Quantitative
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition
+public import P.ResidueBoxFamilies.RampProfiles.ExistsApproximant
 public import P.ResidueBoxFamilies.RampProfiles.LogLeOfApply
 
 @[expose] public section
@@ -64,7 +64,7 @@ theorem existsCardLog_3 (hH : NeZeroMeasurableConditionCondition) : ∃ naturalI
   refine ⟨naturalInProof_34, fun ce hLeOfMaxLeLeftIdentity => ?_⟩
   obtain ⟨c₁, hc₁⟩ := hce ce hLeOfMaxLeLeftIdentity
   refine ⟨4, fun C hC => ⟨max c₁ 2000, fun c hc => ?_⟩⟩
-  intro Θ B x w sc h η m r σ₀ _ _ g q q' U hSet stepsInProof hr1 hrm hmn integralNormalizationInProof hq hq' extInProof hU2Impl hByIdentity Q₀ inrInProof_38 hqInProof hLogIdentity_61
+  intro Θ B x w sc h η m r σ₀ _ _ g q q' U hSet stepsInProof hr1 hrm hmn integralNormalizationInProof hq hq' extInProof argumentInProof_197 hByIdentity Q₀ inrInProof_38 hqInProof hLogIdentity_61
   have hc1 : c₁ ≤ c := le_trans (le_max_left _ _) hc
   have hc2Impl : 2000 ≤ c := le_trans (le_max_right _ _) hc
   have hMaxEqLeMaxRight_10 : (2000 : ℝ) ≤ c := by exact_mod_cast hc2Impl
@@ -149,8 +149,8 @@ theorem existsCardLog_3 (hH : NeZeroMeasurableConditionCondition) : ∃ naturalI
     linarith
   have hLogEqBy_31 : 0 < q → Real.log ((q : ℝ) * sc.T ^ 10) + Real.log 2 ≤ U := by
     intro hq0Impl
-    have hConstantCoeffEqZero_2 : (0 : ℝ) < q := by exact_mod_cast hq0Impl
-    rw [Real.log_mul hConstantCoeffEqZero_2.ne' (by positivity), Real.log_pow]
+    have argumentInProof_408 : (0 : ℝ) < q := by exact_mod_cast hq0Impl
+    rw [Real.log_mul argumentInProof_408.ne' (by positivity), Real.log_pow]
     have h2 : Real.log 2 ≤ 1 := by
       have := Real.log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 2)
       linarith

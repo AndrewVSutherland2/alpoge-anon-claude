@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.DerivativeValuationBounds.RelativeInequalityAt
+import P.TranscendenceValuations.DerivativeValuationBounds.BoundedByJacobianPow
 import P.TranscendenceValuations.DerivativeValuationBounds.VsIsIntegralCoeffOfDvd
 
 set_option autoImplicit false
@@ -19,11 +19,11 @@ theorem valuationEqOne_126 {O : ValuationSubring K} {a b : K} (ha : a ∈ O) (hb
   le_antisymm ((O.valuation_le_one_iff _).2 ha) (h.ge.trans ((map_mul _ _ _).trans_le (mul_le_of_le_one_right' ((O.valuation_le_one_iff _).2 hb))))
 
 theorem finrankIdentity {O : ValuationSubring K} {θ : K} {χ : k[X]} (etaleLam : UniformBounds.Et O θ χ) (N : Subring K) (hN : ∀ x : k, algebraMap k K x ∈ O → algebraMap k K x ∈ N) (hNMembership_3 : θ ∈ N)
-    (a : K) (measureInProof_2 : a ∈ IntermediateField.adjoin k {θ}) (ha : a ∈ O) : ∃ g ∈ N, ∃ h ∈ N, O.valuation h = 1 ∧ a * h = g := by
+    (a : K) (argumentInProof_487 : a ∈ IntermediateField.adjoin k {θ}) (ha : a ∈ O) : ∃ g ∈ N, ∃ h ∈ N, O.valuation h = 1 ∧ a * h = g := by
   obtain ⟨m, e, c, d⟩ := etaleLam
   obtain ⟨p, valuationLtOne_3, i, pi⟩ := monicEqAlgebraMap (k := k) O (a := a) (by
     have := IntermediateField.adjoin.finiteDimensional (K := k) (x := θ) ⟨χ, m, e⟩
-    exact IntermediateField.isAlgebraic_iff.1 (Algebra.IsAlgebraic.isAlgebraic (R := k) (⟨a, measureInProof_2⟩ : IntermediateField.adjoin k {θ})))
+    exact IntermediateField.isAlgebraic_iff.1 (Algebra.IsAlgebraic.isAlgebraic (R := k) (⟨a, argumentInProof_487⟩ : IntermediateField.adjoin k {θ})))
   have hc : ∀ x : k, algebraMap k K x ∈ O ↔ x ∈ O.comap (algebraMap k K) := fun _ => Iff.rfl
   generalize O.comap (algebraMap k K) = A at p valuationLtOne_3 pi hc
   have hA : ∀ x : A, algebraMap A K x ∈ O := fun x => (hc x).2 x.2
@@ -46,7 +46,7 @@ theorem finrankIdentity {O : ValuationSubring K} {θ : K} {χ : k[X]} (etaleLam 
     exact E _
   let ψ : k[X] →ₐ[A] K := (aeval θ : k[X] →ₐ[k] K).restrictScalars A
   have hMulEqMapMul_2 : a ∈ ψ.range := by
-    have : a ∈ (IntermediateField.adjoin k {θ}).toSubalgebra := measureInProof_2
+    have : a ∈ (IntermediateField.adjoin k {θ}).toSubalgebra := argumentInProof_487
     rw [IntermediateField.adjoin_simple_toSubalgebra_of_isAlgebraic ikImpl.isAlgebraic, Algebra.adjoin_singleton_eq_range_aeval] at this
     exact this
   let B : Subalgebra A K := integralClosure A K ⊓ ψ.range
@@ -68,13 +68,13 @@ theorem finrankIdentity {O : ValuationSubring K} {θ : K} {χ : k[X]} (etaleLam 
   exact ⟨_, G b, _, G s, by rw [map_mul, hValuationIdentity_25, vs', one_mul], by rw [hb']; ring⟩
 
 theorem valuationIdentity_2 {O : ValuationSubring K} {θ : K} {χ : k[X]} (etaleLam : UniformBounds.Et O θ χ) {γ : O.ValueGroup} (gcdInProof_2 : γ < 1) (h : ∀ x : k, O.valuation (algebraMap k K x) < 1 → O.valuation (algebraMap k K x) ≤ γ)
-    (a : K) (measureInProof_2 : a ∈ IntermediateField.adjoin k {θ}) (ha : O.valuation a < 1) : O.valuation a ≤ γ := by
+    (a : K) (argumentInProof_487 : a ∈ IntermediateField.adjoin k {θ}) (ha : O.valuation a < 1) : O.valuation a ≤ γ := by
   have hvImpl : ∀ x : O.comap (algebraMap k K), x ∈ IsLocalRing.maximalIdeal _ → O.valuation (algebraMap k K x) < 1 := fun x m =>
     (comapAlgebraMap_2 _ O).lt_one_iff_lt_one.1 ((ValuationSubring.valuation_lt_one_iff _ x).1 m)
   have hc : ∀ x : k, algebraMap k K x ∈ O ↔ x ∈ O.comap (algebraMap k K) := fun _ => Iff.rfl
   generalize O.comap (algebraMap k K) = A at hvImpl hc
   have hA : ∀ x : A, algebraMap A K x ∈ O := fun x => (hc x).2 x.2
-  obtain ⟨_, ⟨g, rfl⟩, u, -, u1, e⟩ := finrankIdentity etaleLam (eval₂RingHom (algebraMap A K) θ).range (fun x m => ⟨C ⟨x, (hc x).1 m⟩, eval₂_C _ _⟩) ⟨X, eval₂_X _ _⟩ a measureInProof_2 ((O.valuation_le_one_iff _).1 ha.le)
+  obtain ⟨_, ⟨g, rfl⟩, u, -, u1, e⟩ := finrankIdentity etaleLam (eval₂RingHom (algebraMap A K) θ).range (fun x m => ⟨C ⟨x, (hc x).1 m⟩, eval₂_C _ _⟩) ⟨X, eval₂_X _ _⟩ a argumentInProof_487 ((O.valuation_le_one_iff _).1 ha.le)
   have va : O.valuation a = O.valuation (aeval θ g) := by rw [← mul_one (O.valuation a), ← u1, ← map_mul, e]; rfl
   obtain ⟨m, e, c, d⟩ := etaleLam
   obtain ⟨χ₀, rfl, -, m₀⟩ := lifts_and_degree_eq_and_monic (f := algebraMap A k) ((lifts_iff_coeff_lifts _).2 fun j => ⟨⟨_, (hc _).1 (c j)⟩, rfl⟩) m
@@ -124,7 +124,7 @@ theorem valuationEqUniformBounds {O : ValuationSubring K} {ε : k} {η : K} {e :
   exacts [one_mem _, zero_mem _, (O.valuation_le_one_iff _).1 v.le, zero_mem _]
 end root
 
-section algebraicIndependentIdentity
+section Auxiliary
 open MvPolynomial
 variable {k Ω σ σ₀ τ κ : Type} [Field k] [Field Ω] [Algebra k Ω] {O : ValuationSubring Ω}
 
@@ -220,7 +220,7 @@ theorem intermediateFieldGt {x : σ → Ω} (h : AlgebraicIndependent k x) : ∃
   have i : Function.Injective (MvPolynomial.aeval (R := k) x).toRingHom := algebraicIndependent_iff_injective_aeval.1 h
   exact ⟨FractionRing (MvPolynomial σ k), inferInstance, _, (IsFractionRing.lift i).toAlgebra, _,
     (IsTranscendenceBasis.mvPolynomial σ k).algebraMap_comp, funext fun j => ((IsFractionRing.lift_algebraMap i _).trans (MvPolynomial.aeval_X x j)).symm⟩
-end algebraicIndependentIdentity
+end Auxiliary
 
 section core
 variable {E Ω κ : Type} [Field E] [Field Ω] [Algebra E Ω] {O : ValuationSubring Ω} {w : κ → Ω}
@@ -369,7 +369,7 @@ theorem sMemEval [CharZero Ω] (hTMembership_2 : ∀ j, w j ∈ T) (overSpec : �
   exact xMemDetLog_2 g1 h1 v e
 end core
 
-section tower
+section towerImpl
 open IntermediateField
 variable {K Ω σ τ κ : Type} [Field K] [Field Ω] {O : ValuationSubring Ω}
 theorem comapIffValuation_9 (f : K →+* Ω) {x : K} : (O.comap f).valuation x < 1 ↔ O.valuation (f x) < 1 := (comapAlgebraMap_2 f O).lt_one_iff_lt_one
@@ -402,7 +402,7 @@ theorem dataAt (uniformBounds : UniformBounds.UpdateSubringCondition) (eta : Uni
       UniformBounds.IooCarrierCondition (O.comap (algebraMap L Ω)) ρ ∧ UniformBounds.IsTranscendenceBasisValuation ℚ (O.comap (algebraMap L Ω)) (Function.update (algebraMap K L ∘ x) i ρ) i ∧
         ∀ δ : Derivation ℤ Ω Ω, UniformBounds.DifferentiableOnIccCondition δ O (Set.range (algebraMap K Ω)) → UniformBounds.DifferentiableOnIccCondition δ O (Set.range (algebraMap L Ω)) := by
   have := (uniformBounds ℚ K fg σ _ x i hx).1.1
-  obtain ⟨π, ε, e, e0, hComapAlgebraMap_3, hπ, hAlgebraMapNeZero_2, isUnitInProof_122, hVNotMem⟩ := isDiscreteValuationRingNeTop (O.comap (algebraMap K Ω)) (hx.1.1.ne_zero i) hx.2.1
+  obtain ⟨π, ε, e, e0, hComapAlgebraMap_3, hπ, argumentInProof_406, isUnitInProof_122, hVNotMem⟩ := isDiscreteValuationRingNeTop (O.comap (algebraMap K Ω)) (hx.1.1.ne_zero i) hx.2.1
   obtain ⟨η, hη⟩ := IsAlgClosed.exists_pow_nat_eq (algebraMap K Ω ε) (Nat.pos_of_ne_zero e0)
   obtain ⟨hValuationEqMapDiv, etaleLam⟩ := valuationEqUniformBounds (O := O) e0 (by simpa using (comapIffValuation_10 _).1 (hx.2.2 (MvPolynomial.C (e : ℚ)) (MvPolynomial.C_ne_zero.2 (Nat.cast_ne_zero.2 e0)) (by rw [MvPolynomial.vars_C]; simp))) ((comapIffValuation_10 _).1 hComapAlgebraMap_3) hη
   obtain ⟨L, _, _, _, _, _, hL⟩ : ∃ (L : Type) (_ : Field L) (_ : Algebra K L) (_ : Algebra L Ω) (_ : IsScalarTower K L Ω) (_ : FiniteDimensional K L), Set.range (algebraMap L Ω) = adjoin K {η} :=
@@ -413,7 +413,7 @@ theorem dataAt (uniformBounds : UniformBounds.UpdateSubringCondition) (eta : Uni
   obtain ⟨η, rfl⟩ := hL.ge (mem_adjoin_simple_self K η)
   have m : algebraMap L Ω (η * algebraMap K L π) = algebraMap L Ω η * algebraMap K Ω π := by rw [map_mul, ← IsScalarTower.algebraMap_apply]
   have v : O.valuation (algebraMap L Ω (η * algebraMap K L π)) = O.valuation (algebraMap K Ω π) := by rw [m, map_mul, hValuationEqMapDiv, one_mul]
-  have un : UniformBounds.IooCarrierCondition (O.comap (algebraMap L Ω)) (η * algebraMap K L π) := ⟨fun z => hAlgebraMapNeZero_2 (by simpa [z] using v.symm), (comapIffValuation_9 _).2 (v.trans_lt ((comapIffValuation_9 _).1 isUnitInProof_122)), fun a l =>
+  have un : UniformBounds.IooCarrierCondition (O.comap (algebraMap L Ω)) (η * algebraMap K L π) := ⟨fun z => argumentInProof_406 (by simpa [z] using v.symm), (comapIffValuation_9 _).2 (v.trans_lt ((comapIffValuation_9 _).1 isUnitInProof_122)), fun a l =>
     (comapIffValuation_5 _).2 ((valuationIdentity_2 etaleLam ((comapIffValuation_9 _).1 isUnitInProof_122) (fun y h => (comapIffValuation_5 _).1 (hVNotMem y ((comapIffValuation_9 _).2 h))) _ (hL.le ⟨a, rfl⟩) ((comapIffValuation_9 _).1 l)).trans_eq v.symm)⟩
   refine ⟨L, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, _, e, f2, Nat.pos_of_ne_zero e0, by rw [m, mul_pow, hη, hπ, map_mul, map_pow], un,
     (uniformBounds ℚ L f2 σ _ _ i ⟨hx.1.algebraMap_comp, (comapIffValuation_9 _).2 ?_, fun P a b => (comapIffValuation_10 _).2 ?_⟩).2.2.2.1 _ un, fun δ h => hL ▸ eta K Ω O _ _ δ etaleLam h⟩
@@ -467,5 +467,5 @@ theorem algebraMapMemEval (existsMvPolynomialTotalDegree : UniformBounds.IsInteg
     ⟨m, by rw [aeval_algebraMap_apply, z, map_zero], c, by rw [aeval_algebraMap_apply]; exact (comapIffValuation_10 _).1 d⟩
   exact ⟨θ', χ, c1, c2, c3Impl, ofNatCond, fun s => ofNatCond_2 _ ((adjoin_simple_le_iff (K := (adjoin _ {algebraMap K Ω θ}).comap (IsScalarTower.toAlgHom (adjoin ℚ (Set.range x)) K Ω))).2
     (mem_adjoin_simple_self _ (algebraMap K Ω θ)) (top.ge trivial))⟩
-end tower
+end towerImpl
 end ProjectiveVarieties.B.CharZeroSubmoduleCondition

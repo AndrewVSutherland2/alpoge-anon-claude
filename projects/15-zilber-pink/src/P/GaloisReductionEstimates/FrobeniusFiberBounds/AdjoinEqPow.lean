@@ -8,7 +8,7 @@ noncomputable section
 
 open scoped NNReal
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.InftyZeroPowTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.InftyZeroPowTheory
 
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.OrderLinearOrderCondition
 
@@ -69,4 +69,4 @@ theorem adjoinEqPow {ξ : submonoidEnd (haveIPrime_2 P) M} (hξ : ξ.MatrixSubmo
   rw [valuationBoundEqP] at h
   exact h
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.InftyZeroPowTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.InftyZeroPowTheory

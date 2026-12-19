@@ -57,7 +57,7 @@ theorem sMemEval {e Δ N : ℕ} [IsDomain (subringPadicAlgCl Y 1 z)] (hd : Total
     obtain ⟨w, rfl⟩ := fIdentity_19 f1
     simp only [mapSumMapSmulGt_2] at f3Impl ⊢
     exact v3 a ha w (fun x => (evalIdentity_85 (inlGtInr a x.1) w).symm.trans (f2 x x.2)) _ f3Impl
-  obtain ⟨F, pairIdentity, f1, -, f2⟩ := countImpl hd 1 (L a₀) fun o => by cases o <;> exact isHomogeneousInProof_11 a₀ _
+  obtain ⟨F, pairIdentity, f1, -, f2⟩ := exists_weightedHomogeneous_relation hd 1 (L a₀) fun o => by cases o <;> exact isHomogeneousInProof_11 a₀ _
   rw [mul_one, hδ, show (fun o : Option (Fin (e + 1)) => o.elim 1 fun _ => 1) = 1 from oneIdentity_77] at f1
   let sh : (Option (Fin (e + 1)) → ℂ) → Option (Fin (e + 1)) × κ → ℂ := fun c q =>
     q.1.elim (a₀ q) fun j => c none * a₀ q - c (some j) * a₀ (none, q.2)
@@ -130,7 +130,7 @@ theorem evalIdentity_173 [IsDomain (subringPadicAlgCl Y 1 z)] [Fintype τ] {a : 
   have q1Impl : polynomialMvPolynomial_6 Y 1 z Q ≠ 0 := fun e0 => by
     obtain ⟨y, hy, e⟩ := q0
     exact e ((evalIff_11 hQ).1 e0 y hy)
-  obtain ⟨r, hr⟩ := condImpl (P := MvPolynomial τ ℂ) (polynomialMvPolynomial_6 Y 1 z (L a none)) (fun i => polynomialMvPolynomial_6 Y 1 z (X i)) (fun T hT => gen (T.restrictScalars ℂ) hT) (fun i => by
+  obtain ⟨r, hr⟩ := derivative_mul_mem_of_isIntegral (P := MvPolynomial τ ℂ) (polynomialMvPolynomial_6 Y 1 z (L a none)) (fun i => polynomialMvPolynomial_6 Y 1 z (X i)) (fun T hT => gen (T.restrictScalars ℂ) hT) (fun i => by
     obtain ⟨g, h, g0Impl, e⟩ := pr i
     refine ⟨optionEquivLeft ℂ τ g, optionEquivLeft ℂ τ h, by rw [tr]; exact mt subalgebraIffMul.1 g0Impl, ?_⟩
     rw [tr, tr, ← map_mul, ← sub_eq_zero, ← map_sub, evalIff_20]
@@ -156,7 +156,7 @@ theorem evalIdentity_173 [IsDomain (subringPadicAlgCl Y 1 z)] [Fintype τ] {a : 
   rw [← optionEquivLeftIdentity, tr, ← map_mul, ← map_mul, ← sub_eq_zero, ← map_sub, logHeightFinrank_5, map_sub, sub_eq_zero] at hr
   refine ⟨_, homogeneousComponent_isHomogeneous _ r, fun y hy e => mul_right_cancel₀ e ?_⟩
   have h1 := congrArg (fun p => (p ⟨y, hy⟩).coeff (d - 1 + k + i)) hr
-  rw [aevalEqPolynomial_4 Y 1 z ((aevalIsHomogeneous a f1.pderiv).mul hP), map_mul (coneImpl Y 1 z), Pi.mul_apply, aevalEqPolynomial_4 Y 1 z hQ, ← mul_assoc,
+  rw [aevalEqPolynomial_4 Y 1 z ((aevalIsHomogeneous a f1.pderiv).mul hP), map_mul (evalAlongWeightedLine Y 1 z), Pi.mul_apply, aevalEqPolynomial_4 Y 1 z hQ, ← mul_assoc,
     Polynomial.coeff_mul_C, Polynomial.coeff_mul_C, Polynomial.coeff_mul_X_pow, coneEqEval, Polynomial.coeff_X_pow,
     ite_eq_left (by omega), one_mul, map_mul, ← h y hy] at h1
   exact Eq.trans (by ring) h1
@@ -216,9 +216,9 @@ theorem cardDistinct [Fintype τ] [DecidableEq τ] {e Δ Q N : ℕ} {B : ℝ} (h
       · rw [← Finset.sum_mul, ← Nat.cast_sum, sumEqProd_3])
     ((Submodule.finrank_le _).trans (by simpa using hN.le)) v fun y => (evalIdentity_85 _ v).symm.trans (hvImpl _ (zc y y.2))
   rw [mapSumMapSmulGt_2] at h0
-  obtain ⟨w, ⟨w1Impl, w2Impl⟩, finsuppStrictBound⟩ := comapEqValuation sp h0
-  rw [← mapSumMapSmulGt_2] at finsuppStrictBound
-  refine ⟨w, subalgebraIffMul.1 ((evalIff_11 (aevalIsHomogeneous _ (isHomogeneousInProof_20 w))).2 (s2 d hQ _ (aevalIsHomogeneous _ (isHomogeneousInProof_20 w)) fun y hy => ?_)), finsuppStrictBound, fun ν => ?_⟩
+  obtain ⟨w, ⟨w1Impl, w2Impl⟩, argumentInProof_399⟩ := comapEqValuation sp h0
+  rw [← mapSumMapSmulGt_2] at argumentInProof_399
+  refine ⟨w, subalgebraIffMul.1 ((evalIff_11 (aevalIsHomogeneous _ (isHomogeneousInProof_20 w))).2 (s2 d hQ _ (aevalIsHomogeneous _ (isHomogeneousInProof_20 w)) fun y hy => ?_)), argumentInProof_399, fun ν => ?_⟩
   · have := (evalIdentity_85 _ w).trans (w1Impl ⟨y, hy⟩)
     rw [mulSumMulLeftCommEq_2, mvPolynomialIdentity_11 (isHomogeneousInProof_20 w)] at this
     rw [evalIdentity_66]
@@ -229,10 +229,10 @@ theorem cardDistinct [Fintype τ] [DecidableEq τ] {e Δ Q N : ℕ} {B : ℝ} (h
 theorem ackBound (N d k B W : ℝ) (n0 : 0 ≤ N) (d0 : 0 ≤ d) (mvPolynomialInProof : 0 ≤ k) (b0Impl : 0 ≤ B) (a1 : N ≤ W) (a2 : d ≤ W) (a3 : k ≤ W) (a4Impl : B ≤ W)
     (ackBound_2 : 2 ≤ W) : N + (d + d * (k * (N * d + (d + N * d)))) + N * (d * (k * (N * d + (d + N * d)) + B) + N) ≤ W ^ 9 := by
   have up : ∀ i ≤ 5, W ^ i ≤ W ^ 5 := fun i hi => pow_le_pow_right₀ (by linarith) hi
-  have finsuppStrictBound : 0 ≤ W := by linarith
+  have argumentInProof_399 : 0 ≤ W := by linarith
   calc _ ≤ W + (W + W * (W * (W * W + (W + W * W)))) + W * (W * (W * (W * W + (W + W * W)) + W) + W) := by gcongr
     _ = 2 * W ^ 1 + W ^ 2 + 2 * W ^ 3 + 3 * W ^ 4 + 2 * W ^ 5 := by ring
-    _ ≤ 2 ^ 4 * W ^ 5 := by linarith [pow_nonneg finsuppStrictBound 5, up 1 (by omega), up 2 (by omega), up 3 (by omega), up 4 (by omega)]
+    _ ≤ 2 ^ 4 * W ^ 5 := by linarith [pow_nonneg argumentInProof_399 5, up 1 (by omega), up 2 (by omega), up 3 (by omega), up 4 (by omega)]
     _ ≤ W ^ 4 * W ^ 5 := by gcongr
     _ = _ := by ring
 
@@ -251,7 +251,7 @@ theorem idealPos : IsHomogeneousAdjoinCondition := by
   have d3 := (hN ▸ cardBound_40 _ d).trans (d2 _ (by simp))
   have mulLePow := d2 1 (by omega)
   have valuationIdentity_8 := (Nat.pow_le_pow_left (by omega : d - 1 + 1 ≤ d + 1) e).trans (d2 e (by omega))
-  have valueEqZero_18 : Δ + 2 ≤ (Δ + 2) ^ ((E + 1) * (e + 2)) := Nat.le_self_pow (by positivity) _
+  have argumentInProof_441 : Δ + 2 ≤ (Δ + 2) ^ ((E + 1) * (e + 2)) := Nat.le_self_pow (by positivity) _
   have c0 : (0 : ℝ) ≤ Fintype.card κ := Nat.cast_nonneg _
   have D0Impl : (0 : ℝ) ≤ Δ := Nat.cast_nonneg _
   have w1Impl : (Δ + Fintype.card κ + B + 2 : ℝ) ≤ (Δ + Fintype.card κ + B + 2) ^ ((E + 1) * (e + 2)) :=

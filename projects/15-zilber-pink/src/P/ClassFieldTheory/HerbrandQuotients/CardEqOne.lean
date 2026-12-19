@@ -10,7 +10,7 @@ import P.ClassFieldTheory.ArtinReciprocity.ComapIdentity
 import P.ClassFieldTheory.ArtinReciprocity.FractionalIdealIdentity
 import P.ClassFieldTheory.ArtinReciprocity.HeightOneSpectrumEqFractionalIdeal
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -88,7 +88,7 @@ private lemma fractionalIdealEqZero_2 (S : Finset (Ideal (𝓞 K))) (Q : HeightO
 
 private lemma xIdentity_169 (σ : Gal(M/K)) (hσ : ∀ g, g ∈ Subgroup.zpowers σ)
     (S : Finset (Ideal (𝓞 K))) (hK : IdealSpanCondition_4 K (· ∈ S))
-    (isDedekindDomainHeightOneSpectrum_8 : ∀ p : Ideal (𝓞 K), p.IsMaximal → IdealIsMaximalCondition K M p → p ∈ S)
+    (argumentInProof_385 : ∀ p : Ideal (𝓞 K), p.IsMaximal → IdealIsMaximalCondition K M p → p ∈ S)
     (x : Mˣ) (hx : x ∈ subgroupInProof_45 K M S)
     (hN : ∏ i ∈ Finset.range (Module.finrank K M), unitsInProof K M (σ ^ i) x = 1) :
     ∃ y ∈ subgroupInProof_45 K M S, y / unitsInProof K M σ y = x := by
@@ -177,7 +177,7 @@ private lemma xIdentity_169 (σ : Gal(M/K)) (hσ : ∀ g, g ∈ Subgroup.zpowers
       simp [lamGt_4, Units.val_div_eq_div_val, htne]
     have h1 := fractionalIdealIdentity v ((y / lamGt_4 : Mˣ) : M) (algebraMap K M (t : K)) (Units.ne_zero _) htne
     rw [← e1] at h1
-    have h2 := fractionalIdealIdentity_8 p v rfl (fun h => hAddLeS (isDedekindDomainHeightOneSpectrum_8 _ hpmImpl h)) (t : K)
+    have h2 := fractionalIdealIdentity_8 p v rfl (fun h => hAddLeS (argumentInProof_385 _ hpmImpl h)) (t : K)
     have h3 := ht p hAddLeS
     have hex : ∃ Q' : HeightOneSpectrum (𝓞 M), Q'.asIdeal.under (𝓞 K) = p.asIdeal := ⟨v, rfl⟩
     have h4 : c p = FractionalIdeal.count M v
@@ -195,7 +195,7 @@ private lemma xIdentity_169 (σ : Gal(M/K)) (hσ : ∀ g, g ∈ Subgroup.zpowers
 
 theorem cardEqOne_4 (σ : Gal(M/K)) (hσ : ∀ g, g ∈ Subgroup.zpowers σ)
     (S : Finset (Ideal (𝓞 K))) (hS : ∀ p ∈ S, p.IsMaximal) (hK : IdealSpanCondition_4 K (· ∈ S))
-    (isDedekindDomainHeightOneSpectrum_8 : ∀ p : Ideal (𝓞 K), p.IsMaximal → IdealIsMaximalCondition K M p → p ∈ S) :
+    (argumentInProof_385 : ∀ p : Ideal (𝓞 K), p.IsMaximal → IdealIsMaximalCondition K M p → p ∈ S) :
     Nat.card (KerRangeCarrier (addMonoidEndInProof_3 (unitsInProof K M σ) (subgroupInProof_45 K M S) (subgroupMemIInfMem S σ)) (Module.finrank K M)) = 1 := by
   classical
   have key : (addMonoidEndInProof (addMonoidEndInProof_3 (unitsInProof K M σ) (subgroupInProof_45 K M S) (subgroupMemIInfMem S σ))
@@ -208,7 +208,7 @@ theorem cardEqOne_4 (σ : Gal(M/K)) (hσ : ∀ g, g ∈ Subgroup.zpowers σ)
           (Module.finrank K M)) z = 0 := hz
       rw [← toMulEqRange, h0]
       rfl
-    obtain ⟨y, hy, hyx⟩ := xIdentity_169 σ hσ S hK isDedekindDomainHeightOneSpectrum_8 _ (z.toMul).2 hN
+    obtain ⟨y, hy, hyx⟩ := xIdentity_169 σ hσ S hK argumentInProof_385 _ (z.toMul).2 hN
     refine ⟨Additive.ofMul ⟨y, hy⟩, ?_⟩
     apply Additive.toMul.injective
     apply Subtype.ext
@@ -229,4 +229,4 @@ end NormIndex
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

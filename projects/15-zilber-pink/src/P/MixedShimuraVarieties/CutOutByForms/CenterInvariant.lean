@@ -3,7 +3,7 @@ import P.MixedShimuraVarieties.MixedCaseAssembly.MatrixRadicalDecreasingBy
 
 set_option autoImplicit false
 noncomputable section
-namespace MixedShimuraBounds.IsSaturatedImpl
+namespace MixedShimuraBounds.UnipotentReduction
 open Matrix PureShimura MixedShimura Set Module
 open MixedShimura.SubmoduleFinAttributeCandData hiding up
 open SiegelModularVarieties (IdealIndRenameBindData)
@@ -19,17 +19,17 @@ theorem aevalNeEval {A : Type} {X : Set A} {𝓕 𝓖 : Set (A → ℂ)} (e : Si
   exact ⟨e1, by unfold SiegelModularVarieties.F.dim; rw [e2], fun n => ⟨by rw [e]; exact n.empty, by rw [e]; exact n.union, by rw [e]; exact n.wf,
     by rw [e2]; exact n.bdd⟩⟩
 theorem modelIffSubMembership (e : RankMatrixCondition D μ₀ r B 𝔲) : ∀ μ ∈ MixedShimura.hermitianDomain D μ₀, e.σ μ ∈ B.X r := fun μ u => ((e.pt μ _).1 ⟨u, rfl⟩).1
-theorem evalEqSuccAbove : MixedShimura.existsSurjectiveMapRingHom D μ₀ ⊤ = MixedShimura.hermitianDomain D μ₀ := sep_eq_self_iff_mem_true.2 fun _ _ => PureShimura.L.submoduleIff_3.2 fun _ => trivial
-theorem centerInvariant (psImpl : ClosedFormsCondition) (p : μ₀ ∈ MixedShimura.pts D) (e : RankMatrixCondition D μ₀ r B 𝔲) (gp : e.SubgroupSubMembershipCondition M Γ) {κ : Type} [Fintype κ] {θ : B.P r → κ → ℂ} {𝒯}
+theorem evalEqSuccAbove : MixedShimura.domain D μ₀ ⊤ = MixedShimura.hermitianDomain D μ₀ := sep_eq_self_iff_mem_true.2 fun _ _ => PureShimura.L.submoduleIff_3.2 fun _ => trivial
+theorem centerInvariant (psImpl : ClosedFormsCondition) (p : μ₀ ∈ MixedShimura.periodPoints D) (e : RankMatrixCondition D μ₀ r B 𝔲) (gp : e.SubgroupSubMembershipCondition M Γ) {κ : Type} [Fintype κ] {θ : B.P r → κ → ℂ} {𝒯}
     (minpolyIdentity : ModelInProof (B.X r) θ 𝒯) (par : ∀ x ∈ B.X r, ∀ z ∈ B.X r, IdealIndRenameBindData (θ x) (θ z) ↔ z ∈ SubmoduleFinAttributeCandData.fixedFieldMemIcc M (submoduleSubmodule (OptimalSubvarieties.detNeAlgebraMap g 𝔲, ⊥) x))
     (sf : ∀ x ∈ B.X r, x ∈ submoduleSubmodule (OptimalSubvarieties.detNeAlgebraMap g 𝔲, ⊥) x) (cS : SiegelModularVarieties.F.ClosedImpl (B.X r) (isHomogeneousIdentity θ) (SubmoduleFinAttributeCandData.fixedFieldMemIcc M (e.σ '' MixedShimura.hermitianDomain D μ₀)))
     (valFderiv : ∀ W, SiegelModularVarieties.F.ClosedImpl (MixedShimura.hermitianDomain D μ₀) (isHomogeneousIdentity fun μ => θ (e.σ μ)) W → SiegelModularVarieties.F.ClosedImpl (MixedShimura.hermitianDomain D μ₀) (castGtDet D μ₀) W)
-    (evalGt : ∀ W, SiegelModularVarieties.F.ClosedImpl (MixedShimura.hermitianDomain D μ₀) (MixedShimura.forms D μ₀ Γ) W → SiegelModularVarieties.F.ClosedImpl (MixedShimura.hermitianDomain D μ₀) (isHomogeneousIdentity fun μ => θ (e.σ μ)) W) :
+    (argumentInProof_465 : ∀ W, SiegelModularVarieties.F.ClosedImpl (MixedShimura.hermitianDomain D μ₀) (MixedShimura.forms D μ₀ Γ) W → SiegelModularVarieties.F.ClosedImpl (MixedShimura.hermitianDomain D μ₀) (isHomogeneousIdentity fun μ => θ (e.σ μ)) W) :
     ModelInProof (MixedShimura.hermitianDomain D μ₀) (fun μ => θ (e.σ μ)) 𝒯 ∧
       SiegelModularVarieties.F.ClosedImpl (MixedShimura.hermitianDomain D μ₀) (MixedShimura.forms D μ₀ Γ) = SiegelModularVarieties.F.ClosedImpl (MixedShimura.hermitianDomain D μ₀) (isHomogeneousIdentity fun μ => θ (e.σ μ)) := by
   have m := modelIffSubMembership e
   have hl := (((psImpl _ D μ₀ p Γ gp.1).1 (MixedShimura.hermitianDomain D μ₀)).1 ⟨∅, empty_subset _, by simp⟩).2
-  refine ⟨⟨fun μ u => minpolyIdentity.ne _ (m μ u), fun μ u => minpolyIdentity.aevalIdentity_3 _ (m μ u), fun x x0 x1 x2Impl => ?_⟩, funext fun W => propext ⟨evalGt W, fun c =>
+  refine ⟨⟨fun μ u => minpolyIdentity.ne _ (m μ u), fun μ u => minpolyIdentity.aevalIdentity_3 _ (m μ u), fun x x0 x1 x2Impl => ?_⟩, funext fun W => propext ⟨argumentInProof_465 W, fun c =>
     ((psImpl _ D μ₀ p Γ gp.1).1 W).2 ⟨valFderiv W c, Subset.antisymm (fun y ⟨x, u, q⟩ =>
       have v := hl.le ⟨x, computableGtSub c u, q⟩
       (ackMembershipMembership c (computableGtSub c u) v ((par _ (m x (computableGtSub c u)) _ (m y v)).2 ((gp.2.2 x (computableGtSub c u) y v).2.2 q))).2 u)
@@ -51,23 +51,23 @@ theorem submoduleSubmoduleIdentity_3 (a : SubmoduleFrameSubalgebraEmbGraphData) 
   obtain ⟨v1, v2⟩ := (submoduleSubmoduleEqSubmodule a sumMemMap subInProof_120 hp).1 v
   obtain ⟨S, s1, s2⟩ := (((a.l.extInProof_3 g r).2.2 _ hp.1).2.2.2.2.2 _ subInProof_120).2.2.2.le v1
   have : S = 0 := by simpa [OptimalSubvarieties.submoduleMatrix_6] using s1
-  exact Prod.ext (by rw [s2, this]; simp [OptimalSubvarieties.distBound_6]) v2
+  exact Prod.ext (by rw [s2, this]; simp [OptimalSubvarieties.lowerRightBlock]) v2
 
-theorem closedConditionEqDim (a : SubmoduleFrameSubalgebraEmbGraphData) (sumMemMap : SubMembershipIsFormCondition) (boundedDegreePolynomial : SubringBaseCondition) (l1 : LieMinpolyIdentityCondition) (emb : MinpolyIdentityFinrankCondition) (autInProof : IsAlgClosedDenCondition) (psImpl : ClosedFormsCondition) (grp : AddSubgroupMatrixCondition) (valFderiv : AddSubgroupMatrixCondition_3) (evalGt : InfinitePlaceClosedCondition)
-    (mod : ModelSubmoduleSubmoduleCondition) (alg : MatrixOptCondition) (fderivGt : InfinitePlaceModelCondition) (p : μ₀ ∈ MixedShimura.pts D) : ∃ Γ₀, MixedShimura.DimCondition D μ₀ Γ₀ ∧
+theorem closedConditionEqDim (a : SubmoduleFrameSubalgebraEmbGraphData) (sumMemMap : SubMembershipIsFormCondition) (boundedDegreePolynomial : SubringBaseCondition) (l1 : LieMinpolyIdentityCondition) (emb : MinpolyIdentityFinrankCondition) (autInProof : IsAlgClosedDenCondition) (psImpl : ClosedFormsCondition) (grp : AddSubgroupMatrixCondition) (valFderiv : AddSubgroupMatrixCondition_3) (argumentInProof_465 : InfinitePlaceClosedCondition)
+    (mod : ModelSubmoduleSubmoduleCondition) (alg : MatrixOptCondition) (fderivGt : InfinitePlaceModelCondition) (p : μ₀ ∈ MixedShimura.periodPoints D) : ∃ Γ₀, MixedShimura.Arithmetic D μ₀ Γ₀ ∧
       EmptyClosedUnionDimData (MixedShimura.hermitianDomain D μ₀) (MixedShimura.forms D μ₀ Γ₀) ∧ EmptyClosedUnionDimData (MixedShimura.hermitianDomain D μ₀) (MixedShimura.forms D.numberFieldEqOne μ₀ Γ₀) ∧ ∃ c, ∀ W,
         SiegelModularVarieties.F.ClosedImpl (MixedShimura.hermitianDomain D μ₀) (MixedShimura.forms D μ₀ Γ₀) W → SiegelModularVarieties.F.Subvariety (MixedShimura.hermitianDomain D μ₀) (MixedShimura.forms D.numberFieldEqOne μ₀ Γ₀) W →
           SiegelModularVarieties.F.dim (MixedShimura.hermitianDomain D μ₀) (MixedShimura.forms D.numberFieldEqOne μ₀ Γ₀) W = SiegelModularVarieties.F.dim (MixedShimura.hermitianDomain D μ₀) (MixedShimura.forms D μ₀ Γ₀) W + c := by
   classical
   obtain ⟨g, r, B, 𝔲, ⟨e⟩⟩ := emb n D μ₀ p
-  obtain ⟨M, M0, h⟩ := mvPolynomialInProof_2.subMembership (mvPolynomialInProof_2.subMembership (mvPolynomialInProof_2.subMembership (fderivGt g) (grp n D μ₀ p g r B 𝔲 e)) (mvPolynomialInProof_2.subMembership (valFderiv g) (evalGt g)))
+  obtain ⟨M, M0, h⟩ := mvPolynomialInProof_2.subMembership (mvPolynomialInProof_2.subMembership (mvPolynomialInProof_2.subMembership (fderivGt g) (grp n D μ₀ p g r B 𝔲 e)) (mvPolynomialInProof_2.subMembership (valFderiv g) (argumentInProof_465 g)))
     (mvPolynomialInProof_2.subMembership (mvPolynomialInProof_2.subMembership (mod g) (alg g)) (a.b.conjInProof_8 g))
   have maxLeMaxRightMap := dvd_mul_right 3 M
-  obtain ⟨⟨⟨fderivGt, Γ₀, gp⟩, valFderiv, evalGt⟩, ⟨mod, alg⟩, mu⟩ := h _ (mul_pos three_pos M0) (dvd_mul_left M 3)
+  obtain ⟨⟨⟨fderivGt, Γ₀, gp⟩, valFderiv, argumentInProof_465⟩, ⟨mod, alg⟩, mu⟩ := h _ (mul_pos three_pos M0) (dvd_mul_left M 3)
   obtain ⟨_, θ, 𝒯, bs⟩ := boundedDegreePolynomial B.D _ (mul_pos three_pos M0) maxLeMaxRightMap
   obtain ⟨l1, l2Impl⟩ := l1 g r B
   have sf := fun 𝔲 y x h => ((l2Impl _ _).2 (l1 𝔲 y x h).2.1).1
-  have K : ∀ (D : Datum n) 𝔲 (e : RankMatrixCondition D μ₀ r B 𝔲) (𝒟 : OptimalSubvarieties.distLeAdd g r (3 * M) 𝔲), μ₀ ∈ MixedShimura.pts D → e.SubgroupSubMembershipCondition (3 * M) Γ₀ →
+  have K : ∀ (D : Datum n) 𝔲 (e : RankMatrixCondition D μ₀ r B 𝔲) (𝒟 : OptimalSubvarieties.distLeAdd g r (3 * M) 𝔲), μ₀ ∈ MixedShimura.periodPoints D → e.SubgroupSubMembershipCondition (3 * M) Γ₀ →
       ((∃ 𝒯, ModelInProof (MixedShimura.hermitianDomain D μ₀) (fun μ => intermediateFieldIdentity 𝒟.θ θ (e.σ μ)) 𝒯) ∧
         SiegelModularVarieties.F.ClosedImpl (MixedShimura.hermitianDomain D μ₀) (MixedShimura.forms D μ₀ Γ₀) = SiegelModularVarieties.F.ClosedImpl (MixedShimura.hermitianDomain D μ₀) (isHomogeneousIdentity fun μ => intermediateFieldIdentity 𝒟.θ θ (e.σ μ))) ∧
       ∀ μ ∈ MixedShimura.hermitianDomain D μ₀, submoduleSubmodule (OptimalSubvarieties.detNeAlgebraMap g 𝔲, ⊥) (e.σ μ) ⊆ e.σ '' MixedShimura.hermitianDomain D μ₀ := fun D 𝔲 e 𝒟 p gp => by
@@ -78,7 +78,7 @@ theorem closedConditionEqDim (a : SubmoduleFrameSubalgebraEmbGraphData) (sumMemM
     have cS := (alg r 𝔲 𝒟 maxLeMaxRightMap B _ _ _ bs _ _ ((l2Impl _ _).1 k1Impl).1 (k2Impl le_top)).1.1
     rw [k3] at cS
     obtain ⟨q1Impl, q2Impl⟩ := centerInvariant psImpl p e gp minpolyIdentity par (sf 𝔲 e.subIsSymm.1) cS (valFderiv r 𝔲 𝒟 maxLeMaxRightMap B _ _ _ bs n D μ₀ e Γ₀ p gp)
-      (evalGt r 𝔲 𝒟 maxLeMaxRightMap B _ _ _ bs n D μ₀ e Γ₀ p gp)
+      (argumentInProof_465 r 𝔲 𝒟 maxLeMaxRightMap B _ _ _ bs n D μ₀ e Γ₀ p gp)
     refine ⟨⟨⟨_, q1Impl⟩, q2Impl⟩, fun μ u => ?_⟩
     obtain ⟨k1Impl, k2Impl, k3⟩ := d3 μ u
     have := (((l2Impl _ _).2 (l1 𝔲 e.subIsSymm.1 _ (modelIffSubMembership e μ u)).2.1).2.2.2 _ ((l2Impl _ _).1 k1Impl).1).2.1
@@ -127,4 +127,4 @@ theorem closedConditionEqDim (a : SubmoduleFrameSubalgebraEmbGraphData) (sumMemM
   rw [finrank_bot, add_zero] at tendstoGtAtTop
   exact d0.trans ((tendstoGtAtTop.1.antisymm tendstoGtAtTop.2.1).trans (r1.trans (congrArg (· + _) d1.symm)))
 
-end MixedShimuraBounds.IsSaturatedImpl
+end MixedShimuraBounds.UnipotentReduction

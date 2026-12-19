@@ -76,8 +76,8 @@ theorem SummablePowerSeriesCondition_2.mul {p p' : PowerSeries ℂ} {f g : ℂ �
         (PowerSeries.coeff kl.1 p * q ^ kl.1) * (PowerSeries.coeff kl.2 p' * q ^ kl.2) := by
     intro n
     rw [PowerSeries.coeff_mul, Finset.sum_mul]
-    refine Finset.sum_congr rfl fun kl existsDenCast ↦ ?_
-    rw [← Finset.HasAntidiagonal.mem_antidiagonal.mp existsDenCast, pow_add]
+    refine Finset.sum_congr rfl fun kl argumentInProof_398 ↦ ?_
+    rw [← Finset.HasAntidiagonal.mem_antidiagonal.mp argumentInProof_398, pow_add]
     ring
   have hs := summable_norm_sum_mul_antidiagonal_of_summable_norm hq.1 hq'.1
   simp_rw [htermImpl]

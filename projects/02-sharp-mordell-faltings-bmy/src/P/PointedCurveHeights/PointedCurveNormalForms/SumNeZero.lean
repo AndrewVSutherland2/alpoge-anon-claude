@@ -2,7 +2,7 @@ import Mathlib
 
 noncomputable section
 
-namespace Arithmetic.MilnorWood.GenusImpl.MvPolynomialTotalDegreeCondition_14
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.MvPolynomialTotalDegreeCondition_14
 
 open MvPolynomial
 
@@ -63,4 +63,4 @@ theorem sumNeZero_4 (hN : ∀ i j : Fin (N + 1), ((i : ℕ) : L) = ((j : ℕ) : 
     rw [mvPolynomialIdentity_247]
     simpa [ht] using h0
 
-end Arithmetic.MilnorWood.GenusImpl.MvPolynomialTotalDegreeCondition_14
+end Arithmetic.MilnorWood.PointedCurveNormalForms.MvPolynomialTotalDegreeCondition_14

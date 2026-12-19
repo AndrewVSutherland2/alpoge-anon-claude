@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.TowerConstants
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.DigitLevelRules
 public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.HGToNNReal
 import P.Framework.PrimePowerFiltrations.EquivariantRules.Right
 
@@ -132,12 +132,12 @@ theorem univIdentity_3 {M : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)}
   refine rangeConditionOnePointEq p _ _ _ _ fun v hvImpl => ?_
   obtain ⟨i, -, rfl⟩ := Finset.mem_image.1 hvImpl
   have ex : ∃ j, ((c j : PrimeFieldClosure p) : OnePoint (PrimeFieldClosure p)) = ((c i : PrimeFieldClosure p) : OnePoint (PrimeFieldClosure p)) := ⟨i, rfl⟩
-  have statement_eq_proof_type : existsIdealMvPolynomial p (c ex.choose) = existsIdealMvPolynomial p (c i) :=
+  have argumentInProof_159 : existsIdealMvPolynomial p (c ex.choose) = existsIdealMvPolynomial p (c i) :=
     (onePointEmbedding p).injective (by rw [subfieldOnePoint, subfieldOnePoint, ex.choose_spec])
   have back : Function.invFun (onePointEmbedding p) ((c i : PrimeFieldClosure p) : OnePoint (PrimeFieldClosure p)) = existsIdealMvPolynomial p (c i) := by
     rw [← subfieldOnePoint]; exact Function.leftInverse_invFun (onePointEmbedding p).injective _
   rw [dif_pos ex, back, h]
-  exact (h _).symm.trans ((congrArg w statement_eq_proof_type).trans (h i))
+  exact (h _).symm.trans ((congrArg w argumentInProof_159).trans (h i))
 
 theorem injectiveGtZMod_3 (hp : 7 ≤ p) : Function.Injective fun v => (((toNNRealSubmodule v : ℕ) : ℤ) : ZMod p) := by
   have small : ∀ v, toNNRealSubmodule v < p := fun v => by fin_cases v <;> simp [toNNRealSubmodule] <;> omega

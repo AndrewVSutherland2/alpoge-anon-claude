@@ -34,7 +34,7 @@ theorem PairMemDomUpperData.NeZeroSubmoduleZModDigitsData.negLeNegTransLt (w : P
     simp
   have hd := w.distLeCard P (a := fun _ => a) (fun _ => ha) (ϱ := 1) (fun _ m μ => by exact_mod_cast ha1Impl m μ)
     (E := fun _ => E) (E' := fun _ => E₀) (hU E hE.valuationIdentity_2) (hU E₀ distInProof_12.valuationIdentity_2) (by linarith) hτ' (fun _ => hNeInProof)
-  have mkRep : ∀ F : Unit → MixedSampleSpace → ZMod ((P : ℕ) ^ n), w.lNeCard P n (fun _ => a) F = w.coneImpl P n a (F ()) := by
+  have mkRep : ∀ F : Unit → MixedSampleSpace → ZMod ((P : ℕ) ^ n), w.lNeCard P n (fun _ => a) F = w.localDigitFiltration P n a (F ()) := by
     intro F
     simp only [PairMemDomUpperData.lNeCard, Finset.univ_unique]
     exact spanIdentity_8 _ _
@@ -44,10 +44,10 @@ theorem PairMemDomUpperData.NeZeroSubmoduleZModDigitsData.negLeNegTransLt (w : P
     gcongr
     · linarith
     · exact hh P hP
-  calc dist (w.A.reduceFiltration P (J.Y X)) (w.coneImpl P n a E)
-      ≤ dist (w.A.reduceFiltration P (J.Y X)) (w.coneImpl P n a E₀) + dist (w.coneImpl P n a E₀) (w.coneImpl P n a E) := dist_triangle _ _ _
+  calc dist (w.A.reduceFiltration P (J.Y X)) (w.localDigitFiltration P n a E)
+      ≤ dist (w.A.reduceFiltration P (J.Y X)) (w.localDigitFiltration P n a E₀) + dist (w.localDigitFiltration P n a E₀) (w.localDigitFiltration P n a E) := dist_triangle _ _ _
     _ ≤ e + 4 * toFunToLex (2 * τ') h := by
-      rw [dist_comm (w.coneImpl P n a E₀)]
+      rw [dist_comm (w.localDigitFiltration P n a E₀)]
       have := hJImpl E₀ markedIdealWithBoundarySame_5
       simp only [Fintype.card_unit, Nat.cast_one, mul_one] at hd
       linarith

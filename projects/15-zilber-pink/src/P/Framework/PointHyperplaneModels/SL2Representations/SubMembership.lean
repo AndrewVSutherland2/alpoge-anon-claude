@@ -112,7 +112,7 @@ theorem valueEqZero_623 (h2 : N.card = 2) : (onePointZMod_10 N ω : ℝ) = 0 := 
 
 theorem cardIdentity_28 (h₁ : 2 ≤ (N.card : ℝ) * ω) (h₂ : ω ≤ 1) : (onePointZMod_10 N ω : ℝ) = N.card * ω - 2 := by
   have h₂' : (ω : ℝ) ≤ 1 := h₂
-  have hValueNeZero_18 : (0 : ℝ) ≤ ω := ω.2
+  have argumentInProof_431 : (0 : ℝ) ≤ ω := ω.2
   rcases Nat.lt_or_ge N.card 3 with hc | hc
   · have hc' : (N.card : ℝ) ≤ 2 := by exact_mod_cast Nat.lt_succ_iff.1 hc
     have : 2 ≤ N.card := by exact_mod_cast (show (2 : ℝ) ≤ N.card by nlinarith)

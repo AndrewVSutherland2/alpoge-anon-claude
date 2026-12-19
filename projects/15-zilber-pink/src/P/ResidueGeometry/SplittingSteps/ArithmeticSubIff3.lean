@@ -21,7 +21,7 @@ private theorem injectiveGt_9 (A : Type) [Ring A] (p : ℕ) [CharP A p] {k : ℕ
     (a.2.trans_le hk) (b.2.trans_le hk))
 
 theorem stepConditionNeToReal (n : ℕ) {C₀ : ℕ} (h₀ : 10 ≤ C₀) : ∀ᶠ s : Sc in subIff_2, ∀ (p : submoduleInProof_12 C₀ s.J)
-    (W : ResidueGaussianGeometry p.1) [W.IsDense] (T : TowerConstantsImpl W n s.lam s.subringMembership) (L : SubBoundedLatticeHomData W.M W.mass) (j : ℕ),
+    (W : ResidueGaussianGeometry p.1) [W.IsDense] (T : DigitLevelRules W n s.lam s.subringMembership) (L : SubBoundedLatticeHomData W.M W.mass) (j : ℕ),
     j < n → ∀ E₁ E₂, IsUniformLocal (pairVariables E₁ E₂) →
     ∃ χ : L2Filtration L.S, StepCondition χ (s.lam ^ 2) ∧ L.stepSub_2 χ ≠ ∞ ∧ (L.stepSub_2 χ).toReal ≤ s.lam ^ 4 ∧ ∀ i : ℤ,
       dist (L.evalIdentity_14 (i : AlgebraicClosure (ZMod (p.1 : ℕ))) χ)
@@ -54,9 +54,9 @@ theorem stepConditionNeToReal (n : ℕ) {C₀ : ℕ} (h₀ : 10 ≤ C₀) : ∀�
   nlinarith [mul_le_mul_of_nonneg_left hl (pow_nonneg (show 0 ≤ s.lam by linarith) 3)]
 
 private theorem submoduleMatrixLeFinrankBound (n : ℕ) {C₀ : ℕ} (h₀ : 10 ≤ C₀) (a : ℕ) : ∀ᶠ s : Sc in subIff_2,
-    ∀ (p : submoduleInProof_12 C₀ s.J) (W : ResidueGaussianGeometry p.1) [W.IsDense] (T : TowerConstantsImpl W n s.lam s.subringMembership)
+    ∀ (p : submoduleInProof_12 C₀ s.J) (W : ResidueGaussianGeometry p.1) [W.IsDense] (T : DigitLevelRules W n s.lam s.subringMembership)
     (L : SubBoundedLatticeHomData W.M W.mass) (j : ℕ), j < n →
-    ∀ {q' : ℕ} (X : MixedSampleSpace → ZMod (s.logHeightLeFinrank_2 n C₀ (ex n j + 1))) (Y : MixedSampleSpace → ZMod q')
+    ∀ {q' : ℕ} (X : MixedSampleSpace → ZMod (s.powAddTwo n C₀ (ex n j + 1))) (Y : MixedSampleSpace → ZMod q')
     (E : MixedSampleSpace → ZMod ((p.1 : ℕ) ^ n)) yo (δ : ℝ)
     (y : W.M.F) (ξ : L2Filtration L.S), submoduleInProof_7 T j δ yo → IsUniformLocal X → IsUniformLocal E → Indep X (pairVariables Y E) → IsFixedByStabilizer E y →
     dist y (hiN s.subringMembership s.lam • T.G j E) ≤ s.tiImpl 17 →
@@ -112,8 +112,8 @@ private theorem submoduleMatrixLeFinrankBound (n : ℕ) {C₀ : ℕ} (h₀ : 10 
 
 theorem arithmeticSubIff_12 (n : ℕ) {C₀ : ℕ} (h₀ : 10 ≤ C₀) (a : ℕ) : ∀ᶠ s : Sc in subIff_2,
     ∀ (p : submoduleInProof_12 C₀ s.J) (submoduleInProof_29 : ResidueGaussianGeometry p.1) (S : LamDenseIsDenseLamData submoduleInProof_29 n s.lam s.subringMembership) (j : ℕ), j < n →
-    ∀ (B : Box (s.logHeightLeFinrank_2 n C₀ (ex n j + 1)) (s.logHeightLeFinrank_2 n C₀ (ex n j)))
-    (yo : (MixedSampleSpace → ZMod (s.logHeightLeFinrank_2 n C₀ (ex n j + 1))) → S.W.M.F) (δ R e : ℝ) (r : ℕ) (subringInProof_19 : submoduleInProof_29.M.F),
+    ∀ (B : Box (s.powAddTwo n C₀ (ex n j + 1)) (s.powAddTwo n C₀ (ex n j)))
+    (yo : (MixedSampleSpace → ZMod (s.powAddTwo n C₀ (ex n j + 1))) → S.W.M.F) (δ R e : ℝ) (r : ℕ) (subringInProof_19 : submoduleInProof_29.M.F),
     submoduleInProof_7 S.T j δ yo → StepCondition (yo B.X) R → radius (yo B.X) ≤ s.t ^ 2 * s.lam →
     R + 3 * s.lam * s.t ≤ r * s.polynomialMvPolynomial 16 →
     (r : ℝ) * s.polynomialMvPolynomial 16 ≤ s.lam ^ 4 → StepStepConditionCondition subringInProof_19 (s.polynomialMvPolynomial 16) (r * s.polynomialMvPolynomial 16) →
@@ -142,7 +142,7 @@ theorem arithmeticSubIff_12 (n : ℕ) {C₀ : ℕ} (h₀ : 10 ≤ C₀) (a : ℕ
   have valuationLtOne_10 : 1 ≤ s.lam * s.t := by nlinarith
   have addBound_2 : (s.t.toNNReal : ℝ) = s.t := Real.coe_toNNReal _ (by linarith)
   set y := hiN s.subringMembership s.lam • (S.T.G j E).truncate s.t.toNNReal
-  have xEqZero : IsFixedByStabilizer E y :=
+  have argumentInProof_444 : IsFixedByStabilizer E y :=
     submoduleMatrix_7 (fun g hg => by rw [actStepConditionEq, (S.T.eqvReflSubmoduleMatrix j hj.le).eqv.aevalEqU hE.1 g hg]) _
   have ry : StepCondition y (2 * s.lam * s.t) := by
     refine ((stepCondition_2 _ _).smul _).mono ?_
@@ -164,10 +164,10 @@ theorem arithmeticSubIff_12 (n : ℕ) {C₀ : ℕ} (h₀ : 10 ≤ C₀) (a : ℕ
     nlinarith
   have algebraMapEqSingle : ∀ i : Fin (s.boxSubmoduleZMod C₀ + 1), StepCondition (B.g (i + 1) • w) (R + 2 * s.lam * s.t) :=
     fun i => (stepCondition_3 (δ := 0) _).1 subringInProof_507
-  have mvPolynomialDvdAeval : (fun i : Fin (s.boxSubmoduleZMod C₀ + 1) => B.g (i + 1) • w) =
+  have argumentInProof_489 : (fun i : Fin (s.boxSubmoduleZMod C₀ + 1) => B.g (i + 1) • w) =
       fun i : Fin (s.boxSubmoduleZMod C₀ + 1) => yo (mvPolynomialPolynomial_2 B.X fun ω => ((i : ℕ) + 1 : ℕ) * lieLeNorm B.Y ω) ⊞₂ y := by
     funext i
-    rw [algebraMapInProof_188, isometrySmulLipschitzWithEq, hsh.eqv _ _ hX, B.mvPolynomialInl, xEqZero _ (hgEImpl _)]
+    rw [algebraMapInProof_188, isometrySmulLipschitzWithEq, hsh.eqv _ _ hX, B.mvPolynomialInl, argumentInProof_444 _ (hgEImpl _)]
   obtain ⟨ξ, hξ, rationalPoint_11⟩ := L.existsMatrixIsUnit (derivationInProof_135 p) expInProof_148 (by linarith)
     (by
       have : 0 ≤ s.J⁻¹ := inv_nonneg.2 (by linarith)
@@ -177,11 +177,11 @@ theorem arithmeticSubIff_12 (n : ℕ) {C₀ : ℕ} (h₀ : 10 ≤ C₀) (a : ℕ
     (derivationInProof_135 p) (inv_nonneg.2 (by linarith)) hLam_44 (by linarith)
     (by rw [intermediateFieldAdjoin_53]; linarith) (fun i => B.g (i + 1)) subringInProof_507 hzb (intermediateFieldAdjoin_53 ▸ hξ)
   refine ⟨L.evalIdentity_14 0 ξ, err, e0, e1, (L.stepConditionIff 0).2 rationalPoint_11, ?_, fun σ hσ => (e2 σ hσ).trans ?_⟩
-  · rw [mvPolynomialDvdAeval] at hξ
-    refine subIff_91 p S.W S.T L j hj B.X B.Y E yo δ y ξ hsh hX hE.1 hXE xEqZero valueEqZero_14 hwr (fun i => ?_) hξ
+  · rw [argumentInProof_489] at hξ
+    refine subIff_91 p S.W S.T L j hj B.X B.Y E yo δ y ξ hsh hX hE.1 hXE argumentInProof_444 valueEqZero_14 hwr (fun i => ?_) hξ
       (rationalPoint_11.mono hboundaryEq)
     dsimp only
-    rw [← congrFun mvPolynomialDvdAeval i, radius, ← valueEqZero_4 (B.g (i + 1)), _root_.dist_smul, ← radius]
+    rw [← congrFun argumentInProof_489 i, radius, ← valueEqZero_4 (B.g (i + 1)), _root_.dist_smul, ← radius]
     exact ⟨(algebraMapEqSingle i).mono hboundaryEq, by nlinarith [spanLeCard (yo B.X) y, (ry.filterLeB S.W.mass).1]⟩
   · have d1 := distBound (yo B.X) (hiN s.subringMembership s.lam • S.T.G j E) (yo B.X) y
     rw [dist_self, dist_comm _ y, ← S.distIdentity_8] at d1

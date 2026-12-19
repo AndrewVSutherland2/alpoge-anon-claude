@@ -8,7 +8,7 @@ noncomputable section
 namespace PureShimuraBounds.EffectiveWitnesses.idealMvPowerSeries
 open Matrix PureShimuraBounds PureShimuraBounds.AckLeAckLtAckRightTheory
 
-theorem detInProof_15 (R n : ℕ) (P : Matrix (Fin n) (Fin n) ℂ) (b : ContainsSpecialLinearImpl R) (c : n ≤ R) (h : ∀ i j, IsAlgebraicSubringCondition R (P i j)) :
+theorem detInProof_15 (R n : ℕ) (P : Matrix (Fin n) (Fin n) ℂ) (b : IsLarge R) (c : n ≤ R) (h : ∀ i j, IsAlgebraicSubringCondition R (P i j)) :
     IsAlgebraicSubringCondition (A 9 R) P.det⁻¹ ∧ ∀ i j, IsAlgebraicSubringCondition (A 9 R) (P⁻¹ i j) := by
   have t : 2 ≤ R := le_trans (by norm_num) b
   have c' : Fintype.card (Fin n) ≤ R := by simpa using c

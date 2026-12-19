@@ -111,7 +111,7 @@ theorem matrixIdentity_82 {κ : Type} [Fintype κ] {Γ : κ → Type} {submodule
     {x x' : κ → w.A.M.F} (hx : ∀ k, x k ∈ submoduleMatrix_14 w.A (submoduleExpIdentity_31 k)) (hx' : ∀ k, x' k ∈ submoduleMatrix_14 w.A (submoduleExpIdentity_31 k)) :
     conePairing (boxSum Finset.univ x) (boxSum Finset.univ x') = ∑ k, conePairing (x k) (x' k) := by
   obtain ⟨-, -, hip, -⟩ := matrixConditionEqDist (W := w.A.toGaussianGeometry) (Z' := fun _ : MixedSampleSpace => ()) hX
-    (AbsSubLeExpectEqSumDivCardTheory.indepGt (Loc.productSubmodules hX.1)) (fun k => submoduleMatrix_19 w.A (submoduleExpIdentity_31 k))
+    (AbsSubLeExpectEqSumDivCardTheory.indepGt (Loc.pi hX.1)) (fun k => submoduleMatrix_19 w.A (submoduleExpIdentity_31 k))
     (fun k y hy => ⟨matrixCondition_2 hy.2, hy.1⟩) hx hx' (y := 0) (y' := 0) (submoduleMatrix_12 (w := w) _) (submoduleMatrix_12 (w := w) _)
   simpa using hip
 

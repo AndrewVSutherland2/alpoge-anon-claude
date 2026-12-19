@@ -9,7 +9,7 @@ noncomputable section
 open MvPolynomial NumberField SmoothHypersurfaces SmoothHypersurfaces.EffectiveFormImpl ProjectiveVarieties.E ProjectiveVarieties.B ProjectiveVarieties.C
 open Filter hiding map
 
-namespace ProjectiveVarieties.K.GeneralPositionImpl
+namespace ProjectiveVarieties.K.GoodReductionCount
 
 def HFCondition (D : CardSubMembershipCondition) (k E : ℕ) : Prop := 0 < D.a ∧ D.n + 1 ≤ D.N → (∀ j, (D.G j).IsHomogeneous D.d) →
   (∀ e ≤ k, EvalSubalgebraConditionCondition (D.N - (D.n + 1)) D.d e D.G) → TotalDegreeEvalCondition k D.G → IsHomogeneousEvalCondition_6 D.n D.d D.a D.e D.G →
@@ -29,7 +29,7 @@ theorem all : ConductorGenConditionEffectiveData → CharZeroAlgebraicClosureCon
   swap
   · exact ⟨0, fun _ p q _ _ r t => (h3 ⟨p, q, r, t⟩).elim⟩
   obtain ⟨⟨a0, hN⟩, hG, gt, rc⟩ := h3
-  have smImpl := (o.shafarevichVarietiesIffRoot N d ℂ _ G hG _).2 h1
+  have smImpl := (o.local_jacobian_gen_iff_truncated N d ℂ _ G hG _).2 h1
   have pr := (ii N d ℂ _ G hG _ smImpl).2 h2
   have fa : IsHomogeneousGenCondition n d 0 0 G := ⟨hG, smImpl, 0, (o.genCondition N d ℂ _ G hG n 0 0 0 hN smImpl).1 ⟨fun _ _ => 1,
     fun _ _ => by simpa using isHomogeneous_one (Fin N) ℂ, fun x _ => ⟨⟨⟨n, hN⟩, Fin.elim0, by simp⟩,
@@ -70,7 +70,7 @@ theorem aMemIntermediateField : ConductorGenConditionEffectiveData → GenGenera
   rintro o ⟨cm, pm, hm⟩ ir ⟨E, pE, ch, primrecGtUnpair_2, hh⟩ ⟨cbImpl, pb, hb⟩ ⟨r1, ce, valuationLtOne_3, r2⟩ arrGt
   have ad : ∀ {f g : ℕ → ℕ}, Computable f → Computable g → Computable fun σ => f σ + g σ := fun a b => ((o.searchInProof _ _).2 a b).1
   obtain ⟨cf, pf, hf⟩ := arrGt (fun _ k => E k) (pE.to_comp.comp Computable.snd).to₂
-  obtain ⟨g, subringInProof_22, lamBinEntropy, logLeNatAbs⟩ := o.effectiveInProof_5 (fun u => (2 * u) ^ ch u)
+  obtain ⟨g, subringInProof_22, lamBinEntropy, argumentInProof_481⟩ := o.effectiveInProof_5 (fun u => (2 * u) ^ ch u)
     ((o.searchInProof _ _).2 ((o.searchInProof _ _).2 (Computable.const 2) Computable.id).2.1 primrecGtUnpair_2).2.2.1
   obtain ⟨e₀, p0, e0⟩ : ∃ e₀ : ℕ → ℕ, Computable e₀ ∧ ∀ σ, e₀ σ = ce (σ + σ + 1) :=
     ⟨_, valuationLtOne_3.comp (ad (ad .id .id) (.const 1)), fun _ => rfl⟩
@@ -106,7 +106,7 @@ theorem aMemIntermediateField : ConductorGenConditionEffectiveData → GenGenera
   have a2 := e2 σ
   obtain ⟨k, prodEqZero, h⟩ := hf (s₁ σ) ⟨s, N, n, d, cm σ, 0, e, ce (σ + σ + 1), toAffinePoint φ G, φ ∘ y, 1⟩ ⟨show s + N + n + d + cm σ + 0 + e + ce (σ + σ + 1) ≤ s₁ σ by omega,
     fun j => (fa.1 j).totalDegree_le.trans (show d ≤ s₁ σ by omega)⟩
-  obtain ⟨p, lp, τ, c1, c2⟩ := h ⟨(hm σ).1, nN⟩ fa.1 (fun e _ => (o.shafarevichVarietiesIffRoot N d ℂ _ _ fa.1 _).1 fa.2.1 e)
+  obtain ⟨p, lp, τ, c1, c2⟩ := h ⟨(hm σ).1, nN⟩ fa.1 (fun e _ => (o.local_jacobian_gen_iff_truncated N d ℂ _ _ fa.1 _).1 fa.2.1 e)
     ((ir N d ℂ _ _ fa.1 _ fa.2.1).1 pr k) ga submoduleArgProdGt
   obtain ⟨τ, rfl, c3Impl⟩ := ((o.transfer _ K ℂ φ _ k p y).2 τ).1 c1
   have l1 : (1 : ℝ) ≤ 1 + Real.log M + Real.log |(discr K : ℝ)| := by
@@ -120,7 +120,7 @@ theorem aMemIntermediateField : ConductorGenConditionEffectiveData → GenGenera
   refine IsAlgebraicAffineHeightCondition.up (Nat.le_mul_of_pos_right _ (Nat.succ_pos _)) (le_of_eq (by rw [Nat.cast_mul, mul_assoc]))
     (hb (s₂ σ) N n d k _ p K _ φ G y τ ((g (s₂ σ) + 1 : ℕ) * B) (by omega)
       (one_le_mul_of_one_le_of_one_le (Nat.one_le_cast.2 (Nat.succ_pos _)) l1) gt c2 fun a => (hτ a).trans
-        (mul_le_mul_of_nonneg_right (Nat.cast_le.2 (((logLeNatAbs (s₁ σ + k + k)).trans (lamBinEntropy (show s₁ σ + k + k ≤ s₂ σ by omega))).trans (Nat.le_succ _))) (zero_le_one.trans l1)))
+        (mul_le_mul_of_nonneg_right (Nat.cast_le.2 (((argumentInProof_481 (s₁ σ + k + k)).trans (lamBinEntropy (show s₁ σ + k + k ≤ s₂ σ by omega))).trans (Nat.le_succ _))) (zero_le_one.trans l1)))
 
 
 section
@@ -180,4 +180,4 @@ theorem schemeSettingTop (o : ConductorGenConditionEffectiveData) (f : Effective
     (q.hMap_100 o)
   q.effective o sz (q.hMap_125 o sz) (q.hMap_106 o) (q.hMap_141 o) (q.hMap_91 o)
 
-end ProjectiveVarieties.K.GeneralPositionImpl
+end ProjectiveVarieties.K.GoodReductionCount

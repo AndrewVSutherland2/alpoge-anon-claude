@@ -189,10 +189,10 @@ def IsStrictTotalOrderCondition : Prop :=
     (∀ a b c, lt a b → lt (a + c) (b + c)) → (∀ b, b ≠ 0 → lt 0 b) →
     ∀ κ : ArithmeticSubmoduleMatrixCarrier → Fin ℓ → ℚ,
     ∃ (r : ℕ) (β β' : Fin r → ArithmeticSubmoduleMatrixCarrier →₀ ℕ),
-      (∀ i, lt (β' i) (β i) ∧ UnlikelyIntersections.F.zilberPinkHeightsIdentity κ (β i) = UnlikelyIntersections.F.zilberPinkHeightsIdentity κ (β' i)) ∧
+      (∀ i, lt (β' i) (β i) ∧ UnlikelyIntersections.F.monoWeight κ (β i) = UnlikelyIntersections.F.monoWeight κ (β' i)) ∧
       ∀ Φ ∈ mvPowerSeries_15 (Y ⊕ ArithmeticSubmoduleMatrixCarrier), ∃ mvPowerSeries_55 ∈ mvPowerSeries_15 (Y ⊕ (Fin r ⊕ ArithmeticSubmoduleMatrixCarrier)),
         (∀ γ γ' : Y ⊕ (Fin r ⊕ ArithmeticSubmoduleMatrixCarrier) →₀ ℕ, MvPowerSeries.coeff γ mvPowerSeries_55 ≠ 0 →
-          MvPowerSeries.coeff γ' mvPowerSeries_55 ≠ 0 → UnlikelyIntersections.F.zilberPinkHeightsIdentity κ (finsuppSumFinsuppEquivProdFinsupp_2 γ) = UnlikelyIntersections.F.zilberPinkHeightsIdentity κ (finsuppSumFinsuppEquivProdFinsupp_2 γ') →
+          MvPowerSeries.coeff γ' mvPowerSeries_55 ≠ 0 → UnlikelyIntersections.F.monoWeight κ (finsuppSumFinsuppEquivProdFinsupp_2 γ) = UnlikelyIntersections.F.monoWeight κ (finsuppSumFinsuppEquivProdFinsupp_2 γ') →
           finsuppSumFinsuppEquivProdFinsupp_2 γ = finsuppSumFinsuppEquivProdFinsupp_2 γ') ∧
         ∃ ρ : ℝ≥0, 0 < ρ ∧ ρ ≤ 1 ∧ ∃ C : ℕ, ∀ (y : Y → ℂ) (lam : Fin r → ℂ) (ν : ArithmeticSubmoduleMatrixCarrier → ℂ),
           (∀ i, ‖y i‖ < (ρ : ℝ)) → (∀ j, ‖ν j‖ < (ρ : ℝ)) → (∀ i, ‖lam i‖ ≤ (ρ : ℝ) ^ C) →

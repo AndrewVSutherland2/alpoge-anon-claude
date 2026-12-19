@@ -14,7 +14,7 @@ open scoped WithZero Polynomial.Bivariate
 namespace Arithmetic.CurveReduction
 
 theorem BaseClassesPairLcInvData.LeadingDenominatorCondition.finInf_4 {s : BasisBranchData} {ψ φ A : Type} [CommRing A] {t : BaseClassesPairLcInvData s ψ φ A}
-    {c : PivotSecondPowerLcInvData s ψ φ} {G : ℕ → ℕ} (hG : ValuationCondition G) {i b : ℕ} (h : t.LeadingDenominatorCondition c) (hT : LogConditionLeafData)
+    {c : PivotSecondPowerLcInvData s ψ φ} {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b : ℕ} (h : t.LeadingDenominatorCondition c) (hT : LogConditionLeafData)
     (hs : s.SizePolyCentreClassesData (G^[i] b)) (hc : c.SizePolyCentreClassesData (G^[i] b)) (hdegImpl : t.SizePolyCentreClassesData (sizeSizeZero A) (G^[i] b)) :
     PrimeSubmoduleCondition_6 (G^[i + 60] b) (t.cardLeN c) (t.finInf c) := by
   classical
@@ -28,9 +28,9 @@ theorem BaseClassesPairLcInvData.LeadingDenominatorCondition.finInf_4 {s : Basis
   have hIntermediateFieldNonneg : s.σ.irredInProof ≤ G^[i + 60] b := hG.up (hs.model.powBoundInProof_39 hG) (by omega)
   have hKn : 4 * (8 * s.σ.g - 8) + 2 ≤ G^[i + 60] b := by
     have e1 : 4 * (8 * s.σ.g - 8) ≤ G^[i + 4] b :=
-      hG.mulLeMax (hG.subalgebraBound (i := i + 1) (by norm_num)) (mulLePow_19 hG hs.model.genusImpl)
+      hG.mul_le_iterate_succ (hG.subalgebraBound (i := i + 1) (by norm_num)) (mulLePow_19 hG hs.model.genusImpl)
     have e2 : 2 ≤ G^[i + 4] b := hG.subalgebraBound (i := i + 2) (by norm_num)
-    exact hG.up (hG.add_memInProof e1 e2) (by omega)
+    exact hG.up (hG.add_le_iterate_succ e1 e2) (by omega)
   have hOneLeMul_2 : traceEqMul_2 ≤ G^[i + 60] b := hG.up hBaseInProof_8 (by omega)
   have hKP : ∀ f, primeWittVector_2 f + 1 ≤ G^[i + 60] b := fun f => hG.up (hG.succLeCastSucc (coreInProof_108 f)) (by omega)
   intro p _ hp x₀

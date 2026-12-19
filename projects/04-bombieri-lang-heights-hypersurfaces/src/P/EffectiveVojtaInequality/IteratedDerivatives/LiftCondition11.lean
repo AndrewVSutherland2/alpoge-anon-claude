@@ -91,29 +91,29 @@ private theorem subgroupIffMatrix {G G' : ℕ → ℕ} (hL : Lift G G') (g : ℕ
       g * ((G g * (g + 1 + G g * g) * G (G g) + 2) * (g + 1) ^ g)) ≤ G' g ∧
     G (G g) ≤ G' g := by
   have h := hL.1
-  have e1 : g + 1 ≤ G^[1] g := h.valuationStrictBound_2 g
+  have e1 : g + 1 ≤ G^[1] g := h.lt_apply g
   have e1' : G g ≤ G^[1] g := le_rfl
-  have g1 : g ≤ G^[1] g := h.bLePow 1 g
+  have g1 : g ≤ G^[1] g := h.le_iterate 1 g
   have c1 : G (G g) ≤ G^[2] g := le_rfl
-  have e2 : G g * g ≤ G^[2] g := h.mulLeMax e1' g1
-  have c3Impl : g + 1 + G g * g ≤ G^[3] g := h.add_memInProof (h.up (j := 2) e1 (by norm_num)) e2
-  have modelInProof : G g * (g + 1 + G g * g) ≤ G^[4] g := h.mulLeMax (h.up (j := 3) e1' (by norm_num)) c3Impl
+  have e2 : G g * g ≤ G^[2] g := h.mul_le_iterate_succ e1' g1
+  have c3Impl : g + 1 + G g * g ≤ G^[3] g := h.add_le_iterate_succ (h.up (j := 2) e1 (by norm_num)) e2
+  have modelInProof : G g * (g + 1 + G g * g) ≤ G^[4] g := h.mul_le_iterate_succ (h.up (j := 3) e1' (by norm_num)) c3Impl
   have sizeInProof : G g * (g + 1 + G g * g) * G (G g) ≤ G^[5] g :=
-    h.mulLeMax modelInProof (h.up (j := 4) c1 (by norm_num))
-  have hPowIdentity_435 : 2 ≤ G^[5] g := by have := h.addLeMax 5 g; omega
-  have modelInProof_3 : G g * (g + 1 + G g * g) * G (G g) + 2 ≤ G^[6] g := h.add_memInProof sizeInProof hPowIdentity_435
-  have p2 : (g + 1) ^ g ≤ G^[2] g := h.derivIdealSheafIterate_pow_le e1 g1
+    h.mul_le_iterate_succ modelInProof (h.up (j := 4) c1 (by norm_num))
+  have hPowIdentity_435 : 2 ≤ G^[5] g := by have := h.add_le_iterate 5 g; omega
+  have modelInProof_3 : G g * (g + 1 + G g * g) * G (G g) + 2 ≤ G^[6] g := h.add_le_iterate_succ sizeInProof hPowIdentity_435
+  have p2 : (g + 1) ^ g ≤ G^[2] g := h.pow_le_iterate_succ e1 g1
   have frameInProof_6 : (G g * (g + 1 + G g * g) * G (G g) + 2) * (g + 1) ^ g ≤ G^[7] g :=
-    h.mulLeMax modelInProof_3 (h.up (j := 6) p2 (by norm_num))
+    h.mul_le_iterate_succ modelInProof_3 (h.up (j := 6) p2 (by norm_num))
   have hPowIdentity_528 : g * ((G g * (g + 1 + G g * g) * G (G g) + 2) * (g + 1) ^ g) ≤ G^[8] g :=
-    h.mulLeMax (h.up (j := 7) g1 (by norm_num)) frameInProof_6
-  have s2 : g + (g + 1) ≤ G^[2] g := h.add_memInProof g1 e1
+    h.mul_le_iterate_succ (h.up (j := 7) g1 (by norm_num)) frameInProof_6
+  have s2 : g + (g + 1) ≤ G^[2] g := h.add_le_iterate_succ g1 e1
   have hLamIdentity_5 : g + (g + 1) + (G g * (g + 1 + G g * g) * G (G g) + 2) * (g + 1) ^ g ≤ G^[8] g :=
-    h.add_memInProof (h.up (j := 7) s2 (by norm_num)) frameInProof_6
-  have hMulLeMulOfNonnegRightIdentity := h.add_memInProof hLamIdentity_5 hPowIdentity_528
+    h.add_le_iterate_succ (h.up (j := 7) s2 (by norm_num)) frameInProof_6
+  have hMulLeMulOfNonnegRightIdentity := h.add_le_iterate_succ hLamIdentity_5 hPowIdentity_528
   have hMulEqMulLeMul_2 := h.powBoundInProof_4 hMulLeMulOfNonnegRightIdentity
-  have artinLSeriesFilter_4 := h.add_memInProof (h.up (j := 10) e1 (by norm_num)) hMulEqMulLeMul_2
-  exact ⟨hL.le frameInProof_6 (by norm_num), hL.le artinLSeriesFilter_4 (by norm_num), hL.le c1 (by norm_num)⟩
+  have argumentInProof_173 := h.add_le_iterate_succ (h.up (j := 10) e1 (by norm_num)) hMulEqMulLeMul_2
+  exact ⟨hL.le frameInProof_6 (by norm_num), hL.le argumentInProof_173 (by norm_num), hL.le c1 (by norm_num)⟩
 
 theorem liftCondition_108 : LiftCondition_19 := by
   intro G G' hL values foldrInProof_3 degree g
@@ -137,10 +137,10 @@ theorem liftCondition_108 : LiftCondition_19 := by
     simp only [Fintype.card_fin] at h1
     omega
   obtain ⟨N, u, hN, hu, hP⟩ := degree X r g v hr.1 transcendentalAlgebraMap_9
-  have hSizeDimIdentity_4 : X.IntermediateFieldValMaskMaskData (G g) (G (G g)) J := sizeDim pNat_3 (hL.1.valuationStrictBound_2 g).le rangeConst
+  have hSizeDimIdentity_4 : X.IntermediateFieldValMaskMaskData (G g) (G (G g)) J := sizeDim pNat_3 (hL.1.lt_apply g).le rangeConst
   have hgen1 : AlgOfSizeCondition (G (G g)) X.y X.z := hSizeDimIdentity_4.2.2.2
   have hvalImpl : ∀ l, u l ∈ X.z.A ∧ ht (X.z.val (u l)) ≤ (c1 : ℝ) * J := fun l =>
-    ⟨hgen1 (u l) (algOfSize (hu l) (hL.1.valuationStrictBound_2 _).le),
+    ⟨hgen1 (u l) (algOfSize (hu l) (hL.1.lt_apply _).le),
       ((values X (G g) J).2 hSizeDimIdentity_4 (u l) (hu l)).2.1⟩
   let x : (Fin r → Fin (g * k)) → (Fin (r + 1) → Fin k) → X.K := fun e b =>
     if h : ∃ p : Σ m : Fin (g * k), (Fin m → Fin r), ∀ j, countImpl p.2 j = e j then
@@ -220,7 +220,7 @@ theorem liftCondition_108 : LiftCondition_19 := by
       exact_mod_cast hnatImpl
     have hR0Impl : (0 : ℝ) ≤ (((g * k) ^ r : ℕ) : ℝ) := Nat.cast_nonneg _
     have hk1Impl : (1 : ℝ) ≤ k := by exact_mod_cast hk0Impl
-    have differentiableOnEqExp : Real.log ((k ^ (r + 1) : ℕ) : ℝ) ≤ (g + 1) * k := by
+    have argumentInProof_397 : Real.log ((k ^ (r + 1) : ℕ) : ℝ) ≤ (g + 1) * k := by
       rw [Nat.cast_pow, Real.log_pow]
       have h1 : Real.log k ≤ k := (Real.log_le_sub_one_of_pos (by linarith)).trans (by linarith)
       have h2 : ((r + 1 : ℕ) : ℝ) ≤ g + 1 := by exact_mod_cast Nat.succ_le_succ hrgImpl

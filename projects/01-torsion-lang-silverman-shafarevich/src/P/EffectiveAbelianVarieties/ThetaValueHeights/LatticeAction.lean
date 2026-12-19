@@ -39,7 +39,7 @@ theorem existsLattice (hψ' : ∀ j, ActionCondition X.Ω X.lattice q (ψ' j))
     (actionInProof_14 : ∀ i, ActionCondition_2 σ.1 (X.action σ) (Φ i) (Φ' i)) (a : ZmultiplesCarrier (Fin g)) :
     ∃ a', (∀ j, σ.1 (ψ j (existsEncArr a)) = ψ' j (existsEncArr a')) ∧ ∀ i, σ.1 (Φ i (existsEncArr a)) = Φ' i (existsEncArr a') := by
   obtain ⟨n, n₀, ha⟩ := X.nNeAddSubgroup a
-  obtain ⟨a', h⟩ := X.relativeInequalityAtGtInl σ (n := 2 * n) (by positivity) a
+  obtain ⟨a', h⟩ := X.exists_matrixAlgCondition σ (n := 2 * n) (by positivity) a
   exact ⟨a', fun j => oneNeZeroOneSmulEq (hψ' j) (actionInProof_13 j) n₀ ha h, fun i => oneNeZeroOneSmulEq (latticeInProof_18 i) (actionInProof_14 i) n₀ ha h⟩
 
 omit [Fintype ι] in

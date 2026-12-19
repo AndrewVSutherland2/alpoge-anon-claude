@@ -172,8 +172,8 @@ theorem xLePow_22 {k c : ℕ} (hc : 1 ≤ c) (hk : 0 < k) {Ps : Finset Nat.Prime
       _ = _ := by field_simp
   have hAddLeLog := mul_le_mul_of_nonneg_left realInProof_64 hkInProof.le
   have hSubmoduleIdentity_15 : (k : ℝ) * β ≤ k * a := mul_le_mul_of_nonneg_left hABound_5 hkInProof.le
-  set artinLSeries := ∑ Q ∈ Ps, Real.log ((Q : ℕ) : ℝ) * f Q with derivationInProof_134
-  have hmainImpl : A * artinLSeries ≤ 4 * A * (logNatural + 3 / m) + k * a * ((8 * c + 16 * ℓ + 2 * u + 100) * (2 * ℓ + 2) + 4 +
+  set argumentInProof_132 := ∑ Q ∈ Ps, Real.log ((Q : ℕ) : ℝ) * f Q with derivationInProof_134
+  have hmainImpl : A * argumentInProof_132 ≤ 4 * A * (logNatural + 3 / m) + k * a * ((8 * c + 16 * ℓ + 2 * u + 100) * (2 * ℓ + 2) + 4 +
       4 * (u * ℓ ^ 2) + u + 2 + (600 * ℓ + 2) * (2 * ℓ + 2) + 1) := by
     linarith only [hkeyImpl, gInProof_3, hDA, hbal, hAddLeLog, hSubmoduleIdentity_15]
   have f1 : 2 * ℓ ^ 2 ≤ u * ℓ ^ 2 :=
@@ -192,7 +192,7 @@ theorem xLePow_22 {k c : ℕ} (hc : 1 ≤ c) (hk : 0 < k) {Ps : Finset Nat.Prime
   have hB0 : 0 ≤ (1011 + 6 * (c : ℝ)) * (u * ℓ ^ 2) := by positivity
   have h1 := mul_le_mul_of_nonneg_left hAevalDistinct_6 hMulEqMulPos_5
   have h2 := mul_le_mul_of_nonneg_right hka hB0
-  have hfin : A * artinLSeries ≤ A * (4 * logNatural + 12 / m + 2 * u * ((1011 + 6 * c) * (u * ℓ ^ 2)) / m) := by
+  have hfin : A * argumentInProof_132 ≤ A * (4 * logNatural + 12 / m + 2 * u * ((1011 + 6 * c) * (u * ℓ ^ 2)) / m) := by
     have e : 2 * u * A / m * ((1011 + 6 * c) * (u * ℓ ^ 2)) =
         A * (2 * u * ((1011 + 6 * c) * (u * ℓ ^ 2)) / m) := by ring
     have e2 : 4 * A * (logNatural + 3 / m) = A * (4 * logNatural + 12 / m) := by ring
@@ -249,8 +249,8 @@ theorem sumLeInfinitePlace {k c : ℕ} {r nn : Fin k → ℝ} {a infinitePlaceIn
   have univPiFinset : a * lq * ((4 * ∑ α, r α) * infinitePlaceInProof) ≤ 4 * ((∑ α, r α) * infinitePlaceInProof * a) * (logNatural + 3 / m) := by
     have := mul_le_mul_of_nonneg_left hlq (by positivity : (0 : ℝ) ≤ 4 * ((∑ α, r α) * infinitePlaceInProof * a))
     nlinarith only [this]
-  have ltOfLeOfNeSubAddCancel := mul_le_mul_of_nonneg_left hp2 (by positivity : (0 : ℝ) ≤ k * a)
+  have argumentInProof_482 := mul_le_mul_of_nonneg_left hp2 (by positivity : (0 : ℝ) ≤ k * a)
   rw [e]
-  nlinarith only [t1, t2, t3Impl, univPiFinset, ltOfLeOfNeSubAddCancel]
+  nlinarith only [t1, t2, t3Impl, univPiFinset, argumentInProof_482]
 
 end ZeroFreeHalfPlane.SumSubtypeEqSumFilterOneLtDivTheory

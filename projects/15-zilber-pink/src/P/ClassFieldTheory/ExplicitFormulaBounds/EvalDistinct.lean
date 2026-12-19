@@ -3,7 +3,7 @@ import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.ExplicitFormulaBounds.IsGreatestIsSquare
 import P.ClassFieldTheory.ExplicitFormulaBounds.CountableIdentity
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace Core
 namespace TendstoIioCondition
 
@@ -85,4 +85,4 @@ theorem evalDistinct_4 (F : ℂ → ℂ) (hF : Differentiable ℂ F) (s₀ : ℂ
 
 end TendstoIioCondition
 end Core
-end DeductionImpl
+end ClassFieldTheory

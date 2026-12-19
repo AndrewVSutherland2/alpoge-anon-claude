@@ -118,15 +118,15 @@ theorem grpProper_4 : NumberFieldDimCondition_14 := by
   obtain ⟨u, hu⟩ : ∃ u : AlgebraMapCarrier_2 A ≃+ AlgebraMapCarrier_2 (subalgebraInProof_59 j A), _ :=
     xIdentityIdentity_4 j A (algebraMap L AlgebraicClosureCarrier)
   have zero {m : ℕ} {P} : m • u P = 0 ↔ m • P = 0 := by rw [← map_nsmul, u.map_eq_zero_iff]
-  have statement_eq_proof_type : topologicalKrullDimUnbotD (subalgebraInProof_59 j A) = topologicalKrullDimUnbotD A := by
+  have argumentInProof_159 : topologicalKrullDimUnbotD (subalgebraInProof_59 j A) = topologicalKrullDimUnbotD A := by
     have e := encardEqDim (subalgebraInProof_59 j A) two_ne_zero
     rw [← u.surjective.image_preimage {P | 2 • P = 0}, u.injective.encard_image,
       show u ⁻¹' {P | 2 • P = 0} = {P | 2 • P = 0} from Set.ext fun _ => zero,
         encardEqDim A two_ne_zero,
       Nat.cast_inj, Nat.pow_right_inj one_lt_two] at e
     omega
-  refine ⟨L, {}, subalgebraInProof_59 j A, statement_eq_proof_type,
-    statement_eq_proof_type ▸ ringHomEqDim _ n₀ (u.surjective.forall.2 fun P hP s => ?_)⟩
+  refine ⟨L, {}, subalgebraInProof_59 j A, argumentInProof_159,
+    argumentInProof_159 ▸ ringHomEqDim _ n₀ (u.surjective.forall.2 fun P hP s => ?_)⟩
   have fix : specInProof_5 (s.1 : AlgebraicClosureCarrier →+* AlgebraicClosureCarrier) ≫ P.specInProof_2 = P.specInProof_2 :=
     congrArg AdditiveOverSpecCarrier_2.specInProof_2
     (hZImpl ⟨s.1, fun z hz => s.2 z ((le_sup_left : K ≤ L) hz)⟩

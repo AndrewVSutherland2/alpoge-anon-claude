@@ -173,7 +173,7 @@ end
 
 private theorem aevalIdentity_30 {E : Type} [Fintype E] [DecidableEq E] {c : E → E} (hc : Function.Involutive c)
     {B : Matrix E E ℂ} {T r : ℝ} (hr : 0 ≤ r) (hT : 2 * (Fintype.card E * r) + 1 ≤ T)
-    (isOpenMemTarget : ∀ χ ψ, ‖B χ ψ - (T * ((1 + I) / 2) * (if χ = ψ then 1 else 0) +
+    (argumentInProof_479 : ∀ χ ψ, ‖B χ ψ - (T * ((1 + I) / 2) * (if χ = ψ then 1 else 0) +
       (starRingEnd ℂ) (T * ((1 + I) / 2)) * if c χ = ψ then 1 else 0)‖ ≤ r) (v : E → ℂ) :
     ∃ γ : E → ℂ, ‖γ‖ ≤ 2 * ‖v‖ ∧ γ ᵥ* B = v := by
   have bound (γ : E → ℂ) : ‖γ‖ ≤ 2 * ‖γ ᵥ* B‖ := by
@@ -189,7 +189,7 @@ private theorem aevalIdentity_30 {E : Type} [Fintype E] [DecidableEq E] {c : E �
       refine (norm_sub_le _ _).trans (add_le_add (norm_le_pi_norm _ _) ?_)
       refine (norm_sum_le_of_le (n := fun _ => ‖γ‖ * r) _ fun χ _ => ?_).trans (by simp; linarith)
       rw [norm_mul]
-      exact mul_le_mul (norm_le_pi_norm _ _) (isOpenMemTarget χ ψ) (norm_nonneg _) (norm_nonneg _)
+      exact mul_le_mul (norm_le_pi_norm _ _) (argumentInProof_479 χ ψ) (norm_nonneg _) (norm_nonneg _)
     have hd : 0 ≤ Fintype.card E * r := by positivity
     have powerSeries : 0 < T := by linarith
     have two : ‖γ‖ ≤ 2 * (‖γ ᵥ* B‖ + Fintype.card E * r * ‖γ‖) / T := by

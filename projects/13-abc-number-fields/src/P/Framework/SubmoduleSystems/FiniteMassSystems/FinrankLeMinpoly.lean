@@ -1,7 +1,7 @@
 module
 
-public import P.Framework.SubmoduleSystems.FiniteMassSystems.ComapSubmodule2
-public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.ComapSubmodule
+public import P.Framework.SubmoduleSystems.FiniteMassSystems.CompHom
+public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.Map
 import P.MetricUltralimits.QuotientAndGradedSystems.SubLeS
 import P.Framework.SubmoduleSystems.FiniteMassSystems.GenXIdentity
 
@@ -28,7 +28,7 @@ theorem iffSubIffSub_2 {f : M.toSubmoduleSystem.subalgebraEnd} : finrankLeMinpol
     fun h => by rw [finrankLeMinpoly, ComplSubsetComplComplUnionTheory.subIff_8.2 h, rank_bot]⟩
 theorem addLeS (f g : M.toSubmoduleSystem.subalgebraEnd) : finrankLeMinpoly (f + g) ≤ finrankLeMinpoly f + finrankLeMinpoly g :=
   (powLePowLeftSuccLeSuccLe (SubmoduleSystem.Sub.addBound_11 f g ⊤)).trans (ComplSubsetComplComplUnionTheory.addBound_38 _ _)
-theorem subBoundSubmoduleSystemEq (f : M.toSubmoduleSystem.subalgebraEnd) : finrankLeMinpoly (-f) = finrankLeMinpoly f := by rw [finrankLeMinpoly, ComplSubsetComplComplUnionTheory.negMemLeAntisymmEq, finrankLeMinpoly]
+theorem rank_image_top_neg (f : M.toSubmoduleSystem.subalgebraEnd) : finrankLeMinpoly (-f) = finrankLeMinpoly f := by rw [finrankLeMinpoly, ComplSubsetComplComplUnionTheory.negMemLeAntisymmEq, finrankLeMinpoly]
 theorem mulBoundInProof_19 (f g : M.toSubmoduleSystem.subalgebraEnd) : finrankLeMinpoly (f * g) ≤ finrankLeMinpoly f ∧ finrankLeMinpoly (f * g) ≤ finrankLeMinpoly g :=
   ⟨powLePowLeftSuccLeSuccLe (ComplSubsetComplComplUnionTheory.subBound_9 f g), by rw [finrankLeMinpoly, SubmoduleSystem.Sub.mulIdentity_15]; exact ComplSubsetComplComplUnionTheory.valueNonneg_51 f _⟩
 theorem addIdentity_145 {e e' : M.toSubmoduleSystem.subalgebraEnd} (he : e * e = e) (heImpl : e' * e' = e') (h : e * e' = 0)
@@ -39,10 +39,10 @@ theorem subLeCard (f g : M.toSubmoduleSystem.subalgebraEnd) (S : M.Sub ι) :
     RealValuedLattice.rankDistance (S.subInProof_3 f : M.Sub ι) (S.subInProof_3 g) ≤ 2 * Fintype.card ι * finrankLeMinpoly (f - g) := by
   have h₁ : _ ≤ _ * finrankLeMinpoly (f - g) := ComplSubsetComplComplUnionTheory.relLeCard f g S
   have h₂ : _ ≤ _ * finrankLeMinpoly (g - f) := ComplSubsetComplComplUnionTheory.relLeCard g f S
-  rw [← neg_sub, subBoundSubmoduleSystemEq] at h₂
+  rw [← neg_sub, rank_image_top_neg] at h₂
   rw [RealValuedLattice.relIdentity_2]
   linarith
-theorem tendstoGtSubmoduleSystem_2 (f : ℕ → M.toSubmoduleSystem.subalgebraEnd)
+theorem exists_tendsto_rank_sub_of_cauchy (f : ℕ → M.toSubmoduleSystem.subalgebraEnd)
     (h : ∀ ε > 0, ∃ N, ∀ m ≥ N, ∀ n ≥ N, rank (SubmoduleSystem.Sub.subInProof_3 (f m - f n) (⊤ : M.Sub Unit)) < ε) :
     ∃ g : M.toSubmoduleSystem.subalgebraEnd, Tendsto (fun n => rank (SubmoduleSystem.Sub.subInProof_3 (f n - g) (⊤ : M.Sub Unit))) atTop (𝓝 0) :=
   ComplSubsetComplComplUnionTheory.existsLimSig f h
@@ -50,13 +50,13 @@ private def addGroupSeminorm (M : FiniteMassSubmoduleSystem.{u} R) : AddGroupSem
   toFun := finrankLeMinpoly
   map_zero' := iffSubIffSub_2.2 rfl
   add_le' := addLeS
-  neg' := subBoundSubmoduleSystemEq
+  neg' := rank_image_top_neg
 theorem tendstoGtAtTop_16 {J : Type*} (f : J → M.toSubmoduleSystem.subalgebraEnd) (h : Summable fun j => finrankLeMinpoly (f j)) :
     ∃ g : M.toSubmoduleSystem.subalgebraEnd, Tendsto (fun s : Finset J => finrankLeMinpoly (∑ j ∈ s, f j - g)) atTop (𝓝 0) := by
   let := (addGroupSeminorm M).toSeminormedAddCommGroup
   have : CompleteSpace M.toSubmoduleSystem.subalgebraEnd := Metric.complete_of_cauchySeq_tendsto fun a ha => by
     simp only [Metric.cauchySeq_iff, dist_eq_norm] at ha
-    exact (tendstoGtSubmoduleSystem_2 a ha).imp fun g hg => tendsto_iff_norm_sub_tendsto_zero.2 hg
+    exact (exists_tendsto_rank_sub_of_cauchy a ha).imp fun g hg => tendsto_iff_norm_sub_tendsto_zero.2 hg
   obtain ⟨g, hg⟩ := Summable.of_norm (f := f) h
   exact ⟨g, tendsto_iff_norm_sub_tendsto_zero.1 hg⟩
 theorem appIdentity_12 (f : M.toSubmoduleSystem.subalgebraEndˣ) :
@@ -65,7 +65,7 @@ theorem appIdentity_12 (f : M.toSubmoduleSystem.subalgebraEndˣ) :
   have inj : Function.Injective f.1.1 :=
     Function.LeftInverse.injective fun w => LinearMap.congr_fun (congrArg Subtype.val f.inv_mul) w
   exact ⟨φ, fun ι _ A => by rw [hφ, ComplSubsetComplComplUnionTheory.addZero_2 inj], hφ⟩
-theorem submoduleSystemLeS {Ω : Type*} [MeasurableSpace Ω] (C : MeasurableSpaceMeasureFinCellData Ω (M.Sub Unit)) :
+theorem exists_cellEndomorphisms {Ω : Type*} [MeasurableSpace Ω] (C : MeasurableSpaceMeasureFinCellData Ω (M.Sub Unit)) :
     ∃ e : Set Ω → M.toSubmoduleSystem.subalgebraEnd, e Set.univ = 1 ∧
       (∀ E F, MeasurableSet E → MeasurableSet F → e (E ∩ F) = e E * e F) ∧
       (∀ E F, MeasurableSet E → MeasurableSet F → Disjoint E F → e (E ∪ F) = e E + e F) ∧

@@ -90,10 +90,10 @@ lemma genFactorial_2 {ι : Type} [Fintype ι] [DecidableEq ι] (A : Matrix ι ι
 lemma addLeLog_5 {E : Type} [Field E] [NumberField E] (x y : E) :
     ht (x + y) ≤ ht x + ht y + Real.log 2 := by
   have hF : (0 : ℝ) < finrank ℚ E := by exact_mod_cast Module.finrank_pos
-  have mapDomainEqDegree : ((totalWeight E : ℕ) : ℝ) = finrank ℚ E := by
+  have argumentInProof_483 : ((totalWeight E : ℕ) : ℝ) = finrank ℚ E := by
     exact_mod_cast totalWeight_eq_finrank E
   have h := logHeight₁_add_le x y
-  rw [mapDomainEqDegree] at h
+  rw [argumentInProof_483] at h
   unfold ht
   rw [div_le_iff₀ hF, add_mul, add_mul, div_mul_cancel₀ _ hF.ne', div_mul_cancel₀ _ hF.ne']
   linarith
@@ -125,7 +125,7 @@ lemma pointEq {b : L} (h : b ∈ z.A) : z.val b = z.φ ⟨b, h⟩ := by
   unfold PointImpl.val
   simp [h]
 
-lemma LamInsertRangeParData.heightImpl [NumberField F] {K₀ : ℕ} {c : ℝ}
+lemma LamInsertRangeParData.mem_and_ht_val_le [NumberField F] {K₀ : ℕ} {c : ℝ}
     (hgen : ∀ k ≤ K₀, ∀ a ∈ gen k, a ∈ z.A ∧ ht (z.val a) ≤ c)
     (hinv : ∀ a ∈ z.A, z.val a ≠ 0 → a⁻¹ ∈ z.A) (hc : 1 ≤ c)
     (h : LamInsertRangeParData z gen k n a) (hk : k ≤ K₀) : a ∈ z.A ∧ ht (z.val a) ≤ n * c := by

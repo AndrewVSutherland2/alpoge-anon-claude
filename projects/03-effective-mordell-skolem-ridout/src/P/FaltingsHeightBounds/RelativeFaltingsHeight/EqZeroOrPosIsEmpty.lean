@@ -80,7 +80,7 @@ private lemma evalIdentity_434 {σ L : Type} [Field L] (i : L →+* ℂ)
     Finset.prod_mul_distrib, Finset.prod_pow_eq_pow_sum, Finsupp.degree_apply]
   ring
 
-theorem eqZeroOrPosIsEmpty : MatrixSiegelCondition_29 := by
+theorem eqZeroOrPosIsEmpty : ThetaRelationIdealHomogeneous := by
   intro g M hg L _ i τ hτ P hP d
   rcases Nat.eq_zero_or_pos M with rfl | hM
   · have : IsEmpty (CharZeroDerivationRankGermData g 0) := ⟨fun c => (c.1 ⟨0, hg⟩).elim0⟩

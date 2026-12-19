@@ -24,7 +24,7 @@ variable {Φ : Type} [Fintype Φ] [DecidableEq Φ] {r : ℕ} {Q Q' : Φ × Fin (
 
 theorem coefficientNormLtOfLtOfLe {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFamilyEstimates.TendstoNhdsCondition sc) (v : SpecAlgebraicClosureCarrier) (ρ₀ : ℝ≥0)
     (hρ : (r : ℝ) + ρ₀ ≤ sc.T ^ (1 / 1000 : ℝ)) {g : Φ × Fin (r + 1) → ℕ → ℝ → ℝ≥0}
-    (J : ∀ α, w.AtTopMeasureCondition sc (Q α) (g α)) (differentiableOnEqExp : ∀ α, Real.log (Q α) ≤ sc.T ^ (1 / 1000 : ℝ))
+    (J : ∀ α, w.AtTopMeasureCondition sc (Q α) (g α)) (argumentInProof_397 : ∀ α, Real.log (Q α) ≤ sc.T ^ (1 / 1000 : ℝ))
     (hnm : (Fintype.card (Φ × Fin (r + 1)) : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ))
     (X : MixedSampleSpace → ∀ α, ZMod (Q' α)) (A : MixedSampleSpace → ∀ α, ZMod (Q α)) (eqvInProof_52 : IsUniformLocal (pairVariables X A)) :
     w.IsHomogeneousSubalgebraCondition (zModLift v ρ₀ (famZMod_11 ρ₀ J) (pairVariables X A)) (2 * sc.T ^ (1 / 100 : ℝ) * sc.G) ((2 * sc.T ^ (1 / 100 : ℝ) * sc.G) ^ 9 / 10 ^ 9) (2 / sc.T) := by
@@ -76,7 +76,7 @@ theorem coefficientNormLtOfLtOfLe {sc : UltrafilterTendstoAtTopRepData} (hscImpl
       elimBound := ⟨ω, hω⟩ }
   have hH : Real.log (∏ α, (Q α : ℝ)) ≤ a ^ 2 := by
     rw [Real.log_prod (fun α _ => by exact_mod_cast (NeZero.ne (Q α)))]
-    calc ∑ α, Real.log (Q α : ℝ) ≤ ∑ _α : Φ × Fin (r + 1), a := Finset.sum_le_sum fun α _ => differentiableOnEqExp α
+    calc ∑ α, Real.log (Q α : ℝ) ≤ ∑ _α : Φ × Fin (r + 1), a := Finset.sum_le_sum fun α _ => argumentInProof_397 α
       _ = (Fintype.card (Φ × Fin (r + 1)) : ℝ) * a := by
         rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
       _ ≤ a * a := mul_le_mul_of_nonneg_right hnm ha0.le

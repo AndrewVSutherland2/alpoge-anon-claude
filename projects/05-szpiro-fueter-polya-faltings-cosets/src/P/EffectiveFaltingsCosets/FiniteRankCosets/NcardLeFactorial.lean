@@ -73,13 +73,13 @@ theorem factorialGt_10 {m : ℕ} (hm : m ≠ 0) :
   have hE : E ^ 4 ≤ 2 ^ (4 * E) := by
     rw [pow_mul']
     exact Nat.pow_le_pow_left (Nat.lt_two_pow_self).le 4
-  have differentiableOnEqExp : (E ^ 4) ^ Nat.log 2 m ≤ m ^ (4 * E) := by
+  have argumentInProof_397 : (E ^ 4) ^ Nat.log 2 m ≤ m ^ (4 * E) := by
     calc (E ^ 4) ^ Nat.log 2 m ≤ (2 ^ (4 * E)) ^ Nat.log 2 m := Nat.pow_le_pow_left hE _
       _ = (2 ^ Nat.log 2 m) ^ (4 * E) := by rw [← pow_mul, ← pow_mul, mul_comm]
       _ ≤ m ^ (4 * E) := Nat.pow_le_pow_left (Nat.pow_log_le_self 2 hm) _
   calc E ^ (4 * (Nat.log 2 m + 1) + 1) * 1 = E ^ 5 * (E ^ 4) ^ Nat.log 2 m := by
         rw [show 4 * (Nat.log 2 m + 1) + 1 = 5 + 4 * Nat.log 2 m by ring, pow_add, pow_mul, mul_one]
-    _ ≤ E ^ 5 * m ^ (4 * E) := Nat.mul_le_mul_left _ differentiableOnEqExp
+    _ ≤ E ^ 5 * m ^ (4 * E) := Nat.mul_le_mul_left _ argumentInProof_397
 
 theorem ncardLeB_2 {X : Type} {s : Set X} {B : ℕ}
     (h : ∀ Θ : Finset X, (Θ : Set X) ⊆ s → Θ.card ≤ B) : s.Finite ∧ s.ncard ≤ B := by

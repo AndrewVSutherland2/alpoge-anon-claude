@@ -28,7 +28,7 @@ theorem nBound_19 (hn : 0 < n) (l : BGtPrimePrimeSetoidData ι κ φ s) : depthI
 
 end BGtPrimePrimeSetoidData
 
-section BirationalData
+section Auxiliary
 variable {k s : ℕ} (hk : 1 ≤ k)
 include hk
 
@@ -138,6 +138,6 @@ theorem addBound_317 {i j : ℕ} (h : i < j) (hj : j ≤ s) :
   unfold explicitBounds_36
   linarith
 
-end BirationalData
+end Auxiliary
 
 end ExplicitBounds.DepZMODTheory

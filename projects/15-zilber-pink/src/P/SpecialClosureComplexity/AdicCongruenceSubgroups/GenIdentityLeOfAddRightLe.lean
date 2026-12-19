@@ -94,7 +94,7 @@ theorem genIdentityLeOfAddRightLe [PureShimuraBounds.T.Sc] (idealSpan_3 : Contin
   have key : ∀ Q ≤ range e.mulVecLin, (∀ x ∈ Q, ∀ y ∈ Q, ad L K x *ᵥ y ∈ Q) → (∀ y ∈ Q, ∀ s, 0 ≤ s → subringInProof v s y →
       subringInProof v (S * (B * s)) (ψ *ᵥ y)) → Module.finrank K (P v R e ψ S) ≤ Module.finrank K Q →
       ∃ u ∈ subgroupInProof_42 L (range e.mulVecLin), (P v R e ψ S).map u.1.mulVecLin = Q ∧ subringInProof v B (u.1 *ᵥ aaImpl v R ψ S) ∧
-        ∀ a' ∈ range e.mulVecLin, subringInProof v (B * B) a' → (∀ y ∈ Q, (u.1 *ᵥ aaImpl v R ψ S - a') ⬝ᵥ isKillingDistinct L K *ᵥ y = 0) →
+        ∀ a' ∈ range e.mulVecLin, subringInProof v (B * B) a' → (∀ y ∈ Q, (u.1 *ᵥ aaImpl v R ψ S - a') ⬝ᵥ killingMatrix L K *ᵥ y = 0) →
         ∃ u u', subfieldInProof_2 L v c (range e.mulVecLin) (aaImpl v R ψ S) S⁻¹ u ∧ subfieldInProof_2 L v c (range e.mulVecLin) (-aaImpl v R ψ S)
           (B ^ ((C₁ + 2 * C₂ + 2) * 3 ^ (n + n + 1))) u' ∧ a' = (u * u').1 *ᵥ aaImpl v R ψ S := fun Q a1 a2 a3 a4Impl => by
     obtain ⟨u, p, q⟩ := fa Q fun i z => by obtain rfl : i = 0 := z; exact ⟨a1, a2, (h.isOpenMemTarget a1 a3).1, a4Impl⟩

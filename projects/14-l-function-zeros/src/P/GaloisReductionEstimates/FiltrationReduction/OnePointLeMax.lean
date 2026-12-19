@@ -36,7 +36,7 @@ theorem onePointBound_2 {k : ℕ} (D : BinaryForms.Data M k) {lo hi : ℝ≥0} (
   have hMulEqFieldSimp_2 : κ * lo = hi := by rw [algebraMapIntermediateField_7]; field_simp
   have hr0 : 0 ≤ r := le_trans (RadialMetricAction.valueNonneg _) hr
   set nodeInProof : OnePoint (AlgebraicClosureZMod P) := (ι (u v') : OnePoint (AlgebraicClosureZMod P)) with hxv
-  set p : AlgebraicClosureZMod P × AlgebraicClosureZMod P := onePointMatrix (toZeroMatrix nodeInProof) with optionEquivLeftInProof_9
+  set p : AlgebraicClosureZMod P × AlgebraicClosureZMod P := firstRowKernelVector (toZeroMatrix nodeInProof) with optionEquivLeftInProof_9
   have hp : p ≠ 0 := by
     intro h0
     have h2 : p.2 = 1 := rfl

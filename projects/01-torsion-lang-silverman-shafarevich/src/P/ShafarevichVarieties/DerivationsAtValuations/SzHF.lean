@@ -37,7 +37,7 @@ end SzWellFoundedTheory
 
 theorem aevalStabLt : CramerGeneratesSolutionsGlobalData → NumberFieldFinrankCondition_135 → NumberFieldFinrankCondition_12 → ∀ a b, 0 < a → 0 < b → NumberFieldFinrankCondition_6 a b := by
   intro o ge re a b ha hb s N n d r
-  have submoduleInProof_8 := o.aevalInProof
+  have argumentInProof_510 := o.aevalInProof
   obtain ⟨q, q0, hq⟩ := o.stabInProof_7 s N d
   obtain ⟨c₁, h1⟩ := re s N n d a b r ha hb
   choose cf h1 using h1
@@ -59,7 +59,7 @@ theorem aevalStabLt : CramerGeneratesSolutionsGlobalData → NumberFieldFinrankC
   generalize |(discr K : ℝ)| = Δ at h1 h2 a2 ⊢
   have hX : (1 : ℝ) ≤ M * Δ := one_le_mul_of_one_le_of_one_le a1 a2
   have a3 : (1 : ℝ) ≤ (c₁ + 1 : ℕ) * Δ ^ c₁ := one_le_mul_of_one_le_of_one_le (by exact_mod_cast c₁.succ_pos) (one_le_pow₀ a2)
-  obtain ⟨m, ⟨g, t, t0, t1, integrableGt, sz⟩, aevalEqZero⟩ := WellFounded.has_min wellFounded_lt {m : ℕ | ∃ (g : GL (Fin N) K) (t : ℕ), 0 < t ∧
+  obtain ⟨m, ⟨g, t, t0, t1, integrableGt, sz⟩, argumentInProof_447⟩ := WellFounded.has_min wellFounded_lt {m : ℕ | ∃ (g : GL (Fin N) K) (t : ℕ), 0 < t ∧
       (t : ℝ) ≤ (c₁ + 1 : ℕ) * Δ ^ c₁ ∧ ValuationSubringValuationCondition_6 (M * t) 1 g ∧ ∀ α, CardNatAbsCondition (m + 1 : ℕ) ((aevalInProof g.val F).coeff α)} (by
     obtain ⟨m, h⟩ := SzWellFoundedTheory.all (aevalInProof (1 : GL (Fin N) K).val F)
     refine ⟨m, 1, 1, one_pos, by rwa [Nat.cast_one], fun O _ i j => ?_, h⟩
@@ -97,7 +97,7 @@ theorem aevalStabLt : CramerGeneratesSolutionsGlobalData → NumberFieldFinrankC
   obtain ⟨g', t', u0, u1, hIntegrableEqIntegrableGt, sz'⟩ := h1 c₀ (Y * H) hM (one_le_mul_of_one_le_of_one_le hMap_4 H1) hF hG
     ⟨L, inferInstance, inferInstance, inferInstance, Matrix.GeneralLinearGroup.map (algebraMap K L) g * g₁, hL, fun α => by
       have := hS α
-      rw [((submoduleInProof_8 s N K F).2.2.2.2.2.1 L _).1, (submoduleInProof_8 s N L _).2.1] at this
+      rw [((argumentInProof_510 s N K F).2.2.2.2.2.1 L _).1, (argumentInProof_510 s N L _).2.1] at this
       exact SzWellFoundedTheory.mono this (mul_le_mul_of_nonneg_right hMap_6 H0)⟩
   have hXLeY : 1 ≤ M * Δ * Y := one_le_mul_of_one_le_of_one_le hX hMap_4
   have uniformPointsIffValuationSubring : (cf c₀ : ℝ) * (M * Δ * (Y * H)) ^ cf c₀ ≤ cm * (M * Δ * Y) ^ cm * H ^ cf c₀ := by
@@ -106,7 +106,7 @@ theorem aevalStabLt : CramerGeneratesSolutionsGlobalData → NumberFieldFinrankC
   have SubalgebraAddBoundMatrixIdentityData : (0 : ℝ) ≤ cm * (M * Δ * Y) ^ cm := by positivity
   generalize (cm : ℝ) * (M * Δ * Y) ^ cm = Z at hc uniformPointsIffValuationSubring SubalgebraAddBoundMatrixIdentityData
   have primrecGtUnpair : 1 ≤ H ^ cf c₀ := one_le_pow₀ H1
-  have le : (m : ℝ) ≤ Z * H ^ cf c₀ := (Nat.le_floor_iff (by positivity)).1 (not_lt.1 (aevalEqZero _ ⟨g', t', u0,
+  have le : (m : ℝ) ≤ Z * H ^ cf c₀ := (Nat.le_floor_iff (by positivity)).1 (not_lt.1 (argumentInProof_447 _ ⟨g', t', u0,
     u1.trans (mul_le_mul_of_nonneg_right (Nat.cast_le.2 c₁.le_succ) (by positivity)), hIntegrableEqIntegrableGt, fun α =>
       SzWellFoundedTheory.mono (sz' α) (uniformPointsIffValuationSubring.trans (by rw [Nat.cast_succ]; exact (Nat.lt_floor_add_one _).le))⟩))
   have fin : ((m + 1 : ℕ) : ℝ) ≤ (Z + (1 : ℕ)) ^ 2 := by
@@ -117,9 +117,9 @@ theorem aevalStabLt : CramerGeneratesSolutionsGlobalData → NumberFieldFinrankC
     have e2 : u ≤ Z + 1 := (le_mul_of_one_le_right (by linarith) H1).trans e1
     have := mul_le_mul e2 e1 (by positivity) (by linarith)
     nlinarith
-  obtain ⟨w, finsuppStrictBound, -, hT⟩ := (h6Impl K (aevalInProof g.val F) _ hF'.valueEqZero_17 (le_trans (by exact_mod_cast m.succ_pos) fin)).2 hF.pos fun α => SzWellFoundedTheory.mono (sz α) fin
-  have w1Impl : (w : K) ≠ 0 := Nat.cast_ne_zero.2 finsuppStrictBound.ne'
-  rw [← ((submoduleInProof_8 s N K _).2.2.2.1 d hF.valueEqZero_17).2.1] at hT
+  obtain ⟨w, argumentInProof_399, -, hT⟩ := (h6Impl K (aevalInProof g.val F) _ hF'.valueEqZero_17 (le_trans (by exact_mod_cast m.succ_pos) fin)).2 hF.pos fun α => SzWellFoundedTheory.mono (sz α) fin
+  have w1Impl : (w : K) ≠ 0 := Nat.cast_ne_zero.2 argumentInProof_399.ne'
+  rw [← ((argumentInProof_510 s N K _).2.2.2.1 d hF.valueEqZero_17).2.1] at hT
   exact ⟨⟨(w : K) • g.val, (w : K)⁻¹ • (g⁻¹).val, by
     rw [Matrix.smul_mul, Matrix.mul_smul, smul_smul, mul_inv_cancel₀ w1Impl, one_smul, Units.mul_inv], by
     rw [Matrix.smul_mul, Matrix.mul_smul, smul_smul, inv_mul_cancel₀ w1Impl, one_smul, Units.inv_mul]⟩, fun α => NsmulGeneralLinearGroupTheory.mono (hT α) hc⟩

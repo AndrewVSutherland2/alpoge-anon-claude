@@ -69,7 +69,7 @@ theorem isIntegralGt_4 (el : IsAlgebraicSubDepCondition) (κ : ℕ → memPts D.
   ⟨isUnit_det_of_right_inverse (B := isIntegralInProof.mapMatrix (subalgebraMapMatrix fun m => (κ m)⁻¹.1)) (ext fun m => by
     rw [map_mul, map_one, mapMatrixIdentity_31, mapMatrixIdentity_31, ← map_mul, Units.mul_inv, map_one]), mapMulMemPts fun m => (isUnitNeZero el ((el D).2.2.1 _ (h m))).2⟩
 
-theorem cjImpl (epImpl : IsAlgebraicSubringCondition_2) (epsilonMulVecMulVec : OfRealCondition) (el : IsAlgebraicSubDepCondition) (fx : CharZeroIsAlgClosedCondition) (mapDomainEqDegree : InjectiveSubringMonomialCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (lieClosure : F.LieClosureCondition) (h : diagonalFMembership e π) {V} (t : D.valuationPrimes V D.y₀)
+theorem cjImpl (epImpl : IsAlgebraicSubringCondition_2) (epsilonMulVecMulVec : OfRealCondition) (el : IsAlgebraicSubDepCondition) (fx : CharZeroIsAlgClosedCondition) (argumentInProof_483 : InjectiveSubringMonomialCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (lieClosure : F.LieClosureCondition) (h : diagonalFMembership e π) {V} (t : D.valuationPrimes V D.y₀)
     (s : D.submoduleSubmodule V D.y₀ = D.X) (coeffIffRange : ∀ v, π *ᵥ v ∈ V) {ν} (T : subgroupInProof D e ν) (a : ℕ → ℕ) (a0 : ∀ m, 0 < a m ∧ 3 ∣ a m)
     (a1 : ∀ N, 0 < N → ∀ᶠ m in atTop, N ∣ a m) : ∃ u, N.IsUnitCondition D u ∧ u * (1 - mvPolynomialInProof_5 continuousOnFinsetSum π) = 1 - mvPolynomialInProof_5 continuousOnFinsetSum π ∧ ∀ g, SubsemiringDepSubringCondition D g →
       ∀ A : FlipCondition D.n subalgebraInProof_3, (∀ m, (ev m).mapMatrix A = ν (a m) g) → mk.mapMatrix A * u = u * mvPolynomialInProof_5 continuousOnFinsetSum g := by
@@ -101,7 +101,7 @@ theorem cjImpl (epImpl : IsAlgebraicSubringCondition_2) (epsilonMulVecMulVec : O
   have G : ∀ g, SubsemiringDepSubringCondition D g → mvPolynomialInProof_5 continuousOnFinsetSum g * mvPolynomialInProof_5 continuousOnFinsetSum π = mvPolynomialInProof_5 continuousOnFinsetSum π * mvPolynomialInProof_5 continuousOnFinsetSum g := fun g k => by rw [← map_mul, h.mvPolynomialNeAeval el k, map_mul]
   have G' : ∀ g, SubsemiringDepSubringCondition D g → mk.mapMatrix (R g) * mvPolynomialInProof_5 continuousOnFinsetSum π = mvPolynomialInProof_5 continuousOnFinsetSum π * mk.mapMatrix (R g) := fun g k =>
     cp _ _ fun m => by rw [hR g k]; exact h.mvPolynomialNeAeval el (T.mem _ g k).1
-  obtain ⟨u, u1, -, wittVector, u4⟩ := isPrimitiveRootIdentity (p := mvPolynomialInProof_5 continuousOnFinsetSum π) el mapDomainEqDegree fx t s h.ce (fun x => Submodule.subset_span ⟨_, coeffIffRange x, rfl⟩) cm
+  obtain ⟨u, u1, -, wittVector, u4⟩ := isPrimitiveRootIdentity (p := mvPolynomialInProof_5 continuousOnFinsetSum π) el argumentInProof_483 fx t s h.ce (fun x => Submodule.subset_span ⟨_, coeffIffRange x, rfl⟩) cm
     self_mem_nhdsWithin rfl G _ (h.mulEqZero epImpl epsilonMulVecMulVec dimInProof_2) (fun g => mk.mapMatrix (R g)) fun g k _ => ⟨⟨by
       choose β b1Impl b2Impl using fun m => (T.int _ (a0 m).1 (a0 m).2 1 (one_mem _)).1
       have g1 := (el D).2.2.1 1 (one_mem _)

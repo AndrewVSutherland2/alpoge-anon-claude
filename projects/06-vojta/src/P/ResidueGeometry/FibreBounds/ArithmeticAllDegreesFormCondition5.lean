@@ -1,4 +1,4 @@
-import P.ResidueGeometry.WittVectorReduction.BotTop
+import P.ResidueGeometry.WittVectorReduction.IsTransvectionFamily
 
 open Filter
 open scoped NNReal BigOperators
@@ -33,7 +33,7 @@ def PrimeNeZeroCondition_51 : Prop := ∀ (p : ℕ) [Fact p.Prime] [NeZero p] (W
     (Z : A → MixedSampleSpace → ZMod (p ^ n)) (w : Matrix σ A (WittVectorSubfieldCarrier p)) (top bot : B → σ) (k : ℕ) (N : Fin k → ℤ) (s : WittVectorSubfieldCarrier p)
     (a : σ × Fin n → ℝ≥0) (β : B) (c : BinaryForms.submonoidEnd (BinaryForms.Frobenius.ofPerfectRing (ResidueGeometry.PrimeFieldClosure p) p) W.M),
     IsUniformLocal (fun ω α => Z α ω) → OrthonormalCondition w → Function.Injective (Sum.elim top bot) →
-    IsUnitRelativeInequalityAtCondition ξ κ Z w (top β) (bot β) (subInProof_51 (top β) (bot β) a)
+    IsTransvectionFamily ξ κ Z w (top β) (bot β) (subInProof_51 (top β) (bot β) a)
       (insert ((s.coeff 0 : ResidueGeometry.PrimeFieldClosure p)) (Finset.univ.image fun v => ((N v : WittVectorSubfieldCarrier p).coeff 0 : ResidueGeometry.PrimeFieldClosure p))) c →
     SubmoduleZModMatrixBotData ξ κ Z w top bot N s a (subInProof_51 (top β) (bot β) a) c
 
@@ -42,7 +42,7 @@ def SubmoduleZModCondition_28 : Prop := PrimeSubfieldCondition_2 → ModFibreTra
     ∀ {A σ : Type} [Fintype A] [DecidableEq A] [Fintype σ] [DecidableEq σ] (Z : A → MixedSampleSpace → ZMod (p ^ n))
       (w : Matrix σ A (WittVectorSubfieldCarrier p)) (α γ : σ) (e : σ × Fin n → ℝ≥0) (F : Finset (ResidueGeometry.PrimeFieldClosure p)), α ≠ γ →
       IsUniformLocal (fun ω α => Z α ω) → OrthonormalCondition w → (∀ l j, l ≠ α → l ≠ γ → e (l, j) = 0) →
-      SubMembershipCondition (fun j => e (α, j)) (fun j => e (γ, j)) → ∃ c, IsUnitRelativeInequalityAtCondition ξ κ Z w α γ e F c
+      SubMembershipCondition (fun j => e (α, j)) (fun j => e (γ, j)) → ∃ c, IsTransvectionFamily ξ κ Z w α γ e F c
 
 def ArithmeticAllDegreesFormCondition_101 : Prop := PrimeNeZeroCondition_36 → PrimeNeZeroCondition_44 → PrimeNeZeroCondition_84 → PrimeNeZeroCondition_22 → PrimeNeZeroCondition_51 →
   SubmoduleZModCondition_28 → ModFibreTransportBotData.ArithmeticAllDegreesFormCondition_9 → PrimeNeZeroCondition_28

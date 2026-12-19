@@ -10,15 +10,15 @@ section Plane
 variable {k V X : Type*} [Field k] [AddCommGroup V] [Module k V] {P : Submodule k V}
   {B : V → V → X} (symm : ∀ u v, B u v = B v u)
   (scale : ∀ (c : k) u v, c ≠ 0 → B (c • u) v = B u v)
-  (mvPolynomialDvdAeval : ∀ u ∈ P, ∀ v ∈ P, LinearIndependent k ![u, v] → B (u + v) v = B u v)
-include symm scale mvPolynomialDvdAeval
+  (argumentInProof_489 : ∀ u ∈ P, ∀ v ∈ P, LinearIndependent k ![u, v] → B (u + v) v = B u v)
+include symm scale argumentInProof_489
 theorem addIdentity_430 {u v : V} (hu : u ∈ P) (hvImpl : v ∈ P) (h : LinearIndependent k ![u, v])
     {a : k} (ha : a ≠ 0) (b : k) : B (a • u + b • v) v = B u v := by
   by_cases hb : b = 0
   · rw [hb, zero_smul, add_zero, scale a u v ha]
   calc B (a • u + b • v) v = B (a • u + b • v) (b • v) := by
         rw [symm _ (b • v), scale b v _ hb, symm]
-    _ = B (a • u) (b • v) := mvPolynomialDvdAeval _ (P.smul_mem a hu) _ (P.smul_mem b hvImpl)
+    _ = B (a • u) (b • v) := argumentInProof_489 _ (P.smul_mem a hu) _ (P.smul_mem b hvImpl)
         ((LinearIndependent.pair_smul_smul_iff ha.isUnit (Ne.isUnit hb)).2 h)
     _ = B u v := by rw [scale a u _ ha, symm u (b • v), scale b v u hb, symm]
 theorem addIdentity_432 {u v : V} (hu : u ∈ P) (hvImpl : v ∈ P) (h : LinearIndependent k ![u, v])
@@ -32,9 +32,9 @@ theorem addIdentity_432 {u v : V} (hu : u ∈ P) (hvImpl : v ∈ P) (h : LinearI
       = B ((a * d - b * c) • v + c • (a • u + b • v)) (a • u + b • v) := by
         rw [← e, scale a _ _ ha, symm]
     _ = B (a • u + b • v) v := by
-        rw [addIdentity_430 symm scale mvPolynomialDvdAeval hvImpl (P.add_mem (P.smul_mem a hu) (P.smul_mem b hvImpl)) hvx
+        rw [addIdentity_430 symm scale argumentInProof_489 hvImpl (P.add_mem (P.smul_mem a hu) (P.smul_mem b hvImpl)) hvx
           (sub_ne_zero.mpr det) c, symm]
-    _ = B u v := addIdentity_430 symm scale mvPolynomialDvdAeval hu hvImpl h ha b
+    _ = B u v := addIdentity_430 symm scale argumentInProof_489 hu hvImpl h ha b
 theorem spanIdentity_32 {u v u' v' : V} (hu : u ∈ P) (hvImpl : v ∈ P) (h : LinearIndependent k ![u, v])
     (hs : Submodule.span k {u, v} = Submodule.span k {u', v'}) : B u v = B u' v' := by
   have m : ∀ {x y z w : V}, Submodule.span k {x, y} = Submodule.span k {z, w} →
@@ -50,8 +50,8 @@ theorem spanIdentity_32 {u v u' v' : V} (hu : u ∈ P) (hvImpl : v ∈ P) (h : L
   by_cases ha : a = 0
   · have hbc : b * c ≠ 0 := by simpa [ha] using det.symm
     rw [ha, zero_smul, zero_add, scale b v _ (left_ne_zero_of_mul hbc), symm v,
-      addIdentity_430 symm scale mvPolynomialDvdAeval hu hvImpl h (right_ne_zero_of_mul hbc) d]
-  · exact (addIdentity_432 symm scale mvPolynomialDvdAeval hu hvImpl h ha det).symm
+      addIdentity_430 symm scale argumentInProof_489 hu hvImpl h (right_ne_zero_of_mul hbc) d]
+  · exact (addIdentity_432 symm scale argumentInProof_489 hu hvImpl h ha det).symm
 end Plane
 variable {p : ℕ} [Fact p.Prime] {u v : FpSpace p} {φ ψ : FpDual p}
 structure frameInProof (u v : FpSpace p) (φ ψ : FpDual p) : Prop where

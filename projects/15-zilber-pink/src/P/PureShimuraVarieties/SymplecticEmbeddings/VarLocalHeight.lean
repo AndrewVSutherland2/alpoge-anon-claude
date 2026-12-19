@@ -1,11 +1,11 @@
 import P.PureShimuraVarieties.SymplecticEmbeddings.MapLieDerivedSeries
-import P.PureShimuraVarieties.SymplecticEmbeddings.ProveClosedDistanceConstraints
+import P.PureShimuraVarieties.SymplecticEmbeddings.MemOfForallExistsEqModPow
 import P.PureShimuraVarieties.SymplecticEmbeddings.IsPrincipal
-import P.PureShimuraVarieties.HermitianSymmetricDomains.StatementEqProofType2
+import P.PureShimuraVarieties.HermitianSymmetricDomains.IffOfSubMem
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl.subgroupInProof_3
+namespace PureShimura.MatrixLieAlgebras.subgroupInProof_3
 open Matrix Complex PureShimura.L PureShimura.SymplecticEmbeddings W
 open SiegelModularVarieties (matrixSymplecticGroup toR ofRealIdentity)
 open PadicPlaces (valuationSubringArithmeticAction)
@@ -74,13 +74,13 @@ theorem yEqZero_7 (h : y ∈ D.X) (t : ∀ b ∈ submoduleInProof_2 U, ad D.L �
   have m : isAdicCompleteIdeal (φ ∘ x) ∈ submoduleInProof_2 (D.cenImpl U) := submoduleMembership (cenIff.2 fun b o => by
     rw [← castHomIdentity_2, algebraMapIdentity_2, show Rat.castHom ℂ ∘ b = comapIdentity (isAdicCompleteIdeal b) from (comapIdentityEqCastHom b).symm, p _ (toCMemIntegralBound_2 o)]; exact funext fun _ => map_zero φ)
   refine (Rat.cast_eq_zero (α := ℝ).1 (congrFun (by_contra fun n => (matrixNeg h n).ne ?_ : isAdicCompleteIdeal (φ ∘ x) = 0) j)).trans (map_zero φ).symm
-  refine (submoduleIff (W := LinearMap.ker (dotProductBilin ℝ ℝ (isAdicCompleteIdeal (φ ∘ x)) ∘ₗ (isKillingDistinct D.L ℝ).mulVecLin))).2 (fun w o => ?_)
+  refine (submoduleIff (W := LinearMap.ker (dotProductBilin ℝ ℝ (isAdicCompleteIdeal (φ ∘ x)) ∘ₗ (killingMatrix D.L ℝ).mulVecLin))).2 (fun w o => ?_)
     (matrixEqAdd_8 (y := y) _ ▸ add_mem m (Submodule.smul_mem _ _ (k _ (k _ m))))
   have := congrArg (fun c => (φ c : ℝ)) ((traceIdentity _ _).trans (q _ fun b u => (mulVecDotProductEq _ _).trans (neg_eq_zero.2
     (integralBoundEqZero_4 (fun x a z b => cenIff.1 a z b) _ (toCMemIntegralBound_2 o) b u))))
-  change isAdicCompleteIdeal (φ ∘ x) ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ isAdicCompleteIdeal w = 0
-  rw [show isKillingDistinct D.L ℂ *ᵥ comapIdentity (isAdicCompleteIdeal w) = fun i => ((isKillingDistinct D.L ℚ *ᵥ w) i : ℂ) by ext; simp [isKillingDistinct, mulVec, dotProduct, comapIdentity, isAdicCompleteIdeal]] at this
-  rw [show isKillingDistinct D.L ℝ *ᵥ isAdicCompleteIdeal w = fun i => ((isKillingDistinct D.L ℚ *ᵥ w) i : ℝ) by ext; simp [isKillingDistinct, mulVec, dotProduct, isAdicCompleteIdeal]]
+  change isAdicCompleteIdeal (φ ∘ x) ⬝ᵥ killingMatrix D.L ℝ *ᵥ isAdicCompleteIdeal w = 0
+  rw [show killingMatrix D.L ℂ *ᵥ comapIdentity (isAdicCompleteIdeal w) = fun i => ((killingMatrix D.L ℚ *ᵥ w) i : ℂ) by ext; simp [killingMatrix, mulVec, dotProduct, comapIdentity, isAdicCompleteIdeal]] at this
+  rw [show killingMatrix D.L ℝ *ᵥ isAdicCompleteIdeal w = fun i => ((killingMatrix D.L ℚ *ᵥ w) i : ℝ) by ext; simp [killingMatrix, mulVec, dotProduct, isAdicCompleteIdeal]]
   rw [dotProduct_comm] at this ⊢
   simp only [dotProduct, ← Rat.smul_def, map_sum, map_smul, map_zero] at this
   simpa [dotProduct, isAdicCompleteIdeal] using this
@@ -219,7 +219,7 @@ theorem linearIndependentIdentity (fx : NumberFieldSubringCondition) (pairIdenti
   have sc : ∀ (t : valuationSubringArithmeticAction) (r : ℂ), t ∘ (r • comapIdentity a₀) = t (r * -I) • t ∘ (I • comapIdentity a₀) := fun t r => funext fun j =>
     (congrArg t (show r * _ = r * -I * (I * _) by linear_combination r * comapIdentity a₀ j * I_mul_I)).trans (map_mul t _ _)
   let a : valuationSubringArithmeticAction → constantCoeffEqAdd submatrixEqMul.1 := fun t => ⟨_, a2 t I⟩
-  have mapDomainEqDegree : ∀ t : valuationSubringArithmeticAction, ∀ x (p : x ∈ integralBound U), D.natDegreeNeEval_2 y *ᵥ x = x ∨ D.pm y *ᵥ x = x ↔ ⁅a t, (⟨_, integralBoundMembership_5 t p⟩ : constantCoeffEqAdd submatrixEqMul.1)⁆ = ⟨_, integralBoundMembership_5 t p⟩ ∨
+  have argumentInProof_483 : ∀ t : valuationSubringArithmeticAction, ∀ x (p : x ∈ integralBound U), D.natDegreeNeEval_2 y *ᵥ x = x ∨ D.pm y *ᵥ x = x ↔ ⁅a t, (⟨_, integralBoundMembership_5 t p⟩ : constantCoeffEqAdd submatrixEqMul.1)⁆ = ⟨_, integralBoundMembership_5 t p⟩ ∨
       ⁅a t, (⟨_, integralBoundMembership_5 t p⟩ : constantCoeffEqAdd submatrixEqMul.1)⁆ = -⟨_, integralBoundMembership_5 t p⟩ := fun t x p => by
     have e := (colIdentityVecMulTransposeEq t _ _).trans (key t I _ (integralBoundMembership_5 t p))
     rw [Subtype.ext_iff, Subtype.ext_iff]
@@ -228,7 +228,7 @@ theorem linearIndependentIdentity (fx : NumberFieldSubringCondition) (pairIdenti
   have sp : ∀ m (σ : MatrixMvPolynomialCondition D.n ℂ →ₗ[ℂ] FlipCondition m ℂ) (p : subMembershipSubalgebra y U σ), InjInjectivePadicValNatData (Set.range a) (varLocalHeight submatrixEqMul.1 σ fun x u => (p x u).1) :=
     fun m σ p => Set.forall_mem_range.2 fun t x e => by
       obtain ⟨x, u, rfl⟩ : ∃ x', ∃ u : x' ∈ integralBound U, x = ⟨_, integralBoundMembership_5 t u⟩ := ⟨_, integralBoundMembership_5 t.symm x.2, Subtype.ext (subIsSymm t _).symm⟩
-      exact (p x u).2 ((mapDomainEqDegree t x u).2 e) t
+      exact (p x u).2 ((argumentInProof_483 t x u).2 e) t
   let c : valuationSubringArithmeticAction → matrixSymplecticGroup g ℂ := fun t => (ofRealIdentity τ).map ((t : ℂ →+* ℂ).comp ofRealHom) - matrixInProof_30 ρ ℂ (t ∘ ((2 : ℂ) • comapIdentity a₀))
   have c1 : ∀ t : valuationSubringArithmeticAction, c t ∈ Algebra.adjoin ℂ {matrixInProof_30 ρ ℂ (t ∘ (I • comapIdentity a₀)), i.map Rat.cast} := fun t => by
     have k : ∀ r : ℂ, matrixInProof_30 ρ ℂ (t ∘ (r • comapIdentity a₀)) ∈ Algebra.adjoin ℂ {matrixInProof_30 ρ ℂ (t ∘ (I • comapIdentity a₀)), i.map Rat.cast} := fun r => by
@@ -295,7 +295,7 @@ theorem linearIndependentIdentity (fx : NumberFieldSubringCondition) (pairIdenti
     · rintro _ ⟨_, ⟨z, v, rfl⟩, rfl⟩
       exact ⟨z, v, (e z).symm⟩
     · rw [e ⟨x, u⟩, e ⟨z, v⟩]; exact (e ⁅⟨x, u⟩, ⟨z, v⟩⁆).trans (σ.map_lie _ _)
-    · exact (congrArg (· ^ 2) (e ⟨_, integralBoundMembership_5 t u⟩)).trans (p _ ⟨t, rfl⟩ _ ((mapDomainEqDegree t x u).1 o))
+    · exact (congrArg (· ^ 2) (e ⟨_, integralBoundMembership_5 t u⟩)).trans (p _ ⟨t, rfl⟩ _ ((argumentInProof_483 t x u).1 o))
   · have auxTerm := fun {x} => Submodule.mem_iInf (x := x) fun t : valuationSubringArithmeticAction => isPullbackSpec (κ := Fin D.n) (t : ℂ →+* ℂ) W
     refine auxTerm.1 (atomMemTight pairIdentity d.2.1 (fun u p v q => auxTerm.2 fun t => xMembership_37 (colIdentityVecMulTransposeEq t u v) (b _ (l (auxTerm.1 p t)) _ (auxTerm.1 q t)))
       (fun t' u p => auxTerm.2 fun t => xMembership_37 (z := t'.trans t ∘ u) rfl (auxTerm.1 p (t'.trans t))) (fun u p => auxTerm.2 fun t => ?_) p) 1
@@ -303,4 +303,4 @@ theorem linearIndependentIdentity (fx : NumberFieldSubringCondition) (pairIdenti
     refine xMembership_37 (.trans ?_ (key t 1 _ r)) (b.symm _ (Set.mem_of_eq_of_mem (sc t 1) (W.smul_mem _ (k t))) _ r)
     rw [one_smul, ← colIdentity, ← colIdentityVecMulTransposeEq, ← comapIdentityIdentity_8, mulVec_neg, mulVecLinApplyMulVecMulVecEq hy p.2, neg_neg]; rfl
 
-end PureShimura.BinaryPolynomialImpl.subgroupInProof_3
+end PureShimura.MatrixLieAlgebras.subgroupInProof_3

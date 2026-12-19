@@ -91,7 +91,7 @@ theorem powBoundInProof_992 {n g Q S : ℕ} (hn : n ≤ Q) (hg : g ≤ Q) (hAddL
 theorem sumLeLog_20 {n g Q S X : ℕ} (hX : 2 ≤ X) (hn : n ≤ Q) (hg : g ≤ Q) (hAddLeS : 8 * Q + 14 ≤ S) {γ : Type}
     [Fintype γ] (hγ : card γ ≤ g) (h : γ → ℝ) (hh : ∀ k, h k ≤ g * Real.log X) :
     3 * ((2 ^ n : ℕ) + 2 : ℝ) ^ 5 * ((2 ^ n : ℕ) * (1 + ∑ k, h k)) ≤ 2 ^ S * Real.log X := by
-  have differentiableOnEqExp : (1 : ℝ) / 2 ≤ Real.log X :=
+  have argumentInProof_397 : (1 : ℝ) / 2 ≤ Real.log X :=
     (show (1 : ℝ) / 2 ≤ Real.log 2 by linarith [Real.log_two_gt_d9]).trans
       (Real.log_le_log (by norm_num) (by exact_mod_cast hX))
   have hsum : ∑ k, h k ≤ g * (g * Real.log X) := by

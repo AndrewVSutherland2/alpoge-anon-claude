@@ -75,11 +75,11 @@ def AddSubgroupMatrixCondition_4 : Prop := IsAlgClosedIsTranscendenceBasis fun T
     ∃ t : ℂˣ, m.expSym V A (t • g • y) y'
 
 variable {m} in
-def zilberPinkConjectureEqToL (x : T.X) (I : toLexInProof m) (τ : matrixInProof_7 T) (F : valuationSubringArithmeticAction T) : Matrix (Fin T.n) (Fin T.n) ℂ := of fun b c =>
+def linearPartMatrix (x : T.X) (I : toLexInProof m) (τ : matrixInProof_7 T) (F : valuationSubringArithmeticAction T) : Matrix (Fin T.n) (Fin T.n) ℂ := of fun b c =>
   coeff (.single c.succ 1) (τ (F (m.z (I b.succ)))) - T.ev x (m.z (I b.succ)) * coeff (.single c.succ 1) (τ (F (m.z (I 0))))
 def submoduleInProof_31 (p : ℕ) (Φ : valuationSubringArithmeticAction T) (τ : matrixInProof_7 T) : Prop := ∀ i j a, coeff a (τ (Φ (m.z i) * m.z j ^ p - Φ (m.z j) * m.z i ^ p)) / p ∈ V
 def MatrixDimCondition : Prop := SubmoduleCharZeroCondition fun T m V _ => ∀ x I τ v, OverValuationCondition m V x I τ → T.ev x (m.z (I 0)) = 1 → submoduleInProof_49 m x v → ∃ P : Matrix _ _ ℂ, P.det ≠ 0 ∧
-  ∀ s g F (l : Fin T.n → ℂ), PbImpl s g F → s • g • x = x → (∀ i f, v i (F f) = l i * v i f) → zilberPinkConjectureEqToL x I τ F * P = P * diagonal l
+  ∀ s g F (l : Fin T.n → ℂ), PbImpl s g F → s • g • x = x → (∀ i f, v i (F f) = l i * v i f) → linearPartMatrix x I τ F * P = P * diagonal l
 def ValuationSubringPrimeCondition_3 : Prop := ∀ (V : ValuationSubring ℂ) (p : ℕ) (a : ℂ), p.Prime → V.valuation p < 1 → a ∈ AlgebraicNumbersImpl → V.valuation a < 1 →
   (∀ σ, IsAlgebraicCoeffCondition V 1 σ → σ a = a) → a / p ∈ V
 def SubringCoprimeCondition : Prop := ∀ (V : ValuationSubring ℂ) (p r : ℕ) (π : ℂ) (ψ : Fin r → MvPowerSeries (Fin r) ℂ) (S₀ : Fin r → ℂ)
@@ -90,15 +90,15 @@ def SubringCoprimeCondition : Prop := ∀ (V : ValuationSubring ℂ) (p r : ℕ)
     (∀ F G : 𝒪, F.1 = subst (fun b => MvPowerSeries.X b ^ p + p • ψ b) G.1 → ε F = constantCoeff G.1) ∧ ∀ F, ε F ∈ AlgebraicNumbersImpl →
       V.valuation ((ε F - constantCoeff F.1) / π - ∑ c, coeff (.single c 1) F.1 * S₀ c) < 1
 def SubmoduleValuationCondition_2 : Prop := SubmoduleCharZeroCondition fun T m V p => ∀ s g Φ x I τ A (π : ℂ) (S₀ : Fin T.n → ℂ), endInProof m V p s g Φ x I τ → submoduleInProof_31 m V p Φ τ →
-  T.ev x (m.z (I 0)) = 1 → V.valuation ((p : ℂ)⁻¹ • zilberPinkConjectureEqToL x I τ Φ).det = 1 → A ∈ T.Op → A ≤ m.Γ → (∀ f ∈ m.B V A, subringInProof_21 V (τ f)) →
-  π ^ (p - 1) = -p → (∀ b, S₀ b ∈ V ∧ S₀ b ∈ AlgebraicNumbersImpl ∧ V.valuation (S₀ b ^ p - (((p : ℂ)⁻¹ • zilberPinkConjectureEqToL x I τ Φ) *ᵥ S₀) b) < 1) →
+  T.ev x (m.z (I 0)) = 1 → V.valuation ((p : ℂ)⁻¹ • linearPartMatrix x I τ Φ).det = 1 → A ∈ T.Op → A ≤ m.Γ → (∀ f ∈ m.B V A, subringInProof_21 V (τ f)) →
+  π ^ (p - 1) = -p → (∀ b, S₀ b ∈ V ∧ S₀ b ∈ AlgebraicNumbersImpl ∧ V.valuation (S₀ b ^ p - (((p : ℂ)⁻¹ • linearPartMatrix x I τ Φ) *ᵥ S₀) b) < 1) →
   ∃ y, (∃ a ∈ A, ∃ t : ℂˣ, t • g • y = a • x) ∧ m.RationalPointInProof AlgebraicNumbersImpl y ∧ ∀ f ∈ T.aevalEqU A, subringInProof_21 V (τ f) →
     V.valuation ((T.ev y f - T.ev x f) / π - ∑ c : Fin T.n, coeff (.single c.succ 1) (τ f) * S₀ c) < 1
 def CardRangeCondition : Prop := SubmoduleCharZeroCondition fun T m V p => ∀ s g Φ x I τ A (π : ℂ) s' θ Θ σ, endInProof m V p s g Φ x I τ → submoduleInProof_31 m V p Φ τ → T.ev x (m.z (I 0)) = 1 →
-  V.valuation ((p : ℂ)⁻¹ • zilberPinkConjectureEqToL x I τ Φ).det = 1 → A ∈ T.Op → A ≤ m.Γ ⊓ cjImpl θ m.Γ → (∀ f ∈ m.B V A, subringInProof_21 V (τ f)) → π ^ (p - 1) = -p →
+  V.valuation ((p : ℂ)⁻¹ • linearPartMatrix x I τ Φ).det = 1 → A ∈ T.Op → A ≤ m.Γ ⊓ cjImpl θ m.Γ → (∀ f ∈ m.B V A, subringInProof_21 V (τ f)) → π ^ (p - 1) = -p →
   PbImpl s' θ Θ → s' • θ • x = x → (∀ i, subringInProof_21 V (τ (Θ (m.z i)))) → IsAlgebraicCoeffCondition V 1 σ → (∀ i, σ (T.ev x (m.z i)) = T.ev x (m.z i)) →
   (∀ a ∈ A, ∃ t : ℂ, ∀ i, σ (T.ev (g⁻¹ • a • x) (m.z i)) = t * T.ev (θ • g⁻¹ • a • x) (m.z i)) →
-    ∀ b c, V.valuation (zilberPinkConjectureEqToL x I τ Θ b c - if b = c then σ π / π else 0) < 1
+    ∀ b c, V.valuation (linearPartMatrix x I τ Θ b c - if b = c then σ π / π else 0) < 1
 
 def AevalNormCondition (Δ : Subgroup T.G) (x : T.X) (f : T.R) : Prop := ∀ η ∈ Δ, ∀ t : ℂˣ, V.valuation t.1 = 1 → V.valuation (T.ev (t • η • x) f) < 1
 def MvPolynomialIsHomogeneousCondition_2 (Δ : Subgroup T.G) (x : T.X) : Prop := ∀ a : m.A V ⊤, AevalNormCondition V Δ x a.1 → a ∈ m.aevalIdentity_2 V ⊤

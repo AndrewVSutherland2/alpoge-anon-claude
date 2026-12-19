@@ -31,7 +31,7 @@ private theorem mvPowerSeriesEqAeval {R S σ τ : Type} [CommSemiring R]
   | add p q hp hq => simp [hp, hq]
   | mul_X p i hp => simp [hp]
 
-theorem logHeightLeEffectiveForm_2 {G : ℕ → ℕ} (filterInProof_55 : Arithmetic.V.EffectiveForm.ValuationCondition G)
+theorem logHeightLeEffectiveForm_2 {G : ℕ → ℕ} (filterInProof_55 : Arithmetic.V.EffectiveForm.IsGrowthFunction G)
     (logHeightInProof_12 : Arithmetic.V.EffectiveForm.SizeCalculus.ModelCondition G) (hLinearIndependentGt : Arithmetic.V.EffectiveForm.MvPolynomialCardCondition_4 G (Arithmetic.V.EffectiveForm.atSum G))
     {g : ℕ} {k : Type} [Field k] [NumberField k] {θ : k} {r : ℕ} {carrierInProof_17 : Type} [Fintype carrierInProof_17]
     {ρ : carrierInProof_17 → MvPolynomial (Fin (r + 1)) k}
@@ -84,13 +84,13 @@ theorem logHeightLeEffectiveForm_2 {G : ℕ → ℕ} (filterInProof_55 : Arithme
   set Φ := GeneratedCotangent.AevalMvPowerSeriesTheory.matrixAeval_2 ω.mvPolynomialInProof_64 z o (GeneratedCotangent.AevalMvPowerSeriesTheory.mvPowerSeriesConstantCoeff w) pointSubmodule ν with hΦ
   have hAevalDistinct_17 : aeval w endInProof_3 ≠ 0 := fun h => hMulEqSubNonneg (by
     rw [← GeneratedCotangent.AevalMvPowerSeriesTheory.powerSeriesEqMvPolynomial_2 x w hw0, h, map_zero])
-  have hMvPolynomialEqZero_2 : algebraMap _ (FractionRing (MvPowerSeries T F)) (aeval w (P I₀)) ≠ 0 := by
+  have argumentInProof_415 : algebraMap _ (FractionRing (MvPowerSeries T F)) (aeval w (P I₀)) ≠ 0 := by
     rw [← hPe I₀]
     refine mul_ne_zero ((map_ne_zero_iff e (RingHom.injective e.toRingHom)).2 hI₀)
       (pow_ne_zero _ ?_)
     exact (map_ne_zero_iff _ (IsFractionRing.injective (MvPowerSeries T F) _)).2 hAevalDistinct_17
   have hP₀ : aeval x (P I₀) ≠ 0 :=
-    hnew (P I₀) (hP I₀) (by rwa [← MvPolynomial.aeval_algebraMap_apply] at hMvPolynomialEqZero_2)
+    hnew (P I₀) (hP I₀) (by rwa [← MvPolynomial.aeval_algebraMap_apply] at argumentInProof_415)
   have pointIsOfFinAddOrder : Φ I₀ ≠ 0 := fun h => hP₀ (by rw [hPx I₀, h, mul_zero])
   have hfP : logHeight (fun I => aeval x (P I)) = logHeight Φ := by
     have : (fun I => aeval x (P I)) = aeval x endInProof_3 ^ Z.n • Φ := by

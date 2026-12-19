@@ -25,7 +25,7 @@ def NumberFieldHeightOneSpectrum_57 : Prop :=
       Algebra.EssFiniteType (𝓞 L') (Algebra.adjoin (𝓞 L') (algebraMap K K' '' O)) ∧
       w'.asIdeal.map (algebraMap (𝓞 L') (Algebra.adjoin (𝓞 L') (algebraMap K K' '' O))) ≠ ⊤
 
-def IsDedekindDomainSubalgebraCondition : Prop :=
+def ExistsValuationPrimeOver : Prop :=
   PerfectFieldIsLocalRingCondition → ∀ (R F : Type) [CommRing R] [IsDedekindDomain R] [Field F] [Algebra R F]
     (A : Subalgebra R F) (Q : Ideal R), Function.Injective (algebraMap R F) → Q.IsMaximal → Q ≠ ⊥ →
     Finite (R ⧸ Q) →

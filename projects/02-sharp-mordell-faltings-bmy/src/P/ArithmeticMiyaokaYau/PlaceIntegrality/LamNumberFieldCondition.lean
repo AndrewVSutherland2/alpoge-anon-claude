@@ -58,7 +58,7 @@ theorem inlBound {g : ℕ} (hg : 2 ≤ g) {ε : ℝ} (hε : 0 < ε) {J : ℕ} (h
 def LamNumberFieldCondition_8 : Prop := ∃ c : ℕ × ℕ × ℕ × AbsInvData → ℝ, lamInProof c ∧ ∀ (g d m : ℕ) (ε : ℝ), 2 ≤ g → 2 ≤ m → 0 < ε →
   ∃ A : ℝ, A = c (g, d, m, inlEqOne ε) ∧ ∀ (F : Type) [Field F]
   [NumberField F] (C : SmoothCurve F) (S : Finset (HeightOneSpectrum (𝓞 F))) (r : HeightOneSpectrum (𝓞 F) → ℝ),
-  finrank ℚ F ≤ d → C.genus = g → C.PrimeIsDedekindDomainCondition S →
+  finrank ℚ F ≤ d → C.genus = g → C.IsGoodOutside S →
   (∀ l ∈ S, 2 * g - 2 ≤ r l ∨ ∃ s, SchemeIsIntegralCondition C (l.valuation F).valuationSubring s ∧ addBound_20 g s ≤ r l) → ∃ V : ℝ,
     (∀ h ∈ normLeEval C 1, V ≤ h) ∧
     V + (m * (m - 1) / 2 * (∑ l ∈ S, (r l + 2 * ε) * Real.log (Ideal.absNorm l.asIdeal) +
@@ -71,7 +71,7 @@ theorem relBound_29 (encodeInProof_9 : Scheme.NumberFieldSmoothCurveCondition_5)
   obtain ⟨cc, algebraMapIdentity_3, linkInProof_4⟩ := linkInProof_4
   obtain ⟨subringInProof_20, fromRowsEqMul, finiteIndexInProof_19⟩ : ∃ c : ℕ × ℕ × ℕ × AbsInvData → ℕ, lamInProof c ∧ ∀ p,
       c p = ⌈(2 * p.1 - 2 + 3 * ((2 * 2 - 1) * (p.1 - 1) : ℕ) : ℝ) / p.2.2.2.val⌉₊ :=
-    ⟨_, (lamInProof.lamGt_10 (by fun_prop) (by fun_prop)).primeLogbPrime, fun _ => rfl⟩
+    ⟨_, (lamInProof.lamGt_10 (by fun_prop) (by fun_prop)).natCeil, fun _ => rfl⟩
   obtain ⟨c1, t1, e1⟩ : ∃ c : ℕ × ℕ × ℕ × AbsInvData → AbsInvData, lamInProof c ∧ ∀ p,
       c p = inlEqOne (p.2.2.2.val / (4 * (|caImpl (p.1, p.2.1)| + 1))) :=
     ⟨_, lamInProof.lamGt_6 (by fun_prop) (by fun_prop) fun p => by linarith [abs_nonneg (caImpl (p.1, p.2.1))], fun _ => rfl⟩
@@ -190,6 +190,6 @@ theorem toSubmoduleSchemeCondition : LocConditionSubmoduleCondition_2 := fun g l
   have toSubmoduleInProof_2 := schemeCondition_2 g.schemeInProof
   LeCsInfMinChoiceTheory.lamLamGt (LeCsInfMinChoiceTheory.relBound_29 g.schemeInProof_7 (schemeCondition_3 g.aevalEqAlgebraMap g.schemeInProof g.schemeInProof_5 g.schemeInProof_10 toSubmoduleInProof_2)
     (letIField g.aevalEqAlgebraMap g.place g.schemeInProof g.schemeInProof_5 g.detIdentityLeM g.schemeInProof_8 g.schemeInProof_3 g.schemeInProof_4 g.schemeInProof_9 toSubmoduleInProof_2)
-    (schemeTower g.schemeInProof g.schemeInProof_5 g.detIdentityLeM g.schemeInProof_3 g.schemeInProof_6 g.towerImpl) l (hcompOfAlgebraMapEq g.schemeInProof g.place) c p b) f
+    (schemeTower g.schemeInProof g.schemeInProof_5 g.detIdentityLeM g.schemeInProof_3 g.schemeInProof_6 g.common_extension) l (hcompOfAlgebraMapEq g.schemeInProof g.place) c p b) f
 
 end Arithmetic.EffectiveFormImpl

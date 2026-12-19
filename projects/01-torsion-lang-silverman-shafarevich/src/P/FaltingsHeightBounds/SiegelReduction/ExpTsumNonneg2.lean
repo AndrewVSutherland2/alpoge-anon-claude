@@ -327,7 +327,7 @@ private theorem matrixNeSubmodule {ι β : Type} [Fintype ι] [DecidableEq ι] [
   have h3 : Matrix.detRowAlternating (fun s => R (r s)) = 0 := hcon r
   rw [h2, h3, smul_zero]
 
-theorem expTsumNonneg_4 : MatrixSiegelCondition_89 := by
+theorem expTsumNonneg_4 : ReducedFrameDetNeZero := by
   intro g c hc
   classical
   set a := Real.pi * c ^ 2 / 2 with mvPowerSeriesSlice

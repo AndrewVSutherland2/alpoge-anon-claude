@@ -90,7 +90,7 @@ theorem valueNeZero_33 (boundedDegreePolynomial : SubringBaseCondition) {κ : Ty
   rw [Polynomial.eval_zero, Polynomial.eval_map]
   exact this
 theorem analyticAtEqSum (hc : Lie.PtsBijOnCondition) (ce : Lie.TailGtPolynomialCondition) (finsuppAntidiagIffDegree : MonodromyFramework.CharZeroCardCondition) (boundedDegreePolynomial : SubringBaseCondition) (wz : AdelicGaloisAction.MinpolyIdentityPderivDivisibility) (he : IsOpenConvexCondition_3) {m : ℕ} {s : MatrixMvPolynomialCondition D.n ℝ → Fin m → ℂ}
-    (p : 0 < M) (d : 3 ∣ M) (finsuppStrictBound : 0 < w) (o : ∀ i, D.OpensDifferentiableAtToMulData (s · i)) (h : ∀ k f, D.subringInProof_4 M (w * k) f → Int D.X Set.univ k f s) (hy : y ∈ D.X)
+    (p : 0 < M) (d : 3 ∣ M) (argumentInProof_399 : 0 < w) (o : ∀ i, D.OpensDifferentiableAtToMulData (s · i)) (h : ∀ k f, D.subringInProof_4 M (w * k) f → Int D.X Set.univ k f s) (hy : y ∈ D.X)
     {i₀ : Fin m} (n : s y i₀ ≠ 0) : ∃ μ, ∀ j, ∃ b : Fin m → (Fin c.N → ℂ) → ℂ, (∀ i, AnalyticAt ℂ (b i) 0) ∧
       ∀ᶠ z in 𝓝 0, z j ^ μ = ∑ i, b i z * natDegreeEqQ y c (fun x => s y i₀ * s x i - s y i * s x i₀) z := by
   obtain ⟨r, θ, 𝒯, b⟩ := boundedDegreePolynomial D M p d
@@ -100,12 +100,12 @@ theorem analyticAtEqSum (hc : Lie.PtsBijOnCondition) (ce : Lie.TailGtPolynomialC
   have analyticAtGtPolynomial := fun f (a : D.OpensDifferentiableAtToMulData f) => subringIffValuation c finsuppAntidiagIffDegree hy (differentiableOnSubringIdentity c a)
   have analyticAtInProof : ∀ f, natDegreeEqQ y c f 0 = f y := fun f => sub_self (c.cd y) ▸ (subringIdentityIdentity_11 c hy).2
   obtain ⟨A, hA⟩ : ∃ A, A * (of fun i => jt c (fun x => θ x (I i)) y) = 1 := ⟨_, nonsing_inv_mul _ hI.isUnit⟩
-  have submoduleZMod_2 := fun j => subringGt_16 (θ := fun x i => θ x (I i)) (fun i => subringGt wt (I i)) A j
+  have argumentInProof_439 := fun j => subringGt_16 (θ := fun x i => θ x (I i)) (fun i => subringGt wt (I i)) A j
   have subfieldInProof_4 : ∀ j : Fin c.N, (A *ᵥ fun i => θ y (I i)) j.succ = 0 := fun j =>
     (congrFun₂ hA j.succ 0).trans (one_apply_ne j.succ_ne_zero)
   have : ∀ j : Fin c.N, ∃ g : Fin c.N → subalgebraInProof_14 (0 : Fin c.N → ℂ), ∀ᶠ z in 𝓝 0,
       natDegreeEqQ y c (fun x => (A *ᵥ fun i => θ x (I i)) j.succ) z = ∑ i, z i * (g i).1 z := fun j => by
-    obtain ⟨a, C, e, q⟩ := (submoduleZMod_2 j.succ).1
+    obtain ⟨a, C, e, q⟩ := (argumentInProof_439 j.succ).1
     obtain ⟨g, g1, g2⟩ := he _ _ (e + 1) _ oneMemPow powBoundInProof oneBound mulBoundInProof_4 e.succ_pos (submoduleCompletionSubringIdentity c hc ce hy a (C := |C|) fun x m => (q x m).trans
       (mul_le_mul (le_abs_self C) (pow_le_pow_right₀ (logBound_2 x) e.le_succ) (by positivity) (abs_nonneg C)))
     exact ⟨fun i => ⟨g i, subringIffValuation c finsuppAntidiagIffDegree hy (g1 i).1⟩, (oneMemPow.eventually_mem mulBoundInProof_4).mono fun z m => by rw [g2 z m, analyticAtInProof, subfieldInProof_4, zero_add]⟩
@@ -113,17 +113,17 @@ theorem analyticAtEqSum (hc : Lie.PtsBijOnCondition) (ce : Lie.TailGtPolynomialC
   have s0 : ∀ᶠ z in 𝓝 0, natDegreeEqQ y c (s · i₀) z ≠ 0 := (analyticAtGtPolynomial _ (o i₀)).continuousAt.eventually_ne ((analyticAtInProof _).trans_ne n)
   have algebraicIndependentElim := (analyticAtGtPolynomial _ (o i₀)).inv ((analyticAtInProof _).trans_ne n)
   let t : subalgebraInProof_14 (0 : Fin c.N → ℂ) := s y i₀ • ⟨_, algebraicIndependentElim⟩
-  refine analyticAtEqSum_2 _ (F := fun j => ⟨_, analyticAtGtPolynomial _ (submoduleZMod_2 j.succ).1.1⟩) (g := of g) (fun j => ?_) hg fun j i => ?_
-  · obtain ⟨P, p1, p2, p3Impl⟩ := h k _ (subringGtPow_2 (submoduleZMod_2 j.succ) w)
+  refine analyticAtEqSum_2 _ (F := fun j => ⟨_, analyticAtGtPolynomial _ (argumentInProof_439 j.succ).1.1⟩) (g := of g) (fun j => ?_) hg fun j i => ?_
+  · obtain ⟨P, p1, p2, p3Impl⟩ := h k _ (subringGtPow_2 (argumentInProof_439 j.succ) w)
     have := isNilpotentIdeal (fun i => natDegreeEqQ y c fun x => s y i₀ * s x i - s y i * s x i₀) p1 (u := fun i => t * ⟨_, analyticAtGtPolynomial _ (o i)⟩)
-      (T := t ^ k * ⟨_, analyticAtGtPolynomial _ (submoduleZMod_2 j.succ).1.1⟩ ^ w) (s := s y) (fun i => ⟨Pi.single i (natDegreeEqQ y c (s · i₀))⁻¹, fun i' => by
+      (T := t ^ k * ⟨_, analyticAtGtPolynomial _ (argumentInProof_439 j.succ).1.1⟩ ^ w) (s := s y) (fun i => ⟨Pi.single i (natDegreeEqQ y c (s · i₀))⁻¹, fun i' => by
         rcases eq_or_ne i' i with rfl | q
         · rwa [Pi.single_eq_same]
         · rw [Pi.single_eq_of_ne q]; exact analyticAt_const, s0.mono fun z q => by
         rw [Finset.sum_eq_single i (fun _ _ q => by rw [Pi.single_eq_of_ne q]; exact zero_mul _) (by simp), Pi.single_eq_same]
         change s y i₀ * (natDegreeEqQ y c (s · i₀) z)⁻¹ * natDegreeEqQ y c (s · i) z - s y i =
           (natDegreeEqQ y c (s · i₀) z)⁻¹ * (s y i₀ * natDegreeEqQ y c (s · i) z - s y i * natDegreeEqQ y c (s · i₀) z)
-        field_simp⟩) (mul_eq_zero_of_right _ ((pow_eq_zero_iff finsuppStrictBound.ne').2
+        field_simp⟩) (mul_eq_zero_of_right _ ((pow_eq_zero_iff argumentInProof_399.ne').2
           ((analyticAtInProof fun x => (A *ᵥ fun i => θ x (I i)) j.succ).trans (subfieldInProof_4 j))))
       ((oneMemPow.eventually_mem mulBoundInProof_4).mono fun z m => (submoduleMemSubring (fun m => (p2 m).1) (t.1 z)
         (natDegreeEqQ y c (fun x => (A *ᵥ fun i => θ x (I i)) j.succ) z ^ w) (s (c.pt (c.cd y + z)))).trans
@@ -138,13 +138,13 @@ theorem analyticAtEqSum (hc : Lie.PtsBijOnCondition) (ce : Lie.TailGtPolynomialC
     exact Finset.sum_congr rfl fun p _ => congrArg (fun l : _ →L[ℂ] ℂ => A j.succ p * l (Pi.single i 1)) (fderivIdentity_16 c fun x => θ x (I p))
 
 omit c in
-theorem supportMemIdeal (ch : N.EqvSymCondition) (auImpl : N.SubfieldCountableCondition) (hc : Lie.PtsBijOnCondition) (ce : Lie.TailGtPolynomialCondition) (fr : Lie.MatrixIsHomogeneousCondition) (lv : F.CanonicalHeightsImpl) (cn : BasisAevalIdentityCondition) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (finsuppAntidiagIffDegree : MonodromyFramework.CharZeroCardCondition)
+theorem supportMemIdeal (ch : N.EqvSymCondition) (auImpl : N.SubfieldCountableCondition) (hc : Lie.PtsBijOnCondition) (ce : Lie.TailGtPolynomialCondition) (fr : Lie.MatrixIsHomogeneousCondition) (lv : F.MemCongruenceSubgroupIff) (cn : BasisAevalIdentityCondition) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (finsuppAntidiagIffDegree : MonodromyFramework.CharZeroCardCondition)
     (matrixInProof_30 : IsCompactIsOpenCondition) (comapIffValuation : IntermediateFieldAdjoinCondition.SubMembershipArithmeticAction) (subIsSymm : MatrixSubmoduleCondition_2) (wz : AdelicGaloisAction.MinpolyIdentityPderivDivisibility) (he : IsOpenConvexCondition_3) (boundedDegreePolynomial : SubringBaseCondition) (dg : IsOpenConvexCondition_4) (starIdentity_2 : MatrixConditionSubringCondition_3) : MvPolynomialSpanBoundCondition := fun n => by
   obtain ⟨c₁, -, H⟩ := starIdentity_2 n
-  refine ⟨c₁ * (2 * ((n + 1) * (4 * n + 1)) + 1), fun D _ hn _ _ M w s p d finsuppStrictBound fs h k hk y hy g rationalPointAlgebraicNumbersMem => ?_⟩
+  refine ⟨c₁ * (2 * ((n + 1) * (4 * n + 1)) + 1), fun D _ hn _ _ M w s p d argumentInProof_399 fs h k hk y hy g rationalPointAlgebraicNumbersMem => ?_⟩
   obtain ⟨c, -⟩ := addBound_2 D
   obtain ⟨i₀, n0⟩ := Function.ne_iff.1 (valueNeZero_33 boundedDegreePolynomial p d h hy)
-  obtain ⟨μ, hμ⟩ := analyticAtEqSum c hc ce finsuppAntidiagIffDegree boundedDegreePolynomial wz he p d finsuppStrictBound (fun i => (fs i).1.1) h hy n0
+  obtain ⟨μ, hμ⟩ := analyticAtEqSum c hc ce finsuppAntidiagIffDegree boundedDegreePolynomial wz he p d argumentInProof_399 (fun i => (fs i).1.1) h hy n0
   obtain ⟨oneMemPow, powBoundInProof, oneBound, mulBoundInProof_4⟩ := isOpenMemSubringIdentity c hy
   obtain ⟨G, g1, g2, continuousLinearMapInProof⟩ := dg _ _ ((4 * n + 1) * w) _ μ _ oneMemPow powBoundInProof oneBound mulBoundInProof_4 (by positivity) (fun i => by
     have f : D.subringInProof_4 M w fun x => s y i₀ * s x i - s y i * s x i₀ := ⟨(subalgebraInProof_6 D).sub_mem ((subalgebraInProof_6 D).smul_mem (fs i).1 _)

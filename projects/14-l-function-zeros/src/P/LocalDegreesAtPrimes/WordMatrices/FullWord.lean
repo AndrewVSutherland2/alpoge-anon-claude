@@ -35,7 +35,7 @@ theorem MatrixFilterCondition.integralIdentityGt_2 (h : MatrixFilterCondition a 
   filter_upwards [hS, full, h.submoduleMembership_2 full, hg ε hε, (submoduleAddSubmonoid.cardGt_14 X X').logBound_25 (div_pos hε three_pos)]
     with J hS hJ' hJImpl hgJ hmgImpl
   have := d.optionEquivLeftEqZero (X.word J) (X'.word J) (Real.exp_pos _) hgJ
-    (comapSubmoduleIff_3.2 fun x hx => (hS x hx).1)
+    (comapIff_3.2 fun x hx => (hS x hx).1)
     (fun x hx => by simp [arithmeticActionIdentity_8, arithmeticActionIdentity, (hS x hx).2]) (hJ'.trans hJImpl.symm)
   rw [hJImpl, subEqCard, Real.log_exp] at this
   simp only [integralIdentity, Fintype.card_sum] at *
@@ -56,7 +56,7 @@ theorem integralIdentityGt {s : X'.matrixSymplecticGroup ρ'} (w : X'.matrixSymp
   have := d.triImpl (X.word J) (X'.word J) (w J) hJImpl hJ'
   simp only [integralIdentity, Fintype.card_sum] at *
   linarith
-theorem submoduleSystemSubEq {ι ι' : Type} [Fintype ι] [Fintype ι'] (e : ι ≃ ι') {S : A.M.Sub ι}
+theorem rationalMapDegreeDefect_reindex {ι ι' : Type} [Fintype ι] [Fintype ι'] (e : ι ≃ ι') {S : A.M.Sub ι}
     {S' : A.M.Sub ι'}
     (hS : A.IsStepGenerated S) {t : Matrix ρ ι ℚ} {t' : Matrix ρ ι' ℚ} (hm : ∀ x, x ∈ S'.1 ↔ x ∘ e ∈ S.1)
     (ht : ∀ k i, t' k (e i) = t k i) : d.rationalMapDegreeDefect S' t' = d.rationalMapDegreeDefect S t := by

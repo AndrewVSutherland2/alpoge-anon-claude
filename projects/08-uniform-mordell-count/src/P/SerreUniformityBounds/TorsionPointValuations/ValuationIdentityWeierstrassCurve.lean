@@ -144,7 +144,7 @@ private lemma valuationEqOne_160 (hI : NumberFieldWeierstrassCurveCondition_20) 
   have hEvenEqNotEvenIffOdd_2 : ¬ Even (p : ℤ) := Int.not_even_iff_odd.2 ((Int.odd_coe_nat p).2 hodd)
   have oneLeExpExp : ∀ Q : W.toAffine.Point, Q ≠ 0 → p • Q = 0 → (W.preΨ p).IsRoot (Q.xRep 0) :=
     fun Q hAevalGtElim hQ => (hR L W Q p hValueNonneg_26 hodd hProjEqEp hAevalGtElim).1 hQ
-  have rEqZero : W.preΨ p ≠ 0 := W.preΨ_ne_zero hpL
+  have argumentInProof_438 : W.preΨ p ≠ 0 := W.preΨ_ne_zero hpL
   have hdegImpl : (W.preΨ p).natDegree = (p ^ 2 - 1) / 2 := by
     rw [W.natDegree_preΨ hpL]
     simp [hEvenEqNotEvenIffOdd_2]
@@ -160,7 +160,7 @@ private lemma valuationEqOne_160 (hI : NumberFieldWeierstrassCurveCondition_20) 
   have hsub : xs.val ≤ (W.preΨ p).roots := by
     refine (Multiset.le_iff_subset xs.nodup).2 fun a ha => ?_
     obtain ⟨Q, -, hAevalGtElim, hQ, rfl⟩ := hmem a ha
-    exact (mem_roots rEqZero).2 (oneLeExpExp Q hAevalGtElim hQ)
+    exact (mem_roots argumentInProof_438).2 (oneLeExpExp Q hAevalGtElim hQ)
   have hSLeUniv : ∀ b ∈ xs, (t.filter fun Q => Q.xRep 0 = b).card ≤ 2 := by
     intro b hb
     obtain ⟨Q₀, -, hAevalNeMapZero, -, rfl⟩ := hmem b hb
@@ -187,7 +187,7 @@ private lemma valuationEqOne_160 (hI : NumberFieldWeierstrassCurveCondition_20) 
     exact h.symm
   have ha : P.xRep 0 ∈ xs := by
     rw [← Finset.mem_val, ← heq]
-    exact (mem_roots rEqZero).2 (oneLeExpExp P hP0 hP)
+    exact (mem_roots argumentInProof_438).2 (oneLeExpExp P hP0 hP)
   have hderiv : (W.preΨ p).derivative.eval (P.xRep 0) =
       p * ∏ b ∈ xs.erase (P.xRep 0), (P.xRep 0 - b) := by
     rw [hprodImpl, ← Finset.mul_prod_erase xs (fun b => X - C b) ha]

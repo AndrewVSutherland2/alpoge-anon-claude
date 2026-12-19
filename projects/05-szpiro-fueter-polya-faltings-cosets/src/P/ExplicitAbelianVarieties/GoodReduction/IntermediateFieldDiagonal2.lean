@@ -109,7 +109,7 @@ theorem isAlgebraicIntermediateField_8 (h : IsSymmPosDefCondition Ω) {κ : ℂ}
     field_simp
 
 omit [Fintype ν] in
-theorem siegelGtMul [Finite ν] {τ : ℂ} (h : 0 < τ.im) :
+theorem siegel_diagonal_of_im_pos [Finite ν] {τ : ℂ} (h : 0 < τ.im) :
     IsSymmPosDefCondition (diagonal fun _ : ν => τ) :=
   ⟨isSymm_diagonal _, by
     rw [diagonal_map Complex.zero_im]
@@ -118,8 +118,8 @@ theorem siegelGtMul [Finite ν] {τ : ℂ} (h : 0 < τ.im) :
 theorem univIdentity_9 {τ : ℂ} (h : 0 < τ.im) :
     ∃ c : ℂ, c ≠ 0 ∧ ∀ a : FinInProof ν, expInProof_6 (diagonal fun _ => τ) a =
     c * ∏ i, expInProof_6 (diagonal fun _ : Unit => τ) (fun _ => a.1 i, fun _ => a.2 i) := by
-  have h₁ := siegelGtMul (ν := Unit) h
-  have h₂ := siegelGtMul (ν := ν) h
+  have h₁ := siegel_diagonal_of_im_pos (ν := Unit) h
+  have h₂ := siegel_diagonal_of_im_pos (ν := ν) h
   let T : ν → FinInProof ν →ₗ[ℝ] FinInProof Unit := fun i =>
     { toFun a := (fun _ => a.1 i, fun _ => a.2 i)
       map_add' _ _ := rfl
@@ -183,7 +183,7 @@ theorem valuationIdentityIdentity_27 {Ω : Matrix Unit Unit ℂ} (h : IsSymmPosD
 
 theorem powIdentity_109 (h : 0 < τ.im) :
     intermediateFieldDiagonal 1 1 τ = 0 ∧ intermediateFieldDiagonal 0 0 τ ^ 4 = intermediateFieldDiagonal 1 0 τ ^ 4 + intermediateFieldDiagonal 0 1 τ ^ 4 := by
-  have h₁ := siegelGtMul (ν := Unit) h
+  have h₁ := siegel_diagonal_of_im_pos (ν := Unit) h
   have e : intermediateFieldDiagonal 1 1 τ = 0 := by
     have := valuationIdentityIdentity_27 h₁ 0
     rw [neg_zero, valuationIdentityIdentity_8 h₁, expDifferentiable, zero_add, CharZero.eq_neg_self_iff,
@@ -221,7 +221,7 @@ private theorem addEqPow_21 (s : Fin 2) :
   exact expIdentity_9 (l () ^ 2 + l () * (s : ℕ)) (by push_cast; ring)
 
 private theorem valueNeZero_242 (s : Fin 2) : intermediateFieldDiagonal s 0 I ≠ 0 := by
-  have h := summableGtElim_2 (siegelGtMul (ν := Unit) (τ := I) (by
+  have h := summableGtElim_2 (siegel_diagonal_of_im_pos (ν := Unit) (τ := I) (by
     simp)).2 (explicitBounds_4 (mulMemOfReal s 0)) none
   simp only [Option.elim, one_mul, termEqExp] at h
   refine ne_of_eq_of_ne ?_ (ofReal_ne_zero.2 (h.tsum_pos (fun _ =>
@@ -238,7 +238,7 @@ private theorem analyticOnNhdStrictBound (s t : Fin 2) :
   have := analyticOnNhdGtElim (W := fun τ : ℂ => diagonal fun _ : Unit =>
     τ) (isOpen_lt continuous_const continuous_im)
     (fun _ _ => differentiableOn_id) (fun _ h =>
-      (siegelGtMul h).2) (explicitBounds_4 (mulMemOfReal s t)) none
+      (siegel_diagonal_of_im_pos h).2) (explicitBounds_4 (mulMemOfReal s t)) none
   simp only [elimIdentity_6 (isSymm_diagonal _)] at this
   exact this
 
@@ -279,7 +279,7 @@ theorem diagonalIdentity_7 (h : 0 < τ.im) (alg : IsAlgebraic ℚ (intermediateF
       (M₀ : M ≠ 0) (hM : 2 ∣ M) :
     ∃ (L : Type) (_ : Field L) (_ : NumberField L) (z : MatrixRootIntermediateFieldData g M L), z.Ω = diagonal fun _ =>
       τ := by
-  have h₁ := siegelGtMul (ν := Unit) h
+  have h₁ := siegel_diagonal_of_im_pos (ν := Unit) h
   obtain ⟨e₁, e₂⟩ := powIdentity_109 h
   obtain ⟨n₁, n₀⟩ : intermediateFieldDiagonal 1 0 τ ≠ 0 ∧ intermediateFieldDiagonal 0 0 τ ≠ 0 :=
     div_ne_zero_iff.1 fun e => ne (by simp [e])
@@ -306,7 +306,7 @@ theorem diagonalIdentity_7 (h : 0 < τ.im) (alg : IsAlgebraic ℚ (intermediateF
     · exact IsIntegral.prod _ fun i _ => (one _).isIntegral)
   refine ⟨L, inferInstance, {}, ⟨_, algebraMap L ℂ, fun b =>
     ⟨y b, IntermediateField.subset_adjoin _ _ (by simp)⟩,
-    siegelGtMul h, ⟨⟨_, IntermediateField.subset_adjoin _ _ (Set.mem_insert _ _)⟩, rfl⟩,
+    siegel_diagonal_of_im_pos h, ⟨⟨_, IntermediateField.subset_adjoin _ _ (Set.mem_insert _ _)⟩, rfl⟩,
     c * ∏ _ : Fin g, intermediateFieldDiagonal 0 0 τ, mul_ne_zero c₀ (Finset.prod_ne_zero_iff.2 fun _ _ => n₀),
       funext fun b => ?_⟩, rfl⟩
   change _ = _ * y b

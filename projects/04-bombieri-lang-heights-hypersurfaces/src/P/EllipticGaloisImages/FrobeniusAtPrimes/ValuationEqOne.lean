@@ -188,7 +188,7 @@ theorem valuationEqOne_30 (hT : KroneckerSymmetricSeparationData) {M : Type} [Fi
   have hJ' : c₆ ^ 2 / Δ = ιM (j₀ - 1728) := by
     rw [map_sub, ← hJImpl, map_ofNat, eq_comm, eq_div_iff hΔ, sub_mul, div_mul_cancel₀ _ hΔ]
     linear_combination -hrel
-  have hValueNeZero_19 : c₆ ≠ 0 := fun h =>
+  have argumentInProof_432 : c₆ ≠ 0 := fun h =>
     (map_ne_zero ιM).2 hj1 (by rw [← hJ', h]; simp)
   set D : M := ((12 * p : ℕ) : M) ^ 12 * j₀ ^ 4 * (j₀ - 1728) ^ 6 with discrInProof_5
   have rationalInProof_3 : w'.valuation M D = 1 := by

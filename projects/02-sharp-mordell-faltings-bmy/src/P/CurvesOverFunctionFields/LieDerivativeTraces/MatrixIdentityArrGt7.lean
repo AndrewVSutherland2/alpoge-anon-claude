@@ -9,11 +9,11 @@ open scoped Classical NNReal
 
 theorem matrixIdentityArrGt_3 : RedConditionCondition_3 := by
   intro cl matrixIdentity_5 arrGt rr co pderivGt rc L Ω F _ _ _ _ _ _ t ht hg X b S M hM hB n hn x hx
-  obtain ⟨z1Impl, -, -, -, -, isOpenMemTarget⟩ := rc L Ω F t ht hg X b S M hM x hx
+  obtain ⟨z1Impl, -, -, -, -, argumentInProof_479⟩ := rc L Ω F t ht hg X b S M hM x hx
   have hE : ∀ (j : ℤ) y, Finsupp.single x j y ≠ 0 → M.sp y ∉ S.rangeBound := fun j y hy => by
     rwa [(Finsupp.single_apply_ne_zero.1 hy).1]
   have finrankEqProd : ∀ (j : ℤ), ∀ q ∈ X.R n (Finsupp.single x j), (∀ i, M.mvPolynomialEqEval_2 X n i q ≤ 1) → ∀ i, _ := fun j q hq hvImpl =>
-    isOpenMemTarget n q (hvImpl _) fun y hy _ => by simpa [Finsupp.single_eq_of_ne hy] using (coeffIff_2 cl).1 hq y
+    argumentInProof_479 n q (hvImpl _) fun y hy _ => by simpa [Finsupp.single_eq_of_ne hy] using (coeffIff_2 cl).1 hq y
   have g2 : (2 : ℤ) ≤ genusImpl Ω F := by exact_mod_cast hg
   have natDegreeEqQ := fun (j : ℤ) (hj : 0 ≤ j) =>
     have h0 : ∀ i, 0 ≤ (M.push (Finsupp.single x j) i).asIdealEqP := fun i => by
@@ -72,7 +72,7 @@ theorem matrixIdentityArrGt_3 : RedConditionCondition_3 := by
       · rw [if_neg h.not_gt, if_neg h.ne', sub_zero]
         exact (mulIffProdGt X co z1Impl n _ q).1 ((coeffIff_2 cl).1 hq x) _ (by rw [Finsupp.single_eq_same, valuationSubringInProof_2]; omega)
   choose e e1 e2 e3Impl using ex
-  refine ⟨e, fun j => ⟨e1 j, e3Impl j⟩, e2, fun j => ⟨?_, fun i => (finrankEqProd _ _ (e1 j) (e2 j) _).isomorphicImpl ?_⟩⟩
+  refine ⟨e, fun j => ⟨e1 j, e3Impl j⟩, e2, fun j => ⟨?_, fun i => (finrankEqProd _ _ (e1 j) (e2 j) _).unique ?_⟩⟩
   · rw [← pushEqSingle]
     exact ((arrGt L Ω F t ht hg X b S M hM).2.2.2.2 n _ (hE _)).1 _ (e1 j) (e2 j)
   · rw [e3Impl]

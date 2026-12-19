@@ -10,7 +10,7 @@ open scoped MatrixGroups
 
 variable {p : ℕ} [Fact p.Prime]
 
-def rootSharpMordellConjecture_3 (t : ZMod p) : Matrix (Fin 2) (Fin 2) (ZMod p) := !![t, 0; 0, 1]
+def diagTOneModP (t : ZMod p) : Matrix (Fin 2) (Fin 2) (ZMod p) := !![t, 0; 0, 1]
 
 def corollariesInProof_32 (i : ℕ) : ℕ := i / 3 + 1
 

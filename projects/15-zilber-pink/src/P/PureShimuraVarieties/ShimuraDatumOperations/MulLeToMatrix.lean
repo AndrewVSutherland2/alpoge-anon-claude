@@ -141,7 +141,7 @@ theorem matrixEqIdealSpan (L : LieLattice n) (x : MatrixMvPolynomialCondition n 
 theorem ofApplyMatrixGt (L : LieLattice n) (x : ℕ → MatrixMvPolynomialCondition n ℤ) : mvPolynomialIsHomogeneous_2 (fun N => ad L ℤ (x N)) = ad L AdImpl (hvImpl x) := by
   rw [hvImpl, ← mapMatrixIdentity_8, mvPolynomialIsHomogeneous_2]; congr 1; ext i j N
   simp only [ad, of_apply, Matrix.sum_apply, Finset.sum_apply, Matrix.smul_apply, smul_eq_mul]; rfl
-theorem idealSpanIdentity_6 (L : LieLattice n) : isKillingDistinct L AdImpl = idealSpan_2 (isKillingDistinct L ℚ) := Matrix.ext fun _ _ => (map_intCast (algebraMap ℚ AdImpl) _).symm
+theorem idealSpanIdentity_6 (L : LieLattice n) : killingMatrix L AdImpl = idealSpan_2 (killingMatrix L ℚ) := Matrix.ext fun _ _ => (map_intCast (algebraMap ℚ AdImpl) _).symm
 theorem aevalInProof_4 {L : LieLattice n} {L' : LieLattice m} {g : PrimrecConstCondition m n AdImpl}
     (h : ∀ a, g * ad L AdImpl (matrixInProof_10 (zeroLocusGt a)) = ad L' AdImpl (g *ᵥ matrixInProof_10 (zeroLocusGt a)) * g) (x : MatrixMvPolynomialCondition n AdImpl) : g * ad L AdImpl x = ad L' AdImpl (g *ᵥ x) * g := by
   have e := fun i => h (Pi.single i 1)

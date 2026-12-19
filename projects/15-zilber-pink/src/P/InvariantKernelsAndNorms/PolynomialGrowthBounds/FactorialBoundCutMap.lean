@@ -14,14 +14,14 @@ open W (TrdegOverCondition_2 matrixInProof_6 aevalIff_2 IsStarProjectionConditio
 open AutomorphicForms (adjoinEqA cardEqT BasisAevalIdentityCondition)
 variable {D : Dt} {κ κ' : Type} {β β' : ℝ}
 theorem factorialBoundCutMap : PureShimura.AevalIdentityDenseConditionCondition.MvPolynomialTopCondition_133 → PureShimura.AevalIdentityDenseConditionCondition.MvPolynomialFamCondition → PureShimura.AevalIdentityDenseConditionCondition.MvPolynomialTopCondition_38 := fun evalIdentityGen factorialBound_4 D₀ y₀ t₀ C n => by
-  obtain ⟨c₁, ⟨w₀, η⟩, ⟨finsuppStrictBound, hValuePos_3⟩, h1⟩ := evalIdentityGen D₀ y₀ t₀ C n
+  obtain ⟨c₁, ⟨w₀, η⟩, ⟨argumentInProof_399, hValuePos_3⟩, h1⟩ := evalIdentityGen D₀ y₀ t₀ C n
   obtain ⟨_, _, _, _, _, _, C'⟩ := C
   obtain ⟨c₂, _, -, h2⟩ := factorialBound_4 η hValuePos_3 D₀ y₀ t₀ C'.cut n
   obtain ⟨a₁, p1⟩ : PureShimuraBounds.SizeBounds.PbImpl fun W => W + (W + W ^ n ^ 2) ^ c₂ := .subringLinearMap <| show PbImpl _ from by pb
   obtain ⟨a₂, p2⟩ : PureShimuraBounds.SizeBounds.PbImpl fun W => (W ^ a₁ + (W + W ^ a₁ + (W ^ a₁) ^ c₂) ^ c₁ + 2) ^ c₂ := .subringLinearMap <| show PbImpl _ from by pb
   beta_reduce at p1 p2
-  refine ⟨a₁ + a₂, w₀, finsuppStrictBound, fun D ι X t s hn b E M w B m0 maxLeMaxRightMap ⟨k, hk⟩ => ?_⟩
-  have k1Impl : k ≤ w := hk ▸ Nat.le_mul_of_pos_left k finsuppStrictBound
+  refine ⟨a₁ + a₂, w₀, argumentInProof_399, fun D ι X t s hn b E M w B m0 maxLeMaxRightMap ⟨k, hk⟩ => ?_⟩
+  have k1Impl : k ≤ w := hk ▸ Nat.le_mul_of_pos_left k argumentInProof_399
   have q : ∀ W, X + M + w + 2 ≤ W → W + (X + M ^ D.n ^ 2 + w + 2) ^ c₂ ≤ W ^ a₁ := fun W l => le_trans (by
     have : M ^ D.n ^ 2 ≤ W ^ n ^ 2 := by gcongr <;> omega
     exact Nat.add_le_add_left (Nat.pow_le_pow_left (by omega) _) _) (p1 W (by omega))

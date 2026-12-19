@@ -41,11 +41,11 @@ theorem computableGtSearchProcedure {α : Type} [Primcodable α] {f g : α → �
 
 theorem computableGtFactorial_8 {α : Type} [Primcodable α] {n d t : α → ℕ} (hn : Computable n)
     (hd : Computable d) (ht : Computable t) : Computable fun a => factorialInProof_27 (n a) (d a) (t a) := by
-  have he : Computable fun a => arithmeticRoth_13 (n a) (d a) (t a) :=
+  have he : Computable fun a => auxParamE (n a) (d a) (t a) :=
     coeffMemW (coeffMemW (coeffMemW (computableGtC 32) hn) (computableGtPow hd (computableGtC 2))) (coeffIdentity ht (computableGtC 1))
-  have hK : Computable fun a => arithmeticRoth_12 (n a) (d a) (t a) :=
+  have hK : Computable fun a => auxParamK (n a) (d a) (t a) :=
     coeffMemW (coeffMemW (computableGtSearchProcedure hd (computableGtC 1)) (coeffIdentity hn (computableGtC 2))) (coeffIdentity he (computableGtC 1))
-  have hE : Computable fun a => factorialInProof_5 (2 * (n a - 1)) (arithmeticRoth_13 (n a) (d a) (t a)) :=
+  have hE : Computable fun a => factorialInProof_5 (2 * (n a - 1)) (auxParamE (n a) (d a) (t a)) :=
     computableGtPow (coeffIdentity he (computableGtC 1)) (computableGtPow (computableGtC 2) (coeffMemW (computableGtC 2) (computableGtSearchProcedure hn (computableGtC 1))))
   have hh : Computable fun a => factorialInProof_9 (n a) (d a) (t a) :=
     coeffIdentity (coeffIdentity hE hK) (coeffMemW (computableGtC 4) hn)
@@ -57,7 +57,7 @@ theorem computableGtFactorial_17 {α : Type} [Primcodable α] {B : ℕ → ℕ} 
   have hk := computableGtFactorial_8 hn hd ht
   have hB : Computable fun a => B (factorialInProof_27 (n a) (d a) (t a)) := cBImpl.comp hk
   have hL : Computable fun a =>
-      arithmeticRoth_10 (B (factorialInProof_27 (n a) (d a) (t a))) (B (factorialInProof_27 (n a) (d a) (t a))) (factorialInProof_27 (n a) (d a) (t a)) :=
+      vanishingThreshold (B (factorialInProof_27 (n a) (d a) (t a))) (B (factorialInProof_27 (n a) (d a) (t a))) (factorialInProof_27 (n a) (d a) (t a)) :=
     coeffMemW (coeffIdentity (coeffIdentity hB hB) (computableGtC 1)) (computableGtPow (coeffIdentity hk (computableGtC 1)) (computableGtC 2))
   exact coeffMemW (coeffIdentity hL (computableGtC 1)) (computableGtPow (coeffIdentity hd (computableGtC 2)) (computableGtC 2))
 
@@ -72,7 +72,7 @@ theorem computableCondition_147 : ComputableCondition_113 := by
   have hN : Computable fun a : ℕ × ℕ => logInProof_29 a.1 a.2 :=
     coeffIdentity (coeffMemW (coeffMemW (computableGtC 12) (coeffIdentity (primrecLog.to_comp.comp hd) (computableGtC 1)))
       (computableGtPow (coeffIdentity ht (computableGtC 1)) (computableGtC 2))) (computableGtC 2)
-  have hT : Computable fun a : ℕ × ℕ => arithmeticRoth_9 a.2 := coeffIdentity (coeffMemW (computableGtC 12) ht) (computableGtC 11)
+  have hT : Computable fun a : ℕ × ℕ => twelveFoldIndex a.2 := coeffIdentity (coeffMemW (computableGtC 12) ht) (computableGtC 11)
   exact coeffMemW (coeffIdentity hd (computableGtC 4)) (coeffIdentity (computableGtFactorial_17 cBImpl hN hd hT)
     (coeffMemW (coeffMemW (computableGtC 8) (coeffIdentity hd (computableGtC 2))) (coeffIdentity ht (computableGtC 1))))
 

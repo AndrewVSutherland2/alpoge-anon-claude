@@ -20,7 +20,7 @@ theorem hGStep : PrimeNeZeroCondition_34 := by
     exact addIdentity_77 hj' (fun _ _ hL' => by simpa only [one_smul] using hG'.shift h hG le_rfl hL') hL
   have label : ∀ t : ℤ, lab (PrimePowerFiltrationRule.mul (toNNRealSubmodule_2 η l) ((L.G (j + 1)).up n)) (PrimePowerFiltrationRule.mul (toNNRealSubmodule_2 η l) ((L.G j).up n)) E₁ E₂
       (existsIdealMvPolynomial p t) = x t := fun t => (shift.labIdentity_2 hE t).trans (hx t).symm
-  have subMembership : lab (PrimePowerFiltrationRule.mul (toNNRealSubmodule_2 η l) ((L.G (j + 1)).up n)) (PrimePowerFiltrationRule.mul (toNNRealSubmodule_2 η l) ((L.G j).up n)) E₁ E₂ =
+  have argumentInProof_508 : lab (PrimePowerFiltrationRule.mul (toNNRealSubmodule_2 η l) ((L.G (j + 1)).up n)) (PrimePowerFiltrationRule.mul (toNNRealSubmodule_2 η l) ((L.G j).up n)) E₁ E₂ =
       lab (PrimePowerFiltrationRule.mul (toNNRealSubmodule_2 η l) (L.G (j + 1))) (PrimePowerFiltrationRule.mul (toNNRealSubmodule_2 η l) ((L.G j).up (j + 1)))
         (lowDigits p (j + 1) ∘ E₁) (lowDigits p (j + 1) ∘ E₂) := by
     rw [← labIdentity_4 hj', ← hAddEqLeSucc_2]
@@ -32,7 +32,7 @@ theorem hGStep : PrimeNeZeroCondition_34 := by
   rw [mul_one] at hq
   refine ⟨?_, ?_⟩
   · rw [univIdentity_3 (w := fun v => _ ⊞₂ _) fun v => congrArg₂ (· ⊞₂ ·) (label (c v)) (ext v),
-      univIdentity_3 fun v => label (c v), univIdentity_3 ext, subMembership]
+      univIdentity_3 fun v => label (c v), univIdentity_3 ext, argumentInProof_508]
     refine hq.labIdentity h hG u _ (hi.mono low fun _ _ e => e) _ (fun v hvImpl => ?_) _
     obtain ⟨i, rfl⟩ : ∃ i, existsIdealMvPolynomial p (c i) = v := by simpa [rangeBound] using hvImpl
     exact (ext i).symm ▸ hy i
@@ -43,12 +43,12 @@ theorem hGStep : PrimeNeZeroCondition_34 := by
       rw [onePointIdentity hc, NNReal.coe_one, mul_one]
       linarith
     have normLeBoundedContinuousFunction := (hG'.toNNRealLabGe h hG u (rangeBound p c) le_rfl hk' (existsIdealMvPolynomial p s)).2.1
-    have statement_eq_proof_type : (fun v => (lo η l).toNNReal • lab (fun E => (1 - 1 : ℝ≥0) • (L.G j).up (j + 1) E ⊞₂
+    have argumentInProof_159 : (fun v => (lo η l).toNNReal • lab (fun E => (1 - 1 : ℝ≥0) • (L.G j).up (j + 1) E ⊞₂
         (1 : ℝ≥0) • L.G (j + 1) E) ((L.G j).up (j + 1)) (lowDigits p (j + 1) ∘ E₁) (lowDigits p (j + 1) ∘ E₂) v) =
         lab (PrimePowerFiltrationRule.mul (toNNRealSubmodule_2 η l) (L.G (j + 1))) (PrimePowerFiltrationRule.mul (toNNRealSubmodule_2 η l) ((L.G j).up (j + 1)))
           (lowDigits p (j + 1) ∘ E₁) (lowDigits p (j + 1) ∘ E₂) := funext fun v => by
       simp only [lab, tsub_self, RadialMetricAction.valueEqZero_3, xIdentity, one_smul, boxIdentity, toNNRealSubmodule_2]
-    rw [univIdentity_3 fun v => label (c v), ← label s, subMembership, ← statement_eq_proof_type]
+    rw [univIdentity_3 fun v => label (c v), ← label s, argumentInProof_508, ← argumentInProof_159]
     rw [onePointIdentity hc] at normLeBoundedContinuousFunction
     exact normLeBoundedContinuousFunction
 

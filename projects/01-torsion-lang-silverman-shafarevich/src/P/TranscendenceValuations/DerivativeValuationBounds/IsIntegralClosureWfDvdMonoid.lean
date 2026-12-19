@@ -136,13 +136,13 @@ theorem top [CharZero F] [FiniteDimensional F K] (O : ValuationSubring K) [IsDis
     exact Set.mem_of_eq_of_mem (show (b : K) = y from e.symm) y.2
   let w : R := ⟨u, (matrixInProof_60 u).2 ((O.valuation_le_one_iff _).1 l.le)⟩
   have u0 : algebraMap F K u ≠ 0 := (_root_.map_ne_zero _).2 n
-  have finsuppStrictBound : algebraMap R (integralClosure R K) w ≠ 0 := fun t => u0 (congrArg Subtype.val t)
-  obtain ⟨P, p, p1, p2⟩ := isMaximalIffAlgebraMap O (up O fun _ h => h) finsuppStrictBound l
+  have argumentInProof_399 : algebraMap R (integralClosure R K) w ≠ 0 := fun t => u0 (congrArg Subtype.val t)
+  obtain ⟨P, p, p1, p2⟩ := isMaximalIffAlgebraMap O (up O fun _ h => h) argumentInProof_399 l
   have mvPolynomialInProof_57 : algebraMap R _ w ∈ P := by_contra fun t => l.ne ((p1 _).1 t)
-  obtain ⟨e, Q, q, f⟩ := WfDvdMonoid.max_power_factor (mt Ideal.span_singleton_eq_bot.1 finsuppStrictBound) (Ideal.prime_of_isPrime (fun t => finsuppStrictBound (t.le mvPolynomialInProof_57)) p.isPrime).irreducible
+  obtain ⟨e, Q, q, f⟩ := WfDvdMonoid.max_power_factor (mt Ideal.span_singleton_eq_bot.1 argumentInProof_399) (Ideal.prime_of_isPrime (fun t => argumentInProof_399 (t.le mvPolynomialInProof_57)) p.isPrime).irreducible
   obtain ⟨h, h1, h2⟩ := SetLike.not_le_iff_exists.1 (mt Ideal.dvd_iff_le.2 q)
   refine ⟨⟨h, h.2, (p1 h).1 h2, fun O' a b => ?_⟩, fun un => ?_⟩
-  · obtain ⟨P', p', q1Impl, q2Impl⟩ := isMaximalIffAlgebraMap O' (up O' a) finsuppStrictBound b
+  · obtain ⟨P', p', q1Impl, q2Impl⟩ := isMaximalIffAlgebraMap O' (up O' a) argumentInProof_399 b
     refine (p'.isPrime.mul_le.1 (f.ge.trans ((Ideal.span_singleton_le_iff_mem _).2 (by_contra fun t => b.ne ((q1Impl _).1 t))))).imp (fun t => ?_) fun t =>
       ((O'.valuation_le_one_iff _).2 (up O' a h)).lt_of_ne fun z => (q1Impl h).2 z (t h1)
     obtain rfl := p.eq_of_le p'.ne_top (Ideal.IsPrime.le_of_pow_le t)

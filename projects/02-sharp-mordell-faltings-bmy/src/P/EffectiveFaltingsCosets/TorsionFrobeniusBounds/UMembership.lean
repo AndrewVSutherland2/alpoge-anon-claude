@@ -29,7 +29,7 @@ private theorem aevalIdentity_719 {L : Type} [Field L] [Algebra S.k L] [Algebra 
   funext s
   cases s <;> simp
 
-theorem uMembership_13 {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : BallEtaleSizedIteratesData G) (hLogBound_47 : PointCondition_3 G)
+theorem uMembership_13 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hT : BallEtaleSizedIteratesData G) (hLogBound_47 : PointCondition_3 G)
     {g m : ℕ} {θ : S.k} (hS : S.GenCardCondition g θ) (hgm : g ≤ m) {Ω : Type} [Field Ω] [CharZero Ω]
         [Algebra S.k Ω]
     [Algebra S.E Ω] [IsScalarTower S.k S.E Ω] {P : S.G.Point Ω} {o : Fin (S.r + 1)} {ξ : Fin
@@ -84,12 +84,12 @@ theorem uMembership_13 {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : BallE
   have hConstEqHomogeneous : (S.const Ω u).SrcCompatAevalIffTgtData fun l => algebraMap S.E Ω (c l) := S.G.pointGtHIdentityGt S.homogeneous _ hu
   obtain ⟨-, b, -, hb, hbs⟩ := UltrafilterTendstoTendstoCharZero.existsAevalConditionAlgOfSize_2 S hR hG (hS.mono hgm) hyT hP.2.1 hConstEqHomogeneous
     (fun l => (hP.2.2.2 l).mono hgm) hcs
-  have hr' : S.r + 1 ≤ G^[3] m := hr.trans (hgm.trans (hG.bLePow 3 m))
+  have hr' : S.r + 1 ≤ G^[3] m := hr.trans (hgm.trans (hG.le_iterate 3 m))
   have hle : G (G^[3] m) ≤ G^[6] m := by
     rw [← Function.iterate_succ_apply' G 3 m]
-    exact hG.powLeSize (by norm_num) le_rfl
+    exact hG.iterate_mono (by norm_num) le_rfl
   have hSqrtEqMulLeMulOfNonnegLeft : P.Specialises S.E (P + S.const Ω u) :=
-    hLogBound_47 S (G^[3] m) Ω Ω P o ξ T hr' (hP.mono (hgm.trans (hG.bLePow 3 m))) (Fin (S.r + 1)) ξ T w
+    hLogBound_47 S (G^[3] m) Ω Ω P o ξ T hr' (hP.mono (hgm.trans (hG.le_iterate 3 m))) (Fin (S.r + 1)) ξ T w
       (by simpa using hr') hP.2.2.1 (hgen.mono hle) (P + S.const Ω u) (x + u)
       (fun l => mvPolynomialInProof_972 S j c' l) b hη hIsUnitEqHxu hb hbs hxu
   rw [S.supportMatrixIff]

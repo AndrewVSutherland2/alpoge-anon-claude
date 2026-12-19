@@ -22,11 +22,11 @@ theorem matrixIdentity_734 (v : Matrix ρ κ R) (v' : Matrix ρ κ' R) (U : κ �
 
 theorem subGt_17 (v : Matrix ρ κ R) (U U' : κ → M.Sub Unit) :
     isUnitGtElim v (fun i => U i ⊔ U' i) = isUnitGtElim v U ⊔ isUnitGtElim v U' := by
-  simp only [isUnitGtElim, columnImage, subDirectSumSubmodules]
+  simp only [isUnitGtElim, columnImage, map_sup]
   rw [← Finset.sup_sup]
   rfl
 
-theorem productSubmodulesUniqueGt {v : Matrix ρ κ R} (h : ValuationSubringFintyCondition v) (V : M.Sub Unit) : isUnitGtElim v (fun _ => V) =
+theorem isUnitGtElim_const_eq_pow {v : Matrix ρ κ R} (h : ValuationSubringFintyCondition v) (V : M.Sub Unit) : isUnitGtElim v (fun _ => V) =
     V.pow ρ := by
   have e : Sub.pi (fun _ : κ => V) = V.pow (Unit × κ) := aEqB fun x => by
     rw [submoduleSystemIff, aevalMemSubmodule_3, Prod.forall]
@@ -88,7 +88,7 @@ theorem relEqENNReal_4 {φ φ' : ℝ} (h : φ ≤ φ') (v : Matrix ρ κ ℤ) (l
       ENNReal.ofReal (τ.r φ v l + Fintype.card ρ * (φ' - φ)) := by
   classical
   have hvImpl := R.value φ' (Matrix.fromCols v (1 : Matrix ρ ρ ℤ)) (Sum.elim l fun _ => τ.sh (-φ) τ.o)
-  rwa [τ.matrixEqCard_3 φ φ' h v l, elimIdentity_100, matrixIdentity_734, productSubmodulesUniqueGt matrixInProof_935] at hvImpl
+  rwa [τ.matrixEqCard_3 φ φ' h v l, elimIdentity_100, matrixIdentity_734, isUnitGtElim_const_eq_pow matrixInProof_935] at hvImpl
 
 theorem relEqENNReal_35 {φ φ' : ℝ} (h : φ ≤ φ') :
     R.N.rel ((R.idealMvPowerSeries φ).pow ρ) ((R.idealMvPowerSeries φ').pow ρ) = ENNReal.ofReal (Fintype.card ρ * (φ' - φ)) := by
@@ -109,7 +109,7 @@ theorem relEqENNReal_9 (φ : ℝ) (l : T) :
   have ho : ValuationSubringFintyCondition (fun _ _ : Unit => (1 : ℤ)) := ⟨1, fun _ _ => by
     simp [HMul.hMul, dotProduct]
     rfl⟩
-  rwa [productSubmodulesUniqueGt ho, nIdentity, nIdentity] at h
+  rwa [isUnitGtElim_const_eq_pow ho, nIdentity, nIdentity] at h
 
 theorem relEqENNReal_46 (ϑ φ : ℝ) (v : Matrix ρ κ ℤ) (a : κ → T × ℝ) :
     R.N.rel (isUnitGtElim v fun i => R.subInProof_2 (τ.ofRealNeTop ϑ (a i))) ((R.idealMvPowerSeries (φ - ϑ)).pow ρ) =
@@ -216,7 +216,7 @@ theorem integralIdentityEqCard (φ : ℝ) (v : Matrix ρ κ ℤ) (l : κ → T) 
   have hA : isUnitGtElim v (fun i => R.U (l i)) ⊔ (R.idealMvPowerSeries φ).pow ρ ∈ R.isomRelIdentity.finRelDistinct.L ρ := by
     have e := matrixIdentity_734 (M := R.N.toSubmoduleSystem) v (1 : Matrix ρ ρ ℤ) (fun i => R.U (l i) ⊔ R.idealMvPowerSeries φ)
         fun _ => R.idealMvPowerSeries φ
-    rw [productSubmodulesUniqueGt matrixInProof_935, subGt_17, sup_assoc, sup_eq_right.2 (supLeMatrixLe v _)]
+    rw [isUnitGtElim_const_eq_pow matrixInProof_935, subGt_17, sup_assoc, sup_eq_right.2 (supLeMatrixLe v _)]
         at e
     rw [← e]
     exact R.isomRelIdentity.finRelDistinct.submoduleSystemMembership (matrixFromCols v)

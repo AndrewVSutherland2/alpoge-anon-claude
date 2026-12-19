@@ -180,7 +180,7 @@ def epsilonInProof_2 (w : IsUnitRealZMODConditionCarrier p) : Ω.F := @Classical
 
 omit [Fact p.Prime] in
 theorem hcAnd_2 {L : Type} [CompleteRankLattice L] {x x' : ℕ → L2Filtration L} {y : L2Filtration L}
-    (h : ∃ c : ℝ, ∀ᶠ D in atTop, CondSuccCondition (x D) (x' D) (c / (p : ℝ) ^ D)) (h' : AtTopCondition_2 p x' y) : AtTopCondition_2 p x y := by
+    (h : ∃ c : ℝ, ∀ᶠ D in atTop, ShiftClose (x D) (x' D) (c / (p : ℝ) ^ D)) (h' : AtTopCondition_2 p x' y) : AtTopCondition_2 p x y := by
   obtain ⟨c, hc⟩ := h
   obtain ⟨c', hc'⟩ := h'
   exact ⟨c + c', (hc.and hc').mono fun D hD => add_div c c' ((p : ℝ) ^ D) ▸ hD.1.trans hD.2⟩
@@ -212,7 +212,7 @@ theorem epsilonIdentity (lim : PrimeSubfieldCondition_2) (hcg : SubmoduleSubfiel
     (realZMODConditionV (realZMODCondition (realZMODConditionGt g u)) (realZMODCondition_2 g hc)))
 
 theorem existsAtTopTor {a : ℕ} (ha : a ≠ 0) (t : (PrimeFieldClosure p)ˣ) (u : List (VectorModPow p m × PrimeFieldClosure p)) :
-    ∃ c : ℝ, ∀ᶠ D in atTop, CondSuccCondition (subgroupSub ((X.nlImpl a).tor p D (adjoinRoot D t)) • atomSup_2 X u D)
+    ∃ c : ℝ, ∀ᶠ D in atTop, ShiftClose (subgroupSub ((X.nlImpl a).tor p D (adjoinRoot D t)) • atomSup_2 X u D)
       (atomSup_2 X (submoduleSubfieldSubfield_5 a (t : PrimeFieldClosure p) u) D) (c / (p : ℝ) ^ D) := by
   have s₁ := (X.valuationBound_35 (subfieldInProof_42 u)).smul fun D i => subgroupSub ((X.nlImpl a).tor p D (adjoinRoot i t))
   rw [subfieldIdentity_16 a u] at s₁

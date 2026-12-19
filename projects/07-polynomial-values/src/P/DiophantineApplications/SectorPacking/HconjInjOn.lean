@@ -200,8 +200,8 @@ private theorem yLeAdd {α p q d e g : ℝ} (hα : 0 < α) (hp : 0 < p) (hpos : 
       nlinarith [mul_nonneg hq hy]
     · have : κ ≤ p + q * α := min_le_right _ _
       nlinarith [mul_le_mul_of_nonpos_left hyx hq.le]
-  have hAlgebraMapNeZero : 0 ≤ p * x + q * y := le_trans (mul_nonneg hValueNonneg_22.le hx) hl
-  refine ⟨hAlgebraMapNeZero, ?_⟩
+  have argumentInProof_405 : 0 ≤ p * x + q * y := le_trans (mul_nonneg hValueNonneg_22.le hx) hl
+  refine ⟨argumentInProof_405, ?_⟩
   have h1 : |d * x + e * y + g| ≤ (|d| + |e| * α) * x + |g| := by
     calc |d * x + e * y + g| ≤ |d * x| + |e * y| + |g| := abs_add_three _ _ _
       _ = |d| * x + |e| * y + |g| := by
@@ -211,7 +211,7 @@ private theorem yLeAdd {α p q d e g : ℝ} (hα : 0 < α) (hp : 0 < p) (hpos : 
     rw [div_mul_eq_mul_div, le_div_iff₀ hValueNonneg_22, mul_assoc, mul_comm x κ]
     exact mul_le_mul_of_nonneg_left hl (by positivity)
   have h3 : 0 ≤ (|d| + |e| * α) / κ := by positivity
-  nlinarith [abs_nonneg g, mul_nonneg (abs_nonneg g) hAlgebraMapNeZero]
+  nlinarith [abs_nonneg g, mul_nonneg (abs_nonneg g) argumentInProof_405]
 
 theorem hconjInjOn : ArithmeticCondition_149 := by
   intro hcol hconj htriImpl f α hMatrixSubmoduleIdentity hdegImpl

@@ -4,7 +4,7 @@ public import P.VarietiesOverNumberFields.SpecialisationAtPlaces.Specialises
 @[expose] public section
 
 noncomputable section
-namespace Arithmetic.CompleteVarieties.LangErrCondition
+namespace Arithmetic.CompleteVarieties.HeightLePlaceSum
 open AbcStatement MvPolynomial NumberField Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives
 
 private theorem algOfSize {τ K : Type} [CommRing K] {y : τ → K} {x : K} {g g' : ℕ}
@@ -51,7 +51,7 @@ private theorem boundBound {F : Type} [Field F] [NumberField F] (hl : NumberFiel
   have hk := (h2 w k N).1
   nlinarith
 
-theorem normLeBound_3 {G : ℕ → ℕ} (hl : NumberFieldPlaceCondition) (hG : ValuationCondition G) (hS : SizeCalculus.ModelCondition G) (hT : NumberFieldGermCondition G)
+theorem normLeBound_3 {G : ℕ → ℕ} (hl : NumberFieldPlaceCondition) (hG : IsGrowthFunction G) (hS : SizeCalculus.ModelCondition G) (hT : NumberFieldGermCondition G)
     {g : ℕ} {P : Pair} {T : Fin P.n → Fin (P.M + 1)} {q s m : ℕ} {t : Fin q → Fin s → P.K} {a : Fin q → P.K}
     {σ : Fin (P.n + 1) → P.K} (hP : AlgebraicIndependentAlgOfSize g P T) (hs : s ≤ g) (hm : m ≤ g)
     (ht : ∀ i j, AlgOfSize g (P.x ∘ T) (t i j)) (ha : ∀ i, AlgOfSize g (P.x ∘ T) (a i))
@@ -63,8 +63,8 @@ theorem normLeBound_3 {G : ℕ → ℕ} (hl : NumberFieldPlaceCondition) (hG : V
   classical
   obtain ⟨hN, hB, -⟩ := hl F
   set e := G (g + 1) with he
-  have hgeImpl : g + 1 < e := hG.valuationStrictBound_2 (g + 1)
-  have heG : e < G e := hG.valuationStrictBound_2 e
+  have hgeImpl : g + 1 < e := hG.lt_apply (g + 1)
+  have heG : e < G e := hG.lt_apply e
   by_cases hb : σ l * a i ^ m = 0
   · rw [hb, valueEqZero_2, ((hN w 0 0).2.2.2.1).2 rfl]
     exact zero_le_one.trans (hB w _ 1).1
@@ -116,4 +116,4 @@ theorem normLeBound_3 {G : ℕ → ℕ} (hl : NumberFieldPlaceCondition) (hG : V
     lt_of_le_of_ne (hN w _ 0).2.2.1 fun h => hNeInProof (((hN w _ 0).2.2.2.1).1 h.symm)
   rwa [← div_eq_mul_inv, one_le_div hpos] at hT'
 
-end Arithmetic.CompleteVarieties.LangErrCondition
+end Arithmetic.CompleteVarieties.HeightLePlaceSum

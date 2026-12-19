@@ -76,7 +76,7 @@ theorem oneLtLog {w d x y z : MatrixMvPolynomialCondition n ℚ} {c : ℚ} (w2Im
   simp only [neg_smul, one_smul, add_neg_cancel, smul_zero, neg_zero, add_zero, mul_zero, show OptimalSubvarieties.bkImpl v₀ 0 = 0 by simp [OptimalSubvarieties.bkImpl], zero_add,
     inv_smul_smul₀ (two_ne_zero' ℚ)]
 omit e in
-theorem subEqA_2 (subIsSymm : OptimalSubvarieties.ThetaGaloisOrbits.IsSymmSubCondition 𝔲) {T : Pt (g + r)} (h : T ∈ OptimalSubvarieties.detEqUniv g r) {A} (u : A ∈ OptimalSubvarieties.detNeAlgebraMap g 𝔲) :
+theorem subEqA_2 (subIsSymm : OptimalSubvarieties.ThetaGaloisOrbits.IsSymmSubCondition 𝔲) {T : Pt (g + r)} (h : T ∈ OptimalSubvarieties.upperLeftSiegelDomain g r) {A} (u : A ∈ OptimalSubvarieties.detNeAlgebraMap g 𝔲) :
     ∃ Z ∈ OptimalSubvarieties.submoduleSubmodule (OptimalSubvarieties.detNeAlgebraMap g 𝔲) T, ∃ φ : ℂ →ₗ[ℚ] ℚ, (OptimalSubvarieties.grImpl Z - OptimalSubvarieties.grImpl T).map φ = A := by
   have M := a.l.extInProof_7 g r
   obtain ⟨S, s, rfl⟩ := (M.2.2.1 𝔲 A).1 u
@@ -93,7 +93,7 @@ theorem subEqA_2 (subIsSymm : OptimalSubvarieties.ThetaGaloisOrbits.IsSymmSubCon
   obtain ⟨φ, f⟩ := Module.Projective.exists_dual_eq_one ℚ (show (2 * I : ℂ) ≠ 0 by simp)
   exact ⟨Z, ⟨z1Impl, OptimalSubvarieties.LieSubmoduleSubmoduleCondition_3.toCMemIntegralBound.2 fun φ => (M.2.2.1 𝔲 _).2 ⟨_, 𝔲.smul_mem _ s, k φ⟩⟩, φ, by rw [k, f, one_smul]⟩
 omit e in
-theorem aevalDistinct {T T' Z Z' : Pt (g + r)} (h : boundedDegreeMembership T T' ∈ OptimalSubvarieties.detEqUniv _ _) (h' : boundedDegreeMembership Z Z' ∈ OptimalSubvarieties.detEqUniv _ _) (φ : ℂ →ₗ[ℚ] ℚ) :
+theorem aevalDistinct {T T' Z Z' : Pt (g + r)} (h : boundedDegreeMembership T T' ∈ OptimalSubvarieties.upperLeftSiegelDomain _ _) (h' : boundedDegreeMembership Z Z' ∈ OptimalSubvarieties.upperLeftSiegelDomain _ _) (φ : ℂ →ₗ[ℚ] ℚ) :
     (OptimalSubvarieties.grImpl (boundedDegreeMembership Z Z') - OptimalSubvarieties.grImpl (boundedDegreeMembership T T')).map φ = rootMultiplicityEqD ((OptimalSubvarieties.grImpl Z - OptimalSubvarieties.grImpl T).map φ) ((OptimalSubvarieties.grImpl Z' - OptimalSubvarieties.grImpl T').map φ) := by
   rw [addIffEq a.l.extInProof_9 _ _ h, addIffEq a.l.extInProof_9 _ _ h', subIdentity_20, surjectiveMapApplyEq _ φ.map_zero]
 
@@ -156,7 +156,7 @@ theorem ackMembership {G} (m : μ ∈ hermitianDomain D μ₀) (t : submoduleInP
     rw [aevalDistinct a h.1 b, d, d']
     exact congrArg₂ rootMultiplicityEqD (congrArg _ (add_zero s)) (congrArg _ (zero_add s'))
   · have s : ∀ x ∈ (⊤ : CoeffConstantZeroCondition n), ∀ y ∈ (⊤ : CoeffConstantZeroCondition n), ad D.L ℚ x *ᵥ y ∈ (⊤ : CoeffConstantZeroCondition n) := fun _ _ _ _ => trivial
-    have m' : μ ∈ existsSurjectiveMapRingHom D μ₀ ⊤ := ⟨m, toCMemIntegralBound.2 fun _ => trivial⟩
+    have m' : μ ∈ domain D μ₀ ⊤ := ⟨m, toCMemIntegralBound.2 fun _ => trivial⟩
     have o := subIffColIdentity e a p s m'
     obtain ⟨ν, ⟨v, -⟩, rfl⟩ := lift e a p s m' (z := z) ⟨⟨((M _ _).1.1 h.1.1).2, o.1.2.1, OptimalSubvarieties.LieSubmoduleSubmoduleCondition_3.toCMemIntegralBound.2 fun φ => by
       obtain ⟨x, -, k⟩ := (OptimalSubvarieties.LieSubmoduleSubmoduleCondition_3.toCMemIntegralBound.1 h.1.2.2 φ).1
@@ -191,7 +191,7 @@ theorem pNeNatDegree_2 {𝔥} {G₂ : CoeffConstantZeroCondition E₂.n} (s : Is
   have h0 : H e P *ᵥ y = 0 := (mvPolynomialIff_8 e (R := ℚ)).2 ⟨B.singleIdentity_6.1 (by rw [mvPolynomialEqA, p, z, coeffMembershipEqB a, map_zero]), valueEqZero_759 e (k := 1) (D.low b)⟩
   have k := (comapIdentityIdentity_21 e a p m).1.1
   have l := (comapIdentityIdentity_21 e a p m').1.1
-  have o : ∀ T ∈ OptimalSubvarieties.detEqUniv g r, T ∈ OptimalSubvarieties.submoduleSubmodule (OptimalSubvarieties.detNeAlgebraMap g 𝔲) T := fun T u => ⟨u, by rw [sub_self]; exact zero_mem _⟩
+  have o : ∀ T ∈ OptimalSubvarieties.upperLeftSiegelDomain g r, T ∈ OptimalSubvarieties.submoduleSubmodule (OptimalSubvarieties.detNeAlgebraMap g 𝔲) T := fun T u => ⟨u, by rw [sub_self]; exact zero_mem _⟩
   obtain ⟨Z, z1Impl, φ, z2Impl⟩ := subEqA_2 a e.subIsSymm.1 k c
   obtain ⟨Z', hTopIdentity_15, φ', hInter_65⟩ := subEqA_2 a e.subIsSymm.1 l c
   have s1 := s _ _ h.1 _ z1Impl _ (o _ l)

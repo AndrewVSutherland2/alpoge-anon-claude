@@ -187,7 +187,7 @@ variable (h : ∀ x, ι * ad D.L ℚ x = ad D₁.L ℚ (ι *ᵥ x) * ι) (inj : 
 include h inj hX hy hinj
 
 theorem aevalIffEqMatrix_5 {y : MatrixMvPolynomialCondition D.n ℝ} (distInProof_15 : y ∈ D.X) : D₁.co D₁.y₀ (aevalIff_2 ι y) = matrixInProof_781 ι *ᵥ D.co D.y₀ y := by
-  have m0 : D₁.y₀ ∈ D₁.X := show D₁.y₀ ∈ connectedComponentIn (pts D₁.L) D₁.y₀ from mem_connectedComponentIn D₁.mem
+  have m0 : D₁.y₀ ∈ D₁.X := show D₁.y₀ ∈ connectedComponentIn (periodPoints D₁.L) D₁.y₀ from mem_connectedComponentIn D₁.mem
   by_cases hM : IsUnit (flipCondition_6 D₁ (aevalIff_2 ι D.y₀) (aevalIff_2 ι y)).det
   · rw [hy]; exact aevalIffEqMatrix_12 h inj _ _ hM
   · have z : D₁.co D₁.y₀ (aevalIff_2 ι y) = D₁.co D₁.y₀ D₁.y₀ := by
@@ -254,7 +254,7 @@ theorem injectiveMatrix_33 {m n : ℕ} (ι : Matrix (Fin m) (Fin n) ℚ) (hr : �
   rw [← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec, e]
 
 theorem connectedComponentInPtsMem (D : Dt) : D.y₀ ∈ D.X :=
-  show D.y₀ ∈ connectedComponentIn (pts D.L) D.y₀ from mem_connectedComponentIn D.mem
+  show D.y₀ ∈ connectedComponentIn (periodPoints D.L) D.y₀ from mem_connectedComponentIn D.mem
 
 theorem injOnInProof_3 (hc : Lie.PtsBijOnCondition) (coe : Lie.TailGtPolynomialCondition) (D : Dt) : Set.InjOn (D.co D.y₀) D.X := by
   obtain ⟨-, -, hcoImpl⟩ := coe D D.y₀ (connectedComponentInPtsMem D)
@@ -276,7 +276,7 @@ theorem connectedComponentInEqEq_2 (D : Dt) (y₁ : MatrixMvPolynomialCondition 
 
 theorem subMembershipIdentity_37 (D : Dt) (y₁ : MatrixMvPolynomialCondition D.n ℝ) (m : y₁ ∈ D.X) (M : ℕ) : (connectedComponentInSubset_2 D y₁ m).subMembership M = D.subMembership M := by
   have e : hermitianDomain (connectedComponentInSubset_2 D y₁ m).L (connectedComponentInSubset_2 D y₁ m).y₀ = hermitianDomain D.L D.y₀ := connectedComponentInEqEq_2 D y₁ m
-  simp only [Dt.subMembership, ArithmeticActionCondition_2]
+  simp only [Dt.subMembership, IsAut]
   rw [e]
   rfl
 
@@ -363,7 +363,7 @@ theorem matrixEqBijective {n n₁ : ℕ} (L : LieLattice n) (L₁ : LieLattice n
   rw [← LinearMap.range_eq_top]
   by_contra hR
   set R := LinearMap.range (matrixMulVecLin_3 ι ω)
-  have mapDomainEqDegree : ∀ (ω' : Matrix (Fin n₁) (Fin n₁) ℚ), (∀ z, ω' * ad L₁ ℚ z = ad L₁ ℚ z * ω') → ∀ x w,
+  have argumentInProof_483 : ∀ (ω' : Matrix (Fin n₁) (Fin n₁) ℚ), (∀ z, ω' * ad L₁ ℚ z = ad L₁ ℚ z * ω') → ∀ x w,
       ad L₁ ℚ (ι *ᵥ x) *ᵥ ((ω' * ι) *ᵥ w) = (ω' * ι) *ᵥ (ad L ℚ x *ᵥ w) := by
     intro ω' hc x w
     rw [Matrix.mulVec_mulVec, Matrix.mulVec_mulVec, ← Matrix.mul_assoc, ← hc, Matrix.mul_assoc, Matrix.mul_assoc, h]
@@ -371,7 +371,7 @@ theorem matrixEqBijective {n n₁ : ℕ} (L : LieLattice n) (L₁ : LieLattice n
     rintro x _ ⟨v, rfl⟩
     refine ⟨fun a => ad L ℚ x *ᵥ v a, ?_⟩
     rw [sumIdentity_831, sumIdentity_831, Matrix.mulVec_sum]
-    exact Finset.sum_congr rfl fun a _ => (mapDomainEqDegree (ω a) (hω a) x (v a)).symm
+    exact Finset.sum_congr rfl fun a _ => (argumentInProof_483 (ω a) (hω a) x (v a)).symm
   obtain ⟨ω', x₀, hc', hx₀⟩ : ∃ (ω' : Matrix (Fin n₁) (Fin n₁) ℚ) (x : Fin n → ℚ),
       (∀ z, ω' * ad L₁ ℚ z = ad L₁ ℚ z * ω') ∧ (ω' * ι) *ᵥ x ∉ R := by
     by_contra hno
@@ -384,7 +384,7 @@ theorem matrixEqBijective {n n₁ : ℕ} (L : LieLattice n) (L₁ : LieLattice n
   set K := Submodule.comap (Matrix.mulVecLin (ω' * ι)) R
   have hK : K = ⊥ ∨ K = ⊤ := smImpl K fun x y hy => by
     show (ω' * ι) *ᵥ (ad L ℚ x *ᵥ y) ∈ R
-    rw [← mapDomainEqDegree ω' hc' x y]; exact hByIdentity_441 x _ hy
+    rw [← argumentInProof_483 ω' hc' x y]; exact hByIdentity_441 x _ hy
   have K0 : K = ⊥ := hK.resolve_right fun ht => hx₀ (show x₀ ∈ K by rw [ht]; trivial)
   have colIdentityMemValuationSubring : P (e₀ + 1) := by
     refine ⟨Fin.snoc ω ω', fun a => Fin.lastCases (by simpa using hc') (fun i => by simpa using hω i) a, ?_⟩

@@ -228,7 +228,7 @@ theorem nodeBound_2 : ∃ C : ℝ, 0 ≤ C ∧ ∀ (A : ArithmeticGaussianGeomet
   push_cast at l1 l2Impl
   set S := ∑ v, ∑ i ∈ Finset.Ioc b (2 * b),
       (FiniteMassSubmoduleSystem.rank ((z v).step (i : ℝ)) + 1 - FiniteMassSubmoduleSystem.rank ((z v).step (1 - (i : ℝ)))) with hSdef
-  have differentiableOnEqExp : 0 ≤ Real.log (2 * (H : ℝ)) := Real.log_nonneg (by
+  have argumentInProof_397 : 0 ≤ Real.log (2 * (H : ℝ)) := Real.log_nonneg (by
     have : (1 : ℝ) ≤ H := by exact_mod_cast hH
     linarith)
   have hL : 0 ≤ (k : ℝ) * b * Real.log (2 * (H : ℝ)) * S := by positivity

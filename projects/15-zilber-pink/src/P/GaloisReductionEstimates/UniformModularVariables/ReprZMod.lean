@@ -95,11 +95,11 @@ theorem sqrtBound_19 (b : Module.Basis D ℤ O) [Nonempty D] {q bbImpl k q₀ q'
   have hNormLeMul : ∀ i, Loc (E i) := fun i => (indepIff.1 (hEi i).1).1.1
   have hLocEqIndepIff : ∀ i, Loc (E₀ i) := fun i => (indepIff.1 (hEi i).1).2.1.1
   have hLocIdentity : Loc (pairVariables X₁ (pairVariables Y₁ (fun ω i => pairVariables (E i) (E₀ i) ω))) :=
-    hX₁.evalEqZero (hCoeffMemExpBound_2.evalEqZero (Loc.productSubmodules fun i => (hEi i).1.1))
-  obtain ⟨g, hSubmoduleEqBy_6, constantHImpl, -⟩ := locIdentity_15 (L := fun j ω => L ω j) hL (Z := fun _ : MixedSampleSpace => ())
+    hX₁.evalEqZero (hCoeffMemExpBound_2.evalEqZero (Loc.pi fun i => (hEi i).1.1))
+  obtain ⟨g, hSubmoduleEqBy_6, argumentInProof_140, -⟩ := locIdentity_15 (L := fun j ω => L ω j) hL (Z := fun _ : MixedSampleSpace => ())
     (AbsSubLeExpectEqSumDivCardTheory.indepGt hL.1) hℓ hLocIdentity
   have hOverEqArithmetic : MutuallyIndependent fun j => moveVar (g j) (pairVariables X₁ (pairVariables Y₁ (fun ω i => pairVariables (E i) (E₀ i) ω))) :=
-    locLocGt constantHImpl (fun _ => Prod.snd)
+    locLocGt argumentInProof_140 (fun _ => Prod.snd)
   refine ⟨fun ω j => moveVar (g j) X₁ ω, fun ω j => moveVar (g j) Y₁ ω, ?_, ?_⟩
   · have hT : IsUniformLocal fun ω j => pairVariables (moveVar (g j) X₁) (moveVar (g j) Y₁) ω :=
       iffCardSubmoduleIndep.2 ⟨fun j => hPowIdentity_30.locInProof (g j), locLocGt hOverEqArithmetic (fun _ w => (w.1, w.2.1))⟩
@@ -133,7 +133,7 @@ theorem sqrtBound_19 (b : Module.Basis D ℤ O) [Nonempty D] {q bbImpl k q₀ q'
         rw [ZMod.val_injective _ (by exact_mod_cast e1 : (ℓ ((g j).1.symm ω)).val = (ℓ ((g j).1.symm ω')).val), e2]
       rwa [hSubmoduleEqBy_6 j] at hj
     have hAB : MutuallyIndependent fun j => pairVariables (moveVar (g j) (E₀ ⟨i, hm⟩)) (pairVariables (fun ω => L ω j) (moveVar (g j) (E ⟨i, hm⟩))) :=
-      locLocGt constantHImpl (fun _ p => ((p.2.2.2 ⟨i, hm⟩).2, (p.1, (p.2.2.2 ⟨i, hm⟩).1)))
+      locLocGt argumentInProof_140 (fun _ p => ((p.2.2.2 ⟨i, hm⟩).2, (p.1, (p.2.2.2 ⟨i, hm⟩).1)))
     refine (indepGt_13 hAB hIj).mono ?_ ?_
     · intro ω ω' h
       exact congrArg (fun t : D → ZMod (i + 1) => ∑ j, ρ (b j) * t j) h

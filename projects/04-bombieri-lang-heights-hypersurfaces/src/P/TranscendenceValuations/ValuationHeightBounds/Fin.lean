@@ -17,11 +17,11 @@ theorem monicEqAlgebraMap {R L τ : Type} [CommRing R] [IsDomain R] [WfDvdMonoid
       have b0Impl : φ b ≠ 0 := fun z => mem_support_iff.1 m (by rw [e, z, div_zero])
       exact ⟨b, b0Impl, monomial α a, by rw [C_mul_monomial, map_monomial, e, mul_div_cancel₀ _ b0Impl]⟩
   obtain ⟨α, hα⟩ := ne_zero_iff.1 inlInr_2
-  obtain ⟨_, ⟨c, P, e, rfl⟩, aevalEqZero⟩ := (wellFounded_dvdNotUnit (α := R)).has_min {x | ∃ c P, N = C c * map φ P ∧ x = P.coeff α}
+  obtain ⟨_, ⟨c, P, e, rfl⟩, argumentInProof_447⟩ := (wellFounded_dvdNotUnit (α := R)).has_min {x | ∃ c P, N = C c * map φ P ∧ x = P.coeff α}
     ⟨_, (φ b)⁻¹, P, by rw [← e, ← mul_assoc, ← C_mul, inv_mul_cancel₀ b0Impl, C_1, one_mul], rfl⟩
   refine ⟨c, fun z => inlInr_2 (by rw [e, z, C_0, zero_mul]), P, fun q hq => by_contra fun u => ?_, e⟩
   obtain ⟨Q, rfl⟩ := (C_dvd_iff_dvd_coeff q P).2 hq
-  refine aevalEqZero _ ⟨c * φ q, Q, by rw [e, map_mul, map_C, C_mul, mul_assoc], rfl⟩ ⟨fun z => hα ?_, q, u, by rw [coeff_C_mul, mul_comm]⟩
+  refine argumentInProof_447 _ ⟨c * φ q, Q, by rw [e, map_mul, map_C, C_mul, mul_assoc], rfl⟩ ⟨fun z => hα ?_, q, u, by rw [coeff_C_mul, mul_comm]⟩
   rw [e, coeff_C_mul, coeff_map, coeff_C_mul, z, mul_zero, map_zero, mul_zero]
 
 theorem idealEqLog {F K L τ : Type} [Field F] [CharZero F] [Field K] [Algebra F K] [FiniteDimensional F K] [Field L] [Algebra F L] [Algebra K L] [IsScalarTower F K L]

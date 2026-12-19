@@ -61,13 +61,13 @@ theorem injectiveInj_2 : GroundCountCondition_2 := by
     (by rw [hV.mulIdentity_27, lb, u1, one_mul]) (by
       have := γ.2.algebraMapInProof_3 hC.unfoldVAdd (γ.2.algebraMapInProof_4 hC.ratFunc l⁻¹) l1
       rwa [zero_add, mul_sub, ← map_mul, inv_mul_cancel₀ analyticAtInProof, map_one, ← hV.redEqAlgebraMap_2 lb.le u1.le] at this)
-  have isOpenMemTarget := (hI L Ω F t hB X b S M hM γ c m' hc0 ((hH L Ω F t hB X b S M hM γ hβ').2.1 c hc0 hc) ⟨hg, hle⟩).1 _
+  have argumentInProof_479 := (hI L Ω F t hB X b S M hM γ c m' hc0 ((hH L Ω F t hB X b S M hM γ hβ').2.1 c hc0 hc) ⟨hg, hle⟩).1 _
     one.genMembership_2
   rw [γ.2.aevalEqC hC.unfoldVAdd hC.addValuationWithTop hC.ratFunc hC.ratFunc_2 (c := 1) (by simpa using (one.2 γ (.inl rfl)).2),
-    map_one, map_one] at isOpenMemTarget
+    map_one, map_one] at argumentInProof_479
   have g1 := (hg.rootFilter (z' := algebraMap L Ω l⁻¹ • (j.σ (M.par β) / M.par γ) * (M.par γ / algebraMap Ω F c)) (by
     rw [← sub_one_mul, map_mul, hg.oneIdentity_21, mul_one]
-    exact isOpenMemTarget)).overSpecCommutesEq (e := (algebraMap L Ω l⁻¹)⁻¹) (by rw [map_inv₀, lb, inv_one])
+    exact argumentInProof_479)).overSpecCommutesEq (e := (algebraMap L Ω l⁻¹)⁻¹) (by rw [map_inv₀, lb, inv_one])
   rw [smul_mul_assoc, inv_smul_smul₀ mvPolynomialInProof_15, div_mul_div_cancel₀ (nz x1)] at g1
   obtain ⟨c', rfl⟩ := j.τ.surjective c
   rw [(hH L Ω F t hB X b S M hM β hβ).2.2.1 m (m'.comap j.σ.toRingHom) hm

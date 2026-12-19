@@ -45,11 +45,11 @@ theorem valueEqZero_1057 {r : ℕ} {A : Matrix (Fin r) (Fin r) ℤ} {𝓜 : Set 
   exact (mul_eq_zero.1 this).resolve_right b
 theorem comapIdentityIff (al : p.ForAllDataInProof) : x ∈ T p ↔ ∀ σ, B D.L (S σ (comapIdentity D.y₀)) x = 0 := by
   refine ⟨fun h σ => valueEqZero_345 (coeffIffXIdentity p σ _ (comapIdentityMembership_3 p)) h, fun h => xMembership_34 fun t a => ?_⟩
-  let V := LinearMap.ker (dotProductEquiv ℂ _ (isKillingDistinct D.L ℂ *ᵥ B D.L t x))
+  let V := LinearMap.ker (dotProductEquiv ℂ _ (killingMatrix D.L ℂ *ᵥ B D.L t x))
   refine eq_zero_of_mulVec_eq_zero (detNeZero D.mem) (dotProduct_eq_zero_iff.1 (all p (V := V) fun j σ y m => ?_))
   obtain ⟨q, R⟩ := cardEqNatDegree D.mem (eqOrNeExactsMem p j)
   refine mem_comap.1 (R.span.trans ((span_le (p := V.comap (S σ))).2 fun y c => ?_) m)
-  show (isKillingDistinct D.L ℂ *ᵥ B D.L t x) ⬝ᵥ S σ y = 0
+  show (killingMatrix D.L ℂ *ᵥ B D.L t x) ⬝ᵥ S σ y = 0
   rw [dotProduct_comm]
   obtain ⟨i, rfl⟩ | ⟨-, v, v0, -, w⟩ := c
   · have := vecMulTransposeDotProductMulVecEq (L := D.L) t (S σ (differentiableAtGtIntegral (p.P j) i)) x
@@ -66,11 +66,11 @@ theorem comapIdentityIff (al : p.ForAllDataInProof) : x ∈ T p ↔ ∀ σ, B D.
     (mul_ne_zero I_ne_zero (Int.cast_ne_zero.2 d)))))
   rw [evalInProof, valueEqZero_345 (coeffIffXIdentity p σ _ (coeffIffXIdentity p _ _ (comapIdentityMembership_3 p))) a, symmApplyApplyApplySymmApplyEq, h]
   simp
-theorem aevalIffIdentity_16 (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (al : p.ForAllDataInProof) (b : ContainsSpecialLinearImpl D D.y₀ 𝔱) : 𝔱 = aevalIff_2 (T p) :=
+theorem aevalIffIdentity_16 (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (al : p.ForAllDataInProof) (b : IsAdaptedMaximalAbelian D D.y₀ 𝔱) : 𝔱 = aevalIff_2 (T p) :=
   have le : 𝔱 ≤ aevalIff_2 (T p) := fun _ m => (comapIdentityIff al).2 fun σ => valueEqZero_49 (V := ⊥) (fun u c w d => by
     rw [← mulVecDotProductEq_4, (b.2.1 u).1 c w d]; exact valueEqZero_245) (integralBoundMembership_3 σ _ (comapIdentityIffSubmodule.2 b.1.2.2)) (integralBoundIff.2 m)
   le.antisymm fun a m => (b.2.1 a).2 fun c d => (containsSpecialLinear_4 a2 a).1 m c (le d)
-theorem cenIdentity_2 {c} (b : ContainsSpecialLinearImpl D c 𝔱) : D.cenImpl 𝔱 = 𝔱 := Submodule.ext fun a =>
+theorem cenIdentity_2 {c} (b : IsAdaptedMaximalAbelian D c 𝔱) : D.cenImpl 𝔱 = 𝔱 := Submodule.ext fun a =>
   cenIff.trans ((b.2.1 a).trans (forall₂_congr fun x _ => by rw [mulVecDotProductEq, neg_eq_zero])).symm
 theorem existsCoeffIffRefl (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) {a} (m : a ∈ aevalIff_2 (T p)) (j i) : ∃ l ∈ E, B D.L (A.idealEqFinrank a) ((p.P j).e i) = l • (p.P j).e i := by
   obtain ⟨l, e⟩ := (coeffIff p).1 m j (.refl ℂ) i
@@ -108,8 +108,8 @@ theorem eLeK (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) {K : d
   rw [map_div₀, s l (h a m l lE e), div_left_inj' analyticAtInProof, map_sub] at e2
   rw [map_add] at e1
   linear_combination (e1 + e2) / 2
-theorem algebraicNumbersIffAdjoin {n r : ℕ} {L : LieLattice n} {J U} {A : Matrix (Fin r) (Fin r) ℤ} {P P' : IntermediateFieldMatrixSubmoduleData L J E A U} (F : P.FullImpl)
-    (h : ∀ i, ∃ l : ℂ, P'.e i = l • P.e i ∧ P.f i = l • P'.f i) : P'.FullImpl := fun σ => (F σ).imp_right fun z i j => by
+theorem algebraicNumbersIffAdjoin {n r : ℕ} {L : LieLattice n} {J U} {A : Matrix (Fin r) (Fin r) ℤ} {P P' : IntermediateFieldMatrixSubmoduleData L J E A U} (F : P.ConjugatesCommute)
+    (h : ∀ i, ∃ l : ℂ, P'.e i = l • P.e i ∧ P.f i = l • P'.f i) : P'.ConjugatesCommute := fun σ => (F σ).imp_right fun z i j => by
   obtain ⟨l, a, -⟩ := h i
   obtain ⟨m, b, c⟩ := h j
   have z1Impl : B L (S σ (P.e i)) (P.e j) = 0 := (z i j).1

@@ -7,7 +7,7 @@ import P.ClassFieldTheory.LSeriesContinuation.ToFunEqZero
 import P.ClassFieldTheory.LSeriesContinuation.IdealEqToFun
 import P.ClassFieldTheory.LSeriesContinuation.CardModulusEqZero
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace LSeriesContinuation
 
@@ -114,4 +114,4 @@ theorem existsFractionalIdeal_2 (c : NumberFieldToFunIdealModulusData K) :
 
 end LSeriesContinuation
 
-end DeductionImpl
+end ClassFieldTheory

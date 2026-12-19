@@ -38,14 +38,14 @@ theorem starRingEndSelfOfNhdsEq {r k : ℕ} {f : Fin r → ℂ → ℂ} {g : ℂ
   have heq : ‖G s‖ ^ 2 = sNeMass f s ^ k * v s := by
     rw [hs, hG, norm_mul, norm_pow, starRingEndIdentity_23]
     ring
-  have hPolynomialEqZero_2 : AnalyticAt ℂ G s :=
+  have argumentInProof_417 : AnalyticAt ℂ G s :=
     ((Finset.analyticAt_fun_sum _ fun i _ => (hf i).mul analyticAt_const).pow k).mul hg
   have monicInProof_33 : IsLocalMax (norm ∘ G) s := by
     filter_upwards [hle, hmax] with z h1 h2
     refine le_of_sq_le_sq ?_ (norm_nonneg _)
     exact h1.trans (heq ▸ mul_le_mul_of_nonneg_left h2 hA.le)
   filter_upwards [Complex.norm_eventually_eq_of_isLocalMax
-    (hPolynomialEqZero_2.eventually_analyticAt.mono fun z hz => hz.differentiableAt) monicInProof_33, hle, hmax] with z h1 h2 h3
+    (argumentInProof_417.eventually_analyticAt.mono fun z hz => hz.differentiableAt) monicInProof_33, hle, hmax] with z h1 h2 h3
   rw [h1, heq] at h2
   exact le_antisymm h3 (le_of_mul_le_mul_left h2 hA)
 

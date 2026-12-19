@@ -20,14 +20,14 @@ theorem logIdentity_56 {n : Fin q → ℕ} (hn : ∀ r, 0 < n r) :
   exact Real.log_prod fun r _ => by exact_mod_cast (hn r).ne'
 
 open Classical in
-def recElim (n : Fin q → ℕ) (p₀ : EuclideanPlane) (p : Fin q → EuclideanPlane) (c : ℝ) : mvPolynomialMatrix (CMFieldPropertiesLogCastSuccFinSum n) where
+def recElim (n : Fin q → ℕ) (p₀ : EuclideanPlane) (p : Fin q → EuclideanPlane) (c : ℝ) : PlanarTensorFamily (CMFieldPropertiesLogCastSuccFinSum n) where
   L := Option (Fin q)
   X := Option.rec (∀ i, Fin (n i)) fun i => Fin (n i)
-  hFinitePlaceIdentity := Option.rec inferInstance fun _ => inferInstance
+  fintypeX := Option.rec inferInstance fun _ => inferInstance
   T ω z := if z none = ω ∧ ∀ i, z (some i) = ω i then 1 else 0
   d o := o.elim p₀ p
   wt _ _ := 0
-  finsuppStrictBound := c
+  weightOffset := c
 
 variable {n : Fin q → ℕ}
 
@@ -44,46 +44,46 @@ theorem recElim_2 (p₀ : EuclideanPlane) (p : Fin q → EuclideanPlane) (c : �
     | some i => exact hz.2 i
   · exact absurd rfl h
 
-theorem recElimEqC (p₀ : EuclideanPlane) (p : Fin q → EuclideanPlane) (c : ℝ) (x) : (recElim n p₀ p c).supportLeUniv x = c := by
-  simp [mvPolynomialMatrix.supportLeUniv, recElim]
+theorem recElimEqC (p₀ : EuclideanPlane) (p : Fin q → EuclideanPlane) (c : ℝ) (x) : (recElim n p₀ p c).totalWeight x = c := by
+  simp [PlanarTensorFamily.totalWeight, recElim]
 
-private theorem leAntisymmEq_5 {S : Type} [Fintype S] {μ : S → ℚ} {a b : kroneckerMapTraceEnd} {φ : S → ∀ v, a.X v}
+private theorem leAntisymmEq_5 {S : Type} [Fintype S] {μ : S → ℚ} {a b : WeightedLabelledTensor} {φ : S → ∀ v, a.X v}
     {ψ : S → ∀ v, b.X v} (ha : HaveIPropDecidableCondition a μ φ) (hb : HaveIPropDecidableCondition b μ ψ)
     (hab : ∀ v, LabCondition b ψ (a.y v) fun s => φ s v) (hba : ∀ v, LabCondition a φ (b.y v) fun s => ψ s v)
-    (hw : ∀ s, a.supportLeUniv (φ s) = b.supportLeUniv (ψ s)) {G : ℝ} (hG : 0 < G) : a.ex F G = b.ex F G :=
+    (hw : ∀ s, a.totalWeight (φ s) = b.totalWeight (ψ s)) {G : ℝ} (hG : 0 < G) : a.ex F G = b.ex F G :=
   le_antisymm (by simpa using ha.sumLeCard hb hab (c := 0) (fun s => by simp [hw]) F hG)
     (by simpa using hb.sumLeCard ha hba (c := 0) (fun s => by simp [hw]) F hG)
 
-private theorem valueEqZero_773 {a : kroneckerMapTraceEnd} (hw : ∀ v x, a.wt v x = 0) (h0 : a.finsuppStrictBound = 0) (x) : a.supportLeUniv x = 0 := by
-  simp [kroneckerMapTraceEnd.supportLeUniv, hw, h0]
+private theorem valueEqZero_773 {a : WeightedLabelledTensor} (hw : ∀ v x, a.wt v x = 0) (h0 : a.weightOffset = 0) (x) : a.totalWeight x = 0 := by
+  simp [WeightedLabelledTensor.totalWeight, hw, h0]
 
 section units
 variable {U : Type} [Fintype U] [DecidableEq U]
 
-def sumEqSubmodule (n : Fin q → ℕ) (y : Fin q → U → EuclideanPlane) : kroneckerMapTraceEnd where
+def sumEqSubmodule (n : Fin q → ℕ) (y : Fin q → U → EuclideanPlane) : WeightedLabelledTensor where
   V := Fin q × U
   X v := Fin (n v.1)
   T x := ∑ ω : CMFieldPropertiesLogCastSuccFinSum n, haveI := Classical.propDecidable (x = fun v : Fin q × U => ω v.1)
     if x = fun v : Fin q × U => ω v.1 then 1 else 0
   y v := y v.1 v.2
   wt _ _ := 0
-  finsuppStrictBound := 0
+  weightOffset := 0
 
 theorem tailGt_4 (y : Fin q → U → EuclideanPlane) :
     HaveIPropDecidableCondition (sumEqSubmodule n y) (fun _ : CMFieldPropertiesLogCastSuccFinSum n => 1) fun ω (v : Fin q × U) => ω v.1 :=
   fun _ => rfl
 
-theorem valueEqZero_652 (y : Fin q → U → EuclideanPlane) (x) : (sumEqSubmodule n y).supportLeUniv x = 0 := by
-  simp [kroneckerMapTraceEnd.supportLeUniv, sumEqSubmodule]
+theorem valueEqZero_652 (y : Fin q → U → EuclideanPlane) (x) : (sumEqSubmodule n y).totalWeight x = 0 := by
+  simp [WeightedLabelledTensor.totalWeight, sumEqSubmodule]
 
 theorem expIdentity_40 [Nonempty U] (M : Type) [Fintype M] [Nonempty M] (y : U → EuclideanPlane) (G : ℝ) :
-    (kroneckerMapTraceEnd.mvPolynomialIdentity M y).ex F G = Real.exp (Vleft y * Real.log (Fintype.card M) / G) := by
+    (WeightedLabelledTensor.mvPolynomialIdentity M y).ex F G = Real.exp (Vleft y * Real.log (Fintype.card M) / G) := by
   obtain ⟨m⟩ := ‹Nonempty M›
-  have hT : (kroneckerMapTraceEnd.mvPolynomialIdentity M y).T ≠ 0 := fun h => by
+  have hT : (WeightedLabelledTensor.mvPolynomialIdentity M y).T ≠ 0 := fun h => by
     have := congrFun h fun _ => m
-    simp [kroneckerMapTraceEnd.mvPolynomialIdentity] at this
+    simp [WeightedLabelledTensor.mvPolynomialIdentity] at this
     exact one_ne_zero this
-  rw [kroneckerMapTraceEnd.expIdentity_20 F G hT, kroneckerMapTraceEnd.zModEqVleft]
+  rw [WeightedLabelledTensor.expIdentity_20 F G hT, WeightedLabelledTensor.zModEqVleft]
 
 theorem oneIdentity_181 (n : Fin 0 → ℕ) (y : Fin 0 → U → EuclideanPlane) {G : ℝ} (hG : 0 < G) :
     (sumEqSubmodule n y).ex F G = 1 := by
@@ -96,12 +96,12 @@ theorem oneIdentity_181 (n : Fin 0 → ℕ) (y : Fin 0 → U → EuclideanPlane)
 
 theorem tailIdentity_3 [Nonempty U] (n : Fin (q + 1) → ℕ) (y : Fin (q + 1) → U → EuclideanPlane) {G : ℝ}
     (hG : 0 < G) : (sumEqSubmodule n y).ex F G =
-      (kroneckerMapTraceEnd.mvPolynomialIdentity (Fin (n 0)) (y 0)).ex F G * (sumEqSubmodule (Fin.tail n) (Fin.tail y)).ex F G := by
+      (WeightedLabelledTensor.mvPolynomialIdentity (Fin (n 0)) (y 0)).ex F G * (sumEqSubmodule (Fin.tail n) (Fin.tail y)).ex F G := by
   have hb := (mGt (Fin (n 0)) (y 0)).mul (tailGt_4 (n := Fin.tail n) (Fin.tail y))
   simp only [mul_one] at hb
   have ha := (tailGt_4 (n := n) y).reindexImpl (Fin.consEquiv fun r => Fin (n r))
-  rw [← kroneckerMapTraceEnd.mulIdentity_46, leAntisymmEq_5 F ha hb ?_ ?_ (fun _ => (valueEqZero_773 (fun _ _ => rfl) rfl _).trans
-    (valueEqZero_773 (by rintro (v | v) x <;> rfl) (by simp [kroneckerMapTraceEnd.mul, kroneckerMapTraceEnd.mvPolynomialIdentity, sumEqSubmodule]) _).symm) hG]
+  rw [← WeightedLabelledTensor.mulIdentity_46, leAntisymmEq_5 F ha hb ?_ ?_ (fun _ => (valueEqZero_773 (fun _ _ => rfl) rfl _).trans
+    (valueEqZero_773 (by rintro (v | v) x <;> rfl) (by simp [WeightedLabelledTensor.mul, WeightedLabelledTensor.mvPolynomialIdentity, sumEqSubmodule]) _).symm) hG]
   · rintro ⟨r, u⟩
     cases r using Fin.cases with
     | zero => exact fun s s' hs => hs (.inl u) rfl
@@ -123,12 +123,12 @@ end units
 
 theorem recElimEqExp (hn : ∀ r, 0 < n r) (s : ℝ) (p₀ p₀' : EuclideanPlane) (p p' : Fin q → EuclideanPlane) (c c' : ℝ)
     {G : ℝ} (hG : 0 < G) :
-    (evalEqZero s (recElim n p₀' p' c') (recElim n p₀ p c)).ex F G = Real.exp ((c' + c +
+    (normalizedDiagPairing s (recElim n p₀' p' c') (recElim n p₀ p c)).ex F G = Real.exp ((c' + c +
       ∑ r, (Vleft ![p₀, p r, p₀' + !₂[0, s], p' r + !₂[0, s]] - s) * Real.log (n r)) / G) := by
   have ha := recGt_4 s (recElim_2 (n := n) p₀' p' c') (recElim_2 p₀ p c)
   have hb := (tailGt_4 (n := n) fun r => ![p₀, p r, p₀' + !₂[0, s], p' r + !₂[0, s]]).up
     (c' + c - s * Real.log (Fintype.card (CMFieldPropertiesLogCastSuccFinSum n)))
-  rw [leAntisymmEq_5 F ha hb ?_ ?_ ?_ hG, kroneckerMapTraceEnd.expIdentity_8, expIdentity_113 F hn _ hG, logIdentity_56 hn,
+  rw [leAntisymmEq_5 F ha hb ?_ ?_ ?_ hG, WeightedLabelledTensor.expIdentity_8, expIdentity_113 F hn _ hG, logIdentity_56 hn,
     ← Real.exp_add, ← add_div]
   · congr 2
     simp only [sub_mul, Finset.sum_sub_distrib, ← Finset.mul_sum]
@@ -146,7 +146,7 @@ theorem recElimEqExp (hn : ∀ r, 0 < n r) (s : ℝ) (p₀ p₀' : EuclideanPlan
     · exact hs (.inl (some r)) rfl
   · intro ω
     rw [recEqLog, recElimEqC, recElimEqC]
-    simp [kroneckerMapTraceEnd.supportLeUniv, kroneckerMapTraceEnd.up, sumEqSubmodule]
+    simp [WeightedLabelledTensor.totalWeight, WeightedLabelledTensor.up, sumEqSubmodule]
 
 theorem adjoinIdentityBound_9 {ι κ : Type} [Fintype ι] [Fintype κ] (s : ℝ) (m : Matrix κ ι ℚ)
     (p₀ : EuclideanPlane) (p p' : ι → Fin q → EuclideanPlane) (c c' : ι → ℝ) (t t' : κ → Fin q → EuclideanPlane) (d d' : κ → ℝ)
@@ -159,18 +159,18 @@ theorem adjoinIdentityBound_9 {ι κ : Type} [Fintype ι] [Fintype κ] (s : ℝ)
           ^ θ := by
   let P := adjoinIdentity s (fun k => recElim n p₀ (t k) (d k)) (fun i => recElim n p₀ (p i) (c i)) m
   let P' := adjoinIdentity s (fun k => recElim n p₀ (t' k) (d' k)) (fun i => recElim n p₀ (p' i) (c' i)) m
-  convert kroneckerMapTraceEnd.addLePow_11 F P P.y P'.y P.wt P'.wt P.finsuppStrictBound P'.finsuppStrictBound hθ hG using 3
-  · simp only [P, P', adjoinIdentity, integralIdentityIdentity_2, kroneckerMapTraceEnd.up, kroneckerMapTraceEnd.leftInvSourceEq]
+  convert WeightedLabelledTensor.addLePow_11 F P P.y P'.y P.wt P'.wt P.weightOffset P'.weightOffset hθ hG using 3
+  · simp only [P, P', adjoinIdentity, kernelPairing, WeightedLabelledTensor.up, WeightedLabelledTensor.withLabelsAndWeights]
     congr 1
     · funext v
       erw [Pi.add_apply, Pi.smul_apply, Pi.smul_apply]
       rcases v with (_ | ⟨k, _ | r⟩) | (_ | ⟨i, _ | r⟩) <;>
-        simp only [Sum.elim_inl, Sum.elim_inr, mvPolynomialMatrix.detEqFromCols, recElim, Option.elim_none, Option.elim_some,
+        simp only [Sum.elim_inl, Sum.elim_inr, PlanarTensorFamily.glue, recElim, Option.elim_none, Option.elim_some,
           Pi.add_apply, Pi.smul_apply] <;> module
     · funext v x
       rcases v with (_ | ⟨k, _ | r⟩) | (_ | ⟨i, _ | r⟩) <;> first
         | rfl | cases x <;> exact (by ring : (0 : ℝ) = (1 - θ) * 0 + θ * 0)
-    · simp [mvPolynomialMatrix.detEqFromCols]
+    · simp [PlanarTensorFamily.glue]
       ring
   · rfl
   · rfl

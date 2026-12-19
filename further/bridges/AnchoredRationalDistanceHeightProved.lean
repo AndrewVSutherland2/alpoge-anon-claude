@@ -17,10 +17,10 @@ theorem arithmeticExplicitInequalities_5_agree :
     @AnchoredRationalDistanceHeight.arithmeticExplicitInequalities_5 = @Arithmetic.PolynomialAbcCorollaries.ExplicitInequalitiesImpl.arithmeticExplicitInequalities_5 := rfl
 
 theorem explicitInequalities_11_agree :
-    @AnchoredRationalDistanceHeight.explicitInequalities_11 = @Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.explicitInequalities_11 := rfl
+    @AnchoredRationalDistanceHeight.explicitInequalities_11 = @Arithmetic.AckermannBounds.PolynomialValueApplications.explicitInequalities_11 := rfl
 
 theorem arithmeticInProof_131_agree :
-    @AnchoredRationalDistanceHeight.arithmeticInProof_131 = @Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.arithmeticInProof_131 := rfl
+    @AnchoredRationalDistanceHeight.arithmeticInProof_131 = @Arithmetic.AckermannBounds.PolynomialValueApplications.arithmeticInProof_131 := rfl
 
 theorem corollariesInProof_176_agree :
     @AnchoredRationalDistanceHeight.corollariesInProof_176 = @Corollaries.corollariesInProof_176 := rfl
@@ -115,7 +115,7 @@ theorem IsRationalDistanceSet_agree :
     @AnchoredRationalDistanceHeight.IsRationalDistanceSet = @Corollaries.IsRationalDistanceSet := rfl
 
 theorem affineLine_agree :
-    @AnchoredRationalDistanceHeight.affineLine = @Corollaries.HeightOneSpectrumIsDedekindDomainTheory.affineLine := rfl
+    @AnchoredRationalDistanceHeight.affineLine = @Corollaries.RationalDistanceHeights.affineLine := rfl
 
 theorem NaiveHeightLE_agree :
     @AnchoredRationalDistanceHeight.NaiveHeightLE = @Corollaries.EffectiveNumberFieldBounds.NaiveHeightLE := rfl

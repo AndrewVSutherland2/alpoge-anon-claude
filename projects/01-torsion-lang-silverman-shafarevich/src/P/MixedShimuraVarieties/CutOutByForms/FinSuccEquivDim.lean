@@ -102,7 +102,7 @@ theorem aevalEqZero_22 (fx : subgroupRingAut) (finsuppAntidiagIffDegree : F.Mode
   generalize F.dim Y (F.isHomogeneousIdentity θ) W = w at j hj a2 hd
   have ev : ∀ P, aeval (fun c => Ideal.Quotient.mkₐ ℂ 𝔭 (X c)) P = 0 ↔ P ∈ 𝔭 := fun P => by
     rw [← comp_aeval_apply, aeval_X_left_apply]; exact Ideal.Quotient.eq_zero_iff_mem
-  refine by_contra fun xEqZero => ?_
+  refine by_contra fun argumentInProof_444 => ?_
   let e : Fin (w + 2) ≃ Option (Option (Fin w)) := (_root_.finSuccEquiv _).trans (_root_.finSuccEquiv w).optionCongr
   obtain ⟨n, n1, f', b1Impl, b2Impl, b3Impl⟩ := SiegelOptimalBounds.X.mvPolynomialEqAeval_15 (k := ℂ) (fun c => Ideal.Quotient.mkₐ ℂ 𝔭 (X c)) (fun o => o.elim c₀ j)
     (Ideal.Quotient.eq.2 (mem _ fun τ _ a => by simp [F.totalDegreeEqAeval, a]))
@@ -116,7 +116,7 @@ theorem aevalEqZero_22 (fx : subgroupRingAut) (finsuppAntidiagIffDegree : F.Mode
         rw [show aeval (θ τ ∘ _) P = 0 from primrecGtPair τ a1, mul_zero] at this
         rw [aeval_rename, ← this]; congr 2; ext i; exact div_eq_inv_mul _ _)
       rw [aeval_rename] at this ⊢
-      exact this) y0Impl hf ((ev f).2 pairIdentity) xEqZero
+      exact this) y0Impl hf ((ev f).2 pairIdentity) argumentInProof_444
 
   refine b3Impl (h f' ⟨⟨n, n1.trans ?_, b1Impl⟩, fun _ => trivial⟩ fun τ hτ => (hz.ge hτ).2 f' ((ev f').1 b2Impl) n b1Impl)
   have k := powBoundInProof_343 (Fintype.card κ)
@@ -165,7 +165,7 @@ theorem ncardCard_2 (fx : subgroupRingAut) (hM : F.ModelInProof Y θ 𝒯) {b δ
   have e := Fintype.equivFin κ
   generalize Fintype.card κ = n at e hn ⊢
   have sY : ∀ W, affineHeightIdeal Y θ V W → W ⊆ Y := fun W h τ t => (hV.le (h.1.2 t)).1
-  choose! q q1Impl q2Impl q3Impl using fun W (h : affineHeightIdeal Y θ V W) => coneImpl fx hM e h.1.1
+  choose! q q1Impl q2Impl q3Impl using fun W (h : affineHeightIdeal Y θ V W) => exists_isPrime_vanishingIdeal fx hM e h.1.1
   have one : ∀ {d p} G, G ∉ p → G.totalDegree ≤ d → 1 ≤ d → (∀ W, affineHeightIdeal Y θ V W → p < q W → G ∈ q W) →
       ∃ Fs : Finset (MvPolynomial (Fin n) ℂ), Fs.card ≤ d ∧ (∀ F ∈ Fs, ModularOptimalSubvarieties.subringInProof_3 ((⊤ : IntermediateField ℚ ℂ) : Set ℂ) d
         Finset.univ F ∧ F ∉ p) ∧ ∀ r ∈ q '' {W | affineHeightIdeal Y θ V W}, p < r → ∃ F ∈ Fs, F ∈ r := fun {d p} G a1 a2 a3 a4Impl =>

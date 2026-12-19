@@ -1,4 +1,4 @@
-import P.AbcPolynomialMethod.ExplicitRoth.ExplicitBoundsRothTheoremCondition
+import P.AbcPolynomialMethod.ExplicitRoth.PairDep
 import P.AbcPolynomialMethod.DerivativeIdealElimination.Elim
 
 namespace ExplicitBounds.RothTheorem
@@ -7,7 +7,7 @@ open Arithmetic Arithmetic.Roth
 theorem factorialMulLeMul : PrimeCharPCondition_115 := by
   intro n N p _ hn hp K _ _ Q γ h₀ h₁ h₂
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
-  have le : WittCoordinateVanishing.factorialInProof_5 2 m (N + 1) ≤ explicitBoundsRothTheorem (2 * m) N :=
+  have le : WittCoordinateVanishing.factorialInProof_5 2 m (N + 1) ≤ eliminationDegreeBound (2 * m) N :=
     calc _ ≤ (N + 2 * m + 4) * (N + 2 * m + 4) * (N + 2 * m + 4) ^ (2 * m) *
           (N + 2 * m + 4) ^ (2 * m) :=
           Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul (by omega) (by omega))

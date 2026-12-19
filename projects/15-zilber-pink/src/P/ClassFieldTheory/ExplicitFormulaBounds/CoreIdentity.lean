@@ -6,7 +6,7 @@ import P.ClassFieldTheory.ExplicitFormulaBounds.AnalyticOrderNatAtCore
 import P.ClassFieldTheory.ExplicitFormulaBounds.LogDerivEqSub2
 import P.ClassFieldTheory.ExplicitFormulaBounds.CountableIdentity
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace VonMangoldtArithmeticFunctionTheory
 
 open Complex
@@ -92,4 +92,4 @@ theorem coreIdentity_10 (F : ℂ → ℂ) (hF : Differentiable ℂ F) (hG : Core
   rw [intervalIntegral.integral_const_mul]
 
 end VonMangoldtArithmeticFunctionTheory
-end DeductionImpl
+end ClassFieldTheory

@@ -52,13 +52,13 @@ theorem icoGe_2 (hM : M.mass = 1) (T : Finset (OnePoint K)) (z : OnePoint K → 
   have l₂ := L2Filtration.IsOpposite.matrixNonpos H.stepInProof_3 α'
   rw [matrixIdentity β, matrixIdentity β α'] at e₁
   rw [matrixIdentity β', matrixIdentity β' α'] at e₂
-  have hα := (L2Filtration.IsOpposite.sEqStep hV α).2 (par α (matrixIdentitySmul H.hValueEqZero_2) (by unfold IdealIndRenameBindData; linarith))
+  have hα := (L2Filtration.IsOpposite.sEqStep hV α).2 (par α (matrixIdentitySmul H.hValueEqZero_2) (by unfold ConePairingsCancelAt; linarith))
   have hα' := (L2Filtration.IsOpposite.sEqStep hV α').2
-    (par α' (matrixIdentitySmul (L2Filtration.IsOpposite.symm H.hValueEqZero_2)).symm (by unfold IdealIndRenameBindData; linarith))
-  obtain ⟨hFibre, J, hJImpl, isOpenMemTarget⟩ := zIdentityLeMul (p := p) hM H hβ (submoduleInProof_34 p T z)
+    (par α' (matrixIdentitySmul (L2Filtration.IsOpposite.symm H.hValueEqZero_2)).symm (by unfold ConePairingsCancelAt; linarith))
+  obtain ⟨hFibre, J, hJImpl, argumentInProof_479⟩ := zIdentityLeMul (p := p) hM H hβ (submoduleInProof_34 p T z)
     (fun t => submoduleIdentity_2 p T z t ▸ onePointLab p T z t hV hz) (0 : K) (half_pos hε)
   obtain ⟨j₂, refine⟩ := distGe_4 hM T z H.hValueEqZero_2 (max realInProof_75 hFibre) (half_pos hε)
-  obtain ⟨e, c, he, -, hc, hsum⟩ := isOpenMemTarget _ (le_max_right realInProof_75 hFibre) (max j₀ j₂)
+  obtain ⟨e, c, he, -, hc, hsum⟩ := argumentInProof_479 _ (le_max_right realInProof_75 hFibre) (max j₀ j₂)
   obtain ⟨i, -, hi⟩ := Finset.exists_le_of_sum_le ⟨⟨0, hJImpl⟩, Finset.mem_univ _⟩
     (hsum.trans_eq (by simp) : _ ≤ ∑ _i : Fin J, ε / 2)
   obtain ⟨j₁, hj₁⟩ := refine _ (le_max_right j₀ j₂) e (c i) _

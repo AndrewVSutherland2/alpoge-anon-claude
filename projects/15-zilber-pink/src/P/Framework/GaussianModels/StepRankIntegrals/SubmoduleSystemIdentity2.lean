@@ -102,7 +102,7 @@ theorem appEqMove (a : R.T.Action (renamingGroup N)) (ha : ∀ (g : renamingGrou
   have h := a.appInProof_3 g (by rintro _ ⟨t, rfl⟩; exact R.infMemMemMem hQ hf hp hx β t) (R.subConditionGt hQ hf
       hp hx β).1
   rw [e] at h
-  refine h.isomorphicImpl ?_
+  refine h.unique ?_
   rw [mvPolynomialEqLam, ClosedSubmoduleSystem.subInProof_56]
   split_ifs with hc
   exacts [hc.choose_spec, absurd ⟨_, h⟩ hc]
@@ -111,7 +111,7 @@ private theorem tendstoGtSubmoduleSystem {ρ κ : Type} [Fintype ρ] [Fintype κ
     Tendsto (fun t => R.T.normLeN (SubmoduleSystem.Sub.isUnitGtElim v fun i => R.subInProof_76 (y i) (b i) t) φ) atTop
       (𝓝 (R.T.normLeN (SubmoduleSystem.Sub.isUnitGtElim v fun i => R.mvPolynomialEqLam (y i) (b i)) φ)) :=
   ClosedSubmoduleSystem.tendstoGt_23 (ClosedSubmoduleSystem.submoduleSystemMembership_2 v fun i => R.atTopClosedMem hQ hf hp (hy i) (b i))
-    (fun t => Finset.sup_mono_fun fun i _ => SubmoduleSystem.Sub.scalarColumnImageInclusion _ (R.atTopClosedLe hQ hf hp (hy i) (b i) t))
+    (fun t => Finset.sup_mono_fun fun i _ => SubmoduleSystem.Sub.columnImageInclusion _ (R.atTopClosedLe hQ hf hp (hy i) (b i) t))
     (ClosedSubmoduleSystem.submoduleSystemGt_2 v fun i => (R.subConditionGt hQ hf hp (hy i) (b i)).2 φ)
 set_option linter.unusedVariables false in
 theorem submoduleSystemIdentity_9 {infinitePlaceInProof : Type} (x x' : infinitePlaceInProof → PartitionPath N) (hx : ∀ a, Q (x a)) (hx' : ∀ a, Q (x' a))

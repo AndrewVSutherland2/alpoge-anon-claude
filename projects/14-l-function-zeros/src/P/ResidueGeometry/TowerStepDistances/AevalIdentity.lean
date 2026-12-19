@@ -19,7 +19,7 @@ theorem conjHEEq_2 {K : Type} [Field K] {W : GaussianGeometry K} {Γ : Type} [Fi
   exact ((polynomialIffIdentity g (x E)).1).symm
 
 variable {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p} [W.IsDense] {s : Sc} {n C₀ : ℕ}
-  (h : PowBoundAddBoundLamSqLeData s n C₀ p) {T : TowerConstantsImpl W n s.lam s.subringMembership} {j : ℕ} (hj : j < n)
+  (h : PowBoundAddBoundLamSqLeData s n C₀ p) {T : DigitLevelRules W n s.lam s.subringMembership} {j : ℕ} (hj : j < n)
 include h
 
 omit [W.IsDense] in
@@ -80,7 +80,7 @@ theorem aevalIdentity_8 {q q' : ℕ} [NeZero q] [NeZero q'] (hq : Real.log (Fint
   have lo := low hj h hS realInProof_31 hρ (D := 3 * ρ * s.lam * s.t) (fun E E' hE hEImpl => by
     have := mul_le_mul_of_nonneg_left (lamBound_20 (T := T) h hj hE) ρ.coe_nonneg
     have := lamIdentityLeLam (W := W) h hEImpl
-    refine (spanLeCard _ _).trans ?_
+    refine (radius_box_le_add _ _).trans ?_
     rw [valuationIdentity_3]; linarith) hν
   have hc : s.lam ≤ ((ρ * hiN s.subringMembership s.lam : ℝ≥0) : ℝ) := by
     push_cast; nlinarith [h.lamBound_17.1, h.lamStrictBound]
@@ -89,14 +89,14 @@ theorem aevalIdentity_8 {q q' : ℕ} [NeZero q] [NeZero q'] (hq : Real.log (Fint
     (D := 3 * ρ * s.lam * s.t) (fun E E' hE hEImpl => by
       have := mul_le_mul_of_nonneg_left (lamBound_19 (T := T) h hj hEImpl) ρ.coe_nonneg
       have : radius (s.lam.toNNReal • entropyFiltration W E) ≤ s.lam * s.t := lamIdentityLeLam h hE
-      refine (spanLeCard _ _).trans ?_
+      refine (radius_box_le_add _ _).trans ?_
       rw [mul_smul, valuationIdentity_3 ρ]; linarith) hν
   refine ⟨yh, ⟨eqv, fun E E' hE => (up E E' hE).trans (by linarith),
     fun E E' hE => (lo E E' hE).trans (by linarith),
     fun E E' hE => (hi E E' hE).trans (by linarith)⟩, fun E hE => ?_⟩
-  have statement_eq_proof_type : eventProbability (fun ω => A ω ≠ E ω) ≤ _ := addBound_5 hMatrixConditionIdentity_2 hE.2 fun ω h₁ h₂ =>
+  have argumentInProof_159 : eventProbability (fun ω => A ω ≠ E ω) ≤ _ := addBound_5 hMatrixConditionIdentity_2 hE.2 fun ω h₁ h₂ =>
     not_not.2 ((not_not.1 h₁).trans (not_not.1 h₂).symm)
-  have liftLePow := isOpenMemTarget h.powBoundLamLe h.logBound_27 eqv up powMemMem hE.1 (statement_eq_proof_type.trans (by linarith))
+  have liftLePow := dist_le_of_eventProbability_le h.powBoundLamLe h.logBound_27 eqv up powMemMem hE.1 (argumentInProof_159.trans (by linarith))
   have := h.mulLeOne_3 (ϱ := s.lamIdentity) (by rw [h.lamIdentityEqLam]; linarith [h.lamStrictBound])
   linarith [dist_triangle y (yh A) (yh E)]
 

@@ -2,7 +2,7 @@ module
 
 public import P.Framework.DyadicCycleBound.SumProductFormulas.CenterInvariant
 public import P.Framework.DyadicCycleBound.SumProductFormulas.StarCastGtConditionMono
-import P.Framework.DyadicCycleBound.SumProductFormulas.UniformMordellCountSharpEqRoot
+import P.Framework.DyadicCycleBound.SumProductFormulas.FiberwiseEquiv
 
 @[expose] public section
 
@@ -45,7 +45,7 @@ theorem frameLeCoreCondition {𝓛 : MatrixSubmoduleSrcData} {P : FrameFrameNorm
     (fun κ g => hw _ (.inr g.2)) (fun κ g => Nat.le_of_mul_le_mul_left ((hc _ g.2).trans h3) hG) hV hLogBound_45
     (by rw [Fintype.card_fin]; omega) h4
   have toXInProof : card (zMod 𝓛.T × Fin 𝓛.k₀) = 𝓛.k₀ * 2 ^ 𝓛.T := by simp [mul_comm]
-  have p3Impl := p2.evalDistinctElim (submoduleInProof_4.algebIdentity e (w := 2 * 𝓛.T + 1) P.σ argInProof_14.1 (by rw [toXInProof, pow_succ]; omega))
+  have p3Impl := p2.indicator_mul (submoduleInProof_4.algebIdentity e (w := 2 * 𝓛.T + 1) P.σ argInProof_14.1 (by rw [toXInProof, pow_succ]; omega))
   refine ⟨⟨fun κ => TwoFamGenSymData fun p => κ p.1 p.2, fun κ => cardBound_3 fun p => κ p.1 p.2, fun κ g => (p1 _ g).1,
     p3Impl.le ?_ fun _ => rfl⟩, fun L l1 l2Impl => ?_⟩
   · refine (LocPosCondition.powBoundInProof_314 (by omega) (by omega) ?_ (hV.cardLeMul_7 (by omega))).trans hx

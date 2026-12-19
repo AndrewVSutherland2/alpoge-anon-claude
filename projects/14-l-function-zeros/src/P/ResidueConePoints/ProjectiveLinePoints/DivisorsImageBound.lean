@@ -11,13 +11,13 @@ public import P.ResidueConePoints.ProjectiveLinePoints.MatrixNonneg
 noncomputable section
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.CeilLtAddOneHcTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.CeilLtAddOneHcTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
   {w : PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {c : ℕ} {σ₀ σ₁ : Type} [Fintype σ₀] [DecidableEq σ₀]
   [Fintype σ₁] [DecidableEq σ₁] {carrierInProof_13 carrierInProof_14 : Type} [Fintype carrierInProof_13] [DecidableEq carrierInProof_13] [Fintype carrierInProof_14] [DecidableEq carrierInProof_14]
-  {N : ℕ} [NeZero N] {AlgebraicNumbersImpl : σ₀ ⊕ σ₁ → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)]
+  {N : ℕ} [NeZero N] {argumentInProof_130 : σ₀ ⊕ σ₁ → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)]
 
 namespace OneLtMulOfLeOfLtLtSelfPowTheory
 
@@ -124,7 +124,7 @@ end OneLtMulOfLeOfLtLtSelfPowTheory
 
 open Classical in
 theorem divisorsImageBound_4 {c' : ℕ} (hc' : 1 ≤ c') (hc : 2000 * (c' + 100) ≤ c) (hAddLeFoldl : w.RpowNonnegCondition c sc g)
-    (divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c σ₀ σ₁ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl) {k : ℕ} (hk : k = ⌈sc.T ^ 60⌉₊) (cN : Fin k → ℤ)
+    (divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c σ₀ σ₁ carrierInProof_13 carrierInProof_14 N argumentInProof_130) {k : ℕ} (hk : k = ⌈sc.T ^ 60⌉₊) (cN : Fin k → ℤ)
     (hinj : Function.Injective cN) (hrange : ∀ v, -((k : ℤ) + 2) ≤ cN v ∧ cN v ≤ -1) (D : BinaryForms.Data w.W.M k)
     (hg : ∀ v, D.g v = toF (matrixInProof_31 ((cN v : ℤ) : 𝓞 L))) (hR : ∀ v, D.R v = divisorsImage.R₀) (hfin : ∀ v, w.RangeStepCondition (D.z v))
     (hD : ∀ v, w.heightImpl (D.z v) ≤ (g.β * sc.T) ^ c')
@@ -238,7 +238,7 @@ theorem divisorsImageBound_4 {c' : ℕ} (hc' : 1 ≤ c') (hc : 2000 * (c' + 100)
       obtain ⟨b1Impl, b2Impl⟩ := hrange v'
       rw [abs_lt]; constructor <;> omega
     exact hinj (by omega)
-  have differentiableOnEqExp : ∀ v, Real.log (1 + |(cN v : ℝ)|) ≤ sc.T ^ 2 := by
+  have argumentInProof_397 : ∀ v, Real.log (1 + |(cN v : ℝ)|) ≤ sc.T ^ 2 := by
     intro v
     obtain ⟨h1, h2⟩ := hrange v
     have h1Impl : -((k : ℝ) + 2) ≤ (cN v : ℝ) := by exact_mod_cast h1
@@ -304,7 +304,7 @@ theorem divisorsImageBound_4 {c' : ℕ} (hc' : 1 ≤ c') (hc : 2000 * (c' + 100)
     hCardBound_5 := OneLtMulOfLeOfLtLtSelfPowTheory.powBoundInProof_766 hT hcardTImpl
     hc := hinj
     hneg := hrange
-    differentiableOnEqExp := differentiableOnEqExp
+    differentiableOnEqExp := argumentInProof_397
     hInjectiveGt := hInjectiveGt
     hg := hg
     hR := hValueEqZero_16
@@ -314,4 +314,4 @@ theorem divisorsImageBound_4 {c' : ℕ} (hc' : 1 ≤ c') (hc : 2000 * (c' + 100)
     hε := OneLtMulOfLeOfLtLtSelfPowTheory.expLePow hT hAddLePow_4
     hΛ := (OneLtMulOfLeOfLtLtSelfPowTheory.rangeLeAdd hT hAddBound_15 hAddLePow_4 (Nat.cast_nonneg k) (Nat.cast_nonneg divisorsImage.R₀) hPowBound_89 hc).trans hLatticeEqBy_2 }, hcardTImpl⟩
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.CeilLtAddOneHcTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.CeilLtAddOneHcTheory

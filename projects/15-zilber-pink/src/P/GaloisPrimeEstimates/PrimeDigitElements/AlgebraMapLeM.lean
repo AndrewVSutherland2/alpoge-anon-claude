@@ -5,7 +5,7 @@ public import P.GaloisPrimeEstimates.PrimeDigitElements.Small
 
 open scoped BigOperators
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.PowLePowRightLeSelfPowTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PowLePowRightLeSelfPowTheory
 
 theorem algebraMapLeM {T β Y algebraMapInProof q d M : ℝ} {n R c₁ c : ℕ} (hT : 100 ≤ T) (hβ : 1 ≤ β) (hY : 1 ≤ Y)
     (hOneLeC_2 : 1 ≤ algebraMapInProof) (hAlgebraMapLeT : algebraMapInProof ≤ T) (hq1Impl : 1 ≤ q) (hq : q ≤ T) (hd1Impl : 1 ≤ d) (hd : d ≤ T) (hR : R ≤ n + 1)
@@ -70,4 +70,4 @@ theorem algebraMapLeM {T β Y algebraMapInProof q d M : ℝ} {n R c₁ c : ℕ} 
     _ ≤ Y ^ n * B ^ (c * (n + 2)) := by gcongr
     _ ≤ M := hM
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.PowLePowRightLeSelfPowTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PowLePowRightLeSelfPowTheory

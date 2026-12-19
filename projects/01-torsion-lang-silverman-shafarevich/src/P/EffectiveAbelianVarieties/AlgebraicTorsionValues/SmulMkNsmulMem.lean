@@ -1,7 +1,7 @@
 import P.EffectiveAbelianVarieties.AlgebraicTorsionValues.AckCondition
 import P.EffectiveAbelianVarieties.AlgebraicNumberEmbeddings.AddMonoidHomMk
 import P.EffectiveAbelianVarieties.AlgebraicTorsionValues.GEqInl
-import P.EffectiveAbelianVarieties.AlgebraicTorsionValues.ProveClosedDistanceConstraints
+import P.EffectiveAbelianVarieties.AlgebraicTorsionValues.Eval2SmulEqZeroOfMonomialRelations
 set_option autoImplicit false
 
 noncomputable section
@@ -46,14 +46,14 @@ theorem CoeIioIsClosedTopologicalClosureTheory.vanishingIdealEqIdeal (hul : AddS
     obtain ⟨b, hb⟩ := F.base.tor v k mvPolynomialInProof hk
     obtain ⟨c₀, hc⟩ := F.val v b hb
     rw [hc, smul_smul]
-    exact CoeIioIsClosedTopologicalClosureTheory.proveClosedDistanceConstraints x _ (x b) ((t v b hb).1 hvImpl) (by rintro _ ⟨m, rfl⟩; exact hp m) _
+    exact CoeIioIsClosedTopologicalClosureTheory.eval2_smul_eq_zero_of_monomialRelations x _ (x b) ((t v b hb).1 hvImpl) (by rintro _ ⟨m, rfl⟩; exact hp m) _
   obtain ⟨l', hl', hw'⟩ := (t (n • z) (n • a) (u.nsmul_mem h n)).2 (AddSubgroup.mem_zmultiples _)
   have le := valuationBound U' ⟨r, N * n, mul_ne_zero inlInr_2 n0, l', hl', by rw [mul_smul]; exact hw'⟩ fun p hp => v2 p (v1 p hp)
   exact (CoeIioIsClosedTopologicalClosureTheory.isPrimeIffEval F.aevalMemSubmodule_2.diff (le (v2 _ hpq))).imp (v1 p) (v1 q)
 
 theorem canonicalHeights_39 (canonicalHeights_6 : CanonicalHeights.FactorialAckCondition) (hul : CanonicalHeights.AddSubgroupSubmoduleCondition_2) (ind : CanonicalHeights.BallAlgebraicIndependentCondition) (derivationEqTop : CanonicalHeights.AlgebraicNumbersIsAlgebraicCondition) (rat : CanonicalHeights.MvPolynomialAnalyticOnNhdCondition) (canonicalHeights_25 : CanonicalHeights.SubmoduleEncardCondition) (fin : CanonicalHeights.MvPolynomialEvalCondition_4) (tendstoGtCompletion : CanonicalHeights.AddSubmonoidProjCondition) (tor : CanonicalHeights.TorsionPointsIsOfFinAddOrder) (canonicalHeights_23 : CanonicalHeights.AckCondition_3) : CanonicalHeights.TorsionPointsDimCondition := by
-  intro existsCastSubmatrix K _ A m c s T _ x τ ρ pts g0Impl ψ hψ f C hf smImpl P
-  obtain ⟨Λ, u, H, ϑ, F, powBoundCastInjective, -⟩ := canonicalHeights_25 _ s.e s.W s.κ s.ε s.θ s.minpolyIdentity T x τ ρ pts
+  intro argumentInProof_466 K _ A m c s T _ x τ ρ argumentInProof_498 g0Impl ψ hψ f C hf smImpl P
+  obtain ⟨Λ, u, H, ϑ, F, powBoundCastInjective, -⟩ := canonicalHeights_25 _ s.e s.W s.κ s.ε s.θ s.minpolyIdentity T x τ ρ argumentInProof_498
   obtain ⟨N₁, n1⟩ := hψ.1
   obtain ⟨z₀, h₀⟩ := s.emb.base.gEqInl (up A P)
   have pMemIdeal : ∀ (ψ' : matrixInProof_25 A.dim (8 * A.dim)) (f' : CanonicalHeights.MatrixMvPolynomialMatrixZeroLocus A →+ T) (N : Matrix _ _ ℂ), AlgebraicIndependentIntermediate s ρ ψ' f' → (∀ a, mapsToIdentity s.W (existsEncArr (ψ' a)) = N *ᵥ mapsToIdentity s.X.Ω (existsEncArr a)) →
@@ -75,7 +75,7 @@ theorem canonicalHeights_39 (canonicalHeights_6 : CanonicalHeights.FactorialAckC
     exact (powBoundCastInjective.weierstrassPIdentity _).2 (ComplexTori.T.addSubgroupIffSubmodule.2 (hOneIdentity_25 a (ComplexTori.T.addSubgroupIffSubmodule.1 hb)))
   have e2 : ∀ a, mapsToIdentity s.W (existsEncArr ((y ∘ₗ ψ) a)) = (N * N₁) *ᵥ mapsToIdentity s.X.Ω (existsEncArr a) := fun a => by rw [← mulVec_mulVec, ← n1]; exact computableGtMatrix _
   have h2 : y ∘ₗ ψ ∈ s.Hom := ⟨⟨_, e2⟩, fun a h => hOneIdentity_25 _ (hψ.2 a h)⟩
-  obtain ⟨G, hG⟩ := ind K A m c s T x τ ρ pts
+  obtain ⟨G, hG⟩ := ind K A m c s T x τ ρ argumentInProof_498
   obtain ⟨f', i'⟩ : ∃ f', AlgebraicIndependentIntermediate s ρ (y ∘ₗ ψ) f' := ⟨_, (hG _ h2).1⟩
   have a' := pMemIdeal _ f' _ i' e2
   rw [← mulVec_mulVec] at a'
@@ -86,10 +86,10 @@ theorem canonicalHeights_39 (canonicalHeights_6 : CanonicalHeights.FactorialAckC
     have := u.sub_mem (u.nsmul_mem a' k) ((F.base.ker.1 _).2 commuteInProof_12)
     rwa [Prod.smul_mk, Prod.mk_sub_mk, q, sub_zero] at this)⟩
   have g1 := Nat.pos_of_ne_zero g0Impl
-  have hB := tor existsCastSubmatrix _ T _ s.k _ _ x _ _ (derivationEqTop K A m c s T x τ ρ pts g0Impl) ((fin _ _ T s.e Λ u H ϑ x F).1 _ (CoeIioIsClosedTopologicalClosureTheory.mulLeAck_2 canonicalHeights_6 _ g1))
+  have hB := tor argumentInProof_466 _ T _ s.k _ _ x _ _ (derivationEqTop K A m c s T x τ ρ argumentInProof_498 g0Impl) ((fin _ _ T s.e Λ u H ϑ x F).1 _ (CoeIioIsClosedTopologicalClosureTheory.mulLeAck_2 canonicalHeights_6 _ g1))
   have ho := CoeIioIsClosedTopologicalClosureTheory.valuationIdentity (S := {a | subringMvPolynomial_3 s.k (x a) ∧ IsOfFinAddOrder a}) (a := f' (up A P)) (fun j => ⟨by
     rw [← map_nsmul, ← map_nsmul]
-    exact (rat K A m c s T x τ ρ pts _ h2 f' _ i' (CoeIioIsClosedTopologicalClosureTheory.cardDistinct powBoundCastInjective.sg smImpl subIsSymm) _).1, arrGt.nsmul⟩) hB
+    exact (rat K A m c s T x τ ρ argumentInProof_498 _ h2 f' _ i' (CoeIioIsClosedTopologicalClosureTheory.cardDistinct powBoundCastInjective.sg smImpl subIsSymm) _).1, arrGt.nsmul⟩) hB
   have starIdentitySubEqAddNeg := Nat.mul_pos arrGt.addOrderOf_pos n0
   have hNsmulMemIdentity_3 := u.nsmul_mem a' (addOrderOf (f' (up A P)))
   rw [Prod.smul_mk, addOrderOf_nsmul_eq_zero] at hNsmulMemIdentity_3

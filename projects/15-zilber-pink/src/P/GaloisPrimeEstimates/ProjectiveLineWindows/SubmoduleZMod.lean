@@ -44,7 +44,7 @@ theorem shareInProof {q : ℕ} (X : MixedSampleSpace → ZMod q) : IsDeterminedB
 theorem locInProof_7 {s : Sc} {m : ℕ} [NeZero m] {E : MixedSampleSpace → ZMod m} {V : MixedSampleSpace → ℤ} (h : FilterPrimesPrimesCondition s E V)
     {Δ : Type} {Z : MixedSampleSpace → Δ} (hZImpl : Loc Z) (hV : IsDeterminedBy V Z) {g : mixedRenamingGroup} (hg : moveVar g Z = Z) :
     FilterPrimesPrimesCondition s (moveVar g E) V :=
-  vIdentity hg hV ▸ h.locInProof (hZImpl.rootSharpMordellConjecture hV) g
+  vIdentity hg hV ▸ h.locInProof (hZImpl.of_isDeterminedBy hV) g
 
 section Box
 variable {s : Sc} {m q q' : ℕ} [NeZero m] [NeZero q] [NeZero q'] (B : Box q q')
@@ -150,8 +150,8 @@ private theorem expBound_86 {l S : ℝ} (hl : 5 ≤ l) (hS0 : 0 ≤ S) (h : l ^ 
   have h4 := mul_le_mul_of_nonneg_left h (by positivity : 0 ≤ l ^ 2)
   rw [← mul_assoc, ← pow_add, ← mul_pow, mul_inv_cancel₀ (by positivity), one_pow] at h4
   rw [← one_div, le_div_iff₀ (by positivity)]
-  have hAlgebraMapNeZero := mul_nonneg hS0 (by linarith : 0 ≤ l)
-  have realInProof_36 := mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by norm_num) hl 3) hAlgebraMapNeZero
+  have argumentInProof_405 := mul_nonneg hS0 (by linarith : 0 ≤ l)
+  have realInProof_36 := mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by norm_num) hl 3) argumentInProof_405
   norm_num at realInProof_36 h4
   nlinarith
 
@@ -178,10 +178,10 @@ theorem arithmeticSubIff_10 (n C₀ : ℕ) : ∀ᶠ s : Sc in subIff_2, ∀ p : 
     Real.sqrt_le_iff.2 ⟨by linarith, hN⟩⟩
 
 theorem mulLeLam_2 (n : ℕ) {C₀ : ℕ} (h₀ : 10 ≤ C₀) : ∀ᶠ s : Sc in subIff_2, ∀ (p : submoduleInProof_12 C₀ s.J) (k k' : ℕ),
-    1 ≤ k → k < k' → PairFilterLogUpdateCommData s ((p.1 : ℕ) ^ n) (s.logHeightLeFinrank_2 n C₀ k') (s.logHeightLeFinrank_2 n C₀ k) := by
+    1 ≤ k → k < k' → PairFilterLogUpdateCommData s ((p.1 : ℕ) ^ n) (s.powAddTwo n C₀ k') (s.powAddTwo n C₀ k) := by
   filter_upwards [arithmeticSubIff n (by omega : 1 ≤ C₀), cBound 8] with s hs hJImpl p k k' hk hk'
   have hJ0Impl : 0 < s.J := by linarith
-  have hb : ∀ j, j ≠ 0 → s.algebraMapIdentity n C₀ ≤ s.logHeightLeFinrank_2 n C₀ j := fun j hj =>
+  have hb : ∀ j, j ≠ 0 → s.algebraMapIdentity n C₀ ≤ s.powAddTwo n C₀ j := fun j hj =>
     (Nat.le_self_pow hj _).trans (Nat.le_add_right _ 2)
   have hB : s.J ^ 20 ≤ (s.algebraMapIdentity n C₀ : ℝ) :=
     (pow_le_pow_right₀ (by linarith) (by nlinarith)).trans (Nat.le_ceil _)
@@ -193,7 +193,7 @@ theorem mulLeLam_2 (n : ℕ) {C₀ : ℕ} (h₀ : 10 ≤ C₀) : ∀ᶠ s : Sc i
     nlinarith [pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 8) hJImpl 15, pow_pos hJ0Impl 5]
   refine ⟨s.leAddLeftLamIdentityLe _ _ _, s.leAddLeftLamIdentityLe _ _ _, fun X hX => (hs _ X (hb k' (by omega)) hX).2 p,
     fun Y hY => (hs _ Y (hb k (by omega)) hY).2 p, ?_, ?_⟩
-  · simp only [Sc.logHeightLeFinrank_2]; push_cast
+  · simp only [Sc.powAddTwo]; push_cast
     rw [div_le_iff₀ (by positivity)]
     linarith [mul_le_mul_of_nonneg_left hq (by positivity : 0 ≤ s.J⁻¹ ^ 5),
       mul_le_mul_of_nonneg_right hc (by positivity : (0 : ℝ) ≤ (s.algebraMapIdentity n C₀ : ℝ) ^ k),

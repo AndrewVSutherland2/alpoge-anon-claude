@@ -1,6 +1,6 @@
 import P.PointedCurveHeights.CellHeightBounds.MaximalCells
 
-namespace Arithmetic.MilnorWood.GenusImpl.CellHeightBounds
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds
 
 open NumberField IsDedekindDomain HeightOneSpectrum IsLocalRing Filter Topology
 
@@ -139,4 +139,4 @@ theorem hwMemSingletonIff : RingAutAlgebraicNumbersCondition := by
   · rw [← h2, hpowImpl, pow_le_one_iff_of_nonneg (norm_nonneg _) hef, h1]
   · rw [← FinitePlace.norm_embedding_eq, ← hP, ← h2]
 
-end Arithmetic.MilnorWood.GenusImpl.CellHeightBounds
+end Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds

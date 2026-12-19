@@ -22,16 +22,16 @@ theorem infinitePlaceCharZeroMap : RingsProductRootAdaptData → ProjectiveVarie
   have tr : Algebra.trdeg E L = (r * n : ℕ) := by
     rw [← g.basis.cardinalMk_eq_trdeg]
     simp
-  obtain ⟨d', q', G', evalEqZero_3, genIdentity⟩ := o.hMap_76 N' (r * n) E L z tr fun c => ⟨(hz c).1, (hz c).2.1, (hz c).2.2.1⟩
+  obtain ⟨d', q', G', argumentInProof_464, genIdentity⟩ := o.hMap_76 N' (r * n) E L z tr fun c => ⟨(hz c).1, (hz c).2.1, (hz c).2.2.1⟩
   have ex : ∀ (c : H × Fin (N' + 1)) i, ∃ l, x c.1 i l ≠ 0 ∧ ∀ j, x c.1 i j / x c.1 i l ∈ subalgebraInProof_72 E z c.2 := fun c i => by
     simpa only [Equiv.symm_apply_apply] using (hz c.2).2.2.2 (ε (c.1, i))
-  choose l hAlgebraMapNeZero hl using ex
+  choose l argumentInProof_405 hl using ex
   choose e₀ subringInProof_4 hF hχ using fun c => BlockDiagonalApplyLiftOfRightTheory.evalEqPow (gen G') z (fun f k h => (genIdentity.2 f k h).2) c (hz c).1 (subalgebraInProof_72 E z c) rfl
   obtain ⟨x', hx'⟩ : ∃ x' : H × Fin (N' + 1) → Fin r → Fin N → L, ∀ c i, x' c i = (x c.1 i (l c i))⁻¹ • x c.1 i := ⟨_, fun _ _ => rfl⟩
-  have rangeMeasure : ∀ c i j, x' c i j = x c.1 i j / x c.1 i (l c i) := fun c i j => by
+  have argumentInProof_501 : ∀ c i j, x' c i j = x c.1 i j / x c.1 i (l c i) := fun c i j => by
     rw [hx', Pi.smul_apply, smul_eq_mul, div_eq_inv_mul]
-  have x1 : ∀ c i, x' c i (l c i) = 1 := fun c i => (rangeMeasure _ _ _).trans (div_self (hAlgebraMapNeZero c i))
-  have valuationBound : ∀ c i j, x' c i j ∈ subalgebraInProof_72 E z c.2 := fun c i j => (rangeMeasure c i j).symm ▸ hl c i j
+  have x1 : ∀ c i, x' c i (l c i) = 1 := fun c i => (argumentInProof_501 _ _ _).trans (div_self (argumentInProof_405 c i))
+  have valuationBound : ∀ c i j, x' c i j ∈ subalgebraInProof_72 E z c.2 := fun c i j => (argumentInProof_501 c i j).symm ▸ hl c i j
   obtain ⟨ξ, hξ⟩ : ∃ ξ : ∀ c : H × Fin (N' + 1), Fin r → Fin N → subalgebraInProof_72 E z c.2, ∀ c i, (fun j => (ξ c i j : L)) = x' c i :=
     ⟨fun c i j => ⟨_, valuationBound c i j⟩, fun _ _ => rfl⟩
   have hIsHomogeneousEqEventuallyAll : ∀ c i (f : AddSubmonoidSubmoduleCarrier N E), ((aeval (ξ c i) f : subalgebraInProof_72 E z c.2) : L) = aeval (x' c i) f := fun c i f => by
@@ -48,8 +48,8 @@ theorem infinitePlaceCharZeroMap : RingsProductRootAdaptData → ProjectiveVarie
       O.valuation ω ≤ O.valuation (Δ (c β) (S β).1) := fun β O a b => by
     rw [hM, SubmonoidClass.coe_finsetProd, map_prod, Finset.prod_eq_one_iff_of_le_one fun i _ => (O.valuation_le_one_iff _).2 (a _)] at b
     have := (pMemIdeal (c β).1).int O (fun s => a (algebraMap E _ s)) (l (c β)) (S β).1 (S β).2.1 (S β).2.2 fun i =>
-      ⟨(ne β).1 i, hAlgebraMapNeZero _ i, fun j => a ⟨_, hl _ i j⟩, by rw [← hx', ← aeval_def, ← hIsHomogeneousEqEventuallyAll]; exact b i (Finset.mem_univ i)⟩
-    simpa only [pow_one, hΔ, rangeMeasure] using this
+      ⟨(ne β).1 i, argumentInProof_405 _ i, fun j => a ⟨_, hl _ i j⟩, by rw [← hx', ← aeval_def, ← hIsHomogeneousEqEventuallyAll]; exact b i (Finset.mem_univ i)⟩
+    simpa only [pow_one, hΔ, argumentInProof_501] using this
   have hAevalGt : ∀ β, Δ (c β) (S β).1 ≠ 0 := fun β => (Valuation.pos_iff _).1
     (((Valuation.pos_iff _).2 g.ne).trans_le (le β ⊤ (fun _ => ValuationSubring.mem_top _) (SubmoduleEvalCondition.top (M0 β))))
   have mU : ∀ β, ∃ j : ℕ, ω / Δ (c β) (S β).1 * (M (c β) (S β).2 ^ j : subalgebraInProof_72 E z (c β).2) ∈ subalgebraInProof_72 E z (c β).2 := fun β => by
@@ -83,7 +83,7 @@ theorem infinitePlaceCharZeroMap : RingsProductRootAdaptData → ProjectiveVarie
   have := (hz 0).2.1
   refine ⟨N' + 1, d', q, e', q', fun β => l (c β), fun β => (S β).1, G',
     fun h => ⟨fun β => F h β (Γ β), fun β => F h β (ω / Δ (c β) (S β).1 * Γ β), fun β i j => F h β (x' (c β) i j * Γ β)⟩, z, fun h =>
-    ⟨evalEqZero_3, genIdentity, BlockDiagonalApplyLiftOfRightTheory.top z 0 (subalgebraInProof_72 E z 0) rfl, e0, fun β => ⟨naturalInProof_55 h β _ (Γ β).2 (he β).1, naturalInProof_55 h β _ (mU β) (he β).2.1, fun i =>
+    ⟨argumentInProof_464, genIdentity, BlockDiagonalApplyLiftOfRightTheory.top z 0 (subalgebraInProof_72 E z 0) rfl, e0, fun β => ⟨naturalInProof_55 h β _ (Γ β).2 (he β).1, naturalInProof_55 h β _ (mU β) (he β).2.1, fun i =>
       ⟨congrArg (F h β) ((congrArg (· * (Γ β : L)) (x1 (c β) i)).trans (one_mul _)), fun j => naturalInProof_55 h β _ (mul_mem (valuationBound _ i j) (Γ β).2) ((he β).2.2 i j)⟩⟩,
       fun K _ φ w hw => ?_, fun β u => ?_⟩⟩
   · obtain ⟨b, hb⟩ : ∃ b : Fin (N' + 1), w b ≠ 0 := Function.ne_iff.1 hw.1

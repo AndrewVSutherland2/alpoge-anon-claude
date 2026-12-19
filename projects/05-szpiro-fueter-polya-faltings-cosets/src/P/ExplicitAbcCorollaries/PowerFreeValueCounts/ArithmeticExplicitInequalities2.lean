@@ -18,11 +18,11 @@ def CoeffAevalCondition_2 : Prop :=
 
 def CastRingHomSeparableCondition_29 : Prop :=
   ∀ (f : ℤ[X]) (H : ℕ), (f.map (Int.castRingHom ℚ)).Separable → (∀ i, |f.coeff i| ≤ (H : ℤ)) → ∀ S : Finset ℤ,
-    (∀ s ∈ S, ∀ t ∈ S, s ≠ t → ((2 * H + 2 : ℕ) : ℤ) < |s - t|) → ((subalgebraEnd_4 f S).map (Int.castRingHom ℚ)).Separable
+    (∀ s ∈ S, ∀ t ∈ S, s ≠ t → ((2 * H + 2 : ℕ) : ℤ) < |s - t|) → ((productOfShifts f S).map (Int.castRingHom ℚ)).Separable
 
 def CoeffCardCondition : Prop :=
   ∀ (f : ℤ[X]) (H J : ℕ), (∀ i, |f.coeff i| ≤ (H : ℤ)) → ∀ (S : Finset ℤ) (W : ℕ), S.card ≤ J → (∀ s ∈ S, |s| ≤ W) →
-    ∀ i, Real.log (max 1 |((subalgebraEnd_4 f S).coeff i : ℝ)|) ≤
+    ∀ i, Real.log (max 1 |((productOfShifts f S).coeff i : ℝ)|) ≤
       J * Real.log (((f.natDegree + 1) * (H + 1) : ℕ) : ℝ) + J * f.natDegree * Real.log (1 + W)
 
 def LogCondition_23 : Prop :=
@@ -35,9 +35,9 @@ def CastRingHomSeparableCondition_41 : Prop :=
   ∀ (f : ℤ[X]) (H A l₀ : ℕ), (f.map (Int.castRingHom ℚ)).Separable → 1 ≤ f.natDegree → (∀ i, |f.coeff i| ≤ (H : ℤ)) →
     NatDegreeCastRingHomCondition (3 * f.natDegree) (1 / 4) A →
     (∀ S : Finset ℤ, (∀ s ∈ S, ∀ t ∈ S, s ≠ t → (l₀ : ℤ) < |s - t|) →
-      ((subalgebraEnd_4 f S).map (Int.castRingHom ℚ)).Separable) →
+      ((productOfShifts f S).map (Int.castRingHom ℚ)).Separable) →
     ∀ m s t : ℕ, arithmeticExplicitInequalities_18 f.natDegree H A ≤ m → l₀ < s → s + l₀ < t →
-      (t : ℝ) ≤ (m : ℝ) ^ powerSavingExponent f.natDegree A → ¬ (EvalPrimeCondition f m ∧ EvalPrimeCondition f (m + s) ∧ EvalPrimeCondition f (m + t))
+      (t : ℝ) ≤ (m : ℝ) ^ powerSavingExponent f.natDegree A → ¬ (HasLargePrimeSquareDivisor f m ∧ HasLargePrimeSquareDivisor f (m + s) ∧ HasLargePrimeSquareDivisor f (m + t))
 
 open scoped Classical in
 def IccCardCondition_2 : Prop :=

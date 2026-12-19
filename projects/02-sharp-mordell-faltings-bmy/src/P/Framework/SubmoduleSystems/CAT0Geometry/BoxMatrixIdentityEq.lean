@@ -107,16 +107,16 @@ theorem antitoneGeDist (V x y : X) : Antitone fun t : ℝ≥0 => dist (x ⊞₂ 
   obtain ⟨r, rfl⟩ := exists_add_of_le hst
   simpa only [addIdentity_100, dist_self, add_zero] using distBound (x ⊞₂ s • V) (r • V) (y ⊞₂ s • V) (r • V)
 
-theorem rangeLeMatrix (z : X) (x : ℕ → X) (n : ℕ) : ∑ i ∈ Finset.range n, conePairing z (x i) ≤ conePairing z (succBoxMem x n) := by
+theorem rangeLeMatrix (z : X) (x : ℕ → X) (n : ℕ) : ∑ i ∈ Finset.range n, conePairing z (x i) ≤ conePairing z (partialBoxSum x n) := by
   induction n with
-  | zero => simp [succBoxMem, matrixEqZero]
+  | zero => simp [partialBoxSum, matrixEqZero]
   | succ n ih =>
-    rw [Finset.sum_range_succ, succBoxMem]
+    rw [Finset.sum_range_succ, partialBoxSum]
     exact (add_le_add_left ih _).trans (matrixBound _ _ _)
 
-theorem addIdentity_52 (x : ℕ → X) (n : ℕ) : distLimUnder x n = ((n : ℝ≥0) + 1)⁻¹ • succBoxMem x (n + 1) := by
+theorem addIdentity_52 (x : ℕ → X) (n : ℕ) : distLimUnder x n = ((n : ℝ≥0) + 1)⁻¹ • partialBoxSum x (n + 1) := by
   induction n with
-  | zero => simp [distLimUnder, succBoxMem, boxMidIdentityEq (0 : X), boxEqTop]
+  | zero => simp [distLimUnder, partialBoxSum, boxMidIdentityEq (0 : X), boxEqTop]
   | succ n ih =>
     have hn : (0 : ℝ) < n + 2 := by positivity
     have ht : (1 / (n + 2) : ℝ) ∈ Set.Icc (0:ℝ) 1 :=
@@ -132,12 +132,12 @@ theorem addIdentity_52 (x : ℕ → X) (n : ℕ) : distLimUnder x n = ((n : ℝ�
       rw [Real.coe_toNNReal _ ht.1]
       push_cast
       rw [one_div, add_assoc, one_add_one_eq_two]
-    rw [distLimUnder, toNNRealIdentity_2 _ _ ht, ih, ← mul_smul, h₁, h₂, ← boxIdentity, succBoxMem.eq_2 x (n + 1)]
+    rw [distLimUnder, toNNRealIdentity_2 _ _ ht, ih, ← mul_smul, h₁, h₂, ← boxIdentity, partialBoxSum.eq_2 x (n + 1)]
 
 section Flat
 variable {K : Set X} {x y z : X}
 
-theorem boxMatrixIdentityEq (h : SmulBoxMatrixInfixlData K) (hx : x ∈ K) (hy : y ∈ K) (hz : z ∈ K) : x ⊞₂ y ⊞₂ z = x ⊞₂ (y ⊞₂ z) := by
+theorem boxMatrixIdentityEq (h : IsPairingAdditiveCone K) (hx : x ∈ K) (hy : y ∈ K) (hz : z ∈ K) : x ⊞₂ y ⊞₂ z = x ⊞₂ (y ⊞₂ z) := by
   have hxy := h.box x hx y hy
   have hn : radius (x ⊞₂ y ⊞₂ z) ^ 2 = radius (x ⊞₂ (y ⊞₂ z)) ^ 2 := by
     rw [powEqMatrix, powEqMatrix, powEqMatrix, powEqMatrix, matrixIdentity _ z, h.add x hx y hy z hz, h.add y hy z hz x hx,

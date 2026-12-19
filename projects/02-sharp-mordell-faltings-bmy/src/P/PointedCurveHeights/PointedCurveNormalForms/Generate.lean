@@ -4,7 +4,7 @@ noncomputable section
 
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms
 
 open HahnSeries (single)
 
@@ -213,4 +213,4 @@ theorem generateInProof : PairGenerateCondition := by
   intro j w
   exact strongInductionOnRange hbl hg hC hN hlowImpl j (w - j)
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms

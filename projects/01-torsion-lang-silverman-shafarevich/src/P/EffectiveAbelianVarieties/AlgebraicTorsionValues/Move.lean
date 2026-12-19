@@ -37,8 +37,8 @@ theorem existsArithmeticAbelianHeights (mod : CharZeroCardCondition) (overSpec :
     exact this.symm.trans (h P fun a c => (hP c _).trans (mul_eq_zero_of_right _ (hp a)))) M.mNePolynomial.vanishingIdealEqIdeal fun γ a =>
       (overSpec ι T D k R β x ξ τ M γ.toRingEquiv fun z m => γ.commutes ⟨z, m⟩).elim fun ρ h => ⟨ρ a, h a⟩
   obtain ⟨y, Ω, j, Λ, u, E⟩ := canonicalHeights_15 k A _ c e
-  obtain ⟨H, ϑ, t1, -, t2, t3Impl, univPiFinset, ltOfLeOfNeSubAddCancel⟩ := E.polynomialMvPolynomial
-  obtain ⟨u', f⟩ := move ⟨E.base, t1, t2, t3Impl, univPiFinset, ltOfLeOfNeSubAddCancel⟩ θ σ x (h1 y E.isTranscendenceBasisEqTrdeg)
+  obtain ⟨H, ϑ, t1, -, t2, t3Impl, univPiFinset, argumentInProof_482⟩ := E.polynomialMvPolynomial
+  obtain ⟨u', f⟩ := move ⟨E.base, t1, t2, t3Impl, univPiFinset, argumentInProof_482⟩ θ σ x (h1 y E.isTranscendenceBasisEqTrdeg)
   exact ⟨A, c, θ, h2, Λ, u', H, _, f⟩
 
 end CanonicalHeights.P.TorFiniteLengthLeTheory

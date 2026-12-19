@@ -45,7 +45,7 @@ theorem powBoundIdentity_7 (Z : mvPowerSeries_2 g r M 𝔲) : ∃ S : Fin (Modul
     exact sum_mem fun j _ => Submodule.smul_mem _ _ (Submodule.smul_mem _ _ (Submodule.subset_span ⟨_, h1 j, rfl⟩))
   · simp only [map_sum, map_smul, powBoundIdentity_4, ← linearMapCompApplyEq, sub_eq_iff_eq_add.1 (h2 _ _), smul_eq_mul]
     simp [add_div, mul_add, Finset.sum_add_distrib, apply_ite (Rat.cast : ℚ → ℂ), ite_div]
-theorem detIdentityMembership_4 (D : distLeAdd g r M 𝔲) (K : Subfield ℂ) {T : Pt (g + r)} (h : T ∈ detEqUniv g r) {β β' : elimAddCases g r M →₀ ℕ}
+theorem detIdentityMembership_4 (D : distLeAdd g r M 𝔲) (K : Subfield ℂ) {T : Pt (g + r)} (h : T ∈ upperLeftSiegelDomain g r) {β β' : elimAddCases g r M →₀ ℕ}
     (k : DegreeSumCondition 𝔲 β β') : finsuppAntidiagIffDegree (co M T) β / finsuppAntidiagIffDegree (co M T) β' ∈ detIdentity_2 K (D.θ T) := by
   obtain ⟨γ, e, j, j', n0, k⟩ := aevalIdentity_36 (D.gen T h) k
   rw [← mul_div_mul_right _ _ n0, (k _).1, (k _).2, ← Finset.prod_div_distrib]
@@ -78,7 +78,7 @@ theorem zeroLocusGtEval (D : distLeAdd g r M 𝔲) (Z : mvPowerSeries_2 g r M �
   refine div_mem this (prod_mem fun i _ => ?_)
   rw [mul_div_mul_comm, ← div_pow, ← div_pow, ← inv_div (optionEquivLeftEqZero _ _ _) (optionEquivLeftEqZero Z.β' _ _)]
   exact mul_mem (pow_mem (inv_mem (m i)) _) (pow_mem (m i) _)
-theorem existsMatrixMulVecMulVec (subIsSymm : ∀ S ∈ 𝔲, S.IsSymm) (c : Ox r → toLexInProof g M) : ∃ Z : mvPowerSeries_2 g r M 𝔲, ∀ T ∈ detEqUniv g r,
+theorem existsMatrixMulVecMulVec (subIsSymm : ∀ S ∈ 𝔲, S.IsSymm) (c : Ox r → toLexInProof g M) : ∃ Z : mvPowerSeries_2 g r M 𝔲, ∀ T ∈ upperLeftSiegelDomain g r,
     (∀ o, co M T (o, c o) ≠ 0) → T ∈ Z.idealMvPowerSeries := by
   obtain ⟨ψ, hψ⟩ := (subalgebraInProof_163 r ∘ₗ 𝔲.subtype).exists_leftInverse_of_injective
     (LinearMap.ker_eq_bot'.2 fun A h => Subtype.ext (injectiveInProof_34 (subIsSymm _ A.2) h))
@@ -102,21 +102,21 @@ theorem existsMatrixMulVecMulVec (subIsSymm : ∀ S ∈ 𝔲, S.IsSymm) (c : Ox 
     ring
   · constructor <;> exact (addEqMul_7 _ _ _).trans_ne (mul_ne_zero
       (prodIdentity_16 _ _ _ ▸ Finset.prod_ne_zero_iff.2 fun o _ => pow_ne_zero _ (h o)) (finsuppEqPow_2 _ _ _ ▸ pow_ne_zero _ (h _)))
-theorem matrixGt_41 (b1Impl : B1Impl) {T : Pt (g + r)} (h : T ∈ detEqUniv g r) (β : elimAddCases g r M →₀ ℕ) :
+theorem matrixGt_41 (b1Impl : B1Impl) {T : Pt (g + r)} (h : T ∈ upperLeftSiegelDomain g r) (β : elimAddCases g r M →₀ ℕ) :
     AnalyticAt ℂ (fun x : Fin (g + r) → Fin (g + r) → ℂ => finsuppAntidiagIffDegree (co M (Matrix.of x)) β) T := by
   simpa only [evalEqMul, one_mul] using analyticAtGtMvPolynomial_2 (f := fun x : Fin (g + r) → Fin (g + r) → ℂ => co M (Matrix.of x))
     (fun k => ((b1Impl g r).1 T h).2.2.1 _) (monomial β 1)
 
-theorem xEqSec (l : submoduleFrame) (b1Impl : B1Impl) (submoduleInProof_8 : MBImpl) : ValuationConditionSubCondition := by
+theorem xEqSec (l : submoduleFrame) (b1Impl : B1Impl) (argumentInProof_510 : MBImpl) : ValuationConditionSubCondition := by
   intro g r M c 𝒯 hg 𝔲 D
   refine ⟨?_, fun Z T hT => ?_⟩
   · choose Z hZImpl using existsMatrixMulVecMulVec (g := g) (M := M) D.symm
     refine ⟨_, Set.finite_range Z, fun T hT => ?_⟩
-    choose c hc using ((submoduleInProof_8 g r M c 𝒯 hg).off T hT).2
+    choose c hc using ((argumentInProof_510 g r M c 𝒯 hg).off T hT).2
     exact ⟨_, ⟨c, rfl⟩, hZImpl c T hT hc⟩
   obtain ⟨S, h1, h2⟩ := powBoundIdentity_7 Z
   have subIsSymm := fun a => isSymmInProof_3 D.symm ((h1 _).2 ⟨a, rfl⟩)
-  have key : ∀ x ∈ Z.idealMvPowerSeries, ∀ a : _ → ℂ, x + distBound_6 g (∑ j, a j • S j) ∈ Z.Z ↔
+  have key : ∀ x ∈ Z.idealMvPowerSeries, ∀ a : _ → ℂ, x + lowerRightBlock g (∑ j, a j • S j) ∈ Z.Z ↔
       ∀ i, ex (a i) = finsuppAntidiagIffDegree (co M x) (Z.β' i) / finsuppAntidiagIffDegree (co M x) (Z.β i) := fun x h a =>
     (and_iff_right (distBoundEqMul_2 l b1Impl h.1 (subIsSymm a)).1).trans (funext_iff.trans (forall_congr' fun i => by
       change finsuppAntidiagIffDegree _ _ = finsuppAntidiagIffDegree _ _ ↔ _
@@ -129,7 +129,7 @@ theorem xEqSec (l : submoduleFrame) (b1Impl : B1Impl) (submoduleInProof_8 : MBIm
     have s := isSymmInProof_3 D.symm m
     exact ⟨(distBoundEqMul_2 l b1Impl hT.1 s).1, fun i => ⟨(distBoundEqPowBound l b1Impl hT.1 s _).trans_ne (mul_ne_zero (valueNeZero _) (hT.2 i).1),
       (distBoundEqPowBound l b1Impl hT.1 s _).trans_ne (mul_ne_zero (valueNeZero _) (hT.2 i).2)⟩⟩
-  · refine (Set.countable_range fun n : _ → ℤ => T + distBound_6 g (∑ j, (n j + log (finsuppAntidiagIffDegree (co M T) (Z.β' j) /
+  · refine (Set.countable_range fun n : _ → ℤ => T + lowerRightBlock g (∑ j, (n j + log (finsuppAntidiagIffDegree (co M T) (Z.β' j) /
       finsuppAntidiagIffDegree (co M T) (Z.β j)) / (2 * Real.pi * I)) • S j)).mono ?_
     rintro _ ⟨⟨A, m, rfl⟩, z⟩
     obtain ⟨a, rfl⟩ := (h1 A).1 m

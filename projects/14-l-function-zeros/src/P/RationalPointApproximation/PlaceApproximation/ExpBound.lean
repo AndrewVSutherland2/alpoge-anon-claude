@@ -12,12 +12,12 @@ theorem logLePow_90 (W x : ℝ) (hW : 1 ≤ W) (hx : 1 ≤ x) :
     (1 + Real.log x) ^ 2 ≤ 25 * W ^ 2 * x ^ (1 / (2 * W)) := by
   have hPolynomialGtAlgebraMap : 0 < W := by linarith
   have hε : 0 < 1 / (4 * W) := by positivity
-  have differentiableOnEqExp := Real.log_le_rpow_div (by linarith : (0 : ℝ) ≤ x) hε
+  have argumentInProof_397 := Real.log_le_rpow_div (by linarith : (0 : ℝ) ≤ x) hε
   have hy1 : 1 ≤ x ^ (1 / (4 * W)) := Real.one_le_rpow hx hε.le
   have hdivImpl : x ^ (1 / (4 * W)) / (1 / (4 * W)) = 4 * W * x ^ (1 / (4 * W)) := by
     field_simp
-  rw [hdivImpl] at differentiableOnEqExp
-  have hAlgebraMapNeZero : 0 ≤ Real.log x := Real.log_nonneg hx
+  rw [hdivImpl] at argumentInProof_397
+  have argumentInProof_405 : 0 ≤ Real.log x := Real.log_nonneg hx
   have h1 : 1 + Real.log x ≤ 5 * W * x ^ (1 / (4 * W)) := by nlinarith
   have h2 : (1 + Real.log x) ^ 2 ≤ (5 * W * x ^ (1 / (4 * W))) ^ 2 := pow_le_pow_left₀ (by linarith) h1 2
   have h3 : (x ^ (1 / (4 * W))) ^ 2 = x ^ (1 / (2 * W)) := by
@@ -58,7 +58,7 @@ theorem expBound_23 (W a : ℝ) (k : ℕ) (hW : 1 ≤ W) (ha : 1 ≤ a) :
     have hKLeL : 2 * M ^ 2 + 1 ≤ K := by have := Nat.le_ceil (2 * M ^ 2); linarith
     have hK1 : 1 ≤ K + 1 := by nlinarith
     have hsq := logLePow_90 W (K + 1) hW hK1
-    have hAlgebraMapNeZero : 0 ≤ (1 + Real.log (K + 1)) ^ 2 := sq_nonneg _
+    have argumentInProof_405 : 0 ≤ (1 + Real.log (K + 1)) ^ 2 := sq_nonneg _
     have h3 : Q * (1 + Real.log (K + 1)) ^ 2 ≤ 25 * W ^ 2 * Q * (K + 1) ^ (1 / (2 * W)) := by
       have := mul_le_mul_of_nonneg_left hsq hAevalGtElim.le
       linarith
@@ -97,7 +97,7 @@ theorem expBound_23 (W a : ℝ) (k : ℕ) (hW : 1 ≤ W) (ha : 1 ≤ a) :
         Real.log_mul (by positivity) hAevalGtElim.ne', Real.log_mul (by norm_num) (by positivity), Real.log_pow]
       push_cast
       ring
-    have differentiableOnEqExp : Real.log (Q * (5 * M ^ 2)) = A + B * E := by
+    have argumentInProof_397 : Real.log (Q * (5 * M ^ 2)) = A + B * E := by
       rw [Real.log_mul hAevalGtElim.ne' (by positivity), Real.log_mul (by norm_num : (5 : ℝ) ≠ 0) (by positivity),
         Real.log_pow, hMeasureLeAdd, hLogLePow_12, hA, hB]
       push_cast
@@ -106,7 +106,7 @@ theorem expBound_23 (W a : ℝ) (k : ℕ) (hW : 1 ≤ W) (ha : 1 ≤ a) :
       calc E = E ^ (1 : ℝ) := (Real.rpow_one E).symm
         _ ≤ E ^ (A + B + 1) := Real.rpow_le_rpow_of_exponent_le (by linarith) (by linarith)
     calc Q * ((⌈2 * M ^ 2⌉₊ : ℝ) + 1 + 1) ≤ Q * (5 * M ^ 2) := mul_le_mul_of_nonneg_left hAnalyticAtEqFunProp hAevalGtElim.le
-      _ = Real.exp (A + B * E) := by rw [← differentiableOnEqExp, Real.exp_log (by positivity)]
+      _ = Real.exp (A + B * E) := by rw [← argumentInProof_397, Real.exp_log (by positivity)]
       _ ≤ Real.exp (E ^ (A + B + 1) * (A + B + 1)) := by
           apply Real.exp_le_exp.2
           have hE1 : (1 : ℝ) ≤ E := by linarith

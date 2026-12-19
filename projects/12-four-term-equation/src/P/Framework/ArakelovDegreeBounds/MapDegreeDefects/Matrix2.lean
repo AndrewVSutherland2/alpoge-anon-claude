@@ -143,7 +143,7 @@ theorem matrixIdentity_560 [DecidableEq μ] (g : Matrix κ ι ℤ) :
 theorem evalDistinctEqSub (S : A.M.Sub ι) (S' : A.M.Sub μ) :
     rationalImage (matrixInProof_605 ι κ μ) (directSumSubspace S S') = directSumSubspace S (directSumSubspace (⊥ : A.M.Sub κ) S') := by
   refine sIdentity_6 fun z => ?_
-  simp only [specIffTop, directSumSubmodulesIffInl, subIff_3, arithmeticActionEqElim_4]
+  simp only [specIffTop, directSumIffInl, subIff_3, arithmeticActionEqElim_4]
   constructor
   · rintro ⟨x, ⟨hx, hx'⟩, rfl⟩
     exact ⟨hx, rfl, hx'⟩
@@ -160,7 +160,7 @@ theorem evalDistinctIdentity_5 [DecidableEq μ] (g : Matrix κ ι ℤ) (S : A.M.
     funext j
     cases j <;> simp [arithmeticActionEqSum, Matrix.one_apply]
   refine sIdentity_6 fun z => ?_
-  simp only [specIffTop, directSumSubmodulesIffInl, hact]
+  simp only [specIffTop, directSumIffInl, hact]
   constructor
   · rintro ⟨x, ⟨hx, hx'⟩, rfl⟩
     exact ⟨⟨_, hx, rfl⟩, hx'⟩
@@ -179,7 +179,7 @@ theorem equivIdentity_6 (S : A.M.Sub ι) (T : A.M.Sub κ) (S' : A.M.Sub μ) :
     simp only [arithmeticActionEqSum, reindexMatrix, Equiv.symm_apply_eq, ite_smul, one_smul, zero_smul]
     simp
   refine sIdentity_6 fun z => ?_
-  simp only [specIffTop, directSumSubmodulesIffInl, hact]
+  simp only [specIffTop, directSumIffInl, hact]
   constructor
   · rintro ⟨x, ⟨h₁, h₂, h₃⟩, rfl⟩
     exact ⟨⟨h₁, h₂⟩, h₃⟩
@@ -191,7 +191,7 @@ theorem logEqLogUniv (g : Matrix κ ι ℤ) :
   simp [logRowSupportCost, inlInr_15, Fintype.sum_sum_type, Finset.card_filter, ite_not]
   congr!
 
-theorem evalDistinctElim {g : Matrix κ ι ℤ} (hg : Function.Injective g.mulVec) {S : A.M.Sub ι} {S' : A.M.Sub μ}
+theorem of_rationalImage {g : Matrix κ ι ℤ} (hg : Function.Injective g.mulVec) {S : A.M.Sub ι} {S' : A.M.Sub μ}
     {a : ι → ℝ} {b : κ → ℝ} {a' : μ → ℝ} (hab : ∀ k i, g k i ≠ 0 → Real.log |(g k i : ℝ)| ≤ a i - b k) {X y}
     (h : A.SubNilIsEmptyNilCases (κ ⊕ μ) (directSumSubspace (rationalImage g S) S') (Sum.elim b a') 0 X y) :
     ∃ X' y', X + A.globalImageDefectENNReal g S ≤ X' ∧ y - logRowSupportCost g ≤ y' ∧

@@ -29,7 +29,7 @@ theorem inlConditionIdentity (x : S.X) : ∃ y, S.InlCondition y x.1 ∧ S.ht y 
     obtain ⟨_, ⟨y, rep, rfl⟩, lt⟩ := exists_lt_of_csInf_lt (S.inlConditionIdentity_4 x) (lt_add_of_pos_right (S.D x) hε)
     exact ⟨x.1, x.2, y, rep, (dist_self _).trans_lt hε, lt⟩
   exact ⟨y, rep, le.antisymm (S.csInfLeInlConditionLe rep)⟩
-theorem inlConditionEqSupportMonomial {a : ℝ≥0} {x : S.X} (hx : x ∈ S.isBoundedAtImInftyGtModularForm a) :
+theorem inlConditionEqSupportMonomial {a : ℝ≥0} {x : S.X} (hx : x ∈ S.integerStepWithin a) :
     ∃ y, S.InlCondition y x.1 ∧ S.ht y = S.D x ∧ ∀ i, BinaryForms.IsIntegerStepWithin (y i) ⌈(a : ℝ) * S.lam i⌉₊ := by
   obtain ⟨y, rep, least⟩ := S.inlConditionIdentity x
   obtain ⟨y', coeffEqAeval, le, lab⟩ := existsLabRange rep (n := fun i => ⌈(a : ℝ) * S.lam i⌉₊)
@@ -48,10 +48,10 @@ theorem natAbsEqMul_2 (t : ℝ≥0) (x : S.X) : S.D (t • x) = t * S.D x := by
   · have back := S.mulBoundInProof_193 t⁻¹ (t • x)
     rw [inv_smul_smul₀ ht, NNReal.coe_inv] at back
     exact (le_inv_mul_iff₀ (NNReal.coe_pos.2 ht.bot_lt)).1 back
-private theorem repLeastLe_2 (g : ProjectiveVarietiesImpl) (x : S.X) : S.D (g • x) ≤ S.D x := by
+private theorem repLeastLe_2 (g : RenamingSeq) (x : S.X) : S.D (g • x) ≤ S.D x := by
   obtain ⟨y, rep, least⟩ := S.inlConditionIdentity x
   exact (S.csInfLeInlConditionLe (x := g • x) (rep.valuationStrictBound g).1).trans_eq ((rep.valuationStrictBound g).2.trans least)
-theorem antisymmInvSmulSmulEq (g : ProjectiveVarietiesImpl) (x : S.X) : S.D (g • x) = S.D x :=
+theorem antisymmInvSmulSmulEq (g : RenamingSeq) (x : S.X) : S.D (g • x) = S.D x :=
   (S.repLeastLe_2 g x).antisymm (by simpa only [inv_smul_smul] using S.repLeastLe_2 g⁻¹ (g • x))
 theorem addBound_47 (x z : S.X) : S.D (x ⊞ z) ≤ S.D x + S.D z := by
   obtain ⟨y, rep, least⟩ := S.inlConditionIdentity x
@@ -80,7 +80,7 @@ theorem tendstoGtAtTop_11 (x : S.X) : Tendsto (fun a => S.inlConditionLeDist a x
   rw [xIdentity_65 ha ha', NNReal.coe_one, one_mul] at short
   change dist (S.filterInProof_12 a' x.1) x.1 < ε
   linarith [dist_triangle_right (S.filterInProof_12 a' x.1) x.1 x']
-theorem denseInProof_11 : Dense (⋃ a, S.isBoundedAtImInftyGtModularForm a) := fun x =>
+theorem denseInProof_11 : Dense (⋃ a, S.integerStepWithin a) := fun x =>
   mem_closure_of_tendsto (S.tendstoGtAtTop_11 x)
     (.of_forall fun a => Set.mem_iUnion.2 ⟨2 * a, S.filterMemLam a x.1 x.2⟩)
 end IndepCondition

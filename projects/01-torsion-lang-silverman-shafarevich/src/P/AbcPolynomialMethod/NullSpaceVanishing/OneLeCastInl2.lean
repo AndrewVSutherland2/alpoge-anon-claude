@@ -4,9 +4,9 @@ import P.AbcPolynomialMethod.NullSpaceVanishing.Bottom
 open scoped NNReal BigOperators
 noncomputable section
 namespace Arithmetic.AllDegreesForm.MvPolynomialEvalCondition_2
-open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial ConstantTuple ConstantTuple.PlaceImpl ConstantTuple.ContainsSpecialLinearNumberField
+open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial ConstantTuple ConstantTuple.BottomCoordinate ConstantTuple.ContainsSpecialLinearNumberField
 
-section uniformMordellCountSharpEqRoot
+section Auxiliary
 variable {L V : Type} [DecidableEq L] {p : ℕ} [Fact p.Prime] {dep : L → ℕ} {N : ℝ}
   {y : V → L → WittVectorSubfieldCarrier p}
 
@@ -36,7 +36,7 @@ private theorem qMemSubmoduleSubfield_3 {v : V} {T : Finset L} {θ : ℝ} {Q : i
     (h : Q ∈ submoduleDep_5 p dep (ResidueGeometry.PrimeFieldClosure p) N) (hQ : Q ∈ submoduleDep_4 dep (ResidueGeometry.PrimeFieldClosure p) (y v) (valuationLtOne_2 T) (θ * N)) :
     Q ∈ submoduleSubfield_18 p dep N y (.atom (.t v T θ)) :=
   submoduleSubfieldIffDep_2.2 ⟨h, hQ⟩
-end uniformMordellCountSharpEqRoot
+end Auxiliary
 
 private theorem depEqCoeff_3 {L : Type} {dep : L → ℕ} {p : ℕ} [Fact p.Prime] (y : Pt p L (ResidueGeometry.PrimeFieldClosure p)) (l : L)
     (h : 0 < dep l) : algebraicIndependentEqZero dep (ResidueGeometry.PrimeFieldClosure p) y (X (bottomImpl l h)) = C ((y l).coeff 0) + X (bottomImpl l h) := by

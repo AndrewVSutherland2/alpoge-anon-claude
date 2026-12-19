@@ -15,7 +15,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMet
 
 namespace PrimesSubmoduleZModTopData
 
-theorem towerConstantsLeMul_2 (hR : PrimesCardCondition) : ∃ c : ℕ, ∀ (w : PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition) (Lp : ℕ) (t : TowerConstantsImpl g Lp)
+theorem towerConstantsLeMul_2 (hR : PrimesCardCondition) : ∃ c : ℕ, ∀ (w : PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition) (Lp : ℕ) (t : AntitoneWindowProfile g Lp)
     (L : PrimesSubmoduleZModTopData) (G₀ e₀ ε₀ : ℝ), L.SignIdentityWittVectorCondition c sc g t G₀ e₀ ε₀ →
     ∀ (submoduleSubmoduleZMod : ∀ r k, w.NeZeroSubmoduleZModDigitsData sc.ω (L.submoduleInProof_18 k) sc.n (t.trunc r).of_applyInProof G₀ G₀ e₀ sc.τ ε₀)
       (Jm : ∀ r k, w.NeZeroSubmoduleZModDigitsData sc.ω (L.M k) sc.n (t.trunc r).of_applyInProof G₀ G₀ e₀ sc.τ ε₀),
@@ -27,7 +27,7 @@ theorem towerConstantsLeMul_2 (hR : PrimesCardCondition) : ∃ c : ℕ, ∀ (w :
     (fun j hj => L.factorialBoundGt hj.le) (fun j hj => L.factorialBoundIdentity_2 hj.le)
     (fun k hk => (hc w sc g Lp t L G₀ e₀ ε₀ hF k hk).1)⟩
 
-theorem towerConstantsLeMul (hR : PrimesCardCondition) : ∃ c : ℕ, ∀ (w : PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition) (Lp : ℕ) (t : TowerConstantsImpl g Lp)
+theorem towerConstantsLeMul (hR : PrimesCardCondition) : ∃ c : ℕ, ∀ (w : PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition) (Lp : ℕ) (t : AntitoneWindowProfile g Lp)
     (L : PrimesSubmoduleZModTopData) (G₀ e₀ ε₀ : ℝ), L.SignIdentityWittVectorCondition c sc g t G₀ e₀ ε₀ →
     ∀ (submoduleSubmoduleZMod : ∀ r k, w.NeZeroSubmoduleZModDigitsData sc.ω (L.submoduleInProof_18 k) sc.n (t.trunc r).of_applyInProof G₀ G₀ e₀ sc.τ ε₀) (γ : mixedRenamingGroup),
       (∀ k < L.n, moveVar γ (L.X k) = mvPolynomialPolynomial_2 (L.X k) fun ω => (L.q₀ : ℤ) ^ (L.n - k) * lieLeNorm L.R ω) →

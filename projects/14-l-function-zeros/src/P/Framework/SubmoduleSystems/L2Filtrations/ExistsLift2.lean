@@ -68,10 +68,10 @@ private theorem submonoidEndIdentity_22 (j : ℕ) (s : OnePoint K) (c : TopIntSm
 
 def aevalEqZero_3 (Λ : Frobenius K) (M : FiniteMassSubmoduleSystem.{0} K) (j : ℕ) : Set (submonoidEnd_2 Λ M) := {x | ∃ i 𝔟 h, x = submonoidEnd_2.gen Λ (j + i) 𝔟 h}
 
-theorem xMembership_9 (j : ℕ) (x : submonoidEnd_2 Λ M) : x ∈ RealValuedLattice.isAlgClosedIsLocalRing (aevalEqZero_3 Λ M j) := fun ε hε => by
+theorem xMembership_9 (j : ℕ) (x : submonoidEnd_2 Λ M) : x ∈ RealValuedLattice.rankClosure (aevalEqZero_3 Λ M j) := fun ε hε => by
   obtain ⟨f, 𝔟, h, hn⟩ := x.2 (ε / 2) (half_pos hε)
   obtain ⟨limInProof_3, h', he, -⟩ := exists_liftImpl (Λ := Λ) f j 𝔟 h
-  have isOpenMemTarget : RealValuedLattice.rankDistance x (submonoidEnd_2.gen Λ f 𝔟 h) ≤ ε / 2 := (submonoidEnd_2.iffSubBoundMonotone _ _ _).2 hn
+  have argumentInProof_479 : RealValuedLattice.rankDistance x (submonoidEnd_2.gen Λ f 𝔟 h) ≤ ε / 2 := (submonoidEnd_2.iffSubBoundMonotone _ _ _).2 hn
   refine ⟨_, ⟨f, limInProof_3, h', rfl⟩, ?_⟩
   rw [Nat.add_comm, he]
   linarith
@@ -89,7 +89,7 @@ theorem existsSubmonoidEndSub (j : ℕ) (s : OnePoint K) (c : TopIntSmulSubData 
     obtain ⟨hHaSingleIdentity, ha', placeMaxMembership, hLamEqHa⟩ := submonoidEndIdentity_22 (Λ := Λ) j s c (le_max_right i i') limInProof_3 h'
     rw [← ga, ← placeMaxMembership, ← ta, ← hLamEqHa]
     exact relBound_68 _ _ _ ha ha'
-  have dense : ∀ a, a ∈ RealValuedLattice.isAlgClosedIsLocalRing {b | ∃ b', P b b'} := fun a ε hε => by
+  have dense : ∀ a, a ∈ RealValuedLattice.rankClosure {b | ∃ b', P b b'} := fun a ε hε => by
     obtain ⟨b, ⟨i, 𝔟, h, rfl⟩, hb⟩ := xMembership_9 j a ε hε
     exact ⟨_, ⟨_, i, 𝔟, h, rfl, rfl⟩, hb⟩
   have val_eq : ∀ {a a'}, P a a' → val a' = val a := by

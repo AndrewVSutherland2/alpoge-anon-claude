@@ -43,7 +43,7 @@ private theorem ballInclusionInProof_6 {e : E} (he : ‖e‖ = 1) (x : E)
     exact hzT ⟨hsub k hz, h⟩
   choose t htc htT using rangeInProof_117
   have hinj : Function.Injective t := by
-    intro k l existsDenCast
+    intro k l argumentInProof_398
     by_contra hne'
     have hKlEqLog : (1 : ℝ) ≤ |(k : ℝ) - l| := by
       rcases lt_or_gt_of_ne hne' with h | h
@@ -64,7 +64,7 @@ private theorem ballInclusionInProof_6 {e : E} (he : ‖e‖ = 1) (x : E)
     have h2 := mem_ball.mp (htc l)
     have : dist (c k) (c l) < 2 * r := by
       calc dist (c k) (c l) ≤ dist (c k) (t k) + dist (t l) (c l) := by
-            rw [existsDenCast]; exact dist_triangle _ _ _
+            rw [argumentInProof_398]; exact dist_triangle _ _ _
         _ < r + r := by rw [dist_comm] at h1; linarith
         _ = 2 * r := by ring
     rw [hd] at this

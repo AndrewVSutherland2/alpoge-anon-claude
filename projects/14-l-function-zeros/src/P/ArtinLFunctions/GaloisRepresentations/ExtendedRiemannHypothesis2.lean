@@ -114,12 +114,12 @@ theorem extendedRiemannHypothesis (hZImpl : NumberFieldDifferentiableCondition_2
       rw [sub_re, one_re, zero_re] at this
       linarith
     rw [hZs s hs0, div_eq_zero_iff] at h
-    have hValueNeZero_17 : ξ s = 0 := by
+    have argumentInProof_430 : ξ s = 0 := by
       rcases h with h | h
       · exact (mul_eq_zero.1 h).resolve_right (discrGammaNeZero K hs)
       · exact absurd h hs0
     rw [hZs _ h1s]
-    simp [hH, hAlgOfSizeGt, hValueNeZero_17]
+    simp [hH, hAlgOfSizeGt, argumentInProof_430]
   refine ⟨dslope H 0, hZIdentity, hreImpl, ?_⟩
   intro s hs h0
   rcases lt_trichotomy s.re (1 / 2) with hlt | hmid | hgt

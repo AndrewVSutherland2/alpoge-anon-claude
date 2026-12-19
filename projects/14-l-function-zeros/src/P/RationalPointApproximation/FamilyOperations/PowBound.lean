@@ -158,7 +158,7 @@ theorem aLeMatrix {k σ s T sq dg P n hi M Θ matrixInProof_11 L2 a : ℝ} (hk :
     linarith [mul_le_mul_of_nonneg_left hSBound_9 (mul_nonneg (sq_nonneg k) algebraMapInProof_146)]
   have hcoefImpl : 0 ≤ matrixInProof_11 * (M ^ 2 * Θ + 1) := mul_nonneg hcR (by linarith [mul_nonneg (sq_nonneg M) (by linarith : (0 : ℝ) ≤ Θ)])
   have univPiFinset := mul_le_mul_of_nonneg_left hX hcoefImpl
-  have ltOfLeOfNeSubAddCancel : k ^ 2 * σ * (σ / T) ≤ (k * σ) ^ 2 := by
+  have argumentInProof_482 : k ^ 2 * σ * (σ / T) ≤ (k * σ) ^ 2 := by
     have h1 : σ / T ≤ σ := div_le_self algebraMapInProof_146 hT
     have h2 := mul_le_mul_of_nonneg_left h1 (mul_nonneg (sq_nonneg k) algebraMapInProof_146)
     linarith
@@ -175,7 +175,7 @@ theorem aLeMatrix {k σ s T sq dg P n hi M Θ matrixInProof_11 L2 a : ℝ} (hk :
       mul_le_mul_of_nonneg_left hV4 hcR]
   have h5 := mul_le_mul_of_nonneg_left hc hK2
   have hsum : (k * σ * a) ^ 2 ≤ (k * σ * ((matrixInProof_11 + 5) * M * Θ)) ^ 2 := by
-    linarith [infinitePlaceInProof_44, t1, t2, t3Impl, univPiFinset, ltOfLeOfNeSubAddCancel, h5]
+    linarith [infinitePlaceInProof_44, t1, t2, t3Impl, univPiFinset, argumentInProof_482, h5]
   have hb0Impl : 0 ≤ k * σ * ((matrixInProof_11 + 5) * M * Θ) := by
     have : 0 ≤ (matrixInProof_11 + 5) * M * Θ := mul_nonneg (mul_nonneg (by linarith) hM0Impl) (by linarith)
     exact mul_nonneg hK0.le this

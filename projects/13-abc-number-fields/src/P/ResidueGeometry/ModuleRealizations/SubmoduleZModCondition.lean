@@ -7,7 +7,7 @@ open scoped NNReal BigOperators
 noncomputable section
 namespace Arithmetic.AllDegreesForm.ModFibreTransportBotData.FramesImpl
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricAction Arithmetic.AllDegreesForm
-open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases CondSuccCondition isHomogeneousInProof)
+open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases ShiftClose isHomogeneousInProof)
 
 namespace SubfieldMatrixCondition
 
@@ -35,7 +35,7 @@ theorem matrixIdentity_202 {A σ : Type} [Fintype A] [DecidableEq A] (l : A)
   · rw [Function.update_self, ite_eq_left rfl, mul_comm]
   · rw [Function.update_of_ne hk, ite_eq_right hk, Pi.one_apply, mul_one]
 
-theorem isHomogeneousIdentity_3 {W : ResidueGeometry.ResidueGaussianGeometry p} (u : (ArithmeticProofFramework.PrimePowerModules.mvPolynomialMatrix W.M)ˣ) :
+theorem isHomogeneousIdentity_3 {W : ResidueGeometry.ResidueGaussianGeometry p} (u : (ArithmeticProofFramework.PrimePowerModules.systemEndAlgebra W.M)ˣ) :
     ∃ (Φ : W.M.toSubmoduleSystem.Hom W.M.toSubmoduleSystem) (hΦ : FiniteMassSubmoduleSystem.SubAppCondition Φ), ∀ x, isHomogeneousInProof hΦ x =
         ArithmeticProofFramework.PrimePowerModules.subgroupSub u • x := by
   obtain ⟨Φ, hΦ, app⟩ := FiniteMassSubmoduleSystem.appIdentity_12 u
@@ -76,7 +76,7 @@ open scoped BigOperators
 noncomputable section
 namespace Arithmetic.AllDegreesForm.ModFibreTransportBotData.FramesImpl
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricAction Arithmetic.AllDegreesForm
-open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases CondSuccCondition isHomogeneousInProof)
+open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases ShiftClose isHomogeneousInProof)
 open ArithmeticProofFramework.ResidueGeometry (IsUniformLocal cardEqFintypeCardCardSubtype)
 
 namespace MatrixDetCondition_9
@@ -136,7 +136,7 @@ end MatrixDetCondition_9
 
 open MatrixDetCondition_9 in
 theorem ruleEquiv : MatrixDetCondition_9 := by
-  intro traceEqZero p _ _ W n ζ ξ κ _ _ _ rule atTopAlgebraMap A σ I τ _ _ _ _ _ _ Z w L a hZImpl hw hL
+  intro traceEqZero p _ _ W n ζ ξ κ _ _ _ rule argumentInProof_451 A σ I τ _ _ _ _ _ _ Z w L a hZImpl hw hL
   classical
   obtain ⟨i, g, hdetImpl, hg⟩ := traceEqZero p A σ w hw
   obtain ⟨V, hZV, -, -⟩ := rule.indepFunGt (B := Unit) Z Z hZImpl hZImpl
@@ -152,7 +152,7 @@ theorem ruleEquiv : MatrixDetCondition_9 := by
     · rw [show Sum.inl l = Sum.inl ((Function.Embedding.refl A) l) from rfl, inlIdentity_47]
       simp [g', e, P, Matrix.mul_apply, matrixInProof_505, (hg α).2 l]
     · simp [g', e, P, Q, Matrix.mul_apply, matrixInProof_505, (hg α).1]
-  obtain ⟨-, algebraMapInProof_147⟩ := atTopAlgebraMap g' hdet'
+  obtain ⟨-, algebraMapInProof_147⟩ := argumentInProof_451 g' hdet'
   obtain ⟨E, hE, valuationAlgebraMap_5⟩ := algebraMapInProof_147 (Sum.elim Z V) (fun j => L j * P) a hZV fun j =>
       matrixCast_7 i (hL j)
   have hsub : IsUniformLocal fun ω α => E (Sum.inl (i α)) ω := by
@@ -240,9 +240,9 @@ theorem gramNormal (gramInProof_6 : ArithmeticAllDegreesFormCondition_11) (gram 
     (gramInProof_8 : MatrixIsUnitCondition)
     (lamWittVector : SubmoduleZModCondition_6) (gramInProof_9 : SubmoduleZModCondition_14) (one : SubmoduleZModCondition_5)
     (unit : ArithmeticAllDegreesFormCondition_3)
-    (gramInProof_7 : SubmoduleZModCondition_9) (mvPolynomialDvdAeval : ArithmeticAllDegreesFormCondition_4) : LamCondition_2 :=
+    (gramInProof_7 : SubmoduleZModCondition_9) (argumentInProof_489 : ArithmeticAllDegreesFormCondition_4) : LamCondition_2 :=
   limRule gramInProof_6 gram sub normal gramInProof_8 lamWittVector
-    (limGram gramInProof_6 gram sub gramInProof_8 lamWittVector gramInProof_9 one) unit gramInProof_7 mvPolynomialDvdAeval
+    (limGram gramInProof_6 gram sub gramInProof_8 lamWittVector gramInProof_9 one) unit gramInProof_7 argumentInProof_489
 
 end Arithmetic.AllDegreesForm.ModFibreTransportBotData.FramesImpl
 
@@ -255,22 +255,22 @@ open scoped NNReal BigOperators
 noncomputable section
 namespace Arithmetic.AllDegreesForm.ModFibreTransportBotData.FramesImpl
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricAction Arithmetic.AllDegreesForm
-open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases CondSuccCondition isHomogeneousInProof)
+open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases ShiftClose isHomogeneousInProof)
 
 private theorem xEqY_2 (lim : PrimeSubfieldCondition_2) {p : ℕ} [Fact p.Prime] {M : FiniteMassSubmoduleSystem.{0} (ResidueGeometry.PrimeFieldClosure p)}
     {x y : M.F}
-    (C : ℝ) (h : ∀ ε > 0, CondSuccCondition x y (C * ε)) : x = y := by
+    (C : ℝ) (h : ∀ ε > 0, ShiftClose x y (C * ε)) : x = y := by
   have hp : (0 : ℝ) < (p : ℝ) := by exact_mod_cast (Fact.out : p.Prime).pos
-  refine (lim p M fun _ => x).2.1 x y ⟨0, .of_forall fun D => CondSuccCondition.reflImpl x (by simp)⟩
+  refine (lim p M fun _ => x).2.1 x y ⟨0, .of_forall fun D => ShiftClose.reflImpl x (by simp)⟩
       ⟨C, .of_forall fun D => ?_⟩
   have e := h (1 / (p : ℝ) ^ D) (by positivity)
   rwa [mul_one_div] at e
 
 private theorem subfieldGe {p : ℕ} [Fact p.Prime] {M : FiniteMassSubmoduleSystem.{0} (ResidueGeometry.PrimeFieldClosure p)} {x y : M.F} {c : ℝ}
-    (t : ℝ≥0) (h : CondSuccCondition x y c) : CondSuccCondition (t • x) (t • y) (t * c) := by
+    (t : ℝ≥0) (h : ShiftClose x y c) : ShiftClose (t • x) (t • y) (t * c) := by
   rcases eq_or_ne t 0 with rfl | ht
   · rw [RadialMetricAction.valueEqZero_3, RadialMetricAction.valueEqZero_3]
-    exact CondSuccCondition.reflImpl _ (by simp)
+    exact ShiftClose.reflImpl _ (by simp)
   have tpos : (0 : ℝ) < t := by positivity
   refine ⟨fun a => ?_, fun a => ?_⟩ <;> rw [L2Filtration.stepBoundInProof ht, L2Filtration.stepBoundInProof ht]
   · convert h.1 (a / t) using 2
@@ -294,10 +294,10 @@ theorem limRule_2 : ArithmeticAllDegreesFormCondition_11 := by
   obtain ⟨κ₁, l, z⟩ := ex.zeta
   classical
   refine ⟨fun {A σ} _ _ _ Z w a b hZImpl hw => ?_, fun {A σ} _ _ _ Z w t a hZImpl hw => ?_⟩
-  · obtain ⟨E, hE, isOpenMemTarget⟩ := tr (I := Fin 3) (τ := fun _ => σ) Z w (fun _ => 1) ![a, b, a + b] hZImpl hw
+  · obtain ⟨E, hE, argumentInProof_479⟩ := tr (I := Fin 3) (τ := fun _ => σ) Z w (fun _ => 1) ![a, b, a + b] hZImpl hw
       fun _ => matrixInProof_136
     refine xEqY_2 lim 3 fun ε hε => ?_
-    obtain ⟨Φ, Ψ, hΦ, hΨ, -, hN⟩ := isOpenMemTarget ε hε
+    obtain ⟨Φ, Ψ, hΦ, hΨ, -, hN⟩ := argumentInProof_479 ε hε
     have n0 := hN 0
     have n1 := hN 1
     have n2Impl := hN 2
@@ -307,10 +307,10 @@ theorem limRule_2 : ArithmeticAllDegreesFormCondition_11 := by
     rw [isHomogeneousInProof, FiniteMassSubmoduleSystem.coneIdentity] at n2Impl
     have := n2Impl.symm.trans (n0.box n1)
     exact this.mono (by linarith)
-  · obtain ⟨E, hE, isOpenMemTarget⟩ := tr (I := Fin 2) (τ := fun _ => σ) Z w (fun _ => 1) ![a, t • a] hZImpl hw
+  · obtain ⟨E, hE, argumentInProof_479⟩ := tr (I := Fin 2) (τ := fun _ => σ) Z w (fun _ => 1) ![a, t • a] hZImpl hw
       fun _ => matrixInProof_136
     refine xEqY_2 lim (1 + t) fun ε hε => ?_
-    obtain ⟨Φ, Ψ, hΦ, hΨ, -, hN⟩ := isOpenMemTarget ε hε
+    obtain ⟨Φ, Ψ, hΦ, hΨ, -, hN⟩ := argumentInProof_479 ε hε
     have n0 := hN 0
     have n1 := hN 1
     simp only [Matrix.one_mul, Matrix.cons_val_zero, Matrix.cons_val_one, rule.base E _ hE,

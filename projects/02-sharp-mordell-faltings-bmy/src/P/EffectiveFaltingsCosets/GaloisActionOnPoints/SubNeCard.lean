@@ -89,7 +89,7 @@ private theorem isAlgebraicGt {Ω τ P : Type} [Field Ω] [CharZero Ω] [Fintype
     rwa [hrange] at h
 
 
-theorem subNeCard {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : BallEtaleSizedIteratesData G) (hdescInProof_3 : CharZeroIsAlgClosedCondition_51 G) (S : UltrafilterTendstoTendstoCharZero)
+theorem subNeCard {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hT : BallEtaleSizedIteratesData G) (hdescInProof_3 : CharZeroIsAlgClosedCondition_51 G) (S : UltrafilterTendstoTendstoCharZero)
     {Ω₁ : Type} [Field Ω₁] [CharZero Ω₁] [Algebra S.k Ω₁] [Algebra S.E Ω₁]
     [IsScalarTower S.k S.E Ω₁] {ι κ : Type} [Fintype ι] (W : ι → Ω₁) (T' : Finset ι) (Xb : ι → S.E)
     (m : ℕ) (hind : AlgebraicIndependent ℚ fun t : T' => W t) (hsize : ∀ i, AlgOfSize m (fun t : T' => W t) (W i))
@@ -122,7 +122,7 @@ theorem subNeCard {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : BallEtaleS
   set Z : Fin q × N → Ω₁ := fun tiImpl => e tiImpl.1 tiImpl.2
   have hAlgOfSizeEqBy_39 : ∀ tiImpl, AlgOfSize (G^[21] m) y (Z tiImpl) := by
     intro tiImpl
-    have h := UltrafilterTendstoTendstoCharZero.algOfSizeAeval_2 toSInProof hind (W ∘ a) (fun j => algOfSize_6 (hG.bLePow 20 m) (hsize (a j)))
+    have h := UltrafilterTendstoTendstoCharZero.algOfSizeAeval_2 toSInProof hind (W ∘ a) (fun j => algOfSize_6 (hG.le_iterate 20 m) (hsize (a j)))
       (hAb tiImpl.1 tiImpl.2) (hBBound_6 tiImpl.1 tiImpl.2) (hB0 tiImpl.1 tiImpl.2)
     have he : Z tiImpl = aeval (W ∘ a) (A tiImpl.1 tiImpl.2) / aeval (W ∘ a) (B tiImpl.1 tiImpl.2) :=
       eq_div_of_mul_eq (hB0 tiImpl.1 tiImpl.2) (by rw [mul_comm]; exact hAB tiImpl.1 tiImpl.2)
@@ -140,15 +140,15 @@ theorem subNeCard {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : BallEtaleS
       (fun t => algOfSize_6 (by omega) (hsize (finiteIndexInProof_49 t))) (specCommRingCat_9 l) (hAlgOfSizeGt_2 l)
     refine algOfSize_6 ?_ h
     have h2 : 2 * m ≤ G^[1] m := by
-      have h1 : m + m ≤ G^[1] m := hG.add_memInProof (i := 0) (b := m) le_rfl le_rfl
+      have h1 : m + m ≤ G^[1] m := hG.add_le_iterate_succ (i := 0) (b := m) le_rfl le_rfl
       omega
-    exact (hG.powBoundInProof_32 4 h2).trans (hG.powLeSize (by norm_num) le_rfl)
+    exact (hG.powBoundInProof_32 4 h2).trans (hG.iterate_mono (by norm_num) le_rfl)
   obtain ⟨t, htcard, hoverImpl⟩ := isAlgebraicGt y Z fun tiImpl =>
     CharZeroCardCondition_2.isAlgebraicIntermediateField (E := ℚ) hind (hAlgOfSizeEqBy_39 tiImpl)
   have hOneBound_23 : Fintype.card t + Fintype.card T' + 1 ≤ G^[21] m := by
-    have h1 : m + 1 ≤ G^[1] m := hG.valuationStrictBound_2 m
-    have h2 : m + 1 + (m + 1) ≤ G^[2] m := hG.add_memInProof h1 h1
-    have h3 : G^[2] m ≤ G^[21] m := hG.powLeSize (by norm_num) le_rfl
+    have h1 : m + 1 ≤ G^[1] m := hG.lt_apply m
+    have h2 : m + 1 + (m + 1) ≤ G^[2] m := hG.add_le_iterate_succ h1 h1
+    have h3 : G^[2] m ≤ G^[21] m := hG.iterate_mono (by norm_num) le_rfl
     rw [Fintype.card_coe]
     omega
   choose R hR1 hDegreeLeMul hRb hAevalIdentity_82 htcardInProof using fun l => natDegreeEqAeval_2 hT (κ := t) y hind (G^[21] m) hOneBound_23
@@ -161,7 +161,7 @@ theorem subNeCard {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : BallEtaleS
     exact congrArg (fun v => aeval v p) (funext fun j => (hs j).symm)
   have hOneLePow : ∀ t i, aeval (Xb ∘ a) (B t i) ≠ 0 := fun t i => by
     rw [← aeval_rename]
-    exact hAevalNeZero_3 _ (((hBBound_6 t i).rename a).mono (hG.powLeSize (by norm_num) le_rfl))
+    exact hAevalNeZero_3 _ (((hBBound_6 t i).rename a).mono (hG.iterate_mono (by norm_num) le_rfl))
       (by rw [aeval_rename]; exact hB0 t i)
   let a' : (Fin q × N) ⊕ (Fin q × N) → MvPolynomial ι ℤ :=
     Sum.elim (fun tiImpl => rename a (A tiImpl.1 tiImpl.2)) fun tiImpl => rename b (A tiImpl.1 tiImpl.2)
@@ -191,15 +191,15 @@ theorem subNeCard {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : BallEtaleS
     Polynomial.leadingCoeff_map_of_injective (rename_injective f hf) _
   have hMb : G (G^[20] m + G (G^[21] m) + Fintype.card t) ≤ G^[50] m := by
     have e22 : G (G^[21] m) = G^[22] m := (Function.iterate_succ_apply' G 21 m).symm
-    have memComplSingletonIff : G^[20] m ≤ G^[22] m := hG.powLeSize (by norm_num) le_rfl
+    have argumentInProof_436 : G^[20] m ≤ G^[22] m := hG.iterate_mono (by norm_num) le_rfl
     have hc : Fintype.card t ≤ G^[23] m := by
       rw [Fintype.card_coe]
-      exact htcard.trans (hCardEqBy_84.trans (hG.bLePow 23 m))
+      exact htcard.trans (hCardEqBy_84.trans (hG.le_iterate 23 m))
     have h1 : G^[20] m + G (G^[21] m) ≤ G^[23] m := by
       rw [e22]
-      exact hG.add_memInProof memComplSingletonIff le_rfl
-    have h2 : G^[20] m + G (G^[21] m) + Fintype.card t ≤ G^[24] m := hG.add_memInProof h1 hc
-    exact (hG.powBoundInProof_4 h2).trans (hG.powLeSize (by norm_num) le_rfl)
+      exact hG.add_le_iterate_succ argumentInProof_436 le_rfl
+    have h2 : G^[20] m + G (G^[21] m) + Fintype.card t ≤ G^[24] m := hG.add_le_iterate_succ h1 hc
+    exact (hG.powBoundInProof_4 h2).trans (hG.iterate_mono (by norm_num) le_rfl)
   have hMvPolynomialDistinct_3 : ∀ l, aeval (fun s : t => aeval Xb (rename a (A (s : Fin q × N).1 (s : Fin q × N).2)) /
       aeval Xb (rename a (B (s : Fin q × N).1 (s : Fin q × N).2))) (R l).leadingCoeff ≠ 0 := fun l =>
     GPointConditionCondition_2.aevalNeZero_14 hG hMb W Xb hAevalNeZero_3 _ _
@@ -256,7 +256,7 @@ theorem subNeCard {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : BallEtaleS
     have h := natDegreeEqZ (σ.toRingEquiv ^ J) subalgebraInProof_9 hSubalgebraDistinct_4 hcoefImpl oneLeExpExp
     have hd : subalgebraInProof_9.natDegree ≤ G^[30] m := by
       refine Polynomial.natDegree_map_le.trans ((hDegreeLeMul l).trans ?_)
-      exact (hG.powBoundInProof_4 (le_refl (G^[21] m))).trans (hG.powLeSize (by norm_num) le_rfl)
+      exact (hG.powBoundInProof_4 (le_refl (G^[21] m))).trans (hG.iterate_mono (by norm_num) le_rfl)
     obtain ⟨c', hc'⟩ := Nat.factorial_dvd_factorial hd
     rw [pow_mul, hF, hc', pow_mul]
     exact powEqZ_3 _ h c'

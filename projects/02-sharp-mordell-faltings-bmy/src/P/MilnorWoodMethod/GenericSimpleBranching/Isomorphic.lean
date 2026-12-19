@@ -6,7 +6,7 @@ open Set Filter Topology Metric Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PointedCurveAlgebra
-open GenusImpl
+open PointedCurveNormalForms
 
 variable {g k d : ℕ}
 
@@ -51,7 +51,7 @@ theorem SubalgebraIsAdmissibleCondition.existsElimInrSubring (pf : SubalgebraIsA
   have h : ShiftCondition_2 (if p ∈ O then C p else C p₀) (a p) (a' p) (u p) := fun φ f hφ hf => (h₄ p φ f hφ hf _).2 rfl
   simpa only [hp, ↓reduceIte] using h
 
-theorem ShiftCondition_2.isomorphicImpl (cl : CardInjectiveSupportMonomialPrimes) (pf : SubalgebraIsAdmissibleCondition) {C : MvPolynomialPolynomialConstBallData ℂ g} (hC : C.IsAdmissibleImpl) (hk : 0 < k)
+theorem ShiftCondition_2.unique (cl : CardInjectiveSupportMonomialPrimes) (pf : SubalgebraIsAdmissibleCondition) {C : MvPolynomialPolynomialConstBallData ℂ g} (hC : C.IsAdmissibleImpl) (hk : 0 < k)
     (hg : 2 * g ≤ k) (hd : d + 1 = 2 * g + k) {a : Fin k → ℂ} {a' : Fin (k + 1) → ℂ} {u v : ComputableIrreducibleCondition k d}
     (hu : ShiftCondition_2 C a a' u) (hvImpl : ShiftCondition_2 C a a' v) : u = v := by
   obtain ⟨φ, hφ, -⟩ := cl.logBound_8 hC hg a
@@ -70,7 +70,7 @@ theorem ShiftCondition_2.logBoundLeSuccEq (cl : CardInjectiveSupportMonomialPrim
   have h : ShiftCondition_2 C a a'' (v.1, u.2) := fun φ f' hφ hf' =>
     have h := hvImpl φ f' hφ hf'
     ⟨h.1, h.2.1, h.2.2.1, (hu φ f hφ hf).2.2.2⟩
-  exact (Prod.ext_iff.1 (h.isomorphicImpl cl pf hC hk hg hd hvImpl)).2
+  exact (Prod.ext_iff.1 (h.unique cl pf hC hk hg hd hvImpl)).2
 
 theorem separableIffMvPolynomial (cl : CardInjectiveSupportMonomialPrimes) (pf : SubalgebraIsAdmissibleCondition) {C : MvPolynomialPolynomialConstBallData ℂ g} (hC : C.IsAdmissibleImpl) (hk : 0 < k)
     (hg : 2 * g ≤ k) (hd : d + 1 = 2 * g + k) : ∃ Q : MvPolynomial (Fin k) ℂ, ∀ (a : Fin k → ℂ) (a' : Fin (k + 1) → ℂ)
@@ -88,11 +88,11 @@ theorem separableIffMvPolynomial (cl : CardInjectiveSupportMonomialPrimes) (pf :
   have h : MvPolynomial.aeval a Q = (orderEqLeadingCoeff (w a).2).discr := congrFun hQ a
   rw [hu.logBoundLeSuccEq cl pf hC hk hg hd (hw a trivial), separableIffDiscr, ← h, MvPolynomial.aeval_eq_eval]
 
-theorem ShiftCondition_2.isIntegrallyClosedIff (cl : CardInjectiveSupportMonomialPrimes) (existsCastSubmatrix : IsAdmissibleSubalgebraCondition) (nm : SubalgebraIsIntegrallyClosed_2) {C : MvPolynomialPolynomialConstBallData ℂ g} (hC : C.IsAdmissibleImpl)
+theorem ShiftCondition_2.isIntegrallyClosedIff (cl : CardInjectiveSupportMonomialPrimes) (argumentInProof_466 : IsAdmissibleSubalgebraCondition) (nm : SubalgebraIsIntegrallyClosed_2) {C : MvPolynomialPolynomialConstBallData ℂ g} (hC : C.IsAdmissibleImpl)
     (hk : 0 < k) (hg : 2 * g ≤ k) {a : Fin k → ℂ} {a' : Fin (k + 1) → ℂ} {u : ComputableIrreducibleCondition k d} (hu : ShiftCondition_2 C a a' u) :
     u.SubMatrixLowRelEqCases ↔ IsIntegrallyClosed C.ring := by
   obtain ⟨φ, hφ, -⟩ := cl.logBound_8 hC hg a
   obtain ⟨f, hf, -⟩ := cl.logBound_8 hC (hg.trans k.le_succ) a'
-  exact (nm C.ring g k d φ f u (existsCastSubmatrix.1 g C hC) hk (hu φ f hφ hf)).1
+  exact (nm C.ring g k d φ f u (argumentInProof_466.1 g C hC) hk (hu φ f hφ hf)).1
 
 end Arithmetic.MilnorWood.PointedCurveAlgebra

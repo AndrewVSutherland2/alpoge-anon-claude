@@ -1,5 +1,5 @@
 module
-public import P.FrobeniusLocalAnalysis.FrameWeightProfiles.ArtinLSeriesLocalResolutionData
+public import P.FrobeniusLocalAnalysis.FrameWeightProfiles.FrobeniusChainProfiles
 public import P.FrobeniusLocalAnalysis.FrameWeightProfiles.LogToNNReal
 public import P.FrobeniusLocalAnalysis.FrameWeightProfiles.AddIdentity
 public import P.FrobeniusLocalAnalysis.FrameWeightProfiles.CardBound

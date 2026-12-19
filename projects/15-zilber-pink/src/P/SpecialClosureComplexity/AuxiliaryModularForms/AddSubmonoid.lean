@@ -236,14 +236,14 @@ theorem heightLeFinrank_12 (K : Type) [Field K] [NumberField K] {ι : Type} [Fin
             finprod_le_finprod₀ H h0 (by fun_prop) h1
         _ = 1 := finprod_one
     · rw [finprod_of_not_hasFiniteMulSupport H]
-  have hValueNeZero_38 : ∀ v : NumberField.InfinitePlace K, 0 ≤ (⨆ i, v (y i)) :=
+  have argumentInProof_434 : ∀ v : NumberField.InfinitePlace K, 0 ≤ (⨆ i, v (y i)) :=
     fun v => le_ciSup_of_le (Set.finite_range _).bddAbove i₀ (by positivity)
   have hinf : (∏ v : NumberField.InfinitePlace K, (⨆ i, v (y i)) ^ v.mult) ≤
       Real.exp B ^ (Module.finrank ℚ K) := by
     rw [← NumberField.totalWeight_eq_finrank, NumberField.totalWeight_eq_sum_mult,
       ← Finset.prod_pow_eq_pow_sum]
-    refine Finset.prod_le_prod₀ (fun v _ => pow_nonneg (hValueNeZero_38 v) _) fun v _ => ?_
-    refine pow_le_pow_left₀ (hValueNeZero_38 v) (ciSup_le fun i => ?_) _
+    refine Finset.prod_le_prod₀ (fun v _ => pow_nonneg (argumentInProof_434 v) _) fun v _ => ?_
+    refine pow_le_pow_left₀ (argumentInProof_434 v) (ciSup_le fun i => ?_) _
     rw [← NumberField.InfinitePlace.norm_embedding_eq]
     exact hle _ i
   have hpos := Height.mulHeight_pos y
@@ -251,7 +251,7 @@ theorem heightLeFinrank_12 (K : Type) [Field K] [NumberField K] {ι : Type} [Fin
   have hm : Height.mulHeight y ≤ Real.exp B ^ (Module.finrank ℚ K) := by
     rw [NumberField.mulHeight_eq hy]
     have hA : 0 ≤ ∏ v : NumberField.InfinitePlace K, (⨆ i, v (y i)) ^ v.mult :=
-      Finset.prod_nonneg fun v _ => pow_nonneg (hValueNeZero_38 v) _
+      Finset.prod_nonneg fun v _ => pow_nonneg (argumentInProof_434 v) _
     calc _ ≤ (∏ v : NumberField.InfinitePlace K, (⨆ i, v (y i)) ^ v.mult) * 1 :=
           mul_le_mul_of_nonneg_left hfin hA
       _ ≤ _ := by rw [mul_one]; exact hinf

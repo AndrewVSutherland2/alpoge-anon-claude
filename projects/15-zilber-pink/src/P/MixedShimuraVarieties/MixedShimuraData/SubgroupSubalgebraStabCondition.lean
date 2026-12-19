@@ -74,7 +74,7 @@ def UniqCondition : Prop := BaseVarSubMembershipCondition → LieMinpolyIdentity
 def InfinitePlaceMvPolynomialCondition : Prop := OptimalSubvarieties.subringInProof_10 fun g r M 𝔲 𝒟 => ∀ (μ : Type) [Fintype μ] (𝒢 : Finset (MvPolynomial (μ ⊕ Fin 𝒟.n) ℤ)),
   (∀ F ∈ 𝒢, ∃ k : ℕ, F.IsWeightedHomogeneous (Sum.elim (fun _ => 0) fun _ => 1) k) → ∃ C : ℝ,
   ∀ (k k₁ : snocLast) [NumberField k] [NumberField k₁] (a : μ → k) V,
-    V = {p ∈ OptimalSubvarieties.detEqUniv g r | ∀ F ∈ 𝒢, aeval (Sum.elim (fun i => (a i : ℂ)) (𝒟.θ p)) F = 0} → ∀ T ∈ V, ∀ y (t : ℝ),
+    V = {p ∈ OptimalSubvarieties.upperLeftSiegelDomain g r | ∀ F ∈ 𝒢, aeval (Sum.elim (fun i => (a i : ℂ)) (𝒟.θ p)) F = 0} → ∀ T ∈ V, ∀ y (t : ℝ),
     OptimalSubvarieties.ThetaGaloisOrbits.mvPolynomialInProof_7 M ∈ k → (∀ i, rtImpl (𝒟.θ T) i ∈ k) → OptimalSubvarieties.ThetaGaloisOrbits.MvPolynomialAevalCondition M T k₁ y → OptimalSubvarieties.ThetaGaloisOrbits.matrixInProof_2 M 𝔲 T → OptimalSubvarieties.ThetaGaloisOrbits.MetricBallCondition_4 𝔲 V T →
     submoduleInProof_3 k (OptimalSubvarieties.ThetaGaloisOrbits.DimFinrankCondition M 𝔲 T) t → ht y ≤ C * (logDiscr_2 k + t + Module.finrank ℚ k + ht a)
 def NumberFieldValuationSubringCondition_4 : Prop := ∀ (D : Dt) (C : D.BaseBaseIsAlgebraicYData) M, 0 < M → 3 ∣ M → ∃ (c : ℝ) (N : ℕ), 0 < N ∧ ∀ y ∈ D.X, ∀ (k : snocLast) [NumberField k]
@@ -88,7 +88,7 @@ def ExpSymCondition_2 : Prop := Z.IdealIdentityAlgebraicNumbers → Z.AlgebraicN
 def TwoNegPosLieSubalgebraData {D : Dt} (C : D.BaseBaseIsAlgebraicYData) (y : MatrixMvPolynomialCondition D.n ℝ) (v : FlipCondition D.n ℤ) : Prop :=
   ∀ σ u, C.SrcTgtCoreConditionToRData σ y y u → ∀ M, 0 < M → expSym M (u M * v) (v * u M)
 def ValuationPrimesCastCondition (D : Dt) (y : MatrixMvPolynomialCondition D.n ℝ) (v w : FlipCondition D.n ℤ) : Prop := ∃ (V : CoeffConstantZeroCondition D.n) (N : ℕ) (p : FlipCondition D.n ℤ) (q : ℚ), D.valuationPrimes V y ∧ D.AddSubmonoidFormIsHomogeneousData V N p ∧
-  w.map (Int.cast : ℤ → ℚ) = q • ∑ i, ∑ j, (p.map (Int.cast : ℤ → ℚ) * (isKillingDistinct D.L ℚ)⁻¹) i j •
+  w.map (Int.cast : ℤ → ℚ) = q • ∑ i, ∑ j, (p.map (Int.cast : ℤ → ℚ) * (killingMatrix D.L ℚ)⁻¹) i j •
     ⁅ad D.L ℚ (Pi.single i 1), ⁅ad D.L ℚ (Pi.single j 1), v.map (Int.cast : ℤ → ℚ)⁆⁆
 def SubgroupSubalgebraStabCondition_2 : Prop := ∀ (D : Dt) (C : D.BaseBaseIsAlgebraicYData) y v w, TwoNegPosLieSubalgebraData C y v → ValuationPrimesCastCondition D y v w → TwoNegPosLieSubalgebraData C y w
 def SubgroupSubalgebraStabCondition : Prop := ∀ D : Dt, ∃ c : ℕ, ∀ U y N v (n : ℕ) (x : Fin n → FlipCondition D.n ℤ) (B : ℝ), D.SubSubmoduleCondition U y → D.AddSubmonoidFormIsHomogeneousData U N v → 2 ≤ B →

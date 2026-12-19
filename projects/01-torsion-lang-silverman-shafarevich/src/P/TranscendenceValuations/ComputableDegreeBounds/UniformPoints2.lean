@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.ComputableDegreeBounds.ScalarColumnImage
+import P.TranscendenceValuations.ComputableDegreeBounds.PairBlock
 import P.TranscendenceValuations.ComputableDegreeBounds.CompElimPre
 
 set_option autoImplicit false
@@ -13,7 +13,7 @@ theorem uniformPoints_130 (aMemE : UniformPoints.AlgebraMapAlgCondition) (unifor
   have hValueEqZero_31 : ∀ i, ψ = (χ i).comp (algebraMap k _) := fun i => RingHom.ext fun _ => rfl
   let u := Fin.ofNat (c σ + 1)
   let e : ℕ → k := fun n => if h : n.unpair.2 < C then κ (u n.unpair.1) ⟨_, h⟩ else 0
-  have polynomialEqMvPolynomial : ∀ i, scalarColumnImage C (ψ ∘ e) i = ψ ∘ κ (u i) := fun i => funext fun l => by simp [scalarColumnImage, e]
+  have polynomialEqMvPolynomial : ∀ i, pairBlock C (ψ ∘ e) i = ψ ∘ κ (u i) := fun i => funext fun l => by simp [pairBlock, e]
   obtain ⟨n, ln, i, li, o⟩ := h σ m C N s r (ψ ∘ e) (φ ∘ ξ) (fun i => χ _ ∘ η (u i)) (fun i => χ _ ∘ f (u i)) l
   obtain ⟨c1, cf⟩ := aMemE k L φ _ (pre e n)
   obtain o | ⟨A, a, b, o⟩ | ⟨v, o⟩ | ⟨j, valuationEqMatrix, ne, ⟨a, a1, a2⟩, o⟩ := o

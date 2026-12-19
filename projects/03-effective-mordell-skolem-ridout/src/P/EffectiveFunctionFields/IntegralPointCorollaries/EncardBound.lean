@@ -8,7 +8,7 @@ noncomputable section
 namespace Corollaries.Integral
 open NumberField Height Module Polynomial AbcStatement Arithmetic.V.EffectiveForm Corollaries.ModelValuationSubringFieldAdjoinData Corollaries.Curves
 
-theorem encardBound_9 (rootInProof : NumberFieldCondition_22) (sum : ErrNumberFieldCondition_3) {G : ℕ → ℕ} (hG : ValuationCondition G)
+theorem encardBound_9 (rootInProof : NumberFieldCondition_22) (sum : ErrNumberFieldCondition_3) {G : ℕ → ℕ} (hG : IsGrowthFunction G)
     (facts : NumberFieldIntermediateField G) (fibre : CorollariesCondition_5 G) (d H : ℕ) {K : Type} [Field K] [NumberField K]
     (a b c : K) (S : Set K) (T : Set (K × K)) (W : ℝ) (hd : finrank ℚ K ≤ d) (hc : c ≠ 0) (hCLeH : ht c ≤ H)
     (hΔ : 4 * a ^ 3 + 27 * b ^ 2 ≠ 0) (hS : IntermediateField.adjoin ℚ S = ⊤) (hW : 0 ≤ W)

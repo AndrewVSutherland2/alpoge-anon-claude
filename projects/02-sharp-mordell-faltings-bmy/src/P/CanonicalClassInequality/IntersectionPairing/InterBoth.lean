@@ -50,8 +50,8 @@ end InterCondition_2
 variable {F ι : Type} [Field F] [Algebra Ω F] [IrreducibleSubmoduleCondition Ω F] [Fintype ι] {s : ι → F}
 
 theorem detLogGt (hF : FamImpl) (ht : ElimInrCondition L t) (hs : s ≠ 0) (x : PlaceImpl Ω F) :
-    InterCondition_2 (fun b : FieldPointAbsoluteValueStrictData L t => logLeNatAbs (detLog s x b.1)) (-affineHeightImpl L s t x) :=
-  ⟨((hF L Ω F t ht ι s hs).1 x).2.2.2.2.1, by simp [affineHeightImpl]⟩
+    InterCondition_2 (fun b : FieldPointAbsoluteValueStrictData L t => logLeNatAbs (detLog s x b.1)) (-heightAt L s t x) :=
+  ⟨((hF L Ω F t ht ι s hs).1 x).2.2.2.2.1, by simp [heightAt]⟩
 
 theorem spanRangeDegreeGt (k : SchemeBranchSmoothCurveIntegralData) (hN : NumberFieldAbelianVarietyCondition) (ht : ElimInrCondition L t) (hs : s ≠ 0) {σ : F} (h0 : σ ≠ 0)
     (hσ : σ ∈ pImpl Ω (aMemB Ω s)) :

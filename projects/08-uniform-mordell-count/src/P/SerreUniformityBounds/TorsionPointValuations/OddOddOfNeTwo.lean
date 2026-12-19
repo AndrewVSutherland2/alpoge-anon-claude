@@ -276,14 +276,14 @@ theorem oddOddOfNeTwo : CorollariesCondition_450 := by
     apply hneg
     rw [hPeq, Affine.Point.neg_some]
     exact affineIdentity_3 rfl e
-  obtain ⟨ξ, hValueNeZero_17, hξ⟩ := constantCoeffEqEval (A.preΨ p) hlead x₀
+  obtain ⟨ξ, argumentInProof_430, hξ⟩ := constantCoeffEqEval (A.preΨ p) hlead x₀
     (by rw [hPreEqConstantCoeff]; simpa [hPeq] using oneLeExpExp 1 one_pos (by omega))
     (by rw [hPreEqConstantCoeff, isUnit_iff_ne_zero]; simpa [hPeq] using (hDslopeIdentity 1 one_pos (by omega)).1)
-  obtain ⟨η, hValueNonneg_21, hns⟩ := constantCoeffEqToAffine A ξ (y₀ := y₀) (hValueNeZero_17 ▸ h₀) (hValueNeZero_17 ▸ hy)
+  obtain ⟨η, hValueNonneg_21, hns⟩ := constantCoeffEqToAffine A ξ (y₀ := y₀) (argumentInProof_430 ▸ h₀) (argumentInProof_430 ▸ hy)
   set T : (A.map φ).toAffine.Point :=
     Affine.Point.some (φ ξ) (φ η) ((Affine.map_nonsingular A hInjectiveEqHahnSeries ξ η).mpr hns) with hTdef
   have hT : AbsoluteValueCastCondition A T P₀ :=
-    ⟨ξ, η, _, hValueNeZero_17 ▸ hValueNonneg_21 ▸ h₀, rfl, hPeq.trans (affineIdentity_3 hValueNeZero_17.symm hValueNonneg_21.symm)⟩
+    ⟨ξ, η, _, argumentInProof_430 ▸ hValueNonneg_21 ▸ h₀, rfl, hPeq.trans (affineIdentity_3 argumentInProof_430.symm hValueNonneg_21.symm)⟩
   have hΔ : (A.map φ).Δ ≠ 0 := by
     rw [map_Δ]
     intro e
@@ -314,7 +314,7 @@ theorem oddOddOfNeTwo : CorollariesCondition_450 := by
   choose xs hxs using hx
   refine ⟨T, xs, addOrderOf_eq_prime hpT (Affine.Point.some_ne_zero _),
     fun k hk hkp => ⟨(hxs k hk hkp).1, (hxs k hk hkp).2.1, ?_⟩⟩
-  intro existsNumberFieldFinrank w hw hint n
+  intro argumentInProof_468 w hw hint n
   set R := (w.valuation K).valuationSubring with hR
   set ι : R →+* K := R.subtype with hι
   have hle : ∀ m : ℕ, w.valuation K (m : K) ≤ 1 := fun m => by
@@ -339,7 +339,7 @@ theorem oddOddOfNeTwo : CorollariesCondition_450 := by
     rcases (Nat.Prime.dvd_mul hp).mp (Nat.dvd_of_mod_eq_zero h) with h' | h'
     · have := Nat.le_of_dvd hi h'; omega
     · have := Nat.le_of_dvd hk h'; omega
-  have hderImpl := (hDslopeIdentity k hk hkp).2 existsNumberFieldFinrank w hw hint'
+  have hderImpl := (hDslopeIdentity k hk hkp).2 argumentInProof_468 w hw hint'
   set a : R := ⟨(k • P₀).xRep 0, hint k hk hkp⟩ with ha
   have h₁ : IsUnit (((B.preΨ p).map constantCoeff).derivative.eval a) := by
     refine isUnitInProof_46 w _ ?_

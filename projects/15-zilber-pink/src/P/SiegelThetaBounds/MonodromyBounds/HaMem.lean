@@ -5,7 +5,7 @@ set_option autoImplicit false
 noncomputable section
 namespace PureShimura.MonodromyBounds.Ab
 open PureShimuraBounds.H PureShimuraBounds.H.G
-open PureShimuraBounds.K (Sc mulIdentity subgroupEquivEval)
+open PureShimuraBounds.K (Sc mulIdentity le_seq_of_le)
 variable {s : Sc} {D : Dt} {c c₁ c₂ i j : ℕ}
 open Matrix PureShimura.Dt PureShimura.H
 open PureShimura.L hiding arithmeticActionEqEval arithmeticActionIdentity
@@ -26,14 +26,14 @@ theorem lDvdM_2 (aevalEqSpan : subgroupSubalgebra_3 D c₁) (cg : mulIdentity_49
       rw [← pow_mul]; exact pow_le_pow_right₀ (by linarith) (by omega))) li (by unfold Stab; rwa [e])
   rw [e, ← pow_mul] at this
   exact this.imp_right fun ⟨m, h1, h2, h3⟩ => ⟨m, h1, h2, fun l hl => h3 l fun i => hl _ (sub ⟨i, rfl⟩)⟩
-theorem genMulMembership_2 (lv : F.CanonicalHeightsImpl) (eq : AevalIdentityArithmeticAction) (un : MatrixIsNilpotentCondition) (aevalEqSpan : subgroupSubalgebra_3 D c₁) (cg : mulIdentity_491 D c₂) : subgroupSubalgebraSubmonoid_2 D ((c₁ * (c₁ + 1) + 1) * c₂) := by
+theorem genMulMembership_2 (lv : F.MemCongruenceSubgroupIff) (eq : AevalIdentityArithmeticAction) (un : MatrixIsNilpotentCondition) (aevalEqSpan : subgroupSubalgebra_3 D c₁) (cg : mulIdentity_491 D c₂) : subgroupSubalgebraSubmonoid_2 D ((c₁ * (c₁ + 1) + 1) * c₂) := by
   have rr := lDvdM_2 aevalEqSpan cg
   generalize (c₁ * (c₁ + 1) + 1) * c₂ = c at rr ⊢
   obtain ⟨e, eq⟩ := eq D
   refine fun G _ ρ 𝒯 A B F gen hB s hs U N v hn hp hN sh => ⟨fun hSubmoduleEqSubmoduleMatrix ⟨b, hb⟩ ne => ?_, fun T hT h1 => ?_⟩
   · have st := mulMembership_9 (ρ := ρ) gen
     have constantCoeffEqAdd : Stab (Dd b b) (submonoidClosureMonoidHom ρ A) := uMembership_2 _ _ (submonoidClosureInductionLeftMem
-      (by rw [spanInsertEqOne, mulIdentity_55, mul_one, one_mul, sub_self]; exact zero_mem _) fun j a y hy ih => proveClosedDistanceConstraints_2 lv F (st j) hb hy ih a)
+      (by rw [spanInsertEqOne, mulIdentity_55, mul_one, one_mul, sub_self]; exact zero_mem _) fun j a y hy ih => conj_mem_of_mem_span lv F (st j) hb hy ih a)
     refine (rr _ _ _ (aevalIdentity_36 ρ A) 1 B U _ N v hB (xLePow matrixInProof_122 (by linarith)) (by rintro _ ⟨_ | _, a, h, rfl⟩; exacts [sh a h, hSubmoduleEqSubmoduleMatrix a h])
       (by rintro _ ⟨j, a, h, rfl⟩; exact sh a h) hn hp hN fun y hy => subIdentity_12 _ _ b b y ▸
         add_mem (F.key false false _ (st false) s hs _ hb y hy) (constantCoeffEqAdd y hy)).imp
@@ -80,7 +80,7 @@ theorem genMulMembership_2 (lv : F.CanonicalHeightsImpl) (eq : AevalIdentityArit
         (one_le_two.trans (le_max_left _ _)) (le_max_right _ _)).2 _ (pow_mem (ρ false T).2 k) (finrankEqSubmodule k)).1
     · rintro _ ⟨γ, -, rfl⟩
       simpa only [cjImpl] using hl γ
-theorem haMem (lv : F.CanonicalHeightsImpl) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (colLeSpan : mulIdentity_331 D c) : subgroupSubalgebraSubmonoid_3 D (2 * c) := by
+theorem haMem (lv : F.MemCongruenceSubgroupIff) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (colLeSpan : mulIdentity_331 D c) : subgroupSubalgebraSubmonoid_3 D (2 * c) := by
   refine fun G _ ρ 𝒯 _ B F _ hB s hs τ hτ U N v U' N' ha p ⟨x, x2Impl, powBoundInProof_2⟩ ha' hd hN hn => ?_
   have analyticAtGtPolynomial : ∀ {U y}, D.SubSubmoduleCondition U y → D.IntegralIdentityLogCondition (matrixInProof_96 D U U) y := fun o => ⟨o.1, subMatrix_2, submoduleIff_32.2 o.2.2⟩
   obtain ⟨W, le, mem, inlEqMvPolynomial⟩ := sMemEval lv F hs (analyticAtGtPolynomial (submoduleSpanInduction ha.1))

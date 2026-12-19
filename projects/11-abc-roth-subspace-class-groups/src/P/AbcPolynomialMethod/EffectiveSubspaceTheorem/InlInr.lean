@@ -1,4 +1,4 @@
-import P.AbcPolynomialMethod.EffectiveSubspaceTheorem.ArithmeticRothCondition
+import P.AbcPolynomialMethod.EffectiveSubspaceTheorem.AuxPolynomialStepStatements
 import P.AbcPolynomialMethod.EffectiveSubspaceTheorem.ElimInrDep
 section
 
@@ -84,11 +84,11 @@ private theorem grpOverMemSubmoduleDep_11 {p : ℕ} [Fact p.Prime] {K : Type} [F
 section addLtCard
 variable (N q d t u : ℕ)
 
-theorem arithmeticRothEq_2 : ∀ j, arithmeticRoth_33 d (kappa16 N q d t) (kappa19 N q d t u) j = kappa18 N q d t u j
+theorem stepDegreeBound_eq_kappa18 : ∀ j, stepDegreeBound d (kappa16 N q d t) (kappa19 N q d t u) j = kappa18 N q d t u j
   | 0 => rfl
   | 1 => rfl
   | j + 2 => by
-    rw [arithmeticRoth_33, kappa18, arithmeticRothEq_2 (j + 1)]
+    rw [stepDegreeBound, kappa18, stepDegreeBound_eq_kappa18 (j + 1)]
     rfl
 
 theorem oneBound_92 : 1 ≤ kappa22 N q d t u := by
@@ -166,7 +166,7 @@ theorem grpOverMemSubmodule_6 (hR : PrimeWittVectorCondition_10) (p : ℕ) [Fact
       Function.comp_apply,
     map_intCast] using h
 
-theorem inlInr_52 : ArithmeticRothCondition_29 := by
+theorem inlInr_52 : MonomialMemOfSteps := by
   intro hS hC hquotInProof_2 hR N q d t u hN hd p _ hp R _ σ B finiteIndexInProof_15 M M₀ jjImpl j₁ j₂ hjj hj hM hOneBound_23 hdetImpl c h' hc hh
   obtain ⟨h, δ, hDegrees, hF⟩ := hS N q d t u hN hd p hp R σ B finiteIndexInProof_15 M M₀ jjImpl j₁ j₂ hjj hj hM hOneBound_23 hdetImpl c h'
       hc hh
@@ -178,10 +178,10 @@ theorem inlInr_52 : ArithmeticRothCondition_29 := by
   have hMem_25 : inlInr_10 N q d t c h' InrCarrierCarrier.g = N := rfl
   obtain ⟨ex, hex⟩ := hC p (InrCarrierCarrier N q d (kappa5 N t)) (InrCarrierCarrier_2 N q d (kappa5 N t)) d (kappa10 N q t) (kappa22 N q
       d t u)
-    (arithmeticRoth_22 N q d t u) (kappa16 N q d t) (d * (kappa12 N q d t + kappa16 N q d t))
-    (subfieldInProof_9 p N q d t σ B finiteIndexInProof_15 M M₀ jjImpl j₁ j₂ (kappa10 N q t + 1)) comapIdentity_9 (inlInr_10 N q d t c h') (arithmeticRoth_5 N q
+    (halfKappa22 N q d t u) (kappa16 N q d t) (d * (kappa12 N q d t + kappa16 N q d t))
+    (subfieldInProof_9 p N q d t σ B finiteIndexInProof_15 M M₀ jjImpl j₁ j₂ (kappa10 N q t + 1)) comapIdentity_9 (inlInr_10 N q d t c h') (weightedDegreeBounds N q
         d t u h')
-    (arithmeticRoth_6 N q d t u) (kappa19 N q d t u) InrCarrierCarrier.a InrCarrierCarrier.comapIdentity InrCarrierCarrier.submoduleInProof_50 InrCarrierCarrier.tendstoAtTop M₀ (subfieldInProof_40 p N q d t)
+    (monomialExponents N q d t u) (kappa19 N q d t u) InrCarrierCarrier.a InrCarrierCarrier.comapIdentity InrCarrierCarrier.submoduleInProof_50 InrCarrierCarrier.tendstoAtTop M₀ (subfieldInProof_40 p N q d t)
     (d * (kappa12 N q d t * ((2 * kappa11 N q d t + 1 / (2 * kappa13 N q d t)) * kappa13 N q d t + 2 * kappa11 N q d
         t) +
       kappa16 N q d t * N)) h δ hd (by simp [InrCarrierCarrier.a, InrCarrierCarrier.comapIdentity, InrCarrierCarrier.ackMembership]) hOneBound_23
@@ -189,9 +189,9 @@ theorem inlInr_52 : ArithmeticRothCondition_29 := by
     (fun j hj1 _ => by
       obtain ⟨j', rfl⟩ : ∃ j', j = j' + 1 := ⟨j - 1, by omega⟩
       refine ⟨rfl, rfl, ?_⟩
-      rw [hwa, hwc, max_self, arithmeticRothEq_2]
+      rw [hwa, hwc, max_self, stepDegreeBound_eq_kappa18]
       exact le_rfl)
-    (by rw [arithmeticRothEq_2]; exact hkkImpl) hk
+    (by rw [stepDegreeBound_eq_kappa18]; exact hkkImpl) hk
     (fun i => grpOverMemSubmodule_6 hR p N q d t u R σ B finiteIndexInProof_15 M M₀ jjImpl j₁ j₂ i) hDegrees
     (grpOverMemSubmoduleDep_11 _ _ _ _ _ (by
       simp only [Pi.one_apply, mul_one, Finset.sum_const, Finset.card_univ, Fintype.card_fin,

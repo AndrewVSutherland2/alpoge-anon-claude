@@ -228,14 +228,14 @@ private theorem AddSubgroupDifferentiableData.exists_liftImpl (h : AddSubgroupDi
 
 private theorem AddSubgroupDifferentiableData.fderivIdentity_48 (h : AddSubgroupDifferentiableData f Λ) (h' : AddSubgroupDifferentiableData f' Λ') {P Q : (Fin g → ℂ) →
     Fin g → ℂ}
-    {w : Fin g → ℂ} (countablePolynomial : ContinuousAt P w) (countableAlgebraicNumbers : ContinuousAt Q w)
+    {w : Fin g → ℂ} (countablePolynomial : ContinuousAt P w) (argumentInProof_456 : ContinuousAt Q w)
     (hP : ∀ᶠ z in 𝓝 w, ∃ a : ℂ, f z = a • f' (P z)) (hQ : ∀ᶠ z in 𝓝 w, ∃ a : ℂ,
       f z = a • f' (Q z)) :
     fderiv ℂ P w = fderiv ℂ Q w := by
   have m : ∀ᶠ z in 𝓝 w, P z - Q z ∈ Λ' :=
     (hP.and hQ).mono fun z hz => (h.subIff_49 h' hz.1).2 hz.2
   have t : Tendsto (fun z => P z - Q z - (P w - Q w)) (𝓝 w) (𝓝 0) := by
-    exact tendsto_sub_nhds_zero_iff.2 (countablePolynomial.sub countableAlgebraicNumbers).tendsto
+    exact tendsto_sub_nhds_zero_iff.2 (countablePolynomial.sub argumentInProof_456).tendsto
   rw [← fderiv_add_const (f := Q) (P w - Q w)]
   refine Filter.EventuallyEq.fderiv_eq ?_
   filter_upwards [m, t.eventually h'.vEqZero_4] with z z₁ z₂
@@ -246,12 +246,12 @@ private theorem AddSubgroupDifferentiableData.analyticAtEqT (h : AddSubgroupDiff
       ∃ T : (Fin g → ℂ) →L[ℂ] Fin g → ℂ, ∀ w, ∃ P, AnalyticAt ℂ P w ∧
       (∀ᶠ z in 𝓝 w, ∃ a : ℂ, f z = a • f' (P z)) ∧ ∀ᶠ z in 𝓝 w, fderiv ℂ P z = T := by
   choose P depInProof_5 hP using h.exists_liftImpl h' k
-  have isOpenMemTarget (w) : (fun z => fderiv ℂ (P z) z) =ᶠ[𝓝 w] fderiv ℂ (P w) := by
+  have argumentInProof_479 (w) : (fun z => fderiv ℂ (P z) z) =ᶠ[𝓝 w] fderiv ℂ (P w) := by
     filter_upwards [(depInProof_5 w).eventually_analyticAt, (hP w).eventually_nhds] with z z₁ z₂
     exact h.fderivIdentity_48 h' (depInProof_5 z).continuousAt z₁.continuousAt (hP z) z₂
   have d : Differentiable ℂ fun z => fderiv ℂ (P z) z := fun w =>
-    (depInProof_5 w).fderiv.differentiableAt.congr_of_eventuallyEq (isOpenMemTarget w)
-  have mapsToIdentity (z w) (m : z - w ∈ Λ) : fderiv ℂ (P z) z = fderiv ℂ (P w) w := by
+    (depInProof_5 w).fderiv.differentiableAt.congr_of_eventuallyEq (argumentInProof_479 w)
+  have argumentInProof_484 (z w) (m : z - w ∈ Λ) : fderiv ℂ (P z) z = fderiv ℂ (P w) w := by
     obtain ⟨v, rfl⟩ : ∃ v, z = w + v := ⟨z - w, by abel⟩
     have c : ContinuousAt (fun x => x + v) w := by fun_prop
     rw [← fderiv_comp_add_right]
@@ -264,8 +264,8 @@ private theorem AddSubgroupDifferentiableData.analyticAtEqT (h : AddSubgroupDiff
     d.exists_const_forall_eq_of_bounded ((hK.image d.continuous).isBounded.subset (by
     rintro _ ⟨z, rfl⟩
     obtain ⟨w, hw, m⟩ := cover z
-    exact ⟨w, hw, (mapsToIdentity z w m).symm⟩))
-  exact ⟨T, fun w => ⟨P w, depInProof_5 w, hP w, (isOpenMemTarget w).mono fun z hz => hz ▸ hT z⟩⟩
+    exact ⟨w, hw, (argumentInProof_484 z w m).symm⟩))
+  exact ⟨T, fun w => ⟨P w, depInProof_5 w, hP w, (argumentInProof_479 w).mono fun z hz => hz ▸ hT z⟩⟩
 
 theorem AddSubgroupDifferentiableData.coverIdentity (h : AddSubgroupDifferentiableData f Λ) (h' : AddSubgroupDifferentiableData f' Λ') (k : ∀ z, ∃ z', ∃ a : ℂ,
     f z = a • f' z')

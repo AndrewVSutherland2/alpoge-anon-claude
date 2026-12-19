@@ -41,12 +41,12 @@ theorem detMatrixLow (cn : BasisAevalIdentityCondition) (addBound_2 : MonodromyF
   obtain ⟨c, -⟩ := addBound_2 D
   have ir := vanishingIdealEqIdeal addBound_3 D
   haveI := mvPolynomialEqAdjoin ir
-  obtain ⟨w, r, finsuppStrictBound, w1Impl, z, z1Impl, z2Impl⟩ := h1 D X hn s b.2.2.2.2.1 3 three_pos dvd_rfl
+  obtain ⟨w, r, argumentInProof_399, w1Impl, z, z1Impl, z2Impl⟩ := h1 D X hn s b.2.2.2.2.1 3 three_pos dvd_rfl
   replace w1Impl : w ≤ (S + 3) ^ c₁ := w1Impl.trans (Nat.pow_le_pow_left (by omega) _)
   have G : ∃ (σ : MatrixMvPolynomialCondition D.n ℝ → Fin (existsFderivContDiff D + 1) → ℂ) (h : ∀ i, mvPowerSeries_2 D Γ 1 w (σ · i)), TwoFamGenSymData (EEImpl D Γ) (fun i => mk (h i)) w (S ^ c₂ * S) := by
-    obtain ⟨A, a1, a2⟩ := fs D 3 w r z three_pos dvd_rfl finsuppStrictBound z1Impl z2Impl
+    obtain ⟨A, a1, a2⟩ := fs D 3 w r z three_pos dvd_rfl argumentInProof_399 z1Impl z2Impl
     refine ⟨fun x => A *ᵥ z x, fun i => arithmeticActionIff.2 ⟨sumIdentity_5 Finset.univ fun j => (subalgebraInProof_6 D).smul_mem (z1Impl j).1 (A i j), fun γ q y m => ?_⟩,
-      valuationLtOne L.1 finsuppStrictBound _ a1 (fun k f => a2 Γ Y k f L) fun k j f u v => (h2 D ι X Γ Y k j f s hn b L u v).trans (by gcongr <;> omega)⟩
+      valuationLtOne L.1 argumentInProof_399 _ a1 (fun k f => a2 Γ Y k f L) fun k j f u v => (h2 D ι X Γ Y k j f s hn b L u v).trans (by gcongr <;> omega)⟩
     beta_reduce
     rw [show z (arithmeticAction γ y) = D.castGt (adjoinEqA D γ) y ^ w • z y from funext fun j => (z1Impl j).2 γ (L.1 q) y m, mulVec_smul]; rfl
   obtain ⟨e, he⟩ := addIdentity_236 s
@@ -54,7 +54,7 @@ theorem detMatrixLow (cn : BasisAevalIdentityCondition) (addBound_2 : MonodromyF
   rw [he] at G
   obtain ⟨σ, hσ, G⟩ := G
   have mvPolynomialInProof : ∀ x c, x ≤ S → c ≤ c₄ + diagonalInProof_6 → x ^ c ≤ w * S ^ (c₄ + diagonalInProof_6) := fun x c u v =>
-    (Nat.pow_le_pow_left u c).trans ((Nat.pow_le_pow_right (by omega) v).trans (Nat.le_mul_of_pos_left _ finsuppStrictBound))
+    (Nat.pow_le_pow_left u c).trans ((Nat.pow_le_pow_right (by omega) v).trans (Nat.le_mul_of_pos_left _ argumentInProof_399))
   obtain ⟨u₀, ⟨u1, y₁, y1Impl, y2⟩, -, wittVector⟩ := h4 D ι X t s hn b E B _ (mvPolynomialInProof _ _ (by omega) (by omega))
   replace u1 : mvPowerSeries_2 D Γ 1 _ u₀ := ⟨u1.1, fun γ g => u1.2 γ (L.1 g)⟩
   obtain ⟨𝓛, -, o⟩ := h0 D ι X t s hn b E Γ Y B L
@@ -104,7 +104,7 @@ theorem detMatrixLow (cn : BasisAevalIdentityCondition) (addBound_2 : MonodromyF
   obtain ⟨φ, f2, rfl⟩ := gIdentity_5 L.1 zMod_4
   obtain ⟨p, f3Impl, e3Impl⟩ := gIdentity_5 L.1 (G.ev r2)
   have p0 : mk f3Impl ≠ 0 := fun z => addBound (G.ind _ _ r2 (e3Impl.trans z))
-  obtain ⟨u, f4, e4⟩ := isHomogeneousEqEval prodLeSum cn c ir L.1 (fun i => (arithmeticActionIff.1 (hσ i)).1) hideal finsuppStrictBound f2 f3Impl
+  obtain ⟨u, f4, e4⟩ := isHomogeneousEqEval prodLeSum cn c ir L.1 (fun i => (arithmeticActionIff.1 (hσ i)).1) hideal argumentInProof_399 f2 f3Impl
     (fun y m => (congrArg (evalIdentity_24 ⟨y, m⟩) e3Impl).symm.trans (RingHom.congr_fun (evalIdentityEqEval hσ ⟨y, m⟩) P))
     (fun z => p0 (Subtype.ext (funext fun y => z y y.2))) fun y m => by
       have := congrArg (evalIdentity_24 ⟨y, m⟩).toRingHom baseInProof_2

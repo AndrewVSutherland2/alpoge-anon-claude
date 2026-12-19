@@ -90,22 +90,22 @@ theorem powLeMul_13 (mulMemOfReal : MetricSpaceDistCondition) {r ρ : ℝ} (tend
         (S.mvPolynomialEqAeval (finsuppEqAdd w t) (arithmeticAllDegreesForm_4 j) P E).firstMoment = 0) :
     r * ((2 + K / 2) * ρ - 2 * (K + 2) - 4 * e - 1) - K * e ^ 2 - S.κ ≤ radius x.shiftByNegFirstMoment * r := by
   have hm : ArithmeticProofFramework.totalRank ((A.finrankBound P).M.Sub Unit) = 1 := (A.finrankBound P).mass
-  have aevalEqAlgebraMap := (S.cont P hP).aevalEqAlgebraMap E _ (arithmeticAllDegreesForm_4 j) (fun _ : Unit => false) (fun _ => true)
+  have argumentInProof_446 := (S.cont P hP).aevalEqAlgebraMap E _ (arithmeticAllDegreesForm_4 j) (fun _ : Unit => false) (fun _ => true)
       (K + 2) N u (P.2 s) valuationIdentity_2 frame
     (by rintro (_ | _) (_ | _) h <;> simp_all) (fun _ => lamBound_6 j) inj unit
   simp only [← map_intCast P.2, ← matrixIdentity_285, subEqCard_3, Finset.univ_unique,
-      Finset.sum_singleton] at aevalEqAlgebraMap
+      Finset.sum_singleton] at argumentInProof_446
   have hDistBound_18 : ∑ v, r * (r - dist (u v) (S.mvPolynomialEqAeval (finsuppEqAdd w (N v)) (arithmeticAllDegreesForm_4 j) P E)) - S.κ ≤
       conePairing (evalIdentity_7 P.1 (fun v => onePointAlgebraicClosure (N v : ZMod P.1)) u (onePointSubfield_2 (P.2 s)))
                (S.mvPolynomialEqAeval (finsuppEqAdd w s) (arithmeticAllDegreesForm_4 j) P E) :=
-    (hr 0).1 ▸ aevalEqAlgebraMap
+    (hr 0).1 ▸ argumentInProof_446
   have onePointInfinite := powLeDist_5 mulMemOfReal tendstoGtAtTop he (fun v => (hr (N v)).1) hy hd hu
-  have isOpenMemTarget := matrixLeDist (S.mvPolynomialEqAeval (finsuppEqAdd w s) (arithmeticAllDegreesForm_4 j) P E)
+  have argumentInProof_479 := matrixLeDist (S.mvPolynomialEqAeval (finsuppEqAdd w s) (arithmeticAllDegreesForm_4 j) P E)
     (evalIdentity_7 P.1 (fun v => onePointAlgebraicClosure (N v : ZMod P.1)) u (onePointSubfield_2 (P.2 s))) x
   have cs := (abs_le.1 (matrixLeMul x.shiftByNegFirstMoment (S.mvPolynomialEqAeval (finsuppEqAdd w s) (arithmeticAllDegreesForm_4 j) P E).shiftByNegFirstMoment)).2
   have c₂ := mul_le_mul_of_nonneg_left ((L2Filtration.rBound_2 hm _).trans_eq (hr s).1) (valueNonneg x.shiftByNegFirstMoment)
   rw [L2Filtration.matrixIdentity_23 hm, (hr s).2, mul_zero, sub_zero, matrixIdentity] at cs
-  rw [(hr s).1, dist_comm, matrixIdentity] at isOpenMemTarget
+  rw [(hr s).1, dist_comm, matrixIdentity] at argumentInProof_479
   linarith [mul_le_mul_of_nonneg_left hx tendstoGtAtTop.le]
 end ElimLogCondition
 open ElimLogCondition

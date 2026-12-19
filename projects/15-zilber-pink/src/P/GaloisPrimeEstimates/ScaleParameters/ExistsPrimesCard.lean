@@ -28,7 +28,7 @@ theorem existsPrimesCard (hH : NeZeroMeasurableConditionCondition) (hC : CardBel
       sc₁.lo = sc.lo → sc₁.Y = sc.Y → ParWidthFactorialBoundTestData c sc g →
     ∀ (q₀ : Nat.Primes), (q₀ : ℝ) ≤ sc.T →
     ∀ (σ : Type) [Fintype σ] [DecidableEq σ], (Fintype.card σ : ℝ) ≤ sc.T →
-    ∀ (L : ℕ) (finiteTypeEqSpec : σ → TowerConstantsImpl g L) (iA tA : σ → ℕ), g.K ≤ 2 * L →
+    ∀ (L : ℕ) (finiteTypeEqSpec : σ → AntitoneWindowProfile g L) (iA tA : σ → ℕ), g.K ≤ 2 * L →
       Real.exp (L * g.η) ≤ q₀ * (1 - 1 / sc.T) →
       (∀ α, L ≤ iA α ∧ iA α ≤ tA α ∧ tA α ≤ g.K) →
       (∀ α i, iA α ≤ i → i < tA α → (finiteTypeEqSpec α).finiteTypeEqSpec i = 1) → (∀ α i, tA α ≤ i → (finiteTypeEqSpec α).finiteTypeEqSpec i = 0) →
@@ -59,7 +59,7 @@ theorem existsPrimesCard (hH : NeZeroMeasurableConditionCondition) (hC : CardBel
   obtain ⟨c, hH'T_12, hC2Nonneg, hValuationBoundEqIteEqRight, hH'T_15⟩ : ∃ c : ℕ, c₀ ≤ c ∧ 20 * mvPolynomialBound + 20 ≤ c ∧ spanBoundSubmodule ≤ c ∧ cN ≤ c :=
     ⟨c₀ + spanBoundSubmodule + cN + 20 * mvPolynomialBound + 20, by omega, by omega, by omega, by omega⟩
   refine ⟨c, ?_⟩
-  intro w sc sc₁ g h1 hω hT he hτ hG hlo hY invLeInv q₀ hq₀ σ _ _ hσ L finiteTypeEqSpec iA tA hK expInProof_155 hIABound hft1Impl hValueEqZero_30 hLe_91
+  intro w sc sc₁ g h1 hω hT he hτ hG hlo hY invLeInv q₀ hq₀ σ _ _ hσ L finiteTypeEqSpec iA tA hK expInProof_155 hIABound hft1Impl argumentInProof_427 hLe_91
     n' b k z hn' hk hb absNormInProof_4 hLogLeZ_2 hzT adjoinMembership _ powIdentityMembership _ hqA coeffInProof_55 hnAdjoinMembership adjoinMembership_3 JB R DA basisDerivation_2 ε absoluteValueInProof_13 logHeightInProof_8 hR1 hPowBound_112 hDA hbal hε0 hSubMemPow
     Ps hPs s valuationSubringInProof_6 hs hValuationSubringBound_2 hValuationSubringNonneg_2
   rcases isEmpty_or_nonempty σ with valuationCondition_93 | hHahnSeriesDistinct
@@ -161,13 +161,13 @@ theorem existsPrimesCard (hH : NeZeroMeasurableConditionCondition) (hC : CardBel
   have hfB : ∀ α i, ((finiteTypeEqSpec α).cardBoundLeRfl (iA α)).f i ≤ sc'.n := by
     intro α i
     rw [hScH'Y_10]
-    simp only [TowerConstantsImpl.cardBoundLeRfl, TowerConstantsImpl.cardBound_2]
+    simp only [AntitoneWindowProfile.cardBoundLeRfl, AntitoneWindowProfile.cardBound_2]
     split_ifs
     · exact le_trans (Nat.sub_le _ _) (le_trans ((finiteTypeEqSpec α).anti (Nat.zero_le i)) (hLe_91 α))
     · exact Nat.zero_le _
   have hBelowEqBy : ∀ α, ((finiteTypeEqSpec α).cardBoundLeRfl (iA α)).BelowInProof (g.β * Real.exp (iA α * g.η)) := by
     intro α i _ _ hf
-    simp only [TowerConstantsImpl.cardBoundLeRfl] at hf
+    simp only [AntitoneWindowProfile.cardBoundLeRfl] at hf
     split_ifs at hf with hi
     · have : ((i : ℝ) + 1) * g.η ≤ (iA α : ℝ) * g.η :=
         mul_le_mul_of_nonneg_right (by exact_mod_cast Nat.succ_le_of_lt hi) g.hValuePos_2.le
@@ -296,7 +296,7 @@ theorem existsPrimesCard (hH : NeZeroMeasurableConditionCondition) (hC : CardBel
     le_trans (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ logInProof_149 (Nat.mul_le_mul_right _ hH'T_15)) (pow_nonneg hY0Impl _))
       hnAdjoinMembership
   have hMatrixBound_9 := fun α => hName w sc sc₁ g h1 hω hT he hτ hG hlo hY (ParWidthFactorialBoundTestData.mono cardInProof_126 invLeInv) q₀ hq₀ L (finiteTypeEqSpec α) (iA α)
-    (tA α) hK expInProof_155 (hIABound α).1 (hIABound α).2.1 (hIABound α).2.2 (hft1Impl α) (hValueEqZero_30 α) (hLe_91 α) (n' α) b k z (hn' α) (hk α)
+    (tA α) hK expInProof_155 (hIABound α).1 (hIABound α).2.1 (hIABound α).2.2 (hft1Impl α) (argumentInProof_427 α) (hLe_91 α) (n' α) b k z (hn' α) (hk α)
     hPowIdentity_204 (hPowIdentity_319 α) hLogLeZ_2 hzT (adjoinMembership α) powIdentityMembership (hqA α) coeffInProof_55 hPowIdentity_217 (adjoinMembership_3 α) (JB α)
   choose S hS using hMatrixBound_9
   set r : ℝ≥0 := (⌈sc.T ^ 3⌉₊ : ℝ≥0) with hr

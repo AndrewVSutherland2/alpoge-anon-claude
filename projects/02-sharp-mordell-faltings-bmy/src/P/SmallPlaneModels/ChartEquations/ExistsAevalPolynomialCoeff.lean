@@ -183,10 +183,10 @@ private theorem fieldIdentityInl_4 (hlc : C.coeffInProof_15 A B ≠ 0) :
       rw [hAnalyticOrderAtIdentity, ← ha0, mul_zero]
     · have hNdImpl : CoeffCondition_5 s.σ.irredInProof den := by
         obtain ⟨N, hN, hT⟩ := C.existsCoeffCondition A B 0
-        rwa [DegreeLtDegreeAevalAevalReduction.isomorphicImpl C A hden hN]
+        rwa [DegreeLtDegreeAevalAevalReduction.unique C A hden hN]
       have hNBound_4 : CoeffCondition_5 s.σ.irredInProof num := by
         obtain ⟨N, hN, hT⟩ := C.existsCoeffCondition A B 1
-        rwa [DegreeLtDegreeAevalAevalReduction.isomorphicImpl C A hnum hN]
+        rwa [DegreeLtDegreeAevalAevalReduction.unique C A hnum hN]
       have hW := CoeffCondition_5.arithmeticGt ((C.rangeInProof A).coeffCondition_5 hg) hNdImpl hNBound_4
       have hJvImpl := hvalImpl (arithmeticGt (C.G A) den num)
       rw [← hJImpl] at hJvImpl

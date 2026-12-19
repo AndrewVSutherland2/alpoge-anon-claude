@@ -47,9 +47,9 @@ theorem jInvEqModularForm_2 (W : WeierstrassCurve F) (hΔ : W.Δ ≠ 0) (φ : F 
     have h1 := finCasesEq_14 W φ
     rw [h4, h6Impl, ModularForm.discriminant_eq_E₄_cube_sub_E₆_sq] at *
     linear_combination h1 / 1728
-  have hValueNeZero_15 : φ W.Δ ≠ 0 := (map_ne_zero φ).2 hΔ
+  have argumentInProof_429 : φ W.Δ ≠ 0 := (map_ne_zero φ).2 hΔ
   have hd : ModularForm.discriminant τ ≠ 0 := by
-    intro h; rw [h, mul_zero] at hD; exact hValueNeZero_15 hD
+    intro h; rw [h, mul_zero] at hD; exact argumentInProof_429 hD
   rw [jInv, map_div₀, map_pow, hD, h4]
   field_simp
 
@@ -79,13 +79,13 @@ theorem oneBound_9 {x : F} (h : ∀ w : HeightOneSpectrum (𝓞 F), w.valuation 
   exact_mod_cast (WithZeroMulInt.toNNReal_le_one_iff (HeightOneSpectrum.one_lt_absNorm_nnreal _)).2 (h _)
 
 theorem valuationValuationLeOne_2 (argumentInProof_10 : NumberFieldWeierstrassCurveCondition_57) (W : WeierstrassCurve F) {p : ℕ}
-    (w : HeightOneSpectrum (𝓞 F)) (hΔ : W.Δ ≠ 0) (hp : p.Prime) (memComplSingletonIff : 20 ≤ p)
+    (w : HeightOneSpectrum (𝓞 F)) (hΔ : W.Δ ≠ 0) (hp : p.Prime) (argumentInProof_436 : 20 ≤ p)
     (hd : 2 * finrank ℚ F + 1 < p) (hN : CorollariesCondition_9 W p)
     (hj : 1 < w.valuation F (jInv W)) (hvImpl : w.valuation F (p : F) ≠ 1) : False := by
   have hle : w.valuation F (p : F) ≤ 1 := by
     simpa using w.valuation_le_one (K := F) (p : 𝓞 F)
   have hlt := lt_of_le_of_ne hle hvImpl
-  have h1 := argumentInProof_10 F W p w hΔ hp memComplSingletonIff hd hN hlt
+  have h1 := argumentInProof_10 F W p w hΔ hp argumentInProof_436 hd hN hlt
   have h2 := vAddLeFinrank_2 w hp hlt
   have h3 : vAdd w (jInv W) ≤ -1 := by
     have h0 : w.valuation F (jInv W) ≠ 0 := ne_of_gt (lt_trans zero_lt_one hj)
@@ -93,7 +93,7 @@ theorem valuationValuationLeOne_2 (argumentInProof_10 : NumberFieldWeierstrassCu
     rw [WithZero.log_one] at h4
     unfold vAdd
     omega
-  have hp2 : (20 : ℤ) ≤ p := by exact_mod_cast memComplSingletonIff
+  have hp2 : (20 : ℤ) ≤ p := by exact_mod_cast argumentInProof_436
   have hd' : 2 * (finrank ℚ F : ℤ) + 1 < p := by exact_mod_cast hd
   have hP : (0 : ℤ) ≤ (p : ℤ) ^ 2 - 1 := by nlinarith
   nlinarith [mul_le_mul_of_nonneg_left h3 hP]
@@ -154,13 +154,13 @@ theorem zModIdentity_46 {p : ℕ} [Fact p.Prime] (ρ : SL(2, ZMod p) →* Matrix
   simp only [zMod_13, Finset.sum_mul, mul_assoc]
 
 theorem zModIdentity_211 {p n s k : ℕ} [Fact p.Prime] (hMod : PrimeZModCondition_6) {κ : (Fin 3 → ℤ) → ℤ}
-    {ρ : SL(2, ZMod p) →* Matrix (ZMod p) (ZMod p) ℂ} (memComplSingletonIff : 20 ≤ p) (hT : CorollariesCondition_3 p n s k)
+    {ρ : SL(2, ZMod p) →* Matrix (ZMod p) (ZMod p) ℂ} (argumentInProof_436 : 20 ≤ p) (hT : CorollariesCondition_3 p n s k)
     (hS : ZMODIsCoprimeCondition n κ) (hW : SubringZModCondition ρ) (τ : ℍ) :
     zMod_13 ρ (-1) (expInProof_4 κ τ) = expInProof_4 κ τ := by
   have hk : Even k := by
     rcases hT.2.2 with ⟨-, -, rfl⟩ | ⟨-, -, rfl⟩ <;> decide
   funext x
-  have h := (hMod p n s k κ ρ memComplSingletonIff hT hS hW).1 (-1) τ x
+  have h := (hMod p n s k κ ρ argumentInProof_436 hT hS hW).1 (-1) τ x
   have hη : ModularForm.eta τ ^ s ≠ 0 := pow_ne_zero _ (ModularForm.eta_ne_zero τ.2)
   have hl : ((fun τ ↦ dualInProof κ s τ x) ∣[(k : ℤ)] (-1 : SL(2, ℤ))) τ = dualInProof κ s τ x := by
     have hd : denom (SpecialLinearGroup.toGL (-1 : SL(2, ℤ))) (τ : ℂ) = -1 := by
@@ -182,7 +182,7 @@ end NumberFieldWeierstrassCurveCondition_100
 open NumberFieldWeierstrassCurveCondition_100 in
 theorem pBoundPrime : NumberFieldWeierstrassCurveCondition_100 := by
   intro onePointData argumentInProof_10 hValueNonneg_34 hMod intermediateFieldInProof_131 F _ _ W p n s k _ κ ρ hΔ hFieldTermLeMul hd hN hT hS hW
-  have memComplSingletonIff := pBound_8 hFieldTermLeMul
+  have argumentInProof_436 := pBound_8 hFieldTermLeMul
   have hp : p.Prime := Fact.out
   by_cases valuationWithZero_4 : ∃ w : HeightOneSpectrum (𝓞 F), 1 < w.valuation F (jInv W)
   · obtain ⟨w, hw⟩ := valuationWithZero_4
@@ -193,7 +193,7 @@ theorem pBoundPrime : NumberFieldWeierstrassCurveCondition_100 := by
         (powDistinct_27 W hΔ (ι.comp (algebraMap F _)))
       exact ⟨ι, τ, μ, hτ, hM, fun J hJImpl ↦ onePointData p n s k κ ρ J F (ι.comp (algebraMap F _)) (jInv W) τ w
         hFieldTermLeMul hT hS hW hJImpl (jInvEqModularForm_2 W hΔ (ι.comp (algebraMap F _)) τ μ hM) hw hvImpl⟩
-    · exact (valuationValuationLeOne_2 argumentInProof_10 W w hΔ hp memComplSingletonIff hd hN hw hvImpl).elim
+    · exact (valuationValuationLeOne_2 argumentInProof_10 W w hΔ hp argumentInProof_436 hd hN hw hvImpl).elim
   · push Not at valuationWithZero_4
     by_cases finsuppSingle_53 : ∀ σ : F →+* ℂ, log (max 1 ‖σ (jInv W)‖) ≤ 7 * log p ^ 20 + 100
     · exact Or.inl ((heightLogHeight valuationWithZero_4 finsuppSingle_53).trans (tagLePow (logBound_523 hFieldTermLeMul)))
@@ -201,11 +201,11 @@ theorem pBoundPrime : NumberFieldWeierstrassCurveCondition_100 := by
       push Not at finsuppSingle_53
       obtain ⟨σ, hσ⟩ := finsuppSingle_53
       obtain ⟨ι, hι⟩ := appEqRel σ
-      obtain ⟨τ, μ, hτ, hM, -, differentiableOnEqExp⟩ := hMod (σ W.c₄) (σ W.c₆) (powDistinct_27 W hΔ σ)
-      rw [← powNeJInv] at differentiableOnEqExp
+      obtain ⟨τ, μ, hτ, hM, -, argumentInProof_397⟩ := hMod (σ W.c₄) (σ W.c₆) (powDistinct_27 W hΔ σ)
+      rw [← powNeJInv] at argumentInProof_397
       have himImpl : log p ^ 20 ≤ τ.im := by linarith
       refine ⟨ι, τ, μ, hτ, by rw [hι, hι]; exact hM, fun J hJImpl ↦ ?_⟩
-      exact hValueNonneg_34 p n κ ρ J τ hFieldTermLeMul hT.1 hS hW (mulEqOne_118 ρ) (zModIdentity_211 intermediateFieldInProof_131 memComplSingletonIff hT hS hW τ)
+      exact hValueNonneg_34 p n κ ρ J τ hFieldTermLeMul hT.1 hS hW (mulEqOne_118 ρ) (zModIdentity_211 intermediateFieldInProof_131 argumentInProof_436 hT hS hW τ)
         hJImpl hτ himImpl
 
 end Arithmetic.Variants.ModularFormHeights

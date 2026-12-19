@@ -301,7 +301,7 @@ theorem topBot_8 : TypConditionCondition_4 := by
     refine le_trans ?_ hByIdentity_110
     rw [Fintype.card_sum]
     gcongr
-  have key : ∀ N : ℤ, ∃ g : subgroupEquiv, |(N : ℝ)| ≤ Real.exp Y → ∃ φ, subalgebraMvPolynomial (submoduleInProof_21 g Z) (eNNRealIdentity φ Z) L.π ∧
+  have key : ∀ N : ℤ, ∃ g : mixedRenamingGroup, |(N : ℝ)| ≤ Real.exp Y → ∃ φ, subalgebraMvPolynomial (submoduleInProof_21 g Z) (eNNRealIdentity φ Z) L.π ∧
       TopBotCondition φ (inlInr_4 w w')
         (matrixInProof_31 (Sum.inl ∘ top) (Sum.inr ∘ bot) (fun _ => (N : A.idealMvPowerSeries)) (inlInr_4 w w')) := by
     intro N
@@ -434,7 +434,7 @@ namespace Arithmetic.AllDegreesForm.GaussianGeometryMethod.BoundedDegreeImpl
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricAction IsCompleteCAT0
 
 theorem lawClose : TypConditionCondition_6 := by
-  intro A q ι _ y y' h u g c m G r δ a b law hr hu isOpenMemTarget close algebraMapPrimrecSucc
+  intro A q ι _ y y' h u g c m G r δ a b law hr hu argumentInProof_479 close algebraMapPrimrecSucc
   have hm : ArithmeticProofFramework.totalRank (A.M.Sub Unit) = 1 := A.eNNRealLeMetric
   have tendstoGtAtTop : 0 ≤ r := hr ▸ valueNonneg _
   have smul : ∀ (t : ℝ≥0) (x : A.M.F) n, (A.natDegreeNeEval_2 q).b (t • x) n = t * (A.natDegreeNeEval_2 q).b x n :=
@@ -462,7 +462,7 @@ theorem lawClose : TypConditionCondition_6 := by
     rw [L2Filtration.eqOrNeFieldSimpEq, matrixIdentity_2, matrixEqPow, norm, NNReal.coe_natCast] at own
     rw [norm] at existsMatrixFull
     have low : m * (r ^ 2 - δ * r) ≤ (A.natDegreeNeEval_2 q).b (g i • y) ((A.natDegreeNeEval_2 q).isUnitIffEval ((m : ℝ≥0) • y)) := by
-      linarith [mul_le_mul_of_nonneg_left (isOpenMemTarget i) tendstoGtAtTop]
+      linarith [mul_le_mul_of_nonneg_left (argumentInProof_479 i) tendstoGtAtTop]
     have := (abs_le.1 (evalBoundInProof _ _ _ (hu i))).1
     rw [smul] at this
     linarith [mul_le_mul_of_nonneg_left low (c i).coe_nonneg]

@@ -3,7 +3,7 @@ import P.AbcPolynomialMethod.NullSpaceVanishing.EvalDistinctCardCondition
 
 open scoped NNReal BigOperators
 noncomputable section
-namespace Arithmetic.E.ConstantHAbcStatementCondition
+namespace Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 open ArithmeticProofFramework MvPolynomial ConstantTuple
 
 section valuationBound_9
@@ -54,4 +54,4 @@ def MvPolynomialPrimeCondition_13 : Prop := ∀ (ι κ φ : Type) [Fintype ι] [
       (eisensteinSeriesUpperHalfPlane (s := s) (k := k) n z ρ (fun j f => X (pl j f)) v)) ∧
     ∀ c, (p : ℤ) ^ n ∣ eval z (ρ c)
 
-end Arithmetic.E.ConstantHAbcStatementCondition
+end Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget

@@ -274,7 +274,7 @@ private theorem aevalEqEval_27 (M : ℕ) (τ : Matrix (Fin g) (Fin g) ℂ)
   | add p q hp hq => simp [hp, hq]
   | mul_X p c hp => simp [hp, chartDomain_2, expInProof_109]
 
-theorem mulPosDvd_3 : MatrixSiegelCondition_78 := by
+theorem mulPosDvd_3 : RegularAtPointOfAnalyticDivisibility := by
   intro hAn overIndep_2 hDiv g
   obtain ⟨M₁, hM₁, overIndep_2⟩ := overIndep_2 g
   obtain ⟨M₂, hM₂, hDiv⟩ := hDiv g
@@ -345,7 +345,7 @@ theorem mulPosDvd_3 : MatrixSiegelCondition_78 := by
     change aeval (chartDomain_2 M τ b) Ps _ * _ = aeval (chartDomain_2 M τ b) Pt _ * _
       at this
     simpa only [aevalEqEval_27] using this
-  have hValueEqZero_27 : eval (expInProof_109 M τ b z₀) ComapIdentityIsGaloisCondition ≠ 0 := by
+  have argumentInProof_426 : eval (expInProof_109 M τ b z₀) ComapIdentityIsGaloisCondition ≠ 0 := by
     have := hu0
     rw [hAsIdealIff, aevalEqEval_27] at this
     exact this
@@ -419,7 +419,7 @@ theorem mulPosDvd_3 : MatrixSiegelCondition_78 := by
       mul_zero, Finset.sum_const_zero, add_zero, map_monomial, map_one]
     rw [Finset.sum_coe_sort ComapIdentityIsGaloisCondition.support (fun d => ComapIdentityIsGaloisCondition.coeff d *
       eval (expInProof_109 M τ b z₀) (monomial d 1)), ← evalEqSupport_5]
-    exact hValueEqZero_27
+    exact argumentInProof_426
   obtain ⟨v', hu', huv'⟩ := huv'
   refine ⟨v', u', hu', mul_left_cancel₀ elimInProof_170 ?_⟩
   have h := congrArg Subtype.val huv'

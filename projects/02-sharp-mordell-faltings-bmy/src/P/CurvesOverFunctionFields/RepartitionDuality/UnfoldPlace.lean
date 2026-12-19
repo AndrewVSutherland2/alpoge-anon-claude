@@ -165,14 +165,14 @@ theorem unfoldPlace : PlaceConditionCondition_15 := by
     have hlowImpl : ∀ i < P.valuationIdentity f, P.aevalEqZero_4 z i f = 0 := fun i hi => by
       unfold PlaceImpl.aevalEqZero_4
       simp only [hi, ↓reduceIte]
-    by_cases rEqZero : f = 0
+    by_cases argumentInProof_438 : f = 0
     · have hcoefImpl : ∀ i, P.aevalEqZero_4 z i f = 0 := fun i => by
         unfold PlaceImpl.aevalEqZero_4
         split_ifs
         · rfl
-        · rw [rEqZero, IcoSubsetIcoLeftInsertIcoAddOneTheory.valueEqZero_380 P hM hA hC hV]
+        · rw [argumentInProof_438, IcoSubsetIcoLeftInsertIcoAddOneTheory.valueEqZero_380 P hM hA hC hV]
           simpa using P.algebraMapEqC hM hA hC hV (0 : k)
-      have hsum := hf.symm.trans rEqZero
+      have hsum := hf.symm.trans argumentInProof_438
       refine ⟨fun i _ => hcoefImpl i, fun i hi => ?_⟩
       rw [hcoefImpl i, eq_comm]
       exact IcoSubsetIcoLeftInsertIcoAddOneTheory.subEqIco P hM hA hC hz c hg (N - m).toNat m N
@@ -180,9 +180,9 @@ theorem unfoldPlace : PlaceConditionCondition_15 := by
     · have hgeImpl : P.oneLeFinrank m f := by
         rw [hf]
         exact IcoSubsetIcoLeftInsertIcoAddOneTheory.sumMemIco P hM hA hC hz c hg hmN
-      have hm : m ≤ P.valuationIdentity f := (P.valuationIdentityIff rEqZero).mp hgeImpl
+      have hm : m ≤ P.valuationIdentity f := (P.valuationIdentityIff argumentInProof_438).mp hgeImpl
       refine ⟨fun i hi => hlowImpl i (by omega), fun i hi => ?_⟩
-      obtain ⟨g', hg', hexpImpl⟩ := IcoSubsetIcoLeftInsertIcoAddOneTheory.analyticOnNhdLeDeriv P hM hV hz rEqZero hm N
+      obtain ⟨g', hg', hexpImpl⟩ := IcoSubsetIcoLeftInsertIcoAddOneTheory.analyticOnNhdLeDeriv P hM hV hz argumentInProof_438 hm N
       have hdiff : (∑ j ∈ Finset.Ico m N, algebraMap k F (P.aevalEqZero_4 z j f - c j) * z ^ j) +
           z ^ N * (g' - g) = 0 := by
         have h : (∑ j ∈ Finset.Ico m N, algebraMap k F (P.aevalEqZero_4 z j f - c j) * z ^ j) +

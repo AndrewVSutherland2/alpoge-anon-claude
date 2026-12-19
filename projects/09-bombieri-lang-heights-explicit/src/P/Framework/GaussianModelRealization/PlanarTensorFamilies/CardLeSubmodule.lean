@@ -12,9 +12,9 @@ namespace ArithmeticProofFramework.FlatRealization
 
 open BlankFlatTheory in
 theorem cardLeSubmodule (F : Flat) {S C : Type} {𝒰 : Filter S} [𝒰.NeBot] {𝒜 : S → Type} [∀ σ, Fintype (𝒜 σ)]
-    (hA : ∀ᶠ σ in 𝒰, Nonempty (𝒜 σ)) {u : C → ∀ σ, mvPolynomialMatrix (𝒜 σ)} (hu : TendstoIdealMembershipCondition 𝒰 u) {c₀ : C}
+    (hA : ∀ᶠ σ in 𝒰, Nonempty (𝒜 σ)) {u : C → ∀ σ, PlanarTensorFamily (𝒜 σ)} (hu : LabelRadiusTendstoZero 𝒰 u) {c₀ : C}
     (h₀ : ∀ᶠ σ in 𝒰, (u c₀ σ).MvPolynomialLenData) {h s : ℝ} (hh : 0 < h) (hs : h < s) {comapInProof_2 submoduleInProof_2 : CardMonoCondition C Unit}
-    (ValuationMatrixCondition : TagMatrixCondition_3 F 𝒰 h u (fun _ σ => mvPolynomialMatrix.subInProof_9 (𝒜 σ)) comapInProof_2) (HsImpl : TagMatrixCondition_3 F 𝒰 s u (fun _ σ => mvPolynomialMatrix.subInProof_9 (𝒜 σ)) submoduleInProof_2)
+    (ValuationMatrixCondition : TagMatrixCondition_3 F 𝒰 h u (fun _ σ => PlanarTensorFamily.subInProof_9 (𝒜 σ)) comapInProof_2) (HsImpl : TagMatrixCondition_3 F 𝒰 s u (fun _ σ => PlanarTensorFamily.subInProof_9 (𝒜 σ)) submoduleInProof_2)
     {ι ρ : Type} [Fintype ι] [Fintype ρ] [DecidableEq ρ] (a : ι → Tag C) (v : Matrix ρ ι ℚ) :
     (Fintype.card ρ : ℝ) ≤ submoduleInProof_2.N (fun _ : ρ => ⟨(), 0⟩) (fun i => ⟨(a i).c, h / s * (a i).h⟩) v +
       (Fintype.card ρ : ℝ) ^ (1 - h / s) *
@@ -42,9 +42,9 @@ theorem cardLeSubmodule (F : Flat) {S C : Type} {𝒰 : Filter S} [𝒰.NeBot] {
   have hBs := HsImpl (fun _ : ρ => ⟨(), 0⟩) (fun i => ⟨(a i).c, h / s * (a i).h⟩) v
   have hw : ∀ x : ℝ, s * (h / s * x) = h * x := fun x => by field_simp
   simp only [hw] at hBs
-  have hR : Tendsto (fun σ => ∑ i, (u (a i).c σ).idealMembership) 𝒰 (𝓝 0) := by
+  have hR : Tendsto (fun σ => ∑ i, (u (a i).c σ).labelRadius) 𝒰 (𝓝 0) := by
     simpa using tendsto_finsetSum univ fun i _ => hu (a i).c
-  have hG : Tendsto (fun σ => s + Real.pi * ∑ i, (u (a i).c σ).idealMembership) 𝒰 (𝓝 s) := by
+  have hG : Tendsto (fun σ => s + Real.pi * ∑ i, (u (a i).c σ).labelRadius) 𝒰 (𝓝 s) := by
     simpa using (hR.const_mul Real.pi).const_add s
   refine powBoundInProof_335 (discriminantDerivTendsto := comapInProof_2.N (fun _ : ρ => ⟨(), 0⟩) a v) hh hs0 (by exact_mod_cast Fintype.card_pos) hp0
     fun n => ?_
@@ -52,10 +52,10 @@ theorem cardLeSubmodule (F : Flat) {S C : Type} {𝒰 : Filter S} [𝒰.NeBot] {
     (tendsto_const_nhds.div hG hs0.ne').rexp) (tendstoGtLog_3 hh hs0 _ p n hR hG hBs hB) ?_
   filter_upwards [hA, h₀, (hY.sub hB).eventually_lt_const hp] with σ hσ hplImpl hlt
   refine expLeBound F (fun i => (u (a i).c σ).up (h * (a i).h)) v hh hs.le
-    (sum_nonneg fun i _ => mvPolynomialMatrix.valueNonneg_30 _)
-    (fun i => single_le_sum (f := fun i => (u (a i).c σ).idealMembership) (fun i _ => mvPolynomialMatrix.valueNonneg_30 _) (mem_univ i)) le_rfl hp0
+    (sum_nonneg fun i _ => PlanarTensorFamily.valueNonneg_30 _)
+    (fun i => single_le_sum (f := fun i => (u (a i).c σ).labelRadius) (fun i _ => PlanarTensorFamily.valueNonneg_30 _) (mem_univ i)) le_rfl hp0
     (by simp) (by simp) ?_ (sub_lt_iff_lt_add'.1 hlt).le n
   rintro (i | r)
-  exacts [mvPolynomialMatrix.ZXCondition.reflImpl _, hplImpl.2.up (mul_zero h).ge]
+  exacts [PlanarTensorFamily.ZXCondition.reflImpl _, hplImpl.2.up (mul_zero h).ge]
 
 end ArithmeticProofFramework.FlatRealization

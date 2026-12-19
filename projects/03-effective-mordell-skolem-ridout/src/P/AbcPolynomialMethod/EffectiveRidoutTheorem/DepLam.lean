@@ -105,19 +105,19 @@ end Degrees
 
 section Relation
 
-def inlInProof_47 (d R : ℕ) : ArithmeticRothCarrier R → ℕ := fun l =>
+def inlInProof_47 (d R : ℕ) : RadicalSystemVar R → ℕ := fun l =>
   if l = Sum.inl 2 then d else if l = Sum.inl 0 ∨ l = Sum.inl 1 then 1 else 0
 
-def inlInProof_54 (R : ℕ) : ArithmeticRothCarrier R → ℕ := fun l =>
+def inlInProof_54 (R : ℕ) : RadicalSystemVar R → ℕ := fun l =>
   if l = Sum.inl 0 ∨ l = Sum.inl 1 ∨ l = Sum.inl 2 then 0 else 1
 
-theorem lEqInl {R : ℕ} {l : ArithmeticRothCarrier R} (h : (inlInProof_54 R l : ℝ) = 0) :
+theorem lEqInl {R : ℕ} {l : RadicalSystemVar R} (h : (inlInProof_54 R l : ℝ) = 0) :
     l = Sum.inl 0 ∨ l = Sum.inl 1 ∨ l = Sum.inl 2 := by
   by_contra hc
   simp only [inlInProof_54, if_neg hc] at h
   norm_num at h
 
-theorem isWeightedHomogeneousRename_2 {R c e : ℕ} (w : ArithmeticRothCarrier R → ℕ)
+theorem isWeightedHomogeneousRename_2 {R c e : ℕ} (w : RadicalSystemVar R → ℕ)
     (hxy : ∀ i, w (inlCastSucc R i) = c) {F : MvPolynomial (Fin 2) ℤ}
     (hF : IsWeightedHomogeneous (fun _ => c) F e) : IsWeightedHomogeneous w (rename (inlCastSucc R) F) e := by
   classical
@@ -133,19 +133,19 @@ theorem isWeightedHomogeneousRename_2 {R c e : ℕ} (w : ArithmeticRothCarrier R
     ← hF (mem_support_iff.1 ha), Finsupp.weight_apply]
   exact Finsupp.sum_congr fun i _ => by rw [hxy i]
 
-theorem isWeightedHomogeneousInl_2 {R c e : ℕ} (w : ArithmeticRothCarrier R → ℕ) (hm : w (Sum.inl 2) = e)
+theorem isWeightedHomogeneousInl_2 {R c e : ℕ} (w : RadicalSystemVar R → ℕ) (hm : w (Sum.inl 2) = e)
     (hxy : ∀ i, w (inlCastSucc R i) = c) {F : MvPolynomial (Fin 2) ℤ}
     (hF : IsWeightedHomogeneous (fun _ => c) F e) :
     IsWeightedHomogeneous w (mvPolynomialInProof_121 F R (Sum.inl 0)) e := by
   have h0 : mvPolynomialInProof_121 F R (Sum.inl 0) = X (Sum.inl 2) - rename (inlCastSucc R) F := rfl
   rw [h0]
-  have hX : IsWeightedHomogeneous w (X (Sum.inl 2) : MvPolynomial (ArithmeticRothCarrier R) ℤ) e := by
+  have hX : IsWeightedHomogeneous w (X (Sum.inl 2) : MvPolynomial (RadicalSystemVar R) ℤ) e := by
     rw [← hm]
     exact isWeightedHomogeneous_X ℤ w _
   exact hX.sub (isWeightedHomogeneousRename_2 w hxy hF)
 
 theorem inlIdentity_117 {p : ℕ} [Fact p.Prime] {n d R j : ℕ} {F : MvPolynomial (Fin 2) ℤ}
-    (hF : F.IsHomogeneous d) (hj : j < n) {a : ProjectiveVarietiesCondition fun _ : ArithmeticRothCarrier R => n}
+    (hF : F.IsHomogeneous d) (hj : j < n) {a : ProjectiveVarietiesCondition fun _ : RadicalSystemVar R => n}
     (ha : a ∈ ((subfieldInProof_19 p n R F (Sum.inl 0)).coeff j).support) :
     asIdealEqP p (fun l => (inlInProof_47 d R l : ℝ)) a = (d : ℝ) * (p : ℝ) ^ (j + 1) / (p : ℝ) ^ n ∧
       asIdealEqP p (fun l => (inlInProof_54 R l : ℝ)) a = 0 := by
@@ -157,9 +157,9 @@ theorem inlIdentity_117 {p : ℕ} [Fact p.Prime] {n d R j : ℕ} {F : MvPolynomi
     fin_cases i <;> simp [inlInProof_54, inlCastSucc]
   have hF0 : IsWeightedHomogeneous (fun _ => (0 : ℕ)) F 0 := fun b _ => by
     simp [Finsupp.weight_apply, Finsupp.sum]
-  have h1 := submoduleDepMemRestrictSupportIff p (ArithmeticRothCarrier R) (inlInProof_47 d R) n d j (mvPolynomialInProof_121 F R (Sum.inl 0))
+  have h1 := submoduleDepMemRestrictSupportIff p (RadicalSystemVar R) (inlInProof_47 d R) n d j (mvPolynomialInProof_121 F R (Sum.inl 0))
     (isWeightedHomogeneousInl_2 (inlInProof_47 d R) (by simp [inlInProof_47]) hx hF) hj
-  have h2 := submoduleDepMemRestrictSupportIff p (ArithmeticRothCarrier R) (inlInProof_54 R) n 0 j (mvPolynomialInProof_121 F R (Sum.inl 0))
+  have h2 := submoduleDepMemRestrictSupportIff p (RadicalSystemVar R) (inlInProof_54 R) n 0 j (mvPolynomialInProof_121 F R (Sum.inl 0))
     (isWeightedHomogeneousInl_2 (inlInProof_54 R) (by simp [inlInProof_54]) hx0 hF0) hj
   refine ⟨depIffSupport_2.1 h1 a ha, ?_⟩
   have := depIffSupport_2.1 h2 a ha
@@ -173,12 +173,12 @@ theorem lamSubmodule_5 : PrimeMvPolynomialCondition_63 := by
   obtain ⟨algebraMapInProof_155, hg⟩ := Submodule.mem_inf.1 hQ
   obtain ⟨hE, hmgImpl⟩ := Submodule.mem_inf.1 algebraMapInProof_155
   have hd' : (1 : ℝ) ≤ d := by exact_mod_cast hd
-  obtain ⟨hw0, hw1, hw2Impl, hPowIdentity_11⟩ : arithmeticRoth_45 d none = d ∧ arithmeticRoth_45 d (some 0) = 1 ∧ arithmeticRoth_45 d (some 1) = 1 ∧
-      arithmeticRoth_45 d (some 2) = d := by simp [arithmeticRoth_45]
-  obtain ⟨hm0, hm1, hm2Impl, hMBound⟩ : arithmeticRoth_55 none = 1 ∧ arithmeticRoth_55 (some 0) = 0 ∧ arithmeticRoth_55 (some 1) = 0 ∧
-      arithmeticRoth_55 (some 2) = 1 := by simp [arithmeticRoth_55]
-  obtain ⟨hg0, hg1, hg2, hg3⟩ : arithmeticRoth_65 none = 1 ∧ arithmeticRoth_65 (some 0) = 0 ∧ arithmeticRoth_65 (some 1) = 0 ∧
-      arithmeticRoth_65 (some 2) = 0 := by simp [arithmeticRoth_65]
+  obtain ⟨hw0, hw1, hw2Impl, hPowIdentity_11⟩ : weightDNoneTwo d none = d ∧ weightDNoneTwo d (some 0) = 1 ∧ weightDNoneTwo d (some 1) = 1 ∧
+      weightDNoneTwo d (some 2) = d := by simp [weightDNoneTwo]
+  obtain ⟨hm0, hm1, hm2Impl, hMBound⟩ : weightNoneTwo none = 1 ∧ weightNoneTwo (some 0) = 0 ∧ weightNoneTwo (some 1) = 0 ∧
+      weightNoneTwo (some 2) = 1 := by simp [weightNoneTwo]
+  obtain ⟨hg0, hg1, hg2, hg3⟩ : weightNone none = 1 ∧ weightNone (some 0) = 0 ∧ weightNone (some 1) = 0 ∧
+      weightNone (some 2) = 0 := by simp [weightNone]
   have hr0 : (inlInProof_47 d R (Sum.inl 0) : ℝ) = 1 := by simp [inlInProof_47]
   have hr1 : (inlInProof_47 d R (Sum.inl 1) : ℝ) = 1 := by simp [inlInProof_47]
   have hr2Impl : (inlInProof_47 d R (Sum.inl 2) : ℝ) = d := by simp [inlInProof_47]
@@ -199,7 +199,7 @@ theorem lamSubmodule_5 : PrimeMvPolynomialCondition_63 := by
     rw [hT, hg0, hg1, hg2, hg3] at h3
     refine ⟨_, _, _, _, by positivity, by positivity, by positivity, by positivity, by linarith, by linarith,
       by linarith, hT⟩
-  have hrel : ∀ (j : ℕ) (hj : j < n) (a : ProjectiveVarietiesCondition fun _ : ArithmeticRothCarrier R => n),
+  have hrel : ∀ (j : ℕ) (hj : j < n) (a : ProjectiveVarietiesCondition fun _ : RadicalSystemVar R => n),
       a ∈ ((subfieldInProof_19 p n R F (Sum.inl 0)).coeff j).support →
       asIdealEqP p (fun l => (inlInProof_47 d R l : ℝ)) a = (d : ℝ) * (p : ℝ) ^ (j + 1) / (p : ℝ) ^ n ∧
         asIdealEqP p (fun l => (inlInProof_54 R l : ℝ)) a = 0 :=
@@ -207,7 +207,7 @@ theorem lamSubmodule_5 : PrimeMvPolynomialCondition_63 := by
   rw [subfieldInProof_50]
   refine Submodule.mem_inf.2 ⟨Submodule.mem_inf.2 ⟨?_, ?_⟩, ?_⟩
   ·
-    refine aevalMemDep (ω := arithmeticRoth_45 d) ?_ (depIffSupport.2 fun a ha => (depIffSupport_2.1 hE a ha).le)
+    refine aevalMemDep (ω := weightDNoneTwo d) ?_ (depIffSupport.2 fun a ha => (depIffSupport_2.1 hE a ha).le)
     rintro ⟨⟨_ | i, j⟩, hj⟩
     · refine depIffSupport.2 fun a ha => ?_
       obtain ⟨h1, h2⟩ := hrel j hj a ha
@@ -219,16 +219,16 @@ theorem lamSubmodule_5 : PrimeMvPolynomialCondition_63 := by
           · rw [hr2Impl]; exact hd') h2
       rw [h1] at hle
       refine hle.trans (le_of_eq ?_)
-      show (d : ℝ) * (p : ℝ) ^ (j + 1) / (p : ℝ) ^ n = arithmeticRoth_45 d none * ((p : ℝ) ^ (j + 1) / (p : ℝ) ^ n)
+      show (d : ℝ) * (p : ℝ) ^ (j + 1) / (p : ℝ) ^ n = weightDNoneTwo d none * ((p : ℝ) ^ (j + 1) / (p : ℝ) ^ n)
       rw [hw0]
       ring
     · refine depMemSubmoduleDep_23 (mul_le_mul_of_nonneg_right ?_ (valuePos_16 _).le)
-      show (1 : ℝ) ≤ arithmeticRoth_45 d (some i)
-      have a2 : (1 : ℝ) ≤ arithmeticRoth_45 d (some 2) := by rw [hPowIdentity_11]; exact hd'
+      show (1 : ℝ) ≤ weightDNoneTwo d (some i)
+      have a2 : (1 : ℝ) ≤ weightDNoneTwo d (some 2) := by rw [hPowIdentity_11]; exact hd'
       fin_cases i <;> first | exact hw1.ge | exact hw2Impl.ge | exact a2
   ·
-    refine aevalMemDep (ω := fun l => (1 + s) * lam * arithmeticRoth_45 d l - lam * ((1 + s) * d - M) * arithmeticRoth_55 l +
-      lam * ((1 + s) * d - M) * arithmeticRoth_65 l) ?_ (depIffSupport.2 fun a ha => ?_)
+    refine aevalMemDep (ω := fun l => (1 + s) * lam * weightDNoneTwo d l - lam * ((1 + s) * d - M) * weightNoneTwo l +
+      lam * ((1 + s) * d - M) * weightNone l) ?_ (depIffSupport.2 fun a ha => ?_)
     · rintro ⟨⟨_ | i, j⟩, hj⟩
       · refine depIffSupport.2 fun a ha => ?_
         obtain ⟨h1, h2⟩ := hrel j hj a ha
@@ -241,19 +241,19 @@ theorem lamSubmodule_5 : PrimeMvPolynomialCondition_63 := by
         rw [mulIdentity_1304, h1] at hle
         refine hle.trans (le_of_eq ?_)
         show (1 + s) * lam * ((d : ℝ) * (p : ℝ) ^ (j + 1) / (p : ℝ) ^ n) =
-          ((1 + s) * lam * arithmeticRoth_45 d none - lam * ((1 + s) * d - M) * arithmeticRoth_55 none +
-            lam * ((1 + s) * d - M) * arithmeticRoth_65 none) * ((p : ℝ) ^ (j + 1) / (p : ℝ) ^ n)
+          ((1 + s) * lam * weightDNoneTwo d none - lam * ((1 + s) * d - M) * weightNoneTwo none +
+            lam * ((1 + s) * d - M) * weightNone none) * ((p : ℝ) ^ (j + 1) / (p : ℝ) ^ n)
         rw [hw0, hm0, hg0]
         ring
       · refine depMemSubmoduleDep_23 (mul_le_mul_of_nonneg_right ?_ (valuePos_16 _).le)
-        show τ (inlCastSucc_2 R i) ≤ (1 + s) * lam * arithmeticRoth_45 d (some i) - lam * ((1 + s) * d - M) * arithmeticRoth_55 (some i) +
-            lam * ((1 + s) * d - M) * arithmeticRoth_65 (some i)
-        have b0Impl : τ (inlCastSucc_2 R 0) ≤ (1 + s) * lam * arithmeticRoth_45 d (some 0) - lam * ((1 + s) * d - M) * arithmeticRoth_55 (some 0) +
-            lam * ((1 + s) * d - M) * arithmeticRoth_65 (some 0) := by rw [hx0, hw1, hm1, hg1]; linarith
-        have b1Impl : τ (inlCastSucc_2 R 1) ≤ (1 + s) * lam * arithmeticRoth_45 d (some 1) - lam * ((1 + s) * d - M) * arithmeticRoth_55 (some 1) +
-            lam * ((1 + s) * d - M) * arithmeticRoth_65 (some 1) := by rw [hx1, hw2Impl, hm2Impl, hg2]; linarith
-        have b2Impl : τ (inlCastSucc_2 R 2) ≤ (1 + s) * lam * arithmeticRoth_45 d (some 2) - lam * ((1 + s) * d - M) * arithmeticRoth_55 (some 2) +
-            lam * ((1 + s) * d - M) * arithmeticRoth_65 (some 2) := by rw [hx2, hPowIdentity_11, hMBound, hg3]; linarith
+        show τ (inlCastSucc_2 R i) ≤ (1 + s) * lam * weightDNoneTwo d (some i) - lam * ((1 + s) * d - M) * weightNoneTwo (some i) +
+            lam * ((1 + s) * d - M) * weightNone (some i)
+        have b0Impl : τ (inlCastSucc_2 R 0) ≤ (1 + s) * lam * weightDNoneTwo d (some 0) - lam * ((1 + s) * d - M) * weightNoneTwo (some 0) +
+            lam * ((1 + s) * d - M) * weightNone (some 0) := by rw [hx0, hw1, hm1, hg1]; linarith
+        have b1Impl : τ (inlCastSucc_2 R 1) ≤ (1 + s) * lam * weightDNoneTwo d (some 1) - lam * ((1 + s) * d - M) * weightNoneTwo (some 1) +
+            lam * ((1 + s) * d - M) * weightNone (some 1) := by rw [hx1, hw2Impl, hm2Impl, hg2]; linarith
+        have b2Impl : τ (inlCastSucc_2 R 2) ≤ (1 + s) * lam * weightDNoneTwo d (some 2) - lam * ((1 + s) * d - M) * weightNoneTwo (some 2) +
+            lam * ((1 + s) * d - M) * weightNone (some 2) := by rw [hx2, hPowIdentity_11, hMBound, hg3]; linarith
         fin_cases i <;> first | exact b0Impl | exact b1Impl | exact b2Impl
     · obtain ⟨Tn, powerSeries, T1, T2Impl, hTn, hT0Impl, coefficientNormInProof, hT2Impl, hEqImpl, ht, h1, hT⟩ := hmonImpl a ha
       rw [hT]
@@ -263,17 +263,17 @@ theorem lamSubmodule_5 : PrimeMvPolynomialCondition_63 := by
       subst hEqImpl
       nlinarith [mul_nonneg hc hc2Impl]
   ·
-    refine aevalMemSubmoduleDep_6 (ω := fun l => arithmeticRoth_55 l - arithmeticRoth_65 l) ?_ (depIffSupport_3.2 fun a ha => ?_)
+    refine aevalMemSubmoduleDep_6 (ω := fun l => weightNoneTwo l - weightNone l) ?_ (depIffSupport_3.2 fun a ha => ?_)
     · rintro ⟨⟨_ | i, j⟩, hj⟩
       · refine depIffSupport_3.2 fun a _ => ?_
-        show (arithmeticRoth_55 none - arithmeticRoth_65 none) * ((p : ℝ) ^ (j + 1) / (p : ℝ) ^ n) ≤ _
+        show (weightNoneTwo none - weightNone none) * ((p : ℝ) ^ (j + 1) / (p : ℝ) ^ n) ≤ _
         rw [hm0, hg0, sub_self, zero_mul]
         exact degreeNonneg (fun l => by unfold inlInProof_24; split_ifs <;> norm_num) a
       · refine depMemSubmoduleDep_26 (mul_le_mul_of_nonneg_right ?_ (valuePos_16 _).le)
-        show arithmeticRoth_55 (some i) - arithmeticRoth_65 (some i) ≤ inlInProof_24 R (inlCastSucc_2 R i)
-        have c0 : arithmeticRoth_55 (some 0) - arithmeticRoth_65 (some 0) ≤ inlInProof_24 R (inlCastSucc_2 R 0) := by rw [hx0, hm1, hg1]; simp [inlInProof_24]
-        have c1 : arithmeticRoth_55 (some 1) - arithmeticRoth_65 (some 1) ≤ inlInProof_24 R (inlCastSucc_2 R 1) := by rw [hx1, hm2Impl, hg2]; simp [inlInProof_24]
-        have c2 : arithmeticRoth_55 (some 2) - arithmeticRoth_65 (some 2) ≤ inlInProof_24 R (inlCastSucc_2 R 2) := by rw [hx2, hMBound, hg3]; simp [inlInProof_24]
+        show weightNoneTwo (some i) - weightNone (some i) ≤ inlInProof_24 R (inlCastSucc_2 R i)
+        have c0 : weightNoneTwo (some 0) - weightNone (some 0) ≤ inlInProof_24 R (inlCastSucc_2 R 0) := by rw [hx0, hm1, hg1]; simp [inlInProof_24]
+        have c1 : weightNoneTwo (some 1) - weightNone (some 1) ≤ inlInProof_24 R (inlCastSucc_2 R 1) := by rw [hx1, hm2Impl, hg2]; simp [inlInProof_24]
+        have c2 : weightNoneTwo (some 2) - weightNone (some 2) ≤ inlInProof_24 R (inlCastSucc_2 R 2) := by rw [hx2, hMBound, hg3]; simp [inlInProof_24]
         fin_cases i <;> first | exact c0 | exact c1 | exact c2
     · obtain ⟨Tn, powerSeries, T1, T2Impl, hTn, hT0Impl, coefficientNormInProof, hT2Impl, hEqImpl, ht, h1, hT⟩ := hmonImpl a ha
       rw [hT]

@@ -108,9 +108,9 @@ theorem topLePow_2 (n i : ℕ) : ∑ j : Fin n, ∑ j' : Fin n,
 
 namespace ConeActMulActionDepthData
 variable {R : UltrafilterFilterAtTopUniformOnData} (W : ConeActMulActionDepthData R)
-def FamImpl {σ : Type} [Fintype σ] (R : UltrafilterFilterAtTopUniformOnData) (Z : σ → submoduleProjectiveVarieties) : Prop :=
+def FamImpl {σ : Type} [Fintype σ] (R : UltrafilterFilterAtTopUniformOnData) (Z : σ → IntVariableSeq) : Prop :=
   (∀ α, ∃ z, R.MeasureUniformOnCondition (Z α) z) ∧ R.MeasureUniformOnCondition_2 Z
-variable {σ τ : Type} [Fintype σ] [Fintype τ] {Z : σ → submoduleProjectiveVarieties}
+variable {σ τ : Type} [Fintype σ] [Fintype τ] {Z : σ → IntVariableSeq}
 
 theorem FamImpl.famInProof_2 {z} (h : R.LocMeasureCondition_2 Z z) : FamImpl R Z :=
   ⟨fun α => ⟨z α, h.addGtLog α⟩, h.cardCompTendsto⟩
@@ -121,7 +121,7 @@ theorem FamImpl.detLog (h : FamImpl R Z) (α i) : Loc (Z α i) :=
 theorem FamImpl.comp (h : FamImpl R Z) (e : τ ↪ σ) : FamImpl R (Z ∘ e) :=
   ⟨fun β => h.1 (e β), h.2.comp h.detLog e⟩
 
-theorem FamImpl.mvPolynomialDvdAeval [DecidableEq σ] (h : FamImpl R Z) {α γ : σ} (hNeInProof : α ≠ γ) {β χ : uniformOnInProof} (hβ : R.FilterExpCondition_2 β)
+theorem FamImpl.mvPolynomialDvdAeval [DecidableEq σ] (h : FamImpl R Z) {α γ : σ} (hNeInProof : α ≠ γ) {β χ : IntSeq} (hβ : R.FilterExpCondition_2 β)
     (h0 : ∀ᶠ i in (R.U : Filter ℕ), β i ≠ 0) (hs : ∃ z, R.MeasureUniformOnCondition (β • Z α + χ • Z γ) z) :
     FamImpl R (Function.update Z α (β • Z α + χ • Z γ)) := by
   refine ⟨fun δ => ?_, h.2.mvPolynomialDvdAeval h.detLog hNeInProof hβ h0⟩
@@ -131,10 +131,10 @@ theorem FamImpl.mvPolynomialDvdAeval [DecidableEq σ] (h : FamImpl R Z) {α γ :
   · rw [Function.update_of_ne hδ]
     exact h.1 δ
 
-theorem valueEqZero_4 (g : ProjectiveVarietiesImpl) : g • (0 : W.X) = 0 := by
+theorem valueEqZero_4 (g : RenamingSeq) : g • (0 : W.X) = 0 := by
   simpa [MetricSpaceZeroMulActionCombClass.zero_smul'] using W.projectiveVarieties_8 g 0 0
 
-theorem distIdentity_85 (g : ProjectiveVarietiesImpl) (x y : W.X) : dist (g • x) (g • y) = dist x y := by
+theorem distIdentity_85 (g : RenamingSeq) (x y : W.X) : dist (g • x) (g • y) = dist x y := by
   rw [← sq_eq_sq₀ dist_nonneg dist_nonneg, MetricSpaceZeroMulActionCombClass.distEqSubmodule, MetricSpaceZeroMulActionCombClass.distEqSubmodule, W.matrixIdentity_11, W.matrixIdentity_11,
     W.matrixIdentity_11]
 
@@ -174,7 +174,7 @@ theorem toEmbeddingAbsurdGt (h : FamImpl R Z) (e : τ ≃ σ) (a) :
     W.K (Z ∘ e) (fun p => a (e p.1, p.2)) = W.K Z a :=
   (W.locLamGt Z e.toEmbedding a h.1 h.2 fun p hp => absurd ⟨e.symm p.1, by simp⟩ hp).symm
 
-theorem embeddingSubtypeEq {Z' : σ → submoduleProjectiveVarieties} (h : FamImpl R Z) (h' : FamImpl R Z') (a)
+theorem embeddingSubtypeEq {Z' : σ → IntVariableSeq} (h : FamImpl R Z) (h' : FamImpl R Z') (a)
     (e : ∀ α, (∃ j, a (α, j) ≠ 0) → Z α = Z' α) : W.K Z a = W.K Z' a := by
   classical
   let ι : {α // ∃ j, a (α, j) ≠ 0} ↪ σ := Function.Embedding.subtype _
@@ -191,7 +191,7 @@ theorem iteEqRightIteEqLeftGt [DecidableEq σ] (h : FamImpl R Z) (α : σ) (y : 
   rw [W.locLamGt Z ι _ h.1 h.2 hvImpl]
   exact congrArg (W.K _) (funext fun p => ite_eq_left_iff.2 fun hα => absurd rfl hα)
 
-theorem finCasesConvLhsGt {X Y : submoduleProjectiveVarieties} (h : FamImpl R ![X, Y]) (a : Fin 2 × Fin R.n → ℝ≥0) : W.K ![X, Y] a =
+theorem finCasesConvLhsGt {X Y : IntVariableSeq} (h : FamImpl R ![X, Y]) (a : Fin 2 × Fin R.n → ℝ≥0) : W.K ![X, Y] a =
     W.K (fun _ : Unit => X) (fun p => a (0, p.2)) ⊞ W.K (fun _ : Unit => Y) fun p => a (1, p.2) :=
   by
   have hs : a = (fun p => if p.1 = 0 then a (0, p.2) else 0) +
@@ -236,7 +236,7 @@ theorem depEqOne : W.D 0 = 0 := by
   simpa [MetricSpaceZeroMulActionCombClass.zero_smul'] using W.natAbsEqMul_2 0 0
 
 theorem sumBound_48 {z : σ → ℕ → ℝ} (h : ∀ α, R.MeasureUniformOnCondition (Z α) (z α)) (hi : R.MeasureUniformOnCondition_2 Z) (a) :
-    W.D (W.K Z a) ≤ ∑ α, eNNRealLeMetric R.n W.κ (fun j => a (α, j)) * R.logHeightLeFinrank_2 (z α) := by
+    W.D (W.K Z a) ≤ ∑ α, eNNRealLeMetric R.n W.κ (fun j => a (α, j)) * R.scaledUltralimit (z α) := by
   classical
   have hf : FamImpl R Z := ⟨fun α => ⟨z α, h α⟩, hi⟩
   let b : σ → σ × Fin R.n → ℝ≥0 := fun α p => if p.1 = α then a (α, p.2) else 0
@@ -253,16 +253,16 @@ theorem sumBound_48 {z : σ → ℕ → ℝ} (h : ∀ α, R.MeasureUniformOnCond
       (congrArg W.D (W.iteEqRightIteEqLeftGt hf α fun j => a (α, j))).trans_le
         (W.mulBoundInProof_50 (Z α) (z α) (fun j => a (α, j)) (h α))
 
-theorem fderivIdentity {Z' : σ → submoduleProjectiveVarieties} (l : ∀ α i, Loc (Z α i)) (l' : ∀ α i, Loc (Z' α i))
+theorem fderivIdentity {Z' : σ → IntVariableSeq} (l : ∀ α i, Loc (Z α i)) (l' : ∀ α i, Loc (Z' α i))
     (hl : R.FilterLogCondition_2 Z Z') :
-    ∃ g : ProjectiveVarietiesImpl, ∀ {ρ : Type} [Fintype ρ] (f : ρ → ℕ → (σ → ℤ) → ℤ),
+    ∃ g : RenamingSeq, ∀ {ρ : Type} [Fintype ρ] (f : ρ → ℕ → (σ → ℤ) → ℤ),
       (∀ γ, ∃ y, R.MeasureUniformOnCondition (fun i ω => f γ i fun α => Z α i ω) y) → ∀ a,
       g • W.K (fun γ i ω => f γ i fun α => Z α i ω) a =
         W.K (fun γ i ω => f γ i fun α => Z' α i ω) a := by
   obtain ⟨g, hg⟩ := UltrafilterFilterAtTopUniformOnData.existsProjectiveVarietiesReal l l' hl
   refine ⟨g, fun f hy a => ?_⟩
   rw [W.impSmulGt _ g a hy]
-  refine W.impLocEq _ _ a (fun γ => ?_) (fun γ i => (ResidueGeometry.Loc.productSubmodules (l' · i)).comp (f γ i))
+  refine W.impLocEq _ _ a (fun γ => ?_) (fun γ i => (ResidueGeometry.Loc.pi (l' · i)).comp (f γ i))
     fun γ => UltrafilterFilterAtTopUniformOnData.RealCondition_2.comp hg (f γ)
   obtain ⟨y, hy⟩ := hy γ
   exact ⟨y, UltrafilterFilterAtTopUniformOnData.LocMeasureCondition_2.smul hy g⟩

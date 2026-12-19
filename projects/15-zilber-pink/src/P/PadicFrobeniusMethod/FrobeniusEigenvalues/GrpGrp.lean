@@ -1,6 +1,6 @@
 import P.PadicFrobeniusMethod.FrobeniusEigenvalues.CoprimeMulRightRightDivisibleHull
 import P.PadicFrobeniusMethod.EffectiveSizeLevels.AnalyticAtFderivCondition
-import P.PadicFrobeniusMethod.FrobeniusEigenvalues.RelativeInequalityAt
+import P.PadicFrobeniusMethod.FrobeniusEigenvalues.LargePrimePredAt
 import P.PadicFrobeniusMethod.FrobeniusEigenvalues.SelGrp3
 import P.PadicFrobeniusMethod.EffectiveSizeLevels.SelGrp
 set_option synthInstance.maxSize 9999
@@ -20,7 +20,7 @@ include s
 omit s
 variable (fractionRingAlgebraMap : SiegelModularVarieties.SubmoduleIsHomogeneousCondition) (l2Impl : SiegelModularVarieties.TendstoFilterCondition) (s3Impl : SiegelModularVarieties.NumberFieldIndepConditionCondition) (cardGt : SiegelModularVarieties.NumberFieldFinrankCondition_7) (grp : MvPolynomialTopCondition_7) (red : MvPolynomialTopCondition_5) (rat : MvPolynomialTopCondition_20) (elimBound : SubringCountableCondition) (logPos_2 : MvPolynomialTopCondition_37) (withLpEqStar : MvPolynomialTopCondition_21)
 include fractionRingAlgebraMap l2Impl s3Impl cardGt grp red rat elimBound logPos_2 withLpEqStar
-theorem grpGrp_2 (cn : PureShimuraBounds.EvalNodalAtNodeSpectralNormEqNormTheory.BinaryPolynomialTopCondition) (rangeLeStar : PureShimuraBounds.EvalNodalAtNodeSpectralNormEqNormTheory.SubringRelativeInequalityAtCondition) (derivationEqTop : AlgebraicNumbersIsAlgebraicCondition) : MvPolynomialTopCondition_161 :=
+theorem grpGrp_2 (cn : PureShimuraBounds.EvalNodalAtNodeSpectralNormEqNormTheory.BinaryPolynomialTopCondition) (rangeLeStar : PureShimuraBounds.EvalNodalAtNodeSpectralNormEqNormTheory.TorusCentralizerCountBound) (derivationEqTop : AlgebraicNumbersIsAlgebraicCondition) : MvPolynomialTopCondition_161 :=
   fun D C g s => by
   obtain ⟨c1, -, grp'⟩ := grp D C g s
   obtain ⟨c2, -, existsBasisRepr⟩ := red D C g s
@@ -33,7 +33,7 @@ theorem grpGrp_2 (cn : PureShimuraBounds.EvalNodalAtNodeSpectralNormEqNormTheory
   exact ⟨c1 + c2 + c3Impl + 2 * ofNatCond + ofNatCond_2 + dvdRflAlg + 3, by omega, fun p _ e eg l P b γ u t θ N w w' 𝔱 U x a1 a2 a3 a4Impl ackBound_2 ackBound_3 a7 ackBound_5 valuationBoundContainsSpecialLe b1Impl b2Impl =>
     rangeLeStar D C p e (by omega) _ c1 c2 dvdRflAlg (derivationEqTop D _ s g.factorialBound).1 (k p e eg (by omega)) (grp' p e eg (by omega)) (existsBasisRepr p e eg (by omega)) powDivisibility_2
       (withLpEqStar p e eg (by omega)) P b γ u t θ N w w' 𝔱 U x a1 a2 a3 a4Impl ackBound_2 ackBound_3 a7 ackBound_5 valuationBoundContainsSpecialLe b1Impl b2Impl _ (by omega)⟩
-theorem grpGrp (cn : PureShimuraBounds.EvalNodalAtNodeSpectralNormEqNormTheory.BinaryPolynomialTopCondition) (rangeLeStar : PureShimuraBounds.EvalNodalAtNodeSpectralNormEqNormTheory.SubringRelativeInequalityAtCondition_2) (derivationEqTop : AlgebraicNumbersIsAlgebraicCondition) : MvPolynomialSubringCondition_17 :=
+theorem grpGrp (cn : PureShimuraBounds.EvalNodalAtNodeSpectralNormEqNormTheory.BinaryPolynomialTopCondition) (rangeLeStar : PureShimuraBounds.EvalNodalAtNodeSpectralNormEqNormTheory.FrobeniusGeneratorBound) (derivationEqTop : AlgebraicNumbersIsAlgebraicCondition) : MvPolynomialSubringCondition_17 :=
   fun r₀ c₁ tendstoGtAtTop _ D C g s => by
   obtain ⟨c1, -, grp'⟩ := grp D C g s
   obtain ⟨c2, -, existsBasisRepr⟩ := red D C g s

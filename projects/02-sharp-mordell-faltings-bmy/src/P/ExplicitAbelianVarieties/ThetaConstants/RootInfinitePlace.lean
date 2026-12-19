@@ -61,7 +61,7 @@ theorem addGt_20 (h : IsSymmPosDefCondition Ω) (a : FinInProof ν) (i : ν) :
         expInProof_3 ((fun i => (l i : ℂ)) ⬝ᵥ (Ω *ᵥ (fun i =>
           (l i : ℂ)) + 2 • (explicitBounds_3 Ω a + Pi.single i s))) := by
       rw [hf, ← expIdentity_4]
-      simp only [szpiroConjectureEqRoot h.1 a fun i => l i, two_smul, dotProduct_add, dotProduct_single]
+      simp only [dotProduct_mulVec_shift_eq h.1 a fun i => l i, two_smul, dotProduct_add, dotProduct_single]
       congr 1
       ring
     have hs' := hB s (Metric.ball_subset_closedBall hs)

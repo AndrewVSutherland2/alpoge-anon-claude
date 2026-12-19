@@ -253,7 +253,7 @@ theorem hcongEqZeroOrPos : MatrixSymplecticGroupCondition_5 := by
   set Dc := γ.toBlocks₂₂.map (Int.cast : ℤ → ℂ) with hDrestrict
   set d₁ : Fin g → ℂ := fun i => (((γ.toBlocks₂₁ * γ.toBlocks₂₂ᵀ) i i : ℤ) : ℂ) / 2 with hd₁
   set d₂ : Fin g → ℂ := fun i => (((γ.toBlocks₁₁ * γ.toBlocks₁₂ᵀ) i i : ℤ) : ℂ) / 2 with hd₂
-  obtain ⟨hTs, hAlgebraMapEqBy_10, absoluteValueInProof_13, hPMemSubmoduleDep, hPQ, hNsImpl⟩ := siegelEqMatrix hact hγ hτ
+  obtain ⟨hTs, hAlgebraMapEqBy_10, absoluteValueInProof_13, hPMemSubmoduleDep, hPQ, hNsImpl⟩ := siegel_action_and_invTranspose_eq hact hγ hτ
   obtain ⟨s, hs0, hs⟩ := expIdentity_34 hact haNe
     lamBoundAlgebraMap hγ hτ
   simp only [matrixInProof_244, ← hasCompactSupportInProof_5, ← hBc, ← hCc, ← hDrestrict, ← hd₁, ← hd₂] at absoluteValueInProof_13 hPMemSubmoduleDep hPQ hNsImpl hs hAlgebraMapEqBy_10

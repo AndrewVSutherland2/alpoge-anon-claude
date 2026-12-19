@@ -304,7 +304,7 @@ theorem lamLePow_6 {w lam : ℂ} {A T m : ℝ} (hA : 0 < A) (hT : 1 ≤ T) (hm :
   have hNNRealIdentity : 0 < ‖w - lam‖ := lt_of_lt_of_le (by positivity) hD
   have hAbsPosIdentity : 0 < ‖lam‖ ^ 2 := lt_of_lt_of_le (by positivity) hl
   have hd0Impl : w - lam ≠ 0 := norm_pos_iff.1 hNNRealIdentity
-  have hAlgebraMapNeZero : lam ≠ 0 := by
+  have argumentInProof_405 : lam ≠ 0 := by
     rintro rfl
     simp at hAbsPosIdentity
   have hidImpl : 1 / (w - lam) ^ 2 - 1 / lam ^ 2 = w * (w - 2 * (w - lam)) / ((w - lam) ^ 2 * lam ^ 2) := by

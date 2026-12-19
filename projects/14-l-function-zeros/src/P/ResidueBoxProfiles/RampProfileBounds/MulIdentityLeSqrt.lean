@@ -6,14 +6,14 @@ public import P.ResidueBoxProfiles.RampProfileBounds.SumEqCard
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.PermCondition.InvRpowSqrtLeOneTheory
+namespace ArtinLSeries.ProductFamilyEstimates.PermCondition.InvRpowSqrtLeOneTheory
 
-open ZeroFreeHalfPlane ArtinLSeries.CutOutInWeightImpl
+open ZeroFreeHalfPlane ArtinLSeries.ProductFamilyEstimates
 
 theorem submoduleLePow_16 {submoduleInProof_3 D C h W ρ E T Θ : ℝ} {K : ℕ} (hSubmoduleNonneg_3 : 0 ≤ submoduleInProof_3) (hWt : submoduleInProof_3 ≤ Θ) (hD0 : 0 ≤ D) (hD : D ≤ h * Θ)
     (hC0Impl : 0 ≤ C) (hC : C ≤ Θ ^ K) (hPolynomialGtAlgebraMap : 0 ≤ W) (hW : W ≤ Θ ^ 2) (kInProof : 0 ≤ ρ) (hρ : ρ ≤ 2 * Θ)
     (hE0 : 0 ≤ E) (hE : E ≤ Θ) (hΘ : 100 ≤ Θ) (hTK : Θ ^ (K + 20) ≤ T) (hh : T ^ 8 ≤ h)
-    (differentiableOnEqExp : Real.log (h * T ^ 2) ≤ 2 * Θ) :
+    (argumentInProof_397 : Real.log (h * T ^ 2) ≤ 2 * Θ) :
     submoduleInProof_3 * D + C * h * W * ρ * (E + 1) + T ^ 6 * Real.log (h * T ^ 2) ≤ h * T ^ 2 / 10 ^ 9 := by
   have hOneStrictBound_2 : (1 : ℝ) ≤ Θ := by linarith
   have hP1 : (1 : ℝ) ≤ Θ ^ K := one_le_pow₀ hOneStrictBound_2
@@ -45,7 +45,7 @@ theorem submoduleLePow_16 {submoduleInProof_3 D C h W ρ E T Θ : ℝ} {K : ℕ}
     have b2Impl : h * T ≤ h * T ^ 2 := mul_le_mul_of_nonneg_left (by nlinarith) listHeightLog
     have hH0 : 0 ≤ H := by positivity
     nlinarith
-  have subgroupInProof_18 : T ^ 6 * Real.log (h * T ^ 2) ≤ T ^ 6 * (2 * Θ) := mul_le_mul_of_nonneg_left differentiableOnEqExp (by positivity)
+  have subgroupInProof_18 : T ^ 6 * Real.log (h * T ^ 2) ≤ T ^ 6 * (2 * Θ) := mul_le_mul_of_nonneg_left argumentInProof_397 (by positivity)
   have hPowBound_3 : 2 * Θ * 10 ^ 10 ≤ T ^ 4 := by
     have c1 : Θ ^ 20 ≤ T := le_trans (le_mul_of_one_le_left (by positivity) hP1) hPowEqLeTrans_4
     have c2 : 2 * Θ * 10 ^ 10 ≤ Θ ^ 20 := by
@@ -67,7 +67,7 @@ theorem submoduleLePow_16 {submoduleInProof_3 D C h W ρ E T Θ : ℝ} {K : ℕ}
 
 theorem submoduleLeAdd_9 {submoduleInProof_3 R1Impl D C h W ρ E T Θ : ℝ} (hWt : submoduleInProof_3 ≤ R1Impl) (hD0 : 0 ≤ D) (hC : 0 ≤ C) (hW : 1 ≤ W)
     (hρ : 1 ≤ ρ) (hE0 : 0 ≤ E) (hΘ : 100 ≤ Θ) (hExpBound_12 : Θ ^ 2 ≤ T) (hh : T ^ 8 ≤ h)
-    (differentiableOnEqExp : Real.log (h * T ^ 2) ≤ 2 * Θ) :
+    (argumentInProof_397 : Real.log (h * T ^ 2) ≤ 2 * Θ) :
     submoduleInProof_3 * D + C * h * W * ρ * (E + 1) + 3 * T ^ 6 * Real.log (h * T ^ 2) ≤
       R1Impl * D + (C + 1) * h * W * ρ * (E + 1) := by
   have coefficientNormInProof : (1 : ℝ) ≤ T := le_trans (by nlinarith) hExpBound_12
@@ -80,7 +80,7 @@ theorem submoduleLeAdd_9 {submoduleInProof_3 R1Impl D C h W ρ E T Θ : ℝ} (hW
     nlinarith
   have a3 : 3 * T ^ 6 * Real.log (h * T ^ 2) ≤ h := by
     have b1Impl : 3 * T ^ 6 * Real.log (h * T ^ 2) ≤ 3 * T ^ 6 * (2 * Θ) :=
-      mul_le_mul_of_nonneg_left differentiableOnEqExp (by positivity)
+      mul_le_mul_of_nonneg_left argumentInProof_397 (by positivity)
     have b2Impl : 6 * Θ ≤ T ^ 2 := by nlinarith
     have b3Impl : 3 * T ^ 6 * (2 * Θ) ≤ T ^ 8 := by
       calc 3 * T ^ 6 * (2 * Θ) = T ^ 6 * (6 * Θ) := by ring
@@ -170,7 +170,7 @@ theorem powLeS0 {M T S s0 : ℝ} (hT : 1 ≤ T) (hM0Impl : 0 ≤ M) (hM : M ≤ 
 
 theorem sqrtBound_6 {sc : UltrafilterTendstoAtTopRepData} {η P : ℝ} (hT : 1 ≤ sc.T) (hValueNonneg_21 : 0 < η) (hOneBound_22 : η ≤ 1) (hP : 160000 ≤ P)
     (hP' : P * ResidueFamilyEstimates.oneInProof sc 9 ≤ η) :
-    ResidueFamilyEstimates.oneInProof sc 4 ≤ Real.sqrt η / 200 ∧ ResidueFamilyEstimates.artinLSeries_4 sc ≤ Real.sqrt η / 200 ∧ sc.T⁻¹ ≤ Real.sqrt η / 200 ∧
+    ResidueFamilyEstimates.oneInProof sc 4 ≤ Real.sqrt η / 200 ∧ ResidueFamilyEstimates.tRpowNegInv27 sc ≤ Real.sqrt η / 200 ∧ sc.T⁻¹ ≤ Real.sqrt η / 200 ∧
       4 * sc.T ^ (-(3 / 4 : ℝ)) ≤ (Real.sqrt η / 200) ^ 2 := by
   have hT0Impl : 0 < sc.T := by linarith
   have he0 : 0 ≤ ResidueFamilyEstimates.oneInProof sc 9 := by unfold ResidueFamilyEstimates.oneInProof; positivity
@@ -187,7 +187,7 @@ theorem sqrtBound_6 {sc : UltrafilterTendstoAtTopRepData} {η P : ℝ} (hT : 1 �
   have hTi : sc.T⁻¹ ≤ sc.T ^ (-(3 / 4 : ℝ)) := by
     rw [← Real.rpow_neg_one]; exact Real.rpow_le_rpow_of_exponent_le hT (by norm_num)
   have h4 : ResidueFamilyEstimates.oneInProof sc 4 ≤ ResidueFamilyEstimates.oneInProof sc 9 := RpowNegOneStopTheory.analyticAtBound hT (by norm_num)
-  have h3 : ResidueFamilyEstimates.artinLSeries_4 sc ≤ ResidueFamilyEstimates.oneInProof sc 9 := RpowNegOneStopTheory.analyticAtBound hT (by norm_num)
+  have h3 : ResidueFamilyEstimates.tRpowNegInv27 sc ≤ ResidueFamilyEstimates.oneInProof sc 9 := RpowNegOneStopTheory.analyticAtBound hT (by norm_num)
   refine ⟨by linarith, by linarith, by linarith, ?_⟩
   rw [div_pow, hsq]
   linarith
@@ -205,6 +205,6 @@ theorem mulIdentityLeSqrt {mulIdentity n δ δ₁ η x₁ x₂ x₃ x₄ : ℝ} 
     _ ≤ n * (100 * (δ + δ₁ + Real.sqrt η)) := mul_le_mul_of_nonneg_right hMulIdentityEqSqrt hLogEqAddNonneg
     _ ≤ 400 * n * (δ + δ₁ + Real.sqrt η) := by nlinarith
 
-end ArtinLSeries.CutOutInWeightImpl.PermCondition.InvRpowSqrtLeOneTheory
+end ArtinLSeries.ProductFamilyEstimates.PermCondition.InvRpowSqrtLeOneTheory
 
 end

@@ -9,11 +9,11 @@ import P.ArithmeticVariants.GrowthSteps.HcoordInl
 import P.ArithmeticVariants.GrowthSteps.HnormHcard
 import P.ArithmeticVariants.GrowthSteps.AlgebraMapCoord
 
-namespace Arithmetic.PointsImpl
-open Variants.PointsImpl.HeightTransferCondition_2
+namespace Arithmetic.ExplicitTowerBounds
+open Variants.GrowthSteps.HeightTransferCondition_2
 
 theorem hstepHsizeInlUniv : HeightTransferCondition_2 :=
   hstepHsize_3 polynomialDegreeModByMonicLt hzeroDerivation_2 arithmeticMapZero (algebraMapCoord_2 polynomialDegreeModByMonicLt) inlUniv
     (hcoordInl inlUniv) specMonic_2 hquotAlgebraMap hnormHcard_2
 
-end Arithmetic.PointsImpl
+end Arithmetic.ExplicitTowerBounds

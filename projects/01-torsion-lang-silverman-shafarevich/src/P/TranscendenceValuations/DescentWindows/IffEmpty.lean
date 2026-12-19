@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.DescentWindows.RelativeInequalityAt
+import P.TranscendenceValuations.DescentWindows.MemRationalImage
 import P.TranscendenceValuations.DescentWindows.NatDegreeNeEval
 import P.TranscendenceValuations.DescentWindows.DifferentiableOnGtEval
 set_option autoImplicit false
@@ -76,9 +76,9 @@ theorem hytImpl (pullIdentity : CharZeroIsAlgClosedCondition_3) (fr : MatrixIsHo
   have km : κ + 1 ≤ M + 1 := by simpa only [Fintype.card_fin] using Fintype.card_le_of_embedding σ.e
   unfold submoduleInProof_7.Le at le
   have sz : ∀ e N, e ≤ g → N ≤ g + 1 → (e + 2) ^ (N + 2) ≤ T 2 g := fun e N u v =>
-    cMFieldProperties 2 0 ((Le.subInProof_2 (le_trans (by omega) (xBound 0 _))).pow (Le.subInProof_2 (le_trans (by omega) (xBound 0 _))))
+    le_T_of_tower_bound 2 0 ((Le.subInProof_2 (le_trans (by omega) (xBound 0 _))).pow (Le.subInProof_2 (le_trans (by omega) (xBound 0 _))))
   have tr : ∀ {a} {P : SubringMvPolynomialCarrier (Fin σ.s)}, EqvAddSubmonoidCondition a P → a ≤ 20 * T 2 g ^ 59 → (P K β ↔ P F b) := fun d l =>
-    pullIdentity _ K F _ β b _ ⟨ty.1, fun R r => have e := addBound_16 (j := 8) (l.trans (cMFieldProperties (n := 11) 3 2 ((Le.ackBound (a := 20)).mul ((Le.subInProof_2 le_rfl).pow Le.ackBound))))
+    pullIdentity _ K F _ β b _ ⟨ty.1, fun R r => have e := addBound_16 (j := 8) (l.trans (le_T_of_tower_bound (n := 11) 3 2 ((Le.of_le_65536 (a := 20)).mul ((Le.subInProof_2 le_rfl).pow Le.of_le_65536))))
       ty.2 R ⟨r.1.trans e, r.2.trans (Nat.pow_le_pow_right two_pos e)⟩⟩ d
   have gBImpl : g + 65536 ≤ T 2 g := xBound 2 _
   generalize T 2 g = B at sz tr gBImpl

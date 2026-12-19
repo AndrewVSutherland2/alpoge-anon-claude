@@ -5,7 +5,7 @@ noncomputable section
 open scoped LaurentSeries
 open HahnSeries (single)
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms.NthStrictMonoOfPredTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.NthStrictMonoOfPredTheory
 
 variable {R : Type} [CommRing R] {g : ℕ}
 
@@ -122,4 +122,4 @@ theorem hCSubsetAdjoin (hS : NormedAddCommGroupInnerProduct_4) {C C' : MvPolynom
   rw [← hHahnSeries_12]
   exact (coeffIdentity_150 hΦ.1 key).1 _ (by omega)
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms.NthStrictMonoOfPredTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.NthStrictMonoOfPredTheory

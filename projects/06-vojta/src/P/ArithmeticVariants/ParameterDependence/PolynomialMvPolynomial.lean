@@ -10,7 +10,7 @@ public import P.ArithmeticVariants.EtaleCoordinateSystems.SupportCoeff
 noncomputable section
 namespace Arithmetic.Variants.Toolkit.ParameterDependence.SystemValuationCondition
 namespace IsUnitIffNatAbsEqCardUniqueTheory
-open MvPolynomial Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.GrowthSteps Arithmetic.Variants.Toolkit.ParameterDependence.SmulModByMonicModByMonicHomApplyTheory Arithmetic.Variants.Toolkit.ParameterDependence.ConstantHAbcStatementCondition
+open MvPolynomial Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.GrowthSteps Arithmetic.Variants.Toolkit.ParameterDependence.SmulModByMonicModByMonicHomApplyTheory Arithmetic.Variants.Toolkit.ParameterDependence.Homogenization
 open Fintype (card)
 
 section PairFilterLogUpdateCommData

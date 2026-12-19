@@ -18,7 +18,7 @@ namespace IsJacobsonRingMaxSizeTheory
 theorem arithmeticEqMvPolynomial {R : ℕ} {σ B : Type} [Fintype σ] [CommRing B] {ρ : σ → B} (h : MatrixRootCondition R ρ) : IsJacobsonRing B := valuationLtOne_15 h.2.1
 theorem fderivLeNonnegative : FrameConditionCondition := fun R N s σ B B' _ _ _ _ _ ρ P P' 𝒬 ⟨hIsUnitIdentity_4, _, submoduleInProof_54, powIdentity_61, unitsEqMul⟩ h 𝔪 hm _ => by
   obtain ⟨m1, prodEqMul⟩ := (IsLocalization.isMaximal_iff_isMaximal_disjoint B' (N : B) 𝔪).1 hm
-  obtain ⟨U, _, _, ι, g, n, υ, q, u, e, is, natDegreeEqEval, isAdicCompleteIdeal, primrecGtEncode, el, ddImpl⟩ := h _ m1 prodEqMul
+  obtain ⟨U, _, _, ι, g, n, υ, q, u, e, is, argumentInProof_493, isAdicCompleteIdeal, primrecGtEncode, el, ddImpl⟩ := h _ m1 prodEqMul
   obtain ⟨ι', rfl⟩ : ∃ ι' : B' →+* U, ι'.comp (algebraMap B B') = ι :=
     ⟨_, IsLocalization.Away.lift_comp (N : B) (g := ι) (by rwa [map_natCast])⟩
   have ad : P'.ad ι' = P.ad (ι'.comp (algebraMap B B')) := funext fun x => by
@@ -26,7 +26,7 @@ theorem fderivLeNonnegative : FrameConditionCondition := fun R N s σ B B' _ _ _
   have t := fun j => (unitsEqMul j).1
   have cn : ∀ d, P'.isIntegralToSubring ι' d = P.isIntegralToSubring (ι'.comp (algebraMap B B')) d := fun d => by
     simp only [RangeIsAlgClosedCondition.isIntegralToSubring, t, fun j => (unitsEqMul j).2.1]; rfl
-  refine ⟨U, _, ‹_›, ι', g, n, υ, q, by rw [Nat.cast_one]; exact isUnit_one, etaleLam (N : B) ι' e, ⟨?_, fun Q hQ => ?_⟩, natDegreeEqEval, ?_, primrecGtEncode, el,
+  refine ⟨U, _, ‹_›, ι', g, n, υ, q, by rw [Nat.cast_one]; exact isUnit_one, etaleLam (N : B) ι' e, ⟨?_, fun Q hQ => ?_⟩, argumentInProof_493, ?_, primrecGtEncode, el,
     fun b d a hd c => ddImpl b d a (fun j => by rw [← hd j, t]; rfl) ⟨fun x => ?_, cn d ▸ c.2⟩⟩
   · rw [matrixSubmoduleZMod, ad, hIsUnitIdentity_4]; exact is.1
   · rw [powIdentity_61 Q hQ, MvPolynomial.map_map]; exact is.2 Q hQ
@@ -108,15 +108,15 @@ theorem extInProof_79 {F : ℕ → ℕ} (g : submoduleCompletion F) : ContainsSp
   obtain ⟨-, -, ζ, al, isIntegralInProof, e, q, ddImpl⟩ := ForAllDataInProof.detIdentity_2 R {z | IsAlgebraicSubringCondition R z} b fun _ => id
   have e' : existsSingle_2 R = .adjoin ℚ {ζ} := e.symm
   have : FiniteDimensional ℚ (existsSingle_2 R) := e' ▸ IntermediateField.adjoin.finiteDimensional isIntegralInProof.tower_top
-  have existsNumberFieldFinrank : NumberField (existsSingle_2 R) := ⟨⟩
-  obtain ⟨d1, d2⟩ := @ddImpl existsNumberFieldFinrank
+  have argumentInProof_468 : NumberField (existsSingle_2 R) := ⟨⟩
+  obtain ⟨d1, d2⟩ := @ddImpl argumentInProof_468
   obtain ⟨d, d0, dl, supportEqUpdate⟩ := metricStrictBound isIntegralInProof (n := A 1 R) (B := A 1 R + 1) (by omega) (e ▸ d1) fun σ => by
     exact_mod_cast (ForAllDataInProof.denIsIntegral _ _ (algebraMapIff_2 σ.toRingHom (memLiftsLiftsIffCoeffLifts (algebraMap _ ℂ) Subtype.val_injective al))).1
   have : mulIdentity (sAImpl b) (A 1 R) 1 := ⟨le_rfl⟩
   have up : (sAImpl b).mvPolynomialInProof_3 9 ≤ F R := g.le R
-  have h1 := (subgroupEquivEval (sAImpl b) (max (A 1 R) ((((2 * (A 1 R + 1)) ^ 2) ^ A 1 R) ^ A 1 R)).factorial 9).trans up
-  have h2 := (subgroupEquivEval (sAImpl b) ((A 1 R + 1) * (A 1 R * (max (A 1 R) ((((2 * (A 1 R + 1)) ^ 2) ^ A 1 R) ^ A 1 R)).factorial)) 9).trans up
-  have h3 := (subgroupEquivEval (sAImpl b) (A 1 R + 1) 9).trans up
+  have h1 := (le_seq_of_le (sAImpl b) (max (A 1 R) ((((2 * (A 1 R + 1)) ^ 2) ^ A 1 R) ^ A 1 R)).factorial 9).trans up
+  have h2 := (le_seq_of_le (sAImpl b) ((A 1 R + 1) * (A 1 R * (max (A 1 R) ((((2 * (A 1 R + 1)) ^ 2) ^ A 1 R) ^ A 1 R)).factorial)) 9).trans up
+  have h3 := (le_seq_of_le (sAImpl b) (A 1 R + 1) 9).trans up
   have h4 := le_max_left (A 1 R) ((((2 * (A 1 R + 1)) ^ 2) ^ A 1 R) ^ A 1 R)
   replace dl := dl.trans (le_max_right (A 1 R) _)
   generalize max (A 1 R) _ = M at h1 h2 h4 dl

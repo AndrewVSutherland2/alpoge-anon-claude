@@ -30,41 +30,41 @@ theorem ex [Field A] [CharZero A] {π : MvPolynomial σ ℚ} (h : π.totalDegree
   rfl
 theorem contDiffAtEqFderiv (h : card σ ≤ g) : Le 3 (T 0 g) (card (σ → Fin (g + 1))) := by
   rw [Fintype.card_fun, Fintype.card_fin]
-  exact ((Le.subInProof_2 (xBound_2 0 g)).add .ackBound).pow (.subInProof_2 (cardLeMinpoly 0 h))
+  exact ((Le.subInProof_2 (xBound_2 0 g)).add .of_le_65536).pow (.subInProof_2 (le_T_of_le 0 h))
 theorem boundedDegree_61 (h : card σ ≤ g) (e : σ → K) (i : (σ → Fin (g + 1)) → Λ) : Bounded (T 4 g) (mvPolynomialIdentity_8 e i) :=
-  have x : ∀ o, Bounded 1 (X o : MvPolynomial (K ⊕ Λ) ℤ) := (fromBlocksIdentity _ σ 0 0 0 0).2.2.1
-  (fromBlocksIdentity _ σ _ _ _ 0).1 (cMFieldProperties 4 0 ((Le.add .ackBound ((Le.subInProof_2 (cardLeMinpoly 0 h)).mul (.subInProof_2 (xBound_2 0 g)))).add (contDiffAtEqFderiv h)))
-    ((fromBlocksIdentity _ _ (1 + card σ * g) 0 0 0).2.2.2.2.2.2.2.2.2.2.2.2.1 _ _ fun μ _ => (fromBlocksIdentity _ σ _ _ _ _).2.2.2.2.2.2.1 (x _)
-      ((fromBlocksIdentity _ σ g 0 0 0).2.2.2.2.2.2.2.2.2.2.2.2.1 _ _ fun s _ => (fromBlocksIdentity _ σ _ g _ 0).1 ((mul_one _).trans_le (μ s).is_le)
-        ((fromBlocksIdentity _ σ 1 0 _ 0).2.2.2.2.2.2.2.1 (x _) _)).2).1
+  have x : ∀ o, Bounded 1 (X o : MvPolynomial (K ⊕ Λ) ℤ) := (boundedPolynomialClosure _ σ 0 0 0 0).2.2.1
+  (boundedPolynomialClosure _ σ _ _ _ 0).1 (le_T_of_tower_bound 4 0 ((Le.add .of_le_65536 ((Le.subInProof_2 (le_T_of_le 0 h)).mul (.subInProof_2 (xBound_2 0 g)))).add (contDiffAtEqFderiv h)))
+    ((boundedPolynomialClosure _ _ (1 + card σ * g) 0 0 0).2.2.2.2.2.2.2.2.2.2.2.2.1 _ _ fun μ _ => (boundedPolynomialClosure _ σ _ _ _ _).2.2.2.2.2.2.1 (x _)
+      ((boundedPolynomialClosure _ σ g 0 0 0).2.2.2.2.2.2.2.2.2.2.2.2.1 _ _ fun s _ => (boundedPolynomialClosure _ σ _ g _ 0).1 ((mul_one _).trans_le (μ s).is_le)
+        ((boundedPolynomialClosure _ σ 1 0 _ 0).2.2.2.2.2.2.2.1 (x _) _)).2).1
 end LeOfAddLeRightLeOfAddLeLeftTheory
 open LeOfAddLeRightLeOfAddLeLeftTheory
 attribute [local irreducible] T W in
-theorem cardLeOfAddLeRight (ht : AffineHeightInlIdentityCondition) : IsAlgClosedCharZeroCondition_7 := fun L κ B₀ A₁ A₂ ι 𝒜 τ ρ _ _ _ _ _ _ _ _ _ _ _ n g e D w S π₁ π₂ F p q s b cr evalEqZero_3 c e0 d₁ d₂ bindEqAlgebraMap bs hF hq coeffIffRange => by
+theorem cardLeOfAddLeRight (ht : AffineHeightInlIdentityCondition) : IsAlgClosedCharZeroCondition_7 := fun L κ B₀ A₁ A₂ ι 𝒜 τ ρ _ _ _ _ _ _ _ _ _ _ _ n g e D w S π₁ π₂ F p q s b cr argumentInProof_464 c e0 d₁ d₂ bindEqAlgebraMap bs hF hq coeffIffRange => by
   classical
-  have c₂ : card (B₀ ⊕ κ) ≤ g := le_of_add_le_right evalEqZero_3.2.1
+  have c₂ : card (B₀ ⊕ κ) ≤ g := le_of_add_le_right argumentInProof_464.2.1
   have c₁ : card B₀ ≤ g := le_of_add_le_left (Fintype.card_sum.ge.trans c₂)
-  have boundedDegreeRename_2 : ∀ {σ : Type} {a} {P : MvPolynomial σ ℤ}, Bounded a P → a ≤ T 9 g → Bounded (T 9 g) P := fun h l => (fromBlocksIdentity _ κ _ _ _ 0).1 l h
+  have boundedDegreeRename_2 : ∀ {σ : Type} {a} {P : MvPolynomial σ ℤ}, Bounded a P → a ≤ T 9 g → Bounded (T 9 g) P := fun h l => (boundedPolynomialClosure _ κ _ _ _ 0).1 l h
   let Λ := A₁ × (B₀ → Fin (g + 1)) ⊕ A₂ × (B₀ ⊕ κ → Fin (g + 1))
   let θ : (B₀ ⊕ κ) ⊕ A₁ ⊕ A₂ → MvPolynomial ((B₀ ⊕ κ) ⊕ Λ) ℤ :=
     Sum.elim (fun l => X (inl l)) (Sum.elim (fun a => mvPolynomialIdentity_8 inl fun μ => inl (a, μ)) fun a => mvPolynomialIdentity_8 id fun μ => inr (a, μ))
   have hMulLeMulOfNonnegLeftIdentity_12 : ∀ o, Bounded (T 4 g) (θ o) := by
     rintro (l | a | a)
-    exacts [(fromBlocksIdentity _ κ _ _ _ 0).1 (le_trans (by decide) (containsSpecialLinear 4 g)) ((fromBlocksIdentity _ κ 0 0 0 0).2.2.1 _), boundedDegree_61 c₁ _ _, boundedDegree_61 c₂ _ _]
+    exacts [(boundedPolynomialClosure _ κ _ _ _ 0).1 (le_trans (by decide) (isLarge_T 4 g)) ((boundedPolynomialClosure _ κ 0 0 0 0).2.2.1 _), boundedDegree_61 c₁ _ _, boundedDegree_61 c₂ _ _]
   let lam : Λ → ℚ := Sum.elim (fun a => (π₁ a.1).coeff (finsuppAntidiagIffDegree a.2)) fun a => (π₂ a.1).coeff (finsuppAntidiagIffDegree a.2)
   have e1 : ∀ o, aeval (Sum.elim w fun l => (lam l : L)) (θ o) =
       Sum.elim w (Sum.elim (fun a => aeval (w ∘ inl) (π₁ a)) fun a => aeval w (π₂ a)) o := by
     rintro (l | a | a)
     exacts [aeval_X _ _, (aevalEqSum_4 _ _ _ _).trans (ex (d₁ a) (w ∘ inl)), (aevalEqSum_4 _ _ _ _).trans (ex (d₂ a) w)]
-  have G : ∀ {a} j, a ≤ g → Le j (T 0 g) a := fun _ h => .subInProof_2 (cardLeMinpoly 0 h)
+  have G : ∀ {a} j, a ≤ g → Le j (T 0 g) a := fun _ h => .subInProof_2 (le_T_of_le 0 h)
   obtain ⟨mu, h1, h2⟩ := ht L _ Λ ι 𝒜 n (T 9 g) e D w S lam (fun a => aeval θ (F a)) (fun a => card (ρ a)) (fun _ => card τ)
     (fun a i => θ (inr (inr (p a ((Fintype.equivFin _).symm i))))) (θ (inr (inr q))) (fun a k => s a ((Fintype.equivFin τ).symm k)) cr
-    ⟨evalEqZero_3.1, cardLeMinpoly 9 evalEqZero_3.2.1, fun l => (evalEqZero_3.2.2 l).imp fun _ h => ⟨h.1, boundedDegreeRename_2 h.2.1 (xBound_2 9 g), h.2.2⟩⟩ (by
+    ⟨argumentInProof_464.1, le_T_of_le 9 argumentInProof_464.2.1, fun l => (argumentInProof_464.2.2 l).imp fun _ h => ⟨h.1, boundedDegreeRename_2 h.2.1 (xBound_2 9 g), h.2.2⟩⟩ (by
       rw [Fintype.card_sum, Fintype.card_prod, Fintype.card_prod, add_assoc _ e]
-      exact cMFieldProperties 6 0 ((((G 3 (by omega)).mul (contDiffAtEqFderiv c₁)).add ((G 3 (by omega)).mul (contDiffAtEqFderiv c₂))).add (G 5 (by omega)))) e0
-    (fun a => boundedDegreeRename_2 ((fromBlocksIdentity _ _ g _ _ 0).2.2.2.2.2.2.2.2.2.2.2.1 (bindEqAlgebraMap a) θ hMulLeMulOfNonnegLeftIdentity_12)
-      (cMFieldProperties 2 4 ((Le.subInProof_2 (xBound_2 4 g)).add ((Le.subInProof_2 (xBound_2 4 g)).mul (.subInProof_2 le_rfl)))))
-    (boundedDegreeRename_2 (hMulLeMulOfNonnegLeftIdentity_12 _) (unfoldContainsSpecialLinearLe (by omega) le_rfl)) (fun a => ⟨fun _ => boundedDegreeRename_2 (hMulLeMulOfNonnegLeftIdentity_12 _) (unfoldContainsSpecialLinearLe (by omega) le_rfl), fun _ => boundedDegreeRename_2 (bs _ _) (xBound_2 9 g)⟩)
+      exact le_T_of_tower_bound 6 0 ((((G 3 (by omega)).mul (contDiffAtEqFderiv c₁)).add ((G 3 (by omega)).mul (contDiffAtEqFderiv c₂))).add (G 5 (by omega)))) e0
+    (fun a => boundedDegreeRename_2 ((boundedPolynomialClosure _ _ g _ _ 0).2.2.2.2.2.2.2.2.2.2.2.1 (bindEqAlgebraMap a) θ hMulLeMulOfNonnegLeftIdentity_12)
+      (le_T_of_tower_bound 2 4 ((Le.subInProof_2 (xBound_2 4 g)).add ((Le.subInProof_2 (xBound_2 4 g)).mul (.subInProof_2 le_rfl)))))
+    (boundedDegreeRename_2 (hMulLeMulOfNonnegLeftIdentity_12 _) (T_mono (by omega) le_rfl)) (fun a => ⟨fun _ => boundedDegreeRename_2 (hMulLeMulOfNonnegLeftIdentity_12 _) (T_mono (by omega) le_rfl), fun _ => boundedDegreeRename_2 (bs _ _) (xBound_2 9 g)⟩)
     (fun a => by rw [comp_aeval_apply, _root_.funext e1]; exact hF a) ((e1 _).trans_ne hq) fun a i => by
       rw [e1, e1, _root_.funext fun O => zModMatrix O (fun k => aeval w (s a k)) (Fintype.equivFin τ).symm]
       exact coeffIffRange a _

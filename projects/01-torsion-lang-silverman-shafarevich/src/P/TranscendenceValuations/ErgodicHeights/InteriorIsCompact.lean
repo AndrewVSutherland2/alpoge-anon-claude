@@ -7,7 +7,7 @@ open MeasureTheory Filter Topology Metric Set
 open scoped ComplexOrder ContDiff NNReal ENNReal
 open Function (Injective Bijective update)
 
-section uniformMordellCountSharpEqRoot
+section Auxiliary
 variable {κ : Type} [Fintype κ] [DecidableEq κ]
 def endInProof_2 (u : (κ → ℂ) → ℂ) (a : κ) (z : κ → ℂ) : ℂ :=
   (fderiv ℝ u z (Pi.single a 1) - Complex.I * fderiv ℝ u z (Pi.single a Complex.I)) / 2
@@ -35,7 +35,7 @@ def finiteDimensionalAdjoin {ι : Type} [Fintype ι] (z : ι → ℂ) : ℝ := R
 def IsOpenAnalyticOnNhdCondition {ι : Type} [Fintype ι] (D : Set (κ → ℂ)) (γ : (κ → ℂ) → ι → ℂ) (M : Set (ι → ℂ)) : Prop :=
   IsOpen D ∧ AnalyticOnNhd ℂ γ D ∧ MapsTo γ D M
 def finrankLeMinpoly {ι : Type} [Fintype ι] (γ : (κ → ℂ) → ι → ℂ) (z : κ → ℂ) : ℕ := Module.finrank ℂ (LinearMap.range (fderiv ℂ γ z).toLinearMap)
-end uniformMordellCountSharpEqRoot
+end Auxiliary
 def ForAllDataInProof (P : ∀ (κ : Type) [Fintype κ] [DecidableEq κ], Prop) : Prop := ∀ (κ : Type) [Fintype κ] [DecidableEq κ], P κ
 
 def ForAllDataMatrixCondition : Prop := ForAllDataInProof fun κ _ _ => ∀ H : κ → Matrix κ κ ℂ, (∀ σ : Equiv.Perm κ, normLeBoundedContinuousFunction (H ∘ σ) = normLeBoundedContinuousFunction H) ∧ ((∀ i, (H i).PosSemidef) → 0 ≤ normLeBoundedContinuousFunction H) ∧

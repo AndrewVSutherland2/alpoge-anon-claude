@@ -75,7 +75,7 @@ theorem polynomialEqDerivative {p g : ℚ[X]} {e H : ℕ} (hp1 : 1 ≤ p.natDegr
   have hd0Impl : d ≠ 0 := by
     rintro rfl
     exact hp' (by rw [← hd, Polynomial.map_zero])
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     rintro rfl
     exact hF0 (by rw [← hf, Polynomial.map_zero])
   set κ := d.content.natAbs with hκ
@@ -119,9 +119,9 @@ theorem polynomialEqDerivative {p g : ℚ[X]} {e H : ℕ} (hp1 : 1 ≤ p.natDegr
     refine hC.mono le_rfl ?_
     unfold corollariesInProof_115
     exact (Nat.mul_le_mul_right H hLogFactorial).trans (Nat.le_add_right _ _)
-  · refine ⟨natDegree_map_le.trans ((natDegree_le_of_dvd (Dvd.intro_left _ hA.symm) rEqZero).trans hfd),
+  · refine ⟨natDegree_map_le.trans ((natDegree_le_of_dvd (Dvd.intro_left _ hA.symm) argumentInProof_438).trans hfd),
       fun i => ⟨A.coeff i, ?_, by rw [hG, coeff_map]; rfl⟩⟩
-    refine (coeffLePow_2 rEqZero (by rw [hA, mul_comm]) hfd hfH i).trans ?_
+    refine (coeffLePow_2 argumentInProof_438 (by rw [hA, mul_comm]) hfd hfH i).trans ?_
     unfold corollariesInProof_115
     exact_mod_cast Nat.le_add_left _ _
 

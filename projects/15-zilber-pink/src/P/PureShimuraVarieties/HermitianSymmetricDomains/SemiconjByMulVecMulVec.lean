@@ -19,7 +19,7 @@ scoped instance mulMemToSubmodule : LieRing (MatrixMvPolynomialCondition D.n ℝ
 scoped instance la : LieAlgebra ℝ (MatrixMvPolynomialCondition D.n ℝ) where
   toModule := Pi.Function.module (Fin D.n) ℝ ℝ
   lie_smul _ _ _ := mulVec_smul _ _ _
-def mvPolynomialIff : MatrixMvPolynomialCondition D.n ℝ →ₗ[ℝ] MatrixMvPolynomialCondition D.n ℝ →ₗ[ℝ] ℝ := LinearMap.mk₂ ℝ (fun x y => x ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ y)
+def mvPolynomialIff : MatrixMvPolynomialCondition D.n ℝ →ₗ[ℝ] MatrixMvPolynomialCondition D.n ℝ →ₗ[ℝ] ℝ := LinearMap.mk₂ ℝ (fun x y => x ⬝ᵥ killingMatrix D.L ℝ *ᵥ y)
   (fun _ _ _ => add_dotProduct _ _ _) (fun _ _ _ => smul_dotProduct _ _ _)
   (fun _ _ _ => by simp only [mulVec_add, dotProduct_add]) fun _ _ _ => by simp only [mulVec_smul, dotProduct_smul]
 def matrixGtEval (y : MatrixMvPolynomialCondition D.n ℝ) : MatrixMvPolynomialCondition D.n ℝ →ₗ[ℝ] MatrixMvPolynomialCondition D.n ℝ := (matrixInProof_21 D.L y).mulVecLin
@@ -41,13 +41,13 @@ theorem rtImpl : ∃ φ, A.SubmoduleMatrixCondition (matrixZMod D) φ := by
 theorem idealIdentity_4 (y u v : MatrixMvPolynomialCondition D.n ℝ) : A.matrixInProof_56 (mvPolynomialIff D) (matrixGtEval D y) u v = u ⬝ᵥ D.summableGtExp y *ᵥ v := by
   rw [Dt.summableGtExp, neg_mulVec, dotProduct_neg, ← mulVec_mulVec]
   rfl
-theorem detNeSingle {y : MatrixMvPolynomialCondition D.n ℝ} (h : y ∈ pts D.L) : A.AddSubgroupIsOpenDifferentiableOn (mvPolynomialIff D) (matrixGtEval D y) where
+theorem detNeSingle {y : MatrixMvPolynomialCondition D.n ℝ} (h : y ∈ periodPoints D.L) : A.AddSubgroupIsOpenDifferentiableOn (mvPolynomialIff D) (matrixGtEval D y) where
   tr x z := (traceIdentity x z).trans ((trace_toLin'_eq _).symm.trans
     (congrArg _ (LinearMap.ext fun v => (mulVec_mulVec v _ _).symm)))
-  sq := sumIffAeval h
+  sq := mulVec_mulVec_eq_self h
   lie := (matrixInProof_71 h.1).colIdentity
   iso x z := by
-    show (matrixInProof_21 D.L y *ᵥ x) ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ z = x ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ matrixInProof_21 D.L y *ᵥ z
+    show (matrixInProof_21 D.L y *ᵥ x) ⬝ᵥ killingMatrix D.L ℝ *ᵥ z = x ⬝ᵥ killingMatrix D.L ℝ *ᵥ matrixInProof_21 D.L y *ᵥ z
     rw [← vecMul_transpose _ x, ← dotProduct_mulVec, mulVec_mulVec, matrixIdentity_114 h, mulVec_mulVec]
   pos x n := neg_pos.1 (((matrixPosDef h).dotProduct_mulVec_pos n).trans_eq (idealIdentity_4 y x x).symm)
 
@@ -80,7 +80,7 @@ theorem matrixEqExp (Z Y x y : MatrixMvPolynomialCondition D.n ℝ) (h : D.subri
   rw [s'.eq, ComapIdentitySubmoduleCondition, ← mulVec_mulVec, ← comapIdentityEqOfReal _ x] at this
   exact this
 
-theorem zilberPinkConjectureEqToL (sp : IsDomainFiniteTypeCondition) (s2 : ColIdentityCondition) (tr : SubringComapIdentityCondition) (ev : ExpSubmoduleCondition) (lt : LT) : DifferentiableAtMatrixCondition D where
+theorem hermitianDomain_axioms (sp : IsDomainFiniteTypeCondition) (s2 : ColIdentityCondition) (tr : SubringComapIdentityCondition) (ev : ExpSubmoduleCondition) (lt : LT) : DifferentiableAtMatrixCondition D where
   existsFiniteDimensionalFinrank _ := existsFiniteDimensionalFinrank sp
   polynomialMvPolynomial y v := by
     show matrixInProof_21 D.L y *ᵥ v = v + (2 : ℝ) • ad D.L ℝ y *ᵥ ad D.L ℝ y *ᵥ v
@@ -89,7 +89,7 @@ theorem zilberPinkConjectureEqToL (sp : IsDomainFiniteTypeCondition) (s2 : ColId
   mulIdentityCard y h _ e t o := tr D _ e t y h o
   lie Z := (rangeEqExp Z).colIdentity
   iso Z x y := by
-    show (exp (ad D.L ℝ Z) *ᵥ x) ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ exp (ad D.L ℝ Z) *ᵥ y = x ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ y
+    show (exp (ad D.L ℝ Z) *ᵥ x) ⬝ᵥ killingMatrix D.L ℝ *ᵥ exp (ad D.L ℝ Z) *ᵥ y = x ⬝ᵥ killingMatrix D.L ℝ *ᵥ y
     rw [← vecMul_transpose _ x, ← dotProduct_mulVec, mulVec_mulVec, mulVec_mulVec, (rangeEqExp Z).isKillingDistinct (expEqOne_2 _)]
   mem Z _ := expMembership Z
   inv Z v := by

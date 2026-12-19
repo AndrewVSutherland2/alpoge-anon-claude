@@ -2,7 +2,7 @@ import P.ArithmeticMiyaokaYau.BranchFrames.FrameConst
 
 noncomputable section
 
-namespace Arithmetic.Parshin.DataImpl
+namespace Arithmetic.Parshin.BranchFrames
 
 open Module FunctionFieldCurves IntermediateField SpecialisationHeights UnivFilterCondition Filter DynamicalSetting Val
 open scoped Classical NNReal
@@ -49,4 +49,4 @@ theorem idealBoundTwo : PointsSpanCondition := by
     rw [hβ] at h1 ⊢
     exact key β (NNReal.coe_eq_one.mp h1) a
 
-end Arithmetic.Parshin.DataImpl
+end Arithmetic.Parshin.BranchFrames

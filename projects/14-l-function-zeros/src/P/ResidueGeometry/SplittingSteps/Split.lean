@@ -38,7 +38,7 @@ private theorem lamBound_30 (c : ℕ) : ∀ᶠ s : Sc in subIff_2, 20 ≤ s.lam 
     (s.lam ^ c) ^ 2 ≤ N * s.tiImpl (c + 1) ^ 2 ∧
     16 * s.J⁻¹ * N ^ 2 * (s.lam ^ c) ^ 4 ≤ s.tiImpl (c + 1) ^ 2 := by
   filter_upwards [cLeLam 20, lamBound 64 (14 * c + 6)] with s hl hJImpl
-  have hAlgebraMapNeZero : 0 < s.lam := by linarith
+  have argumentInProof_405 : 0 < s.lam := by linarith
   have hN := Nat.ceil_lt_add_one (by positivity : 0 ≤ s.lam ^ (4 * c + 2))
   have hJ0Impl : 0 < s.J := lt_of_lt_of_le (by positivity) hJImpl
   refine ⟨hl, hJ0Impl, ⌈s.lam ^ (4 * c + 2)⌉₊,
@@ -64,13 +64,13 @@ theorem split (c : ℕ) : ∀ᶠ s : Sc in subIff_2, ∀ {K : Type} [Field K] [I
   filter_upwards [lamBound_30 c] with s ⟨hl, hJImpl, N, hN, hκ, hε⟩
   intro K _ _ W _ L ι Γ Δ _ _ _ ν ϑ R m E Z x pointSubmodule z x₀ c₀ χ mvPolynomialInProof_1018 ξ hν hValuePos_4 hR hm hE hi hx n₀ f₀ hz hχ fin
     stepSub_4 isOpenMemTarget distLeMul_2 h₀ r₀ h r
-  have hAlgebraMapNeZero : 0 < s.lam := by linarith
-  have one : s.tiImpl c * s.lam ^ c = 1 := by rw [Sc.tiImpl, ← mul_pow, inv_mul_cancel₀ hAlgebraMapNeZero.ne', one_pow]
+  have argumentInProof_405 : 0 < s.lam := by linarith
+  have one : s.tiImpl c * s.lam ^ c = 1 := by rw [Sc.tiImpl, ← mul_pow, inv_mul_cancel₀ argumentInProof_405.ne', one_pow]
   refine InjInjectivePadicValNatData.distLeAdd_8 hν (inv_nonneg.2 hJImpl.le) (one_le_pow₀ (by linarith))
-    (one.symm.le.trans (mul_le_mul_of_nonneg_right hValuePos_4 (pow_nonneg hAlgebraMapNeZero.le c))) hR ?_ hN hκ hε hE hi
+    (one.symm.le.trans (mul_le_mul_of_nonneg_right hValuePos_4 (pow_nonneg argumentInProof_405.le c))) hR ?_ hN hκ hε hE hi
     hx n₀ f₀ hz hχ fin stepSub_4 isOpenMemTarget distLeMul_2 h₀ r₀
-    (submoduleMatrix_47 L ((pow_nonneg (inv_nonneg.2 hAlgebraMapNeZero.le) c).trans hValuePos_4) (fun i => (hz i).1) h₀) h r
-  rw [Sc.tiImpl, pow_succ, ← mul_assoc, ← mul_pow, mul_inv_cancel₀ hAlgebraMapNeZero.ne', one_pow, one_mul, one_div]
+    (submoduleMatrix_47 L ((pow_nonneg (inv_nonneg.2 argumentInProof_405.le) c).trans hValuePos_4) (fun i => (hz i).1) h₀) h r
+  rw [Sc.tiImpl, pow_succ, ← mul_assoc, ← mul_pow, mul_inv_cancel₀ argumentInProof_405.ne', one_pow, one_mul, one_div]
   exact inv_anti₀ (by norm_num) hl
 
 end ArithmeticProofFramework.ResidueGeometry

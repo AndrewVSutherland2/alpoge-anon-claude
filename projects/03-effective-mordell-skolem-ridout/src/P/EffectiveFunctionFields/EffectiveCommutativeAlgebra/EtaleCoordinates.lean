@@ -147,7 +147,7 @@ def FamIsAlgebraicCondition_2 : Prop := ∀ (E : FieldCharZeroCharZeroQuotData) 
 def MvPolynomialCardCondition_30 : Prop := ∀ (E : FieldCharZeroCharZeroQuotData) (g : ℕ) (q : MvPolynomial E.τ ℤ), card E.τ ≤ g →
   AlgOfSize g E.y (aeval E.y q) → Bounded (G g) q
 
-def LiftCondition_205 : Prop := ∀ G G', ClosedConditionDimCondition 1 G G' → SizeCalculus.AlgOfSizeNatAbsCondition G → SizeCalculus.FamAlgebraicIndependentCondition_2 G → FamNatAbsCondition G'
+def LiftCondition_205 : Prop := ∀ G G', JumpLift 1 G G' → SizeCalculus.AlgOfSizeNatAbsCondition G → SizeCalculus.FamAlgebraicIndependentCondition_2 G → FamNatAbsCondition G'
 def LiftCondition_196 : Prop := ∀ G G', Lift G G' → SizeCalculus.AlgOfSizeQuotOfSizeCondition G → SizeCalculus.FamAlgebraicIndependentCondition_2 G → FamIsAlgebraicCondition_2 G'
 def LiftEtaleCoordinatesCondition_4 : Prop := ∀ G G', Lift G G' → MvPolynomialCardCondition_30 G'
 def ArithmeticCondition_22 : Prop := ∀ G G', Lift G G' → PairFilterLogUpdateCommData G → FamNatAbsCondition G → FamIsAlgebraicCondition_2 G → MvPolynomialCardCondition_30 G →
@@ -161,12 +161,12 @@ def LiftCondition_159 : Prop := ∀ G G', Lift G G' → MvPolynomialCardConditio
 def LiftCondition_190 : Prop := ∀ G G', Lift G G' → PairFilterLogUpdateCommData G → CharZeroIntermediateFieldCondition_2 G → NormedAddCommGroupInnerProduct_3 G → SpecialLinearGroupData G → ToLinearMapSmulEqZModAddRightData G →
   PolynomialMvPolynomialCondition_30 G → MvPolynomialPolynomialCondition_8 G'
 def LiftCondition_132 : Prop := MvPolynomialTraceCondition → ∀ G G', Lift G G' → PairFilterLogUpdateCommData G → FamCardCondition G → MvPolynomialSubringCondition_16 G'
-def ArithmeticCondition_95 : Prop := SubalgebraMvPolynomialCondition_2 → MvPolynomialSubmoduleCondition_5 → ∀ G G', ClosedConditionDimCondition 1 G G' → PairFilterLogUpdateCommData G → NormedAddCommGroupInnerProduct_3 G → MvPolynomialSubringCondition_16 G →
+def ArithmeticCondition_95 : Prop := SubalgebraMvPolynomialCondition_2 → MvPolynomialSubmoduleCondition_5 → ∀ G G', JumpLift 1 G G' → PairFilterLogUpdateCommData G → NormedAddCommGroupInnerProduct_3 G → MvPolynomialSubringCondition_16 G →
   ValuationSubringIdealCondition_2 G'
 
 def jumpInProof_3 : ℕ → ℕ := jump^[6] fun b => (b + 2) ^ (b + 2)
 
-def BallEtaleSizedIteratesData : Prop := MatrixMvPolynomialCondition_18 ∧ ValuationCondition jumpInProof_3 ∧ Computable jumpInProof_3 ∧ (∀ g, jumpInProof_3 g ≤ ack 11 (g + 5)) ∧
-  ChainLiftValidData jumpInProof_3 fun G => PairFilterLogUpdateCommData G ∧ CharZeroIntermediateFieldCondition_2 G ∧ CharZeroDerivationCondition G
+def BallEtaleSizedIteratesData : Prop := MatrixMvPolynomialCondition_18 ∧ IsGrowthFunction jumpInProof_3 ∧ Computable jumpInProof_3 ∧ (∀ g, jumpInProof_3 g ≤ ack 11 (g + 5)) ∧
+  HoldsAbove jumpInProof_3 fun G => PairFilterLogUpdateCommData G ∧ CharZeroIntermediateFieldCondition_2 G ∧ CharZeroDerivationCondition G
 
 end Arithmetic.EffectiveAlgebra

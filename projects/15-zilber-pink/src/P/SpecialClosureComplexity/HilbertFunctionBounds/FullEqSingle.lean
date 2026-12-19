@@ -18,16 +18,16 @@ theorem algebraMapEqSingle {n N : ℕ} {A : FlipCondition n ℤ} {δ : FlipCondi
   exact_mod_cast this
 theorem polynomialIdentity (bs : AdelicGaloisAction.BSImpl) (D : Dt) (P : memPts D.n) {c : ℝ} (c0 : 0 < c) : ∃ b : ℕ, ∀ x (δ δ' : FlipCondition D.n ℚ) (N : ℕ) A B, D.KillingFormToSubmoduleCondition P c x →
     x ∈ D.X → D.Hom D δ → δ * δ' = 1 → 0 < N → isAlgebraicIff A = (N : ℚ) • δ → isAlgebraicIff B = (N : ℚ) • δ' → (∀ y ∈ D.X, matrixInProof_4 δ *ᵥ y = y ↔ y = x) →
-    ∃ t : MatrixMvPolynomialCondition D.n ℤ, E.IntermediateFieldMatrixSubmoduleData D ⊤ t x ∧ |t ⬝ᵥ isKillingDistinct D.L ℤ *ᵥ t| ≤ (((N + 2) ^ b : ℕ) : ℤ) := by
+    ∃ t : MatrixMvPolynomialCondition D.n ℤ, E.IntermediateFieldMatrixSubmoduleData D ⊤ t x ∧ |t ⬝ᵥ killingMatrix D.L ℤ *ᵥ t| ≤ (((N + 2) ^ b : ℕ) : ℤ) := by
   obtain ⟨C, hC⟩ := bs D P P c c0
   obtain ⟨c₁, h₁⟩ := AdelicGaloisAction.FiniteDimensionalMatrixCondition.cardEqLinearMap D.n
   obtain ⟨c₂, h₂⟩ := subgroupZModLePow D
-  obtain ⟨b, hb⟩ := (LtPowSelfCondition.c (∑ i, ∑ j, (isKillingDistinct D.L ℤ i j).natAbs)).mul ((((((((((LtPowSelfCondition.c ⌈C⌉₊).mul ((LtPowSelfCondition.idImpl.mul LtPowSelfCondition.idImpl).mul (LtPowSelfCondition.c (D.n + 1)))).add
+  obtain ⟨b, hb⟩ := (LtPowSelfCondition.c (∑ i, ∑ j, (killingMatrix D.L ℤ i j).natAbs)).mul ((((((((((LtPowSelfCondition.c ⌈C⌉₊).mul ((LtPowSelfCondition.idImpl.mul LtPowSelfCondition.idImpl).mul (LtPowSelfCondition.c (D.n + 1)))).add
     LtPowSelfCondition.idImpl).add (LtPowSelfCondition.c 2)).pow c₁).add (LtPowSelfCondition.c (rangeTotalDegree D))).add (LtPowSelfCondition.c 2)).pow c₂).pow 2))
   refine ⟨b, fun x δ δ' N A B r m h i inlInr_2 a a' f => ?_⟩
   have i' : matrixInProof_4 δ * matrixInProof_4 δ' = 1 := by rw [← mulIdentity_4, i]; exact Matrix.map_one _ Rat.cast_zero Rat.cast_one
   have measurableGtMvPolynomial : (matrixInProof_4 δ)ᵀ * D.summableGtExp (matrixInProof_4 δ *ᵥ x) = D.summableGtExp x * matrixInProof_4 δ' := by
-    change _ * -(isKillingDistinct D.L ℝ * matrixInProof_21 D.L _) = -(isKillingDistinct D.L ℝ * matrixInProof_21 D.L x) * _
+    change _ * -(killingMatrix D.L ℝ * matrixInProof_21 D.L _) = -(killingMatrix D.L ℝ * matrixInProof_21 D.L x) * _
     rw [MvPolynomialIsHomogeneousCondition.matrixInProof_21 (matrixIdentity_14 h) i', mul_neg, neg_mul, ← mul_assoc, ← mul_assoc, ← mul_assoc, MvPolynomialIsHomogeneousCondition.isKillingDistinct (matrixIdentity_14 h) i']
   rw [(f x m).2 rfl] at measurableGtMvPolynomial
   have boundedDegreePolynomial : B * A = (N * N : ℤ) • 1 := Matrix.ext fun p q => Int.cast_injective (α := ℚ) (by

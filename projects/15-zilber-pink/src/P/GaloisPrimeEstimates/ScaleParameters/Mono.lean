@@ -46,15 +46,15 @@ theorem distUnfold (ν : ArithmeticGaussianGeometry.CharZeroInjectiveCondition A
   unfold boundedDegreeMembership suppLog_2
   rw [← Finset.sum_sub_distrib, Finset.mul_sum]
   refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun ℓ _ => ?_)
-  have differentiableOnEqExp : 0 ≤ Real.log ℓ := Real.log_nonneg (by exact_mod_cast ℓ.2.one_lt.le)
+  have argumentInProof_397 : 0 ≤ Real.log ℓ := Real.log_nonneg (by exact_mod_cast ℓ.2.one_lt.le)
   have key := ((A.pl ℓ).integralIdentityIdentity y y').2.2.2.2 (ν.n ℓ) L2Point.o (ν.integralIdentity ℓ) (A.pl ℓ).integralIdentityEqZero
   simp only [(A.pl ℓ).valueEqZero_16, sub_zero] at key
   have hc : dist y.shiftByNegFirstMoment y'.shiftByNegFirstMoment ≤ dist y y' := L2Filtration.distBound_2 (subEqOne A) y y'
   calc |Real.log ℓ * (A.pl ℓ).b y (ν.n ℓ) - Real.log ℓ * (A.pl ℓ).b y' (ν.n ℓ)|
       = Real.log ℓ * |(A.pl ℓ).b y (ν.n ℓ) - (A.pl ℓ).b y' (ν.n ℓ)| := by
-        rw [← mul_sub, abs_mul, abs_of_nonneg differentiableOnEqExp]
+        rw [← mul_sub, abs_mul, abs_of_nonneg argumentInProof_397]
     _ ≤ Real.log ℓ * (dist y y' * dist (ν.n ℓ) L2Point.o) :=
-        mul_le_mul_of_nonneg_left (key.trans (mul_le_mul_of_nonneg_right hc dist_nonneg)) differentiableOnEqExp
+        mul_le_mul_of_nonneg_left (key.trans (mul_le_mul_of_nonneg_right hc dist_nonneg)) argumentInProof_397
     _ = dist y y' * (Real.log ℓ * dist (ν.n ℓ) L2Point.o) := by ring
 
 theorem distIdentity_34 (y : A.M.F) : dist y.shiftByNegFirstMoment y = |y.firstMoment| := by

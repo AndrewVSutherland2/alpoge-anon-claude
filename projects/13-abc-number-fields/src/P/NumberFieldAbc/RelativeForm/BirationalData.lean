@@ -42,10 +42,10 @@ structure BirationalData : Prop where
   decomposition : MatrixLeadCondition
   cardBound_3 : CardConditionLenConditionCondition
   small : CardConditionLenConditionCondition_3
-  step : AbcRelativeFixedDegreeCondition_2
+  step : CharpolyHypersurfaceOfSteps
   algebraicIndependentGtIdeal : AbcRelativeFixedDegreeCondition
 
-theorem leafClear (s : BirationalData) : NumberFieldRelativeInequalityAt_4 := by
+theorem leafClear (s : BirationalData) : NumberFieldEtalePointTangentFrames_4 := by
   have leaf : ∀ {P}, IntermediateFieldSubmoduleMatrixData P → P (existsLogCard 0 1) := fun h => h 0 _ _ (bGtPowLePowRight (i := 0) arithmeticInProof_17)
   have clear := WittTaylorExpansion.aevalIdentity_54 arithmeticSubmoduleMatrix
   have span := UniformlyEncardCondition.monotoneWittVector

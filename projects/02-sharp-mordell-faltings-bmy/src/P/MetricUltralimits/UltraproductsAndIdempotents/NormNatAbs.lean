@@ -69,7 +69,7 @@ variable {A : ArithmeticGaussianGeometry} {κ : Type} [Fintype κ] [DecidableEq 
 private theorem grpOverIdentity_26 {q : ℤ} (hq : q ≠ 0) (S : A.M.Sub κ) :
     A.realize ℓ S = (A.pl ℓ).T.o.pow κ ⊓ (A.realize ℓ S).comap (q • (1 : Matrix κ κ ℤ)) := by
   have h := A.realize_inf_comap ℓ (q • (1 : Matrix κ κ ℤ)) ⊤ S
-  rwa [matrixIdentity_165, SubmoduleSystem.Sub.comapSubmoduleIdentity_6 (Int.cast_ne_zero.2 hq).isUnit, SubmoduleSystem.Sub.comapIffValuation_4, top_inf_eq,
+  rwa [matrixIdentity_165, SubmoduleSystem.Sub.comapIdentity_6 (Int.cast_ne_zero.2 hq).isUnit, SubmoduleSystem.Sub.comapIffValuation_4, top_inf_eq,
     ArithmeticProofFramework.ArithmeticGaussianGeometry.subIdentity_2] at h
 
 private theorem relIdentity_83 {t s : Matrix κ κ ℤ} {q : ℤ} (hq : q ≠ 0) (hst : s * t = q • 1) (S : A.M.Sub κ)
@@ -82,10 +82,10 @@ private theorem relIdentity_83 {t s : Matrix κ κ ℤ} {q : ℤ} (hq : q ≠ 0)
     refine le_antisymm (le_inf algebraicClosureInProof_18 (SubmoduleSystem.Sub.monoIdentity t hPrimrecSuccEqZero_3)) ?_
     have hc : (A.realize ℓ S).comap t ≤ (A.realize ℓ S).comap (q • (1 : Matrix κ κ ℤ)) := by
       rw [← hst, ← SubmoduleSystem.Sub.comapEqV]
-      exact SubmoduleSystem.Sub.monotoneSetoid t (SubmoduleSystem.Sub.comapSubmoduleIff.1 hXs)
+      exact SubmoduleSystem.Sub.monotoneSetoid t (SubmoduleSystem.Sub.comapIff.1 hXs)
     have hinImpl : (A.pl ℓ).T.o.pow κ ⊓ (A.realize ℓ S).comap t ≤ A.realize ℓ S :=
       (inf_le_inf_left _ hc).trans (grpOverIdentity_26 ℓ hq S).ge
-    rw [inf_comm, ← SubmoduleSystem.Sub.comapSubmoduleIdentity_2]
+    rw [inf_comm, ← SubmoduleSystem.Sub.comapIdentity_2]
     exact SubmoduleSystem.Sub.monoIdentity t hinImpl
   rw [ArithmeticProofFramework.ArithmeticGaussianGeometry.localImageDefectENNReal, ht]
   refine RelAddEdistTheory.relIdentity_3 (A.pl ℓ).T.toMeasuredSubmoduleSystem ?_
@@ -104,7 +104,7 @@ private theorem addEqENNReal {t s : Matrix κ κ ℤ} {q : ℤ} (hq : q ≠ 0) (
           ext i j
           simp [intMatrixCast, Matrix.mul_apply]
       _ = ⊥ := by
-        rw [htsImpl, matrixIdentity_165, SubmoduleSystem.Sub.comapSubmoduleIdentity_6 (Int.cast_ne_zero.2 hq).isUnit, SubmoduleSystem.Sub.comapIffValuation_4]
+        rw [htsImpl, matrixIdentity_165, SubmoduleSystem.Sub.comapIdentity_6 (Int.cast_ne_zero.2 hq).isUnit, SubmoduleSystem.Sub.comapIffValuation_4]
   have h := ArithmeticProofFramework.ArithmeticGaussianGeometry.relEqEvalDistinct ℓ s t S
   have himgImpl : ArithmeticProofFramework.ArithmeticGaussianGeometry.rationalImage t S = S := ht
   have honeImpl : A.localImageDefectENNReal ℓ (1 : Matrix κ κ ℤ) S = 0 := ArithmeticProofFramework.ArithmeticGaussianGeometry.localImageDefectENNReal_eq_zero_of_leftInverse ℓ (Matrix.mul_one 1) S
@@ -164,7 +164,7 @@ private theorem leAntisymmLeOfForallPosLeAddEq {F : L → ℝ} {c v : ℝ} (hc :
 end Lipschitz
 
 theorem normNatAbs : ArithmeticAllDegreesFormCondition_43 := by
-  intro uniformMordellCountSharpEqRoot hw A 𝔽 _ _ ω E ℓ ι _ _ S a _ ha
+  intro argumentInProof_166 hw A 𝔽 _ _ ω E ℓ ι _ _ S a _ ha
   set q : ℤ := ((Algebra.norm ℤ a).natAbs : ℤ) with circleMapInProof_6
   have hN : Algebra.norm ℤ a ≠ 0 := Algebra.norm_ne_zero_iff.2 ha
   have hq : q ≠ 0 := by simpa [circleMapInProof_6] using hN
@@ -233,7 +233,7 @@ theorem normNatAbs : ArithmeticAllDegreesFormCondition_43 := by
     simp only
     rw [hw A 𝔽 ω E ℓ ι S' a hS' ha, ENNReal.toReal_ofReal (mul_nonneg (Nat.cast_nonneg _) (FiniteMassSubmoduleSystem.valueNonneg_5 S')),
       FiniteMassSubmoduleSystem.subCardEq]
-  have key := leAntisymmLeOfForallPosLeAddEq hc (Nat.cast_nonneg _) hlip _ injectiveWord (fun S ε hε => (uniformMordellCountSharpEqRoot A 𝔽 ω E).2.2 ι S ε hε) S
+  have key := leAntisymmLeOfForallPosLeAddEq hc (Nat.cast_nonneg _) hlip _ injectiveWord (fun S ε hε => (argumentInProof_166 A 𝔽 ω E).2.2 ι S ε hε) S
   rw [← ENNReal.ofReal_toReal (hSubInProof_3 S)]
   change ENNReal.ofReal (F S) = _
   rw [key, FiniteMassSubmoduleSystem.subCardEq]

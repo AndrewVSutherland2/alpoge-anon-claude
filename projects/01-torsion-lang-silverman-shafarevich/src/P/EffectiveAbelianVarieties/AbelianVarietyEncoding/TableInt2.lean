@@ -7,7 +7,7 @@ namespace ExplicitAbelianVarieties.AbelianVarietyEnumeration
 open GaloisIsCommMonObjOfIsProperOfTheory ThetaCharacteristics.K NumberField Module Finset GetDMulHeightTheory AckCondition AlgebraicNumberSetting.PadicAlgClNormedFieldTheory
 
 variable {n : ℕ} {K : snocLast} [NumberField K] {β : Basis (Fin n) ℚ K} {T : Fin n → Matrix (Fin n) (Fin n) ℤ}
-  {δ : Fin n → ℚ} {b k H ν : ℕ} {out : Finset (ExplicitConstantsFormImpl n)}
+  {δ : Fin n → ℚ} {b k H ν : ℕ} {out : Finset (EncodedEquations n)}
 
 omit [NumberField K] in
 theorem normEqLog (int : IsIntegral ℤ (encodableEncode β δ)) : ∃ x : 𝓞 K, (x : K) = ∑ i, δ i • β i :=
@@ -81,7 +81,7 @@ theorem outEncodableEncode (nine : 9 ∣ k) (h : ∀ x ∈ out, ∃ g ≤ b, ∃
   have ⟨A, dim, d, _⟩ := valid.existsDim
   ⟨A, ⟨dim.trans_le hg, (iffEncodableEncode_2 int valid nine d).1 ⟨two, three⟩⟩, coneInProof_13 A d⟩
 
-theorem existsOut {S : ℕ} (bound : BoundedDegreeImpl (b + n) (factorialNatAbs T δ b) S)
+theorem existsOut {S : ℕ} (bound : AbelianSearchBounds (b + n) (factorialNatAbs T δ b) S)
     (hk : (factorialInProof_12 (b + n) S).factorial = k)
     (hH : factorialInProof_22 (b + n) (factorialNatAbs T δ b) S + 2 * denseInProof_2 b k ^ 2 = H)
     (h : ∀ g ≤ b, ∀ m (c : SpacePtsConditionCondition g k m), c.IsAdmissibleImpl K (factorialNatAbs T δ b) → c.AlgebraicNumbersFixedClassesPadic K (2 * encodableEncode β δ) →
@@ -103,7 +103,7 @@ theorem existsOut {S : ℕ} (bound : BoundedDegreeImpl (b + n) (factorialNatAbs 
 
 theorem existsOutEncodableEncode (E b : ℕ) : ∃ out ∈ partExplicitConstantsForm_2 T E δ b,
     (∀ x ∈ out, ∃ A : OverSpecGrpGaloisData K, AlgebraicNumbersFixedClassesPadic b (encodableEncode β δ) A ∧ XIdentityGetCondition (x.subInProof_8 β) A) ∧
-      (BoundedDegreeImpl (b + n) (factorialNatAbs T δ b) (towerConstFactorial (b + n) (factorialNatAbs T δ b) E) →
+      (AbelianSearchBounds (b + n) (factorialNatAbs T δ b) (towerConstFactorial (b + n) (factorialNatAbs T δ b) E) →
         ∀ A : OverSpecGrpGaloisData K, AlgebraicNumbersFixedClassesPadic b (encodableEncode β δ) A → ∃ x ∈ out, XIdentityGetCondition (x.subInProof_8 β) A) := by
   unfold partExplicitConstantsForm_2
   generalize towerConstFactorial (b + n) (factorialNatAbs T δ b) E = S

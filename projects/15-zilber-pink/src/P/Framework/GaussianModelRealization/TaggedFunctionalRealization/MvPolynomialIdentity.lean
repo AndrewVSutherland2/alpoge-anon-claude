@@ -64,7 +64,7 @@ theorem diteEqLeftGt_2 (t : Matrix κ ι ℚ) (S : ∀ i, (M i).Sub ι) :
   · rintro ⟨y, hy, rfl⟩ i
     exact ⟨_, (iffDiteEqLeft S y).1 hy i, (arithmeticActionIdentity_101 t y i).symm⟩
 
-theorem comapSubmoduleIdentity_86 (t : Matrix κ ι ℚ) (S : ∀ i, (M i).Sub κ) :
+theorem comapIdentity_86 (t : Matrix κ ι ℚ) (S : ∀ i, (M i).Sub κ) :
     submoduleSystemProductSubmodules_2 (fun i => (S i).comap t) = (submoduleSystemProductSubmodules_2 S).comap t :=
   aEqB fun x => (iffDiteEqLeft _ x).trans <| Iff.symm <| (iffDiteEqLeft S _).trans <|
     forall_congr' fun i => by
@@ -88,7 +88,7 @@ theorem unfoldUnivGt_2 (q : Matrix μ ι ℚ) (U : ι → ∀ i, (M i).Sub Unit)
 
 theorem unfoldUnivGt (p : Matrix κ μ ℚ) (K : κ → ∀ i, (M i).Sub Unit) :
     submoduleSystemProductSubmodules_2 (fun i => mvPolynomialIffEval p fun j => K j i) = mvPolynomialIffEval p fun j => submoduleSystemProductSubmodules_2 (K j) :=
-  (infIdentity_8 _ _).trans (congrArg _ (funext fun _ => comapSubmoduleIdentity_86 _ _))
+  (infIdentity_8 _ _).trans (congrArg _ (funext fun _ => comapIdentity_86 _ _))
 end prod
 
 variable {C R : Type} [Preorder C] [Preorder R] (r : PreorderMatrixColTagData C R)

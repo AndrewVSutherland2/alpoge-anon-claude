@@ -33,8 +33,8 @@ theorem rangeNonneg (O : ValuationSubring L) (G : MvPolynomial (Fin n) L) (hG : 
   · exact zero_mem O
 
 theorem coeffEqPderiv (Y : Matrix (Fin n) (Fin n) L) (G : MvPolynomial (Fin n) L) (α : FilterExpCondition_2 n) :
-    (arithmeticActionImpl Y G).coeff α = ∑ r : Fin n × Fin n, (X r.2 * pderiv r.1 G).coeff α * Y r.1 r.2 := by
-  rw [arithmeticActionImpl, Fintype.sum_prod_type, coeff_sum]
+    (lieAction Y G).coeff α = ∑ r : Fin n × Fin n, (X r.2 * pderiv r.1 G).coeff α * Y r.1 r.2 := by
+  rw [lieAction, Fintype.sum_prod_type, coeff_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [coeff_sum]
   refine Finset.sum_congr rfl fun j _ => ?_
@@ -82,7 +82,7 @@ theorem memCoeffMap : MvPolynomialIsHomogeneousCondition_3 → ValuationSubringM
     obtain ⟨a, ha⟩ := hc q
     rw [supportEqUpdate, ← ha, Derivation.map_algebraMap]
   have ch : ∀ D : Derivation k L L, coeffIdentity_6 D (subst g.val F) =
-      subst g.val (coeffIdentity_6 D F) + arithmeticActionImpl ((g⁻¹).val * g.val.map D) (subst g.val F) :=
+      subst g.val (coeffIdentity_6 D F) + lieAction ((g⁻¹).val * g.val.map D) (subst g.val F) :=
     fun D => ((constantCoeffEqAdd n L F).2.2.2.2.2.2.2.2.2 k D).2.2.2 g
   have hy : ∀ (D : Derivation k L L) (r : Fin n × Fin n), ((g⁻¹).val * g.val.map D) r.1 r.2 =
       -∑ q, U r q * (subst g.val (coeffIdentity_6 D F)).coeff (I q) := fun D =>

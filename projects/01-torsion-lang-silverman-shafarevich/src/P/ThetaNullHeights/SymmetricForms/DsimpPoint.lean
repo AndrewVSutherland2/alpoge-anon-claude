@@ -84,7 +84,7 @@ public theorem dsimpPoint : CharZeroConeCondition := by
     ((x j (Sum.inr ())).coeff 0) (D j) (hd j).2.1.unit_spec.symm (hd j).1
   have hz : ∀ j, Specialises w (z j) := fun j => (hpj j).1
   obtain ⟨c, hc, hP⟩ := hRootInProof_4 p hp' d m z i₀ hz
-  choose P hMvPolynomialEqZero_2 hAnalyticAtIdIdentity using hP
+  choose P argumentInProof_415 hAnalyticAtIdIdentity using hP
   refine ⟨fun f : γ × α => rename e (P f.1 f.2), fun f => ⟨?_, ?_, ?_⟩, fun j => ⟨(j₀, a₀), ?_⟩,
     fun S _ _ Y hY => ⟨fun f f' => ?_, fun f τ hτ => ?_⟩⟩
   · have := mvPolynomialRename he
@@ -94,11 +94,11 @@ public theorem dsimpPoint : CharZeroConeCondition := by
         · show (π.coneImpl m).expBound (Sum.inr ()) * p ^ 0 = π.wt
           rw [pow_zero, mul_one]; rfl
         · show (π.coneImpl m).expBound (Sum.inl k) * p ^ 0 = 1
-          rw [pow_zero, mul_one]; rfl) (hMvPolynomialEqZero_2 f.1 f.2)
+          rw [pow_zero, mul_one]; rfl) (argumentInProof_415 f.1 f.2)
     rw [show p * m + (b * m + (π.F.natDegree - 1) * π.wt) = (p + b) * m + (π.F.natDegree - 1) * π.wt by ring]
     exact this
   · refine (totalDegree_rename_le _ _).trans ((totalDegreeLeDegreeOf (w := fun o => o.elim π.wt fun _ => 1)
-      (fun o => by rcases o with _ | k <;> simp <;> omega) (hMvPolynomialEqZero_2 f.1 f.2)).trans ?_)
+      (fun o => by rcases o with _ | k <;> simp <;> omega) (argumentInProof_415 f.1 f.2)).trans ?_)
     have : b * m + (π.F.natDegree - 1) * π.wt < p := by omega
     calc (p + b) * m + (π.F.natDegree - 1) * π.wt = p * m + (b * m + (π.F.natDegree - 1) * π.wt) := by ring
       _ ≤ p * m + p := by omega

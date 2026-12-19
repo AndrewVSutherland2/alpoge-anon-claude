@@ -40,12 +40,12 @@ private theorem repGtSum (j : σ) :
 private theorem sumGt_9 (j : σ) : MeasureMeasurableIntIsFiniteData ν fun ω => ∑ i, X i ω - X j ω :=
   (MeasureMeasurableIntIsFiniteData.mprInProof _ fun i _ => D.submatrixFlat (hγ i) (hE.ackMembership i) (rep i)).intermediateFieldGt
     (D.submatrixFlat (hγ j) (hE.ackMembership j) (rep j))
-private theorem comapSubmodule_5 (j : σ) (n : ℕ) : ∫ ω, X j ω * (∑ i, X i ω - X j ω) ^ n ∂ν = 0 := by
+private theorem integral_mul_sum_sub_pow_eq_zero (j : σ) (n : ℕ) : ∫ ω, X j ω * (∑ i, X i ω - X j ω) ^ n ∂ν = 0 := by
   have hR := hE.reindexImpl (τ := {i // i ≠ j}) Subtype.val_injective
-  have xEqZero := D.submoduleMatrixGt_3 (fun i : {i // i ≠ j} => hγ i) hR
-  have matrixIndicatorIdentity := D.matrixEqZero_20 (hγ j) hE (i := Subtype.val) (fun t => t.2) xEqZero
+  have argumentInProof_444 := D.submoduleMatrixGt_3 (fun i : {i // i ≠ j} => hγ i) hR
+  have matrixIndicatorIdentity := D.matrixEqZero_20 (hγ j) hE (i := Subtype.val) (fun t => t.2) argumentInProof_444
   have r := D.repGtSum rep j
-  exact D.integralEqZero (hγ j) (hE.ackMembership j) hR.1 xEqZero xEqZero matrixIndicatorIdentity matrixIndicatorIdentity (rep j) r r
+  exact D.integralEqZero (hγ j) (hE.ackMembership j) hR.1 argumentInProof_444 argumentInProof_444 matrixIndicatorIdentity matrixIndicatorIdentity (rep j) r r
     (F := (·.1 ^ n)) (by fun_prop)
     ((D.submatrixFlat (hγ j) (hE.ackMembership j) (rep j)).mul ((D.sumGt_9 hγ hE rep j).pow n)).integrableInProof
 private theorem sumLeDist_2 (hp : 3 ≤ p) (j : σ) (n : ℕ) :
@@ -61,7 +61,7 @@ private theorem sumLeIndicatorIdentity (hp : 3 ≤ p) {δ : ℝ} (hδ : 0 < δ) 
       ((∑ j, ∫ ω, X j ω ^ 2 ∂ν) * ∫ ω, (∑ i, X i ω) ^ (2 * m) ∂ν) +
         (1 + δ⁻¹) ^ (2 * m) * ∑ j, ∫ ω, X j ω ^ (2 * m + 2) ∂ν) :=
   sumBound_39 (fun j => D.submatrixFlat (hγ j) (hE.ackMembership j) (rep j))
-    (fun j => integral_nonneg fun ω => sq_nonneg _) hδ m (D.comapSubmodule_5 hγ hE rep) fun j =>
+    (fun j => integral_nonneg fun ω => sq_nonneg _) hδ m (D.integral_mul_sum_sub_pow_eq_zero hγ hE rep) fun j =>
       L2Filtration.Flat.powEqFinrank (rep j) ▸ D.sumLeDist_2 hγ hE rep hp j (2 * m)
 end Flat
 
@@ -82,7 +82,7 @@ theorem indicatorIdentityLePow : ∑ α, radius (D.weightedFiltration (γ α) (E
       simp only [← Finset.sum_mul, sq]
   rw [L2Filtration.Flat.powEqFinrank (rep α), eq_comm, ← sub_eq_zero,
     ← integral_sub ((hX α).mul hU).integrableInProof ((hX α).pow 2).integrableInProof]
-  simpa [mul_sub, sq] using D.comapSubmodule_5 hγ hE rep α 1
+  simpa [mul_sub, sq] using D.integral_mul_sum_sub_pow_eq_zero hγ hE rep α 1
 omit [W.IsDense] [Fintype σ] [DecidableEq σ] hE in
 private theorem indicatorIdentityIdentity_6 (α : σ) {e e' : MixedSampleSpace → ZMod p} (he : IsUniformLocal e) (heImpl : IsUniformLocal e') :
     (D.weightedFiltration (γ α) e).rankMeasure = (D.weightedFiltration (γ α) e').rankMeasure := by

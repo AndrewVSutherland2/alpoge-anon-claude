@@ -6,10 +6,10 @@ import P.ClassFieldTheory.ExplicitFormulaBounds.SumLeMul
 import P.ClassFieldTheory.ExplicitFormulaBounds.LogNonneg
 import P.ClassFieldTheory.ExplicitFormulaBounds.SumLeMul2
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace VonMangoldtArithmeticFunctionTheory
 
-open Complex DeductionImpl.Core
+open Complex ClassFieldTheory.Core
 
 private lemma subEqPow_10 (y : ℝ) (hy : 2 ≤ y) (n : ℕ) (hn : n ≠ 0) :
     coreInProof_7 y (-(n : ℂ) - 1) =
@@ -213,4 +213,4 @@ theorem coreLeMul (x y : ℝ) (hx : 2 ≤ x) (hxy : x ≤ y) :
     linarith
 
 end VonMangoldtArithmeticFunctionTheory
-end DeductionImpl
+end ClassFieldTheory

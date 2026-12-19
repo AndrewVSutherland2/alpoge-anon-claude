@@ -35,9 +35,9 @@ private theorem valuationIdentity_175 (v : HeightOneSpectrum (𝓞 ℚ)) {a b : 
 
 theorem hunitBaseChange : CorollariesCondition_321 := by
   intro hunit W hΔ hcop
-  have hValueNeZero_15 : (W.baseChange ℚ).Δ ≠ 0 := by simpa [baseChange, map_Δ] using hΔ
+  have argumentInProof_429 : (W.baseChange ℚ).Δ ≠ 0 := by simpa [baseChange, map_Δ] using hΔ
   have hexpImpl (v : HeightOneSpectrum (𝓞 ℚ)) : condExp v (W.baseChange ℚ) ≠ 2 := by
-    have := hunit ℚ v _ hValueNeZero_15 (integralAtBaseChange v W) (by
+    have := hunit ℚ v _ argumentInProof_429 (integralAtBaseChange v W) (by
       simpa [baseChange, map_Δ, map_c₄] using valuationIdentity_175 v hcop)
     omega
   simp [heightOneSpectrumCondExp, hexpImpl]

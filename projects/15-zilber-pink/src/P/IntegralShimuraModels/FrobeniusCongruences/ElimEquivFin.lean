@@ -6,9 +6,9 @@ set_option linter.all false
 noncomputable section
 namespace PureShimura.HeckeFrobenius.Q
 open Matrix PureShimura.L PureShimura.GradedRingModels PureShimura.GradedRingModels.subgroupInProof
-open PureShimura.AdelicGaloisAction.SubmoduleSystem (mulIdentity_7 injectiveInProof_5)
+open PureShimura.AdelicGaloisAction.ShimuraDatumOperations (mulIdentity_7 injectiveInProof_5)
 open PureShimura.AdelicGaloisAction (PrimrecConstCondition isAlgebraicIff mapMatrixIdentity_8 expSym_3 isSymmInProof expSym_2 expSym_5 expSym_4 linExpSym matrixEqZero_4 subMembershipLePow)
-open PureShimura.matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv subalgebraMvPolynomial DimFinrankCondition ContainsSpecialLinearImpl idealEqFinrank algebraicIndependentEqZero mvPolynomialInProof_3 ActValidCondition MvPolynomialIsHomogeneousCondition_4 submoduleAddSubmonoid)
+open PureShimura.matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv subalgebraMvPolynomial DimFinrankCondition IsAdaptedMaximalAbelian idealEqFinrank algebraicIndependentEqZero mvPolynomialInProof_3 ActValidCondition MvPolynomialIsHomogeneousCondition_4 submoduleAddSubmonoid)
 variable {D : Dt} {p d M N j n : ℕ} {v : valuationSubringInProof p} {V : ValuationSubring ℂ}
 theorem elimGt_9 {ℱ : ℕ → ℕ} (epImpl : GaloisActionOnPoints.IsAlgebraicSubringCondition_2) (e2 : GaloisActionOnPoints.OfRealCondition) (tendstoGtAtTop_2 : AdelicGaloisAction.ExpSymSubgroupCondition) (en : PureShimuraBounds.M.IsAlgebraicSubringCondition_2 ℱ) {D : Dt} {R₀} (s₀ : PureShimuraBounds.mvPowerSeries_3 D R₀) : ∃ E, diagonalFMembership D E ∧ PureShimuraBounds.M.Bp (ℱ R₀) fun _ v => elimInProof_6 v E := by
   obtain ⟨e, subIdentity_4, al, cm, -⟩ := epImpl D
@@ -43,15 +43,15 @@ end PureShimura.HeckeFrobenius.Q
 namespace PureShimura.HeckeFrobenius.Q
 open Matrix PureShimura.L PureShimura.GradedRingModels PureShimura.GradedRingModels.subgroupInProof PureShimura.GradedRingModels.subgroupInProof.AlgebraicNumbersMatrixIntermediate PureShimura.IntegralExpansions
 open PureShimura.HeckeFrobenius.P hiding mvPolynomialInProof_3
-open PureShimura.AdelicGaloisAction.SubmoduleSystem (mulIdentity_7 injectiveInProof_5)
+open PureShimura.AdelicGaloisAction.ShimuraDatumOperations (mulIdentity_7 injectiveInProof_5)
 open PureShimura.AdelicGaloisAction (PrimrecConstCondition isAlgebraicIff mapMatrixIdentity_8 expSym_3 isSymmInProof expSym_2 expSym_5 expSym_4 linExpSym matrixEqZero_4 subMembershipLePow)
-open PureShimura.matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv subalgebraMvPolynomial DimFinrankCondition ContainsSpecialLinearImpl idealEqFinrank algebraicIndependentEqZero mvPolynomialInProof_3 ActValidCondition MvPolynomialIsHomogeneousCondition_4 submoduleAddSubmonoid)
+open PureShimura.matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv subalgebraMvPolynomial DimFinrankCondition IsAdaptedMaximalAbelian idealEqFinrank algebraicIndependentEqZero mvPolynomialInProof_3 ActValidCondition MvPolynomialIsHomogeneousCondition_4 submoduleAddSubmonoid)
 variable {D : Dt} {p d M N j e : ℕ} {v : valuationSubringInProof p} {V : ValuationSubring ℂ} {C : D.BaseBaseIsAlgebraicYData} {T : subgroupInProof} {o : SubgroupMatRangeMatData T D} {m : T.AlgebraicNumbersMatrixIntermediate} {g g' : T.G}
   {γ γ' : memPts D.n} {A : Subgroup T.G} {x x' : T.X} {σ : ℂ ≃+* ℂ} {u : ℕ → FlipCondition D.n ℤ} {E : FlipCondition D.n ℂ} {c y y' : MatrixMvPolynomialCondition D.n ℝ} {𝔱 : CoeffConstantZeroCondition D.n}
 theorem adjoinIffMatrix {S R} (z₀ : PureShimuraBounds.M.Z S R o C 3 m) (σ : ℂ ≃+* ℂ) (f : ∀ a ∈ PureShimuraBounds.M.existsSingle_2 R, σ a = a) (x' : T.X) (k : m.RationalPointInProof (PureShimuraBounds.M.existsSingle_2 R) x') : RationalPointAlgebraicNumbers_4 C o m x' σ :=
   ⟨fun i => f _ (k i), fun y y' u n => by
     simpa only [ClosedAppSubAppData, adjoinIff, Matrix.one_mul, Matrix.mul_one] using z₀.dimEqDim σ y y' u f n (C.wf _ _ _ _ n).2.2.1⟩
-theorem existsElimMat {ℱ : ℕ → ℕ} {S : EvenAevalIdentityValuationData} (equivFinInProof : PureShimuraBounds.submoduleCompletion ℱ) (inj : ValuationSubringAevalCondition) (injKey : ProConditionFamCondition) (aevalMemSubmodule : StarCastGtCondition) (t1 : ContainsSpecialLinearComapIdentity) (ofNatCond : PureShimuraBounds.M.logHeightDistinct ℱ S) (tor : PureShimuraBounds.M.TorsionPointsIsOfFinAddOrder ℱ) (logLeNatAbs : PureShimuraBounds.M.SubmoduleCompletionCoprimeCondition ℱ S) {ρ : SubmoduleMatrixCondition D 𝔱} {R}
+theorem existsElimMat {ℱ : ℕ → ℕ} {S : EvenAevalIdentityValuationData} (equivFinInProof : PureShimuraBounds.submoduleCompletion ℱ) (inj : ValuationSubringAevalCondition) (injKey : ProConditionFamCondition) (aevalMemSubmodule : StarCastGtCondition) (t1 : ContainsSpecialLinearComapIdentity) (ofNatCond : PureShimuraBounds.M.logHeightDistinct ℱ S) (tor : PureShimuraBounds.M.TorsionPointsIsOfFinAddOrder ℱ) (argumentInProof_481 : PureShimuraBounds.M.SubmoduleCompletionCoprimeCondition ℱ S) {ρ : SubmoduleMatrixCondition D 𝔱} {R}
     (submoduleInProof_2 : PureShimuraBounds.M.ValuationSubringOverCondition ρ R) (z₀ : PureShimuraBounds.M.Z S R o C 3 m) : ∃ x, o.pr x = D.y₀ ∧ PureShimuraBounds.M.elimInProof_4 m (ℱ R) x ∧ (PureShimuraBounds.M.Bp (ℱ R) fun p v => TwoFamGenSymData m v.V p ∧ m.DifferentiableExpCondition_2 v.V ∧ m.Pt v.V x) ∧
       PureShimuraBounds.M.BsImpl (ℱ (ℱ (ℱ R))) fun p v => ∃ δ, PrimrecPrimrecRelCondition v D.y₀ 𝔱 (o.mat δ) ∧ (∀ (t : ℂˣ) I τ, OverValuationCondition m v.V (t • x) I τ → m.RationalPointInProof AlgebraicNumbersImpl (t • x) →
         ∃ s Φ, endInProof m v.V p s δ Φ (t • x) I τ) ∧ ∀ (N : ℕ) j A, N.Coprime p → SubalgebraCondition_5 v o (3 * N) j A → subringInProof m A → m.Et v.V A := by
@@ -61,8 +61,8 @@ theorem existsElimMat {ℱ : ℕ → ℕ} {S : EvenAevalIdentityValuationData} (
   have r' := xs.totalDegreeEqAeval
   refine ⟨x, pxImpl, xs, PureShimuraBounds.M.impMulPos (PureShimuraBounds.M.impPrimeGt h) fun _ _ _ a => ⟨a.1, a.2.1, a.2.2.1⟩, PureShimuraBounds.M.impValuationSubring (PureShimuraBounds.M.maxGt (PureShimuraBounds.M.maxGt (PureShimuraBounds.M.onePosMatrixGt (ℱ R))
     (tor D _ 𝔱 (3 * d) (ℱ (ℱ R)) (submoduleInProof_2.factorialBoundIdentity z₀.sd).up (by positivity) (equivFinInProof.mul _))) (PureShimuraBounds.M.primeImp (PureShimuraBounds.M.maxGt_2 (PureShimuraBounds.M.maxGt_2 (PureShimuraBounds.M.impPrimeGt h) PureShimuraBounds.M.coprimeGtThreePosGt)
-      ((logLeNatAbs D C 3 T o m R z₀).2.2 _ 𝔱 (submoduleInProof_2.factorialBoundIdentity z₀.sd))))) ?_⟩
-  rintro p v hp ⟨⟨sp, tr⟩, ⟨⟨G, -, pt, -, h⟩, p3Impl⟩, logLeNatAbs⟩
+      ((argumentInProof_481 D C 3 T o m R z₀).2.2 _ 𝔱 (submoduleInProof_2.factorialBoundIdentity z₀.sd))))) ?_⟩
+  rintro p v hp ⟨⟨sp, tr⟩, ⟨⟨G, -, pt, -, h⟩, p3Impl⟩, argumentInProof_481⟩
   have w : ∀ s i, ∃ l : ℤ, ad D.L ℂ (ρ.e (s, 1)) *ᵥ ρ.e i = (l : ℂ) • ρ.e i := fun s i =>
     ⟨if s = i.1 then 1 - i.2.1 else 0, by rw [ρ.wt]; split_ifs <;> simp⟩
   choose δ' h' using fun j : Fin T.n => tr _ (submoduleSpanMono_2 ρ.e (ρ.tor (ρ.J (j.cast o.can.2))) (w _))
@@ -92,9 +92,9 @@ theorem existsElimMat {ℱ : ℕ → ℕ} {S : EvenAevalIdentityValuationData} (
   refine ⟨_, ty, b, fun N j A c l L => ?_⟩
   obtain ⟨I, τ, t⟩ := (inj T m v.V p G _).1 ((one_smul ℂˣ x).symm ▸ pt : m.Pt v.V ((1 : ℂˣ) • x))
   obtain ⟨s', Φ', B⟩ := b 1 I τ t ((one_smul ℂˣ x).symm ▸ r')
-  exact aevalMemSubmodule T m v.V p G _ _ _ _ _ _ A B L (logLeNatAbs N j A _ c l ty)
+  exact aevalMemSubmodule T m v.V p G _ _ _ _ _ _ A B L (argumentInProof_481 N j A _ c l ty)
 theorem elimEquivFin_8 {ℱ : ℕ → ℕ} {S : EvenAevalIdentityValuationData} (equivFinInProof : PureShimuraBounds.submoduleCompletion ℱ) (epImpl : GaloisActionOnPoints.IsAlgebraicSubringCondition_2) (e2 : GaloisActionOnPoints.OfRealCondition) (tendstoGtAtTop_2 : AdelicGaloisAction.ExpSymSubgroupCondition) (powDvdIdeal : MBImpl.ForAllDataIsLocalRingCondition) (inj : ValuationSubringAevalCondition) (injKey : ProConditionFamCondition) (aevalMemSubmodule : StarCastGtCondition) (selSubDep : TopCanonicalHeightsCondition) (t1 : ContainsSpecialLinearComapIdentity)
-    (commuteInProof_4 : SubringValuationPrimesCondition) (en : PureShimuraBounds.M.IsAlgebraicSubringCondition_2 ℱ) (detMatrix : PureShimuraBounds.M.SubgroupMvPolynomialCondition ℱ S) (roots : PureShimuraBounds.M.PolynomialSubringCondition ℱ) (ofNatCond : PureShimuraBounds.M.logHeightDistinct ℱ S) (tor : PureShimuraBounds.M.TorsionPointsIsOfFinAddOrder ℱ) (aIdentityImp : PureShimuraBounds.M.ContainsSpecialLinearExistsSingle ℱ) (logLeNatAbs : PureShimuraBounds.M.SubmoduleCompletionCoprimeCondition ℱ S)
+    (commuteInProof_4 : SubringValuationPrimesCondition) (en : PureShimuraBounds.M.IsAlgebraicSubringCondition_2 ℱ) (detMatrix : PureShimuraBounds.M.SubgroupMvPolynomialCondition ℱ S) (roots : PureShimuraBounds.M.PolynomialSubringCondition ℱ) (ofNatCond : PureShimuraBounds.M.logHeightDistinct ℱ S) (tor : PureShimuraBounds.M.TorsionPointsIsOfFinAddOrder ℱ) (aIdentityImp : PureShimuraBounds.M.ContainsSpecialLinearExistsSingle ℱ) (argumentInProof_481 : PureShimuraBounds.M.SubmoduleCompletionCoprimeCondition ℱ S)
     (submoduleSubfieldSubgroup : PureShimuraBounds.M.ExpSymCoprimeCondition ℱ S) (cn : PureShimuraBounds.M.SubringValuationPrimesCondition ℱ) : PureShimuraBounds.M.OneSubringCondition (PureShimuraBounds.casesZero ℱ) S := by
   intro D C 𝔱 R one e₀ elimInProof_5
   have := equivFinInProof.subMemSubmodule elimInProof_5.1.1
@@ -102,41 +102,41 @@ theorem elimEquivFin_8 {ℱ : ℕ → ℕ} {S : EvenAevalIdentityValuationData} 
   obtain ⟨ρ, submoduleInProof_2⟩ := roots D 𝔱 R one elimInProof_5
   obtain ⟨T, o, m, z₀⟩ := detMatrix.mapDomainEqDegree e₀ elimInProof_5.1 PureShimuraBounds.M.subringInProof_30
   have is := z₀.is
-  obtain ⟨x, pxImpl, xs, h1, h2⟩ := existsElimMat equivFinInProof inj injKey aevalMemSubmodule t1 ofNatCond tor logLeNatAbs submoduleInProof_2 z₀
+  obtain ⟨x, pxImpl, xs, h1, h2⟩ := existsElimMat equivFinInProof inj injKey aevalMemSubmodule t1 ofNatCond tor argumentInProof_481 submoduleInProof_2 z₀
   have r := xs.totalDegreeEqAeval
   have hGt_21 : m.RationalPointInProof (PureShimuraBounds.M.existsSingle_2 (ℱ (ℱ R))) x := xs.cardFactorial
   have fx := adjoinIffMatrix (R := (ℱ (ℱ R))) z₀.up
   obtain ⟨E, P, h3⟩ := elimGt_9 epImpl e2 tendstoGtAtTop_2 en elimInProof_5.1
-  have h := PureShimuraBounds.M.maxGt_2 (PureShimuraBounds.M.maxGt_2 (PureShimuraBounds.M.maxGt_2 h1 h3) (PureShimuraBounds.M.maxGt_2 (aIdentityImp.rangeIdentity_2 (ℱ (ℱ R))) PureShimuraBounds.M.coprimeGtThreePosGt)) (PureShimuraBounds.M.maxGt_2 (logLeNatAbs D C 3 T o m _ z₀).2.1 (submoduleSubfieldSubgroup D C 3 T o m _ z₀))
+  have h := PureShimuraBounds.M.maxGt_2 (PureShimuraBounds.M.maxGt_2 (PureShimuraBounds.M.maxGt_2 h1 h3) (PureShimuraBounds.M.maxGt_2 (aIdentityImp.rangeIdentity_2 (ℱ (ℱ R))) PureShimuraBounds.M.coprimeGtThreePosGt)) (PureShimuraBounds.M.maxGt_2 (argumentInProof_481 D C 3 T o m _ z₀).2.1 (submoduleSubfieldSubgroup D C 3 T o m _ z₀))
   choose N₀ inlInr_2 cm using fun g : T.G => commuteInProof_4 D 3 _ three_pos dvd_rfl (ixImpl m m g).factorial_pos one.2.1
   obtain ⟨N₁, _, submoduleMatrix, c1⟩ := cn D 3 R elimInProof_5.1 PureShimuraBounds.M.subringInProof_30 one.2.1
   have i1Impl : (ixImpl m m 1).factorial = 1 := by
     rw [ixImpl, map_one, show m.Γ.comap (1 : MulAut T.G).toMonoidHom = m.Γ from rfl, Subgroup.relIndex_self]; rfl
   rw [← pxImpl] at h2 ⊢
   refine ⟨PureShimuraBounds.M.impMulPos (PureShimuraBounds.M.maxGt_2 h (PureShimuraBounds.M.impPrimeGt (PureShimuraBounds.M.primeFactorsCardMem equivFinInProof (ℱ R) D.n submoduleMatrix))) ?_, PureShimuraBounds.M.impValuationSubring (PureShimuraBounds.M.maxGt (PureShimuraBounds.M.primeImp h) (PureShimuraBounds.M.maxGt h2 (PureShimuraBounds.M.onePosMatrixGt (ℱ (ℱ R))))) ?_⟩
-  · rintro p v hp ⟨⟨⟨⟨⟨G, cp, pt⟩, i⟩, f, p3Impl⟩, logLeNatAbs, mk⟩, al⟩ M a σ u F n
+  · rintro p v hp ⟨⟨⟨⟨⟨G, cp, pt⟩, i⟩, f, p3Impl⟩, argumentInProof_481, mk⟩, al⟩ M a σ u F n
     obtain ⟨I, τ, t⟩ := (inj T m v.V p G _).1 pt
     obtain ⟨u', wf, -⟩ := (matrixEqZero_4 D (linExpSym C) σ _ _ u n).1
-    obtain ⟨A, l, L, ixImpl, -⟩ := logLeNatAbs _ 0 (coprimeInProof hp (subringCard_2 a al))
+    obtain ⟨A, l, L, ixImpl, -⟩ := argumentInProof_481 _ 0 (coprimeInProof hp (subringCard_2 a al))
     have := (c1 p v 0 _ 0 _ u u' hp (by simp) (by simpa using botLtIdentity D) (by rw [map_one]; exact eqvInProof_2) p3Impl wf (tendstoGtAtTop_2 D C σ _ _ u n)).1 M a.1
       (i1Impl.subst (motive := fun e => numberFieldHeight v 3 e (M * N₁) 0 (o.mat 1) u) <| factorialMat P i selSubDep is G cp mk (algEquivRefl inj G t r) (by simpa using F) (fx σ (f σ (.inl F)) x hGt_21) n (coprimeInProof hp (subringCard_2 a al)) l L
         (powDvdIdeal T m v.V p G A L (ixImpl rfl (subringCard_2 a al))))
     exact ⟨by simpa using this, matrixEqOne_5 (n := D.n) ▸ valueNeZero_57 P i⟩
-  rintro p v hp ⟨⟨⟨⟨⟨G, cp, pt⟩, i⟩, f, p3Impl⟩, logLeNatAbs, mk⟩, ⟨δ, ty, b, etaleLam⟩, sp⟩ M j a
+  rintro p v hp ⟨⟨⟨⟨⟨G, cp, pt⟩, i⟩, f, p3Impl⟩, argumentInProof_481, mk⟩, ⟨δ, ty, b, etaleLam⟩, sp⟩ M j a
   obtain ⟨I, τ, t⟩ := (inj T m v.V p G _).1 pt
   have key : ∀ e s g Φ k, endInProof m v.V (p ^ e) s g Φ x I τ → DenEqvCondition D D (p ^ k) (o.mat g) → Eqv p 3 (o.mat g) 1 →
       (∀ σ, IsAlgebraicCoeffCondition v.V (p ^ e) σ → ∀ a ∈ PureShimuraBounds.M.existsSingle_2 (ℱ (ℱ R)), σ a = a) → unpairPair v C (o.pr x) (p ^ e) (o.mat g) M j := fun e s g Φ k B hk ev f σ u F n => by
     obtain ⟨u', wf, -⟩ := (matrixEqZero_4 D (linExpSym C) σ _ _ u n).1
     obtain ⟨w, N₁, n1, n2Impl⟩ := Nat.exists_eq_pow_mul_and_not_dvd (inlInr_2 g).ne' p hp.ne_one
     have c : ∀ (N : ℕ) j, N.Coprime p → numberFieldHeight v 3 (ixImpl m m g).factorial N j (o.mat g) u := fun N j c =>
-      let ⟨A, l, L, _⟩ := logLeNatAbs N j c; factorialMat P i selSubDep is G cp mk B F (fx σ (f σ F) x hGt_21) n c l L (etaleLam N j A c l L)
+      let ⟨A, l, L, _⟩ := argumentInProof_481 N j c; factorialMat P i selSubDep is G cp mk B F (fx σ (f σ F) x hGt_21) n c l L (etaleLam N j A c l L)
     have := cm g p v w N₁ k _ u u' hp n2Impl hk ev p3Impl wf (tendstoGtAtTop_2 D C σ _ _ u n)
     exact (powIffEqv P i hp (nPos hp a) (zModIdentity n)).2 ⟨this.1 M (nPos hp a) (c _ 0 (a.mul_left ((hp.coprime_iff_not_dvd.2 n1).symm))),
       this.2 (fun j => c 1 j (Nat.coprime_one_left p)) j⟩
   have mvPolynomialInProof := key 0 _ _ _ 0 (algEquivRefl inj G t r) (by simpa using botLtIdentity D) (by rw [map_one]; exact eqvInProof_2) fun σ F =>
     f σ (.inl (by simpa using F))
   refine ⟨by simpa using mvPolynomialInProof, fun δ' ty' => ?_⟩
-  have cc := t1 D _ 𝔱 (pxImpl ▸ one.1 : ContainsSpecialLinearImpl D (o.pr x) 𝔱)
+  have cc := t1 D _ 𝔱 (pxImpl ▸ one.1 : IsAdaptedMaximalAbelian D (o.pr x) 𝔱)
   obtain rfl := (cc.2 p v 3 _ _ _ _ hp p3Impl cc.1 cc.1 ty ty').2 dvd_rfl rfl
   obtain ⟨s, Φ, B⟩ := b 1 I τ (by rwa [one_smul]) (by rwa [one_smul])
   simpa using key 1 s δ Φ _ (by simpa using B) ty.1.choose_spec ty.2.2.1 fun σ F => f σ (.inr ⟨sp, by simpa using F⟩)
@@ -144,19 +144,19 @@ end PureShimura.HeckeFrobenius.Q
 namespace PureShimura.HeckeFrobenius.Q
 open Matrix PureShimura.L PureShimura.GradedRingModels PureShimura.GradedRingModels.subgroupInProof PureShimura.GradedRingModels.subgroupInProof.AlgebraicNumbersMatrixIntermediate PureShimura.IntegralExpansions
 open PureShimura.HeckeFrobenius.P hiding mvPolynomialInProof_3
-open PureShimura.AdelicGaloisAction.SubmoduleSystem (mulIdentity_7 injectiveInProof_5)
+open PureShimura.AdelicGaloisAction.ShimuraDatumOperations (mulIdentity_7 injectiveInProof_5)
 open PureShimura.AdelicGaloisAction (PrimrecConstCondition isAlgebraicIff mapMatrixIdentity_8 expSym_3 isSymmInProof expSym_2 expSym_5 expSym_4 linExpSym matrixEqZero_4 subMembershipLePow)
-open PureShimura.matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv subalgebraMvPolynomial DimFinrankCondition ContainsSpecialLinearImpl idealEqFinrank algebraicIndependentEqZero mvPolynomialInProof_3 ActValidCondition MvPolynomialIsHomogeneousCondition_4 submoduleAddSubmonoid)
+open PureShimura.matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv subalgebraMvPolynomial DimFinrankCondition IsAdaptedMaximalAbelian idealEqFinrank algebraicIndependentEqZero mvPolynomialInProof_3 ActValidCondition MvPolynomialIsHomogeneousCondition_4 submoduleAddSubmonoid)
 variable {D : Dt} {p d M N j e : ℕ} {v : valuationSubringInProof p} {V : ValuationSubring ℂ} {C : D.BaseBaseIsAlgebraicYData} {T : subgroupInProof} {o : SubgroupMatRangeMatData T D} {m : T.AlgebraicNumbersMatrixIntermediate} {g g' : T.G}
   {γ γ' : memPts D.n} {A : Subgroup T.G} {x x' : T.X} {σ : ℂ ≃+* ℂ} {u : ℕ → FlipCondition D.n ℤ} {E : FlipCondition D.n ℂ} {c y y' : MatrixMvPolynomialCondition D.n ℝ} {𝔱 : CoeffConstantZeroCondition D.n}
 open PureShimura.matrixInProof_3 (HasDerivAtCondition ValuationSubringIdealCondition lamInProof IntermediateFieldIsAlgebraic)
-theorem subringGt_15 {ℱ : ℕ → ℕ} {S : EvenAevalIdentityValuationData} (equivFinInProof : PureShimuraBounds.submoduleCompletion ℱ) (epImpl : GaloisActionOnPoints.IsAlgebraicSubringCondition_2) (e2 : GaloisActionOnPoints.OfRealCondition) (tendstoGtAtTop_2 : AdelicGaloisAction.ExpSymSubgroupCondition) (en : PureShimuraBounds.M.IsAlgebraicSubringCondition_2 ℱ) (factorialBoundIdentity : PureShimuraBounds.M.ElimMvPolynomialCondition ℱ S) (logLeNatAbs : PureShimuraBounds.M.SubmoduleCompletionCoprimeCondition ℱ S) (mk : PureShimuraBounds.M.ExpSymCoprimeCondition ℱ S) {R}
+theorem subringGt_15 {ℱ : ℕ → ℕ} {S : EvenAevalIdentityValuationData} (equivFinInProof : PureShimuraBounds.submoduleCompletion ℱ) (epImpl : GaloisActionOnPoints.IsAlgebraicSubringCondition_2) (e2 : GaloisActionOnPoints.OfRealCondition) (tendstoGtAtTop_2 : AdelicGaloisAction.ExpSymSubgroupCondition) (en : PureShimuraBounds.M.IsAlgebraicSubringCondition_2 ℱ) (factorialBoundIdentity : PureShimuraBounds.M.ElimMvPolynomialCondition ℱ S) (argumentInProof_481 : PureShimuraBounds.M.SubmoduleCompletionCoprimeCondition ℱ S) (mk : PureShimuraBounds.M.ExpSymCoprimeCondition ℱ S) {R}
     (z₀ : PureShimuraBounds.M.Z S R o C 3 m) : ∃ E, PureShimuraBounds.M.Bp (ℱ R) fun _ v => subringInProof_10 C o m E v := by
   obtain ⟨-, -, is, _, _⟩ := z₀.toLexIdentity
   have := equivFinInProof.subMemSubmodule z₀.sd.1
   obtain ⟨E, P, h⟩ := elimGt_9 epImpl e2 tendstoGtAtTop_2 en z₀.sd
   exact ⟨E, PureShimuraBounds.M.impMulPos (PureShimuraBounds.M.maxGt_2 (PureShimuraBounds.M.maxGt_2 (PureShimuraBounds.M.maxGt_2 h (PureShimuraBounds.M.impPrimeGt (PureShimuraBounds.M.primeFactorsCardMem equivFinInProof R D.n three_pos))) (factorialBoundIdentity D C 3 T o m R z₀).2)
-    (PureShimuraBounds.M.maxGt_2 (logLeNatAbs D C 3 T o m R z₀).2.1 (mk D C 3 T o m R z₀))) fun _ _ _ ⟨⟨⟨a, b⟩, c⟩, d, e⟩ =>
+    (PureShimuraBounds.M.maxGt_2 (argumentInProof_481 D C 3 T o m R z₀).2.1 (mk D C 3 T o m R z₀))) fun _ _ _ ⟨⟨⟨a, b⟩, c⟩, d, e⟩ =>
       ⟨is, P, a, c.1, b, e, fun N j A r s t => (c.2.2.2.2 N j A r s t).imp_right And.left, c.2.1, d⟩⟩
 theorem equivFinRationalPointGt {ℱ : ℕ → ℕ} {S : EvenAevalIdentityValuationData} (equivFinInProof : PureShimuraBounds.submoduleCompletion ℱ) (fkImpl : PureShimuraBounds.M.ContainsSpecialLinearExistsSingle ℱ) (traceEqZero : PureShimuraBounds.M.SubringExistsSingleCondition ℱ S) {R} (z₀ : PureShimuraBounds.M.Z S R o C 3 m) (xs : PureShimuraBounds.M.elimInProof_4 m R x) (cm : D.FiniteDimensionalStarCondition (o.pr x))
     (cs : PureShimuraBounds.MvPolynomialMatrixCondition ℝ R (o.pr x)) : (PureShimuraBounds.M.Bp (ℱ (ℱ R)) fun _ v => ∀ σ, IsAlgebraicCoeffCondition v.V 1 σ → AIdentityRationalPointCondition C o m x σ) ∧ PureShimuraBounds.M.BsImpl (ℱ (ℱ R)) fun p v => ∀ σ, IsAlgebraicCoeffCondition v.V p σ → AIdentityRationalPointCondition C o m x σ := by
@@ -172,7 +172,7 @@ theorem equivFinRationalPointGt {ℱ : ℕ → ℕ} {S : EvenAevalIdentityValuat
   exact ⟨PureShimuraBounds.M.impMulPos (fkImpl.rangeIdentity_2 (ℱ R)) fun _ _ _ f σ F => k σ (f σ (.inl F)),
     PureShimuraBounds.M.impValuationSubring (PureShimuraBounds.M.maxGt (PureShimuraBounds.M.primeImp (fkImpl.rangeIdentity_2 (ℱ R))) (PureShimuraBounds.M.onePosMatrixGt (ℱ R))) fun _ _ _ f σ F => k σ (f.1 σ (.inr ⟨f.2, F⟩))⟩
 theorem elimEquivFin_9 {ℱ : ℕ → ℕ} {S : EvenAevalIdentityValuationData} (equivFinInProof : PureShimuraBounds.submoduleCompletion ℱ) (epImpl : GaloisActionOnPoints.IsAlgebraicSubringCondition_2) (e2 : GaloisActionOnPoints.OfRealCondition) (tendstoGtAtTop_2 : AdelicGaloisAction.ExpSymSubgroupCondition) (powDvdIdeal : MBImpl.ForAllDataIsLocalRingCondition) (inj : ValuationSubringAevalCondition) (matrixMemSubgroup : SubmoduleValuationCondition) (aevalEqSubring : ValuationSubringCondition_5) (canonicalHeights_5 : AddSubgroupMatrixCondition_4) (pderivGt : matrixInProof_72) (en : PureShimuraBounds.M.IsAlgebraicSubringCondition_2 ℱ)
-    (al : PureShimuraBounds.M.PrimeValuationSubringCondition_2 ℱ S) (detMatrix : PureShimuraBounds.M.SubgroupMvPolynomialCondition ℱ S) (factorialBoundIdentity : PureShimuraBounds.M.ElimMvPolynomialCondition ℱ S) (fkImpl : PureShimuraBounds.M.ContainsSpecialLinearExistsSingle ℱ) (traceEqZero : PureShimuraBounds.M.SubringExistsSingleCondition ℱ S) (logLeNatAbs : PureShimuraBounds.M.SubmoduleCompletionCoprimeCondition ℱ S) (mk : PureShimuraBounds.M.ExpSymCoprimeCondition ℱ S) (rec : PureShimuraBounds.M.MeasurableSpaceMeasureCondition_2 ℱ S)
+    (al : PureShimuraBounds.M.PrimeValuationSubringCondition_2 ℱ S) (detMatrix : PureShimuraBounds.M.SubgroupMvPolynomialCondition ℱ S) (factorialBoundIdentity : PureShimuraBounds.M.ElimMvPolynomialCondition ℱ S) (fkImpl : PureShimuraBounds.M.ContainsSpecialLinearExistsSingle ℱ) (traceEqZero : PureShimuraBounds.M.SubringExistsSingleCondition ℱ S) (argumentInProof_481 : PureShimuraBounds.M.SubmoduleCompletionCoprimeCondition ℱ S) (mk : PureShimuraBounds.M.ExpSymCoprimeCondition ℱ S) (rec : PureShimuraBounds.M.MeasurableSpaceMeasureCondition_2 ℱ S)
     (mvPolynomialIff : PureShimuraBounds.M.CoprimeSubalgebraConditionCondition_2 ℱ S) (valuationEqMinpoly : PureShimuraBounds.M.CoprimeSubalgebraConditionCondition ℱ S) : PureShimuraBounds.M.CoprimeLamCondition (PureShimuraBounds.casesZero ℱ) S := by
   intro D c 𝔱 R elimInProof_5
   have := equivFinInProof.subMemSubmodule elimInProof_5.1.1
@@ -181,7 +181,7 @@ theorem elimEquivFin_9 {ℱ : ℕ → ℕ} {S : EvenAevalIdentityValuationData} 
   have is := z₀.is
   obtain ⟨x, rfl, xs⟩ := (factorialBoundIdentity D _ 3 T o m _ z₀).1 c (pderivGt D c 𝔱 factorialBound).1 (PureShimuraBounds.M.subringMonoMatrix elimInProof_5.2.2.1)
   have r := xs.totalDegreeEqAeval
-  obtain ⟨E, ev⟩ := subringGt_15 equivFinInProof epImpl e2 tendstoGtAtTop_2 en factorialBoundIdentity logLeNatAbs mk z₀
+  obtain ⟨E, ev⟩ := subringGt_15 equivFinInProof epImpl e2 tendstoGtAtTop_2 en factorialBoundIdentity argumentInProof_481 mk z₀
   have h := PureShimuraBounds.M.maxGt_2 (PureShimuraBounds.M.maxGt_2 ev (PureShimuraBounds.M.impPrimeGt xs.mvPolynomialEqAeval)) (equivFinRationalPointGt equivFinInProof fkImpl traceEqZero z₀.up xs (pderivGt D _ 𝔱 factorialBound).1 (PureShimuraBounds.M.subringMonoMatrix elimInProof_5.2.2.1)).1
   obtain ⟨⟨r1, r2⟩, -⟩ := rec D (S.C D) _ 𝔱 R rfl elimInProof_5
   refine ⟨PureShimuraBounds.M.impMulPos (PureShimuraBounds.M.maxGt_2 h r1) ?_, PureShimuraBounds.M.impValuationSubring (PureShimuraBounds.M.maxGt (PureShimuraBounds.M.maxGt r2 (valuationEqMinpoly D _ 𝔱 3 T o m _ elimInProof_5.up z₀))
@@ -208,14 +208,14 @@ theorem elimEquivFin_9 {ℱ : ℕ → ℕ} {S : EvenAevalIdentityValuationData} 
       (m.valuationBound_12.1 h).1 (η * a * η⁻¹) (le d η A' k' hk ((mul_assoc 3 M _).symm ▸ l') q)],
     (m.valuationBound_12.1 ((iso.1 _).1 ((fIdentity_3 η f).symm ▸ cardLePow_5 bot_le h))).2⟩)
 theorem elimEquivFin_7 {ℱ : ℕ → ℕ} {S : EvenAevalIdentityValuationData} (equivFinInProof : PureShimuraBounds.submoduleCompletion ℱ) (epImpl : GaloisActionOnPoints.IsAlgebraicSubringCondition_2) (e2 : GaloisActionOnPoints.OfRealCondition) (tendstoGtAtTop_2 : AdelicGaloisAction.ExpSymSubgroupCondition) (aevalEqSubring : ValuationSubringCondition_5) (canonicalHeights_5 : AddSubgroupMatrixCondition_4) (pderivGt : matrixInProof_72) (en : PureShimuraBounds.M.IsAlgebraicSubringCondition_2 ℱ) (factorialBoundIdentity : PureShimuraBounds.M.ElimMvPolynomialCondition ℱ S) (fkImpl : PureShimuraBounds.M.ContainsSpecialLinearExistsSingle ℱ) (traceEqZero : PureShimuraBounds.M.SubringExistsSingleCondition ℱ S)
-    (logLeNatAbs : PureShimuraBounds.M.SubmoduleCompletionCoprimeCondition ℱ S) (mk : PureShimuraBounds.M.ExpSymCoprimeCondition ℱ S) (rec : PureShimuraBounds.M.MeasurableSpaceMeasureCondition_2 ℱ S) (valuationEqMinpoly : PureShimuraBounds.M.CoprimeSubalgebraConditionCondition ℱ S) : PureShimuraBounds.M.MatSubmoduleCondition_2 (PureShimuraBounds.casesZero ℱ) S := by
+    (argumentInProof_481 : PureShimuraBounds.M.SubmoduleCompletionCoprimeCondition ℱ S) (mk : PureShimuraBounds.M.ExpSymCoprimeCondition ℱ S) (rec : PureShimuraBounds.M.MeasurableSpaceMeasureCondition_2 ℱ S) (valuationEqMinpoly : PureShimuraBounds.M.CoprimeSubalgebraConditionCondition ℱ S) : PureShimuraBounds.M.MatSubmoduleCondition_2 (PureShimuraBounds.casesZero ℱ) S := by
   rintro D c 𝔱 _ T o m R elimInProof_5 z₀ rfl
   obtain ⟨M0, M3Impl, is, -⟩ := z₀.toLexIdentity
   have := equivFinInProof.subMemSubmodule elimInProof_5.1.1
   have factorialBound := elimInProof_5.2.1
   obtain ⟨x₀, rfl, xs⟩ := (factorialBoundIdentity D _ 3 T o m R z₀).1 c (pderivGt D c 𝔱 factorialBound).1 elimInProof_5.2.2.1
   have r := xs.totalDegreeEqAeval
-  obtain ⟨E, ev⟩ := subringGt_15 equivFinInProof epImpl e2 tendstoGtAtTop_2 en factorialBoundIdentity logLeNatAbs mk z₀
+  obtain ⟨E, ev⟩ := subringGt_15 equivFinInProof epImpl e2 tendstoGtAtTop_2 en factorialBoundIdentity argumentInProof_481 mk z₀
   refine PureShimuraBounds.M.impValuationSubring (PureShimuraBounds.M.maxGt (PureShimuraBounds.M.maxGt (rec D (S.C D) _ 𝔱 R rfl elimInProof_5).1.2 (valuationEqMinpoly D _ 𝔱 3 T o m R elimInProof_5 z₀))
     (PureShimuraBounds.M.maxGt (PureShimuraBounds.M.primeImp ev) (equivFinRationalPointGt equivFinInProof fkImpl traceEqZero z₀.up xs (pderivGt D _ 𝔱 factorialBound).1 (PureShimuraBounds.M.subringMonoMatrix elimInProof_5.2.2.1)).2)) ?_
   rintro p v hp ⟨⟨rc, etaleLam⟩, ev, fx⟩ s δ Φ x I τ w y ty pxImpl z1Impl B W pt h
@@ -240,9 +240,9 @@ end PureShimura.HeckeFrobenius.Q
 namespace PureShimura.HeckeFrobenius.Q
 open Matrix PureShimura.L PureShimura.GradedRingModels PureShimura.GradedRingModels.subgroupInProof PureShimura.GradedRingModels.subgroupInProof.AlgebraicNumbersMatrixIntermediate PureShimura.IntegralExpansions
 open PureShimura.HeckeFrobenius.P hiding mvPolynomialInProof_3
-open PureShimura.AdelicGaloisAction.SubmoduleSystem (mulIdentity_7 injectiveInProof_5)
+open PureShimura.AdelicGaloisAction.ShimuraDatumOperations (mulIdentity_7 injectiveInProof_5)
 open PureShimura.AdelicGaloisAction (PrimrecConstCondition isAlgebraicIff mapMatrixIdentity_8 expSym_3 isSymmInProof expSym_2 expSym_5 expSym_4 linExpSym matrixEqZero_4 subMembershipLePow)
-open PureShimura.matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv subalgebraMvPolynomial DimFinrankCondition ContainsSpecialLinearImpl idealEqFinrank algebraicIndependentEqZero mvPolynomialInProof_3 ActValidCondition MvPolynomialIsHomogeneousCondition_4 submoduleAddSubmonoid)
+open PureShimura.matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv subalgebraMvPolynomial DimFinrankCondition IsAdaptedMaximalAbelian idealEqFinrank algebraicIndependentEqZero mvPolynomialInProof_3 ActValidCondition MvPolynomialIsHomogeneousCondition_4 submoduleAddSubmonoid)
 variable {D : Dt} {p d M N j e : ℕ} {v : valuationSubringInProof p} {V : ValuationSubring ℂ} {C : D.BaseBaseIsAlgebraicYData} {T : subgroupInProof} {o : SubgroupMatRangeMatData T D} {m : T.AlgebraicNumbersMatrixIntermediate} {g g' : T.G}
   {γ γ' : memPts D.n} {A : Subgroup T.G} {x x' : T.X} {σ : ℂ ≃+* ℂ} {u : ℕ → FlipCondition D.n ℤ} {E : FlipCondition D.n ℂ} {c y y' : MatrixMvPolynomialCondition D.n ℝ} {𝔱 : CoeffConstantZeroCondition D.n}
 theorem elimM0 {ℱ : ℕ → ℕ} {S : EvenAevalIdentityValuationData} (equivFinInProof : PureShimuraBounds.submoduleCompletion ℱ) (epImpl : GaloisActionOnPoints.IsAlgebraicSubringCondition_2) (e2 : GaloisActionOnPoints.OfRealCondition) (tendstoGtAtTop_2 : AdelicGaloisAction.ExpSymSubgroupCondition) (inj : ValuationSubringAevalCondition) (matrixMemSubgroup : SubmoduleValuationCondition) (pderivGt : matrixInProof_72) (t1 : ContainsSpecialLinearComapIdentity) (en : PureShimuraBounds.M.IsAlgebraicSubringCondition_2 ℱ) (detMatrix : PureShimuraBounds.M.SubgroupMvPolynomialCondition ℱ S)
@@ -265,7 +265,7 @@ theorem elimM0 {ℱ : ℕ → ℕ} {S : EvenAevalIdentityValuationData} (equivFi
       (by positivity) (equivFinInProof.mul _))) (PureShimuraBounds.M.maxGt (tyInProof_2 D _ 𝔱 R elimInProof_5).2 (tyInProof_3 D _ 𝔱 3 T o m _ elimInProof_5.up z₀ rfl)))
       (PureShimuraBounds.M.maxGt (PureShimuraBounds.M.maxGt rc.1.2 rc.2) (PureShimuraBounds.M.maxGt f2 (factorialBoundRec D _ 3 T o m (ℱ l) z₀.up _ 𝔱 l elimInProof_5.up rc.up lp (by omega) d2))))
       (PureShimuraBounds.M.primeImp (PureShimuraBounds.M.maxGt_2 (PureShimuraBounds.M.maxGt_2 (PureShimuraBounds.M.maxGt_2 b2Impl idealSpan) (PureShimuraBounds.M.coprimeGt three_pos)) (PureShimuraBounds.M.maxGt_2 f1 (PureShimuraBounds.M.impPrimeGt xs.mvPolynomialEqAeval))))) ?_
-  rintro p v hp ⟨⟨⟨⟨totalDegreeIffEval, tr⟩, mapDomainEqDegree, fr⟩, ⟨rc, finsuppAntidiagIffDegree⟩, f2, toAffinePoint⟩, ⟨⟨⟨G, integrableGt, -, b3Impl, -⟩, i⟩, p3Impl⟩, f1, pt⟩
+  rintro p v hp ⟨⟨⟨⟨argumentInProof_518, tr⟩, argumentInProof_483, fr⟩, ⟨rc, finsuppAntidiagIffDegree⟩, f2, toAffinePoint⟩, ⟨⟨⟨G, integrableGt, -, b3Impl, -⟩, i⟩, p3Impl⟩, f1, pt⟩
   obtain ⟨δ', ty⟩ := tr _ (t1 D _ 𝔱 factorialBound).1
   obtain ⟨δ, rfl⟩ := (o.inj.2 δ').2 ⟨_, ty.1.choose_spec⟩
   have ty' : PrimrecPrimrecRelCondition v (o.pr x) 𝔱 (o.mat δ) := matrixMapApply (Dvd.intro _ rfl) ty
@@ -280,8 +280,8 @@ theorem elimM0 {ℱ : ℕ → ℕ} {S : EvenAevalIdentityValuationData} (equivFi
   obtain ⟨k, H, H1, H2⟩ := (b3Impl rfl).2 j f specInProof fd
   have singleMembership : ∀ {σ}, v.IsAlgebraicValuationCondition σ → IsAlgebraicCoeffCondition v.V 1 σ := fun F a h _ => by rw [pow_one]; exact F a h
   refine ⟨_, ⟨ty, fun h a b => tr h ⟨a, b⟩, fun σ F => (F.elim (fun F => f2 σ fun a h _ => F a h) fun F => f1 σ (singleMembership F)).imp_right And.left,
-    totalDegreeIffEval.1, mapDomainEqDegree, ⟨fun σ y' u F n M j a => ?_, k, H, H1, secAdjoinIffEq _ x ▸ (H2 _ c.1).2 pairIdentity, fun y un => ?_⟩, fun σ u π F => finsuppAntidiagIffDegree σ u π (singleMembership F)⟩,
-    totalDegreeIffEval.2, (b3Impl rfl).1⟩
+    argumentInProof_518.1, argumentInProof_483, ⟨fun σ y' u F n M j a => ?_, k, H, H1, secAdjoinIffEq _ x ▸ (H2 _ c.1).2 pairIdentity, fun y un => ?_⟩, fun σ u π F => finsuppAntidiagIffDegree σ u π (singleMembership F)⟩,
+    argumentInProof_518.2, (b3Impl rfl).1⟩
   · obtain ⟨u₀, n₀⟩ := (f2 σ fun a h _ => F a h).2.1
     obtain ⟨β, b, rfl, e⟩ := existsSubMembershipY n₀ n
     have M0 := Nat.mul_pos three_pos (nPos hp a)
@@ -306,7 +306,7 @@ open PureShimura.matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv id
 variable {D : Dt} {p d : ℕ} {V : ValuationSubring ℂ} {C : D.BaseBaseIsAlgebraicYData} {T : subgroupInProof} {o : SubgroupMatRangeMatData T D} {m : T.AlgebraicNumbersMatrixIntermediate} {g : T.G} {s : ℂˣ} {x : T.X}
   {Φ : valuationSubringArithmeticAction T} {I : toLexInProof m} {τ : matrixInProof_7 T} {σ : ℂ ≃+* ℂ} {u : ℕ → FlipCondition D.n ℤ}
 theorem sumIdentity_600 {ℱ : ℕ → ℕ} (equivFinInProof : PureShimuraBounds.submoduleCompletion ℱ) {n R} {ι : Type} [Fintype ι] (e : Module.Basis ι ℂ (MatrixMvPolynomialCondition n ℂ)) (a : ∀ i j, PureShimuraBounds.IsAlgebraicSubringCondition R (e i j))
-    (l : n ≤ R) (B : PureShimuraBounds.ContainsSpecialLinearImpl R) : ∃ N : ι → Fin n → ℂ, (∀ i b, PureShimuraBounds.IsAlgebraicSubringCondition (ℱ R) (N i b)) ∧ ∀ (Δ : FlipCondition n ℂ) a b, Δ a b = ∑ i, (Δ *ᵥ e i) a * N i b := by
+    (l : n ≤ R) (B : PureShimuraBounds.IsLarge R) : ∃ N : ι → Fin n → ℂ, (∀ i b, PureShimuraBounds.IsAlgebraicSubringCondition (ℱ R) (N i b)) ∧ ∀ (Δ : FlipCondition n ℂ) a b, Δ a b = ∑ i, (Δ *ᵥ e i) a * N i b := by
   obtain ⟨N, -, h⟩ := isAlgebraicEqSum e fun i j => PureShimuraBounds.M.rangeIffIsAlgebraic (a i j)
   let ε := e.indexEquiv (Pi.basisFun ℂ (Fin n))
   refine ⟨N, fun i b => ε.symm_apply_apply i ▸ equivFinInProof.instInvMatrix (E := of fun s t => e (ε.symm t) s) (E' := of fun t s => N (ε.symm t) s)
@@ -315,20 +315,20 @@ theorem sumIdentity_600 {ℱ : ℕ → ℕ} (equivFinInProof : PureShimuraBounds
   simp
 theorem elimEquivFin_4 {ℱ : ℕ → ℕ} {S : EvenAevalIdentityValuationData} (equivFinInProof : PureShimuraBounds.submoduleCompletion ℱ) (m0 : AdelicGaloisAction.modelInProof_2) (fn : YUCondition) (t1 : CoreConditionSpanInsertCondition) (hk2Impl : MBImpl.SubgroupSubsemiringDepCondition) (matrixMembership : FinrankValuationConditionCondition) (inj : ValuationSubringAevalCondition) (tan : SubringMvPolynomialCondition_4) (injSubringIdentity : SubringIsDomainCondition)
     (injKey : ProConditionFamCondition) (aevalMemSubmodule : StarCastGtCondition) (mulEqDiagonal_2 : MatrixDimCondition) (isHomogeneousIffValuation : ValuationSubringPrimeCondition_3) (colIdentityIntegrableGt_2 : CardRangeCondition) (aevalDistinct_5 : ExpSymMatCondition) (pderivGt : matrixInProof_72) (submoduleInProof_36 : ContainsSpecialLinearComapIdentity) (detMatrix : PureShimuraBounds.M.SubgroupMvPolynomialCondition ℱ S) (cardEqNatDegree : PureShimuraBounds.M.PolynomialSubringCondition ℱ)
-    (ofNatCond : PureShimuraBounds.M.logHeightDistinct ℱ S) (tor : PureShimuraBounds.M.TorsionPointsIsOfFinAddOrder ℱ) (fkImpl : PureShimuraBounds.M.ContainsSpecialLinearExistsSingle ℱ) (traceEqZero : PureShimuraBounds.M.SubringExistsSingleCondition ℱ S) (logLeNatAbs : PureShimuraBounds.M.SubmoduleCompletionCoprimeCondition ℱ S) (cardSubgroupZMod : PureShimuraBounds.M.OneSubgroupZModCondition ℱ) (rc : PureShimuraBounds.M.OneSubringCondition ℱ S) : PureShimuraBounds.M.OneSubringCondition_2 (PureShimuraBounds.casesZero ℱ) S := by
+    (ofNatCond : PureShimuraBounds.M.logHeightDistinct ℱ S) (tor : PureShimuraBounds.M.TorsionPointsIsOfFinAddOrder ℱ) (fkImpl : PureShimuraBounds.M.ContainsSpecialLinearExistsSingle ℱ) (traceEqZero : PureShimuraBounds.M.SubringExistsSingleCondition ℱ S) (argumentInProof_481 : PureShimuraBounds.M.SubmoduleCompletionCoprimeCondition ℱ S) (cardSubgroupZMod : PureShimuraBounds.M.OneSubgroupZModCondition ℱ) (rc : PureShimuraBounds.M.OneSubringCondition ℱ S) : PureShimuraBounds.M.OneSubringCondition_2 (PureShimuraBounds.casesZero ℱ) S := by
   intro D C 𝔱 R one e₀ elimInProof_5
   have := equivFinInProof.subMemSubmodule elimInProof_5.1.1
   obtain ⟨ρ, submoduleInProof_2⟩ := cardEqNatDegree D 𝔱 R one elimInProof_5
   obtain ⟨T, o, m, z₀⟩ := detMatrix.mapDomainEqDegree e₀ elimInProof_5.1 PureShimuraBounds.M.subringInProof_30
   have is := z₀.is
-  obtain ⟨x, pxImpl, xs, h1, h2⟩ := existsElimMat equivFinInProof inj injKey aevalMemSubmodule submoduleInProof_36 ofNatCond tor logLeNatAbs submoduleInProof_2 z₀
+  obtain ⟨x, pxImpl, xs, h1, h2⟩ := existsElimMat equivFinInProof inj injKey aevalMemSubmodule submoduleInProof_36 ofNatCond tor argumentInProof_481 submoduleInProof_2 z₀
   have r := xs.totalDegreeEqAeval
   have ae : ∀ i b, PureShimuraBounds.IsAlgebraicSubringCondition (ℱ R) (ρ.e i b) := fun i b => submoduleInProof_2.2.2.1 i (b, ())
   obtain ⟨N, matrixInProof_63, hN⟩ := sumIdentity_600 equivFinInProof ρ.e ae z₀.sd.2.1.1 z₀.sd.1
   refine PureShimuraBounds.M.impValuationSubring (PureShimuraBounds.M.maxGt (PureShimuraBounds.M.maxGt h2 (PureShimuraBounds.M.maxGt (rc D C 𝔱 R one e₀ elimInProof_5).2 (cardSubgroupZMod D 𝔱 R one elimInProof_5))) (PureShimuraBounds.M.primeImp (PureShimuraBounds.M.maxGt_2 (PureShimuraBounds.M.maxGt_2 h1 (PureShimuraBounds.M.maxGt_2 PureShimuraBounds.M.coprimeGtThreePosGt
-    (equivFinRationalPointGt equivFinInProof fkImpl traceEqZero z₀.up xs (pxImpl ▸ (pderivGt D _ 𝔱 one.1).1) (pxImpl ▸ PureShimuraBounds.M.subringMonoMatrix elimInProof_5.2.2.1)).1)) (PureShimuraBounds.M.maxGt_2 (logLeNatAbs D C 3 T o m _ z₀).2.1
+    (equivFinRationalPointGt equivFinInProof fkImpl traceEqZero z₀.up xs (pxImpl ▸ (pderivGt D _ 𝔱 one.1).1) (pxImpl ▸ PureShimuraBounds.M.subringMonoMatrix elimInProof_5.2.2.1)).1)) (PureShimuraBounds.M.maxGt_2 (argumentInProof_481 D C 3 T o m _ z₀).2.1
       (PureShimuraBounds.M.ofFiniteProdPosGt fun i => PureShimuraBounds.M.ofFiniteProdPosGt fun b => PureShimuraBounds.M.maxGt_2 (PureShimuraBounds.M.isFractionRingIsAlgebraicIffMem_2 (ae i b)) (PureShimuraBounds.M.isFractionRingIsAlgebraicIffMem_2 (matrixInProof_63 i b))))))) ?_
-  rintro p v hp ⟨⟨⟨δ, ty, colIdentity, etaleLam⟩, rc, cardSubgroupZMod⟩, ⟨⟨G, cp, pt⟩, p3Impl, fx⟩, logLeNatAbs, idealInProof_6⟩ σ u π F n hπ a b
+  rintro p v hp ⟨⟨⟨δ, ty, colIdentity, etaleLam⟩, rc, cardSubgroupZMod⟩, ⟨⟨G, cp, pt⟩, p3Impl, fx⟩, argumentInProof_481, idealInProof_6⟩ σ u π F n hπ a b
   obtain ⟨I, τ, c⟩ := (inj T m v.V p G x).1 pt
   have z0 := v.V.valuation.ne_zero_iff.1 ((valuationIdentity_32 G c).2 ▸ one_ne_zero)
   obtain ⟨τ, c⟩ := existsMvPowerSeriesMatrix c (t := (Units.mk0 _ z0)⁻¹) (by simp [(valuationIdentity_32 G c).2])
@@ -350,8 +350,8 @@ theorem elimEquivFin_4 {ℱ : ℕ → ℕ} {S : EvenAevalIdentityValuationData} 
   obtain ⟨s', l', e₂, -, f₂, d₂, -⟩ := matrixInProof_26 θ finiteTypeEqSpec
   have al := (constantCoeffEqAlgebraicNumbers G c B.isMaximalIffAlgebraMap.2 z f₂).2
   obtain ⟨Θ, pb⟩ := (matrixMembership T).2.2 s' θ al
-  obtain ⟨A₁, -, L₁, -, j₁⟩ := logLeNatAbs 1 0 (Nat.coprime_one_left p)
-  obtain ⟨A, iA, L, -⟩ := logLeNatAbs _ 0 (k.pow_left 2)
+  obtain ⟨A₁, -, L₁, -, j₁⟩ := argumentInProof_481 1 0 (Nat.coprime_one_left p)
+  obtain ⟨A, iA, L, -⟩ := argumentInProof_481 _ 0 (k.pow_left 2)
   have E := etaleLam _ 0 A (k.pow_left 2) iA L
   have le := fun η h => (j₁ d η A k h iA).trans (Subgroup.comap_mono L₁.2.1)
   have iso := hk2Impl T m m v.V p θ A A o.can.1 G G L.2.1 L.2.1 E E (le θ hθ) (fun a r => by simpa using le θ⁻¹ (matInProof_2 hθ) r)

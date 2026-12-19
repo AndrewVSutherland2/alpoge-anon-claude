@@ -19,7 +19,7 @@ theorem sideBound_13 : ∀ (C cp ϑ A₁ a : ℝ) (c : ℕ), ∃ sideBound_14 : 
       (T ^ (1 / 1000 : ℝ) / 5 ≤ U - side * Real.log 2 - C * n - 2 * c * Real.log T) ∧
       (T ^ (1 / 1000 : ℝ) / 10 ≤ U - side * Real.log 2 - C * n - eq' * Real.log 2 - 3 * c * Real.log T) ∧
       (U / 2 ≤ U - side * Real.log 2 - C * n - eq' * Real.log 2 - C * r - 4 * c * Real.log T) ∧
-      (C * (artinLSeries_9 C n (artinLSeries_9 C n (X₁ C n m r side E ε)) + 1) ≤ subringMvPolynomial_2 * (E + n ^ 2)) := by
+      (C * (nextX C n (nextX C n (X₁ C n m r side E ε)) + 1) ≤ subringMvPolynomial_2 * (E + n ^ 2)) := by
   intro C cp ϑ A₁ a c
   refine ⟨3000, fun padicIntDistinct algebraMapInProof_149 B => ?_⟩
   by_cases hValuePos_4 : 0 < ϑ
@@ -156,17 +156,17 @@ theorem sideBound_13 : ∀ (C cp ϑ A₁ a : ℝ) (c : ℕ), ∃ sideBound_14 : 
         = C * (((m : ℝ) + 1) / (r + 1) * (E + n ^ 2 + ε * n * (side * Real.log 2) ^ 2 + 1)) := by ring
       _ ≤ P * submoduleInProof_3 := h2.trans h3.le
   have hSubmoduleIdentity_152 : (n : ℝ) ^ 2 ≤ submoduleInProof_3 := by linarith
-  have hValuePos_32 : ∀ X K : ℝ, X ≤ K * submoduleInProof_3 → artinLSeries_9 C n X ≤ C * (K + 1) * submoduleInProof_3 := by
+  have hValuePos_32 : ∀ X K : ℝ, X ≤ K * submoduleInProof_3 → nextX C n X ≤ C * (K + 1) * submoduleInProof_3 := by
     intro X K hX
-    unfold artinLSeries_9
+    unfold nextX
     have : X + n ^ 2 ≤ (K + 1) * submoduleInProof_3 := by linarith
     calc C * (X + n ^ 2) ≤ C * ((K + 1) * submoduleInProof_3) := mul_le_mul_of_nonneg_left this (by linarith)
       _ = C * (K + 1) * submoduleInProof_3 := by ring
   have hA1 := hValuePos_32 _ _ hX1
   have hA2 := hValuePos_32 _ _ hA1
-  have hfin : C * (artinLSeries_9 C n (artinLSeries_9 C n (X₁ C n m r side E ε)) + 1) ≤ C * (C * (C * (P + 1) + 1) + 1) * submoduleInProof_3 := by
-    have : artinLSeries_9 C n (artinLSeries_9 C n (X₁ C n m r side E ε)) + 1 ≤ (C * (C * (P + 1) + 1) + 1) * submoduleInProof_3 := by linarith
-    calc C * (artinLSeries_9 C n (artinLSeries_9 C n (X₁ C n m r side E ε)) + 1) ≤ C * ((C * (C * (P + 1) + 1) + 1) * submoduleInProof_3) :=
+  have hfin : C * (nextX C n (nextX C n (X₁ C n m r side E ε)) + 1) ≤ C * (C * (C * (P + 1) + 1) + 1) * submoduleInProof_3 := by
+    have : nextX C n (nextX C n (X₁ C n m r side E ε)) + 1 ≤ (C * (C * (P + 1) + 1) + 1) * submoduleInProof_3 := by linarith
+    calc C * (nextX C n (nextX C n (X₁ C n m r side E ε)) + 1) ≤ C * ((C * (C * (P + 1) + 1) + 1) * submoduleInProof_3) :=
           mul_le_mul_of_nonneg_left this (by linarith)
       _ = C * (C * (C * (P + 1) + 1) + 1) * submoduleInProof_3 := by ring
   have hcoefImpl : C * (C * (C * (P + 1) + 1) + 1) ≤ subringMvPolynomial_2 := by
@@ -185,7 +185,7 @@ theorem sideBound_13 : ∀ (C cp ϑ A₁ a : ℝ) (c : ℕ), ∃ sideBound_14 : 
     have hPowIdentity_838 : 0 ≤ C ^ 4 * (1 / cp) := by positivity
     rw [hexpImpl]
     linarith
-  calc C * (artinLSeries_9 C n (artinLSeries_9 C n (X₁ C n m r side E ε)) + 1) ≤ C * (C * (C * (P + 1) + 1) + 1) * submoduleInProof_3 := hfin
+  calc C * (nextX C n (nextX C n (X₁ C n m r side E ε)) + 1) ≤ C * (C * (C * (P + 1) + 1) + 1) * submoduleInProof_3 := hfin
     _ ≤ subringMvPolynomial_2 * submoduleInProof_3 := mul_le_mul_of_nonneg_right hcoefImpl (by linarith)
 
 end ArtinLSeries.RampProfiles.NSideTheory.NSideTheory_2

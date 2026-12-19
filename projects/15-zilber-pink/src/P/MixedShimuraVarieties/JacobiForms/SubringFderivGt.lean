@@ -19,13 +19,13 @@ theorem prodNeElimCard_2 {A κ : Type} {θ : A → κ → ℂ} (c₀ : κ) (𝒰
     rw [e]; exact mul_div_mul_left _ _ s0
 variable {n g r : ℕ} {B : SubmoduleFinAttributeCandData g} {D : Datum n} {μ₀ : MatrixMvPolynomialCondition n ℂ} {𝔲 : OptimalSubvarieties.Sub r} {A : Set (MatrixMvPolynomialCondition n ℂ)}
 theorem isForm_9 {Γ k χ} {f : FrameMatrix D μ₀ → ℂ} (h : IsForm D.numberFieldEqOne μ₀ Γ k χ f) : IsForm D μ₀ Γ k χ f := ⟨h.1, h.2, h.3, h.4, h.5⟩
-theorem ofRealIdentity (auImpl : SubfieldCountableCondition) (fx : CharZeroIntermediateFieldCondition_7) (h₀ : μ₀ ∈ pts D) (e : RankMatrixCondition D μ₀ r B 𝔲) : EncArrTopEncData D μ₀ :=
+theorem ofRealIdentity (auImpl : SubfieldCountableCondition) (fx : CharZeroIntermediateFieldCondition_7) (h₀ : μ₀ ∈ periodPoints D) (e : RankMatrixCondition D μ₀ r B 𝔲) : EncArrTopEncData D μ₀ :=
   ⟨(auImpl n D μ₀ h₀).1, fun μ m => ((auImpl n D μ₀ h₀).2.1 μ m).1, fun μ m => (fx n D μ₀ h₀ g r B 𝔲 e μ m).2.elim fun _ u => ⟨_, u.1⟩,
     fun μ F F' u => (fx n D μ₀ h₀ g r B 𝔲 e μ u.1).1 F F' u⟩
 variable (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieCanonicalHeightsAddBoundGraphData) (subringInProof_19 : subringInProof_16) (d : SubMembershipIsFormCondition) (t : BaseVarSubMembershipCondition) (lc : IsCompactSubgroupCondition) (fderivGt : InfinitePlaceModelCondition) (al : MatrixOptCondition) (auImpl : SubfieldCountableCondition) (gp : AddSubgroupMatrixCondition)
-  (totalDegreeIffEval : IsAlgClosedMvPolynomialCondition_2) (fx : CharZeroIntermediateFieldCondition_7) (im : ComapIdentityOfRealCondition)
-include a y subringInProof_19 d t lc fderivGt al auImpl gp totalDegreeIffEval fx im
-theorem mulIdentity_5 (h₀ : μ₀ ∈ pts D) (e : RankMatrixCondition D μ₀ r B 𝔲) {l x} (finrankEqProd : SubSubmoduleCondition l x) (s : A ⊆ hermitianDomain D μ₀) (eA : submoduleSubmodule l x = e.σ '' A) :
+  (argumentInProof_518 : IsAlgClosedMvPolynomialCondition_2) (fx : CharZeroIntermediateFieldCondition_7) (im : ComapIdentityOfRealCondition)
+include a y subringInProof_19 d t lc fderivGt al auImpl gp argumentInProof_518 fx im
+theorem mulIdentity_5 (h₀ : μ₀ ∈ periodPoints D) (e : RankMatrixCondition D μ₀ r B 𝔲) {l x} (finrankEqProd : SubSubmoduleCondition l x) (s : A ⊆ hermitianDomain D μ₀) (eA : submoduleSubmodule l x = e.σ '' A) :
     ∃ (Γ : _) (G : MonodromyFramework.MatrixMvPolynomialMatrixZeroLocus) (ν : MonodromyFramework.submoduleInProof_9 G → _), ConeCondition D μ₀ Γ A (dEqAdd D μ₀) ν := by
   obtain ⟨M₀, M0, h⟩ := OptimalSubvarieties.PrimesPminLogPminData.depGt (OptimalSubvarieties.PrimesPminLogPminData.depGt (a.b.extInProof_13 g) (gp n D μ₀ h₀ g r B 𝔲 e))
     (OptimalSubvarieties.PrimesPminLogPminData.depGt (fderivGt g) (OptimalSubvarieties.PrimesPminLogPminData.depGt (a.b.conjInProof_8 g) (aevalEqZero_6 a d fderivGt al g)))
@@ -33,7 +33,7 @@ theorem mulIdentity_5 (h₀ : μ₀ ∈ pts D) (e : RankMatrixCondition D μ₀ 
   obtain ⟨⟨⟨c, hMinpolyIdentityPar, valuationLtOne⟩, Γ, gp⟩, fderivGt, mu, a0⟩ := h M M0 NumberFieldValuationCondition
   obtain ⟨𝒟⟩ := mu r 𝔲 e.subIsSymm.1
   obtain ⟨κ, θ, hBaseInProof_4, b⟩ := y.base B.D M M0 M3Impl
-  have submoduleInProof_8 := a.b.extInProof_2 g r M c hMinpolyIdentityPar valuationLtOne
+  have argumentInProof_510 := a.b.extInProof_2 g r M c hMinpolyIdentityPar valuationLtOne
   obtain ⟨⟨𝒯, minpolyIdentity⟩, -⟩ := fderivGt r 𝔲 𝒟 M3Impl B _ θ hBaseInProof_4 b
   obtain ⟨G, Φ, π, idealIdentity⟩ := aMemIntermediateField a y d t lc subringInProof_19.j2Impl M0 M3Impl finrankEqProd
   have mvPolynomialInProof_9 := (a0 r 𝔲 𝒟 M3Impl B _ θ hBaseInProof_4 b _ _ finrankEqProd).1
@@ -80,12 +80,12 @@ theorem mulIdentity_5 (h₀ : μ₀ ∈ pts D) (e : RankMatrixCondition D μ₀ 
   · rw [oMembership, mem_preimage, mem_preimage, mem_sep_iff, (n1 v m).2]
     exact and_congr_left' (iff_of_true ((n1 v m).2 ▸ X _ (s (n1 v m).1)) (s (n1 v m).1))
   · have m' := idealIdentityMembership gp.1 v (oMembership.le m).1
-    have := prodNeElimCard_2 c₀ 𝒰 (memSep y submoduleInProof_8 b (X μ (oMembership.le m).1) ((oneMemPow μ (oMembership.le m).1 _ m').2 ⟨γ, v, rfl⟩)).1
+    have := prodNeElimCard_2 c₀ 𝒰 (memSep y argumentInProof_510 b (X μ (oMembership.le m).1) ((oneMemPow μ (oMembership.le m).1 _ m').2 ⟨γ, v, rfl⟩)).1
     exact ⟨oMembership.ge ⟨m', this.1 (oMembership.le m).2⟩, this.2⟩
   · rw [(n2Impl v m).2, (n2Impl v' m').2]; exact o.sep v m v' m' z
   have ofRealIdentity := ofRealIdentity auImpl fx h₀ e
   have f3Impl := fun χ m => isForm_9 (D := D) (f1 χ m).1
-  obtain ⟨φ, g1, ⟨q, N, i, j, σ, d1, d2⟩, g2, continuousLinearMapInProof⟩ := existsMatrixTrace a auImpl totalDegreeIffEval fx im h₀ e gp le y.lv submoduleInProof_8 b f3Impl c₀
+  obtain ⟨φ, g1, ⟨q, N, i, j, σ, d1, d2⟩, g2, continuousLinearMapInProof⟩ := existsMatrixTrace a auImpl argumentInProof_518 fx im h₀ e gp le y.lv argumentInProof_510 b f3Impl c₀
   obtain ⟨ψ, p1, p2⟩ := maxLeRange ofRealIdentity (σ := σ) (q := q) d1 (fun μ F z => (d2 μ F z).1) f3Impl
   refine ⟨fun μ => φ (e.σ μ), computableGtMapsToMem (mul_mem (pow_mem (oneMemOneNeZeroMem p1) N) (mul_mem
     (pow_mem (oneMemInvMulCancelMem (c1 M c₀.1) fun μ m => left_ne_zero_of_mul (ofNatCond_2 μ m)) i)
@@ -96,16 +96,16 @@ theorem mulIdentity_5 (h₀ : μ₀ ∈ pts D) (e : RankMatrixCondition D μ₀ 
     exact (g1 μ F z (ofNatCond_2 μ m)).trans (f2 μ F z).symm
   · obtain ⟨C, h⟩ := (continuousLinearMapInProof _ G Φ π 𝒰 U (image_mono s) idealIdentity c0 o).2 β xl
     exact ⟨C, fun u u1 primrecGtUnpair => (congrArg (fun z => ‖φ z‖) (n2Impl _ (xl.2.1 (show 0 < u.im from one_pos.trans_le primrecGtUnpair))).2).trans_le (h u u1 primrecGtUnpair)⟩
-theorem closedConditionForms (psImpl : ClosedFormsCondition) (h₀ : μ₀ ∈ pts D) (e : RankMatrixCondition D μ₀ r B 𝔲) {l x} (finrankEqProd : SubSubmoduleCondition l x) (s : A ⊆ hermitianDomain D μ₀) (eA : submoduleSubmodule l x = e.σ '' A)
-    (ne : A.Nonempty) (us : SubmoduleMemPtsCondition D A) {Γ} (ar : DimCondition D μ₀ Γ) : SiegelModularVarieties.F.Subvariety (hermitianDomain D μ₀) (forms D μ₀ Γ) (OptimalSubvarieties.isGaloisLeFinrank (Eqv D Γ) A) :=
-  let ⟨_, _, _, k⟩ := mulIdentity_5 a y subringInProof_19 d t lc fderivGt al auImpl gp totalDegreeIffEval fx im h₀ e finrankEqProd s eA
-  let ⟨q, σ, q0, d1, d2⟩ := totalDegreeIffEval n D μ₀ h₀ g r B 𝔲 e
+theorem closedConditionForms (psImpl : ClosedFormsCondition) (h₀ : μ₀ ∈ periodPoints D) (e : RankMatrixCondition D μ₀ r B 𝔲) {l x} (finrankEqProd : SubSubmoduleCondition l x) (s : A ⊆ hermitianDomain D μ₀) (eA : submoduleSubmodule l x = e.σ '' A)
+    (ne : A.Nonempty) (us : SubmoduleMemPtsCondition D A) {Γ} (ar : Arithmetic D μ₀ Γ) : SiegelModularVarieties.F.Subvariety (hermitianDomain D μ₀) (forms D μ₀ Γ) (OptimalSubvarieties.hull (Eqv D Γ) A) :=
+  let ⟨_, _, _, k⟩ := mulIdentity_5 a y subringInProof_19 d t lc fderivGt al auImpl gp argumentInProof_518 fx im h₀ e finrankEqProd s eA
+  let ⟨q, σ, q0, d1, d2⟩ := argumentInProof_518 n D μ₀ h₀ g r B 𝔲 e
   gen (ofRealIdentity auImpl fx h₀ e) (MonodromyFramework.P.existsAddSubgroup a.G.f.conjInProof_12) psImpl h₀ k auImpl (σ := σ) (q := q) q0 d1 (fun μ F z => (d2 μ F z).1) ne us ar
-theorem subringFderivGt (psImpl : ClosedFormsCondition) (em : MinpolyIdentityFinrankCondition) (zilberPinkConjectureEqToL : IsAlgClosedDenCondition) : ClosedConditionFormsCondition := by
+theorem subringFderivGt (psImpl : ClosedFormsCondition) (em : MinpolyIdentityFinrankCondition) (argumentInProof_167 : IsAlgClosedDenCondition) : ClosedConditionFormsCondition := by
   rintro n D μ₀ h₀ Γ _ ar ⟨U, u1, primrecGtUnpair, ⟨μ, m⟩, rfl⟩
   obtain ⟨g, r, B, 𝔲, ⟨e⟩⟩ := em n D μ₀ h₀
-  obtain ⟨ad, -, vAddRingChar⟩ := (zilberPinkConjectureEqToL n D μ₀ h₀ g r B 𝔲 e).2.2.1 U u1 μ m
-  exact closedConditionForms a y subringInProof_19 d t lc fderivGt al auImpl gp totalDegreeIffEval fx im psImpl h₀ e ⟨ad.1.inlEqMvPolynomial a.l, submoduleSpanInduction ad.2⟩ (fun _ u => u.1) vAddRingChar ⟨μ, m⟩
+  obtain ⟨ad, -, vAddRingChar⟩ := (argumentInProof_167 n D μ₀ h₀ g r B 𝔲 e).2.2.1 U u1 μ m
+  exact closedConditionForms a y subringInProof_19 d t lc fderivGt al auImpl gp argumentInProof_518 fx im psImpl h₀ e ⟨ad.1.inlEqMvPolynomial a.l, submoduleSpanInduction ad.2⟩ (fun _ u => u.1) vAddRingChar ⟨μ, m⟩
     (fun s u p v => ⟨((auImpl n D μ₀ h₀).2.1 p v.1).1 s (sMembership_4 u), by
       rw [maxBound_6 v.1 (sMembership_4 u)]; exact add_mem v.2 (Submodule.span_mono (image_mono primrecGtUnpair) u)⟩) ar
 end MixedShimura.Sc

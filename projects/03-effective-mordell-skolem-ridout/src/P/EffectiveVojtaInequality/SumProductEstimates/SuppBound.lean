@@ -52,32 +52,32 @@ theorem suppBound_5 (μ : matrixInProof_18 Ω) (hμ : μ.SuppCondition) (X : Ω 
     (hAevalGtElim : ∀ a b, 0 ≤ Q a b) (hQ1Impl : ∀ b, ∑ a ∈ μ.supp.image X, Q a b ≤ 1)
     (hpos : ∀ ω ∈ μ.supp, 0 < μ.w ω → 0 < Q (X ω) (Y ω)) :
     μ.suppInProof X Y ≤ ∑ ω ∈ μ.supp, μ.w ω * -Real.log (Q (X ω) (Y ω)) := by
-  set BinaryPolynomialImpl : α → β → ℝ := fun a b => μ.arithmeticOrder (fun ω' => X ω' = a ∧ Y ω' = b) with hP2
+  set argumentInProof_136 : α → β → ℝ := fun a b => μ.arithmeticOrder (fun ω' => X ω' = a ∧ Y ω' = b) with hP2
   set colIdentityMemValuationSubring : β → ℝ := fun b => μ.arithmeticOrder (fun ω' => Y ω' = b) with hP1
-  have key : ∀ ω ∈ μ.supp, μ.w ω * -Real.log (BinaryPolynomialImpl (X ω) (Y ω) / colIdentityMemValuationSubring (Y ω)) -
+  have key : ∀ ω ∈ μ.supp, μ.w ω * -Real.log (argumentInProof_136 (X ω) (Y ω) / colIdentityMemValuationSubring (Y ω)) -
       μ.w ω * -Real.log (Q (X ω) (Y ω)) ≤
-      μ.w ω * (Q (X ω) (Y ω) * colIdentityMemValuationSubring (Y ω) / BinaryPolynomialImpl (X ω) (Y ω)) - μ.w ω := by
+      μ.w ω * (Q (X ω) (Y ω) * colIdentityMemValuationSubring (Y ω) / argumentInProof_136 (X ω) (Y ω)) - μ.w ω := by
     intro ω h
     rcases (hμ.1 ω).eq_or_lt with h0 | h0
     · simp [← h0]
-    have h1 : 0 < BinaryPolynomialImpl (X ω) (Y ω) := lt_of_lt_of_le h0 (singleLeSumMemFilterLe μ hμ.1 h (E := fun ω' => X ω' = X ω ∧ Y ω' = Y ω) ⟨rfl, rfl⟩)
+    have h1 : 0 < argumentInProof_136 (X ω) (Y ω) := lt_of_lt_of_le h0 (singleLeSumMemFilterLe μ hμ.1 h (E := fun ω' => X ω' = X ω ∧ Y ω' = Y ω) ⟨rfl, rfl⟩)
     have h2 : 0 < colIdentityMemValuationSubring (Y ω) := lt_of_lt_of_le h0 (singleLeSumMemFilterLe μ hμ.1 h (E := fun ω' => Y ω' = Y ω) rfl)
     have hq := hpos ω h h0
     have hl := Real.log_le_sub_one_of_pos
-      (show 0 < Q (X ω) (Y ω) * colIdentityMemValuationSubring (Y ω) / BinaryPolynomialImpl (X ω) (Y ω) by positivity)
+      (show 0 < Q (X ω) (Y ω) * colIdentityMemValuationSubring (Y ω) / argumentInProof_136 (X ω) (Y ω) by positivity)
     rw [Real.log_div (by positivity) h1.ne', Real.log_mul hq.ne' h2.ne'] at hl
     rw [Real.log_div h1.ne' h2.ne']
     nlinarith
   rw [suppIdentity_3 μ hμ.1]
   have hsum := Finset.sum_le_sum key
   rw [Finset.sum_sub_distrib, Finset.sum_sub_distrib, hμ.2] at hsum
-  have hb : ∑ ω ∈ μ.supp, μ.w ω * (Q (X ω) (Y ω) * colIdentityMemValuationSubring (Y ω) / BinaryPolynomialImpl (X ω) (Y ω)) ≤ 1 := by
-    rw [suppIdentity_9 μ (fun ω => (X ω, Y ω)) (fun p => Q p.1 p.2 * colIdentityMemValuationSubring p.2 / BinaryPolynomialImpl p.1 p.2)]
+  have hb : ∑ ω ∈ μ.supp, μ.w ω * (Q (X ω) (Y ω) * colIdentityMemValuationSubring (Y ω) / argumentInProof_136 (X ω) (Y ω)) ≤ 1 := by
+    rw [suppIdentity_9 μ (fun ω => (X ω, Y ω)) (fun p => Q p.1 p.2 * colIdentityMemValuationSubring p.2 / argumentInProof_136 p.1 p.2)]
     refine le_trans (Finset.sum_le_sum fun p _ => (?_ : _ ≤ Q p.1 p.2 * colIdentityMemValuationSubring p.2)) ?_
-    · have he : μ.arithmeticOrder (fun ω => (X ω, Y ω) = p) = BinaryPolynomialImpl p.1 p.2 := by
+    · have he : μ.arithmeticOrder (fun ω => (X ω, Y ω) = p) = argumentInProof_136 p.1 p.2 := by
         simp only [hP2, Prod.ext_iff]
       rw [he]
-      rcases eq_or_ne (BinaryPolynomialImpl p.1 p.2) 0 with h0 | h0
+      rcases eq_or_ne (argumentInProof_136 p.1 p.2) 0 with h0 | h0
       · simp only [h0, zero_mul]
         exact mul_nonneg (hAevalGtElim _ _) (valueNonneg_44 μ hμ.1 _)
       · rw [mul_div_assoc', mul_comm, mul_div_assoc, div_self h0, mul_one]

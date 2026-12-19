@@ -83,19 +83,19 @@ theorem evalEqZero (pl : NumberFieldPlaceCondition) (baseInProof_25 : ConeFintyp
   have hAddIdentity_127 : (2 * g + 2) * W = ε * N + ε * (1 + d) := by rw [hW, ← hPowerSeriesIdentity_3]; ring
   have q3Impl := hW ▸ mul_le_mul_of_nonneg_left q1Impl hη.le
   have q4Impl := hW ▸ mul_le_mul_of_nonneg_left q2Impl hη.le
-  have coeffEqSupport : ∀ x y : ℝ, x ≤ y → 0 ≤ y → y ≤ |A| + |A₁| + |A₂| + Real.log M → finrank ℚ F * x ≤ B := fun x y h h' h'' =>
+  have argumentInProof_455 : ∀ x y : ℝ, x ≤ y → 0 ≤ y → y ≤ |A| + |A₁| + |A₂| + Real.log M → finrank ℚ F * x ≤ B := fun x y h h' h'' =>
     hB ▸ (mul_le_mul_of_nonneg_left h hHcoordEachIdentity.le).trans (mul_le_mul hDBound_4 h'' h' d0)
   have tendstoGtAtTop := abs_nonneg A
   have r1 := abs_nonneg A₁
   have r2 := abs_nonneg A₂
-  have mvPolynomialInProof := coeffEqSupport _ _ (le_abs_self A) tendstoGtAtTop (by linarith)
-  have k1Impl := coeffEqSupport _ _ (le_abs_self A₁) r1 (by linarith)
-  have k2Impl := coeffEqSupport _ _ (le_abs_self A₂) r2 (by linarith)
-  have k3 := coeffEqSupport _ _ le_rfl valueEqZero_22 (by linarith)
-  have constantZeroImpl : 0 ≤ B := (mul_nonneg hHcoordEachIdentity.le valueEqZero_22).trans k3
+  have mvPolynomialInProof := argumentInProof_455 _ _ (le_abs_self A) tendstoGtAtTop (by linarith)
+  have k1Impl := argumentInProof_455 _ _ (le_abs_self A₁) r1 (by linarith)
+  have k2Impl := argumentInProof_455 _ _ (le_abs_self A₂) r2 (by linarith)
+  have k3 := argumentInProof_455 _ _ le_rfl valueEqZero_22 (by linarith)
+  have argumentInProof_141 : 0 ≤ B := (mul_nonneg hHcoordEachIdentity.le valueEqZero_22).trans k3
   have differentiableOnGtEval : finrank ℚ F * (V₂ - V₁) ≤ transcendentalEqFinrank C 2 - transcendentalEqFinrank C 1 + (W + 2 * B) := by linarith
   have subalgebraEqTop := mul_nonneg (show (0 : ℝ) ≤ g by linarith) submoduleInProof_24
-  have gBImpl := mul_nonneg (show (0 : ℝ) ≤ g by linarith) constantZeroImpl
+  have gBImpl := mul_nonneg (show (0 : ℝ) ≤ g by linarith) argumentInProof_141
   refine ⟨fun E _ _ _ C' p S' m hp hS' => ?_, ?_⟩
   swap
   · have h1 := mul_le_mul_of_nonneg_left hslImpl hHcoordEachIdentity.le
@@ -159,7 +159,7 @@ namespace Arithmetic.EffectiveFormImpl
 open Parshin
 
 theorem placeScheme_3 : LocDataCondition_2 := fun g f l p m s d =>
-  SlopeInequality.ArithmeticEffectiveFormCondition_11.evalEqZero g.place (ConeFintypeDecEqLabelData.schemeTower g.schemeInProof g.schemeInProof_5 g.detIdentityLeM g.schemeInProof_3 g.schemeInProof_6 g.towerImpl)
+  SlopeInequality.ArithmeticEffectiveFormCondition_11.evalEqZero g.place (ConeFintypeDecEqLabelData.schemeTower g.schemeInProof g.schemeInProof_5 g.detIdentityLeM g.schemeInProof_3 g.schemeInProof_6 g.common_extension)
     (ConeFintypeDecEqLabelData.hcompOfAlgebraMapEq g.schemeInProof g.place) f p m s l d
 
 end Arithmetic.EffectiveFormImpl

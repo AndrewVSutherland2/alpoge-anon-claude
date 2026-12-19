@@ -29,7 +29,7 @@ structure SelfCommTriCommData (S : ∀ Y : Type, (Y → Y → ℝ) → Prop) : P
 variable {S : ∀ Y : Type, (Y → Y → ℝ) → Prop} (I : SelfCommTriCommData S) {Y : Type} {d : Y → Y → ℝ}
 include I
 
-lemma SelfCommTriCommData.pairedWronskianRatio (h : S Y d) (x y) : 0 ≤ d x y := by
+lemma SelfCommTriCommData.nonnegativeInProof (h : S Y d) (x y) : 0 ≤ d x y := by
   linarith [I.triImpl h x y x, I.comm h x y, I.self h x]
 
 lemma SelfCommTriCommData.w2Impl (h : S Y d) {a c b b' e e'} (h1 : d a b + d b b' + d b' c = d a c)
@@ -38,7 +38,7 @@ lemma SelfCommTriCommData.w2Impl (h : S Y d) {a c b b' e e'} (h1 : d a b + d b b
   · have := this h2 h1 h3.symm (by rw [I.comm h e' b, I.comm h e b']; linarith)
     linarith [I.comm h e' b, I.comm h e b', I.comm h b e]
   have t1 := I.triImpl h b b' e; have t2 := I.triImpl h b e e'
-  rcases (I.pairedWronskianRatio h b b').eq_or_lt with h0 | h0
+  rcases (I.nonnegativeInProof h b b').eq_or_lt with h0 | h0
   · linarith
   obtain ⟨K, hK⟩ := I.addLeMax_2 h a c b b' e e'
   rw [h1, h2, ← h3] at hK
@@ -90,7 +90,7 @@ lemma SelfCommTriCommData.toPIdentity (h : S Y d) {x y r c c'} (h1 : IsPrimeTrde
       induction n using Nat.strong_induction_on with
       | _ n ih =>
       intro a b hn ha hb
-      have n0 := I.pairedWronskianRatio hZImpl (m y c (a / M)) (m y c' (b / M))
+      have n0 := I.nonnegativeInProof hZImpl (m y c (a / M)) (m y c' (b / M))
       have t := I.triImpl hZImpl (m y c (a / M)) (i y) (m y c' (b / M))
       rw [I.comm hZImpl _ (i y), (A c h1 a ha).1, (A c' h2 b hb).1] at t
       have t := pow_le_pow_left₀ n0 t 2
@@ -112,7 +112,7 @@ lemma SelfCommTriCommData.toPIdentity (h : S Y d) {x y r c c'} (h1 : IsPrimeTrde
     have c1 := C _ M M rfl le_rfl le_rfl
     have a1 := (A c h1 M le_rfl).2; have a2 := (A c' h2 M le_rfl).2
     rw [mul_div_cancel₀ _ M0.ne'] at a1 a2
-    refine (pow_le_pow_left₀ (I.pairedWronskianRatio h _ _) ?_ 2).trans (c1.trans_eq (by ring))
+    refine (pow_le_pow_left₀ (I.nonnegativeInProof h _ _) ?_ 2).trans (c1.trans_eq (by ring))
     generalize m y c (M / M) = u at *
     generalize m y c' (M / M) = v at *
     linarith [hi c c', I.triImpl hZImpl (i c) u (i c'), I.triImpl hZImpl u v (i c'), I.comm hZImpl u (i c)]
@@ -234,7 +234,7 @@ lemma SelfCommTriCommData.coneImpl (h : S Y d) (o : Y) : ∃ w : {z // Bd d o z}
     obtain ⟨C, hC⟩ := t.1.2; obtain ⟨C', hC'⟩ := t.2.2
     refine ⟨C + C', Eventually.filter_mono hU ?_⟩
     filter_upwards [hC, hC', self_mem_nhdsWithin] with e a b c
-    rw [abs_of_nonneg (div_nonneg (I.pairedWronskianRatio h ..) (le_of_lt c)), div_le_iff₀ c]
+    rw [abs_of_nonneg (div_nonneg (I.nonnegativeInProof h ..) (le_of_lt c)), div_le_iff₀ c]
     linarith [I.triImpl h (t.1.1 e) o (t.2.1 e), I.comm h o (t.1.1 e)]
   refine ⟨fun a b => w (a, b), I.lim U (fun e a b => (if 0 < e then e⁻¹ else 1) * d (a.1 e) (b.1 e))
     (fun e => I.scale (I.pull h fun a : {z // Bd d o z} => a.1 e) _ (by split_ifs <;> positivity))
@@ -351,12 +351,12 @@ lemma LocMeasureCondition.distBound_4 {L} (hL : LocMeasureCondition S L) : ∃ w
       filter_upwards [a2, b2Impl, smImpl _ v0.2] with e a b c
       have := I.conv h c a b
       rw [I.self h] at this
-      nlinarith [mul_nonneg c.1 (I.pairedWronskianRatio h (u.1 e) ((G v).1 e))])).1
+      nlinarith [mul_nonneg c.1 (I.nonnegativeInProof h (u.1 e) ((G v).1 e))])).1
     rw [I.self hw] at c1
     have c3Impl := (submoduleExpSym (G x) u (G x) (G y) (k.mono fun e he => he.2.1.trans_le
-      (mul_le_of_le_one_left (I.pairedWronskianRatio h ..) hr.2))).2 _ (k.mono fun e he => he.2.1)
+      (mul_le_of_le_one_left (I.nonnegativeInProof h ..) hr.2))).2 _ (k.mono fun e he => he.2.1)
     have ofNatCond := (submoduleExpSym u (G y) (G x) (G y) (k.mono fun e he => he.2.2.trans_le
-      (mul_le_of_le_one_left (I.pairedWronskianRatio h ..) (by linarith [hr.1])))).2 _ (k.mono fun e he => he.2.2)
+      (mul_le_of_le_one_left (I.nonnegativeInProof h ..) (by linarith [hr.1])))).2 _ (k.mono fun e he => he.2.2)
     have := I.triImpl hw (G x) u (G v); have := I.triImpl hw (G v) u (G y); have := I.comm hw u (G v)
     have := I.triImpl hw (G x) (G v) (G y)
     constructor <;> linarith
@@ -430,7 +430,7 @@ lemma LocMeasureCondition.flat {L} (hL : LocMeasureCondition S L) : ∃ N, matri
     simpa using valuationLePow _ _ (signIdentity x z hx hz r hr).1 (signIdentity y z hy hz r hr).1
   let N : ℝ × ℝ → ℝ := fun v => sInf {c | ∃ x, 0 ≤ x ∧ 0 ≤ v + x ∧ w (v + x) x = c}
   have submoduleMatrix : ∀ v x, 0 ≤ x → 0 ≤ v + x → N v ≤ w (v + x) x := fun v x a b =>
-    csInf_le ⟨0, by rintro _ ⟨x, -, -, rfl⟩; exact I.pairedWronskianRatio h ..⟩ ⟨x, a, b, rfl⟩
+    csInf_le ⟨0, by rintro _ ⟨x, -, -, rfl⟩; exact I.nonnegativeInProof h ..⟩ ⟨x, a, b, rfl⟩
   have ev : ∀ x : ℝ × ℝ, ∀ᶠ z in atTop, 0 ≤ x + z := fun x =>
     (eventually_ge_atTop (-x)).mono fun z hz => ⟨neg_le_iff_add_nonneg'.1 hz.1, neg_le_iff_add_nonneg'.1 hz.2⟩
   have N2 : ∀ u v, Tendsto (fun z => w (u + z) (v + z)) atTop (𝓝 (N (u - v))) := fun u v => by

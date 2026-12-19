@@ -85,7 +85,7 @@ theorem xIdentity_51 (w : SubringCountableCondition) (m : a ∈ e.𝒜 _) (x x' 
 def IsMaximalCondition : Prop := SubgroupTopCondition_2 fun {_ _ p _} e _ => PrimeMvPolynomialCondition_3 e fun {L} a => ∀ a' ∈ e.𝒜 L, ∀ N κ (O : Type) [CommRing O] (j : e.W →+* O) x x' Γ, IsRegularIsAdicCompleteCondition p O →
   (idealValuationSubring p O).IsMaximal → matrixPowerSeries e N a a' κ j x x' Γ → PrImpl e a' j x'
 theorem valuationSubringToLoc_2 (w : SubringCountableCondition) (epImpl : EtaleIsNoetherianRingCondition) (cl : ValuationSubringCondition_2) (toAffinePoint : PrimeMatrixCondition) (mvPolynomialSubring : ProdSymCondition) (nb : mulIdentityEqMatrix) (rtImpl : LogHeightCondition) : IsMaximalCondition := submoduleAbsLeGt nb <| submoduleAbsLeGt rtImpl <|
-    langSilvermanConjectureCanonical fun D _ p _ e _ h3 _ ⟨E₀, rtImpl⟩ _ nb M c a m a' m' N κ O _ j x x' Γ pa q h => by
+    largePrimes_of_forall_gt_three fun D _ p _ e _ h3 _ ⟨E₀, rtImpl⟩ _ nb M c a m a' m' N κ O _ j x x' Γ pa q h => by
   have valuationSubringInProof_3 := valuationSubringInProof_3 w e.toLoc
   obtain ⟨B, _, i, y, b1Impl, b2Impl, b3Impl, b4Impl⟩ := toAffinePoint p _ a'.R (MvPolynomial (Fin e.s.m) e.W) _ mvPolynomialIsHomogeneous ⟨a'.aevalMemSubmodule_2, a'.tendstoGtCompletion⟩ (mvPolynomialEval_4 a'.etaleLam)
     (MvPolynomial.map (Int.castRingHom _)) (IsRegular.of_ne_zero fun z => valuationSubringInProof_3.2.1.1.ne_zero (C_eq_zero.1 ((map_natCast C p).trans z)))
@@ -114,7 +114,7 @@ def matrixInProof_59 : Prop := SubgroupTopCondition_2 fun {D _ p _} e _ => Prime
   ∀ (U : supportSup e) x x₂ Γ, AddSubgroupDiffDifferentiableData a N a₂ κ₂ U x x₂ Γ → ∀ z ∈ U.mvPowerSeries_2, ∀ x₁ Γ₁ g, IsUnit g → Γ.map z = g * Γ₁ → SubmonoidExistsSingleCondition N a₁ κ₁ (z.comp x) x₁ Γ₁ →
     matrixPowerSeries e 0 a₁ a₂ (κ₂ * κ₁⁻¹) (.id _) x₁ (z.comp x₂) g
 theorem intermediateFieldBound (isHomogeneousIdentity : SubgroupEquivMatrixCondition) (on : SubringPullCondition_2) : matrixInProof_59 := submoduleAbsLeGt isHomogeneousIdentity <| submoduleAbsLeGt on <|
-    langSilvermanConjectureCanonical fun D C p _ e _ h3 _ on _ isHomogeneousIdentity M countableMvPolynomial a m a₁ m₁ a₂ m₂ N κ₁ k₁ κ₂ k₂ U x x₂ Γ F₂ z s x₁ Γ₁ g u eg ⟨α, y, o, t⟩ => by
+    largePrimes_of_forall_gt_three fun D C p _ e _ h3 _ on _ isHomogeneousIdentity M countableMvPolynomial a m a₁ m₁ a₂ m₂ N κ₁ k₁ κ₂ k₂ U x x₂ Γ F₂ z s x₁ Γ₁ g u eg ⟨α, y, o, t⟩ => by
   obtain ⟨α₂, y₂, -, t₂⟩ := (isHomogeneousIdentity M countableMvPolynomial a m a₂ m₂ N κ₂ U x x₂ _ F₂).2.2.2.2.1 _ (ringHomCompAssocEq s)
   obtain ⟨d, β, β', τ, h, cd, hb, hb', rfl, oneMemPow, -, -, -, powBoundInProof_18⟩ := id o
   obtain ⟨t1, t2, E, E₁, v, v₁, w₁⟩ := id t

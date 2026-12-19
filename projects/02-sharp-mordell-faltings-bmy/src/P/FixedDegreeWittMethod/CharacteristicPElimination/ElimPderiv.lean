@@ -296,7 +296,7 @@ theorem evalMemPow_2 (hW : CharPMonotoneCondition p) (hT : MvPolynomialMonotoneC
     · rw [hp2]; exact (toAffineInProof_6 _ _).1 (hWittVector_23 (by linarith) hrem)
     · rw [hPowEqZeroLe]; exact (toAffineInProof_6 _ _).1 (hWittVector_23 (by linarith) (Ψ₁.mul (hd o) (hh₁ o)))
   have hcar := redInProof_15 (-(2 * g : ℤ)) _ Finset.univ iteratedPreimage hball (j + 1) (by omega) le_rfl
-  have subMembership : ∀ (γ : ℤ) w, w ∈ Ψ₁.F γ → γ ≤ -(4 * g : ℤ) - 1 →
+  have argumentInProof_508 : ∀ (γ : ℤ) w, w ∈ Ψ₁.F γ → γ ≤ -(4 * g : ℤ) - 1 →
       w.coeff (j + 1) ∈ Ψ.F ((α * (j + 1) - 4 * g - 1 : ℤ) * (p : ℤ) ^ (j + 1)) := by
     intro γ w hw hγ
     refine monotoneInProof_93 (mul_le_mul_of_nonneg_right ?_ (pow_nonneg hp _)) ((toAffineInProof_6 γ w).1 hw (j + 1) le_rfl)
@@ -304,11 +304,11 @@ theorem evalMemPow_2 (hW : CharPMonotoneCondition p) (hT : MvPolynomialMonotoneC
   have hcoefImpl : ∀ x, (iteratedPreimage x).coeff (j + 1) ∈
       Ψ.F ((α * (j + 1) - 4 * g - 1 : ℤ) * (p : ℤ) ^ (j + 1)) := by
     rintro ⟨_ | _, _ | o⟩
-    · rw [hp1]; exact subMembership _ _ hPa (by linarith)
+    · rw [hp1]; exact argumentInProof_508 _ _ hPa (by linarith)
     · rw [hp3, httImpl, WittVectorDegrees.wittVectorEqCoeff]
       simp [hh, subsemiringDepEqCoeff]
-    · rw [hp2]; exact subMembership _ _ hrem (by linarith)
-    · rw [hPowEqZeroLe]; exact subMembership _ _ (Ψ₁.mul (hd o) (hh₁ o)) (by linarith)
+    · rw [hp2]; exact argumentInProof_508 _ _ hrem (by linarith)
+    · rw [hPowEqZeroLe]; exact argumentInProof_508 _ _ (Ψ₁.mul (hd o) (hh₁ o)) (by linarith)
   have hle : ((-(2 * g : ℤ)) - α + α * ((j + 1 : ℕ) : ℤ)) * (p : ℤ) ^ (j + 1) ≤
       (α * (j + 1) - 4 * g - 1 : ℤ) * (p : ℤ) ^ (j + 1) :=
     mul_le_mul_of_nonneg_right (by push_cast; linarith) (pow_nonneg hp _)

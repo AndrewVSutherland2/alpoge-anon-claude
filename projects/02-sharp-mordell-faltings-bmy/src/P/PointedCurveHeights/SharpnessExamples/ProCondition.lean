@@ -6,7 +6,7 @@ namespace Arithmetic.MilnorWood.SharpnessExamples
 
 open NumberField Module Polynomial MeasureTheory Height IntermediateField Filter
 open scoped LaurentSeries ENNReal Real
-open Arithmetic.MilnorWood.Field Arithmetic.MilnorWood.GenusImpl
+open Arithmetic.MilnorWood.Field Arithmetic.MilnorWood.PointedCurveNormalForms
 
 namespace PerfectFieldSeparableCondition
 
@@ -169,7 +169,7 @@ theorem pEqZero {K L : Type} [Field K] [Field L] [Algebra K L] {w : L}
     rw [← IntermediateField.finrank_top', hb, IntermediateField.finrank_bot] at hrank
     omega
 
-section aevalEqAlgebraMap
+section Auxiliary
 variable {K : Type} [Field K] [Algebra κ K] {G : κ[X]} {x y : K}
 
 theorem cEqAeval
@@ -370,9 +370,9 @@ theorem natDegreeBound_33 (par : ClsPrimesCondition) (hhyp : TranscendentalAeval
   rw [e1] at i1Impl
   exact ⟨(ratFuncEqSum hx' _ _).mp i0, (ratFuncEqSum hx' _ _).mp i1Impl⟩
 
-end aevalEqAlgebraMap
+end Auxiliary
 
-section tower
+section towerImpl
 variable {K L : Type} [Field K] [Field L] [Algebra κ K] [Algebra K L] [Algebra κ L]
   [IsScalarTower κ K L] {G H : κ[X]} {x y : K} {w : L}
 
@@ -550,7 +550,7 @@ theorem trdegEqAlgebraicIndependent (d m : ℕ) (hm : d + 3 ≤ 2 * m)
   simp only [Module.finrank_prod, hfr]
   omega
 
-end tower
+end towerImpl
 
 end PerfectFieldSeparableCondition
 

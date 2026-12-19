@@ -24,7 +24,7 @@ lemma normBoundInProof_7 {n : ℕ} {Q : FlipCondition n ℝ} (h : Q.PosDef) : �
   rw [hs x k]; simp
 
 section
-variable {n : ℕ} {L : LieLattice n} {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ pts L)
+variable {n : ℕ} {L : LieLattice n} {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ periodPoints L)
 lemma normPos_2 (L : LieLattice n) : ∃ C : ℝ, 0 < C ∧ ∀ x y, ‖ad L ℝ x *ᵥ y‖ ≤ C * ‖x‖ * ‖y‖ :=
   singleIdentity_8 (toLin'.toLinearMap ∘ₗ matrixInProof_14 L ℝ)
 variable (L J) in
@@ -51,7 +51,7 @@ theorem up (valuationLePow : Bornology.IsBounded (Lie.tailGt L J)) : ∃ C : ℝ
   obtain ⟨R, intermediateFieldFrame, hR⟩ := valuationLePow.exists_pos_norm_le
   obtain ⟨s, s0, hs⟩ := normBoundInProof_7 hJImpl.2
   obtain ⟨A, A0Impl, hA⟩ := normPos_2 L
-  obtain ⟨B, constantZeroImpl, hB⟩ := singleIdentity_8 (matrixInProof L J)
+  obtain ⟨B, argumentInProof_141, hB⟩ := singleIdentity_8 (matrixInProof L J)
   refine ⟨2 * (B * (‖J‖ + A * R * ‖J‖ + 1)) / s, by positivity, fun b hb ε e0 e1 h => ?_⟩
   have e := existsMatrixTrace hb
   generalize Lie.polynomialInProof_2 L J b = y at *
@@ -78,7 +78,7 @@ theorem totalDegreeIffEval (fr : Lie.MatrixIsHomogeneousCondition) : ∃ c : ℝ
   obtain ⟨s, s0, hs⟩ := normBoundInProof_7 hJImpl.2
   obtain ⟨A, A0Impl, hA⟩ := singleIdentity_8 ((toLin'.toLinearMap ∘ₗ matrixInProof_14 L ℝ) ∘ₗ
     ((2 : ℝ)⁻¹ • (ad L ℝ J * (1 - (1 + (2 : ℝ) • ad L ℝ J ^ 2)))).mulVecLin)
-  obtain ⟨B, constantZeroImpl, hB⟩ := singleIdentity_8 (matrixInProof L J)
+  obtain ⟨B, argumentInProof_141, hB⟩ := singleIdentity_8 (matrixInProof L J)
   refine ⟨s / (2 * A * B), by positivity, fun b hb ε e0 h => ?_⟩
   obtain ⟨m, t, c, f, k, -⟩ := fr n L J hJImpl _ (Submodule.smul_mem _ (1 + ε) hb.1)
   refine k.2 fun a => not_le.1 fun t1 => ?_

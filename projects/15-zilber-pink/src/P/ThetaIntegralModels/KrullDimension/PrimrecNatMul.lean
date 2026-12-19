@@ -68,7 +68,7 @@ theorem valuePosFactorial {g M : ℕ} (hM : 0 < M) (h4 : 4 ∣ M) (hle : dualInP
   · exact_mod_cast unfoldPowLePowRightLe hg'
 
 theorem dualInProof_72 : ∀ g : ℕ, 2 ≤ g → ∀ M : ℕ, 0 < M → dualInProof_12 g ≤ M → 4 ∣ M →
-    (∃ T : ConeConeFrameData g M, T.PolynomialCyclotomicExpConeData) ∧ TrdegCardCondition g M ∧ MatrixSiegelCondition_82 g M ∧
+    (∃ T : ConeConeFrameData g M, T.PolynomialCyclotomicExpConeData) ∧ TrdegCardCondition g M ∧ FrameDetsDefinedOverExtension g M ∧
       SubalgebraOpensLinearIndependent g M := by
   intro g hg M hM hle h4
   have hL := valuePosFactorial hM h4 hle

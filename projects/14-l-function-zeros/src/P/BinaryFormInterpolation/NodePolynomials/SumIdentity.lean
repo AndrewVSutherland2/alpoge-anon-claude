@@ -76,7 +76,7 @@ theorem matrixIdentity_1094 (a i e : ℕ) (h : a + i ≤ e) (S : M.Sub (Fin i)) 
   rw [subEqBot_22 a i e h, inf_bot_eq, FiniteMassSubmoduleSystem.rank_bot, add_zero] at hl
   exact hl.symm
 
-theorem comapSubmoduleIdentity_102 {ι κ : Type} [Fintype ι] [Fintype κ] {t : Matrix κ ι K}
+theorem comapIdentity_102 {ι κ : Type} [Fintype ι] [Fintype κ] {t : Matrix κ ι K}
     (ht : ((⊥ : M.Sub κ).comap t : M.Sub ι) = ⊥) (T : M.Sub κ) (K₀ : M.Sub ι) :
     ((T ⊔ K₀.map t).comap t : M.Sub ι) = T.comap t ⊔ K₀ := by
   have hinj : ∀ S : M.Sub ι, ((S.map t).comap t : M.Sub ι) = S := fun S => by
@@ -84,7 +84,7 @@ theorem comapSubmoduleIdentity_102 {ι κ : Type} [Fintype ι] [Fintype κ] {t :
   calc ((T ⊔ K₀.map t).comap t : M.Sub ι)
       = ((((T ⊔ K₀.map t).comap t : M.Sub ι).map t).comap t : M.Sub ι) := (hinj _).symm
     _ = (((T.comap t ⊔ K₀ : M.Sub ι)).map t).comap t := by
-        rw [SubmoduleSystem.Sub.comapSubmoduleEqSub, SubmoduleSystem.Sub.subDirectSumSubmodules, SubmoduleSystem.Sub.comapSubmoduleEqSub,
+        rw [SubmoduleSystem.Sub.comapEqSub, SubmoduleSystem.Sub.map_sup, SubmoduleSystem.Sub.comapEqSub,
           (inf_sup_assoc_of_le T (SubmoduleSystem.Sub.monoIdentity t (le_top : K₀ ≤ ⊤)))]
     _ = T.comap t ⊔ K₀ := hinj _
 
@@ -124,14 +124,14 @@ theorem subIdentity_286 (b i : ℕ) (hb : b ≤ i) :
         intro h'
         exact hm (Fin.ext h'.symm)
       · simp
-  · rw [SubmoduleSystem.Sub.comapSubmoduleIff, SubmoduleSystem.Sub.comapEqV, truncEqZero_3 b b i (i - b) le_rfl,
-      SubmoduleSystem.Sub.comapSubmoduleEqTop]
+  · rw [SubmoduleSystem.Sub.comapIff, SubmoduleSystem.Sub.comapEqV, truncEqZero_3 b b i (i - b) le_rfl,
+      SubmoduleSystem.Sub.comapEqTop]
 
-theorem comapSubmoduleIdentity_104 (𝔟 : SaturatedFamily M) {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) {q e : ℕ}
-    (h : q ≤ e) : (𝔟.supportMemIdeal g e).comap (polyMulMatrix (Polynomial.X ^ (e - q) : K[X]) q e) = 𝔟.supportMemIdeal g q := by
+theorem comapIdentity_104 (𝔟 : SaturatedFamily M) {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) {q e : ℕ}
+    (h : q ≤ e) : (𝔟.truncComap g e).comap (polyMulMatrix (Polynomial.X ^ (e - q) : K[X]) q e) = 𝔟.truncComap g q := by
   obtain ⟨n, rfl⟩ := Nat.exists_eq_add_of_le h
   rw [Nat.add_sub_cancel_left]
-  exact 𝔟.comapSubmoduleIdentity_12 hg q n
+  exact 𝔟.comapIdentity_12 hg q n
 
 end NumberFieldHeightOneSpectrum_3
 
@@ -158,14 +158,14 @@ namespace NodeInjInjectiveNodeData
 variable {A : ArithmeticGaussianGeometry} {k : ℕ} (F : NodeInjInjectiveNodeData A k)
 
 open SumIccSuccTopInfSupAssocOfLeTheory in
-theorem comapSubmoduleIdentity_50 {b : ℕ} (hb : 1 ≤ b) (finiteIndexInProof_16 : b ∣ 2 * F.intermediateFieldFrame) {B : ℕ → SaturatedFamily A.M} (hB : Antitone B)
+theorem comapIdentity_50 {b : ℕ} (hb : 1 ≤ b) (finiteIndexInProof_16 : b ∣ 2 * F.intermediateFieldFrame) {B : ℕ → SaturatedFamily A.M} (hB : Antitone B)
     (hfin : ∀ i, (B i).HasFiniteDegree) (v : Fin k) {i : ℕ} (hi : i ∈ iccImage F.intermediateFieldFrame b) :
     (((F.subInProof_46 b B v).comap (polyMulMatrix ((Polynomial.X : ℚ[X]) ^ (2 * F.intermediateFieldFrame - i)) i (2 * F.intermediateFieldFrame))).map
-        (trunc ℚ b i) : A.M.Sub (Fin b)) = (B i).supportMemIdeal (F.E.g v) b := by
+        (trunc ℚ b i) : A.M.Sub (Fin b)) = (B i).truncComap (F.E.g v) b := by
   have hg : (F.E.g v).det ≠ 0 := F.E.det v
   obtain ⟨hbiImpl, hSMembership_4⟩ := bLeMul finiteIndexInProof_16 hi
   apply le_antisymm
-  · have key : F.subInProof_46 b B v ≤ (B i).supportMemIdeal (F.E.g v) (2 * F.intermediateFieldFrame) ⊔
+  · have key : F.subInProof_46 b B v ≤ (B i).truncComap (F.E.g v) (2 * F.intermediateFieldFrame) ⊔
         (((⊥ : A.M.Sub (Fin b)).comap (trunc ℚ b i) : A.M.Sub (Fin i)).map
           (polyMulMatrix ((Polynomial.X : ℚ[X]) ^ (2 * F.intermediateFieldFrame - i)) i (2 * F.intermediateFieldFrame)) : A.M.Sub (Fin (2 * F.intermediateFieldFrame))) := by
       unfold NodeInjInjectiveNodeData.subInProof_46 subInProof_93
@@ -173,8 +173,8 @@ theorem comapSubmoduleIdentity_50 {b : ℕ} (hb : 1 ≤ b) (finiteIndexInProof_1
       obtain ⟨hbj, hjR⟩ := bLeMul finiteIndexInProof_16 hj
       rcases le_or_gt i j with hij | hji
       · refine le_sup_of_le_left ?_
-        rw [SubmoduleSystem.Sub.comapSubmoduleIff, comapSubmoduleIdentity_104 (B i) hg hjR]
-        exact SaturatedFamily.iSupMonoSubmoduleSystemLe_2 (hB hij) _ _
+        rw [SubmoduleSystem.Sub.comapIff, comapIdentity_104 (B i) hg hjR]
+        exact SaturatedFamily.truncComap_mono (hB hij) _ _
       · refine le_sup_of_le_right ?_
         have hMatrixBound := addLeI hj hi hji
         calc _ ≤ ((⊤ : A.M.Sub (Fin j)).map (polyMulMatrix ((Polynomial.X : ℚ[X]) ^ (2 * F.intermediateFieldFrame - j)) j (2 * F.intermediateFieldFrame)) :
@@ -186,24 +186,24 @@ theorem comapSubmoduleIdentity_50 {b : ℕ} (hb : 1 ≤ b) (finiteIndexInProof_1
               rw [show 2 * F.intermediateFieldFrame - i + (i - j) = 2 * F.intermediateFieldFrame - j by omega]
           _ ≤ _ := by
               refine SubmoduleSystem.Sub.monoIdentity _ ?_
-              rw [SubmoduleSystem.Sub.comapSubmoduleIff, SubmoduleSystem.Sub.comapEqV]
+              rw [SubmoduleSystem.Sub.comapIff, SubmoduleSystem.Sub.comapEqV]
               erw [truncEqZero_3 b (i - j) i j (by omega)]
-              rw [SubmoduleSystem.Sub.comapSubmoduleEqTop]
-    have hK := comapSubmoduleIdentity_102 (M := A.M)
+              rw [SubmoduleSystem.Sub.comapEqTop]
+    have hK := comapIdentity_102 (M := A.M)
       (subEqBot_22 (2 * F.intermediateFieldFrame - i) i (2 * F.intermediateFieldFrame) (by omega))
-      ((B i).supportMemIdeal (F.E.g v) (2 * F.intermediateFieldFrame)) ((⊥ : A.M.Sub (Fin b)).comap (trunc ℚ b i))
-    rw [comapSubmoduleIdentity_104 (B i) hg hSMembership_4] at hK
-    calc _ ≤ ((((B i).supportMemIdeal (F.E.g v) i ⊔ (⊥ : A.M.Sub (Fin b)).comap (trunc ℚ b i))).map
+      ((B i).truncComap (F.E.g v) (2 * F.intermediateFieldFrame)) ((⊥ : A.M.Sub (Fin b)).comap (trunc ℚ b i))
+    rw [comapIdentity_104 (B i) hg hSMembership_4] at hK
+    calc _ ≤ ((((B i).truncComap (F.E.g v) i ⊔ (⊥ : A.M.Sub (Fin b)).comap (trunc ℚ b i))).map
             (trunc ℚ b i) : A.M.Sub (Fin b)) :=
           SubmoduleSystem.Sub.monoIdentity _ ((SubmoduleSystem.Sub.monotoneSetoid _ key).trans hK.le)
       _ ≤ _ := by
-          rw [SubmoduleSystem.Sub.subDirectSumSubmodules, (B i).truncIdentity hg hbiImpl]
-          exact sup_le le_rfl (((SubmoduleSystem.Sub.comapSubmoduleIff (B := ⊥)).2 le_rfl).trans bot_le)
+          rw [SubmoduleSystem.Sub.map_sup, (B i).truncIdentity hg hbiImpl]
+          exact sup_le le_rfl (((SubmoduleSystem.Sub.comapIff (B := ⊥)).2 le_rfl).trans bot_le)
   · rw [← (B i).truncIdentity hg hbiImpl]
-    refine SubmoduleSystem.Sub.monoIdentity _ (SubmoduleSystem.Sub.comapSubmoduleIff.1 ?_)
+    refine SubmoduleSystem.Sub.monoIdentity _ (SubmoduleSystem.Sub.comapIff.1 ?_)
     unfold NodeInjInjectiveNodeData.subInProof_46 subInProof_93
     exact le_iSup₂_of_le (f := fun j (_ : j ∈ iccImage F.intermediateFieldFrame b) =>
-      (((B j).supportMemIdeal (F.E.g v) j).map (polyMulMatrix ((Polynomial.X : ℚ[X]) ^ (2 * F.intermediateFieldFrame - j)) j (2 * F.intermediateFieldFrame)) :
+      (((B j).truncComap (F.E.g v) j).map (polyMulMatrix ((Polynomial.X : ℚ[X]) ^ (2 * F.intermediateFieldFrame - j)) j (2 * F.intermediateFieldFrame)) :
         A.M.Sub (Fin (2 * F.intermediateFieldFrame)))) i hi le_rfl
 
 open SumIccSuccTopInfSupAssocOfLeTheory in
@@ -250,7 +250,7 @@ theorem sumIdentity_623 {b : ℕ} (hb : 1 ≤ b) (finiteIndexInProof_16 : b ∣ 
           (((F.subInProof_46 b B v).comap (polyMulMatrix ((Polynomial.X : ℚ[X]) ^ (2 * F.intermediateFieldFrame - (s + 1) * b)) ((s + 1) * b) (2 * F.intermediateFieldFrame)) :
             A.M.Sub (Fin ((s + 1) * b))).map
             (polyMulMatrix ((Polynomial.X : ℚ[X]) ^ (2 * F.intermediateFieldFrame - (s + 1) * b)) ((s + 1) * b) (2 * F.intermediateFieldFrame))) := by
-        rw [SubmoduleSystem.Sub.comapSubmoduleEqSub, inf_comm]
+        rw [SubmoduleSystem.Sub.comapEqSub, inf_comm]
       have e2 : ((((F.subInProof_46 b B v).comap
             (polyMulMatrix ((Polynomial.X : ℚ[X]) ^ (2 * F.intermediateFieldFrame - (s + 1) * b)) ((s + 1) * b) (2 * F.intermediateFieldFrame)) :
               A.M.Sub (Fin ((s + 1) * b))) ⊓ (⊥ : A.M.Sub (Fin b)).comap (trunc ℚ b ((s + 1) * b))).map
@@ -258,12 +258,12 @@ theorem sumIdentity_623 {b : ℕ} (hb : 1 ≤ b) (finiteIndexInProof_16 : b ∣ 
               A.M.Sub (Fin (2 * F.intermediateFieldFrame))) =
           F.subInProof_46 b B v ⊓ ((⊤ : A.M.Sub (Fin (s * b))).map
             (polyMulMatrix ((Polynomial.X : ℚ[X]) ^ (2 * F.intermediateFieldFrame - s * b)) (s * b) (2 * F.intermediateFieldFrame)) : A.M.Sub (Fin (2 * F.intermediateFieldFrame))) := by
-        rw [subIdentity_286 b _ hbiImpl, inf_comm, SubmoduleSystem.Sub.comapSubmoduleIdentity_2, SubmoduleSystem.Sub.hIdentity]
+        rw [subIdentity_286 b _ hbiImpl, inf_comm, SubmoduleSystem.Sub.comapIdentity_2, SubmoduleSystem.Sub.hIdentity]
         erw [matrixIdentity_999 (2 * F.intermediateFieldFrame - (s + 1) * b) b ((s + 1) * b) ((s + 1) * b - b) (2 * F.intermediateFieldFrame) (by omega)]
         rw [show 2 * F.intermediateFieldFrame - (s + 1) * b + b = 2 * F.intermediateFieldFrame - ((s + 1) * b - b) by omega, inf_comm]
         exact hSubsetAdjoinIdentity _ (by omega)
       rw [hC, matrixIdentity_1094 _ _ _ (by omega), FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (trunc ℚ b ((s + 1) * b)),
-        F.comapSubmoduleIdentity_50 hb finiteIndexInProof_16 hB hfin v hi, (B _).mulIdentity_17 hg b,
+        F.comapIdentity_50 hb finiteIndexInProof_16 hB hfin v hi, (B _).mulIdentity_17 hg b,
         ← matrixIdentity_1094 (M := A.M) (2 * F.intermediateFieldFrame - (s + 1) * b) ((s + 1) * b) (2 * F.intermediateFieldFrame) (by omega) (_ ⊓ _),
         e2, ih (by omega), Finset.sum_Icc_succ_top (by omega : 1 ≤ s + 1)]
       ring

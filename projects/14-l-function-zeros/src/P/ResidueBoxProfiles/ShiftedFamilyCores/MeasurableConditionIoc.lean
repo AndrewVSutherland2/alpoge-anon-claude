@@ -34,7 +34,7 @@ theorem measurableConditionPairIdentity_2 {γ : ℝ → ℝ} (measurableInProof_
 theorem logLeS {ω : TotalDegreeRegularCondition} {S : ℝ} (hS : 1 ≤ S) {n q : ℕ} (hq : MatrixPosCardBitsData ω S n (fun _ : Unit => q)) :
     ∀ P ∈ ω.S, (n : ℝ) * Real.log P ≤ S := by
   intro P hP
-  obtain ⟨differentiableOnEqExp, hlowImpl⟩ := hq ()
+  obtain ⟨argumentInProof_397, hlowImpl⟩ := hq ()
   have hP1 : (1 : ℝ) ≤ P := by exact_mod_cast P.2.one_lt.le
   have h4 : (P : ℝ) ^ n ≤ q := by
     have : (1 : ℝ) ≤ 4 * S ^ 20 := by nlinarith [one_le_pow₀ (n := 20) hS]
@@ -42,13 +42,13 @@ theorem logLeS {ω : TotalDegreeRegularCondition} {S : ℝ} (hS : 1 ≤ S) {n q 
   have hpos : (0 : ℝ) < (P : ℝ) ^ n := pow_pos (lt_of_lt_of_le one_pos hP1) n
   calc (n : ℝ) * Real.log P = Real.log ((P : ℝ) ^ n) := by rw [Real.log_pow]
     _ ≤ Real.log q := Real.log_le_log hpos h4
-    _ ≤ S := differentiableOnEqExp
+    _ ≤ S := argumentInProof_397
 
 theorem leTransOneLtGt {ω : TotalDegreeRegularCondition} {S : ℝ} {j n q : ℕ} (hjn : j ≤ n) (hq : MatrixPosCardBitsData ω S n (fun _ : Unit => q)) :
     MatrixPosCardBitsData ω S j (fun _ : Unit => q) := by
   intro α
-  obtain ⟨differentiableOnEqExp, hlowImpl⟩ := hq α
-  refine ⟨differentiableOnEqExp, fun P hP => le_trans ?_ (hlowImpl P hP)⟩
+  obtain ⟨argumentInProof_397, hlowImpl⟩ := hq α
+  refine ⟨argumentInProof_397, fun P hP => le_trans ?_ (hlowImpl P hP)⟩
   have hP1 : (1 : ℝ) ≤ P := by exact_mod_cast P.2.one_lt.le
   have hS : (0 : ℝ) ≤ 4 * S ^ 20 := by positivity
   exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hP1 hjn) (by norm_num)) (by positivity)

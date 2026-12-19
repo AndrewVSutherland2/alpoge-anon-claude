@@ -5,7 +5,7 @@ import P.ClassFieldTheory.IdealLSeries.MvPolynomial
 import P.ClassFieldTheory.IdealLSeries.LSeriesLeFinrank
 import P.ClassFieldTheory.IdealLSeries.LogBound
 
-namespace DeductionImpl.InfinitePlaceIsMaximalTheory
+namespace ClassFieldTheory.InfinitePlaceIsMaximalTheory
 
 open NumberField NumberField.InfinitePlace Complex IsDedekindDomain
 
@@ -18,7 +18,7 @@ private def iccIdeal (c : NumberFieldToFunIdealModulusData K) (v : HeightOneSpec
       c.toFun v.asIdeal ^ k * (Real.log (Ideal.absNorm v.asIdeal) : ℂ) else 0) / (Real.log n : ℂ)
 
 private theorem idealBound_3 (v : HeightOneSpectrum (𝓞 K)) : 2 ≤ Ideal.absNorm v.asIdeal := by
-  obtain ⟨p, f, hp, hf, hpf⟩ := InfinitePlaceIsDedekindDomainTheory.primeEqPow v
+  obtain ⟨p, f, hp, hf, hpf⟩ := DedekindZetaLogDeriv.primeEqPow v
   rw [hpf]
   exact hp.two_le.trans (Nat.le_self_pow hf.ne' p)
 
@@ -62,7 +62,7 @@ private theorem lSeriesEqToFun (c : NumberFieldToFunIdealModulusData K) (v : Hei
         apply h
         rw [Finset.mem_Icc]
         exact ⟨by omega, (Nat.lt_pow_self (by omega)).le⟩
-    have differentiableOnEqExp : (Real.log ((Ideal.absNorm v.asIdeal ^ (m + 1) : ℕ) : ℝ) : ℂ) =
+    have argumentInProof_397 : (Real.log ((Ideal.absNorm v.asIdeal ^ (m + 1) : ℕ) : ℝ) : ℂ) =
         ((m : ℂ) + 1) * (Real.log (Ideal.absNorm v.asIdeal) : ℂ) := by
       rw [Nat.cast_pow, Real.log_pow]
       push_cast
@@ -73,7 +73,7 @@ private theorem lSeriesEqToFun (c : NumberFieldToFunIdealModulusData K) (v : Hei
     have hcp : ((Ideal.absNorm v.asIdeal ^ (m + 1) : ℕ) : ℂ) ^ (-s) =
         ((Ideal.absNorm v.asIdeal : ℂ) ^ (-s)) ^ (m + 1) := by
       rw [Nat.cast_pow, ← Complex.natCast_cpow_natCast_mul, Complex.cpow_nat_mul]
-    rw [iccIdeal, hsum, differentiableOnEqExp, hcp, mul_pow, Nat.cast_succ]
+    rw [iccIdeal, hsum, argumentInProof_397, hcp, mul_pow, Nat.cast_succ]
     have hm : (m : ℂ) + 1 ≠ 0 := by exact_mod_cast Nat.succ_ne_zero m
     field_simp
 
@@ -129,7 +129,7 @@ private theorem logEqIccIdeal (c : NumberFieldToFunIdealModulusData K) (T : Fins
       by_contra h
       exact hk0Impl (by simp [h])
     rw [Finset.mem_coe, hP]
-    obtain ⟨p, f, hp, hf, hpf⟩ := InfinitePlaceIsDedekindDomainTheory.primeEqPow v
+    obtain ⟨p, f, hp, hf, hpf⟩ := DedekindZetaLogDeriv.primeEqPow v
     have h1 : ℓ ∣ (p ^ f) ^ k := by rw [← hpf, hknImpl]; exact hLSeries_2
     have hlpImpl : ℓ = p :=
       (Nat.prime_dvd_prime_iff_eq (hT ℓ hPowLeT_5) hp).1
@@ -171,7 +171,7 @@ theorem mulEqExp (c : NumberFieldToFunIdealModulusData K) (T : Finset ℕ) (hT :
     refine ⟨ℓ, hPowLeT_5, ?_⟩
     show v.asIdeal ∣ Ideal.span {(ℓ : 𝓞 K)}
     rw [Ideal.dvd_iff_le, Ideal.span_singleton_le_iff_mem]
-    obtain ⟨p, f, hp, hf, hpf⟩ := InfinitePlaceIsDedekindDomainTheory.primeEqPow v
+    obtain ⟨p, f, hp, hf, hpf⟩ := DedekindZetaLogDeriv.primeEqPow v
     have hlpImpl : ℓ = p := (Nat.prime_dvd_prime_iff_eq (hT ℓ hPowLeT_5) hp).1
       ((hT ℓ hPowLeT_5).dvd_of_dvd_pow (hpf ▸ hIdealInclusionEqDifPos))
     have hmem := Ideal.absNorm_mem v.asIdeal
@@ -220,4 +220,4 @@ theorem mulEqExp (c : NumberFieldToFunIdealModulusData K) (T : Finset ℕ) (hT :
 
 end
 
-end DeductionImpl.InfinitePlaceIsMaximalTheory
+end ClassFieldTheory.InfinitePlaceIsMaximalTheory

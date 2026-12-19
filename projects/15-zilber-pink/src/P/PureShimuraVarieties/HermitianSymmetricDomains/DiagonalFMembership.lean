@@ -1,5 +1,5 @@
 import P.SiegelThetaBounds.ThetaMapImages.IsConnectedCondition
-import P.PureShimuraVarieties.HermitianSymmetricDomains.ScalarColumnImage
+import P.PureShimuraVarieties.HermitianSymmetricDomains.MulVecMemOfMulVecSingleMem
 import P.PureShimuraVarieties.HermitianSymmetricDomains.ReplicateRowSmulMulVec
 import P.PureShimuraVarieties.HermitianSymmetricDomains.EvalIff
 import P.SiegelModularVarieties.ProductLieSubalgebras.CardEqMatrix
@@ -12,8 +12,8 @@ variable {D : Dt} {W : Submodule ℝ (MatrixMvPolynomialCondition D.n ℝ)} {N :
 
 structure diagonalFMembership (D : Dt) (W : Submodule ℝ (MatrixMvPolynomialCondition D.n ℝ)) (N : ℝ) (e : FlipCondition D.n ℝ) : Prop where
   mem : ∀ w, e *ᵥ w ∈ W
-  killingFormEqZero : ∀ w, ∀ z ∈ W, (e *ᵥ w) ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ z = N * (w ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ z)
-  nd : ∀ w ∈ W, (∀ z ∈ W, w ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ z = 0) → w = 0
+  killingFormEqZero : ∀ w, ∀ z ∈ W, (e *ᵥ w) ⬝ᵥ killingMatrix D.L ℝ *ᵥ z = N * (w ⬝ᵥ killingMatrix D.L ℝ *ᵥ z)
+  nd : ∀ w ∈ W, (∀ z ∈ W, w ⬝ᵥ killingMatrix D.L ℝ *ᵥ z = 0) → w = 0
 theorem diagonalFMembership.aevalEqU (h : diagonalFMembership D W N e) (m : w ∈ W) : e *ᵥ w = N • w := sub_eq_zero.1 (h.nd _ (sub_mem (h.mem w) (W.smul_mem _ m))
   fun _ k => by rw [sub_dotProduct, h.killingFormEqZero w _ k, smul_dotProduct, smul_eq_mul, sub_self])
 theorem diagonalFMembership.comapIffValuation_2 (h : diagonalFMembership D W N e) (k : ∀ z ∈ W, ad D.L ℝ t *ᵥ z ∈ W) : Commute e (ad D.L ℝ t) := ext_iff_mulVec.2 fun z => by
@@ -35,30 +35,30 @@ theorem mIdentity_66 {n : ℕ} {Q M M' : FlipCondition n ℝ} (h : Q.PosDef) (s 
   exact ⟨(posSemidef_conjTranspose_mul_self _).trace_nonneg, fun z => by
     linear_combination (norm := noncomm_ring) P * trace_conjTranspose_mul_self_eq_zero_iff.1 z * P' - e1 * M * P * P' -
       M * e1⟩
-theorem mulIdentity_1562 (h : y ∈ pts D.L) {r : FlipCondition D.n ℝ} (s : rᵀ * matrixInProof_17 D.L y = matrixInProof_17 D.L y * r) (i : r * r = r) (x : MatrixMvPolynomialCondition D.n ℝ) :
+theorem mulIdentity_1562 (h : y ∈ periodPoints D.L) {r : FlipCondition D.n ℝ} (s : rᵀ * matrixInProof_17 D.L y = matrixInProof_17 D.L y * r) (i : r * r = r) (x : MatrixMvPolynomialCondition D.n ℝ) :
     (ad D.L ℝ (matrixInProof_21 D.L y *ᵥ x) * ad D.L ℝ x * r).trace ≤ 0 ∧
       ((ad D.L ℝ (matrixInProof_21 D.L y *ᵥ x) * ad D.L ℝ x * r).trace = 0 → ad D.L ℝ x * r = 0) := by
   have a := matrixInProof_71 h.1 (matrixInProof_21 D.L y *ᵥ x)
-  rw [sumIffAeval h] at a
+  rw [mulVec_mulVec_eq_self h] at a
   have k := mIdentity_66 (M := ad D.L ℝ x * r) (M' := -(r * ad D.L ℝ (matrixInProof_21 D.L y *ᵥ x))) (matrixPosDef h) (by
     rw [transpose_mul]
     simp only [matrixInProof_17] at s ⊢
-    linear_combination (norm := noncomm_ring) -(rᵀ * mulIdentity_13 (L := D.L) x * matrixInProof_21 D.L y) - rᵀ * isKillingDistinct D.L ℝ * a -
+    linear_combination (norm := noncomm_ring) -(rᵀ * mulIdentity_13 (L := D.L) x * matrixInProof_21 D.L y) - rᵀ * killingMatrix D.L ℝ * a -
       s * ad D.L ℝ (matrixInProof_21 D.L y *ᵥ x))
   rwa [neg_mul, trace_neg, neg_nonneg, neg_eq_zero, mul_assoc, trace_mul_comm, mul_assoc, mul_assoc, i, ← mul_assoc] at k
 
 theorem sMemEval {U V : CoeffConstantZeroCondition D.n} (sqrtInProof : D.SubSubmoduleCondition U y) (oLeToSubring : D.SubSubmoduleCondition V y) (le : V ≤ U)
     (id : ∀ x ∈ submoduleInProof_2 U, ∀ z ∈ submoduleInProof_2 V, ad D.L ℝ x *ᵥ z ∈ submoduleInProof_2 V) (pf : D.aevalEqPolynomial V = V) {p T : FlipCondition D.n ℝ} {d : ℝ} (inlInr_2 : N ≠ 0)
-    (d0 : d ≠ 0) (E : diagonalFMembership D (submoduleInProof_2 U) N e) (P : diagonalFMembership D (submoduleInProof_2 V) 1 p) (hT : ∀ a b, a ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ T *ᵥ b =
+    (d0 : d ≠ 0) (E : diagonalFMembership D (submoduleInProof_2 U) N e) (P : diagonalFMembership D (submoduleInProof_2 V) 1 p) (hT : ∀ a b, a ⬝ᵥ killingMatrix D.L ℝ *ᵥ T *ᵥ b =
       d * (ad D.L ℝ (e *ᵥ a) * ad D.L ℝ (e *ᵥ b) * p).trace) : p * T = T ∧ (∀ c, T *ᵥ c = 0 → p *ᵥ c = 0) ∧
     Tᵀ * matrixInProof_17 D.L y = matrixInProof_17 D.L y * T ∧ ∀ μ x, x ≠ 0 → T *ᵥ x = μ • x → |μ| ≤ |d| * N ^ 2 := by
-  have h : y ∈ pts D.L := connectedComponentIn_subset _ _ sqrtInProof.1
+  have h : y ∈ periodPoints D.L := connectedComponentIn_subset _ _ sqrtInProof.1
   have u := (isUnit_iff_isUnit_det _).2 (detNeZero (R := ℝ) h).isUnit
   have l := submoduleIff_2.2 le
   have c1 := fun a => P.comapIffValuation_2 (id _ (E.mem a))
   have c2 := P.polynomialMvPolynomial (wMembership oLeToSubring.2.2)
   have c3Impl := E.polynomialMvPolynomial (wMembership sqrtInProof.2.2)
-  have mulBoundInProof : ∀ a b, a ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ p *ᵥ b = (p *ᵥ a) ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ b := fun a b => by
+  have mulBoundInProof : ∀ a b, a ⬝ᵥ killingMatrix D.L ℝ *ᵥ p *ᵥ b = (p *ᵥ a) ⬝ᵥ killingMatrix D.L ℝ *ᵥ b := fun a b => by
     rw [traceIdentityTraceMulCommEq _ b, ← one_mul (b ⬝ᵥ _), ← P.killingFormEqZero b _ (P.mem a), traceIdentityTraceMulCommEq (p *ᵥ b), P.killingFormEqZero a _ (P.mem b), one_mul]
   have ii : p * p = p := ext_iff_mulVec.2 fun a => by rw [← mulVec_mulVec, P.aevalEqU (P.mem a), one_smul]
   have z1Impl : ∀ a, ad D.L ℝ (e *ᵥ p *ᵥ a) * p = ad D.L ℝ (e *ᵥ a) * p := fun a => ext_iff_mulVec.2 fun b => by
@@ -72,7 +72,7 @@ theorem sMemEval {U V : CoeffConstantZeroCondition D.n} (sqrtInProof : D.SubSubm
       ← (c1 b).eq, ← mul_assoc (ad D.L ℝ _), ← mul_assoc (ad D.L ℝ _), z1Impl])
   have t2 : T * p = T := u.mul_left_cancel (mvPolynomialIdentity_4 fun a b => by
     rw [← mulVec_mulVec, ← mulVec_mulVec, ← mulVec_mulVec, hT, hT, mul_assoc (ad D.L ℝ _), mul_assoc (ad D.L ℝ _), z1Impl])
-  have q1Impl : ∀ a b, a ⬝ᵥ matrixInProof_17 D.L y *ᵥ b = -((matrixInProof_21 D.L y *ᵥ a) ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ b) := fun a b => by
+  have q1Impl : ∀ a b, a ⬝ᵥ matrixInProof_17 D.L y *ᵥ b = -((matrixInProof_21 D.L y *ᵥ a) ⬝ᵥ killingMatrix D.L ℝ *ᵥ b) := fun a b => by
     rw [matrixInProof_17, ← matrixIdentity_114 h, neg_mulVec, dotProduct_neg, ← mulVec_mulVec, dotProduct_mulVec a, vecMul_transpose]
   have s : pᵀ * matrixInProof_17 D.L y = matrixInProof_17 D.L y * p := mvPolynomialIdentity_4 fun a b => by
     rw [← mulVec_mulVec, ← mulVec_mulVec, dotProduct_mulVec a, vecMul_transpose, q1Impl, q1Impl, mulBoundInProof, mulVec_mulVec a p, c2.eq,
@@ -86,7 +86,7 @@ theorem sMemEval {U V : CoeffConstantZeroCondition D.n} (sqrtInProof : D.SubSubm
   · have k := g _ (P.mem c)
     rw [mulVec_mulVec c T, t2, z, mulVec_zero, dotProduct_zero] at k
     replace k := (mulIdentity_1562 h s ii _).2 (neg_eq_zero.1 ((mul_eq_zero.1 k.symm).resolve_left (mul_ne_zero d0 (pow_ne_zero 2 inlInr_2))))
-    refine (toBilin'_apply' _ _ _).symm.trans ((submoduleIff (W := LinearMap.ker (toBilin' (isKillingDistinct D.L ℝ) (p *ᵥ c)))).2
+    refine (toBilin'_apply' _ _ _).symm.trans ((submoduleIff (W := LinearMap.ker (toBilin' (killingMatrix D.L ℝ) (p *ᵥ c)))).2
       (fun v a => ?_) m)
     rw [← pf] at a
     induction a using Submodule.span_induction with
@@ -121,8 +121,8 @@ theorem sMemEval {U V : CoeffConstantZeroCondition D.n} (sqrtInProof : D.SubSubm
 
 theorem colLeSpan : ContainsSpecialLinearCardCondition := by
   intro D
-  refine ⟨((isKillingDistinct D.L ℤ).det.natAbs + 3) * D.n, fun U V y N sqrtInProof oLeToSubring le id pf totalDegreeIffEval => ?_⟩
-  obtain ⟨v, idealSpan⟩ := AdelicGaloisAction.existsSingleMatrixIff totalDegreeIffEval
+  refine ⟨((killingMatrix D.L ℤ).det.natAbs + 3) * D.n, fun U V y N sqrtInProof oLeToSubring le id pf argumentInProof_518 => ?_⟩
+  obtain ⟨v, idealSpan⟩ := AdelicGaloisAction.existsSingleMatrixIff argumentInProof_518
   obtain ⟨M, w, finrankEqSubmodule⟩ := existsCastEqZeroSubmoduleMembership oLeToSubring
   have M0 : (M : ℝ) ≠ 0 := (AdelicGaloisAction.LeAddOneMapMonoTheory.valuationBound_7 finrankEqSubmodule).ne'
   have E : diagonalFMembership D (submoduleInProof_2 U) N (cardIdentity_2 v) := ⟨AdelicGaloisAction.LeAddOneMapMonoTheory.valuationEqOne_3 idealSpan, fun a _ m => AdelicGaloisAction.LeAddOneMapMonoTheory.subInProof_7 idealSpan a m, wEqZero_2 sqrtInProof⟩
@@ -152,12 +152,12 @@ theorem colLeSpan : ContainsSpecialLinearCardCondition := by
     rw [mulVec_single_one, single_one_dotProduct] at k
     exact (SiegelModularVarieties.MapTraceTraceTheory.isIntegralAlgebraMap _ p _ c (rtImpl _)).imp fun _ e => e.trans k.symm
   choose g hg using gi
-  have mulLeCast : cardIdentity_2 (isKillingDistinct D.L ℤ) = isKillingDistinct D.L ℝ := rfl
-  obtain ⟨t1, t2, t3Impl, univPiFinset⟩ := sMemEval sqrtInProof oLeToSubring le id pf (T := cardIdentity_2 ((isKillingDistinct D.L ℤ).adjugate * of g)) (d := (isKillingDistinct D.L ℤ).det)
+  have mulLeCast : cardIdentity_2 (killingMatrix D.L ℤ) = killingMatrix D.L ℝ := rfl
+  obtain ⟨t1, t2, t3Impl, univPiFinset⟩ := sMemEval sqrtInProof oLeToSubring le id pf (T := cardIdentity_2 ((killingMatrix D.L ℤ).adjugate * of g)) (d := (killingMatrix D.L ℤ).det)
     (AdelicGaloisAction.LeAddOneMapMonoTheory.valuationBound_7 idealSpan).ne' (((Int.castRingHom ℝ).map_det _).trans_ne (detNeZero D.mem)) E P fun a b => by
       rw [mulVec_mulVec, ← mulLeCast, ← map_mul, ← mul_assoc, mul_adjugate, smul_mul_assoc, one_mul, map_zsmul,
         show cardIdentity_2 (of g) = G from Matrix.ext hg, smul_mulVec, dotProduct_smul, hG, zsmul_eq_mul]
-  generalize (isKillingDistinct D.L ℤ).adjugate * of g = T, (isKillingDistinct D.L ℤ).det = d at t1 t2 t3Impl univPiFinset ⊢
+  generalize (killingMatrix D.L ℤ).adjugate * of g = T, (killingMatrix D.L ℤ).det = d at t1 t2 t3Impl univPiFinset ⊢
   have b2Impl : (2 : ℝ) ≤ N + 2 := le_add_of_nonneg_left N.cast_nonneg
   obtain ⟨N', k, S, n0, n1, -, n2Impl⟩ := SiegelModularVarieties.MapTraceTraceTheory.cardEqMatrix T ((N + 2) ^ (d.natAbs + 2)) (one_le_pow₀ (one_le_two.trans b2Impl))
     fun z hz => by
@@ -179,7 +179,7 @@ theorem colLeSpan : ContainsSpecialLinearCardCondition := by
           ← Pi.single_smul, smul_eq_mul]
       · rw [← Int.cast_abs, ← Nat.cast_natAbs]
         exact (by exact_mod_cast Nat.lt_two_pow_self.le : _ ≤ (2 : ℝ) ^ d.natAbs).trans (by gcongr)
-  have ltOfLeOfNeSubAddCancel : ∀ k c, cardIdentity_2 T ^ k *ᵥ c = 0 → p *ᵥ c = 0 := fun k => by
+  have argumentInProof_482 : ∀ k c, cardIdentity_2 T ^ k *ᵥ c = 0 → p *ᵥ c = 0 := fun k => by
     induction k with
     | zero => exact fun c e => by rw [← one_mulVec c, ← pow_zero (cardIdentity_2 T), e, mulVec_zero]
     | succ k ih => exact fun c e => t2 c (by rw [← t1, ← mulVec_mulVec, ih _ (by rw [mulVec_mulVec, ← pow_succ, e])])
@@ -189,7 +189,7 @@ theorem colLeSpan : ContainsSpecialLinearCardCondition := by
   · rw [mulIdentity_7, map_mul, ← t1, mul_assoc, ← mulVec_mulVec]
     exact P.mem _
   · have e := P.killingFormEqZero (isAdicCompleteIdeal (zeroLocusGt (((N' : ℤ) • (1 : FlipCondition D.n ℤ) - T * S) *ᵥ a))) _ (submoduleMembership m)
-    rw [ltOfLeOfNeSubAddCancel k _ (by rw [mulIdentity_7, mulVec_mulVec, ← map_pow, ← map_mul, n2Impl, map_zero, zero_mulVec]), zero_dotProduct, one_mul,
+    rw [argumentInProof_482 k _ (by rw [mulIdentity_7, mulVec_mulVec, ← map_pow, ← map_mul, n2Impl, map_zero, zero_mulVec]), zero_dotProduct, one_mul,
       TorCondition.mulVecDotProductEq_3, sub_mulVec, smul_mulVec, one_mulVec] at e
     exact (congrArg (· ⬝ᵥ _) (funext fun i => by simp [zeroLocusGt])).trans (Rat.cast_eq_zero.1 e.symm)
 

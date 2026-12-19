@@ -159,8 +159,8 @@ theorem outPrime_4 : PrimeZModCondition_5 := by
   have toQ : ∀ (f : ℍ → ℂ) (γ : ℕ → ℂ), MDiffHasSumCondition p p f γ →
       HasSumPowerSeriesCondition p p f (PowerSeries.mk γ) := fun f γ h τ => by
     simpa only [PowerSeries.coeff_mk] using h.2 τ
-  have e₁ := HasSumPowerSeriesCondition.isomorphicImpl hp (toQ _ _ hβ) (periodPairGt_4 k p v hvImpl e₄ e₆ d h₄ h₆ hd)
-  have e₂ := HasSumPowerSeriesCondition.isomorphicImpl hp (toQ _ _ hβ') (periodPairGt_4 k p _ hv' e₄ e₆ d h₄ h₆ hd)
+  have e₁ := HasSumPowerSeriesCondition.unique hp (toQ _ _ hβ) (periodPairGt_4 k p v hvImpl e₄ e₆ d h₄ h₆ hd)
+  have e₂ := HasSumPowerSeriesCondition.unique hp (toQ _ _ hβ') (periodPairGt_4 k p _ hv' e₄ e₆ d h₄ h₆ hd)
   have c₁ := congrArg (PowerSeries.coeff n) e₁
   have c₂ := congrArg (PowerSeries.coeff n) e₂
   rw [PowerSeries.coeff_mk] at c₁ c₂

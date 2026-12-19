@@ -8,7 +8,7 @@ open ArithmeticProofFramework.PrimePowerModules (submoduleInProof_6)
 open ArithmeticProofFramework.PrimePowerModules.WittCellGeometry (intermediateFieldAlgebraicClosure SubalgebraEndIdemSupportIdentityData aevalEqZero_3 fIff)
 open ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials (ProjectiveVarietiesCondition elimInr idealMvPowerSeries finsuppWeight submoduleDep_10 submoduleDep_9 valuationLtOne_2)
 
-section CMFieldPropertiesImpl
+section Auxiliary
 variable {ι V : Type} {L : Type*} [Lattice L]
 
 private theorem evalBoundInProof_20 (f : IhCases ι V → L) (w : V) (ws : List V) (T : Finset ι)
@@ -37,7 +37,7 @@ private theorem forAllData_25 (q : IhCases ι V → Prop) (w : V) (ws : List V) 
   | cons u us ih =>
     simp only [List.map_cons, List.foldr_cons, submoduleInProof_6.ForAllDataInProof]
     exact ⟨h u, ih⟩
-end CMFieldPropertiesImpl
+end Auxiliary
 
 section Cells
 variable {p : ℕ} {ι : Type} {dep : ι → ℕ}
@@ -102,7 +102,7 @@ private theorem sumNonnegOneApplyLe [Fintype ι] (t : elimInr dep → ℕ) :
 end Cells
 
 theorem hdistLog : DepConditionHeightTransferCondition := by
-  intro scale shift len signIdentity isOpenMemTarget word point p _ ι _ _ dep n a e σ S z w ws T T' x x' hT hTT' hz
+  intro scale shift len signIdentity argumentInProof_479 word point p _ ι _ _ dep n a e σ S z w ws T T' x x' hT hTT' hz
   set P := distBound_6 (Fintype.card (elimInr dep)) n a e σ
   obtain ⟨hΔ, hArithmeticIdentity_2, heN, hMulEqMulNonneg_5, -, -, hσ, -⟩ := scale _ n a e σ P S.sizes rfl
   set b : ℝ := (Fintype.card (elimInr dep) : ℝ) with hb
@@ -123,7 +123,7 @@ theorem hdistLog : DepConditionHeightTransferCondition := by
   have hSignIdentityIdentity := signIdentity p ι dep n a e σ S
   have hW := word p ι dep n a e σ S (zMod_41 w ws T (x + x' + e))
     (forAllData_25 _ w ws T _ fun _ => hT)
-  have argumentInProof_6 := isOpenMemTarget p ι dep n a e σ S z T' x' hT'
+  have argumentInProof_6 := argumentInProof_479 p ι dep n a e σ S z T' x' hT'
   set Jm := (zMod_41 w ws T (x + x' + e)).eval S.Z.cardIdentity
   have hBaseChangeIdentity_3 : ∀ v ∈ w :: ws, S.Z.cardIdentity (.t v T (x + x' + e)) ≤ Jm :=
     evalBoundInProof_20 S.Z.cardIdentity w ws T _

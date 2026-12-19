@@ -2,7 +2,7 @@ module
 
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.EtaleCoordinatesCondition
 public import P.ResidueBoxFamilies.FamilyOperations.Restrict
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.ProductSubmodules
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.DistLeRangeIoi
 public import P.GaloisPrimeEstimates.WitnessContexts.LogBound
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.RangeIoiIdentity

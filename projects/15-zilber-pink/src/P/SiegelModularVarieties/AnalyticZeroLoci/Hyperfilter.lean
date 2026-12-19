@@ -53,7 +53,7 @@ theorem polynomialIdentity_2 (supportEqUpdate : NumberFieldLamCondition_2) (wt :
   · rw [Finset.sum_const, nsmul_eq_mul]
     exact mul_le_mul_of_nonneg_right (Nat.cast_le.2 ((Finset.card_filter_le _ _).trans hn)) (tNonneg hQ)
 
-theorem natDegreeNeEval {c e w f n L L₁ L₂ t d d₁ d₂ : ℝ} (c0 : 0 ≤ c) (e0 : 0 ≤ e) (finsuppStrictBound : 0 ≤ w) (pairIdentity : 0 ≤ f) (n0 : 0 ≤ n) (hLNonneg : 0 ≤ L) (t0 : 0 ≤ t)
+theorem natDegreeNeEval {c e w f n L L₁ L₂ t d d₁ d₂ : ℝ} (c0 : 0 ≤ c) (e0 : 0 ≤ e) (argumentInProof_399 : 0 ≤ w) (pairIdentity : 0 ≤ f) (n0 : 0 ≤ n) (hLNonneg : 0 ≤ L) (t0 : 0 ≤ t)
     (d0 : 1 ≤ d) (a0 : 0 ≤ d₁) (b0Impl : 0 ≤ d₂) (a : d₁ ≤ d * e) (b : d₂ ≤ d₁ * f) (h₁ : L₁ ≤ L + c * d₁ ^ 2 + e * w)
     (h₂ : L₂ ≤ L₁ + c * d₂ ^ 2 + f * (t + n)) :
     L₂ + d₂ ≤ (1 + c * e ^ 2 + e * w + c * (e * f) ^ 2 + f + f * n + e * f) * (L + t + d ^ 2) := by
@@ -65,7 +65,7 @@ theorem natDegreeNeEval {c e w f n L L₁ L₂ t d d₁ d₂ : ℝ} (c0 : 0 ≤ 
     ((pow_le_pow_left₀ x0 h 2).trans ((mul_pow _ _ _).trans_le (mul_le_mul_of_nonneg_right r2 (sq_nonneg _)))) c0
   have s1 := sq a0 a
   have s2 := sq b0Impl b'
-  have s3Impl := le_mul_of_one_le_right (mul_nonneg e0 finsuppStrictBound) (show 1 ≤ R by linarith)
+  have s3Impl := le_mul_of_one_le_right (mul_nonneg e0 argumentInProof_399) (show 1 ≤ R by linarith)
   have s4Impl := le_mul_of_one_le_right (mul_nonneg pairIdentity n0) (show 1 ≤ R by linarith)
   have cardGt := mul_le_mul_of_nonneg_left (show t ≤ R by linarith) pairIdentity
   have synthInstanceCheckSynthOrder := mul_le_mul_of_nonneg_right (ddImpl.trans r2) (mul_nonneg e0 pairIdentity)
@@ -89,10 +89,10 @@ theorem existsMvPolynomialTotalDegree (wt : kroneckerMapTraceEnd) (f1 : ThetaFun
     exact ⟨(P.aroots ℂ).toFinset.image fun z _ => z, fun σ => Finset.mem_image.2 ⟨σ (C.ζ M), Multiset.mem_toFinset.2
       (Polynomial.mem_aroots.2 ⟨P0, (Polynomial.aeval_algHom_apply (σ : ℂ →+* ℂ).toRatAlgHom _ P).trans (by rw [hP, map_zero])⟩), rfl⟩⟩
   have submoduleInProof_24 := Int.natAbs_pos.2 (discr_ne_zero ℚ⟮C.ζ M⟯)
-  have logLeNatAbs : ∀ q : ℕ, 0 ≤ Real.log q := Real.log_natCast_nonneg
+  have argumentInProof_481 : ∀ q : ℕ, 0 ≤ Real.log q := Real.log_natCast_nonneg
   have v1 : ∀ (O : ValuationSubring ℂ) (q : ℕ), O.valuation (q : ℂ) ≤ 1 := fun O q => (O.valuation_le_one_iff _).2 (natCast_mem O q)
   refine ⟨1 + c * (S.card : ℝ) ^ 2 + S.card * Real.log ((discr ℚ⟮C.ζ M⟯).natAbs : ℕ) + c * ((S.card : ℝ) * Δ.card) ^ 2 + Δ.card +
-    Δ.card * Real.log N + S.card * Δ.card, by have := logLeNatAbs N; have := logLeNatAbs (discr ℚ⟮C.ζ M⟯).natAbs; positivity,
+    Δ.card * Real.log N + S.card * Δ.card, by have := argumentInProof_481 N; have := argumentInProof_481 (discr ℚ⟮C.ζ M⟯).natAbs; positivity,
     fun y k _ t I supportLeLog x m p => ?_⟩
   obtain ⟨k₁, _, l1, z1Impl, d1, b1Impl⟩ := hc k Unit (fun _ => C.ζ M) S _ _ _ le_rfl (fun σ _ => hS σ) ((wt k).2.1 _ submoduleInProof_24)
     fun O q σ τ qp v valuationLtOne_6 _ _ e ne => by
@@ -107,7 +107,7 @@ theorem existsMvPolynomialTotalDegree (wt : kroneckerMapTraceEnd) (f1 : ThetaFun
     obtain ⟨γ, g, u, a1, a2⟩ := powEqZero C L.1 M3Impl powMemAddSubmonoid wittVectorLow m n1 fun i =>
       s _ (l1 (Set.mem_of_eq_of_mem (mulDivMulLeftMulNeZeroIffLeftEq p c₁ i) (I.2.2.2 i c₁)))
     exact ⟨γ, g, (C.ex M σ L.1 M3Impl wittVectorLow).2 _ _ _ a1 a2, ga D C M a 𝒜 σ x _ u L powMemAddSubmonoid wittVectorLow a1 a2⟩
-  obtain ⟨k₂, existsNumberFieldFinrank, -, z2Impl, d2, b2Impl⟩ := hc k₁ _ (fun j : _ × _ => subringMembership C M 𝒜 j.1 x j.2)
+  obtain ⟨k₂, argumentInProof_468, -, z2Impl, d2, b2Impl⟩ := hc k₁ _ (fun j : _ × _ => subringMembership C M 𝒜 j.1 x j.2)
     (Δ.image fun δ j => subringMembership C M 𝒜 j.1 (arithmeticAction δ x) j.2) _ _ _ Finset.card_image_le
     (fun σ s => by
       obtain ⟨γ, g, -, h⟩ := key σ s
@@ -123,7 +123,7 @@ theorem existsMvPolynomialTotalDegree (wt : kroneckerMapTraceEnd) (f1 : ThetaFun
             rw [← mapDivSubMembershipEq j, show τ (totalDegreeEqAeval (C.θ M) s x i) = σ (totalDegreeEqAeval (C.θ M) s x i) from e (s, .inl i)]
             exact valuationLtOne_6 _ (al (s, .inl i)) (s2 i)⟩
       exact ne fun i => (h i.1 i.2).trans (congrFun (subringMembershipIdentity_3 C L intermediateFieldInProof_7 m i.1) i.2)
-  exact ⟨k₂, existsNumberFieldFinrank, fun c₀ j => z2Impl (c₀, j), natDegreeNeEval c0 (Nat.cast_nonneg _) (logLeNatAbs _) (Nat.cast_nonneg _) (logLeNatAbs _) (logDiscrNonneg_3 k) (tNonneg supportLeLog) (natDegreeLeN_2 k)
+  exact ⟨k₂, argumentInProof_468, fun c₀ j => z2Impl (c₀, j), natDegreeNeEval c0 (Nat.cast_nonneg _) (argumentInProof_481 _) (Nat.cast_nonneg _) (argumentInProof_481 _) (logDiscrNonneg_3 k) (tNonneg supportLeLog) (natDegreeLeN_2 k)
     (Nat.cast_nonneg _) (Nat.cast_nonneg _) d1 d2 b1Impl b2Impl⟩
 
 theorem ackBound {r m R H h u c : ℝ} (tendstoGtAtTop : 0 ≤ r) (m0 : 0 ≤ m) (R1Impl : 1 ≤ R) (c0 : 0 ≤ c) (a : r * (m + 1) * R < H) (b : H ≤ r * h)
@@ -136,21 +136,21 @@ theorem ackBound {r m R H h u c : ℝ} (tendstoGtAtTop : 0 ≤ r) (m0 : 0 ≤ m)
     ((by ring : c * R * (m + 1) = c * ((m + 1) * R)).trans_le (mul_le_mul_of_nonneg_left k.le c0))
 
 theorem plusSubMembership_3 (lim : OptimalSubvarieties.SubringCharZeroCondition_2) (h0 : OptimalSubvarieties.ThetaGaloisOrbits.submoduleField) (wt : kroneckerMapTraceEnd) (dq : SiegelModularVarieties.GaloisOrbitLemmas.SubfieldCountableCondition_3) (f1 : ThetaFunctions.hcoordEach) (r2 : NumberFieldValuationSubringCondition_3) : ExpSymCondition_2 :=
-    fun valuationBoundImage plus subMembership ga fr supportEqUpdate S D => by
+    fun valuationBoundImage plus argumentInProof_508 ga fr supportEqUpdate S D => by
   classical
   generalize S.C D = C
   refine by_contra fun h => ?_
   have h' : ∀ m : ℕ, ∃ (y : MatrixMvPolynomialCondition D.n ℝ) (k : snocLast) (_ : NumberField k) (ξ : _) (t : ℝ), SubalgebraNumberFieldCondition_2 C y k ξ ∧ submoduleInProof_3 k (notInPrime C y) t ∧
       (Fintype.card (Fin (C.r 3)) : ℝ) ^ 2 * (m + 1) * (logDiscr_2 k + t + (finrank ℚ k : ℝ) ^ 2) < ht ξ :=
-    fun m => by_contra fun n => h ⟨_, fun y k existsNumberFieldFinrank ξ t a b => not_lt.1 fun c => n ⟨y, k, existsNumberFieldFinrank, ξ, t, a, b, c⟩⟩
-  choose y k existsNumberFieldFinrank η t hi hr hh using h'
+    fun m => by_contra fun n => h ⟨_, fun y k argumentInProof_468 ξ t a b => not_lt.1 fun c => n ⟨y, k, argumentInProof_468, ξ, t, a, b, c⟩⟩
+  choose y k argumentInProof_468 η t hi hr hh using h'
   have ne : ∀ᶠ m in (hyperfilter ℕ : Filter ℕ), ∃ c, C.θ 3 (y m) c ≠ 0 := .of_forall fun m =>
     Function.ne_iff.1 ((C.base 3 three_pos dvd_rfl).1.model.ne _ (hi m).1.1)
   obtain ⟨c₁, n⟩ := Ultrafilter.eventually_exists_iff.1 ne
   obtain ⟨ξ, l⟩ := (lim _ AlgebraicNumbersImpl (hyperfilter ℕ) (fun m => totalDegreeEqAeval (C.θ 3) c₁ (y m)) algebraicNumbersCountable).1
   obtain ⟨p, hp, p1, rfl⟩ := existsBaseThreePos C dq (fun m => (hi m).1.1) n l
   obtain ⟨M, a, s, 𝒜, c₀, I, A0Impl, lv, p0, bas, inrGt_2⟩ := plus D C p hp c₁ p1
-  obtain ⟨x, l2Impl, hx⟩ := TotalDegreeCondition.lift C lim subMembership n hp p1 l A0Impl lv p0
+  obtain ⟨x, l2Impl, hx⟩ := TotalDegreeCondition.lift C lim argumentInProof_508 n hp p1 l A0Impl lv p0
   obtain ⟨c, c0, hc⟩ := existsMvPolynomialTotalDegree wt f1 r2 ga fr supportEqUpdate C lv
   have e1 : ∀ᶠ m in (hyperfilter ℕ : Filter ℕ), ∃ k' : {k' : snocLast // NumberField k'}, (∀ j, subringMembership C M 𝒜 c₀ (x m) j ∈ k'.1) ∧
       @logDiscr_2 k'.1 k'.2 + finrank ℚ k'.1 ≤ c * (logDiscr_2 (k m) + t m + (finrank ℚ (k m) : ℝ) ^ 2) := hx.mono fun m b =>

@@ -59,7 +59,7 @@ theorem detLog (ap : SubmoduleFinrankCondition_6) (hη : 0 < η) (hR : 0 < R) : 
   obtain ⟨m, i, b, T, T', β, hValuePos_27, hT, tNotMem, hb⟩ := S.natDegreeNeEval
   obtain ⟨ρ, ackBound_4, realInProof_37, hρ⟩ := S.matrixEqExp
   obtain ⟨B, hB⟩ : ∃ B, B = S.c * R * (β * 2) := ⟨_, rfl⟩
-  have constantZeroImpl : 0 < B := by rw [hB]; positivity
+  have argumentInProof_141 : 0 < B := by rw [hB]; positivity
   refine ⟨S.c * (B + 2 * S.c), fun ε hε => ?_⟩
   obtain ⟨δ₁, d1, hap⟩ := ap m (ε / 2) (by positivity)
   obtain ⟨δ, d0, hAlgebraMapEqHd, ho⟩ := S.normStrictBound hη (lt_min d1 (half_pos hε))
@@ -96,14 +96,14 @@ theorem detLog (ap : SubmoduleFinrankCondition_6) (hη : 0 < η) (hR : 0 < R) : 
     have nb : ∀ t ∈ ball (0 : ℂ) 2, ‖t • κ • b j‖ ≤ B * τ := fun t ht => by
       rw [smul_comm, norm_smul, norm_smul, mul_comm ‖t‖]
       exact powEqMul_2 _ (mul_le_mul (hb j).1 (mem_ball_zero_iff.1 ht).le (norm_nonneg _) hValuePos_27.le)
-    have submoduleInProof_8 : ∀ t ∈ ball (0 : ℂ) 2, t • κ • b j ∈ ball 0 ρ := fun t ht => mem_ball_zero_iff.2 ((nb t ht).trans_lt t2)
+    have argumentInProof_510 : ∀ t ∈ ball (0 : ℂ) 2, t • κ • b j ∈ ball 0 ρ := fun t ht => mem_ball_zero_iff.2 ((nb t ht).trans_lt t2)
     refine ⟨_, (W.differentiableAtGtTop a (g * u) (i j)).comp (f := fun t : ℂ => t • κ • b j) (by fun_prop)
-      fun t ht => ball_subset_ball realInProof_37 (submoduleInProof_8 t ht), fun t ht => ?_⟩
-    obtain ⟨m1, prodEqMul⟩ := mv _ (submoduleInProof_8 t ht)
+      fun t ht => ball_subset_ball realInProof_37 (argumentInProof_510 t ht), fun t ht => ?_⟩
+    obtain ⟨m1, prodEqMul⟩ := mv _ (argumentInProof_510 t ht)
     obtain ⟨p1, p2⟩ := hp _ (valuationEqOne_6 hw j ht)
     rw [norm_sub_rev]
     refine (v2 _ p2 a _ ((W.fr a _ fa _).2 (by
-      rw [mulBoundInProof]; exact (S.hBallEqNorm _ _ (ball_subset_ball realInProof_37 (submoduleInProof_8 t ht))).1)) ?_).trans (min_le_left _ _)
+      rw [mulBoundInProof]; exact (S.hBallEqNorm _ _ (ball_subset_ball realInProof_37 (argumentInProof_510 t ht))).1)) ?_).trans (min_le_left _ _)
     have maxLeMaxRightMap := prodEqMul 0 (mem_ball_self ackBound_4)
     have modelInProof := S.evalBoundInProof (mv 0 (mem_ball_self ackBound_4)).1 (z := g • S.y) (by rw [e]; nlinarith)
     have sizeInProof := S.mulBoundInProof_74 (sq_nonneg τ) hu
@@ -153,7 +153,7 @@ omit [ContinuousMul G] in
 theorem LstSubgroupCondition.sNeMass (J : S.LstSubgroupCondition j w) {k : ℕ} {τ : ℝ} (hk : k * τ ^ 2 = 1) {x : X} (hx : S.q S.y x ≤ R * τ) {v : ℂ}
     (h : ‖v‖ ^ 2 * w x ^ k ≤ 1) : ‖v‖ ≤ Real.exp (S.c * R ^ 2) := by
   have c0 := S.coeffEqF
-  obtain ⟨finsuppStrictBound, -, w2Impl⟩ := J.finsuppStrictBound x
+  obtain ⟨argumentInProof_399, -, w2Impl⟩ := J.finsuppStrictBound x
   have h1 := one_le_pow₀ w2Impl (n := k)
   rw [mul_pow, ← Real.exp_nat_mul] at h1
   have h2 : Real.exp (k * (S.c * S.q S.y x ^ 2)) ≤ Real.exp (S.c * R ^ 2) := Real.exp_le_exp.2 (by
@@ -163,7 +163,7 @@ theorem LstSubgroupCondition.sNeMass (J : S.LstSubgroupCondition j w) {k : ℕ} 
       _ = _ := by rw [hk, mul_one])
   have h3 := Real.one_le_exp (show 0 ≤ S.c * R ^ 2 by positivity)
   have h4 : ‖v‖ ^ 2 ≤ Real.exp (S.c * R ^ 2) := le_of_mul_le_mul_right (h.trans (h1.trans (by
-    rw [mul_comm]; gcongr))) (pow_pos finsuppStrictBound k)
+    rw [mul_comm]; gcongr))) (pow_pos argumentInProof_399 k)
   exact abs_le_of_sq_le_sq' (h4.trans (by nlinarith)) (by positivity) |>.2
 omit [ContinuousMul G] in
 theorem LstSubgroupCondition.valuationLePow (J : S.LstSubgroupCondition j w) {k : ℕ} {τ : ℝ} (hk : k * τ ^ 2 = 1) {x : X} (hx : S.q S.y x ≤ R * τ) {v : ℂ} {g : G}

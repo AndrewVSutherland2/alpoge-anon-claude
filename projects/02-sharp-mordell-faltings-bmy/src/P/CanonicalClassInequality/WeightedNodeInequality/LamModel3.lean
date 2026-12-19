@@ -198,7 +198,7 @@ theorem lamModel : CountConditionCondition_2 := by
             (fun β hβ => by have := hlen β (Finset.mem_filter.1 hβ).1; positivity)
             (Finset.mem_filter.2 ⟨h1, hov⟩)
       · have hp0 : M.par β₀ ≠ 0 := fun e => hw0 (by simpa [e] using hw.symm)
-        have hConstantCoeffEqZero_3 : M.par (S.topInProof β₀) ≠ 0 := fun e => hw0 (by simpa [e] using hw.symm)
+        have argumentInProof_409 : M.par (S.topInProof β₀) ≠ 0 := fun e => hw0 (by simpa [e] using hw.symm)
         have evalEvalInProof_15 := (hg1 β₀ (elimNode β₀ h)).1
         rw [hsg, (hxx β₀ h).1, (hxx β₀ h).2, evalEvalInProof_15]
         have hneg : V.valuation (G β₀ * (M.par (S.topInProof β₀) / -M.gen E.X β₀)) =
@@ -219,7 +219,7 @@ theorem lamModel : CountConditionCondition_2 := by
             _ = _ := (htermImpl _).symm
             _ ≤ _ := mul_le_mul_left (le_max_left _ _) _
         · calc _ ≤ V.valuation (M.par (S.topInProof β₀)) * V.valuation (G β₀) :=
-                mul_le_mul_left (oneLeExpExp _ _ hConstantCoeffEqZero_3 (by rw [mul_comm]; exact hw) hle) _
+                mul_le_mul_left (oneLeExpExp _ _ argumentInProof_409 (by rw [mul_comm]; exact hw) hle) _
             _ = _ := (htermImpl _).symm
             _ ≤ _ := mul_le_mul_left (le_max_right _ _) _
     · refine ⟨1, one_ne_zero, ?_, ?_⟩

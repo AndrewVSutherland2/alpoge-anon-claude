@@ -64,7 +64,7 @@ variable {𝒦 : Set (M.F × N.F)} (spanInProof_19 : ClosedIsClosedSmulMemSpanPa
 
 include spanInProof_19
 
-theorem comapSubmodule (φ : M'.toSubmoduleSystem.Hom M.toSubmoduleSystem)
+theorem preimage (φ : M'.toSubmoduleSystem.Hom M.toSubmoduleSystem)
     (h : ∀ A : M'.Sub Unit, FiniteMassSubmoduleSystem.rank (M := M) (φ.app Unit A) = FiniteMassSubmoduleSystem.rank A)
     (ψ : N'.toSubmoduleSystem.Hom N.toSubmoduleSystem) (k : ∀ A : N'.Sub Unit, FiniteMassSubmoduleSystem.rank (M := N) (ψ.app Unit A) = FiniteMassSubmoduleSystem.rank A) :
     ClosedIsClosedSmulMemSpanPairData p {x : M'.F × N'.F | (FiniteMassSubmoduleSystem.mapFiltration φ h x.1, FiniteMassSubmoduleSystem.mapFiltration ψ k x.2) ∈ 𝒦} := by
@@ -97,8 +97,8 @@ theorem closedMemOfTendstoMem {x : ℕ → M.F} {y : ℕ → N.F} (h : ∀ i, (x
 
 variable {a : Action (eventuallyFixingGL p) M} {b : Action (eventuallyFixingGL p) N}
 
-theorem arithmeticActionImpl (g g' : eventuallyFixingGL p) : ClosedIsClosedSmulMemSpanPairData p {x : M.F × N.F | (a.smul g x.1, b.smul g' x.2) ∈ 𝒦} :=
-  spanInProof_19.comapSubmodule _ (a.rank_hom_app g Unit) _ (b.rank_hom_app g' Unit)
+theorem preimage_smul (g g' : eventuallyFixingGL p) : ClosedIsClosedSmulMemSpanPairData p {x : M.F × N.F | (a.smul g x.1, b.smul g' x.2) ∈ 𝒦} :=
+  spanInProof_19.preimage _ (a.rank_hom_app g Unit) _ (b.rank_hom_app g' Unit)
 
 variable [IsAlgClosed K] (hM : M.mass = 1) (hN : N.mass = 1) {X : PointHyperplaneModel a} {X' : PointHyperplaneModel b}
   (B : SpectralRepresentation X) (B' : SpectralRepresentation X')
@@ -108,7 +108,7 @@ include hM hN
 theorem setoidMembership (g : eventuallyFixingGL p) (hF : ∀ s, (X.F (g.1 (pointVector s)), X'.F (g.1 (pointVector s))) ∈ 𝒦)
     (hH : ∀ s, (X.H (toLinearMapOnePoint g (pointCovector s)), X'.H (toLinearMapOnePoint g (pointCovector s))) ∈ 𝒦) (γ s) :
     (a.smul g ((B.ofWeight γ).pointFiltration s), b.smul g ((B'.ofWeight γ).pointFiltration s)) ∈ 𝒦 := by
-  have hg := arithmeticActionImpl spanInProof_19 (a := a) (b := b) g g
+  have hg := preimage_smul spanInProof_19 (a := a) (b := b) g g
   have hValueNeZero_21 : ∀ s, (X.pointFiltration s, X'.pointFiltration s) ∈ {x : M.F × N.F | (a.smul g x.1, b.smul g x.2) ∈ 𝒦} :=
     fun s => hg.smul _ _ (hg.box (X.F (pointVector s), X'.F (pointVector s))
       (by change (a.smul g _, b.smul g _) ∈ 𝒦
@@ -126,7 +126,7 @@ theorem fieldIdentity (g : eventuallyFixingGL p) (n : ℕ)
       (X.H (toLinearMapOnePoint (g * subgroupZMod_5 p 1 m) (pointCovector s)), X'.H (toLinearMapOnePoint (g * subgroupZMod_5 p 1 m) (pointCovector s))) ∈ 𝒦)
     (γ) : ((B.ofWeight γ).F (g.1 (e p 0)), (B'.ofWeight γ).F (g.1 (e p 0))) ∈ 𝒦 ∧
       ((B.ofWeight γ).H (toLinearMapOnePoint g (coordFunctional p 0)), (B'.ofWeight γ).H (toLinearMapOnePoint g (coordFunctional p 0))) ∈ 𝒦 := by
-  have hg := arithmeticActionImpl spanInProof_19 (a := a) (b := b) g g
+  have hg := preimage_smul spanInProof_19 (a := a) (b := b) g g
   obtain ⟨hf, hh⟩ := (B.ofWeight γ).tendstoGtSetoid n
   obtain ⟨hf', hh'⟩ := (B'.ofWeight γ).tendstoGtSetoid n
   have hLogBound_36 := closedMemOfTendstoMem hg ?_ hf hf'

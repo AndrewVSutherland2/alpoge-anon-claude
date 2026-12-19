@@ -1,6 +1,6 @@
 import P.AbcPolynomialMethod.AbcOverRationals.TripleLogb
 import P.NumberFieldHouses.IdealNormBounds.ConstantSizeC
-import P.AbcPolynomialMethod.AtomRules.RelativeInequalityAt
+import P.AbcPolynomialMethod.AtomRules.Atom
 
 namespace Arithmetic.AbcPolynomialMethod
 def sqrtLog (b : ℕ) : ℕ := 2 * Nat.sqrt (Nat.log 2 (6 * b) + 1) + 3
@@ -22,7 +22,7 @@ open ArithmeticProofFramework.PrimePowerModules.WittCellGeometry (subalgebraMvPo
 open ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials (idealMvPowerSeries submoduleDep_5 submoduleDep_6 submoduleDep_4 valuationLtOne_2 wittVector_2 ev)
 open ArithmeticProofFramework.ResidueGeometry (PrimeFieldClosure)
 
-section CMFieldPropertiesImpl
+section Auxiliary
 variable {ι V : Type}
 def zMod_41 (w : V) (ws : List V) (T : Finset ι) (x : ℝ) : submoduleInProof_6 (IhCases ι V) :=
   .submoduleInProof_45 (.atom (.t w T x)) (ws.map fun v => .atom (.t v T x))
@@ -49,7 +49,7 @@ structure PrimesSubNormFinrankData [Fintype ι] [DecidableEq ι] (p : ℕ) [Fact
     (∀ G ∈ submoduleDep_6 p dep (PrimeFieldClosure p) 1 (3 * e * N), ∃ h : F * G ∈ submoduleDep_5 p dep (PrimeFieldClosure p) N,
       (⟨F * G, h⟩ : submoduleDep_5 p dep (PrimeFieldClosure p) N) ∈ ConstantTuple.submoduleSubmodule_3 p dep N y K) →
     1 ≤ len (.atom (.t z T a)) K
-end CMFieldPropertiesImpl
+end Auxiliary
 
 def DepCardCondition (F : ℕ → ℕ → ℕ → ℕ) : Prop :=
   ∀ {ι : Type} [Fintype ι] [DecidableEq ι] (dep : ι → ℕ) (n c E : ℕ), Nonempty ι → (∀ l, 0 < dep l ∧ dep l ≤ n) →
@@ -89,8 +89,8 @@ def CardCondition_10 (F : ℕ → ℕ → ℕ → ℕ → ℕ) : Prop := ∀ (T 
   (∀ l, T.τ l ≤ 1) → Fintype.card T.ι ≤ c → 4 ≤ E → RulesMaxIdentityCondition T maxIdentity (1 / E) →
   PrimeZMODConditionCondition_2 T maxIdentity (1 / E) (F c T.n E T.k) (F c T.n E T.k)
 
-def AbcStatementRelativeInequalityAt_3 : Prop := DepCardCondition logSqrtLog → ∀ L, MaxIdentityOrderReductionCondition L → CardCondition_10 (constantFamilyComparisonConstant_2 L)
-def AbcStatementRelativeInequalityAt : Prop :=
+def RuleCriterionBudgetOfDepBound : Prop := DepCardCondition logSqrtLog → ∀ L, MaxIdentityOrderReductionCondition L → CardCondition_10 (constantFamilyComparisonConstant_2 L)
+def CoprimeCriterionBudgetOfRuleBudget : Prop :=
   WittCoordinateVanishing.PrimeIsAlgClosedCondition WittCoordinateVanishing.arithmeticExplicitInequalities → ∀ F, CardCondition_10 F → RationalAbc.UniformCriterionBudget PairwiseIsCoprimeCondition (towerConstantsSize_3 F)
 def DepthCondition_2 : Prop := RationalAbc.SizeDepthCondition → ∀ (L : ℕ → ℕ → ℕ) (K j : ℕ), 2 ≤ j → 1 ≤ K →
   (∀ m, 2 ^ (RationalAbc.depth j + 1) ^ 2 ≤ m → L (RationalAbc.depth j + 1) m ≤ m ^ K) →

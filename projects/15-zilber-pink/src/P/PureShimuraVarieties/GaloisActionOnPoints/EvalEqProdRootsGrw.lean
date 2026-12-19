@@ -108,7 +108,7 @@ theorem subringExt_2 (z : Fin a.m → ℂ) : IsUnitCondition D (D.e2 (a.subringE
 theorem mulEqOne_11 {z z' : Fin a.m → ℂ} (h : z + z' = 0) : D.e2 (a.subringExt z) * D.e2 (a.subringExt z') = 1 := by
   rw [← (auImpl D).2.1, h, show a.subringExt 0 = 0 by simp [Dt.IsCompactIndLinearIndependentYData.subringExt], oneIdentity_12]
 theorem gam (M : ℕ) (n : Fin a.m → ℤ) :
-    ∃ γ ∈ D.subMembership M, ArithmeticActionCondition_2 D.L D.y₀ γ ∧ adjoinEqA D γ = D.e2 (a.subringExt fun j => 2 * M * n j) := by
+    ∃ γ ∈ D.subMembership M, IsAut D.L D.y₀ γ ∧ adjoinEqA D γ = D.e2 (a.subringExt fun j => 2 * M * n j) := by
   obtain ⟨B, hB⟩ : ∃ B : (Fin a.m → ℤ) → FlipCondition D.n ℤ, ∀ n, B n = 1 + (M : ℤ) • ((2 : ℤ) • ad D.L ℤ (∑ j, n j • a.N j) +
     (2 * M : ℤ) • ad D.L ℤ (∑ j, n j • a.N j) ^ 2) := ⟨_, fun _ => rfl⟩
   have e : ∀ n, (Int.castRingHom ℂ).mapMatrix (B n) = D.e2 (a.subringExt fun j => 2 * M * n j) := fun n => by
@@ -127,7 +127,7 @@ theorem gam (M : ℕ) (n : Fin a.m → ℤ) :
     have t' : ComapIdentitySubmoduleCondition D (((B n).map (Int.cast : ℤ → ℝ)).map ofReal) x y := by
       rw [show ((B n).map (Int.cast : ℤ → ℝ)).map ofReal = _ from e n]; exact t
     exact yIdentity_3 t' ▸ t.1
-  have ia : ArithmeticActionCondition_2 D.L D.y₀ ⟨B n, B (-n), i _ _ (add_neg_cancel n), i _ _ (neg_add_cancel n)⟩ := ⟨fun x => inj (by
+  have ia : IsAut D.L D.y₀ ⟨B n, B (-n), i _ _ (add_neg_cancel n), i _ _ (neg_add_cancel n)⟩ := ⟨fun x => inj (by
     rw [map_mul, map_mul, ← castRingHomIdentity_2, ← castRingHomIdentity_2, e, (subringExt_2 auImpl a _).2, ← e]
     congr 2; exact funext fun i => (RingHom.map_mulVec (Int.castRingHom ℂ) (B n) x i).symm),
     Set.Subset.antisymm (Set.image_subset_iff.2 (m n)) fun x hx => ⟨_, m (-n) x hx, (mulVec_mulVec _ _ _).trans ((congrArg (· *ᵥ x)
@@ -167,16 +167,16 @@ theorem castGtNonneg : ∃ (B : ℝ) (b : ℕ), 0 ≤ B ∧ ∀ z, ∀ x ∈ D.X
   have C0 : 0 ≤ C := (norm_nonneg _).trans (c3Impl _ mvPolynomialEqSum).2.2.2.2
   have k : ElimSubmonoidCondition (grw (fun p : (Fin a.m → ℂ) × D.X => 1 + ‖p.1‖) fun p => by simp) Prod.fst := fun j =>
     ⟨1, 1, zero_le_one, fun p => by linarith [norm_le_pi_norm p.1 j]⟩
-  obtain ⟨B, b, constantZeroImpl, hB⟩ := castGtMembership_2 ((ElimSubmonoidCondition.e2 (D := D) (k.prodIdentity_3 fun j i => (a.N j i : ℂ))).mul
+  obtain ⟨B, b, argumentInProof_141, hB⟩ := castGtMembership_2 ((ElimSubmonoidCondition.e2 (D := D) (k.prodIdentity_3 fun j i => (a.N j i : ℂ))).mul
     (ElimSubmonoidCondition.e2 (v := fun p => D.co D.y₀ p.2.1) fun j => ⟨C, 0, C0, fun p => by
       linarith [norm_le_pi_norm (D.co D.y₀ p.2.1) j, (c3Impl _ p.2.2).2.2.2.2]⟩)) D.y₀
-  exact ⟨B, b, constantZeroImpl, fun z x hx => by rw [castGtEqDet]; exact hB (z, ⟨x, hx⟩)⟩
+  exact ⟨B, b, argumentInProof_141, fun z x hx => by rw [castGtEqDet]; exact hB (z, ⟨x, hx⟩)⟩
 theorem matrixEqFinitePlace {f : MatrixMvPolynomialCondition D.n ℝ → ℂ} (hf : f ∈ D.castGtDet) (k : ℕ) (R : ℝ) : ∃ (C : ℝ) (c : ℕ), 0 ≤ C ∧ ∀ x ∈ D.X, ‖x‖ ≤ R →
     ∀ z y, (∀ j, 0 ≤ (z j).im) → D.subringInProof_7 (a.subringExt z) x y → ‖f y / D.castGt (D.e2 (a.subringExt z)) x ^ k‖ ≤ C * (1 + ‖z‖) ^ c := by
   obtain ⟨-, A, e, hA⟩ := hf
   obtain ⟨C, c, c3Impl, -⟩ := (cn D).2.2.2.2
   have C0 : 0 ≤ C := (norm_nonneg _).trans (c3Impl _ mvPolynomialEqSum).2.2.2.2
-  obtain ⟨B, b, constantZeroImpl, hB⟩ := castGtNonneg a cn
+  obtain ⟨B, b, argumentInProof_141, hB⟩ := castGtNonneg a cn
   obtain ⟨T, hT⟩ : ∃ T, T = C * (1 + |R|) ^ c := ⟨_, rfl⟩
   have powerSeries : 0 ≤ T := by rw [hT]; positivity
   refine ⟨|A| * (1 + T * C * B ^ 2) ^ e * T ^ k, b * 2 * e, by positivity, fun x hx hR z y hz t => ?_⟩

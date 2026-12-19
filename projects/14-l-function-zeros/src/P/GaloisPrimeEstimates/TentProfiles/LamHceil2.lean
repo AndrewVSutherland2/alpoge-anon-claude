@@ -21,7 +21,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMet
 theorem lamInProof_24 (h : NeZeroLogCondition_2) : LamNeZeroCondition := by
   obtain ⟨c₀, hc₀⟩ := h
   refine ⟨c₀ + 40, ?_⟩
-  intro w ω S G L z lam Y n B N k q _ hreg consValFinOne hL2 hBallMembership monicInProof_37 hLogBound_48 hB2 hNatDegreeLeN_3 hnS hNS hCardEqCardLeUniv existsDenCast hLLeY hPowLeG_3 elimSym_2 hz1Impl hqz hCoeffMemS
+  intro w ω S G L z lam Y n B N k q _ hreg consValFinOne hL2 hBallMembership monicInProof_37 hLogBound_48 hB2 hNatDegreeLeN_3 hnS hNS hCardEqCardLeUniv argumentInProof_398 hLLeY hPowLeG_3 elimSym_2 hz1Impl hqz hCoeffMemS
   have hSBound_3 : (100 : ℝ) ≤ S := hreg.1
   have hS1 : (1 : ℝ) ≤ S := by linarith
   have hS0 : (0 : ℝ) < S := by linarith
@@ -38,7 +38,7 @@ theorem lamInProof_24 (h : NeZeroLogCondition_2) : LamNeZeroCondition := by
   have hk0Impl : 0 < k := by exact_mod_cast (show (0 : ℝ) < k by linarith)
   have hkS : S ^ (c₀ + 40) ≤ ((k : ℝ) * S) ^ (c₀ + 40) :=
     pow_le_pow_left₀ (by linarith) (le_mul_of_one_le_left hS0.le hk1Impl) _
-  have ht : S ^ (c₀ + 40) ≤ lam / k := hkS.trans existsDenCast
+  have ht : S ^ (c₀ + 40) ≤ lam / k := hkS.trans argumentInProof_398
   have hLamNonneg_2 : 0 < lam := by
     by_contra hneg
     push Not at hneg
@@ -80,7 +80,7 @@ theorem lamInProof_24 (h : NeZeroLogCondition_2) : LamNeZeroCondition := by
     have hP0 : (0 : ℝ) < (P : ℕ) := by exact_mod_cast (P.2.pos)
     rw [← Real.log_pow]
     exact (Real.log_le_log (by positivity) (hSumMemRange P hP)).trans hqz
-  have memComplSingletonIff : 20 * Real.log S ≤ z := by
+  have argumentInProof_436 : 20 * Real.log S ≤ z := by
     rw [show (20 : ℝ) * Real.log S = Real.log (S ^ 20) by rw [Real.log_pow]; norm_num]
     exact (Real.log_le_log (by positivity) hSqImpl).trans hqz
   have hNaturalIdentity_2 : (7 : ℝ) ≤ (P₀ : ℕ) := by exact_mod_cast ω.naturalInProof P₀ hP₀
@@ -140,7 +140,7 @@ theorem lamInProof_24 (h : NeZeroLogCondition_2) : LamNeZeroCondition := by
       _ ≤ Y * submoduleInProof_35 := Nat.le_mul_of_pos_left _ (by omega)
   have hSubmoduleIdentity_26 : (2 * (Y : ℝ)) ^ (n + 6) ≤ ((Y * submoduleInProof_35 : ℕ) : ℝ) := by exact_mod_cast hSubmoduleEqBy_16
   have hLogIdentity_105 : Real.log ((Y * submoduleInProof_35 : ℕ) : ℝ) ≤ 7 * z :=
-    RealToNNRealLogSqrtTheory.logLeCard_3 hS1 (by omega) (by exact_mod_cast hq1Impl) (by omega) hnz logInProof_151 hqz memComplSingletonIff
+    RealToNNRealLogSqrtTheory.logLeCard_3 hS1 (by omega) (by exact_mod_cast hq1Impl) (by omega) hnz logInProof_151 hqz argumentInProof_436
   have hLogIdentity_254 : Real.log ((Y * submoduleInProof_35 : ℕ) : ℝ) ≤ S / 2 := by linarith
   have hSubmoduleEqBy_15 : (1 : ℝ) ≤ ((Y * submoduleInProof_35 : ℕ) : ℝ) := by
     have : 1 ≤ Y * submoduleInProof_35 := Nat.one_le_iff_ne_zero.mpr (NeZero.ne _)

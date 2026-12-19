@@ -9,17 +9,17 @@ open PureShimura.AutomorphicForms (adjoinEqA Bd)
 open Metric
 open SymplecticEmbeddingZilberPink.ToCConjOfRealTheory (subringInProof_2)
 
-theorem differentiableAtEqToP (fr : SubringAddSubgroupCondition) {n : ℕ} {L : LieLattice n} {y y' : MatrixMvPolynomialCondition n ℝ} (h : y ∈ pts L) (h' : y' ∈ pts L) (e : hermitianDomain L y' = hermitianDomain L y)
+theorem differentiableAtEqToP (fr : SubringAddSubgroupCondition) {n : ℕ} {L : LieLattice n} {y y' : MatrixMvPolynomialCondition n ℝ} (h : y ∈ periodPoints L) (h' : y' ∈ periodPoints L) (e : hermitianDomain L y' = hermitianDomain L y)
     (e' : complexDimension L y = complexDimension L y') : ∃ τ : MatrixMvPolynomialCondition n ℂ → MatrixMvPolynomialCondition n ℂ, ∀ x ∈ hermitianDomain L y, AnalyticAt ℂ τ (Dt.co ⟨n, L, y, h⟩ y' x) ∧
       τ (Dt.co ⟨n, L, y, h⟩ y' x) = Dt.co ⟨n, L, y, h⟩ y x := by
   obtain ⟨_, T, d, _, -, analyticAtGtPolynomial, -, a⟩ := fr ⟨n, L, y, h⟩
   obtain ⟨B, _, _, _, -, -, -, b⟩ := fr ⟨n, L, y', h'⟩
   refine ⟨fun ξ => T fun i j => (Dt.e2 ⟨n, L, y', h'⟩ ξ * of B) i (finCongr e' j), fun x u => ?_⟩
   obtain ⟨-, f1, f2⟩ := (b x (e.ge u)).1
-  obtain ⟨k, w, finsuppStrictBound, -, w1Impl⟩ := (a x u).2.2.2.2.2 (fun i j => starIdentity_3 ⟨n, L, y', h'⟩ B x i (finCongr e' j))
+  obtain ⟨k, w, argumentInProof_399, -, w1Impl⟩ := (a x u).2.2.2.2.2 (fun i j => starIdentity_3 ⟨n, L, y', h'⟩ B x i (finCongr e' j))
     ⟨u, Matrix.ext fun i j => congrFun (congrFun f1 i) (finCongr e' j),
       (rank_submatrix _ (Equiv.refl _) (finCongr e')).trans (f2.trans e'.symm)⟩
-  exact ⟨AnalyticAt.comp (f := fun ξ i j => (Dt.e2 ⟨n, L, y', h'⟩ ξ * of B) i (finCongr e' j)) ((analyticAtGtPolynomial _).2 (w1Impl.trans_ne finsuppStrictBound))
+  exact ⟨AnalyticAt.comp (f := fun ξ i j => (Dt.e2 ⟨n, L, y', h'⟩ ξ * of B) i (finCongr e' j)) ((analyticAtGtPolynomial _).2 (w1Impl.trans_ne argumentInProof_399))
     (AnalyticAt.pi fun i => AnalyticAt.pi fun j => (analyticAtGt_2 (D := ⟨n, L, y', h'⟩) _).mul (subringInProof_2.const _) i _), k⟩
 
 theorem tailGt_3 (hc : Lie.PtsBijOnCondition) (co : Lie.TailGtPolynomialCondition) (addBound_3 : F.LieSubmoduleCondition) (fr : SubringAddSubgroupCondition) (ch : BasisDifferentiableCondition) {D : Dt} {κ : Type} [Fintype κ]
@@ -106,7 +106,7 @@ theorem cardIff_7 {κ : Type} [Fintype κ] {ε : ℝ} {T : Finset κ} {x : κ �
   exact mul_le_mul_iff_right₀ (pow_pos (norm_pos_iff.2 h) _)
 theorem detLog : MeasureNNRealCondition := fun ch D M κ _ θ 𝒯 M0 _ b ε ε0 => by
   obtain ⟨c1, -, cl, -⟩ := ch D
-  obtain ⟨𝒞, f, evalEqFderiv, h⟩ := b.low
+  obtain ⟨𝒞, f, argumentInProof_463, h⟩ := b.low
   have k : ∀ c ∈ 𝒞, ∀ T ∈ (𝒯 : Set (Finset κ)),
       Bornology.IsBounded {y ∈ c.set | ε * ‖θ y‖ ^ T.card ≤ ‖∏ i ∈ T, θ y i‖} := fun c u T v => by
     obtain ⟨Θ, ⟨a1, a2, η, hValuePos_3, a3⟩, a4Impl⟩ := h c u
@@ -135,7 +135,7 @@ theorem detLog : MeasureNNRealCondition := fun ch D M κ _ θ 𝒯 M0 _ b ε ε0
     nlinarith [Real.pi_gt_three, q j]
   have valuationLePow := (Bornology.isBounded_biUnion f).2 fun c u => (Bornology.isBounded_biUnion 𝒯.finite_toSet).2 (k c u)
   refine ⟨_, inter_subset_right, valuationLePow.isCompact_closure.inter_right cl, fun T v y u w => ?_⟩
-  obtain ⟨γ, g, c, hc, t, t0, x, hx, tr⟩ := evalEqFderiv y u
+  obtain ⟨γ, g, c, hc, t, t0, x, hx, tr⟩ := argumentInProof_463 y u
   obtain ⟨s, s0, e⟩ := (b.sep y u _ tr.1).2 ⟨γ, g, rfl⟩
   exact ⟨γ⁻¹, inv_mem g, _, ⟨subset_closure (mem_biUnion hc (mem_biUnion v ⟨⟨t, t0, x, hx, tr⟩,
     e ▸ (cardIff_7 s0).2 w⟩)), tr.1⟩, (arithmeticActionIdentity_2 γ y).symm⟩

@@ -17,7 +17,7 @@ variable {p m : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} {D : PrimeDi
 namespace PrimePowerFiltrationSystem
 include ok
 
-theorem coneLam_2 (g : stableGLModPow p m) : SmulBoxMatrixInfixlData {y | Cone (S.wittVectorLow γ lam ι '' {N | ArithmeticCondition g N}) y} := by
+theorem coneLam_2 (g : stableGLModPow p m) : IsPairingAdditiveCone {y | Cone (S.wittVectorLow γ lam ι '' {N | ArithmeticCondition g N}) y} := by
   refine ⟨.zero, fun c _ hx => .smul c hx, fun _ hx _ hy => .box hx hy, fun x hx y hy z hz => ?_⟩
   obtain ⟨d, mulEqCard, hx, hy, hz⟩ := ((atTopInProof_13 g).and ((S.yMemForms ok hx).and
     ((S.yMemForms ok hy).and (S.yMemForms ok hz)))).exists
@@ -32,15 +32,15 @@ theorem lamEqFinrankIdentity (l : ℕ) {j : ℕ} (hj : j ≤ m + 1) : ∃ o, L2F
       L2Filtration.PairingsCancelOnSteps (S.wittVectorLow γ lam ι (isHomogeneousMemAlgebraMap (ResidueGeometry.column (1 : stableGLModPow p m) l) j)) o (S.wittVectorLow γ lam ι N) := by
   have line : ∀ j' ≤ j, S.wittVectorLow γ lam ι (isHomogeneousMemAlgebraMap (ResidueGeometry.column (1 : stableGLModPow p m) l) j') = S.G γ (m + 1) j' (isHomogeneousIdentity ι (basisVec l : VectorModPow p m)) :=
     fun j' h => (S.lamEqWittVector (submoduleFgSpanSingleton _ _)).trans (S.wittVectorEqAdd ok.pf submoduleSubfield_7 (h.trans hj))
-  obtain ⟨o, topInProof, hN, on, comapBound⟩ := S.submoduleSubfieldBound (ι := ι) ok l hj
+  obtain ⟨o, argumentInProof_516, hN, on, comapBound⟩ := S.submoduleSubfieldBound (ι := ι) ok l hj
   rw [line j le_rfl]
-  refine ⟨o, topInProof, ?_⟩
+  refine ⟨o, argumentInProof_516, ?_⟩
   rintro N (⟨j', h, rfl⟩ | off)
   · exact line j' h ▸ comapBound j' h
   · obtain ⟨d, hd⟩ := S.existsElimInrLam (ι := ι) ok off
     have eqvRefl := S.eqvReflSubmoduleMatrix ok.pf hj
     have hEqvReflIdentity := (eqvRefl.eqv.aevalEqU (submoduleZModSubmoduleSubfield (ι := ι) (l := l))).renamingZIdentity (dependsOnSubmoduleSubfield (Finset.mem_singleton_self _))
-    rw [topInProof.sEqStep, matrixIdentity, matrixEqZero_6 disjointElimBind (eqvRefl.isCentered _ submoduleZModSubmoduleSubfield) hEqvReflIdentity hd, matrixIdentity,
+    rw [argumentInProof_516.sEqStep, matrixIdentity, matrixEqZero_6 disjointElimBind (eqvRefl.isCentered _ submoduleZModSubmoduleSubfield) hEqvReflIdentity hd, matrixIdentity,
       matrixEqZero_6 disjointElimBind hN on hd, add_zero]
 
 open Classical in

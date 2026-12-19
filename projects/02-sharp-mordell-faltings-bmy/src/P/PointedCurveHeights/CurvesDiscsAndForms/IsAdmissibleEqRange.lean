@@ -7,7 +7,7 @@ open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.MarkedCurves.EqnLocallyOpensToBaseData.CoeLeOneToNNRealLeOneIffTheory
 
-open Arithmetic.MilnorWood Arithmetic.MilnorWood.GenusImpl Arithmetic.MilnorWood.GenusImpl.NormalForms
+open Arithmetic.MilnorWood Arithmetic.MilnorWood.PointedCurveNormalForms Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms
 
 private theorem numberFieldIff {F : Type} [Field F] [NumberField F] (w : NumberField.FinitePlace F)
     (a : F) : w a ≤ 1 ↔ (NumberField.FinitePlace.maximalIdeal w).valuation F a ≤ 1 := by

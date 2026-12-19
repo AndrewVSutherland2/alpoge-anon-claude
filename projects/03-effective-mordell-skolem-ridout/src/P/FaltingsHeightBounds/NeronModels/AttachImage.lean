@@ -97,7 +97,7 @@ private lemma smoothMemRange {O : Subalgebra (𝓞 L) K} (hO : IsSmoothPlace L O
   have hfu : IsUnit (algebraMap B₀ O f) := by
     by_contra h
     exact hf ((IsLocalRing.mem_maximalIdeal _).mpr h)
-  have rEqZero : f ≠ 0 := by rintro rfl; exact hf q.zero_mem
+  have argumentInProof_438 : f ≠ 0 := by rintro rfl; exact hf q.zero_mem
   let g₀ : Localization.Away f →+* O := IsLocalization.Away.lift f hfu
   have hg₀ : ∀ b : B₀, g₀ (algebraMap B₀ _ b) = algebraMap B₀ O b := fun b => IsLocalization.lift_eq _ b
   have hcomm : ∀ r : 𝓞 L, g₀ (algebraMap (𝓞 L) (Localization.Away f) r) = algebraMap (𝓞 L) O r := fun r => by
@@ -107,7 +107,7 @@ private lemma smoothMemRange {O : Subalgebra (𝓞 L) K} (hO : IsSmoothPlace L O
   · change Function.Injective g₀
     refine (IsLocalization.lift_injective_iff _).mpr fun x y => ?_
     have hinj : Function.Injective (algebraMap B₀ (Localization.Away f)) :=
-      IsLocalization.injective _ (powers_le_nonZeroDivisors_of_noZeroDivisors rEqZero)
+      IsLocalization.injective _ (powers_le_nonZeroDivisors_of_noZeroDivisors argumentInProof_438)
     exact ⟨fun h => congrArg _ (hinj h), fun h => congrArg _ (Subtype.val_injective h)⟩
   · intro x hx
     exact ⟨algebraMap B₀ _ ⟨x, Algebra.subset_adjoin (by simp [hx])⟩, hg₀ _⟩

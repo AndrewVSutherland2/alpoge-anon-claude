@@ -9,15 +9,15 @@ noncomputable section
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 namespace ArtinLSeries.ResidueInvariance
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 structure NeZeroAlgebraicNumbersCurData (w : PairMemDomUpperData L) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition) (c : ℕ) (σ₀ : Type) [Fintype σ₀] [DecidableEq σ₀]
     (carrierInProof_13 carrierInProof_14 : Type) [Fintype carrierInProof_13] [DecidableEq carrierInProof_13] [Fintype carrierInProof_14] [DecidableEq carrierInProof_14] (N : ℕ) [NeZero N]
-    (AlgebraicNumbersImpl : σ₀ ⊕ Unit → ℕ) [∀ γ, NeZero (AlgebraicNumbersImpl γ)] (C : Type) [Fintype C] [DecidableEq C] {cp : ExtSpecSubgroupEquivToExtData w.toExt} {p : valuationSubringInProof L}
+    (argumentInProof_130 : σ₀ ⊕ Unit → ℕ) [∀ γ, NeZero (argumentInProof_130 γ)] (C : Type) [Fintype C] [DecidableEq C] {cp : ExtSpecSubgroupEquivToExtData w.toExt} {p : valuationSubringInProof L}
     (S : LamDenseIsDenseLamData w.toSubmoduleMaskElimMaskData cp p) where
-  divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c σ₀ Unit carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl
+  divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c σ₀ Unit carrierInProof_13 carrierInProof_14 N argumentInProof_130
   logBound : w.RpowNonnegCondition c sc g
   hPowLeC : 1000 ≤ c
   F : Finset (𝓞 L)
@@ -44,15 +44,15 @@ namespace NeZeroAlgebraicNumbersCurData
 
 variable {w : PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {c : ℕ} {σ₀ : Type} [Fintype σ₀] [DecidableEq σ₀]
   {carrierInProof_13 carrierInProof_14 : Type} [Fintype carrierInProof_13] [DecidableEq carrierInProof_13] [Fintype carrierInProof_14] [DecidableEq carrierInProof_14] {N : ℕ} [NeZero N]
-  {AlgebraicNumbersImpl : σ₀ ⊕ Unit → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)] {C : Type} [Fintype C] [DecidableEq C] {cp : ExtSpecSubgroupEquivToExtData w.toExt} {p : valuationSubringInProof L}
-  {S : LamDenseIsDenseLamData w.toSubmoduleMaskElimMaskData cp p} (D : NeZeroAlgebraicNumbersCurData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl C S)
+  {argumentInProof_130 : σ₀ ⊕ Unit → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)] {C : Type} [Fintype C] [DecidableEq C] {cp : ExtSpecSubgroupEquivToExtData w.toExt} {p : valuationSubringInProof L}
+  {S : LamDenseIsDenseLamData w.toSubmoduleMaskElimMaskData cp p} (D : NeZeroAlgebraicNumbersCurData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N argumentInProof_130 C S)
 
 variable {w : PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {c : ℕ} {σ₀ : Type} [Fintype σ₀] [DecidableEq σ₀]
   {carrierInProof_13 carrierInProof_14 : Type} [Fintype carrierInProof_13] [DecidableEq carrierInProof_13] [Fintype carrierInProof_14] [DecidableEq carrierInProof_14] {N : ℕ} [NeZero N]
-  {AlgebraicNumbersImpl : σ₀ ⊕ Unit → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)] {C : Type} [Fintype C] [DecidableEq C] {cp : ExtSpecSubgroupEquivToExtData w.toExt} {p : valuationSubringInProof L}
-  {S : LamDenseIsDenseLamData w.toSubmoduleMaskElimMaskData cp p} (D : NeZeroAlgebraicNumbersCurData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl C S)
+  {argumentInProof_130 : σ₀ ⊕ Unit → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)] {C : Type} [Fintype C] [DecidableEq C] {cp : ExtSpecSubgroupEquivToExtData w.toExt} {p : valuationSubringInProof L}
+  {S : LamDenseIsDenseLamData w.toSubmoduleMaskElimMaskData cp p} (D : NeZeroAlgebraicNumbersCurData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N argumentInProof_130 C S)
 
-abbrev Y : MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl (.inr ())) := D.divisorsImage.U (.inr ())
+abbrev Y : MixedSampleSpace → expIdentity w.D (argumentInProof_130 (.inr ())) := D.divisorsImage.U (.inr ())
 
 def submonoidEndRes : submonoidEnd (haveIPrime_2 p.1.P) S.R := S.res.zModGtSub D.cur.D.saturatedFiltration D.cur.k D.divisorsImage.matrixInProof_19.toNNReal
 
@@ -66,13 +66,13 @@ def rangeIoiDivisorsImage : ℝ := ∑ τ', rangeIoi_2 sc.n (D.divisorsImage.a (
 
 def gMemIdeal : ℝ := D.rangeIoiDivisorsImage + ∑ γ : σ₀, ∑ τ', rangeIoi_2 sc.n (D.divisorsImage.a (some (.inl γ), τ'))
 
-def o (dataInProof_11 : NeZeroAlgebraicNumbersCurData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl C S) : ℝ := 20 * g.β * sc.T ^ (-20 : ℤ)
+def o (dataInProof_11 : NeZeroAlgebraicNumbersCurData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N argumentInProof_130 C S) : ℝ := 20 * g.β * sc.T ^ (-20 : ℤ)
 
-def curInProof (dataInProof_11 : NeZeroAlgebraicNumbersCurData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl C S) : ℝ := 4 * sc.T ^ (-9 : ℤ)
+def curInProof (dataInProof_11 : NeZeroAlgebraicNumbersCurData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N argumentInProof_130 C S) : ℝ := 4 * sc.T ^ (-9 : ℤ)
 
 variable {D}
 
-abbrev repEqZero {Γ : Type} (dataInProof_11 : NeZeroAlgebraicNumbersCurData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl C S) (Z : MixedSampleSpace → Γ) : S.R.F := S.repEqZero Z
+abbrev repEqZero {Γ : Type} (dataInProof_11 : NeZeroAlgebraicNumbersCurData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N argumentInProof_130 C S) (Z : MixedSampleSpace → Γ) : S.R.F := S.repEqZero Z
 
 variable (D)
 

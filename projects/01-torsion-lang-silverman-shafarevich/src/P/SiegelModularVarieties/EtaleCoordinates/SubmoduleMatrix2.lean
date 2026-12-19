@@ -43,9 +43,9 @@ private lemma valueEqZero_1359 {d : Type} [Fintype d] (D : Set (d → ℂ)) (δ 
     by_contra hgzImpl
     have hcont : ContinuousAt (fun w => subInProof_4 R w (δ w)) z :=
       (continuousOnGt_8 R han.continuousOn).continuousAt (hD.mem_nhds hzDImpl)
-    obtain ⟨w, ⟨hInlIdentity_4, hEvalEqZero⟩, hDerivativeEqPos⟩ :=
+    obtain ⟨w, ⟨hInlIdentity_4, argumentInProof_411⟩, hDerivativeEqPos⟩ :=
       ((evalIdentity_510.and_eventually (hcont.eventually_ne hgzImpl)).and_eventually (hD.mem_nhds hzDImpl)).exists
-    exact hEvalEqZero ((mul_eq_zero.mp (hsplit w hDerivativeEqPos)).resolve_left (pow_ne_zero _ hInlIdentity_4))
+    exact argumentInProof_411 ((mul_eq_zero.mp (hsplit w hDerivativeEqPos)).resolve_left (pow_ne_zero _ hInlIdentity_4))
   apply hR
   apply hind
   filter_upwards [hzeroImpl] with u hu

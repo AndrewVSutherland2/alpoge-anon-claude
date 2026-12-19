@@ -37,7 +37,7 @@ theorem arithmeticGt_21 {k κ L : Type} [Field k] [Field L] [Algebra k L] {r : �
     exact T.ext h this
   cover := fun P => by
     obtain ⟨j, x, h⟩ := T.cover P
-    have one := (T.relativeInequalityAtIff h).1
+    have one := (T.eq_one_and_aeval_eq_zero h).1
     exact ⟨x, j, by rw [one]; exact one_ne_zero, by rwa [one, inv_one, one_smul]⟩
 
 theorem powGt_78 (aevalAevalInProof : GroundAbelianVarietyCondition) {a : ℕ → ℕ} {B : ℕ → ℕ → ℕ} (h : OffCosetsWith a B) :

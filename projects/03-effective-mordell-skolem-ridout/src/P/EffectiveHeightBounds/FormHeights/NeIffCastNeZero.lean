@@ -130,15 +130,15 @@ theorem neIffCastNeZero_2 : NumberFieldFormHeightCondition_9 := by
       (Real.iSup_nonneg fun i ↦ abs_nonneg _)
   · set α' : Fin m → F := fun i ↦ α (j₀.succAbove i) - (y (j₀.succAbove i) : F) / (y j₀ : F) * α j₀
       with hα'
-    have hyBImpl : ∀ j, |(y j : ℝ)| ≤ arithmeticRoth_4 y := fun j ↦ Finite.le_ciSup_of_le j le_rfl
-    have hB : 1 ≤ arithmeticRoth_4 y := by
+    have hyBImpl : ∀ j, |(y j : ℝ)| ≤ intSupNorm y := fun j ↦ Finite.le_ciSup_of_le j le_rfl
+    have hB : 1 ≤ intSupNorm y := by
       have : (1 : ℝ) ≤ |(y j₀ : ℝ)| := by exact_mod_cast Int.one_le_abs hMulLeAdd
       exact this.trans (hyBImpl j₀)
     set u : Fin (m + 2) → F := Fin.cons 1 α with hu
     set w : Fin (m + 1) → F := (y j₀ : F) • (Fin.cons 1 α' : Fin (m + 1) → F) with hw
-    have hle : mulHeight w ≤ (2 * arithmeticRoth_4 y) ^ totalWeight F * mulHeight u := by
+    have hle : mulHeight w ≤ (2 * intSupNorm y) ^ totalWeight F * mulHeight u := by
       refine mulHeightLeTotalWeight_5 u w (fun _ ↦ y j₀) (Fin.cons 0 fun i ↦ -y (j₀.succAbove i))
-        (Fin.cons 0 fun i ↦ (j₀.succAbove i).succ) (fun _ ↦ j₀.succ) (arithmeticRoth_4 y) hB
+        (Fin.cons 0 fun i ↦ (j₀.succAbove i).succ) (fun _ ↦ j₀.succ) (intSupNorm y) hB
         (fun _ ↦ hyBImpl j₀) (fun k ↦ ?_) (fun k ↦ ?_)
       · refine Fin.cases ?_ (fun i ↦ ?_) k
         · simpa using zero_le_one.trans hB
@@ -162,13 +162,13 @@ theorem neIffCastNeZero_2 : NumberFieldFormHeightCondition_9 := by
     have hd : (0 : ℝ) < (Module.finrank ℚ F : ℝ) := by exact_mod_cast Module.finrank_pos
     have htwImpl : (totalWeight F : ℝ) = Module.finrank ℚ F := by
       exact_mod_cast totalWeight_eq_finrank F
-    have h2B : (0 : ℝ) < 2 * arithmeticRoth_4 y := by linarith
-    have differentiableOnEqExp : Real.log (mulHeight (Fin.cons 1 α' : Fin (m + 1) → F)) ≤
-        (Module.finrank ℚ F : ℝ) * Real.log (2 * arithmeticRoth_4 y) + Real.log (mulHeight u) := by
+    have h2B : (0 : ℝ) < 2 * intSupNorm y := by linarith
+    have argumentInProof_397 : Real.log (mulHeight (Fin.cons 1 α' : Fin (m + 1) → F)) ≤
+        (Module.finrank ℚ F : ℝ) * Real.log (2 * intSupNorm y) + Real.log (mulHeight u) := by
       rw [← hmw, ← htwImpl, ← Real.log_pow, ← Real.log_mul (pow_pos h2B _).ne' (mulHeight_pos u).ne']
       exact Real.log_le_log (mulHeight_pos w) hle
     show Real.log (relativeLogHeight (Fin.cons 1 α' : Fin (m + 1) → F)) / (Module.finrank ℚ F : ℝ) ≤
-      Real.log (relativeLogHeight u) / (Module.finrank ℚ F : ℝ) + Real.log (2 * arithmeticRoth_4 y)
+      Real.log (relativeLogHeight u) / (Module.finrank ℚ F : ℝ) + Real.log (2 * intSupNorm y)
     rw [e1, e2, div_le_iff₀ hd, add_mul, div_mul_cancel₀ _ hd.ne']
     linarith
 

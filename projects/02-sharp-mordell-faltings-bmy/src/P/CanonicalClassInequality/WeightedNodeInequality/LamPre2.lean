@@ -31,7 +31,7 @@ theorem lamModel_2 : LiftDimConditionCondition_2 := by
   obtain ⟨Γ, hΓ⟩ := hL L Ω F t hB hg ρ r E η ξ hE b S M P w io hP hA f lam G k hF hR
   set B : Finset (submoduleAddSubmonoid F ρ) := Finset.image₂ (· • ·) J (Finset.univ.image fun j => up F (Pi.single j (la j))) with hBd
   have u0 := fun β => mul_ne_zero (hR.1.ne β) (pow_ne_zero (k β) (SubmoduleLiftCondition.matrixLogNeZero (P := P) hP.model.pre β))
-  have hB' : ∀ β V, RelativeInequalityAt M P β V → weierstrassPIdentity B V = aevalIdentity_2 V (G β * matrixLog M P β ^ k β) (analyticAtIdentity F la) := fun β V hV => by
+  have hB' : ∀ β V, ContainsNodeRingAndRatio M P β V → weierstrassPIdentity B V = aevalIdentity_2 V (G β * matrixLog M P β ^ k β) (analyticAtIdentity F la) := fun β V hV => by
     rw [weierstrassPIdentity, hBd, Finset.coe_image₂, prodEqAevalIdentity (u0 β) (hJImpl β V hV), Finset.coe_image, Finset.coe_univ, Set.image_univ, analyticAtIdentity]
   have B2Impl : ∀ g ∈ B, g.2 = 0 := fun g hg => by
     simp only [hBd, Finset.mem_image₂, Finset.mem_image] at hg
@@ -128,13 +128,13 @@ theorem lamPre_2 : DimConditionCountConditionCondition_3 := by
       b.1 (τ * E.κ (io β) / w (io β)) ≤ 1 ∧ b.1 ω ≤ 1 := fun β h => by
     have e : M.v (S.topInProof β).1 (M.par β) = b.1 (w (io β)) := by
       rw [← pre.ext (S.topInProof β).1, ← hA.width β h, map_mul, parEqOne pre, mul_one]
-    have finsuppStrictBound : b.1 (w (io β)) ≠ 0 := by
+    have argumentInProof_399 : b.1 (w (io β)) ≠ 0 := by
       rw [← e]
       simpa [matrixLog, h] using x0 β
     have p := (hk.pow β h).2
-    refine ⟨by simpa using finsuppStrictBound, (algebraMap Ω F).injective ?_, e ▸ p, ?_, ?_⟩
+    refine ⟨by simpa using argumentInProof_399, (algebraMap Ω F).injective ?_, e ▸ p, ?_, ?_⟩
     · rw [← hl.node β h, hA.width β h, map_mul, Algebra.smul_def]
-    · rw [map_div₀, div_le_one₀ (zero_lt_iff.2 finsuppStrictBound), ← e]
+    · rw [map_div₀, div_le_one₀ (zero_lt_iff.2 argumentInProof_399), ← e]
       exact l1 β h
     · rw [← pow_le_one_iff_of_nonneg zero_le hN.ne', p]
       exact pow_le_one₀ zero_le (pre.par β).1.2.2
@@ -166,7 +166,7 @@ theorem lamPre_2 : DimConditionCountConditionCondition_3 := by
     | zero => simp
     | add x y _ _ hx hy => rw [dotProduct_add, add_mul]; exact b.1.map_add_le hx hy
     | smul a x _ hx => rw [Subring.smul_def, dotProduct_smul, smul_eq_mul, mul_assoc, map_mul]; exact mul_le_one' a.2 hx
-  obtain ⟨β, hβ⟩ : ∃ β, RelativeInequalityAt M P β V := by
+  obtain ⟨β, hβ⟩ : ∃ β, ContainsNodeRingAndRatio M P β V := by
     obtain ⟨β, h⟩ := o.prodEqZero.centre L Ω F t hB E.X b S M pre V hV
     rcases V.mem_or_inv_mem (matrixLog M P (S.topInProof β) / matrixLog M P β) with h' | h'
     · exact ⟨β, h, h'⟩

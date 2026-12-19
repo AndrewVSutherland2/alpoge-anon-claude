@@ -6,7 +6,7 @@ open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.MarkedCurves.EqnLocallyOpensToBaseData.FinsumInductionZeroZpowTheory
 
-open Arithmetic.MilnorWood Arithmetic.MilnorWood.GenusImpl
+open Arithmetic.MilnorWood Arithmetic.MilnorWood.PointedCurveNormalForms
 
 private theorem orderEqMax {K : Type} [Field K] (e : ℕ → K⸨X⸩) (lam : ℕ → K) (s : Finset ℕ) (c : ℕ → K)
     (he : ∀ l ∈ s, (∀ n < -(l : ℤ), (e l).coeff n = 0) ∧ (e l).coeff (-(l : ℤ)) = lam l ∧ lam l ≠ 0)

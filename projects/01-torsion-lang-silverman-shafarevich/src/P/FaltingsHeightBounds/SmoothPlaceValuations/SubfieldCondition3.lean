@@ -18,8 +18,8 @@ private theorem natDegreeEqZMod (s : FieldPointAbsoluteValueStrictData) (L : Sub
     ∃ k : ℕ, 0 < k ∧ k ≤ Module.finrank L E ∧ ∃ m : ℤ, s.v y ^ k = s.v π ^ m := by
   classical
   unfold CharZeroCondition_2 at hlev
-  obtain ⟨-, hValueNeZero, -, hvalImpl⟩ := hlev
-  have hValuationEqZeroLtIff_4 : s.v π ≠ 0 := (Valuation.ne_zero_iff _).2 hValueNeZero
+  obtain ⟨-, argumentInProof_428, -, hvalImpl⟩ := hlev
+  have hValuationEqZeroLtIff_4 : s.v π ≠ 0 := (Valuation.ne_zero_iff _).2 argumentInProof_428
   have hvy : s.v y ≠ 0 := (Valuation.ne_zero_iff _).2 hy0
   let y' : E := ⟨y, hy⟩
   have hint : IsIntegral L y' := IsIntegral.of_finite L y'
@@ -75,8 +75,8 @@ public theorem subfieldCondition_4 : SubfieldCondition_4 := by
     obtain ⟨l, hl⟩ := Nat.dvd_factorial hk0Impl factorialInProof_2
     exact ⟨m * l, by rw [hXIdentity_2, hl, pow_mul, hm, zpow_mul, zpow_natCast]⟩
   unfold CharZeroCondition_2 at hlev
-  obtain ⟨hSpanEqBy, hValueNeZero, primrecSuccPolynomial, -⟩ := hlev
-  have hValuationEqZeroLtIff_4 : s.v π ≠ 0 := (Valuation.ne_zero_iff _).2 hValueNeZero
+  obtain ⟨hSpanEqBy, argumentInProof_428, primrecSuccPolynomial, -⟩ := hlev
+  have hValuationEqZeroLtIff_4 : s.v π ≠ 0 := (Valuation.ne_zero_iff _).2 argumentInProof_428
   let H : AddSubgroup ℤ :=
     { carrier := {m | ∃ y ∈ E, y ≠ 0 ∧ s.v y ^ N = s.v π ^ m}
       add_mem' := fun ⟨y, hy, hy0, hymImpl⟩ ⟨z, hz, hz0Impl, hzmImpl⟩ => ⟨y * z, mul_mem hy hz, mul_ne_zero hy0 hz0Impl,
@@ -85,7 +85,7 @@ public theorem subfieldCondition_4 : SubfieldCondition_4 := by
       neg_mem' := fun ⟨y, hy, hy0, hymImpl⟩ => ⟨y⁻¹, inv_mem hy, inv_ne_zero hy0,
         by rw [map_inv₀, inv_pow, hymImpl, zpow_neg]⟩ }
   obtain ⟨a, ha⟩ := Int.subgroup_cyclic H
-  have hNsubH : (N : ℤ) ∈ H := ⟨π, E.algebraMap_mem ⟨π, hSpanEqBy⟩, hValueNeZero, by rw [zpow_natCast]⟩
+  have hNsubH : (N : ℤ) ∈ H := ⟨π, E.algebraMap_mem ⟨π, hSpanEqBy⟩, argumentInProof_428, by rw [zpow_natCast]⟩
   have hdvd : ∀ m ∈ H, a ∣ m := by
     intro m hm
     rw [ha, AddSubgroup.mem_closure_singleton] at hm

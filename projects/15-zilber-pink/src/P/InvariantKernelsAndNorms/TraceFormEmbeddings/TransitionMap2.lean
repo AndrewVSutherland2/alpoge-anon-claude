@@ -3,7 +3,7 @@ import P.InvariantKernelsAndNorms.TraceFormEmbeddings.TransitionMap
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.FixedLocusForms.sourceInProof
-open Matrix Finset SubmoduleSystem PureShimura.L PureShimura.Top.U Polynomial
+open Matrix Finset TraceFormEmbeddings PureShimura.L PureShimura.Top.U Polynomial
 open NormedSpace (exp)
 open W (aevalIff_2 matrixInProof_6 TrdegOverCondition_2 IsStarProjectionCondition PrimeMatrixCondition Pair)
 open InvariantKernel (instValuationSubringMax CardSubMembershipCondition)
@@ -64,9 +64,9 @@ theorem primrecGtRange (h : ∀ i, P.map (τ i) * X = Y i * P.map (τ i)) {v : M
     sum_const_zero]
 end
 include hτ in
-theorem subalgebraInProof_8.instValuationSubringMax (g : subalgebraInProof_8 D₀ D ι ω ε G) : v ⬝ᵥ PureShimura.isKillingDistinct D.L ℝ *ᵥ v = ∑ i, (G.map (τ i) *ᵥ v) ⬝ᵥ PureShimura.isKillingDistinct D₀.L ℝ *ᵥ G.map (τ i) *ᵥ v ∧
+theorem subalgebraInProof_8.instValuationSubringMax (g : subalgebraInProof_8 D₀ D ι ω ε G) : v ⬝ᵥ PureShimura.killingMatrix D.L ℝ *ᵥ v = ∑ i, (G.map (τ i) *ᵥ v) ⬝ᵥ PureShimura.killingMatrix D₀.L ℝ *ᵥ G.map (τ i) *ᵥ v ∧
     instValuationSubringMax D (aevalIff_2 ι y₀) v = ∑ i, instValuationSubringMax D₀ y₀ (G.map (τ i) *ᵥ v) := by
-  have k : ∀ D : Dt, PureShimura.isKillingDistinct D.L ℝ = matrixInProof_6 (PureShimura.isKillingDistinct D.L ℚ) := fun D => Matrix.ext fun _ _ => (Rat.cast_intCast _).symm
+  have k : ∀ D : Dt, PureShimura.killingMatrix D.L ℝ = matrixInProof_6 (PureShimura.killingMatrix D.L ℚ) := fun D => Matrix.ext fun _ _ => (Rat.cast_intCast _).symm
   refine ⟨by simpa only [mul_one, k, g.isKillingDistinct] using matrixIdentity_920 hτ (X := 1) (Y := fun _ => 1) (by simp) v v, ?_⟩
   simp only [InvariantKernel.instValuationSubringMax, Dt.summableGtExp, ← mul_neg, k, g.isKillingDistinct]
   refine matrixIdentity_920 hτ (fun i => ?_) v v
@@ -176,13 +176,13 @@ variable {t : Fin 2 → FlipCondition D.n ℚ} {e : Fin 2 → FlipCondition m �
   (ht : ∀ i, (mvPolynomialInProof_5 F (t₀ i), t i) ∈ subalgebraInProof_9 G ∧ Commute (mvPolynomialInProof_5 F (t₀ i)) ε) (f₀ : ∀ i, aevalIff_2 (t₀ i) y₀ = y₀)
 include hτ he ht f₀
 theorem mvPolynomialIffAeval {q : ℝ} {i} (h : ∀ k, ∀ u ∈ D₀.pp (mvPolynomialEqAeval ε G y₀ (τ k) y), aevalIff_2 (t₀ i) u = u →
-    (elimCard_3 ρ₀ u ^ 2 * matrixInProof_6 (e₀ i)).trace = q * (u ⬝ᵥ isKillingDistinct D₀.L ℝ *ᵥ u)) (m : v ∈ D.pp y) (f : aevalIff_2 (t i) v = v) :
-    (elimCard_3 ρ v ^ 2 * matrixInProof_6 (e i)).trace = q * (v ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ v) := by
+    (elimCard_3 ρ₀ u ^ 2 * matrixInProof_6 (e₀ i)).trace = q * (u ⬝ᵥ killingMatrix D₀.L ℝ *ᵥ u)) (m : v ∈ D.pp y) (f : aevalIff_2 (t i) v = v) :
+    (elimCard_3 ρ v ^ 2 * matrixInProof_6 (e i)).trace = q * (v ⬝ᵥ killingMatrix D.L ℝ *ᵥ v) := by
   rw [V.trdegEqM hτ p g (he i) (p.inv i).2.2.2.2.2.1, (g.instValuationSubringMax hτ (y₀ := y₀)).1, mul_sum]
   exact sum_congr rfl fun k _ => h k _ (g.pp _ m) (aevalIffIdentity_24 _ (ht i) (f₀ i) f).1
 theorem evalEqZero {σ : F →+* ℝ} (n : σ j < 0) {z} (hz : ∀ i, P.map (τ i) * z = z₀ * P.map (τ i)) (matrixInProof_62 : z ∈ Algebra.adjoin ℝ {matrixInProof_6 a})
     (h₀ : y₀ ∈ D₀.X) (h₁ : aevalIff_2 ι y₀ ∈ D.X) (lieLeNorm : ∀ i, D.subsemiringDep D (t i) ∧ t i * t i = 1 ∧ (∀ w ∈ TrdegOverCondition_2 D, w * t i = t i * w) ∧ aevalIff_2 (t i) (aevalIff_2 ι y₀) = aevalIff_2 ι y₀)
-    (fderivEqAdd : ∀ v ∈ D.pp (aevalIff_2 ι y₀), (∀ i, aevalIff_2 (t i) v = -v) → v = 0) (rk : (e 0).trace = (e 1).trace) : Pair D m ρ (isHomogeneousIdentity P matrixInProof_953) a z t e := by
+    (argumentInProof_470 : ∀ v ∈ D.pp (aevalIff_2 ι y₀), (∀ i, aevalIff_2 (t i) v = -v) → v = 0) (rk : (e 0).trace = (e 1).trace) : Pair D m ρ (isHomogeneousIdentity P matrixInProof_953) a z t e := by
   have sk : ∀ A B, (A, B) ∈ subalgebraInProof_9 P → Aᵀ * mvPolynomialInProof_5 F matrixInProof_953 = -(mvPolynomialInProof_5 F matrixInProof_953 * A) → Bᵀ * isHomogeneousIdentity P matrixInProof_953 + isHomogeneousIdentity P matrixInProof_953 * B = 0 := fun A B h k => by
     rw [countableLeIntermediateField h (sMembership_32 h) (k.trans (mul_neg _ _).symm), mul_neg, neg_add_cancel]
   have eeImpl : ∀ i, e i * e i = e i := fun i => V.v.submoduleEqM (forallFinTwoSignIdentityMap (he i) (he i)) (he i) ((mvPolynomialIdentity_15 _ _).symm.trans (congrArg _ (p.inv i).2.2.2.1))
@@ -196,7 +196,7 @@ theorem evalEqZero {σ : F →+* ℝ} (n : σ j < 0) {z} (hz : ∀ i, P.map (τ 
       eeImpl i, countableLeIntermediateField (he i) (he i) ((mvPolynomialIdentity_15 _ᵀ _).symm.trans ((congrArg _ (p.inv i).2.2.2.2.1).trans (mvPolynomialIdentity_15 _ _))),
       V.v.mvPolynomialNeAeval V.a (he i) ((Commute.map (singleIdentity i) (subringMonomial F)).smul_left s), fun x => ?_⟩, fun i y hy f => ?_,
     p.prop.imp fun q h => ⟨h.1, fun i y hy f v => V.mvPolynomialIffAeval hτ p g he ht f₀ fun k => h.2 i _ (g.zModIff _ h₀ h₁ hy) (aevalIffIdentity_24 _ (ht i) (f₀ i) f).2⟩,
-    Nat.cast_injective ((traceEqRank (eeImpl 0)).symm.trans (rk.trans (traceEqRank (eeImpl 1)))), ?_, _, h₁, fun i => (lieLeNorm i).2.2.2, fderivEqAdd⟩
+    Nat.cast_injective ((traceEqRank (eeImpl 0)).symm.trans (rk.trans (traceEqRank (eeImpl 1)))), ?_, _, h₁, fun i => (lieLeNorm i).2.2.2, argumentInProof_470⟩
   · rw [show subIffIdeal F _ = ad D.L F (Pi.single i 1) *ᵥ Pi.single k 1 by ext; simp [ad, subIffIdeal, Pi.single_apply], mulVec_mulVec, g.l, ← mulVec_mulVec,
       mulIdentity_849 p, mulVec_single_one, mulVec_single_one]; rfl
   · rw [isHomogeneousIdentity, ← transpose_map, transpose_mul, transpose_mul, transpose_transpose, show (mvPolynomialInProof_5 F matrixInProof_953)ᵀ = -mvPolynomialInProof_5 F matrixInProof_953 from

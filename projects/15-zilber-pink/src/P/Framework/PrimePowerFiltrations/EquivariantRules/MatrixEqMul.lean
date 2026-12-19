@@ -25,36 +25,36 @@ section Cone
 variable {X : Type} [MetricSpace X] [RadialMetricAction X] [IsCompleteCAT0 X]
 
 theorem mulIdentity_533 {z : ℕ → X} {c : ℝ} (hc : 0 ≤ c) (hn : ∀ i, radius (z i) = c)
-    (h : ∀ N, conePairing (succBoxMem z N) (z N) = 0) (N : ℕ) : radius (succBoxMem z N) = c * √N := by
+    (h : ∀ N, conePairing (partialBoxSum z N) (z N) = 0) (N : ℕ) : radius (partialBoxSum z N) = c * √N := by
   induction N with
-  | zero => simp [succBoxMem, radius]
+  | zero => simp [partialBoxSum, radius]
   | succ n ih =>
-    have e : radius (succBoxMem z (n + 1)) ^ 2 = (c * √(n + 1 : ℕ)) ^ 2 := by
-      rw [succBoxMem, powEqMatrix, ih, h, hn, mul_pow, mul_pow, Real.sq_sqrt (Nat.cast_nonneg _),
+    have e : radius (partialBoxSum z (n + 1)) ^ 2 = (c * √(n + 1 : ℕ)) ^ 2 := by
+      rw [partialBoxSum, powEqMatrix, ih, h, hn, mul_pow, mul_pow, Real.sq_sqrt (Nat.cast_nonneg _),
         Real.sq_sqrt (Nat.cast_nonneg _)]
       push_cast
       ring
     exact (pow_left_inj₀ (valueNonneg _) (mul_nonneg hc (Real.sqrt_nonneg _)) two_ne_zero).1 e
 theorem SmulBoxSpanDisjointUnionRightData.succBoxMem {𝒦 : Set X} (h : SmulBoxSpanDisjointUnionRightData 𝒦) {z : ℕ → X} {N : ℕ}
-    (hz : ∀ i < N, z i ∈ 𝒦) : succBoxMem z N ∈ 𝒦 := by
+    (hz : ∀ i < N, z i ∈ 𝒦) : partialBoxSum z N ∈ 𝒦 := by
   induction N with
   | zero => exact h.zero
   | succ n ih => exact h.box _ (ih fun i hi => hz i (by omega)) _ (hz n (by omega))
 variable [MulAction mixedRenamingGroup X] [IsIsometricSMul mixedRenamingGroup X] [SMulCommClass mixedRenamingGroup ℝ≥0 X]
 theorem rNonposRoot {x : X} (g : ℕ → mixedRenamingGroup)
-    (h : ∀ N, conePairing (succBoxMem (fun i => g i • x) N) (g N • x) = 0) : IsPolarToInvariants x := fun p hp => by
+    (h : ∀ N, conePairing (partialBoxSum (fun i => g i • x) N) (g N • x) = 0) : IsPolarToInvariants x := fun p hp => by
   have hn : ∀ i, radius (g i • x) = radius x := fun i => by
     rw [radius, radius, ← dist_smul (g i) x 0, valueEqZero_4]
   have e : ∀ i, conePairing p (g i • x) = conePairing x p := fun i => by rw [matrixIdentity, ← matrixIdentity_11 (g i) x p, hp]
   refine rNonpos (D := radius x * radius p) fun N _ => ?_
   have h₁ := rangeLeMatrix p (fun i => g i • x) N
-  have h₂ := matrixLeMul p (succBoxMem (fun i => g i • x) N)
+  have h₂ := matrixLeMul p (partialBoxSum (fun i => g i • x) N)
   rw [mulIdentity_533 (valueNonneg x) hn h N] at h₂
   simp only [e, Finset.sum_const, Finset.card_range, nsmul_eq_mul] at h₁
-  nlinarith [le_abs_self (conePairing p (succBoxMem (fun i => g i • x) N))]
+  nlinarith [le_abs_self (conePairing p (partialBoxSum (fun i => g i • x) N))]
 theorem mulBoundInProof_63 {I σ J} (h : DepConditionCondition ∅ I σ J) {x : X} (hN : IsPolarToInvariants x)
     (hx : RenamingDisjointCondition I x) {N : ℕ} (pos : 0 < N) :
-    radius (succBoxMem (fun i => σ i • x) N) ≤ radius x * √N := by
+    radius (partialBoxSum (fun i => σ i • x) N) ≤ radius x * √N := by
   have hm := distLePow_17 h (u := x) (by simpa using hx) pos
   rw [projMatrixEqPolynomialIff hx, (matrixConditionIffPolynomialIff x).1 hN, ← radius, spanToList, valuationIdentity_3] at hm
   have inlInr : (0 : ℝ) < N := by exact_mod_cast pos
@@ -76,7 +76,7 @@ theorem valueEqZero_92 {x : W.M.F} (h : IsPolarToInvariants x) : x.firstMoment =
   rw [e] at h₁ h₂
   linarith
 theorem rangeBound_48 (z : ℕ → W.M.F) (S : W.M.Sub ι) (N : ℕ) :
-    ∑ i ∈ Finset.range N, stepSub (z i) S ≤ stepSub (succBoxMem z N) S := by
+    ∑ i ∈ Finset.range N, stepSub (z i) S ≤ stepSub (partialBoxSum z N) S := by
   have hStepSubIdentity : stepSub (0 : W.M.F) S = 0 := by
     cases isEmpty_or_nonempty ι
     · simp [stepSub, stepSubEqZero]
@@ -85,8 +85,8 @@ theorem rangeBound_48 (z : ℕ → W.M.F) (S : W.M.Sub ι) (N : ℕ) :
   induction N with
   | zero => rw [Finset.sum_range_zero]; exact hStepSubIdentity.symm.le
   | succ n ih =>
-    rw [Finset.sum_range_succ, succBoxMem]
-    linarith [addBound_190 (succBoxMem z n) (z n) S]
+    rw [Finset.sum_range_succ, partialBoxSum]
+    linarith [addBound_190 (partialBoxSum z n) (z n) S]
 theorem actIdentity_15 (g : mixedRenamingGroup) (x : W.M.F) (S : W.M.Sub ι) :
     stepSub (g • x) ((W.act.hom g).app ι S) = stepSub x S := by
   have e : stepSub_3 (g • x) ((W.act.hom g).app ι S) = stepSub_3 x S := funext fun a => by
@@ -124,7 +124,7 @@ theorem valueNonpos_21 {I : Finset MixedAlphabetIndex} {x : W.M.F} (hN : IsPolar
   refine rNonpos (D := C * radius x) fun N inlInr => ?_
   have h₁ := rangeBound_48 (fun i => σ i • x) S N
   simp only [e, Finset.sum_const, Finset.card_range, nsmul_eq_mul] at h₁
-  linarith [hfv (succBoxMem (fun i => σ i • x) N),
+  linarith [hfv (partialBoxSum (fun i => σ i • x) N),
     mul_le_mul_of_nonneg_left (mulBoundInProof_63 hc hN hx inlInr) hC]
 theorem valueEqZero_304 {I : Finset MixedAlphabetIndex} {x : W.M.F} (hN : IsPolarToInvariants x) (hx : RenamingDisjointCondition I x)
     (ind : ∀ U ∈ subInProof_66 W I, conePairing (L2Filtration.ofLatticeElement U) x = 0) {S : W.M.Sub ι}
@@ -132,7 +132,7 @@ theorem valueEqZero_304 {I : Finset MixedAlphabetIndex} {x : W.M.F} (hN : IsPola
   valueEqZero_301 (valueEqZero_92 hN) (fun _ _ _ hS' => valueNonpos_21 hN hx hS')
     (fun U hU => (matrixIdentity_250 x U).trans (ind U hU)) hS
 theorem matrixEqZero_31 {I : Finset MixedAlphabetIndex} {x y : W.M.F} (hN : IsPolarToInvariants x) (hx : RenamingDisjointCondition I x)
-    (ind : ∀ U ∈ subInProof_66 W I, conePairing (L2Filtration.ofLatticeElement U) x = 0) (hy : StepIntegrableCondition W I y) : conePairing x y = 0 :=
+    (ind : ∀ U ∈ subInProof_66 W I, conePairing (L2Filtration.ofLatticeElement U) x = 0) (hy : StepsMemDisjointStepClosure W I y) : conePairing x y = 0 :=
   matrixEqZero_56 (valueEqZero_92 hN) (fun _ hS => valueEqZero_304 hN hx ind hS) hy
 theorem matrixEqMul_18 {U : W.M.Sub Unit} {x : W.M.F}
     (h : ∀ a, rank (U ⊓ x.step a) = rank U * rank (x.step a)) :

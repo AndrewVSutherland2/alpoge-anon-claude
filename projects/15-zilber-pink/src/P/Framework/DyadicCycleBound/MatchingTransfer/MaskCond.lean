@@ -5,7 +5,7 @@ public import P.Framework.DyadicCycleBound.SumProductFormulas.FibreNofun
 
 @[expose] public section
 
-namespace ArithmeticProofFramework.DyadicCycleBound.HeightTransferImpl
+namespace ArithmeticProofFramework.DyadicCycleBound.MatchingTransfer
 open Finset hPowIdentity_7 Classical
 open MulUnusedSectionVarsTheory (zMod)
 open W (F)
@@ -24,7 +24,7 @@ structure SubmoduleMaskElimMaskData (D i : ℕ) (p : AddMonoidAlgebraData) (γ :
   rowCond : ∀ b a θ y, A b (Sum.elim (Sum.elim a θ) y) ≠ 0 → hvImpl a ≤ 1
   triImpl : ∀ y : Bool × Bool × L → F, ConstVarSaturationData D i p (∀ b k, y (b, false, k) = y (!b, true, k)) fun t =>
     ∑ a, adjoinEqTop (InlCondition_2 a t) * ∑ θ, ∏ b, A b (Sum.elim (Sum.elim a θ) fun q => y (b, q))
-  cut : ∀ a, CutOutInWeightImpl (fun q : Bool × Bool × L => q.2.1) (2 * card L + 4 * w - wt a * w + 2 * γ * hvImpl a)
+  cut : ∀ a, SplitRankLeTwoPow (fun q : Bool × Bool × L => q.2.1) (2 * card L + 4 * w - wt a * w + 2 * γ * hvImpl a)
     fun y => ∑ θ, ∏ b, A b (Sum.elim (Sum.elim a θ) fun q => y (b, q))
 
 def logLeFinrank {T : Type} (y : (J × submoduleInProof_25 (Bool ⊕ R)) × ((Bool ⊕ T) ⊕ Fin w) → F) (b : Bool) : ℕ :=
@@ -198,4 +198,4 @@ theorem inrIdentity_11 (hk : card J ≤ 2 ^ k) (h : ElimCondition_5 A) (hc : Nam
   exact inrIdentity_15 e₁ e₂ e₃ hk C _ j s o
 
 end
-end ArithmeticProofFramework.DyadicCycleBound.HeightTransferImpl
+end ArithmeticProofFramework.DyadicCycleBound.MatchingTransfer

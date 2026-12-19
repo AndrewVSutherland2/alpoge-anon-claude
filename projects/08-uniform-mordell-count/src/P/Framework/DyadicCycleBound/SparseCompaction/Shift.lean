@@ -53,15 +53,15 @@ end
 
 variable [Val]
 
-def ValuationConditionInjOnCondition (s : ℕ) (Kv : Type) {J P : Type} [Fintype J] (ValuationCondition : (J → F) → Prop) (ν : (J → F) → J → P) : Prop :=
-  (∀ S, ValuationCondition S → Set.InjOn (ν S) {j | S j = 1}) ∧
-  submoduleInProof_14 s fun x : J ⊕ (J ⊕ P) × Kv → F => adjoinEqTop (ValuationCondition (fun j => x (.inl j)) ∧ ∀ p k, x (.inr (.inr p, k)) =
+def ValuationConditionInjOnCondition (s : ℕ) (Kv : Type) {J P : Type} [Fintype J] (argumentInProof_520 : (J → F) → Prop) (ν : (J → F) → J → P) : Prop :=
+  (∀ S, argumentInProof_520 S → Set.InjOn (ν S) {j | S j = 1}) ∧
+  submoduleInProof_14 s fun x : J ⊕ (J ⊕ P) × Kv → F => adjoinEqTop (argumentInProof_520 (fun j => x (.inl j)) ∧ ∀ p k, x (.inr (.inr p, k)) =
     existsMatrixFull (fun j => x (.inl j)) (ν fun j => x (.inl j)) (fun j => x (.inr (.inl j, k))) p)
 
-def ValuationConditionInjOnCondition_2 {T : ℕ} (s : ℕ) (Kv : Type) {Q Q' : Type} [Fintype Q] (ValuationCondition : (zMod T × Q → F) → Prop)
+def ValuationConditionInjOnCondition_2 {T : ℕ} (s : ℕ) (Kv : Type) {Q Q' : Type} [Fintype Q] (argumentInProof_520 : (zMod T × Q → F) → Prop)
     (ν : (zMod T × Q → F) → zMod T × Q → zMod T × Q') : Prop :=
-  (∀ S, ValuationCondition S → Set.InjOn (ν S) {p | S p = 1}) ∧
-  subalgebraInProof_7 s fun x : zMod T → Q ⊕ (Q ⊕ Q') × Kv → F => adjoinEqTop (ValuationCondition (fun p => x p.1 (.inl p.2)) ∧ ∀ g q k,
+  (∀ S, argumentInProof_520 S → Set.InjOn (ν S) {p | S p = 1}) ∧
+  subalgebraInProof_7 s fun x : zMod T → Q ⊕ (Q ⊕ Q') × Kv → F => adjoinEqTop (argumentInProof_520 (fun p => x p.1 (.inl p.2)) ∧ ∀ g q k,
     x g (.inr (.inr q, k)) = existsMatrixFull (fun p => x p.1 (.inl p.2)) (ν fun p => x p.1 (.inl p.2))
       (fun p => x p.1 (.inr (.inl p.2, k))) (g, q))
 
@@ -83,8 +83,8 @@ lemma shiftIdentity_19 (ν : (Q → F) → Q → Q₁) (sh : Q₁ → zMod T) (S
     rintro ⟨-, e, rfl⟩
     exact hg (add_right_cancel e)
 
-lemma ValuationConditionInjOnCondition.shift {ValuationCondition : (Q → F) → Prop} {ν : (Q → F) → Q → Q₁} (h : ValuationConditionInjOnCondition s Kv ValuationCondition ν) (sh : Q₁ → zMod T) :
-    ValuationConditionInjOnCondition_2 s Kv (fun S => ∀ g, ValuationCondition fun q => S (g, q)) (shift ν sh) := by
+lemma ValuationConditionInjOnCondition.shift {argumentInProof_520 : (Q → F) → Prop} {ν : (Q → F) → Q → Q₁} (h : ValuationConditionInjOnCondition s Kv argumentInProof_520 ν) (sh : Q₁ → zMod T) :
+    ValuationConditionInjOnCondition_2 s Kv (fun S => ∀ g, argumentInProof_520 fun q => S (g, q)) (shift ν sh) := by
   refine ⟨fun S hS p hp p' hp' e => ?_, ?_⟩
   · obtain ⟨g, q⟩ := p
     obtain ⟨g', q'⟩ := p'

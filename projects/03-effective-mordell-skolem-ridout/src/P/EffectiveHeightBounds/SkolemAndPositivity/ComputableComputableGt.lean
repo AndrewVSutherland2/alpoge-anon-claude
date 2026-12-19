@@ -70,15 +70,15 @@ private theorem computableGtFactorial_20 {N M : α → ℕ} (hN : Computable N)
 
 private theorem computableGt_276 {N M L R : α → ℕ} (hN : Computable N)
     (hM : Computable M) (hL : Computable L) (hR : Computable R) :
-    Computable fun a => arithmeticRoth_31 (N a) (M a) (L a) (R a) := by
-  unfold arithmeticRoth_31
+    Computable fun a => classCoeffBound (N a) (M a) (L a) (R a) := by
+  unfold classCoeffBound
   exact computableGt_5 (computableGt_5 (computableGt_5 (computableGt_7 hN (.const 2))
     (computableGt_7 (computableGt_6 hM (.const 1)) hL))
     (computableGt_7 (computableGt_5 (.const 2) hL) hN)) hR
 
 private theorem computableGt_180 {N M : α → ℕ} (hN : Computable N)
-    (hM : Computable M) : Computable fun a => skolemPeriodFactorial (N a) (M a) := by
-  unfold skolemPeriodFactorial
+    (hM : Computable M) : Computable fun a => skolemClassCoeffBound (N a) (M a) := by
+  unfold skolemClassCoeffBound
   exact computableGt_276 hN hM (computableGtSkolemPeriod hN)
     (computableGtFactorial_20 hN hM)
 
@@ -132,8 +132,8 @@ private theorem computableGt_288 {A : ℕ → ℕ → ℕ → ℕ} {C : ℕ → 
 private theorem computableGtSkolemPeriod_2 {A : ℕ → ℕ → ℕ → ℕ} {C : ℕ → ℕ → ℕ}
     (hA : Computable fun q : ℕ × ℕ × ℕ => A q.1 q.2.1 q.2.2)
     (hC : Computable fun q : ℕ × ℕ => C q.1 q.2) {N M : α → ℕ} (hN : Computable N)
-    (hM : Computable M) : Computable fun a => skolemPeriodInProof A C (N a) (M a) := by
-  unfold skolemPeriodInProof
+    (hM : Computable M) : Computable fun a => skolemBoundWithConstants A C (N a) (M a) := by
+  unfold skolemBoundWithConstants
   exact computableGt_6 (computableGt_288 hA hC hN hM) (computableGtSkolemPeriod hN)
 
 theorem computableComputableGt : ComputableSkolemPeriodCondition := by

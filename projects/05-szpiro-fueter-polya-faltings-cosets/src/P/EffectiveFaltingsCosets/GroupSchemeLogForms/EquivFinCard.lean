@@ -21,8 +21,8 @@ theorem subGtAeval_2 (b b' : Fin (r + 1)) :
     simp at h
   obtain ⟨hb, hb'⟩ := hc
   let A := MvPolynomial (Fin (r + 1) ⊕ Fin (r + 1)) k ⧸ idealMvPolynomial_21 ρ b b'
-  obtain ⟨P₀, hP₀⟩ := relativeInequalityAtGtIdeal T (b' := b') hb
-  obtain ⟨Q₀, inrInProof_38⟩ := relativeInequalityAtGtIdeal_2 T (b := b) hb'
+  obtain ⟨P₀, hP₀⟩ := exists_hasChartCoords_inl T (b' := b') hb
+  obtain ⟨Q₀, inrInProof_38⟩ := exists_hasChartCoords_inr T (b := b) hb'
   choose J hJImpl using T.isOpen (P₀ - Q₀)
   have htop : (⨆ j ∈ (Finset.univ : Finset (Fin (r + 1))), J j) = ⊤ := by
     by_contra hNeInProof
@@ -40,7 +40,7 @@ theorem subGtAeval_2 (b b' : Fin (r + 1)) :
   let g : Fin (r + 1) → A := fun j => (μ j : A)
   have hsum : ∑ j, g j = 1 := hμ
   have hloc : ∀ j, ∃ (N : ℕ) (z : Fin (r + 1) → A), ∀ {L : Type} [Field L] [Algebra k L] (f : A →ₐ[k] L),
-      f (g j) ≠ 0 → T.RelativeInequalityAt (T.map f (P₀ - Q₀)) j fun l => f (z l) / f (g j) ^ N := by
+      f (g j) ≠ 0 → T.HasChartCoords (T.map f (P₀ - Q₀)) j fun l => f (z l) / f (g j) ^ N := by
     intro j
     let S := Localization.Away (g j)
     obtain ⟨w, hw⟩ := (hJImpl j S (IsScalarTower.toAlgHom k A S)).mpr
@@ -52,7 +52,7 @@ theorem subGtAeval_2 (b b' : Fin (r + 1)) :
     refine ⟨N, z, fun {L} _ _ f hf => ?_⟩
     let φ : S →ₐ[k] L := IsLocalization.Away.liftAlgHom (S := S) (g j) (f := f) (isUnit_iff_ne_zero.mpr hf)
     have hφ : ∀ t, φ (algebraMap A S t) = f t := fun t => by simp [φ]
-    have h := T.relativeInequalityAtIff_2 φ hw
+    have h := T.hasChartCoords_map φ hw
     rw [T.map_map, show φ.comp (IsScalarTower.toAlgHom k A S) = f from AlgHom.ext fun t => by simp [hφ]] at h
     convert h using 2 with l
     have e := congrArg φ (hz l)
@@ -70,14 +70,14 @@ theorem subGtAeval_2 (b b' : Fin (r + 1)) :
       aeval (Sum.elim x y) (X (Sum.inl b) * X (Sum.inr b') * H (j, l)) =
         (x b * y b' * (x b * y b') ^ D) * (f (g j) * f (z j l)) := by
     intro hx hy
-    have hPb := relativeInequalityAt_4 T hP hb hx
-    have hQb := relativeInequalityAt_4 T hQ hb' hy
-    let f := mvPolynomialInProof_21 (ρ := ρ) b b' ((x b)⁻¹ • x) ((y b')⁻¹ • y) (T.relativeInequalityAtIff hPb).1 (T.relativeInequalityAtIff hQb).1
-      (T.relativeInequalityAtIff hPb).2 (T.relativeInequalityAtIff hQb).2
+    have hPb := hasChartCoords_inv_smul T hP hb hx
+    have hQb := hasChartCoords_inv_smul T hQ hb' hy
+    let f := mvPolynomialInProof_21 (ρ := ρ) b b' ((x b)⁻¹ • x) ((y b')⁻¹ • y) (T.eq_one_and_aeval_eq_zero hPb).1 (T.eq_one_and_aeval_eq_zero hQb).1
+      (T.eq_one_and_aeval_eq_zero hPb).2 (T.eq_one_and_aeval_eq_zero hQb).2
     have hf : ∀ q, f (Ideal.Quotient.mk _ q) = aeval (Sum.elim ((x b)⁻¹ • x) ((y b')⁻¹ • y)) q := fun q => rfl
     refine ⟨f, ?_, fun j l => ?_⟩
-    · have h1 := T.relativeInequalityAtIff_2 f hP₀
-      have h2 := T.relativeInequalityAtIff_2 f inrInProof_38
+    · have h1 := T.hasChartCoords_map f hP₀
+      have h2 := T.hasChartCoords_map f inrInProof_38
       simp only [hf, aeval_X, Sum.elim_inl, Sum.elim_inr] at h1 h2
       rw [map_sub, T.ext h1 hPb, T.ext h2 hQb]
     · rw [map_mul, map_mul, aeval_X, aeval_X, hSumElim (j, l) L x y hx hy, ← hg' j, ← hz' j l, hf, hf, ← map_mul]
@@ -89,7 +89,7 @@ theorem subGtAeval_2 (b b' : Fin (r + 1)) :
     obtain ⟨j, -, hj⟩ := Finset.exists_ne_zero_of_sum_ne_zero hs
     refine ⟨j, j, ?_⟩
     simp only [logHeightLeFinrank]
-    have h1 := (T.relativeInequalityAtIff (hz j f hj)).1
+    have h1 := (T.eq_one_and_aeval_eq_zero (hz j f hj)).1
     have hzjImpl : f (z j j) ≠ 0 := fun h0 => by rw [h0, zero_div] at h1; exact zero_ne_one h1
     have hc : x b * y b' * (x b * y b') ^ D ≠ 0 := by positivity
     exact mul_ne_zero hc (mul_ne_zero hj hzjImpl)

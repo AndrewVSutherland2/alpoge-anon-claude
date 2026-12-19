@@ -368,8 +368,8 @@ private lemma isClosedIsClosedMap [Fintype ι] {C : Set (ι → ℂ)} (hC : IsCl
     have hcast : ∀ k, measurableEquivInProof (Fin.castSucc k) = c' k := by
       intro k
       simp [measurableEquivInProof, E, MeasurableEquiv.piFinSuccAbove_symm_apply]
-    obtain ⟨e, f, rEqZero, hfh, hfv⟩ := hkeyImpl measurableEquivInProof
-    refine measure_mono_null (fun β hβ => ?_) (volumeEval rEqZero hfh)
+    obtain ⟨e, f, argumentInProof_438, hfh, hfv⟩ := hkeyImpl measurableEquivInProof
+    refine measure_mono_null (fun β hβ => ?_) (volumeEval argumentInProof_438 hfh)
     simp only [Set.mem_preimage, T, B, Set.mem_ofPred_eq, ArithmeticAbelianHeightsCondition_422] at hβ
     push Not at hβ
     obtain ⟨v, hElimInrEqZMod, hv0Impl, hvne⟩ := hβ

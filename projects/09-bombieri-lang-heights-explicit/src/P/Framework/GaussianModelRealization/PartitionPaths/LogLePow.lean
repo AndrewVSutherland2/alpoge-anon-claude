@@ -26,14 +26,14 @@ theorem prodLeCard_9 {G Y : Type*} [Fintype G] [Nonempty G] [Fintype Y] (f : Y �
 variable {G X : Type*} [Group G] [Fintype G] [Fintype X] [MulAction G X] [MulAction.IsPretransitive G X]
 
 theorem cardIdentity_34 (f : X → ℝ) (x : X) : Fintype.card X * ∑ g : G, f (g • x) = Fintype.card G * ∑ y, f y := by
-  have statement_eq_proof_type (y : X) : ∑ g : G, f (g • y) = ∑ g : G, f (g • x) := by
+  have argumentInProof_159 (y : X) : ∑ g : G, f (g • y) = ∑ g : G, f (g • x) := by
     obtain ⟨a, rfl⟩ := MulAction.exists_smul_eq G x y
     exact Fintype.sum_equiv (Equiv.mulRight a) _ _ fun g => by rw [Equiv.coe_mulRight, mul_smul]
-  have toFunInvFun (g : G) : ∑ y, f (g • y) = ∑ y, f y := Fintype.sum_equiv (MulAction.toPerm g) _ _ fun _ => rfl
+  have argumentInProof_513 (g : G) : ∑ y, f (g • y) = ∑ y, f y := Fintype.sum_equiv (MulAction.toPerm g) _ _ fun _ => rfl
   calc Fintype.card X * ∑ g : G, f (g • x) = ∑ y : X, ∑ g : G, f (g • y) := by
-        simp only [statement_eq_proof_type, sum_const, card_univ, nsmul_eq_mul]
+        simp only [argumentInProof_159, sum_const, card_univ, nsmul_eq_mul]
     _ = ∑ g : G, ∑ y, f (g • y) := sum_comm
-    _ = _ := by simp only [toFunInvFun, sum_const, card_univ, nsmul_eq_mul]
+    _ = _ := by simp only [argumentInProof_513, sum_const, card_univ, nsmul_eq_mul]
 
 variable [DecidableEq X]
 
@@ -98,10 +98,10 @@ theorem iccMembership_5 {X' : Type*} [Fintype X'] [DecidableEq X'] [MulAction G 
   rw [← Nat.cast_mul, ← Fintype.card_prod] at hp hm
   obtain ⟨g, hg⟩ := zModBound_15 (G × G) hp hε hε' hm
   refine ⟨fun c => (g c)⁻¹, fun x => ?_⟩
-  have statement_eq_proof_type (c) : (∃ s ∈ S, ((g c)⁻¹.1 • s.1, (g c)⁻¹.2 • s.2) = x) ↔ g c • x ∈ S :=
+  have argumentInProof_159 (c) : (∃ s ∈ S, ((g c)⁻¹.1 • s.1, (g c)⁻¹.2 • s.2) = x) ↔ g c • x ∈ S :=
     ⟨fun ⟨s, hs, e⟩ => (inv_smul_eq_iff (g := g c) (a := s) (b := x)).1 e ▸ hs,
       fun hx => ⟨_, hx, inv_smul_smul (g c) x⟩⟩
-  simp only [statement_eq_proof_type]
+  simp only [argumentInProof_159]
   exact ⟨Nat.ceil_le.2 (hg x).1, Nat.le_floor (hg x).2⟩
 
 theorem logLePow_23 {k D c : ℕ} (hk : 2 ≤ k) {N p : ℝ} (hN : 0 < N) (transcendentalZMod : N ≤ (D : ℝ) ^ k) (hp : 1 ≤ (k : ℝ) ^ c * p) :
@@ -112,7 +112,7 @@ theorem logLePow_23 {k D c : ℕ} (hk : 2 ≤ k) {N p : ℝ} (hN : 0 < N) (trans
     · rw [Nat.cast_zero, zero_pow (by omega)] at transcendentalZMod
       exact absurd transcendentalZMod hN.not_ge
     · exact Nat.cast_pos.2 h
-  have differentiableOnEqExp : Real.log (2 * N) ≤ k * (D + 1) := by
+  have argumentInProof_397 : Real.log (2 * N) ≤ k * (D + 1) := by
     have h₁ : Real.log N ≤ k * Real.log D := (Real.log_le_log hN transcendentalZMod).trans_eq (Real.log_pow _ _)
     have h₂ : Real.log D ≤ D := (Real.log_le_sub_one_of_pos hD).trans (by linarith)
     have h₃ : Real.log 2 ≤ 1 := (Real.log_le_sub_one_of_pos two_pos).trans (by norm_num)
@@ -122,7 +122,7 @@ theorem logLePow_23 {k D c : ℕ} (hk : 2 ≤ k) {N p : ℝ} (hN : 0 < N) (trans
     exact_mod_cast (Nat.lt_two_pow_self (n := D)).trans_le (Nat.pow_le_pow_left hk D)
   calc 4 * Real.log (2 * N) ≤ k ^ 2 * (k * k ^ D) * 1 := by
         rw [mul_one]
-        exact (mul_le_mul_of_nonneg_left (differentiableOnEqExp.trans (by gcongr)) (by norm_num)).trans (by gcongr; nlinarith)
+        exact (mul_le_mul_of_nonneg_left (argumentInProof_397.trans (by gcongr)) (by norm_num)).trans (by gcongr; nlinarith)
     _ ≤ k ^ 2 * (k * k ^ D) * (k ^ c * p) := by gcongr
     _ = _ := by
         push_cast

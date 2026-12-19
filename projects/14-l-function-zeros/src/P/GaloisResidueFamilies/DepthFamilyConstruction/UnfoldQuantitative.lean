@@ -12,7 +12,7 @@ open scoped BigOperators NumberField NNReal
 namespace ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.SmulOnePiFinTwoEquivTheory
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.UpdateApplySysTheory
 
-variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L)
+variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L)
 
 theorem existsSubmoduleZMod_9 {P : Nat.Primes} (hP : P ∈ w.submoduleAddSubmonoid) (n : ℕ) {q q' : ℕ} [NeZero q] [NeZero q'] (Q : ℕ)
     (hPQ : (P : ℕ) ^ n ≤ Q) (hQ : Q ≤ q) (hQ' : Q ≤ q') {X : MixedSampleSpace → expIdentity w.D q} {Y : MixedSampleSpace → expIdentity w.D q'}
@@ -48,7 +48,7 @@ theorem unfoldQuantitative {P : Nat.Primes} (hP : P ∈ w.submoduleAddSubmonoid)
     (h : eventProbability (fun o => V' o ≠ V o + s * W o) ≤ δ) :
     w.ScCondition P n (δ + 2 * ε) (submoduleZMod_88 (w.fractionRingAlgebraMap P n s) E) ![V', W] := by
   classical
-  unfold ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.ScCondition at hE ⊢
+  unfold ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.ScCondition at hE ⊢
   obtain ⟨hU, hpr⟩ := hE
   have hε : 0 ≤ ε := le_trans measureReal_nonneg (hpr 0 1)
   have hδ : 0 ≤ δ := le_trans measureReal_nonneg h

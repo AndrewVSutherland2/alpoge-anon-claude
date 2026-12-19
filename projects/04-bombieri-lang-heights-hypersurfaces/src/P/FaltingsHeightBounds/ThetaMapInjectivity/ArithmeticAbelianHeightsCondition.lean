@@ -9,13 +9,13 @@ namespace Arithmetic.AbelianHeights
 
 open Matrix MvPolynomial
 
-def MatrixSiegelCondition_120 (g M : ℕ) : Prop :=
+def ThetaNullFiberInOrbit (g M : ℕ) : Prop :=
   ∀ τ τ' : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ → SiegelImpl τ' → ExpCondition_9 M τ τ' →
-    ∃ γ, SymplecticGroupSiegelCondition M γ ∧ τ' = matrixInProof_64 γ τ
+    ∃ γ, FixesThetaNullPoints M γ ∧ τ' = matrixInProof_64 γ τ
 
-def MatrixSiegelCondition_175 (g M : ℕ) : Prop :=
+def ThetaNullGroupStabilizerPlusMinusOne (g M : ℕ) : Prop :=
   ∀ (γ : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℤ) (τ : Matrix (Fin g) (Fin g) ℂ),
-    SymplecticGroupSiegelCondition M γ → SiegelImpl τ → matrixInProof_64 γ τ = τ → γ = 1 ∨ γ = -1
+    FixesThetaNullPoints M γ → SiegelImpl τ → matrixInProof_64 γ τ = τ → γ = 1 ∨ γ = -1
 
 def SmoothLocalizationCondition (g M : ℕ) [NeZero M] : Prop :=
   (∃ s, ArithmeticAbelianHeightsCondition_197 s ∧ mvPolynomialInProof_444 (g := g) M s ∉ idealMvPolynomial_15 g M) ∧
@@ -25,7 +25,7 @@ def SmoothLocalizationCondition (g M : ℕ) [NeZero M] : Prop :=
 
 def HaveINeZeroCondition : Prop :=
   ∀ g : ℕ, 1 ≤ g → ∃ M₀ : ℕ, 0 < M₀ ∧ 4 ∣ M₀ ∧ ∀ M : ℕ, ∀ hM : 0 < M, M₀ ∣ M →
-    MatrixSiegelCondition_120 g M ∧ MatrixSiegelCondition_175 g M ∧
+    ThetaNullFiberInOrbit g M ∧ ThetaNullGroupStabilizerPlusMinusOne g M ∧
       (haveI : NeZero M := ⟨hM.ne'⟩; SmoothLocalizationCondition g M)
 
 def MatrixSymplecticGroupCondition_8 : Prop :=
@@ -49,7 +49,7 @@ def MatrixCondition_36 : Prop :=
     γ ^ k = 1 → ArithmeticAbelianHeightsCondition_3 n γ → γ = 1
 
 def MatrixCondition_47 (g M : ℕ) : Prop :=
-  ∀ γ : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℤ, SymplecticGroupSiegelCondition M γ →
+  ∀ γ : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℤ, FixesThetaNullPoints M γ →
     ArithmeticAbelianHeightsCondition_3 3 γ ∨ ArithmeticAbelianHeightsCondition_3 3 (-γ)
 
 def MatrixIsSymmCondition_8 : Prop :=

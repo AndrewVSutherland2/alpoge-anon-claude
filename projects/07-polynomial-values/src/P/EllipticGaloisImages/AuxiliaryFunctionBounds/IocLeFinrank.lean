@@ -35,7 +35,7 @@ private lemma padicValNatLeMultiplicity (θ : 𝓞 K) {l : ℕ} (hl : l.Prime) (
   have hq0Impl : q ≠ ⊥ := UniqueFactorizationMonoid.ne_zero_of_mem_normalizedFactors hqm
   have : q.IsMaximal := hIsPrimeIdentity.isMaximal hq0Impl
   have hlq : (l : 𝓞 K) ∈ q := hqleImpl (Ideal.mem_span_singleton_self _)
-  have differentiableOnEqExp : 0 ≤ Real.log l := Real.log_nonneg (by exact_mod_cast hl.one_lt.le)
+  have argumentInProof_397 : 0 ≤ Real.log l := Real.log_nonneg (by exact_mod_cast hl.one_lt.le)
   set e := multiplicity q (Ideal.span {(l : 𝓞 K)}) with he
   set f := padicValNat l (Ideal.absNorm q) with hf
   have he1 : 1 ≤ e := by
@@ -68,7 +68,7 @@ private lemma padicValNatLeMultiplicity (θ : 𝓞 K) {l : ℕ} (hl : l.Prime) (
     calc (f : ℝ) * (I.sup v : ℕ) * Real.log l = ((f * v n : ℕ) : ℝ) * Real.log l := by
           rw [hValuationLeOne]; push_cast; ring
       _ ≤ (padicValNat l (Algebra.norm ℤ ((n : 𝓞 K) - θ)).natAbs : ℝ) * Real.log l :=
-          mul_le_mul_of_nonneg_right (by exact_mod_cast hfv) differentiableOnEqExp
+          mul_le_mul_of_nonneg_right (by exact_mod_cast hfv) argumentInProof_397
       _ ≤ Real.log ((Algebra.norm ℤ ((n : 𝓞 K) - θ)).natAbs : ℝ) := padicValNatLeLog_3 hl inlInr
       _ = Real.log |(Algebra.norm ℤ ((n : 𝓞 K) - θ) : ℝ)| := by
           rw [Nat.cast_natAbs, Int.cast_abs]

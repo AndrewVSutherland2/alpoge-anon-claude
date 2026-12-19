@@ -76,23 +76,23 @@ theorem depUniv_5 : PrimeDepCondition_35 := by
     exact (mem_support_iff.1 ha) (by rw [← constantCoeff_eq, hu0]))
   obtain ⟨k, hk⟩ := exists_nat_gt (x / δ)
   have hxk : x < k * δ := (div_lt_iff₀ hδ).1 hk
-  obtain ⟨TrdegGeneralTypeCondition, mvPolynomialEval_43⟩ : ∃ TrdegGeneralTypeCondition : idealMvPowerSeries (intermediateFieldAlgebraicClosure p) dep, TrdegGeneralTypeCondition = C c⁻¹ * (∑ i ∈ Finset.range k, u ^ i) * G' :=
+  obtain ⟨argumentInProof_519, mvPolynomialEval_43⟩ : ∃ argumentInProof_519 : idealMvPowerSeries (intermediateFieldAlgebraicClosure p) dep, argumentInProof_519 = C c⁻¹ * (∑ i ∈ Finset.range k, u ^ i) * G' :=
     ⟨_, rfl⟩
   have hcc : C c * C c⁻¹ = (1 : idealMvPowerSeries (intermediateFieldAlgebraicClosure p) dep) := by rw [← C_mul, mul_inv_cancel₀ hF, C_1]
   have hFu : F' = C c * (1 - u) := by
     rw [hu, sub_sub_cancel, ← mul_assoc, hcc, one_mul]
-  have key : F' * TrdegGeneralTypeCondition = (1 - u ^ k) * G' := by
+  have key : F' * argumentInProof_519 = (1 - u ^ k) * G' := by
     linear_combination (C c⁻¹ * (∑ i ∈ Finset.range k, u ^ i) * G') * hFu +
       ((1 - u) * (∑ i ∈ Finset.range k, u ^ i) * G') * hcc + G' * mul_neg_geom_sum u k +
       F' * mvPolynomialEval_43
   obtain ⟨H', hLogHeight_14⟩ : ∃ H' : idealMvPowerSeries (intermediateFieldAlgebraicClosure p) dep,
-      H' = ∑ a ∈ TrdegGeneralTypeCondition.support.filter (fun a => asIdealEqP p 1 a ≤ x), monomial a (TrdegGeneralTypeCondition.coeff a) := ⟨_, rfl⟩
+      H' = ∑ a ∈ argumentInProof_519.support.filter (fun a => asIdealEqP p 1 a ≤ x), monomial a (argumentInProof_519.coeff a) := ⟨_, rfl⟩
   obtain ⟨sumMemSubmodule_2, hDep_9⟩ : ∃ sumMemSubmodule_2 : idealMvPowerSeries (intermediateFieldAlgebraicClosure p) dep,
-      sumMemSubmodule_2 = ∑ a ∈ TrdegGeneralTypeCondition.support.filter (fun a => ¬asIdealEqP p 1 a ≤ x), monomial a (TrdegGeneralTypeCondition.coeff a) :=
+      sumMemSubmodule_2 = ∑ a ∈ argumentInProof_519.support.filter (fun a => ¬asIdealEqP p 1 a ≤ x), monomial a (argumentInProof_519.coeff a) :=
     ⟨_, rfl⟩
-  have hsplit : TrdegGeneralTypeCondition = H' + sumMemSubmodule_2 := by
+  have hsplit : argumentInProof_519 = H' + sumMemSubmodule_2 := by
     rw [hLogHeight_14, hDep_9, Finset.sum_filter_add_sum_filter_not]
-    exact TrdegGeneralTypeCondition.as_sum
+    exact argumentInProof_519.as_sum
   have hHImpl : H' ∈ submoduleDep p dep (intermediateFieldAlgebraicClosure p) 1 x := hLogHeight_14 ▸ Submodule.sum_mem _ fun a ha =>
     depIffSupport.2 fun b hb => by
       rw [Finset.mem_singleton.1 (support_monomial_subset hb)]

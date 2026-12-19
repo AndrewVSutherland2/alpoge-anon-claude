@@ -75,7 +75,7 @@ theorem coneRangeEqMul_2 (g : TendstoFinsetSumCondition) (n : ℕ) : rangeIoi_2 
   rw [Finset.sum_congr rfl h]
   simp
 
-def towerConstants_8 (g : TendstoFinsetSumCondition) (n : ℕ) : TowerConstantsImpl g g.K where
+def towerConstants_8 (g : TendstoFinsetSumCondition) (n : ℕ) : AntitoneWindowProfile g g.K where
   finiteTypeEqSpec := fun i => if i < g.K then n else 0
   anti := by
     intro i j hij
@@ -91,7 +91,7 @@ def towerConstants_8 (g : TendstoFinsetSumCondition) (n : ℕ) : TowerConstantsI
     rw [if_neg (by omega)]
 
 theorem towerConstantsLeN (g : TendstoFinsetSumCondition) (n : ℕ) : (towerConstants_8 g n).n ≤ n := by
-  unfold TowerConstantsImpl.n towerConstants_8
+  unfold AntitoneWindowProfile.n towerConstants_8
   try dsimp only
   split_ifs <;> omega
 

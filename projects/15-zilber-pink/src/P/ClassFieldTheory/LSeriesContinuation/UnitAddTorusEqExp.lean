@@ -1,6 +1,6 @@
 import Mathlib
 
-namespace DeductionImpl.LSeriesContinuation.AddSubmonoidIsFormCondition
+namespace ClassFieldTheory.LSeriesContinuation.AddSubmonoidIsFormCondition
 
 open Complex MeasureTheory
 
@@ -120,4 +120,4 @@ theorem unitAddTorusEqExp {ι : Type*} [Fintype ι] (F : (ι → ℝ) → ℂ) (
     exact (hLe_48.comp_add_right (fun i ↦ (k i : ℝ))).integrableOn
   · exact (iocMembership_7 (fun u ↦ ‖G u‖) hLe_48.norm).summable
 
-end DeductionImpl.LSeriesContinuation.AddSubmonoidIsFormCondition
+end ClassFieldTheory.LSeriesContinuation.AddSubmonoidIsFormCondition

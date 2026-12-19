@@ -49,7 +49,7 @@ theorem sumLeLog_4 {ι : Type} (s : Finset ι) (y : ι → F) :
 theorem sumLeCard_43 {ι : Type} (s : Finset ι) (y : ι → F) {c : ℕ} {A : ℝ}
     (hA : 1 ≤ A) (hy : ∀ i ∈ s, ht (y i) ≤ c * A) :
     ht (∑ i ∈ s, y i) ≤ ((s.card * (c + 1) : ℕ) : ℝ) * A := by
-  have differentiableOnEqExp : Real.log 2 ≤ A := (Real.log_two_lt_d9.le.trans (by norm_num)).trans hA
+  have argumentInProof_397 : Real.log 2 ≤ A := (Real.log_two_lt_d9.le.trans (by norm_num)).trans hA
   refine (sumLeLog_4 s y).trans ?_
   calc ∑ i ∈ s, (ht (y i) + Real.log 2) ≤ ∑ _i ∈ s, ((c : ℝ) * A + A) :=
         Finset.sum_le_sum fun i hi => by linarith [hy i hi]
@@ -66,7 +66,7 @@ theorem cardMembership_18 {ι : Type} (s : Finset ι) (p : ι → F[X]) {n c : �
 theorem logNatDegreeSubLe {p p' : F[X]} {n c : ℕ} {A : ℝ} (hA : 1 ≤ A)
     (hp : NatDegreeCoeffCondition_10 n (c * A) p) (hp' : NatDegreeCoeffCondition_10 n (c * A) p') :
     NatDegreeCoeffCondition_10 n (((2 * (c + 1) : ℕ) : ℝ) * A) (p - p') := by
-  have differentiableOnEqExp : Real.log 2 ≤ A := (Real.log_two_lt_d9.le.trans (by norm_num)).trans hA
+  have argumentInProof_397 : Real.log 2 ≤ A := (Real.log_two_lt_d9.le.trans (by norm_num)).trans hA
   refine ⟨(natDegree_sub_le p p').trans (max_le hp.1 hp'.1), fun j => ?_⟩
   rw [coeff_sub]
   have := subLeLog (p.coeff j) (p'.coeff j)

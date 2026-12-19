@@ -14,8 +14,8 @@ namespace Flat
 variable {L : Type*} [CompleteRankLattice L] {Ω : Type} [MeasurableSpace Ω] {ν : Measure Ω} {Φ : Flat L ν}
   {f g : Ω → ℝ} {x y z : L2Filtration L} {A B : Set Ω} {S T : L}
 
-theorem subringInProof_10.isomorphicImpl (hS : Φ.subringInProof_10 A S) (hT : Φ.subringInProof_10 A T) : S = T := by
-  have h := congrArg (fun w : L2Filtration L => w.step 1) (Flat.isomorphicImpl hS.rep hT.rep)
+theorem subringInProof_10.unique (hS : Φ.subringInProof_10 A S) (hT : Φ.subringInProof_10 A T) : S = T := by
+  have h := congrArg (fun w : L2Filtration L => w.step 1) (Flat.rep_unique hS.rep hT.rep)
   simpa only [stepEqS _ one_pos le_rfl] using h
 
 theorem subringInProof_10.congr (hS : Φ.subringInProof_10 A S) (h : A = B) : Φ.subringInProof_10 B S := h ▸ hS
@@ -23,7 +23,7 @@ theorem subringInProof_10.congr (hS : Φ.subringInProof_10 A S) (h : A = B) : Φ
 theorem topInProof (hx : Φ.Rep f x) (hy : Φ.Rep (fun ω => -f ω) y) : IsOpposite x y := by
   have h := Φ.add hx hy
   simp only [add_neg_cancel] at h
-  exact Flat.isomorphicImpl h (Flat.aevalIff Φ)
+  exact Flat.rep_unique h (Flat.aevalIff Φ)
 
 theorem comapBound (hx : Φ.Rep f x) (hy : Φ.Rep (fun ω => -f ω) y) (hz : Φ.Rep g z) : PairingsCancelOnSteps x y z := by
   rw [(topInProof hx hy).sEqStep, Φ.lowIdentity hz hx, Φ.lowIdentity hz hy]
@@ -63,16 +63,16 @@ theorem subringInProof_10.subringMemSup {J : Type*} (s : Finset J) {E : J → Se
     exact (h j (Finset.mem_insert_self j s)).submoduleEqTop (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
 
 theorem subringInProof_10.isComplLinearMap (hS : Φ.subringInProof_10 A S) (hT : Φ.subringInProof_10 Aᶜ T) : IsCompl S T :=
-  IsCompl.of_eq (((hS.degreeOfLeN hT).congr (inter_compl_self A)).isomorphicImpl (subringInProof_166 Φ))
-    (((hS.submoduleEqTop hT).congr (union_compl_self A)).isomorphicImpl (subringUniv Φ))
+  IsCompl.of_eq (((hS.degreeOfLeN hT).congr (inter_compl_self A)).unique (subringInProof_166 Φ))
+    (((hS.submoduleEqTop hT).congr (union_compl_self A)).unique (subringUniv Φ))
 
 theorem subringInProof_10.split {U : L} (hS : Φ.subringInProof_10 A S) (hT : Φ.subringInProof_10 Aᶜ T) (hU : Φ.subringInProof_10 B U) : U = (U ⊓ S) ⊔ (U ⊓ T) :=
-  ((((hU.degreeOfLeN hS).submoduleEqTop (hU.degreeOfLeN hT)).congr (inter_union_compl B A)).isomorphicImpl hU).symm
+  ((((hU.degreeOfLeN hS).submoduleEqTop (hU.degreeOfLeN hT)).congr (inter_union_compl B A)).unique hU).symm
 
 theorem repInProof_2 (hf : Measurable f) (h2 : MemLp f 2 ν)
     (h : ∀ a, Φ.subringInProof_10 (f ⁻¹' Ici a) (x.step a)) : Φ.Rep f x := by
   obtain ⟨y, hy⟩ := Φ.ex hf h2
-  rw [← L2Filtration.ext (funext fun a => (subringIci hy a).isomorphicImpl (h a))]
+  rw [← L2Filtration.ext (funext fun a => (subringIci hy a).unique (h a))]
   exact hy
 
 theorem natAbsInProof (hx : Φ.Rep f x) (c : ℝ) : Φ.Rep (fun ω => f ω + c) (x.shift c) := by

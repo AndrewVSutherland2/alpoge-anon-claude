@@ -4,7 +4,7 @@ import P.InvariantKernelsAndNorms.RootOfUnityAverages.CountableMvPolynomial
 import P.FaltingsHeightBounds.SiegelReductionConstants.PolynomialIdentity
 import P.SiegelThetaBounds.IntegralClosureBounds.ValuationConditionAlgebraMap
 import P.SiegelSubdomainBounds.SubdomainZeroEstimates.Zmultiples
-import P.PureShimuraBounds.PolydiscPointCounting.RowCoordinates2
+import P.PureShimuraBounds.PolydiscPointCounting.OfNatCast
 
 set_option autoImplicit false
 noncomputable section
@@ -23,9 +23,9 @@ theorem ackBound_58 {R : ℕ} (h : 1 ≤ R) : ack 5 (R + 10) ≤ A 1 R := by
   omega
 theorem ackBoundLtAckRightLe {k R : ℕ} (h : 1 ≤ R) (l : k ≤ 5) : SiegelOptimalBounds.E k R ≤ A 1 R :=
   (SiegelOptimalBounds.G.ackBound_16 (lt_ack_right 5 R).le k).trans ((ack_mono_right 5 (by omega)).trans (ackBound_58 h))
-theorem polynomialIdentityBound_4 {n R : ℕ} (hR : ContainsSpecialLinearImpl R) (hn : n ≤ R) : SiegelModularVarieties.N.polynomialIdentity n ≤ A 1 R := by
+theorem polynomialIdentityBound_4 {n R : ℕ} (hR : IsLarge R) (hn : n ≤ R) : SiegelModularVarieties.N.polynomialIdentity n ≤ A 1 R := by
   have := SiegelOptimalBounds.G.mulBoundInProof_14 (R := R) (g := n) hR hn
-  have := ackBoundLtAckRightLe (k := 1) (R := R) (by unfold ContainsSpecialLinearImpl at hR; omega) (by norm_num)
+  have := ackBoundLtAckRightLe (k := 1) (R := R) (by unfold IsLarge at hR; omega) (by norm_num)
   omega
 theorem submoduleInProof_521 {κ : Type} [Fintype κ] {c c' : ℝ} {Q : Matrix κ κ ℝ} {χ : κ → ℝ} (h : SiegelModularVarieties.submoduleInProof_3 c Q χ) (h0 : 0 ≤ c') (l : c' ≤ c) :
     SiegelModularVarieties.submoduleInProof_3 c' Q χ := by

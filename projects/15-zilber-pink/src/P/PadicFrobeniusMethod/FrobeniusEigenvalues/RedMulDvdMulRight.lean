@@ -12,13 +12,13 @@ variable {D : Dt} {p N : ℕ} {a b t t' κ γ : FlipCondition D.n (expAevalIdent
 structure submoduleSubmonoidEnd (e : padicAlgCl D C p) : Prop where
   h3 : 3 < p
   refl : ∀ {P : Pt e}, P.SubringLamCondition → KillingFormToSubmoduleCondition P P
-  pt : ∀ {P : Pt e}, P.SubringLamCondition → ∃ E c x, RelativeInequalityAt (⟨P.y, P.a, E⟩ : Pt e) c x 1
+  pt : ∀ {P : Pt e}, P.SubringLamCondition → ∃ E c x, PresentedInChart (⟨P.y, P.a, E⟩ : Pt e) c x 1
   free : ∀ {P : Pt e}, P.SubringLamCondition → ∀ k ∈ existsSingle D p 3, KillingFormToSubmoduleCondition P (P.existsDetNatAbs k) → k = 1
   symm : ∀ {P Q : Pt e}, KillingFormToSubmoduleCondition P Q → KillingFormToSubmoduleCondition Q P
   trans : ∀ {P Q T : Pt e}, KillingFormToSubmoduleCondition P Q → KillingFormToSubmoduleCondition Q T → KillingFormToSubmoduleCondition P T
   hk : ∀ {P Q : Pt e} {η}, η ∈ subgroupZMod D p → KillingFormToSubmoduleCondition P Q → KillingFormToSubmoduleCondition (P.existsDetNatAbs η) (Q.existsDetNatAbs η)
-  isOpenMemTarget : ∀ {P : Pt e} {c x h}, RelativeInequalityAt P c x h → ∀ x', (∀ f, e.v.ν (x' f - x f).1 < 1) → ∀ h', ∃ Q, KillingFormToSubmoduleCondition P Q ∧ RelativeInequalityAt Q c x' h'
-  cjImpl : ∀ {P : Pt e} {c x h}, RelativeInequalityAt P c x h → ∃ P', numberFieldHeight e.v.σ P P'
+  isOpenMemTarget : ∀ {P : Pt e} {c x h}, PresentedInChart P c x h → ∀ x', (∀ f, e.v.ν (x' f - x f).1 < 1) → ∀ h', ∃ Q, KillingFormToSubmoduleCondition P Q ∧ PresentedInChart Q c x' h'
+  cjImpl : ∀ {P : Pt e} {c x h}, PresentedInChart P c x h → ∃ P', numberFieldHeight e.v.σ P P'
   matrixInProof_387 : ∀ {P P' Q Q' : Pt e}, numberFieldHeight e.v.σ P P' → numberFieldHeight e.v.σ Q Q' → KillingFormToSubmoduleCondition P Q → KillingFormToSubmoduleCondition P' Q'
 variable {e : padicAlgCl D C p} {P Q P' Q' : Pt e}
 def IdealMvPolynomialCondition (P : Pt e) (γ : FlipCondition D.n (expAevalIdentity p)) : Prop := ∀ P', frameInProof P P' → KillingFormToSubmoduleCondition P' (P.existsDetNatAbs γ)
@@ -110,7 +110,7 @@ def LtPowSelfCondition (n₀ M N B : ℕ) : Prop := ∀ γ θ (ι : Type) (s : F
     (∀ k, IsUnitMvPolynomialCondition n₀ ((a i)⁻¹ * γ ^ k * a i)) ∧ IsUnitMvPolynomialCondition N ((a i)⁻¹ * θ * a i)) → ∃ i ∈ s, ∃ j ∈ s, i ≠ j ∧ ∃ κ ∈ existsSingle D p M,
     let η := a i * κ * (a j)⁻¹
     η ∈ e.subfieldOneMem ∧ η * γ = γ * η ∧ η * θ = θ * η ∧ KillingFormToSubmoduleCondition ((P i).existsDetNatAbs η) (P j)
-variable (matrixMvPolynomial : ChevalleyGroups.MorGtSubringCondition) (arithmeticActionIdentity_3 : SubLieCondition) (topEquivFin : IntegralBoundCenCondition) (derivationEqTop : AlgebraicNumbersIsAlgebraicCondition) (red : SubmoduleIsHomogeneousCondition) (selGrp : RelativeInequalityAtSubringCondition)
+variable (matrixMvPolynomial : ChevalleyGroups.MorGtSubringCondition) (arithmeticActionIdentity_3 : SubLieCondition) (topEquivFin : IntegralBoundCenCondition) (derivationEqTop : AlgebraicNumbersIsAlgebraicCondition) (red : SubmoduleIsHomogeneousCondition) (selGrp : PresentedInChartSubringCondition)
 include matrixMvPolynomial arithmeticActionIdentity_3 topEquivFin derivationEqTop red selGrp
 theorem existsPrime_3 (D : Dt) (C : D.BaseBaseIsAlgebraicYData) (g : subgroupInProof_12 D C) (s : Top.CastAddCondition D) : ∃ (c : ℕ) (F : ℕ → ℕ), ∀ (p : ℕ) [Fact p.Prime] (e : padicAlgCl D C p),
     e.tosubgroupInProof_12 = g → c < p → ∀ n₀ M N, LtPowSelfCondition e n₀ M N ((M * N * p) ^ F n₀) := by

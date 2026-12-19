@@ -1,6 +1,6 @@
 module
 
-public import P.ArtinLFunctions.ExplicitFormula.CardCoef
+public import P.ArtinLFunctions.ExplicitFormula.RampWeightMellin
 public import P.ArtinLFunctions.ExplicitFormula.AddIdentity
 public import Mathlib.Analysis.MellinInversion
 
@@ -80,7 +80,7 @@ private theorem continuousInProof_65 (ξ h : ℝ) : Continuous (maxMin_10 ξ h) 
   fun_prop
 
 private theorem hasMellinGt {ξ h : ℝ} (hξ : 0 < ξ) (hh : 0 < h) {s : ℂ} (hs : 0 < s.re) :
-    HasMellin (fun t : ℝ => (maxMin_10 ξ h t : ℂ)) s (artinLSeries_17 ξ h s) := by
+    HasMellin (fun t : ℝ => (maxMin_10 ξ h t : ℂ)) s (rampWeightMellin ξ h s) := by
   have hA := hasMellinGtMax (by linarith : 0 < ξ + h) hs
   have hB := hasMellinGtMax hξ hs
   have hD := hasMellin_const_smul (hasMellin_sub hA.1 hB.1).1 ((h : ℂ)⁻¹)
@@ -97,20 +97,20 @@ private theorem hasMellinGt {ξ h : ℝ} (hξ : 0 < ξ) (hh : 0 < h) {s : ℂ} (
   rw [hf]
   refine ⟨hD.1, ?_⟩
   rw [hD.2, (hasMellin_sub hA.1 hB.1).2, hA.2, hB.2, smul_eq_mul]
-  unfold artinLSeries_17
+  unfold rampWeightMellin
   field_simp
 
 theorem integralIdentity_43 {ξ h c x : ℝ} (hξ : 0 < ξ) (hh : 0 < h) (hc : 0 < c) (hx : 0 < x) :
-    1 / (2 * Real.pi) * ∫ t : ℝ, artinLSeries_17 ξ h (c + t * I) * (x : ℂ) ^ (-(c + t * I)) =
+    1 / (2 * Real.pi) * ∫ t : ℝ, rampWeightMellin ξ h (c + t * I) * (x : ℂ) ^ (-(c + t * I)) =
       (maxMin_10 ξ h x : ℂ) := by
   have hreImpl : ∀ y : ℝ, 0 < ((c : ℂ) + y * I).re := fun y => by simp [hc]
-  have hm : ∀ y : ℝ, mellin (fun t : ℝ => (maxMin_10 ξ h t : ℂ)) (c + y * I) = artinLSeries_17 ξ h (c + y * I) :=
+  have hm : ∀ y : ℝ, mellin (fun t : ℝ => (maxMin_10 ξ h t : ℂ)) (c + y * I) = rampWeightMellin ξ h (c + y * I) :=
     fun y => (hasMellinGt hξ hh (hreImpl y)).2
   have hconv : MellinConvergent (fun t : ℝ => (maxMin_10 ξ h t : ℂ)) c :=
     (hasMellinGt hξ hh (s := c) (by simp [hc])).1
-  have hcont : Continuous fun y : ℝ => artinLSeries_17 ξ h (c + y * I) :=
+  have hcont : Continuous fun y : ℝ => rampWeightMellin ξ h (c + y * I) :=
     continuous_iff_continuousAt.2 fun y =>
-      ContinuousAt.comp (g := artinLSeries_17 ξ h) (f := fun y : ℝ => (c : ℂ) + y * I) (x := y)
+      ContinuousAt.comp (g := rampWeightMellin ξ h) (f := fun y : ℝ => (c : ℂ) + y * I) (x := y)
         (differentiableAtInProof_4 hξ hh (hreImpl y)).continuousAt (by fun_prop)
   have isLeftInProof_7 : VerticalIntegrable (mellin (fun t : ℝ => (maxMin_10 ξ h t : ℂ))) c := by
     unfold VerticalIntegrable
@@ -140,7 +140,7 @@ theorem integralIdentity_43 {ξ h c x : ℝ} (hξ : 0 < ξ) (hh : 0 < h) (hc : 0
     have hnum : 0 ≤ 2 * (ξ + h) ^ (c + 1) := by
       have : 0 < ξ + h := by linarith
       positivity
-    calc ‖artinLSeries_17 ξ h (c + y * I)‖
+    calc ‖rampWeightMellin ξ h (c + y * I)‖
         ≤ 2 * (ξ + h) ^ (c + 1) / (h * ‖(c : ℂ) + y * I‖ * ‖(c : ℂ) + y * I + 1‖) := hb
       _ ≤ 2 * (ξ + h) ^ (c + 1) / (h * (m * (1 + y ^ 2))) := by
         rw [mul_assoc]

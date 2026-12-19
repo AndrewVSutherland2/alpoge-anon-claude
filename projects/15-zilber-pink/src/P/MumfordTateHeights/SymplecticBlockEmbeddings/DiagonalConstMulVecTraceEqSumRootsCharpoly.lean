@@ -62,8 +62,8 @@ theorem symInProof {ι : Type} {F : ι → Matrix (Fin n) (Fin n) ℂ} (h : ∀ 
   | cons i l ih =>
     intro V z s m z0
     obtain ⟨u, b, u0, k, k1Impl, k2Impl⟩ := uDistinct (h i) (s i) m z0
-    obtain ⟨w, b', finsuppStrictBound, e⟩ := ih (V := V ⊓ mvPolynomialSubring (F i) k) (fun j v x => ⟨s j v x.1, mulVecMulVecMulVecSmulMem_5 (c j i) _ v x.2⟩) ⟨b, k2Impl⟩ u0
-    exact ⟨w, b'.1, finsuppStrictBound, List.forall_mem_cons.2 ⟨⟨k, k1Impl, b'.2⟩, e⟩⟩
+    obtain ⟨w, b', argumentInProof_399, e⟩ := ih (V := V ⊓ mvPolynomialSubring (F i) k) (fun j v x => ⟨s j v x.1, mulVecMulVecMulVecSmulMem_5 (c j i) _ v x.2⟩) ⟨b, k2Impl⟩ u0
+    exact ⟨w, b'.1, argumentInProof_399, List.forall_mem_cons.2 ⟨⟨k, k1Impl, b'.2⟩, e⟩⟩
 theorem mvPolynomialIdentity_35 (e : B *ᵥ z = a • z) (P : ℂ[X]) : aeval B P *ᵥ z = P.eval a • z := by
   induction P using Polynomial.induction_on with
   | C c => simp [Algebra.algebraMap_eq_smul_one, smul_mulVec]

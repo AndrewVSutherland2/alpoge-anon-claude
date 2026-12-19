@@ -78,14 +78,14 @@ theorem addEqGaussianReal (ν : Measure (ℝ × ℝ)) [IsProbabilityMeasure ν]
     obtain ⟨v, hvImpl⟩ := h ⟨s, hs.le⟩ ⟨t, ht.le⟩
     exact expIdentity_75 (by fun_prop) hvImpl
   have hnormalLocalizationSubmoduleSpan : ∀ s t, expInProof_35 ν s t = Real.exp (Q s t / 2) := fun s t => by
-    have isOpenMemTarget : ∀ u : ℝ, ∀ᶠ τ in 𝓝 (0 : ℝ), 0 < 1 + τ * u := fun u =>
+    have argumentInProof_479 : ∀ u : ℝ, ∀ᶠ τ in 𝓝 (0 : ℝ), 0 < 1 + τ * u := fun u =>
       (by fun_prop : Continuous fun τ : ℝ => 1 + τ * u).continuousAt.eventually (lt_mem_nhds (by simp))
     have analyticAtGtPolynomial : AnalyticOnNhd ℝ (fun τ => Real.exp (Q (1 + τ * (s - 1)) (1 + τ * (t - 1)) / 2)) Set.univ := by
       simp only [form]
       intro τ _
       fun_prop
     have eq := (all.analyticOnNhdGtExp (s - 1) (t - 1)).eq_of_eventuallyEq analyticAtGtPolynomial (z₀ := 0)
-      (((isOpenMemTarget (s - 1)).and (isOpenMemTarget (t - 1))).mono fun τ hτ => univInProof_12 _ hτ.1 _ hτ.2)
+      (((argumentInProof_479 (s - 1)).and (argumentInProof_479 (t - 1))).mono fun τ hτ => univInProof_12 _ hτ.1 _ hτ.2)
     simpa using congrFun eq 1
   have line : ∀ (τ : ℝ) (p : ℝ × ℝ), τ * (s * p.1 + t * p.2) = τ * s * p.1 + τ * t * p.2 := fun τ p => by ring
   have nonneg : 0 ≤ Q s t := integral_nonneg fun _ => sq_nonneg _

@@ -122,7 +122,7 @@ public theorem hmultSubmodule : ArithmeticAbelianHeightsCondition_389 := by
   have hf : (0 : ℝ) < finrank ℚ L := by exact_mod_cast Module.finrank_pos
   have hNNRealIdentity : (0 : ℝ) < D := by exact_mod_cast Nat.pos_of_ne_zero hD
   have supportCoeff_37 : ((FractionalIdeal.absNorm J : ℚ) : ℝ) ≠ 0 := by exact_mod_cast hA0Impl
-  have differentiableOnEqExp : Real.log ((FractionalIdeal.absNorm J' : ℚ) : ℝ) =
+  have argumentInProof_397 : Real.log ((FractionalIdeal.absNorm J' : ℚ) : ℝ) =
       k * Real.log ((FractionalIdeal.absNorm J : ℚ) : ℝ) - finrank ℚ L * Real.log D := by
     rw [hnorm]
     push_cast
@@ -140,7 +140,7 @@ public theorem hmultSubmodule : ArithmeticAbelianHeightsCondition_389 := by
     linarith
   have hr0 : (0 : ℝ) < r := by exact_mod_cast hr
   have hMatrixIdentity_3 : (0 : ℝ) < k := by exact_mod_cast hk0Impl
-  rw [differentiableOnEqExp]
+  rw [argumentInProof_397]
   push_cast
   set N := Real.log ((FractionalIdeal.absNorm J : ℚ) : ℝ)
   set subringMvPolynomial := ∑ σ : L →+* ℂ, Real.log (m.eNNReal σ).toReal / 2

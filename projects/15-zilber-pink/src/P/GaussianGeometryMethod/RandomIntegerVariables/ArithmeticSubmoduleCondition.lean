@@ -30,9 +30,9 @@ theorem arithmeticInProof_260 : SubgroupEquivSubmoduleCondition_2 := by
 theorem arithmeticSubmoduleCondition (h1 : SubmoduleCondition_46) (h2 : SubmoduleSizedCondition_3) (h3 : SubmoduleSubgroupEquivCondition_9) (h4 : SubmoduleLocCondition_6) (h5 : SubmoduleCondition_30) (h6Impl : SubmoduleSizedCondition_2)
     (h7 : SubmoduleDependsOnCondition_2) (h8Impl : SubmoduleDisjointCondition) (h9Impl : SubmoduleDisjointCondition_2) (h10Impl : SubmoduleSubgroupEquivCondition_8) (h11Impl : SubmoduleDependsOnCondition_4) (h12 : SubmoduleLocCondition_5)
     (h13 : SubmoduleSizedCondition) (depCondition_6 : SubmoduleExpCondition) (depInProof_131 : NeZeroSubmoduleCondition_6) (expInProof_148 : NeZeroSubmoduleCondition_12) (depInProof_132 : NeZeroSubmoduleCondition_4) (memComplSingletonIff_4 : NeZeroSubmoduleCondition_7)
-    (memComplSingletonIff_6 : NeZeroSubmoduleCondition_8) (memComplSingletonIff : NeZeroSubmoduleCondition_5) (h21 : NeZeroSubmoduleCondition_10) (memComplSingletonIff_2 : NeZeroSubmoduleCondition_9) (h23 : SubmoduleCondition_29) (zModCastHom_3 : ZSubmoduleCondition) (memComplSingletonIff_5 : NeZeroSubmoduleCondition_2)
+    (memComplSingletonIff_6 : NeZeroSubmoduleCondition_8) (argumentInProof_436 : NeZeroSubmoduleCondition_5) (h21 : NeZeroSubmoduleCondition_10) (memComplSingletonIff_2 : NeZeroSubmoduleCondition_9) (h23 : SubmoduleCondition_29) (zModCastHom_3 : ZSubmoduleCondition) (memComplSingletonIff_5 : NeZeroSubmoduleCondition_2)
     (memComplSingletonIff_7 : NeZeroSubmoduleCondition_11) (memComplSingletonIff_3 : SubmoduleSubgroupEquivCondition_5) : SubmoduleConditionZSubmodule :=
-  ⟨h1, h2, h3, h4, h5, h6Impl, h7, h8Impl, h9Impl, h10Impl, arithmeticInProof_260, h11Impl, h12, h13, depCondition_6, depInProof_131, expInProof_148, depInProof_132, memComplSingletonIff_4, memComplSingletonIff_6, memComplSingletonIff, h21, memComplSingletonIff_2, h23, zModCastHom_3,
+  ⟨h1, h2, h3, h4, h5, h6Impl, h7, h8Impl, h9Impl, h10Impl, arithmeticInProof_260, h11Impl, h12, h13, depCondition_6, depInProof_131, expInProof_148, depInProof_132, memComplSingletonIff_4, memComplSingletonIff_6, argumentInProof_436, h21, memComplSingletonIff_2, h23, zModCastHom_3,
     memComplSingletonIff_5, memComplSingletonIff_7, submoduleCondition_36, keyMemComplSingletonIff_2 h7, memComplSingletonIff_3⟩
 
 end Arithmetic.E

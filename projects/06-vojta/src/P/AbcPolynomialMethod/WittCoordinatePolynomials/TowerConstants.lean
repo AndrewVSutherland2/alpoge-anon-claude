@@ -19,9 +19,9 @@ section Tower
 variable {γ Φ B : Type} {s : ℕ} (𝓜 : ModelInProof γ s Φ B) (κ : FrameTopSideSideData Φ B s)
 
 theorem mulLePow_14 {R : Type} [CommRing R] (v w : Φ → R) (u : Bool → Rˣ) :
-    κ.towerImpl 𝓜 (v * w) u = κ.towerImpl 𝓜 v u * κ.towerImpl 𝓜 w 1 := by
+    κ.evalPoint 𝓜 (v * w) u = κ.evalPoint 𝓜 v u * κ.evalPoint 𝓜 w 1 := by
   funext i
-  rcases i with (_ | g) | (_ | i) | i <;> simp [FrameTopSideSideData.towerImpl] <;> ring
+  rcases i with (_ | g) | (_ | i) | i <;> simp [FrameTopSideSideData.evalPoint] <;> ring
 
 theorem mvPolynomialIdentity_83 {R : Type} [CommRing R] (l D : ℕ) (v w : Φ → R) (u : Bool → Rˣ) :
     κ.mvPolynomialInProof_4 𝓜 l D (v * w) u = κ.mvPolynomialInProof_4 𝓜 l D v u * κ.mvPolynomialInProof_4 𝓜 l D w 1 := by
@@ -34,8 +34,8 @@ theorem mvPolynomialIdentity_49 {R : Type} [CommRing R] (l D D' : ℕ) (v : Φ �
   ring
 
 theorem towerIdentity_3 {R R' : Type} [CommRing R] [CommRing R'] (f : R →+* R') (v : Φ → R) (u : Bool → Rˣ)
-    (i : TowerConstantsImpl Φ s) : κ.towerImpl 𝓜 (fun g => f (v g)) (fun b => Units.map f (u b)) i = f (κ.towerImpl 𝓜 v u i) := by
-  rcases i with (_ | g) | (_ | i) | i <;> simp [FrameTopSideSideData.towerImpl, ← map_zpow]
+    (i : FrameCoordIndex Φ s) : κ.evalPoint 𝓜 (fun g => f (v g)) (fun b => Units.map f (u b)) i = f (κ.evalPoint 𝓜 v u i) := by
+  rcases i with (_ | g) | (_ | i) | i <;> simp [FrameTopSideSideData.evalPoint, ← map_zpow]
 
 theorem mvPolynomialIdentity_69 {R R' : Type} [CommRing R] [CommRing R'] (f : R →+* R') (l D : ℕ) (v : Φ → R) (u : Bool → Rˣ) :
     κ.mvPolynomialInProof_4 𝓜 l D (fun g => f (v g)) (fun b => Units.map f (u b)) = f (κ.mvPolynomialInProof_4 𝓜 l D v u) := by
@@ -43,8 +43,8 @@ theorem mvPolynomialIdentity_69 {R R' : Type} [CommRing R] [CommRing R'] (f : R 
 
 theorem wittVectorIdentity_31 {p : ℕ} [Fact p.Prime] {R : Type} [CommRing R] (n : ℕ) {v v' : Φ → WittVector p R}
     (u : Bool → (WittVector p R)ˣ) (h : ∀ g, WittVector.truncate n (v g) = WittVector.truncate n (v' g))
-    (i : TowerConstantsImpl Φ s) : WittVector.truncate n (κ.towerImpl 𝓜 v u i) = WittVector.truncate n (κ.towerImpl 𝓜 v' u i) := by
-  rcases i with (_ | g) | (_ | i) | i <;> simp [FrameTopSideSideData.towerImpl, h]
+    (i : FrameCoordIndex Φ s) : WittVector.truncate n (κ.evalPoint 𝓜 v u i) = WittVector.truncate n (κ.evalPoint 𝓜 v' u i) := by
+  rcases i with (_ | g) | (_ | i) | i <;> simp [FrameTopSideSideData.evalPoint, h]
 
 theorem mvPolynomialEqFrame {p : ℕ} [Fact p.Prime] {R : Type} [CommRing R] (l D : ℕ) (v : Φ → WittVector p R)
     (u : Bool → (WittVector p R)ˣ) : (κ.mvPolynomialInProof_4 𝓜 l D v u).coeff 0 = (v (𝓜.primrecGtUnpair_2 κ.frame)).coeff 0 ^ l *
@@ -193,32 +193,32 @@ variable (p : ℕ) [Fact p.Prime] {K : Type} [CommRing K] {γ Φ B : Type} {s : 
   (κ : FrameTopSideSideData Φ B s) (n : ℕ)
 
 def towerConstants (ρ : Pt p Φ (idealMvPowerSeries (idealMvPowerSeries K fun _ : Φ => n) fun _ : Fin s => n)) :
-    Pt p Φ (idealMvPowerSeries (idealMvPowerSeries (idealMvPowerSeries K fun _ : Φ => n) fun _ : TowerConstantsImpl Φ s => n) fun _ : Fin s => n) :=
+    Pt p Φ (idealMvPowerSeries (idealMvPowerSeries (idealMvPowerSeries K fun _ : Φ => n) fun _ : FrameCoordIndex Φ s => n) fun _ : Fin s => n) :=
   fun f => 1 + WittVector.map (MvPolynomial.map C) (ρ f)
 
-def towerConstants_6 : Pt p (TowerConstantsImpl Φ s) (idealMvPowerSeries (idealMvPowerSeries (idealMvPowerSeries K fun _ : Φ => n) fun _ : TowerConstantsImpl Φ s => n) fun _ : Fin s => n) :=
-  Pt.map C (aevalIdentity p (fun _ : TowerConstantsImpl Φ s => n) (idealMvPowerSeries K fun _ : Φ => n))
+def towerConstants_6 : Pt p (FrameCoordIndex Φ s) (idealMvPowerSeries (idealMvPowerSeries (idealMvPowerSeries K fun _ : Φ => n) fun _ : FrameCoordIndex Φ s => n) fun _ : Fin s => n) :=
+  Pt.map C (aevalIdentity p (fun _ : FrameCoordIndex Φ s => n) (idealMvPowerSeries K fun _ : Φ => n))
 
-def towerConstants_4 (l E : ℕ) (ρ : Pt p Φ (idealMvPowerSeries (idealMvPowerSeries K fun _ : Φ => n) fun _ : Fin s => n)) (R : idealMvPowerSeries K fun _ : TowerConstantsImpl Φ s => n) :
-    idealMvPowerSeries (idealMvPowerSeries (idealMvPowerSeries K fun _ : Φ => n) fun _ : TowerConstantsImpl Φ s => n) fun _ : Fin s => n :=
-  (κ.mvPolynomialInProof_4 𝓜 l E (towerConstants p n ρ) 1).coeff 0 ^ p ^ (n - 1) * ev K _ (towerConstants_6 p n * κ.towerImpl 𝓜 (towerConstants p n ρ) 1) R
+def towerConstants_4 (l E : ℕ) (ρ : Pt p Φ (idealMvPowerSeries (idealMvPowerSeries K fun _ : Φ => n) fun _ : Fin s => n)) (R : idealMvPowerSeries K fun _ : FrameCoordIndex Φ s => n) :
+    idealMvPowerSeries (idealMvPowerSeries (idealMvPowerSeries K fun _ : Φ => n) fun _ : FrameCoordIndex Φ s => n) fun _ : Fin s => n :=
+  (κ.mvPolynomialInProof_4 𝓜 l E (towerConstants p n ρ) 1).coeff 0 ^ p ^ (n - 1) * ev K _ (towerConstants_6 p n * κ.evalPoint 𝓜 (towerConstants p n ρ) 1) R
 
 variable {p} in
 theorem towerInProof_11 {S : Type} [CommRing S] {Ψ : WittVectorDegrees.MulCompatibleAddSubgroups S} {m : ℕ} {w : Φ → WittVector p S}
-    (hw : ∀ f, WittVectorDegrees.AnalyticAtCondition Ψ 0 m (w f)) (i : TowerConstantsImpl Φ s) : WittVectorDegrees.AnalyticAtCondition Ψ 0 m (κ.towerImpl 𝓜 w 1 i) := by
+    (hw : ∀ f, WittVectorDegrees.AnalyticAtCondition Ψ 0 m (w f)) (i : FrameCoordIndex Φ s) : WittVectorDegrees.AnalyticAtCondition Ψ 0 m (κ.evalPoint 𝓜 w 1 i) := by
   rcases i with (_ | g) | (_ | i) | i
-  · simpa [FrameTopSideSideData.towerImpl] using hw (𝓜.inv κ.top)
-  · simpa [FrameTopSideSideData.towerImpl] using (hw g).mul (hw (𝓜.inv κ.top))
-  · simpa [FrameTopSideSideData.towerImpl] using (WittVectorDegrees.AnalyticAtCondition.ackMembership : WittVectorDegrees.AnalyticAtCondition Ψ 0 m (1 : WittVector p S))
-  · simpa [FrameTopSideSideData.towerImpl] using hw (𝓜.fr κ.frame i)
-  · simpa [FrameTopSideSideData.towerImpl] using hw (𝓜.inv (𝓜.fr κ.frame i))
+  · simpa [FrameTopSideSideData.evalPoint] using hw (𝓜.inv κ.top)
+  · simpa [FrameTopSideSideData.evalPoint] using (hw g).mul (hw (𝓜.inv κ.top))
+  · simpa [FrameTopSideSideData.evalPoint] using (WittVectorDegrees.AnalyticAtCondition.ackMembership : WittVectorDegrees.AnalyticAtCondition Ψ 0 m (1 : WittVector p S))
+  · simpa [FrameTopSideSideData.evalPoint] using hw (𝓜.fr κ.frame i)
+  · simpa [FrameTopSideSideData.evalPoint] using hw (𝓜.inv (𝓜.fr κ.frame i))
 
 variable {p κ n} in
 theorem towerConstantsMemPow (hn : 0 < n) (N : ℝ) (ρ : Pt p Φ (idealMvPowerSeries (idealMvPowerSeries K fun _ : Φ => n) fun _ : Fin s => n))
     (hρ : ∀ f, ∀ j < n, ∀ J, ((ρ f).coeff j).coeff J ∈ submoduleDep p _ K 1 (N * asIdealEqP p 1 J)) (l E k : ℕ)
-    (R : idealMvPowerSeries K fun _ : TowerConstantsImpl Φ s => n) (hR : R ∈ submoduleDep p _ K 1 k) :
+    (R : idealMvPowerSeries K fun _ : FrameCoordIndex Φ s => n) (hR : R ∈ submoduleDep p _ K 1 k) :
     towerConstants_4 p 𝓜 κ n l E ρ R ∈ (addSubgroupLeRfl p n N).F ((k : ℤ) * (p : ℤ) ^ (n - 1)) := by
-  set Ψ := addSubgroupLeRfl (K := K) (Φ := Φ) (ι := TowerConstantsImpl Φ s) (κ := Fin s) p n N
+  set Ψ := addSubgroupLeRfl (K := K) (Φ := Φ) (ι := FrameCoordIndex Φ s) (κ := Fin s) p n N
   have hw : ∀ f, WittVectorDegrees.AnalyticAtCondition Ψ 0 (n - 1) (towerConstants p n ρ f) := fun f =>
     WittVectorDegrees.AnalyticAtCondition.ackMembership.add fun j hj => by
       rw [WittVector.map_coeff, zero_mul]
@@ -231,9 +231,9 @@ theorem towerConstantsMemPow (hn : 0 < n) (N : ℝ) (ρ : Pt p Φ (idealMvPowerS
     exact (((hw _).pow l).mul ((hw _).pow E)).of_eqImpl (by ring)
   have hEqInProof_34 : (κ.mvPolynomialInProof_4 𝓜 l E (towerConstants p n ρ) 1).coeff 0 ^ p ^ (n - 1) ∈ Ψ.F 0 :=
     powMembership_3 Ψ (by simpa using hg 0 (Nat.zero_le _)) _
-  have hz : ∀ i, WittVectorDegrees.AnalyticAtCondition Ψ 1 (n - 1) (towerConstants_6 p n i * κ.towerImpl 𝓜 (towerConstants p n ρ) 1 i) := fun i =>
+  have hz : ∀ i, WittVectorDegrees.AnalyticAtCondition Ψ 1 (n - 1) (towerConstants_6 p n i * κ.evalPoint 𝓜 (towerConstants p n ρ) 1 i) := fun i =>
     ((hZImpl i).mul (towerInProof_11 𝓜 κ hw i)).of_eqImpl (by ring)
-  have logHeightLeFinrank : ev K _ (towerConstants_6 p n * κ.towerImpl 𝓜 (towerConstants p n ρ) 1) R ∈ Ψ.F ((k : ℤ) * (p : ℤ) ^ (n - 1)) := by
+  have logHeightLeFinrank : ev K _ (towerConstants_6 p n * κ.evalPoint 𝓜 (towerConstants p n ρ) 1) R ∈ Ψ.F ((k : ℤ) * (p : ℤ) ^ (n - 1)) := by
     refine WittVectorDegrees.MulCompatibleAddSubgroups.mvPolynomialLeSupport Ψ monotoneInProof_15 algebraMapMembership_8 (fun v => (p : ℤ) ^ v.1.2) _ _ R (fun v _ => ?_)
       fun a ha => ?_
     · have := hz v.1.1 v.1.2 (by have h := v.2; change _ < n at h; omega)
@@ -250,16 +250,16 @@ section Clear
 variable (p : ℕ) [Fact p.Prime] {K : Type} [Field K] [CharP K p] {γ Φ B : Type} [Fintype Φ] {s : ℕ}
   (𝓜 : ModelInProof γ s Φ B) (κ : FrameTopSideSideData Φ B s)
 
-def towerConstants_9 (n : ℕ) : idealMvPowerSeries K (fun _ : Option Φ => n) →ₐ[K] idealMvPowerSeries K fun _ : TowerConstantsImpl Φ s => n :=
-  ev K _ fun o => aevalIdentity p (fun _ : TowerConstantsImpl Φ s => n) K (Sum.inl o)
+def towerConstants_9 (n : ℕ) : idealMvPowerSeries K (fun _ : Option Φ => n) →ₐ[K] idealMvPowerSeries K fun _ : FrameCoordIndex Φ s => n :=
+  ev K _ fun o => aevalIdentity p (fun _ : FrameCoordIndex Φ s => n) K (Sum.inl o)
 
 variable {p} in
-theorem towerConstantsEqInl {n : ℕ} {S : Type} [CommRing S] [Algebra K S] (z : Pt p (TowerConstantsImpl Φ s) S)
+theorem towerConstantsEqInl {n : ℕ} {S : Type} [CommRing S] [Algebra K S] (z : Pt p (FrameCoordIndex Φ s) S)
     (X : idealMvPowerSeries K fun _ : Option Φ => n) : ev K _ z (towerConstants_9 p n X) = ev K _ (fun o => z (Sum.inl o)) X := by
   have h : (ev K _ z).comp (towerConstants_9 (s := s) p n) = ev K _ (fun o => z (Sum.inl o)) := by
     refine algHom_ext fun v => ?_
     simp only [AlgHom.comp_apply, towerConstants_9, depEqCoeff]
-    rw [DepWittVectorTheory.aevalIdentityIdentity (dep := fun _ : TowerConstantsImpl Φ s => n) (l := Sum.inl v.1.1) v.2, depEqCoeff]
+    rw [DepWittVectorTheory.aevalIdentityIdentity (dep := fun _ : FrameCoordIndex Φ s => n) (l := Sum.inl v.1.1) v.2, depEqCoeff]
     rfl
   exact DFunLike.congr_fun h X
 
@@ -267,15 +267,15 @@ variable {p} in
 theorem towerConstants_12 {n : ℕ} (hn : 0 < n) {X : idealMvPowerSeries K fun _ : Option Φ => n} {c : ℝ} (hX : X ∈ submoduleDep p _ K 1 c) :
     towerConstants_9 (s := s) p n X ∈ submoduleDep p _ K 1 c := by
   have h : aeval (fun v : elimInr (fun _ : Option Φ => n) =>
-      (aevalIdentity p (fun _ : TowerConstantsImpl Φ s => n) K (Sum.inl v.1.1)).coeff v.1.2) X ∈
-      (WittVectorDegrees.mvPolynomialInProof_14 K fun v : elimInr (fun _ : TowerConstantsImpl Φ s => n) => (p : ℤ) ^ v.1.2).F ⌊c * (p : ℝ) ^ (n - 1)⌋ := by
+      (aevalIdentity p (fun _ : FrameCoordIndex Φ s => n) K (Sum.inl v.1.1)).coeff v.1.2) X ∈
+      (WittVectorDegrees.mvPolynomialInProof_14 K fun v : elimInr (fun _ : FrameCoordIndex Φ s => n) => (p : ℤ) ^ v.1.2).F ⌊c * (p : ℝ) ^ (n - 1)⌋ := by
     refine WittVectorDegrees.MulCompatibleAddSubgroups.mvPolynomialLeSupport _ (WittVectorDegrees.monotoneMvPolynomial _) (fun a => by rw [MvPolynomial.algebraMap_eq]; exact WittVectorDegrees.mvPolynomialMembership _ a)
       (fun v : elimInr (fun _ : Option Φ => n) => (p : ℤ) ^ v.1.2) _ _ X (fun v _ => ?_) fun a ha => ?_
     · rw [DepWittVectorTheory.aevalIdentityIdentity v.2]
       exact WittVectorDegrees.mvPolynomialMembership_2 _ _
     · exact Int.le_floor.2 (by exact_mod_cast (finsuppIff p hn a c).1 (depIffSupport.1 hX a ha))
   have e : towerConstants_9 (s := s) p n X = aeval (fun v : elimInr (fun _ : Option Φ => n) =>
-      (aevalIdentity p (fun _ : TowerConstantsImpl Φ s => n) K (Sum.inl v.1.1)).coeff v.1.2) X := rfl
+      (aevalIdentity p (fun _ : FrameCoordIndex Φ s => n) K (Sum.inl v.1.1)).coeff v.1.2) X := rfl
   rw [e, depIffSupport]
   intro b hb
   rw [finsuppIff p hn]
@@ -283,12 +283,12 @@ theorem towerConstants_12 {n : ℕ} (hn : 0 < n) {X : idealMvPowerSeries K fun _
 
 variable {p 𝓜 κ} in
 theorem wittVectorEqTop (clear : PrimeCharPCondition_8) {n : ℕ} (hn : 0 < n) (c k : ℕ)
-    (H : idealMvPowerSeries (idealMvPowerSeries K fun _ : Φ => n) fun _ : TowerConstantsImpl Φ s => n)
+    (H : idealMvPowerSeries (idealMvPowerSeries K fun _ : Φ => n) fun _ : FrameCoordIndex Φ s => n)
     (hH : ∀ a, H.coeff a ∈ submoduleDep p _ K 1 c ∧ ((k : ℤ) * (p : ℤ) ^ (n - 1) < depInProof_2 p a → H.coeff a = 0)) :
-    ∃ R' : idealMvPowerSeries K (fun _ : TowerConstantsImpl Φ s => n), R' ∈ submoduleDep p _ K 1 (k + n * c : ℕ) ∧
+    ∃ R' : idealMvPowerSeries K (fun _ : FrameCoordIndex Φ s => n), R' ∈ submoduleDep p _ K 1 (k + n * c : ℕ) ∧
       ∀ (S : Type) [CommRing S] [Algebra K S] (v : Pt p Φ S) (u : Bool → (WittVector p S)ˣ),
-        ev K _ (κ.towerImpl 𝓜 v u) R' = ((v (𝓜.inv κ.top)).coeff 0 ^ p ^ (n - 1)) ^ (n * c) *
-          aevalTower (ev K _ v) (fun x => (κ.towerImpl 𝓜 v u x.1.1).coeff x.1.2) H := by
+        ev K _ (κ.evalPoint 𝓜 v u) R' = ((v (𝓜.inv κ.top)).coeff 0 ^ p ^ (n - 1)) ^ (n * c) *
+          aevalTower (ev K _ v) (fun x => (κ.evalPoint 𝓜 v u x.1.1).coeff x.1.2) H := by
   classical
   have hc := fun (h : idealMvPowerSeries K fun _ : Φ => n) (hh : h ∈ submoduleDep p _ K 1 c) => clear p K Φ n c h hn hh
   choose unpairPair hDegreeLeMul hSubalgebraEnd using hc
@@ -297,7 +297,7 @@ theorem wittVectorEqTop (clear : PrimeCharPCondition_8) {n : ℕ} (hn : 0 < n) (
       rw [finsuppIff p hn]
       by_contra h'
       exact mem_support_iff.1 ha ((hH a).2 (by exact_mod_cast not_le.1 h'))
-    have h1 : (monomial a 1 : idealMvPowerSeries K fun _ : TowerConstantsImpl Φ s => n) ∈ submoduleDep p _ K 1 k := by
+    have h1 : (monomial a 1 : idealMvPowerSeries K fun _ : FrameCoordIndex Φ s => n) ∈ submoduleDep p _ K 1 k := by
       rw [depIffSupport]
       intro b hb
       rw [support_monomial, if_neg one_ne_zero, Finset.mem_singleton] at hb
@@ -307,17 +307,17 @@ theorem wittVectorEqTop (clear : PrimeCharPCondition_8) {n : ℕ} (hn : 0 < n) (
       (depIffSupport.2 fun b hb => le_of_eq (depIffSupport_2.1 (hDegreeLeMul (H.coeff a) (hH a).1) b hb))
     simpa using mulMemDep h1 h2
   · intro S _ _ v u
-    have hm : ∀ (a : ProjectiveVarietiesCondition fun _ : TowerConstantsImpl Φ s => n) (r : idealMvPowerSeries K fun _ : Φ => n),
-        aevalTower (ev K _ v) (fun x => (κ.towerImpl 𝓜 v u x.1.1).coeff x.1.2) (monomial a r) =
-          ev K _ v r * ev K _ (κ.towerImpl 𝓜 v u) (monomial a 1) := fun a r => by
-      change eval₂ (ev K (fun _ : Φ => n) v).toRingHom (fun x : elimInr (fun _ : TowerConstantsImpl Φ s => n) =>
-        (κ.towerImpl 𝓜 v u x.1.1).coeff x.1.2) (monomial a r) = _
+    have hm : ∀ (a : ProjectiveVarietiesCondition fun _ : FrameCoordIndex Φ s => n) (r : idealMvPowerSeries K fun _ : Φ => n),
+        aevalTower (ev K _ v) (fun x => (κ.evalPoint 𝓜 v u x.1.1).coeff x.1.2) (monomial a r) =
+          ev K _ v r * ev K _ (κ.evalPoint 𝓜 v u) (monomial a 1) := fun a r => by
+      change eval₂ (ev K (fun _ : Φ => n) v).toRingHom (fun x : elimInr (fun _ : FrameCoordIndex Φ s => n) =>
+        (κ.evalPoint 𝓜 v u x.1.1).coeff x.1.2) (monomial a r) = _
       simp only [eval₂_monomial, ev, aeval_monomial, map_one, one_mul]
       rfl
     rw [map_sum]
     conv_rhs => rw [H.as_sum, map_sum, Finset.mul_sum]
     refine Finset.sum_congr rfl fun a _ => ?_
-    have e : (fun o : Option Φ => κ.towerImpl 𝓜 v u (Sum.inl o)) = fun o => o.elim 1 v * v (𝓜.inv κ.top) := rfl
+    have e : (fun o : Option Φ => κ.evalPoint 𝓜 v u (Sum.inl o)) = fun o => o.elim 1 v * v (𝓜.inv κ.top) := rfl
     rw [map_mul, towerConstantsEqInl, e, hSubalgebraEnd _ _ S (v (𝓜.inv κ.top)) v, hm]
     ring
 end Clear

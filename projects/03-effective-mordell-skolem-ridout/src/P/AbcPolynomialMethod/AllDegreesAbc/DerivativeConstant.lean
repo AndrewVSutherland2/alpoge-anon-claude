@@ -80,10 +80,10 @@ def CardComputableCondition (F : ℕ → ℕ) : Prop :=
     Fintype.card φ ≤ k → 0 < n → n ≤ k → s ≤ k → PairwiseIsCoprimeCondition ι κ φ n s k (F k) (F k)
 def ComputableConstantCCondition : Prop := ∃ F : ℕ → ℕ, Computable F ∧ CardCondition_5 F
 def ConstantCConstantHCondition : Prop := ∀ F : ℕ → ℕ, ArithmeticCondition_649 F → CardComputableCondition (constantC F)
-def ConstantHAbcStatementCondition : Prop := ∀ F : ℕ → ℕ, CardComputableCondition F → CardCondition_5 (constantH F)
-def AbcStatementTowerCondition_2 : Prop := ∀ n A : ℕ, AbcStatement.RelativeInequalityAt 1 (1 / (n + 1)) A → AbcStatement.NaturalInequalityAt (1 / (n + 1)) (3 ^ A : ℕ)
+def IntegerCriterionBudgetOfCoprimeBudget : Prop := ∀ F : ℕ → ℕ, CardComputableCondition F → CardCondition_5 (constantH F)
+def NaturalInequalityAtOfRelativeInequalityAt : Prop := ∀ n A : ℕ, AbcStatement.RelativeInequalityAt 1 (1 / (n + 1)) A → AbcStatement.NaturalInequalityAt (1 / (n + 1)) (3 ^ A : ℕ)
 
-theorem derivativeConstantInProof {D P : ℕ → ℕ} (hD : DepCardCondition_2 D) (hP : ConstantMCondition P) (h₁ : ConstantMConditionConstantMCondition) (h₂ : ConstantCConstantHCondition) (h₃ : ConstantHAbcStatementCondition) :
+theorem derivativeConstantInProof {D P : ℕ → ℕ} (hD : DepCardCondition_2 D) (hP : ConstantMCondition P) (h₁ : ConstantMConditionConstantMCondition) (h₂ : ConstantCConstantHCondition) (h₃ : IntegerCriterionBudgetOfCoprimeBudget) :
     CardCondition_5 (derivativeConstant D P) := h₃ _ (h₂ _ (h₁ D P hD hP))
 
 def BlockSizeComputableCondition : Prop := ∀ (blockSizeImpl : ℕ → ℕ) (cF : ℕ → ℕ → ℕ), Computable blockSizeImpl → Computable₂ cF → BlockSizeCardCondition blockSizeImpl → NumberFieldLmulCharpolyCondition cF →

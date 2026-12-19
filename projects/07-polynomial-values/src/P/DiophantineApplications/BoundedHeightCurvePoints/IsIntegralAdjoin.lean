@@ -114,7 +114,7 @@ private lemma logBound_39 {F : Type} [Field F] [NumberField F] {n : ℕ} (hn : 0
   linarith
 
 theorem isIntegralAdjoin_47 : DualConditionErrCondition := by
-  intro mvPolynomialDistinct K _ _ τ _ y f hf
+  intro argumentInProof_488 K _ _ τ _ y f hf
   classical
   have hint : IsIntegral (adjoin ℚ (Set.range y)) f := hf.isIntegral
   set p := minpoly (adjoin ℚ (Set.range y)) f with hp
@@ -126,7 +126,7 @@ theorem isIntegralAdjoin_47 : DualConditionErrCondition := by
     have h0 := minpoly.aeval (adjoin ℚ (Set.range y)) f
     rw [← hp, hmonImpl.as_sum] at h0
     simpa [a, Algebra.smul_def] using h0
-  obtain ⟨G, C, hC, hG⟩ := mvPolynomialDistinct K τ y ((Finset.range n).image a) fun g hg ↦ by
+  obtain ⟨G, C, hC, hG⟩ := argumentInProof_488 K τ y ((Finset.range n).image a) fun g hg ↦ by
     obtain ⟨i, -, rfl⟩ := Finset.mem_image.1 hg
     exact (p.coeff i).2
   refine ⟨G ∪ (Finset.range n).image a ∪ {f}, Real.log n + n * C,

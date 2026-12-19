@@ -11,19 +11,19 @@ namespace Arithmetic.CurveReduction
 open Arithmetic.V.EffectiveForm NumberField Polynomial AlgebraicFunctionFields.V FunctionFieldDifferentials
 open scoped Polynomial.Bivariate
 
-private theorem mulLePow_118 {G : ℕ → ℕ} (hG : ValuationCondition G) {g k i b : ℕ} (hgb : g ≤ G^[i] b) (hk : k ≤ G^[i] b) :
+private theorem mulLePow_118 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {g k i b : ℕ} (hgb : g ≤ G^[i] b) (hk : k ≤ G^[i] b) :
     8 * g - 8 ≤ G^[i + 5] b ∧ k * (8 * g - 8) ≤ G^[i + 5] b ∧ k * (8 * g - 8) ^ 2 ≤ G^[i + 5] b ∧
       (k * (8 * g - 8) ^ 2 + 1) * (8 * g - 8) ≤ G^[i + 7] b := by
-  have h8Impl : 8 * g ≤ G^[i + 3] b := hG.mulLeMax (hG.subalgebraBound (by norm_num)) (hG.up hgb (by omega))
+  have h8Impl : 8 * g ≤ G^[i + 3] b := hG.mul_le_iterate_succ (hG.subalgebraBound (by norm_num)) (hG.up hgb (by omega))
   have hPowEqOnePow : 8 * g - 8 ≤ G^[i + 3] b := hG.coordLeWithZero h8Impl
-  have hkkImpl : k * (8 * g - 8) ≤ G^[i + 4] b := hG.mulLeMax (hG.up hk (by omega)) hPowEqOnePow
-  have hsq : (8 * g - 8) ^ 2 ≤ G^[i + 4] b := hG.derivIdealSheafIterate_pow_le hPowEqOnePow (hG.subalgebraBound (i := i + 1) (by norm_num))
-  have hknImpl : k * (8 * g - 8) ^ 2 ≤ G^[i + 5] b := hG.mulLeMax (hG.up hk (by omega)) hsq
+  have hkkImpl : k * (8 * g - 8) ≤ G^[i + 4] b := hG.mul_le_iterate_succ (hG.up hk (by omega)) hPowEqOnePow
+  have hsq : (8 * g - 8) ^ 2 ≤ G^[i + 4] b := hG.pow_le_iterate_succ hPowEqOnePow (hG.subalgebraBound (i := i + 1) (by norm_num))
+  have hknImpl : k * (8 * g - 8) ^ 2 ≤ G^[i + 5] b := hG.mul_le_iterate_succ (hG.up hk (by omega)) hsq
   have h1 : k * (8 * g - 8) ^ 2 + 1 ≤ G^[i + 6] b := hG.succLeCastSucc hknImpl
-  exact ⟨hG.up hPowEqOnePow (by omega), hG.up hkkImpl (by omega), hknImpl, hG.mulLeMax h1 (hG.up hPowEqOnePow (by omega))⟩
+  exact ⟨hG.up hPowEqOnePow (by omega), hG.up hkkImpl (by omega), hknImpl, hG.mul_le_iterate_succ h1 (hG.up hPowEqOnePow (by omega))⟩
 
 private theorem unfoldLtSuccIff {F : Type} [Field F] [NumberField F] {K : Type} [Field K] [Algebra F K]
-    {J : ℝ} {x y u v : K} {G : ℕ → ℕ} (hG : ValuationCondition G) {m b D n : ℕ}
+    {J : ℝ} {x y u v : K} {G : ℕ → ℕ} (hG : IsGrowthFunction G) {m b D n : ℕ}
     (hu : SizeMaxSizeCondition F J x y (G^[m] b) u) (hvImpl : SizeMaxSizeCondition F J x y (G^[m] b) v)
     (hD : D ≤ G^[m] b) (hn : n ≤ G^[m] b) (t : Fin (D + 1) × Fin n) :
     SizeMaxSizeCondition F J x y (G^[m + 2] b) (subringInProof_172 D n u v t) := by
@@ -38,7 +38,7 @@ namespace BaseRedAlgebraMapOnFunData
 variable {g d c : ℕ} {X : BaseRedAlgebraMapOnFunData g d} {J : ℝ} {e : Fin (corollariesLogCotangent g d) → X.K}
   {la : Fin 3 → Fin (corollariesLogCotangent g d) → Fin (c + 1)} {E : X.F[X][Y]} {G : ℕ → ℕ} {i b : ℕ}
 
-theorem MemBijectiveKerSmallAevalAevalData.cardIdentity_34 (hG : ValuationCondition G) {ι : Type*} [Fintype ι] {k : ℕ} {t : ι → X.F} {f : ι → X.K}
+theorem MemBijectiveKerSmallAevalAevalData.cardIdentity_34 (hG : IsGrowthFunction G) {ι : Type*} [Fintype ι] {k : ℕ} {t : ι → X.F} {f : ι → X.K}
     (hι : Nat.card ι ≤ G^[i] b) (ht : ∀ a, (sizeMax X.F J).size (t a) ≤ G^[i] b)
     (hf : ∀ a, X.MemBijectiveKerSmallAevalAevalData J e la k (G^[i] b) (f a)) :
     X.MemBijectiveKerSmallAevalAevalData J e la k (G^[i + 2] b) (∑ a, t a • f a) := by
@@ -47,7 +47,7 @@ theorem MemBijectiveKerSmallAevalAevalData.cardIdentity_34 (hG : ValuationCondit
   simp only [smul_div_assoc]
   exact SizeMaxSizeCondition.cardIdentity_34 hG hι ht fun a => (hf a).small
 
-variable (hG : ValuationCondition G) (hg : 2 ≤ g) (hgb : g ≤ G^[i] b) (hd : d ≤ G^[i] b) (hc : c ≤ G^[i] b) (he : X.SpanEqSubmoduleSpanReductionData J e)
+variable (hG : IsGrowthFunction G) (hg : 2 ≤ g) (hgb : g ≤ G^[i] b) (hd : d ≤ G^[i] b) (hc : c ≤ G^[i] b) (he : X.SpanEqSubmoduleSpanReductionData J e)
   (hE : X.AlgebraMapMapRingHomCondition e la E)
 include hG hg hgb hd hc he hE
 
@@ -69,10 +69,10 @@ theorem AlgebraMapMapRingHomCondition.laInProof_5 {la' : Fin 3 → Fin (corollar
     have hq' := SizeMaxSizeCondition.pow hG hq (hG.up hkkImpl (by omega))
     have hm' : SizeMaxSizeCondition X.F J (arithmeticInProof_6 (arithmeticInProof_11 e la)) (arithmeticInProof_10 (arithmeticInProof_11 e la)) (G^[i + 34 + 1] b)
         (subringInProof_172 _ _ (arithmeticInProof_6 (arithmeticInProof_11 e la)) (arithmeticInProof_10 (arithmeticInProof_11 e la)) t) :=
-      hm.mono (hG.powLeSize (by omega) le_rfl)
+      hm.mono (hG.iterate_mono (by omega) le_rfl)
     have hdivImpl := SizeMaxSizeCondition.evalLePow hG hm' hq'
     simp only [elimAevalAeval, Sum.elim_inl]
-    exact hdivImpl.mono (hG.powLeSize (by omega) le_rfl)
+    exact hdivImpl.mono (hG.iterate_mono (by omega) le_rfl)
   · have hx := AlgebraMapMapRingHomCondition.laInProof_2 hG hg hgb hd hc he hE hc la'
     have hy := AlgebraMapMapRingHomCondition.laInProof_3 hG hg hgb hd hc he hE hc la'
     have hm := unfoldLtSuccIff hG hx hy (hG.up hknImpl (by omega)) (hG.up h8Impl (by omega)) t
@@ -84,14 +84,14 @@ theorem AlgebraMapMapRingHomCondition.laInProof_5 {la' : Fin 3 → Fin (corollar
     have hq' := SizeMaxSizeCondition.pow hG hq (hG.up hkkImpl (by omega))
     have hm' : SizeMaxSizeCondition X.F J (arithmeticInProof_6 (arithmeticInProof_11 e la)) (arithmeticInProof_10 (arithmeticInProof_11 e la)) (G^[i + 100 + 1] b)
         (subringInProof_172 _ _ (arithmeticInProof_6 (arithmeticInProof_11 e la')) (arithmeticInProof_10 (arithmeticInProof_11 e la')) t) :=
-      hm.mono (hG.powLeSize (by omega) le_rfl)
+      hm.mono (hG.iterate_mono (by omega) le_rfl)
     have hMLeR_2 := SizeMaxSizeCondition.mul hG hm' hr'
     have hq'' : SizeMaxSizeCondition X.F J (arithmeticInProof_6 (arithmeticInProof_11 e la)) (arithmeticInProof_10 (arithmeticInProof_11 e la)) (G^[i + 101 + 1] b)
         ((Polynomial.aevalAeval (arithmeticInProof_6 (arithmeticInProof_11 e la')) (arithmeticInProof_10 (arithmeticInProof_11 e la')) (derivative E')) ^
-          (k * (8 * g - 8))) := hq'.mono (hG.powLeSize (by omega) le_rfl)
+          (k * (8 * g - 8))) := hq'.mono (hG.iterate_mono (by omega) le_rfl)
     have hdivImpl := SizeMaxSizeCondition.evalLePow hG hMLeR_2 hq''
     simp only [elimAevalAeval, Sum.elim_inr]
-    exact (SizeMaxSizeCondition.existsCharZeroIsAlgClosed hdivImpl).mono (hG.powLeSize (by omega) le_rfl)
+    exact (SizeMaxSizeCondition.existsCharZeroIsAlgClosed hdivImpl).mono (hG.iterate_mono (by omega) le_rfl)
 
 theorem AlgebraMapMapRingHomCondition.linearIndependentEqBijectiveKer {la' : Fin 3 → Fin (corollariesLogCotangent g d) → Fin (c + 1)} {E' : X.F[X][Y]}
     (hEImpl : X.AlgebraMapMapRingHomCondition e la' E') (hcov : X.ElimCondition_2 e la la' E E') {k : ℕ} (hk₂ : 2 ≤ k) (hk : k ≤ G^[i] b) :
@@ -104,7 +104,7 @@ theorem AlgebraMapMapRingHomCondition.linearIndependentEqBijectiveKer {la' : Fin
   have hcardImpl : Nat.card (SubringCarrier_2 g k) ≤ G^[i + 106] b := by
     rw [Nat.card_eq_fintype_card]
     simp only [Fintype.card_sum, Fintype.card_prod, Fintype.card_fin]
-    exact hG.up (hG.add_memInProof hcard hcard) (by omega)
+    exact hG.up (hG.add_le_iterate_succ hcard hcard) (by omega)
   obtain ⟨z, hz, hrel⟩ := TranscendentalTranscendentalMonic.sumIffSubmodule_2 hG hE.fieldIdentity_2 submoduleSpanInProof_53
     (u := elimAevalAeval e la la' E E' k) hcardImpl hf
   have hα : Nat.card (Fin (k * (8 * g - 8) ^ 2 + 1) × Fin (8 * g - 8)) ≤ G^[i + 106 + 22] b := by
@@ -113,7 +113,7 @@ theorem AlgebraMapMapRingHomCondition.linearIndependentEqBijectiveKer {la' : Fin
   have hw : ∀ a, SizeMaxSizeCondition X.F J (arithmeticInProof_6 (arithmeticInProof_11 e la)) (arithmeticInProof_10 (arithmeticInProof_11 e la)) (G^[i + 106 + 22 + 2] b)
       (∑ t, z a (Sum.inl t) • elimAevalAeval e la la' E E' k (Sum.inl t)) := fun a =>
     SizeMaxSizeCondition.cardIdentity_34 hG hα (fun t => hz a (Sum.inl t))
-      fun t => (hf (Sum.inl t)).mono (hG.powLeSize (by omega) le_rfl)
+      fun t => (hf (Sum.inl t)).mono (hG.iterate_mono (by omega) le_rfl)
   set u : SubringCarrier_2 g k → X.K := fun a => (∑ t, z a (Sum.inl t) • elimAevalAeval e la la' E E' k (Sum.inl t)) *
     derivationRatFunc X.F X.x (arithmeticInProof_6 (arithmeticInProof_11 e la)) ^ k with hu
   have polynomialPadicAlgCl_2 : Submodule.span X.F (Set.range u) = X.bijectiveKer k := submoduleEqBijectiveKer hg hE hEImpl hcov (by omega) z hrel
@@ -125,7 +125,7 @@ theorem AlgebraMapMapRingHomCondition.linearIndependentEqBijectiveKer {la' : Fin
   · rw [← polynomialPadicAlgCl_2, ← hspImpl]
     exact Submodule.subset_span ⟨a, rfl⟩
   · simp only [Function.comp_apply, hu, mul_div_cancel_right₀ _ hD]
-    exact (hw (matrixMorGt a)).mono (hG.powLeSize (by omega) le_rfl)
+    exact (hw (matrixMorGt a)).mono (hG.iterate_mono (by omega) le_rfl)
 
 end BaseRedAlgebraMapOnFunData
 

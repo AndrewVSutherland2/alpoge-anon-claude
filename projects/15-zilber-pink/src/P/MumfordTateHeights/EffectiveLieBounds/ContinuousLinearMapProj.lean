@@ -60,7 +60,7 @@ theorem mulLeCard_4 {a b : Type} {A : Matrix a ι ℤ} {B : Matrix ι b ℤ} {x 
   (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_card_nsmul _ _ _ fun l _ => (abs_mul _ _).trans_le
     (mul_le_mul (h i l) (h' l j) (abs_nonneg _) ((abs_nonneg _).trans (h i l))))
 
-theorem continuousLinearMapProj (l1 : coefficientNormImpl) : MatrixContainsSpecialLinearCondition := fun g r => by
+theorem continuousLinearMapProj (l1 : ComplexStructureFacts) : MatrixContainsSpecialLinearCondition := fun g r => by
   classical
   obtain ⟨n, hn⟩ : ∃ n, Fintype.card (idealMvPowerSeries_2 g × Fin r) = n := ⟨_, rfl⟩
   refine ⟨(n.factorial + (n + (n + 1 + 1)) * n) * 2, fun τ hτ B Y hB hJImpl => ?_⟩

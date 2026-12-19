@@ -10,7 +10,7 @@ open Real
 theorem hLeLog {p A d h P R D : ℝ} (hd : 1 ≤ d) (hA : 10 ^ 30 * d ^ 7 ≤ A)
     (hp : A ^ 600 < p) (hh : 0 ≤ h) (carrierInProof_15 : h + 1 ≤ 3600 * (1 + A * (1 + D)) * log p)
     (hdisc : D ≤ d * R + d ^ 2 * log d)
-    (isDedekindDomainHeightOneSpectrum_8 : R ≤ log (6 * p) + d * P + 2 * d ^ 2 * log p +
+    (argumentInProof_385 : R ≤ log (6 * p) + d * P + 2 * d ^ 2 * log p +
       10 ^ 33 * d ^ 6 * (h + log p ^ 3) / p ^ (1 / 4 : ℝ))
     (valuationWithZero_4 : P ≤ 2 / (p + 1) * h + 80) : h ≤ 10 ^ 6 * A * d ^ 3 * log p ^ 2 := by
   obtain ⟨hLogLeSubOneOfPos_2, hL1Impl, -, hq⟩ := powLtLog hd hA hp
@@ -61,7 +61,7 @@ theorem hLeLog {p A d h P R D : ℝ} (hd : 1 ≤ d) (hA : 10 ^ 30 * d ^ 7 ≤ A)
     linarith [show 2 / q * h = 2 * (h / q) by ring]
   have hE : 10 ^ 33 * d ^ 6 * (h + L ^ 3) / q = 10 ^ 33 * d ^ 6 * X + 10 ^ 33 * d ^ 6 * Y := by
     rw [hX, hY]; ring
-  rw [hE] at isDedekindDomainHeightOneSpectrum_8
+  rw [hE] at argumentInProof_385
   have hRb : R ≤ (5 + L) + d * (2 * X + 80) + 2 * d ^ 2 * L + 10 ^ 33 * d ^ 6 * X +
       10 ^ 33 * d ^ 6 * Y := by
     have := mul_le_mul_of_nonneg_left (valuationWithZero_4.trans (by linarith : 2 / (p + 1) * h + 80 ≤ 2 * X + 80)) hd0Impl

@@ -30,7 +30,7 @@ private theorem algOfSizeIff {τ τ' K : Type} [CommRing K] (e : τ ≃ τ') {y 
     funext o
     cases o <;> simp
 
-theorem aevalNeZero_6 {G G' : ℕ → ℕ} (hG : ValuationCondition G) (logMax_19 : CharZeroCardCondition_2 G G') (S : UltrafilterTendstoTendstoCharZero) {g : ℕ} {θ : S.k}
+theorem aevalNeZero_6 {G G' : ℕ → ℕ} (hG : IsGrowthFunction G) (logMax_19 : CharZeroCardCondition_2 G G') (S : UltrafilterTendstoTendstoCharZero) {g : ℕ} {θ : S.k}
     (hS : S.GenCardCondition g θ) {ι' : Type} {σ : ι' → MvPolynomial (Fin (S.r + 1)) S.k} (sizedInProof_31 : ∀ i, Sized g θ (σ i))
     {o : Fin (S.r + 1)} {x : Fin (S.r + 1) → S.E} (hx : S.ω.AevalCondition o x) (aevalInProof_84 : ∀ i, aeval x (σ i) = 0) {g₀ : ℕ}
     (hg₀ : g ≤ g₀) :

@@ -14,26 +14,26 @@ open FlatHyperfilterLeAtTopTheory
 
 variable {F : Flat} {I : Finset BinaryIndex} {x : PartitionPath BinaryIndex} {b ε δ : ℝ}
 
-private theorem evalIffEqZero_2 (hF : F.IsPositivelyHomogeneous) (hδ : 0 ≤ δ) (Ξ j : ℕ) : ((cMFieldProperties F I x b ε Ξ j).evalIff δ).mvPolynomialInProof_4 F = 0 := by
+private theorem evalIffEqZero_2 (hF : F.IsPositivelyHomogeneous) (hδ : 0 ≤ δ) (Ξ j : ℕ) : ((normalizedSampleFamily F I x b ε Ξ j).rescale δ).flatValue F = 0 := by
   rw [evalIffEqMvPolynomial F hF hδ, recInlIdentity, mvPolynomialIdentity_114, add_neg_cancel, mul_zero]
 
-private theorem evalIffNeZero {Ξ j : ℕ} [Nonempty (UniformDyadicSample I j)] {u : mvPolynomialMatrix (UniformDyadicSample I j)} (hu : ∃ ω, u.T ω ≠ 0) (s : ℝ) :
-    (evalEqZero s ((cMFieldProperties F I x b ε Ξ j).evalIff δ) u).T ≠ 0 := by
+private theorem evalIffNeZero {Ξ j : ℕ} [Nonempty (UniformDyadicSample I j)] {u : PlanarTensorFamily (UniformDyadicSample I j)} (hu : ∃ ω, u.T ω ≠ 0) (s : ℝ) :
+    (normalizedDiagPairing s ((normalizedSampleFamily F I x b ε Ξ j).rescale δ) u).T ≠ 0 := by
   have h := recInlNeZero (cMFieldProperties_10 I x ε Ξ j) (ackBound (valuationBound_22 I x) b Ξ) (δ := 1) (h := ε) (valueNeZero_76 x) hu s
   rw [recInlIdentity]
   exact h
 
 private theorem evalIffBound_4 (hF : F.IsPositivelyHomogeneous) (hδ : 0 ≤ δ) {Ξ j : ℕ} [Nonempty (UniformDyadicSample I j)] (s a : ℝ) :
-    (evalEqZero s ((cMFieldProperties F I x b ε Ξ j).evalIff δ) ((cMFieldProperties_2 I j x).evalIff a)).zMod_7 F ≤
-      (evalEqZero s (mvPolynomialMatrix.subInProof_9 _) ((cMFieldProperties_2 I j x).evalIff a)).zMod_7 F := by
-  have h := zModBound_11 F s (τ := (cMFieldProperties F I x b ε Ξ j).evalIff δ) (u := (cMFieldProperties_2 I j x).evalIff a)
+    (normalizedDiagPairing s ((normalizedSampleFamily F I x b ε Ξ j).rescale δ) ((sampleFamily I j x).rescale a)).flatValue F ≤
+      (normalizedDiagPairing s (PlanarTensorFamily.subInProof_9 _) ((sampleFamily I j x).rescale a)).flatValue F := by
+  have h := zModBound_11 F s (τ := (normalizedSampleFamily F I x b ε Ξ j).rescale δ) (u := (sampleFamily I j x).rescale a)
     (evalIffNeZero (valueNeZero_76 x) s) (valueNeZero_76 x) (evalIffNeZero valueNeZero_43 0)
   rwa [evalIffEqZero_2 hF hδ, add_zero] at h
 
 theorem evalIffEqZero (hF : F.IsPositivelyHomogeneous) (hδ : 0 ≤ δ) (Ξ : ℕ) {j : ℕ} (hj : #I ≤ j) :
-    ((cMFieldProperties F I x b ε Ξ j).evalIff δ).mvPolynomialInProof_4 F = 0 := evalIffEqZero_2 hF hδ Ξ j
+    ((normalizedSampleFamily F I x b ε Ξ j).rescale δ).flatValue F = 0 := evalIffEqZero_2 hF hδ Ξ j
 
-theorem idealMembershipLeAdd (hε : 0 ≤ ε) (Ξ : ℕ) : ∀ᶠ j in atTop, (cMFieldProperties F I x b ε Ξ j).idealMembership ≤ 2 + ε := by
+theorem idealMembershipLeAdd (hε : 0 ≤ ε) (Ξ : ℕ) : ∀ᶠ j in atTop, (normalizedSampleFamily F I x b ε Ξ j).labelRadius ≤ 2 + ε := by
   filter_upwards [(tendstoGtEvalIff I x (a := (1 + ε) * Ξ) (by positivity)).eventually_le_const one_pos,
     eventually_ge_atTop #I] with j h1 h2
   have := UniformDyadicSample.nonempty_of_isPushforward h2
@@ -42,27 +42,27 @@ theorem idealMembershipLeAdd (hε : 0 ≤ ε) (Ξ : ℕ) : ∀ᶠ j in atTop, (c
   exact h3.trans (by linarith)
 
 private theorem zModLeEvalIff (hF : F.IsPositivelyHomogeneous) (hδ : δ ∈ Set.Ioc (0 : ℝ) 1) {Ξ j : ℕ} [Nonempty (UniformDyadicSample I j)] :
-    (evalEqZero 1 (cMFieldProperties F I x b ε Ξ j) (mvPolynomialMatrix.subInProof_9 _)).zMod_7 F ≤
-      (evalEqZero 1 ((cMFieldProperties F I x b ε Ξ j).evalIff δ) (mvPolynomialMatrix.subInProof_9 _)).zMod_7 F := by
+    (normalizedDiagPairing 1 (normalizedSampleFamily F I x b ε Ξ j) (PlanarTensorFamily.subInProof_9 _)).flatValue F ≤
+      (normalizedDiagPairing 1 ((normalizedSampleFamily F I x b ε Ξ j).rescale δ) (PlanarTensorFamily.subInProof_9 _)).flatValue F := by
   have conv := evalIffBound_3 F (evalIffNeZero (F := F) (x := x) (b := b) (ε := ε) (δ := δ) (Ξ := Ξ)
     (valueNeZero_43 (A := UniformDyadicSample I j)) 0) 0 1 δ δ ⟨hδ.1.le, hδ.2⟩
-  have sc := evalIffEqZMod F hF 1 hδ.1.le (cMFieldProperties F I x b ε Ξ j) (mvPolynomialMatrix.subInProof_9 _)
-  have h0 : (evalEqZero 0 ((cMFieldProperties F I x b ε Ξ j).evalIff δ) (mvPolynomialMatrix.subInProof_9 _)).zMod_7 F = 0 := evalIffEqZero_2 hF hδ.1.le Ξ j
+  have sc := evalIffEqZMod F hF 1 hδ.1.le (normalizedSampleFamily F I x b ε Ξ j) (PlanarTensorFamily.subInProof_9 _)
+  have h0 : (normalizedDiagPairing 0 ((normalizedSampleFamily F I x b ε Ξ j).rescale δ) (PlanarTensorFamily.subInProof_9 _)).flatValue F = 0 := evalIffEqZero_2 hF hδ.1.le Ξ j
   simp only [evalIffIdentity_6, mul_zero, zero_add] at conv sc
   rw [sc, h0, mul_zero, zero_add] at conv
   exact le_of_mul_le_mul_left conv hδ.1
 
 theorem elimDistinctLeEvalIff (hF : F.IsPositivelyHomogeneous) (hx : TagCondition I x) (hσ : 0 < valuationBound_22 I x) (hvImpl : FlatTendstoElimDistinctUltrafilter F I x) (hε : 0 < ε)
     (hδ : δ ∈ Set.Ioc (0 : ℝ) 1) {p : ℝ} (hp : p < (1 - gaussianRealReal_2 (valuationBound_22 I x) b) ^ (1 + ε)) :
-    ∀ᶠ Ξ in atTop, ∀ᶠ j in (elimDistinct : Filter ℕ), p ≤ (evalEqZero 1 ((cMFieldProperties F I x b ε Ξ j).evalIff δ) (mvPolynomialMatrix.subInProof_9 _)).ex F 1 := by
+    ∀ᶠ Ξ in atTop, ∀ᶠ j in (elimDistinct : Filter ℕ), p ≤ (normalizedDiagPairing 1 ((normalizedSampleFamily F I x b ε Ξ j).rescale δ) (PlanarTensorFamily.subInProof_9 _)).ex F 1 := by
   rcases le_or_gt p 0 with hp0 | hp0
-  · exact .of_forall fun _ => .of_forall fun _ => hp0.trans (kroneckerMapTraceEnd.valueNonneg_16 F _ _)
+  · exact .of_forall fun _ => .of_forall fun _ => hp0.trans (WeightedLabelledTensor.valueNonneg_16 F _ _)
   have hl : 0 < 1 + ε := by positivity
   have hΦ := sub_pos.2 (oneStrictBound_10 hσ b)
-  have differentiableOnEqExp : Real.log p / (1 + ε) < Real.log (1 - gaussianRealReal_2 (valuationBound_22 I x) b) := by
+  have argumentInProof_397 : Real.log p / (1 + ε) < Real.log (1 - gaussianRealReal_2 (valuationBound_22 I x) b) := by
     rw [div_lt_iff₀' hl, ← Real.log_rpow hΦ]
     exact Real.log_lt_log hp0 hp
-  obtain ⟨t, ht1Impl, ht2Impl⟩ := exists_between differentiableOnEqExp
+  obtain ⟨t, ht1Impl, ht2Impl⟩ := exists_between argumentInProof_397
   have hm : Real.log p < (1 + ε) * Real.log (Real.exp t) := by rwa [Real.log_exp, ← div_lt_iff₀' hl]
   filter_upwards [elimDistinctLeZMod hF hx.1.1 hσ hvImpl hε (Real.exp_pos t) ((Real.lt_log_iff_exp_lt hΦ).1 ht2Impl) hm] with Ξ powerSeriesCoeff_13
   filter_upwards [powerSeriesCoeff_13, valuationBoundFilter I] with j h1 h2
@@ -71,11 +71,11 @@ theorem elimDistinctLeEvalIff (hF : F.IsPositivelyHomogeneous) (hx : TagConditio
 
 private theorem elimDistinctLeM (hF : F.IsPositivelyHomogeneous) (hx : x.IsFinitelySupportedFiltration) (hσ : 0 < valuationBound_22 I x) (hvImpl : FlatTendstoElimDistinctUltrafilter F I x) (hε : 0 < ε)
     (hδ : 0 < δ) {y m : ℝ} (hy0 : 0 ≤ y) (hm : y * b < m) : ∀ᶠ Ξ in atTop, ∀ᶠ j in (elimDistinct : Filter ℕ),
-      (evalEqZero δ ((cMFieldProperties F I x b ε Ξ j).evalIff δ) ((cMFieldProperties_2 I j x).evalIff y)).zMod_7 F ≤ m := by
+      (normalizedDiagPairing δ ((normalizedSampleFamily F I x b ε Ξ j).rescale δ) ((sampleFamily I j x).rescale y)).flatValue F ≤ m := by
   obtain ⟨C, hC⟩ := atTopLeLog (b := b) hF hx hσ hvImpl hε
   have hinv := tendsto_inv_atTop_nhds_zero_nat (𝕜 := ℝ)
-  have differentiableOnEqExp := Real.isLittleO_log_id_atTop.tendsto_div_nhds_zero.comp tendsto_natCast_atTop_atTop
-  have equationInProof := (((differentiableOnEqExp.add (hinv.const_mul (C / ε))).const_add b).const_mul y).eventually_lt_const
+  have argumentInProof_397 := Real.isLittleO_log_id_atTop.tendsto_div_nhds_zero.comp tendsto_natCast_atTop_atTop
+  have equationInProof := (((argumentInProof_397.add (hinv.const_mul (C / ε))).const_add b).const_mul y).eventually_lt_const
     (u := m) (by simpa using hm)
   have hbig := (tendsto_natCast_atTop_atTop.const_mul_atTop (mul_pos hδ hε)).eventually_ge_atTop y
   filter_upwards [hC, equationInProof, hbig, eventually_gt_atTop 0] with Ξ h1 h2 h3 h4
@@ -97,7 +97,7 @@ private theorem elimDistinctLeM (hF : F.IsPositivelyHomogeneous) (hx : x.IsFinit
     rw [hθ]
     field_simp
     ring
-  have sc := evalIffEqZMod F hF 1 hδ.le (cMFieldProperties F I x b ε Ξ j) ((cMFieldProperties_2 I j x).evalIff (ε * Ξ))
+  have sc := evalIffEqZMod F hF 1 hδ.le (normalizedSampleFamily F I x b ε Ξ j) ((sampleFamily I j x).rescale (ε * Ξ))
   rw [mul_one, evalIffIdentity] at sc
   rw [hs, ha, sc] at conv
   have low := mul_le_mul_of_nonneg_left
@@ -108,7 +108,7 @@ private theorem elimDistinctLeM (hF : F.IsPositivelyHomogeneous) (hx : x.IsFinit
 theorem elimDistinctLeP (hF : F.IsPositivelyHomogeneous) (hx : TagCondition I x) (hσ : 0 < valuationBound_22 I x) (hvImpl : FlatTendstoElimDistinctUltrafilter F I x) (hε : 0 < ε)
     (hδ : δ ∈ Set.Ioc (0 : ℝ) 1) {y : ℝ} (hy0 : 0 ≤ y) {p : ℝ} (hp : Real.exp (y * b) < p) :
     ∀ᶠ Ξ in atTop, ∀ᶠ j in (elimDistinct : Filter ℕ),
-      (evalEqZero 1 ((cMFieldProperties F I x b ε Ξ j).evalIff δ) (cMFieldProperties_2 I j (aevalIffEvalIff x y))).ex F 1 ≤ p := by
+      (normalizedDiagPairing 1 ((normalizedSampleFamily F I x b ε Ξ j).rescale δ) (sampleFamily I j (aevalIffEvalIff x y))).ex F 1 ≤ p := by
   have hp0 := (Real.exp_pos _).trans hp
   obtain ⟨m, hm1, hm2Impl⟩ := exists_between ((Real.lt_log_iff_exp_lt hp0).2 hp)
   set K := y ^ 2 * valuationBound_22 I x ^ 2 / 2 / δ + 1 with hK
@@ -134,9 +134,9 @@ theorem elimDistinctLeP (hF : F.IsPositivelyHomogeneous) (hx : TagCondition I x)
     ring
   have ha : (1 - θ) * y + θ * y = y := by ring
   rw [hs, ha] at conv
-  have isOpenMemTarget := mul_le_mul_of_nonneg_left h1 (sub_nonneg.2 hθ.2)
+  have argumentInProof_479 := mul_le_mul_of_nonneg_left h1 (sub_nonneg.2 hθ.2)
   have signIdentity := mul_le_mul_of_nonneg_left ((evalIffBound_4 (b := b) (ε := ε) (Ξ := Ξ) hF hδ.1.le S y).trans h3.le) hθ.1.le
-  refine (kroneckerMapTraceEnd.ZXCondition.sumLeCard F (matrixInProof_132 (mvPolynomialMatrix.ZXCondition.reflImpl _) (eqvEvalIff hx.1.1 hy0).1) one_pos).trans ?_
+  refine (WeightedLabelledTensor.ZXCondition.sumLeCard F (matrixInProof_132 (PlanarTensorFamily.ZXCondition.reflImpl _) (eqvEvalIff hx.1.1 hy0).1) one_pos).trans ?_
   rw [expIdentity_7 F (evalIffNeZero (by exact valueNeZero_76 x) 1), div_one, ← Real.le_log_iff_exp_le hp0]
   linarith
 

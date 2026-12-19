@@ -106,7 +106,7 @@ private theorem wittVectorAlgebraMap_3 {γ σ ν ζ φ : Type} [Nonempty φ] {�
     have := congrArg cc hu
     rw [map_mul, h0, zero_mul, map_one] at this
     exact zero_ne_one this
-  have hEvalDerivationEqZero : cc ((𝒜.W.map χ).eval ϑ) ≠ 0 := by
+  have argumentInProof_410 : cc ((𝒜.W.map χ).eval ϑ) ≠ 0 := by
     rw [Polynomial.eval_map, Polynomial.hom_eval₂, hlev]
     have e1 : cc ∘ c' = algebraMap (ResidueGeometry.PrimeFieldClosure p) Ω ∘ fun g => (c g).coeff 0 :=
       funext fun g => WittVector.map_coeff _ _ _
@@ -115,7 +115,7 @@ private theorem wittVectorAlgebraMap_3 {γ σ ν ζ φ : Type} [Nonempty φ] {�
       (by rintro (l | l) <;> simp) (fun g => (c g).coeff 0) 𝒜.W 𝒜.monic
   have hValueNonneg_21 : cc ((∏ i, (X - C (Θ i))).eval ϑ * u) ≠ 0 := by
     rw [← hW, map_mul]
-    exact mul_ne_zero hEvalDerivationEqZero hu0
+    exact mul_ne_zero argumentInProof_410 hu0
   have hu' : u * (derivative (∏ i, (X - C (Θ i)))).eval ϑ = 1 := by rw [← hW]; exact hu
   obtain ⟨hε, hcoefImpl, hexpImpl⟩ := minpolyDistinct (WittVector p Ω) 𝒜.W.natDegree Θ ϑ u hu'
     fun h0 => hValueNonneg_21 (by rw [h0, map_zero])

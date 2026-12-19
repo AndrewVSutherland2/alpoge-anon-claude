@@ -2,55 +2,55 @@ import P.DiophantineApplications.DirectionalValuations.ToAddOfLex
 
 noncomputable section
 namespace Arithmetic.PadicValuationGraphs
-open Arithmetic.FourTermSeventhPowers Classical
+open Arithmetic.ValuationComplexes Classical
 namespace baseSubalgebra
 
 theorem xEqMultiplicative (x : Γ) (hx : x ≠ 0) :
-    x = ((Multiplicative.ofAdd (toLex (logLeNatAbs x, -primrecSucc x)) : Multiplicative (ℝ ×ₗ ℤ)) : Γ) := by
-  unfold logLeNatAbs primrecSucc
+    x = ((Multiplicative.ofAdd (toLex (logSize x, -ord x)) : Multiplicative (ℝ ×ₗ ℤ)) : Γ) := by
+  unfold logSize ord
   rw [dif_neg hx, dif_neg hx, neg_neg]
   conv_lhs => rw [← WithZero.coe_unzero hx]
   rfl
 
 theorem multiplicativeEqR_3 (r : ℝ) (n : ℤ) :
-    logLeNatAbs ((Multiplicative.ofAdd (toLex (r, n)) : Multiplicative (ℝ ×ₗ ℤ)) : Γ) = r := by
-  unfold logLeNatAbs
+    logSize ((Multiplicative.ofAdd (toLex (r, n)) : Multiplicative (ℝ ×ₗ ℤ)) : Γ) = r := by
+  unfold logSize
   rw [dif_neg WithZero.coe_ne_zero]
   rfl
 
 theorem primrecSuccIdentity_64 (r : ℝ) (n : ℤ) :
-    primrecSucc ((Multiplicative.ofAdd (toLex (r, n)) : Multiplicative (ℝ ×ₗ ℤ)) : Γ) = -n := by
-  unfold primrecSucc
+    ord ((Multiplicative.ofAdd (toLex (r, n)) : Multiplicative (ℝ ×ₗ ℤ)) : Γ) = -n := by
+  unfold ord
   rw [dif_neg WithZero.coe_ne_zero]
   rfl
 
 theorem mulEqPrimrecSucc {x y : Γ} (hx : x ≠ 0) (hy : y ≠ 0) :
-    logLeNatAbs (x * y) = logLeNatAbs x + logLeNatAbs y ∧ primrecSucc (x * y) = primrecSucc x + primrecSucc y := by
+    logSize (x * y) = logSize x + logSize y ∧ ord (x * y) = ord x + ord y := by
   rw [xEqMultiplicative x hx, xEqMultiplicative y hy, ← WithZero.coe_mul, ← ofAdd_add, ← toLex_add]
   simp only [Prod.mk_add_mk, multiplicativeEqR_3, primrecSuccIdentity_64]
   exact ⟨trivial, by ring⟩
 
 theorem primrecSuccIff_4 {x y : Γ} (hx : x ≠ 0) (hy : y ≠ 0) :
-    x ≤ y ↔ logLeNatAbs x < logLeNatAbs y ∨ (logLeNatAbs x = logLeNatAbs y ∧ primrecSucc y ≤ primrecSucc x) := by
+    x ≤ y ↔ logSize x < logSize y ∨ (logSize x = logSize y ∧ ord y ≤ ord x) := by
   rw [xEqMultiplicative x hx, xEqMultiplicative y hy, WithZero.coe_le_coe, Multiplicative.ofAdd_le,
     Prod.Lex.toLex_le_toLex]
   simp only [multiplicativeEqR_3, primrecSuccIdentity_64, neg_le_neg_iff]
 
-theorem primrecSuccIdentity_8 : logLeNatAbs 1 = 0 ∧ primrecSucc 1 = 0 := by
+theorem primrecSuccIdentity_8 : logSize 1 = 0 ∧ ord 1 = 0 := by
   have h : (1 : Γ) = ((Multiplicative.ofAdd (toLex ((0 : ℝ), (0 : ℤ))) :
       Multiplicative (ℝ ×ₗ ℤ)) : Γ) := rfl
   rw [h, multiplicativeEqR_3, primrecSuccIdentity_64]
   simp
 
-theorem primrecSuccIdentity_9 : logLeNatAbs 0 = 0 ∧ primrecSucc 0 = 0 := by
-  unfold logLeNatAbs primrecSucc
+theorem primrecSuccIdentity_9 : logSize 0 = 0 ∧ ord 0 = 0 := by
+  unfold logSize ord
   simp
 
-theorem primrecSuccIff_3 {x : Γ} (hx : x ≠ 0) (h0 : logLeNatAbs x = 0) : x ≤ 1 ↔ 0 ≤ primrecSucc x := by
+theorem primrecSuccIff_3 {x : Γ} (hx : x ≠ 0) (h0 : logSize x = 0) : x ≤ 1 ↔ 0 ≤ ord x := by
   rw [primrecSuccIff_4 hx one_ne_zero, primrecSuccIdentity_8.1, primrecSuccIdentity_8.2, h0]
   simp
 
-theorem xEqOne_3 {x : Γ} (hx : x ≠ 0) (h0 : logLeNatAbs x = 0) (h1 : primrecSucc x = 0) : x = 1 := by
+theorem xEqOne_3 {x : Γ} (hx : x ≠ 0) (h0 : logSize x = 0) (h1 : ord x = 0) : x = 1 := by
   rw [xEqMultiplicative x hx, h0, h1, neg_zero]
   rfl
 
@@ -75,7 +75,7 @@ theorem algebraMapDistinct_26 {p : ℕ} [Fact p.Prime] {F : Type} [Field F]
     [Algebra (PadicAlgCl p) F] {D : Derivation (PadicAlgCl p) F F} {z : F} {c : PadicAlgCl p}
     (H : submoduleInProof_22 D z c) (a ρ : PadicAlgCl p) {t : PadicAlgCl p} (ht : t ≠ 0) :
     H.v a ρ (algebraMap (PadicAlgCl p) F t) ≠ 0 ∧
-      logLeNatAbs (H.v a ρ (algebraMap (PadicAlgCl p) F t)) = Real.log ‖t‖ := by
+      logSize (H.v a ρ (algebraMap (PadicAlgCl p) F t)) = Real.log ‖t‖ := by
   refine ⟨?_, H.norm a ρ t⟩
   rw [Ne, Valuation.zero_iff, map_eq_zero]
   exact ht
@@ -144,7 +144,7 @@ local notation "ι" => algebraMap (PadicAlgCl p) F
 theorem valueNeZero_175 (v : Valuation F Γ) {g : F} (hg : g ≠ 0) : v g ≠ 0 := by rwa [Ne, Valuation.zero_iff]
 
 theorem eqOrNeMapZeroLt {g k : F} {σ : K} (hk : k ≠ 0) (hg : g ≠ 0) :
-    H.v a σ k < H.v a σ g ↔ logLeNatAbs (H.v a σ k) < logLeNatAbs (H.v a σ g) := by
+    H.v a σ k < H.v a σ g ↔ logSize (H.v a σ k) < logSize (H.v a σ g) := by
   rw [← not_le, primrecSuccIff_4 (valueNeZero_175 _ hg) (valueNeZero_175 _ hk), H.real, H.real]
   constructor
   · intro h; by_contra h'; exact h ((not_lt.1 h').lt_or_eq.imp id fun e => ⟨e, le_rfl⟩)
@@ -254,7 +254,7 @@ theorem subringInProof_10.denumerableIdentity {P : K → Prop} (h1 : subringInPr
 
 variable (a ρ) in
 def submoduleInProof_25 (g : F) (n : ℤ) : Prop := subringInProof_10 c a ρ o fun σ =>
-  logLeNatAbs (H.v a σ g) = logLeNatAbs (H.v a ρ g) - n * |Real.log ‖σ‖ - Real.log ‖ρ‖|
+  logSize (H.v a σ g) = logSize (H.v a ρ g) - n * |Real.log ‖σ‖ - Real.log ‖ρ‖|
 
 theorem mulEqAdd_3 {x y : F} {m n : ℤ} (hx : x ≠ 0) (hy : y ≠ 0) (h1 : submoduleInProof_25 H a ρ o x m) (h2 : submoduleInProof_25 H a ρ o y n) :
     submoduleInProof_25 H a ρ o (x * y) (m + n) := by
@@ -264,7 +264,7 @@ theorem mulEqAdd_3 {x y : F} {m n : ℤ} (hx : x ≠ 0) (hy : y ≠ 0) (h1 : sub
   rw [map_mul, map_mul, (mulEqPrimrecSucc (valueNeZero_175 _ hx) (valueNeZero_175 _ hy)).1, (mulEqPrimrecSucc (valueNeZero_175 _ hx) (valueNeZero_175 _ hy)).1, e1, e2]
   push_cast; ring
 
-theorem mulBoundInvNeZeroEq (v : Valuation F Γ) {x : F} (hx : x ≠ 0) : logLeNatAbs (v x⁻¹) = -logLeNatAbs (v x) ∧ primrecSucc (v x⁻¹) = -primrecSucc (v x) := by
+theorem mulBoundInvNeZeroEq (v : Valuation F Γ) {x : F} (hx : x ≠ 0) : logSize (v x⁻¹) = -logSize (v x) ∧ ord (v x⁻¹) = -ord (v x) := by
   have := mulEqPrimrecSucc (valueNeZero_175 v hx) (valueNeZero_175 v (inv_ne_zero hx))
   rw [← map_mul, mul_inv_cancel₀ hx, map_one, primrecSuccIdentity_8.1, primrecSuccIdentity_8.2] at this
   exact ⟨by linarith [this.1], by linarith [this.2]⟩
@@ -324,10 +324,10 @@ theorem existsSubmodule_51 (g : F) (hg : g ≠ 0) : ∃ n, submoduleInProof_25 H
   push_cast; ring
 
 def subInProof_11 (g : F) : Γ := if hg : g = 0 then 0 else
-  ((Multiplicative.ofAdd (toLex (logLeNatAbs (H.v a ρ g), -(existsSubmodule_51 H h o g hg).choose)) : Multiplicative (ℝ ×ₗ ℤ)) : Γ)
+  ((Multiplicative.ofAdd (toLex (logSize (H.v a ρ g), -(existsSubmodule_51 H h o g hg).choose)) : Multiplicative (ℝ ×ₗ ℤ)) : Γ)
 
-theorem primrecSuccEqN {g : F} (hg : g ≠ 0) : subInProof_11 H h o g ≠ 0 ∧ logLeNatAbs (subInProof_11 H h o g) = logLeNatAbs (H.v a ρ g) ∧
-    submoduleInProof_25 H a ρ o g (primrecSucc (subInProof_11 H h o g)) ∧ ∀ n, submoduleInProof_25 H a ρ o g n → primrecSucc (subInProof_11 H h o g) = n := by
+theorem primrecSuccEqN {g : F} (hg : g ≠ 0) : subInProof_11 H h o g ≠ 0 ∧ logSize (subInProof_11 H h o g) = logSize (H.v a ρ g) ∧
+    submoduleInProof_25 H a ρ o g (ord (subInProof_11 H h o g)) ∧ ∀ n, submoduleInProof_25 H a ρ o g n → ord (subInProof_11 H h o g) = n := by
   have s := (existsSubmodule_51 H h o g hg).choose_spec
   rw [subInProof_11, dif_neg hg, multiplicativeEqR_3, primrecSuccIdentity_64, neg_neg]
   refine ⟨WithZero.coe_ne_zero, rfl, s, fun n hn => ?_⟩
@@ -343,9 +343,9 @@ theorem subringLog {g k : F} (hlt : subInProof_11 H h o k < subInProof_11 H h o 
   obtain ⟨mvPolynomialInProof, k1Impl, k2Impl, -⟩ := primrecSuccEqN H h o hk
   rw [← not_le, primrecSuccIff_4 g0Impl mvPolynomialInProof, g1, k1Impl, not_or, not_lt, not_and, not_le] at hlt
   obtain ⟨ε, e, h3⟩ := g2.depGt k2Impl
-  set N : ℝ := (primrecSucc (subInProof_11 H h o g) : ℝ) - primrecSucc (subInProof_11 H h o k) with hN
+  set N : ℝ := (ord (subInProof_11 H h o g) : ℝ) - ord (subInProof_11 H h o k) with hN
   rcases hlt.1.lt_or_eq with t | t
-  · refine ⟨min ε ((logLeNatAbs (H.v a ρ g) - logLeNatAbs (H.v a ρ k)) / (|N| + 1)), lt_min e (by
+  · refine ⟨min ε ((logSize (H.v a ρ g) - logSize (H.v a ρ k)) / (|N| + 1)), lt_min e (by
       have := sub_pos.2 t; positivity), fun σ s1 s2 s3Impl s4Impl => ?_⟩
     obtain ⟨e1, e2⟩ := h3 σ s1 s2 (s3Impl.trans_le (min_le_left _ _))
     have cardGt := (lt_div_iff₀ (by positivity)).1 (s3Impl.trans_le (min_le_right _ _))
@@ -353,7 +353,7 @@ theorem subringLog {g k : F} (hlt : subInProof_11 H h o k < subInProof_11 H h o 
     nlinarith [le_abs_self N]
   · refine ⟨ε, e, fun σ s1 s2 s3Impl s4Impl => ?_⟩
     obtain ⟨e1, e2⟩ := h3 σ s1 s2 s3Impl
-    have : (primrecSucc (subInProof_11 H h o g) : ℝ) < primrecSucc (subInProof_11 H h o k) := by exact_mod_cast hlt.2 t.symm
+    have : (ord (subInProof_11 H h o g) : ℝ) < ord (subInProof_11 H h o k) := by exact_mod_cast hlt.2 t.symm
     rw [eqOrNeMapZeroLt H hk hg, e1, e2, t]
     nlinarith
 
@@ -381,7 +381,7 @@ def subInProof_6 : Valuation F Γ where
       k2Impl _ (mulEqAdd_3 H o hx hy x2Impl y2), x1, y1Impl, map_mul, (mulEqPrimrecSucc (valueNeZero_175 _ hx) (valueNeZero_175 _ hy)).1]
   map_add_le_max' x y := maxBound_168 H h o fun σ _ => Valuation.map_add _ _ _
 
-theorem mulMaxMapMul : IsHomogeneousSubalgebraCondition p (subInProof_6 H h o) (H.δ a) := by
+theorem mulMaxMapMul : IsApproximateDerivation p (subInProof_6 H h o) (H.δ a) := by
   refine ⟨fun x y => ?_, fun x y => ?_, ?_⟩
   · rw [mul_max, ← map_mul, ← map_mul]
     exact maxBound_168 H h o fun σ s => by rw [map_mul, map_mul, ← mul_max]; exact (H.ap a σ s).add x y

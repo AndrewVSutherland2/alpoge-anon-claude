@@ -376,7 +376,7 @@ theorem lift (hon : PeriodPairLatticeCondition_16) (hPBound_11 : idealAddSubmono
 theorem yNotMemLattice {L : PeriodPair} {y x : ℂ} (hx : x ∈ L.lattice) (hy : y + x ∉ L.lattice) :
     y ∉ L.lattice := fun h => hy (L.lattice.add_mem h hx)
 
-theorem pointsImpl (wsInProof : IdealAddSubmonoidCondition_2) (hinj : PeriodPairLatticeCondition_10) (hon : PeriodPairLatticeCondition_16)
+theorem exists_eq_param_add_of_mem_zeroLocus (wsInProof : IdealAddSubmonoidCondition_2) (hinj : PeriodPairLatticeCondition_10) (hon : PeriodPairLatticeCondition_16)
     (hV0 : ∀ (i : Fin 4) (c : ℂ), nodeInProof i - MvPolynomial.C c ∈ p → ∀ w ∈ Stab Λ p, w i = 0)
     (hΓ : ∀ g ∈ Γ, ∃ la ∈ Λ.submoduleRatFunc, proj h la = g) (hG : GeneralPositionImpl Λ p J Γ p1) (hPBound_11 : idealAddSubmonoid_2 Λ ≤ p)
     (hla : la ∈ Λ.submoduleRatFunc) (hγ : proj h la = γ) (P : Fin 8 → ℂ)
@@ -460,7 +460,7 @@ theorem qMemP_2 (wsInProof : IdealAddSubmonoidCondition_2) (hinj : PeriodPairLat
     rw [map_mul, map_mul]
     by_cases h1 : MvPolynomial.aeval P (ePImpl Λ p Γ p1 γ la) = 0
     · rw [h1, mul_zero, zero_mul]
-    obtain ⟨z, hz, rfl⟩ := pointsImpl Λ p h Γ p1 γ la wsInProof hinj hon hV0 hΓ hG hPBound_11 hla hγ P hP h1
+    obtain ⟨z, hz, rfl⟩ := exists_eq_param_add_of_mem_zeroLocus Λ p h Γ p1 γ la wsInProof hinj hon hV0 hΓ hG hPBound_11 hla hγ P hP h1
     by_cases h2 : MvPolynomial.aeval (Λ.maxLeRange (z + γ)) e = 0
     · rw [h2, zero_mul, zero_mul]
     · rw [hq z hz h2, mul_zero]
@@ -510,7 +510,7 @@ theorem hprimeIdealQuotient : Z.MvPolynomialIdealCondition_9 := by
     x = fun j => MvPolynomial.aeval (Λ.maxLeRange (z + γ)) (Λ.natDegreeBound (u j) b)}
   have hspanImpl : Submodule.span ℂ setInProof_15 = ⊤ := by
     by_contra hNeInProof
-    obtain ⟨f, rEqZero, hPreEqConstantCoeff⟩ :=
+    obtain ⟨f, argumentInProof_438, hPreEqConstantCoeff⟩ :=
       Submodule.exists_dual_map_eq_bot_of_lt_top (lt_top_iff_ne_top.mpr hNeInProof) inferInstance
     let cc : Fin m → ℂ := fun i => f (fun j => if i = j then 1 else 0)
     have hSumIdentity_82 : (∑ j, cc j • u j) ∈ subringMvPowerSeries_2 J :=
@@ -532,7 +532,7 @@ theorem hprimeIdealQuotient : Z.MvPolynomialIdealCondition_9 := by
     have hNeZeroDistinct_2 : (∑ j, cc j • u j) = 0 :=
       Submodule.disjoint_def.mp h.disjoint _ hSumIdentity_82 hStabEqBy
     have hcc : ∀ j, cc j = 0 := Fintype.linearIndependent_iff.mp hli cc hNeZeroDistinct_2
-    apply rEqZero
+    apply argumentInProof_438
     refine LinearMap.ext fun x => ?_
     rw [LinearMap.pi_apply_eq_sum_univ, LinearMap.zero_apply]
     exact Finset.sum_eq_zero fun j _ => by rw [show f _ = cc j from rfl, hcc j, smul_zero]

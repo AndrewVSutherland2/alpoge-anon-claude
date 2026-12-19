@@ -46,7 +46,7 @@ theorem submoduleSystemGt_6 : SubmoduleSystemRelSubRelMapData_2 (SubmoduleSystem
   rel_map {ι κ _ _} t A B := by
     obtain ⟨S, rfl⟩ := SubmoduleSystem.bijectiveSub.2 A
     obtain ⟨T, rfl⟩ := SubmoduleSystem.bijectiveSub.2 B
-    rw [← SubmoduleSystem.subTheoreGt, ← SubmoduleSystem.mapSupSubEq, ← SubmoduleSystem.comapSubmoduleIdentity_9]
+    rw [← SubmoduleSystem.subTheoreGt, ← SubmoduleSystem.mapSupSubEq, ← SubmoduleSystem.comapIdentity_9]
     refine tendsto_nhds_unique (tendstoGtRel_9 𝒰 M _ T) ?_
     simpa only [Pi.sup_apply, MeasuredSubmoduleSystem.rel_map] using tendstoGtRel_9 𝒰 M S fun i => (T i).comap t
 
@@ -91,11 +91,11 @@ theorem symBound_3 (hc : ∃ s : ℕ → Set I, (∀ n, s n ∈ 𝒰) ∧ ∀ i,
     (h : ∀ n, ∀ j ≤ n, sym (pre 𝒰 M) (SubmoduleSystem.productSubmodulesSub (S j)) (SubmoduleSystem.productSubmodulesSub (S n)) < δ j) :
     ∃ B, ∀ j, sym (pre 𝒰 M) (SubmoduleSystem.productSubmodulesSub (S j)) B ≤ δ j := by
   obtain ⟨s, hs, hc⟩ := hc
-  have isOpenMemTarget : ∀ n, ∀ᶠ i in (𝒰 : Filter I), ∀ j ≤ n, sym (M i) (S j i) (S n i) ≤ δ j := fun n =>
+  have argumentInProof_479 : ∀ n, ∀ᶠ i in (𝒰 : Filter I), ∀ j ≤ n, sym (M i) (S j i) (S n i) ≤ δ j := fun n =>
     (Set.finite_le_nat n).eventually_all.2 fun j hj =>
       ((tendstoGtSym_2 𝒰 M (S j) (S n)).eventually_lt_const (h n j hj)).mono fun _ => le_of_lt
   obtain ⟨m, hm, hp⟩ := existsFilter_3 𝒰 (fun n i => i ∈ s n ∧ ∀ j ≤ n, sym (M i) (S j i) (S n i) ≤ δ j)
-    fun n => Eventually.and (hs n) (isOpenMemTarget n)
+    fun n => Eventually.and (hs n) (argumentInProof_479 n)
   choose B hB using fun i => symBound_5 (fun n => S n i) hδ (m i)
     (fun e => hc i fun n => (hp i n (e ▸ ENat.natCast_lt_top n)).1) fun n hn => (hp i n hn).2
   refine ⟨SubmoduleSystem.productSubmodulesSub B, fun j => le_of_tendsto (tendstoGtSym_2 𝒰 M (S j) B) ?_⟩

@@ -8,21 +8,21 @@ public import P.EffectiveVojtaInequality.WittTaylorExpansion.LiftCondition
 namespace Arithmetic.V.EffectiveForm
 variable {G : ℕ → ℕ} {P : (ℕ → ℕ) → Prop}
 
-theorem ChainLiftValidData.at {i : ℕ} (h : ChainLiftValidData G^[99 ^ i] P) (hG : ValuationCondition G) (j : ℕ) (hij : i ≤ j := by norm_num) : P G^[99 ^ j] :=
+theorem HoldsAbove.at {i : ℕ} (h : HoldsAbove G^[99 ^ i] P) (hG : IsGrowthFunction G) (j : ℕ) (hij : i ≤ j := by norm_num) : P G^[99 ^ j] :=
   h _ (hG.factorialBound_2 hij)
 
-theorem ChainLiftValidData.next {i : ℕ} (h : ChainLiftValidData G^[99 ^ i] P) (hG : ValuationCondition G) (hi : i ≤ 99 := by norm_num) :
-    ChainLiftValidData (jump G)^[99 ^ 0] P := fun _ h' => h _ fun b => (hG.powLeJump hi b).trans (h' b)
+theorem HoldsAbove.next {i : ℕ} (h : HoldsAbove G^[99 ^ i] P) (hG : IsGrowthFunction G) (hi : i ≤ 99 := by norm_num) :
+    HoldsAbove (jump G)^[99 ^ 0] P := fun _ h' => h _ fun b => (hG.powLeJump hi b).trans (h' b)
 
-theorem ValuationCondition.liftInProof_3 (hG : ValuationCondition G) (i : ℕ) (h : ∀ G', Lift G^[99 ^ i] G' → P G') : ChainLiftValidData G^[99 ^ (i + 1)] P :=
+theorem IsGrowthFunction.liftInProof_3 (hG : IsGrowthFunction G) (i : ℕ) (h : ∀ G', Lift G^[99 ^ i] G' → P G') : HoldsAbove G^[99 ^ (i + 1)] P :=
   fun _ h' => h _ (hG.liftInProof_6 i h')
 
-theorem ValuationCondition.effectiveFormJump (hG : ValuationCondition G) (h : ∀ G', ClosedConditionDimCondition 1 G^[99 ^ 0] G' → P G') : ChainLiftValidData (EffectiveForm.jump G)^[99 ^ 0] P :=
+theorem IsGrowthFunction.effectiveFormJump (hG : IsGrowthFunction G) (h : ∀ G', JumpLift 1 G^[99 ^ 0] G' → P G') : HoldsAbove (EffectiveForm.jump G)^[99 ^ 0] P :=
   fun _ h' => h _ ⟨hG, h'⟩
 
 open SizeCalculus in
 theorem countDependent : LiftConditionCondition_5 := by
-  intro algOfSizeNatAbs mvPolynomialDistinct count dependent relative root base cramer above quot span simple deriv norm relation readyInProof etale
+  intro algOfSizeNatAbs argumentInProof_488 count dependent relative root base cramer above quot span simple deriv norm relation readyInProof etale
     normal minpoly integral residueNeEval G G' hG
   have h₀ := hG.1
   have h₁ := h₀.jumpImpl
@@ -31,7 +31,7 @@ theorem countDependent : LiftConditionCondition_5 := by
   have co := h₀.liftInProof_3 0 fun _ h => count _ _ h
   have de := h₀.liftInProof_3 1 fun _ h => dependent _ _ h (am.at h₀ 1) (co.at h₀ 1)
   have pMemIdeal := h₀.liftInProof_3 2 fun _ h => relative _ _ h (de.at h₀ 2)
-  have aevalMemSubmodule := h₁.effectiveFormJump fun _ h => mvPolynomialDistinct _ _ h ((am.next h₀).at h₁ 0)
+  have aevalMemSubmodule := h₁.effectiveFormJump fun _ h => argumentInProof_488 _ _ h ((am.next h₀).at h₁ 0)
   have no := h₁.effectiveFormJump fun _ h => normal _ _ h ((am.next h₀).at h₁ 0) ((pMemIdeal.next h₀).at h₁ 0)
   replace am := (am.next h₀).next h₁
   replace co := (co.next h₀).next h₁
@@ -87,11 +87,11 @@ theorem jumpLift_2 (hGGIndepHspanHsize : WittVectorMethod.RationalPointInProof.B
   have he := h₂.liftInProof_3 0 fun _ h => height _ _ h
   have re := h₂.liftInProof_3 0 fun _ h => (flowInProof_2 lattice _ _ h).1
   have condInrFilterGt := h₂.liftInProof_3 0 fun _ h => numBoundInProof hGGIndepHspanHsize _ _ h
-  have measureInProof_2 := h₂.liftInProof_3 1 fun _ h => trueGt _ _ h (condInrFilterGt.at h₂ 1) (sp.at h₂ 1) (st.at h₂ 1)
+  have argumentInProof_487 := h₂.liftInProof_3 1 fun _ h => trueGt _ _ h (condInrFilterGt.at h₂ 1) (sp.at h₂ 1) (st.at h₂ 1)
   have toSubmoduleInProof_2 := h₂.liftInProof_3 1 fun _ h => merge finrankCastPos denominator _ _ h (re.at h₂ 1)
   have subIsSymm := h₂.liftInProof_3 0 fun _ h => matrixCard _ _ h
   have matrixInProof := h₂.liftInProof_3 0 fun _ h => input hGGIndepHspanHsize _ _ h (sp.at h₂ 0)
-  have aevalMemSubmodule := h₂.liftInProof_3 2 fun _ h => sumNeClosedBall denominator _ _ h (measureInProof_2.at h₂ 2) (toSubmoduleInProof_2.at h₂ 2) (subIsSymm.at h₂ 2) (matrixInProof.at h₂ 2)
+  have aevalMemSubmodule := h₂.liftInProof_3 2 fun _ h => sumNeClosedBall denominator _ _ h (argumentInProof_487.at h₂ 2) (toSubmoduleInProof_2.at h₂ 2) (subIsSymm.at h₂ 2) (matrixInProof.at h₂ 2)
     (sp.at h₂ 2) (he.at h₂ 2)
   have tr := h₂.liftInProof_3 0 fun _ h => trace _ _ h (rj.at h₂ 0)
   have boundedDegreePolynomial := h₂.liftInProof_3 0 fun _ h => base _ _ h
@@ -113,17 +113,17 @@ theorem liftHeight_2 (dual : DualCondition_2) (mulIdentity_31 : DerivationCharZe
     (free : MvPolynomialPolynomialRootClsData.CharZeroIntermediateFieldCondition_8) (covers : MvPolynomialPolynomialRootClsData.MvPolynomialPolynomialCondition)
     (identities : MvPolynomialPolynomialRootClsData.ModelAevalConditionCondition) (compare : CharZeroCondition.NumberFieldAbsoluteValueCondition_2) (height : LiftCardConditionCondition_2)
     (tangent : LiftCardConditionCondition_3) (lift : CharZeroMvPolynomialCondition_5) (etale : MvPolynomialSpecialisesCondition) (intermediateFieldAdjoin_5 : DualConditionLiftCondition_5)
-    (basis : DualConditionLiftCondition_4) (point : LiftCondition_33) (mvPolynomialDistinct : LiftCondition_52) (deriv : LiftCondition_77)
+    (basis : DualConditionLiftCondition_4) (point : LiftCondition_33) (argumentInProof_488 : LiftCondition_52) (deriv : LiftCondition_77)
     (generator : LiftCondition_29) (exchange : LiftCondition_89) (tree : LiftCondition_74)
     (model : LiftCondition_61) (gate : LiftEffectiveFormCondition) (choice : LiftCondition_59) (root : LiftCondition_92)
     (contraction : LiftCondition_56) (relation : LiftEffectiveFormCondition_2) (step : EffectiveFormLiftCondition_4) : ModelConditionCondition_6 := by
-  intro G G' hG (la : ChainLiftValidData G^[99 ^ 0] _) (lamBinEntropy : ChainLiftValidData G^[99 ^ 0] _)
+  intro G G' hG (la : HoldsAbove G^[99 ^ 0] _) (lamBinEntropy : HoldsAbove G^[99 ^ 0] _)
   have h₀ := hG.1
   have he := h₀.liftInProof_3 0 fun _ h => height _ _ h
   have ta := h₀.liftInProof_3 0 fun _ h => tangent _ _ h
   have singleMembership := h₀.liftInProof_3 0 fun _ h => intermediateFieldAdjoin_5 dual lift etale _ _ h (la.at h₀ 0)
   have evalIdentity_4 := h₀.liftInProof_3 0 fun _ h => point _ _ h (la.at h₀ 0)
-  have comapInProof_2 := h₀.liftInProof_3 1 fun _ h => mvPolynomialDistinct _ _ h (la.at h₀ 1) (he.at h₀ 1)
+  have comapInProof_2 := h₀.liftInProof_3 1 fun _ h => argumentInProof_488 _ _ h (la.at h₀ 1) (he.at h₀ 1)
   have de := h₀.liftInProof_3 0 fun _ h => deriv _ _ h (la.at h₀ 0)
   have ge := h₀.liftInProof_3 0 fun _ h => generator _ _ h (la.at h₀ 0)
   have ex := h₀.liftInProof_3 0 fun _ h => exchange _ _ h (la.at h₀ 0)
@@ -141,31 +141,31 @@ open HeightBounds in
 theorem liftHeight (dual : DualCondition_2) (ext : DerivationCharZeroTheory.CharZeroIntermediateFieldCondition_3) (le : CharZeroCondition.NumberFieldInfinitePlaceCondition_2)
     (euler : valuationInProof.SystemOrderReductionHypotheses) (sum : PairForm.NumberFieldFinitePlaceCondition_3) (count : PairForm.PairNumberFieldCondition)
     (height : LiftCardConditionCondition_2) (tangent : LiftCardConditionCondition_3) (point : Field.LiftCondition_33)
-    (mvPolynomialDistinct : Field.LiftCondition_52) (frames : LiftCondition_13) (quot : LiftCondition_26)
+    (argumentInProof_488 : Field.LiftCondition_52) (frames : LiftCondition_13) (quot : LiftCondition_26)
     (maximalIdealEqLog : LiftCondition_34) (mvPolynomialInProof_49 : LiftCondition_46) (normal : LiftCondition_23) (comapBound : SystemLeadCondition_6)
-    (algebraicIndependentIdentity : LiftCondition_27) (algebraMapIff : LiftCondition_22) (integers : LiftCondition_94) (zero : LiftCondition_44)
+    (argumentInProof_448 : LiftCondition_27) (argumentInProof_450 : LiftCondition_22) (integers : LiftCondition_94) (zero : LiftCondition_44)
     (formsImpl : LiftCondition_48) (hypersurfaceImpl : LiftCondition_28) (field : LiftDualConditionCondition_2)
     (normLeEval : LiftDualConditionCondition_3) (expansionInProof_3 : LiftDualConditionCondition) (impArithmeticGt : DualConditionCondition) : ModelConditionCondition_4 := by
-  intro G G' hG (la : ChainLiftValidData G^[99 ^ 0] _) (normedFieldEqNorm : ChainLiftValidData G^[99 ^ 0] _)
+  intro G G' hG (la : HoldsAbove G^[99 ^ 0] _) (normedFieldEqNorm : HoldsAbove G^[99 ^ 0] _)
   have h₀ := hG.1
   have he := h₀.liftInProof_3 0 fun _ h => height _ _ h
   have ta := h₀.liftInProof_3 0 fun _ h => tangent _ _ h
   have evalIdentity_4 := h₀.liftInProof_3 0 fun _ h => point _ _ h (la.at h₀ 0)
-  have comapInProof_2 := h₀.liftInProof_3 1 fun _ h => mvPolynomialDistinct _ _ h (la.at h₀ 1) (he.at h₀ 1)
+  have comapInProof_2 := h₀.liftInProof_3 1 fun _ h => argumentInProof_488 _ _ h (la.at h₀ 1) (he.at h₀ 1)
   have fr := h₀.liftInProof_3 1 fun _ h => frames le _ _ h (he.at h₀ 1) (ta.at h₀ 1) (normedFieldEqNorm.at h₀ 1)
   have matrixInProof_17 := h₀.liftInProof_3 2 fun _ h => quot _ _ h (he.at h₀ 2) (fr.at h₀ 2)
   have pl := h₀.liftInProof_3 0 fun _ h => maximalIdealEqLog _ _ h
   have ho := h₀.liftInProof_3 0 fun _ h => mvPolynomialInProof_49 _ _ h
   have nb := h₀.liftInProof_3 3 fun _ h => normal euler _ _ h (matrixInProof_17.at h₀ 3) (pl.at h₀ 3) (ho.at h₀ 3)
-  have ga := h₀.liftInProof_3 4 fun _ h => algebraicIndependentIdentity comapBound _ _ h (nb.at h₀ 4)
-  have mapMulMulNeZeroEq := h₀.liftInProof_3 3 fun _ h => algebraMapIff _ _ h (matrixInProof_17.at h₀ 3)
+  have ga := h₀.liftInProof_3 4 fun _ h => argumentInProof_448 comapBound _ _ h (nb.at h₀ 4)
+  have mapMulMulNeZeroEq := h₀.liftInProof_3 3 fun _ h => argumentInProof_450 _ _ h (matrixInProof_17.at h₀ 3)
   have it := h₀.liftInProof_3 4 fun _ h => integers _ _ h (mapMulMulNeZeroEq.at h₀ 4)
   have nz := h₀.liftInProof_3 0 fun _ h => zero _ _ h (la.at h₀ 0)
   have baseSuppIdentity := h₀.liftInProof_3 1 fun _ h => formsImpl _ _ h (nz.at h₀ 1)
   have hy := h₀.liftInProof_3 5 fun _ h => hypersurfaceImpl _ _ h (baseSuppIdentity.at h₀ 5) (ga.at h₀ 5)
-  have rangeIdentity_3 := h₀.liftInProof_3 2 fun _ h => field _ _ h (la.at h₀ 2) (comapInProof_2.at h₀ 2) (fr.at h₀ 2)
+  have argumentInProof_500 := h₀.liftInProof_3 2 fun _ h => field _ _ h (la.at h₀ 2) (comapInProof_2.at h₀ 2) (fr.at h₀ 2)
   have toAffinePoint := h₀.liftInProof_3 0 fun _ h => normLeEval _ _ h (la.at h₀ 0)
-  have vandermondeEqProd := h₀.liftInProof_3 3 fun _ h => expansionInProof_3 sum count _ _ h (la.at h₀ 3) (evalIdentity_4.at h₀ 3) (toAffinePoint.at h₀ 3) (rangeIdentity_3.at h₀ 3)
+  have vandermondeEqProd := h₀.liftInProof_3 3 fun _ h => expansionInProof_3 sum count _ _ h (la.at h₀ 3) (evalIdentity_4.at h₀ 3) (toAffinePoint.at h₀ 3) (argumentInProof_500.at h₀ 3)
   exact ⟨(fr.next h₀) _ hG.2, (ga.next h₀) _ hG.2, (mapMulMulNeZeroEq.next h₀) _ hG.2, (it.next h₀) _ hG.2, (hy.next h₀) _ hG.2,
     impArithmeticGt dual ext _ ((vandermondeEqProd.next h₀) _ hG.2)⟩
 

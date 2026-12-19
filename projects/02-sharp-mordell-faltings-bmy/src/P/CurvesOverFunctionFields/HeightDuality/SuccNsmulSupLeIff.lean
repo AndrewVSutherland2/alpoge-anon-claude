@@ -90,14 +90,14 @@ theorem ValuationMvPolynomialCondition.sInclusion {ι : Type} (a : ι → M) (s 
       exact ⟨h.1 v hvImpl, fun i hi => by rw [← map_mul]; exact h.2 i hi v hvImpl⟩
     exact_mod_cast this
 
-theorem EffectiveFormImpl.effectiveFormMembership_3 (h : 0 ≤ φ) : φ ∈ EffectiveFormImpl F := ⟨1, one_ne_zero, ValuationMvPolynomialCondition.mono h ValuationMvPolynomialCondition.ackMembership⟩
+theorem effectiveDivisors.effectiveFormMembership_3 (h : 0 ≤ φ) : φ ∈ effectiveDivisors F := ⟨1, one_ne_zero, ValuationMvPolynomialCondition.mono h ValuationMvPolynomialCondition.ackMembership⟩
 
-theorem EffectiveFormImpl.add (h : φ ∈ EffectiveFormImpl F) (h' : ψ ∈ EffectiveFormImpl F) : φ + ψ ∈ EffectiveFormImpl F :=
+theorem effectiveDivisors.add (h : φ ∈ effectiveDivisors F) (h' : ψ ∈ effectiveDivisors F) : φ + ψ ∈ effectiveDivisors F :=
   let ⟨f, pairIdentity, hf⟩ := h
   let ⟨g, g0Impl, hg⟩ := h'
   ⟨f * g, mul_ne_zero pairIdentity g0Impl, ValuationMvPolynomialCondition.mul hf hg⟩
 
-theorem EffectiveFormImpl.valuationLeSize (h : φ ∈ EffectiveFormImpl F) (n : ℕ) : n • φ ∈ EffectiveFormImpl F :=
+theorem effectiveDivisors.valuationLeSize (h : φ ∈ effectiveDivisors F) (n : ℕ) : n • φ ∈ effectiveDivisors F :=
   let ⟨f, pairIdentity, hf⟩ := h
   ⟨f ^ n, pow_ne_zero n pairIdentity, ValuationMvPolynomialCondition.pow hf n⟩
 

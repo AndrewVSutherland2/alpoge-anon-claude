@@ -8,7 +8,7 @@ import P.EffectiveFaltingsCosets.FiniteRankCosets.EvalEqZero
 import P.EffectiveFaltingsCosets.IntegralSpecialisations.LamHaveI2
 import P.EffectiveFaltingsCosets.IntegralSpecialisations.MvPolynomial
 import P.EffectiveFaltingsCosets.IntegralSpecialisations.PointRange
-import P.EffectiveVojtaInequality.VojtaBoundAssembly.VojtaConstArithmetic
+import P.EffectiveVojtaInequality.VojtaBoundAssembly.LogJacobianPlaceSumLeOfDegree
 import P.EffectiveFaltingsCosets.IntegralSpecialisations.Frames2
 import P.EffectiveFaltingsCosets.IntegralSpecialisations.LamHstat
 import P.EffectiveFaltingsCosets.IntegralSpecialisations.HaveIIsAlgClosed
@@ -34,7 +34,7 @@ theorem powGt_101 : NumberFieldMvPolynomialCondition_93 (fun g => arithmeticEffe
 theorem traceMvPolynomial_2 : CharZeroMvPolynomialCondition_39 :=
   lamHaveI_3 traceInProof mvPolynomialInProof_306 (lamHaveI_2 haveIIsDomain) derivationGtPoint
 
-theorem lamHstatSuccTranscendental : NumberFieldMvPolynomialCondition_97 := lamHstat_2 (succTranscendental vojtaConstArithmetic)
+theorem lamHstatSuccTranscendental : NumberFieldMvPolynomialCondition_97 := lamHstat_2 (succTranscendental logJacobian_placeSum_le_of_degree)
 
 theorem abelianSetting_3 : GroundNumberFieldCondition_8 :=
   pointAddSubgroup _ (haveIIsAlgClosed_3 (haveICharZero charZeroCharZeroOfInjectiveAlgebra) traceMvPolynomial_2 valuationDistinctUniv mvPolynomialInProof_306

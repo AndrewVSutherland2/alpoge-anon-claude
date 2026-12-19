@@ -175,7 +175,7 @@ theorem powIdentity_616 {J : ℂ} (hJImpl : J ≠ 0) (m : ℕ) : (m : ℂ) * J ^
   | zero => simp
   | succ m => rw [Nat.add_sub_cancel, pow_succ]; field_simp
 
-theorem fderivEqCastGt_2 (ch : MonodromyFramework.MatrixIsOpenConvexIsConnectedData D) {γ : memPts D.n} (g : ArithmeticActionCondition_2 D.L D.y₀ γ) {v : Fin ch.N → ℂ} (hvImpl : v ∈ ch.Ω)
+theorem fderivEqCastGt_2 (ch : MonodromyFramework.MatrixIsOpenConvexIsConnectedData D) {γ : memPts D.n} (g : IsAut D.L D.y₀ γ) {v : Fin ch.N → ℂ} (hvImpl : v ∈ ch.Ω)
     {G : (Fin ch.N → ℂ) → ℂ} (hG : AnalyticOnNhd ℂ G ch.Ω) (m : ℕ)
     (monicInProof_33 : ∀ u ∈ ch.Ω, G (ch.cd (arithmeticAction γ (ch.pt u))) = D.castGt (SymplecticEmbeddingZilberPink.B.idealIdentity ℂ γ) (ch.pt u) ^ m * G u) (u : Fin ch.N → ℂ) :
     fderiv ℂ G (ch.cd (arithmeticAction γ (ch.pt v))) (fderiv ℂ (fun v => ch.cd (arithmeticAction γ (ch.pt v))) v u) =
@@ -193,7 +193,7 @@ theorem fderivEqCastGt_2 (ch : MonodromyFramework.MatrixIsOpenConvexIsConnectedD
   rw [this]; ring
 
 theorem fderivEqCastGt (ch : MonodromyFramework.MatrixIsOpenConvexIsConnectedData D) (hc : Lie.PtsBijOnCondition) (ce : Lie.TailGtPolynomialCondition) {β : Fin (W.existsFderivContDiff D) → MatrixMvPolynomialCondition D.n ℂ} (hβ : W.BsImpl D β)
-    {ω : Fin (W.existsFderivContDiff D) → Fin ch.N → ℂ} (hω : ∀ a, ch.B *ᵥ ω a = β a) {γ : memPts D.n} (g : ArithmeticActionCondition_2 D.L D.y₀ γ)
+    {ω : Fin (W.existsFderivContDiff D) → Fin ch.N → ℂ} (hω : ∀ a, ch.B *ᵥ ω a = β a) {γ : memPts D.n} (g : IsAut D.L D.y₀ γ)
     {v : Fin ch.N → ℂ} (hvImpl : v ∈ ch.Ω) :
     ∃ C : Matrix (Fin (W.existsFderivContDiff D)) (Fin (W.existsFderivContDiff D)) ℂ,
       (∀ a, fderiv ℂ (fun v => ch.cd (arithmeticAction γ (ch.pt v))) v (∑ b, C b a • ω b) = ω a) ∧

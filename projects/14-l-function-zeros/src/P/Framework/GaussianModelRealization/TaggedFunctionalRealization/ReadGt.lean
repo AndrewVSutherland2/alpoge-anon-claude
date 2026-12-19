@@ -87,8 +87,8 @@ theorem relBound_31 {ε : ℝ≥0∞} (hε : 0 < ε) : ∃ Y : Finset ℝ, (∀ 
   obtain ⟨t, htsImpl, hle⟩ := ht ε hε
   rw [hG.unique (isGLBEqMul ρ k₀ γ c b)] at hle
   simp only [Set.subset_def, mem_coe, Set.mem_ofPred_eq] at htsImpl
-  choose! f rEqZero hf using htsImpl
-  refine ⟨t.image f, by simpa using rEqZero,
+  choose! f argumentInProof_438 hf using htsImpl
+  refine ⟨t.image f, by simpa using argumentInProof_438,
     (ρ.M.relBound_3 (Finset.le_inf fun A hA => ?_) _).trans hle⟩
   rw [id, hf A hA]
   exact Finset.inf_le (mem_image_of_mem f hA)

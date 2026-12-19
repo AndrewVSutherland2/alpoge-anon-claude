@@ -32,7 +32,7 @@ private theorem isRatLeMul_2 (ω : TotalDegreeRegularCondition) {S R₀ B₀ : �
   have hS0 : 0 < S := by linarith
   have hValueNonneg : 0 ≤ 1 / S := by positivity
   have hδ1 : 1 / S ≤ 1 := by rw [div_le_one hS0]; linarith
-  have differentiableOnEqExp : 0 ≤ Real.log S := Real.log_nonneg (by linarith)
+  have argumentInProof_397 : 0 ≤ Real.log S := Real.log_nonneg (by linarith)
   have hPowEqRpowPosOfPos : 0 ≤ R₀ + 1 / S := by linarith
   have hH0 : 0 ≤ B₀ + 10 ^ 4 * (N * (R₀ + 1 / S) + R₀ + 1) * Real.log S := by positivity
   intro l
@@ -57,7 +57,7 @@ private theorem isRatLeMul_2 (ω : TotalDegreeRegularCondition) {S R₀ B₀ : �
     · push_cast; linarith
     · have key : 10 ^ 4 * (R₀ + l.length * (R₀ + 1 / S) + 1) * Real.log S ≤
           10 ^ 4 * (N * (R₀ + 1 / S) + R₀ + 1) * Real.log S := by
-        apply mul_le_mul_of_nonneg_right _ differentiableOnEqExp; linarith
+        apply mul_le_mul_of_nonneg_right _ argumentInProof_397; linarith
       push_cast; linarith
     · calc dist z' (u a ⊞₂ (l.map u).foldr (· ⊞₂ ·) 0)
           ≤ dist z' (u a ⊞₂ z) + dist (u a ⊞₂ z) (u a ⊞₂ (l.map u).foldr (· ⊞₂ ·) 0) := dist_triangle _ _ _

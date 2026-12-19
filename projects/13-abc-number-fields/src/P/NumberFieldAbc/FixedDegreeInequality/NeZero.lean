@@ -155,7 +155,7 @@ private theorem cardLePow {B : ℕ} (hK : 0 < d.K) (hT : 0 < d.T) (hJImpl : 1 �
     d.size j k ≤ (B + d.K ^ 2) * 10 * d.K * d.T := by
   have hJ0Impl : (0 : ℝ) < d.J := by linarith
   have hB : (0 : ℝ) ≤ B * d.J := by positivity
-  have differentiableOnEqExp : (((s + r) ^ 2 : ℕ) : ℝ) * Real.log 2 ≤ (d.K : ℝ) ^ 2 * d.J := by
+  have argumentInProof_397 : (((s + r) ^ 2 : ℕ) : ℝ) * Real.log 2 ≤ (d.K : ℝ) ^ 2 * d.J := by
     have h2 : Real.log 2 ≤ 1 := by have := Real.log_two_lt_d9; linarith
     have h3 : (((s + r) ^ 2 : ℕ) : ℝ) ≤ (d.K : ℝ) ^ 2 := by
       exact_mod_cast Nat.pow_le_pow_left hsr 2
@@ -168,10 +168,10 @@ private theorem cardLePow {B : ℕ} (hK : 0 < d.K) (hT : 0 < d.T) (hJImpl : 1 �
   split_ifs with h
   · apply mulBoundInProof_163 d hK hT hJ0Impl
     have hm : max (d.L ⟨k, h.2⟩) 0 ≤ B * d.J := max_le (hL _) hB
-    push_cast at differentiableOnEqExp ⊢
+    push_cast at argumentInProof_397 ⊢
     linarith
   · apply mulBoundInProof_163 d hK hT hJ0Impl
-    push_cast at differentiableOnEqExp ⊢
+    push_cast at argumentInProof_397 ⊢
     linarith
 
 private theorem addBound_105 {Z : ℕ} (hZImpl : ∀ j k, d.size j k ≤ Z) (hy : ∀ j, d.polynomialMvPolynomial_2 j ≤ d.T)

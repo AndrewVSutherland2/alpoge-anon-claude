@@ -20,7 +20,7 @@ def MatrixAttributeFromColsData.lengthInProof (w : MatrixAttributeFromColsData R
 theorem MatrixAttributeFromColsData.relIdentityLeOfMulLeMulLeft {w w' : MatrixAttributeFromColsData R T ι} (h : w.val (submoduleGeneralPosition R) ≤ w'.val (submoduleGeneralPosition R)) :
     w.lengthInProof r ≤ w'.lengthInProof r := by
   obtain ⟨y, hy⟩ := ncardEqAlgebraMap (R := R) w.a w.k
-  have hmem : arithmeticAction (GeneralPositionImpl R T) w.p y ∈ w'.val (submoduleGeneralPosition R) :=
+  have hmem : arithmeticAction (QuotientPi R T) w.p y ∈ w'.val (submoduleGeneralPosition R) :=
     h (arithmeticActionIff_4.2 ⟨y, hy.mem, hy.ker, rfl⟩)
   obtain ⟨z, hz, hLogLeZ_2, hpz⟩ := arithmeticActionIff_4.1 hmem
   obtain ⟨θ, hθ, hlift⟩ := hy.lift w'.a z hz
@@ -30,7 +30,7 @@ theorem MatrixAttributeFromColsData.relIdentityLeOfMulLeMulLeft {w w' : MatrixAt
 
 variable (R T) in
 @[reducible] def linearIndependentEqInl : SubmoduleSystem.{0} R :=
-  SubmoduleSystem.subringLinearMap (GeneralPositionImpl R T) (fun ι => Set.range (MatrixAttributeFromColsData.val (submoduleGeneralPosition R) : MatrixAttributeFromColsData R T ι → _)) (rangeInProof_35 topIdentity_19)
+  SubmoduleSystem.subringLinearMap (QuotientPi R T) (fun ι => Set.range (MatrixAttributeFromColsData.val (submoduleGeneralPosition R) : MatrixAttributeFromColsData R T ι → _)) (rangeInProof_35 topIdentity_19)
 
 def lengthInProof (A : (linearIndependentEqInl R T).Sub ι) : ℝ := A.2.choose.lengthInProof r
 
@@ -46,7 +46,7 @@ theorem monoLeTrans_2 : ValuationSubringMvPolynomial (M := linearIndependentEqIn
     rw [len_eqImpl r A w hw, len_eqImpl r (A.map t) ⟨w.a, w.k, t * w.p⟩ (by
         rw [SubmoduleSystem.Sub.arithmeticActionIdentity_14, ← hw]; exact (aevalIdentity_55 _ _ _ _).symm),
       len_eqImpl r _ ⟨w.a, fromRows w.k (t * w.p), w.p⟩ (by
-        rw [SubmoduleSystem.Sub.subMatrixEq, SubmoduleSystem.Sub.comapSubmoduleEqComap, SubmoduleSystem.Sub.subEqBot_3, ← hw]
+        rw [SubmoduleSystem.Sub.subMatrixEq, SubmoduleSystem.Sub.comapEqComap, SubmoduleSystem.Sub.subEqBot_3, ← hw]
         exact (comapEqFromRows _ _ _ _).symm)]
     simp only [MatrixAttributeFromColsData.lengthInProof, r.fromRowsIdentity_2]
     ring
@@ -55,7 +55,7 @@ variable (R) in
 def subInProof_69 (t : T) : (linearIndependentEqInl R T).Sub Unit :=
   ⟨_, ⟨fun _ : Unit => t, (0 : Matrix Empty Unit R), (1 : Matrix Unit Unit R)⟩, rfl⟩
 
-theorem iffSupUnivEqISup {t : T} {x : Unit → GeneralPositionImpl R T} : x ∈ (subInProof_69 R t).1 ↔ x () ∈ submoduleGeneralPosition R t := by
+theorem iffSupUnivEqISup {t : T} {x : Unit → QuotientPi R T} : x ∈ (subInProof_69 R t).1 ↔ x () ∈ submoduleGeneralPosition R t := by
   change x ∈ bindEqAdd _ _ _ _ ↔ _
   simpa [arithmeticActionIff_4] using ⟨fun h => h (), fun h _ => h⟩
 

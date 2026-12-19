@@ -16,7 +16,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMet
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem idealInclusionLeMatrix (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ c cF : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem idealInclusionLeMatrix (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ c cF : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ (m r : ℕ) (F : ℕ → LocalResolutionData.MvPolynomialSubringCondition L), 1 ≤ m → (m : ℝ) ≤ E.Z → m ≤ E.sc.n → 1 ≤ r → (r : ℝ) ≤ E.Z ^ 3 →
       E.SubmoduleLenCondition m r F → ∀ hAlgebraicClosureIdentity : ℕ, cF ≤ hAlgebraicClosureIdentity → ∀ (K : LocalResolutionDataLabAlgebraMapData E m r F hAlgebraicClosureIdentity) (j : Fin 2),
       rangeIoi_5 m (E.idealInclusion (F r)) (E.idealInclusion (F r)) - (E.Z ^ k)⁻¹ / 3 ≤ conePairing (E.S.polynomialIdentity (spanRange_19 E.ℛ K.G K.C.coneAckMembershipNe)) (E.rangeInclusion (E.idealInclusion (F r)) (K.G.M 0) (fun ω => expIdentity_2 (E.w.linearIndependentMemSubmodule 1) (K.G.M 0) (K.G.factorialBound 0 ω))) := by
@@ -54,10 +54,10 @@ theorem idealInclusionLeMatrix (hH : QuantitativeImpl.NeZeroMeasurableConditionC
     exact ArtinLSeries.LocalResolutionData.IsGaloisTopTheory.matrixBound_97 E.S _ _
   have prodMulDistribHprod : ∑ i ∈ Finset.range K.G.n, conePairing (f i) y0Impl ≤ conePairing (spanRange_19 E.ℛ K.G K.C.coneAckMembershipNe) y0Impl :=
     ArtinLSeries.LocalResolutionData.SurjectiveEvalDistCommTheory.matrixBound_122 _ _ _
-  have rEqZero : rangeIoi_5 m (E.idealInclusion (F r)) (E.idealInclusion (F r)) - E.sc.e * E.sc.T ^ 2 ≤ conePairing (f 0) y0Impl := by
+  have argumentInProof_438 : rangeIoi_5 m (E.idealInclusion (F r)) (E.idealInclusion (F r)) - E.sc.e * E.sc.T ^ 2 ≤ conePairing (f 0) y0Impl := by
     have h := ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.matrixLePow E.ℛ hc1 hc2Impl addBoundCls addBoundCls hMStrictBound hU0Impl
-    have hValueEqZero_26 : f 0 = y0Impl := by simp only [hf, hy0, hMulBound_31]
-    rw [hValueEqZero_26]
+    have argumentInProof_425 : f 0 = y0Impl := by simp only [hf, hy0, hMulBound_31]
+    rw [argumentInProof_425]
     linarith [(abs_le.1 h).1]
   have hfkImpl : ∀ i ∈ Finset.range (K.G.n - 1), -(E.sc.e * E.sc.T ^ 2) ≤ conePairing (f (i + 1)) y0Impl := by
     intro i hi
@@ -74,7 +74,7 @@ theorem idealInclusionLeMatrix (hH : QuantitativeImpl.NeZeroMeasurableConditionC
     have hs := Finset.sum_le_sum hAdm_5
     rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul] at hs
     push_cast
-    nlinarith [rEqZero]
+    nlinarith [argumentInProof_438]
   set t := E.sc.T with ht
   have hr3Impl : (r : ℝ) ≤ t ^ 3 := realInProof_42.trans (pow_le_pow_left₀ (by linarith) hAdm_2 3)
   have he0 : 0 ≤ E.sc.e := E.sc.valuePos.le

@@ -8,7 +8,7 @@ noncomputable section
 
 namespace Corollaries.EffectiveNumberFieldBounds
 
-open NumberField Polynomial AbcStatement Arithmetic.V.EffectiveForm HeightOneSpectrumIsDedekindDomainTheory
+open NumberField Polynomial AbcStatement Arithmetic.V.EffectiveForm RationalDistanceHeights
 
 variable {F : Type} [Field F] [NumberField F]
 
@@ -49,18 +49,18 @@ private theorem evalEqCoeff_23 {A B : F[X]} (hA : A.natDegree ≤ 1)
   simp only [evalInProof_4, corollariesInProof_104, eval_add, eval_mul, eval_C, eval_X]
   ring
 
-private theorem addLePow_107 {G : ℕ → ℕ} (h : ValuationCondition G) (g : ℕ) :
+private theorem addLePow_107 {G : ℕ → ℕ} (h : IsGrowthFunction G) (g : ℕ) :
     G^[2] g ≤ G^[5] g ∧ G^[4] g ≤ G^[5] g ∧ 2 * (10 + 1) * G^[3] g + 1 ≤ G^[5] g := by
   have h₃ : 1000 ≤ G^[3] g := h.up (h.powBoundInProof_7 g) (by norm_num)
-  have h₄ : 2 * (10 + 1) * G^[3] g ≤ G^[4] g := h.mulLeMax (by omega) le_rfl
+  have h₄ : 2 * (10 + 1) * G^[3] g ≤ G^[4] g := h.mul_le_iterate_succ (by omega) le_rfl
   have h₁ : 1 ≤ G^[4] g := h.up (show 1 ≤ G^[3] g by omega) (by norm_num)
-  exact ⟨h.powLeSize (by norm_num) le_rfl, h.powLeSize (by norm_num) le_rfl, h.add_memInProof h₄ h₁⟩
+  exact ⟨h.iterate_mono (by norm_num) le_rfl, h.iterate_mono (by norm_num) le_rfl, h.add_le_iterate_succ h₄ h₁⟩
 
 theorem liftCondition_174 : LiftCondition_182 := by
   classical
   intro G G' hG oneLeExpExp hint hPolynomialMembership hquot hdivImpl hValuedStrictBound g F _ _ τ T p hF hT hp hpT hpg
-  have hDerivativeIdentity_2 : g ≤ G g := (hG.1.valuationStrictBound_2 g).le
-  have liftInProof_38 : G g ≤ G (G g) := (hG.1.valuationStrictBound_2 _).le
+  have hDerivativeIdentity_2 : g ≤ G g := (hG.1.lt_apply g).le
+  have liftInProof_38 : G g ≤ G (G g) := (hG.1.lt_apply _).le
   obtain ⟨hN₂, hOneBound_54, hLogBound⟩ := addLePow_107 hG.1 g
   have hCoreEqBy : ∀ i, ht (τ (p i)) ≤ g := fun i ↦ by rw [isFractionRingDivSurjective F τ]; exact hpg i
   have hInjectiveIdentity_6 : Function.Injective fun i ↦ τ (p i) := τ.injective.comp hp
@@ -99,7 +99,7 @@ theorem liftCondition_174 : LiftCondition_182 := by
     intro P z hP hdegImpl hPb hz
     rw [← isFractionRingDivSurjective F τ z]
     exact (abcStatementLeAdd oneLeExpExp hP hdegImpl hPb hz).trans (by exact_mod_cast hLogBound)
-  have hOpensConditionEqMono_2 : OpensCondition (G^[3] g) D := hDb.mono (hG.1.valuationStrictBound_2 _).le
+  have hOpensConditionEqMono_2 : OpensCondition (G^[3] g) D := hDb.mono (hG.1.lt_apply _).le
   by_cases hdegImpl : A'.natDegree ≤ 1 ∧ B'.natDegree ≤ 1
   · right
     refine ⟨A'.coeff 1, A'.coeff 0, B'.coeff 1, B'.coeff 0, ?_, ?_, fun z hz hc ↦ ?_⟩

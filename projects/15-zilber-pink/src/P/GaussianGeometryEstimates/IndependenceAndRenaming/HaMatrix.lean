@@ -26,18 +26,18 @@ theorem haMatrix : SubmoduleConditionCondition_16 := by
   have hLe_89 : Real.sqrt 2 ≤ 3 / 2 := by nlinarith
   induction j with
   | zero =>
-    intro y ρ D e m xEqZero ly hD hρ hMaxBound_2 _ _ _
-    have hD0 := d.valueNonneg_4 xEqZero
+    intro y ρ D e m argumentInProof_444 ly hD hρ hMaxBound_2 _ _ _
+    have hD0 := d.valueNonneg_4 argumentInProof_444
     simp only [pow_zero, one_mul] at hρ hMaxBound_2
-    have low : S.SubmoduleCondition y := ⟨xEqZero, ly.mono hρ, by linarith⟩
+    have low : S.SubmoduleCondition y := ⟨argumentInProof_444, ly.mono hρ, by linarith⟩
     have h1 := hΦ.le y low
     have hY := valueNonneg y.shiftByNegFirstMoment
     have h2 : 0 ≤ a' * radius y.shiftByNegFirstMoment := mul_nonneg ha' hY
     simp only [pow_zero, div_one, Nat.cast_zero, mul_zero, zero_mul, add_zero]
     nlinarith
   | succ j ih =>
-    intro y ρ D e m xEqZero ly hD hρ hMaxBound_2 hsym he hm
-    have hD0 := d.valueNonneg_4 xEqZero
+    intro y ρ D e m argumentInProof_444 ly hD hρ hMaxBound_2 hsym he hm
+    have hD0 := d.valueNonneg_4 argumentInProof_444
     have hRStrictBound : ρ ≤ S.ratFuncSubmodule := le_trans (Nat.le_mul_of_pos_left ρ (by positivity)) hρ
     have algebraMapInProof_151 : 2 ^ j * (2 * ρ) ≤ S.ratFuncSubmodule := by rw [← mul_assoc, ← pow_succ]; exact hρ
     have hpj : (1 : ℝ) ≤ 2 ^ j := one_le_pow₀ (by norm_num)
@@ -45,19 +45,19 @@ theorem haMatrix : SubmoduleConditionCondition_16 := by
     push_cast at hm ⊢
     have hjl : 0 ≤ (j : ℝ) * S.lamBinEntropy_2 := mul_nonneg (Nat.cast_nonneg j) hByIdentity_2
     have hDD : D + 2 * S.c₀ * (S.ratFuncSubmodule : ℝ) ^ 2 ≤ S.TrdegOverCondition := by nlinarith
-    have low : S.SubmoduleCondition y := ⟨xEqZero, ly.mono hRStrictBound, by linarith⟩
+    have low : S.SubmoduleCondition y := ⟨argumentInProof_444, ly.mono hRStrictBound, by linarith⟩
     have logBound : m + 2 * S.lamBinEntropy_2 < S.W.card := by linarith
     obtain ⟨g, hoff, hnorm, hIsSymmEqMatrix⟩ := numInProof_5 S I y e m low hsym he logBound
-    have fg : A.IsFiniteStepGenerated (g • y) := xEqZero.valuationStrictBound g
-    have logLeNatAbs : BinaryForms.IsIntegerStepWithin (g • y) S.ratFuncSubmodule := TransIsBigOCeilLtAddOneTheory.mapTopMapBot (ly.mono hRStrictBound) g
+    have fg : A.IsFiniteStepGenerated (g • y) := argumentInProof_444.valuationStrictBound g
+    have argumentInProof_481 : BinaryForms.IsIntegerStepWithin (g • y) S.ratFuncSubmodule := TransIsBigOCeilLtAddOneTheory.mapTopMapBot (ly.mono hRStrictBound) g
     have hSupportMonomialIdentity_2 : BinaryForms.IsIntegerStepWithin (g • y) ρ := TransIsBigOCeilLtAddOneTheory.mapTopMapBot ly g
-    have Dg : d.D (g • y) = d.D y := d.actNatAbsEq g xEqZero
-    have hMonoIdentity_8 : S.SubmoduleCondition (g • y) := ⟨fg, logLeNatAbs, by rw [Dg]; exact low.2.2⟩
+    have Dg : d.D (g • y) = d.D y := d.actNatAbsEq g argumentInProof_444
+    have hMonoIdentity_8 : S.SubmoduleCondition (g • y) := ⟨fg, argumentInProof_481, by rw [Dg]; exact low.2.2⟩
     have hb := hΦ.box y (g • y) low hMonoIdentity_8
     have hi := hΦ.inv g y hoff low
-    have subringInProof_8 : A.IsFiniteStepGenerated (y ⊞₂ g • y) := xEqZero.box fg
+    have subringInProof_8 : A.IsFiniteStepGenerated (y ⊞₂ g • y) := argumentInProof_444.box fg
     have mvPolynomialInProof_15 : BinaryForms.IsIntegerStepWithin (y ⊞₂ g • y) (2 * ρ) := by rw [two_mul]; exact ly.box hSupportMonomialIdentity_2
-    have prodMulDistribHprod := TransIsBigOCeilLtAddOneTheory.logBound_70 d c0 S.hA.box S.one_le xEqZero fg (ly.mono hRStrictBound) logLeNatAbs
+    have prodMulDistribHprod := TransIsBigOCeilLtAddOneTheory.logBound_70 d c0 S.hA.box S.one_le argumentInProof_444 fg (ly.mono hRStrictBound) argumentInProof_481
     have SizedSubringUnivDescPochhammerClass : d.D (y ⊞₂ g • y) ≤ 2 * D + 2 * S.c₀ * (S.ratFuncSubmodule : ℝ) ^ 2 := by linarith
     have hPowIdentity_395 : 2 ^ j * ((2 * D + 2 * S.c₀ * (S.ratFuncSubmodule : ℝ) ^ 2) + 2 * S.c₀ * (S.ratFuncSubmodule : ℝ) ^ 2) ≤ S.TrdegOverCondition := by linarith
     have heImpl : 0 ≤ 2 * e + S.algebraicIndependentEqZero := by linarith

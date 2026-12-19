@@ -35,7 +35,7 @@ theorem isGLBGtRel {L : Type*} [SemilatticeInf L] [OrderTop L] (rel : L → L �
     biUnion_subset_biUnion_of_subset_left _ (range_subset_range.2 (Nat.succ_le_succ h))
   have le_u : ∀ n, rel ((T n).inf id) B ≤ u n := fun n => (ht n) ▸ mono B (inf_mono fun A hA =>
     mem_insert_of_mem (mem_biUnion.2 ⟨n, self_mem_range_succ n, hA⟩))
-  obtain ⟨G, hG, isOpenMemTarget⟩ := down _ hAntitoneEqInfMono <| ne_top_of_le_ne_top hfin <| iSup_le fun n =>
+  obtain ⟨G, hG, argumentInProof_479⟩ := down _ hAntitoneEqInfMono <| ne_top_of_le_ne_top hfin <| iSup_le fun n =>
     (le_self_add.trans (add (low _ (hT n)) (hAntitoneEqInfMono (Nat.zero_le n))).ge).trans
       (mono B (inf_le (f := id) (mem_insert_self _ _)))
   refine ⟨G, ⟨fun A hA => ?_, fun H hH => ?_⟩, fun ε hε => ?_⟩
@@ -49,8 +49,8 @@ theorem isGLBGtRel {L : Type*} [SemilatticeInf L] [OrderTop L] (rel : L → L �
         _ ≤ u n := le_u n
     have : rel G A + m ≤ 0 + m := by simpa using ge_of_tendsto' lim step
     exact strict (le_zero_iff.1 ((ENNReal.add_le_add_iff_right hMNeNeTopOfLeNeTop).1 this))
-  · exact strict (le_zero_iff.1 (ge_of_tendsto' isOpenMemTarget fun n => mono G (Finset.le_inf fun A hA => hH (hT n hA))))
-  · obtain ⟨n, hn⟩ := ((ENNReal.tendsto_nhds_zero.1 isOpenMemTarget) ε hε).exists
+  · exact strict (le_zero_iff.1 (ge_of_tendsto' argumentInProof_479 fun n => mono G (Finset.le_inf fun A hA => hH (hT n hA))))
+  · obtain ⟨n, hn⟩ := ((ENNReal.tendsto_nhds_zero.1 argumentInProof_479) ε hε).exists
     exact ⟨T n, hT n, hn⟩
 
 variable (M : CompleteMeasuredSubmoduleSystem.{0} ℚ) {ι : Type} [Fintype ι]

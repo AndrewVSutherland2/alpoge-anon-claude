@@ -1,6 +1,6 @@
 module
 
-public import P.ResidueBoxFamilies.BoxPlaceSplittings.ArtinLSeries
+public import P.ResidueBoxFamilies.BoxPlaceSplittings.PlaceShiftAndCarryDigits
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.SmulIdentity
 public import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.SpanIdentity
 public import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.Surjective
@@ -33,7 +33,7 @@ theorem distBound_304 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {ι : Type} (s
     exact (distBound _ _ _ _).trans (add_le_add le_rfl ih)
 
 theorem spanIdentity_149 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Pl rInProof_4 : Type} [Fintype Pl] [Fintype rInProof_4] {K : Set w.A.M.F}
-    (hK : SmulBoxMatrixInfixlData K) (x : Pl → w.A.M.F) (y : rInProof_4 → w.A.M.F) (hx : ∀ π, x π ∈ K) (hy : ∀ i, y i ∈ K) :
+    (hK : IsPairingAdditiveCone K) (x : Pl → w.A.M.F) (y : rInProof_4 → w.A.M.F) (hx : ∀ π, x π ∈ K) (hy : ∀ i, y i ∈ K) :
     boxSum Finset.univ (Sum.elim x y) = boxSum Finset.univ x ⊞₂ boxSum Finset.univ y := by
   have hxK : boxSum Finset.univ x ∈ K := ZeroFreeHalfPlane.spanMemK hK _ fun π _ => hx π
   have hIsIntegralIdentity : boxSum Finset.univ y ∈ K := ZeroFreeHalfPlane.spanMemK hK _ fun i _ => hy i
@@ -63,7 +63,7 @@ theorem boxFamBox {w : ZeroFreeHalfPlane.PairMemDomUpperData} {σ Pl rInProof_4 
           entropyFiltration w.A.toGaussianGeometry (fun o => X o (e.up π)))
         (((J' (e.up π)).Y (fun o => X o (e.up π)) ⊞₂ (J' (e.lo π)).Y (fun o => X o (e.lo π))) ⊞₂
           entropyFiltration w.A.toGaussianGeometry (fun o => X o (e.up π))) ≤ e₁) :
-    CondSuccCondition (distDistBound 1 e.boxInProof_4 (famBox_6 e fixInProof_2 J' famZMod_32)) (distDistBound 1 e.boxInProof_4 (FamImpl.productSubmodules J')) (Fintype.card Pl * e₁) := by
+    CondSuccCondition (distDistBound 1 e.boxInProof_4 (famBox_6 e fixInProof_2 J' famZMod_32)) (distDistBound 1 e.boxInProof_4 (FamImpl.pi J')) (Fintype.card Pl * e₁) := by
   classical
   intro X hX
   have hU := (iffCardSubmoduleIndep (E := fun α o => X o α)).mp hX
@@ -82,26 +82,26 @@ theorem boxFamBox {w : ZeroFreeHalfPlane.PairMemDomUpperData} {σ Pl rInProof_4 
     simp only [zMod_48, InjectiveElimCondition.boxInProof_2, h1, h2]
   have fId : ∀ i, IsDeterminedBy (fun o => X o (e (Sum.inr i))) (Z (.inr i)) := fun i ω ω' hω => hω
   set u : σ → w.A.M.F := fun α => (J' α).Y fun o => X o α with hudef
-  set fromBlocksIdentity : Pl → w.A.M.F := fun π => (famZMod_32 π).Y fun o => zMod_48 e a π (X o) with zMod_294
+  set argumentInProof_473 : Pl → w.A.M.F := fun π => (famZMod_32 π).Y fun o => zMod_48 e a π (X o) with zMod_294
   have hSubmoduleMatrixEqFix_2 : ∀ α, IsFixedByStabilizer (fun o => X o α) (u α) := fun α => (J' α).fix _ (hXc α)
   have hum : ∀ α, (u α).firstMoment = 0 := fun α => (J' α).mean _ (hXc α)
   have hZModIdentity_27 : ∀ π, IsUniformLocal fun o => zMod_48 e a π (X o) := fun π =>
     comapGt (zMod_44 e fixInProof_2 π) X hX
-  have hSubmoduleMatrixEqFix_3 : ∀ π, IsFixedByStabilizer (fun o => zMod_48 e a π (X o)) (fromBlocksIdentity π) := fun π => (famZMod_32 π).fix _ (hZModIdentity_27 π)
-  set fr : Pl ⊕ rInProof_4 → w.A.M.F := Sum.elim (fun π => u (e.up π) ⊞₂ fromBlocksIdentity π) (fun i => u (e (Sum.inr i)))
+  have hSubmoduleMatrixEqFix_3 : ∀ π, IsFixedByStabilizer (fun o => zMod_48 e a π (X o)) (argumentInProof_473 π) := fun π => (famZMod_32 π).fix _ (hZModIdentity_27 π)
+  set fr : Pl ⊕ rInProof_4 → w.A.M.F := Sum.elim (fun π => u (e.up π) ⊞₂ argumentInProof_473 π) (fun i => u (e (Sum.inr i)))
     with fIdInProof_2
   set pr : Pl ⊕ rInProof_4 → w.A.M.F := Sum.elim (fun π => u (e.up π) ⊞₂ u (e.lo π)) (fun i => u (e (Sum.inr i)))
     with fIdInProof
   have hfr : ∀ β, (fr β).firstMoment = 0 ∧ IsFixedByStabilizer (Z β) (fr β) := by
     rintro (π | i)
-    · exact ⟨(add (comapSubmodule (proj (e.up π)) (projInProof_2 _) (J' (e.up π)))
-          (comapSubmodule (zMod_48 e a π) (zMod_44 e fixInProof_2 π) (famZMod_32 π))).mean X hX,
+    · exact ⟨(add (comap (proj (e.up π)) (projInProof_2 _) (J' (e.up π)))
+          (comap (zMod_48 e a π) (zMod_44 e fixInProof_2 π) (famZMod_32 π))).mean X hX,
         (submoduleMatrixIsClosed _).1.box _ ((hSubmoduleMatrixEqFix_2 _).mono (hSubmoduleMatrixEqFix_5 π)) _ ((hSubmoduleMatrixEqFix_3 π).mono (hZModIdentity_65 π))⟩
     · exact ⟨hum _, (hSubmoduleMatrixEqFix_2 _).mono (fId i)⟩
   have hpr : ∀ β, (pr β).firstMoment = 0 ∧ IsFixedByStabilizer (Z β) (pr β) := by
     rintro (π | i)
-    · exact ⟨(add (comapSubmodule (proj (e.up π)) (projInProof_2 _) (J' (e.up π)))
-          (comapSubmodule (proj (e.lo π)) (projInProof_2 _) (J' (e.lo π)))).mean X hX,
+    · exact ⟨(add (comap (proj (e.up π)) (projInProof_2 _) (J' (e.up π)))
+          (comap (proj (e.lo π)) (projInProof_2 _) (J' (e.lo π)))).mean X hX,
         (submoduleMatrixIsClosed _).1.box _ ((hSubmoduleMatrixEqFix_2 _).mono (hSubmoduleMatrixEqFix_5 π)) _ ((hSubmoduleMatrixEqFix_2 _).mono (hInlIdentity_51 π))⟩
     · exact ⟨hum _, (hSubmoduleMatrixEqFix_2 _).mono (fId i)⟩
   have hBoxConditionEqBy : ∀ π, ¬ e.BoxCondition_3 (e.up π) := by
@@ -148,12 +148,12 @@ theorem boxFamBox {w : ZeroFreeHalfPlane.PairMemDomUpperData} {σ Pl rInProof_4 
   have hMap_2 : entropyFiltration w.A.toGaussianGeometry (fun o β => V β o) = boxSum Finset.univ TopIsAlgebraicCondition := (spanIdentity_11 w.A ratFunc_84 locInProof_65).symm
   have hframe : (famBox_6 e fixInProof_2 J' famZMod_32).Y X = boxSum Finset.univ fr := by
     obtain ⟨K, hK, hmem, -⟩ := matrixConditionMembership submoduleSize_26 (x := fr) fun β => ⟨matrixCondition_2 (hfr β).1, (hfr β).2⟩
-    rw [fIdInProof_2, spanIdentity_149 hK (fun π => u (e.up π) ⊞₂ fromBlocksIdentity π) (fun i => u (e (Sum.inr i)))
+    rw [fIdInProof_2, spanIdentity_149 hK (fun π => u (e.up π) ⊞₂ argumentInProof_473 π) (fun i => u (e (Sum.inr i)))
       (fun π => hmem (.inl π)) (fun i => hmem (.inr i))]
     show (sumLeMul_3 _).Y X ⊞₂ (sumLeMul_3 _).Y X = _
     rw [spanIdentity_88, spanIdentity_88]
     rfl
-  have hprodImpl : (FamImpl.productSubmodules J').Y X = boxSum Finset.univ pr := by
+  have hprodImpl : (FamImpl.pi J').Y X = boxSum Finset.univ pr := by
     obtain ⟨K, hK, hmem, -⟩ := matrixConditionMembership hU.2 (x := u) fun α => ⟨matrixCondition_2 (hum α), hSubmoduleMatrixEqFix_2 α⟩
     show boxSum Finset.univ u = _
     refine hK.spanIdentity_28 (fun α _ => hmem α) ?_ fun z hz => ?_
@@ -168,7 +168,7 @@ theorem boxFamBox {w : ZeroFreeHalfPlane.PairMemDomUpperData} {σ Pl rInProof_4 
   have r1 := (zMod_8 submoduleSize_26 hfr hFMemDep).1
   have r2 := (zMod_8 submoduleSize_26 hpr hFMemDep).1
   show dist ((famBox_6 e fixInProof_2 J' famZMod_32).Y X ⊞₂ (1 : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry (fun o => e.boxInProof_4 (X o)))
-      ((FamImpl.productSubmodules J').Y X ⊞₂ (1 : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry (fun o => e.boxInProof_4 (X o))) ≤ _
+      ((FamImpl.pi J').Y X ⊞₂ (1 : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry (fun o => e.boxInProof_4 (X o))) ≤ _
   rw [one_smul, hF1Impl, hMap_2, hframe, hprodImpl, r1, r2]
   refine (distBound_304 _ _ _).trans ?_
   rw [Fintype.sum_sum_type]

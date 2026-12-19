@@ -62,9 +62,9 @@ theorem matrixStep_2 {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K} 
   set L := FiniteMassSubmoduleSystem.rank (M := M) ((a e).map (monomialRow p e))
   have step : ∀ j : ℕ, FiniteMassSubmoduleSystem.rank (a (e + j)) + L ≤ FiniteMassSubmoduleSystem.rank (a (e + j + 1)) := by
     intro j
-    have h1 := ValCastSuccValSuccTheory.comapSubmoduleEq (M := M) hp (a (e + j + 1))
+    have h1 := ValCastSuccValSuccTheory.comapEq (M := M) hp (a (e + j + 1))
     have h2 : a (e + j) ≤ (a (e + j + 1)).comap (linearMulMatrix p.2 (-p.1) (e + j)) :=
-      SubmoduleSystem.Sub.comapSubmoduleIff.1 (h _ _ _)
+      SubmoduleSystem.Sub.comapIff.1 (h _ _ _)
     have h3 : (a e).map (monomialRow p e) ≤ (a (e + j + 1)).map (monomialRow p (e + j + 1)) :=
       ValCastSuccValSuccTheory.depMemFinsupp_2 h hp (by omega)
     have h4 := FiniteMassSubmoduleSystem.powLePowLeftSuccLeSuccLe h2
@@ -124,7 +124,7 @@ theorem resBound_2 {𝔟 limInProof_3 : SaturatedFamily A.M} (h : 𝔟 ≤ limIn
   exact SubmoduleSystem.Sub.monotoneSetoid _ ((A.red P).monotone (SaturatedFamily.iffIffConst.1 h _))
 
 theorem monotoneGtRes (p : AlgebraicClosureZMod P × AlgebraicClosureZMod P) : Monotone fun 𝔟 : SaturatedFamily A.M => (resInProof_4 P 𝔟).fiber p :=
-  fun _ _ h => SaturatedFamily.iSupMonoSubmoduleSystemLe (resBound_2 P h) p
+  fun _ _ h => SaturatedFamily.fiber_mono (resBound_2 P h) p
 
 theorem resEqTop_3 {p : AlgebraicClosureZMod P × AlgebraicClosureZMod P} (hp : p ≠ 0) :
     (resInProof_4 P (SaturatedFamily.const (⊤ : A.M.Sub Unit))).fiber p = ⊤ := by

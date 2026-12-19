@@ -290,9 +290,9 @@ private theorem normLeDetIdentity_13 {d N : ℕ} (α : Fin d →₀ ℕ) (hα : 
 private theorem mulMemAdd_8 {n : ℕ} {X : Type} [TopologicalSpace X] (U : SpaceMvPolynomialIsCoveringMapOnData X n) {f g : X → ℂ} {φ ψ : X → ℝ}
     (hf : f ∈ U.isBoundedAtImInftyGtModularForm φ) (hg : U.OpensDifferentiableAtToMulData g) (hgb : ∃ C : ℝ, ∀ y ∈ U.Ω, ‖g y‖ ^ 2 ≤ C * Real.exp (ψ y)) :
     (fun y => f y * g y) ∈ U.isBoundedAtImInftyGtModularForm (φ + ψ) := by
-  obtain ⟨hfh, rEqZero, C₁, hC₁⟩ := hf
+  obtain ⟨hfh, argumentInProof_438, C₁, hC₁⟩ := hf
   obtain ⟨C₂, hC₂⟩ := hgb
-  refine ⟨fun O τ hτ => (hfh O τ hτ).mul (hg O τ hτ), fun y hy => by simp [rEqZero y hy], C₁ * C₂, fun y hy => ?_⟩
+  refine ⟨fun O τ hτ => (hfh O τ hτ).mul (hg O τ hτ), fun y hy => by simp [argumentInProof_438 y hy], C₁ * C₂, fun y hy => ?_⟩
   have h1 := hC₁ y hy
   have h2 := hC₂ y hy
   rw [norm_mul, mul_pow, Pi.add_apply, Real.exp_add]
@@ -302,8 +302,8 @@ private theorem mulMemAdd_8 {n : ℕ} {X : Type} [TopologicalSpace X] (U : Space
 
 private theorem powMembership_19 {n : ℕ} {X : Type} [TopologicalSpace X] (U : SpaceMvPolynomialIsCoveringMapOnData X n) {f : X → ℂ} {φ : X → ℝ}
     (hf : f ∈ U.isBoundedAtImInftyGtModularForm φ) (p : ℕ) (hp : 0 < p) : (fun y => f y ^ p) ∈ U.isBoundedAtImInftyGtModularForm ((p : ℝ) • φ) := by
-  obtain ⟨hfh, rEqZero, C, hC⟩ := hf
-  refine ⟨fun O τ hτ => (hfh O τ hτ).pow p, fun y hy => by simp [rEqZero y hy, hp.ne'], C ^ p, fun y hy => ?_⟩
+  obtain ⟨hfh, argumentInProof_438, C, hC⟩ := hf
+  refine ⟨fun O τ hτ => (hfh O τ hτ).pow p, fun y hy => by simp [argumentInProof_438 y hy, hp.ne'], C ^ p, fun y hy => ?_⟩
   rw [norm_pow, ← pow_mul, pow_mul', Pi.smul_apply, smul_eq_mul, Real.exp_nat_mul, ← mul_pow]
   exact pow_le_pow_left₀ (by positivity) (hC y hy) _
 

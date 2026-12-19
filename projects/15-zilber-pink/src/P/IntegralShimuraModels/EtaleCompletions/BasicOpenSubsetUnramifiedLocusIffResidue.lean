@@ -184,8 +184,8 @@ theorem castAddEqV (E : Finset ℂ) (h : ∀ a ∈ E, IsAlgebraic ℚ a) : ∃ q
   have mvPolynomialInProof_5 := @maximalIdealIffValuation V K
   have : ((maximalIdeal V).comap (pMemIdeal V K)).IsPrime := inferInstance
   generalize (maximalIdeal V).comap (pMemIdeal V K) = q at *
-  have natDegreeEqEval : (p : 𝓞 K) ∈ q := mvPolynomialInProof_5.2 (by simpa using hvImpl)
-  have := Ideal.finiteQuotientOfFreeOfNeBot q fun z => hp.ne_zero (by simpa [z] using natDegreeEqEval)
+  have argumentInProof_493 : (p : 𝓞 K) ∈ q := mvPolynomialInProof_5.2 (by simpa using hvImpl)
+  have := Ideal.finiteQuotientOfFreeOfNeBot q fun z => hp.ne_zero (by simpa [z] using argumentInProof_493)
   have := Fintype.ofFinite (𝓞 K ⧸ q)
   let := (Finite.isField_of_domain (𝓞 K ⧸ q)).toField
   have c : 0 < Fintype.card (𝓞 K ⧸ q) - 1 := Nat.sub_pos_of_lt Fintype.one_lt_card
@@ -194,7 +194,7 @@ theorem castAddEqV (E : Finset ℂ) (h : ∀ a ∈ E, IsAlgebraic ℚ a) : ∃ q
   · obtain ⟨r, e⟩ := e
     have := congrArg (Nat.cast : ℕ → 𝓞 K ⧸ q) e
     rw [Nat.cast_pred Fintype.card_pos, Nat.cast_card_eq_zero, Nat.cast_mul, ← map_natCast (Ideal.Quotient.mk q) p,
-      Ideal.Quotient.eq_zero_iff_mem.2 natDegreeEqEval] at this
+      Ideal.Quotient.eq_zero_iff_mem.2 argumentInProof_493] at this
     simp at this
   obtain ⟨τ, t1, t2⟩ := ex V (pMemIdeal V K) (fun a b e => injectiveInProof_200 K (congrArg V.subtype e)) al
     ((σ.toRingHom.comp (optionEquivLeftEqPolynomial K)).codRestrict V fun a => (d _ (al a)).2 (pMemIdeal V K a).2) (RingHom.id _) fun b => by

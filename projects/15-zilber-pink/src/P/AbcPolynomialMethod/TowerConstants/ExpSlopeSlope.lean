@@ -4,7 +4,7 @@ import P.AbcPolynomialMethod.TowerConstants.HzHunit
 import P.AbcPolynomialMethod.TowerConstants.TransLeHBGt
 import P.AbcPolynomialMethod.TowerConstants.UnfoldLeRfl
 import P.AbcPolynomialMethod.TowerConstants.FinrankLeLog
-import P.AbcPolynomialMethod.TowerConstants.MulLeAbcStatement
+import P.AbcPolynomialMethod.TowerConstants.LogarithmicRadicalLowerBounds
 import P.AbcPolynomialMethod.TowerConstants.SquarefreeMvPolynomial
 import P.NumberFieldHouses.HouseAndTraceBounds.HnormValuePos
 import P.NumberFieldHouses.HouseAndTraceBounds.HuFractionalIdeal
@@ -126,7 +126,7 @@ theorem leSelfPowTwoNeZeroGt {n a : ℕ} (hn : 0 < n) (hna : n ≤ a) :
 
 theorem expInProof_63 {q : ℕ} (hq : 3 ≤ q) (t : ℕ) :
     NumberFieldMvPolynomialCondition_15 q (1 / (t + 1)) (maxConstantFamily (maxMaxCandidateOrder q t)) (expInProof_45 q t) :=
-  unfoldLeRfl (oneBound_192 (Nat.succ_pos _)) (BinaryForms.DataImpl.hcoefHleadHcoeffHnorm hnormValuePos huFractionalIdeal)
+  unfoldLeRfl (oneBound_192 (Nat.succ_pos _)) (BinaryForms.HouseEstimates.hcoefHleadHcoeffHnorm hnormValuePos huFractionalIdeal)
     _ _ _ _ q t hq (factorialInProof_40 q)
     (leSelfPowTwoNeZeroGt slope (Nat.succ_pos _) (le_max_right _ _))
 

@@ -32,7 +32,7 @@ theorem subalgebraGt (ι A : Type) [Fintype ι] (𝒰 : Ultrafilter A) (l : A �
     simpa [β, mulVec, dotProduct] using congrFun this m
   choose c hc using fun m : B => m.2.2
   obtain ⟨C, hC⟩ := (Set.finite_range fun i => ∑ m, |(σ i m : ℝ)| * c m).bddAbove
-  have isOpenMemTarget : ∀ᶠ y in (𝒰 : Filter A), ∀ i, |l y i - π (l y) i| ≤ C := (eventually_all.2 hc).mono fun y h i => by
+  have argumentInProof_479 : ∀ᶠ y in (𝒰 : Filter A), ∀ i, |l y i - π (l y) i| ≤ C := (eventually_all.2 hc).mono fun y h i => by
     have : l y i - π (l y) i = ∑ m, (σ i m : ℝ) * ∑ j, m.1 j * l y j := by
       simp only [π, Matrix.map_sub _ (map_sub _), Matrix.map_one _ (map_zero _) (map_one _), sub_mulVec, one_mulVec,
         Pi.sub_apply, sub_sub_cancel, Matrix.map_mul, ← mulVec_mulVec]
@@ -49,7 +49,7 @@ theorem subalgebraGt (ι A : Type) [Fintype ι] (𝒰 : Ultrafilter A) (l : A �
       ← Ultrafilter.eventually_not, not_le, Int.cast_neg, neg_mul, Finset.sum_neg_distrib] at k
     obtain ⟨⟨x, k1Impl⟩, ⟨b, k2Impl⟩, b', k3⟩ := k
     refine k1Impl (p0 ⟨m, h, max b b' + ∑ i, |(m i : ℝ)| * C, ?_⟩ x)
-    filter_upwards [isOpenMemTarget, k2Impl, k3] with y a1 a2 a3
+    filter_upwards [argumentInProof_479, k2Impl, k3] with y a1 a2 a3
     have e : ∑ i, m i * l y i = ∑ i, m i * π (l y) i + ∑ i, m i * (l y i - π (l y) i) := by
       simp [mul_sub]
     rw [e]
@@ -75,7 +75,7 @@ theorem subalgebraGt (ι A : Type) [Fintype ι] (𝒰 : Ultrafilter A) (l : A �
   have psImpl : ∀ m ∈ T, 0 < ∑ i, m i * a i := fun m h => by
     have := mul_pos d0 (Set.mem_iInter₂.1 hq m h)
     exact_mod_cast this.trans_eq (singleIdentity m).symm
-  refine ⟨a, fun y => π (l y), C, isOpenMemTarget, fun m h => ?_⟩
+  refine ⟨a, fun y => π (l y), C, argumentInProof_479, fun m h => ?_⟩
   rcases triImpl m h with k | k | k
   · refine ⟨fun _ _ => k _, fun z => absurd (singleIdentity m) ?_⟩
     rw [k, mul_zero]

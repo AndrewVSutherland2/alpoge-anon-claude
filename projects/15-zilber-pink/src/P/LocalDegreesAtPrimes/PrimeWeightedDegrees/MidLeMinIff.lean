@@ -102,11 +102,11 @@ theorem distLeStep_2 {j : ℝ} (h₀ : a < j) (h₁ : j ≤ a + k) :
   have hk := k.coe_nonneg
   let ψ : ℝ → ℝ := fun t => if j ≤ t then k else 0
   have hψ : ∀ t, 0 ≤ ψ t ∧ ψ t ≤ k := fun t => by simp only [ψ]; split_ifs <;> simp [hk]
-  have subMembership : PrimesPminLogPminData ψ := by
+  have argumentInProof_508 : PrimesPminLogPminData ψ := by
     refine ⟨fun s t h => by simp only [ψ]; split_ifs <;> linarith, k, fun t => ?_⟩
     rw [abs_of_nonneg (hψ t).1]
     nlinarith [hψ t, mul_nonneg hk (abs_nonneg t)]
-  have e : k • ofLatticeElement (y.step j) = comp ψ subMembership y := by
+  have e : k • ofLatticeElement (y.step j) = comp ψ argumentInProof_508 y := by
     ext c
     rw [stepEqBot_9]
     split_ifs with hc hc'

@@ -19,10 +19,10 @@ theorem iccIdentity_11 {P : ℕ → Type} (G : ∀ n, IccMaxData (P n)) (o : ∀
   let Q := {x : ∀ n, P n // ∃ b, ∀ n, (G n).d (o n) (x n) ≤ b}
   have bdd : ∀ p q : Q, ∃ b, ∀ n, (G n).d (p.1 n) (q.1 n) ≤ b := fun ⟨p, b, hb⟩ ⟨q, b', hb'⟩ =>
     ⟨b + b', fun n => ((G n).addBound_12 _ (o n) _).trans (add_le_add ((G n).orCommEq _ _ ▸ hb n) (hb' n))⟩
-  obtain ⟨F, hF, -⟩ := TensorValuation.existsTendstoFilter 𝒰 (fun n => (G n).comapSubmodule fun q : Q => q.1 n) fun p q =>
-    (bdd p q).imp fun b hb => .of_forall fun n => by rw [TensorValuation.comapSubmoduleIdentity_4]; exact hb n
+  obtain ⟨F, hF, -⟩ := TensorValuation.existsTendstoFilter 𝒰 (fun n => (G n).comap fun q : Q => q.1 n) fun p q =>
+    (bdd p q).imp fun b hb => .of_forall fun n => by rw [TensorValuation.comapIdentity_4]; exact hb n
   have lim : ∀ p q : Q, Tendsto (fun n => (G n).d (p.1 n) (q.1 n)) 𝒰 (𝓝 (F.d p q)) := fun p q => by
-    simpa only [TensorValuation.comapSubmoduleIdentity_4] using TensorValuation.tendstoGt_3 hF p q
+    simpa only [TensorValuation.comapIdentity_4] using TensorValuation.tendstoGt_3 hF p q
   have hIccIdentity_6 : ∀ p q : Q, ∀ r ∈ Icc (0 : ℝ) 1, ∃ b, ∀ n, (G n).d (o n) ((G n).aMemIntermediateField (p.1 n) (q.1 n) r) ≤ b :=
     fun p q r hr => by
       obtain ⟨b, hb⟩ := p.2
@@ -115,7 +115,7 @@ theorem ElimExpCondition.distIdentity_55 {G : IccMaxData P} {ι : Λ → P} (h :
   have sq : SideData G.toTensorValuation (2 * R) (ι (c false false)) (ι (c true false)) (ι (c true true)) (ι (c false true)) :=
     valueNonnegDistBound _ (h.resultantIffRoots hR hc (by simp)) (h.resultantIffRoots hR hc (by simp)) (h.resultantIffRoots hR hc (by simp))
       (h.resultantIffRoots hR hc (by simp)) (by rw [G.orCommEq (ι (c false false))]; linarith)
-  have isOpenMemTarget : ∀ i j, G.d (ι (c i j)) (ι p) ^ 2 ≤ (2 * R) ^ 2 *
+  have argumentInProof_479 : ∀ i j, G.d (ι (c i j)) (ι p) ^ 2 ≤ (2 * R) ^ 2 *
       (((if i then 1 else 0) - mvPolynomialEqEval R (pos p 0)) ^ 2 + ((if j then 1 else 0) - mvPolynomialEqEval R (pos p 1)) ^ 2) := fun i j => by
     by_cases he : p = c (!i) (!j)
     · have diag : G.d (ι (c i j)) (ι (c (!i) (!j))) ^ 2 = 2 * (2 * R) ^ 2 := by
@@ -127,8 +127,8 @@ theorem ElimExpCondition.distIdentity_55 {G : IccMaxData P} {ι : Λ → P} (h :
       exact pow_le_pow_left₀ (G.valueNonneg_14 _ _) (h.distBound_6 hR hc i j he) 2
   refine (sq_eq_sq₀ (G.valueNonneg_14 _ _) dist_nonneg).1 ?_
   rw [integrableOnEqIoi hR]
-  exact sq.powIdentity_135 ⟨by simpa using isOpenMemTarget false false, by simpa using isOpenMemTarget true false, by simpa using isOpenMemTarget true true,
-    by simpa using isOpenMemTarget false true⟩ (iccMembership_8 hR (hp 0)) (iccMembership_8 hR (hp 1)) (iccMembership_8 hR (ha 0)) (iccMembership_8 hR (ha 1))
+  exact sq.powIdentity_135 ⟨by simpa using argumentInProof_479 false false, by simpa using argumentInProof_479 true false, by simpa using argumentInProof_479 true true,
+    by simpa using argumentInProof_479 false true⟩ (iccMembership_8 hR (hp 0)) (iccMembership_8 hR (hp 1)) (iccMembership_8 hR (ha 0)) (iccMembership_8 hR (ha 1))
 
 theorem ElimExpCondition.bound {G : IccMaxData P} {ι : Λ → P} (h : ElimExpCondition pos c G ι) (p : Λ) :
     G.d (ι (c false false)) (ι p) ≤ dist (pos (c false false)) (pos p) + 4 * R := by

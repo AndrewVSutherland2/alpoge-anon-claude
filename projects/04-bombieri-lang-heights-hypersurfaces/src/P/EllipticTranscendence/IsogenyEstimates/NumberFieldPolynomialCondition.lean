@@ -24,10 +24,10 @@ def NumberFieldPolynomialCondition_34 : Prop :=
     (r : Fin 3 → K1), ι l1 = l →
     Λ.traceEqZero 2 = ∏ i : Fin 3, (Polynomial.X - Polynomial.C (ι (r i))) →
     Height.logHeight (periodPair l1 r) / (Module.finrank ℚ K1 : ℝ) ≤ canonicalHeights_2 l1 Λ.N →
-    46000 ≤ logInProof_39 (Module.finrank ℚ K1) (affineHeightImpl l1) Λ.N →
+    46000 ≤ logInProof_39 (Module.finrank ℚ K1) (absoluteLogHeight l1) Λ.N →
     (∀ β : ℂ, (∀ z ∈ Λ.L1.lattice, β * z ∈ Λ.L1.lattice) → ∃ n : ℤ, β = n) →
-      Λ.N ≤ (144 * endInProof_3 (logInProof_39 (Module.finrank ℚ K1) (affineHeightImpl l1) Λ.N)) ^ 6 ∧
-        Λ.N ≤ logInProof_39 (Module.finrank ℚ K1) (affineHeightImpl l1) Λ.N ^ 90
+      Λ.N ≤ (144 * endInProof_3 (logInProof_39 (Module.finrank ℚ K1) (absoluteLogHeight l1) Λ.N)) ^ 6 ∧
+        Λ.N ≤ logInProof_39 (Module.finrank ℚ K1) (absoluteLogHeight l1) Λ.N ^ 90
 
 namespace DegreesMapOfInjectiveDegreeOfDefTheory
 
@@ -61,11 +61,11 @@ theorem finrankCastNonneg_2 : NumberFieldPolynomialCondition_34 := by
   refine degreeOfDef l Λ _ K1 ι l1 r hι hg hh ?_ hLe_53 hβ
   have hd : (0 : ℝ) ≤ (Module.finrank ℚ K1 : ℝ) := Nat.cast_nonneg _
   have hc : 36000 * (Module.finrank ℚ K1 : ℝ) * canonicalHeights_2 l1 Λ.N ≤
-      (logInProof_39 (Module.finrank ℚ K1) (affineHeightImpl l1) Λ.N : ℝ) := Nat.le_ceil _
+      (logInProof_39 (Module.finrank ℚ K1) (absoluteLogHeight l1) Λ.N : ℝ) := Nat.le_ceil _
   rcases le_total 0 (canonicalHeights_2 l1 Λ.N) with hp | hn
   · nlinarith [mul_nonneg hd hp]
   · have : (Module.finrank ℚ K1 : ℝ) * canonicalHeights_2 l1 Λ.N ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hd hn
-    have hz : (0 : ℝ) ≤ (logInProof_39 (Module.finrank ℚ K1) (affineHeightImpl l1) Λ.N : ℝ) := Nat.cast_nonneg _
+    have hz : (0 : ℝ) ≤ (logInProof_39 (Module.finrank ℚ K1) (absoluteLogHeight l1) Λ.N : ℝ) := Nat.cast_nonneg _
     nlinarith
 
 end

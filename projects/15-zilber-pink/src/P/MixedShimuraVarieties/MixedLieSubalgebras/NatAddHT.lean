@@ -8,7 +8,7 @@ open Matrix Complex SiegelModularVarieties
 
 variable {g r M : ℕ}
 
-theorem morGt_3 {T T' : Pt (g + r)} (hT : T ∈ detEqUniv g r) (hT' : T' ∈ detEqUniv g r) (h : IdealIndRenameBindData (co M T) (co M T'))
+theorem morGt_3 {T T' : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) (hT' : T' ∈ upperLeftSiegelDomain g r) (h : IdealIndRenameBindData (co M T) (co M T'))
     (o : Ox r) : IdealIndRenameBindData (ringHomBound M (rankLeMinpoly T) (morGt T *ᵥ finsuppAntidiagIffDegree o)) (ringHomBound M (rankLeMinpoly T') (morGt T' *ᵥ finsuppAntidiagIffDegree o)) := by
   obtain ⟨s, hs, e⟩ := h
   refine ⟨s * ex (fderivGt (ssImpl T) o / 2) / ex (fderivGt (ssImpl T') o / 2), div_ne_zero (mul_ne_zero hs (valueNeZero _)) (valueNeZero _),
@@ -18,7 +18,7 @@ theorem morGt_3 {T T' : Pt (g + r)} (hT : T ∈ detEqUniv g r) (hT' : T' ∈ det
   rw [Pi.smul_apply, smul_eq_mul, div_mul_eq_mul_div, eq_div_iff (valueNeZero _), this]
   ring
 
-theorem spanBoundIdentity_8 {T T' : Pt (g + r)} (hT : T ∈ detEqUniv g r) (hT' : T' ∈ detEqUniv g r) {s : ℂ}
+theorem spanBoundIdentity_8 {T T' : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) (hT' : T' ∈ upperLeftSiegelDomain g r) {s : ℂ}
     (e : co M T' = s • co M T) : spanBound M (rankLeMinpoly T') = s • spanBound M (rankLeMinpoly T) := funext fun c => by
   rw [Pi.smul_apply, ← spanBoundIdentity hT.1, ← spanBoundIdentity hT'.1, e]; rfl
 
@@ -85,7 +85,7 @@ theorem idealIdentity_2 (hG : ValuationCondition g M c₀ 𝒯) (γ : submoduleA
     rw [Int.cast_injective h1]
     exact hb i j
 
-theorem totalDegreeEqAeval_2 (hG : ValuationCondition g M c₀ 𝒯) (T : Pt (g + r)) (hT : T ∈ detEqUniv g r) (T' : Pt (g + r)) (hT' : T' ∈ detEqUniv g r)
+theorem totalDegreeEqAeval_2 (hG : ValuationCondition g M c₀ 𝒯) (T : Pt (g + r)) (hT : T ∈ upperLeftSiegelDomain g r) (T' : Pt (g + r)) (hT' : T' ∈ upperLeftSiegelDomain g r)
     (hp : IdealIndRenameBindData (co M T) (co M T')) : ∃ γ ∈ subgroupInProof_5 g r M, T' = arithmeticActionImpl γ.1 T := by
   have hM := hG.maxIdentity.1
   have h2 : 2 ∣ M := dvd_trans ⟨2, rfl⟩ hG.maxIdentity.2.1
@@ -120,7 +120,7 @@ theorem totalDegreeEqAeval_2 (hG : ValuationCondition g M c₀ 𝒯) (T : Pt (g 
     (IsSymm.map (((X.m1 g r).1 ℝ 0 0 0 0 0 _ _ 0 0).2.2.2.1.smul _) ofReal)
   obtain ⟨γ, h, c, e, hx⟩ := (X.prodEqMul g r).2.2.2 γ₀ ((M : ℤ) • B) (-D.map re) (DsImpl.map _).neg
   obtain ⟨k, hk⟩ := h2
-  have hcoImpl : ∀ S ∈ detEqUniv g r, ∀ t : ℂ, spanBound M (arithmeticActionImpl γ₀.1 (rankLeMinpoly S)) = t • spanBound M (rankLeMinpoly S) → ∀ o i,
+  have hcoImpl : ∀ S ∈ upperLeftSiegelDomain g r, ∀ t : ℂ, spanBound M (arithmeticActionImpl γ₀.1 (rankLeMinpoly S)) = t • spanBound M (rankLeMinpoly S) → ∀ o i,
       co M (arithmeticActionImpl γ.1 S) (o, i) = ex (fderivGt (matrixInProof_12 (matrixInProof_4 c)) o / 2) * (t * co M S (o, i)) := fun S hS t ht o i => by
     have e1 : mulEqSubmonoid (((M : ℤ) • B) *ᵥ evalIff_4 o) = M * M * mulEqSubmonoid (B *ᵥ evalIff_4 o) := by
       simp only [smul_mulVec, mulEqSubmonoid, dotProduct, Finset.mul_sum, Function.comp, Pi.smul_apply, smul_eq_mul]
@@ -183,7 +183,7 @@ theorem totalDegreeEqAeval_2 (hG : ValuationCondition g M c₀ 𝒯) (T : Pt (g 
   · rw [← ((X.maxLeMaxRightMap g r).1 T' hT').1, ← ((X.maxLeMaxRightMap g r).1 _ (X.arithmeticActionMembership h hT)).1, p1, p2, ← etaleLam, ← hB,
       add_right_cancel (primrecGtPair.trans (add_comm _ _))]
 
-theorem imm (hG : ValuationCondition g M c₀ 𝒯) (T : Pt (g + r)) (hT : T ∈ detEqUniv g r) (Δ : Pt (g + r)) (s : ℂ) (hΔ : Δ.IsSymm)
+theorem imm (hG : ValuationCondition g M c₀ 𝒯) (T : Pt (g + r)) (hT : T ∈ upperLeftSiegelDomain g r) (Δ : Pt (g + r)) (s : ℂ) (hΔ : Δ.IsSymm)
     (hd : ∀ k, deriv (fun t : ℂ => co M (T + t • Δ) k) 0 = s * co M T k) : Δ = 0 := by
   have hF := X.hf g M hG.maxIdentity.1 (dvd_trans ⟨2, rfl⟩ hG.maxIdentity.2.1) (rankLeMinpoly T) hT.2
   have hs : ∀ t : ℂ, (T + t • Δ).IsSymm := fun t => hT.1.add (hΔ.smul t)
@@ -208,7 +208,7 @@ theorem imm (hG : ValuationCondition g M c₀ 𝒯) (T : Pt (g + r)) (hT : T ∈
     have := d2.hasDerivAt
     rwa [hd, zero_mul] at this
   generalize hW : T.submatrix (Fin.natAdd g) (Fin.natAdd g) = W at t3Impl
-  have h3 : ∀ (t : ℂ) o (c : toLexInProof g M), co M (T + t • Δ) (o, c) = wittVector_6 (rankLeMinpoly T) (fun i => ((c i : ℕ) : ℝ) / M)
+  have h3 : ∀ (t : ℂ) o (c : toLexInProof g M), co M (T + t • Δ) (o, c) = thetaSeriesWithCharacteristics (rankLeMinpoly T) (fun i => ((c i : ℕ) : ℝ) / M)
       (zzImpl T *ᵥ fderivEqZero (finsuppAntidiagIffDegree o) + t • zzImpl Δ *ᵥ fderivEqZero (finsuppAntidiagIffDegree o)) *
         ex ((fderivGt W o + t * fderivGt (Δ.submatrix (Fin.natAdd g) (Fin.natAdd g)) o) / 2) := fun t o c => by
     rw [wittVectorIdentity_135 (hs t), t1, t2, t3Impl, h1, smul_zero, add_zero, inlIdentityEqCardIdentity, add_mulVec, add_mulVec, smul_mulVec, smul_mulVec,
@@ -240,7 +240,7 @@ theorem imm (hG : ValuationCondition g M c₀ 𝒯) (T : Pt (g + r)) (hT : T ∈
     simp only [h3, h4, smul_zero, add_zero] at d
     generalize fderivGt (Δ.submatrix (Fin.natAdd g) (Fin.natAdd g)) o = q at d ⊢
     have d1 := ((((((hasDerivAt_id (0 : ℂ)).mul_const q).const_add (fderivGt W o)).div_const 2).const_mul
-      (2 * Real.pi * I)).cexp).const_mul (wittVector_6 (rankLeMinpoly T) (fun i => ((c i : ℕ) : ℝ) / M) (zzImpl T *ᵥ fderivEqZero (finsuppAntidiagIffDegree o)))
+      (2 * Real.pi * I)).cexp).const_mul (thetaSeriesWithCharacteristics (rankLeMinpoly T) (fun i => ((c i : ℕ) : ℝ) / M) (zzImpl T *ᵥ fderivEqZero (finsuppAntidiagIffDegree o)))
     have d2 := (mul_eq_zero.1 ((mul_eq_zero.1 ((mul_eq_zero.1 (d1.unique d)).resolve_left
       (right_ne_zero_of_mul hc))).resolve_left (exp_ne_zero _))).resolve_left two_pi_I_ne_zero
     linear_combination 2 * d2

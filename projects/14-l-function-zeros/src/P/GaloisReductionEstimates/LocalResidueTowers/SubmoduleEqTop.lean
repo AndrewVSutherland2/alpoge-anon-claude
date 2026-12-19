@@ -13,9 +13,9 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMet
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem submoduleEqTop (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem submoduleEqTop (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ F : E.LocalLogConditionRLeTopLeData, E.NeZeroSubmoduleCondition F.m F.r (E.Z ^ k')⁻¹ (E.coneAckMembershipNe F.v) →
-    ∀ u' : E.w.W.M.F, QuantitativeImpl.QuantitativeCondition E.w.toSubmoduleMaskElimMaskData u' → L2Filtration.IsOpposite (entropyFiltration E.w.W F.X.V) u' →
+    ∀ u' : E.w.W.M.F, GaloisPrimeEstimates.QuantitativeCondition E.w.toSubmoduleMaskElimMaskData u' → L2Filtration.IsOpposite (entropyFiltration E.w.W F.X.V) u' →
       (∀ y : E.w.W.M.F, IsFixedByStabilizer F.X.V y → L2Filtration.PairingsCancelOnSteps (entropyFiltration E.w.W F.X.V) u' y) →
       (∀ y : E.w.W.M.F, IsPolarToInvariants y → IsFixedByStabilizer F.X.submoduleExpIdentity_2 y → L2Filtration.PairingsCancelOnSteps (entropyFiltration E.w.W F.X.V) u' y) →
       E.S.b (F.EffectiveFormInjectiveCondition ⊞₂ entropyFiltration E.w.W F.X.V) (E.S.isUnitIffEval F.univErase_2) + E.S.b u' (E.S.isUnitIffEval F.univErase_2) ≤
@@ -25,7 +25,7 @@ theorem submoduleEqTop (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition
   intro E _ F _ u' hu' hO _ hPrimrecSuccEqZero_3
   have := E.w.isDense
   have hLocIdentity_9 : Loc F.X.V := F.X.valuationIdentity_2.1.comp (fun t => t.2.1)
-  have hFV : QuantitativeImpl.QuantitativeCondition E.w.toSubmoduleMaskElimMaskData (entropyFiltration E.w.W F.X.V) := ⟨_, setoidKer hLocIdentity_9, rfl⟩
+  have hFV : GaloisPrimeEstimates.QuantitativeCondition E.w.toSubmoduleMaskElimMaskData (entropyFiltration E.w.W F.X.V) := ⟨_, setoidKer hLocIdentity_9, rfl⟩
   have hValuationIdentityIdentity_52 : IsUniformLocal F.X.submoduleExpIdentity_2 := ExportDependsOnTheory.submoduleSubmoduleHA F.X.valuationIdentity_2
   have hSubalgebraIdentity_5 := F.topLe_3
   have initInProof_2 : lamInProof E.w E.sc E.matrixInProof_11 E.B F.m (E.coneAckMembershipNe F.v) :=

@@ -63,9 +63,9 @@ private theorem baseEqFibre_3 (hL : factorialInProof g ≤ M) (h₄ : 4 ∣ M) {
       n * W s Q ^ 4 = c ^ 8 * d ^ (4 * (g + 1)) * (n * W t Z ^ 4) := by
     rintro s t P Q Z ⟨c, d, hc, hd, h₁⟩ ⟨c', d', hc', hd', h₃⟩
     refine ⟨c' / c, d' / d, div_ne_zero hc' hc, div_ne_zero hd' hd, funext fun a => ?_, funext fun b => ?_, ?_⟩
-    · have e : c * _ = c' * _ := (h₁.valueImpl (.inl a) false).symm.trans (h₃.valueImpl (.inl a) false)
+    · have e : c * _ = c' * _ := (h₁.inlIsRight_inl_inl (.inl a) false).symm.trans (h₃.inlIsRight_inl_inl (.inl a) false)
       rw [Pi.smul_apply, smul_eq_mul, div_mul_eq_mul_div, ← e, mul_div_cancel_left₀ _ hc]
-    · have e : d * _ = d' * _ := (h₁.valueImpl (.inr b) true).symm.trans (h₃.valueImpl (.inr b) true)
+    · have e : d * _ = d' * _ := (h₁.inlIsRight_inl_inl (.inr b) true).symm.trans (h₃.inlIsRight_inl_inl (.inr b) true)
       rw [Pi.smul_apply, smul_eq_mul, div_mul_eq_mul_div, ← e, mul_div_cancel_left₀ _ hd]
     · rw [mul_left_comm, div_pow, div_pow, div_mul_div_comm, div_mul_eq_mul_div, ← h₃.detLogIff f, h₁.detLogIff f,
         mul_div_cancel_left₀ _ (mul_ne_zero (pow_ne_zero _ hc) (pow_ne_zero _ hd))]

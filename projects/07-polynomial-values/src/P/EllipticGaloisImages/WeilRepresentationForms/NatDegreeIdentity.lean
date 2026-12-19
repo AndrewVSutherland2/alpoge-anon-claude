@@ -61,9 +61,9 @@ private lemma SummablePowerSeriesCondition.mul {x u v : ℂ} {S T : PowerSeries 
         (PowerSeries.coeff kl.1 S * x ^ kl.1) * (PowerSeries.coeff kl.2 T * x ^ kl.2) := by
     intro n
     rw [PowerSeries.coeff_mul, Finset.sum_mul]
-    refine Finset.sum_congr rfl fun kl existsDenCast => ?_
-    rw [Finset.HasAntidiagonal.mem_antidiagonal] at existsDenCast
-    rw [← existsDenCast, pow_add]
+    refine Finset.sum_congr rfl fun kl argumentInProof_398 => ?_
+    rw [Finset.HasAntidiagonal.mem_antidiagonal] at argumentInProof_398
+    rw [← argumentInProof_398, pow_add]
     ring
   have hsum := summable_norm_sum_mul_antidiagonal_of_summable_norm hS.1 hT.1
   refine ⟨by simpa only [key] using hsum, ?_⟩

@@ -5,7 +5,7 @@ import P.ClassFieldTheory.ExplicitFormulaBounds.HasSumGtDigamma
 import P.ClassFieldTheory.ExplicitFormulaBounds.LogDerivLeLog2
 
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace Core
 
 open Complex
@@ -20,4 +20,4 @@ theorem logDerivLeLog (σ t : ℝ) (h₂ : 2 ≤ σ) (h₃ : σ ≤ 3) :
   exact DigammaEulerMascheroniConstantTheory.logDerivLeLog_2 σ t h₂ h₃
 
 end Core
-end DeductionImpl
+end ClassFieldTheory

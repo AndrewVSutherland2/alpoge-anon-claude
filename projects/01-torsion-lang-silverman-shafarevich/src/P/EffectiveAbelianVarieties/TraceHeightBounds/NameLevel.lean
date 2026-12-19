@@ -25,33 +25,33 @@ theorem factorialInProof_146 (level : FactorialCondition_6 g N) (h : ∀ (K : sn
       p (discr K) → o.FilterAtTopCondition η → (∀ e C c, IsWeightedHomogeneousLogHeightTheory.MvPolynomialCardCondition_3 e C → NumberFieldMatrixCondition_5 g N c → logHeight (o.y 0) ≤
         rangeInProof_55 e C g k N c (factorialInProof_87 g k N n) * (η + 1 + Real.log |(discr K : ℝ)|)) →
       1 + logHeight (o.y 0) ≤ c * η) : NumberFieldRingHomCondition_2 g k N n ((c + 1) * factorialInProof_87 g k N n) p := by
-  intro K _ A σ m X P z η hK hp dense hz rankLePow
+  intro K _ A σ m X P z η hK hp dense hz argumentInProof_502
   have N₀ : N ≠ 0 := (lt_of_lt_of_le (by unfold factorialInProof; positivity) level.2.1).ne'
   have even : Even N := even_iff_two_dvd.2 (.trans (by decide) level.2.2)
   obtain ⟨L, f₁, f₂, _, _, Y, deg, mvPowerSeriesPderiv, -, rfl⟩ := X.finrankEqForm N₀ (.trans (by decide) level.2.2) hK dense hz
-  obtain ⟨o, D, e₁, e₂, -, algebraMapGt, value, formsImpl⟩ := Y.evalEqZero_58 N₀ even
-  replace algebraMapGt := algebraMapGt η rankLePow
-  have specCommRingCat_9 : 0 ≤ η := nonneg_of_mul_nonneg_right algebraMapGt.valueNonneg_3 (Nat.cast_pos.2 finrank_pos)
+  obtain ⟨o, D, e₁, e₂, -, argumentInProof_449, value, formsImpl⟩ := Y.evalEqZero_58 N₀ even
+  replace argumentInProof_449 := argumentInProof_449 η argumentInProof_502
+  have specCommRingCat_9 : 0 ≤ η := nonneg_of_mul_nonneg_right argumentInProof_449.valueNonneg_3 (Nat.cast_pos.2 finrank_pos)
   refine ⟨L, f₁, f₂, o.i, o.y 0, by rw [← mvPowerSeriesPderiv, ← e₁, ← o.matrixIdentityEqOne_2]; exact o.addSubgroupInProof_4 0,
-    deg.trans (Nat.le_mul_of_pos_left _ c.succ_pos), (h K L o _ deg hp algebraMapGt fun e C c algebraicIndependentIdentity mvPolynomialInProof_4 =>
-      o.logHeightLeRange algebraicIndependentIdentity mvPolynomialInProof_4 N₀ even Y.ne_zero deg e₁ e₂ D value formsImpl algebraMapGt).trans ?_⟩
+    deg.trans (Nat.le_mul_of_pos_left _ c.succ_pos), (h K L o _ deg hp argumentInProof_449 fun e C c argumentInProof_448 argumentInProof_490 =>
+      o.logHeightLeRange argumentInProof_448 argumentInProof_490 N₀ even Y.ne_zero deg e₁ e₂ D value formsImpl argumentInProof_449).trans ?_⟩
   rw [Nat.cast_mul, ← mul_assoc]
   gcongr
   · exact c.le_succ
   · exact (Nat.le_mul_of_pos_left _ finrank_pos).trans ((finrank_mul_finrank ℚ K L).trans_le deg)
 
-theorem factorialRangeBound (algebraicIndependentIdentity : IsWeightedHomogeneousLogHeightTheory.MvPolynomialCardCondition_3 e C) (level : FactorialCondition_6 g N) (k n : ℕ) :
+theorem factorialRangeBound (argumentInProof_448 : IsWeightedHomogeneousLogHeightTheory.MvPolynomialCardCondition_3 e C) (level : FactorialCondition_6 g N) (k n : ℕ) :
     NumberFieldRingHomCondition_2 g k N n (factorialRange_5 e C g k N n) (·.natAbs ≤ n) :=
-  factorialInProof_146 level fun K _ L _ _ _ _ o η deg hp algebraMapGt h => algebraMapGt.logHeightLePow level.1
+  factorialInProof_146 level fun K _ L _ _ _ _ o η deg hp argumentInProof_449 h => argumentInProof_449.logHeightLePow level.1
     (lt_of_lt_of_le (by unfold factorialInProof; positivity) level.2.1).ne'
     (even_iff_two_dvd.2 (.trans (by decide) level.2.2)) deg
-    ((h e C _ algebraicIndependentIdentity (ltOfLtOfLeUnfold_2 level.2.1 (.trans (by decide) level.2.2))).trans (by
+    ((h e C _ argumentInProof_448 (ltOfLtOfLeUnfold_2 level.2.1 (.trans (by decide) level.2.2))).trans (by
       have : Real.log |(discr K : ℝ)| ≤ n := (Real.log_le_self (abs_nonneg _)).trans (by
         rw [← Int.cast_abs, ← Nat.cast_natAbs]
         exact Nat.cast_le.2 hp)
       rw [Nat.cast_mul, mul_assoc, Nat.cast_succ]
       gcongr
-      nlinarith [mul_nonneg n.cast_nonneg algebraMapGt.valueNonneg_3]))
+      nlinarith [mul_nonneg n.cast_nonneg argumentInProof_449.valueNonneg_3]))
 
 open QExpansionSystems in
 private theorem computableInProof_74 : Computable₂ systemInProof_4 := by
@@ -112,6 +112,6 @@ theorem levelSum : ValuationFactorialConditionCondition := by
     refine le_trans ?_ (rangeBound_3 _ (show k ≤ n by omega))
     exact rangeBound_3 (factorialRange_5 e C g k · n) (show N ≤ n by omega)
   · obtain ⟨c, hc⟩ := (fourMvPolynomial g N _ level.1 level.2.1 (.trans (by decide) level.2.2)).1 h
-    exact ⟨_, factorialInProof_146 level fun _ _ L _ _ _ _ o η deg _ algebraMapGt _ => hc L o η deg trivial algebraMapGt⟩
+    exact ⟨_, factorialInProof_146 level fun _ _ L _ _ _ _ o η deg _ argumentInProof_449 _ => hc L o η deg trivial argumentInProof_449⟩
 
 end ExplicitAbelianVarieties

@@ -25,7 +25,7 @@ def NumberFieldFinrankCondition_111 : Prop := IdealValuationSubringCondition_3 �
 def matrixInProof_16 {ι : Type} {r : ℕ} (p : Ideal (valuationSubringInProof ι)) (q : Fin (r + 1) → valuationSubringInProof ι) (δ : ℕ) : Prop := ∀ (Ω : Type) [Field Ω] [Algebra ℂ Ω] (y : ι → Ω), ValuationHeightToolkit.colLeSpan ℂ y = p →
   AlgebraicIndependent ℂ (fun i : Fin r => aeval y (q i.succ) / aeval y (q 0)) ∧ aeval y (q 0) ≠ 0 ∧
     (IntermediateField.adjoin ℂ (ValuationHeightToolkit.totalDegreeEqAeval fun k => aeval y (q k))).relfinrank (IntermediateField.adjoin ℂ (Set.range y)) = δ
-def ValuationSubringContainsSpecial_2 : Prop := ElimInrCondition_3 fun ι _ p r => ∀ q : Fin (r + 1) → valuationSubringInProof ι, ContainsSpecialLinearImpl p q → ∃ δ, CardSubmoduleCondition (aevalIdentity_2 p q) r δ ∧ matrixInProof_16 p q δ
+def ValuationSubringContainsSpecial_2 : Prop := ElimInrCondition_3 fun ι _ p r => ∀ q : Fin (r + 1) → valuationSubringInProof ι, IsBigSystem p q → ∃ δ, CardSubmoduleCondition (aevalIdentity_2 p q) r δ ∧ matrixInProof_16 p q δ
 def ValuationSubringMatrixCondition_3 : Prop := IdealValuationSubringCondition_3 → nonUnitalSubalgebra → ValuationSubringContainsSpecial_2 → ValuationSubringContainsSpecial
 def ValuationSubringMatrixCondition_6 : Prop := ElimInrCondition_3 fun ι _ p r => ∀ (q : Fin (r + 1) → valuationSubringInProof ι) δ, 0 < δ → matrixInProof_16 p q δ → ∀ g ∉ p, ∃ (w : valuationSubringInProof (Fin r)) (χ : Polynomial (valuationSubringInProof (Fin r))) (a : ι → Polynomial (valuationSubringInProof (Fin r))),
   w ≠ 0 ∧ ∀ t, eval t w ≠ 0 → (χ.map (eval t)).natDegree = δ ∧ (χ.map (eval t)).Separable ∧ (∀ z ∈ starIdentity_3 p q t, eval z g ≠ 0) ∧
@@ -38,18 +38,18 @@ def ValuationSubringVolumeCondition : Prop := ∀ r (w : valuationSubringInProof
 def SubalgebraSubringCondition_5 : Prop := ValuationSubringVolumeCondition → ValuationSubringContainsSpecial_2 → ValuationSubringMatrixCondition_6 → MetricSpaceSecondCountableTopology → SubringContainsSpecialLinear_3
 def MatrixDetCondition_4 : Prop := ∀ (A : NumberFieldFinrankCondition_4) ρ (M : Matrix (Fin ρ) (Fin ρ) ℂ), M.det ≠ 0 → let differentiableOnGtEval := fun τ : IsUnitCondition => ∑ i, Real.log ‖τ ∘ fun j => M i j‖ - Real.log ‖τ M.det‖
   Integrable differentiableOnGtEval A.P ∧ (∀ τ, - Real.log ρ.factorial ≤ differentiableOnGtEval τ) ∧ ∫ τ, differentiableOnGtEval τ ∂A.P ≤ ∑ i, A.h fun j => M i j
-def NumberFieldMulVecCondition : Prop := ElimInrCondition_3 fun ι _ p r => ∀ (A : NumberFieldFinrankCondition_4) (κ : Type) [Fintype κ] (s : κ → valuationSubringInProof ι), ContainsSpecialLinearImpl p s → ∃ (c : ℕ) (g : valuationSubringInProof ι) (ρ : ℕ → ℕ) (β : ∀ e, Fin (ρ e) → valuationSubringInProof ι), g ∉ p ∧
+def NumberFieldMulVecCondition : Prop := ElimInrCondition_3 fun ι _ p r => ∀ (A : NumberFieldFinrankCondition_4) (κ : Type) [Fintype κ] (s : κ → valuationSubringInProof ι), IsBigSystem p s → ∃ (c : ℕ) (g : valuationSubringInProof ι) (ρ : ℕ → ℕ) (β : ∀ e, Fin (ρ e) → valuationSubringInProof ι), g ∉ p ∧
   (∀ e, 0 < ρ e ∧ ρ e ≤ c * (e + 1) ^ r ∧ AlgebraicIndependentIntermediate (β e) (idealMvPolynomial_9 p) ∧ ∀ y ∈ idealMvPolynomial_9 p, eval y g ≠ 0 → ev s y ≠ 0 ∧ (ev (β e) y ≠ 0 → A.h (ev (β e) y) ≤ (e + c) * A.h (ev s y) + c)) ∧
   ∀ (B : CoeffConstantZeroCondition p) (u : ℕ), Sub B (aevalIdentity_2 p s ^ u) → ∀ ε ∈ Set.Ioc (0 : ℝ) 1, ∀ᶠ e : ℕ in atTop, ∀ j : ℕ, (u * j : ℝ) ≤ ε * e →
     (Module.finrank ℂ ↥(B ^ j * aevalIdentity_2 p (β e)) : ℝ) ≤ (1 + 2 ^ r * ε) * ρ e
-def zilberPinkConjectureEqToL {ρ n n' : ℕ} (e : Fin ρ × Fin 2 ≃ Fin n ⊕ Fin n') (a : Fin n → Fin 2 → ℂ) (β : Fin n → Fin ρ → ℂ) (β' : Fin n' → Fin ρ → ℂ) (c : Fin n' → Fin 2) : ℂ :=
+def interpolationDet {ρ n n' : ℕ} (e : Fin ρ × Fin 2 ≃ Fin n ⊕ Fin n') (a : Fin n → Fin 2 → ℂ) (β : Fin n → Fin ρ → ℂ) (β' : Fin n' → Fin ρ → ℂ) (c : Fin n' → Fin 2) : ℂ :=
   (Matrix.of fun i k : Fin ρ × Fin 2 => (e i).elim (fun i => β i k.1 * a i k.2) fun j => if k.2 = c j then β' j k.1 else 0).det
 def LogFactorialCondition_7 : Prop := ∀ (A : NumberFieldFinrankCondition_4) ρ n n' (e : Fin ρ × Fin 2 ≃ Fin n ⊕ Fin n') a β β' (b : Fin n' → Fin 2 → ℂ) (Δ : ℂ), Δ ≠ 0 → (∀ j, b j ≠ 0) →
-  (∀ c, zilberPinkConjectureEqToL e a β β' c = Δ * ∏ j, b j (c j)) → ∑ j, A.h (b j) ≤ ∑ i, (A.h (a i) + A.h (β i)) + ∑ j, A.h (β' j) + Real.log (2 * ρ).factorial
+  (∀ c, interpolationDet e a β β' c = Δ * ∏ j, b j (c j)) → ∑ j, A.h (b j) ≤ ∑ i, (A.h (a i) + A.h (β i)) + ∑ j, A.h (β' j) + Real.log (2 * ρ).factorial
 def SubmoduleSpanCondition_48 : Prop := ∀ (X : Type) ρ (β : X → Fin ρ → ℂ) (l : X → Fin 2 → ℂ) (S S' : Set X), (∀ x, l x 0 ≠ 0) → let V := Submodule.span ℂ (Set.range fun (k : Fin ρ × Fin 2) x => β x k.1 * l x k.2)
   (∀ f ∈ V, (∀ x ∈ S, f x = 0) → f = 0) → (∀ a : Fin ρ → ℂ, (∀ y ∈ S', ∑ k, a k * β y k = 0) → a = 0) →
   ∃ (n n' : ℕ) (e : Fin ρ × Fin 2 ≃ Fin n ⊕ Fin n') (x : Fin n → X) (y : Fin n' → X) (Δ : ℂ), n = Module.finrank ℂ V ∧ (∀ i, x i ∈ S) ∧ (∀ j, y j ∈ S') ∧ Δ ≠ 0 ∧
-    ∀ c, zilberPinkConjectureEqToL e (fun i => ![l (x i) 1, - l (x i) 0]) (β ∘ x) (β ∘ y) c = Δ * ∏ j, l (y j) (c j)
+    ∀ c, interpolationDet e (fun i => ![l (x i) 1, - l (x i) 0]) (β ∘ x) (β ∘ y) c = Δ * ∏ j, l (y j) (c j)
 def LogCardCondition_7 : Prop := IdealValuationSubringCondition_2 → IdealValuationSubringCondition_3 → IntegrableLogCondition → NumberFieldMulVecCondition → LogFactorialCondition_7 → SubmoduleSpanCondition_48 → CardFiniteDimensionalCondition
 def LogCardCondition_8 : Prop := ∀ (κ : Type) [Fintype κ] ρ (a : Fin ρ → κ → ℂ), (∀ i, a i ≠ 0) → ∃ ζ : κ → ℂ, (∀ k, ‖ζ k‖ = 1) ∧ (∀ i, ∑ k, ζ k * a i k ≠ 0) ∧
   ∑ i, Real.log ‖a i‖ ≤ ∑ i, Real.log ‖∑ k, ζ k * a i k‖ + ρ * Fintype.card κ
@@ -60,7 +60,7 @@ def MeasureNNRealCondition_3 : Prop := ∀ r (ν : Measure (Fin r → ℂ)) c, m
   (∀ n, ∀ t ∈ T n, (∀ τ : IsUnitCondition, τ ∘ t ∈ T n ∧ w n (τ ∘ t) = w n t) ∧ ∀ i, ∃ a : ℤ, t i ^ (n + 1) = 2 ^ a) ∧
   (∀ δ > 0, ∀ᶠ n in atTop, ∑ t ∈ T n, w n t * ∑ i, |Real.log ‖t i‖| ≤ c + δ) ∧ ∀ φ : (Fin r → ℂ) → ℝ, (∃ b, ∀ t, |φ t| ≤ b) → (∀ᵐ t ∂ν, ContinuousAt φ t) →
     Tendsto (fun n => ∑ t ∈ T n, w n t * φ t) atTop (𝓝 (∫ t, φ t ∂ν))
-def ValuationSubringContainsSpecial_6 : Prop := ElimInrCondition_3 fun ι _ p r => ∀ (q : Fin (r + 1) → valuationSubringInProof ι) δ ν c (m : PriorityBleLeOfBleEqTrueBleClass ι), ContainsSpecialLinearImpl p q → CardSubmoduleCondition (aevalIdentity_2 p q) r δ → mvPowerSeries ν c → (∀ τ, IsProbabilityMeasureMeasurableSet (idealValuationSubring_3 τ p) (mapDomainEqDegree τ q) ν δ (m τ)) →
+def ValuationSubringContainsSpecial_6 : Prop := ElimInrCondition_3 fun ι _ p r => ∀ (q : Fin (r + 1) → valuationSubringInProof ι) δ ν c (m : PriorityBleLeOfBleEqTrueBleClass ι), IsBigSystem p q → CardSubmoduleCondition (aevalIdentity_2 p q) r δ → mvPowerSeries ν c → (∀ τ, IsProbabilityMeasureMeasurableSet (idealValuationSubring_3 τ p) (mapDomainEqDegree τ q) ν δ (m τ)) →
   ∀ g ∉ p, (∀ τ, m τ (idealMvPolynomial_9 (idealValuationSubring_3 τ p))ᶜ = 0 ∧ m τ {z | eval z (map (τ : ℂ →+* ℂ) g) = 0} = 0) ∧ ∃ (Y : ℕ → Finset (ι → ℂ)) (w : ℕ → (ι → ℂ) → NNReal),
     (∀ n, ∀ y ∈ Y n, y ∈ idealMvPolynomial_9 p ∧ eval y g ≠ 0) ∧ Tendsto (fun n => ∑ y ∈ Y n, (w n y : ℝ)) atTop (𝓝 1) ∧
     (∀ A : NumberFieldFinrankCondition_4, ∀ δ > 0, ∀ᶠ n in atTop, ∑ y ∈ Y n, w n y * A.h (ev q y) ≤ c + δ) ∧

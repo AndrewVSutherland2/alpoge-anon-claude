@@ -37,17 +37,17 @@ private theorem yIdentity_57 {A C : Type} [Field A] [Field C] [CharZero C] (f : 
   have : y ∈ Set.range f := by rw [h]; exact hy
   exact this
 
-private theorem bBound_2 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b ≤ G b := by
+private theorem bBound_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b := by
   have h := hG.2 b
   have : b < (b + 2) ^ (b + 2) := lt_of_lt_of_le (by omega : b < b + 2) (Nat.le_self_pow (by omega) _)
   omega
 
-private theorem bLePow {G : ℕ → ℕ} (hG : ValuationCondition G) (k b : ℕ) : b ≤ G^[k] b := by
+private theorem bLePow {G : ℕ → ℕ} (hG : IsGrowthFunction G) (k b : ℕ) : b ≤ G^[k] b := by
   induction k generalizing b with
   | zero => exact le_rfl
   | succ k ih => rw [Function.iterate_succ_apply]; exact (bBound_2 hG b).trans (ih (G b))
 
-private theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : ValuationCondition G) {i j b : ℕ} (hij : i ≤ j) : G^[i] b ≤ G^[j] b := by
+private theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j b : ℕ} (hij : i ≤ j) : G^[i] b ≤ G^[j] b := by
   obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hij
   rw [add_comm, Function.iterate_add_apply]
   exact bLePow hG d _

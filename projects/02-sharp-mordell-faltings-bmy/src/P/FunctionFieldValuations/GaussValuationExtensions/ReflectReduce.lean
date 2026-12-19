@@ -66,7 +66,7 @@ theorem algebraMapIdentity {x : K} {p : B[X]} (hp : subgroupEquiv_3 g p) (hpx : 
   rw [e, map_one] at z
   exact one_ne_zero z
 
-theorem subgroupEquivEval (hE : EvalSubtypeCondition B g) (N : ℕ) : ∀ x : K, x ≠ 0 → ∀ p q : B[X], subgroupEquiv_3 g p → subgroupEquiv_3 g q →
+theorem false_of_eval_eq_one_of_inv (hE : EvalSubtypeCondition B g) (N : ℕ) : ∀ x : K, x ≠ 0 → ∀ p q : B[X], subgroupEquiv_3 g p → subgroupEquiv_3 g q →
     eval₂ B.subtype x p = 1 → eval₂ B.subtype x⁻¹ q = 1 → p.natDegree + q.natDegree ≤ N → False := by
   induction N with
   | zero => intro x _ p q hp _ hpx _ hN; exact algebraMapIdentity hp hpx (by omega)
@@ -90,6 +90,6 @@ theorem val [IsAlgClosed Ω] (hE : EvalSubtypeCondition B g) {x : K} (x0 : x ≠
   · exact c.1 (hE x ω hω)
   rcases evalEqCoeff_2 hE x⁻¹ with ⟨ω, hω⟩ | ⟨q, hq, evalDerivative_2⟩
   · exact c.2 (hE _ ω hω)
-  exact subgroupEquivEval hE _ x x0 p q hp hq hpx evalDerivative_2 le_rfl
+  exact false_of_eval_eq_one_of_inv hE _ x x0 p q hp hq hpx evalDerivative_2 le_rfl
 
 end Arithmetic.FunctionFieldValuations.ReflectMulPowInvertibleTheory

@@ -75,7 +75,7 @@ theorem resLeDist_3 {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} (hA 
       nlinarith
   set X : ℝ := 2 * ((k : ℝ) * R) * (B + 2000 * ((k : ℝ) * R) ^ 2 * Real.log (2 * Hn * ((k : ℝ) * R))) with hX
   let f : Nat.Primes → ℝ := fun P => 16 * E.sumR * evalInProof_2 P / δ ^ 2
-  have rEqZero : ∀ P, 0 ≤ f P := fun P => by have := hEvalGoodReduction P; positivity
+  have argumentInProof_438 : ∀ P, 0 ≤ f P := fun P => by have := hEvalGoodReduction P; positivity
   have hSupportIdentity : ∑ P ∈ ω.S, f P * Real.log P ≤ 16 * ((k : ℝ) * R) * X / δ ^ 2 := by
     have hS := hEvalGoodReduction_3 ω.S
     have hXE : 2 * (E.sumR : ℝ) * (∑ v, d.D (E.z v) + 2000 * (E.sumR : ℝ) ^ 2 * Real.log (2 * E.H * E.sumR)) ≤ X := by
@@ -90,7 +90,7 @@ theorem resLeDist_3 {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} (hA 
           ring
       _ ≤ 16 * E.sumR / δ ^ 2 * X := mul_le_mul_of_nonneg_left (hS.trans hXE) (by positivity)
       _ = 16 * ((k : ℝ) * R) * X / δ ^ 2 := by rw [hCardLeR]; ring
-  refine TotalDegreeRegularCondition.EvalGtNcardCondition.mono ω (TotalDegreeRegularCondition.mulGt ω f rEqZero (K := 1) one_pos hSupportIdentity) hSmoothHypersurfacesEqIdx ?_
+  refine TotalDegreeRegularCondition.EvalGtNcardCondition.mono ω (TotalDegreeRegularCondition.mulGt ω f argumentInProof_438 (K := 1) one_pos hSupportIdentity) hSmoothHypersurfacesEqIdx ?_
   intro P _ hfP nd hinj hnd s hs hslImpl z
   have hCore : 4 * (E.sumR : ℝ) * evalInProof_2 P < (δ / 2) ^ 2 := by
     have h1 : 16 * (E.sumR : ℝ) * evalInProof_2 P < δ ^ 2 := by

@@ -49,7 +49,7 @@ theorem elimBoundIffSubmoduleSubmodule {y a b : MatrixMvPolynomialCondition D.n 
     rw [elimBoundIdentity_4, elimBoundIffSubmodule, sub_sub_sub_cancel_right, Submodule.sub_mem_iff_left _ m]
   exact ⟨fun k => ⟨⟨((elimBoundIff a b).1 k.1).1, h.2.1, submoduleIff_65.1 (e.1 k.2).1⟩, ((elimBoundIff a b).1 k.1).2, (e.1 k.2).2⟩,
     fun k => ⟨(elimBoundIff a b).2 ⟨k.1.1, k.2.1⟩, e.2 ⟨submoduleIff_65.2 k.1.2.2, k.2.2⟩⟩⟩
-theorem elimBoundIffSubMembership (lv : F.CanonicalHeightsImpl) {M : ℕ} (h3 : 3 ∣ M) {y p q : MatrixMvPolynomialCondition D.n ℝ} (h : D.SubSubmoduleCondition U y) :
+theorem elimBoundIffSubMembership (lv : F.MemCongruenceSubgroupIff) {M : ℕ} (h3 : 3 ∣ M) {y p q : MatrixMvPolynomialCondition D.n ℝ} (h : D.SubSubmoduleCondition U y) :
     elimBound_2 p q ∈ fixedFieldMemIcc ((sumInProof D D).subMembership M) ((sumInProof D D).submoduleSubmodule (grImpl D U) (elimBound_2 y y)) ↔
       ∃ a, D.SubSubmoduleCondition U a ∧ p ∈ fixedFieldMemIcc (D.subMembership M) {a} ∧ q ∈ fixedFieldMemIcc (D.subMembership M) (D.submoduleSubmodule U a) := by
   constructor
@@ -61,7 +61,7 @@ theorem elimBoundIffSubMembership (lv : F.CanonicalHeightsImpl) {M : ℕ} (h3 : 
   · rintro ⟨a, k, ⟨α, c, _, rfl, rfl⟩, β, d, b, hb, rfl⟩
     exact ⟨evalEqZero α β, (subMembershipIff_2 lv h3 _).2 ⟨α, c, β, d, rfl⟩, elimBound_2 _ b, (elimBoundIffSubmoduleSubmodule h).2 ⟨k, hb⟩, (arithmeticActionEqElimBound α β _ b).symm⟩
 
-theorem rel (ch : N.EqvSymCondition) (cn : AutomorphicForms.BasisAevalIdentityCondition) (lv : F.CanonicalHeightsImpl) (base : SubringBaseCondition) (alg : CharZeroFamCondition) : MvPolynomialCardCondition := by
+theorem rel (ch : N.EqvSymCondition) (cn : AutomorphicForms.BasisAevalIdentityCondition) (lv : F.MemCongruenceSubgroupIff) (base : SubringBaseCondition) (alg : CharZeroFamCondition) : MvPolynomialCardCondition := by
   intro D M κ _ θ 𝒯 m0 maxLeMaxRightMap B U
   by_cases ex : ∃ y, D.SubSubmoduleCondition U y
   swap

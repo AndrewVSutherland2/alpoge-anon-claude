@@ -16,7 +16,7 @@ noncomputable section
 namespace ArtinLSeries.ProjectiveLineCones.TorStepTheory.MvPolynomialArithmeticCondition
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction ArithmeticProofFramework.BinaryForms
 
-variable {p : ℕ} [Fact p.Prime] {M : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} {N : MatrixZModCondition M}
+variable {p : ℕ} [Fact p.Prime] {M : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} {N : OppositeFiltrationPair M}
 
 theorem aEqB_139 {a b K : ℝ} (h : ∀ D : ℕ, |a - b| ≤ K / (p : ℝ) ^ D) : a = b := by
   have lim := ArtinLSeries.WittLinearExtension.PrimeSubfieldCondition_2.tendstoPeriodic p K
@@ -28,18 +28,18 @@ theorem subgroupMatrixIdentityEq {L : Type*} [CompleteRankLattice L] (e : subgro
   rw [matrixEqPow, matrixEqPow] at h
   exact (pow_left_inj₀ (valueNonneg _) (valueNonneg _) two_ne_zero).1 h
 
-theorem algebraicClosureEqAlgebraMap (aevalIdentityEqZero_2 : ∀ a, N.up.rankMeasure {a} = 0) (hNu : N.up.firstMoment = 0) (hNdImpl : N.totalDegreeIffEval.firstMoment = 0)
+theorem algebraicClosureEqAlgebraMap (aevalIdentityEqZero_2 : ∀ a, N.up.rankMeasure {a} = 0) (hNu : N.up.firstMoment = 0) (hNdImpl : N.down.firstMoment = 0)
     {y : M.F} {A : ℝ} (htop : ∀ a, a < -A → y.step a = ⊤) (hbot : ∀ a, A < a → y.step a = ⊥)
     {C : ℝ≥0} (hCPos : 0 < C)
     (valuationAlgebraMap_5 : ∀ s : (PrimeFieldClosure p)ˣ, (s : PrimeFieldClosure p) ≠ 1 → ∀ D : ℕ,
-      ArithmeticProofFramework.PrimePowerModules.CondSuccCondition ((submoduleInProof_34 p (ArithmeticProofFramework.PrimePowerModules.onePointZMod_3 p) (ArithmeticProofFramework.PrimePowerModules.onePointZMod_8 N.up (C⁻¹ • y) N.totalDegreeIffEval)).ringHomBound ((s : PrimeFieldClosure p) : OnePoint (PrimeFieldClosure p)))
+      ArithmeticProofFramework.PrimePowerModules.ShiftClose ((submoduleInProof_34 p (ArithmeticProofFramework.PrimePowerModules.onePointZMod_3 p) (ArithmeticProofFramework.PrimePowerModules.onePointZMod_8 N.up (C⁻¹ • y) N.down)).ringHomBound ((s : PrimeFieldClosure p) : OnePoint (PrimeFieldClosure p)))
         (subgroupSub (N.tor p D (ArtinLSeries.WittLinearExtension.adjoinRoot D s))⁻¹ • C⁻¹ • y) (3 / (p : ℝ) ^ D)) :
-    radius (submoduleInProof_34 p (ArithmeticProofFramework.PrimePowerModules.onePointZMod_3 p) (ArithmeticProofFramework.PrimePowerModules.onePointZMod_8 N.up (C⁻¹ • y) N.totalDegreeIffEval)) = radius (C⁻¹ • y) ∧
-      conePairing (submonoidEnd.coeffEqSupport _ N.up) (submoduleInProof_34 p (ArithmeticProofFramework.PrimePowerModules.onePointZMod_3 p) (ArithmeticProofFramework.PrimePowerModules.onePointZMod_8 N.up (C⁻¹ • y) N.totalDegreeIffEval)) = conePairing N.up (C⁻¹ • y) ∧
-      conePairing (submonoidEnd.coeffEqSupport _ N.totalDegreeIffEval) (submoduleInProof_34 p (ArithmeticProofFramework.PrimePowerModules.onePointZMod_3 p) (ArithmeticProofFramework.PrimePowerModules.onePointZMod_8 N.up (C⁻¹ • y) N.totalDegreeIffEval)) = conePairing N.totalDegreeIffEval (C⁻¹ • y) := by
+    radius (submoduleInProof_34 p (ArithmeticProofFramework.PrimePowerModules.onePointZMod_3 p) (ArithmeticProofFramework.PrimePowerModules.onePointZMod_8 N.up (C⁻¹ • y) N.down)) = radius (C⁻¹ • y) ∧
+      conePairing (submonoidEnd.coeffEqSupport _ N.up) (submoduleInProof_34 p (ArithmeticProofFramework.PrimePowerModules.onePointZMod_3 p) (ArithmeticProofFramework.PrimePowerModules.onePointZMod_8 N.up (C⁻¹ • y) N.down)) = conePairing N.up (C⁻¹ • y) ∧
+      conePairing (submonoidEnd.coeffEqSupport _ N.down) (submoduleInProof_34 p (ArithmeticProofFramework.PrimePowerModules.onePointZMod_3 p) (ArithmeticProofFramework.PrimePowerModules.onePointZMod_8 N.up (C⁻¹ • y) N.down)) = conePairing N.down (C⁻¹ • y) := by
   classical
   set w : M.F := C⁻¹ • y with hw
-  set h := submoduleInProof_34 p (ArithmeticProofFramework.PrimePowerModules.onePointZMod_3 p) (ArithmeticProofFramework.PrimePowerModules.onePointZMod_8 N.up w N.totalDegreeIffEval) with hh
+  set h := submoduleInProof_34 p (ArithmeticProofFramework.PrimePowerModules.onePointZMod_3 p) (ArithmeticProofFramework.PrimePowerModules.onePointZMod_8 N.up w N.down) with hh
   have hp1 : (1 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).one_lt
   have hpD : ∀ D : ℕ, (0 : ℝ) < (p : ℝ) ^ D := fun D => pow_pos (by linarith) D
   obtain ⟨m, -, hdist⟩ : ∃ m : ℝ, 0 ≤ m ∧ ∀ s : (PrimeFieldClosure p)ˣ, (s : PrimeFieldClosure p) ≠ 1 → ∀ D : ℕ,
@@ -47,7 +47,7 @@ theorem algebraicClosureEqAlgebraMap (aevalIdentityEqZero_2 : ∀ a, N.up.rankMe
         ≤ 3 / (p : ℝ) ^ D * m :=
     ⟨_, Real.sqrt_nonneg _, fun s hs D =>
       ArtinLSeries.WittLinearExtension.PrimeSubfieldCondition_2.distBound_35 (div_nonneg (by norm_num) (hpD D).le) (valuationAlgebraMap_5 s hs D)⟩
-  have key : ∀ s : (PrimeFieldClosure p)ˣ, (s : PrimeFieldClosure p) ≠ 1 → ∀ z : M.F, N.DifferentiableOnIccCondition z →
+  have key : ∀ s : (PrimeFieldClosure p)ˣ, (s : PrimeFieldClosure p) ≠ 1 → ∀ z : M.F, N.PairingsCancelOnSteps z →
       conePairing z (h.ringHomBound ((s : PrimeFieldClosure p) : OnePoint (PrimeFieldClosure p))) = conePairing z w := by
     intro s hs z hz
     refine aEqB_139 (p := p) (K := radius z * 3 * m) fun D => ?_
@@ -74,7 +74,7 @@ theorem algebraicClosureEqAlgebraMap (aevalIdentityEqZero_2 : ∀ a, N.up.rankMe
       _ ≤ 3 / (p : ℝ) ^ D * m := hdist _ hs D
       _ = 3 * m / (p : ℝ) ^ D := by ring
   haveI : Infinite (OnePoint (PrimeFieldClosure p)) := Infinite.of_injective _ OnePoint.coe_injective
-  have hip : ∀ z : M.F, N.DifferentiableOnIccCondition z → conePairing (submonoidEnd.coeffEqSupport _ z) h = conePairing z w := by
+  have hip : ∀ z : M.F, N.PairingsCancelOnSteps z → conePairing (submonoidEnd.coeffEqSupport _ z) h = conePairing z w := by
     intro z hz
     have hfin : ({OnePoint.infty, ((0 : PrimeFieldClosure p) : OnePoint (PrimeFieldClosure p)), ((1 : PrimeFieldClosure p) : OnePoint (PrimeFieldClosure p))} :
         Set (OnePoint (PrimeFieldClosure p))).Finite := Set.toFinite _
@@ -91,6 +91,6 @@ theorem algebraicClosureEqAlgebraMap (aevalIdentityEqZero_2 : ∀ a, N.up.rankMe
         rw [Units.val_mk0] at this
         rw [submonoidEnd.zIdentity_3]
         exact this.symm
-  exact ⟨sqrtLog_7, hip N.up (L2Filtration.IsOpposite.constSmul N.topInProof), hip N.totalDegreeIffEval (L2Filtration.IsOpposite.constSmulConst N.topInProof)⟩
+  exact ⟨sqrtLog_7, hip N.up (L2Filtration.IsOpposite.constSmul N.isOpposite), hip N.down (L2Filtration.IsOpposite.constSmulConst N.isOpposite)⟩
 
 end ArtinLSeries.ProjectiveLineCones.TorStepTheory.MvPolynomialArithmeticCondition

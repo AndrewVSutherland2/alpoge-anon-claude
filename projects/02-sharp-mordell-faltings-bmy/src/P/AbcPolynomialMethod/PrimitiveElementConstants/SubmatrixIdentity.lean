@@ -19,10 +19,10 @@ def zMembership_2 (R : UltrafilterFilterAtTopUniformOnData) (τ : Fin 7 → ℝ�
   | (β, false) => fun i => τ β.submatrixIdentity * R.J i
   | (_, true) => R.logInProof_17
 
-variable {R : UltrafilterFilterAtTopUniformOnData} {τ : Fin 7 → ℝ≥0} {Z : matrixInProof_2 R.n → submoduleProjectiveVarieties} {y : Pt uniformOnInProof}
+variable {R : UltrafilterFilterAtTopUniformOnData} {τ : Fin 7 → ℝ≥0} {Z : matrixInProof_2 R.n → IntVariableSeq} {y : Pt IntSeq}
 
 private theorem depIdentity_51 (hτ : ∀ l, 0 < τ l ∧ τ l < 2) (α : matrixInProof_2 R.n) :
-    R.FilterLogCondition (zMembership_2 R τ α) ∧ R.logHeightLeFinrank_2 (zMembership_2 R τ α) = comapEqValuation (fun β => τ β.submatrixIdentity) 0 α := by
+    R.FilterLogCondition (zMembership_2 R τ α) ∧ R.scaledUltralimit (zMembership_2 R τ α) = comapEqValuation (fun β => τ β.submatrixIdentity) 0 α := by
   obtain ⟨β, _ | _⟩ := α
   exacts [mulEqT (hτ β.submatrixIdentity).1 (hτ β.submatrixIdentity).2, logEqZero]
 
@@ -31,13 +31,13 @@ theorem existsMatrixDep (R : UltrafilterFilterAtTopUniformOnData) (hτ : ∀ l, 
     fun α => (depIdentity_51 hτ α).1
   exact ⟨Z, hZImpl⟩
 
-theorem transLtGt (hτ : ∀ l, 0 < τ l) (y : Pt ℤ) : IntegralIdentityLogCondition R τ fun l => (y l : uniformOnInProof) := by
+theorem transLtGt (hτ : ∀ l, 0 < τ l) (y : Pt ℤ) : IntegralIdentityLogCondition R τ fun l => (y l : IntSeq) := by
   refine fun l => ⟨UltrafilterFilterAtTopUniformOnData.cGt _, ?_⟩
   exact (UltrafilterFilterAtTopUniformOnData.limsupENNRealIdentity (tendstoGtLog_5 (y l))).trans_lt (hτ l)
 
 theorem depthInProof_9 (hτ : ∀ l, 0 < τ l) : IntegralIdentityLogCondition R τ 0 := transLtGt hτ 0
 
-private theorem depInProof_69 (hy : IntegralIdentityLogCondition R τ y) {V : matrixInProof_2 R.n → submoduleProjectiveVarieties} (h : R.LocMeasureCondition_2 V (zMembership_2 R τ)) (β : FamElimInrDepNilData R.n) :
+private theorem depInProof_69 (hy : IntegralIdentityLogCondition R τ y) {V : matrixInProof_2 R.n → IntVariableSeq} (h : R.LocMeasureCondition_2 V (zMembership_2 R τ)) (β : FamElimInrDepNilData R.n) :
     R.LocMeasureCondition_2 (MeasureRealNonnegMeasureRealMonoTheory.mvPolynomialDvdAeval (β, false) (β, true) (y β.submatrixIdentity) V) (zMembership_2 R τ) :=
   MeasureRealNonnegMeasureRealMonoTheory.updateInProof h (by simp) (expBound_21 (tendstoGtLog_4 (hy β.submatrixIdentity).1) (hy β.submatrixIdentity).2)
 
@@ -55,9 +55,9 @@ theorem finrankIdentityGt_2 {E} (h : R.FilterPrimesPrimesCondition Z E) : R.Filt
 
 variable {a b c : ℕ → ℕ} (W : DistGtValuationSubringFilterDepth R a b c)
 
-def existsFiniteDimensionalFinrank (Z : matrixInProof_2 R.n → submoduleProjectiveVarieties) (y : Pt uniformOnInProof) (s t : FamElimInrDepNilData R.n → ℝ≥0) : W.X := W.K (finrankIdentity y Z) (wt s t)
+def existsFiniteDimensionalFinrank (Z : matrixInProof_2 R.n → IntVariableSeq) (y : Pt IntSeq) (s t : FamElimInrDepNilData R.n → ℝ≥0) : W.X := W.K (finrankIdentity y Z) (wt s t)
 
-def submatrixIdentity_2 (τ : Fin 7 → ℝ≥0) (Z : matrixInProof_2 R.n → submoduleProjectiveVarieties) (y : Pt uniformOnInProof) : W.X := existsFiniteDimensionalFinrank W Z y (fun β => τ β.submatrixIdentity) 0
+def submatrixIdentity_2 (τ : Fin 7 → ℝ≥0) (Z : matrixInProof_2 R.n → IntVariableSeq) (y : Pt IntSeq) : W.X := existsFiniteDimensionalFinrank W Z y (fun β => τ β.submatrixIdentity) 0
 
 variable {W} (hn : 0 < R.n) (hτ : ∀ l, 0 < τ l ∧ τ l < 2) (h : R.LocMeasureCondition_2 Z (zMembership_2 R τ)) (hy : IntegralIdentityLogCondition R τ y)
 include hn hτ h
@@ -103,12 +103,12 @@ theorem depEqZero_5 (s t : FamElimInrDepNilData R.n → ℝ≥0) : matrixInProof
 
 theorem topDep {𝔭 : valuationSubringInProof} (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) (hd : 𝔭.depth R = 1) : W.toConeActMulActionDepthData.Top 𝔭 (submatrixIdentity_2 W τ Z y) := by
   let e : FamElimInrDepNilData R.n ↪ matrixInProof_2 R.n := ⟨fun β => (β, false), fun _ _ e => congrArg Prod.fst e⟩
-  have evalEqZero_3 := ConeActMulActionDepthData.FamImpl.famInProof_2 (finrankIdentityDep_2 h hy)
+  have argumentInProof_464 := ConeActMulActionDepthData.FamImpl.famInProof_2 (finrankIdentityDep_2 h hy)
   have off : ∀ p, p.1 ∉ Set.range e → wt (fun β => τ β.submatrixIdentity) 0 p = 0 := by
     rintro ⟨⟨β, _ | _⟩, j⟩ hp
     · exact absurd ⟨β, rfl⟩ hp
     · simp [wt]
-  rw [submatrixIdentity_2, existsFiniteDimensionalFinrank, W.locLamGt _ e _ evalEqZero_3.1 evalEqZero_3.2 off, depInProof_40 hn]
+  rw [submatrixIdentity_2, existsFiniteDimensionalFinrank, W.locLamGt _ e _ argumentInProof_464.1 argumentInProof_464.2 off, depInProof_40 hn]
   exact W.topInProof_21 hn hWeightedHomogeneousComponent hd ((finrankIdentityDep_2 h hy).comp e) (valuationIdentity hn) (t := fun β => τ β.submatrixIdentity)
     fun β => ⟨(hτ β.submatrixIdentity).1, (depIdentity_51 hτ (β, false)).2.symm⟩
 
@@ -119,7 +119,7 @@ theorem depInProof_44 {𝔭 : valuationSubringInProof} (hWeightedHomogeneousComp
     (W.univInProof_4 hn hWeightedHomogeneousComponent hd _ _ (finrankIdentityDep_2 h hy) fun _ => trivial) _ _
 
 theorem finIdentity_2 {u : ℕ → ℕ} (hu : (valuationSubringInProof.fin u).SubringLamCondition R) (hd : 0 < (valuationSubringInProof.fin u).depth R)
-    (h2 : 2 * (valuationSubringInProof.fin u).depth R < τ 6) (e : y 6 = coeffEqSupport u) {s : FamElimInrDepNilData R.n → ℝ≥0}
+    (h2 : 2 * (valuationSubringInProof.fin u).depth R < τ 6) (e : y 6 = castNatSeq u) {s : FamElimInrDepNilData R.n → ℝ≥0}
     (hs : ∀ β, s β = if FamElimInrDepNilData.submatrixIdentity β = 6 then 1 else 0) :
     W.ν (.fin u) (existsFiniteDimensionalFinrank W Z y s 0) = W.ν (.fin u) (existsFiniteDimensionalFinrank W Z 0 s 0) := by
   have small : R.MatrixDerivationCondition (Z (none, true)) := by simpa using filterUpwardsExpBound (h.addGtLog (none, true)) 1
@@ -135,7 +135,7 @@ theorem finIdentity_2 {u : ℕ → ℕ} (hu : (valuationSubringInProof.fin u).Su
 end
 
 theorem infIdentity_5 (hs : W.toConeActMulActionDepthData.UltrafilterTendstoAtTopRepData) {u : ℕ → ℕ} (hu : (valuationSubringInProof.inf u).SubringLamCondition R) (hd : (valuationSubringInProof.inf u).depth R = 1)
-    (y : Pt ℤ) : W.ν (.inf u) (submatrixIdentity_2 W τ Z fun l => (y l : uniformOnInProof)) = W.ν (.inf u) (submatrixIdentity_2 W τ Z 0) := by
+    (y : Pt ℤ) : W.ν (.inf u) (submatrixIdentity_2 W τ Z fun l => (y l : IntSeq)) = W.ν (.inf u) (submatrixIdentity_2 W τ Z 0) := by
   have hy := transLtGt (R := R) (fun l => (hτ l).1) y
   rw [submatrixIdentity_2, submatrixIdentity_2, existsFiniteDimensionalFinrank, existsFiniteDimensionalFinrank, zIdentity_14]
   set w := wt (fun β : FamElimInrDepNilData R.n => τ β.submatrixIdentity) 0 with hw

@@ -5,16 +5,16 @@ public import P.FaltingsHeightBounds.SiegelReduction.ArithmeticAbelianHeightsCon
 
 namespace Arithmetic.AbelianHeights
 
-theorem arithmeticAbelianHeights_298 (h : MatrixSiegelCondition_114) (hO : ArithmeticAbelianHeightsCondition_175) :
-    MatrixSiegelCondition_27 :=
+theorem arithmeticAbelianHeights_298 (h : ThetaJetLinearIndependent) (hO : ArithmeticAbelianHeightsCondition_175) :
+    ExistsThetaRatioJacobianNeZero :=
   hO h
 
-theorem arithmeticAbelianHeights_158 (h : MatrixSiegelCondition_97) (hO : ArithmeticAbelianHeightsCondition_188) :
-    MatrixSiegelCondition_15 :=
+theorem arithmeticAbelianHeights_158 (h : ThetaImageCutOutByForms) (hO : ArithmeticAbelianHeightsCondition_188) :
+    ZeroOfThetaRelationsIsThetaVector :=
   hO h
 
-theorem arithmeticAbelianHeights_221 (h : MatrixSiegelCondition_7) (hO : ArithmeticAbelianHeightsCondition_168) :
-    MatrixSiegelCondition_27 :=
+theorem arithmeticAbelianHeights_221 (h : ThetaJetLinearIndependentEven) (hO : ArithmeticAbelianHeightsCondition_168) :
+    ExistsThetaRatioJacobianNeZero :=
   hO h
 
 end Arithmetic.AbelianHeights

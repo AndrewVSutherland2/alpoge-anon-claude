@@ -89,8 +89,8 @@ private lemma prodMemR {ι : Type} (t : Finset ι) (f : ι → K) (h : ∀ i, (f
 section Disc
 variable {X : Type} {n : ℕ}
 
-private lemma isomorphicInProof_7 {T : ValuationAlgebraMapNatTraceDualData X n} {φ : X → ℝ} {l l' : Space n → ℂ} (h : T.IsomorphicImpl_2 φ l)
-    (h' : ∃ C, ∀ ζ ∈ T.mvPolynomialEqAdjoin, l' ζ ≠ 0 ∧ |Real.log (‖l ζ‖ ^ 2) - Real.log (‖l' ζ‖ ^ 2)| ≤ C) : T.IsomorphicImpl_2 φ l' := by
+private lemma isomorphicInProof_7 {T : ValuationAlgebraMapNatTraceDualData X n} {φ : X → ℝ} {l l' : Space n → ℂ} (h : T.BoundedDiffLogNormSq φ l)
+    (h' : ∃ C, ∀ ζ ∈ T.mvPolynomialEqAdjoin, l' ζ ≠ 0 ∧ |Real.log (‖l ζ‖ ^ 2) - Real.log (‖l' ζ‖ ^ 2)| ≤ C) : T.BoundedDiffLogNormSq φ l' := by
   obtain ⟨C, hC⟩ := h
   obtain ⟨C', hC'⟩ := h'
   refine ⟨C + C', fun ζ hζ => ⟨(hC' ζ hζ).1, ?_⟩⟩
@@ -101,8 +101,8 @@ private lemma isomorphicInProof_7 {T : ValuationAlgebraMapNatTraceDualData X n} 
         congr 1; ring
     _ ≤ C + C' := (abs_add_le _ _).trans (add_le_add h1 h2)
 
-private lemma isomorphicInProof_5 {T : ValuationAlgebraMapNatTraceDualData X n} {φ : X → ℝ} {l l' : Space n → ℂ} (h : T.IsomorphicImpl_2 φ l)
-    (h' : EqOn l l' T.mvPolynomialEqAdjoin) : T.IsomorphicImpl_2 φ l' := by
+private lemma isomorphicInProof_5 {T : ValuationAlgebraMapNatTraceDualData X n} {φ : X → ℝ} {l l' : Space n → ℂ} (h : T.BoundedDiffLogNormSq φ l)
+    (h' : EqOn l l' T.mvPolynomialEqAdjoin) : T.BoundedDiffLogNormSq φ l' := by
   obtain ⟨C, hC⟩ := h
   exact ⟨C, fun ζ hζ => by rw [← h' hζ]; exact hC ζ hζ⟩
 
@@ -189,7 +189,7 @@ end Atlas
 
 
 theorem hglueHlead : SubalgebraConditionCondition_2 := by
-  intro G MonoSubringValuationSubringData hPowEqLeMulOfPosLeft k K _ _ _ _ n c P A a l R U elimSym_2 hglue differentiableOnEqExp hlead hElimIdentity_2 hR hRealEqTrue hm
+  intro G MonoSubringValuationSubringData hPowEqLeMulOfPosLeft k K _ _ _ _ n c P A a l R U elimSym_2 hglue argumentInProof_397 hlead hElimIdentity_2 hR hRealEqTrue hm
   have hy : Function.Injective (![0, 1] : Fin (0 + 2) → K) := by
     intro i j h
     fin_cases i <;> fin_cases j <;> simp_all
@@ -235,15 +235,15 @@ theorem hglueHlead : SubalgebraConditionCondition_2 := by
     simp only [Cone.integralIdentity_3, div_eq_mul_inv, mul_inv, inv_inv]
     exact ⟨mul_mem hvImpl hDivNatEqBy, mul_mem hviImpl hwl⟩
   obtain ⟨hHlead_4, hDimIdentityIdentity⟩ := hIdealIdentity_4 ω hlead hMem_38
-  obtain ⟨hHdisc_3, hExpIdentity_64⟩ := hIdealIdentity_4 _ differentiableOnEqExp hConeIdentity_18
+  obtain ⟨hHdisc_3, hExpIdentity_64⟩ := hIdealIdentity_4 _ argumentInProof_397 hConeIdentity_18
   have hdiscInProof_2 : ∀ γ, (T γ).MonoMonotoneFiniteSetoidData U := hcov.1
   have hdiff : ∀ γ, ∀ s ∈ R, DifferentiableOn ℂ (MvPolynomialAevalCondition.val s ∘ (T γ).ι) (T γ).mvPolynomialEqAdjoin :=
     fun γ => (hDistBound_9 (b γ) (T γ) (hdisc γ) (hdiscInProof_2 γ)).1
-  have hfam : ∀ γ (i : Fin 5), (T γ).IsomorphicImpl_2 (P.vEqAlgebraicIndependent i) (MvPolynomialAevalCondition.val (P.w i (l (b γ) i)) ∘ (T γ).ι) := fun γ i =>
+  have hfam : ∀ γ (i : Fin 5), (T γ).BoundedDiffLogNormSq (P.vEqAlgebraicIndependent i) (MvPolynomialAevalCondition.val (P.w i (l (b γ) i)) ∘ (T γ).ι) := fun γ i =>
     (hDistBound_9 (b γ) (T γ) (hdisc γ) (hdiscInProof_2 γ)).2 _ (P.w i) _ ((elimSym_2 (b γ)).1 i).1 (hw _ _) (hwi _ _)
       ((elimSym_2 (b γ)).1 i).2
       ⟨l (b γ) i, by rw [div_self ((elimSym_2 (b γ)).1 i).1]; exact one_mem _, ((elimSym_2 (b γ)).1 i).1⟩
-  have hIsInvertible : ∀ γ, (T γ).IsomorphicImpl_2 (P.vEqAlgebraicIndependent 0 - P.vEqAlgebraicIndependent 1) (MvPolynomialAevalCondition.val (ω (b γ)) ∘ (T γ).ι) := fun γ => by
+  have hIsInvertible : ∀ γ, (T γ).BoundedDiffLogNormSq (P.vEqAlgebraicIndependent 0 - P.vEqAlgebraicIndependent 1) (MvPolynomialAevalCondition.val (ω (b γ)) ∘ (T γ).ι) := fun γ => by
     have h01Impl := (MonoSubringValuationSubringData n (MvPolynomialAevalCondition R) U (P.vEqAlgebraicIndependent 0) (P.vEqAlgebraicIndependent 1)).1 (T γ) _ _ (-1) (hfam γ 0) (hfam γ 1)
     have he : (P.vEqAlgebraicIndependent 0 - P.vEqAlgebraicIndependent 1 : MvPolynomialAevalCondition R → ℝ) = P.vEqAlgebraicIndependent 0 + ((-1 : ℤ) : ℝ) • P.vEqAlgebraicIndependent 1 := by
       funext φ
@@ -252,7 +252,7 @@ theorem hglueHlead : SubalgebraConditionCondition_2 := by
     refine isomorphicInProof_5 h01Impl fun ζ _ => ?_
     simp only [Function.comp_apply, zpow_neg_one, hω]
     rw [div_eq_mul_inv, algebraMapInProof_2 _ (hw _ _) (hwi _ _), eqOrNeInvZeroEq _ (hw _ _) (hwi _ _)]
-  have hκ : ∀ γ, (T γ).IsomorphicImpl_2 (fieldEquivMatrixCondition A U c (Cone.integralIdentity_3 A a))
+  have hκ : ∀ γ, (T γ).BoundedDiffLogNormSq (fieldEquivMatrixCondition A U c (Cone.integralIdentity_3 A a))
       fun ζ => (T γ).J ((T γ).ι ζ) / divNatInProof (a (b γ)) ζ := fun γ => by
     refine isomorphicInProof_5 (hExpIdentity_64 (b γ) (T γ) (hdisc γ) (hdiscInProof_2 γ)) fun ζ hζ => ?_
     have circleMapInProof_4 := (hdiscInProof_2 γ).2.2.2.2 ζ hζ
@@ -266,7 +266,7 @@ theorem hglueHlead : SubalgebraConditionCondition_2 := by
     simp only [Function.comp_apply, Cone.integralIdentity_3]
     rw [((hdisc γ).1 _ circleMapInProof_4.1).2, div_eq_mul_inv, algebraMapInProof_2 _ hvImpl hDivNatEqBy, eqOrNeInvZeroEq _ hwl hDivNatEqBy,
       unfoldProdIdentityEq A hElimIdentity_2 (hdisc γ) (hdiscInProof_2 γ) hζ, div_eq_mul_inv]
-  have hθ : ∀ γ, (T γ).IsomorphicImpl_2 P.θ fun ζ => (∏ i, ζ i ^ a (b γ) i)⁻¹ := fun γ => by
+  have hθ : ∀ γ, (T γ).BoundedDiffLogNormSq P.θ fun ζ => (∏ i, ζ i ^ a (b γ) i)⁻¹ := fun γ => by
     have F := elimSym_2 (b γ)
     have h23 := (MonoSubringValuationSubringData n (MvPolynomialAevalCondition R) U (P.vEqAlgebraicIndependent 2) (P.vEqAlgebraicIndependent 3)).1 (T γ) _ _ (-1) (hfam γ 2) (hfam γ 3)
     have he : (P.θ : MvPolynomialAevalCondition R → ℝ) = P.vEqAlgebraicIndependent 2 + ((-1 : ℤ) : ℝ) • P.vEqAlgebraicIndependent 3 := by
@@ -361,7 +361,7 @@ theorem hglueHlead : SubalgebraConditionCondition_2 := by
     have hS : 0 < ∑ j, B j := by
       by_contra hS
       nlinarith [not_lt.1 hS]
-    have differentiableOnEqExp : Real.log (detIdentity (φ.inlIdentity (P.w 3))) ≤ Real.log (∑ j, B j) + Real.log (detIdentity (φ.inlIdentity (P.w 2))) := by
+    have argumentInProof_397 : Real.log (detIdentity (φ.inlIdentity (P.w 3))) ≤ Real.log (∑ j, B j) + Real.log (detIdentity (φ.inlIdentity (P.w 2))) := by
       rw [← Real.log_mul hS.ne' h2.ne']
       exact Real.log_le_log h3 hle
     simp only [Pi.zero_apply, FilterCondition_2.θ, Pi.sub_apply, FilterCondition_2.vEqAlgebraicIndependent]

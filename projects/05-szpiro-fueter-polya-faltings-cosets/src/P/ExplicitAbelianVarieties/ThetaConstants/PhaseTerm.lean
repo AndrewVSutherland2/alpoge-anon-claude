@@ -1,5 +1,5 @@
 import P.ExplicitAbelianVarieties.ThetaConstants.NormLeExp
-import P.ExplicitAbelianVarieties.ThetaConstants.Siegel
+import P.ExplicitAbelianVarieties.ThetaConstants.ThetaWithCharacteristics
 import P.ExplicitAbelianVarieties.ThetaConstants.Shift
 
 section

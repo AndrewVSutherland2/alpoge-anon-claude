@@ -4,7 +4,7 @@ public import Mathlib
 @[expose] public section
 
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.GoodReductionSumAttachTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.GoodReductionSumAttachTheory
 
 theorem logBound_203 {c r ρ H t : ℝ} (hc : 0 ≤ c) (hr0 : 0 ≤ r) (hr : r ≤ ρ) (hLe_69 : 3 ≤ ρ) (hH : 1 ≤ H)
     (ht0Impl : 0 ≤ t) (ht : t ≤ Real.log H) :
@@ -33,7 +33,7 @@ theorem finsuppBound {S c d r b H : ℝ} (hS : 100 ≤ S) (hc : c ≤ S) (hd0Imp
     d * (2 * r * (b + c * r ^ 2 * Real.log (2 * H * r))) ≤ 2 * S ^ 2 * (S + 3 * S ^ 4) := by
   have hS0 : 0 < S := by linarith
   have hH0 : 0 < H := by linarith
-  have differentiableOnEqExp : Real.log (2 * H * r) ≤ 3 * S := by
+  have argumentInProof_397 : Real.log (2 * H * r) ≤ 3 * S := by
     rcases eq_or_lt_of_le hr0 with h0 | h0
     · rw [← h0]; simp; linarith
     · have h2 : Real.log (2 * H * r) = Real.log 2 + Real.log H + Real.log r := by
@@ -47,7 +47,7 @@ theorem finsuppBound {S c d r b H : ℝ} (hS : 100 ≤ S) (hc : c ≤ S) (hd0Imp
     · exact Real.log_nonneg (by nlinarith)
   have hinImpl : b + c * r ^ 2 * Real.log (2 * H * r) ≤ S + 3 * S ^ 3 * S := by
     have h1 : r ^ 2 ≤ S ^ 2 := pow_le_pow_left₀ hr0 hr 2
-    have h2 : r ^ 2 * Real.log (2 * H * r) ≤ S ^ 2 * (3 * S) := mul_le_mul h1 differentiableOnEqExp hLogNonneg (sq_nonneg _)
+    have h2 : r ^ 2 * Real.log (2 * H * r) ≤ S ^ 2 * (3 * S) := mul_le_mul h1 argumentInProof_397 hLogNonneg (sq_nonneg _)
     have h3 : c * (r ^ 2 * Real.log (2 * H * r)) ≤ S * (S ^ 2 * (3 * S)) :=
       mul_le_mul hc h2 (mul_nonneg (sq_nonneg _) hLogNonneg) hS0.le
     have h4 : S * (S ^ 2 * (3 * S)) = 3 * S ^ 3 * S := by ring
@@ -103,4 +103,4 @@ theorem powBoundInProof_306 {S δ r X Λ : ℝ} (hS : 100 ≤ S) (hδ : 1 / S �
       _ = δ * (δ ^ 2 * Λ) := by ring
   linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.GoodReductionSumAttachTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.GoodReductionSumAttachTheory

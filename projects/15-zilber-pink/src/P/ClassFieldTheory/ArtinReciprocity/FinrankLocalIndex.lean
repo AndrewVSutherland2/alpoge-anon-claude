@@ -8,7 +8,7 @@ import P.ClassFieldTheory.LocalNormIndex.FinrankLeLocalIndex2
 import P.ClassFieldTheory.ArtinReciprocity.ExistsSubmoduleAlgebraMap
 import P.ClassFieldTheory.ArtinReciprocity.OneLeCardIdeal
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -57,16 +57,16 @@ theorem finrankLocalIndex : NumberFieldIsGaloisCondition_5 := by
       have : q = p := hIsMaximalIdentity.eq_of_le hp.ne_top hqp'
       subst this
       exact ((hR q).1 hq).2
-    · intro isDedekindDomainHeightOneSpectrum_8
-      have hValueEqZero_17 : p ∈ R := (hR p).2 ⟨hp, isDedekindDomainHeightOneSpectrum_8⟩
+    · intro argumentInProof_385
+      have hValueEqZero_17 : p ∈ R := (hR p).2 ⟨hp, argumentInProof_385⟩
       calc m₀ ≤ p ^ κ' p := Ideal.le_of_dvd (Finset.dvd_prod_of_mem _ hValueEqZero_17)
         _ ≤ p := Ideal.pow_le_self (by simp [hκ'])
   refine ⟨m₀, hBotDistinct_4, hByIdentity_567, fun m hm hle => ?_⟩
   obtain ⟨T, hT, hHqp_2, hHqp⟩ := NormIndex.existsSubmoduleAlgebraMap (M := M) m hm
   set S := T ∪ NormIndex.valueEqZero_7 K m with hSdef
-  have isDedekindDomainHeightOneSpectrum_8 : ∀ p : Ideal (𝓞 K), p.IsMaximal → IdealIsMaximalCondition K M p → m ≤ p :=
+  have argumentInProof_385 : ∀ p : Ideal (𝓞 K), p.IsMaximal → IdealIsMaximalCondition K M p → m ≤ p :=
     fun p hp hr => hle.trans ((hByIdentity_567 p hp).2 hr)
-  have G := NormIndex.localIndexLeSubgroup m hm T (fun p hp => ⟨(hT p hp).1, (hT p hp).2.1⟩) isDedekindDomainHeightOneSpectrum_8 hHqp_2
+  have G := NormIndex.localIndexLeSubgroup m hm T (fun p hp => ⟨(hT p hp).1, (hT p hp).2.1⟩) argumentInProof_385 hHqp_2
   have hS : ∀ p ∈ S, p.IsMaximal := by
     intro p hp
     rcases Finset.mem_union.mp hp with h | h
@@ -82,7 +82,7 @@ theorem finrankLocalIndex : NumberFieldIsGaloisCondition_5 := by
   have hByIdentity_430 : ∀ p : Ideal (𝓞 K), p.IsMaximal → IdealIsMaximalCondition K M p → p ∈ S := by
     intro p hp hr
     apply Finset.mem_union_right
-    have h1 : 1 ≤ NormIndex.finInf K m p := boxIdentity_5 K m p hm hp 1 (by rw [pow_one]; exact isDedekindDomainHeightOneSpectrum_8 p hp hr)
+    have h1 : 1 ≤ NormIndex.finInf K m p := boxIdentity_5 K m p hm hp 1 (by rw [pow_one]; exact argumentInProof_385 p hp hr)
     unfold NormIndex.valueEqZero_7
     rw [Multiset.mem_toFinset]
     exact Multiset.count_pos.mp h1
@@ -126,4 +126,4 @@ theorem finrankLocalIndex : NumberFieldIsGaloisCondition_5 := by
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

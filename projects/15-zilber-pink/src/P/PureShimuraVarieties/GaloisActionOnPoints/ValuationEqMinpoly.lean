@@ -110,10 +110,10 @@ theorem valuationEqMinpoly (ch : N.EqvSymCondition) (auImpl : N.SubfieldCountabl
     refine N.AddEqOfEqSubTransposePowTheory.idealSpanEqZero ((Submodule.span_le (p := LinearMap.ker (D.ofRealIdentity_2 x).mulVecLin)).2 (Set.image_subset_iff.2 fun a m => ?_) s)
     exact (comapIdentityIdentity_4 x _).trans ((congrArg comapIdentity (hd a m.1 (sub_eq_zero.1 (by
       simpa only [mulVecLin_apply, sub_mulVec, one_mulVec] using LinearMap.mem_ker.1 m.2)))).trans (funext fun _ => rfl)))
-  have mapDomainEqDegree : Tendsto (fun w => J.pt (A w)) (𝓝 0) (𝓝[D.submoduleSubmodule V x] x) := tendsto_nhdsWithin_iff.2 ⟨by
+  have argumentInProof_483 : Tendsto (fun w => J.pt (A w)) (𝓝 0) (𝓝[D.submoduleSubmodule V x] x) := tendsto_nhdsWithin_iff.2 ⟨by
     simpa only [map_zero, z2Impl, Function.comp_def] using (((J.analyticAtGtPolynomial.1 _ z1Impl).continuousAt.comp_of_eq A.continuous.continuousAt
       (map_zero A))).tendsto, a0.mono fun w m => (w1Impl _ m.1).2 (m.2.symm ▸ t1 w)⟩
-  refine ⟨f ∘ I, h.trans ((map_congr ?_).trans_le (map_mono mapDomainEqDegree))⟩
+  refine ⟨f ∘ I, h.trans ((map_congr ?_).trans_le (map_mono argumentInProof_483))⟩
   filter_upwards [a0, a3, (L.continuous.tendsto' 0 0 (map_zero L)).eventually a3] with w m e e'
   have := (j2Impl _ (aevalMemSubmodule.2 _ m.1)).2
   rw [ofRealIdentity_19 ch aevalMemSubmodule hx fx m.1, m.2, ← hL] at this

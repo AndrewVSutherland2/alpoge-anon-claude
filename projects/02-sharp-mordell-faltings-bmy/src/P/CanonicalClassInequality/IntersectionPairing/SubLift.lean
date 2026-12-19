@@ -109,10 +109,10 @@ theorem algebraMapNeIff : FamQuantitativeCondition_4 := by
     fin_cases i
     · exact h.symm.trans (P.valuationIdentityIffExp hC.unfoldVAdd)
     · exact h.symm.trans (hC.ratFunc Ω _ P t (by simpa using hi))
-  have hh : ∀ P : PlaceImpl Ω C.F, affineHeightImpl L ![1, algebraMap Ω C.F t] t P = 1 := fun P => by
+  have hh : ∀ P : PlaceImpl Ω C.F, heightAt L ![1, algebraMap Ω C.F t] t P = 1 := fun P => by
     have : ∀ b : FieldPointAbsoluteValueStrictData L t, detLog ![1, algebraMap Ω C.F t] P b.1 = max 1 (b.1 t) := fun b => by
       simp [detLog, hl, Finset.univ_fin2, P.valuationEqOne hC, P.algebraMapEqC hC.unfoldVAdd hC.addValuationWithTop hC.ratFunc hC.ratFunc_2]
-    simp only [affineHeightImpl, this, (l.redInProof_3 L Ω t ht).2.1, neg_neg]
+    simp only [heightAt, this, (l.redInProof_3 L Ω t ht).2.1, neg_neg]
   have hz : aMemB Ω ![1, algebraMap Ω C.F t] = 0 := Finsupp.ext fun P => by simp [(f1 P).1, hl]
   rw [ringHomBound, e, ← ((hF L Ω _ t ht ι s hs).2.2.2.1 σ hσ.1).1]
   simp [ackBound, hh, hz, EqnLocallyOpensToBaseData.asIdealEqP, Finsupp.sum]

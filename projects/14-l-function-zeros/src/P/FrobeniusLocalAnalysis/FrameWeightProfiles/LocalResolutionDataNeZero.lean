@@ -14,15 +14,15 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMet
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem localResolutionDataNeZero (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem localResolutionDataNeZero (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ (m r q : ℕ) [NeZero q] (σ : ℕ → ℝ) (τ : L ≃ₐ[ℚ] L) (i f : ℕ) (X : MixedSampleSpace → expIdentity E.w.D q),
       1 ≤ m → r ≤ m → (m : ℝ) ≤ E.Z → m ≤ E.sc.n →
       Antitone σ → (∀ j, σ j ≤ E.A) → (∀ j, r ≤ j → σ j = 0) →
       (∀ j < r, σ j - σ (j + 1) = 0 ∨ E.g.β / E.sc.T ≤ σ j - σ (j + 1)) → (∀ j, σ j - σ (j + 1) ≤ E.expInProof_12 (E.intermediateFieldAlgebraicClosure - E.m₁)) → i + E.m₁ < E.intermediateFieldAlgebraicClosure → f ≤ r →
       IntegralIdentityLogCondition E.w E.sc m q → E.TopCondition m (2 * r) q → (q : ℝ) * E.Υ ≤ Real.exp (E.Z ^ 2) → IsUniformLocal X →
-      E.S.b (E.ℛ.fractionRingAlgebraMap (E.idealInclusion (artinLSeriesLocalResolutionData τ i f)) q X) (E.S.isUnitIffEval (E.icoInProof σ r X)) -
-          (Real.sqrt E.N₁)⁻¹ * radius (E.ℛ.fractionRingAlgebraMap (E.idealInclusion (artinLSeriesLocalResolutionData τ i f)) q X) * radius (E.icoInProof σ r X) - E.g.β * (E.Z ^ k)⁻¹ ≤
-        E.S.b (E.ℛ.fractionRingAlgebraMap (E.idealInclusion (artinLSeriesLocalResolutionData τ i f)) q X)
+      E.S.b (E.ℛ.fractionRingAlgebraMap (E.idealInclusion (singleAt τ i f)) q X) (E.S.isUnitIffEval (E.icoInProof σ r X)) -
+          (Real.sqrt E.N₁)⁻¹ * radius (E.ℛ.fractionRingAlgebraMap (E.idealInclusion (singleAt τ i f)) q X) * radius (E.icoInProof σ r X) - E.g.β * (E.Z ^ k)⁻¹ ≤
+        E.S.b (E.ℛ.fractionRingAlgebraMap (E.idealInclusion (singleAt τ i f)) q X)
           (E.S.isUnitIffEval (E.A • E.ℛ.fractionRingAlgebraMap (E.coneAckMembershipNe (E.toNNRealInProof_13 σ r (E.logInProof_8 (τ, i)))) q X)) := by
   intro k
   obtain ⟨c, hc⟩ := icoBound_2 hH k

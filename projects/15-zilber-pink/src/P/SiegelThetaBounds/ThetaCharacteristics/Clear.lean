@@ -1,4 +1,4 @@
-import P.SiegelThetaBounds.IntegralClosureBounds.ComapSubmodule
+import P.SiegelThetaBounds.IntegralClosureBounds.Comap
 
 set_option autoImplicit false
 noncomputable section
@@ -255,7 +255,7 @@ theorem hOHaveI : CharZeroIsAlgClosedCondition_47 := by
       have h1 : ∀ a : intermediateFieldInProof_13, O'.valuation (a : L) ≤ 1 → O.valuation (ι a) ≤ 1 := fun a l => by_contra fun l' => h ⟨a, l, l'⟩
       refine hn ⟨ι, fun a => ?_⟩
       rw [← O.valuation_le_one_iff, ← O'.valuation_le_one_iff]
-      exact ⟨h1 a, (d.comapSubmodule ι).oneBound_124 (d'.comapSubmodule intermediateFieldInProof_13.val) h1⟩
+      exact ⟨h1 a, (d.comap ι).oneBound_124 (d'.comap intermediateFieldInProof_13.val) h1⟩
     obtain ⟨a, h1, h2⟩ := this
     obtain ⟨m, hm⟩ := subStrictBound_3 (K := submoduleMatrix_5 T) d.nat a
     refine ⟨_, fun σ => (em _).elim (fun l => ((hm σ).1 l).le) fun l => ((hm σ).2 l).le, (hm ι).2 h2, ?_⟩
@@ -269,10 +269,10 @@ theorem hOHaveI : CharZeroIsAlgClosedCondition_47 := by
   let x : intermediateFieldInProof_13 := ∏ i, s i
   set N := (minpoly (submoduleMatrix_5 T) (x : L)).natDegree
   have h1 : (x : L) ^ N / T 0 ∈ O' := aMemO_7 (K := submoduleMatrix_5 T) O' fun i =>
-    hO.statement_eq_proof_type (subfieldClosureSubfield hT.1) MvPolynomial.X_prime hO' (rangeNonneg O.toSubring (fun g => by
+    hO.algebraMap_mem_of_over (subfieldClosureSubfield hT.1) MvPolynomial.X_prime hO' (rangeNonneg O.toSubring (fun g => by
       have l : O.valuation (submoduleInProof_2 intermediateFieldInProof_13 g x) < 1 := by
         simp only [x, map_prod]; exact prodLtOne (fun k _ => s1 k _) (Finset.mem_univ _) (s2 _)
-      have l2Impl := d.derivIdealSheafIterate_pow_le (a := g x) (Algebra.IsIntegral.isIntegral _) l (N := N) (by rw [minpoly.algEquiv_eq])
+      have l2Impl := d.valuation_pow_le_of_natDegree_le (a := g x) (Algebra.IsIntegral.isIntegral _) l (N := N) (by rw [minpoly.algEquiv_eq])
       refine (O.valuation_le_one_iff _).1 ?_
       rw [map_div₀, map_pow, commutesSubgroupEquivEq, map_div₀, map_pow]
       exact div_le_one_of_le₀ l2Impl zero_le) i)
@@ -294,7 +294,7 @@ theorem haveIIsAlgebraicField : CharZeroIsAlgClosedCondition_15 := by
     obtain ⟨b, hb, l, hm⟩ := this
     set N := (minpoly (submoduleMatrix_5 T) (ι b)).natDegree
     refine ⟨b ^ (N * k), pow_mem hb _, fun e => hm (hIdealDivisibility.mem_of_pow_mem (N * k) e), ?_⟩
-    have l2Impl := d.derivIdealSheafIterate_pow_le (Algebra.IsIntegral.isIntegral _) l le_rfl
+    have l2Impl := d.valuation_pow_le_of_natDegree_le (Algebra.IsIntegral.isIntegral _) l le_rfl
     obtain ⟨g, hg⟩ := existsHaveINormal intermediateFieldInProof_13 ι
     have h3 := (O.valuation_le_one_iff _).2 (hO.subringInProof_15 (subringMembership_9 (g : L →+* L) (commutesSubgroupEquivEq g) hf))
     rw [RingHom.coe_coe, map_mul, map_pow, commutesSubgroupEquivEq, hg, map_mul, map_pow] at h3

@@ -6,7 +6,7 @@ namespace Arithmetic.MilnorWood.SharpnessExamples
 
 open NumberField Module Polynomial MeasureTheory Height IntermediateField Filter
 open scoped LaurentSeries ENNReal Real
-open Arithmetic.MilnorWood.Field Arithmetic.MilnorWood.GenusImpl
+open Arithmetic.MilnorWood.Field Arithmetic.MilnorWood.PointedCurveNormalForms
 
 namespace PerfectFieldOrderConditionCondition
 
@@ -258,7 +258,7 @@ theorem parTwo : ArithmeticCondition_150 := by
     rcases Nat.eq_zero_or_pos n with h | h
     · exact absurd (by rw [h, Nat.cast_zero]) hn
     · exact h
-  have rEqZero : f ≠ 0 := PerfectFieldOrderConditionCondition.fNeZero_10 hd
+  have argumentInProof_438 : f ≠ 0 := PerfectFieldOrderConditionCondition.fNeZero_10 hd
   obtain ⟨hitImpl, hjtImpl, he, hi, hj, ho, ho'⟩ := id hd
   obtain ⟨hw1, hw2Impl, hPowIdentity_11⟩ := id hr
   have : Module.Finite K K' := Module.finite_of_finrank_pos (by rw [hPowIdentity_11]; exact hn0Impl)
@@ -330,12 +330,12 @@ theorem parTwo : ArithmeticCondition_150 := by
         simp only [lamSubmodule, mul_inv, inv_pow, inv_inv]
       rw [e4]
       exact mul_mem (pow_mem b l) (pow_mem (pow_mem a m) n)
-    · exact mul_ne_zero (pow_ne_zero _ rEqZero) (pow_ne_zero _ (inv_ne_zero (pow_ne_zero _ rEqZero)))
+    · exact mul_ne_zero (pow_ne_zero _ argumentInProof_438) (pow_ne_zero _ (inv_ne_zero (pow_ne_zero _ argumentInProof_438)))
   have hI1 : ∀ (l : ℕ) c, IsIntegral (Algebra.adjoin k {f}) (c ^ n * f ^ l) ↔
       c = 0 ∨ ValuationSubringAlgebraMapCondition_13 i j c ∧ -((i (f ^ l)).order / n) ≤ (i c).order := by
     intro l c
     rw [PerfectFieldOrderConditionCondition.bMemP_4, PerfectFieldOrderConditionCondition.orderIff_12 hB hg hd]
-    exact PerfectFieldOrderConditionCondition.intValuationIff hn0Impl (hPowIdentity_599 l).1 (hPowIdentity_599 l).2 (pow_ne_zero _ rEqZero)
+    exact PerfectFieldOrderConditionCondition.intValuationIff hn0Impl (hPowIdentity_599 l).1 (hPowIdentity_599 l).2 (pow_ne_zero _ argumentInProof_438)
   have hI2 : ∀ (m l : ℕ) c, IsIntegral (Algebra.adjoin k {f⁻¹}) ((c / f ^ m) ^ n * f ^ l) ↔
       c = 0 ∨ ValuationSubringAlgebraMapCondition_13 i j c ∧ -((j (lamSubmodule m l)).order / n) ≤ (j c).order := by
     intro m l c
@@ -359,9 +359,9 @@ theorem parTwo : ArithmeticCondition_150 := by
     intro m l
     have h : (j (lamSubmodule m l)).order = -((l : ℤ) * e) + n * (m * e) := by
       simp only [lamSubmodule]
-      rw [PerfectFieldOrderConditionCondition.orderIdentity_2 j (pow_ne_zero _ rEqZero)
-          (pow_ne_zero _ (inv_ne_zero (pow_ne_zero _ rEqZero))),
-        PerfectFieldOrderConditionCondition.orderIdentity_3, PerfectFieldOrderConditionCondition.orderIdentity_3, PerfectFieldOrderConditionCondition.orderIdentity j (pow_ne_zero _ rEqZero),
+      rw [PerfectFieldOrderConditionCondition.orderIdentity_2 j (pow_ne_zero _ argumentInProof_438)
+          (pow_ne_zero _ (inv_ne_zero (pow_ne_zero _ argumentInProof_438))),
+        PerfectFieldOrderConditionCondition.orderIdentity_3, PerfectFieldOrderConditionCondition.orderIdentity_3, PerfectFieldOrderConditionCondition.orderIdentity j (pow_ne_zero _ argumentInProof_438),
         PerfectFieldOrderConditionCondition.orderIdentity_3, hj]
       ring
     rw [h, Int.add_mul_ediv_left _ _ (by exact_mod_cast hn0Impl.ne')]

@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.ValuationLemmas.ProveClosedDistanceConstraints
+import P.TranscendenceValuations.ValuationLemmas.RelAlgClosure
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
@@ -184,7 +184,7 @@ theorem pNeNatDegree_2 (e : ℕ) (p : ℕ → Ideal R) (hp : ∀ u, c.PrImpl (p 
   have valuationBoundContainsSpecialLe := mul_le_mul_of_nonneg_left a7 (Nat.cast_nonneg (α := ℝ) b)
   have hMulLeMulOfNonnegLeftIdentity_4 := mul_le_mul_of_nonneg_left ackBound_5 hl.le
   linarith
-theorem comapSubmoduleIdentity_7 (U : Ultrafilter ℕ) (q : ℕ → Ideal R) (hq : ∀ N, c.PrImpl (q N)) : ∃ p, c.PrImpl p ∧
+theorem exists_ultralimit_ideal (U : Ultrafilter ℕ) (q : ℕ → Ideal R) (hq : ∀ N, c.PrImpl (q N)) : ∃ p, c.PrImpl p ∧
     (∀ g, g ∈ p ↔ ∀ᶠ N in U, g ∈ q N) ∧ (∀ᶠ N in U, p ≤ q N) ∧ ∀ a, ∀ᶠ N in U, c.ε a (q N) = c.ε a p := by
   let p : Ideal R :=
     { carrier := {g | ∀ᶠ N in U, g ∈ q N}
@@ -263,7 +263,7 @@ theorem max {z : Ideal R} (hz : c.PrImpl z) (hz' : c.Φ z = z) : ∃ (Z : Ideal 
     by_contra h
     refine hn ⟨Z, C, hZImpl.1, hZImpl.2.1, hZImpl.2.2, fun w j j' a1 a2 => not_lt.1 fun a3 => h ⟨w, j, a1, ?_, a3⟩⟩
     rw [a2]; exact hA j'
-  choose p p1 p2 p3Impl primrecGtPair using fun u => c.comapSubmoduleIdentity_7 (hyperfilter ℕ) (fun N => c.Φ^[i N - u] (w N)) fun N => ((h1 N).isHomogeneousEqMatrix _).1
+  choose p p1 p2 p3Impl primrecGtPair using fun u => c.exists_ultralimit_ideal (hyperfilter ℕ) (fun N => c.Φ^[i N - u] (w N)) fun N => ((h1 N).isHomogeneousEqMatrix _).1
   have hle : (hyperfilter ℕ : Filter ℕ) ≤ atTop := Nat.cofinite_eq_atTop ▸ hyperfilter_le_cofinite
   have factorialBound : ∀ u, ∀ᶠ N in (hyperfilter ℕ : Filter ℕ), u ≤ i N := fun u =>
     Eventually.mono (hle (eventually_ge_atTop u)) fun N h => le_trans h (h2 N)

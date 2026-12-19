@@ -220,9 +220,9 @@ theorem leOfLtLtTwoPowSelf (h5 : CharZeroMvPolynomialCondition_24) : CharZeroMvP
     rw [Fin.val_succ, succ_nsmul]
     exact le_add_of_nonneg_left (nsmul_nonneg hpos _)
   have hNeInProof : aeval η (b 0) ≠ 0 := aevalNeZero_4 z η hgen.2.1 (b 0) (hb 0).1 hb0Impl
-  have rEqZero : aeval (polynomialIntermediateField z η w) (b 0) ≠ 0 := by
+  have argumentInProof_438 : aeval (polynomialIntermediateField z η w) (b 0) ≠ 0 := by
     intro h; apply hNeInProof; rw [← hrep, h, map_zero]
-  have hB := aevalNatDegree_2 htrImpl hpvImpl _ rEqZero
+  have hB := aevalNatDegree_2 htrImpl hpvImpl _ argumentInProof_438
   rw [hrep] at hB
   refine le_trans hA (le_trans hB ?_)
   rw [WithTop.coe_le_coe, Nat.cast_le, hfr]

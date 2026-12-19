@@ -3,7 +3,7 @@ import P.EllipticTranscendence.UnlikelyIntersections.ArithmeticAction
 import P.EllipticTranscendence.PeriodLattices.BinaryPolynomial
 import P.EllipticTranscendence.PeriodLattices.IdealConditionCondition2
 import P.EllipticTranscendence.PeriodLattices.EvalEvalCondition
-import P.EllipticTranscendence.IsogenyEstimates.AffineHeight
+import P.EllipticTranscendence.IsogenyEstimates.AbsoluteLogHeight
 import P.EllipticTranscendence.IsogenyEstimates.NumberFieldWeierstrassCurveCondition
 import P.EllipticTranscendence.IsogenyEstimates.RatFuncDenom
 import P.EllipticTranscendence.IsogenyEstimates.PeriodPairIsElliptic
@@ -118,7 +118,7 @@ def IntermediateFieldFiniteDimensional_11 : Prop :=
 def NumberFieldWeierstrassCurveCondition_117 : Prop :=
   ∀ (K : Type) [Field K] [NumberField K] (W : WeierstrassCurve K) [W.IsElliptic] (N : ℕ)
     (l : AlgebraicClosure K), IsogenyEstimates.TranscendenceMethod.SubmonoidEndWeierstrassCurve W l → AlgebraicClosurePeriodPairCondition W → IsogenyEstimates.AddOrderOfAlgebraicClosureCondition W N →
-      N ≤ IsogenyEstimates.TranscendenceMethod.logInProof_39 (Module.finrank ℚ K) (IsogenyEstimates.affineHeightImpl l) N ^ 90
+      N ≤ IsogenyEstimates.TranscendenceMethod.logInProof_39 (Module.finrank ℚ K) (IsogenyEstimates.absoluteLogHeight l) N ^ 90
 
 def NumberFieldWeierstrassCurveCondition_105 : Prop :=
   ∀ (A : ℝ) (B : ℕ), 1 ≤ A → IsogenyEstimates.NumberFieldAffineHeightCondition A B →

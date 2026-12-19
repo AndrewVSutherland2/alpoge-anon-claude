@@ -14,14 +14,14 @@ private theorem MatrixLinearIndependentCondition.continuousDense (c : MatrixLine
   let c' : ChartsAndUniformization.OverSpecOpensData A.X ι :=
     { U := c.domain, t := c.ratio, existsDifferentiableOnMetric := c.affine, cover := c.cover, one := c.matrixIdentityEqOne, inf := c.inf_eq,
       mul := c.ratio_mul, gen := c.generate }
-  obtain ⟨-, j, hj, -⟩ := c'.existsRelativeInequalityAt (u z).xIdentity_2
+  obtain ⟨-, j, hj, -⟩ := c'.existsHasHomogeneousCoords (u z).xIdentity_2
   have key (i) : y z i = y z j * ev (u z).xIdentity_2 (c.domain j) (c.ratio j i) := by
     obtain ⟨o, d⟩ := x.differentiableAtGtTop (c.domain j) (c.ratio j i)
     refine Set.EqOn.of_subset_closure (f := fun w => y w i)
       (g := fun w => y w j * ev (u w).xIdentity_2 (c.domain j) (c.ratio j i)) (fun w hw => ?_) (by fun_prop)
       (((continuous_apply j).comp hy).continuousOn.mul d.continuousOn) Set.inter_subset_left
       (hD.open_subset_closure_inter o) hj
-    obtain ⟨k₁, k₂⟩ := ChartsAndUniformization.OverSpecOpensData.RelativeInequalityAt.chartImpl c' (h w hw.2) j
+    obtain ⟨k₁, k₂⟩ := ChartsAndUniformization.OverSpecOpensData.HasHomogeneousCoords.chartImpl c' (h w hw.2) j
     exact k₂ (k₁.1 hw.1) i
   exact ⟨j, hj, Ne.isUnit fun n => y₀ z (funext fun i => by rw [key, n, zero_mul, Pi.zero_apply]), key⟩
 
@@ -32,7 +32,7 @@ private theorem AlgebraicNumbersChartOpensComplex.periodGt (F : AlgebraicNumbers
 variable [NumberField K]
 
 open private AlgebraicNumbersChartOpensComplex.coeffEqMvPolynomial BijectiveCondition.cEqOne AlgebraicNumbersChartOpensComplex.isOfFinAddOrderGt
-  from P.EffectiveAbelianVarieties.RiemannForms.OriginPoints in
+  from P.EffectiveAbelianVarieties.RiemannForms.MatrixLinearIndependentConditionComap in
 private theorem AlgebraicNumbersChartOpensComplex.exists_iso (F : AlgebraicNumbersChartOpensComplex A e g) (F' : AlgebraicNumbersChartOpensComplex A' e g)
     (T : (Fin g → ℂ) ≃ₗ[ℂ] (Fin g → ℂ)) (kernel : ∀ z, F'.exp (T z) = 0 ↔ F.exp z = 0)
     (action : ∀ (s : DualCondition K) (P : MatrixMvPolynomialMatrixZeroLocus A) (P' : MatrixMvPolynomialMatrixZeroLocus A') z w, IsOfFinAddOrder P → Pt.map A e rfl P = F.exp z →
@@ -73,7 +73,7 @@ private theorem AlgebraicNumbersChartOpensComplex.exists_iso (F : AlgebraicNumbe
   exact (Category.assoc _ _ _).trans
     (congrArg (specMapImpl e ≫ ·) (congrArg CommaMorphism.left (hf (F.torsion q))).symm)
 
-open private MatrixLinearIndependentCondition.comapSubmodule MatrixLinearIndependentCondition.comapSubmoduleIff_5 from P.EffectiveAbelianVarieties.RiemannForms.OriginPoints in
+open private MatrixLinearIndependentCondition.comap MatrixLinearIndependentCondition.comapIff_5 from P.EffectiveAbelianVarieties.RiemannForms.MatrixLinearIndependentConditionComap in
 private theorem AlgebraicNumbersChartOpensComplex.ChartMvPolynomialChartAtSourceData.mvPolynomialNeEqn [Fintype ι] {F : AlgebraicNumbersChartOpensComplex A e g} {X : UniformlyEncardCondition g k _ _}
     (cover : F.ChartMvPolynomialChartAtSourceData X) {ψ : ι → V (Fin g) → ℂ} (s : X.IsThetaGenEvalIdentityActionData ψ)
     (isAlgebraicAdjoin : ∀ i (n : ℕ) x, n ≠ 0 → X.map (n • x) = 0 → IsAlgebraic ℚ (ψ i x)) :
@@ -109,18 +109,18 @@ private theorem AlgebraicNumbersChartOpensComplex.ChartMvPolynomialChartAtSource
       rw [← ha, ← hb, ← hQ, ← hw]
       exact cover.actionIdentity_2 hσ Q
   let c' : MatrixLinearIndependentCondition B.X ι := ⟨c.U, c.t, c.existsDifferentiableOnMetric, c.cover, c.one, c.inf, c.mul, c.gen⟩
-  have all := (MatrixLinearIndependentCondition.comapSubmodule c' φ).continuousDense F.parameterExp (y := fun z => f (L.symm z))
+  have all := (MatrixLinearIndependentCondition.comap c' φ).continuousDense F.parameterExp (y := fun z => f (L.symm z))
     (h.embeds.differentiable.continuous.comp L.symm.toLinearMap.continuous_of_finiteDimensional)
     (fun z => h.embeds.ne_zero _) F.periodGt (by
       rintro _ ⟨q, rfl⟩
-      rw [MatrixLinearIndependentCondition.comapSubmoduleIff_5, hφ, val]
+      rw [MatrixLinearIndependentCondition.comapIff_5, hφ, val]
       exact hu.co _)
-  refine ⟨MatrixLinearIndependentCondition.comapSubmodule c' φ, fun a => ?_⟩
+  refine ⟨MatrixLinearIndependentCondition.comap c' φ, fun a => ?_⟩
   obtain ⟨d, d₀, hd⟩ := h.value a
   have := all (L (mapsToIdentity X.Ω a))
-  rw [L.symm_apply_apply, hd, MatrixLinearIndependentCondition.comapSubmoduleIff_5] at this
-  rw [hN, MatrixLinearIndependentCondition.comapSubmoduleIff_5]
-  exact (ChartsAndUniformization.OverSpecOpensData.RelativeInequalityAt.smul c this).2 ⟨(Units.mk0 d d₀)⁻¹, (inv_smul_smul₀ d₀ _).symm⟩
+  rw [L.symm_apply_apply, hd, MatrixLinearIndependentCondition.comapIff_5] at this
+  rw [hN, MatrixLinearIndependentCondition.comapIff_5]
+  exact (ChartsAndUniformization.OverSpecOpensData.HasHomogeneousCoords.smul c this).2 ⟨(Units.mk0 d d₀)⁻¹, (inv_smul_smul₀ d₀ _).symm⟩
 
 theorem rightNeZeroOfMulCastNeZero : NumberFieldAlgebraicNumbersCondition_16 := by
   rintro K _ A e g F χ E k _ hχ hE k₀ inv N₀ ⟨n, rfl⟩

@@ -42,7 +42,7 @@ theorem powLeAck_10 (x : ℕ) : 4 * 2 ^ x ≤ ack 4 x := by
   have := Nat.two_pow_pos x
   omega
 
-theorem valuationConditionAck_2 : ValuationCondition (ack 4)^[5] :=
+theorem valuationConditionAck_2 : IsGrowthFunction (ack 4)^[5] :=
   ⟨(ack_mono_right 4).iterate 5, fun b => (powBoundInProof_1765 (ack_mono_right 4) powLeAck_10 b).1⟩
 
 theorem towerLeAck_3 (g : ℕ) : TowerFactorials.towerInProof_3 g ≤ (ack 4)^[5] g :=

@@ -96,12 +96,12 @@ theorem leISupLe {s : Set ℤ} {l : ℤ} (h : l ∈ s) : integrableGtNorm (G.π 
   le_iSup₂ (f := fun l (_ : l ∈ s) => integrableGtNorm (G.π l)) l h
 
 theorem mulIff_40 {s : Set ℤ} : integrableGtNorm f ≤ G.oneLeValuation s ↔ ∀ a ∉ s, G.π a * f = 0 := by
-  have detEqFromCols : ∀ a, G.π a * (G.degreeOfEqMinpoly s * f) = s.indicator (1 : ℤ → K) a • (G.π a * f) := fun a => by
+  have argumentInProof_458 : ∀ a, G.π a * (G.degreeOfEqMinpoly s * f) = s.indicator (1 : ℤ → K) a • (G.π a * f) := fun a => by
     rw [← mul_assoc, degreeOfEqMinpoly, G.mulIdentity_78, smul_mul_assoc]
   rw [oneLeValuation, ← G.framePreIdentity_3, mulIff (G.mulIdentity_67 s)]
   refine ⟨fun h a ha => ?_, fun h => G.fEqG_2 fun a => ?_⟩
-  · rw [← h, detEqFromCols, Set.indicator_of_notMem ha, zero_smul]
-  · by_cases ha : a ∈ s <;> simp [detEqFromCols, ha, h a]
+  · rw [← h, argumentInProof_458, Set.indicator_of_notMem ha, zero_smul]
+  · by_cases ha : a ∈ s <;> simp [argumentInProof_458, ha, h a]
 
 theorem mulIff_15 {s t : Set ℤ} :
     (G.oneLeValuation s).subInProof_3 f ≤ G.oneLeValuation t ↔ ∀ a ∉ t, ∀ b ∈ s, G.π a * f * G.π b = 0 := by

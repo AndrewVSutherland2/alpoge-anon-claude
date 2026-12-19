@@ -85,7 +85,7 @@ private theorem castRingHomMemIdeal {σ κ : Type} (J : Ideal (MvPolynomial σ �
   rw [map_mul, map_pow, map_natCast C, map_natCast]
   exact hm0
 
-private theorem powMemIdealIdentity {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : ArithmeticAbelianHeightsCondition_8 G) {P : GenRootAlgebraMapWeightedData g M}
+private theorem powMemIdealIdentity {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hT : ArithmeticAbelianHeightsCondition_8 G) {P : GenRootAlgebraMapWeightedData g M}
     {s B : ℕ} (hsB : s ≤ B) (hI : Fintype.card P.CardCarrier ≤ B) (f : Fin (G s) → MvPolynomial P.CardCarrier ℤ)
     (hf : ∀ j, f j ∈ P.idealIdentity_3 ∧ Bounded (G s) (f j))
     (hgen : ∀ F ∈ P.idealIdentity_3, ∃ a : ℕ, (G s)! ^ a • F ∈ Ideal.span (Set.range f))
@@ -101,8 +101,8 @@ private theorem powMemIdealIdentity {G : ℕ → ℕ} (hG : ValuationCondition G
     have h1 : (B + 2) ^ 2 ≤ (B + 2) ^ (B + 2) := Nat.pow_le_pow_right (by omega) (by omega)
     have h2 := hG.2 B
     nlinarith
-  have hsum : G s + (2 * B + 2) ≤ G^[2] B := hG.add_memInProof (i := 1) (hG.1 hsB) h2B
-  have hB2 : B + 2 ≤ G^[2] B := hG.addLeMax 2 B
+  have hsum : G s + (2 * B + 2) ≤ G^[2] B := hG.add_le_iterate_succ (i := 1) (hG.1 hsB) h2B
+  have hB2 : B + 2 ≤ G^[2] B := hG.add_le_iterate 2 B
   have hMvPolynomialEqZero : G s ≤ G^[2] B := by omega
   have hcard : Fintype.card (P.CardCarrier ⊕ Unit) + Fintype.card ((Fin (G s) ⊕ α) ⊕ Unit) ≤ G^[2] B := by
     have hI' := hI
@@ -157,7 +157,7 @@ private theorem powMemIdealIdentity {G : ℕ → ℕ} (hG : ValuationCondition G
   rw [h]
   exact J.mul_mem_left _ he
 
-theorem idealIdentityPos_2 {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : ArithmeticAbelianHeightsCondition_8 G) {P : GenRootAlgebraMapWeightedData g M}
+theorem idealIdentityPos_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hT : ArithmeticAbelianHeightsCondition_8 G) {P : GenRootAlgebraMapWeightedData g M}
     {s B : ℕ} (hP : LevelSizedElimConeData P s) (hsB : s ≤ B) (hgood : ArithmeticAbelianHeightsCondition_13 g M)
     {c : ℕ} (hc : 0 < c) (W : Frame g M → MvPolynomial P.CardCarrier ℤ)
     (hW : ∀ f, aeval P.cardCarrier (W f) = c * algebraMap (subalgebraOpens g) (FractionRingSubalgebraOpensCarrier g) (subalgebraOpens_3 M f))

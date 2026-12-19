@@ -23,12 +23,12 @@ structure ProjectiveEndomorphism (K : Type) [Field K] (N δ : ℕ) where
   no_common_zero : ∀ x : Fin (N + 1) → AlgebraicClosure K, (∀ i, aeval x (F i) = 0) → x = 0
 
 variable {K : Type} [Field K] {N δ : ℕ}
-noncomputable def ProjectiveEndomorphism.arithmeticActionImpl (f : ProjectiveEndomorphism K N δ) (x : Fin (N + 1) → K) : Fin (N + 1) → K := fun i => eval x (f.F i)
+noncomputable def ProjectiveEndomorphism.evalVec (f : ProjectiveEndomorphism K N δ) (x : Fin (N + 1) → K) : Fin (N + 1) → K := fun i => eval x (f.F i)
 
-def ProjectiveEndomorphism.IsPreperiodicPt (f : ProjectiveEndomorphism K N δ) (x : Fin (N + 1) → K) : Prop := ∃ (m n : ℕ) (c : K), m < n ∧ f.arithmeticActionImpl^[n] x = c • f.arithmeticActionImpl^[m] x
+def ProjectiveEndomorphism.IsPreperiodicPt (f : ProjectiveEndomorphism K N δ) (x : Fin (N + 1) → K) : Prop := ∃ (m n : ℕ) (c : K), m < n ∧ f.evalVec^[n] x = c • f.evalVec^[m] x
 
 noncomputable def ProjectiveEndomorphism.canon [NumberField K] (f : ProjectiveEndomorphism K N δ) (x : Fin (N + 1) → K) : ℝ :=
-  Filter.limUnder Filter.atTop fun n : ℕ => Height.logHeight (f.arithmeticActionImpl^[n] x) / (δ : ℝ) ^ n
+  Filter.limUnder Filter.atTop fun n : ℕ => Height.logHeight (f.evalVec^[n] x) / (δ : ℝ) ^ n
 
 end
 

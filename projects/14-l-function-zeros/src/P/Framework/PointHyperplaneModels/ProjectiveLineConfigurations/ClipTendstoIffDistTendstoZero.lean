@@ -54,14 +54,14 @@ private theorem matrixEqZero_178 (u : OnePoint K) : toZeroMatrix u 0 0 * (homoge
     1 * (homogeneousCoords u).2 = 0 := by
   induction u using OnePoint.rec <;> simp [toZeroMatrix, homogeneousCoords]
 
-private theorem matrixNeZero_79 (t : OnePoint K) : onePointMatrix (toZeroMatrix t) ≠ 0 := by
-  induction t using OnePoint.rec <;> simp [onePointMatrix, toZeroMatrix, Prod.ext_iff]
+private theorem matrixNeZero_79 (t : OnePoint K) : firstRowKernelVector (toZeroMatrix t) ≠ 0 := by
+  induction t using OnePoint.rec <;> simp [firstRowKernelVector, toZeroMatrix, Prod.ext_iff]
 
 private theorem matrixNeZero_78 {u t : OnePoint K} (h : u ≠ t) :
-    toZeroMatrix u 0 0 * (onePointMatrix (toZeroMatrix t)).1 + toZeroMatrix u 0 1 * (onePointMatrix (toZeroMatrix t)).2 ≠ 0 := by
+    toZeroMatrix u 0 0 * (firstRowKernelVector (toZeroMatrix t)).1 + toZeroMatrix u 0 1 * (firstRowKernelVector (toZeroMatrix t)).2 ≠ 0 := by
   induction u using OnePoint.rec <;> induction t using OnePoint.rec
   · exact absurd rfl h
-  all_goals simp_all [onePointMatrix, toZeroMatrix, add_neg_eq_zero, eq_comm]
+  all_goals simp_all [firstRowKernelVector, toZeroMatrix, add_neg_eq_zero, eq_comm]
 
 variable [Infinite K] (N : Finset (OnePoint K)) (z : OnePoint K → OneCoordFiltration M)
 
@@ -87,19 +87,19 @@ theorem labGt_2 (f : ℕ) : submonoidEnd.DegMatrixCondition N (fun v => lab Λ f
   exact BinaryForms.LeOfTendstoOfTendstoSqueezeZeroTheory.starPosSpec f H
 
 omit [Infinite K] in
-theorem negOneSmulNegNeZeroEq (c : SaturatedFiltration M) (s : OnePoint K) : c.fiber (onePointMatrix (toZeroMatrix s)) = c.fiber (homogeneousCoords s) := by
+theorem negOneSmulNegNeZeroEq (c : SaturatedFiltration M) (s : OnePoint K) : c.fiber (firstRowKernelVector (toZeroMatrix s)) = c.fiber (homogeneousCoords s) := by
   induction s using OnePoint.rec with
   | infty =>
-    have h : onePointMatrix (toZeroMatrix (OnePoint.infty : OnePoint K)) = (-1 : K) • homogeneousCoords OnePoint.infty := by
-      simp [onePointMatrix, toZeroMatrix, homogeneousCoords]
+    have h : firstRowKernelVector (toZeroMatrix (OnePoint.infty : OnePoint K)) = (-1 : K) • homogeneousCoords OnePoint.infty := by
+      simp [firstRowKernelVector, toZeroMatrix, homogeneousCoords]
     refine L2Filtration.ext (funext fun a => ?_)
     simp only [SaturatedFiltration.fiber, IsL2Filtration.stepEqApp, h]
     exact SaturatedFamily.matrixMatrixIdentityEq _ _ (by norm_num)
-  | coe a => simp [onePointMatrix, toZeroMatrix, homogeneousCoords]
+  | coe a => simp [firstRowKernelVector, toZeroMatrix, homogeneousCoords]
 
 omit [Infinite K] in
 theorem offMemImage {s : OnePoint K} (hs : s ∉ N) (f : ℕ) :
-    (frobeniusData Λ N z f).subalgebraMvPolynomial (onePointMatrix (toZeroMatrix (Λ.down f s))) := by
+    (frobeniusData Λ N z f).subalgebraMvPolynomial (firstRowKernelVector (toZeroMatrix (Λ.down f s))) := by
   classical
   refine ⟨matrixNeZero_79 _, fun v => ?_⟩
   obtain ⟨w, hw, hwv⟩ := Finset.mem_image.1 ((N.image (Λ.down f)).equivFin.symm v).2

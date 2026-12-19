@@ -6,7 +6,7 @@ namespace ExplicitAbelianVarieties
 
 open BotLtDvdMulTheory NumberField Module AlgebraicNumberSetting ThetaConstants ThetaConstants.repEqZero subgroupInProof_3
 
-theorem factorialRange_11 (h : Arithmetic.AbelianHeights.MatrixSiegelCondition_4) : NumberFieldDimCondition_9 := fun g ε hε => by
+theorem factorialRange_11 (h : Arithmetic.AbelianHeights.ThetaNullHeightBound) : NumberFieldDimCondition_9 := fun g ε hε => by
   obtain ⟨M, hM, h8Impl, C, hC⟩ := numberFieldLeLog h g hε
   obtain ⟨Φ, hΦ⟩ := logIdentity_86
   refine ⟨M, hM, h8Impl, fun d m hm => ⟨factorialInProof_4 (g + M + d + m), (g + ε) * Φ (factorialInProof_4 (g + M + d + m)) +

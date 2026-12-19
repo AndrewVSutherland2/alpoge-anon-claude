@@ -17,23 +17,23 @@ open Ultralimits Ultralimits.UltrafilterFilterAtTopUniformOnData
 section Frames
 variable {n : ℕ}
 
-theorem zIdentity_14 (Z : matrixInProof_2 n → submoduleProjectiveVarieties) : finrankIdentity (0 : Pt uniformOnInProof) Z = Z := by
+theorem zIdentity_14 (Z : matrixInProof_2 n → IntVariableSeq) : finrankIdentity (0 : Pt IntSeq) Z = Z := by
   funext ⟨β, b⟩
   cases b <;> simp [finrankIdentity]
 
-def isTranscendenceBasisElim_2 (s : Finset (FamElimInrDepNilData n)) (y : Pt uniformOnInProof) (Z : matrixInProof_2 n → submoduleProjectiveVarieties) : matrixInProof_2 n → submoduleProjectiveVarieties
+def isTranscendenceBasisElim_2 (s : Finset (FamElimInrDepNilData n)) (y : Pt IntSeq) (Z : matrixInProof_2 n → IntVariableSeq) : matrixInProof_2 n → IntVariableSeq
   | (β, false) => if β ∈ s then Z (β, false) + y β.submatrixIdentity • Z (β, true) else Z (β, false)
   | (β, true) => Z (β, true)
 
-theorem emptyEqZ (y : Pt uniformOnInProof) (Z : matrixInProof_2 n → submoduleProjectiveVarieties) : isTranscendenceBasisElim_2 ∅ y Z = Z := by
+theorem emptyEqZ (y : Pt IntSeq) (Z : matrixInProof_2 n → IntVariableSeq) : isTranscendenceBasisElim_2 ∅ y Z = Z := by
   funext ⟨β, b⟩
   cases b <;> simp [isTranscendenceBasisElim_2]
 
-theorem univEqFinrankIdentity_2 (y : Pt uniformOnInProof) (Z : matrixInProof_2 n → submoduleProjectiveVarieties) : isTranscendenceBasisElim_2 Finset.univ y Z = finrankIdentity y Z := by
+theorem univEqFinrankIdentity_2 (y : Pt IntSeq) (Z : matrixInProof_2 n → IntVariableSeq) : isTranscendenceBasisElim_2 Finset.univ y Z = finrankIdentity y Z := by
   funext ⟨β, b⟩
   cases b <;> simp [isTranscendenceBasisElim_2, finrankIdentity]
 
-theorem insertIdentity_6 {s : Finset (FamElimInrDepNilData n)} {β : FamElimInrDepNilData n} (hβ : β ∉ s) (y : Pt uniformOnInProof) (Z : matrixInProof_2 n → submoduleProjectiveVarieties) :
+theorem insertIdentity_6 {s : Finset (FamElimInrDepNilData n)} {β : FamElimInrDepNilData n} (hβ : β ∉ s) (y : Pt IntSeq) (Z : matrixInProof_2 n → IntVariableSeq) :
     isTranscendenceBasisElim_2 (insert β s) y Z = MeasureRealNonnegMeasureRealMonoTheory.mvPolynomialDvdAeval (β, false) (β, true) (y β.submatrixIdentity) (isTranscendenceBasisElim_2 s y Z) := by
   funext ⟨α, b⟩
   cases b
@@ -43,7 +43,7 @@ theorem insertIdentity_6 {s : Finset (FamElimInrDepNilData n)} {β : FamElimInrD
     · simp [isTranscendenceBasisElim_2, MeasureRealNonnegMeasureRealMonoTheory.mvPolynomialDvdAeval, h]
   · simp [isTranscendenceBasisElim_2, MeasureRealNonnegMeasureRealMonoTheory.mvPolynomialDvdAeval]
 
-theorem finrankIdentityDep_3 {P : (matrixInProof_2 n → submoduleProjectiveVarieties) → Prop} {y : Pt uniformOnInProof} {Z : matrixInProof_2 n → submoduleProjectiveVarieties} (base : P Z)
+theorem finrankIdentityDep_3 {P : (matrixInProof_2 n → IntVariableSeq) → Prop} {y : Pt IntSeq} {Z : matrixInProof_2 n → IntVariableSeq} (base : P Z)
     (step : ∀ V β, P V → P (MeasureRealNonnegMeasureRealMonoTheory.mvPolynomialDvdAeval (β, false) (β, true) (y β.submatrixIdentity) V)) : P (finrankIdentity y Z) := by
   have key : ∀ s : Finset (FamElimInrDepNilData n), P (isTranscendenceBasisElim_2 s y Z) := by
     intro s
@@ -142,7 +142,7 @@ theorem elimIdentity_20 (hn : 0 < n) {s : FamElimInrDepNilData n → ℝ≥0} (h
 
 end Weights
 
-theorem aEqZero_7 {R : UltrafilterFilterAtTopUniformOnData} (W : ConeActMulActionDepthData R) {σ : Type} [Fintype σ] {Z : σ → submoduleProjectiveVarieties}
+theorem aEqZero_7 {R : UltrafilterFilterAtTopUniformOnData} (W : ConeActMulActionDepthData R) {σ : Type} [Fintype σ] {Z : σ → IntVariableSeq}
     (h : ConeActMulActionDepthData.FamImpl R Z)
     {a : σ × Fin R.n → ℝ≥0} (e : W.K Z a = 0) : a = 0 := by
   classical
@@ -180,25 +180,25 @@ theorem tendstoGtFilter_4 (t : ℝ) : Tendsto (fun i => t * R.J i / R.J i) (R.U 
   filter_upwards [(Ultralimits.UltrafilterFilterAtTopUniformOnData.tendstoFilter (R := R)).eventually_gt_atTop 0] with i hi
   rw [mul_div_assoc, div_self hi.ne', mul_one]
 
-theorem logEqZero : R.FilterLogCondition R.logInProof_17 ∧ R.logHeightLeFinrank_2 R.logInProof_17 = 0 := by
+theorem logEqZero : R.FilterLogCondition R.logInProof_17 ∧ R.scaledUltralimit R.logInProof_17 = 0 := by
   exact Ultralimits.UltrafilterFilterAtTopUniformOnData.tIdentity_2 (Eventually.of_forall fun _ => le_rfl) (by norm_num)
     tendstoGtLog_26
 
 theorem mulEqT {t : ℝ} (h0 : 0 < t) (h2 : t < 2) :
-    R.FilterLogCondition (fun i => t * R.J i) ∧ R.logHeightLeFinrank_2 (fun i => t * R.J i) = t := by
+    R.FilterLogCondition (fun i => t * R.J i) ∧ R.scaledUltralimit (fun i => t * R.J i) = t := by
   refine Ultralimits.UltrafilterFilterAtTopUniformOnData.tIdentity_2 ?_ h2 (tendstoGtFilter_4 t)
   filter_upwards [(tendstoGtLog_26 (R := R)).eventually (gt_mem_nhds h0),
     (Ultralimits.UltrafilterFilterAtTopUniformOnData.tendstoFilter (R := R)).eventually_gt_atTop 0] with i h1 hJImpl
   rw [div_lt_iff₀ hJImpl] at h1
   exact h1.le
 
-theorem tendstoGtLog_4 {u : uniformOnInProof} (h : R.FilterExpCondition_2 u) :
+theorem tendstoGtLog_4 {u : IntSeq} (h : R.FilterExpCondition_2 u) :
     Tendsto (fun i => Real.log (max 1 |(u i : ℝ)|) / R.J i)
-    (R.U : Filter ℕ) (𝓝 (R.logHeightLeFinrank_2 fun i => Real.log (max 1 |(u i : ℝ)|))) := by
+    (R.U : Filter ℕ) (𝓝 (R.scaledUltralimit fun i => Real.log (max 1 |(u i : ℝ)|))) := by
   obtain ⟨C, hC⟩ := h
   refine Ultralimits.UltrafilterFilterAtTopUniformOnData.tendstoFilter_2 (C := |C|) ?_
   filter_upwards [hC, (Ultralimits.UltrafilterFilterAtTopUniformOnData.tendstoFilter (R := R)).eventually_gt_atTop 0] with i hi hJImpl
-  have hAlgebraMapNeZero : 0 ≤ Real.log (max 1 |(u i : ℝ)|) := Real.log_nonneg (le_max_left _ _)
+  have argumentInProof_405 : 0 ≤ Real.log (max 1 |(u i : ℝ)|) := Real.log_nonneg (le_max_left _ _)
   have hl : Real.log (max 1 |(u i : ℝ)|) ≤ |C| * R.J i := by
     rcases le_total 1 |(u i : ℝ)| with h1 | h1
     · rw [max_eq_right h1]
@@ -206,14 +206,14 @@ theorem tendstoGtLog_4 {u : uniformOnInProof} (h : R.FilterExpCondition_2 u) :
             rw [Real.log_le_iff_le_exp (by linarith)]; exact hi
         _ ≤ |C| * R.J i := mul_le_mul_of_nonneg_right (le_abs_self C) hJImpl.le
     · rw [max_eq_left h1, Real.log_one]; positivity
-  rw [abs_div, abs_of_nonneg hAlgebraMapNeZero, abs_of_pos hJImpl, div_le_iff₀ hJImpl]
+  rw [abs_div, abs_of_nonneg argumentInProof_405, abs_of_pos hJImpl, div_le_iff₀ hJImpl]
   exact hl
 
 theorem tendstoGtLog_5 (c : ℤ) :
     Tendsto (fun i => Real.log (max 1 |(c : ℝ)|) / R.J i) (R.U : Filter ℕ) (𝓝 0) := by
   exact tendsto_const_nhds.div_atTop (Ultralimits.UltrafilterFilterAtTopUniformOnData.tendstoFilter (R := R))
 
-theorem expBound_21 {u : uniformOnInProof} {r t : ℝ}
+theorem expBound_21 {u : IntSeq} {r t : ℝ}
     (h : Tendsto (fun i => Real.log (max 1 |(u i : ℝ)|) / R.J i) (R.U : Filter ℕ) (𝓝 r))
     (ht : r < t) :
     ∀ᶠ i in (R.U : Filter ℕ), R.J i * |(u i : ℝ)| * Real.exp (R.logInProof_17 i) ≤ Real.exp (t * R.J i) := by
@@ -235,20 +235,20 @@ theorem expBound_21 {u : uniformOnInProof} {r t : ℝ}
         rw [Real.exp_add, Real.exp_add, Real.exp_log hJImpl, Real.exp_log hm]
     _ ≤ Real.exp (t * R.J i) := Real.exp_le_exp.2 (by linarith)
 
-theorem filterUpwardsExpBound {X : submoduleProjectiveVarieties} (h : R.MeasureUniformOnCondition X R.logInProof_17) (c : ℤ) : R.MatrixDerivationCondition ((c : uniformOnInProof) • X) := by
+theorem filterUpwardsExpBound {X : IntVariableSeq} (h : R.MeasureUniformOnCondition X R.logInProof_17) (c : ℤ) : R.MatrixDerivationCondition ((c : IntSeq) • X) := by
   intro ε hε
   refine MeasureRealNonnegMeasureRealMonoTheory.belowInProof_2 h.finitePlaceEqFinrank _ ?_
   filter_upwards [expBound_21 (u := fun _ => c) (tendstoGtLog_5 c) hε,
     (Ultralimits.UltrafilterFilterAtTopUniformOnData.tendstoFilter (R := R)).eventually_ge_atTop 1] with i hi hJImpl
-  have e : |((c : uniformOnInProof) i : ℝ)| = |(c : ℝ)| := by simp
+  have e : |((c : IntSeq) i : ℝ)| = |(c : ℝ)| := by simp
   rw [e]
   calc |(c : ℝ)| * Real.exp (R.logInProof_17 i) ≤ R.J i * |(c : ℝ)| * Real.exp (R.logInProof_17 i) := by
         rw [mul_assoc]; exact le_mul_of_one_le_left (by positivity) hJImpl
     _ ≤ _ := hi
 
-theorem prodGt_11 {σ : Type} [Fintype σ] {Z : σ → submoduleProjectiveVarieties} {z} (h : R.LocMeasureCondition_2 Z z)
+theorem prodGt_11 {σ : Type} [Fintype σ] {Z : σ → IntVariableSeq} {z} (h : R.LocMeasureCondition_2 Z z)
     {α γ : σ} (hNeInProof : γ ≠ α)
-    (u : uniformOnInProof) : R.FilterRealCondition fun i => fderivEqAdd (productUniformMeasure.map fun ω => (Z α i ω, (u • Z γ) i ω))
+    (u : IntSeq) : R.FilterRealCondition fun i => tvDist (productUniformMeasure.map fun ω => (Z α i ω, (u • Z γ) i ω))
       ((productUniformMeasure.map (Z α i)).prod (productUniformMeasure.map ((u • Z γ) i))) := by
   classical
   obtain ⟨hl, -, hn⟩ := h
@@ -275,12 +275,12 @@ theorem prodGt_11 {σ : Type} [Fintype σ] {Z : σ → submoduleProjectiveVariet
       ← Measure.map_map mm (measurable_pi_apply γ)]
     simp [Q, fa, Measure.pi_map_eval]
   rw [e1, e2, e3Impl]
-  have t1 : fderivEqAdd (P.map f) (Q.map f) ≤ fderivEqAdd P Q := ciSupLeMapMeasureRealApplyLe P Q f
-  have t2 : fderivEqAdd (Q.map fa) (P.map fa) ≤ fderivEqAdd Q P := ciSupLeMapMeasureRealApplyLe Q P fa
-  have t3Impl : fderivEqAdd (Q.map traceEqZero) (P.map traceEqZero) ≤ fderivEqAdd Q P := ciSupLeMapMeasureRealApplyLe Q P traceEqZero
+  have t1 : tvDist (P.map f) (Q.map f) ≤ tvDist P Q := ciSupLeMapMeasureRealApplyLe P Q f
+  have t2 : tvDist (Q.map fa) (P.map fa) ≤ tvDist Q P := ciSupLeMapMeasureRealApplyLe Q P fa
+  have t3Impl : tvDist (Q.map traceEqZero) (P.map traceEqZero) ≤ tvDist Q P := ciSupLeMapMeasureRealApplyLe Q P traceEqZero
   have univPiFinset := prodLeAdd (Q.map fa) (P.map fa) (Q.map traceEqZero) (P.map traceEqZero)
-  have ltOfLeOfNeSubAddCancel := addBound_17 (P.map f) (Q.map f) ((P.map fa).prod (P.map traceEqZero))
-  rw [e4] at t1 ltOfLeOfNeSubAddCancel
+  have argumentInProof_482 := addBound_17 (P.map f) (Q.map f) ((P.map fa).prod (P.map traceEqZero))
+  rw [e4] at t1 argumentInProof_482
   rw [absSubCommMeasureEq Q P] at t2 t3Impl
   linarith
 

@@ -11,8 +11,8 @@ open PureShimura.Lie (IntermediateFieldMatrixSubmoduleData FiniteDimensionalStar
 open PureShimura.Top (dualNumber KInProof submoduleInProof_22 SubfieldWittVectorCondition)
 variable {F G : Sc} {R r : ℕ} {D : Dt} {E E' : dualNumber} {A : ElimZeroCondition r}
 
-theorem existsIccRange (mv : Lie.IsAlgClosedCharZeroCondition_3) {n} {L : LieLattice n} {J} (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤) (j : J ∈ pts L) (valuationBound_23 : FiniteDimensionalStarCondition E') (cm : FiniteDimensionalStarCondition E) (le : E' ≤ E)
-    (hk : 3 ^ r * finrank ℚ E' ≤ finrank ℚ E) (F : P.FullImpl) (h : ∀ σ σ' : valuationSubringArithmeticAction, (∀ a ∈ E', σ a = σ' a) → P.μ σ = P.μ σ') :
+theorem existsIccRange (mv : Lie.IsAlgClosedCharZeroCondition_3) {n} {L : LieLattice n} {J} (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤) (j : J ∈ periodPoints L) (valuationBound_23 : FiniteDimensionalStarCondition E') (cm : FiniteDimensionalStarCondition E) (le : E' ≤ E)
+    (hk : 3 ^ r * finrank ℚ E' ≤ finrank ℚ E) (F : P.ConjugatesCommute) (h : ∀ σ σ' : valuationSubringArithmeticAction, (∀ a ∈ E', σ a = σ' a) → P.μ σ = P.μ σ') :
     ∃ (J' : _) (P' : IntermediateFieldMatrixSubmoduleData L J' E A ⊤), ∀ σ, TwoNegCondition A (P.μ σ) (P'.μ σ) ∧ ∀ ν, TwoNegCondition A (P.μ σ) ν → ∃ σ', P'.μ σ' = ν := by
   obtain ⟨f, hf⟩ : ∃ f : Fin (3 ^ r) → Fin r → ℤ, Set.Icc (-1) 1 ⊆ Set.range f :=
     ⟨fun i j => (finFunctionFinEquiv.symm i j).1 - 1, fun ν a => ⟨finFunctionFinEquiv fun j => ⟨(ν j + 1).toNat, by
@@ -37,7 +37,7 @@ theorem existsIccRange (mv : Lie.IsAlgClosedCharZeroCondition_3) {n} {L : LieLat
       rw [PullBindCondition.conj P σ _ fun _ _ => rfl]; exact negMemMemOfEqOfMemGt w)
     exact ⟨σ'.trans starRingAut, by rw [PullBindCondition.conj P' σ' _ fun _ _ => rfl, x, neg_neg]⟩
   · exact p σ ν s w
-theorem liePosOfNeZero (s : mvPowerSeries_3 D R) {J} (x : J ∈ pts D.L) (v : submoduleInProof_32 R J) : mvPowerSeries_3 ⟨_, D.L, J, x⟩ R := submoduleIff_6.2 ⟨(submoduleIff_6.1 s).1, v⟩
+theorem liePosOfNeZero (s : mvPowerSeries_3 D R) {J} (x : J ∈ periodPoints D.L) (v : submoduleInProof_32 R J) : mvPowerSeries_3 ⟨_, D.L, J, x⟩ R := submoduleIff_6.2 ⟨(submoduleIff_6.1 s).1, v⟩
 theorem lieInProof_87 (s : W.IsStarProjectionCondition D) : Lie.SubmoduleColIdentityCondition D.L := ⟨Nat.pos_of_ne_zero fun e => s.1 (funext fun i => (Fin.cast e i).elim0), s.2⟩
 theorem sym (matrixEqAeval : MatrixCondition_9) {n} {L : LieLattice n} {J} (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤) (y : ∀ σ, Lie.TwoNegCondition_2 A (P.μ σ)) {σ} (z : P.μ σ ≠ 0)
     (sumLeMul : ¬ Lie.Ab A (Set.range P.μ)) : Aᵀ = A ∧ 2 ≤ r := by
@@ -52,7 +52,7 @@ theorem existsMatrixCast (hc : PtsBijOnCondition) (m0 : Lie.IsAlgClosedCharZeroC
     (valuationBound_23 : FiniteDimensionalStarCondition E') (cm : FiniteDimensionalStarCondition E) (le : E' ≤ E) (h : 3 ^ r * finrank ℚ E' ≤ finrank ℚ E) :
     ∃ (D' : Dt) (φ : Matrix (Fin D'.n) (Fin D.n) ℤ), RankMatrixCondition D'.L D.L φ ∧ KInProof D D' (φ.map (Int.cast : ℤ → ℚ)) 0 ∧
       SubfieldWittVectorCondition D' (LinearMap.range (φ.map (Int.cast : ℤ → ℚ)).mulVecLin) ∧ mvPowerSeries_3 D' (F (F R)) ∧ subalgebraInProof_3 (F (F R)) (φ.map (Int.cast : ℤ → ℚ)) ∧
-      ∃ P' : IntermediateFieldMatrixSubmoduleData D'.L D'.y₀ E A ⊤, P'.FullImpl ∧ submoduleAddSubmonoid (F (F R)) P' ∧ ∀ σ, TwoNegCondition A (P.μ σ) (P'.μ σ) ∧ ∀ ν, TwoNegCondition A (P.μ σ) ν → ∃ σ', P'.μ σ' = ν := by
+      ∃ P' : IntermediateFieldMatrixSubmoduleData D'.L D'.y₀ E A ⊤, P'.ConjugatesCommute ∧ submoduleAddSubmonoid (F (F R)) P' ∧ ∀ σ, TwoNegCondition A (P.μ σ) (P'.μ σ) ∧ ∀ ν, TwoNegCondition A (P.μ σ) ν → ∃ σ', P'.μ σ' = ν := by
   obtain ⟨D₁, φ, s1, s2, a, b, c, Q, u, e, q⟩ := ext D E' r A P R s valuationBound_23 p E cm le f
   obtain ⟨J₀, P₀, y⟩ := existsIccRange m0 Q D₁.mem valuationBound_23 cm le h u fun σ σ' h => e ▸ neg_inj.1
     ((PullBindCondition.conj P σ (σ.trans starRingAut) fun _ _ => rfl).symm.trans (PullBindCondition.conj P σ' _ fun a b => congrArg star (h a b)))
@@ -65,7 +65,7 @@ theorem existsMatrixCast (hc : PtsBijOnCondition) (m0 : Lie.IsAlgClosedCharZeroC
   rintro _ ⟨ω, s, v, rfl⟩
   exact ⟨ω, s, _, ⟨v, rfl⟩, rfl⟩
 theorem subalgebraIdentity_26 (prodIdentity_2 : ContainsSpecialLinearTopCondition_2 F) {m : ℕ} {B H : Fin m → Dt} {ρ : ∀ j, Matrix (Fin (B j).n) (Fin D.n) ℚ} {α : ∀ j, Matrix (Fin (H j).n) (Fin (B j).n) ℚ}
-    (b : ContainsSpecialLinearImpl R) (l : m ≤ R) (h : ∀ j, D.Hom (B j) (ρ j)) (k : ∀ x, (∀ j, ρ j *ᵥ x = 0) → ∀ y ∈ D.X, ad D.L ℝ y *ᵥ isAdicCompleteIdeal x = 0)
+    (b : IsLarge R) (l : m ≤ R) (h : ∀ j, D.Hom (B j) (ρ j)) (k : ∀ x, (∀ j, ρ j *ᵥ x = 0) → ∀ y ∈ D.X, ad D.L ℝ y *ᵥ isAdicCompleteIdeal x = 0)
     (a : ∀ j, KInProof (B j) (H j) (α j) 0) (s : ∀ j, mvPowerSeries_3 (H j) R ∧ (B j).n ≤ R ∧ subalgebraInProof_3 R (α j) ∧ subalgebraInProof_3 R (ρ j)) : ∃ D' ι π γ, DsImpl D' H ι π ∧
       mvPowerSeries_3 D' (F^[3] R) ∧ (∀ j, subalgebraInProof_3 (F^[3] R) (π j) ∧ π j * γ = α j * ρ j) ∧ KInProof D D' γ 0 ∧ subalgebraInProof_3 (F^[3] R) γ := by
   obtain ⟨D', ι, π, d, s1, s2⟩ := prodIdentity_2 R m H b l fun j => (s j).1
@@ -129,25 +129,25 @@ theorem matrixIdentityDec (h : WithTopCondition F G) (hc : PtsBijOnCondition) (m
     subringInProof_5.mono (h.valuationBound_10 R 14) (mulMemNonunits g (b 13) (((Fintype.card_fin _).trans_le d1.2.1.1).trans (up g R 7 13)) ofNatCond (subringInProof_5.mono (up g R 7 13) mulLePow)),
     fun _ => AckLeAckLtAckRightTheory.subringCard ((b2Impl s.1).trans (h.valuationBound_10 R 0)), fun y _ => ?_⟩
   · rintro j _ ⟨x, rfl⟩
-    exact ⟨_, ⟨ι j *ᵥ x, rfl⟩, by rw [mulVecLin_apply, mulVecLin_apply, mulVec_mulVec, (c2 j).2, ← mulVec_mulVec, (d.smImpl j).productSubmodules]⟩
+    exact ⟨_, ⟨ι j *ᵥ x, rfl⟩, by rw [mulVecLin_apply, mulVecLin_apply, mulVec_mulVec, (c2 j).2, ← mulVec_mulVec, (d.smImpl j).leftInverse_mulVec]⟩
   · rw [add_zero, mulIdentity_4, ← mulVec_mulVec, LinearMap.range_eq_map, submoduleIdentity_3]
     exact ⟨_, yMemSubmodule, rfl⟩
 
-theorem valuationBoundLie (h : WithTopCondition F G) (l1 : SiegelModularVarieties.coefficientNormImpl) (on : SymplecticEmbeddingZilberPink.ForAllDataFrameCondition_2) (hc : PtsBijOnCondition) (c0 : Lie.SubringCharZeroCondition) (matrixEqAeval : MatrixCondition_9) (m0 : Lie.IsAlgClosedCharZeroCondition_3) (pj : MvPolynomialMulIdentityCondition F) (fullEqSingle : PtsCondition F)
-    (evalEqFderiv : SubringCharZeroCondition F) (mv : IsAlgClosedCharZeroCondition_3 F) (ext : PtsMatrixCondition F) (factorialBound : NumberFieldFinrankCondition_2 F) (natDegreeEqQ : PtsFullCondition F) : StarCondition_2 G := by
+theorem valuationBoundLie (h : WithTopCondition F G) (l1 : SiegelModularVarieties.ComplexStructureFacts) (on : SymplecticEmbeddingZilberPink.ForAllDataFrameCondition_2) (hc : PtsBijOnCondition) (c0 : Lie.SubringCharZeroCondition) (matrixEqAeval : MatrixCondition_9) (m0 : Lie.IsAlgClosedCharZeroCondition_3) (pj : MvPolynomialMulIdentityCondition F) (fullEqSingle : PtsCondition F)
+    (argumentInProof_463 : SubringCharZeroCondition F) (mv : IsAlgClosedCharZeroCondition_3 F) (ext : PtsMatrixCondition F) (factorialBound : NumberFieldFinrankCondition_2 F) (natDegreeEqQ : PtsFullCondition F) : StarCondition_2 G := by
   have g := h.1
   refine ⟨fun D R d s notBallCountable => ?_, fun D R d s ⟨_, _, ⟨c⟩⟩ => ?_⟩ <;> obtain ⟨J, x, E', r, A, valuationBound_23, P, y, p, v⟩ := fullEqSingle D R d (lieInProof_87 s) <;>
-    have x' := connectedComponentIn_subset _ _ x <;> have rangeMeasure : D.X = hermitianDomain D.L J := connectedComponentIn_eq x <;>
+    have x' := connectedComponentIn_subset _ _ x <;> have argumentInProof_501 : D.X = hermitianDomain D.L J := connectedComponentIn_eq x <;>
     have d1 := liePosOfNeZero (submoduleMono (le1Impl g R) d) x' v
   swap
-  · obtain ⟨k, k1Impl, m, m1, c', c1, c2, c3Impl⟩ := evalEqFderiv ⟨_, _, J, x'⟩ E' r A P _ d1 valuationBound_23 p ((c0 _ _ _ x' _ _ _ P valuationBound_23).2 ⟨_, _, connectedComponentInNonemptyIffMem l1 on c x⟩)
-    obtain ⟨τ, a, b⟩ := on k _ m _ J c' x' _ (rangeMeasure.le (mem_connectedComponentIn D.mem))
+  · obtain ⟨k, k1Impl, m, m1, c', c1, c2, c3Impl⟩ := argumentInProof_463 ⟨_, _, J, x'⟩ E' r A P _ d1 valuationBound_23 p ((c0 _ _ _ x' _ _ _ P valuationBound_23).2 ⟨_, _, connectedComponentInNonemptyIffMem l1 on c x⟩)
+    obtain ⟨τ, a, b⟩ := on k _ m _ J c' x' _ (argumentInProof_501.le (mem_connectedComponentIn D.mem))
     have l := h.valuationBound_10 R 2
     exact ⟨k, k1Impl.trans l, m, m1.trans l, { c' with τ₀ := τ, mem := a.1, ofRealIdentity := (((l1 k).1 τ a.1).2.2.2.2 _).2 b.symm },
       fun i => subringInProof_5.mono l (c1 i), fun i => subringInProof_5.mono l (c2 i), c3Impl.mono l⟩
   have b := containsSpecialLinear_2 g d.1
   obtain ⟨J0Impl, sumLeMul⟩ := not_or.1 fun h => notBallCountable (let ⟨g, m, ⟨c⟩⟩ := (c0 _ _ _ x' _ _ _ P valuationBound_23).1 h
-    ⟨g, m, connectedComponentInNonemptyIffMem l1 on c (rangeMeasure.le (mem_connectedComponentIn D.mem))⟩)
+    ⟨g, m, connectedComponentInNonemptyIffMem l1 on c (argumentInProof_501.le (mem_connectedComponentIn D.mem))⟩)
   obtain ⟨σ, z⟩ := valueNeZero_34 P x' J0Impl
   have t := sym matrixEqAeval P y z sumLeMul
   obtain ⟨q, ql, E, p1, p2, cm, submoduleZMod, sp, e⟩ := factorialBound (F R) {E'} _ (b 1) le_rfl (by simpa using ⟨valuationBound_23, p.1⟩)
@@ -164,14 +164,14 @@ theorem valuationBoundLie (h : WithTopCondition F G) (l1 : SiegelModularVarietie
       simpa using (smul_eq_zero.1 this.symm).resolve_right (PullBindCondition.evalIffFilter P' σ' i)), (posOfNeZeroMem P' D'.mem).2⟩
     (mulDistinct_8 P' D'.mem cm primeInProof (((b2Impl (b 1)).trans (Nat.le_mul_of_pos_right _ pairIdentity)).trans e))
     ⟨s1, _, mem_connectedComponentIn D'.mem, E, r, A, P', cm, primeInProof, t.1, t.2, s3Impl⟩
-  refine ⟨D', _, (isKillingDistinct D'.L ℤ).det.natAbs, le_trans (Int.ofNat_le.1 ((Int.natCast_natAbs _).trans_le (rBound_9 (submoduleDet g (b 7)
+  refine ⟨D', _, (killingMatrix D'.L ℤ).det.natAbs, le_trans (Int.ofNat_le.1 ((Int.natCast_natAbs _).trans_le (rBound_9 (submoduleDet g (b 7)
       (((Fintype.card_fin _).trans_le s1.2.1.1).trans (up g R 4 7)) (subringInProof_94 g (submoduleIff_6.1 s1).1))))) (h.valuationBound_10 R 8),
     SubmoduleForAllDataCondition.mono (h.valuationBound_10 R 4) ⟨linearMapRange_3 s2, f, E, ⟨s1, s3Impl.1, submoduleInProof_286 P' cm ⟨primeInProof, t.1, t.2, σ', o ▸ z⟩, fun _ σ ν v => (w σ).2 ν (mulVecAddAbel (w σ).1 v),
       fun _ => s3Impl⟩, q, ql.trans (up g R 2 4), p1, p2, fun ν n1 n2Impl g g1 g2 => sp ν n1 n2Impl g g1 (g2.trans
         (((LinearMap.finrank_range_le _).trans_eq (finrank_fin_fun ℚ)).trans d1.2.1.1))⟩,
     ⟨y', t', m, ϱ, ψ, a', z', e', dt.mono (h.valuationBound_10 R 5)⟩, ⟨⟨1, one_pos, le_rfl, fun i j => by simp⟩,
       (LinearMap.finrank_range_of_inj i).trans (finrank_fin_fun ℚ), l.lie,
-      fun y h => (congrArg (· ∈ D'.X) (add_zero _)).mp (l.mem y (rangeMeasure.le h)), by simp, f.2.trans (Submodule.span_mono ?_)⟩, subringInProof_5.mono (h.valuationBound_10 R 4) s2⟩
+      fun y h => (congrArg (· ∈ D'.X) (add_zero _)).mp (l.mem y (argumentInProof_501.le h)), by simp, f.2.trans (Submodule.span_mono ?_)⟩, subringInProof_5.mono (h.valuationBound_10 R 4) s2⟩
   rintro _ ⟨ω, c, _, ⟨v, rfl⟩, rfl⟩
   exact ⟨ω, v, c, rfl⟩
 end PureShimuraBounds.ComplexityBounds

@@ -3,7 +3,7 @@ import P.PointedCurveHeights.CurvesDiscsAndForms.IsForm
 
 open Set Filter Topology Metric
 
-namespace Arithmetic.MilnorWood.GenusImpl
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms
 
 theorem IdealMvPolynomialCutMoveData.congr {g N : ℕ} {e : ℤ} {C C₁ D : ℂ → MvPolynomialPolynomialConstBallData ℂ g} (h : IdealMvPolynomialCutMoveData C N e D)
     (hc : ∀ᶠ s in 𝓝[≠] (0 : ℂ), C₁ s = C s) : IdealMvPolynomialCutMoveData C₁ N e D := by
@@ -21,12 +21,12 @@ theorem IdealMvPolynomialCutMoveData.congr {g N : ℕ} {e : ℤ} {C C₁ D : ℂ
   · rw [key s hs s.ne_zero]
     exact hiso s (hs.trans_le (min_le_left _ _))
 
-theorem effectiveForm_17 {X : Type} [TopologicalSpace X] {n : ℕ} {U : SpaceMvPolynomialIsCoveringMapOnData X n} {β β' : X → ℝ} (h : U.EffectiveFormImpl β)
-    (he : ∀ x ∈ U.Ω, β x = β' x) : U.EffectiveFormImpl β' := by
+theorem effectiveForm_17 {X : Type} [TopologicalSpace X] {n : ℕ} {U : SpaceMvPolynomialIsCoveringMapOnData X n} {β β' : X → ℝ} (h : U.IsEffective β)
+    (he : ∀ x ∈ U.Ω, β x = β' x) : U.IsEffective β' := by
   obtain ⟨k, hk, f, ⟨h1, h2, c, h3⟩, h0⟩ := h
   exact ⟨k, hk, f, ⟨h1, h2, c, fun x hx => by simpa only [Pi.smul_apply, he x hx] using h3 x hx⟩, h0⟩
 
-theorem effectiveForm_16 {X : Type} [TopologicalSpace X] {U : SpaceMvPolynomialIsCoveringMapOnData X 0} (hU : U.IsConnectedCondition) (β : X → ℝ) : U.EffectiveFormImpl β := by
+theorem effectiveForm_16 {X : Type} [TopologicalSpace X] {U : SpaceMvPolynomialIsCoveringMapOnData X 0} (hU : U.IsConnectedCondition) (β : X → ℝ) : U.IsEffective β := by
   obtain ⟨x₀, hx₀⟩ := hU.2.nonempty
   have hf : U.Ω.Finite := (hU.1.2.2.2 0).subset fun x hx => ⟨hx, Subsingleton.elim _ _⟩
   obtain ⟨c, hc⟩ := (hf.image fun x => Real.exp (-β x)).bddAbove
@@ -84,7 +84,7 @@ theorem hformHC (bGt : ModelCondition) (constantInProof : IsAdmissibleNotInPrime
     ⟨fun x => if x ∈ U.Ω then C x else C x₀, fun x hx => if_pos hx, fun x => by
       by_cases hx : x ∈ U.Ω
       exacts [⟨x, hx, if_pos hx⟩, ⟨x₀, hx₀, if_neg hx⟩]⟩
-  have evalEqZero_3 : TopologicalSpacePosFibreData U C' S₀ ψ := by
+  have argumentInProof_464 : TopologicalSpacePosFibreData U C' S₀ ψ := by
     refine ⟨hg, fun x => ?_, fun j w => (bGt.detIdentityZeroLeOne n X U hU.1).2.2.1 _ _ (hmodImpl j w) fun x hx => ?_, hψ,
       fun σ hσ => ?_⟩
     · obtain ⟨y, hy, e⟩ := hallImpl x
@@ -97,10 +97,10 @@ theorem hformHC (bGt : ModelCondition) (constantInProof : IsAdmissibleNotInPrime
   · cases n with
     | zero => exact effectiveForm_16 hU _
     | succ n =>
-      refine effectiveForm_17 (factorialBound n g _ X U C' S₀ ψ _ hU evalEqZero_3 (rangeIccSmall constantInProof evalEqZero_3) ε hε) fun x hx => ?_
+      refine effectiveForm_17 (factorialBound n g _ X U C' S₀ ψ _ hU argumentInProof_464 (rangeIccSmall constantInProof argumentInProof_464) ε hε) fun x hx => ?_
       rw [Nat.cast_smul_eq_nsmul]
       simp only [Pi.add_apply, Pi.sub_apply, expEqLog_3, hC' x hx]
   · rintro rfl hle -
-    exact ⟨C' x₀, fun x hx => hC' x hx ▸ normLePadicAlgCl g X U C' S₀ ψ hU evalEqZero_3 hle x hx x₀ hx₀⟩
+    exact ⟨C' x₀, fun x hx => hC' x hx ▸ normLePadicAlgCl g X U C' S₀ ψ hU argumentInProof_464 hle x hx x₀ hx₀⟩
 
-end Arithmetic.MilnorWood.GenusImpl
+end Arithmetic.MilnorWood.PointedCurveNormalForms

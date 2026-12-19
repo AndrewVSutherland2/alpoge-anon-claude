@@ -75,17 +75,17 @@ theorem submoduleCard_6 : ArithmeticConditionTypCondition_2 := by
     push_cast
     gcongr
     exact_mod_cast hσ
-  suffices mvPolynomialDvdAeval : ∀ {B : Type} [Fintype B] (top bot : B → σ) (c : B → K.C → ℤ), SubmoduleLiftCondition top bot → (∀ β, K.realInProof_2 ≤ z (bot β)) →
+  suffices argumentInProof_489 : ∀ {B : Type} [Fintype B] (top bot : B → σ) (c : B → K.C → ℤ), SubmoduleLiftCondition top bot → (∀ β, K.realInProof_2 ≤ z (bot β)) →
       (∀ β I, |(c β I : ℝ)| * Real.exp (z (bot β) + K.realInProof_2) ≤ Real.exp (z (top β) - K.existsMvPolynomialAeval I)) →
-      ∃ g : subgroupEquiv, subalgebraMvPolynomial (submoduleInProof_21 g Z) (eNNRealIdentity (topBot_2 top bot c) Z) (K.π / (K.Q : ℝ) ^ 20) by
+      ∃ g : mixedRenamingGroup, subalgebraMvPolynomial (submoduleInProof_21 g Z) (eNNRealIdentity (topBot_2 top bot c) Z) (K.π / (K.Q : ℝ) ^ 20) by
     refine ⟨fun _ i hi => (hfam Z (K.filterInProof_4 z) i hZImpl (fun _ => le_max_left _ _) ?_ hi).1, fun α γ u hαγ hγ hu => ?_,
-      fun top bot c hs hz hc => (mvPolynomialDvdAeval top bot c hs hz hc).imp fun _ hg => hg.trans (powBoundInProof_370 hK)⟩
+      fun top bot c hs hz hc => (argumentInProof_489 top bot c hs hz hc).imp fun _ hg => hg.trans (powBoundInProof_370 hK)⟩
     · rw [cardIdentity_58]
       exact Nat.mul_le_mul_right _ (hσ.trans (Nat.pow_le_pow_right (by linarith [hK.hLe_4]) (by norm_num)))
     · have he : topBot_2 (fun _ : Unit => α) (fun _ => γ) (fun _ => (Pi.single ∅ u : K.C → ℤ)) = updateTopUpdate (updateTop α γ u) := by
         funext v ⟨a, I⟩
         by_cases hI : I = ∅ <;> by_cases hl : a = α <;> simp [topBot_2, updateTopUpdate, updateTop, hI, hl, eq_comm (a := α)]
-      refine he ▸ mvPolynomialDvdAeval _ _ _ ⟨fun _ _ _ => rfl, fun _ _ => hαγ⟩ (fun _ => hγ) fun _ I => ?_
+      refine he ▸ argumentInProof_489 _ _ _ ⟨fun _ _ _ => rfl, fun _ _ => hαγ⟩ (fun _ => hγ) fun _ I => ?_
       by_cases hI : I = ∅
       · simpa [hI, RealDepData.existsMvPolynomialAeval] using hu
       · simpa [hI] using (Real.exp_pos _).le

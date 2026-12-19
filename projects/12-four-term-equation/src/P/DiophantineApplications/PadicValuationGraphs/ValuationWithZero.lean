@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.PadicValuationGraphs
 
-open Classical Arithmetic.FourTermSeventhPowers Polynomial IntermediateField Module
+open Classical Arithmetic.ValuationComplexes Polynomial IntermediateField Module
 
 namespace unfoldModel
 
@@ -790,16 +790,16 @@ theorem iNeValuation_2 {k L : Type} [Field k] [Field L] [Algebra k L]
     · intro i j hij hyi hyjImpl heq
       have hgi : (g i : L) ≠ 0 := left_ne_zero_of_mul hyi
       have hgjImpl : (g j : L) ≠ 0 := left_ne_zero_of_mul hyjImpl
-      obtain ⟨scaledDifferentialMinor, subringInProof_24, hi⟩ := valuationIdentity_173 P hk ht _ (g i).2 hgi
+      obtain ⟨auxTerm, subringInProof_24, hi⟩ := valuationIdentity_173 P hk ht _ (g i).2 hgi
       obtain ⟨measurableGtMvPolynomial, matrixCons, hj⟩ := valuationIdentity_173 P hk ht _ (g j).2 hgjImpl
       rw [map_mul, map_mul] at heq
-      apply hcon i j hij (subringInProof_24 + measurableGtMvPolynomial) (matrixCons + scaledDifferentialMinor)
+      apply hcon i j hij (subringInProof_24 + measurableGtMvPolynomial) (matrixCons + auxTerm)
       calc v (x i) * v t ^ (subringInProof_24 + measurableGtMvPolynomial)
-          = v (x i) * (v (g i : L) * v t ^ scaledDifferentialMinor) * v t ^ measurableGtMvPolynomial := by rw [hi, pow_add, mul_assoc]
-        _ = (v (g i : L) * v (x i)) * (v t ^ scaledDifferentialMinor * v t ^ measurableGtMvPolynomial) := by ac_rfl
-        _ = (v (g j : L) * v (x j)) * (v t ^ scaledDifferentialMinor * v t ^ measurableGtMvPolynomial) := by rw [heq]
-        _ = v (x j) * (v (g j : L) * v t ^ measurableGtMvPolynomial) * v t ^ scaledDifferentialMinor := by ac_rfl
-        _ = v (x j) * v t ^ (matrixCons + scaledDifferentialMinor) := by rw [hj, pow_add, mul_assoc]
+          = v (x i) * (v (g i : L) * v t ^ auxTerm) * v t ^ measurableGtMvPolynomial := by rw [hi, pow_add, mul_assoc]
+        _ = (v (g i : L) * v (x i)) * (v t ^ auxTerm * v t ^ measurableGtMvPolynomial) := by ac_rfl
+        _ = (v (g j : L) * v (x j)) * (v t ^ auxTerm * v t ^ measurableGtMvPolynomial) := by rw [heq]
+        _ = v (x j) * (v (g j : L) * v t ^ measurableGtMvPolynomial) * v t ^ auxTerm := by ac_rfl
+        _ = v (x j) * v t ^ (matrixCons + auxTerm) := by rw [hj, pow_add, mul_assoc]
     · exact hg
   have := hli.fintype_card_le_finrank
   rw [Fintype.card_fin] at this
@@ -857,13 +857,13 @@ theorem powLeC_3 {Γ : Type} [LinearOrderedCommGroupWithZero Γ] {γ c : Γ}
 
 theorem valuationBound_143 {k L : Type} [Field k] [Field L] [Algebra k L]
     (P : ValuationSubring L) (hk : ∀ c : k, algebraMap k L c ∈ P) {t : L} (ht0Impl : t ≠ 0)
-    (ht : P.valuation t < 1) [FiniteDimensional k⟮t⟯ L] (f : L) (rEqZero : f ≠ 0)
+    (ht : P.valuation t < 1) [FiniteDimensional k⟮t⟯ L] (f : L) (argumentInProof_438 : f ≠ 0)
     (hf : P.valuation f < 1) : ∃ N : ℕ, P.valuation t ^ N ≤ P.valuation f := by
   obtain ⟨i, j, hij, m, n, h⟩ :=
-    iNeValuation_2 P hk ht (fun i => f ^ (i : ℕ)) (fun i => pow_ne_zero _ rEqZero)
+    iNeValuation_2 P hk ht (fun i => f ^ (i : ℕ)) (fun i => pow_ne_zero _ argumentInProof_438)
   simp only [map_pow] at h
   have hγ : 0 < P.valuation t := zero_lt_iff.2 ((Valuation.ne_zero_iff _).2 ht0Impl)
-  have hc : 0 < P.valuation f := zero_lt_iff.2 ((Valuation.ne_zero_iff _).2 rEqZero)
+  have hc : 0 < P.valuation f := zero_lt_iff.2 ((Valuation.ne_zero_iff _).2 argumentInProof_438)
   rcases lt_or_gt_of_ne (Fin.val_injective.ne hij) with hlt | hlt
   · exact powLeC_3 hγ ht.le hc hf hlt h
   · exact powLeC_3 hγ ht.le hc hf hlt h.symm
@@ -896,11 +896,11 @@ theorem valueGroupEqValuation_8 {k L : Type} [Field k] [Field L] [Algebra k L]
 
 theorem valuationBound_107 {L : Type} [Field L] (P : ValuationSubring L) {t π : L}
     (hfin : {a : P.ValueGroup | ∃ f : L, P.valuation f = a ∧ P.valuation t ≤ a ∧ a < 1}.Finite)
-    (hValueNeZero : 0 < P.valuation π) (primrecSuccPolynomial : P.valuation π < 1) :
+    (argumentInProof_428 : 0 < P.valuation π) (primrecSuccPolynomial : P.valuation π < 1) :
     ∃ M : ℕ, P.valuation π ^ M ≤ P.valuation t := by
   by_contra hcon
   push Not at hcon
-  have hanti := pow_right_strictAnti₀ hValueNeZero primrecSuccPolynomial
+  have hanti := pow_right_strictAnti₀ argumentInProof_428 primrecSuccPolynomial
   apply Set.infinite_range_of_injective (f := fun M : ℕ => P.valuation π ^ (M + 1))
     (hanti.injective.comp (add_left_injective 1))
   apply hfin.subset
@@ -910,7 +910,7 @@ theorem valuationBound_107 {L : Type} [Field L] (P : ValuationSubring L) {t π :
   simpa using this
 
 theorem valuationIdentity_154 {L : Type} [Field L] (P : ValuationSubring L) {t π : L}
-    (hValuationBound_3 : P.valuation t ≤ P.valuation π) (hValueNeZero : 0 < P.valuation π)
+    (hValuationBound_3 : P.valuation t ≤ P.valuation π) (argumentInProof_428 : 0 < P.valuation π)
     (hmax : ∀ f : L, P.valuation t ≤ P.valuation f → P.valuation f < 1 →
       P.valuation f ≤ P.valuation π) (K : ℕ) :
     ∀ f : L, P.valuation π ^ K ≤ P.valuation f → P.valuation f < 1 →
@@ -925,9 +925,9 @@ theorem valuationIdentity_154 {L : Type} [Field L] (P : ValuationSubring L) {t �
     by_cases hfπ : P.valuation π ≤ P.valuation f
     · exact ⟨1, by rw [pow_one]; exact le_antisymm (hmax f (hValuationBound_3.trans hfπ) hf1) hfπ⟩
     · push Not at hfπ
-      have hValuationDistinct_4 : π ≠ 0 := (Valuation.ne_zero_iff _).1 hValueNeZero.ne'
-      obtain ⟨n, hn⟩ := ih (f / π) (by rw [map_div₀, le_div_iff₀ hValueNeZero, ← pow_succ]; exact hK)
-        (by rw [map_div₀, div_lt_one₀ hValueNeZero]; exact hfπ)
+      have hValuationDistinct_4 : π ≠ 0 := (Valuation.ne_zero_iff _).1 argumentInProof_428.ne'
+      obtain ⟨n, hn⟩ := ih (f / π) (by rw [map_div₀, le_div_iff₀ argumentInProof_428, ← pow_succ]; exact hK)
+        (by rw [map_div₀, div_lt_one₀ argumentInProof_428]; exact hfπ)
       refine ⟨n + 1, ?_⟩
       have e : f = f / π * π := (div_mul_cancel₀ f hValuationDistinct_4).symm
       rw [e, map_mul, hn, pow_succ]
@@ -995,32 +995,32 @@ theorem valuationEqOne_216 {K F : Type} [Field K] [IsAlgClosed K] [CharZero K] [
   obtain ⟨a, ⟨π, hMvPolynomial_3, hValuationBound_3, primrecSuccPolynomial⟩, hmax⟩ := Set.exists_max_image _ id
     (valueGroupEqValuation_8 V hk ht0Impl ht) ⟨V.valuation t, t, rfl, le_rfl, ht⟩
   subst hMvPolynomial_3
-  have hValueNeZero : 0 < V.valuation π := hγ.trans_le hValuationBound_3
+  have argumentInProof_428 : 0 < V.valuation π := hγ.trans_le hValuationBound_3
   have hmax' : ∀ f : F, V.valuation t ≤ V.valuation f → V.valuation f < 1 →
       V.valuation f ≤ V.valuation π := fun f h1 h2 => hmax _ ⟨f, rfl, h1, h2⟩
-  obtain ⟨M, hM⟩ := valuationBound_107 V (valueGroupEqValuation_8 V hk ht0Impl ht) hValueNeZero primrecSuccPolynomial
+  obtain ⟨M, hM⟩ := valuationBound_107 V (valueGroupEqValuation_8 V hk ht0Impl ht) argumentInProof_428 primrecSuccPolynomial
   have hlowImpl : ∀ f : F, f ≠ 0 → V.valuation f < 1 →
       ∃ n : ℕ, V.valuation f = V.valuation π ^ n := by
-    intro f rEqZero hf1
-    obtain ⟨N, hN⟩ := valuationBound_143 V hk ht0Impl ht f rEqZero hf1
-    apply valuationIdentity_154 V hValuationBound_3 hValueNeZero hmax' (M * N) f _ hf1
+    intro f argumentInProof_438 hf1
+    obtain ⟨N, hN⟩ := valuationBound_143 V hk ht0Impl ht f argumentInProof_438 hf1
+    apply valuationIdentity_154 V hValuationBound_3 argumentInProof_428 hmax' (M * N) f _ hf1
     calc V.valuation π ^ (M * N) = (V.valuation π ^ M) ^ N := pow_mul _ _ _
       _ ≤ V.valuation t ^ N := pow_le_pow_left' hM N
       _ ≤ V.valuation f := hN
-  refine ⟨π, (Valuation.ne_zero_iff _).1 hValueNeZero.ne', primrecSuccPolynomial, ?_⟩
-  intro f rEqZero
+  refine ⟨π, (Valuation.ne_zero_iff _).1 argumentInProof_428.ne', primrecSuccPolynomial, ?_⟩
+  intro f argumentInProof_438
   rcases lt_trichotomy (V.valuation f) 1 with h | h | h
-  · obtain ⟨n, hn⟩ := hlowImpl f rEqZero h
+  · obtain ⟨n, hn⟩ := hlowImpl f argumentInProof_438 h
     refine ⟨-(n : ℤ), ?_⟩
-    rw [map_mul, map_zpow₀, hn, zpow_neg, zpow_natCast, mul_inv_cancel₀ (pow_ne_zero _ hValueNeZero.ne')]
+    rw [map_mul, map_zpow₀, hn, zpow_neg, zpow_natCast, mul_inv_cancel₀ (pow_ne_zero _ argumentInProof_428.ne')]
   · exact ⟨0, by rw [zpow_zero, mul_one, h]⟩
   · have hf' : V.valuation f⁻¹ < 1 := by
       rw [map_inv₀]
       exact inv_lt_one_of_one_lt₀ h
-    obtain ⟨n, hn⟩ := hlowImpl f⁻¹ (inv_ne_zero rEqZero) hf'
+    obtain ⟨n, hn⟩ := hlowImpl f⁻¹ (inv_ne_zero argumentInProof_438) hf'
     refine ⟨n, ?_⟩
     rw [map_inv₀] at hn
-    rw [map_mul, map_zpow₀, zpow_natCast, ← hn, mul_inv_cancel₀ ((Valuation.ne_zero_iff _).2 rEqZero)]
+    rw [map_mul, map_zpow₀, zpow_natCast, ← hn, mul_inv_cancel₀ ((Valuation.ne_zero_iff _).2 argumentInProof_438)]
 
 def toFunToLex_8 : ℤ →+ ℝ ×ₗ ℤ where
   toFun n := toLex ((0 : ℝ), n)
@@ -1053,16 +1053,16 @@ theorem strictMonoInProof_4 : StrictMono withZeroMultiplicative_7 := by
 
 theorem monotoneInProof_66 : Monotone withZeroMultiplicative_7 := strictMonoInProof_4.monotone
 
-theorem valueEqZero_897 (x : WithZero (Multiplicative ℤ)) : logLeNatAbs (withZeroMultiplicative_7 x) = 0 := by
+theorem valueEqZero_897 (x : WithZero (Multiplicative ℤ)) : logSize (withZeroMultiplicative_7 x) = 0 := by
   rcases eq_or_ne x 0 with rfl | hx
-  · simp [logLeNatAbs]
+  · simp [logSize]
   obtain ⟨a, rfl⟩ := WithZero.ne_zero_iff_exists.1 hx
   simp only [withZeroMultiplicative_7, WithZero.map'_coe]
-  rw [logLeNatAbs, dif_neg WithZero.coe_ne_zero, WithZero.unzero_coe]
+  rw [logSize, dif_neg WithZero.coe_ne_zero, WithZero.unzero_coe]
   rfl
 
-theorem primrecSuccIdentity_202 (k : ℤ) : primrecSucc (withZeroMultiplicative_7 (WithZero.exp k)) = -k := by
-  rw [withZeroEqMultiplicative_3, primrecSucc, dif_neg WithZero.coe_ne_zero, WithZero.unzero_coe]
+theorem primrecSuccIdentity_202 (k : ℤ) : ord (withZeroMultiplicative_7 (WithZero.exp k)) = -k := by
+  rw [withZeroEqMultiplicative_3, ord, dif_neg WithZero.coe_ne_zero, WithZero.unzero_coe]
   rfl
 
 theorem iffMapOneStrictMono {x : WithZero (Multiplicative ℤ)} :
@@ -1081,42 +1081,42 @@ theorem valuationIdentity_127 {F : Type} [Field F] (V : ValuationSubring F) (π 
   rw [unfoldModel_2, dif_neg ha, zpow_neg]
   exact eq_inv_of_mul_eq_one_left h
 
-theorem valuationIff_66 {F : Type} [Field F] (V : ValuationSubring F) {π : F} (hValueNeZero : π ≠ 0)
+theorem valuationIff_66 {F : Type} [Field F] (V : ValuationSubring F) {π : F} (argumentInProof_428 : π ≠ 0)
     (hπ : V.valuation π < 1) (i k : ℤ) :
     V.valuation π ^ i ≤ V.valuation π ^ k ↔ k ≤ i :=
-  zpow_le_zpow_iff_right_of_lt_one₀ (zero_lt_iff.2 ((Valuation.ne_zero_iff _).2 hValueNeZero)) hπ
+  zpow_le_zpow_iff_right_of_lt_one₀ (zero_lt_iff.2 ((Valuation.ne_zero_iff _).2 argumentInProof_428)) hπ
 
-theorem valuationIdentityValuationIffEq {F : Type} [Field F] (V : ValuationSubring F) {π : F} (hValueNeZero : π ≠ 0)
+theorem valuationIdentityValuationIffEq {F : Type} [Field F] (V : ValuationSubring F) {π : F} (argumentInProof_428 : π ≠ 0)
     (hπ : V.valuation π < 1) (hu : ∀ a : F, a ≠ 0 → ∃ n : ℤ, V.valuation (a * π ^ n) = 1)
     {a : F} (ha : a ≠ 0) {k : ℤ} (hk : V.valuation a = V.valuation π ^ k) :
     unfoldModel_2 V π hu a = -k := by
   rw [valuationIdentity_127 V π hu ha] at hk
-  have h1 := (valuationIff_66 V hValueNeZero hπ _ _).1 hk.le
-  have h2 := (valuationIff_66 V hValueNeZero hπ _ _).1 hk.ge
+  have h1 := (valuationIff_66 V argumentInProof_428 hπ _ _).1 hk.le
+  have h2 := (valuationIff_66 V argumentInProof_428 hπ _ _).1 hk.ge
   omega
 
-theorem valuationIff_64 {F : Type} [Field F] (V : ValuationSubring F) {π : F} (hValueNeZero : π ≠ 0)
+theorem valuationIff_64 {F : Type} [Field F] (V : ValuationSubring F) {π : F} (argumentInProof_428 : π ≠ 0)
     (hπ : V.valuation π < 1) (hu : ∀ a : F, a ≠ 0 → ∃ n : ℤ, V.valuation (a * π ^ n) = 1)
     {a b : F} (ha : a ≠ 0) (hb : b ≠ 0) :
     V.valuation a ≤ V.valuation b ↔ unfoldModel_2 V π hu a ≤ unfoldModel_2 V π hu b := by
-  rw [valuationIdentity_127 V π hu ha, valuationIdentity_127 V π hu hb, valuationIff_66 V hValueNeZero hπ]
+  rw [valuationIdentity_127 V π hu ha, valuationIdentity_127 V π hu hb, valuationIff_66 V argumentInProof_428 hπ]
   exact neg_le_neg_iff
 
-theorem valueEqZero_1258 {F : Type} [Field F] (V : ValuationSubring F) {π : F} (hValueNeZero : π ≠ 0)
+theorem valueEqZero_1258 {F : Type} [Field F] (V : ValuationSubring F) {π : F} (argumentInProof_428 : π ≠ 0)
     (hπ : V.valuation π < 1) (hu : ∀ a : F, a ≠ 0 → ∃ n : ℤ, V.valuation (a * π ^ n) = 1) :
     unfoldModel_2 V π hu 1 = 0 := by
   have h : V.valuation 1 = V.valuation π ^ (0 : ℤ) := by rw [map_one, zpow_zero]
-  rw [valuationIdentityValuationIffEq V hValueNeZero hπ hu one_ne_zero h, neg_zero]
+  rw [valuationIdentityValuationIffEq V argumentInProof_428 hπ hu one_ne_zero h, neg_zero]
 
-theorem mulEqAdd_153 {F : Type} [Field F] (V : ValuationSubring F) {π : F} (hValueNeZero : π ≠ 0)
+theorem mulEqAdd_153 {F : Type} [Field F] (V : ValuationSubring F) {π : F} (argumentInProof_428 : π ≠ 0)
     (hπ : V.valuation π < 1) (hu : ∀ a : F, a ≠ 0 → ∃ n : ℤ, V.valuation (a * π ^ n) = 1)
     {a b : F} (ha : a ≠ 0) (hb : b ≠ 0) :
     unfoldModel_2 V π hu (a * b) = unfoldModel_2 V π hu a + unfoldModel_2 V π hu b := by
-  have hg : V.valuation π ≠ 0 := (Valuation.ne_zero_iff _).2 hValueNeZero
+  have hg : V.valuation π ≠ 0 := (Valuation.ne_zero_iff _).2 argumentInProof_428
   have h : V.valuation (a * b) = V.valuation π ^
       (-unfoldModel_2 V π hu a + -unfoldModel_2 V π hu b) := by
     rw [map_mul, zpow_add₀ hg, ← valuationIdentity_127 V π hu ha, ← valuationIdentity_127 V π hu hb]
-  rw [valuationIdentityValuationIffEq V hValueNeZero hπ hu (mul_ne_zero ha hb) h]
+  rw [valuationIdentityValuationIffEq V argumentInProof_428 hπ hu (mul_ne_zero ha hb) h]
   omega
 
 def withZeroMultiplicative_10 {F : Type} [Field F] (V : ValuationSubring F) (π : F)
@@ -1124,14 +1124,14 @@ def withZeroMultiplicative_10 {F : Type} [Field F] (V : ValuationSubring F) (π 
     WithZero (Multiplicative ℤ) :=
   if a = 0 then 0 else WithZero.exp (unfoldModel_2 V π hu a)
 
-def valuationWithZero_2 {F : Type} [Field F] (V : ValuationSubring F) {π : F} (hValueNeZero : π ≠ 0)
+def valuationWithZero_2 {F : Type} [Field F] (V : ValuationSubring F) {π : F} (argumentInProof_428 : π ≠ 0)
     (hπ : V.valuation π < 1) (hu : ∀ a : F, a ≠ 0 → ∃ n : ℤ, V.valuation (a * π ^ n) = 1) :
     Valuation F (WithZero (Multiplicative ℤ)) where
   toFun := withZeroMultiplicative_10 V π hu
   map_zero' := by simp [withZeroMultiplicative_10]
   map_one' := by
     show withZeroMultiplicative_10 V π hu 1 = 1
-    rw [withZeroMultiplicative_10, if_neg one_ne_zero, valueEqZero_1258 V hValueNeZero hπ hu, WithZero.exp_zero]
+    rw [withZeroMultiplicative_10, if_neg one_ne_zero, valueEqZero_1258 V argumentInProof_428 hπ hu, WithZero.exp_zero]
   map_mul' a b := by
     show withZeroMultiplicative_10 V π hu (a * b) = withZeroMultiplicative_10 V π hu a * withZeroMultiplicative_10 V π hu b
     by_cases ha : a = 0
@@ -1139,7 +1139,7 @@ def valuationWithZero_2 {F : Type} [Field F] (V : ValuationSubring F) {π : F} (
     by_cases hb : b = 0
     · simp [withZeroMultiplicative_10, hb]
     rw [withZeroMultiplicative_10, withZeroMultiplicative_10, withZeroMultiplicative_10, if_neg (mul_ne_zero ha hb), if_neg ha,
-      if_neg hb, mulEqAdd_153 V hValueNeZero hπ hu ha hb, WithZero.exp_add]
+      if_neg hb, mulEqAdd_153 V argumentInProof_428 hπ hu ha hb, WithZero.exp_add]
   map_add_le_max' a b := by
     show withZeroMultiplicative_10 V π hu (a + b) ≤ max (withZeroMultiplicative_10 V π hu a) (withZeroMultiplicative_10 V π hu b)
     by_cases ha : a = 0
@@ -1152,26 +1152,26 @@ def valuationWithZero_2 {F : Type} [Field F] (V : ValuationSubring F) {π : F} (
     rw [withZeroMultiplicative_10, withZeroMultiplicative_10, withZeroMultiplicative_10, if_neg ha, if_neg hb, if_neg hab]
     rcases le_max_iff.1 (V.valuation.map_add a b) with h | h
     · exact le_max_of_le_left
-        (WithZero.exp_le_exp.2 ((valuationIff_64 V hValueNeZero hπ hu hab ha).1 h))
+        (WithZero.exp_le_exp.2 ((valuationIff_64 V argumentInProof_428 hπ hu hab ha).1 h))
     · exact le_max_of_le_right
-        (WithZero.exp_le_exp.2 ((valuationIff_64 V hValueNeZero hπ hu hab hb).1 h))
+        (WithZero.exp_le_exp.2 ((valuationIff_64 V argumentInProof_428 hπ hu hab hb).1 h))
 
-theorem unfoldModelEq {F : Type} [Field F] (V : ValuationSubring F) {π : F} (hValueNeZero : π ≠ 0)
+theorem unfoldModelEq {F : Type} [Field F] (V : ValuationSubring F) {π : F} (argumentInProof_428 : π ≠ 0)
     (hπ : V.valuation π < 1) (hu : ∀ a : F, a ≠ 0 → ∃ n : ℤ, V.valuation (a * π ^ n) = 1)
-    (a : F) : valuationWithZero_2 V hValueNeZero hπ hu a = withZeroMultiplicative_10 V π hu a :=
+    (a : F) : valuationWithZero_2 V argumentInProof_428 hπ hu a = withZeroMultiplicative_10 V π hu a :=
   rfl
 
 theorem placeIff_4 {K F : Type} [Field K] [Field F] [Algebra K F] (V : ValuationSubring F)
-    (hV : ∀ c : K, algebraMap K F c ∈ V) (π : F) (hValueNeZero : π ≠ 0) (hπ : V.valuation π < 1)
+    (hV : ∀ c : K, algebraMap K F c ∈ V) (π : F) (argumentInProof_428 : π ≠ 0) (hπ : V.valuation π < 1)
     (hu : ∀ a : F, a ≠ 0 → ∃ n : ℤ, V.valuation (a * π ^ n) = 1) :
     ∃ u : Valuation F Γ, PlaceImpl K u ∧ ∀ a, u a ≤ 1 ↔ a ∈ V := by
-  refine ⟨(valuationWithZero_2 V hValueNeZero hπ hu).map withZeroMultiplicative_7 monotoneInProof_66,
+  refine ⟨(valuationWithZero_2 V argumentInProof_428 hπ hu).map withZeroMultiplicative_7 monotoneInProof_66,
     ⟨fun g => ?_, fun c => ?_⟩, fun a => ?_⟩
   · rw [Valuation.map_apply]
     exact valueEqZero_897 _
   · rw [Valuation.map_apply, unfoldModelEq]
     by_cases hc : algebraMap K F c = 0
-    · rw [withZeroMultiplicative_10, if_pos hc, map_zero, primrecSucc, dif_pos rfl]
+    · rw [withZeroMultiplicative_10, if_pos hc, map_zero, ord, dif_pos rfl]
     have hle : V.valuation (algebraMap K F c) ≤ 1 := (V.valuation_le_one_iff _).2 (hV c)
     have hinv : (V.valuation (algebraMap K F c))⁻¹ ≤ 1 := by
       rw [← map_inv₀, ← map_inv₀]
@@ -1181,14 +1181,14 @@ theorem placeIff_4 {K F : Type} [Field K] [Field F] [Algebra K F] (V : Valuation
     have h1 : V.valuation (algebraMap K F c) = V.valuation π ^ (0 : ℤ) := by
       rw [zpow_zero]
       exact le_antisymm hle ((inv_le_one₀ hpos).1 hinv)
-    rw [withZeroMultiplicative_10, if_neg hc, valuationIdentityValuationIffEq V hValueNeZero hπ hu hc h1, primrecSuccIdentity_202]
+    rw [withZeroMultiplicative_10, if_neg hc, valuationIdentityValuationIffEq V argumentInProof_428 hπ hu hc h1, primrecSuccIdentity_202]
     simp
   · rw [Valuation.map_apply, iffMapOneStrictMono, unfoldModelEq,
       ← V.valuation_le_one_iff]
     by_cases ha : a = 0
     · simp [withZeroMultiplicative_10, ha]
-    have h := valuationIff_64 V hValueNeZero hπ hu ha one_ne_zero
-    rw [map_one, valueEqZero_1258 V hValueNeZero hπ hu] at h
+    have h := valuationIff_64 V argumentInProof_428 hπ hu ha one_ne_zero
+    rw [map_one, valueEqZero_1258 V argumentInProof_428 hπ hu] at h
     have e0 : (1 : WithZero (Multiplicative ℤ)) = WithZero.exp 0 := WithZero.exp_zero.symm
     rw [withZeroMultiplicative_10, if_neg ha, e0, WithZero.exp_le_exp, h]
 
@@ -1362,9 +1362,9 @@ theorem unfoldModel : RegularModelCondition := by
       apply hg
       rw [← hVdisj, hV]
       exact ValuationSubring.mem_top _
-    obtain ⟨π, hValueNeZero, primrecSuccPolynomial, hVMembership_2⟩ :=
+    obtain ⟨π, argumentInProof_428, primrecSuccPolynomial, hVMembership_2⟩ :=
       Arithmetic.PadicValuationGraphs.unfoldModel.valuationEqOne_216 (f.map e) X Y hF V hVK hNeInProof
-    obtain ⟨u, hu, huV⟩ := Arithmetic.PadicValuationGraphs.unfoldModel.placeIff_4 V hVK π hValueNeZero primrecSuccPolynomial hVMembership_2
+    obtain ⟨u, hu, huV⟩ := Arithmetic.PadicValuationGraphs.unfoldModel.placeIff_4 V hVK π argumentInProof_428 primrecSuccPolynomial hVMembership_2
     exact ⟨u, hu, fun g => (huV (j g)).trans (hVdisj g)⟩
 
 end Arithmetic.PadicValuationGraphs

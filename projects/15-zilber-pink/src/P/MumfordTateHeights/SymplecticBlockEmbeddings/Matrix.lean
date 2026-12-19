@@ -94,7 +94,7 @@ omit [DecidableEq ι] [DecidableEq ρ] in
 theorem traceIdentity_9 {R : Type} [CommRing R] (X Y : Matrix ι ρ R) : (comapIffValuation_3 X)ᵀ * comapIffValuation_3 Y = trdegEqAdd (Xᵀ * Y) := by
   ext; simp [comapIffValuation_3, trdegEqAdd, mul_apply, trace, Fintype.sum_prod_type_right]
 theorem existsMatrixMatrix_3 (D : BaseRedAlgebraMapOnFunData Ω χ J Θ) (D' : BaseRedAlgebraMapOnFunData Ω χ' J' carrierInProof) (S : MatrixValFromBlocksData Ω σ Θ carrierInProof u κ) (l : SubmoduleValuationConditionCondition Ω σ Θ carrierInProof u κ v v' s s' B C)
-    (zMod_7 : subringInProof_28 v) (subringInProof_510 : subringInProof_28 v') {π : Matrix (ι × ρ) (ι × ρ) ℂ} (matrixInProof_966 : Bd fun _ => π) (h1 : π * π = π)
+    (argumentInProof_525 : subringInProof_28 v) (subringInProof_510 : subringInProof_28 v') {π : Matrix (ι × ρ) (ι × ρ) ℂ} (matrixInProof_966 : Bd fun _ => π) (h1 : π * π = π)
     (h2 : πᵀ * valuationLePow ρ (matrixInProof_8 Ω) = valuationLePow ρ (matrixInProof_8 Ω) * π) (h3 : π * valuationLePow ρ (matrixInProof_12 J) = valuationLePow ρ (matrixInProof_12 J) * π) (h4 : π * comapIffValuation_3 v = comapIffValuation_3 v) :
     ∃ (π' : Matrix (ι × ρ) (ι × ρ) ℂ) (b₀ : Matrix ι ρ ℂ), (Bd fun _ => π') ∧ (Bd fun _ => b₀) ∧ π' * π' = π' ∧
       π'ᵀ * valuationLePow ρ (matrixInProof_8 Ω) = valuationLePow ρ (matrixInProof_8 Ω) * π' ∧ π' * valuationLePow ρ (matrixInProof_12 J') = valuationLePow ρ (matrixInProof_12 J') * π' ∧
@@ -123,7 +123,7 @@ theorem existsMatrixMatrix_3 (D : BaseRedAlgebraMapOnFunData Ω χ J Θ) (D' : B
   have zMod_10 : ∀ {X : Matrix ι ρ ℂ} (μ : Matrix ρ ρ ℤ), subringInProof_28 X → subringInProof_28 (comapIffValuation_3 (X * idealMvPolynomial μ)) := fun μ h p _ => by
     simp [comapIffValuation_3, mul_apply, idealMvPolynomial, h _]
   have main := fun (μ : Matrix ρ ρ ℤ) (hμ : μ.IsSymm) (h5 : π * matrixInProof_72 ι (idealMvPolynomial μ) * π = 0) (h6Impl : (s * idealMvPolynomial μ).trace = 0) =>
-    traceLeR D.pow D.pow D'.pow D'.pow S.h.pow S.h.pow S.v.pow S.v.pow S.colSubmonoidGt hd a1 a2 a3 link hγ hβ (zMod_10 _ subringInProof_510) (zMod_10 _ zMod_7)
+    traceLeR D.pow D.pow D'.pow D'.pow S.h.pow S.h.pow S.v.pow S.v.pow S.colSubmonoidGt hd a1 a2 a3 link hγ hβ (zMod_10 _ subringInProof_510) (zMod_10 _ argumentInProof_525)
       (zMod_10 _ subringInProof_510) b0Impl b0Impl (by
         rw [vp, zModMatrix, add_zero, ← h4, ← Matrix.mul_assoc, ← Matrix.mul_assoc, ← Matrix.mul_assoc]
         congr 1

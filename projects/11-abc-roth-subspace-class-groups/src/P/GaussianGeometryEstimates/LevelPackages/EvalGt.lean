@@ -13,7 +13,7 @@ private theorem isUnitZMod_7 {P q : Nat.Primes} (h : P ≠ q) (n : ℕ) :
   (ZMod.isUnit_iff_coprime _ _).2 <| Nat.Coprime.pow_right n <|
     (Nat.coprime_primes q.2 P.2).2 fun e => h (Subtype.ext e.symm)
 
-private theorem locIdentity_31 {Γ : Type} (g h : subgroupEquiv) (X : MixedSampleSpace → Γ) :
+private theorem locIdentity_31 {Γ : Type} (g h : mixedRenamingGroup) (X : MixedSampleSpace → Γ) :
     moveVar (g * h * g⁻¹) (moveVar g X) = moveVar g (moveVar h X) := by
   funext ω
   change X (g.1.symm ((g * h * g⁻¹).1.symm ω)) = X (h.1.symm (g.1.symm ω))
@@ -54,7 +54,7 @@ end ValuationFilterCondition
 
 theorem locZModFinrankIdentity {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} {ι : Type} [Fintype ι]
     [DecidableEq ι] (S : RootAckPrimesLogSizesData d n) {dep : ι → ℕ} {F : matrixInProof_2 dep → submoduleInProof_63} {z : ι → ℤ}
-    {g : subgroupEquiv} {y : A.M.F} {e p p' m : ℝ} (hF : ∀ α, Loc (F α))
+    {g : mixedRenamingGroup} {y : A.M.F} {e p p' m : ℝ} (hF : ∀ α, Loc (F α))
     (hoff : ExplicitBoundsCondition (submoduleInProof_91 g F) (G.finrankIdentity dep z F) p')
     (hy : DependsOnRenamingTheory.NatDegreeBoundedDegreeCondition_2 S F y e (p + p') m) : DependsOnRenamingTheory.NatDegreeBoundedDegreeCondition_2 S F (g⁻¹ • y) e p m := by
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, zModAddBound, locZMod_2, zModCongrF, -⟩ :=

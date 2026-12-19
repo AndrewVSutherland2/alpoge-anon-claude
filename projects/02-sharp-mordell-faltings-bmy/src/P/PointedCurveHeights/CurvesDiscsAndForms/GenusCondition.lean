@@ -64,8 +64,8 @@ def PerfectFieldTranscendentalCondition : Prop := ∀ (k K : Type) [Field k] [Pe
     ∀ j : K →ₐ[k] k⸨X⸩, AlgebraMapRangeCondition k K 0 → (∃ t, (j t).order = 1) → (∃ u : K, k⟮u⟯ = ⊤ ∧ (j u).order < 0) ∧
       ∀ u : K, k⟮u⟯ = ⊤ → (j u).order < 0 → ValuationSubringAlgebraMapCondition j u ∧ (j u).order = -1
 
-def StepSubmoduleSystemCondition : Prop := NumberFieldFinitePlaceCondition_44 fun {F K} _ _ _ _ g w _ j => ∀ (V : ValuationSubring K) (φ : V), EqvSetoidCondition g w.1 φ →
-  ∃ (μ : Fˣ) (Φ : F⸨X⸩ ≃ₐ[F] F⸨X⸩), GenusImpl.CoeffCondition_4 μ Φ ∧
+def IntegralExpansionNormalForm : Prop := NumberFieldFinitePlaceCondition_44 fun {F K} _ _ _ _ g w _ j => ∀ (V : ValuationSubring K) (φ : V), EqvSetoidCondition g w.1 φ →
+  ∃ (μ : Fˣ) (Φ : F⸨X⸩ ≃ₐ[F] F⸨X⸩), PointedCurveNormalForms.CoeffCondition_4 μ Φ ∧
     (∀ f, ValuationSubringAlgebraMapCondition j f → (f ∈ V ↔ ∀ n, w ((Φ (j f)).coeff n) ≤ 1)) ∧ ∀ n : ℕ, 2 * g ≤ n → ∃ f : V, ValuationSubringAlgebraMapCondition j f.1 ∧
       (Φ (j f.1)).order = -(n : ℤ) ∧ (Φ (j f.1)).leadingCoeff = 1 ∧ (0 < n → OrderCondition g w.1 j f)
 
@@ -108,7 +108,7 @@ def PerfectFieldResidueFieldCondition : Prop := IsDomainIsDiscreteValuationRing_
 def ModelCondition_11 : Prop := ∀ (M : ModelInProof) (Γ : ModelValuationSubringFieldAdjoinData M) P₀ T B, ModelValuationSubringSubalgebraData Γ P₀ T B → IdealValuationCondition B T
 
 def SubalgebraValuationSubringCondition_6 : Prop := NumberFieldFinitePlaceCondition_44 fun {F K} _ _ _ _ g w O j => ∀ (𝒜 : Set (Subalgebra O K × K))
-  (P₀ : ValuationSubring K) (T : Set (ValuationSubring K)), UnivRelativeInequalityAtCondition 𝒜 → (∀ f, 0 ≤ (j f).order ↔ f ∈ P₀) → T.Finite →
+  (P₀ : ValuationSubring K) (T : Set (ValuationSubring K)), IsEtaleAtlas 𝒜 → (∀ f, 0 ≤ (j f).order ↔ f ∈ P₀) → T.Finite →
   P₀ ∉ T → (∀ P ∈ T, Over F P ∧ P ≠ ⊤) → lamInProof 𝒜 (insert P₀ T) → ValuationSubringOrderCondition_3 g w.1 O j T
 
 def ValuationSubringIdealCondition_10 : Prop := NumberFieldFinitePlaceCondition_44 fun {_ K} _ _ _ _ g w O j => ∀ (T : Set (ValuationSubring K))
@@ -147,7 +147,7 @@ def IsIntegralFunctionFieldCondition : Prop := AlgebraicNumbersDerivationConditi
 def SchemeIsIntegralCondition_12 : Prop := ∀ (R K : Type) [CommRing R] [Field K] [Algebra R K] (X Z : Scheme.{0}) [IsIntegral X]
   (t : X ⟶ Spec (.of R)) [SmoothOfRelativeDimension 1 t] [IsProper t] (z : Z ⟶ X) [IsClosedImmersion z] [Etale (z ≫ t)]
   (e : X.functionField ≃+* K), (∀ a, e (constants t a) = algebraMap R K a) → ∃ 𝒜 : Set (Subalgebra R K × K),
-    UnivRelativeInequalityAtCondition 𝒜 ∧ lamInProof 𝒜 {P | ∃ y ∈ Set.range z, (P : Set K) = e '' localRing y}
+    IsEtaleAtlas 𝒜 ∧ lamInProof 𝒜 {P | ∃ y ∈ Set.range z, (P : Set K) = e '' localRing y}
 
 def PerfectFieldSmoothCurveCondition_6 : Prop := ∀ (F : Type) [Field F] [PerfectField F] (C : SmoothCurve F) (O : ValuationSubring F)
   (φ : C.field) (G : ArithmeticOrderCarrier O φ), Transcendental F φ → ∃ i : C.X ⟶ G.X, IsPullback i C.hom G.t (spec O.subtype) ∧

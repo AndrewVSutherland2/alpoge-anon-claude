@@ -106,7 +106,7 @@ theorem elimBoundIdentity_2 (x y : MatrixMvPolynomialCondition D.n R) (x' y' : M
 theorem elimBoundIff (x : MatrixMvPolynomialCondition D.n ℝ) (x' : MatrixMvPolynomialCondition D'.n ℝ) : elimBound_2 e x x' ∈ E.X ↔ x ∈ D.X ∧ x' ∈ D'.X := h.2.1 x x'
 theorem elimBoundIdentity_17 : E.y₀ = elimBound_2 e D.y₀ D'.y₀ := h.2.2
 theorem iffElimBoundMapMul (γ : memPts D.n) (δ : memPts D'.n) :
-    ArithmeticActionCondition_2 E.L E.y₀ (evalEqZero e γ δ) ↔ ArithmeticActionCondition_2 D.L D.y₀ γ ∧ ArithmeticActionCondition_2 D'.L D'.y₀ δ := by
+    IsAut E.L E.y₀ (evalEqZero e γ δ) ↔ IsAut D.L D.y₀ γ ∧ IsAut D'.L D'.y₀ δ := by
   have k : ∀ a b, bkImpl ℤ e (γ.1, δ.1) * ad E.L ℤ (elimBound_2 e a b) = ad E.L ℤ (bkImpl ℤ e (γ.1, δ.1) *ᵥ elimBound_2 e a b) * bkImpl ℤ e (γ.1, δ.1) ↔
       γ.1 * ad D.L ℤ a = ad D.L ℤ (γ.1 *ᵥ a) * γ.1 ∧ δ.1 * ad D'.L ℤ b = ad D'.L ℤ (δ.1 *ᵥ b) * δ.1 := fun a b => by
     rw [elimBoundIdentity_3, elimBoundIdentity_6 h, elimBoundIdentity_6 h, ← map_mul, ← map_mul, injectiveInProof_143.eq_iff, Prod.ext_iff]; rfl
@@ -127,7 +127,7 @@ theorem iffElimBoundMapMul (γ : memPts D.n) (δ : memPts D'.n) :
     exact (k a b).2 ⟨t.1.1 a, t.2.1 b⟩
   · obtain ⟨a, b, rfl⟩ := uEqElimBound e u
     exact ((i a b).trans (and_congr (Set.ext_iff.1 t.1.2 a) (Set.ext_iff.1 t.2.2 b))).trans (elimBoundIff h a b).symm
-theorem subMembershipIff_2 (lv : F.CanonicalHeightsImpl) {M : ℕ} (h3 : 3 ∣ M) (γ : memPts E.n) :
+theorem subMembershipIff_2 (lv : F.MemCongruenceSubgroupIff) {M : ℕ} (h3 : 3 ∣ M) (γ : memPts E.n) :
     γ ∈ E.subMembership M ↔ ∃ α ∈ D.subMembership M, ∃ β ∈ D'.subMembership M, γ = evalEqZero e α β := by
   have k : ∀ α β, evalEqZero e α β ∈ E.subMembership M ↔ α ∈ D.subMembership M ∧ β ∈ D'.subMembership M := fun α β =>
     (((lv E M).1 _).trans ((and_congr (iffElimBoundMapMul h α β) (expSymIff_5 M α β)).trans and_and_and_comm)).trans
@@ -171,7 +171,7 @@ theorem castGtIdentity_3 (b : x ∈ D.X) (b' : x' ∈ D'.X) (g : FlipCondition D
     ← map_add, detIdentity_19]; rfl
 omit h ch
 theorem pderivEqTotalDegree : divisorsImageImage := fun D D' => ⟨RelAevalAllRelData.sumInProof D D', RelAevalAllRelData.eeImpl _ _, fun _ _ x x' => RelAevalAllRelData.elimBoundIdentity_6 x x', RelAevalAllRelData.elimBoundIff, rfl⟩
-theorem mvPolynomialPolynomial (ch : N.EqvSymCondition) (lv : F.CanonicalHeightsImpl) : SubMembershipMemPtsCondition := fun _ _ _ e h =>
+theorem mvPolynomialPolynomial (ch : N.EqvSymCondition) (lv : F.MemCongruenceSubgroupIff) : SubMembershipMemPtsCondition := fun _ _ _ e h =>
   ⟨fun _ γ h3 => (subMembershipIff_2 h lv h3 γ).trans ⟨fun ⟨a, b, c, d, k⟩ => ⟨a, b, c, d, congrArg Units.val k⟩,
       fun ⟨a, b, c, d, k⟩ => ⟨a, b, c, d, Units.ext k⟩⟩, fun a b => ⟨evalEqZero e a b, rfl⟩,
     fun _ b _ b' => ⟨elimBoundIdentity_12 h ch b b', castGtIdentity_3 h ch b b'⟩⟩

@@ -50,6 +50,6 @@ def subEvalIdentity (E : h.SupportMonomialDataMatrixExtData k) (z : Fin k → h.
 def matrixIdentity_10 (E : h.SupportMonomialDataMatrixExtData k) (z : Fin k → h.W.M.F) (b : ℕ) : ℝ :=
   h.onePoint (subEvalIdentity h E z b) - h.onePoint (subInProof_38 h z b)
 
-def artinLSeriesSubring (z : Fin k → h.W.M.F) (b : ℕ) : Fin k → h.W.M.F := fun v => (z v).truncate (b : ℝ≥0)
+def truncateFamily (z : Fin k → h.W.M.F) (b : ℕ) : Fin k → h.W.M.F := fun v => (z v).truncate (b : ℝ≥0)
 
 end ArtinLSeries.GaloisConjugateShifts.BinaryFormHeights

@@ -37,7 +37,7 @@ private theorem stepCondition_18 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {u 
 private theorem coeffConditionGtFam {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {σ Γ : Type} [Fintype σ] [DecidableEq σ]
     [Fintype Γ] {Q : σ → ℕ} [∀ α, NeZero (Q α)] {st : σ → ℕ → ℝ → ℝ≥0} (J : ∀ α, w.AtTopMeasureCondition sc (Q α) (st α))
     (wt : σ → ℝ≥0) (M : ℝ≥0) (hwt : ∀ α, wt α ≤ M) (c : ℝ≥0) (g : Γ → ∀ α, ZMod (Q α)) (hg : SubmoduleCondition_3 g) :
-    FamilyOperations.CoeffCondition_3 (FamImpl.smul c (FamilyOperations.comapSubmodule g hg (FamImpl.productSubmodules fun α => FamImpl.smul (wt α) (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)))
+    FamilyOperations.CoeffCondition_3 (FamImpl.smul c (FamilyOperations.comap g hg (FamImpl.pi fun α => FamImpl.smul (wt α) (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)))
       (c * (Fintype.card σ * M * sc.G)) (c * (Fintype.card σ * M * sc.e)) := by
   intro X hX
   have hG : 0 ≤ sc.G := by linarith [sc.tEqLeSelfPowLe, sc.maxBound]

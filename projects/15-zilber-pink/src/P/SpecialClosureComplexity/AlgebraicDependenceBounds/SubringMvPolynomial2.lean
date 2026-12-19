@@ -13,19 +13,19 @@ open E (snocLast)
 open scoped IntermediateField
 variable {κ ι : Type} {B B' H : ℝ} {w w' p : ℕ} {a a' s : ℂ} {b : κ → ℂ}
 
-theorem submoduleSystemSubMem {O : ValuationSubring ℂ} (h : IsIntegral O a) : a ∈ O :=
+theorem mem_of_isIntegral {O : ValuationSubring ℂ} (h : IsIntegral O a) : a ∈ O :=
   let ⟨b, e⟩ := IsIntegrallyClosed.isIntegral_iff.1 h; e ▸ b.2
-theorem isIntegralGtPow (O : ValuationSubring ℂ) (h : IsIntegral ℤ a) : a ∈ O := submoduleSystemSubMem h.tower_top
+theorem isIntegralGtPow (O : ValuationSubring ℂ) (h : IsIntegral ℤ a) : a ∈ O := mem_of_isIntegral h.tower_top
 theorem bMemO (h : ∀ O : ValuationSubring ℂ, a ∈ O) : IsIntegral ℤ a := by
   by_contra n
   obtain ⟨V, -, hV⟩ := Subring.exists_le_valuationSubring_of_isIntegrallyClosedIn (x := a)
     (R := (integralClosure ℤ ℂ).toSubring) n
   exact hV (h V)
 theorem toRingHomToIntAlgHom (h : PowLePowRightOneLeTwoCondition B a) (σ : ℂ ≃+* ℂ) : PowLePowRightOneLeTwoCondition B (σ a) := ⟨h.1.map σ.toRingHom.toIntAlgHom, fun φ => h.2 (σ.trans φ)⟩
-theorem natAbsInProof_3 (finsuppStrictBound : 0 < w) (constantZeroImpl : 0 ≤ B) (h : PowLePowRightOneLeTwoCondition B (a ^ w)) : PowLePowRightOneLeTwoCondition B a := ⟨h.1.of_pow finsuppStrictBound, fun σ => by
+theorem natAbsInProof_3 (argumentInProof_399 : 0 < w) (argumentInProof_141 : 0 ≤ B) (h : PowLePowRightOneLeTwoCondition B (a ^ w)) : PowLePowRightOneLeTwoCondition B a := ⟨h.1.of_pow argumentInProof_399, fun σ => by
   have := h.2 σ
   rw [map_pow, norm_pow] at this
-  exact le_of_pow_le_pow_left₀ finsuppStrictBound.ne' (Real.exp_pos _).le (this.trans (le_self_pow₀ (Real.one_le_exp constantZeroImpl) finsuppStrictBound.ne'))⟩
+  exact le_of_pow_le_pow_left₀ argumentInProof_399.ne' (Real.exp_pos _).le (this.trans (le_self_pow₀ (Real.one_le_exp argumentInProof_141) argumentInProof_399.ne'))⟩
 def subringMvPolynomial_3 (v : MatrixSubmoduleArithmeticAction p) : ValuationSubring ℂ where
   carrier := {z | v.ν z ≤ 1}
   mul_mem' x y := (map_mul _ _ _).trans_le (mul_le_one₀ x (v.ν.nonneg _) y)
@@ -99,7 +99,7 @@ theorem valueNonposIsIntegral {A : Type} {X : Set A} {a : A → ℂ} {b : A → 
   · obtain ⟨Q, e, -, m'⟩ := Polynomial.lifts_and_natDegree_eq_and_monic (f := algebraMap O ℂ)
       ((Polynomial.lifts_iff_coeff_lifts _).2 fun n => ⟨⟨_, eval_mem (fun μ _ => isIntegralGtPow O ((c n).2 μ)) q⟩,
         (Polynomial.coeff_map (p := P) (eval fun i => ρ * b y i) n).symm⟩) (m.map (eval fun i => ρ * b y i))
-    refine submoduleSystemSubMem ⟨Q, m', ?_⟩
+    refine mem_of_isIntegral ⟨Q, m', ?_⟩
     rw [Polynomial.eval₂_eq_eval_map, e, ← Polynomial.eval₂_eq_eval_map]
     exact (W.MonicScaleRootsIffCoeffScaleRootsTheory.evalEqNatDegree (RingHom.id ℂ) (fun n => (c n).1) ρ _ _).trans (mul_eq_zero_of_right _ (z y hy))
   · rw [show eval₂Hom φ.toRingHom (φ ∘ b y) = φ.toRingHom.comp (eval (b y)) from ringHom_ext (by simp) (by simp)]
@@ -140,7 +140,7 @@ theorem leCiSupOfLeLeRflLe (v : MatrixSubmoduleArithmeticAction p) (h : Le B w a
   exact this.trans (pow_le_pow_left₀ j0Impl.le (le_ciSup (f := fun i => v.ν (b i)) (Finite.bddAbove_range _) j) w)
 
 theorem valuationBound_13 (aut : SiegelModularVarieties.F.SubfieldCountableCondition) : submoduleSubmodule_2 := by
-  intro p v k ι κ _ t a b w B H T _ constantZeroImpl H0 h l
+  intro p v k ι κ _ t a b w B H T _ argumentInProof_141 H0 h l
   choose! s s0 hs using fun i q => (h i q).2.2.2
   have z := fun i q => actSmulExpAdd (h i q).2.1 (hs i q)
   have p1 : (2 : ℝ) ≤ p := Nat.ofNat_le_cast.2 v.hp.1.two_le

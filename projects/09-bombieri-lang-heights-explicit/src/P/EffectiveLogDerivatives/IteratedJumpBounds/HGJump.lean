@@ -1,5 +1,5 @@
 module
-public import P.EffectiveLogDerivatives.IteratedJumpBounds.LangCondition
+public import P.EffectiveLogDerivatives.IteratedJumpBounds.StepBoundsAtIteratedJumps
 public import P.EffectiveFunctionFields.DivisorialForms.IterateIterateSuccApply
 public import P.EffectiveVojtaInequality.SizedFunctionFields.FinrankFinrankPos
 public import P.EffectiveVojtaInequality.ModelProximityRelations.LiftCondition13
@@ -11,13 +11,13 @@ open Arithmetic.V.EffectiveForm
 
 namespace ArithmeticVariantsCondition_51
 
-theorem liftJump_4 {G : ℕ → ℕ} (hG : ValuationCondition G) : Lift G (jump^[7] G) := by
+theorem liftJump_4 {G : ℕ → ℕ} (hG : IsGrowthFunction G) : Lift G (jump^[7] G) := by
   refine ⟨hG, fun b => ?_⟩
   have h := hG.powLeJump (i := 1) (by norm_num) b
   rw [pow_one] at h
-  exact h.trans (hG.jumpLeRoot 1 6 b)
+  exact h.trans (hG.jump_iterate_le_add 1 6 b)
 
-theorem jumpBound_8 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) :
+theorem jumpBound_8 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) :
     (jump^[7] G)^[99] b ≤ jump^[8] G b := by
   have h := (hG.valuationConditionEffectiveForm 7).powLeJump (i := 1) (by norm_num) b
   rw [pow_one] at h

@@ -24,9 +24,9 @@ theorem fin (vEqZero : MatrixIsHomogeneousCondition) (factorialBound : NumberFie
   simp only [u, Finset.prod_const_one, mul_one]
   exact G O ⟨o.1, elimBound_3 o.2⟩
 
-theorem generalType_4 (vEqZero : MatrixIsHomogeneousCondition) (factorialBound : NumberFieldFinrankCondition_2) (valuationBound_5 : IntermediateFieldIsAlgClosed) (uniformBounds_46 : AlgebraicIndependentAdjoinCondition_3) (j : K →ₐ[k] L) (submoduleZMod_2 : IntermediateFieldCharZeroCondition k F) (f : IntermediateFieldCharZeroCondition k K) (fr : LeadInlCarrier F j) (g : GeneralType F L) : GeneralType k K := by
-  obtain ⟨t, b⟩ := linearIndependentMemSubmodule submoduleZMod_2
-  obtain ⟨F₁, n, s, s1, s2, _⟩ := totalDegreeEqAeval submoduleZMod_2 b
+theorem generalType_4 (vEqZero : MatrixIsHomogeneousCondition) (factorialBound : NumberFieldFinrankCondition_2) (valuationBound_5 : IntermediateFieldIsAlgClosed) (uniformBounds_46 : AlgebraicIndependentAdjoinCondition_3) (j : K →ₐ[k] L) (argumentInProof_439 : IntermediateFieldCharZeroCondition k F) (f : IntermediateFieldCharZeroCondition k K) (fr : LeadInlCarrier F j) (g : GeneralType F L) : GeneralType k K := by
+  obtain ⟨t, b⟩ := linearIndependentMemSubmodule argumentInProof_439
+  obtain ⟨F₁, n, s, s1, s2, _⟩ := totalDegreeEqAeval argumentInProof_439 b
   obtain ⟨u, c⟩ := linearIndependentMemSubmodule f
   obtain ⟨W, j₀, -, a1, a2, a3⟩ := intermediateFieldGt j c (trdegEqCardinal fr.1 fr.2 c).1 F₁
   have := charZero_of_injective_algebraMap (algebraMap k F₁).injective

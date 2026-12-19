@@ -114,12 +114,12 @@ theorem genEqAlgebraMap (α : K) : ∃ f : M.toSubmoduleSystem.subalgebraEnd,
 theorem addEqMul_14 {f : K → M.toSubmoduleSystem.subalgebraEnd}
     (hf : ∀ α a b, G.π a * f α * G.π b = α ^ (b - a).toNat • (G.π a * u * G.π b)) (α β : K) :
     f (α + β) = f α * f β := by
-  have detEqFromCols : ∀ a c b, G.π a * f α * G.π c * (f β * G.π b) =
+  have argumentInProof_458 : ∀ a c b, G.π a * f α * G.π c * (f β * G.π b) =
       (α ^ (c - a).toNat * β ^ (b - c).toNat) • (G.π a * u * G.π c * u * G.π b) := fun a c b => by
     have := congrArg₂ (· * ·) (hf α a c) (hf β c b)
     simpa only [smul_mul_smul_comm, mul_assoc, ← mul_assoc (G.π c) (G.π c), G.idem] using this
   have out : ∀ a c b, c < a ∨ b < c → G.π a * f α * G.π c * (f β * G.π b) = 0 := fun a c b hc => by
-    rw [detEqFromCols]
+    rw [argumentInProof_458]
     rcases hc with hc | hc
     · simp [h.up a c hc]
     · simp only [mul_assoc]
@@ -140,7 +140,7 @@ theorem addEqMul_14 {f : K → M.toSubmoduleSystem.subalgebraEnd}
   have hm : m ≤ N := Finset.mem_range_succ_iff.1 hm
   have hb := h.mulEqSupport_3 (N - m) a (a + N)
   rw [show a + (N : ℤ) - ((N - m : ℕ) : ℤ) = a + m by omega] at hb
-  rw [detEqFromCols, hb, smul_smul, show (a + m - a).toNat = m by omega, show (a + N - (a + m)).toNat = N - m by omega,
+  rw [argumentInProof_458, hb, smul_smul, show (a + m - a).toNat = m by omega, show (a + N - (a + m)).toNat = N - m by omega,
     add_sub_cancel_left]
   simp [Ring.choose_natCast, Nat.choose_symm hm]
 end SubAntiAntitoneFlagData

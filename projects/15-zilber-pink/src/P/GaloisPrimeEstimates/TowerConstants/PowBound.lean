@@ -30,7 +30,7 @@ open ArithmeticProofFramework.ZerosVariant
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.DepTauCardDepData ZeroFreeHalfPlane.MGeRevPermApplyTheory
 
 section ConeClosedBallCondition
@@ -64,7 +64,7 @@ private theorem coneLePow (isLtInProof_6 : MGeLogTopLeData κ ω g Lp m h k Y �
       (hi := max (2 * ((m : ℝ) ^ 2 * wd)) (g.β * Real.exp (iA α * g.η))) (C := (iA α : ℝ) + 1)
       g.hValuePos hst.1 ?_ ?_ ?_
     · intro d
-      unfold TowerConstantsImpl.rangeCardBound
+      unfold AntitoneWindowProfile.rangeCardBound
       refine Finset.measurable_sum _ fun i _ => ?_
       split_ifs
       · exact measurable_one.indicator measurableSet_Ioc
@@ -76,7 +76,7 @@ private theorem coneLePow (isLtInProof_6 : MGeLogTopLeData κ ω g Lp m h k Y �
           exact_mod_cast this
         have : (0 : ℝ) ≤ iA α := Nat.cast_nonneg _
         linarith
-      · unfold TowerConstantsImpl.rangeCardBound
+      · unfold AntitoneWindowProfile.rangeCardBound
         push_cast
         calc (∑ i ∈ Finset.range (iA α), ((if d < t.cardBound_2 i then (g.tendstoGtElimDistinct i).indicator 1 μ else 0 : ℝ≥0) : ℝ))
             ≤ ∑ i ∈ Finset.range (iA α), (1 : ℝ) := by
@@ -94,7 +94,7 @@ private theorem coneLePow (isLtInProof_6 : MGeLogTopLeData κ ω g Lp m h k Y �
           hNeInProof (logExpEqZero isLtInProof_6 hT hE α a d hμ)
         push Not at hb
         exact ⟨hb.1.le, le_max_of_le_left hb.2⟩
-      · unfold TowerConstantsImpl.rangeCardBound at hNeInProof
+      · unfold AntitoneWindowProfile.rangeCardBound at hNeInProof
         obtain ⟨i, hi, hne'⟩ := Finset.exists_ne_zero_of_sum_ne_zero hNeInProof
         have hi' : i < iA α := Finset.mem_range.mp hi
         split_ifs at hne' with hd
@@ -155,9 +155,9 @@ theorem powBoundInProof_150 (L : Type) [Field L] [NumberField L] [IsGalois ℚ L
       ∀ J : ∀ x, w.AtTopMeasureCondition sc β q
           ((towerConstants_2 hT (hEquiv x).1 (hEquiv x).2 (hEquiv x).1.isLt).rangeCardBound (iA (hEquiv x).1)),
         w.GenusTailGtCondition J (S ^ 3) (Fintype.card σ * m * (m * wd) * (200 * ℓ) ^ (κ + 3)) ((m : ℝ) ^ 2)⁻¹ := by
-  obtain ⟨κ₁, hκ₁, H₁⟩ := ZeroFreeHalfPlane.Field.QuantitativeImpl.logConditionGtIccLog L hR
-  obtain ⟨κ₂, hκ₂, H₂⟩ := ZeroFreeHalfPlane.Field.QuantitativeImpl.logConditionGtPow L hL
-  obtain ⟨κ₃, hLe_90, H₃⟩ := ZeroFreeHalfPlane.Field.QuantitativeImpl.expBound_11 L hP
+  obtain ⟨κ₁, hκ₁, H₁⟩ := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.logConditionGtIccLog L hR
+  obtain ⟨κ₂, hκ₂, H₂⟩ := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.logConditionGtPow L hL
+  obtain ⟨κ₃, hLe_90, H₃⟩ := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.expBound_11 L hP
   refine ⟨max κ₁ (max κ₂ κ₃), le_trans hκ₁ (le_max_left _ _), ?_⟩
   intro w ω β g Lp m h k Y ℓ S G wd sc iA tA r hT σ _ _ hEquiv q _ isLtInProof_6 hE hω hn hlo hY frameInProof_2 hτ he hq J
   have hOneStrictBound_3 : κ₁ ≤ max κ₁ (max κ₂ κ₃) := le_max_left _ _
@@ -171,14 +171,14 @@ theorem powBoundInProof_150 (L : Type) [Field L] [NumberField L] [IsGalois ℚ L
   have hLogEqLeTrans : (1 : ℝ) ≤ 200 * ℓ := by linarith [hIsLt.hLe_8]
   have hWdPos : 0 < wd := lt_of_lt_of_le (by positivity) (ZeroFreeHalfPlane.MGeRevPermApplyTheory.powLeWd hIsLt)
   have hA0Impl : (0 : ℝ) < 2 ^ h := by positivity
-  have hrunImpl := ZeroFreeHalfPlane.Field.QuantitativeImpl.MGeRevPermApplyTheory.primesGtIccLog (w := w) isLtInProof_6 hT hEquiv hq (fun α => ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.SrcCompatAevalIffTgtData.mono'
+  have hrunImpl := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.MGeRevPermApplyTheory.primesGtIccLog (w := w) isLtInProof_6 hT hEquiv hq (fun α => ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.SrcCompatAevalIffTgtData.mono'
     (H₁ w sc.ω β g Lp m h k Y q ℓ S G wd (r α) (isLtInProof_6.mono hκ₁ hOneStrictBound_3)
       ⟨by linarith [(hT.submoduleIffSub α α.isLt).1], (hT.submoduleIffSub α α.isLt).2⟩ (ZeroFreeHalfPlane.MGeRevPermApplyTheory.logCondition hIsLt hOneStrictBound_3 hq))
     (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hLogEqLeTrans hOneStrictBound_3) (by positivity)) le_rfl)
-  have hlowImpl := ZeroFreeHalfPlane.Field.QuantitativeImpl.MGeRevPermApplyTheory.primesGtTowerConstants (w := w) isLtInProof_6 hT hEquiv hq (fun x => H₂ w sc.ω β g Lp m h k Y q ℓ S G wd
+  have hlowImpl := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.MGeRevPermApplyTheory.primesGtTowerConstants (w := w) isLtInProof_6 hT hEquiv hq (fun x => H₂ w sc.ω β g Lp m h k Y q ℓ S G wd
     (towerConstants_2 hT (hEquiv x).1 (hEquiv x).2 (hEquiv x).1.isLt) (isLtInProof_6.mono hκ₂ hCardBound_13)
     (by rw [towerConstantsIdentity hT]; exact mulBoundInProof_17 hT _ (hEquiv x).2.isLt) (ZeroFreeHalfPlane.MGeRevPermApplyTheory.logCondition hIsLt hCardBound_13 hq))
-  have hlo := ZeroFreeHalfPlane.Field.QuantitativeImpl.MGeRevPermApplyTheory.primesGtToNNReal (w := w) isLtInProof_6 hE hEquiv hq hLe_90 leMulOfPosLeft_2
+  have hlo := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.MGeRevPermApplyTheory.primesGtToNNReal (w := w) isLtInProof_6 hE hEquiv hq hLe_90 leMulOfPosLeft_2
     (fun j₁ j₂ h1 h2 h3 h4 h5 => H₃ w sc.ω β g Lp m h k Y q ℓ S G wd j₁ j₂ h1 h2 h3 h4 h5)
   have hcard : (Fintype.card σ : ℝ) = ((2 : ℝ) ^ h) ^ 2 := by
     rw [Fintype.card_congr hEquiv, Fintype.card_prod, Fintype.card_fin]; push_cast; ring
@@ -196,7 +196,7 @@ theorem powBoundInProof_150 (L : Type) [Field L] [NumberField L] [IsGalois ℚ L
   have hAStrictBound : 1 ≤ m := by exact_mod_cast hm1
   obtain ⟨branchInProof_26, htargetInProof, hMem_39⟩ := ZeroFreeHalfPlane.MGeRevPermApplyTheory.powBoundInProof_153 hIsLt
   obtain ⟨he₁, hOneBound_34, hHePowBound, heImpl, hfin⟩ := ZeroFreeHalfPlane.MGeRevPermApplyTheory.powBoundInProof_175 hIsLt sc.valuePos.le he
-  have hIsChainAppendIdentity := ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.SrcCompatAevalIffTgtData.minGt isLtInProof_6.powBoundAlgebraMap elimSym_2.1 ballInProof_13 (fun P hP _ => elimSym_2.2 P hP)
+  have hIsChainAppendIdentity := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.SrcCompatAevalIffTgtData.minGt isLtInProof_6.powBoundAlgebraMap elimSym_2.1 ballInProof_13 (fun P hP _ => elimSym_2.2 P hP)
     (by
       intro i hi P _ x
       simp only [List.mem_cons, List.not_mem_nil, or_false] at hi
@@ -212,7 +212,7 @@ theorem powBoundInProof_150 (L : Type) [Field L] [NumberField L] [IsGalois ℚ L
     (by rw [hcard] at *; linarith) (by positivity) (by positivity) (by positivity) he₁ he₁ (by rw [hcard]; exact hOneBound_34)
     (by rw [hcard]; linarith) hrunImpl hlo hlowImpl
   rw [hcard] at hIsChainAppendIdentity
-  have hQuantitativeIdentity_2 := ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.SrcCompatAevalIffTgtData.mono' hIsChainAppendIdentity htargetInProof le_rfl
+  have hQuantitativeIdentity_2 := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.SrcCompatAevalIffTgtData.mono' hIsChainAppendIdentity htargetInProof le_rfl
   have hA : 0 < 2 ^ h := Nat.two_pow_pos h
   have : Nonempty σ := ⟨hEquiv.symm (⟨0, hA⟩, ⟨0, hA⟩)⟩
   intro X hX
@@ -224,7 +224,7 @@ theorem powBoundInProof_150 (L : Type) [Field L] [NumberField L] [IsGalois ℚ L
         _ = S ^ 3 := by ring
     linarith
   have hST : S ≤ sc.T := le_trans (le_self_pow₀ (by linarith) (by norm_num)) frameInProof_2
-  have hap := ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.spanUnivSqrt w (sc := sc) hQuantitativeIdentity_2 J
+  have hap := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.spanUnivSqrt w (sc := sc) hQuantitativeIdentity_2 J
     (fun P _ x => by rw [hn]; exact measurableConditionLogExp hT (hEquiv x).1 (hEquiv x).2)
     (fun P x i μ => oneBound_63 _ _ _ _ _ _ _ _ _ _ _)
     (Real.sqrt_nonneg (((2 : ℝ) ^ h) ^ 2 * ((m : ℝ) ^ 4)⁻¹ / 2))
@@ -236,12 +236,12 @@ theorem powBoundInProof_150 (L : Type) [Field L] [NumberField L] [IsGalois ℚ L
       have := hIsLt.hLogLePow P hP
       have hMulLtN : (0 : ℝ) ≤ 2 * m := by positivity
       calc 2 * (m : ℝ) * Real.log P ≤ 2 * m * ℓ := mul_le_mul_of_nonneg_left this hMulLtN)
-    hτ (by linarith) (le_trans frameInProof_2 sc.maxBound) hMem_39 heImpl hN (le_trans (ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.UltrafilterFilterAtTopUniformOnData.algebraMapLeS w isLtInProof_6.powBoundAlgebraMap) hST) X hX
+    hτ (by linarith) (le_trans frameInProof_2 sc.maxBound) hMem_39 heImpl hN (le_trans (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.UltrafilterFilterAtTopUniformOnData.algebraMapLeS w isLtInProof_6.powBoundAlgebraMap) hST) X hX
   rw [hcard]
-  refine ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.IsHomogeneousSubalgebraCondition.mono w hap le_rfl le_rfl ?_
+  refine ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.IsHomogeneousSubalgebraCondition.mono w hap le_rfl le_rfl ?_
   rw [Real.sq_sqrt (by positivity), hcard]
   calc Real.sqrt _ ≤ Real.sqrt ((((m : ℝ) ^ 2)⁻¹) ^ 2 * ((2 : ℝ) ^ h) ^ 2) := Real.sqrt_le_sqrt (by linarith [hfin])
     _ = ((m : ℝ) ^ 2)⁻¹ * Real.sqrt (((2 : ℝ) ^ h) ^ 2) := by
       rw [Real.sqrt_mul (by positivity), Real.sqrt_sq (by positivity)]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

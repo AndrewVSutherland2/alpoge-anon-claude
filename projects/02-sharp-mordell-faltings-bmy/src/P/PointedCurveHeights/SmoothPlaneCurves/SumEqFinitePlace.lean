@@ -113,7 +113,7 @@ theorem logIdealLeFinrank {F : Type} [Field F] [NumberField F] (k : ℕ) (hk : 0
     intro w hw; exact (hmem w).mpr hw
   have hnorm : Algebra.norm ℚ (k : F) = (k : ℚ) ^ finrank ℚ F := by
     rw [show (k : F) = algebraMap ℚ F k by simp, Algebra.norm_algebraMap]
-  have differentiableOnEqExp : ∑ w ∈ T, Real.log (w (k : F)) = -(finrank ℚ F * Real.log k) := by
+  have argumentInProof_397 : ∑ w ∈ T, Real.log (w (k : F)) = -(finrank ℚ F * Real.log k) := by
     rw [← Real.log_prod (fun w _ => (FinitePlace.pos_iff.mpr hk0Impl).ne'), hprodImpl, hnorm]
     push_cast
     rw [abs_of_nonneg (by positivity), Real.log_inv, Real.log_pow]
@@ -125,7 +125,7 @@ theorem logIdealLeFinrank {F : Type} [Field F] [NumberField F] (k : ℕ) (hk : 0
     exact (hmem w).mp hw
   calc ∑ w ∈ T, Real.log (Ideal.absNorm w.maximalIdeal.asIdeal)
       ≤ ∑ w ∈ T, -Real.log (w (k : F)) := Finset.sum_le_sum this
-    _ = finrank ℚ F * Real.log k := by rw [Finset.sum_neg_distrib, differentiableOnEqExp, neg_neg]
+    _ = finrank ℚ F * Real.log k := by rw [Finset.sum_neg_distrib, argumentInProof_397, neg_neg]
 
 private lemma memSingletonIffFinitePlaceEq {F E : Type} [Field F] [NumberField F] [Field E] [NumberField E] [Algebra F E]
     {w₁ w₂ : FinitePlace F} {v : FinitePlace E} (h₁ : v ∈ CoversAndRothBounds.aevalEqZero_3 E {w₁})

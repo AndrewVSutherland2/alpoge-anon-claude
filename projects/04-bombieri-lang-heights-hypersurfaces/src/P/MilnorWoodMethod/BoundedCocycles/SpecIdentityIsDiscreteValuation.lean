@@ -41,7 +41,7 @@ theorem specIdentityIsDiscreteValuation : FilterConditionCondition_3 := by
     obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.1 hτ.1 _ hO
     exact ⟨Metric.ball (U.p (π z)) r, τ, convex_ball _ _, arithmeticInProof_244 hτ Metric.isOpen_ball hball,
       Metric.mem_ball_self hr, by rw [hSubgroupIdentity]⟩
-  have isOpenMemTarget : ∀ (B : Set (Space n)) (σ : Space n → Z) (x : X), x ∈ U.Ω → (U.pull π).IsOpenDifferentiableOnCondition B σ → U.p x ∈ B →
+  have argumentInProof_479 : ∀ (B : Set (Space n)) (σ : Space n → Z) (x : X), x ∈ U.Ω → (U.pull π).IsOpenDifferentiableOnCondition B σ → U.p x ∈ B →
       π (σ (U.p x)) = x → ∀ᶠ x' in 𝓝[U.Ω] x, U.p x' ∈ B ∧ π (σ (U.p x')) = x' := by
     intro B σ x hx hσ hB hOneLeAlgebraMap
     have h1 := mvPolynomialInProof_18 B (π ∘ σ) (NumberFieldLamCondition B σ hσ).1 (U.p x) hB
@@ -60,7 +60,7 @@ theorem specIdentityIsDiscreteValuation : FilterConditionCondition_3 := by
   have locally : ∀ x ∈ U.Ω, ∀ᶠ x' in 𝓝[U.Ω] x, (IsDisjointFromCenters x' ↔ IsDisjointFromCenters x) := by
     intro x hx
     obtain ⟨B, σ, hBc, hσ, hB, hOneLeAlgebraMap⟩ := chartImpl x hx
-    filter_upwards [isOpenMemTarget B σ x hx hσ hB hOneLeAlgebraMap] with x' hx'
+    filter_upwards [argumentInProof_479 B σ x hx hσ hB hOneLeAlgebraMap] with x' hx'
     rw [hSpaceConvex x' B σ hBc hσ hx'.1 hx'.2, hSpaceConvex x B σ hBc hσ hB hOneLeAlgebraMap]
   have alive : ∀ x ∈ U.Ω, ¬IsDisjointFromCenters x := by
     have hcont : ContinuousOn (fun x => decide (IsDisjointFromCenters x)) U.Ω := by

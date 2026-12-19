@@ -6,7 +6,7 @@ noncomputable section
 namespace PureShimura.HeckeFrobenius.hInlGt
 open Matrix MvPowerSeries PureShimura.GradedRingModels PureShimura.IntegralExpansions
 open PureShimura.GradedRingModels.subgroupInProof hiding X ext
-open matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv ValuationPrimesFinrankCondition ContainsSpecialLinearImpl isAlgebraicIff idealEqFinrank algebraicIndependentEqZero ActValidCondition MvPolynomialIsHomogeneousCondition_4 HasDerivAtCondition Bd subfieldInProof_2 OverValuationCondition_2 SubmoduleSubmoduleValuationCondition)
+open matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv ValuationPrimesFinrankCondition IsAdaptedMaximalAbelian isAlgebraicIff idealEqFinrank algebraicIndependentEqZero ActValidCondition MvPolynomialIsHomogeneousCondition_4 HasDerivAtCondition Bd subfieldInProof_2 OverValuationCondition_2 SubmoduleSubmoduleValuationCondition)
 
 section
 variable {P : ℕ → ValuationSubring ℂ → Prop} {R R' : ∀ p, valuationSubringInProof p → Prop} {N : ℕ}
@@ -183,11 +183,11 @@ theorem subringLam (d : T.matrixInProof_16 j f) (h : ∀ y I τ, OverValuationCo
   exact subringIffSubtype.2 (mul_mem (mul_mem (subringIffSubtype.1 s) (pow_mem (subringIffSubtype.1 (integrableGt _ _ _ _ _ c)) j)) (pow_mem (subringIffSubtype.1 hcoordEach) j))
 include b
 theorem aevalEqZero_2 (valuationCen : ValuationRationalPointCondition_2) (G' : TwoFamGenSymData m' V p) {Δ₁ Δ' : Subgroup T'.G} (K : intermediateFieldAlgebraicClosure m V Δ) (pxImpl : m.Pt V x) (K' : intermediateFieldAlgebraicClosure m' V Δ₁) (le : m'.Γ ≤ Δ₁)
-    (pyImpl : m'.Pt V y) (totalDegreeIffEval : MvPolynomialIsHomogeneousCondition_2 m' V Δ₁ y) (cp : m'.DifferentiableExpCondition_2 V) (ry : m'.RationalPointInProof AlgebraicNumbersImpl y) (ixImpl : (Δ' ⊓ Δ₁).relIndex Δ₁ ≠ 0)
+    (pyImpl : m'.Pt V y) (argumentInProof_518 : MvPolynomialIsHomogeneousCondition_2 m' V Δ₁ y) (cp : m'.DifferentiableExpCondition_2 V) (ry : m'.RationalPointInProof AlgebraicNumbersImpl y) (ixImpl : (Δ' ⊓ Δ₁).relIndex Δ₁ ≠ 0)
     (eq : ∀ η' ∈ Δ', ∃ η ∈ Δ, ∀ t : ℂˣ, ∃ u : ℂˣ, L.l (t • η' • y) = u • η • x) (a : f ∈ m.B V ⊥) (a' : f' ∈ m.B V ⊥) (d : T.matrixInProof_16 j f)
     (d' : T.matrixInProof_16 j' f') (h : ∀ y I τ, OverValuationCondition m V y I τ → subringInProof_21 V (τ f) ∧ subringInProof_21 V (τ f')) (valuationBound_4 : AevalNormCondition V Δ x (f * f')) :
     (∀ a, ConeConditionCastAddCondition m' V (L.lam a f)) ∨ ∀ a, ConeConditionCastAddCondition m' V (L.lam a f') := by
-  refine forall_or_right.1 fun i => forall_or_left.1 fun i' => ((valuationCen T' m' V p G').2 Δ₁ y K' le pyImpl totalDegreeIffEval).2 cp ry _ ixImpl _ (b i f a) _ (b i' f' a')
+  refine forall_or_right.1 fun i => forall_or_left.1 fun i' => ((valuationCen T' m' V p G').2 Δ₁ y K' le pyImpl argumentInProof_518).2 cp ry _ ixImpl _ (b i f a) _ (b i' f' a')
     (fun y I τ c _ => ⟨subringLam L sub inj G q integrableGt d (fun y I τ c => (h y I τ c).1) i c, subringLam L sub inj G q integrableGt d' (fun y I τ c => (h y I τ c).2) i' c⟩)
     fun η' k t v => ?_
   obtain ⟨η, k', e⟩ := eq η' k.1

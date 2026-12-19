@@ -1,5 +1,5 @@
 module
-public import P.BombieriLangHeights.ExplicitTowerBounds.DerivIdealSheafIteratePowLe
+public import P.BombieriLangHeights.ExplicitTowerBounds.IterateComparisonBounds
 public import P.ArithmeticVariants.EtaleCoordinateSystems.SupportCoeff
 public import P.ArithmeticVariants.EffectiveNumberFieldBounds.HeightBound
 
@@ -9,7 +9,7 @@ noncomputable section
 namespace Arithmetic.TowerFactorials
 open AbcStatement NumberField Height MvPolynomial Module Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives
 open Arithmetic.V.EffectiveForm.MvPolynomialBoundedDegreeCondition
-open Arithmetic.ExplicitHeights.LiftLangCondition (algOfSize pointEq algebraMapInProof_2 mvPolynomialIdentity_16)
+open Arithmetic.ExplicitHeights.LiftFormValueInequality (algOfSize pointEq algebraMapInProof_2 mvPolynomialIdentity_16)
 
 namespace CardCarrierCondition
 
@@ -131,12 +131,12 @@ theorem succLaw : TowerFactorials.CardCarrierCondition := by
     · have : w l = 0 := by simp [starInProof_8, maxInProof_116, h0, hDetDistinct]
       rw [this, logHeight₁_zero]
       exact logHeight_nonneg _
-    · have rEqZero := hG.valuationNeZero hT.1.1 (hle 1 (by norm_num)) hz (hf 0) h0
+    · have argumentInProof_438 := hG.valuationNeZero hT.1.1 (hle 1 (by norm_num)) hz (hf 0) h0
       have hfA : ∀ i, f i ∈ z.A := fun i => hmem 0 (by norm_num) _ (hf i)
       have hMulEqMatrix : (f 0)⁻¹ ∈ z.A := hmem 1 (by norm_num) _ hDivPosIdentity
       have hq : w l = z.val (f l.succ) / z.val (f 0) := by
         simp only [starInProof_8, maxInProof_116, Function.comp_apply, div_eq_mul_inv]
-        rw [algebraMapInProof_2 z (hfA l.succ) hMulEqMatrix, eq_inv_of_mul_eq_one_right rEqZero]
+        rw [algebraMapInProof_2 z (hfA l.succ) hMulEqMatrix, eq_inv_of_mul_eq_one_right argumentInProof_438]
       rw [hq, logHeight₁_div_eq_logHeight]
       have he : ![z.val (f l.succ), z.val (f 0)] = (z.val ∘ f) ∘ ![l.succ, 0] := by
         funext k

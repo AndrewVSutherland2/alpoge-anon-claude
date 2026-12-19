@@ -65,7 +65,7 @@ theorem tendstoIdentity (hW : ZeroFreeHalfPlane.IooCondition) {J : Type} [Fintyp
       refine div_le_div_of_nonneg_right ?_ hSubMemPow.le
       exact (div_le_self (NNReal.coe_nonneg _) hμ.1.le).trans (NNReal.coe_le_coe.2 (hB _ _ _ _))
   obtain ⟨dualNumber_37, _, V, hMonotoneEqMono, hDerivBound, hVU, hfl⟩ := measurableSetIdentity hMeasurableSetEqMeasurableSetIoo g hgm hgb
-  choose valuationSubringValuation hzf using hfl
+  choose argumentInProof_521 hzf using hfl
   set hLeMulOfOneLeRightIdentity : ℝ := ε0 / (2 * (C ^ 2 + 1) * (Fintype.card dualNumber_37 + 1)) with cardInProof_155
   have hε2 : 0 < hLeMulOfOneLeRightIdentity := by positivity
   have hVsub : ∀ σ, V σ ⊆ windowRange p := fun σ => hVU ▸ Set.subset_iUnion V σ
@@ -81,7 +81,7 @@ theorem tendstoIdentity (hW : ZeroFreeHalfPlane.IooCondition) {J : Type} [Fintyp
   let ι := {σ : dualNumber_37 // (K σ).Nonempty}
   let hSubalgebraEqForallFinTwo : ι → ℝ := fun k => k.2.some
   let U : ι → Set ℝ := fun k =>
-    Wo k.1 ∩ windowRange p ∩ Set.Ioo (h * (valuationSubringValuation none k.1 - 1)) (h * (valuationSubringValuation none k.1 + 2))
+    Wo k.1 ∩ windowRange p ∩ Set.Ioo (h * (argumentInProof_521 none k.1 - 1)) (h * (argumentInProof_521 none k.1 + 2))
   have hmemU : ∀ (σ : dualNumber_37) (μ : ℝ) (hμ : μ ∈ K σ), μ ∈ U ⟨σ, ⟨μ, hμ⟩⟩ := by
     intro σ μ hμ
     have hV := hKV σ hμ
@@ -90,14 +90,14 @@ theorem tendstoIdentity (hW : ZeroFreeHalfPlane.IooCondition) {J : Type} [Fintyp
     have h2 := Int.lt_floor_add_one (μ / h)
     change ⌊μ / h⌋ = _ at hfl
     rw [hfl] at h1 h2
-    have e1 : h * valuationSubringValuation none σ ≤ μ := by rw [le_div_iff₀ hh] at h1; linarith
-    have e2 : μ < h * (valuationSubringValuation none σ + 1) := by rw [div_lt_iff₀ hh] at h2; linarith
+    have e1 : h * argumentInProof_521 none σ ≤ μ := by rw [le_div_iff₀ hh] at h1; linarith
+    have e2 : μ < h * (argumentInProof_521 none σ + 1) := by rw [div_lt_iff₀ hh] at h2; linarith
     exact ⟨⟨((isOpenInProof_31 σ).2 hμ), hVsub σ hV⟩, by nlinarith, by nlinarith⟩
   have hHmemUIdentity : ∀ k, hSubalgebraEqForallFinTwo k ∈ U k := fun k => hmemU k.1 _ k.2.some_mem
   have hUI : ∀ k, U k ⊆ Set.Ioo 1 (p : ℝ) := fun k μ hμ => hIooIdentity_4 ▸ hμ.1.2
   have hUdImpl : Pairwise (Function.onFun Disjoint U) := by
-    intro k l existsDenCast
-    have : k.1 ≠ l.1 := fun e => existsDenCast (Subtype.ext e)
+    intro k l argumentInProof_398
+    have : k.1 ≠ l.1 := fun e => argumentInProof_398 (Subtype.ext e)
     exact (hWEqPolynomial this).mono (fun μ hμ => hμ.1.1) (fun μ hμ => hμ.1.1)
   have hCBound_2 : ∀ j i m k, filterRange (a j) (hSubalgebraEqForallFinTwo k) i m ≤ B := by
     intro j i m k
@@ -110,10 +110,10 @@ theorem tendstoIdentity (hW : ZeroFreeHalfPlane.IooCondition) {J : Type} [Fintyp
     have hUInclusion_2 : U k ⊆ windowRange p := fun μ hμ => hμ.1.2
     exact ⟨hUo, hUInclusion_2, (p : ℝ).toNNReal,
       ⟨filterGam hUo.measurableSet hUInclusion_2, multiplicativeIff (hUI k), measurePrimePos hUo ⟨hSubalgebraEqForallFinTwo k, hHmemUIdentity k⟩ (hUI k)⟩⟩
-  · refine ⟨max (h * (valuationSubringValuation none k.1 - 1)) 1, by positivity, fun μ hμ => ⟨?_, ?_⟩⟩
+  · refine ⟨max (h * (argumentInProof_521 none k.1 - 1)) 1, by positivity, fun μ hμ => ⟨?_, ?_⟩⟩
     · exact max_le hμ.2.1.le (hUI k hμ).1.le
-    · have hm1 : (1 : ℝ) ≤ max (h * (valuationSubringValuation none k.1 - 1)) 1 := le_max_right _ _
-      have hm2Impl : h * (valuationSubringValuation none k.1 - 1) ≤ max (h * (valuationSubringValuation none k.1 - 1)) 1 := le_max_left _ _
+    · have hm1 : (1 : ℝ) ≤ max (h * (argumentInProof_521 none k.1 - 1)) 1 := le_max_right _ _
+      have hm2Impl : h * (argumentInProof_521 none k.1 - 1) ≤ max (h * (argumentInProof_521 none k.1 - 1)) 1 := le_max_left _ _
       have hMBound := mul_le_mul_of_nonneg_left hm1 hδ.le
       have coeffFinsupp_4 := hμ.2.2
       nlinarith

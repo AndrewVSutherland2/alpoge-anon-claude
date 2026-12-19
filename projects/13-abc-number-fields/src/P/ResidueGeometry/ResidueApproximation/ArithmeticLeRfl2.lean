@@ -99,7 +99,7 @@ private theorem isRatIdentity {A : ArithmeticGaussianGeometry} {d : ArakelovDegr
       ((k : ℝ≥0)⁻¹ • E.ringHomBound (atTopElim (0, 1))).firstMoment = μ := by
   have hk' : (0 : ℝ) < k := by exact_mod_cast hk
   have ne : atTopElim (0, 1) ≠ 0 := onePointInfty_2.1
-  have dEqAdd : (E.sumR : ℝ) = k * R₀ := by
+  have argumentInProof_457 : (E.sumR : ℝ) = k * R₀ := by
     simp [BinaryForms.Data.sumR, hR]
   have fib := E.stepIdentityUnusedVariablesEq onePointInfty_2
   have mean : ((k : ℝ≥0)⁻¹ • E.ringHomBound (atTopElim (0, 1))).firstMoment = μ := by
@@ -111,7 +111,7 @@ private theorem isRatIdentity {A : ArithmeticGaussianGeometry} {d : ArakelovDegr
     have := (InjInjectivePadicValNatData.leBotIffLtCeil (E.onePointInfty ne)).smul (k : ℝ≥0)⁻¹
     rw [fib] at this
     convert this using 1
-    rw [dEqAdd]
+    rw [argumentInProof_457]
     push_cast
     field_simp
   have fin := (ArithmeticGaussianGeometry.imageSubset E.toData E.fin (atTopElim (0, 1))).smul (k : ℝ≥0)⁻¹
@@ -122,19 +122,19 @@ private theorem isRatIdentity {A : ArithmeticGaussianGeometry} {d : ArakelovDegr
     simpa using d.natAbsEqMul_2 (k : ℝ≥0)⁻¹ 0 (E.ringHomBound (atTopElim (0, 1)))
   have hsum : ∑ a, d.D (E.z a) ≤ k * B := by
     simpa using Finset.sum_le_card_nsmul Finset.univ _ B fun a _ => hD a
-  rw [ht0Impl, dEqAdd] at h₁
+  rw [ht0Impl, argumentInProof_457] at h₁
   rw [hs, inv_mul_le_iff₀ hk']
   nlinarith
 
 private theorem subDivisibility_8 {C₀ : ℕ} {J ε V : ℝ} {k : ℕ} {v : Fin k → ℕ} (hvImpl : Function.Injective v)
-    (hv0Impl : ∀ a, 1 ≤ v a) (hV : ∀ a, (v a : ℝ) ≤ V) (differentiableOnEqExp : 2 * Real.log V ≤ ε * instProperSpaceMatrix C₀ J)
+    (hv0Impl : ∀ a, 1 ≤ v a) (hV : ∀ a, (v a : ℝ) ≤ V) (argumentInProof_397 : 2 * Real.log V ≤ ε * instProperSpaceMatrix C₀ J)
     (hε : 0 ≤ ε) :
     EvalGtNcardCondition ((k * k + k) * ε) fun p : submoduleInProof_12 C₀ J =>
       (∀ a b, a ≠ b → ¬ ((p.1 : ℕ) : ℤ) ∣ (v a : ℤ) - v b) ∧ ∀ a,
           ¬ ((p.1 : ℕ) : ℤ) ∣ (v a : ℤ) := by
   have hLogIdentity_124 : ∀ m : ℤ, m ≠ 0 → |(m : ℝ)| ≤ V → 2 * Real.log |(m : ℝ)| ≤ ε * instProperSpaceMatrix C₀ J :=
       fun m hm h =>
-    le_trans (by gcongr) differentiableOnEqExp
+    le_trans (by gcongr) argumentInProof_397
   have pair : ∀ a b : Fin k, EvalGtNcardCondition ε fun p : submoduleInProof_12 C₀ J => a ≠ b →
       ¬ ((p.1 : ℕ) : ℤ) ∣ (v a : ℤ) - v b := fun a b => by
     by_cases hab : a = b
@@ -220,10 +220,10 @@ private theorem logLePow_39 {t l J N : ℝ} (tendstoGtCoeff : t ≤ l) (addLePow
   have analyticAtInProof : 0 < l := by linarith
   have LamAlgebraicNumbersCondition : 1 ≤ J := (one_le_pow₀ (by linarith)).trans comapSubtype
   rw [Real.log_pow, inv_pow, ← div_eq_inv_mul, le_div_iff₀ (by positivity)]
-  have differentiableOnEqExp : Real.log J ≤ l := hLogLeT_5.trans tendstoGtCoeff
+  have argumentInProof_397 : Real.log J ≤ l := hLogLeT_5.trans tendstoGtCoeff
   calc 2 * ((11 : ℕ) * Real.log J) * l ^ 7 ≤ 22 * l * l ^ 7 := by
         push_cast
-        have := mul_le_mul_of_nonneg_right differentiableOnEqExp (pow_nonneg analyticAtInProof.le 7)
+        have := mul_le_mul_of_nonneg_right argumentInProof_397 (pow_nonneg analyticAtInProof.le 7)
         linarith
     _ ≤ l * l * l ^ 7 := by gcongr; linarith
     _ = l ^ 9 := by ring
@@ -315,9 +315,9 @@ theorem arithmeticLeRfl (meanInProof_6 : CharZeroSupportMonomialCondition) (resI
     supportMonomialIff.1 ((stepCondition_3 (g t) (δ := 1)).2 (supportMonomialIff.2 hSupportMonomialIdentity_7))
   set k := ⌈s.lam⌉₊ with hk
   set m' := ⌈8 * s.J ^ 10 / k⌉₊ with hm'
-  have existsDenCast : s.lam ≤ k := Nat.le_ceil _
+  have argumentInProof_398 : s.lam ≤ k := Nat.le_ceil _
   have hku : (k : ℝ) ≤ 2 * s.lam := (Nat.ceil_lt_add_one analyticAtInProof.le).le.trans (by linarith only [l1])
-  have mvPolynomialInProof : 0 < k := by exact_mod_cast analyticAtInProof.trans_le existsDenCast
+  have mvPolynomialInProof : 0 < k := by exact_mod_cast analyticAtInProof.trans_le argumentInProof_398
   have injRingHom : 8 * s.J ^ 10 ≤ (k : ℝ) * m' := by
     have := Nat.le_ceil (8 * s.J ^ 10 / k)
     rw [div_le_iff₀ (by positivity)] at this
@@ -529,21 +529,21 @@ theorem arithmeticLeRfl (meanInProof_6 : CharZeroSupportMonomialCondition) (resI
         dist_comm (A.reduceFiltration P w) ((𝒮 p).evalEqZero_2 (uo p)), t1, hCardEqBy_5, isUnitInProof, hByIdentity_148]
   set I' := insert (c.name n) I with hI'
   have sub : I ⊆ I' := Finset.subset_insert _ _
-  have : ∀ j, NeZero (size n s j) := fun j => ⟨by simp [size, Sc.logHeightLeFinrank_2]⟩
+  have : ∀ j, NeZero (size n s j) := fun j => ⟨by simp [size, Sc.powAddTwo]⟩
   have hSizeIdentity_4 : ∀ j < n, ((size n s (j + 1) : ℕ) : ℝ) * s.J ^ 45 ≤ (size n s j : ℕ) := fun j hj => by
     have e : 3 * n + 51 - j = (3 * n + 51 - (j + 1)) + 1 := by omega
     simp only [size]
     rw [e]
     have := heightLeFinrank (3 * n + 51 - (j + 1))
-    have : (0 : ℝ) ≤ (s.logHeightLeFinrank_2 n 10 (3 * n + 51 - (j + 1)) : ℝ) * s.J ^ 45 := by positivity
+    have : (0 : ℝ) ≤ (s.powAddTwo n 10 (3 * n + 51 - (j + 1)) : ℝ) * s.J ^ 45 := by positivity
     linarith
-  have hq2Impl : ∀ j, 2 ≤ size n s j := fun j => by simp [size, Sc.logHeightLeFinrank_2]
+  have hq2Impl : ∀ j, 2 ≤ size n s j := fun j => by simp [size, Sc.powAddTwo]
   have hmem : ∀ j ≤ n, c.name j ∈ I' := fun j hj => by
     rcases hj.lt_or_eq with hj | rfl
     · exact Finset.mem_insert_of_mem (st.mem j hj)
     · exact Finset.mem_insert_self _ _
-  have h3 : 3 ≤ k := by exact_mod_cast (show (3 : ℝ) ≤ k by linarith only [existsDenCast, addLePow_2])
-  have hlk : (s.lamIdentity : ℝ) ≤ k := by rw [Sc.lamIdentity, Real.coe_toNNReal _ analyticAtInProof.le]; exact existsDenCast
+  have h3 : 3 ≤ k := by exact_mod_cast (show (3 : ℝ) ≤ k by linarith only [argumentInProof_398, addLePow_2])
+  have hlk : (s.lamIdentity : ℝ) ≤ k := by rw [Sc.lamIdentity, Real.coe_toNNReal _ analyticAtInProof.le]; exact argumentInProof_398
   have hPowEqPowLePowRight_62 : ∀ a, (v a : ℝ) ≤ s.J ^ 40 :=
       fun a => (hSubmoduleIdentity_5 a).trans (pow_le_pow_right₀ LamAlgebraicNumbersCondition (by norm_num))
   have hAb : ∀ p, Q p → IsFixedByStabilizer (submoduleSize I') (nameInProof_3 p) ∧ HermiteCondition (T.low p) c I' (δ + 2) (nameInProof_3 p) := fun p hq => by
@@ -567,7 +567,7 @@ theorem arithmeticLeRfl (meanInProof_6 : CharZeroSupportMonomialCondition) (resI
       unfold radius
       linarith only [dist_triangle w u 0, hSubmoduleRat_2]
     rw [← isAlgebraicInProof_148] at hRingOfIntegersIdentity
-    exact SubringArithmeticCondition_5.powBoundInProof_471 (valueNonneg u) (valueNonneg w) hr hu existsDenCast addLePow_2
+    exact SubringArithmeticCondition_5.powBoundInProof_471 (valueNonneg u) (valueNonneg w) hr hu argumentInProof_398 addLePow_2
         (by linarith only [powBoundInProof_10]) hRingOfIntegersIdentity hy0
   refine ⟨Ψ, y.shiftByNegFirstMoment, nameInProof_3, ⟨matrixEqQ.mono (by linarith only [hAddEqFloorLe]) le_rfl, fun j hj =>
       Finset.mem_insert_of_mem (st.mem j hj),

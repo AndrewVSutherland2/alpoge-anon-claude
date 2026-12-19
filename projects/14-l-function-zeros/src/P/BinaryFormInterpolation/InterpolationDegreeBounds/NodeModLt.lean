@@ -18,15 +18,15 @@ variable {A : ArithmeticGaussianGeometry} {k : ℕ} (F : NodeInjInjectiveNodeDat
 def mvPolynomialNeZero_3 (c : Fin k) (n : ℕ) : Fin k :=
   ⟨(n + c) % k, Nat.mod_lt _ (by have := F.two_le; omega)⟩
 
-def evalDistinctElim (a : ℕ) (c : Fin k) : Matrix (Fin (k * (2 * F.intermediateFieldFrame))) (Fin (2 * F.intermediateFieldFrame) × Fin k) ℚ :=
+def taylorCoeffMatrix (a : ℕ) (c : Fin k) : Matrix (Fin (k * (2 * F.intermediateFieldFrame))) (Fin (2 * F.intermediateFieldFrame) × Fin k) ℚ :=
   Matrix.of fun n fIff => (-1 : ℚ) ^ ((n : ℕ) / k) * ((2 * F.intermediateFieldFrame - fIff.1 + ((n : ℕ) / k) - 1).choose (((n : ℕ) / k)) : ℚ) *
     (F.u a (F.mvPolynomialNeZero_3 c n) fIff.2 : ℚ) ^ (-((2 * F.intermediateFieldFrame - fIff.1 + ((n : ℕ) / k) : ℕ) : ℤ))
 
 def matrixInProof_456 (a : ℕ) (c : Fin k) (n : ℕ) : Matrix (Fin (k * (2 * F.intermediateFieldFrame))) (Fin (2 * F.intermediateFieldFrame) × Fin k) ℚ :=
-  Matrix.of fun m fIff => if (m : ℕ) < n then F.evalDistinctElim a c m fIff else 0
+  Matrix.of fun m fIff => if (m : ℕ) < n then F.taylorCoeffMatrix a c m fIff else 0
 
 def matrixInProof_372 (a : ℕ) (c : Fin k) (n : Fin (k * (2 * F.intermediateFieldFrame))) : Matrix Unit (Fin (2 * F.intermediateFieldFrame) × Fin k) ℚ :=
-  Matrix.of fun _ fIff => F.evalDistinctElim a c n fIff
+  Matrix.of fun _ fIff => F.taylorCoeffMatrix a c n fIff
 
 def submoduleInProof_106 (a : ℕ) (c : Fin k) (n : ℕ) : A.M.Sub (Fin (2 * F.intermediateFieldFrame) × Fin k) :=
   F.S ⊓ SubmoduleSystem.Sub.comap (F.matrixInProof_456 a c n) ⊥

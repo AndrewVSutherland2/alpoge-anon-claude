@@ -107,7 +107,7 @@ private theorem sumLeLog_22 {θ p m : ℝ} (s : Finset ℤ) (n : ℕ) (hs : s.ca
 
 private theorem sumLeLog_26 {ε θ τ p m w : ℝ} (s : Finset ℤ) (n : ℕ) (hs : s.card = n) (A B : ℤ → ℝ)
     (hA0Impl : ∀ k ∈ s, 0 ≤ A k) (hB0 : ∀ k ∈ s, 0 ≤ B k) (hLamMembership : ∀ k ∈ s, A k ≤ p) (hε : 0 < ε) (hSubMemPow : ε ≤ 1)
-    (hValuePos_26 : 0 < θ) (hθ : θ ≤ 1 / 16) (inlInProof_57 : 0 < τ) (differentiableOnEqExp : Real.log (256 / ε) ≤ ε / 256 * Real.log (1 / τ))
+    (hValuePos_26 : 0 < θ) (hθ : θ ≤ 1 / 16) (inlInProof_57 : 0 < τ) (argumentInProof_397 : Real.log (256 / ε) ≤ ε / 256 * Real.log (1 / τ))
     (hξ : θ / τ + 2 * θ ≤ 1 / 2) (logInProof_170 : 2 * logInProof_22 (θ / τ + 2 * θ) ≤ ε / 256) (hp : 0 < p)
     (hpmImpl : p ≤ m) (hw0 : 0 ≤ w) (hw : w ≤ θ) (hB : ∑ k ∈ s, B k ≤ n * m * w + 2 * n * θ * p) :
     ∑ k ∈ s, negMulLogInProof_3 (A k) (B k) ≤ ε / 256 * n * (m * logInProof_22 (p / m) + 2 * (m * w)) := by
@@ -133,7 +133,7 @@ private theorem sumLeLog_26 {ε θ τ p m w : ℝ} (s : Finset ℤ) (n : ℕ) (h
     have hPrimrecSuccIdentity : o ≤ 1 / 2 := by rw [ho]; linarith
     have hinv : 1 / o = 256 / ε := by rw [ho]; field_simp
     have hlo : Real.log (1 / (1 - o)) ≤ 2 * o := logLeMul_29 hONonneg_2.le hPrimrecSuccIdentity
-    have hAlgebraMapNeZero : 0 ≤ Real.log (256 / ε) := Real.log_nonneg (by rw [le_div_iff₀ hε]; linarith)
+    have argumentInProof_405 : 0 ≤ Real.log (256 / ε) := Real.log_nonneg (by rw [le_div_iff₀ hε]; linarith)
     have step : ∀ k ∈ s, negMulLogInProof_3 (A k) (B k) ≤ A k * Real.log (256 / ε) + B k * (2 * o) := by
       intro k hk
       have h1 := logBound_614 (hA0Impl k hk) (hB0 k hk) hONonneg_2 (by linarith)
@@ -143,13 +143,13 @@ private theorem sumLeLog_26 {ε θ τ p m w : ℝ} (s : Finset ℤ) (n : ℕ) (h
     have hsum : ∑ k ∈ s, negMulLogInProof_3 (A k) (B k) ≤ n * p * Real.log (256 / ε) + (∑ k ∈ s, B k) * (2 * o) := by
       calc ∑ k ∈ s, negMulLogInProof_3 (A k) (B k) ≤ ∑ k ∈ s, (A k * Real.log (256 / ε) + B k * (2 * o)) := sum_le_sum step
         _ = ∑ k ∈ s, A k * Real.log (256 / ε) + (∑ k ∈ s, B k) * (2 * o) := by rw [sum_add_distrib, sum_mul]
-        _ ≤ _ := by gcongr; exact hRangeEqInfinitePlace_2 _ hAlgebraMapNeZero
+        _ ≤ _ := by gcongr; exact hRangeEqInfinitePlace_2 _ argumentInProof_405
     have hInrIdentity_2 : Real.log (1 / τ) ≤ Real.log m - Real.log p := by
       rw [← Real.log_div hm.ne' hp.ne']
       refine Real.log_le_log (by positivity) ?_
       rw [div_le_div_iff₀ inlInProof_57 hp]; linarith
     have hplImpl : p * Real.log (256 / ε) ≤ o * (p * (Real.log m - Real.log p)) := by
-      have := mul_le_mul_of_nonneg_left (differentiableOnEqExp.trans (mul_le_mul_of_nonneg_left hInrIdentity_2 hONonneg_2.le)) hp.le
+      have := mul_le_mul_of_nonneg_left (argumentInProof_397.trans (mul_le_mul_of_nonneg_left hInrIdentity_2 hONonneg_2.le)) hp.le
       linarith
     have hB2 := mul_le_mul_of_nonneg_right hB (by positivity : (0 : ℝ) ≤ 2 * o)
     have e1 := mul_le_mul_of_nonneg_left hplImpl hN
@@ -160,9 +160,9 @@ private theorem sumLeLog_26 {ε θ τ p m w : ℝ} (s : Finset ℤ) (n : ℕ) (h
     nlinarith [e1, e2, e3Impl, hB2, hsum]
   ·
     set ξ := θ / τ + 2 * θ with intermediateFieldMemAdjoinSimple_2
-    have hValueNeZero_17 : 0 < ξ := by positivity
-    have hLogIdentity_347 : Real.log (1 / (1 - ξ)) ≤ 2 * ξ := logLeMul_29 hValueNeZero_17.le hξ
-    have hAlgebraMapNeZero : 0 ≤ Real.log (1 / ξ) := Real.log_nonneg (by rw [le_div_iff₀ hValueNeZero_17]; linarith)
+    have argumentInProof_430 : 0 < ξ := by positivity
+    have hLogIdentity_347 : Real.log (1 / (1 - ξ)) ≤ 2 * ξ := logLeMul_29 argumentInProof_430.le hξ
+    have argumentInProof_405 : 0 ≤ Real.log (1 / ξ) := Real.log_nonneg (by rw [le_div_iff₀ argumentInProof_430]; linarith)
     have step : ∀ k ∈ s, negMulLogInProof_3 (A k) (B k) ≤ A k * (2 * ξ) + B k * Real.log (1 / ξ) := by
       intro k hk
       have h1 := logBound_614 (hA0Impl k hk) (hB0 k hk) (by linarith : (0 : ℝ) < 1 - ξ) (by linarith)
@@ -201,7 +201,7 @@ theorem sumLeLog_6 {ε θ : ℝ} (hε : 0 < ε) (hSubMemPow : ε ≤ 1) (hθ : L
     (hB : ∑ k ∈ s, B k ≤ n * m * w + 2 * n * θ * p) :
     ∑ k ∈ s, (negMulLogInProof_3 (A k) (B k) + negMulLogInProof_3 (C k) (D k)) ≤
       ε / 128 * n * (m * logInProof_22 (p / m) + m * w) := by
-  obtain ⟨hValuePos_26, hAevalIdentityBound, hNegMulLog, τ, inlInProof_57, -, differentiableOnEqExp, hξ, logInProof_170⟩ := hθ
+  obtain ⟨hValuePos_26, hAevalIdentityBound, hNegMulLog, τ, inlInProof_57, -, argumentInProof_397, hξ, logInProof_170⟩ := hθ
   have hN : (0 : ℝ) ≤ n := n.cast_nonneg
   rcases eq_or_lt_of_le hp0 with hp | hp
   · subst hp
@@ -217,7 +217,7 @@ theorem sumLeLog_6 {ε θ : ℝ} (hε : 0 < ε) (hSubMemPow : ε ≤ 1) (hθ : L
     positivity
   · have hm : 0 < m := lt_of_lt_of_le hp hpmImpl
     have hCD := sumLeLog_22 s n hs C D hC0Impl hD0 hMaxBound_2 hValuePos_26 hAevalIdentityBound hp hpmImpl hC
-    have hAB := sumLeLog_26 s n hs A B hA0Impl hB0 hLamMembership hε hSubMemPow hValuePos_26 hAevalIdentityBound inlInProof_57 differentiableOnEqExp hξ logInProof_170 hp hpmImpl hw0 hw hB
+    have hAB := sumLeLog_26 s n hs A B hA0Impl hB0 hLamMembership hε hSubMemPow hValuePos_26 hAevalIdentityBound inlInProof_57 argumentInProof_397 hξ logInProof_170 hp hpmImpl hw0 hw hB
     rw [sum_add_distrib]
     have hM : p ≤ m * logInProof_22 (p / m) := by
       have hφ2 : m * logInProof_22 (p / m) = p * (1 + (Real.log m - Real.log p)) := by

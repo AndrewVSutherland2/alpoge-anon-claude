@@ -23,8 +23,8 @@ theorem mulBoundInProof_382 {a s x ε : ℝ} (ha0 : 0 ≤ a) (hasImpl : a ≤ s)
     -(s * ε) ≤ a * x := by
   nlinarith [mul_le_mul_of_nonneg_left hx ha0, mul_le_mul_of_nonneg_right hasImpl hε]
 
-theorem unfoldLocalLe (S : LocalImpl.ZeroEmodSubEmodTheory.LogCondition_3) (j : ℕ) : S.N j ≤ S.N 0 := by
-  unfold LocalImpl.ZeroEmodSubEmodTheory.LogCondition_3.N
+theorem unfoldLocalLe (S : ResidueTowers.ZeroEmodSubEmodTheory.LogCondition_3) (j : ℕ) : S.N j ≤ S.N 0 := by
+  unfold ResidueTowers.ZeroEmodSubEmodTheory.LogCondition_3.N
   apply Nat.mul_le_mul_left
   apply Nat.pow_le_pow_right (Nat.pos_of_ne_zero (NeZero.ne S.P))
   have := Nat.mul_le_mul_right (S.υ + 1) (Nat.sub_le S.r j)
@@ -41,12 +41,12 @@ theorem cardLePow_94 (E : LocalResolutionData L) {q : ℕ} (hq0Impl : 0 < q) (hq
     exact Real.log_le_log (pow_pos (by linarith) _) E.pow_le
   have hCardEqBy_3 : Real.log E.Z ≤ E.Z - 1 := Real.log_le_sub_one_of_pos hZ0
   have hLogEqLogNonneg_52 : 0 ≤ Real.log E.Z := Real.log_nonneg hZ1
-  have hConstantCoeffEqZero_2 : (0 : ℝ) < q := by exact_mod_cast hq0Impl
+  have argumentInProof_408 : (0 : ℝ) < q := by exact_mod_cast hq0Impl
   have hqt : (q : ℝ) ≤ (E.top : ℝ) := by exact_mod_cast hq
   have htop : Real.log (E.top : ℝ) = (⌈E.Z ^ 5⌉₊ : ℝ) * Real.log (E.P : ℝ) := by
     rw [LocalResolutionData.top, Nat.cast_pow, Real.log_pow]
   have hceil : (⌈E.Z ^ 5⌉₊ : ℝ) ≤ E.Z ^ 5 + 1 := (Nat.ceil_lt_add_one (by positivity)).le
-  have hl : Real.log q ≤ Real.log (E.top : ℝ) := Real.log_le_log hConstantCoeffEqZero_2 hqt
+  have hl : Real.log q ≤ Real.log (E.top : ℝ) := Real.log_le_log argumentInProof_408 hqt
   have hD0 : (0 : ℝ) ≤ Fintype.card E.w.D := Nat.cast_nonneg _
   have hValueNonneg_30 : 0 ≤ Real.log (E.P : ℝ) := Real.log_nonneg hP1
   calc (Fintype.card E.w.D : ℝ) * Real.log q
@@ -95,7 +95,7 @@ theorem sqrtLeAdd {r β Z T e : ℝ} (k : ℕ) (hβ : 0 < β) (hZImpl : 1 ≤ Z)
 
 end NumberFieldAbsoluteValueCondition
 
-theorem powLeMatrix_33 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem powLeMatrix_33 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ F : E.LocalLogConditionRLeTopLeData, E.NeZeroSubmoduleCondition F.m F.r (E.Z ^ k')⁻¹ (E.coneAckMembershipNe F.v) →
       ∀ {m : ℕ} (C : MixedSampleSpace → Fin m), IsUniformLocal (fun ω => ((fun j : Fin F.S.r => F.X.H j ω), C ω)) →
       IsDeterminedBy C (fun ω => (F.X.V ω, F.X.A ω)) →
@@ -151,7 +151,7 @@ theorem powLeMatrix_33 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition
     rw [(hLogIdentity_41 j).H, Fintype.card_fun, ZMod.card, Nat.cast_pow, Real.log_pow]
     have hNsubH : F.S.AlgSpanBoundCondition j ≤ E.top := by
       have h1 : F.S.AlgSpanBoundCondition j ≤ F.S.N j := by
-        rw [LocalImpl.ZeroEmodSubEmodTheory.LogCondition_3.mulIdentity_180]
+        rw [ResidueTowers.ZeroEmodSubEmodTheory.LogCondition_3.mulIdentity_180]
         exact Nat.le_mul_of_pos_left _ (Nat.pos_of_ne_zero (NeZero.ne _))
       exact h1.trans ((NumberFieldAbsoluteValueCondition.unfoldLocalLe F.S j).trans hTopEqBy_7)
     have := NumberFieldAbsoluteValueCondition.cardLePow_94 E (Nat.pos_of_ne_zero (NeZero.ne _)) hNsubH
@@ -167,7 +167,7 @@ theorem powLeMatrix_33 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition
   have hPowEqBy_666 : H (fun ω => (F.X.V ω, F.X.A ω)) ≤ E.sc.T ^ 2 := by
     have hNV : F.S.cardOnePoint ≤ E.top := by
       have h1 : F.S.cardOnePoint ≤ F.S.N 0 := by
-        rw [LocalImpl.ZeroEmodSubEmodTheory.LogCondition_3.mulIdentity_95]
+        rw [ResidueTowers.ZeroEmodSubEmodTheory.LogCondition_3.mulIdentity_95]
         exact Nat.le_mul_of_pos_left _ (Nat.pos_of_ne_zero (NeZero.ne _))
       exact h1.trans hTopEqBy_7
     have hcard : Fintype.card (expIdentity E.w.D F.S.cardOnePoint × ((j : Fin F.S.r) → expIdentity E.w.D (F.S.N (j + 1)))) ≤

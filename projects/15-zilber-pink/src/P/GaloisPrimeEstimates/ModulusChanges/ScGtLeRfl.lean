@@ -20,8 +20,8 @@ open ArithmeticProofFramework.ZerosVariant
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.ScHYTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ScHYTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : PairMemDomUpperData L)
 
@@ -35,8 +35,8 @@ theorem submoduleGt_100 (sc : UltrafilterTendstoAtTopRepData) (σ : L ≃ₐ[ℚ
     (a : Unit × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0) {G₀ e₀ : ℝ}
     (J₁ : w.NeZeroSubmoduleZModDigitsData sc.ω 1 q sc.n a₁ G₀ G₀ e₀ sc.τ e₀) (J₂ : w.NeZeroSubmoduleZModDigitsData sc.ω σ q sc.n a₂ G₀ G₀ e₀ sc.τ e₀)
     (hcone : ∀ (P : Nat.Primes) (E : Unit × (L ≃ₐ[ℚ] L) → MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n)), (∀ i, IsUniformLocal (E i)) →
-      (boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sc.n (a i) (E i)) =
-        w.derivationInProof.coneImpl P sc.n a₁ (E ((), 1)) ⊞₂ w.derivationInProof.coneImpl P sc.n a₂ (E ((), σ)))
+      (boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sc.n (a i) (E i)) =
+        w.derivationInProof.localDigitFiltration P sc.n a₁ (E ((), 1)) ⊞₂ w.derivationInProof.localDigitFiltration P sc.n a₂ (E ((), σ)))
     (hω : w.subalgebraInProof sc.ω) (he₀ : 0 < e₀) (he : 60 * e₀ ≤ sc.e) (hG₀ : 1 ≤ G₀)
     (logInProof_163 : Real.log (G₀ / e₀) ≤ sc.T) (hG : 200 * w.algebraMapInProof * sc.T * G₀ ≤ sc.G)
     (Y : MixedSampleSpace → expIdentity w.D q) (hY : IsUniformLocal Y) :
@@ -72,21 +72,21 @@ theorem submoduleGt_100 (sc : UltrafilterTendstoAtTopRepData) (σ : L ≃ₐ[ℚ
       _ ≤ 3 * sc.T := by linarith
   obtain ⟨submoduleInProof_23, hLdef⟩ : ∃ submoduleInProof_23 : ℝ, submoduleInProof_23 = Real.log (2 * S / e₀) := ⟨_, rfl⟩
   rw [← hLdef] at hL0Impl hL
-  obtain ⟨matrixInProof_38, hMatrixAlgebraMap⟩ : ∃ matrixInProof_38 : ℝ, matrixInProof_38 = ((2 : ℕ) : ℝ) * G₀ + w.algebraMapInProof * ((2 : ℕ) : ℝ) * S * submoduleInProof_23 := ⟨_, rfl⟩
+  obtain ⟨argumentInProof_485, hMatrixAlgebraMap⟩ : ∃ argumentInProof_485 : ℝ, argumentInProof_485 = ((2 : ℕ) : ℝ) * G₀ + w.algebraMapInProof * ((2 : ℕ) : ℝ) * S * submoduleInProof_23 := ⟨_, rfl⟩
   have hSLImpl : S * submoduleInProof_23 ≤ (6 * G₀) * (3 * sc.T) := mul_le_mul hPowBound_77 hL hL0Impl (by positivity)
   have hLogIdentity_86 : w.algebraMapInProof * (S * submoduleInProof_23) ≤ 18 * X := by
     have h := mul_le_mul_of_nonneg_left hSLImpl (by linarith : (0 : ℝ) ≤ w.algebraMapInProof)
     have e : w.algebraMapInProof * ((6 * G₀) * (3 * sc.T)) = 18 * X := by rw [hAlgebraMapEqEval]; ring
     linarith
   have hAlgebraMapEqMulNonneg_3 : 0 ≤ w.algebraMapInProof * (S * submoduleInProof_23) := mul_nonneg (by linarith) (mul_nonneg hS0 hL0Impl)
-  have hHspecIdentity : matrixInProof_38 = 2 * G₀ + 2 * (w.algebraMapInProof * (S * submoduleInProof_23)) := by rw [hMatrixAlgebraMap]; push_cast; ring
-  have hMatrixIdentity_11 : 0 ≤ matrixInProof_38 := by rw [hHspecIdentity]; linarith
-  have hHt : matrixInProof_38 ≤ sc.G := by rw [hHspecIdentity]; linarith
+  have hHspecIdentity : argumentInProof_485 = 2 * G₀ + 2 * (w.algebraMapInProof * (S * submoduleInProof_23)) := by rw [hMatrixAlgebraMap]; push_cast; ring
+  have hMatrixIdentity_11 : 0 ≤ argumentInProof_485 := by rw [hHspecIdentity]; linarith
+  have hHt : argumentInProof_485 ≤ sc.G := by rw [hHspecIdentity]; linarith
   have hSLeSubmoduleCompletion : 2 * S ≤ sc.G := by linarith
   have hZeroLocusDistinct : S ≤ sc.G := by linarith
   have hDLeCard : (Fintype.card w.D : ℝ) ≤ sc.G := by nlinarith
   have hScEqLeTrans : (100 : ℝ) ≤ sc.G := hT.trans hIndepGt
-  have hΛ : (Fintype.card w.D : ℝ) * (8 * S * ((2 : ℕ) : ℝ) ^ 3 * matrixInProof_38) / (sc.e / 4) ^ 3 ≤ sc.ω.Λ := by
+  have hΛ : (Fintype.card w.D : ℝ) * (8 * S * ((2 : ℕ) : ℝ) ^ 3 * argumentInProof_485) / (sc.e / 4) ^ 3 ≤ sc.ω.Λ := by
     refine le_trans ?_ sc.hPowBound
     rw [div_le_iff₀ (by positivity), div_pow, div_pow]
     have hR : sc.G ^ 20 / sc.e ^ 20 * (sc.e ^ 3 / 4 ^ 3) = sc.G ^ 20 / (64 * sc.e ^ 17) := by
@@ -97,14 +97,14 @@ theorem submoduleGt_100 (sc : UltrafilterTendstoAtTopRepData) (σ : L ≃ₐ[ℚ
     have hPowEqMulLeMulOfNonnegRight_2 : (4096 : ℝ) ≤ sc.G ^ 17 :=
       calc (4096 : ℝ) ≤ 100 ^ 17 := by norm_num
         _ ≤ sc.G ^ 17 := pow_le_pow_left₀ (by norm_num) hScEqLeTrans 17
-    have hCoeffInProof_8 : S * matrixInProof_38 ≤ sc.G * sc.G := mul_le_mul hZeroLocusDistinct hHt hMatrixIdentity_11 (by linarith)
-    have hCardIdentity_94 : (Fintype.card w.D : ℝ) * (S * matrixInProof_38) ≤ sc.G * (sc.G * sc.G) :=
+    have hCoeffInProof_8 : S * argumentInProof_485 ≤ sc.G * sc.G := mul_le_mul hZeroLocusDistinct hHt hMatrixIdentity_11 (by linarith)
+    have hCardIdentity_94 : (Fintype.card w.D : ℝ) * (S * argumentInProof_485) ≤ sc.G * (sc.G * sc.G) :=
       mul_le_mul hDLeCard hCoeffInProof_8 (mul_nonneg hS0 hMatrixIdentity_11) (by linarith)
-    have h8Impl : (Fintype.card w.D : ℝ) * (S * matrixInProof_38) * sc.e ^ 17 ≤ sc.G * (sc.G * sc.G) * 1 :=
+    have h8Impl : (Fintype.card w.D : ℝ) * (S * argumentInProof_485) * sc.e ^ 17 ≤ sc.G * (sc.G * sc.G) * 1 :=
       mul_le_mul hCardIdentity_94 hPowEqPowLeOne_2 (by positivity) (by positivity)
     have hMDivisibility := mul_le_mul_of_nonneg_right hPowEqMulLeMulOfNonnegRight_2 (by positivity : (0 : ℝ) ≤ sc.G ^ 3)
-    have e1 : (Fintype.card w.D : ℝ) * (8 * S * ((2 : ℕ) : ℝ) ^ 3 * matrixInProof_38) * (64 * sc.e ^ 17) =
-        4096 * ((Fintype.card w.D : ℝ) * (S * matrixInProof_38) * sc.e ^ 17) := by push_cast; ring
+    have e1 : (Fintype.card w.D : ℝ) * (8 * S * ((2 : ℕ) : ℝ) ^ 3 * argumentInProof_485) * (64 * sc.e ^ 17) =
+        4096 * ((Fintype.card w.D : ℝ) * (S * argumentInProof_485) * sc.e ^ 17) := by push_cast; ring
     have e2 : sc.G * (sc.G * sc.G) * 1 = sc.G ^ 3 := by ring
     have e3Impl : sc.G ^ 17 * sc.G ^ 3 = sc.G ^ 20 := by ring
     rw [e1]
@@ -135,7 +135,7 @@ theorem submoduleGt_100 (sc : UltrafilterTendstoAtTopRepData) (σ : L ≃ₐ[ℚ
   rintro P _ ⟨⟨h₁, h₂⟩, hm⟩ E hE
   have hHyx : ∀ i, IsUniformLocal (E i) := quantitativeInProof_22 w hE
   convert_to dist (w.polynomialIdentity P (J₁.Y Y ⊞₂ J₂.Y Y))
-      (w.derivationInProof.coneImpl P sc.n a₁ (E ((), 1)) ⊞₂ w.derivationInProof.coneImpl P sc.n a₂ (E ((), σ))) ≤ sc.e using 2
+      (w.derivationInProof.localDigitFiltration P sc.n a₁ (E ((), 1)) ⊞₂ w.derivationInProof.localDigitFiltration P sc.n a₂ (E ((), σ))) ≤ sc.e using 2
   · exact hcone P E hHyx
   have hh₁ : w.DigitsCondition P sc.n sc.τ (E ((), 1)) (fun o => lieLeNorm (w.linearIndependentMemSubmodule 1) (Y o)) :=
     ⟨hHyx _, by simpa only [one_smul] using hE.2 () 1⟩
@@ -147,16 +147,16 @@ theorem submoduleGt_100 (sc : UltrafilterTendstoAtTopRepData) (σ : L ≃ₐ[ℚ
   have hvImpl : (boxSum Finset.univ fun i => w.polynomialIdentity P (u i)) = w.polynomialIdentity P (J₁.Y Y) ⊞₂ w.polynomialIdentity P (J₂.Y Y) :=
     LevelLift.spanIdentity_6 _
   have hlip := distBound_7 (Finset.univ : Finset (Fin 2)) (fun i => w.polynomialIdentity P (u i))
-    ![w.derivationInProof.coneImpl P sc.n a₁ (E ((), 1)), w.derivationInProof.coneImpl P sc.n a₂ (E ((), σ))]
+    ![w.derivationInProof.localDigitFiltration P sc.n a₁ (E ((), 1)), w.derivationInProof.localDigitFiltration P sc.n a₂ (E ((), σ))]
   rw [hvImpl, LevelLift.spanIdentity_6, Fin.sum_univ_two] at hlip
-  have hd₁ : dist (w.polynomialIdentity P (J₁.Y Y)) (w.derivationInProof.coneImpl P sc.n a₁ (E ((), 1))) ≤ e₀ := h₁ _ hh₁
-  have hd₂ : dist (w.polynomialIdentity P (J₂.Y Y)) (w.derivationInProof.coneImpl P sc.n a₂ (E ((), σ))) ≤ e₀ := h₂ _ hh₂
+  have hd₁ : dist (w.polynomialIdentity P (J₁.Y Y)) (w.derivationInProof.localDigitFiltration P sc.n a₁ (E ((), 1))) ≤ e₀ := h₁ _ hh₁
+  have hd₂ : dist (w.polynomialIdentity P (J₂.Y Y)) (w.derivationInProof.localDigitFiltration P sc.n a₂ (E ((), σ))) ≤ e₀ := h₂ _ hh₂
   rw [hvImpl] at hm
   calc dist (w.polynomialIdentity P (J₁.Y Y ⊞₂ J₂.Y Y))
-        (w.derivationInProof.coneImpl P sc.n a₁ (E ((), 1)) ⊞₂ w.derivationInProof.coneImpl P sc.n a₂ (E ((), σ)))
+        (w.derivationInProof.localDigitFiltration P sc.n a₁ (E ((), 1)) ⊞₂ w.derivationInProof.localDigitFiltration P sc.n a₂ (E ((), σ)))
       ≤ dist (w.polynomialIdentity P (J₁.Y Y ⊞₂ J₂.Y Y)) (w.polynomialIdentity P (J₁.Y Y) ⊞₂ w.polynomialIdentity P (J₂.Y Y)) +
           dist (w.polynomialIdentity P (J₁.Y Y) ⊞₂ w.polynomialIdentity P (J₂.Y Y))
-            (w.derivationInProof.coneImpl P sc.n a₁ (E ((), 1)) ⊞₂ w.derivationInProof.coneImpl P sc.n a₂ (E ((), σ))) := dist_triangle _ _ _
+            (w.derivationInProof.localDigitFiltration P sc.n a₁ (E ((), 1)) ⊞₂ w.derivationInProof.localDigitFiltration P sc.n a₂ (E ((), σ))) := dist_triangle _ _ _
     _ ≤ (20 * ((2 : ℕ) : ℝ) * e₀ + sc.e / 4) + (e₀ + e₀) := by
         refine add_le_add hm (hlip.trans ?_)
         exact add_le_add (by simpa [hu] using hd₁) (by simpa [hu] using hd₂)
@@ -167,8 +167,8 @@ theorem scGtLeRfl (sc sc₁ sc' : UltrafilterTendstoAtTopRepData) (g : TendstoFi
     (hc : w.algebraMapInProof ≤ sc.T) (hTT : sc.T ≤ sc'.T) (hScIdentity_4 : sc'.ω = sc.ω) (hn' : sc'.n = sc.n) (hScIdentity_5 : sc'.lo = sc.lo) (hY' : sc'.Y = sc.Y)
     (hτ' : sc'.τ ≤ sc.τ) (heImpl : 60 * (Fintype.card w.D : ℝ) * sc.e ≤ sc'.e)
     (cardInProof_134 : (Fintype.card w.D : ℝ) * sc.e + sc'.e / 2 ≤ 1 / 10)
-    (hG' : 50 * w.algebraMapInProof * ((Fintype.card w.D : ℝ) + 2) ^ 2 * sc'.T * sc.G ≤ sc'.G) (differentiableOnEqExp : Real.log (sc.G / sc.e) ≤ sc'.T)
-    (σ : L ≃ₐ[ℚ] L) {Lp : ℕ} (finiteTypeEqSpec : TowerConstantsImpl g Lp) (iA tA : ℕ) (hIABound : iA ≤ tA) (htA : tA ≤ g.K) {adjoinMembership : ℕ} [NeZero adjoinMembership]
+    (hG' : 50 * w.algebraMapInProof * ((Fintype.card w.D : ℝ) + 2) ^ 2 * sc'.T * sc.G ≤ sc'.G) (argumentInProof_397 : Real.log (sc.G / sc.e) ≤ sc'.T)
+    (σ : L ≃ₐ[ℚ] L) {Lp : ℕ} (finiteTypeEqSpec : AntitoneWindowProfile g Lp) (iA tA : ℕ) (hIABound : iA ≤ tA) (htA : tA ≤ g.K) {adjoinMembership : ℕ} [NeZero adjoinMembership]
     (prodMulDistribHprod : 10 * (Fintype.card w.D : ℝ) * sc.Y ^ sc.n ≤ sc'.τ * adjoinMembership)
     (adjoinMembership_3 : w.AtTopMeasureCondition sc₁ 1 adjoinMembership (g.icoIndicator iA tA)) (adjoinMembership_35 : w.AtTopMeasureCondition sc σ adjoinMembership (finiteTypeEqSpec.rangeCardBound iA))
     (Y : MixedSampleSpace → expIdentity w.D adjoinMembership) (hYLePow : IsUniformLocal Y) :
@@ -211,8 +211,8 @@ theorem scGtLeRfl (sc sc₁ sc' : UltrafilterTendstoAtTopRepData) (g : TendstoFi
   have hres := submoduleGt_100 w sc' σ
     (fun i : Unit × (L ≃ₐ[ℚ] L) => (leRfl_2 σ (g.leRfl iA tA) (finiteTypeEqSpec.cardBoundLeRfl iA) i.2).of_applyInProof) K₁ K₂
     (fun P E hE => OrTrueTrueOrTheory.spanEqDerivation w P sc'.n g σ finiteTypeEqSpec iA tA hIABound htA hAn hNatDegreeLeN_3 E hE) hSubalgebraIdentity_6 sc.valuePos hLeRflIdentity_3
-    (by linarith [sc.tEqLeSelfPowLe, sc.maxBound]) differentiableOnEqExp hAlgebraMapEqBy_27 Y hYLePow
+    (by linarith [sc.tEqLeSelfPowLe, sc.maxBound]) argumentInProof_397 hAlgebraMapEqBy_27 Y hYLePow
   rw [hK₁, hK₂] at hres
   exact hres
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.ScHYTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ScHYTheory

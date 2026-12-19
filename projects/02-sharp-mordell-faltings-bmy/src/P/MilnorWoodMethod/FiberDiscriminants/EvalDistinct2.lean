@@ -8,7 +8,7 @@ open Set Filter Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PointedCurveAlgebra
-open GenusImpl
+open PointedCurveNormalForms
 
 private theorem pEqQ_28 {c c' : ℂ} {P Q : ℂ[X]} (hc : c ≠ 0) (hP : P.Monic) (hQ : Q.Monic)
     (h : C c * P = C c' * Q) : P = Q := by
@@ -16,7 +16,7 @@ private theorem pEqQ_28 {c c' : ℂ} {P Q : ℂ[X]} (hc : c ≠ 0) (hP : P.Monic
   exact mul_left_cancel₀ (C_ne_zero.2 hc) h
 
 theorem evalDistinct_20 : ArithmeticCondition_535 := by
-  intro cl existsCastSubmatrix fl dl lt ld g k d hk hd
+  intro cl argumentInProof_466 fl dl lt ld g k d hk hd
   obtain ⟨c, hc, hL⟩ := ld k (2 * g) hk
   refine ⟨c, hc, fun R _ C φ f hC hφ hf measurableInProof_43 hfm => ?_⟩
   obtain ⟨χ, hχ, hq, hχ'⟩ := lt g k R C φ hC hk hφ measurableInProof_43
@@ -24,7 +24,7 @@ theorem evalDistinct_20 : ArithmeticCondition_535 := by
   obtain ⟨G, hG⟩ := evalDistinct_23 hk (fun a : Fin k => subsetAdjoinMem C (2 * g + a)) hq
   refine ⟨e, G /ₘ χ ^ (k + 2), fun ρ φ' f' h₁ h₂ => ?_⟩
   have hV := ((cl g R C hC).2.2.2.2 ℂ ρ).1
-  have hA := existsCastSubmatrix.1 g _ hV
+  have hA := argumentInProof_466.1 g _ hV
   have hφ' : CoeffCondition_2 k φ'.1 := h₁ ▸ measurableInProof_43.map ρ
   have hf' : CoeffCondition_2 (k + 1) f'.1 := h₂ ▸ hfm.map ρ
   let h : Fin k → (C.map ρ).ring := fun a => ⟨(C.map ρ).f (2 * g + a), subsetAdjoinMem _ _⟩

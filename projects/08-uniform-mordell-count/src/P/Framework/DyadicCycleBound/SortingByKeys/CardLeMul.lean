@@ -116,7 +116,7 @@ lemma unfoldDsimp_2 (f : toLexInProof G B β → Option J) (f' : Fin L × Fin h 
   exacts [.const _, .existsArithmeticAbelianHeights _]
 
 lemma elimEqDeduction {f : toLexInProof G B β → Option J} {f' : Fin L × Fin h → Option submoduleSubmonoidEnd} (hf : ∀ j, ∃ p, f p = some j)
-    (hf' : f'.Surjective) (x : J × (submoduleSubmonoidEnd ⊕ Kv) → F) : adjoinEqTop (InrInlCondition (cardLeMul_2 f f' (Sum.elim x 0)).curry) = DeductionImpl x := by
+    (hf' : f'.Surjective) (x : J × (submoduleSubmonoidEnd ⊕ Kv) → F) : adjoinEqTop (InrInlCondition (cardLeMul_2 f f' (Sum.elim x 0)).curry) = functionalDependenceIndicator x := by
   have tag : ∀ i j, (∀ t, ((f' t).elim 0 fun t => x (i, .inl t)) = (f' t).elim 0 fun t => x (j, .inl t)) ↔
       ∀ t, x (i, .inl t) = x (j, .inl t) := fun i j => by
     rw [← hf'.forall (p := fun t => (t.elim 0 fun t => x (i, .inl t)) = t.elim 0 fun t => x (j, .inl t))]
@@ -140,7 +140,7 @@ lemma deductionInProof (H₁ : LinearOrderCardCondition_7 (n * (β + 1)) b h s�
     (hJImpl : card J ≤ (G + 1) * (B + 1) * (β + 1)) (hvImpl : card submoduleSubmonoidEnd + 1 ≤ L * h) (hb : L * h + card Kv + 1 ≤ b)
     (hn : B + 1 + L * 2 ^ h ≤ n) :
     SubmoduleCardCondition_10 (1 + (10 ^ 7 * ((G + 1) * n * (β + 1) * b) + L * ((G + 1) * s₁ + s₂)))
-      (1 + L * (2 * ((G + 1) * n * (β + 1) * b) + ((G + 1) * a₁ + a₂))) (DeductionImpl (J := J) (submoduleSubmonoidEnd := submoduleSubmonoidEnd) (Kv := Kv))
+      (1 + L * (2 * ((G + 1) * n * (β + 1) * b) + ((G + 1) * a₁ + a₂))) (functionalDependenceIndicator (J := J) (submoduleSubmonoidEnd := submoduleSubmonoidEnd) (Kv := Kv))
       (existsCardValuationCondition (Fin L) (evalEqZero (existsCardValuationCondition (Fin (G + 1)) P₁) P₂)) := by
   obtain ⟨Φ, i1Impl, i2Impl⟩ := zMod_140 (Kv := Kv) H₁ H₂ hb L le_rfl B hn
   obtain ⟨e⟩ := Function.Embedding.nonempty_of_card_le (α := J) (β := toLexInProof G B β) (by simpa using hJImpl)

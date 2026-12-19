@@ -73,7 +73,7 @@ private lemma isAlgClosedAlgebraicNumbers : IsAlgClosed AlgebraicNumbersImpl :=
 
 end SiegelModularVarieties.F
 
-theorem SiegelModularVarieties.F.subgroupBinaryPolynomial_2 : SiegelModularVarieties.F.MvPolynomialSubfieldCondition → SiegelModularVarieties.F.ModelClosedConditionCondition_2 → SiegelModularVarieties.F.subgroupInProof_7 → SiegelModularVarieties.F.colIdentityMemValuationSubring → SiegelModularVarieties.F.BinaryPolynomialImpl → SiegelModularVarieties.F.subIff → SiegelModularVarieties.F.ModelSpecCondition := by
+theorem SiegelModularVarieties.F.subgroupBinaryPolynomial_2 : SiegelModularVarieties.F.MvPolynomialSubfieldCondition → SiegelModularVarieties.F.ModelClosedConditionCondition_2 → SiegelModularVarieties.F.subgroupInProof_7 → SiegelModularVarieties.F.colIdentityMemValuationSubring → SiegelModularVarieties.F.GenericPointDimEqTrdeg → SiegelModularVarieties.F.subIff → SiegelModularVarieties.F.ModelSpecCondition := by
   intro hS2 hK2 subgroupInProof_124 _ hP2 _ A κ _ X θ 𝒯 subMembershipSubalgebra sp EncArrTopEncData ζ hM hSp hValueNonneg_34 s
   obtain ⟨c, k, hTotalDegreeLePow⟩ := hValueNonneg_34
   obtain ⟨e, he⟩ := hS2 s
@@ -106,14 +106,14 @@ theorem SiegelModularVarieties.F.subgroupBinaryPolynomial_2 : SiegelModularVarie
   have hx₀ : x c₀ = 1 := div_self hc₀
   have hSubfieldIdentity_10 : SiegelModularVarieties.F.IntermediateFieldFiniteDimensional (Subfield.closure (s : Set ℂ)) d x :=
     SiegelModularVarieties.F.torCondition (fun a b => SiegelModularVarieties.F.divDivDivCancelRightEq hc₀ a b) hdegImpl
-  have hEvalNeZero : eval x G ≠ 0 := by
+  have argumentInProof_412 : eval x G ≠ 0 := by
     rw [hLeast_2]
     refine mul_ne_zero ?_ (Finset.prod_ne_zero_iff.mpr fun S hS => ?_)
     · refine Finset.prod_ne_zero_iff.mpr fun i hi => div_ne_zero ?_ hc₀
       exact Finset.prod_ne_zero_iff.mp hPowEqPolynomial i hi
     · obtain ⟨m, hm⟩ := isHomogeneousInProof_97 S (hfin.mem_toFinset.mp hS)
       exact fun h => hFNotMemP S (hfin.mem_toFinset.mp hS) ((SiegelModularVarieties.F.evalIff_17 hm hc₀).1 h)
-  obtain ⟨x', hLeast_4, hAevalIdentity_72, coeffInProof_54⟩ := he κ x c₀ d G hx₀ hSubfieldIdentity_10 hCoeffMemSubring hEvalNeZero
+  obtain ⟨x', hLeast_4, hAevalIdentity_72, coeffInProof_54⟩ := he κ x c₀ d G hx₀ hSubfieldIdentity_10 hCoeffMemSubring argumentInProof_412
   rw [hLeast_2] at hAevalIdentity_72
   have := SiegelModularVarieties.F.isAlgClosedAlgebraicNumbers
   have hAlgebraicNumbersEqTop : SiegelModularVarieties.F.MvPolynomialIsHomogeneousCondition_9 θ SiegelModularVarieties.F.AlgebraicNumbersImpl X := (hSp.sub X hSp.top).2

@@ -38,7 +38,7 @@ theorem existsSubmoduleDisjoint (Γ : Type) [Fintype Γ] [Nonempty Γ] (I : Fins
   exact this
 
 theorem addGt_11 [Fintype Γ] {E : MixedSampleSpace → Γ} {Z : MixedSampleSpace → Δ} (hE : IsUniformLocal E) (hi : Indep E Z) :
-    ∃ (arithmeticRoth : ℕ → MixedSampleSpace → Γ) (g : ℕ → mixedRenamingGroup), arithmeticRoth 0 = E ∧ SubmoduleKeepLocDisjointUnionRight Z arithmeticRoth g := by
+    ∃ (argumentInProof_131 : ℕ → MixedSampleSpace → Γ) (g : ℕ → mixedRenamingGroup), argumentInProof_131 0 = E ∧ SubmoduleKeepLocDisjointUnionRight Z argumentInProof_131 g := by
   classical
   have : Nonempty Γ := ⟨E default⟩
   obtain ⟨I, hI⟩ := hE.1.evalEqZero hi.2.1
@@ -48,9 +48,9 @@ theorem addGt_11 [Fintype Γ] {E : MixedSampleSpace → Γ} {Z : MixedSampleSpac
       obtain ⟨E', J, hd, hEImpl, dep⟩ := existsSubmoduleDisjoint Γ (I ∪ s.biUnion Prod.snd)
       rw [Finset.disjoint_union_left, Finset.disjoint_biUnion_left] at hd
       exact ⟨(E', J), ⟨hEImpl, dep, hd.1⟩, hd.2⟩
-  let arithmeticRoth : ℕ → MixedSampleSpace → Γ := fun l => Nat.casesOn l E fun l => (f l).1
-  have valuationIdentity_2 : ∀ l, IsUniformLocal (arithmeticRoth l) := fun l => by cases l; exacts [hE, (hf _).1]
-  have ind : ∀ i, Indep (arithmeticRoth i) (pairVariables Z fun ω (l : Fin i) => arithmeticRoth l ω) := by
+  let argumentInProof_131 : ℕ → MixedSampleSpace → Γ := fun l => Nat.casesOn l E fun l => (f l).1
+  have valuationIdentity_2 : ∀ l, IsUniformLocal (argumentInProof_131 l) := fun l => by cases l; exacts [hE, (hf _).1]
+  have ind : ∀ i, Indep (argumentInProof_131 i) (pairVariables Z fun ω (l : Fin i) => argumentInProof_131 l ω) := by
     rintro (_ | i)
     · exact hi.mono (fun _ _ h => h) fun _ _ h => Prod.ext h (funext fun l => l.elim0)
     · refine indepInProof (I' := I ∪ (Finset.range i).biUnion fun l => (f l).2) (hf i).2.1 ?_ ?_
@@ -67,7 +67,7 @@ theorem addGt_11 [Fintype Γ] {E : MixedSampleSpace → Γ} {Z : MixedSampleSpac
         exact ⟨(hf i).2.2.symm, fun l hl => (disjointSpan l i (Finset.mem_range.1 hl)).symm⟩
   choose g move keep using fun l => locIdentity_18 hE (valuationIdentity_2 l) hi
     ((ind l).mono (fun _ _ h => h) fun _ _ h => congrArg Prod.fst h)
-  exact ⟨arithmeticRoth, g, rfl, keep, move, ind⟩
+  exact ⟨argumentInProof_131, g, rfl, keep, move, ind⟩
 
 variable {K : Type} [Field K] {W : GaussianGeometry K} [Fintype Γ] [AddCommGroup Γ] {δ : ℝ}
 

@@ -40,7 +40,7 @@ lemma logBound_514 {S : Finset ℕ} (hS : ∀ q ∈ S, q.Prime) {z : ℤ}
     exact_mod_cast Nat.le_of_dvd hpos hd
   have hToFinsetEqBy : (0 : ℝ) < ((∏ q ∈ S, q ^ padicValNat q z.natAbs : ℕ) : ℝ) := by
     exact_mod_cast Nat.pos_of_dvd_of_pos hd hpos
-  have differentiableOnEqExp : padicValRatLog S z = Real.log ((∏ q ∈ S, q ^ padicValNat q z.natAbs : ℕ) : ℝ) := by
+  have argumentInProof_397 : padicValRatLog S z = Real.log ((∏ q ∈ S, q ^ padicValNat q z.natAbs : ℕ) : ℝ) := by
     rw [Nat.cast_prod, Real.log_prod]
     · unfold padicValRatLog
       refine Finset.sum_congr rfl fun q hq => ?_
@@ -49,7 +49,7 @@ lemma logBound_514 {S : Finset ℕ} (hS : ∀ q ∈ S, q.Prime) {z : ℤ}
     · intro q hq
       have := (hS q hq).pos
       positivity
-  rw [differentiableOnEqExp, show |(z : ℝ)| = (z.natAbs : ℝ) by simp]
+  rw [argumentInProof_397, show |(z : ℝ)| = (z.natAbs : ℝ) by simp]
   exact Real.log_le_log hToFinsetEqBy hle
 
 lemma natAbsIdentity_34 (S : Finset ℕ) (z : ℤ) :

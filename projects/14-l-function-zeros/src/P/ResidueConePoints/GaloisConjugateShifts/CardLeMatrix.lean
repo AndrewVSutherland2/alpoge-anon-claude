@@ -20,12 +20,12 @@ theorem valueNonneg_26 (P : MatrixInProof) {η : ℝ} (hη : 0 ≤ η) (m : ℕ)
   exact sub_nonneg.mpr (Real.exp_le_exp.mpr (by linarith))
 
 theorem matrixLeM_2 (g : ℤ → ℕ) {β₀ η : ℝ} (hβ₀ : 0 < β₀) (hLe_68 : β₀ ≤ 1 / 100) (hη : 0 < η)
-    (existsCongr : η ≤ 1 / 100) (m : ℕ) : MatrixInProof.wt (MatrixInProof.matrixInProof_42 g) η m 0 (artinLSeries_8 β₀ η) ≤ m := by
-  set T := artinLSeries_8 β₀ η with hTdef
+    (existsCongr : η ≤ 1 / 100) (m : ℕ) : MatrixInProof.wt (MatrixInProof.matrixInProof_42 g) η m 0 (windowSteps β₀ η) ≤ m := by
+  set T := windowSteps β₀ η with hTdef
   have hT0Impl : 0 ≤ T := by
-    rw [hTdef, artinLSeries_8]; exact Int.ceil_nonneg (div_nonneg hβ₀.le hη.le)
+    rw [hTdef, windowSteps]; exact Int.ceil_nonneg (div_nonneg hβ₀.le hη.le)
   have hTendstoRpowAtTopIdentity : (T : ℝ) * η ≤ 2 / 100 := by
-    have h1 : (T : ℝ) < β₀ / η + 1 := by rw [hTdef, artinLSeries_8]; exact Int.ceil_lt_add_one _
+    have h1 : (T : ℝ) < β₀ / η + 1 := by rw [hTdef, windowSteps]; exact Int.ceil_lt_add_one _
     have h2 : (T : ℝ) * η < (β₀ / η + 1) * η := mul_lt_mul_of_pos_right h1 hη
     rw [add_mul, div_mul_cancel₀ _ hη.ne'] at h2
     linarith
@@ -51,7 +51,7 @@ theorem matrixLeM_2 (g : ℤ → ℕ) {β₀ η : ℝ} (hβ₀ : 0 < β₀) (hLe
         nlinarith
 
 theorem icoLeMatrix {g : ℤ → ℕ} {β₀ η : ℝ} {m : ℕ} (hη : 0 < η) (hg : ∀ k, g k ≤ m) :
-    η * ∑ k ∈ Finset.Ico 0 (artinLSeries_8 β₀ η), (g k : ℝ) ≤ MatrixInProof.wt (MatrixInProof.matrixInProof_42 g) η m 0 (artinLSeries_8 β₀ η) := by
+    η * ∑ k ∈ Finset.Ico 0 (windowSteps β₀ η), (g k : ℝ) ≤ MatrixInProof.wt (MatrixInProof.matrixInProof_42 g) η m 0 (windowSteps β₀ η) := by
   unfold MatrixInProof.wt
   rw [Finset.sum_comm, Finset.mul_sum]
   refine Finset.sum_le_sum fun k hk => ?_
@@ -69,14 +69,14 @@ theorem icoLeMatrix {g : ℤ → ℕ} {β₀ η : ℝ} {m : ℕ} (hη : 0 < η) 
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem cardLeMatrix_13 {N n M : ℕ} (f : Fin N → ℤ → ℕ) (g : ℕ) {β₀ η x : ℝ} (hIcoInclusion : ∀ t, ArtinLSeriesCondition_3 β₀ η n (f t))
+theorem cardLeMatrix_13 {N n M : ℕ} (f : Fin N → ℤ → ℕ) (g : ℕ) {β₀ η x : ℝ} (hIcoInclusion : ∀ t, BoundedWindowProfile β₀ η n (f t))
     (hβ₀ : 0 < β₀) (hLe_68 : β₀ ≤ 1 / 100) (hη : 0 < η) (derivationAlgebraicClosure : η ≤ 1 / (2 : ℝ) ^ g) (hn : 1 ≤ n)
     (hnx : (n : ℝ) ≤ x) (τ : L ≃ₐ[ℚ] L) :
     (2 : ℝ) ^ g / (64 * n) * rangeInclusion_3 (Fintype.card (L ≃ₐ[ℚ] L)) n *
-        (∑ β : Fin N × Fin n × Fin M, MatrixInProof.wt (MatrixInProof.matrixInProof_42 fun k => f β.1 k - β.2.1) η n 0 (artinLSeries_8 β₀ η)) -
+        (∑ β : Fin N × Fin n × Fin M, MatrixInProof.wt (MatrixInProof.matrixInProof_42 fun k => f β.1 k - β.2.1) η n 0 (windowSteps β₀ η)) -
       Fintype.card (L ≃ₐ[ℚ] L) * ((N * n * M : ℕ) : ℝ) * (rangeInclusion n + 1) * (4 * n) ≤
       ∑ ν : Fin (cardInProof_47 N n M g) ⊕ Fin (cardInProof_42 N n M g), ∑ τ' : L ≃ₐ[ℚ] L,
-        MatrixInProof.wt (MatrixInProof.matrixInProof_42 (ArtinLSeries.inlInr_24 L (cardInProof_44 (n := n) (M := M) f g) (cardInProof_46 (n := n) (M := M) f g η x) τ ν τ')) η n 0 (artinLSeries_8 β₀ η) := by
+        MatrixInProof.wt (MatrixInProof.matrixInProof_42 (ArtinLSeries.inlInr_24 L (cardInProof_44 (n := n) (M := M) f g) (cardInProof_46 (n := n) (M := M) f g η x) τ ν τ')) η n 0 (windowSteps β₀ η) := by
   have hn1 : (1 : ℝ) ≤ n := by exact_mod_cast hn
   have hm : n ≤ ⌈x⌉₊ := by exact_mod_cast hnx.trans (Nat.le_ceil x)
   have hD : 0 < 2 ^ g := by positivity
@@ -86,22 +86,22 @@ theorem cardLeMatrix_13 {N n M : ℕ} (f : Fin N → ℤ → ℕ) (g : ℕ) {β�
   have hfb : ∀ β : Fin N × Fin n × Fin M, ∀ k, f β.1 k - β.2.1 ≤ n := fun β k =>
     (Nat.sub_le _ _).trans ((hIcoInclusion β.1).1 k)
   obtain ⟨W, hW⟩ : ∃ W : Fin N × Fin n × Fin M → ℝ, ∀ β, W β =
-      MatrixInProof.wt (MatrixInProof.matrixInProof_42 fun k => f β.1 k - β.2.1) η n 0 (artinLSeries_8 β₀ η) := ⟨_, fun _ => rfl⟩
+      MatrixInProof.wt (MatrixInProof.matrixInProof_42 fun k => f β.1 k - β.2.1) η n 0 (windowSteps β₀ η) := ⟨_, fun _ => rfl⟩
   obtain ⟨Q, hQ⟩ : ∃ Q : Fin N × Fin n × Fin M → Fin (rangeInclusion n + 1) → ℕ → ℝ, ∀ β i α, Q β i α =
-      MatrixInProof.wt (MatrixInProof.matrixInProof_42 (rangeFilter_8 (slice (2 ^ g) (64 * n) (artinLSeries_7 (n := n) f 1 η (rangeInclusion n) 1 β i) α) 1 η ⌈x⌉₊))
-        η n 0 (artinLSeries_8 β₀ η) := ⟨_, fun _ _ _ => rfl⟩
+      MatrixInProof.wt (MatrixInProof.matrixInProof_42 (rangeFilter_8 (slice (2 ^ g) (64 * n) (tiltedStepProfile (n := n) f 1 η (rangeInclusion n) 1 β i) α) 1 η ⌈x⌉₊))
+        η n 0 (windowSteps β₀ η) := ⟨_, fun _ _ _ => rfl⟩
   obtain ⟨G, hG⟩ : ∃ G : Fin N × Fin n × Fin M → Fin (rangeInclusion n + 1) × Fin (2 ^ g) → ℝ, ∀ β p, G β p =
       Q β p.1 p.2 + ((Fintype.card (L ≃ₐ[ℚ] L) - 1 : ℕ) : ℝ) * Q β (Fin.rev p.1) p.2 := ⟨_, fun _ _ => rfl⟩
   have hLeadDistinct : ∀ t : Fin (cardInProof_47 N n M g), ∑ τ' : L ≃ₐ[ℚ] L, MatrixInProof.wt (MatrixInProof.matrixInProof_42
       (ArtinLSeries.inlInr_24 L (cardInProof_44 (n := n) (M := M) f g) (cardInProof_46 (n := n) (M := M) f g η x) τ (Sum.inl t) τ'))
-        η n 0 (artinLSeries_8 β₀ η) = W ((Fintype.equivFin ((Fin N × Fin n × Fin M) × RangeInclusionUnivFilterCarrier_2 n g)).symm t).1 := by
+        η n 0 (windowSteps β₀ η) = W ((Fintype.equivFin ((Fin N × Fin n × Fin M) × RangeInclusionUnivFilterCarrier_2 n g)).symm t).1 := by
     intro t
     classical
     simp only [ArtinLSeries.inlInr_24]
     rw [Fintype.sum_eq_single τ (fun τ' hτ' => by rw [if_neg hτ', matrixEqZero_73]), if_pos rfl, hW]
     rfl
   have hQb : ∀ (t : Fin (cardInProof_42 N n M g)) (b : Bool),
-      MatrixInProof.wt (MatrixInProof.matrixInProof_42 (cardInProof_46 (n := n) (M := M) f g η x t b)) η n 0 (artinLSeries_8 β₀ η) =
+      MatrixInProof.wt (MatrixInProof.matrixInProof_42 (cardInProof_46 (n := n) (M := M) f g η x t b)) η n 0 (windowSteps β₀ η) =
         Q ((Fintype.equivFin ((Fin N × Fin n × Fin M) × RangeInclusionUnivFilterCarrier n g)).symm t).1
           (if b then ((Fintype.equivFin ((Fin N × Fin n × Fin M) × RangeInclusionUnivFilterCarrier n g)).symm t).2.1.1
             else Fin.rev ((Fintype.equivFin ((Fin N × Fin n × Fin M) × RangeInclusionUnivFilterCarrier n g)).symm t).2.1.1)
@@ -111,7 +111,7 @@ theorem cardLeMatrix_13 {N n M : ℕ} (f : Fin N → ℤ → ℕ) (g : ℕ) {β�
     rfl
   have hball : ∀ t : Fin (cardInProof_42 N n M g), ∑ τ' : L ≃ₐ[ℚ] L, MatrixInProof.wt (MatrixInProof.matrixInProof_42
       (ArtinLSeries.inlInr_24 L (cardInProof_44 (n := n) (M := M) f g) (cardInProof_46 (n := n) (M := M) f g η x) τ (Sum.inr t) τ'))
-        η n 0 (artinLSeries_8 β₀ η) = G ((Fintype.equivFin ((Fin N × Fin n × Fin M) × RangeInclusionUnivFilterCarrier n g)).symm t).1
+        η n 0 (windowSteps β₀ η) = G ((Fintype.equivFin ((Fin N × Fin n × Fin M) × RangeInclusionUnivFilterCarrier n g)).symm t).1
           ((Fintype.equivFin ((Fin N × Fin n × Fin M) × RangeInclusionUnivFilterCarrier n g)).symm t).2.1 := by
     intro t
     classical
@@ -152,7 +152,7 @@ theorem cardLeMatrix_13 {N n M : ℕ} (f : Fin N → ℤ → ℕ) (g : ℕ) {β�
   have hA : ∑ β : Fin N × Fin n × Fin M, ∑ p : Fin (rangeInclusion n + 1) × Fin (2 ^ g), G β p ≤
       ∑ ν : Fin (cardInProof_47 N n M g) ⊕ Fin (cardInProof_42 N n M g), ∑ τ' : L ≃ₐ[ℚ] L,
         MatrixInProof.wt (MatrixInProof.matrixInProof_42 (ArtinLSeries.inlInr_24 L (cardInProof_44 (n := n) (M := M) f g) (cardInProof_46 (n := n) (M := M) f g η x) τ ν τ'))
-          η n 0 (artinLSeries_8 β₀ η) := by
+          η n 0 (windowSteps β₀ η) := by
     rw [Fintype.sum_sum_type, Finset.sum_congr rfl fun t _ => hLeadDistinct t, Finset.sum_congr rfl fun t _ => hball t]
     have eK : ∑ t : Fin (cardInProof_47 N n M g), W ((Fintype.equivFin ((Fin N × Fin n × Fin M) × RangeInclusionUnivFilterCarrier_2 n g)).symm t).1 =
         ∑ y : (Fin N × Fin n × Fin M) × RangeInclusionUnivFilterCarrier_2 n g, W y.1 :=
@@ -191,13 +191,13 @@ theorem cardLeMatrix_13 {N n M : ℕ} (f : Fin N → ℤ → ℕ) (g : ℕ) {β�
     push_cast
     ring
   have hP : ∀ β i, ∑ α ∈ Finset.range (2 ^ g),
-      rangeIoc (slice (2 ^ g) (64 * n) (artinLSeries_7 (n := n) f 1 η (rangeInclusion n) 1 β i) α) 1 β₀ ⌈x⌉₊ - 4 * n ≤
+      rangeIoc (slice (2 ^ g) (64 * n) (tiltedStepProfile (n := n) f 1 η (rangeInclusion n) 1 β i) α) 1 β₀ ⌈x⌉₊ - 4 * n ≤
         ∑ α ∈ Finset.range (2 ^ g), Q β i α := by
     intro β i
     haveI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
     have hslImpl := sumMemRange_9 f hIcoInclusion hLe_68 one_pos hη hr hn β i hD hPowIdentity_261 ⌈x⌉₊ hm
     have hplImpl : ∀ α ∈ Finset.range (2 ^ g), MatrixInProof.wt (MatrixInProof.matrixInProof_42 (rangeFilter_8 (slice (2 ^ g) (64 * n)
-        (artinLSeries_7 (n := n) f 1 η (rangeInclusion n) 1 β i) α) 1 η ⌈x⌉₊)) η ⌈x⌉₊ 0 (artinLSeries_8 β₀ η) = Q β i α := by
+        (tiltedStepProfile (n := n) f 1 η (rangeInclusion n) 1 β i) α) 1 η ⌈x⌉₊)) η ⌈x⌉₊ 0 (windowSteps β₀ η) = Q β i α := by
       intro α _
       have hw := (sumMemRange_3 f hIcoInclusion hLe_68 one_pos hη hr hn β i hD hPowIdentity_261 2 ⌈x⌉₊ hm).2 α
       rw [hQ, matrixEqIco_2 _ _ (fun k => (hw.1 k).trans hm), matrixEqIco_2 _ _ hw.1]
@@ -218,7 +218,7 @@ theorem cardLeMatrix_13 {N n M : ℕ} (f : Fin N → ℤ → ℕ) (g : ℕ) {β�
     simp only [hI]
     rw [hW, matrixEqIco_2 _ _ (hfb β), ← matrixEqIco_2 _ _ (fun k => (hfb β k).trans hm)]
     exact rangeIocEqMatrix _ one_pos hη hβ₀ ⌈x⌉₊ (hMatrixDistinct_11 β)
-  have hRangeInclusionIdentity : ∀ β, ∑ i : Fin (rangeInclusion n + 1), ∑ α ∈ Finset.range (2 ^ g), rangeIoc (slice (2 ^ g) (64 * n) (artinLSeries_7 (n := n) f 1 η (rangeInclusion n) 1 β i) α) 1 β₀ ⌈x⌉₊ =
+  have hRangeInclusionIdentity : ∀ β, ∑ i : Fin (rangeInclusion n + 1), ∑ α ∈ Finset.range (2 ^ g), rangeIoc (slice (2 ^ g) (64 * n) (tiltedStepProfile (n := n) f 1 η (rangeInclusion n) 1 β i) α) 1 β₀ ⌈x⌉₊ =
       ((2 ^ g : ℕ) : ℝ) / (64 * n) * ((∑ i : Fin (rangeInclusion n + 1), ((rangeInclusion n - i : ℕ) : ℝ)) * W β +
         (rangeInclusion n + 1) * ∑ k' : Fin n, W (β.1, k', β.2.2)) := by
     intro β
@@ -233,7 +233,7 @@ theorem cardLeMatrix_13 {N n M : ℕ} (f : Fin N → ℤ → ℕ) (g : ℕ) {β�
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun t _ => ?_
     rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, Finset.sum_comm]
-  have hC : ∑ β : Fin N × Fin n × Fin M, ∑ i : Fin (rangeInclusion n + 1), ∑ α ∈ Finset.range (2 ^ g), rangeIoc (slice (2 ^ g) (64 * n) (artinLSeries_7 (n := n) f 1 η (rangeInclusion n) 1 β i) α) 1 β₀ ⌈x⌉₊ =
+  have hC : ∑ β : Fin N × Fin n × Fin M, ∑ i : Fin (rangeInclusion n + 1), ∑ α ∈ Finset.range (2 ^ g), rangeIoc (slice (2 ^ g) (64 * n) (tiltedStepProfile (n := n) f 1 η (rangeInclusion n) 1 β i) α) 1 β₀ ⌈x⌉₊ =
       ((2 ^ g : ℕ) : ℝ) / (64 * n) * ((∑ i : Fin (rangeInclusion n + 1), ((rangeInclusion n - i : ℕ) : ℝ)) + (rangeInclusion n + 1) * n) *
         ∑ β, W β := by
     rw [Finset.sum_congr rfl fun β _ => hRangeInclusionIdentity β, ← Finset.mul_sum, Finset.sum_add_distrib, ← Finset.mul_sum,
@@ -247,7 +247,7 @@ theorem cardLeMatrix_13 {N n M : ℕ} (f : Fin N → ℤ → ℕ) (g : ℕ) {β�
     simp only [Nat.add_sub_cancel] at this
     rw [this, Finset.sum_range_id, Nat.add_sub_cancel, Nat.mul_comm]
   have h1 : ∀ β : Fin N × Fin n × Fin M, (Fintype.card (L ≃ₐ[ℚ] L) : ℝ) *
-      (∑ i : Fin (rangeInclusion n + 1), ∑ α ∈ Finset.range (2 ^ g), rangeIoc (slice (2 ^ g) (64 * n) (artinLSeries_7 (n := n) f 1 η (rangeInclusion n) 1 β i) α) 1 β₀ ⌈x⌉₊) -
+      (∑ i : Fin (rangeInclusion n + 1), ∑ α ∈ Finset.range (2 ^ g), rangeIoc (slice (2 ^ g) (64 * n) (tiltedStepProfile (n := n) f 1 η (rangeInclusion n) 1 β i) α) 1 β₀ ⌈x⌉₊) -
         Fintype.card (L ≃ₐ[ℚ] L) * ((rangeInclusion n + 1) * (4 * n)) ≤ ∑ p : Fin (rangeInclusion n + 1) × Fin (2 ^ g), G β p := by
     intro β
     rw [hB β]
@@ -257,7 +257,7 @@ theorem cardLeMatrix_13 {N n M : ℕ} (f : Fin N → ℤ → ℕ) (g : ℕ) {β�
     have h3 := mul_le_mul_of_nonneg_left h2 hd0Impl
     push_cast at h3 ⊢
     linarith
-  have hRootsEqSum : (∑ β : Fin N × Fin n × Fin M, MatrixInProof.wt (MatrixInProof.matrixInProof_42 fun k => f β.1 k - β.2.1) η n 0 (artinLSeries_8 β₀ η)) =
+  have hRootsEqSum : (∑ β : Fin N × Fin n × Fin M, MatrixInProof.wt (MatrixInProof.matrixInProof_42 fun k => f β.1 k - β.2.1) η n 0 (windowSteps β₀ η)) =
       ∑ β, W β := Finset.sum_congr rfl fun β _ => (hW β).symm
   rw [hRootsEqSum]
   refine le_trans (le_of_eq ?_) (le_trans (Finset.sum_le_sum fun β _ => h1 β) hA)

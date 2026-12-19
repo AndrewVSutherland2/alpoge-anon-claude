@@ -1,6 +1,6 @@
 module
 
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.ProductSubmodules
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
 public import P.RationalPointApproximation.FamilyOperations.DistLeMul4
 public import P.RationalPointApproximation.FamilyOperations.AddGt
 public import P.RationalPointApproximation.FamilyOperations.SubMulPos
@@ -59,7 +59,7 @@ variable {σ : Type} [Fintype σ] [DecidableEq σ] {Γ' : σ → Type} [∀ α, 
 theorem famGt {ν : Fin k → ℤ} (hν : Function.Injective ν) {pt : ℤ × ℤ} (hptImpl : GcdCondition ν pt)
     (hk : 0 < k) {t : ℝ≥0} (ht : 0 < t) {R R' : ℕ} (hCardLeR : Fintype.card σ * R' ≤ R)
     (z : Fin k → ∀ α, FamImpl w (Γ' α)) {o : ℝ} (hz : ∀ v α, CoeffCondition_3 (z v α) (R' / t) o) :
-    CondSuccCondition (aevalEqAlgebraMap hν pt t R fun v => FamImpl.productSubmodules (z v)) (FamImpl.productSubmodules fun α => aevalEqAlgebraMap hν pt t R' fun v => z v α)
+    CondSuccCondition (aevalEqAlgebraMap hν pt t R fun v => FamImpl.pi (z v)) (FamImpl.pi fun α => aevalEqAlgebraMap hν pt t R' fun v => z v α)
       ((2 * o + 22 / t) * Fintype.card σ) :=
   SqrtOneDistLeMulTheory.famGt_11 hν hptImpl hk ht hCardLeR z hz
 

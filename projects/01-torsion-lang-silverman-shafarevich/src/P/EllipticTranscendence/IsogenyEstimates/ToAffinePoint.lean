@@ -394,7 +394,7 @@ lemma logBound_640 : Real.log ((10 : ℝ) ^ 6) ≤ 143 / 10 := by
 
 theorem hlengthLatticeBound (toAffineInProof_8 : IsogenyEstimates.TranscendenceMethod.U.IsAlgebraicToAffineCondition) : IsogenyEstimates.TranscendenceMethod.AbsLogHeightAbsMulHeightTheory.NumberFieldPolynomialCondition_16 := by
   intro l Λ K1 _ _ ι l1 r hl1Impl hg
-  obtain ⟨hAlgebraMapNeZero, hToAffine_5⟩ := inrNeZero_2 Λ
+  obtain ⟨argumentInProof_405, hToAffine_5⟩ := inrNeZero_2 Λ
   have hlength := latticeBound Λ
   set expSym := IsogenyEstimates.TranscendenceMethod.U.addSubgroupToAffine_2 Λ.L1 Λ.L2 (arrIdentity l) (weierstrassCurveSubmodule l) with hCdef
   haveI : Finite expSym := (IsogenyEstimates.TranscendenceMethod.hlengthArrIdentity_2 l Λ.L1 Λ.L2 Λ.sInfExp hlength).1
@@ -432,7 +432,7 @@ theorem hlengthLatticeBound (toAffineInProof_8 : IsogenyEstimates.TranscendenceM
   set lF : F := φ l1 with toAffineInProof_11
   have hOutDistinct : (lF : ℂ) = l := hl1Impl
   have hLFDistinct_2 : lF ≠ 0 := by
-    intro h; apply hAlgebraMapNeZero; rw [← hOutDistinct, h]; rfl
+    intro h; apply argumentInProof_405; rw [← hOutDistinct, h]; rfl
   have hLFDistinct : lF ≠ 1 := by
     intro h; apply hToAffine_5; rw [← hOutDistinct, h]; rfl
   let algebraMapIdentity_13 : (weierstrassCurveSubmodule l).toAffine.Point → F := fun T =>

@@ -111,12 +111,12 @@ theorem intermediateFieldGt {c : ℕ} (h : CutOutInWeightContainsSpecial n c) : 
 end
 
 variable {D : Dt} {U M : CoeffConstantZeroCondition D.n} {y : MatrixMvPolynomialCondition D.n ℝ}
-theorem continuousLinearMapProj (h : D.SubSubmoduleCondition M y) : ∃ e : FlipCondition D.n ℚ, (∀ z, matrixInProof_4 e *ᵥ z ∈ submoduleInProof_2 M ∧ ∀ x ∈ submoduleInProof_2 M, (z - matrixInProof_4 e *ᵥ z) ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ x = 0) ∧ matrixInProof_4 e * matrixInProof_4 e = matrixInProof_4 e ∧
-    (∀ x ∈ submoduleInProof_2 M, matrixInProof_4 e *ᵥ x = x) ∧ (matrixInProof_4 e)ᵀ * isKillingDistinct D.L ℝ = isKillingDistinct D.L ℝ * matrixInProof_4 e ∧
+theorem continuousLinearMapProj (h : D.SubSubmoduleCondition M y) : ∃ e : FlipCondition D.n ℚ, (∀ z, matrixInProof_4 e *ᵥ z ∈ submoduleInProof_2 M ∧ ∀ x ∈ submoduleInProof_2 M, (z - matrixInProof_4 e *ᵥ z) ⬝ᵥ killingMatrix D.L ℝ *ᵥ x = 0) ∧ matrixInProof_4 e * matrixInProof_4 e = matrixInProof_4 e ∧
+    (∀ x ∈ submoduleInProof_2 M, matrixInProof_4 e *ᵥ x = x) ∧ (matrixInProof_4 e)ᵀ * killingMatrix D.L ℝ = killingMatrix D.L ℝ * matrixInProof_4 e ∧
       ∀ x, (∀ z ∈ submoduleInProof_2 M, ad D.L ℝ x *ᵥ z ∈ submoduleInProof_2 M) → matrixInProof_4 e * ad D.L ℝ x = ad D.L ℝ x * matrixInProof_4 e := by
   choose b b1Impl b2Impl using fun i => subEqZero_6 M (fun w a k => funext fun j => Rat.cast_eq_zero.1
     (congrFun (wEqZero_2 h _ (submoduleMembership a) (valueEqZero_60 k)) j)) (Pi.single i 1)
-  have k : ∀ z, matrixInProof_4 (of b)ᵀ *ᵥ z ∈ submoduleInProof_2 M ∧ ∀ x ∈ submoduleInProof_2 M, (z - matrixInProof_4 (of b)ᵀ *ᵥ z) ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ x = 0 := fun z => by
+  have k : ∀ z, matrixInProof_4 (of b)ᵀ *ᵥ z ∈ submoduleInProof_2 M ∧ ∀ x ∈ submoduleInProof_2 M, (z - matrixInProof_4 (of b)ᵀ *ᵥ z) ⬝ᵥ killingMatrix D.L ℝ *ᵥ x = 0 := fun z => by
     rw [show matrixInProof_4 (of b)ᵀ *ᵥ z = ∑ i, z i • isAdicCompleteIdeal (b i) from funext fun j => by simp [matrixInProof_4, isAdicCompleteIdeal, mulVec, dotProduct, mul_comm]]
     refine ⟨sum_mem fun i _ => (submoduleInProof_2 M).smul_mem _ (submoduleMembership (b1Impl i)), fun x a => ?_⟩
     rw [congrArg (· - _) (pi_eq_sum_univ' z), ← Finset.sum_sub_distrib, sum_dotProduct]
@@ -126,7 +126,7 @@ theorem continuousLinearMapProj (h : D.SubSubmoduleCondition M y) : ∃ e : Flip
   refine ⟨_, k, ?_⟩
   generalize matrixInProof_4 (of b)ᵀ = w at k
   have f : ∀ x ∈ submoduleInProof_2 M, w *ᵥ x = x := fun x m => (sub_eq_zero.1 (wEqZero_2 h _ (sub_mem m (k x).1) (k x).2)).symm
-  have s : ∀ u v, u ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ w *ᵥ v = (w *ᵥ u) ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ w *ᵥ v := fun u v =>
+  have s : ∀ u v, u ⬝ᵥ killingMatrix D.L ℝ *ᵥ w *ᵥ v = (w *ᵥ u) ⬝ᵥ killingMatrix D.L ℝ *ᵥ w *ᵥ v := fun u v =>
     sub_eq_zero.1 ((sub_dotProduct ..).symm.trans ((k u).2 _ (k v).1))
   refine ⟨ext_iff_mulVec.2 fun z => (mulVec_mulVec ..).symm.trans (f _ (k z).1), f, mvPolynomialIdentity_4 fun u v => by
     rw [← mulVec_mulVec, ← mulVec_mulVec, dotProduct_mulVec u, vecMul_transpose, s u, traceIdentityTraceMulCommEq, s v, traceIdentityTraceMulCommEq], fun x c => ext_iff_mulVec.2 fun z => ?_⟩
@@ -143,21 +143,21 @@ theorem idealIdentity_3 (h : D.IntegralIdentityLogCondition U y) (l : D.minpolyI
     toRMemSubmodule.2 fun φ => ⟨toRMemSubmodule.1 m.2.2 φ, submoduleIffMul.2 fun x u => by
       rw [mulVecDotProductEq, ← matrixIdentityMapNegEq]; exact neg_mem (toRMemSubmodule.1 (e.ge ⟨(submoduleSpanInduction h).2.2 x u, _, rfl⟩).1 φ)⟩⟩
   exact fun x u z k => submoduleIffMul.1 (this k).2 x u
-theorem matrixInProof_58 (a b : MatrixMvPolynomialCondition D.n ℚ) : isAdicCompleteIdeal a ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ isAdicCompleteIdeal b = (a ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ b : ℚ) := by simp [isAdicCompleteIdeal, isKillingDistinct, mulVec, dotProduct]
+theorem matrixInProof_58 (a b : MatrixMvPolynomialCondition D.n ℚ) : isAdicCompleteIdeal a ⬝ᵥ killingMatrix D.L ℝ *ᵥ isAdicCompleteIdeal b = (a ⬝ᵥ killingMatrix D.L ℚ *ᵥ b : ℚ) := by simp [isAdicCompleteIdeal, killingMatrix, mulVec, dotProduct]
 theorem ofRealEqAlgebraMap (a : MatrixMvPolynomialCondition D.n ℤ) : (ad D.L ℝ (isAdicCompleteIdeal (zeroLocusGt a))).map Complex.ofReal = (ad D.L ℤ a).map (algebraMap ℤ ℂ) := by
   rw [matrixIdentity_12, matrixSumApplyEq]; ext; simp [matrixInProof_4, isAlgebraicIff]
 
 open PureShimuraBounds.K in
 set_option synthInstance.maxSize 9999 in
-theorem ackBound {n c κ : ℕ} (b : PureShimuraBounds.ContainsSpecialLinearImpl κ) (l : n ≤ κ) (lc : c ≤ PureShimuraBounds.A 1 κ) : ((2 + 2) ^ c + n * (n * (n * (κ * κ) * 1) *
+theorem ackBound {n c κ : ℕ} (b : PureShimuraBounds.IsLarge κ) (l : n ≤ κ) (lc : c ≤ PureShimuraBounds.A 1 κ) : ((2 + 2) ^ c + n * (n * (n * (κ * κ) * 1) *
     (n * (((1 + (n + n)) ^ (n * (n + n)) * ((n + n) * (n * (n * (n * ((n * (n * (n * (n * (2 * κ) * (n * (2 * κ))))) + 2) ^ c * 2) * κ)))) ^ 2 + 2) ^ c *
       (n * ((n * (n * (n * (n * (2 * κ) * (n * (2 * κ))))) + 2) ^ c * 2))))) + 2) ^ c ≤ PureShimuraBounds.A 9 κ := by
   have k : mulIdentity (starIdentity_4 0 (containsSpecialLinear_4 b)) κ 0 := ⟨(lt_ack_right 6 κ).le⟩
   have : mulIdentity (starIdentity_4 0 (containsSpecialLinear_4 b)) n 0 := ⟨l.trans k.le⟩
   have : mulIdentity (starIdentity_4 0 (containsSpecialLinear_4 b)) c 0 := ⟨lc⟩
-  have : mulIdentity (starIdentity_4 0 (containsSpecialLinear_4 b)) (n * ((n * (n * (n * (n * (2 * κ) * (n * (2 * κ))))) + 2) ^ c * 2)) 20 := ⟨subgroupEquivEval _ _ 20⟩
+  have : mulIdentity (starIdentity_4 0 (containsSpecialLinear_4 b)) (n * ((n * (n * (n * (n * (2 * κ) * (n * (2 * κ))))) + 2) ^ c * 2)) 20 := ⟨le_seq_of_le _ _ 20⟩
   generalize n * ((n * (n * (n * (n * (2 * κ) * (n * (2 * κ))))) + 2) ^ c * 2) = p at *
-  exact (subgroupEquivEval _ _ 99).trans (ackLtAckRightLe_2 b)
+  exact (le_seq_of_le _ _ 99).trans (ackLtAckRightLe_2 b)
 open Polynomial in
 theorem spanIdentity_17 : PureShimuraBounds.G.ContainsSpecialLinearMinpoly := fun D κ factorialBoundIdentity smImpl => by
   obtain ⟨c, lc, hc⟩ := existsCardFinTransLe factorialBoundIdentity smImpl.1
@@ -212,11 +212,11 @@ theorem spanIdentity_17 : PureShimuraBounds.G.ContainsSpecialLinearMinpoly := fu
         exact sumIdentity_249 s A ▸ sum_mem fun l _ => Submodule.smul_mem _ _ ((v l).symm.trans (Rat.cast_eq_zero.2 (congrFun k l)))) o
     have c1 : Commute (matrixInProof_4 e) (matrixInProof_21 D.L y) := (Commute.one_right _).add_right ((Commute.pow_right (e6 y h.2.2) 2).smul_right _)
     have c2 := matrixInProof_71 pyImpl.1 (matrixInProof_21 D.L y *ᵥ isAdicCompleteIdeal z)
-    rw [sumIffAeval pyImpl] at c2
+    rw [mulVec_mulVec_eq_self pyImpl] at c2
     have := traceDivisibility (m := matrixInProof_4 e * ad D.L ℝ (isAdicCompleteIdeal z)) (m' := -(ad D.L ℝ (matrixInProof_21 D.L y *ᵥ isAdicCompleteIdeal z) * matrixInProof_4 e)) (matrixPosDef pyImpl) (by
       rw [transpose_mul, matrixInProof_17]
       linear_combination (norm := noncomm_ring) -((ad D.L ℝ (isAdicCompleteIdeal z))ᵀ * e4 * matrixInProof_21 D.L y) - mulIdentity_13 (L := D.L) (isAdicCompleteIdeal z) * matrixInProof_4 e * matrixInProof_21 D.L y +
-        isKillingDistinct D.L ℝ * ad D.L ℝ (isAdicCompleteIdeal z) * c1.eq - isKillingDistinct D.L ℝ * c2 * matrixInProof_4 e) (by
+        killingMatrix D.L ℝ * ad D.L ℝ (isAdicCompleteIdeal z) * c1.eq - killingMatrix D.L ℝ * c2 * matrixInProof_4 e) (by
       rw [mul_neg, trace_neg, ← mul_assoc, trace_mul_comm, ← mul_assoc, ← mul_assoc, e2, t0, neg_zero])
     rw [mulVecDotProductEq, ← e3Impl t w, mulVec_mulVec, ← e6 _ (submoduleMembership u), this, zero_mulVec, neg_zero]
   clear g1 g2 a1 a2 a3
@@ -232,7 +232,7 @@ theorem spanIdentity_17 : PureShimuraBounds.G.ContainsSpecialLinearMinpoly := fu
     ⟨valueEqZero_375 (matrixPosDef pyImpl) (by
       have : Commute (matrixInProof_21 D.L y) _ := (Commute.one_left _).add_left (((cm j).pow_left 2).smul_left _)
       rw [matrixInProof_17]
-      linear_combination (norm := noncomm_ring) -(mulIdentity_13 (L := D.L) (isAdicCompleteIdeal (zeroLocusGt (A j))) * matrixInProof_21 D.L y) - isKillingDistinct D.L ℝ * this.eq) (ofRealEqAlgebraMap _ ▸ v),
+      linear_combination (norm := noncomm_ring) -(mulIdentity_13 (L := D.L) (isAdicCompleteIdeal (zeroLocusGt (A j))) * matrixInProof_21 D.L y) - killingMatrix D.L ℝ * this.eq) (ofRealEqAlgebraMap _ ▸ v),
       evalLeUniv_2 (hκ _ _ (a1 j)) v⟩
   obtain ⟨G, g1, g2⟩ := rel (N := 1 + (D.n + D.n)) (Y := D.n * (D.n * (p₁.eval x * κ))) (fun j => X * ((ad D.L ℤ (A j)).charpoly * (-ad D.L ℤ (A j)).charpoly))
     (fun j => ⟨monic_X.mul ((charpoly_monic _).mul (charpoly_monic _)), natDegree_mul_le.trans (add_le_add natDegree_X_le
@@ -245,9 +245,9 @@ theorem spanIdentity_17 : PureShimuraBounds.G.ContainsSpecialLinearMinpoly := fu
       simp only [map_mul, aeval_X, mul_eq_zero, ← aevalIdentity_104, valuationSubringInProof_2]
       rintro ⟨j, k | k⟩
       exacts [(t2 j k).imp_right .inl, (primrecGtUnpair j k).imp_right .inr])
-  let I : CoeffConstantZeroCondition D.n := U ⊓ ⨅ t ∈ D.subDep y, (inlIdentity_2 t).comap (isKillingDistinct D.L ℚ).mulVecLin
-  have i1Impl : ∀ z, z ∈ I ↔ z ∈ U ∧ ∀ t ∈ D.subDep y, t ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ z = 0 := fun z => by simp only [I, Submodule.mem_inf, Submodule.mem_iInf]; rfl
-  have nd : ∀ {V}, D.SubSubmoduleCondition V y → ∀ w ∈ V, (∀ t ∈ V, t ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ w = 0) → w = 0 := fun n w a k => funext fun j => Rat.cast_eq_zero.1
+  let I : CoeffConstantZeroCondition D.n := U ⊓ ⨅ t ∈ D.subDep y, (inlIdentity_2 t).comap (killingMatrix D.L ℚ).mulVecLin
+  have i1Impl : ∀ z, z ∈ I ↔ z ∈ U ∧ ∀ t ∈ D.subDep y, t ⬝ᵥ killingMatrix D.L ℚ *ᵥ z = 0 := fun z => by simp only [I, Submodule.mem_inf, Submodule.mem_iInf]; rfl
+  have nd : ∀ {V}, D.SubSubmoduleCondition V y → ∀ w ∈ V, (∀ t ∈ V, t ⬝ᵥ killingMatrix D.L ℚ *ᵥ w = 0) → w = 0 := fun n w a k => funext fun j => Rat.cast_eq_zero.1
     (congrFun (wEqZero_2 n _ (submoduleMembership a) (valueEqZero_60 fun t b => (traceIdentityTraceMulCommEq ..).trans (k t b))) j)
   have s2 : AdelicGaloisAction.SubmoduleSpanCondition I (p₂.eval x) := by
     simp only [p₂, eval_mul, eval_add, eval_pow, eval_C]
@@ -255,7 +255,7 @@ theorem spanIdentity_17 : PureShimuraBounds.G.ContainsSpecialLinearMinpoly := fu
     refine ha _ A G _ _ a1 g1 (fun z k => (a3 z).1 ⟨k.1, cenIff.2 fun t w => nd (submoduleSpanInduction m) _ (mulVecDotProductEq t z ▸ neg_mem (id z k.1 t w)) fun t' w' =>
       neg_eq_zero.1 ((vecMulTransposeDotProductMulVecEq ..).symm.trans (((i1Impl z).1 k).2 _ (m.2.1 t w t' w')))⟩) fun s => Iff.trans ?_ (g2 s)
     have u := (a3 _).2 ⟨s, rfl⟩
-    rw [show ∑ j, s j • ∑ k, Sum.elim (τ j) (τ' j) k = Complex.I * (y ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ isAdicCompleteIdeal (s ᵥ* isAlgebraicIff A) : ℝ) by
+    rw [show ∑ j, s j • ∑ k, Sum.elim (τ j) (τ' j) k = Complex.I * (y ⬝ᵥ killingMatrix D.L ℝ *ᵥ isAdicCompleteIdeal (s ᵥ* isAlgebraicIff A) : ℝ) by
       simp only [sumIdentity_249, mulVec_sum, mulVec_smul, dotProduct_sum, dotProduct_smul, Complex.ofReal_sum, Finset.mul_sum, traceIdentity, Fintype.sum_sum_type,
         Sum.elim_inl, Sum.elim_inr, ← t1, ← u1]
       refine Finset.sum_congr rfl fun j _ => ?_
@@ -264,16 +264,16 @@ theorem spanIdentity_17 : PureShimuraBounds.G.ContainsSpecialLinearMinpoly := fu
       simp [Rat.smul_def, trace, mul_apply, mul_left_comm], mul_eq_zero_iff_left Complex.I_ne_zero, Complex.ofReal_eq_zero, i1Impl, and_iff_right (show _ ∈ U from u.1)]
     generalize s ᵥ* isAlgebraicIff A = z at *
     refine ⟨fun k => (traceIdentityTraceMulCommEq ..).trans (valueEqZero_60 (fun t w => (traceIdentityTraceMulCommEq ..).trans (k t w)) y m.2.2), fun k t w => (dotProduct_comm ..).trans ?_⟩
-    refine (show D.subDep y ≤ D.subDep y ⊓ inlIdentity_2 (isKillingDistinct D.L ℚ *ᵥ z) from sInf_le ⟨fun a p b q => ⟨m.2.1 a p.1 b q.1, (dotProduct_comm (isKillingDistinct D.L ℚ *ᵥ z) _).trans ?_⟩,
+    refine (show D.subDep y ≤ D.subDep y ⊓ inlIdentity_2 (killingMatrix D.L ℚ *ᵥ z) from sInf_le ⟨fun a p b q => ⟨m.2.1 a p.1 b q.1, (dotProduct_comm (killingMatrix D.L ℚ *ᵥ z) _).trans ?_⟩,
       toRMemSubmodule.2 fun φ => ⟨toRMemSubmodule.1 m.2.2 φ, ?_⟩⟩) w |>.2
     · rw [vecMulTransposeDotProductMulVecEq, cenIff.1 u.2 a p.1, mulVec_zero, dotProduct_zero, neg_zero]
     · have := congrArg φ k
-      rw [show isKillingDistinct D.L ℝ = matrixInProof_4 (isKillingDistinct D.L ℚ) from Matrix.ext fun _ _ => (Rat.cast_intCast _).symm, matrixIdentity_8, dotProduct, map_sum, map_zero] at this
-      exact Eq.trans (a := ∑ i, (isKillingDistinct D.L ℚ *ᵥ z) i • φ (y i)) (Finset.sum_congr rfl fun i _ => ((φ.map_smul _ _).symm.trans (congrArg φ ((Rat.smul_def ..).trans (mul_comm ..))))) this
+      rw [show killingMatrix D.L ℝ = matrixInProof_4 (killingMatrix D.L ℚ) from Matrix.ext fun _ _ => (Rat.cast_intCast _).symm, matrixIdentity_8, dotProduct, map_sum, map_zero] at this
+      exact Eq.trans (a := ∑ i, (killingMatrix D.L ℚ *ᵥ z) i • φ (y i)) (Finset.sum_congr rfl fun i _ => ((φ.map_smul _ _).symm.trans (congrArg φ ((Rat.smul_def ..).trans (mul_comm ..))))) this
   obtain ⟨S, c1, c2⟩ := hb U x sp
   simp only [eval_mul, eval_add, eval_pow, eval_C, eval_X]
-  have mulLeCast : ∀ z, zeroLocusGt (isKillingDistinct D.L ℤ *ᵥ z) = isKillingDistinct D.L ℚ *ᵥ zeroLocusGt z := fun z => funext fun i => (Int.castRingHom ℚ).map_mulVec _ z i
-  refine hc _ _ ⟨S ∪ (isKillingDistinct D.L ℤ *ᵥ ·) '' {z | zeroLocusGt z ∈ I ∧ ∀ i, |z i| ≤ (p₂.eval x : ℕ)}, ?_, fun t => ⟨fun w => ?_, fun k => ?_⟩⟩
+  have mulLeCast : ∀ z, zeroLocusGt (killingMatrix D.L ℤ *ᵥ z) = killingMatrix D.L ℚ *ᵥ zeroLocusGt z := fun z => funext fun i => (Int.castRingHom ℚ).map_mulVec _ z i
+  refine hc _ _ ⟨S ∪ (killingMatrix D.L ℤ *ᵥ ·) '' {z | zeroLocusGt z ∈ I ∧ ∀ i, |z i| ≤ (p₂.eval x : ℕ)}, ?_, fun t => ⟨fun w => ?_, fun k => ?_⟩⟩
   · rintro _ (w | ⟨z, w, rfl⟩) i
     · exact (c1 _ w i).trans (Int.ofNat_le.2 (Nat.le_add_right ..))
     · exact (valuationLePow (hk i) w.2).trans (Int.ofNat_le.2 (Nat.le_add_left ..))
@@ -282,7 +282,7 @@ theorem spanIdentity_17 : PureShimuraBounds.G.ContainsSpecialLinearMinpoly := fu
   have supportEqUpdate : ∀ t ∈ U, ∃ b ∈ D.subDep y, t - b ∈ I := fun t u => (subEqZero_6 _ (fun w a k => nd (submoduleSpanInduction m) w a fun t b => (traceIdentityTraceMulCommEq ..).trans (k t b)) t).imp
     fun b v => ⟨v.1, (i1Impl _).2 ⟨sub_mem u (le v.1), fun t w => (traceIdentityTraceMulCommEq ..).trans (v.2 t w)⟩⟩
   obtain ⟨b, w, v⟩ := supportEqUpdate t ((c2 t).2 fun s w => k s (.inl w))
-  have o := adjoinEqTop (W := (inlIdentity_2 t).comap (isKillingDistinct D.L ℚ).mulVecLin) s2 fun z p q => (congrArg _ (mulLeCast z)).symm.trans (k _ (.inr ⟨z, ⟨p, q⟩, rfl⟩))
+  have o := adjoinEqTop (W := (inlIdentity_2 t).comap (killingMatrix D.L ℚ).mulVecLin) s2 fun z p q => (congrArg _ (mulLeCast z)).symm.trans (k _ (.inr ⟨z, ⟨p, q⟩, rfl⟩))
   refine sub_eq_zero.1 (nd (submoduleSpanInduction h) _ v.1 fun s u => ?_) ▸ w
   obtain ⟨b', w', v'⟩ := supportEqUpdate s u
   rw [← sub_add_cancel s b', add_dotProduct, ((i1Impl _).1 v).2 b' w', add_zero, traceIdentityTraceMulCommEq, sub_dotProduct, ((i1Impl _).1 v').2 b w, sub_zero]

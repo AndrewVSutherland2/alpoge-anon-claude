@@ -109,7 +109,7 @@ theorem mulMemBall {η : ℝ} {z : Fin m → ℂ} (h : ∀ j, -η < (z j).im) :
 
 theorem ext {η : ℝ} (hValuePos_3 : 0 < η) {O : Set W} (hO : IsOpen O) {F : (Fin m → ℂ) × W → ℂ}
     (analyticAtGtPolynomial : ∀ z, (∀ j, -η < (z j).im) → ∀ w ∈ O, AnalyticAt ℂ F (z, w))
-    (mapsToIdentity : ∀ z, (∀ j, -η < (z j).im) → ∀ w ∈ O, ∀ n : Fin m → ℤ, F ((fun j => (2 * M * n j : ℂ)) + z, w) = F (z, w))
+    (argumentInProof_484 : ∀ z, (∀ j, -η < (z j).im) → ∀ w ∈ O, ∀ n : Fin m → ℤ, F ((fun j => (2 * M * n j : ℂ)) + z, w) = F (z, w))
     (grImpl : ∀ w₀ ∈ O, ∃ (C : ℝ) (c : ℕ), ∀ᶠ w in 𝓝 w₀, ∀ z, (∀ j, -η < (z j).im) → ‖F (z, w)‖ ≤ C * (1 + ‖z‖) ^ c) :
     ∃ Θ, AnalyticOnNhd ℂ Θ (ball 0 (Real.exp (Real.pi * η / M)) ×ˢ O) ∧
       (∀ z, (∀ j, -η < (z j).im) → ∀ w ∈ O, Θ (fun j => ex (z j / (2 * M)), w) = F (z, w)) ∧
@@ -125,7 +125,7 @@ theorem ext {η : ℝ} (hValuePos_3 : 0 < η) {O : Set W} (hO : IsOpen O) {F : (
   obtain ⟨G, hG⟩ : ∃ G : (Fin m → ℂ) × W → ℂ, ∀ p, G p = F (fun j => logLeNatAbs M (p.1 j), p.2) := ⟨_, fun _ => rfl⟩
   have key : ∀ z, (∀ j, -η < (z j).im) → ∀ w ∈ O, G (fun j => ex (z j / (2 * M)), w) = F (z, w) := fun z hz w hw => by
     choose n hn using fun j => exp_eq_exp_iff_exists_int.1 (mulEqQ_2 M0 (bddSigmaLe (z j / (2 * M))))
-    rw [hG, ← mapsToIdentity z hz w hw n]
+    rw [hG, ← argumentInProof_484 z hz w hw n]
     congr 2; ext j
     have := mul_left_cancel₀ two_pi_I_ne_zero ((hn j).trans (by ring : _ = 2 * Real.pi * I * (z j / (2 * M) + n j)))
     rw [div_eq_iff (mul_ne_zero two_ne_zero MC)] at this

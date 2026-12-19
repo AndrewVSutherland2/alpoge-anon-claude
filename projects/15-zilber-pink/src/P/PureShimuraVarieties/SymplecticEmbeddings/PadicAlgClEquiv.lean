@@ -3,14 +3,14 @@ import P.PureShimuraVarieties.SymplecticEmbeddings.SemiconjByUnitsInvSymmLeft
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.SymplecticEmbeddings
-open Matrix BinaryPolynomialImpl Polynomial
+open Matrix MatrixLieAlgebras Polynomial
 open SiegelModularVarieties (matrixSymplecticGroup Pt idealMvPowerSeries_2 ofRealIdentity matrixInProof_17 pNeEval)
 variable {D : Dt} {g : ℕ} {y : MatrixMvPolynomialCondition D.n ℝ} {U : CoeffConstantZeroCondition D.n} {ρ : MatrixMvPolynomialCondition D.n ℚ →ₗ[ℚ] matrixSymplecticGroup g ℚ} {τ : Pt g} {i : matrixSymplecticGroup g ℚ}
   {c c₁ c₂ c₃ : numberFieldHeight y U ρ i}
 
-theorem subgroupEquiv_2 (relativeInequalityAtMono : IsOfFinOrderExpCondition) (h : subfieldInProof_2 y U ρ τ i) (z : subringInProof_27 U ρ τ i) (c : numberFieldHeight y U ρ i) : ∃ α : subalgebraInProof_20 U ρ i ≃ₐ[ℚ] subalgebraInProof_20 U ρ i,
+theorem subgroupEquiv_2 (argumentInProof_187 : IsOfFinOrderExpCondition) (h : subfieldInProof_2 y U ρ τ i) (z : subringInProof_27 U ρ τ i) (c : numberFieldHeight y U ρ i) : ∃ α : subalgebraInProof_20 U ρ i ≃ₐ[ℚ] subalgebraInProof_20 U ρ i,
     ∀ x (m : x ∈ U), c.γ.1 * (α ⟨ρ x, Algebra.subset_adjoin (.inr ⟨x, m, rfl⟩)⟩).1 * c.γ⁻¹.1 = c.ρ' x := by
-  obtain ⟨α, a1, a2, a3, a4Impl⟩ := (relativeInequalityAtMono D g).choose_spec y U ρ τ i h c.ρ' c.τ _ c.re (by
+  obtain ⟨α, a1, a2, a3, a4Impl⟩ := (argumentInProof_187 D g).choose_spec y U ρ τ i h c.ρ' c.τ _ c.re (by
     simp only [mul_assoc, Units.inv_mul_cancel_left]
     rw [← mul_assoc i, h.im.1, neg_mul, one_mul, mul_neg, Units.mul_inv]) (c.mvPolynomialNeAeval (subfieldInProof_2.iMemRules h))
   obtain ⟨_, _, d⟩ := z.dA
@@ -51,9 +51,9 @@ theorem subgroupEquiv_2 (relativeInequalityAtMono : IsOfFinOrderExpCondition) (h
     show _ * (_ * α (ρ x) * _) * _ = _ by
       simp only [a3 x p, mul_assoc, Units.mul_inv_cancel_left, Units.mul_inv, mul_one]⟩
 
-theorem subfieldSubring_3 (relativeInequalityAtMono : IsOfFinOrderExpCondition) : ValuationSubringPrimeCondition_7 fun {_ g} y U ρ τ i c => subfieldInProof_2 y U ρ τ i → subringInProof_27 U ρ τ i → ∃ f : numberFieldHeight y U ρ i → Fin c,
+theorem subfieldSubring_3 (argumentInProof_187 : IsOfFinOrderExpCondition) : ValuationSubringPrimeCondition_7 fun {_ g} y U ρ τ i c => subfieldInProof_2 y U ρ τ i → subringInProof_27 U ρ τ i → ∃ f : numberFieldHeight y U ρ i → Fin c,
     ∀ c₁ c₂, f c₁ = f c₂ → ∃ φ : (matrixSymplecticGroup g ℚ)ˣ, subalgebraInProof_22 c₁ c₂ φ.1 := fun D g => ⟨_, fun y U ρ τ i h z => by
-  choose α hα using subgroupEquiv_2 relativeInequalityAtMono h z
+  choose α hα using subgroupEquiv_2 argumentInProof_187 h z
   obtain ⟨_, _, d⟩ := z.dA
   obtain ⟨π, k⟩ := ((subalgebraInProof_20 U ρ i).val.toLinearMap ∘ₗ (Subalgebra.center ℚ (subalgebraInProof_20 U ρ i)).val.toLinearMap
     ).exists_leftInverse_of_injective (LinearMap.ker_eq_bot.2 (Subtype.val_injective.comp Subtype.val_injective))
@@ -91,9 +91,9 @@ theorem subfieldSubring_3 (relativeInequalityAtMono : IsOfFinOrderExpCondition) 
   rw [← hα c₁ x m, ← hα c₂ x m]
   exact (iffDerivationCastMatrix _ _ _ _ _).2 ((n2Impl _ (Subtype.property _)).symm.trans (by rw [hF, AlgEquiv.symm_apply_apply]))⟩
 
-theorem padicAlgClEquiv (l1 : SiegelModularVarieties.coefficientNormImpl) (tendstoGtAtTop : SubmoduleMatrixCondition_6) (r1 : SubfieldSubringCondition_2) (relativeInequalityAtMono : IsOfFinOrderExpCondition) : ContainsSpecialLinearCardCondition_2 := fun D g => by
+theorem padicAlgClEquiv (l1 : SiegelModularVarieties.ComplexStructureFacts) (tendstoGtAtTop : SubmoduleMatrixCondition_6) (r1 : SubfieldSubringCondition_2) (argumentInProof_187 : IsOfFinOrderExpCondition) : ContainsSpecialLinearCardCondition_2 := fun D g => by
   classical
-  obtain ⟨a, h1⟩ := subfieldSubring_3 relativeInequalityAtMono D g
+  obtain ⟨a, h1⟩ := subfieldSubring_3 argumentInProof_187 D g
   refine ⟨a * ((2 + 1) ^ Fintype.card (idealMvPowerSeries_2 g) ^ 2 + 1), fun y U ρ τ i h => ?_⟩
   have z := (r1 D g).choose_spec y U ρ τ i h
   obtain ⟨f, hf⟩ := h1 y U ρ τ i h z

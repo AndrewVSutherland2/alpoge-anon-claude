@@ -84,8 +84,8 @@ theorem eqOrNeInvZeroEq (hz : SubmonoidEtaleCoordinatesIsOpenData z) {f : K} (hf
     f⁻¹ ∈ z.A ∧ z.val f⁻¹ = (z.val f)⁻¹ := by
   have hi := hz f hf h0
   refine ⟨hi, eq_inv_of_mul_eq_one_left ?_⟩
-  have rEqZero : f ≠ 0 := by rintro rfl; exact h0 (valueEqZero_2 z)
-  rw [← algebraMapInProof_2 z hi hf, inv_mul_cancel₀ rEqZero, valuationEqOne]
+  have argumentInProof_438 : f ≠ 0 := by rintro rfl; exact h0 (valueEqZero_2 z)
+  rw [← algebraMapInProof_2 z hi hf, inv_mul_cancel₀ argumentInProof_438, valuationEqOne]
 
 theorem mvPolynomialIdentity_17 (hz : SubmonoidEtaleCoordinatesIsOpenData z) {f g : K} (hf : f ∈ z.A) (hg : g ∈ z.A) (h0 : z.val g ≠ 0) :
     f / g ∈ z.A ∧ z.val (f / g) = z.val f / z.val g := by

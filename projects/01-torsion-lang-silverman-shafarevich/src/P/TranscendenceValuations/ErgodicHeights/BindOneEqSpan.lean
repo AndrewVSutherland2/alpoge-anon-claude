@@ -140,7 +140,7 @@ theorem idealIdentity_101 (τ : IsUnitCondition) (p : Ideal (valuationSubringInP
   ext x
   simp [idealMvPolynomial_9, idealValuationSubring_3, Ideal.map_sup, Ideal.map_span, colLeSpan, sub_eq_zero]
 theorem containsSpecialLinearGt_2 {d : ℕ} (C : addSubgroupLam d) {q : Ideal (valuationSubringInProof C.κ)} (h : q.IsPrime) {o : C.κ} (m : X o - 1 ∈ q) :
-    ContainsSpecialLinearImpl q (evalEqSum (fun _ : Unit => C) (fun _ => X) 0) := by
+    IsBigSystem q (evalEqSum (fun _ : Unit => C) (fun _ => X) 0) := by
   refine ⟨0, 1, 1, one_ne_zero, ?_, ⟨{1}, by simp [Submodule.one_eq_span]⟩, ?_⟩
   · rw [Submodule.one_eq_span, Ne, Submodule.span_singleton_eq_bot]; exact one_ne_zero
   rw [← Submodule.one_eq_span, one_mul, mul_one, mul_one, zero_add, pow_one]

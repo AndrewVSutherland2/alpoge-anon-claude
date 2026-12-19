@@ -18,17 +18,17 @@ lemma sumBound_84 (a : ℕ) (h : k ≤ a * a) : ∃ g : Fin (2 * 4 ^ a) → zMod
       fun F => by
         rw [← finProdFinEquiv.sum_comp]; simp [Fintype.sum_prod_type, Fin.sum_univ_two]⟩
   refine ⟨g', fun f => ?_⟩
-  have finsuppStrictBound (ξ) : matrixInProof_191 ℝ k ξ 0 = 1 := by rw [matrixIdentity_158, matrixEqOne_29]
+  have argumentInProof_399 (ξ) : matrixInProof_191 ℝ k ξ 0 = 1 := by rw [matrixIdentity_158, matrixEqOne_29]
   obtain ⟨c, hc0, hc⟩ := castAddEqV f
   have hMatrixEqSum_2 (b : zMod k → ℝ) : ∑ v, (∑ ξ, b ξ * matrixInProof_191 ℝ k ξ v) ^ 2 = 2 ^ k * ∑ ξ, b ξ ^ 2 := by
-    simpa [sq, finsuppStrictBound] using conv b 0
+    simpa [sq, argumentInProof_399] using conv b 0
   let r ξ := (4 ^ a + ∑ q, matrixInProof_191 ℝ k ξ (g q)) / (2 * 4 ^ a) - if ξ = 0 then 1 else 0
   have hvImpl (v) : (∑ p, f (v + g' p)) / (2 * 4 ^ a) - (∑ u, f u) / 2 ^ k =
       ∑ ξ, c ξ * r ξ * matrixInProof_191 ℝ k ξ v := by
     rw [← hc0, mul_div_cancel_right₀ _ (by positivity)]
     simp only [hc, matrixIdentity_206]
     rw [sum_comm]
-    simp only [← mul_sum, split, finsuppStrictBound, r, mul_one, mul_sub, sub_mul, sum_sub_distrib, mul_ite,
+    simp only [← mul_sum, split, argumentInProof_399, r, mul_one, mul_sub, sub_mul, sum_sub_distrib, mul_ite,
       ite_mul, mul_zero, zero_mul, Fintype.sum_ite_eq', matrixEqOne_29, sum_div]
     congr 1; exact sum_congr rfl fun _ _ => by ring
   have hr (ξ) : r ξ ^ 2 ≤ 9 / 16 := by
@@ -78,7 +78,7 @@ lemma posEqLoc {H : Type} [Fintype H] [AddCommGroup H] {D : ℕ} (hD : 0 < D) (g
       if S j then some ⟨finrankLeMinpoly (fun i => S i ∧ loc i = loc j) j % D, Nat.mod_lt _ hD⟩ else none
     let evalLePow_2 := fun j => loc j + (dir j).elim 0 g
     obtain ⟨μ, hμ⟩ : ∃ μ : ℝ, μ = (∑ u, (n u : ℝ)) / card H := ⟨_, rfl⟩
-    have valueNeZero_2 : 0 ≤ μ := by rw [hμ]; positivity
+    have argumentInProof_443 : 0 ≤ μ := by rw [hμ]; positivity
     obtain ⟨pos, mv, a1, a2, a3, a4Impl, ackBound_2⟩ := ih J evalLePow_2 fun j =>
       S j ∧ ⌈μ⌉₊ + D ≤ finrankLeMinpoly (fun i => S i ∧ evalLePow_2 i = evalLePow_2 j) j
     have out : ∀ u p, (#{j | loc j = u ∧ dir j = some p} : ℝ) ≤ n u / D + 1 := fun u p => by
@@ -171,7 +171,7 @@ lemma posEqLoc {H : Type} [Fintype H] [AddCommGroup H] {D : ℕ} (hD : 0 < D) (g
       have k2Impl := mul_le_mul_of_nonneg_left (hPowIdentity_294 _ μ (D + 1) _ (Nat.cast_nonneg _)
         (((Nat.cast_le (α := ℝ)).2 k).trans (by
           rw [Nat.cast_add, Nat.cast_add]
-          exact add_le_add_left (by linarith [Nat.ceil_lt_add_one valueNeZero_2]) _))) H0.le
+          exact add_le_add_left (by linarith [Nat.ceil_lt_add_one argumentInProof_443]) _))) H0.le
       have k3 := (ackBound_2 v).trans (add_le_add_left
         (mul_le_mul_of_nonneg_left ((le_of_eq (by congr!)).trans integralIdentityCoeffIdentity)
         (by positivity)) _)

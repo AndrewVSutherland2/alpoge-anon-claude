@@ -2,7 +2,7 @@ import P.TranscendenceValuations.ProjectiveLineMaps.AdjoinEqTop
 
 set_option autoImplicit false
 
-namespace ProjectiveLineDynamics.SchemeSettingImpl
+namespace ProjectiveLineDynamics.PairedDifferenceHeights
 open Finset
 
 theorem ioiEqSum {r : ℕ} (g : Fin r → Fin r → ℝ) :
@@ -226,4 +226,4 @@ theorem mulNonpos (hr : 5 ≤ r) (τ₀ τ : Fin r ⊕ Fin r ≃ Fin (m + 3)) (p
       χ hi.1 * χ hi.2 - χ lo.1 * χ lo.2) ≤ 0
   linarith
 
-end ProjectiveLineDynamics.SchemeSettingImpl
+end ProjectiveLineDynamics.PairedDifferenceHeights

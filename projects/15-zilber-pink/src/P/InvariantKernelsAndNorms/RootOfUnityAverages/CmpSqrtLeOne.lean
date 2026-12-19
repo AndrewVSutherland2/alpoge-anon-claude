@@ -2,14 +2,14 @@ import P.InvariantKernelsAndNorms.RootOfUnityAverages.NhdsCondition
 import P.InvariantKernelsAndNorms.RootOfUnityAverages.StarIdentity
 import P.PureShimuraVarieties.GaloisActionOnPoints.BijDenNeZero
 import P.PureShimuraVarieties.HermitianSymmetricDomains.ContinuousContinuous
-import P.PureShimuraVarieties.HermitianSymmetricDomains.StatementEqProofType2
+import P.PureShimuraVarieties.HermitianSymmetricDomains.IffOfSubMem
 
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.SupportMonomialCondition_2
 open Matrix Complex Metric Filter Topology
 open W (subgroupInProof_4 idealEqLog submoduleResidueField subgroupRingAut subringInProof_13 IntermediateFieldLargePosCoeMkData idealMvPolynomial_8)
-open InvariantKernel (instValuationSubringMax derivLogDeriv matrixZMod mvPolynomialInProof_22 FlipClosedCondition ModelClosedConditionCondition IsHomogeneousAevalCondition PrimrecPrimrecRelCondition_2 HasDerivAtCondition ValuationSubringOverCondition_3 artinLSeriesFilter NhdsSubgroupCondition)
+open InvariantKernel (instValuationSubringMax derivLogDeriv matrixZMod mvPolynomialInProof_22 FlipClosedCondition ModelClosedConditionCondition IsHomogeneousAevalCondition PrimrecPrimrecRelCondition_2 HasDerivAtCondition ValuationSubringOverCondition_3 TransverseInvolutions NhdsSubgroupCondition)
 open AutomorphicForms (StarCastGtCondition cardEqT kroneckerMapEqTrace BasisAevalIdentityCondition)
 open AutomorphicForms.P (castGtMembership castGtEqOne)
 variable {D : Dt}
@@ -77,7 +77,7 @@ theorem chartImpl {c d : ℕ} {t : FlipCondition D.n ℝ} {β χ} (h : HasDerivA
   · refine (p.comp β.differentiableOn fun a ha => ⟨_, (h.pt a ha).1.1, (h.pt a ha).2.1⟩).congr fun a ha => ?_
     rw [q _ (ψ a).2, e a ha, (h.pt a ha).2.1]; rfl
 
-theorem aevalIdentity_2 (tr : FlipClosedCondition) (topEquivFin : ModelClosedConditionCondition) (gp : IsHomogeneousAevalCondition) (nu : PrimrecPrimrecRelCondition_2) (cl : ValuationSubringOverCondition_3) {t : Fin 2 → FlipCondition D.n ℝ} (h : artinLSeriesFilter D t) :
+theorem aevalIdentity_2 (tr : FlipClosedCondition) (topEquivFin : ModelClosedConditionCondition) (gp : IsHomogeneousAevalCondition) (nu : PrimrecPrimrecRelCondition_2) (cl : ValuationSubringOverCondition_3) {t : Fin 2 → FlipCondition D.n ℝ} (h : TransverseInvolutions D t) :
     ∃ (e : ℕ) (d : Fin 2 → ℕ) (S : submoduleAddSubmonoid (submonoidInProof_9 gp D) D.X e d) (μ : MatrixMvPolynomialCondition D.n ℂ →L[ℂ] (Fin e → ℂ)), S.y = y0Impl D ∧
       (∀ x z, S.q x z = √(derivLogDeriv D x z)) ∧ (∀ r u, u ∈ S.N r ↔ ∀ i j, |(u.1 - 1) i j| ≤ r) ∧ (∀ i x, x ∈ S.Λ i ↔ x.1 ∈ subgroupRingAut D (t i)) ∧
       (∀ x, S.A x = μ (D.co D.y₀ x)) ∧ (∀ f, D.OpensDifferentiableAtToMulData f → S.DifferentiableAtInlIdentityCondition fun x => f x) ∧
@@ -87,7 +87,7 @@ theorem aevalIdentity_2 (tr : FlipClosedCondition) (topEquivFin : ModelClosedCon
   obtain ⟨c', -, cl⟩ := cl D.n
   replace nu := nu D le_rfl
   obtain ⟨k1Impl, k2Impl, k3, -⟩ := (gp D).2.2.2.2 _ (y0Impl D).2
-  have fderivEqAdd : ∀ x, ∃ g : submonoidInProof_9 gp D, g • y0Impl D = x := fun x =>
+  have argumentInProof_470 : ∀ x, ∃ g : submonoidInProof_9 gp D, g • y0Impl D = x := fun x =>
     let ⟨v, _, e, _⟩ := k3 _ x.2; ⟨⟨_, (gp D).2.1 v⟩, Subtype.ext e.symm⟩
   have cm : Continuous fun g : FlipCondition D.n ℝ => g *ᵥ D.y₀ := continuous_id.matrix_mulVec continuous_const
   obtain ⟨C₃, h3⟩ := distBound_4 (D.summableGtExp D.y₀) ((k1Impl 1).image cm)
@@ -116,7 +116,7 @@ theorem aevalIdentity_2 (tr : FlipClosedCondition) (topEquivFin : ModelClosedCon
     y := y0Impl D, q := fun x z => √(derivLogDeriv D x z), N := fun r => {u | ∀ i j, |(u.1 - 1) i j| ≤ r}, Λ := fun i => {x | x.1 ∈ subgroupRingAut D (t i)}
     A := fun x => μ (D.co D.y₀ x), χ := χ, ψ := ψ, B := fun i => μ.comp (B i), c := C, c1 := C1
     q0 := fun _ _ => Real.sqrt_nonneg _, castIdentity := fun x z => ?_, qs := fun x z => congrArg _ (subIsSymm x z), submoduleMatrix_20 := fun g x z => ?_
-    cardLeIntermediateField := fun x z w l => ?_, qc := ?_, tr := fderivEqAdd, cp := ?_, cn := ?_, nb := valuationEqOne_4 _
+    cardLeIntermediateField := fun x z w l => ?_, qc := ?_, tr := argumentInProof_470, cp := ?_, cn := ?_, nb := valuationEqOne_4 _
     nm := fun _ _ l u hu i j => (hu i j).trans l, instValuationSubringMax := fun r tendstoGtAtTop u hu x l => ?_, hYIdentity := x0
     hBallIdentity := fun a ha => ⟨by rw [(x1 a ha).2.1, μβ], (x1 a ha).2.2⟩, hXMemBall_2 := fun x => x2Impl x ⟨x.2, one_mulVec _⟩, castAddEqEval := p0
     hBallEqNorm := fun i a ha => ⟨(p1 i a ha).1, congrArg μ (p1 i a ha).2.1, ?_⟩, hXMemBall := p2
@@ -145,7 +145,7 @@ theorem aevalIdentity_2 (tr : FlipClosedCondition) (topEquivFin : ModelClosedCon
   · rw [← IsInducing.subtypeVal.isPreconnected_image]
     convert k2Impl using 1
     exact Set.ext fun g => ⟨fun ⟨u, l, e⟩ => e ▸ ⟨u.2, congrArg Subtype.val l⟩, fun l => ⟨⟨g, l.1⟩, Subtype.ext l.2, rfl⟩⟩
-  · obtain ⟨g, rfl⟩ := fderivEqAdd x
+  · obtain ⟨g, rfl⟩ := argumentInProof_470 x
     have := h3 r tendstoGtAtTop _ hu _ ⟨g.1, ⟨g.2, Real.sqrt_le_one.1 l⟩, rfl⟩
     rw [sub_mulVec, one_mulVec] at this
     refine mulBoundInProof_93 C1 tendstoGtAtTop ((cmp _ _ l _).trans ((mul_le_mul_of_nonneg_left this (by positivity)).trans ?_))

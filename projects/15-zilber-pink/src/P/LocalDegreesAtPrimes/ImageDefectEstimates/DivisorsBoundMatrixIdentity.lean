@@ -16,12 +16,12 @@ theorem mulIdentity_45 (s : Matrix μ κ ℤ) (t : Matrix κ ι ℤ) : intMatrix
 theorem submoduleSystemIdentity_8 (s : Matrix μ κ ℤ) (t : Matrix κ ι ℤ) (S : A.M.Sub ι) :
     S ⊓ SubmoduleSystem.Sub.comap (intMatrixCast A.F (s * t)) (⊥ : A.M.Sub μ) ⊓ SubmoduleSystem.Sub.comap (intMatrixCast A.F t) (⊥ : A.M.Sub κ) =
       S ⊓ SubmoduleSystem.Sub.comap (intMatrixCast A.F t) (⊥ : A.M.Sub κ) := by
-  rw [mulIdentity_45, ← SubmoduleSystem.Sub.comapEqV, inf_assoc, ← SubmoduleSystem.Sub.comapSubmoduleIdentity_3, inf_bot_eq]
+  rw [mulIdentity_45, ← SubmoduleSystem.Sub.comapEqV, inf_assoc, ← SubmoduleSystem.Sub.comapIdentity_3, inf_bot_eq]
 
 theorem submoduleSystemEqMatrix_2 (s : Matrix μ κ ℤ) (t : Matrix κ ι ℤ) (S : A.M.Sub ι) :
     (S ⊓ SubmoduleSystem.Sub.comap (intMatrixCast A.F (s * t)) (⊥ : A.M.Sub μ)).map (intMatrixCast A.F t) =
       S.map (intMatrixCast A.F t) ⊓ SubmoduleSystem.Sub.comap (intMatrixCast A.F s) (⊥ : A.M.Sub μ) := by
-  rw [mulIdentity_45, ← SubmoduleSystem.Sub.comapEqV, SubmoduleSystem.Sub.comapSubmoduleIdentity_2]
+  rw [mulIdentity_45, ← SubmoduleSystem.Sub.comapEqV, SubmoduleSystem.Sub.comapIdentity_2]
 
 theorem matrixIdentity_514 (s : Matrix μ κ ℤ) (t : Matrix κ ι ℤ) (S : A.M.Sub ι) :
     S.map (intMatrixCast A.F (s * t)) = (S.map (intMatrixCast A.F t)).map (intMatrixCast A.F s) := by

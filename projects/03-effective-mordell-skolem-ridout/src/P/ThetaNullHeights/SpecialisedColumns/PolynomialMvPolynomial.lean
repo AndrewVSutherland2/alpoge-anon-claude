@@ -54,31 +54,31 @@ theorem eqnConditionGt {K : Type} [Field K] [CharZero K] (w : 𝒞.θ ⊕ 𝒞.�
   exact Finset.sum_congr rfl fun l _ => mul_comm _ _
 
 omit [DecidableEq τ] in
-theorem cardLePow_76 {G : ℕ → ℕ} (hG : ValuationCondition G) {s : ℕ} [Fintype τ] (hs : card (𝒞.θ ⊕ 𝒞.η) ≤ s)
+theorem cardLePow_76 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {s : ℕ} [Fintype τ] (hs : card (𝒞.θ ⊕ 𝒞.η) ≤ s)
     (hτ : card τ ≤ s) : card (Base 𝒞 τ) ≤ G^[2] s := by
   rw [Fintype.card_sum, Fintype.card_prod]
-  exact hG.add_memInProof (i := 1) (hs.trans (hG.bLePow 1 s)) (hG.mulLeMax (i := 0) hτ hs)
+  exact hG.add_le_iterate_succ (i := 1) (hs.trans (hG.le_iterate 1 s)) (hG.mul_le_iterate_succ (i := 0) hτ hs)
 
-theorem cardLePow_91 {G : ℕ → ℕ} (hG : ValuationCondition G) {s : ℕ} (hS : 𝓗.SizedImpl s) (hk : k ≤ g) :
-    card (VariantsImpl 𝓗 k) ≤ G^[5] s := by
+theorem cardLePow_91 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {s : ℕ} (hS : 𝓗.SizedImpl s) (hk : k ≤ g) :
+    card (AuxVarIndex 𝓗 k) ≤ G^[5] s := by
   obtain ⟨hθ, -, hΦ, hE, hg, -⟩ := finrankLeNcard hS
   have hr : g - k ≤ s := (Nat.sub_le g k).trans hg
   simp only [Fintype.card_sum, Fintype.card_prod, Fintype.card_fun, Fintype.card_fin, Fintype.card_unit]
-  have h1 : (g - k) * g ≤ G^[1] s := hG.mulLeMax (i := 0) hr hg
-  have h2 : card 𝓗.E ^ k ≤ G^[1] s := hG.derivIdealSheafIterate_pow_le (i := 0) hE (hk.trans hg)
+  have h1 : (g - k) * g ≤ G^[1] s := hG.mul_le_iterate_succ (i := 0) hr hg
+  have h2 : card 𝓗.E ^ k ≤ G^[1] s := hG.pow_le_iterate_succ (i := 0) hE (hk.trans hg)
   have h3 : card 𝓗.E ^ g * card 𝒞.Φ ≤ G^[2] s :=
-    hG.mulLeMax (i := 1) (hG.derivIdealSheafIterate_pow_le (i := 0) hE hg) (hΦ.trans (hG.bLePow 1 s))
+    hG.mul_le_iterate_succ (i := 1) (hG.pow_le_iterate_succ (i := 0) hE hg) (hΦ.trans (hG.le_iterate 1 s))
   have h4 : card 𝒞.θ + 1 ≤ G^[2] s :=
-    hG.up (i := 1) (by have := hG.valuationStrictBound_2 s; rw [Function.iterate_one]; omega) (by norm_num)
+    hG.up (i := 1) (by have := hG.lt_apply s; rw [Function.iterate_one]; omega) (by norm_num)
   have h6Impl : card 𝓗.E ^ k + (card 𝓗.E ^ g * card 𝒞.Φ + (card 𝒞.θ + 1)) ≤ G^[4] s :=
-    hG.add_memInProof (hG.up h2 (by norm_num)) (hG.add_memInProof h3 h4)
-  exact hG.add_memInProof (hG.up h1 (by norm_num)) h6Impl
+    hG.add_le_iterate_succ (hG.up h2 (by norm_num)) (hG.add_le_iterate_succ h3 h4)
+  exact hG.add_le_iterate_succ (hG.up h1 (by norm_num)) h6Impl
 
 theorem liftCondition_208 (hSK : ColMatrixCondition) (extInProof_25 : MvPolynomialSpecialisesCondition_2) : LiftCondition_5 := by
   intro derivationInProof_134 G G' hL hT hLogDerivIdealSheafIterateLePow s g b k 𝒞 𝓗 E _ _ F _ _ w a₀ T aevalEqPolynomial x v E₀ col hS logHeightInProof_12 hbs colInProof_5 hF leMaxRight argumentInProof_51 hD hWfImpl
     hRankEqDim
   intro π
-  have hG : ValuationCondition G := hL.1
+  have hG : IsGrowthFunction G := hL.1
   obtain ⟨hCol_6, toSInProof, -, -, -, -, hCompInProof_10, wittVector_118, valuationCondition_92, -⟩ := hT.1.1
   obtain ⟨hθs, hSupportMembership_2, hΦs, submoduleSpanInProof_53, hgs, hCol_13⟩ := finrankLeNcard hS
   have tendstoAtTop_25 : card E.τ ≤ s := leMaxRight.evalEqZero_3.1
@@ -110,7 +110,7 @@ theorem liftCondition_208 (hSK : ColMatrixCondition) (extInProof_25 : MvPolynomi
     rw [h]
     exact hRankEqDim
   obtain ⟨hk, σ, hμ, hkerImpl, hidImpl⟩ := hSK E.K (E.τ × 𝓗.E) 𝓗.E g k A C E₀ P col hD hdiag hColEqBy_2
-  have hG' : ∀ n ≤ 99, G^[n] s ≤ G' s := fun n hn => (hG.powLeSize hn le_rfl).trans (hL.2 s)
+  have hG' : ∀ n ≤ 99, G^[n] s ≤ G' s := fun n hn => (hG.iterate_mono hn le_rfl).trans (hL.2 s)
   have e12Impl : G (G^[11] s) = G^[12] s := (Function.iterate_succ_apply' G 11 s).symm
   have hAevalGtElim_2 : ∀ c : 𝒞.θ, ∃ Q : MvPolynomial (Option E.τ) ℤ, Bounded (G s) Q ∧
       aeval (fun o : Option E.τ => o.elim (w (.inl c)) E.y) Q = 0 ∧
@@ -157,20 +157,20 @@ theorem liftCondition_208 (hSK : ColMatrixCondition) (extInProof_25 : MvPolynomi
       exact hunit
   have hbase : ∀ l, AlgOfSize (G^[2] s) E.y (W₀ l) := by
     rintro (l | ⟨t, l⟩)
-    · exact algOfSize (leMaxRight.evalEqZero_3.2.2 l) (hG.bLePow 2 s)
+    · exact algOfSize (leMaxRight.evalEqZero_3.2.2 l) (hG.le_iterate 2 s)
     · have hderImpl : E.FamImpl (G s) fun i => aevalEqPolynomial t (E.y i) := by
-        refine ⟨tendstoAtTop_25.trans (hG.bLePow 1 s), tendstoAtTop_25.trans (hG.bLePow 1 s), fun i => ?_⟩
+        refine ⟨tendstoAtTop_25.trans (hG.le_iterate 1 s), tendstoAtTop_25.trans (hG.le_iterate 1 s), fun i => ?_⟩
         have h := (hCol_6 E s _ _ (leMaxRight.evalEqZero_3.2.2 l) (leMaxRight.evalEqZero_3.2.2 l)).2.2.2.2.2 (if t = i then 1 else 0)
           (by split_ifs <;> simp [Nat.one_le_two_pow])
         show AlgOfSize (G s) E.y (aevalEqPolynomial t (E.y i))
         rw [leMaxRight.dual]
         split_ifs at h ⊢ <;> simpa using h
-      exact wittVector_118 E (G s) (aevalEqPolynomial t) (w l) hderImpl (algOfSize (leMaxRight.evalEqZero_3.2.2 l) (hG.bLePow 1 s))
+      exact wittVector_118 E (G s) (aevalEqPolynomial t) (w l) hderImpl (algOfSize (leMaxRight.evalEqZero_3.2.2 l) (hG.le_iterate 1 s))
   have hEncodeBoundEqBy : ∀ l, AlgOfSize (G^[10] s) E.y (w₁ l) := by
     rintro (l | j)
-    · exact algOfSize (hbase l) (hG.powLeSize (by norm_num) le_rfl)
+    · exact algOfSize (hbase l) (hG.iterate_mono (by norm_num) le_rfl)
     · have h := (toSInProof E (G^[9] s) (Base 𝒞 E.τ)).1 W₀ (w₁ (.inr j))
-        (fun l => algOfSize (hbase l) (hG.powLeSize (by norm_num) le_rfl))
+        (fun l => algOfSize (hbase l) (hG.iterate_mono (by norm_num) le_rfl))
         ⟨variantsMvPolynomial 𝓗 a₀ E₀ col σ j, variantsMvPolynomial_2 𝓗 a₀ E₀ col σ T idealInProof_3 α f j, boundedDegreeMemUniv hG hS a₀ E₀ col σ hk j,
           boundedDegreeCol hG hS a₀ E₀ col σ T idealInProof_3 α f hk idealInProof_82 j, hden j, by
             simp only [hw₁, baseVariants, Sum.elim_inr]
@@ -182,22 +182,22 @@ theorem liftCondition_208 (hSK : ColMatrixCondition) (extInProof_25 : MvPolynomi
   set aevalEqEvalEval := mvPolynomialBase_3 𝓗 a₀ E₀ col σ * rename Sum.inl (𝓗.D E₀) * ∏ j, variantsMvPolynomial_2 𝓗 a₀ E₀ col σ T idealInProof_3 α f j
     with colInProof_6
   have hCardEqBy_2 : Bounded (G^[11] s) aevalEqEvalEval := by
-    have h1 : Bounded (G^[4] s + s + (Finset.univ : Finset (VariantsImpl 𝓗 k)).card * G^[9] s) aevalEqEvalEval :=
+    have h1 : Bounded (G^[4] s + s + (Finset.univ : Finset (AuxVarIndex 𝓗 k)).card * G^[9] s) aevalEqEvalEval :=
       boundedDegree_3 (boundedDegree_3 (boundedDegreeCol_2 hG hS a₀ E₀ col σ hk) (boundedDegreeRename (hS.formsImpl.2.1 E₀) _))
         (boundedDegreeMembership_3 Finset.univ _ fun j _ => boundedDegreeCol hG hS a₀ E₀ col σ T idealInProof_3 α f hk idealInProof_82 j)
     refine boundedDegree h1 ?_
     rw [Finset.card_univ]
     have hc := cardLePow_91 𝓗 hG hS hk
-    have h2 : card (VariantsImpl 𝓗 k) * G^[9] s ≤ G^[10] s := hG.mulLeMax (hG.up hc (by norm_num)) le_rfl
-    have h3 : G^[4] s + s ≤ G^[10] s := hG.up (hG.add_memInProof (i := 4) le_rfl (hG.bLePow 4 s)) (by norm_num)
-    exact hG.add_memInProof h3 h2
+    have h2 : card (AuxVarIndex 𝓗 k) * G^[9] s ≤ G^[10] s := hG.mul_le_iterate_succ (hG.up hc (by norm_num)) le_rfl
+    have h3 : G^[4] s + s ≤ G^[10] s := hG.up (hG.add_le_iterate_succ (i := 4) le_rfl (hG.le_iterate 4 s)) (by norm_num)
+    exact hG.add_le_iterate_succ h3 h2
   have listHeightLog : aeval W₀ aevalEqEvalEval ≠ 0 := by
     rw [colInProof_6, map_mul, map_mul, map_prod]
     refine mul_ne_zero (mul_ne_zero hμ' ?_) (Finset.prod_ne_zero_iff.mpr fun j _ => hden j)
     rw [aeval_rename]
     exact hD
   obtain ⟨H, hH0, independentInProof_2, cardFinset⟩ := valuationCondition_92 E (G^[11] s) (Base 𝒞 E.τ) W₀ matrixInProof_55 aevalEqEvalEval submoduleMatrix_214
-    (fun l => algOfSize (hbase l) (hG.powLeSize (by norm_num) le_rfl)) hCardEqBy_2 listHeightLog
+    (fun l => algOfSize (hbase l) (hG.iterate_mono (by norm_num) le_rfl)) hCardEqBy_2 listHeightLog
   by_cases hx : aeval X₀ aevalEqEvalEval = 0
   · left
     refine ⟨H, hH0, boundedDegree independentInProof_2 ?_, cardFinset F X₀ hspec hx⟩
@@ -220,10 +220,10 @@ theorem liftCondition_208 (hSK : ColMatrixCondition) (extInProof_25 : MvPolynomi
     change aeval X₀ (rename Sum.inl (𝓗.U α * 𝒞.W f * 𝓗.D E₀)) ≠ 0 at h
     rw [aeval_rename, map_mul, map_mul] at h
     exact right_ne_zero_of_mul (left_ne_zero_of_mul h)
-  set x' : Base 𝒞 E.τ ⊕ VariantsImpl 𝓗 k → F :=
+  set x' : Base 𝒞 E.τ ⊕ AuxVarIndex 𝓗 k → F :=
     Sum.elim X₀ fun j => aeval X₀ (variantsMvPolynomial 𝓗 a₀ E₀ col σ j) / aeval X₀ (variantsMvPolynomial_2 𝓗 a₀ E₀ col σ T idealInProof_3 α f j) with truncateInProof_7
   have hspec' : Specialises w₁ x' :=
-    extInProof_25 (Base 𝒞 E.τ) (VariantsImpl 𝓗 k) E.K F W₀ X₀ (variantsMvPolynomial 𝓗 a₀ E₀ col σ) (variantsMvPolynomial_2 𝓗 a₀ E₀ col σ T idealInProof_3 α f) hspec hden hAevalDistinct_51
+    extInProof_25 (Base 𝒞 E.τ) (AuxVarIndex 𝓗 k) E.K F W₀ X₀ (variantsMvPolynomial 𝓗 a₀ E₀ col σ) (variantsMvPolynomial_2 𝓗 a₀ E₀ col σ T idealInProof_3 α f) hspec hden hAevalDistinct_51
   have hMatrixEqCol : (Matrix.of fun a b => ∑ j, C (E₀ (σ (.inr a))) j * A j (col b)) = P • matrixInProof_285 A col σ := by
     ext a b
     simp [hdiag, matrixInProof_285]
@@ -245,8 +245,8 @@ theorem liftCondition_208 (hSK : ColMatrixCondition) (extInProof_25 : MvPolynomi
     aevalIdentity_318 𝓗 a₀ E₀ col σ W₀
   let Λ := encodeBound 𝓗 E w aevalEqPolynomial a₀ E₀ col σ T idealInProof_3 α f argumentInProof_51 leMaxRight.one transcendentalAlgebraMap_9 leMaxRight.dual hD hμ' hkerImpl_2 hunit
     fun c => ⟨idealInProof_78 c, idealInProof_80 c⟩
-  have extInProof_4 := derivationInProof_134 𝒞 g (g - k) k b s 𝓗 σ (Base 𝒞 E.τ ⊕ VariantsImpl 𝓗 k) E.K E.τ w₁ Λ logHeightInProof_12 colInProof_5
-  have hInrIdentity_53 : Λ.u = fun I => (.inr (.inr (.inl I)) : Base 𝒞 E.τ ⊕ VariantsImpl 𝓗 k) := rfl
+  have extInProof_4 := derivationInProof_134 𝒞 g (g - k) k b s 𝓗 σ (Base 𝒞 E.τ ⊕ AuxVarIndex 𝓗 k) E.K E.τ w₁ Λ logHeightInProof_12 colInProof_5
+  have hInrIdentity_53 : Λ.u = fun I => (.inr (.inr (.inl I)) : Base 𝒞 E.τ ⊕ AuxVarIndex 𝓗 k) := rfl
   have hInrEqAeval : ∀ j, w₁ (.inr j) = aeval W₀ (variantsMvPolynomial 𝓗 a₀ E₀ col σ j) / aeval W₀ (variantsMvPolynomial_2 𝓗 a₀ E₀ col σ T idealInProof_3 α f j) :=
     fun j => rfl
   have hu : w₁ ∘ Λ.u ≠ 0 := by
@@ -273,33 +273,33 @@ theorem liftCondition_208 (hSK : ColMatrixCondition) (extInProof_25 : MvPolynomi
     have h := hS.addLtCard
     omega
   have finInfLeD : E.FamImpl (G^[11] s) w₁ := by
-    refine ⟨tendstoAtTop_25.trans (hG.bLePow 11 s), ?_, fun l => algOfSize (hEncodeBoundEqBy l) (hG.powLeSize (by norm_num) le_rfl)⟩
+    refine ⟨tendstoAtTop_25.trans (hG.le_iterate 11 s), ?_, fun l => algOfSize (hEncodeBoundEqBy l) (hG.iterate_mono (by norm_num) le_rfl)⟩
     rw [Fintype.card_sum]
-    have h6Impl : card (Base 𝒞 E.τ) + card (VariantsImpl 𝓗 k) ≤ G^[6] s :=
-      hG.add_memInProof (hG.up (cardLePow_76 hG realInProof_115 tendstoAtTop_25) (by norm_num : 2 ≤ 5)) (cardLePow_91 𝓗 hG hS hk)
+    have h6Impl : card (Base 𝒞 E.τ) + card (AuxVarIndex 𝓗 k) ≤ G^[6] s :=
+      hG.add_le_iterate_succ (hG.up (cardLePow_76 hG realInProof_115 tendstoAtTop_25) (by norm_num : 2 ≤ 5)) (cardLePow_91 𝓗 hG hS hk)
     exact hG.up h6Impl (by norm_num : 6 ≤ 11)
   have hCard_9 : card 𝒞.θ + card (Fin k → 𝓗.E) + card ((Fin g → 𝓗.E) × 𝒞.Φ) + (g - k) * (𝒞.k₁ + 1) +
       (g - k) * b ≤ G^[11] s := by
     simp only [Fintype.card_fun, Fintype.card_prod, Fintype.card_fin]
     have hr : g - k ≤ s := (Nat.sub_le g k).trans hgs
-    have h1 : card 𝓗.E ^ k ≤ G^[2] s := hG.up (hG.derivIdealSheafIterate_pow_le (i := 0) submoduleSpanInProof_53 (hk.trans hgs)) (by norm_num)
+    have h1 : card 𝓗.E ^ k ≤ G^[2] s := hG.up (hG.pow_le_iterate_succ (i := 0) submoduleSpanInProof_53 (hk.trans hgs)) (by norm_num)
     have h2 : card 𝓗.E ^ g * card 𝒞.Φ ≤ G^[2] s :=
-      hG.mulLeMax (i := 1) (hG.derivIdealSheafIterate_pow_le (i := 0) submoduleSpanInProof_53 hgs) (hΦs.trans (hG.bLePow 1 s))
+      hG.mul_le_iterate_succ (i := 1) (hG.pow_le_iterate_succ (i := 0) submoduleSpanInProof_53 hgs) (hΦs.trans (hG.le_iterate 1 s))
     have h3 : (g - k) * (𝒞.k₁ + 1) ≤ G^[2] s :=
-      hG.mulLeMax (i := 1) (hr.trans (hG.bLePow 1 s)) (by have := hG.valuationStrictBound_2 s; rw [Function.iterate_one]; omega)
-    have h4 : (g - k) * b ≤ G^[2] s := hG.up (hG.mulLeMax (i := 0) hr hbs) (by norm_num)
-    have h0 : card 𝒞.θ ≤ G^[2] s := hθs.trans (hG.bLePow 2 s)
-    have s1 : card 𝒞.θ + card 𝓗.E ^ k ≤ G^[3] s := hG.add_memInProof h0 h1
+      hG.mul_le_iterate_succ (i := 1) (hr.trans (hG.le_iterate 1 s)) (by have := hG.lt_apply s; rw [Function.iterate_one]; omega)
+    have h4 : (g - k) * b ≤ G^[2] s := hG.up (hG.mul_le_iterate_succ (i := 0) hr hbs) (by norm_num)
+    have h0 : card 𝒞.θ ≤ G^[2] s := hθs.trans (hG.le_iterate 2 s)
+    have s1 : card 𝒞.θ + card 𝓗.E ^ k ≤ G^[3] s := hG.add_le_iterate_succ h0 h1
     have s2 : card 𝒞.θ + card 𝓗.E ^ k + card 𝓗.E ^ g * card 𝒞.Φ ≤ G^[4] s :=
-      hG.add_memInProof s1 (hG.up h2 (by norm_num : 2 ≤ 3))
+      hG.add_le_iterate_succ s1 (hG.up h2 (by norm_num : 2 ≤ 3))
     have s3Impl : card 𝒞.θ + card 𝓗.E ^ k + card 𝓗.E ^ g * card 𝒞.Φ + (g - k) * (𝒞.k₁ + 1) ≤ G^[5] s :=
-      hG.add_memInProof s2 (hG.up h3 (by norm_num : 2 ≤ 4))
+      hG.add_le_iterate_succ s2 (hG.up h3 (by norm_num : 2 ≤ 4))
     have s4Impl : card 𝒞.θ + card 𝓗.E ^ k + card 𝓗.E ^ g * card 𝒞.Φ + (g - k) * (𝒞.k₁ + 1) + (g - k) * b ≤
-        G^[6] s := hG.add_memInProof s3Impl (hG.up h4 (by norm_num : 2 ≤ 5))
+        G^[6] s := hG.add_le_iterate_succ s3Impl (hG.up h4 (by norm_num : 2 ≤ 5))
     exact hG.up s4Impl (by norm_num : 6 ≤ 11)
-  have hBaseVariants := hLogDerivIdealSheafIterateLePow E (G^[11] s) ((g - k) * (𝒞.k₁ + 1)) ((g - k) * b) (Base 𝒞 E.τ ⊕ VariantsImpl 𝓗 k) 𝒞.θ (Fin k → 𝓗.E)
+  have hBaseVariants := hLogDerivIdealSheafIterateLePow E (G^[11] s) ((g - k) * (𝒞.k₁ + 1)) ((g - k) * b) (Base 𝒞 E.τ ⊕ AuxVarIndex 𝓗 k) 𝒞.θ (Fin k → 𝓗.E)
     ((Fin g → 𝓗.E) × 𝒞.Φ) w₁ (Λ.point ∘ .inl) Λ.u Λ.target T finInfLeD hCard_9 (funext transcendentalAlgebraMap_9) ⟨a₀, leMaxRight.one⟩ hu hvImpl
-    (ltOfLeOfLt extInProof_4 (hG.bLePow 11 s)) F x' (hF.trans (hG.bLePow 11 s)) hspec'
+    (ltOfLeOfLt extInProof_4 (hG.le_iterate 11 s)) F x' (hF.trans (hG.le_iterate 11 s)) hspec'
   rcases hBaseVariants with hex | hineq
   · left
     refine exceptionalInProof hex ?_
@@ -366,7 +366,7 @@ theorem liftCondition_208 (hSK : ColMatrixCondition) (extInProof_25 : MvPolynomi
   have hdivImpl : (logHeight π + logHeight (x ∘ Sum.inl) + Real.log |(discr F : ℝ)|) / ((G^[11] s : ℕ) + 1 : ℝ) ≤
       (logHeight π + logHeight (x ∘ Sum.inl) + Real.log |(discr F : ℝ)|) / ((s : ℝ) + 1) := by
     apply div_le_div_of_nonneg_left hnum (by positivity)
-    have := hG.bLePow 11 s
+    have := hG.le_iterate 11 s
     exact_mod_cast Nat.add_le_add_right this 1
   have hC : ((G (G^[11] s) : ℕ) : ℝ) ≤ (G' s : ℝ) := by
     rw [e12Impl]

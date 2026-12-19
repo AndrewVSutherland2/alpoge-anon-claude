@@ -5,7 +5,7 @@ import P.EffectiveHeightBounds.FormHeights.NatAbsProdNeZeroIff
 import P.EffectiveHeightBounds.FormHeights.ExplicitConstantsForm
 
 namespace Arithmetic.Deduction.RationalValues
-open Arithmetic.Roth.Subspace Arithmetic.E.LamIdentityAbcStatementCondition
+open Arithmetic.Roth.Subspace Arithmetic.E.ConstantTowerBounds
 
 def InjectiveFrom (z : ℕ) : Prop := ∀ n : ℕ, Odd n → (fun x : ℕ => 2 ^ x)^[6] z ≤ n →
   Function.Injective fun p : ℚ × ℚ => p.1 ^ n + 3 * p.2 ^ n

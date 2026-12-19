@@ -56,7 +56,7 @@ theorem submoduleResidueField.self (ce : subalgebraMatrix p) (c : p * mvPolynomi
       rw [one_mul, mul_one, ← mul_assoc, ce.id]) P
     rwa [one_mul, mul_one, aeval_algHom_apply, ← q, mvPolynomialEqAlgebraMap_5] at this⟩
 
-theorem isPrimitiveRootIdentity (el : IsAlgebraicSubDepCondition) (mapDomainEqDegree : InjectiveSubringMonomialCondition) (fx : CharZeroIsAlgClosedCondition) {F : Type} [Field F] [Algebra ℚ F] [Algebra F K] {π : FlipCondition D.n F} {V c U}
+theorem isPrimitiveRootIdentity (el : IsAlgebraicSubDepCondition) (argumentInProof_483 : InjectiveSubringMonomialCondition) (fx : CharZeroIsAlgClosedCondition) {F : Type} [Field F] [Algebra ℚ F] [Algebra F K] {π : FlipCondition D.n F} {V c U}
     (t : D.valuationPrimes V D.y₀) (s : D.submoduleSubmodule V D.y₀ = D.X) (ce : subalgebraMatrix π)
     (coeffIffRange : ∀ x, π *ᵥ x ∈ Submodule.span F ((algebraMap ℚ F ∘ ·) '' (V : Set (MatrixMvPolynomialCondition D.n ℚ)))) (cm : D.FiniteDimensionalStarCondition c) (hU : U ∈ 𝓝[D.X] c)
     (hp : p = π.map (algebraMap F K)) (gp : ∀ g, SubsemiringDepSubringCondition D g → mvPolynomialInProof_5 K g * p = p * mvPolynomialInProof_5 K g) (ℰ : Set (FlipCondition D.n F))
@@ -69,7 +69,7 @@ theorem isPrimitiveRootIdentity (el : IsAlgebraicSubDepCondition) (mapDomainEqDe
     ∃ u, N.IsUnitCondition D u ∧ u * p = p * u ∧ u * (1 - p) = 1 - p ∧
       ∀ g, SubsemiringDepSubringCondition D g → U ∈ 𝓝[D.X] (matrixInProof_4 g *ᵥ c) → ρ g * u * p = u * mvPolynomialInProof_5 K g * p := by
   subst hp
-  have T := mapDomainEqDegree D V F K π t s ce.id (fun x => ⟨ce.l x, ce.r x, coeffIffRange x⟩) c cm.1
+  have T := argumentInProof_483 D V F K π t s ce.id (fun x => ⟨ce.l x, ce.r x, coeffIffRange x⟩) c cm.1
   have toXInProof := ce.map (algebraMap F K)
   set p := π.map (algebraMap F K)
   have pp : p * p = p := toXInProof.id

@@ -14,7 +14,7 @@ theorem hyperfilterInProof_3 : ArithmeticConditionCondition_112 := by
   obtain ⟨L', _, _, q', W', p', z', G', k1Impl, k2Impl, k3, k4⟩ := lc Φ χ u n N _ E L K e q W p z G a he fun k => ⟨h1 k, h2 k, h3 k⟩
   let S := (Finsupp.finite_of_degree_le (σ := Fin 2) N).toFinset
   let w : S ⊕ Fin (n + 1) → ∀ k, E k := Sum.elim (fun m k => (G k).coeff m) fun j k => a k j
-  obtain ⟨P, colIdentityMemValuationSubring, BinaryPolynomialImpl⟩ := g.avoidsCenters_3 _ K (e ∘ w) (e α) (coeffIffRange Φ n K L' q' W' p' k1Impl isHomogeneousIdentity (.closure (Set.range (e ∘ w))) N z' G' _ k2Impl (fun m => by
+  obtain ⟨P, colIdentityMemValuationSubring, argumentInProof_136⟩ := g.avoidsCenters_3 _ K (e ∘ w) (e α) (coeffIffRange Φ n K L' q' W' p' k1Impl isHomogeneousIdentity (.closure (Set.range (e ∘ w))) N z' G' _ k2Impl (fun m => by
     by_cases v : m ∈ S
     · exact Subfield.subset_closure ⟨.inl ⟨m, v⟩, (k3 m).symm⟩
     · exact coeff_eq_zero_of_totalDegree_lt (k2Impl.1.2.2.2.trans_lt (not_le.1 fun z => v ((Set.Finite.mem_toFinset _).2 z))) ▸ zero_mem _)
@@ -24,8 +24,8 @@ theorem hyperfilterInProof_3 : ArithmeticConditionCondition_112 := by
       eval₂Hom (Int.castRingHom F) (s ∘ w) = s.comp (eval₂Hom (Int.castRingHom _) w) := fun s => ringHom_ext (by simp) (by simp)
   obtain ⟨i, colIdentityMemValuationSubring⟩ := not_forall.1 (mt Polynomial.ext colIdentityMemValuationSubring)
   rw [cm, Polynomial.coeff_map, Polynomial.coeff_zero, RingHom.comp_apply, he.2, ← Ultrafilter.eventually_not] at colIdentityMemValuationSubring
-  rw [cm, Polynomial.IsRoot, Polynomial.eval_map, ← Polynomial.hom_eval₂, he.2] at BinaryPolynomialImpl
-  obtain ⟨k, v1, v2, v3⟩ := (colIdentityMemValuationSubring.and (BinaryPolynomialImpl.and ((tendsto_natCast_atTop_atTop.eventually_ge_atTop c).filter_mono
+  rw [cm, Polynomial.IsRoot, Polynomial.eval_map, ← Polynomial.hom_eval₂, he.2] at argumentInProof_136
+  obtain ⟨k, v1, v2, v3⟩ := (colIdentityMemValuationSubring.and (argumentInProof_136.and ((tendsto_natCast_atTop_atTop.eventually_ge_atTop c).filter_mono
     Nat.hyperfilter_le_atTop))).exists
   refine (h5 k).not_ge ((hc (E k) (Pi.evalRingHom E k ∘ w) (Pi.evalRingHom E k α) (fun v => v1 ?_) ?_).trans (mul_le_mul v3 ?_
     (by positivity) k.cast_nonneg))

@@ -27,7 +27,7 @@ theorem locLeMul {N : ℕ} [NeZero N] {carrierInProof_13 carrierInProof_14 : Typ
     (U : MixedSampleSpace → ℤ) (hU : Loc U) (hN : (N : ℝ) ≤ Real.exp T) (cardInProof_129 : (Fintype.card carrierInProof_13 : ℝ) ≤ Real.exp T) :
     Loc (fun ω => (mvPolynomialPolynomial_2 X U ω, T₀ ω)) ∧ ArithmeticProofFramework.ResidueGeometry.H (fun ω => (mvPolynomialPolynomial_2 X U ω, T₀ ω)) ≤ 2 * T := by
   have hL : Loc (fun ω => (mvPolynomialPolynomial_2 X U ω, T₀ ω)) := by
-    refine Loc.rootSharpMordellConjecture (hNormLeT.1.evalEqZero hU) fun ω ω' h => ?_
+    refine Loc.of_isDeterminedBy (hNormLeT.1.evalEqZero hU) fun ω ω' h => ?_
     simp only [pairVariables, Prod.mk.injEq] at h
     obtain ⟨⟨h1, h2, -⟩, h3⟩ := h
     simp only [mvPolynomialPolynomial_2, h1, h2, h3]
@@ -99,9 +99,9 @@ theorem hNcardInProof (P : Nat.Primes) (errInProof_14 : P ∈ ω.S) (v' : ℤ) (
         (b none m μ : ℝ) - b (some (.inr j)) m μ ≤ μ := by
     rw [hNcard]; exact hMatrixBound
   have coefficientNormInProof : (1 : ℝ) ≤ T := by linarith
-  have wbImpl := inrZMOD S j b argInProof_2 w.fueterPolyaConjectureStatement coefficientNormInProof hn hcard hb hMatrixBound_2 hSupport hint hOnePointNotMemN hk' hInr (by linarith) hlh hhi
+  have wbImpl := inrZMOD S j b argInProof_2 w.window_spec coefficientNormInProof hn hcard hb hMatrixBound_2 hSupport hint hOnePointNotMemN hk' hInr (by linarith) hlh hhi
     E hE.1
-  have wp := inrOnePoint_2 S j b argInProof_2 w.fueterPolyaConjectureStatement coefficientNormInProof hn hcard hb hMatrixBound_2 hSupport hint hOnePointNotMemN hk' hInr (by linarith) hlh hhi
+  have wp := inrOnePoint_2 S j b argInProof_2 w.window_spec coefficientNormInProof hn hcard hb hMatrixBound_2 hSupport hint hOnePointNotMemN hk' hInr (by linarith) hlh hhi
     (le_trans hτ hLe_10) hCardBound_5 X T₀ T₁ hNormLeT hN cardInProof_129 cardInProof_131 V hEqInProof_39 (fun a => ⟨hV _, locInl a⟩) (fun b' => ⟨hV _, hV₁ b'⟩) E hIndepGt_3
     v' hNMembership hInrGt_2
   have hcong : ∀ v, x (((c v : ZMod P)).val : ℤ) = x (c v) := fun v =>
@@ -249,10 +249,10 @@ theorem hNcardInProof (P : Nat.Primes) (errInProof_14 : P ∈ ω.S) (v' : ℤ) (
   have hInsertOnePoint : radius (fibZMod (P : ℕ) (insert submoduleZMod_9 argInProof_2) (Function.update (onePoint_5 x) submoduleZMod_9 F₁)
       OnePoint.infty) = radius (frobeniusLimit (P : ℕ) (Finset.univ.image (onePoint_21 P c v')) onePointRes OnePoint.infty) := by
     rw [coreIdentity_6, hInsertEqUniv_2, hOnePointIdentity_2]
-  have hInlIdentity_33 := (rangeIoiIdentity w.fueterPolyaConjectureStatement (σ := σ₀) (fun a => b (some (.inl a))) (fun _ => hb _)
+  have hInlIdentity_33 := (rangeIoiIdentity w.window_spec (σ := σ₀) (fun a => b (some (.inl a))) (fun _ => hb _)
     (fun _ => hSupport _)).2
   have hConeEqRangeIoi : Cone.eNNRealLeMetric (P : ℕ) n (b none) = rangeIoi_2 n (b none) := by
-    have := (rangeIoiIdentity w.fueterPolyaConjectureStatement (σ := Unit) (fun _ => b none) (fun _ => hb _) (fun _ => hSupport _)).2
+    have := (rangeIoiIdentity w.window_spec (σ := Unit) (fun _ => b none) (fun _ => hb _) (fun _ => hSupport _)).2
     simpa [coneInProof_15, rangeIoi_3] using this
   have isUnitEqPow := wp OnePoint.infty
   rw [hConeEqRangeIoi, hInlIdentity_33, hNcard, hMatrixIdentity_7, hInsertOnePoint] at isUnitEqPow

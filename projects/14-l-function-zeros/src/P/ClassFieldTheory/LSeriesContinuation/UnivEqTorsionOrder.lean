@@ -4,7 +4,7 @@ import P.ClassFieldTheory.LSeriesContinuation.AevalIdentity
 import P.ClassFieldTheory.LSeriesContinuation.EmbeddingOfIsRealExp
 import P.ClassFieldTheory.LSeriesContinuation.IsRealInfinitePlace
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace LSeriesContinuation
 
@@ -91,4 +91,4 @@ theorem univEqTorsionOrder {X : Type*} [MeasurableSpace X] (μ : Measure X) [SFi
 
 end LSeriesContinuation
 
-end DeductionImpl
+end ClassFieldTheory

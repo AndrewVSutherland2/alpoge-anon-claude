@@ -34,7 +34,7 @@ theorem mulGt (f : Nat.Primes → ℝ) (hf : ∀ P, 0 ≤ f P) {B K : ℝ} (hK :
   classical
   unfold EvalGtNcardCondition
   have hMulEqLtOfLtOfLe : 0 < K * ω.Λ := mul_pos hK ω.hValuePos_5
-  have differentiableOnEqExp : ∀ P : Nat.Primes, 0 ≤ Real.log P := fun P =>
+  have argumentInProof_397 : ∀ P : Nat.Primes, 0 ≤ Real.log P := fun P =>
     Real.log_nonneg (by exact_mod_cast P.2.one_lt.le)
   refine le_trans (Finset.sum_le_sum (g := fun P => f P * Real.log P / (K * ω.Λ)) fun P hP => ?_) ?_
   · rw [Finset.mem_filter] at hP
@@ -46,7 +46,7 @@ theorem mulGt (f : Nat.Primes → ℝ) (hf : ∀ P, 0 ≤ f P) {B K : ℝ} (hK :
     gcongr
     refine le_trans (Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _) ?_) hB
     intro P _ _
-    exact mul_nonneg (hf P) (differentiableOnEqExp P)
+    exact mul_nonneg (hf P) (argumentInProof_397 P)
 
 theorem EvalGtNcardCondition.exists {ε : ℝ} {Q : Nat.Primes → Prop} (h : ω.EvalGtNcardCondition ε Q) (hε : ε < 1) : ∃ P ∈ ω.S, Q P := by
   classical
@@ -104,7 +104,7 @@ theorem mulIff_8 {x : ℝ} (hx : 10 ^ 6 ≤ x) : ∃ ω : TotalDegreeRegularCond
     ∀ (ε : ℝ) (Q : Nat.Primes → Prop), ω.EvalGtNcardCondition ε Q ↔ PrimesCardCondition_2 x (4 * x) ε Q := by
   classical
   set Λ₀ := ∑ P ∈ primesInProof_8 x (4 * x), Real.log P with hRestrictScalarsEqBy
-  have differentiableOnEqExp : ∀ P : Nat.Primes, 0 ≤ Real.log P := fun P =>
+  have argumentInProof_397 : ∀ P : Nat.Primes, 0 ≤ Real.log P := fun P =>
     Real.log_nonneg (by exact_mod_cast P.2.one_lt.le)
   have hmem : ∀ P : Nat.Primes, P ∈ primesInProof_8 x (4 * x) ↔ (P : ℕ) < ⌊4 * x⌋₊ + 1 ∧ x ≤ (P : ℝ) := by
     intro P
@@ -141,7 +141,7 @@ theorem mulIff_8 {x : ℝ} (hx : 10 ^ 6 ≤ x) : ∃ ω : TotalDegreeRegularCond
     exact_mod_cast h7
   · intro P
     split_ifs
-    · exact div_nonneg (differentiableOnEqExp P) hLtOfLtOfLeIdentity_4.le
+    · exact div_nonneg (argumentInProof_397 P) hLtOfLtOfLeIdentity_4.le
     · exact le_refl 0
   · intro P hP
     rw [if_neg hP]

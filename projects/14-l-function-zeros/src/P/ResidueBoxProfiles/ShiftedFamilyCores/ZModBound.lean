@@ -54,14 +54,14 @@ theorem zModBound_21 {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFam
     (hst : ∀ α, MeasurableCondition sc.n (g α)) (hg : ∀ α m μ, g α m μ ≤ 1)
     (hQ : ∀ α β, 3 ^ r * (r + 1) * (Q' β : ℝ) * sc.T ^ 10 ≤ Q α)
     (hQ' : ∀ α, 10 * sc.Y ^ sc.n * sc.T ≤ sc.τ * Q' α)
-    (differentiableOnEqExp : ∀ α, Real.log (Q α) ≤ sc.T ^ (1 / 1000 : ℝ))
+    (argumentInProof_397 : ∀ α, Real.log (Q α) ≤ sc.T ^ (1 / 1000 : ℝ))
     (hnm : (Fintype.card (Φ × Fin (r + 1)) : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ))
     (X : MixedSampleSpace → ∀ α, ZMod (Q' α)) (A : MixedSampleSpace → ∀ α, ZMod (Q α)) (eqvInProof_52 : IsUniformLocal (pairVariables X A)) :
     sc.ω.EvalGtNcardCondition (ResidueFamilyEstimates.oneInProof sc 5 / 8) fun P =>
       ∀ E : MixedSampleSpace → Φ × Fin (r + 1) → ZMod ((P : ℕ) ^ sc.n), IsUniformLocal E →
         (∀ α, eventProbability (fun o => E o α ≠ submoduleInProof_2 _ (fun o' => ((X o' α).val : ℤ)) o) ≤ sc.τ / sc.T) →
         dist (w.A.reduceFiltration P (zModLift v ρ₀ (famZMod_11 ρ₀ J) (pairVariables X A)))
-          ((w.core P).evalEqZero_2 (coreInProof_24 P sc.n (artinLSeriesMatrix ρ₀ g) E v ⊞₂ coreInProof_27 P ρ₀ A)) ≤ ResidueFamilyEstimates.oneInProof sc 3 := by
+          ((w.core P).evalEqZero_2 (coreInProof_24 P sc.n (weightedProfile ρ₀ g) E v ⊞₂ coreInProof_27 P ρ₀ A)) ≤ ResidueFamilyEstimates.oneInProof sc 3 := by
   classical
   obtain ⟨coefficientNormInProof_3, logInProof_151, hE2Nonneg⟩ := hscImpl
   have hT0Impl : 0 < sc.T := lt_of_lt_of_le (by positivity) coefficientNormInProof_3
@@ -84,7 +84,7 @@ theorem zModBound_21 {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFam
     calc (sc.n : ℝ) * Real.log P ≤ sc.n * Real.log sc.Y := mul_le_mul_of_nonneg_left h1 (Nat.cast_nonneg _)
       _ ≤ a := logInProof_151
   refine TotalDegreeRegularCondition.EvalGtNcardCondition.mono sc.ω (TotalDegreeRegularCondition.EvalGtNcardCondition.depGt sc.ω
-    (powGtDist_2 ⟨coefficientNormInProof_3, logInProof_151, hE2Nonneg⟩ v ρ₀ hρ J differentiableOnEqExp hnm X A eqvInProof_52)
+    (powGtDist_2 ⟨coefficientNormInProof_3, logInProof_151, hE2Nonneg⟩ v ρ₀ hρ J argumentInProof_397 hnm X A eqvInProof_52)
     (zModLeDist_3 ⟨coefficientNormInProof_3, logInProof_151, hE2Nonneg⟩ v J hnm X A eqvInProof_52)) (by simpa [ResidueFamilyEstimates.oneInProof] using powBoundInProof_1208 coefficientNormInProof_3) ?_
   rintro P errInProof_14 ⟨hcomapImpl, submoduleMatrix_8⟩ E hE hEX
   have h7 : 7 ≤ (P : ℕ) := sc.ω.naturalInProof P errInProof_14
@@ -119,10 +119,10 @@ theorem zModBound_21 {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFam
         _ ≤ a * (Q α * (sc.T ^ (10 : ℕ))⁻¹) := by gcongr
         _ = a * sc.T ^ (-(10 : ℝ)) * Q α := by rw [h10Impl]; ring
   have hPowBound_4 : ∀ α, dist (w.A.reduceFiltration P ((J α).Y fun o => zMod_23 (A o) (polynomialIdentityGt_2 v (lift (X o))) α))
-      (w.coneImpl P sc.n (g α) (E' α)) ≤ 3 / sc.T := fun α => submoduleMatrix_8 α (E' α) (hInfinitePlaceIdentity α) (hSubmoduleBound_2 α)
+      (w.localDigitFiltration P sc.n (g α) (E' α)) ≤ 3 / sc.T := fun α => submoduleMatrix_8 α (E' α) (hInfinitePlaceIdentity α) (hSubmoduleBound_2 α)
   have hasCompactSupportInProof_5 := (iffCardSubmoduleIndep (E := fun α o => A o α)).1 hA
   have hA' : ∀ α, Loc fun o => A o α := fun α => (hasCompactSupportInProof_5.1 α).1
-  have hSpanGtArtinLSeries : boxSum Finset.univ (fun α => ArtinLSeries.Pair.wt ρ₀ α • w.coneImpl P sc.n (g α) (E' α)) ⊞₂
+  have argumentInProof_364 : boxSum Finset.univ (fun α => ArtinLSeries.Pair.wt ρ₀ α • w.localDigitFiltration P sc.n (g α) (E' α)) ⊞₂
         normLeBoundedContinuousFunction (w.A.res P) (fun α o => A o α) (ArtinLSeries.Pair.wt ρ₀) =
       (w.core P).evalEqZero_2 (boxSum Finset.univ (fun α => spanRange (w.sys P h7) sc.n (ArtinLSeries.Pair.wt ρ₀ α • g α) (E' α)) ⊞₂
         normLeBoundedContinuousFunction (w.core P).W' (fun α o => A o α) (ArtinLSeries.Pair.wt ρ₀)) := by
@@ -130,7 +130,7 @@ theorem zModBound_21 {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFam
     congr 1
     congr 1
     funext α
-    simp only [PairMemDomUpperData.coneImpl, h7, ↓reduceDIte]
+    simp only [PairMemDomUpperData.localDigitFiltration, h7, ↓reduceDIte]
     rw [Cone.matrixMatrixMembershipMem (w.sys P h7) (hst α) _ (hInfinitePlaceIdentity α), Core.isometryDistEqEq]
   have hPowEqPowLePowRight_22 := spanIdentity_131 (w := w) P h7 sc.n ρ₀ hst hg (fun o => zMod_90 v (E₁ o)) A hI hU κ
   have hCoreIdentity_35 := coreInProof_71 (w := w) P h7 sc.n v ρ₀ hst E₁ hCoeffMemExpBound A hA
@@ -141,9 +141,9 @@ theorem zModBound_21 {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFam
     exact mul_le_mul hr1 this (by positivity) (by positivity)
   have hPowEqRpowLeOneOfOneLeOfNonpos_2 : sc.T ^ (-(84 : ℝ)) ≤ 1 := Real.rpow_le_one_of_one_le_of_nonpos
     (le_trans (one_le_pow₀ (by norm_num)) coefficientNormInProof_3) (by norm_num)
-  have hD := distCore_2 (w := w) P sc.n v (artinLSeriesMatrix ρ₀ g) (fun φ i => measurableCondition_2 (hst (φ, i)) _)
+  have hD := distCore_2 (w := w) P sc.n v (weightedProfile ρ₀ g) (fun φ i => measurableCondition_2 (hst (φ, i)) _)
     (ϱ := a) (fun φ i m μ => by
-      simp only [artinLSeriesMatrix, Pi.smul_apply, smul_eq_mul, NNReal.coe_mul]
+      simp only [weightedProfile, Pi.smul_apply, smul_eq_mul, NNReal.coe_mul]
       have h1 : ((g (φ, i) m μ : ℝ≥0) : ℝ) ≤ 1 := by exact_mod_cast hg (φ, i) m μ
       have h2 := hwt (φ, i)
       simp only [ArtinLSeries.Pair.wt] at h2
@@ -153,14 +153,14 @@ theorem zModBound_21 {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFam
   have h12 : dist (boxSum Finset.univ (fun α => ArtinLSeries.Pair.wt ρ₀ α •
         w.A.reduceFiltration P ((J α).Y fun o => zMod_23 (A o) (polynomialIdentityGt_2 v (lift (X o))) α)) ⊞₂
           normLeBoundedContinuousFunction (w.A.res P) (fun α o => A o α) (ArtinLSeries.Pair.wt ρ₀))
-      (boxSum Finset.univ (fun α => ArtinLSeries.Pair.wt ρ₀ α • w.coneImpl P sc.n (g α) (E' α)) ⊞₂
+      (boxSum Finset.univ (fun α => ArtinLSeries.Pair.wt ρ₀ α • w.localDigitFiltration P sc.n (g α) (E' α)) ⊞₂
         normLeBoundedContinuousFunction (w.A.res P) (fun α o => A o α) (ArtinLSeries.Pair.wt ρ₀)) ≤ a * a * 3 / sc.T := by
     refine (distBound _ _ _ _).trans ?_
     rw [dist_self, add_zero]
     refine (distBound_7 _ _ _).trans ?_
     calc ∑ α ∈ Finset.univ, dist (ArtinLSeries.Pair.wt ρ₀ α •
             w.A.reduceFiltration P ((J α).Y fun o => zMod_23 (A o) (polynomialIdentityGt_2 v (lift (X o))) α))
-            (ArtinLSeries.Pair.wt ρ₀ α • w.coneImpl P sc.n (g α) (E' α))
+            (ArtinLSeries.Pair.wt ρ₀ α • w.localDigitFiltration P sc.n (g α) (E' α))
         ≤ ∑ _α ∈ (Finset.univ : Finset (Φ × Fin (r + 1))), a * (3 / sc.T) := by
           refine Finset.sum_le_sum fun α _ => ?_
           rw [RadialMetricAction.distIdentity]
@@ -168,17 +168,17 @@ theorem zModBound_21 {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFam
       _ = N * (a * (3 / sc.T)) := by simp [hXIdentity_2]
       _ ≤ a * (a * (3 / sc.T)) := by gcongr
       _ = a * a * 3 / sc.T := by ring
-  have memComplSingletonIff_7 : dist ((w.core P).evalEqZero_2 (coreInProof_24 P sc.n (artinLSeriesMatrix ρ₀ g) E₁ v ⊞₂ coreInProof_27 P ρ₀ A))
-      ((w.core P).evalEqZero_2 (coreInProof_24 P sc.n (artinLSeriesMatrix ρ₀ g) E v ⊞₂ coreInProof_27 P ρ₀ A)) ≤
-      dist ((w.core P).evalEqZero_2 (coreInProof_24 P sc.n (artinLSeriesMatrix ρ₀ g) E₁ v))
-        ((w.core P).evalEqZero_2 (coreInProof_24 P sc.n (artinLSeriesMatrix ρ₀ g) E v)) := by
+  have memComplSingletonIff_7 : dist ((w.core P).evalEqZero_2 (coreInProof_24 P sc.n (weightedProfile ρ₀ g) E₁ v ⊞₂ coreInProof_27 P ρ₀ A))
+      ((w.core P).evalEqZero_2 (coreInProof_24 P sc.n (weightedProfile ρ₀ g) E v ⊞₂ coreInProof_27 P ρ₀ A)) ≤
+      dist ((w.core P).evalEqZero_2 (coreInProof_24 P sc.n (weightedProfile ρ₀ g) E₁ v))
+        ((w.core P).evalEqZero_2 (coreInProof_24 P sc.n (weightedProfile ρ₀ g) E v)) := by
     rw [Core.coneIdentityMatrixEq, Core.coneIdentityMatrixEq]
     refine (distBound _ _ _ _).trans ?_
     rw [dist_self, add_zero]
-  have hSpanGtArtinLSeries_2 : boxSum Finset.univ (fun α => ArtinLSeries.Pair.wt ρ₀ α • w.coneImpl P sc.n (g α) (E' α)) ⊞₂
+  have argumentInProof_365 : boxSum Finset.univ (fun α => ArtinLSeries.Pair.wt ρ₀ α • w.localDigitFiltration P sc.n (g α) (E' α)) ⊞₂
         normLeBoundedContinuousFunction (w.A.res P) (fun α o => A o α) (ArtinLSeries.Pair.wt ρ₀) =
-      (w.core P).evalEqZero_2 (coreInProof_24 P sc.n (artinLSeriesMatrix ρ₀ g) E₁ v ⊞₂ coreInProof_27 P ρ₀ A) :=
-    hSpanGtArtinLSeries.trans ((congrArg (w.core P).evalEqZero_2 hPowEqPowLePowRight_22).trans (congrArg (w.core P).evalEqZero_2 hCoreIdentity_35.symm))
+      (w.core P).evalEqZero_2 (coreInProof_24 P sc.n (weightedProfile ρ₀ g) E₁ v ⊞₂ coreInProof_27 P ρ₀ A) :=
+    argumentInProof_364.trans ((congrArg (w.core P).evalEqZero_2 hPowEqPowLePowRight_22).trans (congrArg (w.core P).evalEqZero_2 hCoreIdentity_35.symm))
   have hLogLeS : 0 ≤ (sc.n : ℝ) * Real.log P := by
     have : (1 : ℝ) ≤ ((P : ℕ) : ℝ) := by exact_mod_cast P.prop.one_lt.le
     exact mul_nonneg (Nat.cast_nonneg _) (Real.log_nonneg this)
@@ -194,16 +194,16 @@ theorem zModBound_21 {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFam
     calc (Fintype.card Φ : ℝ) * (4 * a * (r + 1) * toFunToLex ((r + 1) * (2 * N * (sc.τ / sc.T))) (sc.n * Real.log P))
         ≤ a * (4 * a * (2 * a) * (2 * sc.T ^ (-(21 : ℝ)))) := by gcongr
       _ = 16 * a ^ 3 * sc.T ^ (-(21 : ℝ)) := by ring
-  rw [hSpanGtArtinLSeries_2] at h12
+  rw [argumentInProof_365] at h12
   have hfin := addLePow_136 coefficientNormInProof_3 hAEqAdd_2 hcomapImpl h12 (le_trans (le_trans memComplSingletonIff_7 hD) hz)
   have htriImpl := dist_triangle4 (w.A.reduceFiltration P (zModLift v ρ₀ (famZMod_11 ρ₀ J) (pairVariables X A)))
     (boxSum Finset.univ (fun α => ArtinLSeries.Pair.wt ρ₀ α •
         w.A.reduceFiltration P ((J α).Y fun o => zMod_23 (A o) (polynomialIdentityGt_2 v (lift (X o))) α)) ⊞₂
           normLeBoundedContinuousFunction (w.A.res P) (fun α o => A o α) (ArtinLSeries.Pair.wt ρ₀))
-    (boxSum Finset.univ (fun α => ArtinLSeries.Pair.wt ρ₀ α • w.coneImpl P sc.n (g α) (E' α)) ⊞₂
+    (boxSum Finset.univ (fun α => ArtinLSeries.Pair.wt ρ₀ α • w.localDigitFiltration P sc.n (g α) (E' α)) ⊞₂
         normLeBoundedContinuousFunction (w.A.res P) (fun α o => A o α) (ArtinLSeries.Pair.wt ρ₀))
-    ((w.core P).evalEqZero_2 (coreInProof_24 P sc.n (artinLSeriesMatrix ρ₀ g) E v ⊞₂ coreInProof_27 P ρ₀ A))
-  rw [hSpanGtArtinLSeries_2] at htriImpl
+    ((w.core P).evalEqZero_2 (coreInProof_24 P sc.n (weightedProfile ρ₀ g) E v ⊞₂ coreInProof_27 P ρ₀ A))
+  rw [argumentInProof_365] at htriImpl
   have e3Impl : ResidueFamilyEstimates.oneInProof sc 3 = sc.T ^ (-((1 / 3 : ℝ) ^ 3)) := rfl
   rw [e3Impl]
   exact htriImpl.trans hfin

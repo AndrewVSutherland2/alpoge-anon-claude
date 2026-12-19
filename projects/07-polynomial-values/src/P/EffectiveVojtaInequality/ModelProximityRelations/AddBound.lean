@@ -5,13 +5,13 @@ public import P.EffectiveFaltingsCosets.EffectiveSpecialisation.Bounded
 
 namespace Arithmetic.V.EffectiveForm.ModelProximityRelations
 
-private theorem powBoundInProof_1728 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : (b + 2) ^ 2 ≤ G b :=
+private theorem powBoundInProof_1728 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : (b + 2) ^ 2 ≤ G b :=
   (Nat.pow_le_pow_right (by omega) (by omega)).trans (hG.2 b)
 
-private theorem cardBound_9 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : 2 * b ≤ G b := by
+private theorem cardBound_9 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : 2 * b ≤ G b := by
   nlinarith [powBoundInProof_1728 hG b]
 
-private theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : ValuationCondition G) {i j : ℕ} (hij : i ≤ j) (b : ℕ) :
+private theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j : ℕ} (hij : i ≤ j) (b : ℕ) :
     G^[i] b ≤ G^[j] b := by
   have hself : ∀ l c, c ≤ G^[l] c := by
     intro l
@@ -25,7 +25,7 @@ private theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : ValuationCondition G) 
   rw [Function.iterate_add_apply]
   exact hG.1.iterate i (hself l b)
 
-private theorem powBoundInProof_585 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : (b + 2) ^ 8 ≤ G^[2] b := by
+private theorem powBoundInProof_585 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : (b + 2) ^ 8 ≤ G^[2] b := by
   have h1 := powBoundInProof_1728 hG b
   have h4 : 4 ≤ G b + 2 := by
     have : 2 ^ 2 ≤ (b + 2) ^ 2 := Nat.pow_le_pow_left (by omega) 2
@@ -53,7 +53,7 @@ private theorem powBoundInProof_203 {B : ℕ} (hB : 2 ≤ B) (c : ℕ)
     exact Nat.mul_le_mul_right _ hB
   omega
 
-private theorem oneLePow_9 {G : ℕ → ℕ} (hG : ValuationCondition G) (b c : ℕ)
+private theorem oneLePow_9 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b c : ℕ)
     (hc : c ≤ 12 * (b + 2) ^ 3 + 4 * (b + 2) ^ 2 + 8 * (b + 2) + 1) : c ≤ G^[2] b :=
   (powBoundInProof_203 (by omega) c hc).trans ((powBoundInProof_1492 b).trans (powBoundInProof_585 hG b))
 

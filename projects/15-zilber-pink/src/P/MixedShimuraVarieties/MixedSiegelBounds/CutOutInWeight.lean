@@ -2,7 +2,7 @@ import P.SiegelModularVarieties.ThetaSeriesAnalysis.ContainsSpecialLinear
 
 set_option autoImplicit false
 noncomputable section
-namespace MixedSiegelBounds.ProjectiveVarietiesImpl
+namespace MixedSiegelBounds.PresentationBounds
 open Matrix Complex MvPolynomial Filter Topology
 
 section
@@ -191,10 +191,10 @@ theorem adjugateEqPerm {ι κ : Type} [Fintype ι] [Fintype κ] (p : ι → κ �
           simp only [of_apply, Fin.cons_zero, eval_monomial, one_mul, Finsupp.prod, D, mul_assoc, mul_left_comm]; rfl,
       Fin.sum_univ_succ]
     simpa [h0, hx] using b2Impl)
-  have zilberPinkConjectureEqToL : ∀ l, (Fin.cons (α := fun _ => κ →₀ ℕ) m β l).degree = e :=
+  have argumentInProof_167 : ∀ l, (Fin.cons (α := fun _ => κ →₀ ℕ) m β l).degree = e :=
     Fin.cases (hP.degree_eq_sum_deg_support hm).symm b1Impl
-  exact ⟨n, j, _, le, zilberPinkConjectureEqToL, fun i => by_contra fun ne => valuationBound ⟨Fin.cons i j, _, zilberPinkConjectureEqToL, by rwa [Fin.comp_cons]⟩,
+  exact ⟨n, j, _, le, argumentInProof_167, fun i => by_contra fun ne => valuationBound ⟨Fin.cons i j, _, argumentInProof_167, by rwa [Fin.comp_cons]⟩,
     right_ne_zero_of_mul h⟩
 end
 
-end MixedSiegelBounds.ProjectiveVarietiesImpl
+end MixedSiegelBounds.PresentationBounds

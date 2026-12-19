@@ -168,7 +168,7 @@ theorem arithmeticActionIdentity_57 (t : Matrix κ ι K) (A : M.Sub ι) :
   · rintro _ ⟨z, hz, rfl⟩ l
     exact coordEqArithmeticAction l t z ▸ Submodule.mem_map_of_mem (hz l)
 
-theorem comapSubmoduleEqComap_2 (t : Matrix κ ι K) (B : M.Sub κ) :
+theorem comapEqComap_2 (t : Matrix κ ι K) (B : M.Sub κ) :
     toAffinePoint K' (B.comap t).1 = (toAffinePoint K' B.1).comap (arithmeticAction _ (t.map (algebraMap K K'))) :=
   SetLike.ext fun _ => forall_congr' fun l => by rw [coordEqArithmeticAction]; rfl
 end Bc

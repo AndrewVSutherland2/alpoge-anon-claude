@@ -20,7 +20,7 @@ import P.LocalDegreesAtPrimes.ImageDefectEstimates.InjInjective
 namespace Arithmetic.AllDegreesForm.GaussianGeometryEstimates.PadicValIntENNRealTheory
 
 theorem iocIntegrable_2 : PrimesLogCondition_4 :=
-  imageSubsetLhs (partToReal (arithmeticAllDegreesForm_41 SubBigOperatorsTheory.subIdentityGrpOver) matrixSubmoduleSystem) SubBigOperatorsTheory.arithmeticAllDegreesForm_27 iocIntegrable
+  imageSubsetLhs (partToReal (arithmeticAllDegreesForm_41 SubBigOperatorsTheory.subIdentityGrpOver) deg_map_mul_X_le) SubBigOperatorsTheory.arithmeticAllDegreesForm_27 iocIntegrable
 
 theorem intFinDivFin : LogCondition_7 :=
   mapNatCastMapIntCast (intFin (divFin (arithmeticAllDegreesForm_42 SubBigOperatorsTheory.subIdentityGrpOver) finTransEq)

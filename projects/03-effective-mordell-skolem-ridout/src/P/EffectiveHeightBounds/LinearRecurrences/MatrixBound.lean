@@ -52,7 +52,7 @@ private theorem coeffLeAdd_4 {K : Type} [Field K] [NumberField K] {m : ℕ} (P :
     have := Finset.sum_le_sum fun i (_ : i ∈ Finset.univ) => htermImpl i
     simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at this
     linarith
-  have differentiableOnEqExp := logLeOne
+  have argumentInProof_397 := logLeOne
   have h3 : (m : ℝ) * Real.log 2 ≤ m := mul_le_of_le_one_right (Nat.cast_nonneg m) logLeOne
   have h4 := hP l
   nlinarith
@@ -102,29 +102,29 @@ private theorem coeffLePow_7 {K : Type} [Field K] [NumberField K] {s m : ℕ}
 
 theorem matrixBound_144 {K : Type} [Field K] [NumberField K] {s m : ℕ} (D₀ h : ℕ)
     (c : Fin m → K) (e : Fin m → Fin s → ℤ) (he : ∀ i j, |e i j| ≤ D₀)
-    (hc : ∀ i, formHeightInProof (c i) ≤ h) (a b : Fin s → Fin (2 * arithmeticRoth_8 s D₀)) (l : ℕ) :
-    formHeightInProof ((matrixInProof_309 D₀ c e a b).coeff l) ≤ arithmeticRoth_17 s m D₀ h := by
-  have hR := coeffLePow_7 (arithmeticRoth_8 s D₀) D₀ h c e he hc (arithmeticRoth_14 s D₀)
+    (hc : ∀ i, formHeightInProof (c i) ≤ h) (a b : Fin s → Fin (2 * penaltyExponent s D₀)) (l : ℕ) :
+    formHeightInProof ((matrixInProof_309 D₀ c e a b).coeff l) ≤ matrixCoeffHeightBound s m D₀ h := by
+  have hR := coeffLePow_7 (penaltyExponent s D₀) D₀ h c e he hc (matrixEntryDegBound s D₀)
   simp only [matrixInProof_309, finsetSum_coeff, coeff_C_mul]
-  have htermImpl : ∀ i, formHeightInProof (c i * (singleToNat (arithmeticRoth_8 s D₀) c e (arithmeticRoth_14 s D₀)
-      (finsuppEquivFunOnFinite (arithmeticRoth_8 s D₀) a + e i) b).coeff l) ≤
-      h + arithmeticRoth_14 s D₀ * ((m : ℝ) + 1) ^ arithmeticRoth_14 s D₀ * (h + D₀ + 1) :=
+  have htermImpl : ∀ i, formHeightInProof (c i * (singleToNat (penaltyExponent s D₀) c e (matrixEntryDegBound s D₀)
+      (finsuppEquivFunOnFinite (penaltyExponent s D₀) a + e i) b).coeff l) ≤
+      h + matrixEntryDegBound s D₀ * ((m : ℝ) + 1) ^ matrixEntryDegBound s D₀ * (h + D₀ + 1) :=
     fun i => ((addDivDivLeDivOfNonnegRight heightIdentity_3) K _ _).1.trans
       (add_le_add (hc i) (hR _ _ _))
   have hsum := (valueNonnegLogBound K).1 (Fin m) Finset.univ (fun i => c i *
-    (singleToNat (arithmeticRoth_8 s D₀) c e (arithmeticRoth_14 s D₀)
-      (finsuppEquivFunOnFinite (arithmeticRoth_8 s D₀) a + e i) b).coeff l)
+    (singleToNat (penaltyExponent s D₀) c e (matrixEntryDegBound s D₀)
+      (finsuppEquivFunOnFinite (penaltyExponent s D₀) a + e i) b).coeff l)
   simp only [Finset.card_univ, Fintype.card_fin] at hsum
   have h2 := Finset.sum_le_sum fun i (_ : i ∈ Finset.univ) => htermImpl i
   simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at h2
   have h3 : (m : ℝ) * Real.log 2 ≤ m :=
     mul_le_of_le_one_right (Nat.cast_nonneg m) logLeOne
-  have hP : (0 : ℝ) ≤ ((m : ℝ) + 1) ^ arithmeticRoth_14 s D₀ := by positivity
-  have hinImpl : (h : ℝ) + arithmeticRoth_14 s D₀ * ((m : ℝ) + 1) ^ arithmeticRoth_14 s D₀ * (h + D₀ + 1)
-      + 1 ≤ ((m : ℝ) + 1) ^ arithmeticRoth_14 s D₀ * (arithmeticRoth_14 s D₀ * (h + D₀ + 1) + 1)
+  have hP : (0 : ℝ) ≤ ((m : ℝ) + 1) ^ matrixEntryDegBound s D₀ := by positivity
+  have hinImpl : (h : ℝ) + matrixEntryDegBound s D₀ * ((m : ℝ) + 1) ^ matrixEntryDegBound s D₀ * (h + D₀ + 1)
+      + 1 ≤ ((m : ℝ) + 1) ^ matrixEntryDegBound s D₀ * (matrixEntryDegBound s D₀ * (h + D₀ + 1) + 1)
         + h + 1 := by nlinarith
   have hout := mul_le_mul_of_nonneg_left hinImpl (Nat.cast_nonneg (α := ℝ) m)
-  unfold arithmeticRoth_17
+  unfold matrixCoeffHeightBound
   push_cast
   nlinarith
 

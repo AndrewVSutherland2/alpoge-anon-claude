@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.DyadicCycleBound.SumProductFormulas.CutOutInWeight
+public import P.Framework.DyadicCycleBound.SumProductFormulas.SplitRankLeTwoPow
 
 @[expose] public section
 
@@ -15,7 +15,7 @@ variable {Y X : Type} [Fintype Y]
 def submoduleInProof_270 (w : Y → submoduleInProof_3) (r : Y → X) (x : X) : submoduleInProof_3 := ∑ y, adjoinEqTop (x = r y) * w y
 
 lemma submoduleInProof_267 {w : Y → submoduleInProof_3} (h : ∀ y, CoeffSupportCondition lo hi (w y)) (r : Y → X) (x : X) : CoeffSupportCondition lo hi (submoduleInProof_270 w r x) :=
-  CoeffSupportCondition.mprInProof fun y _ => (SignTypeExactsCondition.adjoinEqTop _).maxWronskianRatio.mul (h y)
+  CoeffSupportCondition.mprInProof fun y _ => (SignTypeExactsCondition.adjoinEqTop _).epImpl.mul (h y)
 
 variable [Fintype X]
 lemma submoduleEqSum (w : Y → submoduleInProof_3) (r : Y → X) (G : X → submoduleInProof_3) : ∑ x, submoduleInProof_270 w r x * G x = ∑ y, w y * G (r y) := by

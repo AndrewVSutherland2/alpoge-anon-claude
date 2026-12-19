@@ -96,7 +96,7 @@ theorem bLeIsRat_2 (hA : NumberFieldAlgebraMapCondition d C) (h₀ : 10 ≤ C₀
   have smImpl : 3 * (R ^ 2 / N) / s.tiImpl c ≤ s.tiImpl c ^ 2 :=
     powBoundInProof_183 hl (dist_nonneg.trans normedFieldEqNorm) hR hN
   have t1 : s.tiImpl c ≤ 1 := by simpa [Sc.tiImpl] using anti (Nat.zero_le c)
-  have ltOfLeOfNeSubAddCancel : s.tiImpl (5 * c + 2) ≤ s.tiImpl c := anti (by omega)
+  have argumentInProof_482 : s.tiImpl (5 * c + 2) ≤ s.tiImpl c := anti (by omega)
   have sq : ∀ x : ℝ, x ^ 2 ≤ 3 * (R ^ 2 / N) / s.tiImpl c → 0 ≤ x → x ≤ s.tiImpl c := fun x hx h =>
     (pow_le_pow_iff_left₀ h (pos c).le two_ne_zero).1 (hx.trans smImpl)
   obtain ⟨θ, hOps, hθ⟩ := EvalGtNcardCondition.choice
@@ -104,12 +104,12 @@ theorem bLeIsRat_2 (hA : NumberFieldAlgebraMapCondition d C) (h₀ : 10 ≤ C₀
     (fun θ p => dist (spanToList (liftInProof_7 θ (A.reduceFiltration p.1 v)) N) (projInProof S (A.reduceFiltration p.1 v)) ^ 2)
     (fun _ => by positivity) (fun _ _ => by positivity) (distLePow S normedFieldEqNorm inlInr_2) (pos c)
     (EvalGtNcardCondition.filterCondition (le_refl 0) fun p => distLePow S ((resIdentity_2 p.1 v).2.trans_le normedFieldEqNorm) inlInr_2)
-  obtain ⟨w, rat, isOpenMemTarget, algebraMapGt⟩ := ops (liftInProof_7 θ v) N R B inlInr_2
+  obtain ⟨w, rat, argumentInProof_479, argumentInProof_449⟩ := ops (liftInProof_7 θ v) N R B inlInr_2
     (fun i hi => by rw [liftInProof_7, dif_pos hi]; exact hvImpl.g hA _) hN'
     (hR.trans (pow_le_pow_right₀ (by linarith) (by omega))) hB
   have pairIdentity := sq _ (hOps.trans (le_div_self (by positivity) (pos c) t1)) dist_nonneg
   refine ⟨w, rat, (dist_triangle _ _ _).trans (by linarith),
-    (algebraMapGt.depGt hθ).mono (by linarith) fun p hp => ?_⟩
+    (argumentInProof_449.depGt hθ).mono (by linarith) fun p hp => ?_⟩
   rw [congrArg (spanToList · N) (funext (unfoldExactsEq p.1 θ v))] at hp
   linarith [sq _ hp.2 dist_nonneg,
     dist_triangle (A.reduceFiltration p.1 w) (spanToList (liftInProof_7 θ (A.reduceFiltration p.1 v)) N) (projInProof S (A.reduceFiltration p.1 v))]

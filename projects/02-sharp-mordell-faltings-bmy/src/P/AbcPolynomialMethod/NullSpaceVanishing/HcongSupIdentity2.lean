@@ -96,7 +96,7 @@ theorem sizedSupLeSupRight : CardMvPolynomialCondition_6 := by
 
 section
 open ContainsSpecialLinearNumberField
-open PlaceImpl GeometryPlace
+open BottomCoordinate GeometryPlace
 
 theorem sizedSupLeSupRight_2 : CardMvPolynomialCondition_7 := by
   intro h1f ι κ φ _ _ _ n s k _ _ _ ofNatCond ofNatCond_2 _ z ρ u p _ N y' hu hy i f gg E A DA _ hE hA hN

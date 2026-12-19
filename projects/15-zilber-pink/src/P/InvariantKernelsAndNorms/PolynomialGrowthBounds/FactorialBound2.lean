@@ -16,10 +16,10 @@ theorem subEqAddNegCard {B : ℝ} {x y : ℂ} (a : PowLePowRightOneLeTwoConditio
   simpa [sub_eq_add_neg] using cardInProof_24 (f := ![x, -y]) fun i => by
     fin_cases i; exacts [a, by simpa using AevalIdentityDenseConditionCondition.P.mulEqSubmonoid b 1]
 variable {D : Dt} {Γ : Subgroup (memPts D.n)} {γ : memPts D.n} {l : FlipCondition D.n ℚ} {k : ℕ} {f : MatrixMvPolynomialCondition D.n ℝ → ℂ} {y : MatrixMvPolynomialCondition D.n ℝ}
-theorem factorialBound_4 (cn : BasisAevalIdentityCondition) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (addBound_3 : F.LieSubmoduleCondition) (rangeLeStar : NumberFieldSubmoduleCondition) (detMatrix : LieCardCondition) (subringEqOne : EvalExpCondition) (existsCastSubmatrix : LocMeasureCondition_3) : NumberFieldGeneralPositionCondition := fun η hValuePos_3 D₀ y₀ t₀ C n => by
+theorem factorialBound_4 (cn : BasisAevalIdentityCondition) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (addBound_3 : F.LieSubmoduleCondition) (rangeLeStar : NumberFieldSubmoduleCondition) (detMatrix : LieCardCondition) (subringEqOne : EvalExpCondition) (argumentInProof_466 : LocMeasureCondition_3) : NumberFieldGeneralPositionCondition := fun η hValuePos_3 D₀ y₀ t₀ C n => by
   classical
   obtain ⟨⟨c₀, _, -, h0⟩, c₂, h2⟩ := rangeLeStar D₀ y₀ t₀ C n, detMatrix D₀ C.existsMvPolynomialIdeal.1 n
-  obtain ⟨⟨c₃, _, -, h3⟩, c₁, _, -, h1⟩ := subringEqOne D₀ y₀ t₀ C n, existsCastSubmatrix η hValuePos_3 D₀ y₀ t₀ C n
+  obtain ⟨⟨c₃, _, -, h3⟩, c₁, _, -, h1⟩ := subringEqOne D₀ y₀ t₀ C n, argumentInProof_466 η hValuePos_3 D₀ y₀ t₀ C n
   obtain ⟨a₁, p1⟩ : PbImpl fun W => (W + 3 * W ^ c₁) ^ c₃ + W ^ c₂ * W * W ^ n * W ^ c₁ := by pb
   obtain ⟨a₂, p2⟩ : PbImpl fun W => 2 * (2 * W) ^ c₀ * W := by pb
   obtain ⟨a₃, p3Impl⟩ : PbImpl fun W => W ^ a₂ + (W ^ a₂ * (2 + 5 * W + W ^ a₂) + 2 * W) := by pb
@@ -90,12 +90,12 @@ theorem factorialBound_4 (cn : BasisAevalIdentityCondition) (addBound_2 : Monodr
       · simp only [Pi.smul_apply, Pi.sub_apply, smul_eq_mul]; ring
   have hz := hzkImpl _ κ _ _ (Fintype.card κ) (by positivity) s1 ((Submodule.finrank_le _).trans_eq (Module.finrank_fintype_fun_eq_card ℂ))
   obtain ⟨_, d⟩ := finrankLeN L.1 fun j f => h2 D ι X Γ Y k j f s hn b L
-  have key := fun existsCastSubmatrix => finrankNeMul (E := EEImpl D Γ) (fun _ _ _ _ _ => by simp) mulMemAdd_6 (toPArithmeticAction D t B)
+  have key := fun argumentInProof_466 => finrankNeMul (E := EEImpl D Γ) (fun _ _ _ _ _ => by simp) mulMemAdd_6 (toPArithmeticAction D t B)
     (of fun p : matrixInProof_25 D t B => a p.1.1 p.1.2.1 p.1.2.2).mulVecLin (k := k) (Q := S ^ c₁) (fun j l g m z => by
       obtain ⟨g, a, rfl⟩ := gIdentity_5 L.1 m
       exact Subtype.ext (funext fun y => h3 D ι X t s hn b E Γ Y j B g L ((Nat.pow_le_pow_left (by omega) _).trans
         ((Nat.le_add_right _ _).trans (q1Impl.trans hB))) a (fun l y u v x => congrFun z ⟨(0, l, y), u, x.1.1, v⟩) y y.2))
-    existsCastSubmatrix fun u hu => by
+    argumentInProof_466 fun u hu => by
       obtain ⟨u, u1, rfl⟩ := gIdentity_5 L.1 hu
       choose! x hx using fun (p : Fin 2 × 𝓛) h => (prodEqMul p.1 p.2 h).1.2 u ⟨unfoldMatrixIff u1.1 _, fun γ g _ y m => arithmeticActionEqCastGt u1 g m.1⟩
       have e : ∀ i l, KInProof D B (t i) l → ∀ y ∈ subgroupRingAut D (matrixInProof_6 l), a i l y ⬝ᵥ (fun q => x q.1 q.2) = u y := fun i l h y m => by
@@ -135,7 +135,7 @@ theorem factorialBound_4 (cn : BasisAevalIdentityCondition) (addBound_2 : Monodr
     change τ * z y i = _
     rw [(powMemAddSubmonoid i ⟨y, x.1.1⟩).trans this]
     exact (Finset.mul_sum _ _ _).trans (Finset.sum_congr rfl fun q _ => by simp only [of_apply]; ring)
-  clear key hz s1 smImpl h0 h2 h3 p1 p2 p3Impl q1Impl hF rangeLeStar detMatrix subringEqOne existsCastSubmatrix addBound_3 addBound_2 l1 d hT T2Impl m1 hB
+  clear key hz s1 smImpl h0 h2 h3 p1 p2 p3Impl q1Impl hF rangeLeStar detMatrix subringEqOne argumentInProof_466 addBound_3 addBound_2 l1 d hT T2Impl m1 hB
   refine (h1 D ι X t s hn b E Γ Y B L k (fun i l y => a i l y ⬝ᵥ x) (hS ▸ q0 _ (by omega))
     (unfoldInProof_4 ⟨fun i l h y m => ⟨?_, fun δ d => ?_⟩, fun l y u v => ?_⟩ T1)).elim
     fun u ⟨w, v, u1, w1Impl, ⟨v1, y, y1Impl, y2⟩, primrecGtUnpair⟩ => ⟨mk u1, adjoinRootMembership u1, w, hS ▸ w1Impl, mk v1, adjoinRootMembership v1, fun z => y2 (congrArg (evalIdentity_24 ⟨y, y1Impl⟩) z), funext fun p =>

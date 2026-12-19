@@ -302,8 +302,8 @@ theorem pEqZero_34 {f P Q : k[X]} {γ : k} (hf : Squarefree f) (hdegImpl : 0 < f
     (h : P ^ 2 * f = C γ * Q ^ 2) : P = 0 := by
   classical
   by_contra hP
-  have rEqZero : f ≠ 0 := by rintro rfl; simp at hdegImpl
-  have hQ : Q ≠ 0 := by rintro rfl; simp [hP, rEqZero] at h
+  have argumentInProof_438 : f ≠ 0 := by rintro rfl; simp at hdegImpl
+  have hQ : Q ≠ 0 := by rintro rfl; simp [hP, argumentInProof_438] at h
   have hg : gcd P Q ≠ 0 := fun h0 => hQ ((gcd_eq_zero_iff P Q).1 h0).2
   have hcop := isCoprime_div_gcd_div_gcd (p := P) hQ
   have boundedDegree_141 := EuclideanDomain.mul_div_cancel' hg (gcd_dvd_left P Q)
@@ -318,16 +318,16 @@ theorem pEqZero_34 {f P Q : k[X]} {γ : k} (hf : Squarefree f) (hdegImpl : 0 < f
   have hunit := hf Q' (by rw [← sq]; exact hcop.symm.pow.dvd_of_dvd_mul_right hdvd)
   have hP' : P' ≠ 0 := by rintro hz; rw [hz, mul_zero] at boundedDegree_141; exact hP boundedDegree_141.symm
   have h1 := congrArg natDegree h'
-  rw [natDegree_mul (pow_ne_zero 2 hP') rEqZero, natDegree_pow] at h1
+  rw [natDegree_mul (pow_ne_zero 2 hP') argumentInProof_438, natDegree_pow] at h1
   have h2 : (C γ * Q' ^ 2).natDegree = 0 :=
-    natDegree_eq_zero_of_isUnit ((isUnit_C.2 (Ne.isUnit fun hγ => by simp [hγ, hP', rEqZero] at h')).mul (hunit.pow 2))
+    natDegree_eq_zero_of_isUnit ((isUnit_C.2 (Ne.isUnit fun hγ => by simp [hγ, hP', argumentInProof_438] at h')).mul (hunit.pow 2))
   omega
 
 theorem transcendentalAlgebraMap_4 (hRE : CharZeroTranscendentalCondition) (conjInProof_3 : NumberFieldIsIntegralCondition) (flatAlgebraMap : CharZeroLinearIndependentCondition) : CharZeroSquarefreeCondition := by
   intro k K _ _ _ _ f t y hsfImpl hdegImpl hM
   have ht := hM.transcendental
   have ht0Impl := valueNeZero_28 ht
-  have rEqZero : f ≠ 0 := by rintro rfl; simp at hdegImpl
+  have argumentInProof_438 : f ≠ 0 := by rintro rfl; simp at hdegImpl
   have h2K : (2 : K) ≠ 0 := by
     have := (algebraMap k K).injective.ne (two_ne_zero (α := k))
     rwa [map_ofNat, map_zero] at this
@@ -451,7 +451,7 @@ theorem transcendentalAlgebraMap_4 (hRE : CharZeroTranscendentalCondition) (conj
   have hTableDistinct : 𝓑.table i1Impl i1Impl 0 ≠ 0 := by
     rintro h
     rw [h, zero_mul] at aevalEqEvalEval
-    exact rEqZero aevalEqEvalEval.symm
+    exact argumentInProof_438 aevalEqEvalEval.symm
   have hTableEqNatDegree : (𝓑.table i1Impl i1Impl 0).natDegree = f.natDegree := by
     rw [← aevalEqEvalEval, natDegree_mul hTableDistinct (pow_ne_zero _ hunit.ne_zero), natDegree_pow, hNatDegreeEqNatDegreeEqZeroOfIsUnit]
     simp

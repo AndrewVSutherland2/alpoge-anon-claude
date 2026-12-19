@@ -1,5 +1,5 @@
 import P.FaltingsHeightBounds.ThetaAffineCharts.ConeCondition
-import P.FaltingsHeightBounds.ThetaMapInjectivity.MatrixSiegelCondition
+import P.FaltingsHeightBounds.ThetaMapInjectivity.ThetaRelationDescent
 import P.FaltingsHeightBounds.HeightBaseChange.HcoordHcoeff
 import P.FaltingsHeightBounds.ThetaAffineCharts.ConeDifferentiableRingHom
 import P.FaltingsHeightBounds.HeightBaseChange.HcoordHcoeffIsPrime
@@ -15,15 +15,15 @@ namespace Arithmetic.AbelianHeights
 theorem arithmeticAbelianHeights_165 : IntermediateFieldAlgebraicClosure_8 :=
   ExplicitAbelianVarieties.kerAlgebraicNumbers_2
 
-theorem hcoordHcoeff_17 (hP : ArithmeticAbelianHeightsCondition_21) : MatrixSiegelCondition_87 :=
+theorem hcoordHcoeff_17 (hP : ArithmeticAbelianHeightsCondition_21) : ThetaModelHeightLeThetaNullHeight :=
   hcoordHcoeff_8 hP coneDifferentiableRingHom
 
 theorem hcoordHcoeff_10 (hC : Arithmetic.WittVectorMethod.Core.CardCondition_11) (hP : ArithmeticAbelianHeightsCondition_21) :
-    MatrixSiegelCondition_54 :=
+    ThetaModelHeightLeLogDiscr :=
   dvdDvd_5 (coneCondition_6 hC) (hcoordHcoeff_17 hP)
 
 theorem hcoordHcoeff_6 (hC : Arithmetic.WittVectorMethod.Core.CardCondition_11)
-    (hP : ArithmeticAbelianHeightsCondition_21) : MatrixSiegelCondition_113 :=
+    (hP : ArithmeticAbelianHeightsCondition_21) : TopFormHeightLeLogDiscr :=
   mulPosValuePos (hcoordHcoeff_10 hC hP)
 
 theorem hcoordHcoeff_9 (hC : Arithmetic.WittVectorMethod.Core.CardCondition_11) (hP : ArithmeticAbelianHeightsCondition_21) :

@@ -3,7 +3,7 @@ import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.ArtinReciprocity.NumberFieldIsGaloisCondition
 import P.ClassFieldTheory.ArtinReciprocity.InertiaIffRamificationIdx
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -58,4 +58,4 @@ end NumberFieldFinrankCondition_12
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

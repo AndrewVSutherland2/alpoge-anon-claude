@@ -20,13 +20,13 @@ theorem ratMono {s : Sc} (hs : toAffinePoint_2 s) {𝒮 : FamImpl A n C₀ s} {j
     (hε : ε ≤ ε') :
     MvPolynomialSmallAevalIsLeftData d 𝒮 B y R' D' ε' := by
   have hl : ε * s.lam ≤ ε' * s.lam := mul_le_mul_of_nonneg_right hε hs.lamStrictBound.le
-  exact ⟨h.rat.mono hR hD, h.hDistBound_3, h.shadow.mono hε fun _ ⟨yo, sh, range, isOpenMemTarget⟩ =>
-    ⟨yo, sh.mono hl, range.mono hR, isOpenMemTarget.trans hl⟩⟩
+  exact ⟨h.rat.mono hR hD, h.hDistBound_3, h.shadow.mono hε fun _ ⟨yo, sh, range, argumentInProof_479⟩ =>
+    ⟨yo, sh.mono hl, range.mono hR, argumentInProof_479.trans hl⟩⟩
 
 theorem resLam_3 {s : Sc} {p : Nat.Primes} (S : LamDenseIsDenseLamData (p := p) (A.res p) n s.lam s.subringMembership) {q q' : ℕ}
     [NeZero q] [NeZero q'] (hq : 2 ≤ q) (hq' : 2 ≤ q') (B : Box q q') {j : ℕ} (hj : j ≤ n)
     {y G : (A.res p).M.F}
-    {yo : (MixedSampleSpace → ZMod q) → S.W.M.F} (eqv : Eqv yo) {δ ε e : ℝ} (isOpenMemTarget : dist y (S.evalEqZero_2 (yo B.X)) ≤ δ)
+    {yo : (MixedSampleSpace → ZMod q) → S.W.M.F} (eqv : Eqv yo) {δ ε e : ℝ} (argumentInProof_479 : dist y (S.evalEqZero_2 (yo B.X)) ≤ δ)
     (lift : ∀ E, FilterPrimesPrimesCondition s E (lieLeNorm B.Y) → dist G (S.evalEqZero_2 (S.T.G j E)) ≤ ε)
     (move : dist (B.g p • (y ⊞₂ hiN s.subringMembership s.lam • G)) (y ⊞₂ hiN s.subringMembership s.lam • G) ≤ e) :
     PderivGtCondition S.T s j (e + 2 * δ + 2 * (hiN s.subringMembership s.lam * ε)) q' yo := by
@@ -64,7 +64,7 @@ theorem resLam_3 {s : Sc} {p : Nat.Primes} (S : LamDenseIsDenseLamData (p := p) 
       have side : ∀ w, dist G w ≤ ε → dist z (a ⊞₂ c • w) ≤ δ + c * ε := fun w hw => by
         refine (distBound y (c • G) a (c • w)).trans ?_
         rw [RadialMetricAction.distIdentity]
-        exact add_le_add isOpenMemTarget (mul_le_mul_of_nonneg_left hw c.2)
+        exact add_le_add argumentInProof_479 (mul_le_mul_of_nonneg_left hw c.2)
       have one := side b (lift E₂ hLamSubmoduleIdentity)
       have two := side (g • b) (hb ▸ lift _ hByIdentity_36)
       rw [dist_comm, ← _root_.dist_smul g] at one
@@ -75,15 +75,15 @@ theorem mapsToIdentity : ∀ᶠ s : Sc in subIff_2, ∀ (𝒮 : FamImpl A n C₀
     ∀ (B : boxInitCondition s n C₀ j) (G y : A.M.F) (R D D' ε ε' ς e : ℝ), InitCondition d 𝒮 B G ε' D' →
     MvPolynomialSmallAevalIsLeftData d 𝒮 B y R D ε → MatrixAlgCondition B y G ς e →
     EvalGtNcardCondition (ε + ε' + ς) fun p => ∃ yo, submoduleInProof_7 (𝒮 p).T j (ε * s.lam) yo ∧
-      PderivGtCondition (𝒮 p).T s j (e + 2 * ε * s.lam + 4 * ε' * s.lam) (s.logHeightLeFinrank_2 n C₀ (ex n j)) yo ∧
+      PderivGtCondition (𝒮 p).T s j (e + 2 * ε * s.lam + 4 * ε' * s.lam) (s.powAddTwo n C₀ (ex n j)) yo ∧
       dist (A.reduceFiltration p.1 y) ((𝒮 p).evalEqZero_2 (yo B.X)) ≤ ε * s.lam := by
   filter_upwards [subIff_6, arithmeticSubIff_4 n h₀] with s hs expIdentityBound 𝒮 j hj B G y R D D' ε ε' ς e famZMod_3 st mv
   refine (st.shadow.depGt famZMod_3.lift).depGt mv |>.mono le_rfl
-    fun p ⟨⟨⟨yo, sh, _, isOpenMemTarget⟩, lift⟩, move⟩ => ?_
+    fun p ⟨⟨⟨yo, sh, _, argumentInProof_479⟩, lift⟩, move⟩ => ?_
   obtain ⟨E₀, distInProof_12⟩ := expIdentityBound (ex n j) B.naturalInProof_2 (oneBound_19 n j) p
   have := (lift E₀ distInProof_12).trans' dist_nonneg
-  refine ⟨yo, sh, (resLam_3 (𝒮 p) (s.leAddLeftLamIdentityLe _ _ _) (s.leAddLeftLamIdentityLe _ _ _) B hj.le sh.eqv isOpenMemTarget lift
-    move).mono (by nlinarith [hs.arithmeticLeLam]), isOpenMemTarget⟩
+  refine ⟨yo, sh, (resLam_3 (𝒮 p) (s.leAddLeftLamIdentityLe _ _ _) (s.leAddLeftLamIdentityLe _ _ _) B hj.le sh.eqv argumentInProof_479 lift
+    move).mono (by nlinarith [hs.arithmeticLeLam]), argumentInProof_479⟩
 
 include hA
 theorem iterate (b : ℕ) (hb : 0 < b) : ∃ a : ℕ, ∀ c : ℕ, ∃ C' : ℕ, ∀ᶠ s : Sc in subIff_2,
@@ -98,7 +98,7 @@ theorem iterate (b : ℕ) (hb : 0 < b) : ∃ a : ℕ, ∀ c : ℕ, ∃ C' : ℕ,
   refine ⟨C₁ + C₂ + 2, ?_⟩
   filter_upwards [hC₁, hC₂, subIff_6, aevalIdentity_9 12 (2 * b + 3), lamBound 1 (C₁ + C₂ + 2)]
     with s hst hon hs hl hJImpl 𝒮 j hj B G hG
-  have hAlgebraMapNeZero := hs.lamStrictBound
+  have argumentInProof_405 := hs.lamStrictBound
   have ht := hs.valuePos_5
   have e₁ := hs.valuePos_4 (3 * b + 4)
   have e₂ := hs.valuePos_4 (2 * b)
@@ -129,9 +129,9 @@ theorem iterate (b : ℕ) (hb : 0 < b) : ∃ a : ℕ, ∀ c : ℕ, ∃ C' : ℕ,
   obtain ⟨i, hi, y, hy, good⟩ := existsValuationCondition (M := M) (N₀ := (s.t * s.lam) ^ 2)
     (St := fun i y => MvPolynomialSmallAevalIsLeftData d 𝒮 B y (s.lam ^ 2 + i * (4 * s.lam * s.t))
       (s.lam ^ C₂ + i * s.lam ^ C₁) ((i + 1) * s.erImpl (3 * b + 4))) (N := fun y : A.M.F => radius y ^ 2)
-    (ValuationCondition := fun y => MatrixAlgCondition B y G (s.erImpl b) (3 * (s.erImpl b * s.lam) + 1))
+    (argumentInProof_520 := fun y => MatrixAlgCondition B y G (s.erImpl b) (3 * (s.erImpl b * s.lam) + 1))
     (κ := s.erImpl (2 * b) * s.lam ^ 2 / 2)
-    (by positivity) (fun y => sq_nonneg _) (by nlinarith [mul_pos e₂ (pow_pos hAlgebraMapNeZero 2)])
+    (by positivity) (fun y => sq_nonneg _) (by nlinarith [mul_pos e₂ (pow_pos argumentInProof_405 2)])
     (by
       obtain ⟨y, hy, hn⟩ := hon 𝒮 j hj B G (arithmeticInitCondition hG (hs.powLePowOfLeOneInvPosLe (le_max_right a₁ a₂)))
       exact ⟨y, ratMono hs hy (by simp) (by simp) (by simp),
@@ -141,10 +141,10 @@ theorem iterate (b : ℕ) (hb : 0 < b) : ∃ a : ℕ, ∀ c : ℕ, ∃ C' : ℕ,
       obtain ⟨hR, hD, hE⟩ := normLeEval i hi.le
       obtain ⟨y', Ψ, -, hy', hn', algebraMapInProof_147⟩ := hst 𝒮 j hj B G y _ _ _
         (arithmeticInitCondition hG (hs.powLePowOfLeOneInvPosLe (le_max_left _ _))) hy hR (by linarith)
-        (by linarith [hs.mulLeOne_2 hb]) (by nlinarith [valueNonneg y, mul_pos ht hAlgebraMapNeZero])
+        (by linarith [hs.mulLeOne_2 hb]) (by nlinarith [valueNonneg y, mul_pos ht argumentInProof_405])
       by_cases small : Ψ ≤ (s.erImpl b * s.lam) ^ 2
       · refine .inl (algebraMapInProof_147.mono (hs.powLePowOfLeOneInvPosLe (by omega)) fun p hp => hp.trans ?_)
-        linarith [(Real.sqrt_le_sqrt small).trans_eq (Real.sqrt_sq (mul_pos (hs.valuePos_4 b) hAlgebraMapNeZero).le)]
+        linarith [(Real.sqrt_le_sqrt small).trans_eq (Real.sqrt_sq (mul_pos (hs.valuePos_4 b) argumentInProof_405).le)]
       refine .inr ⟨y', ratMono hs hy' (by push_cast; linarith) (by push_cast; linarith)
         (by push_cast; linarith), ?_⟩
       have := mul_le_mul_of_nonneg_right (hs.mulBoundInProof_8 (show 2 * b < 3 * b + 4 by omega))
@@ -163,17 +163,17 @@ theorem starIdentity {j : ℕ} (hj : j < n) (a' : ℕ) :
     with s lamInProof_116 hitImpl hper hs hl 𝒮
   obtain ⟨B, G, hG⟩ := lamInProof_116 𝒮
   obtain ⟨y, hy, algebraMapInProof_147⟩ := hitImpl 𝒮 j hj B G (arithmeticInitCondition hG (hs.powLePowOfLeOneInvPosLe (le_max_left _ _)))
-  have hAlgebraMapNeZero := hs.lamStrictBound
+  have argumentInProof_405 := hs.lamStrictBound
   have hmarkedImpl : 100 * (s.erImpl (a' + 1) * s.lam) ≤ s.erImpl a' * s.lam := by
-    have := mul_le_mul_of_nonneg_right (hs.addBound_26 a') hAlgebraMapNeZero.le
+    have := mul_le_mul_of_nonneg_right (hs.addBound_26 a') argumentInProof_405.le
     linarith
   have h10Impl : 10 ≤ s.erImpl a' * s.lam := by
     have h1 : s.erImpl a' * s.t ^ a' = 1 := by simpa [mul_comm, Sc.erImpl] using hs.powIdentity_20 a' 0
     nlinarith [hs.valuePos_4 a']
   have hxl : s.erImpl (a' + 1) * s.lam ≤ s.erImpl a' * s.lam := by nlinarith [hs.valuePos_4 (a' + 1)]
   refine ⟨B.naturalInProof_3, y, hy.rat, (hper 𝒮 j hj B G y _ _ _ _ _ _ _ hG hy algebraMapInProof_147).mono ?_
-    fun p ⟨yo, sh, mapsToIdentity, isOpenMemTarget⟩ => ⟨yo, sh.mono hxl, mapsToIdentity.mono ?_, isOpenMemTarget.trans hxl⟩⟩
+    fun p ⟨yo, sh, argumentInProof_484, argumentInProof_479⟩ => ⟨yo, sh.mono hxl, argumentInProof_484.mono ?_, argumentInProof_479.trans hxl⟩⟩
   · linarith [hs.addBound_26 a', hs.powLePowOfLeOneInvPosLe (le_max_right a₀ (a' + 1)), hs.valuePos_4 (a' + 1)]
-  · nlinarith [mul_le_mul_of_nonneg_right (hs.powLePowOfLeOneInvPosLe (le_max_right a₀ (a' + 1))) hAlgebraMapNeZero.le]
+  · nlinarith [mul_le_mul_of_nonneg_right (hs.powLePowOfLeOneInvPosLe (le_max_right a₀ (a' + 1))) argumentInProof_405.le]
 
 end ArithmeticProofFramework.ResidueGeometry.MvPolynomialReflMoveIntegerCases

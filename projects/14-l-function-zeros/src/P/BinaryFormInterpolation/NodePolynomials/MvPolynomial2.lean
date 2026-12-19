@@ -3,7 +3,7 @@ module
 public import P.BinaryFormInterpolation.NodePolynomials.PolynomialLcoeff
 public import P.BinaryFormInterpolation.NodePolynomials.DifferentialEqAevalAeval
 public import P.BinaryFormInterpolation.NodePolynomials.RelEqENNReal
-public import P.GaloisGaussianGeometry.BaseGeometryExistence.RelEqPadicValInt
+public import P.GaloisGaussianGeometry.BaseGeometryExistence.InfComapSmulOneBotEqBot
 
 @[expose] public section
 
@@ -133,7 +133,7 @@ theorem grpOverBound_17 (ℓ : Nat.Primes) {b : ℕ} (hb : 1 ≤ b) (finiteIndex
     have h0 : matrixInProof_385 F (0 * b) = 0 := by
       ext p q
       simp [matrixInProof_385, Matrix.diagonal_apply]
-    rw [h0, SubmoduleSystem.Sub.comapSubmoduleEqTop, inf_top_eq]
+    rw [h0, SubmoduleSystem.Sub.comapEqTop, inf_top_eq]
     exact le_rfl
   | succ t ih =>
     have ht' : t < 2 * F.intermediateFieldFrame / b := by omega
@@ -143,7 +143,7 @@ theorem grpOverBound_17 (ℓ : Nat.Primes) {b : ℕ} (hb : 1 ≤ b) (finiteIndex
         _ ≤ 2 * F.intermediateFieldFrame := Nat.div_mul_le_self _ _
     rw [NodeXPowCompTheory.differentialEqAevalAeval]
     refine (inf_le_inf_right _ (ih ht')).trans ?_
-    rw [← SubmoduleSystem.Sub.comapSubmoduleIdentity_2, SubmoduleSystem.Sub.comapEqV]
+    rw [← SubmoduleSystem.Sub.comapIdentity_2, SubmoduleSystem.Sub.comapEqV]
     refine SubmoduleSystem.Sub.monoIdentity _ ?_
     have hZC : A.realize ℓ (F.subInProof_83 b B) ⊓ SubmoduleSystem.Sub.comap (matrixInProof_385 F (t * b)) ⊥ ⊓
         SubmoduleSystem.Sub.comap (NodeXPowCompTheory.matrixInProof_332 F b (t * b) * F.matrixInProof_40) ⊥ ∈ (A.pl ℓ).T.C _ :=
@@ -163,9 +163,9 @@ theorem grpOverBound_17 (ℓ : Nat.Primes) {b : ℕ} (hb : 1 ≤ b) (finiteIndex
     have hb0Impl : (A.realize ℓ (F.subInProof_83 b B) ⊓ SubmoduleSystem.Sub.comap (matrixInProof_385 F (t * b)) ⊥ ⊓
         SubmoduleSystem.Sub.comap (NodeXPowCompTheory.matrixInProof_332 F b (t * b) * F.matrixInProof_40) ⊥).map (selImpl ℤ (mvPolynomialInProof_92 F b (t * b) hle)) = ⊥ := by
       have hY := (A.pl ℓ).T.map_mem_C (selImpl ℤ (mvPolynomialInProof_92 F b (t * b) hle)) _ hZC
-      have hk := ArithmeticProofFramework.EvalIdentityCastNeZeroCondition.comapSubmoduleEqBot_6 A ℓ (ArithmeticProofFramework.EvalIdentityCastNeZeroCondition.injectiveMulVec_5 (detNeZero_63 F b (t * b))) hY
-      rwa [inf_eq_left.2 (SubmoduleSystem.Sub.comapSubmoduleIff.2 (by rw [SubmoduleSystem.Sub.comapEqV]; exact ha))] at hk
-    have hc := SubmoduleSystem.Sub.comapSubmoduleIff.1 hb0Impl.le
+      have hk := ArithmeticProofFramework.EvalIdentityCastNeZeroCondition.inf_comap_bot_eq_bot_of_injective A ℓ (ArithmeticProofFramework.EvalIdentityCastNeZeroCondition.injectiveMulVec_5 (detNeZero_63 F b (t * b))) hY
+      rwa [inf_eq_left.2 (SubmoduleSystem.Sub.comapIff.2 (by rw [SubmoduleSystem.Sub.comapEqV]; exact ha))] at hk
+    have hc := SubmoduleSystem.Sub.comapIff.1 hb0Impl.le
     refine le_inf (inf_le_left.trans inf_le_left) ?_
     rw [SubmoduleSystem.Sub.iffIffConst]
     intro x hx

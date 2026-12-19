@@ -62,7 +62,7 @@ variable {D : Dt} {g h t : FlipCondition D.n ℝ} {x y : MatrixMvPolynomialCondi
 lemma continuousInProof_18 : Continuous (ad D.L ℝ) := (matrixInProof_14 D.L ℝ).continuous_of_finiteDimensional
 lemma tendstoInProof_12 : Tendsto (ad D.L ℝ) (𝓝 0) (𝓝 0) := continuousInProof_18.tendsto' _ _ valueEqZero
 lemma isClosedInProof_23 : IsClosed {g | StarCastGtCondition D g} := by
-  rw [show {g | StarCastGtCondition D g} = {g | gᵀ * isKillingDistinct D.L ℝ * g = isKillingDistinct D.L ℝ} ∩ ((⋂ x, {g | g * ad D.L ℝ x = ad D.L ℝ (g *ᵥ x) * g}) ∩
+  rw [show {g | StarCastGtCondition D g} = {g | gᵀ * killingMatrix D.L ℝ * g = killingMatrix D.L ℝ} ∩ ((⋂ x, {g | g * ad D.L ℝ x = ad D.L ℝ (g *ᵥ x) * g}) ∩
     ⋂ y ∈ D.X, (· *ᵥ y) ⁻¹' D.X) from Set.ext fun g => ⟨fun h => ⟨N.AddEqOfEqSubTransposePowTheory.mulIdentity_149 h.1, Set.mem_iInter.2 h.1.2, Set.mem_iInter₂.2 h.2⟩,
       fun h => ⟨⟨(right_ne_zero_of_mul ((det_mul _ _).symm.trans_ne ((congrArg det h.1).trans_ne (detNeZero D.mem)))).isUnit,
         Set.mem_iInter.1 h.2.1⟩, Set.mem_iInter₂.1 h.2.2⟩⟩]
@@ -150,7 +150,7 @@ lemma adjoinLeSubmodule (hy : y ∈ D.X) : IsPreconnected {g ∈ subgroupInProof
     ⟨k⁻¹, subgroupMembership a.1.1, (k⁻¹, ⟨k, a⟩), by
       simp only [Set.mem_setOf_eq, (mulNonsingInvAddBound (connectedComponentInSubsetIsClosed a.1.1)).e, transpose_one, one_mul, mul_one, one_mulVec, true_and]
       exact Q.posSemidef.dotProduct_mulVec_nonneg, rfl⟩
-  refine isPreconnected_closed_iff.2 fun A B a b evalEqFderiv hAuxBnd powBoundInProof_14 => ?_
+  refine isPreconnected_closed_iff.2 fun A B a b argumentInProof_463 hAuxBnd powBoundInProof_14 => ?_
   obtain ⟨g, m, ⟨⟨_, k⟩, p, rfl⟩, ⟨_, k'⟩, p', rfl⟩ := isPreconnected_closed_iff.1 isPreconnected_connectedComponentIn _ _ (cl A a) (cl B b)
     (fun g (m : g ∈ subgroupInProof_4 D) => by
       obtain ⟨v, p, e, -⟩ := vIdentity_3 hy ((connectedComponentInSubsetIsClosed (subgroupMembership m)).2 y hy)
@@ -160,7 +160,7 @@ lemma adjoinLeSubmodule (hy : y ∈ D.X) : IsPreconnected {g ∈ subgroupInProof
       have z : ∀ A (c : _ ∈ A), g ∈ S A := fun A c => ⟨(g, ⟨_, k, c⟩), by
         simp only [Set.mem_setOf_eq, mul_assoc, (mulNonsingInvAddBound (connectedComponentInSubsetIsClosed m)).e', mul_one, mulVec_mulVec]
         exact ⟨by simpa [Q.1.eq, show (D.summableGtExp y)ᵀ = _ from Q.1.eq] using s.1.eq, s.posSemidef.dotProduct_mulVec_nonneg⟩, rfl⟩
-      exact (evalEqFderiv k).imp (z A) (z B)) (ne A hAuxBnd) (ne B powBoundInProof_14)
+      exact (argumentInProof_463 k).imp (z A) (z B)) (ne A hAuxBnd) (ne B powBoundInProof_14)
   have z : ∀ k g, k ∈ {g ∈ subgroupInProof_4 D | g *ᵥ y = y} → (k * g)ᵀ * D.summableGtExp y = D.summableGtExp y * (k * g) →
       D.summableGtExp y * (k * g * (k * g)) = gᵀ * D.summableGtExp y * g := fun k g a e => by
     rw [← mul_assoc, ← e, transpose_mul, mul_assoc gᵀ, mul_assoc gᵀ, ← mul_assoc _ k, o k a, mul_assoc]

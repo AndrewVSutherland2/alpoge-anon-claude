@@ -79,8 +79,8 @@ theorem ConeCondition.constantCoeffEqAdd {c : R} {Y : matrixSymplecticGroup ((g 
 theorem coneCondition_20 : ConeCondition (-1 : R) (pp g r R - atTopElim g r R) :=
   ⟨by rw [SubringIsHomogeneousOneData, transpose_sub, diagonalTransposeOneApplyEq, diagonalTransposeOneApplyEq_2, mul_sub, addIdentity_467, toRIdentity_9]; noncomm_ring, by rw [sub_mul, mulEqZero_26, mulIdentity_408]; simp⟩
 end
-theorem frameInProof.fromRowsEq (F : frameInProof) {T : Bool → Pt (g + r)} (h : ∀ j, T j ∈ detEqUniv g r) :
-    boundedDegreeMembership (T false) (T true) ∈ detEqUniv (g + g) (r + r) ∧ grImpl (boundedDegreeMembership (T false) (T true)) = mvPolynomialIdentity_20 fun j => grImpl (T j) :=
+theorem frameInProof.fromRowsEq (F : frameInProof) {T : Bool → Pt (g + r)} (h : ∀ j, T j ∈ upperLeftSiegelDomain g r) :
+    boundedDegreeMembership (T false) (T true) ∈ upperLeftSiegelDomain (g + g) (r + r) ∧ grImpl (boundedDegreeMembership (T false) (T true)) = mvPolynomialIdentity_20 fun j => grImpl (T j) :=
   have k := (F.hCardBound_3 g r g r).1 (T false) (T true)
   ⟨k.1.2 ⟨h _, h _⟩, k.2.2 (k.1.2 ⟨h _, h _⟩)⟩
 section
@@ -138,9 +138,9 @@ theorem arithmeticActionIdentity_3 (F : frameInProof) : SubLieCondition := fun _
     rwa [map_one, xIdentity_13] at this) hT.2⟩, fun _ => F.aMembership_17 (M.mem s hs _) u⟩
 
 section
-variable {A : Type} [Ring A] [Algebra ℂ A] {p q : A} (pp : p * p = p) (qq : q * q = q) (natDegreeEqEval : p * q = 0) (qp : q * p = 0)
+variable {A : Type} [Ring A] [Algebra ℂ A] {p q : A} (pp : p * p = p) (qq : q * q = q) (argumentInProof_493 : p * q = 0) (qp : q * p = 0)
 theorem associatedInProof {a b c : A} (h : a * b = c) (z : A) : a * (b * z) = c * z := by rw [← mul_assoc, h]
-include pp qq natDegreeEqEval qp
+include pp qq argumentInProof_493 qp
 theorem mulEqSum_16 {u D₁ D₂ : A} {c : ℂ} (submoduleEqM : u * q = c • q) (pu : p * u = -(c • p)) (hu : u = u * p + q * u - q * u * p)
     (d₁ : D₁ * q = 0 ∧ p * D₁ = 0) (d₂ : D₂ * q = 0 ∧ p * D₂ = 0) {n : ℕ} (μ : Fin n → ℂ) (a a' b b' : Fin n → A)
     (h : ∀ i, (a i * q = q ∧ p * a i = p) ∧ (a' i * q = q ∧ p * a' i = p) ∧ (b i * q = q ∧ p * b i = p) ∧
@@ -154,8 +154,8 @@ theorem mulEqSum_16 {u D₁ D₂ : A} {c : ℂ} (submoduleEqM : u * q = c • q)
       (D₂ * (1 - p - q) - (1 - p - q) * D₁) * (u * p) - q * u * (D₁ * (p + q - 1) - (p + q - 1) * D₂)
       - c • (D₂ * (p - q) - (p - q) * D₂) - c • (D₁ * (p - q) - (p - q) * D₁)
       + q * u * (D₁ * (p - q) - (p - q) * D₁) - (D₁ * (p - q) - (p - q) * D₁) * (u * p) := by
-    simp only [mul_add, add_mul, mul_sub, sub_mul, mul_assoc, mul_one, one_mul, pp, qq, natDegreeEqEval, qp, submoduleEqM, pu, associatedInProof pp, associatedInProof qq,
-      associatedInProof natDegreeEqEval, associatedInProof qp, associatedInProof submoduleEqM, associatedInProof pu, d₁.1, d₁.2, d₂.1, d₂.2, associatedInProof d₁.1, associatedInProof d₁.2, associatedInProof d₂.1, associatedInProof d₂.2, mul_zero,
+    simp only [mul_add, add_mul, mul_sub, sub_mul, mul_assoc, mul_one, one_mul, pp, qq, argumentInProof_493, qp, submoduleEqM, pu, associatedInProof pp, associatedInProof qq,
+      associatedInProof argumentInProof_493, associatedInProof qp, associatedInProof submoduleEqM, associatedInProof pu, d₁.1, d₁.2, d₂.1, d₂.2, associatedInProof d₁.1, associatedInProof d₁.2, associatedInProof d₂.1, associatedInProof d₂.2, mul_zero,
       zero_mul, mul_neg, neg_mul, smul_mul_assoc, mul_smul_comm]
     module
   rw [← hu, h11Impl, memComplSingletonIff_2, h21, h12] at e1
@@ -164,16 +164,16 @@ theorem mulEqSum_16 {u D₁ D₂ : A} {c : ℂ} (submoduleEqM : u * q = c • q)
   refine Finset.sum_congr rfl fun i _ => ?_
   obtain ⟨⟨a1, a2⟩, ⟨a3, a4Impl⟩, ⟨ackBound_2, ackBound_3⟩, a7, ackBound_5⟩ := h i
   conv_rhs => rw [hu]
-  simp only [mul_add, add_mul, mul_sub, sub_mul, mul_assoc, mul_one, one_mul, pp, qq, natDegreeEqEval, qp, submoduleEqM, pu, associatedInProof pp, associatedInProof qq,
-    associatedInProof natDegreeEqEval, associatedInProof qp, associatedInProof submoduleEqM, associatedInProof pu, a1, a2, a3, a4Impl, ackBound_2, ackBound_3, a7, ackBound_5, associatedInProof a1, associatedInProof a2, associatedInProof a3, associatedInProof a4Impl, associatedInProof ackBound_2, associatedInProof ackBound_3,
+  simp only [mul_add, add_mul, mul_sub, sub_mul, mul_assoc, mul_one, one_mul, pp, qq, argumentInProof_493, qp, submoduleEqM, pu, associatedInProof pp, associatedInProof qq,
+    associatedInProof argumentInProof_493, associatedInProof qp, associatedInProof submoduleEqM, associatedInProof pu, a1, a2, a3, a4Impl, ackBound_2, ackBound_3, a7, ackBound_5, associatedInProof a1, associatedInProof a2, associatedInProof a3, associatedInProof a4Impl, associatedInProof ackBound_2, associatedInProof ackBound_3,
     associatedInProof a7, associatedInProof ackBound_5, mul_zero, zero_mul, mul_neg, neg_mul, smul_mul_assoc, mul_smul_comm]
   module
 theorem mulIdentity_938 {y w : A} (hMulEqZero_12 : y * q = 0) (pyImpl : p * y = 0) (hy : y = y * p + q * y - q * y * p) (mvPolynomialEqEval_3 : w * q = -q)
     (finrankEqSubmodule : p * w = p) (hw : w = w * p + q * w - q * w * p) :
     (2 : ℂ) • y = (3 : ℂ) • (y * w - w * y) - ((y * w - w * y) * w - w * (y * w - w * y)) := by
   rw [hy, hw]
-  simp only [mul_add, add_mul, mul_sub, sub_mul, mul_assoc, pp, qq, natDegreeEqEval, qp, hMulEqZero_12, pyImpl, mvPolynomialEqEval_3, finrankEqSubmodule, associatedInProof pp, associatedInProof qq,
-    associatedInProof natDegreeEqEval, associatedInProof qp, associatedInProof hMulEqZero_12, associatedInProof pyImpl, associatedInProof mvPolynomialEqEval_3, associatedInProof finrankEqSubmodule, mul_zero, zero_mul, mul_neg, neg_mul]
+  simp only [mul_add, add_mul, mul_sub, sub_mul, mul_assoc, pp, qq, argumentInProof_493, qp, hMulEqZero_12, pyImpl, mvPolynomialEqEval_3, finrankEqSubmodule, associatedInProof pp, associatedInProof qq,
+    associatedInProof argumentInProof_493, associatedInProof qp, associatedInProof hMulEqZero_12, associatedInProof pyImpl, associatedInProof mvPolynomialEqEval_3, associatedInProof finrankEqSubmodule, mul_zero, zero_mul, mul_neg, neg_mul]
   module
 end
 def toFunCoeffMembership (R : Type) [CommRing R] : matrixSymplecticGroup (g + r) R →ₗ[R] matrixSymplecticGroup g R := ⟨⟨coeffMembership, fun _ _ => rfl⟩, fun _ _ => rfl⟩
@@ -228,8 +228,8 @@ theorem aevalDistinct (F : frameInProof) : SubmoduleFinrankCondition_2 := fun g 
     have mvPolynomialInProof := M.pure.key false true (submonoidClosure (π true) (π false) Set.univ 1)
       (fun γ => mulMemSubmonoidClosure (Submonoid.subset_closure trivial)) _ ⟨T, hT, rfl⟩ _ ⟨T', hT', rfl⟩ _ (spanInsertMemSubmodule yMemSubmonoidClosure)
     rw [spanInsertEqOne, mulIdentity_55, mul_one, one_mul, ← subIdentity_36] at mvPolynomialInProof
-    obtain ⟨w, finsuppStrictBound, w1Impl, w2Impl⟩ := F.expGt_5 ms'
-    have hw : w ∈ closedBallMembership 𝔲 (s true) := F.lieLeL ms' u ((le_sup_left : OptimalSubvarieties.subDep _ ≤ lieInProof_2 𝔲 _) finsuppStrictBound)
+    obtain ⟨w, argumentInProof_399, w1Impl, w2Impl⟩ := F.expGt_5 ms'
+    have hw : w ∈ closedBallMembership 𝔲 (s true) := F.lieLeL ms' u ((le_sup_left : OptimalSubvarieties.subDep _ ≤ lieInProof_2 𝔲 _) argumentInProof_399)
     generalize grImpl (T true) - grImpl (T' true) - (grImpl (T false) - grImpl (T' false)) = x at *
     generalize ofRealIdentity (rankLeMinpoly (T true)) - ofRealIdentity (rankLeMinpoly (T' true)) - (ofRealIdentity (rankLeMinpoly (T false)) - ofRealIdentity (rankLeMinpoly (T' false))) = x₀ at *
     have s3Impl : ∀ A ∈ closedBallMembership 𝔲 (s true), x * matrixInProof_23 ℂ A - matrixInProof_23 ℂ A * x ∈ OptimalSubvarieties.integralBound (closedBallMembership 𝔲 (s true)) := fun A hA => by
@@ -264,7 +264,7 @@ theorem aevalDistinct (F : frameInProof) : SubmoduleFinrankCondition_2 := fun g 
     exact algebraMapIff_5.2 fun l => F.aMembership_17 ms' u (aevalIff_7.2 ⟨_, x1.matrixIdentity_5 l⟩) (normalizerIffMul_2.2 fun A hA => by
       have := algebraMapIff_5.1 (s3Impl A hA) l
       rwa [subIdentity_76, toCEqMul_2, toCEqMul] at this)
-  have cc : ∀ j, ContinuousOn (fun τ : Bool → Pt (g + r) => grImpl (τ j)) {τ | ∀ j, τ j ∈ detEqUniv g r} := fun j =>
+  have cc : ∀ j, ContinuousOn (fun τ : Bool → Pt (g + r) => grImpl (τ j)) {τ | ∀ j, τ j ∈ upperLeftSiegelDomain g r} := fun j =>
     F.continuousAtInProof_2.comp (continuous_apply j).continuousOn fun τ h => h j
   have := ((((continuousOn_const.sub (cc true)).sub (continuousOn_const.sub (cc false))) (fun _ => b)
     fun _ => hb).mono M.mem).mem_closure cl key

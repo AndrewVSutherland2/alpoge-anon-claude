@@ -1,7 +1,7 @@
 module
 
-public import P.ArtinLFunctions.ArtinLSeriesFactorization.ArtinLSeriesCondition
-public import P.ArtinLFunctions.ArtinLSeriesFactorization.ArtinLSeriesEqOne
+public import P.ArtinLFunctions.ArtinLSeriesFactorization.TrivialCharIndicator
+public import P.ArtinLFunctions.ArtinLSeriesFactorization.IntPowProductsAndTrivialChar
 public import P.ArtinLFunctions.ArtinLSeriesFactorization.ExpEqDedekindZeta2
 public import P.GaloisPrimeEstimates.ChebyshevLaplaceTransforms.MellinIciIndicator
 
@@ -52,21 +52,21 @@ private theorem dedekindZetaEqRiemannZeta {s : ℂ} (hs : 1 < s.re) : dedekindZe
 variable {M : Type} [Field M] [NumberField M] [IsGalois ℚ M]
 
 theorem valueNeZero_270 (F : ℂ → ℂ) (hF : Differentiable ℂ F)
-    (hSubIdentity_3 : ∀ s : ℂ, 1 < s.re → F s = (s - 1) ^ artinLSeries_14 (1 : (⊤ : Subgroup Gal(M/ℚ)) →* ℂˣ) *
-      Complex.exp (artinLSeries_6 (artinLSeries_3 (⊤ : Subgroup Gal(M/ℚ)) 1) s)) :
+    (hSubIdentity_3 : ∀ s : ℂ, 1 < s.re → F s = (s - 1) ^ trivialCharIndicator (1 : (⊤ : Subgroup Gal(M/ℚ)) →* ℂˣ) *
+      Complex.exp (logArtinLSeries (inducedLinearCharacter (⊤ : Subgroup Gal(M/ℚ)) 1) s)) :
     F (1 / 2) ≠ 0 := by
   have hG : ∀ s : ℂ, 1 < s.re → F s = (s - 1) * riemannZeta s := by
     intro s hs
-    have h1 : artinLSeries_14 (1 : (⊤ : Subgroup Gal(M/ℚ)) →* ℂˣ) = 1 := by simp [artinLSeries_14]
-    have h2 : artinLSeries_3 (⊤ : Subgroup Gal(M/ℚ)) 1 = fun _ => (1 : ℂ) := funext subgroupEqOne
-    rw [hSubIdentity_3 s hs, h1, pow_one, h2, ArtinLSeries.GalIsDedekindDomainTheory.expEqDedekindZeta (K := ℚ) (L := M) hs,
+    have h1 : trivialCharIndicator (1 : (⊤ : Subgroup Gal(M/ℚ)) →* ℂˣ) = 1 := by simp [trivialCharIndicator]
+    have h2 : inducedLinearCharacter (⊤ : Subgroup Gal(M/ℚ)) 1 = fun _ => (1 : ℂ) := funext subgroupEqOne
+    rw [hSubIdentity_3 s hs, h1, pow_one, h2, ArtinLSeries.LogEulerProduct.expEqDedekindZeta (K := ℚ) (L := M) hs,
       dedekindZetaEqRiemannZeta hs]
   have hU : IsPreconnected ({1}ᶜ : Set ℂ) :=
     (isConnected_compl_singleton_of_one_lt_rank
       (by simp) 1).isPreconnected
   have hFa : AnalyticOnNhd ℂ F ({1}ᶜ : Set ℂ) :=
     hF.differentiableOn.analyticOnNhd isOpen_compl_singleton
-  have hPolynomialEqZero_2 : AnalyticOnNhd ℂ (fun s => (s - 1) * riemannZeta s) ({1}ᶜ : Set ℂ) :=
+  have argumentInProof_417 : AnalyticOnNhd ℂ (fun s => (s - 1) * riemannZeta s) ({1}ᶜ : Set ℂ) :=
     DifferentiableOn.analyticOnNhd (fun s hs => ((differentiableAt_id.sub_const 1).mul
       (differentiableAt_riemannZeta (Set.mem_compl_singleton_iff.mp hs))).differentiableWithinAt)
       isOpen_compl_singleton
@@ -77,7 +77,7 @@ theorem valueNeZero_270 (F : ℂ → ℂ) (hF : Differentiable ℂ F)
     filter_upwards [(isOpen_lt continuous_const Complex.continuous_re).mem_nhds
       (show (1 : ℝ) < (2 : ℂ).re by norm_num)] with s hs
     exact hG s hs
-  have heq := hFa.eqOn_of_preconnected_of_eventuallyEq hPolynomialEqZero_2 hU h2U logHeightLeFinrank
+  have heq := hFa.eqOn_of_preconnected_of_eventuallyEq argumentInProof_417 hU h2U logHeightLeFinrank
   have hExpBound_9 : (1 / 2 : ℂ) ∈ ({1}ᶜ : Set ℂ) := by
     rw [Set.mem_compl_singleton_iff]
     norm_num

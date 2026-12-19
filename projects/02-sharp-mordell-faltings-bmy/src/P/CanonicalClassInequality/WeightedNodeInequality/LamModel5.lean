@@ -46,7 +46,7 @@ theorem lamModel_7 : DimConditionCountConditionCondition_4 := by
       simpa [smul_eq_mul] using this
     have hA' : ∑ j, E.κ j • lam (S.topInProof β) j =
         ∑ j, E.κ j • lam β j + E.κ (io β) • (M.gen E.X β / (M.par β * M.par (S.topInProof β))) := by
-      simp only [hF.jumpImpl β, smul_add, Finset.sum_add_distrib]
+      simp only [hF.lam_jump β, smul_add, Finset.sum_add_distrib]
       congr 1
       simp [hβ, smul_ite]
     have hL1Impl := hc.lift β
@@ -110,8 +110,8 @@ theorem lamModel_7 : DimConditionCountConditionCondition_4 := by
           exact T.zero_mem
       · obtain ⟨j, hj, hPowerSeriesIdentity_5, hAevalIdentity_23, -, hinv⟩ := hd.smooth β hn
         have hk := hV _ (hc.keep β j.φ hPowerSeriesIdentity_5)
-        have hConstantCoeffEqZero : j.φ ≠ 0 := fun h => hAevalIdentity_23 (by simp [h])
-        rw [ArithmeticCondition_156.genIdentity_23 E.a E.X.D j.φ q g (τ • (E.a j.φ - q * E.X.D j.φ)) (algebraMap Ω F τ) hAlgebraMapDistinct_5 hConstantCoeffEqZero hAevalIdentity_23
+        have argumentInProof_407 : j.φ ≠ 0 := fun h => hAevalIdentity_23 (by simp [h])
+        rw [ArithmeticCondition_156.genIdentity_23 E.a E.X.D j.φ q g (τ • (E.a j.φ - q * E.X.D j.φ)) (algebraMap Ω F τ) hAlgebraMapDistinct_5 argumentInProof_407 hAevalIdentity_23
           (Algebra.smul_def _ _)]
         refine T.sub_mem (hMatrixIdentityEqBy_2 _ ⟨j, hj, rfl⟩ _ (mul_mem (hV _ hPowerSeriesIdentity_5) (hV _ hinv))) ?_
         exact hcst _ (mul_mem hk (hV _ hinv))

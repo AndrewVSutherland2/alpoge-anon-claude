@@ -139,16 +139,16 @@ theorem aevalNeConst (S : UltrafilterTendstoTendstoCharZero) {g : ℕ} {θ : S.k
   obtain ⟨y₀, hCoeffIdentity_37, hSupportEqBy_8, hAevalDistinctSubmodule⟩ := aevalDistinct_34 S hζ submoduleInProof_26 (by rw [hTT]; exact hT)
   rw [hTT] at hSupportEqBy_8
   simp only [Algebra.algebraMap_self, RingHom.id_apply] at hSupportEqBy_8
-  let dEqAdd : MvPolynomial (Fin (S.r + 1)) S.E :=
+  let argumentInProof_457 : MvPolynomial (Fin (S.r + 1)) S.E :=
     bind₁ (fun l => (aeval (Sum.elim X fun m => C (y₀ m)) (S.G.law j l) : MvPolynomial (Fin (S.r + 1)) S.E)) Q
   have hCardLeR : ∀ {R : Type} [CommRing R] [Algebra S.k R] [Algebra S.E R] [IsScalarTower S.k S.E R]
       (t : Fin (S.r + 1) → R),
-      aeval t dEqAdd = aeval (fun l => aeval (Sum.elim t fun m => algebraMap S.E R (y₀ m)) (S.G.law j l)) Q := by
+      aeval t argumentInProof_457 = aeval (fun l => aeval (Sum.elim t fun m => algebraMap S.E R (y₀ m)) (S.G.law j l)) Q := by
     intro R _ _ _ _ t
-    simp only [dEqAdd, aeval_bind₁, aevalIdentity_891]
-  have hAevalDistinct_54 : aeval x dEqAdd ≠ 0 := by
+    simp only [argumentInProof_457, aeval_bind₁, aevalIdentity_891]
+  have hAevalDistinct_54 : aeval x argumentInProof_457 ≠ 0 := by
     intro h0
-    have h1 := hxx₀ dEqAdd h0
+    have h1 := hxx₀ argumentInProof_457 h0
     rw [hCardLeR] at h1
     simp only [Algebra.algebraMap_self, RingHom.id_apply] at h1
     exact hSupportEqBy_8 h1

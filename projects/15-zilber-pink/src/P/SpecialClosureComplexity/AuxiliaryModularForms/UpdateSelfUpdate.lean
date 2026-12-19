@@ -28,14 +28,14 @@ theorem valueEqZero_1246 (S : Submonoid (FlipCondition D.n ℚ)) (i : ∀ α ∈
   obtain ⟨A, hA⟩ : ∃ A : Subalgebra ℚ (FlipCondition D.n ℚ), ∀ a, a ∈ A ↔ a ∈ Submodule.span ℚ (S : Set (FlipCondition D.n ℚ)) :=
     ⟨Algebra.adjoin ℚ S, fun a => by rw [← Subalgebra.mem_toSubmodule, Algebra.adjoin_eq_span, Submonoid.closure_eq]⟩
   have k := nonsing_inv_mul _ (detNeZero (R := ℚ) D.mem).isUnit
-  have m' : (isKillingDistinct D.L ℚ)⁻¹ * αᵀ * isKillingDistinct D.L ℚ ∈ A := by
+  have m' : (killingMatrix D.L ℚ)⁻¹ * αᵀ * killingMatrix D.L ℚ ∈ A := by
     clear e
     induction m using Submodule.span_induction with
     | zero => simpa using zero_mem A
     | add a b _ _ p q => simpa only [transpose_add, mul_add, add_mul] using add_mem p q
     | smul c a _ p => simpa only [transpose_smul, mul_smul_comm, smul_mul_assoc] using A.smul_mem p c
     | mem a p =>
-      have u : (isKillingDistinct D.L ℚ)⁻¹ * aᵀ * isKillingDistinct D.L ℚ * a = 1 := by rw [mul_assoc _ aᵀ, mul_assoc, mulIdentity_509 (i a p), k]
+      have u : (killingMatrix D.L ℚ)⁻¹ * aᵀ * killingMatrix D.L ℚ * a = 1 := by rw [mul_assoc _ aᵀ, mul_assoc, mulIdentity_509 (i a p), k]
       obtain ⟨b, hb⟩ := LinearMap.injective_iff_surjective.1 (show Function.Injective (LinearMap.mulLeft ℚ
         (⟨a, (hA a).2 (Submodule.subset_span p)⟩ : A)) from fun x y z => Subtype.ext
           (((isUnit_iff_isUnit_det a).2 (isUnitDet_4 (i a p))).mul_left_cancel (congrArg Subtype.val z))) 1
@@ -58,8 +58,8 @@ theorem valueEqZero_1246 (S : Submonoid (FlipCondition D.n ℚ)) (i : ∀ α ∈
   have k1Impl := congrArg (idealEqFinrank ℝ) (mul_eq_one_comm.1 k)
   rw [map_mul, map_mul, mapMatrixIdentity_6] at e1
   rw [map_mul, map_one, mapMatrixIdentity_6] at k1Impl
-  refine Matrix.map_injective (f := Rat.castHom ℝ) Rat.cast_injective ((tracePos (H := -(isKillingDistinct D.L ℝ * matrixInProof_21 D.L D.y₀))
-    (H' := -(matrixInProof_21 D.L D.y₀ * idealEqFinrank ℝ (isKillingDistinct D.L ℚ)⁻¹)) (a := idealEqFinrank ℝ α) D.mem.2 (by
+  refine Matrix.map_injective (f := Rat.castHom ℝ) Rat.cast_injective ((tracePos (H := -(killingMatrix D.L ℝ * matrixInProof_21 D.L D.y₀))
+    (H' := -(matrixInProof_21 D.L D.y₀ * idealEqFinrank ℝ (killingMatrix D.L ℚ)⁻¹)) (a := idealEqFinrank ℝ α) D.mem.2 (by
       rw [neg_mul_neg, mul_assoc, ← mul_assoc (matrixInProof_21 D.L D.y₀), matrixEqOne_6 D.mem.1, one_mul, k1Impl]) ?_).trans (map_zero (idealEqFinrank ℝ)).symm)
   rw [neg_mul, neg_mul_neg, ← e1]
   simp only [mul_assoc]
@@ -95,7 +95,7 @@ theorem canonicalHeights_37 (c : M.Coprime l) (h : α ∈ subfieldInProof_2 D l 
   exact ratLog (subsemiringDep_8 h) ⟨S, hS⟩ (by
     rw [← Nat.cast_smul_eq_nsmul ℚ, Nat.cast_mul, Nat.cast_pow, mul_smul, smul_inv_smul₀ q0]; exact e)
 theorem lamInProof_76 {A : Set (FlipCondition D.n ℚ)} {R : ℝ} (h : ∀ α ∈ A, α ∈ subfieldInProof_2 D l M ∧ ‖idealEqFinrank ℚ_[l] α‖ ≤ R) : lamInProof_5 (l := l) A := by
-  obtain ⟨j, a, b⟩ := ((evalEqZero_8 (l := l) R one_pos).and (evalEqZero_8 (l := l) (‖idealEqFinrank ℚ_[l] (isKillingDistinct D.L ℚ)⁻¹‖ * R * ‖idealEqFinrank ℚ_[l] (isKillingDistinct D.L ℚ)‖)
+  obtain ⟨j, a, b⟩ := ((evalEqZero_8 (l := l) R one_pos).and (evalEqZero_8 (l := l) (‖idealEqFinrank ℚ_[l] (killingMatrix D.L ℚ)⁻¹‖ * R * ‖idealEqFinrank ℚ_[l] (killingMatrix D.L ℚ)‖)
     one_pos)).exists
   refine ⟨j, fun α m => ?_⟩
   obtain ⟨u, r⟩ := h α m
@@ -104,7 +104,7 @@ theorem lamInProof_76 {A : Set (FlipCondition D.n ℚ)} {R : ℝ} (h : ∀ α �
     rw [Rat.cast_natCast, Nat.cast_pow, norm_pow]; exact (mul_le_mul_of_nonneg_left q (by positivity)).trans s.le)
   obtain ⟨B, hB⟩ := k (subalgebraSubring_5 u) r a
   obtain ⟨B', hB'⟩ := k (subalgebraSubring_5 (arithmeticActionEqPow u)) (by
-    rw [inv_eq_left_inv (A := α) (B := (isKillingDistinct D.L ℚ)⁻¹ * αᵀ * isKillingDistinct D.L ℚ) (by
+    rw [inv_eq_left_inv (A := α) (B := (killingMatrix D.L ℚ)⁻¹ * αᵀ * killingMatrix D.L ℚ) (by
       rw [mul_assoc _ αᵀ, mul_assoc, mulIdentity_509 (subsemiringDep_8 u), nonsing_inv_mul _ (detNeZero D.mem).isUnit]), map_mul, map_mul]
     have intermediateFieldFrame := (norm_nonneg _).trans r
     exact (norm_mul_le _ _).trans (mul_le_mul_of_nonneg_right ((norm_mul_le _ _).trans (mul_le_mul_of_nonneg_left
@@ -163,8 +163,8 @@ theorem lamInProof_45 (valuationLePow : GaloisActionOnPoints.ExistsPowMemOfRelIn
     obtain ⟨ν, hValuePos_28, hIsCompactClosedBallFlipCondition⟩ := tendstoStrictBound (isCompact_closedBall (0 : FlipCondition D.n ℚ_[l]) R) ikImpl fun m =>
       ⟨mem_closedBall_zero_iff.2 (hR m).1, mem_closedBall_zero_iff.2 (hR m).2⟩
     obtain ⟨i, hi⟩ := (Metric.tendsto_nhds.1 hIsCompactClosedBallFlipCondition ε e).exists
-    have hNeInProof_2 := hValuePos_28 i
-    generalize ν i = ν at hi hNeInProof_2
+    have argumentInProof_195 := hValuePos_28 i
+    generalize ν i = ν at hi argumentInProof_195
     have m1 : σ ^ ν ∈ C := by
       have := C.mul_mem (C.pow_mem (C.pow_mem C0 E) ν) (subgroupFgIff _ (succPowSucc ackBound_6 ν) (by rwa [dist_eq_norm] at hi))
       rwa [eq, cm.mul_pow, mul_assoc, pow_mul_pow_eq_one ν (mul_eq_one_comm.1 ikImpl), mul_one] at this
@@ -172,7 +172,7 @@ theorem lamInProof_45 (valuationLePow : GaloisActionOnPoints.ExistsPowMemOfRelIn
     obtain ⟨τ, extRat, J, v, w, J0Impl, el, avImpl, subringInProof_25, natDegreeBound, mulIdentity_9, e2, padicIntDistinct⟩ := ta D l M (σ ^ ν) a M0 c ⟨hAevalTowerC.1.pow ν, succPowSucc hAevalTowerC.2 ν⟩ sq
       (fun b hb => ⟨by
         obtain ⟨r, hr⟩ := (ha b hb).1
-        clear hi hNeInProof_2 m1
+        clear hi argumentInProof_195 m1
         induction ν with
         | zero => rw [pow_zero, one_mulVec]
         | succ ν ih => rw [pow_succ, ← mulVec_mulVec, fx b (bMemSubmodule t r hr), ih], (ha b hb).2⟩) ε e

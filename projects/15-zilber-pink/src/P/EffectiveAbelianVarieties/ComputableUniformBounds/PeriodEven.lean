@@ -12,7 +12,7 @@ structure WittVectorMvPolynomialCondition (N : ℕ) (Ω : Matrix ν ν ℂ) (k :
   period : ∀ l, algebraicIndependentEqZero k ((N : ℝ) • weierstrassPIdentity l) F = F
 
 omit [DecidableEq ν] in
-theorem szpiroConjectureEqRoot (h : Ω.IsSymm) (a : V ν) (L : ν → ℂ) :
+theorem dotProduct_mulVec_shift_eq (h : Ω.IsSymm) (a : V ν) (L : ν → ℂ) :
     (fun i => L i + a.1 i) ⬝ᵥ Ω *ᵥ (fun i => L i + a.1 i) + (fun i => 2 * L i + a.1 i) ⬝ᵥ ofRealIdentity a.2 =
       ofRealIdentity a.1 ⬝ᵥ mapsToIdentity Ω a + L ⬝ᵥ (Ω *ᵥ L + 2 • mapsToIdentity Ω a) := by
   have e₁ : (fun i => L i + a.1 i) = L + ofRealIdentity a.1 := rfl
@@ -25,7 +25,7 @@ omit [DecidableEq ν] in
 theorem valuationIdentityEqIntermediate (h : subringMvPolynomial Ω) (a : V ν) (b : toLexInProof ν N) : valuationIdentity_4 N Ω a b = algebraicIndependentEqZero 1 (mvPolynomialEqAeval b) (intermediateFieldInProof Ω) a := by
   simp only [valuationIdentity_4, fieldIdentity, of_apply, algebraicIndependentEqZero, supportMemIdeal, intermediateFieldInProof, aevalIdentity_4, Option.elim, one_mul, Complex.ofReal_one, ← tsum_mul_left,
     ← addEqMul_2]
-  exact tsum_congr fun l => by rw [szpiroConjectureEqRoot h.1 (a + mvPolynomialEqAeval b) fun i => l i]
+  exact tsum_congr fun l => by rw [dotProduct_mulVec_shift_eq h.1 (a + mvPolynomialEqAeval b) fun i => l i]
 
 theorem valuationIdentityNeZero (h : subringMvPolynomial Ω) (hN : Even N) (N₀ : N ≠ 0) (a : V ν) : valuationIdentity_4 N Ω a ≠ 0 := by
   have e : valuationIdentity_4 N Ω a = inlIdentity N Ω ((N : ℝ)⁻¹ • a) := funext fun b => by

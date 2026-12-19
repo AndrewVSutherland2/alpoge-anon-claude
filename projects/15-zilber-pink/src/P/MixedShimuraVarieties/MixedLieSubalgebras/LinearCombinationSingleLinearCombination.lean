@@ -35,17 +35,17 @@ theorem rep (a : Fin n →₀ ℕ) : ∀ e, degree a = e → ∃ j : Fin e → F
     exact ⟨fun _ => i, by simp⟩
 end
 
-theorem evalIff (l : submoduleFrame) (b1Impl : B1Impl) {T : Pt (g + r)} (h : T ∈ detEqUniv g r) {s : Ox r → ℂ} (s0 : ∀ o, s o ≠ 0) :
-    ∃ T' ∈ detEqUniv g r, ∃ t : ℂ, (fun k => s k.1 * co M T k) = t • co M T' := by
+theorem evalIff (l : submoduleFrame) (b1Impl : B1Impl) {T : Pt (g + r)} (h : T ∈ upperLeftSiegelDomain g r) {s : Ox r → ℂ} (s0 : ∀ o, s o ≠ 0) :
+    ∃ T' ∈ upperLeftSiegelDomain g r, ∃ t : ℂ, (fun k => s k.1 * co M T k) = t • co M T' := by
   choose w hw using fun o => (⟨_, logEqZ (s0 o)⟩ : ∃ w, ex w = s o)
   obtain ⟨S, subIsSymm, e⟩ := isSymmEqAdd w
   refine ⟨_, (distBoundEqMul_2 l b1Impl h subIsSymm).1, ex (w none), funext fun k => ?_⟩
   rw [Pi.smul_apply, (distBoundEqMul_2 l b1Impl h subIsSymm).2, ← hw, e, addEqMul, smul_eq_mul, mul_assoc]
 
-theorem monoGood_2 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (b1Impl : B1Impl) (good : SubMembershipValuationCondition) (submoduleInProof_8 : MBImpl) (cl : IsDomainHenselianLocalRingCondition) : SubIsSymmCondition_2 := by
+theorem monoGood_2 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (b1Impl : B1Impl) (good : SubMembershipValuationCondition) (argumentInProof_510 : MBImpl) (cl : IsDomainHenselianLocalRingCondition) : SubIsSymmCondition_2 := by
   refine fun g => PrimesPminLogPminData.mono (good g) fun M _ ⟨c₁, 𝒯, hg⟩ r 𝔲 subIsSymm => ?_
   classical
-  have b := submoduleInProof_8 g r M c₁ 𝒯 hg
+  have b := argumentInProof_510 g r M c₁ 𝒯 hg
   obtain ⟨𝔭, T₀, a₀, e₀, -⟩ := aMembership_18 G l (g := g) (r := r)
   have im := (cl g r M c₁ 𝒯 hg 𝔭 T₀ a₀).2.2.2
   rw [e₀] at im
@@ -108,7 +108,7 @@ theorem monoGood_2 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (b1
         rw [Pi.add_apply, Pi.add_apply, Nat.cast_add, h1, h1Impl]; push_cast; ring, by rw [map_add, map_add, h2, h2']⟩
   have evalIdentityNeZero_4 : ∀ {x : elimAddCases g r M → ℂ} {c}, (∀ o, x (o, c o) ≠ 0) → ∀ d, finsuppAntidiagIffDegree x (inrGtEqMatrix c d) ≠ 0 := fun h d => by
     rw [prodIdentity_16]; exact Finset.prod_ne_zero_iff.2 fun o _ => pow_ne_zero _ (h o)
-  have gen : ∀ T ∈ detEqUniv g r, ∀ s : Finset (elimAddCases g r M →₀ ℕ), (∀ β ∈ s, ∀ β' ∈ s, DegreeSumCondition 𝔲 β β') →
+  have gen : ∀ T ∈ upperLeftSiegelDomain g r, ∀ s : Finset (elimAddCases g r M →₀ ℕ), (∀ β ∈ s, ∀ β' ∈ s, DegreeSumCondition 𝔲 β β') →
       ∃ (γ : elimAddCases g r M →₀ ℕ) (e : ℕ), (∀ k ∈ γ.support, co M T k ≠ 0) ∧
         ∀ β ∈ s, ∃ j : Fin e → Fin n, β + γ = ∑ l, α (j l) := fun T hT s hs => by
     choose c hc using (b.off T hT).2

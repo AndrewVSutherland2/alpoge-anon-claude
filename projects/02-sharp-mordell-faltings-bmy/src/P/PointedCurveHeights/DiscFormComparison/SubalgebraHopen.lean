@@ -26,7 +26,7 @@ theorem subalgebraHopen : SubalgebraIsIntegralCondition := by
   refine ⟨subalgebraInProof_44, subalgebraInProof_103, fun f hf => summableIntIffSummableNatAndNeg f hf,
     fun f hf ⟨c, hc, hc0, hcf⟩ => fMemSubalgebra_2 hf hc hc0 hcf, fun f => ?_⟩
   have hopen : IsOpen (ball (0 : ℂ) 1 \ {0}) := isOpen_ball.sdiff isClosed_singleton
-  refine ⟨fun s hs => ?_, ?_, fun rEqZero => ?_, fun hneg => ?_⟩
+  refine ⟨fun s hs => ?_, ?_, fun argumentInProof_438 => ?_, fun hneg => ?_⟩
   · rw [subalgebraEqDerivation hs]
     exact (f.2 s hs.2 (mem_ball_zero_iff.mp hs.1)).of_norm.hasSum
   · refine ⟨⟨LaurentSeries.derivative ℂ f.1, fun s hs hs1 => DerivZpowDifferentiableAtZpowTheory.summableGtLaurentSeries f.2 hs hs1⟩,
@@ -36,7 +36,7 @@ theorem subalgebraHopen : SubalgebraIsIntegralCondition := by
     refine hd.congr_of_eventuallyEq ?_
     filter_upwards [hopen.mem_nhds hs] with t ht
     exact subalgebraEqDerivation ht f
-  · have hNeInProof : f.1 ≠ 0 := fun h => rEqZero (Subtype.ext h)
+  · have hNeInProof : f.1 ≠ 0 := fun h => argumentInProof_438 (Subtype.ext h)
     refine (ballEqCountable f.2 hNeInProof).mono ?_
     rintro s ⟨hs, hs0⟩
     refine ⟨hs, ?_⟩

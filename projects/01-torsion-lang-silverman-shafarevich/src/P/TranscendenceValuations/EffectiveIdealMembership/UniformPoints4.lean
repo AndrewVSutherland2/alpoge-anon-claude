@@ -28,7 +28,7 @@ theorem valuationBound_6 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) 
     ⟨_, ((evalEqPow _ _).2 ((evalEqPow _ _).2 ci cc).1 ((evalEqPow _ _).2 ((evalEqPow _ _).2 cc (cn 1)).1 ci).2.2.1).1, fun _ =>
       ⟨(Nat.le_add_right _ _).trans (Nat.le_add_right _ _), (Nat.le_add_left _ _).trans (Nat.le_add_right _ _), Nat.le_add_left _ _⟩⟩
   refine ⟨C, mvPolynomialBound, fun σ => ⟨(hC σ).1, ?_⟩⟩
-  rintro k _ _ _ L W _ _ _ _ N hN X ξ cut gp evalEqSuccAbove ⟨n, z, D, m, g, tb, zilberPinkConjectureEqToL, m0, hMem_34, g0Impl, r1, r2⟩ ⟨j₀⟩
+  rintro k _ _ _ L W _ _ _ _ N hN X ξ cut gp evalEqSuccAbove ⟨n, z, D, m, g, tb, argumentInProof_167, m0, hMem_34, g0Impl, r1, r2⟩ ⟨j₀⟩
   have hu' := hu (σ + ω σ + r σ) N (by omega) (ω σ) (by omega)
   rw [← hc] at hu'
   obtain ⟨a, a1, a2⟩ : ∃ a : Fin σ → MvPolynomial (Fin N) k, (∀ i, (a i).totalDegree ≤ σ) ∧ ∀ i, ∃ l, a l = MvPolynomial.X i :=
@@ -46,7 +46,7 @@ theorem valuationBound_6 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) 
       ∃ P : MvPolynomial (Fin N) k, P.totalDegree ≤ c σ ∧ aeval ξ P = d * j g := fun j => by
     letI : Algebra W L := j.toRingHom.toAlgebra
     haveI : IsScalarTower k W L := IsScalarTower.of_algebraMap_eq fun c => (j.commutes c).symm
-    obtain ⟨nN, ι, _, _, y, E, φ, isHomogeneousIdentity, constantCoeffEqAdd, toOverBaseChange, h⟩ := pull vEqZero (fun O o => UniformBounds.algebraMapInProof_160.isDiscreteValuationRingMembership O o _) ξ evalEqSuccAbove tb zilberPinkConjectureEqToL
+    obtain ⟨nN, ι, _, _, y, E, φ, isHomogeneousIdentity, constantCoeffEqAdd, toOverBaseChange, h⟩ := pull vEqZero (fun O o => UniformBounds.algebraMapInProof_160.isDiscreteValuationRingMembership O o _) ξ evalEqSuccAbove tb argumentInProof_167
     have cd : Fintype.card ι ≤ N := by
       choose f hf using fun s => constantCoeffEqAdd (Set.mem_range_self s)
       have := Fintype.card_le_of_injective f fun a b h => isHomogeneousIdentity.tb.1.injective (by rw [← hf, ← hf, h])
@@ -64,13 +64,13 @@ theorem valuationBound_6 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) 
     obtain ⟨P, p, q⟩ := mvPolynomialEqX ξ _ _ (hd _ (h _ g (idealMemAdjoin (UniformBounds.submoduleIff_5.1 hg))))
     exact ⟨P, p, q.trans (mul_assoc _ _ _).symm⟩
   obtain ⟨⟨nN, fg⟩, d₀, d0, h0⟩ := key j₀
-  have isHomogeneousIdentity : UniformBounds.subringInProof_4 z D := ⟨fg, tb, fun a b => congrFun (congrFun zilberPinkConjectureEqToL a) b⟩
+  have isHomogeneousIdentity : UniformBounds.subringInProof_4 z D := ⟨fg, tb, fun a b => congrFun (congrFun argumentInProof_167 a) b⟩
   have gen := singleIdentity_5 k W fg (Fin n) z D isHomogeneousIdentity aMemIntermediateField m m0 ⟨Fin n, inferInstance, _, z, D, isHomogeneousIdentity, g, g0Impl, regularValuationGt r1 r2⟩ (ω σ) (by
     rw [Fintype.card_fin]
     exact (Nat.mul_le_mul (by omega) (Nat.pow_le_pow_left (by omega) 2)).trans (hω σ))
   obtain ⟨f1, f2⟩ := finrankLePow _ j₀ d0 h0
-  obtain ⟨s, g₀, hs, hg, mapDomainEqDegree⟩ := valueEqZero_11 (UniformBounds.ratFuncSubmodule D (ω σ)) (f2.trans ((Nat.pow_le_pow_right (Nat.succ_pos _) hN).trans (hC σ).2.2)) gen
-  refine ⟨_, mapDomainEqDegree, fun j => ?_⟩
+  obtain ⟨s, g₀, hs, hg, argumentInProof_483⟩ := valueEqZero_11 (UniformBounds.ratFuncSubmodule D (ω σ)) (f2.trans ((Nat.pow_le_pow_right (Nat.succ_pos _) hN).trans (hC σ).2.2)) gen
+  refine ⟨_, argumentInProof_483, fun j => ?_⟩
   obtain ⟨-, d, d1, h⟩ := key j
   choose P p1 p2 using h
   refine ⟨fun i => P _ (hs i), P _ hg, fun i => (p1 _ _).trans (hC σ).2.1, (p1 _ _).trans (hC σ).2.1, fun i => ?_⟩
@@ -88,11 +88,11 @@ theorem uniformPoints_84 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) 
   have maxLeTotalMem : ∀ P, aeval finiteIndexInProof P = 0 ↔ ∀ x ∈ X, eval x P = 0 := fun P => by
     rw [← gp, ← ev]
     exact Subtype.ext_iff
-  obtain ⟨w, mapDomainEqDegree, hw⟩ := (h σ).2 k K W N hN X finiteIndexInProof cut maxLeTotalMem evalEqSuccAbove lv ⟨IntermediateField.inclusion le'⟩
+  obtain ⟨w, argumentInProof_483, hw⟩ := (h σ).2 k K W N hN X finiteIndexInProof cut maxLeTotalMem evalEqSuccAbove lv ⟨IntermediateField.inclusion le'⟩
   obtain ⟨a, b, a1, b1Impl, e⟩ := hw (IntermediateField.inclusion le')
-  obtain ⟨n, z, D, m, g, tb, zilberPinkConjectureEqToL, m0, hMem_34, r⟩ := lv
-  refine ⟨L, _, _, ξ, a, b, W, gp, a1, b1Impl, ?_, ne, n, z, D, m, g, tb, zilberPinkConjectureEqToL, m0, hMem_34.trans (h σ).1, r⟩
-  have q := congrArg IntermediateField.lift mapDomainEqDegree
+  obtain ⟨n, z, D, m, g, tb, argumentInProof_167, m0, hMem_34, r⟩ := lv
+  refine ⟨L, _, _, ξ, a, b, W, gp, a1, b1Impl, ?_, ne, n, z, D, m, g, tb, argumentInProof_167, m0, hMem_34.trans (h σ).1, r⟩
+  have q := congrArg IntermediateField.lift argumentInProof_483
   rw [IntermediateField.lift_adjoin, IntermediateField.lift_top, ← Set.range_comp] at q
   refine q.symm.trans (congrArg (fun x => adjoin k (range x)) (funext fun i => ?_))
   rw [← ev, ← ev]

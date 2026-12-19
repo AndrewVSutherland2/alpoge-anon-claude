@@ -2,7 +2,7 @@ import P.AbcPolynomialMethod.AllDegreesAbc.ArithmeticCondition
 
 open scoped BigOperators
 noncomputable section
-namespace Arithmetic.E.ConstantHAbcStatementCondition
+namespace Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial
 
 namespace IsWeightedHomogeneousOneWeightedTheory
@@ -51,12 +51,12 @@ theorem depAevalIdentity (l : ArithmeticCarrier ι φ s) (m : ℕ) :
     simp [inlInr_46]
   · exact zero_mem _
 
-theorem finsuppWeight_9 (E : ℕ) (a : ι →₀ ℕ) (h : Finsupp.weight (zilberPinkHeightsIdentity n k τ) a ≤ E) :
+theorem finsuppWeight_9 (E : ℕ) (a : ι →₀ ℕ) (h : Finsupp.weight (varWeight n k τ) a ≤ E) :
     Finsupp.weight (inlInr_14 (φ := φ) (s := s) n k τ)
-      (Finsupp.mapDomain Sum.inl a + Finsupp.single (aevalIff_5 : ArithmeticCarrier ι φ s) (E - Finsupp.weight (zilberPinkHeightsIdentity n k τ) a)) = E := by
+      (Finsupp.mapDomain Sum.inl a + Finsupp.single (aevalIff_5 : ArithmeticCarrier ι φ s) (E - Finsupp.weight (varWeight n k τ) a)) = E := by
   rw [map_add, Finsupp.weight_apply, Finsupp.weight_apply,
     Finsupp.sum_mapDomain_index (by simp) (by intros; simp [add_mul]), Finsupp.sum_single_index (by simp)]
-  change (a.sum fun l c => c • zilberPinkHeightsIdentity n k τ l) + (E - Finsupp.weight (zilberPinkHeightsIdentity n k τ) a) • 1 = E
+  change (a.sum fun l c => c • varWeight n k τ l) + (E - Finsupp.weight (varWeight n k τ) a) • 1 = E
   rw [← Finsupp.weight_apply, smul_eq_mul, mul_one]
   omega
 
@@ -99,12 +99,12 @@ theorem keyDep : MvPolynomialPrimeCondition_8 := by
   intro ι κ φ _ _ _ n s k τ ρ u p _ i j _
   apply fMemSubmodule
   have key : WittVectorDegrees.AnalyticAtCondition (depInProof_18 (ι := ι) (φ := φ) (s := s) p (ResidueGeometry.PrimeFieldClosure p) n k τ)
-      (supportSup (zilberPinkHeightsIdentity n k τ) (ρ i) : ℤ) j (subfieldInProof_16 (s := s) p n k τ ρ u (Sum.inl i)) := by
+      (supportSup (varWeight n k τ) (ρ i) : ℤ) j (subfieldInProof_16 (s := s) p n k τ ρ u (Sum.inl i)) := by
     simp only [subfieldInProof_16, mvPolynomialInProof_53, hom]
     rw [map_sum]
     refine WittVectorDegrees.AnalyticAtCondition.mprInProof fun a ha => ?_
-    have hwt : Finsupp.weight (zilberPinkHeightsIdentity n k τ) a ≤ supportSup (zilberPinkHeightsIdentity n k τ) (ρ i) :=
-      Finset.le_sup (f := fun a => Finsupp.weight (zilberPinkHeightsIdentity n k τ) a) ha
+    have hwt : Finsupp.weight (varWeight n k τ) a ≤ supportSup (varWeight n k τ) (ρ i) :=
+      Finset.le_sup (f := fun a => Finsupp.weight (varWeight n k τ) a) ha
     rw [aeval_monomial, eq_intCast, Finsupp.prod]
     refine (wittVector_34 _ |>.mul (finsuppGtPow _ _ _ (fun v => (inlInr_14 n k τ v : ℤ))
       fun v _ => depAevalIdentity p _ n k τ v j)).of_eqImpl ?_
@@ -113,4 +113,4 @@ theorem keyDep : MvPolynomialPrimeCondition_8 := by
   rw [Nat.cast_mul, Nat.cast_pow]
   exact h
 
-end Arithmetic.E.ConstantHAbcStatementCondition
+end Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget

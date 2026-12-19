@@ -3,7 +3,7 @@ module
 public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.UltrafilterRec
 public import P.Framework.GaussianModelRealization.PartitionPaths.UniformSampleSplitting
 public import P.Framework.GaussianModelRealization.GaussianModels.GramRead
-public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.ProductSubmodules2
+public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.Pi2
 
 @[expose] public section
 
@@ -13,8 +13,8 @@ namespace ArithmeticProofFramework.FlatRealization.FlatRecTheory
 
 variable {I I' : Finset BinaryIndex} {x x' : PartitionPath BinaryIndex} {j : ℕ} {E E' : Finset ℝ}
 
-private theorem eraseInProof_11 (h : RenamingCondition_2 x E) (h' : RenamingCondition_2 x E') {e : ℝ} (he : e ∉ E') :
-    RenamingCondition_2 x (E.erase e) := by
+private theorem eraseInProof_11 (h : JumpsWithin x E) (h' : JumpsWithin x E') {e : ℝ} (he : e ∉ E') :
+    JumpsWithin x (E.erase e) := by
   refine ⟨fun u hu => h.1 u (mem_of_mem_erase hu), fun s t hs hst H => ?_⟩
   have hE : ∀ u ∈ E, u ≠ e → u < s ∨ t ≤ u := fun u hu hNeInProof => H u (mem_erase.2 ⟨hNeInProof, hu⟩)
   by_cases hinImpl : e < s ∨ t ≤ e
@@ -32,11 +32,11 @@ private theorem eraseInProof_11 (h : RenamingCondition_2 x E) (h' : RenamingCond
   exact h₁.trans (h₂.trans h₃)
 
 open Classical in
-private theorem eMembership_7 (E : Finset ℝ) (h : RenamingCondition_2 x E) :
-    RenamingCondition_2 x (E.filter fun e => ∀ E', RenamingCondition_2 x E' → e ∈ E') := by
+private theorem eMembership_7 (E : Finset ℝ) (h : JumpsWithin x E) :
+    JumpsWithin x (E.filter fun e => ∀ E', JumpsWithin x E' → e ∈ E') := by
   induction E using Finset.strongInduction with
   | H E ih =>
-    by_cases hallImpl : ∀ e ∈ E, ∀ E', RenamingCondition_2 x E' → e ∈ E'
+    by_cases hallImpl : ∀ e ∈ E, ∀ E', JumpsWithin x E' → e ∈ E'
     · rwa [filter_true_of_mem hallImpl]
     push Not at hallImpl
     obtain ⟨e, heE, E', hEImpl, he⟩ := hallImpl
@@ -44,21 +44,21 @@ private theorem eMembership_7 (E : Finset ℝ) (h : RenamingCondition_2 x E) :
     rwa [filter_erase, erase_eq_of_notMem] at this
     exact fun H => he ((mem_filter.1 H).2 E' hEImpl)
 
-theorem diteEqLeftEMembership (h : RenamingCondition_2 x E) : RenamingCondition_2 x (singleIdentity_5 x) := by
-  have h' : ∃ E, RenamingCondition_2 x E := ⟨E, h⟩
+theorem diteEqLeftEMembership (h : JumpsWithin x E) : JumpsWithin x (singleIdentity_5 x) := by
+  have h' : ∃ E, JumpsWithin x E := ⟨E, h⟩
   rw [singleIdentity_5, dite_eq_left h']
   exact eMembership_7 _ h'.choose_spec
 
-theorem singleIdentity_16 (hx : x.IsFinitelySupportedFiltration) : RenamingCondition_2 x (singleIdentity_5 x) := diteEqLeftEMembership (existsElimInrMatrix hx).choose_spec
+theorem singleIdentity_16 (hx : x.IsFinitelySupportedFiltration) : JumpsWithin x (singleIdentity_5 x) := diteEqLeftEMembership (existsElimInrMatrix hx).choose_spec
 
-theorem eInclusion (h : RenamingCondition_2 x E) : singleIdentity_5 x ⊆ E := by
+theorem eInclusion (h : JumpsWithin x E) : singleIdentity_5 x ⊆ E := by
   classical
   intro e he
   rw [singleIdentity_5, dite_eq_left ⟨E, h⟩] at he
   exact (mem_filter.1 he).2 E h
 
 theorem ePosInProof {e : ℝ} (he : e ∈ singleIdentity_5 x) : 0 < e := by
-  by_cases h : ∃ E, RenamingCondition_2 x E
+  by_cases h : ∃ E, JumpsWithin x E
   · exact (diteEqLeftEMembership h.choose_spec).1 e he
   · simp [singleIdentity_5, dite_eq_right h] at he
 
@@ -73,8 +73,8 @@ theorem aevalIffEqZero_3 : ioiLogUniv PartitionPath.zero I j = 0 := by
     simp only [aevalIffEqTop_2 ht, logUnivEqZero]]
   simp
 
-private theorem evalIffImage (h : RenamingCondition_2 x E) {y : ℝ} (hy : 0 < y) :
-    RenamingCondition_2 (x.dilate y) (E.image (y * ·)) := by
+private theorem evalIffImage (h : JumpsWithin x E) {y : ℝ} (hy : 0 < y) :
+    JumpsWithin (x.dilate y) (E.image (y * ·)) := by
   refine ⟨fun u hu => ?_, fun s t hs hst H => ?_⟩
   · obtain ⟨e, he, rfl⟩ := mem_image.1 hu
     exact mul_pos hy (h.1 e he)
@@ -107,11 +107,11 @@ theorem strictMonoEqUniv (hE : ∀ e ∈ E, 0 < e) : ∃ (n : ℕ) (e : Fin (n +
   · simp only [Fin.cons_succ]
     exact E.image_orderEmbOfFin_univ rfl
 
-theorem valuePos_10 (j : ℕ) : 0 < derivMemW j := by unfold derivMemW; positivity
+theorem valuePos_10 (j : ℕ) : 0 < dyadicScale j := by unfold dyadicScale; positivity
 
-theorem powIdentity_43 (j : ℕ) : derivMemW j ^ 2 = 2 / 2 ^ j := Real.sq_sqrt (by positivity)
+theorem powIdentity_43 (j : ℕ) : dyadicScale j ^ 2 = 2 / 2 ^ j := Real.sq_sqrt (by positivity)
 
-theorem tendstoGtAtTop_48 : Tendsto (fun j : ℕ => derivMemW j * (j + 1)) atTop (𝓝 0) := by
+theorem tendstoGtAtTop_48 : Tendsto (fun j : ℕ => dyadicScale j * (j + 1)) atTop (𝓝 0) := by
   have h := (tendsto_pow_const_div_const_pow_of_one_lt 2 (one_lt_two (α := ℝ))).comp (tendsto_add_atTop_nat 1)
   have h' := (h.const_mul 4).sqrt
   rw [mul_zero, Real.sqrt_zero] at h'
@@ -123,14 +123,14 @@ theorem tendstoGtAtTop_48 : Tendsto (fun j : ℕ => derivMemW j * (j + 1)) atTop
   field_simp
   ring
 
-theorem tendstoAtTop_2 : Tendsto derivMemW atTop (𝓝 0) :=
+theorem tendstoAtTop_2 : Tendsto dyadicScale atTop (𝓝 0) :=
   squeeze_zero (fun j => (valuePos_10 j).le)
     (fun j => le_mul_of_one_le_right (valuePos_10 j).le (le_add_of_nonneg_left j.cast_nonneg)) tendstoGtAtTop_48
 
 theorem iteEqRightNotGeEq_2 {t : ℝ} (ht : 0 < t) : x.add x' t = x t ⊓ x' t := ite_eq_right ht.not_ge
 
 theorem unionBound (hd : Disjoint I I') (hx : TagCondition I x) (hx' : TagCondition I' x') : ∃ C : ℝ, ∀ j, #(I ∪ I') ≤ j →
-    |ioiLogUniv (x.add x') (I ∪ I') j - (ioiLogUniv x I j + ioiLogUniv x' I' j)| ≤ C * (derivMemW j * (j + 1)) := by
+    |ioiLogUniv (x.add x') (I ∪ I') j - (ioiLogUniv x I j + ioiLogUniv x' I' j)| ≤ C * (dyadicScale j * (j + 1)) := by
   obtain ⟨C, hC⟩ := subringLeLogUniv I I' hd
   have hp := (hx.add hx').1.1
   have hE : ∀ e ∈ singleIdentity_5 x ∪ singleIdentity_5 x' ∪ singleIdentity_5 (x.add x'), 0 < e := fun e he => by
@@ -143,7 +143,7 @@ theorem unionBound (hd : Disjoint I I') (hx : TagCondition I x) (hx' : TagCondit
     succIdentity hx'.1.1 e he h0
       (hOneLeMul_5 ▸ (singleIdentity_16 hx'.1.1).mono (subset_union_right.trans subset_union_left) hE),
     ← mul_add, ← mul_sub, ← sum_add_distrib, ← sum_sub_distrib, abs_mul, abs_of_pos (half_pos (valuePos_10 j))]
-  calc _ ≤ derivMemW j / 2 * ∑ α : Fin n, (e α.succ - e α.castSucc) * (C * (j + 1)) := by
+  calc _ ≤ dyadicScale j / 2 * ∑ α : Fin n, (e α.succ - e α.castSucc) * (C * (j + 1)) := by
         refine mul_le_mul_of_nonneg_left ((abs_sum_le_sum_abs _ _).trans (sum_le_sum fun α _ => ?_))
           (half_pos (valuePos_10 j)).le
         have hα : 0 < e α.succ := h0 ▸ he α.succ_pos
@@ -155,7 +155,7 @@ theorem unionBound (hd : Disjoint I I') (hx : TagCondition I x) (hx' : TagCondit
     _ = _ := by rw [← sum_mul]; ring
 
 theorem recGt_2 (I : Finset BinaryIndex) (j : ℕ) (x : PartitionPath BinaryIndex) (E : Finset ℝ) :
-    ImpCongrRightData (cMFieldProperties_3 I j x E) fun ω => Option.rec ω fun e => ω.lab (x e) where
+    ImpCongrRightData (sampleFamilyAtLevels I j x E) fun ω => Option.rec ω fun e => ω.lab (x e) where
   one _ := by classical exact ite_eq_left ⟨rfl, fun _ => rfl⟩
   zero _ _ h := by
     classical
@@ -167,7 +167,7 @@ theorem recGt_2 (I : Finset BinaryIndex) (j : ℕ) (x : PartitionPath BinaryInde
 theorem normIdentity_14 (a : ℝ) : ‖(!₂[a, 0] : EuclideanPlane)‖ = |a| := by
   simp [EuclideanSpace.norm_eq, Real.sqrt_sq_eq_abs]
 
-theorem mulBoundInProof_110 {R : ℝ} (hR : 0 ≤ R) (h : ∀ e ∈ E, |e| ≤ R) : (cMFieldProperties_3 I j x E).idealMembership ≤ R * derivMemW j := by
+theorem mulBoundInProof_110 {R : ℝ} (hR : 0 ≤ R) (h : ∀ e ∈ E, |e| ≤ R) : (sampleFamilyAtLevels I j x E).labelRadius ≤ R * dyadicScale j := by
   refine Real.iSup_le ?_ (mul_nonneg hR (valuePos_10 j).le)
   rintro (_ | e)
   · exact norm_zero.trans_le (mul_nonneg hR (valuePos_10 j).le)
@@ -176,46 +176,46 @@ theorem mulBoundInProof_110 {R : ℝ} (hR : 0 ≤ R) (h : ∀ e ∈ E, |e| ≤ R
     exact mul_le_mul_of_nonneg_right (h e e.2) (valuePos_10 j).le
 
 theorem tendstoGtAtTop_12 (I : Finset BinaryIndex) (x : PartitionPath BinaryIndex) :
-    Tendsto (fun j => (cMFieldProperties_2 I j x).idealMembership) atTop (𝓝 0) := by
+    Tendsto (fun j => (sampleFamily I j x).labelRadius) atTop (𝓝 0) := by
   have h := tendstoAtTop_2.const_mul (∑ e ∈ singleIdentity_5 x, |e|)
   rw [mul_zero] at h
-  exact squeeze_zero (fun j => mvPolynomialMatrix.valueNonneg_30 _) (fun j => mulBoundInProof_110 (sum_nonneg fun _ _ => abs_nonneg _)
+  exact squeeze_zero (fun j => PlanarTensorFamily.valueNonneg_30 _) (fun j => mulBoundInProof_110 (sum_nonneg fun _ _ => abs_nonneg _)
     fun e he => single_le_sum (f := fun e : ℝ => |e|) (fun _ _ => abs_nonneg _) he) h
 
-private theorem inlInProof_43 {e : mvPolynomialMatrix (UniformDyadicSample I j)} {ψ} (he : ImpCongrRightData e ψ) (hd : ∀ l, e.d l = 0) (hw : e.finsuppStrictBound = 0)
+private theorem inlInProof_43 {e : PlanarTensorFamily (UniformDyadicSample I j)} {ψ} (he : ImpCongrRightData e ψ) (hd : ∀ l, e.d l = 0) (hw : e.weightOffset = 0)
     (l₀ : e.L) (h₀ : ∀ ω ω', ψ ω l₀ = ψ ω' l₀ → ω = ω') : e.MvPolynomialLenData :=
   ⟨zXCondition_3 he (ImpCongrRightData.subInProof_9 _) (fun l => .inl (hd l)) (fun l _ _ h => by rw [h () (hd l).symm]) hw.le,
     zXCondition_3 (ImpCongrRightData.subInProof_9 _) he (fun _ => .inl rfl) (fun _ _ _ h => h₀ _ _ (h l₀ (hd l₀))) hw.ge⟩
 
-theorem aevalIff_13 : (cMFieldProperties_2 I j PartitionPath.zero).MvPolynomialLenData := by
+theorem aevalIff_13 : (sampleFamily I j PartitionPath.zero).MvPolynomialLenData := by
   refine inlInProof_43 (recGt_2 _ _ _ _) ?_ (neg_eq_zero.2 aevalIffEqZero_3) none fun _ _ h => h
   rintro (_ | ⟨e, he⟩)
   · rfl
   · simp [aevalIffEqEmpty] at he
 
-theorem eqvInProof_12 : (cMFieldProperties_2 I j x).matrixGeneralLinearGroup.Eqv (cMFieldProperties_2 I j x) := by
-  have hd : ∀ l, (cMFieldProperties_2 I j x).matrixGeneralLinearGroup.d l = (cMFieldProperties_2 I j x).d l := by
-    rintro (_ | e) <;> ext i <;> fin_cases i <;> simp [mvPolynomialMatrix.matrixGeneralLinearGroup, cMFieldProperties_2, cMFieldProperties_3, recInProof_2]
+theorem eqvInProof_12 : (sampleFamily I j x).reflectLabels.Eqv (sampleFamily I j x) := by
+  have hd : ∀ l, (sampleFamily I j x).reflectLabels.d l = (sampleFamily I j x).d l := by
+    rintro (_ | e) <;> ext i <;> fin_cases i <;> simp [PlanarTensorFamily.reflectLabels, sampleFamily, sampleFamilyAtLevels, recInProof_2]
   exact ⟨zXCondition_3 (recGt_2 _ _ _ _).matrixGeneralLinearGroup (recGt_2 _ _ _ _) (fun l => .inr ⟨l, (hd l).symm⟩)
       (fun l _ _ h => h l (hd l).symm) le_rfl,
     zXCondition_3 (recGt_2 _ _ _ _) (recGt_2 _ _ _ _).matrixGeneralLinearGroup (fun l => .inr ⟨l, hd l⟩) (fun l _ _ h => h l (hd l)) le_rfl⟩
 
-theorem eqvEvalIff (hx : x.IsFinitelySupportedFiltration) {y : ℝ} (hy : 0 ≤ y) : (cMFieldProperties_2 I j (aevalIffEvalIff x y)).Eqv ((cMFieldProperties_2 I j x).evalIff y) := by
+theorem eqvEvalIff (hx : x.IsFinitelySupportedFiltration) {y : ℝ} (hy : 0 ≤ y) : (sampleFamily I j (aevalIffEvalIff x y)).Eqv ((sampleFamily I j x).rescale y) := by
   rcases hy.eq_or_lt with rfl | hy
-  · have h : ((cMFieldProperties_2 I j x).evalIff 0).MvPolynomialLenData :=
+  · have h : ((sampleFamily I j x).rescale 0).MvPolynomialLenData :=
       inlInProof_43 ((recGt_2 _ _ _ _).evalIff 0) (fun l => zero_smul ℝ _) (zero_mul _) none fun _ _ h => h
     rw [aevalIffEvalIff, ite_eq_left le_rfl]
     exact ⟨aevalIff_13.1.trans h.2, h.1.trans aevalIff_13.2⟩
   rw [aevalIffEvalIff, ite_eq_right hy.not_ge]
-  have hw : (cMFieldProperties_2 I j (x.dilate y)).finsuppStrictBound = ((cMFieldProperties_2 I j x).evalIff y).finsuppStrictBound :=
+  have hw : (sampleFamily I j (x.dilate y)).weightOffset = ((sampleFamily I j x).rescale y).weightOffset :=
     (congrArg Neg.neg (evalIffEqMul_9 hy)).trans (mul_neg _ _).symm
   have hd : ∀ (e : singleIdentity_5 x) (e' : singleIdentity_5 (x.dilate y)), y * e = e' →
-      ((cMFieldProperties_2 I j x).evalIff y).d (some e) = (cMFieldProperties_2 I j (x.dilate y)).d (some e') := fun e e' h => by
+      ((sampleFamily I j x).rescale y).d (some e) = (sampleFamily I j (x.dilate y)).d (some e') := fun e e' h => by
     ext i
-    fin_cases i <;> simp [mvPolynomialMatrix.evalIff, cMFieldProperties_2, cMFieldProperties_3, ← h, mul_assoc]
+    fin_cases i <;> simp [PlanarTensorFamily.rescale, sampleFamily, sampleFamilyAtLevels, ← h, mul_assoc]
   have hx' : ∀ (e e' : ℝ), y * e = e' → x.dilate y e' = x e := fun e e' h => by
     rw [← h, PartitionPath.dilate, mul_div_cancel_left₀ _ hy.ne']
-  have h₀ : ((cMFieldProperties_2 I j x).evalIff y).d none = 0 := smul_zero y
+  have h₀ : ((sampleFamily I j x).rescale y).d none = 0 := smul_zero y
   have down : ∀ e' : singleIdentity_5 (x.dilate y), ∃ e : singleIdentity_5 x, y * e = e' := fun e' =>
     have h : y * (e' / y) = e' := mul_div_cancel₀ _ hy.ne'
     ⟨⟨e' / y, (evalIffIff_2 hx hy).1 (h.symm ▸ e'.2)⟩, h⟩

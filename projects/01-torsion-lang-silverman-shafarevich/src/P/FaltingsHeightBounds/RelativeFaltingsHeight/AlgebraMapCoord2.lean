@@ -220,7 +220,7 @@ public theorem algebraMapCoord_3 : ArithmeticAbelianHeightsCondition_174 := by
   · set u : Fin g → K'ˣ := fun j => Units.mk0 (x' j) (hxneImpl j) with hudef
     set P : K' := ∏ j, x' j with hPdef
     have hP0 : P ≠ 0 := Finset.prod_ne_zero_iff.2 fun j _ => hxneImpl j
-    have differentiableOnEqExp : exteriorPower.ιMulti K' g
+    have argumentInProof_397 : exteriorPower.ιMulti K' g
         (fun i => ((u i : K')⁻¹) • KaehlerDifferential.D L' K' (u i : K')) =
         P⁻¹ • exteriorPower.ιMulti K' g (fun j => KaehlerDifferential.D L' K' (x' j)) := by
       have := (exteriorPower.ιMulti K' g (M := Ω[K'⁄L'])).toMultilinearMap.map_smul_univ
@@ -232,7 +232,7 @@ public theorem algebraMapCoord_3 : ArithmeticAbelianHeightsCondition_174 := by
     have mulIdentity_19 : algebraMap L' K' (t ^ k) ≠ 0 := (map_ne_zero _).2 (pow_ne_zero _ ht0Impl)
     refine ⟨_, (t ^ k)⁻¹, inv_ne_zero (pow_ne_zero _ ht0Impl),
       ⟨1, fun _ => _, fun _ => u, fun _ => hk, ?_⟩, rfl⟩
-    rw [hform, Fin.sum_univ_one, differentiableOnEqExp, smul_smul, smul_smul, map_inv₀]
+    rw [hform, Fin.sum_univ_one, argumentInProof_397, smul_smul, smul_smul, map_inv₀]
     congr 1
     field_simp
   · obtain ⟨k, hk⟩ := hO2 (b * f'⁻¹)

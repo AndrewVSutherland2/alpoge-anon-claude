@@ -51,9 +51,9 @@ theorem submonoidEndBound_21 (hε : 0 < ε) :
 theorem toRealBound_4 (y : submonoidEnd_2 Λ M) (hε : 0 < ε) :
     ∃ δ > 0, ∀ x : submonoidEnd_2 Λ M, x.ringHomEqSupport ≠ ∞ → rankDistance x y ≤ δ → y.ringHomEqSupport.toReal ≤ x.ringHomEqSupport.toReal + ε := by
   by_contra! supportLeLog
-  choose x fin isOpenMemTarget lt using fun n : ℕ => supportLeLog (1 / (n + 1)) Nat.one_div_pos_of_nat
+  choose x fin argumentInProof_479 lt using fun n : ℕ => supportLeLog (1 / (n + 1)) Nat.one_div_pos_of_nat
   have le : y.ringHomEqSupport ≤ ENNReal.ofReal (y.ringHomEqSupport.toReal - ε) :=
-    submonoidEnd_2.cBound_2 x y _ (squeeze_zero (fun _ => valueNonneg_8 _ _) isOpenMemTarget tendsto_one_div_add_atTop_nhds_zero_nat)
+    submonoidEnd_2.cBound_2 x y _ (squeeze_zero (fun _ => valueNonneg_8 _ _) argumentInProof_479 tendsto_one_div_add_atTop_nhds_zero_nat)
       fun n => (ENNReal.le_ofReal_iff_toReal_le (fin n) (by linarith [lt n, ENNReal.toReal_nonneg (a := (x n).ringHomEqSupport)])).2
         (by linarith [lt n])
   have := ENNReal.toReal_le_of_le_ofReal (by linarith [lt 0, ENNReal.toReal_nonneg (a := (x 0).ringHomEqSupport)]) le
@@ -71,10 +71,10 @@ theorem addBound_366 (y : submonoidEnd_2 Λ M) (hε : 0 < ε) :
 
 theorem submonoidEndLeToReal (hx : x.ringHomEqSupport ≠ ∞) (hε : 0 < ε) : ∀ᶠ f in atTop, ∃ (𝔟 : SaturatedFamily M) (h : 𝔟.HasFiniteDegree),
     rankDistance (submonoidEnd_2.gen Λ f 𝔟 h) x ≤ ε ∧ 𝔟.degree / Λ.Q f ≤ x.ringHomEqSupport.toReal + ε := by
-  obtain ⟨f₀, -, 𝔟, isOpenMemTarget, torsionPoints⟩ := x.genEqAeval hx hε 0
+  obtain ⟨f₀, -, 𝔟, argumentInProof_479, torsionPoints⟩ := x.genEqAeval hx hε 0
   refine eventually_atTop.2 ⟨f₀, Nat.le_induction
-    ⟨𝔟, isOpenMemTarget.1, supCommInfCommEq x _ ▸ (submonoidEnd_2.iffSubBoundMonotone _ _ ε).2 isOpenMemTarget.2, torsionPoints⟩ ?_⟩
-  rintro f - ⟨𝔠, h, isOpenMemTarget, torsionPoints⟩
+    ⟨𝔟, argumentInProof_479.1, supCommInfCommEq x _ ▸ (submonoidEnd_2.iffSubBoundMonotone _ _ ε).2 argumentInProof_479.2, torsionPoints⟩ ?_⟩
+  rintro f - ⟨𝔠, h, argumentInProof_479, torsionPoints⟩
   refine ⟨𝔠.pull Λ, (𝔠.pullIdentity_2 Λ).2.1.2 h, by rwa [submonoidEnd_2.subfieldEqAlgebraMap], torsionPoints.trans_eq' ?_⟩
   have hq : (Λ.q : ℝ) ≠ 0 := Nat.cast_ne_zero.2 Λ.q_pos.ne'
   rw [(𝔠.pullIdentity_2 Λ).2.2, addEqMul_6, NNReal.coe_mul, NNReal.coe_natCast, mul_div_mul_left _ _ hq]
@@ -100,7 +100,7 @@ theorem addBound_420 (hx : x.ringHomEqSupport ≠ ∞) (hy : y.ringHomEqSupport 
   obtain ⟨δ₁, h₁, sup⟩ := addBound_366 N z (x ⊔ y) hε'
   obtain ⟨δ₂, h₂, inf⟩ := addBound_366 N z (x ⊓ y) hε'
   have hδ := half_pos (lt_min h₁ h₂)
-  obtain ⟨f, ⟨𝔟, h, isOpenMemTarget, low⟩, limInProof_3, h', valuationIff_2, optionEquivLeftNeAeval⟩ :=
+  obtain ⟨f, ⟨𝔟, h, argumentInProof_479, low⟩, limInProof_3, h', valuationIff_2, optionEquivLeftNeAeval⟩ :=
     ((submonoidEndLeAdd N z hx hε' hδ).and (submonoidEndLeAdd N z hy hε' hδ)).exists
   have evalBoundInProof := addBound_35 (submonoidEnd_2.gen Λ f 𝔟 h) x (submonoidEnd_2.gen Λ f limInProof_3 h') y
   rw [← submonoidEnd_2.genIdentity_8, ← submonoidEnd_2.genIdentity_2] at evalBoundInProof
@@ -114,11 +114,11 @@ theorem addBound_420 (hx : x.ringHomEqSupport ≠ ∞) (hy : y.ringHomEqSupport 
 theorem submonoidEndBound_13 {M' : FiniteMassSubmoduleSystem.{0} K} (d : FiniteMassSubmoduleSystem.LaxHom M M') (hx : x.ringHomEqSupport ≠ ∞) :
     submonoidEndToReal N z x ≤ submonoidEndToReal N (fun v => d.mapFiltration (z v)) (submonoidEnd_2.valueNonnegPolynomialLe d x) := by
   refine le_of_forall_pos_le_add fun ε hε => ?_
-  obtain ⟨δ, hδ, existsIdealWellFoundedGt⟩ := addBound_366 N (fun v => d.mapFiltration (z v)) (submonoidEnd_2.valueNonnegPolynomialLe d x) (half_pos hε)
-  obtain ⟨f, 𝔟, h, isOpenMemTarget, low⟩ := (submonoidEndLeAdd N z hx (half_pos hε) hδ).exists
+  obtain ⟨δ, hδ, argumentInProof_467⟩ := addBound_366 N (fun v => d.mapFiltration (z v)) (submonoidEnd_2.valueNonnegPolynomialLe d x) (half_pos hε)
+  obtain ⟨f, 𝔟, h, argumentInProof_479, low⟩ := (submonoidEndLeAdd N z hx (half_pos hε) hδ).exists
   have evalBoundInProof := subBound_4 (submonoidEnd_2.valueNonnegPolynomialLe (Λ := Λ) d).monotone (submonoidEnd_2.clsIdentitySubmonoidEndEq d) (submonoidEnd_2.gen Λ f 𝔟 h) x
   rw [submonoidEnd_2.genIdentity_15] at evalBoundInProof
-  linarith [existsIdealWellFoundedGt _ (submonoidEndDistinct f _ _) (evalBoundInProof.trans isOpenMemTarget), matrixIdentityDivLeDivOfNonnegLe Λ (N := N) d hz f h,
+  linarith [argumentInProof_467 _ (submonoidEndDistinct f _ _) (evalBoundInProof.trans argumentInProof_479), matrixIdentityDivLeDivOfNonnegLe Λ (N := N) d hz f h,
     submonoidEndBound_20 (Λ := Λ) N (fun v => d.mapFiltration (z v)) f (𝔟.tendstoIdentity_2 d h).1]
 end Bounded
 

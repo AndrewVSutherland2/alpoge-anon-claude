@@ -38,7 +38,7 @@ theorem submoduleBound_36 {n : ℕ} (𝔥 : Lie n) (T : Pt n) :
   | add x y _ _ hx hy => simpa [Matrix.mul_add, Matrix.add_mul] using add_mem hx hy
   | smul t x _ hx => simpa using Submodule.smul_mem _ t hx
 theorem tMemInter (b : MvPolynomialSubringCondition_2) {M : ℕ} {c₀ : ℝ} {𝒯 : Finset (Finset (toLexInProof g M))} (hg : ValuationCondition g M c₀ 𝒯) {𝔲 : Sub r} {D : distLeAdd g r M 𝔲}
-    {V : Set (Pt (g + r))} (hV : F.ClosedImpl (detEqUniv g r) D.isHomogeneousIdentity V) {Z : mvPowerSeries_2 g r M 𝔲} {T : Pt (g + r)} (hT : T ∈ detEqUniv g r)
+    {V : Set (Pt (g + r))} (hV : F.ClosedImpl (upperLeftSiegelDomain g r) D.isHomogeneousIdentity V) {Z : mvPowerSeries_2 g r M 𝔲} {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r)
     (h : ∀ P k, P.IsHomogeneous k → (∀ T ∈ V ∩ Z.Z, eval (co M T) P = 0) → eval (co M T) P = 0) : T ∈ V ∩ Z.Z := by
   obtain ⟨𝓕, u1, primrecGtUnpair⟩ := ((((b.conjInProof_4 g r M _ _ hg 𝔲 D).2.1 ⊤).2.1 V).1 hV).1
   refine ⟨primrecGtUnpair.ge ⟨hT, fun f hf => ?_⟩, hT, funext fun i => ?_⟩
@@ -50,10 +50,10 @@ theorem tMemInter (b : MvPolynomialSubringCondition_2) {M : ℕ} {c₀ : ℝ} {�
 
 theorem ballMembership_8 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (k : ConjData) (b : MvPolynomialSubringCondition_2) {M : ℕ} (M0 : 0 < M) {c₀ : ℝ} {𝒯 : Finset (Finset (toLexInProof g M))}
     (hg : ValuationCondition g M c₀ 𝒯) {𝔲 : Sub r} {D : distLeAdd g r M 𝔲} (ha : D.AlgImpl) {V : Set (Pt (g + r))}
-    (hV : F.ClosedImpl (detEqUniv g r) D.isHomogeneousIdentity V) (Z : mvPowerSeries_2 g r M 𝔲) (g₁ r₁ : ℕ) {c ε : ℝ} (hc : 0 < c) (hε : 0 < ε) (μ μ' : ℕ) :
+    (hV : F.ClosedImpl (upperLeftSiegelDomain g r) D.isHomogeneousIdentity V) (Z : mvPowerSeries_2 g r M 𝔲) (g₁ r₁ : ℕ) {c ε : ℝ} (hc : 0 < c) (hε : 0 < ε) (μ μ' : ℕ) :
     ∃ C : ℝ, ∀ s : Pt (g₁ + r₁), MorGtSubmoduleCondition c s → ∀ (k N : ℕ) (S : Finset (Pt (g + r))), 1 ≤ N →
-      (∀ p ∈ S, MorGtSubmoduleCondition c p ∧ p ∈ V ∩ Z.Z ∧ D.zilberPinkConjectureEqToL (D.aevalIdentity_2 p) = k ∧ ∃ 𝔥, IntegralIdentityLogCondition 𝔥 (boundedDegreeMembership s p) ∧ TotalDegreeCondition 𝔥 N ∧ bMemV (integralBound 𝔥) (boundedDegreeMembership s p) = μ ∧
-        rNeDistBound (integralBound 𝔥) (boundedDegreeMembership s p) = μ' ∧ ∀ T ∈ detEqUniv g r, IntegralIdentityLogCondition 𝔥 (boundedDegreeMembership s T) → T ∈ D.aevalIdentity_2 p) → C * (N : ℝ) ^ ε < S.card →
+      (∀ p ∈ S, MorGtSubmoduleCondition c p ∧ p ∈ V ∩ Z.Z ∧ D.algDim (D.aevalIdentity_2 p) = k ∧ ∃ 𝔥, IntegralIdentityLogCondition 𝔥 (boundedDegreeMembership s p) ∧ TotalDegreeCondition 𝔥 N ∧ bMemV (integralBound 𝔥) (boundedDegreeMembership s p) = μ ∧
+        rNeDistBound (integralBound 𝔥) (boundedDegreeMembership s p) = μ' ∧ ∀ T ∈ upperLeftSiegelDomain g r, IntegralIdentityLogCondition 𝔥 (boundedDegreeMembership s T) → T ∈ D.aevalIdentity_2 p) → C * (N : ℝ) ^ ε < S.card →
       ∃ T : ℂ → Pt (g + r), T 0 ∈ S ∧ MetricBallCondition_3 T ∧ (∀ t ∈ ball (0 : ℂ) 1, T t ∈ V ∩ Z.Z) ∧ (∃ t ∈ ball (0 : ℂ) 1, T t ≠ T 0) ∧
         ∀ 𝔩, SubSubmoduleCondition 𝔩 (T 0) → (∀ t ∈ ball (0 : ℂ) 1, T t ∈ submoduleSubmodule 𝔩 (T 0)) → MvPolynomialMetricCondition (1 + minpolyIdentity (𝔩 ⊓ lieInProof_2 𝔲 (T 0)) (T 0)) (existsNeZeroInjective T) := by
   classical
@@ -119,7 +119,7 @@ theorem ballMembership_8 (G : DomIntegralIdentityFinFaceData) (l : submoduleFram
   have z0 := mem_ball_self (x := (0 : ℂ)) one_pos
   clear addBound_2 ms finrankEqProd hC f1 f2 hf hδ b1Impl b3Impl y2 maxInProof h1 h2
   simp only [pr, Sum.forall, Sum.elim_inl, Sum.elim_inr, eval_X, Prod.forall] at ofNatCond htFinrankBound
-  obtain ⟨U', U, hValuationIdentity_137, valuationIdentity_8, valueEqZero_18, rfl, d1⟩ : ∃ U' U, OpensDifferentiableAtToMulData (existsNeZeroInjective U') ∧ OpensDifferentiableAtToMulData (existsNeZeroInjective U) ∧ U' 0 = s ∧ U 0 = p ∧
+  obtain ⟨U', U, hValuationIdentity_137, valuationIdentity_8, argumentInProof_441, rfl, d1⟩ : ∃ U' U, OpensDifferentiableAtToMulData (existsNeZeroInjective U') ∧ OpensDifferentiableAtToMulData (existsNeZeroInjective U) ∧ U' 0 = s ∧ U 0 = p ∧
       ∀ t ∈ ball (0 : ℂ) 1, T t = boundedDegreeMembership (U' t) (U t) :=
     ⟨fun t => (T t).submatrix (σ ∘ .inl) (σ ∘ .inl), fun t => (T t).submatrix (σ ∘ .inr) (σ ∘ .inr), fun x => c1.1 (_, _),
       fun x => c1.1 (_, _), by ext i j; simp [c3Impl, boundedDegreeMembership, σ], by ext i j; simp [c3Impl, boundedDegreeMembership, σ],
@@ -127,7 +127,7 @@ theorem ballMembership_8 (G : DomIntegralIdentityFinFaceData) (l : submoduleFram
   have d2 := fun t ht => ((l.lieCondition g₁ r₁ g r).1 (U' t) (U t)).1.1 (by rw [← d1 t ht]; exact c1.2 t ht)
   have d3 := fun t ht => f3Impl _ (d2 t ht).1 _ (d2 t ht).2 (by rw [← d1 t ht]; exact (htFinrankBound t ht).1)
   replace d1 : ∀ t ∈ ball (0 : ℂ) 1, T t = boundedDegreeMembership s (U t) := fun t ht => by
-    rw [d1 t ht, ballInProof_8 hValuationIdentity_137 (fun t ht => (d3 t ht).1) t ht, valueEqZero_18]
+    rw [d1 t ht, ballInProof_8 hValuationIdentity_137 (fun t ht => (d3 t ht).1) t ht, argumentInProof_441]
   refine ⟨U, hp, ⟨valuationIdentity_8, fun t ht => (d2 t ht).2⟩, fun t ht => tMemInter b hg hV (d2 t ht).2 (d3 t ht).2,
     ⟨t₀, dvdRflAlg, fun h => dvdRflMk (by rw [d1 t₀ dvdRflAlg, h])⟩, fun 𝔩 e1 e2 => finrankInProof_4 G c2 valuationIdentity_8 ofNatCond_2 (U := evalEqCoeff (𝔩 ⊓ lieInProof_2 𝔲 (U 0)) (U 0))
       fun Δ h => ?_⟩

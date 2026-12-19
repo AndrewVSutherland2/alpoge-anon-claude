@@ -10,7 +10,7 @@ noncomputable section
 namespace TorsionPoints.P.SubalgebraEndMatrixCondition
 open Matrix
 open SiegelModularVarieties (Pt matrixSymplecticGroup idealMvPowerSeries_2 pNeEval ofRealIdentity)
-open SiegelOptimalBounds (ContainsSpecialLinearImpl)
+open SiegelOptimalBounds (IsLarge)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 
 
@@ -209,7 +209,7 @@ theorem arithmeticActionInProof_22 {ι : Type} [Fintype ι] [DecidableEq ι] {h 
       _ = adjoinEqA ℝ b * -ofRealIdentity τ * adjoinEqA ℝ (γ⁻¹).1 := by simp only [Matrix.mul_neg, Matrix.neg_mul, Matrix.mul_assoc]
       _ = j * adjoinEqA ℝ (b * (γ⁻¹).1) := by rw [hb, mulIdentity_14, Matrix.mul_assoc]
 
-theorem sMemEval {h R X : ℕ} {τ : Pt h} (adj : OneTraceCondition) (num : PrimrecPrimrecRelCondition_2) (hR : ContainsSpecialLinearImpl R) (h4 : 4 * h ≤ R)
+theorem sMemEval {h R X : ℕ} {τ : Pt h} (adj : OneTraceCondition) (num : PrimrecPrimrecRelCondition_2) (hR : IsLarge R) (h4 : 4 * h ≤ R)
     (hτ : τ ∈ pNeEval h) (hc : TorsionPoints.Core τ X) : ∃ N ≤ finrankEqSubmodule 4 R X, (0 < N ∧ ∀ x : Matrix (idealMvPowerSeries_2 h) (idealMvPowerSeries_2 h) ℤ, ∃ y,
       adjoinEqA ℝ y * -ofRealIdentity τ = -ofRealIdentity τ * adjoinEqA ℝ y ∧
         ∀ z, adjoinEqA ℝ z * -ofRealIdentity τ = -ofRealIdentity τ * adjoinEqA ℝ z → ((N • x - y) * z).trace = 0) := by

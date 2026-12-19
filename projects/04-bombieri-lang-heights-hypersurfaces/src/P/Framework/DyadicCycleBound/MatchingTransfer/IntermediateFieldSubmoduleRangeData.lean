@@ -118,19 +118,19 @@ lemma elimEqInl_4 (h1 : ElimCondition A) (h4 : RangeRenamingElimCondition_2 IsOp
   ring
 
 lemma elimGt_20 (h0 : ElimActCondition A) (h1 : ElimCondition A) (h2 : CutOutInWeightElimCondition A) (h3 : RangeRenamingCutOutInWeightCondition IsOpenIsConnectedCondition γ) (h4 : RangeRenamingElimCondition_2 IsOpenIsConnectedCondition) (ν : matrixInProof_2 J submoduleSubmonoidEnd x → F)
-    (h : Bool) : CutOutInWeightImpl (Sum.elim (fun _ => false) fun q : Bool × J × addSubgroupInProof x w => q.1 == h)
+    (h : Bool) : SplitRankLeTwoPow (Sum.elim (fun _ => false) fun q : Bool × J × addSubgroupInProof x w => q.1 == h)
       (card J * (x * w) + 3 * card J * w + (x + 2) * γ + ∑ κ, mvPolynomialInProof_4 x w fun j => ν (.inr (.inl ((h, κ), j))))
       fun z : cutOutInWeightElim J submoduleSubmonoidEnd x w → F => ∑ a₁, ∑ a₂, adjoinEqTop ((fun q => Sum.elim (Sum.elim z a₁) a₂ (matrixAddSubgroup_2 q)) = ν) *
         (pImpl A IsOpenIsConnectedCondition (Sum.elim (Sum.elim z a₁) a₂) * PrImpl (rangeInclusion etaleLam em e (Sum.elim (Sum.elim z a₁) a₂))) := by
   by_cases n : ∃ z₀ : addSubgroupInProof_5 J submoduleSubmonoidEnd T x w → F, (fun q => z₀ (matrixAddSubgroup_2 q)) = ν ∧ pImpl A IsOpenIsConnectedCondition z₀ * PrImpl (rangeInclusion etaleLam em e z₀) ≠ 0
   swap
-  · refine CutOutInWeightImpl.aevalIff.congr fun z => sum_eq_zero fun a₁ _ => sum_eq_zero fun a₂ _ => by_contra fun o => ?_
+  · refine SplitRankLeTwoPow.aevalIff.congr fun z => sum_eq_zero fun a₁ _ => sum_eq_zero fun a₂ _ => by_contra fun o => ?_
     exact n ⟨_, prodIdentityIndep (left_ne_zero_of_mul o), right_ne_zero_of_mul o⟩
   obtain ⟨z₀, rfl, n⟩ := n
   have L := inlGtInr_2 IsOpenIsConnectedCondition etaleLam em e h1 n
-  have loc : CutOutInWeightImpl (Sum.elim (fun _ => false) fun q : Bool × J × addSubgroupInProof x w => q.1 == h) 0 fun z : cutOutInWeightElim J submoduleSubmonoidEnd x w → F =>
+  have loc : SplitRankLeTwoPow (Sum.elim (fun _ => false) fun q : Bool × J × addSubgroupInProof x w => q.1 == h) 0 fun z : cutOutInWeightElim J submoduleSubmonoidEnd x w → F =>
       adjoinEqTop ((fun j k => z (.inl (j, .inl k))) = fun j k => z₀ (.inl (.inl (.inl (j, .inl k))))) :=
-    CutOutInWeightImpl.detLog false fun y y' o => by simp only [fun i => o (.inl i) rfl]
+    SplitRankLeTwoPow.detLog false fun y y' o => by simp only [fun i => o (.inl i) rfl]
   exact ((loc.mul (cutOutInWeightEqCard h0 h2 h3 L.vandermondeEqProd L.ok L.eq (fun κ j => z₀ (.inr (.inl (κ, j, .inl (.inl true))))) h)).mono
     (zero_add _).le).congr (elimEqInl_4 IsOpenIsConnectedCondition etaleLam em e h1 h4 n)
 

@@ -40,7 +40,7 @@ private lemma oneLeLog_10 {ι : Type} [Fintype ι] (r : ι → ℚ) (S : Finset 
     rw [Ne, Finset.lcm_eq_zero_iff]; simp [Rat.den_ne_zero]
   have hn0Impl : 0 < n := Nat.pos_of_ne_zero (hLcmDistinct _)
   have hdvd : ∀ i, (r i).den ∣ n := fun i => Finset.dvd_lcm (Finset.mem_univ i)
-  have differentiableOnEqExp : Real.log n ≤ Fintype.card ι * B := by
+  have argumentInProof_397 : Real.log n ≤ Fintype.card ι * B := by
     have hle : n ≤ ∏ i, (r i).den :=
       Nat.le_of_dvd (Finset.prod_pos fun i _ => (r i).den_pos) (Finset.lcm_dvd_prod _ _)
     calc Real.log n ≤ Real.log ((∏ i, (r i).den : ℕ) : ℝ) :=
@@ -49,7 +49,7 @@ private lemma oneLeLog_10 {ι : Type} [Fintype ι] (r : ι → ℚ) (S : Finset 
           push_cast; rw [Real.log_prod]; intro i _; have := (r i).den_pos; positivity
       _ ≤ ∑ _i : ι, B := Finset.sum_le_sum fun i _ => (logLeLogHeight_6 _).trans (hB i)
       _ = _ := by simp
-  refine ⟨n, hn0Impl, ?_, differentiableOnEqExp, ?_⟩
+  refine ⟨n, hn0Impl, ?_, argumentInProof_397, ?_⟩
   · intro q hq
     have hp := hS q hq
     have key : ∀ s : Finset ι,
@@ -86,7 +86,7 @@ private lemma oneLeLog_10 {ι : Type} [Fintype ι] (r : ι → ℚ) (S : Finset 
           ≤ Real.log (n * max 1 |(r i : ℝ)|) := Real.log_le_log (by positivity) hmax
         _ = Real.log n + Real.log (max 1 |(r i : ℝ)|) := by
             rw [Real.log_mul (by positivity) (by positivity)]
-        _ ≤ Fintype.card ι * B + B := add_le_add differentiableOnEqExp ((logLeLogHeight_2 _).trans (hB i))
+        _ ≤ Fintype.card ι * B + B := add_le_add argumentInProof_397 ((logLeLogHeight_2 _).trans (hB i))
         _ = _ := by ring
 
 private lemma padicValNatLeM {q : ℕ} [hq : Fact q.Prime] {r : ℚ} {m : ℕ}

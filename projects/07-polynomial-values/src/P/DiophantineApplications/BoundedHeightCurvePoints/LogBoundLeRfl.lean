@@ -27,37 +27,37 @@ private theorem logLeHeight_2 {L : Type} [Field L] [NumberField L] (w : Infinite
   rw [map_inv₀, log_inv, logHeight₁_inv] at this
   linarith
 
-private theorem logBound_5 {G : ℕ → ℕ} (h : ValuationCondition G) (n : ℕ) :
+private theorem logBound_5 {G : ℕ → ℕ} (h : IsGrowthFunction G) (n : ℕ) :
     (n + 2) * (n + 2) * (2 * (n + 1)) * 10 ^ 4 * 9 ^ (n + G (4 * (n + 1) * (n + 4) ^ 3) + 1) *
       (G (4 * (n + 1) * (n + 4) ^ 3) + 1) ≤ G^[12] n := by
   have c : ∀ m ≤ 10 ^ 9, m ≤ G^[3] n := fun m hm => hm.trans (h.powBoundInProof_54 n)
-  have n₃ : n ≤ G^[3] n := h.bLePow 3 n
-  have n₁ : n + 1 ≤ G^[4] n := h.add_memInProof n₃ (c 1 (by norm_num))
-  have n₂ : n + 2 ≤ G^[4] n := h.add_memInProof n₃ (c 2 (by norm_num))
-  have n₄ : n + 4 ≤ G^[4] n := h.add_memInProof n₃ (c 4 (by norm_num))
-  have p₃ : (n + 4) ^ 3 ≤ G^[5] n := h.derivIdealSheafIterate_pow_le n₄ (h.up (c 3 (by norm_num)) (by norm_num))
-  have m₄ : 4 * (n + 1) ≤ G^[5] n := h.mulLeMax (h.up (c 4 (by norm_num)) (by norm_num)) n₁
-  have hg : 4 * (n + 1) * (n + 4) ^ 3 ≤ G^[6] n := h.mulLeMax m₄ p₃
+  have n₃ : n ≤ G^[3] n := h.le_iterate 3 n
+  have n₁ : n + 1 ≤ G^[4] n := h.add_le_iterate_succ n₃ (c 1 (by norm_num))
+  have n₂ : n + 2 ≤ G^[4] n := h.add_le_iterate_succ n₃ (c 2 (by norm_num))
+  have n₄ : n + 4 ≤ G^[4] n := h.add_le_iterate_succ n₃ (c 4 (by norm_num))
+  have p₃ : (n + 4) ^ 3 ≤ G^[5] n := h.pow_le_iterate_succ n₄ (h.up (c 3 (by norm_num)) (by norm_num))
+  have m₄ : 4 * (n + 1) ≤ G^[5] n := h.mul_le_iterate_succ (h.up (c 4 (by norm_num)) (by norm_num)) n₁
+  have hg : 4 * (n + 1) * (n + 4) ^ 3 ≤ G^[6] n := h.mul_le_iterate_succ m₄ p₃
   have hFInProof : G (4 * (n + 1) * (n + 4) ^ 3) ≤ G^[7] n := h.powBoundInProof_4 hg
   have hC : n + G (4 * (n + 1) * (n + 4) ^ 3) + 1 ≤ G^[9] n :=
-    h.add_memInProof (h.add_memInProof (h.up n₃ (by norm_num)) hFInProof) (h.up (c 1 (by norm_num)) (by norm_num))
+    h.add_le_iterate_succ (h.add_le_iterate_succ (h.up n₃ (by norm_num)) hFInProof) (h.up (c 1 (by norm_num)) (by norm_num))
   have h₉ : 9 ^ (n + G (4 * (n + 1) * (n + 4) ^ 3) + 1) ≤ G^[10] n :=
-    h.derivIdealSheafIterate_pow_le (h.up (c 9 (by norm_num)) (by norm_num)) hC
-  have hM : G (4 * (n + 1) * (n + 4) ^ 3) + 1 ≤ G^[8] n := h.add_memInProof hFInProof (h.up (c 1 (by norm_num)) (by norm_num))
-  have a₁ : (n + 2) * (n + 2) ≤ G^[5] n := h.mulLeMax n₂ n₂
+    h.pow_le_iterate_succ (h.up (c 9 (by norm_num)) (by norm_num)) hC
+  have hM : G (4 * (n + 1) * (n + 4) ^ 3) + 1 ≤ G^[8] n := h.add_le_iterate_succ hFInProof (h.up (c 1 (by norm_num)) (by norm_num))
+  have a₁ : (n + 2) * (n + 2) ≤ G^[5] n := h.mul_le_iterate_succ n₂ n₂
   have a₂ : (n + 2) * (n + 2) * (2 * (n + 1)) ≤ G^[6] n :=
-    h.mulLeMax a₁ (h.mulLeMax (h.up (c 2 (by norm_num)) (by norm_num)) n₁)
+    h.mul_le_iterate_succ a₁ (h.mul_le_iterate_succ (h.up (c 2 (by norm_num)) (by norm_num)) n₁)
   have a₃ : (n + 2) * (n + 2) * (2 * (n + 1)) * 10 ^ 4 ≤ G^[7] n :=
-    h.mulLeMax a₂ (h.up (c (10 ^ 4) (by norm_num)) (by norm_num))
-  have a₄ := h.mulLeMax (h.up a₃ (by norm_num : 7 ≤ 10)) h₉
-  exact h.mulLeMax (h.up a₄ le_rfl) (h.up hM (by norm_num : 8 ≤ 11))
+    h.mul_le_iterate_succ a₂ (h.up (c (10 ^ 4) (by norm_num)) (by norm_num))
+  have a₄ := h.mul_le_iterate_succ (h.up a₃ (by norm_num : 7 ≤ 10)) h₉
+  exact h.mul_le_iterate_succ (h.up a₄ le_rfl) (h.up hM (by norm_num : 8 ≤ 11))
 
 
 theorem logBoundLeRfl (cells : TopIntSmulSubData) (G G' : ℕ → ℕ) (hG : Lift G G') (posLogNonneg_2 : NumberFieldIntermediateField G)
     (cell : NumberFieldInfinitePlaceCondition_23 G) : NumberFieldLogHeightCondition_10 G' := by
   intro k n J L _ _ ρ z X hk hL hJImpl hρ hAckBoundEqMulLeOfLeOneLeft hzJ hX
   classical
-  have hK := (logBound_5 hG.1 n).trans ((hG.1.powLeSize (by norm_num : 12 ≤ 99) le_rfl).trans (hG.2 n))
+  have hK := (logBound_5 hG.1 n).trans ((hG.1.iterate_mono (by norm_num : 12 ≤ 99) le_rfl).trans (hG.2 n))
   set g : ℕ := 4 * (n + 1) * (n + 4) ^ 3 with hg
   set C : ℕ := n + G g + 1 with hC
   set θ : ℝ := exp (-(C + J / (4 * (n + 1)))) with hθ
@@ -70,13 +70,13 @@ theorem logBoundLeRfl (cells : TopIntSmulSubData) (G G' : ℕ → ℕ) (hG : Lif
     linarith)
   have hLogIdentity_197 : log θ = -(C + J / (4 * (n + 1))) := log_exp _
   obtain ⟨w⟩ := (inferInstance : Nonempty (InfinitePlace L))
-  choose isOpenMemTarget valuationAlgebraMap_5 using fun x : L => Finite.exists_min fun a => w (x - aevalIdentity_13 ρ a)
+  choose argumentInProof_479 valuationAlgebraMap_5 using fun x : L => Finite.exists_min fun a => w (x - aevalIdentity_13 ρ a)
   have oneLeExpExp : ∀ a, logHeight₁ (aevalIdentity_13 ρ a) ≤ J := by
     intro a
     cases a using Fin.cases with
     | zero => simp only [aevalIdentity_13, Fin.cons_zero, logHeight₁_zero]; linarith
     | succ j => simpa only [aevalIdentity_13, Fin.cons_succ] using hAckBoundEqMulLeOfLeOneLeft j
-  have hSLeUniv : ∀ a, (({x ∈ X | isOpenMemTarget x = a}.card : ℕ) : ℝ) ≤ 10 ^ 4 * R / θ ^ 2 * ((G g + 1 : ℕ) : ℝ) := by
+  have hSLeUniv : ∀ a, (({x ∈ X | argumentInProof_479 x = a}.card : ℕ) : ℝ) ≤ 10 ^ 4 * R / θ ^ 2 * ((G g + 1 : ℕ) : ℝ) := by
     intro a
     refine cells L _ (fun x => w.embedding (x - aevalIdentity_13 ρ a)) R θ (G g + 1) ?_ hExpPosIdentity_5 hFinrankEqLeAbsSelf ?_ ?_
     · have : (1 : ℝ) ≤ n + 2 := by linarith [(Nat.cast_nonneg n : (0 : ℝ) ≤ n)]
@@ -125,7 +125,7 @@ theorem logBoundLeRfl (cells : TopIntSmulSubData) (G G' : ℕ → ℕ) (hG : Lif
     have : 0 ≤ R := by rw [hR]; positivity
     positivity
   have hsum : (X.card : ℝ) ≤ (n + 2) * (10 ^ 4 * R / θ ^ 2 * ((G g + 1 : ℕ) : ℝ)) := by
-    rw [Finset.card_eq_sum_card_fiberwise (f := isOpenMemTarget) (t := Finset.univ) (fun _ _ => Finset.mem_univ _), Nat.cast_sum]
+    rw [Finset.card_eq_sum_card_fiberwise (f := argumentInProof_479) (t := Finset.univ) (fun _ _ => Finset.mem_univ _), Nat.cast_sum]
     refine (Finset.sum_le_sum fun a _ => hSLeUniv a).trans ?_
     rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
     push_cast

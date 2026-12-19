@@ -39,7 +39,7 @@ private theorem mvPolynomialEqAeval_5 {n κ E A : Type} [CommRing E] [CommRing A
   funext j
   rcases j with l | i <;> simp
 
-theorem exceptionalNeZero {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : BallEtaleSizedIteratesData G) (errInProof_16 : MvPolynomialTotalDegreeCondition_14 G) (S : UltrafilterTendstoTendstoCharZero) {g m : ℕ}
+theorem exceptionalNeZero {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hT : BallEtaleSizedIteratesData G) (errInProof_16 : MvPolynomialTotalDegreeCondition_14 G) (S : UltrafilterTendstoTendstoCharZero) {g m : ℕ}
     (hgm : g ≤ m) (hr : S.r + 1 ≤ m) {K₀ : Type} [Field K₀] [Algebra S.k K₀] [Algebra S.E K₀]
     [IsScalarTower S.k S.E K₀] {Z : S.G.Point K₀} {finiteIndexInProof_14 : Fin (S.r + 1)} {ζ : Fin (S.r + 1) → K₀}
     {T₀ : Finset (Fin (S.r + 1))} (hZImpl : S.AlgebraicIndependentAlgOfSize_2 g Z finiteIndexInProof_14 ζ T₀) {κ : Type} (c : κ → S.E)

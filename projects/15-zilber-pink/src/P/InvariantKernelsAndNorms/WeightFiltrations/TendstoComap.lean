@@ -1,4 +1,4 @@
-import P.InvariantKernelsAndNorms.WeightFiltrations.TrdegGeneralTypeCondition
+import P.InvariantKernelsAndNorms.WeightFiltrations.ComplexifiedQuadraticValue
 import P.InvariantKernelsAndNorms.WeightFiltrations.SpanIdentityMatrix
 
 set_option autoImplicit false
@@ -19,11 +19,11 @@ theorem mulEqSubring (u : CardMatrixConditionCondition) (algebraMapInProof_10 : 
   obtain ⟨c₃, -, ry⟩ := mvPolynomialEqLam n
   obtain ⟨c₀, u⟩ := u n
   obtain ⟨c, u⟩ := u (c₂ + (c₃ + 4)) n
-  refine ⟨c, fun D X l s d Γ Y t B k κ f v a tt ⟨q, q0, q1Impl, totalDegreeIffEval⟩ mvPolynomialInProof hf b y m oneLtValuation => ?_⟩
+  refine ⟨c, fun D X l s d Γ Y t B k κ f v a tt ⟨q, q0, q1Impl, argumentInProof_518⟩ mvPolynomialInProof hf b y m oneLtValuation => ?_⟩
   obtain ⟨𝒯, -, u⟩ := u D (X + Y + B + k + κ) l s (d.trans (by exact_mod_cast (by omega : X ≤ X + Y + B + k + κ))) l
   obtain ⟨T, -, t1, t2, x, h, S⟩ := u y m.1
   have r := subringMatrix_3 a
-  have natDegreeLeIffCoeffEqZeroCoeffEq : DenMatrixCondition T t := ⟨q, q0, by omega, totalDegreeIffEval⟩
+  have natDegreeLeIffCoeffEqZeroCoeffEq : DenMatrixCondition T t := ⟨q, q0, by omega, argumentInProof_518⟩
   have e := matrixEqH (by omega) S r.1 natDegreeLeIffCoeffEqZeroCoeffEq m.2
   obtain ⟨P, b', ψ, -, K, eyImpl⟩ := elimEqInl S
   have ex : matrixInProof_6 t *ᵥ x = x := by
@@ -46,7 +46,7 @@ theorem mulEqSubring (u : CardMatrixConditionCondition) (algebraMapInProof_10 : 
       cardEqT D (β z) * ‖D.castGt (G a' (Pi.single j 1) z) y‖ ^ 2 = p z.im * cardEqT D y := fun z h => by rw [singleEqSubringExt]; exact primrecGtPair z h
   clear algebraMapInProof_10 ry u
   obtain ⟨γ, g1, continuousLinearMapInProof⟩ := powLeLam_2 a' j
-  obtain ⟨w, finsuppStrictBound, w1Impl, w2Impl, submoduleExpSym⟩ := Subgroup.exists_pow_mem_of_relIndex_ne_zero v.2.1.ne' g1
+  obtain ⟨w, argumentInProof_399, w1Impl, w2Impl, submoduleExpSym⟩ := Subgroup.exists_pow_mem_of_relIndex_ne_zero v.2.1.ne' g1
   have cm : ∀ z, Commute ((matrixInProof_6 t).map ofReal) (G a' (Pi.single j 1) z) := fun z => by
     have k : Commute ((matrixInProof_6 t).map ofReal) (D.ofRealIdentity_2 (cardIdentity_2 (a'.N j))) := by
       rw [Commute, SemiconjBy, N.AddEqOfEqSubTransposePowTheory.comapIdentityEqOfRealHom_2, ← ofRealIdentity_4, ← ofRealIdentity_4, r.1.2, show matrixInProof_6 t *ᵥ _ = _ from n1]

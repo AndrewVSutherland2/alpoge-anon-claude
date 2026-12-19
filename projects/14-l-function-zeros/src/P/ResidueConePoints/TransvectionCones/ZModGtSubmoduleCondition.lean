@@ -1,7 +1,7 @@
 module
 
 public import P.ResidueConePoints.TransvectionCones.SubmoduleZMod
-public import P.GaloisReductionEstimates.RationalPointHeights.SubmoduleZMod
+public import P.GaloisReductionEstimates.RationalPointHeights.ValLift
 public import P.GaloisPrimeEstimates.PrimeFamilies.LamMatrix
 public import P.GaloisPrimeEstimates.PrimeDigitElements.ToFunInr
 public import P.ResidueConePoints.TransvectionCones.AlgebraicIndependentAlgebraic
@@ -15,13 +15,13 @@ noncomputable section
 
 namespace ArtinLSeries.GaloisConjugateShifts.BijectiveChooseEqZeroOfLtTheory.SubmoduleCondition_2
 
-open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.GaloisConjugateShifts ArtinLSeries.GaloisConjugateShifts.BijectiveChooseEqZeroOfLtTheory
+open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.GaloisConjugateShifts ArtinLSeries.GaloisConjugateShifts.BijectiveChooseEqZeroOfLtTheory
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 theorem zModGtSubmoduleCondition {w : PairMemDomUpperData L} {ω : TotalDegreeRegularCondition} {S G : ℝ} (hreg : w.UltrafilterFilterAtTopUniformOnData ω S G) {n r : ℕ} {κ : Type}
     [Fintype κ] [DecidableEq κ] {q₂ q₃ m : ℕ} [NeZero q₂] [NeZero q₃] [NeZero m] (hValueNonneg_42 : q₃ = q₂ * m)
-    (hbig : ContainsSpecialLinearImpl ω S n q₂) (hm : (4 : ℝ) ^ r * S ^ 30 ≤ m)
+    (hbig : PrimePowersLe ω S n q₂) (hm : (4 : ℝ) ^ r * S ^ 30 ≤ m)
     (finiteIndexInProof_34 : MatrixPosCardBitsData ω S n fun _ : κ × Fin (r + 1) × w.D => q₃) (v : ℤ) (hvImpl : 1 ≤ v ∧ v ≤ 3)
     (Z : κ × Fin (r + 1) → MixedSampleSpace → expIdentity w.D q₂) (U : κ × Fin (r + 1) → MixedSampleSpace → expIdentity w.D m)
     (hZU : IsUniformLocal (pairVariables (fun o ν => Z ν o) fun o ν => U ν o)) {P : Nat.Primes} (hP : P ∈ ω.S) :
@@ -144,16 +144,16 @@ theorem zModGtSubmoduleCondition {w : PairMemDomUpperData L} {ω : TotalDegreeRe
         rfl
       have hlift := congrFun (zModEqMulVec_2 (q₂ * m) g (W b ι o)) i
       have hvalImpl : ArithmeticProofFramework.ResidueGeometry.lieLeNorm (submoduleZMod_71 w q₂ m (q₂ * m) v Z U (b, i, ι)) o =
-          (g.mulVec (artinLSeries_25 (W b ι o)) - ((q₂ * m : ℕ) : ℤ) • mulVecCast (q₂ * m) g (W b ι o)) i := by
+          (g.mulVec (valLift (W b ι o)) - ((q₂ * m : ℕ) : ℤ) • mulVecCast (q₂ * m) g (W b ι o)) i := by
         rw [← hlift]
-        simp only [ArithmeticProofFramework.ResidueGeometry.lieLeNorm, artinLSeries_25, hX]
+        simp only [ArithmeticProofFramework.ResidueGeometry.lieLeNorm, valLift, hX]
       have hAlgebraMapCoeff : ∀ l, ((W b ι o l).val : ℤ) = ((Z (b, l) o ι).val : ℤ) + (q₂ : ℤ) * ((U (b, l) o ι).val : ℤ) := by
         intro l
         simp only [W]
         rw [MeasureRealBiUnionFinsetLeValNatTheory.addIdentity_297]
         push_cast
         ring
-      simp only [submoduleInProof_2, hvalImpl, hcar, Pi.sub_apply, Pi.smul_apply, smul_eq_mul, Matrix.mulVec, dotProduct, artinLSeries_25, hAlgebraMapCoeff]
+      simp only [submoduleInProof_2, hvalImpl, hcar, Pi.sub_apply, Pi.smul_apply, smul_eq_mul, Matrix.mulVec, dotProduct, valLift, hAlgebraMapCoeff]
       have key := MeasureRealBiUnionFinsetLeValNatTheory.zModIdentity_187 (N := (P : ℕ) ^ n) (fun l => g i l) (fun l => ((Z (b, l) o ι).val : ℤ))
         (fun l => ((E₀ (b, l, ι) o).val : ℤ)) (fun l => ((U (b, l) o ι).val : ℤ))
         (fun l => ((Q₀ (b, l, ι) o : ℕ) : ℤ)) (fun l => E₀ (b, l, ι) o) (fun l => by simp) (fun l => hz l) (q₂ : ℤ)
@@ -190,7 +190,7 @@ theorem zModGtSubmoduleCondition {w : PairMemDomUpperData L} {ω : TotalDegreeRe
         have h4 : (0 : ℝ) < 4 ^ r := by positivity
         push_cast
         nlinarith
-      have differentiableOnEqExp : (r : ℝ) * Real.log 4 ≤ S := by
+      have argumentInProof_397 : (r : ℝ) * Real.log 4 ≤ S := by
         rw [← Real.log_pow]
         exact le_trans (Real.log_le_log (by positivity) hltInProof_2) hf
       have hltInProof : (1.38 : ℝ) ≤ Real.log 4 := by
@@ -235,10 +235,10 @@ theorem zModGtSubmoduleCondition {w : PairMemDomUpperData L} {ω : TotalDegreeRe
               mul_one]
     have e3Impl : S⁻¹ ^ 79 + 4 * S⁻¹ ^ 28 ≤ S⁻¹ ^ 20 := by
       have hMulLeMulOfNonnegLeftIdentity_5 : S⁻¹ ^ 59 ≤ 1 := pow_le_one₀ ht0Impl.le (by linarith)
-      have memComplSingletonIff : 0 ≤ S⁻¹ ^ 20 := by positivity
+      have argumentInProof_436 : 0 ≤ S⁻¹ ^ 20 := by positivity
       calc S⁻¹ ^ 79 + 4 * S⁻¹ ^ 28 = S⁻¹ ^ 20 * (S⁻¹ ^ 59 + 4 * S⁻¹ ^ 8) := by ring
         _ ≤ S⁻¹ ^ 20 * 1 := by
-            apply mul_le_mul_of_nonneg_left _ memComplSingletonIff
+            apply mul_le_mul_of_nonneg_left _ argumentInProof_436
             have hPowEqPowLeOfLeOne_4 : S⁻¹ ^ 59 ≤ S⁻¹ := pow_le_of_le_one ht0Impl.le (by linarith) (by norm_num)
             have hPowEqOnePow : S⁻¹ ^ 8 ≤ S⁻¹ := pow_le_of_le_one ht0Impl.le (by linarith) (by norm_num)
             linarith

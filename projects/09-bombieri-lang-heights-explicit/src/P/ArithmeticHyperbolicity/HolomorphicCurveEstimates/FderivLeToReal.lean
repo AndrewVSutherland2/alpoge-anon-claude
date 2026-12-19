@@ -480,7 +480,7 @@ theorem fderivLeToReal (hW : SpaceContDiffCondition) {Ω : Set (Space n)} (mvPow
       rw [hinner, norm_mul, Complex.norm_conj, Complex.norm_real, Real.norm_eq_abs,
         abs_of_pos (Real.exp_pos _)]
       obtain ⟨hF0, hHcomapEq_2⟩ := hcomapEq y hIntermediateFieldEqBy
-      obtain ⟨hAlgebraMapNeZero, hdb⟩ := hHcomapEq_2 (α' y)
+      obtain ⟨argumentInProof_405, hdb⟩ := hHcomapEq_2 (α' y)
       have h1 : ‖fderivInProof_2 g y (α' y)‖ ≤ Real.sqrt (F y * fderivInProof φ₀ y (α' y)) := Real.le_sqrt_of_sq_le hdb
       have hex : Real.exp (-(φ y - 2 * ψ y)) * Real.exp (-φ y) = Real.exp (-(w₂ y)) ^ 2 := by
         rw [sq, ← Real.exp_add, ← Real.exp_add]
@@ -491,12 +491,12 @@ theorem fderivLeToReal (hW : SpaceContDiffCondition) {Ω : Set (Space n)} (mvPow
         simp only [hAEqAdd_2, hCEqAdd]
         linear_combination (F y * fderivInProof φ₀ y (α' y)) * hex
       rw [← Real.sqrt_mul (mul_nonneg hF0 (Real.exp_pos _).le), hac,
-        Real.sqrt_mul (mul_nonneg hF0 hAlgebraMapNeZero), Real.sqrt_sq (Real.exp_pos _).le, mul_comm]
+        Real.sqrt_mul (mul_nonneg hF0 argumentInProof_405), Real.sqrt_sq (Real.exp_pos _).le, mul_comm]
       exact mul_le_mul_of_nonneg_right h1 (Real.exp_pos _).le
     have hexpImpl : ∀ u : Space n → ℝ, ContinuousOn u Ω →
         AEStronglyMeasurable (fun y => Real.exp (u y)) (volume.restrict Ω) := fun u hu =>
       (Real.continuous_exp.comp_continuousOn hu).aestronglyMeasurable measurableSetInProof_36
-    have charZeroSubEqZero : AEMeasurable (fun y => ENNReal.ofReal (Real.sqrt (a y))) (volume.restrict Ω) :=
+    have argumentInProof_395 : AEMeasurable (fun y => ENNReal.ofReal (Real.sqrt (a y))) (volume.restrict Ω) :=
       ENNReal.measurable_ofReal.comp_aemeasurable (Real.continuous_sqrt.measurable.comp_aemeasurable
         ((hFc.aestronglyMeasurable measurableSetInProof_36).mul (hexpImpl _ hφ₁.neg)).aemeasurable)
     have hL2 : ContinuousOn (fun y => fderiv ℝ (fderiv ℝ φ₀) y) Ω :=
@@ -517,7 +517,7 @@ theorem fderivLeToReal (hW : SpaceContDiffCondition) {Ω : Set (Space n)} (mvPow
           Real.sq_sqrt hx]
       · rw [Real.sqrt_eq_zero'.2 hx, ENNReal.ofReal_zero, ENNReal.ofReal_of_nonpos hx,
           ENNReal.zero_rpow_of_pos (by norm_num)]
-    have hH := ENNReal.lintegral_mul_le_Lp_mul_Lq (volume.restrict Ω) Real.HolderConjugate.two_two charZeroSubEqZero hmcImpl
+    have hH := ENNReal.lintegral_mul_le_Lp_mul_Lq (volume.restrict Ω) Real.HolderConjugate.two_two argumentInProof_395 hmcImpl
     simp only [Pi.mul_apply, hsq] at hH
     have hOneBound_24 : ‖⟪CastGtMulMemCondition, A'⟫_ℂ‖ₑ ≤ (eNNRealLeMetric Ω F (φ - 2 • ψ)) ^ (1 / (2 : ℝ)) *
         (∫⁻ y in Ω, ENNReal.ofReal (fderivInProof φ₀ y (α' y) * Real.exp (-φ y))) ^ (1 / (2 : ℝ)) := by

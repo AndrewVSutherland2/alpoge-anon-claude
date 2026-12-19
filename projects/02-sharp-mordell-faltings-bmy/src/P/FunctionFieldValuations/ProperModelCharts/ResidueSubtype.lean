@@ -70,7 +70,7 @@ theorem valuationIff_15 {F : Type} [Field F] (U : ValuationSubring F) {x : F} (h
 theorem uMembership_15 {F : Type} [Field F] (U : ValuationSubring F) {x : F} (h : U.valuation x = 1) : x⁻¹ ∈ U :=
   (U.valuation_le_one_iff _).1 (by simp [h])
 
-theorem subEqSubmoduleSystem (h : AckGtProjectiveData) (hW : ∀ q : ℚ, (q : K) ∈ W) {φ : L} (hV : V ∈ isReducedCompleteOrthogonal W φ)
+theorem exists_integralClosure_lift (h : AckGtProjectiveData) (hW : ∀ q : ℚ, (q : K) ∈ W) {φ : L} (hV : V ∈ isReducedCompleteOrthogonal W φ)
     (cs : Finset (EtaleCoordinates K L m)) (hc : ∀ c ∈ cs, c.φ = φ ∧ c.ValuationCondition W.toSubring Q ∧ c.z ∈ subringInProof_23 W.toSubring φ ∧
       subringInProof_23 W.toSubring φ ≤ c.ring W.toSubring ∧ c.IsSmoothInProof W.toSubring) (β : EtaleCoordinates K L m → L)
     (hβ : ∀ c, β c ∈ subringInProof_23 W.toSubring φ) (sum : ∑ c ∈ cs, β c * c.val c.h = 1) {y : V.AlgebraicClosureMvPolynomialCarrier}
@@ -119,14 +119,14 @@ theorem subEqSubmoduleSystem (h : AckGtProjectiveData) (hW : ∀ q : ℚ, (q : K
   have cUImpl : c.ring W.toSubring ≤ U.toSubring := genLeDetLog (fun a m => hUBound (cBImpl a m)) (hUBound subtypeCodRestrict_2) (hUBound onePoint_3)
     (uMembership_15 U ((valuationIff_15 U (hUBound hB)).2 hh))
   obtain ⟨G, hG⟩ := mapRingHomEqG_2 c.G fun i j => (g.coeff i j).1
-  have zMod_7 := fun p => (aevalAevalIdentity_6 V (le subtypeCodRestrict_2) (le onePoint_3) p).2
+  have argumentInProof_525 := fun p => (aevalAevalIdentity_6 V (le subtypeCodRestrict_2) (le onePoint_3) p).2
   have powBoundInProof_77 : ∀ p : W[X][Y], c.val (p.map (mapRingHom W.subtype)) ∈ subringInProof_23 W.toSubring c.φ := fun p =>
     aevalAevalMemGen cBImpl subtypeCodRestrict_2 onePoint_3 fun i j => by simp
   have t' := (mv _).1 hV
   have : V.polynomialIdentity (s * y) / V.polynomialIdentity s ∈ submoduleRatFunc_2 A P := by
     refine smoothDetLog P A hP isAdicCompleteIdeal_2 (submoduleValuationSubring subtypeCodRestrict_2) (submoduleValuationSubring onePoint_3) t' (G := G.map (mapRingHom (residue W))) ?_ ?_ ?_ (submoduleValuationSubring hsy) (submoduleValuationSubring hs) ?_
-    · rw [← zMod_7, hG]; exact (congrArg V.polynomialIdentity g.root).trans V.polynomialIdentityEqZero
-    · rw [arithmeticEq_11, mapRingHomIdentity_21, derivative_map, ← zMod_7, ← zMod_7]
+    · rw [← argumentInProof_525, hG]; exact (congrArg V.polynomialIdentity g.root).trans V.polynomialIdentityEqZero
+    · rw [arithmeticEq_11, mapRingHomIdentity_21, derivative_map, ← argumentInProof_525, ← argumentInProof_525]
       rw [← hG, arithmeticEq_11, mapRingHomIdentity_21, derivative_map] at smImpl
       by_contra! e
       have := U.valuation.map_add_lt (lt a (cUImpl ha) _ (not_not.1 (mt (one _ (powBoundInProof_77 _)) e.1)))
@@ -136,7 +136,7 @@ theorem subEqSubmoduleSystem (h : AckGtProjectiveData) (hW : ∀ q : ℚ, (q : K
       obtain ⟨a, m, rfl⟩ := (iterateAttributeLe a₀).1 m₀
       obtain ⟨n, p, hp, e⟩ := coeffEqPow_15 h.univErase_3 g (lc m)
       obtain ⟨p, rfl⟩ := mapRingHomEqG_2 p hp
-      refine ⟨_, pow_mem (submoduleValuationSubring hB) n, by rw [map_pow, one _ hB hh, one_pow], _, Eq.trans ?_ (zMod_7 p)⟩
+      refine ⟨_, pow_mem (submoduleValuationSubring hB) n, by rw [map_pow, one _ hB hh, one_pow], _, Eq.trans ?_ (argumentInProof_525 p)⟩
       rw [← V.redIdentity_4 (le hB), ← V.polynomialIdentityIdentity (pow_mem (le hB) n) (le m), ← e]; rfl
     · rw [V.polynomialIdentityIdentity (le hs) hyV, mul_div_cancel_left₀ _ s0]
       exact ((h.closure _ _ ⊤ (fun _ => trivial) _ t').2.2.2.1 _).1 hy P (hP _ (submoduleValuationSubring subtypeCodRestrict_2))

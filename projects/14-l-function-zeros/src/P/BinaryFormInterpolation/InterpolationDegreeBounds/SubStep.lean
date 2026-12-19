@@ -1,5 +1,5 @@
 module
-public import P.BinaryFormInterpolation.InterpolationDegreeBounds.AbsAddLeGcongr
+public import P.BinaryFormInterpolation.InterpolationDegreeBounds.FloorToMultiple
 
 @[expose] public section
 

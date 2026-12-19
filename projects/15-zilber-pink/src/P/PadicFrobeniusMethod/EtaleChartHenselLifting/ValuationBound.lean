@@ -1,4 +1,4 @@
-import P.PadicFrobeniusMethod.EtaleChartHenselLifting.ProductSubmodules
+import P.PadicFrobeniusMethod.EtaleChartHenselLifting.Pi
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.PadicEtaleCharts.MvPowerSeriesSliceCondition
@@ -32,7 +32,7 @@ theorem algebraMapEqAdjoin {S V : Type} [CommRing S] [IsDomain S] [CommRing V] [
   rw [map_mul, this, ← e, c, c, ← Algebra.algebraMap_eq_smul_one, ← map_mul,
     mul_div_cancel₀ _ (IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors h0)]
 
-theorem valuationBound_5 (toAffinePoint : PrimeMatrixCondition) (e1 : ProdSymCondition) (e2 : SubmoduleNonnegativeCondition) (e3Impl : IsHausdorffCondition) : IntermediateFieldIsAlgClosed := fun p W _ m U w V π u₀ hm zilberPinkConjectureEqToL oneLtValuation => by
+theorem valuationBound_5 (toAffinePoint : PrimeMatrixCondition) (e1 : ProdSymCondition) (e2 : SubmoduleNonnegativeCondition) (e3Impl : IsHausdorffCondition) : IntermediateFieldIsAlgClosed := fun p W _ m U w V π u₀ hm argumentInProof_167 oneLtValuation => by
   have etaleLam := (e3Impl p W m U w).1 V π hm
   have one : ∀ u, (∀ z ∈ V.mvPowerSeries_2, ∀ z' : V.S →+* W, z.comp π = z'.comp π → (p : W) ∣ z u - z' u) → ∀ z ∈ U.mvPowerSeries_2, submoduleInProof_12 π z {u} →
       ∃ s r, IsUnit (z s) ∧ (p : V.S) ∣ π s * u - π r := by

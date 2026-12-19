@@ -288,7 +288,7 @@ theorem subsingletonOrNontrivialCoeff : ArithmeticFixedDegreeCondition_37 := by
     | succ n ih =>
       rw [Finset.sum_range_succ]
       exact hAddEqBy_37 0 _ _ ih (hPowEqPowLePowRight_56 n)
-  have hEvalNeZero : G (-1) (WittVector.teichmuller p b * ∑ i ∈ Finset.range (m + 1), c ^ i) := by
+  have argumentInProof_412 : G (-1) (WittVector.teichmuller p b * ∑ i ∈ Finset.range (m + 1), c ^ i) := by
     have h := hAddEqBy_36 (-1) 0 _ _ hT (hRangeEqBy_4 (m + 1))
     rw [add_zero] at h
     exact h
@@ -299,7 +299,7 @@ theorem subsingletonOrNontrivialCoeff : ArithmeticFixedDegreeCondition_37 := by
   have hj' : u₁.coeff j = (WittVector.teichmuller p b * ∑ i ∈ Finset.range (m + 1), c ^ i).coeff j := by
     conv_lhs => rw [hsplit]
     exact coeffIdentity_173 hlowImpl j (by omega)
-  have hfin := hEvalNeZero j hj
+  have hfin := argumentInProof_412 j hj
   rw [← hj'] at hfin
   have e : -((p : ℤ) ^ j * (-1 - 2 * (j : ℤ))) = (((2 * j + 1) * p ^ j : ℕ) : ℤ) := by
     push_cast; ring

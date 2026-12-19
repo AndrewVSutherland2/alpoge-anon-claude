@@ -84,7 +84,7 @@ section Frame
 variable {s t : OnePoint (ZMod p)} {γ γ' : ℝ → ℝ≥0} (hγ : IsBoundedWeight p γ) (hγ' : IsBoundedWeight p γ')
 
 theorem existsFinDual (h : s ≠ t) :
-    ∃ 𝒦 : Set M.F, SmulBoxMatrixInfixlData 𝒦 ∧ ∀ γ, IsBoundedWeight p γ → natDegreeNeEval B γ s ∈ 𝒦 ∧ natDegreeNeEval B γ t ∈ 𝒦 := by
+    ∃ 𝒦 : Set M.F, IsPairingAdditiveCone 𝒦 ∧ ∀ γ, IsBoundedWeight p γ → natDegreeNeEval B γ s ∈ 𝒦 ∧ natDegreeNeEval B γ t ∈ 𝒦 := by
   have smImpl : ∀ {c : ZMod p} {φ : FpDual p}, c ≠ 0 → IsNonzeroFinitelySupported p φ → IsNonzeroFinitelySupported p (c • φ) := fun hc hφ =>
     ⟨smul_ne_zero hc hφ.1, hφ.2.mono fun n hn => by simp [hn]⟩
   have n₁ := valueNeZero_72 h.symm
@@ -163,18 +163,18 @@ theorem distLeReal_2 {ε : ℝ} (hε : 0 ≤ ε) (h : ∀ μ ∈ Set.Ico 1 (p : 
 end Frame
 
 private theorem zModOnePointGe (B : WeightedProjectiveModel p M) {a a' : ℝ → ℝ≥0} (ha : IsBoundedWeight p a)
-    (ha' : IsBoundedWeight p a') : IdealIndRenameBindData (V B a') (V' B a') (V B a) ∧ IdealIndRenameBindData (V B a') (V' B a') (V' B a) := by
+    (ha' : IsBoundedWeight p a') : ConePairingsCancelAt (V B a') (V' B a') (V B a) ∧ ConePairingsCancelAt (V B a') (V' B a') (V' B a) := by
   have par := fun s => OnePointMeasurableRealToNNRealTheory.setoidInProof_7 B ha' ha s
   rw [(onePointIdentity_49 B ha).1, (onePointIdentity_49 B ha).2]
-  exact ⟨IdealIndRenameBindData.box (OnePointMeasurableRealToNNRealTheory.zeroNeOneSub B ha') (par _).2.1 (par _).2.1,
-    IdealIndRenameBindData.box (OnePointMeasurableRealToNNRealTheory.zeroNeOneSub B ha') (par _).2.2 (par _).2.2⟩
+  exact ⟨ConePairingsCancelAt.box (OnePointMeasurableRealToNNRealTheory.zeroNeOneSub B ha') (par _).2.1 (par _).2.1,
+    ConePairingsCancelAt.box (OnePointMeasurableRealToNNRealTheory.zeroNeOneSub B ha') (par _).2.2 (par _).2.2⟩
 
 private theorem boxMatrix_4
     (B : WeightedProjectiveModel p M) {a b : ℝ → ℝ≥0} (ha : IsBoundedWeight p a) (hb : IsBoundedWeight p b) (t : OnePoint (ZMod p)) :
-    IdealIndRenameBindData (natDegreeNeEval B b t) (hyp B b (onePointZMod_15 t)) (V B a) ∧ IdealIndRenameBindData (natDegreeNeEval B b t) (hyp B b (onePointZMod_15 t)) (V' B a) := by
+    ConePairingsCancelAt (natDegreeNeEval B b t) (hyp B b (onePointZMod_15 t)) (V B a) ∧ ConePairingsCancelAt (natDegreeNeEval B b t) (hyp B b (onePointZMod_15 t)) (V' B a) := by
   have h := (tDistinct t).symm
   rw [(OnePointMeasurableRealToNNRealTheory.setoidMembershipSetoidEq B ha h).1, (OnePointMeasurableRealToNNRealTheory.setoidMembershipSetoidEq B ha h).2]
-  refine ⟨IdealIndRenameBindData.box (valueEqZero_983 B hb h) ?_ ?_, IdealIndRenameBindData.box (valueEqZero_983 B hb h) ?_ ?_⟩ <;>
+  refine ⟨ConePairingsCancelAt.box (valueEqZero_983 B hb h) ?_ ?_, ConePairingsCancelAt.box (valueEqZero_983 B hb h) ?_ ?_⟩ <;>
     show conePairing _ _ + conePairing _ _ = 0 <;>
     simp only [matrixIdentity (hyp B a _) (natDegreeNeEval B b _), OnePointMeasurableRealToNNRealTheory.matrixEqIntegral_4 B ha hb,
       OnePointMeasurableRealToNNRealTheory.matrixEqIntegral_6 B ha hb, OnePointMeasurableRealToNNRealTheory.matrixEqIntegral_6 B hb ha,
@@ -183,8 +183,8 @@ private theorem boxMatrix_4
 private theorem matrixMatrixIdentity_9 (B : WeightedProjectiveModel p M) {σ : ℝ → OnePoint (ZMod p)} {b b' : ℝ → ℝ≥0}
     {t t' : OnePoint (ZMod p)} (hb : IsBoundedWeight p b) (hTIdentity_2 : ∀ μ, b μ ≠ 0 → σ μ = t) (hb' : IsBoundedWeight p b')
     (hNeInProof_18 : ∀ μ, b' μ ≠ 0 → σ μ = t') :
-    IdealIndRenameBindData (natDegreeNeEval B b' t') (hyp B b' (onePointZMod_15 t')) (natDegreeNeEval B b t) ∧
-      IdealIndRenameBindData (natDegreeNeEval B b' t') (hyp B b' (onePointZMod_15 t')) (hyp B b (onePointZMod_15 t)) := by
+    ConePairingsCancelAt (natDegreeNeEval B b' t') (hyp B b' (onePointZMod_15 t')) (natDegreeNeEval B b t) ∧
+      ConePairingsCancelAt (natDegreeNeEval B b' t') (hyp B b' (onePointZMod_15 t')) (hyp B b (onePointZMod_15 t)) := by
   by_cases e : t = t'
   · subst e
     have h := (tDistinct t).symm

@@ -52,11 +52,11 @@ private theorem posLogEqLog [NumberField F] (w : FinitePlace F) {x : F}
     exact max_eq_left (Real.log_nonpos (apply_nonneg w x) hle)
   · right
     have h1Impl : (1 : ℝ) ≤ ((-e : ℤ) : ℝ) := by exact_mod_cast (by omega : (1 : ℤ) ≤ -e)
-    have differentiableOnEqExp : Real.log (w x) =
+    have argumentInProof_397 : Real.log (w x) =
         ((-e : ℤ) : ℝ) * Real.log (Ideal.absNorm w.maximalIdeal.asIdeal : ℝ) := by
       rw [he, Real.log_zpow]
-    have hnn : 0 ≤ Real.log (w x) := by rw [differentiableOnEqExp]; exact mul_nonneg (by linarith) hLogBound_38
-    rw [show Real.posLog (w x) = Real.log (w x) from max_eq_right hnn, differentiableOnEqExp]
+    have hnn : 0 ≤ Real.log (w x) := by rw [argumentInProof_397]; exact mul_nonneg (by linarith) hLogBound_38
+    rw [show Real.posLog (w x) = Real.log (w x) from max_eq_right hnn, argumentInProof_397]
     nlinarith
 
 theorem powLePowRightMax : ModelNumberFieldCondition := by
@@ -125,7 +125,7 @@ theorem powLePowRightMax : ModelNumberFieldCondition := by
       have h3 : H / A ≤ H := div_le_self hH0 hA1
       linarith
   have hinf : ∀ w : InfinitePlace F, ∃ κ : icc_4 Φ B s, κ.NatAbsMinCondition l c W A ∧
-      (∀ i, w (κ.towerImpl 𝓜 v u i) ≤ 1) ∧ Real.log (w (κ.mvPolynomialInProof_4 𝓜 l D v u)) ≤
+      (∀ i, w (κ.evalPoint 𝓜 v u i) ≤ 1) ∧ Real.log (w (κ.mvPolynomialInProof_4 𝓜 l D v u)) ≤
         l * Real.log (w (v (𝓜.primrecGtUnpair_2 (a w)))) + (D + c + s) * Real.posLog (w (v (fa w))) +
           W * (k * Real.log 2) := by
     intro w
@@ -165,7 +165,7 @@ theorem powLePowRightMax : ModelNumberFieldCondition := by
   obtain ⟨mvPowerSeries_4, htS⟩ : ∃ mvPowerSeries_4 : FinitePlace F → ℝ,
       ∀ w, mvPowerSeries_4 w = if w ∈ S then -Real.log (w (m : F)) else 0 := ⟨_, fun _ => rfl⟩
   have hfin : ∀ w : FinitePlace F, ∃ κ : icc_4 Φ B s, κ.NatAbsMinCondition l c W A ∧
-      (∀ i, w (κ.towerImpl 𝓜 v u i) ≤ 1) ∧
+      (∀ i, w (κ.evalPoint 𝓜 v u i) ≤ 1) ∧
       (∀ r : ℝ, 0 ≤ r →
         ((∃ i, w (v (𝓜.fr (b w) i)) ≠ 1) → r = Real.log (Ideal.absNorm w.maximalIdeal.asIdeal)) →
         l * (Real.log (w ((v (𝓜.primrecGtUnpair_2 (b w)))⁻¹)) - r) - (D + c + s) * n w - W * mvPowerSeries_4 w ≤

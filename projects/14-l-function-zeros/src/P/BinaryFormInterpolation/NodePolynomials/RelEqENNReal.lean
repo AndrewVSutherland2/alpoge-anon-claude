@@ -47,19 +47,19 @@ theorem univEraseEqPow (v : Fin k) (i : ℕ) :
   simp [NodeInjInjectiveNodeData.metricStrictBound]
 
 theorem relEqENNReal_39 (ℓ : Nat.Primes) (𝔟 : SaturatedFamily A.M) (b i : ℕ) :
-    (A.pl ℓ).T.rel (SubmoduleSystem.Sub.pi fun v => A.realize ℓ (𝔟.supportMemIdeal (F.E.g v) b))
-        (SubmoduleSystem.Sub.pi fun v => (A.realize ℓ (𝔟.supportMemIdeal (F.E.g v) b)).map
+    (A.pl ℓ).T.rel (SubmoduleSystem.Sub.pi fun v => A.realize ℓ (𝔟.truncComap (F.E.g v) b))
+        (SubmoduleSystem.Sub.pi fun v => (A.realize ℓ (𝔟.truncComap (F.E.g v) b)).map
           (polyMulMatrix (((F.univErase v).comp (Polynomial.X + Polynomial.C (F.node v))) ^ i) b b)) =
       ENNReal.ofReal (𝔟.rank * (i * b) * ∑ v, (padicValInt ℓ (F.metricStrictBound v) : ℝ)) := by
   haveI : Fact (ℓ : ℕ).Prime := ⟨ℓ.2⟩
   rw [MeasuredSubmoduleSystem.relIdentity_12]
-  have key : ∀ v, (A.pl ℓ).T.rel (A.realize ℓ (𝔟.supportMemIdeal (F.E.g v) b))
-      ((A.realize ℓ (𝔟.supportMemIdeal (F.E.g v) b)).map
+  have key : ∀ v, (A.pl ℓ).T.rel (A.realize ℓ (𝔟.truncComap (F.E.g v) b))
+      ((A.realize ℓ (𝔟.truncComap (F.E.g v) b)).map
         (polyMulMatrix (((F.univErase v).comp (Polynomial.X + Polynomial.C (F.node v))) ^ i) b b)) =
-      ENNReal.ofReal ((i * (padicValInt ℓ (F.metricStrictBound v) : ℝ)) * FiniteMassSubmoduleSystem.rank (𝔟.supportMemIdeal (F.E.g v) b)) := by
+      ENNReal.ofReal ((i * (padicValInt ℓ (F.metricStrictBound v) : ℝ)) * FiniteMassSubmoduleSystem.rank (𝔟.truncComap (F.E.g v) b)) := by
     intro v
-    have hJImpl : ((𝔟.supportMemIdeal (F.E.g v) b).map (intMatrixCast ℚ (polyMulMatrix (Polynomial.X : ℤ[X]) b b)) :
-        A.M.Sub (Fin b)) ≤ 𝔟.supportMemIdeal (F.E.g v) b := by
+    have hJImpl : ((𝔟.truncComap (F.E.g v) b).map (intMatrixCast ℚ (polyMulMatrix (Polynomial.X : ℤ[X]) b b)) :
+        A.M.Sub (Fin b)) ≤ 𝔟.truncComap (F.E.g v) b := by
       rw [matrixIdentity_670]; exact SaturatedFamily.chartMatrixLe 𝔟 (detNeZero_34 F v) _ b
     have hf : (((F.univErase v).comp (Polynomial.X + Polynomial.C (F.node v))) ^ i).coeff 0 ≠ 0 := by
       rw [univEraseEqPow F]; exact pow_ne_zero _ (powNeZero_2 F v)

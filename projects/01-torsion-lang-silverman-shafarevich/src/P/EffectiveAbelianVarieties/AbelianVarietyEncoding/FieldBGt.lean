@@ -16,7 +16,7 @@ theorem ComputableMatrixCondition_2.framesLinearLinearUnit {β : ℕ → ℕ} (h
     (computableFactorial_5 hβ (h.factorialInProof_45 hβ)) lowInfinitePlace numberFieldDiscrDivisibility keyIntermediateField
 
 theorem bGt_7 [Primcodable AlgebraicNumbers] (field : ComputableAlgebraicNumbersCondition) (search : PrimcodableAlgebraicNumbersCondition_2)
-    (h : IsWeightedHomogeneousLogHeightTheory.valuationInProof ∨ Arithmetic.AbelianHeights.MatrixSiegelCondition_4) (b : ℕ) : AlgebraicNumbersComputableCondition fun _ => b :=
+    (h : IsWeightedHomogeneousLogHeightTheory.valuationInProof ∨ Arithmetic.AbelianHeights.ThetaNullHeightBound) (b : ℕ) : AlgebraicNumbersComputableCondition fun _ => b :=
   have ⟨_, _, h, level⟩ := factorialDivisibility h
   groundAbelianVariety field (.const b) (infinitePlaceTable lowInfinitePlace)
     ((bGt_2 h level b).framesLinearLinearUnit (.const b)) search

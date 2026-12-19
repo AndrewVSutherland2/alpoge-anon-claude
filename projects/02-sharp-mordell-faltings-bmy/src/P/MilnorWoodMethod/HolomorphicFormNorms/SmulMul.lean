@@ -7,9 +7,9 @@ namespace Arithmetic.MilnorWood.FormsL2Norm
 
 open MeasureTheory Set Filter Topology Metric Polynomial
 open scoped LaurentSeries ENNReal ComplexOrder
-open GenusImpl PointedCurveAlgebra
+open PointedCurveNormalForms PointedCurveAlgebra
 open Hyperbolic (Space detIdentity)
-open GenusImpl PointedCurveAlgebra
+open PointedCurveNormalForms PointedCurveAlgebra
 open Hyperbolic (Space detIdentity)
 
 namespace rangeIdentity_50
@@ -270,7 +270,7 @@ lemma hahnSeriesMemForms {g : ℕ} {C C' : MvPolynomialPolynomialConstBallData �
 
 end change
 
-section aevalEqAlgebraMap
+section Auxiliary
 variable {g : ℕ} {C : MvPolynomialPolynomialConstBallData ℂ g}
 
 lemma ofPredMembership (C : MvPolynomialPolynomialConstBallData ℂ g) : (Set.ofPred (· ∈ C.cardLeDistBound)).Finite := C.cardLeDistBound.finite_toSet
@@ -459,7 +459,7 @@ lemma formsIffCoeff (hV : C.IsAdmissibleImpl) (ω : ℂ⸨X⸩) :
       simp only [Nat.cast_add, Nat.cast_one, add_sub_cancel_right]
       rw [e, neg_add_cancel]
 
-end aevalEqAlgebraMap
+end Auxiliary
 
 end rangeIdentity_50
 

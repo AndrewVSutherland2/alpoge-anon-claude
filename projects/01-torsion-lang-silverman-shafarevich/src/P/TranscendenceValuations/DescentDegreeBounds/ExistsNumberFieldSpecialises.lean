@@ -43,12 +43,12 @@ theorem existsNumberFieldSpecialises (al : CharZeroFamCondition) (subringInProof
   classical
   have a0 : ∀ j k, Le j (T k g) g := fun j k => Le.subInProof_2 (xBound_2 k g)
   choose Q q1Impl q2Impl using fun c => subringInProof_18 ℚ L τ (Z c) (T 8 g) (w ∘ S) _ ⟨h.1, (add_le_add (le_of_add_le_left h.2.1) (c3Impl c)).trans
-    (cMFieldProperties 1 0 ((a0 0 0).add (a0 0 0))), fun l => lamGt_7 al h g1 lam (b2Impl c l).1 (b2Impl c l).2 (m0 c l)⟩ {o c}
+    (le_T_of_tower_bound 1 0 ((a0 0 0).add (a0 0 0))), fun l => lamGt_7 al h g1 lam (b2Impl c l).1 (b2Impl c l).2 (m0 c l)⟩ {o c}
       fun O a b => ⟨_, Finset.mem_singleton_self _, v c O a b⟩
   have d1 : Le 0 (T 39 g) (T 30 (T 8 g)) := Le.subInProof_2 (sumIffAeval le_rfl)
   generalize T 30 (T 8 g) = d at q1Impl d1
   choose t ht using fun c => aevalIdentity_97 (q1Impl c (o c)) fun l => ev w (fun l => (lam l : L)) (n c l) / ev w (fun l => (lam l : L)) (m c l)
-  have d2 : Le 3 (T 39 g) ((d + 1) ^ g) := (d1.add Le.ackBound).pow (a0 _ _)
+  have d2 : Le 3 (T 39 g) ((d + 1) ^ g) := (d1.add Le.of_le_65536).pow (a0 _ _)
   have d3 := d1.mul (a0 _ _)
   obtain ⟨r, hr⟩ : ∃ r : MvPolynomial (κ ⊕ Λ) ℤ → MvPolynomial (κ ⊕ Λ ⊕ Σ c, Z c → Fin (d + 1)) ℤ, (∀ P, Bounded g P → Bounded g (r P)) ∧
       ∀ (Ω : Type) [Field Ω] (x : κ → Ω) mu P, ev x mu (r P) = ev x (mu ∘ inl) P :=
@@ -58,7 +58,7 @@ theorem existsNumberFieldSpecialises (al : CharZeroFamCondition) (subringInProof
         ev x (mu ∘ inl) (n c (o c)) / ev x (mu ∘ inl) (m c (o c)) * valuationLtIsAlgebraic (fun μ => mu (inr ⟨c, μ⟩))
           (fun l => ev x (mu ∘ inl) (n c l) / ev x (mu ∘ inl) (m c l)) = 1) := by
     have s : g + (1 + g * (d * g + d * g) + (d + 1) ^ g) + 1 ≤ T 46 g :=
-      cMFieldProperties 7 39 (((a0 _ _).add ((Le.add Le.ackBound ((a0 _ _).mul (d3.add d3))).add d2.mono)).add Le.ackBound)
+      le_T_of_tower_bound 7 39 (((a0 _ _).add ((Le.add Le.of_le_65536 ((a0 _ _).mul (d3.add d3))).add d2.mono)).add Le.of_le_65536)
     refine ⟨fun c => addBound_2 (o c) (fun μ => X (inr (inr ⟨c, μ⟩))) (fun l => r (n c l)) fun l => r (m c l), fun c => boundedDegree_14 s
       (boundedDegreeGt (υ := κ ⊕ Λ ⊕ Σ c, Z c → Fin (d + 1)) (d := d) (o := o c) (c := fun μ => inr (inr ⟨c, μ⟩))
         (fun l => hr.1 _ (b2Impl c l).1) (fun l => hr.1 _ (b2Impl c l).2) (c3Impl c)),
@@ -71,7 +71,7 @@ theorem existsNumberFieldSpecialises (al : CharZeroFamCondition) (subringInProof
         rw [Fintype.card_sum, Fintype.card_sigma]
         exact (add_le_add c1 ((Finset.sum_le_card_nsmul _ _ ((d + 1) ^ g) fun c _ => by
           simpa using Nat.pow_le_pow_right d.succ_pos (c3Impl c)).trans (Nat.mul_le_mul_right _ c2))).trans
-            (cMFieldProperties 5 39 ((a0 _ _).add ((a0 _ _).mul d2)))) (by
+            (le_T_of_tower_bound 5 39 ((a0 _ _).add ((a0 _ _).mul d2)))) (by
       rintro (_ | a | c)
       exacts [boundedDegree_14 (xBound_2 _ _) (hr.1 _ (b1Impl none)), boundedDegree_14 (xBound_2 _ _) (hr.1 _ (b1Impl (some a))), mvPolynomialInProof c]) (by
       rintro (_ | a | c) <;> simp only [optionEquivLeftEqAeval, Option.elim, elim_inl, elim_inr, hr.2]
@@ -85,7 +85,7 @@ theorem existsNumberFieldSpecialises (al : CharZeroFamCondition) (subringInProof
   have l : T 60 (T 46 g) ≤ T 107 g := sumIffAeval le_rfl
   have l' : T 60 (T 46 g) ≤ T 120 g := sumIffAeval le_rfl
   refine ⟨E, _, ‹_›, mu ∘ inl, (d + 1) ^ g * N, ⟨s1.trans l', s2.trans (Nat.cast_le.2 l'), N, s3Impl, s4Impl.trans l', fun i => cardGt _⟩,
-    by positivity, cMFieldProperties 1 107 ((Le.subInProof_2 (cMFieldProperties 3 39 d2)).mul (Le.subInProof_2 (s4Impl.trans l))),
+    by positivity, le_T_of_tower_bound 1 107 ((Le.subInProof_2 (le_T_of_tower_bound 3 39 d2)).mul (Le.subInProof_2 (s4Impl.trans l))),
     fun Ω _ j x e => (u Ω j x e).1.1, fun x e z => ⟨fun i => z (exceptionalInProof_6 ((u E (.id E) x e).2 i) l'), fun c i => ?_⟩⟩
   have := (k E x mu c i).1 ((u E (.id E) x e).1.2 c)
   exact ⟨fun p b => cardLeLog p (fun μ => (cardGt _).2 p) b this (Nat.pow_le_pow_right d.succ_pos (c3Impl c)),

@@ -4,7 +4,7 @@ import P.ClassFieldTheory.LSeriesContinuation.AevalIdentity
 import P.ClassFieldTheory.LSeriesContinuation.MulEqFinrank
 import P.ClassFieldTheory.LSeriesContinuation.IdealEqNorm
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace LSeriesContinuation
 
@@ -83,4 +83,4 @@ theorem fractionalIdealEqNorm (α : K) (hα : α ≠ 0) (J : (Ideal (𝓞 K))⁰
 
 end LSeriesContinuation
 
-end DeductionImpl
+end ClassFieldTheory

@@ -6,21 +6,21 @@ section
 
 open scoped NNReal BigOperators
 noncomputable section
-namespace Arithmetic.E.ConstantHAbcStatementCondition
+namespace Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial
 
 section
 variable {ι κ φ : Type} {s : ℕ} (p : ℕ) [Fact p.Prime] (K : Type) [CommRing K]
 
 def inlInr_3 (n k : ℕ) (τ : ι → ℝ) : ArithmeticCarrier ι φ s → ℝ
-  | Sum.inl l => zilberPinkHeightsIdentity n k τ l
+  | Sum.inl l => varWeight n k τ l
   | Sum.inr (Sum.inl _) => 1
   | Sum.inr (Sum.inr _) => 0
 
 def tendstoAtTop (n : ℕ) (hn : 0 < n) : elimInr (fun _ : ArithmeticCarrier ι φ s => n) := ⟨(aevalIff_5, 0), hn⟩
 
 def inlInr_14 (n k : ℕ) (τ : ι → ℝ) : ArithmeticCarrier ι φ s → ℕ
-  | Sum.inl l => zilberPinkHeightsIdentity n k τ l
+  | Sum.inl l => varWeight n k τ l
   | Sum.inr (Sum.inl _) => 1
   | Sum.inr (Sum.inr _) => 0
 
@@ -44,7 +44,7 @@ def wittVector_5 (n kkImpl : ℕ) : WittVector p (idealMvPowerSeries K (fun _ : 
 
 def aevalIdentityInl_3 (n k : ℕ) (τ : ι → ℝ) : idealMvPowerSeries K (fun _ : ι => n) →ₐ[K] idealMvPowerSeries K (fun _ : ArithmeticCarrier ι φ s => n) :=
   ev K (fun _ : ι => n) (fun l => aevalIdentity p (fun _ : ArithmeticCarrier ι φ s => n) K (Sum.inl l) * wittVector_5 p K n
-      (zilberPinkHeightsIdentity n k τ l))
+      (varWeight n k τ l))
 
 def arithmeticInProof_15 (n k : ℕ) (γ : ℕ → ℝ) (j : ℕ) : ℕ := ⌈(mvPolynomialSupport n k : ℝ) * γ j⌉₊ + n * k
 
@@ -58,7 +58,7 @@ def subfieldInProof_30 (n : ℕ) (g : ℕ → φ → ℕ) : ℕ → φ → ideal
   fun j f => grpOver p _ _ (MvPolynomial.map (Int.castRingHom _) (X (inrAevalIff s j f))) ^ g j f
 end
 
-end Arithmetic.E.ConstantHAbcStatementCondition
+end Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 
 end
 
@@ -68,7 +68,7 @@ section
 
 open scoped NNReal BigOperators
 noncomputable section
-namespace Arithmetic.E.ConstantHAbcStatementCondition
+namespace Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial
 
 section
@@ -111,7 +111,7 @@ def PrimeRestrictSupportCondition : Prop := ∀ (ι φ : Type) [Fintype ι] [Fin
   (K : Type) [Field K] (P : idealMvPowerSeries K (fun _ : ι => n)),
   aevalIdentityInl_3 (s := s) (φ := φ) p K n k τ P ∈ restrictSupport K {a | a (tendstoAtTop n hn) = 0} ∧
   aevalIdentityInl_3 (s := s) (φ := φ) p K n k τ P ∈ submoduleDep p _ K algebraicIndependent_2 0 ∧
-  (∀ d e : ℝ, P ∈ submoduleDep p _ K 1 d → P ∈ submoduleDep p _ K (fun l => (zilberPinkHeightsIdentity n k τ l : ℝ)) e →
+  (∀ d e : ℝ, P ∈ submoduleDep p _ K 1 d → P ∈ submoduleDep p _ K (fun l => (varWeight n k τ l : ℝ)) e →
     aevalIdentityInl_3 (s := s) (φ := φ) p K n k τ P ∈ submoduleDep p _ K (inlInr_3 n k τ) (e + (n - 1) * d) ∧
     aevalIdentityInl_3 (s := s) (φ := φ) p K n k τ P ∈ submoduleDep p _ K 1 (n * d)) ∧
   ∀ U : MvPolynomial ι ℤ, aevalIdentityInl_3 (s := s) (φ := φ) p K n k τ
@@ -160,16 +160,16 @@ def MvPolynomialPrimeCondition_5 : Prop := ∀ (ι κ φ : Type) [Fintype ι] [F
     ((subfieldInProof_16 (s := s) p n k τ ρ u i).coeff 0) ^ p ^ (n - 1) ∈ submoduleInProof_15 p (ResidueGeometry.PrimeFieldClosure p) n (traceEqMul k)
         (subfieldInProof_16 (s := s) p n k τ ρ u)
 
-def LangCondition_2 : Prop := PrimeSubmoduleCondition → PrimeRestrictSupportCondition → MvPolynomialPrimeCondition_5 → NumberFieldGermCondition
+def WittSubstDegreeBound : Prop := PrimeSubmoduleCondition → PrimeRestrictSupportCondition → MvPolynomialPrimeCondition_5 → NumberFieldGermCondition
 
-end Arithmetic.E.ConstantHAbcStatementCondition
+end Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 
 end
 
 end
 
 noncomputable section
-namespace Arithmetic.E.ConstantHAbcStatementCondition
+namespace Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 
 section surjectiveEqCoeff
 variable {p : ℕ} [Fact p.Prime] {R : Type*} [CommRing R]
@@ -257,12 +257,12 @@ theorem rangeEqOne {m : A} {n : ℕ} (hm : m ^ n = 0) (k : ℕ) :
 
 end binomial
 
-end Arithmetic.E.ConstantHAbcStatementCondition
+end Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 
 end
 
 noncomputable section
-namespace Arithmetic.E.ConstantHAbcStatementCondition
+namespace Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial
 
 variable {p : ℕ} [Fact p.Prime]
@@ -332,11 +332,11 @@ theorem wittVectorGtToRingHom [CharP K p] {n : ℕ} (k : ℕ) (τ : ι → ℝ) 
     (hx : (x aevalIff_5).coeff 0 = 1) (l : ι) :
     ∃ b, WittVector.truncate n (WittVector.map (ev K (fun _ : ArithmeticCarrier ι φ s => n) x).toRingHom
         (aevalIdentity p (fun _ : ArithmeticCarrier ι φ s => n) K (Sum.inl l) * wittVector_5 (ι := ι) (φ := φ) (s := s) p K n
-            (zilberPinkHeightsIdentity n k τ l))) =
+            (varWeight n k τ l))) =
       WittVector.truncate n (x (Sum.inl l)) * b ∧
-          WittVector.truncate n (x aevalIff_5) ^ zilberPinkHeightsIdentity n k τ l * b = 1 := by
+          WittVector.truncate n (x aevalIff_5) ^ varWeight n k τ l * b = 1 := by
   obtain ⟨h1, hmn⟩ := wittVectorGtToRingHom_2 (n := n) x hx
-  refine ⟨∑ i ∈ Finset.range n, (((-1 : ℤ) ^ i * ((zilberPinkHeightsIdentity n k τ l + i - 1).choose i : ℤ) : ℤ) :
+  refine ⟨∑ i ∈ Finset.range n, (((-1 : ℤ) ^ i * ((varWeight n k τ l + i - 1).choose i : ℤ) : ℤ) :
       TruncatedWittVector p n K) * WittVector.truncate n
           (WittVector.map (ev K (fun _ : ArithmeticCarrier ι φ s => n) x).toRingHom
         (wittVector_26 (ι := ι) (φ := φ) (s := s) p K n)) ^ i, ?_, ?_⟩
@@ -353,12 +353,12 @@ theorem wittVectorGtToRingHom [CharP K p] {n : ℕ} (k : ℕ) (τ : ι → ℝ) 
 
 end scale
 
-end Arithmetic.E.ConstantHAbcStatementCondition
+end Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 
 end
 
 noncomputable section
-namespace Arithmetic.E.ConstantHAbcStatementCondition
+namespace Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial
 
 theorem nullBound {ι κ φ : Type} (p : ℕ) [Fact p.Prime] (K : Type) [Field K] (n k : ℕ)
@@ -369,12 +369,12 @@ theorem nullBound {ι κ φ : Type} (p : ℕ) [Fact p.Prime] (K : Type) [Field K
   | step _ ih =>
     exact ih.trans (le_sup_left : _ ≤ null p K n k r τ γ U _ ⊔ _)
 
-end Arithmetic.E.ConstantHAbcStatementCondition
+end Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 
 end
 
 noncomputable section
-namespace Arithmetic.E.ConstantHAbcStatementCondition
+namespace Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial
 
 theorem aevalEqGrpOver {σ : Type} [Fintype σ] (p : ℕ) [Fact p.Prime] (K : Type) [Field K]
@@ -445,6 +445,6 @@ theorem haveICharP_2 : MvPolynomialPrimeCondition_5 := by
   · simp only [AlgHom.toLinearMap_apply, map_pow, depEqCoeff, Nat.add_sub_cancel]
     rfl
 
-end Arithmetic.E.ConstantHAbcStatementCondition
+end Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 
 end

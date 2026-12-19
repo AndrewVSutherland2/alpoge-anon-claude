@@ -13,24 +13,24 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMet
 namespace Ext
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (h : Ext L)
 
-theorem haveIIsDense_2 {p : h.W.M.F} (hp : IsRenamingInvariant p) (I : Finset MixedAlphabetIndex) : (FamElimInrDepNilData.cardLeMul I).subalgebraMvPolynomial h.W p := by
+theorem haveIIsDense_2 {p : h.W.M.F} (hp : IsRenamingInvariant p) (I : Finset MixedAlphabetIndex) : (RenamedBlock.ofFinset I).InvSmulStepsMemDisjointStepClosure h.W p := by
   haveI := h.isDense
   have h0 : RenamingDisjointCondition (∅ : Finset MixedAlphabetIndex) p := fun g _ _ _ => hp g
   have := h0.existsMvPolynomialAeval (W := h.W) (Finset.disjoint_empty_right I)
-  simpa [FamElimInrDepNilData.subalgebraMvPolynomial, FamElimInrDepNilData.cardLeMul] using this
+  simpa [RenamedBlock.InvSmulStepsMemDisjointStepClosure, RenamedBlock.ofFinset] using this
 
 theorem haveIIsDense {I J : Finset MixedAlphabetIndex} (hIJ : Disjoint I J) {u : h.W.M.F} (hu : RenamingDisjointCondition J u) :
-    (FamElimInrDepNilData.cardLeMul I).subalgebraMvPolynomial h.W u := by
+    (RenamedBlock.ofFinset I).InvSmulStepsMemDisjointStepClosure h.W u := by
   haveI := h.isDense
   have := hu.existsMvPolynomialAeval (W := h.W) hIJ
-  simpa [FamElimInrDepNilData.subalgebraMvPolynomial, FamElimInrDepNilData.cardLeMul] using this
+  simpa [RenamedBlock.InvSmulStepsMemDisjointStepClosure, RenamedBlock.ofFinset] using this
 
-theorem subringInProof_244 {I : Finset MixedAlphabetIndex} {u : h.W.M.F} (hu : RenamingDisjointCondition I u) : (FamElimInrDepNilData.cardLeMul I).subringInProof_3 u := by
-  simpa [FamElimInrDepNilData.subringInProof_3, FamElimInrDepNilData.cardLeMul] using hu
+theorem subringInProof_244 {I : Finset MixedAlphabetIndex} {u : h.W.M.F} (hu : RenamingDisjointCondition I u) : (RenamedBlock.ofFinset I).subringInProof_3 u := by
+  simpa [RenamedBlock.subringInProof_3, RenamedBlock.ofFinset] using hu
 
 theorem matrixConditionSubring (I : Finset MixedAlphabetIndex) :
-    SmulBoxSpanDisjointUnionRightData {y : h.W.M.F | IsPolarToInvariants y ∧ (FamElimInrDepNilData.cardLeMul I).subringInProof_3 y} := by
-  have hc := (subringIsClosed (X := h.W.M.F) (FamElimInrDepNilData.cardLeMul I)).1
+    SmulBoxSpanDisjointUnionRightData {y : h.W.M.F | IsPolarToInvariants y ∧ (RenamedBlock.ofFinset I).subringInProof_3 y} := by
+  have hc := (subringIsClosed (X := h.W.M.F) (RenamedBlock.ofFinset I)).1
   obtain ⟨_, hb, hs⟩ := h.isClosedMatrixCondition
   refine ⟨?_, ?_, ?_⟩
   · simp only [Set.mem_setOf_eq]
@@ -42,13 +42,13 @@ theorem matrixConditionSubring (I : Finset MixedAlphabetIndex) :
     simp only [Set.mem_setOf_eq] at hx hy ⊢
     exact ⟨hb x y hx.1 hy.1, hc.box x hx.2 y hy.2⟩
 
-theorem isClosedSmul : SmulBoxMatrixInfixlData {y : h.W.M.F | IsRenamingInvariant y} := by
+theorem isClosedSmul : IsPairingAdditiveCone {y : h.W.M.F | IsRenamingInvariant y} := by
   have hc := (isClosedInProof_2 (X := h.W.M.F)).1
   refine ⟨hc.zero, hc.smul, hc.box, fun x _ y _ z hz => ?_⟩
   rw [matrixIdentity, (h.matrixIdentity_144 z hz x y).1, matrixIdentity x z, matrixIdentity y z]
 
 theorem matrixIdentity_827 {I : Finset MixedAlphabetIndex} {x : h.W.M.F} (hx : RenamingDisjointCondition I x) :
-    h.matrixInProof_12 x ∈ {y : h.W.M.F | IsPolarToInvariants y ∧ (FamElimInrDepNilData.cardLeMul I).subringInProof_3 y} ∧ IsRenamingInvariant (polynomialIff x) ∧ x = h.matrixInProof_12 x ⊞₂ polynomialIff x :=
+    h.matrixInProof_12 x ∈ {y : h.W.M.F | IsPolarToInvariants y ∧ (RenamedBlock.ofFinset I).subringInProof_3 y} ∧ IsRenamingInvariant (polynomialIff x) ∧ x = h.matrixInProof_12 x ⊞₂ polynomialIff x :=
   ⟨⟨(h.matrixConditionEqMatrix x).1, h.subringInProof_244 ((h.matrixSubmoduleMatrix x I (fun _ => (0 : ℕ))).1 hx)⟩,
     (h.polynomialIffIdentity_3 x x 0 1).1, (h.matrixConditionEqMatrix x).2.1⟩
 
@@ -58,12 +58,12 @@ theorem infinitePlaceEqZero (I J : Finset MixedAlphabetIndex) (hIJ : Disjoint I 
       conePairing (x ⊞₂ u) (x' ⊞₂ u') = conePairing x x' + conePairing u u' + conePairing (polynomialIff x) (polynomialIff u') + conePairing (polynomialIff x') (polynomialIff u) := by
   haveI := h.isDense
   have hJI : Disjoint J I := hIJ.symm
-  set iccEval_2 := {y : h.W.M.F | IsPolarToInvariants y ∧ (FamElimInrDepNilData.cardLeMul I).subringInProof_3 y}
-  set hMulNonnegIdentity_4 := {y : h.W.M.F | IsPolarToInvariants y ∧ (FamElimInrDepNilData.cardLeMul J).subringInProof_3 y}
+  set iccEval_2 := {y : h.W.M.F | IsPolarToInvariants y ∧ (RenamedBlock.ofFinset I).subringInProof_3 y}
+  set hMulNonnegIdentity_4 := {y : h.W.M.F | IsPolarToInvariants y ∧ (RenamedBlock.ofFinset J).subringInProof_3 y}
   have spanBoundSubmodule : SmulBoxSpanDisjointUnionRightData iccEval_2 := h.matrixConditionSubring I
   have subringInProof_20 : SmulBoxSpanDisjointUnionRightData hMulNonnegIdentity_4 := h.matrixConditionSubring J
-  have memOfValuationLeOne_2 : ∀ y ∈ iccEval_2, IsPolarToInvariants y ∧ (FamElimInrDepNilData.cardLeMul I).subringInProof_3 y := fun y hy => hy
-  have boundRangeBound : ∀ y ∈ hMulNonnegIdentity_4, IsPolarToInvariants y ∧ (FamElimInrDepNilData.cardLeMul J).subringInProof_3 y := fun y hy => hy
+  have memOfValuationLeOne_2 : ∀ y ∈ iccEval_2, IsPolarToInvariants y ∧ (RenamedBlock.ofFinset I).subringInProof_3 y := fun y hy => hy
+  have boundRangeBound : ∀ y ∈ hMulNonnegIdentity_4, IsPolarToInvariants y ∧ (RenamedBlock.ofFinset J).subringInProof_3 y := fun y hy => hy
   obtain ⟨hMatrixIdentity_248, hMatrixIdentity_247, ex⟩ := h.matrixIdentity_827 hx
   obtain ⟨hExMatrixIdentity_2, hExMatrixIdentity, ex'⟩ := h.matrixIdentity_827 hx'
   obtain ⟨hMatrixIdentity_245, hMatrixIdentity_242, euImpl⟩ := h.matrixIdentity_827 hu
@@ -78,17 +78,17 @@ theorem infinitePlaceEqZero (I J : Finset MixedAlphabetIndex) (hIJ : Disjoint I 
   set pu' := polynomialIff u'
   have hSubringEqSubtype := fun {p : h.W.M.F} (hp : IsRenamingInvariant p) => h.haveIIsDense_2 hp I
   have resInProof_5 := fun {p : h.W.M.F} (hp : IsRenamingInvariant p) => h.haveIIsDense_2 hp J
-  have hIsClosedIdentity_2 := (isClosedInProof_5 (W := h.W) (FamElimInrDepNilData.cardLeMul I).I).1
-  have hIsClosedIdentity_3 := (isClosedInProof_5 (W := h.W) (FamElimInrDepNilData.cardLeMul J).I).1
-  have hPuInProof_3 : ∀ y y' : h.W.M.F, (FamElimInrDepNilData.cardLeMul I).subalgebraMvPolynomial h.W y → (FamElimInrDepNilData.cardLeMul I).subalgebraMvPolynomial h.W y' →
-      (FamElimInrDepNilData.cardLeMul I).subalgebraMvPolynomial h.W (y ⊞₂ y') := by
+  have hIsClosedIdentity_2 := (isClosedInProof_5 (W := h.W) (RenamedBlock.ofFinset I).I).1
+  have hIsClosedIdentity_3 := (isClosedInProof_5 (W := h.W) (RenamedBlock.ofFinset J).I).1
+  have hPuInProof_3 : ∀ y y' : h.W.M.F, (RenamedBlock.ofFinset I).InvSmulStepsMemDisjointStepClosure h.W y → (RenamedBlock.ofFinset I).InvSmulStepsMemDisjointStepClosure h.W y' →
+      (RenamedBlock.ofFinset I).InvSmulStepsMemDisjointStepClosure h.W (y ⊞₂ y') := by
     intro y y' hy hy'
-    simp only [FamElimInrDepNilData.subalgebraMvPolynomial, FamElimInrDepNilData.cardLeMul, inv_one, one_smul] at hy hy' ⊢
+    simp only [RenamedBlock.InvSmulStepsMemDisjointStepClosure, RenamedBlock.ofFinset, inv_one, one_smul] at hy hy' ⊢
     exact hIsClosedIdentity_2.box y hy y' hy'
-  have hPuInProof : ∀ y y' : h.W.M.F, (FamElimInrDepNilData.cardLeMul J).subalgebraMvPolynomial h.W y → (FamElimInrDepNilData.cardLeMul J).subalgebraMvPolynomial h.W y' →
-      (FamElimInrDepNilData.cardLeMul J).subalgebraMvPolynomial h.W (y ⊞₂ y') := by
+  have hPuInProof : ∀ y y' : h.W.M.F, (RenamedBlock.ofFinset J).InvSmulStepsMemDisjointStepClosure h.W y → (RenamedBlock.ofFinset J).InvSmulStepsMemDisjointStepClosure h.W y' →
+      (RenamedBlock.ofFinset J).InvSmulStepsMemDisjointStepClosure h.W (y ⊞₂ y') := by
     intro y y' hy hy'
-    simp only [FamElimInrDepNilData.subalgebraMvPolynomial, FamElimInrDepNilData.cardLeMul, inv_one, one_smul] at hy hy' ⊢
+    simp only [RenamedBlock.InvSmulStepsMemDisjointStepClosure, RenamedBlock.ofFinset, inv_one, one_smul] at hy hy' ⊢
     exact hIsClosedIdentity_3.box y hy y' hy'
   have hIntegralClosureEqAddMem := h.haveIIsDense hIJ hu
   have hHuIdentity_3 := h.haveIIsDense hIJ hu'
@@ -117,8 +117,8 @@ theorem infinitePlaceEqZero (I J : Finset MixedAlphabetIndex) (hIJ : Disjoint I 
       matrixIdentity hUnitsIdentity_3 pu, matrixIdentity hUnitsIdentity_3 pxImpl]
     ring
   have hPuIdentity : (pu ⊞₂ pxImpl) ⊞₂ (pu' ⊞₂ hUnitsIdentity_3) = (pu ⊞₂ pu') ⊞₂ (pxImpl ⊞₂ hUnitsIdentity_3) := by
-    rw [SmulBoxMatrixInfixlData.elimInProof F hMatrixIdentity_242 hMatrixIdentity_247 (hPuInProof_2 _ _ hMatrixIdentityHu_2 hExMatrixIdentity), ← SmulBoxMatrixInfixlData.elimInProof F hMatrixIdentity_247 hMatrixIdentityHu_2 hExMatrixIdentity,
-      boxMidIdentityEq pxImpl pu', SmulBoxMatrixInfixlData.elimInProof F hMatrixIdentityHu_2 hMatrixIdentity_247 hExMatrixIdentity, ← SmulBoxMatrixInfixlData.elimInProof F hMatrixIdentity_242 hMatrixIdentityHu_2 (hPuInProof_2 _ _ hMatrixIdentity_247 hExMatrixIdentity)]
+    rw [IsPairingAdditiveCone.elimInProof F hMatrixIdentity_242 hMatrixIdentity_247 (hPuInProof_2 _ _ hMatrixIdentityHu_2 hExMatrixIdentity), ← IsPairingAdditiveCone.elimInProof F hMatrixIdentity_247 hMatrixIdentityHu_2 hExMatrixIdentity,
+      boxMidIdentityEq pxImpl pu', IsPairingAdditiveCone.elimInProof F hMatrixIdentityHu_2 hMatrixIdentity_247 hExMatrixIdentity, ← IsPairingAdditiveCone.elimInProof F hMatrixIdentity_242 hMatrixIdentityHu_2 (hPuInProof_2 _ _ hMatrixIdentity_247 hExMatrixIdentity)]
   refine ⟨?_, ?_, ?_⟩
   ·
     have hBoxIdentity_9 := spanBoundSubmodule.box _ hMatrixIdentity_248 _ hExMatrixIdentity_2

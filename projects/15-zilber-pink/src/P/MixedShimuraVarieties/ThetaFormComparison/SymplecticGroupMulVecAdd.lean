@@ -3,7 +3,7 @@ import P.MixedShimuraVarieties.ThetaFormComparison.SubmoduleMatrix
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 noncomputable section
-namespace MixedShimura.ProjectiveVarietiesImpl
+namespace MixedShimura.SymplecticEmbedding
 open Matrix Complex PureShimura PureShimura.L MixedShimura.S
 open SiegelModularVarieties (idealMvPowerSeries_2 SubringIsHomogeneousOneData matrixSymplecticGroup ofRealIdentity derivationInProof submoduleAddSubmonoid PrimesPminLogPminData)
 open OptimalSubvarieties (analyticAtIdentity bkImpl detEqFromCols mulMembership e3Impl subringInProof_9 subalgebraInProof_3 rankLeMinpoly matrixInProof_12 baseVarInProof mapMatrixIdentity_2)
@@ -22,12 +22,12 @@ theorem baseVarIdentity {β : matrixSymplecticGroup (g + r) ℚ} (h : subalgebra
   refine ⟨⟨Z, SymplecticGroup.mem_iff.2 (injectiveCastRingHom ?_)⟩, fun k => funext fun i => Int.cast_injective (α := ℚ) ?_, rfl⟩
   · rw [Matrix.map_mul, Matrix.map_mul, j]; exact SymplecticGroup.mem_iff.1 p.1
   · simpa [OptimalSubvarieties.low, Pi.single_apply] using congrFun (p.2 k) i
-theorem invMemNonunitsIff {E : Dt} {δ : memPts E.n} (h : MvPolynomialIsHomogeneousCondition E.L (algebraMapIffMul δ)) {y} (m : y ∈ E.X) (m' : arithmeticAction δ y ∈ E.X) : PureShimura.ArithmeticActionCondition_2 E.L E.y₀ δ := by
+theorem invMemNonunitsIff {E : Dt} {δ : memPts E.n} (h : MvPolynomialIsHomogeneousCondition E.L (algebraMapIffMul δ)) {y} (m : y ∈ E.X) (m' : arithmeticAction δ y ∈ E.X) : PureShimura.IsAut E.L E.y₀ δ := by
   have sub : ∀ {δ : memPts E.n}, MvPolynomialIsHomogeneousCondition E.L (algebraMapIffMul δ) → ∀ y ∈ E.X, arithmeticAction δ y ∈ E.X → arithmeticAction δ '' E.X ⊆ E.X := fun {δ} h y m m' => by
     refine .trans ((isPreconnected_connectedComponentIn.image _ (continuous_const.matrix_mulVec continuous_id).continuousOn).subset_connectedComponentIn
       ⟨y, m, rfl⟩ ?_) (connectedComponentIn_eq m').ge
     rintro _ ⟨x, o, rfl⟩
-    exact MvPolynomialIsHomogeneousCondition.pts (by rw [idealIdentity, ← mvPolynomialEqCast]; exact hmqImpl.1 h) (idealIdentityIdentity δ).1 (connectedComponentIn_subset _ _ o)
+    exact MvPolynomialIsHomogeneousCondition.mulVec_mem_periodPoints (by rw [idealIdentity, ← mvPolynomialEqCast]; exact hmqImpl.1 h) (idealIdentityIdentity δ).1 (connectedComponentIn_subset _ _ o)
   refine ⟨fun x => injectiveCastRingHom ?_, (sub h y m m').antisymm fun z o => ⟨arithmeticAction δ⁻¹ z, sub (h.fderivIdentity (invEqRightInvMemPtsEq δ).1) _ m' ?_ ⟨z, o, rfl⟩, ?_⟩⟩
   · have c : ∀ x, (ad E.L ℤ x).map (Int.castRingHom ℚ) = ad E.L ℚ (Int.castRingHom ℚ ∘ x) := fun x => by
       ext; simp only [ad, map_apply, Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul]; simp
@@ -62,19 +62,19 @@ structure FixMemMvPolynomialSymplecticGroup (u : FlipCondition n ℚ) : Prop whe
   w : subgroupEquiv_4 D ℚ *ᵥ u *ᵥ D.w = D.w
   mem : mvPolynomialInProof_5 ℂ u *ᵥ μ₀ ∈ hermitianDomain D μ₀
 theorem finrankEqSubmodule : subgroupEquiv_4 D ℚ *ᵥ D.w = D.w := (subgroupEquivEqBinaryPolynomial_2 finsuppStrictBound).1
-theorem pW (x : MatrixMvPolynomialCondition n ℚ) : ad D.L ℚ D.w *ᵥ x = colIdentityMemValuationSubring D ℚ *ᵥ x + (2 : ℚ) • BinaryPolynomialImpl D ℚ *ᵥ x := by
+theorem pW (x : MatrixMvPolynomialCondition n ℚ) : ad D.L ℚ D.w *ᵥ x = colIdentityMemValuationSubring D ℚ *ᵥ x + (2 : ℚ) • weightTwoProjector D ℚ *ᵥ x := by
   conv_lhs => rw [← mulEqSubring (D := D) x, mulVec_add, mulVec_add, show ad D.L ℚ D.w *ᵥ _ = _ from matrixEqZero_4 x, show ad D.L ℚ D.w *ᵥ _ = _ from matrixEqOne_4 x,
     show ad D.L ℚ D.w *ᵥ _ = _ from prodEqMul x]
   simp
 def existsIsUnitFactorial (F : Fin r → Matrix (Fin n) (idealMvPowerSeries_2 g) ℚ) (u : FlipCondition n ℚ) : matrixSymplecticGroup g ℚ := ∑ j, isAlgClosedIsLocalRing e j * u * F j
 variable {u u' : FlipCondition n ℚ}
 theorem FixMemMvPolynomialSymplecticGroup.mapDomainEqDegree (q : FixMemMvPolynomialSymplecticGroup D μ₀ u) (i : u * u' = 1) (x : MatrixMvPolynomialCondition n ℚ) : mapDomainEqDegree D ℚ (u *ᵥ x) = mapDomainEqDegree D ℚ x := by
-  have : isKillingDistinct D.L ℚ *ᵥ D.w = isKillingDistinct D.L ℚ *ᵥ u *ᵥ D.w := by
-    have := congrArg (· *ᵥ (colIdentityMemValuationSubring D ℚ *ᵥ u *ᵥ D.w + (2 : ℚ)⁻¹ • BinaryPolynomialImpl D ℚ *ᵥ u *ᵥ D.w)) (valueEqZero_52 (D := D) (R := ℚ))
+  have : killingMatrix D.L ℚ *ᵥ D.w = killingMatrix D.L ℚ *ᵥ u *ᵥ D.w := by
+    have := congrArg (· *ᵥ (colIdentityMemValuationSubring D ℚ *ᵥ u *ᵥ D.w + (2 : ℚ)⁻¹ • weightTwoProjector D ℚ *ᵥ u *ᵥ D.w)) (valueEqZero_52 (D := D) (R := ℚ))
     simp only [← mulVec_mulVec, mulVec_add (W D ℚ), mulVec_smul (W D ℚ), iffSubmoduleMemIInf.1 (matrixEqOne_4 _), iffSubmoduleMemIInf.1 (prodEqMul _), smul_smul, zero_mulVec] at this
     rw [← mulEqSubring (D := D) (u *ᵥ D.w), q.w, add_assoc, mulVec_add, left_eq_add]
     simpa using this
-  rw [tailIdentity, tailIdentity, xIdentity_38, show (u *ᵥ x) ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ D.w = _ by
+  rw [tailIdentity, tailIdentity, xIdentity_38, show (u *ᵥ x) ⬝ᵥ killingMatrix D.L ℚ *ᵥ D.w = _ by
     rw [this, ← vecMul_transpose, ← dotProduct_mulVec, mulVec_mulVec, mulVec_mulVec, q.hm.isKillingDistinct i]]
 theorem FixMemMvPolynomialSymplecticGroup.coeffGt (q : FixMemMvPolynomialSymplecticGroup D μ₀ u) (i : u * u' = 1) {s : Matrix (Fin n) (Fin B.D.n) ℚ} (hs : e.α * s = 1) : e.α * u = e.α * u * s * e.α :=
   aEqB_2 fun v => by
@@ -84,10 +84,10 @@ theorem FixMemMvPolynomialSymplecticGroup.coeffGt (q : FixMemMvPolynomialSymplec
     exact aEqB_2 fun t => by
       simp only [← mulVec_mulVec, zero_mulVec]
       exact q.hi _ (by rw [mulVec_mulVec, this, zero_mulVec])
-variable (a : SubmoduleFrameSubalgebraEmbGraphData) (h₀ : μ₀ ∈ pts D)
+variable (a : SubmoduleFrameSubalgebraEmbGraphData) (h₀ : μ₀ ∈ periodPoints D)
 include a h₀
 include e in
-theorem matrixInProof_10 {γ : memPts n} (h : ArithmeticActionCondition_2 D μ₀ (γ.1.map Int.cast)) : FixMemMvPolynomialSymplecticGroup D μ₀ (algebraMapIffMul γ) := by
+theorem matrixInProof_10 {γ : memPts n} (h : IsAut D μ₀ (γ.1.map Int.cast)) : FixMemMvPolynomialSymplecticGroup D μ₀ (algebraMapIffMul γ) := by
   rw [← mvPolynomialEqCast] at h
   generalize algebraMapIffMul γ = u at h
   have m := mem_connectedComponentIn h₀
@@ -105,7 +105,7 @@ theorem matrixInProof_10 {γ : memPts n} (h : ArithmeticActionCondition_2 D μ�
     have d := mulEqSubring (D := D) (ad D.L ℚ x *ᵥ colIdentityMemValuationSubring D ℚ *ᵥ y)
     rw [k _ _ p, (singleIdentity_5 x _).2.1, p, (subgroupEquivEqBinaryPolynomial (matrixEqOne_4 y)).1, (subgroupEquivEqBinaryPolynomial (matrixEqOne_4 y)).2.1, matrixMapNegEq, neg_mulVec, show ad D.L ℚ D.w *ᵥ _ = _ from matrixEqOne_4 y, mulVec_zero] at d
     have s := add_mem (prodEqMul (D := D) (ad D.L ℚ x *ᵥ colIdentityMemValuationSubring D ℚ *ᵥ y)) (prodEqMul y)
-    rw [show y = BinaryPolynomialImpl D ℚ *ᵥ ad D.L ℚ x *ᵥ colIdentityMemValuationSubring D ℚ *ᵥ y + BinaryPolynomialImpl D ℚ *ᵥ y - ad D.L ℚ x *ᵥ colIdentityMemValuationSubring D ℚ *ᵥ y by
+    rw [show y = weightTwoProjector D ℚ *ᵥ ad D.L ℚ x *ᵥ colIdentityMemValuationSubring D ℚ *ᵥ y + weightTwoProjector D ℚ *ᵥ y - ad D.L ℚ x *ᵥ colIdentityMemValuationSubring D ℚ *ᵥ y by
       linear_combination (norm := module) o - d - mulEqSubring (D := D) y, mulVec_sub, fix _ s, hm.colIdentity, mulVec_sub, k _ _ p', (mulEqE s).1, sub_zero]
   refine ⟨hm, fix, hi, ?_, m'⟩
   have := hi (x + D.w) (by rw [mulVec_add, p, finrankEqSubmodule, neg_add_cancel])
@@ -162,8 +162,8 @@ theorem submonoidInProof_6.rel (s : existsIsUnitFactorial e F u ∈ symplecticGr
     transpose_add, transpose_sub, transpose_neg, transpose_smul] at k2Impl k3 ⊢
   linear_combination (norm := module) -(2 : ℚ)⁻¹ • k2Impl - (2 : ℚ)⁻¹ • k3
 end
-theorem lift : ∃ N, 0 < N ∧ ∀ γ : memPts n, ArithmeticActionCondition_2 D μ₀ (γ.1.map Int.cast) → ArithmeticActionCondition_2 D μ₀ (γ⁻¹.1.map Int.cast) → expSym N γ.1 1 →
-    ∃ (β : submoduleAddSubmonoid (g + r)) (δ : memPts B.D.n), baseVarInProof β ∧ PureShimura.ArithmeticActionCondition_2 B.D.L B.D.y₀ δ ∧ ValuationSubmonoidCondition e (derivationInProof β.1) (algebraMapIffMul δ) (algebraMapIffMul γ) := by
+theorem lift : ∃ N, 0 < N ∧ ∀ γ : memPts n, IsAut D μ₀ (γ.1.map Int.cast) → IsAut D μ₀ (γ⁻¹.1.map Int.cast) → expSym N γ.1 1 →
+    ∃ (β : submoduleAddSubmonoid (g + r)) (δ : memPts B.D.n), baseVarInProof β ∧ PureShimura.IsAut B.D.L B.D.y₀ δ ∧ ValuationSubmonoidCondition e (derivationInProof β.1) (algebraMapIffMul δ) (algebraMapIffMul γ) := by
   obtain ⟨F, hF⟩ := projectiveVarieties e a
   obtain ⟨s, hs⟩ := freeAlgebraLePow e
   generalize hK : ∑ j, (isAlgClosedIsLocalRing e j * F j)ᵀ * -J (Fin g) ℚ * (isAlgClosedIsLocalRing e j * F j) = K
@@ -224,4 +224,4 @@ theorem lift : ∃ N, 0 < N ∧ ∀ γ : memPts n, ArithmeticActionCondition_2 D
   · convert (vMembership_4 e q.mem).1.2 using 1
     refine smul_right_injective _ (two_ne_zero (α := ℝ)) ?_
     simp only [arithmeticAction, ← mvPolynomialEqCast, ← mulVec_smul, ← iioInProof e m, ← iioInProof e q.mem, jjImpl, mulVec_mulVec, ← mvPolynomialIdentity_15, R.1]
-end MixedShimura.ProjectiveVarietiesImpl
+end MixedShimura.SymplecticEmbedding

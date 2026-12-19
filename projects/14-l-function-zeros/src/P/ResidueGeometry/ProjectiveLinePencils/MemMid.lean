@@ -86,7 +86,7 @@ theorem distLeCard_10 (s : ZMod p) :
   have l2Impl := h.expLeY
   have hγ : IsBoundedWeight p γ := (indicatorBase_2 η l).smul _
   have ratio : 1 ≤ (1 + η / 2) / (1 - η / 4) := by rw [le_div_iff₀ (by linarith)]; linarith
-  have finsuppStrictBound : 0 ≤ windowMass η := Real.log_nonneg ratio
+  have argumentInProof_399 : 0 ≤ windowMass η := Real.log_nonneg ratio
   have hk : 2 * Real.exp (windowMass η) ≤ ((onePointZMod_26 p).card : ℝ) * ((1 : ℝ≥0) : ℝ) := by
     rw [cardIdentity_21, windowMass, Real.exp_log (by linarith), NNReal.coe_one, mul_one, ← mul_div_assoc,
       div_le_iff₀ (by linarith)]
@@ -105,12 +105,12 @@ theorem distLeCard_10 (s : ZMod p) :
         linarith [hw.2, mul_pos hValuePos_3 (by linarith : (0 : ℝ) < l),
           show hiEnd η l - lo η l = 3 * η * l / 4 by simp only [hiEnd, lo]; ring]
       · simp [indicatorBaseEqZero hw]
-    simpa [mul_pow, Real.sq_sqrt finsuppStrictBound] using pow_le_pow_left₀ dist_nonneg b 2
+    simpa [mul_pow, Real.sq_sqrt argumentInProof_399] using pow_le_pow_left₀ dist_nonneg b 2
   have hd := linearIndependentZMod_4 (linearIndependentZMod (1 : stableGLModPow p j)) (s : OnePoint (ZMod p))
   rw [aevalIdentityEqCard (O := O) hγ 1 (onePointZMod_26 p) (fun μ _ => (pa μ).1) (s : OnePoint (ZMod p))]
-  have finsuppEqAdd := distIdentity_33 O.Z hd (smulMeasurableRealToNNReal hγ (onePointZMod_26 p).card) (indicatorMeasurableSetSingleton hγ)
+  have argumentInProof_472 := distIdentity_33 O.Z hd (smulMeasurableRealToNNReal hγ (onePointZMod_26 p).card) (indicatorMeasurableSetSingleton hγ)
     (hγ.add hγ) hγ
-  refine (le_of_eq finsuppEqAdd).trans
+  refine (le_of_eq argumentInProof_472).trans
     ((add_le_add (bound (hd.ne_zero 0) (smulMeasurableRealToNNReal hγ _) (hγ.add hγ) fun μ => ?_)
       (bound (hd.ne_zero 1) (indicatorMeasurableSetSingleton hγ) hγ fun μ => ?_)).trans (le_of_eq (by ring)))
   · rw [(pa μ).2.1, Pi.add_apply, NNReal.coe_add, e μ, cardIdentity_21, ← abs_neg]

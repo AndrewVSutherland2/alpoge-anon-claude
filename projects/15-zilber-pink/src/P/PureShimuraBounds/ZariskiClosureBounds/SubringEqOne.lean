@@ -28,7 +28,7 @@ theorem addIdentity_45 (i j R : ℕ) : A i (A j R) = A (i + j) R := (iterate_add
 theorem rBound_4 (j R : ℕ) : R ≤ A j R := id_le_iterate_of_id_le (fun x => (lt_ack_right 6 x).le) j R
 variable (colLeSpan : ContainsSpecialLinearCardCondition) (coeffEqSign : SubringAddSubmonoidCondition) (r : EvalDistinctExpSymCondition k C)
 include colLeSpan coeffEqSign r
-theorem vanishingIdealEqIdeal_2 (b : ContainsSpecialLinearImpl R) (c : Fintype.card κ ≤ R) (g : ElimCardValuationSubringCondition R fun p : (κ → ℂ) × (κ → ℂ) => C p.1 p.2) (hd : d ≤ R) (hi : i ≤ R) (S : Set (κ → ℂ)) :
+theorem vanishingIdealEqIdeal_2 (b : IsLarge R) (c : Fintype.card κ ≤ R) (g : ElimCardValuationSubringCondition R fun p : (κ → ℂ) × (κ → ℂ) => C p.1 p.2) (hd : d ≤ R) (hi : i ≤ R) (S : Set (κ → ℂ)) :
     (vanishingIdeal ℂ ((subringInProof_7 C)^[i] (DifferentiableAtInlIdentityCondition k C S d))).minimalPrimes.ncard ≤ A 34 R ∧
       ∀ q ∈ (vanishingIdeal ℂ ((subringInProof_7 C)^[i] (DifferentiableAtInlIdentityCondition k C S d))).minimalPrimes, q = Ideal.span {f ∈ q | f.totalDegree ≤ A 34 R} := by
   obtain ⟨a, e⟩ := evalIffAeval (k := k) (C := C) S d
@@ -39,14 +39,14 @@ theorem vanishingIdealEqIdeal_2 (b : ContainsSpecialLinearImpl R) (c : Fintype.c
   have := (logDet.subringLinearMap (s := sAImpl b) g).comp₂ (S := fun _ => C)
   have h := colLeSpan ((κ → Fin (d + 1)) → (κ → Fin (d + 1)) → ℂ) κ _ (fun p => C p.2 p.2 ∧ ∀ t : Fin (i + 1) → κ → ℂ, t 0 = p.2 →
     (∀ j : Fin i, C (t j.castSucc) (t j.succ)) → C (t (Fin.last i)) (t (Fin.last i)) ∧
-      ∀ l, ∑ μ, p.1 l μ * ∏ x, t (Fin.last i) x ^ (μ x : ℕ) = 0) a ((sAImpl b).factorialBoundIdentity 30) (subgroupEquivEval _ _ _) (subgroupEquivEval _ _ _) (aMembership_2 (sAImpl b) 30)
+      ∀ l, ∑ μ, p.1 l μ * ∏ x, t (Fin.last i) x ^ (μ x : ℕ) = 0) a ((sAImpl b).factorialBoundIdentity 30) (le_seq_of_le _ _ _) (le_seq_of_le _ _ _) (aMembership_2 (sAImpl b) 30)
   rw [← addIdentity_45 4 30, Set.ext fun w => (existsValuationSubringSubring subalgebraInProof_129.1 r i w).trans (show _ ↔ w ∈ {w | _} from and_congr_right' (forall₃_congr fun t _ _ => e _))]
   exact ⟨h.1, fun q u => (h.2 q (mem_insert_of_mem _ u)).1⟩
 variable [Countable k] {B : ℕ → Set (κ → ℂ)} {O : Set (κ → ℂ)}
   (s : ∀ ρ, ∀ w ∈ B ρ, C w w ∧ (∃ b' : κ → k, w = algebraMap k ℂ ∘ b') ∧ ∀ y, C w y → y ∈ B (ρ + 1))
   (cn : ∀ Y : Set (κ → ℂ), (∀ y ∈ Y, ∀ y', C y y' → y' ∈ Y) → ∀ ρ, ∀ b ∈ B ρ, b ∈ Y → O ⊆ Y) (n : (B 0).Nonempty)
 include s cn n
-theorem oInclusion (m : ℕ) : ∀ R ρ, ContainsSpecialLinearImpl R → Fintype.card κ ≤ R → (ElimCardValuationSubringCondition R fun p : (κ → ℂ) × (κ → ℂ) => C p.1 p.2) → m * (A 70)^[m] R ≤ ρ →
+theorem oInclusion (m : ℕ) : ∀ R ρ, IsLarge R → Fintype.card κ ≤ R → (ElimCardValuationSubringCondition R fun p : (κ → ℂ) × (κ → ℂ) => C p.1 p.2) → m * (A 70)^[m] R ≤ ρ →
     (∀ w ∈ DifferentiableAtInlIdentityCondition k C (B ρ) R, finrankLeMinpoly k w < m) → O ⊆ DifferentiableAtInlIdentityCondition k C (B ρ) R := by
   have finsuppAntidiagIffDegree : Monotone B := monotone_nat_of_le_succ fun ρ w h => (s ρ w h).2.2 w (s ρ w h).1
   have constantCoeffEqAdd : ∀ {ρ ρ' d}, ρ ≤ ρ' → B ρ ⊆ DifferentiableAtInlIdentityCondition k C (B ρ') d := fun l w h => ⟨(s _ w h).1, fun _ _ z => z w (finsuppAntidiagIffDegree l h)⟩
@@ -67,11 +67,11 @@ theorem oInclusion (m : ℕ) : ∀ R ρ, ContainsSpecialLinearImpl R → Fintype
     rw [addIdentity_45] at t
     obtain ⟨Y, y1Impl, y2, x, x1, x2Impl⟩ | o := drop r (subalgebraSubring_3 r subalgebraInProof_129 i) (fun w u => h w (subringSubsetV i u)) st
       (ball _ i ρ (constantCoeffEqAdd (Nat.add_le_add_left (li.trans ((sAImpl b).up (i := 34) (j := 70))) ρ))) (fun x u => (s ρ x u).2.1) t.1 t.2
-      (subgroupEquivEval (sAImpl b) ((sAImpl b).mvPolynomialInProof_3 68 * (sAImpl b).mvPolynomialInProof_3 68) 70)
+      (le_seq_of_le (sAImpl b) ((sAImpl b).mvPolynomialInProof_3 68 * (sAImpl b).mvPolynomialInProof_3 68) 70)
     · exact (cn Y y2 ρ x x1 x2Impl).trans (y1Impl.trans (subringSubsetV i))
     exact fun w u => (ih (A 70 R) ρ (b.trans (rBound_4 70 R)) (c.trans (rBound_4 70 R)) (P.eqvAddSubmonoid g (rBound_4 70 R)) (by omega) o u).imp_right
       fun a P l z => a P (l.trans (rBound_4 70 R)) fun x e => z x (finsuppAntidiagIffDegree (Nat.le_add_right _ _) e)
-theorem subringEqOne {ρ : ℕ} (b : ContainsSpecialLinearImpl R) (c : Fintype.card κ < R) (g : ElimCardValuationSubringCondition R fun p : (κ → ℂ) × (κ → ℂ) => C p.1 p.2) (l : R * (A 70)^[R] R ≤ ρ) :
+theorem subringEqOne {ρ : ℕ} (b : IsLarge R) (c : Fintype.card κ < R) (g : ElimCardValuationSubringCondition R fun p : (κ → ℂ) × (κ → ℂ) => C p.1 p.2) (l : R * (A 70)^[R] R ≤ ρ) :
     O ⊆ DifferentiableAtInlIdentityCondition k C (B ρ) R := oInclusion colLeSpan coeffEqSign r s cn n R R ρ b c.le g l fun w _ => (finrankBound_2 w).trans_lt (Nat.cast_lt.2 c)
 
 end PureShimuraBounds.M.CardCondition_7

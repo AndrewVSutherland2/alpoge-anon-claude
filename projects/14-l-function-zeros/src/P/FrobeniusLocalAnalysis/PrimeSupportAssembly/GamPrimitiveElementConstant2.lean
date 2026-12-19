@@ -148,9 +148,9 @@ theorem mvPolynomialLePow_29 {x Z T q₀ P I mvPolynomialInProof_5 h a : ℝ} (h
         le_mul_of_one_le_right (mul_nonneg hhx.le (div_nonneg hMulNonnegIdentity_28 hq3.le)) coefficientNormInProof
     _ = h * x / q₀ ^ 3 * Z * T := by ring
 
-theorem gamPrimitiveElementConstant (hH : ZeroFreeHalfPlane.Field.QuantitativeImpl.NeZeroMeasurableConditionCondition L) :
-    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 primitiveElementConstantImpl c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
-    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl), x₀ ≤ subalgebraInProof.x →
+theorem gamPrimitiveElementConstant (hH : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) :
+    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 argumentInProof_152 c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
+    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152), x₀ ≤ subalgebraInProof.x →
     ∀ p ∈ R.logLeFinrank, ∀ v : Fin subalgebraInProof.I → LocalResolutionData.PrimesResLargeErrData L, (∀ b, (R.L' p).SubringLocalResolutionDataCondition subalgebraInProof.mvPolynomialInProof_5 (subalgebraInProof.bMembership p.1) (v b)) →
     ∀ (X : R.cardCharZero → MixedSampleSpace → expIdentity subalgebraInProof.w.D subalgebraInProof.q) (Xb : Fin subalgebraInProof.I → MixedSampleSpace → expIdentity subalgebraInProof.w.D R.q'), R.HaveISubalgebraCondition X Xb →
       haveI := subalgebraInProof.neZeroInProof
@@ -162,7 +162,7 @@ theorem gamPrimitiveElementConstant (hH : ZeroFreeHalfPlane.Field.QuantitativeIm
   obtain ⟨cF, hF⟩ := ArtinLSeries.SubalgebraGamPrimitiveElementData.algebraMapMapRingHom (L := L) β₀ A a K₀ Q cH
   obtain ⟨continuousGtFderiv, hD⟩ := ArtinLSeries.IsLittleOConstIdAtTopIPosTheory.gamPrimitiveElementConstant_2 (L := L) β₀ A a K₀ Q cH
   obtain ⟨countablePolynomial, hP⟩ := ArtinLSeries.N'EqMemSuppTheory.expIdentityLeSubalgebra (L := L) β₀ A a K₀ Q cH
-  refine ⟨max (max cS cF) (max (max continuousGtFderiv countablePolynomial) 1), fun gamPrimitiveElementConstant_8 hOneBound_41 gam_2 primitiveElementConstantImpl c B => ?_⟩
+  refine ⟨max (max cS cF) (max (max continuousGtFderiv countablePolynomial) 1), fun gamPrimitiveElementConstant_8 hOneBound_41 gam_2 argumentInProof_152 c B => ?_⟩
   have hSO : cS ≤ gamPrimitiveElementConstant_8 := le_trans (le_trans (le_max_left _ _) (le_max_left _ _)) hOneBound_41
   have ratFuncRatFunc : cF ≤ gamPrimitiveElementConstant_8 := le_trans (le_trans (le_max_right _ _) (le_max_left _ _)) hOneBound_41
   have hMem_2 : continuousGtFderiv ≤ gamPrimitiveElementConstant_8 :=
@@ -170,9 +170,9 @@ theorem gamPrimitiveElementConstant (hH : ZeroFreeHalfPlane.Field.QuantitativeIm
   have hMulIdentity_11 : countablePolynomial ≤ gamPrimitiveElementConstant_8 :=
     le_trans (le_trans (le_trans (le_max_right _ _) (le_max_left _ _)) (le_max_right _ _)) hOneBound_41
   have hOIdentity_3 : 1 ≤ gamPrimitiveElementConstant_8 := le_trans (le_trans (le_max_right _ _) (le_max_right _ _)) hOneBound_41
-  obtain ⟨algebraMapIdentity_13, hxF⟩ := hF gamPrimitiveElementConstant_8 ratFuncRatFunc gam_2 primitiveElementConstantImpl c B
-  obtain ⟨subfieldInProof_10, hxD⟩ := hD gamPrimitiveElementConstant_8 hMem_2 gam_2 primitiveElementConstantImpl c B
-  obtain ⟨mvPolynomialGt_4, hxP⟩ := hP gamPrimitiveElementConstant_8 hMulIdentity_11 gam_2 primitiveElementConstantImpl c B
+  obtain ⟨algebraMapIdentity_13, hxF⟩ := hF gamPrimitiveElementConstant_8 ratFuncRatFunc gam_2 argumentInProof_152 c B
+  obtain ⟨subfieldInProof_10, hxD⟩ := hD gamPrimitiveElementConstant_8 hMem_2 gam_2 argumentInProof_152 c B
+  obtain ⟨mvPolynomialGt_4, hxP⟩ := hP gamPrimitiveElementConstant_8 hMulIdentity_11 gam_2 argumentInProof_152 c B
   refine ⟨max (max algebraMapIdentity_13 subfieldInProof_10) (max mvPolynomialGt_4 16), ?_⟩
   intro subalgebraInProof R hx p hp v hvImpl X Xb hJU
   have := subalgebraInProof.neZeroInProof
@@ -223,7 +223,7 @@ theorem gamPrimitiveElementConstant (hH : ZeroFreeHalfPlane.Field.QuantitativeIm
       exact_mod_cast this
     · refine ArtinLSeries.LocalResolutionData.IsGaloisNeZeroTheory_2.subringIdealInclusion _ (fun τ j => ?_)
       have h := ArtinLSeries.LocalResolutionData.finsuppIdentity_11 (hflatImpl p (R.subalgebraInProof_18 k)) ⟨k, rfl⟩ τ j
-      have hn : subalgebraInProof.sc.n ≤ subalgebraInProof.mvPolynomialInProof_5 := by rw [subalgebraInProof.isDedekindDomainNeIsIntegral.n_eq]; exact hSubalgebraIdentity_46
+      have hn : subalgebraInProof.sc.n ≤ subalgebraInProof.mvPolynomialInProof_5 := by rw [subalgebraInProof.scales.n_eq]; exact hSubalgebraIdentity_46
       exact h.trans hn
   have hSqrt_29 := hJU
   unfold SubalgebraGamPrimitiveElementData.HaveISubalgebraCondition at hSqrt_29

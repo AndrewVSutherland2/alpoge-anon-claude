@@ -42,9 +42,9 @@ theorem SubringLamCondition.withBotRecBotCoe (hD : D.SubringLamCondition) [Nonem
     D.adjugateEqDet (δ z) χ ∈ D.k₀ := by
   classical
   have lm : ∀ c, toFunInvFun_3 S (D.prodIdentity_3 χ c) ∈ D.K := fun c => degreeLTMembership (φ := Empty.elim) (fun f => f.elim) (.inr (.inl (χ, c)))
-  have zilberPinkConjectureEqToL : ∀ c, D.matrixIdentity_10 (δ z) (D.prodIdentity_3 χ c) ∈ D.K := fun c => mul_mem (inv_mem (lm c)) (hK _ _ (lm c))
-  choose φ hφ using fun c => hD.rep (zilberPinkConjectureEqToL c)
-  have hφ' : ∀ c, toFunInvFun_3 S (φ c) ∈ D.K := fun c => (hφ c).symm ▸ zilberPinkConjectureEqToL c
+  have argumentInProof_167 : ∀ c, D.matrixIdentity_10 (δ z) (D.prodIdentity_3 χ c) ∈ D.K := fun c => mul_mem (inv_mem (lm c)) (hK _ _ (lm c))
+  choose φ hφ using fun c => hD.rep (argumentInProof_167 c)
+  have hφ' : ∀ c, toFunInvFun_3 S (φ c) ∈ D.K := fun c => (hφ c).symm ▸ argumentInProof_167 c
   obtain ⟨d, ω, hd, hω⟩ := hD.submoduleZModEqAlg δ hK hφ'
   obtain ⟨P, hP⟩ : ∃ P : (O → C) → MvPolynomial (O × Option (Fin 4 × C)) ℚ, ∀ c,
     P c = -∑ o, D.e χ o * MvPolynomial.rename (Prod.mk o) (D.W (c o)) := ⟨_, fun _ => rfl⟩
@@ -140,7 +140,7 @@ theorem SubringLamCondition.matrixMembership_3 (hD : D.SubringLamCondition) [Non
   rw [e1 c fun o => hD.nz _ _ _ _ (hc o).1, e2 c fun o => hD.nz _ _ _ _ (hc o).1]
   exact ⟨fin I, fin I'⟩
 
-theorem SubringLamCondition.sMemEval (hD : D.SubringLamCondition) [Nonempty C] (h0 : submoduleField) (tanInProof : SubfieldDerivationCondition) (algebraicIndependentIdentity : SubfieldMatrixCondition_2) :
+theorem SubringLamCondition.sMemEval (hD : D.SubringLamCondition) [Nonempty C] (h0 : submoduleField) (tanInProof : SubfieldDerivationCondition) (argumentInProof_448 : SubfieldMatrixCondition_2) :
     ∃ δ : D.PolynomialIdentityCondition, (∃ j, δ (D.gen j) ≠ 0) ∧ (∀ o b, δ (D.submoduleInProof δ o b) = 0) ∧ ∀ χ, δ (D.adjugateEqDet δ χ) = 0 := by
   classical
   obtain ⟨ρ, I, δ, tr, hI, hK, hz⟩ := linearIndependentMemSubmodule (F := D.k₀) D.gen
@@ -172,7 +172,7 @@ theorem SubringLamCondition.sMemEval (hD : D.SubringLamCondition) [Nonempty C] (
     · exact oneBound _ (fun o b => (oneMemPow x o b).trans (congrFun hx (.inl (o, b)))) _ _
     · exact (mul_eq_zero.1 ((powBoundInProof x χ).trans (congrFun hx (.inr χ)))).resolve_left
         (inv_ne_zero (filterIff_11.2 (.of_forall (hD.uniformPoints_10 χ))))
-  obtain ⟨x, x0, x1, x2Impl⟩ | ⟨Y, J, y1Impl, y2⟩ := algebraicIndependentIdentity S.G D.k₀ ρ _ _ _ Ω L rfl rk hρ (hD.matrixMembership_3 h0 tanInProof tr δ hK mvPowerSeriesPderiv hL)
+  obtain ⟨x, x0, x1, x2Impl⟩ | ⟨Y, J, y1Impl, y2⟩ := argumentInProof_448 S.G D.k₀ ρ _ _ _ Ω L rfl rk hρ (hD.matrixMembership_3 h0 tanInProof tr δ hK mvPowerSeriesPderiv hL)
   · have a1 : ∀ o b, D.submoduleInProof (cbImpl x) o b = 0 := fun o b => (oneMemPow x o b).trans (x1 _)
     refine ⟨cbImpl x, not_forall.1 fun h => x0 (inj x h), fun o b => by rw [a1, map_zero], fun χ => ?_⟩
     rw [adjugateEqDet, powBoundInProof, toSubringInProof _ (x2Impl χ), zero_sub, map_neg, map_sum, neg_eq_zero]

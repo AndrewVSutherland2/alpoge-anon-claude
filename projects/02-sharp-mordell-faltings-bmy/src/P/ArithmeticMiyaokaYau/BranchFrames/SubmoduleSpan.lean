@@ -3,7 +3,7 @@ import P.ArithmeticMiyaokaYau.BranchFrames.Box
 
 noncomputable section
 
-namespace Arithmetic.Parshin.DataImpl
+namespace Arithmetic.Parshin.BranchFrames
 
 open Module FunctionFieldCurves IntermediateField SpecialisationHeights UnivFilterCondition Filter DynamicalSetting Val
 open scoped Classical NNReal
@@ -41,4 +41,4 @@ theorem submoduleSpanInProof : FamIndepCondition_2 := by
   refine (le_of_mul_le_mul_left this hE).trans ?_
   simpa using Finset.sum_le_card_nsmul Finset.univ _ h fun t _ => ha t
 
-end Arithmetic.Parshin.DataImpl
+end Arithmetic.Parshin.BranchFrames

@@ -16,17 +16,17 @@ variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 theorem algebraMapBound_16 (a : ℝ) (ha : 0 ≤ a) (cH d K₀ : ℕ) (hd : 1 ≤ d) (realInProof_152 B : ℝ) : ∃ x₀ : ℝ, ∀ x : ℝ, x₀ ≤ x →
     ∀ (lo Y algebraMapInProof q : ℝ) (q₀ : ℕ), 1 ≤ lo → lo ≤ Y → Real.log Y ≤ B * Real.log x → algebraMapInProof ^ 10 ≤ Real.log x →
-      x ^ 2 ≤ Real.log q → 0 < q → x ^ artinLSeries_40 a cH ≤ q₀ → (q₀ : ℝ) ≤ 2 * x ^ artinLSeries_40 a cH →
-      artinLSeries_46 d q₀ x a ≤ x ^ (40 * (d : ℝ) * ((a + 12) * cH + 11 * (a + 31))) ∧ 100 ≤ artinLSeries_46 d q₀ x a ∧
-      x ≤ artinLSeries_46 d q₀ x a ∧ algebraMapInProof ^ 10 ≤ artinLSeries_46 d q₀ x a ∧ Real.log lo ≤ Real.sqrt (artinLSeries_46 d q₀ x a) ∧
-      Real.log Y ≤ Real.sqrt (artinLSeries_46 d q₀ x a) ∧ 10 * |realInProof_152| * max algebraMapInProof 1 ≤ artinLSeries_46 d q₀ x a ∧ (K₀ : ℝ) < q₀ ∧
-      x ≤ q₀ ∧ (q₀ : ℝ) ^ 10 * x ^ (4 * (a + 30)) ≤ artinLSeries_46 d q₀ x a ∧ ((q₀ : ℝ) ^ 2) ^ d ≤ artinLSeries_46 d q₀ x a ∧
-      (d : ℝ) * (q₀ : ℝ) ^ 2 ≤ artinLSeries_46 d q₀ x a ∧ Real.log ((q₀ : ℝ) ^ 2) ≤ artinLSeries_46 d q₀ x a ∧
+      x ^ 2 ≤ Real.log q → 0 < q → x ^ qExponent a cH ≤ q₀ → (q₀ : ℝ) ≤ 2 * x ^ qExponent a cH →
+      zParameter d q₀ x a ≤ x ^ (40 * (d : ℝ) * ((a + 12) * cH + 11 * (a + 31))) ∧ 100 ≤ zParameter d q₀ x a ∧
+      x ≤ zParameter d q₀ x a ∧ algebraMapInProof ^ 10 ≤ zParameter d q₀ x a ∧ Real.log lo ≤ Real.sqrt (zParameter d q₀ x a) ∧
+      Real.log Y ≤ Real.sqrt (zParameter d q₀ x a) ∧ 10 * |realInProof_152| * max algebraMapInProof 1 ≤ zParameter d q₀ x a ∧ (K₀ : ℝ) < q₀ ∧
+      x ≤ q₀ ∧ (q₀ : ℝ) ^ 10 * x ^ (4 * (a + 30)) ≤ zParameter d q₀ x a ∧ ((q₀ : ℝ) ^ 2) ^ d ≤ zParameter d q₀ x a ∧
+      (d : ℝ) * (q₀ : ℝ) ^ 2 ≤ zParameter d q₀ x a ∧ Real.log ((q₀ : ℝ) ^ 2) ≤ zParameter d q₀ x a ∧
       (q₀ : ℝ) ^ ⌈x⌉₊ * lo ^ 3 ≤ q := by
-  set C := artinLSeries_40 a cH with hCdef
+  set C := qExponent a cH with hCdef
   have hByIdentity_864 : 80 ≤ C := by
     have h0 : (0 : ℝ) ≤ (a + 12) * cH := mul_nonneg (by linarith) (Nat.cast_nonneg _)
-    simp only [hCdef, artinLSeries_40]
+    simp only [hCdef, qExponent]
     linarith
   have hK0 : (0 : ℝ) ≤ K₀ := Nat.cast_nonneg _
   have hB0 := abs_nonneg B
@@ -76,12 +76,12 @@ theorem algebraMapBound_16 (a : ℝ) (ha : 0 ≤ a) (cH d K₀ : ℕ) (hd : 1 �
     calc x = x ^ (1 : ℝ) := (Real.rpow_one x).symm
       _ ≤ x ^ (4 * (a + 30)) := Real.rpow_le_rpow_of_exponent_le hx1 (by linarith)
   have hPowEqOneLePow_99 : (1 : ℝ) ≤ (q₀ : ℝ) ^ (10 * d) := one_le_pow₀ hq1Impl
-  have hZImpl : artinLSeries_46 d q₀ x a = (q₀ : ℝ) ^ (10 * d) * x ^ (4 * (a + 30)) := rfl
-  have hxZImpl : x ≤ artinLSeries_46 d q₀ x a :=
+  have hZImpl : zParameter d q₀ x a = (q₀ : ℝ) ^ (10 * d) * x ^ (4 * (a + 30)) := rfl
+  have hxZImpl : x ≤ zParameter d q₀ x a :=
     le_trans hApproxIdentity (by rw [hZImpl]; exact le_mul_of_one_le_left hPowEqRpowNonneg_9 hPowEqOneLePow_99)
-  have hAlgebraMapIdentity_19 : (q₀ : ℝ) ^ (10 * d) ≤ artinLSeries_46 d q₀ x a := by
+  have hAlgebraMapIdentity_19 : (q₀ : ℝ) ^ (10 * d) ≤ zParameter d q₀ x a := by
     rw [hZImpl]; exact le_mul_of_one_le_right (by positivity) hxa
-  have hsZ : t ^ 2 ≤ Real.sqrt (artinLSeries_46 d q₀ x a) := by
+  have hsZ : t ^ 2 ≤ Real.sqrt (zParameter d q₀ x a) := by
     rw [← hSqrtEqPow_2]; exact Real.sqrt_le_sqrt hxZImpl
   have hBt : 4 * |B| ≤ t := by linarith
   have hLogIdentity_73 : B * Real.log x ≤ t ^ 2 := by
@@ -91,7 +91,7 @@ theorem algebraMapBound_16 (a : ℝ) (ha : 0 ≤ a) (cH d K₀ : ℕ) (hd : 1 �
     linarith
   have hLogEqLogLeLog_44 : Real.log lo ≤ Real.log Y := Real.log_le_log (by linarith) hLtOfMulLtMulLeft
   have hLoNonneg_2 : 0 ≤ Real.log lo := Real.log_nonneg hlo
-  have hE : artinLSeries_46 d q₀ x a ≤ x ^ (40 * (d : ℝ) * ((a + 12) * cH + 11 * (a + 31))) := by
+  have hE : zParameter d q₀ x a ≤ x ^ (40 * (d : ℝ) * ((a + 12) * cH + 11 * (a + 31))) := by
     have hPowEqPowLePowLeft_43 : (q₀ : ℝ) ^ (10 * d) ≤ (2 * x ^ C) ^ (10 * d) := pow_le_pow_left₀ hNormEqNormPosIff.le algebraMapInProof_200 _
     have hMulMemLattice : (2 * x ^ C) ^ (10 * d) ≤ x ^ ((10 * d : ℕ) : ℝ) * x ^ (C * ((10 * d : ℕ) : ℝ)) := by
       rw [mul_pow, Real.rpow_natCast, Real.rpow_mul hx0.le, Real.rpow_natCast]
@@ -106,16 +106,16 @@ theorem algebraMapBound_16 (a : ℝ) (ha : 0 ≤ a) (cH d K₀ : ℕ) (hd : 1 �
       have h1 : 0 ≤ (d : ℝ) * ((a + 12) * cH) :=
         mul_nonneg (Nat.cast_nonneg _) (mul_nonneg (by linarith) (Nat.cast_nonneg _))
       have h2 : 0 ≤ ((d : ℝ) - 1) * a := mul_nonneg (by linarith) ha
-      simp only [hCdef, artinLSeries_40]
+      simp only [hCdef, qExponent]
       push_cast
       linarith
-    calc artinLSeries_46 d q₀ x a = (q₀ : ℝ) ^ (10 * d) * x ^ (4 * (a + 30)) := rfl
+    calc zParameter d q₀ x a = (q₀ : ℝ) ^ (10 * d) * x ^ (4 * (a + 30)) := rfl
       _ ≤ (2 * x ^ C) ^ (10 * d) * x ^ (4 * (a + 30)) := mul_le_mul_of_nonneg_right hPowEqPowLePowLeft_43 hPowEqRpowNonneg_9
       _ ≤ x ^ ((10 * d : ℕ) : ℝ) * x ^ (C * ((10 * d : ℕ) : ℝ)) * x ^ (4 * (a + 30)) :=
           mul_le_mul_of_nonneg_right hMulMemLattice hPowEqRpowNonneg_9
       _ = _ := hsum
       _ ≤ _ := Real.rpow_le_rpow_of_exponent_le hx1 hexpImpl
-  have hOneBound_62 : 10 * |realInProof_152| * max algebraMapInProof 1 ≤ artinLSeries_46 d q₀ x a := by
+  have hOneBound_62 : 10 * |realInProof_152| * max algebraMapInProof 1 ≤ zParameter d q₀ x a := by
     have hm : max algebraMapInProof 1 ≤ 1 + 4 * t := by
       rcases le_or_gt algebraMapInProof 1 with h | h
       · rw [max_eq_right h]; linarith
@@ -173,19 +173,19 @@ theorem algebraMapBound_16 (a : ℝ) (ha : 0 ≤ a) (cH d K₀ : ℕ) (hd : 1 �
       linarith
     push_cast
     linarith
-  have h10Impl : (q₀ : ℝ) ^ 10 * x ^ (4 * (a + 30)) ≤ artinLSeries_46 d q₀ x a := by
+  have h10Impl : (q₀ : ℝ) ^ 10 * x ^ (4 * (a + 30)) ≤ zParameter d q₀ x a := by
     rw [hZImpl]; exact mul_le_mul_of_nonneg_right (pow_le_pow_right₀ hq1Impl (by omega)) hPowEqRpowNonneg_9
-  have h11Impl : ((q₀ : ℝ) ^ 2) ^ d ≤ artinLSeries_46 d q₀ x a := by
+  have h11Impl : ((q₀ : ℝ) ^ 2) ^ d ≤ zParameter d q₀ x a := by
     rw [← pow_mul]; exact le_trans (pow_le_pow_right₀ hq1Impl (by omega)) hAlgebraMapIdentity_19
-  have h12 : (d : ℝ) * (q₀ : ℝ) ^ 2 ≤ artinLSeries_46 d q₀ x a := by
+  have h12 : (d : ℝ) * (q₀ : ℝ) ^ 2 ≤ zParameter d q₀ x a := by
     have hdn : d < 2 ^ d := by first | exact Nat.lt_two_pow_self | exact Nat.nLtPow d
     have hd2Impl : (d : ℝ) ≤ (2 : ℝ) ^ d := by exact_mod_cast hdn.le
     calc (d : ℝ) * (q₀ : ℝ) ^ 2 ≤ (q₀ : ℝ) ^ d * (q₀ : ℝ) ^ 2 :=
           mul_le_mul_of_nonneg_right (le_trans hd2Impl (pow_le_pow_left₀ (by norm_num) hExpEqBy_2 d)) (by positivity)
       _ = (q₀ : ℝ) ^ (d + 2) := by ring
       _ ≤ (q₀ : ℝ) ^ (10 * d) := pow_le_pow_right₀ hq1Impl (by omega)
-      _ ≤ artinLSeries_46 d q₀ x a := hAlgebraMapIdentity_19
-  have h13 : Real.log ((q₀ : ℝ) ^ 2) ≤ artinLSeries_46 d q₀ x a := by
+      _ ≤ zParameter d q₀ x a := hAlgebraMapIdentity_19
+  have h13 : Real.log ((q₀ : ℝ) ^ 2) ≤ zParameter d q₀ x a := by
     have h1 := Real.log_le_sub_one_of_pos (pow_pos hNormEqNormPosIff 2)
     have h2 : (q₀ : ℝ) ^ 2 ≤ (q₀ : ℝ) ^ (10 * d) := pow_le_pow_right₀ hq1Impl (by omega)
     linarith

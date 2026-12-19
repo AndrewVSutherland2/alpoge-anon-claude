@@ -14,11 +14,11 @@ open PureShimura ValInvImpTheory Matrix NumberField
 open SubgroupZModCondition (MatrixSubmoduleArithmeticAction MvPolynomialIsHomogeneousCondition_2)
 open MulFinTwoEtaFinTwoTheory (SubmoduleParSubalgebraMatrixBindData subringInProof_5 ValuationCondition CoeffEvalCondition)
 variable (F : ℕ → ℕ) (S : EvenAevalIdentityValuationData)
-def MatrixCondition_15 (P : ℕ → ℕ → Prop) : Prop := ∀ n R, ContainsSpecialLinearImpl R → n ≤ R → ∃ c ≤ F R, P n c
+def MatrixCondition_15 (P : ℕ → ℕ → Prop) : Prop := ∀ n R, IsLarge R → n ≤ R → ∃ c ≤ F R, P n c
 def DerivationSubringCondition (P : Dt → ℕ → Prop) : Prop := ∀ D R, mvPowerSeries_3 D R → ∃ c ≤ F R, P D c
 def UniformBoundsGeneralPosition_2 (P : Dt → ℕ → Prop) : Prop := ∀ D R, ComplexityBounds.PlaceValuationIdentityCondition R D → ∃ c ≤ F R, P D c
 
-def SubringPderivGtCondition : Prop := ∀ R, ContainsSpecialLinearImpl R → ValInvImpTheory.SubmoduleSubmoduleCondition R
+def SubringPderivGtCondition : Prop := ∀ R, IsLarge R → ValInvImpTheory.SubmoduleSubmoduleCondition R
 def ValuationSubringOverCondition_3 := MatrixCondition_15 F fun n => valuationLePow fun h : InvariantKernel.ValuationSubringOverCondition_3 => h n
 def PrimrecPrimrecRelCondition_2 := MatrixCondition_15 F fun n => valuationLePow fun h : InvariantKernel.PrimrecPrimrecRelCondition_2 => h n
 def matrixCondition_8 := MatrixCondition_15 F fun n => valuationLePow fun h : InvariantKernel.matrixCondition_8 => h n
@@ -40,7 +40,7 @@ def IsAlgebraicSubringCondition_3 (c c' : ℕ) (ζ : ℂ) : Prop := 0 < c ∧ Is
   v.σ ζ = ζ → ValuationCondition (S.C D) v y → (S.C D).SrcTgtCoreConditionToRData v.σ y y γ →
     ∃ E e x w 𝔱 δ₀ δ, SubmoduleParSubalgebraMatrixBindData (S.C D) v r₀ y γ c E e x w 𝔱 δ₀ δ ∧ e ∣ SubgroupZModCondition.natDegreeBound c p ∧ TrdegOverCondition_2 p (p ^ c') γ w δ
 def SubringSubalgebraCondition_8 (c c' : ℕ) : Prop := 0 < c ∧ ∀ y k η U (t : MatrixMvPolynomialCondition D.n ℤ) (B : ℕ), subringInProof_5 D r₀ y → (S.C D).subalgebraInProof k y → (S.C D).DerivationMvPolynomialCondition k y η →
-  PadicFrobenius.GeneralPositionImpl D U t y → D.MatrixSubmoduleCondition U B → (∀ i, |t i| ≤ B) →
+  PadicFrobenius.CentralInSubalgebraContainingCentralizer D U t y → D.MatrixSubmoduleCondition U B → (∀ i, |t i| ≤ B) →
   let X : ℝ := Module.finrank ℚ k + η + B + 2
   ∃ (r : ℕ) (k₁ : IntermediateField ℚ ℂ) (_ : NumberField k₁), 0 < r ∧ Real.log r ≤ X ^ c' ∧
     Module.finrank ℚ ↥(k ⊔ k₁) ≤ c' * Module.finrank ℚ k ∧ (∀ q : ℕ, q.Prime → (q : ℤ) ∣ discr k₁ → q ∣ r) ∧

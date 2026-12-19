@@ -38,12 +38,12 @@ private lemma valueNeZero_453 {k : Type} [Field k] [NumberField k] {Z : IsAlgClo
   unfold matrixLead
   exact Matrix.det_eq_zero_of_column_eq_zero t fun j => by simp [h0]
 
-private lemma powBoundInProof_1246 {G : ℕ → ℕ} (hG : ValuationCondition G) (m d : ℕ) :
+private lemma powBoundInProof_1246 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (m d : ℕ) :
     d * G^[2] m + (G^[2] m + 1) * d * G^[2] m +
         G^[2] m * (d * (G^[2] m + 1) + (G^[2] m + 1) * d * G^[2] m) ≤ G (G^[12] m + d) := by
   set K := G^[2] m
   set b := G^[12] m + d
-  have aevalPderiv_5 : K ≤ G^[12] m := hG.powLeSize (by norm_num) le_rfl
+  have aevalPderiv_5 : K ≤ G^[12] m := hG.iterate_mono (by norm_num) le_rfl
   have hK : 1000 ≤ K := hG.powBoundInProof_7 m
   have hd : d ≤ b + 2 := by omega
   have hK1 : K + 1 ≤ b + 2 := by omega
@@ -63,7 +63,7 @@ private lemma powBoundInProof_1246 {G : ℕ → ℕ} (hG : ValuationCondition G)
     _ ≤ G b := hG.2 b
 
 open Classical in
-theorem infinitePlaceLeSum {G : ℕ → ℕ} (hG : ValuationCondition G) {g : ℕ} {k : Type} [Field k]
+theorem infinitePlaceLeSum {G : ℕ → ℕ} (hG : IsGrowthFunction G) {g : ℕ} {k : Type} [Field k]
     [NumberField k] {θ : k} {ι : Type} [Fintype ι] {ρ : ι → MvPolynomial (Fin (r + 1)) k}
     (ω : MvPolynomialHomogeneousIsData_2 ρ) (hdata : IntermediateFieldAdjoinCondition_2 g θ ρ ω) {qs : MvPolynomial (Option (Fin (r + 1))) ℤ}
     (hq : Bounded g qs) {e : ℕ} (hs : (specialise θ qs).IsHomogeneous e) {F : Type} [Field F]
@@ -100,10 +100,10 @@ theorem infinitePlaceLeSum {G : ℕ → ℕ} (hG : ValuationCondition G) {g : �
   have ho : z o ≠ 0 := valueNeZero_669 IsDomainHenselianLocalRingCondition
   obtain ⟨μ', hRenameInjectiveDistinct, hBoundedDegreeEqArithmetic, hHdata⟩ := hdata.pNeNatDegree_4
   have hH : logHeight₁ t ≤ d * g := logHeightLeFinrank_20 hRenameInjectiveDistinct hBoundedDegreeEqArithmetic hHdata F
-  have hgm : g ≤ IsDomainHenselianLocalRingCondition.m := ((hG.valuationStrictBound_2 g).le.trans hm₀).trans IsDomainHenselianLocalRingCondition.powBoundInProof_64
-  have hMinpolyIdentity : IsDomainHenselianLocalRingCondition.m ≤ K := hG.bLePow 2 IsDomainHenselianLocalRingCondition.m
+  have hgm : g ≤ IsDomainHenselianLocalRingCondition.m := ((hG.lt_apply g).le.trans hm₀).trans IsDomainHenselianLocalRingCondition.powBoundInProof_64
+  have hMinpolyIdentity : IsDomainHenselianLocalRingCondition.m ≤ K := hG.le_iterate 2 IsDomainHenselianLocalRingCondition.m
   have hK1 : (1 : ℝ) ≤ K := by have := hG.powBoundInProof_7 IsDomainHenselianLocalRingCondition.m; exact_mod_cast (by omega : 1 ≤ K)
-  have hAddEqAddMul_2 : IsDomainHenselianLocalRingCondition.m ≤ g' := hG.bLePow 10 IsDomainHenselianLocalRingCondition.m
+  have hAddEqAddMul_2 : IsDomainHenselianLocalRingCondition.m ≤ g' := hG.le_iterate 10 IsDomainHenselianLocalRingCondition.m
   obtain ⟨σ, ν, _, _, _, _, ρ', x', v', eqv, τ, hcard, hbdd, htan, hx', hAevalDistinct_7, hjacImpl⟩ :=
     existsMvPolynomialCard hG ω hdata hm₀ IsDomainHenselianLocalRingCondition
   rcases posLogInProof_3 g' σ ν ρ' (hcard.trans hAddEqAddMul_2) (fun i => Bounded.mono hAddEqAddMul_2 (hbdd i)) F x' v' htan
@@ -111,7 +111,7 @@ theorem infinitePlaceLeSum {G : ℕ → ℕ} (hG : ValuationCondition G) {g : �
   · refine absurd (Exceptional.mono ?_ hex) hAevalDistinct_7
     change G (G^[10] IsDomainHenselianLocalRingCondition.m) ≤ G^[16] IsDomainHenselianLocalRingCondition.m
     rw [← Function.iterate_succ_apply' G 10 IsDomainHenselianLocalRingCondition.m]
-    exact hG.powLeSize (by norm_num) le_rfl
+    exact hG.iterate_mono (by norm_num) le_rfl
   set J : AbsoluteValue F ℝ → F := fun v => matrixLead IsDomainHenselianLocalRingCondition.Z IsDomainHenselianLocalRingCondition.w φ (absoluteValueInProof_15 v)
   set Q : AbsoluteValue F ℝ → ℝ :=
     fun v => univImageEffectiveForm IsDomainHenselianLocalRingCondition.Z ω (aeval IsDomainHenselianLocalRingCondition.Z.ξ (specialise θ qs)) e φ v (bv v)
@@ -261,7 +261,7 @@ theorem infinitePlaceLeSum {G : ℕ → ℕ} (hG : ValuationCondition G) {g : �
   have listHeightLog := logHeight_nonneg z
   have hH0 := zero_le_logHeight₁ t
   have monicInProof_33 : (G (g' + d) : ℝ) ≤ G (G^[12] IsDomainHenselianLocalRingCondition.m + d) := by
-    exact_mod_cast hG.1 (Nat.add_le_add_right (hG.powLeSize (by norm_num) le_rfl) d)
+    exact_mod_cast hG.1 (Nat.add_le_add_right (hG.iterate_mono (by norm_num) le_rfl) d)
   have hconst : (d * K + (K + 1) * d * K + K * (d * (K + 1) + (K + 1) * d * K) : ℝ) ≤
       G (G^[12] IsDomainHenselianLocalRingCondition.m + d) := by exact_mod_cast powBoundInProof_1246 hG IsDomainHenselianLocalRingCondition.m d
   have hBaseMembership : (0 : ℝ) ≤ G (G^[12] IsDomainHenselianLocalRingCondition.m + d) := Nat.cast_nonneg _

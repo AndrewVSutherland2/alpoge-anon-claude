@@ -26,7 +26,7 @@ theorem MatrixAttributeFromColsData.relIdentityLeOfMulLeMulLeft {w w' : MatrixAt
 
 variable (R T) in
 @[reducible] def linearIndependentEqInl : SubmoduleSystem.{0} R :=
-  SubmoduleSystem.subringLinearMap (GeneralPositionImpl R T) (fun ι => Set.range (MatrixAttributeFromColsData.val (submoduleGeneralPosition R) : MatrixAttributeFromColsData R T ι → _)) (rangeInProof_35 topIdentity_19)
+  SubmoduleSystem.subringLinearMap (QuotientPi R T) (fun ι => Set.range (MatrixAttributeFromColsData.val (submoduleGeneralPosition R) : MatrixAttributeFromColsData R T ι → _)) (rangeInProof_35 topIdentity_19)
 
 def lengthInProof (A : (linearIndependentEqInl R T).Sub ι) : ℝ := A.2.choose.lengthInProof r
 
@@ -38,7 +38,7 @@ theorem monoLeTrans_2 : ValuationSubringMvPolynomial (M := linearIndependentEqIn
   matrixSub_14 t A := by
     obtain ⟨w, hw⟩ := A.2
     have hkerImpl : MatrixAttributeFromColsData.val (submoduleGeneralPosition R) ⟨w.a, fromRows w.k (t * w.p), w.p⟩ = (A ⊓ SubmoduleSystem.Sub.comap t ⊥).1 := by
-      rw [SubmoduleSystem.Sub.subMatrixEq, SubmoduleSystem.Sub.comapSubmoduleEqComap, SubmoduleSystem.Sub.subEqBot_3, ← hw]
+      rw [SubmoduleSystem.Sub.subMatrixEq, SubmoduleSystem.Sub.comapEqComap, SubmoduleSystem.Sub.subEqBot_3, ← hw]
       exact (comapEqFromRows w.a w.k w.p t).symm
     have himImpl : MatrixAttributeFromColsData.val (submoduleGeneralPosition R) ⟨w.a, w.k, t * w.p⟩ = (A.map t).1 := by
       rw [SubmoduleSystem.Sub.arithmeticActionIdentity_14, ← hw]
@@ -51,7 +51,7 @@ variable (R) in
 def subInProof_69 (t : T) : (linearIndependentEqInl R T).Sub Unit :=
   ⟨_, ⟨fun _ : Unit => t, (0 : Matrix Empty Unit R), (1 : Matrix Unit Unit R)⟩, rfl⟩
 
-theorem iffSupUnivEqISup {t : T} {x : Unit → GeneralPositionImpl R T} : x ∈ (subInProof_69 R t).1 ↔ x () ∈ submoduleGeneralPosition R t := by
+theorem iffSupUnivEqISup {t : T} {x : Unit → QuotientPi R T} : x ∈ (subInProof_69 R t).1 ↔ x () ∈ submoduleGeneralPosition R t := by
   refine arithmeticActionIff_4.trans ⟨?_, fun h => ⟨x, fun _ => h, arithmeticActionEqZero _, arithmeticActionEqEval _⟩⟩
   rintro ⟨y, hy, -, rfl⟩
   rw [arithmeticActionEqEval]
@@ -67,7 +67,7 @@ theorem univIdentity_49 (a : ι → T) (t : Matrix κ ι R) :
   · simp only [MatrixAttributeFromColsData.lengthInProof, r.fromRowsIdentity, r.zero, sub_zero]
   · rw [SubmoduleSystem.Sub.supIdentity_2, Finset.sup_univ_eq_iSup]
     refine (matrixEqLinearMap_2 a t).trans (iSup_congr fun i => Submodule.ext fun x => ?_)
-    simp only [SubmoduleSystem.Sub.scalarColumnImageIff, iffSupUnivEqISup, Submodule.mem_map, eq_comm (a := x)]
+    simp only [SubmoduleSystem.Sub.columnImageIff, iffSupUnivEqISup, Submodule.mem_map, eq_comm (a := x)]
     rfl
 
 theorem relIdentity_42 {M : FiniteMassSubmoduleSystem.{0} R} (A : ι → M.Sub κ) :

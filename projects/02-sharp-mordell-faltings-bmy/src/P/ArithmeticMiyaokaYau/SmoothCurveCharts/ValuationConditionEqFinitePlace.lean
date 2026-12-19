@@ -23,9 +23,9 @@ theorem matrixIdentity_1226 {n : ℕ} (i0 : Fin n) (w : Fin n → E) :
   rw [h, Matrix.det_one, smul_eq_mul, mul_one] at this
   exact this
 
-theorem matrixEqUpdate_6 {n : ℕ} (constantZeroImpl : Matrix (Fin n) (Fin n) E) (s : Fin n → K) (i0 : Fin n) (w : Fin n → E)
-    (m : K) (hm : ∑ k, w k • mvPolynomialIffEval constantZeroImpl s k = m) :
-    mvPolynomialIffEval (((1 : Matrix (Fin n) (Fin n) E).updateRow i0 w) * constantZeroImpl) s = Function.update (mvPolynomialIffEval constantZeroImpl s) i0 m := by
+theorem matrixEqUpdate_6 {n : ℕ} (argumentInProof_141 : Matrix (Fin n) (Fin n) E) (s : Fin n → K) (i0 : Fin n) (w : Fin n → E)
+    (m : K) (hm : ∑ k, w k • mvPolynomialIffEval argumentInProof_141 s k = m) :
+    mvPolynomialIffEval (((1 : Matrix (Fin n) (Fin n) E).updateRow i0 w) * argumentInProof_141) s = Function.update (mvPolynomialIffEval argumentInProof_141 s) i0 m := by
   rw [mulEqSum_18]
   funext i
   by_cases hi : i = i0
@@ -33,10 +33,10 @@ theorem matrixEqUpdate_6 {n : ℕ} (constantZeroImpl : Matrix (Fin n) (Fin n) E)
   · simp [Matrix.one_apply, hi]
 
 theorem valuationConditionEqFinitePlace (P : HeightOneSpectrum (𝓞 E)) {n : ℕ} (s : Fin n → K) (M0 : Submodule (𝓞 E) K) (m : K)
-    (hm : m ∉ M0) (hP : ∀ a ∈ P.asIdeal, a • m ∈ M0) (constantZeroImpl : Matrix (Fin n) (Fin n) E)
-    (h0 : ValuationCondition (FinitePlace.mk P) M0 s constantZeroImpl) :
+    (hm : m ∉ M0) (hP : ∀ a ∈ P.asIdeal, a • m ∈ M0) (argumentInProof_141 : Matrix (Fin n) (Fin n) E)
+    (h0 : ValuationCondition (FinitePlace.mk P) M0 s argumentInProof_141) :
     ∃ B, ValuationCondition (FinitePlace.mk P) (M0 ⊔ Submodule.span (𝓞 E) {m}) s B ∧
-      FinitePlace.mk P B.det = FinitePlace.mk P constantZeroImpl.det * Ideal.absNorm P.asIdeal := by
+      FinitePlace.mk P B.det = FinitePlace.mk P argumentInProof_141.det * Ideal.absNorm P.asIdeal := by
   have hBlockSizeEqLeTrans := mNotMemSubmodule P M0 m hm hP
   obtain ⟨π, hPMembership, hValuationLtOne⟩ := asIdealEqIdeal P
   set v := FinitePlace.mk P with hvdef
@@ -46,15 +46,15 @@ theorem valuationConditionEqFinitePlace (P : HeightOneSpectrum (𝓞 E)) {n : �
     exact_mod_cast (zero_lt_one.trans this)
   have hp0 : p ≠ 0 := by
     intro h; rw [h, map_zero] at hValuationLtOne; exact (inv_pos.mpr hN).ne' hValuationLtOne.symm
-  have h2 : p • m ∈ Submodule.span (tailGt v) (Set.range (mvPolynomialIffEval constantZeroImpl s)) := by
+  have h2 : p • m ∈ Submodule.span (tailGt v) (Set.range (mvPolynomialIffEval argumentInProof_141 s)) := by
     rw [h0.2, ← algebraMapIdentity_92]; exact Submodule.subset_span (hP π hPMembership)
   obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun _).mp h2
   set c' : Fin n → E := fun i => (c i : E) with algebraMapInProof_190
-  have hc' : ∑ i, c' i • mvPolynomialIffEval constantZeroImpl s i = p • m := by
+  have hc' : ∑ i, c' i • mvPolynomialIffEval argumentInProof_141 s i = p • m := by
     rw [← hc]; simp only [algebraMapInProof_190, algebraMapSmulEq]
   have hcvImpl : ∀ i, v (c' i) ≤ 1 := fun i => (valuationSubringAtPrimeEqValuation.tailGtIffFrame v _).mp (c i).2
-  have mapMatrixEqMul : ∑ i, (c' i / p) • mvPolynomialIffEval constantZeroImpl s i = m := by
-    have e : ∀ i, (c' i / p) • mvPolynomialIffEval constantZeroImpl s i = p⁻¹ • (c' i • mvPolynomialIffEval constantZeroImpl s i) := fun i => by
+  have mapMatrixEqMul : ∑ i, (c' i / p) • mvPolynomialIffEval argumentInProof_141 s i = m := by
+    have e : ∀ i, (c' i / p) • mvPolynomialIffEval argumentInProof_141 s i = p⁻¹ • (c' i • mvPolynomialIffEval argumentInProof_141 s i) := fun i => by
       rw [div_eq_inv_mul, mul_smul]
     rw [Finset.sum_congr rfl (fun i _ => e i), ← Finset.smul_sum, hc', smul_smul, inv_mul_cancel₀ hp0, one_smul]
   obtain ⟨i0, hi0Impl⟩ : ∃ i0, v (c' i0) = 1 := by
@@ -70,34 +70,34 @@ theorem valuationConditionEqFinitePlace (P : HeightOneSpectrum (𝓞 E)) {n : �
           mul_le_mul_of_nonneg_right this hN.le
       _ = 1 := inv_mul_cancel₀ hN.ne'
   have hc0 : c' i0 ≠ 0 := fun h => by rw [h, map_zero] at hi0Impl; exact zero_ne_one hi0Impl
-  refine ⟨(1 : Matrix (Fin n) (Fin n) E).updateRow i0 (fun i => c' i / p) * constantZeroImpl, ⟨?_, ?_⟩, ?_⟩
+  refine ⟨(1 : Matrix (Fin n) (Fin n) E).updateRow i0 (fun i => c' i / p) * argumentInProof_141, ⟨?_, ?_⟩, ?_⟩
   · rw [Matrix.det_mul, matrixIdentity_1226]
     exact mul_ne_zero (div_ne_zero hc0 hp0) h0.1
-  · rw [matrixEqUpdate_6 constantZeroImpl s i0 _ m mapMatrixEqMul]
+  · rw [matrixEqUpdate_6 argumentInProof_141 s i0 _ m mapMatrixEqMul]
     apply le_antisymm
     · rw [Submodule.span_le]
       rintro _ ⟨i, rfl⟩
       by_cases hi : i = i0
       · rw [hi, Function.update_self]
         exact Submodule.subset_span (Submodule.mem_sup_right (Submodule.mem_span_singleton_self m))
-      · have hri : Function.update (mvPolynomialIffEval constantZeroImpl s) i0 m i = mvPolynomialIffEval constantZeroImpl s i := by simp [hi]
+      · have hri : Function.update (mvPolynomialIffEval argumentInProof_141 s) i0 m i = mvPolynomialIffEval argumentInProof_141 s i := by simp [hi]
         rw [hri]
-        have : mvPolynomialIffEval constantZeroImpl s i ∈ Submodule.span (tailGt v) (M0 : Set K) := by
+        have : mvPolynomialIffEval argumentInProof_141 s i ∈ Submodule.span (tailGt v) (M0 : Set K) := by
           rw [← h0.2]; exact Submodule.subset_span ⟨i, rfl⟩
         exact Submodule.span_mono (SetLike.coe_subset_coe.mpr le_sup_left)                 this
-    · set S := Submodule.span (tailGt v) (Set.range (Function.update (mvPolynomialIffEval constantZeroImpl s) i0 m)) with hS
+    · set S := Submodule.span (tailGt v) (Set.range (Function.update (mvPolynomialIffEval argumentInProof_141 s) i0 m)) with hS
       have hmSImpl : m ∈ S := Submodule.subset_span ⟨i0, by simp⟩
-      have hConstantZeroIdentity : ∀ i, i ≠ i0 → mvPolynomialIffEval constantZeroImpl s i ∈ S := fun i hi =>
+      have hConstantZeroIdentity : ∀ i, i ≠ i0 → mvPolynomialIffEval argumentInProof_141 s i ∈ S := fun i hi =>
         Submodule.subset_span ⟨i, by simp [hi]⟩
-      have hsplit : c' i0 • mvPolynomialIffEval constantZeroImpl s i0 + ∑ k ∈ Finset.univ.erase i0, c' k • mvPolynomialIffEval constantZeroImpl s k = p • m := by
-        rw [← hc']; exact Finset.add_sum_erase Finset.univ (fun k => c' k • mvPolynomialIffEval constantZeroImpl s k) (Finset.mem_univ i0)
-      have e : mvPolynomialIffEval constantZeroImpl s i0 = (c' i0)⁻¹ • (p • m - ∑ k ∈ Finset.univ.erase i0, c' k • mvPolynomialIffEval constantZeroImpl s k) := by
+      have hsplit : c' i0 • mvPolynomialIffEval argumentInProof_141 s i0 + ∑ k ∈ Finset.univ.erase i0, c' k • mvPolynomialIffEval argumentInProof_141 s k = p • m := by
+        rw [← hc']; exact Finset.add_sum_erase Finset.univ (fun k => c' k • mvPolynomialIffEval argumentInProof_141 s k) (Finset.mem_univ i0)
+      have e : mvPolynomialIffEval argumentInProof_141 s i0 = (c' i0)⁻¹ • (p • m - ∑ k ∈ Finset.univ.erase i0, c' k • mvPolynomialIffEval argumentInProof_141 s k) := by
         rw [← hsplit, add_sub_cancel_right, smul_smul, inv_mul_cancel₀ hc0, one_smul]
-      have hr0 : mvPolynomialIffEval constantZeroImpl s i0 ∈ S := by
+      have hr0 : mvPolynomialIffEval argumentInProof_141 s i0 ∈ S := by
         rw [e]
         refine submoduleMembership_6 (tailGtMembership_2 hi0Impl) (sub_mem (submoduleMembership_6 (algebraMapMemTailGt v π) hmSImpl)
           (Submodule.sum_mem _ fun k hk => submoduleMembership_6 (c k).2 (hConstantZeroIdentity k (Finset.ne_of_mem_erase hk))))
-      have hr : ∀ i, mvPolynomialIffEval constantZeroImpl s i ∈ S := fun i => by
+      have hr : ∀ i, mvPolynomialIffEval argumentInProof_141 s i ∈ S := fun i => by
         by_cases hi : i = i0
         · rw [hi]; exact hr0
         · exact hConstantZeroIdentity i hi

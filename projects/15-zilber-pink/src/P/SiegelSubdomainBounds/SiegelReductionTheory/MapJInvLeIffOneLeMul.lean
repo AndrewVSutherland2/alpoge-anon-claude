@@ -53,7 +53,7 @@ theorem totalDegreeEqZero (fractionRingAlgebraMap : SiegelModularVarieties.Submo
     have := inv_pos.2 ha
     have := inv_pos.2 (pow_pos m0 2)
     exact ⟨R, by linarith, k _ hc (by linarith), k _ ha (by linarith), k _ (pow_pos m0 2) (by linarith)⟩
-  refine ⟨2 * R ^ 3, Nat.cast_pos (α := ℝ).1 (by push_cast; positivity), fun σ hσ 𝒜 ν hNeInProof_2 h hs => ?_⟩
+  refine ⟨2 * R ^ 3, Nat.cast_pos (α := ℝ).1 (by push_cast; positivity), fun σ hσ 𝒜 ν argumentInProof_195 h hs => ?_⟩
   obtain ⟨δ, r⟩ := fractionRingAlgebraMap σ hσ
   have e := SiegelModularVarieties.MumfordTateBounds.T.toRIdentity zmultiplesInProof δ hσ
   obtain ⟨χ, x1, x2Impl⟩ : ∃ χ : idealMvPowerSeries_2 g → ℝ, (∀ i, χ (.inl i) = ((SiegelModularVarieties.arithmeticActionImpl δ.1 σ i i).im)⁻¹ ∧ χ (.inr i) = (SiegelModularVarieties.arithmeticActionImpl δ.1 σ i i).im) ∧
@@ -72,7 +72,7 @@ theorem totalDegreeEqZero (fractionRingAlgebraMap : SiegelModularVarieties.Submo
     have z := fun p => mul_nonneg (w.2.1 p).le (sq_nonneg (A' p.1 p.2))
     exact (Finset.single_le_sum (fun p _ => z p) (Finset.mem_univ (i, j))).trans ((le_mul_of_one_le_left
       (Finset.sum_nonneg fun p _ => z p) MatrixMvPolynomialCondition_3).trans (by rw [mul_assoc]; exact mul_le_mul_of_nonneg_left this R.cast_nonneg))
-  have hMulEqOneLeMulOfOneLeOfOneLe_11 : 1 ≤ R * ν := one_le_mul_of_one_le_of_one_le R1Impl hNeInProof_2
+  have hMulEqOneLeMulOfOneLeOfOneLe_11 : 1 ≤ R * ν := one_le_mul_of_one_le_of_one_le R1Impl argumentInProof_195
   have y1Impl : ∀ i, (SiegelModularVarieties.arithmeticActionImpl δ.1 σ i i).im ≤ R * ν := fun i => not_lt.1 fun lt => by
     refine (r.1.2.inv.diag_pos (i := i)).ne' ((congrFun (congrFun e (.inr i)) (.inl i)).trans (LinearMap.mem_ker (f := entryLinearMap ℝ ℝ
       (Sum.inr i) (Sum.inl i) ∘ₗ LinearMap.mulRight ℝ (matrixInProof_33 δ⁻¹.1) ∘ₗ LinearMap.mulLeft ℝ (matrixInProof_33 δ.1)).1 (Submodule.span_le.2 ?_ hs)))
@@ -86,7 +86,7 @@ theorem totalDegreeEqZero (fractionRingAlgebraMap : SiegelModularVarieties.Submo
       exact_mod_cast (one_le_sq_iff_one_le_abs _).2 (Int.one_le_abs (by exact_mod_cast z))
     nlinarith [mul_le_mul_of_nonneg_left z1Impl (mul_self_nonneg (SiegelModularVarieties.arithmeticActionImpl δ.1 σ i i).im)]
   have y2 : ∀ i, ((SiegelModularVarieties.arithmeticActionImpl δ.1 σ i i).im)⁻¹ ≤ R * ν := fun i => (inv_anti₀ hc (r.2.1 i)).trans
-    (((inv_le_iff_one_le_mul₀ hc).2 R2Impl).trans (le_mul_of_one_le_right R.cast_nonneg hNeInProof_2))
+    (((inv_le_iff_one_le_mul₀ hc).2 R2Impl).trans (le_mul_of_one_le_right R.cast_nonneg argumentInProof_195))
   have hRLeY : ∀ i, χ i ≤ R * ν ∧ (χ i)⁻¹ ≤ R * ν := by
     rintro (i | i)
     exacts [by rw [(x1 i).1, inv_inv]; exact ⟨y2 i, y1Impl i⟩, by rw [(x1 i).2]; exact ⟨y1Impl i, y2 i⟩]
@@ -113,15 +113,15 @@ theorem totalDegreeEqZero (fractionRingAlgebraMap : SiegelModularVarieties.Submo
 
 theorem cardIdentityCast {a b : ℕ} (A : Matrix (Fin a) (Fin b) ℤ) (v : MatrixMvPolynomialCondition b ℤ) : cardIdentity_2 (A *ᵥ v) = A.map (Int.cast : ℤ → ℝ) *ᵥ cardIdentity_2 v :=
   funext fun i => by simp [cardIdentity_2, isAdicCompleteIdeal, zeroLocusGt, mulVec, dotProduct]
-theorem cardIdentityIdentity_3 (a b : MatrixMvPolynomialCondition D.n ℤ) : cardIdentity_2 a ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ cardIdentity_2 b = (a ⬝ᵥ isKillingDistinct D.L ℤ *ᵥ b : ℤ) := by
-  simp [cardIdentity_2, isAdicCompleteIdeal, zeroLocusGt, mulVec, dotProduct, isKillingDistinct]
+theorem cardIdentityIdentity_3 (a b : MatrixMvPolynomialCondition D.n ℤ) : cardIdentity_2 a ⬝ᵥ killingMatrix D.L ℝ *ᵥ cardIdentity_2 b = (a ⬝ᵥ killingMatrix D.L ℤ *ᵥ b : ℤ) := by
+  simp [cardIdentity_2, isAdicCompleteIdeal, zeroLocusGt, mulVec, dotProduct, killingMatrix]
 theorem cardIdentityIdentity (a : MatrixMvPolynomialCondition D.n ℤ) : ad D.L ℝ (cardIdentity_2 a) = matrixInProof_33 (ad D.L ℤ a) := by
   ext i j; simp [ad, cardIdentity_2, isAdicCompleteIdeal, zeroLocusGt, matrixInProof_33, Matrix.sum_apply, -zsmul_eq_mul]
 theorem submoduleCardGtLe (h : y ∈ D.X) (v : MatrixMvPolynomialCondition D.n ℝ) : 0 ≤ instValuationSubringMax D y v := (matrixPosDef (yMemPts h)).posSemidef.dotProduct_mulVec_nonneg v
 theorem vEqZero_12 (h : y ∈ D.X) (e : instValuationSubringMax D y v = 0) : v = 0 := by_contra fun z => ((matrixPosDef (yMemPts h)).dotProduct_mulVec_pos z).ne' e
-theorem negMulVecMulVecMulVecEq (e : ad D.L ℝ y *ᵥ v = 0) : D.summableGtExp y *ᵥ v = -(isKillingDistinct D.L ℝ *ᵥ v) := by
+theorem negMulVecMulVecMulVecEq (e : ad D.L ℝ y *ᵥ v = 0) : D.summableGtExp y *ᵥ v = -(killingMatrix D.L ℝ *ᵥ v) := by
   rw [Dt.summableGtExp, neg_mulVec, ← mulVec_mulVec, add_mulVec, one_mulVec, smul_mulVec, sq, ← mulVec_mulVec, e, mulVec_zero, smul_zero, add_zero]
-theorem traceIdentityMulVecNegEq (e : ad D.L ℝ y *ᵥ v = 0) : instValuationSubringMax D y v = -(v ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ v) := by rw [instValuationSubringMax, negMulVecMulVecMulVecEq e, dotProduct_neg]
+theorem traceIdentityMulVecNegEq (e : ad D.L ℝ y *ᵥ v = 0) : instValuationSubringMax D y v = -(v ⬝ᵥ killingMatrix D.L ℝ *ᵥ v) := by rw [instValuationSubringMax, negMulVecMulVecMulVecEq e, dotProduct_neg]
 theorem powIdentity_539 (c : ℝ) : instValuationSubringMax D y (c • v) = c ^ 2 * instValuationSubringMax D y v := by
   simp only [instValuationSubringMax, mulVec_smul, smul_dotProduct, dotProduct_smul, smul_eq_mul]; ring
 theorem addBound_552 (h : y ∈ D.X) (u v : MatrixMvPolynomialCondition D.n ℝ) : instValuationSubringMax D y (u + v) ≤ 2 * instValuationSubringMax D y u + 2 * instValuationSubringMax D y v := by
@@ -174,7 +174,7 @@ theorem addBound_459 (hy : y ∈ subgroupRingAut D (matrixInProof_6 l)) (b : mat
     exact ⟨-(ad D.L ℝ y *ᵥ ad D.L ℝ y *ᵥ v), v + ad D.L ℝ y *ᵥ ad D.L ℝ y *ᵥ v, by rw [mulVec_neg, this], neg_mem ⟨_, rfl⟩,
       by rw [mulVec_add, this, b], by rw [mulVec_add, mulVecLinApplyMulVecMulVecEq (x := ad D.L ℝ y *ᵥ v) hy.1 ⟨v, rfl⟩]; exact add_neg_cancel _, by simp⟩
   have e : instValuationSubringMax D y (k + p) = instValuationSubringMax D y k + instValuationSubringMax D y p := by
-    rw [traceIdentityMulVecNegEq k2Impl, matrixNegMulVecEq hy.1 p2, instValuationSubringMax, mulVec_add, negMulVecMulVecMulVecEq k2Impl, show D.summableGtExp y = -(isKillingDistinct D.L ℝ * matrixInProof_21 D.L y) from rfl, neg_mulVec,
+    rw [traceIdentityMulVecNegEq k2Impl, matrixNegMulVecEq hy.1 p2, instValuationSubringMax, mulVec_add, negMulVecMulVecMulVecEq k2Impl, show D.summableGtExp y = -(killingMatrix D.L ℝ * matrixInProof_21 D.L y) from rfl, neg_mulVec,
       ← mulVec_mulVec, (iffMulVecLinApplyMulVecNeg (yMemPts hy.1)).1 p2, mulVec_neg, neg_neg]
     simp only [add_dotProduct, dotProduct_add, dotProduct_neg, traceIdentityTraceMulCommEq p k]
     ring
@@ -220,14 +220,14 @@ theorem idealInProof_2 (fractionRingAlgebraMap : SiegelModularVarieties.Submodul
   refine ⟨C + 8 * e * 2, fun D l r τ B n1 s1 k1Impl h => ?_⟩
   obtain ⟨m, V, R, z, m1⟩ := cardIdentityEqZero h
   refine ⟨m, V, R, z, fun Z => ?_⟩
-  have constantZeroImpl : (0 : ℝ) ≤ B := B.cast_nonneg
+  have argumentInProof_141 : (0 : ℝ) ≤ B := B.cast_nonneg
   have SubalgebraAddBoundMatrixIdentityData : (0 : ℝ) ≤ Z := Z.cast_nonneg
   have q0 : (0 : ℝ) < q := by exact_mod_cast h.inv.2.2.2.2
   obtain ⟨x, hx⟩ : ∃ x : ℝ, x = B + Z + 2 := ⟨_, rfl⟩
   have t : 2 ≤ x := by linarith
   have x1 : ∀ k, 0 < k → x ≤ x ^ k := fun k mvPolynomialInProof => le_self_pow₀ (by linarith) mvPolynomialInProof.ne'
   have prodEqMul : (m : ℝ) ≤ x ^ e := (Nat.cast_le.2 m1).trans (by
-    rw [Nat.cast_pow]; exact (pow_le_pow_left₀ constantZeroImpl (by linarith) _).trans (idealBound t (by omega)))
+    rw [Nat.cast_pow]; exact (pow_le_pow_left₀ argumentInProof_141 (by linarith) _).trans (idealBound t (by omega)))
   have q1Impl : (B : ℝ) + q ≤ x ^ e := (add_le_add (le_trans (by linarith) (x1 _ (Nat.succ_pos ⌈q⌉₊))) (le_trans
     (by exact_mod_cast Nat.le_ceil q) ((powBoundInProof_239 t _).trans (idealBound t (Nat.le_succ _))))).trans ((subInProof_7 t _).trans (idealBound t e3Impl))
   have l1 : x ^ e ≤ x ^ (C + 8 * e * 2) := idealBound t (by omega)

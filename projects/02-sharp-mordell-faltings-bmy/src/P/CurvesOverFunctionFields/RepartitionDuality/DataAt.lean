@@ -2,7 +2,7 @@ import P.CurvesOverFunctionFields.RepartitionDuality.IntermediateFieldEqTop
 
 noncomputable section
 
-namespace Arithmetic.FunctionFieldCurves.PointsImpl.ExtendScalarsAdjoinMapTheory
+namespace Arithmetic.FunctionFieldCurves.ModuliBounds.ExtendScalarsAdjoinMapTheory
 
 open IntermediateField FieldOfModuli
 
@@ -135,4 +135,4 @@ theorem valuationEqPow (hK : SchemeBranchSmoothCurveIntegralData) (hU : Submodul
     rw [trdeg_eq_zero (R := E) (A := W), add_zero, htrImpl] at h
     exact h
 
-end Arithmetic.FunctionFieldCurves.PointsImpl.ExtendScalarsAdjoinMapTheory
+end Arithmetic.FunctionFieldCurves.ModuliBounds.ExtendScalarsAdjoinMapTheory

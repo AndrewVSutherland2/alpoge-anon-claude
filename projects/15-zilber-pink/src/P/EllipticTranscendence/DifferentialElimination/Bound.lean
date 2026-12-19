@@ -222,16 +222,16 @@ theorem dEqZero_21 (v : AddValuation K (WithTop ℤ)) (D : Derivation ℤ K K)
   by_cases hf : 0 ≤ v f
   · simpa using h f hf
   · push_neg at hf
-    have rEqZero : f ≠ 0 := by
+    have argumentInProof_438 : f ≠ 0 := by
       rintro rfl
       simp at hf
-    obtain ⟨k, hk⟩ := WithTop.ne_top_iff_exists.mp ((AddValuation.ne_top_iff v).mpr rEqZero)
+    obtain ⟨k, hk⟩ := WithTop.ne_top_iff_exists.mp ((AddValuation.ne_top_iff v).mpr argumentInProof_438)
     have hk0Impl : k < 0 := by
       rw [← hk] at hf
       exact_mod_cast hf
     have hfi : 0 ≤ v f⁻¹ := by
       have e : v f⁻¹ + (k : WithTop ℤ) = 0 := by
-        rw [hk, ← v.map_mul, inv_mul_cancel₀ rEqZero, v.map_one]
+        rw [hk, ← v.map_mul, inv_mul_cancel₀ argumentInProof_438, v.map_one]
       rw [aEqWithTop _ _ e]
       exact_mod_cast (by omega : (0 : ℤ) ≤ -k)
     have e := Derivation.leibniz_inv D f⁻¹
@@ -331,7 +331,7 @@ theorem finrankEqWithTop_2 (F : IntermediateField κ K) [FiniteDimensional F K]
     simp at this
     exact absurd this (lt_irrefl _)
   obtain ⟨g, hg, i1Impl, hi1⟩ := Fintype.not_linearIndependent_iff.mp hLinearIndependentIdentity
-  have hValueNeZero : π ≠ 0 := by
+  have argumentInProof_428 : π ≠ 0 := by
     rintro rfl
     simp at hπ
   let τ : Fin (n + 1) → K := fun i => (g i : K) * π ^ (i : ℕ)
@@ -345,7 +345,7 @@ theorem finrankEqWithTop_2 (F : IntermediateField κ K) [FiniteDimensional F K]
     rw [← WithTop.coe_one, ← WithTop.coe_nsmul, nsmul_eq_mul, mul_one]
   have inlInProof_57 : ∀ i, g i ≠ 0 → τ i ≠ 0 := by
     intro i hi
-    exact mul_ne_zero (by exact_mod_cast hi) (pow_ne_zero _ hValueNeZero)
+    exact mul_ne_zero (by exact_mod_cast hi) (pow_ne_zero _ argumentInProof_428)
   let T := Finset.univ.filter fun i => g i ≠ 0
   obtain ⟨i0, hExistsMinImage, hminImpl⟩ := T.exists_min_image (fun i => v (τ i)) ⟨i1Impl, by simp [T, hi1]⟩
   have hi0Impl : g i0 ≠ 0 := (Finset.mem_filter.mp hExistsMinImage).2
@@ -505,13 +505,13 @@ theorem gNeAeval_2 (s : K) (v : AddValuation K (WithTop ℤ))
     have := h.fintype_card_le_finrank
     simp at this
     exact absurd this (lt_irrefl _)
-  obtain ⟨c, hc, analyticAtInProof, hAlgebraMapNeZero⟩ := Fintype.not_linearIndependent_iff.mp hLinearIndependentIdentity
+  obtain ⟨c, hc, analyticAtInProof, argumentInProof_405⟩ := Fintype.not_linearIndependent_iff.mp hLinearIndependentIdentity
   have hc' : ∑ l, algebraMap κ K (c l) * w l = 0 := by
     have := congrArg Subtype.val hc
     simpa [sigmaInProof, Algebra.smul_def] using this
   refine ⟨∑ l, C (c l) * X ^ (l : ℕ), ?_, ?_⟩
   · intro h0
-    apply hAlgebraMapNeZero
+    apply argumentInProof_405
     have := congrArg (fun G => coeff G (analyticAtInProof : ℕ)) h0
     simp only [finset_sum_coeff, coeff_C_mul_X_pow, coeff_zero] at this
     rw [Finset.sum_eq_single analyticAtInProof] at this
@@ -613,7 +613,7 @@ theorem algebraMapIdentity_4 (A : Subalgebra κ K) [IsDedekindDomain (integralCl
     (hc : ∀ c : κ, ((μ + 1 : ℤ) : WithTop ℤ) ≤ v (D (algebraMap κ K c)))
     (integerInProof_25 : ((μ + 1 : ℤ) : WithTop ℤ) ≤ v (D π)) :
     ∀ b, 0 ≤ v b → ((μ + 1 : ℤ) : WithTop ℤ) ≤ v (D b) := by
-  have hValueNeZero : π ≠ 0 := by
+  have argumentInProof_428 : π ≠ 0 := by
     rintro rfl
     simp at hπ
   have hint : ∀ x : K, IsIntegral A x → ((μ + 1 : ℤ) : WithTop ℤ) ≤ v (D x) := by
@@ -681,13 +681,13 @@ theorem evalIff (v : AddValuation K (WithTop ℤ)) (hvImpl : ∀ c : κ, c ≠ 0
     (d : Derivation ℤ K K) (π : K) (hπ : v π = 1) (lam : ℤ)
     (hO : ∀ b, 0 ≤ v b → (lam : WithTop ℤ) ≤ v (d b)) :
     ∀ f : K, ∀ a : ℤ, v f = a → ((a - 1 + lam : ℤ) : WithTop ℤ) ≤ v (d f) := by
-  have hValueNeZero : π ≠ 0 := by
+  have argumentInProof_428 : π ≠ 0 := by
     rintro rfl
     simp at hπ
   have hnn : ∀ (f : K) (m : ℕ), v f = ((m : ℤ) : WithTop ℤ) →
       (((m : ℤ) - 1 + lam : ℤ) : WithTop ℤ) ≤ v (d f) := by
     intro f m hf
-    have rEqZero : f ≠ 0 := by
+    have argumentInProof_438 : f ≠ 0 := by
       rintro rfl
       simp at hf
     rcases Nat.eq_zero_or_pos m with hm | hm
@@ -697,7 +697,7 @@ theorem evalIff (v : AddValuation K (WithTop ℤ)) (hvImpl : ∀ c : κ, c ≠ 0
       rfl
     obtain ⟨m', rfl⟩ : ∃ m', m = m' + 1 := ⟨m - 1, by omega⟩
     have hu : v (f / π ^ (m' + 1)) = 0 := by
-      rw [mvPolynomialIdentity_17 v hf (valuationEqUnder v hπ _) (pow_ne_zero _ hValueNeZero), sub_self]
+      rw [mvPolynomialIdentity_17 v hf (valuationEqUnder v hπ _) (pow_ne_zero _ argumentInProof_428), sub_self]
       rfl
     have hfe : f = π ^ (m' + 1) * (f / π ^ (m' + 1)) := by field_simp
     rw [hfe, Derivation.leibniz, Derivation.leibniz_pow, Nat.add_sub_cancel]
@@ -721,13 +721,13 @@ theorem evalIff (v : AddValuation K (WithTop ℤ)) (hvImpl : ∀ c : κ, c ≠ 0
   rcases le_or_gt 0 a with ha | ha
   · obtain ⟨m, rfl⟩ := Int.eq_ofNat_of_zero_le ha
     exact hnn f m hf
-  · have rEqZero : f ≠ 0 := by
+  · have argumentInProof_438 : f ≠ 0 := by
       rintro rfl
       simp at hf
     have hfi : v f⁻¹ = (((-a).toNat : ℕ) : ℤ) := by
       rw [Int.toNat_of_nonneg (by omega)]
       have h := xEqWithTop (v f⁻¹) 0 a (by
-        rw [← hf, ← v.map_mul, inv_mul_cancel₀ rEqZero, v.map_one]
+        rw [← hf, ← v.map_mul, inv_mul_cancel₀ argumentInProof_438, v.map_one]
         rfl)
       rw [h]
       simp
@@ -895,7 +895,7 @@ theorem hpresAdjoin : IsogenyEstimates.G.CharZeroTranscendentalCondition_19 := b
     exact_mod_cast (by omega : (0 : ℤ) < k)
   have indicatorInProof_20 : IsIntegral (Algebra.adjoin κ {s}) (aeval s p) :=
     ExistsLeastOfBddMapLtSumTheory.isIntegralAdjoin_13 _ (aeval_mem_adjoin_singleton κ s)
-  have hValueNeZero : π ≠ 0 := by
+  have argumentInProof_428 : π ≠ 0 := by
     rintro rfl
     simp at hπ
   have hdA : ∀ P : κ[X], 0 ≤ v (d (aeval s P)) := by
@@ -940,7 +940,7 @@ theorem hpresAdjoin : IsogenyEstimates.G.CharZeroTranscendentalCondition_19 := b
     have hLeAntisymmIdentity_5 : v (d π) = μ := le_antisymm hIdealIdentity_23 (hminImpl π (by rw [hπ]; exact zero_le_one))
     obtain ⟨k', rfl⟩ : ∃ k', k = k' + 1 := ⟨k - 1, by omega⟩
     have hu : v (aeval s p / π ^ (k' + 1)) = 0 := by
-      rw [ExistsLeastOfBddMapLtSumTheory.mvPolynomialIdentity_17 v hpk (ExistsLeastOfBddMapLtSumTheory.valuationEqUnder v hπ _) (pow_ne_zero _ hValueNeZero), sub_self]
+      rw [ExistsLeastOfBddMapLtSumTheory.mvPolynomialIdentity_17 v hpk (ExistsLeastOfBddMapLtSumTheory.valuationEqUnder v hπ _) (pow_ne_zero _ argumentInProof_428), sub_self]
       rfl
     have hte : aeval s p = π ^ (k' + 1) * (aeval s p / π ^ (k' + 1)) := by field_simp
     have hdt : d (aeval s p) = π ^ (k' + 1) * d (aeval s p / π ^ (k' + 1)) +
@@ -970,10 +970,10 @@ theorem hpresAdjoin : IsogenyEstimates.G.CharZeroTranscendentalCondition_19 := b
     rw [hMapAddEqOfLtRightIdentity] at h0
     have h0Impl : (0 : ℤ) ≤ k' + μ := by exact_mod_cast h0
     omega
-  by_cases rEqZero : f = 0
-  · rw [rEqZero, v.map_zero, map_zero, v.map_zero]
+  by_cases argumentInProof_438 : f = 0
+  · rw [argumentInProof_438, v.map_zero, map_zero, v.map_zero]
     simp
-  obtain ⟨a, ha⟩ := ExistsLeastOfBddMapLtSumTheory.evalIdentity_13 v rEqZero
+  obtain ⟨a, ha⟩ := ExistsLeastOfBddMapLtSumTheory.evalIdentity_13 v argumentInProof_438
   have h := ExistsLeastOfBddMapLtSumTheory.evalIff v hvImpl d π hπ (1 - n) lenInProof_12 f a ha
   rw [ha]
   exact ExistsLeastOfBddMapLtSumTheory.shiftLeCol a n _ h

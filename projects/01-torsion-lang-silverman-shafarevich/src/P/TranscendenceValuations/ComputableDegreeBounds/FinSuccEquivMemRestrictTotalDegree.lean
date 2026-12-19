@@ -175,11 +175,11 @@ theorem differentiableAtEqToP {n m : ℕ} {D₀ D : Fin n → Derivation k L L} 
   exact mul_le_mul' (O.valuation_le_one a) le_rfl
 
 open UniformBounds UniformBoundedness.ReductionModP.J IntermediateField in
-theorem existsMvPolynomialIdeal (rel : UniformPoints.MvPolynomialCardCondition) (uniformPoints_12 : UniformPoints.LinearIndependentMatrixCondition) (uniformPoints_33 : UniformPoints.IsAlgClosedUniformBoundsCondition) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (uniformBounds_2 : UniformBounds.RelativeInequalityAtCardCondition) (wd : SmoothHypersurfaces.EffectiveFormImpl.MvPolynomialTotalDegreeCondition_9) : UniformPoints.SubmoduleFilterCondition := by
+theorem existsMvPolynomialIdeal (rel : UniformPoints.MvPolynomialCardCondition) (uniformPoints_12 : UniformPoints.LinearIndependentMatrixCondition) (uniformPoints_33 : UniformPoints.IsAlgClosedUniformBoundsCondition) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (uniformBounds_2 : UniformBounds.BoundedByJacobianPowCardCondition) (wd : SmoothHypersurfaces.EffectiveFormImpl.MvPolynomialTotalDegreeCondition_9) : UniformPoints.SubmoduleFilterCondition := by
   obtain ⟨c₁, h₁, rel⟩ := rel
   obtain ⟨c₂, h₂, uniformPoints_12⟩ := uniformPoints_12
   refine ⟨_, aevalIdentity_5 h₁ h₂, fun σ => ⟨by have := valuationStrictBound_2 (B := σ + 2 + c₁ σ + c₂ (σ + c₁ σ)) le_rfl; omega, ?_⟩⟩
-  rintro k _ _ _ N hN X α cut ⟨L, _, _, ξ, a, b, W, gen, ha, hb, hW, submoduleInProof_24, subMembership⟩
+  rintro k _ _ _ N hN X α cut ⟨L, _, _, ξ, a, b, W, gen, ha, hb, hW, submoduleInProof_24, argumentInProof_508⟩
   have pderivGt := rel σ k N hN X L ξ a b cut gen ha hb
   obtain ⟨w, top, hw⟩ : ∃ w : Fin σ → W, adjoin k (range w) = ⊤ ∧ ∀ i, W.val (w i) = aeval ξ (a i) / aeval ξ b := by
     subst hW
@@ -189,7 +189,7 @@ theorem existsMvPolynomialIdeal (rel : UniformPoints.MvPolynomialCardCondition) 
   have sumLeMul : ¬ Algebra.IsAlgebraic k W := fun _ => submoduleInProof_24 (eq_bot_of_isAlgClosed_of_isAlgebraic W)
   refine ⟨W, L, inferInstance, inferInstance, inferInstance, inferInstance, W.val, ξ, ?_⟩
   generalize W.val = j at hw
-  obtain ⟨n, z, D₀, m, g, tendstoGtAtTop_2, du, m0, hm, g0Impl, tendstoGtAtTop, r1⟩ := subMembership
+  obtain ⟨n, z, D₀, m, g, tendstoGtAtTop_2, du, m0, hm, g0Impl, tendstoGtAtTop, r1⟩ := argumentInProof_508
   have fg : IntermediateFieldCharZeroCondition k W := IntermediateFieldAllSubringXData.intermediateFieldEqTop_2 top
   obtain ⟨Y, hY⟩ := IntermediateFieldAllSubringXData.linearIndependentMemSubmodule w top
   obtain ⟨hn, s, ty⟩ := comapDistinct hY tendstoGtAtTop_2

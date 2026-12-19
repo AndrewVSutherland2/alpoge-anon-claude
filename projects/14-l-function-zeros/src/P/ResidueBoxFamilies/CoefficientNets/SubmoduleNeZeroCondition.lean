@@ -37,7 +37,7 @@ theorem logLePow_60 {Θ T : ℝ} {K : ℕ} (hΘ : 100 ≤ Θ) (hT : Θ ^ K ≤ T
   have hxpos : 0 < x := by positivity
   have hsq : T ^ (1 / 1000 : ℝ) = x ^ 2 := by
     rw [hx, ← Real.rpow_natCast, ← Real.rpow_mul hT0Impl.le]; norm_num
-  have differentiableOnEqExp : Real.log x = 1 / 2000 * Real.log T := Real.log_rpow hT0Impl _
+  have argumentInProof_397 : Real.log x = 1 / 2000 * Real.log T := Real.log_rpow hT0Impl _
   have hLogLeLx : Real.log x ≤ x := (Real.log_le_sub_one_of_pos hxpos).trans (by linarith)
   have hbig : (42001 : ℝ) ≤ x :=
     le_trans (le_trans (by norm_num) (pow_le_pow_left₀ (by norm_num) hΘ 10)) hx1Impl
@@ -75,8 +75,8 @@ namespace ArtinLSeries.CoefficientNets.NeZeroMeasureTheoryTheory_2
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter
 
-theorem existsIco_3 {g : TendstoFinsetSumCondition} {i₀ kl hMap k row j : ℕ} {μ : ℝ} (h : icoRow_2 g i₀ kl hMap k row j μ ≠ 0) :
-    ∃ i ∈ Finset.Ico (i₀ - kl) (i₀ + hMap), μ ∈ g.tendstoGtElimDistinct i := by
+theorem existsIco_3 {g : TendstoFinsetSumCondition} {i₀ kl argumentInProof_413 k row j : ℕ} {μ : ℝ} (h : icoRow_2 g i₀ kl argumentInProof_413 k row j μ ≠ 0) :
+    ∃ i ∈ Finset.Ico (i₀ - kl) (i₀ + argumentInProof_413), μ ∈ g.tendstoGtElimDistinct i := by
   by_contra hNeInProof
   push_neg at hNeInProof
   apply h
@@ -86,48 +86,48 @@ theorem existsIco_3 {g : TendstoFinsetSumCondition} {i₀ kl hMap k row j : ℕ}
   · simp [Set.indicator, hNeInProof i hi]
   · rfl
 
-theorem existsRow {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {i₀ kl hMap m q : ℕ} [NeZero q] (hK : i₀ + hMap ≤ g.K)
-    (hs : NumberFieldFinrankCondition_9 w sc g i₀ kl hMap m q) (d row : ℕ) :
-    ∃ ζ : NeZeroFamZModCellData w sc q (icoRow g i₀ kl hMap m d row), ResidueFamilyEstimates.NeZeroSubmoduleZModData ζ := by
+theorem existsRow {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {i₀ kl argumentInProof_413 m q : ℕ} [NeZero q] (hK : i₀ + argumentInProof_413 ≤ g.K)
+    (hs : WindowProfilesHaveCells w sc g i₀ kl argumentInProof_413 m q) (d row : ℕ) :
+    ∃ ζ : NeZeroFamZModCellData w sc q (icoRow g i₀ kl argumentInProof_413 m d row), ResidueFamilyEstimates.NeZeroSubmoduleZModData ζ := by
   obtain ⟨hst, hon, hle⟩ := measurableConditionLeIcoRow (kl := kl) hK (n := m) le_rfl d row
   obtain ⟨-, -, h01Impl⟩ := measurableConditionEqIcoRow (kl := kl) (row := row) hK (n := m) (k := m) le_rfl
   refine (hs _ hst hon (fun j μ => ?_) (fun j μ hNeInProof => ?_)).2
   · exact (hle j μ).trans (by rcases h01Impl j μ with h | h <;> simp [h])
   · exact existsIco_3 fun h0 => hNeInProof (le_antisymm ((hle j μ).trans h0.le) (by positivity))
 
-theorem existsRowExistsIco {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {i₀ kl hMap m k q κ : ℕ} [NeZero q] (hK : i₀ + hMap ≤ g.K)
-    (injRingHom : k ≤ m) (hs : NumberFieldFinrankCondition_9 w sc g i₀ kl hMap m q) (β : matrixInProof_2 κ k) :
-    ∃ ζ : NeZeroFamZModCellData w sc q (icoIndicator_2 g i₀ kl hMap β), ResidueFamilyEstimates.NeZeroSubmoduleZModData ζ := by
+theorem existsRowExistsIco {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {i₀ kl argumentInProof_413 m k q κ : ℕ} [NeZero q] (hK : i₀ + argumentInProof_413 ≤ g.K)
+    (injRingHom : k ≤ m) (hs : WindowProfilesHaveCells w sc g i₀ kl argumentInProof_413 m q) (β : matrixInProof_2 κ k) :
+    ∃ ζ : NeZeroFamZModCellData w sc q (icoIndicator_2 g i₀ kl argumentInProof_413 β), ResidueFamilyEstimates.NeZeroSubmoduleZModData ζ := by
   obtain ⟨hst, hon, h01Impl⟩ := measurableConditionEqIcoRow (kl := kl) (row := β.2) hK (n := m) (k := k) injRingHom
   refine (hs _ hst hon (fun j μ => ?_) (fun j μ hNeInProof => existsIco_3 hNeInProof)).2
   rcases h01Impl j μ with h | h <;> simp [icoRowIdentity, h]
 
-theorem rowExistsIco {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {i₀ kl hMap m k q κ : ℕ} [NeZero q] (hK : i₀ + hMap ≤ g.K)
-    (injRingHom : k ≤ m) (hs : NumberFieldFinrankCondition_9 w sc g i₀ kl hMap m q) (β : matrixInProof_2 κ k) (Q₀ : ℕ) [NeZero Q₀]
+theorem rowExistsIco {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {i₀ kl argumentInProof_413 m k q κ : ℕ} [NeZero q] (hK : i₀ + argumentInProof_413 ≤ g.K)
+    (injRingHom : k ≤ m) (hs : WindowProfilesHaveCells w sc g i₀ kl argumentInProof_413 m q) (β : matrixInProof_2 κ k) (Q₀ : ℕ) [NeZero Q₀]
     (h₁ : sc.T ^ (1 / 2000 : ℝ) ≤ Real.log Q₀) (h₂ : Real.log Q₀ ≤ sc.T ^ (1 / 1000 : ℝ)) :
-    Nonempty (w.AtTopMeasureCondition sc Q₀ (icoIndicator_2 g i₀ kl hMap β)) := by
+    Nonempty (w.AtTopMeasureCondition sc Q₀ (icoIndicator_2 g i₀ kl argumentInProof_413 β)) := by
   obtain ⟨hst, hon, h01Impl⟩ := measurableConditionEqIcoRow (kl := kl) (row := β.2) hK (n := m) (k := k) injRingHom
   refine (hs _ hst hon (fun j μ => ?_) (fun j μ hNeInProof => existsIco_3 hNeInProof)).1 Q₀ h₁ h₂
   rcases h01Impl j μ with h | h <;> simp [icoRowIdentity, h]
 
 theorem nStrictBound_4 (n : ℕ) [NeZero n] : (0 : ℝ) < n := Nat.cast_pos.mpr (NeZero.pos n)
 
-theorem famSmul_3 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {κ m N Q q' i₀ kl hMap : ℕ} [NeZero N] [NeZero Q]
+theorem famSmul_3 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {κ m N Q q' i₀ kl argumentInProof_413 : ℕ} [NeZero N] [NeZero Q]
     [NeZero q'] {𝓔 : Finset (matrixInProof_2 κ m → ℤ)} {ξ : FamImpl w (CoeffEvalCondition 𝓔 N)} {δ₀ δ₁ S Λ e τ : ℝ}
-    (hmn : m ≤ sc.n) (hK : i₀ + hMap ≤ g.K) (hT : ResidueFamilyEstimates.TendstoNhdsCondition sc)
+    (hmn : m ≤ sc.n) (hK : i₀ + argumentInProof_413 ≤ g.K) (hT : ResidueFamilyEstimates.TendstoNhdsCondition sc)
     (hAddLeFoldl : sc.T ^ (1 / 2000 : ℝ) + 21 * Real.log sc.T ≤ sc.T ^ (1 / 1000 : ℝ))
     (hcard : ((κ * (m + 1) : ℕ) : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ))
-    (hSMemQ : NumberFieldFinrankCondition_9 w sc g i₀ kl hMap m Q) (hsq : NumberFieldFinrankCondition_9 w sc g i₀ kl hMap m q')
+    (hSMemQ : WindowProfilesHaveCells w sc g i₀ kl argumentInProof_413 m Q) (hsq : WindowProfilesHaveCells w sc g i₀ kl argumentInProof_413 m q')
     (hq : (q' : ℝ) * sc.T ^ 10 ≤ Q) (hQ : Real.log Q ≤ sc.T ^ (1 / 2000 : ℝ))
     (hM : FamilyOperations.distLeAdd ξ S Λ e) (isSymmInProof_32 : 0 ≤ τ) (hτ₁ : τ ≤ 1) (hτ : ((κ * (m + 1) * q' : ℕ) : ℝ) ≤ τ * Q)
-    (h0 : ∀ ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc Q (icoIndicator_2 g i₀ kl hMap α), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
-      Le (zMod_15 (𝓔 := 𝓔) (N₁ := Q)) ξ (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.productSubmodules fun α => (ζ α).toFamImpl)) δ₀)
-    (hk : ∀ k, k < m → ∀ ζ : ∀ β : matrixInProof_2 κ k, NeZeroFamZModCellData w sc q' (icoIndicator_2 g i₀ kl hMap β), (∀ β, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ β)) →
+    (h0 : ∀ ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc Q (icoIndicator_2 g i₀ kl argumentInProof_413 α), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
+      Le (zMod_15 (𝓔 := 𝓔) (N₁ := Q)) ξ (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.pi fun α => (ζ α).toFamImpl)) δ₀)
+    (hk : ∀ k, k < m → ∀ ζ : ∀ β : matrixInProof_2 κ k, NeZeroFamZModCellData w sc q' (icoIndicator_2 g i₀ kl argumentInProof_413 β), (∀ β, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ β)) →
       Le (matrixZMod_8 (k := k) 𝓔 N (N₁ := q')) ξ
-        (FamilyOperations.add (FamImpl.filterLocal ((m - k : ℕ) : ℝ≥0)) (FamImpl.smul ((4 * m + k : ℕ) : ℝ≥0) (FamImpl.productSubmodules fun β => (ζ β).toFamImpl)))
+        (FamilyOperations.add (FamImpl.filterLocal ((m - k : ℕ) : ℝ≥0)) (FamImpl.smul ((4 * m + k : ℕ) : ℝ≥0) (FamImpl.pi fun β => (ζ β).toFamImpl)))
         δ₁) :
-    ∀ d, d ≤ m → ∀ ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc Q (icoRow g i₀ kl hMap m d α.2), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
-      Le (zMod_15 (𝓔 := 𝓔) (N₁ := Q)) ξ (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.productSubmodules fun α => (ζ α).toFamImpl))
+    ∀ d, d ≤ m → ∀ ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc Q (icoRow g i₀ kl argumentInProof_413 m d α.2), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
+      Le (zMod_15 (𝓔 := 𝓔) (N₁ := Q)) ξ (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.pi fun α => (ζ α).toFamImpl))
         (δ₀ + d * (δ₁ + e + Λ * toFunToLex τ S + 2 * (5 * m * (ResidueFamilyEstimates.oneInProof sc 6 * √((κ * (m + 1) : ℕ) : ℝ))))) := by
   intro d
   induction d with
@@ -162,8 +162,8 @@ def LogCondition_41 (C c : ℕ) : Prop :=
     (g.β * sc.T) ^ c ≤ sc.G → sc.G ^ c ≤ sc.ω.Λ → ResidueFamilyEstimates.TendstoNhdsCondition sc →
     ∀ (ε Θ : ℝ) (r κ : ℕ), 0 < ε → ε ≤ 1 / 10 → g.η ≤ 1 / 10 → κ = ⌈ε⁻¹ ^ 2⌉₊ → r ≤ sc.n → (r : ℝ) ≤ Θ → (κ : ℝ) ≤ Θ →
       ε⁻¹ ≤ Θ → Real.log sc.Y ≤ Θ → 100 ≤ Θ → (C : ℝ) ≤ Θ → Θ ^ c ≤ sc.T →
-    ∀ (ϖ : ℝ≥0) (i₀ kl hMap : ℕ), kl ≤ i₀ → i₀ + hMap ≤ g.K →
-      (ϖ : ℝ) = 2 / 5 * (g.β * Real.exp (i₀ * g.η)) → hMap = ⌈Real.log 2 / g.η⌉₊ →
+    ∀ (ϖ : ℝ≥0) (i₀ kl argumentInProof_413 : ℕ), kl ≤ i₀ → i₀ + argumentInProof_413 ≤ g.K →
+      (ϖ : ℝ) = 2 / 5 * (g.β * Real.exp (i₀ * g.η)) → argumentInProof_413 = ⌈Real.log 2 / g.η⌉₊ →
       kl = ⌈Real.log ε⁻¹ / g.η⌉₊ →
     ∀ (N : ℕ) [NeZero N], ((C : ℝ) / ε) ^ r * sc.T ^ c ≤ N → Real.log N ≤ Θ →
     ∀ m : ℕ, 1 ≤ m → m ≤ r →
@@ -174,15 +174,15 @@ def LogCondition_41 (C c : ℕ) : Prop :=
             (ResidueFamilyEstimates.oneInProof sc 6) ∧
           ∀ (N₁ : ℕ) [NeZero N₁], (N₁ : ℝ) * sc.T ^ 10 ≤ N → ((C : ℝ) / ε) ^ r * sc.T ^ c ≤ N₁ →
           (∀ (α : matrixInProof_2 κ m) (Q : ℕ) [NeZero Q], sc.T ^ (1 / 2000 : ℝ) ≤ Real.log Q →
-            Real.log Q ≤ sc.T ^ (1 / 1000 : ℝ) → Nonempty (w.AtTopMeasureCondition sc Q (icoIndicator_2 g i₀ kl hMap α))) →
-          ∀ ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc N₁ (icoIndicator_2 g i₀ kl hMap α), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
+            Real.log Q ≤ sc.T ^ (1 / 1000 : ℝ) → Nonempty (w.AtTopMeasureCondition sc Q (icoIndicator_2 g i₀ kl argumentInProof_413 α))) →
+          ∀ ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc N₁ (icoIndicator_2 g i₀ kl argumentInProof_413 α), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
             Le (zMod_15 (𝓔 := 𝓔) (N₁ := N₁)) (mulNotMemNonunits (w := w) 𝓔 N ϖ R)
-              (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.productSubmodules fun α => (ζ α).toFamImpl)) (C * r ^ 2 * √(ε * κ))
+              (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.pi fun α => (ζ α).toFamImpl)) (C * r ^ 2 * √(ε * κ))
 
 def SubmoduleNeZeroCondition (C₁ c₁ : ℕ) : Prop :=
   ∀ C c : ℕ, C₁ ≤ C → c₁ ≤ c →
     ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {ε Θ : ℝ} {κ m k N submoduleInProof_18 q' : ℕ} [NeZero N] [NeZero submoduleInProof_18] [NeZero q']
-      {𝓔 : Finset (matrixInProof_2 κ m → ℤ)} {matrixInProof_962 : Finset (matrixInProof_2 κ k → ℤ)} {ϖ : ℝ≥0} {R i₀ kl hMap : ℕ} {δ : ℝ},
+      {𝓔 : Finset (matrixInProof_2 κ m → ℤ)} {matrixInProof_962 : Finset (matrixInProof_2 κ k → ℤ)} {ϖ : ℝ≥0} {R i₀ kl argumentInProof_413 : ℕ} {δ : ℝ},
     ParWidthFactorialBoundTestData c sc g → ResidueFamilyEstimates.TendstoNhdsCondition sc → 0 < ε → κ = ⌈ε⁻¹ ^ 2⌉₊ → (m : ℝ) ≤ Θ → (κ : ℝ) ≤ Θ → 100 ≤ Θ →
     (C : ℝ) ≤ Θ → Θ ^ c ≤ sc.T → (ϖ : ℝ) = 2 / 5 * (g.β * Real.exp (i₀ * g.η)) → (ϖ : ℝ) * Θ ^ C ≤ R →
     (R : ℝ) ≤ ϖ * sc.T → Function.Injective (matrixInProof_47 𝓔 N) →
@@ -192,11 +192,11 @@ def SubmoduleNeZeroCondition (C₁ c₁ : ℕ) : Prop :=
     (submoduleInProof_18 : ℝ) * (C : ℝ) ^ k * ((κ : ℝ) * k) ^ C * sc.T ^ 4 ≤ N → (q' : ℝ) * sc.T ^ c ≤ submoduleInProof_18 →
     FamilyOperations.distLeAdd (mulNotMemNonunits (w := w) 𝓔 N ϖ R) (Θ ^ C) (100 * m) (ResidueFamilyEstimates.oneInProof sc 7) →
     FamilyOperations.CondSuccCondition (MvPolynomialIsHomogeneousCondition (w := w) matrixInProof_962 submoduleInProof_18 ϖ R) (FamilyOperations.distDistBound (5 * k : ℝ≥0) id (mulNotMemNonunits matrixInProof_962 submoduleInProof_18 ϖ R)) (ResidueFamilyEstimates.oneInProof sc 6) → 0 ≤ δ →
-    ∀ ζ : ∀ β : matrixInProof_2 κ k, NeZeroFamZModCellData w sc q' (icoIndicator_2 g i₀ kl hMap β), (∀ β, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ β)) →
+    ∀ ζ : ∀ β : matrixInProof_2 κ k, NeZeroFamZModCellData w sc q' (icoIndicator_2 g i₀ kl argumentInProof_413 β), (∀ β, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ β)) →
     Le (zMod_15 (𝓔 := matrixInProof_962) (N₁ := q')) (mulNotMemNonunits (w := w) matrixInProof_962 submoduleInProof_18 ϖ R)
-      (FamImpl.smul (5 * k : ℝ≥0) (FamImpl.productSubmodules fun β => (ζ β).toFamImpl)) δ →
+      (FamImpl.smul (5 * k : ℝ≥0) (FamImpl.pi fun β => (ζ β).toFamImpl)) δ →
     Le (matrixZMod_8 (k := k) 𝓔 N (N₁ := q')) (mulNotMemNonunits (w := w) 𝓔 N ϖ R)
-      (FamilyOperations.add (FamImpl.filterLocal ((m - k : ℕ) : ℝ≥0)) (FamImpl.smul ((4 * m + k : ℕ) : ℝ≥0) (FamImpl.productSubmodules fun β => (ζ β).toFamImpl)))
+      (FamilyOperations.add (FamImpl.filterLocal ((m - k : ℕ) : ℝ≥0)) (FamImpl.smul ((4 * m + k : ℕ) : ℝ≥0) (FamImpl.pi fun β => (ζ β).toFamImpl)))
       (C₁ * (δ + (m + 1) * ResidueFamilyEstimates.oneInProof sc 7))
 
 theorem neZeroSubmoduleExt {submoduleExt cF InrInlCondition matrixInProof_11 C K₀ c : ℕ} (hFs : LogCondition_41 submoduleExt cF) (hrank : SubmoduleNeZeroCondition InrInlCondition matrixInProof_11)
@@ -206,18 +206,18 @@ theorem neZeroSubmoduleExt {submoduleExt cF InrInlCondition matrixInProof_11 C K
     {ε Θ : ℝ} {κ m k : ℕ} (hε : 0 < ε) (hSubMemPow : ε ≤ 1 / 10) (hη : g.η ≤ 1 / 10) (hκ : κ = ⌈ε⁻¹ ^ 2⌉₊)
     (hOneStrictBound_3 : (1 : ℝ) ≤ κ) (hmn : m ≤ sc.n) (hMBound_6 : (m : ℝ) ≤ Θ) (hLe_51 : (κ : ℝ) ≤ Θ) (hLe_78 : ε⁻¹ ≤ Θ)
     (hY : Real.log sc.Y ≤ Θ) (hΘ : 100 ≤ Θ) (realInProof_72 : (C : ℝ) ≤ Θ) (hPowBound_100 : Θ ^ K₀ ≤ sc.T)
-    (rowInProof_10 : Θ ^ (1000 * C) ≤ sc.T) {ϖ : ℝ≥0} {i₀ kl hMap : ℕ} (existsDenCast : kl ≤ i₀) (hLogIdentity_7 : i₀ + hMap ≤ g.K)
-    (hϖ : (ϖ : ℝ) = 2 / 5 * (g.β * Real.exp (i₀ * g.η))) (hLogIdentity_39 : hMap = ⌈Real.log 2 / g.η⌉₊)
+    (rowInProof_10 : Θ ^ (1000 * C) ≤ sc.T) {ϖ : ℝ≥0} {i₀ kl argumentInProof_413 : ℕ} (argumentInProof_398 : kl ≤ i₀) (hLogIdentity_7 : i₀ + argumentInProof_413 ≤ g.K)
+    (hϖ : (ϖ : ℝ) = 2 / 5 * (g.β * Real.exp (i₀ * g.η))) (hLogIdentity_39 : argumentInProof_413 = ⌈Real.log 2 / g.η⌉₊)
     (hKlEqLog : kl = ⌈Real.log ε⁻¹ / g.η⌉₊) {N : ℕ} [NeZero N] {𝓔 : Finset (matrixInProof_2 κ m → ℤ)}
     (hinj : Function.Injective (matrixInProof_47 𝓔 N)) (heightLeFinrank : ∀ x α, |(matrixInProof_47 𝓔 N x α : ℝ)| ≤ N * (C : ℝ) ^ m * ((κ : ℝ) * m) ^ C)
     (hLogBound_38 : Real.log N ≤ Θ) (hadmImpl : sc.T ^ K₀ ≤ N) {R : ℕ} (hR1 : (ϖ : ℝ) * Θ ^ C ≤ R) (hR2Impl : (R : ℝ) ≤ ϖ * sc.T)
     (hM : FamilyOperations.distLeAdd (mulNotMemNonunits (w := w) 𝓔 N ϖ R) (Θ ^ C) (100 * m) (ResidueFamilyEstimates.oneInProof sc 7))
     {N₁ : ℕ} [NeZero N₁] (hN₁ : (N₁ : ℝ) * (C : ℝ) ^ m * ((κ : ℝ) * m) ^ C * sc.T ^ c ≤ N)
-    (submoduleExt_15 : ((submoduleExt : ℝ) / ε) ^ k * sc.T ^ cF ≤ N₁) (hs : NumberFieldFinrankCondition_9 w sc g i₀ kl hMap m N₁)
+    (submoduleExt_15 : ((submoduleExt : ℝ) / ε) ^ k * sc.T ^ cF ≤ N₁) (hs : WindowProfilesHaveCells w sc g i₀ kl argumentInProof_413 m N₁)
     (hk1Impl : 1 ≤ k) (injRingHom : k < m)
-    (ζ : ∀ β : matrixInProof_2 κ k, NeZeroFamZModCellData w sc N₁ (icoIndicator_2 g i₀ kl hMap β)) (hζ : ∀ β, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ β)) :
+    (ζ : ∀ β : matrixInProof_2 κ k, NeZeroFamZModCellData w sc N₁ (icoIndicator_2 g i₀ kl argumentInProof_413 β)) (hζ : ∀ β, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ β)) :
     Le (matrixZMod_8 (k := k) 𝓔 N (N₁ := N₁)) (mulNotMemNonunits (w := w) 𝓔 N ϖ R)
-      (FamilyOperations.add (FamImpl.filterLocal ((m - k : ℕ) : ℝ≥0)) (FamImpl.smul ((4 * m + k : ℕ) : ℝ≥0) (FamImpl.productSubmodules fun β => (ζ β).toFamImpl)))
+      (FamilyOperations.add (FamImpl.filterLocal ((m - k : ℕ) : ℝ≥0)) (FamImpl.smul ((4 * m + k : ℕ) : ℝ≥0) (FamImpl.pi fun β => (ζ β).toFamImpl)))
       (InrInlCondition * ((submoduleExt : ℝ) * (k : ℝ) ^ 2 * √(ε * κ) + (m + 1) * ResidueFamilyEstimates.oneInProof sc 7)) := by
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := le_trans (by norm_num) sc.tEqLeSelfPowLe
   have hT0Impl : (0 : ℝ) < sc.T := by linarith
@@ -264,7 +264,7 @@ theorem neZeroSubmoduleExt {submoduleExt cF InrInlCondition matrixInProof_11 C K
   have hSubmoduleExtEqLeTrans : (submoduleExt : ℝ) ≤ Θ := le_trans (by exact_mod_cast hCF) realInProof_72
   have hPowEqPowLePowRight_98 : Θ ^ cF ≤ sc.T := (pow_le_pow_right₀ hOneStrictBound_2 hcF).trans hPowBound_100
   obtain ⟨matrixInProof_962, hMonoInProof_5, injectiveMatrix_36, hLeTransIdentity_20, hMonoInProof_8⟩ := hFs w sc g (ZeroFreeHalfPlane.ParWidthFactorialBoundTestData.mono hcF hR) errInProof_15 hPowBound_149 hT ε Θ k κ hε hSubMemPow hη hκ
-    (injRingHom.le.trans hmn) (hHpost.trans hMBound_6) hLe_51 hLe_78 hY hΘ hSubmoduleExtEqLeTrans hPowEqPowLePowRight_98 ϖ i₀ kl hMap existsDenCast hLogIdentity_7 hϖ hLogIdentity_39 hKlEqLog submoduleInProof_18 hSubmoduleExtIdentity_3 hLogBound_76 k hk1Impl
+    (injRingHom.le.trans hmn) (hHpost.trans hMBound_6) hLe_51 hLe_78 hY hΘ hSubmoduleExtEqLeTrans hPowEqPowLePowRight_98 ϖ i₀ kl argumentInProof_413 argumentInProof_398 hLogIdentity_7 hϖ hLogIdentity_39 hKlEqLog submoduleInProof_18 hSubmoduleExtIdentity_3 hLogBound_76 k hk1Impl
     le_rfl
   have hSubmoduleExtIdentity : (ϖ : ℝ) * Θ ^ submoduleExt ≤ R :=
     le_trans (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hOneStrictBound_2 hCF) ϖ.2) hR1

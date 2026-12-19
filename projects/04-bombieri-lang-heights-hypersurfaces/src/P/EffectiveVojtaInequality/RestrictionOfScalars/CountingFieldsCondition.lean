@@ -9,7 +9,7 @@ namespace CountingFields.EvalDistinctExpSymCondition
 open NumberField Module IsDedekindDomain
 
 open Classical in
-def multisetEquiv (K : Type) {L : Type} [Field K] [NumberField K] [Field L] [NumberField L] (σ : L ≃ₐ[ℚ] L) : ℕ :=
+def embeddingPermutationIndex (K : Type) {L : Type} [Field K] [NumberField K] [Field L] [NumberField L] (σ : L ≃ₐ[ℚ] L) : ℕ :=
   (Multiset.map (· - 1) (Equiv.Perm.cycleType (α := K →ₐ[ℚ] L) (AlgEquiv.arrowCongr AlgEquiv.refl σ))).sum
 
 def ValuationCondition_9 {L : Type} [Field L] [NumberField L] (w : HeightOneSpectrum (𝓞 L)) (σ : L ≃ₐ[ℚ] L) : Prop :=
@@ -23,11 +23,11 @@ def NumberFieldPrimeCondition_6 : Prop := ∀ (K : Type) [Field K] [NumberField 
 
 def NumberFieldIsGaloisCondition_35 : Prop := ∀ (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L] [IsGalois ℚ L]
   (w : HeightOneSpectrum (𝓞 L)) (p : ℕ), Nonempty (K →ₐ[ℚ] L) → p.Prime → (p : 𝓞 L) ∈ w.asIdeal →
-    (p : ℤ) ∣ discr K → ∃ σ, ValuationCondition_9 w σ ∧ multisetEquiv K σ ≠ 0
+    (p : ℤ) ∣ discr K → ∃ σ, ValuationCondition_9 w σ ∧ embeddingPermutationIndex K σ ≠ 0
 
 def NumberFieldIsGaloisCondition_41 : Prop := ∀ (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L] [IsGalois ℚ L]
   (w : HeightOneSpectrum (𝓞 L)) (p : ℕ) (σ : L ≃ₐ[ℚ] L), p.Prime → (p : 𝓞 L) ∈ w.asIdeal → ValuationCondition_9 w σ →
-    (p : ℤ) ^ multisetEquiv K σ ∣ discr K
+    (p : ℤ) ^ embeddingPermutationIndex K σ ∣ discr K
 
 def SubfieldsPrimeCondition : Prop := ∀ (K : Subfields) (p : ℕ), p.Prime → (p : ℤ) ∣ discr K.1 →
   ∃ σ, index K σ ≠ 0 ∧ (p : ℤ) ^ index K σ ∣ discr K.1
@@ -52,11 +52,11 @@ def CountingFieldsCondition_3 : Prop := SubfieldsPrimeCondition → AtMostFinran
 def CountingFieldsCondition_6 : Prop := NumberFieldAlgebraMapCondition_2 → CharZeroFiniteDimensionalCondition_3 → AtMostFinrankCondition_4 → NumberFieldFinrankCondition_274
 def CountingFieldsCondition_2 : Prop := NumberFieldFinrankCondition_274 → NumberFieldFinrankCondition_170
 
-theorem hyperbolicGtAck (core : AtMostFinrankCondition_3) (dvd : NumberFieldPrimeCondition_6) (atTopAlgebraMap : NumberFieldIsGaloisCondition_35) (le : NumberFieldIsGaloisCondition_41) (root : NumberFieldAlgebraMapCondition_2)
+theorem hyperbolicGtAck (core : AtMostFinrankCondition_3) (dvd : NumberFieldPrimeCondition_6) (argumentInProof_451 : NumberFieldIsGaloisCondition_35) (le : NumberFieldIsGaloisCondition_41) (root : NumberFieldAlgebraMapCondition_2)
     (roots : CharZeroFiniteDimensionalCondition_3) (formallyUnramifiedLocalization : CountingFieldsCondition) (multiplicity : CountingFieldsCondition_4) (index : CountingFieldsCondition_5)
     (multiplicityInProof : CountingFieldsCondition_3) (classes : CountingFieldsCondition_6) (torsion : CountingFieldsCondition_2) :
     AtMostFinrankCondition_4 ∧ AtMostFinrankCondition_6 ∧ AtMostFinrankCondition_2 ∧ AtMostFinrankCondition_5 ∧ NumberFieldFinrankCondition_170 :=
   have h := formallyUnramifiedLocalization dvd core
-  ⟨h, (multiplicity h).1, (multiplicity h).2, multiplicityInProof (index atTopAlgebraMap le) h, torsion (classes root roots h)⟩
+  ⟨h, (multiplicity h).1, (multiplicity h).2, multiplicityInProof (index argumentInProof_451 le) h, torsion (classes root roots h)⟩
 
 end CountingFields.EvalDistinctExpSymCondition

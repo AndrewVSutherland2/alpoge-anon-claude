@@ -7,14 +7,14 @@ public import P.GaloisReductionEstimates.RationalPointHeights.UnionEqNumberField
 public import P.GaloisReductionEstimates.RationalPointHeights.MonoSubsetUnionLeft
 public import P.Framework.PrimePowerFiltrations.LiftingModels.EqvPerm
 public import P.Framework.PointHyperplaneModels.EmbeddingsAndLimits.Setoid
-public import P.Framework.GaussianModelRealization.PartitionPaths.ProductSubmodules
+public import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 
 @[expose] public section
 
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : PairMemDomUpperData L} {c c₁ k : ℕ} {κ : Type} [Fintype κ]
@@ -48,14 +48,14 @@ theorem algebraMapLog_2 (hX : IsUniformLocal fun o i => X i o) {submoduleSubfiel
     (hOneStrictBound_3 : κ' ≤ 1) (hρ : 0 < ρ) (hE : 0 ≤ E) (hValueNonneg_69 : 0 ≤ E₀) :
     let R' := 22 * R + 56
     let B' := 2 * B + 2 * B₁ + 100 * w.algebraMapInProof * R * Real.log (100 * R / δ)
-    let mapDomainEqDegree := w.suppLog_2 (D.ν X)
-    0 ≤ U₁ + U₂ + 2 * B₁ + B₂ + 100 * w.algebraMapInProof * R * Real.log (100 * R / δ) + 30 * δ * mapDomainEqDegree +
+    let argumentInProof_483 := w.suppLog_2 (D.ν X)
+    0 ≤ U₁ + U₂ + 2 * B₁ + B₂ + 100 * w.algebraMapInProof * R * Real.log (100 * R / δ) + 30 * δ * argumentInProof_483 +
       ∑ p ∈ D.Ps, w.logCard p * (∑ i : κ × Fin D.N, (D.s i.1 p * (Real.log (p.1.P : ℕ) + 3 * D.g.η) +
         200 * D.sc.n * Real.log (D.g.β * D.scInProof.T) * (D.g.β * Real.exp (D.iA i.1 * D.g.η)) / (p.1.P : ℕ)) +
         D.g.β / D.scInProof.T) +
       ∑ p ∈ D.P₂, w.logCard p * (D.a₂ * (Fintype.card κ * D.N / D.scInProof.T + D.scInProof.T ^ 9 / (2 * ρ))) +
       100 * w.algebraMapInProof ^ 3 * R' * Real.log (100 * w.algebraMapInProof * R' * (B' + B₂ + 3) / κ') ^ 2 +
-      10 * w.algebraMapInProof * (2 * E + 30 * δ + E₀ + κ') * mapDomainEqDegree := by
+      10 * w.algebraMapInProof * (2 * E + 30 * δ + E₀ + κ') * argumentInProof_483 := by
   dsimp only
   have hExpLeMul_4 : Loc (fun o (i : κ × Fin D.N) => X i o) := hX.1
   have conjInProof_6 : Indep (fun o (i : κ × Fin D.N) => X i o) Z := IsUniformLocal.pEqZero hZImpl
@@ -68,11 +68,11 @@ theorem algebraMapLog_2 (hX : IsUniformLocal fun o i => X i o) {submoduleSubfiel
     have h1 : dist y (D.adjoinMembershipZMod X) ≤ 2 * E + 30 * δ := distInProof_13
     linarith [dist_triangle y (D.adjoinMembershipZMod X) ŷ]
   have hAlgebraMapLeT : 0 ≤ w.algebraMapInProof := by linarith [w.algebraMapInProof_5.hundred]
-  have differentiableOnEqExp : 0 ≤ Real.log (100 * R / δ) :=
+  have argumentInProof_397 : 0 ≤ Real.log (100 * R / δ) :=
     Real.log_nonneg (by rw [le_div_iff₀ hδ]; nlinarith)
   have hB' : 0 ≤ 2 * B + 2 * B₁ + 100 * w.algebraMapInProof * R * Real.log (100 * R / δ) := by
     have : 0 ≤ 100 * w.algebraMapInProof * R * Real.log (100 * R / δ) := by
-      have := mul_nonneg (mul_nonneg (mul_nonneg (by norm_num : (0:ℝ) ≤ 100) hAlgebraMapLeT) (by linarith : (0:ℝ) ≤ R)) differentiableOnEqExp
+      have := mul_nonneg (mul_nonneg (mul_nonneg (by norm_num : (0:ℝ) ≤ 100) hAlgebraMapLeT) (by linarith : (0:ℝ) ≤ R)) argumentInProof_397
       exact this
     linarith
   have hwt : ∀ p : valuationSubringInProof L, 0 ≤ w.logCard p := fun p =>
@@ -137,4 +137,4 @@ theorem algebraMapLog_2 (hX : IsUniformLocal fun o i => X i o) {submoduleSubfiel
   linarith [key, h1, h2, h3, h4, h5, h6Impl]
 
 end AdjoinMembershipNeZeroScData
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

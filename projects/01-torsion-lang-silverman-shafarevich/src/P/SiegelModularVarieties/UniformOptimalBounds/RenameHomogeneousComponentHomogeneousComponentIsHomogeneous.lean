@@ -108,7 +108,7 @@ def SrcCompatAevalIffTgtData (θ : A → κ → ℂ) (e : κ ≃ Fin n) (q : Ide
   ∀ (Q : MvPolynomial κ ℂ) k, Q.IsHomogeneous k → (rename e Q ∈ q ↔ ∀ τ ∈ W, eval (θ τ) Q = 0)
 def Hom (q : Ideal (MvPolynomial (Fin n) ℂ)) : Prop := ∀ G ∈ q, ∀ k, homogeneousComponent k G ∈ q
 
-theorem coneImpl (fx : subgroupRingAut) (hM : F.ModelInProof Y θ 𝒯) (e : κ ≃ Fin n) {W : Set A} (hW : F.Subvariety Y (F.isHomogeneousIdentity θ) W) :
+theorem exists_isPrime_vanishingIdeal (fx : subgroupRingAut) (hM : F.ModelInProof Y θ 𝒯) (e : κ ≃ Fin n) {W : Set A} (hW : F.Subvariety Y (F.isHomogeneousIdentity θ) W) :
     ∃ q : Ideal (MvPolynomial (Fin n) ℂ), q.IsPrime ∧ Hom q ∧ SrcCompatAevalIffTgtData θ e q W := by
   obtain ⟨τ, hτ⟩ := hW.2.1
   obtain ⟨c₀, h0⟩ := Function.ne_iff.1 (hM.ne τ (by obtain ⟨T, -, rfl⟩ := hW.1; exact hτ.1))
@@ -206,7 +206,7 @@ theorem aevalNeEval {g M b : ℕ} (hq : ∀ T, T ∈ univFilter_2 g M ↔ Galois
   · rintro _ ⟨τ, hτ, rfl⟩
     exact (ev _ f).trans (h2 τ hτ.1 hτ.2 f hf)
 
-theorem ackBound {b x : ℕ} {f : ℕ → ℕ} (hb : ContainsSpecialLinearImpl b) (hn : n ≤ b) (f1 : Monotone f) (f2 : ∀ x, x ≤ f x) (hx : b ≤ x) :
+theorem iterate_pow_le_iterate_E_one {b x : ℕ} {f : ℕ → ℕ} (hb : IsLarge b) (hn : n ≤ b) (f1 : Monotone f) (f2 : ∀ x, x ≤ f x) (hx : b ≤ x) :
     ((fun e => f e ^ 2 ^ (n + 5))^[n + 1] x) ^ (n + 1) ^ 2 ≤ (fun e => E 1 (f e))^[b + 2] x := by
   have m := Function.monotone_iterate_of_id_le (f := fun e => E 1 (f e)) fun e => (f2 e).trans (rBound 1 _)
   have h0 : ∀ k, b ≤ f ((fun e => E 1 (f e))^[k] x) := fun k => hx.trans ((m (Nat.zero_le k) x).trans (f2 _))
@@ -215,11 +215,11 @@ theorem ackBound {b x : ℕ} {f : ℕ → ℕ} (hb : ContainsSpecialLinearImpl b
     | zero => exact le_rfl
     | succ k ih =>
       rw [Function.iterate_succ_apply', Function.iterate_succ_apply']
-      exact integralBoundEqMin (hb.mono (h0 k)) (Le.mono (j := 5) (Le.pow (Le.subInProof_2 (f1 ih)) (Le.pow (j := 1) Le.ackBound
-        (Le.add (Le.subInProof_2 (hn.trans (h0 k))) Le.ackBound))))
+      exact integralBoundEqMin (hb.mono (h0 k)) (Le.mono (j := 5) (Le.pow (Le.subInProof_2 (f1 ih)) (Le.pow (j := 1) Le.of_le_65536
+        (Le.add (Le.subInProof_2 (hn.trans (h0 k))) Le.of_le_65536))))
   rw [Function.iterate_succ_apply' _ (b + 1)]
   exact integralBoundEqMin (hb.mono (h0 _)) (Le.mono (j := 5) (Le.pow (Le.subInProof_2 ((h _).trans ((m (Nat.succ_le_succ hn) x).trans (f2 _))))
-    (Le.pow (j := 1) (Le.add (Le.subInProof_2 (hn.trans (h0 _))) Le.ackBound) Le.ackBound)))
+    (Le.pow (j := 1) (Le.add (Le.subInProof_2 (hn.trans (h0 _))) Le.of_le_65536) Le.of_le_65536)))
 
 theorem traceIdentity_3 (hq : ∀ g M, 0 < M → ∀ T, T ∈ univFilter_2 g M ↔ GaloisOrbitLemmas.CardSubalgebraCondition T) (fx : subgroupRingAut) : SubringContainsSpecialLinear_4 := by
   rintro g M b f lv eq hb hm f1 f2 mulIdentity_5 δ V ⟨𝒢, g1, hV⟩
@@ -227,10 +227,10 @@ theorem traceIdentity_3 (hq : ∀ g M, 0 < M → ∀ T, T ∈ univFilter_2 g M �
   have hE := aevalNeEval (hq g M lv.1.1) eq
   obtain ⟨n, hn, ⟨e⟩⟩ : ∃ n ≤ b, Nonempty (toLexInProof g M ≃ Fin n) :=
     ⟨_, le_trans (by simp [two_mul]) hm, ⟨Fintype.equivFin _⟩⟩
-  have u := ackBound hb hn f1 f2 (show b ≤ δ + b + 1 by omega)
+  have u := iterate_pow_le_iterate_E_one hb hn f1 f2 (show b ≤ δ + b + 1 by omega)
   have b0Impl : 65536 ≤ b := hb
   have sY : ∀ W, NcardUnivCondition M V W → W ⊆ pNeEval g := fun W h τ t => (hV.le (h.2.1 t)).1
-  choose! q q1Impl q2Impl q3Impl using fun W (h : NcardUnivCondition M V W) => coneImpl fx hM e h.1
+  choose! q q1Impl q2Impl q3Impl using fun W (h : NcardUnivCondition M V W) => exists_isPrime_vanishingIdeal fx hM e h.1
   have one : ∀ {d p} G, G ∉ p → G.totalDegree ≤ f d → 1 ≤ d → (∀ W, NcardUnivCondition M V W → p < q W → G ∈ q W) →
       ∃ Fs : Finset (MvPolynomial (Fin n) ℂ), Fs.card ≤ f d ∧ (∀ F ∈ Fs, ModularOptimalSubvarieties.subringInProof_3 ((⊤ : IntermediateField ℚ ℂ) : Set ℂ) (f d)
         univ F ∧ F ∉ p) ∧ ∀ r ∈ q '' {W | NcardUnivCondition M V W}, p < r → ∃ F ∈ Fs, F ∈ r := fun {d p} G a1 a2 a3 a4Impl =>

@@ -26,7 +26,7 @@ theorem submoduleInjectiveSubmodule : IsDeterminedBy Z Z := fun _ _ e => e
 end Vars
 
 variable {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p} [W.IsDense] {n : ℕ} {lam η : ℝ}
-  {T : TowerConstantsImpl W n lam η} {q : ℕ} [NeZero q] {j : ℕ} {δ : ℝ} {yo : (MixedSampleSpace → ZMod q) → W.M.F} {Θ : Type}
+  {T : DigitLevelRules W n lam η} {q : ℕ} [NeZero q] {j : ℕ} {δ : ℝ} {yo : (MixedSampleSpace → ZMod q) → W.M.F} {Θ : Type}
   {X : MixedSampleSpace → ZMod q} {Z : MixedSampleSpace → Θ}
 
 theorem distBound_176 (h : submoduleInProof_7 T j δ yo) (hX : IsUniformLocal X) (hi : Indep X Z) {X' : MixedSampleSpace → ZMod q}
@@ -41,8 +41,8 @@ theorem distBound_176 (h : submoduleInProof_7 T j δ yo) (hX : IsUniformLocal X)
       congrFun mvPolynomialInl ω, show Z (g.1.symm ω) = _ from congrFun dualNumberModel_2 ω, add_right_comm]
   have fb : IsFixedByStabilizer (pairVariables X Z) (yo (mvPolynomialPolynomial_2 X fun ω => f (Z ω))) := fun g' hg => by
     rw [h.eqv g' _ subInProof_14, locEqZ submoduleZMod hg]
-  have xEqZero : IsFixedByStabilizer (pairVariables X Z) y := fun g' hg => hy g' (locEqZ submoduleInjective_2 hg)
-  rw [(distIdentity_3 hi' ((matrixCondition hX'.1).smul _) (submoduleMatrix_7 (submoduleMatrix_3 hX'.1) _) fb xEqZero).2, isometrySmulLipschitzWithEq,
+  have argumentInProof_444 : IsFixedByStabilizer (pairVariables X Z) y := fun g' hg => hy g' (locEqZ submoduleInjective_2 hg)
+  rw [(distIdentity_3 hi' ((matrixCondition hX'.1).smul _) (submoduleMatrix_7 (submoduleMatrix_3 hX'.1) _) fb argumentInProof_444).2, isometrySmulLipschitzWithEq,
     isometrySmulLipschitzWithEq, smul_comm, locIdentity g hX'.1, hLocIdentity_13, h.eqv g _ subInProof_14, inlInProof_2, hy g dualNumberModel_2]
   refine (distBound _ _ _ _).trans ?_
   rw [dist_self, add_zero, boxMidIdentityEq (hiN η lam • entropyFiltration W X'), boxMidIdentityEq (hiN η lam • entropyFiltration W X')]
@@ -64,16 +64,16 @@ theorem locGtLam (h : submoduleInProof_7 T j δ yo) (hX : IsUniformLocal X) (hi 
   have dualNumberModel_2 : moveVar g Z = Z := funext fun ω => congrArg Prod.snd (congrFun constInProof_2 ω)
   have sumLeMul : IsPolarToInvariants (hiN η lam • entropyFiltration W X') := (matrixCondition hIndep_11.1).smul _
   have fa : IsFixedByStabilizer X' (hiN η lam • entropyFiltration W X') := submoduleMatrix_7 (submoduleMatrix_3 hIndep_11.1) _
-  have isOpenMemTarget : dist (hiN η lam • (entropyFiltration W X').truncate a) (hiN η lam • entropyFiltration W X') ≤ τ := by
+  have argumentInProof_479 : dist (hiN η lam • (entropyFiltration W X').truncate a) (hiN η lam • entropyFiltration W X') ≤ τ := by
     rw [RadialMetricAction.distIdentity, dist_comm]; exact clip X' hIndep_11
   have rc : StepCondition (hiN η lam • (entropyFiltration W X').truncate a) R := ((stepCondition_2 a _).smul _).mono ha
-  generalize hiN η lam • (entropyFiltration W X').truncate a = c at isOpenMemTarget rc
+  generalize hiN η lam • (entropyFiltration W X').truncate a = c at argumentInProof_479 rc
   have mv : ∀ z, dist (g • (hiN η lam • entropyFiltration W X' ⊞₂ z)) (hiN η lam • entropyFiltration W X' ⊞₂ z) ≤ δ →
       dist (g • (c ⊞₂ z)) (c ⊞₂ z) ≤ δ + 2 * τ := fun z hz => by
     linarith [distBound_51 g (c ⊞₂ z) (hiN η lam • entropyFiltration W X' ⊞₂ z),
       show dist (c ⊞₂ z) (_ ⊞₂ z) ≤ _ by simpa using distBound c z (hiN η lam • entropyFiltration W X') z]
   have move := hs X' (fun _ => _) (fun _ => c) _ (L.constantCoeffIdentity_2 c) g
-    (δ + 2 * τ) hIndep_11 hIndepEqElim (fun _ => ⟨sumLeMul, fa, rc, isOpenMemTarget⟩) sumLeMul fa
+    (δ + 2 * τ) hIndep_11 hIndepEqElim (fun _ => ⟨sumLeMul, fa, rc, argumentInProof_479⟩) sumLeMul fa
     ((L.stepConditionIff 0).1 (by rwa [L.evalIdentityEqX])) (by simp [L.valueEqZero_192]) (by simp [L.valueEqZero_192])
     (fun _ => by rw [L.evalIdentityEqX]; linarith) (by rw [L.evalIdentityEqX]; linarith)
     fun i => mv _ (distBound_176 h hX hi hIndep_11 hIndepEqElim mvPolynomialInl hLocIdentity_13 dualNumberModel_2 (f i) hy)

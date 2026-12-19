@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.SubmoduleSystems.MeasuredSystems.ComapSubmodule2
+public import P.Framework.SubmoduleSystems.MeasuredSystems.ActionCompHom
 import P.Framework.SubmoduleSystems.MeasuredSystems.ElimInr
 
 @[expose] public section

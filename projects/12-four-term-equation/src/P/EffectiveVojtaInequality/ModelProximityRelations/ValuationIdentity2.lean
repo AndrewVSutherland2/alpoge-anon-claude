@@ -264,7 +264,7 @@ private theorem valuationIdentityPrime (𝓜 : ModelInProof γ s Φ B) {φ : Typ
       let x : Fin s ⊕ Bool → F := Sum.elim t fun j => u j
       derivationInProof_2 c x (valuationIdentity_6 𝓜 κ l D).D ≠ 0 ∧ evalDerivation c x ϑ (valuationIdentity_6 𝓜 κ l D).W = 0 ∧
         (∀ f i, evalDerivation c x ϑ ((valuationIdentity_6 𝓜 κ l D).z f i) / derivationInProof_2 c x (valuationIdentity_6 𝓜 κ l D).D =
-          (κ f).towerImpl 𝓜 v u i) ∧
+          (κ f).evalPoint 𝓜 v u i) ∧
         ∀ f, evalDerivation c x ϑ ((valuationIdentity_6 𝓜 κ l D).β f) / derivationInProof_2 c x (valuationIdentity_6 𝓜 κ l D).D =
           (κ f).mvPolynomialInProof_4 𝓜 l D v u := by
   refine ⟨?_, ?_, ?_⟩
@@ -297,7 +297,7 @@ private theorem valuationIdentityPrime (𝓜 : ModelInProof γ s Φ B) {φ : Typ
       fun f => by rw [← hU]; exact U.mul_inv_cancel_left _
     have hW' : evalDerivation c' (x ∘ Sum.inl) Θ 𝓜.W = 0 := by
       rw [← mvPolynomialEqInl]; exact hW
-    have hZ' : Z = (κ f).towerImpl 𝓜 v u := funext fun i => hValuationEqOne.mul_left_cancel ((hZImpl i).trans
+    have hZ' : Z = (κ f).evalPoint 𝓜 v u := funext fun i => hValuationEqOne.mul_left_cancel ((hZImpl i).trans
       (derivationIdentity_17 𝓜 hvImpl u hx (κ f) (by omega) (natAbsBound_6 κ f) i))
     have hβ' : β = (κ f).mvPolynomialInProof_4 𝓜 l D v u := hValuationEqOne.mul_left_cancel (hβ.trans
       (derivationIdentity_15 𝓜 hvImpl u hx (κ f) (by omega) (leAddLeftSingleLeSumLe κ f)))

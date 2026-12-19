@@ -9,7 +9,7 @@ open AbcStatement NumberField MvPolynomial Arithmetic.V Arithmetic.V.EffectiveFo
 
 variable {G : ℕ → ℕ} {g : ℕ} {P : Pair} {T : Fin P.n → Fin (P.M + 1)}
 
-private theorem addBound_9 (hG : ValuationCondition G) (b : ℕ) : b ≤ G b :=
+private theorem addBound_9 (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b :=
   (Nat.le_add_right b 2).trans ((Nat.le_self_pow (by omega) (b + 2)).trans (hG.2 b))
 
 private theorem boundedDegree {σ : Type} {e e' : ℕ} {Q : MvPolynomial σ ℤ} (h : Bounded e Q)
@@ -51,7 +51,7 @@ theorem matrixDetEqProd (hD : HeightBounds.ArithmeticEffectiveFormCondition P T)
     · simp [hD i j, h]
   rw [Pair.matrixDet, hM, Matrix.det_diagonal, Finset.prod_inv_distrib]
 
-theorem algOfSizeGt_2 (hG : ValuationCondition G) (hS : SizeCalculus.ModelCondition G) (hP : AlgebraicIndependentAlgOfSize g P T)
+theorem algOfSizeGt_2 (hG : IsGrowthFunction G) (hS : SizeCalculus.ModelCondition G) (hP : AlgebraicIndependentAlgOfSize g P T)
     (hD : HeightBounds.ArithmeticEffectiveFormCondition P T) {t : ℕ} (u : Fin t → P.K) (hu : ∀ l, QuotOfSize g P.x (u l)) :
     (∀ b, AlgOfSize (G^[6] g) (P.x ∘ T) (P.x b) ∧ AlgOfSize (G^[6] g) (P.x ∘ T) (P.x b)⁻¹) ∧
     (∀ i b, AlgOfSize (G^[6] g) (P.x ∘ T) (P.x i / P.x b)) ∧

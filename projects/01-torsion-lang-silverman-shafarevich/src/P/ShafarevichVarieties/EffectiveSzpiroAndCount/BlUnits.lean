@@ -28,11 +28,11 @@ end SubgroupEqDivIffTheory
 
 theorem smoothHypersurfacesSzpiro : SmoothHypersurfacesCondition → MvPolynomialIsHomogeneousCondition_3 → ValuationSubringMvPolynomial_4 → CharZeroValuationSubringCondition → NumberFieldExpCondition → MaxCandidateOrderCondition → NumberFieldFinrankCondition_6 → SzpiroImpl := by
   classical
-  intro el constantCoeffEqAdd gi ilImpl sh existsCastSubmatrix measureInProof_2 n d r d3
+  intro el constantCoeffEqAdd gi ilImpl sh argumentInProof_466 argumentInProof_487 n d r d3
   obtain ⟨e⟩ := el n d
-  obtain ⟨c₁, g1⟩ := existsCastSubmatrix n r
-  obtain ⟨c₂, g2⟩ := existsCastSubmatrix 1 r
-  obtain ⟨c, hc⟩ := measureInProof_2 n d r d3
+  obtain ⟨c₁, g1⟩ := argumentInProof_466 n r
+  obtain ⟨c₂, g2⟩ := argumentInProof_466 1 r
+  obtain ⟨c, hc⟩ := argumentInProof_487 n d r d3
   refine ⟨r * (c * (1 + c₁ + c₂)), fun K _ _ hr S F hF grImpl => ?_⟩
   obtain ⟨P0, D1, memOfValuationLeOne⟩ := SubgroupEqDivIffTheory.idealEqLog S
   obtain ⟨i1Impl, i2Impl⟩ := ilImpl.2 K
@@ -65,7 +65,7 @@ theorem smoothHypersurfacesSzpiro : SmoothHypersurfacesCondition → MvPolynomia
         fun h => (notMem_support_iff.1 h).symm ▸ k.2.2.2.1, l, SubgroupEqDivIffTheory.mvPolynomialIdentity _ nlImpl k.1 k.2.1⟩
   choose a g oneMemPow powBoundInProof using ch
   obtain ⟨s, hs⟩ := SubgroupEqDivIffTheory.submoduleMemSubring K
-  obtain ⟨γ, b, b0Impl, fromBlocksIdentity, hb⟩ := g1 K hr S₀ g fun v m => (oneMemPow v m).2
+  obtain ⟨γ, b, b0Impl, argumentInProof_473, hb⟩ := g1 K hr S₀ g fun v m => (oneMemPow v m).2
   obtain ⟨γ', b', hValuePos_42, bl', hb'⟩ := g2 K hr S₀ (fun v => s (a v)) fun v m => (congrArg s (oneMemPow v m).1).trans (map_one s)
   obtain ⟨α, hα⟩ := hs γ'
   have hG : (C (α : K) * subst γ.val F).IsHomogeneous d := ((constantCoeffEqAdd n K F).2.2.1 _ d hF).C_mul _
@@ -83,7 +83,7 @@ theorem smoothHypersurfacesSzpiro : SmoothHypersurfacesCondition → MvPolynomia
     refine SubgroupEqDivIffTheory.move constantCoeffEqAdd _ (SubgroupEqDivIffTheory.mvPolynomialIdentity _ (Units.ne_zero _) (mm _ w.1) (SubgroupEqDivIffTheory.addIdentity_21 _ primrecGtUnpair (mm _ w.2))) (fun i j => ⟨mm _ (hb v i j).1, ?_⟩) (powBoundInProof v fun m => i2Impl S v m wittVector)
     rw [mul_inv_rev, inv_inv]
     exact SubgroupEqDivIffTheory.addIdentity_21 _ u1 (mm _ (hb v i j).2)
-  obtain ⟨H, H1, H2, H3Impl⟩ := SubgroupEqDivIffTheory.ackBound c D1 b0Impl hValuePos_42 P0 fromBlocksIdentity bl'
+  obtain ⟨H, H1, H2, H3Impl⟩ := SubgroupEqDivIffTheory.ackBound c D1 b0Impl hValuePos_42 P0 argumentInProof_473 bl'
   refine ⟨α, γ * h, fun β => ?_⟩
   have y := (sh K _).2.1 H H1 ⟨(hh β).1, fun ι => ((hh β).2 ι).trans H2⟩
   rw [SubgroupEqDivIffTheory.mulIdentity_596, (constantCoeffEqAdd n K F).2.1, hr] at y

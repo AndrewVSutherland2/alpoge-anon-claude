@@ -94,7 +94,7 @@ theorem evalNatAbsInProof {K : ℕ → ℕ → ℕ → ℕ} (h : CastRingHomSepa
     have := Real.log_le_log (by positivity) hPowLeT_2
     rw [Real.log_pow] at this
     exact_mod_cast this
-  have differentiableOnEqExp : 1 / 2 * log |(n : ℝ)| ≤ log (k : ℝ) + P * log 4 := by
+  have argumentInProof_397 : 1 / 2 * log |(n : ℝ)| ≤ log (k : ℝ) + P * log 4 := by
     have := Real.log_le_log (by positivity) hExpBound_9
     rwa [Real.log_rpow hxpos, Real.log_mul hk.ne' (by positivity), Real.log_pow] at this
   have hLogIdentity_13 : 4 * log (4 : ℝ) ≤ 6 := by

@@ -7,7 +7,7 @@ open Set UniformBoundedness.ReductionModP.J
 
 namespace UniformBounds.FiniteRangeIntermediateFieldTheory
 
-theorem uniformBounds_51 (coeffMembership : UniformBounds.OverRelativeInequalityAtCondition) (ch : UniformBounds.ValuationSubringOverCondition_4) : UniformBounds.SubmoduleLamCondition_4 := by
+theorem uniformBounds_51 (coeffMembership : UniformBounds.OverBoundedByJacobianPowCondition) (ch : UniformBounds.ValuationSubringOverCondition_4) : UniformBounds.SubmoduleLamCondition_4 := by
   intro F K _ _ _ _ fg κ _ _ y D isHomogeneousIdentity m m0 a a0 n g hg
   obtain ⟨Z₀, hZImpl⟩ := id fg
   obtain ⟨M, x, b, X, u, h1, h2, h3⟩ := ExistsFinsetProdUnivAddTheory.insertLeSpan (F := F) (α := (l : ℕ) × (Fin l → K) × (κ → K) × (Fin l → ℤ))

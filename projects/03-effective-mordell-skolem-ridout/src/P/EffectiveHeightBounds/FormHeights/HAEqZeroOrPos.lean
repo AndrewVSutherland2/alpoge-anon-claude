@@ -18,8 +18,8 @@ private theorem logLtK {B₁ B₂ X k : ℝ} (h₁ : 0 ≤ B₁) (h₂ : 0 ≤ B
 
 theorem hAEqZeroOrPos : LogCondition_26 := by
   intro a s c n e d t m k X E Y ha hy N hA hak hd hm1 hmn hX hE hY hSubmoduleDistinct factsInProof hhy hk2Impl hN
-  have hA' : (arithmeticRoth_71 s c n e d t : ℝ) ≤ a := by exact_mod_cast hA
-  simp only [arithmeticRoth_71] at hA'
+  have hA' : (evalArgThreshold s c n e d t : ℝ) ≤ a := by exact_mod_cast hA
+  simp only [evalArgThreshold] at hA'
   push_cast at hA'
   have hc : (0 : ℝ) < c := by
     rcases Nat.eq_zero_or_pos c with h | h

@@ -44,16 +44,16 @@ theorem rangeDeg (p : PlaneGenus) {a b : ℕ → ℕ → ℝ} (pos : ∀ n e, 0 
     G.totalDegree ≤ δ → PlaneModel.HasLargeHeight (G.map i) → (∀ m, AbcStatement.ht (G.coeff m) ≤ H) → ∀ P : Fin 2 → K,
     MvPolynomial.eval P G = 0 → ∀ j, AbcStatement.ht (P j) ≤ a δ d * (1 + H + Real.log |(discr K : ℝ)|) + b δ d) :
     ArithmeticCondition_103 := fun d n => by
-  refine ⟨∑ e ∈ Finset.range (d + 1), e * (a n e + b n e), fun E _ _ i G C z P deg two finsuppEqAdd vanishingIdealEqIdeal tr zero j => ?_⟩
+  refine ⟨∑ e ∈ Finset.range (d + 1), e * (a n e + b n e), fun E _ _ i G C z P deg two argumentInProof_472 vanishingIdealEqIdeal tr zero j => ?_⟩
   have one : (1 : ℝ) ≤ finrank ℚ E := by exact_mod_cast finrank_pos
   have D : 0 ≤ Real.log |(discr E : ℝ)| := Real.log_nonneg (by exact_mod_cast Int.one_le_abs (discr_ne_zero E))
   have H : 0 ≤ supportLogHeight G := Finset.sum_nonneg fun _ _ => zero_le_logHeight₁ _
   have e : ![z 0, z 1] = z := by ext k; fin_cases k <;> rfl
-  have top := finsuppEqAdd.1
+  have top := argumentInProof_472.1
   rw [← e, Matrix.range_cons_cons_empty] at top
   have le : G.totalDegree ≤ n := by
-    simpa only [MvPolynomial.totalDegree, MvPolynomial.support_map_of_injective _ i.injective] using finsuppEqAdd.2.2.2
-  have := h _ n E i G (supportLogHeight G) rfl le ((p _).2 ⟨vanishingIdealEqIdeal, C, _, _, tr, top, e.symm ▸ finsuppEqAdd.2.2.1, two⟩)
+    simpa only [MvPolynomial.totalDegree, MvPolynomial.support_map_of_injective _ i.injective] using argumentInProof_472.2.2.2
+  have := h _ n E i G (supportLogHeight G) rfl le ((p _).2 ⟨vanishingIdealEqIdeal, C, _, _, tr, top, e.symm ▸ argumentInProof_472.2.2.1, two⟩)
     (fun m => (div_le_self (zero_le_logHeight₁ _) one).trans (by
       by_cases hm : m ∈ G.support
       · exact Finset.single_le_sum (f := fun m => logHeight₁ (G.coeff m)) (fun _ _ => zero_le_logHeight₁ _) hm

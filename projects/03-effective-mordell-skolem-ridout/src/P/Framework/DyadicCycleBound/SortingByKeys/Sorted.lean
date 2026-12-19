@@ -5,7 +5,7 @@ import P.Framework.DyadicCycleBound.SortingByKeys.Submodule
 
 @[expose] public section
 
-namespace ArithmeticProofFramework.DyadicCycleBound.PlaceImpl
+namespace ArithmeticProofFramework.DyadicCycleBound.Routing
 open Finset hPowIdentity_7 Classical
 open MulUnusedSectionVarsTheory (zMod)
 open W (F)
@@ -47,17 +47,17 @@ lemma existsSConditionSubmodule {C : Type} [Fintype C] [Nonempty C] (e : J ≃ F
     nlinarith [Nat.zero_le ((n + 1) * (T + 1) ^ 3)]
   · simp only [e.symm.surjective.forall, Equiv.trans_apply, Equiv.apply_symm_apply, f]
 
-variable {J' Kv : Type} {b s s' : ℕ} {ValuationCondition : (J → Option (Fin b) → F) → (J → Option (Fin b) → F) → Prop}
+variable {J' Kv : Type} {b s s' : ℕ} {argumentInProof_520 : (J → Option (Fin b) → F) → (J → Option (Fin b) → F) → Prop}
   {φ : (J → Option (Fin b) → F) → (J → Option (Fin b) → F) → J → Option (J ⊕ J')}
 
-lemma SubmoduleValuationConditionCondition_2.isLocalRingIdentity [Nonempty J] (h : SubmoduleValuationConditionCondition_2 Kv s ValuationCondition φ) (k : J → Option (Fin b) → F) :
-    SubmoduleValuationConditionCondition Kv s (ValuationCondition k) (φ k) :=
+lemma SubmoduleValuationConditionCondition_2.isLocalRingIdentity [Nonempty J] (h : SubmoduleValuationConditionCondition_2 Kv s argumentInProof_520 φ) (k : J → Option (Fin b) → F) :
+    SubmoduleValuationConditionCondition Kv s (argumentInProof_520 k) (φ k) :=
   submoduleInProof_14.comp h (g := fun x => Sum.elim x fun p => k p.1 p.2) (by rintro (_ | _); exacts [CompCondition.existsArithmeticAbelianHeights _, CompCondition.const _])
 
-lemma SubmoduleValuationConditionCondition_2.sorted (h : SubmoduleValuationConditionCondition_2 Kv s ValuationCondition φ) {σ : (J → Option (Fin b) → F) → J ≃ J}
+lemma SubmoduleValuationConditionCondition_2.sorted (h : SubmoduleValuationConditionCondition_2 Kv s argumentInProof_520 φ) {σ : (J → Option (Fin b) → F) → J ≃ J}
     (h' : submoduleInProof_14 s' fun x : Bool × J × Option (Fin b) → F =>
       adjoinEqTop (∀ s t, x (true, s, t) = x (false, σ (fun a t => x (false, a, t)) s, t))) :
-    SubmoduleValuationConditionCondition Kv (card J * (b + 1) + (s' + s)) (fun c => ValuationCondition (fun s => c (σ c s)) c) fun c => φ (fun s => c (σ c s)) c := by
+    SubmoduleValuationConditionCondition Kv (card J * (b + 1) + (s' + s)) (fun c => argumentInProof_520 (fun s => c (σ c s)) c) fun c => φ (fun s => c (σ c s)) c := by
   have n1 := h'.comp (g := fun (y : (J ⊕ J ⊕ J') × (Option (Fin b) ⊕ Kv) ⊕ J × Option (Fin b) → F) i =>
     y (cond i.1 (.inr i.2) (.inl (.inl i.2.1, .inl i.2.2)))) fun _ => CompCondition.existsArithmeticAbelianHeights _
   refine submoduleInProof_27 (submoduleGt_6 (submoduleGt_3 n1 h) (fun x i => x (.inl (σ (fun a t => x (.inl a, .inl t)) i.1), .inl i.2))
@@ -68,4 +68,4 @@ lemma SubmoduleValuationConditionCondition_2.sorted (h : SubmoduleValuationCondi
   rfl
 
 end
-end ArithmeticProofFramework.DyadicCycleBound.PlaceImpl
+end ArithmeticProofFramework.DyadicCycleBound.Routing

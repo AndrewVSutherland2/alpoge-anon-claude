@@ -2,7 +2,7 @@ import P.PointedCurveHeights.PointedCurveCells.CellsTrunc
 
 open Finset
 
-namespace Arithmetic.MilnorWood.GenusImpl.PointedCurveCells.PowMulIterateSuccApplyTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells.PowMulIterateSuccApplyTheory
 
 private theorem powBoundInProof_121 (x : ℕ) : (x + 2) ^ 2 ≤ ex x :=
   Nat.pow_le_pow_right (by omega) (by omega)
@@ -82,4 +82,4 @@ theorem rangeLePow_16 (s a p : ℕ) (ha : a ≤ s) :
       (32 * a ^ 2 * ((2 : ℝ) ^ s) ^ 2 * 2 ^ (s * (s + 1)) * 2 ^ s) ^ (p - q) ≤ 2 ^ (ex^[6] s * (p + 1)) := by
   exact_mod_cast rangeLePow_22 s a p ha
 
-end Arithmetic.MilnorWood.GenusImpl.PointedCurveCells.PowMulIterateSuccApplyTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells.PowMulIterateSuccApplyTheory

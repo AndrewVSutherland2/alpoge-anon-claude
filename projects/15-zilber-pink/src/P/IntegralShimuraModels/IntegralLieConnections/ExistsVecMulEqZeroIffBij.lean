@@ -88,8 +88,8 @@ theorem co (va : FiniteDimensionalFinrankCondition_2) (wz : AdelicGaloisAction.M
   obtain ⟨c1, c2⟩ := ((va T).2.2 m _).2 a
   let W : FlipCondition K.N μ.M := of fun p b => μ.ξ (K.Bᵀ p) (ψ (a.t b))
   have u : IsUnit W.det := Ne.isUnit fun d => by
-    obtain ⟨w, finsuppStrictBound, hw⟩ := exists_vecMul_eq_zero_iff.2 d
-    obtain ⟨q, hq⟩ := Function.ne_iff.1 finsuppStrictBound
+    obtain ⟨w, argumentInProof_399, hw⟩ := exists_vecMul_eq_zero_iff.2 d
+    obtain ⟨q, hq⟩ := Function.ne_iff.1 argumentInProof_399
     obtain ⟨y, hy, r⟩ := valueEqZero_99 fun p => (w q)⁻¹ * w p
     obtain ⟨x, rfl⟩ := o.im.1.ge hy
     have := congrFun (imm hm polynomialMvPolynomial_3 wz x (fun p => μ.val (o.pr x) ((w q)⁻¹ * w p)) fun f z v => by
@@ -129,8 +129,8 @@ theorem co (va : FiniteDimensionalFinrankCondition_2) (wz : AdelicGaloisAction.M
     have t : ∀ b, ψ (a.t b) ∈ μ.O (o.pr x) := fun b => let ⟨_, v⟩ := existsVal_2 a h b; (polynomialMvPolynomial_3 _ _ _ (valInProof_2 v)).1
     have e : SubringMatrixCondition_7 μ (o.pr x) W (W.map (μ.val (o.pr x))) := fun p b => ⟨subringMatrixMem hy (t b) _, rfl⟩
     have := (e.fderivIdentity hy fun d => by
-      obtain ⟨w, finsuppStrictBound, hw⟩ := exists_vecMul_eq_zero_iff.2 d
-      refine finsuppStrictBound (imm hm polynomialMvPolynomial_3 wz x w fun f z v => ?_)
+      obtain ⟨w, argumentInProof_399, hw⟩ := exists_vecMul_eq_zero_iff.2 d
+      refine argumentInProof_399 (imm hm polynomialMvPolynomial_3 wz x w fun f z v => ?_)
       rw [fderivEqZero ψ c1 _ f]
       simp only [mul_comm (μ.ξ _ _)]
       refine subringInProof_10.sumEqZero_4 hy fun j => ⟨let ⟨_, v⟩ := c2 x h j f z v; (polynomialMvPolynomial_3 _ _ _ (valInProof_2 v)).1, ?_⟩

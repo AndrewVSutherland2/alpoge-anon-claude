@@ -62,7 +62,7 @@ theorem coeffEqSupport (i₀ : σ) {G : σ → R} (m : ∀ i, G i ∈ V q) (e : 
 theorem submoduleMemSubring (aut : SiegelModularVarieties.F.SubfieldCountableCondition) {I : Type} (t : I → R) (H : ∀ τ : ℂ ≃+* ℂ, (∀ a ∈ subringInProof_41, τ a = a) → ∃ χ : ℂ, χ ≠ 0 ∧ ∀ i
     (P : Polynomial (MvPolynomial σ ℂ)), P.eval₂ (aeval x).toRingHom (t i) = 0 →
       (P.map (map τ.toRingHom)).eval₂ (aeval x).toRingHom (χ • t i) = 0) : ∃ ρ : ℂ, ρ ≠ 0 ∧ ∀ i, ValuationSubringValuationCondition x subringInProof_41 (ρ • t i) :=
-  isDedekindDomainNeIsIntegral h subringInProof_41 fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ e e₀ => by
+  of_algebraTower h subringInProof_41 fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ e e₀ => by
   have I := fun r : R => Algebra.IsIntegral.isIntegral (R := MvPolynomial σ ℂ) r
   have smImpl : ∀ (c : ℂ) (r : R), (C c : MvPolynomial σ ℂ) • r = c • r := fun c r => by simp [Algebra.smul_def, e]
   have mp : ∀ c ≠ 0, ∀ r : R, minpoly (MvPolynomial σ ℂ) (c • r) = (minpoly _ r).scaleRoots (C c) := fun c c0 r =>
@@ -116,7 +116,7 @@ theorem inlEqOne (cn : AutomorphicForms.BasisAevalIdentityCondition) (addBound_2
   obtain ⟨c, -⟩ := addBound_2 D
   have expLeNorm := lv.2.2.1.trans lv.2.2.2
   have isHomogeneousIdentity := fun Γ l k r => ((autInProof_2 D M w).2.2.2.2 Γ l k r).1
-  obtain ⟨I, _, γ, gcdInProof_2, gcdInProof_3, hzInProof_3⟩ := effectiveFaltingsIffRoot lv.1 (le_refl (D.subMembership M)) lv.2.2.2
+  obtain ⟨I, _, γ, gcdInProof_2, gcdInProof_3, hzInProof_3⟩ := exists_finite_cosetReps lv.1 (le_refl (D.subMembership M)) lv.2.2.2
   obtain ⟨ε, hε⟩ : ∃ ε : I → D.X → ℂ → subringPadicAlgCl D M w →ₐ[ℂ] ℂ, ∀ Γ ≤ D.subMembership 3, ∀ k, ∀ r ∈ submoduleInProof_9 M w Γ k, ∀ i y t,
       ε i y t r = t ^ k * GaloisActionOnPoints.idealInProof D (L.idealIdentity ℝ (γ i)) (w * k) (instMulIdentityCard r) y :=
     ⟨fun i y t => mvPolynomialGerm ⟨_, addSubgroupMembership (lv.2.2.2 (gcdInProof_2 i)) y.2⟩ (t / D.castGt ((L.idealIdentity ℝ (γ i)).map Complex.ofReal) y ^ w), fun Γ l k r m i y t => by
@@ -149,7 +149,7 @@ theorem isUnitGtElim {S : EvenAevalIdentityValuationData} (aut : SiegelModularVa
   have hom := hom (D := D) (M := M) (w := w) autInProof_2
   have ext : ∀ {a b : subringPadicAlgCl D M w}, (∀ y t, mvPolynomialGerm y t a = mvPolynomialGerm y t b) → a = b := fun e => Subtype.ext (funext fun p => e p.1 p.2)
   have ex : ∀ (y : D.X) t, mvPolynomialGerm y t ∘ x = t • s y := fun y t => funext fun i => (congrFun (dl i).1 _).trans (by simp [hat])
-  obtain ⟨ρ, _, z, -, -, ⟨finsuppStrictBound, -, e, P, hP, ⟨y₀, m₀, i₀, n₀⟩, par⟩, ⟨A, -, hA⟩, -⟩ := ch.emb
+  obtain ⟨ρ, _, z, -, -, ⟨argumentInProof_399, -, e, P, hP, ⟨y₀, m₀, i₀, n₀⟩, par⟩, ⟨A, -, hA⟩, -⟩ := ch.emb
   generalize S.C D = C at *
   obtain ⟨⟨-, ⟨q, q0, wt⟩, -⟩, elimInProof_8⟩ := C.base M lv.1 lv.2.1
   obtain ⟨⟨-, ⟨q', -, maxAbsoluteValue⟩, -⟩, a3⟩ := C.base 3 three_pos dvd_rfl
@@ -163,10 +163,10 @@ theorem isUnitGtElim {S : EvenAevalIdentityValuationData} (aut : SiegelModularVa
     ((by ring : q' * (e * w) = w * (q' * e)) ▸ (maxAbsoluteValue _ _).2 ⟨_, (hP i₀).1.pow w, fun _ _ => rfl⟩)
   have g0Impl : g * x 0 ≠ 0 := mul_ne_zero (fun o => pow_ne_zero w n₀ (by rw [← map_pow, ← hg ⟨y₀, m₀⟩, o, map_zero]))
     ((pEqZero hLeTransIdentity_32).ne_zero 0)
-  have totalDegreeIffEval : ∀ r : subringPadicAlgCl D M w, (∀ y : D.X, eval (C.θ 3 y) (P i₀) ≠ 0 → s y 0 ≠ 0 → ∀ t, mvPolynomialGerm y t r = 0) → r = 0 := fun r a => by
+  have argumentInProof_518 : ∀ r : subringPadicAlgCl D M w, (∀ y : D.X, eval (C.θ 3 y) (P i₀) ≠ 0 → s y 0 ≠ 0 → ∀ t, mvPolynomialGerm y t r = 0) → r = 0 := fun r a => by
     have k : ∀ t, ∀ y : D.X, mvPolynomialGerm y 1 (g * x 0) * mvPolynomialGerm y t r = 0 := fun t y => mul_eq_zero.2 (or_iff_not_imp_left.2 fun o => by
       rw [map_mul, hg, map_pow, mul_eq_zero, not_or] at o
-      exact a y (ne_zero_pow finsuppStrictBound.ne' o.1) (congrFun (castInProof_7 dl y) 0 ▸ o.2) t)
+      exact a y (ne_zero_pow argumentInProof_399.ne' o.1) (congrFun (castInProof_7 dl y) 0 ▸ o.2) t)
     exact (mul_eq_zero.1 (ext fun y t => by
       rw [map_mul, hom _ le_rfl _ _ (addBound.grImpl.2.2 _ _ _ idealIdentity _ (addBound.grImpl.2.1 0)), mul_assoc, k, mul_zero, map_zero])).resolve_left g0Impl
   choose t t1 t2 using fun i => hMvPolynomialIsHomogeneous 1 (X i ^ w) (mul_comm 1 w ▸ (isHomogeneous_X ℂ i).pow w)
@@ -201,12 +201,12 @@ theorem isUnitGtElim {S : EvenAevalIdentityValuationData} (aut : SiegelModularVa
       rw [← q2Impl, map_pow, xs, one_mul, map_pow, show τ _ = b y' * s y' i from congrFun (evalIdentity y' n) i] at this
       rw [g2, xs, div_mul_eq_mul_div, eq_div_iff (pow_ne_zero _ (a0 y' n))]
       linear_combination (exp := 1) -t ^ q * this
-    obtain ⟨c, hc⟩ := coeffEqSupport hLeTransIdentity_32 0 g1 fun j => sub_eq_zero.1 (totalDegreeIffEval _ fun y' n _ t => by
+    obtain ⟨c, hc⟩ := coeffEqSupport hLeTransIdentity_32 0 g1 fun j => sub_eq_zero.1 (argumentInProof_518 _ fun y' n _ t => by
       simp only [map_sub, map_mul, map_pow, k y' n]; ring)
     replace hc : ∀ y' : D.X, eval (C.θ 3 y') (P i₀) ≠ 0 → s y' 0 ≠ 0 → c = b y' ^ q / a y' ^ w := fun y' n n' =>
       mul_right_cancel₀ (pow_ne_zero q n') (by simpa [hc, xs] using k y' n 1 0)
-    refine ⟨c⁻¹, inv_ne_zero fun o => one_ne_zero (totalDegreeIffEval 1 fun y' n n' _ => absurd ((hc y' n n').symm.trans o)
-      (div_ne_zero (pow_ne_zero _ (b0Impl y' n)) (pow_ne_zero _ (a0 y' n)))), fun i R o => totalDegreeIffEval _ fun y' n n' l => ?_⟩
+    refine ⟨c⁻¹, inv_ne_zero fun o => one_ne_zero (argumentInProof_518 1 fun y' n n' _ => absurd ((hc y' n n').symm.trans o)
+      (div_ne_zero (pow_ne_zero _ (b0Impl y' n)) (pow_ne_zero _ (a0 y' n)))), fun i R o => argumentInProof_518 _ fun y' n n' l => ?_⟩
     have := congrArg (τ.toRingHom.comp (mvPolynomialGerm (y y') (τ.symm (l / b y'))).toRingHom) o
     rw [map_zero, Polynomial.hom_eval₂] at this
     refine (Polynomial.hom_eval₂ _ _ (mvPolynomialGerm y' l).toRingHom _).trans (.trans ?_ this)
@@ -235,7 +235,7 @@ theorem isUnitGtElim {S : EvenAevalIdentityValuationData} (aut : SiegelModularVa
   obtain ⟨Q, q1Impl, q2Impl⟩ := hSubmoduleMembership_3 j r (Submodule.span_mono (by exact fun _ ⟨f, a, b⟩ => ⟨f, baseSubMembershipSubset lv.2.2.1 a, b⟩) m)
   have dg : ∀ μ ∈ Q.support, μ.degree = w * j := fun μ a => by_contra fun o => mem_support_iff.1 a (q1Impl.coeff_eq_zero o)
   choose! u u1 primrecGtUnpair using fun μ (a : μ ∈ Q.support) => hMvPolynomialIsHomogeneous j _ (isHomogeneous_monomial (ρ ^ j) (dg μ a))
-  choose! u' v1 v2 v3 using fun μ (a : μ ∈ Q.support) => tr _ (u1 μ a) (IsIntegral.of_pow finsuppStrictBound ((ext fun y l => by
+  choose! u' v1 v2 v3 using fun μ (a : μ ∈ Q.support) => tr _ (u1 μ a) (IsIntegral.of_pow argumentInProof_399 ((ext fun y l => by
     simp only [map_prod, map_pow, map_smul, smul_eq_mul, t2, primrecGtUnpair μ a, eval_monomial, eval_X, Finsupp.prod_pow, mul_pow,
       Finset.prod_mul_distrib, Finset.prod_pow_eq_pow_sum, ← Finsupp.degree_eq_sum, dg μ a]
     rw [Finset.prod_congr rfl fun i _ => pow_right_comm _ _ _, Finset.prod_pow]

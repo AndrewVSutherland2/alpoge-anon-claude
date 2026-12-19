@@ -260,8 +260,8 @@ theorem hPHx : CorollariesDualCondition := by
         (hPHx.addNonneg_2 (hPHx.existsIsIntegral hℓ 2)
           (hPHx.integrableGtMeasure h1 hℓ)) hValuationEqBy_5) (hPHx.isIntegralInProof_7 hx' hx)) h2
   have hD := hPHx.powIdentity_580 (W.baseChange F) x y heq
-  have hValueNeZero_15 : (W.baseChange F).Δ = algebraMap ℤ F W.Δ := WeierstrassCurve.map_Δ _ _
-  rw [hValueNeZero_15, eq_intCast] at hD
+  have argumentInProof_429 : (W.baseChange F).Δ = algebraMap ℤ F W.Δ := WeierstrassCurve.map_Δ _ _
+  rw [argumentInProof_429, eq_intCast] at hD
   have hA2 : v ((W.baseChange F).a₂ + 3 * x) ≤ 1 := hPHx.addNonneg_2 h2
     (hPHx.integrableGtMeasure (by simpa using hPHx.algebraMapLeOne_3 v 3) hx)
   have hpp := hPHx.oneBound_245 h1 hA2 finsuppSingle_53.1.le finsuppSingle_53.2.le

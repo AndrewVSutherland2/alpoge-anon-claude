@@ -7,7 +7,7 @@ namespace PureShimuraBounds.SubgroupEqDivIffTheory.EvalSubmoduleCondition
 open PureShimura PureShimura.mvPolynomialInProof_2 Set Pointwise PureShimuraBounds.B.toLexInProof
 attribute [local instance] measureInProof_2
 
-theorem maxIdentity (lv : PureShimura.F.CanonicalHeightsImpl) (isHomogeneousIdentity : MatrixIsHomogeneousCondition) (fr : SubringAddSubgroupCondition) (evalEqOne : B.GaussianRealDistCondition) (finrankEqProd : B.SubgroupMemPtsCondition) : EtaleCoordinatesIsOpenCondition :=
+theorem maxIdentity (lv : PureShimura.F.MemCongruenceSubgroupIff) (isHomogeneousIdentity : MatrixIsHomogeneousCondition) (fr : SubringAddSubgroupCondition) (evalEqOne : B.GaussianRealDistCondition) (finrankEqProd : B.SubgroupMemPtsCondition) : EtaleCoordinatesIsOpenCondition :=
     fun D M s r θ ζ b₀ b C C' κ M0 M3Impl finsuppAntidiagIffDegree ge hb padicAlgCl_21 fs hC Γ ixImpl V comapIffValuation r' Θ δ d e K e0 fg _ co matrixInProof_23 => by
   classical
   have g1 : Γ ≤ D.subMembership 1 := fun γ g => subMembershipMembership lv (ixImpl.1 γ g)
@@ -34,7 +34,7 @@ theorem maxIdentity (lv : PureShimura.F.CanonicalHeightsImpl) (isHomogeneousIden
       have v' : (o i')⁻¹ * (μ * o i) ∈ Γ := by rw [z, ← mul_assoc]; exact mul_mem v c
       exact ⟨i', v', by rw [← smulEqMatrix idealInProof_6 v', mul_smul]; exact smul_mem_smul_set w⟩
     · simpa [mul_assoc] using mul_mem (inv_mem a) c
-  have mvPolynomialLeFinrank := fun m (h : m ∈ Finset.Icc 1 s) =>
+  have argumentInProof_491 := fun m (h : m ∈ Finset.Icc 1 s) =>
     have isUnitDet_3 : CutOutInWeight D.L D.y₀ Λ (b ^ 3 * δ) (univPowersetCard (o · • V) m) := (lamGt m).antisymm wInclusion_2 ▸ q.c'.km (by
       rw [Finset.card_powersetCard, pow_succ b 2, mul_assoc, ← mul_assoc _ s]
       exact Nat.mul_le_mul_left _ (Nat.mul_le_mul_right _ ((Nat.mul_le_mul_right _ ((Nat.choose_le_two_pow _ _).trans
@@ -69,13 +69,13 @@ theorem maxIdentity (lv : PureShimura.F.CanonicalHeightsImpl) (isHomogeneousIden
   have c2 : (1 : ℝ) ≤ b := by exact_mod_cast b1Impl
   have c3Impl : 0 ≤ C (b ^ 3 * δ) e * (d : ℝ) ^ (1 / (e : ℝ)) := by positivity
   have ofNatCond := (mul_assoc _ _ _).ge.trans (mul_le_mul_of_nonneg_right (c1 e) (Real.rpow_nonneg d.cast_nonneg (1 / (e : ℝ))))
-  obtain ⟨f1, f2⟩ := q.logLeFinrank a fun m h => ⟨(mvPolynomialLeFinrank m h).1, Nat.le_floor (mvPolynomialLeFinrank m h).2.1⟩
+  obtain ⟨f1, f2⟩ := q.logLeFinrank a fun m h => ⟨(argumentInProof_491 m h).1, Nat.le_floor (argumentInProof_491 m h).2.1⟩
   refine ⟨f1, le_trans ?_ ofNatCond, fun W w => ?_⟩
   · refine (Nat.cast_le.2 (f2.trans (Nat.mul_le_mul b2Impl (Nat.mul_le_mul_right _ q1Impl)))).trans ?_
     rw [← mul_assoc, ← pow_two, Nat.cast_mul, Nat.cast_pow]
     exact mul_le_mul_of_nonneg_left (Nat.floor_le c3Impl) (by positivity)
   obtain ⟨y, u, rfl, m, h, w'⟩ := a W w
-  obtain ⟨⟨_, ⟨𝒢, z1Impl, rfl⟩, z2Impl⟩, _, s1, A, a1, a2, rfl⟩ := (mvPolynomialLeFinrank m h).2.2 _ w'
+  obtain ⟨⟨_, ⟨𝒢, z1Impl, rfl⟩, z2Impl⟩, _, s1, A, a1, a2, rfl⟩ := (argumentInProof_491 m h).2.2 _ w'
   obtain ⟨-, -, ssImpl, -, le⟩ := evalEqOne D N (isIntegralDistinct i)
   obtain ⟨S₀, s0⟩ := le y u
   obtain ⟨_, _, -, x, ne, -⟩ := u.2.1.mono (wInclusion_2.trans s1.1.2)

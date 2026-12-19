@@ -28,7 +28,7 @@ def ArithmeticCondition_538 : Prop := SchemeBranchSmoothCurveIntegralData → Pi
 
 def ArithmeticCondition_505 : Prop := SchemeBranchSmoothCurveIntegralData → SpaceAnalyticAtCondition_2
 
-def CutOutInWeightFinrankCondition : Prop := SchemeBranchSmoothCurveIntegralData → CutOutInWeightImpl
+def CutOutInWeightFinrankCondition : Prop := SchemeBranchSmoothCurveIntegralData → SmoothCutoffExists
 
 def ArithmeticCondition_592 : Prop := SchemeBranchSmoothCurveIntegralData → MvPolynomialSpaceCondition_2
 
@@ -54,7 +54,7 @@ def RegularCondition_7 : Prop := GermMassFormDensityData → PivotHeightOneSpect
 
 def ArithmeticHyperbolicCondition_4 : Prop := GermMassFormDensityData → IntegralIdentityLogCondition_2 → SpaceRootCondition
 
-def CutOutInWeightInitConditionCondition : Prop := GermMassFormDensityData → IntegralIdentityLogCondition_2 → CutOutInWeightImpl → SpaceAnalyticAtCondition_2 → InitCondition
+def CutOutInWeightInitConditionCondition : Prop := GermMassFormDensityData → IntegralIdentityLogCondition_2 → SmoothCutoffExists → SpaceAnalyticAtCondition_2 → InitCondition
 
 def InitConditionCondition : Prop := GermMassFormDensityData → IntegralIdentityLogCondition_2 → SpaceAnalyticAtCondition_2 → InitCondition → HomogeneousElimCondition → MeasurableSpaceTopologicalSpace_6
 
@@ -66,11 +66,11 @@ def ArithmeticCondition_42 : Prop := GermMassFormDensityData → MeasurableSpace
 
 def ArithmeticCondition_392 : Prop := GermMassFormDensityData → MvPolynomialSpaceCondition_2 → MeasurableSpaceTopologicalSpace_7 → ContinuousDifferentiableAtCondition → MeasurableSpaceTopologicalSpace_4
 
-def SchemeSettingCondition : Prop := ForAllDataCondition → FderivMvPolynomialCondition → TopologicalSpaceT2SpaceCondition → SchemeSettingImpl
+def SchemeSettingCondition : Prop := ForAllDataCondition → FderivMvPolynomialCondition → TopologicalSpaceT2SpaceCondition → MeasuredCoverExists
 
 def ArithmeticCondition_540 : Prop := IntegralIdentityLogCondition_2 → TopologicalSpaceMeasurableSpace
 
-def SchemeSmoothCurveCondition : Prop := GermMassFormDensityData → IntegralIdentityLogCondition_2 → SpaceAnalyticAtCondition_2 → ENNRealOfRealCondition_2 → SchemeSettingImpl → TopologicalSpaceMeasurableSpace → MeasurableSpaceTopologicalSpace_4 →
+def SchemeSmoothCurveCondition : Prop := GermMassFormDensityData → IntegralIdentityLogCondition_2 → SpaceAnalyticAtCondition_2 → ENNRealOfRealCondition_2 → MeasuredCoverExists → TopologicalSpaceMeasurableSpace → MeasurableSpaceTopologicalSpace_4 →
     EtaleCoordinatesCoordConstPrimesData
 
 def ArithmeticCondition_352 : Prop := IntegralIdentityLogCondition_2 → ValuationSubringMvPolynomial_3 → EtaleCoordinatesCoordConstPrimesData → TopologicalSpaceCharpolyIdentity
@@ -127,7 +127,7 @@ theorem BirationalData.top (s : BirationalData) (birationalInProof_4 : SpaceCont
   have arithmeticCondition_82 : SpaceIsCompactCondition_3 := s.arithmeticCondition_82 evalEqPow maxMin_6
   have arithmeticCondition_147 : PivotHeightOneSpectrumInfiniteData := s.arithmeticCondition_147 evalEqPow
   have arithmeticCondition_32 : SpaceAnalyticAtCondition_2 := s.arithmeticCondition_32 evalEqPow
-  have cut : CutOutInWeightImpl := s.cut evalEqPow
+  have cut : SmoothCutoffExists := s.cut evalEqPow
   have integralLeB : MvPolynomialSpaceCondition_2 := s.integralLeB evalEqPow
   have subInProof_19 : IntegralIdentityLogCondition_2 := s.subInProof_19
   have density : ENNRealOfRealCondition_2 := s.density
@@ -156,7 +156,7 @@ theorem BirationalData.top (s : BirationalData) (birationalInProof_4 : SpaceCont
   have commuteInProof_10 : MeasurableSpaceTopologicalSpace := s.commuteInProof_10 limitInProof diagonal
   have limit : ContinuousDifferentiableAtCondition := s.limit limitInProof commuteInProof_10
   have arithmeticCondition_63 : MeasurableSpaceTopologicalSpace_4 := s.arithmeticCondition_63 limitInProof integralLeB arithmeticCondition_44 limit
-  have placeDistinct : SchemeSettingImpl := s.placeDistinct arithmeticCondition_7 hMap_31 remInProof
+  have placeDistinct : MeasuredCoverExists := s.placeDistinct arithmeticCondition_7 hMap_31 remInProof
   have arithmeticCondition_59 : TopologicalSpaceMeasurableSpace := s.arithmeticCondition_59 subInProof_19
   have extension : EtaleCoordinatesCoordConstPrimesData := s.extension
     limitInProof subInProof_19 arithmeticCondition_32 density placeDistinct arithmeticCondition_59 arithmeticCondition_63

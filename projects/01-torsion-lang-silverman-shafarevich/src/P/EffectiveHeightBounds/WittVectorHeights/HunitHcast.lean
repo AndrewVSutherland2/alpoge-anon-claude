@@ -141,10 +141,10 @@ private theorem aevalMembership_43 {R : Type} [CommRing R] (ψ : mvPolynomialInP
 
 private theorem aevalInProof_69 {R : Type} [CommRing R] (f : depthInProof 𝒞 d₀ d' → R)
     (h₁ : IsUnit (f (den true))) (h₂ : IsUnit (f (den false))) (h₃ : IsUnit (f inrInl_3))
-    (rangeEqTop : Finset (MvPolynomial (𝒞.θ ⊕ 𝒞.η) ℤ))
-    (submoduleSpanInProof_54 : Ideal.span (rangeEqTop : Set (MvPolynomial (𝒞.θ ⊕ 𝒞.η) ℤ)) = 𝒞.I) (g e a a' : ℕ) :
+    (argumentInProof_499 : Finset (MvPolynomial (𝒞.θ ⊕ 𝒞.η) ℤ))
+    (submoduleSpanInProof_54 : Ideal.span (argumentInProof_499 : Set (MvPolynomial (𝒞.θ ⊕ 𝒞.η) ℤ)) = 𝒞.I) (g e a a' : ℕ) :
     (∀ i, aeval f (mvPolynomialInProof_146 (𝒞 := 𝒞) (d₀ := d₀) (d' := d') g e a a' i) = 0) ↔
-      ∀ i, aeval f (inlInlInr (d₀ := d₀) (d' := d') rangeEqTop g e a a' i) = 0 := by
+      ∀ i, aeval f (inlInlInr (d₀ := d₀) (d' := d') argumentInProof_499 g e a a' i) = 0 := by
   have hz : ∀ E : mvPolynomialInProof_47 𝒞 d₀ d',
       aeval f (mvPolynomialInProof_59 E) = 0 ↔ (aeval (inverseDen f)).toRingHom E = 0 := fun E => by
     obtain ⟨U, hU, hE⟩ := isUnitEqAeval_3 f h₁ h₂ h₃ E
@@ -154,7 +154,7 @@ private theorem aevalInProof_69 {R : Type} [CommRing R] (f : depthInProof 𝒞 d
     Classical.choose_spec (IsNoetherian.noetherian 𝒞.I)
   have key : ∀ c, (∀ G ∈ 𝒞.mvPolynomialInProof_167, ∀ k, aeval f (mvPolynomialInProof_59
         (mvPolynomialInProof_132 c (aeval (frameInProof_15 (𝒞 := 𝒞) (d₀ := d₀) (d' := d') c) G) k)) = 0) ↔
-      ∀ G ∈ rangeEqTop, ∀ k, aeval f (mvPolynomialInProof_59
+      ∀ G ∈ argumentInProof_499, ∀ k, aeval f (mvPolynomialInProof_59
         (mvPolynomialInProof_132 c (aeval (frameInProof_15 (𝒞 := 𝒞) (d₀ := d₀) (d' := d') c) G) k)) = 0 := fun c => by
     simp only [hz]
     exact aevalMembership_43 _ c _ _ (hrel.trans submoduleSpanInProof_54.symm)
@@ -184,7 +184,7 @@ private theorem aevalEqEval_11 (ζ : depthInProof 𝒞 d₀ d' → ℤ) (E : mvP
 end Relations
 
 theorem hunitHcast : ConeMvPolynomialCondition_3 := by
-  intro 𝒞 d₀ d' g e a a' a₀ α rangeEqTop submoduleSpanInProof_54
+  intro 𝒞 d₀ d' g e a a' a₀ α argumentInProof_499 submoduleSpanInProof_54
   refine ⟨fun ζ h₁ h₂ h₃ => ?_, fun p _ S _ _ x hunit => ?_⟩
   · have hcast : ∀ E : mvPolynomialInProof_47 𝒞 d₀ d',
         eval ζ E = 0 ↔ aeval (fun t => (ζ t : ℚ)) E = 0 := fun E => by
@@ -192,7 +192,7 @@ theorem hunitHcast : ConeMvPolynomialCondition_3 := by
     simp only [hcast]
     exact aevalInProof_69 _ (isUnit_iff_ne_zero.2 (by exact_mod_cast h₁))
       (isUnit_iff_ne_zero.2 (by exact_mod_cast h₂)) (isUnit_iff_ne_zero.2 (by exact_mod_cast h₃))
-      rangeEqTop submoduleSpanInProof_54 g e a a'
+      argumentInProof_499 submoduleSpanInProof_54 g e a a'
   · have : CharP S p :=
       charP_of_injective_algebraMap (algebraMap (ResidueGeometry.PrimeFieldClosure p) S).injective p
     have hu := isUnit_iff_ne_zero.mp hunit
@@ -200,6 +200,6 @@ theorem hunitHcast : ConeMvPolynomialCondition_3 := by
     obtain ⟨⟨⟨⟨⟨⟨h₁, h₂⟩, h₃⟩, -⟩, -⟩, -⟩, -⟩ := hu
     exact aevalInProof_69 x (WittVector.isUnit_of_coeff_zero_ne_zero _ h₁)
       (WittVector.isUnit_of_coeff_zero_ne_zero _ h₂) (WittVector.isUnit_of_coeff_zero_ne_zero _ h₃)
-      rangeEqTop submoduleSpanInProof_54 g e a a'
+      argumentInProof_499 submoduleSpanInProof_54 g e a a'
 
 end Arithmetic.AbelianHeights

@@ -1,4 +1,4 @@
-import P.PureShimuraVarieties.LieLattices.CutOutInWeight
+import P.PureShimuraVarieties.LieLattices.FixingInvolutionPair
 import P.InvariantKernelsAndNorms.PolynomialGrowthBounds.CoeNoIndex
 set_option synthInstance.maxSize 9999
 set_option exponentiation.threshold 999
@@ -22,8 +22,8 @@ def MatrixDepGtCondition_4 (naturalInProof_36 : ℕ) (Sₜ : PureShimuraBounds.S
     (P : ℕ → T → ∀ D : Dt, ℕ → MatrixMvPolynomialCondition D.n ℝ → (Fin 2 → FlipCondition D.n ℚ) → Prop) : Prop := ∀ D₀ y₀ t₀, R D₀ y₀ t₀ → ∀ n, PureShimuraBounds.SizeBounds.matrixInProof_7 ((Z D₀ y₀ t₀).depGt ((PureShimuraBounds.SizeBounds.subringInProof_5 n).depGt (Sₜ))) naturalInProof_36 PureShimuraBounds.SizeBounds.subringInProof_5 fun c => PureShimuraBounds.SizeBounds.matrixInProof_7 ((Z D₀ y₀ t₀).depGt ((PureShimuraBounds.SizeBounds.subringInProof_5 n).depGt (Sₜ))) naturalInProof_36 μ fun τ => Q τ ∧
   ∀ D ι X t, IsStarProjectionCondition D → D.n ≤ n → PrimeMatrixCondition D₀ D ι X X → matrixInProof_7 D ι t₀ t → P c τ D X (aevalIff_2 ι y₀) t
 abbrev CutOutInWeightTopCondition (naturalInProof_36 : ℕ) (Sₜ : PureShimuraBounds.SizeBounds.EncArrTopEncData) (P : ℕ → ∀ D : Dt, ℕ → MatrixMvPolynomialCondition D.n ℝ → (Fin 2 → FlipCondition D.n ℚ) → Prop) : Prop :=
-  MatrixDepGtCondition_4 (naturalInProof_36 := naturalInProof_36) (Sₜ := Sₜ) CutOutInWeightImpl PureShimuraBounds.SizeBounds.ZcImpl (fun _ => .top) (fun _ : Unit => True) fun c _ => P c
-def MatrixSubringCondition_3 (naturalInProof_36 : ℕ) (Sₜ : PureShimuraBounds.SizeBounds.EncArrTopEncData) (P : ℕ → Dt → ℕ → Prop) : Prop := ∀ n, PureShimuraBounds.SizeBounds.matrixInProof_7 ((PureShimuraBounds.SizeBounds.subringInProof_5 n).depGt (Sₜ)) naturalInProof_36 PureShimuraBounds.SizeBounds.subringInProof_5 fun (c : ℕ) => ∀ (D : Dt) (X : ℕ), D.n ≤ n → IsStarProjectionCondition D → |(isKillingDistinct D.L ℤ).det| ≤ X → P c D X
+  MatrixDepGtCondition_4 (naturalInProof_36 := naturalInProof_36) (Sₜ := Sₜ) FixingInvolutionPair PureShimuraBounds.SizeBounds.ZcImpl (fun _ => .top) (fun _ : Unit => True) fun c _ => P c
+def MatrixSubringCondition_3 (naturalInProof_36 : ℕ) (Sₜ : PureShimuraBounds.SizeBounds.EncArrTopEncData) (P : ℕ → Dt → ℕ → Prop) : Prop := ∀ n, PureShimuraBounds.SizeBounds.matrixInProof_7 ((PureShimuraBounds.SizeBounds.subringInProof_5 n).depGt (Sₜ)) naturalInProof_36 PureShimuraBounds.SizeBounds.subringInProof_5 fun (c : ℕ) => ∀ (D : Dt) (X : ℕ), D.n ≤ n → IsStarProjectionCondition D → |(killingMatrix D.L ℤ).det| ≤ X → P c D X
 def MvPolynomialTopCondition_73 : Prop := CutOutInWeightTopCondition (naturalInProof_36 := (PureShimuraBounds.SizeBounds.mvPolynomialInProof_3 40)) (Sₜ := PureShimuraBounds.SizeBounds.EncArrTopEncData.top) fun c D X y₀ _ => ∀ Z, ∀ h ∈ subgroupInProof_4 D, SecNilIsNilpotentSecData D Z (h *ᵥ y₀) → ∃ α, submonoidInProof_4 D ((X + Z + 2) ^ c) α ∧
   ∀ v, Z * instValuationSubringMax D (h *ᵥ y₀) ((matrixInProof_6 α - h) *ᵥ v) ≤ instValuationSubringMax D y₀ v
 theorem MvPolynomialTopCondition_73.toLexIdentity : MvPolynomialTopCondition_73  → SubmoduleMatrixAlgebraicCondition  := by
@@ -90,7 +90,7 @@ def MatrixSubringCondition_24 : Prop := ∀ m, PureShimuraBounds.SizeBounds.matr
 theorem MatrixSubringCondition_24.toLexIdentity : MatrixSubringCondition_24  → SpectrumCastCondition  := by
   repeat' first | exact id | refine forall_imp fun _ => ?_ | refine PureShimuraBounds.SizeBounds.matrixInProof_7.sumMemMulCommMem fun _ => ?_ | refine Exists.imp fun _ => ?_ | refine And.imp ?_ ?_
 instance MatrixSubringCondition_24.coe : Coe (MatrixSubringCondition_24 ) (SpectrumCastCondition ) := ⟨MatrixSubringCondition_24.toLexIdentity⟩
-def MatrixSubringCondition_28 : Prop := ∀ n, PureShimuraBounds.SizeBounds.matrixInProof_7 (PureShimuraBounds.SizeBounds.subringInProof_5 n) (PureShimuraBounds.SizeBounds.mvPolynomialInProof_3 48) PureShimuraBounds.SizeBounds.subringInProof_5 fun (c : ℕ) => ∀ (D D' : Dt) (X : ℕ), D.n ≤ n → IsStarProjectionCondition D → IsStarProjectionCondition D' → |(isKillingDistinct D'.L ℤ).det| ≤ X →
+def MatrixSubringCondition_28 : Prop := ∀ n, PureShimuraBounds.SizeBounds.matrixInProof_7 (PureShimuraBounds.SizeBounds.subringInProof_5 n) (PureShimuraBounds.SizeBounds.mvPolynomialInProof_3 48) PureShimuraBounds.SizeBounds.subringInProof_5 fun (c : ℕ) => ∀ (D D' : Dt) (X : ℕ), D.n ≤ n → IsStarProjectionCondition D → IsStarProjectionCondition D' → |(killingMatrix D'.L ℤ).det| ≤ X →
   ∃ (𝓓 : Finset (Σ E : Dt, Matrix (Fin E.n) (Fin D'.n) ℚ)) (q e : ℕ), 𝓓.card ≤ n ∧ 0 < q ∧ q ≤ (X + 2) ^ c ∧ 0 < e ∧ e ≤ n ∧
     (∀ α N, PrimeMatrixCondition D' D α N X → (∀ i k, (α i k).den ∣ N) → ∃ p ∈ 𝓓, ∃ η, p.1.subsemiringDep D η ∧ α = η * p.2 ∧ ∀ i k, (η i k).den ∣ q * N) ∧
     ∀ p ∈ 𝓓, IsStarProjectionCondition p.1 ∧ p.1.n = D.n ∧ PrimeMatrixCondition D' p.1 p.2 1 ((X + 2) ^ c) ∧ (∀ t' t B l' y, matrixInProof_7 p.1 p.2 t' t → KInProof D' B (t' 0) l' →

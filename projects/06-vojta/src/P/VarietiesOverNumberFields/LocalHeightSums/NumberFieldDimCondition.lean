@@ -49,7 +49,7 @@ theorem swapAbsurdPos : ModularGroupMaxCondition := fun k _ _ V q s 𝒜 D f l M
   exact le_mul_of_one_le_right pos.le (B N' N).1
 
 theorem sumLeSubmoduleSubfield {α : Type} {b n submoduleZMod_8 mvPolynomialLam specInProof hXIdentity_3 logDiscr submoduleSubfield_3 : α → ℝ} {B C E ε : ℝ} (q : α → Prop)
-    (isOpenMemTarget : ∀ l f : α → ℝ, f.support.Finite → (∀ w, |l w - f w| ≤ b w) → |∑ᶠ w, l w - ∑ᶠ w, f w| ≤ B)
+    (argumentInProof_479 : ∀ l f : α → ℝ, f.support.Finite → (∀ w, |l w - f w| ≤ b w) → |∑ᶠ w, l w - ∑ᶠ w, f w| ≤ B)
     (hn : ∀ w, 0 ≤ n w) (h₀ : 0 ≤ ε) (h₁ : ε ≤ 1) (addBound_20 : ∀ T : Finset α, (∀ w ∈ T, ¬ q w) → ∑ w ∈ T, n w ≤ C)
     (hK : submoduleZMod_8.support.Finite ∧ ∀ w, |hXIdentity_3 w - submoduleZMod_8 w| ≤ b w) (hD : mvPolynomialLam.support.Finite ∧ ∀ w, |logDiscr w - mvPolynomialLam w| ≤ b w)
     (hA : specInProof.support.Finite ∧ ∀ w, |submoduleSubfield_3 w - specInProof w| ≤ b w)
@@ -58,24 +58,24 @@ theorem sumLeSubmoduleSubfield {α : Type} {b n submoduleZMod_8 mvPolynomialLam 
     ∑ᶠ w, hXIdentity_3 w + ∑ᶠ w, logDiscr w ≤ (∑ᶠ (w : α) (_ : q w), min (logDiscr w) (n w)) + ε * ∑ᶠ w, submoduleSubfield_3 w + E + (4 * B + C) := by
   classical
   have main := H (hD.1.toFinset.filter fun w => ¬ q w)
-  have statement_eq_proof_type : (∑ᶠ (w : α) (_ : w ∉ hD.1.toFinset.filter fun w => ¬ q w), min (mvPolynomialLam w) (n w)) =
+  have argumentInProof_159 : (∑ᶠ (w : α) (_ : w ∉ hD.1.toFinset.filter fun w => ¬ q w), min (mvPolynomialLam w) (n w)) =
       ∑ᶠ (w : α) (_ : q w), min (mvPolynomialLam w) (n w) := finsum_congr fun w => by
     by_cases zero : mvPolynomialLam w = 0
     · simp [zero, min_eq_left (hn w)]
     · simp [zero]
-  have count := isOpenMemTarget (fun w => ∑ᶠ _ : q w, min (logDiscr w) (n w)) (fun w => ∑ᶠ _ : q w, min (mvPolynomialLam w) (n w))
+  have count := argumentInProof_479 (fun w => ∑ᶠ _ : q w, min (logDiscr w) (n w)) (fun w => ∑ᶠ _ : q w, min (mvPolynomialLam w) (n w))
     (hD.1.subset fun w hw zero => hw (by simp [zero, min_eq_left (hn w)])) fun w => by
       by_cases hq : q w
       · simp only [hq, finsum_true]
         exact (abs_min_sub_min_le_max _ _ _ _).trans (by simpa using hD.2 w)
       · simpa [hq] using (abs_nonneg _).trans (hD.2 w)
-  have K := abs_le.1 (isOpenMemTarget _ _ hK.1 hK.2)
-  have D := abs_le.1 (isOpenMemTarget _ _ hD.1 hD.2)
-  have A := abs_le.1 (isOpenMemTarget _ _ hA.1 hA.2)
+  have K := abs_le.1 (argumentInProof_479 _ _ hK.1 hK.2)
+  have D := abs_le.1 (argumentInProof_479 _ _ hD.1 hD.2)
+  have A := abs_le.1 (argumentInProof_479 _ _ hA.1 hA.2)
   have T := addBound_20 (hD.1.toFinset.filter fun w => ¬ q w) fun w hw => (Finset.mem_filter.1 hw).2
   have A' : ε * (∑ᶠ w, specInProof w - ∑ᶠ w, submoduleSubfield_3 w) ≤ B :=
     (mul_le_mul_of_nonneg_left (by linarith [A.1]) h₀).trans (mul_le_of_le_one_left (by linarith [A.1, A.2]) h₁)
-  rw [statement_eq_proof_type] at main
+  rw [argumentInProof_159] at main
   linarith [K.2, D.2, (abs_le.1 count).1]
 
 theorem placeGtLog {F ι : Type} [Field F] [NumberField F] [Finite ι] (x : ι → F) (c : Place F → ι) :
@@ -128,13 +128,13 @@ theorem errInProof_3 {G : ℕ → ℕ} {e : ℕ → ℕ → ℕ → ℕ} {err : 
         (ArithmeticCondition_9.logLeFinrank_9 normIdentityNormNonneg R T))
     (close toAffinePoint_10 hAlgebraicClosureIdentity_3) (close explicitBounds_10 valuationAeval_2) (close iterateAttributeLe hRangeEmbedding) fun T => H c T hc
   have pos : (0 : ℝ) < finrank k F := Nat.cast_pos.2 finrank_pos
-  have towerImpl : (finrank ℚ F : ℝ) = finrank ℚ k * finrank k F := by
+  have argumentInProof_163 : (finrank ℚ F : ℝ) = finrank ℚ k * finrank k F := by
     rw [← Nat.cast_mul, finrank_mul_finrank]
   unfold Variety.LocalHeight.height Variety.LocalHeight.heightOneSpectrumLog
   rw [← add_div, div_le_iff₀ pos]
   refine main.trans_eq ?_
   generalize err g j (finrank ℚ F) _ = E
-  rw [towerImpl]
+  rw [argumentInProof_163]
   field_simp
   ring
 

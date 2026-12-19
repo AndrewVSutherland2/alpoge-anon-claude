@@ -49,8 +49,8 @@ theorem iterateSuccApplyXBound : ContainsSpecialLinearCardCondition_42 := fun ι
   exact ⟨c.root j, c.sep j⟩
 theorem ackBound_9 (k R : ℕ) : iteratedTower k (R + 1) ≤ AckLeAckLtAckRightTheory.finrankEqSubmodule^[k + 1] R := by
   induction k with
-  | zero => exact (pow_one (R + 1)).ge.trans (AckLeAckLtAckRightTheory.derivIdealSheafIterate_pow_le (x := R) (by omega) (by omega))
-  | succ k ih => rw [Function.iterate_succ_apply']; exact AckLeAckLtAckRightTheory.derivIdealSheafIterate_pow_le (Nat.le_add_left _ _) (ih.trans (Nat.le_add_right _ _))
+  | zero => exact (pow_one (R + 1)).ge.trans (AckLeAckLtAckRightTheory.pow_le_of_le_add_two (x := R) (by omega) (by omega))
+  | succ k ih => rw [Function.iterate_succ_apply']; exact AckLeAckLtAckRightTheory.pow_le_of_le_add_two (Nat.le_add_left _ _) (ih.trans (Nat.le_add_right _ _))
 theorem subIff_4 : SubringValuationConditionCondition := fun k _ s R w z b l ⟨Q, q1Impl, q2Impl, q3Impl⟩ => by
   rw [← show (fun o : Option (Fin s) => o.elim z w) ∘ elimIdentity_3 some none = fun o => o.elim z w from
     funext fun o => by cases o <;> rfl] at q2Impl q3Impl

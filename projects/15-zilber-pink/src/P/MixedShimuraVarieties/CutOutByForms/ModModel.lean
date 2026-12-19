@@ -11,9 +11,9 @@ attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlg
 variable (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieCanonicalHeightsAddBoundGraphData) (fx : SiegelOptimalBounds.subgroupRingAut)
 include a y fx
 
-theorem modModel : MatrixMonotoneCondition_2 := fun t l1 bkImpl mapDomainEqDegree g r j B B' e valuationLtOne_3 M M' κ κ' _ _ θ θ' natDegreeBound L L' => by
+theorem modModel : MatrixMonotoneCondition_2 := fun t l1 bkImpl argumentInProof_483 g r j B B' e valuationLtOne_3 M M' κ κ' _ _ θ θ' natDegreeBound L L' => by
   obtain ⟨b1Impl, b2Impl, ⟨k, b3Impl⟩, b4Impl, pointSubmoduleLePow⟩ := bkImpl g r j B B' e valuationLtOne_3
-  obtain ⟨T1, T2Impl⟩ := mapDomainEqDegree g r j B B' e valuationLtOne_3 M M' κ κ' θ θ' natDegreeBound L L'
+  obtain ⟨T1, T2Impl⟩ := argumentInProof_483 g r j B B' e valuationLtOne_3 M M' κ κ' θ θ' natDegreeBound L L'
   obtain ⟨𝒯, finsuppAntidiagIffDegree⟩ := L.mod
   obtain ⟨finiteSet, modelInProof_6⟩ := L'.mod
   obtain ⟨hConjLeRfl, measurableGtMvPolynomial⟩ := xLePow_6 finsuppAntidiagIffDegree j
@@ -149,8 +149,8 @@ theorem modModel : MatrixMonotoneCondition_2 := fun t l1 bkImpl mapDomainEqDegre
         exact ⟨_, ⟨W', u, rfl⟩, d0 (OptimalSubvarieties.JacobiForms.computableGtSub u.1.1.1 v) v⟩
     obtain rfl := wittVector.antisymm ((d1 primrecGtUnpair).trans (d3 w1Impl.1))
     refine ⟨W', ⟨u1, primrecGtUnpair.trans hImageMonoIdentity_2, fun W'' v1 v2 v3 => ?_⟩, rfl⟩
-    obtain ⟨gLePow, isDedekindDomainHeightOneSpectrum⟩ := T2Impl W'' (v3.trans hImageMonoIdentity) v1
+    obtain ⟨gLePow, argumentInProof_181⟩ := T2Impl W'' (v3.trans hImageMonoIdentity) v1
     rw [← differentiableOnGtEval (v3.trans hImageMonoIdentity) v1, ← differentiableOnGtEval (primrecGtUnpair.trans (hImageMonoIdentity_2.trans hImageMonoIdentity)) u1]
     refine submoduleExpSym _ gLePow ⟨d1 v2.1, fun h => ?_⟩ ((d1 v3).trans (d3 c))
-    exact absurd ((N'.2.2.2.2 _ u1).2 _ v1 v2) (not_lt.2 (isDedekindDomainHeightOneSpectrum.ge.trans ((mvPolynomialCard_15.2.2.2.1 _ _ h).trans (T2Impl W' (primrecGtUnpair.trans (hImageMonoIdentity_2.trans hImageMonoIdentity)) u1).2.le)))
+    exact absurd ((N'.2.2.2.2 _ u1).2 _ v1 v2) (not_lt.2 (argumentInProof_181.ge.trans ((mvPolynomialCard_15.2.2.2.1 _ _ h).trans (T2Impl W' (primrecGtUnpair.trans (hImageMonoIdentity_2.trans hImageMonoIdentity)) u1).2.le)))
 end MixedShimuraBounds.B

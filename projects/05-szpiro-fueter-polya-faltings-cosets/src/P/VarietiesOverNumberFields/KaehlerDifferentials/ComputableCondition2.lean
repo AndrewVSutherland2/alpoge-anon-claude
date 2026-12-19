@@ -1,13 +1,13 @@
 module
-public import P.VarietiesOverNumberFields.RegularFunctions.AbcStatementPairConditionCondition
-public import P.VarietiesOverNumberFields.KaehlerDifferentials.AbcStatementCondition
+public import P.VarietiesOverNumberFields.RegularFunctions.LogFormHeightInequality
+public import P.VarietiesOverNumberFields.KaehlerDifferentials.LogFormHeightStatements
 public import P.BombieriLangHeights.ExplicitHeights.Regular
 
 @[expose] public section
 
 namespace Arithmetic.V.SchemeSetting
 def effectiveFormJump_11 : ℕ → ℕ := EffectiveForm.jump ExplicitHeights.effectiveFormJump_3
-def effectiveFormJump_10 : ℕ → ℕ := EffectiveForm.jump ExplicitHeights.jumpVojtaConst
+def effectiveFormJump_10 : ℕ → ℕ := EffectiveForm.jump ExplicitHeights.jumpAckBound13
 end Arithmetic.V.SchemeSetting
 
 noncomputable section

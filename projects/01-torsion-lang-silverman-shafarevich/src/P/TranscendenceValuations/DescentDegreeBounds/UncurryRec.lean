@@ -68,10 +68,10 @@ theorem val (al : CharZeroFamCondition) (h : B.FamImpl (T n m) y v) {s : ι → 
 
 theorem _root_.SmallPointsDescentNumberField.P.gen (al : CharZeroFamCondition) (coeffIffRange : IsOfFinAddOrderLinearIndependent) (ke : FinrankSubringCondition) : SubfieldSubringCondition := by
   classical
-  rintro M κ δ k j G U D R hk mulEqAdd m hm ⟨A, w, le, finsuppLeN, co, sl, existsNumberFieldFinrank⟩
+  rintro M κ δ k j G U D R hk mulEqAdd m hm ⟨A, w, le, finsuppLeN, co, sl, argumentInProof_468⟩
   obtain ⟨L, _, _, _, _, x, ⟨x1, x2Impl⟩, x0, tb, xa, sp⟩ := R.pts m
   have matrixMvPolynomial := (xBound_2 50 j).trans hm
-  have m0 : 65536 ≤ m := (containsSpecialLinear 50 j).trans hm
+  have m0 : 65536 ≤ m := (isLarge_T 50 j).trans hm
   have st' := R.le
   have qs : R.q ≤ R.s := by simpa using Fintype.card_le_of_embedding R.S
   have hCardLeOfEmbeddingIdentity : κ ≤ M := by simpa using Fintype.card_le_of_embedding R.e
@@ -91,7 +91,7 @@ theorem _root_.SmallPointsDescentNumberField.P.gen (al : CharZeroFamCondition) (
   have mulIdentity_23 : ∀ i : Fin m, Function.Injective (Sum.map id (Prod.mk i) : Fin R.q ⊕ Fin κ → _) := fun i =>
     Function.injective_id.sumMap (Prod.mk_right_injective i)
   have F : B.FamImpl (T 3 m) (v ∘ ixImpl R m) v := ⟨ty.1, addLePow_7 (sumEqCard_3 tSubsetS (cardLeAdd_3 tSubsetS tSubsetS)) (sumEqCard_3 tSubsetS (cardLeAdd_3 tSubsetS tSubsetS)), fun l => Exists.imp
-    (fun _ u => ⟨u.1, C.SumAlgEquivSumAssocTheory.boundedDegree_14 (cardLeMinpoly 3 matrixMvPolynomial) u.2.1, u.2.2⟩) (show AlgOfSize j _ (v l) from l.rec (fun l => supportEqAlgebraMap (Option.map .inl)
+    (fun _ u => ⟨u.1, C.SumAlgEquivSumAssocTheory.boundedDegree_14 (le_T_of_le 3 matrixMvPolynomial) u.2.1, u.2.2⟩) (show AlgOfSize j _ (v l) from l.rec (fun l => supportEqAlgebraMap (Option.map .inl)
       (Option.map_injective Sum.inl_injective) (s := ω ∘ fun o : Option _ => o.elim (R.β l) (R.β ∘ R.S)) (Option.rec rfl fun _ => rfl)
         ((R.evalEqZero_3.2.2 l).imp fun H u => ⟨u.1, u.2.1, (comp_aeval_apply _ (ω.restrictScalars ℤ) H).symm.trans
           ((congrArg _ u.2.2).trans (map_zero _))⟩)) fun p => supportEqAlgebraMap _ (Option.map_injective (mulIdentity_23 p.1))
@@ -119,7 +119,7 @@ theorem _root_.SmallPointsDescentNumberField.P.gen (al : CharZeroFamCondition) (
         (∀ l, (p l).totalDegree ≤ T (9 * m + 120) m) ∧ φ (fun l => aeval R.β (p l)) ≠ 0 ∧ ∀ a, ∑ l, aeval R.β (p l) • s a l = 0 := by
     intro ι ι' V _ _ _ s φ h p e
     obtain ⟨u, u1, primrecGtUnpair, wittVector⟩ := ke ℚ R.Ω L _ _ _ ι ι' V (T (4 * m + 55 + 9) m) R.β R.S (fun p : Fin m × Fin κ => x p.1 (R.e p.2.succ)) s φ R.top
-      (fkImpl R.evalEqZero_3 (cardLeMinpoly _ matrixMvPolynomial)) (fun a => by rw [← eyImpl]; exact val al (evalEqZero_3 F (unfoldContainsSpecialLinearLe (by omega) le_rfl) (.refl _)) (boxInProof h) (p a)) e
+      (fkImpl R.evalEqZero_3 (le_T_of_le _ matrixMvPolynomial)) (fun a => by rw [← eyImpl]; exact val al (evalEqZero_3 F (T_mono (by omega) le_rfl) (.refl _)) (boxInProof h) (p a)) e
     choose q q1Impl q2Impl using wittVector
     obtain rfl := funext q2Impl
     exact ⟨q, fun l => boxInProof ((q1Impl l).trans (addBound_16 le_rfl)), u1, primrecGtUnpair⟩
@@ -130,14 +130,14 @@ theorem _root_.SmallPointsDescentNumberField.P.gen (al : CharZeroFamCondition) (
     obtain ⟨t, e⟩ := aevalIdentity_224 (x1 i₀).1 (A.mul.ge (Submodule.subset_span ⟨u, rfl⟩))
     exact (kroneckerMapEqTrace (fun (_ : Unit) (o : Option _) => o.elim (x i₀ u.1 ^ 1 * P 0 u.2 i₀) fun l => 0 - P 1 l i₀) (LinearMap.proj none)
       (cardLeAdd_2 (tSubsetS ((aevalMemSubmodule 1).trans le_self_add))) (fun _ => Option.rec (((totalDegreeXPowTotalDegreeFinset (v := v) (.inr (i₀, u.1)) 1).mul (pPImpl 0 u.2 i₀)).up
-        (boxInProof (addLePow_7 (j := 1) tendstoAtTop le_rfl))) fun l => (pderivEqZero_2.intermediateFieldGt (pPImpl 1 l i₀)).up (unfoldContainsSpecialLinearLe (by omega) le_rfl))
+        (boxInProof (addLePow_7 (j := 1) tendstoAtTop le_rfl))) fun l => (pderivEqZero_2.intermediateFieldGt (pPImpl 1 l i₀)).up (T_mono (by omega) le_rfl))
       ⟨fun o => o.elim 1 t, one_ne_zero, fun _ => (opt _ _).2 ((one_smul _ _).trans e)⟩).imp fun _ h => ⟨h.1, h.2.1, (opt _ _).1 (h.2.2 ())⟩
   choose d d1 d2 d3 using hd
   let t := fun a (J : Fin m → Fin (A.r a)) => ∏ i, P a (J i) i
   have pt : ∀ a J, RangeIsAlgClosedCondition ℚ v (T 2 m) (t a J) := fun a J => (cardNeZero_4 fun i => pPImpl a _ i).up (by simpa using transcendentalAlgebraMap (j := 1) (a := m) tendstoAtTop le_rfl)
   have inlInProof : ∀ i l, x i l ∈ IntermediateField.adjoin R.Ω (range x.uncurry) := fun i l => IntermediateField.subset_adjoin _ _ ⟨(i, l), rfl⟩
   have hη : ∀ a, ∃ C₀ : Matrix _ _ R.Ω, C₀.det ≠ 0 ∧ ∃ η ∈ IntermediateField.adjoin R.Ω (range x.uncurry), η ≠ 0 ∧ ∀ J,
-      CoeffEvalCondition Dv (η * ∑ K, C₀ J K • t a K) (δ ^ m) (valueGroupInProof · (mulEqDiagonal R (w a) m v)) := fun a => (existsNumberFieldFinrank a m m).imp fun C₀ h => ⟨h.1, by
+      CoeffEvalCondition Dv (η * ∑ K, C₀ J K • t a K) (δ ^ m) (valueGroupInProof · (mulEqDiagonal R (w a) m v)) := fun a => (argumentInProof_468 a m m).imp fun C₀ h => ⟨h.1, by
     simp only [Algebra.smul_def]
     exact h.2 L n Dv _ x cr ⟨x1, x2Impl⟩ fun i => (S i).rec (motive := fun s => v (ixImpl R m s) ∈ IntermediateField.adjoin R.Ω (range x.uncurry))
       (fun _ => IntermediateField.algebraMap_mem _ _) fun p => inlInProof _ _⟩
@@ -145,26 +145,26 @@ theorem _root_.SmallPointsDescentNumberField.P.gen (al : CharZeroFamCondition) (
   have cs : card (Option (Fin R.s) × (Fin m → Fin (M + 1))) ≤ T 3 m := cardLeAdd_3 (cardLeAdd_2 tSubsetS) (addBound_67 tSubsetS tSubsetS)
   have weightInProof : ∀ a, w a ≤ T 3 m := fun a => (finsuppLeN a).trans (transcendentalAlgebraMap tendstoAtTop (addLePow_7 (addLePow_7 tendstoAtTop tendstoAtTop) tendstoAtTop))
   have fs : ∀ a, AlgebraicIndependentCardCondition ℚ (T (4 * m + 7 + 9) m) ((v ∘ ixImpl R m) ∘ S) (mulEqDiagonal R (w a) m v ∘ (Fintype.equivFin _).symm) := fun a =>
-    val al (evalEqZero_3 F (unfoldContainsSpecialLinearLe (by omega) le_rfl) S) ((Fintype.card_fin _).trans_le (boxInProof cs)) fun i =>
+    val al (evalEqZero_3 F (T_mono (by omega) le_rfl) S) ((Fintype.card_fin _).trans_le (boxInProof cs)) fun i =>
       ⟨map (algebraMap ℤ ℚ) (mulEqDiagonal R (w a) m X ((Fintype.equivFin _).symm i)), (Finset.sup_mono (support_map_subset _ _)).trans
         (mvPolynomialInl_3 R (n := m) (by omega) (by omega) le_rfl le_rfl (weightInProof a) _).1, (aeval_map_algebraMap ℚ _ _).trans (aevalInProof_5 R _ _ _ _)⟩
   have hπ : ∃ π : Option (Σ a, Fin m → Fin (A.r a)) → MvPolynomial _ ℚ, (∀ o, (π o).totalDegree ≤ T (4 * m + 54) m) ∧
       aeval v (π none) ≠ 0 ∧ ∀ a J, aeval v (π (some ⟨a, J⟩)) = aeval v (π none) * (η a * ∑ K, C₀ a J K • t a K) :=
-    (starIdentity (γ := fun a J => η a * ∑ K, C₀ a J K • t a K) fun a => (coeffIffRange ℚ L n Dv _ cr _ _ _ v _ (fkImpl (evalEqZero_3 F le_rfl S) (unfoldContainsSpecialLinearLe (by omega) le_rfl)) (fs a) (range_comp_subset_range _ _)).imp
+    (starIdentity (γ := fun a J => η a * ∑ K, C₀ a J K • t a K) fun a => (coeffIffRange ℚ L n Dv _ cr _ _ _ v _ (fkImpl (evalEqZero_3 F le_rfl S) (T_mono (by omega) le_rfl)) (fs a) (range_comp_subset_range _ _)).imp
       fun q h => ⟨h.1, h.2.1, fun J => h.2.2 _ (aMemAdjoin_3 R.top (mul_mem (hOneBound_26 a) (sum_mem fun K _ => IntermediateField.smul_mem _ (prod_mem fun i _ =>
         polynomialIdentity_3 (inlInProof i) _)))) _ (pow_pos (two_pos.trans_le D.two) m)
           (by simpa only [zModMatrix] using hMulEqLeMulOfOneLeLeft_3 a J)⟩).imp fun _ h => ⟨fun o => boxInProof ((h.1 o).trans (addLePow_7 (addBound_16 le_rfl) (addBound_16 le_rfl))), h.2⟩
-  obtain ⟨π, isUnitInProof_122, hAlgebraMapNeZero_2, hVNotMem⟩ := hπ
+  obtain ⟨π, isUnitInProof_122, argumentInProof_406, hVNotMem⟩ := hπ
   have hC : ∀ a, ∃ B : _ → _ → MvPolynomial (Fin R.s) ℚ, (∀ J J', (B J J').totalDegree ≤ T (9 * m + 120) m) ∧
       (of fun J J' => aeval R.β (B J J')).det ≠ 0 ∧ ∀ J J', aeval v (π (some ⟨a, J⟩)) * ∑ K, aeval R.β (B J' K) • t a K =
         aeval v (π (some ⟨a, J'⟩)) * ∑ K, aeval R.β (B J K) • t a K := fun a =>
     have gam_2 : card (Fin m → Fin (A.r a)) ≤ T 2 m := addBound_67 tSubsetS (tSubsetS ((aevalMemSubmodule a).trans le_self_add))
     mvPolynomialIffAeval (Q := fun p : MvPolynomial (Fin R.s) ℚ => p.totalDegree ≤ T (9 * m + 120) m) (π := fun J => aeval v (π (some ⟨a, J⟩))) (t := t a)
-      (aeval R.β) (fr a).evalEqSum (C1 a) (mul_ne_zero hAlgebraMapNeZero_2 (hNormEqBy a)) (fun J => (hVNotMem a J).trans (mul_assoc _ _ _).symm) (kroneckerMapEqTrace _ .id (cardLeAdd_3 gam_2 gam_2)
-      fun J l => (computableGtZero (fun K => ⟨_, isUnitInProof_122 (some ⟨a, K⟩), rfl⟩) (pt a) J l).up (addLePow_7 le_rfl (unfoldContainsSpecialLinearLe (by omega) le_rfl)))
+      (aeval R.β) (fr a).evalEqSum (C1 a) (mul_ne_zero argumentInProof_406 (hNormEqBy a)) (fun J => (hVNotMem a J).trans (mul_assoc _ _ _).symm) (kroneckerMapEqTrace _ .id (cardLeAdd_3 gam_2 gam_2)
+      fun J l => (computableGtZero (fun K => ⟨_, isUnitInProof_122 (some ⟨a, K⟩), rfl⟩) (pt a) J l).up (addLePow_7 le_rfl (T_mono (by omega) le_rfl)))
   choose B b1Impl b2Impl b3Impl using hC
   exact ⟨{
-    L := L, v := v, n := n, Dv := Dv, S := S, isTranscendenceBasisEqTrdeg := cr, evalEqZero_3 := evalEqZero_3 F (unfoldContainsSpecialLinearLe (by omega) le_rfl) S, spec := sp, E := A.e, r := A.r, w := w, le := le
+    L := L, v := v, n := n, Dv := Dv, S := S, isTranscendenceBasisEqTrdeg := cr, evalEqZero_3 := evalEqZero_3 F (T_mono (by omega) le_rfl) S, spec := sp, E := A.e, r := A.r, w := w, le := le
     pos := A.ne, finsuppLeN := finsuppLeN, c := c, P := P, hP := hP, i₀ := i₀, selImpl := fun l => (s₁ l, s₂ l), d := d, em := fun a => Fin.castLE (aevalMemSubmodule a)
     hInrIdentity := fun l => (congrArg (aeval (x i₀)) (hs l)).trans ((map_mul _ _ _).trans (congrArg (· * _) (aeval_X _ _)))
     hd := fun u => ⟨(ev _).trans_ne ((_root_.map_ne_zero _).2 (d2 u)), by
@@ -177,11 +177,11 @@ theorem _root_.SmallPointsDescentNumberField.P.gen (al : CharZeroFamCondition) (
     det := fun a => by
       simp only [ev]
       exact ((algebraMap R.Ω L).map_det _).symm.trans_ne ((_root_.map_ne_zero _).2 (b2Impl a))
-    ne := Option.rec hAlgebraMapNeZero_2 fun s => (hVNotMem _ _).trans_ne (mul_ne_zero hAlgebraMapNeZero_2 (mul_ne_zero (hNormEqBy _) fun z => C1 _
+    ne := Option.rec argumentInProof_406 fun s => (hVNotMem _ _).trans_ne (mul_ne_zero argumentInProof_406 (mul_ne_zero (hNormEqBy _) fun z => C1 _
       (det_eq_zero_of_row_eq_zero s.2 (Fintype.linearIndependent_iff.1 (fr s.1).evalEqSum _ z))))
     prop := fun a J J' => by simpa only [ev, Algebra.smul_def] using b3Impl a J J'
-    deg := ⟨fun a l μ => (c1 a l μ).trans (cardLeMinpoly _ hm), d1, b1Impl, fun o => boxInProof (isUnitInProof_122 o)⟩
-    reg := fun a J => by rw [hVNotMem, mul_div_cancel_left₀ _ hAlgebraMapNeZero_2]; exact hMulEqLeMulOfOneLeLeft_3 a J }⟩
+    deg := ⟨fun a l μ => (c1 a l μ).trans (le_T_of_le _ hm), d1, b1Impl, fun o => boxInProof (isUnitInProof_122 o)⟩
+    reg := fun a J => by rw [hVNotMem, mul_div_cancel_left₀ _ argumentInProof_406]; exact hMulEqLeMulOfOneLeLeft_3 a J }⟩
 
 end
 end SmallPointsDescentNumberField.P.OptMemAlgebraicClosureIffTheory

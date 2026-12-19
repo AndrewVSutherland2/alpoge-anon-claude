@@ -20,14 +20,14 @@ theorem aevalIff_2 {f g : α → ℂ} (h : addSubmonoidInProof ℂ R fun p : α 
   · exact polynomialNotForall h' (div_eq_zero_iff.2 (.inr z)) ⟨1, one_ne_zero⟩
   · exact polynomialNotForall h (sub_eq_zero.2 (div_mul_cancel₀ _ z)) ⟨f a / g a + 1, show (_ + 1) * g a - f a ≠ 0 by
       rwa [add_mul, div_mul_cancel₀ _ z, one_mul, add_sub_cancel_left]⟩
-theorem mulIdentityCardGt (b : ContainsSpecialLinearImpl R) (n : Fintype.card κ ≤ R) (l : N ≤ R) (x : κ → ℂ) (i j : κ) :
+theorem mulIdentityCardGt (b : IsLarge R) (n : Fintype.card κ ≤ R) (l : N ≤ R) (x : κ → ℂ) (i j : κ) :
     SubmoduleMatrixCondition ℂ (A 1 R) x (x i / x j) ∧ ∀ v : ℂ, SubmoduleMatrixCondition ℂ (A 1 R) (x, v) (x i ^ N * v / x j ^ N) := by
   have : mulIdentity (cardGt b) (Fintype.card κ) 0 := ⟨n⟩
   have : mulIdentity (cardGt b) N 0 := ⟨l⟩
   exact ⟨aevalIff_2 (f := fun x : κ → ℂ => x i) (g := fun x : κ → ℂ => x j) (P.mono (natDegreeNeEval_2 (cardGt b) 30) (cardGtMvPolynomial b 30)) (P.mono (natDegreeNeEval_2 (cardGt b) 30) (cardGtMvPolynomial b 30)) x,
     fun v => aevalIff_2 (f := fun p : (κ → ℂ) × ℂ => p.1 i ^ N * p.2) (g := fun p : (κ → ℂ) × ℂ => p.1 j ^ N) (P.mono (natDegreeNeEval_2 (cardGt b) 30) (cardGtMvPolynomial b 30))
       (P.mono (natDegreeNeEval_2 (cardGt b) 30) (cardGtMvPolynomial b 30)) (x, v)⟩
-theorem aevalIdentity_18 (b : ContainsSpecialLinearImpl R) (n : Fintype.card κ ≤ R) (n' : Fintype.card ι ≤ R) (l : N ≤ R) (ε : κ → Fin N → ι)
+theorem aevalIdentity_18 (b : IsLarge R) (n : Fintype.card κ ≤ R) (n' : Fintype.card ι ≤ R) (l : N ≤ R) (ε : κ → Fin N → ι)
     {S : (ι → ℂ) × (ι → ℂ) → Prop} (h : ElimCardValuationSubringCondition R S) :
     ElimCardValuationSubringCondition (A 1 R) fun w : κ → ℂ => ∃ u : ι → ℂ, ∃ t : ℂ, S (u, u) ∧ t ≠ 0 ∧ ∀ i, w i = t * ∏ j, u (ε i j) := by
   have : mulIdentity (cardGt b) (Fintype.card κ) 0 := ⟨n⟩
@@ -46,7 +46,7 @@ theorem evalIff {F : ℕ → ℕ} (g : submoduleCompletion F) (no : CardAlgebrai
   replace n' := (ValInvImpTheory.finrankEqSubmodule b (ValInvImpTheory.powIdentity_2 h1) n').trans g.iterateAttributeLe
   choose t ht using fun (I : Fin (T.n + 1) → m.κ) (a : Fin T.n) => (T.rangeIff _).2 ⟨1, _, _, m.z1Impl (I a.succ), m.z1Impl (I 0), rfl⟩
   obtain ⟨e, he⟩ : ∃ e : T.Ω →+* ℂ, ∀ f, e (T.ι f) = T.ev ξ f := ⟨_, IsFractionRing.lift_algebraMap (g := (T.ev ξ).toRingHom) hξ⟩
-  have q := mulIdentityCardGt (N := T.k * (T.n + 1)) (le_trans b c.2.1 : ContainsSpecialLinearImpl (F R)) (h1.trans c.2.1) (by omega) (inlEqPow m ξ)
+  have q := mulIdentityCardGt (N := T.k * (T.n + 1)) (le_trans b c.2.1 : IsLarge (F R)) (h1.trans c.2.1) (by omega) (inlEqPow m ξ)
   have a := g.iterateAttributeLe (R := F R) (j := 1)
   have r : ∀ I a, SubmoduleMatrixCondition ℂ (F (F R)) (inlEqPow m ξ) (e (T.φ (t I a))) := fun I _ => by
     rw [ht, map_div₀, he, he]; exact impAevalIff (q _ _).1 a

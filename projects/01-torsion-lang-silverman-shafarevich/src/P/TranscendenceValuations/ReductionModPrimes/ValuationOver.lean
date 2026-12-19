@@ -38,9 +38,9 @@ def ProConditionFiniteDimensional : Prop := ProCondition k fun W K K' _ _ _ _ _ 
   ∀ (σ : Type) [Fintype σ] [DecidableEq σ] (z : σ → K) D, frameInProof (k := k) z D → ∀ᶠ p in filterInProof, ∀ [subringMvPolynomial_3 (W k p) (W K p)],
     ∃ D', frameInProof (k := ValuationSubringOverCondition (W k p)) (submoduleInProof_2 (W K p) ∘ z) D' ∧ ∀ i, ∀ a ∈ W K p, D i a ∈ W K p ∧ D' i (submoduleInProof_2 _ a) = submoduleInProof_2 _ (D i a)
 def FullCondition_2 : Prop := ∀ W : Wf k, KillingFormToSubmoduleCondition W → ∀ ν a n e (Ω Y R : Type) [Field Ω] [Field Y] [Field R] [Algebra k Ω] [subringPadicAlgCl k Ω] [Algebra k Y] [subringPadicAlgCl k Y] [Algebra k R] [subringPadicAlgCl k R] [Algebra Ω R] [Algebra Ω Y]
-  [Algebra Y R] (S : mvPowerSeries_3 ν Ω Y R), S.SubringLamCondition k → S.FullImpl a n e → ∀ᶠ p in filterInProof, ∀ [subringMvPolynomial_3 (W Ω p) (W R p)] [subringMvPolynomial_3 (W Ω p) (W Y p)] [subringMvPolynomial_3 (W Y p) (W R p)]
+  [Algebra Y R] (S : mvPowerSeries_3 ν Ω Y R), S.SubringLamCondition k → S.StableWithDenominator a n e → ∀ᶠ p in filterInProof, ∀ [subringMvPolynomial_3 (W Ω p) (W R p)] [subringMvPolynomial_3 (W Ω p) (W Y p)] [subringMvPolynomial_3 (W Y p) (W R p)]
     [subringMvPolynomial_3 (W k p) (W Ω p)] [subringMvPolynomial_3 (W k p) (W Y p)] [subringMvPolynomial_3 (W k p) (W R p)], ∃ S' : mvPowerSeries_3 ν (ValuationSubringOverCondition (W Ω p)) (ValuationSubringOverCondition (W Y p)) (ValuationSubringOverCondition (W R p)),
-      S'.SubringLamCondition (ValuationSubringOverCondition (W k p)) ∧ S'.FullImpl a n e ∧ S'.t = submoduleInProof_2 _ ∘ S.t ∧ S'.y = submoduleInProof_2 _ ∘ S.y ∧ S'.x = submoduleInProof_2 _ ∘ S.x ∧ S'.E n a = grpOver _ _ (S.E n a)
+      S'.SubringLamCondition (ValuationSubringOverCondition (W k p)) ∧ S'.StableWithDenominator a n e ∧ S'.t = submoduleInProof_2 _ ∘ S.t ∧ S'.y = submoduleInProof_2 _ ∘ S.y ∧ S'.x = submoduleInProof_2 _ ∘ S.x ∧ S'.E n a = grpOver _ _ (S.E n a)
 
 section
 variable {k} {L σ : Type} [Field L] [Algebra k L] [subringPadicAlgCl k L] [Fintype σ] [DecidableEq σ]
@@ -64,7 +64,7 @@ def SubringContainsSpecialLinear : Prop := SubmoduleCharZeroCondition k fun {L _
 def FrameValuationCondition : Prop := ∀ (L σ : Type) [Field L] [Algebra k L] [Fintype σ] [DecidableEq σ] O (u z : σ → L) i D, frameInProof (k := k) u D → Dv k O u i →
   O.valuation (arithmeticEqMvPolynomial D z * u i) ≤ ∏ j, O.valuation (z j) ∧ ((∀ j, z j ∈ O) → O.valuation (arithmeticEqMvPolynomial D z * u i) < 1)
 def FullCondition_3 : Prop := ∀ ν a n e (Ω Y R : Type) [Field Ω] [Field Y] [Field R] [Algebra k Ω] [subringPadicAlgCl k Ω] [Algebra k Y] [subringPadicAlgCl k Y] [Algebra k R] [subringPadicAlgCl k R] [Algebra Ω R] [Algebra Ω Y] [Algebra Y R]
-  (S : mvPowerSeries_3 ν Ω Y R), S.SubringLamCondition k → S.FullImpl a n e → ∀ (L : Type) [Field L] [Algebra k L] [subringPadicAlgCl k L] [Algebra Ω L] [IsScalarTower k Ω L] m (ι : Fin m → R →ₐ[Ω] L) l (X : Fin l → R) (s c l' : ℕ)
+  (S : mvPowerSeries_3 ν Ω Y R), S.SubringLamCondition k → S.StableWithDenominator a n e → ∀ (L : Type) [Field L] [Algebra k L] [subringPadicAlgCl k L] [Algebra Ω L] [IsScalarTower k Ω L] m (ι : Fin m → R →ₐ[Ω] L) l (X : Fin l → R) (s c l' : ℕ)
   (b : Fin l' → Ω), (∃ D, frameInProof (k := k) (S.Z ι) D) → 0 < s → span Ω (Set.range X) * S.V ^ c = S.V ^ (s + c) → Set.range S.t ⊆ Set.range b →
   (∀ O : ValuationSubring R, Over k O → (∀ j, algebraMap Ω R (b j) ∈ O) → valueGroupInProof O S.x ^ s ≤ valueGroupInProof O X) →
   ∃ M : Set L, span Ω M = ∏ i, (S.E n a).map (ι i).toLinearMap ∧ ∀ g ∈ M, ∀ O u i D, frameInProof (k := k) u D → Dv k O u i →
@@ -72,7 +72,7 @@ def FullCondition_3 : Prop := ∀ ν a n e (Ω Y R : Type) [Field Ω] [Field Y] 
 def FullConditionCharZeroCondition : Prop := DetConditionCharPCondition → MvPolynomialAnalyticOnNhdCondition → ValuationConditionSubCondition → CharZeroCardCondition k → ProConditionCharPCondition k → ProConditionFiniteDimensional k → FullCondition_2 k → UniformBoundsGeneralPosition k → FiniteDimensionalFinrankCondition_2 k → SubringContainsSpecialLinear k → FrameValuationCondition k → FullCondition_3 k
 def CsImpl (Ω L : Type) [Field Ω] [Field L] [CharZero L] [Algebra Ω L] : Prop := ∀ a : L, IsAlgebraic ℚ a → a ∈ (⊥ : IntermediateField Ω L)
 def CharZeroFullCondition : Prop := ∀ ν a n e (Ω Y R : Type) [Field Ω] [Field Y] [Field R] [CharZero Ω] [CharZero Y] [CharZero R] [Algebra Ω R] [Algebra Ω Y] [Algebra Y R]
-  (S : mvPowerSeries_3 ν Ω Y R), CsImpl Ω Y → CsImpl Ω R → S.SubringLamCondition ℚ → S.FullImpl a n e → ∀ (L : Type) [Field L] [CharZero L] [Algebra Ω L] m (ι : Fin m → R →ₐ[Ω] L) l (X : Fin l → R) (s c l' : ℕ)
+  (S : mvPowerSeries_3 ν Ω Y R), CsImpl Ω Y → CsImpl Ω R → S.SubringLamCondition ℚ → S.StableWithDenominator a n e → ∀ (L : Type) [Field L] [CharZero L] [Algebra Ω L] m (ι : Fin m → R →ₐ[Ω] L) l (X : Fin l → R) (s c l' : ℕ)
   (b : Fin l' → Ω), CsImpl Ω L → (∃ D, frameInProof (k := ℚ) (S.Z ι) D) → 0 < s → span Ω (Set.range X) * S.V ^ c = S.V ^ (s + c) → Set.range S.t ⊆ Set.range b →
   (∀ O : ValuationSubring R, Over ℚ O → (∀ j, algebraMap Ω R (b j) ∈ O) → valueGroupInProof O S.x ^ s ≤ valueGroupInProof O X) →
   ∃ M : Set L, span Ω M = ∏ i, (S.E n a).map (ι i).toLinearMap ∧ ∀ g ∈ M, ∀ O u i D, frameInProof (k := ℚ) u D → ReductionModP.Dv O u i →

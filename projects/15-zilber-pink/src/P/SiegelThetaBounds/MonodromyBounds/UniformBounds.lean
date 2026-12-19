@@ -14,7 +14,7 @@ open SiegelModularVarieties.F (totalDegreeEqAeval)
 open PureShimura.MonodromyFramework (MatrixMvPolynomialMatrixZeroLocus inrIdentitySubmodule ZModTailDistSigData MvPolynomialSubgroupMemZeroLocusData inrIdentity submoduleInProof_13 submoduleAddSubmonoid submoduleInProof_9)
 attribute [local irreducible] PureShimuraBounds.A SiegelOptimalBounds.E
 set_option maxHeartbeats 800000 in
-theorem uniformBounds_93 : MonodromyFramework.BasisDifferentiableCondition → MonodromyFramework.UniformBoundsImpl → SiegelModularVarieties.SequenceOfBlowupsCondition.addSubgroupToAffine → MonodromyFramework.SubmoduleCharZeroCondition_2 → MonodromyFramework.MatrixIntermediateFieldCondition → MonodromyFramework.MatrixIntermediateFieldCondition_3 → SiegelModularVarieties.IntegralClosureBounds.colIdentityMemValuationSubring → SiegelModularVarieties.IntegralClosureBounds.H3Impl → SiegelModularVarieties.IntegralClosureBounds.PtsMatrixCondition → ThetaFunctions.NumberFieldLamCondition → SiegelModularVarieties.GaloisOrbitLemmas.ContainsSpecialLinearCharZero_2 →
+theorem uniformBounds_93 : MonodromyFramework.BasisDifferentiableCondition → MonodromyFramework.AffineCoordinateCharts → SiegelModularVarieties.SequenceOfBlowupsCondition.addSubgroupToAffine → MonodromyFramework.SubmoduleCharZeroCondition_2 → MonodromyFramework.MatrixIntermediateFieldCondition → MonodromyFramework.MatrixIntermediateFieldCondition_3 → SiegelModularVarieties.IntegralClosureBounds.colIdentityMemValuationSubring → SiegelModularVarieties.IntegralClosureBounds.H3Impl → SiegelModularVarieties.IntegralClosureBounds.PtsMatrixCondition → ThetaFunctions.NumberFieldLamCondition → SiegelModularVarieties.GaloisOrbitLemmas.ContainsSpecialLinearCharZero_2 →
     SiegelModularVarieties.GaloisOrbitLemmas.ContainsSpecialLinearCharZero_5 → SiegelModularVarieties.GaloisOrbitLemmas.CharZeroIsAlgClosedCondition_5 → SubgroupModelCondition → SubringCharZeroCondition_3 → SubringCharZeroCondition_6 → SubringCharZeroCondition_2 → SubringCharZeroCondition_7 → SiegelModularVarieties.GaloisOrbitLemmas.CharZeroIsAlgClosedCondition_8 → SiegelModularVarieties.GaloisOrbitLemmas.AlgebraicIndependentValuation → SiegelModularVarieties.GaloisOrbitLemmas.AlgebraicIndependentValuation_2 → SiegelModularVarieties.GaloisOrbitLemmas.LamSubgroupCondition → SiegelModularVarieties.GaloisOrbitLemmas.DisjointNcardCondition →
     MixedShimuraBounds.R.IdealMvPolynomialCondition_13 → MixedShimuraBounds.R.SubringContainsSpecialLinear_5 := by
   intro subringInProof_26 ub c0 caImpl coreInProof_11 hMap_19 p1 h3 matrixInProof_30 f2 re aevalNeEval op modInProof_16 modInProof_3 modInProof_11 conjInProof_10 modInProof_8 modInProof_7 modInProof_10 modInProof_6 hCoeffInProof_8 downInProof intCard_5 D C ζ submoduleInProof_30 m n zeroLocusGt b1Impl b2Impl
@@ -38,10 +38,10 @@ theorem uniformBounds_93 : MonodromyFramework.BasisDifferentiableCondition → M
   obtain ⟨g, R, MatrixCenDecData, 𝒮, Γ, hC, s, hs, s1, rfl, s4Impl⟩ := modInProof_9 L I T ξ x S X Z ev N hD ((finrankEqSubmodule (by omega)).trans hZImpl)
   replace hC := castLeExpLeExp hC (finrankEqSubmodule (Nat.le_add_right c1 1))
   have hXLeY : X ≤ X ^ (c1 + 1) := Nat.le_self_pow (by omega) X
-  obtain ⟨r, y, k, β, mapsToIdentity, M, hP, hG⟩ := intCard_5 g R (Fin m) (X ^ (c1 + 1) : ℕ) (mvPolynomialInProof_26 MatrixCenDecData) 𝒮 Γ (by exact_mod_cast logLeSubmodule.trans hXLeY)
+  obtain ⟨r, y, k, β, argumentInProof_484, M, hP, hG⟩ := intCard_5 g R (Fin m) (X ^ (c1 + 1) : ℕ) (mvPolynomialInProof_26 MatrixCenDecData) 𝒮 Γ (by exact_mod_cast logLeSubmodule.trans hXLeY)
     hC.nd.2.1 ⟨rename (finSuccEquiv n) MatrixCenDecData, by simp [mvPolynomialInProof_26]⟩ hC.evalEqFderiv.1 hC.evalEqFderiv.2.1 hC.evalEqFderiv.2.2.2 hC.evalEqFderiv.2.2.1
     (modInProof_12 L I T ξ S X Z ev N _ MatrixCenDecData g R 𝒮 Γ hD.mod logLeSubmodule hXLeY hC)
-  have hL := conjInProof_10 L I T ξ X _ MatrixCenDecData g R 𝒮 Γ r y k β mapsToIdentity M hD.ty hC hP
+  have hL := conjInProof_10 L I T ξ X _ MatrixCenDecData g R 𝒮 Γ r y k β argumentInProof_484 M hD.ty hC hP
   have hκ : ∀ i, ∃ κ, (∃ s, 0 < s ∧ TendstoComapCondition (fun u => (β i u).2 I.z) s) → I.t → SubfieldArithmeticActionCondition I R (β i) κ := fun i => by
     by_cases h : (∃ s, 0 < s ∧ TendstoComapCondition (fun u => (β i u).2 I.z) s) ∧ I.t
     · exact (((hL i).2 h.1).1 h.2).imp fun _ a _ _ => a
@@ -134,7 +134,7 @@ theorem uniformBounds_93 : MonodromyFramework.BasisDifferentiableCondition → M
     rw [map_one] at this
     exact absurd h (not_lt.2 this)
   have colIdentityReplace := fun i (γ : Γ) v' (h : SubgroupConditionCondition.valuation ((β i u₀).2 I.z) < 1) =>
-    modInProof_8 L I T ξ _ MatrixCenDecData g R 𝒮 Γ r y (β i) (mapsToIdentity i) (M i) γ (κ i) u₀ SubgroupConditionCondition m₀ l Y Λ (fractionRingAlgebraMap l v) v' hC (hP.colIdentity i) hOrdNonneg lp
+    modInProof_8 L I T ξ _ MatrixCenDecData g R 𝒮 Γ r y (β i) (argumentInProof_484 i) (M i) γ (κ i) u₀ SubgroupConditionCondition m₀ l Y Λ (fractionRingAlgebraMap l v) v' hC (hP.colIdentity i) hOrdNonneg lp
       (hP.mapsToIdentity i).2.2 (hP.aevalIdentity i false) (hκ i (hTendstoInMeasureGtAtTop i h))
   refine ⟨G, evalEqZero_5, SubgroupConditionCondition.comap G.j, { hD with mod := { hD.mod with
       optionEquivLeftEqAeval := fun i => by rw [← e1.2.1 i, s4Impl]
@@ -150,7 +150,7 @@ theorem uniformBounds_93 : MonodromyFramework.BasisDifferentiableCondition → M
     exact ((colIdentityReplace i γ 1 (b.1.1 (a.1.2 h))).1 tendstoGtCoeff).imp fun g c => (a.2.1 g).1 ((b.2.1 g).2 c)
   · obtain ⟨B, hB⟩ := subIdentity_9 fun ι : G.K T ξ →ₐ[submoduleMatrix_5 T] L =>
       (valuationSubringInProof G T ξ (SubgroupConditionCondition.comap G.j) ι).valuation (mvPolynomialInProof_10 G T ξ I.z) < 1 ∧
-        SubmoduleSystem Λ (fractionRingAlgebraMap l v) v' (mvPolynomialInProof_10 G T ξ) (adjugateEqDet G T ξ) (valuationSubringInProof G T ξ (SubgroupConditionCondition.comap G.j) ι) I.t
+        ConjugatesOrCentralizes Λ (fractionRingAlgebraMap l v) v' (mvPolynomialInProof_10 G T ξ) (adjugateEqDet G T ξ) (valuationSubringInProof G T ξ (SubgroupConditionCondition.comap G.j) ι) I.t
     have sat : IsSaturatedImpl (SubgroupConditionCondition.comap G.j) B := fun ι h ι' h2 => by
       have e : valuationSubringInProof G T ξ (SubgroupConditionCondition.comap G.j) ι = valuationSubringInProof G T ξ (SubgroupConditionCondition.comap G.j) ι' := ValuationSubring.ext _ _ h2
       rw [hB] at h ⊢

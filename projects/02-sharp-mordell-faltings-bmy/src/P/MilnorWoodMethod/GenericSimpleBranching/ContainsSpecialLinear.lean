@@ -6,7 +6,7 @@ noncomputable section
 open Set Filter Topology Metric
 
 namespace Arithmetic.MilnorWood.MarkedCurves.CardNatAbsCondition
-open GenusImpl (small IsAdmissibleNotInPrimeCondition)
+open PointedCurveNormalForms (small IsAdmissibleNotInPrimeCondition)
 open FormsL2Norm (adjugateEqPerm aIdentity PosDefOrderCondition)
 
 def ValuationFrameCondition {X ι : Type} [TopologicalSpace X] (U : SpaceMvPolynomialIsCoveringMapOnData X 1) (ψ : X → ℝ) (c : ι → X → ℂ) (wt : ι → ℕ) (E : ℕ) :
@@ -17,26 +17,26 @@ def ValuationFrameCondition {X ι : Type} [TopologicalSpace X] (U : SpaceMvPolyn
 def MvPolynomialTotalDegreeCondition_23 : Prop := ∀ (g n : ℕ) (M M' : ℂ → CellData ℂ g n) (μ : ℂ → ℂˣ) (r : ℝ) (i : Fin n) (j : ℕ), 0 < g → 0 < r →
   (∀ p, DifferentiableOn ℂ (fun s => (M' s).evalIdentity_2 p) (ball 0 r)) →
   (∀ s ∈ ball (0 : ℂ) r, (M' s).cardLeDistBound = (M' 0).cardLeDistBound ∧ (M' s).IsAdmissibleImpl) →
-  (∀ᶠ s in 𝓝[≠] (0 : ℂ), (M s).IsFormImpl (M 0).cardLeDistBound ∧ ∃ Φ, (M s).subsemiringDep (M' s) (μ s) Φ) →
+  (∀ᶠ s in 𝓝[≠] (0 : ℂ), (M s).IsNormalForm (M 0).cardLeDistBound ∧ ∃ Φ, (M s).subsemiringDep (M' s) (μ s) Φ) →
     ∃ B, ∀ᶠ s in 𝓝[≠] (0 : ℂ), ‖(μ s * adjugateEqPerm (M' s).toMvPolynomialPolynomialConstBallData (M 0).toMvPolynomialPolynomialConstBallData) ^ j * (M s).val i j‖ ≤ B
 
 def IsAdmissibleIsIntegrallyClosed : Prop := ∀ (g n N : ℕ) (e : ℤ) (M M' : ℂ → CellData ℂ g n), 0 < g → IdealMvPolynomialCutMoveData M N e M' →
-  (∀ s, (M s).IsFormImpl (M 0).cardLeDistBound ∧ IsIntegrallyClosed (M s).ring) → ∃ v ≥ (0 : ℝ),
+  (∀ s, (M s).IsNormalForm (M 0).cardLeDistBound ∧ IsIntegrallyClosed (M s).ring) → ∃ v ≥ (0 : ℝ),
     (∀ p : CardCarrier n, ∃ B, ∀ᶠ s in 𝓝[≠] (0 : ℂ), ‖(M s).evalIdentity_2 p‖ * ‖s‖ ^ (p.expBound.toNat * (e / N + v)) ≤ B) ∧
     ∃ c > (0 : ℝ), ∀ᶠ s in 𝓝[≠] (0 : ℂ), ∀ H, PosDefOrderCondition (M s).toMvPolynomialPolynomialConstBallData H →
       c * ‖s‖ ^ (2 * ((∑ a, aIdentity (M 0).toMvPolynomialPolynomialConstBallData a : ℕ) * (e / N) - v)) ≤ H.det.re
 
 def TopologicalSpaceCondition_4 : Prop := ∀ (g n : ℕ) (S₀ : Finset ℕ) (X : Type) [TopologicalSpace X] (U : SpaceMvPolynomialIsCoveringMapOnData X 1)
   (M : X → CellData ℂ g n) (ψ : X → ℝ), 0 < g → U.MvPolynomialEvalCondition → (∀ p, U.MvPolynomialEvalCondition_3 fun x => (M x).evalIdentity_2 p) →
-  (∀ x, (M x).IsFormImpl S₀ ∧ IsIntegrallyClosed (M x).ring) →
+  (∀ x, (M x).IsNormalForm S₀ ∧ IsIntegrallyClosed (M x).ring) →
   (∀ σ, U.PowerSeriesCoeffCondition σ → ∃ N e M', IdealMvPolynomialCutMoveData (M ∘ σ) N e M' ∧ LogCondition_2 σ ψ (-e / N)) →
     ValuationFrameCondition U ψ (fun p x => (M x).evalIdentity_2 p) (fun p => p.expBound.toNat) (∑ i ∈ S₀, i)
 
-def ContainsSpecialLinearImpl : Prop := ∀ (k W E : ℕ) (X ι : Type) [TopologicalSpace X] (U : SpaceMvPolynomialIsCoveringMapOnData X (k + 1)) (ψ : X → ℝ) (c : ι → X → ℂ)
+def SliceGrowthCriterion : Prop := ∀ (k W E : ℕ) (X ι : Type) [TopologicalSpace X] (U : SpaceMvPolynomialIsCoveringMapOnData X (k + 1)) (ψ : X → ℝ) (c : ι → X → ℂ)
   (wt : ι → ℕ) (P : Finset ι), U.IsConnectedCondition → U.ContinuousOnClosedBallCondition ψ → (∀ p, U.MvPolynomialEvalCondition_3 (c p)) → 0 < W → (∀ p ∈ P, wt p ∣ W) →
   (∀ x ∈ U.Ω, ∃ p ∈ P, c p x ≠ 0) → (∀ C : SpaceMvPolynomialIsCoveringMapOnData X 1, C.MvPolynomialEvalCondition → (∀ f, U.MvPolynomialEvalCondition_3 f → C.MvPolynomialEvalCondition_3 f) →
     (∀ σ, C.PowerSeriesCoeffCondition σ → U.PowerSeriesCoeffCondition σ) → ValuationFrameCondition C ψ c wt E) → ∀ ε > (0 : ℝ),
-      U.EffectiveFormImpl ((W * (1 + E)) • ψ - (fun x => Real.log (∑ p ∈ P, ‖c p x‖ ^ (2 * (W / wt p)))) + ε • U.α)
+      U.IsEffective ((W * (1 + E)) • ψ - (fun x => Real.log (∑ p ∈ P, ‖c p x‖ ^ (2 * (W / wt p)))) + ε • U.α)
 
 def IdealIsHomogeneousCondition : Prop := ∀ (E : ℕ) (X ι : Type) [TopologicalSpace X] (U : SpaceMvPolynomialIsCoveringMapOnData X 1) (ψ : X → ℝ) (c : ι → X → ℂ)
   (wt : ι → ℕ), U.IsConnectedCondition → (∀ p, U.MvPolynomialEvalCondition_3 (c p)) → ValuationFrameCondition U ψ c wt E → U.Le ψ 0 →
@@ -60,11 +60,11 @@ def DetConditionCondition : Prop := DegreeMvPolynomialCondition → MvPolynomial
 
 def ModelConditionCondition_21 : Prop := ModelCondition → DegreeMvPolynomialCondition → IsAdmissibleIsIntegrallyClosed → TopologicalSpaceCondition_4
 
-def ContainsSpecialLinearCondition_6 : Prop := ModelCondition → DegreeMvPolynomialCondition → ContainsSpecialLinearImpl
+def ContainsSpecialLinearCondition_6 : Prop := ModelCondition → DegreeMvPolynomialCondition → SliceGrowthCriterion
 
 def ModelConditionCondition_90 : Prop := ModelCondition → IdealIsHomogeneousCondition
 
-def ContainsSpecialLinearCondition_16 : Prop := ModelCondition → DegreeMvPolynomialCondition → TopologicalSpaceCondition_4 → ContainsSpecialLinearImpl → IdealIsHomogeneousCondition → TopologicalSpaceEvalIdentity
+def ContainsSpecialLinearCondition_16 : Prop := ModelCondition → DegreeMvPolynomialCondition → TopologicalSpaceCondition_4 → SliceGrowthCriterion → IdealIsHomogeneousCondition → TopologicalSpaceEvalIdentity
 
 structure BirationalData : Prop where
   factorialInProof_13 : ArithmeticGeneratorsCondition_27

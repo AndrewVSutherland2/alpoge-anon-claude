@@ -67,7 +67,7 @@ theorem rangeIdentity_99 (γ : ℕ → ℕ → ℝ) (u v a b : ℝ) :
         rw [sum_mul, sum_mul]
 
 theorem coeffEqZero_57 {γ : ℕ → ℕ → ℝ} {W : ℕ} (h : ArithmeticDeductionCondition γ W) {k l : ℕ}
-    (existsDenCast : W < 12 * k + 18 * l) (u v : ℝ) : coeffImpl γ k l u v = 0 := by
+    (argumentInProof_398 : W < 12 * k + 18 * l) (u v : ℝ) : coeffImpl γ k l u v = 0 := by
   unfold coeffImpl
   refine sum_eq_zero fun i _ => sum_eq_zero fun j _ => ?_
   by_cases hγ : γ i j = 0
@@ -142,13 +142,13 @@ theorem coeffSupportCard_2 {γ : ℕ → ℕ → ℝ} {W N : ℕ} (h : Arithmeti
   have hL0Impl : 0 ≤ L := by linarith
   have hB := supportCardNonneg γ
   have hR : 0 ≤ supportCard γ * K ^ 7 * L ^ 3 * |t| ^ N * s ^ (W - 12 * N) := by positivity
-  by_cases existsDenCast : k + l < N
-  · simp only [existsDenCast, ↓reduceIte]
+  by_cases argumentInProof_398 : k + l < N
+  · simp only [argumentInProof_398, ↓reduceIte]
     have hz : coeffImpl γ k l u v * t ^ k * (m * t) ^ l -
         coeffImpl γ k l u v * m ^ l * t ^ (k + l) = 0 := by ring
     rw [hz, abs_zero]
     exact hR
-  simp only [existsDenCast, ↓reduceIte, sub_zero]
+  simp only [argumentInProof_398, ↓reduceIte, sub_zero]
   by_cases hw : W < 12 * k + 18 * l
   · rw [coeffEqZero_57 h hw, zero_mul, zero_mul, abs_zero]
     exact hR

@@ -4,8 +4,8 @@ public import P.ResidueBoxFamilies.RampProfiles.NeZeroMatrixSubringBoxData
 public import P.ResidueBoxFamilies.RampProfiles.ThinNEq
 public import P.ResidueBoxFamilies.RampProfiles.AddBoundThinThinData
 public import P.ResidueBoxFamilies.RampProfiles.Quantitative
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition2
+public import P.ResidueBoxFamilies.RampProfiles.ExistsApproximant
+public import P.ResidueBoxFamilies.RampProfiles.ExistsCoefficientNetWithTransfer
 public import P.ResidueBoxFamilies.RationalPointProperty.AddRightEmbeddingValRev
 import P.ResidueBoxFamilies.UniformVariables.ActGt
 import P.Framework.SubmoduleSystems.CAT0Geometry.TendstoLimUnderEqGe2
@@ -14,7 +14,7 @@ import P.GaloisReductionEstimates.EquivariantFamilies.SubmoduleMatrix2
 import P.GaloisReductionEstimates.PrimeDigitCones.LocLocGt
 import P.GaloisReductionEstimates.EquivariantFamilies.YIdentity
 import P.Framework.GaussianModelRealization.PartitionPaths.IsUniformLocalComp
-import P.Framework.GaussianModelRealization.PartitionPaths.ProductSubmodules
+import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 import P.Framework.PointHyperplaneModels.EmbeddingsAndLimits.Setoid
 
 @[expose] public section
@@ -31,7 +31,7 @@ open Classical
 
 variable {w : ZeroFreeHalfPlane.PairMemDomUpperData}
 
-def matrixInProof_789 {G : Type} {κ r : ℕ} (𝓔 : Finset (matrixInProof_2 κ r → ℤ)) (N : ℕ) (γ : G → CoeffEvalCondition 𝓔 N) : ArtinLSeriesCarrier_2 G κ r → ℤ :=
+def matrixInProof_789 {G : Type} {κ r : ℕ} (𝓔 : Finset (matrixInProof_2 κ r → ℤ)) (N : ℕ) (γ : G → CoeffEvalCondition 𝓔 N) : CoeffIndex G κ r → ℤ :=
   fun α => matrixInProof_47 𝓔 N (γ α.1.1) (α.1.2, α.2)
 
 theorem cardLeIcc {κ r : ℕ} (𝓔 : Finset (matrixInProof_2 κ r → ℤ)) (N : ℕ) [NeZero N] (b : ℕ)
@@ -96,16 +96,16 @@ theorem spanIdentity_90 {κ ι : Type} [Fintype κ] {Γ : κ → Type} {Z : ∀ 
 theorem matrixFam_2 {G : Type} [Fintype G] [DecidableEq G] {κ r : ℕ} (𝓔 : Finset (matrixInProof_2 κ r → ℤ)) (N : ℕ)
     [NeZero N] (hinj : Function.Injective (matrixInProof_47 𝓔 N)) (v : SpecAlgebraicClosureCarrier) (ρ : ℝ≥0) :
     CondSuccCondition (ShiftedCoefficientFamilies.famInProof_19 (w := w) r v ρ (matrixInProof_789 (G := G) 𝓔 N))
-      (FamImpl.productSubmodules fun _ : G => FamilyOperations.distDistBound ρ id (famInProof (w := w) r v (matrixInProof_47 𝓔 N))) 0 := by
+      (FamImpl.pi fun _ : G => FamilyOperations.distDistBound ρ id (famInProof (w := w) r v (matrixInProof_47 𝓔 N))) 0 := by
   intro X hX
   refine (dist_eq_zero.2 ?_).le
   obtain ⟨hGDivisibility, hI⟩ := (iffCardSubmoduleIndep (E := fun g o => X o g)).1 hX
   have hL : ∀ g, Loc (fun o => X o g) := fun g => (hGDivisibility g).1
-  have mulLeAdd : ∀ i, entropyFiltration w.A.toGaussianGeometry (fun o => artinLSeriesFilter_3 v i (matrixInProof_789 (G := G) 𝓔 N (X o))) =
-      boxSum Finset.univ fun g => entropyFiltration w.A.toGaussianGeometry fun o => artinLSeriesFilter_3 v i (matrixInProof_47 𝓔 N (X o g)) := by
+  have mulLeAdd : ∀ i, entropyFiltration w.A.toGaussianGeometry (fun o => truncatedShift v i (matrixInProof_789 (G := G) 𝓔 N (X o))) =
+      boxSum Finset.univ fun g => entropyFiltration w.A.toGaussianGeometry fun o => truncatedShift v i (matrixInProof_47 𝓔 N (X o g)) := by
     intro i
     refine Eq.trans ?_
-      (spanIdentity_11 w.A (locLocGt hI fun _ x => artinLSeriesFilter_3 v i (matrixInProof_47 𝓔 N x)) fun g => locGt_7 (hL g) _).symm
+      (spanIdentity_11 w.A (locLocGt hI fun _ x => truncatedShift v i (matrixInProof_47 𝓔 N x)) fun g => locGt_7 (hL g) _).symm
     refine leAntisymmSetoidBoundEq ?_ ?_
     · intro o o' e
       funext p
@@ -126,26 +126,26 @@ theorem matrixFam_2 {G : Type} [Fintype G] [DecidableEq G] {κ r : ℕ} (𝓔 : 
         exact congrFun e ((g, p.1), p.2)
     rw [e]
     exact (spanIdentity_11 w.A hI hL).symm
-  have hmem : ∀ g i, (entropyFiltration w.A.toGaussianGeometry fun o => artinLSeriesFilter_3 v i (matrixInProof_47 𝓔 N (X o g))) ∈
-      submoduleMatrix_14 w.A (fun o => X o g) := fun g i => submoduleMatrixMembership_9 (hL g) (fun x => artinLSeriesFilter_3 v i (matrixInProof_47 𝓔 N x))
-  have hA : ∀ g, (boxSum (Finset.range r) fun i => entropyFiltration w.A.toGaussianGeometry fun o => artinLSeriesFilter_3 v i (matrixInProof_47 𝓔 N (X o g))) ∈
+  have hmem : ∀ g i, (entropyFiltration w.A.toGaussianGeometry fun o => truncatedShift v i (matrixInProof_47 𝓔 N (X o g))) ∈
+      submoduleMatrix_14 w.A (fun o => X o g) := fun g i => submoduleMatrixMembership_9 (hL g) (fun x => truncatedShift v i (matrixInProof_47 𝓔 N x))
+  have hA : ∀ g, (boxSum (Finset.range r) fun i => entropyFiltration w.A.toGaussianGeometry fun o => truncatedShift v i (matrixInProof_47 𝓔 N (X o g))) ∈
       submoduleMatrix_14 w.A (fun o => X o g) := fun g => foldrMemSubmoduleMatrix _ _ _ fun i => hmem g i
   have hB : ∀ g, (ρ • entropyFiltration w.A.toGaussianGeometry fun o => id (X o g)) ∈ submoduleMatrix_14 w.A (fun o => X o g) :=
     fun g => (submoduleMatrix_19 w.A _).smul ρ _ (submoduleMatrixMembership_9 (hL g) id)
-  have e1 : (boxSum (Finset.range r) fun i => entropyFiltration w.A.toGaussianGeometry fun o => artinLSeriesFilter_3 v i (matrixInProof_789 (G := G) 𝓔 N (X o))) =
+  have e1 : (boxSum (Finset.range r) fun i => entropyFiltration w.A.toGaussianGeometry fun o => truncatedShift v i (matrixInProof_789 (G := G) 𝓔 N (X o))) =
       boxSum Finset.univ fun g => boxSum (Finset.range r) fun i =>
-        entropyFiltration w.A.toGaussianGeometry fun o => artinLSeriesFilter_3 v i (matrixInProof_47 𝓔 N (X o g)) := by
-    rw [show (fun i => entropyFiltration w.A.toGaussianGeometry fun o => artinLSeriesFilter_3 v i (matrixInProof_789 (G := G) 𝓔 N (X o))) =
-      fun i => boxSum Finset.univ fun g => entropyFiltration w.A.toGaussianGeometry fun o => artinLSeriesFilter_3 v i (matrixInProof_47 𝓔 N (X o g)) from funext mulLeAdd]
+        entropyFiltration w.A.toGaussianGeometry fun o => truncatedShift v i (matrixInProof_47 𝓔 N (X o g)) := by
+    rw [show (fun i => entropyFiltration w.A.toGaussianGeometry fun o => truncatedShift v i (matrixInProof_789 (G := G) 𝓔 N (X o))) =
+      fun i => boxSum Finset.univ fun g => entropyFiltration w.A.toGaussianGeometry fun o => truncatedShift v i (matrixInProof_47 𝓔 N (X o g)) from funext mulLeAdd]
     exact (spanIdentity_90 hI (Finset.range r).toList
-      (fun g i => entropyFiltration w.A.toGaussianGeometry fun o => artinLSeriesFilter_3 v i (matrixInProof_47 𝓔 N (X o g))) hmem).symm
+      (fun g i => entropyFiltration w.A.toGaussianGeometry fun o => truncatedShift v i (matrixInProof_47 𝓔 N (X o g))) hmem).symm
   have e2 : ρ • entropyFiltration w.A.toGaussianGeometry (fun o => matrixInProof_789 (G := G) 𝓔 N (X o)) =
       boxSum Finset.univ fun g => ρ • entropyFiltration w.A.toGaussianGeometry fun o => id (X o g) := by
     rw [hMonoIdentity_9, ZeroFreeHalfPlane.spanIdentity_3]
-  show (boxSum (Finset.range r) fun i => entropyFiltration w.A.toGaussianGeometry fun o => artinLSeriesFilter_3 v i (matrixInProof_789 (G := G) 𝓔 N (X o))) ⊞₂
+  show (boxSum (Finset.range r) fun i => entropyFiltration w.A.toGaussianGeometry fun o => truncatedShift v i (matrixInProof_789 (G := G) 𝓔 N (X o))) ⊞₂
       ρ • entropyFiltration w.A.toGaussianGeometry (fun o => matrixInProof_789 (G := G) 𝓔 N (X o)) =
     boxSum Finset.univ fun g => (boxSum (Finset.range r) fun i =>
-      entropyFiltration w.A.toGaussianGeometry fun o => artinLSeriesFilter_3 v i (matrixInProof_47 𝓔 N (X o g))) ⊞₂ ρ • entropyFiltration w.A.toGaussianGeometry fun o => id (X o g)
+      entropyFiltration w.A.toGaussianGeometry fun o => truncatedShift v i (matrixInProof_47 𝓔 N (X o g))) ⊞₂ ρ • entropyFiltration w.A.toGaussianGeometry fun o => id (X o g)
   rw [e1, e2]
   exact (distIdentity_18 w.A hI hA hB).2
 
@@ -153,28 +153,28 @@ theorem zMod_124 {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFamilyE
     {κ r : ℕ} (𝓔 : Finset (matrixInProof_2 κ r → ℤ)) (N : ℕ) [NeZero N] (B Θ : ℝ) (hinj : Function.Injective (matrixInProof_47 𝓔 N))
     (hB : ∀ x α, |(matrixInProof_47 𝓔 N x α : ℝ)| ≤ B) {q q' : ℕ} [NeZero q] [NeZero q'] (hq' : B * sc.T ^ 4 ≤ q')
     (realInProof_54 : (q' : ℝ) ≤ q) (logInProof_150 : Real.log q ≤ Θ) (hΘ : 100 ≤ Θ) (ρ₀ : ℕ) (hρ : (ρ₀ : ℝ) ≤ Θ) (hr : (r : ℝ) + ρ₀ ≤ sc.T)
-    (hM : (Fintype.card (ArtinLSeriesCarrier_2 G κ r) : ℝ) * (2 * Θ) ≤ sc.T ^ (1 / 1000 : ℝ))
-    (Y : FamImpl w (Box fun _ : ArtinLSeriesCarrier_2 G κ r => q)) :
-    Le (zMod_51 (G := G) 𝓔 N) (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : ArtinLSeriesCarrier_2 G κ r => q') v (ρ₀ : ℝ≥0) Y)
-      (FamImpl.productSubmodules fun _ : G => FamilyOperations.distDistBound (ρ₀ : ℝ≥0) id (famInProof (w := w) r v (matrixInProof_47 𝓔 N))) (ResidueFamilyEstimates.oneInProof sc 5) := by
+    (hM : (Fintype.card (CoeffIndex G κ r) : ℝ) * (2 * Θ) ≤ sc.T ^ (1 / 1000 : ℝ))
+    (Y : FamImpl w (Box fun _ : CoeffIndex G κ r => q)) :
+    Le (zMod_51 (G := G) 𝓔 N) (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : CoeffIndex G κ r => q') v (ρ₀ : ℝ≥0) Y)
+      (FamImpl.pi fun _ : G => FamilyOperations.distDistBound (ρ₀ : ℝ≥0) id (famInProof (w := w) r v (matrixInProof_47 𝓔 N))) (ResidueFamilyEstimates.oneInProof sc 5) := by
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := le_trans (one_le_pow₀ (by norm_num : (1 : ℝ) ≤ 10)) hscImpl.1
   have hT0Impl : (0 : ℝ) ≤ sc.T := by linarith
   have hq1Impl : (1 : ℝ) ≤ q := by exact_mod_cast Nat.one_le_iff_ne_zero.2 (NeZero.ne q)
   have hOneLeIffNeZeroIdentity_2 : (1 : ℝ) ≤ q' := by exact_mod_cast Nat.one_le_iff_ne_zero.2 (NeZero.ne q')
-  have hLogLePow_14 : (Fintype.card (ArtinLSeriesCarrier_2 G κ r) : ℝ) * (2 * Θ) ≤ sc.T ^ (1 / 100 : ℝ) :=
+  have hLogLePow_14 : (Fintype.card (CoeffIndex G κ r) : ℝ) * (2 * Θ) ≤ sc.T ^ (1 / 100 : ℝ) :=
     hM.trans (Real.rpow_le_rpow_of_exponent_le coefficientNormInProof (by norm_num))
-  have supportInProof_11 : ∀ (γ : G → CoeffEvalCondition 𝓔 N) (α : ArtinLSeriesCarrier_2 G κ r), (|matrixInProof_789 𝓔 N γ α| : ℝ) * sc.T ^ 4 ≤ q' := by
+  have supportInProof_11 : ∀ (γ : G → CoeffEvalCondition 𝓔 N) (α : CoeffIndex G κ r), (|matrixInProof_789 𝓔 N γ α| : ℝ) * sc.T ^ 4 ≤ q' := by
     intro γ α
     have h1 : |((matrixInProof_789 𝓔 N γ α : ℤ) : ℝ)| ≤ B := hB _ _
     calc (|matrixInProof_789 𝓔 N γ α| : ℝ) * sc.T ^ 4 ≤ B * sc.T ^ 4 :=
           mul_le_mul_of_nonneg_right (by simpa only [Int.cast_abs] using h1) (by positivity)
       _ ≤ q' := hq'
   have hLogEqLogNatCastNonneg_5 : Real.log q' ≤ Θ := (Real.log_le_log (by linarith) realInProof_54).trans logInProof_150
-  have hqqImpl : Real.log (∏ _α : ArtinLSeriesCarrier_2 G κ r, (q : ℝ)) + Real.log (∏ _α : ArtinLSeriesCarrier_2 G κ r, (q' : ℝ)) ≤
+  have hqqImpl : Real.log (∏ _α : CoeffIndex G κ r, (q : ℝ)) + Real.log (∏ _α : CoeffIndex G κ r, (q' : ℝ)) ≤
       sc.T ^ (1 / 100 : ℝ) := by
     simp only [Finset.prod_const, Finset.card_univ, Real.log_pow]
-    have h1 := mul_le_mul_of_nonneg_left logInProof_150 (Nat.cast_nonneg (Fintype.card (ArtinLSeriesCarrier_2 G κ r)) : (0 : ℝ) ≤ _)
-    have h2 := mul_le_mul_of_nonneg_left hLogEqLogNatCastNonneg_5 (Nat.cast_nonneg (Fintype.card (ArtinLSeriesCarrier_2 G κ r)) : (0 : ℝ) ≤ _)
+    have h1 := mul_le_mul_of_nonneg_left logInProof_150 (Nat.cast_nonneg (Fintype.card (CoeffIndex G κ r)) : (0 : ℝ) ≤ _)
+    have h2 := mul_le_mul_of_nonneg_left hLogEqLogNatCastNonneg_5 (Nat.cast_nonneg (Fintype.card (CoeffIndex G κ r)) : (0 : ℝ) ≤ _)
     nlinarith
   obtain ⟨b, hb, hbq⟩ : ∃ b : ℕ, (∀ x α, |matrixInProof_47 𝓔 N x α| ≤ (b : ℤ)) ∧ (b : ℝ) ≤ q := by
     refine ⟨⌊B⌋.toNat, fun x α => ?_, ?_⟩
@@ -192,8 +192,8 @@ theorem zMod_124 {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFamilyE
       · have h4 : B ≤ B * sc.T ^ 4 := le_mul_of_one_le_right (le_of_lt (not_le.1 hB0)) (one_le_pow₀ coefficientNormInProof)
         linarith
   have hcard := cardLeIcc 𝓔 N b hinj hb
-  have hCardIdentity_178 : (Fintype.card (ArtinLSeriesCarrier_2 G κ r) : ℝ) = (Fintype.card (matrixInProof_2 κ r) * Fintype.card G : ℕ) := by
-    simp only [ArtinLSeriesCarrier_2, matrixInProof_2, Fintype.card_prod, Fintype.card_fin]
+  have hCardIdentity_178 : (Fintype.card (CoeffIndex G κ r) : ℝ) = (Fintype.card (matrixInProof_2 κ r) * Fintype.card G : ℕ) := by
+    simp only [CoeffIndex, matrixInProof_2, Fintype.card_prod, Fintype.card_fin]
     push_cast
     ring
   have hLogIdentity_5 : Real.log (3 * q) ≤ 2 * Θ := by
@@ -216,11 +216,11 @@ theorem zMod_124 {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFamilyE
             ≤ Real.log ((3 * q : ℝ) ^ (Fintype.card (matrixInProof_2 κ r) * Fintype.card G)) :=
             Real.log_le_log (by exact_mod_cast hpos) hpowImpl
         _ = ((Fintype.card (matrixInProof_2 κ r) * Fintype.card G : ℕ) : ℝ) * Real.log (3 * q) := Real.log_pow _ _
-        _ ≤ (Fintype.card (ArtinLSeriesCarrier_2 G κ r) : ℝ) * (2 * Θ) := by
+        _ ≤ (Fintype.card (CoeffIndex G κ r) : ℝ) * (2 * Θ) := by
             rw [hCardIdentity_178]
             exact mul_le_mul_of_nonneg_left hLogIdentity_5 (Nat.cast_nonneg _)
         _ ≤ _ := hLogLePow_14
-  have hnm : (Fintype.card (ArtinLSeriesCarrier_2 G κ r) : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ) :=
+  have hnm : (Fintype.card (CoeffIndex G κ r) : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ) :=
     le_trans (le_mul_of_one_le_right (Nat.cast_nonneg _) (by linarith)) hM
   have hLe := ShiftedCoefficientFamilies.zModGt_36 (Φ := G × Fin κ) (r := r) (q := fun _ => q) (q' := fun _ => q')
     (Γ := G → CoeffEvalCondition 𝓔 N) hscImpl v (ρ₀ : ℝ≥0) (by exact_mod_cast hr) Y (matrixInProof_789 𝓔 N) supportInProof_11 hqqImpl hΓ hnm

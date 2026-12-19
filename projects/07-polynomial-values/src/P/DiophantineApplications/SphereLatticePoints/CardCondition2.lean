@@ -71,7 +71,7 @@ private theorem imageLeSqrt (n : ℕ) : (imageInProof_19 n).card ≤ (4 * Nat.sq
       congr 1
       omega
 
-private theorem derivIdealSheafIterate_pow_le (n : ℕ) (hn : 1 ≤ n) : (4 * Nat.sqrt n + 1) ^ 4 ≤ 625 * n ^ 2 := by
+private theorem four_mul_sqrt_add_one_pow_four_le (n : ℕ) (hn : 1 ≤ n) : (4 * Nat.sqrt n + 1) ^ 4 ≤ 625 * n ^ 2 := by
   have h1 : 1 ≤ Nat.sqrt n := Nat.le_sqrt.2 (by simpa using hn)
   have h2 : Nat.sqrt n * Nat.sqrt n ≤ n := Nat.sqrt_le n
   have h3 : (4 * Nat.sqrt n + 1) ^ 2 ≤ 25 * n := by nlinarith
@@ -91,7 +91,7 @@ theorem cardCondition_45 : CardCondition_45 := by
     calc (piFinsetIcc_2 4 n).card ^ 4 = ((piFinsetIcc_2 4 n).card ^ 2) ^ 2 := by ring
       _ ≤ _ := hcs
       _ ≤ 625 * n ^ 2 * ∑ v ∈ imageInProof_19 n, piFinsetFilter n v ^ 2 :=
-        Nat.mul_le_mul_right _ ((imageLeSqrt n).trans (derivIdealSheafIterate_pow_le n hn))
+        Nat.mul_le_mul_right _ ((imageLeSqrt n).trans (four_mul_sqrt_add_one_pow_four_le n hn))
   rw [imageIdentity_12]
   exact_mod_cast hnatImpl
 

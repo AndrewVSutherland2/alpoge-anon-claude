@@ -98,7 +98,7 @@ theorem pderivGt (h0 : submoduleField) (h1 : PolynomialMonicCondition) (n1 : sub
   obtain ⟨Q, hQ⟩ : ∃ Q : ℕ → ℕ, Q = fun x => (60 * R x * (Fintype.card ι ^ 3 * x) + 1) * N' x := ⟨_, rfl⟩
   obtain ⟨Y, hY⟩ : ∃ Y : ℕ → ℕ, Y = fun x => R x * N' x * Q x ^ Fintype.card ι + η x := ⟨_, rfl⟩
   obtain ⟨c, hc⟩ := HFCondition.isNonarchimedeanIff (f := fun x => (Y x + 1) ^ c₃ + Y x) (by subst hY hQ hN hR hη; fun_prop)
-  refine ⟨c, fun E J θ g k _ X v T SubalgebraMatrixCondition_3 existsCastSubmatrix hE dX hJImpl A0Impl hX hvImpl lo G => ValuationSubmonoidCondition.mono ?_ (hc X ((Nat.cast_nonneg _).trans dX))⟩
+  refine ⟨c, fun E J θ g k _ X v T SubalgebraMatrixCondition_3 argumentInProof_466 hE dX hJImpl A0Impl hX hvImpl lo G => ValuationSubmonoidCondition.mono ?_ (hc X ((Nat.cast_nonneg _).trans dX))⟩
   have minInProof := Nat.le_ceil X
   replace hη := congrFun hη ⌈X⌉₊
   replace hR := congrFun hR ⌈X⌉₊
@@ -118,7 +118,7 @@ theorem pderivGt (h0 : submoduleField) (h1 : PolynomialMonicCondition) (n1 : sub
   have LatticeSubmoduleCondition : 0 < Q := hQ ▸ by positivity
   have p0 : ∀ {P}, AlgImpl (isAlgClosedIsLocalRing E θ M P) → 0 ≤ sInfAlg (isAlgClosedIsLocalRing E θ M P) := fun ⟨t, h⟩ =>
     ((h0.1 _ _).1 t h).2.trans_eq ((h0.1 _ _).1 t h).1.symm
-  obtain ⟨𝒜, a1, a2, a3⟩ := n1 E J θ g T SubalgebraMatrixCondition_3 existsCastSubmatrix A0Impl
+  obtain ⟨𝒜, a1, a2, a3⟩ := n1 E J θ g T SubalgebraMatrixCondition_3 argumentInProof_466 A0Impl
   have hC : c₁ * (sInfAlg (isAlgClosedIsLocalRing E θ M 0) + 1) ≤ A * (x + 1) :=
     mul_le_mul hA (by linarith) (by linarith [p0 A0Impl]) (Nat.cast_nonneg _)
   have C0 : (0 : ℝ) ≤ A * (x + 1) := by positivity
@@ -126,7 +126,7 @@ theorem pderivGt (h0 : submoduleField) (h1 : PolynomialMonicCondition) (n1 : sub
   replace hη : (η : ℝ) = 1 + 2 * (A * (x + 1)) + x := by exact_mod_cast hη
   obtain ⟨B, subIsSymm, hB⟩ := n2Impl 𝒜 (fun P => sInfAlg (isAlgClosedIsLocalRing E θ M P)) _ (fun P => p0 ((a1 _).1 P.2)) fun P P' =>
     ((a3 _ P.2).2 _ P'.2).trans hC
-  have weierstrassPIdentity : ∀ (l : ι → ℤ) y, B ⟨toSubmoduleInProof l, a2 l⟩ y = 0 := fun l y => by
+  have argumentInProof_523 : ∀ (l : ι → ℤ) y, B ⟨toSubmoduleInProof l, a2 l⟩ y = 0 := fun l y => by
     suffices B ⟨toSubmoduleInProof l, a2 l⟩ ⟨toSubmoduleInProof l, a2 l⟩ = 0 by simpa [this] using rangeBound_2 subIsSymm (fun x => (hB x).1) ⟨toSubmoduleInProof l, a2 l⟩ y
     refine ((hB _).1.eq_or_lt.resolve_right fun h => ?_).symm
     obtain ⟨t, ht⟩ := exists_nat_gt (η / B ⟨toSubmoduleInProof l, a2 l⟩ ⟨toSubmoduleInProof l, a2 l⟩)
@@ -146,7 +146,7 @@ theorem pderivGt (h0 : submoduleField) (h1 : PolynomialMonicCondition) (n1 : sub
     ⟨Fintype.linearCombination ℤ fun j => ⟨vᵀ j, (a1 _).2 (hvImpl j).1⟩, fun n => funext fun i => by
       simp [Fintype.linearCombination_apply, mulVec, dotProduct, toSubmoduleInProof, mul_comm]⟩
   have tor : ∀ n (e : ℕ) a, 0 < e → e • (v *ᵥ toSubmoduleInProof n) = toSubmoduleInProof a → √(B (φ n) (φ n)) = 0 := fun n e a e0 h => by
-    have := weierstrassPIdentity a (φ n)
+    have := argumentInProof_523 a (φ n)
     rw [show (⟨toSubmoduleInProof a, a2 a⟩ : 𝒜) = e • φ n from Subtype.ext (h.symm.trans (by rw [← hφ]; rfl)), map_nsmul, LinearMap.smul_apply,
       smul_eq_zero] at this
     rw [this.resolve_left e0.ne', Real.sqrt_zero]
@@ -189,7 +189,7 @@ theorem pderivGt (h0 : submoduleField) (h1 : PolynomialMonicCondition) (n1 : sub
       refine ((a3 _ (Subtype.prop _)).1 N inlInr_2 ((hN ▸ dvd_mul_right _ _).trans sumSubDistribSubEqAddNegGt)).imp_right fun h => h.trans ?_
       have b1Impl := (abs_le.1 (hB (t • N' • (q • φ n + ⟨toSubmoduleInProof l, a2 l⟩))).2).1
       generalize sInfAlg (isAlgClosedIsLocalRing E θ M (Subtype.val _)) = z at b1Impl ⊢
-      simp only [map_smul, map_nsmul, map_add, LinearMap.smul_apply, LinearMap.add_apply, weierstrassPIdentity, subIsSymm _ ⟨toSubmoduleInProof l, _⟩,
+      simp only [map_smul, map_nsmul, map_add, LinearMap.smul_apply, LinearMap.add_apply, argumentInProof_523, subIsSymm _ ⟨toSubmoduleInProof l, _⟩,
         nsmul_eq_mul, Rat.smul_def, add_zero, mul_zero] at b1Impl
       have b2Impl : |(t : ℝ)| * N' * q ≤ Y := by
         exact_mod_cast (show |t| * N' * q ≤ R * N' * (Q ^ Fintype.card ι : ℕ) by gcongr).trans (by exact_mod_cast hY ▸ Nat.le_add_right _ _)
@@ -206,7 +206,7 @@ theorem pderivGt (h0 : submoduleField) (h1 : PolynomialMonicCondition) (n1 : sub
       have := Real.log_nonneg (show (1 : ℝ) ≤ R + 1 by simp)
       gcongr
       exact_mod_cast dX.trans minInProof
-  clear n1 q2Impl a3 hR hN hQ lo G p0 weierstrassPIdentity
+  clear n1 q2Impl a3 hR hN hQ lo G p0 argumentInProof_523
   have mvPolynomialInProof_12 : (η : ℝ) ≤ Y := by exact_mod_cast hY ▸ Nat.le_add_left _ _
   rintro n ⟨e, a, e0, he⟩
   refine (rel (fun n => √(B (φ n) (φ n))) Y (by linarith) (fun a b => ?_) (fun t a => ?_) (fun j => ?_)

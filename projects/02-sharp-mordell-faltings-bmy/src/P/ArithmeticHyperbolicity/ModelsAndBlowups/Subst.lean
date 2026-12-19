@@ -133,7 +133,7 @@ theorem DominatesImpl.dominatesInProof_3 [Finite κ] [Nonempty κ] {g : κ → K
   intro O hO
   obtain ⟨j, hj⟩ := Finite.exists_max fun i => O.valuation (g i)
   refine ⟨j, not_lt.1 fun hlt => ?_⟩
-  have rEqZero : O.valuation f ≠ 0 := (lt_of_le_of_lt zero_le hlt).ne'
+  have argumentInProof_438 : O.valuation f ≠ 0 := (lt_of_le_of_lt zero_le hlt).ne'
   have htermImpl : ∀ r ∈ Finset.range d, O.valuation (aeval g (H r) * f ^ r) < O.valuation f ^ d := by
     intro r hr
     rw [Finset.mem_range] at hr
@@ -143,13 +143,13 @@ theorem DominatesImpl.dominatesInProof_3 [Finite κ] [Nonempty κ] {g : κ → K
           gcongr
           exact SubNeZeroOfLtIInfValuationSubringTheory.aevalLeMax O hO hj (hH r hr)
       _ < O.valuation f ^ (d - r) * O.valuation f ^ r := by
-          refine mul_lt_mul_of_pos_right ?_ (pow_pos (zero_lt_iff.2 rEqZero) r)
+          refine mul_lt_mul_of_pos_right ?_ (pow_pos (zero_lt_iff.2 argumentInProof_438) r)
           exact pow_lt_pow_left₀ hlt zero_le (Nat.sub_ne_zero_of_lt hr)
       _ = O.valuation f ^ d := by rw [← pow_add, Nat.sub_add_cancel hr.le]
   have hsum : O.valuation (∑ r ∈ Finset.range d, aeval g (H r) * f ^ r) < O.valuation (f ^ d) := by
-    rw [map_pow]; exact Valuation.map_sum_lt O.valuation (pow_ne_zero d rEqZero) htermImpl
+    rw [map_pow]; exact Valuation.map_sum_lt O.valuation (pow_ne_zero d argumentInProof_438) htermImpl
   have := Valuation.map_add_eq_of_lt_left O.valuation hsum
   rw [h, map_zero, map_pow] at this
-  exact pow_ne_zero d rEqZero this.symm
+  exact pow_ne_zero d argumentInProof_438 this.symm
 
 end Arithmetic.Hyperbolic

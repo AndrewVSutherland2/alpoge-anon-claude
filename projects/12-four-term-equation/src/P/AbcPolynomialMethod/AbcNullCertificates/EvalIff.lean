@@ -1,5 +1,5 @@
 import P.AbcPolynomialMethod.AbcNullCertificates.MvPolynomialMvPolynomialCondition
-import P.AbcPolynomialMethod.AllDegreesAbcConstants.SigDiff
+import P.AbcPolynomialMethod.AllDegreesAbcConstants.DegreeZeroApprox
 
 noncomputable section
 namespace Arithmetic.A
@@ -81,28 +81,28 @@ theorem powIdentity_367 (y : LtImpl r) : grpOver_2 p K r m y = X (evalIff_4 y) ^
   rw [grpOver_2, grpOver, aeval_X, aevalIdentityIdentity_51]
   rfl
 
-theorem evalIff_54 : (evalIff_4 (r := r) (m := m) LtImpl.coeffGt) ≠ evalIff_4 LtImpl.eighthPowerDifference := by
+theorem evalIff_54 : (evalIff_4 (r := r) (m := m) LtImpl.aPowerBase) ≠ evalIff_4 LtImpl.bPowerBase := by
   intro h
   have := congrArg (fun v : elimInr (arithmeticInProof_2 r m) => v.1.1) h
   simp [evalIff_4] at this
 
 theorem evalIffDvdAdd_2 {M : ℕ} {g : ℝ} {P : idealMvPowerSeries K (depInProof 2 (m + 1))} (hvImpl : P ∈ submoduleInProof_122 p K m 0 r g)
-    (hM : (M : ℝ) ≤ g * (p : ℝ) ^ m) : X (evalIff_4 LtImpl.coeffGt) ^ M ∣ ev K (depInProof 2 (m + 1)) (aevalIdentityCoeffGt p K r m) P := by
+    (hM : (M : ℝ) ≤ g * (p : ℝ) ^ m) : X (evalIff_4 LtImpl.aPowerBase) ^ M ∣ ev K (depInProof 2 (m + 1)) (aevalIdentityCoeffGt p K r m) P := by
   have h0 := submoduleIffSig.1 hvImpl 0
   have hd : asIdealEqP p (1 : Fin 2 → ℝ) (0 : ProjectiveVarietiesCondition (depInProof 2 (m + 1))) = 0 := map_zero _
   rw [depEqOne, Module.End.one_apply, hd, mul_zero, sub_zero] at h0
-  have h := coeffDvdSig (![aevalIdentityCoeffGt p K r m 1, aevalIdentity p (arithmeticInProof_2 r m) K LtImpl.coeffGt, aevalIdentity p (arithmeticInProof_2 r m) K LtImpl.aevalEqCoeff] :
+  have h := coeffDvdSig (![aevalIdentityCoeffGt p K r m 1, aevalIdentity p (arithmeticInProof_2 r m) K LtImpl.aPowerBase, aevalIdentity p (arithmeticInProof_2 r m) K LtImpl.aevalEqCoeff] :
     Pt p (Fin 3) (idealMvPowerSeries K (arithmeticInProof_2 r m))) h0 hM
   rw [(sigIdentity_7 r _ _ _).1] at h
   rw [← aevalIdentityIdentity_51 (p := p) (K := K)]
   exact h
 
 theorem evalIffDvdAdd {M : ℕ} {g : ℝ} {P : idealMvPowerSeries K (depInProof 2 (m + 1))} (hvImpl : P ∈ submoduleInProof_122 p K m 1 r g)
-    (hM : (M : ℝ) ≤ g * (p : ℝ) ^ m) : X (evalIff_4 LtImpl.eighthPowerDifference) ^ M ∣ ev K (depInProof 2 (m + 1)) (aevalIdentityCoeffGt p K r m) P := by
+    (hM : (M : ℝ) ≤ g * (p : ℝ) ^ m) : X (evalIff_4 LtImpl.bPowerBase) ^ M ∣ ev K (depInProof 2 (m + 1)) (aevalIdentityCoeffGt p K r m) P := by
   have h0 := submoduleIffSig.1 hvImpl 0
   have hd : asIdealEqP p (1 : Fin 2 → ℝ) (0 : ProjectiveVarietiesCondition (depInProof 2 (m + 1))) = 0 := map_zero _
   rw [depEqOne, Module.End.one_apply, hd, mul_zero, sub_zero] at h0
-  have h := coeffDvdSig (![aevalIdentityCoeffGt p K r m 0, aevalIdentity p (arithmeticInProof_2 r m) K LtImpl.eighthPowerDifference, aevalIdentity p (arithmeticInProof_2 r m) K LtImpl.b0Impl] :
+  have h := coeffDvdSig (![aevalIdentityCoeffGt p K r m 0, aevalIdentity p (arithmeticInProof_2 r m) K LtImpl.bPowerBase, aevalIdentity p (arithmeticInProof_2 r m) K LtImpl.b0Impl] :
     Pt p (Fin 3) (idealMvPowerSeries K (arithmeticInProof_2 r m))) h0 hM
   rw [(sigIdentity_7 r _ _ _).2] at h
   rw [← aevalIdentityIdentity_51 (p := p) (K := K)]
@@ -187,14 +187,14 @@ theorem outPrime_27 : PrimeSubfieldCondition_19 := by
     push_cast
     rw [mul_comm]
   obtain ⟨F, hF⟩ := evalIffDvdAdd_2 hv0Impl hM
-  have distCone : ∀ b ∈ F.support, p ^ m * submoduleUniv_2 r s l m ≤ b (evalIff_4 LtImpl.eighthPowerDifference) := by
+  have distCone : ∀ b ∈ F.support, p ^ m * submoduleUniv_2 r s l m ≤ b (evalIff_4 LtImpl.bPowerBase) := by
     intro b hb
-    have h := mBound_7 (evalIffDvdAdd hv1 hM) (by rw [hF]; exact finsuppMemSupport_2 (evalIff_4 LtImpl.coeffGt) _ hb)
+    have h := mBound_7 (evalIffDvdAdd hv1 hM) (by rw [hF]; exact finsuppMemSupport_2 (evalIff_4 LtImpl.aPowerBase) _ hb)
     rwa [Finsupp.add_apply, Finsupp.single_apply, if_neg evalIff_54, zero_add] at h
   obtain ⟨Pt, hEvalGtElim⟩ := SigDepTheory.powDvdA_2 distCone
   rw [hEvalGtElim] at hF
-  have hsupp : ∀ b ∈ Pt.support, Finsupp.single (evalIff_4 LtImpl.coeffGt) (p ^ m * submoduleUniv_2 r s l m) +
-      (Finsupp.single (evalIff_4 LtImpl.eighthPowerDifference) (p ^ m * submoduleUniv_2 r s l m) + b) ∈
+  have hsupp : ∀ b ∈ Pt.support, Finsupp.single (evalIff_4 LtImpl.aPowerBase) (p ^ m * submoduleUniv_2 r s l m) +
+      (Finsupp.single (evalIff_4 LtImpl.bPowerBase) (p ^ m * submoduleUniv_2 r s l m) + b) ∈
         (ev (p := p) (ArithmeticProofFramework.ResidueGeometry.PrimeFieldClosure p) (depInProof 2 (m + 1)) (aevalIdentityCoeffGt p (ArithmeticProofFramework.ResidueGeometry.PrimeFieldClosure p) r m) P).support := by
     intro b hb
     rw [hF]
@@ -202,7 +202,7 @@ theorem outPrime_27 : PrimeSubfieldCondition_19 := by
   have hB : ∀ (U : Finset (LtImpl r)) (c0 c1 : ℕ),
       WittVectorDegrees.AnalyticAtCondition (depInProof_4 p (arithmeticInProof_2 r m) (ArithmeticProofFramework.ResidueGeometry.PrimeFieldClosure p) (m + 1) U) (c0 : ℤ) m (aevalIdentityCoeffGt p (ArithmeticProofFramework.ResidueGeometry.PrimeFieldClosure p) r m 0) →
       WittVectorDegrees.AnalyticAtCondition (depInProof_4 p (arithmeticInProof_2 r m) (ArithmeticProofFramework.ResidueGeometry.PrimeFieldClosure p) (m + 1) U) (c1 : ℤ) m (aevalIdentityCoeffGt p (ArithmeticProofFramework.ResidueGeometry.PrimeFieldClosure p) r m 1) →
-      ∀ b ∈ Pt.support, valuationLtOne_2 U LtImpl.coeffGt * (submoduleUniv_2 r s l m : ℝ) + (valuationLtOne_2 U LtImpl.eighthPowerDifference * (submoduleUniv_2 r s l m : ℝ) + asIdealEqP p (valuationLtOne_2 U) b) ≤
+      ∀ b ∈ Pt.support, valuationLtOne_2 U LtImpl.aPowerBase * (submoduleUniv_2 r s l m : ℝ) + (valuationLtOne_2 U LtImpl.bPowerBase * (submoduleUniv_2 r s l m : ℝ) + asIdealEqP p (valuationLtOne_2 U) b) ≤
         ((c0 + c1 : ℕ) : ℝ) * (((8 * (m + 1) ^ 2 : ℕ) : ℝ) * ((l : ℝ) + (s : ℝ))) := by
     intro U c0 c1 h0 h1 b hb
     have h := depIffSupport.1 (addMembership_63 U c0 c1 h0 h1 hPi) _ (hsupp b hb)
@@ -211,42 +211,42 @@ theorem outPrime_27 : PrimeSubfieldCondition_19 := by
     intro x; rw [submoduleInProof_26, Nat.cast_mul]
   refine ⟨Pt, by rw [hF, powIdentity_367, powIdentity_367, mul_pow, ← pow_mul, ← pow_mul, mul_assoc], ?_, ?_, ?_, ?_, ?_⟩
   · refine depIffSupport.2 fun b hb => ?_
-    have h := hB {LtImpl.aevalEqCoeff} 1 0 ((depMemAevalIdentity _ LtImpl.coeffGt LtImpl.aevalEqCoeff).of_eqImpl (by simp)) ((depMemAevalIdentity _ LtImpl.eighthPowerDifference LtImpl.b0Impl).of_eqImpl (by simp)) b hb
-    have i1Impl : valuationLtOne_2 ({LtImpl.aevalEqCoeff} : Finset (LtImpl r)) LtImpl.coeffGt = 0 := by simp [valuationLtOne_2]
-    have i2Impl : valuationLtOne_2 ({LtImpl.aevalEqCoeff} : Finset (LtImpl r)) LtImpl.eighthPowerDifference = 0 := by simp [valuationLtOne_2]
+    have h := hB {LtImpl.aevalEqCoeff} 1 0 ((depMemAevalIdentity _ LtImpl.aPowerBase LtImpl.aevalEqCoeff).of_eqImpl (by simp)) ((depMemAevalIdentity _ LtImpl.bPowerBase LtImpl.b0Impl).of_eqImpl (by simp)) b hb
+    have i1Impl : valuationLtOne_2 ({LtImpl.aevalEqCoeff} : Finset (LtImpl r)) LtImpl.aPowerBase = 0 := by simp [valuationLtOne_2]
+    have i2Impl : valuationLtOne_2 ({LtImpl.aevalEqCoeff} : Finset (LtImpl r)) LtImpl.bPowerBase = 0 := by simp [valuationLtOne_2]
     rw [i1Impl, i2Impl] at h
     rw [eT]
     push_cast at h ⊢
     linarith
   · refine depIffSupport.2 fun b hb => ?_
-    have h := hB {LtImpl.b0Impl} 0 1 ((depMemAevalIdentity _ LtImpl.coeffGt LtImpl.aevalEqCoeff).of_eqImpl (by simp)) ((depMemAevalIdentity _ LtImpl.eighthPowerDifference LtImpl.b0Impl).of_eqImpl (by simp)) b hb
-    have i1Impl : valuationLtOne_2 ({LtImpl.b0Impl} : Finset (LtImpl r)) LtImpl.coeffGt = 0 := by simp [valuationLtOne_2]
-    have i2Impl : valuationLtOne_2 ({LtImpl.b0Impl} : Finset (LtImpl r)) LtImpl.eighthPowerDifference = 0 := by simp [valuationLtOne_2]
+    have h := hB {LtImpl.b0Impl} 0 1 ((depMemAevalIdentity _ LtImpl.aPowerBase LtImpl.aevalEqCoeff).of_eqImpl (by simp)) ((depMemAevalIdentity _ LtImpl.bPowerBase LtImpl.b0Impl).of_eqImpl (by simp)) b hb
+    have i1Impl : valuationLtOne_2 ({LtImpl.b0Impl} : Finset (LtImpl r)) LtImpl.aPowerBase = 0 := by simp [valuationLtOne_2]
+    have i2Impl : valuationLtOne_2 ({LtImpl.b0Impl} : Finset (LtImpl r)) LtImpl.bPowerBase = 0 := by simp [valuationLtOne_2]
     rw [i1Impl, i2Impl] at h
     rw [eT]
     push_cast at h ⊢
     linarith
   · refine depIffSupport.2 fun b hb => ?_
-    have h := hB {LtImpl.coeffGt} r 0 ((depMemAevalIdentity _ LtImpl.coeffGt LtImpl.aevalEqCoeff).of_eqImpl (by simp)) ((depMemAevalIdentity _ LtImpl.eighthPowerDifference LtImpl.b0Impl).of_eqImpl (by simp)) b hb
-    have i1Impl : valuationLtOne_2 ({LtImpl.coeffGt} : Finset (LtImpl r)) LtImpl.coeffGt = 1 := by simp [valuationLtOne_2]
-    have i2Impl : valuationLtOne_2 ({LtImpl.coeffGt} : Finset (LtImpl r)) LtImpl.eighthPowerDifference = 0 := by simp [valuationLtOne_2]
+    have h := hB {LtImpl.aPowerBase} r 0 ((depMemAevalIdentity _ LtImpl.aPowerBase LtImpl.aevalEqCoeff).of_eqImpl (by simp)) ((depMemAevalIdentity _ LtImpl.bPowerBase LtImpl.b0Impl).of_eqImpl (by simp)) b hb
+    have i1Impl : valuationLtOne_2 ({LtImpl.aPowerBase} : Finset (LtImpl r)) LtImpl.aPowerBase = 1 := by simp [valuationLtOne_2]
+    have i2Impl : valuationLtOne_2 ({LtImpl.aPowerBase} : Finset (LtImpl r)) LtImpl.bPowerBase = 0 := by simp [valuationLtOne_2]
     rw [i1Impl, i2Impl, ← hg] at h
     rw [eT]
     push_cast at h ⊢
     nlinarith
   · refine depIffSupport.2 fun b hb => ?_
-    have h := hB {LtImpl.eighthPowerDifference} 0 r ((depMemAevalIdentity _ LtImpl.coeffGt LtImpl.aevalEqCoeff).of_eqImpl (by simp)) ((depMemAevalIdentity _ LtImpl.eighthPowerDifference LtImpl.b0Impl).of_eqImpl (by simp)) b hb
-    have i1Impl : valuationLtOne_2 ({LtImpl.eighthPowerDifference} : Finset (LtImpl r)) LtImpl.coeffGt = 0 := by simp [valuationLtOne_2]
-    have i2Impl : valuationLtOne_2 ({LtImpl.eighthPowerDifference} : Finset (LtImpl r)) LtImpl.eighthPowerDifference = 1 := by simp [valuationLtOne_2]
+    have h := hB {LtImpl.bPowerBase} 0 r ((depMemAevalIdentity _ LtImpl.aPowerBase LtImpl.aevalEqCoeff).of_eqImpl (by simp)) ((depMemAevalIdentity _ LtImpl.bPowerBase LtImpl.b0Impl).of_eqImpl (by simp)) b hb
+    have i1Impl : valuationLtOne_2 ({LtImpl.bPowerBase} : Finset (LtImpl r)) LtImpl.aPowerBase = 0 := by simp [valuationLtOne_2]
+    have i2Impl : valuationLtOne_2 ({LtImpl.bPowerBase} : Finset (LtImpl r)) LtImpl.bPowerBase = 1 := by simp [valuationLtOne_2]
     rw [i1Impl, i2Impl, ← hg] at h
     rw [eT]
     push_cast at h ⊢
     nlinarith
   · refine depIffSupport.2 fun b hb => ?_
-    have h := hB {LtImpl.aevalEqCoeff, LtImpl.b0Impl, LtImpl.coeffGt, LtImpl.eighthPowerDifference}ᶜ 0 0 ((depMemAevalIdentity _ LtImpl.coeffGt LtImpl.aevalEqCoeff).of_eqImpl (by simp))
-      ((depMemAevalIdentity _ LtImpl.eighthPowerDifference LtImpl.b0Impl).of_eqImpl (by simp)) b hb
-    have i1Impl : valuationLtOne_2 ({LtImpl.aevalEqCoeff, LtImpl.b0Impl, LtImpl.coeffGt, LtImpl.eighthPowerDifference}ᶜ : Finset (LtImpl r)) LtImpl.coeffGt = 0 := by simp [valuationLtOne_2]
-    have i2Impl : valuationLtOne_2 ({LtImpl.aevalEqCoeff, LtImpl.b0Impl, LtImpl.coeffGt, LtImpl.eighthPowerDifference}ᶜ : Finset (LtImpl r)) LtImpl.eighthPowerDifference = 0 := by simp [valuationLtOne_2]
+    have h := hB {LtImpl.aevalEqCoeff, LtImpl.b0Impl, LtImpl.aPowerBase, LtImpl.bPowerBase}ᶜ 0 0 ((depMemAevalIdentity _ LtImpl.aPowerBase LtImpl.aevalEqCoeff).of_eqImpl (by simp))
+      ((depMemAevalIdentity _ LtImpl.bPowerBase LtImpl.b0Impl).of_eqImpl (by simp)) b hb
+    have i1Impl : valuationLtOne_2 ({LtImpl.aevalEqCoeff, LtImpl.b0Impl, LtImpl.aPowerBase, LtImpl.bPowerBase}ᶜ : Finset (LtImpl r)) LtImpl.aPowerBase = 0 := by simp [valuationLtOne_2]
+    have i2Impl : valuationLtOne_2 ({LtImpl.aevalEqCoeff, LtImpl.b0Impl, LtImpl.aPowerBase, LtImpl.bPowerBase}ᶜ : Finset (LtImpl r)) LtImpl.bPowerBase = 0 := by simp [valuationLtOne_2]
     rw [i1Impl, i2Impl] at h
     push_cast at h
     linarith

@@ -6,7 +6,7 @@ set_option autoImplicit false
 noncomputable section
 namespace MixedSiegelBounds.S
 open SiegelModularVarieties OptimalSubvarieties OptimalSubvarieties.hFMembershipIdentity
-open SiegelOptimalBounds (ContainsSpecialLinearImpl E iteratedTower Le)
+open SiegelOptimalBounds (IsLarge E iteratedTower Le)
 attribute [local irreducible] SiegelOptimalBounds.E SiegelOptimalBounds.iteratedTower
 
 section
@@ -48,18 +48,18 @@ theorem isAlgebraicMvPolynomial {M : ℕ} (h : 0 < M) : ex (1 / (2 * M ^ 2)) ∈
   exact mem_algebraicClosure_iff.2 ⟨_, (Polynomial.monic_X_pow_sub_C (1 : ℚ) (n := 2 * M ^ 2) (by positivity)).ne_zero, by
     rw [map_sub, map_pow, Polynomial.aeval_X, hζ, map_one, map_one, sub_self]⟩
 
-theorem topEqLam {R R' Q n M i x r w e c z N B : ℕ} (hR : ContainsSpecialLinearImpl R') (h : R ≤ R') (hQ : Q ≤ R') (hn : n ≤ R) (hM : M ≤ R) (hi : i ≤ R)
+theorem topEqLam {R R' Q n M i x r w e c z N B : ℕ} (hR : IsLarge R') (h : R ≤ R') (hQ : Q ≤ R') (hn : n ≤ R) (hM : M ≤ R) (hi : i ≤ R)
     (hr : r ≤ R) (hx : x ≤ r * r + 1) (he : e ≤ R') (hc : c ≤ i.factorial * (4 * M) ^ (x * i)) (hz : z = 0) (hw : w ≤ R)
     (hB : B ≤ (N + 2) ^ ((2 + e) * ((n + n) * (n + n) * ((n + n) * (n + n))))) : c * B + 1 ≤ (N + 2) ^ iteratedTower 99 R' ∧
       (w + 1) * (iteratedTower (z + 40) (R + (4 * (n * n) + 1) * 2 + 1 + z + Q) * (i ^ x * (c * B))) + 1 ≤ (N + 2) ^ iteratedTower 99 R' := by
   subst hz
   have A : ∀ {a}, a ≤ R → Le 0 R' a := fun a => .subInProof_2 (a.trans h)
-  have n0 : Le 0 R' 0 := .ackBound
-  have n1 : Le 0 R' 1 := .ackBound
-  have n2Impl : Le 0 R' 2 := .ackBound
-  have powBoundInProof_3 : Le 0 R' 4 := .ackBound
+  have n0 : Le 0 R' 0 := .of_le_65536
+  have n1 : Le 0 R' 1 := .of_le_65536
+  have n2Impl : Le 0 R' 2 := .of_le_65536
+  have powBoundInProof_3 : Le 0 R' 4 := .of_le_65536
   have ofRealIdentity : Le 2 R' x := (ad (evalGtIdentity (A hr) (A hr)) n1).lamInProof_2 hx
-  have cg : Le 6 R' c := ((evalGtIdentity (A hi).primrecGtFactorial (evalIdentity_4 (evalGtIdentity powBoundInProof_3 (A hM)) (evalGtIdentity ofRealIdentity (A hi)))).lamInProof_2 hc).mono (by norm_num)
+  have cg : Le 6 R' c := ((evalGtIdentity (A hi).factorial (evalIdentity_4 (evalGtIdentity powBoundInProof_3 (A hM)) (evalGtIdentity ofRealIdentity (A hi)))).lamInProof_2 hc).mono (by norm_num)
   have c2 := ad (A hn) (A hn)
   have ce : Le 98 R' _ := (evalGtIdentity (ad n2Impl (Le.subInProof_2 (j := 0) he)) (evalGtIdentity (evalGtIdentity c2 c2) (evalGtIdentity c2 c2))).mono (by norm_num)
   have fin : ∀ a, Le 98 R' a → a * B + 1 ≤ (N + 2) ^ iteratedTower 99 R' := fun a h =>
@@ -78,7 +78,7 @@ theorem subringMono_2 (f : SiegelOptimalBounds.subgroupRingAut) (G : DomIntegral
   obtain ⟨finiteTypeEqSpec, f1, f2, -⟩ := finiteTypeEqSpec
   have hg := (idealIdentity g M addLePow_2).good
   obtain ⟨m1, prodEqMul⟩ := (idealIdentity g M addLePow_2).pure.1.1.le
-  have hR : ContainsSpecialLinearImpl R := lv.arithmeticAllDegreesForm_3.mono (m1.trans finiteTypeEqSpec.1)
+  have hR : IsLarge R := lv.arithmeticAllDegreesForm_3.mono (m1.trans finiteTypeEqSpec.1)
   obtain ⟨e, e1, ms⟩ := ms g M addLePow_2 r R finiteTypeEqSpec
   obtain ⟨Γ, g1, hΓ⟩ := (basicInProof G l b).baseVarMemSubgroup (g := g) (r := r) lv.1 (dvd_trans ⟨2, rfl⟩ hg.maxIdentity.2.1)
   have hs := al g M addLePow_2 r 𝔲 D

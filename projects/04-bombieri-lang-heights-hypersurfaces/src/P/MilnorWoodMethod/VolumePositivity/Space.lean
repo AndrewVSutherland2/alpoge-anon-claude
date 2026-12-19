@@ -217,7 +217,7 @@ private lemma algebraMapDistinct (l : ModelCondition) {X : Type} [TopologicalSpa
     (hξ : ∀ i, MvPolynomial.eval (ξ i) U.Δ ≠ 0) (hpos : ∀ x ∈ V.Ω, ∀ i, 0 < detIdentity (U.p x - ξ i))
     (Λ : X → ℝ) (μ : ℕ) (hΛ : U.ContinuousOnClosedBallCondition Λ) (f : X → ℂ) (hf : f ∈ V.isBoundedAtImInftyGtModularForm (Λ + (μ : ℝ) • (maxBeta ξ ∘ U.p))) :
     ∃ g ∈ U.isBoundedAtImInftyGtModularForm Λ, EqOn g f V.Ω ∧ ∀ i, U.EvalCondition g (ξ i) μ := by
-  obtain ⟨hPull_16, rEqZero, C, hC⟩ := hf
+  obtain ⟨hPull_16, argumentInProof_438, C, hC⟩ := hf
   set c0 : ℝ := ∑ j, Real.log (2 * (1 + detIdentity (ξ j))) with hc0
   obtain ⟨h, hh, hVh, -⟩ := hUV.2.2.1
   have hVU : V.Ω ⊆ U.Ω := fun x hx => by rw [hVh] at hx; exact hx.1
@@ -232,7 +232,7 @@ private lemma algebraMapDistinct (l : ModelCondition) {X : Type} [TopologicalSpa
       ∀ i, maxBeta ξ (U.p x) ≤ Real.log (detIdentity (U.p x - ξ i)) + c0 :=
     fun x hx => maxBetaLeLog ξ (U.p x) (hpos x hx)
   have hfVImpl : f ∈ (V.pull id).isBoundedAtImInftyGtModularForm Λ := by
-    refine ⟨hPull_16, rEqZero, C' * Real.exp (μ * c0), fun x hx => (hbound x hx).trans ?_⟩
+    refine ⟨hPull_16, argumentInProof_438, C' * Real.exp (μ * c0), fun x hx => (hbound x hx).trans ?_⟩
     rw [mul_assoc, ← Real.exp_add]
     have h1 := mul_le_mul_of_nonneg_left (hAevalEqPow x hx).1 (Nat.cast_nonneg μ : (0 : ℝ) ≤ μ)
     exact mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 (by linarith)) hMaxEqLeMaxRight_5

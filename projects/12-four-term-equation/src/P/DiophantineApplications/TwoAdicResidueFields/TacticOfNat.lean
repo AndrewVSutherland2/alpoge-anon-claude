@@ -2,7 +2,7 @@ import P.DiophantineApplications.TwoAdicResidueFields.Spec
 
 noncomputable section
 namespace Arithmetic.TwoAdicEighthPowers
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs
 
 variable (K : Type) {F : Type} [NormedField K] [Field F] [Algebra K F]
 local notation "ι" => algebraMap K F
@@ -16,9 +16,9 @@ theorem Frame.comapIdentity_2 {D : Derivation K F F} {t : F} (Φ : Frame D t) : 
   haveI : Nonempty Φ.V := ⟨Φ.root⟩
   choose c hc using fun x => (Φ.S x).scale g
   obtain ⟨x, hx⟩ := Finite.exists_max fun x => ‖c x‖
-  refine ⟨c x, fun w hw => ?_, _, Φ.algebraicIndependentIdentity x, hc x⟩
+  refine ⟨c x, fun w hw => ?_, _, Φ.mem_gaussValuations x, hc x⟩
   obtain ⟨y, hy⟩ := Φ.gEqInl w hw
-  exact (hy _ _).1 ((hc y).le.trans (((Φ.algebraicIndependentIdentity y).1 _ _).2 (hx y)))⟩
+  exact (hy _ _).1 ((hc y).le.trans (((Φ.mem_gaussValuations y).1 _ _).2 (hx y)))⟩
 
 variable (t : F) [h : ValuationTacticClass K t]
 def isUnitIffEval (g : F) : ℝ := ‖(h.ex g).choose‖
@@ -106,11 +106,11 @@ theorem LtImpl.isUnitIffEval [IsAlgClosed K] (h2 : ‖(2 : K)‖ = 1 / 2) {g : F
   exact (h3.maxBound_2 h2).trans_lt (max_lt h1 hr)
 omit h in
 theorem mvPolynomialEqNorm_4 (h2 : ‖(2 : K)‖ = 1 / 2) {c : K} (hc : c ^ 16 = 2) (m : ℕ) (q : ℝ) (hq : q = m / 16) :
-    mvPolynomialInProof_3 q = ‖c ^ m‖ := by
+    twoPowNeg q = ‖c ^ m‖ := by
   have e : ‖c‖ = (2 : ℝ) ^ (-(1 / 16 : ℝ)) := by
     refine (pow_left_inj₀ (norm_nonneg _) (by positivity) (by norm_num : 16 ≠ 0)).1 ?_
     rw [← norm_pow, hc, h2, ← Real.rpow_natCast, ← Real.rpow_mul (by norm_num)]; norm_num
-  rw [norm_pow, e, ← Real.rpow_natCast, ← Real.rpow_mul (by norm_num), mvPolynomialInProof_3, hq]; congr 1; ring
+  rw [norm_pow, e, ← Real.rpow_natCast, ← Real.rpow_mul (by norm_num), twoPowNeg, hq]; congr 1; ring
 
 theorem ad {f g : F} {r : ℝ} (a : isUnitIffEval K t f ≤ r) (b : isUnitIffEval K t g ≤ r) : isUnitIffEval K t (f + g) ≤ r := (maxBound_6 f g).trans (max_le a b)
 theorem addLtR {f g : F} {r : ℝ} (a : isUnitIffEval K t f < r) (b : isUnitIffEval K t g < r) : isUnitIffEval K t (f + g) < r :=
@@ -147,7 +147,7 @@ theorem placeMax.c (c : K) : ι c ∈ placeMax K t 0 := fun u hu => by
   · have a := hu.1 (ι c); have b := hu.2 c
     obtain ⟨x, hx⟩ := WithZero.ne_zero_iff_exists.1 e
     rw [← hx] at a b ⊢
-    simp [logLeNatAbs, primrecSucc] at a b
+    simp [logSize, ord] at a b
     have : x = 1 := by
       apply Multiplicative.toAdd.injective; apply ofLex.injective; ext <;> simp [a, b]
     simp [this]

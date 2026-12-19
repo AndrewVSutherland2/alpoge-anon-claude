@@ -18,7 +18,7 @@ theorem hconnInProof : SubmoduleSizeNumberFieldCondition := by
   let σ : (d1 ⊕ d2 → ℂ) → ZModTailDistSigData g (nonUnitalSubalgebra g × nonUnitalSubalgebra g) := fun w => (X.s w, fun e => X.idealIdentity w e.1 e.2)
   have hσ : ∀ w ∈ X.D, AnalyticAt ℂ σ w := fun w hw =>
     (X.qDvdAeval w hw).prod (analyticAt_pi_iff.2 fun e => X.measureInProof_7 e.1 e.2 w hw)
-  have aevalElim_16 : ∀ w ∈ X.D, SubMatrixRelEqCases U X.Q w (σ w) := fun w hw =>
+  have aevalElim_16 : ∀ w ∈ X.D, IsSolutionAt U X.Q w (σ w) := fun w hw =>
     ⟨(X.aevalNeEval w hw).1, C.sub (X.eventuallyAllMemMem w hw).1, fun j => by
       have := (X.aevalNeEval w hw).2 j
       rw [← (h6Impl w hw).1] at this

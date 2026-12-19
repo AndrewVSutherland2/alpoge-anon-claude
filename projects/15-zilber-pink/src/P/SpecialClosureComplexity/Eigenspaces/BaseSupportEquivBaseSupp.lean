@@ -18,11 +18,11 @@ variable {n : ℕ} (L : LieLattice n) (R : Type) [Field R] [CharZero R]
   letI := mulMemToSubmodule L R
   { toModule := Pi.Function.module (Fin n) R R
     lie_smul := fun _ _ _ => mulVec_smul _ _ _ }
-theorem letIInProof_13 (x y : MatrixMvPolynomialCondition n R) : letI := mulMemToSubmodule L R; letI := la L R; killingForm R (MatrixMvPolynomialCondition n R) x y = x ⬝ᵥ isKillingDistinct L R *ᵥ y := by
+theorem letIInProof_13 (x y : MatrixMvPolynomialCondition n R) : letI := mulMemToSubmodule L R; letI := la L R; killingForm R (MatrixMvPolynomialCondition n R) x y = x ⬝ᵥ killingMatrix L R *ᵥ y := by
   letI := mulMemToSubmodule L R; letI := la L R
   rw [killingForm_apply_apply, traceIdentity, ← trace_toLin'_eq, toLin'_mul]
   rfl
-theorem letIInProof_2 {J : MatrixMvPolynomialCondition n ℝ} (h : J ∈ pts L) : letI := mulMemToSubmodule L R; letI := la L R; IsKilling R (MatrixMvPolynomialCondition n R) := by
+theorem letIInProof_2 {J : MatrixMvPolynomialCondition n ℝ} (h : J ∈ periodPoints L) : letI := mulMemToSubmodule L R; letI := la L R; IsKilling R (MatrixMvPolynomialCondition n R) := by
   letI := mulMemToSubmodule L R; letI := la L R
   refine ⟨eq_bot_iff.2 fun x a => eq_zero_of_mulVec_eq_zero (detNeZero (R := R) h) (funext fun i => ?_)⟩
   have := (letIInProof_13 L R _ x).symm.trans ((LieIdeal.mem_killingCompl R _ _).1 a (Pi.single i 1) trivial)

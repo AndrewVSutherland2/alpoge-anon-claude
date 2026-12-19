@@ -5,8 +5,8 @@ noncomputable section
 open scoped LaurentSeries
 open IsLocalRing
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms
-open Arithmetic.MilnorWood.GenusImpl
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms
+open Arithmetic.MilnorWood.PointedCurveNormalForms
 open HahnSeries (single)
 
 variable {R R' : Type} [CommRing R] [CommRing R']
@@ -136,4 +136,4 @@ theorem colIdentityMemBallSelf : FramesCondition_3 := by
   rw [← residue_eq_zero_iff, HahnSeries.coeff_sub, map_sub, hn, ← singleIdentity_56 (residue O), HahnSeries.map_coeff,
     sub_self]
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms

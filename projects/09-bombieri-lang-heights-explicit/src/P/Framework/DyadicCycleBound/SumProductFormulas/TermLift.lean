@@ -102,10 +102,10 @@ lemma submoduleGt_46 (hc : ValGoodCondition 𝓛 x sc termInProof_9) (hn : 𝓛.
              (card (Ci 𝓛) + (sc + (2 ^ (𝓛.l + 1) * (𝓛.SubmoduleMatrixCondition + 𝓛.matrixInProof_10) + 2 * (c * card 𝓛.matrixSubmodule * (2 ^ 𝓛.l + (𝓛.T + 1) ^ 4)) +
              (𝓛.H + 1) * s)))))) (𝓛.T + (termInProof_9 + (𝓛.H + 1) * α)) fun (P : GoodCardBoundSubmoduleSrcData 𝓛 x) (y : zMod 𝓛.T → 𝓛.valuationSubringInProof → F) =>
       P.natDegreeIdentity (fun a => 𝓛.submoduleInProof_127 y (a.1, .inr a.2)) (fun c z a b => submoduleInProof_39 c (algebraicIndependentAlgebraic z a b)) (𝓛.mulMemOfReal 0 y) (𝓛.mulMemOfReal 1 y) := by
-  have uniformMordellCountSharpEqRoot : StarCastGtCondition _ _ fun (P : GoodCardBoundSubmoduleSrcData 𝓛 x) (w : zMod 𝓛.T → EvalBallCondition 𝓛 → F) =>
+  have argumentInProof_166 : StarCastGtCondition _ _ fun (P : GoodCardBoundSubmoduleSrcData 𝓛 x) (w : zMod 𝓛.T → EvalBallCondition 𝓛 → F) =>
       P.natDegreeIdentity (submoduleInProof_297 w) (fun c z a b => submoduleInProof_39 c (algebraicIndependentAlgebraic z a b)) (inlCons 0 w) (inlCons 1 w) :=
     (termGt_2 hc hn hb hB).mprInProof.mono le_rfl le_rfl fun P w => evalIdentity_11 P submoduleInProof_39 w
-  refine StarCastGtCondition.elim (((inrGt_16 𝓛).evalEqZero_3 fun _ => ()).mul (uniformMordellCountSharpEqRoot.supportEqAlgebraMap (κ := 𝓛.valuationSubringInProof ⊕ EvalBallCondition 𝓛) .inr))
+  refine StarCastGtCondition.elim (((inrGt_16 𝓛).evalEqZero_3 fun _ => ()).mul (argumentInProof_166.supportEqAlgebraMap (κ := 𝓛.valuationSubringInProof ⊕ EvalBallCondition 𝓛) .inr))
     (fun _ y g k => 𝓛.submoduleInProof_127 y (g, k.1) k.2) fun P y w => ?_
   simp only [Sum.elim_inl, Sum.elim_inr]
   by_cases h : w = fun g k => 𝓛.submoduleInProof_127 y (g, k.1) k.2
@@ -121,11 +121,11 @@ lemma cardLePow_33 {k₀ A W b c T x : ℕ} (h5 : 10 ^ 8 ≤ T) (h6Impl : b ≤ 
     _ = 16 * T ^ 4 := by ring
     _ ≤ T * T ^ 4 := Nat.mul_le_mul_right _ (by omega)
     _ = T ^ 5 := by ring
-  have ltOfLeOfNeSubAddCancel : T ≤ T ^ 5 := Nat.le_self_pow (by omega) T
+  have argumentInProof_482 : T ≤ T ^ 5 := Nat.le_self_pow (by omega) T
   have a1 : k₀ + A ≤ x := calc
     k₀ + A ≤ (k₀ + A' + (c + 1) * (W + 1)) * 1 := by omega
-    _ ≤ _ := (Nat.mul_le_mul_left _ (hT.trans ltOfLeOfNeSubAddCancel)).trans h7
-  have a2 : W * b ≤ x := (Nat.mul_le_mul (by nlinarith [Nat.zero_le (c * W)]) (h6Impl.trans ltOfLeOfNeSubAddCancel)).trans h7
+    _ ≤ _ := (Nat.mul_le_mul_left _ (hT.trans argumentInProof_482)).trans h7
+  have a2 : W * b ≤ x := (Nat.mul_le_mul (by nlinarith [Nat.zero_le (c * W)]) (h6Impl.trans argumentInProof_482)).trans h7
   have a3 : c * W * (T + 1) ^ 4 ≤ x := (Nat.mul_le_mul (by nlinarith) univPiFinset).trans h7
   have a4Impl : 10 * x * 1 ≤ 10 * x * T ^ 4 := Nat.mul_le_mul_left _ (Nat.one_le_pow _ _ hT)
   omega

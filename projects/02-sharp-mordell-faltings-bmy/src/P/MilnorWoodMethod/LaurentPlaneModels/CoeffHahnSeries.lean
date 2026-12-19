@@ -6,7 +6,7 @@ open Set Filter Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PointedCurveAlgebra
-open GenusImpl
+open PointedCurveNormalForms
 
 theorem coeffHahnSeries (hL : CardInjectiveSupportMonomialPrimes) {g : ℕ} {C : MvPolynomialPolynomialConstBallData ℂ g} (hC : C.IsAdmissibleImpl) : OrderEncardCondition C.ring g := by
   obtain ⟨h1, h2, h3, h4, -⟩ := hL g ℂ C hC

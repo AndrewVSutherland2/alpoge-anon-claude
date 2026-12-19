@@ -412,7 +412,7 @@ theorem hliftHcover (specIdentity : NumberFieldMvPolynomialCondition_25) (relati
   obtain ⟨γ', _, c', j, θ, W, B, A, hAddBound_21, hθ, hW, hB, hA, hmonImpl, hrestImpl⟩ :=
     hgen g s F K γ ι c e ρ x' hι (by omega) hρ hRelation hind
   dsimp only at hrestImpl
-  obtain ⟨hEvalDerivationEqZero, hminImpl, hHrest, hBA⟩ := hrestImpl
+  obtain ⟨argumentInProof_410, hminImpl, hHrest, hBA⟩ := hrestImpl
   have hxA : ∀ l, x' l ∈ z.A := fun l => (hx l).1
   have hvx : z.val ∘ x' = x := funext fun l => (hx l).2
   have hRelation_2 : z.val ∘ (x' ∘ e) = x ∘ e := funext fun i => (hx _).2
@@ -455,7 +455,7 @@ theorem hliftHcover (specIdentity : NumberFieldMvPolynomialCondition_25) (relati
     (fun f => ⟨boundedDegree (by omega) (boundedDegreeRename (hnd f).1 _),
       boundedDegree (by omega) (boundedDegreeRename (hnd f).2.1 _), hNeInProof _ (hnd f).2.2.1,
           hNeInProof _ (hnd f).2.2.2⟩)
-    hEvalDerivationEqZero hminImpl hHrest hBA
+    argumentInProof_410 hminImpl hHrest hBA
   set N := G^[4] g₁ with hN
   have hPowEqLeTrans_9 : N ≤ G^[6] g := by
     rw [hN, show G^[6] g = G^[4] (G^[2] g) from (Function.iterate_add_apply G 4 2 g)]

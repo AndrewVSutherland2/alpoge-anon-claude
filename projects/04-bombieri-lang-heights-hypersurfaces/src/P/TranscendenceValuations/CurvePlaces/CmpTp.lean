@@ -33,7 +33,7 @@ theorem generalType_7 (uniformPoints_2 : UniformPoints.Y.MvPolynomialAdjoinCondi
   let _ : Algebra F' W' := ((algebraMap K W').comp (algebraMap F' K)).toAlgebra
   have : IsScalarTower F K W := .of_algebraMap_eq fun _ => rfl
   have : IsScalarTower F' K W' := .of_algebraMap_eq fun _ => rfl
-  obtain ⟨E, _, _, a, v, fderivEqAdd, rfl⟩ := gen (k := F) w
+  obtain ⟨E, _, _, a, v, argumentInProof_470, rfl⟩ := gen (k := F) w
   obtain ⟨E', _, _, a', v', hGen_4, rfl⟩ := gen (k := F') w'
   let _ : Algebra AlgebraicClosureCarrier E' := ((algebraMap F' E').comp (algebraMap AlgebraicClosureCarrier F')).toAlgebra
   have : IsScalarTower AlgebraicClosureCarrier F' E' := .of_algebraMap_eq fun _ => rfl
@@ -41,8 +41,8 @@ theorem generalType_7 (uniformPoints_2 : UniformPoints.Y.MvPolynomialAdjoinCondi
   have e' : natDegreeNeEval_2 (j' ∘ p') = MvPolynomial.map (algebraMap F' K) (natDegreeNeEval_2 p') := (mapMonomialEq (algebraMap F' K) p').symm
   rw [e] at z n
   rw [e'] at z'
-  obtain ⟨n1, d1, g1⟩ := totalDegreeIffEval down fderivEqAdd t i z n gt
-  refine up sub t' (uniformPoints_2 AlgebraicClosureCarrier F' E' F E M σ (natDegreeNeEval_2 X) p' p v' v tp' evalEqSuccAbove le hGen_4 fderivEqAdd (low i' z').1 (low i z).1 ?_ ?_ ?_
+  obtain ⟨n1, d1, g1⟩ := totalDegreeIffEval down argumentInProof_470 t i z n gt
+  refine up sub t' (uniformPoints_2 AlgebraicClosureCarrier F' E' F E M σ (natDegreeNeEval_2 X) p' p v' v tp' evalEqSuccAbove le hGen_4 argumentInProof_470 (low i' z').1 (low i z).1 ?_ ?_ ?_
     ((degreeOfLeD _ d).trans d1) g1)
   · rw [aevalIdentity_343]
     exact (low i' z').2
@@ -94,11 +94,11 @@ theorem first (uniformPoints_25 : UniformPoints.S.GeneralTypeIsTranscendenceBasi
     rintro _ ⟨i, rfl⟩
     exact div_mem ⟨_, comp_aeval_apply ξ j₀ _⟩ ⟨_, comp_aeval_apply ξ j₀ _⟩))
   have j : W →ₐ[K] L₀ := ((AlgEquiv.ofInjectiveField j₀).symm : j₀.range →ₐ[K] L₀).comp (inclusion le)
-  obtain ⟨d, hd, w, mapDomainEqDegree, vAddRingChar, hw⟩ := uniformPoints_25 va K L₀ N s _ ξ cut hξ hMonomialEqMemHomogeneousSubmodule W gt ⟨j⟩
+  obtain ⟨d, hd, w, argumentInProof_483, vAddRingChar, hw⟩ := uniformPoints_25 va K L₀ N s _ ξ cut hξ hMonomialEqMemHomogeneousSubmodule W gt ⟨j⟩
   obtain ⟨a, b, uniformPointsSucc, dbImpl, b0Impl, hab⟩ := hw j
   have argInProof : j ∘ w = fun o => aeval ξ (a o) / aeval ξ b := _root_.funext hab
-  have ind : AlgebraicIndependent K ((j ∘ w) ∘ some) := mapDomainEqDegree.1.map' j.injective
-  have dp : ¬ AlgebraicIndependent K (j ∘ w) := fun i => mvPolynomialEqZero mapDomainEqDegree (.of_comp j i)
+  have ind : AlgebraicIndependent K ((j ∘ w) ∘ some) := argumentInProof_483.1.map' j.injective
+  have dp : ¬ AlgebraicIndependent K (j ∘ w) := fun i => mvPolynomialEqZero argumentInProof_483 (.of_comp j i)
   obtain ⟨R, hR, inrGt, spanInsert⟩ : ∃ R, colLeSpan K (j ∘ w) = Ideal.span {R} ∧ R.degreeOf none = totalDegreeGt_2 K (j ∘ w) ∧
       R.totalDegree ≤ (N + 1) * (c + 2) ^ N := by
     rw [argInProof] at ind dp ⊢
@@ -113,16 +113,16 @@ theorem first (uniformPoints_25 : UniformPoints.S.GeneralTypeIsTranscendenceBasi
     | some o => exact ((uniformPointsSucc o).trans supportEqUpdate).trans n2Impl
   obtain ⟨M', optionEquivLeftCoeff, hBoxSpanInsert_2, hBoxSpanInsert⟩ := box (B := B) (fun _ : Unit => R) fun _ => spanInsert.trans toNNRealSubmodule
   have weierstrassCurve_3 : ∀ m ∈ M', m none ≤ totalDegreeGt_2 K w := fun m hm =>
-    ((hBoxSpanInsert_2 m hm).2.elim fun _ h => monomial_le_degreeOf none h).trans (inrGt.trans_le (adjoinRangeLe j mapDomainEqDegree))
+    ((hBoxSpanInsert_2 m hm).2.elim fun _ h => monomial_le_degreeOf none h).trans (inrGt.trans_le (adjoinRangeLe j argumentInProof_483))
   have R2Impl : aeval w R = 0 := (comapIdentity_7 j w).le R1Impl
   rw [argInProof] at ind R1Impl
   have e1 : natDegreeNeEval_2 (co none) = b := mulBoundInProof_3 none
   have e2 : ∀ o, natDegreeNeEval_2 (co (some o)) = a o := fun o => mulBoundInProof_3 (some o)
   have e3Impl : natDegreeNeEval_2 (optionEquivLeftCoeff ()) = R := hBoxSpanInsert ()
-  refine ⟨L₀, W, inferInstance, inferInstance, inferInstance, inferInstance, ξ, d, w, M, M', co, optionEquivLeftCoeff (), hd, subgroupEquivEval submoduleInProof_24 mapDomainEqDegree, hξ,
+  refine ⟨L₀, W, inferInstance, inferInstance, inferInstance, inferInstance, ξ, d, w, M, M', co, optionEquivLeftCoeff (), hd, nonempty_of_isTranscendenceBasis submoduleInProof_24 argumentInProof_483, hξ,
     fun m hm => (matrixInProof_35 m hm).1, fun m hm => (hBoxSpanInsert_2 m hm).1, ?_⟩
   simp only [e1, e2, e3Impl]
-  exact ⟨b0Impl, ind, R1Impl, vAddRingChar, mapDomainEqDegree.1, R2Impl, intermediateFieldFrame, weierstrassCurve_3, gt⟩
+  exact ⟨b0Impl, ind, R1Impl, vAddRingChar, argumentInProof_483.1, R2Impl, intermediateFieldFrame, weierstrassCurve_3, gt⟩
 
 theorem algebraMapMemEval {K L : Type} [Field K] [Field L] [Algebra K L] {N d : ℕ} {X : Set (Fin N → K)} {ξ : Fin N → L}
     (hξ : ∀ P, aeval ξ P = 0 ↔ ∀ x ∈ X, eval x P = 0) (A : Option (Option (Fin d)) → MvPolynomial (Fin N) K) (o : Fin d)
@@ -141,10 +141,10 @@ theorem algebraMapMemEval {K L : Type} [Field K] [Field L] [Algebra K L] {N d : 
     rw [hu]
     exact ind
   rw [← hu] at hR
-  obtain ⟨v, fderivEqAdd, hvImpl⟩ := top (k := K) u rfl
+  obtain ⟨v, argumentInProof_470, hvImpl⟩ := top (k := K) u rfl
   have e1 : (adjoin K (range u)).val ∘ v = u := _root_.funext hvImpl
   refine ⟨_, L, inferInstance, inferInstance, ξ, fun i => A (some (f i)), A none, adjoin K (range u), hξ, fun i => dA _, dA _, e0,
-    fun h => ?_, H _ v fderivEqAdd (.of_comp (adjoin K (range u)).val ?_) ((comapIdentity_7 (adjoin K (range u)).val v).le ?_)⟩
+    fun h => ?_, H _ v argumentInProof_470 (.of_comp (adjoin K (range u)).val ?_) ((comapIdentity_7 (adjoin K (range u)).val v).le ?_)⟩
   · obtain ⟨x, hx⟩ := mem_bot.1 (h.le (subset_adjoin _ _ ⟨some o, rfl⟩))
     exact algebraicIndependentNeZero.transcendental o (by
       have := isAlgebraic_algebraMap (A := L) x
@@ -197,8 +197,8 @@ theorem mid (uniformPoints_25 : UniformPoints.S.GeneralTypeIsTranscendenceBasis)
     Sum.inl (fun o m => Sum.inr (Sum.inl (o, m))) (fun m => Sum.inr (Sum.inr m))
     (fun A h => (hT A h).mono (by omega)) (fun m hm => (matrixInProof_35 m hm).trans_lt (by omega))
     (fun m hm => (hBoxSpanInsert_2 m hm).trans_lt (by omega)) (by omega) smImpl (fun _ => Iff.rfl) hξ (fun _ => Iff.rfl) hAevalIffEval b0Impl ind R1Impl
-  refine algebraMapMemEval hAevalIffEval (fun o => natDegreeNeEval_2 (Sum.elim η c' ∘ fun m : M => Sum.inr (Sum.inl (o, m)))) o algebraicIndependentNeZero hR' fun W' _ _ v fderivEqAdd lieLeNorm toSubmoduleInProof =>
-    generalType_7 uniformPoints_2 down sub (r := r) (r' := Sum.elim η c' ∘ fun m : M' => Sum.inr (Sum.inr m)) vAddRingChar fderivEqAdd submoduleInProof_59 lieLeNorm (fun P hP => ?_) R2Impl toSubmoduleInProof intermediateFieldFrame weierstrassCurve_3 gt
+  refine algebraMapMemEval hAevalIffEval (fun o => natDegreeNeEval_2 (Sum.elim η c' ∘ fun m : M => Sum.inr (Sum.inl (o, m)))) o algebraicIndependentNeZero hR' fun W' _ _ v argumentInProof_470 lieLeNorm toSubmoduleInProof =>
+    generalType_7 uniformPoints_2 down sub (r := r) (r' := Sum.elim η c' ∘ fun m : M' => Sum.inr (Sum.inr m)) vAddRingChar argumentInProof_470 submoduleInProof_59 lieLeNorm (fun P hP => ?_) R2Impl toSubmoduleInProof intermediateFieldFrame weierstrassCurve_3 gt
   exact (aeval_rename (fun m => Sum.inr (Sum.inr m)) (Sum.elim κ (Sum.elim (fun q : Option (Option (Fin d)) × M => co q.1 q.2) r)) P).symm.trans
     (le' ((aeval_rename (fun m => Sum.inr (Sum.inr m)) (Sum.elim η c') P).trans hP))
 

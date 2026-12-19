@@ -1,5 +1,5 @@
 import P.CanonicalClassInequality.LatticeChernInequality.FixedDegree
-import P.CanonicalClassInequality.LatticeChernInequality.StatementEqProofType
+import P.CanonicalClassInequality.LatticeChernInequality.Congr
 import P.CanonicalClassInequality.IntersectionPairing.InterBoth
 
 noncomputable section
@@ -66,7 +66,7 @@ theorem valuationConditionElim : LiftEtaleCoordinatesCondition_2 := by
   have h2 : ∀ j, inlIdentity_2 Ω y B (isAlgClosedIsLocalRing K (R j)) (isAlgClosedIsLocalRing K S) = -∑ P ∈ Z, eNNRealLeBall fun b => logLeNatAbs (l (isAlgClosedIsLocalRing K (R j)) P b) := fun j => by
     have := (q2Impl j c (fun z hz => c1 z (Finset.mem_biUnion.2 ⟨j, Finset.mem_univ _, hz⟩)) _ rfl).2.2
     rw [show aMemB Ω (fun s : S => (s : F)) = natDegreeBound Ω S from rfl, c3Impl.2.2, ToLinearMapSmulEqZModAddRightData.finsuppEqSum_21] at this
-    simp only [arithmeticInProof_9, h1, valueEqZero_15, valueEqZero_6 hA ht, zero_mul, add_zero, affineHeightImpl, ← (hL.cl _ (hR j)).2,
+    simp only [arithmeticInProof_9, h1, valueEqZero_15, valueEqZero_6 hA ht, zero_mul, add_zero, heightAt, ← (hL.cl _ (hR j)).2,
       Finset.sum_neg_distrib] at this
     exact this
   refine ⟨_, Z, c3Impl, fun α => ?_⟩

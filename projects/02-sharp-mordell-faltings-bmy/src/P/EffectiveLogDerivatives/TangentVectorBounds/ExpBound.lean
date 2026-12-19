@@ -32,29 +32,29 @@ theorem algOfSize_48 (phiInProof_4 : SizeCalculus.AlgOfSizeNatAbsCondition G) (h
   rw [div_eq_mul_inv]
   exact (phiInProof_4 E (G (g + 2)) _ _ hd hi).2.1
 
-theorem algOfSizeGt_3 (hG : ValuationCondition G) (phiInProof_4 : SizeCalculus.AlgOfSizeNatAbsCondition G) (hD : SizeCalculus.DerivationFamCondition G) (hR : SizeCalculus.AlgOfSizeQuotOfSizeCondition G) {g : ℕ}
+theorem algOfSizeGt_3 (hG : IsGrowthFunction G) (phiInProof_4 : SizeCalculus.AlgOfSizeNatAbsCondition G) (hD : SizeCalculus.DerivationFamCondition G) (hR : SizeCalculus.AlgOfSizeQuotOfSizeCondition G) {g : ℕ}
     (hy : AlgebraicIndependent ℚ X.y) (hms : X.m + X.s ≤ g) {ι : Type} [Fintype ι] [DecidableEq ι]
     (σ : ι → Fin (X.m + X.s)) (u : ι → X.K) (hι : card ι ≤ g) (hu : ∀ i, AlgOfSize (g + 2) X.y (u i)) :
     AlgOfSize (G (G (G (g + 2)))) X.y (matrixDet_2 (fun a => A.aevalEqPolynomial (σ a)) u) := by
   let E := WronskianSimpleTheory.EtaleCoordinates.indepInProof_4 X hy
   unfold matrixDet_2
   refine (hR E (G (G (g + 2))) ι).2 _ ?_ fun a i => algOfSize_48 A phiInProof_4 hD hy hms (σ a) (hu i)
-  exact hι.trans ((by omega : g ≤ g + 2).trans (hG.bLePow 2 (g + 2)))
+  exact hι.trans ((by omega : g ≤ g + 2).trans (hG.le_iterate 2 (g + 2)))
 
-theorem powBoundInProof_344 (hG : ValuationCondition G) {g aevalEqZero n s : ℕ} (hn : n ≤ g) (hs : s ≤ g) (hmn : aevalEqZero ≤ g) :
-    G (G (G (g + 2))) + aevalEqZero + n ^ s * n ≤ G^[6] g := by
-  have h1 : G^[3] (g + 2) ≤ G^[3] (G g) := hG.powLeSize le_rfl (hG.addBound_4 g)
+theorem powBoundInProof_344 (hG : IsGrowthFunction G) {g argumentInProof_447 n s : ℕ} (hn : n ≤ g) (hs : s ≤ g) (hmn : argumentInProof_447 ≤ g) :
+    G (G (G (g + 2))) + argumentInProof_447 + n ^ s * n ≤ G^[6] g := by
+  have h1 : G^[3] (g + 2) ≤ G^[3] (G g) := hG.iterate_mono le_rfl (hG.addBound_4 g)
   have h1Impl : G (G (G (g + 2))) ≤ G^[4] g := h1
-  have h2 : aevalEqZero ≤ G^[4] g := hmn.trans (hG.bLePow 4 g)
+  have h2 : argumentInProof_447 ≤ G^[4] g := hmn.trans (hG.le_iterate 4 g)
   have h3 : n ^ s * n ≤ G^[4] g := by
     have e1 : n ^ s * n = n ^ (s + 1) := (pow_succ n s).symm
     have e2 : n ^ (s + 1) ≤ (g + 2) ^ (s + 1) := Nat.pow_le_pow_left (by omega) _
     have e3Impl : (g + 2) ^ (s + 1) ≤ (g + 2) ^ (g + 2) := Nat.pow_le_pow_right (by omega) (by omega)
-    have e4 : G^[1] g ≤ G^[4] g := hG.powLeSize (by norm_num) le_rfl
+    have e4 : G^[1] g ≤ G^[4] g := hG.iterate_mono (by norm_num) le_rfl
     have e5 : (g + 2) ^ (g + 2) ≤ G^[1] g := hG.2 g
     rw [e1]
     exact e2.trans (e3Impl.trans (e5.trans e4))
-  exact hG.add_memInProof (hG.up (hG.add_memInProof h1Impl h2) le_rfl) (hG.up h3 (by norm_num))
+  exact hG.add_le_iterate_succ (hG.up (hG.add_le_iterate_succ h1Impl h2) le_rfl) (hG.up h3 (by norm_num))
 
 theorem expBound_22 (M N g : ℕ) (P J σ : ℝ) (hM : 1 ≤ M) (hP : 0 < P) (hPJ : P ≤ J)
     (hσ : σ ≤ M * (N * (1 + g * (J / P)))) (hQ : ((g : ℝ) + 1) * (M + M * N * (g + 1)) ≤ P) :

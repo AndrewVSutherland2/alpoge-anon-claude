@@ -4,7 +4,7 @@ set_option autoImplicit false
 noncomputable section
 namespace EffectiveDefinability.AnalyticAtCondition_3
 open Filter Set MvPolynomial ErgodicHeights.A Matrix
-section uniformMordellCountSharpEqRoot
+section Auxiliary
 variable {ι κ M : Type}
 abbrev submoduleInProof_6 (κ ι : Type) (e c : ℕ) := (Fin e → κ) × (Fin c → Option ι)
 def optionEquivLeftEqZero {e c : ℕ} (s : κ → ℂ) (y : ι → ℂ) (w : submoduleInProof_6 κ ι e c) : ℂ := (∏ i, s (w.1 i)) * ∏ i, (w.2 i).elim 1 y
@@ -15,7 +15,7 @@ def IsAlgebraicCondition_2 (s : κ → valuationSubringInProof ι) : Prop := ∀
 def fixedFieldMemIcc (S : Set (ι → ℂ)) : Set (ι → ℂ) := {y | ∃ τ : IsUnitCondition, τ ∘ y ∈ S}
 def IsAlgebraicInlIdentityCondition (A : NumberFieldFinrankCondition_4) : Prop := ∀ (κ : Type) [Fintype κ] (x : κ → ℂ) (τ : IsUnitCondition), (∀ k, IsAlgebraic ℚ (x k)) → A.h (τ ∘ x) = A.h x
 def mvPowerSeries_2 [Fintype M] {X : Type} (S : Set X) (m : X → M → ℂ) (T : ℕ) (a b : M → ℤ) (q : ℕ) : Prop := 0 < q ∧ T * lengthInProof b ≤ q ∧ ∀ x ∈ S, q * inlIdentity_2 a (m x) = inlIdentity_2 b (m x)
-end uniformMordellCountSharpEqRoot
+end Auxiliary
 
 def InlIdentityUnivCondition : Prop := ∀ (A : MeasureIsProbabilityMeasureData) (M : Type) [Fintype M] (m : M → ℂ) (a b : M → ℤ), inlIdentity_2 a m ≠ 0 → (∀ T q, mvPowerSeries_2 univ (fun _ : Unit => m) T a b q → Real.log T ≤ A.h m) ∧
   ∀ z : ℂ, z * inlIdentity_2 a m = inlIdentity_2 b m → A.h ![1, z] ≤ A.h m + (lengthInProof a + lengthInProof b)
@@ -32,7 +32,7 @@ def MvPolynomialDegreeOfCondition_3 : Prop := ∀ n (P : MvPolynomial (Fin n) �
 def PolynomialIsIntegralCondition : Prop := ∀ (A : MeasureIsProbabilityMeasureData) (w : Polynomial ℂ) (L : ℝ), w ≠ 0 → (∀ i, IsIntegral ℤ (w.coeff i)) → (∀ τ : IsUnitCondition, ∑ i ∈ w.support, ‖τ (w.coeff i)‖ ≤ L) →
   (w.roots.map fun z => A.h ![1, z]).sum ≤ Real.log L
 def IdealValuationSubringCondition_14 : Prop := ∀ r, ∃ c : ℝ, ∀ (ι : Type) [Fintype ι] (p : Ideal (valuationSubringInProof ι)) (s : Fin (r + 1) → Fin 2 → valuationSubringInProof ι) A (Λ : ℕ), elimInr p r → IsAlgebraicInlIdentityCondition A → IsAlgebraicSubringCondition p → (∀ i, IsAlgebraicCondition_2 (s i) ∧ s i 1 ∉ p) →
-  (ContainsSpecialLinearImpl p fun k : Fin (r + 1) → Fin 2 => ∏ i, s i (k i)) → (∃ᶠ y in gen p, ∑ i, A.h (ev (s i) y) ≤ c * (Λ + 1)) ∨
+  (IsBigSystem p fun k : Fin (r + 1) → Fin 2 => ∏ i, s i (k i)) → (∃ᶠ y in gen p, ∑ i, A.h (ev (s i) y) ≤ c * (Λ + 1)) ∨
     ∃ (e : ℕ) (a b : submoduleInProof_6 (Fin (r + 1) → Fin 2) ι e 0 → ℤ) (q : ℕ), let m := fun y => optionEquivLeftEqZero (fun k => ∏ i, ev (s i) y (k i)) y
       mvPowerSeries_2 (idealMvPolynomial_9 p) m (3 ^ (Λ * (e + 1))) a b q ∧ ∃ y ∈ idealMvPolynomial_9 p, inlIdentity_2 a (m y) ≠ 0
 def ValuationSubringSubCondition : Prop := ElimInrCondition_3 fun ι _ p _ => ∀ (κ : Type) [Fintype κ] (s : κ → valuationSubringInProof ι) (u v : ℕ), IsAlgebraicSubringCondition p → IsAlgebraicCondition_2 s → Sub (aevalIdentity_2 p (existsDifferentiableOnMetric ι) ^ v) (aevalIdentity_2 p s ^ u) → ∃ c, ∀ j i, ∃ a b : submoduleInProof_6 κ ι (u * j) c → ℤ,

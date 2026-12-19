@@ -48,7 +48,7 @@ def subgroupInProof_92 (L : GroundImpl) : Subgroup (ℂ ≃+* ℂ) where
     change σ.symm (algebraMapIdentity L c) = algebraMapIdentity L c
     rw [RingEquiv.symm_apply_eq, hσ c]
 
-theorem effectiveFaltingsIffRoot (I : Subgroup (ℂ ≃+* ℂ)) (L : GroundImpl) [NumberField L] : ∃ (R : Type) (_ : Fintype R)
+theorem exists_finite_cosetReps (I : Subgroup (ℂ ≃+* ℂ)) (L : GroundImpl) [NumberField L] : ∃ (R : Type) (_ : Fintype R)
     (τ : Option R → ℂ ≃+* ℂ), τ none = 1 ∧ (∀ r, τ r ∈ I) ∧
       (∀ r r', ArithmeticAbelianHeightsCondition_2 ((τ r')⁻¹ * τ r) L → r = r') ∧
       ∀ σ ∈ I, ∃ π : Option R ≃ Option R, ∀ r, ArithmeticAbelianHeightsCondition_2 ((τ (π r))⁻¹ * (σ * τ r)) L := by

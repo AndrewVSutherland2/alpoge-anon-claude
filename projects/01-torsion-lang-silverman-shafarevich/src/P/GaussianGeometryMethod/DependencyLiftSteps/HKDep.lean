@@ -12,7 +12,7 @@ private theorem matrixLeAffineHeight (hR : DepCondition_3) (hG : DepCondition_5)
     {K : RealDepData A n} {dep : ι → ℕ} {τ : ι → ℝ≥0} (a : DepPrimesMatrixDepData K dep τ) (hK : K.Std)
     (hS : DepTauCardDepData K dep τ) (s t : FamElimInrDepNilData dep → ℝ≥0) (hst : ∀ β, s β ≤ 1 ∧ t β ≤ 1) :
     ∃ y : A.M.F, A.RangeStepCondition y ∧ K.SubmoduleSubmoduleConditionCondition_2 y ∧ K.subsemiringMvPolynomial a.F (K.mvPolynomialIffEval (matrixInProof_2 dep)) (G.wt dep s t) y (K.erImpl 60) 100 1 ∧
-      A.D y ≤ K.affineHeightImpl a.wittVector_4 (G.wt dep s t) + K.erImpl 60 * K.lam * K.J ∧ radius y.shiftByNegFirstMoment ≤ K.Q * K.lam ∧
+      A.D y ≤ K.depthWeightedSum a.wittVector_4 (G.wt dep s t) + K.erImpl 60 * K.lam * K.J ∧ radius y.shiftByNegFirstMoment ≤ K.Q * K.lam ∧
       A.logInProof_2 a.q a.Λ y ≤ 2 * K.erImpl 9 * K.lam * K.J := by
   have hN := hK.num
   have injectiveAlgebraMap_25 := hR K dep τ hN hS
@@ -53,7 +53,7 @@ theorem hKDep : DepConditionCondition_20 := by
   have hN := hK.num
   have hx : ∀ s t : FamElimInrDepNilData dep → ℝ≥0, ∃ y : A.M.F, A.RangeStepCondition y ∧ ((∀ β, s β ≤ 1 ∧ t β ≤ 1) →
       K.SubmoduleSubmoduleConditionCondition_2 y ∧ K.subsemiringMvPolynomial a.F (K.mvPolynomialIffEval (matrixInProof_2 dep)) (G.wt dep s t) y (K.erImpl 60) 100 1 ∧
-      A.D y ≤ K.affineHeightImpl a.wittVector_4 (G.wt dep s t) + K.erImpl 60 * K.lam * K.J ∧ radius y.shiftByNegFirstMoment ≤ K.Q * K.lam ∧
+      A.D y ≤ K.depthWeightedSum a.wittVector_4 (G.wt dep s t) + K.erImpl 60 * K.lam * K.J ∧ radius y.shiftByNegFirstMoment ≤ K.Q * K.lam ∧
       A.logInProof_2 a.q a.Λ y ≤ 2 * K.erImpl 9 * K.lam * K.J) := by
     intro s t
     by_cases hst : ∀ β, s β ≤ 1 ∧ t β ≤ 1
@@ -73,7 +73,7 @@ theorem hKDep : DepConditionCondition_20 := by
       have h1 := Int.ceil_lt_add_one (b * K.sig)
       have h2 := hN.oneBound_7 (i := 4) (by norm_num)
       linarith
-  choose subMembership hDep subMembership_52 subMembership_53 using hl
-  exact ⟨⟨x, subMembership, hxf, hxr, fun s t b => ⟨hDep s t b, subMembership_52 s t b⟩, subMembership_53⟩⟩
+  choose argumentInProof_508 hDep subMembership_52 subMembership_53 using hl
+  exact ⟨⟨x, argumentInProof_508, hxf, hxr, fun s t b => ⟨hDep s t b, subMembership_52 s t b⟩, subMembership_53⟩⟩
 
 end Arithmetic.AllDegreesForm.GaussianGeometryMethod.BoundedDegreeImpl

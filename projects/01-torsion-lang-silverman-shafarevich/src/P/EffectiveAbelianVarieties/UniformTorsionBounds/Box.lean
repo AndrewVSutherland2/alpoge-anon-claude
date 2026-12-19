@@ -2,7 +2,7 @@ import P.EffectiveAbelianVarieties.UniformTorsionBounds.HImageDisjoint
 
 set_option autoImplicit false
 noncomputable section
-namespace TorsionPoints.P.GeneralPositionImpl
+namespace TorsionPoints.P.SmallQuasiInverse
 open Matrix Polynomial
 open Fintype (card)
 
@@ -132,10 +132,10 @@ theorem addSubmonoidIffCoeff (R : ℕ) : R + (R * R + (R + ((2 * R * R + R + 1) 
     ≤ 6 * (R + 1) ^ 3 := by
   nlinarith [Nat.zero_le (R * R * R), Nat.zero_le (R * R), Nat.zero_le R]
 
-theorem powBoundInProof_1304 {R : ℕ} (hR : SiegelOptimalBounds.ContainsSpecialLinearImpl R) : 6 * (R + 1) ^ 3 ≤ SiegelOptimalBounds.E 1 R :=
-  SiegelOptimalBounds.integralBoundEqMin hR ((SiegelOptimalBounds.Le.mul (SiegelOptimalBounds.Le.ackBound : SiegelOptimalBounds.Le 3 R 6)
-    (SiegelOptimalBounds.Le.pow (SiegelOptimalBounds.Le.add (SiegelOptimalBounds.Le.subInProof_2 le_rfl : SiegelOptimalBounds.Le 0 R R) (SiegelOptimalBounds.Le.ackBound : SiegelOptimalBounds.Le 0 R 1))
-      (SiegelOptimalBounds.Le.ackBound : SiegelOptimalBounds.Le 1 R 3))).mono)
+theorem powBoundInProof_1304 {R : ℕ} (hR : SiegelOptimalBounds.IsLarge R) : 6 * (R + 1) ^ 3 ≤ SiegelOptimalBounds.E 1 R :=
+  SiegelOptimalBounds.integralBoundEqMin hR ((SiegelOptimalBounds.Le.mul (SiegelOptimalBounds.Le.of_le_65536 : SiegelOptimalBounds.Le 3 R 6)
+    (SiegelOptimalBounds.Le.pow (SiegelOptimalBounds.Le.add (SiegelOptimalBounds.Le.subInProof_2 le_rfl : SiegelOptimalBounds.Le 0 R R) (SiegelOptimalBounds.Le.of_le_65536 : SiegelOptimalBounds.Le 0 R 1))
+      (SiegelOptimalBounds.Le.of_le_65536 : SiegelOptimalBounds.Le 1 R 3))).mono)
 
 theorem rangeEqIdeal : TorsionPoints.SubfieldSubringCondition := by
   classical
@@ -244,6 +244,6 @@ theorem rangeEqIdeal : TorsionPoints.SubfieldSubringCondition := by
       _ = (X + 2 : ℤ) ^ (R + (R * R + (R + (b + b)) * R) + b) := by ring
       _ ≤ _ := hAevalEqPow _ le_rfl
 
-end TorsionPoints.P.GeneralPositionImpl
+end TorsionPoints.P.SmallQuasiInverse
 
-theorem TorsionPoints.P.gen : TorsionPoints.SubfieldSubringCondition := TorsionPoints.P.GeneralPositionImpl.rangeEqIdeal
+theorem TorsionPoints.P.gen : TorsionPoints.SubfieldSubringCondition := TorsionPoints.P.SmallQuasiInverse.rangeEqIdeal

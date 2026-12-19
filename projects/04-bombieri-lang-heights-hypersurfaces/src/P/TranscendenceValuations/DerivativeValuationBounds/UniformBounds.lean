@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.DerivativeValuationBounds.RelativeInequalityAt
+import P.TranscendenceValuations.DerivativeValuationBounds.BoundedByJacobianPow
 import P.TranscendenceValuations.DerivativeValuationBounds.LinearMapIff
 import P.TranscendenceValuations.DerivativeValuationBounds.VarsMkFintype
 set_option autoImplicit false
@@ -6,7 +6,7 @@ set_option autoImplicit false
 namespace UniformBounds.UnreachableTacticUnusedTacticTheory
 open UniformBoundedness.ReductionModP.J
 
-theorem uniformBounds_2 (aevalEqPolynomial : UniformBounds.SubmoduleAnalyticOnNhdCondition) : UniformBounds.RelativeInequalityAtCardCondition := by
+theorem uniformBounds_2 (aevalEqPolynomial : UniformBounds.SubmoduleAnalyticOnNhdCondition) : UniformBounds.BoundedByJacobianPowCardCondition := by
   classical
   intro k K _ _ _ _ fg σ _ _ z D f O _
   refine ⟨?_, fun u i m g γ natDegreeBound un => ⟨?_, fun h => ⟨u, oMembership_3 natDegreeBound.2.1 natDegreeBound.2.2, h⟩⟩, ?_⟩

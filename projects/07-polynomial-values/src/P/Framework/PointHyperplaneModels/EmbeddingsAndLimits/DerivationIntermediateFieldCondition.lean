@@ -71,7 +71,7 @@ theorem subIdentity_128 {f : M.toSubmoduleSystem.subalgebraEnd} (hf : Function.I
   obtain ⟨Γ, hΓ, mem⟩ := f.2
   let G : M.Sub (Unit ⊕ Unit) := ⟨Γ, hΓ⟩ ⊓ S.comap (selImpl R Sum.inl)
   have hG : ∀ x, x ∈ G.1 ↔ x (.inr ()) = f.1 (x (.inl ())) ∧ (fun _ : Unit => x (.inl ())) ∈ S.1 := fun x =>
-    and_congr (mem x) Sub.comapSubmoduleIff_2
+    and_congr (mem x) Sub.comapIff_2
   have left : G.map (selImpl R Sum.inl) = S := Sub.ext fun y => Sub.selIff.trans
     ⟨fun ⟨x, hx, e⟩ => e ▸ ((hG x).1 hx).2, fun hy => ⟨Sum.elim y fun _ => f.1 (y ()), (hG _).2 ⟨rfl, hy⟩, rfl⟩⟩
   have right : G.map (selImpl R Sum.inr) = S.subInProof_3 f := Sub.ext fun y => Sub.selIff.trans
@@ -81,10 +81,10 @@ theorem subIdentity_128 {f : M.toSubmoduleSystem.subalgebraEnd} (hf : Function.I
     | .inl () => h
     | .inr () => by rw [((hG x).1 hx).1, h, map_zero]; rfl
   have hSubEqLeBotIff : G ⊓ Sub.comap (selImpl R Sum.inl) (⊥ : M.Sub Unit) = ⊥ := le_bot_iff.1 fun x hx =>
-    zero x hx.1 (congrFun (Sub.subIff_3.1 (Sub.comapSubmoduleIff_2.1 hx.2)) ())
+    zero x hx.1 (congrFun (Sub.subIff_3.1 (Sub.comapIff_2.1 hx.2)) ())
   have hSubEqLeBotIff_2 : G ⊓ Sub.comap (selImpl R Sum.inr) (⊥ : M.Sub Unit) = ⊥ := le_bot_iff.1 fun x hx =>
     zero x hx.1 (hf (((hG x).1 hx.1).1.symm.trans
-      ((congrFun (Sub.subIff_3.1 (Sub.comapSubmoduleIff_2.1 hx.2)) ()).trans (map_zero f.1).symm)))
+      ((congrFun (Sub.subIff_3.1 (Sub.comapIff_2.1 hx.2)) ()).trans (map_zero f.1).symm)))
   have h₁ := rank_eq_rank_map_add_rank_inf_ker (selImpl R Sum.inl) G
   have h₂ := rank_eq_rank_map_add_rank_inf_ker (selImpl R Sum.inr) G
   rw [left, hSubEqLeBotIff] at h₁
@@ -143,7 +143,7 @@ theorem appEqS_3 {𝒰 : Set (M.Sub Unit)} {φ : M.toSubmoduleSystem.Hom M.toSub
   rw [RealValuedLattice.supCommInfCommEq B S] at h₂
   linarith
 
-section PairingsCancelOnSteps
+section Auxiliary
 variable {x x' : M.F} (h : L2Filtration.IsOpposite x x') (hm : x.firstMoment = 0)
 include h hm
 
@@ -170,11 +170,11 @@ theorem subIffClosureSubset {𝒰 : Set (M.Sub Unit)} (h𝒰 : ∀ U ∈ 𝒰, L
   refine ⟨L2Filtration.ofLatticeElement B, (hE B).2 fun e he => hB.intermediateFieldAlgebraicNumbers fun U hU => (hE U).1 (h𝒰 U hU) e he, ?_⟩
   rw [← L2Filtration.distIdentity_19] at hd
   exact lt_of_pow_lt_pow_left₀ 2 hε.le hd
-end PairingsCancelOnSteps
+end Auxiliary
 
 theorem projInProof_3 {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{u} K} {α : K} (h₀ : α ≠ 0) (h₁ : α ≠ 1) {n n' m m' y : M.F}
     (h : L2Filtration.IsOpposite n n') (hn : n.firstMoment = 0) (hm : L2Filtration.IsOpposite m m') (km : L2Filtration.PairingsCancelOnSteps n n' m) (idemInProof : L2Filtration.PairingsCancelOnSteps n n' m')
-    (grpOverEqSpan : L2Filtration.PairingsCancelOnSteps n n' y) : L2Filtration.PairingsCancelOnSteps n n' (IsCompleteCAT0.proj {z | IdealIndRenameBindData m m' z} y) := by
+    (grpOverEqSpan : L2Filtration.PairingsCancelOnSteps n n' y) : L2Filtration.PairingsCancelOnSteps n n' (IsCompleteCAT0.proj {z | ConePairingsCancelAt m m' z} y) := by
   obtain ⟨E, idem, hE⟩ := subIff_33 h hn
   refine fun a => (hE _).2 fun e he => ?_
   have eeImpl : ∀ w, e.1 (e.1 w) = e.1 w := fun w => LinearMap.congr_fun (congrArg Subtype.val (idem e he)) w
@@ -193,9 +193,9 @@ theorem projInProof_3 {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{u} K}
     (fix z).2 fun b => (intermediateFieldAlgebraicNumbers _).2 ((hE _).1 (hz b) e he)
   have zero : φ 0 = 0 := comapBoundZeroLeOneLe 0 ((h.sEqStep 0).2 (evalIff_2 n n'))
   have cc := isClosedProjIdentity hm
-  have hp : IdealIndRenameBindData m m' (IsCompleteCAT0.proj {z | IdealIndRenameBindData m m' z} y) := IsCompleteCAT0.projMembership cc y
+  have hp : ConePairingsCancelAt m m' (IsCompleteCAT0.proj {z | ConePairingsCancelAt m m' z} y) := IsCompleteCAT0.projMembership cc y
   refine (intermediateFieldAlgebraicNumbers _).1 ((fix _).1 (IsCompleteCAT0.pEqProj cc ?_ ?_) a)
-  · rwa [Set.mem_ofPred_eq, IdealIndRenameBindData, ← comapBoundZeroLeOneLe m km, ← comapBoundZeroLeOneLe m' idemInProof, matrixIdentity_120 iso zero, matrixIdentity_120 iso zero, comapBoundZeroLeOneLe m km,
+  · rwa [Set.mem_ofPred_eq, ConePairingsCancelAt, ← comapBoundZeroLeOneLe m km, ← comapBoundZeroLeOneLe m' idemInProof, matrixIdentity_120 iso zero, matrixIdentity_120 iso zero, comapBoundZeroLeOneLe m km,
       comapBoundZeroLeOneLe m' idemInProof]
   · nth_rw 1 [← comapBoundZeroLeOneLe y grpOverEqSpan]
     exact (iso.dist_eq _ _).le

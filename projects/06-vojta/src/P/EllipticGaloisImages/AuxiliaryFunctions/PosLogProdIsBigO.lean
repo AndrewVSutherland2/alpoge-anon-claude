@@ -68,8 +68,8 @@ theorem toNatLeCard_2 {k : ℕ} (hk : 1 ≤ k) {x : ℕ × ℕ × ℕ} (hx : x �
   refine (mul_le_mul_of_nonneg_left (sum_le_sum fun z _ => (r z).2) (by norm_num)).trans ?_
   simp only [fixedFieldMemIcc, mulIdentity_756, ← mul_sum, matrixEqRange_3 (U := ψ), d, Int.cast_natCast]
   have c1 := zModLeCard_7 (polynomialIdentity p X) ((le_div_iff₀ (by positivity)).2 (detLeFinrank _ (.inr (detDistinct hψ).1)))
-  have c2 := zModLeCard_7 (W := SubmoduleSystem ψ) (polynomialIdentity p X) (K := p ^ (4 - i) * (2 / p + if p ∣ k then 1 else 0)) (by
-    rw [← show finrank (ZMod p) (SubmoduleSystem ψ) = 4 - i by rw [finrankIdentity_25 ψ, hψ.1]]
+  have c2 := zModLeCard_7 (W := detOrthogonal ψ) (polynomialIdentity p X) (K := p ^ (4 - i) * (2 / p + if p ∣ k then 1 else 0)) (by
+    rw [← show finrank (ZMod p) (detOrthogonal ψ) = 4 - i by rw [finrankIdentity_25 ψ, hψ.1]]
     split_ifs with e
     · exact (detLeFinrank_2 _ _).trans (le_mul_of_one_le_right (by positivity) (le_add_of_nonneg_left (by positivity)))
     · exact ((le_div_iff₀ (by positivity)).2 (detLeFinrank _ (.inl (by
@@ -108,17 +108,17 @@ theorem logLeCard (hp : 37 ≤ p) (h : CoreMatrixZModSubringQParamData c m₀ N�
     (posLog_pow _ _)).trans_le (mul_le_mul_of_nonneg_right (toNatLeCard_2 H y1Impl hy hψ (mem_Icc.1 hk).1 hx) (factorialIdentity_2 x)))))))).trans ?_
   have b1Impl : 1 ≤ p / √y := (one_le_div (by positivity)).2 s2
   have b2Impl : p / √y ≤ p := div_le_self (by positivity) s1
-  have logLeNatAbs : ∀ b : ℝ, 1 ≤ b → b ≤ p * p → 10 ^ 5 * (20 * b ^ 2 * log (2 * b)) ≤ b ^ 2 * (6 * 10 ^ 6 * log p) := fun b u v => by
+  have argumentInProof_481 : ∀ b : ℝ, 1 ≤ b → b ≤ p * p → 10 ^ 5 * (20 * b ^ 2 * log (2 * b)) ≤ b ^ 2 * (6 * 10 ^ 6 * log p) := fun b u v => by
     have := log_le_log (by positivity) (show 2 * b ≤ p ^ 3 by nlinarith)
     rw [log_pow] at this
     push_cast at this
     linarith [mul_le_mul_of_nonneg_left this (sq_nonneg b)]
   have y0Impl : (0 : ℝ) < y := Nat.cast_pos.2 y1Impl
-  have t1 := mul_le_mul_of_nonneg_left ((iccLeLog_9 hτ hw s1 m₀).trans ((logLeNatAbs _ s1 (by nlinarith)).trans (mul_le_mul_of_nonneg_right
+  have t1 := mul_le_mul_of_nonneg_left ((iccLeLog_9 hτ hw s1 m₀).trans ((argumentInProof_481 _ s1 (by nlinarith)).trans (mul_le_mul_of_nonneg_right
     ((sq_sqrt y0Impl.le).trans_le (show (y : ℝ) ≤ p ^ (4 - i) by exact_mod_cast hy)) (by positivity)))) (show 0 ≤ 4 / (p : ℝ) ^ (4 - i) by positivity)
-  have t2 := mul_le_mul_of_nonneg_left ((iccLeLog_9 hτ hw (b := p * (p / √y)) (by nlinarith) m₀).trans (logLeNatAbs _ (by nlinarith) (by gcongr)))
+  have t2 := mul_le_mul_of_nonneg_left ((iccLeLog_9 hτ hw (b := p * (p / √y)) (by nlinarith) m₀).trans (argumentInProof_481 _ (by nlinarith) (by gcongr)))
     (show 0 ≤ 4 * y / (p : ℝ) ^ 4 by positivity)
-  have t3Impl := mul_le_mul_of_nonneg_left ((iccLeLog hτ hw hL b1Impl m₀).trans (mul_le_mul_of_nonneg_left (logLeNatAbs _ b1Impl (by nlinarith))
+  have t3Impl := mul_le_mul_of_nonneg_left ((iccLeLog hτ hw hL b1Impl m₀).trans (mul_le_mul_of_nonneg_left (argumentInProof_481 _ b1Impl (by nlinarith))
     (by positivity))) (show 0 ≤ 2 * y / (p : ℝ) ^ 3 by positivity)
   have t := mul_le_mul_of_nonneg_left (add_le_add (add_le_add (add_le_add (t1.trans_eq (c := 24 * 10 ^ 6 * log p) (by field_simp; ring))
     (t2.trans_eq (c := 24 * 10 ^ 6 * log p) (by rw [mul_pow, div_pow, sq_sqrt y0Impl.le]; field_simp; ring)))
@@ -136,7 +136,7 @@ theorem logLeCard (hp : 37 ≤ p) (h : CoreMatrixZModSubringQParamData c m₀ N�
       mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hL (show 2 ≤ 3 by omega)) g]
 
 omit H y1Impl hy in
-theorem isBoundedAtImInftyGtModularForm (h : CoreMatrixZModSubringQParamData c m₀ N₀ (i, y) A r b β n m R) (τ : ℍ) :
+theorem isBoundedAtImInfty_mul_discriminant_pow (h : CoreMatrixZModSubringQParamData c m₀ N₀ (i, y) A r b β n m R) (τ : ℍ) :
     (IsBoundedAtImInfty fun z => R ψ τ z * ModularForm.discriminant z ^ (10 ^ 8 * N₀)) ∧
       IsBoundedAtImInfty fun z => R ψ z τ * ModularForm.discriminant z ^ (10 ^ 8 * N₀) := by
   have k := fun j => SummableExpCondition.isBoundedAtImInftyGtModularForm_2 (a := 10 ^ 8 * N₀) (h.expansion j) (h.pole.trans_eq (by rw [Nat.mul_comm (10 ^ 8) p, Nat.mul_assoc]))
@@ -149,12 +149,12 @@ theorem size (hp : 37 ≤ p) (h : CoreMatrixZModSubringQParamData c m₀ N₀ (i
   have O := (equivMulRight hψ).1
   have hΔ : MDiff ModularForm.discriminant := CuspForm.discriminant.holo'
   obtain ⟨w, hw, h1⟩ := cardLeLog hp (fun g => R (fixedFieldMemIcc ψ (g, 1)) τ₁) _ (fun g => ⟨(mDiff_9 h (O _) τ₁).2.mul (hΔ.pow _),
-    (isBoundedAtImInftyGtModularForm (O _) h τ₁).1⟩) fun g γ z => by
+    (isBoundedAtImInfty_mul_discriminant_pow (O _) h τ₁).1⟩) fun g γ z => by
       have := (h.zMod_5 _ 1 γ τ₁ z (O (g * SpecialLinearGroup.map (Int.castRingHom (ZMod p)) γ, 1))).1
       rwa [show γ.1.map ((↑) : ℤ → ZMod p) * fixedFieldMemIcc ψ _ = _ from mulIdentity_1075 g (SpecialLinearGroup.map (Int.castRingHom (ZMod p)) γ)] at this
   obtain ⟨v, hvImpl, h2⟩ := cardLeLog hp (fun k z => ∏ g, R (fixedFieldMemIcc ψ (g, k)) z w) (10 ^ 8 * N₀ * Fintype.card SL(2, ZMod p))
     (fun k => ⟨(mDiffGtProd fun g _ => (mDiff_9 h (O _) w).1).mul (hΔ.pow _),
-      (IsBigO.finsetProd (s := univ) fun g _ => (isBoundedAtImInftyGtModularForm (O (g, k)) h w).2).congr (fun z => by
+      (IsBigO.finsetProd (s := univ) fun g _ => (isBoundedAtImInfty_mul_discriminant_pow (O (g, k)) h w).2).congr (fun z => by
         rw [prod_mul_distrib, prod_const, ← pow_mul, card_univ]) (by simp)⟩)
     fun k γ z => prod_congr rfl fun g _ => (h.zMod_5 _ γ 1 z w (O _)).2.trans (congrArg (R · z w) (CardZModCondition.mulIdentity_425 _ _ _))
   have h3 := logLeCard H y1Impl hy hψ hp h hvImpl hw

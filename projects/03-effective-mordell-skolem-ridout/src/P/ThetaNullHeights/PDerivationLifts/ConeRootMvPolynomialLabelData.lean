@@ -353,12 +353,12 @@ theorem existsRoot {p : ℕ} [Fact p.Prime] {k : Type} [Field k] [CharP k p] {�
       obtain ⟨n, hn, hAevalDistinct_24⟩ := hn α
       have hreg := (π.regular (sizeBound π x hx.1 hJx) α (by
         rw [hred, hAevalDistinct_24, map_nsmul, nsmul_eq_mul]; exact mul_ne_zero hn hα.ne_zero)).1
-      have RelativeInequalityAtEquivCondition := hR k _ f E₀ (ξ ∘ π.rootIff_2 f) hreg (by
+      have argumentInProof_185 := hR k _ f E₀ (ξ ∘ π.rootIff_2 f) hreg (by
         simpa only [RingHom.coe_coe, map_mul, π.mulEqDerivative, hred, ConeFintypeDecEqLabelData.encodeBound, Fin.cast_refl,
           Function.comp_id] using hNeInProof)
       simp only [labelConstEqSizeBound π hx.1 hJx hP₀ hP]
-      simp only [RingHom.coe_coe, Function.comp_apply] at RelativeInequalityAtEquivCondition
-      exact RelativeInequalityAtEquivCondition
+      simp only [RingHom.coe_coe, Function.comp_apply] at argumentInProof_185
+      exact argumentInProof_185
     · exact (hNeInProof (by rw [map_mul, aevalEqZero_207 π hx.1 hJx hφ, zero_mul])).elim
 
 end ConeCondition_6

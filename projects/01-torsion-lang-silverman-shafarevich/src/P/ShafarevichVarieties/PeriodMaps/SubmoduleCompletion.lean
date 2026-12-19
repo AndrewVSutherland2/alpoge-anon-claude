@@ -68,8 +68,8 @@ theorem rangeEqIdeal (G : E k → J → addSubmonoidInProof N) (U : Set (E k)) (
       obtain ⟨i, rfl⟩ : c ∈ Set.range d := hd ▸ Set.mem_insert_of_mem _ hc
       exact ⟨i, m⟩
     have m := Nat.find_spec this
-    have aevalEqZero := fun j => Nat.find_min this (m := j)
-    generalize Nat.find this = i at m aevalEqZero
+    have argumentInProof_447 := fun j => Nat.find_min this (m := j)
+    generalize Nat.find this = i at m argumentInProof_447
     have ha := inv_ne_zero m.2.1
     obtain ⟨p, q⟩ := (d i).grImpl.gEqInl t m.1 _ ⟨cs t ht x hx _ ha, m.2.2.1⟩ (by rw [matrixIdentity_9, inv_mul_cancel₀ m.2.1])
     refine ⟨i, _, matrixInProof (d i).l x, ⟨⟨⟨p, m.1⟩, ?_⟩, fun c => ?_⟩, by rw [q, smul_inv_smul₀ m.2.1]⟩
@@ -77,6 +77,6 @@ theorem rangeEqIdeal (G : E k → J → addSubmonoidInProof N) (U : Set (E k)) (
       exact submoduleInProof_90 _ _ _ _ ha m
     · obtain ⟨j, hj, -, c⟩ := Set.mem_iUnion₂.1 c
       rw [Set.mem_preimage, q] at c
-      exact aevalEqZero j hj (matrixSubmodule_2 _ _ _ _ ha c)
+      exact argumentInProof_447 j hj (matrixSubmodule_2 _ _ _ _ ha c)
 
 end ProjectiveVarieties.Hodge.MvPolynomialContainsSpecialLinear

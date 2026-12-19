@@ -80,7 +80,7 @@ theorem xIdentity_10 (e : AlgebraicNumberSetting.AlgebraicNumbers →+* ℂ) {x 
 theorem keyFiniteEmpty : NumberFieldDimCondition_12 := by
   intro g
   obtain ⟨τ, hτ, -, -, key⟩ := numberFieldEqDiagonal Set.finite_empty
-  have h := siegelGtMul (ν := Fin g) hτ
+  have h := siegel_diagonal_of_im_pos (ν := Fin g) hτ
   have := AlgebraicClosure.isAlgebraic ℚ
   let e : AlgebraicNumberSetting.AlgebraicNumbers →+* ℂ := (IsAlgClosed.lift : AlgebraicNumberSetting.AlgebraicNumbers →ₐ[ℚ] ℂ)
   obtain ⟨Λ, hΛ, k⟩ := ComplexTori.T.addSubgroupIff_3 h

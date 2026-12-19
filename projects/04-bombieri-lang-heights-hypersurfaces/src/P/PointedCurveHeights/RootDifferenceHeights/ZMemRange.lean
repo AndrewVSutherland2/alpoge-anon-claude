@@ -393,7 +393,7 @@ lemma starIdentity (polynomialInProof_117 : CharZeroFaithfulSMulCondition) (hS :
 
 end ltOrGeStarIdentity
 
-theorem ltOrGeStarIdentity : RothUniformConditionCondition := by
+theorem ltOrGeStarIdentity : RootDiffMinDiscrBoundOfRadBound := by
   intro polynomialInProof_117 hS hL hC d ε hε
   rcases lt_or_ge d 3 with hd | hd
   · by_cases hd2Impl : d = 2

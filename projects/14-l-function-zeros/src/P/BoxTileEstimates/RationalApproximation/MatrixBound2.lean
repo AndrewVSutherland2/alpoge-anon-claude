@@ -33,8 +33,8 @@ theorem matrixBound_14 (P : Nat.Primes) (a b : w.A.M.F) :
 theorem matrixBound_259 (P : Nat.Primes) (h7 : 7 ≤ (P : ℕ)) {n : ℕ} {ξ η : ℕ → ℝ → ℝ≥0} (hξ : MeasurableCondition n ξ)
     (hη : MeasurableCondition n η) (hle : ∀ m μ, ξ m μ ≤ η m μ) {E : MixedSampleSpace → ZMod ((P : ℕ) ^ n)} (hE : IsUniformLocal E)
     {Γ : Type} {V : MixedSampleSpace → Γ} (hV : Loc V) :
-    conePairing (w.coneImpl P n ξ E) (entropyFiltration (w.A.res P) V) ≤ conePairing (w.coneImpl P n η E) (entropyFiltration (w.A.res P) V) := by
-  unfold PairMemDomUpperData.coneImpl
+    conePairing (w.localDigitFiltration P n ξ E) (entropyFiltration (w.A.res P) V) ≤ conePairing (w.localDigitFiltration P n η E) (entropyFiltration (w.A.res P) V) := by
+  unfold PairMemDomUpperData.localDigitFiltration
   rw [dif_pos h7, dif_pos h7, ← (w.core P).rangeStepEq hV, ((w.core P).isometryDistEqEq_2 _ _).1,
     ((w.core P).isometryDistEqEq_2 _ _).1]
   exact matrixBound_190 (w.sys P h7) hξ hη hle hE hV
@@ -130,14 +130,14 @@ theorem matrixBound_165 {sc : UltrafilterTendstoAtTopRepData} {q : ℕ} [NeZero 
   have hSupportMembership_4 := hMulLeMulOfNonnegRightIdentity_32 E hE
   have s1 : conePairing (J.Y X) f ≤ conePairing (w.A.reduceFiltration P (J.Y X)) mvPolynomialPowerSeries := by
     rw [← hrf]; exact matrixBound_14 w P _ _
-  have s2 : conePairing (w.A.reduceFiltration P (J.Y X)) mvPolynomialPowerSeries ≤ conePairing (w.coneImpl P sc.n ξ E) mvPolynomialPowerSeries + radius mvPolynomialPowerSeries * sc.e := by
-    have h1 := matrixLeDist mvPolynomialPowerSeries (w.A.reduceFiltration P (J.Y X)) (w.coneImpl P sc.n ξ E)
+  have s2 : conePairing (w.A.reduceFiltration P (J.Y X)) mvPolynomialPowerSeries ≤ conePairing (w.localDigitFiltration P sc.n ξ E) mvPolynomialPowerSeries + radius mvPolynomialPowerSeries * sc.e := by
+    have h1 := matrixLeDist mvPolynomialPowerSeries (w.A.reduceFiltration P (J.Y X)) (w.localDigitFiltration P sc.n ξ E)
     rw [matrixIdentity mvPolynomialPowerSeries, matrixIdentity mvPolynomialPowerSeries] at h1
     have h2 := mul_le_mul_of_nonneg_left hx (valueNonneg mvPolynomialPowerSeries)
     linarith only [h1, h2]
   have s3Impl := matrixBound_259 w P h7 J.of_applyInProof J'.of_applyInProof hle hE.valuationIdentity_2 hV
-  have s4Impl : conePairing (w.coneImpl P sc.n η E) mvPolynomialPowerSeries ≤ conePairing (w.A.reduceFiltration P (J'.Y X)) mvPolynomialPowerSeries + radius mvPolynomialPowerSeries * sc.e := by
-    have h1 := matrixLeDist mvPolynomialPowerSeries (w.coneImpl P sc.n η E) (w.A.reduceFiltration P (J'.Y X))
+  have s4Impl : conePairing (w.localDigitFiltration P sc.n η E) mvPolynomialPowerSeries ≤ conePairing (w.A.reduceFiltration P (J'.Y X)) mvPolynomialPowerSeries + radius mvPolynomialPowerSeries * sc.e := by
+    have h1 := matrixLeDist mvPolynomialPowerSeries (w.localDigitFiltration P sc.n η E) (w.A.reduceFiltration P (J'.Y X))
     rw [matrixIdentity mvPolynomialPowerSeries, matrixIdentity mvPolynomialPowerSeries, dist_comm] at h1
     have h2 := mul_le_mul_of_nonneg_left hSupportMembership_4 (valueNonneg mvPolynomialPowerSeries)
     linarith only [h1, h2]

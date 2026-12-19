@@ -10,7 +10,7 @@ noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
 namespace ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.PropDecidableAddRightTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory ArithmeticProofFramework.ResidueGeometry.AbsSubLeExpectEqSumDivCardTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory ArithmeticProofFramework.ResidueGeometry.AbsSubLeExpectEqSumDivCardTheory
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -23,7 +23,7 @@ theorem zModGt_54 (w : PairMemDomUpperData L) {P : Nat.Primes} (hP : P ∈ w.sub
   letI : DecidableEq (L ≃ₐ[ℚ] L) := fun a b => Classical.propDecidable (a = b)
   obtain ⟨hU, -, hUV⟩ := zModGt_15 hX
   have locInProof_65 : Loc fun o => (zMod_63 w.D Ω v (X o)).2 := hUV.2.1
-  obtain ⟨E', hEImpl, hByIdentity_25⟩ := ZeroFreeHalfPlane.Field.QuantitativeImpl.ScHYTheory.zModGtSubmodule w hP n hm hU locInProof_65 hUV
+  obtain ⟨E', hEImpl, hByIdentity_25⟩ := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ScHYTheory.zModGtSubmodule w hP n hm hU locInProof_65 hUV
   let g : (w.D → Fin v) → (Unit × (L ≃ₐ[ℚ] L) → ZMod ((P : ℕ) ^ n)) := fun k i =>
     w.fractionRingAlgebraMap P n (i.2 • ∑ c, (((Ω * (k c).val : ℕ) : ℤ)) • w.linearIndependentMemSubmodule 1 c)
   obtain ⟨submoduleSpanInProof_53, hIndepHE_2⟩ := Indep.mvPolynomialDvdAeval hEImpl.1 hByIdentity_25 fun k => Equiv.addRight (g k)

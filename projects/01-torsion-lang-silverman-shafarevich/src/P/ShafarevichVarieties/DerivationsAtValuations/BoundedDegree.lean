@@ -12,7 +12,7 @@ open scoped InnerProductSpace
 namespace ProjectiveVarieties
 open MultilinearMapInnerProductSpaceTheory MeasurableProdMkLeftAemeasurableTheory
 
-theorem boundedDegree_27 : CramerGeneratesSolutionsGlobalData → FieldRangeSubfieldCondition → FderivMvPolynomialCondition → ArithmeticAbelianHeightsCondition_5 → MvPolynomialIsPreconnectedCondition → MvPolynomialEvalCondition_21 → BoundedDegreeImpl := by
+theorem boundedDegree_27 : CramerGeneratesSolutionsGlobalData → FieldRangeSubfieldCondition → FderivMvPolynomialCondition → ArithmeticAbelianHeightsCondition_5 → MvPolynomialIsPreconnectedCondition → MvPolynomialEvalCondition_21 → UniformBoundOfDerivGrowth := by
   intro _ starIdentity_2 sl co hContinuousIdIdentity smImpl k E _ _ _ _ p m A₀ τ δ₀ δ₁ y hb hr hδ c
   obtain ⟨B₁, c₁, B1Impl, hs⟩ := starIdentity_2 k E p m A₀ τ δ₀ δ₁ y hb hr hδ
   obtain ⟨C, hC⟩ := smImpl p

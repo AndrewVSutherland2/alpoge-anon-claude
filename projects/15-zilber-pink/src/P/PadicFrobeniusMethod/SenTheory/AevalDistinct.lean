@@ -13,12 +13,12 @@ variable [CharZero C] [IsAlgClosed C] [Algebra.IsAlgebraic K C] (B : Base K C p)
 include B
 theorem Base.ackMembership (σ : C ≃ₐ[intermediateFieldInProof_32 K C p] C) {r : ℝ} (r1 : r < 1) (h : ∀ y ∈ L, ‖y‖ ≤ 1 → ‖σ y - y‖ ≤ r) : ∀ y ∈ L, σ y = y := by
   obtain ⟨t, t1, ht⟩ := B.valuationBound_3 L
-  obtain ⟨ϖ, finsuppStrictBound, w1Impl, w2Impl⟩ := B.isOpenMemTarget (max_lt (max_lt r1 t1) B.lt)
+  obtain ⟨ϖ, argumentInProof_399, w1Impl, w2Impl⟩ := B.isOpenMemTarget (max_lt (max_lt r1 t1) B.lt)
   simp only [max_lt_iff] at w1Impl
   have submoduleExpSym := B.aIdentity.trans w1Impl.2
   have submoduleInProof_20 := norm_pos_iff.1 submoduleExpSym
-  have hMinpolyIdentity_7 : ϖ ∈ L := L.algebraMap_mem ⟨ϖ, finsuppStrictBound⟩
-  have equivPerm : σ ϖ = ϖ := σ.commutes ⟨ϖ, finsuppStrictBound⟩
+  have hMinpolyIdentity_7 : ϖ ∈ L := L.algebraMap_mem ⟨ϖ, argumentInProof_399⟩
+  have equivPerm : σ ϖ = ϖ := σ.commutes ⟨ϖ, argumentInProof_399⟩
   have key : ∀ n : ℕ, ∀ y ∈ L, ‖y‖ ≤ 1 → ‖σ y - y‖ ≤ ‖ϖ‖ ^ n := fun n => by
     induction n with
     | zero => exact fun y a b => (h y a b).trans (r1.le.trans_eq (pow_zero _).symm)
@@ -54,7 +54,7 @@ theorem Base.aevalDistinct {r : ℝ} (r1 : r < 1) : ∃ y ∈ L, ‖y‖ ≤ 1 �
     | empty => exact fun r _ => ⟨1, one_mem _, norm_one.le, by simp⟩
     | insert τ S _ ih =>
       intro r r1
-      obtain ⟨ϖ, finsuppStrictBound, w1Impl, w2Impl⟩ := B.isOpenMemTarget (max_lt (by linarith : (1 + r) / 2 < 1) one_pos)
+      obtain ⟨ϖ, argumentInProof_399, w1Impl, w2Impl⟩ := B.isOpenMemTarget (max_lt (by linarith : (1 + r) / 2 < 1) one_pos)
       obtain ⟨w1Impl, submoduleExpSym⟩ := max_lt_iff.1 w1Impl
       have hValuationEqMax : r < ‖ϖ‖ * ‖ϖ‖ := by nlinarith [sq_nonneg (1 - ‖ϖ‖)]
       obtain ⟨y, y0Impl, y1Impl, y2⟩ := ih _ w2Impl
@@ -65,8 +65,8 @@ theorem Base.aevalDistinct {r : ℝ} (r1 : r < 1) : ∃ y ∈ L, ‖y‖ ≤ 1 �
         by_contra! a
         exact x1 (B.ackMembership L τ w2Impl a x x0)
       have e : ∀ σ : C ≃ₐ[intermediateFieldInProof_32 K C p] C, σ (y + ϖ * u) - (y + ϖ * u) = σ y - y + ϖ * (σ u - u) := fun σ => by
-        rw [map_add, map_mul, show σ ϖ = ϖ from σ.commutes ⟨ϖ, finsuppStrictBound⟩]; ring
-      refine ⟨y + ϖ * u, add_mem y0Impl (mul_mem (L.algebraMap_mem ⟨ϖ, finsuppStrictBound⟩) u0), add_memInProof y1Impl (mulLeMax w2Impl.le u1),
+        rw [map_add, map_mul, show σ ϖ = ϖ from σ.commutes ⟨ϖ, argumentInProof_399⟩]; ring
+      refine ⟨y + ϖ * u, add_mem y0Impl (mul_mem (L.algebraMap_mem ⟨ϖ, argumentInProof_399⟩) u0), add_memInProof y1Impl (mulLeMax w2Impl.le u1),
         Finset.forall_mem_insert _ _ _ |>.2 ⟨fun _ => ?_, fun σ a b => ?_⟩⟩
       · have : r < ‖ϖ * (τ u - u)‖ := hValuationEqMax.trans ((mul_lt_mul_of_pos_left primrecGtUnpair submoduleExpSym).trans_eq (norm_mul _ _).symm)
         rwa [e, add_comm, mvPolynomialEqAdjoin ((not_lt.1 c).trans_lt this)]

@@ -1,7 +1,7 @@
 import P.AbcPolynomialMethod.TowerConstants.MonicCondition
 
 namespace Arithmetic.Variants.ExplicitInequalities.LtTwoPowSelfSubLeTheory.SubfieldWittVectorCondition
-open Arithmetic.BinaryForms Arithmetic.E.LamIdentityAbcStatementCondition
+open Arithmetic.BinaryForms Arithmetic.E.ConstantTowerBounds
 
 def MonicConditionCondition_3 : Prop := ∀ d q t : ℕ, 3 ≤ q → 2 * monicConditionMonicCondition q t ≤ 2 ^ (monicCondition d q t + 6)
 

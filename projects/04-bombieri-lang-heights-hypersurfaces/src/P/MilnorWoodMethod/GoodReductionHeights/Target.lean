@@ -1,5 +1,5 @@
 import P.MilnorWoodMethod.NormalCrossingCharts.SystemCondition
-import P.ArithmeticHyperbolicity.BranchedCovers.Algebraic
+import P.ArithmeticHyperbolicity.BranchedCovers.BranchedCoverInputs
 import P.MilnorWoodMethod.NormalCrossingCharts.TopologicalSpaceTowerConstants2
 
 noncomputable section
@@ -50,27 +50,27 @@ def ArithmeticConeCondition_4 : Prop := TopologicalSpaceSpaceCondition_8 fun {n 
 
 def TopologicalSpaceElimCondition_4 : Prop := ∀ (n N : ℕ) (X : Type) [TopologicalSpace X] (U : SpaceMvPolynomialIsCoveringMapOnData X n) (T : Fin N → ValuationAlgebraMapNatTraceDualData X n)
   (θ κ : X → ℝ) (a : Fin N → Fin n → ℕ), U.IsConnectedCondition → ElimCondition_2 U T → ContinuousOn θ U.Ω → ContinuousOn κ U.Ω →
-  (∀ γ, ((T γ).IsomorphicImpl_2 θ fun ζ => (∏ i, ζ i ^ a γ i)⁻¹) ∧ (T γ).IsomorphicImpl_2 κ fun ζ => (T γ).J ((T γ).ι ζ) / divNatInProof (a γ) ζ) →
+  (∀ γ, ((T γ).BoundedDiffLogNormSq θ fun ζ => (∏ i, ζ i ^ a γ i)⁻¹) ∧ (T γ).BoundedDiffLogNormSq κ fun ζ => (T γ).J ((T γ).ι ζ) / divNatInProof (a γ) ζ) →
     ∀ ε > (0 : ℝ), U.eNNRealLeMetric (fun x => ENNReal.ofReal (Real.exp (κ x - ε * θ x))) < ⊤
 
 def TopologicalSpaceSpaceCondition_6 : Prop := ∀ (n : ℕ) (X : Type) [TopologicalSpace X] (U : SpaceMvPolynomialIsCoveringMapOnData X n) (φ φ' : X → ℝ),
-  (∀ (T : ValuationAlgebraMapNatTraceDualData X n) (l l' : Space n → ℂ) (e : ℤ), T.IsomorphicImpl_2 φ l → T.IsomorphicImpl_2 φ' l' →
-    T.IsomorphicImpl_2 (φ + (e : ℝ) • φ') fun ζ => l ζ * l' ζ ^ e) ∧
+  (∀ (T : ValuationAlgebraMapNatTraceDualData X n) (l l' : Space n → ℂ) (e : ℤ), T.BoundedDiffLogNormSq φ l → T.BoundedDiffLogNormSq φ' l' →
+    T.BoundedDiffLogNormSq (φ + (e : ℝ) • φ') fun ζ => l ζ * l' ζ ^ e) ∧
   (∀ (T : ValuationAlgebraMapNatTraceDualData X n) (e : ℤ), T.CharZeroSchemeCondition 0 ∧ (T.CharZeroSchemeCondition φ → T.CharZeroSchemeCondition φ' → T.CharZeroSchemeCondition (φ + (e : ℝ) • φ'))) ∧
   (∀ (N : ℕ) (T : Fin N → ValuationAlgebraMapNatTraceDualData X n), U.IsConnectedCondition → ElimCondition_2 U T → ContinuousOn φ U.Ω → ContinuousOn φ' U.Ω →
-    (∀ γ, ∃ l, (T γ).IsomorphicImpl_2 φ l ∧ (T γ).IsomorphicImpl_2 φ' l) → U.Le φ φ') ∧
-  (U.Le φ φ' → U.isBoundedAtImInftyGtModularForm φ ⊆ U.isBoundedAtImInftyGtModularForm φ' ∧ (U.EffectiveFormImpl φ → U.EffectiveFormImpl φ') ∧
-    (U.Le φ' φ → ∀ A : TowerConstantsImpl X, A.PlaceIsOfFinOrderCondition U φ → A.PlaceIsOfFinOrderCondition U φ'))
+    (∀ γ, ∃ l, (T γ).BoundedDiffLogNormSq φ l ∧ (T γ).BoundedDiffLogNormSq φ' l) → U.Le φ φ') ∧
+  (U.Le φ φ' → U.isBoundedAtImInftyGtModularForm φ ⊆ U.isBoundedAtImInftyGtModularForm φ' ∧ (U.IsEffective φ → U.IsEffective φ') ∧
+    (U.Le φ' φ → ∀ A : CoveringTower X, A.PlaceIsOfFinOrderCondition U φ → A.PlaceIsOfFinOrderCondition U φ'))
 
 def TopologicalSpaceEffectiveForm_2 : Prop := ∀ (n e a b : ℕ) (X : Type) [TopologicalSpace X] (U : SpaceMvPolynomialIsCoveringMapOnData X n) (φ φ' B : X → ℝ), U.IsConnectedCondition →
-  (∀ ε > (0 : ℝ), U.EffectiveFormImpl (φ + ε • U.α)) → (∀ ε > (0 : ℝ), U.EffectiveFormImpl (φ' + ε • U.α)) → U.Le 0 B →
-    U.EffectiveFormImpl ((e : ℝ) • B - U.α) → U.EffectiveFormImpl ((a : ℝ) • φ + (b : ℝ) • φ' + B)
+  (∀ ε > (0 : ℝ), U.IsEffective (φ + ε • U.α)) → (∀ ε > (0 : ℝ), U.IsEffective (φ' + ε • U.α)) → U.Le 0 B →
+    U.IsEffective ((e : ℝ) • B - U.α) → U.IsEffective ((a : ℝ) • φ + (b : ℝ) • φ' + B)
 
 def TopologicalSpaceIndepCondition : Prop := ∀ (n r : ℕ) (X : Type) [TopologicalSpace X] (U : SpaceMvPolynomialIsCoveringMapOnData X n) (y : Fin r → X → ℂ)
   (b : Fin n → Fin r) (Λ : X → ℝ), U.IsConnectedCondition → (∀ i, U.MvPolynomialEvalCondition_3 (y i)) → U.Indep (y ∘ b) 1 → ContinuousOn Λ U.Ω →
-    U.EffectiveFormImpl Λ → ∃ g ∈ U.countableLeIntermediateField (Λ + (n + 1 : ℝ) • fun x => Real.log (1 + sNeMass y x)), g ≠ 0
+    U.IsEffective Λ → ∃ g ∈ U.countableLeIntermediateField (Λ + (n + 1 : ℝ) • fun x => Real.log (1 + sNeMass y x)), g ≠ 0
 
-def TopologicalSpaceTowerConstants_13 : Prop := ∀ (n : ℕ) (X : Type) [TopologicalSpace X] (U : SpaceMvPolynomialIsCoveringMapOnData X n) (A : TowerConstantsImpl X) (κ Λ : X → ℝ),
+def TopologicalSpaceTowerConstants_13 : Prop := ∀ (n : ℕ) (X : Type) [TopologicalSpace X] (U : SpaceMvPolynomialIsCoveringMapOnData X n) (A : CoveringTower X) (κ Λ : X → ℝ),
   U.MvPolynomialEvalCondition → A.GenusConditionDerivationCondition U κ Λ → U.countableLeIntermediateField Λ ⊆ U.isBoundedAtImInftyGtModularForm (κ + Λ)
 
 variable [Algebra k ℂ]
@@ -83,10 +83,10 @@ def FilterCondition_2.factorialBound (P : FilterCondition_2 K) {R : Subalgebra k
 def SubalgebraCondition_17 : Prop := ∀ (k K : Type) [Field k] [Algebra k ℂ] [Field K] [Algebra k K] (n c : ℕ) (A : MvPolynomialLenData k K n)
   (R : Subalgebra k K) (U : SpaceMvPolynomialIsCoveringMapOnData (MvPolynomialAevalCondition R) n), A.ValuationSubringAlgebraMapCondition_4 c → A.SignIdentityWittVectorCondition R → DerivationDimKerIsClopenFormallyData U A.submonoidEndRes A.D →
   (∀ ω, ArithmeticConeCondition A c ω → (∀ b, ω b ∈ R ∧ (ω b)⁻¹ ∈ R) → U.LinearIndependentCondition (fieldEquivMatrixCondition A U c ω + (c : ℝ) • U.α) ∧
-    ∀ b T, A.DifferentiableOnBallCondition b T → T.MonoMonotoneFiniteSetoidData U → T.IsomorphicImpl_2 (fieldEquivMatrixCondition A U c ω) (MvPolynomialAevalCondition.val (ω b) ∘ T.ι)) ∧
+    ∀ b T, A.DifferentiableOnBallCondition b T → T.MonoMonotoneFiniteSetoidData U → T.BoundedDiffLogNormSq (fieldEquivMatrixCondition A U c ω) (MvPolynomialAevalCondition.val (ω b) ∘ T.ι)) ∧
   ∀ b T, A.DifferentiableOnBallCondition b T → T.MonoMonotoneFiniteSetoidData U → (∀ s ∈ R, DifferentiableOn ℂ (MvPolynomialAevalCondition.val s ∘ T.ι) T.mvPolynomialEqAdjoin) ∧
     ∀ (r : ℕ) (w : Fin r → K) (s : K), s ≠ 0 → s ∈ R → s⁻¹ ∈ R → (∀ j, w j / s ∈ A.ring b) → (∃ j, s / w j ∈ A.ring b ∧
-      w j ≠ 0) → T.IsomorphicImpl_2 (fun φ => Real.log (detIdentity (φ.inlIdentity w))) (MvPolynomialAevalCondition.val s ∘ T.ι)
+      w j ≠ 0) → T.BoundedDiffLogNormSq (fun φ => Real.log (detIdentity (φ.inlIdentity w))) (MvPolynomialAevalCondition.val s ∘ T.ι)
 
 def FilterConditionLenCondition (Q : ∀ {k K : Type} [Field k] [Algebra k ℂ] [Field K] [Algebra k K] {n : ℕ} {R : Subalgebra k K}
     (A : MvPolynomialLenData k K n), FilterCondition_2 K → (Fin A.N → Fin n → ℕ) → SpaceMvPolynomialIsCoveringMapOnData (MvPolynomialAevalCondition R) n → ℕ → Prop) : Prop :=
@@ -97,10 +97,10 @@ def FilterConditionLenCondition (Q : ∀ {k K : Type} [Field k] [Algebra k ℂ] 
 
 def FactorialBoundInfinitePlaceCondition : Prop := FilterConditionLenCondition fun A P a U c => (∀ i, U.LinearIndependentCondition (P.vEqAlgebraicIndependent i)) ∧ U.LinearIndependentCondition P.factorialBound ∧
   ∃ (N : ℕ) (b : Fin N → Fin A.N) (T : Fin N → ValuationAlgebraMapNatTraceDualData _ _) (infinitePlaceInProof ψ : _ → ℝ) (σ : _) (a₀ : _),
-    U.ContinuousInjectiveCondition (MvPolynomialAevalCondition.inlIdentity ![0, 1]) ∧ UnivRelativeInequalityAtCondition U (MvPolynomialAevalCondition.inlIdentity ![0, 1]) infinitePlaceInProof T σ a₀ c ∧ U.Le ψ P.ψ ∧ U.Le P.ψ ψ ∧ U.Le 0 P.θ ∧
+    U.ContinuousInjectiveCondition (MvPolynomialAevalCondition.inlIdentity ![0, 1]) ∧ MonomialChartAtlas U (MvPolynomialAevalCondition.inlIdentity ![0, 1]) infinitePlaceInProof T σ a₀ c ∧ U.Le ψ P.ψ ∧ U.Le P.ψ ψ ∧ U.Le 0 P.θ ∧
     U.LinearIndependentCondition ((P.m : ℝ) • ψ + (c : ℝ) • U.α) ∧ U.LinearIndependentCondition (fieldEquivMatrixCondition A U c (integralIdentity_3 A a) + (c : ℝ) • U.α) ∧ ∀ γ,
-      ((T γ).IsomorphicImpl_2 P.θ fun ζ => (∏ i, ζ i ^ a (b γ) i)⁻¹) ∧
-      ((T γ).IsomorphicImpl_2 (fieldEquivMatrixCondition A U c (integralIdentity_3 A a)) fun ζ => (T γ).J ((T γ).ι ζ) / divNatInProof (a (b γ)) ζ) ∧
+      ((T γ).BoundedDiffLogNormSq P.θ fun ζ => (∏ i, ζ i ^ a (b γ) i)⁻¹) ∧
+      ((T γ).BoundedDiffLogNormSq (fieldEquivMatrixCondition A U c (integralIdentity_3 A a)) fun ζ => (T γ).J ((T γ).ι ζ) / divNatInProof (a (b γ)) ζ) ∧
       (T γ).CharZeroSchemeCondition U.α ∧ (T γ).CharZeroSchemeCondition ((P.m : ℝ) • ψ) ∧ (T γ).CharZeroSchemeCondition (fieldEquivMatrixCondition A U c (integralIdentity_3 A a)) ∧
       (T γ).CharZeroSchemeCondition P.factorialBound ∧ ∀ i, (T γ).CharZeroSchemeCondition (P.vEqAlgebraicIndependent i)
 
@@ -108,8 +108,8 @@ def target (A : MvPolynomialLenData k K n) (P : FilterCondition_2 K) (a : Fin A.
     (c M j e r : ℕ) : MvPolynomialAevalCondition R → ℝ :=
   (M : ℝ) • fieldEquivMatrixCondition A U c (integralIdentity_3 A a) - (j : ℝ) • (P.vEqAlgebraicIndependent 0 - P.vEqAlgebraicIndependent 1) - (e : ℝ) • P.vEqAlgebraicIndependent 4 + (r : ℝ) • P.factorialBound
 
-def TowerFactorialCondition : Prop := FilterConditionLenCondition fun {_ _} _ _ _ _ {n _} A P a U c => ∀ B : TowerConstantsImpl _, 0 < n → B.PlaceIsOfFinOrderCondition U P.ψ →
-  B.LogConditionCondition_2 U P.θ → U.CoeffFrameCondition P.θ → (∀ ε > (0 : ℝ), U.EffectiveFormImpl (fieldEquivMatrixCondition A U c (integralIdentity_3 A a) - P.ψ + ε • U.α)) ∧ ∀ M j e r,
+def TowerFactorialCondition : Prop := FilterConditionLenCondition fun {_ _} _ _ _ _ {n _} A P a U c => ∀ B : CoveringTower _, 0 < n → B.PlaceIsOfFinOrderCondition U P.ψ →
+  B.LogConditionCondition_2 U P.θ → U.CoeffFrameCondition P.θ → (∀ ε > (0 : ℝ), U.IsEffective (fieldEquivMatrixCondition A U c (integralIdentity_3 A a) - P.ψ + ε • U.α)) ∧ ∀ M j e r,
     ContinuousOn (target A P a U c M j e r) U.Ω ∧
       U.countableLeIntermediateField (target A P a U c M j e r) ⊆ U.isBoundedAtImInftyGtModularForm (target A P a U c (M + 1) j e r)
 
@@ -129,7 +129,7 @@ structure DomIntegralIdentityFinFaceData : Prop where
   cocyclesInProof_3 : ModelSubalgebraCondition
   two : CharZeroSubalgebraCondition_3
   glue : MaxCandidateOrderCondition
-  factorialBound : ContainsSpecialLinearImpl
+  factorialBound : BoundedByCoordinatePowers
   cardBoundBGt : DerivationModelCondition
   projection : PolynomialMvPolynomialNumRelData
   baseIdealMembership : ElimConditionCondition

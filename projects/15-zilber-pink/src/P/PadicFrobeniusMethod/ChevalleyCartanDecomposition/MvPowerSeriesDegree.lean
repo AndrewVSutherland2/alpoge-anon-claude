@@ -57,13 +57,13 @@ theorem comapIdentityCastHom (a2 : SiegelModularVarieties.F.SubfieldCountableCon
     (e.trans (Matrix.map_one _ Rat.cast_zero Rat.cast_one).symm))
   have c : (∏ s : Fin D.n × Fin D.n, (θ s.1 s.2).den * (θ' s.2 s.1).den).Coprime p :=
     .prod_left fun s _ => (denCoprime hp v.lt (hV _ _).1).mul_left (denCoprime hp v.lt (hV _ _).2)
-  have totalDegreeIffEval : ∀ (q : ℚ) (d : ℕ), q.den ∣ d → (d * q).den = 1 := fun q d ⟨r, h⟩ => by
+  have argumentInProof_518 : ∀ (q : ℚ) (d : ℕ), q.den ∣ d → (d * q).den = 1 := fun q d ⟨r, h⟩ => by
     rw [show d * q = (r * q.num : ℤ) by rw [h]; push_cast; rw [← q.mul_den_eq_num]; ring, Rat.den_intCast]
   have natDegreeBound := fun i j => Finset.dvd_prod_of_mem (fun s : Fin D.n × Fin D.n => (θ s.1 s.2).den * (θ' s.2 s.1).den)
     (Finset.mem_univ (i, j))
   exact ⟨θ, rfl, ⟨_, c, Finset.prod_pos fun _ _ => mul_pos (Rat.den_pos _) (Rat.den_pos _), (t θ θ' hm e' gy).1, θ',
     (t θ' θ (hm.fderivIdentity e) (mul_eq_one_comm.1 e') (by rw [← gy, mulVec_mulVec, mul_eq_one_comm.1 e, one_mulVec, gy])).1,
-    mul_eq_one_comm.1 e', e', fun i j => ⟨totalDegreeIffEval _ _ (dvd_of_mul_right_dvd (natDegreeBound i j)), totalDegreeIffEval _ _ (dvd_of_mul_left_dvd (natDegreeBound i j))⟩⟩, (t θ θ' hm e' gy).2⟩
+    mul_eq_one_comm.1 e', e', fun i j => ⟨argumentInProof_518 _ _ (dvd_of_mul_right_dvd (natDegreeBound i j)), argumentInProof_518 _ _ (dvd_of_mul_left_dvd (natDegreeBound i j))⟩⟩, (t θ θ' hm e' gy).2⟩
 
 theorem evalIdentityDistinct {P d : FlipCondition n A} (u : IsUnit P.det) (τ : A →+* A) (h : P⁻¹ * P.map τ * d.map τ = d * (P⁻¹ * P.map τ)) :
     (P * d * P⁻¹).map τ = P * d * P⁻¹ := by

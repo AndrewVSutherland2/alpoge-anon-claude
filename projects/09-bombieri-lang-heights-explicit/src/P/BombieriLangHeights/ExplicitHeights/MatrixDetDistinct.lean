@@ -36,7 +36,7 @@ private theorem factorialNonneg {F : Type} [Field F] (w : AbsoluteValue F ℝ) (
 
 variable {G : ℕ → ℕ} {P : Pair} {T : Fin P.n → Fin (P.M + 1)}
 
-theorem matrixDetDistinct_3 (hG : ValuationCondition G) (hNormLeT_2 : HeightTransferImpl.FamValuationSubringCondition G)
+theorem matrixDetDistinct_3 (hG : IsGrowthFunction G) (hNormLeT_2 : HeightTransferImpl.FamValuationSubringCondition G)
     (hind : AlgebraicIndependent ℚ (P.x ∘ T)) {g₁ m k t N : ℕ} {u : Fin t → P.K} {f : Fin N → P.K}
     (hF : EqnCondition_2 P m k u f) (heightLeFinrank : SizedImpl P T g₁ m k u f)
     {F : Type} [Field F] [NumberField F] (z : PointImpl P.K F) (hz : AlgOfSizeCondition (G g₁) (P.x ∘ T) z)

@@ -7,7 +7,7 @@ public import P.GaloisPrimeEstimates.DigitExpansions.CoeMinCoeSubDef
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 section NameSpanChartKindData
@@ -18,8 +18,8 @@ theorem PairMemDomUpperData.SrcCompatAevalIffTgtData.primesInProof_3 {w : PairMe
     {a b : Nat.Primes → σ → ℕ → ℝ → ℝ≥0} {β : L ≃ₐ[ℚ] L} {q : σ → ℕ} [∀ α, NeZero (q α)] {B e : ℝ}
     (h : w.SrcCompatAevalIffTgtData ω S n a β q B e) (hab : ∀ P ∈ ω.S, a P = b P) : w.SrcCompatAevalIffTgtData ω S n b β q B e := by
   intro X hX
-  obtain ⟨y, f, hy, rEqZero, hfe, hf⟩ := h X hX
-  refine ⟨y, f, hy, rEqZero, hfe, fun P hP E hE => ?_⟩
+  obtain ⟨y, f, hy, argumentInProof_438, hfe, hf⟩ := h X hX
+  refine ⟨y, f, hy, argumentInProof_438, hfe, fun P hP E hE => ?_⟩
   rw [← hab P hP]
   exact hf P hP E hE
 
@@ -27,8 +27,8 @@ theorem PairMemDomUpperData.SrcCompatAevalIffTgtData.mono {w : PairMemDomUpperDa
     {β : L ≃ₐ[ℚ] L} {q : σ → ℕ} [∀ α, NeZero (q α)] {B B' e e' : ℝ} (h : w.SrcCompatAevalIffTgtData ω S n a β q B e)
     (hB : B ≤ B') (he : e ≤ e') : w.SrcCompatAevalIffTgtData ω S n a β q B' e' := by
   intro X hX
-  obtain ⟨y, f, hy, rEqZero, hfe, hf⟩ := h X hX
-  exact ⟨y, f, ⟨hy.fin, hy.mean, hy.range, hy.ht.trans hB⟩, rEqZero, hfe.trans he, hf⟩
+  obtain ⟨y, f, hy, argumentInProof_438, hfe, hf⟩ := h X hX
+  exact ⟨y, f, ⟨hy.fin, hy.mean, hy.range, hy.ht.trans hB⟩, argumentInProof_438, hfe.trans he, hf⟩
 
 theorem PairMemDomUpperData.SrcCompatAevalIffTgtData.primesInProof_4 {w : PairMemDomUpperData L} {ω : TotalDegreeRegularCondition} {S : ℝ} {n : ℕ}
     {a : Nat.Primes → σ → ℕ → ℝ → ℝ≥0} {β : L ≃ₐ[ℚ] L} {q q' : σ → ℕ} [∀ α, NeZero (q α)]
@@ -38,4 +38,4 @@ theorem PairMemDomUpperData.SrcCompatAevalIffTgtData.primesInProof_4 {w : PairMe
 
 end NameSpanChartKindData
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

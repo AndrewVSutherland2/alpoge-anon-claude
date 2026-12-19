@@ -11,9 +11,9 @@ theorem zeroMem : ArithmeticLocCondition_3 := by
   intro T hI L Ω F _ _ _ _ _ _ t₀ hB X b S M hM β hn h hh μ hμ
   have hC := T.evalEqPow.aevalEqAlgebraMap
   have smImpl := (hI L Ω F t₀ hB X b S M hM β).2.2.2.2.2.1
-  by_cases valueNeZero_2 : μ = 0
+  by_cases argumentInProof_443 : μ = 0
   · refine ⟨0, (M.ring hC β).zero_mem, 0, (M.ring hC β).zero_mem, ?_⟩
-    simpa [valueNeZero_2] using hμ
+    simpa [argumentInProof_443] using hμ
   obtain ⟨n, e, c, c', u, -, c1, hu, rfl⟩ := T.laurent L Ω F t₀ hB X b S M hM β h hh
   obtain ⟨d, d0, -, d2⟩ := (hM.par β).2.2 hn
   have x1 : M.par β ∈ M.ring hC β := (hM.par β).1
@@ -57,6 +57,6 @@ theorem zeroMem : ArithmeticLocCondition_3 := by
     (M.ring hC β).mul_mem (sum_mem fun k _ => smImpl _ (c1 k).1 _ (pow_mem x1 _)) hu.genMembership_2, ?_⟩
   rw [← smul_mul_assoc, ← mul_assoc, ← add_mul, smul_add, Finset.smul_sum, Finset.mul_sum, add_assoc,
     ← Finset.sum_add_distrib]
-  simp only [smul_smul, mul_div_cancel₀ _ valueNeZero_2, mul_smul_comm, ← pow_succ', add_comm]
+  simp only [smul_smul, mul_div_cancel₀ _ argumentInProof_443, mul_smul_comm, ← pow_succ', add_comm]
 
 end Arithmetic.Parshin.Loc

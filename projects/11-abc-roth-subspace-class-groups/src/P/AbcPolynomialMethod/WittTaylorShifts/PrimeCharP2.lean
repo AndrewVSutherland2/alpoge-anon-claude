@@ -215,26 +215,26 @@ theorem primeCharP_6 : ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [CharP 
       zify [h2]
       simpa [het, Int.toNat_of_nonneg h2] using h1
     set φ : MvPolynomial (jacInProof_2 s m) K →+* A :=
-      eval₂Hom (f.toRingHom.comp (algebraMap K R)) (logValueImpl p u u' t) with hφ
+      eval₂Hom (f.toRingHom.comp (algebraMap K R)) (wittCoeffValues p u u' t) with hφ
     set n : Fin s → WittVector p A := fun i => WittVector.teichmuller p (t i) * u' i with hn
     have hn0Impl : ∀ i, (n i).coeff 0 = 1 := fun i => by
       rw [hn, wittVectorEqCoeff, pow_zero, pow_one, ht1Impl]
     have hε0 : (n i₀ ^ e').coeff 0 = 1 := by rw [ToIAddCoeffZeroTheory.coeffIdentity_24, hn0Impl, one_pow]
     have hU0Impl : (WittVector.teichmuller p a * u).coeff 0 = 1 := by
       rw [wittVectorEqCoeff, pow_zero, pow_one, mul_comm, ha]
-    have hz0Impl : logValueImpl p (m := m) u u' t (Sum.inl (none, 0)) = u.coeff 0 := by simp [logValueImpl]
+    have hz0Impl : wittCoeffValues p (m := m) u u' t (Sum.inl (none, 0)) = u.coeff 0 := by simp [wittCoeffValues]
     have hTuImpl : WittVector.truncate (m + 1) (WittVector.map φ (wittVectorMvPolynomial_20 p K)) =
         WittVector.truncate (m + 1) u := by
       simp only [wittVectorMvPolynomial_20, wittVectorIdentity_142]
-      exact wittVectorIdentity_159 _ _ u (by simp [hφ, logValueImpl]) fun j => by
-        simp [hφ, logValueImpl]
+      exact wittVectorIdentity_159 _ _ u (by simp [hφ, wittCoeffValues]) fun j => by
+        simp [hφ, wittCoeffValues]
     have hTn : ∀ i, WittVector.truncate (m + 1)
         (WittVector.map φ (wittVectorMvPolynomial_18 p K i)) = WittVector.truncate (m + 1) (n i) :=
       fun i => by
       simp only [wittVectorMvPolynomial_18, wittVectorIdentity_142]
       refine wittVectorIdentity_159 _ _ (n i) (by rw [hn0Impl, map_one]) fun j => ?_
       rw [hn, wittVectorEqCoeff]
-      simp [hφ, logValueImpl]
+      simp [hφ, wittCoeffValues]
     have hEtaleLamIdentity : ∀ v : Fin s × Fin m, φ (mvPolynomialDomain p K i₀ e' etaleLam v) =
         if v.1 = i₀ then (u * n i₀ ^ e').coeff (v.2 + 1)
         else (n v.1 * (n i₀ ^ e') ^ (p ^ m - etaleLam v.1)).coeff (v.2 + 1) := fun v => by
@@ -246,8 +246,8 @@ theorem primeCharP_6 : ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [CharP 
     set y : Fin s × Fin m → A := fun v =>
       if v.1 = i₀ then a ^ p ^ (v.2 + 1 : ℕ) * φ (mvPolynomialDomain p K i₀ e' etaleLam v)
       else φ (mvPolynomialDomain p K i₀ e' etaleLam v) with hy
-    have polynomialEval_19 : ∀ v, logValueImpl p (m := m) u u' t (Sum.inl (none, 0)) ^ natCastNonneg p i₀ v * y v =
-        eval₂ f.toRingHom (logValueImpl p u u' t) (G v) := fun v => by
+    have polynomialEval_19 : ∀ v, wittCoeffValues p (m := m) u u' t (Sum.inl (none, 0)) ^ natCastNonneg p i₀ v * y v =
+        eval₂ f.toRingHom (wittCoeffValues p u u' t) (G v) := fun v => by
       simp only [hG, hy, hz0Impl, eval₂_map]
       by_cases h : v.1 = i₀
       · simp only [h, ↓reduceIte, natCastNonneg, ← mul_assoc, ← mul_pow, ha, one_pow, one_mul]
@@ -255,7 +255,7 @@ theorem primeCharP_6 : ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [CharP 
       · simp only [h, ↓reduceIte, natCastNonneg, pow_zero, one_mul]
         rfl
     have hH := hconstInProof R A (Fin s × Fin m) (jacInProof_2 s m) f.toRingHom (natCastNonneg p i₀) (min N W)
-      (coordBlowupSubst p R m e i₀ q) y G (logValueImpl p u u' t) (Sum.inl (none, 0)) hMinIdentity_7 polynomialEval_19
+      (coordBlowupSubst p R m e i₀ q) y G (wittCoeffValues p u u' t) (Sum.inl (none, 0)) hMinIdentity_7 polynomialEval_19
     rw [hz0Impl] at hH
     have hEvalIdentity_64 : eval₂ f.toRingHom y (coordBlowupSubst p R m e i₀ q) = _ :=
       hchart.2.2 A f.toRingHom y

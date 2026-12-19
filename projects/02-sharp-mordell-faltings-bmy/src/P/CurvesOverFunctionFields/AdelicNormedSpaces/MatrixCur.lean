@@ -154,11 +154,11 @@ theorem matrixCur : ValuationConditionVSubmodule_2 := by
         simp [Finset.sum_apply]
     refine ⟨l, fun i => (π b).valuationIdentity (c i), fun a m h i => (ge _ _ _).2 (s2 a _ (fun i => (ge _ _ _).1 (h i)) i),
       fun b' h => ?_⟩
-    have statement_eq_proof_type := (algebraicNumbersOfBijective b b').1 h.symm
-    obtain ⟨γ, hγ⟩ := matrixInProof_89.conj N b b' statement_eq_proof_type
+    have argumentInProof_159 := (algebraicNumbersOfBijective b b').1 h.symm
+    obtain ⟨γ, hγ⟩ := matrixInProof_89.conj N b b' argumentInProof_159
     have hu : b'.mvPolynomialIdentity N = b.mvPolynomialIdentity N := by
       obtain ⟨z, hz⟩ := hC.ratFunc_3 L N.1 (π b)
-      simpa [h, hz] using (hMulIdentity_63 b' z).symm.trans ((congrArg logLeNatAbs (statement_eq_proof_type z z.2).symm).trans (hMulIdentity_63 b z))
+      simpa [h, hz] using (hMulIdentity_63 b' z).symm.trans ((congrArg logLeNatAbs (argumentInProof_159 z z.2).symm).trans (hMulIdentity_63 b z))
     refine ⟨?_, fun a m ha => ?_⟩
     · rw [(integralIdentityEqDet_2 b'.1 (hN _ _ _ _) (g := (algebraMap N.1 Ω).mapMatrix g) (by
         rw [← RingHom.map_det]; exact (_root_.map_ne_zero _).2 d0) fun a => by
@@ -166,7 +166,7 @@ theorem matrixCur : ValuationConditionVSubmodule_2 := by
           simp only [map_sum, map_mul, hγ (a _), RingHom.mapMatrix_apply, Matrix.map_apply, AlgEquiv.commutes]
           exact (congrArg (ν b) (comb _ _).symm).trans (g2 fun i => γ (a i))).1, ← RingHom.map_det, hu,
         Int.cast_sum, neg_mul, sum_mul]
-      exact congrArg _ (((congrArg logLeNatAbs (statement_eq_proof_type _ g.det.2).symm).trans s1).trans (sum_congr rfl fun i _ => hMulIdentity_63 b _))
+      exact congrArg _ (((congrArg logLeNatAbs (argumentInProof_159 _ g.det.2).symm).trans s1).trans (sum_congr rfl fun i _ => hMulIdentity_63 b _))
     · rw [rat γ b b' hγ, show B b' m = B b m from NNReal.eq (congrArg (fun x => Real.exp (-(m * x))) hu)]
       refine (le_of_eq (congrArg (ν b) (sum_congr rfl fun i _ => congrArg (· • e i) (γ.commutes (a i))))).trans
         (s3Impl a _ fun i => (ge b m (l i a / c i)).1 ?_)

@@ -32,7 +32,7 @@ theorem valuationBoundIdentity_17 {u v : ℝ → ℝ} (h : ∀ r ∈ Ioc 0 (part
   simp only [intervalIntegral.integral_of_le (valueNonneg_43 I (coordinatePartition I))]
   exact MeasureTheory.setIntegral_congr_fun measurableSet_Ioc fun r hr => h r hr
 
-section CoeffCondition
+section Auxiliary
 variable {r : ℝ}
 
 theorem evalIffEqMul_4 (x : PartitionPath N) {ξ : ℝ} (hξ : 0 < ξ) (r : ℝ) : (x.dilate ξ).entropyQuantile I r = ξ * x.entropyQuantile I r :=
@@ -70,7 +70,7 @@ theorem moveIdentity_20 {g : Equiv.Perm (SampleSpace N)} (hg : Renaming g I) : (
   funext r
   simp only [PartitionPath.entropyQuantile, moveIdentity_23 hg, (hg.moveIdentity_11 (subringInProof_69 x I _)).2]
 
-end CoeffCondition
+end Auxiliary
 
 theorem aevalIffEqZero_2 (x : PartitionPath N) : entropyProfilePairing I x PartitionPath.zero = 0 := by
   have hz : ∀ r ∈ Ioc 0 (partitionEntropy I (coordinatePartition I)), x.entropyQuantile I r * (PartitionPath.zero : PartitionPath N).entropyQuantile I r = 0 :=

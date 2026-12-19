@@ -3,7 +3,7 @@ import P.ArithmeticVariants.ExplicitTowerBounds.ExistsEtaleChart
 import P.ArithmeticVariants.ExplicitTowerBounds.TowerConditionTowerCondition
 
 noncomputable section
-namespace Arithmetic.PointsImpl
+namespace Arithmetic.ExplicitTowerBounds
 open NumberField Matrix Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.RelativeForm.NumberFieldMatrixCondition_4
 open Arithmetic.RelativeForm (IdealAbsNormCondition order)
 
@@ -48,8 +48,8 @@ theorem logBound_359 (w : AbsoluteValue F ℝ) (hf : ∀ l, x l ≠ 0 → x' (f 
           gcongr
           linarith [Real.add_one_le_exp (n : ℝ)]
       _ = Real.exp ((n : ℝ) ^ 2) := by rw [← Real.exp_nat_mul, sq]
-  have differentiableOnEqExp := (Real.log_le_iff_le_exp (mul_pos (w.pos hC) (w.pos hj))).2 (hdetImpl.trans hfac)
-  rw [Real.log_mul (w.pos hC).ne' (w.pos hj).ne'] at differentiableOnEqExp
+  have argumentInProof_397 := (Real.log_le_iff_le_exp (mul_pos (w.pos hC) (w.pos hj))).2 (hdetImpl.trans hfac)
+  rw [Real.log_mul (w.pos hC).ne' (w.pos hj).ne'] at argumentInProof_397
   linarith
 
 open Classical in
@@ -85,14 +85,14 @@ theorem logBound_103 [NumberField F] (hR : UltrafilterLogDerivatives.mvPolynomia
     ext a k
     simp [vecMulVec_apply]
   rw [heq, det_reindex_self, det_mul, matrixIdentity_507, map_mul] at key
-  have differentiableOnEqExp := Real.log_le_log (mul_pos (w.1.pos hC) (w.1.pos hj)) key
-  rw [Real.log_mul (w.1.pos hC).ne' (w.1.pos hj).ne'] at differentiableOnEqExp
+  have argumentInProof_397 := Real.log_le_log (mul_pos (w.1.pos hC) (w.1.pos hj)) key
+  rw [Real.log_mul (w.1.pos hC).ne' (w.1.pos hj).ne'] at argumentInProof_397
   have hR' : Real.log R = if ∃ t, w (x (I t)) ≠ 1 then logIdeal_10 w else 0 := by
     simp only [R]
     split_ifs
     exacts [rfl, Real.log_one]
   rw [← hR']
-  change Real.log (w C.det) + Real.log (w (matrixDet_3 x v I)) ≤ _ at differentiableOnEqExp
+  change Real.log (w C.det) + Real.log (w (matrixDet_3 x v I)) ≤ _ at argumentInProof_397
   linarith
 
 end TowerConditionCondition
@@ -121,4 +121,4 @@ theorem finitePlaceLog_5 : TowerConditionCondition := by
   simp only [mul_sub, Finset.sum_sub_distrib, ← Finset.sum_mul, ← Nat.cast_sum, InfinitePlace.sum_mult_eq]
   linarith
 
-end Arithmetic.PointsImpl
+end Arithmetic.ExplicitTowerBounds

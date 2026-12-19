@@ -11,23 +11,23 @@ namespace ArithmeticProofFramework.FlatRealization.PropDecidableFlatTheory
 
 variable {A B ι κ : Type}
 
-def HaveIPropDecidableCondition_2 (e : mvPolynomialMatrix A) (ψ : A → ∀ l, e.X l) : Prop :=
+def HaveIPropDecidableCondition_2 (e : PlanarTensorFamily A) (ψ : A → ∀ l, e.X l) : Prop :=
   ∀ ω z, e.T ω z = haveI := Classical.propDecidable (z = ψ ω); if z = ψ ω then 1 else 0
 
-theorem notNotInProof {e : mvPolynomialMatrix A} {ψ : A → ∀ l, e.X l} (h1 : ∀ ω, e.T ω (ψ ω) = 1) (h0 : ∀ ω z, e.T ω z ≠ 0 → z = ψ ω) :
+theorem notNotInProof {e : PlanarTensorFamily A} {ψ : A → ∀ l, e.X l} (h1 : ∀ ω, e.T ω (ψ ω) = 1) (h0 : ∀ ω z, e.T ω z ≠ 0 → z = ψ ω) :
     HaveIPropDecidableCondition_2 e ψ := fun ω z => by
   split_ifs with h
   · rw [h, h1]
   · exact not_not.1 fun hNeInProof => h (h0 ω z hNeInProof)
 
-theorem HaveIPropDecidableCondition_2.ackMembership {e : mvPolynomialMatrix A} {ψ : A → ∀ l, e.X l} (h : HaveIPropDecidableCondition_2 e ψ) (ω : A) : e.T ω (ψ ω) = 1 :=
+theorem HaveIPropDecidableCondition_2.ackMembership {e : PlanarTensorFamily A} {ψ : A → ∀ l, e.X l} (h : HaveIPropDecidableCondition_2 e ψ) (ω : A) : e.T ω (ψ ω) = 1 :=
   (h ω _).trans (ite_eq_left rfl)
 
-theorem HaveIPropDecidableCondition_2.eq {e : mvPolynomialMatrix A} {ψ : A → ∀ l, e.X l} (h : HaveIPropDecidableCondition_2 e ψ) {ω : A} {z} (hz : e.T ω z ≠ 0) : z = ψ ω :=
+theorem HaveIPropDecidableCondition_2.eq {e : PlanarTensorFamily A} {ψ : A → ∀ l, e.X l} (h : HaveIPropDecidableCondition_2 e ψ) {ω : A} {z} (hz : e.T ω z ≠ 0) : z = ψ ω :=
   not_not.1 fun hNeInProof => hz ((h ω z).trans (ite_eq_right hNeInProof))
 
 section tell
-variable {e : mvPolynomialMatrix A} {ψ : A → ∀ l, e.X l} {Q : Type} [Fintype Q] (M : Q → Type) [∀ p, Fintype (M p)]
+variable {e : PlanarTensorFamily A} {ψ : A → ∀ l, e.X l} {Q : Type} [Fintype Q] (M : Q → Type) [∀ p, Fintype (M p)]
   (lab : ∀ p, A → M p) (q : Q → EuclideanPlane)
 
 def lab_8 (ψ : A → ∀ l, e.X l) (ω : A) : ∀ l, (e.labGtRec M lab q).X l := Sum.rec (ψ ω) fun p => lab p ω
@@ -40,15 +40,15 @@ theorem HaveIPropDecidableCondition_2.labGtRec (h : HaveIPropDecidableCondition_
   rcases l with l | p
   exacts [congrFun h2 l, h1 p]
 
-theorem labEqInl_2 (ω : A) : (e.labGtRec M lab q).supportLeUniv (lab_8 M lab q ψ ω) = e.supportLeUniv (ψ ω) :=
-  congrArg (· + e.finsuppStrictBound) <| (Fintype.sum_sum_type _).trans <| (congrArg (_ + ·) sum_const_zero).trans (add_zero _)
+theorem labEqInl_2 (ω : A) : (e.labGtRec M lab q).totalWeight (lab_8 M lab q ψ ω) = e.totalWeight (ψ ω) :=
+  congrArg (· + e.weightOffset) <| (Fintype.sum_sum_type _).trans <| (congrArg (_ + ·) sum_const_zero).trans (add_zero _)
 end tell
 
-section detEqFromCols
-variable [Fintype ι] {a : ι → mvPolynomialMatrix A} {ψ : ∀ i, A → ∀ l, (a i).X l}
+section Auxiliary
+variable [Fintype ι] {a : ι → PlanarTensorFamily A} {ψ : ∀ i, A → ∀ l, (a i).X l}
 
 open Classical in
-def recInProof_7 (a : ι → mvPolynomialMatrix A) (ψ : ∀ i, A → ∀ l, (a i).X l) (s : ι × A) : ∀ l, (mvPolynomialMatrix.detEqFromCols a).X l :=
+def recInProof_7 (a : ι → PlanarTensorFamily A) (ψ : ∀ i, A → ∀ l, (a i).X l) (s : ι × A) : ∀ l, (PlanarTensorFamily.glue a).X l :=
   Option.rec s.1 fun p => if p.1 = s.1 then some (ψ p.1 s.2 p.2) else none
 
 theorem recIdentity_6 (i : ι) (ω : A) (l : (a i).L) : recInProof_7 a ψ (i, ω) (some ⟨i, l⟩) = some (ψ i ω l) :=
@@ -57,7 +57,7 @@ theorem recIdentity_6 (i : ι) (ω : A) (l : (a i).L) : recInProof_7 a ψ (i, ω
 theorem recEqNone {i j : ι} (h : j ≠ i) (ω : A) (l : (a j).L) : recInProof_7 a ψ (i, ω) (some ⟨j, l⟩) = none :=
   ite_eq_right h
 
-theorem recInProof_14 (h : ∀ i, HaveIPropDecidableCondition_2 (a i) (ψ i)) : HaveIPropDecidableCondition_2 (mvPolynomialMatrix.detEqFromCols a) (recInProof_7 a ψ) := by
+theorem recInProof_14 (h : ∀ i, HaveIPropDecidableCondition_2 (a i) (ψ i)) : HaveIPropDecidableCondition_2 (PlanarTensorFamily.glue a) (recInProof_7 a ψ) := by
   classical
   refine notNotInProof (fun ⟨i, ω⟩ => ?_) fun ⟨i, ω⟩ z hz => ?_
   · refine (ite_eq_left rfl).trans ((ite_eq_left fun j l hj => recEqNone hj ω l).trans ?_)
@@ -78,9 +78,9 @@ theorem recInProof_14 (h : ∀ i, HaveIPropDecidableCondition_2 (a i) (ψ i)) : 
         exact (h3 l).trans (recIdentity_6 j ω l).symm
       · exact (h2 j l hj).trans (recEqNone hj ω l).symm
 
-theorem recIdentity_3 (i : ι) (ω : A) : (mvPolynomialMatrix.detEqFromCols a).supportLeUniv (recInProof_7 a ψ (i, ω)) = (a i).supportLeUniv (ψ i ω) := by
+theorem recIdentity_3 (i : ι) (ω : A) : (PlanarTensorFamily.glue a).totalWeight (recInProof_7 a ψ (i, ω)) = (a i).totalWeight (ψ i ω) := by
   classical
-  refine (add_zero _).trans ((Fintype.sum_option _).trans ((add_comm _ _).trans (congrArg (· + (a i).finsuppStrictBound) ?_)))
+  refine (add_zero _).trans ((Fintype.sum_option _).trans ((add_comm _ _).trans (congrArg (· + (a i).weightOffset) ?_)))
   rw [Fintype.sum_sigma, sum_eq_single i (fun j _ hj => sum_eq_zero fun l _ => ?_) (by simp)]
   · exact sum_congr rfl fun l _ => congrArg (fun o : Option _ => o.elim 0 ((a i).wt l)) (recIdentity_6 i ω l)
   · exact congrArg (fun o : Option _ => o.elim 0 ((a j).wt l)) (recEqNone hj ω l)
@@ -92,7 +92,7 @@ theorem iIdentity_4 {i : ι} {ω : A} {s' : ι × A} {l : (a i).L}
     cases ((recIdentity_6 i ω l).symm.trans h).trans (recEqNone hNeInProof ω' l)
   exact ⟨rfl, Option.some.inj (((recIdentity_6 i ω l).symm.trans h).trans (recIdentity_6 i ω' l))⟩
 
-theorem recIdentity {a' : ι → mvPolynomialMatrix A} {ψ' : ∀ i, A → ∀ l, (a' i).X l} {j : ι} {l : (a j).L} {l' : (a' j).L}
+theorem recIdentity {a' : ι → PlanarTensorFamily A} {ψ' : ∀ i, A → ∀ l, (a' i).X l} {j : ι} {l : (a j).L} {l' : (a' j).L}
     (hl : ∀ ω ω', ψ' j ω l' = ψ' j ω' l' → ψ j ω l = ψ j ω' l) {s s' : ι × A}
     (h : recInProof_7 a' ψ' s (some ⟨j, l'⟩) = recInProof_7 a' ψ' s' (some ⟨j, l'⟩)) :
     recInProof_7 a ψ s (some ⟨j, l⟩) = recInProof_7 a ψ s' (some ⟨j, l⟩) := by
@@ -106,16 +106,16 @@ theorem recIdentity {a' : ι → mvPolynomialMatrix A} {ψ' : ∀ i, A → ∀ l
       rintro rfl
       exact hi (iIdentity_4 h.symm).1
     exact (recEqNone hi ω l).trans (recEqNone hi' ω' l).symm
-end detEqFromCols
+end Auxiliary
 
 section link
-variable [Fintype A] [Fintype B] (s : ℝ) {t : mvPolynomialMatrix B} {u : mvPolynomialMatrix A} {χ : B → ∀ l, t.X l} {ψ : A → ∀ l, u.X l}
+variable [Fintype A] [Fintype B] (s : ℝ) {t : PlanarTensorFamily B} {u : PlanarTensorFamily A} {χ : B → ∀ l, t.X l} {ψ : A → ∀ l, u.X l}
 
-def recInProof_12 (k : B → A → ℚ) (χ : B → ∀ l, t.X l) (ψ : A → ∀ l, u.X l) (σ : B × A) : ∀ v, (integralIdentityIdentity_2 s t u k).X v :=
+def recInProof_12 (k : B → A → ℚ) (χ : B → ∀ l, t.X l) (ψ : A → ∀ l, u.X l) (σ : B × A) : ∀ v, (kernelPairing s t u k).X v :=
   Sum.rec (χ σ.1) (ψ σ.2)
 
 theorem recGt_7 (k : B → A → ℚ) (ht : HaveIPropDecidableCondition_2 t χ) (hu : HaveIPropDecidableCondition_2 u ψ) :
-    HaveIPropDecidableCondition (integralIdentityIdentity_2 s t u k) (fun σ => k σ.1 σ.2) (recInProof_12 s k χ ψ) := fun z => by
+    HaveIPropDecidableCondition (kernelPairing s t u k) (fun σ => k σ.1 σ.2) (recInProof_12 s k χ ψ) := fun z => by
   rw [Fintype.sum_prod_type]
   refine sum_congr rfl fun β _ => sum_congr rfl fun α _ => ?_
   split_ifs with h
@@ -128,16 +128,16 @@ theorem recGt_7 (k : B → A → ℚ) (ht : HaveIPropDecidableCondition_2 t χ) 
     exacts [congrFun (ht.eq (right_ne_zero_of_mul h1)) v, congrFun (hu.eq h2) v]
 
 theorem inlIdentity_5 (k : B → A → ℚ) (σ : B × A) :
-    (integralIdentityIdentity_2 s t u k).supportLeUniv (recInProof_12 s k χ ψ σ) = t.supportLeUniv (χ σ.1) + u.supportLeUniv (ψ σ.2) :=
-  (congrArg (· + (t.finsuppStrictBound + u.finsuppStrictBound)) (Fintype.sum_sum_type _)).trans (add_add_add_comm _ _ _ _)
+    (kernelPairing s t u k).totalWeight (recInProof_12 s k χ ψ σ) = t.totalWeight (χ σ.1) + u.totalWeight (ψ σ.2) :=
+  (congrArg (· + (t.weightOffset + u.weightOffset)) (Fintype.sum_sum_type _)).trans (add_add_add_comm _ _ _ _)
 end link
 
 section pair
-variable [Fintype A] (s : ℝ) {t u : mvPolynomialMatrix A} {χ : A → ∀ l, t.X l} {ψ : A → ∀ l, u.X l}
+variable [Fintype A] (s : ℝ) {t u : PlanarTensorFamily A} {χ : A → ∀ l, t.X l} {ψ : A → ∀ l, u.X l}
 
-def recInProof_9 (χ : A → ∀ l, t.X l) (ψ : A → ∀ l, u.X l) (ω : A) : ∀ v, (evalEqZero s t u).X v := Sum.rec (χ ω) (ψ ω)
+def recInProof_9 (χ : A → ∀ l, t.X l) (ψ : A → ∀ l, u.X l) (ω : A) : ∀ v, (normalizedDiagPairing s t u).X v := Sum.rec (χ ω) (ψ ω)
 
-theorem recGt_4 (ht : HaveIPropDecidableCondition_2 t χ) (hu : HaveIPropDecidableCondition_2 u ψ) : HaveIPropDecidableCondition (evalEqZero s t u) (fun _ => 1) (recInProof_9 s χ ψ) := by
+theorem recGt_4 (ht : HaveIPropDecidableCondition_2 t χ) (hu : HaveIPropDecidableCondition_2 u ψ) : HaveIPropDecidableCondition (normalizedDiagPairing s t u) (fun _ => 1) (recInProof_9 s χ ψ) := by
   classical
   have h := (recGt_7 s (fun β α => if β = α then 1 else 0) ht hu).restrictImpl (f := fun ω : A => (ω, ω))
     (fun _ _ h => congrArg Prod.fst h) fun σ hσ => ite_eq_right fun h => hσ ⟨σ.1, Prod.ext rfl h⟩
@@ -147,12 +147,12 @@ theorem recGt_4 (ht : HaveIPropDecidableCondition_2 t χ) (hu : HaveIPropDecidab
   exact h
 
 theorem recEqLog (ω : A) :
-    (evalEqZero s t u).supportLeUniv (recInProof_9 s χ ψ ω) = t.supportLeUniv (χ ω) + u.supportLeUniv (ψ ω) - s * Real.log (Fintype.card A) :=
+    (normalizedDiagPairing s t u).totalWeight (recInProof_9 s χ ψ ω) = t.totalWeight (χ ω) + u.totalWeight (ψ ω) - s * Real.log (Fintype.card A) :=
   (addIdentity_55 _ _ _).trans (congrArg (· + _) (inlIdentity_5 s _ (ω, ω)))
 end pair
 
 section adjoinIdentity
-variable [Fintype A] [Fintype ι] [Fintype κ] (s : ℝ) {b : κ → mvPolynomialMatrix A} {a : ι → mvPolynomialMatrix A} (m : Matrix κ ι ℚ)
+variable [Fintype A] [Fintype ι] [Fintype κ] (s : ℝ) {b : κ → PlanarTensorFamily A} {a : ι → PlanarTensorFamily A} (m : Matrix κ ι ℚ)
   {χ : ∀ k, A → ∀ l, (b k).X l} {ψ : ∀ i, A → ∀ l, (a i).X l}
 
 def adjoinIdentity_6 (χ : ∀ k, A → ∀ l, (b k).X l) (ψ : ∀ i, A → ∀ l, (a i).X l) (σ : (κ × ι) × A) :
@@ -171,8 +171,8 @@ theorem adjoinIdentityGt (hb : ∀ k, HaveIPropDecidableCondition_2 (b k) (χ k)
   rw [hμ] at h
   exact h
 
-theorem adjoinIdentityEqInl (σ : (κ × ι) × A) : (adjoinIdentity s b a m).supportLeUniv (adjoinIdentity_6 s m χ ψ σ) =
-    (b σ.1.1).supportLeUniv (χ _ σ.2) + (a σ.1.2).supportLeUniv (ψ _ σ.2) - s * Real.log (Fintype.card A) := by
+theorem adjoinIdentityEqInl (σ : (κ × ι) × A) : (adjoinIdentity s b a m).totalWeight (adjoinIdentity_6 s m χ ψ σ) =
+    (b σ.1.1).totalWeight (χ _ σ.2) + (a σ.1.2).totalWeight (ψ _ σ.2) - s * Real.log (Fintype.card A) := by
   rw [← recIdentity_3 (ψ := χ), ← recIdentity_3 (ψ := ψ)]
   exact (addIdentity_55 _ _ _).trans (congrArg (· + _) (inlIdentity_5 s _ ((σ.1.1, σ.2), (σ.1.2, σ.2))))
 

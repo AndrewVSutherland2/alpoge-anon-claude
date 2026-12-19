@@ -6,11 +6,11 @@ set_option synthInstance.maxSize 9999
 set_option synthInstance.maxHeartbeats 400000
 namespace PureShimuraBounds.CanonicalModels.IsHomogeneousMaxSizeTheory
 open PureShimura PureShimuraBounds.K Matrix MvPolynomial
-variable {σ κ ι β : Type} [Fintype σ] [Fintype κ] {Z j n w : ℕ} (z : ContainsSpecialLinearImpl Z) {P : MvPolynomial σ ℂ}
-theorem detBound_3 {D : Dt} (s : mvPowerSeries_3 D Z) : (isKillingDistinct D.L ℤ).det.natAbs ≤ A 1 Z := by
+variable {σ κ ι β : Type} [Fintype σ] [Fintype κ] {Z j n w : ℕ} (z : IsLarge Z) {P : MvPolynomial σ ℂ}
+theorem detBound_3 {D : Dt} (s : mvPowerSeries_3 D Z) : (killingMatrix D.L ℤ).det.natAbs ≤ A 1 Z := by
   have : submoduleInProof_25 (cardGt s.1) D.L 0 := ⟨s.2.1⟩
-  have := ((ForAllDataInProof.denIsIntegral _ _ (impOfNatLe (K.integralBound (K := ℂ) (cardGt s.1) 99 (b := (isKillingDistinct D.L ℂ).det) (by decide) ()) (cardGtMvPolynomial s.1 99))).2.2.2.2.2.2 (isKillingDistinct D.L ℤ).det
-    ((Int.cast_det (isKillingDistinct D.L ℤ)).symm.trans (Rat.cast_intCast _).symm)).2
+  have := ((ForAllDataInProof.denIsIntegral _ _ (impOfNatLe (K.integralBound (K := ℂ) (cardGt s.1) 99 (b := (killingMatrix D.L ℂ).det) (by decide) ()) (cardGtMvPolynomial s.1 99))).2.2.2.2.2.2 (killingMatrix D.L ℤ).det
+    ((Int.cast_det (killingMatrix D.L ℤ)).symm.trans (Rat.cast_intCast _).symm)).2
   rw [Rat.num_intCast, Int.abs_eq_natAbs] at this
   exact Int.ofNat_le.1 this
 theorem lamDvdS {q : ℚ} (h : IsAlgebraicSubringCondition Z q) : q.den ∣ Z.factorial :=

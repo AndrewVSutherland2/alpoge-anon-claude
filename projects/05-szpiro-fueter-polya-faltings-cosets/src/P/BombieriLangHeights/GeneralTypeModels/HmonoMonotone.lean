@@ -8,13 +8,13 @@ namespace Arithmetic.V.SchemeSetting
 
 open Encodable Arithmetic.V.EffectiveForm
 
-private lemma powBoundInProof_189 {G : ℕ → ℕ} (hG : ValuationCondition G) {x y b : ℕ} (hx : x ≤ b + 2)
+private lemma powBoundInProof_189 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {x y b : ℕ} (hx : x ≤ b + 2)
     (hy : y ≤ b + 2) : x ^ y ≤ G b :=
   calc x ^ y ≤ (b + 2) ^ y := Nat.pow_le_pow_left hx y
     _ ≤ (b + 2) ^ (b + 2) := Nat.pow_le_pow_right (by omega) hy
     _ ≤ G b := hG.2 b
 
-private lemma addBound_28 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b + 2 ≤ G b :=
+private lemma addBound_28 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b + 2 ≤ G b :=
   calc b + 2 = (b + 2) ^ 1 := (pow_one _).symm
     _ ≤ G b := powBoundInProof_189 hG le_rfl (by omega)
 

@@ -14,13 +14,13 @@ namespace Arithmetic.EffectiveFormImpl
 open Parshin FunctionFieldCurves
 
 structure BirationalData : Prop where
-  genSearchProcedure : TopConditionRothConditionCondition_2
-  embedShadow : TopConditionRothConditionCondition_3
-  matrixDimHx : TopConditionRothConditionCondition
+  genSearchProcedure : SearchCompactnessOfEmbedding
+  embedShadow : EmbeddingFactsOfComputability
+  matrixDimHx : NonsolutionCellOfCompactness
   outHgood : GroundAvoidsCentersCondition_2
   hcardCard_2 : ArithmeticCondition_71
-  rangeAll : RothConditionUniformCondition
-  rothCondition : RothCondition_2
+  rangeAll : WitnessBoundOfCompactness
+  encode_bounds : EncodeBoundsOfComputability
   uniformCondition : UniformCondition
   listMatrix : LamConditionTopConditionCondition
   pureSubmoduleGt : TopConditionLamConditionCondition
@@ -40,7 +40,7 @@ structure BirationalData : Prop where
   orIffNotImpRightNotNot : IntegralDataCondition
   injectiveIdentityHf : DataLamConditionCondition
   lamCard_2 : LamConditionHeightLeCondition
-  hliftHquot : LangCondition
+  hliftHquot : RootHeightLeParamHeight
   ofFiniteInsert : AlgebraicDualCondition
   inrGtThin : AvoidsCentersCondition
   oneBoundBoundedDegree : HeightTransferCondition
@@ -101,7 +101,7 @@ theorem BirationalData.placeInlInr (h : BirationalData) (t : BallEtaleSizedItera
   have ou := h.matrixDimHx t ty co
   have cm := h.hcardCard_2 t co ou (h.outHgood t ty ou)
   have starIdentity_2 := h.rangeAll t co cm
-  have siImpl := h.rothCondition t
+  have siImpl := h.encode_bounds t
   have li := h.uniformCondition t ty siImpl co cm starIdentity_2
   have al := h.listMatrix t siImpl cm
   have differentiableOnGtEval := h.pureSubmoduleGt ty siImpl al
@@ -117,17 +117,17 @@ theorem BirationalData.placeInlInr (h : BirationalData) (t : BallEtaleSizedItera
   have finsuppAntidiagIffDegree := h.pullAtom elimMono
   have ce := h.monoUnfold t siImpl
   have mapMulMulNeZeroEq := h.projInr t cm
-  have injectiveIdentity := DataImpl.disjointUnionUnion o.val.valuationInProof_4 p
+  have injectiveIdentity := BranchFrames.disjointUnionUnion o.val.valuationInProof_4 p
   have pb := h.orIffNotImpRightNotNot (SpecialisationHeights.hgoodHrank a u SpecialisationHeights.valueNonnegSubmatrixIdentity o.term.meanInProof)
     (SpecialisationHeights.hGGHspan_2 (SpecialisationHeights.arithmeticInProof_150 o.evalEqPow.heightInProof_3 o.val.metricStrictBound o.val.poly) SpecialisationHeights.isFractionRingDivSurjective_3) ce
   have de := h.searchProcedureProj t ty siImpl cm starIdentity_2 ce (h.hliveMean_2 c a ce) h.arithmeticAllDegreesForm_17 mapMulMulNeZeroEq
     (h.inlNotForall t ty li ce pb (h.hliveMean c a ce) mapMulMulNeZeroEq)
-  have decreasingByInProof := h.ofFiniteInsert p (DataImpl.submoduleSpanInProof p injectiveIdentity) differentiableOnGtEval tr (h.rangeIdentityMatrix t siImpl li al differentiableOnGtEval tr) (h.hliftHquot p injectiveIdentity)
+  have decreasingByInProof := h.ofFiniteInsert p (BranchFrames.submoduleSpanInProof p injectiveIdentity) differentiableOnGtEval tr (h.rangeIdentityMatrix t siImpl li al differentiableOnGtEval tr) (h.hliftHquot p injectiveIdentity)
   ⟨differentiableOnGtEval, tr, h.rangeIdentityAckBound t siImpl li al differentiableOnGtEval, pd, arrGt, existsIsUnitFactorial_2, evalIdentity_4, kl, h.submoduleGtHQ c differentiableOnGtEval tr pd arrGt existsIsUnitFactorial_2 kl (h.repRel c differentiableOnGtEval tr pd arrGt re pderivGt kl),
     h.matrixSubmodule_9 differentiableOnGtEval tr evalIdentity_4, elimMono, finsuppAntidiagIffDegree, h.negFilterUpwards elimMono finsuppAntidiagIffDegree, decreasingByInProof, h.inrGtThin p (SpecialisationHeights.isIntegralIsAlgebraic p) elimMono decreasingByInProof,
     h.oneBoundBoundedDegree a p injectiveIdentity differentiableOnGtEval tr elimMono (h.lamCard_2 p al differentiableOnGtEval tr de ce (h.injectiveIdentityHf p injectiveIdentity ce)) decreasingByInProof⟩
 
-open DataImpl in
+open BranchFrames in
 theorem BirationalData.valuationLePow_3 (h : BirationalData) (o : CramerGeneratesSolutionsGlobalData) (n : roleInProof) (l : Loc.BallEtaleSizedIteratesData) (f : GenusConditionDerivationCondition_2) :
     LamOddCondition ∧ SlopeInequality.LamNumberFieldCondition :=
   have c := o.evalEqPow.aevalEqAlgebraMap

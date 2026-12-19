@@ -41,13 +41,13 @@ structure ValuationSubringEquivPermToLexData (Y : ℕ → Pt e → FlipCondition
     (γ : FlipCondition D.n (expAevalIdentity p)) (ϱ : FlipCondition e.s.N ℂ) (N f : ℕ) (h₁ : FlipCondition e.s.N e.K) (Q Z : Pt e) (Δ : ValuationAlgebraMapNatTraceDualData Λ Q) : Prop where
   y : Y N P h₁ Q ∧ e.Xb Λ e.μ b h₁
   on : Z.a ∈ existsSingle D p 3 ∧ ∃ ev g, Δ.subringInProof_3 (p ^ (-1 / c : ℝ)) Z ev g
-  unit : ∃ c x h, RelativeInequalityAt Z c x h ∧ Lie.IsUnitCondition e.H.L h
+  unit : ∃ c x h, PresentedInChart Z c x h ∧ Lie.IsUnitCondition e.H.L h
   fix : ∀ η j, PpImpl P γ η j → e.DetTopCondition ϱ j → Eq (Z.existsDetNatAbs η) (Z.finrankIdentity j)
   frob : 0 < f ∧ f ≤ p ^ c ∧ f ∣ SubgroupZModCondition.natDegreeBound c p ∧ ∀ i, ∃ u u', C.SrcTgtCoreConditionToRData (e.v.σ ^ (f * i)) Z.y Z.y u ∧ subfieldInProof_3 u u' ∧
     u' * Z.a = Z.a * γ ^ (f * i)
 def PolynomialMonotoneCondition : Prop := SubgroupTopCondition_2 fun {_ _ p _} e c => ∀ c₀ Y, submoduleInProof_94 e c₀ Y → ∀ Λ P b γ ϱ (B : ℕ), BsImpl P b γ → e.Xb Λ e.μ b 1 → e.DimFinrankCondition Λ ϱ →
   e.DetTopCondition ϱ b → (∀ i j, e.v.ν (ϱ i j) ≤ p ^ B) → ∃ f h₁ Q Z Δ, ValuationSubringEquivPermToLexData Y c Λ P b γ ϱ (c * (B + 1)) f h₁ Q Z Δ
-def SubringCharZeroCondition_3 : Prop := SubgroupTopCondition_2 fun {D _ p _} e _ => ∀ (Z : Pt e) c x h η j q, RelativeInequalityAt Z c x h → Lie.IsUnitCondition e.H.L h → η ∈ e.subfieldOneMem →
+def SubringCharZeroCondition_3 : Prop := SubgroupTopCondition_2 fun {D _ p _} e _ => ∀ (Z : Pt e) c x h η j q, PresentedInChart Z c x h → Lie.IsUnitCondition e.H.L h → η ∈ e.subfieldOneMem →
   j ∈ ChevalleyGroups.G e.H ⊤ ⊤ → Eq (Z.existsDetNatAbs η) (Z.finrankIdentity j) →
   FlipConditionCondition_3 D q η → ∃ 𝔱 δ d, DetTopCondition_2 D 𝔱 Z.y ∧ DetTopCondition D 𝔱 δ ∧ Nat.Coprime d p ∧ matrixInProof_3.DenEqvCondition D D d δ ∧ matrixInProof_10 p δ * Z.a = Z.a * η ∧
     e.C j * Z.E = Z.E * matrixInProof_3.idealEqFinrank δ ∧ (∀ a, δ *ᵥ a = a → a ∈ 𝔱) ∧ D.n ≤ ((η - 1).map (· q)).rank + Module.finrank ℚ 𝔱 ∧
@@ -59,17 +59,17 @@ def subInProof_11 (D : Dt) (U : CoeffConstantZeroCondition D.n) (t : MatrixMvPol
   ∀ x ∈ D.submoduleSubmodule U y, D.pm x *ᵥ a ∈ Submodule.span ℂ (comapIdentity '' (submoduleInProof_2 U : Set (MatrixMvPolynomialCondition D.n ℝ)))}
 def MvPolynomialTotalDegreeCondition_22 (U : CoeffConstantZeroCondition D.n) (t : MatrixMvPolynomialCondition D.n ℤ) (Λ : ChevalleyGroups.LtImpl e.l) (P : Pt e) : Prop :=
   P.E.mulVec '' subInProof_11 D U t P.y = {a | ∀ i, a i ≠ 0 → e.H.wt i ∈ Λ}
-def GeneralPositionImpl (D : Dt) (U : CoeffConstantZeroCondition D.n) (t : MatrixMvPolynomialCondition D.n ℤ) (y : MatrixMvPolynomialCondition D.n ℝ) : Prop := D.IntegralIdentityLogCondition U y ∧ zeroLocusGt t ∈ U ∧
+def CentralInSubalgebraContainingCentralizer (D : Dt) (U : CoeffConstantZeroCondition D.n) (t : MatrixMvPolynomialCondition D.n ℤ) (y : MatrixMvPolynomialCondition D.n ℝ) : Prop := D.IntegralIdentityLogCondition U y ∧ zeroLocusGt t ∈ U ∧
   (∀ a ∈ U, ad D.L ℚ (zeroLocusGt t) *ᵥ a = 0) ∧ (∀ a ∈ U, (∀ a' ∈ U, ad D.L ℚ a *ᵥ a' = 0) → ∀ b, ad D.L ℚ (zeroLocusGt t) *ᵥ b = 0 →
     ad D.L ℚ a *ᵥ b = 0) ∧ ∃ a ∈ U, ∀ b, ad D.L ℚ a *ᵥ b = 0 → b ∈ U
 def SubgroupCondition_2 (S : EvenAevalIdentityValuationData) : Prop := ∀ D, Top.CastAddCondition D → Lie.SubmoduleColIdentityCondition D.L → ∀ (g : subgroupInProof_12 D (S.C D)) (ζ : ℂ), IsAlgebraic ℚ ζ → ∃ c : ℕ,
   ∀ y k η U t (B : ℕ), (S.C D).subalgebraInProof k y →
-  (S.C D).DerivationMvPolynomialCondition k y η → GeneralPositionImpl D U t y → D.MatrixSubmoduleCondition U B → (∀ i, |t i| ≤ B) → ∃ (r : ℕ) (k₁ : IntermediateField ℚ ℂ) (_ : NumberField k₁),
+  (S.C D).DerivationMvPolynomialCondition k y η → CentralInSubalgebraContainingCentralizer D U t y → D.MatrixSubmoduleCondition U B → (∀ i, |t i| ≤ B) → ∃ (r : ℕ) (k₁ : IntermediateField ℚ ℂ) (_ : NumberField k₁),
     0 < r ∧ ζ ∈ k₁ ∧ Real.log r ≤ (Module.finrank ℚ k + η + B + 2) ^ c ∧ Module.finrank ℚ ↥(k ⊔ k₁) ≤ c * Module.finrank ℚ k ∧
     (∀ q : ℕ, q.Prime → (q : ℤ) ∣ NumberField.discr k₁ → q ∣ r) ∧ ∀ (p : ℕ) [Fact p.Prime] (e : padicAlgCl D (S.C D) p), e.tosubgroupInProof_12 = g → ¬ p ∣ r →
       (∀ a ∈ k₁, e.v.σ a = a) → MulFinTwoEtaFinTwoTheory.ValuationCondition (S.C D) e.v y ∧ ∀ (P : Pt e) b γ, P.y = y → BsImpl P b γ →
         ∃ E b' Λ, BsImpl (⟨y, 1, E⟩ : Pt e) b' γ ∧ MvPolynomialTotalDegreeCondition_22 U t Λ (⟨y, 1, E⟩ : Pt e)
-def GeneralPositionSubmoduleCondition : Prop := SubgroupTopCondition_2 fun {D _ p _} e _ => ∀ U t Λ (P : Pt e) b γ η j ϱ, GeneralPositionImpl D U t P.y → MvPolynomialTotalDegreeCondition_22 U t Λ P → BsImpl P b γ → PpImpl P γ η j →
+def GeneralPositionSubmoduleCondition : Prop := SubgroupTopCondition_2 fun {D _ p _} e _ => ∀ U t Λ (P : Pt e) b γ η j ϱ, CentralInSubalgebraContainingCentralizer D U t P.y → MvPolynomialTotalDegreeCondition_22 U t Λ P → BsImpl P b γ → PpImpl P γ η j →
   η *ᵥ isAdicCompleteIdeal_2 p (zeroLocusGt t) = isAdicCompleteIdeal_2 p (zeroLocusGt t) → (∀ a ∈ U, η *ᵥ isAdicCompleteIdeal_2 p a ∈ Submodule.span (expAevalIdentity p) (isAdicCompleteIdeal_2 p '' (U : Set (MatrixMvPolynomialCondition D.n ℚ)))) →
   e.DimFinrankCondition ⊤ ϱ → e.DetTopCondition ϱ b → e.DetTopCondition ϱ j → (∀ i, e.H.wt i ≠ 0 → (ϱ⁻¹ * e.C j * ϱ) i i ≠ 1) →
   (∃ k ∈ ChevalleyGroups.G e.H Λ e.W.toSubring, b = k * e.H.finrankEqSubmodule e.μ e.ϖ) ∧ ∃ realInProof_38, e.DimFinrankCondition Λ realInProof_38 ∧ ∀ g, e.DetTopCondition ϱ g → e.DetTopCondition realInProof_38 g
@@ -80,7 +80,7 @@ def ValuationSubringIsHomogeneous_4 : Prop := SubgroupTopCondition_2 fun {_ C _ 
 def AffineHeightSubfieldCondition (S : EvenAevalIdentityValuationData) : Prop := ∀ D, Top.CastAddCondition D → Lie.SubmoduleColIdentityCondition D.L → ∃ c : ℕ, ∀ (p : ℕ) [Fact p.Prime] (v : MatrixSubmoduleArithmeticAction p) j, c < p →
   CoeffWeightedHomogeneousComponent (S.C D) v j ((j * p + 2) ^ c)
 def BasisIntermediateFieldCondition : Prop := SubgroupTopCondition_2 fun {D C p _} e c => ∀ c₀ c₁ Y U t Λ P b γ ϱ N f h₁ Q Z Δ a, 0 < c₀ → 0 < c₁ → submoduleInProof_94 e c₀ Y →
-  GeneralPositionImpl D U t P.y → MvPolynomialTotalDegreeCondition_22 U t Λ P →
+  CentralInSubalgebraContainingCentralizer D U t P.y → MvPolynomialTotalDegreeCondition_22 U t Λ P →
   BsImpl P b γ → (∃ k ∈ ChevalleyGroups.G e.H Λ e.W.toSubring, b = k * e.H.finrankEqSubmodule e.μ e.ϖ) → ValuationSubringEquivPermToLexData Y c₁ Λ P b γ ϱ N f h₁ Q Z Δ → CoeffWeightedHomogeneousComponent C e.v (2 * N) a →
   ∃ x ∈ D.submoduleSubmodule U P.y, ∃ (w : ℕ → memPts D.n) (w' : FlipCondition D.n (expAevalIdentity p)) (E : subringInProof_4 e), w' ∈ existsSingle D p 3 ∧ subfieldInProof_3 (fun M => (w M).1) w' ∧
     SubgroupEquivSubmoduleCondition (p ^ (2 * N)) ⟨x, w'⁻¹, E⟩ Z ∧ ∀ M, subringInProof p M → (w M ∈ D.subMembership 3 ∧ (w M).1 *ᵥ t = t ∧ ∀ a ∈ U, isAlgebraicIff (w M).1 *ᵥ a ∈ U) ∧

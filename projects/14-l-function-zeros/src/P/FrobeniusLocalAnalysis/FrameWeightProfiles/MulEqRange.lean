@@ -1,6 +1,6 @@
 module
 
-public import P.FrobeniusLocalAnalysis.FrameWeightProfiles.ArtinLSeriesLocalResolutionData
+public import P.FrobeniusLocalAnalysis.FrameWeightProfiles.FrobeniusChainProfiles
 public import P.GaloisPrimeEstimates.ResidueMeasureConditions.AlgebraMapLogCondition
 public import P.GaloisPrimeEstimates.ResidueVariableParts.RangeIndicator
 public import P.GaloisPrimeEstimates.DepthProfiles.IoiLeMvPolynomial

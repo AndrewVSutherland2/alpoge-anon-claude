@@ -90,15 +90,15 @@ theorem subInProof {η l : ℝ} (h0 : 0 < η) (h4 : η < 1 / 4) (hl : 0 ≤ l) :
   have hq : 0 < (1 + η / 2) / (1 - η / 4) := by positivity
   have hw : windowMass η = Real.log ((1 + η / 2) / (1 - η / 4)) := rfl
   have up := Real.log_le_sub_one_of_pos hq
-  have totalDegreeIffEval := Real.one_sub_inv_le_log_of_pos hq
-  rw [inv_div, one_sub_div (by positivity), div_le_iff₀ (by linarith), ← hw] at totalDegreeIffEval
+  have argumentInProof_518 := Real.one_sub_inv_le_log_of_pos hq
+  rw [inv_div, one_sub_div (by positivity), div_le_iff₀ (by linarith), ← hw] at argumentInProof_518
   rw [div_sub_one hx.ne', le_div_iff₀ hx, ← hw] at up
   have hw0 : 0 ≤ windowMass η := by nlinarith
   refine ⟨h0, h4, by nlinarith, by nlinarith, ?_, by simp only [lo]; nlinarith,
     by simp only [lo]; nlinarith, ?_⟩
   · rw [hw, Real.exp_log hq, div_le_iff₀ hx]; nlinarith
   · simp only [hiEnd, lo]
-    nlinarith [mul_le_mul_of_nonneg_left totalDegreeIffEval hl, mul_nonneg (mul_nonneg hl hw0) h0.le,
+    nlinarith [mul_le_mul_of_nonneg_left argumentInProof_518 hl, mul_nonneg (mul_nonneg hl hw0) h0.le,
       mul_nonneg (mul_nonneg hl hw0) (mul_nonneg h0.le (by linarith : (0 : ℝ) ≤ 1 - η))]
 
 theorem arithmeticSubIff_2 : ∀ᶠ s : Sc in subIff_2, AddMonoidAlgebraCondition s.subringMembership s.lam := by
@@ -124,7 +124,7 @@ theorem lamNonneg : ∀ᶠ s : Sc in subIff_2, 0 ≤ (1 + 3 / √s.t) * lo s.sub
   have h3 : s.t⁻¹ ≤ 3⁻¹ := inv_anti₀ (by norm_num) ht
   have he : s.subringMembership ≤ 1 / 9 := show s.t⁻¹ ^ 2 ≤ 1 / 9 by nlinarith [inv_pos.2 (by linarith : 0 < s.t)]
   have hl : 0 ≤ s.lam := by linarith [w.mulBoundInProof_2, w.lo_le]
-  have hAlgebraMapNeZero : 0 ≤ lo s.subringMembership s.lam := by linarith [w.mulBoundInProof_2]
+  have argumentInProof_405 : 0 ≤ lo s.subringMembership s.lam := by linarith [w.mulBoundInProof_2]
   have hw0 : 0 ≤ windowMass s.subringMembership := by linarith [w.hLe_7, w.pos]
   refine ⟨by positivity, ?_⟩
   calc (1 + 3 / √s.t) * lo s.subringMembership s.lam * windowMass s.subringMembership ≤ 4 * s.lam * s.subringMembership := by
@@ -133,10 +133,10 @@ theorem lamNonneg : ∀ᶠ s : Sc in subIff_2, 0 ≤ (1 + 3 / √s.t) * lo s.sub
 
 section ValuationMvPolynomialCondition
 variable {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p} {n j : ℕ} {lam η α : ℝ}
-  (T : TowerConstantsImpl W n lam η)
+  (T : DigitLevelRules W n lam η)
 
 theorem addIdentity_35 (j : ℕ) : T.ValuationMvPolynomialCondition j 1 = T.G (j + 1) := by
-  funext E; simp [TowerConstantsImpl.ValuationMvPolynomialCondition, toNNRealInProof_10]
+  funext E; simp [DigitLevelRules.ValuationMvPolynomialCondition, toNNRealInProof_10]
 
 theorem icc_5 (hj : j < n) (hα : α ∈ Set.Icc (0 : ℝ) 1) : IsCenteredEquivariant (T.ValuationMvPolynomialCondition j α) :=
   T.zModGt_2 j hj α hα
@@ -156,7 +156,7 @@ theorem lamBound_19 (hj : j ≤ n) (hw : 0 ≤ windowMass η) {E} (hE : IsUnifor
 
 theorem distEqMul (hj : j < n) (hα : α ∈ Set.Icc (0 : ℝ) 1) {E} (hE : IsUniformLocal E) :
     dist (T.ValuationMvPolynomialCondition j α E) (T.G (j + 1) E) = (1 - α) * √(windowMass η) := by
-  rw [← Real.sqrt_sq dist_nonneg, TowerConstantsImpl.ValuationMvPolynomialCondition, (T.toNNRealEqPow j hj α hα E hE).2.2,
+  rw [← Real.sqrt_sq dist_nonneg, DigitLevelRules.ValuationMvPolynomialCondition, (T.toNNRealEqPow j hj α hα E hE).2.2,
     Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (by linarith [hα.2])]
 
 end ValuationMvPolynomialCondition

@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 open TensorProduct
 
-namespace ProjectiveVarieties.coefficientNormImpl
+namespace ProjectiveVarieties.ComplexBaseChange
 
 noncomputable def toAffinePoint {k A : Type} [Field k] [Algebra k ℂ] [CommRing A] [Algebra k A] (δ : Derivation k A A) :
     Derivation ℂ (ℂ ⊗[k] A) (ℂ ⊗[k] A) :=
@@ -57,4 +57,4 @@ theorem metricStrictBound {g g' : ℂ → ℂ} {r : ℝ} (hg : ∀ s ∈ Metric.
     rw [show (fun y : Fin 1 → ℂ => g (y 0)) = g ∘ fun y => P y from rfl, h.fderiv]
     simp [P]
 
-end ProjectiveVarieties.coefficientNormImpl
+end ProjectiveVarieties.ComplexBaseChange

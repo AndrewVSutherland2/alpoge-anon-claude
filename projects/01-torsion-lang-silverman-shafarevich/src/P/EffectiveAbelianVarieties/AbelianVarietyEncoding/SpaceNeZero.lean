@@ -29,7 +29,7 @@ theorem actionIdentity [NumberField K] {A : OverSpecGrpGaloisData K} {j : V (Fin
         change AllData.specMapImpl ((σ.1 : ℂ →+* ℂ).comp (τ.1 : ℂ →+* ℂ)) ≫ P.xIdentity_2 =
           AllData.specMapImpl (σ.1 : ℂ →+* ℂ) ≫ AllData.specMapImpl (τ.1 : ℂ →+* ℂ) ≫ P.xIdentity_2
         simp [AllData.specMapImpl]) }
-  have existsCastSubmatrix (σ : AlgebraicNumberSetting.submoduleMatrix_2 (e '' K)) (ν : DualCondition K) (q : ∀ z, σ.1 (e z) = e (ν.1 z)) (P) :
+  have argumentInProof_466 (σ : AlgebraicNumberSetting.submoduleMatrix_2 (e '' K)) (ν : DualCondition K) (q : ∀ z, σ.1 (e z) = e (ν.1 z)) (P) :
       φ σ (io P) = io (ν • P) := AllData.Pt.ext (by
     change AllData.specMapImpl (σ.1 : ℂ →+* ℂ) ≫ AllData.specMapImpl e ≫ _ =
       AllData.specMapImpl e ≫ AllData.specMapImpl (ν.1 : AlgebraicNumbers →+* AlgebraicNumbers) ≫ _
@@ -42,14 +42,14 @@ theorem actionIdentity [NumberField K] {A : OverSpecGrpGaloisData K} {j : V (Fin
       obtain ⟨S, hS⟩ := AllData.expLtMatrix P
       refine ⟨S, fun σ k => ?_⟩
       obtain ⟨ν, hν⟩ := existsIsAlgClosureAlgebraicNumbers e (fx σ)
-      rw [existsCastSubmatrix σ ν hν, hS ν fun z w => e.injective ((hν z).symm.trans (k z w))],
+      rw [argumentInProof_466 σ ν hν, hS ν fun z w => e.injective ((hν z).symm.trans (k z w))],
     fun σ => t.FinrankIdentityCondition_2 (fx σ)⟩
   refine ⟨φ, ga, fun _ _ => rfl, fun σ γ B hσ h => ?_⟩
   have isHomogeneousIdentity : ∀ z ∈ K, σ (e z) = e z := fun z hz => by rw [hσ, γ.2 z hz]
   exact
     fun n P Q a b a' b' n0 hP hQ ha hb ha' hb' => h n a b a' b' n0
       (by rw [map_nsmul, ← ha, ← map_nsmul, hP, map_zero]) (by rw [map_nsmul, ← hb, ← map_nsmul, hQ, map_zero])
-      ⟨MatrixFrameConeData.rangeIdentity_2 isHomogeneousIdentity, by rw [← ha, ← ha']; exact existsCastSubmatrix _ γ hσ P⟩ ⟨MatrixFrameConeData.rangeIdentity_2 isHomogeneousIdentity, by rw [← hb, ← hb']; exact existsCastSubmatrix _ γ hσ Q⟩
+      ⟨MatrixFrameConeData.rangeIdentity_2 isHomogeneousIdentity, by rw [← ha, ← ha']; exact argumentInProof_466 _ γ hσ P⟩ ⟨MatrixFrameConeData.rangeIdentity_2 isHomogeneousIdentity, by rw [← hb, ← hb']; exact argumentInProof_466 _ γ hσ Q⟩
 
 theorem dIdentity_11 {κ : Type} [Fintype κ] [DecidableEq κ] {r : Matrix κ κ ZModCarrier} {c : ZModCarrier} {E D : Matrix κ κ ℤ}
     (hr : IsUnit r) (inv : ComplexCondition r c E E) (h : ∀ n : ℕ+, ∃ R : Matrix κ κ ℤ, R.map (↑) = r.map (· n) ∧
@@ -85,12 +85,12 @@ theorem symIdentity_37 {A : GaloisIsCommMonObjOfIsProperOfTheory.OverSpecGrpGalo
     have u (a : ComplexCarrier g) : (fun i => ((Pi.single a 1 : _ → ℤ) i : ℝ)) = Pi.single a 1 :=
       funext fun i => by simp [Pi.single_apply]
     simp [← hD, u]
-  have statement_eq_proof_type : of D = 16 • E := dIdentity_11 ((Group.isUnit _).map F.law) (inv ⟨s.1, s.2⟩) fun n =>
+  have argumentInProof_159 : of D = 16 • E := dIdentity_11 ((Group.isUnit _).map F.law) (inv ⟨s.1, s.2⟩) fun n =>
     (matrixLaw (s := ⟨s.1, s.2⟩) hχ hσ hjT hsym hD pair n).imp fun _ h => h.2
   have eq (a b) : B a b = 16 * sym a b := by
     obtain ⟨x, rfl⟩ := gEqInl a
     obtain ⟨y, rfl⟩ := gEqInl b
-    rw [hD, hsym, statement_eq_proof_type, show (16 • E).map ((↑) : ℤ → ℝ) = (16 : ℝ) • E.map (↑) from
+    rw [hD, hsym, argumentInProof_159, show (16 • E).map ((↑) : ℤ → ℝ) = (16 : ℝ) • E.map (↑) from
       ext fun a b => Int.cast_mul 16 (E a b), smul_mulVec, dotProduct_smul, smul_eq_mul]
   refine ⟨G, (differentiableAtGtTop eq).1, (differentiableAtGtTop eq).2, fun n n0 => (law n n0).imp fun U => .imp fun d h a o =>
     ⟨(h a o).1.2, (h a o).2.1, fun b q => ((h a o).2.2 b q).trans ?_⟩⟩

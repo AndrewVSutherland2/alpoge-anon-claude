@@ -1,6 +1,6 @@
 module
 public import P.VarietiesOverNumberFields.ProjBasicOpens.ProjectiveSpectrumExistsFinTwo
-public import P.VarietiesOverNumberFields.RegularFunctions.AbcStatementPairConditionCondition
+public import P.VarietiesOverNumberFields.RegularFunctions.LogFormHeightInequality
 public import P.AbcPolynomialMethod.AbcStatements.SharpInequalityAt
 
 @[expose] public section

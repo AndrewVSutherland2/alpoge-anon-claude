@@ -61,7 +61,7 @@ private lemma aevalIdentity_40 (h : PrimeZModCondition_19) {p n : ℕ} [Fact p.P
 end TendstoAtImInftyOfHasSumQExpansionTheory
 
 open TendstoAtImInftyOfHasSumQExpansionTheory in
-theorem aevalIdentityNormNu (h : PrimeZModCondition_19) : MatrixSiegelCondition_12 := by
+theorem aevalIdentityNormNu (h : PrimeZModCondition_19) : ExistsTernaryThetaNeZero := by
   intro p n _ κ hp hn hκ
   rcases hn with rfl | rfl | rfl | rfl
   · exact aevalIdentity_40 h hp (by norm_num) hκ ![1, -1, 0] (by decide) (by decide)

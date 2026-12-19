@@ -14,7 +14,7 @@ theorem canTopMap : ConductorGenConditionEffectiveData → ProjectiveVarietiesCo
     have := congrArg (aeval x) (hG j).sum_X_mul_pderiv
     rw [map_nsmul, z, smul_zero, map_sum] at this
     exact (Finset.sum_congr rfl fun i _ => by rw [map_mul, aeval_X, mul_comm]).trans this) fun j a => (differentialEqAevalAeval (D a) x (G j)).symm.trans (by rw [z, map_zero])
-  have aevalEqZero : ∀ ι κ, aeval x (adjugateEqPerm G ι κ) = ρ ι * Δ κ := fun ι κ => (AlgHom.map_det _ _).trans ((h κ).1 ι)
+  have argumentInProof_447 : ∀ ι κ, aeval x (adjugateEqPerm G ι κ) = ρ ι * Δ κ := fun ι κ => (AlgHom.map_det _ _).trans ((h κ).1 ι)
   have ch : ∀ (O : ValuationSubring R) l, Over k O → x l ≠ 0 → (∀ j, x j / x l ∈ O) → ∃ (S : Fin n → Fin N) (ι₀ : _) (κ : Fin (N - (n + 1)) → Fin N),
       (∀ i, i ∈ Set.range κ ↔ i ≠ l ∧ i ∉ Set.range S) ∧ O.valuation (aeval ((x l)⁻¹ • x) (adjugateEqPerm G ι₀ κ)) = 1 ∧ ∀ ι, O.valuation (aeval ((x l)⁻¹ • x) (adjugateEqPerm G ι κ)) ≤ 1 ∧
         O.valuation (aeval ((x l)⁻¹ • x) (adjugateEqPerm G ι κ)) = O.valuation (ρ ι * x l ^ (n + 1) / x l ^ ((N - (n + 1)) * (d - 1))) *
@@ -29,11 +29,11 @@ theorem canTopMap : ConductorGenConditionEffectiveData → ProjectiveVarietiesCo
     have b : O.valuation (Δ κ) = O.valuation (x l ^ (n + 1) * UniformBoundedness.ReductionModP.J.evalInProof D fun b => x (S b) / x l) := by
       rw [UniformBoundedness.ReductionModP.J.evalInProof, t]
       rcases Int.units_eq_one_or s with rfl | rfl <;> simp
-    rw [a, aevalEqZero, map_mul, map_mul, b, ← map_mul, ← map_mul, ← map_mul]
+    rw [a, argumentInProof_447, map_mul, map_mul, b, ← map_mul, ← map_mul, ← map_mul]
     exact congrArg _ (by rw [inv_pow]; ring)
-  refine ⟨ρ, fun ι ι' κ => by rw [aevalEqZero, aevalEqZero, mul_left_comm], ?_, fun m g => ⟨fun hg O l ι pMemIdeal analyticAtInProof finsuppAntidiagIffDegree => ?_, fun hg O ⟨_, pMemIdeal⟩ => ?_⟩⟩
+  refine ⟨ρ, fun ι ι' κ => by rw [argumentInProof_447, argumentInProof_447, mul_left_comm], ?_, fun m g => ⟨fun hg O l ι pMemIdeal analyticAtInProof finsuppAntidiagIffDegree => ?_, fun hg O ⟨_, pMemIdeal⟩ => ?_⟩⟩
   · obtain ⟨ι, κ, p, -, q⟩ := smImpl R (algebraMap k R) x pt
-    exact ⟨ι, fun r => q (by rw [← aeval_def, map_mul, aevalEqZero, r, zero_mul, mul_zero])⟩
+    exact ⟨ι, fun r => q (by rw [← aeval_def, map_mul, argumentInProof_447, r, zero_mul, mul_zero])⟩
   · obtain ⟨S, ι₀, κ, c, u, v⟩ := ch O l pMemIdeal analyticAtInProof finsuppAntidiagIffDegree
     have hUniformBoundsEqBy : UniformBounds.subringInProof_4 (Sum.elim Empty.elim fun u : Unit × Fin n => y u.2) (D ∘ inlEqOne n) := by
       have := isHomogeneousIdentity (inlEqOne n) fr

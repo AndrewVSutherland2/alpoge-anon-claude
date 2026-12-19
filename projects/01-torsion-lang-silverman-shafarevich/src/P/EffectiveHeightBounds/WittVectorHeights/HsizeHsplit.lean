@@ -12,8 +12,8 @@ open MvPolynomial ArithmeticProofFramework ArithmeticProofFramework.PrimePowerMo
   MemVarsIffMemSupportAbsProdTheory
 
 private theorem evalInProof_20 {𝒞 : Cone} {d₀ d' g e b a a' k p₁ p₂ : ℕ} {a₀ : 𝒞.θ}
-    {α : 𝒞.A} {rangeEqTop : Finset (MvPolynomial (𝒞.θ ⊕ 𝒞.η) ℤ)}
-    (hspanImpl : Ideal.span (rangeEqTop : Set (MvPolynomial (𝒞.θ ⊕ 𝒞.η) ℤ)) = 𝒞.I)
+    {α : 𝒞.A} {argumentInProof_499 : Finset (MvPolynomial (𝒞.θ ⊕ 𝒞.η) ℤ)}
+    (hspanImpl : Ideal.span (argumentInProof_499 : Set (MvPolynomial (𝒞.θ ⊕ 𝒞.η) ℤ)) = 𝒞.I)
     (hgp : ConeMvPolynomialCondition_3) (hsplit : ConePrimeCondition) (hpts : ConePrimeCondition_2)
     (hidImpl : ConePrimeCondition_5) (hnz : ConePrimeCondition_3)
     (hp₁ : ∀ (p : ℕ) [Fact p.Prime], p₁ < p →
@@ -33,7 +33,7 @@ private theorem evalInProof_20 {𝒞 : Cone} {d₀ d' g e b a a' k p₁ p₂ : �
       P ∈ submoduleDep p _ _ 1 k ∧ R ∈ submoduleDep p _ _ 1 k ∧ P ∈ submoduleDep p _ _ τ (a' * τ₀) ∧
       ev (ResidueGeometry.PrimeFieldClosure p) _ (wittVector_2 p (ResidueGeometry.PrimeFieldClosure p) ζ) P ≠ 0 ∧
       ∀ (S : Type) [Field S] [Algebra (ResidueGeometry.PrimeFieldClosure p) S] (x : Pt p (depthInProof 𝒞 d₀ d') S),
-        (∀ j, aeval x (inlInlInr (d₀ := d₀) (d' := d') rangeEqTop g e a a' j) = 0) →
+        (∀ j, aeval x (inlInlInr (d₀ := d₀) (d' := d') argumentInProof_499 g e a a' j) = 0) →
         IsUnit ((aeval x (mvPolynomialInProof_94 (𝒞 := 𝒞) (d₀ := d₀) (d' := d') a₀ α)).coeff 0) →
         ev (ResidueGeometry.PrimeFieldClosure p) _ x P = ev (ResidueGeometry.PrimeFieldClosure p) _ x (grpOver p _ _ (X (surjectiveIffValuation 2)) * R) := by
   classical
@@ -88,7 +88,7 @@ private theorem evalInProof_20 {𝒞 : Cone} {d₀ d' g e b a a' k p₁ p₂ : �
     have : CharP S p :=
       charP_of_injective_algebraMap (algebraMap (ResidueGeometry.PrimeFieldClosure p) S).injective p
     have hSysIdentity : ∀ j, aeval y (mvPolynomialInProof_146 (𝒞 := 𝒞) (d₀ := d₀) (d' := d') g e a a' j) = 0 :=
-      ((hgp 𝒞 d₀ d' g e a a' a₀ α rangeEqTop hspanImpl).2 p S y hUy).mpr hy'
+      ((hgp 𝒞 d₀ d' g e a a' a₀ α argumentInProof_499 hspanImpl).2 p S y hUy).mpr hy'
     have hidImpl_2 := hidImpl 𝒞 d₀ d' g e b a a' a₀ α p hab' P hFrameEval R R' hR hR' S y hSysIdentity hUy
     have h1 := hSysIdentity (Sum.inr (Sum.inr 1))
     have h2 := hSysIdentity (Sum.inr (Sum.inr 2))
@@ -240,19 +240,19 @@ private theorem finrankFinrankPos_26 (K : BoundedDegreeMulRightData)
     LinearMap.finrank_le_finrank_of_injective
       (f := (algebraMap L L').toRatAlgHom.toLinearMap) (algebraMap L L').injective
   have hJ0Impl : 0 ≤ logHeight t / finrank ℚ L := div_nonneg (logHeight_nonneg _) hFinrankEqFinrankPos_4.le
-  obtain ⟨rangeEqTop, q, hspanImpl, hcard, submoduleSpanInProof_54, -, hθ, hη, hΦ, -, hwt, hk₁, hW, hΔ, -⟩ := id hN
+  obtain ⟨argumentInProof_499, q, hspanImpl, hcard, submoduleSpanInProof_54, -, hθ, hη, hΦ, -, hwt, hk₁, hW, hΔ, -⟩ := id hN
   have hN' : 𝒞.CardEqnCondition (N + d) := arithmeticAbelianHeights_116 hN (Nat.le_add_right _ _)
   obtain ⟨ζ, hMulRight_5, hMulRight_2, algebraMapAlgebraicNumbers_6, hMulRight_3, hMulRight_6, hMulRight_4⟩ :=
     eqnCutSubIff 𝒞 (N + d) g e d n hN' hg (by omega) (by omega) (by omega) (K.existsSubalgebraAlgebraicIndependent n)
       (by unfold BoundedDegreeMulRightData.existsSubalgebraAlgebraicIndependent; omega) (finrank ℚ L) (finrank ℚ L') (K.mvPolynomialInProof_80 N d n)
       a₀ α L L' rfl rfl hd t y hadj hrel hα ha₀ hvImpl
-  have heightLeFinrank : CardTotalDegreeCondition (inlInlInr (d₀ := finrank ℚ L) (d' := finrank ℚ L') rangeEqTop g e
+  have heightLeFinrank : CardTotalDegreeCondition (inlInlInr (d₀ := finrank ℚ L) (d' := finrank ℚ L') argumentInProof_499 g e
         (K.existsSubalgebraAlgebraicIndependent n) (K.mvPolynomialInProof_80 N d n)) (K.size N d n) ∧
       (mvPolynomialInProof_94 (𝒞 := 𝒞) (d₀ := finrank ℚ L) (d' := finrank ℚ L') a₀ α).totalDegree ≤
         K.size N d n ∧
       ∀ m, |(mvPolynomialInProof_94 (𝒞 := 𝒞) (d₀ := finrank ℚ L) (d' := finrank ℚ L') a₀ α).coeff m| ≤
         K.size N d n :=
-    hF 𝒞 (N + d) (finrank ℚ L) (finrank ℚ L') g e (K.existsSubalgebraAlgebraicIndependent n) (K.mvPolynomialInProof_80 N d n) a₀ α rangeEqTop
+    hF 𝒞 (N + d) (finrank ℚ L) (finrank ℚ L') g e (K.existsSubalgebraAlgebraicIndependent n) (K.mvPolynomialInProof_80 N d n) a₀ α argumentInProof_499
       (by omega) (fun G hG => ⟨(submoduleSpanInProof_54 G hG).1.trans (by omega),
         fun m => ((submoduleSpanInProof_54 G hG).2 m).trans (by omega)⟩) (by omega) (by omega) (by omega)
       (by omega) (fun y => (hwt y).trans (by omega))
@@ -264,7 +264,7 @@ private theorem finrankFinrankPos_26 (K : BoundedDegreeMulRightData)
     rintro l ⟨c, hc⟩ h0
     apply hMulRight_2
     rw [hc, eval_mul, eval_X, h0, zero_mul]
-  have hρ := ((hgp 𝒞 (finrank ℚ L) (finrank ℚ L') g e (K.existsSubalgebraAlgebraicIndependent n) (K.mvPolynomialInProof_80 N d n) a₀ α rangeEqTop
+  have hρ := ((hgp 𝒞 (finrank ℚ L) (finrank ℚ L') g e (K.existsSubalgebraAlgebraicIndependent n) (K.mvPolynomialInProof_80 N d n) a₀ α argumentInProof_499
     hspanImpl).1 ζ
     (hNeInProof _ (by unfold mvPolynomialInProof_94; exact ((((((dvd_mul_right _ _).mul_right _).mul_right _).mul_right
       _).mul_right  _).mul_right _)))
@@ -293,8 +293,8 @@ private theorem finrankFinrankPos_26 (K : BoundedDegreeMulRightData)
   have hab : K.existsSubalgebraAlgebraicIndependent n * b ≤ K.existsSubalgebraAlgebraicIndependent n * N := Nat.mul_le_mul_left _ isIntegralAdjoin_72
   have hMulEqMulLeMulOfNonnegRight : 0 ≤ C' * J := mul_nonneg hHCIdentity_2.le hJ0Impl
   have hkeyImpl := hJ₀ (depthInProof 𝒞 (finrank ℚ L) (finrank ℚ L'))
-    (arithmeticAbelianHeights_97 𝒞 (finrank ℚ L') rangeEqTop)
-    (inlInlInr (d₀ := finrank ℚ L) (d' := finrank ℚ L') rangeEqTop g e (K.existsSubalgebraAlgebraicIndependent n)
+    (arithmeticAbelianHeights_97 𝒞 (finrank ℚ L') argumentInProof_499)
+    (inlInlInr (d₀ := finrank ℚ L) (d' := finrank ℚ L') argumentInProof_499 g e (K.existsSubalgebraAlgebraicIndependent n)
       (K.mvPolynomialInProof_80 N d n)) (mvPolynomialInProof_94 (𝒞 := 𝒞) (d₀ := finrank ℚ L) (d' := finrank ℚ L') a₀ α)
     (K.sizeInProof_12 N d n) (K.transcendentalEqFinrank N d n) (K.mvPolynomialInProof_504 N d n)
     (arithmeticAbelianHeights_121 heightLeFinrank.1 (Nat.le_add_left _ _)) (heightLeFinrank.2.1.trans (Nat.le_add_left _ _))
@@ -322,7 +322,7 @@ private theorem finrankFinrankPos_26 (K : BoundedDegreeMulRightData)
   · have hB : 0 ≤ C' * (J + 1) := by positivity
     have hlpImpl := arithmeticLeTotalDegree (mvPolynomialInProof_94  (𝒞 := 𝒞) (d₀ := finrank ℚ L) (d' := finrank ℚ L') a₀ α) ζ
       _ hB hSizeSumEqHsize
-    have differentiableOnEqExp := logLeAdd_2
+    have argumentInProof_397 := logLeAdd_2
       (mvPolynomialInProof_94 (𝒞 := 𝒞) (d₀ := finrank ℚ L) (d' := finrank ℚ L') a₀ α) (K.size N d n)
       heightLeFinrank.1.1 heightLeFinrank.2.1 heightLeFinrank.2.2
     have hdegImpl : ((mvPolynomialInProof_94 (𝒞 := 𝒞) (d₀ := finrank ℚ L) (d' := finrank ℚ L') a₀ α).totalDegree
@@ -331,10 +331,10 @@ private theorem finrankFinrankPos_26 (K : BoundedDegreeMulRightData)
       unfold BoundedDegreeMulRightData.transcendentalEqFinrank; omega
     have hk : (K.size N d n : ℝ) + K.size N d n * (K.size N d n + 1) ≤ K.transcendentalEqFinrank N d n := by
       exact_mod_cast hk0Impl
-    have hBLeSubmoduleSystem : C' * (J + 1) ≤ J' := by rw [mulRightInProof_9]; nlinarith
+    have argumentInProof_276 : C' * (J + 1) ≤ J' := by rw [mulRightInProof_9]; nlinarith
     have hInlIdentity_19 : 1 ≤ J' := by rw [mulRightInProof_9]; nlinarith
     have hs0 : (0 : ℝ) ≤ K.size N d n := Nat.cast_nonneg _
-    have e1 := mul_le_mul hdegImpl hBLeSubmoduleSystem hB hs0
+    have e1 := mul_le_mul hdegImpl argumentInProof_276 hB hs0
     have e2 : (K.size N d n : ℝ) * (K.size N d n + 1) ≤
         K.size N d n * (K.size N d n + 1) * J' := le_mul_of_one_le_right (by positivity) hInlIdentity_19
     have e3Impl := mul_le_mul_of_nonneg_right hk hMulRight.le

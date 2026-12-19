@@ -294,10 +294,10 @@ theorem etaleAdjoin (hP : ValuationMvPolynomialCondition_2) (hR : HomeomorphRefl
       simp [σ, algebraMapInProof_202, div_eq_inv_mul]
     rw [hcomp, AlgHom.coe_comp]
     exact hinj.comp (Function.LeftInverse.injective hRingHomIdentity_5)
-  obtain ⟨finsuppStrictBound, hw0⟩ := hGE AlgebraicClosureCarrier K g TotalDegreeValuationSubringCondition s.v hAlgebraicIndependentEqBy_8 hAdjoinEqTop_5
-  obtain ⟨hAlgebraicClosure_15, -⟩ := errInProof_16 AlgebraicClosureCarrier K g TotalDegreeValuationSubringCondition s s.v finsuppStrictBound (scaleInProof_5 s).1 hAdjoinEqTop_5 hw0
-  have hAlgebraicClosure_8 : OrthonormalCondition finsuppStrictBound TotalDegreeValuationSubringCondition := hEF.2 K s finsuppStrictBound g TotalDegreeValuationSubringCondition hAdjoinEqTop_5 hw0
-  obtain ⟨w, hw⟩ := hzInProof K (AlgebraicClosure K) finsuppStrictBound
+  obtain ⟨argumentInProof_399, hw0⟩ := hGE AlgebraicClosureCarrier K g TotalDegreeValuationSubringCondition s.v hAlgebraicIndependentEqBy_8 hAdjoinEqTop_5
+  obtain ⟨hAlgebraicClosure_15, -⟩ := errInProof_16 AlgebraicClosureCarrier K g TotalDegreeValuationSubringCondition s s.v argumentInProof_399 (scaleInProof_5 s).1 hAdjoinEqTop_5 hw0
+  have hAlgebraicClosure_8 : OrthonormalCondition argumentInProof_399 TotalDegreeValuationSubringCondition := hEF.2 K s argumentInProof_399 g TotalDegreeValuationSubringCondition hAdjoinEqTop_5 hw0
+  obtain ⟨w, hw⟩ := hzInProof K (AlgebraicClosure K) argumentInProof_399
   set ι : AlgebraicClosureCarrier →+* AlgebraicClosure K := (algebraMap K (AlgebraicClosure K)).comp (algebraMap AlgebraicClosureCarrier K) with algebraicClosureAlgebraMap_2
   have hι : ∀ x, w (ι x) = s.v x := fun x => by rw [algebraicClosureAlgebraMap_2, RingHom.comp_apply, hw, hAlgebraicClosure_15.const]
   set AnalyticOnNhdMapsToCondition_4 : Fin g → AlgebraicClosure K := fun i => algebraMap K (AlgebraicClosure K) (toAffinePoint_51 i) with algebraicClosureAlgebraMap_3
@@ -310,7 +310,7 @@ theorem etaleAdjoin (hP : ValuationMvPolynomialCondition_2) (hR : HomeomorphRefl
         show algebraMap K _ (toAffinePoint_51 i) - algebraMap K _ (algebraMap AlgebraicClosureCarrier K (t i)) = _
         rw [← map_sub, hAlgebraMapIdentity_273 i, add_sub_cancel_right]
       rw [e, hw, map_mul, hAlgebraicClosure_15.const]
-      calc s.v c * finsuppStrictBound (TotalDegreeValuationSubringCondition i) ≤ s.v c * 1 := mul_le_mul_of_nonneg_left (hAlgebraicClosure_8.mem i) (by positivity)
+      calc s.v c * argumentInProof_399 (TotalDegreeValuationSubringCondition i) ≤ s.v c * 1 := mul_le_mul_of_nonneg_left (hAlgebraicClosure_8.mem i) (by positivity)
         _ = s.v c := mul_one _
     refine ⟨?_, h1⟩
     have e : AnalyticOnNhdMapsToCondition_4 i = (AnalyticOnNhdMapsToCondition_4 i - ι (t i)) + ι (t i) := by ring
@@ -365,7 +365,7 @@ theorem etaleAdjoin (hP : ValuationMvPolynomialCondition_2) (hR : HomeomorphRefl
     rw [hDerivativeIdentity_26] at h
     have := Valuation.map_eq_of_sub_lt w (h.trans_lt (by rw [hι, hAevalDistinct_26]; exact hc1))
     rwa [map_mul, algebraMapInProof_150, one_mul, hι, hAevalDistinct_26] at this
-  have hCoeffIdentity_51 : ∀ i, finsuppStrictBound (q.coeff i) ≤ 1 := fun i => by
+  have hCoeffIdentity_51 : ∀ i, argumentInProof_399 (q.coeff i) ≤ 1 := fun i => by
     have h1 := (hMvPolynomialIdentity_148 (coeffCExactsMem_2 (hENNRealEqBy_2 q hMemInsertSelfIdentity_7 i))).1
     rw [eval₂_C] at h1
     have e : MvPolynomial.eval₂Hom ι AnalyticOnNhdMapsToCondition_4 (Q.coeff i) =
@@ -400,7 +400,7 @@ theorem etaleAdjoin (hP : ValuationMvPolynomialCondition_2) (hR : HomeomorphRefl
     rw [← Polynomial.aeval_algHom_apply, hContDiffAtIdentity_3, aeval_def, eval_map]
   set v' := w.comap (φ : F →+* AlgebraicClosure K) with hv'
   have hAlgebraicClosure_11 : ∀ x, v' x = w (φ x) := fun x => rfl
-  have hComapEqValuation : v'.comap (algebraMap K F) = finsuppStrictBound := Valuation.ext fun x => by
+  have hComapEqValuation : v'.comap (algebraMap K F) = argumentInProof_399 := Valuation.ext fun x => by
     rw [Valuation.comap_apply, hAlgebraicClosure_11, hOneIdentity_17, hw]
   have hetale : IsIntegralAlgebraMapCondition K v' y := ⟨hy.1, hy.2.1, fun i => by rw [hAlgebraicClosure_11, hOneIdentity_17, hw]; exact hCoeffIdentity_51 i, by
     rw [hAlgebraicClosure_11, hAevalEqAlgebraMap_15, ← derivative_map]; exact hz'⟩

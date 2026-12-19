@@ -123,7 +123,7 @@ def ElimInrCoeffCondition : Prop := ∀ (s N d : ℕ), (∃ e : CardZModConditio
   ∀ (A : Type) [CommRing A] (F : LieSubmoduleSubmoduleCondition_2 s N A), SupportElimInrCondition d F → (∀ β, (valueEqZero_11 d F β).IsHomogeneous d) ∧
     (∀ g : GL (Fin N) A, Submodule.span A (Set.range (valueEqZero_11 d (aevalInProof g.val F))) =
       Submodule.span A (Set.range fun β => subst g.val (valueEqZero_11 d F β))) ∧
-    ∀ Y β, valueEqZero_11 d (instMulActionInProof Y F) β - arithmeticActionImpl Y (valueEqZero_11 d F β) ∈ Submodule.span A (Set.range (valueEqZero_11 d F))
+    ∀ Y β, valueEqZero_11 d (instMulActionInProof Y F) β - lieAction Y (valueEqZero_11 d F β) ∈ Submodule.span A (Set.range (valueEqZero_11 d F))
 
 def IsHomogeneousInrGtCondition : Prop := ∀ (s N d : ℕ) (A : Type) [CommRing A] (G : Fin (s + 1) → AddSubmonoidSubmoduleCarrier N A), (∀ j, (G j).IsHomogeneous d) →
   SupportElimInrCondition d (inrGt_2 G) ∧ (∀ π : Equiv.Perm (Fin (s + 1)), rename (Prod.map π id) (inrGt_2 G) = Equiv.Perm.sign π • inrGt_2 G) ∧
@@ -132,7 +132,7 @@ def IsHomogeneousInrGtCondition : Prop := ∀ (s N d : ℕ) (A : Type) [CommRing
   (∀ α : Fin (s + 1) → Fin N →₀ ℕ, ∃ γ, (inrGt_2 G).coeff γ = (Matrix.of fun j l => (G j).coeff (α l)).det) ∧
   (∀ M : Matrix (Fin (s + 1)) (Fin (s + 1)) A, inrGt_2 (fun j => ∑ i, M j i • G i) = C M.det * inrGt_2 G) ∧
   (∀ (B : Type) [CommRing B] (f : A →+* B), map f (inrGt_2 G) = inrGt_2 (toAffinePoint f G)) ∧
-  (∀ Y, instMulActionInProof Y (inrGt_2 G) = ∑ j, inrGt_2 (Function.update G j (arithmeticActionImpl Y (G j)))) ∧
+  (∀ Y, instMulActionInProof Y (inrGt_2 G) = ∑ j, inrGt_2 (Function.update G j (lieAction Y (G j)))) ∧
   ∀ (k : Type) [CommRing k] [Algebra k A] (D : Derivation k A A),
     supportMonomial_4 D (inrGt_2 G) = ∑ j, inrGt_2 (Function.update G j (coeffIdentity_6 D (G j)))
 

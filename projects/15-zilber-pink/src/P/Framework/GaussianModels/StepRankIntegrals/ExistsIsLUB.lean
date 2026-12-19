@@ -53,9 +53,9 @@ theorem existsIsLUB {G : Set (T.Sub ι)} (hG : ∀ g ∈ G, g ∈ T.C ι) {φ : 
   obtain ⟨b, hbL, hRangeStepIdentity, hvImpl⟩ := isLUBEqV (fun n => (aevalMemO n).1) (partialSups X).monotone
     (tendsto_of_tendsto_of_tendsto_of_le_of_le (hu.congr fun n => (hXLeExp n).symm) tendsto_const_nhds
       (fun n => integralIdentityBound (aevalMemO n).1 (hX n).1 (le_partialSups X n)) fun n => le_csSup bdd ⟨_, aevalMemO n, rfl⟩)
-  have hValueEqZero_18 : b ∈ K := ⟨hbL, fun U hU => hRangeStepIdentity.2 (by rintro _ ⟨n, rfl⟩; exact (aevalMemO n).2 hU)⟩
-  refine ⟨b, hbL, fun g hg => ?_, fun U hU => hValueEqZero_18.2 hU⟩
-  have hc : b ⊔ T.subInProof φ g ∈ K := sup_mem b hValueEqZero_18 _ ⟨T.sup_scale_mem_L φ g (hG g hg), fun U hU => sup_le (hU hg) (hU hφ)⟩
+  have argumentInProof_421 : b ∈ K := ⟨hbL, fun U hU => hRangeStepIdentity.2 (by rintro _ ⟨n, rfl⟩; exact (aevalMemO n).2 hU)⟩
+  refine ⟨b, hbL, fun g hg => ?_, fun U hU => argumentInProof_421.2 hU⟩
+  have hc : b ⊔ T.subInProof φ g ∈ K := sup_mem b argumentInProof_421 _ ⟨T.sup_scale_mem_L φ g (hG g hg), fun U hU => sup_le (hU hg) (hU hφ)⟩
   have hcb : b ⊔ T.subInProof φ g ≤ b := T.strict (by
     rw [relEqENNReal_12 hc.1 hbL le_sup_left, ENNReal.ofReal_eq_zero, sub_nonpos, hvImpl]
     exact le_csSup bdd ⟨_, hc, rfl⟩)

@@ -31,7 +31,7 @@ theorem valuationEqIdeal : ∃ c : ℕ, ∀ E : LocalResolutionData L, E.Subring
   refine ⟨(E.w.D → ZMod a × Fin (q / a)) × (E.w.D → Fin (q' / a)) × (E.w.D → ZMod q'), inferInstance,
     ⟨(fun _ => (0, ⟨0, hn⟩), fun _ => ⟨0, hn'⟩, fun _ => 0)⟩,
     fun x w => SumProductRightUnivProductUnivTheory.zMod_190 (q := q') (m := a)
-      ((fun j => ((QuantitativeImpl.CoprimePowRightIffSplitTheory.zMod_67 (q := q) (m := a) (x j, w.1 j)).1, w.2.1 j)), w.2.2), ?_, ?_⟩
+      ((fun j => ((GaloisPrimeEstimates.CoprimePowRightIffSplitTheory.zMod_67 (q := q) (m := a) (x j, w.1 j)).1, w.2.1 j)), w.2.2), ?_, ?_⟩
   · intro X W Γ _ V h
     have h1 : IsUniformLocal (fun o => ((X o, (W o).1), (((W o).2.1, (W o).2.2), V o))) :=
       h.comp (uniqueApplySymmApply (Γ := (expIdentity E.w.D q × ((E.w.D → ZMod a × Fin (q / a)) × (E.w.D → Fin (q' / a)) ×
@@ -41,12 +41,12 @@ theorem valuationEqIdeal : ∃ c : ℕ, ∀ E : LocalResolutionData L, E.Subring
           invFun := fun p => ((p.1.1, (p.1.2, p.2.1.1, p.2.1.2)), p.2.2)
           left_inv := fun p => rfl
           right_inv := fun p => rfl })
-    have h2 : IsUniformLocal (fun o => (QuantitativeImpl.CoprimePowRightIffSplitTheory.zMod_78 (q := fun _ : E.w.D => q) (m := a) (X o, (W o).1),
+    have h2 : IsUniformLocal (fun o => (GaloisPrimeEstimates.CoprimePowRightIffSplitTheory.zMod_78 (q := fun _ : E.w.D => q) (m := a) (X o, (W o).1),
         (((W o).2.1, (W o).2.2), V o))) :=
-      h1.comp (QuantitativeImpl.CoprimePowRightIffSplitTheory.toFunInvFun_6 (Y := ((E.w.D → Fin (q' / a)) × (E.w.D → ZMod q')) × Γ)
-        (QuantitativeImpl.CoprimePowRightIffSplitTheory.zMod_79 (σ := E.w.D) (q := fun _ => q) (m := a)))
-    have h3 : IsUniformLocal (fun o => ((fun j => (QuantitativeImpl.CoprimePowRightIffSplitTheory.zMod_78 (q := fun _ : E.w.D => q) (m := a) (X o, (W o).1) j).2),
-        ((fun j => ((QuantitativeImpl.CoprimePowRightIffSplitTheory.zMod_78 (q := fun _ : E.w.D => q) (m := a) (X o, (W o).1) j).1, (W o).2.1 j),
+      h1.comp (GaloisPrimeEstimates.CoprimePowRightIffSplitTheory.toFunInvFun_6 (Y := ((E.w.D → Fin (q' / a)) × (E.w.D → ZMod q')) × Γ)
+        (GaloisPrimeEstimates.CoprimePowRightIffSplitTheory.zMod_79 (σ := E.w.D) (q := fun _ => q) (m := a)))
+    have h3 : IsUniformLocal (fun o => ((fun j => (GaloisPrimeEstimates.CoprimePowRightIffSplitTheory.zMod_78 (q := fun _ : E.w.D => q) (m := a) (X o, (W o).1) j).2),
+        ((fun j => ((GaloisPrimeEstimates.CoprimePowRightIffSplitTheory.zMod_78 (q := fun _ : E.w.D => q) (m := a) (X o, (W o).1) j).1, (W o).2.1 j),
           (W o).2.2), V o))) :=
       h2.comp (uniqueApplySymmApply (Γ := (E.w.D → ZMod a × Fin (q / a)) × (((E.w.D → Fin (q' / a)) × (E.w.D → ZMod q')) × Γ))
         (Δ := (E.w.D → Fin (q / a)) × (((E.w.D → ZMod a × Fin (q' / a)) × (E.w.D → ZMod q')) × Γ))
@@ -55,7 +55,7 @@ theorem valuationEqIdeal : ∃ c : ℕ, ∀ E : LocalResolutionData L, E.Subring
           left_inv := fun p => rfl
           right_inv := fun p => rfl })
     have h4 := ExportDependsOnTheory.submoduleHASubmodule h3
-    exact h4.comp (QuantitativeImpl.CoprimePowRightIffSplitTheory.toFunInvFun_6 (Y := Γ)
+    exact h4.comp (GaloisPrimeEstimates.CoprimePowRightIffSplitTheory.toFunInvFun_6 (Y := Γ)
       (SumProductRightUnivProductUnivTheory.zMod_194 (q := q') (m := a) (D := E.w.D)))
   · intro X W indepInProof_38
     have hX : IsUniformLocal X := ExportDependsOnTheory.submoduleSubmoduleHA indepInProof_38
@@ -67,7 +67,7 @@ theorem valuationEqIdeal : ∃ c : ℕ, ∀ E : LocalResolutionData L, E.Subring
         E.finrankBound r Y o = fun j => (((Y o j).val : ℕ) : ZMod a) :=
       fun Y o => SumProductRightUnivProductUnivTheory.zModIdentity_107 _ _ _
     have hsub : ∀ o, E.finrankBound r X o ≠ E.finrankBound r (fun o => SumProductRightUnivProductUnivTheory.zMod_190 (q := q') (m := a)
-        ((fun j => ((QuantitativeImpl.CoprimePowRightIffSplitTheory.zMod_67 (q := q) (m := a) (X o j, (W o).1 j)).1, (W o).2.1 j)), (W o).2.2)) o →
+        ((fun j => ((GaloisPrimeEstimates.CoprimePowRightIffSplitTheory.zMod_67 (q := q) (m := a) (X o j, (W o).1 j)).1, (W o).2.1 j)), (W o).2.2)) o →
         ∃ j ∈ (Finset.univ : Finset E.w.D),
           (¬ (X o j).val < q / a * a ∨ ¬ ((W o).2.2 j).val < q' / a * a) := by
       intro o hNeInProof
@@ -77,9 +77,9 @@ theorem valuationEqIdeal : ∃ c : ℕ, ∀ E : LocalResolutionData L, E.Subring
       rw [hres, hres]
       funext j
       obtain ⟨hl1Impl, hl2Impl⟩ := hallImpl j (Finset.mem_univ _)
-      simp only [SumProductRightUnivProductUnivTheory.zMod_190, SumProductRightUnivProductUnivTheory.zModMatrix_4, hl2Impl, ite_true, QuantitativeImpl.CoprimePowRightIffSplitTheory.zMod_67, hl1Impl,
+      simp only [SumProductRightUnivProductUnivTheory.zMod_190, SumProductRightUnivProductUnivTheory.zModMatrix_4, hl2Impl, ite_true, GaloisPrimeEstimates.CoprimePowRightIffSplitTheory.zMod_67, hl1Impl,
         dite_true]
-      rw [QuantitativeImpl.CoprimePowRightIffSplitTheory.zModEqAdd_2, Nat.cast_add, Nat.cast_mul, ZMod.natCast_self, zero_mul, add_zero,
+      rw [GaloisPrimeEstimates.CoprimePowRightIffSplitTheory.zModEqAdd_2, Nat.cast_add, Nat.cast_mul, ZMod.natCast_self, zero_mul, add_zero,
         ZMod.natCast_zmod_val]
     have hmono : ∀ {A A' : MixedSampleSpace → Prop}, (∀ o, A o → A' o) → eventProbability A ≤ eventProbability A' := by
       intro A A' h; unfold eventProbability; exact measureReal_mono fun o ho => h o ho
@@ -91,7 +91,7 @@ theorem valuationEqIdeal : ∃ c : ℕ, ∀ E : LocalResolutionData L, E.Subring
       rw [ExportDependsOnTheory.filterIdentityUnivGt hZImpl (fun x => ¬ x.val < q₀ / a * a), ContinuousDifferentiableCondition.degreeOfEqMinpoly, ZMod.card]
       have hlt := Nat.lt_div_mul_add (a := q₀) (NeZero.pos a)
       apply div_le_div_of_nonneg_right _ (Nat.cast_nonneg _)
-      have hc := QuantitativeImpl.CoprimePowRightIffSplitTheory.univEqMul (q := q₀) (m := a)
+      have hc := GaloisPrimeEstimates.CoprimePowRightIffSplitTheory.univEqMul (q := q₀) (m := a)
       refine Nat.cast_le.2 ?_
       calc _ = q₀ - q₀ / a * a := by convert hc
         _ ≤ a := by omega

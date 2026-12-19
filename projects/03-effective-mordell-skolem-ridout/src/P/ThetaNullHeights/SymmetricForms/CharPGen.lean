@@ -65,7 +65,7 @@ public theorem charPGen : RankConditionCondition := by
         have h₁ := hvImpl p k E (𝒜.Loc a) 𝒜.Gen 𝒮 (𝒜.loc a) 𝒜.gen (𝒜.res a).toOnFunMatrixMatrixOnFunData (η.loc a).η η.gen.η 1 1 1
           (hLoc_5 a) (Pa a) (fun b => δ ((𝒜.res a).onBase b)) formsInProof_11 (ha a) (𝒜.res a).compatible
           (fun e => by simpa only [one_mul] using η.res a e) (hbase ▸ hδ.comp (𝒜.res a).onBase)
-          (valuationAlgebraMap_7.comapSubmodule (𝒜.res a).toOnBaseAlgebraMapRedOnFunData) l f e
+          (valuationAlgebraMap_7.comap (𝒜.res a).toOnBaseAlgebraMapRedOnFunData) l f e
         have h₂ := hvImpl p k E 𝒜.Gen 𝒜.Gen 𝒮 𝒜.gen 𝒜.gen (BaseRedAlgebraMapOnFunData.OnFunMatrixMatrixOnFunData.reflImpl _) η.gen.η η.gen.η 1 1 1 hExistsBaseGen LtPowSelfCondition δ formsInProof_11 hg
           ⟨fun j => by simp [BaseRedAlgebraMapOnFunData.OnFunMatrixMatrixOnFunData.reflImpl], fun l ω => by rw [BaseRedAlgebraMapOnFunData.OnFunMatrixMatrixOnFunData.reflIdentity]; simp [BaseRedAlgebraMapOnFunData.OnFunMatrixMatrixOnFunData.reflImpl]⟩
           (fun e => by simp [BaseRedAlgebraMapOnFunData.OnFunMatrixMatrixOnFunData.reflImpl]) hδ valuationAlgebraMap_7.reflImpl l f e

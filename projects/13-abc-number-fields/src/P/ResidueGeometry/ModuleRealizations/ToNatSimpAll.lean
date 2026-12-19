@@ -347,12 +347,12 @@ theorem lamHunif : ArithmeticAllDegreesFormCondition_53 := by
     · simpa [submoduleZMod_20] using congrFun hh ω
     · simpa [submoduleZMod_20] using congrFun hX ω
   rw [heq] at hM
-  refine ⟨⟨MatrixZModCondition.map (W.rank_act h) N, hM, ?_, ?_⟩, ?_⟩
+  refine ⟨⟨OppositeFiltrationPair.map (W.rank_act h) N, hM, ?_, ?_⟩, ?_⟩
   · change h • N.up = _
     rw [hupImpl, finsuppIdentity_7, oneIdentity_147, lamEqAdd S ok.pf lam ι submoduleSubfield_7,
       (S.eqvReflSubmoduleMatrix ok.pf le_rfl).eqv h _ (lowDependsOn submoduleSubfield_7)]
     exact congrArg _ hX
-  · change h • N.totalDegreeIffEval = _
+  · change h • N.down = _
     rw [hdn]
     exact (hz p W D S U lam m ι 1 hU hI ok).2 h _ hAevalIdentity_4 hd1Impl
   have hredX : ResidueGeometry.IsUniformLocal fun ω => ResidueGeometry.lowDigits p (o + 1) (X ω) := by
@@ -383,11 +383,11 @@ theorem lamHunif : ArithmeticAllDegreesFormCondition_53 := by
     · simpa [submoduleZMod_20] using (congrFun hE0 ω).trans (congrFun hred ω).symm
     · simpa [submoduleZMod_20] using congrFun hh' ω
   rw [heq'] at hM'
-  refine ⟨MatrixZModCondition.map (W.rank_act h') N', hM', ?_, ?_⟩
+  refine ⟨OppositeFiltrationPair.map (W.rank_act h') N', hM', ?_, ?_⟩
   · change h' • N'.up = _
     rw [hNormIdentity, finsuppIdentity_7, valueEqZero_630, lamEqAdd S ok.pf lam ι submoduleSubfield_7,
       (S.eqvReflSubmoduleMatrix ok.pf le_rfl).eqv h' _ (lowDependsOn submoduleSubfield_7), hE0]
-  · change h' • N'.totalDegreeIffEval = _
+  · change h' • N'.down = _
     rw [hDistEqBy_17]
     exact (hz p W D S U lam o ι 0 hU hI ok).2 h' _ hHhConj hd2Impl
 

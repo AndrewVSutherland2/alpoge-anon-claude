@@ -5,13 +5,13 @@ public import P.VojtaSharpForm.JacobianHeightDescent.CardEquivFin
 public import P.VojtaSharpForm.JacobianHeightDescent.Tangent
 public import P.VojtaSharpForm.JacobianHeightDescent.HnormOptionEquivLeft
 public import P.VojtaSharpForm.JacobianHeightDescent.SizeDim
-public import P.VojtaSharpForm.JacobianHeightDescent.OneDim
+public import P.VojtaSharpForm.JacobianHeightDescent.ExplicitBoundsOfLogLe
 
 @[expose] public section
 
 namespace Arithmetic.V.SharpForm
 
 theorem linearIndependentSizeDim : UnivDualConditionCondition :=
-  dependentHlevel linearIndependentInProof_11 cardEquivFin_4 hTypesLog hnormOptionEquivLeft sizeDim_3 oneDim
+  dependentHlevel linearIndependentInProof_11 cardEquivFin_4 hTypesLog hnormOptionEquivLeft sizeDim_3 explicit_bounds_of_log_le
 
 end Arithmetic.V.SharpForm

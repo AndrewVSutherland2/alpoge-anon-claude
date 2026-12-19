@@ -41,7 +41,7 @@ theorem subringInProof_393 {π : Fin 5 → FlipCondition D.n ℝ} {h : MatrixMvP
   rw [← Finset.mul_sum, s, mul_one, ← polynomialEqCastHom l1]
   exact expMembership_2 D _
 
-theorem posDefEqMul (s : IsStarProjectionCondition D) (b : ContainsSpecialLinearImpl D) {a : D.IsCompactIndLinearIndependentYData} (g : H.IsLocalRingIdealCondition a) {P : ℕ} (P0 : 0 < P) {δ : ℝ} (δ0 : 0 < δ) :
+theorem posDefEqMul (s : IsStarProjectionCondition D) (b : HasNonscalarCommutant D) {a : D.IsCompactIndLinearIndependentYData} (g : H.IsLocalRingIdealCondition a) {P : ℕ} (P0 : 0 < P) {δ : ℝ} (δ0 : 0 < δ) :
     ∃ (ι : Type) (_ : Fintype ι) (γ : ι → memPts D.n) (η : ι → FlipCondition D.n ℚ) (c : ι → ℚ), (∀ i, γ i ∈ D.subMembership 3 ∧ 0 ≤ c i ∧ η i ∈ TrdegOverCondition_2 D ∧
       ∀ j, algebraMapIffMul (γ i ^ P) *ᵥ zeroLocusGt (a.N j) = η i *ᵥ zeroLocusGt (a.N j)) ∧ ∑ i, (c i : ℝ) ≤ δ ∧ ∑ i, c i • η i = 1 ∧
         ∀ ω ∈ TrdegOverCondition_2 D, ∃ r : ι → ℚ, ∑ i, r i • η i = ω := by

@@ -1,5 +1,5 @@
 import P.TranscendenceValuations.ValuationIntegrality.OverValuation
-import P.TranscendenceValuations.ComputableDegreeBounds.AevalIdentitySubmoduleSystem
+import P.TranscendenceValuations.ComputableDegreeBounds.EncodedParameterUniformBound
 
 set_option autoImplicit false
 namespace UniformPoints.InvLeOneAdjoinSpanTheory
@@ -35,9 +35,9 @@ theorem submoduleIdentity_27 (log : EffectiveDefinability.subalgebraInProof_5.En
   refine ⟨G, c, fun s n l P d i => ?_⟩
   have cs : ∀ m : ℕ, PrimrecPredEncCondition (top L) fun _ => m := fun m => ⟨fun _ => m, Primrec.const m, fun _ => rfl⟩
   obtain ⟨x, rfl⟩ := (((evalEqPow.mNePolynomial (top L) _ (xEqZero evalEqPow (cs (n + 1)))).1 _ (cs s)).1 (0, 0) P).1 d
-  obtain ⟨W, finsuppStrictBound⟩ : ∃ W : ℕ → ℕ → ℂ, W 0 = Function.extend subalgebraEnd_2.cd x 0 := ⟨fun _ => _, rfl⟩
+  obtain ⟨W, argumentInProof_399⟩ : ∃ W : ℕ → ℕ → ℂ, W 0 = Function.extend subalgebraEnd_2.cd x 0 := ⟨fun _ => _, rfl⟩
   obtain ⟨b, lb, q⟩ := h s (n.pair s, fun n => W n.unpair.1 n.unpair.2) (pm l le_rfl)
   have q' : unpairPair (n.pair s) (fun n => W n.unpair.1 n.unpair.2) b := q
-  rw [unpairPairIdentity, SubmoduleSpanCondition_3, unpairEqX W 0 x finsuppStrictBound] at q'
+  rw [unpairPairIdentity, SubmoduleSpanCondition_3, unpairEqX W 0 x argumentInProof_399] at q'
   exact ⟨b, lb, q' i⟩
 end UniformPoints.InvLeOneAdjoinSpanTheory

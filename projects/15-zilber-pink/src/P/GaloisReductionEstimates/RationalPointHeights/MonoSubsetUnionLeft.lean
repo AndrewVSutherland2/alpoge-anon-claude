@@ -20,7 +20,7 @@ theorem Ext.RangeStepCondition.monoSubsetUnionLeft {y : h.W.M.F} (hy : h.RangeSt
   obtain ⟨hfin, hw⟩ := hy
   have hex : ∀ U ∈ Set.range y.step, ∃ I : Finset MixedAlphabetIndex, SubmoduleSystem.GeneratedBy (stepSubspacesOn PartitionPath.IsFinitelySupportedFiltration h.W.F I) Unit U := by
     rintro _ ⟨a, rfl⟩
-    exact existsSubmoduleSystem (hw a)
+    exact exists_finset_generatedBy (hw a)
   choose! f hf using hex
   refine ⟨hfin.toFinset.biUnion f, moveIdentity_3 fun t => ?_⟩
   have hm : y.step t ∈ Set.range y.step := ⟨t, rfl⟩

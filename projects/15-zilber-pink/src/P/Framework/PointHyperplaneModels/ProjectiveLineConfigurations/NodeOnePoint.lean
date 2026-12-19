@@ -109,7 +109,7 @@ theorem tendstoGtLab_2 (z : OnePoint K → OneCoordFiltration M) (s : OnePoint K
     Tendsto (fun f => frobeniusLimit p N (fun v => lab p f (z v)) s) atTop (𝓝 (frobeniusLimit p N z s)) :=
   tendstoGtAtTop_25 p N (fun v _ => tendstoGtLab p (z v)) s
 
-theorem stepMembership_4 {𝒟 : Set (OneCoordSub M)} (top : ⊤ ∈ 𝒟) (bot : ⊥ ∈ 𝒟) (closed : RealValuedLattice.isAlgClosedIsLocalRing 𝒟 ⊆ 𝒟)
+theorem stepMembership_4 {𝒟 : Set (OneCoordSub M)} (top : ⊤ ∈ 𝒟) (bot : ⊥ ∈ 𝒟) (closed : RealValuedLattice.rankClosure 𝒟 ⊆ 𝒟)
     (fib : ∀ D : Data M N.card, (∀ v a, (D.z v).step a ∈ 𝒟) → ∀ q ≠ 0, ∀ a, (D.saturatedFiltration.fiber q).step a ∈ 𝒟)
     {z : OnePoint K → OneCoordFiltration M} (hz : ∀ v ∈ N, ∀ a, (z v).step a ∈ 𝒟) (s : OnePoint K) (a : ℝ) :
     (frobeniusLimit p N z s).step a ∈ 𝒟 := by

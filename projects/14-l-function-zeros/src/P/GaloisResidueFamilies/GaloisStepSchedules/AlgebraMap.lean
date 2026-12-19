@@ -11,7 +11,7 @@ public import P.GaloisPrimeEstimates.PrimeDigitElements.Submodule
 noncomputable section
 open scoped NNReal BigOperators NumberField
 namespace ArtinLSeries.ResidueInvariance.CardLeToExtTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ArtinLSeries.ResidueInvariance ZeroFreeHalfPlane.Field.BasisPrimesNeZeroData
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArtinLSeries.ResidueInvariance ZeroFreeHalfPlane.Field.BasisPrimesNeZeroData
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 

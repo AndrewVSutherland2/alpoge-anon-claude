@@ -14,9 +14,9 @@ noncomputable section
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.ValuationSubringAlgebraicNumbersNe_2.PowAbsLoTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.ValuationSubringAlgebraicNumbersNe_2.PowAbsLoTheory
 
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -61,9 +61,9 @@ theorem reprLeAlgebraMap_3 (w : PairMemDomUpperData L) {q : ℕ} [NeZero q] (u :
 
 variable {w : PairMemDomUpperData L} {c cF : ℕ} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {realInProof : ℝ} {σ : L ≃ₐ[ℚ] L} {p : valuationSubringInProof L} {κ : Type}
   [Fintype κ] [DecidableEq κ] {K : ValuationSubringLogBoundTEqTEqData w c cF sc g realInProof σ p κ} {ν : Type} [Fintype ν] [DecidableEq ν]
-  {AlgebraicNumbersImpl : ν → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)] {a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} {bindInProof : ℝ} {Λ : w.FamImpl sc ν AlgebraicNumbersImpl a bindInProof}
-  {X : ∀ γ, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ)} {x y : ν} {lo hi : ℝ} {pos : κ → ν} {α₀ : κ} {lo' hi' : ℝ}
-  {I : ValuationSubringAlgebraicNumbersNe_3 K AlgebraicNumbersImpl a bindInProof Λ X x y lo hi pos α₀ lo' hi'} {hLEquiv : L ≃ₐ[ℚ] L} (Bd : ValuationSubringAlgebraicNumbersNe_2 I hLEquiv)
+  {argumentInProof_130 : ν → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)] {a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} {bindInProof : ℝ} {Λ : w.FamImpl sc ν argumentInProof_130 a bindInProof}
+  {X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)} {x y : ν} {lo hi : ℝ} {pos : κ → ν} {α₀ : κ} {lo' hi' : ℝ}
+  {I : ValuationSubringAlgebraicNumbersNe_3 K argumentInProof_130 a bindInProof Λ X x y lo hi pos α₀ lo' hi'} {hLEquiv : L ≃ₐ[ℚ] L} (Bd : ValuationSubringAlgebraicNumbersNe_2 I hLEquiv)
 
 theorem submoduleBound_30 (v : Bd.C) :
     eventProbability (fun o => w.submoduleInProof_5 1 (Bd.D.submoduleZMod_4 v) o ≠ w.submoduleInProof_5 1 (X x) o + Bd.D.ul v * w.submoduleInProof_5 1 (X y) o) ≤ sc.τ / 4 := by
@@ -90,7 +90,7 @@ theorem submoduleBound_30 (v : Bd.C) :
         _ ≤ |w.algebraMapInProof| ^ 10 := pow_le_pow_right₀ h (by norm_num)
         _ = w.algebraMapInProof ^ 10 := by rw [pow_abs, abs_of_nonneg (by positivity)]
         _ ≤ sc.T := hAlgebraMapLeT
-  set q : ℕ := AlgebraicNumbersImpl y with hq
+  set q : ℕ := argumentInProof_130 y with hq
   set r : ℝ := w.algebraMapInProof ^ 2 * Fintype.card w.D * sc.T ^ 62 * q with hr
   have hr0 : 0 ≤ r := by positivity
   have hB : ∀ o, univSup_2 (w.linearIndependentMemSubmodule 1) (u * w.submoduleInProof_5 1 (Bd.D.divisorsImage.U (.inr ())) o) ≤ ⌈r⌉₊ := by
@@ -147,9 +147,9 @@ theorem submoduleBound_30 (v : Bd.C) :
     calc g.β ^ 3 = (g.β * 1) ^ 3 := by ring
       _ ≤ (g.β * realInProof) ^ 3 := by gcongr
       _ ≤ K.Γ := K.hRealBound_2
-  have infinitePlaceInProof_41 : (q : ℝ) * K.Γ ≤ AlgebraicNumbersImpl x := I.ratio
-  have hQx : (0 : ℝ) < AlgebraicNumbersImpl x := by
-    have : 0 < AlgebraicNumbersImpl x := Nat.pos_of_ne_zero (NeZero.ne _)
+  have infinitePlaceInProof_41 : (q : ℝ) * K.Γ ≤ argumentInProof_130 x := I.ratio
+  have hQx : (0 : ℝ) < argumentInProof_130 x := by
+    have : 0 < argumentInProof_130 x := Nat.pos_of_ne_zero (NeZero.ne _)
     exact_mod_cast this
   rw [div_le_iff₀ hQx]
   calc (Fintype.card w.D : ℝ) * (⌈r⌉₊ : ℝ) ≤ 2 * sc.T ^ 66 * q := hnum
@@ -162,8 +162,8 @@ theorem submoduleBound_30 (v : Bd.C) :
         have inlInProof_57 : 0 ≤ sc.τ / 4 := by linarith [sc.valuePos_2]
         exact mul_le_mul (div_le_div_of_nonneg_right hAlgebraMapIdentity_9 (by norm_num)) (mul_le_mul_of_nonneg_left hΓ hq0Impl)
           (by positivity) inlInProof_57
-    _ ≤ sc.τ / 4 * AlgebraicNumbersImpl x := by
+    _ ≤ sc.τ / 4 * argumentInProof_130 x := by
         have inlInProof_57 : 0 ≤ sc.τ / 4 := by linarith [sc.valuePos_2]
         exact mul_le_mul_of_nonneg_left infinitePlaceInProof_41 inlInProof_57
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.ValuationSubringAlgebraicNumbersNe_2.PowAbsLoTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.ValuationSubringAlgebraicNumbersNe_2.PowAbsLoTheory

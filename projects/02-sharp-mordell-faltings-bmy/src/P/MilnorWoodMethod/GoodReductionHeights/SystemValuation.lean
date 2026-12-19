@@ -51,7 +51,7 @@ def SystemIsPointCondition : Prop := ∀ (Q : System) (L M : Type) [Field L] [Fi
   (Q.LowOrbitRangeActionData x → Q.LowOrbitRangeActionData (ρ ∘ x) ∧ (Q.formsImpl (ρ ∘ x)).encard = (Q.formsImpl x).encard ∧ ∀ O : ValuationSubring M,
     (∀ a, Q.BelowInProof (ρ ∘ x) O (ρ a) ↔ Q.BelowInProof x (O.comap ρ) a) ∧ (Q.ValuationCondition (ρ ∘ x) O ↔ Q.ValuationCondition x (O.comap ρ)))
 
-def GenusOrderOneCentersIsolated : Prop := GenusImpl.OrderOneCentersIsolated → SystemCharZeroCondition_4
-def GenusCondition_10 : Prop := CardValuationSubringCondition → SystemCharZeroCondition → SystemCharZeroCondition_4 → CharZeroIsAlgebraicCondition_6 → SystemIsPointCondition → GenusImpl.SystemCharZeroCondition_2
+def GenusOrderOneCentersIsolated : Prop := PointedCurveNormalForms.OrderOneCentersIsolated → SystemCharZeroCondition_4
+def GenusCondition_10 : Prop := CardValuationSubringCondition → SystemCharZeroCondition → SystemCharZeroCondition_4 → CharZeroIsAlgebraicCondition_6 → SystemIsPointCondition → PointedCurveNormalForms.SystemCharZeroCondition_2
 
 end Arithmetic.MilnorWood.Cone

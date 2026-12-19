@@ -28,7 +28,7 @@ private theorem distLePow_59 {L : Type} [CompleteRankLattice L] (v : GeometryPla
     dist (v.isUnitIffEval (m • x₀)) (v.isUnitIffEval (m • x₁)) ≤ 2 * m + √(m ^ 2 * (8 * X + 4) + 2 * m * c) := by
   have hX : 0 ≤ X := hValuationIdentity_3 ▸ valueNonneg _
   have hm : (0 : ℝ) ≤ m := m.2
-  have isOpenMemTarget : dist (v.isUnitIffEval (m • x₀)) (v.isUnitIffEval (m • z)) ≤ 2 * m := by
+  have argumentInProof_479 : dist (v.isUnitIffEval (m • x₀)) (v.isUnitIffEval (m • z)) ≤ 2 * m := by
     refine (v.integralIdentityIdentity _ _).1.trans ?_
     rw [L2Filtration.eqOrNeFieldSimpEq, L2Filtration.eqOrNeFieldSimpEq, RadialMetricAction.distIdentity]
     have h : dist x₀.shiftByNegFirstMoment z.shiftByNegFirstMoment ≤ 2 :=

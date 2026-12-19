@@ -24,7 +24,7 @@ structure QuantitativeNeZeroStartScData (β₀ A a : ℝ) (c : ℕ) (B : ℝ) wh
   x : ℝ
   η : ℝ
   K : ℕ
-  w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L
+  w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L
   sc : UltrafilterTendstoAtTopRepData
   h : ℝ
   q : ℕ
@@ -41,7 +41,7 @@ structure QuantitativeNeZeroStartScData (β₀ A a : ℝ) (c : ℕ) (B : ℝ) wh
   hPowBound_8 : x ^ (-a) ≤ η
   hLe_3 : η ≤ 1 / 50
   valuationIdentityIdentity_5 : (K : ℝ) * η = Real.log x
-  isDedekindDomainNeIsIntegral : IndepConditionNumberFieldIsGalois w c B x sc h
+  scales : IndepConditionNumberFieldIsGalois w c B x sc h
   hPowLeLog : x ^ 2 ≤ Real.log q
   logBound_14 : Real.log q ≤ 2 * x ^ 2
   expBound_3 : (N : ℝ) ≤ x ^ a
@@ -57,24 +57,24 @@ structure QuantitativeNeZeroStartScData (β₀ A a : ℝ) (c : ℕ) (B : ℝ) wh
 
 
 def QuantitativeNeZeroCondition (c₁ c : ℕ) : Prop :=
-  ∀ (w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L) (β : L ≃ₐ[ℚ] L) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition), w.AlgebraMapCondition_4 c sc g sc.T →
+  ∀ (w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L) (β : L ≃ₐ[ℚ] L) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition), w.AlgebraMapCondition_4 c sc g sc.T →
     ∀ (a : ℕ → ℝ → ℝ≥0) (q : ℕ) [NeZero q], MeasurableCondition sc.n a → g.LamCondition a → (∀ m μ, a m μ ≤ 1) →
       sc.Y ^ sc.n * (g.β * sc.T) ^ c ≤ q → (q : ℝ) ≤ Real.exp sc.T →
       Nonempty (w.NeZeroSubmoduleZModDigitsData sc.ω β q sc.n a (sc.T ^ c) (g.β * sc.T ^ c) (sc.T ^ c₁)⁻¹ (sc.T ^ (4 * c₁ + 4))⁻¹
         (sc.T ^ c₁)⁻¹)
 
-def NeZeroExpCondition (w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L) (c₁ c : ℕ) : Prop :=
+def NeZeroExpCondition (w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L) (c₁ c : ℕ) : Prop :=
   ∀ (β : L ≃ₐ[ℚ] L) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition), w.AlgebraMapCondition_4 c sc g sc.T →
     ∀ (a : ℕ → ℝ → ℝ≥0) (q : ℕ) [NeZero q], MeasurableCondition sc.n a → g.LamCondition a → (∀ m μ, a m μ ≤ 1) →
       sc.Y ^ sc.n * (g.β * sc.T) ^ c ≤ q → (q : ℝ) ≤ Real.exp sc.T →
       Nonempty (w.NeZeroSubmoduleZModDigitsData sc.ω β q sc.n a (sc.T ^ c) (g.β * sc.T ^ c) (sc.T ^ c₁)⁻¹ (sc.T ^ (4 * c₁ + 4))⁻¹
         (sc.T ^ c₁)⁻¹)
 
-theorem existsSc_2 (hH : ZeroFreeHalfPlane.Field.QuantitativeImpl.NeZeroMeasurableConditionCondition L) (c₁ : ℕ) : ∃ c, QuantitativeNeZeroCondition L c₁ c := hH c₁
+theorem existsSc_2 (hH : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) (c₁ : ℕ) : ∃ c, QuantitativeNeZeroCondition L c₁ c := hH c₁
 
 variable {L}
 
-structure QuantitativeMatrixToExtScData (w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L) (sc : UltrafilterTendstoAtTopRepData) (B : ℝ) (matrixInProof_11 : ℕ) (ℛ : QuantitativeNeZeroSubmoduleDepthData w sc matrixInProof_11 B) (Z : ℝ)
+structure QuantitativeMatrixToExtScData (w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L) (sc : UltrafilterTendstoAtTopRepData) (B : ℝ) (matrixInProof_11 : ℕ) (ℛ : QuantitativeNeZeroSubmoduleDepthData w sc matrixInProof_11 B) (Z : ℝ)
     (cp : ExtSpecSubgroupEquivToExtData w.toExt) (p : valuationSubringInProof L) (S : LamDenseIsDenseLamData w.toSubmoduleMaskElimMaskData cp p) where
   mBound : 5 ≤ (p.1.P : ℕ)
   pow_le : ((p.1.P : ℕ) : ℝ) ^ Fintype.card w.D ≤ Z
@@ -101,7 +101,7 @@ structure QuantitativeMatrixToExtScData (w : ZeroFreeHalfPlane.Field.Quantitativ
   hValuePos_13 : 0 < γ
   indep : Indep S (neZeroSubmodule ℛ g) (g.β * Z).toNNReal sc.T γ
 
-def QuantitativeMatrixToExtScData.localResolutionData_8 {w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {B : ℝ} {matrixInProof_11 : ℕ} {ℛ : QuantitativeNeZeroSubmoduleDepthData w sc matrixInProof_11 B} {Z : ℝ}
+def QuantitativeMatrixToExtScData.localResolutionData_8 {w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {B : ℝ} {matrixInProof_11 : ℕ} {ℛ : QuantitativeNeZeroSubmoduleDepthData w sc matrixInProof_11 B} {Z : ℝ}
     (hZBound : 100 ≤ Z) (algebraMapLeS : w.algebraMapInProof ^ 10 ≤ Z) (hZLeSc : Z ≤ sc.n) (hLogLeSqrt_2 : Real.log sc.lo ≤ Real.sqrt Z)
     (hLogLeSqrt : Real.log sc.Y ≤ Real.sqrt Z) {cp : ExtSpecSubgroupEquivToExtData w.toExt} {p : valuationSubringInProof L} {S : LamDenseIsDenseLamData w.toSubmoduleMaskElimMaskData cp p}
     (E : QuantitativeMatrixToExtScData w sc B matrixInProof_11 ℛ Z cp p S) : LocalResolutionData L where
@@ -145,7 +145,7 @@ def QuantitativeMatrixToExtScData.localResolutionData_8 {w : ZeroFreeHalfPlane.F
   indep := E.indep
 
 
-structure SubalgebraGamPrimitiveElementData {β₀ A a : ℝ} {c : ℕ} {B : ℝ} (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl : ℕ) where
+structure SubalgebraGamPrimitiveElementData {β₀ A a : ℝ} {c : ℕ} {B : ℝ} (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152 : ℕ) where
   I_pos : 1 ≤ subalgebraInProof.I
   rBound_4 : 12 ≤ A
   hANonneg : 0 ≤ a
@@ -187,7 +187,7 @@ structure SubalgebraGamPrimitiveElementData {β₀ A a : ℝ} {c : ℕ} {B : ℝ
   hLogLeSqrt_2 : Real.log sc'.lo ≤ Real.sqrt Z
   hLogLeSqrt : Real.log sc'.Y ≤ Real.sqrt Z
   hLtInProof_5 : K₀ < q₀
-  hGamLeSubalgebra : Z ^ (10 * (gam_2 + primitiveElementConstantImpl) + 100) ≤ subalgebraInProof.h
+  hGamLeSubalgebra : Z ^ (10 * (gam_2 + argumentInProof_152) + 100) ≤ subalgebraInProof.h
   mulLeSubring_3 : sc'.T ^ 20 ≤ subalgebraInProof.sc.T
   hMatrixBound_6 : 4 ≤ matrixInProof_11
   e'_eq : sc'.e = (sc'.T ^ matrixInProof_11)⁻¹
@@ -217,15 +217,15 @@ structure SubalgebraGamPrimitiveElementData {β₀ A a : ℝ} {c : ℕ} {B : ℝ
   hExpStrictBound : ∀ p hp, β * Real.exp ((((pl p hp).intermediateFieldAlgebraicClosure : ℝ) - 1 - (pl p hp).m₁) * (pl p hp).N₁ * (pl p hp).g.η) <
     subalgebraInProof.h * subalgebraInProof.x
   hZBound_2 : ∀ p hp, (QuantitativeMatrixToExtScData.localResolutionData_8 hZBound algebraMapLeS hZLeSc hLogLeSqrt_2 hLogLeSqrt (pl p hp)).SubringLamCondition gamPrimitiveElementConstant_8
-  logHeightLeBound : aevalIdentity_4 valuationSubringSubalgebra supp ≤ Real.exp (Z ^ primitiveElementConstantImpl)
+  logHeightLeBound : aevalIdentity_4 valuationSubringSubalgebra supp ≤ Real.exp (Z ^ argumentInProof_152)
   r' : ℕ
   hSubalgebraBound_3 : (Q : ℝ) ^ r' * (q₀ : ℝ) ^ subalgebraInProof.sc.n * subalgebraInProof.sc.lo ^ 3 ≤ subalgebraInProof.q
   hSubalgebraStrictBound : subalgebraInProof.q < (Q : ℝ) ^ (r' + 1) * (q₀ : ℝ) ^ subalgebraInProof.sc.n * subalgebraInProof.sc.lo ^ 3
 
 namespace SubalgebraGamPrimitiveElementData
 
-variable {β₀ A a : ℝ} {c : ℕ} {B : ℝ} {subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B} {K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl : ℕ}
-  (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl)
+variable {β₀ A a : ℝ} {c : ℕ} {B : ℝ} {subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B} {K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152 : ℕ}
+  (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152)
 
 def detLog (p : valuationSubringInProof L) (hp : p ∈ R.supp) : LocalResolutionData L :=
   QuantitativeMatrixToExtScData.localResolutionData_8 R.hZBound R.algebraMapLeS R.hZLeSc R.hLogLeSqrt_2 R.hLogLeSqrt (R.pl p hp)

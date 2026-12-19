@@ -66,7 +66,7 @@ namespace Arithmetic.V.UltrafilterLogDerivatives.PlaceDeterminants
 open Module AbcStatement Filter Matrix Arithmetic.V.UltrafilterLogDerivatives.ContinuousDifferentiableAtCondition Arithmetic.V.UltrafilterLogDerivatives.PlaceDeterminants.MatrixTranslateIsSymmPhaseCases
 
 theorem valuesAdjoin : BoundConditionCondition := by
-  intro values adjoin schemeInProof_4 matrixCard matrixEqFinitePlace mvPolynomialInProof_4 𝒮 X Φ r v μ hΦ hvImpl ⟨θ, hθ, hEqInProof_42⟩
+  intro values adjoin schemeInProof_4 matrixCard matrixEqFinitePlace argumentInProof_490 𝒮 X Φ r v μ hΦ hvImpl ⟨θ, hθ, hEqInProof_42⟩
   classical
   obtain ⟨-, -, -, hValues_8, -, hValues_10, -, hValues_7⟩ := values 𝒮.U 𝒮.J (fun _ => ℚ) 𝒮.𝔸
   obtain ⟨f₀, hf₀⟩ : ∃ f₀ : Fin r → X.K, matrixDet_2 v f₀ ≠ 0 := by
@@ -117,7 +117,7 @@ theorem valuesAdjoin : BoundConditionCondition := by
   have hHkillIdentity : X'.LinearIndependentCondition fun a => b (e.symm a) := ⟨fun a => hkill _ (hbW _), hb.comp _ e.symm.injective⟩
   obtain ⟨good, hgood⟩ : ∃ good : Finset (Fin r → Φ), ∀ F, F ∈ good ↔ matrixDet_2 v (fun k => (F k : X.K)) ≠ 0 :=
     ⟨Finset.univ.filter fun F => matrixDet_2 v (fun k => (F k : X.K)) ≠ 0, fun F => by simp⟩
-  obtain ⟨equivFinInProof, constantHImpl⟩ : ∃ equivFinInProof : (Fin r → Φ) → Fin r → X'.K, ∀ F ∈ good,
+  obtain ⟨equivFinInProof, argumentInProof_140⟩ : ∃ equivFinInProof : (Fin r → Φ) → Fin r → X'.K, ∀ F ∈ good,
       (matrixInProof_224 v fun k => (F k : X.K)).map j *ᵥ equivFinInProof F = (matrixInProof_224 v f₀).map j *ᵥ g :=
     ⟨fun F => ((matrixInProof_224 v fun k => (F k : X.K)).map j)⁻¹ *ᵥ ((matrixInProof_224 v f₀).map j *ᵥ g), fun F hF => by
       dsimp only
@@ -136,7 +136,7 @@ theorem valuesAdjoin : BoundConditionCondition := by
     · obtain ⟨F, hF, rfl⟩ := (degreeEqSum_2 p).1 hp
       obtain ⟨-, c, hc⟩ := (hW.mem_iff (b x)).1 (hbW x)
       exact (aevalEqMatrix_3 j v (b x) c hc _ (equivFinInProof F)).trans
-        ((congrArg (c ⬝ᵥ ·) (constantHImpl F hF)).trans (aevalEqMatrix_3 j v (b x) c hc f₀ g).symm)
+        ((congrArg (c ⬝ᵥ ·) (argumentInProof_140 F hF)).trans (aevalEqMatrix_3 j v (b x) c hc f₀ g).symm)
     · have mem : ∀ y ∈ ({p.2 k / p.2 l, 1 + p.2 k / p.2 l} : Finset X'.K), y = 0 ∨ y ∈ Φ' := fun y hy =>
         or_iff_not_imp_left.2 (hsub y (Finset.mem_union_right _ (Finset.mem_biUnion.2
           ⟨p, hp, Finset.mem_biUnion.2 ⟨(k, l), Finset.mem_univ _, hy⟩⟩)))
@@ -148,7 +148,7 @@ theorem valuesAdjoin : BoundConditionCondition := by
     have stdAddCharInProof_13 : θ = (matrixInProof_224 v fun k => (F k : X.K)).map X.ι *ᵥ (c₀ i₀ • fun k => X'.ι (equivFinInProof F k)) :=
       calc θ = (matrixInProof_224 v f₀).map X.ι *ᵥ c₀ := hc₀.symm
         _ = (matrixInProof_224 v f₀).map X.ι *ᵥ (c₀ i₀ • fun k => X'.ι (g k)) := congrArg _ hMulNeZeroDistinct_2
-        _ = _ := by rw [mulVec_smul, mulVec_smul, hAlgebraMapEqAeval_6, hAlgebraMapEqAeval_6, constantHImpl F hF]
+        _ = _ := by rw [mulVec_smul, mulVec_smul, hAlgebraMapEqAeval_6, hAlgebraMapEqAeval_6, argumentInProof_140 F hF]
     obtain ⟨B, hB⟩ : ∃ B, B = (matrixInProof_224 v fun k => (F k : X.K)).map X.ι := ⟨_, rfl⟩
     rw [← hB] at stdAddCharInProof_13 ⊢
     have uniformPoints_4 : B.det ≠ 0 := hB ▸ matrixNeZero_35 X.ι v _ ((hgood F).1 hF)
@@ -181,7 +181,7 @@ theorem valuesAdjoin : BoundConditionCondition := by
     · show elimPadicNorm w (𝒮.𝔸.val i (c₀ i₀ * X'.ι (equivFinInProof F k))) ≤ _
       calc _ = elimPadicNorm w (c k) := by rw [hcd]
         _ ≤ _ := (hfc k).2.2
-  have hSphereMembership := mvPolynomialInProof_4 𝒮 X' Φ' r powIdentity_6 cn _ (fun k => j (f₀ k)) g b (fun a => b (e.symm a)) (c₀ i₀) μ 𝒯 latticeInProof_18
+  have hSphereMembership := argumentInProof_490 𝒮 X' Φ' r powIdentity_6 cn _ (fun k => j (f₀ k)) g b (fun a => b (e.symm a)) (c₀ i₀) μ 𝒯 latticeInProof_18
     ⟨fun a => hkill _ (hbW a), hb⟩ hHkillIdentity hi₀ (by rw [hspanImpl, hspan']) (by rw [hspanImpl]; exact hinv hvImpl) hkerImpl hform hradImpl
     hdetImpl hAevalIdentity_164 logHeightLeFinrank
   have hValueNonneg_35 := matrixEqFinitePlace 𝒮 X X' j Φ Φ' r _ v (fun a => b (e.symm a)) hΦ latticeInProof_18 hGood hvImpl.1 hHkillIdentity (by rw [hspan']; exact hW)

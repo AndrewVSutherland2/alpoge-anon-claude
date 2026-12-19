@@ -6,11 +6,11 @@ namespace ExplicitAbelianVarieties
 
 open ThetaCharacteristics.K Matrix Arithmetic.AbelianHeights MvPolynomial
 
-theorem unfoldTwoNeZero_2 : MatrixSiegelCondition_49 := fun g => ⟨denseInProof g 2, by
+theorem unfoldTwoNeZero_2 : ThetaImageCutOutByFormsTwo := fun g => ⟨denseInProof g 2, by
   unfold denseInProof
   positivity, fun _ h _ _ => existsPiCongrRightUnitsEquivAut h two_ne_zero even_two⟩
 
-theorem hpropInlIdentity : MatrixSiegelCondition_9 := by
+theorem hpropInlIdentity : ThetaFiberIsLatticeCosetTwo := by
   rintro g τ z z' h ⟨κ, -, e⟩
   obtain ⟨P, hP⟩ := subringMvPolynomial.algebraMapEqAeval h
   obtain ⟨a, rfl⟩ := P.surjective z

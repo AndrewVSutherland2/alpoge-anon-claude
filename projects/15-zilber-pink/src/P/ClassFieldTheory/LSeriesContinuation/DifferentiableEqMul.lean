@@ -8,7 +8,7 @@ import P.ClassFieldTheory.LSeriesContinuation.DifferentiableEqExp
 import P.ClassFieldTheory.LSeriesContinuation.SubmoduleIdentity2
 import P.ClassFieldTheory.LSeriesContinuation.ExpPos2
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace LSeriesContinuation
 
@@ -179,4 +179,4 @@ theorem differentiableEqMul (K : Type*) [Field K] [NumberField K] : ∃ ρ ρ' :
 
 end LSeriesContinuation
 
-end DeductionImpl
+end ClassFieldTheory

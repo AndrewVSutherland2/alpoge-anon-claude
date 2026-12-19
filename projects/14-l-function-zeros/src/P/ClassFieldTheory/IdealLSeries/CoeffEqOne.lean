@@ -3,7 +3,7 @@ import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.KummerIndexBounds.NumberFieldCondition
 import P.ClassFieldTheory.IdealLSeries.MvPolynomial
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
 
@@ -26,7 +26,7 @@ theorem ackMembershipEqCard (n : ℕ) :
   rw [coeffEqIdeal, cardEqIdeal]
   simp [NumberFieldToFunIdealModulusData.ackMembership]
 
-theorem ackMembershipEqDedekindZeta (s : ℂ) : (ackMembership K).lSeriesCoeff s = dedekindZeta K s := by
+theorem lSeries_trivial_eq_dedekindZeta (s : ℂ) : (ackMembership K).lSeriesCoeff s = dedekindZeta K s := by
   simp only [NumberFieldToFunIdealModulusData.lSeriesCoeff, dedekindZeta]
   congr 1
   funext n
@@ -56,4 +56,4 @@ theorem coeffEqOne_6 (c : NumberFieldToFunIdealModulusData K) : c.coeff 1 = 1 :=
 
 end NumberFieldToFunIdealModulusData
 
-end DeductionImpl
+end ClassFieldTheory

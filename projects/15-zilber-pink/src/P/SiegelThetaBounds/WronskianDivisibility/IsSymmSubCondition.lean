@@ -8,7 +8,7 @@ noncomputable section
 namespace PureShimuraBounds.submoduleInProof_11.RangeIsAlgClosedCondition
 open MvPolynomial ValInvImpTheory PureShimuraBounds.K
 variable {ι 𝓕 : Type} [Fintype ι] [DecidableEq ι] {R N j : ℕ}
-theorem elimBound {β : Type} [LstSubgroupCondition ℂ β] (B : ContainsSpecialLinearImpl R) (c : contDiffAtEqFderiv ℂ β ≤ R) {S : β → Prop} (h : ElimCardValuationSubringCondition R fun x : Unit × β => S x.2) {x} (hx : S x) :
+theorem elimBound {β : Type} [LstSubgroupCondition ℂ β] (B : IsLarge R) (c : contDiffAtEqFderiv ℂ β ≤ R) {S : β → Prop} (h : ElimCardValuationSubringCondition R fun x : Unit × β => S x.2) {x} (hx : S x) :
     ∃ x, S x ∧ MvPolynomialMatrixCondition ℂ (A 1 (A 2 R)) x :=
   have c0 : ∀ x, contDiffAtEqFderiv ℂ Unit ≤ x := fun x => Fintype.card_empty.trans_le x.zero_le
   (ForAllDataInProof.intermediateFieldInProof_10 _ _ _ B (c0 _) c _ h () () x hx).1.imp fun _ k => ⟨k.1, ForAllDataInProof.algebraicIndependentAlgebraic_2.1 _ _ _ (factorialBound B) (c0 _) (powIdentity_2 c) _ _ nofun k.2⟩
@@ -16,7 +16,7 @@ def IsSymmSubCondition (Z : (ι → ℂ) → Prop) (p₀ : ι → ℂ) (φ : �
     (Q : ι → Fin (N + 1) → MvPolynomial ι ℂ) : Prop := eval p₀ P = 1 ∧ ∀ p, Z p → (∀ f r, ∑ t, eval p (φ f t) * eval p (Q t r) = 0) ∧
   ∀ s r, eval p (Q (b s) r) = if s = r then eval p P else 0
 theorem subIsSymm {Z : (ι → ℂ) → Prop} {p₀ : ι → ℂ} {φ : 𝓕 → ι → MvPolynomial ι ℂ} {b : Fin (N + 1) → ι} {P : MvPolynomial ι ℂ}
-    {Q : ι → Fin (N + 1) → MvPolynomial ι ℂ} (B : ContainsSpecialLinearImpl R) (n : Fintype.card ι ≤ R) (n' : N ≤ R) (l : j ≤ R) (h : ElimCardValuationSubringCondition R Z) (a : ∀ t, IsAlgebraicSubringCondition R (p₀ t))
+    {Q : ι → Fin (N + 1) → MvPolynomial ι ℂ} (B : IsLarge R) (n : Fintype.card ι ≤ R) (n' : N ≤ R) (l : j ≤ R) (h : ElimCardValuationSubringCondition R Z) (a : ∀ t, IsAlgebraicSubringCondition R (p₀ t))
     (u : ∀ f t, matrixInProof_9 R (φ f t)) (d : P.totalDegree ≤ j ∧ ∀ t r, totalDegree (Q t r) ≤ j) (s : IsSymmSubCondition Z p₀ φ b P Q) :
     ∃ P Q, (matrixInProof_9 (A 4 R) P ∧ ∀ t r, matrixInProof_9 (A 4 R) (Q t r)) ∧ IsSymmSubCondition Z p₀ φ b P Q := by
   have : mulIdentity (cardGt B) (Fintype.card ι) 0 := ⟨n⟩

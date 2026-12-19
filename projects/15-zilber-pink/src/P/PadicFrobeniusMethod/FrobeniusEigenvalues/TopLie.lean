@@ -55,7 +55,7 @@ def InjectiveMulVecCondition_2 : Prop := ∀ (D D' : Dt) α, (∀ x, α * ad D.L
     ∀ x, β * ad D'.L ℂ x = ad D.L ℂ (β *ᵥ x) * β
 def MatrixAnalyticOnNhdCondition : Prop := ∀ (D : Dt) E r A (P : Lie.IntermediateFieldMatrixSubmoduleData D.L D.y₀ E (r := r) A ⊤), ¬ (Aᵀ = A ∧ 2 ≤ r) → ∀ x x', MvPolynomialIdealCondition D.L x → MvPolynomialIdealCondition D.L x' →
   (∀ σ, ZsImpl D.L P.e P.f σ x ↔ ZsImpl D.L P.e P.f σ x') → numberFieldHeight (colIdentity D.L ℂ) x x'
-def BinaryPolynomialLieCondition : Prop := BinaryPolynomialImpl.NumberFieldValuationSubringCondition → SubmonoidColIdentityCondition → GenNeBotCondition → MatrixAnalyticOnNhdCondition
+def BinaryPolynomialLieCondition : Prop := MatrixLieAlgebras.NumberFieldValuationSubringCondition → SubmonoidColIdentityCondition → GenNeBotCondition → MatrixAnalyticOnNhdCondition
 def LieRangeCondition_3 : Prop := ∀ (D : Dt) E r A (P : Lie.IntermediateFieldMatrixSubmoduleData D.L D.y₀ E (r := r) A ⊤), Lie.FiniteDimensionalStarCondition E → D.y₀ ≠ 0 → Lie.Ab A (Set.range P.μ) →
   ∃ (D' : Dt) (α : _), Top.KInProof D D' α 0 ∧ Function.Injective α.mulVec ∧ Nonempty (Top.submoduleInProof_22 D' E) ∧ Lie.SubmoduleColIdentityCondition D'.L ∧
     (∀ σ, ∃ K : Submodule ℂ (MatrixMvPolynomialCondition D'.n ℂ), (∀ x, ∀ y ∈ K, colIdentity D'.L ℂ x y ∈ K) ∧ ∀ a, idealEqFinrank α *ᵥ a ∈ K ↔ ZsImpl D.L P.e P.f σ a) ∧

@@ -9,11 +9,11 @@ open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricA
 theorem logLePow_20 {c : ℝ} (hc : 0 ≤ c) {R : ℕ} (hR : 1 ≤ R) :
     c * R * Real.log (2 * R) ≤ 2 * c * (R : ℝ) ^ 2 := by
   have hR' : (1 : ℝ) ≤ R := by exact_mod_cast hR
-  have differentiableOnEqExp : Real.log (2 * R) ≤ 2 * R := by
+  have argumentInProof_397 : Real.log (2 * R) ≤ 2 * R := by
     have := Real.log_le_sub_one_of_pos (by positivity : (0 : ℝ) < 2 * R)
     linarith
   have hcR : 0 ≤ c * R := mul_nonneg hc (by positivity)
-  calc c * R * Real.log (2 * R) ≤ c * R * (2 * R) := mul_le_mul_of_nonneg_left differentiableOnEqExp hcR
+  calc c * R * Real.log (2 * R) ≤ c * R * (2 * R) := mul_le_mul_of_nonneg_left argumentInProof_397 hcR
     _ = 2 * c * (R : ℝ) ^ 2 := by ring
 
 theorem varArithmeticLattice : DepConditionCondition_17 := by

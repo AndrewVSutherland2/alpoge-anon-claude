@@ -7,7 +7,7 @@ namespace Corollaries
 
 open Real
 
-private lemma szpiroConjectureEqRoot {δ : ℝ} (hδ : 0 < δ) :
+private lemma one_add_mul_inv_eq_two_add {δ : ℝ} (hδ : 0 < δ) :
     (1 + δ / (36 + 5 * δ)) * ((1 - 5 * (δ / (36 + 5 * δ))) / 6)⁻¹ = 6 + δ := by
   have hd : (36 + 5 * δ) ≠ 0 := by positivity
   have h1 : 1 - 5 * (δ / (36 + 5 * δ)) = 36 / (36 + 5 * δ) := by
@@ -43,6 +43,6 @@ theorem divLtIffMax : CorollariesCondition_202 := by
     Int.cast_pos.mpr ((abs_pos.mpr (sub_ne_zero.mpr hxy)).trans_le (le_max_right _ _))
   have ha : 0 < (1 - 5 * (δ / (36 + 5 * δ))) / 6 := by linarith
   have h := mLePow_3 hM (Nat.cast_nonneg _) ha (hK x y hxy hred)
-  rwa [szpiroConjectureEqRoot hδ] at h
+  rwa [one_add_mul_inv_eq_two_add hδ] at h
 
 end Corollaries

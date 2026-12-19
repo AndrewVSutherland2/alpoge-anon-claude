@@ -23,7 +23,7 @@ instance instNumberFieldNormalClosure (K : Subfields) :
     NumberField (normalClosure ℚ K.1 (AlgebraicClosure ℚ)) := {}
 
 theorem indexEqMultisetEquiv (K : Subfields) (τ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) :
-    index K τ = multisetEquiv K.1 (τ.restrictNormal (normalClosure ℚ K.1 (AlgebraicClosure ℚ))) := by
+    index K τ = embeddingPermutationIndex K.1 (τ.restrictNormal (normalClosure ℚ K.1 (AlgebraicClosure ℚ))) := by
   classical
   set L := normalClosure ℚ K.1 (AlgebraicClosure ℚ)
   let e := normalClosure.algHomEquiv ℚ K.1 (AlgebraicClosure ℚ)
@@ -34,7 +34,7 @@ theorem indexEqMultisetEquiv (K : Subfields) (τ : AlgebraicClosure ℚ ≃ₐ[�
     rw [← IntermediateField.algebraMap_apply, AlgEquiv.restrictNormal_commutes,
       IntermediateField.algebraMap_apply]
     rfl
-  unfold index multisetEquiv
+  unfold index embeddingPermutationIndex
   rw [permInProof_11]
   congr 2
   convert permCongrEqCycleType e (AlgEquiv.arrowCongr AlgEquiv.refl (τ.restrictNormal L))
@@ -65,13 +65,13 @@ namespace ExplicitBounds.CycleTypeRingOfIntegersTheory.CycleTypeUnderTheory
 open CountingFields NumberField IntermediateField CountingFieldsCondition_5
 
 theorem normalClosureAlgebraicClosure : CountingFieldsCondition_5 := by
-  intro atTopAlgebraMap le K p hp hpd
+  intro argumentInProof_451 le K p hp hpd
   classical
   let L := normalClosure ℚ K.1 (AlgebraicClosure ℚ)
   obtain ⟨w, hw⟩ := valuationIdentity_36 L hp
   have hNeInProof : Nonempty (K.1 →ₐ[ℚ] L) :=
     ⟨(normalClosure.algHomEquiv ℚ K.1 (AlgebraicClosure ℚ)).symm K.1.val⟩
-  obtain ⟨σ, hσ, algebraMapInProof_146⟩ := atTopAlgebraMap K.1 L w p hNeInProof hp hw hpd
+  obtain ⟨σ, hσ, algebraMapInProof_146⟩ := argumentInProof_451 K.1 L w p hNeInProof hp hw hpd
   obtain ⟨τ, rfl⟩ := AlgEquiv.restrictNormalHom_surjective (F := ℚ) (K₁ := L)
       (E := AlgebraicClosure ℚ) σ
   refine ⟨τ, ?_, ?_⟩

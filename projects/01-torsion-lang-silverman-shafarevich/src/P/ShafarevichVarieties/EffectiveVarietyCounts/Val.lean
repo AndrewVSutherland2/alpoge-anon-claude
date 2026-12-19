@@ -75,17 +75,17 @@ theorem valuationEqAeval (P : MvPolynomial τ K) : ∃ (D : ℕ) (H : MvPolynomi
     simp only [map_mul, aeval_X, p F x t h, h j]
     ring
 theorem aevalDistinct_2 {Z : (σ → Ω) → Prop} {x : σ → R} (x0 : x ≠ 0) (top : adjoin K {w | ∃ i j, w = x i / x j} = ⊤) (up : ∀ H : MvPolynomial σ K, (∀ p, Z p → aeval p H = 0) → aeval x H = 0)
-    (totalDegreeIffEval : ∀ (H : MvPolynomial σ K) m, H.IsHomogeneous m → aeval x H = 0 → ∀ p, Z p → aeval p H = 0) {χ : MvPolynomial τ K} {f : σ → MvPolynomial τ K}
+    (argumentInProof_518 : ∀ (H : MvPolynomial σ K) m, H.IsHomogeneous m → aeval x H = 0 → ∀ p, Z p → aeval p H = 0) {χ : MvPolynomial τ K} {f : σ → MvPolynomial τ K}
     (h : ∀ p t, Z p → aeval p (a none) ≠ 0 → (∀ o, aeval p (a (some o)) = aeval p (a none) * t o) → aeval t χ = 0 ∧ ∀ i j, p i * aeval t (f j) = p j * aeval t (f i))
     (h' : ∃ p t i, Z p ∧ aeval p (a none) ≠ 0 ∧ (∀ o, aeval p (a (some o)) = aeval p (a none) * t o) ∧ aeval t (f i) ≠ 0) : ∃ t : τ → R, adjoin K (range t) = ⊤ ∧ aeval t χ = 0 := by
   obtain ⟨p, s, i, z, n, u, v⟩ := h'
-  have a0 : aeval x (a none) ≠ 0 := fun q => n (totalDegreeIffEval _ e (ha _) q p z)
+  have a0 : aeval x (a none) ≠ 0 := fun q => n (argumentInProof_518 _ e (ha _) q p z)
   obtain ⟨t, ht⟩ : ∃ t : τ → R, ∀ o, aeval x (a (some o)) = aeval x (a none) * t o := ⟨_, fun o => (mul_div_cancel₀ _ a0).symm⟩
   have up' : ∀ H : MvPolynomial σ K, (∀ p (t : τ → Ω), Z p → aeval p (a none) ≠ 0 → (∀ o, aeval p (a (some o)) = aeval p (a none) * t o) → aeval p H = 0) → aeval x H = 0 := fun H q =>
     (mul_eq_zero.1 ((map_mul _ _ _).symm.trans (up (a none * H) fun p z => (map_mul _ _ _).trans
       (mul_eq_zero.2 (or_iff_not_imp_left.2 fun n => q p _ z n fun o => (mul_div_cancel₀ _ n).symm))))).resolve_left a0
   choose D H m c using valuationEqAeval ha
-  have pairIdentity : aeval t (f i) ≠ 0 := fun q => mul_ne_zero (pow_ne_zero _ n) v ((c _ Ω p s u).symm.trans (totalDegreeIffEval _ _ (m _) ((c _ R x t ht).trans (by rw [q, mul_zero])) p z))
+  have pairIdentity : aeval t (f i) ≠ 0 := fun q => mul_ne_zero (pow_ne_zero _ n) v ((c _ Ω p s u).symm.trans (argumentInProof_518 _ _ (m _) ((c _ R x t ht).trans (by rw [q, mul_zero])) p z))
   have r : ∀ j, x j * aeval t (f i) = x i * aeval t (f j) := fun j => by
     have := up' (X j * H (f i) * a none ^ D (f j) - X i * H (f j) * a none ^ D (f i)) fun p t z n u => by
       simp only [map_sub, map_mul, map_pow, aeval_X, c _ Ω p t u]

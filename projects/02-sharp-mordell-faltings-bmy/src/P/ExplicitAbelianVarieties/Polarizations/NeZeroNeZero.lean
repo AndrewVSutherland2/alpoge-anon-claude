@@ -152,11 +152,11 @@ theorem classesEqTable (frames : NumberFieldZModCarrierCondition) (linear : Numb
       have := Nat.le_mul_of_pos_right (actionInProof_2 B B) (two_pos.trans_le hn)
       unfold framesInProof_2
       omega
-    have subMembership : denseInProof_2 g k ≤ framesInProof b k :=
+    have argumentInProof_508 : denseInProof_2 g k ≤ framesInProof b k :=
       (Nat.mul_le_mul_left _ hr).trans (Nat.le_mul_of_pos_right _ k₀.bot_lt)
     replace deg : finrank ℚ L ≤ D :=
       (deg.trans (Nat.mul_le_mul (eReal_5.trans (Nat.mul_le_mul_right _ hK))
-      (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left subMembership _)))).trans (hD ▸ le_add_right le_add_self)
+      (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left argumentInProof_508 _)))).trans (hD ▸ le_add_right le_add_self)
     replace len :=
       len.trans ((Nat.le_self_pow two_ne_zero _).trans
       ((Nat.le_mul_of_pos_right _ (Nat.succ_pos _)).trans
@@ -284,7 +284,7 @@ private theorem swapIdentity_3 (h : Y.LinearMatrixCoverCoverData Y' U) (h' : Y'.
 private theorem neZeroCover (v : c.IsAdmissibleImpl K n) (dvd : q ∣ k) (t : Y.ValueCondition e c)
     (t' : Y'.ValueCondition e c')
     {U : FinInProof (Fin g) →ₗ[ℝ] FinInProof (Fin g)} (h : Y.LinearMatrixCoverCoverData Y' U) (formsImpl : ∃ G,
-      Y.ArithmeticAbelianHeightsCondition_4 Y' d (Y.evalDistinctEqComapSubmodule Y' U) G) :
+      Y.ArithmeticAbelianHeightsCondition_4 Y' d (Y.graph Y' U) G) :
     c.RealZMODConditionElimCondition c' q d (mvPolynomialLeCard Y Y' k U) := by
   have k₀ := v.ne_zero
   have M₀ := valueNeZero_169 (g := g) k₀
@@ -342,8 +342,8 @@ theorem SpacePtsConditionCondition.neZeroNeZero (v : c.IsAdmissibleImpl K n) (v'
     (t : Y.ValueCondition e c)
     (t' : Y'.ValueCondition e c') {U : FinInProof (Fin g) ≃ₗ[ℝ] FinInProof (Fin g)} (h : Y.LinearMatrixCoverCoverData Y' U)
       (h' : Y'.LinearMatrixCoverCoverData Y U.symm)
-    (formsImpl : ∃ G, Y.ArithmeticAbelianHeightsCondition_4 Y' d (Y.evalDistinctEqComapSubmodule Y' U) G) (coverInProof_3 : ∃ G,
-      Y'.ArithmeticAbelianHeightsCondition_4 Y d (Y'.evalDistinctEqComapSubmodule Y U.symm) G) :
+    (formsImpl : ∃ G, Y.ArithmeticAbelianHeightsCondition_4 Y' d (Y.graph Y' U) G) (coverInProof_3 : ∃ G,
+      Y'.ArithmeticAbelianHeightsCondition_4 Y d (Y'.graph Y U.symm) G) :
     c.SmoothHypersurfacesSubmoduleChart c' K q d := by
   have k₀ := v.ne_zero
   have M₀ := valueNeZero_169 (g := g) k₀

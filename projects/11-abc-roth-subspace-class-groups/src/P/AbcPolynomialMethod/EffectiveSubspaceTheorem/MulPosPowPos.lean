@@ -1,4 +1,4 @@
-import P.AbcPolynomialMethod.EffectiveSubspaceTheorem.NcardConditionCondition
+import P.AbcPolynomialMethod.EffectiveSubspaceTheorem.WittWeight
 
 noncomputable section
 namespace ExplicitBounds.SubspaceTheorem.WittAuxiliaryPolynomial
@@ -6,7 +6,7 @@ open Arithmetic Arithmetic.Roth Arithmetic.Roth.Subspace
 open scoped ENNReal
 
 private def lexInProof (p m : ℕ) (θ c : ℝ) (α : Fin (m + 1) → ℕ) : ℝ≥0∞ :=
-  ENNReal.ofReal (Real.exp (-(c * explicitBoundsRothTheorem_2 p α / (θ * p ^ m))))
+  ENNReal.ofReal (Real.exp (-(c * wittWeight p α / (θ * p ^ m))))
 
 private def eNNRealOfReal_6 (p m : ℕ) (θ : ℝ) (S : ℕ) : ℝ≥0∞ :=
   ENNReal.ofReal (Real.exp (-(1 * (S : ℝ) / (θ * p ^ m))))
@@ -31,16 +31,16 @@ private lemma ncardEqSum {γ : Type*} (D : γ → ℕ) (P : γ → Prop) [Decida
   simp
 
 private lemma leMulOfPosLeftPowPosLe {p m : ℕ} (hp : 0 < p) (α : Fin (m + 1) → ℕ) (j : Fin (m + 1)) :
-    α j ≤ explicitBoundsRothTheorem_2 p α :=
+    α j ≤ wittWeight p α :=
   calc α j ≤ p ^ (j : ℕ) * α j := Nat.le_mul_of_pos_left _ (pow_pos hp _)
     _ ≤ ∑ i : Fin (m + 1), p ^ (i : ℕ) * α i :=
       Finset.single_le_sum (f := fun i : Fin (m + 1) => p ^ (i : ℕ) * α i)
           (fun _ _ => Nat.zero_le _)
         (Finset.mem_univ j)
-    _ = explicitBoundsRothTheorem_2 p α := rfl
+    _ = wittWeight p α := rfl
 
 private lemma heightOneSpectrumEqAsIdeal_2 (p m N S : ℕ) (hp : 0 < p) :
-    {a : Fin N → Fin (m + 1) → ℕ | ∑ k, explicitBoundsRothTheorem_2 p (a k) = S}.Finite := by
+    {a : Fin N → Fin (m + 1) → ℕ | ∑ k, wittWeight p (a k) = S}.Finite := by
   refine (Fintype.piFinset fun _ : Fin N =>
     Fintype.piFinset fun _ : Fin (m + 1) => Finset.range (S + 1)).finite_toSet.subset ?_
   intro a ha
@@ -50,26 +50,26 @@ private lemma heightOneSpectrumEqAsIdeal_2 (p m N S : ℕ) (hp : 0 < p) :
   intro j
   rw [Finset.mem_range]
   refine Nat.lt_succ_of_le ?_
-  calc a k j ≤ explicitBoundsRothTheorem_2 p (a k) := leMulOfPosLeftPowPosLe hp _ _
-    _ ≤ ∑ k, explicitBoundsRothTheorem_2 p (a k) :=
-      Finset.single_le_sum (f := fun k => explicitBoundsRothTheorem_2 p (a k)) (fun _ _ => Nat.zero_le _)
+  calc a k j ≤ wittWeight p (a k) := leMulOfPosLeftPowPosLe hp _ _
+    _ ≤ ∑ k, wittWeight p (a k) :=
+      Finset.single_le_sum (f := fun k => wittWeight p (a k)) (fun _ _ => Nat.zero_le _)
           (Finset.mem_univ k)
     _ = S := ha
 
 private lemma lexEqENNReal (p m N : ℕ) (θ c : ℝ) (a : Fin N → Fin (m + 1) → ℕ) :
     ∏ k, lexInProof p m θ c (a k) =
-      ENNReal.ofReal (Real.exp (-(c * ((∑ k, explicitBoundsRothTheorem_2 p (a k) : ℕ) : ℝ) / (θ * p ^ m)))) := by
-  have h : -(c * ((∑ k, explicitBoundsRothTheorem_2 p (a k) : ℕ) : ℝ) / (θ * p ^ m)) =
-      ∑ k, -(c * (explicitBoundsRothTheorem_2 p (a k) : ℝ) / (θ * p ^ m)) := by
+      ENNReal.ofReal (Real.exp (-(c * ((∑ k, wittWeight p (a k) : ℕ) : ℝ) / (θ * p ^ m)))) := by
+  have h : -(c * ((∑ k, wittWeight p (a k) : ℕ) : ℝ) / (θ * p ^ m)) =
+      ∑ k, -(c * (wittWeight p (a k) : ℝ) / (θ * p ^ m)) := by
     push_cast
     rw [Finset.mul_sum, Finset.sum_div, ← Finset.sum_neg_distrib]
   rw [h, Real.exp_sum, ENNReal.ofReal_prod_of_nonneg (s := Finset.univ)
-    (f := fun k => Real.exp (-(c * (explicitBoundsRothTheorem_2 p (a k) : ℝ) / (θ * p ^ m)))) fun _ _ =>
+    (f := fun k => Real.exp (-(c * (wittWeight p (a k) : ℝ) / (θ * p ^ m)))) fun _ _ =>
         (Real.exp_pos _).le]
   rfl
 
 private lemma lexEqSum (p m N : ℕ) (θ : ℝ) (a : Fin N → Fin (m + 1) → ℕ) :
-    ∏ k, lexInProof p m θ 1 (a k) = eNNRealOfReal_6 p m θ (∑ k, explicitBoundsRothTheorem_2 p (a k)) := by
+    ∏ k, lexInProof p m θ 1 (a k) = eNNRealOfReal_6 p m θ (∑ k, wittWeight p (a k)) := by
   rw [lexEqENNReal, eNNRealOfReal_6]
 
 private lemma rangeEqSum_5 {γ : Type*} (D : γ → ℕ) (P : γ → Prop) [DecidablePred P] (F : γ → ℝ≥0∞)
@@ -227,14 +227,14 @@ private lemma sumIdentity_375 {ι κ : Type*} (s : Finset κ) (t : Finset ι) (e
         simp only [Finset.mul_sum]
 
 private lemma lexLePow (p m N : ℕ) (θ c L : ℝ) (K R : ℝ≥0∞) (i : Fin N)
-    (hw : ∀ α : Fin (m + 1) → ℕ, (explicitBoundsRothTheorem_2 p α : ℝ) < L → lexInProof p m θ 1 α ≤
+    (hw : ∀ α : Fin (m + 1) → ℕ, (wittWeight p α : ℝ) < L → lexInProof p m θ 1 α ≤
         K * lexInProof p m θ c α)
     (hMc : eNNRealOfReal_2 p m θ c ≤ R * eNNRealOfReal_2 p m θ 1) :
     ∑' a : Fin N → Fin (m + 1) → ℕ,
-        (if (explicitBoundsRothTheorem_2 p (a i) : ℝ) < L then ∏ k, lexInProof p m θ 1 (a k) else 0) ≤
+        (if (wittWeight p (a i) : ℝ) < L then ∏ k, lexInProof p m θ 1 (a k) else 0) ≤
       K * R * eNNRealOfReal_2 p m θ 1 ^ N := by
   calc ∑' a : Fin N → Fin (m + 1) → ℕ,
-        (if (explicitBoundsRothTheorem_2 p (a i) : ℝ) < L then ∏ k, lexInProof p m θ 1 (a k) else 0) ≤
+        (if (wittWeight p (a i) : ℝ) < L then ∏ k, lexInProof p m θ 1 (a k) else 0) ≤
       ∑' a : Fin N → Fin (m + 1) → ℕ,
         K * ∏ k, (if k = i then lexInProof p m θ c else lexInProof p m θ 1) (a k) :=
         ENNReal.tsum_le_tsum fun a => by
@@ -264,14 +264,14 @@ private lemma lexLePow (p m N : ℕ) (θ c L : ℝ) (K R : ℝ≥0∞) (i : Fin 
           Finset.card_univ, Fintype.card_fin, mul_assoc]
 
 private lemma lexLePow_2 (p m N V : ℕ) (θ c : ℝ) (K R : ℝ≥0∞)
-    (hw : ∀ a : Fin N → Fin (m + 1) → ℕ, V < ∑ k, explicitBoundsRothTheorem_2 p (a k) →
+    (hw : ∀ a : Fin N → Fin (m + 1) → ℕ, V < ∑ k, wittWeight p (a k) →
       ∏ k, lexInProof p m θ 1 (a k) ≤ K * ∏ k, lexInProof p m θ c (a k))
     (hMc : eNNRealOfReal_2 p m θ c ≤ R * eNNRealOfReal_2 p m θ 1) :
     ∑' a : Fin N → Fin (m + 1) → ℕ,
-        (if ∑ k, explicitBoundsRothTheorem_2 p (a k) ≤ V ∧ True then 0 else ∏ k, lexInProof p m θ 1 (a k)) ≤
+        (if ∑ k, wittWeight p (a k) ≤ V ∧ True then 0 else ∏ k, lexInProof p m θ 1 (a k)) ≤
       K * R ^ N * eNNRealOfReal_2 p m θ 1 ^ N := by
   calc ∑' a : Fin N → Fin (m + 1) → ℕ,
-        (if ∑ k, explicitBoundsRothTheorem_2 p (a k) ≤ V ∧ True then 0 else ∏ k, lexInProof p m θ 1 (a k)) ≤
+        (if ∑ k, wittWeight p (a k) ≤ V ∧ True then 0 else ∏ k, lexInProof p m θ 1 (a k)) ≤
       ∑' a : Fin N → Fin (m + 1) → ℕ, K * ∏ k, lexInProof p m θ c (a k) :=
         ENNReal.tsum_le_tsum fun a => by
           split_ifs with h
@@ -286,13 +286,13 @@ private lemma lexLePow_2 (p m N V : ℕ) (θ c : ℝ) (K R : ℝ≥0∞)
 
 private lemma sumEqNcard_4 (p m N V : ℕ) (θ L : ℝ) (K : ℝ≥0∞) (hp : 0 < p) (i : Fin N)
     (hSmoothHypersurfacesEqIdx : ∑' a : Fin N → Fin (m + 1) → ℕ,
-      (if (explicitBoundsRothTheorem_2 p (a i) : ℝ) < L then ∏ k, lexInProof p m θ 1 (a k) else 0) ≤ K) :
+      (if (wittWeight p (a i) : ℝ) < L then ∏ k, lexInProof p m θ 1 (a k) else 0) ≤ K) :
     ∑ S ∈ Finset.range (V + 1), eNNRealOfReal_6 p m θ S *
-        ({a : Fin N → Fin (m + 1) → ℕ | ∑ k, explicitBoundsRothTheorem_2 p (a k) = S ∧
-            (explicitBoundsRothTheorem_2 p (a i) : ℝ) < L}.ncard : ℝ≥0∞) ≤
+        ({a : Fin N → Fin (m + 1) → ℕ | ∑ k, wittWeight p (a k) = S ∧
+            (wittWeight p (a i) : ℝ) < L}.ncard : ℝ≥0∞) ≤
       K := by
-  have h := rangeEqSum_5 (γ := Fin N → Fin (m + 1) → ℕ) (fun a => ∑ k : Fin N, explicitBoundsRothTheorem_2 p (a k))
-    (fun a => (explicitBoundsRothTheorem_2 p (a i) : ℝ) < L) (fun a => ∏ k : Fin N, lexInProof p m θ 1 (a k))
+  have h := rangeEqSum_5 (γ := Fin N → Fin (m + 1) → ℕ) (fun a => ∑ k : Fin N, wittWeight p (a k))
+    (fun a => (wittWeight p (a i) : ℝ) < L) (fun a => ∏ k : Fin N, lexInProof p m θ 1 (a k))
         (eNNRealOfReal_6 p m θ)
     (fun a => lexEqSum p m N θ a) V fun S =>
         (heightOneSpectrumEqAsIdeal_2 p m N S hp).subset fun a ha => ha.1
@@ -304,28 +304,28 @@ private lemma sumEqNcard_4 (p m N V : ℕ) (θ L : ℝ) (K : ℝ≥0∞) (hp : 0
   · exact le_rfl
 
 private lemma sumEqNcard (p m N q V : ℕ) (θ L : ℝ) (K : ℝ≥0∞) (hp : 0 < p)
-    (hcon : ∀ S ≤ V, {a : Fin N → Fin (m + 1) → ℕ | ∑ k, explicitBoundsRothTheorem_2 p (a k) = S}.ncard ≤
-      q * ∑ i : Fin N, {a : Fin N → Fin (m + 1) → ℕ | ∑ k, explicitBoundsRothTheorem_2 p (a k) = S ∧
-        (explicitBoundsRothTheorem_2 p (a i) : ℝ) < L}.ncard)
+    (hcon : ∀ S ≤ V, {a : Fin N → Fin (m + 1) → ℕ | ∑ k, wittWeight p (a k) = S}.ncard ≤
+      q * ∑ i : Fin N, {a : Fin N → Fin (m + 1) → ℕ | ∑ k, wittWeight p (a k) = S ∧
+        (wittWeight p (a i) : ℝ) < L}.ncard)
     (hSmoothHypersurfacesEqIdx : ∀ i : Fin N, ∑' a : Fin N → Fin (m + 1) → ℕ,
-      (if (explicitBoundsRothTheorem_2 p (a i) : ℝ) < L then ∏ k, lexInProof p m θ 1 (a k) else 0) ≤ K) :
+      (if (wittWeight p (a i) : ℝ) < L then ∏ k, lexInProof p m θ 1 (a k) else 0) ≤ K) :
     ∑ S ∈ Finset.range (V + 1), eNNRealOfReal_6 p m θ S *
-        ({a : Fin N → Fin (m + 1) → ℕ | ∑ k, explicitBoundsRothTheorem_2 p (a k) = S ∧ True}.ncard : ℝ≥0∞) ≤
+        ({a : Fin N → Fin (m + 1) → ℕ | ∑ k, wittWeight p (a k) = S ∧ True}.ncard : ℝ≥0∞) ≤
       q * (N * K) := by
   have hF : ∀ a : Fin N → Fin (m + 1) → ℕ, ∏ k, lexInProof p m θ 1 (a k) =
-      eNNRealOfReal_6 p m θ (∑ k, explicitBoundsRothTheorem_2 p (a k)) := lexEqSum p m N θ
+      eNNRealOfReal_6 p m θ (∑ k, wittWeight p (a k)) := lexEqSum p m N θ
   calc ∑ S ∈ Finset.range (V + 1), eNNRealOfReal_6 p m θ S *
-        ({a : Fin N → Fin (m + 1) → ℕ | ∑ k, explicitBoundsRothTheorem_2 p (a k) = S ∧ True}.ncard : ℝ≥0∞) ≤
+        ({a : Fin N → Fin (m + 1) → ℕ | ∑ k, wittWeight p (a k) = S ∧ True}.ncard : ℝ≥0∞) ≤
       ∑ S ∈ Finset.range (V + 1), eNNRealOfReal_6 p m θ S * ((q : ℝ≥0∞) * ∑ i : Fin N,
-        ({a : Fin N → Fin (m + 1) → ℕ | ∑ k, explicitBoundsRothTheorem_2 p (a k) = S ∧
-          (explicitBoundsRothTheorem_2 p (a i) : ℝ) < L}.ncard : ℝ≥0∞)) := by
+        ({a : Fin N → Fin (m + 1) → ℕ | ∑ k, wittWeight p (a k) = S ∧
+          (wittWeight p (a i) : ℝ) < L}.ncard : ℝ≥0∞)) := by
         refine Finset.sum_le_sum fun S hS => mul_le_mul_of_nonneg_left ?_ (by simp)
         have h := hcon S (Nat.lt_succ_iff.mp (Finset.mem_range.mp hS))
         simp only [and_true]
         exact_mod_cast h
     _ = q * ∑ i : Fin N, ∑ S ∈ Finset.range (V + 1), eNNRealOfReal_6 p m θ S *
-        ({a : Fin N → Fin (m + 1) → ℕ | ∑ k, explicitBoundsRothTheorem_2 p (a k) = S ∧
-          (explicitBoundsRothTheorem_2 p (a i) : ℝ) < L}.ncard : ℝ≥0∞) := sumIdentity_375 _ _ _ _ _
+        ({a : Fin N → Fin (m + 1) → ℕ | ∑ k, wittWeight p (a k) = S ∧
+          (wittWeight p (a i) : ℝ) < L}.ncard : ℝ≥0∞) := sumIdentity_375 _ _ _ _ _
     _ ≤ q * ∑ _i : Fin N, K :=
         mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun i _ =>
             sumEqNcard_4 p m N V θ L K hp i (hSmoothHypersurfacesEqIdx i)) (by simp)
@@ -379,7 +379,7 @@ theorem mulPosPowPos : NcardConditionCondition_13 := by
   rw [← hRA] at hCoeffEqMulPos
   rw [← hRT] at hLogLePow_14
   have hSmoothHypersurfacesEqIdx : ∀ i : Fin N, ∑' a : Fin N → Fin (m + 1) → ℕ,
-      (if (explicitBoundsRothTheorem_2 p (a i) : ℝ) < L then ∏ k, lexInProof p m θ 1 (a k) else 0) ≤
+      (if (wittWeight p (a i) : ℝ) < L then ∏ k, lexInProof p m θ 1 (a k) else 0) ≤
         intermediateFieldAdjoin_56 * StarCastGtCondition * eNNRealOfReal_2 p m θ 1 ^ N := by
     intro i
     refine lexLePow p m N θ (1 + 1 / (X : ℝ)) L intermediateFieldAdjoin_56 StarCastGtCondition i (fun α h => ?_) hCoeffEqMulPos
@@ -388,9 +388,9 @@ theorem mulPosPowPos : NcardConditionCondition_13 := by
     rw [← ENNReal.ofReal_mul (Real.exp_pos _).le]
     exact ENNReal.ofReal_le_ofReal (expBound_235 hx0.le hT0Impl (lt_of_lt_of_eq h (by rw [hL]; ring)))
   have htail := lexLePow_2 p m N V θ (1 - 1 / (X : ℝ)) KU LogHeightCondition (fun a h => by
-      have hDa : U ≤ ((∑ k, explicitBoundsRothTheorem_2 p (a k) : ℕ) : ℝ) := by
+      have hDa : U ≤ ((∑ k, wittWeight p (a k) : ℕ) : ℝ) := by
         have h1 := Nat.lt_floor_add_one U
-        have h2 : (V : ℝ) + 1 ≤ ((∑ k, explicitBoundsRothTheorem_2 p (a k) : ℕ) : ℝ) := by
+        have h2 : (V : ℝ) + 1 ≤ ((∑ k, wittWeight p (a k) : ℕ) : ℝ) := by
           have h3 := Nat.succ_le_of_lt h
           exact_mod_cast h3
         rw [← hV] at h1
@@ -406,16 +406,16 @@ theorem mulPosPowPos : NcardConditionCondition_13 := by
       rw [sumIdentity_33 N (fun _ => lexInProof p m θ 1), Finset.prod_const, Finset.card_univ,
           Fintype.card_fin]
       rfl
-    have hSLeUniv := rangeEqSum_5 (fun a : Fin N → Fin (m + 1) → ℕ => ∑ k, explicitBoundsRothTheorem_2 p (a k))
+    have hSLeUniv := rangeEqSum_5 (fun a : Fin N → Fin (m + 1) → ℕ => ∑ k, wittWeight p (a k))
         (fun _ => True)
       (fun a => ∏ k, lexInProof p m θ 1 (a k)) (eNNRealOfReal_6 p m θ)
       (lexEqSum p m N θ) V fun S => (heightOneSpectrumEqAsIdeal_2 p m N S hp0).subset fun a ha => ha.1
     rw [← coeffInProof_52]
     calc ∑' a : Fin N → Fin (m + 1) → ℕ, ∏ k, lexInProof p m θ 1 (a k) =
         ∑' a : Fin N → Fin (m + 1) → ℕ,
-          (if ∑ k, explicitBoundsRothTheorem_2 p (a k) ≤ V ∧ True then ∏ k, lexInProof p m θ 1 (a k) else 0) +
+          (if ∑ k, wittWeight p (a k) ≤ V ∧ True then ∏ k, lexInProof p m θ 1 (a k) else 0) +
         ∑' a : Fin N → Fin (m + 1) → ℕ,
-          (if ∑ k, explicitBoundsRothTheorem_2 p (a k) ≤ V ∧ True then 0 else ∏ k, lexInProof p m θ 1 (a k)) := by
+          (if ∑ k, wittWeight p (a k) ≤ V ∧ True then 0 else ∏ k, lexInProof p m θ 1 (a k)) := by
           rw [← ENNReal.tsum_add]
           exact tsum_congr fun a => by split_ifs <;> simp
       _ ≤ _ := by

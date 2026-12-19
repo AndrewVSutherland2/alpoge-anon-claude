@@ -45,7 +45,7 @@ lemma mulLeCard_2 {γ L k k' : ℕ} (hValuePos_30 : 0 < γ) (hLNonneg : 0 < L) (
 
 def leMulOfPosLeft (C μ : ℕ) : ℕ := 2 * μ * ofNatCond_2 C + 1
 
-lemma addBound_58 {μ X k k' : ℕ} (valueNeZero_2 : 0 < μ) (mvPolynomialInProof : 0 < k') (h1 : μ * k' ≤ k) (h2 : k ≤ 2 * μ * k')
+lemma addBound_58 {μ X k k' : ℕ} (argumentInProof_443 : 0 < μ) (mvPolynomialInProof : 0 < k') (h1 : μ * k' ≤ k) (h2 : k ≤ 2 * μ * k')
     (hX : (4 * ofNatCond_2 C + 2) * μ ≤ X) : ofNatCond_2 C * k + 1 ≤ leMulOfPosLeft C μ * k' ∧
       leMulOfPosLeft C μ * k' + ofNatCond_2 C * k + 1 ≤ X * k' ∧
       leMulOfPosLeft C μ * (k' + 1) ≤ 2 * (2 * ofNatCond_2 C + 1) * (k + 1) := by
@@ -58,7 +58,7 @@ lemma addBound_58 {μ X k k' : ℕ} (valueNeZero_2 : 0 < μ) (mvPolynomialInProo
 set_option maxHeartbeats 1000000 in
 lemma existsLogCard (H : ValFrameCondition_2 x c c₂ C) (H' : SecNilIsNilpotentSecData x C C') (E : FrameFlatCondition V frameInProof x C T h i₀ i₁ v₀ K n)
     (c1 : 1 ≤ c) (ofRealIdentity : c ≤ x) (xC : x ≤ C) (hOneBound_57 : 1 ≤ c₂) {r μ l w₀ Λ κ k₀ W₀ v₁ : ℕ} (tendstoGtAtTop : 0 < r)
-    (valueNeZero_2 : 0 < μ) (hX : (4 * ofNatCond_2 C + 2) * μ ≤ x ^ r) (hl : Nat.log 2 T + 3 ≤ l) (hn : n ∣ w₀)
+    (argumentInProof_443 : 0 < μ) (hX : (4 * ofNatCond_2 C + 2) * μ ≤ x ^ r) (hl : Nat.log 2 T + 3 ≤ l) (hn : n ∣ w₀)
     (hw₀ : C' * (7 * T) ^ 5 ≤ w₀) (hT₀ : T ≤ w₀) (hΛ : logLeNatAbs (x ^ l * w₀ * (x ^ r * (ofNatCond_2 C * T))) ≤ Λ)
     (hκ : κ * μ ≤ k₀) (hOneStrictBound_3 : n ≤ κ) (hCardBound_13 : r * C + 1 ≤ κ)
     (leMulOfPosLeft_2 : leMulOfPosLeft C μ * (4 * (x ^ l * w₀) * c₂ ^ r) ≤ 2 ^ κ) (hW₁ : 2 ^ (T / 2 + C) ≤ W₀)
@@ -78,18 +78,18 @@ lemma existsLogCard (H : ValFrameCondition_2 x c c₂ C) (H' : SecNilIsNilpotent
   obtain ⟨k', hk'⟩ : ∃ k', k / μ = k' := ⟨_, rfl⟩
   rw [hk']
   have realInProof_88 : μ * k' ≤ k := hk' ▸ Nat.mul_div_le k μ
-  have hk2Impl : k < μ * (k' + 1) := hk' ▸ Nat.lt_mul_div_succ k valueNeZero_2
-  have hHkIdentity_3 : κ ≤ k' := hk' ▸ (Nat.le_div_iff_mul_le valueNeZero_2).2 (by omega)
+  have hk2Impl : k < μ * (k' + 1) := hk' ▸ Nat.lt_mul_div_succ k argumentInProof_443
+  have hHkIdentity_3 : κ ≤ k' := hk' ▸ (Nat.le_div_iff_mul_le argumentInProof_443).2 (by omega)
   have hkkImpl : k' ≤ k := hk' ▸ Nat.div_le_self k μ
   have mvPolynomialInProof : 0 < k' := by omega
   have hμ1 : μ ≤ μ * k' := Nat.le_mul_of_pos_right μ mvPolynomialInProof
-  obtain ⟨L1, L2, SubmoduleFinrankCondition⟩ := addBound_58 (C := C) (X := x ^ r) valueNeZero_2 mvPolynomialInProof realInProof_88 (by linarith) hX
+  obtain ⟨L1, L2, SubmoduleFinrankCondition⟩ := addBound_58 (C := C) (X := x ^ r) argumentInProof_443 mvPolynomialInProof realInProof_88 (by linarith) hX
   obtain ⟨w, hLe_49, zMod_269, hwCImpl, complexInProof_8, hwc⟩ :=
     mulLeAdd_16 (C := C) (r := r) n0 (by omega : n ≤ k') (by omega)
   set L := leMulOfPosLeft C μ with hL
   have hLNonneg : 0 < L := by rw [hL]; unfold leMulOfPosLeft; omega
   have hValuePos_27 : 0 < x ^ l * w₀ := by have := Nat.le_mul_of_pos_left w₀ (pow_pos x0 l); omega
-  obtain ⟨B, G, constantZeroImpl, EvalEvalCondition, hlowerEq, pushNeg_4, hG, hG1Impl, hG2Impl⟩ := mulLeCard_2 (γ := 4 * (x ^ l * w₀) * c₂ ^ r)
+  obtain ⟨B, G, argumentInProof_141, EvalEvalCondition, hlowerEq, pushNeg_4, hG, hG1Impl, hG2Impl⟩ := mulLeCard_2 (γ := 4 * (x ^ l * w₀) * c₂ ^ r)
     (L := L) (Nat.mul_pos (by omega) SubmoduleMatrixCondition_2) hLNonneg (leMulOfPosLeft_2.trans (Nat.pow_le_pow_right (by norm_num) hHkIdentity_3)) hkkImpl
   obtain ⟨R, hR⟩ : ∃ R, 8 * L * x ^ r * ofNatCond_2 C * integralIdentity W k = R := ⟨_, rfl⟩
   rw [mul_assoc _ (8 * L * x ^ r * ofNatCond_2 C), hR] at hD ⊢
@@ -143,7 +143,7 @@ lemma existsLogCard (H : ValFrameCondition_2 x c c₂ C) (H' : SecNilIsNilpotent
   have S := frameInProof_55 H E c1 ofRealIdentity xC hOneBound_57 (U := W * L * G) (N := 2 * (2 * B * (x ^ l * w₀))) hLe_49 zMod_269
     hwCImpl hwc hi (by omega) (by linarith)
     (by linarith [Nat.le_mul_of_pos_right W (Nat.mul_pos hLNonneg EvalEvalCondition)])
-    (by linarith [Nat.mul_le_mul constantZeroImpl (hT₀.trans (Nat.le_mul_of_pos_left w₀ (pow_pos x0 l)))])
+    (by linarith [Nat.mul_le_mul argumentInProof_141 (hT₀.trans (Nat.le_mul_of_pos_left w₀ (pow_pos x0 l)))])
     (by have := Nat.le_mul_of_pos_left v₀ (Nat.succ_pos C'); linarith)
     (by linarith) (by rw [e2, ← hR]; unfold integralIdentity; linarith)
     ((Nat.mul_le_mul_right R hXC).trans hD)
@@ -160,7 +160,7 @@ lemma existsLogCard (H : ValFrameCondition_2 x c c₂ C) (H' : SecNilIsNilpotent
   have Rx := frameInProof_60 (G := c₂ ^ r * G) (β := x ^ l * w₀) (L := L) (B := B) (n := 2 * B) (d := k')
     (τ₁ := 4 * k') (τ₂ := 2 * k + 3) (s := 2 * 10 ^ 8 * R) (a := 10 * R) (b := x ^ r * w)
     (b' := ofNatCond_2 C * k) (N := 2 ^ (2 * k)) (W := W) (p := p + bkImpl K (3 * r) ((r * C + 2) * Λ * R))
-    (q := bkImpl K (3 * l) (2 * C' * l * Λ * R)) (Nat.mul_pos SubmoduleMatrixCondition_2 EvalEvalCondition) hValuePos_27 constantZeroImpl (by linarith) L1
+    (q := bkImpl K (3 * l) (2 * C' * l * Λ * R)) (Nat.mul_pos SubmoduleMatrixCondition_2 EvalEvalCondition) hValuePos_27 argumentInProof_141 (by linarith) L1
     (L2.trans (Nat.mul_le_mul_left _ complexInProof_8)) (by omega)
     (by linarith [Nat.mul_le_mul_left (4 * B * (x ^ l * w₀)) SubmoduleMatrixCondition_2, Nat.zero_le (B * (x ^ l * w₀))])
     (hZImpl.trans (by rw [h8Impl]; omega))

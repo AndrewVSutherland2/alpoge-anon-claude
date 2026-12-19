@@ -34,7 +34,7 @@ theorem IsWeightedHomogeneousElimCondition_2.smul {P : MvPolynomial ContainsSpec
   simpa only [evalIdentity_47, eval_X, eval_C, mul_one, mul_zero, add_zero] using this
 theorem mapMulArithmeticActionEq (s : K →+* L) (c : K) (v : τ → K) : s ∘ (c • v) = s c • s ∘ v := funext fun _ => map_mul s _ _
 theorem arithmeticActionIdentity_79 {N e : ℕ} (g : EncPrimrecCondition K N e) (s : K →+* L) (n : ℕ) (v : MvPolynomialCarrier K N) :
-    (g.map s).arithmeticActionImpl^[n] (s ∘ v) = s ∘ g.arithmeticActionImpl^[n] v := by
+    (g.map s).evalVec^[n] (s ∘ v) = s ∘ g.evalVec^[n] v := by
   induction n with
   | zero => rfl
   | succ n ih => rw [Function.iterate_succ_apply', Function.iterate_succ_apply', ih, EncPrimrecCondition.wittVectorEqArithmeticAction]
@@ -60,15 +60,15 @@ theorem evalIdentity_274 [Infinite L] (s : K →+* L) {G : MvPolynomial (Fin 2) 
   · exact .inl rfl
   · refine .inr ⟨a, (hp _).trans (Eq.trans ?_ q), rfl⟩
     exact congrArg (fun z : Fin 2 → L => eval z G) (funext (Fin.forall_fin_two.2 ⟨rfl, (map_one s).symm⟩))
-theorem arithmeticActionIdentity_119 {N e : ℕ} (F : EncPrimrecCondition L N e) {y : MvPolynomialCarrier L N} {m p : ℕ} {c : L} (h : F.arithmeticActionImpl^[m + p] y = c • F.arithmeticActionImpl^[m] y)
-    (i k : ℕ) : ∃ c' : L, F.arithmeticActionImpl^[m + i + k * p] y = c' • F.arithmeticActionImpl^[m + i] y := by
+theorem arithmeticActionIdentity_119 {N e : ℕ} (F : EncPrimrecCondition L N e) {y : MvPolynomialCarrier L N} {m p : ℕ} {c : L} (h : F.evalVec^[m + p] y = c • F.evalVec^[m] y)
+    (i k : ℕ) : ∃ c' : L, F.evalVec^[m + i + k * p] y = c' • F.evalVec^[m + i] y := by
   induction k with
   | zero => exact ⟨1, by simp⟩
   | succ k ih =>
     obtain ⟨c', ih⟩ := ih
     refine ⟨c ^ e ^ (i + k * p) * c', ?_⟩
-    rw [show m + i + (k + 1) * p = i + k * p + (m + p) by ring, Function.iterate_add_apply F.arithmeticActionImpl (i + k * p), h,
-      ← F.arithmeticActionIdentity_35 (i + k * p), EncPrimrecCondition.actIdentity, F.arithmeticActionIdentity_35, ← Function.iterate_add_apply F.arithmeticActionImpl (i + k * p),
+    rw [show m + i + (k + 1) * p = i + k * p + (m + p) by ring, Function.iterate_add_apply F.evalVec (i + k * p), h,
+      ← F.arithmeticActionIdentity_35 (i + k * p), EncPrimrecCondition.actIdentity, F.arithmeticActionIdentity_35, ← Function.iterate_add_apply F.evalVec (i + k * p),
       show i + k * p + m = m + i + k * p by ring, ih, smul_smul]
 theorem sumDistinct_8 {I : Type} (s : K →+* L) (a : I → Fin 2 → K) {c : Fin 2 → L} (c0 : c ≠ 0) {Y : Set I}
     (h : ∀ z ∈ Y, ∑ i, c i * s (a z i) = 0) : ∃ c : Fin 2 → K, c ≠ 0 ∧ ∀ z ∈ Y, ∑ i, c i * a z i = 0 := by

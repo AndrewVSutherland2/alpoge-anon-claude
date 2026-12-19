@@ -172,10 +172,10 @@ private theorem powBoundInProof_750 (m : ℕ) (v x : ℝ) :
   rcases Nat.eq_zero_or_pos m with rfl | hm
   · simp
   have ev := even_two_mul m
-  have primrecSucc : Odd (2 * m - 1) := ⟨m - 1, by omega⟩
+  have argumentInProof_497 : Odd (2 * m - 1) := ⟨m - 1, by omega⟩
   wlog hvImpl : 0 ≤ v generalizing v x
   · have := this (-v) (-x) (by linarith)
-    rwa [← neg_add, ev.neg_pow, ev.neg_pow, primrecSucc.neg_pow, neg_mul_neg] at this
+    rwa [← neg_add, ev.neg_pow, ev.neg_pow, argumentInProof_497.neg_pow, neg_mul_neg] at this
   rcases le_or_gt 0 (2 * v + x) with h | h
   · have := pow_add_mul_le_add_pow hvImpl h (2 * m)
     push_cast at this
@@ -227,7 +227,7 @@ private theorem powBoundInProof_921 (m : ℕ) (v x : ℝ) {δ : ℝ} (hδ : 0 < 
 
 theorem integralBound_17 [IsFiniteMeasure ν] {X V : Ω → ℝ} (hX : MeasureMeasurableIntIsFiniteData ν X)
     (hV : MeasureMeasurableIntIsFiniteData ν V) {c δ : ℝ}
-    (hc : 0 ≤ c) (hδ : 0 < δ) (m : ℕ) (comapSubmodule_5 : ∀ n, ∫ ω, X ω * V ω ^ n ∂ν = 0)
+    (hc : 0 ≤ c) (hδ : 0 < δ) (m : ℕ) (argumentInProof_176 : ∀ n, ∫ ω, X ω * V ω ^ n ∂ν = 0)
     (var : ∫ ω, X ω ^ 2 * V ω ^ (2 * m) ∂ν = c * ∫ ω, V ω ^ (2 * m) ∂ν) :
     ∫ ω, X ω * (V ω + X ω) ^ (2 * m + 1) ∂ν ≤
       (2 * m + 1) * ((1 + δ) ^ (2 * m) * (c * ∫ ω, (V ω + X ω) ^ (2 * m) ∂ν) +
@@ -242,18 +242,18 @@ theorem integralBound_17 [IsFiniteMeasure ν] {X V : Ω → ℝ} (hX : MeasureMe
     fun ω => powBoundInProof_921 m (V ω) (X ω) hδ
   simp only [Pi.add_apply] at i1Impl IdealCondition
   rw [integral_add SubDegCondition IdealCondition, integral_const_mul, integral_add LamAlgebraicNumbersCondition NumberFieldIsCMCondition, integral_const_mul,
-    integral_const_mul, comapSubmodule_5, var, zero_add] at i1Impl
+    integral_const_mul, argumentInProof_176, var, zero_add] at i1Impl
   have i2Impl : ∫ ω, (V ω ^ (2 * m) + 2 * m * (X ω * V ω ^ (2 * m - 1))) ∂ν ≤
       ∫ ω, (V ω + X ω) ^ (2 * m) ∂ν :=
     integral_mono (hIndepEqIdealCondition.add SubmoduleIdealConditionCondition) ((hV.add hX).pow (2 * m)).integrableInProof
       fun ω => powBoundInProof_750 m (V ω) (X ω)
-  rw [integral_add hIndepEqIdealCondition SubmoduleIdealConditionCondition, integral_const_mul, comapSubmodule_5, mul_zero, add_zero] at i2Impl
+  rw [integral_add hIndepEqIdealCondition SubmoduleIdealConditionCondition, integral_const_mul, argumentInProof_176, mul_zero, add_zero] at i2Impl
   exact i1Impl.trans (by gcongr)
 
 theorem sumBound_39 [IsFiniteMeasure ν] {J : Type*} [Fintype J] {X : J → Ω → ℝ}
     (hX : ∀ j, MeasureMeasurableIntIsFiniteData ν (X j))
     {c : J → ℝ} (hc : ∀ j, 0 ≤ c j) {δ : ℝ} (hδ : 0 < δ) (m : ℕ)
-    (comapSubmodule_5 : ∀ j n, ∫ ω, X j ω * (∑ i, X i ω - X j ω) ^ n ∂ν = 0)
+    (argumentInProof_176 : ∀ j n, ∫ ω, X j ω * (∑ i, X i ω - X j ω) ^ n ∂ν = 0)
     (var : ∀ j, ∫ ω, X j ω ^ 2 * (∑ i, X i ω - X j ω) ^ (2 * m) ∂ν =
       c j * ∫ ω, (∑ i, X i ω - X j ω) ^ (2 * m) ∂ν) :
     ∫ ω, (∑ i, X i ω) ^ (2 * m + 2) ∂ν ≤ (2 * m + 1) * ((1 + δ) ^ (2 * m) *
@@ -261,7 +261,7 @@ theorem sumBound_39 [IsFiniteMeasure ν] {J : Type*} [Fintype J] {X : J → Ω �
         (1 + δ⁻¹) ^ (2 * m) * ∑ j, ∫ ω, X j ω ^ (2 * m + 2) ∂ν) := by
   have hU : MeasureMeasurableIntIsFiniteData ν fun ω => ∑ i, X i ω := MeasureMeasurableIntIsFiniteData.mprInProof Finset.univ fun j _ => hX j
   have key := fun j =>
-    integralBound_17 (hX j) (hU.intermediateFieldGt (hX j)) (hc j) hδ m (comapSubmodule_5 j) (var j)
+    integralBound_17 (hX j) (hU.intermediateFieldGt (hX j)) (hc j) hδ m (argumentInProof_176 j) (var j)
   simp only [sub_add_cancel] at key
   have e : ∫ ω, (∑ i, X i ω) ^ (2 * m + 2) ∂ν =
       ∑ j, ∫ ω, X j ω * (∑ i, X i ω) ^ (2 * m + 1) ∂ν := by

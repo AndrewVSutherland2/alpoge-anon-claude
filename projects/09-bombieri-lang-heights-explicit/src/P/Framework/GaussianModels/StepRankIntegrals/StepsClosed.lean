@@ -30,13 +30,13 @@ theorem StepCondition_5.mvPolynomialPolynomial_2 (C : M.SubAntiAntitoneCastSuccL
 theorem StepCondition_5.stepCondition_4 (C : M.SubAntiAntitoneCastSuccLeSuccData) {y : M.F} (hy : StepCondition_5 𝒲 y) : StepCondition_5 (C.subInProof_118 𝒲) (C.stepCondition_4 y) :=
   fun _ => ⟨_, hy _, rfl⟩
 
-def SubAntiAntitoneCastSuccLeSuccData.StepSubmoduleSystemCondition (C : M.SubAntiAntitoneCastSuccLeSuccData) (z : M.F) : Prop := ∀ j, C.c j = ⊤ ∨ C.c j = ⊥ ∨ ∃ a, C.c j = z.step a
-theorem SubAntiAntitoneCastSuccLeSuccData.StepSubmoduleSystemCondition.zModIff {C : M.SubAntiAntitoneCastSuccLeSuccData} {z : M.F} (hC : C.StepSubmoduleSystemCondition z) (c : SubmoduleSystem.ClosedImpl 𝒲) (hz : StepCondition_5 𝒲 z) (j) :
+def SubAntiAntitoneCastSuccLeSuccData.ConsistsOfSteps (C : M.SubAntiAntitoneCastSuccLeSuccData) (z : M.F) : Prop := ∀ j, C.c j = ⊤ ∨ C.c j = ⊥ ∨ ∃ a, C.c j = z.step a
+theorem SubAntiAntitoneCastSuccLeSuccData.ConsistsOfSteps.zModIff {C : M.SubAntiAntitoneCastSuccLeSuccData} {z : M.F} (hC : C.ConsistsOfSteps z) (c : SubmoduleSystem.ClosedImpl 𝒲) (hz : StepCondition_5 𝒲 z) (j) :
     C.c j ∈ 𝒲 Unit := by
   rcases hC j with e | e | ⟨a, e⟩ <;> rw [e]
   exacts [c.coneInProof_10 Unit, c.bot Unit, hz a]
 theorem existsExactsInl (T : M.F) (ϱ : ℝ≥0) {η : ℝ} (hη : 0 < η) :
-    ∃ (C : M.SubAntiAntitoneCastSuccLeSuccData) (c : Fin C.n → ℝ), C.StepSubmoduleSystemCondition T ∧ radius (C.mvPolynomialPolynomial_2 c (ϱ • T)) ≤ η := by
+    ∃ (C : M.SubAntiAntitoneCastSuccLeSuccData) (c : Fin C.n → ℝ), C.ConsistsOfSteps T ∧ radius (C.mvPolynomialPolynomial_2 c (ϱ • T)) ≤ η := by
   obtain ⟨C, c, hC, hc⟩ := stepBoundInProof_23 (ϱ • T) hη
   refine ⟨C, c, fun j => ?_, hc⟩
   rcases hC j with e | e | ⟨a, e⟩
@@ -100,7 +100,7 @@ theorem SubAntiAntitoneCastSuccLeSuccData.cardBound_206 (y : κ → M.F) (β : �
   have h₂ := mul_le_mul_of_nonneg_left (abs_le.1 hη).1 (Nat.cast_nonneg (α := ℝ) (Fintype.card ρ))
   rw [C.stepConditionIdentity_8 hm hvImpl]
   linarith
-theorem SubAntiAntitoneCastSuccLeSuccData.cardBound_218 {T : M.F} (hT : T.firstMoment = 0) (sumLeMul : ∀ a, T.rankMeasure {a} = 0) (hC : C.StepSubmoduleSystemCondition T) (y : κ → M.F)
+theorem SubAntiAntitoneCastSuccLeSuccData.cardBound_218 {T : M.F} (hT : T.firstMoment = 0) (sumLeMul : ∀ a, T.rankMeasure {a} = 0) (hC : C.ConsistsOfSteps T) (y : κ → M.F)
     (β : κ → ℝ) {L : ℝ} (hL : ∀ τ : ℝ≥0, L ≤ jd v (fun i => τ • T ⊞₂ y i) β) :
     L - Fintype.card ρ * η ≤ jd v (fun i => C.mvPolynomialPolynomial_2 l (y i)) β := by
   have h₁ : L ≤ jd v (fun i => C.stepCondition_4 (y i)) β := le_of_forall_pos_le_add fun ε hε => by
@@ -147,7 +147,7 @@ theorem hCHl (hm : M.mass = 1) (h : M.Indep 𝒲 matrixSub_16) (c : SubmoduleSys
   have c₁ := SubAntiAntitoneCastSuccLeSuccData.submoduleSystemClosed_2 c maxInProof_6
   have c₁' := SubAntiAntitoneCastSuccLeSuccData.submoduleSystemClosed h c c' maxInProof_6
   have hHCIdentity_3 := hC'.zModIff c₁' (hT'.stepCondition_4 C)
-  have subMembership : |C.existsLogCard l| ≤ η := (C.subZeroSubLe hm l (by rw [L2Filtration.mulIdentity_2, m₀, mul_zero])).trans hl
+  have argumentInProof_508 : |C.existsLogCard l| ≤ η := (C.subZeroSubLe hm l (by rw [L2Filtration.mulIdentity_2, m₀, mul_zero])).trans hl
   have nBound_8 : |C'.existsLogCard l'| ≤ η :=
     (C'.subZeroSubLe hm₁ l' (by rw [L2Filtration.mulIdentity_2, C.stepConditionIdentity_5, m₀', mul_zero])).trans hl'
   have split : ∀ {y y' : M.F}, StepCondition_5 𝒲 y → StepCondition_5 matrixSub_16 y' →
@@ -172,7 +172,7 @@ theorem hCHl (hm : M.mass = 1) (h : M.Indep 𝒲 matrixSub_16) (c : SubmoduleSys
     lower := fun hvImpl y y' β hy hy' hs L hL => ?_ }⟩
   · simp only [fun i => split (hy i) (hy' i)]
     linarith [C'.cardBound_206 hm₁ hvImpl l' nBound_8 (fun i => C.mvPolynomialPolynomial_2 l (y i ⊞₂ y' i)) β,
-      C.cardBound_206 hm hvImpl l subMembership (fun i => y i ⊞₂ y' i) β]
+      C.cardBound_206 hm hvImpl l argumentInProof_508 (fun i => y i ⊞₂ y' i) β]
   · simp only [fun i => split (hy i) (hy' i)]
     rw [two_mul, ← sub_sub]
     refine C'.cardBound_218 hm₁ hvImpl l' nBound_8 ((C.stepConditionIdentity_5 T').trans m₀') (fun a => by rw [C.stepConditionIdentity_2, na']) hC' _ β
@@ -183,7 +183,7 @@ theorem hCHl (hm : M.mass = 1) (h : M.Indep 𝒲 matrixSub_16) (c : SubmoduleSys
         boxMidIdentityEq (C.mvPolynomialPolynomial_2 l _),
         h₁.elimShiftEq c₁' c₁ ((hT'.stepCondition_4 C).smul c₁' σ) ((hy' i).stepCondition_4 C) ((hy i).mvPolynomialPolynomial_2 C l)]
     simp only [e]
-    refine C.cardBound_218 hm hvImpl l subMembership m₀ sumLeMul hC _ β fun τ => ?_
+    refine C.cardBound_218 hm hvImpl l argumentInProof_508 m₀ sumLeMul hC _ β fun τ => ?_
     simp only [fun i => (h.elimShiftEq c c' (hT.smul c τ) (hy i) (hs σ i)).symm]
     exact hL τ σ
 

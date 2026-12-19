@@ -60,7 +60,7 @@ theorem maxIdentity_25 {d : ℕ} {F : MvPolynomial (Fin 2) ℤ} (hF : IsHomogene
 
 theorem logLeH_2 {d C : ℕ} {L L' H : ℝ} (hL : 1 ≤ L) (hL' : 0 < L') (hle : L' ≤ ((d : ℝ) + 2) ^ d * L)
     (hH : ((C : ℝ) + 1) * ((d : ℝ) + 2) ^ 2 * (1 + Real.log L) ≤ H) : (C : ℝ) * (1 + Real.log L') ≤ H := by
-  have differentiableOnEqExp : Real.log L' ≤ d * Real.log ((d : ℝ) + 2) + Real.log L := by
+  have argumentInProof_397 : Real.log L' ≤ d * Real.log ((d : ℝ) + 2) + Real.log L := by
     have h := Real.log_le_log hL' hle
     rwa [Real.log_mul (by positivity) (by linarith : (0 : ℝ) < L).ne', Real.log_pow] at h
   have hlg : Real.log ((d : ℝ) + 2) ≤ (d : ℝ) + 1 := by
@@ -124,8 +124,8 @@ theorem unfoldMaxIdentity_4 : MvPolynomialCondition_9 := by
         mul_le_mul (pow_le_pow_left₀ h3 h2 d) monicInProof_37 (valueNonneg_122 G) (by positivity)
   have hMaxIdentity_13 : maxInProof_14 x y = (v : ℝ) := by
     simp only [maxInProof_14, hvImpl, Int.cast_max, Int.cast_abs]
-  have hsh : ((arithmeticRoth_20 C d : ℕ) : ℝ) = ((C : ℝ) + 1) * ((d : ℝ) + 2) ^ 2 := by
-    unfold arithmeticRoth_20
+  have hsh : ((generalPairThreshold C d : ℕ) : ℝ) = ((C : ℝ) + 1) * ((d : ℝ) + 2) ^ 2 := by
+    unfold generalPairThreshold
     push_cast
     ring
   rw [hsh, hMaxIdentity_13] at hFieldTermLeMul

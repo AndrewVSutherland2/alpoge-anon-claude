@@ -6,8 +6,8 @@ namespace MixedShimuraBounds.commuteInProof
 open Matrix Complex PureShimura PureShimura.L MixedShimura.S MvPolynomial
 open MixedShimura hiding toLexInProof
 open SiegelModularVarieties (Pt toLexInProof idealMvPowerSeries_2 pNeEval spanBound MatrixZModCondition univFilter_2)
-open OptimalSubvarieties (co detEqUniv ssImpl rankLeMinpoly elimAddCases Ox)
-open SiegelOptimalBounds (E Le ContainsSpecialLinearImpl polynomialIdentity_2 integralBoundEqMin cardLeMinpoly)
+open OptimalSubvarieties (co upperLeftSiegelDomain ssImpl rankLeMinpoly elimAddCases Ox)
+open SiegelOptimalBounds (E Le IsLarge polynomialIdentity_2 integralBoundEqMin cardLeMinpoly)
 open PureShimuraBounds.B
 variable {g M R : ℕ} {𝒯 : Finset (Finset (toLexInProof g M))}
 
@@ -19,7 +19,7 @@ theorem matrixInProof_186 {q : ℚ} (h : PureShimuraBounds.IsAlgebraicSubringCon
   exacts [Nat.zero_le _, Rat.den_inv_of_ne_zero z ▸ PureShimuraBounds.K.OptMemAlgebraicClosureIffTheory.den p1 c' e']
 theorem sSupInsert (li : CardCondition_2) : mvPolynomialIdeal_2 := fun n D μ₀ h₀ g r B 𝔲 e R ⟨smImpl, grImpl, mulBoundInProof, sα, subalgebraInProof_270, _⟩ => by
   obtain ⟨hAckBound, sd, -⟩ : PureShimuraBounds.mvPowerSeries_3 B.D R := mulBoundInProof.1
-  replace hAckBound : ContainsSpecialLinearImpl R := hAckBound
+  replace hAckBound : IsLarge R := hAckBound
   refine ⟨cardLeMinpoly 3 smImpl.1, cardLeMinpoly 3 (le_add_self.trans grImpl), fun i p p' => logHeightBound_2 (matrixInProof_186 (subalgebraInProof_270 i p p')) (SiegelOptimalBounds.rBound 3 R), fun t h A A0Impl b i => ?_⟩
   have cd : Fintype.card ((idealMvPowerSeries_2 (g + r) × idealMvPowerSeries_2 (g + r)) ⊕ Fin B.D.n) ≤ E 1 R := by
     simp only [Fintype.card_sum, Fintype.card_prod, Fintype.card_fin]

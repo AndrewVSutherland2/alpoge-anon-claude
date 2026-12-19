@@ -27,9 +27,9 @@ theorem measurableGt_16 (hA : Measurable A) (hP : Measurable P) (hW : ∀ i, Mea
       (((ih.add (hW i)).add (hW _)).sub_const _))
 
 theorem measurableGt_14 (hA : Measurable A) (hP : Measurable P) (hW : ∀ i, Measurable fun μ => W μ i) (i : ℕ) :
-    Measurable fun μ => SpaceIsCompactCondition.zilberPinkHeightsIdentity e (A μ) (P μ) (W μ) i := by
+    Measurable fun μ => SpaceIsCompactCondition.cappedT e (A μ) (P μ) (W μ) i := by
   have hT : Measurable fun μ => SpaceIsCompactCondition.T e (A μ) (P μ) (W μ) i := measurableGt_16 hA hP hW i
-  unfold SpaceIsCompactCondition.zilberPinkHeightsIdentity
+  unfold SpaceIsCompactCondition.cappedT
   exact Measurable.ite (measurableSet_lt (hA.sub hP) hT) hT (hT.min hP)
 
 theorem measurableGt_7 (hA : Measurable A) (hP : Measurable P) (hW : ∀ i, Measurable fun μ => W μ i) (i : ℕ) :

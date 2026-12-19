@@ -179,10 +179,10 @@ theorem computableFactorial_31 {P : ℕ → ℕ → Prop} {D : ℕ → ℕ} (hD 
   refine ⟨_, _, hH, computableGtPow_2.comp hH, fun n K _ A σ U t u p hK hA good x => ?_⟩
   obtain ⟨M, M₀, h8Impl, d, hd, k⟩ := h _ _ n p hA hK.1
   obtain ⟨S, out, size⟩ := unionEqNumberField K n
-  obtain ⟨L, _, z, N, Q, deg, q, q', weierstrassPIdentity, ht⟩ := k K A S σ U t u hd rfl
+  obtain ⟨L, _, z, N, Q, deg, q, q', argumentInProof_523, ht⟩ := k K A S σ U t u hd rfl
     (fun w hw γ i => i.elim fun E _ => good w E (out w hw E) γ i) x
   have low := z.ltPowSelf M₀ h8Impl (deg.trans (dLeFactorial hK size).1) (ht.trans (dLeFactorial hK size).2)
-  exact ⟨_, N, Q, z.pNeEval, q, q', weierstrassPIdentity, low, low.polynomialMvPolynomial_10⟩
+  exact ⟨_, N, Q, z.pNeEval, q, q', argumentInProof_523, low, low.polynomialMvPolynomial_10⟩
 
 theorem existsComputableNumberField_2 {M : ℕ → ℕ} {C : ℕ → ℕ → ℕ} (p : ComputableCondition_13) (hM : Computable M)
     (hC : Computable₂ C) (h : ComputableCondition_2 M C) : ∃ H : ℕ → ℕ, Computable H ∧ ∀ (n : ℕ) (K : snocLast) [NumberField K]

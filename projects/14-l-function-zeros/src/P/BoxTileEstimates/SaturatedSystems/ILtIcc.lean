@@ -8,7 +8,7 @@ import P.ResidueConePoints.ProfileSpans.ILtIcc
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.FullImpl
+namespace ArtinLSeries.CoreApproximation
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter
 
 theorem iLtIcc : ∃ c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition), ParWidthFactorialBoundTestData c sc g →
@@ -19,8 +19,8 @@ theorem iLtIcc : ∃ c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) (s
       (ϖ : ℝ) = 2 / 5 * (g.β * Real.exp (i₀ * g.η)) →
     ∀ f : ℕ → ℕ, (∀ i, f i ≤ sc.n) →
       (∀ i, f i ≠ 0 → i < g.K ∧ g.tendstoGtElimDistinct i ⊆ Set.Icc (3 * (ϖ : ℝ)) (4 * ϖ)) →
-    ∀ i₁ kl hMap : ℕ, sc.ω.EvalGtNcardCondition (ResidueFamilyEstimates.oneInProof sc 6) fun P =>
-        DistSubmoduleCondition (ResidueFamilyEstimates.oneInProof sc 6) (coreInProof sc.n ϖ 0 r g f P) (coreInProof_21 (w := w) r 0 r sc.n g i₁ kl hMap P) := by
+    ∀ i₁ kl argumentInProof_413 : ℕ, sc.ω.EvalGtNcardCondition (ResidueFamilyEstimates.oneInProof sc 6) fun P =>
+        DistSubmoduleCondition (ResidueFamilyEstimates.oneInProof sc 6) (coreInProof sc.n ϖ 0 r g f P) (coreInProof_21 (w := w) r 0 r sc.n g i₁ kl argumentInProof_413 P) := by
   exact SysMeasurableSumTheory.iLtIcc
 
-end ArtinLSeries.FullImpl
+end ArtinLSeries.CoreApproximation

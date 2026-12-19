@@ -119,8 +119,8 @@ structure ValuationCondition_4 (R : DepSubmoduleDisjointSpanDepData K dep τ) (q
         (v (zModGtSub K dep β (i + 1)) + ((q : ℕ) : ℤ) ^ m * v (zModGtSub K dep β i)))
       (K.π / (K.Q : ℝ) ^ 20) (m * K.logFinrank_3 59)
 
-def DepSubmoduleDisjointSpanDepData.ScalarColumnImageLevelCondition (R : DepSubmoduleDisjointSpanDepData K dep τ) (q : Nat.Primes) (ω : ι → ℝ≥0) : Prop :=
-  A.scalarColumnImage q (((K.Q ^ 24 : ℕ) : ℝ≥0) • R.y₀) (R.Θ ω) ≤ K.level.η
+def DepSubmoduleDisjointSpanDepData.LocalBoxSumDefectLevelCondition (R : DepSubmoduleDisjointSpanDepData K dep τ) (q : Nat.Primes) (ω : ι → ℝ≥0) : Prop :=
+  A.localBoxSumDefect q (((K.Q ^ 24 : ℕ) : ℝ≥0) • R.y₀) (R.Θ ω) ≤ K.level.η
 
 def DepSubmoduleDisjointSpanDepData.UnivDepCondition (R : DepSubmoduleDisjointSpanDepData K dep τ) (q : Nat.Primes) (m : ℕ) : Prop :=
   SubgroupEquivDistCondition R.Z (R.iffLinearIndependentSubmodule q m) (univInProof K dep τ (((q : ℕ) : ℤ) ^ m)) (K.π / 4)
@@ -155,7 +155,7 @@ def DepMatrixCondition_5 (wittVector_4 : matrixInProof_2 dep → ℝ) : Prop :=
       Real.log (q : ℕ) * (A.pl q).b y Λ
 
 def ExpConditionSubgroupEquivCondition : Prop :=
-  ∀ z, ExpCondition_19 K q PrimrecConstCondition z → ∃ h : subgroupEquiv,
+  ∀ z, ExpCondition_19 K q PrimrecConstCondition z → ∃ h : mixedRenamingGroup,
     Real.log (q : ℕ) * dist (h • Λ) Λ ≤ K.logFinrank_3 10 * K.J ∧ ExplicitBoundsCondition (submoduleInProof_91 h F) (G.finrankIdentity dep z
         F) K.π
 
@@ -173,7 +173,7 @@ structure DepPrimesMatrixDepData (K : LevelLevelData d n) (dep : ι → ℕ) (τ
   frame : matrixInProof_2 dep → submoduleInProof_63
   infinitePlaceInProof_3 : matrixInProof_2 dep → ℝ
   naturalInProof_13 : ι → ℕ
-  move : (ι → ℤ) → subgroupEquiv
+  move : (ι → ℤ) → mixedRenamingGroup
   mem : q ∈ K.level.idealNeZero
   integralIdentity : (A.pl q).integralIdentity Λ = 0
   hElimGt : LocMeasureCondition_4 frame infinitePlaceInProof_3 0
@@ -224,7 +224,7 @@ def HasFDerivAtFderivCondition (T : A.M.Sub Unit) (U : primesSubmodule A n (matr
 
 def LevelSubgroupEquivCondition (U : primesSubmodule A n (matrixInProof_2 dep)) : Prop :=
   ∀ P ∈ K.level.idealNeZero, P ≠ a.q → ∀ E, IsUniformLocal (fun ω α => E α ω) →
-    ∀ h : subgroupEquiv, (∀ α, moveVar h (E α) = E α) → ((A.res P).act.hom h).app Unit (U P E) = U P E
+    ∀ h : mixedRenamingGroup, (∀ α, moveVar h (E α) = E α) → ((A.res P).act.hom h).app Unit (U P E) = U P E
 
 structure IterateClass where
   rep : (FamElimInrDepNilData dep → ℝ≥0) → (FamElimInrDepNilData dep → ℝ≥0) → A.M.F

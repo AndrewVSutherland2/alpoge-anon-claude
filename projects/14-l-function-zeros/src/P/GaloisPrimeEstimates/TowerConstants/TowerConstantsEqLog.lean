@@ -123,9 +123,9 @@ theorem succLeOfLtExpNotMem {n i : ℕ} {μ : ℝ} (hi : i < n) (hμ : g.β * Re
       g.hValuePos.le
   linarith [hm.2]
 
-theorem cardBoundIdentity_5 (t : TowerConstantsImpl g L) {n i₀ d : ℕ} {μ : ℝ} (hmem : μ ∈ g.tendstoGtElimDistinct i₀)
+theorem cardBoundIdentity_5 (t : AntitoneWindowProfile g L) {n i₀ d : ℕ} {μ : ℝ} (hmem : μ ∈ g.tendstoGtElimDistinct i₀)
     (hi : i₀ < n) : t.rangeCardBound n d μ = if d < t.cardBound_2 i₀ then 1 else 0 := by
-  unfold TowerConstantsImpl.rangeCardBound
+  unfold AntitoneWindowProfile.rangeCardBound
   rw [Finset.sum_eq_single_of_mem i₀ (Finset.mem_range.mpr hi)]
   · split_ifs
     · exact Set.indicator_of_mem hmem _
@@ -135,9 +135,9 @@ theorem cardBoundIdentity_5 (t : TowerConstantsImpl g L) {n i₀ d : ℕ} {μ : 
     · exact Set.indicator_of_notMem (fun h' => hj (iEqJ_2 h' hmem)) _
     · rfl
 
-theorem valueEqZero_234 (t : TowerConstantsImpl g L) {n d : ℕ} {μ : ℝ} (h' : ∀ i < n, μ ∉ g.tendstoGtElimDistinct i) :
+theorem valueEqZero_234 (t : AntitoneWindowProfile g L) {n d : ℕ} {μ : ℝ} (h' : ∀ i < n, μ ∉ g.tendstoGtElimDistinct i) :
     t.rangeCardBound n d μ = 0 := by
-  unfold TowerConstantsImpl.rangeCardBound
+  unfold AntitoneWindowProfile.rangeCardBound
   apply Finset.sum_eq_zero
   intro i hi
   split_ifs

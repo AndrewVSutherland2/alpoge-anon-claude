@@ -40,12 +40,12 @@ theorem liftEqEval (h : ContractData_8) : Lift := by
     let w : AnalyticOnNhdSubfieldCondition L W → ResidueField W := Function.extend τ a 0
     have inj : Function.Injective τ := fun O O' e => Subtype.ext (by rw [← residueFieldInProof_14, e, residueFieldInProof_14])
     have w1Impl : ∀ O, w (τ O) = a O := inj.extend_apply a 0
-    have finsuppStrictBound : ∀ b, (¬ ∃ O, τ O = b) → w b = 0 := fun b hb => Function.extend_apply' _ _ _ hb
+    have argumentInProof_399 : ∀ b, (¬ ∃ O, τ O = b) → w b = 0 := fun b hb => Function.extend_apply' _ _ _ hb
     have : ∀ V : isReducedCompleteOrthogonal W f, ∃ z ∈ pImpl (c.E V.1), ∀ P ∈ detLogIff ν.N V.1,
         P.ev (z / V.1.polynomialIdentity (c.t (AnalyticOnNhdSubfieldCondition.detLog ⟨V.1, P⟩ f))) = w ⟨V.1, P⟩ := fun V => by
       by_cases s : V.1 ∈ S
       · refine ⟨0, zero_mem _, fun P _ => ?_⟩
-        rw [finsuppStrictBound _ fun ⟨O, e⟩ => τS O (by rw [e]; exact s)]
+        rw [argumentInProof_399 _ fun ⟨O, e⟩ => τS O (by rw [e]; exact s)]
         exact P.optionEquivLeftEqAeval (by simp)
       · exact separableEqEval h.matrixNeZero _ _ _ (fun P => ht ⟨V.1, P⟩ V.2) (fun P => c.closed ⟨V.1, P⟩ V.2)
           (le_trans (add_le_add_right (cardEqFilter ν V.1) _) (hd V.1 V.2 s)) fun P => w ⟨V.1, P⟩
@@ -53,7 +53,7 @@ theorem liftEqEval (h : ContractData_8) : Lift := by
     refine ⟨fun V => ⟨z V, hz V⟩, funext fun O => ?_⟩
     have e1 := hw ⟨_, ν.on _ (htlInProof O)⟩ (τ O).2 (pairIff.2 (htlInProof O))
     have e2 := hw ⟨_, ν.on _ (hMulEqCommute_3 O)⟩ (σ O).2 (pairIff.2 (hMulEqCommute_3 O))
-    have e3Impl := finsuppStrictBound (σ O) fun ⟨O', e⟩ => ne O (by
+    have e3Impl := argumentInProof_399 (σ O) fun ⟨O', e⟩ => ne O (by
       rw [← e, show O' = O from Subtype.ext (by rw [← residueFieldInProof_14, e, residueFieldInProof_10])])
     exact (congrArg₂ (· - ·) (e1.trans (w1Impl O)) (e2.trans e3Impl)).trans (sub_zero _)
   have card : ν.N.card ≤ 2 * Fintype.card (ν.N.image fun b => b.detLog f) := by

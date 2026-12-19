@@ -12,7 +12,7 @@ theorem summableGtExp_3 {t : ℂ} (ht : 0 < t.im) (a b : ℂ) : Summable fun n :
   congr 2
   ring
 
-theorem diagPosIsSymmDiagonal : MatrixSiegelCondition_47 := fun M τ _ hτ => by
+theorem diagPosIsSymmDiagonal : ThetaConstDiagonalProduct := fun M τ _ hτ => by
   have ht : 0 < (τ 0 0).im := hτ.2.diag_pos (i := 0)
   refine ⟨⟨isSymm_diagonal _, ?_⟩, fun c => ?_⟩
   · rw [matrixInProof_377, diagonal_map rfl]

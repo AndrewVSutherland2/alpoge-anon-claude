@@ -8,17 +8,17 @@ namespace CanonicalHeights.P
 open CategoryTheory AlgebraicGeometry AlgebraicNumberSetting ComplexTori.T ThetaCharacteristics.K ChartsAndUniformization subgroupInProof_3 ThetaConstants ThetaConstants.repEqZero Matrix Module Additive NumberField
 open Arithmetic.AbelianHeights (AbelianVariety)
 
-theorem canonicalHeights_29 (canonicalHeights_23 : CanonicalHeights.AckCondition_3) (canonicalHeights_10 : CanonicalHeights.FinrankAddSubgroupCondition) (mod : CanonicalHeights.CharZeroCardCondition) (proveClosedDistanceConstraints : CanonicalHeights.ValuationSubringCondition_2) (canonicalHeights_25 : CanonicalHeights.SubmoduleEncardCondition) (singleMembership : CanonicalHeights.MvPolynomialEvalCondition_4) (inv : CanonicalHeights.IdealValuationSubringCondition)
-    (iso : CanonicalHeights.ContainsSpecialLinearCardCondition_2) (canonicalHeights_21 : CanonicalHeights.CanonicalHeightsCondition_3) (pts : CanonicalHeights.FamIsAlgClosedCondition) (gMemAdjoin : CanonicalHeights.FiniteDimensionalSubringCondition) (isTranscendenceBasisEqTrdeg : CanonicalHeights.ElimInrInjectiveCondition) (mulEqDiagonal_2 : CanonicalHeights.MatrixDimCondition) (ind : CanonicalHeights.BallAlgebraicIndependentCondition) (mvPolynomialInProof_127 : CanonicalHeights.ToOverIsMonHomCondition)
+theorem canonicalHeights_29 (canonicalHeights_23 : CanonicalHeights.AckCondition_3) (canonicalHeights_10 : CanonicalHeights.FinrankAddSubgroupCondition) (mod : CanonicalHeights.CharZeroCardCondition) (argumentInProof_154 : CanonicalHeights.ValuationSubringCondition_2) (canonicalHeights_25 : CanonicalHeights.SubmoduleEncardCondition) (singleMembership : CanonicalHeights.MvPolynomialEvalCondition_4) (inv : CanonicalHeights.IdealValuationSubringCondition)
+    (iso : CanonicalHeights.ContainsSpecialLinearCardCondition_2) (canonicalHeights_21 : CanonicalHeights.CanonicalHeightsCondition_3) (argumentInProof_498 : CanonicalHeights.FamIsAlgClosedCondition) (gMemAdjoin : CanonicalHeights.FiniteDimensionalSubringCondition) (isTranscendenceBasisEqTrdeg : CanonicalHeights.ElimInrInjectiveCondition) (mulEqDiagonal_2 : CanonicalHeights.MatrixDimCondition) (ind : CanonicalHeights.BallAlgebraicIndependentCondition) (mvPolynomialInProof_127 : CanonicalHeights.ToOverIsMonHomCondition)
     (derivationEqTop : CanonicalHeights.AlgebraicNumbersIsAlgebraicCondition) (rat : CanonicalHeights.MvPolynomialAnalyticOnNhdCondition) : CanonicalHeights.DimGeneratesCondition := by
   intro K _ A m c s hA t ⟨n, n0, ge⟩
-  obtain ⟨⟨L, hL⟩, T, _, x, τ, ρ, pt⟩ := pts _ s.e s.W s.κ s.ε s.θ s.minpolyIdentity
+  obtain ⟨⟨L, hL⟩, T, _, x, τ, ρ, pt⟩ := argumentInProof_498 _ s.e s.W s.κ s.ε s.θ s.minpolyIdentity
   have minpolyIdentity := derivationEqTop K A m c s T x τ ρ pt hA
   obtain ⟨ψ, e1, e2, -, e4, e5⟩ := mulEqDiagonal_2 K A m c s
   obtain ⟨F, hF⟩ := ind K A m c s T x τ ρ pt
   obtain ⟨c1, c2, -, -, ofNatCond_2⟩ := (isTranscendenceBasisEqTrdeg K A m c).2.2 s.y s.emb.isTranscendenceBasisEqTrdeg
   obtain ⟨L', G, eq, starIdentitySubEqAddNeg, -⟩ := mod _ T _ s.k _ _ x _ τ minpolyIdentity
-  obtain ⟨u1, primrecGtUnpair⟩ := proveClosedDistanceConstraints _ T x L' eq.expIdentity
+  obtain ⟨u1, primrecGtUnpair⟩ := argumentInProof_154 _ T x L' eq.expIdentity
   obtain ⟨Λ, u, H, ϑ, addLeVal, powBoundCastInjective, existsValuationSubringAlgebraMap⟩ := canonicalHeights_25 _ s.e s.W s.κ s.ε s.θ s.minpolyIdentity T x τ ρ pt
   obtain ⟨J, j1Impl, j2Impl⟩ := inv _ s.e s.W s.κ s.ε s.θ s.minpolyIdentity T x τ ρ pt
   have analyticAtInProof : s.l ≠ 0 := s.un.iso.ne

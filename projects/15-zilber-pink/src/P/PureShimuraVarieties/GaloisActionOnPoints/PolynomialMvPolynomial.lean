@@ -52,24 +52,24 @@ theorem mulIdentity_379 (h : a ^ 3 = -a) (e : a * U - U * a = -I • U) (g1 : a 
     ← h4, ← mul_assoc, h5, zero_mul, neg_zero]
 end
 variable {n : ℕ} {L : LieLattice n} {κ : Type} [Fintype κ] [DecidableEq κ]
-theorem traceEqZero_6 {x : Fin n → ℝ} (hx : x ∈ pts L) {T u : Fin n → ℂ} (e : ad L ℂ T *ᵥ u = -I • u) (z : Fin n → ℂ) :
-    2 * (inlGtInr I (ad L ℂ T) * ad L ℂ (ad L ℂ u *ᵥ z)).trace + u ⬝ᵥ isKillingDistinct L ℂ *ᵥ z = 0 := by
+theorem traceEqZero_6 {x : Fin n → ℝ} (hx : x ∈ periodPoints L) {T u : Fin n → ℂ} (e : ad L ℂ T *ᵥ u = -I • u) (z : Fin n → ℂ) :
+    2 * (inlGtInr I (ad L ℂ T) * ad L ℂ (ad L ℂ u *ᵥ z)).trace + u ⬝ᵥ killingMatrix L ℂ *ᵥ z = 0 := by
   have h1 := vecMulTransposeDotProductMulVecEq (L := L) u T z
   rw [mulVecDotProductEq u T, e, traceIdentity T] at h1
   generalize ad L ℂ u *ᵥ z = y at h1 ⊢
-  have h2 : (ad L ℂ T ^ 2 * ad L ℂ y)ᵀ * isKillingDistinct L ℂ = -(isKillingDistinct L ℂ * (ad L ℂ y * ad L ℂ T ^ 2)) := by
+  have h2 : (ad L ℂ T ^ 2 * ad L ℂ y)ᵀ * killingMatrix L ℂ = -(killingMatrix L ℂ * (ad L ℂ y * ad L ℂ T ^ 2)) := by
     simp only [sq, transpose_mul, mul_assoc, mulIdentity_13, mul_neg]
     simp only [← mul_assoc, mulIdentity_13, neg_mul, mul_neg, neg_neg]
-  have hk : IsUnit (isKillingDistinct L ℂ).det := (detNeZero hx).isUnit
-  have h3 := congrArg (fun M => (M * (isKillingDistinct L ℂ)⁻¹).trace) h2
+  have hk : IsUnit (killingMatrix L ℂ).det := (detNeZero hx).isUnit
+  have h3 := congrArg (fun M => (M * (killingMatrix L ℂ)⁻¹).trace) h2
   simp only [mul_nonsing_inv_cancel_right _ _ hk, trace_transpose, neg_mul, trace_neg] at h3
   rw [trace_mul_cycle, nonsing_inv_mul _ hk, one_mul, trace_mul_comm (ad L ℂ y)] at h3
   simp only [inlGtInr, neg_mul, smul_mul_assoc, add_mul, trace_neg, trace_smul, trace_add, smul_eq_mul, neg_smul, neg_neg,
     smul_dotProduct] at h1 ⊢
-  linear_combination (-I) * h1 - 2⁻¹ * h3 + (u ⬝ᵥ isKillingDistinct L ℂ *ᵥ z) * I_sq
+  linear_combination (-I) * h1 - 2⁻¹ * h3 + (u ⬝ᵥ killingMatrix L ℂ *ᵥ z) * I_sq
 variable (L κ) in
 def polynomialMvPolynomial_6 (R : Type) [CommRing R] : (Fin n → R) →ₗ[R] (Fin n → R) →ₗ[R] Matrix (κ → Fin n) (κ → Fin n) R :=
-  LinearMap.mk₂ R (fun u z => (2 : R) • matrixInProof_258 κ (ad L R (ad L R u *ᵥ z)) + (u ⬝ᵥ isKillingDistinct L R *ᵥ z) • 1)
+  LinearMap.mk₂ R (fun u z => (2 : R) • matrixInProof_258 κ (ad L R (ad L R u *ᵥ z)) + (u ⬝ᵥ killingMatrix L R *ᵥ z) • 1)
     (fun _ _ _ => by simp only [addIdentity_2, add_mulVec, map_add, add_dotProduct]; module)
     (fun _ _ _ => by simp only [matrixMapSmulEq, smul_mulVec, map_smul, smul_dotProduct, smul_eq_mul]; module)
     (fun _ _ _ => by simp only [addIdentity_2, mulVec_add, map_add, dotProduct_add]; module)
@@ -82,14 +82,14 @@ theorem ringHomMapMulVecEq_2 {S : Type} [CommRing S] (f : ℤ →+* S) (u z : Fi
     (polynomialMvPolynomial_6 L κ ℤ u z).map f = polynomialMvPolynomial_6 L κ S (f ∘ u) (f ∘ z) := by
   have h1 : f ∘ (ad L ℤ u *ᵥ z) = ad L S (f ∘ u) *ᵥ (f ∘ z) := funext fun i => by
     rw [← algebraMapIdentity_2]; exact RingHom.map_mulVec f _ _ i
-  have h2 : f (u ⬝ᵥ isKillingDistinct L ℤ *ᵥ z) = (f ∘ u) ⬝ᵥ isKillingDistinct L S *ᵥ (f ∘ z) := by simp [dotProduct, mulVec, isKillingDistinct]
+  have h2 : f (u ⬝ᵥ killingMatrix L ℤ *ᵥ z) = (f ∘ u) ⬝ᵥ killingMatrix L S *ᵥ (f ∘ z) := by simp [dotProduct, mulVec, killingMatrix]
   rw [polynomialMvPolynomial_6, polynomialMvPolynomial_6, LinearMap.mk₂_apply, LinearMap.mk₂_apply, ← h1, ← h2, ← algebraMapIdentity_2, ← matrixIdentity_408]
   ext I J
   simp only [map_apply, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, map_add, map_mul, map_ofNat, one_apply,
     apply_ite f, map_one, map_zero]
 theorem matrixZModIdentity_22 {R : Type} [CommRing R] {g g' : Matrix (Fin n) (Fin n) R} (h : MvPolynomialIsHomogeneousCondition L g) (e : g * g' = 1) (u z : Fin n → R) :
     matrixZMod κ g * polynomialMvPolynomial_6 L κ R u z = polynomialMvPolynomial_6 L κ R (g *ᵥ u) (g *ᵥ z) * matrixZMod κ g := by
-  have h1 : (g *ᵥ u) ⬝ᵥ isKillingDistinct L R *ᵥ g *ᵥ z = u ⬝ᵥ isKillingDistinct L R *ᵥ z := by
+  have h1 : (g *ᵥ u) ⬝ᵥ killingMatrix L R *ᵥ g *ᵥ z = u ⬝ᵥ killingMatrix L R *ᵥ z := by
     rw [← vecMul_transpose, ← dotProduct_mulVec, mulVec_mulVec, mulVec_mulVec, h.isKillingDistinct e]
   simp only [polynomialMvPolynomial_6, LinearMap.mk₂_apply, mul_add, add_mul, mul_smul_comm, smul_mul_assoc, mul_one, one_mul, h1, ← h.colIdentity,
     matrixZModEqMatrix (h _)]
@@ -122,7 +122,7 @@ theorem spanBoundLeK (aut : N.SubfieldCountableCondition) (D : Dt) {x h : Matrix
   have h1 : ad D.L ℂ (comapIdentity x) *ᵥ η = I • η := by
     rw [hη, mulVec_add, mulVec_smul, comapIdentityIdentity_8, comapIdentityIdentity_8, t.sNeMass, mulVecDotProductEq x h, cn]
     linear_combination (norm := module) (-I_sq) • comapIdentity (ad D.L ℝ h *ᵥ x)
-  have hm : -x ∈ pts D.L := ⟨by rw [matrixMapNegEq, Odd.neg_pow (n := 3) ⟨1, rfl⟩, t.mem.1], by rw [matrixMapNegEq, neg_sq]; exact t.mem.2⟩
+  have hm : -x ∈ periodPoints D.L := ⟨by rw [matrixMapNegEq, Odd.neg_pow (n := 3) ⟨1, rfl⟩, t.mem.1], by rw [matrixMapNegEq, neg_sq]; exact t.mem.2⟩
   have h2 : ad D.L ℂ η ^ 3 = 0 := ((aut ⟨D.n, D.L, -x, hm⟩).2.2 _ (mem_connectedComponentIn hm)).2.1 η (by
     simp only [Dt.pm, Dt.ofRealIdentity_2, cn, matrixMapNegEq, sq, smul_mulVec, sub_mulVec, ← mulVec_mulVec, neg_mulVec, h1, mulVec_neg,
       mulVec_smul]

@@ -170,7 +170,7 @@ theorem monicMvPolynomial_2 : ArithmeticSubmoduleMatrixCondition_26 := by
   intro J c t L _ _ _ ϑ hptImpl
   obtain ⟨hJImpl, hc, ht⟩ := hptImpl.size
   obtain ⟨hField_5, hWs, clsInProof_14, hValuePos_4⟩ := hptImpl.field
-  obtain ⟨logHeightInProof_19, hD0, hsep⟩ := hptImpl.theoremProved
+  obtain ⟨logHeightInProof_19, hD0, hsep⟩ := hptImpl.relations_ne_separable
   have hfin : Module.finrank ℚ L ≤ δ := by rw [← IsGalois.card_aut_eq_finrank ℚ L]; exact hField_5
   have hJ0Impl : (0 : ℝ) ≤ J := by linarith
   obtain ⟨VX, hIsIntegralNatCast_5, hIsIntegralNatCast_3, hEqInProof_39⟩ := hX J c t hJImpl hc ht
@@ -402,7 +402,7 @@ theorem monicMvPolynomial_2 : ArithmeticSubmoduleMatrixCondition_26 := by
     ⟨ϑ, (hAevalEqBy ϑ).2 hValuePos_4⟩, V, hTautoIdentity_2 _, hHAIdentity, hCardEqFinrank, hV0, ?_, ?_, ?_⟩
   · rw [hSubIdentity_4]; linarith [hLogIdentity_34]
   · intro w q hw
-    dsimp only [ptsIdentity, BoundedDegreeImpl]
+    dsimp only [ptsIdentity, BoundedSeparated]
     simp only [hTautoIdentity_2, hCircleMap_5, aevalIdentity_396]
     refine ⟨⟨fun a => ?_, fun a a' hLeRflIdentity_4 => ?_⟩, fun i => ⟨fun σ' => ?_, fun σ' σ'' hσ => ?_⟩,
       fun a => ⟨?_, fun j => ?_⟩, fun i σ' => ?_, ?_⟩

@@ -81,9 +81,9 @@ theorem algebraMapLeMul {g : GL (Fin n) ℚ} {t : ℤ} (t0 : t ≠ 0) (h : ∀ i
   rw [eq_ratCast, Complex.norm_ratCast]
   exact le_of_mul_le_mul_left this (abs_pos.2 (Int.cast_ne_zero.2 t0))
 
-theorem ackBound {c c₂ c₃ diagonalInProof_6 d : ℕ} {N D B : ℝ} (inlInr_2 : 0 ≤ N) (constantZeroImpl : 0 ≤ B) (hD : D ≤ c₂ * ((c + 1) * N ^ c) ^ c₂) (hB : B ≤ diagonalInProof_6 * (d * N * D)) :
+theorem ackBound {c c₂ c₃ diagonalInProof_6 d : ℕ} {N D B : ℝ} (inlInr_2 : 0 ≤ N) (argumentInProof_141 : 0 ≤ B) (hD : D ≤ c₂ * ((c + 1) * N ^ c) ^ c₂) (hB : B ≤ diagonalInProof_6 * (d * N * D)) :
     c₃ * (c₂ * ((c + 1) * N ^ c) ^ c₂) * B ^ d ≤ (c₃ * (c₂ * (c + 1) ^ c₂) * (diagonalInProof_6 * d * (c₂ * (c + 1) ^ c₂)) ^ d : ℕ) * N ^ (c * c₂ + (1 + c * c₂) * d) := by
-  refine (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ constantZeroImpl (hB.trans (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hD (by positivity)) (by positivity))) d) (by positivity)).trans_eq ?_
+  refine (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ argumentInProof_141 (hB.trans (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hD (by positivity)) (by positivity))) d) (by positivity)).trans_eq ?_
   push_cast
   simp only [mul_pow, pow_add, pow_mul, pow_one]
   ring

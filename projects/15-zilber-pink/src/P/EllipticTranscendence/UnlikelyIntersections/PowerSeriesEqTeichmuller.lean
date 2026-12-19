@@ -151,7 +151,7 @@ theorem hasDerivAtDiscriminant (ofComplexInProof_7 : UnlikelyIntersections.Z.MvP
     (isOpen_lt continuous_const Complex.continuous_im).mem_nhds hz
   have mulLePow : DifferentiableAt ℂ (⇑E₄ ∘ ofComplex) z :=
     (UpperHalfPlane.mdifferentiable_iff.mp (ModularFormClass.holo E₄)).differentiableAt hnhds
-  have valueEqZero_18 : DifferentiableAt ℂ (⇑E₆ ∘ ofComplex) z :=
+  have argumentInProof_441 : DifferentiableAt ℂ (⇑E₆ ∘ ofComplex) z :=
     (UpperHalfPlane.mdifferentiable_iff.mp (ModularFormClass.holo E₆)).differentiableAt hnhds
   obtain ⟨-, zMod_4, hideal⟩ := ofComplexInProof_7 τ
   have c0 : (2 * Real.pi * Complex.I : ℂ) ≠ 0 := by simp [Real.pi_ne_zero, Complex.I_ne_zero]
@@ -162,7 +162,7 @@ theorem hasDerivAtDiscriminant (ofComplexInProof_7 : UnlikelyIntersections.Z.MvP
       2 * Real.pi * Complex.I * ((EisensteinSeries.E2 τ * E₆ τ - E₄ τ ^ 2) / 2) := by
     rw [← hideal, Derivative.normalizedDerivOfComplex]; field_simp; rfl
   have h4 := mulLePow.hasDerivAt; rw [e4] at h4
-  have h6Impl := valueEqZero_18.hasDerivAt; rw [e6] at h6Impl
+  have h6Impl := argumentInProof_441.hasDerivAt; rw [e6] at h6Impl
   have gLePow : (⇑E₄ ∘ ofComplex) z = E₄ τ := by simp [Function.comp, ofComplex_apply_of_im_pos hz, hτ]
   have v6 : (⇑E₆ ∘ ofComplex) z = E₆ τ := by simp [Function.comp, ofComplex_apply_of_im_pos hz, hτ]
   have hfunImpl : JInvariantUnlikelyIntersections.upperHalfPlaneOfComplex = fun w => (⇑E₄ ∘ ofComplex) w ^ 3 /

@@ -31,8 +31,8 @@ theorem intervalIntegrableGtPoly (η : ℝ) (ψ : ℕ → ℕ) (s n : ℕ) (hψ 
     · simp
   exact hc.mul_continuousOn (Real.continuous_exp.comp continuous_neg).continuousOn
 
-theorem SubalgebraGamPrimitiveElementData.valuationSubringEqLog {β₀ A a : ℝ} {c : ℕ} {B : ℝ} {subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B} {K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl : ℕ}
-    (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl) : ∑ p ∈ R.valuationSubringInProof_42, subalgebraInProof.w.logCard p = Real.log Q := by
+theorem SubalgebraGamPrimitiveElementData.valuationSubringEqLog {β₀ A a : ℝ} {c : ℕ} {B : ℝ} {subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B} {K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152 : ℕ}
+    (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152) : ∑ p ∈ R.valuationSubringInProof_42, subalgebraInProof.w.logCard p = Real.log Q := by
   obtain ⟨ToRToRIdentityCondition, hQp⟩ : ∃ ToRToRIdentityCondition : Nat.Primes, (ToRToRIdentityCondition : ℕ) = Q := ⟨⟨Q, R.primeInProof_3⟩, rfl⟩
   subst hQp
   have : Fact (ToRToRIdentityCondition : ℕ).Prime := ⟨ToRToRIdentityCondition.2⟩
@@ -66,7 +66,7 @@ theorem SubalgebraGamPrimitiveElementData.valuationSubringEqLog {β₀ A a : ℝ
   field_simp
 
 theorem SubalgebraGamPrimitiveElementData.subalgebraEqRexp {β₀ A a : ℝ} {c : ℕ} {B : ℝ} {subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B}
-    {K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl : ℕ} (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl) :
+    {K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152 : ℕ} (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152) :
     ∑ ν : Fin subalgebraInProof.N, rexpInProof (Real.log subalgebraInProof.x) (R.S (.inl ν)) = ∑ b, rexpInProof (Real.log subalgebraInProof.x) (subalgebraInProof.repEqZero b) := by
   have hI : ∀ ν τ, IntervalIntegrable
       (fun u => polyInProof subalgebraInProof.η (fun j => (subalgebraInProof.ψ ν τ j : ℝ)) (subalgebraInProof.start ν) u * Real.exp (-u))
@@ -93,8 +93,8 @@ theorem SubalgebraGamPrimitiveElementData.subalgebraEqRexp {β₀ A a : ℝ} {c 
         rw [Finset.sum_comm]
         exact Finset.sum_congr rfl fun b _ => (hb b).symm
 
-theorem SubalgebraGamPrimitiveElementData.existsSubmoduleExpIdentity_4 {β₀ A a : ℝ} {c : ℕ} {B : ℝ} {subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B} {K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl : ℕ}
-    (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl) :
+theorem SubalgebraGamPrimitiveElementData.existsSubmoduleExpIdentity_4 {β₀ A a : ℝ} {c : ℕ} {B : ℝ} {subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B} {K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152 : ℕ}
+    (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152) :
     ∃ (X : R.cardCharZero → MixedSampleSpace → expIdentity subalgebraInProof.w.D subalgebraInProof.q) (Xb : Fin subalgebraInProof.I → MixedSampleSpace → expIdentity subalgebraInProof.w.D R.q'), R.HaveISubalgebraCondition X Xb := by
   have := subalgebraInProof.neZeroInProof
   obtain ⟨E, J, -, hE, -⟩ := finsuppIdentity ((R.cardCharZero → expIdentity subalgebraInProof.w.D subalgebraInProof.q) × (Fin subalgebraInProof.I → expIdentity subalgebraInProof.w.D R.q')) ∅

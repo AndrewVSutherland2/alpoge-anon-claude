@@ -20,7 +20,7 @@ private theorem NormedAddCommGroupInnerProduct.sizedInProof_25 {ι : Type} [Fint
   hDvd_2 := h.hDvd_2
   hLeadDivisibility := h.hLeadDivisibility
 
-private theorem addBound_679 {G : ℕ → ℕ} (hG : ValuationCondition G) (x : ℕ) : 11 * x + 2 ≤ G x := by
+private theorem addBound_679 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (x : ℕ) : 11 * x + 2 ≤ G x := by
   refine le_trans ?_ (hG.2 x)
   rcases x with _ | x
   · norm_num
@@ -29,12 +29,12 @@ private theorem addBound_679 {G : ℕ → ℕ} (hG : ValuationCondition G) (x : 
       nlinarith [Nat.zero_le (x ^ 3), Nat.zero_le (x ^ 2)]
     exact h3.trans (Nat.pow_le_pow_right (by omega) (by omega))
 
-private theorem bBound_4 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b ≤ G b :=
+private theorem bBound_4 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b :=
   calc b ≤ b + 2 := by omega
     _ ≤ (b + 2) ^ (b + 2) := Nat.le_self_pow (by omega) _
     _ ≤ G b := hG.2 b
 
-private theorem powBoundInProof_132 {G : ℕ → ℕ} (hG : ValuationCondition G) {i j : ℕ} (h : i ≤ j) (b : ℕ) :
+private theorem powBoundInProof_132 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j : ℕ} (h : i ≤ j) (b : ℕ) :
     G^[i] b ≤ G^[j] b := by
   refine monotone_nat_of_le_succ (f := fun n => G^[n] b) (fun n => ?_) h
   rw [Function.iterate_succ_apply']

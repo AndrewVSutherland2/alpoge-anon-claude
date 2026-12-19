@@ -8,7 +8,7 @@ open Set Filter Topology Polynomial
 open scoped LaurentSeries ENNReal
 
 namespace Arithmetic.MilnorWood.FormsL2Norm
-open GenusImpl PointedCurveAlgebra
+open PointedCurveNormalForms PointedCurveAlgebra
 
 variable {A : Subalgebra ℂ ℂ⸨X⸩} {k : ℕ} {φ a : A} {b : Fin k → A} {D : ℂ[X]}
 

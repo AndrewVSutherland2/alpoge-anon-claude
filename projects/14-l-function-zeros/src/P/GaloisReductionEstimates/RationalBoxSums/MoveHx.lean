@@ -32,7 +32,7 @@ theorem QuantitativeCondition.smul {u : A.M.F} (h : QuantitativeCondition A u) (
 theorem setoidKer_2 {Γ : Type} {Z : MixedSampleSpace → Γ} (hZImpl : Loc Z) : QuantitativeCondition A (entropyFiltration A.toGaussianGeometry Z) := by
   exact ⟨_, setoidKer hZImpl, rfl⟩
 
-theorem renamingConditionSubmodule (B : FamElimInrDepNilData) : QuantitativeCondition A (B.existsCharZeroIsAlgClosed A.toGaussianGeometry) := by
+theorem renamingConditionSubmodule (B : RenamedBlock) : QuantitativeCondition A (B.smulNegCoordinateFiltration A.toGaussianGeometry) := by
   have hg : IsRenaming B.g.1 := B.g.2
   exact ⟨(PartitionPath.negativeStep ⊤ B.I).move B.g.1, (submoduleCondition B.I).move hg, (A.toGaussianGeometry.moveIdentity B.g (submoduleCondition B.I)).symm⟩
 

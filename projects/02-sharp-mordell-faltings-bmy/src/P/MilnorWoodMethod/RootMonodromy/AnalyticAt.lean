@@ -1,4 +1,4 @@
-import P.MilnorWoodMethod.RootMonodromy.Curves
+import P.MilnorWoodMethod.RootMonodromy.RootMonodromyInputs
 
 noncomputable section
 
@@ -28,7 +28,7 @@ private lemma circleMapIdentity (ρ : ℝ) (N : ℕ) (θ : ℝ) :
   push_cast
   ring_nf
 
-private lemma addMemEvalIff {k d n : ℕ} (Q : AllAllEqColData k d n) (A : TowerConstantsImpl (AtTopMeasureCondition k (d + 2) n))
+private lemma addMemEvalIff {k d n : ℕ} (Q : AllAllEqColData k d n) (A : CoveringTower (AtTopMeasureCondition k (d + 2) n))
     (Ω : Set (AtTopMeasureCondition k (d + 2) n)) (v : Fin k) (hR : Q.ProdCoeSortCondition_2 A Ω v) (rpowNonneg_2 : AnalyticOnNhdEvalIffCondition)
     (circleMapInProof_5 : TopologicalSpaceTowerConstants) (isWeightedHomogeneous_33 : ContinuousValuationCondition_2) (y : ℂ → AtTopMeasureCondition k (d + 2) n) (N : ℕ) (e : ℤ)
     (u : ℂ → TopologicalSpaceCarrier k (d + 2) n) (hy : ∀ᶠ s in 𝓝[≠] (0 : ℂ), ContinuousAt y s ∧ y s ∈ Ω)
@@ -88,7 +88,7 @@ private lemma addMemEvalIff {k d n : ℕ} (Q : AllAllEqColData k d n) (A : Tower
     rw [circleMapIdentity, hWideBound, mul_zero, zero_add]
     exact (hyc 0).2
 
-private lemma eEqZero_4 {X : Type} [TopologicalSpace X] {A : TowerConstantsImpl X} {Ω : Set X} {e : ℤ}
+private lemma eEqZero_4 {X : Type} [TopologicalSpace X] {A : CoveringTower X} {Ω : Set X} {e : ℤ}
     {P : (ℝ → X) → Prop} (continuousCondition : ∀ x g, x 0 ∈ Ω → P x → ContinuousCondition A x g →
       ∃ b, ∀ t, A.c t (g • b) = A.c t b - e) {x : ℝ → X} (hx₀ : x 0 ∈ Ω) (hx : P x)
     (hl : ContinuousCondition A x 1) : e = 0 := by

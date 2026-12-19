@@ -2,7 +2,7 @@ import Mathlib
 import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.LSeriesContinuation.AevalIdentity
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace LSeriesContinuation
 
@@ -27,4 +27,4 @@ theorem sumEqClassGroup {f : (Ideal (𝓞 K))⁰ → ℂ} (hf : Summable f) :
 
 end LSeriesContinuation
 
-end DeductionImpl
+end ClassFieldTheory

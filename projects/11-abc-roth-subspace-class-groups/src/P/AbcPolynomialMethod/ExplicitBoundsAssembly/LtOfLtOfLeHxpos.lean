@@ -74,11 +74,11 @@ theorem smallRadicalEncoding_of_primePowerGrouping : SmallRadicalEncodingOfGroup
     · exact ⟨Nat.pos_of_dvd_of_pos (hUnivIdentity_13 v e) (hxpos v),
         (Nat.le_of_dvd (hxpos v) (hUnivIdentity_13 v e)).trans (hxc v)⟩
   have hlpImpl : ∀ l, Arithmetic.intLogHeight (subringExt l : ℤ) = Real.log (subringExt l) := fun l => logIdentity_3 (integerInProof_16 l).1
-  have differentiableOnEqExp : ∀ l, 0 ≤ Real.log (subringExt l) ∧ Real.log (subringExt l) ≤ Real.log c :=
+  have argumentInProof_397 : ∀ l, 0 ≤ Real.log (subringExt l) ∧ Real.log (subringExt l) ≤ Real.log c :=
     fun l => logNonneg_55 (integerInProof_16 l).1 (integerInProof_16 l).2
   have hInfinitePlaceIdentity_2 : ∀ v e, 0 < U v e := fun v e => (integerInProof_16 (.inr (.inr (v, e)))).1
   have hLogEqFilter : ∀ v e, 0 ≤ Real.log (U v e) ∧ Real.log (U v e) ≤ Real.log c :=
-    fun v e => differentiableOnEqExp (.inr (.inr (v, e)))
+    fun v e => argumentInProof_397 (.inr (.inr (v, e)))
   have hL0Impl : 0 < Real.log c := Real.log_pos (by exact_mod_cast (by omega : 1 < c))
   have hLogIdentity_131 : 0 < 4 * Real.log c := by linarith
   have h8Impl : 8 ≤ (r + 2) ^ 3 * (N + 1) := calc
@@ -93,10 +93,10 @@ theorem smallRadicalEncoding_of_primePowerGrouping : SmallRadicalEncodingOfGroup
     rw [hlpImpl]
     rcases l with i | l
     · simp only [τ, Sum.elim_inl]
-      refine ⟨div_nonneg (differentiableOnEqExp _).1 hLogIdentity_131.le, (div_mul_cancel₀ _ hLogIdentity_131.ne').ge, ?_⟩
-      rw [div_le_iff₀ hLogIdentity_131]; linarith [(differentiableOnEqExp (.inl i)).2]
+      refine ⟨div_nonneg (argumentInProof_397 _).1 hLogIdentity_131.le, (div_mul_cancel₀ _ hLogIdentity_131.ne').ge, ?_⟩
+      rw [div_le_iff₀ hLogIdentity_131]; linarith [(argumentInProof_397 (.inl i)).2]
     · simp only [τ, Sum.elim_inr]
-      exact ⟨by norm_num, by linarith [(differentiableOnEqExp (.inr l)).2], le_rfl⟩
+      exact ⟨by norm_num, by linarith [(argumentInProof_397 (.inr l)).2], le_rfl⟩
   have hform : ∀ v, eval (fun l => (subringExt l : ℤ)) (abcForm r v) = x v := by
     intro v; fin_cases v <;> simp [abcForm, subringExt, x, ← habc]
   refine ⟨fun l => (subringExt l : ℤ), τ, rfl, rfl, hτ, ?_, ?_⟩
@@ -109,7 +109,7 @@ theorem smallRadicalEncoding_of_primePowerGrouping : SmallRadicalEncodingOfGroup
     have hp0 : ∀ (v : Fin 3) (e : Fin r),
         eval (fun l => (subringExt l : ℤ)) (stageFactor r 0 (.inl (v, e))) = (U v e : ℤ) := by
       intro v e; simp [stageFactor, subringExt]
-    have hConstantCoeffEqZero_3 : ∀ i : Fin 2, eval (fun l => (subringExt l : ℤ)) (stageFactor r 0 (.inr i)) = 1 := by
+    have argumentInProof_409 : ∀ i : Fin 2, eval (fun l => (subringExt l : ℤ)) (stageFactor r 0 (.inr i)) = 1 := by
       intro i; rw [show stageFactor r 0 (.inr i) = 1 from rfl]; simp
     have hAlgebraMapNeRatFunc : ∀ i : Fin 2, stageMultiplicity r m D κ 0 (.inr i) = 0 := fun _ => rfl
     refine ⟨?_, ?_, ?_, ?_⟩
@@ -122,7 +122,7 @@ theorem smallRadicalEncoding_of_primePowerGrouping : SmallRadicalEncodingOfGroup
         have h3 := Nat.mul_le_mul_right (N + 1) h2
         unfold minSize at hk
         omega
-      · rw [hConstantCoeffEqZero_3, hAlgebraMapNeRatFunc]
+      · rw [argumentInProof_409, hAlgebraMapNeRatFunc]
         exact ⟨Nat.zero_le _, one_pos, by simpa [Arithmetic.intLogHeight] using hL0Impl.le⟩
     · rintro (⟨v, e⟩ | i) (⟨v', e'⟩ | i') hff'
       · rw [hp0, hp0, Nat.isCoprime_iff_coprime]
@@ -131,9 +131,9 @@ theorem smallRadicalEncoding_of_primePowerGrouping : SmallRadicalEncodingOfGroup
           exact hxposInProof v fun h => hff' (by rw [h])
         · exact Nat.Coprime.coprime_dvd_right (hUnivIdentity_13 v' e')
             (Nat.Coprime.coprime_dvd_left (hUnivIdentity_13 v e) (hPairwiseEqBy_2 hvImpl))
-      · rw [hConstantCoeffEqZero_3]; exact isCoprime_one_right
-      · rw [hConstantCoeffEqZero_3]; exact isCoprime_one_left
-      · rw [hConstantCoeffEqZero_3]; exact isCoprime_one_left
+      · rw [argumentInProof_409]; exact isCoprime_one_right
+      · rw [argumentInProof_409]; exact isCoprime_one_left
+      · rw [argumentInProof_409]; exact isCoprime_one_left
     · show 0 ≤ (τ (.inl 0) + τ (.inl 1)) * D + ((N : ℝ) - 2 * D) / 4
       have hMulIdentity_148 : (2 * D : ℝ) ≤ N := by exact_mod_cast hDN
       exact add_nonneg (mul_nonneg (add_nonneg (hτ _).1 (hτ _).1) (Nat.cast_nonneg _))

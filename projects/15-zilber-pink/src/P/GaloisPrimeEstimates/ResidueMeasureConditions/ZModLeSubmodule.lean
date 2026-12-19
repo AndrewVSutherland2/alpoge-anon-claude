@@ -16,7 +16,7 @@ open ArithmeticProofFramework.ZerosVariant
 
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -98,4 +98,4 @@ theorem zModLeSubmodule (w : PairMemDomUpperData L) {q q' : ℕ} [NeZero q] [NeZ
     simp only [w.spanIdentity_12 hP, map_add]
   · linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

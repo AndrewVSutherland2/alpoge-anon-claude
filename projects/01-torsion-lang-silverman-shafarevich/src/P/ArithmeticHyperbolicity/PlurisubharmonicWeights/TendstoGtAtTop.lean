@@ -11,12 +11,12 @@ variable {n : ℕ}
 private lemma normBoundInProof_198 {ι : Type} [Fintype ι] (G : Space n → (ι → ℂ) → ℝ)
     (K : Set (Space n)) (C : ℝ)
     (hlip : ∀ y ∈ K, ∀ a b, |G y a - G y b| ≤ C * (‖a - b‖ * (‖a‖ + ‖b‖)))
-    {a b : Space n → ι → ℂ} (haK : ∀ y ∉ K, a y = 0) (hValueEqZero_18 : ∀ y ∉ K, b y = 0) (y : Space n) :
+    {a b : Space n → ι → ℂ} (haK : ∀ y ∉ K, a y = 0) (argumentInProof_421 : ∀ y ∉ K, b y = 0) (y : Space n) :
     ‖G y (a y) - G y (b y)‖ ≤ C * (‖a y - b y‖ * (‖a y‖ + ‖b y‖)) := by
   by_cases hy : y ∈ K
   · rw [Real.norm_eq_abs]
     exact hlip y hy _ _
-  · simp [haK y hy, hValueEqZero_18 y hy]
+  · simp [haK y hy, argumentInProof_421 y hy]
 
 private lemma integrableGt_8 {ι : Type} [Fintype ι] (G : Space n → (ι → ℂ) → ℝ)
     (hG : Continuous (Function.uncurry G)) (K : Set (Space n)) (C : ℝ)

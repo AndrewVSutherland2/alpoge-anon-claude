@@ -8,7 +8,7 @@ noncomputable section
 
 namespace Arithmetic.EffectiveFormImpl
 
-open Module FunctionFieldCurves IntermediateField DynamicalSetting Parshin Parshin.DataImpl Parshin.UnivFilterCondition
+open Module FunctionFieldCurves IntermediateField DynamicalSetting Parshin Parshin.BranchFrames Parshin.UnivFilterCondition
 open scoped Classical
 
 namespace LamMvPolynomialCondition_2
@@ -32,7 +32,7 @@ theorem choose (cl : CardInjectiveSupportMonomialPrimes) (derivationRatFunc_2 : 
     omega
   obtain ⟨D₀, h₀⟩ := cl.frameCondition k K _ hj
   let Z : Frame k K := ⟨u, D₀, h₀⟩
-  obtain ⟨l, fromBlocksIdentity, hl⟩ := tNotMem_2 (Z.K.support.image fun y => y.val u)
+  obtain ⟨l, argumentInProof_473, hl⟩ := tNotMem_2 (Z.K.support.image fun y => y.val u)
   have h1 : u - l ≠ 0 := sub_ne_zero.mpr (by simpa using hj l)
   obtain ⟨D, hD⟩ := cl.frameCondition k K (u - l)⁻¹ fun c hc => hj (l + c⁻¹) (by simp [← hc])
   let Y : Frame k K := ⟨_, D, hD⟩
@@ -47,7 +47,7 @@ theorem choose (cl : CardInjectiveSupportMonomialPrimes) (derivationRatFunc_2 : 
   have hB (c) : c ∈ B ↔ c = 1 ∨ c = 2 ∨ ∃ y : PlaceImpl k K, y.oneLeFinrank 0 X.x ∧ X.K y ≠ 0 ∧ y.val X.x = c := by
     simp only [B, Finset.mem_union, Finset.mem_insert, Finset.mem_singleton, Finset.mem_image, Finset.mem_filter,
       Finsupp.mem_support_iff, or_assoc, and_assoc, and_left_comm]
-  refine ⟨l, l', X, B.card, fun i => B.equivFin.symm i, fromBlocksIdentity.trans (Finset.card_image_le.trans (hasDerivAtEqEta Z hn)),
+  refine ⟨l, l', X, B.card, fun i => B.equivFin.symm i, argumentInProof_473.trans (Finset.card_image_le.trans (hasDerivAtEqEta Z hn)),
     bl'.trans (Finset.card_image_le.trans (hasDerivAtEqEta Y detLaw)), ?_, dX, rfl,
     ⟨Subtype.val_injective.comp B.equivFin.symm.injective,
     ?_, fun y h h' => ⟨B.equivFin ⟨_, (hB _).mpr (.inr (.inr ⟨y, h, h', rfl⟩))⟩, by simp⟩, fun y => ?_⟩,
@@ -119,7 +119,7 @@ theorem hcardHunitMatrixIdentity : SubConditionLiftCondition_2 := by
   have pd := minAnalyticAt.toNatInProof AlgebraicClosureCarrier K
   have fd := minAnalyticAt.form AlgebraicClosureCarrier K
   obtain ⟨hn, genIdentity, j, hj⟩ := minAnalyticAt.finsuppEqAdd AlgebraicClosureCarrier K z G n hz EvalEvalCondition G2 submonoidInProof
-  obtain ⟨l, l', X, s, b, fromBlocksIdentity, bl', bs, dX, hx, hb, hex, hNeInProof⟩ := LamMvPolynomialCondition_2.choose cl o.evalEqPow.heightInProof pd fd hj (hn j)
+  obtain ⟨l, l', X, s, b, argumentInProof_473, bl', bs, dX, hx, hb, hex, hNeInProof⟩ := LamMvPolynomialCondition_2.choose cl o.evalEqPow.heightInProof pd fd hj (hn j)
   replace bs : s ≤ 2 * n ^ 2 + 4 * n + 2 := by omega
   have key (w : ℕ) : ∃ e : Fin (dim g w) → K, w ∈ toNNRealIdentity n₀ n₁ → BijectiveOfRealCondition X w e ∧ ∃ J : Fin (dim g w) → ℕ × ℕ × ℕ,
       (∀ j, J j ≤ (N, N, N) ∧ ((J j).1 : AlgebraicClosureCarrier) ∉ Set.range b) ∧

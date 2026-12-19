@@ -15,12 +15,12 @@ open ArithmeticProofFramework RadialMetricAction BinaryForms
 
 variable {𝔽 : Type} [Field 𝔽] [Infinite 𝔽] {M : FiniteMassSubmoduleSystem.{0} 𝔽}
 
-theorem distLeOne (hM : M.mass = 1) {h : M.F} {dEqAdd R₀ k : ℕ} (hk : 1 ≤ k) (hh : IsIntegerStepWithin h dEqAdd)
-    (hCardLeR : dEqAdd ≤ k * R₀) : dist (roundedTruncation (R₀ + 1) ((k : ℝ≥0)⁻¹ • h)) ((k : ℝ≥0)⁻¹ • h) ≤ 1 := by
+theorem distLeOne (hM : M.mass = 1) {h : M.F} {argumentInProof_457 R₀ k : ℕ} (hk : 1 ≤ k) (hh : IsIntegerStepWithin h argumentInProof_457)
+    (hCardLeR : argumentInProof_457 ≤ k * R₀) : dist (roundedTruncation (R₀ + 1) ((k : ℝ≥0)⁻¹ • h)) ((k : ℝ≥0)⁻¹ • h) ≤ 1 := by
   have hm : totalRank (M.Sub Unit) = 1 := by rw [FiniteMassSubmoduleSystem.matrixEqRange]; exact hM
   have hk0Impl : ((k : ℝ≥0)⁻¹) ≠ 0 := inv_ne_zero (by exact_mod_cast (show k ≠ 0 by omega))
   have hValueEqZero_15 : (0 : ℝ) < k := by exact_mod_cast (show 0 < k by omega)
-  have hMulIdentity_21 : (dEqAdd : ℝ) ≤ k * R₀ := by exact_mod_cast hCardLeR
+  have hMulIdentity_21 : (argumentInProof_457 : ℝ) ≤ k * R₀ := by exact_mod_cast hCardLeR
   have hk1Impl : (1 : ℝ) ≤ k := by exact_mod_cast hk
   have hSupIdentity : ((k : ℝ≥0)⁻¹ • h).truncate ((R₀ + 1 : ℕ) : ℝ≥0) = (k : ℝ≥0)⁻¹ • h := by
     apply L2Filtration.ext

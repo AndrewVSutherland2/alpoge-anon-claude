@@ -23,7 +23,7 @@ private theorem aevalMemAdjoin {σ K : Type} [Field K] [CharZero K] (F : Interme
   | add p q hp hq => rw [map_add]; exact add_mem hp hq
   | mul_X p i hp => rw [map_mul, aeval_X]; exact mul_mem hp (hw i)
 
-private theorem submoduleEqLinearMap {G : ℕ → ℕ} (hG : SizeCalculus.InrInlCarrier G) (hG' : ValuationCondition G) {κ τ Ω₁ : Type} [Fintype κ]
+private theorem submoduleEqLinearMap {G : ℕ → ℕ} (hG : SizeCalculus.InrInlCarrier G) (hG' : IsGrowthFunction G) {κ τ Ω₁ : Type} [Fintype κ]
     [Fintype τ] [Field Ω₁] [CharZero Ω₁] (u : κ → Ω₁) {y : τ → Ω₁} (hy : AlgebraicIndependent ℚ y) {m : ℕ}
     (hcard : Fintype.card κ + Fintype.card τ ≤ m) (hsize : ∀ j, AlgOfSize m y (u j)) :
     ∃ T₀ : Finset κ, AlgebraicIndependent ℚ (fun t : T₀ => u t) ∧
@@ -142,7 +142,7 @@ private theorem aevalIdentity_641 (S : UltrafilterTendstoTendstoCharZero) {g : �
     rw [← hqe a o l, GeneratedCotangent.aevalIdentity_48 θ (q a o l) (Sum.elim u d ∘ f) (by simp [f, hAlgebraMapIdentity_62])]
     rfl
 
-theorem submoduleNeAeva {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : BallEtaleSizedIteratesData G) (S : UltrafilterTendstoTendstoCharZero) {g : ℕ} {θ : S.k}
+theorem submoduleNeAeva {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hT : BallEtaleSizedIteratesData G) (S : UltrafilterTendstoTendstoCharZero) {g : ℕ} {θ : S.k}
     (hS : S.GenCardCondition g θ) {Ω₁ : Type} [Field Ω₁] [CharZero Ω₁] [Algebra S.k Ω₁] [Algebra S.E Ω₁]
     [IsScalarTower S.k S.E Ω₁] {κ τ : Type} [Fintype κ] [Fintype τ] (u : κ → Ω₁) (y : τ → Ω₁)
     (hy : AlgebraicIndependent ℚ y) (m : ℕ) (hgm : g ≤ m) (hcard : Fintype.card κ + Fintype.card τ ≤ m)
@@ -198,10 +198,10 @@ theorem submoduleNeAeva {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : Ball
     rintro _ ⟨D, rfl⟩
     rw [hCombIdentity D]
     exact Submodule.sum_mem _ fun t _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨t, rfl⟩)
-  have hOneLeSz : ∀ j, AlgOfSize (G (G m)) B.y (u j) := fun j => (heightLeFinrank j).mono (hG.valuationStrictBound_2 _).le
+  have hOneLeSz : ∀ j, AlgOfSize (G (G m)) B.y (u j) := fun j => (heightLeFinrank j).mono (hG.lt_apply _).le
   have hAlgOfSizeEqBy_43 : ∀ (t : T₀) j, AlgOfSize (G (G m)) B.y (Dt t (u j)) := by
     intro t j
-    refine ofSymmApply B (G m) ((Dt t).restrictScalars ℚ) (u j) ⟨hT₀.trans (hG.bLePow 1 m), hT₀.trans (hG.bLePow 1 m),
+    refine ofSymmApply B (G m) ((Dt t).restrictScalars ℚ) (u j) ⟨hT₀.trans (hG.le_iterate 1 m), hT₀.trans (hG.le_iterate 1 m),
       fun s => ?_⟩ (heightLeFinrank j)
     have h2 : 2 ≤ G m := (hG.addBound_4 m).trans' (by omega)
     change AlgOfSize (G m) B.y (Dt t (u s))
@@ -222,7 +222,7 @@ theorem submoduleNeAeva {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : Ball
     · have hPb : Bounded (G (G m)) P := hP.mono (by
         have h1 := hG.2 m
         have h2 : (m + 2) ^ 2 ≤ (m + 2) ^ (m + 2) := Nat.pow_le_pow_right (by omega) (by omega)
-        have h3 : G m ≤ G (G m) := (hG.valuationStrictBound_2 _).le
+        have h3 : G m ≤ G (G m) := (hG.lt_apply _).le
         nlinarith)
       rw [hx, Function.iterate_succ_apply', Function.iterate_succ_apply', Function.iterate_one]
       refine (toSInProof B (G (G m)) (κ ⊕ κ)).1 (Sum.elim u fun j => Dt t (u j)) _ (fun i => ?_) ⟨P, 1, hPb, boundedDegreeMvPolynomial_2 _, by simp, by simp⟩
@@ -233,7 +233,7 @@ theorem submoduleNeAeva {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : Ball
   let W : T₀ → Fin (Fintype.card (Fin n × Fin p)) → Ω₁ := fun t k => vec (Dt t) (e' k)
   obtain ⟨q, e, σ, he, hδ, hspImpl⟩ := FiniteOfAlgebraicIndependentOreTheory.coeffConditionMemSubmodule (Submodule.span Ω₁ (Set.range W))
   obtain ⟨-, uniformPoints⟩ := GCondition_5.algOfSizeIdentity hT.1 hG hind (m := G^[3] m) (gen u) W
-    (hT₀.trans (hG.bLePow 3 m)) (fun t k => hW t (e' k)) e σ he hδ hspImpl
+    (hT₀.trans (hG.le_iterate 3 m)) (fun t k => hW t (e' k)) e σ he hδ hspImpl
   let MatrixPderivGtNotAndCases : (Fin (Fintype.card (Fin n × Fin p)) → Ω₁) →ₗ[Ω₁] (Fin n × Fin p → Ω₁) := LinearMap.funLeft Ω₁ Ω₁ e'.symm
   let AddSubgroupEncardCondition : (Fin n × Fin p → Ω₁) →ₗ[Ω₁] (Fin (Fintype.card (Fin n × Fin p)) → Ω₁) := LinearMap.funLeft Ω₁ Ω₁ e'
   have hSubmoduleIdentity_102 : (Submodule.span Ω₁ (Set.range W)).map MatrixPderivGtNotAndCases = Submodule.span Ω₁ (Set.range vec) := by
@@ -255,11 +255,11 @@ theorem submoduleNeAeva {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : Ball
   · obtain ⟨hmem, hs⟩ := uniformPoints s (e'.symm ib)
     rw [← Function.iterate_add_apply] at hs
     obtain ⟨A, B', hA, hB, hB0, hAB⟩ := quotInProof_4 B (G^[3 + 3] m) κ u _
-      ⟨hT₀.trans (hG.bLePow _ m), (Nat.le_of_add_right_le hcard).trans (hG.bLePow _ m),
-        fun j => (heightLeFinrank j).mono (hG.powLeSize (i := 1) (by norm_num) le_rfl)⟩ hs hmem
+      ⟨hT₀.trans (hG.le_iterate _ m), (Nat.le_of_add_right_le hcard).trans (hG.le_iterate _ m),
+        fun j => (heightLeFinrank j).mono (hG.iterate_mono (i := 1) (by norm_num) le_rfl)⟩ hs hmem
     have hb : G (G^[3 + 3] m) ≤ G^[20] m := by
       rw [← Function.iterate_succ_apply' G]
-      exact hG.powLeSize (by norm_num) le_rfl
+      exact hG.iterate_mono (by norm_num) le_rfl
     exact ⟨A, B', hA.mono hb, hB.mono hb, hB0, hAB⟩
 
 end Corollaries.LogCotangent.GPointConditionCondition_3

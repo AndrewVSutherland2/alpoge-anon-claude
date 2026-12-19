@@ -9,7 +9,7 @@ import P.ClassFieldTheory.LSeriesContinuation.NrComplexPlacesIdentity
 import P.ClassFieldTheory.LSeriesContinuation.ContinuousConjIdentity
 import P.ClassFieldTheory.LSeriesContinuation.SummableEqZLattice
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace LSeriesContinuation
 
@@ -51,12 +51,12 @@ private lemma zLatticeEqFractionalIdeal (Λ M : FractionalIdeal (𝓞 K)⁰ K) (
   have hd0Impl : ((Real.sqrt |(discr K : ℝ)| : ℝ) : ℂ) ≠ 0 := by
     refine Complex.ofReal_ne_zero.2 (Real.sqrt_ne_zero'.2 (abs_pos.2 ?_))
     exact_mod_cast discr_ne_zero K
-  have memComplSingletonIff : (((2 : ℝ)⁻¹ ^ nrComplexPlaces K : ℝ) : ℂ) ≠ 0 := by
+  have argumentInProof_436 : (((2 : ℝ)⁻¹ ^ nrComplexPlaces K : ℝ) : ℂ) ≠ 0 := by
     exact Complex.ofReal_ne_zero.2 (pow_ne_zero _ (by norm_num))
   have hcov := mixedEmbedding.covolume_idealLattice (K := K) (Units.mk0 M hM)
   rw [Units.val_mk0, hnorm] at hcov
   rw [hcov]
-  push_cast at memComplSingletonIff ⊢
+  push_cast at argumentInProof_436 ⊢
   field_simp
 
 theorem aevalIdentityEqCard_3 (Λ M : FractionalIdeal (𝓞 K)⁰ K) (hΛ : Λ ≠ 0) (hM : M ≠ 0) (hMBound_11 : M ≤ Λ)
@@ -117,12 +117,12 @@ theorem aevalIdentityEqCard_3 (Λ M : FractionalIdeal (𝓞 K)⁰ K) (hΛ : Λ �
   have hMixedEmbedding : IdealInrInlCondition ≤ addSubgroupSubmodule_4 := fun x hx ↦ hMBound_11 hx
   have hC := AddSubmonoidIsFormCondition.sumEqAddSubgroupOf addSubgroupSubmodule_4 IdealInrInlCondition hMixedEmbedding hfin (fun a ↦ w a * g (mixedEmbedding K a)) hs
   rw [hL, hC]
-  set evalEqFderiv : ℂ := ((ZLattice.covolume (mixedEmbedding.idealLattice K (Units.mk0 M hM)) : ℝ) : ℂ)
+  set argumentInProof_463 : ℂ := ((ZLattice.covolume (mixedEmbedding.idealLattice K (Units.mk0 M hM)) : ℝ) : ℂ)
     with mixedEmbeddingInProof_3
   have hinner : ∀ r : addSubgroupSubmodule_4 ⧸ IdealInrInlCondition.addSubgroupOf addSubgroupSubmodule_4,
       ∑' m : IdealInrInlCondition, w (((Quotient.out r : addSubgroupSubmodule_4) : K) + m) *
           g (mixedEmbedding K (((Quotient.out r : addSubgroupSubmodule_4) : K) + m)) =
-        ∑' b : hspanLinearMap (M : Set K), w ((Quotient.out r : addSubgroupSubmodule_4) : K) * evalEqFderiv⁻¹ *
+        ∑' b : hspanLinearMap (M : Set K), w ((Quotient.out r : addSubgroupSubmodule_4) : K) * argumentInProof_463⁻¹ *
           (AddSubmonoidIsFormCondition.expConjIdentity K g (mixedEmbedding K b) *
             exp (((2 * Real.pi *
               ((Algebra.trace ℚ K (((Quotient.out r : addSubgroupSubmodule_4) : K) * b) : ℚ) : ℝ) : ℝ) : ℂ) * I)) := by
@@ -141,7 +141,7 @@ theorem aevalIdentityEqCard_3 (Λ M : FractionalIdeal (𝓞 K)⁰ K) (hΛ : Λ �
   refine (finsum_congr hinner).trans ?_
   let _ : Fintype (addSubgroupSubmodule_4 ⧸ IdealInrInlCondition.addSubgroupOf addSubgroupSubmodule_4) := Fintype.ofFinite _
   have hsbImpl : ∀ r ∈ (Finset.univ : Finset (addSubgroupSubmodule_4 ⧸ IdealInrInlCondition.addSubgroupOf addSubgroupSubmodule_4)),
-      Summable fun b : hspanLinearMap (M : Set K) ↦ w ((Quotient.out r : addSubgroupSubmodule_4) : K) * evalEqFderiv⁻¹ *
+      Summable fun b : hspanLinearMap (M : Set K) ↦ w ((Quotient.out r : addSubgroupSubmodule_4) : K) * argumentInProof_463⁻¹ *
           (AddSubmonoidIsFormCondition.expConjIdentity K g (mixedEmbedding K b) *
             exp (((2 * Real.pi *
               ((Algebra.trace ℚ K (((Quotient.out r : addSubgroupSubmodule_4) : K) * b) : ℚ) : ℝ) : ℝ) : ℂ) * I)) := by
@@ -151,7 +151,7 @@ theorem aevalIdentityEqCard_3 (Λ M : FractionalIdeal (𝓞 K)⁰ K) (hΛ : Λ �
         ((Algebra.trace ℚ K (((Quotient.out r : addSubgroupSubmodule_4) : K) * b) : ℚ) : ℝ) : ℝ) : ℂ) * I)) 1
       (P M hM 0).2.1 (fun b ↦ (Complex.norm_exp_ofReal_mul_I _).le)).mul_left _
   rw [finsum_eq_sum_of_fintype, ← Summable.tsum_finsetSum hsbImpl]
-  have key : evalEqFderiv⁻¹ * κ = (-I) ^ A.card /
+  have key : argumentInProof_463⁻¹ * κ = (-I) ^ A.card /
       (((FractionalIdeal.absNorm (Λ : FractionalIdeal (𝓞 K)⁰ K) : ℚ) : ℂ) *
         ((Real.sqrt |(discr K : ℝ)| : ℝ) : ℂ)) * (F : ℂ) *
       ((Nat.card (addSubgroupSubmodule_4 ⧸ IdealInrInlCondition.addSubgroupOf addSubgroupSubmodule_4) : ℕ) : ℂ)⁻¹ := by
@@ -174,4 +174,4 @@ theorem aevalIdentityEqCard_3 (Λ M : FractionalIdeal (𝓞 K)⁰ K) (hΛ : Λ �
 
 end LSeriesContinuation
 
-end DeductionImpl
+end ClassFieldTheory

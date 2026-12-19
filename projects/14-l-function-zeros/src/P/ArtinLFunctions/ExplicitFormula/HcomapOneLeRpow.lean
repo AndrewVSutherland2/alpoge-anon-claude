@@ -20,7 +20,7 @@ theorem hcomapOneLeRpow (hsh : ZeroFreeHalfPlane.PrimeCondition_3 sh) (hD : None
   obtain ⟨C1, hcomapImpl⟩ := hLeHasSum hsh K0
   obtain ⟨C2Impl, submoduleMatrix_8⟩ := D.hLeCardCoef
   refine ⟨120 * |C1| + |C2Impl| + 1, fun σ ξ hξ => ?_⟩
-  have hValueNeZero_17 : 0 < ξ := by linarith
+  have argumentInProof_430 : 0 < ξ := by linarith
   set h : ℝ := ξ ^ (17 / 20 : ℝ) with hHEqSum
   have dirInProof_14 : 1 ≤ h := Real.one_le_rpow hξ (by norm_num)
   have hh : 0 < h := by linarith
@@ -29,15 +29,15 @@ theorem hcomapOneLeRpow (hsh : ZeroFreeHalfPlane.PrimeCondition_3 sh) (hD : None
       _ = ξ := Real.rpow_one ξ
   set z : ℂ := 1 / (2 * Real.pi) * ∫ t : ℝ, D.cardCoef σ ξ h (2 + t * I) with hz
   set J : ℂ := 1 / (2 * Real.pi) * ∫ t : ℝ, D.cardCoef σ ξ h (3 / 5 + t * I) with hJImpl
-  have hP := D.hasSumGtIntegral hsh σ hValueNeZero_17 hh
+  have hP := D.hasSumGtIntegral hsh σ argumentInProof_430 hh
   have hP' : HasSum (fun pj : ℕ × ℕ => primeLog_2 sh σ pj * maxMin_10 ξ h ((pj.1 : ℝ) ^ pj.2))
       z.re := by
     have := Complex.reCLM.hasSum hP
     simp only [Complex.reCLM_apply, Complex.ofReal_re] at this
     exact this
-  have hzJ : z = artinLSeries_17 ξ h 1 / Fintype.card G + J := D.cardCoefEqCard σ hValueNeZero_17 hh
+  have hzJ : z = rampWeightMellin ξ h 1 / Fintype.card G + J := D.cardCoefEqCard σ argumentInProof_430 hh
   have hCardIdentity_37 : z.re = (ξ + h / 2) / Fintype.card G + J.re := by
-    have e : artinLSeries_17 ξ h 1 / (Fintype.card G : ℂ) =
+    have e : rampWeightMellin ξ h 1 / (Fintype.card G : ℂ) =
         (((ξ + h / 2) / Fintype.card G : ℝ) : ℂ) := by
       rw [addIdentity_539 hh.ne']
       push_cast
@@ -46,13 +46,13 @@ theorem hcomapOneLeRpow (hsh : ZeroFreeHalfPlane.PrimeCondition_3 sh) (hD : None
   have hc := hcomapImpl σ ξ h z.re hξ hh hHBound_3 hP'
   have hl := submoduleMatrix_8 σ ξ h hξ hh hHBound_3
   have hG : (1 : ℝ) ≤ Fintype.card G := by exact_mod_cast Fintype.card_pos
-  have h5 : 0 ≤ ξ ^ (1 / 20 : ℝ) := Real.rpow_nonneg hValueNeZero_17.le _
-  have differentiableOnEqExp : Real.log (2 + ξ) ≤ 60 * ξ ^ (1 / 20 : ℝ) := by
+  have h5 : 0 ≤ ξ ^ (1 / 20 : ℝ) := Real.rpow_nonneg argumentInProof_430.le _
+  have argumentInProof_397 : Real.log (2 + ξ) ≤ 60 * ξ ^ (1 / 20 : ℝ) := by
     have h1 := Real.log_le_rpow_div (by linarith : (0 : ℝ) ≤ 2 + ξ) (by norm_num : (0 : ℝ) < 1 / 20)
     have h2 : (2 + ξ) ^ (1 / 20 : ℝ) ≤ (3 * ξ) ^ (1 / 20 : ℝ) :=
       Real.rpow_le_rpow (by linarith) (by linarith) (by norm_num)
     have h3 : (3 * ξ) ^ (1 / 20 : ℝ) = (3 : ℝ) ^ (1 / 20 : ℝ) * ξ ^ (1 / 20 : ℝ) :=
-      Real.mul_rpow (by norm_num) hValueNeZero_17.le
+      Real.mul_rpow (by norm_num) argumentInProof_430.le
     have h4 : (3 : ℝ) ^ (1 / 20 : ℝ) ≤ 3 := by
       calc (3 : ℝ) ^ (1 / 20 : ℝ) ≤ 3 ^ (1 : ℝ) :=
             Real.rpow_le_rpow_of_exponent_le (by norm_num) (by norm_num)
@@ -65,15 +65,15 @@ theorem hcomapOneLeRpow (hsh : ZeroFreeHalfPlane.PrimeCondition_3 sh) (hD : None
           rw [h3, h6Impl]
           nlinarith [mul_le_mul_of_nonneg_right h4 h5]
   have e1 : h * ξ ^ (1 / 20 : ℝ) = ξ ^ (9 / 10 : ℝ) := by
-    rw [hHEqSum, ← Real.rpow_add hValueNeZero_17]
+    rw [hHEqSum, ← Real.rpow_add argumentInProof_430]
     norm_num
   have e2 : ξ ^ (8 / 5 : ℝ) / h = ξ ^ (3 / 4 : ℝ) := by
-    rw [hHEqSum, ← Real.rpow_sub hValueNeZero_17]
+    rw [hHEqSum, ← Real.rpow_sub argumentInProof_430]
     norm_num
   have e3Impl : ξ ^ (3 / 4 : ℝ) ≤ ξ ^ (9 / 10 : ℝ) :=
     Real.rpow_le_rpow_of_exponent_le hξ (by norm_num)
   have e4 : h ≤ ξ ^ (9 / 10 : ℝ) := Real.rpow_le_rpow_of_exponent_le hξ (by norm_num)
-  have hX : 0 ≤ ξ ^ (8 / 5 : ℝ) := Real.rpow_nonneg hValueNeZero_17.le _
+  have hX : 0 ≤ ξ ^ (8 / 5 : ℝ) := Real.rpow_nonneg argumentInProof_430.le _
   have hLogNonneg : 0 ≤ Real.log (2 + ξ) := Real.log_nonneg (by linarith)
   have b1Impl : |iicPrime sh K0 σ ξ - z.re| ≤ 120 * |C1| * ξ ^ (9 / 10 : ℝ) := by
     calc |iicPrime sh K0 σ ξ - z.re| ≤ C1 * (h + 1) * Real.log (2 + ξ) := hc

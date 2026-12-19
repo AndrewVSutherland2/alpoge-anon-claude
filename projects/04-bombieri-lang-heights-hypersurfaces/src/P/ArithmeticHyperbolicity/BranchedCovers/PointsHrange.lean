@@ -1,4 +1,4 @@
-import P.ArithmeticHyperbolicity.BranchedCovers.Algebraic
+import P.ArithmeticHyperbolicity.BranchedCovers.BranchedCoverInputs
 
 noncomputable section
 
@@ -118,7 +118,7 @@ private lemma powIdentity_675 {R : Subalgebra k K} (φ : MvPolynomialAevalCondit
 end Lemmas
 
 theorem pointsHrange : SubalgebraConditionCondition_18 := by
-  intro rankLePow toSubringLocalRing points k K _ _ _ _ n ξ t Δ Z hZImpl Ω mvPowerSeriesPderiv h hmodImpl hNeInProof
+  intro argumentInProof_502 toSubringLocalRing points k K _ _ _ _ n ξ t Δ Z hZImpl Ω mvPowerSeriesPderiv h hmodImpl hNeInProof
   obtain ⟨hembImpl, hrange, hΔ, hvalImpl, logHeightLeFinrank⟩ := points k K n ξ t Δ Z hZImpl
   obtain ⟨φ₀, hHrange_6, hφ₀⟩ := hNeInProof
   have : Nonempty (MvPolynomialAevalCondition (subalgebraInProof_43 ξ t Δ)) := ⟨φ₀⟩
@@ -135,7 +135,7 @@ theorem pointsHrange : SubalgebraConditionCondition_18 := by
     rw [polynomialEqMvPolynomial_2] at h1
     rw [h1, hdisc]
     simp [derivationInProof_2, polynomialMvPolynomial_8, e]
-  obtain ⟨e₀, he₀⟩ := rankLePow n Z
+  obtain ⟨e₀, he₀⟩ := argumentInProof_502 n Z
   obtain ⟨t2SpaceInProof_4, a, C, hC⟩ := hmodImpl
   set H₀ : MvPolynomialAevalCondition (subalgebraInProof_43 ξ t Δ) → ℂ := fun φ => MvPolynomial.eval (e φ).1 Z.metricStrictBound ^ a * h φ with memSpanPair
   set H : Space n × ℂ → ℂ := fun p => Ω.indicator H₀ (Function.invFun e p) with hH

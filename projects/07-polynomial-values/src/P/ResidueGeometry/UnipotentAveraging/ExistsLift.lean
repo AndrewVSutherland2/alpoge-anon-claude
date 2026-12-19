@@ -73,11 +73,11 @@ theorem matrixLabLePow (hξ : StepCondition ξ (r * ϑ)) (σ : Fin (2 * r) → �
   have h₀ : (0 : ℝ) ≤ r * ϑ := by positivity
   have idealEqLog := rBound_6 L.hOneIdentity_3 h₀ hξ
   have mean := (abs_le.1 ((rBound_5 L.hOneIdentity_3 ξ).trans idealEqLog)).1
-  have algebraMapIff := sum_le_card_nsmul univ (fun v => conePairing (L2Filtration.ofLatticeElement (lab ϑ r z σ v)) (L.evalIdentity_14 (ν (σ v)) ξ)) (r * ϑ)
+  have argumentInProof_450 := sum_le_card_nsmul univ (fun v => conePairing (L2Filtration.ofLatticeElement (lab ϑ r z σ v)) (L.evalIdentity_14 (ν (σ v)) ξ)) (r * ϑ)
     fun v _ => (le_abs_self _).trans ((mulLeOfLeOneLeftOneBoundLe hm _ _).trans ((L.evalIdentityIdentity_11 _ ξ).trans_le idealEqLog))
-  rw [card_fin, nsmul_eq_mul] at algebraMapIff
-  push_cast at algebraMapIff
-  have h₁ := mul_le_mul_of_nonneg_left ((sub_le_self _ (L.stepSub_2 ξ).toReal_nonneg).trans algebraMapIff) ϑ.coe_nonneg
+  rw [card_fin, nsmul_eq_mul] at argumentInProof_450
+  push_cast at argumentInProof_450
+  have h₁ := mul_le_mul_of_nonneg_left ((sub_le_self _ (L.stepSub_2 ξ).toReal_nonneg).trans argumentInProof_450) ϑ.coe_nonneg
   have h₂ := mul_le_mul_of_nonneg_left mean h₀
   rw [matrixLab]
   linarith
@@ -113,7 +113,7 @@ theorem distLeErr_2 (hValuePos_4 : 0 < ϑ) (hν : UnivFilterCondition ν π) (h�
       (𝔼 σ, err σ) ≤ 4 * r * ϑ ^ 2 + 14 * r ^ 4 * π * ϑ ^ 2 ∧
       ∀ σ, Function.Injective (ν ∘ σ) → ∀ s, dist (injectiveData hM ν ϑ r z σ s) (L.evalIdentity_14 s ξ) ^ 2 ≤ err σ := by
   have range := rangeCoeNonneg hValuePos_4 hν hπ (fun i => (hz i).2) hξ
-  have isOpenMemTarget : ∀ σ, Function.Injective (ν ∘ σ) → ∀ s, dist (injectiveData hM ν ϑ r z σ s) (L.evalIdentity_14 s ξ) ^ 2 ≤
+  have argumentInProof_479 : ∀ σ, Function.Injective (ν ∘ σ) → ∀ s, dist (injectiveData hM ν ϑ r z σ s) (L.evalIdentity_14 s ξ) ^ 2 ≤
       integralIdentityCoeffIdentity hM ν ϑ r z σ + radius ξ ^ 2 - matrixLab L ν ϑ r z ξ σ := fun σ h s => by
     obtain ⟨Ξ, ev, powerSeriesCoeff_13⟩ := distLeMatrixLab hξ range h
     rw [← ev]
@@ -121,7 +121,7 @@ theorem distLeErr_2 (hValuePos_4 : 0 < ϑ) (hν : UnivFilterCondition ν π) (h�
   refine ⟨fun σ => integralIdentityCoeffIdentity hM ν ϑ r z σ + radius ξ ^ 2 - matrixLab L ν ϑ r z ξ σ + 3 * (r * ϑ) ^ 2 * supportLeLog ν σ,
     fun σ => ?_, ?_, fun σ h s => ?_⟩
   · by_cases h : Function.Injective (ν ∘ σ)
-    · simpa [supportLeLog, h] using (sq_nonneg _).trans (isOpenMemTarget σ h 0)
+    · simpa [supportLeLog, h] using (sq_nonneg _).trans (argumentInProof_479 σ h 0)
     · have := matrixLabLePow (ν := ν) (z := z) range σ
       simp only [supportLeLog, h, ite_false, valueEqZero_227 hM h]
       linarith [sq_nonneg (radius ξ)]
@@ -130,6 +130,6 @@ theorem distLeErr_2 (hValuePos_4 : 0 < ϑ) (hν : UnivFilterCondition ν π) (h�
     have h₁ := powBoundInProof_164 hM hValuePos_4 hν hz
     have h₂ := mul_le_mul_of_nonneg_left (powBoundInProof_139 (r := r) hν) (show (0 : ℝ) ≤ 3 * (r * ϑ) ^ 2 by positivity)
     linarith
-  · simpa [supportLeLog, h] using isOpenMemTarget σ h s
+  · simpa [supportLeLog, h] using argumentInProof_479 σ h s
 
 end ArithmeticProofFramework.ResidueGeometry.ExpectSumCommExpectConstTheory

@@ -10,7 +10,7 @@ public import P.WittLinearExtension.ModuleRealization.DisjointElimBind
 public import P.WittLinearExtension.ModuleRealization.LamAevalIdentity
 public import P.WittLinearExtension.ModuleRealization.LamHa
 public import P.WittLinearExtension.ModuleRealization.SupportToList
-public import P.WittLinearExtension.ModuleRealization.AddSubmonoidSubmoduleSubfield
+public import P.WittLinearExtension.ModuleRealization.TorPathProd
 public import P.WittLinearExtension.ModuleRealization.LimLam2
 public import P.WittLinearExtension.ModuleRealization.LamInlInr
 public import P.WittLinearExtension.ModuleRealization.IsAlgClosedCharZeroConditionLemmas

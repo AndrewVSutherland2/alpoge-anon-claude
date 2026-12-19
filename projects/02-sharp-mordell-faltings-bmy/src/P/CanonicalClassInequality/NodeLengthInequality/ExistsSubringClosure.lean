@@ -123,7 +123,7 @@ theorem spanCondition_5 : SpanCondition_9 := by
       rw [topIdentity_4] at isOpenInProof_33 hTopInProof_55
       obtain ⟨R, hR⟩ := (hSp β).1
       have placeCondition_2 : ∀ z, z ∈ M.idealMvPowerSeries β ↔ z ∈ R := fun z => by rw [← hR]; rfl
-      have lamTop := hF.jumpImpl β j
+      have lamTop := hF.lam_jump β j
       unfold existsSubringClosure
       rw [S.hTopIdentity]
       by_cases hc : (β ∈ P ∨ S.topInProof β ∈ P) ∧ j = io β
@@ -159,7 +159,7 @@ theorem spanCondition_5 : SpanCondition_9 := by
       have second : ∀ β, M.v β.1 (matrixLog M P (S.topInProof β) * ((lam (S.topInProof β) j - f j) / M.gen E.X (S.topInProof β))) ≤ 1 := by
         intro β
         by_cases hn : β ∈ S.rangeBound
-        · have lamTop := hF.jumpImpl β j
+        · have lamTop := hF.lam_jump β j
           rw [(setInProof_4 β hn).1]
           by_cases hc : (β ∈ P ∨ S.topInProof β ∈ P) ∧ j = io β
           · rw [ite_eq_left hc] at lamTop

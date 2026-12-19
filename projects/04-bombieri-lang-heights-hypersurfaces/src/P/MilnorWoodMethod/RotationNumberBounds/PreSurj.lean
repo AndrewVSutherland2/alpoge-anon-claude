@@ -20,7 +20,7 @@ theorem preSurj : TopologicalSpaceMulActionCondition_6 := by
     calc Real.exp w.re < Real.exp (Real.log r) := Real.exp_lt_exp.mpr hw
       _ = r := Real.exp_log hr
   have hNeInProof : ∀ s ∈ ball (0 : ℂ) r \ {0}, s ≠ 0 := fun s hs => by simpa using hs.2
-  have differentiableOnEqExp : ∀ s ∈ ball (0 : ℂ) r \ {0}, log s ∈ H := by
+  have argumentInProof_397 : ∀ s ∈ ball (0 : ℂ) r \ {0}, log s ∈ H := by
     intro s hs
     have h := hs.1
     rw [mem_ball_zero_iff] at h
@@ -30,10 +30,10 @@ theorem preSurj : TopologicalSpaceMulActionCondition_6 := by
   have hmem : ((Real.log r - 1 : ℝ) : ℂ) ∈ H := by simp [hH]
   have : ContractibleSpace H := (convex_halfSpace_re_lt (Real.log r)).contractibleSpace ⟨_, hmem⟩
   have : LocallyPathConnectedSpace H := hIsOpenEqIsOpenLt_2.locallyPathConnectedSpace
-  have evalEqFderiv : IsCoveringMap p := isCoveringMap_iff_isCoveringMapOn_univ.mpr hP.covering
+  have argumentInProof_463 : IsCoveringMap p := isCoveringMap_iff_isCoveringMapOn_univ.mpr hP.covering
   let f : C(H, X) := ⟨fun w => σ (exp w),
     hσ.comp_continuous (continuous_exp.comp continuous_subtype_val) fun w => hexpImpl w w.2⟩
-  obtain ⟨F, ⟨-, hF⟩, -⟩ := evalEqFderiv.existsUnique_continuousMap_lifts f ⟨_, hmem⟩ (pre _) (hpre _)
+  obtain ⟨F, ⟨-, hF⟩, -⟩ := argumentInProof_463.existsUnique_continuousMap_lifts f ⟨_, hmem⟩ (pre _) (hpre _)
   have hContinuousIdentity : ∀ w : H, p (F w) = σ (exp w) := fun w => congr_fun hF w
   have hT : ∀ w ∈ H, w + 2 * Real.pi * I ∈ H := fun w hw => by simpa [hH] using hw
   let T : H → H := fun w => ⟨w + 2 * Real.pi * I, hT w w.2⟩
@@ -43,7 +43,7 @@ theorem preSurj : TopologicalSpaceMulActionCondition_6 := by
     exact congrArg σ (exp_periodic w.1)
   obtain ⟨g, hg, -⟩ := hP.trans (F ⟨_, hmem⟩) (F (T ⟨_, hmem⟩)) (mem_univ _) (hPowEqPolynomial _)
   have hshift : ∀ w, F (T w) = g • F w := by
-    have := evalEqFderiv.eq_of_comp_eq (F.continuous.comp isPreconnectedInProof_12) ((hP.cont g).comp F.continuous)
+    have := argumentInProof_463.eq_of_comp_eq (F.continuous.comp isPreconnectedInProof_12) ((hP.cont g).comp F.continuous)
       (funext fun w => by simp only [Function.comp_apply, hP.inv, hPowEqPolynomial]) ⟨_, hmem⟩ hg.symm
     exact fun w => congr_fun this w
   obtain ⟨ρ, hNatAbsEqBy, kInProof, hρr⟩ := (hC.and (Ioo_mem_nhdsGT hr)).exists
@@ -95,7 +95,7 @@ theorem preSurj : TopologicalSpaceMulActionCondition_6 := by
       ext s
       constructor
       · rintro ⟨hs, hst⟩
-        refine ⟨log s, ⟨differentiableOnEqExp s hs, ?_⟩, exp_log (hNeInProof s hs)⟩
+        refine ⟨log s, ⟨argumentInProof_397 s hs, ?_⟩, exp_log (hNeInProof s hs)⟩
         show derivationAlgebraicClosure_2 (log s) ∈ t
         rw [← hτ s hs]
         exact hst
@@ -107,7 +107,7 @@ theorem preSurj : TopologicalSpaceMulActionCondition_6 := by
     rw [this]
     exact isOpenMap_exp _ ((continuousOn_open_iff hIsOpenEqIsOpenLt_2).mp hContinuousOnEqBy_7 t ht)
   · by_cases hs : s ∈ ball (0 : ℂ) r \ {0}
-    · rw [hτ s hs, hDiteEqLeftIdentity _ (differentiableOnEqExp s hs), hContinuousIdentity]
+    · rw [hτ s hs, hDiteEqLeftIdentity _ (argumentInProof_397 s hs), hContinuousIdentity]
       exact congrArg σ (exp_log (hNeInProof s hs))
     · simp only [τ, ite_eq_right hs, hpre]
 

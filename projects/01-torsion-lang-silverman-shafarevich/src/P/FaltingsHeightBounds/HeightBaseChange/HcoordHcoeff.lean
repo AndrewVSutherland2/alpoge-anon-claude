@@ -1,4 +1,4 @@
-import P.FaltingsHeightBounds.ThetaMapInjectivity.MatrixSiegelCondition
+import P.FaltingsHeightBounds.ThetaMapInjectivity.ThetaRelationDescent
 import P.EffectiveAbelianVarieties.HermiteReduction.ValuePos
 import P.FaltingsHeightBounds.TopFormNormBounds.LogHquotCIdentity
 import P.FaltingsHeightBounds.ThetaMapInjectivity.HprimeHcone
@@ -34,13 +34,13 @@ theorem hcoordHcoeff_15 : NumberFieldIsCompositumCondition_2 :=
     (hmEReal hcoordHcoeff hfHeightOneSpectrum)
 
 theorem hcoordHcoeff_13 (hP : ArithmeticAbelianHeightsCondition_21)
-    (hT : MatrixSiegelCondition_19) : MatrixSiegelCondition_87 :=
+    (hT : TwistedThetaRelationIdealPrime) : ThetaModelHeightLeThetaNullHeight :=
   logHquotCIdentity (mulPosDvd_4 hP) (hprimeHcone hT)
     hcoordHcoeff_15
 
 
 open MvPolynomial IsDedekindDomain NumberField MeasureTheory Module in
-theorem mulPosDvdMulRight_6 (hIn : ArithmeticAbelianHeightsCondition_22) (hNZ : MatrixSiegelCondition_11)
+theorem mulPosDvdMulRight_6 (hIn : ArithmeticAbelianHeightsCondition_22) (hNZ : ThetaNotIdenticallyZero)
     (hclosedInProof_2 : NumberFieldMvPolynomialCondition_76) (extInProof_25 : DifferentiableIsCompactCondition)
     (hclosedInProof_14 : NumberFieldMvPolynomialCondition_77) (hclosedInProof_10 : ArithmeticAbelianHeightsCondition_79)
     (hclosedInProof_8 : ArithmeticAbelianHeightsCondition_83) (hGE : NumberFieldHeightOneSpectrum_9) (hclosedInProof_7 : NumberFieldHeightOneSpectrum_10)
@@ -48,8 +48,8 @@ theorem mulPosDvdMulRight_6 (hIn : ArithmeticAbelianHeightsCondition_22) (hNZ : 
     (hclosedInProof_12 : NumberFieldTopFormModelCondition_4) (hclosedInProof_13 : ArithmeticAbelianHeightsCondition_85) (logSc : NumberFieldTopFormModelCondition_8)
     (hclosedInProof_9 : NumberFieldMvPolynomialCondition_74) (injectiveAlgebraMap_27 : MvPolynomialMatrixCondition_5) (hclosedInProof_5 : MatrixENNRealCondition)
     (hclosedInProof : NumberFieldTopFormModelCondition_13) (hclosedInProof_3 : MatrixNumberFieldCondition_2) (logDiscr_22 : NumberFieldHeightCondition_3)
-    (hAlg : ∀ (g M : ℕ) (hM : 0 < M), factorialInProof_23 g ∣ M → MatrixSiegelCondition_14 g M hM)
-    (hBC : NumberFieldIsCompositumCondition_2) : MatrixSiegelCondition_87 := by
+    (hAlg : ∀ (g M : ℕ) (hM : 0 < M), factorialInProof_23 g ∣ M → BaseAlgClosedInThetaField g M hM)
+    (hBC : NumberFieldIsCompositumCondition_2) : ThetaModelHeightLeThetaNullHeight := by
   intro g
   obtain ⟨M₁, hM₁, h₁⟩ := topFormModelDistinct hIn hNZ hclosedInProof_2 (hclosedInProof_10 extInProof_25 hclosedInProof_14) hclosedInProof_8 hGE hclosedInProof_7
     hLF hclosedInProof_4 hclosedInProof_12 hclosedInProof_13 logSc hclosedInProof_9 injectiveAlgebraMap_27 hclosedInProof_5 g
@@ -89,8 +89,8 @@ theorem mulPosDvdMulRight_6 (hIn : ArithmeticAbelianHeightsCondition_22) (hNZ : 
   ring
 
 theorem hformDifferentiableHquotCIdentity_2 (hIn : ArithmeticAbelianHeightsCondition_22)
-    (hAlg : ∀ (g M : ℕ) (hM : 0 < M), factorialInProof_23 g ∣ M → MatrixSiegelCondition_14 g M hM)
-    (hBC : NumberFieldIsCompositumCondition_2) : MatrixSiegelCondition_87 :=
+    (hAlg : ∀ (g M : ℕ) (hM : 0 < M), factorialInProof_23 g ∣ M → BaseAlgClosedInThetaField g M hM)
+    (hBC : NumberFieldIsCompositumCondition_2) : ThetaModelHeightLeThetaNullHeight :=
   mulPosDvdMulRight_6 hIn lamBoundAlgebraMap hformDifferentiable
     hagreeEqOn intermediateFieldDifferentiable
     hquotCIdentity charZeroIntermediateField
@@ -107,7 +107,7 @@ theorem hformDifferentiableHquotCIdentity_2 (hIn : ArithmeticAbelianHeightsCondi
     logHeightEqLogMulHeightLogPow hAlg hBC
 
 theorem hcoordHcoeff_8 (hP : ArithmeticAbelianHeightsCondition_21)
-    (hAC : ArithmeticAbelianHeightsCondition_172) : MatrixSiegelCondition_87 :=
+    (hAC : ArithmeticAbelianHeightsCondition_172) : ThetaModelHeightLeThetaNullHeight :=
   hformDifferentiableHquotCIdentity_2 (mulPosDvd_4 hP)
     (fun g M hM hd => hAC g M hM (arithmeticAbelianHeights_21 hM hd)) hcoordHcoeff_15
 

@@ -110,7 +110,7 @@ theorem aevalIff_8 {γ : ℂ → FlipCondition D.n ℂ} (g0Impl : γ 0 = 1) (ga 
   · obtain ⟨x', o, r1, r2⟩ := r (mulAssocMulNonsingInvCancelLeft (mulAssocMulNonsingInvCancelLeft N.AddEqOfEqSubTransposePowTheory.mulOneOneMulVec (ga s)) c1)
     rw [one_mul] at r1
     exact ⟨x', o, (dDvdT ch auImpl hx (ga s)).2 r1, r2⟩
-theorem arithmeticActionImpl (hx : x ∈ D.X) (a : IsUnitCondition D G) (t : ComapIdentitySubmoduleCondition D G x y) : ∃ ψ : MatrixMvPolynomialCondition D.n ℂ → MatrixMvPolynomialCondition D.n ℂ, AnalyticAt ℂ ψ (D.co D.y₀ x) ∧
+theorem exists_analyticAt_chart_map (hx : x ∈ D.X) (a : IsUnitCondition D G) (t : ComapIdentitySubmoduleCondition D G x y) : ∃ ψ : MatrixMvPolynomialCondition D.n ℂ → MatrixMvPolynomialCondition D.n ℂ, AnalyticAt ℂ ψ (D.co D.y₀ x) ∧
     (∀ O ∈ 𝓝[D.X] y, ∀ᶠ x' in 𝓝[D.X] x, ∃ y' ∈ O, ComapIdentitySubmoduleCondition D G x' y' ∧ D.co D.y₀ y' = ψ (D.co D.y₀ x')) ∧ ∀ Z,
       fderiv ℂ ψ (D.co D.y₀ x) (V D Z (D.co D.y₀ x)) = V D (G *ᵥ Z) (D.co D.y₀ y) ∧
       fderiv ℂ (fun ξ => D.castGt (G * D.e2 ξ) D.y₀) (D.co D.y₀ x) (V D Z (D.co D.y₀ x)) =

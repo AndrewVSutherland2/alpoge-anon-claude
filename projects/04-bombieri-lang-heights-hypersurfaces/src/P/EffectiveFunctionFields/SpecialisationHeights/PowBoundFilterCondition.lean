@@ -23,12 +23,12 @@ private lemma filterCondition_11 {n : ℕ} {X : submoduleInProof_4 n} {E : Type}
     (hz : X.FilterCondition z e') : X.FilterCondition z e :=
   fun f hf => hz f (algOfSize_4 h hf)
 
-private lemma mulLePow_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b ≤ G b :=
+private lemma mulLePow_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b :=
   calc b ≤ b + 2 := by omega
     _ ≤ (b + 2) ^ (b + 2) := Nat.le_self_pow (by omega) _
     _ ≤ G b := hG.2 b
 
-private lemma powBoundInProof_6 {G : ℕ → ℕ} (hG : ValuationCondition G) {i j : ℕ} (h : i ≤ j) (b : ℕ) : G^[i] b ≤ G^[j] b :=
+private lemma powBoundInProof_6 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j : ℕ} (h : i ≤ j) (b : ℕ) : G^[i] b ≤ G^[j] b :=
   Function.monotone_iterate_of_id_le (mulLePow_3 hG) h b
 
 private lemma oneBound_13 {E : Type} [Field E] [NumberField E] (v : FinitePlace E) (k : ℕ) :
@@ -55,7 +55,7 @@ private lemma FieldPointAbsoluteValueStrictData.algebraMapInProof_2 {K F : Type}
   simp only [hx, hy, z.A.mul_mem hx hy, ↓reduceDIte]
   exact map_mul z.φ ⟨x, hx⟩ ⟨y, hy⟩
 
-private lemma algOfSizeENNReal {G : ℕ → ℕ} (hG : ValuationCondition G) (hS : SizeCalculus.ModelCondition G) {n : ℕ} (X : submoduleInProof_4 n) {g : ℕ}
+private lemma algOfSizeENNReal {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hS : SizeCalculus.ModelCondition G) {n : ℕ} (X : submoduleInProof_4 n) {g : ℕ}
     (hn : n ≤ g) {u : Fin n → X.K} (hu : ∀ l, AlgOfSize g X.τ (u l)) :
     AlgOfSize (G^[4] g) X.τ (eNNReal_2 X.D u) := by
   obtain ⟨phiInProof_4, hR, -, -, -, -, -, hD, -⟩ := hS

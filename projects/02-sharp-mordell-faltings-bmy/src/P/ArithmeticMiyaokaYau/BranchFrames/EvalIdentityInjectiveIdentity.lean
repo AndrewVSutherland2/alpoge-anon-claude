@@ -4,7 +4,7 @@ import P.ArithmeticMiyaokaYau.BranchFrames.SubmoduleSpan
 
 noncomputable section
 
-namespace Arithmetic.Parshin.DataImpl
+namespace Arithmetic.Parshin.BranchFrames
 
 open Module FunctionFieldCurves IntermediateField SpecialisationHeights UnivFilterCondition Filter DynamicalSetting Val
 open scoped Classical NNReal
@@ -49,4 +49,4 @@ theorem evalIdentityInjectiveIdentity : PointsFrameConditionCondition := by
   simp only [Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at h7
   exact le_of_mul_le_mul_left (by linarith) hE
 
-end Arithmetic.Parshin.DataImpl
+end Arithmetic.Parshin.BranchFrames

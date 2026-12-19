@@ -50,7 +50,7 @@ theorem maxIdentity_21 {x y : ℝ≥0} (hx : 0 < x) (hy : 0 < y) : logLeNatAbs (
   · rw [sup_eq_right.mpr h, min_eq_right (negLeNegIffLogLeLogLe hx h)]
   · rw [sup_eq_left.mpr h, min_eq_left (negLeNegIffLogLeLogLe hy h)]
 
-theorem univGt_10 {t : Ω} (aevalEqZero : BothOffVData L t) {ι : Type} [Fintype ι] (a : ι → Ω) :
+theorem univGt_10 {t : Ω} (argumentInProof_447 : BothOffVData L t) {ι : Type} [Fintype ι] (a : ι → Ω) :
     SubmoduleColIdentityCondition (fun b : FieldPointAbsoluteValueStrictData L t => logLeNatAbs (Finset.univ.sup fun i => b.1 (a i))) := by
   have key : ∀ A : Finset Ω, 0 ∉ A → SubmoduleColIdentityCondition (fun b : FieldPointAbsoluteValueStrictData L t => logLeNatAbs (A.sup b.1)) := by
     intro A
@@ -63,7 +63,7 @@ theorem univGt_10 {t : Ω} (aevalEqZero : BothOffVData L t) {ι : Type} [Fintype
       intro h0
       have hx0 : x ≠ 0 := fun e => h0 (e ▸ Finset.mem_insert_self x A)
       have hA0Impl : 0 ∉ A := fun e => h0 (Finset.mem_insert_of_mem e)
-      have hpx := (aevalEqZero.product x hx0).1
+      have hpx := (argumentInProof_447.product x hx0).1
       rcases A.eq_empty_or_nonempty with rfl | ⟨y, hy⟩
       · simpa using hpx
       have e : (fun b : FieldPointAbsoluteValueStrictData L t => logLeNatAbs ((insert x A).sup b.1)) =
@@ -76,7 +76,7 @@ theorem univGt_10 {t : Ω} (aevalEqZero : BothOffVData L t) {ι : Type} [Fintype
           lt_of_lt_of_le (pos_iff_ne_zero.mpr ((Valuation.ne_zero_iff _).mpr hy0)) (Finset.le_sup hy)
         exact maxIdentity_21 h1 h2
       rw [e]
-      exact aevalEqZero.map₂ (fun u v => min u v) _ _ (by simp) hpx (ih hA0Impl)
+      exact argumentInProof_447.map₂ (fun u v => min u v) _ _ (by simp) hpx (ih hA0Impl)
   have e : (fun b : FieldPointAbsoluteValueStrictData L t => logLeNatAbs (Finset.univ.sup fun i => b.1 (a i))) =
       fun b => logLeNatAbs (((Finset.univ.image a).filter (· ≠ 0)).sup b.1) := by
     funext b
@@ -141,9 +141,9 @@ theorem aevalIff_56 (hC : CardInjectiveSupportMonomialPrimes) (X : Frame Ω F) (
 theorem unfoldPlaceEq (hC : CardInjectiveSupportMonomialPrimes) (P : PlaceImpl Ω F) (z : F) {f : F} (hf : P.oneLeFinrank 0 f) :
     P.aevalEqZero_4 z 0 f = P.val f := by
   unfold PlaceImpl.aevalEqZero_4
-  rcases eq_or_ne f 0 with rfl | rEqZero
+  rcases eq_or_ne f 0 with rfl | argumentInProof_438
   · simp [PlaceImpl.valuationEqWithZero, PlaceImpl.polynomialMvPolynomial_17]
-  have ho : 0 ≤ P.valuationIdentity f := (P.valuationIdentityIff rEqZero).mp hf
+  have ho : 0 ≤ P.valuationIdentity f := (P.valuationIdentityIff argumentInProof_438).mp hf
   rcases ho.lt_or_eq with h | h
   · simp only [h, ↓reduceIte]
     exact (P.aevalEqC hC.unfoldVAdd hC.addValuationWithTop hC.ratFunc hC.ratFunc_2
@@ -175,9 +175,9 @@ theorem iffAlgebraMapUnfoldVAdd (hC : CardInjectiveSupportMonomialPrimes) (P : P
 
 theorem affineHeightBound_14 (k : SchemeBranchSmoothCurveIntegralData) (prodEqZero : UnderRingsCentreRedData) {t : Ω} (ht : ElimInrCondition L t) (hg : 2 ≤ genusImpl Ω F) {ρ r : ℕ}
     (E : Ext Ω F ρ r) (hc : ValuationSubringValuationIdentity L t E.X E.l E.k) (P : PlaceImpl Ω F) :
-    (E.k : ℝ) ≤ affineHeightImpl L (fun q : E.l => q.1) t P := by
+    (E.k : ℝ) ≤ heightAt L (fun q : E.l => q.1) t P := by
   have hC := k.aevalEqAlgebraMap
-  have aevalEqZero := k.meanInProof ht
+  have argumentInProof_447 := k.meanInProof ht
   have hz := P.evalIdentity_6 hC.ratFunc_3
   have hz0Impl := P.aevalIffNeZero hC.ratFunc_3
   have hw := E.X.valueNeZero_19 hC.ratFunc hC.frameCondition hC.derivationCondition P hz
@@ -307,24 +307,24 @@ theorem affineHeightBound_14 (k : SchemeBranchSmoothCurveIntegralData) (prodEqZe
         (pow_ne_zero _ (inv_ne_zero (hμ0 b))), subEqCard_2, subEqCard_2, logInvEq] at h1
     push_cast at h1
     linarith
-  have hA : SubmoduleColIdentityCondition (fun b : FieldPointAbsoluteValueStrictData L t => logLeNatAbs (detLog (fun q : E.l => q.1) P b.1)) := univGt_10 aevalEqZero _
-  obtain ⟨hB, hMatrixBound_2⟩ := aevalEqZero.product _ hValueIdentity_8
+  have hA : SubmoduleColIdentityCondition (fun b : FieldPointAbsoluteValueStrictData L t => logLeNatAbs (detLog (fun q : E.l => q.1) P b.1)) := univGt_10 argumentInProof_447 _
+  obtain ⟨hB, hMatrixBound_2⟩ := argumentInProof_447.product _ hValueIdentity_8
   obtain ⟨hT, hTm, -⟩ := prodEqZero.redInProof_3 L Ω t ht
   have hT' : SubmoduleColIdentityCondition ((E.k : ℝ) • fun b : FieldPointAbsoluteValueStrictData L t => logLeNatAbs (max 1 (b.1 t))) :=
-    aevalEqZero.map₂ (fun x _ => (E.k : ℝ) * x) _ _ (by simp) hT hT
+    argumentInProof_447.map₂ (fun x _ => (E.k : ℝ) * x) _ _ (by simp) hT hT
   have hμ' : SubmoduleColIdentityCondition ((3 : ℝ) • fun b : FieldPointAbsoluteValueStrictData L t => logLeNatAbs (μ b)) :=
-    aevalEqZero.map₂ (fun x _ => (3 : ℝ) * x) _ _ (by simp) hμs hμs
-  have hφ := aevalEqZero.map₂ (· + ·) _ _ (by simp) hA hB
-  have hψ := aevalEqZero.map₂ (· - ·) _ _ (by simp) hT' hμ'
-  have hmono := aevalEqZero.vInProof.mono aevalEqZero.both hφ hψ fun b => by
+    argumentInProof_447.map₂ (fun x _ => (3 : ℝ) * x) _ _ (by simp) hμs hμs
+  have hφ := argumentInProof_447.map₂ (· + ·) _ _ (by simp) hA hB
+  have hψ := argumentInProof_447.map₂ (· - ·) _ _ (by simp) hT' hμ'
+  have hmono := argumentInProof_447.vInProof.mono argumentInProof_447.both hφ hψ fun b => by
     simpa [Pi.smul_apply, smul_eq_mul] using NumberFieldIndepConditionCondition b
-  have e1 := aevalEqZero.vInProof.add _ _ hA hB
-  have e2 := aevalEqZero.vInProof.intermediateFieldGt aevalEqZero.both hT' hμ'
-  have e3Impl := aevalEqZero.vInProof.smul (E.k : ℝ) _ hT
-  have e4 := aevalEqZero.vInProof.smul (3 : ℝ) _ hμs
+  have e1 := argumentInProof_447.vInProof.add _ _ hA hB
+  have e2 := argumentInProof_447.vInProof.intermediateFieldGt argumentInProof_447.both hT' hμ'
+  have e3Impl := argumentInProof_447.vInProof.smul (E.k : ℝ) _ hT
+  have e4 := argumentInProof_447.vInProof.smul (3 : ℝ) _ hμs
   simp only [Pi.add_def, Pi.sub_def] at e1 e2
   rw [e1, e2, e3Impl, e4, hTm, hMatrixBound_2] at hmono
-  unfold affineHeightImpl
+  unfold heightAt
   nlinarith
 
 end AlgebraMapFinrankCondition_2
@@ -334,7 +334,7 @@ theorem unfoldNeZero : PrimeConditionCondition_15 := by
   intro k prodEqZero hH
   unfold AlgebraMapFinrankCondition_2 AlgebraMapCondition_21 GenusExtCondition
   intro L Ω F _ _ _ _ _ _ t ht hg ρ r E η ξ hE K _ _ _ _ hx B hB
-  obtain ⟨⟨hAlgebraMapNeZero, hl⟩, -⟩ := hH L Ω F t ht hg ρ r E η ξ hE
+  obtain ⟨⟨argumentInProof_405, hl⟩, -⟩ := hH L Ω F t ht hg ρ r E η ξ hE
   have ht0Impl : t ≠ 0 := fun h => ht.trans.ne_zero (h ▸ rfl)
   have hclImpl : idealInclusion (algebraMap F K ∘ ![(1 : F), algebraMap Ω F t]) = ringHomBound K t := by
     unfold ringHomBound
@@ -347,7 +347,7 @@ theorem unfoldNeZero : PrimeConditionCondition_15 := by
   have hff : B (ringHomBound K t) (ringHomBound K t) = 0 := by
     have h0 : (finrank Ω⟮E.X.x⟯ F : ℝ) ≠ 0 := by exact_mod_cast finrankNeZero_2 k.aevalEqAlgebraMap E.X
     simpa [h0] using hSLeUniv
-  have hon := hB.aevalEqAlgebraMap F E.X.x rfl E.l (fun q : E.l => q.1) hAlgebraMapNeZero
+  have hon := hB.aevalEqAlgebraMap F E.X.x rfl E.l (fun q : E.l => q.1) argumentInProof_405
   have hlinImpl : ∀ D, B (algebraMapInProof t K E) D = (1 / 3 : ℝ) * (B (idealInclusion (algebraMap F K ∘ fun q : E.l => q.1)) D -
       (E.k : ℝ) * B (ringHomBound K t) D) := by
     intro D

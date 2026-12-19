@@ -143,11 +143,11 @@ theorem fin (cs : CharZeroAbsoluteValueCondition_3) (inlInr_2 : 0 < N) (pairIden
         rwa [map_inv₀, one_le_inv₀ (FinitePlace.pos_iff.2 ((n0 j).2.2 i))] at a2
       · nlinarith [k i, log_nonpos x0.le a1]
 
-theorem ackBound (cbImpl : c ≤ b) (submoduleInProof_8 : m ≤ b) (inlInr_2 : 0 < N) : log (c * b * (2 * c + 2) ^ b + 1 : ℕ) + (m + 1) * log (N * b.factorial : ℕ) ≤
+theorem ackBound (cbImpl : c ≤ b) (argumentInProof_510 : m ≤ b) (inlInr_2 : 0 < N) : log (c * b * (2 * c + 2) ^ b + 1 : ℕ) + (m + 1) * log (N * b.factorial : ℕ) ≤
     (b + 3) ^ 3 * (1 + log N) := by
   have b0Impl : (0 : ℝ) ≤ b := Nat.cast_nonneg _
   have analyticAtInProof : 0 ≤ log N := log_natCast_nonneg _
-  have m1 : (m : ℝ) ≤ b := Nat.cast_le.2 submoduleInProof_8
+  have m1 : (m : ℝ) ≤ b := Nat.cast_le.2 argumentInProof_510
   have m0 : (0 : ℝ) ≤ m := Nat.cast_nonneg _
   have finrankEqSubmodule : ∀ a e t : ℕ, 0 < t → t ≤ a ^ e → log t ≤ e * a := fun a e t t0 h =>
     (log_le_log (Nat.cast_pos.2 t0) (Nat.cast_le.2 h)).trans (by

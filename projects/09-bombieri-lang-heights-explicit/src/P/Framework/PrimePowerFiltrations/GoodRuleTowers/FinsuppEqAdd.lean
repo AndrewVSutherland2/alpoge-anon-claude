@@ -64,10 +64,10 @@ theorem traceEqZero_2 [AddCommGroup Γ] {θ : ℝ≥0} {C : Finset (OnePoint (ZM
   have split : ∀ E E', IsUniformLocal (pairVariables E E') →
       aevalEqRange W θ (fibZMod p C (fun v => X v E ⊞₂ Y v E') s) = Φ E ⊞₂ Ψ E' := fun E E' hE => by
     obtain ⟨topInProof_2, hAddIdentity_51⟩ := mvPolynomialBound_4 E hE.computableGt
-    have isOpenMemTarget := distLeLamSubmodule hE.computableGt hE.pEqZero (submoduleMatrix_48 (fun v _ => (hX v).aevalEqU hE.computableGt) s)
+    have argumentInProof_479 := distLeLamSubmodule hE.computableGt hE.pEqZero (submoduleMatrix_48 (fun v _ => (hX v).aevalEqU hE.computableGt) s)
       (submoduleMatrix_48 (C := C) (fun v _ => (hY v).aevalEqU hE.snd) s) θ topInProof_2 (hAddIdentity_51 ▸ resInProof_6 E hE.computableGt)
-    rw [hAddIdentity_51, ratFunc_6 E' hE.snd, (matrixConditionIffPolynomialIff _).1 (matrixCondition_99 E' hE.snd), valueEqZero_8, mul_zero, ← add E E' hE] at isOpenMemTarget
-    exact dist_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 (le_antisymm isOpenMemTarget (sq_nonneg _)))
+    rw [hAddIdentity_51, ratFunc_6 E' hE.snd, (matrixConditionIffPolynomialIff _).1 (matrixCondition_99 E' hE.snd), valueEqZero_8, mul_zero, ← add E E' hE] at argumentInProof_479
+    exact dist_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 (le_antisymm argumentInProof_479 (sq_nonneg _)))
   intro E E' hE
   rw [← split E E' hE, ← split _ E' (hE.addGt fun c => c)]
   exact congrArg (fun z => aevalEqRange W θ (fibZMod p C z s)) (funext fun v => le v E E' hE)

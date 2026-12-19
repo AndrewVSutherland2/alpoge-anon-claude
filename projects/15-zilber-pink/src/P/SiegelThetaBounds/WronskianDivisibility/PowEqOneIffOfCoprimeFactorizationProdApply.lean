@@ -9,13 +9,13 @@ namespace PureShimura.H.FactorizationProdApplyDivXEqZeroTheory
 open Polynomial
 
 theorem powDvdIdeal : ForAllDataIsLocalRingCondition := by
-  intro k _ O z π t l E j lp subalgebraInProof_4 aevalIdentity_14 hMapNatCastIff hAlgebraMapNeZero_2 hValuationLtOne_5 valuationBound evalIff_4 valuationEqMatrix _ ht
+  intro k _ O z π t l E j lp subalgebraInProof_4 aevalIdentity_14 hMapNatCastIff argumentInProof_406 hValuationLtOne_5 valuationBound evalIff_4 valuationEqMatrix _ ht
   by_cases lE : l ∣ E
   swap
   · exact ⟨.refl ℂ, fun a _ _ => by simp, fun _ _ => rfl, fun ε i h h' => ⟨0, (pow_eq_one_iff_of_coprime
       ((lp.coprime_iff_not_dvd.2 lE).pow_left i)).1 ⟨h', h⟩⟩⟩
   obtain ⟨E', rfl⟩ := lE
-  have v0 : 0 < O.valuation π := zero_lt_iff.2 ((Valuation.ne_zero_iff _).2 hAlgebraMapNeZero_2)
+  have v0 : 0 < O.valuation π := zero_lt_iff.2 ((Valuation.ne_zero_iff _).2 argumentInProof_406)
   have z0 : z ≠ 0 := fun e => (pow_pos v0 j).ne' (by rw [← evalIff_4, e, map_zero])
   have t0 : t ≠ 0 := fun e => z0 (by rw [← ht, e, zero_pow subalgebraInProof_4.ne'])
   have t1 : (t ^ E') ^ l = z := by rw [← pow_mul, mul_comm, ht]
@@ -25,7 +25,7 @@ theorem powDvdIdeal : ForAllDataIsLocalRingCondition := by
     have a2 := valuationBound _ (div_mem hb (pow_mem hMapNatCastIff (j / l))) ((pow_lt_one_iff_of_nonneg zero_le' lp.ne_zero).1
       (a1.trans_lt (pow_lt_one₀ v0.le hValuationLtOne_5 fun e => valuationEqMatrix (Nat.dvd_of_mod_eq_zero e))))
     exact (pow_lt_pow_right_of_lt_one₀ v0 hValuationLtOne_5 (Nat.mod_lt j lp.pos)).not_ge (a1.ge.trans (pow_le_pow_left₀ zero_le' a2 l))
-  obtain ⟨q, q0, subIffIdeal⟩ := SiegelModularVarieties.hPowIdentity_8.pNeValuation O (SiegelModularVarieties.hPowIdentity_8.isAlgebraicInProof k hMapNatCastIff) hAlgebraMapNeZero_2 hValuationLtOne_5
+  obtain ⟨q, q0, subIffIdeal⟩ := SiegelModularVarieties.hPowIdentity_8.pNeValuation O (SiegelModularVarieties.hPowIdentity_8.isAlgebraicInProof k hMapNatCastIff) argumentInProof_406 hValuationLtOne_5
   obtain ⟨σ, fx, valuationLtOne_6, ne⟩ := SiegelModularVarieties.hPowIdentity_8.existsMvPolynomialTotalDegree k (SiegelModularVarieties.hPowIdentity_8.invMemNonunitsIff SiegelModularVarieties.F.cardinalInProof) O q0 subIffIdeal
     ((t1 ▸ SiegelModularVarieties.hPowIdentity_8.isAlgebraicInProof k aevalIdentity_14 : IsAlgebraic ℚ ((t ^ E') ^ l)).of_pow lp.pos) t2
   refine ⟨σ, valuationLtOne_6, fx, fun ε i h h' => ?_⟩

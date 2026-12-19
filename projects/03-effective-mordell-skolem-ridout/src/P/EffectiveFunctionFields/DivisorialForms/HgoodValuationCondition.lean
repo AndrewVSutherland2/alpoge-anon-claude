@@ -94,43 +94,43 @@ theorem valueNeZero_178 (h : ExpIdealCondition g M) :
 theorem hgoodValuationCondition : LiftPairCondition_2 := by
   intro G G' hL g M s hgood hs hR
   obtain ⟨hg2, hM, -, -, -, -, -, hTR, -⟩ := hgood
-  have hG : ValuationCondition G := hL.1
+  have hG : IsGrowthFunction G := hL.1
   obtain ⟨⟨f, hf⟩, ⟨E, hE⟩⟩ := valueNeZero_178 hTR
   obtain ⟨c, hy⟩ := algebraicIndependentGt_6 hM hf hE
   have hMs : M ≤ G^[0] s := by simp only [Function.iterate_zero, id]; omega
   have hgs : g ≤ G^[0] s := by simp only [Function.iterate_zero, id]; omega
   have h2s : 2 ≤ G^[0] s := by simp only [Function.iterate_zero, id]; omega
   have h1 : 1 ≤ G^[1] s := hG.up (i := 0) (by simp only [Function.iterate_zero, id]; omega) (by norm_num)
-  have hMg : M ^ g ≤ G^[1] s := hG.derivIdealSheafIterate_pow_le hMs hgs
-  have hgg : g * g ≤ G^[1] s := hG.mulLeMax hgs hgs
+  have hMg : M ^ g ≤ G^[1] s := hG.pow_le_iterate_succ hMs hgs
+  have hgg : g * g ≤ G^[1] s := hG.mul_le_iterate_succ hgs hgs
   have pderivInProof_11 : Fintype.card (CharZeroDerivationRankGermData g M) ≤ G^[2] s := by
     have : Fintype.card (CharZeroDerivationRankGermData g M) = M ^ g * M ^ g := by simp [CharZeroDerivationRankGermData]
     rw [this]
-    exact hG.mulLeMax hMg hMg
+    exact hG.mul_le_iterate_succ hMg hMg
   have isIntegralInProof_185 : Fintype.card (arithmeticAbelianHeights g) ≤ g * g :=
     (Fintype.card_subtype_le _).trans (by simp)
   have hBI : Fintype.card (arithmeticAbelianHeights_4 g) ≤ G^[2] s := by
     rw [Fintype.card_option]
-    exact hG.add_memInProof (isIntegralInProof_185.trans hgg) h1
+    exact hG.add_le_iterate_succ (isIntegralInProof_185.trans hgg) h1
   have hLinearIndependentGt : Fintype.card (Frame g M) ≤ G^[3] s := by
     rw [Fintype.card_fun]
-    exact hG.derivIdealSheafIterate_pow_le pderivInProof_11 hBI
+    exact hG.pow_le_iterate_succ pderivInProof_11 hBI
   have hOneLeMul_4 : Fintype.card (Fin g → CharZeroDerivationRankGermData g M) ≤ G^[3] s := by
     rw [Fintype.card_fun, Fintype.card_fin]
-    exact hG.derivIdealSheafIterate_pow_le pderivInProof_11 (hG.up hgs (by norm_num))
+    exact hG.pow_le_iterate_succ pderivInProof_11 (hG.up hgs (by norm_num))
   have hCardIdentity_120 : Fintype.card (CharZeroDerivationRankGermData g M) ≤ G^[3] s := hG.up pderivInProof_11 (by norm_num)
   have hτ : Fintype.card (arithmeticAbelianHeights_4 g ⊕ Fin (g + 1)) ≤ G^[3] s := by
     rw [Fintype.card_sum, Fintype.card_fin]
-    exact hG.add_memInProof hBI (hG.add_memInProof (hG.up hgs (by norm_num)) (hG.up h1 (by norm_num)))
+    exact hG.add_le_iterate_succ hBI (hG.add_le_iterate_succ (hG.up hgs (by norm_num)) (hG.up h1 (by norm_num)))
   have hι : Fintype.card (Option (CharZeroDerivationRankGermData g M ⊕ Frame g M ⊕ (Fin g → CharZeroDerivationRankGermData g M)) ⊕
       CharZeroDerivationRankGermData g M) ≤ G^[7] s := by
     simp only [Fintype.card_sum, Fintype.card_option]
-    have h4 := hG.add_memInProof hLinearIndependentGt hOneLeMul_4
-    have h5 := hG.add_memInProof (hG.up hCardIdentity_120 (by norm_num)) h4
-    have h6Impl := hG.add_memInProof h5 (hG.up h1 (by norm_num))
-    exact hG.add_memInProof h6Impl (hG.up hCardIdentity_120 (by norm_num))
+    have h4 := hG.add_le_iterate_succ hLinearIndependentGt hOneLeMul_4
+    have h5 := hG.add_le_iterate_succ (hG.up hCardIdentity_120 (by norm_num)) h4
+    have h6Impl := hG.add_le_iterate_succ h5 (hG.up h1 (by norm_num))
+    exact hG.add_le_iterate_succ h6Impl (hG.up hCardIdentity_120 (by norm_num))
   have oneLeExpExp : 8 * M ^ 2 ≤ G^[3] s :=
-    hG.mulLeMax ((by norm_num : 8 ≤ 1000).trans (hG.powBoundInProof_7 s)) (hG.up (hG.derivIdealSheafIterate_pow_le hMs h2s) (by norm_num))
+    hG.mul_le_iterate_succ ((by norm_num : 8 ≤ 1000).trans (hG.powBoundInProof_7 s)) (hG.up (hG.pow_le_iterate_succ hMs h2s) (by norm_num))
   have hsG : s ≤ G' s := hL.le (i := 0) (by simp) (by norm_num)
   refine ⟨arithmeticAbelianHeights_4 g ⊕ Fin (g + 1), inferInstance, _, hy, hL.le hτ (by norm_num), hL.le hι (by norm_num), ?_⟩
   rintro ((_ | o) | a)

@@ -171,15 +171,15 @@ def intermediateFieldInProof_13 : Subfield S.G := { S.φ.range with inv_mem' := 
 end UltrafilterNumberFieldPosGermData
 
 theorem sumLeExp_4 {k α : Type} [Field k] (v : AbsoluteValue k ℝ) {s : ℝ} (s0 : 0 ≤ s)
-    (h : ∀ p q, v (p + q) ≤ Real.exp s * max (v p) (v q)) (T : Finset α) (f : α → k) {B : ℝ} (constantZeroImpl : 0 ≤ B)
+    (h : ∀ p q, v (p + q) ≤ Real.exp s * max (v p) (v q)) (T : Finset α) (f : α → k) {B : ℝ} (argumentInProof_141 : 0 ≤ B)
     (hf : ∀ a, v (f a) ≤ B) : v (∑ a ∈ T, f a) ≤ Real.exp s ^ T.card * B := by
   classical
   induction T using Finset.induction_on with
-  | empty => simpa using constantZeroImpl
+  | empty => simpa using argumentInProof_141
   | insert a T ha ih =>
     rw [Finset.sum_insert ha, Finset.card_insert_of_notMem ha, pow_succ', mul_assoc]
     exact (h _ _).trans (mul_le_mul_of_nonneg_left (max_le ((hf a).trans
-      (le_mul_of_one_le_left constantZeroImpl (one_le_pow₀ (Real.one_le_exp s0)))) ih) (Real.exp_nonneg s))
+      (le_mul_of_one_le_left argumentInProof_141 (one_le_pow₀ (Real.one_le_exp s0)))) ih) (Real.exp_nonneg s))
 def detLeVecCons {k ι o : Type} [Field k] [Fintype o] [DecidableEq o] (W : o → ι → k) (I : o → ι) : k :=
   (Matrix.of fun j i => W j (I i)).det
 theorem matrixNeLog_2 {k ι : Type} [Field k] [Fintype ι] {g : ℕ} (v : AbsoluteValue k ℝ) {s : ℝ} (s0 : 0 ≤ s)

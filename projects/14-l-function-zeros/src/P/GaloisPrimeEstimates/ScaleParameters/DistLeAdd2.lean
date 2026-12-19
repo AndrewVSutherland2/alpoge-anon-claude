@@ -49,9 +49,9 @@ theorem PairMemDomUpperData.AtTopMeasureCondition.distLeMul_9 {q : ℕ} [NeZero 
       linarith
     have d₁ := h₁ _ hZModConditionEqBy
     have d₂ := h₂ _ idealSpan_49
-    have hcone : w.coneImpl P sc.n a (fun ω => E ω + ((infinitePlaceInProof (Z ω) : ℤ) : ZMod ((P : ℕ) ^ sc.n))) ⊞₂
-        entropyFiltration (w.A.res P) Z = w.coneImpl P sc.n a E ⊞₂ entropyFiltration (w.A.res P) Z := by
-      simp only [PairMemDomUpperData.coneImpl, dif_pos h7]
+    have hcone : w.localDigitFiltration P sc.n a (fun ω => E ω + ((infinitePlaceInProof (Z ω) : ℤ) : ZMod ((P : ℕ) ^ sc.n))) ⊞₂
+        entropyFiltration (w.A.res P) Z = w.localDigitFiltration P sc.n a E ⊞₂ entropyFiltration (w.A.res P) Z := by
+      simp only [PairMemDomUpperData.localDigitFiltration, dif_pos h7]
       rw [← (w.core P).rangeStepEq hZImpl, ← (w.core P).coneIdentityMatrixEq, ← (w.core P).coneIdentityMatrixEq]
       congr 1
       have := ZeroFreeHalfPlane.Cone.spanRangeIdentity_3 (w.sys P h7) (fun c => ((infinitePlaceInProof c : ℤ) : ZMod ((P : ℕ) ^ sc.n))) J.of_applyInProof
@@ -60,8 +60,8 @@ theorem PairMemDomUpperData.AtTopMeasureCondition.distLeMul_9 {q : ℕ} [NeZero 
     rw [resIdentity_4 P hZImpl]
     calc dist (w.A.reduceFiltration P (J.Y (mvPolynomialPolynomial_2 X (infinitePlaceInProof ∘ Z))) ⊞₂ entropyFiltration (w.A.res P) Z) (w.A.reduceFiltration P (J.Y X) ⊞₂ entropyFiltration (w.A.res P) Z)
         ≤ dist (w.A.reduceFiltration P (J.Y (mvPolynomialPolynomial_2 X (infinitePlaceInProof ∘ Z))) ⊞₂ entropyFiltration (w.A.res P) Z)
-            (w.coneImpl P sc.n a (fun ω => E ω + ((infinitePlaceInProof (Z ω) : ℤ) : ZMod ((P : ℕ) ^ sc.n))) ⊞₂ entropyFiltration (w.A.res P) Z) +
-          dist (w.coneImpl P sc.n a (fun ω => E ω + ((infinitePlaceInProof (Z ω) : ℤ) : ZMod ((P : ℕ) ^ sc.n))) ⊞₂ entropyFiltration (w.A.res P) Z)
+            (w.localDigitFiltration P sc.n a (fun ω => E ω + ((infinitePlaceInProof (Z ω) : ℤ) : ZMod ((P : ℕ) ^ sc.n))) ⊞₂ entropyFiltration (w.A.res P) Z) +
+          dist (w.localDigitFiltration P sc.n a (fun ω => E ω + ((infinitePlaceInProof (Z ω) : ℤ) : ZMod ((P : ℕ) ^ sc.n))) ⊞₂ entropyFiltration (w.A.res P) Z)
             (w.A.reduceFiltration P (J.Y X) ⊞₂ entropyFiltration (w.A.res P) Z) := dist_triangle _ _ _
       _ ≤ (sc.e + 0) + (sc.e + 0) := by
           refine add_le_add (le_trans (distBound _ _ _ _) ?_) ?_
@@ -96,7 +96,7 @@ theorem PairMemDomUpperData.AtTopMeasureCondition.distLePow_2 {q q' : ℕ} [NeZe
     (Indep.mvPolynomialDvdAeval hX hIndepIff fun c => Equiv.addRight (((c.val : ℕ) : ℤ) : ZMod q)).1
   have hτ : 0 < sc.τ := sc.valuePos_2
   have hq0Impl : (0 : ℝ) < q := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne q)
-  have hConstantCoeffEqZero_2 : (0 : ℝ) < q' := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne q')
+  have argumentInProof_408 : (0 : ℝ) < q' := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne q')
   have hDepGtIdentity : sc.ω.EvalGtNcardCondition (1 / 2) fun P =>
       dist (w.A.reduceFiltration P (J.Y (mvPolynomialPolynomial_2 X (lieLeNorm Y'))) ⊞₂ w.A.reduceFiltration P (J'.Y Y'))
         (w.A.reduceFiltration P (J.Y X) ⊞₂ w.A.reduceFiltration P (J'.Y Y')) ≤ 4 * sc.e := by
@@ -114,15 +114,15 @@ theorem PairMemDomUpperData.AtTopMeasureCondition.distLePow_2 {q q' : ℕ} [NeZe
     have hmqImpl : (((P : ℕ) ^ sc.n : ℕ) : ℝ) / q ≤ sc.τ / 10 := by
       rw [div_le_iff₀ hq0Impl]; push_cast; linarith only [hSumMemRange, J.hat]
     have hPowEqBy_2 : (((P : ℕ) ^ sc.n : ℕ) : ℝ) / q' ≤ sc.τ / 10 := by
-      rw [div_le_iff₀ hConstantCoeffEqZero_2]; push_cast; linarith only [hSumMemRange, J'.hat]
+      rw [div_le_iff₀ argumentInProof_408]; push_cast; linarith only [hSumMemRange, J'.hat]
     have hqqImpl : (q' : ℝ) / q ≤ sc.τ / 4 := by rw [div_le_iff₀ hq0Impl]; linarith
     have d₁ := h₁ (fun ω => E ω + hEInProof_18 ω)
       ⟨(Indep.mvPolynomialDvdAeval hIndepIff_2 hEi.symm fun c => Equiv.addLeft c).1, by linarith⟩
     have d₂ := h₂ E ⟨squarefreeInProof_10, by linarith⟩
     have d₃ := h₃ hEInProof_18 ⟨hIndepIff_2, by linarith⟩
-    have hcone : w.coneImpl P sc.n a (fun ω => E ω + hEInProof_18 ω) ⊞₂ w.coneImpl P sc.n a' hEInProof_18 =
-        w.coneImpl P sc.n a E ⊞₂ w.coneImpl P sc.n a' hEInProof_18 := by
-      simp only [PairMemDomUpperData.coneImpl, dif_pos h7]
+    have hcone : w.localDigitFiltration P sc.n a (fun ω => E ω + hEInProof_18 ω) ⊞₂ w.localDigitFiltration P sc.n a' hEInProof_18 =
+        w.localDigitFiltration P sc.n a E ⊞₂ w.localDigitFiltration P sc.n a' hEInProof_18 := by
+      simp only [PairMemDomUpperData.localDigitFiltration, dif_pos h7]
       rw [← (w.core P).coneIdentityMatrixEq, ← (w.core P).coneIdentityMatrixEq]
       congr 1
       have := ZeroFreeHalfPlane.Cone.spanRangeIdentity_4 (w.sys P h7) J.of_applyInProof J'.of_applyInProof 0 (fun m μ _ => by simpa using ha m μ) 1 1 hEE
@@ -130,14 +130,14 @@ theorem PairMemDomUpperData.AtTopMeasureCondition.distLePow_2 {q q' : ℕ} [NeZe
     calc dist (w.A.reduceFiltration P (J.Y (mvPolynomialPolynomial_2 X (lieLeNorm Y'))) ⊞₂ w.A.reduceFiltration P (J'.Y Y'))
           (w.A.reduceFiltration P (J.Y X) ⊞₂ w.A.reduceFiltration P (J'.Y Y'))
         ≤ dist (w.A.reduceFiltration P (J.Y (mvPolynomialPolynomial_2 X (lieLeNorm Y'))) ⊞₂ w.A.reduceFiltration P (J'.Y Y'))
-            (w.coneImpl P sc.n a (fun ω => E ω + hEInProof_18 ω) ⊞₂ w.coneImpl P sc.n a' hEInProof_18) +
-          dist (w.coneImpl P sc.n a (fun ω => E ω + hEInProof_18 ω) ⊞₂ w.coneImpl P sc.n a' hEInProof_18)
+            (w.localDigitFiltration P sc.n a (fun ω => E ω + hEInProof_18 ω) ⊞₂ w.localDigitFiltration P sc.n a' hEInProof_18) +
+          dist (w.localDigitFiltration P sc.n a (fun ω => E ω + hEInProof_18 ω) ⊞₂ w.localDigitFiltration P sc.n a' hEInProof_18)
             (w.A.reduceFiltration P (J.Y X) ⊞₂ w.A.reduceFiltration P (J'.Y Y')) := dist_triangle _ _ _
       _ ≤ (sc.e + sc.e) + (sc.e + sc.e) := by
           refine add_le_add (le_trans (distBound _ _ _ _) (add_le_add d₁ d₃)) ?_
           rw [hcone]
           refine le_trans (distBound _ _ _ _) ?_
-          rw [dist_comm (w.coneImpl P sc.n a E), dist_comm (w.coneImpl P sc.n a' hEInProof_18)]
+          rw [dist_comm (w.localDigitFiltration P sc.n a E), dist_comm (w.localDigitFiltration P sc.n a' hEInProof_18)]
           exact add_le_add d₂ d₃
       _ = 4 * sc.e := by ring
   have hG : 100 ≤ sc.G := le_trans sc.tEqLeSelfPowLe sc.maxBound
@@ -214,9 +214,9 @@ theorem PairMemDomUpperData.AtTopMeasureCondition.distLeAdd_4 {q : ℕ} [NeZero 
       (Indep.mvPolynomialDvdAeval squarefreeInProof_10 hEZ fun c => Equiv.addRight ((infinitePlaceInProof c : ℤ) : ZMod ((P : ℕ) ^ sc.n))).1
     have d₁ := h₁ E'' ⟨hE''.1, by linarith [hE''.2]⟩
     have d₂ := h₂ E ⟨squarefreeInProof_10, by linarith⟩
-    have hcone : w.coneImpl P sc.n a (fun ω => E ω + ((infinitePlaceInProof (Z ω) : ℤ) : ZMod ((P : ℕ) ^ sc.n))) ⊞₂
-        entropyFiltration (w.A.res P) Z = w.coneImpl P sc.n a E ⊞₂ entropyFiltration (w.A.res P) Z := by
-      simp only [PairMemDomUpperData.coneImpl, dif_pos h7]
+    have hcone : w.localDigitFiltration P sc.n a (fun ω => E ω + ((infinitePlaceInProof (Z ω) : ℤ) : ZMod ((P : ℕ) ^ sc.n))) ⊞₂
+        entropyFiltration (w.A.res P) Z = w.localDigitFiltration P sc.n a E ⊞₂ entropyFiltration (w.A.res P) Z := by
+      simp only [PairMemDomUpperData.localDigitFiltration, dif_pos h7]
       rw [← (w.core P).rangeStepEq hZImpl, ← (w.core P).coneIdentityMatrixEq, ← (w.core P).coneIdentityMatrixEq]
       congr 1
       have := ZeroFreeHalfPlane.Cone.spanRangeIdentity_3 (w.sys P h7) (fun c => ((infinitePlaceInProof c : ℤ) : ZMod ((P : ℕ) ^ sc.n))) J.of_applyInProof
@@ -247,19 +247,19 @@ theorem PairMemDomUpperData.AtTopMeasureCondition.distLeAdd_4 {q : ℕ} [NeZero 
         Real.binEntropy (2 * τ₀ + 2 * sc.τ) :=
       Real.binEntropy_strictMonoOn.monotoneOn ⟨hp0, by linarith⟩ ⟨by linarith, by linarith⟩ hp
     have hmul := mul_le_mul hp logInProof_153 hLogIdentity_28 (by linarith)
-    have hmodImpl : dist (w.coneImpl P sc.n a E'') (w.coneImpl P sc.n a (fun ω => E ω + ((infinitePlaceInProof (Z ω) : ℤ) : ZMod ((P : ℕ) ^ sc.n)))) ≤
+    have hmodImpl : dist (w.localDigitFiltration P sc.n a E'') (w.localDigitFiltration P sc.n a (fun ω => E ω + ((infinitePlaceInProof (Z ω) : ℤ) : ZMod ((P : ℕ) ^ sc.n)))) ≤
         4 * binEntropyBound (2 * τ₀ + 2 * sc.τ) sc.T := by
-      simp only [PairMemDomUpperData.coneImpl, dif_pos h7]
+      simp only [PairMemDomUpperData.localDigitFiltration, dif_pos h7]
       rw [(w.core P).isometryInProof.dist_eq]
       refine le_trans (ZeroFreeHalfPlane.Cone.distLeMul_5 (w.sys P h7) J.of_applyInProof (ϱ := 1) (fun μ _ => J.le_one 0 μ) hE''.1 hInfinitePlaceIdentity) ?_
       simp only [NNReal.coe_one, mul_one]
       exact mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt (by linarith)) (by norm_num)
     rw [resIdentity_4 P hZImpl]
     calc dist (w.A.reduceFiltration P (J.Y (mvPolynomialPolynomial_2 X (infinitePlaceInProof ∘ Z))) ⊞₂ entropyFiltration (w.A.res P) Z) (w.A.reduceFiltration P (J.Y X) ⊞₂ entropyFiltration (w.A.res P) Z)
-        ≤ dist (w.A.reduceFiltration P (J.Y (mvPolynomialPolynomial_2 X (infinitePlaceInProof ∘ Z))) ⊞₂ entropyFiltration (w.A.res P) Z) (w.coneImpl P sc.n a E'' ⊞₂ entropyFiltration (w.A.res P) Z) +
-          dist (w.coneImpl P sc.n a E'' ⊞₂ entropyFiltration (w.A.res P) Z)
-            (w.coneImpl P sc.n a (fun ω => E ω + ((infinitePlaceInProof (Z ω) : ℤ) : ZMod ((P : ℕ) ^ sc.n))) ⊞₂ entropyFiltration (w.A.res P) Z) +
-          dist (w.coneImpl P sc.n a (fun ω => E ω + ((infinitePlaceInProof (Z ω) : ℤ) : ZMod ((P : ℕ) ^ sc.n))) ⊞₂ entropyFiltration (w.A.res P) Z)
+        ≤ dist (w.A.reduceFiltration P (J.Y (mvPolynomialPolynomial_2 X (infinitePlaceInProof ∘ Z))) ⊞₂ entropyFiltration (w.A.res P) Z) (w.localDigitFiltration P sc.n a E'' ⊞₂ entropyFiltration (w.A.res P) Z) +
+          dist (w.localDigitFiltration P sc.n a E'' ⊞₂ entropyFiltration (w.A.res P) Z)
+            (w.localDigitFiltration P sc.n a (fun ω => E ω + ((infinitePlaceInProof (Z ω) : ℤ) : ZMod ((P : ℕ) ^ sc.n))) ⊞₂ entropyFiltration (w.A.res P) Z) +
+          dist (w.localDigitFiltration P sc.n a (fun ω => E ω + ((infinitePlaceInProof (Z ω) : ℤ) : ZMod ((P : ℕ) ^ sc.n))) ⊞₂ entropyFiltration (w.A.res P) Z)
             (w.A.reduceFiltration P (J.Y X) ⊞₂ entropyFiltration (w.A.res P) Z) := dist_triangle4 _ _ _ _
       _ ≤ (sc.e + 0) + (4 * binEntropyBound (2 * τ₀ + 2 * sc.τ) sc.T + 0) + (sc.e + 0) := by
           refine add_le_add (add_le_add (le_trans (distBound _ _ _ _) ?_) (le_trans (distBound _ _ _ _) ?_)) ?_

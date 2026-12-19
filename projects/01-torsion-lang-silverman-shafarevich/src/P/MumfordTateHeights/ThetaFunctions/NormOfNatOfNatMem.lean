@@ -89,12 +89,12 @@ theorem valuationBound_14 {g : ℕ} (T : intermediateFieldInProof E J θ) (Q : S
   simp only [map_mul, map_pow, map_ofNat, norm_mul, norm_pow, Complex.norm_ofNat, Finset.card_univ, Fintype.card_fun,
     Fintype.card_fin, nsmul_eq_mul, Nat.cast_pow, Nat.cast_ofNat] at this
   refine (finrankIdentityIdentity_23 N a ▸ hb _).trans (not_lt.1 fun H => ?_)
-  have constantZeroImpl := (norm_nonneg _).trans (h 0)
+  have argumentInProof_141 := (norm_nonneg _).trans (h 0)
   have g1 : (1 : ℝ) ≤ 2 ^ g := one_le_pow₀ one_le_two
   have n1 : (1 : ℝ) ≤ 2 ^ Fintype.card ι := one_le_pow₀ one_le_two
   generalize ‖σ (θ (finrankIdentity (2 * N) b))‖ = m at this H
   have m0 : 0 < m := lt_of_le_of_lt (by positivity) H
-  have := pow_le_pow_left₀ constantZeroImpl ((le_mul_of_one_le_left constantZeroImpl n1).trans H.le) 2
+  have := pow_le_pow_left₀ argumentInProof_141 ((le_mul_of_one_le_left argumentInProof_141 n1).trans H.le) 2
   nlinarith [mul_lt_mul_of_pos_right H (pow_pos m0 3), mul_le_mul_of_nonneg_right g1 (pow_pos m0 4).le,
     mul_le_mul_of_nonneg_left this (show 0 ≤ 2 ^ Fintype.card ι * B * m by positivity)]
 

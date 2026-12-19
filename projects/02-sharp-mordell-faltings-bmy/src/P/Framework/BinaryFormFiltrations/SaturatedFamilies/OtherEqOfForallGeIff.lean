@@ -48,7 +48,7 @@ theorem addIdentity_442 {D D' : Data M k} (hg : D'.g = D.g) (hz : D'.z = D.z) {v
   have other : ∀ w ≠ v, (freeAlgebraLePow (D'.g w) (lab D' w) (e + 1)).comap (linearMulMatrix (D.g v 0 0) (D.g v 0 1) e) =
       freeAlgebraLePow (D.g w) (lab D w) e := fun w h => by
     have : lab D' w = lab D w := funext fun j => by rw [lab, lab, hz, hw w h]
-    rw [hg, this, comapSubmoduleIdentity_41 (D.det w) (D.pairwise_point_ne h) (monotoneLab D w)]
+    rw [hg, this, comapIdentity_41 (D.det w) (D.pairwise_point_ne h) (monotoneLab D w)]
   refine Sub.ext fun x => ⟨fun hx => ?_, ?_⟩
   · obtain ⟨y, hy, rfl⟩ := node.le (arithmeticActionIff_2.1 hx v)
     refine ⟨y, arithmeticActionIff_2.2 fun w => ?_, rfl⟩
@@ -77,7 +77,7 @@ private theorem stepIdentity_63 {D D' : Data M k} (hg : D'.g = D.g) (hz : D'.z =
     simp only [Data.sectionCoeffCountAt, hR]
     omega
   · refine eq_of_forall_ge_iff fun 𝔟 => ?_
-    rw [h, iffLeRfl, iffLeRfl, addIdentity_442 hg hz hvImpl hw, comapSubmoduleIff, 𝔟.sat _ _ _ row]
+    rw [h, iffLeRfl, iffLeRfl, addIdentity_442 hg hz hvImpl hw, comapIff, 𝔟.sat _ _ _ row]
   · rw [h, h']
     exact eqOfForallGeIffEq (Sub.sIdentity_2 _ _)
 

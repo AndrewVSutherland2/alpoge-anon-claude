@@ -40,7 +40,7 @@ theorem isHomogeneousIdentity {F : AddSubmonoidSubmoduleCarrier N A} (h : F.IsHo
 def inlInr_34 (z : (Fin N × Fin N ⊕ Fin q × Fin q) ⊕ Fin q × finsuppAntidiagUniv N d → A) (j : Fin q) : AddSubmonoidSubmoduleCarrier N A :=
   ∑ j', C (z (.inl (.inr (j, j')))) * subst (Matrix.of fun k k' => z (.inl (.inl (k, k')))) (submoduleSubfieldZMod_3 fun α => z (.inr (j', α)))
 attribute [local irreducible] finsuppAntidiagUniv submoduleSubfieldZMod_3 subst in
-theorem aevalEqValuationSubring (constantCoeffEqAdd : MvPolynomialIsHomogeneousCondition_3) (smImpl : GenMoveCondition) (submoduleInProof_8 : IdealMoveCondition) (evalIdentity : ProjectiveVarietiesCondition_10) (N c d q : ℕ) (U : Fin q → AddSubmonoidSubmoduleCarrier N (MvPolynomial (Fin q × finsuppAntidiagUniv N d) ℚ)) (hU : ∀ j, U j = submoduleSubfieldZMod_3 fun α => X (j, α)) :
+theorem aevalEqValuationSubring (constantCoeffEqAdd : MvPolynomialIsHomogeneousCondition_3) (smImpl : GenMoveCondition) (argumentInProof_510 : IdealMoveCondition) (evalIdentity : ProjectiveVarietiesCondition_10) (N c d q : ℕ) (U : Fin q → AddSubmonoidSubmoduleCarrier N (MvPolynomial (Fin q × finsuppAntidiagUniv N d) ℚ)) (hU : ∀ j, U j = submoduleSubfieldZMod_3 fun α => X (j, α)) :
     ∃ (t : ℕ) (ψ : Fin t → MvPolynomial (Fin q × finsuppAntidiagUniv N d) ℚ) (a : Fin q × finsuppAntidiagUniv N d → MvPolynomial ((Fin N × Fin N ⊕ Fin q × Fin q) ⊕ Fin q × finsuppAntidiagUniv N d) ℚ) (e : Fin N × Fin N ⊕ Fin q × Fin q → ℚ),
       ∀ (K : Type) [Field K] [CharZero K], (∀ G : Fin q → AddSubmonoidSubmoduleCarrier N K, (∀ j, (G j).IsHomogeneous d) → ∃ y, ringHomBound U y = G) ∧ ∀ y : _ → K, (fun i => aeval (Sum.elim (Rat.cast ∘ e) y) (a i)) = y ∧
         (∀ O : ValuationSubring K, ((∀ i, y i ∈ O) ∧ ∃ l, O.valuation (aeval y (ψ l)) = 1) ↔ SubtypeCondition c O (ringHomBound U y)) ∧ ∀ γ, (∀ j, ringHomBound U (fun i => aeval (Sum.elim γ y) (a i)) j =
@@ -73,15 +73,15 @@ theorem aevalEqValuationSubring (constantCoeffEqAdd : MvPolynomialIsHomogeneousC
     split_ifs
     exacts [h _, O.zero_mem]
   · rintro O u v hu hvImpl ⟨G, e, r⟩
-    refine ⟨fun j => ∑ j', C (v.val j j') * subst u.val (G j'), funext fun j => ?_, (smImpl N c O _ _ G _ u ((genIdentity v _).trans ((submoduleInProof_8 N O ⊥ u).2.2.2.2.1 _ G))).1 r⟩
+    refine ⟨fun j => ∑ j', C (v.val j j') * subst u.val (G j'), funext fun j => ?_, (smImpl N c O _ _ G _ u ((genIdentity v _).trans ((argumentInProof_510 N O ⊥ u).2.2.2.2.1 _ G))).1 r⟩
     rw [m, ← e, toAffinePoint, valuationStrictBound constantCoeffEqAdd]
     exact Finset.sum_congr rfl fun j' _ => by rw [← hvImpl, show (Matrix.of fun i i' => γ (.inl (i, i'))) = u.val.map O.subtype from Matrix.ext fun i i' => (hu i i').symm]; rfl
 
-theorem linearIndependentGtSubmodule (tb : ElimInrCoeffCondition) (smImpl : GenMoveCondition) (submoduleInProof_8 : IdealMoveCondition) (O : ValuationSubring K) {a : O} (u : IsUnit a) {F : LieSubmoduleSubmoduleCondition_2 s N K} (h : ProjectiveVarieties.MvPolynomialSubtypeCondition c d O F) : ProjectiveVarieties.MvPolynomialSubtypeCondition c d O (C (a : K) * F) := by
+theorem linearIndependentGtSubmodule (tb : ElimInrCoeffCondition) (smImpl : GenMoveCondition) (argumentInProof_510 : IdealMoveCondition) (O : ValuationSubring K) {a : O} (u : IsUnit a) {F : LieSubmoduleSubmoduleCondition_2 s N K} (h : ProjectiveVarieties.MvPolynomialSubtypeCondition c d O F) : ProjectiveVarieties.MvPolynomialSubtypeCondition c d O (C (a : K) * F) := by
   obtain ⟨F, rfl, r, I, k⟩ := h
   obtain ⟨⟨e, -, t⟩, -⟩ := tb s N d
   have p : ∀ β, valueEqZero_11 d (C a * F) β = C a * valueEqZero_11 d F β := fun β => MvPolynomial.ext _ _ fun α => by rw [t, coeff_C_mul, coeff_C_mul, t]
-  refine ⟨C a * F, by rw [map_mul, map_C]; rfl, (smImpl N c O _ _ _ _ 1 (Eq.trans (le_antisymm (Ideal.span_le.2 ?_) (Ideal.span_le.2 ?_)) (submoduleInProof_8 N O _ 1).1.symm)).1 r, I, ?_⟩
+  refine ⟨C a * F, by rw [map_mul, map_C]; rfl, (smImpl N c O _ _ _ _ 1 (Eq.trans (le_antisymm (Ideal.span_le.2 ?_) (Ideal.span_le.2 ?_)) (argumentInProof_510 N O _ 1).1.symm)).1 r, I, ?_⟩
   · rintro _ ⟨β, rfl⟩
     exact p β ▸ Ideal.mul_mem_left _ _ (Ideal.subset_span ⟨β, rfl⟩)
   · rintro _ ⟨β, rfl⟩
@@ -94,7 +94,7 @@ theorem memSupportIffCoeffSum (f : A →+* B) (x : elimInr_3 s N d → A) : map 
 def inlInr_6 (z : (Fin N × Fin N ⊕ Fin 1 × Fin 1) ⊕ elimInr_3 s N d → A) : LieSubmoduleSubmoduleCondition_2 s N A :=
   C (z (.inl (.inr (0, 0)))) * aevalInProof (Matrix.of fun i j => z (.inl (.inl (i, j)))) (elimInrMonomial fun α => z (.inr α))
 attribute [local irreducible] elimInr_3 elimInrMonomial aevalInProof
-theorem inrIdentity (ms : AevalCondition_4) (tb : ElimInrCoeffCondition) (smImpl : GenMoveCondition) (submoduleInProof_8 : IdealMoveCondition) (existsCastSubmatrix : ValuationSubringAevalCondition_3) (s N c d : ℕ) :
+theorem inrIdentity (ms : AevalCondition_4) (tb : ElimInrCoeffCondition) (smImpl : GenMoveCondition) (argumentInProof_510 : IdealMoveCondition) (argumentInProof_466 : ValuationSubringAevalCondition_3) (s N c d : ℕ) :
     ∃ (a : elimInr_3 s N d → MvPolynomial ((Fin N × Fin N ⊕ Fin 1 × Fin 1) ⊕ elimInr_3 s N d) ℚ) (e : Fin N × Fin N ⊕ Fin 1 × Fin 1 → ℚ), ∀ (K : Type) [Field K] [CharZero K] (y : elimInr_3 s N d → K),
       (fun i => aeval (Sum.elim (Rat.cast ∘ e) y) (a i)) = y ∧ ∀ γ, elimInrMonomial (fun i => aeval (Sum.elim γ y) (a i)) = C (γ (.inr (0, 0))) * aevalInProof (Matrix.of fun i j => γ (.inl (i, j))) (elimInrMonomial y) ∧
         ∀ (O : ValuationSubring K) (u : GL (Fin N) O) (v : GL (Fin 1) O), (∀ i j, (u.val i j : K) = γ (.inl (i, j))) → (∀ i j, (v.val i j : K) = γ (.inr (i, j))) →
@@ -116,5 +116,5 @@ theorem inrIdentity (ms : AevalCondition_4) (tb : ElimInrCoeffCondition) (smImpl
       Matrix.ext fun k k' => by simp [one_apply, apply_ite (Rat.cast : ℚ → K)], (ms s N K _).1] at k
     simpa [((ms s N K 0).2.2.2.2.1 d _).2] using k
   · rw [m, ← hvImpl, show (Matrix.of fun i i' => γ (.inl (i, i'))) = (Matrix.GeneralLinearGroup.map O.subtype u).val from Matrix.ext fun i i' => (hu i i').symm]
-    exact linearIndependentGtSubmodule tb smImpl submoduleInProof_8 O (by simpa using (Matrix.isUnit_iff_isUnit_det _).1 v.isUnit) (existsCastSubmatrix s N c d K O _ _ ((ms s N K 0).2.2.2.2.1 d y).1 (fun i j => ⟨(u.val i j).2, ((u⁻¹).val i j).2⟩) h)
+    exact linearIndependentGtSubmodule tb smImpl argumentInProof_510 O (by simpa using (Matrix.isUnit_iff_isUnit_det _).1 v.isUnit) (argumentInProof_466 s N c d K O _ _ ((ms s N K 0).2.2.2.2.1 d y).1 (fun i j => ⟨(u.val i j).2, ((u⁻¹).val i j).2⟩) h)
 end ProjectiveVarieties.D.submonoidInProof

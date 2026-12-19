@@ -161,7 +161,7 @@ end LiftSubmoduleMatrixCondition
 open LiftSubmoduleMatrixCondition in
 theorem hGGAsSum_2 : LiftSubmoduleMatrixCondition := by
   intro G G' hG γ α f g hf
-  have hg : g + g ≤ G' g := hG.le (hG.1.add_memInProof (i := 0) le_rfl le_rfl) (by norm_num)
+  have hg : g + g ≤ G' g := hG.le (hG.1.add_le_iterate_succ (i := 0) le_rfl le_rfl) (by norm_num)
   have hN : 2 * g ≤ G' g := by omega
   refine ⟨fun R _ c => (totalDegreeBound_8 c f).trans (hf.1.trans (by omega)), ?_⟩
   intro F _ _ c L hL hc

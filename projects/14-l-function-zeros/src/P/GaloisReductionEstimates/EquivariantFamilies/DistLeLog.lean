@@ -66,8 +66,8 @@ theorem distLeLog_11 {K : Type} [Field K] (W : GaussianGeometry K) {q D Ω P : �
   have hXInProof_6 : IsDeterminedBy Y' V :=
     xInProof_12 hY' (xInProof_8 hFDivisibility fun ω ω' e => by simp only [hV, Prod.ext_iff] at e; exact e.2)
   have hXInProof_10 : IsDeterminedBy Z₂ V := xInProof_8 hXInProof_9 hXInProof_6
-  have hL₁ : Loc Z₁ := hL.rootSharpMordellConjecture hExtIffIdentity
-  have hL₂ : Loc Z₂ := hL.rootSharpMordellConjecture hXInProof_10
+  have hL₁ : Loc Z₁ := hL.of_isDeterminedBy hExtIffIdentity
+  have hL₂ : Loc Z₂ := hL.of_isDeterminedBy hXInProof_10
   have hLocIdentity_18 : Loc (pairVariables Z₁ Z₂) := hL₁.evalEqZero hL₂
   have hcard : ∀ {α : Type} (A : MixedSampleSpace → α), IsDeterminedBy A V → (Set.range A).ncard ≤ q * D := by
     intro α A hA
@@ -92,8 +92,8 @@ theorem distLeLog_11 {K : Type} [Field K] (W : GaussianGeometry K) {q D Ω P : �
     constructor
     · intro h h'; exact h ⟨⟨h'.1.symm, h'.2.1.symm⟩, h'.2.2.symm⟩
     · intro h h'; exact h ⟨h'.1.1.symm, h'.1.2.symm, h'.2.symm⟩
-  have hAddLeL : Loc (pairVariables AevalCharZeroCondition Z₂) := (hL₂.rootSharpMordellConjecture hXInProof_8).evalEqZero hL₂
-  have frInProof_2 : Loc (pairVariables Z₁ colIdentity_3) := hL₁.evalEqZero (hL₁.rootSharpMordellConjecture hColIdentityIdentity_2)
+  have hAddLeL : Loc (pairVariables AevalCharZeroCondition Z₂) := (hL₂.of_isDeterminedBy hXInProof_8).evalEqZero hL₂
+  have frInProof_2 : Loc (pairVariables Z₁ colIdentity_3) := hL₁.evalEqZero (hL₁.of_isDeterminedBy hColIdentityIdentity_2)
   have hA := subLeBinEntropy hLocIdentity_18 hAddLeL hN
   have hB := subLeBinEntropy hLocIdentity_18 frInProof_2 hN
   have specInProof : IsDeterminedBy (pairVariables AevalCharZeroCondition Z₂) (pairVariables Z₁ Z₂) := fun ω ω' e => by

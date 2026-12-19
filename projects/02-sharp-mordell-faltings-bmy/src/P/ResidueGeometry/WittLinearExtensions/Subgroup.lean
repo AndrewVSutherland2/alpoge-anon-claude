@@ -93,7 +93,7 @@ theorem subgroupZModIff_3 {p m : ℕ} (x : VectorModPow p m) : x ∈ ArithmeticP
     rfl
   rw [this, Finsupp.mem_supported]
   simp only [Set.subset_def, Finset.mem_coe, Finsupp.mem_support_iff, Set.mem_compl_iff, Set.mem_singleton_iff]
-  exact ⟨fun h => by_contra fun h0 => h 0 h0 rfl, fun h0 l hl hAlgebraMapNeZero => hl (hAlgebraMapNeZero ▸ h0)⟩
+  exact ⟨fun h => by_contra fun h0 => h 0 h0 rfl, fun h0 l hl argumentInProof_405 => hl (argumentInProof_405 ▸ h0)⟩
 
 end PrimeSubmoduleCondition_3
 

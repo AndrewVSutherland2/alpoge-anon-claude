@@ -20,7 +20,7 @@ variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 theorem finrankBoundEqZMod (E : LocalResolutionData L) (r : ℕ) {q : ℕ} (X : MixedSampleSpace → expIdentity E.w.D q) (o : MixedSampleSpace) (j : E.w.D) :
     E.finrankBound r X o j = (((X o j).val : ℤ) : ZMod (E.P ^ r)) := by
-  simp only [LocalResolutionData.finrankBound, expIdentity_2, QuantitativeImpl.PairMemDomUpperData.submoduleInProof_5, reprIdentity]
+  simp only [LocalResolutionData.finrankBound, expIdentity_2, GaloisPrimeEstimates.PairMemDomUpperData.submoduleInProof_5, reprIdentity]
 
 theorem finrankBound_14 (E : LocalResolutionData L) (r : ℕ) [NeZero (E.P ^ r)] (hr : r ≤ ⌈E.Z ^ 5⌉₊)
     (Y : MixedSampleSpace → expIdentity E.w.D E.top) (H : MixedSampleSpace → expIdentity E.w.D (E.localResolutionData r)) (h : IsUniformLocal (pairVariables Y H)) :

@@ -351,8 +351,8 @@ theorem lamPos_3 (A : EvenAevalIdentityValuationData K n) (a : FinitePlace K →
   obtain ⟨hli, hk⟩ := hS
   obtain ⟨w⟩ := (inferInstance : Nonempty (InfinitePlace K))
   have hx0 : x i ≠ 0 := hli.ne_zero i
-  have hAevalEqZero : A.inf w *ᵥ x i ≠ 0 := fun h => hx0 (Matrix.eq_zero_of_mulVec_eq_zero (hA w) h)
-  obtain ⟨j, hj⟩ := Function.ne_iff.1 hAevalEqZero
+  have argumentInProof_403 : A.inf w *ᵥ x i ≠ 0 := fun h => hx0 (Matrix.eq_zero_of_mulVec_eq_zero (hA w) h)
+  obtain ⟨j, hj⟩ := Function.ne_iff.1 argumentInProof_403
   have hpos : 0 < w ((A.inf w *ᵥ x i) j) := InfinitePlace.pos_iff.2 (by simpa using hj)
   rw [(hk i).2.1]
   exact lt_of_lt_of_le (mul_pos (Real.exp_pos _) hpos) (expBound_20 A b (x i) w j)

@@ -132,20 +132,20 @@ theorem powIdentity_455 (g₀ : g ≠ 0) (M₀ : M ≠ 0) {σ : Γ} (hσ : σ �
   have M₁ : (M : ℚ) ≠ 0 := Nat.cast_ne_zero.2 M₀
   let i : Fin g := ⟨0, Nat.pos_of_ne_zero g₀⟩
   let u : Fin g → ℚ := (M : ℚ)⁻¹ • Pi.single i 1
-  have weierstrassPIdentity (m : ℕ) (c : ZmultiplesCarrier (Fin g)) (h : m • c ∈ submoduleInProof_19 (Fin g)) : m • c ∈ X.lattice := by
+  have argumentInProof_523 (m : ℕ) (c : ZmultiplesCarrier (Fin g)) (h : m • c ∈ submoduleInProof_19 (Fin g)) : m • c ∈ X.lattice := by
     simpa using X.exponent _ h
   have int (m : ℕ) (j : Fin g) : ∃ z : ℤ, m * (M : ℚ) * u j = z := by
     by_cases h : j = i
     · exact ⟨m, by simp [u, h, M₁]⟩
     · exact ⟨0, by simp [u, h]⟩
-  have ha : M • ((u, 0) : ZmultiplesCarrier (Fin g)) ∈ X.lattice := weierstrassPIdentity _ _ (NatCastPosMemZmultiplesIffTheory.zModIff.2
+  have ha : M • ((u, 0) : ZmultiplesCarrier (Fin g)) ∈ X.lattice := argumentInProof_523 _ _ (NatCastPosMemZmultiplesIffTheory.zModIff.2
     ⟨fun j => (int 1 j).imp fun z hz => by simpa using hz, fun _ => ⟨0, by simp⟩⟩)
-  have hb : M • ((0, u) : ZmultiplesCarrier (Fin g)) ∈ X.lattice := weierstrassPIdentity _ _ (NatCastPosMemZmultiplesIffTheory.zModIff.2
+  have hb : M • ((0, u) : ZmultiplesCarrier (Fin g)) ∈ X.lattice := argumentInProof_523 _ _ (NatCastPosMemZmultiplesIffTheory.zModIff.2
     ⟨fun _ => ⟨0, by simp⟩, fun j => (int 1 j).imp fun z hz => by simpa using hz⟩)
   have mv (c : ZmultiplesCarrier (Fin g)) (hc : M ^ 3 • c ∈ submoduleInProof_19 (Fin g)) : MatrixAlgCondition (X.action σ) (2 * M) c c := by
     refine hσ _ ?_
     rw [← QuotientAddGroup.mk_nsmul, QuotientAddGroup.eq_zero_iff]
-    convert weierstrassPIdentity _ _ hc using 1
+    convert argumentInProof_523 _ _ hc using 1
     rw [← Nat.cast_smul_eq_nsmul ℚ, ← Nat.cast_smul_eq_nsmul ℚ, smul_smul]
     congr 1
     push_cast

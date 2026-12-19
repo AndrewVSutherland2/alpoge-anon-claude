@@ -28,10 +28,10 @@ theorem finrankCard_4 : ArithmeticCondition_435 := by
   let v : (F →ₐ[ℚ] ℂ) × (F →ₐ[ℚ] ℂ) → Fin n → ℂ := fun p i => p.1 (e.symm i) - p.2 (e.symm i)
   let L : Finset (Fin n → ℂ) := (Finset.univ.filter fun p : (F →ₐ[ℚ] ℂ) × (F →ₐ[ℚ] ℂ) => p.1 ≠ p.2).image v
   have hL : ∀ l ∈ L, l ≠ 0 := by
-    intro l hl hAlgebraMapNeZero
+    intro l hl argumentInProof_405
     obtain ⟨⟨σ, τ⟩, hp, rfl⟩ := Finset.mem_image.mp hl
     refine (Finset.mem_filter.mp hp).2 (algHomExtOfAdjoinEqTopEq_2 hT fun t ht => ?_)
-    have := congrFun hAlgebraMapNeZero (e ⟨t, ht⟩)
+    have := congrFun argumentInProof_405 (e ⟨t, ht⟩)
     simpa [v, sub_eq_zero] using this
   have hcard : L.card ≤ d ^ 2 := by
     calc L.card ≤ (Finset.univ.filter fun p : (F →ₐ[ℚ] ℂ) × (F →ₐ[ℚ] ℂ) => p.1 ≠ p.2).card :=

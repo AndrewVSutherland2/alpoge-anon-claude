@@ -1,5 +1,5 @@
 module
-public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.LowLam
+public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.SpanGenerator2
 public import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.SpanIdentity
 
 @[expose] public section
@@ -175,9 +175,9 @@ theorem matrixGe (hγ : IsWindowRangeWeight p γ) (hE : IsUniformLocal E) (a : F
   let R := fun x y : W.M.F => ∃ j ≤ n, x = S.G γ n j E ∧ y = digitFiltration D n (low γ j) E
   obtain ⟨E', -, ind⟩ := isRatLeSqrt Unit hE.1
   obtain ⟨B, hB, -⟩ := hE.rangeIdentity ind.symm
-  obtain ⟨topInProof, -, -, comapBound, -⟩ := matrixSpanRange (D := D) hE hB
+  obtain ⟨argumentInProof_516, -, -, comapBound, -⟩ := matrixSpanRange (D := D) hE hB
   have G : FlatComapBoundMemSpanData (truncEntropySum W n E) (spanRange_15 W n B E) (IsDenseHjTheory.spanRange_7 D E) R := by
-    refine ⟨topInProof, IsDenseHjTheory.spanRange_9 hE, ?_, ?_, ?_, ?_⟩
+    refine ⟨argumentInProof_516, IsDenseHjTheory.spanRange_9 hE, ?_, ?_, ?_, ?_⟩
     · rintro _ ⟨δ, hδ, rfl⟩
       exact comapBound δ hδ
     · rintro x y ⟨j, -, -, rfl⟩
@@ -198,7 +198,7 @@ theorem matrixGe (hγ : IsWindowRangeWeight p γ) (hE : IsUniformLocal E) (a : F
   have span : Span R (S.aevalNeIdeal γ n a E)
       (boxSum Finset.univ fun j : Fin n => a j • digitFiltration D n (low γ (j + 1)) E) :=
     Span.spanInProof fun j _ => .smul _ (.gen ⟨j + 1, j.2, rfl, rfl⟩)
-  obtain ⟨δ, hδ, e⟩ := G.submoduleSystemMembership span
+  obtain ⟨δ, hδ, e⟩ := G.mem_of_span span
   exact ⟨δ, hδ, e ▸ G.genRefl span⟩
 
 end PrimePowerFiltrationSystem

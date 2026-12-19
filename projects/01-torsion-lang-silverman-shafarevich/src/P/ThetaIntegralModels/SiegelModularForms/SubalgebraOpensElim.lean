@@ -2,7 +2,7 @@ module
 public import P.ThetaIntegralModels.SiegelModularForms.PNeTotalDegree
 public import P.ThetaIntegralModels.SiegelModularForms.Frame
 public import P.ThetaIntegralModels.SiegelModularForms.FactorialSubalgebraOpens
-public import P.ThetaIntegralModels.SiegelModularForms.BoundedDegreeImplMono
+public import P.ThetaIntegralModels.SiegelModularForms.BoundedMono
 
 @[expose] public section
 

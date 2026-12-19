@@ -109,7 +109,7 @@ theorem hcolsMatrix_2 : Nonempty (PreorderSubMonotoneTagData r) := by
     fun a b p q => ?_⟩⟩
   simp only [Function.comp_assoc]
   have e : ∀ K : _ → M.Sub Unit, mvPolynomialIffEval p K = (detNeZero_2 1 K).comap p := fun K => by
-    rw [matrixIdentity_65, comapSubmoduleEqMul, Matrix.one_mul]
+    rw [matrixIdentity_65, comapEqMul, Matrix.one_mul]
   rw [e, ← MeasuredSubmoduleSystem.relIdentity_6, mulIdentity_217, ← MeasuredSubmoduleSystem.relIdentity,
     ← ENNReal.toReal_eq_toReal_iff' (FiniteMassSubmoduleSystem.relDistinct _ _) ENNReal.coe_ne_top, ENNReal.coe_toReal,
     FiniteMassSubmoduleSystem.relEqSub le_sup_right, ← matrixIdentity_68, ← Sum.comp_elim, evalDistinctSubMembership, evalDistinctSubMembership,

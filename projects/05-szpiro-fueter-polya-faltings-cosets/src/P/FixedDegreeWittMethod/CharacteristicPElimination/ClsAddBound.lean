@@ -81,7 +81,7 @@ theorem mvPolynomialInProof_722 (hS : MvPolynomialInjectiveCondition) {k a k' Q 
   have one : ∀ {F : MvPolynomial (Option (σ ⊕ ν)) ℤ} {g : MvPolynomial (LeadInlCarrier σ ν φ) ℤ} {e : ℕ},
       CharZeroCondition k (3 * Q) J F → MonomialTotalDegreeCondition g e → k + e ≤ k' → CharZeroCondition k' Q J (rename .inl F * g) :=
     fun hF hg he => (two hF hg hg he he).1
-  have hMvPolynomialIdentity_94 : ∀ f, MonomialTotalDegreeCondition (subgroupEquivEval bi σ f) 1 := fun f => mvPolynomialInProof_596 _
+  have hMvPolynomialIdentity_94 : ∀ f, MonomialTotalDegreeCondition (biVariable bi σ f) 1 := fun f => mvPolynomialInProof_596 _
   refine ⟨one hD ((hMvPolynomialIdentity_94 none).mul (cardInProof_109 _)) (by omega), ?_⟩
   rintro (⟨f, w⟩ | ⟨f, i⟩)
   · exact one (hb f w) (((mvPolynomialInProof_596 _).mul (hMvPolynomialIdentity_94 none)).mul (cardInProof_109 _)) (by omega)
@@ -187,7 +187,7 @@ theorem clsAddBound : ArithmeticSubmoduleMatrixCondition_18 := by
     have := hx (.inr (bi f))
     rw [h, Int.cast_zero] at this
     exact mul_ne_zero hRBound_3 (hbiImpl f) this.symm
-  obtain ⟨u, A, B, lam, mu, hu, isRelPrimeBind, mvPolynomialInProof_4⟩ := hP φ cls (fun f => x (.inr (bi (some f))) * d none ^ (n * k))
+  obtain ⟨u, A, B, lam, mu, hu, isRelPrimeBind, argumentInProof_490⟩ := hP φ cls (fun f => x (.inr (bi (some f))) * d none ^ (n * k))
     (fun f => d (some f) ^ (n * k)) (x (.inr (bi none))) (submoduleInProof_41 none)
     (fun f => ⟨mul_ne_zero (submoduleInProof_41 _) (pow_ne_zero _ (d0 _).ne'), pow_ne_zero _ (d0 _).ne'⟩)
     fun q h => hd _ q q.2 (hint q) ((Nat.prime_iff_prime_int.1 q.2).dvd_of_dvd_pow h)
@@ -228,7 +228,7 @@ theorem clsAddBound : ArithmeticSubmoduleMatrixCondition_18 := by
   have z0 : ∀ o, z (.inl o) = x₀ o := congrFun z1Impl
   have em : ∀ T, eval z (optionEquivLeftEqZero σ ν T) = N * (∏ f, d f) * ∏ f ∈ T, u f := fun T => by
     simp only [optionEquivLeftEqZero, map_mul, map_prod, eval_X, z0, z2Impl, powMemAddSubmonoid, hNone_3]
-  have en : ∀ f, eval z (subgroupEquivEval bi σ f) = x (.inr (bi f)) := fun f => by rw [subgroupEquivEval, eval_X, z0, hNone_2]
+  have en : ∀ f, eval z (biVariable bi σ f) = x (.inr (bi f)) := fun f => by rw [biVariable, eval_X, z0, hNone_2]
   have eD : eval z (mvPolynomialInProof_238 k D bi) = eval x₀ (hom k D) * (x (.inr (bi none)) * (N * (∏ f, d f) * ∏ f, u f)) := by
     rw [mvPolynomialInProof_238, map_mul, map_mul, eval_rename, z1Impl, en, em]
   obtain ⟨hMvPolynomial_58, hMvPolynomial_50⟩ := mvPolynomialInProof_722 hS (a := n * k) (k' := realInProof_132) bi NumberFieldIsCMCondition (by omega) (castNonnegDivNonneg sD (by omega))
@@ -294,8 +294,8 @@ theorem clsAddBound : ArithmeticSubmoduleMatrixCondition_18 := by
           n * k * intLogHeight (d none) - Real.log |(t (.inr (bi none)) : ℝ)| := by
         rw [Real.log_abs, Real.log_abs, Rat.cast_div, Rat.cast_pow, Rat.cast_intCast,
           Real.log_div (pow_pos comapInProof _).ne' (Rat.cast_ne_zero.2 (hbiImpl _)), Real.log_pow, arithmeticEqLog_4 (d0 none), Nat.cast_mul]
-      simp only [h2] at mvPolynomialInProof_4
-      rw [h1, h3] at mvPolynomialInProof_4
+      simp only [h2] at argumentInProof_490
+      rw [h1, h3] at argumentInProof_490
       have h4 : (n : ℝ) * k / Q ≤ 1 / (2 * k) := by
         rw [div_le_div_iff₀ (by linarith) (by linarith), hQ]
         push_cast

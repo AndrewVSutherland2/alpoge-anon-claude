@@ -13,7 +13,7 @@ open NumberField Module Finset AckCondition
 
 variable {n : ℕ} {K : intermediateFieldInProof_5} [NumberField K] {β : Basis (Fin n) ℚ K} {T : Fin n →
     Matrix (Fin n) (Fin n) ℤ}
-  {δ : Fin n → ℚ} {b k H ν : ℕ} {out : Finset (ExplicitConstantsFormImpl n)}
+  {δ : Fin n → ℚ} {b k H ν : ℕ} {out : Finset (EncodedEquations n)}
 
 omit [NumberField K] in
 private theorem normEqLog (int : IsIntegral ℤ (encodableEncode β δ)) :
@@ -105,7 +105,7 @@ theorem outEncodableEncode (nine : 9 ∣ k) (h : ∀ x ∈ out, ∃ g ≤ b, ∃
   have ⟨A, dim, d, _⟩ := valid.existsDim
   ⟨A, ⟨dim.trans_le hg, (iffEncodableEncode int valid nine d).1 ⟨two, three⟩⟩, coneInProof_13 A d⟩
 
-theorem existsOut {S : ℕ} (bound : BoundedDegreeImpl (b + n) (factorialNatAbs T δ b) S)
+theorem existsOut {S : ℕ} (bound : AbelianSearchBounds (b + n) (factorialNatAbs T δ b) S)
     (hk : (factorialInProof_12 (b + n) S).factorial = k)
     (hH : factorialInProof_22 (b + n) (factorialNatAbs T δ b) S + 2 * denseInProof_2 b k ^ 2 = H)
     (h : ∀ g ≤ b, ∀ m (c : SpacePtsConditionCondition g k m), c.IsAdmissibleImpl K (factorialNatAbs T δ b) →

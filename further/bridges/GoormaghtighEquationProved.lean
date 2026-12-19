@@ -17,10 +17,10 @@ theorem arithmeticExplicitInequalities_5_agree :
     @GoormaghtighEquation.arithmeticExplicitInequalities_5 = @Arithmetic.PolynomialAbcCorollaries.ExplicitInequalitiesImpl.arithmeticExplicitInequalities_5 := rfl
 
 theorem explicitInequalities_11_agree :
-    @GoormaghtighEquation.explicitInequalities_11 = @Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.explicitInequalities_11 := rfl
+    @GoormaghtighEquation.explicitInequalities_11 = @Arithmetic.AckermannBounds.PolynomialValueApplications.explicitInequalities_11 := rfl
 
 theorem arithmeticInProof_131_agree :
-    @GoormaghtighEquation.arithmeticInProof_131 = @Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.arithmeticInProof_131 := rfl
+    @GoormaghtighEquation.arithmeticInProof_131 = @Arithmetic.AckermannBounds.PolynomialValueApplications.arithmeticInProof_131 := rfl
 
 theorem factorialInProof_39_agree :
     @GoormaghtighEquation.factorialInProof_39 = @Corollaries.factorialInProof_39 := rfl
@@ -50,6 +50,6 @@ theorem theoremProved : GoormaghtighEquation.Statement := by
   unfold GoormaghtighEquation.Statement
   rw [GoormaghtighBound_agree, goormaghtighMax_agree, integerConstant_agree, factorialRange_6_agree,
     arithmeticInProof_131_agree]
-  exact Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.goormaghtigh_bounded
+  exact Arithmetic.AckermannBounds.PolynomialValueApplications.goormaghtigh_bounded
 
 end GoormaghtighEquationProof

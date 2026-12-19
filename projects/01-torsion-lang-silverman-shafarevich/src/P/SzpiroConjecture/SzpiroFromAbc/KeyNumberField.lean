@@ -55,9 +55,9 @@ public theorem keyNumberField_2 : CorollariesCondition_52 := by
     have hx : (0 : ℝ) ≤ m := m.cast_nonneg
     have hidx : ((szpiroIndex m : ℕ) : ℝ) = 36 * (m : ℝ) + 40 := by
       simp [szpiroIndex]
-    have hSzpiroIndexIdentity := hC d (szpiroIndex m)
-    rw [hidx] at hSzpiroIndexIdentity
-    have hS := isIntegralInProof_181 d _ _ (addPos_20 hx) (addStrictBound_25 hx) hSzpiroIndexIdentity locInProof_62 hZP disjointInProof_22 F hF W hW
+    have argumentInProof_383 := hC d (szpiroIndex m)
+    rw [hidx] at argumentInProof_383
+    have hS := isIntegralInProof_181 d _ _ (addPos_20 hx) (addStrictBound_25 hx) argumentInProof_383 locInProof_62 hZP disjointInProof_22 F hF W hW
     exact mLeAdd_6 hx (Nat.cast_nonneg _) hS
   constructor
   · intro d m F _ _ hF W hW

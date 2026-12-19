@@ -35,7 +35,7 @@ private theorem submoduleInProof_72.subEqInf_2 {J : Type} (s : Finset J) (w : J 
     ∀ (M : SubmoduleSystem.{u} R) (U : A → M.Sub Unit), w'.eval U = s.inf fun j => (w j).eval U := by
   classical
   induction s using Finset.induction_on with
-  | empty => exact ⟨.comap 0 (.bot Unit), fun M U => by simp only [submoduleInProof_72.eval, comapSubmoduleEqTop, Finset.inf_empty]⟩
+  | empty => exact ⟨.comap 0 (.bot Unit), fun M U => by simp only [submoduleInProof_72.eval, comapEqTop, Finset.inf_empty]⟩
   | insert j s _ h =>
     obtain ⟨v, hvImpl⟩ := h
     exact ⟨.inf (w j) v, fun M U => by simp only [submoduleInProof_72.eval, hvImpl, Finset.inf_insert]⟩

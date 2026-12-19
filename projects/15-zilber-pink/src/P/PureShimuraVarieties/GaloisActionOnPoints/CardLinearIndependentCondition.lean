@@ -54,10 +54,10 @@ theorem arithmeticActionIdentity (γ δ : memPts N) (y) : arithmeticAction (γ *
   (congrArg (· *ᵥ y) (Matrix.map_mul (f := Int.castRingHom ℝ))).trans (mulVec_mulVec _ _ _).symm
 theorem arithmeticActionEqEval (y : MatrixMvPolynomialCondition N ℝ) : arithmeticAction 1 y = y :=
   (congrArg (· *ᵥ y) (Matrix.map_one _ Int.cast_zero Int.cast_one)).trans (one_mulVec y)
-theorem arithmeticActionMembership (lv : F.CanonicalHeightsImpl) {γ y} (h : γ ∈ D.subMembership M) (hy : y ∈ D.X) : arithmeticAction γ y ∈ D.X :=
+theorem arithmeticActionMembership (lv : F.MemCongruenceSubgroupIff) {γ y} (h : γ ∈ D.subMembership M) (hy : y ∈ D.X) : arithmeticAction γ y ∈ D.X :=
   (((lv D M).1 γ).1 h).1.2.subset ⟨y, hy, rfl⟩
 
-theorem subringInProof_61 (lv : F.CanonicalHeightsImpl) (h : D.subringInProof_4 M k f) (e : ∀ y ∈ D.X, f' y = f y) : D.subringInProof_4 M k f' :=
+theorem subringInProof_61 (lv : F.MemCongruenceSubgroupIff) (h : D.subringInProof_4 M k f) (e : ∀ y ∈ D.X, f' y = f y) : D.subringInProof_4 M k f' :=
   ⟨⟨h.1.1.imp fun _ a => ⟨a.1, fun y m => (e y m).trans (a.2 y m)⟩, h.1.2.imp fun _ a => a.imp fun _ a y m =>
     e y m ▸ a y m⟩, fun γ a y m => by rw [e y m, e _ (arithmeticActionMembership lv a m), h.2 γ a y m]⟩
 
@@ -163,7 +163,7 @@ theorem varAtlas (ch : PureShimura.N.EqvSymCondition) (addBound_3 : F.LieSubmodu
     (c : MonodromyFramework.MatrixIsOpenConvexIsConnectedData D) (M0 : 0 < M) (M3Impl : 3 ∣ M) : ∃ (k : ℕ) (A : InsertRangeCondition D.X c.N), 0 < k ∧
       (∀ x : D.X, ∀ᶠ v in 𝓝 0, (A.φ x v).1 = c.pt (c.cd x + v)) ∧
       ∀ j φ, (φ ∈ A.R j ↔ ∃ f, D.subringInProof_4 M (k * j) f ∧ φ = fun x => f x.1) ∧ (φ ∈ A.J j → ∃ f,
-        (∀ γ, ArithmeticActionCondition_2 D.L D.y₀ γ → LinearIndependentEvalCondition D (k * j) (idealInProof D γ (k * j) f)) ∧ φ = fun x => f x.1) := by
+        (∀ γ, IsAut D.L D.y₀ γ → LinearIndependentEvalCondition D (k * j) (idealInProof D γ (k * j) f)) ∧ φ = fun x => f x.1) := by
   classical
   have := a0 D M ⊤ _ M0 M3Impl inlEqMvPolynomial
   have ir := (addBound_3 D _ _ inlEqMvPolynomial).2.2.2.2.2.2.2.1
@@ -211,16 +211,16 @@ def CardLinearIndependentCondition : Prop := ∀ (D : Dt) (M m : ℕ), 0 < M →
   ((∀ T ∈ 𝒯, T.card = 1) ∧ (LinearIndependent ℂ fun i (y : D.X) => θ y i) ∧ ∃ w, m ∣ w ∧ 0 < w ∧ ∀ j f, D.subringInProof_4 M (w * j) f ↔
     ∃ P : MvPolynomial (Fin r) ℂ, P.IsHomogeneous j ∧ ∀ y ∈ D.X, f y = eval (θ y) P) ∧ D.Base M θ 𝒯
 
-theorem addBoundMvPolynomial_2 (ch : PureShimura.N.EqvSymCondition) (lv : F.CanonicalHeightsImpl) (addBound_3 : F.LieSubmoduleCondition) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (finsuppAntidiagIffDegree : MonodromyFramework.CharZeroCardCondition) (wo : MonodromyFramework.SubringMatrixCondition) (s : SubalgebraCastGtCondition) (psImpl : CastGtAtTopCondition)
-    (matrixInProof_30 : IsCompactIsOpenCondition) (valuationLePow : ComputableUniformlyCondition) (a0 : SubmoduleSubmoduleMinpolyIdentity) (comapIffValuation : SubMembershipArithmeticAction) (fg : LinearIndependentMvPolynomial) : CardLinearIndependentCondition := fun D M μ M0 M3Impl valueNeZero_2 => by
+theorem addBoundMvPolynomial_2 (ch : PureShimura.N.EqvSymCondition) (lv : F.MemCongruenceSubgroupIff) (addBound_3 : F.LieSubmoduleCondition) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (finsuppAntidiagIffDegree : MonodromyFramework.CharZeroCardCondition) (wo : MonodromyFramework.SubringMatrixCondition) (s : SubalgebraCastGtCondition) (psImpl : CastGtAtTopCondition)
+    (matrixInProof_30 : IsCompactIsOpenCondition) (valuationLePow : ComputableUniformlyCondition) (a0 : SubmoduleSubmoduleMinpolyIdentity) (comapIffValuation : SubMembershipArithmeticAction) (fg : LinearIndependentMvPolynomial) : CardLinearIndependentCondition := fun D M μ M0 M3Impl argumentInProof_443 => by
   obtain ⟨c, -⟩ := addBound_2 D
   obtain ⟨k, A, mvPolynomialInProof, ev, H⟩ := varAtlas ch addBound_3 finsuppAntidiagIffDegree wo s psImpl matrixInProof_30 valuationLePow a0 c M0 M3Impl
-  obtain ⟨e, r, θ, 𝒯, g0Impl, e0, g1, g2, continuousLinearMapInProof, subgroupInProof_2⟩ := fg _ _ A μ valueNeZero_2
+  obtain ⟨e, r, θ, 𝒯, g0Impl, e0, g1, g2, continuousLinearMapInProof, subgroupInProof_2⟩ := fg _ _ A μ argumentInProof_443
   choose u u1 primrecGtUnpair using fun i => (H _ _).1.1 ((g1 1 fun x => θ x i).2 ⟨_, MvPolynomial.isHomogeneous_X ℂ i, fun x =>
     (MvPolynomial.eval_X i).symm⟩)
   obtain rfl : θ = fun x i => u i x.1 := funext₂ fun x i => congrFun (primrecGtUnpair i) x
   rw [mul_one] at u1
-  have finsuppStrictBound := mul_pos mvPolynomialInProof e0
+  have argumentInProof_399 := mul_pos mvPolynomialInProof e0
   have primeInProof : ∀ j f, D.subringInProof_4 M (k * e * j) f ↔ ∃ P : MvPolynomial (Fin r) ℂ, P.IsHomogeneous j ∧
       ∀ y ∈ D.X, f y = eval (fun i => u i y) P := fun j f => by
     rw [mul_assoc]
@@ -232,7 +232,7 @@ theorem addBoundMvPolynomial_2 (ch : PureShimura.N.EqvSymCondition) (lv : F.Cano
       funext fun i => (h i).symm.trans (mul_comm _ _)⟩
   have hs : ∀ {P : MvPolynomial (Fin r) ℂ} {j} (t : ℂ) v, P.IsHomogeneous j → eval (t • v) P = eval v P * t ^ j :=
     fun {P _} t v h => (congrArg (eval · P) (funext fun i => mul_comm _ _)).trans (mvPolynomialIdentity_19 v t h)
-  have rangeMeasure : ∀ a : D.IsCompactIndLinearIndependentYData, ∃ Θ, a.Ext M (fun y i => u i y) 𝒯 Θ ∧ ∀ x ∈ a.K, ∀ z, (∀ j, 0 ≤ (z j).im) → ∃ y,
+  have argumentInProof_501 : ∀ a : D.IsCompactIndLinearIndependentYData, ∃ Θ, a.Ext M (fun y i => u i y) 𝒯 Θ ∧ ∀ x ∈ a.K, ∀ z, (∀ j, 0 ≤ (z j).im) → ∃ y,
       D.subringInProof_7 (a.subringExt z) x y ∧ ∀ i, Θ (fun j => ex (z j / (2 * M)), D.co D.y₀ x) i * D.castGt (D.e2 (a.subringExt z)) x ^ (k * e) = u i y :=
     fun a => by
       obtain ⟨η, hValuePos_3, O, oneMemPow, powBoundInProof, oneBound, T⟩ := matrixInProof_30 D M a _ M0 a.existsValuationSubringAlgebraMap.1 a.existsValuationSubringAlgebraMap.2
@@ -252,11 +252,11 @@ theorem addBoundMvPolynomial_2 (ch : PureShimura.N.EqvSymCondition) (lv : F.Cano
       rw [arithmeticActionEqEval, eq_comm, mul_eq_right₀ n] at this
       rw [idealInProof, arithmeticActionEqEval, show D.castGt (adjoinEqA D 1) _ ^ _ = 1 from this, div_one]
       exact (congrFun f2 ⟨_, (t l analyticAtInProof).1⟩).symm
-  refine ⟨r, fun y i => u i y, 𝒯, ⟨fun T t => (continuousLinearMapInProof T t).elim fun _ a => a.1 ▸ rfl, g0Impl.2, _, g0Impl.1.mul_left k, finsuppStrictBound, primeInProof⟩,
-    fun i => (u1 i).1, ⟨_, finsuppStrictBound, primeInProof⟩, ⟨fun y m => g2.ne ⟨y, m⟩ trivial, fun y m =>
+  refine ⟨r, fun y i => u i y, 𝒯, ⟨fun T t => (continuousLinearMapInProof T t).elim fun _ a => a.1 ▸ rfl, g0Impl.2, _, g0Impl.1.mul_left k, argumentInProof_399, primeInProof⟩,
+    fun i => (u1 i).1, ⟨_, argumentInProof_399, primeInProof⟩, ⟨fun y m => g2.ne ⟨y, m⟩ trivial, fun y m =>
     g2.aevalIdentity_3 ⟨y, m⟩ trivial, fun z a b h => (g2.image z a b fun j P p q => h j P p fun y m => q ⟨y, m⟩ trivial).elim
       fun x a => ⟨x.1, x.2, a.2⟩⟩, fun y m y' m' => ⟨fun ⟨t, t0, p⟩ => by_contra fun n => ?_, ?_⟩, fun y ⟨a, b, _⟩ t h i => ?_,
-    fun a => (rangeMeasure a).imp fun _ h => h.1, (comapIffValuation D M M0 M3Impl).imp fun 𝒞 h => ⟨h.1, h.2.1, fun a m => (rangeMeasure a).imp fun Θ b =>
+    fun a => (argumentInProof_501 a).imp fun _ h => h.1, (comapIffValuation D M M0 M3Impl).imp fun 𝒞 h => ⟨h.1, h.2.1, fun a m => (argumentInProof_501 a).imp fun Θ b =>
       ⟨b.1, ?_⟩⟩⟩
   · obtain ⟨𝓜, o⟩ := (s D).1
     have key : ∀ y ∈ D.X, ∀ y' ∈ D.X, (∀ γ ∈ D.subMembership M, arithmeticAction γ y' ≠ y) → ∃ E : ℕ → MatrixMvPolynomialCondition D.n ℝ → ℂ,
@@ -267,7 +267,7 @@ theorem addBoundMvPolynomial_2 (ch : PureShimura.N.EqvSymCondition) (lv : F.Cano
       exact ⟨E, e1.mono fun _ h => h.1, by simpa [b] using (e2.tendsto_at (mem_of_mem_nhdsWithin m a)).norm, e3Impl y' m' n⟩
     obtain ⟨E, e1, e2, e3Impl⟩ := key y m y' m' fun γ a b => n ⟨γ⁻¹, inv_mem a, by rw [← b, ← arithmeticActionIdentity, inv_mul_cancel, arithmeticActionEqEval]⟩
     obtain ⟨E', d1, d2, d3⟩ := key y' m' y m fun γ a b => n ⟨γ, a, b.symm⟩
-    obtain ⟨j, ⟨a, b⟩, l⟩ := (finInf ((e1.and d1).and ((e3Impl.mul d3).eventually_lt ((e2.mul d2).pow 2) (by simp))) finsuppStrictBound).exists
+    obtain ⟨j, ⟨a, b⟩, l⟩ := (finInf ((e1.and d1).and ((e3Impl.mul d3).eventually_lt ((e2.mul d2).pow 2) (by simp))) argumentInProof_399).exists
     obtain ⟨P, a1, a2⟩ := (primeInProof j _).1 a
     obtain ⟨Q, b1Impl, b2Impl⟩ := (primeInProof j _).1 b
     rw [a2 y m, a2 y' m', b2Impl y m, b2Impl y' m', show (fun i => u i y') = _ from p, hs _ _ a1, hs _ _ b1Impl, norm_mul,

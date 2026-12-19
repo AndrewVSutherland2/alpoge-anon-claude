@@ -42,7 +42,7 @@ def NumberFieldCardCarrierCondition_11 : Prop := ∀ (F K : Type) [Field F] [Num
 
 end emptyInProof_13
 
-def ArithmeticFrameCondition_2 : Prop := CharZeroAbsoluteValueCondition_6 → Arithmetic.SuperellipticCurves.Frame.LocalImpl.NumberFieldSupportCondition_2 → ValuationConditionJumpCondition → CharZeroDerivationCondition_4 → NumberFieldDerivationCondition →
+def ArithmeticFrameCondition_2 : Prop := CharZeroAbsoluteValueCondition_6 → Arithmetic.SuperellipticCurves.Frame.LocalImpl.NumberFieldSupportCondition_2 → GrowthIterationLaws → CharZeroDerivationCondition_4 → NumberFieldDerivationCondition →
   CardCarrierPowerSeriesCondition → CharZeroLinearIndependentCondition → DerivationLinearIndependentCondition → CardNatAbsCondition_2 → MvPolynomialCoeffCondition_2 → ∀ G G', Lift G G' → SubmonoidConditionRepCondition G →
     NumberFieldSizedCondition G → NumberFieldCardCarrierCondition_2 G → NumberFieldCardCarrierCondition G → NumberFieldCardCarrierCondition_3 G → CharZeroMvPolynomialCondition_11 G → NumberFieldCardCarrierCondition_11 G'
 

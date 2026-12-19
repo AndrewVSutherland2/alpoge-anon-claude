@@ -129,15 +129,15 @@ theorem matrixLeSubMembership (h : ℝ) :
         detNeZero_2 ((1 : Matrix μ μ ℚ) ⊗ₖ (1 : Matrix μ' μ' ℚ)) (ρ.U ∘ subMembership 0 fun _ => (c₀, tagInProof_10)) := by
   refine bBound_7 ?_
   rintro ⟨i | u, j | u'⟩
-  on_goal 4 => refine le_sup_of_le_right ?_; convert scalarColumnImageBound_4 _ _ (u, u') using 2
+  on_goal 4 => refine le_sup_of_le_right ?_; convert columnImageBound_4 _ _ (u, u') using 2
   on_goal 3 =>
     refine le_sup_of_le_left (le_sup_of_le_right ?_)
-    convert scalarColumnImageBound_4 _ _ (Sum.inr (u, j)) using 2
+    convert columnImageBound_4 _ _ (Sum.inr (u, j)) using 2
   on_goal 2 =>
     refine le_sup_of_le_left (le_sup_of_le_right ?_)
-    convert scalarColumnImageBound_4 _ _ (Sum.inl (i, u')) using 2
+    convert columnImageBound_4 _ _ (Sum.inl (i, u')) using 2
   on_goal 1 =>
-    refine le_sup_of_le_left (le_sup_of_le_left ?_); convert scalarColumnImageBound_4 _ _ (i, j) using 2
+    refine le_sup_of_le_left (le_sup_of_le_left ?_); convert columnImageBound_4 _ _ (i, j) using 2
   all_goals try funext m
   all_goals simp [Tag.mul, subMembership, elimInProof_63, Matrix.kroneckerMap_apply]
 
@@ -185,8 +185,8 @@ theorem subMembershipIdentity_15 (hs : r.LocSubmoduleCondition_2) (hm : TagMatri
       detNeZero_2 (v ⊗ₖ v') (ρ.U ∘ subMembership (c + c) fun i => (a i.1, a' i.2)) ⊔
         pow _ (ρ.K ⟨(r₀, r₀'), 0⟩) :=
     le_sup_of_le_left (bBound_7 fun i =>
-      (scalarColumnImageInclusion _ (ρ.monotoneInProof_7 (hle i))).trans
-        (scalarColumnImageBound_4 (v ⊗ₖ v') (ρ.U ∘ subMembership (c + c) fun i => (a i.1, a' i.2)) i))
+      (columnImageInclusion _ (ρ.monotoneInProof_7 (hle i))).trans
+        (columnImageBound_4 (v ⊗ₖ v') (ρ.U ∘ subMembership (c + c) fun i => (a i.1, a' i.2)) i))
   have hZY := (subMembershipLeMatrix_4 v v' ρ hb' c ⟨(r₀, r₀'), 0⟩).trans (sup_le_sup_right
     (le_sup_left.trans (matrixIdentity_725 (c₀ := c₀) (tagInProof_10 := tagInProof_10) (a := a) (a' := a') v v' ρ c).ge) _)
   have h3 := (ρ.M.relBound_3 (matrixLeSubMembership (c₀ := c₀) (tagInProof_10 := tagInProof_10) (a := a) (a' := a') v v' ρ c)
@@ -209,7 +209,7 @@ theorem subMembershipIdentity_15 (hs : r.LocSubmoduleCondition_2) (hm : TagMatri
 end join
 
 omit [Fintype ι] in
-theorem tagEqSubMembership (h : ℝ) (a : ι → C) : Tag.existsCharZeroIsAlgClosed ∘ subMembership h a = subMembership (-h) a := rfl
+theorem tagEqSubMembership (h : ℝ) (a : ι → C) : Tag.neg ∘ subMembership h a = subMembership (-h) a := rfl
 
 theorem subMembershipIdentity_28 (r : CardMonoCondition C R) (b : κ → C) (a : ι → R) (m : Matrix κ ι ℚ) :
     r.matrixGeneralLinearGroup.N (subMembership 0 b) (subMembership 0 a) m = r.N (subMembership 0 a) (subMembership 0 b) m.transpose := by
@@ -220,7 +220,7 @@ theorem TagMatrixCondition_5.matrixGeneralLinearGroup (h : TagMatrixCondition_5 
   intros
   simp only [PreorderMatrixColTagData.tagIdentity, ← Matrix.kroneckerMap_transpose]
   rw [← h]
-  congr 1 <;> funext x <;> simp [Tag.existsCharZeroIsAlgClosed, Tag.mul, add_comm]
+  congr 1 <;> funext x <;> simp [Tag.neg, Tag.mul, add_comm]
 
 theorem ElimMatrixCondition_2.matrixGeneralLinearGroup {r : CardMonoCondition C R} {c₀ : C} {r₀ : R} {b : κ → R} {v : Matrix κ μ ℚ}
     (h : ElimMatrixCondition_2 r c₀ r₀ b v) : ElimMatrixCondition_3 r.matrixGeneralLinearGroup r₀ c₀ b v.transpose := by
@@ -230,7 +230,7 @@ theorem ElimMatrixCondition_2.matrixGeneralLinearGroup {r : CardMonoCondition C 
 theorem tagElim {r : CardMonoCondition C R} {τ t₀ : R} (h : r.TagMatrixCondition_2 τ t₀) : r.matrixGeneralLinearGroup.TagMatrixCondition τ t₀ := by
   intro ι κ _ _ b a m t
   simp only [PreorderMatrixColTagData.tagIdentity]
-  convert h (Tag.existsCharZeroIsAlgClosed ∘ a) (Tag.existsCharZeroIsAlgClosed ∘ b) m.transpose (-t) using 2 <;> funext o <;> cases o <;> rfl
+  convert h (Tag.neg ∘ a) (Tag.neg ∘ b) m.transpose (-t) using 2 <;> funext o <;> cases o <;> rfl
 
 theorem subMembershipIdentity_11 {c₀ : C} {r₀ : R} {tagInProof_10 : C'} {r₀' : R'} {b : κ → R} {b' : κ' → R'}
     {p : Matrix κ μ ℚ} {p' : Matrix κ' μ' ℚ} (hs : r.LocSubmoduleCondition_2) (hm : TagMatrixCondition_5 r₁ r₂ r)

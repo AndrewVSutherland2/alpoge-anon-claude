@@ -14,9 +14,9 @@ theorem mulLeCast (h : X * ad D.L ℂ μ = -X) (t : subringInProof_7 D μ₀ ξ 
   have b := congrArg (X *ᵥ ·) (fderivIdentity_5 (D := D) μ)
   simp only [mulVec_mulVec, h, neg_mulVec, mulVec_zero, mulVec_sub X] at a b
   linear_combination (norm := module) (2⁻¹ : ℂ) • a - b
-theorem detBound (c : μ ∈ pts D) (h : X * ad D.L ℂ μ = -X) (e : ad D.L ℂ μ *ᵥ ν = ν) : X * ad D.L ℂ ν = 0 := by
+theorem detBound (c : μ ∈ periodPoints D) (h : X * ad D.L ℂ μ = -X) (e : ad D.L ℂ μ *ᵥ ν = ν) : X * ad D.L ℂ ν = 0 := by
   rw [← mvPolynomialIff h, Matrix.mul_assoc, mulEqZero_3 (lIdentity c) e, Matrix.mul_zero]
-theorem centerInvariant (c₀ : μ₀ ∈ pts D) (c : μ ∈ pts D) (e : ad D.L ℂ μ₀ *ᵥ ξ = -ξ) (t : subringInProof_7 D μ₀ ξ μ) :
+theorem centerInvariant (c₀ : μ₀ ∈ periodPoints D) (c : μ ∈ periodPoints D) (e : ad D.L ℂ μ₀ *ᵥ ξ = -ξ) (t : subringInProof_7 D μ₀ ξ μ) :
     X * ad D.L ℂ μ = -X ↔ X * e2 D ξ * ad D.L ℂ μ₀ = -(X * e2 D ξ) := by
   obtain ⟨a, b⟩ := mulEqOne_55 (mulEqPow_41 (lIdentity c₀) e).2
   have m : e2 D ξ *ᵥ μ₀ = μ₀ + ξ := by
@@ -43,7 +43,7 @@ theorem cardEqAlgebraMap {P : FlipCondition n ℂ} {K : Submodule ℂ (MatrixMvP
       exact (congrArg ε (Subtype.ext (k _ (ε.symm v).2))).trans (ε.apply_symm_apply v)⟩
 theorem analyticAtGtPolynomial (x) : AnalyticAt ℝ X.mulVec x := ((LinearMap.toContinuousLinearMap X.mulVecLin).analyticAt x).restrictScalars
 theorem evalEqSuccAbove {M : FlipCondition n ℂ} : Mᵀ * Xᵀ = -Xᵀ ↔ X * M = -X := by rw [← transpose_mul, ← transpose_neg, transpose_inj]
-theorem algebraMapIdentity (h : μ₀ ∈ pts D) : ∃ g g' y₀, SubRelCondition D y₀ ∧ MvPolynomialIsHomogeneousCondition D.L g ∧ g * g' = 1 ∧ μ₀ = g *ᵥ m₀ D y₀ ∧
+theorem algebraMapIdentity (h : μ₀ ∈ periodPoints D) : ∃ g g' y₀, Pure D y₀ ∧ MvPolynomialIsHomogeneousCondition D.L g ∧ g * g' = 1 ∧ μ₀ = g *ᵥ m₀ D y₀ ∧
     g.mulVec '' {μ | ∃ y ∈ affineHeightIdeal D y₀, ∃ v ∈ G D ℝ 1, ∃ s ∈ G D ℂ 2, μ = matrixMvPolynomial_3 D y v s} = hermitianDomain D μ₀ := by
   obtain ⟨y, v, s, h, hvImpl, hs, e⟩ := h
   obtain rfl : μ₀ = matrixMvPolynomial_3 D y v s := e

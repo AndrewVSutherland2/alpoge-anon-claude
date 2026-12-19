@@ -14,7 +14,7 @@ import P.NumberFieldHouses.HouseAndTraceBounds.DualValue
 import P.GaussianGeometryMethod.TransferHypothesisProofs.Filter
 import P.NumberFieldHouses.RestrictionOfScalars.TowerGt
 
-namespace Arithmetic.AllDegreesForm.BoundedDegree.AddCommElimTheory
+namespace Arithmetic.AllDegreesForm.BoundedDegree.FixedDegreeProof
 open ArithmeticProofFramework Arithmetic.BinaryForms
 
 theorem subDep_5 : KeepKeepData.NumberFieldOrderReductionCondition := fun F _ _ T s m J hyp one hJImpl =>
@@ -27,4 +27,4 @@ theorem inequalityFixedDegree : InequalityFixedDegree := fun t F _ _ x h₀ h₁
   have := KeepKeepData.towerInProof_6 subDep_5 t F x h₀ h₁
   rwa [KeepKeepData.existsLogCard, add_comm _ (cfInProof F)] at this
 
-end Arithmetic.AllDegreesForm.BoundedDegree.AddCommElimTheory
+end Arithmetic.AllDegreesForm.BoundedDegree.FixedDegreeProof

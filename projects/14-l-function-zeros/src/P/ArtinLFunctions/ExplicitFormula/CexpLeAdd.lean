@@ -44,13 +44,13 @@ theorem cexpLeAdd {T : ℝ} (hT : 0 < T) {F : ℝ → ℝ} (hm : Measurable F)
   have hC0Impl : 0 ≤ C0 := by positivity
   set t0 := 1 + Real.pi / T with ht0Impl
   refine ⟨max (C0 * (1 + t0)) (2 * (Real.pi * K1)), fun a t ha1Impl ha2Impl => ?_⟩
-  set pairIdentity : ℝ → ℂ := fun u => (F u : ℂ) * cexp ((a + t * I) * u) with rEqZero
+  set pairIdentity : ℝ → ℂ := fun u => (F u : ℂ) * cexp ((a + t * I) * u) with argumentInProof_438
   have hL : cexpInProof_6 T F (a + t * I) = ∫ u in (0 : ℝ)..T, pairIdentity u := rfl
   have hnorm : ∀ x v : ℝ, ‖(x : ℂ) * cexp ((a + t * I) * v)‖ = |x| * Real.exp (a * v) := by
     intro x v
     simp [Complex.norm_exp]
   have hb0Impl : ∀ u ∈ Set.Icc 0 T, ‖pairIdentity u‖ ≤ LieSubmoduleSubmoduleCondition_2 * E := fun u hu => by
-    rw [rEqZero, hnorm]
+    rw [argumentInProof_438, hnorm]
     exact mul_le_mul (hbdImpl u hu) (hexpImpl a ha1Impl ha2Impl u hu) (Real.exp_pos _).le conjInProof_2
   have hpos : 0 < 1 + |t| := by positivity
   rw [hL]
@@ -99,10 +99,10 @@ theorem cexpLeAdd {T : ℝ} (hT : 0 < T) {F : ℝ → ℝ} (hm : Measurable F)
         rw [hCEqAdd, ← Complex.exp_add,
           show (a : ℂ) * h + (a + t * I) * ((v - h : ℝ) : ℂ) = (a + t * I) * v + (-((t : ℂ) * h) * I) by
             push_cast; ring, Complex.exp_add, hm1, mul_neg_one]
-      simp only [rEqZero]
+      simp only [argumentInProof_438]
       linear_combination (F (v - h) : ℂ) * e
     have hAEStronglyMeasurableEqBy_3 : AEStronglyMeasurable pairIdentity volume := by
-      rw [rEqZero]
+      rw [argumentInProof_438]
       fun_prop
     have expSymElim : IntervalIntegrable pairIdentity volume 0 T := by
       rw [intervalIntegrable_iff_integrableOn_Icc_of_le hT.le]

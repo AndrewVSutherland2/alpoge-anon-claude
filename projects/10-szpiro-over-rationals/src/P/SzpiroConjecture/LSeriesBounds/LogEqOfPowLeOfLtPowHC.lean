@@ -19,12 +19,12 @@ private lemma logLogNonneg_6 {C : ℕ} (hC : C ≤ 200000) (h : WeierstrassCurve
   intro W L M f a hΔ hL hM hE hf
   obtain ⟨c, hc1, hc, hP⟩ := h W L M f a hΔ hL hM hE hf
   refine ⟨c, hc1, hc.trans ?_, hP⟩
-  have differentiableOnEqExp : 0 ≤ log (2 * (M : ℝ)) := by
+  have argumentInProof_397 : 0 ≤ log (2 * (M : ℝ)) := by
     apply Real.log_nonneg
     have : (1 : ℝ) ≤ M := by exact_mod_cast hM
     linarith
   have hC' : (C : ℝ) ≤ 200000 := by exact_mod_cast hC
-  exact mul_le_mul_of_nonneg_right hC' differentiableOnEqExp
+  exact mul_le_mul_of_nonneg_right hC' argumentInProof_397
 
 theorem logInProof_91 : WeierstrassCurvePeriodPairCondition_11 :=
   logLogNonneg_6 (by rw [logIdentityEq]; norm_num) logInProof_109

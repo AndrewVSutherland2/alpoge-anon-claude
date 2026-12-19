@@ -55,7 +55,7 @@ theorem univLeZ {R : Type} [CommRing R] {M : SubmoduleSystem.{0} R} {ι : Type} 
     funext k
     simp [arithmeticActionEqSum]
   rw [e]
-  exact Z.1.sum_mem fun j hj => h j ⟨_, comapSubmoduleIff_4.1 (infIff.1 hx j hj), rfl⟩
+  exact Z.1.sum_mem fun j hj => h j ⟨_, comapIff_4.1 (infIff.1 hx j hj), rfl⟩
 
 theorem addBound_108 {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K} (U : ℕ → M.Sub Unit) (n i : ℕ) :
     (piSubspace fun j : Fin n => U (j + (i + 1))).map (polyMulMatrix X n n) ≤ piSubspace fun j : Fin n => U (j + i) := by
@@ -125,7 +125,7 @@ theorem relLeENNReal_3 {H : A.M.Sub (Fin n)} (hN : rationalImage (shift n) H ≤
     (fun i => ?_) n
   · rwa [(A.isPure_and_localRank_eq_rank ℓ _).2, (A.isPure_and_localRank_eq_rank ℓ _).2, last, ← MeasuredSubmoduleSystem.relIdentity_6] at h
   ·
-    refine ((A.realize ℓ).mono inf_le_right).trans (comapSubmoduleIff.1 ?_)
+    refine ((A.realize ℓ).mono inf_le_right).trans (comapIff.1 ?_)
     rw [grpOverEqUniv]
     refine univLeZ _ _ fun j => ?_
     rw [depIdentity_2, A.map_smul_eq_scale_padicValInt ℓ _ (A.isPure_and_localRank_eq_rank ℓ _).1.1 _ (pow_ne_zero _ hu), padicValIntIdentity_2]
@@ -133,7 +133,7 @@ theorem relLeENNReal_3 {H : A.M.Sub (Fin n)} (hN : rationalImage (shift n) H ≤
   ·
     have pure := (A.isPure_and_localRank_eq_rank ℓ (F (i + 1))).1
     rw [← A.map_smul_eq_scale_padicValInt ℓ _ pure.1 u hu, ← add_sub_cancel (shift n) (u • 1)]
-    refine (addBound_21 _ _ _).trans (sup_le_sup ((A.map_realize_le ℓ _ _).trans ((A.realize ℓ).mono ?_)) (comapSubmoduleIff.1 ?_))
+    refine (addBound_21 _ _ _).trans (sup_le_sup ((A.map_realize_le ℓ _ _).trans ((A.realize ℓ).mono ?_)) (comapIff.1 ?_))
     · refine (leInfInfLeLeftLe _ _ _).trans (inf_le_inf hN ?_)
       rw [shiftIdentity_3]
       exact addBound_108 U n i

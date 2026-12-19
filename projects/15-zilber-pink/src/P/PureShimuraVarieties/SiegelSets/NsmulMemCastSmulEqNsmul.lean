@@ -58,7 +58,7 @@ theorem subsemiringDep_3 (h : D.subsemiringDep D α) : D.subsemiringDep D α⁻�
     obtain ⟨z, a, rfl⟩ := (bijectiveSubsetMatrix h).2 m
     change valuationStrictBound D _ (valuationStrictBound D α z) ∈ _
     rwa [← mulIdentity_18, nonsing_inv_mul _ (isUnitDet_4 h), nIdentity_2]
-theorem mulIdentity_509 (h : D.subsemiringDep D α) : αᵀ * isKillingDistinct D.L ℚ * α = isKillingDistinct D.L ℚ := MvPolynomialIsHomogeneousCondition.isKillingDistinct h.2.2.1 (mul_nonsing_inv _ (isUnitDet_4 h))
+theorem mulIdentity_509 (h : D.subsemiringDep D α) : αᵀ * killingMatrix D.L ℚ * α = killingMatrix D.L ℚ := MvPolynomialIsHomogeneousCondition.isKillingDistinct h.2.2.1 (mul_nonsing_inv _ (isUnitDet_4 h))
 theorem ratLog (h : D.subsemiringDep D δ) (s : S ∈ subringInProof_33 D.n) (e : δ = 1 + M • S) : ∃ γ ∈ D.subMembership M, algebraMapIffMul γ = δ := by
   obtain ⟨B, rfl⟩ : δ ∈ subringInProof_33 D.n := by rw [e]; exact add_mem (one_mem _) (nsmul_mem s _)
   have k := congrArg det (mulIdentity_509 h)
@@ -89,14 +89,14 @@ theorem valuationIdentity_10 (h : D.subsemiringDep D α) (a : q • α ∈ subri
   ring
 
 theorem conclusionInProof : IsDomainIsIntegrallyClosedCondition := fun D q q0 => by
-  obtain ⟨d, A, -, d0, hA, -⟩ := existsElimInl_2 (isKillingDistinct D.L ℚ)⁻¹ (isKillingDistinct D.L ℚ)⁻¹
+  obtain ⟨d, A, -, d0, hA, -⟩ := existsElimInl_2 (killingMatrix D.L ℚ)⁻¹ (killingMatrix D.L ℚ)⁻¹
   have LatticeSubmoduleCondition := Nat.mul_pos d0 q0
   have k1Impl : ∀ α, SubalgebraEndFilterRelData D q α → (d * q) • α ∈ subringInProof_33 D.n ∧ (d * q) • α⁻¹ ∈ subringInProof_33 D.n := fun α h => by
     obtain ⟨B, e⟩ := subringMembership_19 h.2
-    refine ⟨by rw [mul_smul]; exact nsmul_mem (subringMembership_19 h.2) d, A * Bᵀ * isKillingDistinct D.L ℤ, ?_⟩
-    rw [map_mul, map_mul, show idealEqTop _ A = d • (isKillingDistinct D.L ℚ)⁻¹ from hA.trans (Nat.cast_smul_eq_nsmul _ _ _),
-      show idealEqTop _ Bᵀ = (q • α)ᵀ from congrArg transpose e, show idealEqTop _ (isKillingDistinct D.L ℤ) = isKillingDistinct D.L ℚ from rfl,
-      inv_eq_left_inv (A := α) (B := (isKillingDistinct D.L ℚ)⁻¹ * αᵀ * isKillingDistinct D.L ℚ) (by
+    refine ⟨by rw [mul_smul]; exact nsmul_mem (subringMembership_19 h.2) d, A * Bᵀ * killingMatrix D.L ℤ, ?_⟩
+    rw [map_mul, map_mul, show idealEqTop _ A = d • (killingMatrix D.L ℚ)⁻¹ from hA.trans (Nat.cast_smul_eq_nsmul _ _ _),
+      show idealEqTop _ Bᵀ = (q • α)ᵀ from congrArg transpose e, show idealEqTop _ (killingMatrix D.L ℤ) = killingMatrix D.L ℚ from rfl,
+      inv_eq_left_inv (A := α) (B := (killingMatrix D.L ℚ)⁻¹ * αᵀ * killingMatrix D.L ℚ) (by
         rw [mul_assoc _ αᵀ, mul_assoc, mulIdentity_509 h.1, nonsing_inv_mul _ (detNeZero D.mem).isUnit])]
     simp only [transpose_smul, smul_mul_assoc, mul_smul_comm, smul_smul, mul_comm q]
   have o : SubalgebraEndFilterRelData D q 1 := ⟨subsemiringDep_6, denDvdQ_2 q0 (nsmul_mem (one_mem _) _)⟩

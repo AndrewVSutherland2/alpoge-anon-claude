@@ -30,7 +30,7 @@ theorem hdistInjective : CorollariesCondition_198 := by
   have hsub := Corollaries.subLeLog x y
   rw [hsq, Nat.cast_ofNat] at hpowImpl
   rw [isFractionRingDivSurjective F τ] at hmul
-  have differentiableOnEqExp := Real.log_two_lt_d9
+  have argumentInProof_397 := Real.log_two_lt_d9
   push_cast
   linarith
 

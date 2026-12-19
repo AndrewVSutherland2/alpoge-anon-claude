@@ -43,7 +43,7 @@ theorem sumBound_63 (E : h.SupportMonomialDataMatrixExtData k) {s : Fin k → �
     have hle : IsGaloisSubTheory.subInProof_20 E s (n - 2) 1 ≤ IsGaloisSubTheory.subInProof_26 E v0 ((n - 2) * s v0) 1 := iInf_le _ v0
     refine (FiniteMassSubmoduleSystem.powLePowLeftSuccLeSuccLe hle).trans ?_
     unfold IsGaloisSubTheory.subInProof_26
-    rw [BinaryForms.ComapEqTruncTheory.subInfBotEq (BinaryForms.ComapEqTruncTheory.comapSubmoduleEqBot_2 (BinaryForms.matrixNeZero_2 (E.det v0) 1)), BinaryForms.sumIdentity_7,
+    rw [BinaryForms.ComapEqTruncTheory.subInfBotEq (BinaryForms.ComapEqTruncTheory.comapEqBot_2 (BinaryForms.matrixNeZero_2 (E.det v0) 1)), BinaryForms.sumIdentity_7,
       Fin.sum_univ_one]
     apply FiniteMassSubmoduleSystem.powLePowLeftSuccLeSuccLe
     have h2 := hW.ge v0 (n - 2)

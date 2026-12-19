@@ -6,7 +6,7 @@ open NumberField
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PlaneCurves
-open GenusImpl
+open PointedCurveNormalForms
 
 private lemma yMemSubmodule_8 {R : Type} [CommRing R] {g : ℕ} (C : MvPolynomialPolynomialConstBallData R g) (honeImpl : C.f 0 = 1)
     (hmul : ∀ i j, C.f i * C.f j ∈ Submodule.span R (Set.range C.f)) {y : R⸨X⸩} (hy : y ∈ C.ring) :

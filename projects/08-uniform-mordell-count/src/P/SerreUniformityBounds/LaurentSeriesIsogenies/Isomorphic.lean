@@ -57,7 +57,7 @@ lemma AlgebraMapSurjectiveCondition.evalLePow {a b : LaurentSeries K} {c d : K} 
     rw [← map_mul, PowerSeries.mul_inv_cancel G hd, map_one]
   rw [map_mul, div_eq_mul_inv, inv_eq_of_mul_eq_one_right h1]
 
-lemma AlgebraMapSurjectiveCondition.isomorphicImpl {a : LaurentSeries K} {c d : K} (hc : AlgebraMapSurjectiveCondition a c)
+lemma AlgebraMapSurjectiveCondition.unique {a : LaurentSeries K} {c d : K} (hc : AlgebraMapSurjectiveCondition a c)
     (hd : AlgebraMapSurjectiveCondition a d) : c = d := by
   obtain ⟨F, rfl, rfl⟩ := hc
   obtain ⟨G, hG, rfl⟩ := hd
@@ -66,7 +66,7 @@ lemma AlgebraMapSurjectiveCondition.isomorphicImpl {a : LaurentSeries K} {c d : 
 lemma AlgebraMapSurjectiveCondition.lamNeZero {a : LaurentSeries K} {c : K} (h : AlgebraMapSurjectiveCondition a c)
     (hc : c ≠ 0) : a ≠ 0 := by
   rintro rfl
-  exact hc (laurentSeries_2.isomorphicImpl h).symm
+  exact hc (laurentSeries_2.unique h).symm
 
 def WithTopOrderTopCondition (n : ℤ) (a : LaurentSeries K) : Prop :=
   (n : WithTop ℤ) ≤ a.orderTop
@@ -141,7 +141,7 @@ lemma coeffInProof_26 {a : LaurentSeries K} (h : WithTopOrderTopCondition 0 a) :
 
 lemma AlgebraMapSurjectiveCondition.coeff {a : LaurentSeries K} {c : K} (h : AlgebraMapSurjectiveCondition a c) :
     a.coeff 0 = c :=
-  (coeffInProof_26 h.hahnSeriesLeOrderTopIffForall).isomorphicImpl h
+  (coeffInProof_26 h.hahnSeriesLeOrderTopIffForall).unique h
 
 lemma coeffMono {a : LaurentSeries K}
     (h : WithTopOrderTopCondition 1 a) : AlgebraMapSurjectiveCondition a 0 := by

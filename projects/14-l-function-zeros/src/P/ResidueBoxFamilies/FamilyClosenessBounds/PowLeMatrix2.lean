@@ -1,5 +1,5 @@
 module
-public import P.ResidueBoxFamilies.CoefficientNets.ArtinLSeries
+public import P.ResidueBoxFamilies.CoefficientNets.CoeffIndexAndShifts
 public import P.GaloisPrimeEstimates.ScaleParameters.LamCondition
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.EtaleCoordinatesCondition
 public import P.ResidueBoxFamilies.FamilyOperations.Restrict
@@ -187,7 +187,7 @@ theorem dBound_10 {sc : UltrafilterTendstoAtTopRepData} (hT : ResidueFamilyEstim
   set e : ℝ := (u ^ 2000)⁻¹ with he
   set f : ℝ := (u ^ 5757)⁻¹ with hf
   have he0 : 0 < e := by positivity
-  have rEqZero : 0 < f := by positivity
+  have argumentInProof_438 : 0 < f := by positivity
   have hef : e ^ 2 = u ^ 1757 * f := by
     rw [he, hf, inv_pow, ← pow_mul]
     field_simp

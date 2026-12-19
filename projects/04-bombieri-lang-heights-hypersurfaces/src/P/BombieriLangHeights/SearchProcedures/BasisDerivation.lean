@@ -33,9 +33,9 @@ theorem hnEquivIffEq (hT : NumberFieldCharZeroCondition_4) (hD : CharZeroHasTrde
   obtain ⟨δ₀⟩ := hD K n (hT k K n hK)
   have hnn : n' = n := Fin.equiv_iff_eq.mp ⟨δ.indexEquiv δ₀⟩
   subst hnn
-  obtain ⟨-, m, ω, ⟨hValueNeZero_18, g, hg, hLe_66⟩, hreg⟩ := hG hn'
+  obtain ⟨-, m, ω, ⟨argumentInProof_431, g, hg, hLe_66⟩, hreg⟩ := hG hn'
   obtain ⟨ev, hinj, logHeightLeFinrank⟩ := hF k K n' m δ
-  have h0 : ev (ω 0) ≠ 0 := fun h => hValueNeZero_18 (hinj (h.trans (map_zero ev).symm))
+  have h0 : ev (ω 0) ≠ 0 := fun h => argumentInProof_431 (hinj (h.trans (map_zero ev).symm))
   refine ⟨m, fun i => ev (ω i), ?_, ?_⟩
   · have infinitePlaceInProof_41 : (fun i : Fin n' => ev (ω i.succ) / ev (ω 0)) = g := by
       funext i

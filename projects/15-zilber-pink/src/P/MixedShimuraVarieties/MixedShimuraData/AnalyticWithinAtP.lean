@@ -10,7 +10,7 @@ open OptimalSubvarieties (eeImpl matrixInProof_12)
 variable {n : ℕ} {D : Datum n} {μ₀ μ : MatrixMvPolynomialCondition n ℂ} {k k' : ℕ} {χ χ' : MatrixMvPolynomialCondition n ℚ} {f f' : FrameMatrix D μ₀ → ℂ} {F : MatrixMvPolynomialCondition n ℂ → ℂ} {b : FlipCondition n ℝ}
 variable (D μ₀) in
 def subInProof_6 : Subalgebra ℂ (FlipCondition n ℝ → ℂ) where
-  carrier := {φ | ∃ (C : ℝ) (N : ℕ), ∀ a, ArithmeticActionCondition_2 D μ₀ a → ‖φ a‖ ≤ C * logHeightLeFinrank_2 a ^ N}
+  carrier := {φ | ∃ (C : ℝ) (N : ℕ), ∀ a, IsAut D μ₀ a → ‖φ a‖ ≤ C * logHeightLeFinrank_2 a ^ N}
   mul_mem' := fun ⟨C, N, h⟩ ⟨C', N', h'⟩ => ⟨C * C', N + N', fun a u => ((norm_mul_le _ _).trans
     (mul_le_mul (h a u) (h' a u) (norm_nonneg _) ((norm_nonneg _).trans (h a u)))).trans_eq (by ring)⟩
   add_mem' := fun ⟨C, N, h⟩ ⟨C', N', h'⟩ => ⟨|C| + |C'|, N + N', fun a u => by
@@ -88,7 +88,7 @@ theorem existsSumIdentityTwo (h : f ∈ submoduleFrame_5 D μ₀ 0) : ∃ F ∈ 
     rw [Finset.sum_apply, Finset.sum_apply]
     exact Finset.sum_congr rfl fun χ v => (mul_one _).symm.trans ((p χ v).wt μ _ (h₁ μ u.1) t d)
   exact ⟨_, ⟨f, h, k⟩, k⟩
-theorem matrixInProof_755 (u : ArithmeticActionCondition_2 D μ₀ b) (h : FrameAnalyticOnDetBijOnData D μ₀ k χ f) : FrameAnalyticOnDetBijOnData D μ₀ k χ (f ∘ SeparatingForms.valuationStrictBound (matrixInProof_12 b)) :=
+theorem matrixInProof_755 (u : IsAut D μ₀ b) (h : FrameAnalyticOnDetBijOnData D μ₀ k χ f) : FrameAnalyticOnDetBijOnData D μ₀ k χ (f ∘ SeparatingForms.valuationStrictBound (matrixInProof_12 b)) :=
   mk ⟨(indexIsForm h).holo.comp (fun B _ => (analyticAtGt_8 _ B).analyticWithinAt) fun _ => matrixMembership_17 u,
     fun B m g d => (congrArg (f · * _) (matrixMulAssocEq _)).trans ((indexIsForm h).wt _ (matrixMembership_17 u m) g d), fun s v B m =>
       (congrArg f (by rw [SeparatingForms.mulIdentity_18, SeparatingForms.mulIdentity_18, matrixIdentity_359 u v])).trans ((indexIsForm h).index s v _ (matrixMembership_17 u m))⟩ fun μ B m => by
@@ -98,10 +98,10 @@ theorem matrixInProof_755 (u : ArithmeticActionCondition_2 D μ₀ b) (h : Frame
     rw [SeparatingForms.mulIdentity_18, ← matrixIdentity_185, mul_assoc, ← mul_pow, mul_comm (logHeightLeFinrank_2 b)]
     have p := zero_le_one.trans (oneBound_94 (a * b))
     exact (g _ (c.grp a b w u).1).trans (mul_le_mul (le_abs_self C) (pow_le_pow_left₀ p (mulLeAdd_9 a b) N) (pow_nonneg p N) (abs_nonneg C))
-theorem idealIdentityMembership_3 {Γ : Subgroup (memPts n)} (A : DimCondition D μ₀ Γ) {γ} (u : γ ∈ Γ) (h : F ∈ dEqAdd D μ₀) :
+theorem idealIdentityMembership_3 {Γ : Subgroup (memPts n)} (A : Arithmetic D μ₀ Γ) {γ} (u : γ ∈ Γ) (h : F ∈ dEqAdd D μ₀) :
     (fun μ => F (idealIdentity ℂ γ *ᵥ μ)) ∈ dEqAdd D μ₀ := by
   obtain ⟨f, m, h⟩ := h
-  have a : ArithmeticActionCondition_2 D μ₀ (idealIdentity ℝ γ⁻¹) := A.1 _ (inv_mem u)
+  have a : IsAut D μ₀ (idealIdentity ℝ γ⁻¹) := A.1 _ (inv_mem u)
   refine ⟨_, mulIdentityEq (LinearMap.funLeft ℂ ℂ (SeparatingForms.valuationStrictBound (matrixInProof_12 (idealIdentity ℝ γ⁻¹)))) (fun _ _ v => fMemSubmoduleFrame (matrixInProof_755 c a v)) m, fun μ B v => h (idealIdentity ℂ γ *ᵥ μ)
     (SeparatingForms.valuationStrictBound (matrixInProof_12 (idealIdentity ℝ γ⁻¹)) B) (matrixMulAssoc_2 (ofRealHomInProof a.2.1) (matrixNeZero_32 a) (idealIdentityIdentity_8 γ ▸ matrixMembership_23 (A.1 γ u) v.1) ?_)⟩
   rwa [idealIdentityIdentity_8, mulVec_mulVec, (idealIdentityIdentity (R := ℂ) γ).2, one_mulVec]
@@ -142,7 +142,7 @@ theorem idealSpanMemSubmoduleFrame (d1 : ∀ B g, idealSpan σ (lamBinEntropy B 
 open SubdomainZilberPink.DiffContDiffOnDifferentiableOnData (closedIffMvPolynomial)
 variable {Γ Λ : Subgroup (memPts n)} {A W : Set (MatrixMvPolynomialCondition n ℂ)}
 omit c in
-theorem mulVecMulVecSMembership (a : DimCondition D μ₀ Γ) (h : SubmoduleMemPtsCondition D W) : SubmoduleMemPtsCondition D (rangeLeStar Γ W) := fun s u _ ⟨γ, v, p, w, e⟩ => ⟨γ, v, _, h s u p w, by
+theorem mulVecMulVecSMembership (a : Arithmetic D μ₀ Γ) (h : SubmoduleMemPtsCondition D W) : SubmoduleMemPtsCondition D (rangeLeStar Γ W) := fun s u _ ⟨γ, v, p, w, e⟩ => ⟨γ, v, _, h s u p w, by
   rw [e, mulVec_mulVec, mulVec_mulVec, ← idealIdentityIdentity_8]
   exact congrArg (· *ᵥ p) (matrixIdentity_359 (a.1 γ v) (sMembership_4 u)).symm⟩
 omit c in
@@ -155,14 +155,14 @@ theorem maxLeRange (d1 : ∀ B g, idealSpan σ (lamBinEntropy B g) = g.det ^ q *
     ∃ ψ ∈ dEqAdd D μ₀, ∀ μ B, IsFrame D μ₀ μ B → ψ μ = (∑ χ ∈ s, f χ B) ^ q * idealSpan σ B ^ k :=
   (existsSumIdentityTwo c (idealSpanMemSubmoduleFrame c d1 d (sum_mem fun χ u => fMemSubmoduleFrame (indexBdd (h χ u))))).imp fun _ u =>
     ⟨u.1, fun μ B v => by rw [← u.2 μ B v, Pi.mul_apply, Pi.pow_apply, Pi.pow_apply, Finset.sum_apply]⟩
-theorem gen (subInProof_11 : AddSubgroupMatrixCondition_2) (psImpl : ClosedFormsCondition) (h₀ : μ₀ ∈ pts D) {G : MonodromyFramework.MatrixMvPolynomialMatrixZeroLocus} {ν : MonodromyFramework.submoduleInProof_9 G → MatrixMvPolynomialCondition n ℂ} (k : ConeCondition D μ₀ Γ A (dEqAdd D μ₀) ν) (auImpl : SubfieldCountableCondition)
+theorem gen (subInProof_11 : AddSubgroupMatrixCondition_2) (psImpl : ClosedFormsCondition) (h₀ : μ₀ ∈ periodPoints D) {G : MonodromyFramework.MatrixMvPolynomialMatrixZeroLocus} {ν : MonodromyFramework.submoduleInProof_9 G → MatrixMvPolynomialCondition n ℂ} (k : ConeCondition D μ₀ Γ A (dEqAdd D μ₀) ν) (auImpl : SubfieldCountableCondition)
     (q0 : 0 < q) (d1 : ∀ B g, idealSpan σ (lamBinEntropy B g) = g.det ^ q * idealSpan σ B)
-    (d : ∀ μ B, IsFrame D μ₀ μ B → idealSpan σ B ≠ 0) (ne : A.Nonempty) (us : SubmoduleMemPtsCondition D A) (a : DimCondition D μ₀ Λ) :
-    SiegelModularVarieties.F.Subvariety (hermitianDomain D μ₀) (forms D μ₀ Λ) (OptimalSubvarieties.isGaloisLeFinrank (Eqv D Λ) A) := by
+    (d : ∀ μ B, IsFrame D μ₀ μ B → idealSpan σ B ≠ 0) (ne : A.Nonempty) (us : SubmoduleMemPtsCondition D A) (a : Arithmetic D μ₀ Λ) :
+    SiegelModularVarieties.F.Subvariety (hermitianDomain D μ₀) (forms D μ₀ Λ) (OptimalSubvarieties.hull (Eqv D Λ) A) := by
   obtain ⟨Λ', le, a', -⟩ := (auImpl n D μ₀ h₀).2.2 Λ Γ a k.ar
   have addBound_2 := up (fun _ u _ => idealIdentityMembership_3 c a u) a a' (le.trans inf_le_left) 
     (transitionMapImpl (fun _ u _ => idealIdentityMembership_3 c k.ar u) subInProof_11 psImpl h₀ k a' (le.trans inf_le_right))
-  have z : ∀ Y, SiegelModularVarieties.F.ClosedImpl (hermitianDomain D μ₀) (forms D μ₀ Λ) Y → ¬ OptimalSubvarieties.isGaloisLeFinrank (Eqv D Λ) A ⊆ Y →
+  have z : ∀ Y, SiegelModularVarieties.F.ClosedImpl (hermitianDomain D μ₀) (forms D μ₀ Λ) Y → ¬ OptimalSubvarieties.hull (Eqv D Λ) A ⊆ Y →
       ∃ ψ ∈ dEqAdd D μ₀, (∃ v ∈ G.X, ψ (ν v) ≠ 0) ∧ ∀ p ∈ Y, ψ p = 0 := fun Y y u => by
     obtain ⟨_, ⟨p, w, r⟩, u⟩ := not_subset.1 u
     obtain ⟨F, ⟨j, s, f, f1, pairIdentity⟩, f2, f3Impl⟩ := (closedIffMvPolynomial.1 y).2 p (k.im.2.2 w) fun i => u ((c.isGaloisLeFinrank a y).le ⟨p, i, r⟩)

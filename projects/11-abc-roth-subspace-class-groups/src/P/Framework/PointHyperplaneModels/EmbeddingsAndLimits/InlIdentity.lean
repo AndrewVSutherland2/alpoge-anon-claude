@@ -80,10 +80,10 @@ theorem inlIdentityIff_2 {s : OnePoint K} {x : Unit → Fin 2 → M.W} :
     fin_cases k <;> simp_all [arithmeticActionEqSum, monomialRow, inlIdentity]
   constructor
   · rintro ⟨y, hy, rfl⟩
-    obtain ⟨w, -, e⟩ := Sub.scalarColumnImageIff.1 (flatIff.1 hy)
+    obtain ⟨w, -, e⟩ := Sub.columnImageIff.1 (flatIff.1 hy)
     exact ⟨w, ev y w e⟩
   · rintro ⟨w, rfl⟩
-    exact ⟨fun i k => (if i = k then (1 : K) else 0) • w, flatIff.2 (Sub.scalarColumnImageIff.2 ⟨w, trivial, rfl⟩),
+    exact ⟨fun i k => (if i = k then (1 : K) else 0) • w, flatIff.2 (Sub.columnImageIff.2 ⟨w, trivial, rfl⟩),
       ev _ w rfl⟩
 
 theorem inlIdentityNeZero {s s' : OnePoint K} (h : s ≠ s') : inlIdentity s 0 * inlIdentity s' 1 - inlIdentity s 1 * inlIdentity s' 0 ≠ 0 := by
@@ -100,7 +100,7 @@ theorem botIdentity_20 {s s' : OnePoint K} (h : s ≠ s') : aevalNeIdeal M s ⊓
 
 theorem flatSubEq (hM : M.mass = 1) (s : OnePoint K) : rank (aevalNeIdeal M s) = 1 / 2 := by
   have e : flat (M := M.toSubmoduleSystem) (κ := Fin 2) (aevalNeIdeal M s) = Sub.columnImage (fun q => inlIdentity s q.2) ⊤ := Sub.ext fun x => by
-    refine flatIffElim.trans (inlIdentityIff_2.trans (Iff.trans ?_ Sub.scalarColumnImageIff.symm))
+    refine flatIffElim.trans (inlIdentityIff_2.trans (Iff.trans ?_ Sub.columnImageIff.symm))
     exact exists_congr fun w => ⟨fun h => ⟨trivial, funext fun q => congrFun₂ h q.1 q.2⟩, fun h => by rw [h.2]⟩
   refine (flatInProof_5 (aevalNeIdeal M s)).trans ?_
   rw [e, Sub.columnImage, submoduleSystemIdentity_12, ← FiniteMassSubmoduleSystem.mass, hM]

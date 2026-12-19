@@ -11,7 +11,7 @@ variable {D : Dt}
 
 theorem expPos_10 (sys : MatrixSubmoduleCondition_2) (normLeSum_2 : BaseExpCondition) {κ : Type} [Fintype κ] {θ : MatrixMvPolynomialCondition D.n ℝ → κ → ℂ} {𝒯 : Finset (Finset κ)} (hb : D.Base 3 θ 𝒯) :
     ∃ C : ℝ, 0 < C ∧ ∀ y ∈ D.X, Real.exp (-(C * (1 + ‖y‖))) ≤ castSubsemiringDep D θ 𝒯 y := by
-  obtain ⟨𝒞, fin, evalEqFderiv, -⟩ := hb.low
+  obtain ⟨𝒞, fin, argumentInProof_463, -⟩ := hb.low
   have k : ∀ᶠ C : ℝ in atTop, ∀ c ∈ 𝒞, ∀ y ∈ D.X, ∀ γ ∈ D.subMembership 3, arithmeticAction γ y ∈ c.set →
       Real.exp (-(C * (1 + ‖y‖))) ≤ castSubsemiringDep D θ 𝒯 y := (eventually_all_finite fin).2 fun c _ => by
     obtain ⟨C₁, h1⟩ := sys D c
@@ -23,10 +23,10 @@ theorem expPos_10 (sys : MatrixSubmoduleCondition_2) (normLeSum_2 : BaseExpCondi
     have b := mul_le_mul_of_nonneg_right hC (by positivity : 0 ≤ 1 + ‖y‖)
     linarith [mul_nonneg p2.le (norm_nonneg y)]
   obtain ⟨C, C0, hC⟩ := ((eventually_gt_atTop 0).and k).exists
-  exact ⟨C, C0, fun y hy => let ⟨γ, hγ, c, hc, m⟩ := evalEqFderiv y hy; hC c hc y hy γ hγ m⟩
+  exact ⟨C, C0, fun y hy => let ⟨γ, hγ, c, hc, m⟩ := argumentInProof_463 y hy; hC c hc y hy γ hγ m⟩
 
 theorem sysFin : CanonicalHeightsSubMembership_3 := fun _ redMemPts sys normLeSum_2 D κ _ θ 𝒯 hb m => by
-  obtain ⟨𝒞, fin, grImpl, evalEqFderiv⟩ := redMemPts D
+  obtain ⟨𝒞, fin, grImpl, argumentInProof_463⟩ := redMemPts D
   obtain ⟨C, C0, low⟩ := expPos_10 sys normLeSum_2 hb
   have k : ∀ᶠ k : ℕ in atTop, ∀ c ∈ 𝒞, ∃ α, SubalgebraEndFilterRelData D k.factorial α ∧ ∀ y ∈ D.X, y ∈ c.set →
       1 / ((k : ℝ) + 1) * castSubsemiringDep D θ 𝒯 y ≤ castSubsemiringDep D θ 𝒯 (valuationStrictBound D α y) ^ m := (eventually_all_finite fin).2 fun c hc => by
@@ -48,7 +48,7 @@ theorem sysFin : CanonicalHeightsSubMembership_3 := fun _ redMemPts sys normLeSu
     linarith
   obtain ⟨k, hk⟩ := k.exists
   refine ⟨k.factorial, 1 / ((k : ℝ) + 1), k.factorial_pos, by positivity, fun y hy => ?_⟩
-  obtain ⟨γ, hγ, c, hc, hs⟩ := evalEqFderiv y hy
+  obtain ⟨γ, hγ, c, hc, hs⟩ := argumentInProof_463 y hy
   obtain ⟨α, a, b⟩ := hk c hc
   refine ⟨α * algebraMapIffMul γ, rankMulEqLeftOfIsUnitDetIsUnitDet a (MonodromyFramework.AlgImpl.canonicalHeightsMulNonneg hγ), ?_⟩
   rw [arithmeticActionIdentity_13, ← arithmeticActionIdentity_31 hb hy hγ]

@@ -3,7 +3,7 @@ import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.ExplicitFormulaBounds.IsGreatestIsSquare
 import P.ClassFieldTheory.ExplicitFormulaBounds.TendstoGtLog
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace Core
 namespace DigammaEulerMascheroniConstantTheory
 
@@ -124,4 +124,4 @@ theorem hasSumGtDigamma (z : ℂ) (hz : ∀ n : ℕ, z ≠ -(n : ℂ)) :
 
 end DigammaEulerMascheroniConstantTheory
 end Core
-end DeductionImpl
+end ClassFieldTheory

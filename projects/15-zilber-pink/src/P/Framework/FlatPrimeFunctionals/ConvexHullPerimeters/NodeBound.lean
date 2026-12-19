@@ -124,7 +124,7 @@ theorem nodeBound [Nonempty V] {T : FamImpl B Z W V X} (h0 : T ≠ 0) (y : V →
     have := hb _ ⟨n, M, inferInstance, ArithmeticActionDenCondition, hM, rfl⟩ (hNeInProof n M ArithmeticActionDenCondition hM)
     rwa [supportMonomialEqStep ψ (nodeLab _ _ _ _) (labNode _ _ _ _),
       famEqAdd ψ (valueNeZero_8 h0 n) (labNeZero node hM), pow ψ] at this
-  refine ⟨ψ.comapSubmodule Sum.inl, hψ, ?_, fun b => ?_⟩
+  refine ⟨ψ.comap Sum.inl, hψ, ?_, fun b => ?_⟩
   · have := key 1 Unit (fun _ => univ) fun _ => univ_nonempty
     simp at this
     exact (le_add_of_nonneg_right (valueNonneg_3 ψ _ _)).trans this

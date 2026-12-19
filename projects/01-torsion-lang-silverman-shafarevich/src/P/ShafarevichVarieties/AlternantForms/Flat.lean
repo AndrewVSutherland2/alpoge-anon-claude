@@ -72,9 +72,9 @@ theorem sMemEval (fb : IdealAlgebraMapCondition) (lp : EvalIdealCondition) : IsD
     obtain ⟨h, a, b⟩ := (hP _).1 hf
     have q : eval x (h * map φ f) = 0 := (Ideal.span_le (I := RingHom.ker (eval x))).2 (Set.range_subset_iff.2 z) b
     rwa [map_mul, mul_eq_zero_iff_left a, eval_map] at q
-  obtain ⟨Q, natDegreeEqEval, le, algebraMapIffMul, c0⟩ := transitionMapImpl (G ∘ ι) κ (P.comap (map φ)) (fun i => (hP _).2 ⟨1, by simp, Ideal.mul_mem_left _ _ (Ideal.subset_span ⟨i, rfl⟩)⟩)
+  obtain ⟨Q, argumentInProof_493, le, algebraMapIffMul, c0⟩ := transitionMapImpl (G ∘ ι) κ (P.comap (map φ)) (fun i => (hP _).2 ⟨1, by simp, Ideal.mul_mem_left _ _ (Ideal.subset_span ⟨i, rfl⟩)⟩)
     fun q => right_ne_zero_of_mul n (ev _ q)
-  refine ⟨Q, _, natDegreeEqEval, inferInstance, Ideal.span_le.2 (Set.range_subset_iff.2 fun j => (natDegreeEqEval.mem_or_mem (algebraMapIffMul (hG j))).resolve_left fun q => left_ne_zero_of_mul n (ev _ (le q))),
+  refine ⟨Q, _, argumentInProof_493, inferInstance, Ideal.span_le.2 (Set.range_subset_iff.2 fun j => (argumentInProof_493.mem_or_mem (algebraMapIffMul (hG j))).resolve_left fun q => left_ne_zero_of_mul n (ev _ (le q))),
     le, c0, Ideal.map_le_iff_le_comap.2 fun u hu => ?_, fun q => lx (by simpa using ev _ q), fun f hf => ?_⟩
   · rw [Ideal.mem_comap, Ideal.mem_comap, map_C, hφ, RingHom.comp_apply, (residue_eq_zero_iff u).2 hu, map_zero, C_0]
     exact P.zero_mem

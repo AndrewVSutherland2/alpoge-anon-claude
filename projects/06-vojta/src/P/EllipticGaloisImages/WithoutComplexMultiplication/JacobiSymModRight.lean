@@ -110,15 +110,15 @@ theorem evalEqZero (hp : 37 ≤ p) (n0 : φ ≠ 0) (t0 : φ.trace = 0) {τ τ' :
   have detMatrix : ∀ A : matrixZMod_2 p, A.det ≠ 0 → (B⁻¹ * A).det ≠ 0 := fun A h => by simp [h, d]
   obtain ⟨r, hr, r1⟩ : ∃ r : ℝ, (p : ℝ) = r ^ 12 ∧ 1 ≤ r :=
     ⟨_, (rpow_inv_natCast_pow (by linarith) (by norm_num)).symm, one_le_rpow p1 (by positivity)⟩
-  have residueEqZero : ∀ (k : ℕ) (s : ℝ), 12 * s = k → (p : ℝ) ^ s = r ^ k := fun k s e => by
+  have argumentInProof_503 : ∀ (k : ℕ) (s : ℝ), 12 * s = k → (p : ℝ) ^ s = r ^ k := fun k s e => by
     rw [hr, ← rpow_natCast, ← rpow_mul (by linarith), ← rpow_natCast, ← e]; norm_num
   obtain ⟨i, κ, hi, hκ, ikImpl, isIntegralInProof⟩ : ∃ i κ : ℕ, (if φ.det = 0 then 3 else 2) = i ∧ mulIdentity_5 φ = r ^ (3 * κ) ∧ 4 - i = κ ∧
       (κ = 1 ∧ φ.det = 0 ∨ κ = 2 ∧ φ.det ≠ 0) := by
     unfold mulIdentity_5
     split_ifs with z
-    exacts [⟨_, 1, rfl, residueEqZero _ _ (by norm_num), rfl, .inl ⟨rfl, z⟩⟩, ⟨_, 2, rfl, residueEqZero _ _ (by norm_num), rfl, .inr ⟨rfl, z⟩⟩]
+    exacts [⟨_, 1, rfl, argumentInProof_503 _ _ (by norm_num), rfl, .inl ⟨rfl, z⟩⟩, ⟨_, 2, rfl, argumentInProof_503 _ _ (by norm_num), rfl, .inr ⟨rfl, z⟩⟩]
   rw [hi] at c
-  rw [hκ, residueEqZero 1 _ (by norm_num), pow_one]
+  rw [hκ, argumentInProof_503 1 _ (by norm_num), pow_one]
   have padicIntDistinct : ∀ (y n : ℕ) (ε : ℝ), 1 ≤ n → n ^ 4 ≤ y → y ≤ p ^ κ → (∀ U ∈ W, 1 + finInf i y (valuationStrictBound B 1 U) τ τ' ≤ n * ε) →
       MvPolynomialSubmoduleSubgroupData τ τ' {M | M.det ≠ 0 ∧ matrixInProof_2 φ (B⁻¹ * M)} ε := fun y n ε a1 a2 a3 a4Impl =>
     ⟨i, y, n, W.image (valuationStrictBound B 1), a1, a2, ikImpl ▸ a3, Finset.card_image_le.trans (by omega),

@@ -57,7 +57,7 @@ theorem polynomialInProof_30 (a : Fin r → FlatCarrier EvalElimCondition Wo m �
     (fun _ _ => Real.log_natCast_nonneg _) (mem_univ s.1.2)
   have hcard : Fintype.card (Σ _ : Fin r, Fin ν → EvalElimCondition s.1.2 × Wo s.1.2) =
       r * Fintype.card (EvalElimCondition s.1.2 × Wo s.1.2) ^ ν := by simp
-  have differentiableOnEqExp : Real.log r ≤ ν := (Real.log_le_self r.cast_nonneg).trans (by exact_mod_cast hr)
+  have argumentInProof_397 : Real.log r ≤ ν := (Real.log_le_self r.cast_nonneg).trans (by exact_mod_cast hr)
   have hmul := mul_le_mul_of_nonneg_left hvImpl ν.cast_nonneg
   change Real.log (Fintype.card (Σ _ : Fin r, Fin ν → EvalElimCondition s.1.2 × Wo s.1.2)) ≤ _
   rw [hcard, Nat.cast_mul, Nat.cast_pow, logCard_10]

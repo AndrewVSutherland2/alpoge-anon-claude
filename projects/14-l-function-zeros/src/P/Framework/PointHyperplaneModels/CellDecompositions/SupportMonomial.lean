@@ -112,7 +112,7 @@ theorem existsIntMono (cs : ℤ → BinaryForms.TopIntSmulSubData M) (hR : ∀ m
     ∃ c, SupportMonomialComapBoundStepStep e c cs := by
   obtain ⟨y, hy, grpOverEqSpan, pyImpl⟩ := affineEqSpecMap e fun m => (cs m).int.mono (hR m)
   obtain ⟨y', -, ky', hRpowPosOfPosIdentity_3⟩ := affineEqSpecMap e fun m => (cs m).isIntegralIff.mono (hR m)
-  have topInProof : L2Filtration.IsOpposite y y' := by
+  have argumentInProof_516 : L2Filtration.IsOpposite y y' := by
     refine L2Filtration.leOrGtConstIdentity (fun a b hab => ?_) ?_
     · refine sEqT (e.topInProof.unfoldMatrixNonpos (grpOverEqSpan a) (ky' b)).2 (L2Filtration.mapInProof_2 _ _)
         fun m _ => ?_
@@ -124,7 +124,7 @@ theorem existsIntMono (cs : ℤ → BinaryForms.TopIntSmulSubData M) (hR : ∀ m
       have toSubringInProof := (cs m).topInProof.matrixNonposMatrixIdentity_2 e.topInProof (hk m).1 (hk m).2
       rw [top_inf_eq, matrixIdentity_393 (pyImpl m), matrixIdentity_393 (hRpowPosOfPosIdentity_3 m)]
       exact iteratedPreimage_3 (cs m).topInProof toSubringInProof.1 toSubringInProof.2 m
-  exact ⟨⟨y, y', R, topInProof, hy⟩, ⟨grpOverEqSpan, ky'⟩, fun m t => ⟨pyImpl m t, hRpowPosOfPosIdentity_3 m t⟩⟩
+  exact ⟨⟨y, y', R, argumentInProof_516, hy⟩, ⟨grpOverEqSpan, ky'⟩, fun m t => ⟨pyImpl m t, hRpowPosOfPosIdentity_3 m t⟩⟩
 end hGInProof_12
 def supportMonomial_11 (c : BinaryForms.TopIntSmulSubData M) (k : ℤ) : BinaryForms.TopIntSmulSubData M :=
   ⟨c.z.shift k, c.z'.shift (-k), c.R + k.natAbs, c.topInProof.natAbsInProof k, c.int.natAbsInProof k⟩

@@ -5,7 +5,7 @@ noncomputable section
 
 namespace Arithmetic.EffectiveFormImpl.LamMvPolynomialCondition
 
-open Module FunctionFieldCurves IntermediateField DynamicalSetting Parshin Parshin.DataImpl Parshin.UnivFilterCondition
+open Module FunctionFieldCurves IntermediateField DynamicalSetting Parshin Parshin.BranchFrames Parshin.UnivFilterCondition
 open scoped Classical
 
 structure EtaleCoordinatesShapeLamDefsData (Γ : EtaleCoordinates) (C : ∀ π, Γ.X π → FieldAlgTopParData) (S : Γ.P → DepTauCardDepData) (D : ∀ π x, BaseRedAlgebraMapOnFunData ℂ (C π x).K (S π)) :

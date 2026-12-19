@@ -384,7 +384,7 @@ lemma cardLePowerset (s : Finset F) (ζ : F → F) (b : F) (w : InfinitePlace F)
       have : 0 ≤ c * w (ζ g) / 2 := by positivity
       linarith
     have hp0 := Real.posLog_nonneg (x := c * w x)
-    have hConstantCoeffEqZero_3 := Real.posLog_nonneg (x := c * w x')
+    have argumentInProof_409 := Real.posLog_nonneg (x := c * w x')
     rcases le_total (w (ζ g) / 2) (w x) with h | h
     · have : c * w (ζ g) / 2 ≤ c * w x := by nlinarith
       have := Real.monotoneOn_posLog hl (by simp only [Set.mem_Ici]; linarith) this

@@ -127,10 +127,10 @@ theorem frameSpace : ConeConditionPtsConditionCondition := by
       have : 0 ≤ detIdentity p.1 := Finset.sum_nonneg fun _ _ => by positivity
       linarith
     have hcmp : detIdentity (u.valuationIdentity_4 p) * cardEqT (frame p) ≤ B * (‖P p‖ ^ 2 * (1 + detIdentity p.1)) := (hB p hp).1
-    have differentiableOnEqExp := Real.log_le_log (mul_pos hY hG) hcmp
+    have argumentInProof_397 := Real.log_le_log (mul_pos hY hG) hcmp
     rw [Real.log_mul hY.ne' hG.ne', Real.log_mul hToRealEqENNReal_2.ne' (mul_pos hP hX).ne',
-      Real.log_mul hP.ne' hX.ne'] at differentiableOnEqExp
-    have key := mul_le_mul_of_nonneg_left differentiableOnEqExp (by linarith : (0 : ℝ) ≤ 1 + δ)
+      Real.log_mul hP.ne' hX.ne'] at argumentInProof_397
+    have key := mul_le_mul_of_nonneg_left argumentInProof_397 (by linarith : (0 : ℝ) ≤ 1 + δ)
     have he := hMaxEqBy_2 (u.valuationIdentity_4 p)
     simp only [w, logDetIdentity]
     push_cast

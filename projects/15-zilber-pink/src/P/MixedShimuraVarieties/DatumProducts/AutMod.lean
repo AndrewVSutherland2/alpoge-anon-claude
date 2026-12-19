@@ -42,8 +42,8 @@ theorem xEqZero (f : subgroupRingAut k) (f' : subgroupRingAut (k + 1)) : modular
   have rel := monoDepGt_5 f.lb b.a b.x b.y b.l1 f.fderivGt f.alg b.commuteRefl b.two
   ⟨f', rel, monoDepGt f'.lb b.a b.x b.y b.sumMemMap b.traceMemSpan b.l1 b.min b.intermediateFieldIdentity f'.mod b.addBoundLieClosure rel f'.submoduleSubmoduleIdentity_3 f'.alg⟩
 theorem maxFactorial (hk : 8 ≤ k) (f : subgroupRingAut k) (aevalMemSubmodule : MixedSiegelBounds.SubringSubCondition_5) (hb : MixedSiegelBounds.SubringConditionMvPolynomial_2) (lc : ∀ g, MixedSiegelBounds.SubringSubCondition_4 k g (OptimalSubvarieties.ThetaGaloisOrbits.NumberFieldFinrankCondition_74 g)) (S : EvenAevalIdentityValuationData)
-    (submatrixInProof : NumberFieldSubalgebraCondition_4 S) (sz : NumberFieldSubmoduleCondition_5 S) (existsNumberFieldFinrank : NumberFieldSubalgebraCondition_10 S) (ofRealIdentity : ToRCondition S) : SubfieldFiniteDimensionalCondition k S ∧ subalgebraInProof_13 k S := by
-  have algebraicIndependentElim := monoDepGt_9 f.lb b.a b.x (monoLeRfl_3 aevalMemSubmodule hk) (monoImp_3 b.a.l lc) (hbpImpl hb (by omega)) b.subMembershipBound f.mod f.recInProof_15 f.cutHsPolynomialIdentity S (f.monoBase S) (f.spec S) submatrixInProof sz existsNumberFieldFinrank ofRealIdentity
+    (submatrixInProof : NumberFieldSubalgebraCondition_4 S) (sz : NumberFieldSubmoduleCondition_5 S) (argumentInProof_468 : NumberFieldSubalgebraCondition_10 S) (ofRealIdentity : ToRCondition S) : SubfieldFiniteDimensionalCondition k S ∧ subalgebraInProof_13 k S := by
+  have algebraicIndependentElim := monoDepGt_9 f.lb b.a b.x (monoLeRfl_3 aevalMemSubmodule hk) (monoImp_3 b.a.l lc) (hbpImpl hb (by omega)) b.subMembershipBound f.mod f.recInProof_15 f.cutHsPolynomialIdentity S (f.monoBase S) (f.spec S) submatrixInProof sz argumentInProof_468 ofRealIdentity
   refine ⟨algebraicIndependentElim, fun g M l a => ?_⟩
   have h3 := aevalIdentity_8 l
   have b := ((S.C a.B.D).base M l.1 h3).1

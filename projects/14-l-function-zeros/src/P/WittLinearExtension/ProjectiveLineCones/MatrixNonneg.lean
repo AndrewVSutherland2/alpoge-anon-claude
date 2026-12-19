@@ -264,9 +264,9 @@ theorem matrixNonneg_14
     (hok : SubringLamCondition p (gam U) lam) {a : FinSignTypeAttributeData r} (ha : MeasurableConditionCondition 1 a) (haU : ∀ i j, ∀ μ ∈ U, a i j μ = 0) (w : SpecAlgebraicClosureCarrier) :
     0 ≤ conePairing (coneRev S 1 a (dNotMemAdjoin ι r) w) (S.spanRange_6 (gam U) lam ι 0 (r + 1)) := by
   obtain ⟨c, σ, hc, hclImpl, hσ, hz⟩ := lowEqSpan_2 S (ι := ι) ha w
-  have hneg := coneLeMatrix_4 S ha (subgroupZModFinrankIdentity (ι := ι)) w (FamElimInrDepNilData.cardLeMul (coordIndices (p ^ (0 + 1)) ι (r + 1)))
-  have hRangeImageIdentity : (FamElimInrDepNilData.cardLeMul (coordIndices (p ^ (0 + 1)) ι (r + 1))).existsCharZeroIsAlgClosed W = negCoordinateFiltration W (coordIndices (p ^ (0 + 1)) ι (r + 1)) := by
-    simp [FamElimInrDepNilData.existsCharZeroIsAlgClosed, FamElimInrDepNilData.cardLeMul]
+  have hneg := coneLeMatrix_4 S ha (subgroupZModFinrankIdentity (ι := ι)) w (RenamedBlock.ofFinset (coordIndices (p ^ (0 + 1)) ι (r + 1)))
+  have hRangeImageIdentity : (RenamedBlock.ofFinset (coordIndices (p ^ (0 + 1)) ι (r + 1))).smulNegCoordinateFiltration W = negCoordinateFiltration W (coordIndices (p ^ (0 + 1)) ι (r + 1)) := by
+    simp [RenamedBlock.smulNegCoordinateFiltration, RenamedBlock.ofFinset]
   rw [hRangeImageIdentity] at hneg
   set z := coneRev S 1 a (dNotMemAdjoin ι r) w with ratFunc_83
   have hFilterIdentity_8 : IsWindowRangeWeight p (lam • indicatorPrime p - gam U) := IsWindowRangeWeight.intermediateFieldGt (IsWindowRangeWeight.smul (filterIndicatorPrime (p := p)) lam) hok.pf.1.1

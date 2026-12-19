@@ -173,8 +173,8 @@ private lemma ringHomLeIdeal {t : K} (ht0Impl : t ≠ 0) (ht : O.valuation t < 1
   have hq0Impl : O.valuation t ≠ 0 := (Valuation.ne_zero_iff _).2 ht0Impl
   have hex : ∃ a : ℕ, 0 < a ∧ ∃ π : K, π ≠ 0 ∧ O.valuation π ^ M = O.valuation t ^ (a : ℤ) :=
     ⟨M, hM, t, ht0Impl, by rw [zpow_natCast]⟩
-  obtain ⟨ha₀, π, hValueNeZero, hπ⟩ := Nat.find_spec hex
-  have hValuationEqZeroLtIff_4 : O.valuation π ≠ 0 := (Valuation.ne_zero_iff _).2 hValueNeZero
+  obtain ⟨ha₀, π, argumentInProof_428, hπ⟩ := Nat.find_spec hex
+  have hValuationEqZeroLtIff_4 : O.valuation π ≠ 0 := (Valuation.ne_zero_iff _).2 argumentInProof_428
   have hPowIdentity_655 : ∀ γ : O.ValueGroup, γ < 1 → ∀ n : ℕ, n ≠ 0 → γ ^ n < 1 :=
     fun γ h n hn => pow_lt_one₀ zero_le h hn
   have hPowIdentity_938 : ∀ γ : O.ValueGroup, 1 < γ → ∀ n : ℕ, n ≠ 0 → 1 < γ ^ n :=
@@ -188,7 +188,7 @@ private lemma ringHomLeIdeal {t : K} (ht0Impl : t ≠ 0) (ht : O.valuation t < 1
     · have := hPowIdentity_655 _ ht (Nat.find hex) ha₀.ne'
       rw [← zpow_natCast, ← hπ] at this
       exact absurd this (not_lt.2 (hPowIdentity_938 _ h M hM.ne').le)
-  refine ⟨π, hValueNeZero, primrecSuccPolynomial, fun x hx => ?_⟩
+  refine ⟨π, argumentInProof_428, primrecSuccPolynomial, fun x hx => ?_⟩
   obtain ⟨b, hb⟩ := hK x hx
   set a₀ := Nat.find hex with findInProof_10
   set c := b / (a₀ : ℤ)
@@ -197,7 +197,7 @@ private lemma ringHomLeIdeal {t : K} (ht0Impl : t ≠ 0) (ht : O.valuation t < 1
   have hr1 : r < a₀ := Int.emod_lt_of_pos _ (by exact_mod_cast ha₀)
   have hBEqMulEdivAddEmod : b = a₀ * c + r := (Int.mul_ediv_add_emod b a₀).symm
   set u := x * (π ^ c)⁻¹ with starProjectionInProof
-  have hu0 : u ≠ 0 := mul_ne_zero hx (inv_ne_zero (zpow_ne_zero _ hValueNeZero))
+  have hu0 : u ≠ 0 := mul_ne_zero hx (inv_ne_zero (zpow_ne_zero _ argumentInProof_428))
   have hu : O.valuation u ^ M = O.valuation t ^ r := by
     have hc : (O.valuation π ^ c) ^ M = O.valuation t ^ ((a₀ : ℤ) * c) := by
       rw [← zpow_natCast, ← zpow_mul, mul_comm, zpow_mul, zpow_natCast, hπ, ← zpow_mul]
@@ -217,7 +217,7 @@ private lemma ringHomLeIdeal {t : K} (ht0Impl : t ≠ 0) (ht : O.valuation t < 1
     · exact absurd hu (hPowIdentity_938 _ h M hM.ne').ne'
   refine ⟨c, ?_⟩
   have hx' : x = u * π ^ c := by
-    rw [starProjectionInProof, mul_assoc, inv_mul_cancel₀ (zpow_ne_zero _ hValueNeZero), mul_one]
+    rw [starProjectionInProof, mul_assoc, inv_mul_cancel₀ (zpow_ne_zero _ argumentInProof_428), mul_one]
   rw [hx', map_mul, hu1, one_mul, map_zpow₀]
 
 end Generator
@@ -259,13 +259,13 @@ theorem localRingChart : UnitIsUnitPosEuclideanDomainData := by
     obtain ⟨l, hl⟩ := Nat.dvd_factorial hd0Impl hDLeN
     refine ⟨a * l, ?_⟩
     rw [hl, pow_mul, ha, ← zpow_natCast, ← zpow_mul]
-  obtain ⟨π, hValueNeZero, primrecSuccPolynomial, hπ⟩ := ringHomLeIdeal O ht0Impl ht (Nat.factorial_pos _) hK
+  obtain ⟨π, argumentInProof_428, primrecSuccPolynomial, hπ⟩ := ringHomLeIdeal O ht0Impl ht (Nat.factorial_pos _) hK
   refine ⟨Fin.cons π y, 0, ?_, ?_, ?_, ?_, ?_⟩
   · intro i
     refine Fin.cases ?_ (fun j => ?_) i
     · exact O.mem_of_valuation_le_one _ primrecSuccPolynomial.le
     · simpa using hyO j
-  · simpa using hValueNeZero
+  · simpa using argumentInProof_428
   · simpa using primrecSuccPolynomial
   · simpa using hπ
   · intro P hP

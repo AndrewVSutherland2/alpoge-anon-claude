@@ -47,9 +47,9 @@ def NumberFieldIdealSheafDataCondition_20 : Prop := ∀ (k : Type) [Field k] [Nu
 
 def PointConditionCondition_15 : Prop := SchemeEtaleCondition → IdealSheafDataIsStrictNormal
 def PointConditionCondition_14 : Prop := IsDomainIsFractionRingCondition → NumberFieldEqnConditionCondition → NumberFieldDimCondition → NumberFieldDimCondition_13 → NumberFieldCondition_41
-def PointConditionCondition_10 : Prop := NumberFieldPlaceCondition → NumberFieldIdealSheafDataCondition_10 → NumberFieldIdealSheafDataCondition → NumberFieldCondition_41 → MatrixSiegelCondition_83 →
+def PointConditionCondition_10 : Prop := NumberFieldPlaceCondition → NumberFieldIdealSheafDataCondition_10 → NumberFieldIdealSheafDataCondition → NumberFieldCondition_41 → LogNormLeSumWeilFunctions →
   NumberFieldEqnCondition → ClosedsSupportIdentityCondition → NumberFieldIdealSheafDataCondition_20
-def PointConditionCondition_7 : Prop := NumberFieldPlaceCondition → NumberFieldIdealSheafDataCondition → NumberFieldPointCondition_4 → ArithmeticCondition_192 → MatrixSiegelCondition_83 → NumberFieldEqnCondition →
+def PointConditionCondition_7 : Prop := NumberFieldPlaceCondition → NumberFieldIdealSheafDataCondition → NumberFieldPointCondition_4 → ArithmeticCondition_192 → LogNormLeSumWeilFunctions → NumberFieldEqnCondition →
   ClosedsSupportIdentityCondition → RankDimCondition → IdealSheafDataIsStrictNormal → NumberFieldCondition_41 → PointCondition_4 → IdealSheafDataDimCondition →
     NumberFieldIdealSheafDataCondition_20 → NumberFieldClosedsCondition → NumberFieldIdealSheafDataCondition_2
 

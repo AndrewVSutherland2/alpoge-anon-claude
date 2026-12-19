@@ -23,12 +23,12 @@ private theorem logBound_466 (d : ℕ) {A h : ℝ} (hA : 1 ≤ A)
   have h2 : (1 : ℝ) ≤ 2 ^ d := one_le_pow₀ (by norm_num)
   have hNNRealEqBy : Real.sqrt A ≤ A := Real.sqrt_le_iff.2 ⟨by linarith, by nlinarith⟩
   have hmax : max 1 h ≤ 2 ^ d * 4 * A := max_le (by nlinarith) (by nlinarith)
-  have differentiableOnEqExp := Real.log_le_log (by positivity) hmax
+  have argumentInProof_397 := Real.log_le_log (by positivity) hmax
   rw [Real.log_mul (by positivity) (by positivity), Real.log_mul (by positivity) (by norm_num),
-    Real.log_pow, show (4 : ℝ) = 2 ^ 2 by norm_num, Real.log_pow] at differentiableOnEqExp
+    Real.log_pow, show (4 : ℝ) = 2 ^ 2 by norm_num, Real.log_pow] at argumentInProof_397
   have hl2Impl : Real.log 2 ≤ 1 := by linarith [Real.log_two_lt_d9]
   have hL : 0 ≤ Real.log A := Real.log_nonneg hA
-  push_cast at differentiableOnEqExp
+  push_cast at argumentInProof_397
   nlinarith [Real.log_nonneg (by norm_num : (1 : ℝ) ≤ 2)]
 
 private theorem arithmeticLeLog (d : ℕ) {c : ℤ} {H X : ℝ} (hH : 1 ≤ H)
@@ -36,13 +36,13 @@ private theorem arithmeticLeLog (d : ℕ) {c : ℤ} {H X : ℝ} (hH : 1 ≤ H)
     Arithmetic.intLogHeight c ≤ explicitBounds_13 d * X := by
   have hmax : max 1 |(c : ℝ)| ≤ (2 * H) ^ d :=
     max_le (one_le_pow₀ (by linarith)) (by rwa [mul_pow, mul_comm])
-  have differentiableOnEqExp := Real.log_le_log (by positivity) hmax
-  rw [Real.log_pow, Real.log_mul (by norm_num) (by positivity)] at differentiableOnEqExp
+  have argumentInProof_397 := Real.log_le_log (by positivity) hmax
+  rw [Real.log_pow, Real.log_mul (by norm_num) (by positivity)] at argumentInProof_397
   have hl2Impl : Real.log 2 ≤ 1 := by linarith [Real.log_two_lt_d9]
   have hd : (0 : ℝ) ≤ d := Nat.cast_nonneg d
   unfold Arithmetic.intLogHeight explicitBounds_13
   push_cast
-  calc Real.log (max 1 |(c : ℝ)|) ≤ d * (X + 2 * (d + 1) * X) := differentiableOnEqExp.trans (by gcongr; linarith)
+  calc Real.log (max 1 |(c : ℝ)|) ≤ d * (X + 2 * (d + 1) * X) := argumentInProof_397.trans (by gcongr; linarith)
     _ = d * (2 * d + 3) * X := by ring
     _ ≤ 16 * (d + 1) ^ 3 * X := mul_le_mul_of_nonneg_right
       (by nlinarith [pow_nonneg hd 3, sq_nonneg (d : ℝ)]) (by linarith)

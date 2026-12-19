@@ -7,7 +7,7 @@ import P.ClassFieldTheory.LSeriesContinuation.IdealIdentity2
 import P.ClassFieldTheory.LSeriesContinuation.IdealIdentity
 import P.ClassFieldTheory.LSeriesContinuation.SumEqClassGroup
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace LSeriesContinuation
 
@@ -87,4 +87,4 @@ theorem unitsIdentity_5 (c : NumberFieldToFunIdealModulusData K) {ι : Type*} [F
 
 end LSeriesContinuation
 
-end DeductionImpl
+end ClassFieldTheory

@@ -105,7 +105,7 @@ theorem detLogGt_3 (k : SchemeBranchSmoothCurveIntegralData) (ht : ElimInrCondit
   exact congrArg logLeNatAbs (univIdentity_50 b.1 (fun i => P.val (s i / P.aevalIff_4 ^ low s P)))
 
 theorem affineHeightNonneg_4 (k : SchemeBranchSmoothCurveIntegralData) (ht : ElimInrCondition L t) {s : ι → F} (hs : s ≠ 0) (P : PlaceImpl Ω F) :
-    0 ≤ affineHeightImpl L s t P := by
+    0 ≤ heightAt L s t P := by
   obtain ⟨i, hi, e⟩ := valuationIdentityDistinct_7 hs P
   obtain ⟨-, -, h3⟩ := aevalIffNeValuationIdentity k.aevalEqAlgebraMap P hi
   rw [e] at h3
@@ -114,7 +114,7 @@ theorem affineHeightNonneg_4 (k : SchemeBranchSmoothCurveIntegralData) (ht : Eli
   have hle := hm.vInProof.mono hm.both (detLogGt_3 k ht hs P) hp.1 fun b => negLeNegIffLogLeLogLe
     (pos_iff_ne_zero.2 ((map_ne_zero b.1).2 h3))
     (Finset.le_sup (f := fun i => b.1 (P.val (s i / P.aevalIff_4 ^ low s P))) (Finset.mem_univ i))
-  unfold affineHeightImpl
+  unfold heightAt
   linarith [hp.2]
 
 theorem valueNonneg_308 (k : SchemeBranchSmoothCurveIntegralData) {s : ι → F} (hs : s ≠ 0) : 0 ≤ (aMemB Ω s).asIdealEqP := by
@@ -238,7 +238,7 @@ theorem simInProof : IsOpenAnalyticOnNhdCondition_2 := by
   refine ⟨fun P => ⟨lowIdentity_15 k.aevalEqAlgebraMap hs P, lowInProof_9 s P, valuationIdentityDistinct_7 hs P,
     fun b => detLogNeZero_2 k.aevalEqAlgebraMap hs P b.1, detLogGt_3 k ht hs P, affineHeightNonneg_4 k ht hs P⟩,
     valueNonneg_308 k hs, placeConditionLowIdentityMem k hs, fun σ hσ => ⟨evalGtIdentity_3 k s hσ, evalGtIff k hs hσ⟩,
-    fun κ _ s' h => ⟨lowIdentityEq h, funext fun P => by simp only [affineHeightImpl, detLogIdentity_7 h],
+    fun κ _ s' h => ⟨lowIdentityEq h, funext fun P => by simp only [heightAt, detLogIdentity_7 h],
       fun n b => funext (unfoldKeyEq h n b), fun Φ => ⟨elimCondition_12 h, fun σ hσ => valuationCondition_45 h hσ⟩⟩⟩
 
 end Arithmetic.Parshin.Inter

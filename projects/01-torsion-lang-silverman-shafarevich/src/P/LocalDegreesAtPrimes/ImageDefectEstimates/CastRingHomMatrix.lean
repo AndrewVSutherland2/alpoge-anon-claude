@@ -16,9 +16,9 @@ theorem castRingHomMatrix (grpOver : PrimesMatrixCondition_3) : PrimesMatrixCond
     ext i j
     simp [intMatrixCast, Matrix.mul_apply, Matrix.one_apply]
   have himgImpl : S.map (intMatrixCast A.F t) = (⊤ ⊓ S.comap (intMatrixCast A.F s)) ⊓ Sub.comap (intMatrixCast A.F (1 - t * s)) ⊥ := by
-    rw [comapSubmoduleIdentity_13 hc, top_inf_eq, inf_comm, e]
+    rw [comapIdentity_13 hc, top_inf_eq, inf_comm, e]
   have hEqInProof_34 : A.B.grpOver ℓ (S.map (intMatrixCast A.F t)) ≤ (A.B.grpOver ℓ S).map t := by
-    rw [himgImpl, (grpOver A ℓ (1 - t * s) _).2.2.1, A.B.grpOverIdentity, comapSubmoduleIdentity_13 h]
+    rw [himgImpl, (grpOver A ℓ (1 - t * s) _).2.2.1, A.B.grpOverIdentity, comapIdentity_13 h]
     exact le_inf inf_le_right (inf_le_left.trans inf_le_right)
   exact (A.natDegreeNeEval_2 ℓ).T.rel_eq_zero_of_le hEqInProof_34
 

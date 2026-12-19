@@ -158,8 +158,8 @@ theorem pderivEqZero_40 {R : Type} [CommRing R] (u : σ → R) (p : MvPolynomial
   classical
   have hex : ∃ n, ∃ l : List σ, mvPolynomialInProof_977 l p ≠ 0 ∧ aeval u (mvPolynomialInProof_977 l p) = 0 ∧
       (mvPolynomialInProof_977 l p).totalDegree = n := ⟨_, [], hp, hu, rfl⟩
-  obtain ⟨l, hAlgebraMapNeZero, hlu, hln⟩ := Nat.find_spec hex
-  refine ⟨l, hAlgebraMapNeZero, hlu, fun o ho => ?_⟩
+  obtain ⟨l, argumentInProof_405, hlu, hln⟩ := Nat.find_spec hex
+  refine ⟨l, argumentInProof_405, hlu, fun o ho => ?_⟩
   by_contra hNeInProof
   have hlt := pderivLeTotalDegree_11 o _ hNeInProof
   exact Nat.find_min hex (m := (pderiv o (mvPolynomialInProof_977 l p)).totalDegree) (by omega) ⟨o :: l, hNeInProof, ho, rfl⟩
@@ -174,7 +174,7 @@ theorem matrixEqZero_134 (subfieldInvFun : DerivationMvPolynomialCondition_2) {K
     (hout : ∀ o, o ∉ Set.range e → pderiv o Q = 0) :
     (Matrix.of fun a i => D i (u (e a))).det = 0 := by
   classical
-  obtain ⟨l, hAlgebraMapNeZero, hlu, hminImpl⟩ := pderivEqZero_40 u Q hQ hAevalEqZero_3
+  obtain ⟨l, argumentInProof_405, hlu, hminImpl⟩ := pderivEqZero_40 u Q hQ hAevalEqZero_3
   have transcendentalAlgebraMap_9 : ∀ o, o ∉ Set.range e → pderiv o (mvPolynomialInProof_977 l Q) = 0 := fun o ho =>
     (pderivIffSupport o _).2 (valueEqZero_1033 o Q ((pderivIffSupport o Q).1 (hout o ho)) l)
   have hallImpl : ∃ a, aeval u (pderiv (e a) (mvPolynomialInProof_977 l Q)) ≠ 0 := by
@@ -196,7 +196,7 @@ theorem matrixEqZero_134 (subfieldInvFun : DerivationMvPolynomialCondition_2) {K
       intro m hm
       rw [hsupp m hm]
       simp
-    have hc0 : (mvPolynomialInProof_977 l Q).coeff 0 ≠ 0 := fun h0 => hAlgebraMapNeZero (by rw [hR, h0, map_zero])
+    have hc0 : (mvPolynomialInProof_977 l Q).coeff 0 ≠ 0 := fun h0 => argumentInProof_405 (by rw [hR, h0, map_zero])
     apply hc0
     have h := hlu
     rw [hR, aeval_C, eq_intCast] at h
@@ -226,9 +226,9 @@ theorem aevalIdentity_205 (subfieldInvFun : DerivationMvPolynomialCondition_2) {
     ∃ P, MatrixDerivationCondition X (c * c + c) P ∧ aeval v P = 0 ∧ aeval v (pderiv none P) ≠ 0 ∧
       aeval v (pderiv (some j) P) ≠ 0 := by
   classical
-  obtain ⟨l, hAlgebraMapNeZero, hlv, hminImpl⟩ := pderivEqZero_40 v P₀ hP₀ hvImpl
-  refine ⟨_, mvPolynomialInProof_908 hX hs l hAlgebraMapNeZero, hlv, fun h => h1 ?_, fun h => h2 ?_⟩
-  · refine matrixEqZero_134 subfieldInvFun D v some (Option.some_injective _) _ hAlgebraMapNeZero hlv fun o ho => ?_
+  obtain ⟨l, argumentInProof_405, hlv, hminImpl⟩ := pderivEqZero_40 v P₀ hP₀ hvImpl
+  refine ⟨_, mvPolynomialInProof_908 hX hs l argumentInProof_405, hlv, fun h => h1 ?_, fun h => h2 ?_⟩
+  · refine matrixEqZero_134 subfieldInvFun D v some (Option.some_injective _) _ argumentInProof_405 hlv fun o ho => ?_
     cases o with
     | none => exact hminImpl none h
     | some k => exact absurd ⟨k, rfl⟩ ho
@@ -237,7 +237,7 @@ theorem aevalIdentity_205 (subfieldInvFun : DerivationMvPolynomialCondition_2) {
       intro k k' hk
       simp only [e] at hk
       split_ifs at hk with h₁ h₂ <;> simp_all
-    have hdetImpl := matrixEqZero_134 subfieldInvFun D v e he _ hAlgebraMapNeZero hlv fun o ho => by
+    have hdetImpl := matrixEqZero_134 subfieldInvFun D v e he _ argumentInProof_405 hlv fun o ho => by
       cases o with
       | none => exact absurd ⟨j, by simp [e]⟩ ho
       | some k =>

@@ -6,7 +6,7 @@ noncomputable section
 open Set Filter Topology Metric
 
 namespace Arithmetic.MilnorWood.MarkedCurves.PointsLaurentSeriesTheory
-open GenusImpl
+open PointedCurveNormalForms
 
 private def subalgebraInProof_255 (l : ModelCondition) {X : Type} [TopologicalSpace X] {m : ℕ} (U : SpaceMvPolynomialIsCoveringMapOnData X m)
     (hU : U.MvPolynomialEvalCondition) : Subalgebra ℂ (X → ℂ) where
@@ -19,7 +19,7 @@ private def subalgebraInProof_255 (l : ModelCondition) {X : Type} [TopologicalSp
     exact hc⟩
 
 theorem singleIdentityHgood : ArithmeticCondition_172 := by
-  intro l al singleIdentity differentiableOnGtEval mm subInProof_11 mapDomainEqDegree g n R _ _ _ _ M hg hM hs hinj
+  intro l al singleIdentity differentiableOnGtEval mm subInProof_11 argumentInProof_483 g n R _ _ _ _ M hg hM hs hinj
   have hd : (4 * g + 3) + 2 + 1 = 2 * g + (2 * g + 6) := by ring
   obtain ⟨a, a', h, hh, hgood⟩ := subInProof_11 g n (2 * g + 6) ((4 * g + 3) + 2) R M hM hs hinj le_rfl hd
   refine ⟨h, hh, fun m X _ U ρ ψ θ hρ relsInProof hU hmodImpl matrixMembership_12 => ?_⟩
@@ -34,7 +34,7 @@ theorem singleIdentityHgood : ArithmeticCondition_172 := by
     fun _ => S.algebraMap_mem _
   have hElim : ∀ x, ShiftValueCondition (M.map (ρ x)) (fun j => a j) (fun j => a' j) (y x) := fun x => ((hy x).1 _).2 rfl
   have hyg : ∀ x, (y x).ValuationCondition ∧ Function.Injective fun i => ((y x).2 i).2 := fun x => hgood (ρ x) (y x) (relsInProof x) (hElim x)
-  refine mapDomainEqDegree m (2 * g + 6) (4 * g + 3) n X U y ψ θ (by omega) (by omega) hU.2.isPreconnected
+  refine argumentInProof_483 m (2 * g + 6) (4 * g + 3) n X U y ψ θ (by omega) (by omega) hU.2.isPreconnected
     (((continuous_pi fun i => (hy₁ i).1).prodMk (continuous_pi fun i => (hy₂ i).1)).prodMk
       (continuous_pi fun i => (hOneStrictBound_7 i).1.1.prodMk (hOneStrictBound_7 i).2.1)) (fun x => (hyg x).1) fun σ hσ => ?_
   have hMeromorphicAtGt := ((al m X U hU.1).1 σ hσ).1

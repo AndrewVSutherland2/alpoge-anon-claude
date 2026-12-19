@@ -44,7 +44,7 @@ theorem newTop : CountGroundCondition := by
     obtain ⟨γ₁, g1⟩ := e.gEqInl _ _ h1.symm
     obtain ⟨γ₂, g2⟩ := e.gEqInl _ _ (h2.trans h1.symm)
     have ne : γ₂ ≠ γ₁ := fun h => f2 (S'.injectiveTop (by rw [← g1, ← g2, h]))
-    have statement_eq_proof_type : γ₂.1 = γ₁.1 := e.ι.injective (by rw [← e.fst, ← e.fst, g1, g2, h2])
+    have argumentInProof_159 : γ₂.1 = γ₁.1 := e.ι.injective (by rw [← e.fst, ← e.fst, g1, g2, h2])
     have h3 := (f3Impl (e.up γ) ((R.nodes γ).mpr (nd γ hγ))).mp ((e.fst γ).trans h1)
     rw [← g1, ← g2] at h3
     have h4 : (S'.topInProof (e.up γ₂)).1 = (S'.topInProof (e.up γ₁)).1 := by rw [g1, g2, S'.hTopIdentity, S'.hTopIdentity, hf]
@@ -52,7 +52,7 @@ theorem newTop : CountGroundCondition := by
     · obtain rfl : ε' = ε := R.inj hε' hε (by rw [← a2, ← b2Impl, h4])
       have addBoundMinpolyIdentity := S.other ε' (S.rangeBoundIffOnePoint.mp (hE _ hε).1)
       rcases a1 with rfl | rfl <;> rcases b1Impl with rfl | rfl
-      exacts [ne rfl, addBoundMinpolyIdentity statement_eq_proof_type, addBoundMinpolyIdentity statement_eq_proof_type.symm, ne rfl]
+      exacts [ne rfl, addBoundMinpolyIdentity argumentInProof_159, addBoundMinpolyIdentity argumentInProof_159.symm, ne rfl]
     · exact (R.indepFunGt ε hε).1 _ (by rw [← a2, ← b2Impl, h4])
     · exact (R.indepFunGt ε' hε').1 _ (by rw [← a2, ← b2Impl, h4])
     · rcases h3 with h3 | h3

@@ -4,7 +4,7 @@ public import P.ResidueBoxFamilies.RampProfiles.NeZeroMatrixSubringBoxData
 public import P.ResidueBoxFamilies.RampProfiles.ThinNEq
 public import P.ResidueBoxFamilies.RampProfiles.AddBoundThinThinData
 public import P.ResidueBoxFamilies.RampProfiles.Quantitative
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition
+public import P.ResidueBoxFamilies.RampProfiles.ExistsApproximant
 
 @[expose] public section
 
@@ -20,7 +20,7 @@ open Classical
 
 structure OrderReductionHypotheses (ce c : ℕ) (Θ B x : ℝ) (sc : UltrafilterTendstoAtTopRepData) (h η β : ℝ) (m r : ℕ) (σ₀ : Type) [Fintype σ₀]
     (g : σ₀ → ℤ → ℕ) (q q₁ : ℕ) (k₀ : ℤ) (D R o e U δ δ₁ subringInProof_5 neZeroSubring em : ℝ) : Prop where
-  isDedekindDomainNeIsIntegral : RpowLeRpowOfExponentLeRpowOneTheory.AddBoundThinThinData ce c B x sc h
+  scales : RpowLeRpowOfExponentLeRpowOneTheory.AddBoundThinThinData ce c B x sc h
   step : PowLeNamesEtaBoxData c Θ sc h η (Fintype.card (σ₀ × Fin (r + 1)))
   hValuePos : 0 < β
   hLe_12 : β ≤ 1 / 500

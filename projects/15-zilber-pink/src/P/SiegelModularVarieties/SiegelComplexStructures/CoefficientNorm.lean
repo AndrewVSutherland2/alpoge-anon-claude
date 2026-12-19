@@ -238,7 +238,7 @@ private theorem toRIdentity_18 {𝔩 : Lie g} {β : submoduleAddSubmonoid g} (h 
     _ = toR A * (toR (derivationInProof β.1) * W * toR (derivationInProof (β⁻¹).1)) := by
         simp only [← Matrix.mul_assoc, hR1, Matrix.one_mul]
 
-private theorem toREqMatrix (hL1Impl : coefficientNormImpl) (hL2 : TendstoFilterCondition) (frameInProof_11 : LieToRCondition) {𝔩 : Lie g} {τ : Pt g} {β : submoduleAddSubmonoid g}
+private theorem toREqMatrix (hL1Impl : ComplexStructureFacts) (hL2 : TendstoFilterCondition) (frameInProof_11 : LieToRCondition) {𝔩 : Lie g} {τ : Pt g} {β : submoduleAddSubmonoid g}
     (hN : SubSubmoduleCondition 𝔩 τ) (hArithmeticActionMemSubmodule : arithmeticActionImpl β.1 τ ∈ submoduleSubmodule 𝔩 τ) {W : matrixSymplecticGroup g ℝ}
     (hW : ∀ A ∈ 𝔩, toR (derivationInProof β.1) * W * toR (derivationInProof (β⁻¹).1) * toR A =
       toR A * (toR (derivationInProof β.1) * W * toR (derivationInProof (β⁻¹).1))) :
@@ -270,7 +270,7 @@ private theorem toREqMatrix (hL1Impl : coefficientNormImpl) (hL2 : TendstoFilter
     simp only [Matrix.transpose_mul, Matrix.mul_assoc, hDepthEqBy_2, hEquivIdentity_4]
   rw [key, Matrix.trace_mul_comm, ← Matrix.mul_assoc, hR2Impl, Matrix.one_mul]
 
-theorem QuotientGroupMkOutEqMulTheory.coefficientNormInProof_10 : coefficientNormImpl → TendstoFilterCondition → SubmoduleFinrankCondition → LieSubmoduleSubmoduleCondition → LieValuationPrimesCondition → SymplecticGroupSubDepCondition → LieToRCondition → MatrixIntermediateFieldCondition → C2Impl := by
+theorem QuotientGroupMkOutEqMulTheory.coefficientNormInProof_10 : ComplexStructureFacts → TendstoFilterCondition → SubmoduleFinrankCondition → LieSubmoduleSubmoduleCondition → LieValuationPrimesCondition → SymplecticGroupSubDepCondition → LieToRCondition → MatrixIntermediateFieldCondition → C2Impl := by
   intro hL1Impl hL2 _ _ frameInProof_19 frameInProof_20 frameInProof_11 submoduleMatrix_60 g 𝔩 τ β hT hws
   have hα : derivationInProof β.1 ∈ symplecticGroup (Fin g) ℚ := ((hL2 g).2.1 β).1
   have hτ : τ ∈ pNeEval g := hT.1.1

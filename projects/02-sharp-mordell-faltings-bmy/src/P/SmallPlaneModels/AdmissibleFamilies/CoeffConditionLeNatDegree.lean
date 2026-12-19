@@ -25,7 +25,7 @@ private theorem resultantNeZero_10 {R : Type} [CommRing R] {k K : Type} [Field k
   rw [h0, map_zero, eq_comm, Algebra.norm_eq_zero_iff] at hnorm
   exact hQ hnorm
 
-theorem ProjectiveVarietiesCondition_2.valueNeZero_78 {R : Type} [CommRing R] (ν : ProjectiveVarietiesCondition_2 R) {G : ℕ → ℕ} (hG : ValuationCondition G) {i b n m : ℕ}
+theorem ProjectiveVarietiesCondition_2.valueNeZero_78 {R : Type} [CommRing R] (ν : ProjectiveVarietiesCondition_2 R) {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b n m : ℕ}
     (hn : 0 < n) (hm : 0 < m) {E Q : R[X][Y]} (hE : CoeffNatDegreeCondition n E) {π : R[X]} (hπ : CoeffNatDegreeCondition m π) {c ρ ρ' : R}
     (hρ : ρ * ρ' = 1) (hn' : n ≤ G^[i] b) (hm' : m ≤ G^[i] b) (hEImpl : ν.finsuppEqAdd.size E ≤ G^[i] b)
     (hQ : ν.finsuppEqAdd.size Q ≤ G^[i] b) (hπ' : ν.starRingEndEqPadicAlgCl.size π ≤ G^[i] b) (hc : ν.size c ≤ G^[i] b)

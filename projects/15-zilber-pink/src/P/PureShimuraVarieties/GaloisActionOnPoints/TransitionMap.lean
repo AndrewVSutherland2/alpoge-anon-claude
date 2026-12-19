@@ -83,11 +83,11 @@ theorem comp (c d : numberFieldHeight D) (h : d.y = c.y') : ∃ u : numberFieldH
     ∀ k f f' f'', K.J d k f' f'' → (K.J u k f f'' ↔ K.J c k f f') := by
   obtain ⟨u, u1, primrecGtUnpair, wittVector, u4, -, hNLeT_2, hSupportEqSumLeCardNsmul⟩ := (H.matrixIdentityEqToP D K c).2.2.2.2.2.2.2.1 d h
   obtain ⟨d', b1Impl, b2Impl, b3Impl, b4Impl, pointSubmoduleLePow, phiInProof⟩ := (H.matrixIdentityEqToP D K d).2.2.2.2.2.2.1
-  obtain ⟨v, v1, v2, v3, gLePow, -, isDedekindDomainHeightOneSpectrum, v6⟩ := (H.matrixIdentityEqToP D K u).2.2.2.2.2.2.2.1 d' (b2Impl.trans wittVector.symm)
+  obtain ⟨v, v1, v2, v3, gLePow, -, argumentInProof_181, v6⟩ := (H.matrixIdentityEqToP D K u).2.2.2.2.2.2.2.1 d' (b2Impl.trans wittVector.symm)
   have ev : v = c := cEqD_3 K (by rw [v1, u1, b1Impl]; ext z; simp) (v2.trans primrecGtUnpair) (v3.trans (b3Impl.trans h)) (by
     rw [gLePow, b4Impl, b1Impl, u4, ← aevalEquivEqMinpoly, nonsing_inv_mul_cancel_left _ _ d.ok.2.2.1.1]
     exact Matrix.ext fun _ _ => d.σ.symm_apply_apply _) (H.matrixIdentityEqToP D K c).1 (d.σ.injective (by
-      rw [isDedekindDomainHeightOneSpectrum, b1Impl, map_mul, RingEquiv.apply_symm_apply, hNLeT_2, mul_assoc, mul_comm (K.lam d), pointSubmoduleLePow, mul_one]))
+      rw [argumentInProof_181, b1Impl, map_mul, RingEquiv.apply_symm_apply, hNLeT_2, mul_assoc, mul_comm (K.lam d), pointSubmoduleLePow, mul_one]))
   exact ⟨u, u1, primrecGtUnpair, wittVector, u4, hNLeT_2, fun k f f' f'' j => ⟨fun i => ev ▸ v6 _ _ _ _ i ((phiInProof _ _ _).1 j), fun i => hSupportEqSumLeCardNsmul _ _ _ _ i j⟩⟩
 theorem mk (c : numberFieldHeight D) (a : N.IsUnitCondition D h) (hy : y ∈ D.X) (t : N.ComapIdentitySubmoduleCondition D h y y') {l : ℂ} (analyticAtInProof : l ≠ 0) : ∃ d : numberFieldHeight D, d.σ = .refl ℂ ∧
     d.y = y ∧ d.y' = y' ∧ d.h = h ∧ K.lam d = l ∧ ∀ k f f', AnalyticAtCondition_2 D f' y' → f =ᶠ[𝓝[D.X] y] l ^ k • isHomogeneousEqEval_3 D h k f' → K.J d k f f' := by
@@ -127,9 +127,9 @@ theorem fIffIdeal (q : SubsemiringDepSubringCondition D a) (s : d.σ = c.σ) (e 
     ∀ k f f' f'', K.J d k f f' → (K.J T k f'' f' ↔ K.J c k (idealInProof D (matrixInProof_4 a) k f) f'') := by
   obtain ⟨u, u1, primrecGtUnpair, wittVector, u4, hNLeT_2, hSupportEqSumLeCardNsmul⟩ := pre K H q c.ok.1 e
   obtain ⟨c', a1, a2, a3, a4Impl, ackBound_2, ackBound_3⟩ := (H.matrixIdentityEqToP D K c).2.2.2.2.2.2.1
-  obtain ⟨T, t1, t2, t3Impl, univPiFinset, ltOfLeOfNeSubAddCancel, powBoundInProof_10⟩ := comp K H c' u (primrecGtUnpair.trans a3.symm)
+  obtain ⟨T, t1, t2, t3Impl, univPiFinset, argumentInProof_482, powBoundInProof_10⟩ := comp K H c' u (primrecGtUnpair.trans a3.symm)
   refine ⟨T, by rw [t1, a1, u1, s]; ext z; simp, t2.trans a2, t3Impl.trans wittVector, ?_, by
-    rw [ltOfLeOfNeSubAddCancel, u1, s, hNLeT_2, mul_right_comm, ackBound_2, one_mul], fun k f f' f'' j => (powBoundInProof_10 _ _ _ _ (hSupportEqSumLeCardNsmul _ _ _ j)).trans (ackBound_3 _ _ _).symm⟩
+    rw [argumentInProof_482, u1, s, hNLeT_2, mul_right_comm, ackBound_2, one_mul], fun k f f' f'' j => (powBoundInProof_10 _ _ _ _ (hSupportEqSumLeCardNsmul _ _ _ j)).trans (ackBound_3 _ _ _).symm⟩
   rw [univPiFinset, u4, a4Impl, u1, s, show (c.h⁻¹.map c.σ.symm).map c.σ = c.h⁻¹ from Matrix.ext fun _ _ => c.σ.apply_symm_apply _,
     nonsing_inv_mul_cancel_right _ _ c.ok.2.2.1.1]
 
@@ -154,9 +154,9 @@ theorem idealGt (v : k ∣ w) (m : CardMonoCondition D w f) (q : SubsemiringDepS
 theorem finiteSingletonSubset (i : Fin r) : CardMonoCondition D k (θ · i) := ⟨(B.2.2.1 i).1, (Set.finite_singleton fun y : D.X => θ y i).subset (by
   rintro _ ⟨γ, m, rfl⟩
   exact funext fun y => subringIdentity_5 H.cn (B.2.2.1 i) m y.2)⟩
-theorem up (evalInProof : K.idealInProof_4 c k θ θ) (t : ∀ x ∈ D.X, ∃ d, RelativeInequalityAt K k θ θ c.σ x d) {ι : Type} [Fintype ι] {w : ι → ℕ} {f : ι → DerivationMatrixCondition D}
+theorem up (evalInProof : K.idealInProof_4 c k θ θ) (t : ∀ x ∈ D.X, ∃ d, ConjugatesJetsAt K k θ θ c.σ x d) {ι : Type} [Fintype ι] {w : ι → ℕ} {f : ι → DerivationMatrixCondition D}
     (v : ∀ i, k ∣ w i) (m : ∀ i, CardMonoCondition D (w i) (f i)) : ∃ f' : ι → DerivationMatrixCondition D, (∀ i, CardMonoCondition D (w i) (f' i) ∧ K.J c (w i) (f i) (f' i)) ∧
-      ∀ x ∈ D.X, ∃ d, RelativeInequalityAt K k θ θ c.σ x d ∧ ∀ i, K.J d (w i) (f i) (f' i) := by
+      ∀ x ∈ D.X, ∃ d, ConjugatesJetsAt K k θ θ c.σ x d ∧ ∀ i, K.J d (w i) (f i) (f' i) := by
   choose j hj using v
   obtain rfl : w = fun i => k * j i := funext hj
   obtain ⟨f', p, q⟩ := H.natDegreeEqQ D K k r θ B c θ D.X ι j f submoduleInProof_117 (H.fromBlocksIdentity D _ c.ok.1).2.1 t c.ok.2.1 evalInProof m

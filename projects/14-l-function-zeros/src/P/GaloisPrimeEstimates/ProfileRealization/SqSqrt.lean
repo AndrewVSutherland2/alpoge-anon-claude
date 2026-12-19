@@ -12,7 +12,7 @@ public import P.GaloisPrimeEstimates.ProfileRealization.LamMatrix
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -105,7 +105,7 @@ theorem sqSqrt (L : Type) [Field L] [NumberField L] [IsGalois ℚ L]
   have hL0Impl : 0 ≤ Ls := by linarith
   have hLipschitzOnWithIdentity : 100 * Ls ≤ S := by linarith
   have hLeSelfPowIdentity_5 : S ≤ l := (le_self_pow₀ hS1 (by omega)).trans toBlocksInProof_2
-  have hAlgebraMapNeZero : 0 < l := by linarith
+  have argumentInProof_405 : 0 < l := by linarith
   obtain ⟨P₀, hP₀⟩ : ω.S.Nonempty := Finset.nonempty_of_sum_ne_zero (by rw [ω.expLeAdd]; norm_num)
   have hζ : (S ^ (c * c + 4 * c + 40))⁻¹ ≤ (1 : ℝ) := inv_le_one_of_one_le₀ (one_le_pow₀ hS1)
   have hPosOfMulPosRightIdentity : ∀ P : Nat.Primes, (0 : ℝ) < ((P : ℕ) : ℝ) := fun P => by exact_mod_cast P.2.pos
@@ -124,7 +124,7 @@ theorem sqSqrt (L : Type) [Field L] [NumberField L] [IsGalois ℚ L]
   have hinv : (S ^ (c * c + 4 * c + 40))⁻¹ ≤ (S ^ c)⁻¹ :=
     inv_anti₀ (pow_pos (by linarith) c) (pow_le_pow_right₀ hS1 (by nlinarith))
   have hT' : w.SubalgebraIdealCondition ω Y (S ^ c)⁻¹ := PairMemDomUpperData.SubalgebraIdealCondition.mono w hinv hT
-  obtain ⟨k, hMulEqBy_12, realInProof_40, existsDenCast⟩ := powBoundInProof_224 c hSBound_3 toBlocksInProof_2
+  obtain ⟨k, hMulEqBy_12, realInProof_40, argumentInProof_398⟩ := powBoundInProof_224 c hSBound_3 toBlocksInProof_2
   obtain ⟨Q, hAevalGtElim, elimSym_2, realInProof_66, hqqImpl, hLogLePow_12⟩ :=
     qNeLog (ω := ω) (q := q) mvPolynomialInProof_11 hL2 hSLImpl hLipschitzOnWithIdentity hSquarefree hLogBound_41 naturalInProof_66 hqL
   have : NeZero Q := ⟨hAevalGtElim⟩
@@ -138,12 +138,12 @@ theorem sqSqrt (L : Type) [Field L] [NumberField L] [IsGalois ℚ L]
       _ ≤ Y := hLLeY
   have hPowLeG_3 : (8 * l) ^ 3 ≤ G := by
     have : (8 * l) ^ 3 ≤ l ^ 4 := by
-      nlinarith [mul_le_mul_of_nonneg_left (show (512 : ℝ) ≤ l by linarith) (pow_nonneg hAlgebraMapNeZero.le 3)]
+      nlinarith [mul_le_mul_of_nonneg_left (show (512 : ℝ) ≤ l by linarith) (pow_nonneg argumentInProof_405.le 3)]
     linarith
   have hsr := hc w ω β S G Ls (100 * Ls) (8 * l) Y 13 4 1 k Q hreg hAlgebraMapLeT hT' hL2 hSLImpl logMax_19 hLogBound_41
-    (by norm_num) (by norm_num) (by push_cast; linarith) (by push_cast; linarith) realInProof_40 existsDenCast hLogEqHY hPowLeG_3
+    (by norm_num) (by norm_num) (by push_cast; linarith) (by push_cast; linarith) realInProof_40 argumentInProof_398 hLogEqHY hPowLeG_3
     (hMinInProof_10 13 le_rfl) (by linarith) hLogLePow_12 hBallMembership
-  obtain ⟨hgm, hPowBound_78, ballInProof_15⟩ := measurableLeMax hMulEqBy_12 hAlgebraMapNeZero
+  obtain ⟨hgm, hPowBound_78, ballInProof_15⟩ := measurableLeMax hMulEqBy_12 argumentInProof_405
   have hrunImpl : pairIdentity_3 (minLam k (8 * l)) (1 / (2 * ((4 : ℕ) : ℝ))) 1 =
       digitsInProof fun μ => (max (max (minLam k (8 * l) μ) 0 / 2 - 1 / 8) 0 / 2).toNNReal := by
     rw [show (1 / (2 * ((4 : ℕ) : ℝ))) = 1 / 8 by norm_num]
@@ -158,7 +158,7 @@ theorem sqSqrt (L : Type) [Field L] [NumberField L] [IsGalois ℚ L]
     exact hx.mono (le_of_eq (by push_cast; ring)) (le_of_eq (by push_cast; ring))
   have hPowBound_103 : ∀ P ∈ ω.S, 13 * Real.log ((P : ℕ) : ℝ) ≤ S := fun P hP => by linarith [hLogLeS P hP]
   have h4 := PairMemDomUpperData.SrcCompatAevalIffTgtData.primesGtMin hreg mvPolynomialInProof_11 hgm hPowBound_78 hPowBound_103 (hMinInProof_10 13 le_rfl) (hMinInProof_10 1 (by norm_num)) hq realInProof_66
-    hqqImpl (mul_nonneg hAlgebraMapNeZero.le (pow_nonneg hL0Impl _)) hKG h13
+    hqqImpl (mul_nonneg argumentInProof_405.le (pow_nonneg hL0Impl _)) hKG h13
   refine ⟨fun μ => min (16 * (max (max (minLam k (8 * l) μ) 0 / 2 - 1 / 8) 0 / 2).toNNReal) 1,
     (hgm.const_mul 16).min measurable_const, fun μ => min_le_right _ _, fun μ hμ => ?_, ?_⟩
   · apply min_eq_right
@@ -168,4 +168,4 @@ theorem sqSqrt (L : Type) [Field L] [NumberField L] [IsGalois ℚ L]
   · intro X hX
     exact (h4 X hX).mono hFiniteDimensionalIdentity_2 (by rw [div_le_div_iff_of_pos_right (by linarith)]; norm_num)
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

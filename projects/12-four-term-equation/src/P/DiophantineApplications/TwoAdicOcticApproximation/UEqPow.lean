@@ -2,7 +2,7 @@ import P.DiophantineApplications.TwoAdicOcticApproximation.HaveIComapIdentity2
 
 noncomputable section
 namespace Arithmetic.TwoAdicEighthPowers
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs
 
 namespace submoduleCompletion
 variable {κ : Type} [Field κ] {G : submoduleCompletion κ}

@@ -3,7 +3,7 @@ import P.EffectiveAbelianVarieties.CanonicalHeightBasics.AckBound2
 set_option autoImplicit false
 
 open CanonicalHeights CanonicalHeights.P.SubmoduleSpanCondition Matrix in
-theorem CanonicalHeights.P.aevalEqSpan (canonicalHeights_6 : CanonicalHeights.FactorialAckCondition) (hk : CanonicalHeights.YPairCondition) (logLeNatAbs : CanonicalHeights.LogCondition_5) (mvPolynomialIffValuation : CanonicalHeights.ValuationSubringComapCondition) : CanonicalHeights.SubmonoidCondition := by
+theorem CanonicalHeights.P.aevalEqSpan (canonicalHeights_6 : CanonicalHeights.FactorialAckCondition) (hk : CanonicalHeights.YPairCondition) (argumentInProof_481 : CanonicalHeights.LogCondition_5) (mvPolynomialIffValuation : CanonicalHeights.ValuationSubringComapCondition) : CanonicalHeights.SubmonoidCondition := by
   classical
   intro α ι _ k R H Y fd matrixInProof_11 H0 hY
   obtain ⟨M, d0, m1, prodEqMul⟩ := linearIndependentMemSubmodule Y
@@ -35,7 +35,7 @@ theorem CanonicalHeights.P.aevalEqSpan (canonicalHeights_6 : CanonicalHeights.Fa
         · exact .inr ⟨some (.inr p.2), by simp [ackMembership, e]⟩
         · exact .inr ⟨some (.inl p), by simp [ackMembership, e]⟩
   have h1 : ht (ackMembership fun p : ι × ι => M p.1 p.2) ≤ Fintype.card ι * H := by simpa using mvPolynomialIffEval Finset.univ
-  have h2 := logLeNatAbs _ _ _ (ackMembership fun _ : Unit => M.det⁻¹) (ackMembership fun p : ι × ι => M p.1 p.2) (fun _ : Unit => 1) M.det 1 (Fintype.card ι) (Fintype.card ι).factorial d0
+  have h2 := argumentInProof_481 _ _ _ (ackMembership fun _ : Unit => M.det⁻¹) (ackMembership fun p : ι × ι => M p.1 p.2) (fun _ : Unit => 1) M.det 1 (Fintype.card ι) (Fintype.card ι).factorial d0
     (fun e => one_ne_zero (congrFun e none)) (fun e => one_ne_zero (congrFun e ())) (Nat.factorial_pos _) fun v => by
       have le : ∀ o, v (ackMembership (fun p : ι × ι => M p.1 p.2) o) ≤ dNotMemAdjoin v (ackMembership fun p : ι × ι => M p.1 p.2) := fun o =>
         le_ciSup (f := fun o => v (ackMembership (fun p : ι × ι => M p.1 p.2) o)) (Finite.bddAbove_range _) o

@@ -7,7 +7,7 @@ open MvPolynomial Matrix CanonicalHeights.P.IsLeAddDivTheory in
 open ValuationHeightToolkit (colLeSpan affineHeightImpl modularFormCard) in
 open UniformBoundedness (eNNRealIdentity) in
 theorem CanonicalHeights.P.canonicalHeights_8 (mulMemOfReal : SmallPointsDescentNumberField.MatrixAckCondition) (he : CanonicalHeights.supportMonomial_2) (hk : CanonicalHeights.YPairCondition) (ql : CanonicalHeights.IsOfFinAddOrderSubmoduleCondition) (mod : CanonicalHeights.CharZeroCardCondition) (canonicalHeights_12 : CanonicalHeights.SubringMonomialFinrankCondition) : CanonicalHeights.NumberFieldMatrixCondition_24 := by
-  intro ι T D _ _ _ k R β x ξ τ m g k₁ _ F κ ω hGt_39 AlgebraicIndependentCardCondition hF dg totalDegreeIffEval lo
+  intro ι T D _ _ _ k R β x ξ τ m g k₁ _ F κ ω hGt_39 AlgebraicIndependentCardCondition hF dg argumentInProof_518 lo
   classical
   obtain ⟨L, G, E, -⟩ := mod ι T D k R β x ξ τ m
   obtain ⟨fderivGt, up⟩ := canonicalHeights_12 ι T D k R β x ξ τ m L G E
@@ -34,13 +34,13 @@ theorem CanonicalHeights.P.canonicalHeights_8 (mulMemOfReal : SmallPointsDescent
   have oneBound : ∀ z, I ≤ colLeSpan Q z → ∃ a, ∃ c : Q, z = c • A (x a) := fun z h => powBoundInProof z fun P a _ => h a
   have li : ∀ P ∈ I, P.IsHomogeneous 1 → P = 0 := fun P a => p2 P ((v P).1 a)
   have pr : I.IsPrime := ⟨fun t => X_ne_zero 0 (li _ (t.ge trivial) (isHomogeneous_X _ _)), fun a => by simp only [v] at a ⊢; exact p1 _ _ a⟩
-  obtain ⟨d, d0, zilberPinkConjectureEqToL⟩ := submoduleMatrixEqFinrank hI n1 li fun P a => (v P).2 fun z c => a _ (oneMemPow z c)
+  obtain ⟨d, d0, argumentInProof_167⟩ := submoduleMatrixEqFinrank hI n1 li fun P a => (v P).2 fun z c => a _ (oneMemPow z c)
   have nd : ∀ z : SmallPointsDescent.SubmoduleSubringCarrier M, I ≤ colLeSpan Q z → eNNRealIdentity F' z = 0 → z = 0 := fun z h u => by
     obtain ⟨a, c, rfl⟩ := oneBound z h
     obtain ⟨c', c0, e⟩ := f2 a
     rw [e, smul_eq_zero, mul_eq_zero] at u
     rw [(pow_eq_zero_iff four_ne_zero).1 ((u.resolve_right (y0Impl _)).resolve_right c0), zero_smul]
-  obtain ⟨S, rfl, rfl⟩ : ∃ S : SmallPointsDescentNumberField.IsSymmSubCondition M d 4, S.I = I ∧ S.F = F' := ⟨⟨by decide, d0, I, pr, hI, zilberPinkConjectureEqToL, F', f1, fun P a => (v _).2 fun z c => by
+  obtain ⟨S, rfl, rfl⟩ : ∃ S : SmallPointsDescentNumberField.IsSymmSubCondition M d 4, S.I = I ∧ S.F = F' := ⟨⟨by decide, d0, I, pr, hI, argumentInProof_167, F', f1, fun P a => (v _).2 fun z c => by
     obtain ⟨c', -, e⟩ := f2 z
     exact (aeval_bind₁ (c • A (x z)) F' P).trans ((congrArg (aeval · P) (e c)).trans (oneMemPow _ _ a)), nd⟩, rfl, rfl⟩
   have valuationBound : S.PrimrecConstCondition := ⟨li, fun L _ _ x φ V hx t _ b _ a m => by
@@ -58,7 +58,7 @@ theorem CanonicalHeights.P.canonicalHeights_8 (mulMemOfReal : SmallPointsDescent
     exact UniformBoundedness.ModelEmbZetaZetaData.aevalMemSubmodule_4 t1 x⟩
   let π : SmallPointsDescentNumberField.matrixInProof_40 := ⟨⟨k₁, inferInstance⟩, ω, IsLeAddDivTheory.ackMembership k₁ dg⟩
   have H := @mulMemOfReal π M d 4 κ S powBoundInProof_3
-  generalize ack 7 κ = B at H totalDegreeIffEval lo ⊢
+  generalize ack 7 κ = B at H argumentInProof_518 lo ⊢
   have s : ∀ a {c : Q}, c ≠ 0 → ∀ l : ℕ, SmallPointsDescentNumberField.submoduleInProof_25 (eNNRealIdentity S.F) 4 l (c • A (x a)) ↔ l * subringMonomial (ht ∘ x) a ≤ ω := fun a c c0 l => by
     rw [← idealInProof A hk ql fderivGt up f2 a c0 l ω]
     exact exists_congr fun C => forall_congr' fun n => (congrArg (fun t => (l : ℝ) * t ≤ ω * (4 : ℕ) ^ n + C) (hh _)).to_iff
@@ -72,7 +72,7 @@ theorem CanonicalHeights.P.canonicalHeights_8 (mulMemOfReal : SmallPointsDescent
     fun P ⟨a, e, b, c⟩ => by
       by_contra! n
       have sc : ∀ (t : Q) z, eval (t • z) P = t ^ e * eval z P := fun t z => UniformBoundedness.KillingFormToSubmoduleCondition.mvPolynomialIdentity_11 c t z
-      refine a ((v P).2 fun z t => (sc t _).trans (mul_eq_zero_of_right _ (den A E.expIdentity.ne totalDegreeIffEval b c (fun w o => ?_) z)))
+      refine a ((v P).2 fun z t => (sc t _).trans (mul_eq_zero_of_right _ (den A E.expIdentity.ne argumentInProof_518 b c (fun w o => ?_) z)))
       obtain ⟨t, t0, h⟩ := pt w B o.1 o.2
       exact (mul_eq_zero.1 ((sc t _).symm.trans (n _ h))).resolve_left (pow_ne_zero _ t0), dg⟩ valuationBound fun z a => by
     obtain ⟨b, c, rfl⟩ := oneBound z a.2.1

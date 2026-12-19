@@ -15,7 +15,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.CoeUnionCoeImageTheory
+namespace ArtinLSeries.ProductFamilyEstimates.CoeUnionCoeImageTheory
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations
 
@@ -51,7 +51,7 @@ private theorem toExtInProof_8 {I : Finset MixedAlphabetIndex} {a : w.A.M.F} (h 
 private theorem isRatLeSqrt {Γ : Type} [Fintype Γ] {y : FamImpl w Γ} {R D o : ℝ} (h : RationalPointInProof y R D o) {N : ℕ}
     (hN : 0 < N) (X₀ : MixedSampleSpace → (Fin N → Γ)) (hValuationIdentity_3 : IsUniformLocal X₀) (c : Fin N → ℝ≥0) (hc : ∀ i, c i ≤ 1) :
     ∃ X : MixedSampleSpace → (Fin N → Γ), IsUniformLocal X ∧ ∃ u : Fin N → w.A.M.F, (∀ i, IsRat w.d (u i) R D) ∧
-      dist (boxSum Finset.univ fun i => c i • u i) ((FamImpl.productSubmodules fun i => y.smul (c i)).Y X) ≤ Real.sqrt N * o := by
+      dist (boxSum Finset.univ fun i => c i • u i) ((FamImpl.pi fun i => y.smul (c i)).Y X) ≤ Real.sqrt N * o := by
   have hU := (iffCardSubmoduleIndep (E := fun i ω => X₀ ω i)).1 hValuationIdentity_3
   have hX₁ : IsUniformLocal fun ω => X₀ ω ⟨0, hN⟩ := hU.1 ⟨0, hN⟩
   obtain ⟨u₀, minimalPeriodInProof, hd₀⟩ := h _ hX₁
@@ -61,12 +61,12 @@ private theorem isRatLeSqrt {Γ : Type} [Fintype Γ] {y : FamImpl w Γ} {R D o :
   have hw₀ := hI (I ∪ I₂) Finset.subset_union_left
   have hZImpl : DependsOn (fun ω => X₀ ω ⟨0, hN⟩) ((I ∪ I₂ : Finset MixedAlphabetIndex) : Set MixedAlphabetIndex) := fun ω ω' h' =>
     hI₂ fun n hn => h' n (by rw [Finset.coe_union]; exact Or.inr hn)
-  have hLogLeAbcStatement : ∀ i : Fin N, DependsOn (moveVar (σ i) fun ω => X₀ ω ⟨0, hN⟩) (J i : Set MixedAlphabetIndex) :=
+  have argumentInProof_292 : ∀ i : Fin N, DependsOn (moveVar (σ i) fun ω => X₀ ω ⟨0, hN⟩) (J i : Set MixedAlphabetIndex) :=
     fun i => dependsOnLoc_3 (hσ i) hZImpl
   have hJ' : Pairwise fun i j : Fin N => Disjoint (J i) (J j) := fun i j hij => hJImpl (Fin.val_injective.ne hij)
   have hX : IsUniformLocal fun ω (i : Fin N) => moveVar (σ i) (fun ω => X₀ ω ⟨0, hN⟩) ω :=
     (iffCardSubmoduleIndep (E := fun (i : Fin N) => moveVar (σ i) fun ω => X₀ ω ⟨0, hN⟩)).2
-      ⟨fun i => hX₁.locInProof (σ i), ExportDependsOnTheory.keyInductionOn hLogLeAbcStatement hJ'⟩
+      ⟨fun i => hX₁.locInProof (σ i), ExportDependsOnTheory.keyInductionOn argumentInProof_292 hJ'⟩
   have hU' := (iffCardSubmoduleIndep (E := fun (i : Fin N) => moveVar (σ i) fun ω => X₀ ω ⟨0, hN⟩)).1 hX
   have hdist : ∀ i : Fin N, dist (σ i • u₀) (y.Y (moveVar (σ i) fun ω => X₀ ω ⟨0, hN⟩)) ≤ o := fun i => by
     rw [← y.eqv (σ i) _ hX₁, distIdentity_184]
@@ -78,7 +78,7 @@ private theorem isRatLeSqrt {Γ : Type} [Fintype Γ] {y : FamImpl w Γ} {R D o :
       (PairwiseDisjointTheory.PairwiseNodupToListTheory.submoduleSystemStep (hσ i) hw₀ a), (IsRat.g w.bGt minimalPeriodInProof (σ i)).mean⟩ (c i)
   have hx' : ∀ i : Fin N, RenamingDisjointCondition (J i) (c i • y.Y (moveVar (σ i) fun ω => X₀ ω ⟨0, hN⟩)) ∧
       (c i • y.Y (moveVar (σ i) fun ω => X₀ ω ⟨0, hN⟩)).firstMoment = 0 := fun i =>
-    toExtInProof_8 ⟨IsFixedByStabilizer.renamingZIdentity (fun g hg => y.fix _ (hU'.1 i) g hg) (hLogLeAbcStatement i), y.mean _ (hU'.1 i)⟩ (c i)
+    toExtInProof_8 ⟨IsFixedByStabilizer.renamingZIdentity (fun g hg => y.fix _ (hU'.1 i) g hg) (argumentInProof_292 i), y.mean _ (hU'.1 i)⟩ (c i)
   have hb := PairwiseDisjointTheory.PairwiseNodupToListTheory.distIdentity_97 hJ' hx hx'
   change dist (boxSum Finset.univ fun i => c i • σ i • u₀)
     (boxSum Finset.univ fun i => c i • y.Y (moveVar (σ i) fun ω => X₀ ω ⟨0, hN⟩)) ≤ _
@@ -98,11 +98,11 @@ private theorem isRatLeSqrt {Γ : Type} [Fintype Γ] {y : FamImpl w Γ} {R D o :
     _ ≤ Real.sqrt (N * o ^ 2) := Real.abs_le_sqrt (hb.trans_le hsum)
     _ = Real.sqrt N * o := by rw [Real.sqrt_mul (Nat.cast_nonneg N), Real.sqrt_sq ho]
 
-private theorem oneBound_71 (l : Fin (artinLSeriesCutOutInWeight β r + 1)) : artinLSeriesCutOutInWeight_4 β r l ≤ 1 := by
-  unfold artinLSeriesCutOutInWeight_4
+private theorem oneBound_71 (l : Fin (stepCount β r + 1)) : interpWeight β r l ≤ 1 := by
+  unfold interpWeight
   apply div_le_one_of_le₀ _ (by positivity)
   have hl := l.isLt
-  exact_mod_cast (show artinLSeriesCutOutInWeight β r - (l : ℕ) + r ≤ artinLSeriesCutOutInWeight_2 β r by unfold artinLSeriesCutOutInWeight_2; omega)
+  exact_mod_cast (show stepCount β r - (l : ℕ) + r ≤ interpDenominator β r by unfold interpDenominator; omega)
 
 private theorem spanEqZero_4 {ι : Type} (s : Finset ι) : boxSum s (fun _ : ι => (0 : w.A.M.F)) = 0 := by
   unfold boxSum
@@ -114,23 +114,23 @@ private theorem spanEqZero_4 {ι : Type} (s : Finset ι) : boxSum s (fun _ : ι 
     exact RadialMetricAction.boxEqTop 0
 
 private theorem valuationSubringInProof_87 {q : ℕ} [NeZero q] (y : FamImpl w (BoxShearEstimates.Box fun _ : Φ × Fin (r + 1) => q))
-    (hBoxGtQ : MixedSampleSpace → BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => q) (X : MixedSampleSpace → (Fin (artinLSeriesCutOutInWeight β r + 1) → BoxShearEstimates.Box fun _ : Φ × Fin (r + 1) => q))
+    (hBoxGtQ : MixedSampleSpace → BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => q) (X : MixedSampleSpace → (Fin (stepCount β r + 1) → BoxShearEstimates.Box fun _ : Φ × Fin (r + 1) => q))
     (hX : IsUniformLocal X) (g : mixedRenamingGroup) (hg : moveVar g X = fun ω => boxInProof_16 q (hBoxGtQ ω)) :
-    (valuationSubringInProof_9 (β := β) y).Y hBoxGtQ = g • (FamImpl.productSubmodules fun l => y.smul (artinLSeriesCutOutInWeight_4 β r l)).Y X := by
-  rw [(FamImpl.productSubmodules fun l => y.smul (artinLSeriesCutOutInWeight_4 β r l)).eqv g X hX, hg]
+    (valuationSubringInProof_9 (β := β) y).Y hBoxGtQ = g • (FamImpl.pi fun l => y.smul (interpWeight β r l)).Y X := by
+  rw [(FamImpl.pi fun l => y.smul (interpWeight β r l)).eqv g X hX, hg]
   rfl
 
 theorem rationalPointValuationSubring {S S₁ δ : ℝ} (hr : ElimBoundHRData S S₁ δ) {q : ℕ} [NeZero q]
     {y : FamImpl w (BoxShearEstimates.Box fun _ : Φ × Fin (r + 1) => q)} {R D o : ℝ}
-    (hR : ((artinLSeriesCutOutInWeight β r : ℝ) + 1) * (R + 1) ≤ S₁)
-    (hD : ((artinLSeriesCutOutInWeight β r : ℝ) + 1) * D + ((artinLSeriesCutOutInWeight β r : ℝ) + 1) * S₁ ^ 6 * Real.log S ≤ S) (h : RationalPointInProof y R D o) :
-    RationalPointInProof (valuationSubringInProof_9 (β := β) y) (((artinLSeriesCutOutInWeight β r : ℝ) + 1) * (R + δ))
-      ((∑ l, (artinLSeriesCutOutInWeight_4 β r l : ℝ)) * D + ((artinLSeriesCutOutInWeight β r : ℝ) + 1) * S₁ ^ 6 * Real.log S)
-      (Real.sqrt ((artinLSeriesCutOutInWeight β r : ℝ) + 1) * o + δ) := by
+    (hR : ((stepCount β r : ℝ) + 1) * (R + 1) ≤ S₁)
+    (hD : ((stepCount β r : ℝ) + 1) * D + ((stepCount β r : ℝ) + 1) * S₁ ^ 6 * Real.log S ≤ S) (h : RationalPointInProof y R D o) :
+    RationalPointInProof (valuationSubringInProof_9 (β := β) y) (((stepCount β r : ℝ) + 1) * (R + δ))
+      ((∑ l, (interpWeight β r l : ℝ)) * D + ((stepCount β r : ℝ) + 1) * S₁ ^ 6 * Real.log S)
+      (Real.sqrt ((stepCount β r : ℝ) + 1) * o + δ) := by
   intro hBoxGtQ hInrMvPolynomial
   have hX' : IsUniformLocal fun ω => boxInProof_16 (Φ := Φ) (β := β) (r := r) q (hBoxGtQ ω) :=
     comapGt (FamilyOperations.uniqueApplySymmApply _) hBoxGtQ hInrMvPolynomial
-  obtain ⟨X, hX, u, hu, hd⟩ := isRatLeSqrt h (Nat.succ_pos _) _ hX' (fun l => artinLSeriesCutOutInWeight_4 β r l) oneBound_71
+  obtain ⟨X, hX, u, hu, hd⟩ := isRatLeSqrt h (Nat.succ_pos _) _ hX' (fun l => interpWeight β r l) oneBound_71
   obtain ⟨g, hg⟩ := IsUniformLocal.conj hX hX'
   obtain ⟨ω, hΛ⟩ := hr.elimBound
   have hS := hr.hPowLeS
@@ -139,14 +139,14 @@ theorem rationalPointValuationSubring {S S₁ δ : ℝ} (hr : ElimBoundHRData S 
   have hS0 : (0 : ℝ) < S := by linarith
   have hMulNonnegIdentity : (0 : ℝ) < S₁ := by linarith
   have hValueNonneg : 0 ≤ δ := le_trans (by positivity) hr.hLe_9
-  have differentiableOnEqExp : 0 ≤ Real.log S := Real.log_nonneg (by linarith)
+  have argumentInProof_397 : 0 ≤ Real.log S := Real.log_nonneg (by linarith)
   have hR0Impl : 0 ≤ R := (hu 0).range.sizeLePow (subEqOne w.A)
-  set n : ℝ := (artinLSeriesCutOutInWeight β r : ℝ) + 1 with hn
-  have hn1 : 1 ≤ n := by rw [hn]; linarith [(Nat.cast_nonneg (artinLSeriesCutOutInWeight β r) : (0 : ℝ) ≤ artinLSeriesCutOutInWeight β r)]
-  have hCardEqCardLeUniv_3 : ((Finset.univ : Finset (Fin (artinLSeriesCutOutInWeight β r + 1))).card : ℝ) = n := by
+  set n : ℝ := (stepCount β r : ℝ) + 1 with hn
+  have hn1 : 1 ≤ n := by rw [hn]; linarith [(Nat.cast_nonneg (stepCount β r) : (0 : ℝ) ≤ stepCount β r)]
+  have hCardEqCardLeUniv_3 : ((Finset.univ : Finset (Fin (stepCount β r + 1))).card : ℝ) = n := by
     rw [Finset.card_univ, Fintype.card_fin, hn]; push_cast; ring
-  have hc1 : ∀ l, (artinLSeriesCutOutInWeight_4 β r l : ℝ) ≤ 1 := fun l => by exact_mod_cast oneBound_71 l
-  have hc0 : ∀ l, (0 : ℝ) ≤ artinLSeriesCutOutInWeight_4 β r l := fun l => (artinLSeriesCutOutInWeight_4 β r l).2
+  have hc1 : ∀ l, (interpWeight β r l : ℝ) ≤ 1 := fun l => by exact_mod_cast oneBound_71 l
+  have hc0 : ∀ l, (0 : ℝ) ≤ interpWeight β r l := fun l => (interpWeight β r l).2
   have hnR : n * R + 1 ≤ S₁ := by nlinarith
   have hRS : R ≤ S := by nlinarith
   have hDS : D ≤ S := by
@@ -154,48 +154,48 @@ theorem rationalPointValuationSubring {S S₁ δ : ℝ} (hr : ElimBoundHRData S 
     rcases le_or_gt 0 D with hD0 | hD0
     · nlinarith
     · linarith
-  have hcard : ((Finset.univ : Finset (Fin (artinLSeriesCutOutInWeight β r + 1))).card : ℝ) ≤ S := by
+  have hcard : ((Finset.univ : Finset (Fin (stepCount β r + 1))).card : ℝ) ≤ S := by
     rw [hCardEqCardLeUniv_3]; nlinarith
   have hSBound_5 : 1 / S ≤ δ := le_trans (one_div_le_one_div_of_le hMulNonnegIdentity hSBound_8) hr.hLe_9
   have hValueNonneg_27 : S ^ 70 ≤ ω.Λ := le_trans (pow_le_pow_right₀ (by linarith) (by norm_num)) hΛ
   obtain ⟨v, hvImpl, hRangeNotMem, -⟩ := isRatLeDist_2 w.bGt ω hS hSBound_5 hr.hOneBound Finset.univ hcard
-    (u := fun l => artinLSeriesCutOutInWeight_4 β r l • u l) (R := fun l => (artinLSeriesCutOutInWeight_4 β r l : ℝ) * R)
-    (B := fun l => (artinLSeriesCutOutInWeight_4 β r l : ℝ) * D) (fun l _ => IsRat.smul w.bGt (hu l) _)
+    (u := fun l => interpWeight β r l • u l) (R := fun l => (interpWeight β r l : ℝ) * R)
+    (B := fun l => (interpWeight β r l : ℝ) * D) (fun l _ => IsRat.smul w.bGt (hu l) _)
     (fun l _ => le_trans (mul_le_of_le_one_left hR0Impl (hc1 l)) hRS)
     (fun l _ => by
       rcases le_or_gt 0 D with hD0 | hD0
       · exact le_trans (mul_le_of_le_one_left hD0 (hc1 l)) hDS
       · exact le_trans (mul_nonpos_of_nonneg_of_nonpos (hc0 l) hD0.le) hS0.le) hValueNonneg_27
-  have hMinEqCard : ∑ l, (artinLSeriesCutOutInWeight_4 β r l : ℝ) * R ≤ n * R := by
-    calc ∑ l, (artinLSeriesCutOutInWeight_4 β r l : ℝ) * R ≤ ∑ _l : Fin (artinLSeriesCutOutInWeight β r + 1), R :=
+  have hMinEqCard : ∑ l, (interpWeight β r l : ℝ) * R ≤ n * R := by
+    calc ∑ l, (interpWeight β r l : ℝ) * R ≤ ∑ _l : Fin (stepCount β r + 1), R :=
           Finset.sum_le_sum fun l _ => mul_le_of_le_one_left hR0Impl (hc1 l)
       _ = n * R := by rw [Finset.sum_const, nsmul_eq_mul, hCardEqCardLeUniv_3]
-  have hSumIdentity_90 : 0 ≤ ∑ l, (artinLSeriesCutOutInWeight_4 β r l : ℝ) * R :=
+  have hSumIdentity_90 : 0 ≤ ∑ l, (interpWeight β r l : ℝ) * R :=
     Finset.sum_nonneg fun l _ => mul_nonneg (hc0 l) hR0Impl
   have h5 : (2 * 10 ^ 5 : ℝ) ≤ S₁ ^ 5 :=
     le_trans (by norm_num) (pow_le_pow_left₀ (by norm_num) hS₁ 5)
-  have hFinrankIdentity : 2 * 10 ^ 5 * (∑ l, (artinLSeriesCutOutInWeight_4 β r l : ℝ) * R + 1) ≤ S₁ ^ 6 := by
-    calc 2 * 10 ^ 5 * (∑ l, (artinLSeriesCutOutInWeight_4 β r l : ℝ) * R + 1) ≤ S₁ ^ 5 * S₁ :=
+  have hFinrankIdentity : 2 * 10 ^ 5 * (∑ l, (interpWeight β r l : ℝ) * R + 1) ≤ S₁ ^ 6 := by
+    calc 2 * 10 ^ 5 * (∑ l, (interpWeight β r l : ℝ) * R + 1) ≤ S₁ ^ 5 * S₁ :=
           mul_le_mul h5 (by linarith) (by positivity) (by positivity)
       _ = S₁ ^ 6 := by ring
   refine ⟨g • v, (IsRat.g w.bGt hvImpl g).mono ?_ ?_, ?_⟩
   · nlinarith
   · rw [hCardEqCardLeUniv_3, Finset.sum_mul]
-    have := mul_le_mul_of_nonneg_left hFinrankIdentity (mul_nonneg (by linarith : (0 : ℝ) ≤ n) differentiableOnEqExp)
+    have := mul_le_mul_of_nonneg_left hFinrankIdentity (mul_nonneg (by linarith : (0 : ℝ) ≤ n) argumentInProof_397)
     nlinarith
   · rw [valuationSubringInProof_87 y hBoxGtQ X hX g hg, distIdentity_184]
-    have hN : Real.sqrt ((artinLSeriesCutOutInWeight β r + 1 : ℕ) : ℝ) = Real.sqrt n := by rw [hn]; push_cast; ring_nf
+    have hN : Real.sqrt ((stepCount β r + 1 : ℕ) : ℝ) = Real.sqrt n := by rw [hn]; push_cast; ring_nf
     rw [hN] at hd
-    calc _ ≤ dist v (boxSum Finset.univ fun l => artinLSeriesCutOutInWeight_4 β r l • u l) +
-          dist (boxSum Finset.univ fun l => artinLSeriesCutOutInWeight_4 β r l • u l)
-            ((FamImpl.productSubmodules fun l => y.smul (artinLSeriesCutOutInWeight_4 β r l)).Y X) := dist_triangle _ _ _
+    calc _ ≤ dist v (boxSum Finset.univ fun l => interpWeight β r l • u l) +
+          dist (boxSum Finset.univ fun l => interpWeight β r l • u l)
+            ((FamImpl.pi fun l => y.smul (interpWeight β r l)).Y X) := dist_triangle _ _ _
       _ ≤ δ + Real.sqrt n * o := add_le_add hRangeNotMem hd
       _ = Real.sqrt n * o + δ := by ring
 
 theorem submoduleValuationSubring_3 {q : ℕ} [NeZero q] (y : FamImpl w (BoxShearEstimates.Box fun _ : Φ × Fin (r + 1) => q)) :
-    submoduleInProof_46 (valuationSubringInProof_9 (β := β) y) ≤ Real.sqrt ((artinLSeriesCutOutInWeight β r : ℝ) + 1) * submoduleInProof_46 y := by
-  have hy0 : 0 ≤ submoduleInProof_46 y := by
-    unfold submoduleInProof_46
+    uniformRadius (valuationSubringInProof_9 (β := β) y) ≤ Real.sqrt ((stepCount β r : ℝ) + 1) * uniformRadius y := by
+  have hy0 : 0 ≤ uniformRadius y := by
+    unfold uniformRadius
     split_ifs
     · exact dist_nonneg
     · exact le_rfl
@@ -204,45 +204,45 @@ theorem submoduleValuationSubring_3 {q : ℕ} [NeZero q] (y : FamImpl w (BoxShea
     have hX' : IsUniformLocal fun ω => boxInProof_16 (Φ := Φ) (β := β) (r := r) q (hBoxGtQ ω) :=
       comapGt (FamilyOperations.uniqueApplySymmApply _) hBoxGtQ hInrMvPolynomial
     have hU := (iffCardSubmoduleIndep (E := fun l ω => boxInProof_16 (Φ := Φ) (β := β) (r := r) q (hBoxGtQ ω) l)).1 hX'
-    have hx : ∀ l : Fin (artinLSeriesCutOutInWeight β r + 1),
+    have hx : ∀ l : Fin (stepCount β r + 1),
         ResidueGeometry.IsFixedByStabilizer (fun ω => boxInProof_16 (Φ := Φ) (β := β) (r := r) q (hBoxGtQ ω) l)
-          (artinLSeriesCutOutInWeight_4 β r l • y.Y fun ω => boxInProof_16 (Φ := Φ) (β := β) (r := r) q (hBoxGtQ ω) l) ∧
-        (artinLSeriesCutOutInWeight_4 β r l • y.Y fun ω => boxInProof_16 (Φ := Φ) (β := β) (r := r) q (hBoxGtQ ω) l).firstMoment = 0 :=
+          (interpWeight β r l • y.Y fun ω => boxInProof_16 (Φ := Φ) (β := β) (r := r) q (hBoxGtQ ω) l) ∧
+        (interpWeight β r l • y.Y fun ω => boxInProof_16 (Φ := Φ) (β := β) (r := r) q (hBoxGtQ ω) l).firstMoment = 0 :=
       fun l => submoduleMatrix_7 ⟨y.fix _ (hU.1 l), y.mean _ (hU.1 l)⟩ _
-    have hx0 : ∀ l : Fin (artinLSeriesCutOutInWeight β r + 1),
+    have hx0 : ∀ l : Fin (stepCount β r + 1),
         ResidueGeometry.IsFixedByStabilizer (fun ω => boxInProof_16 (Φ := Φ) (β := β) (r := r) q (hBoxGtQ ω) l) (0 : w.A.M.F) ∧
         (0 : w.A.M.F).firstMoment = 0 := fun l => ⟨fun g _ => valueEqZero_4 g, L2Filtration.valueEqZero_6⟩
     have hb := (distIdentity_26 w.A hU.2 hx hx0).1
     rw [spanEqZero_4] at hb
     rw [submoduleIdentity_5 _ hBoxGtQ hInrMvPolynomial]
-    change radius (boxSum Finset.univ fun l => artinLSeriesCutOutInWeight_4 β r l • y.Y fun ω => boxInProof_16 (Φ := Φ) (β := β) (r := r) q (hBoxGtQ ω) l) ≤ _
-    have htermImpl : ∀ l : Fin (artinLSeriesCutOutInWeight β r + 1),
-        dist (artinLSeriesCutOutInWeight_4 β r l • y.Y fun ω => boxInProof_16 (Φ := Φ) (β := β) (r := r) q (hBoxGtQ ω) l) 0 ^ 2 ≤ submoduleInProof_46 y ^ 2 := by
+    change radius (boxSum Finset.univ fun l => interpWeight β r l • y.Y fun ω => boxInProof_16 (Φ := Φ) (β := β) (r := r) q (hBoxGtQ ω) l) ≤ _
+    have htermImpl : ∀ l : Fin (stepCount β r + 1),
+        dist (interpWeight β r l • y.Y fun ω => boxInProof_16 (Φ := Φ) (β := β) (r := r) q (hBoxGtQ ω) l) 0 ^ 2 ≤ uniformRadius y ^ 2 := by
       intro l
-      have e1 : dist (artinLSeriesCutOutInWeight_4 β r l • y.Y fun ω => boxInProof_16 (Φ := Φ) (β := β) (r := r) q (hBoxGtQ ω) l) 0 =
-          (artinLSeriesCutOutInWeight_4 β r l : ℝ) * submoduleInProof_46 y := by
+      have e1 : dist (interpWeight β r l • y.Y fun ω => boxInProof_16 (Φ := Φ) (β := β) (r := r) q (hBoxGtQ ω) l) 0 =
+          (interpWeight β r l : ℝ) * uniformRadius y := by
         rw [submoduleIdentity_5 y _ (hU.1 l), ← RadialMetricAction.valuationIdentity_3]
         rfl
       rw [e1]
-      have h1 : (artinLSeriesCutOutInWeight_4 β r l : ℝ) ≤ 1 := by exact_mod_cast oneBound_71 l
-      have h2 : (artinLSeriesCutOutInWeight_4 β r l : ℝ) * submoduleInProof_46 y ≤ submoduleInProof_46 y := mul_le_of_le_one_left hy0 h1
-      exact pow_le_pow_left₀ (mul_nonneg (artinLSeriesCutOutInWeight_4 β r l).2 hy0) h2 2
-    have hsum : ∑ l : Fin (artinLSeriesCutOutInWeight β r + 1),
-        dist (artinLSeriesCutOutInWeight_4 β r l • y.Y fun ω => boxInProof_16 (Φ := Φ) (β := β) (r := r) q (hBoxGtQ ω) l) 0 ^ 2 ≤
-        ((artinLSeriesCutOutInWeight β r : ℝ) + 1) * submoduleInProof_46 y ^ 2 := by
-      calc _ ≤ ∑ _l : Fin (artinLSeriesCutOutInWeight β r + 1), submoduleInProof_46 y ^ 2 := Finset.sum_le_sum fun l _ => htermImpl l
-        _ = ((artinLSeriesCutOutInWeight β r : ℝ) + 1) * submoduleInProof_46 y ^ 2 := by
+      have h1 : (interpWeight β r l : ℝ) ≤ 1 := by exact_mod_cast oneBound_71 l
+      have h2 : (interpWeight β r l : ℝ) * uniformRadius y ≤ uniformRadius y := mul_le_of_le_one_left hy0 h1
+      exact pow_le_pow_left₀ (mul_nonneg (interpWeight β r l).2 hy0) h2 2
+    have hsum : ∑ l : Fin (stepCount β r + 1),
+        dist (interpWeight β r l • y.Y fun ω => boxInProof_16 (Φ := Φ) (β := β) (r := r) q (hBoxGtQ ω) l) 0 ^ 2 ≤
+        ((stepCount β r : ℝ) + 1) * uniformRadius y ^ 2 := by
+      calc _ ≤ ∑ _l : Fin (stepCount β r + 1), uniformRadius y ^ 2 := Finset.sum_le_sum fun l _ => htermImpl l
+        _ = ((stepCount β r : ℝ) + 1) * uniformRadius y ^ 2 := by
           rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]; push_cast; ring
-    have hn0Impl : (0 : ℝ) ≤ (artinLSeriesCutOutInWeight β r : ℝ) + 1 := by positivity
-    calc radius (boxSum Finset.univ fun l => artinLSeriesCutOutInWeight_4 β r l • y.Y fun ω => boxInProof_16 (Φ := Φ) (β := β) (r := r) q (hBoxGtQ ω) l)
-        ≤ |dist (boxSum Finset.univ fun l => artinLSeriesCutOutInWeight_4 β r l • y.Y fun ω =>
+    have hn0Impl : (0 : ℝ) ≤ (stepCount β r : ℝ) + 1 := by positivity
+    calc radius (boxSum Finset.univ fun l => interpWeight β r l • y.Y fun ω => boxInProof_16 (Φ := Φ) (β := β) (r := r) q (hBoxGtQ ω) l)
+        ≤ |dist (boxSum Finset.univ fun l => interpWeight β r l • y.Y fun ω =>
             boxInProof_16 (Φ := Φ) (β := β) (r := r) q (hBoxGtQ ω) l) 0| := le_abs_self _
-      _ ≤ Real.sqrt (((artinLSeriesCutOutInWeight β r : ℝ) + 1) * submoduleInProof_46 y ^ 2) := Real.abs_le_sqrt (hb.trans_le hsum)
-      _ = Real.sqrt ((artinLSeriesCutOutInWeight β r : ℝ) + 1) * submoduleInProof_46 y := by rw [Real.sqrt_mul hn0Impl, Real.sqrt_sq hy0]
-  · have h0 : submoduleInProof_46 (valuationSubringInProof_9 (β := β) y) = 0 := by
-      unfold submoduleInProof_46
+      _ ≤ Real.sqrt (((stepCount β r : ℝ) + 1) * uniformRadius y ^ 2) := Real.abs_le_sqrt (hb.trans_le hsum)
+      _ = Real.sqrt ((stepCount β r : ℝ) + 1) * uniformRadius y := by rw [Real.sqrt_mul hn0Impl, Real.sqrt_sq hy0]
+  · have h0 : uniformRadius (valuationSubringInProof_9 (β := β) y) = 0 := by
+      unfold uniformRadius
       simp [hex]
     rw [h0]
     positivity
 
-end ArtinLSeries.CutOutInWeightImpl.CoeUnionCoeImageTheory
+end ArtinLSeries.ProductFamilyEstimates.CoeUnionCoeImageTheory

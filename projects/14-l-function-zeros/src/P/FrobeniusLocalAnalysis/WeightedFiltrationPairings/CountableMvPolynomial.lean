@@ -24,7 +24,7 @@ def NeZeroSubmoduleExpIdentityMLeNData.normLeBoundedContinuousFunction {E : Loca
 namespace MulTsubAddTsubCancelRightTheory
 
 theorem spanIdentity_36 {E : LocalResolutionData L} (F : E.NeZeroSubmoduleExpIdentityMLeNData) (u : ℝ≥0) :
-    F.normLeBoundedContinuousFunction u = E.coneAckMembershipNe fun τ j k => (1 - u) * (if k < artinLSeriesLocalResolutionData F.τ F.i F.f τ j then 1 else 0) +
+    F.normLeBoundedContinuousFunction u = E.coneAckMembershipNe fun τ j k => (1 - u) * (if k < singleAt F.τ F.i F.f τ j then 1 else 0) +
       u * (if k < F.topInProof_30 τ j then 1 else 0) := by
   funext τ k μ
   simp only [NeZeroSubmoduleExpIdentityMLeNData.normLeBoundedContinuousFunction, NeZeroSubmoduleExpIdentityMLeNData.y, NeZeroSubmoduleExpIdentityMLeNData.mulIdentity_254, LocalResolutionData.idealInclusion, LocalResolutionData.coneAckMembershipNe, Pi.add_apply,
@@ -33,11 +33,11 @@ theorem spanIdentity_36 {E : LocalResolutionData L} (F : E.NeZeroSubmoduleExpIde
   split_ifs <;> ring
 
 theorem subringInProof_428 {E : LocalResolutionData L} (F : E.NeZeroSubmoduleExpIdentityMLeNData) {u : ℝ≥0} (hu : u ≤ 1) : MeasurableBddAboveCarrier.subringInProof_3 E.g F.m (F.normLeBoundedContinuousFunction u) := by
-  have hy : ∀ τ j, artinLSeriesLocalResolutionData F.τ F.i F.f τ j ≤ F.m := fun τ j => by
-    unfold artinLSeriesLocalResolutionData; split_ifs <;> [exact F.valuationLeOne_2.trans F.r_le; exact Nat.zero_le _]
+  have hy : ∀ τ j, singleAt F.τ F.i F.f τ j ≤ F.m := fun τ j => by
+    unfold singleAt; split_ifs <;> [exact F.valuationLeOne_2.trans F.r_le; exact Nat.zero_le _]
   have hs : ∀ τ j, F.topInProof_30 τ j ≤ F.m := fun τ j => by
     have h := F.oneLeDivIffMulPosLt
-    simp only [NeZeroSubmoduleExpIdentityMLeNData.topInProof_30, artinLSeriesLocalResolutionData, Pi.add_apply]
+    simp only [NeZeroSubmoduleExpIdentityMLeNData.topInProof_30, singleAt, Pi.add_apply]
     split_ifs with h1 h2 h2
     · exact absurd (h1.2.symm.trans h2.2) (by omega)
     · simpa using F.valuationLeOne_2.trans F.r_le
@@ -48,7 +48,7 @@ theorem subringInProof_428 {E : LocalResolutionData L} (F : E.NeZeroSubmoduleExp
     split_ifs <;> first | exact le_rfl | exact zero_le_one | omega
   rw [spanIdentity_36]
   refine AntitoneCoeToNNRealTheory.ToNNRealOneIntegrableFinsetSumTheory.subringInProof_53 E (fun τ j k => ?_) (fun τ j k => ?_) (fun τ j k hk => ?_)
-  · calc (1 - u) * (if k < artinLSeriesLocalResolutionData F.τ F.i F.f τ j then 1 else 0) + u * (if k < F.topInProof_30 τ j then 1 else 0)
+  · calc (1 - u) * (if k < singleAt F.τ F.i F.f τ j then 1 else 0) + u * (if k < F.topInProof_30 τ j then 1 else 0)
         ≤ (1 - u) * 1 + u * 1 := add_le_add (mul_le_mul_of_nonneg_left (hle _ _) (by positivity)) (mul_le_mul_of_nonneg_left (hle _ _) (by positivity))
       _ = 1 := by rw [mul_one, mul_one, tsub_add_cancel_of_le hu]
   · exact add_le_add (mul_le_mul_of_nonneg_left (hmono _ _) (by positivity)) (mul_le_mul_of_nonneg_left (hmono _ _) (by positivity))
@@ -126,7 +126,7 @@ theorem instConjActToConjAct {z t M e D₁ D₂ : ℝ} {κ k : ℕ} (hz : 100 �
 end MulTsubAddTsubCancelRightTheory
 
 open MulTsubAddTsubCancelRightTheory in
-theorem distBound_223 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.NeZeroSubmoduleExpIdentityMLeNData, (F.M : ℝ) ≤ E.Z ^ κ →
+theorem distBound_223 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.NeZeroSubmoduleExpIdentityMLeNData, (F.M : ℝ) ≤ E.Z ^ κ →
     ∀ t : ℝ≥0, 1 ≤ t → (t : ℝ) ≤ E.Z ^ κ →
       dist (E.S.polynomialIdentity F.spanUniv_3 ⊞₂ t • E.S.polynomialIdentity F.p)
           ((1 + t) • E.S.polynomialIdentity (E.ℛ.fractionRingAlgebraMap ((t / (1 + t)) • F.polynomialMvPolynomial) F.q F.X ⊞₂

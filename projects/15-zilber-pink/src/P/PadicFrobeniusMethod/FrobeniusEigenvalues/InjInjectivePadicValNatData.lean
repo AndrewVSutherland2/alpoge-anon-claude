@@ -17,7 +17,7 @@ theorem maximalIdealEqOne {q r : ℕ} (h : q.Prime) (l : v q < 1) (nd : ¬ q ∣
   rw [show (a : F) * q + b * k = 1 by exact_mod_cast e, map_one]
 theorem algebIdentity {n c N j : ℕ} {L : LieLattice n} {h : MatrixMvPolynomialCondition n F} {E} {π δ : FlipCondition n ℚ} {R : ℤ} {ν : ℤ[X]} (H : CastCharZeroIntegerData L c h E) (e : E 0 = idealSpan_3 F π)
     (d : SubgroupZModCondition.MvPolynomialIsHomogeneousCondition_2 (N ^ j) δ) (t : aeval ((N : ℚ) • δ) ν = (R : ℚ) • π)
-    (u : ∀ k : ℤ, k ∣ (N * R.natAbs * ((2 * c).factorial * (isKillingDistinct L ℤ).det.natAbs) : ℕ) → v k = 1) :
+    (u : ∀ k : ℤ, k ∣ (N * R.natAbs * ((2 * c).factorial * (killingMatrix L ℤ).det.natAbs) : ℕ) → v k = 1) :
     (∀ a, h a ∈ v.integer) ∧ (∀ i, subalgebraInProof v.integer (E i)) ∧ ∀ k : ℤ, k ∣ ((2 * c).factorial : ℕ) → v k = 1 := by
   obtain ⟨-, -, A, -, hA, -⟩ := d
   have s : ∀ (k : ℚ) (Y : FlipCondition n ℚ), v k = 1 → (subalgebraInProof v.integer (idealSpan_3 F (k • Y)) ↔ subalgebraInProof v.integer (idealSpan_3 F Y)) := fun k Y w =>
@@ -44,17 +44,17 @@ theorem ackBound (m e n W c : ℕ) : ∃ K : ℕ, ∀ a b d l t q : ℝ, 0 ≤ a
       (b := d + l + (b + t) + 2) (by linarith) (by rw [Nat.cast_two]; linarith)).pow c).2.2⟩
 def InjInjectivePadicValNatData (D : Dt) (c : ℕ) (π : FlipCondition D.n ℚ) (q : ℕ) : Prop := ∃ (_ : Fact q.Prime) (h : MatrixMvPolynomialCondition D.n ℚ_[q]) (E : ℤ → FlipCondition D.n ℚ_[q]),
   CastCharZeroIntegerData D.L c h E ∧ E 0 = idealSpan_3 _ π ∧ ∀ i a b, ‖E i a b‖ ≤ 1
-theorem logBound_4 (wr : CharZeroCastCondition) (auImpl : SpecialPointFrobenius.DetMatrixCondition_2) (f1 : ThetaFunctions.hcoordEach) (hasDerivAtEqEta : SiegelModularVarieties.GaloisOrbitLemmas.NumberFieldPrimeCondition) (valuationBound_5 : SiegelModularVarieties.GaloisOrbitLemmas.IntermediateFieldIsAlgClosed) (ch : E.EqvSymCondition) (D : Dt) : ∃ c c' : ℕ,
+theorem logBound_4 (wr : CharZeroCastCondition) (auImpl : SpecialPointFrobenius.DetMatrixCondition_2) (f1 : ThetaFunctions.hcoordEach) (hasDerivAtEqEta : SiegelModularVarieties.GaloisOrbitLemmas.NumberFieldPrimeCondition) (valuationBound_5 : SiegelModularVarieties.GaloisOrbitLemmas.IntermediateFieldIsAlgClosed) (ch : E.ChebotarevBound) (D : Dt) : ∃ c c' : ℕ,
     ∀ 𝔱 x δ (N j : ℕ), DetTopCondition_2 D 𝔱 x → DetTopCondition D 𝔱 δ → (∀ z, δ *ᵥ z = z → z ∈ 𝔱) → 0 < N → IsIntegral ℤ ((N : ℚ) • δ) → SubgroupZModCondition.MvPolynomialIsHomogeneousCondition_2 (N ^ j) δ →
       ∃ π, diagonalFMembership 𝔱 π ∧ ∀ r : ℕ, 0 < r → ∃ q, InjInjectivePadicValNatData D c π q ∧ ¬ q ∣ r ∧ (q : ℝ) ≤ (log N + log r + 2) ^ c' := by
   classical
   obtain ⟨c, hc⟩ := idealSpanIdentity_24 wr D
   obtain ⟨e, he⟩ := valuationBound_5
   obtain ⟨cH, ch⟩ := ch
-  have submoduleInProof_24 : 0 < (2 * c).factorial * (isKillingDistinct D.L ℤ).det.natAbs := mul_pos (Nat.factorial_pos _) (Int.natAbs_pos.2 fun z =>
-    detNeZero (R := ℚ) D.mem ((Int.cast_det (isKillingDistinct D.L ℤ)).symm.trans (by rw [z, Int.cast_zero])))
-  refine ⟨c, (ackBound (Fintype.card (I c → I c)) e D.n ((2 * c).factorial * (isKillingDistinct D.L ℤ).det.natAbs) cH).imp
-    fun K hK 𝔱 x δ N j mt i f inlInr_2 g totalDegreeIffEval => ?_⟩
+  have submoduleInProof_24 : 0 < (2 * c).factorial * (killingMatrix D.L ℤ).det.natAbs := mul_pos (Nat.factorial_pos _) (Int.natAbs_pos.2 fun z =>
+    detNeZero (R := ℚ) D.mem ((Int.cast_det (killingMatrix D.L ℤ)).symm.trans (by rw [z, Int.cast_zero])))
+  refine ⟨c, (ackBound (Fintype.card (I c → I c)) e D.n ((2 * c).factorial * (killingMatrix D.L ℤ).det.natAbs) cH).imp
+    fun K hK 𝔱 x δ N j mt i f inlInr_2 g argumentInProof_518 => ?_⟩
   obtain ⟨π, R, ν, pj, intermediateFieldFrame, subalgebraInProof_9, t⟩ := proj auImpl mt i f inlInr_2 g
   obtain ⟨h, E, H, e0⟩ := hc 𝔱 x π mt pj
   refine ⟨π, pj, fun r tendstoGtAtTop => ?_⟩
@@ -78,9 +78,9 @@ theorem logBound_4 (wr : CharZeroCastCondition) (auImpl : SpecialPointFrobenius.
   haveI : NumberField L := {}
   have R1Impl := Int.natAbs_pos.2 intermediateFieldFrame
   have valuationLtOne := fun (F Γ : Type) [Field F] [CharZero F] [LinearOrderedCommGroupWithZero Γ] (v : Valuation F Γ) h E
-    (H : CastCharZeroIntegerData D.L c h E) e => algebIdentity v H e totalDegreeIffEval t
-  have lt : log (N * R.natAbs * ((2 * c).factorial * (isKillingDistinct D.L ℤ).det.natAbs) : ℕ) ≤ (D.n + 1 : ℕ) * log N + D.n +
-      ((2 * c).factorial * (isKillingDistinct D.L ℤ).det.natAbs : ℕ) := by
+    (H : CastCharZeroIntegerData D.L c h E) e => algebIdentity v H e argumentInProof_518 t
+  have lt : log (N * R.natAbs * ((2 * c).factorial * (killingMatrix D.L ℤ).det.natAbs) : ℕ) ≤ (D.n + 1 : ℕ) * log N + D.n +
+      ((2 * c).factorial * (killingMatrix D.L ℤ).det.natAbs : ℕ) := by
     have := log_le_log (Nat.cast_pos.2 R1Impl) (Nat.cast_le.2 subalgebraInProof_9)
     have l2Impl := mul_le_mul_of_nonneg_left (log_le_sub_one_of_pos two_pos) (D.n.cast_nonneg (α := ℝ))
     generalize (2 * c).factorial * _ = W at submoduleInProof_24
@@ -102,14 +102,14 @@ theorem logBound_4 (wr : CharZeroCastCondition) (auImpl : SpecialPointFrobenius.
   have H' := (mapMatrixIff_2 ι).2 ((mapMatrixIff_2 (algebraMap L ℂ) (h := fun a => ⟨_, heightLeExp a⟩) (E := fun i => of fun a b => ⟨_, matrixSumApply i a b⟩)).1 H)
   have e1 : ι.mapMatrix (of fun a b => (⟨_, matrixSumApply 0 a b⟩ : L)) = idealSpan_3 ℚ_[q] π := Matrix.ext fun a b =>
     (congrArg ι (Subtype.ext ((congrFun₂ e0 a b).trans (map_ratCast (algebraMap L ℂ) _).symm))).trans (map_ratCast ι (π a b))
-  have logLeNatAbs : ∀ q : ℕ, 0 ≤ log q := log_natCast_nonneg
+  have argumentInProof_481 : ∀ q : ℕ, 0 ≤ log q := log_natCast_nonneg
   rw [Nat.cast_mul, log_mul (by positivity) (by positivity)] at l
   refine ⟨q, ⟨_, _, _, H', e1, (valuationLtOne _ _ NormedField.valuation _ _ H' e1 (maximalIdealEqOne _ qp (Padic.norm_p_lt_one (p := q)) n1)).2.1⟩,
-    fun z => nd (z.mul_right _), hK _ _ _ _ _ _ (logLeNatAbs _) (logLeNatAbs _) (logLeNatAbs _) (add_nonneg (Nat.cast_nonneg _) (by
+    fun z => nd (z.mul_right _), hK _ _ _ _ _ _ (argumentInProof_481 _) (argumentInProof_481 _) (argumentInProof_481 _) (add_nonneg (Nat.cast_nonneg _) (by
       rw [log_abs]; exact log_intCast_nonneg _)) (by exact_mod_cast dg.trans_eq (one_mul _)) lt ((he L).trans (mul_le_mul
-        (by exact_mod_cast Nat.pow_le_pow_left (dg.trans_eq (one_mul _)) e) ?_ (sum_nonneg fun q _ => logLeNatAbs q) (Nat.cast_nonneg _))) l⟩
+        (by exact_mod_cast Nat.pow_le_pow_left (dg.trans_eq (one_mul _)) e) ?_ (sum_nonneg fun q _ => argumentInProof_481 q) (Nat.cast_nonneg _))) l⟩
   refine (sum_le_sum_of_subset_of_nonneg (fun q m => Nat.mem_primeFactors.2 ⟨Nat.prime_of_mem_primeFactors m, un q
-    (Nat.prime_of_mem_primeFactors m) (Int.natCast_dvd.2 (Nat.dvd_of_mem_primeFactors m)), r1.ne'⟩) fun q _ _ => logLeNatAbs q).trans ?_
+    (Nat.prime_of_mem_primeFactors m) (Int.natCast_dvd.2 (Nat.dvd_of_mem_primeFactors m)), r1.ne'⟩) fun q _ _ => argumentInProof_481 q).trans ?_
   have p0 := fun q (m : q ∈ r₁.primeFactors) => Nat.pos_of_mem_primeFactors m
   rw [← log_prod fun q m => Nat.cast_ne_zero.2 (p0 q m).ne', ← Nat.cast_prod]
   exact log_le_log (Nat.cast_pos.2 (prod_pos p0)) (Nat.cast_le.2 (Nat.le_of_dvd r1 r₁.prod_primeFactors_dvd))

@@ -18,7 +18,7 @@ theorem posHA : NumberFieldHeightOneSpectrum_4 := by
     (by norm_num) hA' hρ hg hSphereMembership hExpBound_8
   have hFinrankIdentity : ∀ x : L, 0 ≤ ht x := fun x =>
     div_nonneg (Height.zero_le_logHeight₁ x) (Nat.cast_nonneg _)
-  have differentiableOnEqExp : 0 ≤ log (p : ℝ) := Real.log_nonneg (by exact_mod_cast hp.one_le)
+  have argumentInProof_397 : 0 ≤ log (p : ℝ) := Real.log_nonneg (by exact_mod_cast hp.one_le)
   have hX : 0 ≤ ht j₁ + ht j₂ + log p ^ 3 := by
     have := hFinrankIdentity j₁
     have := hFinrankIdentity j₂

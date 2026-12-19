@@ -85,7 +85,7 @@ theorem hNInProof_2 : CardConditionCondition_35 := by
     nlinarith
   have inlInr : (0 : ℝ) ≤ N := Nat.cast_nonneg _
   have hB0 : (0 : ℝ) ≤ B K := Nat.cast_nonneg _
-  have hBLeSubmoduleSystem : (B K : ℝ) ≤ J := by nlinarith
+  have argumentInProof_276 : (B K : ℝ) ≤ J := by nlinarith
   have hMulIdentity_140 : (B K : ℝ) * N ≤ J := by nlinarith
   have hJ1 : 1 ≤ J := by nlinarith
   have hJ0Impl : 0 < J := by linarith
@@ -111,7 +111,7 @@ theorem hNInProof_2 : CardConditionCondition_35 := by
       mul_le_mul_of_nonneg_left h1.le (Nat.cast_nonneg _)
     nlinarith
   obtain ⟨p, hp, hPDvdM, hKpImpl, mvPolynomialInProof_1019⟩ := hQ J z V.eqn (fun _ _ => X u) (fun _ _ => a) τ
-    (fun _ => a * γ + C) M hBLeSubmoduleSystem (fun l => ⟨(hτ l).1, (hτ l).2.2⟩) toNatInProof_17
+    (fun _ => a * γ + C) M argumentInProof_276 (fun l => ⟨(hτ l).1, (hτ l).2.2⟩) toNatInProof_17
     (fun j _ => ⟨fun _ => ⟨mvPolynomialInProof_440 K (B K) (by omega) hJ0Impl.le u, show a ≤ K by omega,
         by simpa using hzu, by simpa using hByIdentity_144⟩, fun x y h => (h (Subsingleton.elim x y)).elim,
       by positivity, by simpa using infinitePlaceInProof_41⟩)

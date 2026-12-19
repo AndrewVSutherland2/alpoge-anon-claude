@@ -11,11 +11,11 @@ open AbcStatement MvPolynomial Module Arithmetic.V.EffectiveForm Arithmetic.V.Ef
 
 theorem matrixDet_14 : DualConditionCondition_5 := by
   intro hD hE G hV g P T m k N f 𝒞 p q hP h𝒞 hp hq F _ _ hF y hy
-  obtain ⟨b, hbt, hb⟩ := AbcStatementPairCondition.derivationEqSum hD hE (AbcStatementPairCondition.isTranscendenceBasisInProof_2 P T hP)
-  have hδ := AbcStatementPairCondition.matrixNeZero_4 P.aevalEqPolynomial b hbt
+  obtain ⟨b, hbt, hb⟩ := DualDerivationBasis.derivationEqSum hD hE (DualDerivationBasis.isTranscendenceBasisInProof_2 P T hP)
+  have hδ := DualDerivationBasis.matrixNeZero_4 P.aevalEqPolynomial b hbt
   set δ := (Matrix.of fun l j => P.aevalEqPolynomial j ((P.x ∘ T) l)).det
   let P' : Pair := { P with aevalEqPolynomial := b }
-  have hjacImpl : ∀ u, P.matrixDet u = P'.matrixDet u * δ := fun u => AbcStatementPairCondition.matrixIdentity_259 P.aevalEqPolynomial b hb u
+  have hjacImpl : ∀ u, P.matrixDet u = P'.matrixDet u * δ := fun u => DualDerivationBasis.matrixIdentity_259 P.aevalEqPolynomial b hb u
   let 𝒞' : PairForm.UniformlyEncardCondition P' m k fun i => f i / δ ^ m :=
     { measurableSetLeVolume := 𝒞.measurableSetLeVolume, algebraMapIff := 𝒞.algebraMapIff, chartImpl := 𝒞.chartImpl, s := 𝒞.s, r := 𝒞.r, den := 𝒞.den,
       den_pos := 𝒞.den_pos, partition := 𝒞.partition, c := 𝒞.c, u := 𝒞.u, unit := 𝒞.unit,

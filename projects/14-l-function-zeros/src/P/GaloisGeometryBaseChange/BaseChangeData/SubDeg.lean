@@ -3,7 +3,7 @@ module
 public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.AddBound
 public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.FromColsHS
 public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.RedBound
-public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.ScalarColumnImage
+public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.LocalBoxSumDefect
 
 @[expose] public section
 

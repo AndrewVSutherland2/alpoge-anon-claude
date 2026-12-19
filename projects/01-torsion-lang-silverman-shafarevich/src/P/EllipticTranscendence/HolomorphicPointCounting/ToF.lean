@@ -181,7 +181,7 @@ theorem sumNonnegAddNonneg (h1a : CardCondition_36) (h1b : CardCondition_33) (h2
   let ι := AntidiagonalTupleCarrier J' (8 * E) × (T → Fin (E + 1))
   have hCardEqHbound : Fintype.card ι = (antidiagonalTupleFilter J' (8 * E)).card * (E + 1) ^ T.card := by
     simp [ι, Fintype.card_prod, Fintype.card_coe]
-  let evalEqZero_3 : ι → W := fun q => ⟨fun u : subringMvPolynomial => mono P.β x q.1.1 (derivationInProof_8 T (fun s => (q.2 s : ℕ))) u,
+  let argumentInProof_464 : ι → W := fun q => ⟨fun u : subringMvPolynomial => mono P.β x q.1.1 (derivationInProof_8 T (fun s => (q.2 s : ℕ))) u,
     evalNeZero_2 P.β subringMvPolynomial x q.1.1 (Finset.mem_filter.1 q.1.2).1 _
       (fun k hk => by simp [derivationInProof_8, hk])
       (fun k => by
@@ -189,7 +189,7 @@ theorem sumNonnegAddNonneg (h1a : CardCondition_36) (h1b : CardCondition_33) (h2
         split_ifs with hk
         · exact Nat.lt_succ_iff.1 (q.2 ⟨k, hk⟩).2
         · exact Nat.zero_le _)⟩
-  have hfam : ∀ (q : ι) (u : subringMvPolynomial), ((evalEqZero_3 q : W) : subringMvPolynomial → ℂ) u =
+  have hfam : ∀ (q : ι) (u : subringMvPolynomial), ((argumentInProof_464 q : W) : subringMvPolynomial → ℂ) u =
       mono P.β x q.1.1 (derivationInProof_8 T (fun s => (q.2 s : ℕ))) u := fun q u => rfl
   have hlt' : Module.finrank ℂ W < Fintype.card ι := by
     rw [hCardEqHbound]
@@ -197,7 +197,7 @@ theorem sumNonnegAddNonneg (h1a : CardCondition_36) (h1b : CardCondition_33) (h2
       _ ≤ (antidiagonalTupleFilter J' (8 * E)).card * (E + 1) ^ T.card := by
           rw [hcardTImpl]
           exact Nat.mul_le_mul_right _ hCardEqBy_134
-  have hLinearIndependentIdentity : ¬ LinearIndependent ℂ evalEqZero_3 := fun hli =>
+  have hLinearIndependentIdentity : ¬ LinearIndependent ℂ argumentInProof_464 := fun hli =>
     absurd hli.fintype_card_le_finrank (not_le.2 hlt')
   obtain ⟨g, hg, q0, hq0Impl⟩ := Fintype.not_linearIndependent_iff.1 hLinearIndependentIdentity
   have hg' : ∀ u : subringMvPolynomial, ∑ q : ι, g q * mono P.β x q.1.1 (derivationInProof_8 T (fun s => (q.2 s : ℕ))) u = 0 := by

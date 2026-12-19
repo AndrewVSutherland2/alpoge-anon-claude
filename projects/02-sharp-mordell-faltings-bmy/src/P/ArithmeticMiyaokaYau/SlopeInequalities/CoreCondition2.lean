@@ -28,12 +28,12 @@ def ArithmeticCondition_183 : Prop := IntermediateFieldAdjoinCondition_3 → MvP
 
 def MvPolynomialFinrankCondition_3 : Prop := ∀ (d s : ℕ) (A : Finset (MvPolynomial (Fin s) ℤ)) (ε : ℝ), 0 < ε →
   ∃ Z : ∀ n, Finset (MvPolynomial (Fin n) ℤ), (∀ n, 0 ∉ Z n) ∧ NumberFieldCondition_2 fun F _ _ _ => finrank ℚ F ≤ d →
-    ∀ b : Fin s → AlgebraicClosureCarrier, PointsImpl F b → ∃ (r : ℕ) (u : Fin r → Fin s → AlgebraicClosureCarrier), SubringOrderExponentTestData b u A Z ∧
+    ∀ b : Fin s → AlgebraicClosureCarrier, GaloisStablePoints F b → ∃ (r : ℕ) (u : Fin r → Fin s → AlgebraicClosureCarrier), SubringOrderExponentTestData b u A Z ∧
       ZModInfFinAbsoluteValueData F b u (ε * (ht b + 1))
 def ArithmeticConditionCondition_27 : Prop := NumberFieldPlaceCondition → ArithmeticCondition → MvPolynomialNumberFieldCondition_10 → MvPolynomialFinrankCondition_3
 
 def MvPolynomialFinrankCondition_2 : Prop := ∀ (d s : ℕ) (ε : ℝ), 0 < ε → ∃ P : Finset (Σ n, Fin n → MvPolynomial (Fin s) ℤ),
-  NumberFieldCondition_2 fun F _ _ _ => finrank ℚ F ≤ d → ∀ b : Fin s → AlgebraicClosureCarrier, PointsImpl F b →
+  NumberFieldCondition_2 fun F _ _ _ => finrank ℚ F ≤ d → ∀ b : Fin s → AlgebraicClosureCarrier, GaloisStablePoints F b →
     ∃ p ∈ P, ∃ (r : ℕ) (u : Fin r → Fin s → AlgebraicClosureCarrier), IndexMatrixCondition p.2 b u ∧ ZModInfFinAbsoluteValueData F b u (ε * (ht b + 1))
 def ArithmeticCondition_234 : Prop := MvPolynomialFinrankCondition_3 → CardFilterCardCondition → ArithmeticRelativeFormCarrier → MvPolynomialFinrankCondition_2
 

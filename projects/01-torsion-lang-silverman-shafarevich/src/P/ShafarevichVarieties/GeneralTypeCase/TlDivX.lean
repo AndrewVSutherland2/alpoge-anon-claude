@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.DerivativeValuationBounds.RelativeInequalityAt
+import P.TranscendenceValuations.DerivativeValuationBounds.BoundedByJacobianPow
 set_option autoImplicit false
 
 namespace ProjectiveVarieties.G.TlAdjoinLeSubfieldTheory
@@ -49,8 +49,8 @@ theorem rtImpl {E : Type} [Field E] [Algebra E R] (e : ∀ c, algebraMap E R c �
   rw [Polynomial.aeval_def, Polynomial.eval₂_map, hf, ← Polynomial.aeval_def]
   rw [map_mul, map_mul, Polynomial.aeval_C]
   exact (mul_le_of_le_one_right' ((O.valuation_le_one_iff _).2 (d _ (e _)).1)).trans_lt l
-theorem vanishingIdealIff (l : O.valuation t < 1) (t0 : t ≠ 0) (aevalLeMul : Algebra.trdeg K R = 2) {b : R} (submoduleInProof_8 : b ∈ B) : ∃ P : Polynomial K, P ≠ 0 ∧ O.valuation (Polynomial.aeval b P) < 1 := by_contra fun u => by
-  have a (P : Polynomial K) : Polynomial.aeval b P ∈ B := Algebra.adjoin_le (singleton_subset_iff.2 submoduleInProof_8) (Polynomial.aeval_mem_adjoin_singleton K b)
+theorem vanishingIdealIff (l : O.valuation t < 1) (t0 : t ≠ 0) (aevalLeMul : Algebra.trdeg K R = 2) {b : R} (argumentInProof_510 : b ∈ B) : ∃ P : Polynomial K, P ≠ 0 ∧ O.valuation (Polynomial.aeval b P) < 1 := by_contra fun u => by
+  have a (P : Polynomial K) : Polynomial.aeval b P ∈ B := Algebra.adjoin_le (singleton_subset_iff.2 argumentInProof_510) (Polynomial.aeval_mem_adjoin_singleton K b)
   have v (P : Polynomial K) (p : P ≠ 0) : O.valuation (Polynomial.aeval b P) = 1 := ((O.valuation_le_one_iff _).2 (d _ (a P)).1).eq_of_not_lt fun l => u ⟨P, p, l⟩
   have e (c : adjoin K {b}) : algebraMap _ R c ∈ B := by
     obtain ⟨r, s, q⟩ := (mem_adjoin_simple_iff K c.1).1 c.2
@@ -71,8 +71,8 @@ theorem small (f : ∀ z, ∃ a ∈ B, ∃ b ∈ B, a / b = z) : (∀ z, z ∈ B
   by_cases h : b = 0
   · simp [h]
   · exact div_eq_mul_inv (G := R) _ _ ▸ mul_mem p ((d _ q).2 (((O.valuation_le_one_iff _).2 (d _ q).1).eq_of_not_lt fun l => n ⟨b, q, h, l⟩))
-variable (nm : ∀ a : R, (∀ O' : ValuationSubring R, (B : Set R) ⊆ O' → a ∈ O') → a ∈ B) (measureInProof_2 : a ∈ O)
-include nm measureInProof_2
+variable (nm : ∀ a : R, (∀ O' : ValuationSubring R, (B : Set R) ⊆ O' → a ∈ O') → a ∈ B) (argumentInProof_487 : a ∈ O)
+include nm argumentInProof_487
 theorem aMemB (k : ℕ) : ∀ p : Polynomial R, (∀ i, p.coeff i ∈ B) → p.eval a ∈ B → O.valuation (p.eval a) < 1 → O.valuation (p.coeff k) = 1 → a ∈ B := by
   have s (p : Polynomial R) (c : ∀ i, p.coeff i ∈ B) (e : p.eval a ∈ B) (l : O.valuation (p.eval a) < 1) :
       a ∈ B ∨ p.divX.eval a ∈ B ∧ O.valuation (p.divX.eval a) < 1 ∧ O.valuation (p.coeff 0) < 1 := or_iff_not_imp_left.2 fun n => by
@@ -86,7 +86,7 @@ theorem aMemB (k : ℕ) : ∀ p : Polynomial R, (∀ i, p.coeff i ∈ B) → p.e
       rwa [mul_inv_cancel_right₀ fun z => by simp [z] at u] at this)
     refine ⟨r, v, ?_⟩
     rw [← sub_sub_cancel (p.eval a) (p.coeff 0), ← q]
-    exact Valuation.map_sub_lt _ l (((map_mul _ _ _).trans_le (mul_le_of_le_one_left' ((O.valuation_le_one_iff _).2 measureInProof_2))).trans_lt v)
+    exact Valuation.map_sub_lt _ l (((map_mul _ _ _).trans_le (mul_le_of_le_one_left' ((O.valuation_le_one_iff _).2 argumentInProof_487))).trans_lt v)
   induction k with
   | zero => exact fun p c e l u => (s p c e l).resolve_right fun h => h.2.2.ne u
   | succ k ih => exact fun p c e l u => (s p c e l).elim id fun h => ih p.divX (fun i => Polynomial.coeff_divX (p := p) ▸ c (i + 1)) h.1 h.2.1 ((congrArg _ Polynomial.coeff_divX).trans u)
@@ -99,10 +99,10 @@ theorem all (l : O.valuation t < 1) (h : ∀ P : Polynomial K, P ≠ 0 → O.val
   rw [Polynomial.eval₂_map, show RingHom.comp _ _ = algebraMap _ R from RingHom.ext fun c => (b.1.algebraMap_aevalEquiv _).symm.trans (congrArg _ (AlgEquiv.apply_symm_apply _ c)), ← Polynomial.aeval_def, q,
     Polynomial.eval₂_mul, Polynomial.eval₂_pow, Polynomial.eval₂_C, ← Polynomial.eval_map] at z
   have z := (mul_eq_zero.1 z.symm).resolve_left (pow_ne_zero _ (by simpa using b.1.ne_zero 0))
-  refine aMemB d nm measureInProof_2 k _ (fun i => ?_) (z ▸ zero_mem B) (by rw [z, map_zero]; exact zero_lt_one) ((congrArg _ (Polynomial.coeff_map _ k)).trans (mvPolynomialIdentity (fun c => (d _ (B.algebraMap_mem c)).1) l h u))
+  refine aMemB d nm argumentInProof_487 k _ (fun i => ?_) (z ▸ zero_mem B) (by rw [z, map_zero]; exact zero_lt_one) ((congrArg _ (Polynomial.coeff_map _ k)).trans (mvPolynomialIdentity (fun c => (d _ (B.algebraMap_mem c)).1) l h u))
   rw [Polynomial.coeff_map]
   exact eval₂_mem (fun _ _ => B.algebraMap_mem _) (Fin.forall_fin_two.2 ⟨mt, my⟩)
-omit d nm measureInProof_2
+omit d nm argumentInProof_487
 variable {N : ℕ} {x : Fin N → R} (g : adjoin K {w | ∃ i j, w = x i / x j} = ⊤)
 include g
 theorem finrankIdentity {l : Fin N} (n : x l ≠ 0) (m : ∀ j, x j / x l ∈ B) (z : R) : ∃ a ∈ B, ∃ b ∈ B, a / b = z := by

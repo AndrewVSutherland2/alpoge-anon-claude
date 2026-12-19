@@ -10,8 +10,8 @@ open PureShimura.HeckeFrobenius.Q (denIffCastRingHom zModIdentity primeFactorsCa
 open PureShimura.LT.A (B fderivIdentityEvalEq adjoinEqA matrixInProof_49 mulIdentity_14)
 open PureShimura.matrixInProof_3.TopAdjoinIUnionTheory (integralBoundLeLinearMap)
 open PureShimura.AdelicGaloisAction (PrimrecConstCondition isAlgebraicIff castInProof injectiveMatrix existsElimInl_2 HdImpl linExpSym expSym_4 isSymmInProof expSym_2 subDivisibility)
-open PureShimura.AdelicGaloisAction.SubmoduleSystem (mulIdentity_7)
-open PureShimura.matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv subalgebraMvPolynomial DimFinrankCondition ValuationPrimesFinrankCondition ContainsSpecialLinearImpl idealEqFinrank ActValidCondition MvPolynomialIsHomogeneousCondition_4 ValuationSubringIdealCondition)
+open PureShimura.AdelicGaloisAction.ShimuraDatumOperations (mulIdentity_7)
+open PureShimura.matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv subalgebraMvPolynomial DimFinrankCondition ValuationPrimesFinrankCondition IsAdaptedMaximalAbelian idealEqFinrank ActValidCondition MvPolynomialIsHomogeneousCondition_4 ValuationSubringIdealCondition)
 open PureShimura.Top.MulVecNegTopTheory (aEqB_15 linearMapEqBot injectiveMatrix_8 matrixEqCast_2 uEqSubmodule)
 
 variable {N M p : ℕ} {D D' : Dt} {C : D.BaseBaseIsAlgebraicYData} {T : subgroupInProof} {o : SubgroupMatRangeMatData T D} {m : T.AlgebraicNumbersMatrixIntermediate} {V : ValuationSubring ℂ} {x : T.X}
@@ -21,7 +21,7 @@ theorem valuationInProof_62 {ζ : ℂ} (h : IsAlgebraic ℚ ζ) :
   refine maxGt_2 (isFractionRingIsAlgebraicIffMem_2 h) (impMulPos (ofFiniteProdPosGt fun a : f.rootSet ℂ => isFractionRingIsAlgebraicIffMem_2 ((IsAlgebraic.sub ⟨f, Polynomial.mem_rootSet.1 a.2⟩ h).inv))
     fun p v _ k σ l => ((distLeAdd.T.maximalIdealIff v.V).1 l).elim sub_eq_zero.1 fun n => (n (k ⟨σ ζ, Polynomial.mem_rootSet.2 ⟨pairIdentity, ?_⟩⟩)).elim)
   exact (Polynomial.aeval_algHom_apply σ.toRingHom.toRatAlgHom ζ f).trans (by rw [e, map_zero])
-theorem towerImpl (detMatrix : MatrixMatrixCondition_3) (C : D.BaseBaseIsAlgebraicYData) : ∃ (T : subgroupInProof) (o : SubgroupMatRangeMatData T D) (m : T.AlgebraicNumbersMatrixIntermediate), Is o 1 C 3 m :=
+theorem exists_level_three_model (detMatrix : MatrixMatrixCondition_3) (C : D.BaseBaseIsAlgebraicYData) : ∃ (T : subgroupInProof) (o : SubgroupMatRangeMatData T D) (m : T.AlgebraicNumbersMatrixIntermediate), Is o 1 C 3 m :=
   have h : D.Hom D 1 := ⟨by simp, fun y hy => by simpa using hy⟩
   let ⟨T, o, h⟩ := detMatrix D 1 (fun _ => D) (fun _ => C) (fun _ => 1) (fun _ => 3) one_pos fun _ =>
     ⟨Q.existsImp h h (one_mul _) (one_mul _), three_pos, dvd_rfl⟩
@@ -105,9 +105,9 @@ theorem triv (addBound_3 : F.LieSubmoduleCondition) (addBound_2 : AdelicGaloisAc
 theorem formallyUnramifiedFiniteType : MatrixCondition_32 := by
   classical
   rintro ⟨-, -, -, -, -, -, -, -, -, -, pc, -, -, sp, -⟩ addBound_3 addBound_2 detMatrix submoduleFiniteDimensional oneLtLog finiteTypeEqSpec efImpl factorialBoundIdentity lm un S al D D' α z c 𝔱 l b
-  obtain ⟨d, d0, fderivEqAdd⟩ := triv addBound_3 addBound_2 pc sp l
-  obtain ⟨T, o, m, is⟩ := towerImpl detMatrix (S.C D')
-  obtain ⟨T₁, o₁, m₁, hSec⟩ := towerImpl detMatrix (S.C D)
+  obtain ⟨d, d0, argumentInProof_470⟩ := triv addBound_3 addBound_2 pc sp l
+  obtain ⟨T, o, m, is⟩ := exists_level_three_model detMatrix (S.C D')
+  obtain ⟨T₁, o₁, m₁, hSec⟩ := exists_level_three_model detMatrix (S.C D)
   obtain ⟨T', m', e, L, can, pl, -⟩ := lm D' _ 3 T o m three_pos dvd_rfl is D _ 3 T₁ o₁ m₁ three_pos dvd_rfl hSec α z l
   have z0 := ((S.C D).base 3 three_pos dvd_rfl).2
   have z1Impl := ((S.C D').base 3 three_pos dvd_rfl).2
@@ -136,7 +136,7 @@ theorem formallyUnramifiedFiniteType : MatrixCondition_32 := by
       obtain ⟨u', mk', -⟩ := existsExpSym_2 three_pos dvd_rfl (f1.2 σ (valuationLtOne_6 _ f1.1 (z1Impl.tower_top k))) (o.im.1.le ⟨_, rfl⟩)
         (matrixEqMul_12 is s2 (RingHom.eqLocusField σ.toRingHom (RingHom.id ℂ)) fun i =>
           ez i ▸ fx _ (Finset.mem_image₂_of_mem (Finset.mem_univ a) (Finset.mem_univ i)))
-      exact fderivEqAdd _ _ σ _ u u' M mk (pyImpl ▸ mk') elimInProof_8.1 (un _ (subringCard_2 elimInProof_8 ad) ((algebraicClosure k ℂ).restrictScalars ℚ) σ _ u'
+      exact argumentInProof_470 _ _ σ _ u u' M mk (pyImpl ▸ mk') elimInProof_8.1 (un _ (subringCard_2 elimInProof_8 ad) ((algebraicClosure k ℂ).restrictScalars ℚ) σ _ u'
         (matrixEqMul_12 is s2 (algebraicClosure k ℂ).toSubfield fun i => ez i ▸ mem_algebraicClosure_iff.2 (isAlgebraicInProof_3 rk _))
         (fun x r a => valuationLtOne_6 x r ((show IsAlgebraic (algebraicClosure k ℂ) x from a).restrictScalars k)) ((g.2.1 _).2 ⟨1, by rwa [one_smul]⟩) mk').1
   exact ⟨N₀, inlInr_2, fun p hp n v => h p hp n v.V v.lt v.lt⟩

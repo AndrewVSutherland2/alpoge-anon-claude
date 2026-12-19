@@ -63,16 +63,16 @@ def MvPolynomialTotalDegreeCondition_42 : Prop :=
 
 open scoped Classical in
 def MvPolynomialTotalDegreeCondition_58 : Prop :=
-  ∀ (n : ℕ) (R : MvPolynomial (Fin n) ℤ) (G : MvPolynomial (Fin (n + 1)) ℤ) (E RelativeInequalityAtEquivCondition e : ℕ),
-    R ≠ 0 → HasDegreeCoeffBound E RelativeInequalityAtEquivCondition R → G.totalDegree ≤ e → ∀ a z : ℕ, 1 ≤ z → ∀ X : ℝ,
-      (corollariesUpdateCondition_16 n E RelativeInequalityAtEquivCondition a z : ℝ) ≤ X → ∀ lo hi : Fin (n + 1) → ℤ,
+  ∀ (n : ℕ) (R : MvPolynomial (Fin n) ℤ) (G : MvPolynomial (Fin (n + 1)) ℤ) (E argumentInProof_185 e : ℕ),
+    R ≠ 0 → HasDegreeCoeffBound E argumentInProof_185 R → G.totalDegree ≤ e → ∀ a z : ℕ, 1 ≤ z → ∀ X : ℝ,
+      (corollariesUpdateCondition_16 n E argumentInProof_185 a z : ℝ) ≤ X → ∀ lo hi : Fin (n + 1) → ℤ,
         IsWideBox X (1 / ((a : ℝ) + 1)) lo hi →
           (#{x ∈ Icc lo hi | ∃ p : ℕ, p.Prime ∧ z < p ∧
               (p : ℤ) ∣ MvPolynomial.eval (Fin.tail x) R ∧
               (∃ j, ¬ (p : ℤ) ∣
                 MvPolynomial.eval (Fin.tail x) ((MvPolynomial.finSuccEquiv ℤ n G).coeff j)) ∧
               (p : ℤ) ∣ MvPolynomial.eval x G} : ℝ) ≤
-            corollariesUpdateCondition_19 n E RelativeInequalityAtEquivCondition e a / z * #(Icc lo hi)
+            corollariesUpdateCondition_19 n E argumentInProof_185 e a / z * #(Icc lo hi)
 
 def CorollariesUpdateConditionCondition_29 : Prop := MvPolynomialTotalDegreeCondition_42 → MvPolynomialTotalDegreeCondition_58
 

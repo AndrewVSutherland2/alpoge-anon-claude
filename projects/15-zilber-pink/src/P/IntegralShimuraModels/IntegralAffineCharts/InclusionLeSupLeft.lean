@@ -1,4 +1,4 @@
-import P.IntegralShimuraModels.IntegralAffineCharts.RelativeInequalityAt
+import P.IntegralShimuraModels.IntegralAffineCharts.IsEvalAt
 import P.IntegralShimuraModels.IntegralAffineCharts.ExpSym
 
 set_option autoImplicit false
@@ -192,15 +192,15 @@ theorem subringMembership_28 (h : DenEqvCondition D D d α) (i l : Fin (C.r 3)) 
   rw [(A.castGtDistinct _ _ _ _ (subMembershipAddIff m) h).1, e, (A.castGtDistinct _ _ _ _ h h).2 δ k, A.oneMulSubringEq_2 (subMembershipLePow (dvd_mul_right _ _) m)]
 theorem subringMembership_39 (h : 3 ∣ M) (i l : Fin (C.r 3)) : W.f i l ∈ W.subringInProof M := subringBound_3 h (A.subringMembership_28 botLtIdentity i l)
 theorem leInfSBoundLe (h : 3 ∣ M) : W.Z O i ≤ W.B O M i := le_inf (sBound_2 subringBound_10 (A.subringMembership_39 h i)) sBound_4
-theorem zilberPinkHeightsIdentity (a : 𝓞 K) : ∃ c : AlgebraicNumbersImpl, c.1 = (a : K) ∧ IsIntegral ℤ c.1 ∧ W.κ a = algebraMap _ _ c := by
+theorem exists_integral_algebraicNumber (a : 𝓞 K) : ∃ c : AlgebraicNumbersImpl, c.1 = (a : K) ∧ IsIntegral ℤ c.1 ∧ W.κ a = algebraMap _ _ c := by
   have i : IsIntegral ℤ ((a : K) : ℂ) := a.isIntegral_coe.map K.val.toRingHom.toIntAlgHom
   exact ⟨⟨_, mem_algebraicClosure_iff'.2 i.tower_top⟩, rfl, i, A.fin.2.2.2 a _ rfl⟩
-theorem lamBound_11 (m : y ∈ D.X) (a : 𝓞 K) : W.subringInProof_10 y (W.κ a) (a : K) := let ⟨c, e, _, u⟩ := A.zilberPinkHeightsIdentity a; e ▸ u ▸ A.algebraMapMemSubring m c
+theorem lamBound_11 (m : y ∈ D.X) (a : 𝓞 K) : W.subringInProof_10 y (W.κ a) (a : K) := let ⟨c, e, _, u⟩ := A.exists_integral_algebraicNumber a; e ▸ u ▸ A.algebraMapMemSubring m c
 theorem toSubringMembership_4 (V : ValuationSubring ℂ) (a : 𝓞 K) : W.κ a ∈ coeffEqSupport W.F V.toSubring := by
-  obtain ⟨c, -, i, u⟩ := A.zilberPinkHeightsIdentity a
+  obtain ⟨c, -, i, u⟩ := A.exists_integral_algebraicNumber a
   obtain ⟨w, e⟩ := IsIntegrallyClosed.isIntegral_iff.1 (i.tower_top (A := V))
   exact ⟨c, (congrArg (· ∈ V) e).mp w.2, u.symm⟩
-theorem algEquivCommutesEq (a : 𝓞 K) : W.π α (W.κ a) = W.κ a := let ⟨c, _, _, u⟩ := A.zilberPinkHeightsIdentity a; u ▸ AlgEquiv.commutes _ c
+theorem algEquivCommutesEq (a : 𝓞 K) : W.π α (W.κ a) = W.κ a := let ⟨c, _, _, u⟩ := A.exists_integral_algebraicNumber a; u ▸ AlgEquiv.commutes _ c
 theorem setoidBound : W.S j ≤ S ↔ ((∀ a, W.κ a ∈ S) ∧ ∀ l, W.f (W.i j) l ∈ S) ∧ (N : W.F)⁻¹ ∈ S ∧ (W.h (W.i j) j 1)⁻¹ ∈ S := by
   rw [(A.gen j).1, closure_le]
   simp only [Set.union_subset_iff, Set.range_subset_iff, Set.insert_subset_iff, Set.singleton_subset_iff, SetLike.mem_coe]

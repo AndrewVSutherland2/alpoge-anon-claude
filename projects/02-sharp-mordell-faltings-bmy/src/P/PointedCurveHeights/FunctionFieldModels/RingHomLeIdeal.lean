@@ -6,7 +6,7 @@ open NumberField Module IntermediateField
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.Field
-open GenusImpl GenusImpl.NormalForms
+open PointedCurveNormalForms PointedCurveNormalForms.NormalForms
 
 theorem ringHomLeIdeal {R L : Type} [CommRing R] [IsNoetherianRing R] [Field L] (ρ : R →+* L)
     [IsDedekindDomain ρ.range] (q : Ideal R) [q.IsPrime] (π : R) (hkerImpl : RingHom.ker ρ = Ideal.span {π}) (hπ : π ∉ q)

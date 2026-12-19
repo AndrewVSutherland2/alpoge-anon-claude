@@ -32,7 +32,7 @@ theorem cardLeLog_6 (X : ℕ) (s : Finset ℕ) (hs : ∀ x ∈ s, 1 ≤ x ∧ x 
   · have ih' := ih (X / 2) (Nat.div_lt_self (by omega) (by norm_num)) (s.erase (s.max' hNeInProof)) hsub
       (fun x hx y hy hxy =>
         hMatrixBound x (Finset.mem_of_mem_erase hx) y (Finset.mem_of_mem_erase hy) hxy)
-    have differentiableOnEqExp : Nat.log 2 (X / 2) = Nat.log 2 X - 1 := Nat.log_div_base 2 X
+    have argumentInProof_397 : Nat.log 2 (X / 2) = Nat.log 2 X - 1 := Nat.log_div_base 2 X
     have hpos : 1 ≤ Nat.log 2 X := Nat.le_log_of_pow_le (by norm_num) (by rw [pow_one]; exact hX)
     omega
 

@@ -4,7 +4,7 @@ import P.MixedShimuraVarieties.MixedShimuraData.SubgroupZModSpanIdentityDerivati
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 noncomputable section
-namespace MixedShimura.ProjectiveVarietiesImpl
+namespace MixedShimura.SymplecticEmbedding
 open Matrix Complex PureShimura PureShimura.L MixedShimura.S
 open SiegelModularVarieties (idealMvPowerSeries_2 SubringIsHomogeneousOneData matrixSymplecticGroup ofRealIdentity derivationInProof)
 open OptimalSubvarieties (analyticAtIdentity bkImpl detEqFromCols mulMembership e3Impl subringInProof_9 subalgebraInProof_3)
@@ -66,7 +66,7 @@ theorem mvPolynomialIdentity_56 (x y : MatrixMvPolynomialCondition n ℚ) : e.α
 variable {x y : MatrixMvPolynomialCondition n ℚ} {k : ℕ}
 theorem valueEqZero_280 (h : x ∈ G D ℚ (k + 1)) : e.α *ᵥ x = 0 := by
   obtain ⟨s, hs⟩ := freeAlgebraLePow e
-  have z : ∀ j, ∀ y ∈ G D ℚ j, (e.α *ᵥ y) ⬝ᵥ isKillingDistinct B.D.L ℚ *ᵥ e.α *ᵥ x = 0 := fun j y m => by
+  have z : ∀ j, ∀ y ∈ G D ℚ j, (e.α *ᵥ y) ⬝ᵥ killingMatrix B.D.L ℚ *ᵥ e.α *ᵥ x = 0 := fun j y m => by
     have := vecMulTransposeDotProductMulVecEq (L := B.D.L) (e.α *ᵥ D.w) (e.α *ᵥ y) (e.α *ᵥ x)
     rw [← mvPolynomialIdentity_56, ← mvPolynomialIdentity_56, show ad D.L ℚ D.w *ᵥ y = _ from m, show ad D.L ℚ D.w *ᵥ x = _ from h, mulVec_smul, mulVec_smul, mulVec_smul,
       smul_dotProduct, dotProduct_smul, eq_neg_iff_add_eq_zero, ← add_smul] at this
@@ -122,7 +122,7 @@ theorem univIdentity_2 (h : x ∈ G D ℚ 2) : e.ρ x = analyticAtIdentity 0 0 0
   rw [map_smul, Nat.cast_ofNat] at p this
   rw [show idealSpan e x = 0 by linear_combination (norm := module) p] at this
   simpa [mulIdentity_239 a, smul_smul] using congrArg ((2 : ℚ)⁻¹ • ·) this
-theorem pPImpl (x : MatrixMvPolynomialCondition n ℚ) : primrecEqAdd e (subgroupEquiv_4 D ℚ *ᵥ x) = primrecEqAdd e x ∧ idealSpan e (colIdentityMemValuationSubring D ℚ *ᵥ x) = idealSpan e x ∧ psImpl e (BinaryPolynomialImpl D ℚ *ᵥ x) = psImpl e x := by
+theorem pPImpl (x : MatrixMvPolynomialCondition n ℚ) : primrecEqAdd e (subgroupEquiv_4 D ℚ *ᵥ x) = primrecEqAdd e x ∧ idealSpan e (colIdentityMemValuationSubring D ℚ *ᵥ x) = idealSpan e x ∧ psImpl e (weightTwoProjector D ℚ *ᵥ x) = psImpl e x := by
   have h0 := g0Impl e a (matrixEqZero_4 x)
   have h1 := evalEqUniv_2 e a (cartanMatrixIdentity e a (matrixEqOne_4 x))
   have h2 := evalEqUniv_2 e a (univIdentity_2 e a (prodEqMul x))
@@ -131,7 +131,7 @@ theorem pPImpl (x : MatrixMvPolynomialCondition n ℚ) : primrecEqAdd e (subgrou
 theorem mulIdentity_321 (j : Fin r) : isAlgClosedIsLocalRing e j * colIdentityMemValuationSubring D ℚ = isAlgClosedIsLocalRing e j := aEqB_2 fun v => by rw [← mulVec_mulVec, idealSpanIdentity_5, idealSpanIdentity_5, (pPImpl e a v).2.1]
 theorem mk (t : ℚ) (x y z : MatrixMvPolynomialCondition n ℚ) : ∃ u, e.ρ u = analyticAtIdentity t (primrecEqAdd e x) (idealSpan e y) (psImpl e z) ∧ e.α *ᵥ u = e.α *ᵥ x := by
   obtain ⟨c, h⟩ := (idealSpanIdentity_4 e a (subgroupEquiv_4 D ℚ *ᵥ x)).1
-  refine ⟨subgroupEquiv_4 D ℚ *ᵥ x + (c - t) • D.w + (1 : ℚ) • colIdentityMemValuationSubring D ℚ *ᵥ y + (1 : ℚ) • BinaryPolynomialImpl D ℚ *ᵥ z, ?_, ?_⟩
+  refine ⟨subgroupEquiv_4 D ℚ *ᵥ x + (c - t) • D.w + (1 : ℚ) • colIdentityMemValuationSubring D ℚ *ᵥ y + (1 : ℚ) • weightTwoProjector D ℚ *ᵥ z, ?_, ?_⟩
   · simp only [map_add, map_smul]
     rw [h, opMvPolynomial e a, cartanMatrixIdentity e a (matrixEqOne_4 y), univIdentity_2 e a (prodEqMul z), (g0Impl e a (matrixEqZero_4 x)).1, (g0Impl e a (matrixEqZero_4 x)).2, (pPImpl e a x).1, (pPImpl e a y).2.1, (pPImpl e a z).2.2]
     simp only [((a.l.extInProof_7 g r).1 ℚ _ _ _ _ _ _ _ _ _).1]
@@ -155,14 +155,14 @@ theorem projectiveVarieties : ∃ F, submonoidInProof_6 e F := by
     exacts [matrixEqOne_4 x, (G D ℚ 1).zero_mem]
   · simp only [mulVec_mulVec, ← sum_mulVec, ← Matrix.mul_assoc, ← Matrix.sum_mul, h1, Matrix.one_mul]
     rw [Finset.sum_eq_single j (fun i _ h => by simp [h]) (by simp), if_pos rfl, mulIdentity_321 e a]
-variable (h₀ : μ₀ ∈ pts D)
+variable (h₀ : μ₀ ∈ periodPoints D)
 include h₀
 omit a in
 theorem idealSpanBinaryPolynomial : rangeFilter D := let ⟨_, _, _, p, _⟩ := h₀; minAnalyticAt p
 theorem natDegreeIdentity (x : MatrixMvPolynomialCondition n ℚ) : e.ρ x = analyticAtIdentity (-mapDomainEqDegree D ℚ x) (primrecEqAdd e x) (idealSpan e x) (psImpl e x) := by
   obtain ⟨t, h⟩ := (idealSpanIdentity_4 e a x).1
   refine h.trans (((a.l.extInProof_7 g r).1 ℚ _ _ 0 _ _ _ _ _ _).2.1.2 ⟨?_, rfl, rfl, rfl⟩)
-  by_cases z : BinaryPolynomialImpl D ℚ = 0
+  by_cases z : weightTwoProjector D ℚ = 0
   · obtain ⟨J, -, -, p, -⟩ := id h₀
     obtain ⟨χ, p1⟩ := p.2.2.1
     have z1Impl : colIdentityMemValuationSubring D ℚ = 0 := aEqB_29 (R := ℝ) (mvPolynomialIdentity_71.trans (aEqB_2 fun v => by
@@ -197,4 +197,4 @@ theorem avImpl (x : MatrixMvPolynomialCondition n ℚ) (h : subgroupEquiv_4 D �
   rw [map_sub, map_smul, (idealSpanIdentity_10 e a h₀ x y).2.1, existsEndIsPrimitiveRoot h, ← (pPImpl e a y).1, h]; simp
 theorem sumLeIsNonarchimedean (h' : subgroupEquiv_4 D ℚ *ᵥ x = 0) (h : subgroupEquiv_4 D ℚ *ᵥ y = 0) : bkImpl (idealSpan e x) (idealSpan e y) = psImpl e (ad D.L ℚ x *ᵥ y) := by
   rw [(idealSpanIdentity_10 e a h₀ x y).2.2, existsEndIsPrimitiveRoot h, existsEndIsPrimitiveRoot h']; simp
-end MixedShimura.ProjectiveVarietiesImpl
+end MixedShimura.SymplecticEmbedding

@@ -43,7 +43,7 @@ theorem natDegreeLtAdd (D : Data M k) (n : ℕ) : D.vanishingPoly.natDegree + n 
     exact (natDegree_prod_le _ _).trans (Finset.sum_le_sum fun v _ => ValInjValAddNatTheory.natDegreeLeN _ _ _)
   omega
 
-theorem addEqComapSubmodule (D : Data M k) {d n m N : ℕ} (hm : m = min d (2 * D.sumR)) (hN : N = n + 2 * D.sumR) :
+theorem addEqComap (D : Data M k) {d n m N : ℕ} (hm : m = min d (2 * D.sumR)) (hN : N = n + 2 * D.sumR) :
     D.saturatedHullFamily (d + 1) (n + 1) = (D.generatedSections (m + 1) (N + 1)).comap (polyMulMatrix D.vanishingPoly (n + 1) (N + 1)) := by
   subst hm hN
   simp only [Data.saturatedHullFamily]
@@ -101,9 +101,9 @@ theorem singleIdentityLeD_2 {d d' n n' : ℕ} (hn : d ≤ n) (hn' : d' ≤ n') :
   have hW := (D.submoduleSystem_2 h.word 0 (d + 1)).2
   have hW' := (D'.submoduleSystem_2 h.submoduleSystemStep_2 0 (d' + 1)).2
   simp only [Data.generatedSections]
-  rw [comapSubmoduleIff]
+  rw [comapIff]
   refine h.prod.submoduleSystemLeB (fun i => SubmoduleSystem.GeneratedBy.map _ hW) (fun i => SubmoduleSystem.GeneratedBy.map _ hW') fun i i' => ?_
-  rw [← comapSubmoduleIff, ← h.prod.singleIdentityIdentity_4 hW hW', hIdentity,
+  rw [← comapIff, ← h.prod.singleIdentityIdentity_4 hW hW', hIdentity,
     finInfIdentity_2 (by simp; omega) (by simp; omega), ← hIdentity, ← pow_add]
   exact (monoIdentity _ (h.singleIdentityLeD d d')).trans (le_iSup_of_le (⟨i + i', by omega⟩ : Fin _) le_rfl)
 
@@ -113,11 +113,11 @@ theorem finInfLeD (d d' n n' : ℕ) :
   have hR := h.dEqAdd
   refine le_trans ?_ (D''.monotoneInProof_18
     (show min d (2 * D.sumR) + min d' (2 * D'.sumR) + 1 ≤ d + d' + 1 by omega) (n + n' + 1))
-  rw [addEqComapSubmodule D rfl rfl, addEqComapSubmodule D' rfl rfl, addEqComapSubmodule D'' (d := min d (2 * D.sumR) + min d' (2 * D'.sumR))
+  rw [addEqComap D rfl rfl, addEqComap D' rfl rfl, addEqComap D'' (d := min d (2 * D.sumR) + min d' (2 * D'.sumR))
     (n := n + n') (m := min d (2 * D.sumR) + min d' (2 * D'.sumR)) (N := n + 2 * D.sumR + (n' + 2 * D'.sumR))
     (by omega) (by omega)]
-  rw [← comapSubmoduleIff, hIdentity, h.dEqMul, ← finInfIdentity_2 (natDegreeLtAdd D n) (natDegreeLtAdd D' n'), ← hIdentity]
-  exact (monoIdentity _ ((matrixBound_47 _ _ _ _).trans (singleIdentityBound_3 (comapSubmoduleIff.2 le_rfl) (comapSubmoduleIff.2 le_rfl)))).trans
+  rw [← comapIff, hIdentity, h.dEqMul, ← finInfIdentity_2 (natDegreeLtAdd D n) (natDegreeLtAdd D' n'), ← hIdentity]
+  exact (monoIdentity _ ((matrixBound_47 _ _ _ _).trans (singleIdentityBound_3 (comapIff.2 le_rfl) (comapIff.2 le_rfl)))).trans
     (h.singleIdentityLeD_2 (by omega) (by omega))
 
 theorem ringHomBound {p : K × K} (hp : p ≠ 0) (d d' : ℕ) :

@@ -23,10 +23,10 @@ theorem addBound_287 {k σ' lo G a b : ℝ} (hk : 0 ≤ k) (hσ : 0 ≤ σ') (hG
   have h3 : lo * G ≤ k * σ' / 4 * G := mul_le_mul_of_nonneg_right hlo hG
   nlinarith [mul_nonneg (mul_nonneg hk hσ) hG, mul_nonneg hσ hG]
 
-theorem expLePow {o k T l Λ : ℝ} (hk : 0 ≤ k) (hkT : k + 1 ≤ T) (hAlgebraMapNeZero : 0 ≤ l) (hl : l ≤ 1 + T) (hΛ : 0 < Λ) :
+theorem expLePow {o k T l Λ : ℝ} (hk : 0 ≤ k) (hkT : k + 1 ≤ T) (argumentInProof_405 : 0 ≤ l) (hl : l ≤ 1 + T) (hΛ : 0 < Λ) :
     o + (k + 2) ^ 2 * l / Λ ≤ o + (T + 1) ^ 2 * (1 + T) / Λ := by
   have h1 : (k + 2) ^ 2 ≤ (T + 1) ^ 2 := pow_le_pow_left₀ (by positivity) (by linarith) 2
-  have h2 : (k + 2) ^ 2 * l ≤ (T + 1) ^ 2 * (1 + T) := mul_le_mul h1 hl hAlgebraMapNeZero (by positivity)
+  have h2 : (k + 2) ^ 2 * l ≤ (T + 1) ^ 2 * (1 + T) := mul_le_mul h1 hl argumentInProof_405 (by positivity)
   have h3 := div_le_div_of_nonneg_right h2 hΛ.le
   linarith
 

@@ -1,6 +1,6 @@
 import P.EllipticGaloisImages.LargeImageFrames.Bound
 
-namespace Arithmetic.SubTranscendentalCondition.GroundNumberFieldCondition_7
+namespace Arithmetic.EllipticCurveBounds.GroundNumberFieldCondition_7
 
 open Corollaries
 
@@ -57,4 +57,4 @@ theorem boundLeLog (d D : ℕ) : bound d D ≤ logInProof_137 d D := by
 theorem logInProof_103 : NumberFieldWeierstrassCurveCondition_4 logInProof_137 := fun F _ _ W p hΔ hValueNonneg_31 hp hB hD =>
   boundInProof_6 F W p hΔ hValueNonneg_31 hp ((boundLeLog _ _).trans_lt hB) hD
 
-end Arithmetic.SubTranscendentalCondition.GroundNumberFieldCondition_7
+end Arithmetic.EllipticCurveBounds.GroundNumberFieldCondition_7

@@ -4,7 +4,7 @@ noncomputable section
 
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms.MetricBallTheory.IsAdmissibleCoeffCondition.IsDomainEvalCondition
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.MetricBallTheory.IsAdmissibleCoeffCondition.IsDomainEvalCondition
 open HahnSeries (single)
 
 variable {R : Type} [CommRing R] {g : ℕ}
@@ -186,4 +186,4 @@ theorem adjoinIdentity_4 (hC : C.IsAdmissibleImpl) : C.ring = Algebra.adjoin R (
     by_contra h
     exact hl (by dsimp only; rw [hmonImpl.2 _ (by omega), zero_smul])
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms.MetricBallTheory.IsAdmissibleCoeffCondition.IsDomainEvalCondition
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.MetricBallTheory.IsAdmissibleCoeffCondition.IsDomainEvalCondition

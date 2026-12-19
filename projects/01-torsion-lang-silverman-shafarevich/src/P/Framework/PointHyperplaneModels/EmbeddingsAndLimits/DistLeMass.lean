@@ -23,8 +23,8 @@ include hM
 omit [IsAlgClosed K]
 
 theorem coneZMod_3 (h : s ≠ s') (c : ℝ≥0) (x : OneCoordFiltration M) :
-    IdealIndRenameBindData (c • normLeN M s) (c • normLeN M s') (mapFiltration (zMod_33 M) zModApp x) :=
-  IdealIndRenameBindData.stepCondition (((valBotOneIdentity hM h).sEqStep _).1 (zMod_98 hM s s' x)) c
+    ConePairingsCancelAt (c • normLeN M s) (c • normLeN M s') (mapFiltration (zMod_33 M) zModApp x) :=
+  ConePairingsCancelAt.stepCondition (((valBotOneIdentity hM h).sEqStep _).1 (zMod_98 hM s s' x)) c
 
 theorem coneZMod_2 (h : s ≠ s') (o : L2Filtration.IsOpposite (L s) (L s')) : L2Filtration.IsOpposite (coneZMod_4 L c s) (coneZMod_4 L c s') :=
   (matrixIdentityHnEq (valueEqZero_12 (valBotOneIdentity hM h) c) ((coneIff _ _).2 o) (coneZMod_3 hM h c _) (coneZMod_3 hM h c _)).1
@@ -121,7 +121,7 @@ def MetricSpaceCountablePolynomialDep.succImpl [SFinite ν] (S : MetricSpaceCoun
     have := (isometryCone (zMod_33 S.N) zModApp).dist_eq (S.T s) (mapFiltration S.φ S.hAppIdentity_2 (L s))
     exact (add_le_add (distEqMul_10 S.mass s).le (this.trans_le (S.dist_le s))).trans (by linarith)
   tail s A := by
-    obtain ⟨y, hy, isOpenMemTarget⟩ := S.tail s A
+    obtain ⟨y, hy, argumentInProof_479⟩ := S.tail s A
     refine ⟨mapFiltration (zMod_33 S.N) zModApp y ⊞₂ ((p : ℝ≥0) ^ i)⁻¹ • normLeN S.N s,
       (LowStepFtopData.box (LowStepFtopData.isometryOfDistEq _ _ _ hy) ((lowIteEqLeft_2 _).smul _)).mono (by linarith), (distBound ..).trans ?_⟩
     rwa [dist_self, add_zero, (isometryCone _ _).dist_eq]

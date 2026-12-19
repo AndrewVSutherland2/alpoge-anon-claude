@@ -33,7 +33,7 @@ theorem spanRangeIdentity_16 {j : ℕ} (ha : MeasurableCondition (j + 1) a) (hc 
     {E E' : MixedSampleSpace → ZMod (p ^ (j + 1))} (hE : IsUniformLocal (pairVariables E E')) :
     ResidueGeometry.aevalEqRange W θ (spanRange S (j + 1) a E ⊞₂ spanRange S (j + 1) c E') =
       spanRange S (j + 1) (fun i μ => a i μ - θ) E ⊞₂ spanRange S (j + 1) (fun i μ => c i μ - θ) E' := by
-  have mulVecMulVecMulVecSmulMem : LevelLift.GeneralPositionImpl (LevelLift.flatInProof p j 0 1) (LevelLift.submoduleZMod_9 p j 0 1) := LevelLift.generalPositionSubmoduleZMod (by norm_num)
+  have mulVecMulVecMulVecSmulMem : LevelLift.IsUniformEncoding (LevelLift.flatInProof p j 0 1) (LevelLift.submoduleZMod_9 p j 0 1) := LevelLift.generalPositionSubmoduleZMod (by norm_num)
   have u0 : IsUniformLocal (LevelLift.submoduleZMod_6 p j 0) := (LevelLift.generalPositionSubmoduleZMod_2 0).valuationIdentity_2
   have u1 : IsUniformLocal (LevelLift.submoduleZMod_6 p j 1) := (LevelLift.generalPositionSubmoduleZMod_2 1).valuationIdentity_2
   have hu : IsFixedByStabilizer (LevelLift.submoduleZMod_9 p j 0 1)

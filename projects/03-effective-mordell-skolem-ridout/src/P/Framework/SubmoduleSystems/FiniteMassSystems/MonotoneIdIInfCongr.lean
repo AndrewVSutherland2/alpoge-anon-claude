@@ -50,7 +50,7 @@ theorem powEqMatrix_4 (x y : L2Filtration L) : radius (x ⊞₂ y) ^ 2 = conePai
 end One
 
 variable {I : Type} {𝒰 : Ultrafilter I} {L : I → Type u} [∀ i, CompleteRankLattice (L i)] {N : Type u} [CompleteRankLattice N]
-  {U : CompleteRankLattice.UltrafilterSubmoduleSystemProduct 𝒰 L N} {x y : ∀ i, L2Filtration (L i)} {z w : L2Filtration N}
+  {U : CompleteRankLattice.Ultraproduct 𝒰 L N} {x y : ∀ i, L2Filtration (L i)} {z w : L2Filtration N}
 
 namespace StepIciData
 
@@ -91,14 +91,14 @@ theorem evalBoundInProof_4 (hx : StepIciData U x z) (h : Tendsto (fun i => dist 
     ⟨x, hx.lamGt, (h.eventually (ge_mem_nhds hε)).mono fun i hi => dist_comm (x i) _ ▸ hi⟩
   rwa [dist_eq_zero.1 (tendsto_nhds_unique (hx.tendstoGtDist hy) h)]
 
-theorem adjoinEqTop (U : CompleteRankLattice.UltrafilterSubmoduleSystemProduct 𝒰 L N) (S : ∀ i, L i) : StepIciData U (fun i => ofLatticeElement (S i)) (ofLatticeElement (U.cls S)) := by
+theorem adjoinEqTop (U : CompleteRankLattice.Ultraproduct 𝒰 L N) (S : ∀ i, L i) : StepIciData U (fun i => ofLatticeElement (S i)) (ofLatticeElement (U.cls S)) := by
   refine zXCondition_6 (FilterDistCondition.lowLeRfl (R := 1) (.of_forall fun i => ⟨fun a ha => stepEqTop _ (by linarith),
     fun a ha => stepEqBot_3 _ ha⟩)) fun a => ?_
   simp only [clsStep, stepEqBot_2]
   split_ifs
   exacts [U.idealInclusionEqTop, rfl, U.clsEqBot]
 
-theorem const (U : CompleteRankLattice.UltrafilterSubmoduleSystemProduct 𝒰 L N) (c : ℝ) : StepIciData U (fun _ => const c) (const c) := by
+theorem const (U : CompleteRankLattice.Ultraproduct 𝒰 L N) (c : ℝ) : StepIciData U (fun _ => const c) (const c) := by
   refine zXCondition_6 (FilterDistCondition.lowLeRfl (R := |c|) (.of_forall fun i =>
     ⟨fun a ha => constEqTop_2 (ha.trans (neg_abs_le c)),
       fun a ha => constEqBot_3 ((le_abs_self c).trans_lt ha)⟩)) fun a => ?_
@@ -140,7 +140,7 @@ theorem smul (hx : StepIciData U x z) {t : I → ℝ≥0} {τ : ℝ≥0} (ht : T
   have fixed : StepIciData U (fun i => τ • x i) (τ • z) := by
     simpa only [maxMinEq τ (mulGt_9 τ)] using hx.comp (mulGt_9 τ) (by fun_prop)
   refine fixed.evalBoundInProof_4 ?_
-  simpa only [RadialMetricAction.dist_smul_smul_eq_abs_sub, sub_self, abs_zero, zero_mul, radius] using
+  simpa only [RadialMetricAction.dist_smul_smul_eq_abs_sub_mul, sub_self, abs_zero, zero_mul, radius] using
     ((NNReal.tendsto_coe.2 ht).const_sub (τ : ℝ)).abs.mul hx.tendstoGtLam
 
 theorem natAbsInProof (hx : StepIciData U x z) {c : I → ℝ} {γ : ℝ} (hc : Tendsto c 𝒰 (𝓝 γ)) :
@@ -150,7 +150,7 @@ theorem natAbsInProof (hx : StepIciData U x z) {c : I → ℝ} {γ : ℝ} (hc : 
   refine fixed.evalBoundInProof_4 (squeeze_zero (fun _ => dist_nonneg) (fun i => distLeMul_22 _ _ _) ?_)
   simpa only [sub_self, abs_zero, zero_mul] using (hc.const_sub γ).abs.mul U.tendstoGtLam_4.sqrt
 
-theorem isometryOfDistEq {L' : I → Type u} [∀ i, CompleteRankLattice (L' i)] {N' : Type u} [CompleteRankLattice N'] (U' : CompleteRankLattice.UltrafilterSubmoduleSystemProduct 𝒰 L' N')
+theorem isometryOfDistEq {L' : I → Type u} [∀ i, CompleteRankLattice (L' i)] {N' : Type u} [CompleteRankLattice N'] (U' : CompleteRankLattice.Ultraproduct 𝒰 L' N')
     (f : ∀ i, L i →o L' i) (hvImpl : ∀ i a, val (f i a) = val a) (ht : ∀ i, f i ⊤ = ⊤) (F : N →o N')
     (hV : ∀ a, val (F a) = val a) (hT : F ⊤ = ⊤) (hF : ∀ a, F (U.cls a) = U'.cls fun i => f i (a i))
     (hx : StepIciData U x z) : StepIciData U' (fun i => mapRankPreserving (f i) (hvImpl i) (ht i) (x i)) (mapRankPreserving F hV hT z) := by

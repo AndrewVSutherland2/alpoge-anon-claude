@@ -4,7 +4,7 @@ noncomputable section
 
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.FinsumInductionImageSubsetRangeTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.FinsumInductionImageSubsetRangeTheory
 
 open MvPolynomialPolynomialConstBallData
 
@@ -178,4 +178,4 @@ theorem adjoinIdentity_4 (hC : C.IsAdmissibleImpl) : C.ring = Algebra.adjoin R (
     by_contra h
     exact hl (by rw [hmonImpl.2 _ (by omega), zero_smul])
 
-end Arithmetic.MilnorWood.GenusImpl.FinsumInductionImageSubsetRangeTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.FinsumInductionImageSubsetRangeTheory

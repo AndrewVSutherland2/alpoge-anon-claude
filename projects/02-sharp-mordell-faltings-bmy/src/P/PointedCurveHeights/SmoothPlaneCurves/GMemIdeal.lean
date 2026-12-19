@@ -83,7 +83,7 @@ theorem gMemIdeal_2
   rw [canonicalHeights_8] at h hg
   have hl1Impl : (matrixZMod_5 t).IsHomogeneous 1 :=
     ((isHomogeneous_C_mul_X _ _).add (isHomogeneous_C_mul_X _ _)).add (isHomogeneous_X _ _)
-  have hAlgebraMapNeZero : matrixZMod_5 t ≠ 0 := by
+  have argumentInProof_405 : matrixZMod_5 t ≠ 0 := by
     intro h0
     have := congrArg (eval ![0, 0, 1]) h0
     simp [matrixZMod_5] at this
@@ -132,7 +132,7 @@ theorem gMemIdeal_2
   have hg' : matrixZMod_5 t * g = matrixZMod_5 t * (u * A + v * B) := by
     rw [← hb]
     linear_combination A * hu' + B * hv'
-  rw [mul_left_cancel₀ hAlgebraMapNeZero hg']
+  rw [mul_left_cancel₀ argumentInProof_405 hg']
   exact Ideal.add_mem _ (Ideal.mul_mem_left _ _ (Ideal.subset_span (by simp)))
     (Ideal.mul_mem_left _ _ (Ideal.subset_span (by simp)))
 

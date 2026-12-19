@@ -157,7 +157,7 @@ theorem orIffNotImpLeftFix (ijImpl : ValuationSubringAevalCondition) (existsSuba
     ⟨Q.map (β.codRestrict C fun a => (normLeC _).2 ⟨a, rfl⟩), q.1.map _, (Polynomial.eval₂_map _ _ _).trans q.2⟩
   have : Algebra.FiniteType (matrixInProof_58 V) C := hC ▸ Algebra.FiniteType.adjoin_of_finite (Set.finite_range _)
   have := Algebra.FiniteType.isNoetherianRing (matrixInProof_58 V) C
-  have idealMembership : ∀ (a : 𝒢) i, ∃ e ∈ C, e a ≠ 0 ∧ e * α (onePointSubfield m V i) ^ p ∈ C := fun a i => by
+  have argumentInProof_477 : ∀ (a : 𝒢) i, ∃ e ∈ C, e a ≠ 0 ∧ e * α (onePointSubfield m V i) ^ p ∈ C := fun a i => by
     obtain ⟨_, _, t, t', -, h, -⟩ := D a
     obtain ⟨b, e⟩ := pf.ins.1 (r (onePointSubfield m V i))
     obtain ⟨I', _, -, ⟨d, d1, d2⟩, -⟩ := (ijImpl T m V p G _).1 (P a.1.1 _ a.2.2).1
@@ -171,7 +171,7 @@ theorem orIffNotImpLeftFix (ijImpl : ValuationSubringAevalCondition) (existsSuba
       exact pow_ne_zero _ fun z => d2.not_lt ((locallyOfFiniteTypePullback (matrixSubmoduleMembership (P _ _ a.2.2).2 ((V.valuation_le_one_iff _).1 d2.le))).1 ((hβ _ a).symm.trans z))
     · rw [← map_pow α, tr _ _ u 1 (by rw [map_one, mul_one, ← o, map_mul, e, map_pow r, map_pow r]), map_one, mul_one]
   have lieLeNorm : ∀ η (h : η ∈ Δ ∧ g * η * g⁻¹ ∈ Δ) i, ∃ e ∈ C, e (⟨(1, η), h⟩ : 𝒢) ≠ 0 ∧ e * α (onePointSubfield m V i) ∈ C := fun η h =>
-    subtypeIdentity_2 p C _ (Pi.evalAlgHom (matrixInProof_58 V) (fun _ => matrixInProof_58 V) (⟨(1, η), h⟩ : 𝒢)) isIntegrallyClosedMvPolynomial (idealMembership _) fun F μ l u lb z i => by
+    subtypeIdentity_2 p C _ (Pi.evalAlgHom (matrixInProof_58 V) (fun _ => matrixInProof_58 V) (⟨(1, η), h⟩ : 𝒢)) isIntegrallyClosedMvPolynomial (argumentInProof_477 _) fun F μ l u lb z i => by
       obtain ⟨I', τ', t, t', c', d, k⟩ := D ⟨(1, η), h⟩
       have q := (P 1 η h.1).2
       have relIntermediateField : ∀ b, α b ∈ F := fun b => Algebra.adjoin_le (Set.range_subset_iff.2 u) ((aevalMemSubmodule _).2 ⟨b, rfl⟩)

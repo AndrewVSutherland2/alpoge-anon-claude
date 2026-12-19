@@ -2,7 +2,7 @@ import P.SiegelSubdomainBounds.SymplecticEmbeddingZilberPink.VecMulVecLift
 
 set_option autoImplicit false
 noncomputable section
-namespace SubdomainZilberPink.artinLSeries
+namespace SubdomainZilberPink.CliffordEmbedding
 open Matrix Complex SiegelModularVarieties
 open SubdomainZilberPink.ColIdentityBallData (singleIdentity_8 coneImpl valuationStrictBound RelEvalCondition OfRealSingleIdentityCondition ArithmeticActionOrderOfCondition ZilberPinkHolds)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
@@ -170,11 +170,11 @@ theorem contDiffAtEqFderiv (alg : CharZeroFamCondition) : InlPolynomialCondition
   replace h1 := fun v => (h1 v).1
   clear hR
   obtain ⟨P, d, p1, p2, p3Impl⟩ := K.sig
-  have fromBlocksIdentity : ∀ (A : subalgebraInProof_3 m ℚ) v w, toLinearMap₂' ℚ (atTopElim ℚ Q) (A *ᵥ v) (A *ᵥ w) = v ⬝ᵥ (Aᵀ * atTopElim ℚ Q * A) *ᵥ w :=
+  have argumentInProof_473 : ∀ (A : subalgebraInProof_3 m ℚ) v w, toLinearMap₂' ℚ (atTopElim ℚ Q) (A *ᵥ v) (A *ᵥ w) = v ⬝ᵥ (Aᵀ * atTopElim ℚ Q * A) *ᵥ w :=
     fun A v w => by
       rw [toLinearMap₂'_apply', mulVec_mulVec, ← vecMul_transpose, ← dotProduct_mulVec, mulVec_mulVec, mul_assoc]
   have be : ∀ i j, toLinearMap₂' ℚ (atTopElim ℚ Q) (P *ᵥ Pi.single i 1) (P *ᵥ Pi.single j 1) = diagonal d i j := fun i j => by
-    rw [fromBlocksIdentity, show Pᵀ * atTopElim ℚ Q * P = diagonal d from p2, single_dotProduct, one_mul, mulVec_single_one]
+    rw [argumentInProof_473, show Pᵀ * atTopElim ℚ Q * P = diagonal d from p2, single_dotProduct, one_mul, mulVec_single_one]
     rfl
   obtain ⟨x, ε, ν, a1, a2, a3, a4Impl⟩ := natAbsEqAdd_3 (toLinearMap₂' ℚ (atTopElim ℚ Q)) (fun v w => by
       rw [toLinearMap₂'_apply', toLinearMap₂'_apply', dotProduct_mulVec, dotProduct_comm, ← mulVec_transpose,
@@ -197,7 +197,7 @@ theorem contDiffAtEqFderiv (alg : CharZeroFamCondition) : InlPolynomialCondition
     (atTopElim ℚ h.1).mulVecLin (fun v w => by
       have := congrArg (atTopElim ℚ) hh
       rw [mulIdentity_835, mulIdentity_835] at this
-      rw [mulVecLin_apply, mulVecLin_apply, fromBlocksIdentity, show (atTopElim ℚ h.1)ᵀ * atTopElim ℚ Q * atTopElim ℚ h.1 = atTopElim ℚ Q from this,
+      rw [mulVecLin_apply, mulVecLin_apply, argumentInProof_473, show (atTopElim ℚ h.1)ᵀ * atTopElim ℚ Q * atTopElim ℚ h.1 = atTopElim ℚ Q from this,
         toLinearMap₂'_apply'])
   have ackBound_2 : K.Lift x h.1 ε := a4Impl
   have he : ε * ε = 1 := by rcases a3 with rfl | rfl <;> simp
@@ -233,4 +233,4 @@ theorem contDiffAtEqFderiv (alg : CharZeroFamCondition) : InlPolynomialCondition
   rw [CardSubMembershipCondition.padicAlgCl_2, CardSubMembershipCondition.padicAlgCl_2, singleIdentityIdentity_17 hh, e1, e2, inv_eq_right_inv u1, mul_smul_comm, smul_mul_assoc, ← mul_assoc,
     toRIdentity_19 ackBound_2, mul_assoc _ (toR x), toRIdentity_19 ackBound_2, mul_assoc, mul_assoc, u1, mul_one, smul_mul_smul_comm, heImpl, one_smul]
 
-end SubdomainZilberPink.artinLSeries
+end SubdomainZilberPink.CliffordEmbedding

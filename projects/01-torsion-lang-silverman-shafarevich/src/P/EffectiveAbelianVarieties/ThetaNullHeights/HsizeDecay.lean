@@ -12,7 +12,7 @@ open scoped Nat
 
 namespace LiftLiftConditionCondition_11
 
-variable {H : ℕ → ℕ} {b n x : ℕ} (h : ValuationCondition H)
+variable {H : ℕ → ℕ} {b n x : ℕ} (h : IsGrowthFunction H)
 include h
 
 theorem powBoundInProof_615 (hx : x ≤ H^[n] b) : systemInProof_3 x ≤ H^[n + 30] b := by
@@ -20,13 +20,13 @@ theorem powBoundInProof_615 (hx : x ≤ H^[n] b) : systemInProof_3 x ≤ H^[n + 
   repeat' with_reducible first
     | exact h.up ‹_› (by omega) | exact Arithmetic.AckermannBounds.PairFilterLogUpdateCommData.xLePow_5 h (by decide) (by omega)
     | apply Arithmetic.AckermannBounds.PairFilterLogUpdateCommData.powBoundInProof_550 h | apply Arithmetic.AckermannBounds.PairFilterLogUpdateCommData.powBoundInProof_836 h
-    | apply h.add_memInProof | apply h.mulLeMax | apply h.derivIdealSheafIterate_pow_le
+    | apply h.add_le_iterate_succ | apply h.mul_le_iterate_succ | apply h.pow_le_iterate_succ
 
 theorem powBoundInProof_449 (hx : x ≤ H^[n] b) : systemInProof_2 x ≤ H^[n + 32] b := by
   unfold systemInProof_2
   repeat' with_reducible first
     | exact h.up ‹_› (by omega) | apply powBoundInProof_615 h | apply Arithmetic.AckermannBounds.PairFilterLogUpdateCommData.powBoundInProof_836 h
-    | apply h.add_memInProof | apply h.mulLeMax
+    | apply h.add_le_iterate_succ | apply h.mul_le_iterate_succ
 
 end LiftLiftConditionCondition_11
 
@@ -75,12 +75,12 @@ theorem hsizeDecay : LiftLiftConditionCondition_11 := by
     have a₁ : G (g + M + A) ≤ G^[4] (g + M + k + A + e) :=
       g₀.up (i := 1) (g₀.1 (by omega : g + M + A ≤ g + M + k + A + e)) (by norm_num)
     have a₂ : 4 * k ≤ G^[4] (g + M + k + A + e) :=
-      g₀.mulLeMax (Arithmetic.AckermannBounds.PairFilterLogUpdateCommData.xLePow_5 g₀ (by norm_num) (by norm_num))
-        ((by omega : k ≤ g + M + k + A + e).trans (g₀.bLePow 3 _))
+      g₀.mul_le_iterate_succ (Arithmetic.AckermannBounds.PairFilterLogUpdateCommData.xLePow_5 g₀ (by norm_num) (by norm_num))
+        ((by omega : k ≤ g + M + k + A + e).trans (g₀.le_iterate 3 _))
     have a₃ : 4 ^ g * (e + 1) ≤ G^[4] (g + M + k + A + e) :=
-      g₀.mulLeMax (g₀.derivIdealSheafIterate_pow_le (Arithmetic.AckermannBounds.PairFilterLogUpdateCommData.xLePow_5 g₀ (by norm_num) (by norm_num))
-          ((by omega : g ≤ g + M + k + A + e).trans (g₀.bLePow 2 _)))
-        (g₀.add_memInProof ((by omega : e ≤ g + M + k + A + e).trans (g₀.bLePow 2 _))
+      g₀.mul_le_iterate_succ (g₀.pow_le_iterate_succ (Arithmetic.AckermannBounds.PairFilterLogUpdateCommData.xLePow_5 g₀ (by norm_num) (by norm_num))
+          ((by omega : g ≤ g + M + k + A + e).trans (g₀.le_iterate 2 _)))
+        (g₀.add_le_iterate_succ ((by omega : e ≤ g + M + k + A + e).trans (g₀.le_iterate 2 _))
           (Arithmetic.AckermannBounds.PairFilterLogUpdateCommData.xLePow_5 g₀ (by norm_num) (by norm_num)))
     have a₄ := Arithmetic.AckermannBounds.PairFilterLogUpdateCommData.powBoundInProof_775 g₀ a₁ a₂ (Nat.zero_le _) a₃
     exact_mod_cast hG.le (LiftLiftConditionCondition_11.powBoundInProof_449 g₀ a₄) (by norm_num)

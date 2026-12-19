@@ -13,8 +13,8 @@ open ArithmeticProofFramework.ZerosVariant
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.CastEqZeroIffHltTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.CastEqZeroIffHltTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : PairMemDomUpperData L} {c c₁ k : ℕ} {κ : Type} [Fintype κ]
   [DecidableEq κ] {adjoinMembership : κ → ℕ} [∀ α, NeZero (adjoinMembership α)] {powIdentityMembership : ℕ} [NeZero powIdentityMembership]
@@ -85,7 +85,7 @@ theorem spanIdentity_72 (hX : IsUniformLocal fun o i => X i o) {p : valuationSub
       · exact h
     rw [if_neg hPs]
     have hI : MutuallyIndependent (D.expIdentity_18 X) := ZeroFreeHalfPlane.LocSubmoduleCondition.locLoc evalInProof_31.2 hfunImpl
-    have hL : ∀ i, Loc (D.expIdentity_18 X i) := fun i => Loc.rootSharpMordellConjecture (evalInProof_31.1 i).1 (hfunImpl i)
+    have hL : ∀ i, Loc (D.expIdentity_18 X i) := fun i => Loc.of_isDeterminedBy (evalInProof_31.1 i).1 (hfunImpl i)
     calc _ = normLeBoundedContinuousFunction w.W (D.expIdentity_18 X) (D.a₂.toNNReal • 1) := by
           unfold normLeBoundedContinuousFunction
           refine congrArg (boxSum Finset.univ) (funext fun i => ?_)
@@ -104,4 +104,4 @@ theorem spanIdentity_72 (hX : IsUniformLocal fun o i => X i o) {p : valuationSub
           rw [yIdentity w.W hI hL]
           rfl
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.CastEqZeroIffHltTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.CastEqZeroIffHltTheory

@@ -87,14 +87,14 @@ variable {I : Type} {U : Ultrafilter I} {k₀ F₀ k : Type} {F : I → Type} [F
 theorem algebraMapHfdefEq (hL : CardInjectiveSupportMonomialPrimes) (subfieldInProof_129 : subfieldInProof_3 U φ Φ) (hx : ∀ᶠ i in U, (X i).x = Φ i X₀.x)
     (hspImpl : SubringIsHomogeneousOneData U φ Φ sp) (c : k₀) : ∀ᶠ i in U, detLogIff (X i) (φ i c) = sp i '' detLogIff X₀ c := by
   set f := X₀.x - algebraMap k₀ F₀ c with hfdefImpl
-  have rEqZero : f ≠ 0 := algebraMapNeZero_26 X₀ c
-  have hZImpl := hL.ratFunc_4 k₀ F₀ f rEqZero
+  have argumentInProof_438 : f ≠ 0 := algebraMapNeZero_26 X₀ c
+  have hZImpl := hL.ratFunc_4 k₀ F₀ f argumentInProof_438
   have hf : ∀ᶠ i in U, Φ i f = (X i).x - algebraMap k (F i) (φ i c) := by
     filter_upwards [subfieldInProof_129.hom.intermediateFieldGt X₀.x (algebraMap k₀ F₀ c), hx, subfieldInProof_129.comm c] with i h1 h2 h3
     rw [h1, h2, h3]
   have h1 : ∀ᶠ i in U, ∀ P ∈ {P : PlaceImpl k₀ F₀ | P.valuationIdentity f ≠ 0}, ((sp i P).oneLeFinrank 1 (Φ i f) ↔ P.oneLeFinrank 1 f) :=
     (eventually_all_finite hZImpl).mpr fun P _ => hspImpl.ge P 1 f
-  filter_upwards [hf, h1, hspImpl.gEqInl f, subfieldInProof_129.hom.lamNeZero rEqZero] with i hfi hValueNeZero_36 carrierInProof_18 hNeInProof
+  filter_upwards [hf, h1, hspImpl.gEqInl f, subfieldInProof_129.hom.lamNeZero argumentInProof_438] with i hfi hValueNeZero_36 carrierInProof_18 hNeInProof
   ext Q
   simp only [detLogIff, Set.mem_ofPred_eq, Set.mem_image]
   rw [← hfi, ← hfdefImpl]
@@ -104,7 +104,7 @@ theorem algebraMapHfdefEq (hL : CardInjectiveSupportMonomialPrimes) (subfieldInP
     obtain ⟨P, hP, rfl⟩ := carrierInProof_18 Q (by omega)
     exact ⟨P, (hValueNeZero_36 P hP).mp hQ, rfl⟩
   · rintro ⟨P, hP, rfl⟩
-    have hP1 := (P.valuationIdentityIff rEqZero).mp hP
+    have hP1 := (P.valuationIdentityIff argumentInProof_438).mp hP
     exact (hValueNeZero_36 P (show P.valuationIdentity f ≠ 0 by omega)).mpr hP
 
 omit [IrreducibleSubmoduleCondition k₀ F₀] [∀ i, IrreducibleSubmoduleCondition k (F i)] in

@@ -92,13 +92,13 @@ theorem totalDegreeEqTrace {K : Type} [Field K] [CharZero K] [Algebra (MvPolynom
     rw [← map_mul, ← map_mul, ← map_mul, mul_assoc, ← map_mul, div_mul_cancel₀ _ ((map_ne_zero_iff _ inj).2 q0.2),
       p3Impl _ fun d => i.not_isUnit (r (dvd_mul_right _ _) d)]
   obtain ⟨O, t⟩ := valuationIffTotalDegree (τ := τ) (Ω := k) (algebraMap K Ω)
-  obtain ⟨W, finsuppStrictBound, w1Impl, w2Impl⟩ : ∃ W : MvPolynomial τ k, W ≠ 0 ∧ W.totalDegree ≤ 1 ∧ ∀ _ : τ, 1 ≤ W.totalDegree := by
+  obtain ⟨W, argumentInProof_399, w1Impl, w2Impl⟩ : ∃ W : MvPolynomial τ k, W ≠ 0 ∧ W.totalDegree ≤ 1 ∧ ∀ _ : τ, 1 ≤ W.totalDegree := by
     rcases isEmpty_or_nonempty τ with _ | ⟨⟨i⟩⟩
     exacts [⟨1, one_ne_zero, by simp, isEmptyElim⟩, ⟨X i, X_ne_zero i, by simp, by simp⟩]
-  refine ⟨Q, (((t Q _ (pow_ne_zero N finsuppStrictBound)).1 (key O (O.valuation · ≤ _) (by simp) (fun _ _ => O.valuation.map_add_le) fun σ O' w => ?_)).trans
+  refine ⟨Q, (((t Q _ (pow_ne_zero N argumentInProof_399)).1 (key O (O.valuation · ≤ _) (by simp) (fun _ _ => O.valuation.map_add_le) fun σ O' w => ?_)).trans
     (totalDegree_pow _ _)).trans (mul_le_of_le_one_right' w1Impl), rfl⟩
   simp only [← σ.commutes] at t ⊢
-  refine (w _ _).1 (((h O').2 (fun P Q q => ?_) W finsuppStrictBound w2Impl).trans_eq (congrArg _ (e1 _)))
+  refine (w _ _).1 (((h O').2 (fun P Q q => ?_) W argumentInProof_399 w2Impl).trans_eq (congrArg _ (e1 _)))
   simp only [Function.comp, e1]
   exact (w _ _).trans (t P Q q)
 theorem pm {ι : Type} {s : Finset ι} {V : Submodule k L} {f : ι → L} (h : ∀ i, f i ∈ V ^ N) : ∏ i ∈ s, f i ∈ V ^ (N * s.card) := by
@@ -281,13 +281,13 @@ theorem valueEqZero_174 {n e l : ℕ} {y : Fin (n + 1) → L} (ind : AlgebraicIn
   rw [map_mul, mul_pow, mul_comm]
   exact mul_le_mul_right (this.le.trans (mul_le_of_le_one_left' (pow_le_one' (dt _ fun b j => sMODIffPow.2
     (Fin.cases (hRLeY b) (fun j => mulMemNonunits (y2 b _) (hRLeY b)) j)) _))) _
-theorem den {l : ℕ} {s : Fin l → L} (logLeNatAbs : l ≤ g) (h : ∀ i, ∃ P : MvPolynomial (Option τ) k, P ≠ 0 ∧ P.totalDegree ≤ g ∧
+theorem den {l : ℕ} {s : Fin l → L} (argumentInProof_481 : l ≤ g) (h : ∀ i, ∃ P : MvPolynomial (Option τ) k, P ≠ 0 ∧ P.totalDegree ≤ g ∧
     aeval (fun o : Option τ => o.elim (s i) y) P = 0) :
     ∃ Δ : MvPolynomial τ k, Δ ≠ 0 ∧ Δ.totalDegree ≤ g * g ∧ ∀ i, ValuationSubringValuationCondition k y (g * g) (aeval y Δ * s i) := by
   choose Q q0 _ _ q3Impl q4Impl using fun l => (h l).elim fun _ p => lead p.1 p.2.1 p.2.2
   refine ⟨∏ i, (Q i).leadingCoeff, Finset.prod_ne_zero_iff.2 fun i _ => Polynomial.leadingCoeff_ne_zero.2 (q0 i),
     (totalDegree_finset_prod _ _).trans ((Finset.sum_le_card_nsmul _ _ g fun i _ => q3Impl i).trans (by
-      simpa using Nat.mul_le_mul_right g logLeNatAbs)), fun i => ?_⟩
+      simpa using Nat.mul_le_mul_right g argumentInProof_481)), fun i => ?_⟩
   have := Finset.card_erase_add_one (Finset.mem_univ i)
   rw [Finset.card_fin] at this
   rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ i), map_mul, mul_right_comm, map_prod]

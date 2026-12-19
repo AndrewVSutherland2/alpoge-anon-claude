@@ -14,7 +14,7 @@ set_option linter.unusedSectionVars false
 set_option linter.unusedVariables false
 noncomputable section
 
-variable {hyp : ZeroRelativeInequalityAtSubmodule_2 → AddMonoidAlgebraData → ℕ → Prop}
+variable {hyp : LeveledTensorClass → AddMonoidAlgebraData → ℕ → Prop}
 
 lemma cardIdentity_57 (G₁ G : Type) [Fintype G₁] [Fintype G] :
     card (elimCard G₁ G) = 3 * (card G₁ * card G) := by
@@ -54,7 +54,7 @@ private lemma mulLeLam_9 {x d h c t lam : ℕ} {g y Ψ toAffinePoint_50 Φ toExt
 lemma existsElimCardLam (D : Type) {G₁ G : Type} [Fintype D] [Fintype G₁] [Fintype G] [Nonempty G₁]
     [Nonempty G] {k lam β ld : ℕ} (hk : 2 ^ k ≤ 4 * card D) (port : D × Bool ↪ zMod k)
     {f₁ : G₁ → Equiv.Perm (zMod k)} {fl : G → Equiv.Perm (zMod k)}
-    (hh : ∀ 𝓕 p j, hyp 𝓕 p j → RelativeInequalityAtEquivCondition 𝓕 p j fl β ld) (hR : submoduleResidueField f₁ (card G) β (ld + 1) lam) (c : ℕ) :
+    (hh : ∀ 𝓕 p j, hyp 𝓕 p j → HasShiftGadgets 𝓕 p j fl β ld) (hR : submoduleResidueField f₁ (card G) β (ld + 1) lam) (c : ℕ) :
     ∃ t f, OrderReductionHypothesesSubmodule hyp D (elimCard G₁ G) 1 (192 * lam + 24) 1 c t f := by
   obtain ⟨c', hc'⟩ := equivEqCard D fl port hR c
   refine ⟨6 * c' + 4 * card D + 1, Module.finrank (ZMod 2) (zMod k),

@@ -1,4 +1,4 @@
-import P.SiegelModularVarieties.UniformizingMaps.ProductSubmodules
+import P.SiegelModularVarieties.UniformizingMaps.Pi
 import P.SiegelModularVarieties.UniformizingMaps.PairIdentityValuationBound
 import P.SiegelModularVarieties.UniformizingMaps.IsOpenZeroLocus
 
@@ -38,12 +38,12 @@ theorem normIff_6 {ι : Type} [Fintype ι] {f : ℂ → ι → ℂ} : (fun u => 
     exact sum_mem fun i _ => sumLeCard (h i) fun u _ _ => by simp) fun u _ _ => by
       rw [norm_real, norm_norm]
       exact (pi_norm_le_iff_of_nonneg (by positivity)).2 fun i => Finset.single_le_sum (fun j _ => norm_nonneg (f u j)) (Finset.mem_univ i)⟩
-theorem powLePowRightLeTransLe {u : ℂ} (a : |u.re| ≤ 1) (b : 1 / 2 ≤ u.im) : zilberPinkHeightsIdentity u ≤ 13 * u.im := by
-  rw [zilberPinkHeightsIdentity, div_le_iff₀ (by linarith), Complex.sq_norm, normSq_apply]
+theorem powLePowRightLeTransLe {u : ℂ} (a : |u.re| ≤ 1) (b : 1 / 2 ≤ u.im) : halfPlaneWeight u ≤ 13 * u.im := by
+  rw [halfPlaneWeight, div_le_iff₀ (by linarith), Complex.sq_norm, normSq_apply]
   simp only [add_re, add_im, I_re, I_im]
   nlinarith [abs_le.1 a, sq_le_one_iff_abs_le_one u.re]
-theorem normRealNormOfNonnegMem : (fun u => (zilberPinkHeightsIdentity u : ℂ)) ∈ ex mulEqDiagonal := algebraMapMembership_6 (C := 13) fun u a p => by
-  rw [norm_real, Real.norm_of_nonneg (show 0 ≤ zilberPinkHeightsIdentity u from div_nonneg (sq_nonneg _) p.le)]
+theorem normRealNormOfNonnegMem : (fun u => (halfPlaneWeight u : ℂ)) ∈ ex mulEqDiagonal := algebraMapMembership_6 (C := 13) fun u a p => by
+  rw [norm_real, Real.norm_of_nonneg (show 0 ≤ halfPlaneWeight u from div_nonneg (sq_nonneg _) p.le)]
   exact (powLePowRightLeTransLe a.1 (by linarith [a.2])).trans (by nlinarith [Real.add_one_le_exp (13 * u.im)])
 theorem evalIffArithmeticAction {T d : Type} {R : Subalgebra ℂ (T → ℂ)} {a : T → d → ℂ} (h : ∀ i, (fun u => a u i) ∈ R) (P : MvPolynomial d ℂ) :
     (fun u => eval (a u) P) ∈ R := by
@@ -55,7 +55,7 @@ section
 variable {T a b c : Type} [Fintype a] [Fintype b] {R : Subalgebra ℂ (T → ℂ)} {f f' : T → Matrix a b ℂ}
 omit [Fintype a] [Fintype b] in
 theorem ConstAlgebraMapMemCondition.existsNeZeroInjective (h : ConstAlgebraMapMemCondition R f) (i j) : (fun z => f z i j) ∈ R := h (entryLinearMap ℂ ℂ i j)
-theorem ConstAlgebraMapMemCondition.algebraMapLeMul (h : ∀ i j, (fun z => f z i j) ∈ R) : ConstAlgebraMapMemCondition R f := by classical exact .productSubmodules fun i => .productSubmodules fun j => .subringLinearMap (h i j)
+theorem ConstAlgebraMapMemCondition.algebraMapLeMul (h : ∀ i j, (fun z => f z i j) ∈ R) : ConstAlgebraMapMemCondition R f := by classical exact .pi fun i => .pi fun j => .subringLinearMap (h i j)
 theorem ConstAlgebraMapMemCondition.mul {g : T → Matrix b c ℂ} (h : ConstAlgebraMapMemCondition R f) (h' : ConstAlgebraMapMemCondition R g) : ConstAlgebraMapMemCondition R fun z => f z * g z := h.singleIdentity_8 h' (mulLinearMap ℂ)
 theorem ConstAlgebraMapMemCondition.algebraicIndependentEqZero (h : ConstAlgebraMapMemCondition R f) : ConstAlgebraMapMemCondition R fun z => (f z)ᵀ := .algebraMapLeMul fun i j => h.existsNeZeroInjective j i
 variable {E : Type} [AddCommGroup E] [Module ℂ E]
@@ -101,7 +101,7 @@ theorem differentiableOnEqExp (a : DifferentiableOn ℂ F HsInProof) (n : ∀ u 
   refine congrArg F (eq_div_of_mul_eq (b _ (c u m).2).1 ?_)
   field_simp [(c u m).1]
   ring
-theorem oneLePowNormMulMem (k3 : DifferentiableOnMapsToCondition) (a : DifferentiableOn ℂ F HsInProof) (n : ∀ u ∈ HsInProof, F u ≠ 0) {C : ℝ} {c : ℕ} (h : ∀ u ∈ HsInProof, ‖F u‖ ≤ C * zilberPinkHeightsIdentity u ^ c) :
+theorem oneLePowNormMulMem (k3 : DifferentiableOnMapsToCondition) (a : DifferentiableOn ℂ F HsInProof) (n : ∀ u ∈ HsInProof, F u ≠ 0) {C : ℝ} {c : ℕ} (h : ∀ u ∈ HsInProof, ‖F u‖ ≤ C * halfPlaneWeight u ^ c) :
     (fun u => (F u)⁻¹) ∈ ex mulEqDiagonal := by
   have s : ∀ u ∈ HsInProof, u + I / 2 ∈ HsInProof := fun u (m : 0 < u.im) => show 0 < (u + I / 2).im by simp; linarith
   have w : ∀ u ∈ HsInProof, 1 ≤ ‖2 * (u + I) ^ 2‖ ^ c ∧ ‖((|C| + 1 : ℝ) : ℂ) * (2 * (u + I) ^ 2) ^ c‖ = (|C| + 1) * ‖2 * (u + I) ^ 2‖ ^ c :=

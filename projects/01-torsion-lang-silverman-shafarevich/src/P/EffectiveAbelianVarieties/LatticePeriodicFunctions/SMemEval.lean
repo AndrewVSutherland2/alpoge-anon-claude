@@ -27,9 +27,9 @@ theorem algebraMapIdentity_15 {K : Type} [CommRing K] {P : MvPolynomial (J ⊕ J
   exact Finset.sum_congr rfl fun α _ => by rw [hw]; simp
 
 variable [AddCommGroup V] [AddCommGroup D] [TopologicalSpace V]
-theorem sMemEval (e : k →+* ℂ) (re : D →+ V) (totalDegreeIffEval : DenseRange re) {X : V → J → ℂ} (addBound_2 : Continuous X) (ne : ∀ v, X v ≠ 0) {ξ : D → J → k} {c : ℂ} (hX : ∀ a i, X (re a) i = c * e (ξ a i))
+theorem sMemEval (e : k →+* ℂ) (re : D →+ V) (argumentInProof_518 : DenseRange re) {X : V → J → ℂ} (addBound_2 : Continuous X) (ne : ∀ v, X v ≠ 0) {ξ : D → J → k} {c : ℂ} (hX : ∀ a i, X (re a) i = c * e (ξ a i))
     (law : ∀ i i', ∃ M : (Fin 2 → J) × (Fin 2 → J) → ℂ, ∀ a b, ∑ w, M w * ((∏ s, X a (w.1 s)) * ∏ s, X b (w.2 s)) = X (a + b) i * X (a - b) i')
-    (Λ : AddSubgroup V) (mapsToIdentity : ∀ v, ∀ l ∈ Λ, ∃ κ : ℂ, X (v + l) = κ • X v) :
+    (Λ : AddSubgroup V) (argumentInProof_484 : ∀ v, ∀ l ∈ Λ, ∃ κ : ℂ, X (v + l) = κ • X v) :
     (∃ L : J × J → (Fin 2 → J) × (Fin 2 → J) → k, ∀ a b p, ∑ w, L p w * ((∏ s, ξ a (w.1 s)) * ∏ s, ξ b (w.2 s)) = ξ (a + b) p.1 * ξ (a - b) p.2) ∧
     ∃ (T : AddSubgroup (V ⧸ Λ)) (x : T → J → k) (τ : D →+ T), (∀ a, (τ a).1 = re a) ∧ (∀ (t : T) (v : V), t.1 = v → ∃ c : ℂ, X v = c • (e ∘ x t)) ∧
       ∀ (v : V) (c : ℂ) η, X v = c • (e ∘ η) → (v : V ⧸ Λ) ∈ T := by
@@ -53,7 +53,7 @@ theorem sMemEval (e : k →+* ℂ) (re : D →+ V) (totalDegreeIffEval : DenseRa
     exact Finset.sum_congr rfl fun w _ => (r2 _ _).symm
   have e3Impl : ∀ i i' a b, ∑ w, e (r (c ^ 2 * M i i' w)) * ((∏ s, X a (w.1 s)) * ∏ s, X b (w.2 s)) = c ^ 2 * (X (a + b) i * X (a - b) i') := fun i i' a b => by
     rw [← hM]
-    refine totalDegreeIffEval.induction_on₂ (p := fun a b => ∑ w, e (r (c ^ 2 * M i i' w)) * ((∏ s, X a (w.1 s)) * ∏ s, X b (w.2 s)) =
+    refine argumentInProof_518.induction_on₂ (p := fun a b => ∑ w, e (r (c ^ 2 * M i i' w)) * ((∏ s, X a (w.1 s)) * ∏ s, X b (w.2 s)) =
       c ^ 2 * ∑ w, M i i' w * ((∏ s, X a (w.1 s)) * ∏ s, X b (w.2 s))) (isClosed_eq (by fun_prop) (by fun_prop)) (fun a b => ?_) a b
     have h := (congrArg e (e2 a b i i')).trans (e1 a b i i').symm
     rw [map_sum] at h
@@ -72,7 +72,7 @@ theorem sMemEval (e : k →+* ℂ) (re : D →+ V) (totalDegreeIffEval : DenseRa
   have ch : ∀ t : S.map (QuotientAddGroup.mk' Λ), ∃ η : J → k, ∀ v : V, t.1 = v → ∃ c : ℂ, X v = c • (e ∘ η) := by
     rintro ⟨_, v, ⟨s, η, h⟩, rfl⟩
     refine ⟨η, fun v' q => ?_⟩
-    obtain ⟨κ, hκ⟩ := mapsToIdentity v _ (QuotientAddGroup.eq.1 q)
+    obtain ⟨κ, hκ⟩ := argumentInProof_484 v _ (QuotientAddGroup.eq.1 q)
     rw [add_neg_cancel_left, h, smul_smul] at hκ
     exact ⟨_, hκ⟩
   choose x hx using ch

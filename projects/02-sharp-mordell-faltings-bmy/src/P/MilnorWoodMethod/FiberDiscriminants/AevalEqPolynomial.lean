@@ -6,7 +6,7 @@ open Set Filter Topology Metric Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PointedCurveAlgebra
-open GenusImpl
+open PointedCurveNormalForms
 
 theorem aevalEqPolynomial_5 (hL : ModelSubmoduleCondition) {g k : ℕ} {R : Type} [CommRing R] {C : MvPolynomialPolynomialConstBallData R g} {φ : R⸨X⸩} (hC : C.IsAdmissibleImpl)
     (hk : 0 < k) (hφ : φ ∈ C.ring) (hm : CoeffCondition_2 k φ) : ∃ (χ : R[X]) (I : (Fin k → R⸨X⸩) → R[X]), χ.Monic ∧

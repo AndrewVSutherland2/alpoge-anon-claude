@@ -2,7 +2,7 @@ import Mathlib
 import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.LSeriesContinuation.AevalIdentity
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace LSeriesContinuation
 
@@ -191,4 +191,4 @@ theorem gammaLeExp_2 : ∃ C : ℝ, ∀ s : ℂ, ‖(Gammaℂ s)⁻¹‖ ≤ C *
 
 end LSeriesContinuation
 
-end DeductionImpl
+end ClassFieldTheory

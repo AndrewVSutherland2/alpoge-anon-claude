@@ -1,5 +1,5 @@
 import P.ShafarevichVarieties.HermiteMinkowskiFiniteness.MonodromyEvalConditionGenerationData
-import P.ShafarevichVarieties.HermiteMinkowskiFiniteness.ProveClosedDistanceConstraints
+import P.ShafarevichVarieties.HermiteMinkowskiFiniteness.IsClosedOfMemOfApplyEq
 set_option autoImplicit false
 
 namespace SmoothHypersurfaces

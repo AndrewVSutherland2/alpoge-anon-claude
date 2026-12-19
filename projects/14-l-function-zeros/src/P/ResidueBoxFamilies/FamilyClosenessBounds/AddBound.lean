@@ -9,7 +9,7 @@ public import P.ResidueGeometry.UnipotentAveraging.RankFuncCarrier
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.PermCondition
+namespace ArtinLSeries.ProductFamilyEstimates.PermCondition
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations
 
@@ -21,4 +21,4 @@ theorem addBound_442 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Γ : Type} [Fi
   rw [dist_comm] at h2
   linarith
 
-end ArtinLSeries.CutOutInWeightImpl.PermCondition
+end ArtinLSeries.ProductFamilyEstimates.PermCondition

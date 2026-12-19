@@ -50,8 +50,8 @@ theorem small {ρ W : Type} [AddCommGroup W] [Module K W] (R : ρ → κ → K) 
     (φ : (κ → K) →ₗ[K] W) (h : ∃ v, φ v ≠ 0 ∧ ∀ i, R i ⬝ᵥ v = 0) :
     ∃ v, φ v ≠ 0 ∧ (∀ i, R i ⬝ᵥ v = 0) ∧ varLocalHeight v ≤ Fintype.card κ * J + Fintype.card κ ^ 2 := by
   classical
-  obtain ⟨v, ⟨v1, v2⟩, aevalEqZero⟩ := (measure fun v : κ → K => (Finset.univ.filter fun a => v a ≠ 0).card).wf.has_min _ h
-  obtain ⟨w, finsuppStrictBound, w1Impl, w2Impl⟩ := ProjectiveLineDynamics.logHeightDistinct (Sum.elim R fun a : {a // v a = 0} => Pi.single a.1 1) (J * finrank ℚ K)
+  obtain ⟨v, ⟨v1, v2⟩, argumentInProof_447⟩ := (measure fun v : κ → K => (Finset.univ.filter fun a => v a ≠ 0).card).wf.has_min _ h
+  obtain ⟨w, argumentInProof_399, w1Impl, w2Impl⟩ := ProjectiveLineDynamics.logHeightDistinct (Sum.elim R fun a : {a // v a = 0} => Pi.single a.1 1) (J * finrank ℚ K)
     (mul_nonneg J0Impl (finrankStrictBound_2 K).le) (by
       rintro (i | a) <;> refine (div_le_iff₀ (finrankStrictBound_2 K)).1 ?_
       · exact hR i
@@ -60,9 +60,9 @@ theorem small {ρ W : Type} [AddCommGroup W] [Module K W] (R : ρ → κ → K) 
     ⟨v, fun z => v1 (by rw [z, map_zero]), by rintro (i | a); exacts [v2 i, by simp [a.2]]⟩
   have submoduleExpSym : ∀ a, v a = 0 → w a = 0 := fun a z => by simpa using w1Impl (.inr ⟨a, z⟩)
   refine ⟨w, fun z => ?_, fun i => w1Impl (.inl i), ?_⟩
-  · obtain ⟨a, ha⟩ := Function.ne_iff.1 finsuppStrictBound
+  · obtain ⟨a, ha⟩ := Function.ne_iff.1 argumentInProof_399
     replace ha : w a ≠ 0 := ha
-    refine aevalEqZero (v - (v a / w a) • w) ⟨by rwa [map_sub, map_smul, z, smul_zero, sub_zero], fun i => by
+    refine argumentInProof_447 (v - (v a / w a) • w) ⟨by rwa [map_sub, map_smul, z, smul_zero, sub_zero], fun i => by
       rw [dotProduct_sub, dotProduct_smul, v2, show R i ⬝ᵥ w = 0 from w1Impl (.inl i), smul_zero, sub_zero]⟩
       (Finset.card_lt_card ⟨fun b => ?_, fun c => ?_⟩)
     · simp only [Finset.mem_filter, Finset.mem_univ, true_and]
@@ -118,20 +118,20 @@ theorem addBound_417 (y : MvPolynomialCarrier K N) (b : κ → K) (i j) : varLoc
       .inl (sub_self _)]) _)
 theorem rel (t : EncPrimrecCondition K N m) (B : κ → ModelEmbZetaZetaData K N) (hB : ∀ a, (B a).IsHomogeneous m)
     (s : ∀ i, ∃ c : κ → K, ∑ a, c a • B a = t.F i) (g : GeneralPositionImpl (2 * m) X) {J : ℝ} (J0Impl : 0 ≤ J)
-    (h : ∀ x ∈ X, ht (t.arithmeticActionImpl x) + varLocalHeight (fun a => eval x (B a)) ≤ J) : ∃ (c : Fin (N + 1) × κ → K) (r : K), r ≠ 0 ∧
+    (h : ∀ x ∈ X, ht (t.evalVec x) + varLocalHeight (fun a => eval x (B a)) ≤ J) : ∃ (c : Fin (N + 1) × κ → K) (r : K), r ≠ 0 ∧
       (∀ i, ∑ a, c (i, a) • B a = C r * t.F i) ∧
       varLocalHeight c ≤ ((N + 1) * Fintype.card κ) * J + ((N + 1) * Fintype.card κ) ^ 2 := by
   classical
   let φ : (Fin (N + 1) × κ → K) →ₗ[K] Fin (N + 1) → ModelEmbZetaZetaData K N :=
     .pi fun i => Fintype.linearCombination K B ∘ₗ LinearMap.funLeft K K (Prod.mk i)
   have hφ : ∀ c i, φ c i = ∑ a, c (i, a) • B a := fun c i => Fintype.linearCombination_apply _ _ _
-  let R := fun p : X × Fin (N + 1) × Fin (N + 1) => fderivEqZero (t.arithmeticActionImpl p.1) (fun a => eval p.1.1 (B a)) p.2.1 p.2.2
-  have hR : ∀ p c, R p ⬝ᵥ c = t.arithmeticActionImpl p.1 p.2.1 * eval p.1.1 (φ c p.2.2) - t.arithmeticActionImpl p.1 p.2.2 * eval p.1.1 (φ c p.2.1) :=
+  let R := fun p : X × Fin (N + 1) × Fin (N + 1) => fderivEqZero (t.evalVec p.1) (fun a => eval p.1.1 (B a)) p.2.1 p.2.2
+  have hR : ∀ p c, R p ⬝ᵥ c = t.evalVec p.1 p.2.1 * eval p.1.1 (φ c p.2.2) - t.evalVec p.1 p.2.2 * eval p.1.1 (φ c p.2.1) :=
     fun p c => by simp only [R, sumIdentity_90, hφ, map_sum, smul_eval]
   choose c hc using s
   have e : φ (fun q => c q.1 q.2) = t.F := funext fun i => (hφ _ i).trans (hc i)
   obtain ⟨v, v1, v2, v3⟩ := small R J0Impl (fun p => (addBound_417 _ _ _ _).trans (h _ p.1.2)) φ
-    ⟨_, fun z => t.arithmeticActionNeZero one_ne_zero (funext fun i => by rw [EncPrimrecCondition.arithmeticActionImpl, ← e, z]; exact map_zero _), fun p => by
+    ⟨_, fun z => t.arithmeticActionNeZero one_ne_zero (funext fun i => by rw [EncPrimrecCondition.evalVec, ← e, z]; exact map_zero _), fun p => by
       rw [hR, e]; exact sub_eq_zero.2 (mul_comm _ _)⟩
   obtain ⟨r, hr⟩ := t.mulIdentity_528 (G := φ v) (fun i => hφ v i ▸ IsHomogeneous.sum _ _ _ fun a _ =>
     (homogeneousSubmodule _ K m).smul_mem _ (hB a)) g fun x y i j =>
@@ -139,19 +139,19 @@ theorem rel (t : EncPrimrecCondition K N m) (B : κ → ModelEmbZetaZetaData K N
   exact ⟨v, r, fun z => v1 (funext fun i => by simp [hr, z]), fun i => (hφ v i).symm.trans (hr i), by simpa using v3⟩
 theorem arithmeticActionLeEval [Nonempty κ] (t : EncPrimrecCondition K N m) (B : κ → ModelEmbZetaZetaData K N) (hB : ∀ a, (B a).IsHomogeneous m)
     (s : ∀ i, ∃ c : κ → K, ∑ a, c a • B a = t.F i) (g : GeneralPositionImpl (2 * m) X) {J n : ℝ} (J0Impl : 0 ≤ J)
-    (hn : (N + 1) * Fintype.card κ ≤ n) (h : ∀ x ∈ X, ht (t.arithmeticActionImpl x) + varLocalHeight (fun a => eval x (B a)) ≤ J) (z : MvPolynomialCarrier K N) :
-    ht (t.arithmeticActionImpl z) ≤ varLocalHeight (fun a => eval z (B a)) + (n * J + 2 * n ^ 2) := by
+    (hn : (N + 1) * Fintype.card κ ≤ n) (h : ∀ x ∈ X, ht (t.evalVec x) + varLocalHeight (fun a => eval x (B a)) ≤ J) (z : MvPolynomialCarrier K N) :
+    ht (t.evalVec z) ≤ varLocalHeight (fun a => eval z (B a)) + (n * J + 2 * n ^ 2) := by
   obtain ⟨c, r, tendstoGtAtTop, a, b⟩ := rel t B hB s g J0Impl h
   have := sumLeCard_27 c fun a => eval z (B a)
-  rw [show (fun j => ∑ i, c (j, i) * eval z (B i)) = r • t.arithmeticActionImpl z from funext fun j => by
-    simpa [smul_eval, EncPrimrecCondition.arithmeticActionImpl] using congrArg (eval z) (a j), logHeightSmulEqLogHeightLogHeightEq _ tendstoGtAtTop] at this
+  rw [show (fun j => ∑ i, c (j, i) * eval z (B i)) = r • t.evalVec z from funext fun j => by
+    simpa [smul_eval, EncPrimrecCondition.evalVec] using congrArg (eval z) (a j), logHeightSmulEqLogHeightLogHeightEq _ tendstoGtAtTop] at this
   have k1Impl : (1 : ℝ) ≤ Fintype.card κ := by exact_mod_cast Fintype.card_pos
   have k2Impl : (Fintype.card κ : ℝ) ≤ (N + 1) * Fintype.card κ := by nlinarith [Nat.cast_nonneg (α := ℝ) N]
   generalize ((N : ℝ) + 1) * Fintype.card κ = w at *
   rw [logIdentity_2]
   nlinarith
 def coeffEqSupport (N e : ℕ) : ℕ := 4 * ((N + 1) ^ 2 * (e + 1) ^ (N + 1)) ^ 2
-theorem SubmoduleCondition.arithmeticActionImpl {f : EncPrimrecCondition K N e} (h : f.IdealMvPolynomialBaseDenData X Y) (b : SubmoduleCondition V Y) : ∀ x ∈ X, ht (f.arithmeticActionImpl x) ≤ V := fun x y =>
+theorem SubmoduleCondition.ht_evalVec_le {f : EncPrimrecCondition K N e} (h : f.IdealMvPolynomialBaseDenData X Y) (b : SubmoduleCondition V Y) : ∀ x ∈ X, ht (f.evalVec x) ≤ V := fun x y =>
   let ⟨_, c0, z⟩ := h x y
   (logHeightSmulEqLogHeightLogHeightEq _ c0).symm.trans_le (b _ z).2
 theorem powLeAdd_2 {J : ℝ} (U0Impl : 0 ≤ U) (h : J ≤ 2 * (e + 1) * U) :
@@ -168,12 +168,12 @@ theorem SubmoduleCondition.valueNonneg_3 (g : GeneralPositionImpl k X) (a : Subm
   let ⟨x, y, _⟩ := g.ex (oneNeZeroIsHomogeneousOne fun _ _ => trivial)
   (valueNonneg_7 x).trans (a x y).2
 theorem arithmeticActionLeAdd {f : EncPrimrecCondition K N e} (h : f.IdealMvPolynomialBaseDenData X Y) (g : GeneralPositionImpl (2 * e) X) (a : SubmoduleCondition U X) (b : SubmoduleCondition U Y) {z : MvPolynomialCarrier K N}
-    (z0 : z ≠ 0) : ht (f.arithmeticActionImpl z) ≤ e * ht z + coeffEqSupport N e * (U + 1) := by
+    (z0 : z ≠ 0) : ht (f.evalVec z) ≤ e * ht z + coeffEqSupport N e * (U + 1) := by
   have U0Impl := a.valueNonneg_3 g
   have inlInr_2 := N.cast_nonneg (α := ℝ)
   have e0 := e.cast_nonneg (α := ℝ)
   refine (arithmeticActionLeEval f (aevalEqZero K N e) isHomogeneousInProof_5 (fun i => sumEqG_2 (f.hom i)) g (J := U + e * U) (by positivity) ?_ (fun x y =>
-    add_le_add (b.arithmeticActionImpl h x y) ((evalLeMul x (a x y).1).trans (mul_le_mul_of_nonneg_left (a x y).2 e0))) z).trans
+    add_le_add (b.ht_evalVec_le h x y) ((evalLeMul x (a x y).1).trans (mul_le_mul_of_nonneg_left (a x y).2 e0))) z).trans
     (add_le_add (evalLeMul z z0) (powLeAdd_2 U0Impl (by nlinarith [mul_nonneg e0 U0Impl])))
   simp only [Fintype.card_fun, Fintype.card_fin]
   push_cast
@@ -181,13 +181,13 @@ theorem arithmeticActionLeAdd {f : EncPrimrecCondition K N e} (h : f.IdealMvPoly
   nlinarith
 theorem mulLeArithmeticAction {f : EncPrimrecCondition K N e} (matrixInProof_125 : ∀ i, MvPolynomial.X i ^ (m + e) ∈ Ideal.span (Set.range f.F)) (h : f.IdealMvPolynomialBaseDenData X Y)
     (g : GeneralPositionImpl (2 * (m + e)) X) (a : SubmoduleCondition U X) (b : SubmoduleCondition U Y) {z : MvPolynomialCarrier K N} (z0 : z ≠ 0) :
-    e * ht z ≤ ht (f.arithmeticActionImpl z) + coeffEqSupport N (m + e) * (U + 1) := by
+    e * ht z ≤ ht (f.evalVec z) + coeffEqSupport N (m + e) * (U + 1) := by
   have U0Impl := a.valueNonneg_3 g
   have e0 := e.cast_nonneg (α := ℝ)
   have k : ∀ x : MvPolynomialCarrier K N, x ≠ 0 → varLocalHeight (fun p : _ × Fin (N + 1) => eval x (aevalEqZero K N m p.1 * f.F p.2)) ≤
-      m * ht x + ht (f.arithmeticActionImpl x) := fun x y => by
+      m * ht x + ht (f.evalVec x) := fun x y => by
     simp only [map_mul]
-    exact (mulLeAdd_4 (fun μ => eval x (aevalEqZero K N m μ)) (f.arithmeticActionImpl x)).trans (add_le_add_left (evalLeMul x y) _)
+    exact (mulLeAdd_4 (fun μ => eval x (aevalEqZero K N m μ)) (f.evalVec x)).trans (add_le_add_left (evalLeMul x y) _)
   have := arithmeticActionLeEval (EncPrimrecCondition.finrankEqSubmodule K N (m + e)) _ (fun p : _ × Fin (N + 1) => (isHomogeneousInProof_5 p.1).mul (f.hom p.2)) (fun i => by
       obtain ⟨q, q1Impl, q2Impl⟩ := mvPolynomialEqG_4 f.hom (isHomogeneous_X_pow i _) (matrixInProof_125 i)
       choose c hc using fun j => sumEqG_2 (q1Impl j)
@@ -196,7 +196,7 @@ theorem mulLeArithmeticAction {f : EncPrimrecCondition K N e} (matrixInProof_125
     g (J := (m + e : ℕ) * U + (m * U + U)) (by positivity) ?_ (fun x y => add_le_add (by
       rw [EncPrimrecCondition.arithmeticActionEqPow_3, logIdentity_2, powEqMul_9]
       exact mul_le_mul_of_nonneg_left (a x y).2 (by positivity)) ((k x (a x y).1).trans
-      (add_le_add (mul_le_mul_of_nonneg_left (a x y).2 (by positivity)) (b.arithmeticActionImpl h x y)))) z |>.trans
+      (add_le_add (mul_le_mul_of_nonneg_left (a x y).2 (by positivity)) (b.ht_evalVec_le h x y)))) z |>.trans
     (add_le_add (k z z0) (powLeAdd_2 (N := N) (e := m + e) U0Impl (by push_cast; nlinarith [mul_nonneg e0 U0Impl])))
   · rw [EncPrimrecCondition.arithmeticActionEqPow_3, logIdentity_2, powEqMul_9, ← logIdentity_2, Nat.cast_add] at this
     linarith

@@ -57,7 +57,7 @@ theorem addLtCard (h : L.FieldIdentitySubmatrixCondition) : NumberFieldLogHeight
       (L.U : ℝ) ^ i * (L.S.c₀ * (L.S.ratFuncSubmodule : ℝ) ^ 3) := fun {a i} a0 ha =>
     (mul_le_mul (mul_le_mul_of_nonneg_left sq c0) ha a0 (by positivity)).trans_eq (by ring)
   have xNeZeroIsHomogeneousXNotMem : 0 ≤ L.S.c₀ * (L.S.ratFuncSubmodule : ℝ) ^ 3 := by positivity
-  have logLeNatAbs : ∀ {a : ℝ}, 1 ≤ a → 0 ≤ Real.log a ∧ Real.log a ≤ a := fun ha =>
+  have argumentInProof_481 : ∀ {a : ℝ}, 1 ≤ a → 0 ≤ Real.log a ∧ Real.log a ≤ a := fun ha =>
     ⟨Real.log_nonneg ha, Real.log_le_self (zero_le_one.trans ha)⟩
   have hMulEqOneLeMulOfOneLeOfOneLe_3 : (1 : ℝ) ≤ m * L.ρ := one_le_mul_of_one_le_of_one_le (by linarith) (by linarith)
   have hJImpl : L.J ≤ L.h := by
@@ -71,7 +71,7 @@ theorem addLtCard (h : L.FieldIdentitySubmatrixCondition) : NumberFieldLogHeight
   have powerSeries : 0 ≤ L.top := h0.trans hT
   have hPowIdentity_41 : (L.U : ℝ) ^ 15 * L.J ≤ L.μ₁ :=
     le_trans (mul_le_mul_of_nonneg_left (le_self_pow₀ LamAlgebraicNumbersCondition two_ne_zero) (by positivity)) l₃
-  have valueNeZero_2 : 0 ≤ L.μ₁ := le_trans (by positivity) hPowIdentity_41
+  have argumentInProof_443 : 0 ≤ L.μ₁ := le_trans (by positivity) hPowIdentity_41
   obtain ⟨ε, hε⟩ : ∃ ε, ε = L.ε := ⟨_, rfl⟩
   have hAevalIdentity_11 : (L.S.lam : ℝ) = (L.U : ℝ) ^ 5 * ε := by rw [hε, LiftData.ε]; field_simp
   have hPowEqLeOfMulLeMulLeft : (L.U : ℝ) ^ 25 ≤ ε := le_of_mul_le_mul_left (by rw [← hAevalIdentity_11, ← pow_add]; exact lam) (pow_pos (by linarith) 5)
@@ -99,11 +99,11 @@ theorem addLtCard (h : L.FieldIdentitySubmatrixCondition) : NumberFieldLogHeight
     have a₃ : c * L.h ≤ (L.U : ℝ) ^ 1 * L.h := mul_le_mul_of_nonneg_right (by rwa [pow_one]) h0
     linarith [w h0 (show 3 < 4 by norm_num), w h0 (show 1 < 4 by norm_num)]
   · rw [← hm, logInProof_7]
-    have t₁ := term (a := m * Real.log (2 * m)) (i := 14) (mul_nonneg (by linarith) (logLeNatAbs (by linarith)).1) (by
+    have t₁ := term (a := m * Real.log (2 * m)) (i := 14) (mul_nonneg (by linarith) (argumentInProof_481 (by linarith)).1) (by
       refine le_trans ?_ (le_mul_of_one_le_right (by positivity) R1Impl)
       rw [show 14 = 7 + 7 from rfl, pow_add]
-      exact mul_le_mul (by linarith) ((logLeNatAbs (by linarith)).2.trans (by linarith)) (logLeNatAbs (by linarith)).1 (by positivity))
-    have t₂ := term (a := Real.log (2 * m * L.ρ)) (i := 14) (logLeNatAbs (by linarith)).1 ((logLeNatAbs (by linarith)).2.trans (by
+      exact mul_le_mul (by linarith) ((argumentInProof_481 (by linarith)).2.trans (by linarith)) (argumentInProof_481 (by linarith)).1 (by positivity))
+    have t₂ := term (a := Real.log (2 * m * L.ρ)) (i := 14) (argumentInProof_481 (by linarith)).1 ((argumentInProof_481 (by linarith)).2.trans (by
       rw [mul_assoc]
       exact mul_le_mul (by linarith [finrankEqSubmodule (show 0 < 14 by norm_num)]) hMulIdentity_17 (by positivity) (by positivity)))
     have t₃ := w xNeZeroIsHomogeneousXNotMem (show 21 < 60 by norm_num)
@@ -126,7 +126,7 @@ theorem addLtCard (h : L.FieldIdentitySubmatrixCondition) : NumberFieldLogHeight
       _ ≤ L.h / 2 := by linarith
   · rw [← hm, logInProof_6, algebraMapIdentity_6]
     have one' : (1 : ℝ) ≤ 2 * m * (m * L.ρ) := one_le_mul_of_one_le_of_one_le (by linarith) hMulEqOneLeMulOfOneLeOfOneLe_3
-    have t := term (i := 60) (logLeNatAbs one').1 ((logLeNatAbs one').2.trans (mul_le_mul
+    have t := term (i := 60) (argumentInProof_481 one').1 ((argumentInProof_481 one').2.trans (mul_le_mul
       (by linarith [pow_le_pow_right₀ U1Impl (show 7 ≤ 60 by norm_num)]) hMulIdentity_17 (by positivity) (by positivity)))
     have := mul_le_mul_of_nonneg_right (show 2 + 4 * (L.U : ℝ) ^ 6 + 1 ≤ (L.U : ℝ) ^ 14 by
       linarith [finrankEqSubmodule (show 6 < 14 by norm_num), one 6]) powerSeries
@@ -146,9 +146,9 @@ theorem addLtCard (h : L.FieldIdentitySubmatrixCondition) : NumberFieldLogHeight
   · rcases le_total L.S.lamBinEntropy_2 0 with l | l
     · linarith
     · exact (le_mul_of_one_le_left l (one 15)).trans l₁
-  · have := w valueNeZero_2 (show 1 < 2 by norm_num)
+  · have := w argumentInProof_443 (show 1 < 2 by norm_num)
     rw [pow_one] at this
-    linarith [mul_nonneg (zero_le_one.trans U1Impl) valueNeZero_2]
+    linarith [mul_nonneg (zero_le_one.trans U1Impl) argumentInProof_443]
   · rw [← hm]
     exact le_trans (mul_le_mul_of_nonneg_right (by linarith) L.S.hValuePos_2.le) (Real.sqrt_le_one.1 tr)
   · have s : √(2 * (L.U * L.S.κ)) ≤ (L.U : ℝ) ^ 6 * ε := Real.sqrt_le_iff.2 ⟨by positivity, by

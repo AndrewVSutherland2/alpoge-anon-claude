@@ -143,7 +143,7 @@ theorem moveIdentity_5 (c : ℕ) (I : Finset MixedAlphabetIndex) : ∃ g : renam
       ∀ x : PartitionPath MixedAlphabetIndex, x.IsFiltrationOn I → x.mvPolynomialIffAeval_2 c = x.move g.1 := by
   obtain ⟨σ, S, keep, hSetoidEqMove, fix⟩ :=
     RenamingMemFinsetImageTheory.nIdentity_7 I (MixedAlphabetIndex.supIdentity c) (fun _ _ _ _ e => (MixedAlphabetIndex.supIdentityIff e).2) fun _ _ => rfl
-  obtain ⟨g, hg, encodeBound, atTopAlgebraMap⟩ := renamingEqValuationBound σ (fun n => congrArg (· + 2) (keep n)) S fix
+  obtain ⟨g, hg, encodeBound, argumentInProof_451⟩ := renamingEqValuationBound σ (fun n => congrArg (· + 2) (keep n)) S fix
   have image : I.image σ = I.image (MixedAlphabetIndex.supIdentity c) := Finset.image_congr hSetoidEqMove
   have agree (ω : SampleSpace MixedAlphabetIndex) : coordinatePartition I (MixedAlphabetIndex.finrankBound c ω) (g.symm ω) :=
     ElimCondition.valuationBoundIff.2 fun n hn => Fin.ext <| by
@@ -152,10 +152,10 @@ theorem moveIdentity_5 (c : ℕ) (I : Finset MixedAlphabetIndex) : ∃ g : renam
   have comap_eq {Y : SamplePartition MixedAlphabetIndex} (hY : Y.IsSupportedOn I) : Setoid.comap (MixedAlphabetIndex.finrankBound c) Y = Y.move g := by
     ext a b
     exact RenamingMemFinsetImageTheory.subringIff_2 hY (agree a) (agree b)
-  refine ⟨⟨g, S, hg⟩, image ▸ (atTopAlgebraMap I).1, image ▸ (atTopAlgebraMap I).2, fun x hx => funext fun t => ?_⟩
+  refine ⟨⟨g, S, hg⟩, image ▸ (argumentInProof_451 I).1, image ▸ (argumentInProof_451 I).2, fun x hx => funext fun t => ?_⟩
   change PartitionPath.mvPolynomialIffAeval_2 c x t = SamplePartition.move g (x t)
   rcases le_or_gt t 0 with ht | ht
-  · rw [PartitionPath.mvPolynomialIffAeval_2, ite_eq_left ht, hx.neg t ht, SamplePartition.moveIdentity_7, (atTopAlgebraMap I).2, image, ← setoidEqImage,
+  · rw [PartitionPath.mvPolynomialIffAeval_2, ite_eq_left ht, hx.neg t ht, SamplePartition.moveIdentity_7, (argumentInProof_451 I).2, image, ← setoidEqImage,
       ← comap_eq (Y := x.restrict I t) le_sup_right, ← inf_assoc]
     rfl
   · rw [PartitionPath.mvPolynomialIffAeval_2, ite_eq_right ht.not_ge, comap_eq (hx.pos t ht)]

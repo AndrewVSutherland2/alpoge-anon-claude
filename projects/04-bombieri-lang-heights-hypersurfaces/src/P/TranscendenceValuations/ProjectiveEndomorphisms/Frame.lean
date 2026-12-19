@@ -107,10 +107,10 @@ theorem mvPolynomialEqZero_3 (φ : ModelEmbZetaZetaData K N →+* L) (h : ∀ i,
   let ⟨n, hn⟩ := f.null
   eq_zero_of_pow_eq_zero ((map_pow φ _ n).symm.trans
     ((Ideal.span_le (I := RingHom.ker φ)).2 (by rintro _ ⟨j, rfl⟩; exact h j) (hn i)))
-theorem arithmeticActionNeZero {x : MvPolynomialCarrier K N} (h : x ≠ 0) : f.arithmeticActionImpl x ≠ 0 := fun z =>
+theorem arithmeticActionNeZero {x : MvPolynomialCarrier K N} (h : x ≠ 0) : f.evalVec x ≠ 0 := fun z =>
   h (funext fun i => (eval_X i).symm.trans (f.mvPolynomialEqZero_3 (eval x) (congrFun z) i))
-theorem actIdentity (c : K) (x : MvPolynomialCarrier K N) : f.arithmeticActionImpl (c • x) = c ^ e • f.arithmeticActionImpl x := funext fun i => mvPolynomialIdentity_13 (f.hom i) c x
-theorem evalIdentity_56 (G : ModelEmbZetaZetaData K N) (x : MvPolynomialCarrier K N) : eval x (bind₁ f.F G) = eval (f.arithmeticActionImpl x) G := evalIdentity_8 _ _ _
+theorem actIdentity (c : K) (x : MvPolynomialCarrier K N) : f.evalVec (c • x) = c ^ e • f.evalVec x := funext fun i => mvPolynomialIdentity_13 (f.hom i) c x
+theorem evalIdentity_56 (G : ModelEmbZetaZetaData K N) (x : MvPolynomialCarrier K N) : eval x (bind₁ f.F G) = eval (f.evalVec x) G := evalIdentity_8 _ _ _
 theorem bindNeZero (e0 : 0 < e) {G : ModelEmbZetaZetaData K N} (h : G ≠ 0) : bind₁ f.F G ≠ 0 := fun z => by
   let s := algebraMap K (AlgebraicClosure K)
   refine h (map_injective s s.injective (FunctionFieldHeights.EncPrimrecCondition.injectivePull ⟨fun i => MvPolynomial.map s (f.F i), e, e0,
@@ -119,17 +119,17 @@ theorem bindNeZero (e0 : 0 < e) {G : ModelEmbZetaZetaData K N} (h : G ≠ 0) : b
   exact (map_bind₁ _ _ _).symm.trans (by rw [z, map_zero])
 def map (s : K →+* L) : EncPrimrecCondition L N e := ⟨fun i => MvPolynomial.map s (f.F i), fun i => (f.hom i).map s, fun y h =>
   funext fun i => by simpa using f.mvPolynomialEqZero_3 ((aeval y).toRingHom.comp (MvPolynomial.map s)) h i⟩
-theorem wittVectorEqArithmeticAction (s : K →+* L) (x : MvPolynomialCarrier K N) : (f.map s).arithmeticActionImpl (s ∘ x) = s ∘ f.arithmeticActionImpl x := funext fun _ => evalEqAeval _ _ _
+theorem wittVectorEqArithmeticAction (s : K →+* L) (x : MvPolynomialCarrier K N) : (f.map s).evalVec (s ∘ x) = s ∘ f.evalVec x := funext fun _ => evalEqAeval _ _ _
 def comp (g : EncPrimrecCondition K N e') : EncPrimrecCondition K N (e * e') := ⟨fun i => bind₁ f.F (g.F i), fun i => (g.hom i).aeval _ f.hom,
   fun y h => f.wEqZero y (congrFun (g.wEqZero _ fun i => (aeval_bind₁ _ _ _).symm.trans (h i)))⟩
-theorem actIdentity_6 (g : EncPrimrecCondition K N e') (x : MvPolynomialCarrier K N) : (f.comp g).arithmeticActionImpl x = g.arithmeticActionImpl (f.arithmeticActionImpl x) := funext fun _ => evalIdentity_8 _ _ _
+theorem actIdentity_6 (g : EncPrimrecCondition K N e') (x : MvPolynomialCarrier K N) : (f.comp g).evalVec x = g.evalVec (f.evalVec x) := funext fun _ => evalIdentity_8 _ _ _
 def finrankEqSubmodule (K : Type) [Field K] (N m : ℕ) : EncPrimrecCondition K N m := ⟨fun i => MvPolynomial.X i ^ m, fun i => isHomogeneous_X_pow i m,
   fun y h => funext fun i => eq_zero_of_pow_eq_zero (n := m) (by simpa only [map_pow, aeval_X] using h i)⟩
-theorem arithmeticActionEqPow_3 (x : MvPolynomialCarrier K N) : (finrankEqSubmodule K N m).arithmeticActionImpl x = x ^ m := funext fun _ => by simp [finrankEqSubmodule, arithmeticActionImpl]
+theorem arithmeticActionEqPow_3 (x : MvPolynomialCarrier K N) : (finrankEqSubmodule K N m).evalVec x = x ^ m := funext fun _ => by simp [finrankEqSubmodule, evalVec]
 def isHomogeneousEqMatrix : ∀ n, EncPrimrecCondition K N (e ^ n)
   | 0 => finrankEqSubmodule K N 1
   | n + 1 => (isHomogeneousEqMatrix n).comp f
-theorem arithmeticActionIdentity_35 (n : ℕ) (x : MvPolynomialCarrier K N) : (f.isHomogeneousEqMatrix n).arithmeticActionImpl x = f.arithmeticActionImpl^[n] x := by
+theorem arithmeticActionIdentity_35 (n : ℕ) (x : MvPolynomialCarrier K N) : (f.isHomogeneousEqMatrix n).evalVec x = f.evalVec^[n] x := by
   induction n with
   | zero => exact (arithmeticActionEqPow_3 x).trans (pow_one x)
   | succ n ih => rw [Function.iterate_succ_apply', ← ih]; exact actIdentity_6 _ _ _
@@ -137,11 +137,11 @@ def natDegreeNeEval (u : GL (Fin (N + 1)) K) : EncPrimrecCondition K N 1 := ⟨f
   fun _ => IsHomogeneous.sum _ _ _ fun _ _ => isHomogeneous_C_mul_X _ _, fun y h =>
     mulVec_injective_iff_isUnit.2 (u.isUnit.map (algebraMap K (AlgebraicClosure K)).mapMatrix)
       (funext fun i => by simpa [mulVec, dotProduct] using h i)⟩
-theorem arithmeticActionIdentity_33 (u : GL (Fin (N + 1)) K) (x : MvPolynomialCarrier K N) : (natDegreeNeEval u).arithmeticActionImpl x = u.1 *ᵥ x :=
-  funext fun _ => by simp [natDegreeNeEval, arithmeticActionImpl, mulVec, dotProduct]
+theorem arithmeticActionIdentity_33 (u : GL (Fin (N + 1)) K) (x : MvPolynomialCarrier K N) : (natDegreeNeEval u).evalVec x = u.1 *ᵥ x :=
+  funext fun _ => by simp [natDegreeNeEval, evalVec, mulVec, dotProduct]
 def ofRealIdentity_3 (h : e = e') : EncPrimrecCondition K N e' := ⟨f.F, h ▸ f.hom, f.wEqZero⟩
 def conj (u v : GL (Fin (N + 1)) K) : EncPrimrecCondition K N e := (((natDegreeNeEval u⁻¹).comp f).comp (natDegreeNeEval v)).ofRealIdentity_3 (by simp)
-theorem conjEqMatrix (u v : GL (Fin (N + 1)) K) (x : MvPolynomialCarrier K N) : (f.conj u v).arithmeticActionImpl (u.1 *ᵥ x) = v.1 *ᵥ f.arithmeticActionImpl x :=
+theorem conjEqMatrix (u v : GL (Fin (N + 1)) K) (x : MvPolynomialCarrier K N) : (f.conj u v).evalVec (u.1 *ᵥ x) = v.1 *ᵥ f.evalVec x :=
   (actIdentity_6 _ _ _).trans (by rw [actIdentity_6, arithmeticActionIdentity_33, arithmeticActionIdentity_33, mulVec_mulVec, u.inv_mul, one_mulVec])
 theorem diagonalEqZero {G : Fin (N + 1) → ModelEmbZetaZetaData K N} (h : ∀ i, (G i).IsHomogeneous e) (c : ∀ i j, f.F i * G j = f.F j * G i) :
     ∃ t : K, ∀ i, G i = C t * f.F i := by
@@ -179,7 +179,7 @@ theorem diagonalEqZero {G : Fin (N + 1) → ModelEmbZetaZetaData K N} (h : ∀ i
     rw [Finsupp.single_le_iff, Finsupp.add_apply, Finsupp.single_eq_of_ne analyticAtInProof.symm]
     omega
 theorem mulIdentity_528 {G : Fin (N + 1) → ModelEmbZetaZetaData K N} (h : ∀ i, (G i).IsHomogeneous e) (g : GeneralPositionImpl (2 * e) X)
-    (c : ∀ x ∈ X, ∀ i j, f.arithmeticActionImpl x i * eval x (G j) = f.arithmeticActionImpl x j * eval x (G i)) : ∃ t : K, ∀ i, G i = C t * f.F i :=
+    (c : ∀ x ∈ X, ∀ i j, f.evalVec x i * eval x (G j) = f.evalVec x j * eval x (G i)) : ∃ t : K, ∀ i, G i = C t * f.F i :=
   f.diagonalEqZero h fun i j => sub_eq_zero.1 (gEqZero.1 g _ _ (((f.hom i).mul (h j)).sub ((f.hom j).mul (h i))) (two_mul e).ge
     fun x y => by rw [map_sub, map_mul, map_mul]; exact sub_eq_zero.2 (c x y i j))
 variable {f}
@@ -196,14 +196,14 @@ theorem IdealMvPolynomialBaseDenData.conj (h : f.IdealMvPolynomialBaseDenData X 
   obtain ⟨c, c0, b⟩ := h x a
   exact ⟨c, c0, _, b, by rw [conjEqMatrix]; exact mulVec_smul _ _ _⟩
 theorem IdealMvPolynomialBaseDenData.pull (h : f.IdealMvPolynomialBaseDenData X Y) (e0 : 0 < e) {p : MvPolynomialCarrier K N → Prop} (o : subalgebraMvPolynomial k Y p) :
-    subalgebraMvPolynomial (e * k) X fun x => ∃ c : K, c ≠ 0 ∧ c • f.arithmeticActionImpl x ∈ Y ∧ p (c • f.arithmeticActionImpl x) :=
+    subalgebraMvPolynomial (e * k) X fun x => ∃ c : K, c ≠ 0 ∧ c • f.evalVec x ∈ Y ∧ p (c • f.evalVec x) :=
   let ⟨G, m, n, u, v, w⟩ := o
   ⟨_, e * m, f.bindNeZero e0 n, u.aeval _ f.hom, Nat.mul_le_mul_left _ v, fun x y z => (h x y).imp fun c a =>
     ⟨a.1, a.2, w _ a.2 (by rw [mvPolynomialIdentity_13 u, ← f.evalIdentity_56]; exact mul_ne_zero (pow_ne_zero _ a.1) z)⟩⟩
 theorem IdealMvPolynomialBaseDenData.push (h : f.IdealMvPolynomialBaseDenData X Y) (e0 : 0 < e) (g : GeneralPositionImpl (e * k) X) : GeneralPositionImpl k Y := fun o =>
   g ((h.pull e0 o).mono le_rfl subset_rfl fun _ _ ⟨_, _, _, z⟩ => z)
 theorem sizeBound (f : EncPrimrecCondition L N e) (s : K →+* L) (g : GeneralPositionImpl (2 * e) X)
-    (h : ∀ x ∈ X, ∃ (c : L) (y : MvPolynomialCarrier K N), f.arithmeticActionImpl (s ∘ x) = c • s ∘ y) :
+    (h : ∀ x ∈ X, ∃ (c : L) (y : MvPolynomialCarrier K N), f.evalVec (s ∘ x) = c • s ∘ y) :
     ∃ (f₁ : EncPrimrecCondition K N e) (t : L), t ≠ 0 ∧ ∀ i, MvPolynomial.map s (f₁.F i) = C t * f.F i := by
   obtain ⟨j, μ, hj⟩ : ∃ j μ, (f.F j).coeff μ ≠ 0 := by
     by_contra! z
@@ -213,7 +213,7 @@ theorem sizeBound (f : EncPrimrecCondition L N e) (s : K →+* L) (g : GeneralPo
     rintro _ ⟨x, y, rfl⟩ i j
     obtain ⟨c, z, w⟩ := h x y
     have : ∀ i, eval (s ∘ x) (f.F i) = c * s (z i) := congrFun w
-    simp only [evalEqAeval, (d _).2.2, arithmeticActionImpl, this, b, map_mul]
+    simp only [evalEqAeval, (d _).2.2, evalVec, this, b, map_mul]
     ring)
   have t0 : t ≠ 0 := fun z => a (by simpa [z, coeff_map, (d _).1] using congrArg (·.coeff μ) (ht j))
   refine ⟨⟨_, fun i => (d _).2.1 e (f.hom i), fun y w => funext fun i => ?_⟩, t, t0, ht⟩

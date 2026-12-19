@@ -30,14 +30,14 @@ theorem fderivEqExp (Γ : Subgroup 𝒢) [DiscreteTopology Γ] : ∃ F, IsFundam
 theorem impIndicator : IsFundamentalDomainMeasurableSet := by
   intro 𝒢 _ _ _ _ _ _ _ _ ν _ Γ _
   have := logLeFinrank Γ
-  refine (fderivEqExp ν Γ).imp fun F h => ⟨h, fun B B' m mBImpl evalEqFderiv mul => ?_⟩
+  refine (fderivEqExp ν Γ).imp fun F h => ⟨h, fun B B' m mBImpl argumentInProof_463 mul => ?_⟩
   let c : ℕ → 𝒢 → ℝ≥0∞ := fun i x => ∑' γ : Γ, (B' i).indicator 1 (γ • x)
   have mm : ∀ i (γ : Γ), Measurable fun x => (B' i).indicator (1 : 𝒢 → ℝ≥0∞) (γ • x) := fun i γ =>
     (measurable_one.indicator (mBImpl i)).comp (measurable_const_mul γ.1)
   rw [← Measure.restrict_apply_univ]
   refine ((measure_mono (t := ⋃ i, {x | 0 < m i ∧ m i ≤ c i x}) fun x _ => ?_).trans (measure_iUnion_le _)).trans
     (ENNReal.tsum_le_tsum fun i => ?_)
-  · obtain ⟨γ, g, i, p, b⟩ := evalEqFderiv x
+  · obtain ⟨γ, g, i, p, b⟩ := argumentInProof_463 x
     obtain ⟨T, t1, t2⟩ := exists_subset_encard_eq (mul i _ b)
     have := (finite_of_encard_eq_coe t2).fintype
     refine mem_iUnion.2 ⟨i, p, le_trans (ge_of_eq ?_) (ENNReal.tsum_comp_le_tsum_of_injective

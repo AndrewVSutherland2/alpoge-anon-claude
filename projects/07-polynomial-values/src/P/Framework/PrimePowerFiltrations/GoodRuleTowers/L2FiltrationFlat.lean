@@ -107,16 +107,16 @@ structure Flat (L : Type*) [CompleteRankLattice L] {Ω : Type} [MeasurableSpace 
 
 theorem TopComapBoundConstData.isFiniteMeasureGtIndicatorIdentity {J : Type} [Fintype J] {x x' : J → L2Filtration L} (h : TopComapBoundConstData x x') :
     ∃ (ν : Measure (J → ℝ)) (_ : IsFiniteMeasure ν) (Φ : Flat L ν), ∀ j, Φ.Rep (fun ω => ω j) (x j) := by
-  obtain ⟨ν, fin, subMembership, iso, add, smul, coord, law, -⟩ := h.strictMonoEqUniv
-  have zero : subMembership 0 = 0 := by simpa using smul 0 0
-  have matrixEqInner : ∀ f g, conePairing (subMembership f) (subMembership g) = ∫ ω, f ω * g ω ∂ν := fun f g => by
-    have : conePairing (subMembership f) (subMembership g) = inner ℝ g f := by
+  obtain ⟨ν, fin, argumentInProof_508, iso, add, smul, coord, law, -⟩ := h.strictMonoEqUniv
+  have zero : argumentInProof_508 0 = 0 := by simpa using smul 0 0
+  have matrixEqInner : ∀ f g, conePairing (argumentInProof_508 f) (argumentInProof_508 g) = ∫ ω, f ω * g ω ∂ν := fun f g => by
+    have : conePairing (argumentInProof_508 f) (argumentInProof_508 g) = inner ℝ g f := by
       rw [conePairing, radius, radius, ← zero, iso.dist_eq, iso.dist_eq, iso.dist_eq, dist_zero_right, dist_zero_right,
         dist_eq_norm, norm_sub_sq_real, real_inner_comm]
       ring
     rw [this, L2.inner_def]
     simp only [RCLike.inner_apply, conj_trivial]
-  refine ⟨ν, fin, ⟨fun f y => Measurable f ∧ ∃ F : Lp ℝ 2 ν, F =ᵐ[ν] f ∧ subMembership F = y, fun h => h.1, ?_, ?_, ?_, ?_,
+  refine ⟨ν, fin, ⟨fun f y => Measurable f ∧ ∃ F : Lp ℝ 2 ν, F =ᵐ[ν] f ∧ argumentInProof_508 F = y, fun h => h.1, ?_, ?_, ?_, ?_,
     ?_, ?_⟩, fun j => ⟨measurable_pi_apply j, (coord j).imp fun F hF => ⟨hF.1, hF.2.1⟩⟩⟩
   · rintro f _ ⟨-, F, e, rfl⟩
     exact (Lp.memLp F).ae_eq e

@@ -75,7 +75,7 @@ def ArithmeticLocCondition : Prop := GenusFrameCondition fun _ _ _ _ _ _ _ _ _ X
 theorem meanInProof (T : BallEtaleSizedIteratesData) (hb : PrimesMatrixCondition_2) (hI : RangeBoundTopCondition) (hm : CastMatrixCondition) (hx : ValuationSubringMvPolynomial) : ArithmeticLocCondition := by
   intro L Ω F _ _ _ _ _ _ t₀ hB hg X b S M hM hS E hE
   have hC := T.evalEqPow.aevalEqAlgebraMap
-  have fromBlocksIdentity := hb L Ω F t₀ hB X b S M hM.pre
+  have argumentInProof_473 := hb L Ω F t₀ hB X b S M hM.pre
   have id := hI L Ω F t₀ hB X b S M hM.pre
   have nd : ∀ β ∈ E, β ∈ S.rangeBound := fun β h => (Finset.mem_filter.mp (hE.1 h)).1
   choose! l l1 l2Impl using hm L Ω F t₀ hB X b S M hM.pre
@@ -89,21 +89,21 @@ theorem meanInProof (T : BallEtaleSizedIteratesData) (hb : PrimesMatrixCondition
     fun β hβ a h e he => by
       rw [(l2Impl β (nd β hβ) _ ((M.ring hC β).sub_mem h (M.algebraMapMembership_3 hC hM.toValuationAlgebraMapInjRedData β he))).2, map_sub, expLeNorm β hβ, hc]
   refine ⟨fun n β => l β ∘ₗ LinearMap.mulRight Ω (M.gen X β ^ n), c, g, fun β _ => ⟨fun h => ?_, (hc β).symm⟩,
-    fun β h n φ hφ => logLeMul β h _ (((fromBlocksIdentity n).1 φ).mp hφ β), fun β h n φ hφ => addBound_3 β h _ (((fromBlocksIdentity n).1 φ).mp hφ β),
+    fun β h n φ hφ => logLeMul β h _ (((argumentInProof_473 n).1 φ).mp hφ β), fun β h n φ hφ => addBound_3 β h _ (((argumentInProof_473 n).1 φ).mp hφ β),
     fun β h n n' φ hφ ψ hψ => ?_, fun β h n hn => ⟨g1 n hn β h, fun β' h' => ?_⟩⟩
   · have := hc β
     rw [h, map_zero, map_eq_zero] at this
     simpa [this] using (T.loc.coord L Ω F t₀ hB X b S M hM.pre β).2.2.1
-  · have m := ((fromBlocksIdentity n).1 φ).mp hφ β
-    have m' := ((fromBlocksIdentity n').1 ψ).mp hψ β
-    refine (addBound_3 β h _ (((fromBlocksIdentity _).1 _).mp ((fromBlocksIdentity n).2.2.2 n' ⟨φ, hφ, ψ, hψ, rfl⟩) β) _
+  · have m := ((argumentInProof_473 n).1 φ).mp hφ β
+    have m' := ((argumentInProof_473 n').1 ψ).mp hψ β
+    refine (addBound_3 β h _ (((argumentInProof_473 _).1 _).mp ((argumentInProof_473 n).2.2.2 n' ⟨φ, hφ, ψ, hψ, rfl⟩) β) _
       (by simpa using mul_le_one' (logLeMul β h _ m) (logLeMul β h _ m'))).mp ?_
     convert (id β).2.2.1 _ _ ((id β).2.2.2.1 _ m _ ((addBound_3 β h _ m' _ (logLeMul β h _ m')).mpr (by simp)))
       ((id β).2.2.2.1 _ (M.algebraMapMembership_3 hC hM.toValuationAlgebraMapInjRedData β (logLeMul β h _ m')) _ ((addBound_3 β h _ m _ (logLeMul β h _ m)).mpr (by simp)))
       using 1
     simp only [LinearMap.comp_apply, LinearMap.mulRight_apply, map_mul]
     ring
-  · refine (addBound_3 β' h' _ (((fromBlocksIdentity n).1 _).mp (g1 n hn β h) β') _ (by split_ifs <;> simp)).mp ?_
+  · refine (addBound_3 β' h' _ (((argumentInProof_473 n).1 _).mp (g1 n hn β h) β') _ (by split_ifs <;> simp)).mp ?_
     simpa [apply_ite (algebraMap Ω F)] using g2 n hn β h β' h'
 
 end Arithmetic.Parshin.Loc

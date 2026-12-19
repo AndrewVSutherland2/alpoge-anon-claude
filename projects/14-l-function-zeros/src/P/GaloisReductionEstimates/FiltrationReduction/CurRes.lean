@@ -15,7 +15,7 @@ noncomputable section
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
 
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field
 
@@ -24,8 +24,8 @@ variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 structure NeZeroAlgebraicNumbersCurData (w : PairMemDomUpperData L) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition) (c : ℕ) (σ₀ : Type) [Fintype σ₀] [DecidableEq σ₀]
     (carrierInProof_13 carrierInProof_14 : Type) [Fintype carrierInProof_13] [DecidableEq carrierInProof_13] [Fintype carrierInProof_14] [DecidableEq carrierInProof_14] (N : ℕ) [NeZero N]
-    (AlgebraicNumbersImpl : σ₀ ⊕ Unit → ℕ) [∀ γ, NeZero (AlgebraicNumbersImpl γ)] (C : Type) [Fintype C] [DecidableEq C] (p : valuationSubringInProof L) where
-  divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c σ₀ Unit carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl
+    (argumentInProof_130 : σ₀ ⊕ Unit → ℕ) [∀ γ, NeZero (argumentInProof_130 γ)] (C : Type) [Fintype C] [DecidableEq C] (p : valuationSubringInProof L) where
+  divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c σ₀ Unit carrierInProof_13 carrierInProof_14 N argumentInProof_130
   logBound : w.RpowNonnegCondition c sc g
   hPowLeC : 1000 ≤ c
   F : Finset (𝓞 L)
@@ -52,10 +52,10 @@ namespace NeZeroAlgebraicNumbersCurData
 
 variable {w : PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {c : ℕ} {σ₀ : Type} [Fintype σ₀] [DecidableEq σ₀]
   {carrierInProof_13 carrierInProof_14 : Type} [Fintype carrierInProof_13] [DecidableEq carrierInProof_13] [Fintype carrierInProof_14] [DecidableEq carrierInProof_14] {N : ℕ} [NeZero N]
-  {AlgebraicNumbersImpl : σ₀ ⊕ Unit → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)] {C : Type} [Fintype C] [DecidableEq C] {p : valuationSubringInProof L}
-  (D : NeZeroAlgebraicNumbersCurData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl C p)
+  {argumentInProof_130 : σ₀ ⊕ Unit → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)] {C : Type} [Fintype C] [DecidableEq C] {p : valuationSubringInProof L}
+  (D : NeZeroAlgebraicNumbersCurData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N argumentInProof_130 C p)
 
-abbrev Y : MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl (.inr ())) := D.divisorsImage.U (.inr ())
+abbrev Y : MixedSampleSpace → expIdentity w.D (argumentInProof_130 (.inr ())) := D.divisorsImage.U (.inr ())
 
 def submonoidEndRes : submonoidEnd (haveIPrime_2 p.1.P) (w.A.res p.1.P).M := (w.res p).zModGtSub D.cur.D.saturatedFiltration D.cur.k D.divisorsImage.matrixInProof_19.toNNReal
 
@@ -69,15 +69,15 @@ def rangeIoiDivisorsImage : ℝ := ∑ τ', rangeIoi_2 sc.n (D.divisorsImage.a (
 
 def gMemIdeal : ℝ := D.rangeIoiDivisorsImage + ∑ γ : σ₀, ∑ τ', rangeIoi_2 sc.n (D.divisorsImage.a (some (.inl γ), τ'))
 
-def o (dataInProof_11 : NeZeroAlgebraicNumbersCurData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl C p) : ℝ := 20 * g.β * sc.T ^ (-20 : ℤ)
+def o (dataInProof_11 : NeZeroAlgebraicNumbersCurData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N argumentInProof_130 C p) : ℝ := 20 * g.β * sc.T ^ (-20 : ℤ)
 
-def curInProof (dataInProof_11 : NeZeroAlgebraicNumbersCurData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl C p) : ℝ := 4 * sc.T ^ (-9 : ℤ)
+def curInProof (dataInProof_11 : NeZeroAlgebraicNumbersCurData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N argumentInProof_130 C p) : ℝ := 4 * sc.T ^ (-9 : ℤ)
 
-def dataAlgebraicNumbers : CurToNNRealTheory.DataImpl w sc g c σ₀ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl C p := { D with }
+def dataAlgebraicNumbers : CurToNNRealTheory.DataImpl w sc g c σ₀ carrierInProof_13 carrierInProof_14 N argumentInProof_130 C p := { D with }
 
 variable {D}
 
-abbrev repEqZero {Γ : Type} (D : NeZeroAlgebraicNumbersCurData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl C p) (Z : MixedSampleSpace → Γ) : (w.A.res p.1.P).M.F :=
+abbrev repEqZero {Γ : Type} (D : NeZeroAlgebraicNumbersCurData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N argumentInProof_130 C p) (Z : MixedSampleSpace → Γ) : (w.A.res p.1.P).M.F :=
   entropyFiltration (w.A.res p.1.P) Z
 
 variable (D)
@@ -118,9 +118,9 @@ theorem polynomialIdentityLeSubmonoidEnd (u : 𝓞 L) (hu : ∀ v', D.divisorsIm
     t * radius (w.resInProof p x) ^ 2 - t * (radius (w.resInProof p x) + 1) * sc.T ^ (-8 : ℤ) ≤ submonoidEnd.isIntegralToSubring (D.mvPolynomialEqAeval v) (t • w.resInProof p x) D.submonoidEndRes :=
   D.dataAlgebraicNumbers.polynomialIdentityLeSubmonoidEnd u hu hh v huv V₀ locInl hpr x hx t ht
 
-theorem powLeMatrix_4 (B : FamElimInrDepNilData) (hB : B.Is fun o => (D.divisorsImage.X o, D.divisorsImage.T₀ o, D.Y o)) :
+theorem powLeMatrix_4 (B : RenamedBlock) (hB : B.Is fun o => (D.divisorsImage.X o, D.divisorsImage.T₀ o, D.Y o)) :
     -(D.gMemIdeal + D.divisorsImageInr) - D.o / (g.β * sc.T ^ 2) ≤
-      conePairing D.submonoidEndRes (submonoidEnd.coeffEqSupport (haveIPrime_2 p.1.P) (w.resInProof p (B.existsCharZeroIsAlgClosed w.W))) :=
+      conePairing D.submonoidEndRes (submonoidEnd.coeffEqSupport (haveIPrime_2 p.1.P) (w.resInProof p (B.smulNegCoordinateFiltration w.W))) :=
   D.dataAlgebraicNumbers.powLeMatrix_4 B hB
 
 theorem curBound : D.submonoidEndRes.ringHomEqSupport ≤ (D.cur.k * D.divisorsImage.D₁ + D.cur.err) / (D.cur.k * D.divisorsImage.matrixInProof_19) := by
@@ -143,4 +143,4 @@ theorem powLeRes_2 (x : w.W.M.F)
 
 end NeZeroAlgebraicNumbersCurData
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses

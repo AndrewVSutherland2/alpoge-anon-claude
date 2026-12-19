@@ -23,13 +23,13 @@ theorem mvPolynomialIdentity_147 (s : K →+* L) (F : MvPolynomial (Fin 2) K) (w
 
 theorem arithmeticActionIdentity_157 {de : ℕ} (s : K →+* L) (f : ProjectiveLineEndomorphism K de) (g : ProjectiveLineEndomorphism L de) (c : L)
     (hF : g.F = MvPolynomial.C c * f.F.map s) (hG : g.G = MvPolynomial.C c * f.G.map s)
-    (w : Fin 2 → K) : g.arithmeticActionImpl (fun i => s (w i)) = c • fun i => s (f.arithmeticActionImpl w i) := by
+    (w : Fin 2 → K) : g.evalVec (fun i => s (w i)) = c • fun i => s (f.evalVec w i) := by
   funext i
-  fin_cases i <;> simp [ProjectiveLineEndomorphism.arithmeticActionImpl, hF, hG, eval₂_comp]
+  fin_cases i <;> simp [ProjectiveLineEndomorphism.evalVec, hF, hG, eval₂_comp]
 
 theorem arithmeticActionDistinct_5 (hM0Impl : ProjectiveLineDynamics.mvPolynomialInProof_2.modelInProof_2) {de : ℕ} (s : K →+* L) (f : ProjectiveLineEndomorphism K de)
     (g : ProjectiveLineEndomorphism L de) (hl : ProjectiveLineDynamics.mvPolynomialInProof_2.RedAlgebraMapMapAlgebraMapOnFunData s f g) (v : Fin 2 → K) :
-    ∀ n : ℕ, ∃ c : L, c ≠ 0 ∧ g.arithmeticActionImpl^[n] (fun i => s (v i)) = c • fun i => s (f.arithmeticActionImpl^[n] v i)
+    ∀ n : ℕ, ∃ c : L, c ≠ 0 ∧ g.evalVec^[n] (fun i => s (v i)) = c • fun i => s (f.evalVec^[n] v i)
   | 0 => ⟨1, one_ne_zero, by simp⟩
   | n + 1 => by
     obtain ⟨c, hc, h⟩ := arithmeticActionDistinct_5 hM0Impl s f g hl v n
@@ -132,8 +132,8 @@ theorem finrankIdentity_80 (hM0Impl : ProjectiveLineDynamics.mvPolynomialInProof
   have hEvalEqBy := ((hC L g _ hsvImpl).1).const_mul (finrank ℚ K : ℝ)
   have arithmeticSchemeSetting := ((hC K f v hv0Impl).1).const_mul (finrank ℚ L : ℝ)
   have hseq : (fun n : ℕ => (finrank ℚ K : ℝ) *
-      (logHeight (g.arithmeticActionImpl^[n] (fun i => s (v i))) / (de : ℝ) ^ n)) =
-      fun n : ℕ => (finrank ℚ L : ℝ) * (logHeight (f.arithmeticActionImpl^[n] v) / (de : ℝ) ^ n) := by
+      (logHeight (g.evalVec^[n] (fun i => s (v i))) / (de : ℝ) ^ n)) =
+      fun n : ℕ => (finrank ℚ L : ℝ) * (logHeight (f.evalVec^[n] v) / (de : ℝ) ^ n) := by
     funext n
     obtain ⟨c, hc, h⟩ := arithmeticActionDistinct_5 hM0Impl s f g hl v n
     rw [h, logHeight_smul_eq_logHeight _ hc, mul_div_assoc', mul_div_assoc',

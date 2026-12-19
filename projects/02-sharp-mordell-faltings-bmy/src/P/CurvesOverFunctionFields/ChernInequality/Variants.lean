@@ -3,7 +3,7 @@ import P.CurvesOverFunctionFields.PluriformReduction.OneSigmaMkInjective
 
 noncomputable section
 
-namespace Arithmetic.FunctionFieldCurves.VariantsImpl
+namespace Arithmetic.FunctionFieldCurves.DifferentialDegreeFormula
 
 open Module
 open scoped NNReal Classical
@@ -16,7 +16,7 @@ theorem analyticAtEqEval (hC : CardInjectiveSupportMonomialPrimes) {k K : Type} 
     have h1 := Submodule.finrank_mono h
     have h2 := hC.ratFunc_14 k K E R hE
     omega
-  have primrecSucc : ∀ R, ∀ u ∈ pImpl k E, u ∉ pImpl k (E - Finsupp.single R 1) → u ≠ 0 ∧ R.valuationIdentity u = -E R := fun R u h1 h2 => by
+  have argumentInProof_497 : ∀ R, ∀ u ∈ pImpl k E, u ∉ pImpl k (E - Finsupp.single R 1) → u ≠ 0 ∧ R.valuationIdentity u = -E R := fun R u h1 h2 => by
     have u0 : u ≠ 0 := fun h => h2 (h ▸ zero_mem _)
     rw [hC.placeCondition] at h1 h2
     refine ⟨u0, not_not.mp fun h => h2 fun T => .inr ?_⟩
@@ -30,12 +30,12 @@ theorem analyticAtEqEval (hC : CardInjectiveSupportMonomialPrimes) {k K : Type} 
   obtain ⟨v, v1, v2⟩ := ex Q
   by_cases h1 : u ∈ pImpl k (E - Finsupp.single Q 1)
   swap
-  · exact ⟨u, u1, (primrecSucc P u u1 primrecGtUnpair).1, (primrecSucc P u u1 primrecGtUnpair).2, (primrecSucc Q u u1 h1).2⟩
+  · exact ⟨u, u1, (argumentInProof_497 P u u1 primrecGtUnpair).1, (argumentInProof_497 P u u1 primrecGtUnpair).2, (argumentInProof_497 Q u u1 h1).2⟩
   by_cases h2 : v ∈ pImpl k (E - Finsupp.single P 1)
   swap
-  · exact ⟨v, v1, (primrecSucc Q v v1 v2).1, (primrecSucc P v v1 h2).2, (primrecSucc Q v v1 v2).2⟩
-  have h3 := primrecSucc P _ (add_mem u1 v1) fun h => primrecGtUnpair ((Submodule.add_mem_iff_left _ h2).mp h)
-  exact ⟨_, add_mem u1 v1, h3.1, h3.2, (primrecSucc Q _ (add_mem u1 v1) fun h => v2 ((Submodule.add_mem_iff_right _ h1).mp h)).2⟩
+  · exact ⟨v, v1, (argumentInProof_497 Q v v1 v2).1, (argumentInProof_497 P v v1 h2).2, (argumentInProof_497 Q v v1 v2).2⟩
+  have h3 := argumentInProof_497 P _ (add_mem u1 v1) fun h => primrecGtUnpair ((Submodule.add_mem_iff_left _ h2).mp h)
+  exact ⟨_, add_mem u1 v1, h3.1, h3.2, (argumentInProof_497 Q _ (add_mem u1 v1) fun h => v2 ((Submodule.add_mem_iff_right _ h1).mp h)).2⟩
 
 theorem rankLeAdjoin (hC : CardInjectiveSupportMonomialPrimes) (hK : GenusRangeBoundCondition_2) (rr : RangeBoundGenusCondition) {L : Type} [Field L] (S : FintFieldAlgRedData L) (conn : S.submonoidMatrix)
     (α : S.endInProof) (hα : α ∉ S.rangeBound) (k : ℤ) (hk : 1 ≤ k) (E₀ : ∀ i, EqnLocallyOpensToBaseData L (S.K i))
@@ -174,7 +174,7 @@ theorem rankLeAdjoin (hC : CardInjectiveSupportMonomialPrimes) (hK : GenusRangeB
   simp only [ne_eq] at f2
   omega
 
-theorem variantsInProof_3 : CardInjectiveSupportMonomialPrimes → SkelGaussSumVertexParData → SubgroupCoreConditionCondition → RangeBoundGenusCondition → MvPolynomialIsPreconnectedCondition → VariantsImpl.RangeBoundPushCondition := by
+theorem variantsInProof_3 : CardInjectiveSupportMonomialPrimes → SkelGaussSumVertexParData → SubgroupCoreConditionCondition → RangeBoundGenusCondition → MvPolynomialIsPreconnectedCondition → DifferentialDegreeFormula.RangeBoundPushCondition := by
   intro hC hK hF rr hAnalyticAtLeMax L Ω F _ _ _ _ _ _ t hB hg X b S M hM x hx k hk
   refine ((hF L Ω F t hB hg X b S M hM).2.2.2.2 1 _ fun y hy => ?_).2 ?_
   · rwa [not_not.mp fun h => hy (Finsupp.single_eq_of_ne h)]
@@ -186,4 +186,4 @@ theorem variantsInProof_3 : CardInjectiveSupportMonomialPrimes → SkelGaussSumV
   rw [Frame.R]
   omega
 
-end Arithmetic.FunctionFieldCurves.VariantsImpl
+end Arithmetic.FunctionFieldCurves.DifferentialDegreeFormula

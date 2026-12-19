@@ -59,21 +59,21 @@ theorem lamLtOfLeOfLt (hW : PrimeMvPolynomialCondition_42) (hP : PrimeCharPCondi
     rwa [hc0, hnatImpl] at h
   have hW1Impl := hzeroImpl (hrel 0) 1 (by norm_num)
   have hx' : coeffInProof_7 ζ (0, 0) ≠ 0 := hx
-  have hValueNeZero_15 : MvPolynomial.eval ![coeffInProof_7 ζ (0, 0), coeffInProof_7 ζ (2, 0)]
+  have argumentInProof_429 : MvPolynomial.eval ![coeffInProof_7 ζ (0, 0), coeffInProof_7 ζ (2, 0)]
       (finrankBound (G.map (MvPolynomial.map isReducedIdeal)) (derivative (G.map (MvPolynomial.map isReducedIdeal)))) ≠ 0 := hΔ
-  obtain ⟨hSubfieldCoeff, hEvalEqZero, isWeightedHomogeneous_39, isWeightedHomogeneous_36, hptImpl⟩ := renameEqTotalDegree p (PrimeFieldClosure p) a N G C0 b (coeffInProof_7 ζ) liftInProof_39 hhom haffine hMvPolynomialAlgebraMap
-  obtain ⟨hat, hEvalDistinctEqDeg, hg⟩ := hptImpl hPolynomialGtAlgebraMap hx' hValueNeZero_15
+  obtain ⟨hSubfieldCoeff, argumentInProof_411, isWeightedHomogeneous_39, isWeightedHomogeneous_36, hptImpl⟩ := renameEqTotalDegree p (PrimeFieldClosure p) a N G C0 b (coeffInProof_7 ζ) liftInProof_39 hhom haffine hMvPolynomialAlgebraMap
+  obtain ⟨hat, hEvalDistinctEqDeg, hg⟩ := hptImpl hPolynomialGtAlgebraMap hx' argumentInProof_429
   obtain ⟨q, qs, cardLeIntermediateField, R, R', hunitInProof_4, hValuationIdentity_2, hNeInProof⟩ := h5 (PrimeFieldClosure p) p a N _ b _ _ haffine h12 _ _
     (MvPolynomial.eval (coeffInProof_7 ζ) (LieCastCondition p) / coeffInProof_7 ζ (0, 0) ^ (2 * p)) hat hEvalDistinctEqDeg
   have hRangeEqSumNonneg_2 : subringInProof_5 p a N 0 R R' :=
     ⟨(h0 (PrimeFieldClosure p) a).2.2.1 _ _ _ (by omega) hValuationIdentity_2.1, (h0 (PrimeFieldClosure p) a).2.2.1 _ _ _ (by omega) hValuationIdentity_2.2⟩
   obtain ⟨q', inlConditionSubmodule_2, inlConditionSubmodule, hHqSubfield_2, hq', hHqSubfield, hHqSubfield_3⟩ := h6Impl (PrimeFieldClosure p) p a N _ b _ _ haffine h12 q qs cardLeIntermediateField R R' hunitInProof_4 hRangeEqSumNonneg_2
   obtain ⟨multinomialInProof_2, hQmem, hHQmemSubfield⟩ := h9Impl p (PrimeFieldClosure p) a N G C0 b liftInProof_39 h12 haffine q' inlConditionSubmodule_2 inlConditionSubmodule R R' hHqSubfield_2 hValuationIdentity_2 hq' hHqSubfield hHqSubfield_3
-  have hQne := hHQmemSubfield (coeffInProof_7 ζ) hPolynomialGtAlgebraMap hW1Impl hx' hValueNeZero_15 hNeInProof
+  have hQne := hHQmemSubfield (coeffInProof_7 ζ) hPolynomialGtAlgebraMap hW1Impl hx' argumentInProof_429 hNeInProof
   have hg0 : derivationInProof_12 p (PrimeFieldClosure p) (mvPolynomialInProof_77 (PrimeFieldClosure p) (mvPolynomialInProof_175 (G.map (MvPolynomial.map isReducedIdeal)))) ≠ 0 := by
     intro h; apply hg; rw [h, map_zero]
   obtain ⟨P, A, subalgebraInProof_4, E1Impl, houseInProof_7, hSubalgebraSubfield, hPeq, hA, hE0, hE1⟩ := hP p (PrimeFieldClosure p) a N (a * N * (N - 1)) _ (mvPolynomialEval_5 p (PrimeFieldClosure p) G 1)
-    (rangeCast p a N q' inlConditionSubmodule_2 inlConditionSubmodule) _ h10Impl isWeightedHomogeneous_41 h11Impl ha (by omega) hg0 hSubfieldCoeff hEvalEqZero isWeightedHomogeneous_39 isWeightedHomogeneous_36 multinomialInProof_2 hMvPolynomialAlgebraMap hQmem
+    (rangeCast p a N q' inlConditionSubmodule_2 inlConditionSubmodule) _ h10Impl isWeightedHomogeneous_41 h11Impl ha (by omega) hg0 hSubfieldCoeff argumentInProof_411 isWeightedHomogeneous_39 isWeightedHomogeneous_36 multinomialInProof_2 hMvPolynomialAlgebraMap hQmem
   have hp0 : (0 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).pos
   have hCastRingHomEqTotalDegree := hdegImpl ha _ P houseInProof_7
   have hn0Impl : ((p * algebraMapNeZero a N : ℕ) : ℝ) / p = algebraMapNeZero a N := by

@@ -16,7 +16,7 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensiona
     {e : algebraicClosureInProof →+* ℂ}
   {ι : Type} [Fintype ι] {Λ : AddSubgroup E} {f : E → ι → ℂ} {K : intermediateFieldAlgebraicClosure_2}
 
-theorem existsZeroSmulEval_2 (h : SiegelAlgebraMapCondition e Λ f) {g : RingAut algebraicClosureInProof}
+theorem existsZeroSmulEval_2 (h : IsProjectiveEmbeddingWithAlgTorsion e Λ f) {g : RingAut algebraicClosureInProof}
     {σ : RingAut ℂ} (hσ : ∀ x, σ (e x) = e (g x))
     (h₁ : ∀ z (n : ℕ), n ≠ 0 → n • z ∈ Λ → ∃ w, ExplicitBoundsCondition_8 f σ z w)
     (h₂ : ∀ w w' (n : ℕ), n ≠ 0 → n • w ∈ Λ → n • w' ∈ Λ →
@@ -58,7 +58,7 @@ theorem existsZeroSmulEval_2 (h : SiegelAlgebraMapCondition e Λ f) {g : RingAut
     ((subIff_30 (h.pow 2) (two (z := T ![z, z']) (w := ![v, w']) hvImpl b)).1 k 0
       trivial)
 
-theorem rangeIdentity_299 (h : SiegelAlgebraMapCondition e Λ f) {Q : Type} [AddCommGroup Q]
+theorem rangeIdentity_299 (h : IsProjectiveEmbeddingWithAlgTorsion e Λ f) {Q : Type} [AddCommGroup Q]
     {L : AddSubgroup Q} (r : Q →+ E)
     (ker : ∀ a, r a ∈ Λ ↔ a ∈ L) (gEqInl : ∀ z (n : ℕ), n ≠ 0 → n • z ∈ Λ → ∃ a, r a = z)
     (den : ∀ a, ∃ n : ℕ, n ≠ 0 ∧ n • a ∈ L) (Φ : algebraicClosureInProof_2 K →* AddMonoid.End (Q ⧸ L))
@@ -162,7 +162,7 @@ theorem zIdentity_52 (h : IsSymmPosDefCondition Ω) (z : Fin g →
   exact ⟨a, by rw [hP]⟩
 
 theorem addSubgroupInProof_47 (h : AlgebraicClosureMatrixExpConstrData e Ω c ε θ) :
-    SiegelAlgebraMapCondition e (addSubgroupInProof_20 Ω) (expInProof_24 4 Ω) := by
+    IsProjectiveEmbeddingWithAlgTorsion e (addSubgroupInProof_20 Ω) (expInProof_24 4 Ω) := by
   obtain ⟨P, hP⟩ := h.sg.existsToFunMapAdd
   obtain ⟨Λ, m, k⟩ := addSubgroupIff_6 h.sg
   obtain rfl : Λ = addSubgroupInProof_20 Ω := AddSubgroup.ext fun z => by
@@ -263,7 +263,7 @@ theorem existsNumberField_5 {Ω : Matrix (Fin g) (Fin g) ℂ}
         change specInProof_4 ((σ.1 : ℂ →+* ℂ).comp (τ.1 : ℂ →+* ℂ)) ≫ P.specInProof_2 =
           specInProof_4 (σ.1 : ℂ →+* ℂ) ≫ specInProof_4 (τ.1 : ℂ →+* ℂ) ≫ P.specInProof_2
         simp [specInProof_4]) }
-  have existsCastSubmatrix (σ : subgroupRingAut_3 (e '' K)) (ν : algebraicClosureInProof_2 K) (q : ∀ z, σ.1 (e z) = e (ν.1 z)) (P) :
+  have argumentInProof_466 (σ : subgroupRingAut_3 (e '' K)) (ν : algebraicClosureInProof_2 K) (q : ∀ z, σ.1 (e z) = e (ν.1 z)) (P) :
       φ σ (io P) = io (ν • P) := AdditiveOverSpecCarrier_2.ext (by
     change specInProof_4 (σ.1 : ℂ →+* ℂ) ≫ specInProof_4 e ≫ _ =
       specInProof_4 e ≫ specInProof_4 (ν.1 : algebraicClosureInProof →+* algebraicClosureInProof) ≫ _
@@ -277,7 +277,7 @@ theorem existsNumberField_5 {Ω : Matrix (Fin g) (Fin g) ℂ}
       obtain ⟨S, hS⟩ := pIdentity_7 P
       refine ⟨S, fun σ k => ?_⟩
       obtain ⟨ν, hν⟩ := existsAlgebraicClosure e (fx σ)
-      rw [existsCastSubmatrix σ ν hν, hS ν fun z w => e.injective ((hν z).symm.trans (k z w))],
+      rw [argumentInProof_466 σ ν hν, hS ν fun z w => e.injective ((hν z).symm.trans (k z w))],
     fun σ => t.impMono_2 (fx σ)⟩
   obtain rfl : E = ε := funext fun r => e.injective ((minpolyIdentity.ex r).trans (hε r).symm)
   have overSpec (γ : algebraicClosureInProof_2 M) (σ : algebraicClosureInProof_2 K) (q : σ.1 = γ.1) (a a' : ExplicitBoundsCarrier (Fin g))
@@ -287,7 +287,7 @@ theorem existsNumberField_5 {Ω : Matrix (Fin g) (Fin g) ℂ}
     refine hΦ γ ⟨τ, ?_⟩ hτ a a' ?_
     · rintro _ ⟨z, w, rfl⟩
       rw [hτ, γ.2 z (le w)]
-    · rw [← hπ, ← hπ, existsCastSubmatrix _ σ (fun z => by rw [q]; exact hτ z), k]
+    · rw [← hπ, ← hπ, argumentInProof_466 _ σ (fun z => by rw [q]; exact hτ z), k]
   obtain ⟨m', hm⟩ := Affine.pointsGtDepGt K A
   refine ⟨M, inferInstance, ⟨θ, Φ, Ω, c, PermEquivPermPhaseData.injectiveRingHom_4 minpolyIdentity c0 lc
     ⟨max m' (max m 2), ?_⟩, minpolyIdentity⟩, π, ⟨le,
@@ -467,7 +467,7 @@ theorem existsNumberField_4 [NumberField K] (A : IrredInlCondition K) (hε : ∀
         change specInProof_4 ((σ.1 : ℂ →+* ℂ).comp (τ.1 : ℂ →+* ℂ)) ≫ P.specInProof_2 =
           specInProof_4 (σ.1 : ℂ →+* ℂ) ≫ specInProof_4 (τ.1 : ℂ →+* ℂ) ≫ P.specInProof_2
         simp [specInProof_4]) }
-  have existsCastSubmatrix (σ : subgroupRingAut_3 (e '' K)) (ν : algebraicClosureInProof_2 K) (q : ∀ z, σ.1 (e z) = e (ν.1 z)) (P) :
+  have argumentInProof_466 (σ : subgroupRingAut_3 (e '' K)) (ν : algebraicClosureInProof_2 K) (q : ∀ z, σ.1 (e z) = e (ν.1 z)) (P) :
       φ σ (io P) = io (ν • P) := AdditiveOverSpecCarrier_2.ext (by
     change specInProof_4 (σ.1 : ℂ →+* ℂ) ≫ specInProof_4 e ≫ _ =
       specInProof_4 e ≫ specInProof_4 (ν.1 : algebraicClosureInProof →+* algebraicClosureInProof) ≫ _
@@ -481,7 +481,7 @@ theorem existsNumberField_4 [NumberField K] (A : IrredInlCondition K) (hε : ∀
       obtain ⟨S, hS⟩ := pIdentity_7 P
       refine ⟨S, fun σ k => ?_⟩
       obtain ⟨ν, hν⟩ := existsAlgebraicClosure e (fx σ)
-      rw [existsCastSubmatrix σ ν hν, hS ν fun z w => e.injective ((hν z).symm.trans (k z w))],
+      rw [argumentInProof_466 σ ν hν, hS ν fun z w => e.injective ((hν z).symm.trans (k z w))],
     fun σ => t.impMono_2 (fx σ)⟩
   obtain rfl : E = ε := funext fun r => e.injective ((minpolyIdentity.ex r).trans (hε r).symm)
   have overSpec (γ : algebraicClosureInProof_2 M) (σ : algebraicClosureInProof_2 K) (q : σ.1 = γ.1) (a a' : ExplicitBoundsCarrier (Fin g))
@@ -491,7 +491,7 @@ theorem existsNumberField_4 [NumberField K] (A : IrredInlCondition K) (hε : ∀
     refine hΦ γ ⟨τ, ?_⟩ hτ a a' ?_
     · rintro _ ⟨z, w, rfl⟩
       rw [hτ, γ.2 z (le w)]
-    · rw [← hπ, ← hπ, existsCastSubmatrix _ σ (fun z => by rw [q]; exact hτ z), k]
+    · rw [← hπ, ← hπ, argumentInProof_466 _ σ (fun z => by rw [q]; exact hτ z), k]
   obtain ⟨m', hm⟩ := Affine.pointsGtDepGt K A
   refine ⟨M, inferInstance, ⟨θ, Φ, Ω, c, PermEquivPermPhaseData.injectiveRingHom_4 minpolyIdentity c0 lc
     ⟨max m' (max m 2), ?_⟩, minpolyIdentity⟩, π, le,

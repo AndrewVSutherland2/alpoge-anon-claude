@@ -10,9 +10,9 @@ open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoo
 theorem addGt_58 {B cF : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ}
     (hO : ∀ N q d t u, 2 ≤ N → 1 ≤ d → NumberFieldFinrankCondition_11 d (InrCarrier N q d) (InrCarrierCarrier_3 N q d) (explicitBounds_10 N q t + 1) (d + 1)
       (5 * primeWittVector N q d t u ^ 2) (B N q d t u) (B N q d t u))
-    (hW : ArithmeticRothCondition_11) (hP : CardMatrixCondition_4) (hD : NumberFieldMatrixCondition_10) (hF : NumberFieldFinrankCondition_140 cF) (hA : PrimeWittVectorCondition_21) :
+    (hW : PrimeVanishingRescaling) (hP : CardMatrixCondition_4) (hD : NumberFieldMatrixCondition_10) (hF : NumberFieldFinrankCondition_140 cF) (hA : PrimeWittVectorCondition_21) :
     NumberFieldFinrankCondition_217 fun N q d t u => (B N q d t u + 1) * (cF N q d t u + 1) := by
-  intro N q d t u hN F _ _ hd matrixInProof_20 hB T infinitePlaceInProof_42 submoduleZMod_2 y hy c a J hc hclImpl mulLeAdd ha2Impl differentiableOnEqExp matrixSubmoduleZMod_4 heightLeFinrank hordImpl hvol hJImpl
+  intro N q d t u hN F _ _ hd matrixInProof_20 hB T infinitePlaceInProof_42 argumentInProof_439 y hy c a J hc hclImpl mulLeAdd ha2Impl argumentInProof_397 matrixSubmoduleZMod_4 heightLeFinrank hordImpl hvol hJImpl
       hT ξ hξ hMonoIdentity_5
   by_contra hcon
   push_neg at hcon
@@ -44,7 +44,7 @@ theorem addGt_58 {B cF : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ}
     linarith only [hsum, conjInProof_4, hMulEqMulNonneg_13, hONonneg_2, hh1Impl]
   have hAnalyticOrderAtIdentity : o ≤ J := by linarith only [hsum, hMulEqMulNonneg_13, hPolynomialEqMinpoly_2, hh1Impl]
   obtain ⟨z, finiteIndexInProof_15, M, M₀, jjImpl, j₁, j₂, c', h', fd⟩ :=
-    hF N q d t u hN F hd matrixInProof_20 hB T infinitePlaceInProof_42 submoduleZMod_2 y hy c a J hc hclImpl mulLeAdd ha2Impl differentiableOnEqExp matrixSubmoduleZMod_4 heightLeFinrank hordImpl hvol
+    hF N q d t u hN F hd matrixInProof_20 hB T infinitePlaceInProof_42 argumentInProof_439 y hy c a J hc hclImpl mulLeAdd ha2Impl argumentInProof_397 matrixSubmoduleZMod_4 heightLeFinrank hordImpl hvol
         (ho ▸ hAnalyticOrderAtIdentity) hT ξ hξ hMonoIdentity_5 hcon
   rw [← ho] at fd
   have torsionPoints_3 := hO N q d t u hN hd1Impl

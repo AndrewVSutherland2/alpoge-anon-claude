@@ -12,7 +12,7 @@ open ArithmeticProofFramework.ZerosVariant
 
 open scoped NNReal BigOperators
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -41,7 +41,7 @@ theorem PairMemDomUpperData.NeZeroSubmoduleZModDigitsData.negLeNegTransLt (w : P
   have hd := w.derivationInProof.distLeCard P (a := fun _ => a) (fun _ => ha) (ϱ := 1) (fun _ m μ => by exact_mod_cast ha1Impl m μ)
     (E := fun _ => E) (E' := fun _ => E₀) (hU E hE.valuationIdentity_2) (hU E₀ distInProof_12.valuationIdentity_2) (by linarith) hτ' (fun _ => hNeInProof)
   have mkRep : ∀ F : Unit → MixedSampleSpace → ZMod ((P : ℕ) ^ n),
-      w.derivationInProof.lNeCard P n (fun _ => a) F = w.derivationInProof.coneImpl P n a (F ()) := by
+      w.derivationInProof.lNeCard P n (fun _ => a) F = w.derivationInProof.localDigitFiltration P n a (F ()) := by
     intro F
     simp only [ZeroFreeHalfPlane.PairMemDomUpperData.lNeCard, Finset.univ_unique]
     exact spanIdentity_8 _ _
@@ -51,13 +51,13 @@ theorem PairMemDomUpperData.NeZeroSubmoduleZModDigitsData.negLeNegTransLt (w : P
     gcongr
     · linarith
     · exact hh P hP
-  calc dist (w.polynomialIdentity P (J.Y X)) (w.derivationInProof.coneImpl P n a E)
-      ≤ dist (w.polynomialIdentity P (J.Y X)) (w.derivationInProof.coneImpl P n a E₀) + dist (w.derivationInProof.coneImpl P n a E₀) (w.derivationInProof.coneImpl P n a E) :=
+  calc dist (w.polynomialIdentity P (J.Y X)) (w.derivationInProof.localDigitFiltration P n a E)
+      ≤ dist (w.polynomialIdentity P (J.Y X)) (w.derivationInProof.localDigitFiltration P n a E₀) + dist (w.derivationInProof.localDigitFiltration P n a E₀) (w.derivationInProof.localDigitFiltration P n a E) :=
         dist_triangle _ _ _
     _ ≤ e + 4 * toFunToLex (2 * τ') h := by
-      rw [dist_comm (w.derivationInProof.coneImpl P n a E₀)]
+      rw [dist_comm (w.derivationInProof.localDigitFiltration P n a E₀)]
       have := hJImpl E₀ markedIdealWithBoundarySame_5
       simp only [Fintype.card_unit, Nat.cast_one, mul_one] at hd
       linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

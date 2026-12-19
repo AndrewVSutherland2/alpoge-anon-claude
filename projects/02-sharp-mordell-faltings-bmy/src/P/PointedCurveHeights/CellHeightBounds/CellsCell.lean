@@ -6,9 +6,9 @@ noncomputable section
 open scoped LaurentSeries
 open IsLocalRing
 
-namespace Arithmetic.MilnorWood.GenusImpl.CellHeightBounds
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds
 
-open Arithmetic.MilnorWood.GenusImpl NormalForms
+open Arithmetic.MilnorWood.PointedCurveNormalForms NormalForms
 
 variable {g : ℕ}
 
@@ -107,12 +107,12 @@ private theorem cellsAlgebraicClosure (cells : TopIntSmulSubData) {L : Type} [Fi
 
 private theorem existsCharZeroCharZeroOfInjective_2 (cells : TopIntSmulSubData) {S₀ : Finset ℕ} {Q : Cone.System} {co : Fin Q.N → ℕ × ℤ}
     {cell : Fin Q.r → Finset ℕ} (hg : 0 < g) (hD : DenMinpolyCondition g S₀ Q co cell) {L : Type} [Field L] [CharZero L]
-    {C : MvPolynomialPolynomialConstBallData L g} (hC : C.IsFormImpl S₀) (hspImpl : Q.LowOrbitRangeActionData (C.imLmEqReLm co)) {L' : Type} [Field L'] (ρ : L →+* L')
+    {C : MvPolynomialPolynomialConstBallData L g} (hC : C.IsNormalForm S₀) (hspImpl : Q.LowOrbitRangeActionData (C.imLmEqReLm co)) {L' : Type} [Field L'] (ρ : L →+* L')
     {S : Finset ℕ} {b : Fin (2 * g) → L'} {D : MvPolynomialPolynomialConstBallData L' g} (h : (C.map ρ).SmoothMatrixMembershipCondition S b D) :
     ∃ D' : MvPolynomialPolynomialConstBallData L g, (∃ S' b', C.SmoothMatrixMembershipCondition S' b' D') ∧ D = D'.map ρ := by
   have : CharZero L' := charZero_of_injective_ringHom ρ.injective
   obtain ⟨-, -, -, -, -, hWittVectorEqToRingHom, -⟩ := cells.rootIff.genusInProof L g C hC.1
-  have hMulEqMulLeMulOfNonnegRight_9 : (C.map ρ).IsFormImpl S₀ :=
+  have hMulEqMulLeMulOfNonnegRight_9 : (C.map ρ).IsNormalForm S₀ :=
     ⟨(hWittVectorEqToRingHom L' ρ).1, fun j w hw => by show ρ (C.c j w) = 0; rw [hC.2.1 j w hw, map_zero],
       (hWittVectorEqToRingHom L' ρ).2.2.1 hC.2.2.1, hC.2.2.2⟩
   have hDv : D.IsAdmissibleImpl := h.1.2.1
@@ -175,4 +175,4 @@ theorem cellsCell_3 : ArithmeticCondition_53 := by
     rw [← hmapImpl, arithmeticGenusEq_4, aevalIdentity_27, ValuationSubring.valuation_eq_one_iff]
     rfl
 
-end Arithmetic.MilnorWood.GenusImpl.CellHeightBounds
+end Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds

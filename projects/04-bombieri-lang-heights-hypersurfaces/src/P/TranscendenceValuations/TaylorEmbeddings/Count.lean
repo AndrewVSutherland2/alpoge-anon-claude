@@ -8,19 +8,19 @@ theorem up {F K M Γ : Type} [Field F] [AddCommGroup K] [Module F K] [AddCommGro
     [LinearOrder Γ] [WellFoundedLT Γ] (cf : Γ → M →+ K) (V : Submodule F K) [FiniteDimensional F V] (hV : ∀ γ m, cf γ m ∈ V)
     (hl : ∀ γ (f : F) m, (∀ γ' < γ, cf γ' m = 0) → cf γ (f • m) = f • cf γ m) (inj : ∀ m, (∀ γ, cf γ m = 0) → m = 0) (G : Finset Γ) :
     ∀ W : Submodule F M, (∀ m ∈ W, ∀ γ, cf γ m ≠ 0 → (∀ γ', cf γ' m ≠ 0 → γ ≤ γ') → γ ∈ G) → finrank F W ≤ G.card * finrank F V := by
-  have aevalEqZero : ∀ m γ', cf γ' m ≠ 0 → ∃ γ, cf γ m ≠ 0 ∧ ∀ γ', cf γ' m ≠ 0 → γ ≤ γ' := fun m γ' h => by
+  have argumentInProof_447 : ∀ m γ', cf γ' m ≠ 0 → ∃ γ, cf γ m ≠ 0 ∧ ∀ γ', cf γ' m ≠ 0 → γ ≤ γ' := fun m γ' h => by
     obtain ⟨a, ha, hb⟩ := wellFounded_lt.has_min {γ | cf γ m ≠ 0} ⟨γ', h⟩
     exact ⟨a, ha, fun b h' => not_lt.1 (hb b h')⟩
   refine Finset.induction_on_min G (fun W h => ?_) fun γ G hγ ih W h => ?_
   · have : W = ⊥ := (Submodule.eq_bot_iff W).2 fun m hm => inj m fun γ => by
       by_contra e
-      obtain ⟨γ, h1, h2⟩ := aevalEqZero m γ e
+      obtain ⟨γ, h1, h2⟩ := argumentInProof_447 m γ e
       exact Finset.notMem_empty _ (h m hm γ h1 h2)
     rw [this, finrank_bot]
     exact Nat.zero_le _
   · have z : ∀ m ∈ W, ∀ γ' < γ, cf γ' m = 0 := fun m hm γ' l => by
       by_contra e
-      obtain ⟨δ, h1, h2⟩ := aevalEqZero m γ' e
+      obtain ⟨δ, h1, h2⟩ := argumentInProof_447 m γ' e
       have := h2 γ' e
       rcases Finset.mem_insert.1 (h m hm δ h1 h2) with p | p
       · exact absurd l (not_lt.2 (p ▸ this))

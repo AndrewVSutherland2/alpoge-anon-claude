@@ -310,14 +310,14 @@ private lemma pEqZero_58 {g : ℕ} {p : L[X]} (hp : p.natDegree ≤ g)
 private lemma cEqZero_4 {g : ℕ} {f : PowerSeries L} (h : DegreeLeEvalCondition g f)
     (hX : PowerSeries.X ^ (g + 1) ∣ f) : f = 0 := by
   obtain ⟨W, hW, ⟨-, hc⟩, hf⟩ := h
-  by_contra rEqZero
+  by_contra argumentInProof_438
   obtain ⟨Q, hQ⟩ : X ^ W.natTrailingDegree ∣ W :=
     X_pow_dvd_iff.2 fun d hd => coeff_eq_zero_of_lt_natTrailingDegree hd
   have hq0Impl : Q.coeff 0 = W.coeff W.natTrailingDegree := by
     rw [← coeff_X_pow_mul Q W.natTrailingDegree 0, zero_add, ← hQ]
   have hk : W.coeff W.natTrailingDegree ≠ 0 := mt trailingCoeff_eq_zero.1 hW
   rw [hQ, eval₂_mul, eval₂_X_pow] at hf
-  have hQf := (mul_eq_zero.1 hf).resolve_left (pow_ne_zero _ rEqZero)
+  have hQf := (mul_eq_zero.1 hf).resolve_left (pow_ne_zero _ argumentInProof_438)
   rw [← divX_mul_X_add Q, eval₂_add, eval₂_mul, eval₂_X, eval₂_C,
     coeToPowerSeries.ringHom_apply] at hQf
   exact hk (hq0Impl ▸ pEqZero_58 (hq0Impl ▸ hc _) (by
@@ -437,7 +437,7 @@ private lemma powerSeriesDerivative_3 {g : ℕ} {f : PowerSeries L} (h : DegreeL
     rw [hidImpl]
     ring
 omit [CharZero L] in
-private lemma powBoundInProof_1701 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b ^ b ≤ G b :=
+private lemma powBoundInProof_1701 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b ^ b ≤ G b :=
   ((Nat.pow_le_pow_left (by omega) b).trans (Nat.pow_le_pow_right (by omega) (by omega))).trans
     (hG.2 b)
 

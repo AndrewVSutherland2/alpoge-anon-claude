@@ -59,7 +59,7 @@ theorem mvPolynomialAeval_39 : MvPolynomialIsHomogeneousCondition_39 := by
     rw [totalDegreeSum.rangeCoeffEqRange]
     exact ht
   have hfd := natDegree_eq_of_le_of_coeff_ne_zero (totalDegreeSum.rangeCoeffLeD p d t) hfc
-  have rEqZero : totalDegreeSum.rangeCoeff_13 p d (t : ℤ) ≠ 0 := fun h => hfc (by rw [h, coeff_zero])
+  have argumentInProof_438 : totalDegreeSum.rangeCoeff_13 p d (t : ℤ) ≠ 0 := fun h => hfc (by rw [h, coeff_zero])
   have hSquarefreeEqBy_3 : Squarefree ((totalDegreeSum.rangeCoeff_13 p d (t : ℤ)).map (Int.castRingHom ℚ)) := by
     rw [totalDegreeSum.rangeCoeffIdentity_10]
     refine totalDegreeSum.squarefreeRangeCoeff (natDegree_map_le.trans hpd) ?_ ?_
@@ -75,7 +75,7 @@ theorem mvPolynomialAeval_39 : MvPolynomialIsHomogeneousCondition_39 := by
   have hL0Impl : 0 ≤ L := (abs_nonneg _).trans (hLp 0 (Nat.zero_le _))
   have hc : ((d : ℝ) + 1) ^ (d + 1) * L ≤ expIdentity d * L :=
     mul_le_mul_of_nonneg_right (powLeExpIdentity d) hL0Impl
-  refine ⟨totalDegreeSum.rangeCoeff_13 p d t, t, htd, rEqZero, hfd,
+  refine ⟨totalDegreeSum.rangeCoeff_13 p d t, t, htd, argumentInProof_438, hfd,
     totalDegreeSum.discrNeZero hSquarefreeEqBy_3, le_trans ?_ hc, ?_⟩
   · unfold size
     rcases (totalDegreeSum.rangeCoeff_13 p d (t : ℤ)).support.eq_empty_or_nonempty with he | hNeInProof

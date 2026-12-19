@@ -7,12 +7,12 @@ namespace PureShimura.ChevalleyGroups.Jm
 open Matrix PureShimura.L
 variable {n : ℕ} {L : LieLattice n} {K : Type} [Field K] [CharZero K]
 section
-variable (u : (isKillingDistinct L K).det ≠ 0)
+variable (u : (killingMatrix L K).det ≠ 0)
 include u
-theorem rep (φ : MatrixMvPolynomialCondition n K →ₗ[K] K) : ∃ y, ∀ x, x ⬝ᵥ isKillingDistinct L K *ᵥ y = φ x := ⟨(isKillingDistinct L K)⁻¹ *ᵥ fun i => φ (Pi.single i 1), fun x => by
+theorem rep (φ : MatrixMvPolynomialCondition n K →ₗ[K] K) : ∃ y, ∀ x, x ⬝ᵥ killingMatrix L K *ᵥ y = φ x := ⟨(killingMatrix L K)⁻¹ *ᵥ fun i => φ (Pi.single i 1), fun x => by
   rw [mulVec_mulVec, mul_nonsing_inv _ u.isUnit, one_mulVec]
   exact ((congrArg φ (pi_eq_sum_univ' x)).trans (by simp only [map_sum, map_smul]; rfl)).symm⟩
-theorem mulEqZero {y : MatrixMvPolynomialCondition n K} (h : ∀ x, x ⬝ᵥ isKillingDistinct L K *ᵥ y = 0) : y = 0 :=
+theorem mulEqZero {y : MatrixMvPolynomialCondition n K} (h : ∀ x, x ⬝ᵥ killingMatrix L K *ᵥ y = 0) : y = 0 :=
   eq_zero_of_mulVec_eq_zero u (funext fun i => by simpa using h (Pi.single i 1))
 theorem subringExtEqCastHom {y : MatrixMvPolynomialCondition n K} (h : ad L K y = 0) : y = 0 := mulEqZero u fun x => by rw [traceIdentity, h, mul_zero, trace_zero]
 theorem valuationBound_6 {δ : FlipCondition n K} (d : ∀ x, ad L K (δ *ᵥ x) = δ * ad L K x - ad L K x * δ) : ∃ y, δ = ad L K y := by
@@ -35,7 +35,7 @@ theorem mulEqE_2 {e : MatrixMvPolynomialCondition n K} (h : IsNilpotent (ad L K 
   exact (isNilpotent_trace_of_isNilpotent (isNilpotentInProof_9 K (Y := ad L K (ad L K e *ᵥ y)) h (by rw [mulIdentity_3, add_sub_cancel])
     (sub_eq_zero.1 (by rw [← mulIdentity_3, z, valueEqZero])))).eq_zero
 end
-theorem lowerTriple (u : (isKillingDistinct L K).det ≠ 0) {e : MatrixMvPolynomialCondition n K} (h : IsNilpotent (ad L K e)) {s : FlipCondition n K} (hs : MvPolynomialIsHomogeneousCondition L s)
+theorem lowerTriple (u : (killingMatrix L K).det ≠ 0) {e : MatrixMvPolynomialCondition n K} (h : IsNilpotent (ad L K e)) {s : FlipCondition n K} (hs : MvPolynomialIsHomogeneousCondition L s)
     (ssImpl : Module.End.IsSemisimple (toLin' s)) (starIdentity_2 : s *ᵥ e = e) : ∃ h f, s *ᵥ f = f ∧ ad L K e *ᵥ f = h ∧ ad L K h *ᵥ e = (2 : K) • e ∧
       ad L K h *ᵥ f = -((2 : K) • f) := by
   have c : ∀ v, s *ᵥ ad L K e *ᵥ v = ad L K e *ᵥ s *ᵥ v := fun v => by rw [hs.colIdentity, starIdentity_2]
@@ -147,8 +147,8 @@ theorem lieEqIsNilpotent {g : FlipCondition n K} (hg : Lie.IsUnitCondition L g) 
     rwa [LinearMap.add_apply, LinearMap.add_apply, matrixEqMul_15, toLin'ApplyEndEq, matrixEqMul_11] at this
 
 theorem detCastDet_2 : MorGtSubringCondition := fun n L K _ _ u g hg => by
-  have e : ∀ (S : Type) [CommRing S], (isKillingDistinct L S).det = ((isKillingDistinct L ℤ).det : ℤ) := fun S _ => (Int.cast_det (isKillingDistinct L ℤ)).symm
-  have u : (isKillingDistinct L K).det ≠ 0 := by rw [e] at u ⊢; exact Int.cast_ne_zero.2 (Int.cast_ne_zero.1 u)
+  have e : ∀ (S : Type) [CommRing S], (killingMatrix L S).det = ((killingMatrix L ℤ).det : ℤ) := fun S _ => (Int.cast_det (killingMatrix L ℤ)).symm
+  have u : (killingMatrix L K).det ≠ 0 := by rw [e] at u ⊢; exact Int.cast_ne_zero.2 (Int.cast_ne_zero.1 u)
   obtain ⟨s, N, a1, a2, a3, a4Impl, ackBound_2, ackBound_3, a7⟩ := lieEqIsNilpotent hg
   obtain ⟨y, rfl⟩ := valuationBound_6 u a7
   have subIsSymm : s *ᵥ y = y := sub_eq_zero.1 (subringExtEqCastHom u (by rw [subIdentity, sub_eq_zero]; exact a1.1.mul_right_cancel ((a1.2 y).symm.trans ackBound_3)))

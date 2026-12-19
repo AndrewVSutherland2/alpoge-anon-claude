@@ -46,26 +46,26 @@ theorem subEqDeg (J : Type) [Fintype J] : ∀ S : J → A.M.Sub ι, (∀ j, A.B.
   · intro J J' _ e ih S hS
     let := Fintype.ofEquiv J' e.symm
     rw [← e.sum_comp, ← ih _ fun j => hS (e j)]
-    refine degIdentity_8 A ((Equiv.refl ι).prodCongr e) (SubmoduleSystem.GeneratedBy.productSubmodules fun j => hS (e j)) fun x => ?_
+    refine degIdentity_8 A ((Equiv.refl ι).prodCongr e) (SubmoduleSystem.GeneratedBy.pi fun j => hS (e j)) fun x => ?_
     rw [submoduleSystemIff, submoduleSystemIff]
     exact (e.forall_congr_right (q := fun j => (fun i => x (i, j)) ∈ (S j).1)).symm
   · exact fun S _ => (degEqZero_3 A _).trans Finset.sum_empty.symm
   · intro J _ ih S hS
     have hS' : ∀ j, A.B.toGaussianGeometry.IsStepGenerated (S (some j)) := fun j => hS _
-    rw [Fintype.sum_option, ← ih _ hS', ← A.dg.directSumSubmodules _ _ (hS none) (SubmoduleSystem.GeneratedBy.productSubmodules hS')]
+    rw [Fintype.sum_option, ← ih _ hS', ← A.dg.directSumSubmodules _ _ (hS none) (SubmoduleSystem.GeneratedBy.pi hS')]
     let e : ι ⊕ ι × J ≃ ι × Option J :=
       { toFun := Sum.elim (fun i => (i, none)) fun p => (p.1, some p.2)
         invFun := fun p => p.2.elim (.inl p.1) fun j => .inr (p.1, j)
         left_inv := by rintro (i | p) <;> rfl
         right_inv := by rintro ⟨i, _ | j⟩ <;> rfl }
-    refine degIdentity_8 A e (SubmoduleSystem.GeneratedBy.directSumSubmodules (hS none) (SubmoduleSystem.GeneratedBy.productSubmodules hS')) fun x => ?_
-    rw [submoduleSystemIff, directSumSubmodulesIffInl, submoduleSystemIff, Option.forall]
+    refine degIdentity_8 A e (SubmoduleSystem.GeneratedBy.directSumSubmodules (hS none) (SubmoduleSystem.GeneratedBy.pi hS')) fun x => ?_
+    rw [submoduleSystemIff, directSumIffInl, submoduleSystemIff, Option.forall]
     rfl
 
 theorem degIdentity_3 {U : ι → A.M.Sub Unit} (h : ∀ j, A.B.toGaussianGeometry.IsStepGenerated (U j)) :
     A.dg.deg (BinaryForms.piSubspace U) = ∑ j, A.dg.deg (U j) := by
   rw [← subEqDeg A ι U h]
-  refine degIdentity_8 A (Equiv.uniqueProd ι Unit) (SubmoduleSystem.GeneratedBy.productSubmodules h) fun x => ?_
+  refine degIdentity_8 A (Equiv.uniqueProd ι Unit) (SubmoduleSystem.GeneratedBy.pi h) fun x => ?_
   rw [submoduleSystemIff, BinaryForms.iffEquivIdentity]
   rfl
 
@@ -177,7 +177,7 @@ theorem fiberSumMap : SubBigOperatorsTheory.SupportMonomialCondition_3 → SubBi
     have hL2 : Real.log 2 ≤ Real.log (2 * H * (k * R)) :=
       Real.log_le_log two_pos (by nlinarith)
     have hl2Impl := Real.log_two_gt_d9
-    have differentiableOnEqExp := logBound_31 (by linarith : (0 : ℝ) ≤ k * R)
+    have argumentInProof_397 := logBound_31 (by linarith : (0 : ℝ) ≤ k * R)
     set x : ℝ := k * R
     set L := Real.log (2 * H * x)
     have h2 : x ^ 2 * Real.log 2 ≤ x ^ 2 * L := by gcongr
@@ -260,8 +260,8 @@ variable {A : SubmoduleMaskElimMaskData}
 theorem redBound (π : A.PrImpl) {ι κ : Type} [Fintype ι] [Fintype κ] (t : Matrix κ ι A.idealMvPowerSeries)
     (S : A.M.Sub κ) :
     A.B.red π (S.comap (mvPolynomialFractionRing t)) ≤ (A.B.red π S).comap (t.map π.finrankBound) := by
-  rw [← SubmoduleSystem.Sub.comapSubmoduleIff_3]
-  exact (A.B.pairMatrix π t _).trans ((A.B.red π).monotone (SubmoduleSystem.Sub.comapSubmoduleLeB _ _))
+  rw [← SubmoduleSystem.Sub.comapIff_3]
+  exact (A.B.pairMatrix π t _).trans ((A.B.red π).monotone (SubmoduleSystem.Sub.comapLeB _ _))
 
 theorem redLeLam (π : A.PrImpl) {k : ℕ} (z : Fin k → A.M.F) (R : Fin k → ℕ) :
     A.B.red π (RedDisjointEmptyLeftTheory.lam z R) ≤ RedDisjointEmptyLeftTheory.lam (fun v => A.resInProof π (z v)) R := by

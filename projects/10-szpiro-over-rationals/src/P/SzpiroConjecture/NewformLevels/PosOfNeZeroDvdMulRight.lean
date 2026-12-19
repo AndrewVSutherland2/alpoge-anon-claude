@@ -132,16 +132,16 @@ private lemma mulEqPow_50 {p K : ℕ} (hp : 0 < p) (f : CuspForm (Gamma0 (p * K)
       (((p * K : ℕ) : ℂ) * τ + 1) ^ 2 * f (upperHalfPlaneDivNatCastIm_2 p hp τ r) := by
   have mulIdentity_22 := congrFun (congrFun hmat 0) 0
   have hPermIdentity := congrFun (congrFun hmat 0) 1
-  have subNeZero := congrFun (congrFun hmat 1) 0
+  have argumentInProof_440 := congrFun (congrFun hmat 1) 0
   have e11 := congrFun (congrFun hmat 1) 1
-  simp [matrixDetFinTwo, Matrix.mul_apply, Fin.sum_univ_two] at mulIdentity_22 hPermIdentity subNeZero e11
+  simp [matrixDetFinTwo, Matrix.mul_apply, Fin.sum_univ_two] at mulIdentity_22 hPermIdentity argumentInProof_440 e11
   have hp' : (p : ℂ) ≠ 0 := by exact_mod_cast hp.ne'
   have hc : (((p * K : ℕ) : ℂ) * τ + 1) ≠ 0 := by
     rw [← denomEqAdd]; exact denom_ne_zero _ _
   have hden : ((δ 1 0 : ℤ) : ℂ) * ((τ + r) / p) + ((δ 1 1 : ℤ) : ℂ) =
       ((p * K : ℕ) : ℂ) * τ + 1 := by
     field_simp
-    have hSecondIdentity_3 : ((δ 1 0 : ℤ) : ℂ) = p * (p * K) := by exact_mod_cast subNeZero.symm
+    have hSecondIdentity_3 : ((δ 1 0 : ℤ) : ℂ) = p * (p * K) := by exact_mod_cast argumentInProof_440.symm
     have hSecondIdentity_4 : (p : ℂ) = (δ 1 0 : ℤ) * r + (δ 1 1 : ℤ) * p := by exact_mod_cast e11
     push_cast
     linear_combination τ * hSecondIdentity_3 - hSecondIdentity_4

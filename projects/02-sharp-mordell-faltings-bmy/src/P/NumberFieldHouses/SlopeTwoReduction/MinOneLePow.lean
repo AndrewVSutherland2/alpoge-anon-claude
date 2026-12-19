@@ -114,7 +114,7 @@ theorem valuePos_54 {x : 𝓞 F} (hx : x ≠ 0) (v : InfinitePlace F) : 0 < v (x
   InfinitePlace.pos_iff.2 (by exact_mod_cast hx)
 
 theorem logBound_611 {x : 𝓞 F} (hx : x ≠ 0) (v : InfinitePlace F) : Real.log (v (x : F)) ≤ varLocalHeight x :=
-  (Real.log_le_iff_le_exp (valuePos_54 hx v)).2 (Arithmetic.AllDegreesForm.BinaryForms.DataImpl.NumberFieldLogCondition_4.expBound_26 v x)
+  (Real.log_le_iff_le_exp (valuePos_54 hx v)).2 (Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates.NumberFieldLogCondition_4.expBound_26 v x)
 
 theorem ordNonneg (v : HeightOneSpectrum (𝓞 F)) : 0 ≤ eNNRealLeMetric v := by
   have hvImpl : Ideal.absNorm v.asIdeal ≠ 0 := by

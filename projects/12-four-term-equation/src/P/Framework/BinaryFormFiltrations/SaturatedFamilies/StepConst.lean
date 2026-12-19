@@ -16,14 +16,14 @@ variable {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K}
 theorem rangeStep_10.iocEqStep_2 {L : Type*} [CompleteRankLattice L] {x : L2Filtration L} (hx : (Set.range x.step).Finite) (a : ℝ) :
     ∃ ε > 0, ∀ s ∈ Set.Ioc (a - ε) a, x.step s = x.step a := by
   have fin : ((val '' Set.range x.step) \ {val (x.step a)}).Finite := (hx.image _).sdiff
-  obtain ⟨l, hl, isOpenMemTarget⟩ := (nhdsLT_basis a).eventually_iff.1
+  obtain ⟨l, hl, argumentInProof_479⟩ := (nhdsLT_basis a).eventually_iff.1
     ((x.tendstoGtStep a).eventually (fin.isClosed.isOpen_compl.mem_nhds fun h => h.2 rfl))
   refine ⟨a - l, sub_pos.2 hl, fun s hs => ?_⟩
   rcases hs.2.eq_or_lt with rfl | lt
   · rfl
   have e : val (x.step s) = val (x.step a) := by
     by_contra ne
-    exact isOpenMemTarget ⟨by simpa using hs.1, lt⟩ ⟨Set.mem_image_of_mem _ (Set.mem_range_self s), ne⟩
+    exact argumentInProof_479 ⟨by simpa using hs.1, lt⟩ ⟨Set.mem_image_of_mem _ (Set.mem_range_self s), ne⟩
   exact (RealValuedLattice.aEqB_3 (x.anti lt.le) e.le).symm
 
 private theorem aLeB_11 {a b C : ℝ} (h : ∀ δ > 0, a ≤ b + C * δ) : a ≤ b := by
@@ -69,8 +69,8 @@ theorem tendstoGtMatrix_21 (y : M.F) (hy) : Tendsto (fun s : OnePoint K => coneP
 theorem tendstoGtMatrix_10 (z : M.F) :
     ∃ r, Tendsto (fun s : OnePoint K => conePairing z (c.fiber (homogeneousCoords s))) cofinite (𝓝 r) := by
   refine cauchy_map_iff_exists_tendsto.1 (Metric.cauchy_iff.2 ⟨map_neBot, fun ε hε => ?_⟩)
-  obtain ⟨y, hy, -, isOpenMemTarget⟩ := z.rangeStrictBound_2 (ε := ε / 4 / (√(c.valEq c) + 1)) (by positivity)
-  rw [lt_div_iff₀ (by positivity)] at isOpenMemTarget
+  obtain ⟨y, hy, -, argumentInProof_479⟩ := z.rangeStrictBound_2 (ε := ε / 4 / (√(c.valEq c) + 1)) (by positivity)
+  rw [lt_div_iff₀ (by positivity)] at argumentInProof_479
   refine ⟨Metric.ball ((stepConst_2 y hy).valEq c) (ε / 2), ?_, fun u hu v hvImpl =>
     (dist_triangle_right u v _).trans_lt ((add_lt_add hu hvImpl).trans_eq (add_halves ε))⟩
   rw [mem_map]
@@ -86,17 +86,17 @@ theorem mulLeMatrix_5 {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) {z : M.F
     (hr : Tendsto (fun s : OnePoint K => conePairing z (c.fiber (homogeneousCoords s))) cofinite (𝓝 r)) (q : ℕ) :
     q * r ≤ conePairing (c.supportMemIdeal g hg q) (subInProof_42 fun _ => z) := by
   refine aLeB_11 (C := q * √(c.valEq c) + radius (c.supportMemIdeal g hg q) * √q) fun δ hδ => ?_
-  obtain ⟨y, hy, -, isOpenMemTarget⟩ := z.rangeStrictBound_2 hδ
+  obtain ⟨y, hy, -, argumentInProof_479⟩ := z.rangeStrictBound_2 hδ
   have h₁ : r - (stepConst_2 y hy).valEq c ≤ √(c.valEq c) * δ :=
     le_of_tendsto' (hr.sub (c.tendstoGtMatrix_21 y hy)) fun s =>
-      (c.matrixLeDist_9 z y s).trans (mul_le_mul_of_nonneg_left isOpenMemTarget.le (Real.sqrt_nonneg _))
+      (c.matrixLeDist_9 z y s).trans (mul_le_mul_of_nonneg_left argumentInProof_479.le (Real.sqrt_nonneg _))
   have h₂ := (constIdentityMulIdentityGt hg q).mulLeMatrix_3 (c := stepConst_2 y hy) (c' := c) (x := (stepConst_2 y hy).supportMemIdeal g hg q)
     (y := c.supportMemIdeal g hg q) (fun _ => rfl) fun _ => rfl
   rw [stepConstIdentity, matrixIdentity] at h₂
   have sum : dist (subInProof_42 fun _ : Fin q => y) (subInProof_42 fun _ => z) ≤ √q * δ := by
     rw [← Real.sqrt_sq dist_nonneg, distIdentity_61, Finset.sum_const, Finset.card_fin, nsmul_eq_mul,
       Real.sqrt_mul q.cast_nonneg, Real.sqrt_sq dist_nonneg, dist_comm]
-    exact mul_le_mul_of_nonneg_left isOpenMemTarget.le (Real.sqrt_nonneg _)
+    exact mul_le_mul_of_nonneg_left argumentInProof_479.le (Real.sqrt_nonneg _)
   have h₃ := (matrixLeDist (c.supportMemIdeal g hg q) _ _).trans (mul_le_mul_of_nonneg_left sum (valueNonneg _))
   have h₄ := mul_le_mul_of_nonneg_left h₁ (q.cast_nonneg (α := ℝ))
   linarith

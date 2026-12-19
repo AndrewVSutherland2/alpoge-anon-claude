@@ -18,14 +18,14 @@ def EtaleCoordinatesCharZeroCondition : Prop := ∀ (X : EtaleCoordinates) (g : 
   (f : μ → MvPolynomial (X.ι ⊕ Unit) ℤ), X.CardNatAbsCondition g → (∀ l, Bounded g (f l)) →
   (∀ l, aeval (Sum.elim (fun k => (X.z.val (X.w k) : F)) fun _ => x l) (f l) = 0 ∧
     aeval (Sum.elim (fun k => (X.z.val (X.w k) : F)) fun _ => x l) (pderiv (.inr ()) (f l)) ≠ 0) → card μ ≤ g →
-    ∃ (K₁ : Type) (_ : Field K₁) (_ : CharZero K₁) (_ : Algebra X.K K₁) (𝒯 : TowerConstantsImpl X.K K₁ X.s) (x' : μ → K₁)
+    ∃ (K₁ : Type) (_ : Field K₁) (_ : CharZero K₁) (_ : Algebra X.K K₁) (𝒯 : TranscendenceBasisDerivations X.K K₁ X.s) (x' : μ → K₁)
       (z : PointImpl K₁ F), ArithmeticHeightTransferCondition X 𝒯 ∧ (∀ a y, 𝒯.D a (algebraMap X.K K₁ y) = algebraMap X.K K₁ (X.D a y)) ∧
       (∀ l, AlgOfSize (G g) (algebraMap X.K K₁ ∘ X.y) (x' l) ∧ z.val (x' l) = x l) ∧
       (∀ y ∈ X.z.A, algebraMap X.K K₁ y ∈ z.A ∧ z.val (algebraMap X.K K₁ y) = X.z.val y) ∧
       ∀ e ≥ g, Exceptional (G e) (X.z.val ∘ X.y) ∨ AlgOfSizeCondition e (algebraMap X.K K₁ ∘ X.y) z
 
 def EtaleCoordinatesCharZeroCondition_2 : Prop := ∀ (X : EtaleCoordinates) (g : ℕ) (K₁ : Type) [Field K₁] [CharZero K₁] [Algebra X.K K₁]
-  (𝒯 : TowerConstantsImpl X.K K₁ X.s) (K₀ μ : Type) [Field K₀] [CharZero K₀] [Fintype μ] (ι : K₀ →+* K₁) (x : μ → K₀) (n : ℕ)
+  (𝒯 : TranscendenceBasisDerivations X.K K₁ X.s) (K₀ μ : Type) [Field K₀] [CharZero K₀] [Fintype μ] (ι : K₀ →+* K₁) (x : μ → K₀) (n : ℕ)
   (aevalEqPolynomial : Basis (Fin n) K₀ (Derivation ℚ K₀ K₀)) (B : Type) [Fintype B] (u : B → Fin n → K₀), X.CardNatAbsCondition g → ArithmeticHeightTransferCondition X 𝒯 →
   gen x = ⊤ → n + card μ + card B ≤ g → (∀ l, AlgOfSize g (algebraMap X.K K₁ ∘ X.y) (ι (x l))) →
   (∀ β i, AlgOfSize g (algebraMap X.K K₁ ∘ X.y) (ι (u β i))) →
@@ -52,8 +52,8 @@ def NumberFieldMatrixCondition_33 : Prop := ∀ (n N : ℕ) (F B Φ : Type) [Fie
     (∀ β k, InfinitePlaceFinitePlaceCondition N (u β k) (fun a => ℓ β a k) (fun φ => (f φ : F)) fun φ a => (m φ a : F)) →
     ∀ a b, infinitePlaceMult j u a b ≤ Real.log |(discr F : ℝ)| + finrank ℚ F * (n * Λ + G (n + N + card Φ))
 
-def LamIdentityAbcStatementCondition : Prop := ∀ (X : EtaleCoordinates) (g : ℕ) (J : ℝ) (K₁ : Type) [Field K₁] [CharZero K₁] [Algebra X.K K₁]
-  (𝒯 : TowerConstantsImpl X.K K₁ X.s) (K₀ μ : Type) [Field K₀] [CharZero K₀] [Fintype μ] (ι : K₀ →+* K₁) (x : μ → K₀) (n : ℕ)
+def LogJacobianBound : Prop := ∀ (X : EtaleCoordinates) (g : ℕ) (J : ℝ) (K₁ : Type) [Field K₁] [CharZero K₁] [Algebra X.K K₁]
+  (𝒯 : TranscendenceBasisDerivations X.K K₁ X.s) (K₀ μ : Type) [Field K₀] [CharZero K₀] [Fintype μ] (ι : K₀ →+* K₁) (x : μ → K₀) (n : ℕ)
   (aevalEqPolynomial : Basis (Fin n) K₀ (Derivation ℚ K₀ K₀)) (B : Type) [Fintype B] (u : B → Fin n → K₀), X.DisjointSubgroupEquivCondition G g J →
   ArithmeticHeightTransferCondition X 𝒯 → (∀ a y, 𝒯.D a (algebraMap X.K K₁ y) = algebraMap X.K K₁ (X.D a y)) → gen x = ⊤ →
   n + card μ + card B ≤ g → (∀ l, AlgOfSize g (algebraMap X.K K₁ ∘ X.y) (ι (x l))) →
@@ -102,10 +102,10 @@ def LiftCondition_43 : Prop := EtaleCoordinatesValuationCondition → Derivation
   ∀ G G₁ H G', LiftCondition_17 G G₁ H G' → SizeCalculus.ModelCondition G → DerivationValuationCondition G → (CharZeroCondition_6 G fun _ => True) → EtaleCoordinatesCardCondition G₁ H →
     EtaleCoordinatesPrimesCondition G'
 def LiftCondition_116 : Prop := NumberFieldFinitePlaceCondition_4 → AbsoluteValueMatrixCondition_2 → ∀ G G', Lift G G' → NumberFieldMatrixCondition_33 G'
-def AbcStatementTowerCondition : Prop := EtaleCoordinatesValuationCondition → ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → DerivationValuationCondition G → EtaleCoordinatesCharZeroCondition_2 G →
-  EtaleCoordinatesCharZeroCondition_3 G → EtaleCoordinatesPrimesCondition G → NumberFieldMatrixCondition_33 G → LamIdentityAbcStatementCondition G'
+def LogJacobianBoundOfLift : Prop := EtaleCoordinatesValuationCondition → ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → DerivationValuationCondition G → EtaleCoordinatesCharZeroCondition_2 G →
+  EtaleCoordinatesCharZeroCondition_3 G → EtaleCoordinatesPrimesCondition G → NumberFieldMatrixCondition_33 G → LogJacobianBound G'
 def LiftCondition_66 : Prop := EtaleCoordinatesValuationCondition → EtaleCoordinatesCondition_7 → NumberFieldMinpolyCondition → ArithmeticRelativeFormCondition_2 → ∀ G G₁ H G', LiftCondition_17 G G₁ H G' →
-  SizeCalculus.ModelCondition G → MvPolynomialCardCondition_9 G → EtaleCoordinatesCharZeroCondition G → LamIdentityAbcStatementCondition G → EtaleCoordinatesCardCondition G₁ H → MvPolynomialCardCondition_13 G'
+  SizeCalculus.ModelCondition G → MvPolynomialCardCondition_9 G → EtaleCoordinatesCharZeroCondition G → LogJacobianBound G → EtaleCoordinatesCardCondition G₁ H → MvPolynomialCardCondition_13 G'
 def LiftCondition_115 : Prop := CharZeroCondition.NumberFieldInfinitePlaceCondition_2 → ∀ G G', Lift G G' → NumberFieldQuotOfSizeCondition G → MvPolynomialCardCondition_9 G → MvPolynomialCardCondition_13 G →
   MvPolynomialCardCondition_7 G' G'
 def LiftCondition_105 : Prop := ∀ G G', Lift G G' → NumberFieldQuotOfSizeCondition G → MvPolynomialCardCondition_7 G G → MvPolynomialCardCondition_24 G'

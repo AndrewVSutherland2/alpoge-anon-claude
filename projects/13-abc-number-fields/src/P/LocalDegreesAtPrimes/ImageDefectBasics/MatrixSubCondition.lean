@@ -97,7 +97,7 @@ theorem mulIdentity_45 (R : Type) [CommRing R] (s : Matrix μ κ ℤ) (t : Matri
 theorem linearMapIdentity_2 (A : SubmoduleMaskElimMaskData) (s : Matrix μ κ ℤ) (t : Matrix κ ι ℤ) (S : A.M.Sub ι) :
     (S ⊓ SubmoduleSystem.Sub.comap (intMatrixCast A.F (s * t)) (⊥ : A.M.Sub μ)).map (intMatrixCast A.F t) =
       S.map (intMatrixCast A.F t) ⊓ SubmoduleSystem.Sub.comap (intMatrixCast A.F s) ⊥ := by
-  rw [mulIdentity_45, ← SubmoduleSystem.Sub.comapEqV, SubmoduleSystem.Sub.comapSubmoduleIdentity_2]
+  rw [mulIdentity_45, ← SubmoduleSystem.Sub.comapEqV, SubmoduleSystem.Sub.comapIdentity_2]
 
 end PrimesMatrixCondition_11
 
@@ -107,7 +107,7 @@ theorem grpOverSubmoduleSystem (grpOver : PrimesMatrixCondition_3) : PrimesMatri
   have hXY := (grpOver A ℓ t S).2.2.2
   have hK : A.B.grpOver ℓ (S.map (intMatrixCast A.F t)) ⊓ SubmoduleSystem.Sub.comap s ⊥ ⊓ (A.B.grpOver ℓ S).map t =
       (A.B.grpOver ℓ S ⊓ SubmoduleSystem.Sub.comap (s * t) ⊥).map t := by
-    rw [← SubmoduleSystem.Sub.comapEqV, SubmoduleSystem.Sub.comapSubmoduleIdentity_2, inf_right_comm, inf_eq_right.2 hXY]
+    rw [← SubmoduleSystem.Sub.comapEqV, SubmoduleSystem.Sub.comapIdentity_2, inf_right_comm, inf_eq_right.2 hXY]
   have h₁ : A.B.relGrpOver ℓ (s * t) S = A.B.relGrpOver ℓ s (S.map (intMatrixCast A.F t)) +
       (A.B.pl ℓ).T.rel ((A.B.grpOver ℓ (S.map (intMatrixCast A.F t))).map s) (((A.B.grpOver ℓ S).map t).map s) := by
     rw [NumberFieldPrimesPlaceDegData.relGrpOver, mulIdentity_45, ← SubmoduleSystem.Sub.hIdentity, ← SubmoduleSystem.Sub.hIdentity]
@@ -188,9 +188,9 @@ theorem castRingHomMatrix (grpOver : PrimesMatrixCondition_3) : PrimesMatrixCond
     simp [intMatrixCast, Matrix.mul_apply, Matrix.one_apply]
   have himgImpl : S.map (intMatrixCast A.F t) = (⊤ ⊓ S.comap (intMatrixCast A.F s)) ⊓ Sub.comap
       (intMatrixCast A.F (1 - t * s)) ⊥ := by
-    rw [comapSubmoduleIdentity_13 hc, top_inf_eq, inf_comm, e]
+    rw [comapIdentity_13 hc, top_inf_eq, inf_comm, e]
   have hEqInProof_34 : A.B.grpOver ℓ (S.map (intMatrixCast A.F t)) ≤ (A.B.grpOver ℓ S).map t := by
-    rw [himgImpl, (grpOver A ℓ (1 - t * s) _).2.2.1, A.B.grpOverIdentity, comapSubmoduleIdentity_13 h]
+    rw [himgImpl, (grpOver A ℓ (1 - t * s) _).2.2.1, A.B.grpOverIdentity, comapIdentity_13 h]
     exact le_inf inf_le_right (inf_le_left.trans inf_le_right)
   exact (A.natDegreeNeEval_2 ℓ).T.rel_eq_zero_of_le hEqInProof_34
 
@@ -322,12 +322,12 @@ theorem submoduleSystemIdentity_8 (s : Matrix μ κ ℤ) (t : Matrix κ ι ℤ) 
     S ⊓ SubmoduleSystem.Sub.comap (intMatrixCast A.F (s * t)) (⊥ : A.M.Sub μ) ⊓ SubmoduleSystem.Sub.comap (intMatrixCast A.F t)
         (⊥ : A.M.Sub κ) =
       S ⊓ SubmoduleSystem.Sub.comap (intMatrixCast A.F t) (⊥ : A.M.Sub κ) := by
-  rw [mulIdentity_45, ← SubmoduleSystem.Sub.comapEqV, inf_assoc, ← SubmoduleSystem.Sub.comapSubmoduleIdentity_3, inf_bot_eq]
+  rw [mulIdentity_45, ← SubmoduleSystem.Sub.comapEqV, inf_assoc, ← SubmoduleSystem.Sub.comapIdentity_3, inf_bot_eq]
 
 theorem submoduleSystemEqMatrix_2 (s : Matrix μ κ ℤ) (t : Matrix κ ι ℤ) (S : A.M.Sub ι) :
     (S ⊓ SubmoduleSystem.Sub.comap (intMatrixCast A.F (s * t)) (⊥ : A.M.Sub μ)).map (intMatrixCast A.F t) =
       S.map (intMatrixCast A.F t) ⊓ SubmoduleSystem.Sub.comap (intMatrixCast A.F s) (⊥ : A.M.Sub μ) := by
-  rw [mulIdentity_45, ← SubmoduleSystem.Sub.comapEqV, SubmoduleSystem.Sub.comapSubmoduleIdentity_2]
+  rw [mulIdentity_45, ← SubmoduleSystem.Sub.comapEqV, SubmoduleSystem.Sub.comapIdentity_2]
 
 theorem matrixIdentity_514 (s : Matrix μ κ ℤ) (t : Matrix κ ι ℤ) (S : A.M.Sub ι) :
     S.map (intMatrixCast A.F (s * t)) = (S.map (intMatrixCast A.F t)).map (intMatrixCast A.F s) := by

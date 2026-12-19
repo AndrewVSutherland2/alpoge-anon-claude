@@ -7,7 +7,7 @@ namespace Arithmetic.MilnorWood.TupleHeightInequality
 open AbcStatement Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives Arithmetic.CompleteVarieties.IdealSheafHeights.LiftLiftConditionCondition
 
 theorem algOfSizeLeValuation (dual : DerivationCharZeroTheory.CharZeroIntermediateFieldCondition_5) (ext : DerivationCharZeroTheory.CharZeroIntermediateFieldCondition_3)
-    (pole : CompleteVarieties.IdealSheafHeights.CharZeroMvPolynomialCondition_7) {G : ℕ → ℕ} (hG : ValuationCondition G) (bGt : SizeCalculus.ModelCondition G) (hcardToFinset : CharZeroAlgebraicIndependent G)
+    (pole : CompleteVarieties.IdealSheafHeights.CharZeroMvPolynomialCondition_7) {G : ℕ → ℕ} (hG : IsGrowthFunction G) (bGt : SizeCalculus.ModelCondition G) (hcardToFinset : CharZeroAlgebraicIndependent G)
     (alg : HeightTransferImpl.IsAlgClosedValuationSubringCondition G) (model : CharZeroIntermediateFieldCondition_4.IsAlgClosedValuationSubringCondition_2 G) {g e : ℕ} {P : Pair}
     {T : Fin P.n → Fin (P.M + 1)} (hP : AlgebraicIndependentAlgOfSize g P T) (hT : HeightBounds.ArithmeticEffectiveFormCondition P T) (he : e ≤ g) {f b : P.K}
     (hb : AlgOfSize g (P.x ∘ T) b) (hbiImpl : b ≠ 0) (O : ValuationSubring P.K) (hO : ∀ q : ℚ, (q : P.K) ∈ O)
@@ -19,20 +19,20 @@ theorem algOfSizeLeValuation (dual : DerivationCharZeroTheory.CharZeroIntermedia
   set α := algebraMap P.K (AlgebraicClosure P.K) with hα
   set g0Impl := G^[4] g with hg0
   have lv : ∀ i ≤ 4, G^[i] g ≤ g0Impl := fun i hi => powBoundInProof_6 hG g hi
-  have hgA : g0Impl ≤ G g0Impl := (hG.valuationStrictBound_2 _).le
+  have hgA : g0Impl ≤ G g0Impl := (hG.lt_apply _).le
   obtain ⟨hn, hM⟩ := dimBound hP
   have hng : g ≤ g0Impl := lv 0 (by norm_num)
   set E₀ := arithmeticInProof_169 P T hP.2.1
   have cardInProof_138 : Fintype.card E₀.τ ≤ G (G g0Impl) := by
     change Fintype.card (Fin P.n) ≤ _
     rw [Fintype.card_fin]
-    exact hn.trans (hng.trans (hgA.trans (hG.valuationStrictBound_2 _).le))
+    exact hn.trans (hng.trans (hgA.trans (hG.lt_apply _).le))
   obtain ⟨hSfinImpl, -⟩ := hcardToFinset E₀ (G (G g0Impl)) cardInProof_138
   have hcoord : ∀ c, AlgOfSize g0Impl (P.x ∘ T) (P.x (T c)) ∧ AlgOfSize g0Impl (P.x ∘ T) (P.x (T c))⁻¹ :=
     fun c => ⟨CharZeroIntermediateFieldCondition_4.TagMatrixIccData.algOfSize (algOfSize_23 bGt hP c).1 (lv 1 (by norm_num)),
       CharZeroIntermediateFieldCondition_4.TagMatrixIccData.algOfSize (algOfSize_23 bGt hP c).2 (lv 2 (by norm_num))⟩
   have hSMembership_3 : ∀ c, P.x (T c) ∈ {a : P.K | AlgOfSize (G (G g0Impl)) (P.x ∘ T) a} := fun c =>
-    CharZeroIntermediateFieldCondition_4.TagMatrixIccData.algOfSize (hcoord c).1 (hgA.trans (hG.valuationStrictBound_2 _).le)
+    CharZeroIntermediateFieldCondition_4.TagMatrixIccData.algOfSize (hcoord c).1 (hgA.trans (hG.lt_apply _).le)
   have hMvPolynomialNeZero_2 : P.matrixDet (P.x ∘ T) ≠ 0 := by
     rw [matrixDetEqProd hT]
     exact Finset.prod_ne_zero_iff.2 fun c _ => inv_ne_zero (P.x_ne _)
@@ -148,9 +148,9 @@ theorem algOfSizeLeValuation (dual : DerivationCharZeroTheory.CharZeroIntermedia
   exact O'.mul_mem _ _ hAbsurdIdentity (O'.pow_mem hIsIntegralEqBy_5 e)
 
 theorem dualPole_2 : LiftHeightTransferCondition_7 := by
-  intro dual ext pole G G' hL bGt hcardToFinset alg model s d m N X e hy he hm f hfe differentiableOnEqExp O hO
+  intro dual ext pole G G' hL bGt hcardToFinset alg model s d m N X e hy he hm f hfe argumentInProof_397 O hO
   have hG := hL.1
-  have hs : s ≤ G (G s) := hG.bLePow 2 s
+  have hs : s ≤ G (G s) := hG.le_iterate 2 s
   have h₀ : MvPolynomial.aeval (X.y ∘ Fin.succ) (1 : MvPolynomial (Fin (d + 1)) ℤ) ≠ 0 := by simp
   have hP := X.indexInProof (MvPolynomial.isHomogeneous_one _ _) h₀ (s := G (G s))
     ⟨hy.1.trans hs, fun a => CharZeroIntermediateFieldCondition_4.TagMatrixIccData.algOfSize (hy.2 a) hs⟩
@@ -170,7 +170,7 @@ theorem dualPole_2 : LiftHeightTransferCondition_7 := by
   let E : FieldCharZeroCharZeroQuotData := ⟨X.K, Fin X.n, X.τ, X.basis.1⟩
   obtain ⟨u, hu, hle⟩ := algOfSizeLeValuation dual ext pole hG bGt hcardToFinset alg model hP (X.derivationInProof_14 _ h₀) (hm.trans hs)
     (b := (e i)⁻¹) (by simpa only [X.succIdentity_7] using
-      CharZeroIntermediateFieldCondition_4.TagMatrixIccData.algOfSize (algOfSize_7 bGt E (he.2 i)) (hG.valuationStrictBound_2 _).le)
+      CharZeroIntermediateFieldCondition_4.TagMatrixIccData.algOfSize (algOfSize_7 bGt E (he.2 i)) (hG.lt_apply _).le)
     (inv_ne_zero heiImpl) O hO (f := ∑ j, c j • e j) (by
       rw [Finset.sum_mul]
       refine Submodule.sum_mem _ fun j _ => ?_
@@ -179,7 +179,7 @@ theorem dualPole_2 : LiftHeightTransferCondition_7 := by
       · simpa only [X.succIdentity_7] using algOfSizeAeval_2 hG bGt E (he.2 j) (he.2 i)
       · rw [← O.valuation_le_one_iff, map_div₀]
         exact div_le_one_of_le₀ (hi j) zero_le) hf
-    (fun O₁ h _ => by simpa only [X.pairIdentity_4, LocMeasureCondition.Le] using differentiableOnEqExp O₁ h)
+    (fun O₁ h _ => by simpa only [X.pairIdentity_4, LocMeasureCondition.Le] using argumentInProof_397 O₁ h)
   refine ⟨u, ⟨hn, fun l => ?_⟩, by simpa only [X.pairIdentity_4, LocMeasureCondition.Le] using hle⟩
   simpa only [X.succIdentity_7] using CharZeroIntermediateFieldCondition_4.TagMatrixIccData.algOfSize (hu l) (hL.le (i := 8) le_rfl (by norm_num))
 

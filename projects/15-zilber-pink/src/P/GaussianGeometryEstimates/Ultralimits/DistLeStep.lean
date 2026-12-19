@@ -46,7 +46,7 @@ theorem distLeStep_3 {a j : ℕ → ℤ} {k : ℕ → ℕ} {ϱ : ℝ≥0}
     (hm : S.InlCondition (fun i => midNatAbs (a i) (k i) (y i)) inlInProof.1)
     (hj : ∀ i, a i < j i ∧ j i ≤ a i + k i) (hk : ∀ i, |(k i : ℝ) - ϱ * S.lam i| ≤ 1)
     (tm : S.matrixInProof_24 fun i => (y i).step (j i)) :
-    dist inlInProof (ϱ • S.isAlgClosedIsLocalRing fun i => (y i).step (j i)) ≤
+    dist inlInProof (ϱ • S.representedPointOrZero fun i => (y i).step (j i)) ≤
       ϱ * √(val (S.idealInclusion fun i => (y i).step (a i)) -
         val (S.idealInclusion fun i => (y i).step (a i + k i))) := by
   have hvImpl := ((S.hyperfilterNeMul.tendstoGtAtTop_8 fun i => (y i).step (a i)).sub

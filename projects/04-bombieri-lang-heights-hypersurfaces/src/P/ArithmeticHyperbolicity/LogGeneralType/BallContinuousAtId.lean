@@ -85,11 +85,11 @@ theorem pts_4 (extInProof_5 : ConeIsCompactCondition) {n : ℕ} {C : Cone N n} {
       (∃ L < η, Chain S L (A x₀) (c • A x)) ∧ ∃ L < η, Chain S L (A x) (c • A x₀) := by
   obtain ⟨V, hV⟩ := ((extInProof_5 N n C).2.2 x₀ hx₀).2.1
   obtain ⟨χ, hEvalSubringEqZero, matrixInProof_954, hfr⟩ := ((extInProof_5 N n C).2.2 x₀ hx₀).2.2.2.1 V hV
-  have hValueEqZero_20 : χ 0 = x₀ := by simpa [spaceInProof] using congrFun matrixInProof_954 0
-  have hcov := ((extInProof_5 N n C).2.2 x₀ hx₀).2.2.2.2 χ 0 hEvalSubringEqZero hValueEqZero_20 hfr
+  have argumentInProof_422 : χ 0 = x₀ := by simpa [spaceInProof] using congrFun matrixInProof_954 0
+  have hcov := ((extInProof_5 N n C).2.2 x₀ hx₀).2.2.2.2 χ 0 hEvalSubringEqZero argumentInProof_422 hfr
   have logHeightLeFinrank : ∀ᶠ t in 𝓝 (0 : Space n), DifferentiableAt ℂ χ t ∧ χ t ∈ C.pts ∩ U := by
     filter_upwards [hEvalSubringEqZero.eventually_analyticAt, hfr,
-      hEvalSubringEqZero.continuousAt.preimage_mem_nhds (hU.mem_nhds (hValueEqZero_20 ▸ hUMembership_4))] with t h1 h2 h3
+      hEvalSubringEqZero.continuousAt.preimage_mem_nhds (hU.mem_nhds (argumentInProof_422 ▸ hUMembership_4))] with t h1 h2 h3
     exact ⟨h1.differentiableAt, h2.1, h3⟩
   obtain ⟨R, hR, hRb⟩ := Metric.eventually_nhds_iff_ball.1 logHeightLeFinrank
   have hfc : ContinuousAt (fun s : ℝ => Real.log ((1 + s) / (1 - s))) 0 := by
@@ -126,8 +126,8 @@ theorem pts_4 (extInProof_5 : ConeIsCompactCondition) {n : ℕ} {C : Cone N n} {
   refine ⟨⟨_, hlen 0 t (hd 0 hSpaceEqMemBallSelf t ht), ?_⟩, ⟨_, hlen t 0 (hd t ht 0 hSpaceEqMemBallSelf), ?_⟩⟩
   · have h1 := logInProof_96 hSMembership_2 hA hASImpl hR hRb (hsub hSpaceEqMemBallSelf) (hsub ht) one_ne_zero
       (mul_ne_zero hc (pow_ne_zero d hc'))
-    rwa [one_smul, hValueEqZero_20, ← smul_smul] at h1
+    rwa [one_smul, argumentInProof_422, ← smul_smul] at h1
   · have h1 := logInProof_96 hSMembership_2 hA hASImpl hR hRb (hsub ht) (hsub hSpaceEqMemBallSelf) (pow_ne_zero d hc') hc
-    rwa [hValueEqZero_20] at h1
+    rwa [argumentInProof_422] at h1
 
 end Arithmetic.Hyperbolic.Log.Dist0EqAbsAddLtAddOfLtOfLeTheory

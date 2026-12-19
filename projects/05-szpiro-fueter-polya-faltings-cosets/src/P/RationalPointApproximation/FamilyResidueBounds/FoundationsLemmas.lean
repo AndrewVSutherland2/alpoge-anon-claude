@@ -7,5 +7,5 @@ public import P.Framework.GaussianModels.StepRankIntegrals.ArithmeticGaussianGeo
 public import P.Framework.GaussianModels.StepRankIntegrals.SurjectiveIffValuation
 public import P.Framework.SubmoduleSystems.LatticeSystemsAndDegrees.ArakelovDegree
 public import P.Framework.SubmoduleSystems.LatticeSystemsAndDegrees.NonemptyArakelovDegree
-public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.ScalarColumnImage
+public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.LocalBoxSumDefect
 public import P.LocalDegreesAtPrimes.PrimeWeightedDegrees.ExistsAtTopFilterUpwards

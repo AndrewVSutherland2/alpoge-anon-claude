@@ -3,7 +3,7 @@ public import P.IntegralSubmoduleSystems.PrimeIdealComponents.RangeBound
 public import P.IntegralSubmoduleSystems.PrimeIdealComponents.Matrix
 public import P.Framework.GaussianModels.StepRankIntegrals.GeometryPlace
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.SaturatedFiltration
-public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.RootSharpMordellConjecture
+public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.SaturatedFiltrationOfMonotone
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.IoiLeENNReal
 
 @[expose] public section
@@ -17,7 +17,7 @@ variable {𝔽 : Type} [Field 𝔽] {M : FiniteMassSubmoduleSystem.{0} 𝔽}
 
 theorem rangeBound_64 (v : GeometryPlace (M.Sub Unit)) (ib : ClosedGrpOverSubData M v.T)
     (hib : ∀ S : M.Sub Unit, ib.grpOver S = v.realize S) {P : ℕ} (hP : P.Prime) (isIntegralInProof_181 : v.T.SubmoduleSystemSubCondition P) {K : ℕ}
-    (hK : 1 ≤ K) (x : v.T.toLatticeSystem.X) (hx : v.integralIdentity x = 0) {φ : ℝ} (hxb : v.T.BoundedDegreeImpl x.pt.1 φ)
+    (hK : 1 ≤ K) (x : v.T.toLatticeSystem.X) (hx : v.integralIdentity x = 0) {φ : ℝ} (hxb : v.T.NearUnitLattice x.pt.1 φ)
     (hφ : 2 * φ ≤ 2 ^ (K + 1)) (h : SaturatedFiltration M) (v₀ v₁ : ℤ) :
     ∑ j ∈ Finset.range (2 ^ (K - 1)), v.b (h.fiber (((v₀ + P * j : ℤ) : 𝔽), 1)) x ≤
       ∑ j ∈ Finset.range (2 ^ (K - 1)), v.b (h.fiber (((v₁ + P * j : ℤ) : 𝔽), 1)) x +
@@ -31,7 +31,7 @@ theorem rangeBound_64 (v : GeometryPlace (M.Sub Unit)) (ib : ClosedGrpOverSubDat
     (h.fin.image fun B => B.fiber p).subset (by
       rintro _ ⟨a, rfl⟩
       exact ⟨h.step a, ⟨a, rfl⟩, (hstepImpl p a).symm⟩)
-  have rEqZero : v.T.limUnderAtTop_2 (v.realize ⊥) x.pt.1 = 0 := by
+  have argumentInProof_438 : v.T.limUnderAtTop_2 (v.realize ⊥) x.pt.1 = 0 := by
     rw [GeometryPlace.subEqBot]
     exact ClosedSubmoduleSystem.subEqZero_2 hxL
   have hAlgebraMapEqAeval_2 : v.T.limUnderAtTop_2 (v.realize ⊤) x.pt.1 = 0 := by
@@ -42,7 +42,7 @@ theorem rangeBound_64 (v : GeometryPlace (M.Sub Unit)) (ib : ClosedGrpOverSubDat
     simp
   have hint : ∀ p : 𝔽 × 𝔽, MeasureTheory.Integrable fun a => v.T.limUnderAtTop_2 (v.realize ((h.fiber p).step a)) x.pt.1 :=
     fun p => by
-      have h5 := ValBotLintegralLiminfLeTheory.integrableGtStep_10 (f := fun S => v.T.limUnderAtTop_2 (v.realize S) x.pt.1) rEqZero (hfin p)
+      have h5 := ValBotLintegralLiminfLeTheory.integrableGtStep_10 (f := fun S => v.T.limUnderAtTop_2 (v.realize S) x.pt.1) argumentInProof_438 (hfin p)
       simpa [hAlgebraMapEqAeval_2] using h5
   have hbeqImpl : ∀ p : 𝔽 × 𝔽, v.b (h.fiber p) x = ∫ a, v.T.limUnderAtTop_2 (v.realize ((h.fiber p).step a)) x.pt.1 := fun p =>
     v.grpOverIdentity_2 _ (hfin p) x hx
@@ -83,7 +83,7 @@ theorem rangeBound_64 (v : GeometryPlace (M.Sub Unit)) (ib : ClosedGrpOverSubDat
 
 theorem powStrictBound_15 (v : GeometryPlace (M.Sub Unit)) (ib : ClosedGrpOverSubData M v.T)
     (hib : ∀ S : M.Sub Unit, ib.grpOver S = v.realize S) {P : ℕ} (hP : P.Prime) (isIntegralInProof_181 : v.T.SubmoduleSystemSubCondition P) {K : ℕ}
-    (hK : 1 ≤ K) (x : v.T.toLatticeSystem.X) (hx : v.integralIdentity x = 0) {φ : ℝ} (hxb : v.T.BoundedDegreeImpl x.pt.1 φ)
+    (hK : 1 ≤ K) (x : v.T.toLatticeSystem.X) (hx : v.integralIdentity x = 0) {φ : ℝ} (hxb : v.T.NearUnitLattice x.pt.1 φ)
     (hφ : 2 * φ ≤ 2 ^ (K + 1)) (h : SaturatedFiltration M) (v₀ v₁ : ℤ) :
     ∃ j₀ : ℕ, j₀ < 2 ^ (K - 1) ∧ ∃ j₁ : ℕ, j₁ < 2 ^ (K - 1) ∧
       v.b (h.fiber (((v₀ + P * j₀ : ℤ) : 𝔽), 1)) x ≤

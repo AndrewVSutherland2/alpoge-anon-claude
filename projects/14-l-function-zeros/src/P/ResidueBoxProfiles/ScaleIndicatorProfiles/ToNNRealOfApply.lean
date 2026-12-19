@@ -12,7 +12,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl
+namespace ArtinLSeries.ProductFamilyEstimates
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones
 
@@ -58,7 +58,7 @@ private theorem maxLeSub_2 (X Y D : ℝ) (hD : 0 < D) : |max X 0 / D - max (Y / 
   calc |max (X / D) 0 - max (Y / D) 0| ≤ |X / D - Y / D| := abs_max_sub_max_le_abs _ _ _
     _ = |X - Y| / D := by rw [← sub_div, abs_div, abs_of_pos hD]
 
-private theorem maxMin_17 {a b c μ ν R l ρ η : ℝ} (ha : 0 < a) (hR : 0 < R) (hρ : R ≤ ρ) (hAlgebraMapNeZero : 0 ≤ l)
+private theorem maxMin_17 {a b c μ ν R l ρ η : ℝ} (ha : 0 < a) (hR : 0 < R) (hρ : R ≤ ρ) (argumentInProof_405 : 0 ≤ l)
     (logInProof_159 : l ≤ R) (hμν : μ ≤ ν) (hν : ν - μ ≤ 2 * η * μ) (hMulBound_49 : μ ≤ 3 * a) (hη : 0 ≤ η) :
     |(3 * a * (c + R * b / 2) + max 0 (6 * min (a * b) μ - 3 * a * b - 2 * μ) * (R / 2 - l)) -
       (3 * a * (c + R * b / 2) + max 0 (6 * min (a * b) ν - 3 * a * b - 2 * ν) * (R / 2 - l))| /
@@ -91,22 +91,22 @@ private theorem maxMin_17 {a b c μ ν R l ρ η : ℝ} (ha : 0 < a) (hR : 0 < R
   have h5 := mul_nonneg (mul_nonneg hη ha.le) kInProof.le
   nlinarith
 
-theorem ofApplyMatrix_2 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) {ω : MatrixInProof} (hω : ∀ j k, ω j k ≤ 1) (i : Fin (artinLSeriesCutOutInWeight β r + 1)) (j : ℕ) {μ : ℝ}
-    (hμ : μ ∈ artinLSeries_5 (artinLSeriesCutOutInWeight_3 h)) (hμ' : μ ≤ 3 * artinLSeriesCutOutInWeight_3 h) :
-    |(indicatorMatrixZMod (artinLSeriesCutOutInWeight β r) (artinLSeriesCutOutInWeight_3 h) (ω.of_applyInProof h η) (MatrixInProof.of_applyInProof (fun j k => (r : ℝ≥0) * ω j k) h η) i j μ : ℝ) /
-        (3 * artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r) - ((matrixInProof_201 h η β r ω (fun j k => (r : ℝ≥0) * ω j k) i).of_applyInProof h η j μ : ℝ)| ≤ 10 * η := by
+theorem ofApplyMatrix_2 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) {ω : MatrixInProof} (hω : ∀ j k, ω j k ≤ 1) (i : Fin (stepCount β r + 1)) (j : ℕ) {μ : ℝ}
+    (hμ : μ ∈ tailSet (centerScale h)) (hμ' : μ ≤ 3 * centerScale h) :
+    |(indicatorMatrixZMod (stepCount β r) (centerScale h) (ω.of_applyInProof h η) (MatrixInProof.of_applyInProof (fun j k => (r : ℝ≥0) * ω j k) h η) i j μ : ℝ) /
+        (3 * centerScale h * interpDenominator β r) - ((matrixInProof_201 h η β r ω (fun j k => (r : ℝ≥0) * ω j k) i).of_applyInProof h η j μ : ℝ)| ≤ 10 * η := by
   have hh := hN.h_pos
   have hη := hN.hValuePos_2
-  have ha : 0 < artinLSeriesCutOutInWeight_3 h := by unfold artinLSeriesCutOutInWeight_3; positivity
-  have hμ0 : 0 < μ := lt_of_lt_of_le (by positivity) (show (0.76 : ℝ) * artinLSeriesCutOutInWeight_3 h ≤ μ from hμ)
+  have ha : 0 < centerScale h := by unfold centerScale; positivity
+  have hμ0 : 0 < μ := lt_of_lt_of_le (by positivity) (show (0.76 : ℝ) * centerScale h ≤ μ from hμ)
   obtain ⟨-, t2⟩ := expStrictBound_7 hh hη hμ0
   have t1 := (expStrictBound_7 hh hη hμ0).1
   have hr1 : (1 : ℝ) ≤ r := by exact_mod_cast hN.hOneLeR
-  have hR : (0 : ℝ) < artinLSeriesCutOutInWeight β r := by
+  have hR : (0 : ℝ) < stepCount β r := by
     have relIndexInProof_2 : (0 : ℝ) < 60 * (r : ℝ) / β := div_pos (by linarith) hN.hValuePos
     exact Nat.cast_pos.mpr (Nat.ceil_pos.mpr relIndexInProof_2)
-  have hρ : (artinLSeriesCutOutInWeight β r : ℝ) ≤ artinLSeriesCutOutInWeight_2 β r := by unfold artinLSeriesCutOutInWeight_2; push_cast; linarith
-  have hSMembership_4 : ((i : ℕ) : ℝ) ≤ artinLSeriesCutOutInWeight β r := by exact_mod_cast Nat.lt_succ_iff.mp i.2
+  have hρ : (stepCount β r : ℝ) ≤ interpDenominator β r := by unfold interpDenominator; push_cast; linarith
+  have hSMembership_4 : ((i : ℕ) : ℝ) ≤ stepCount β r := by exact_mod_cast Nat.lt_succ_iff.mp i.2
   have hOneBound_22 : η ≤ 1 := by linarith [hN.hLe_3, hN.hLe_12]
   have hexpImpl : Real.exp η - 1 ≤ 2 * η := by
     have := Real.abs_exp_sub_one_le (x := η) (by rw [abs_of_pos hη]; exact hOneBound_22)
@@ -126,22 +126,22 @@ theorem ofApplyMatrix_2 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) {ω : 
   exact le_trans (maxLeSub_2 _ _ _ (mul_pos (mul_pos (by norm_num) ha) (lt_of_lt_of_le hR hρ)))
     (maxMin_17 ha hR hρ (Nat.cast_nonneg _) hSMembership_4 t2 hν hμ' hη.le)
 
-def toNNRealOfApply (h η β : ℝ) (r : ℕ) (k₀ : ℤ) (i : ℕ) : ProjectiveLineCones.FinSignTypeAttributeData (artinLSeriesCutOutInWeight β r) := fun l j μ =>
-  Real.toNNReal (3 * artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r) * (PpImpl h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) l).of_applyInProof h η j μ +
-    (if j < r then (expLog_3 h η k₀).indicator (fun _ => Real.toNNReal (30 * artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r * η)) μ else 0)
+def toNNRealOfApply (h η β : ℝ) (r : ℕ) (k₀ : ℤ) (i : ℕ) : ProjectiveLineCones.FinSignTypeAttributeData (stepCount β r) := fun l j μ =>
+  Real.toNNReal (3 * centerScale h * interpDenominator β r) * (PpImpl h η β r k₀ (RampProfiles.rampMatrix r η k₀ i) l).of_applyInProof h η j μ +
+    (if j < r then (expLog_3 h η k₀).indicator (fun _ => Real.toNNReal (30 * centerScale h * interpDenominator β r * η)) μ else 0)
 
 theorem existsPolynomialMatrix (hN : PowBoundAddBoundLamSqLeData h η β r k₀) {p n : ℕ} [Fact p.Prime] {lo : ℝ} (hlo : 2 ≤ lo)
-    (hp : 3 * artinLSeriesCutOutInWeight_3 h ≤ p * lo) (hrn : r ≤ n) (hScIdentity_5 : lo ≤ h * Real.exp (k₀ * η))
+    (hp : 3 * centerScale h ≤ p * lo) (hrn : r ≤ n) (hScIdentity_5 : lo ≤ h * Real.exp (k₀ * η))
     (hIooIdentity : ∀ μ ∈ expLog_3 h η k₀, μ ∈ ArithmeticProofFramework.PrimePowerModules.windowRange p) (i : ℕ) :
-    ∃ L : PolynomialAPosMeasurableCondition p n, (L.a : ℝ) = artinLSeriesCutOutInWeight_3 h ∧ L.lo = lo ∧ L.polynomialInProof_4 = r ∧
-      L.b = (matrixInProof_86 h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i)).of_applyInProof h η ∧
-      L.c = (countablePolynomial h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i)).of_applyInProof h η ∧
+    ∃ L : PolynomialAPosMeasurableCondition p n, (L.a : ℝ) = centerScale h ∧ L.lo = lo ∧ L.polynomialInProof_4 = r ∧
+      L.b = (matrixInProof_86 h η β r k₀ (RampProfiles.rampMatrix r η k₀ i)).of_applyInProof h η ∧
+      L.c = (countablePolynomial h η β r k₀ (RampProfiles.rampMatrix r η k₀ i)).of_applyInProof h η ∧
       MeasurableSetPolynomialCondition L (expLog_3 h η k₀) ∧ ProjectiveLineCones.MeasurableConditionCondition n (toNNRealOfApply h η β r k₀ i) ∧
-      (∀ l j μ, μ ∈ artinLSeries_5 L.a → indicatorMatrixZMod (artinLSeriesCutOutInWeight β r) L.a L.b L.c l j μ ≤ toNNRealOfApply h η β r k₀ i l j μ) ∧
-      (∀ l j μ, μ ∉ artinLSeries_5 L.a → toNNRealOfApply h η β r k₀ i l j μ = toNNRealOfApply h η β r k₀ i 0 j μ) ∧
+      (∀ l j μ, μ ∈ tailSet L.a → indicatorMatrixZMod (stepCount β r) L.a L.b L.c l j μ ≤ toNNRealOfApply h η β r k₀ i l j μ) ∧
+      (∀ l j μ, μ ∉ tailSet L.a → toNNRealOfApply h η β r k₀ i l j μ = toNNRealOfApply h η β r k₀ i 0 j μ) ∧
       (∀ j μ, (L.c j μ : ℝ) ≤ 2 * r) ∧
-      (∀ j μ, μ ∉ artinLSeries_5 L.a → j < L.polynomialInProof_4 → L.c 0 μ ≠ 0 →
-        3 * L.a * ((2 * r : ℝ) + artinLSeriesCutOutInWeight β r / 2) + μ * artinLSeriesCutOutInWeight β r / 2 ≤ toNNRealOfApply h η β r k₀ i 0 j μ) := by
+      (∀ j μ, μ ∉ tailSet L.a → j < L.polynomialInProof_4 → L.c 0 μ ≠ 0 →
+        3 * L.a * ((2 * r : ℝ) + stepCount β r / 2) + μ * stepCount β r / 2 ≤ toNNRealOfApply h η β r k₀ i 0 j μ) := by
   obtain ⟨L, ha, hLogEqBy_2, hD, hb, hc, hlowImpl, hc2Impl⟩ := ToNNRealEqZeroHPosTheory.polynomialIdentity_73 hN hlo hp hrn hScIdentity_5 hIooIdentity i
   refine ⟨L, ha, hLogEqBy_2, hD, hb, hc, hlowImpl, ToNNRealEqZeroHPosTheory.toNNRealOfApply_2 hN hrn i, ?_, ?_, hc2Impl, ?_⟩
   · intro l j μ hμ
@@ -158,15 +158,15 @@ theorem existsPolynomialMatrix (hN : PowBoundAddBoundLamSqLeData h η β r k₀)
     exact ToNNRealEqZeroHPosTheory.addLeToNNReal hN i j hμ hj hc0
 
 theorem polynomialIdentity_99 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) {p n : ℕ} [Fact p.Prime] {lo : ℝ} (hlo : 2 ≤ lo)
-    (hp : 3 * artinLSeriesCutOutInWeight_3 h ≤ p * lo) (hrn : r ≤ n) (hScIdentity_5 : lo ≤ 6 / 5 * h)
+    (hp : 3 * centerScale h ≤ p * lo) (hrn : r ≤ n) (hScIdentity_5 : lo ≤ 6 / 5 * h)
     (hIooIdentity : ∀ μ, 6 / 5 * h < μ → μ ≤ 8 / 5 * h → μ ∈ ArithmeticProofFramework.PrimePowerModules.windowRange p) {ω : MatrixInProof}
     (hst : ∀ j k, (ω j k : ℝ) ≤ r * ((ω j k : ℝ) - ω (j + 1) k)) (hω : ∀ j k, ω j k ≤ 1)
     (hr : ∀ j k, r ≤ j → ω j k = 0) (hb : ∀ j k, ¬ RampProfiles.ExpCondition_6 η k → ω j k = 0) :
-    ∃ L : PolynomialAPosMeasurableCondition p n, (L.a : ℝ) = artinLSeriesCutOutInWeight_3 h ∧ L.lo = lo ∧ L.polynomialInProof_4 = r ∧ L.b = ω.of_applyInProof h η ∧
+    ∃ L : PolynomialAPosMeasurableCondition p n, (L.a : ℝ) = centerScale h ∧ L.lo = lo ∧ L.polynomialInProof_4 = r ∧ L.b = ω.of_applyInProof h η ∧
       L.c = MatrixInProof.of_applyInProof (fun j k => (r : ℝ≥0) * ω j k) h η := by
   have hh := hN.h_pos
   have hη := hN.hValuePos_2
-  have ha : 0 < artinLSeriesCutOutInWeight_3 h := by unfold artinLSeriesCutOutInWeight_3; positivity
+  have ha : 0 < centerScale h := by unfold centerScale; positivity
   have hCompletionIdentityEqUnfold : (0 : ℝ) < r := by exact_mod_cast hN.hOneLeR
   have hanti : ∀ j k, ω (j + 1) k ≤ ω j k := by
     intro j k
@@ -191,9 +191,9 @@ theorem polynomialIdentity_99 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) 
       have e2 : μ ≤ 8 / 5 * h := by linarith
       exact ⟨lt_of_le_of_lt hScIdentity_5 e1, hIooIdentity μ e1 e2⟩
     · exact absurd rfl hNeInProof
-  have hBMembershipEqLtOfLtOfLe : (0 : ℝ≥0) < ⟨artinLSeriesCutOutInWeight_3 h, ha.le⟩ :=
-    NNReal.coe_pos.mp (show (0 : ℝ) < ((⟨artinLSeriesCutOutInWeight_3 h, ha.le⟩ : ℝ≥0) : ℝ) from ha)
-  refine ⟨PolynomialAPosMeasurableCondition.mk ⟨artinLSeriesCutOutInWeight_3 h, ha.le⟩ lo r (ω.of_applyInProof h η) (MatrixInProof.of_applyInProof (fun j k => (r : ℝ≥0) * ω j k) h η)
+  have hBMembershipEqLtOfLtOfLe : (0 : ℝ≥0) < ⟨centerScale h, ha.le⟩ :=
+    NNReal.coe_pos.mp (show (0 : ℝ) < ((⟨centerScale h, ha.le⟩ : ℝ≥0) : ℝ) from ha)
+  refine ⟨PolynomialAPosMeasurableCondition.mk ⟨centerScale h, ha.le⟩ lo r (ω.of_applyInProof h η) (MatrixInProof.of_applyInProof (fun j k => (r : ℝ≥0) * ω j k) h η)
       hBMembershipEqLtOfLtOfLe hlo hp hrn ?_ ?_ ?_ ?_ ?_ ?_, rfl, rfl, rfl, rfl, rfl⟩
   · refine ⟨measurableOfApply_2 _ _ _, ⟨1, fun j μ => ?_⟩, fun j μ => ?_, fun j hj => ?_⟩
     · unfold MatrixInProof.of_applyInProof
@@ -233,4 +233,4 @@ theorem polynomialIdentity_99 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) 
       linarith [hst j (⌈Real.log (μ / h) / η⌉ - 1)]
     · simp
 
-end ArtinLSeries.CutOutInWeightImpl
+end ArtinLSeries.ProductFamilyEstimates

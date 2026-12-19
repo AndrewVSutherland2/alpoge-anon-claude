@@ -7,7 +7,7 @@ public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.AevalEqAlgebraMap
 open Filter Topology MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace Arithmetic.E.DenseGeometryEstimates.CutOutInWeightImpl
+namespace Arithmetic.E.DenseGeometryEstimates.WindowTentLift
 open ArithmeticProofFramework RadialMetricAction IsCompleteCAT0 ResidueGeometry ResidueGeometry.LevelLift
 variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} {j : ℕ} {η l η' l' : ℝ} {D : PrimeDigitModel W} {G : PrimePowerFiltrationRule W j}
 
@@ -29,7 +29,7 @@ theorem aevalIdentityIdentity_17 (hb : PrimeIcoLinearIndependentIndicator p η' 
     by_cases hS : μ ∈ K.S <;> simp [maxLeRange, hS, v₂]
   have minus : K.S.indicator primeInProof_37 μ - aevalIdentity_4 η' l' = 0 := by
     by_cases hS : μ ∈ K.S <;> simp [hS, tsub_eq_zero_of_le v₁]
-  rw [vojtaConjectureEqArithmetic h']
+  rw [card_mul_eq_hiEndNNReal_add h']
   by_cases hw : μ ∈ window η l
   · rcases lt_trichotomy i j with lt | rfl | gt
     · simp [liftDigitWeight, windowIndicator, ite_apply, hw, lt, lt.ne]
@@ -73,7 +73,7 @@ theorem finsuppSingleAevalIdentity (hu : AtTopMatrixCondition G 1 (finsuppSingle
   refine finsuppSingle_5 h hG (finsuppSingleEq i) ?_
   have e : finsuppSingle_6 {0, 1} (hiEndNNReal η' l') = finsuppSingle_6 {0, 1} (aevalIdentity_8 p l') +
       (aevalIdentity_4 η' l' : ℝ) • (Finsupp.single 0 (-1) + Finsupp.single 1 (-1)) := by
-    rw [finsuppSingleEqFinsupp zero_ne_one, finsuppSingleEqFinsupp zero_ne_one, vojtaConjectureEqArithmetic h', smul_add, add_add_add_comm]
+    rw [finsuppSingleEqFinsupp zero_ne_one, finsuppSingleEqFinsupp zero_ne_one, card_mul_eq_hiEndNNReal_add h', smul_add, add_add_add_comm]
     simp
   rw [e]
   exact (finsuppSingle_5 h hG (finsuppSingleEq i).symm hu).box h hG ((finsuppSingle_10 h hG i).smul h hG (aevalIdentity_4 η' l'))
@@ -140,7 +140,7 @@ theorem finitePlaceLeInfinitePlace (hb : PrimeIcoLinearIndependentIndicator p η
   rw [matrixIdentity_2] at b₁ b₂
   rw [matrixIdentity_2, zModSubmoduleZMod, ← hV, ← hEvalEqZero_2, matrixIdentity _ (O.embed u), matrixIdentity _ (O.embed n)]
   rw [matrixIdentity] at c₁ c₂
-  rw [vojtaConjectureEqArithmetic h', NNReal.coe_add] at c₁
+  rw [card_mul_eq_hiEndNNReal_add h', NNReal.coe_add] at c₁
   have r := (hiEndNNReal η' l').coe_nonneg
   have t := (aevalIdentity_4 η' l').coe_nonneg
   linarith [mul_le_mul_of_nonneg_left c₁ r, mul_le_mul_of_nonneg_left b₂ t, mul_le_mul_of_nonneg_left n₂ t,
@@ -222,4 +222,4 @@ theorem existsLimSig (hb : PrimeIcoLinearIndependentIndicator p η' l' primeInPr
     have h₄ := integrableOnEqIoi Φ (aevalEqRange W (aevalIdentity_4 η' l') u)
     exact (dist_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 (le_antisymm (by linarith) (sq_nonneg _)))).symm
 
-end Arithmetic.E.DenseGeometryEstimates.CutOutInWeightImpl
+end Arithmetic.E.DenseGeometryEstimates.WindowTentLift

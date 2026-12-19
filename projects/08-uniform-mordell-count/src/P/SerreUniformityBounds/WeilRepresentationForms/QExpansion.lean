@@ -56,19 +56,19 @@ end ArithmeticVariantsCondition_63
 open ArithmeticVariantsCondition_63 in
 theorem hcoeffMvPolynomial : ArithmeticVariantsCondition_63 := by
   intro hIndepGt_2 N ι _ k g σ u τ μ hN hk hcoeff
-  set rangeEqTop := elimModularForm k fun i => g i
+  set argumentInProof_499 := elimModularForm k fun i => g i
   let Φ : MvPolynomial (ι ⊕ Fin 2) ℂ →ₐ[ℂ] ℂ := MvPolynomial.aeval (qExpansionInProof k (fun i => g i) σ u (τ, μ))
-  have hA : subalgebraInProof_54 k (fun i => g i) = (MvPolynomial.aeval rangeEqTop).range :=
-    Algebra.adjoin_range_eq_range_aeval ℂ rangeEqTop
+  have hA : subalgebraInProof_54 k (fun i => g i) = (MvPolynomial.aeval argumentInProof_499).range :=
+    Algebra.adjoin_range_eq_range_aeval ℂ argumentInProof_499
   let f : MvPolynomial (ι ⊕ Fin 2) ℂ →ₐ[ℂ] subalgebraInProof_54 k (fun i => g i) :=
-    (Subalgebra.equivOfEq _ _ hA).symm.toAlgHom.comp (MvPolynomial.aeval rangeEqTop).rangeRestrict
+    (Subalgebra.equivOfEq _ _ hA).symm.toAlgHom.comp (MvPolynomial.aeval argumentInProof_499).rangeRestrict
   have hf : Function.Surjective f :=
-    (Subalgebra.equivOfEq _ _ hA).symm.surjective.comp (MvPolynomial.aeval rangeEqTop).rangeRestrict_surjective
-  have hvalImpl : ∀ P, (f P : ℍ × ℂ → ℂ) = MvPolynomial.aeval rangeEqTop P := fun P => rfl
+    (Subalgebra.equivOfEq _ _ hA).symm.surjective.comp (MvPolynomial.aeval argumentInProof_499).rangeRestrict_surjective
+  have hvalImpl : ∀ P, (f P : ℍ × ℂ → ℂ) = MvPolynomial.aeval argumentInProof_499 P := fun P => rfl
   have hkerImpl : RingHom.ker f.toRingHom ≤ RingHom.ker Φ.toRingHom := by
     intro P hP
     rw [RingHom.mem_ker] at hP ⊢
-    have h0 : MvPolynomial.aeval rangeEqTop P = 0 := by
+    have h0 : MvPolynomial.aeval argumentInProof_499 P = 0 := by
       rw [← hvalImpl]
       exact congrArg Subtype.val hP
     exact mvPolynomialEqZero_110 hIndepGt_2 (τ, μ) hN hk hcoeff h0
@@ -78,7 +78,7 @@ theorem hcoeffMvPolynomial : ArithmeticVariantsCondition_63 := by
     have he : subalgebraInProof_90 k (fun i => g i) j = f (MvPolynomial.X j) := by
       apply Subtype.ext
       rw [hvalImpl]
-      simp [subalgebraInProof_90, rangeEqTop]
+      simp [subalgebraInProof_90, argumentInProof_499]
     rw [he, AlgHom.liftOfSurjective_apply]
     simp [Φ]
   refine ⟨ψ, fun i => ?_, ?_, ?_⟩

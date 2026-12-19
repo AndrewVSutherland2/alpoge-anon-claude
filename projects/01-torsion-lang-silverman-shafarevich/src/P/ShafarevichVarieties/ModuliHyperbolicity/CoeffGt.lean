@@ -51,7 +51,7 @@ def SpanBoundArithmeticActionCondition.coeffGt (M : ModelInProof n S) : addSubmo
   map_add' _ _ := by simp only [ModelInProof.A, map_add, mul_add, Finset.sum_add_distrib]
   map_smul' _ _ := by simp only [ModelInProof.A, Derivation.map_smul, _root_.map_smul, mul_smul_comm, Finset.smul_sum, RingHom.id_apply]
 
-theorem uniformFrames : NormedAddCommGroupInnerProduct_3 → AddSubmonoidCondition → AddSubmonoidPderivCondition → AddSubmonoidIsFormCondition_4 → UniformImpl → AddSubmonoidIsHomogeneousCondition_5 → AddSubmonoidIsFormCondition → FramesImpl → AddSubmonoidCoeffCondition →
+theorem uniformFrames : NormedAddCommGroupInnerProduct_3 → AddSubmonoidCondition → AddSubmonoidPderivCondition → AddSubmonoidIsFormCondition_4 → DegreeFormsRelativelyBounded → AddSubmonoidIsHomogeneousCondition_5 → AddSubmonoidIsFormCondition → FramesImpl → AddSubmonoidCoeffCondition →
     AddSubmonoidIsFormCondition_3 → AddSubmonoidIsFormCondition_5 → AddSubmonoidMatrixCondition_3 := by
   intro toSubmoduleInProof_2 isNonarchimedeanFactorial sh mvPolynomialSubring un he polynomialMvPolynomial fr _ arrGt traceEqZero n d d2
   have d1 : 1 ≤ d := one_le_two.trans d2
@@ -64,7 +64,7 @@ theorem uniformFrames : NormedAddCommGroupInnerProduct_3 → AddSubmonoidConditi
   have : Nonempty (ConeFintypeDecEqLabelData S) := (hh F₀ f₀).nonempty
   choose! h h1 h2 using hh
   have s0 : ∀ ζ : addSubmonoidInProof n, 0 ≤ size ζ := fun ζ => Finset.sum_nonneg fun _ _ => norm_nonneg _
-  have isOpenMemTarget : ∀ F, IsFormImpl d F → ∃ K C δ : ℝ, 0 ≤ K ∧ 0 ≤ C ∧ 0 < δ ∧ ∀ ζ : addSubmonoidInProof n, ζ.IsHomogeneous d →
+  have argumentInProof_479 : ∀ F, IsFormImpl d F → ∃ K C δ : ℝ, 0 ≤ K ∧ 0 ≤ C ∧ 0 < δ ∧ ∀ ζ : addSubmonoidInProof n, ζ.IsHomogeneous d →
       (∀ u v, ‖⟪v, M.m ζ u⟫_ℂ‖ ≤ C * size ζ * valuationLeOne (h F).D (h F).D' v * valuationLeOne (h F).D (h F).D' u) ∧ (size ζ < δ → IsFormImpl d (F + ζ) ∧
         EndKahlerShiftKahlerData (h F) (h (F + ζ)) (M.P F) (M.P' F) (M.m ζ) (M.m' ζ) (M.A ζ) (M.A' ζ) (K * size ζ)) := fun F f => by
     obtain ⟨C, c, u⟩ := un n S M d F d2 (mvPolynomialSubring n S M d F d2 f)
@@ -79,11 +79,11 @@ theorem uniformFrames : NormedAddCommGroupInnerProduct_3 → AddSubmonoidConditi
     refine ⟨f', a, (b ζ).1, (h1 _ f').trans (b ζ).2.1, (h2 _ f').trans (b ζ).2.2.1, mul_nonneg k.le (s0 ζ), ((lt_div_iff₀' k).1 (l.trans_le (min_le_right _ _))).le,
       fun x => (mul_le_mul_of_nonneg_left (u ζ z x x).1 g.le).trans_eq (by ring), fun x => (mul_le_mul_of_nonneg_left (u ζ z x x).2.1 g.le).trans_eq (by ring)⟩
   choose! b hb using fun F (f : IsFormImpl d F) => (fr S).1 (h F) _ (traceEqZero n d (fun F => Module.finrank ℂ (LinearMap.range (h F).H)) d1 (fun F f => by
-    obtain ⟨K, C, δ, -, -, δ0, q⟩ := isOpenMemTarget F f
+    obtain ⟨K, C, δ, -, -, δ0, q⟩ := argumentInProof_479 F f
     exact ⟨δ, δ0, fun ζ z l => ((fr S).2 _ _ _ _ _ _ _ _ _ ((q ζ z).2 l).2).1⟩) F F₀ f f₀)
   have t := fun F f => polynomialMvPolynomial n S M d _ F (h F) (b F) d1 f (h1 F f) (hb F f)
   refine ⟨_, fun F => SpanBoundArithmeticActionCondition.matrixIdentity_5 (b F) ∘ₗ M.m.toLinearMap, fun F ξ η f => (t F f).1 ξ η, fun F ξ f z => ((t F f).2 ξ z).1, fun F ξ f z => ((t F f).2 ξ z).2, fun F f => ?_⟩
-  obtain ⟨K, C, δ, k, c, δ0, q⟩ := isOpenMemTarget F f
+  obtain ⟨K, C, δ, k, c, δ0, q⟩ := argumentInProof_479 F f
   obtain ⟨B₁, B₂, e⟩ := SpanBoundArithmeticActionCondition.starIdentity (SpanBoundArithmeticActionCondition.coeffGt M) M.m.toLinearMap (SpanBoundArithmeticActionCondition.matrixIdentity_5 (b F)) ((h F).D' * (h F).G)
   refine ⟨B₁, B₂, 20 * K ^ 3 * (1 + C), δ, by positivity, δ0, fun ζ z l => ?_⟩
   obtain ⟨f', N⟩ := (q ζ z).2 l

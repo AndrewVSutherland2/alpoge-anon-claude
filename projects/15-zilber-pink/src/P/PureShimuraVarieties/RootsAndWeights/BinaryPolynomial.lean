@@ -6,7 +6,7 @@ set_option autoImplicit false
 namespace PureShimura.LT.R
 open Matrix PureShimura.Lie LieAlgebra Finset
 
-theorem binaryPolynomial_9 : BinaryPolynomialImpl.LieLieSubalgebraCondition_2 := fun 𝔤 _ _ _ _ H r b 𝔲 ty red _ ⟨μ, ⟨m, z, a, p⟩, m0⟩ n => by
+theorem binaryPolynomial_9 : MatrixLieAlgebras.LieLieSubalgebraCondition_2 := fun 𝔤 _ _ _ _ H r b 𝔲 ty red _ ⟨μ, ⟨m, z, a, p⟩, m0⟩ n => by
   obtain ⟨κ, _, B, w, W⟩ := existsBasisSubmodule b
   obtain ⟨R, rfl, va⟩ := xIdentity_41 b B W.mulEqDiagonal_2 W.tor W.inj (fun i => W.ex (singleInProof_3 i)) (baseSuppIdentity_2 b) fun _ => W.toPIdentity
   have is : ∀ {n d : ℕ} {M : Matrix (Fin n) (Fin n) ℤ} {L g}, Is b.A M → Mᵀ = M → MatrixInProof M L g d →

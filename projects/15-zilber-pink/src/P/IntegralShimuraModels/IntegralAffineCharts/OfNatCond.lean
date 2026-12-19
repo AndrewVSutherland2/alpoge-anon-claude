@@ -52,12 +52,12 @@ theorem indicatorIdentity_2 (supportEqUpdate : MatrixLieCondition) {p : ℕ} [Fa
   have : (p : A) ^ n ∣ t n - r := by simpa [SModEq.sub_mem, Ideal.span_singleton_pow, Ideal.mem_span_singleton] using hr n
   simpa using dvd_add (d n) (by simpa using map_dvd x this : (p : v.V) ^ n ∣ t n - x r)
 
-theorem inrBound (cl : AddSubmonoidProjCondition) (supportEqUpdate : MatrixLieCondition) (mapDomainEqDegree : StdHomogeneousCondition) : IsAlgClosedIntermediateField := by
+theorem inrBound (cl : AddSubmonoidProjCondition) (supportEqUpdate : MatrixLieCondition) (argumentInProof_483 : StdHomogeneousCondition) : IsAlgClosedIntermediateField := by
   intro D C s K W l H N A p _ v V M R _ δ a ι h
   have p0 : (p : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero
   have s1 : ∀ r, ¬ (p : a.R) ∣ r → ∃ x y E, a.subringInProof_3 x y E ∧ IsUnit (x r) := fun r n => by
     obtain ⟨r₀, w, o⟩ := h.cp.2.2.1 r
-    obtain ⟨x, y, t, u⟩ := (mapDomainEqDegree D C s K W l H N A p v V M R δ).2.2.2 R (.id R) δ.grImpl r₀ fun ⟨w', e⟩ =>
+    obtain ⟨x, y, t, u⟩ := (argumentInProof_483 D C s K W l H N A p v V M R δ).2.2.2 R (.id R) δ.grImpl r₀ fun ⟨w', e⟩ =>
       n ⟨w + ι w', by rw [mul_add, ← o, e, map_mul, map_natCast, sub_add_cancel]⟩
     obtain ⟨x, rfl, -⟩ := ((cl p _ _ _ Fact.out δ.grImpl).2 _ ι h.cp).2.2.2.2.1 _ x V.pr.2.2.1
     refine ⟨x, y, _, (h.on _ _ _).2 ⟨t, rfl⟩, (residue_ne_zero_iff_isUnit _).1 ?_⟩
@@ -123,14 +123,14 @@ theorem ofNatCond_2 (de : SubmoduleAnalyticOnNhdCondition) (ez : IsNoetherianRin
   have inj := ((cl p _ _ _ Fact.out δ.grImpl).2 _ ι h.cp).1
   refine ⟨_, _, ((mulBoundInProof D C s K W l H N A p v V M R δ a ι h).2.2.1 (fun l => ⟨_, A.setoidBoundLeRflMem_2 l⟩) fun _ => rfl).1, ⟨ι.range, fun _ => ⟨_, rfl⟩,
     fun j => ⟨⟨_, (h.t j).1.symm⟩, fun c => ⟨_, (congrFun (b.hasImpl h j).1 c).symm⟩⟩, fun r => (h.cp.2.2.1 r).elim fun r₀ u =>
-      ⟨_, ⟨r₀, rfl⟩, u⟩, fun x y E w o ar finsuppStrictBound => ?_⟩, fun g u => ?_⟩
+      ⟨_, ⟨r₀, rfl⟩, u⟩, fun x y E w o ar argumentInProof_399 => ?_⟩, fun g u => ?_⟩
   · obtain ⟨t, rfl⟩ := (h.on _ _ _).1 o
-    obtain ⟨ε, e⟩ := A.constantCoeffEqAlgebraMap δ.j y _ w (t.finrankBound δ.mulMemToSubmodule.le) ar finsuppStrictBound
-    obtain ⟨ξ, x0, e'⟩ := im _ _ δ.φ ε (comapIffValuation_3 v (x.comp ι)) (CardSubMembershipCondition.etaleLam ez A δ).1 ((t.finrankBound δ.mulMemToSubmodule.le).toPIdentity (finsuppStrictBound ▸ e.self_of_nhds.1))
+    obtain ⟨ε, e⟩ := A.constantCoeffEqAlgebraMap δ.j y _ w (t.finrankBound δ.mulMemToSubmodule.le) ar argumentInProof_399
+    obtain ⟨ξ, x0, e'⟩ := im _ _ δ.φ ε (comapIffValuation_3 v (x.comp ι)) (CardSubMembershipCondition.etaleLam ez A δ).1 ((t.finrankBound δ.mulMemToSubmodule.le).toPIdentity (argumentInProof_399 ▸ e.self_of_nhds.1))
       (e.mono fun _ q => q.2.1)
     have k : ∀ z r, Function.extend ι (ξ z) (comapIffValuation_3 v x) (ι r) = ξ z r := fun z => inj.extend_apply _ _
     refine ⟨fun z => Function.extend ι (ξ z) (comapIffValuation_3 v x), fun z => δ.g.map (ξ z) * W.E δ.j (w z), fun r => ?_, by
-      beta_reduce; rw [x0, finsuppStrictBound], ?_⟩
+      beta_reduce; rw [x0, argumentInProof_399], ?_⟩
     · by_cases m : ∃ r₀, ι r₀ = r
       · obtain ⟨r₀, rfl⟩ := m
         exact (k 0 r₀).trans (DFunLike.congr_fun x0 r₀)

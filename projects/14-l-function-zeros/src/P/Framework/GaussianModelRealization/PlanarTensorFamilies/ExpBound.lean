@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.ProductSubmodules
+public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.Pi
 import P.Framework.GaussianModelRealization.PlanarTensorFamilies.Slice
 
 @[expose] public section
@@ -8,7 +8,7 @@ import P.Framework.GaussianModelRealization.PlanarTensorFamilies.Slice
 open Finset
 noncomputable section
 namespace ArithmeticProofFramework.FlatRealization.IteNeRightIffFlatTheory
-open kroneckerMapTraceEnd SumFiberwiseProdNeZeroIffTheory
+open WeightedLabelledTensor SumFiberwiseProdNeZeroIffTheory
 open Flat (Vleft)
 
 theorem expBound_135 {ι : Type} [Fintype ι] {γ : ι → ℝ} {Γ g G : ℝ} (hG : 0 < G)
@@ -25,14 +25,14 @@ theorem expBound_135 {ι : Type} [Fintype ι] {γ : ι → ℝ} {Γ g G : ℝ} (
     _ ≤ Real.exp (Γ / G) := by
         grw [hs]; rw [← Real.exp_add]; ring_nf; rfl
 
-theorem expBound_52 (F : Flat) (a : kroneckerMapTraceEnd) {M ι : Type} [DecidableEq M] [Fintype ι]
+theorem expBound_52 (F : Flat) (a : WeightedLabelledTensor) {M ι : Type} [DecidableEq M] [Fintype ι]
     (S : Finset a.V) (c : ∀ v, a.X v → M)
     (hc : ∀ x, a.T x ≠ 0 → ∀ u ∈ S, ∀ v ∈ S, c u (x u) = c v (x v)) {v₀ : a.V} (h₀ : v₀ ∈ S)
     {G : ℝ} (hG : 0 < G) (h : G ≤ Vleft fun v : S => a.y v) (e : ι → M)
     (hT : ∀ i, (fun x => if c v₀ (x v₀) = e i then a.T x else 0) ≠ 0)
     (he : Function.Injective e) :
-    ∑ i, Real.exp ((a.evalIffShift fun x => if c v₀ (x v₀) = e i then a.T x else 0).zMod_7 F / G) ≤
-      Real.exp (a.zMod_7 F / G) := by
+    ∑ i, Real.exp ((a.withTensor fun x => if c v₀ (x v₀) = e i then a.T x else 0).flatValue F / G) ≤
+      Real.exp (a.flatValue F / G) := by
   classical
   rcases isEmpty_or_nonempty ι with hι | ⟨⟨i₀⟩⟩
   · rw [univ_eq_empty, sum_empty]; positivity
@@ -45,7 +45,7 @@ theorem expBound_52 (F : Flat) (a : kroneckerMapTraceEnd) {M ι : Type} [Decidab
   · have hs := (Real.log_le_iff_le_exp (sum_pos (fun i _ => Real.exp_pos _) ⟨i₀, mem_univ _⟩)).1
       ((le_div_iff₀ hg).2 (by linarith [key.trans hp]))
     have := expBound_135 hG (by rwa [vleftIdentity]) hs
-    simp only [zMod_7, evalIffShift, add_div, Real.exp_add, ← sum_mul]
+    simp only [flatValue, withTensor, add_div, Real.exp_add, ← sum_mul]
     gcongr; exact this
   · intro z hz
     rw [sumEqSingleIteEqRightNotMem h₀]

@@ -1,4 +1,4 @@
-import P.AbcPolynomialMethod.EffectiveSubspaceTheorem.PrimeInfinitePlaceCondition
+import P.AbcPolynomialMethod.EffectiveSubspaceTheorem.StepDegreeBound
 
 noncomputable section
 namespace ExplicitBounds.SubspaceTheorem.AlgHomExtMemSupRightTheory

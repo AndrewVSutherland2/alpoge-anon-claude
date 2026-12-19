@@ -87,14 +87,14 @@ theorem unfoldSubmodule_3 : LogConditionLiftCondition_3 := by
     have hClosureMembership := P.sub hC
     have hD1 := (hΔ C hClosureMembership O hHt'sIdentity).1 _ hi1 hUnfoldSubmodule
     have hD2Impl := (hΔ C hClosureMembership O hHt'sIdentity).2 _ hi1 hUnfoldSubmodule
-    obtain ⟨u, hu, hle | ⟨π, primrecSuccPolynomial, hValueNeZero, algebraMapInProof_156⟩⟩ := (hb i).2 C hC O hHt'sIdentity
+    obtain ⟨u, hu, hle | ⟨π, primrecSuccPolynomial, argumentInProof_428, algebraMapInProof_156⟩⟩ := (hb i).2 C hC O hHt'sIdentity
     · refine ⟨u, hu, ?_⟩
       unfold submoduleInProof_4.Le at hle ⊢
       simp only [map_mul, map_pow] at hle hD1 ⊢
       exact unfoldSubmodule_3.powBoundInProof_1235 hi1 hle hD1 (by omega)
     · have hValuationDistinct_4 : π ≠ 0 := by
         rintro rfl
-        simp at hValueNeZero
+        simp at argumentInProof_428
       obtain ⟨u₀, minimalPeriodInProof, h0⟩ := (hDL n C.Y O).2.2 π hValuationDistinct_4 hHz primrecSuccPolynomial
       obtain ⟨u', hu'⟩ := (hb i).1 C hClosureMembership O hHz hHt'sIdentity
       refine ⟨u₀, minimalPeriodInProof, ?_⟩
@@ -102,7 +102,7 @@ theorem unfoldSubmodule_3 : LogConditionLiftCondition_3 := by
       have h5 := h0 u
       have h4 := algebraMapInProof_156 _ hi1 hUnfoldSubmodule
       have hx : O.valuation (π ^ (e + 2 * n * P.m + 1) * eNNReal_2 C.Y.D u) ≠ 0 :=
-        (Valuation.ne_zero_iff _).2 hValueNeZero
+        (Valuation.ne_zero_iff _).2 argumentInProof_428
       unfold submoduleInProof_4.Le at hu' h3 h5 ⊢
       simp only [map_mul, map_pow, map_inv₀, pow_one] at hu' h3 h5 h4 hx hD2Impl ⊢
       exact unfoldSubmodule_3.powBoundInProof_1955 rfl hu' hD2Impl h3 hx h4 h5

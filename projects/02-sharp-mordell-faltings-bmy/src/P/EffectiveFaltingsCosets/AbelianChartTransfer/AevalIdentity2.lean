@@ -44,24 +44,24 @@ theorem boundedDegree_51 {k : Type} [Field k] {r : ℕ} {κ : Type} {ρ : κ →
   obtain ⟨q, hq, e⟩ := hG j l
   exact ⟨q, boundedDegree h hq, e⟩
 
-theorem addBound_9 {G G' : ℕ → ℕ} (hJImpl : ClosedConditionDimCondition 1 G G') (g : ℕ) : g ≤ G g := (hJImpl.1.valuationStrictBound_2 g).le
+theorem addBound_9 {G G' : ℕ → ℕ} (hJImpl : JumpLift 1 G G') (g : ℕ) : g ≤ G g := (hJImpl.1.lt_apply g).le
 
-theorem liftLeRflLe {G G' : ℕ → ℕ} (hJImpl : ClosedConditionDimCondition 1 G G') (g : ℕ) : G (G g) ≤ G' g :=
-  (ClosedConditionDimCondition.lift (i := 0) hJImpl).le (i := 2) le_rfl (by norm_num)
+theorem liftLeRflLe {G G' : ℕ → ℕ} (hJImpl : JumpLift 1 G G') (g : ℕ) : G (G g) ≤ G' g :=
+  (JumpLift.lift (i := 0) hJImpl).le (i := 2) le_rfl (by norm_num)
 
-theorem addBound_111 {G G' : ℕ → ℕ} (hJImpl : ClosedConditionDimCondition 1 G G') (g d : ℕ) : G (G g + d) ≤ G' (g + d) := by
+theorem addBound_111 {G G' : ℕ → ℕ} (hJImpl : JumpLift 1 G G') (g d : ℕ) : G (G g + d) ≤ G' (g + d) := by
   have hG := hJImpl.1
   have h1 : G g ≤ G^[1] (g + d) := hG.1 (Nat.le_add_right g d)
   have h2 : d ≤ G^[1] (g + d) := hG.up (i := 0) (Nat.le_add_left d g) (by norm_num)
-  exact (ClosedConditionDimCondition.lift (i := 0) hJImpl).le (hG.powBoundInProof_4 (hG.add_memInProof h1 h2)) (by norm_num)
+  exact (JumpLift.lift (i := 0) hJImpl).le (hG.powBoundInProof_4 (hG.add_le_iterate_succ h1 h2)) (by norm_num)
 
-theorem addBound_362 {G G' : ℕ → ℕ} (hJImpl : ClosedConditionDimCondition 1 G G') (g d : ℕ) : d * G (G g + d) ≤ G' (g + d) := by
+theorem addBound_362 {G G' : ℕ → ℕ} (hJImpl : JumpLift 1 G G') (g d : ℕ) : d * G (G g + d) ≤ G' (g + d) := by
   have hG := hJImpl.1
   have h1 : G g ≤ G^[1] (g + d) := hG.1 (Nat.le_add_right g d)
   have h2 : d ≤ G^[1] (g + d) := hG.up (i := 0) (Nat.le_add_left d g) (by norm_num)
-  have h3 : G (G g + d) ≤ G^[3] (g + d) := hG.powBoundInProof_4 (hG.add_memInProof h1 h2)
+  have h3 : G (G g + d) ≤ G^[3] (g + d) := hG.powBoundInProof_4 (hG.add_le_iterate_succ h1 h2)
   have h4 : d ≤ G^[3] (g + d) := hG.up (i := 0) (Nat.le_add_left d g) (by norm_num)
-  exact (ClosedConditionDimCondition.lift (i := 0) hJImpl).le (hG.mulLeMax h4 h3) (by norm_num)
+  exact (JumpLift.lift (i := 0) hJImpl).le (hG.mul_le_iterate_succ h4 h3) (by norm_num)
 
 variable {K : Ground} {A : AbelianVariety K} {r : ℕ} {c : A.Charts (r + 1)}
 

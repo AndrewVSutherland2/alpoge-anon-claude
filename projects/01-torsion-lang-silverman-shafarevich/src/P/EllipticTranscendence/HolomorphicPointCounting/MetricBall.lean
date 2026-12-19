@@ -61,7 +61,7 @@ theorem ballBound_10 (μ : ℕ) (κ : ℝ) (m p : ℕ) (hκ : 1 ≤ κ) : ∃ C 
   have sigInProof_9 : ∀ a, ∃ α, P a α := fun a => by
     obtain ⟨α, z, hz, hc⟩ := hnz a
     exact ⟨α, fun h => hc (h z hz)⟩
-  obtain ⟨NumberFieldDifferentiableOnCondition, hZMembership_6, hZMembership_7, hCardEqPow_2, hZMemBall⟩ := zMembership_20 c P μ κ ρ naturalInProof_46 hρ
+  obtain ⟨argumentInProof_495, hZMembership_6, hZMembership_7, hCardEqPow_2, hZMemBall⟩ := zMembership_20 c P μ κ ρ naturalInProof_46 hρ
     (fun a α h => hBallMembership_12 a α h naturalInProof_46 (mem_ball_self (mul_pos hθ hρ))) hθ
   have hSig : (Fintype.card (Σ a, J a) : ℝ) ≤ p * m := by
     have : Fintype.card (Σ a, J a) ≤ p * m := by
@@ -70,14 +70,14 @@ theorem ballBound_10 (μ : ℕ) (κ : ℝ) (m p : ℕ) (hκ : 1 ≤ κ) : ∃ C 
         _ = Fintype.card ι * m := by simp
         _ ≤ p * m := Nat.mul_le_mul_right _ hp
     exact_mod_cast this
-  have hCardEqBy_132 : (NumberFieldDifferentiableOnCondition.card : ℝ) ≤ ZcImpl := by
+  have hCardEqBy_132 : (argumentInProof_495.card : ℝ) ≤ ZcImpl := by
     refine hCardEqPow_2.trans ?_
     rw [hZc]
     nlinarith
-  have hNeInProof : NumberFieldDifferentiableOnCondition.Nonempty := ⟨naturalInProof_46, hZMembership_6⟩
-  choose isOpenMemTarget hNormEqBy_25 hNormBound_6 using fun u : ℂ => NumberFieldDifferentiableOnCondition.exists_min_image (fun z => ‖u - z‖) hNeInProof
-  have hdd : ∀ u ∈ ball naturalInProof_46 (θ * ρ / 2), u ∉ NumberFieldDifferentiableOnCondition →
-      0 < ‖u - isOpenMemTarget u‖ ∧ ‖u - isOpenMemTarget u‖ < θ * ρ / 2 := by
+  have hNeInProof : argumentInProof_495.Nonempty := ⟨naturalInProof_46, hZMembership_6⟩
+  choose argumentInProof_479 hNormEqBy_25 hNormBound_6 using fun u : ℂ => argumentInProof_495.exists_min_image (fun z => ‖u - z‖) hNeInProof
+  have hdd : ∀ u ∈ ball naturalInProof_46 (θ * ρ / 2), u ∉ argumentInProof_495 →
+      0 < ‖u - argumentInProof_479 u‖ ∧ ‖u - argumentInProof_479 u‖ < θ * ρ / 2 := by
     intro u hu hZImpl
     refine ⟨norm_pos_iff.2 (sub_ne_zero.2 fun h => hZImpl (h ▸ hNormEqBy_25 u)), ?_⟩
     refine lt_of_le_of_lt (hNormBound_6 u naturalInProof_46 hZMembership_6) ?_
@@ -95,29 +95,29 @@ theorem ballBound_10 (μ : ℕ) (κ : ℝ) (m p : ℕ) (hκ : 1 ≤ κ) : ∃ C 
   let Nf : Fin (μ + 1) → ℤ := fun l => ((l : ℕ) : ℤ)
   have hEvalEqNorm : Function.Injective Nf := fun x y h => Fin.ext (Nat.cast_injective (R := ℤ) h)
   let bbImpl : ℂ → ∀ a, Fin (μ + 1) → ℝ := fun ζ a l => ‖sigInProof_2 (c a) (P a) l ζ‖
-  let TwoFamGenSymData : ℂ → Prop := fun u => ∀ a, ValuationCondition (bbImpl (isOpenMemTarget u) a) Nf L (Real.log ‖u - isOpenMemTarget u‖)
-  let Flat : Set ℂ := {u | u ∈ ball naturalInProof_46 (θ * ρ / 2) ∧ u ∉ NumberFieldDifferentiableOnCondition ∧ 4 * κ * ‖u - isOpenMemTarget u‖ ≤ η * ρ ∧ TwoFamGenSymData u}
+  let TwoFamGenSymData : ℂ → Prop := fun u => ∀ a, ValuationCondition (bbImpl (argumentInProof_479 u) a) Nf L (Real.log ‖u - argumentInProof_479 u‖)
+  let Flat : Set ℂ := {u | u ∈ ball naturalInProof_46 (θ * ρ / 2) ∧ u ∉ argumentInProof_495 ∧ 4 * κ * ‖u - argumentInProof_479 u‖ ≤ η * ρ ∧ TwoFamGenSymData u}
   let Shell : Set ℂ :=
-    {u | u ∈ ball naturalInProof_46 (θ * ρ / 2) ∧ u ∉ NumberFieldDifferentiableOnCondition ∧ ¬ (4 * κ * ‖u - isOpenMemTarget u‖ ≤ η * ρ ∧ TwoFamGenSymData u)}
-  have hcov : ball naturalInProof_46 (θ * ρ / 2) ⊆ ((↑NumberFieldDifferentiableOnCondition : Set ℂ) ∪ Flat) ∪ Shell := by
+    {u | u ∈ ball naturalInProof_46 (θ * ρ / 2) ∧ u ∉ argumentInProof_495 ∧ ¬ (4 * κ * ‖u - argumentInProof_479 u‖ ≤ η * ρ ∧ TwoFamGenSymData u)}
+  have hcov : ball naturalInProof_46 (θ * ρ / 2) ⊆ ((↑argumentInProof_495 : Set ℂ) ∪ Flat) ∪ Shell := by
     intro u hu
-    by_cases hZImpl : u ∈ NumberFieldDifferentiableOnCondition
+    by_cases hZImpl : u ∈ argumentInProof_495
     · exact Or.inl (Or.inl hZImpl)
-    by_cases hF : 4 * κ * ‖u - isOpenMemTarget u‖ ≤ η * ρ ∧ TwoFamGenSymData u
+    by_cases hF : 4 * κ * ‖u - argumentInProof_479 u‖ ≤ η * ρ ∧ TwoFamGenSymData u
     · exact Or.inl (Or.inr ⟨hu, hZImpl, hF.1, hF.2⟩)
     · exact Or.inr ⟨hu, hZImpl, hF⟩
-  have matrixInProof_81 : MvPolynomialSubmoduleSubgroupData c r η (↑NumberFieldDifferentiableOnCondition : Set ℂ) ZcImpl := by
-    refine cardEquivFin_3 c r η (K := NumberFieldDifferentiableOnCondition) (fun x => {x.1}) ?_ ?_ fun x => Or.inr Set.subsingleton_singleton
+  have matrixInProof_81 : MvPolynomialSubmoduleSubgroupData c r η (↑argumentInProof_495 : Set ℂ) ZcImpl := by
+    refine cardEquivFin_3 c r η (K := argumentInProof_495) (fun x => {x.1}) ?_ ?_ fun x => Or.inr Set.subsingleton_singleton
     · rw [Fintype.card_coe]
       exact hCardEqBy_132
     · intro u hu
       exact Set.mem_iUnion.2 ⟨⟨u, hu⟩, rfl⟩
   let kf : ℂ → ι → Fin (μ + 1) := fun u a =>
-    if h : ValuationCondition (bbImpl (isOpenMemTarget u) a) Nf L (Real.log ‖u - isOpenMemTarget u‖) then Classical.choose h else 0
+    if h : ValuationCondition (bbImpl (argumentInProof_479 u) a) Nf L (Real.log ‖u - argumentInProof_479 u‖) then Classical.choose h else 0
   have hflatImpl : ∀ u ∈ Flat, ∀ a,
-      ‖c a u - (u - isOpenMemTarget u) ^ (kf u a : ℕ) • sigInProof_2 (c a) (P a) (kf u a) (isOpenMemTarget u)‖ ≤
-        η * (‖sigInProof_2 (c a) (P a) (kf u a) (isOpenMemTarget u)‖ * ‖u - isOpenMemTarget u‖ ^ (kf u a : ℕ)) ∧
-      0 < ‖sigInProof_2 (c a) (P a) (kf u a) (isOpenMemTarget u)‖ := by
+      ‖c a u - (u - argumentInProof_479 u) ^ (kf u a : ℕ) • sigInProof_2 (c a) (P a) (kf u a) (argumentInProof_479 u)‖ ≤
+        η * (‖sigInProof_2 (c a) (P a) (kf u a) (argumentInProof_479 u)‖ * ‖u - argumentInProof_479 u‖ ^ (kf u a : ℕ)) ∧
+      0 < ‖sigInProof_2 (c a) (P a) (kf u a) (argumentInProof_479 u)‖ := by
     rintro u ⟨hu, hZImpl, hNormLeMul_2, hG⟩ a
     obtain ⟨hd0Impl, hFinrankIdentity_4⟩ := hdd u hu hZImpl
     have hg := hG a
@@ -125,35 +125,35 @@ theorem ballBound_10 (μ : ℕ) (κ : ℝ) (m p : ℕ) (hκ : 1 ≤ κ) : ∃ C 
     have hspec := Classical.choose_spec hg
     rw [← hk] at hspec
     have hdom : ∀ l : Fin (μ + 1), l ≠ kf u a →
-        L * ‖sigInProof_2 (c a) (P a) l (isOpenMemTarget u)‖ * ‖u - isOpenMemTarget u‖ ^ (l : ℕ) ≤
-          ‖sigInProof_2 (c a) (P a) (kf u a) (isOpenMemTarget u)‖ * ‖u - isOpenMemTarget u‖ ^ (kf u a : ℕ) := by
+        L * ‖sigInProof_2 (c a) (P a) l (argumentInProof_479 u)‖ * ‖u - argumentInProof_479 u‖ ^ (l : ℕ) ≤
+          ‖sigInProof_2 (c a) (P a) (kf u a) (argumentInProof_479 u)‖ * ‖u - argumentInProof_479 u‖ ^ (kf u a : ℕ) := by
       intro l hl
       have := hspec l hl
       simp only [bbImpl, Nf, expEqPow_5 _ hd0Impl] at this
       exact this
     have valuationAlgebraMap_5 := hZMembership_7 _ (hNormEqBy_25 u)
-    have hNormBound_5 : ‖u - isOpenMemTarget u‖ ≤ ρ / 2 := by nlinarith
-    refine ⟨normBoundInProof_65 (c a) (P a) μ κ ρ L η (isOpenMemTarget u) u (kf u a) hρ hη hL1Impl hLμ hd0Impl hNormBound_5 hNormLeMul_2 hκ
-      (fun α hP => hBallMembership_12 a α hP (isOpenMemTarget u) valuationAlgebraMap_5)
+    have hNormBound_5 : ‖u - argumentInProof_479 u‖ ≤ ρ / 2 := by nlinarith
+    refine ⟨normBoundInProof_65 (c a) (P a) μ κ ρ L η (argumentInProof_479 u) u (kf u a) hρ hη hL1Impl hLμ hd0Impl hNormBound_5 hNormLeMul_2 hκ
+      (fun α hP => hBallMembership_12 a α hP (argumentInProof_479 u) valuationAlgebraMap_5)
       (fun α hP => hzeroImpl a α hP u (hsub3 (hBallEqBallSubsetBall_4 hu))) hdom, ?_⟩
     obtain ⟨α, hP⟩ := sigInProof_9 a
-    obtain ⟨-, -, analyticAtInProof, hAlgebraMapNeZero, hne0, -⟩ := hBallMembership_12 a α hP (isOpenMemTarget u) valuationAlgebraMap_5
-    have hT0Impl : 0 < ‖sigInProof_2 (c a) (P a) analyticAtInProof (isOpenMemTarget u)‖ := by
+    obtain ⟨-, -, analyticAtInProof, argumentInProof_405, hne0, -⟩ := hBallMembership_12 a α hP (argumentInProof_479 u) valuationAlgebraMap_5
+    have hT0Impl : 0 < ‖sigInProof_2 (c a) (P a) analyticAtInProof (argumentInProof_479 u)‖ := by
       refine norm_pos_iff.2 fun h => hne0 ?_
-      rw [← sigIdentity_6 (c a) (P a) analyticAtInProof (isOpenMemTarget u) α hP, h]
+      rw [← sigIdentity_6 (c a) (P a) analyticAtInProof (argumentInProof_479 u) α hP, h]
       rfl
-    by_cases hlk : (⟨analyticAtInProof, Nat.lt_succ_of_le hAlgebraMapNeZero⟩ : Fin (μ + 1)) = kf u a
+    by_cases hlk : (⟨analyticAtInProof, Nat.lt_succ_of_le argumentInProof_405⟩ : Fin (μ + 1)) = kf u a
     · rw [← hlk]
       exact hT0Impl
     · have h2 := hdom _ hlk
       simp only at h2
-      have h1 : 0 < L * ‖sigInProof_2 (c a) (P a) analyticAtInProof (isOpenMemTarget u)‖ * ‖u - isOpenMemTarget u‖ ^ analyticAtInProof := by positivity
+      have h1 : 0 < L * ‖sigInProof_2 (c a) (P a) analyticAtInProof (argumentInProof_479 u)‖ * ‖u - argumentInProof_479 u‖ ^ analyticAtInProof := by positivity
       by_contra hT
-      have : ‖sigInProof_2 (c a) (P a) (kf u a) (isOpenMemTarget u)‖ = 0 := le_antisymm (not_lt.1 hT) (norm_nonneg _)
+      have : ‖sigInProof_2 (c a) (P a) (kf u a) (argumentInProof_479 u)‖ = 0 := le_antisymm (not_lt.1 hT) (norm_nonneg _)
       rw [this, zero_mul] at h2
       linarith
   have cF : MvPolynomialSubmoduleSubgroupData c r η Flat (ZcImpl * CutOutInWeightContainsSpecial * 1) := by
-    refine cardSigmaCardFin c r η Flat (fun u => (isOpenMemTarget u, kf u)) (NumberFieldDifferentiableOnCondition ×ˢ Finset.univ) _ 1
+    refine cardSigmaCardFin c r η Flat (fun u => (argumentInProof_479 u, kf u)) (argumentInProof_495 ×ˢ Finset.univ) _ 1
       (fun u _ => Finset.mem_product.2 ⟨hNormEqBy_25 u, Finset.mem_univ _⟩) ?_ zero_le_one ?_
     · rw [Finset.card_product, Finset.card_univ, Fintype.card_fun, Fintype.card_fin, Nat.cast_mul]
       apply mul_le_mul hCardEqBy_132 _ (by positivity) (by linarith)
@@ -162,7 +162,7 @@ theorem ballBound_10 (μ : ℕ) (κ : ℝ) (m p : ℕ) (hκ : 1 ≤ κ) : ∃ C 
       exact pow_le_pow_right₀ (by linarith) hp
     rintro ⟨ζ, k⟩ _
     apply memIUnion_2
-    rcases Set.eq_empty_or_nonempty {u | u ∈ Flat ∧ (isOpenMemTarget u, kf u) = (ζ, k)} with he | ⟨u1, hu1, hEqEmptyOrNonemptyFlat⟩
+    rcases Set.eq_empty_or_nonempty {u | u ∈ Flat ∧ (argumentInProof_479 u, kf u) = (ζ, k)} with he | ⟨u1, hu1, hEqEmptyOrNonemptyFlat⟩
     · right
       rw [he]
       exact Set.subsingleton_empty
@@ -227,21 +227,21 @@ theorem ballBound_10 (μ : ℕ) (κ : ℝ) (m p : ℕ) (hκ : 1 ≤ κ) : ∃ C 
     show ((expSymElim ∪ Finset.univ.biUnion (finiteSet_10 ζ)).card : ℝ) ≤ Bc * X
     rw [hBc]
     nlinarith
-  let dualInProof_2 : ℂ → ℂ × ℤ := fun u => (isOpenMemTarget u, ⌊Real.log ‖u - isOpenMemTarget u‖ / Real.log 2⌋)
+  let dualInProof_2 : ℂ → ℂ × ℤ := fun u => (argumentInProof_479 u, ⌊Real.log ‖u - argumentInProof_479 u‖ / Real.log 2⌋)
   have cS : MvPolynomialSubmoduleSubgroupData c r η Shell (ZcImpl * (Bc * X) * (100 / sig μ ^ 2 * R2Impl)) := by
-    refine cardSigmaCardFin c r η Shell dualInProof_2 (NumberFieldDifferentiableOnCondition.biUnion fun ζ => (univBiUnion_5 ζ).image fun n => (ζ, n)) _ _ ?_ ?_
+    refine cardSigmaCardFin c r η Shell dualInProof_2 (argumentInProof_495.biUnion fun ζ => (univBiUnion_5 ζ).image fun n => (ζ, n)) _ _ ?_ ?_
       (by positivity) ?_
     · rintro u ⟨hu, hZImpl, hnot⟩
       obtain ⟨hd0Impl, hFinrankIdentity_4⟩ := hdd u hu hZImpl
-      refine Finset.mem_biUnion.2 ⟨isOpenMemTarget u, hNormEqBy_25 u, Finset.mem_image.2 ⟨_, ?_, rfl⟩⟩
-      by_cases hA : 4 * κ * ‖u - isOpenMemTarget u‖ ≤ η * ρ
+      refine Finset.mem_biUnion.2 ⟨argumentInProof_479 u, hNormEqBy_25 u, Finset.mem_image.2 ⟨_, ?_, rfl⟩⟩
+      by_cases hA : 4 * κ * ‖u - argumentInProof_479 u‖ ≤ η * ρ
       · have hG : ¬ TwoFamGenSymData u := fun hG => hnot ⟨hA, hG⟩
         simp only [TwoFamGenSymData, not_forall] at hG
         obtain ⟨a, ha⟩ := hG
-        obtain ⟨j, hj⟩ := hcen (isOpenMemTarget u) a _ ha
+        obtain ⟨j, hj⟩ := hcen (argumentInProof_479 u) a _ ha
         rw [abs_lt] at hj
         exact Finset.mem_union_right _ (Finset.mem_biUnion.2 ⟨(a, j), Finset.mem_univ _,
-          cardInProof_153 (isOpenMemTarget u) (a, j) _ (by linarith) (by linarith)⟩)
+          cardInProof_153 (argumentInProof_479 u) (a, j) _ (by linarith) (by linarith)⟩)
       · replace hA := not_le.1 hA
         have hValueNonneg_22 : 0 < κ := by linarith
         refine Finset.mem_union_left _ (hIdealEqMemNonZeroDivisorsOfNeZero _ ?_ ?_)
@@ -249,22 +249,22 @@ theorem ballBound_10 (μ : ℕ) (κ : ℝ) (m p : ℕ) (hκ : 1 ≤ κ) : ∃ C 
           rw [div_le_iff₀ (by positivity)]
           linarith
         · exact Real.log_le_log hd0Impl hFinrankIdentity_4.le
-    · have h1 : (NumberFieldDifferentiableOnCondition.biUnion fun ζ => (univBiUnion_5 ζ).image fun n => (ζ, n)).card ≤
-          ∑ ζ ∈ NumberFieldDifferentiableOnCondition, (univBiUnion_5 ζ).card :=
+    · have h1 : (argumentInProof_495.biUnion fun ζ => (univBiUnion_5 ζ).image fun n => (ζ, n)).card ≤
+          ∑ ζ ∈ argumentInProof_495, (univBiUnion_5 ζ).card :=
         Finset.card_biUnion_le.trans (Finset.sum_le_sum fun ζ _ => Finset.card_image_le)
-      have h2 : ((NumberFieldDifferentiableOnCondition.biUnion fun ζ => (univBiUnion_5 ζ).image fun n => (ζ, n)).card : ℝ) ≤
-          ∑ ζ ∈ NumberFieldDifferentiableOnCondition, ((univBiUnion_5 ζ).card : ℝ) := by exact_mod_cast h1
+      have h2 : ((argumentInProof_495.biUnion fun ζ => (univBiUnion_5 ζ).image fun n => (ζ, n)).card : ℝ) ≤
+          ∑ ζ ∈ argumentInProof_495, ((univBiUnion_5 ζ).card : ℝ) := by exact_mod_cast h1
       refine h2.trans ((Finset.sum_le_sum fun ζ _ => hCardEqBy_122 ζ).trans ?_)
       rw [Finset.sum_const, nsmul_eq_mul]
       exact mul_le_mul_of_nonneg_right hCardEqBy_132 (by positivity)
     · rintro ⟨ζ, ν⟩ _
-      refine sigInProof_5 c P μ κ ρ r η (Real.exp (ν * Real.log 2)) naturalInProof_46 ζ NumberFieldDifferentiableOnCondition isOpenMemTarget _ hρ hθ hAevalIdentityBound hr
+      refine sigInProof_5 c P μ κ ρ r η (Real.exp (ν * Real.log 2)) naturalInProof_46 ζ argumentInProof_495 argumentInProof_479 _ hρ hθ hAevalIdentityBound hr
         hr4 hη (Real.exp_pos _) hBallMembership_12 hzeroImpl sigInProof_9 hZMemBall hNormBound_6 ?_
       rintro u ⟨⟨hu, hZImpl, -⟩, huf⟩
       simp only [dualInProof_2, Prod.mk.injEq] at huf
       obtain ⟨hd0Impl, hFinrankIdentity_4⟩ := hdd u hu hZImpl
-      have h1 := Int.floor_le (Real.log ‖u - isOpenMemTarget u‖ / Real.log 2)
-      have h2 := Int.lt_floor_add_one (Real.log ‖u - isOpenMemTarget u‖ / Real.log 2)
+      have h1 := Int.floor_le (Real.log ‖u - argumentInProof_479 u‖ / Real.log 2)
+      have h2 := Int.lt_floor_add_one (Real.log ‖u - argumentInProof_479 u‖ / Real.log 2)
       rw [huf.2] at h1 h2
       rw [huf.1] at h1 h2 hd0Impl hFinrankIdentity_4
       rw [le_div_iff₀ hLogIdentity_3] at h1

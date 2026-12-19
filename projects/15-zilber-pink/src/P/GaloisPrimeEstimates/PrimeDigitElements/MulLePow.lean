@@ -26,7 +26,7 @@ theorem notNonemptyIffEqEmptySumEmptyLe (sc : UltrafilterTendstoAtTopRepData) : 
 
 theorem logLe_3 (sc : UltrafilterTendstoAtTopRepData) : (sc.n : ℝ) ≤ sc.T := by
   have hY := (notNonemptyIffEqEmptySumEmptyLe sc).2
-  have differentiableOnEqExp : 1 ≤ Real.log sc.Y := by
+  have argumentInProof_397 : 1 ≤ Real.log sc.Y := by
     rw [Real.le_log_iff_exp_le (by linarith)]
     have := Real.exp_one_lt_d9
     linarith

@@ -126,7 +126,7 @@ theorem haveIPos : ModelConditionCondition_12 := by
   have hgf : ∀ i, ContinuousOnPtsCondition b (V.v i) f := fun i => (hf (V.v i)).2 ⟨i, rfl⟩
   have hvf : ∀ i, V.v i f = 1 := fun i => ((hIMembership L Ω F b hb (V.v i) f).2 (hgf i)).1
   have hnc : ∀ i (l : L), V.red i f ≠ algebraMap L (S.K i) l := fun i => ((hK.algebraicIndependentIdentity i f).1 (hgf i)).2
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     intro h
     exact hCK.tNeAlgebraMap 0 (by simp [h])
   have hfi : GroundBasisCondition b V.v f⁻¹ := by
@@ -146,11 +146,11 @@ theorem haveIPos : ModelConditionCondition_12 := by
   have hkeyImpl : ∀ (n : ℕ) (a : F), a ∈ pImpl Ω (wittVectorPlace_2 n f) → (∀ i, V.v i a ≤ 1) →
       a ∈ V.A Ω f ∧ ∀ β : S.endInProof, β.2.oneLeFinrank ((n : ℤ) * min 0 (β.2.valuationIdentity (V.red β.1 f))) (V.red β.1 a) := by
     intro n a ha hva
-    have ha' := (placeIff_12 hC rEqZero n a).1 ha
+    have ha' := (placeIff_12 hC argumentInProof_438 n a).1 ha
     have hA : a ∈ V.A Ω f := by
       refine ⟨fun x hx => ?_, hva⟩
       rcases hx with h | h
-      · exact absurd h rEqZero
+      · exact absurd h argumentInProof_438
       · have h' := ha' x
         rwa [min_eq_left h, mul_zero] at h'
     refine ⟨hA, fun β => ?_⟩
@@ -171,15 +171,15 @@ theorem haveIPos : ModelConditionCondition_12 := by
           · right
             have hxf : x.valuationIdentity f ≤ 0 := by
               rcases hx with h | h
-              · exact absurd (inv_eq_zero.1 h) rEqZero
-              · rw [x.orderIdentity hC.unfoldVAdd rEqZero] at h
+              · exact absurd (inv_eq_zero.1 h) argumentInProof_438
+              · rw [x.orderIdentity hC.unfoldVAdd argumentInProof_438] at h
                 omega
             have hxa := ha' x
             rw [min_eq_right hxf] at hxa
             rcases hxa with h | h
             · exact absurd h h0
-            · rw [hC.unfoldVAdd Ω F x a _ h0 (pow_ne_zero _ (inv_ne_zero rEqZero)),
-                x.orderIdentity_3 hC.unfoldVAdd (inv_ne_zero rEqZero), x.orderIdentity hC.unfoldVAdd rEqZero]
+            · rw [hC.unfoldVAdd Ω F x a _ h0 (pow_ne_zero _ (inv_ne_zero argumentInProof_438)),
+                x.orderIdentity_3 hC.unfoldVAdd (inv_ne_zero argumentInProof_438), x.orderIdentity hC.unfoldVAdd argumentInProof_438]
               linarith
         · rw [map_mul, map_pow, hviImpl i, one_pow, mul_one]
           exact hva i
@@ -211,7 +211,7 @@ theorem haveIPos : ModelConditionCondition_12 := by
     intro n hn
     have hg' : (2 * genusImpl Ω F : ℤ) ≤ n := by exact_mod_cast hn
     have hn0Impl : (0 : ℤ) ≤ n := by positivity
-    rw [hC.ratFunc_10 Ω F _ (by rw [mulIdentity_993 hC rEqZero]; nlinarith), mulIdentity_993 hC rEqZero]
+    rw [hC.ratFunc_10 Ω F _ (by rw [mulIdentity_993 hC argumentInProof_438]; nlinarith), mulIdentity_993 hC argumentInProof_438]
   have hmainImpl : ∀ n : ℕ, n₀ ≤ n → ∃ U : Submodule L (∀ i, S.K i), Module.Finite L U ∧
       (∀ q, q ∈ U ↔ (∀ β : S.endInProof, β.2.oneLeFinrank (n * min 0 (β.2.valuationIdentity (V.red β.1 f))) (q β.1)) ∧
         ∀ β ∈ B, β.2.val (q β.1) = (π β).2.val (q (π β).1)) ∧

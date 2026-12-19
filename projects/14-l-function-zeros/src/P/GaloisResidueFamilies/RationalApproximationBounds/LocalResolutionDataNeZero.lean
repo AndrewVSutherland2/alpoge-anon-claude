@@ -19,7 +19,7 @@ noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
 namespace ArtinLSeries.LocalResolutionData.SumRangeSubAbsSubLeTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ArtinLSeries.LocalImpl.ZeroEmodSubEmodTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ArtinLSeries.ResidueTowers.ZeroEmodSubEmodTheory
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -49,12 +49,12 @@ theorem icoLeSqrt (E : LocalResolutionData L) {σ : ℕ → ℝ} {r m q : ℕ} [
     (hσ : Antitone σ) (hr : ∀ j, r ≤ j → σ j = 0) (hq : IntegralIdentityLogCondition E.w E.sc m q) :
     radius (E.icoInProof σ r X) ≤ σ 0 * Real.sqrt E.sc.T := by
   unfold LocalResolutionData.icoInProof
-  refine (ZeroFreeHalfPlane.Field.QuantitativeImpl.SumMapToListSqrtMulTheory.spanLeCard_3 E.w _ _).trans ?_
+  refine (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.SumMapToListSqrtMulTheory.spanLeCard_3 E.w _ _).trans ?_
   have h1 : ∀ j ∈ Finset.range r, radius ((σ j - σ (j + 1)).toNNReal • entropyFiltration E.w.W (E.finrankBound (j + 1) X)) ≤
       ((σ j - σ (j + 1)).toNNReal : ℝ) * Real.sqrt E.sc.T := by
     intro j _
     rw [ArithmeticProofFramework.RadialMetricAction.valuationIdentity_3]
-    exact mul_le_mul_of_nonneg_left (ZeroFreeHalfPlane.Field.QuantitativeImpl.CardEqNatCardCardAutEqFinrankTheory.sqrtBound_7 E.w hX
+    exact mul_le_mul_of_nonneg_left (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.CardEqNatCardCardAutEqFinrankTheory.sqrtBound_7 E.w hX
       (fun x => expIdentity_2 (E.w.linearIndependentMemSubmodule 1) (E.P ^ (j + 1)) (lieLeNorm (E.w.linearIndependentMemSubmodule 1) x)) hq.2) (by positivity)
   refine (Finset.sum_le_sum h1).trans ?_
   rw [← Finset.sum_mul]
@@ -120,7 +120,7 @@ theorem localResolutionDataNeZero_13 : ∀ k : ℕ, ∃ c : ℕ, ∀ E : LocalRe
   have filterInProof_54 : 0 < E.g.β := by linarith
   have hBaseIdentity_4 : 1 ≤ E.g.β * E.sc.T := by nlinarith
   have extInProof : E.g.β * E.sc.T ≤ (E.g.β * E.sc.T) ^ E.matrixInProof_11 := le_self_pow₀ hBaseIdentity_4 (by omega)
-  have hU2Impl : E.sc.T ^ 40 ≤ (E.g.β * E.sc.T) ^ E.matrixInProof_11 :=
+  have argumentInProof_197 : E.sc.T ^ 40 ≤ (E.g.β * E.sc.T) ^ E.matrixInProof_11 :=
     (pow_le_pow_right₀ coefficientNormInProof (by omega : 40 ≤ E.matrixInProof_11)).trans (pow_le_pow_left₀ hT0Impl.le (by nlinarith) _)
   have hMatrixEqBy_32 : (E.g.β * E.sc.T) ^ E.matrixInProof_11 ≤ (E.Υ : ℝ) := by
     have h1 : (1 : ℝ) ≤ (E.g.β * E.sc.T) ^ E.matrixInProof_11 := one_le_pow₀ hBaseIdentity_4
@@ -135,7 +135,7 @@ theorem localResolutionDataNeZero_13 : ∀ k : ℕ, ∃ c : ℕ, ∀ E : LocalRe
     calc (E.Υ : ℝ)⁻¹ ≤ (2 * E.g.β)⁻¹ := inv_anti₀ (by positivity) hMulIdentity_490
       _ = E.g.β⁻¹ / 2 := by ring
       _ ≤ E.sc.τ / 2 := by linarith
-  have hPowEqInvAnti_6 : (E.Υ : ℝ)⁻¹ ≤ (E.sc.T ^ 40)⁻¹ := inv_anti₀ (by positivity) (hU2Impl.trans hMatrixEqBy_32)
+  have hPowEqInvAnti_6 : (E.Υ : ℝ)⁻¹ ≤ (E.sc.T ^ 40)⁻¹ := inv_anti₀ (by positivity) (argumentInProof_197.trans hMatrixEqBy_32)
   have hLtOfLtOfLeIdentity_6 : (0 : ℝ) ≤ (E.Υ : ℝ)⁻¹ := by positivity
   have hPowEqPowLePowRight_11 : (E.Υ : ℝ)⁻¹ ≤ 1 / 2 := by
     have hOrderBound : (2 : ℝ) ≤ E.sc.T ^ 40 := by
@@ -169,8 +169,8 @@ theorem localResolutionDataNeZero_13 : ∀ k : ℕ, ∃ c : ℕ, ∀ E : LocalRe
       show dist _ 0 ≤ dist _ z' + dist z' 0
       exact dist_triangle _ _ _
     linarith
-  have hn0Impl : E.S.surjectiveIffValuation.integralIdentity (E.S.isUnitIffEval (E.icoInProof σ r X)) = 0 := ZeroFreeHalfPlane.Field.QuantitativeImpl.LeTopExfalsoTheory.integralIdentityEqZero_2 E.S.surjectiveIffValuation _
-  have hCoeffNeMapZero : E.S.surjectiveIffValuation.integralIdentity (E.S.isUnitIffEval (E.icoInProof σ r X')) = 0 := ZeroFreeHalfPlane.Field.QuantitativeImpl.LeTopExfalsoTheory.integralIdentityEqZero_2 E.S.surjectiveIffValuation _
+  have hn0Impl : E.S.surjectiveIffValuation.integralIdentity (E.S.isUnitIffEval (E.icoInProof σ r X)) = 0 := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.LeTopExfalsoTheory.integralIdentityEqZero_2 E.S.surjectiveIffValuation _
+  have hCoeffNeMapZero : E.S.surjectiveIffValuation.integralIdentity (E.S.isUnitIffEval (E.icoInProof σ r X')) = 0 := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.LeTopExfalsoTheory.integralIdentityEqZero_2 E.S.surjectiveIffValuation _
   have hL := E.S.surjectiveIffValuation.distSubSelf (E.ℛ.fractionRingAlgebraMap a q X) (E.ℛ.fractionRingAlgebraMap a q' X') hn0Impl
   have hR := E.S.surjectiveIffValuation.distH0 (E.ℛ.fractionRingAlgebraMap a q' X') hn0Impl hCoeffNeMapZero
   have hsMem : dist (E.S.isUnitIffEval (E.icoInProof σ r X)) L2Point.o ≤ E.g.β * E.Z * E.sc.T := by
@@ -191,9 +191,9 @@ theorem localResolutionDataNeZero_13 : ∀ k : ℕ, ∃ c : ℕ, ∀ E : LocalRe
       _ ≤ E.sc.T * E.sc.T := mul_le_mul hZLePow hZLePow hZ0.le hT0Impl.le
       _ = E.sc.T ^ 2 := by ring
       _ ≤ E.sc.T ^ 20 := pow_le_pow_right₀ coefficientNormInProof (by norm_num)
-  have hf := ZeroFreeHalfPlane.Field.QuantitativeImpl.AbsLeOfSqLeSqScTheory.powBoundInProof_178 hT hLtOfLtOfLeIdentity_6 hPowEqInvAnti_6
+  have hf := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.AbsLeOfSqLeSqScTheory.powBoundInProof_178 hT hLtOfLtOfLeIdentity_6 hPowEqInvAnti_6
   have hdn : dist (E.S.isUnitIffEval (E.icoInProof σ r X)) (E.S.isUnitIffEval (E.icoInProof σ r X')) ≤ E.g.β * E.Z * (4 * (E.sc.T ^ 10)⁻¹) := by
-    refine (ZeroFreeHalfPlane.Field.QuantitativeImpl.LeTopExfalsoTheory.distBound_26 E.S.surjectiveIffValuation _ _).trans
+    refine (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.LeTopExfalsoTheory.distBound_26 E.S.surjectiveIffValuation _ _).trans
       ((distLeMul_103 E hX hX' hσ hRevIdentity hpr hPowEqPowLePowRight_11 hF).trans ?_)
     have h0 : 0 ≤ 2 * binEntropyBound (E.Υ : ℝ)⁻¹ (E.sc.T ^ 20) := by unfold binEntropyBound; positivity
     calc σ 0 * (2 * binEntropyBound (E.Υ : ℝ)⁻¹ (E.sc.T ^ 20)) ≤ (E.g.β * E.Z) * (2 * (2 * (E.sc.T ^ 10)⁻¹)) :=

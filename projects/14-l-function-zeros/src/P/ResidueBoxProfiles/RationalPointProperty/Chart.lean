@@ -206,7 +206,7 @@ theorem logLeSqrt {S S₁ δ : ℝ} (hr : ElimBoundHRData S S₁ δ) (v : SpecAl
   · linarith
 
 theorem submoduleBound_13 (v : SpecAlgebraicClosureCarrier) (ρ₀ : ℝ≥0) (Y : FamImpl w (∀ α, ZMod (q α))) :
-    submoduleInProof_46 (evalIdentity_2 q' v ρ₀ Y) ≤ submoduleInProof_46 Y := by
+    uniformRadius (evalIdentity_2 q' v ρ₀ Y) ≤ uniformRadius Y := by
   obtain ⟨X, -, -, hX, -⟩ := finsuppIdentity (∀ α, ZMod (q' α)) ∅
   obtain ⟨U, hU, hUX⟩ := isRatLeSqrt (∀ α, ZMod (q α)) hX.1
   have evalInProof_31 : IsUniformLocal (pairVariables X U) := indepIff.mpr ⟨hX, hU, hUX.symm⟩

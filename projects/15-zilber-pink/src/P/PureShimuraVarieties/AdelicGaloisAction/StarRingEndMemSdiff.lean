@@ -2,8 +2,8 @@ import P.PadicFrobeniusMethod.FrobeniusEigenvalues.CenterInvariant
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl.SubgroupTopCondition_3
-open Matrix Finset PureShimura.SpecialPointFrobenius PureShimura.L PureShimura.BinaryPolynomialImpl.A Polynomial
+namespace PureShimura.MatrixLieAlgebras.SubgroupTopCondition_3
+open Matrix Finset PureShimura.SpecialPointFrobenius PureShimura.L PureShimura.MatrixLieAlgebras.A Polynomial
 open PadicFrobenius (DetTopCondition_2)
 open PadicFrobenius.H (cardEqNatDegree idealSpan_3 degreeOfEqMinpoly)
 open E (snocLast)
@@ -67,16 +67,16 @@ theorem equivFinSubgroupZMod {W} (c : D.FiniteDimensionalStarCondition x) (h : I
   have := h.2 _ A _ _ (fun j => idealEqTop ▸ a _ (e j).2) (fun z p => by
     rw [k, sup_le b (integralBoundLeLinearMap fun a r => by rw [c.2.le r]; exact (_root_.funext fun _ => Rat.cast_zero : polynomialMvPolynomial_3 ℂ 0 = 0) ▸ zero_mem _) p.2, mul_zero]) z (idealEqTop ▸ p)
   exact (mul_eq_zero.1 ((k z).symm.trans this)).resolve_left (Nat.cast_ne_zero.2 d0.ne')⟩
-theorem both {l : ℕ} [Fact l.Prime] (logLeNatAbs : EncArrCondition) (P : valuationSubringInProof l) (univPiFinset : AdelicGaloisAction.ArithmeticActionSpanBoundCondition) (fin : MvPolynomialEvalCondition_4) {C : D.BaseBaseIsAlgebraicYData} {C' : D'.BaseBaseIsAlgebraicYData} {k k' : snocLast} {y'}
+theorem both {l : ℕ} [Fact l.Prime] (argumentInProof_481 : EncArrCondition) (P : valuationSubringInProof l) (univPiFinset : AdelicGaloisAction.ArithmeticActionSpanBoundCondition) (fin : MvPolynomialEvalCondition_4) {C : D.BaseBaseIsAlgebraicYData} {C' : D'.BaseBaseIsAlgebraicYData} {k k' : snocLast} {y'}
     (h : C.subalgebraInProof k y) (h' : C'.subalgebraInProof k' y') {W} (H : ∀ σ g X g' X', subgroupInProof_3 C y σ g X → subgroupInProof_3 C' y' σ g' X' → P.j ∘ X' ∈ canonicalHeights_2 C' k' y' P → P.j ∘ X ∈ W) :
     canonicalHeights_2 C k y P ≤ W := by
-  obtain ⟨E, f, a, b⟩ := deep logLeNatAbs P univPiFinset fin h'
+  obtain ⟨E, f, a, b⟩ := deep argumentInProof_481 P univPiFinset fin h'
   have := h.2.1
-  rw [← canonicalHeightsIdentity_8 logLeNatAbs P (le_sup_left : k ≤ k ⊔ E)]
+  rw [← canonicalHeightsIdentity_8 argumentInProof_481 P (le_sup_left : k ≤ k ⊔ E)]
   refine canonicalHeightsLeDegree.2 fun σ g X s r => ?_
   obtain ⟨g', X', r'⟩ := b σ fun c p => s c ((le_sup_right : E ≤ k ⊔ E) p)
   exact H σ g X g' X' r r' (canonicalHeightsLeDegree.1 le_rfl σ g' X' (fun c p => s c ((le_sup_right : E ≤ k ⊔ E) (a p))) r')
-def diagonalFMembership (π : FlipCondition D.n ℂ) : Prop := π * π = π ∧ ∀ σ : valuationSubringArithmeticAction, (π.map σ)ᵀ * isKillingDistinct D.L ℂ = isKillingDistinct D.L ℂ * (π.map σ).map (starRingEnd ℂ)
+def diagonalFMembership (π : FlipCondition D.n ℂ) : Prop := π * π = π ∧ ∀ σ : valuationSubringArithmeticAction, (π.map σ)ᵀ * killingMatrix D.L ℂ = killingMatrix D.L ℂ * (π.map σ).map (starRingEnd ℂ)
 theorem fieldIdentity (sep : PolynomialNatDegreeCondition) (auImpl : DetMatrixCondition_2) (mt : DetTopCondition_2 D 𝔱 x) : ∃ (S : Finset ℂ) (f : ℂ → FlipCondition D.n ℂ) (ω : ℂ → MatrixMvPolynomialCondition D.n ℂ →ₗ[ℂ] ℂ) (r : ℂ → ℕ),
     ∑ b ∈ S, f b = 1 ∧ (∀ b ∈ S, f b ≠ 0 ∧ 0 < r b ∧ (f b).trace = r b ∧ ∀ t ∈ integralBound 𝔱, ad D.L ℂ t * f b = ω b t • f b ∧
       f b * ad D.L ℂ t = ω b t • f b) ∧ ∀ T ⊆ S, diagonalFMembership (∑ b ∈ T, f b) ∧ ∀ Z, (∀ b ∈ T, ∀ c ∈ S, c ∉ T → ∃ t ∈ integralBound 𝔱, ω b t ≠ ω c t ∧
@@ -129,7 +129,7 @@ theorem fieldIdentity (sep : PolynomialNatDegreeCondition) (auImpl : DetMatrixCo
     obtain ⟨a1, a2⟩ := mp σ
     obtain ⟨b1Impl, b2Impl⟩ := mp ((starRingEnd ℂ).comp σ)
     have o := hm.isKillingDistinct (g' := idealSpan_3 ℂ δ⁻¹) (by rw [← map_mul, mul_nonsing_inv _ sp.1.2.1.isUnit, map_one])
-    have k : ∀ b, ∀ c ∈ cardEqNatDegree δ, b ≠ c → ((σ : ℂ →+* ℂ).mapMatrix (degreeOfEqMinpoly (cardEqNatDegree δ) δ b))ᵀ * isKillingDistinct D.L ℂ *
+    have k : ∀ b, ∀ c ∈ cardEqNatDegree δ, b ≠ c → ((σ : ℂ →+* ℂ).mapMatrix (degreeOfEqMinpoly (cardEqNatDegree δ) δ b))ᵀ * killingMatrix D.L ℂ *
         ((starRingEnd ℂ).comp σ).mapMatrix (degreeOfEqMinpoly (cardEqNatDegree δ) δ c) = 0 := fun b c q n => z0 (σ.injective.ne n) (by
       have u : σ c * starRingEnd ℂ (σ c) = 1 := by rw [Complex.mul_conj', nm _ (onePointSubfield_5 σ (rangeIff_3.1 q))]; simp
       conv_rhs => rw [← o, ← mul_assoc, ← mul_assoc, ← transpose_mul, mul_assoc, a2, b2Impl, transpose_smul, smul_mul_assoc, mul_smul_comm,
@@ -144,4 +144,4 @@ theorem fieldIdentity (sep : PolynomialNatDegreeCondition) (auImpl : DetMatrixCo
         smul_mul_assoc, smul_mul_assoc])
     exact ⟨k b (s p) c q d, k c q b (s p) d.symm⟩
 
-end PureShimura.BinaryPolynomialImpl.SubgroupTopCondition_3
+end PureShimura.MatrixLieAlgebras.SubgroupTopCondition_3

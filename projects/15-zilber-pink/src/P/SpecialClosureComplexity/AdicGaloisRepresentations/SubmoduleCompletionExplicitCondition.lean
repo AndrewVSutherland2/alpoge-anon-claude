@@ -1,6 +1,6 @@
 import P.PureShimuraBounds.EffectiveWitnesses.ForAllDataOverCondition
 import P.PureShimuraBounds.EffectiveWitnesses.AbsEqNatAbsLeRfl
-import P.SpecialClosureComplexity.AdicGaloisRepresentations.ArtinLSeries2
+import P.SpecialClosureComplexity.AdicGaloisRepresentations.GaloisStepExponentVariants
 
 set_option autoImplicit false
 namespace PureShimuraBounds

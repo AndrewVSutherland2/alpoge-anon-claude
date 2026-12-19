@@ -69,12 +69,12 @@ theorem isRatLeSqrt_3 (hA : d.NumberFieldAlgebraMapCondition 2000) (ω : TotalDe
     exact hvImpl.g hA _
   obtain ⟨w, hw, hWLeD, hWMemM⟩ := isRatLeDist_4 hA ω hS2 hδ2 (by linarith) hN₀ (by nlinarith) hu
     (by nlinarith) (by nlinarith) (by rw [← pow_mul]; exact hΛ)
-  have differentiableOnEqExp : Real.log (S ^ 2) = 2 * Real.log S := by rw [Real.log_pow]; norm_num
+  have argumentInProof_397 : Real.log (S ^ 2) = 2 * Real.log S := by rw [Real.log_pow]; norm_num
   have hsq : (2 * R / Real.sqrt N) ^ 2 = 4 * (R ^ 2 / N) := by rw [div_pow, Real.sq_sqrt hNpos.le]; ring
   have commuteInProof_56 : 0 ≤ R ^ 2 / N := by positivity
   have h₁ : dist (ResidueGeometry.spanToList (Lift.liftInProof_7 θ v) N) (Lift.projInProof (Lift.subgroupInProof_23 Z I) v) ≤ 2 * R / Real.sqrt N :=
     key _ _ dist_nonneg (div_nonneg (by linarith) (Real.sqrt_nonneg _)) (by rw [hsq]; show f₀ θ ≤ _; linarith)
-  refine ⟨w, hw.mono (by linarith) (le_of_eq (by rw [differentiableOnEqExp]; ring)), ?_, ?_⟩
+  refine ⟨w, hw.mono (by linarith) (le_of_eq (by rw [argumentInProof_397]; ring)), ?_, ?_⟩
   · linarith [dist_triangle4 w (ResidueGeometry.spanToList (Lift.liftInProof_7 θ v) N) (Lift.projInProof (Lift.subgroupInProof_23 Z I) v) (projFixedByStabilizer Z v)]
   · set t : ℝ := 2 * (R ^ 2 / N) / σ + δ ^ 2 / 16 with adicAbvAddLeMax_2
     have hPowEqDivNonneg_2 : 0 ≤ 2 * (R ^ 2 / N) / σ := div_nonneg (by positivity) hσ.le

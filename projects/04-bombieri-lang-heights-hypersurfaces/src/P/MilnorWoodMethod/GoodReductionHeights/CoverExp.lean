@@ -34,13 +34,13 @@ theorem coverExp : SubalgebraConditionCondition_20 := by
     have hExpEqBy_47 : Real.exp (κ ((T γ).ι ζ)) ≤ Real.exp C₁ * ‖(T γ).J ((T γ).ι ζ) / divNatInProof (a γ) ζ‖ ^ 2 := by
       rw [← Real.exp_log (show 0 < ‖(T γ).J ((T γ).ι ζ) / divNatInProof (a γ) ζ‖ ^ 2 by positivity), ← Real.exp_add]
       exact Real.exp_le_exp.mpr (by linarith [(abs_le.mp hb).2])
-    have differentiableOnEqExp : Real.log (‖(∏ i, ζ i ^ a γ i)⁻¹‖ ^ 2) = -Real.log (‖∏ i, ζ i ^ a γ i‖ ^ 2) := by
+    have argumentInProof_397 : Real.log (‖(∏ i, ζ i ^ a γ i)⁻¹‖ ^ 2) = -Real.log (‖∏ i, ζ i ^ a γ i‖ ^ 2) := by
       rw [norm_inv, inv_pow, Real.log_inv]
     have hExpEqBy_97 : Real.exp (-(ε * θ ((T γ).ι ζ))) ≤ Real.exp (ε * C₀) * (‖∏ i, ζ i ^ a γ i‖ ^ 2) ^ ε := by
       rw [Real.rpow_def_of_pos hpn, ← Real.exp_add]
       refine Real.exp_le_exp.mpr ?_
       have h1 := (abs_le.mp hBStrictBound).1
-      rw [differentiableOnEqExp] at h1
+      rw [argumentInProof_397] at h1
       have h2 : -θ ((T γ).ι ζ) ≤ C₀ + Real.log (‖∏ i, ζ i ^ a γ i‖ ^ 2) := by linarith
       have h3 := mul_le_mul_of_nonneg_left h2 hε.le
       linarith

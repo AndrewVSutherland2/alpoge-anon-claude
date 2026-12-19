@@ -264,7 +264,7 @@ theorem coeffEqRange_4 {p : ℕ} (hp : 0 < p) {A : Subring ℂ} {ι : Type}
     by_contra hlt'
     have hlt : d < N := not_le.1 hlt'
     have e := congrArg PowerSeries.constantCoeff
-      (HasSumPowerSeriesCondition.isomorphicImpl hp (hDBound_7 N hlt.le) (hLogBound_57 N le_rfl))
+      (HasSumPowerSeriesCondition.unique hp (hDBound_7 N hlt.le) (hLogBound_57 N le_rfl))
     have hpos : p * (N - d) ≠ 0 := Nat.mul_ne_zero hp.ne' (by omega)
     have htermImpl : ∀ i ∈ Finset.range N, PowerSeries.constantCoeff
         (PowerSeries.C (A.subtype (h.coeff i)) * (PowerSeries.X ^ (p * (N - i)) * J ^ i)) = 0 := by
@@ -279,7 +279,7 @@ theorem coeffEqRange_4 {p : ℕ} (hp : 0 < p) {A : Subring ℂ} {ι : Type}
     have : N = 0 := by rw [hN, listHeightLog, Polynomial.natDegree_zero]
     omega
   refine ⟨hNdImpl, ?_⟩
-  have hEqImpl := HasSumPowerSeriesCondition.isomorphicImpl hp (hDBound_7 d le_rfl) (hLogBound_57 d hNdImpl)
+  have hEqImpl := HasSumPowerSeriesCondition.unique hp (hDBound_7 d le_rfl) (hLogBound_57 d hNdImpl)
   rw [Nat.sub_self, mul_zero, pow_zero, one_mul] at hEqImpl
   have hAlgebraMapIdentity_76 : PowerSeries.map A.subtype (powerSeries_24 A p c) = J := by
     ext r

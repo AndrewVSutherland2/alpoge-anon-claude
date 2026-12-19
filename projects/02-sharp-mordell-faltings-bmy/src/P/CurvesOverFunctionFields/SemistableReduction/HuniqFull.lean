@@ -78,7 +78,7 @@ theorem huniqFull : ArithmeticCondition_337 := by
     Finset.filter_true_of_mem fun y hy => (HasDerivAtCondition.fin β).mem_toFinset.1 hy
   rw [sumIdentity_37 _ _ fin.toFinset fun y h h' => fin.mem_toFinset.2 ⟨h, h'⟩,
     sumIdentity_37 (V.ArithmeticOrderCarrier Ω f β) _ _ fun y h _ => (HasDerivAtCondition.fin β).mem_toFinset.2 h, e1, e2] at slope
-  rw [ValuationRedRedData.up, ValuationRedRedData.transitionMapImpl, ValuationRedRedData.subgroupEquivEval,
+  rw [ValuationRedRedData.up, ValuationRedRedData.transitionMapImpl, ValuationRedRedData.agreeingCount,
     sumIdentity_37 _ _ fin.toFinset fun y h h' => fin.mem_toFinset.2 ⟨h, fun h0 => h' (up y h h0)⟩,
     sumIdentity_37 (V.ArithmeticOrderCarrier Ω f β) _ _ fun y h _ => (HasDerivAtCondition.fin β).mem_toFinset.2 h, e1, e2,
     Set.ncard_eq_toFinset_card _ fin, Set.ncard_eq_toFinset_card _ (HasDerivAtCondition.fin β),

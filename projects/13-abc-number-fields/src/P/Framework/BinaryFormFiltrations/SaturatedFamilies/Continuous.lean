@@ -34,8 +34,8 @@ private theorem continuousSubmonoidEnd_2 : Continuous (L2Filtration.ofLatticeEle
 private theorem isClosedLeClosureSubsetLe {F G : submonoidEnd_2 Λ M → ℝ} (hF : Continuous F) (hG : Continuous G)
     (h : ∀ x f (c : SaturatedFiltration M), c.submonoidEnd_3 Λ f = L2Filtration.ofLatticeElement x → F x ≤ G x) (x : submonoidEnd_2 Λ M) : F x ≤ G x := by
   refine (isClosed_le hF hG).closure_subset (Metric.mem_closure_iff.2 fun ε hε => ?_)
-  obtain ⟨f, 𝔟, -, fin, -, isOpenMemTarget, -⟩ := submonoidEnd_2.genBound_4 x x (half_pos hε)
-  exact ⟨_, h _ f _ (stepConstEqSubmonoidEnd 𝔟 fin f), isOpenMemTarget.trans_lt (half_lt_self hε)⟩
+  obtain ⟨f, 𝔟, -, fin, -, argumentInProof_479, -⟩ := submonoidEnd_2.genBound_4 x x (half_pos hε)
+  exact ⟨_, h _ f _ (stepConstEqSubmonoidEnd 𝔟 fin f), argumentInProof_479.trans_lt (half_lt_self hε)⟩
 
 theorem matrixLeSubmonoidEnd_3 : conePairing (L2Filtration.ofLatticeElement x) (submonoidEnd.coeffEqSupport Λ z) ≤ submonoidEnd_2.isIntegralToSubring s z x := by
   refine isClosedLeClosureSubsetLe (continuousGtMatrix.comp (continuousSubmonoidEnd_2.prodMk continuous_const)) (continuousSubmonoidEnd s z)

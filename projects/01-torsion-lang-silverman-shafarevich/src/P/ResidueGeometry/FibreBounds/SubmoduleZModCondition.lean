@@ -107,7 +107,7 @@ variable [NeZero p] {W : ResidueGeometry.ResidueGaussianGeometry p} {n : ℕ} {�
 def SubmoduleZModCondition_31 (ξ : SubmoduleZModCarrier W n) (κ : ℝ) : Prop :=
   ∀ {A : Type} [Fintype A] [DecidableEq A] (Z : A → MixedSampleSpace → ZMod (p ^ n)) (α γ : A) (j : Fin n)
     (F : Finset (ResidueGeometry.PrimeFieldClosure p)), α ≠ γ → IsUniformLocal (fun ω α => Z α ω) →
-    ∃ c, IsUnitRelativeInequalityAtCondition ξ κ Z (1 : Matrix A A (WittVectorSubfieldCarrier p)) α γ (arithmeticAllDegreesForm_8 α γ j) F c
+    ∃ c, IsTransvectionFamily ξ κ Z (1 : Matrix A A (WittVectorSubfieldCarrier p)) α γ (arithmeticAllDegreesForm_8 α γ j) F c
 
 theorem addMonoidAlgebraEqSupport (hR : BaseSubmoduleZModBotData ζ ξ κ) {A A' σ : Type} [Fintype A] [DecidableEq A] [Fintype A'] [DecidableEq A']
     [Fintype σ] [DecidableEq σ] (Z : A → MixedSampleSpace → ZMod (p ^ n)) (Z' : A' → MixedSampleSpace → ZMod (p ^ n)) (w : Matrix σ A (WittVectorSubfieldCarrier p))
@@ -118,7 +118,7 @@ theorem addMonoidAlgebraEqSupport (hR : BaseSubmoduleZModBotData ζ ξ κ) {A A'
   exact (pow_left_inj₀ (valueNonneg _) (valueNonneg _) two_ne_zero).1 e
 
 omit [NeZero p] in
-theorem distBound_35 (lim : PrimeSubfieldCondition_2) {x y : W.M.F} {ε : ℝ} (hε : 0 ≤ ε) (h : PrimePowerModules.CondSuccCondition x y ε) :
+theorem distBound_35 (lim : PrimeSubfieldCondition_2) {x y : W.M.F} {ε : ℝ} (hε : 0 ≤ ε) (h : PrimePowerModules.ShiftClose x y ε) :
     dist x y ≤ ε :=
   (lim p W.M fun _ => x).2.2 x y ε W.mass hε h
 
@@ -128,19 +128,19 @@ theorem wittVectorIdentity_108 (lim : PrimeSubfieldCondition_2) (htrImpl : Submo
     (ht : t'.coeff 0 = t) :
     ξ Z (matrixInProof_163 α γ t' w) (arithmeticAllDegreesForm_8 α γ j) =
       ξ Z (matrixInProof_163 α γ (WittVector.teichmuller p t) w) (arithmeticAllDegreesForm_8 α γ j) := by
-  obtain ⟨E, hE, isOpenMemTarget⟩ := htrImpl (I := Bool) (τ := fun _ => σ) Z w
+  obtain ⟨E, hE, argumentInProof_479⟩ := htrImpl (I := Bool) (τ := fun _ => σ) Z w
     (fun b => matrixInProof_163 α γ (if b then t' else WittVector.teichmuller p t) 1) (fun _ => arithmeticAllDegreesForm_8 α γ j) hZImpl hw
     (fun _ => matrixInProof_409 hαγ _ matrixInProof_136)
   obtain ⟨c, -, -, B, hB, fib⟩ := hasFDerivAtIdentity E α γ j {t} hαγ hE
   have htBImpl : t ∉ B := Finset.disjoint_singleton_right.1 hB
-  have statement_eq_proof_type : ξ E (matrixInProof_163 α γ t' 1) (arithmeticAllDegreesForm_8 α γ j) =
+  have argumentInProof_159 : ξ E (matrixInProof_163 α γ t' 1) (arithmeticAllDegreesForm_8 α γ j) =
       ξ E (matrixInProof_163 α γ (WittVector.teichmuller p t) 1) (arithmeticAllDegreesForm_8 α γ j) :=
     (fib t htBImpl t' ht).1.symm.trans (fib t htBImpl _ (WittVector.teichmuller_coeff_zero p t)).1
   refine eq_of_forall_dist_le fun ε hε => ?_
-  obtain ⟨Φ, -, hΦ, -, -, h⟩ := isOpenMemTarget (ε / 2) (half_pos hε)
+  obtain ⟨Φ, -, hΦ, -, -, h⟩ := argumentInProof_479 (ε / 2) (half_pos hε)
   have h₁ := distBound_35 lim (half_pos hε).le (h true)
   have h₂ := distBound_35 lim (half_pos hε).le (h false)
-  simp only [ite_true, ite_false, Bool.false_eq_true, matrixIdentity_811, statement_eq_proof_type] at h₁ h₂
+  simp only [ite_true, ite_false, Bool.false_eq_true, matrixIdentity_811, argumentInProof_159] at h₁ h₂
   linarith [dist_triangle_left (ξ Z (matrixInProof_163 α γ t' w) (arithmeticAllDegreesForm_8 α γ j))
     (ξ Z (matrixInProof_163 α γ (WittVector.teichmuller p t) w) (arithmeticAllDegreesForm_8 α γ j))
     (PrimePowerModules.isHomogeneousInProof hΦ (ξ E (matrixInProof_163 α γ (WittVector.teichmuller p t) 1) (arithmeticAllDegreesForm_8 α γ j)))]
@@ -154,11 +154,11 @@ theorem tendstoIdentity (lim : PrimeSubfieldCondition_2) (htrImpl : SubmoduleZMo
       radius c = radius (ξ Z w (arithmeticAllDegreesForm_8 α γ j)) ∧ ∀ t ∈ T,
         dist (c.ringHomBound t) (ξ Z (matrixInProof_163 α γ (WittVector.teichmuller p t) w) (arithmeticAllDegreesForm_8 α γ j)) ≤ ε ∧
         radius (ξ Z w (arithmeticAllDegreesForm_8 α γ j)) ^ 2 ≤ c.isIntegralToSubring t (c.ringHomBound t) := by
-  obtain ⟨E, hE, isOpenMemTarget⟩ := htrImpl (I := T) (τ := fun _ => σ) Z w
+  obtain ⟨E, hE, argumentInProof_479⟩ := htrImpl (I := T) (τ := fun _ => σ) Z w
     (fun t => matrixInProof_163 α γ (WittVector.teichmuller p t.1) 1) (fun _ => arithmeticAllDegreesForm_8 α γ j) hZImpl hw
     (fun _ => matrixInProof_409 hαγ _ matrixInProof_136)
   obtain ⟨c, fin, dg, B, hB, fib⟩ := hasFDerivAtIdentity E α γ j T hαγ hE
-  obtain ⟨Φ, -, hΦ, -, -, h⟩ := isOpenMemTarget ε hε
+  obtain ⟨Φ, -, hΦ, -, -, h⟩ := argumentInProof_479 ε hε
   have matrixEqEval_2 : ∀ t ∉ B, c.ringHomBound t = ξ E (matrixInProof_163 α γ (WittVector.teichmuller p t) 1) (arithmeticAllDegreesForm_8 α γ j) ∧
       radius (ξ E 1 (arithmeticAllDegreesForm_8 α γ j)) ^ 2 ≤
         c.isIntegralToSubring t (ξ E (matrixInProof_163 α γ (WittVector.teichmuller p t) 1) (arithmeticAllDegreesForm_8 α γ j)) :=
@@ -190,7 +190,7 @@ theorem tendstoGtAtTop_73 (C : ℝ) : Tendsto (fun k : ℕ => C / ((k : ℝ) + 1
 theorem isAdmissibleEqRange (lim : PrimeSubfieldCondition_2) (htrImpl : SubmoduleZModCondition_4 ξ) (hR : BaseSubmoduleZModBotData ζ ξ κ) (hasFDerivAtIdentity : SubmoduleZModCondition_31 ξ κ)
     {A σ : Type} [Fintype A] [DecidableEq A] [Fintype σ] [DecidableEq σ] (Z : A → MixedSampleSpace → ZMod (p ^ n))
     (w : Matrix σ A (WittVectorSubfieldCarrier p)) {α γ : σ} (j : Fin n) (F : Finset (ResidueGeometry.PrimeFieldClosure p)) (hαγ : α ≠ γ)
-    (hZImpl : IsUniformLocal (fun ω α => Z α ω)) (hw : OrthonormalCondition w) : ∃ c, IsUnitRelativeInequalityAtCondition ξ κ Z w α γ (arithmeticAllDegreesForm_8 α γ j) F c := by
+    (hZImpl : IsUniformLocal (fun ω α => Z α ω)) (hw : OrthonormalCondition w) : ∃ c, IsTransvectionFamily ξ κ Z w α γ (arithmeticAllDegreesForm_8 α γ j) F c := by
   have := countableInProof_15 (p := p)
   have : Denumerable (ResidueGeometry.PrimeFieldClosure p) := (nonempty_denumerable _).some
   have := L2Filtration.completeSpace (L := BinaryForms.submonoidEnd_2 (BinaryForms.Frobenius.ofPerfectRing (ResidueGeometry.PrimeFieldClosure p) p) W.M)
@@ -204,14 +204,14 @@ theorem isAdmissibleEqRange (lim : PrimeSubfieldCondition_2) (htrImpl : Submodul
   have hz : ∀ t, radius (z t) = r := fun t => addMonoidAlgebraEqSupport hR Z Z _ w e hZImpl hZImpl (matrixInProof_409 hαγ _ hw) hw
   have yMemT : ∀ t k, q.symm t ≤ k → t ∈ T k := fun t k h =>
     Finset.mem_map.2 ⟨q.symm t, Finset.mem_range.2 (by omega), q.apply_symm_apply t⟩
-  choose c fin dg norm isOpenMemTarget using fun k : ℕ =>
+  choose c fin dg norm argumentInProof_479 using fun k : ℕ =>
     tendstoIdentity lim htrImpl hR hasFDerivAtIdentity Z w j hαγ hZImpl hw (T k) (ε := 1 / ((k : ℝ) + 1)) (by positivity)
   have con : ∀ k, ∀ t ∈ T k, r ^ 2 - r / ((k : ℝ) + 1) ≤ (c k).isIntegralToSubring t (z t) := fun k t ht => by
     have l := BinaryForms.submonoidEnd.subLeDist (c k) (t : OnePoint (ResidueGeometry.PrimeFieldClosure p)) ((c k).ringHomBound t) (z t)
-    have d := mul_le_mul_of_nonneg_right (isOpenMemTarget k t ht).1 (valueNonneg (c k))
+    have d := mul_le_mul_of_nonneg_right (argumentInProof_479 k t ht).1 (valueNonneg (c k))
     rw [norm k] at d l
     have : 1 / ((k : ℝ) + 1) * r = r / ((k : ℝ) + 1) := by ring
-    linarith [(isOpenMemTarget k t ht).2]
+    linarith [(argumentInProof_479 k t ht).2]
   have hD : 0 ≤ D := ENNReal.toReal_nonneg.trans (dg 0)
   have rangeBound_2 : CauchySeq c := by
     refine cauchySeq_of_le_tendsto_0 (fun N => 2 * √((2 * r + 2 * D) / ((N : ℝ) + 1))) (fun k l N hk hl => ?_) ?_
@@ -246,7 +246,7 @@ theorem isAdmissibleEqRange (lim : PrimeSubfieldCondition_2) (htrImpl : Submodul
     tendsto_iff_dist_tendsto_zero.2 (squeeze_zero (fun _ => dist_nonneg) (fun k => BinaryForms.submonoidEnd.distBound_21 _ _ s) hTendstoIffDistTendstoZeroIdentity)
   have hSubfield : ∀ t : ResidueGeometry.PrimeFieldClosure p, c'.ringHomBound t = z t := fun t => by
     refine dist_le_zero.1 (le_of_tendsto_of_tendsto ((hTendstoIdentity_13 t).dist tendsto_const_nhds) (tendstoGtAtTop_73 1)
-      (eventually_atTop.2 ⟨q.symm t, fun k hk => (isOpenMemTarget k t (yMemT t k hk)).1⟩))
+      (eventually_atTop.2 ⟨q.symm t, fun k hk => (argumentInProof_479 k t (yMemT t k hk)).1⟩))
   have hPowIdentity_266 : ∀ t : ResidueGeometry.PrimeFieldClosure p, r ^ 2 ≤ c'.isIntegralToSubring t (z t) := fun t => by
     have addBound_87 : Tendsto (fun k : ℕ => r ^ 2 - r / ((k : ℝ) + 1) - r * dist (c k) c') atTop (𝓝 (r ^ 2 - 0 - r * 0)) :=
       (tendsto_const_nhds.sub (tendstoGtAtTop_73 r)).sub (hTendstoIffDistTendstoZeroIdentity.const_mul r)

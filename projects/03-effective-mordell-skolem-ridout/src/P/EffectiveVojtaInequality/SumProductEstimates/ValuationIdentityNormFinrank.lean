@@ -42,7 +42,7 @@ private theorem normFinrankBound_5 {K : Type} [Field K] [NumberField K] (S : Fin
         rw [Finset.sum_div, Finset.sum_div]
         exact Finset.sum_congr rfl fun q _ => by ring
 
-private theorem affineHeightNonneg {K : Type} [Field K] [NumberField K] (x : K) : 0 ≤ affineHeightImpl x :=
+private theorem affineHeightNonneg {K : Type} [Field K] [NumberField K] (x : K) : 0 ≤ absoluteLogHeight x :=
   div_nonneg (Height.zero_le_logHeight₁ x) (by positivity)
 
 private theorem valuationIdentityIdentity_2 {K : Type} [Field K] [NumberField K] (q : HeightOneSpectrum (𝓞 K)) {x y : K}
@@ -54,13 +54,13 @@ private theorem valuationIdentityIdentity_2 {K : Type} [Field K] [NumberField K]
 private theorem univLeB_2 {K : Type} [Field K] [NumberField K]
     (S : Finset (HeightOneSpectrum (𝓞 K))) (Δ : HeightOneSpectrum (𝓞 K) → ℕ) (k E : ℕ) (T B : ℝ)
     (hunits : ∀ k' ≤ k, ∀ (s : K) (u : Fin k' → K), s ≠ 0 → (∀ j, u j ≠ 0 ∧ u j ≠ 1) →
-      (∀ q ∉ S, valuationIdentity q s = 0 ∧ ∀ j, valuationIdentity q (u j) = 0) → affineHeightImpl s ≤ T → (∀ j, affineHeightImpl (u j) ≤ T) →
+      (∀ q ∉ S, valuationIdentity q s = 0 ∧ ∀ j, valuationIdentity q (u j) = 0) → absoluteLogHeight s ≤ T → (∀ j, absoluteLogHeight (u j) ≤ T) →
       ¬ Exceptional E (fun o : Option (Fin k') => o.elim s u) →
         (∑ q ∈ S, ∑ j, (max 0 (valuationIdentity q (u j - 1)) : ℝ) * normFinrank q) / finrank ℚ K ≤ B)
     (v : Fin (k + 1) → K) (hv0Impl : ∀ i, v i ≠ 0) (hvSImpl : ∀ i, ∀ q ∉ S, valuationIdentity q (v i) = 0)
-    (hexc : ¬ Exceptional E v) (honeImpl : ∀ j : Fin k, v j.succ ≠ 1) (hs : affineHeightImpl (v 0) ≤ T) :
-    ∑ j ∈ (univ : Finset (Fin k)).filter (fun j => affineHeightImpl (v j.succ) ≤ T), valuationIdentityNormFinrank S Δ (v j.succ) ≤ B := by
-  set J := (univ : Finset (Fin k)).filter (fun j => affineHeightImpl (v j.succ) ≤ T) with hJImpl
+    (hexc : ¬ Exceptional E v) (honeImpl : ∀ j : Fin k, v j.succ ≠ 1) (hs : absoluteLogHeight (v 0) ≤ T) :
+    ∑ j ∈ (univ : Finset (Fin k)).filter (fun j => absoluteLogHeight (v j.succ) ≤ T), valuationIdentityNormFinrank S Δ (v j.succ) ≤ B := by
+  set J := (univ : Finset (Fin k)).filter (fun j => absoluteLogHeight (v j.succ) ≤ T) with hJImpl
   set emb := J.orderEmbOfFin rfl
   set u : Fin #J → K := fun i => v (emb i).succ with hu
   have hsum : ∀ f : K → ℝ, ∑ j ∈ J, f (v j.succ) = ∑ i, f (u i) := by
@@ -103,29 +103,29 @@ private theorem succLeExceptional {K : Type} [Field K] [NumberField K]
     (S : Finset (HeightOneSpectrum (𝓞 K))) (Δ : HeightOneSpectrum (𝓞 K) → ℕ) (k E : ℕ) (ρ T B : ℝ)
     (kInProof : 0 ≤ ρ) (hρ : ∀ x, valuationIdentityNormFinrank S Δ x ≤ ρ / 3) (hT : 0 < T) (hB : 0 ≤ B)
     (hunits : ∀ k' ≤ k, ∀ (s : K) (u : Fin k' → K), s ≠ 0 → (∀ j, u j ≠ 0 ∧ u j ≠ 1) →
-      (∀ q ∉ S, valuationIdentity q s = 0 ∧ ∀ j, valuationIdentity q (u j) = 0) → affineHeightImpl s ≤ T → (∀ j, affineHeightImpl (u j) ≤ T) →
+      (∀ q ∉ S, valuationIdentity q s = 0 ∧ ∀ j, valuationIdentity q (u j) = 0) → absoluteLogHeight s ≤ T → (∀ j, absoluteLogHeight (u j) ≤ T) →
       ¬ Exceptional E (fun o : Option (Fin k') => o.elim s u) →
         (∑ q ∈ S, ∑ j, (max 0 (valuationIdentity q (u j - 1)) : ℝ) * normFinrank q) / finrank ℚ K ≤ B)
     (v : Fin (k + 1) → K) (hv0Impl : ∀ i, v i ≠ 0) (hvSImpl : ∀ i, ∀ q ∉ S, valuationIdentity q (v i) = 0) :
     ∑ j : Fin k, valuationIdentityNormFinrank S Δ (v j.succ) ≤ B + k * ρ / 3 * ((if Exceptional E v then 1 else 0) +
-      ∑ j : Fin k, (if v j.succ = 1 then 1 else 0) + affineHeightImpl (v 0) / T) +
-      ρ / 3 * ∑ j : Fin k, affineHeightImpl (v j.succ) / T := by
-  have hnn : 0 ≤ ∑ j : Fin k, affineHeightImpl (v j.succ) / T :=
+      ∑ j : Fin k, (if v j.succ = 1 then 1 else 0) + absoluteLogHeight (v 0) / T) +
+      ρ / 3 * ∑ j : Fin k, absoluteLogHeight (v j.succ) / T := by
+  have hnn : 0 ≤ ∑ j : Fin k, absoluteLogHeight (v j.succ) / T :=
     Finset.sum_nonneg fun j _ => div_nonneg (affineHeightNonneg _) hT.le
   have hi0Impl : 0 ≤ (if Exceptional E v then (1 : ℝ) else 0) := by split_ifs <;> norm_num
   have hi1 : 0 ≤ ∑ j : Fin k, (if v j.succ = 1 then (1 : ℝ) else 0) :=
     Finset.sum_nonneg fun j _ => by split_ifs <;> norm_num
-  have listHeightLog : 0 ≤ affineHeightImpl (v 0) / T := div_nonneg (affineHeightNonneg _) hT.le
+  have listHeightLog : 0 ≤ absoluteLogHeight (v 0) / T := div_nonneg (affineHeightNonneg _) hT.le
   have sqrtInProof_22 : 0 ≤ (k : ℝ) * ρ / 3 := div_nonneg (mul_nonneg (Nat.cast_nonneg k) kInProof) (by norm_num)
   have hLe_69 : 0 ≤ ρ / 3 := by linarith
-  by_cases hUnivGtGood : Exceptional E v ∨ (∃ j : Fin k, v j.succ = 1) ∨ T < affineHeightImpl (v 0)
+  by_cases hUnivGtGood : Exceptional E v ∨ (∃ j : Fin k, v j.succ = 1) ∨ T < absoluteLogHeight (v 0)
   · have hallImpl : ∑ j : Fin k, valuationIdentityNormFinrank S Δ (v j.succ) ≤ k * ρ / 3 := by
       have := Finset.sum_le_card_nsmul (univ : Finset (Fin k)) (fun j => valuationIdentityNormFinrank S Δ (v j.succ)) (ρ / 3)
         fun j _ => hρ _
       simp only [Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at this
       linarith
     have h1 : 1 ≤ (if Exceptional E v then (1 : ℝ) else 0) +
-        ∑ j : Fin k, (if v j.succ = 1 then (1 : ℝ) else 0) + affineHeightImpl (v 0) / T := by
+        ∑ j : Fin k, (if v j.succ = 1 then (1 : ℝ) else 0) + absoluteLogHeight (v 0) / T := by
       rcases hUnivGtGood with h | ⟨j, hj⟩ | h
       · simp only [h, ↓reduceIte]
         linarith
@@ -134,23 +134,23 @@ private theorem succLeExceptional {K : Type} [Field K] [NumberField K]
             _ ≤ _ := Finset.single_le_sum (f := fun j : Fin k => if v j.succ = 1 then (1 : ℝ) else 0)
                 (fun j _ => by split_ifs <;> norm_num) (Finset.mem_univ j)
         linarith
-      · have : 1 < affineHeightImpl (v 0) / T := (one_lt_div hT).2 h
+      · have : 1 < absoluteLogHeight (v 0) / T := (one_lt_div hT).2 h
         linarith
     nlinarith [mul_le_mul_of_nonneg_left h1 sqrtInProof_22, mul_nonneg hLe_69 hnn]
   · push Not at hUnivGtGood
     obtain ⟨hexc, honeImpl, hs⟩ := hUnivGtGood
-    rw [← Finset.sum_filter_add_sum_filter_not (univ : Finset (Fin k)) (fun j => affineHeightImpl (v j.succ) ≤ T)]
+    rw [← Finset.sum_filter_add_sum_filter_not (univ : Finset (Fin k)) (fun j => absoluteLogHeight (v j.succ) ≤ T)]
     have h1 := univLeB_2 S Δ k E T B hunits v hv0Impl hvSImpl hexc honeImpl hs
-    have h2 : ∑ j ∈ (univ : Finset (Fin k)).filter (fun j => ¬ affineHeightImpl (v j.succ) ≤ T),
-        valuationIdentityNormFinrank S Δ (v j.succ) ≤ ρ / 3 * ∑ j : Fin k, affineHeightImpl (v j.succ) / T := by
+    have h2 : ∑ j ∈ (univ : Finset (Fin k)).filter (fun j => ¬ absoluteLogHeight (v j.succ) ≤ T),
+        valuationIdentityNormFinrank S Δ (v j.succ) ≤ ρ / 3 * ∑ j : Fin k, absoluteLogHeight (v j.succ) / T := by
       rw [Finset.mul_sum]
       refine (Finset.sum_le_sum fun j hj => ?_).trans (Finset.sum_le_sum_of_subset_of_nonneg
         (Finset.filter_subset _ _) fun j _ _ => mul_nonneg hLe_69 (div_nonneg (affineHeightNonneg _) hT.le))
-      have : 1 < affineHeightImpl (v j.succ) / T := (one_lt_div hT).2 (not_le.1 (Finset.mem_filter.1 hj).2)
+      have : 1 < absoluteLogHeight (v j.succ) / T := (one_lt_div hT).2 (not_le.1 (Finset.mem_filter.1 hj).2)
       calc valuationIdentityNormFinrank S Δ (v j.succ) ≤ ρ / 3 := hρ _
-        _ ≤ ρ / 3 * (affineHeightImpl (v j.succ) / T) := le_mul_of_one_le_right hLe_69 this.le
+        _ ≤ ρ / 3 * (absoluteLogHeight (v j.succ) / T) := le_mul_of_one_le_right hLe_69 this.le
     have hk : 0 ≤ (k : ℝ) * ρ / 3 * ((if Exceptional E v then 1 else 0) +
-        ∑ j : Fin k, (if v j.succ = 1 then (1 : ℝ) else 0) + affineHeightImpl (v 0) / T) :=
+        ∑ j : Fin k, (if v j.succ = 1 then (1 : ℝ) else 0) + absoluteLogHeight (v 0) / T) :=
       mul_nonneg sqrtInProof_22 (by linarith)
     linarith
 
@@ -162,11 +162,11 @@ theorem sumLeAffineHeight {K : Type} [Field K] [NumberField K] (S : Finset (Heig
     (hspecInProof : ∀ (U : Fin (k + 1) → Finset K) (R : ℕ), 1 ≤ R → (∀ j, R ≤ #(U j)) →
       (#((Fintype.piFinset U).filter fun u => Exceptional E u) : ℝ) * R ≤ D * #(Fintype.piFinset U))
     (hunits : ∀ k' ≤ k, ∀ (s : K) (u : Fin k' → K), s ≠ 0 → (∀ j, u j ≠ 0 ∧ u j ≠ 1) →
-      (∀ q ∉ S, valuationIdentity q s = 0 ∧ ∀ j, valuationIdentity q (u j) = 0) → affineHeightImpl s ≤ T → (∀ j, affineHeightImpl (u j) ≤ T) →
+      (∀ q ∉ S, valuationIdentity q s = 0 ∧ ∀ j, valuationIdentity q (u j) = 0) → absoluteLogHeight s ≤ T → (∀ j, absoluteLogHeight (u j) ≤ T) →
       ¬ Exceptional E (fun o : Option (Fin k') => o.elim s u) →
         (∑ q ∈ S, ∑ j, (max 0 (valuationIdentity q (u j - 1)) : ℝ) * normFinrank q) / finrank ℚ K ≤ B) :
     (k : ℝ) * ((∑ c ∈ Γ, valuationIdentityNormFinrank S Δ (c / c₀)) / #Γ) ≤
-      B + k * ρ / 3 * ((D + k) / R₀) + 2 * k * ρ / (3 * T) * ((∑ c ∈ Γ, affineHeightImpl (c / c₀)) / #Γ) := by
+      B + k * ρ / 3 * ((D + k) / R₀) + 2 * k * ρ / (3 * T) * ((∑ c ∈ Γ, absoluteLogHeight (c / c₀)) / #Γ) := by
   have hc0 : c₀ ≠ 0 := fun h => h0 (h ▸ hc₀)
   have hne0 : ∀ c ∈ Γ, c ≠ 0 := fun c hc h => h0 (h ▸ hc)
   set Q := Γ.image (· / c₀) with hQ
@@ -212,7 +212,7 @@ theorem sumLeAffineHeight {K : Type} [Field K] [NumberField K] (S : Finset (Heig
     succLeExceptional S Δ k E ρ T B kInProof hLe_69 hT hB hunits v
       (fun i => hAevalGtElim _ (Fintype.mem_piFinset.1 hvImpl i)) (fun i => hAddLeS _ (Fintype.mem_piFinset.1 hvImpl i))
   set G := ∑ c ∈ Γ, valuationIdentityNormFinrank S Δ (c / c₀) with hG
-  set HsImpl := ∑ c ∈ Γ, affineHeightImpl (c / c₀) with hHs
+  set HsImpl := ∑ c ∈ Γ, absoluteLogHeight (c / c₀) with hHs
   have hL : ∑ v ∈ P, ∑ j : Fin k, valuationIdentityNormFinrank S Δ (v j.succ) = k * ((N : ℝ) ^ k * G) := by
     rw [Finset.sum_comm]
     simp only [hAlgebraMapBound_9, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, ← hG]
@@ -222,18 +222,18 @@ theorem sumLeAffineHeight {K : Type} [Field K] [NumberField K] (S : Finset (Heig
       k * ((N : ℝ) ^ k * ∑ c ∈ Γ, (if c / c₀ = 1 then (1 : ℝ) else 0)) := by
     rw [Finset.sum_comm, Finset.sum_congr rfl fun j _ => hAlgebraMapBound_9 (fun x => if x = 1 then (1 : ℝ) else 0) j.succ]
     simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-  have e3Impl : ∑ v ∈ P, affineHeightImpl (v 0) = (N : ℝ) ^ k * HsImpl := hAlgebraMapBound_9 affineHeightImpl 0
-  have e4 : ∑ v ∈ P, ∑ j : Fin k, affineHeightImpl (v j.succ) / T = k * ((N : ℝ) ^ k * HsImpl) / T := by
-    rw [Finset.sum_comm, Finset.sum_congr rfl fun j _ => hAlgebraMapBound_9 (fun x => affineHeightImpl x / T) j.succ]
+  have e3Impl : ∑ v ∈ P, absoluteLogHeight (v 0) = (N : ℝ) ^ k * HsImpl := hAlgebraMapBound_9 absoluteLogHeight 0
+  have e4 : ∑ v ∈ P, ∑ j : Fin k, absoluteLogHeight (v j.succ) / T = k * ((N : ℝ) ^ k * HsImpl) / T := by
+    rw [Finset.sum_comm, Finset.sum_congr rfl fun j _ => hAlgebraMapBound_9 (fun x => absoluteLogHeight x / T) j.succ]
     simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
     rw [← Finset.sum_div, ← hHs]
     ring
   have hRs : ∑ v ∈ P, (B + k * ρ / 3 * ((if Exceptional E v then 1 else 0) +
-      ∑ j : Fin k, (if v j.succ = 1 then 1 else 0) + affineHeightImpl (v 0) / T) +
-      ρ / 3 * ∑ j : Fin k, affineHeightImpl (v j.succ) / T) =
+      ∑ j : Fin k, (if v j.succ = 1 then 1 else 0) + absoluteLogHeight (v 0) / T) +
+      ρ / 3 * ∑ j : Fin k, absoluteLogHeight (v j.succ) / T) =
       B * #P + k * ρ / 3 * (∑ v ∈ P, (if Exceptional E v then (1 : ℝ) else 0) +
-        ∑ v ∈ P, ∑ j : Fin k, (if v j.succ = 1 then (1 : ℝ) else 0) + (∑ v ∈ P, affineHeightImpl (v 0)) / T) +
-      ρ / 3 * ∑ v ∈ P, ∑ j : Fin k, affineHeightImpl (v j.succ) / T := by
+        ∑ v ∈ P, ∑ j : Fin k, (if v j.succ = 1 then (1 : ℝ) else 0) + (∑ v ∈ P, absoluteLogHeight (v 0)) / T) +
+      ρ / 3 * ∑ v ∈ P, ∑ j : Fin k, absoluteLogHeight (v j.succ) / T := by
     simp only [Finset.sum_add_distrib, mul_add, Finset.mul_sum, Finset.sum_const, nsmul_eq_mul, Finset.sum_div]
     ring
   rw [hL, hRs, e1, e2, e3Impl, e4, hCardEqCardFilterLe] at hptImpl

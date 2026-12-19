@@ -218,12 +218,12 @@ private lemma insertIdentity_9 (hl : l.Prime) :
 private lemma discriminantIdentity_11 (hl : 1 < l) :
     ∃ c : ℕ → ℂ, c 0 = -1 ∧ HasSumAlgebraMapCondition l (l * l) c
       fun τ ↦ discriminantInProof_2 τ - discriminantInProof_2 (ofComplexInProof_2 (l, 0, 1) τ) := by
-  have hAlgebraMapNeZero : 0 < l := by omega
-  obtain ⟨c, -, hc⟩ := discriminantIdentity_8 (N := l) hAlgebraMapNeZero (fun τ ↦ τ) 1
-    one_ne_zero fun τ ↦ by rw [one_mul, periodicIdentity hAlgebraMapNeZero.ne']
+  have argumentInProof_405 : 0 < l := by omega
+  obtain ⟨c, -, hc⟩ := discriminantIdentity_8 (N := l) argumentInProof_405 (fun τ ↦ τ) 1
+    one_ne_zero fun τ ↦ by rw [one_mul, periodicIdentity argumentInProof_405.ne']
   obtain ⟨d, hd0Impl, hd⟩ := discriminantIdentity_8 (N := l) (k := l * l)
-    (Nat.mul_pos hAlgebraMapNeZero hAlgebraMapNeZero) (ofComplexInProof_2 (l, 0, 1)) 1 one_ne_zero fun τ ↦ by
-      rw [one_mul, mulIdentity_1409 hAlgebraMapNeZero, periodicIdentity_15 hAlgebraMapNeZero.ne']
+    (Nat.mul_pos argumentInProof_405 argumentInProof_405) (ofComplexInProof_2 (l, 0, 1)) 1 one_ne_zero fun τ ↦ by
+      rw [one_mul, mulIdentity_1409 argumentInProof_405, periodicIdentity_15 argumentInProof_405.ne']
   have hlt : l < l * l := Nat.lt_mul_self_iff.mpr hl
   refine ⟨_, ?_, qParamInProof_3 (subBound_53 hc (Nat.le_mul_self l)) hd⟩
   simp [Nat.sub_ne_zero_of_lt hlt, hd0Impl]
@@ -231,19 +231,19 @@ private lemma discriminantIdentity_11 (hl : 1 < l) :
 private lemma discriminantIdentity_9 (hl : 1 < l) (b : ℕ) :
     ∃ c : ℕ → ℂ, c 0 = 1 ∧ HasSumAlgebraMapCondition l l c
       fun τ ↦ discriminantInProof_2 τ - discriminantInProof_2 (ofComplexInProof_2 (1, b, l) τ) := by
-  have hAlgebraMapNeZero : 0 < l := by omega
-  obtain ⟨c, hc0, hc⟩ := discriminantIdentity_8 (N := l) hAlgebraMapNeZero (fun τ ↦ τ) 1
-    one_ne_zero fun τ ↦ by rw [one_mul, periodicIdentity hAlgebraMapNeZero.ne']
+  have argumentInProof_405 : 0 < l := by omega
+  obtain ⟨c, hc0, hc⟩ := discriminantIdentity_8 (N := l) argumentInProof_405 (fun τ ↦ τ) 1
+    one_ne_zero fun τ ↦ by rw [one_mul, periodicIdentity argumentInProof_405.ne']
   obtain ⟨d, -, hd⟩ := discriminantIdentity_8 (N := l) (k := 1) one_pos
     (ofComplexInProof_2 (1, b, l)) _ (Function.Periodic.qParam_ne_zero _) fun τ ↦ by
-      rw [addIdentity_1228 hAlgebraMapNeZero, periodicIdentity_17 hAlgebraMapNeZero.ne']
-  refine ⟨_, ?_, qParamInProof_3 hc (subBound_53 hd hAlgebraMapNeZero)⟩
+      rw [addIdentity_1228 argumentInProof_405, periodicIdentity_17 argumentInProof_405.ne']
+  refine ⟨_, ?_, qParamInProof_3 hc (subBound_53 hd argumentInProof_405)⟩
   simp [show l - 1 ≠ 0 by omega, hc0]
 
 theorem discriminantIdentity_4 (hl : l.Prime) :
     ∃ c : ℕ → ℂ, c 0 = -1 ∧ HasSumAlgebraMapCondition 1 (2 * l) c
       fun τ ↦ ∏ x ∈ divisorsAntidiagonalBiUnion l, (discriminantInProof_2 τ - discriminantInProof_2 (ofComplexInProof_2 x τ)) := by
-  have hAlgebraMapNeZero : 0 < l := hl.pos
+  have argumentInProof_405 : 0 < l := hl.pos
   have hl1Impl : 1 < l := hl.one_lt
   set F : ℍ → ℂ := fun τ ↦ ∏ x ∈ divisorsAntidiagonalBiUnion l, (discriminantInProof_2 τ - discriminantInProof_2 (ofComplexInProof_2 x τ))
   obtain ⟨e, he0, he⟩ : ∃ e : ℕ → ℂ, e 0 = -1 ∧ HasSumAlgebraMapCondition l (l * (2 * l)) e F := by
@@ -259,22 +259,22 @@ theorem discriminantIdentity_4 (hl : l.Prime) :
       simp only [F, insertIdentity_9 hl, Finset.prod_insert hnot, Finset.prod_image
         fun b _ b' _ h ↦ hinj h]
     obtain ⟨c, hc0, hc⟩ := discriminantIdentity_11 hl1Impl
-    obtain ⟨d, hd0Impl, hd⟩ := sumIdentity_766 hAlgebraMapNeZero (Finset.range l) (fun _ ↦ l)
+    obtain ⟨d, hd0Impl, hd⟩ := sumIdentity_766 argumentInProof_405 (Finset.range l) (fun _ ↦ l)
       (fun _ ↦ 1) (fun b τ ↦ discriminantInProof_2 τ - discriminantInProof_2 (ofComplexInProof_2 (1, b, l) τ))
       fun b _ ↦ discriminantIdentity_9 hl1Impl b
     have valuationWithZero_4 : l * l + ∑ _b ∈ Finset.range l, l = l * (2 * l) := by
       simp only [Finset.sum_const, Finset.card_range, smul_eq_mul]
       ring
     rw [hF, ← valuationWithZero_4]
-    refine ⟨_, ?_, sumMemAntidiagonal hAlgebraMapNeZero hc hd⟩
+    refine ⟨_, ?_, sumMemAntidiagonal argumentInProof_405 hc hd⟩
     simp [hc0, hd0Impl]
   have hT : ∀ τ, F (ModularGroup.T • τ) = F τ := by
     have hP : ∀ τ, F τ = (discriminantInProof_3 l τ).eval (discriminantInProof_2 τ) := fun τ ↦ by
       simp [F, discriminantInProof_3, Polynomial.eval_prod]
     intro τ
     rw [hP, hP, prodCoeSortProdEquivEq, discriminantIdentity]
-  have hq := he.sizeBound hAlgebraMapNeZero hT
-  rw [Nat.mul_div_cancel_left _ hAlgebraMapNeZero] at hq
+  have hq := he.sizeBound argumentInProof_405 hT
+  rw [Nat.mul_div_cancel_left _ argumentInProof_405] at hq
   exact ⟨_, by simp [he0], hq⟩
 
 end UpperHalfPlaneMatrixGroupsTheory_2

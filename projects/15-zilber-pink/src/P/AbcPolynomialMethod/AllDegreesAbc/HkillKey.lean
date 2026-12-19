@@ -3,7 +3,7 @@ import P.AbcPolynomialMethod.AllDegreesAbc.ArithmeticAllDegreesFormCondition2
 noncomputable section
 namespace Arithmetic.AllDegreesForm.WeightedHomogenization
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial
-open Arithmetic.E.ConstantHAbcStatementCondition (ArithmeticCarrier aevalIff_5 zilberPinkHeightsIdentity traceEqMul inrAevalIff_2 inlInr_3 supportMonomial_2 aevalIdentityInl_3 arithmeticInProof_15)
+open Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget (ArithmeticCarrier aevalIff_5 varWeight traceEqMul inrAevalIff_2 inlInr_3 supportMonomial_2 aevalIdentityInl_3 arithmeticInProof_15)
 
 namespace ArithmeticAllDegreesFormCondition_13
 
@@ -19,7 +19,7 @@ end ArithmeticAllDegreesFormCondition_13
 theorem hkillKey : ArithmeticAllDegreesFormCondition_13 := by
   intro hkill_3 schemeInProof_22 ι κ _ _ n s k _ _ hn hnk hs τ γ u g p _ ρ E hτ hg hρ m z' mulRightInProof hkill
   have key : ∀ j ≤ s, ∀ F ∈ submoduleSubfield_6 p n k ρ u g τ γ j,
-      ev (ResidueGeometry.PrimeFieldClosure p) (fun _ : ι => n) (fun l => m ^ zilberPinkHeightsIdentity n k τ l * z' (Sum.inl l)) F = 0 := by
+      ev (ResidueGeometry.PrimeFieldClosure p) (fun _ : ι => n) (fun l => m ^ varWeight n k τ l * z' (Sum.inl l)) F = 0 := by
     intro j
     induction j with
     | zero =>

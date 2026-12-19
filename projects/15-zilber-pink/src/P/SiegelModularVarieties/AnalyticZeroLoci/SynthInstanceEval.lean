@@ -13,7 +13,7 @@ def ext (S : Set κ) (μ : subringInProof_17 S N) : subringInProof_17 κ N := fu
 def EvalSubtypeCondition_2 (V : (κ → ℂ) → Prop) (g a b : MvPolynomial κ ℂ) (S : Set κ) (e : Fin N → MvPolynomial S ℂ) : Prop := ∀ y z, V y →
   ¬ eval y b = 0 → z * eval y b = eval y a * eval y g → z ^ N + ∑ i : Fin N, eval (y ∘ Subtype.val) (e i) * z ^ i.1 = 0
 abbrev subringMvPolynomial_2 (κ τ : Type) (N : ℕ) := (subringInProof_17 κ N → ℂ) × (subringInProof_17 κ N → ℂ) × (τ → Fin N → subringInProof_17 κ N → ℂ)
-theorem mulIdentityCardGtGt (o : ContainsSpecialLinearImpl N) (hκ : Fintype.card κ ≤ N) (hτ : Fintype.card τ ≤ N) {V : (κ → ℂ) → Prop} (hV : ElimCardValuationSubringCondition N V) {g : MvPolynomial κ ℂ}
+theorem mulIdentityCardGtGt (o : IsLarge N) (hκ : Fintype.card κ ≤ N) (hτ : Fintype.card τ ≤ N) {V : (κ → ℂ) → Prop} (hV : ElimCardValuationSubringCondition N V) {g : MvPolynomial κ ℂ}
     (hg : matrixInProof_9 N g) (S : Set κ) (t : τ) : ElimCardValuationSubringCondition (A 1 N) fun p : Unit × subringMvPolynomial_2 κ τ N =>
       EvalSubtypeCondition_2 V g (valuationLtOne_3 p.2.1) (valuationLtOne_3 p.2.2.1) S fun i => valuationLtOne_3 (p.2.2.2 t i ∘ ext S) := by
   have : mulIdentity (cardGt o) (Fintype.card κ) 0 := ⟨hκ⟩
@@ -22,14 +22,14 @@ theorem mulIdentityCardGtGt (o : ContainsSpecialLinearImpl N) (hκ : Fintype.car
   have := valuationSubringInProof.aevalEqEval (s := cardGt o) hg
   unfold EvalSubtypeCondition_2
   exact addSubmonoidImp o
-theorem evalLeMul_2 (o : ContainsSpecialLinearImpl N) (hκ : Fintype.card κ ≤ N) (hτ : Fintype.card τ ≤ N) {V : (κ → ℂ) → Prop} (hV : ElimCardValuationSubringCondition N V) :
+theorem evalLeMul_2 (o : IsLarge N) (hκ : Fintype.card κ ≤ N) (hτ : Fintype.card τ ≤ N) {V : (κ → ℂ) → Prop} (hV : ElimCardValuationSubringCondition N V) :
     (ElimCardValuationSubringCondition (A 1 N) fun p : Unit × subringMvPolynomial_2 κ τ N => ∃ y, V y ∧ ¬ eval y (valuationLtOne_3 p.2.1) * eval y (valuationLtOne_3 p.2.2.1) = 0) ∧ contDiffAtEqFderiv ℂ (subringMvPolynomial_2 κ τ N) ≤ A 1 N ∧
       N * N ≤ A 1 N := by
   have : mulIdentity (cardGt o) (Fintype.card κ) 0 := ⟨hκ⟩
   have : mulIdentity (cardGt o) (Fintype.card τ) 0 := ⟨hτ⟩
   have := (logDet.subringLinearMap (s := cardGt o) hV).comp
   exact ⟨addSubmonoidImp o, containsSpecialLinearIntermediate o _, containsSpecialLinearIntermediate o _⟩
-theorem sMemEval (o : ContainsSpecialLinearImpl N) (hκ : Fintype.card κ ≤ N) (hτ : Fintype.card τ ≤ N) {V : (κ → ℂ) → Prop} (hV : ElimCardValuationSubringCondition N V)
+theorem sMemEval (o : IsLarge N) (hκ : Fintype.card κ ≤ N) (hτ : Fintype.card τ ≤ N) {V : (κ → ℂ) → Prop} (hV : ElimCardValuationSubringCondition N V)
     {g : τ → MvPolynomial κ ℂ} (hg : ∀ t, matrixInProof_9 N (g t)) (S : τ → Set κ) {a b : MvPolynomial κ ℂ} (ha : a.totalDegree ≤ N)
     (hb : b.totalDegree ≤ N) (e : ∀ t, Fin N → MvPolynomial (S t) ℂ) (he : ∀ t i, (e t i).totalDegree ≤ N)
     (n : ∃ y, V y ∧ ¬ eval y a * eval y b = 0) (h : ∀ t, EvalSubtypeCondition_2 V (g t) a b (S t) (e t)) :

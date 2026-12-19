@@ -57,11 +57,11 @@ theorem orderNonneg {g w : F⸨X⸩} (hw0 : w.order = 0) (hw : w ≠ 0)
 theorem derivativeIdentity_14 {f : F⸨X⸩} (hf : f.order = 1) (m : ℕ) :
     (derivative F f ^ m).order = 0 ∧ derivative F f ^ m ≠ 0 ∧
       (derivative F f ^ m).coeff 0 = f.coeff 1 ^ m ∧ f.coeff 1 ≠ 0 := by
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     rintro rfl
     simp at hf
   have hc : f.coeff 1 ≠ 0 := by
-    have := coeffNeZero_6 rEqZero
+    have := coeffNeZero_6 argumentInProof_438
     rwa [hf] at this
   have hneg : ∀ n < 0, (derivative F f).coeff n = 0 := fun n hn => by
     rw [laurentSeriesEqCoeff, HahnSeries.coeff_eq_zero_of_lt_order (by rw [hf]; omega), mul_zero]

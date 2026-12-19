@@ -10,7 +10,7 @@ variable (ty : PointsUniformCondition) (nat : MatrixConditionMatrixCondition) (i
 include ty idealIdentity fb
 theorem algebraMapAlgebr : MatrixConditionMonotoneCondition → CoprimeMvPolynomialCondition := ofRealEqZero (laurentPolynomialIdealIdentity ty fb idealIdentity)
 include nat w
-theorem subringConditionSubmoduleCondition : RangeAlgebraMapCondition → MatrixConditionMonotoneCondition_2 → UltrafilterDerivationCondition_2 → SubringFinrankIdentityCondition → RelativeInequalityAtSubringCondition → MatMatrixCondition → BoxConditionLamCondition → MvPolynomialSubringCondition_8 → PtsCardCarrierCondition → MvPolynomialSubalgebraCondition → MvPolynomialCondition_13 → SubringCondition_10 → SubmoduleCondition_22 := depGtSubring (subfieldInProof_5 ty nat idealIdentity fb w)
+theorem subringConditionSubmoduleCondition : RangeAlgebraMapCondition → MatrixConditionMonotoneCondition_2 → UltrafilterDerivationCondition_2 → SubringFinrankIdentityCondition → PresentedInChartSubringCondition → MatMatrixCondition → BoxConditionLamCondition → MvPolynomialSubringCondition_8 → PtsCardCarrierCondition → MvPolynomialSubalgebraCondition → MvPolynomialCondition_13 → SubringCondition_10 → SubmoduleCondition_22 := depGtSubring (subfieldInProof_5 ty nat idealIdentity fb w)
 variable (finrankIdentityNeZero : PrimeLiftCondition) (bothIdealIdentity : DerivationConditionMvPowerSeries)
 include finrankIdentityNeZero bothIdealIdentity
 theorem subringSubfieldMap_2 (cp : AddSubmonoidProjCondition) : MeasurableSpaceMeasureCondition → MvPolynomialSubringCondition_8 := depGtTwo (mulEqAdd (subringInProof_199 (subfieldInProof_5 ty nat idealIdentity fb w) finrankIdentityNeZero bothIdealIdentity) (laurentPolynomialIdealIdentity ty fb idealIdentity) finrankIdentityNeZero cp)

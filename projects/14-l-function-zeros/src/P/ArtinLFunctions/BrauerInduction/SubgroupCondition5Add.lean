@@ -41,17 +41,17 @@ theorem SubgroupCondition_5.subgroupConditionGtSum {ι : Type*} (s : Finset ι) 
     have h2 := ih (fun i hi => hf i (Finset.mem_insert_of_mem hi))
     simpa [Finset.sum_insert ha] using h1.add h2
 
-theorem subgroupCondition_11 (H : Subgroup G) (ψ : H →* ℂˣ) : SubgroupCondition_5 (artinLSeries_3 H ψ) :=
+theorem subgroupCondition_11 (H : Subgroup G) (ψ : H →* ℂˣ) : SubgroupCondition_5 (inducedLinearCharacter H ψ) :=
   ⟨Unit, inferInstance, fun _ => H, fun _ => ψ, fun _ => 1, fun g => by simp⟩
 
 theorem subgroupConditionGt_3 (ψ : G →* ℂˣ) : SubgroupCondition_5 (fun g => (ψ g : ℂ)) := by
   have hc : ∀ g x : G, ψ (x⁻¹ * g * x) = ψ g := fun g x => by
     rw [map_mul, map_mul, map_inv, mul_comm (ψ x)⁻¹ (ψ g), inv_mul_cancel_right]
-  have h : ∀ g, artinLSeries_3 (⊤ : Subgroup G) (ψ.comp (⊤ : Subgroup G).subtype) g = ψ g := by
+  have h : ∀ g, inducedLinearCharacter (⊤ : Subgroup G) (ψ.comp (⊤ : Subgroup G).subtype) g = ψ g := by
     intro g
     have hNeInProof : (Fintype.card G : ℂ) ≠ 0 := by exact_mod_cast Fintype.card_ne_zero
-    simp [artinLSeries_3, subtypeToMonoidHom, hc, Nat.card_eq_fintype_card, hNeInProof]
-  rw [show (fun g => (ψ g : ℂ)) = artinLSeries_3 ⊤ (ψ.comp (⊤ : Subgroup G).subtype) from
+    simp [inducedLinearCharacter, subtypeToMonoidHom, hc, Nat.card_eq_fintype_card, hNeInProof]
+  rw [show (fun g => (ψ g : ℂ)) = inducedLinearCharacter ⊤ (ψ.comp (⊤ : Subgroup G).subtype) from
     funext fun g => (h g).symm]
   exact subgroupCondition_11 _ _
 

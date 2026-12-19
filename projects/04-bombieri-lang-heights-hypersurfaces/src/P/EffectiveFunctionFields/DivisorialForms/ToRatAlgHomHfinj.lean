@@ -127,12 +127,12 @@ theorem toRatAlgHomHfinj : LiftSubmoduleConditionCondition := by
   let K : IntermediateField subfieldInProof_4 Y.K := IntermediateField.extendScalars hGenEqIntermediateField_2
   let toOverBaseChange : MvPolynomial (Fin n) ℤ →+* subfieldInProof_4 :=
     (aeval fun i => (⟨Y.τ i, IntermediateField.subset_adjoin _ _ ⟨i, rfl⟩⟩ : subfieldInProof_4)).toRingHom
-  have hConstantCoeffEqZero : (algebraMap subfieldInProof_4 Y.K).comp toOverBaseChange = (aeval Y.τ).toRingHom := by
+  have argumentInProof_407 : (algebraMap subfieldInProof_4 Y.K).comp toOverBaseChange = (aeval Y.τ).toRingHom := by
     apply MvPolynomial.ringHom_ext
     · intro a; simp [toOverBaseChange]
     · intro i; simp [toOverBaseChange]
   have hy0 : Polynomial.aeval y (W.map toOverBaseChange) = 0 := by
-    rw [Polynomial.aeval_def, Polynomial.eval₂_map, hConstantCoeffEqZero]; exact hWyImpl
+    rw [Polynomial.aeval_def, Polynomial.eval₂_map, argumentInProof_407]; exact hWyImpl
   have hint : IsIntegral subfieldInProof_4 y := ⟨W.map toOverBaseChange, maximalIdealValuation_2.map toOverBaseChange, by rwa [Polynomial.aeval_def] at hy0⟩
   have hprim : IntermediateField.adjoin subfieldInProof_4 {y} = ⊤ := by
     apply IntermediateField.restrictScalars_injective ℚ
@@ -197,22 +197,22 @@ theorem toRatAlgHomHfinj : LiftSubmoduleConditionCondition := by
     apply toRatAlgHomHfinj.algOfSizeGtAlgebraMap_2 (e ∘ Y.τ) W maximalIdealValuation_2 hsizeInProof_2 r
     have := hr'.eq_zero
     rwa [Polynomial.eval_map] at this
-  obtain ⟨BinaryPolynomialImpl, hP2⟩ : ∃ BinaryPolynomialImpl, 2 ^ G s = BinaryPolynomialImpl := ⟨_, rfl⟩
-  obtain ⟨g2, hMulIdentity_126⟩ : ∃ g2, g2 = 2 * G s + 1 + BinaryPolynomialImpl := ⟨_, rfl⟩
+  obtain ⟨argumentInProof_136, hP2⟩ : ∃ argumentInProof_136, 2 ^ G s = argumentInProof_136 := ⟨_, rfl⟩
+  obtain ⟨g2, hMulIdentity_126⟩ : ∃ g2, g2 = 2 * G s + 1 + argumentInProof_136 := ⟨_, rfl⟩
   have hg2 : G g2 ≤ G' s := by
     have b1Impl : G s ≤ G^[1] s := le_rfl
     have b2Impl : 2 ≤ G^[1] s := by
       have := filterInProof_55.addBound_4 s; simp only [Function.iterate_one]; omega
-    have b3Impl : 2 * G s ≤ G^[2] s := filterInProof_55.mulLeMax b2Impl b1Impl
+    have b3Impl : 2 * G s ≤ G^[2] s := filterInProof_55.mul_le_iterate_succ b2Impl b1Impl
     have b4Impl : 1 ≤ G^[2] s := filterInProof_55.up (by omega : 1 ≤ G^[1] s) (by norm_num)
-    have pointSubmoduleLePow : 2 * G s + 1 ≤ G^[3] s := filterInProof_55.add_memInProof b3Impl b4Impl
-    have phiInProof : BinaryPolynomialImpl ≤ G^[3] s := hP2 ▸ filterInProof_55.up (filterInProof_55.powLeExp b1Impl) (by norm_num)
-    have phiInProof_2 : g2 ≤ G^[4] s := hMulIdentity_126 ▸ filterInProof_55.add_memInProof pointSubmoduleLePow phiInProof
+    have pointSubmoduleLePow : 2 * G s + 1 ≤ G^[3] s := filterInProof_55.add_le_iterate_succ b3Impl b4Impl
+    have phiInProof : argumentInProof_136 ≤ G^[3] s := hP2 ▸ filterInProof_55.up (filterInProof_55.powLeExp b1Impl) (by norm_num)
+    have phiInProof_2 : g2 ≤ G^[4] s := hMulIdentity_126 ▸ filterInProof_55.add_le_iterate_succ pointSubmoduleLePow phiInProof
     exact liftInProof_39.le (filterInProof_55.powBoundInProof_4 phiInProof_2) (by norm_num)
   have hcoefImpl : ∀ k, AlgOfSize (G' s) X.τ (pre k) := by
     intro k
     have hk : (k : ℕ) ≤ (g.map e).natDegree := by rw [hSupportIdentity_2]; omega
-    have hGoodIdentity : 2 ^ M ≤ BinaryPolynomialImpl := hP2 ▸ Nat.pow_le_pow_right (by norm_num) hMle
+    have hGoodIdentity : 2 ^ M ≤ argumentInProof_136 := hP2 ▸ Nat.pow_le_pow_right (by norm_num) hMle
     have hE : AlgOfSize (G g2) EB.y ((g.map e).coeff k) :=
       toRatAlgHomHfinj.algOfSizeCoeff G toSInProof EB _ hgEImpl hsplit (2 * G s + 1) M g2 oneLeExpExp hSupportIdentity_2.le
         (by omega) (hMulIdentity_126 ▸ Nat.add_le_add (by omega) hGoodIdentity) k hk
@@ -221,8 +221,8 @@ theorem toRatAlgHomHfinj : LiftSubmoduleConditionCondition := by
     rw [← hpre k, ← hι] at hY
     exact toRatAlgHomHfinj.algOfSize hg2
       (toRatAlgHomHfinj.algOfSize_14 ι ι.injective hY)
-  have hsG : s ≤ G s := (filterInProof_55.valuationStrictBound_2 s).le
-  have liftInProof_38 : 2 * G s + 1 ≤ G' s := le_trans (by omega) (le_trans (filterInProof_55.valuationStrictBound_2 g2).le hg2)
+  have hsG : s ≤ G s := (filterInProof_55.lt_apply s).le
+  have liftInProof_38 : 2 * G s + 1 ≤ G' s := le_trans (by omega) (le_trans (filterInProof_55.lt_apply g2).le hg2)
   refine ⟨X.basis.1, by have := hS.2.1; omega, n + (M + 1), by have := hS.2.1; omega, w, ?_, ?_⟩
   · intro i
     refine Fin.addCases (fun l => ?_) (fun k => ?_) i

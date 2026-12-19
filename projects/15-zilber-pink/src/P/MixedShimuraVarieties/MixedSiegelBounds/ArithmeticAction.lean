@@ -4,7 +4,7 @@ import P.MixedShimuraVarieties.MixedShimuraData.ConjOfAssociativeAlgebra
 
 set_option autoImplicit false
 noncomputable section
-namespace MixedSiegelBounds.ProjectiveVarietiesImpl
+namespace MixedSiegelBounds.PresentationBounds
 open Matrix Complex MvPolynomial Filter Topology
 open SiegelModularVarieties OptimalSubvarieties SiegelModularVarieties.MumfordTateBounds.T
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
@@ -26,7 +26,7 @@ theorem MatrixCastCondition.bkImpl {a b : subringInProof_9 g r ℝ} (h : MatrixC
   simpa [OptimalSubvarieties.bkImpl, sub_eq_add_neg] using ((h'.algebraicIndependentEqZero.mul j).mul h).add (((h.algebraicIndependentEqZero.mul j).mul h').smul (-1))
 end
 
-def SubIffTraceCondition (q Y : ℕ) (T : Pt (g + r)) : Prop := T ∈ detEqUniv g r ∧ (∃ t : matrixSymplecticGroup g ℤ, SubringIsHomogeneousOneData t ∧ MumfordTateBounds.IntermediateFieldMatrixSubmoduleData ⊤ t (rankLeMinpoly T) ∧
+def SubIffTraceCondition (q Y : ℕ) (T : Pt (g + r)) : Prop := T ∈ upperLeftSiegelDomain g r ∧ (∃ t : matrixSymplecticGroup g ℤ, SubringIsHomogeneousOneData t ∧ MumfordTateBounds.IntermediateFieldMatrixSubmoduleData ⊤ t (rankLeMinpoly T) ∧
   |(t * t).trace| ≤ Y) ∧ MatrixCastCondition ((q : ℝ) • morGt T) ∧ ∃ s, ssImpl T = matrixInProof_12 s ∧ MatrixCastCondition ((q : ℝ) • s)
 
 theorem powIdentity_83 {N : ℕ} {z : ℂ} (n : ℤ) (h : N * z = n) : ex z ^ N = 1 := by
@@ -127,27 +127,27 @@ theorem isSymmEqMatrix (l : submoduleFrame) {𝔩 lieInProof_138 : Lie (g + r)} 
       T = mvPolynomialEqAeval τ (v + matrixInProof_4 b) (s + matrixInProof_12 (matrixInProof_4 c + (2 : ℝ)⁻¹ • bkImpl (matrixInProof_4 b) v))) ∧ ∀ τ v s, s.IsSymm →
       SiegelModularVarieties.IntegralIdentityLogCondition (valuationBound_7 lieInProof_138) τ ∧ v ∈ submoduleMatrix_6 ℝ (valuationEqOne_3 lieInProof_138) ∧ s ∈ submoduleMatrix_6 ℂ (subInProof_7 lieInProof_138) →
       OptimalSubvarieties.IntegralIdentityLogCondition 𝔩 (mvPolynomialEqAeval τ (v + matrixInProof_4 b) (s + matrixInProof_12 (matrixInProof_4 c + (2 : ℝ)⁻¹ • bkImpl (matrixInProof_4 b) v))) := by
-  have natDegreeEqEval : mapMatrixIdentity_2 (mulMembership 1 b c) := (((l.extInProof_10 g r).1 ℚ).1 _).2 ⟨1, one_mem _, b, c, hc, rfl⟩
-  have u := SymplecticGroup.symplectic_det natDegreeEqEval.1
+  have argumentInProof_493 : mapMatrixIdentity_2 (mulMembership 1 b c) := (((l.extInProof_10 g r).1 ℚ).1 _).2 ⟨1, one_mem _, b, c, hc, rfl⟩
+  have u := SymplecticGroup.symplectic_det argumentInProof_493.1
   have e : ∀ τ ∈ pNeEval g, ∀ v s, s.IsSymm → castToBlocks (mulMembership 1 b c) (mvPolynomialEqAeval τ v s) =
       mvPolynomialEqAeval τ (v + matrixInProof_4 b) (s + matrixInProof_12 (matrixInProof_4 c + (2 : ℝ)⁻¹ • bkImpl (matrixInProof_4 b) v)) := fun τ h v s hs => by
     rw [((l.extInProof_8 g r).2.1 τ h v s hs).2.2.2.2 1 (one_mem _) b c hc, ((f.hL2 g).2.2.1 τ).1,
       show toR (1 : matrixSymplecticGroup g ℚ) = 1 from Matrix.map_one _ (by simp) (by simp), Matrix.one_mul]
   generalize mulMembership 1 b c = α at *
-  have pq' := (l.extInProof_20 g r α natDegreeEqEval).1
+  have pq' := (l.extInProof_20 g r α argumentInProof_493).1
   have k := fun T (h : OptimalSubvarieties.IntegralIdentityLogCondition 𝔩 T) => (((l.extInProof_20 g r _ pq').2.2.2 𝔩 lieInProof_138 fun A => by
     rw [cjImpl, nonsing_inv_nonsing_inv _ u, ← mul_assoc, mul_nonsing_inv_cancel_left _ _ u,
       mul_nonsing_inv_cancel_right _ _ u]).2.2 T h.1).2.1 h
   obtain ⟨triImpl, -, eq, -⟩ := (l.extInProof_23 g r _ h.1).2.2.1 lieInProof_138 (k _ h).2.1 (lieInProof_138.le_normalizer w)
-  have k2Impl := fun T (h : T ∈ detEqUniv g r) => ((l.extInProof_23 g r T h).2.1 _ _ _ triImpl).1
+  have k2Impl := fun T (h : T ∈ upperLeftSiegelDomain g r) => ((l.extInProof_23 g r T h).2.1 _ _ _ triImpl).1
   simp only [← eq w] at k2Impl
   refine ⟨triImpl.2.1, fun T hT => ?_, fun τ v s hs a => ?_⟩
   · have m := (k T hT).1
     obtain ⟨a1, a2, -⟩ := (l.extInProof_8 g r).1 _ m
     refine ⟨_, _, _, a2, (k2Impl _ m).1 (k T hT), ?_⟩
     rw [← e (rankLeMinpoly (castToBlocks α⁻¹ T)) m.2 _ _ a2, a1,
-      ← ((l.extInProof_9 g r T hT.1).2.2.2 _ pq').2.2 α natDegreeEqEval, mul_nonsing_inv _ u, ((f.hL2 _).2.2.1 T).1]
+      ← ((l.extInProof_9 g r T hT.1).2.2.2 _ pq').2.2 α argumentInProof_493, mul_nonsing_inv _ u, ((f.hL2 _).2.2.1 T).1]
   · obtain ⟨m, a1, a2, a3, -⟩ := (l.extInProof_8 g r).2.1 τ a.1.1 v s hs
-    exact e τ a.1.1 v s hs ▸ (((l.extInProof_20 g r α natDegreeEqEval).2.2.2 _ _ cjImpl).2.2 _ m).2.1 ((k2Impl _ m).2 (by rwa [a1, a2, a3]))
+    exact e τ a.1.1 v s hs ▸ (((l.extInProof_20 g r α argumentInProof_493).2.2.2 _ _ cjImpl).2.2 _ m).2.1 ((k2Impl _ m).2 (by rwa [a1, a2, a3]))
 
-end MixedSiegelBounds.ProjectiveVarietiesImpl
+end MixedSiegelBounds.PresentationBounds

@@ -1,6 +1,6 @@
 module
 public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.RedBound
-import P.Framework.ArakelovDegreeBounds.FiltrationHeights.MeasureLeScalarColumnImage
+import P.Framework.ArakelovDegreeBounds.FiltrationHeights.LocalBoxSumDefectBound
 import P.LocalDegreesAtPrimes.LipschitzStepBounds.ENNRealLeRel
 
 @[expose] public section

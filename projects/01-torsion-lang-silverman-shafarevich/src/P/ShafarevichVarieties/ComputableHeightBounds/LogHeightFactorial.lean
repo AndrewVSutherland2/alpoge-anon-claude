@@ -11,7 +11,7 @@ theorem impInProof_5 {L : Type} [Field L] {x : L} {H H' : ℝ} (l : H ≤ H') (h
 
 variable {d : ℕ} {K : Type} [Field K] [NumberField K]
 
-theorem up (fromBlocksIdentity : SmoothHypersurfacesEffectiveForm) {r M u : ℕ} {Δ : ℝ} (c : ℕ) (r1 : 1 ≤ r) (M0 : 0 < M) (D1 : 1 ≤ Δ) (du : d ≤ u) :
+theorem up (argumentInProof_473 : SmoothHypersurfacesEffectiveForm) {r M u : ℕ} {Δ : ℝ} (c : ℕ) (r1 : 1 ≤ r) (M0 : 0 < M) (D1 : 1 ≤ Δ) (du : d ≤ u) :
     Real.exp ((2 * r) ^ c * (1 + Real.log (M * d.factorial : ℕ) + Real.log Δ)) ≤ valuationLePow ((c + 1) * (1 + 1) + (u.factorial + 0 + 1) + 1) r (M * Δ) := by
   have submoduleMatrix : (1 : ℝ) ≤ M := Nat.one_le_cast.2 M0
   have d1 : (1 : ℝ) ≤ d.factorial := Nat.one_le_cast.2 d.factorial_pos
@@ -19,12 +19,12 @@ theorem up (fromBlocksIdentity : SmoothHypersurfacesEffectiveForm) {r M u : ℕ}
   rw [Nat.cast_mul, add_assoc, ← Real.log_mul (by positivity) (by positivity), mul_right_comm, mul_comm (M * Δ)]
   generalize (M : ℝ) * Δ = H at H0
   have s1 : d.factorial * H ≤ valuationLePow (u.factorial + 0 + 1) r H := by
-    have a := (fromBlocksIdentity 0 0 _ 0 u.factorial H H r1 H0).2.1
-    exact (mul_le_mul ((Nat.cast_le.2 (Nat.factorial_le du)).trans a) (fromBlocksIdentity 0 0 _ 0 0 H H r1 H0).1 (by linarith) ((Nat.cast_nonneg _).trans a)).trans
-      (fromBlocksIdentity u.factorial 0 _ 0 0 H H r1 H0).2.2.2.1
+    have a := (argumentInProof_473 0 0 _ 0 u.factorial H H r1 H0).2.1
+    exact (mul_le_mul ((Nat.cast_le.2 (Nat.factorial_le du)).trans a) (argumentInProof_473 0 0 _ 0 0 H H r1 H0).1 (by linarith) ((Nat.cast_nonneg _).trans a)).trans
+      (argumentInProof_473 u.factorial 0 _ 0 0 H H r1 H0).2.2.2.1
   have memPowIdealOfVarsIff := one_le_mul_of_one_le_of_one_le d1 H0
-  exact (fromBlocksIdentity c 0 _ 0 0 _ H r1 memPowIdealOfVarsIff).2.2.2.2.2.2.2.1.trans (((fromBlocksIdentity (c + 1) _ _ _ 0 _ _ r1 memPowIdealOfVarsIff).2.2.1 le_rfl le_rfl s1).trans
-    ((fromBlocksIdentity (c + 1) (u.factorial + 0 + 1) _ _ 1 H H r1 H0).2.2.2.2.2.2.1 (one_mul _).ge).1)
+  exact (argumentInProof_473 c 0 _ 0 0 _ H r1 memPowIdealOfVarsIff).2.2.2.2.2.2.2.1.trans (((argumentInProof_473 (c + 1) _ _ _ 0 _ _ r1 memPowIdealOfVarsIff).2.2.1 le_rfl le_rfl s1).trans
+    ((argumentInProof_473 (c + 1) (u.factorial + 0 + 1) _ _ 1 H H r1 H0).2.2.2.2.2.2.1 (one_mul _).ge).1)
 
 theorem heightLeFinrank (sh : NumberFieldExpCondition) {x : K} {S : ℝ} (h : CardNatAbsCondition S x) : Height.logHeight₁ x ≤ 3 * (finrank ℚ K * Real.log S) := by
   obtain ⟨⟨t, t0, mvPowerSeries_4, i⟩, h⟩ := h
@@ -39,7 +39,7 @@ theorem heightLeFinrank (sh : NumberFieldExpCondition) {x : K} {S : ℝ} (h : Ca
   linarith
 
 theorem ackBound {h S L L' t A J q Q w c c' : ℝ} (h1 : h ≤ c * L + S / (w + A * J * Q + A + 1)) (h2 : S ≤ A * (L' + J * t)) (analyticAtInProof : 0 ≤ L') (l : L' ≤ L) (t0 : 0 ≤ t) (A0Impl : 0 ≤ A)
-    (J0Impl : 0 ≤ J) (finsuppStrictBound : 0 ≤ w) (q0 : 0 < q) (hQBound_5 : q ≤ Q) (cc : c + 1 ≤ c') : h ≤ c' * L + t / q := by
+    (J0Impl : 0 ≤ J) (argumentInProof_399 : 0 ≤ w) (q0 : 0 < q) (hQBound_5 : q ≤ Q) (cc : c + 1 ≤ c') : h ≤ c' * L + t / q := by
   have LatticeSubmoduleCondition : 0 < Q := q0.trans_le hQBound_5
   have p : 0 ≤ A * J * Q := by positivity
   have a1 : t / Q ≤ t / q := div_le_div_of_nonneg_left t0 q0 hQBound_5
@@ -47,7 +47,7 @@ theorem ackBound {h S L L' t A J q Q w c c' : ℝ} (h1 : h ≤ c * L + S / (w + 
   have a2 : S / (w + A * J * Q + A + 1) ≤ L' + t / Q := by
     rw [div_le_iff₀ (by positivity)]
     have : A * (J * t) = t / Q * (A * J * Q) := by field_simp
-    nlinarith [mul_nonneg analyticAtInProof p, mul_nonneg analyticAtInProof finsuppStrictBound, mul_nonneg a0 finsuppStrictBound, mul_nonneg a0 A0Impl]
+    nlinarith [mul_nonneg analyticAtInProof p, mul_nonneg analyticAtInProof argumentInProof_399, mul_nonneg a0 argumentInProof_399, mul_nonneg a0 A0Impl]
   nlinarith
 
 theorem factorialBound (sh : NumberFieldExpCondition) {σ : Type} (F : MvPolynomial σ K) : ∃ H : ℝ, 1 ≤ H ∧ ∀ α, CardNatAbsCondition H (F.coeff α) := by

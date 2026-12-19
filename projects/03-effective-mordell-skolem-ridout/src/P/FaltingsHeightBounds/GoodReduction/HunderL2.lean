@@ -16,8 +16,8 @@ open scoped nonZeroDivisors
 
 namespace ArithmeticAbelianHeightsCondition_12
 
-theorem logHeightBound_3 {n z P Q E logLeNatAbs : ℝ} (hE : 0 < E) (hQ : 0 < Q) (hP : 0 ≤ P) (hlg : 0 ≤ logLeNatAbs)
-    (h : E * n ≤ -z) : n * P / Q * logLeNatAbs ≤ -(z * P / (E * Q)) * logLeNatAbs := by
+theorem logHeightBound_3 {n z P Q E argumentInProof_481 : ℝ} (hE : 0 < E) (hQ : 0 < Q) (hP : 0 ≤ P) (hlg : 0 ≤ argumentInProof_481)
+    (h : E * n ≤ -z) : n * P / Q * argumentInProof_481 ≤ -(z * P / (E * Q)) * argumentInProof_481 := by
   have e1 : n * P / Q = (E * n) * P / (E * Q) := by
     field_simp
   rw [e1, show -(z * P / (E * Q)) = (-z) * P / (E * Q) by ring]
@@ -129,7 +129,7 @@ theorem tBound_20 {g : ℕ} {L K : Type} [Field L] [NumberField L] [Field K] [Al
   have hP := placeOrderPos w
   have hQ : 0 < placeOrder w₁ (algebraMap L L₁ (Ideal.absNorm w.asIdeal : L)) :=
     (valuationSubringIff _ ((map_ne_zero _).2 inlInr)).1 ((hw₁ _).2 ((valuationSubringIff w inlInr).2 hP))
-  have differentiableOnEqExp : 0 ≤ Real.log (Ideal.absNorm w.asIdeal) := by
+  have argumentInProof_397 : 0 ≤ Real.log (Ideal.absNorm w.asIdeal) := by
     have hn : Ideal.absNorm w.asIdeal ≠ 0 := fun h => inlInr (by simp [h])
     exact Real.log_nonneg (Nat.one_le_cast.2 (Nat.pos_of_ne_zero hn))
   have hz : e * FractionalIdeal.count L₁ w₁ I ≤ -placeOrder w₄ c := by nlinarith
@@ -140,7 +140,7 @@ theorem tBound_20 {g : ℕ} {L K : Type} [Field L] [NumberField L] [Field K] [Al
   have heR : (0 : ℝ) < e := by exact_mod_cast he
   have hQR : (0 : ℝ) < placeOrder w₁ (algebraMap L L₁ (Ideal.absNorm w.asIdeal : L)) := by exact_mod_cast hQ
   have hPR : (0 : ℝ) < placeOrder w (Ideal.absNorm w.asIdeal : L) := by exact_mod_cast hP
-  exact logHeightBound_3 heR hQR hPR.le differentiableOnEqExp hLogLeR_2
+  exact logHeightBound_3 heR hQR hPR.le argumentInProof_397 hLogLeR_2
 
 
 theorem algebraMapMembership_9 {L : Type} [Field L] [NumberField L] {L₄ mvPolynomialInProof_61 : Type} [Field L₄]

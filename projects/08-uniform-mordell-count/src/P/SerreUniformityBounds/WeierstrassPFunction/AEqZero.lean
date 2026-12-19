@@ -21,7 +21,7 @@ private theorem tendstoAtTop_24 {p : ℕ} (hp0 : 0 < p) (m : ℕ) :
   exact tendsto_id.atTop_div_const (Nat.cast_pos.mpr hp0)
 
 private theorem addDistinct_19 {p : ℕ} (hp0 : 0 < p) {k l : ℕ} (hk : k < p) (hl : l < p)
-    (existsDenCast : k ≠ l) :
+    (argumentInProof_398 : k ≠ l) :
     ∀ᶠ y : ℝ in atTop,
       modularFormUpperHalfPlane ((y * I + k) / p) ≠ modularFormUpperHalfPlane ((y * I + l) / p) := by
   have hp' : (p : ℂ) ≠ 0 := by exact_mod_cast hp0.ne'
@@ -37,12 +37,12 @@ private theorem addDistinct_19 {p : ℕ} (hp0 : 0 < p) {k l : ℕ} (hk : k < p) 
     have hk' : (k : ℤ) < p := by exact_mod_cast hk
     have hl' : (l : ℤ) < p := by exact_mod_cast hl
     have hk0Impl : (0 : ℤ) ≤ k := by positivity
-    have hAlgebraMapNeZero : (0 : ℤ) ≤ l := by positivity
+    have argumentInProof_405 : (0 : ℤ) ≤ l := by positivity
     rcases lt_trichotomy n 0 with hn0Impl | hn0Impl | hn0Impl
     · nlinarith
     · subst hn0Impl
       simp only [zero_mul, sub_eq_zero] at h3
-      exact existsDenCast (by exact_mod_cast h3)
+      exact argumentInProof_398 (by exact_mod_cast h3)
     · nlinarith
   have hE : ∀ y : ℝ, cexp (2 * Real.pi * I * ((y * I + k) / p)) =
       cexp (2 * Real.pi * I * ((y * I + l) / p)) * ω := by
@@ -404,9 +404,9 @@ theorem aEqZero_13 {p : ℕ} (hp : p.Prime) {a b c d : ℤ} (hdetImpl : a * d - 
     refine (eventually_gt_atTop 0).and ((Filter.eventually_all.mpr fun k ↦
       Filter.eventually_all.mpr fun l ↦ ?_).and
         (Filter.eventually_all.mpr fun k ↦ mulNeAdd hp.two_le k))
-    by_cases existsDenCast : k = l
-    · exact Filter.Eventually.of_forall fun y h ↦ absurd existsDenCast h
-    · exact (addDistinct_19 hp0 k.2 l.2 (fun h ↦ existsDenCast (Fin.ext h))).mono
+    by_cases argumentInProof_398 : k = l
+    · exact Filter.Eventually.of_forall fun y h ↦ absurd argumentInProof_398 h
+    · exact (addDistinct_19 hp0 k.2 l.2 (fun h ↦ argumentInProof_398 (Fin.ext h))).mono
         fun y hy _ ↦ hy
   obtain ⟨Y, hY⟩ := eventually_atTop.mp logHeightLeFinrank
   have hS : ((fun y : ℝ ↦ modularFormUpperHalfPlane (y * I)) '' Set.Ici Y).Infinite := by
@@ -417,7 +417,7 @@ theorem aEqZero_13 {p : ℕ} (hp : p.Prime) {a b c d : ℤ} (hdetImpl : a * d - 
     exact absurd (hR _ ⟨y, hy2, rfl⟩) (not_le.mpr hy1)
   apply aEqZero_29 hA hS
   rintro x ⟨y, hy, rfl⟩
-  obtain ⟨hy0, existsDenCast, hinf⟩ := hY y hy
+  obtain ⟨hy0, argumentInProof_398, hinf⟩ := hY y hy
   have hyI : 0 < ((y : ℂ) * I).im := by simpa using hy0
   refine ⟨Fin.cons (modularFormUpperHalfPlane (p * (y * I)))
     (fun k : Fin p ↦ modularFormUpperHalfPlane ((y * I + (k : ℕ)) / p)), ?_, ?_⟩
@@ -426,7 +426,7 @@ theorem aEqZero_13 {p : ℕ} (hp : p.Prime) {a b c d : ℤ} (hdetImpl : a * d - 
     · rintro ⟨k, hk⟩
       exact hinf k hk.symm
     · by_contra hNeInProof
-      exact existsDenCast k l hNeInProof hKlEqLog
+      exact argumentInProof_398 k l hNeInProof hKlEqLog
   · intro i
     refine Fin.cases ?_ (fun k ↦ ?_) i
     · simpa using hmul _ hyI

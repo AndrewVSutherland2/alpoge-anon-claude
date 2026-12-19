@@ -85,7 +85,7 @@ theorem monicEqZero_5 {l : α → R} (h : IsIntegral (Algebra.adjoin Ω (range l
   obtain ⟨q, rfl, -, c⟩ := Polynomial.lifts_and_degree_eq_and_monic ((Polynomial.mem_lifts p).2
     (Polynomial.map_surjective (aeval (R := Ω) l).rangeRestrict.toRingHom (aeval l).rangeRestrict_surjective p)) a
   exact ⟨q, c, (Polynomial.eval₂_map _ _ _).symm.trans b⟩
-theorem coneImpl (I : Ideal (MvPolynomial σ Ω)) [I.IsPrime] : ∃ (K : Type) (_ : Field K) (_ : Algebra Ω K) (ξ : σ → K),
+theorem exists_genericPoint (I : Ideal (MvPolynomial σ Ω)) [I.IsPrime] : ∃ (K : Type) (_ : Field K) (_ : Algebra Ω K) (ξ : σ → K),
     (∀ P, aeval ξ P = 0 ↔ P ∈ I) ∧ adjoin Ω (range ξ) = ⊤ ∧ Algebra.trdeg Ω K = Algebra.trdeg Ω (MvPolynomial σ Ω ⧸ I) := by
   let A := MvPolynomial σ Ω ⧸ I
   let ξ : σ → FractionRing A := fun j => algebraMap A _ (Ideal.Quotient.mk I (X j))

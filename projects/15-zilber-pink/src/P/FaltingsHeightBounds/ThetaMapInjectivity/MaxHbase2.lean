@@ -94,18 +94,18 @@ private theorem cardLeOne_4 {P D : Type*} (F : P → D → ℂ) (s : Finset P)
     · simp [h]
     · exact absurd (funext fun p => (hD ⟨p⟩).elim) (hli.ne_zero ⟨G, hG⟩)
 
-private theorem cardLePow_84 {g M j : ℕ} (hj : 1 ≤ j) {artinLSeries : ℝ}
+private theorem cardLePow_84 {g M j : ℕ} (hj : 1 ≤ j) {argumentInProof_132 : ℝ}
     (hS : ∀ k : ℕ, 1 ≤ k → ∀ s : Finset (MvPolynomial (CharZeroDerivationRankGermData g M ⊕ Frame g M) ℂ),
       (∀ G ∈ s, G.IsWeightedHomogeneous (frameInProof_22 g M) k) →
       LinearIndependent ℂ (fun G : s => fun τ : {τ : Matrix (Fin g) (Fin g) ℂ // SiegelImpl τ} =>
         aeval (frameInProof_23 M τ.1) G.1) →
-      (s.card : ℝ) ≤ artinLSeries * (k : ℝ) ^ (g * (g + 1) / 2))
+      (s.card : ℝ) ≤ argumentInProof_132 * (k : ℝ) ^ (g * (g + 1) / 2))
     (s : Finset (MvPolynomial (CharZeroDerivationRankGermData g M ⊕ CharZeroDerivationRankGermData g M) ℂ))
     (hs : ∀ G ∈ s, G.IsWeightedHomogeneous (elimInProof_39 g M) (j, 0))
     (hli : LinearIndependent ℂ (fun G : s =>
         fun p : {τ : Matrix (Fin g) (Fin g) ℂ // SiegelImpl τ} × (Fin g → ℂ) =>
           aeval (elimInProof_35 M p.1.1 p.2) G.1)) :
-    (s.card : ℝ) ≤ artinLSeries * (j : ℝ) ^ (g * (g + 1) / 2) := by
+    (s.card : ℝ) ≤ argumentInProof_132 * (j : ℝ) ^ (g * (g + 1) / 2) := by
   classical
   set v : MvPolynomial (CharZeroDerivationRankGermData g M ⊕ Frame g M) ℂ →
       {τ : Matrix (Fin g) (Fin g) ℂ // SiegelImpl τ} → ℂ :=
@@ -212,16 +212,16 @@ private theorem linearIndependentGtMatrix {g M j l : ℕ} (hM : 0 < M) (hl : 1 �
 
 theorem maxHbase : ArithmeticAbelianHeightsCondition_347 := by
   intro hS hZImpl hC g M
-  obtain ⟨artinLSeries, derivationInProof_134⟩ := hS g M
+  obtain ⟨argumentInProof_132, derivationInProof_134⟩ := hS g M
   obtain ⟨SubmoduleCardCondition_3, hKC⟩ := hC g M
-  refine ⟨max 1 (max artinLSeries SubmoduleCardCondition_3), fun j l s hs hli => ?_⟩
+  refine ⟨max 1 (max argumentInProof_132 SubmoduleCardCondition_3), fun j l s hs hli => ?_⟩
   have hbase : (1 : ℝ) ≤ ((j + l + 1 : ℕ) : ℝ) ^ (g * (g + 1) / 2 + g) :=
     one_le_pow₀ (by exact_mod_cast Nat.le_add_left 1 _)
   have hconst : s.card ≤ 1 →
-      (s.card : ℝ) ≤ max 1 (max artinLSeries SubmoduleCardCondition_3) * ((j + l + 1 : ℕ) : ℝ) ^ (g * (g + 1) / 2 + g) := by
+      (s.card : ℝ) ≤ max 1 (max argumentInProof_132 SubmoduleCardCondition_3) * ((j + l + 1 : ℕ) : ℝ) ^ (g * (g + 1) / 2 + g) := by
     intro h
     have h' : (s.card : ℝ) ≤ 1 := by exact_mod_cast h
-    have := le_max_left (1 : ℝ) (max artinLSeries SubmoduleCardCondition_3)
+    have := le_max_left (1 : ℝ) (max argumentInProof_132 SubmoduleCardCondition_3)
     nlinarith
   rcases Nat.eq_zero_or_pos M with rfl | hM
   · refine hconst (cardLeOne_4
@@ -257,14 +257,14 @@ theorem maxHbase : ArithmeticAbelianHeightsCondition_347 := by
           _ ≤ _ :=
             pow_le_pow_right₀ (by exact_mod_cast Nat.le_add_left 1 _) (Nat.le_add_right _ _)
       have hjpImpl : (0 : ℝ) ≤ (j : ℝ) ^ (g * (g + 1) / 2) := by positivity
-      have hK : artinLSeries ≤ max 1 (max artinLSeries SubmoduleCardCondition_3) := (le_max_left _ _).trans (le_max_right _ _)
-      have hK0 : (0 : ℝ) ≤ max 1 (max artinLSeries SubmoduleCardCondition_3) := le_trans zero_le_one (le_max_left _ _)
-      calc (s.card : ℝ) ≤ artinLSeries * (j : ℝ) ^ (g * (g + 1) / 2) := h
-        _ ≤ max 1 (max artinLSeries SubmoduleCardCondition_3) * (j : ℝ) ^ (g * (g + 1) / 2) :=
+      have hK : argumentInProof_132 ≤ max 1 (max argumentInProof_132 SubmoduleCardCondition_3) := (le_max_left _ _).trans (le_max_right _ _)
+      have hK0 : (0 : ℝ) ≤ max 1 (max argumentInProof_132 SubmoduleCardCondition_3) := le_trans zero_le_one (le_max_left _ _)
+      calc (s.card : ℝ) ≤ argumentInProof_132 * (j : ℝ) ^ (g * (g + 1) / 2) := h
+        _ ≤ max 1 (max argumentInProof_132 SubmoduleCardCondition_3) * (j : ℝ) ^ (g * (g + 1) / 2) :=
             mul_le_mul_of_nonneg_right hK hjpImpl
         _ ≤ _ := mul_le_mul_of_nonneg_left hj1 hK0
   · have h := hKC j l hl s hs (linearIndependentGtMatrix hM hl hZImpl s hs hli)
-    have hK : SubmoduleCardCondition_3 ≤ max 1 (max artinLSeries SubmoduleCardCondition_3) := (le_max_right _ _).trans (le_max_right _ _)
+    have hK : SubmoduleCardCondition_3 ≤ max 1 (max argumentInProof_132 SubmoduleCardCondition_3) := (le_max_right _ _).trans (le_max_right _ _)
     calc (s.card : ℝ) ≤ SubmoduleCardCondition_3 * ((j + l + 1 : ℕ) : ℝ) ^ (g * (g + 1) / 2 + g) := h
       _ ≤ _ := mul_le_mul_of_nonneg_right hK (by linarith)
 

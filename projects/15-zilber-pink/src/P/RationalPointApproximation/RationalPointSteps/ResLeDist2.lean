@@ -26,7 +26,7 @@ open Classical in
 theorem resLeDist (hA : d.NumberFieldAlgebraMapCondition 2000) (ω : TotalDegreeRegularCondition) {S δ : ℝ} (hS : 100 ≤ S) (hδ : 1 / S ≤ δ) (hδ₁ : δ ≤ 1)
     {k : ℕ} (hk : 1 ≤ k) (existsIsUnitFactorial : Fin k → Matrix (Fin 2) (Fin 2) ℤ) (hdetImpl : ∀ v, (existsIsUnitFactorial v).det = 1)
     (hap : Pairwise fun v w => existsIsUnitFactorial v 0 0 * existsIsUnitFactorial w 0 1 - existsIsUnitFactorial v 0 1 * existsIsUnitFactorial w 0 0 ≠ 0) {Hn : ℕ} (hHn : 1 ≤ Hn)
-    (hH : ∀ v, maxEntryNatAbs (existsIsUnitFactorial v) ≤ Hn) (differentiableOnEqExp : Real.log Hn ≤ S) (hoff : ∀ v, existsIsUnitFactorial v 0 1 ≠ 0)
+    (hH : ∀ v, maxEntryNatAbs (existsIsUnitFactorial v) ≤ Hn) (argumentInProof_397 : Real.log Hn ≤ S) (hoff : ∀ v, existsIsUnitFactorial v 0 1 ≠ 0)
     {u : A.M.F} (primeInProof : A.IsFiniteStepGenerated u) {carrierInProof_21 : ℝ} (hu : StepCondition u carrierInProof_21) {t ρ₀ : ℝ} (ht : 1 ≤ t) (hOneBound_25 : 1 ≤ ρ₀)
     {y : Fin k → A.M.F} {R : ℝ} {B : Fin k → ℝ} (hy : ∀ v, IsRat d (y v) R (B v))
     (stepInProof_21 : ∀ v a, u.step (a / t + ρ₀) ≤ (y v).step a ∧ (y v).step a ≤ u.step (a / t - ρ₀))
@@ -229,7 +229,7 @@ theorem resLeDist (hA : d.NumberFieldAlgebraMapCondition 2000) (ω : TotalDegree
       rw [← Finset.sum_div]
       apply ProdPrimesDvdProdImageTheory.ltOfLtOfLeGcongrLe hS hδ hΛ
       calc ∑ v, Real.log |(existsIsUnitFactorial v 0 1 : ℝ)| ≤ ∑ _v : Fin k, S :=
-            Finset.sum_le_sum fun v _ => (ProdPrimesDvdProdImageTheory.logBound_142 (hH v) (hoff v)).trans differentiableOnEqExp
+            Finset.sum_le_sum fun v _ => (ProdPrimesDvdProdImageTheory.logBound_142 (hH v) (hoff v)).trans argumentInProof_397
         _ = k * S := by simp
         _ ≤ S * S := mul_le_mul_of_nonneg_right hkS hS0.le
         _ = S ^ 2 := by ring

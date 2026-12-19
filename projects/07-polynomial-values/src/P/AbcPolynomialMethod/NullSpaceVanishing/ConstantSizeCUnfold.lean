@@ -2,7 +2,7 @@ import P.AbcPolynomialMethod.NullSpaceVanishing.DepTotalDegree
 
 open scoped NNReal
 namespace Arithmetic.ConstantTuple.RuleSystem
-open Arithmetic.E Arithmetic.E.ConstantHAbcStatementCondition
+open Arithmetic.E Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 
 variable [CardNatAbsCondition]
 

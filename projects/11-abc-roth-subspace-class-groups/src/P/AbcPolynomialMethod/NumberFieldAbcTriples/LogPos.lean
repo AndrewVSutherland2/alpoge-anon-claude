@@ -21,7 +21,7 @@ theorem logPos_9 {K : Type} [Field K] [NumberField K] (x : K) :
   have hNeInProof : Ideal.absNorm (Ideal.span {a, b}) * Ideal.absNorm B ≠ 0 := by
     rw [hnorm, Int.natAbs_ne_zero]; exact Algebra.norm_ne_zero_iff.mpr hb0Impl
   obtain ⟨hI0, hB0⟩ := mul_ne_zero_iff.mp hNeInProof
-  have differentiableOnEqExp : ExplicitBounds.AbsNormFinrankPosTheory.normFinrank b =
+  have argumentInProof_397 : ExplicitBounds.AbsNormFinrankPosTheory.normFinrank b =
       Real.log (Ideal.absNorm (Ideal.span {a, b}) : ℝ) + Real.log (Ideal.absNorm B : ℝ) := by
     rw [ExplicitBounds.AbsNormFinrankPosTheory.normFinrank, ← Int.cast_abs, ← Nat.cast_natAbs, ← hnorm, Nat.cast_mul,
       Real.log_mul (by exact_mod_cast hI0) (by exact_mod_cast hB0)]
@@ -37,9 +37,9 @@ theorem logPos_9 {K : Type} [Field K] [NumberField K] (x : K) :
       exact Ideal.mul_mem_mul (Ideal.absNorm_mem B) (Ideal.subset_span (by simp))
     obtain ⟨y, hy⟩ := Ideal.mem_span_singleton'.1 hmem
     refine ⟨y, ?_⟩
-    have hValueEqZero_18 : (b : K) ≠ 0 := by exact_mod_cast hb0Impl
+    have argumentInProof_421 : (b : K) ≠ 0 := by exact_mod_cast hb0Impl
     have e : (y : K) * b = Ideal.absNorm B * a := by exact_mod_cast congrArg ((↑) : 𝓞 K → K) hy
-    rw [mul_div_assoc', eq_div_iff hValueEqZero_18, e]
+    rw [mul_div_assoc', eq_div_iff argumentInProof_421, e]
   · linarith
   · calc Real.log (max 1 (w ((a : K) / b)))
         ≤ (w.mult : ℝ) * Real.log (max 1 (w ((a : K) / b))) :=

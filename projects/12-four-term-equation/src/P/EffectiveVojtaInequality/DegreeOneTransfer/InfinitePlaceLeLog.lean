@@ -64,7 +64,7 @@ theorem infinitePlaceLeLog_2 {ζ φ : Type} [Fintype ζ] [Fintype φ] (A : ℕ) 
   have hFinitePlaceIdentity_8 : ∀ w : FinitePlace F, 0 < w Θ := fun w => FinitePlace.pos_iff.mpr hΘ
   have pE : ∀ w : FinitePlace F, 0 < w E := fun w => FinitePlace.pos_iff.mpr hE
   have pβ : ∀ (w : FinitePlace F) f, 0 < w (β f) := fun w f => FinitePlace.pos_iff.mpr (hβ f)
-  have firstWronskianRatio : ∀ (w : FinitePlace F) f, 0 < w (n' f : F) := fun w f => FinitePlace.pos_iff.mpr (hFrameEqHn f)
+  have existsIsUnitFactorial_2 : ∀ (w : FinitePlace F) f, 0 < w (n' f : F) := fun w f => FinitePlace.pos_iff.mpr (hFrameEqHn f)
   set x : Option φ → 𝓞 F := fun o => Option.elim o L₀ L with hx
   have hgg := logIdentity_33 x none hValueNonneg_87 S hMapMulIdentity_3
   have hLogIdentityIdentity := logIdentity_33 (fun _ : Unit => L₀) () hValueNonneg_87 S hMapMulIdentity_3
@@ -81,7 +81,7 @@ theorem infinitePlaceLeLog_2 {ζ φ : Type} [Fintype ζ] [Fintype φ] (A : ℕ) 
     intro h; rw [h, mul_zero] at hIdealGtElim
     have : Ideal.span {L₀} ≠ ⊥ := by rwa [Ne, Ideal.span_singleton_eq_bot]
     exact this (Ideal.absNorm_eq_zero_iff.mp hIdealGtElim.symm)
-  have differentiableOnEqExp : Real.log (Ideal.absNorm mvPolynomialEqDet) =
+  have argumentInProof_397 : Real.log (Ideal.absNorm mvPolynomialEqDet) =
       Real.log (Ideal.absNorm (Ideal.span {L₀})) - Real.log (Ideal.absNorm (Ideal.span (Set.range x))) := by
     rw [← hIdealGtElim]; push_cast
     rw [Real.log_mul (by exact_mod_cast hIdealDistinct_5) (by exact_mod_cast hLogEqLogNonneg_43)]; ring
@@ -93,8 +93,8 @@ theorem infinitePlaceLeLog_2 {ζ φ : Type} [Fintype ζ] [Fintype φ] (A : ℕ) 
   have hstepImpl : ∀ w : FinitePlace F, Real.log (w (L (b w) : F)) - Real.log (w (L₀ : F)) =
       A * Real.log (w (n' (b w) : F)) - Real.log (w (β (b w))) - Real.log (w Θ) := fun w => by
     rw [hL, hnGe, map_div₀, map_mul, map_mul, map_pow,
-      Real.log_div (mul_pos (pE w) (pow_pos (firstWronskianRatio w _) _)).ne' (pβ w _).ne',
-      Real.log_mul (pE w).ne' (pow_pos (firstWronskianRatio w _) _).ne', Real.log_mul (pE w).ne' (hFinitePlaceIdentity_8 w).ne', Real.log_pow]
+      Real.log_div (mul_pos (pE w) (pow_pos (existsIsUnitFactorial_2 w _) _)).ne' (pβ w _).ne',
+      Real.log_mul (pE w).ne' (pow_pos (existsIsUnitFactorial_2 w _) _).ne', Real.log_mul (pE w).ne' (hFinitePlaceIdentity_8 w).ne', Real.log_pow]
     ring
   have hFinitePlace_14 : ∀ w : FinitePlace F, (⨆ j, w (m (b w) j : F)) = w (n' (b w) : F) := fun w => by
     apply le_antisymm
@@ -102,7 +102,7 @@ theorem infinitePlaceLeLog_2 {ζ φ : Type} [Fintype ζ] [Fintype φ] (A : ℕ) 
       intro j
       cases j with
       | none => rw [hm0]
-      | some i => rw [hm, map_mul]; exact mul_le_of_le_one_right (firstWronskianRatio w _).le (hzb w i)
+      | some i => rw [hm, map_mul]; exact mul_le_of_le_one_right (existsIsUnitFactorial_2 w _).le (hzb w i)
     · have h := le_ciSup (f := fun j => w (m (b w) j : F))
         (Set.finite_range fun j => w (m (b w) j : F)).bddAbove none
       simpa [hm0] using h
@@ -129,7 +129,7 @@ theorem infinitePlaceLeLog_2 {ζ φ : Type} [Fintype ζ] [Fintype φ] (A : ℕ) 
     exact (Function.mem_support.mp hw) (by rw [hTautoIdentity w h (b w), Real.log_one])
   have hmainImpl : ∑ w ∈ S, (A * Real.log (w (n' (b w) : F)) - Real.log (w (β (b w))) - Real.log (w Θ)) ≤
       Real.log (Ideal.absNorm mvPolynomialEqDet) := by
-    rw [differentiableOnEqExp, hgg, hLogIdentityIdentity]
+    rw [argumentInProof_397, hgg, hLogIdentityIdentity]
     have h1 : ∀ w ∈ S, A * Real.log (w (n' (b w) : F)) - Real.log (w (β (b w))) - Real.log (w Θ) ≤
         Real.log (⨆ o, w (x o : F)) - Real.log (w (L₀ : F)) := fun w _ => by
       rw [← hstepImpl w]

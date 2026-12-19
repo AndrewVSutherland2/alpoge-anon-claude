@@ -114,7 +114,7 @@ open Polynomial WeierstrassCurve.Affine IsogenyEstimates.TranscendenceMethod.U I
 theorem hlengthArrIdentity_2 : IsogenyEstimates.TranscendenceMethod.U.PeriodPairLIdentityCondition_2 := by
   intro l L L' hf hlength
   obtain ⟨haddImpl, hkerImpl, -⟩ := arrIdentityIffLattice l L hf
-  obtain ⟨hAlgebraMapNeZero, hl1Impl⟩ := inrNeZero_2 l L haddImpl hkerImpl
+  obtain ⟨argumentInProof_405, hl1Impl⟩ := inrNeZero_2 l L haddImpl hkerImpl
   have := arrIdentity_2 l L L' haddImpl hkerImpl hlength
   refine ⟨inferInstance, fun z hz => ?_⟩
   have hLz : z ∉ L.lattice := fun h => hz (hlength h)
@@ -124,7 +124,7 @@ theorem hlengthArrIdentity_2 : IsogenyEstimates.TranscendenceMethod.U.PeriodPair
     obtain ⟨w, hw, rfl⟩ := (arrIdentityIffLattice_3 l L L' haddImpl T).mp hT
     have := (arrIdentityIffLattice_2 l L haddImpl hkerImpl z w).mp he
     exact hz (by have h2 := L'.lattice.add_mem (hlength this) hw; rwa [sub_add_cancel] at h2)
-  have h1 := IsogenyEstimates.V.submoduleKey_2 ℂ l hAlgebraMapNeZero hl1Impl (addSubgroupToAffine_2 L L' (arrIdentity l) (weierstrassCurveSubmodule l)) ℂ
+  have h1 := IsogenyEstimates.V.submoduleKey_2 ℂ l argumentInProof_405 hl1Impl (addSubgroupToAffine_2 L L' (arrIdentity l) (weierstrassCurveSubmodule l)) ℂ
     (toAffinePoint_17 L (arrIdentity l) (weierstrassCurveSubmodule l) z) hSC
   simp only [tIdentity_12, Algebra.algebraMap_self, RingHom.id_apply] at h1
   rw [finsum_mem_eq_finite_toFinset_sum _ (IsogenyEstimates.V.LogDerivNcardSdiffSingletonAddOneTheory.subsetToFinite l _)] at h1
@@ -134,7 +134,7 @@ theorem hlengthArrIdentity_2 : IsogenyEstimates.TranscendenceMethod.U.PeriodPair
 theorem hlengthArrIdentity_3 : IsogenyEstimates.TranscendenceMethod.U.PeriodPairLIdentityCondition_6 := by
   intro l L L' hf hlength z hz
   obtain ⟨haddImpl, hkerImpl, -⟩ := arrIdentityIffLattice l L hf
-  obtain ⟨hAlgebraMapNeZero, hl1Impl⟩ := inrNeZero_2 l L haddImpl hkerImpl
+  obtain ⟨argumentInProof_405, hl1Impl⟩ := inrNeZero_2 l L haddImpl hkerImpl
   have := arrIdentity_2 l L L' haddImpl hkerImpl hlength
   have hLz : z ∉ L.lattice := fun h => hz (hlength h)
   have hSC : ∀ T ∈ addSubgroupToAffine_2 L L' (arrIdentity l) (weierstrassCurveSubmodule l), toAffinePoint_17 L (arrIdentity l) (weierstrassCurveSubmodule l) z ≠ IsogenyEstimates.V.toAffinePoint l ℂ T := by
@@ -143,7 +143,7 @@ theorem hlengthArrIdentity_3 : IsogenyEstimates.TranscendenceMethod.U.PeriodPair
     obtain ⟨w, hw, rfl⟩ := (arrIdentityIffLattice_3 l L L' haddImpl T).mp hT
     have := (arrIdentityIffLattice_2 l L haddImpl hkerImpl z w).mp he
     exact hz (by have h2 := L'.lattice.add_mem (hlength this) hw; rwa [sub_add_cancel] at h2)
-  have h1 := IsogenyEstimates.V.submoduleKey ℂ l hAlgebraMapNeZero hl1Impl (addSubgroupToAffine_2 L L' (arrIdentity l) (weierstrassCurveSubmodule l)) ℂ
+  have h1 := IsogenyEstimates.V.submoduleKey ℂ l argumentInProof_405 hl1Impl (addSubgroupToAffine_2 L L' (arrIdentity l) (weierstrassCurveSubmodule l)) ℂ
     (toAffinePoint_17 L (arrIdentity l) (weierstrassCurveSubmodule l) z) hSC
   simp only [tIdentity_12, Algebra.algebraMap_self] at h1
   rw [arrIdentityIdentity_4 l L L' haddImpl hkerImpl hlength z hz, ← (pointSubmoduleEqArrIdentity l L hkerImpl z hLz).1,
@@ -164,12 +164,12 @@ theorem evalEqPeriodPair (L : PeriodPair) (c z : ℂ) (hz : z ∉ L.lattice) :
   simp only [periodPairDerivWeierstrassP, periodPairWeierstrassP_2, lIdentity, eval_sub, eval_add, eval_mul, eval_pow, eval_X, eval_C]
   linear_combination h / 4
 
-theorem evalEqExpSym (l : ℂ) (hAlgebraMapNeZero : l ≠ 0) (hl1Impl : l ≠ 1) (expSym : AddSubgroup (weierstrassCurveSubmodule l).toAffine.Point)
+theorem evalEqExpSym (l : ℂ) (argumentInProof_405 : l ≠ 0) (hl1Impl : l ≠ 1) (expSym : AddSubgroup (weierstrassCurveSubmodule l).toAffine.Point)
     [Finite expSym] (a v w : ℂ) (h : MatrixConditionZModCondition (RingHom.id ℂ) a (IsogenyEstimates.V.submoduleZMod_4 l expSym) v w) :
     (f l).eval a * w ^ 2 = (g l expSym).eval v := by
   obtain ⟨p, q, hq, hz, hvImpl, hw⟩ := h
   have hq0Impl : q ≠ 0 := by rintro rfl; simp at hq
-  have H := IsogenyEstimates.V.submoduleSubEqZero ℂ l hAlgebraMapNeZero hl1Impl expSym
+  have H := IsogenyEstimates.V.submoduleSubEqZero ℂ l argumentInProof_405 hl1Impl expSym
   rw [hz, algebraMapIdentity_85 p q hq0Impl] at H
   have hqa := algebraMapNeZero_9 hq0Impl
   simp only [g, map_add, map_mul, map_pow, aeval_X, aeval_C] at H
@@ -200,7 +200,7 @@ open Polynomial WeierstrassCurve.Affine IsogenyEstimates.TranscendenceMethod.U I
 theorem hlengthArrIdentity : IsogenyEstimates.TranscendenceMethod.U.PeriodPairLIdentityCondition_4 := by
   intro l L L' hf hlength
   obtain ⟨haddImpl, hkerImpl, -⟩ := arrIdentityIffLattice l L hf
-  obtain ⟨hAlgebraMapNeZero, hl1Impl⟩ := inrNeZero_2 l L haddImpl hkerImpl
+  obtain ⟨argumentInProof_405, hl1Impl⟩ := inrNeZero_2 l L haddImpl hkerImpl
   have := arrIdentity_2 l L L' haddImpl hkerImpl hlength
   have key : ∀ z : ℂ, z ∉ L'.lattice →
       (lIdentity L' (arrIdentity l)).eval (periodPairWeierstrassP_2 L' (arrIdentity l) z) = (g l (addSubgroupToAffine_2 L L' (arrIdentity l) (weierstrassCurveSubmodule l))).eval (periodPairWeierstrassP_2 L' (arrIdentity l) z) := by
@@ -216,7 +216,7 @@ theorem hlengthArrIdentity : IsogenyEstimates.TranscendenceMethod.U.PeriodPairLI
     have hrep := algebraMapMemToFinset l (addSubgroupToAffine_2 L L' (arrIdentity l) (weierstrassCurveSubmodule l)) (pointSubmodule (toAffinePoint_17 L (arrIdentity l) (weierstrassCurveSubmodule l) z))
       (fun T hT => (hkeyImpl T hT).1)
     simp only [Algebra.algebraMap_self] at hrep
-    have hvImpl := evalEqExpSym l hAlgebraMapNeZero hl1Impl _ _ _ _ hrep
+    have hvImpl := evalEqExpSym l argumentInProof_405 hl1Impl _ _ _ _ hrep
     have ev := hrep.ratFuncIdentity
     have ha := (hlengthArrIdentity_2 l L L' hf hlength).2 z hz
     have hb := hlengthArrIdentity_3 l L L' hf hlength z hz

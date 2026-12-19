@@ -2,7 +2,7 @@ module
 
 public import P.ResidueConePoints.ProfileSpans.SqrtBound
 import P.ResidueGeometry.SplittingSteps.FinrankBound
-import P.Framework.PrimePowerFiltrations.EquivariantRules.ZilberPinkHeightsIdentity
+import P.Framework.PrimePowerFiltrations.EquivariantRules.EntropyDistBound
 import P.Framework.PrimePowerFiltrations.EquivariantRules.DisjointBound
 import P.Framework.PointHyperplaneModels.EmbeddingsAndLimits.Setoid
 import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.FixFlat

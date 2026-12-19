@@ -3,7 +3,7 @@ import P.ArithmeticMiyaokaYau.BranchFrames.UltrafilterEventuallyExistsIff
 
 noncomputable section
 
-namespace Arithmetic.Parshin.DataImpl
+namespace Arithmetic.Parshin.BranchFrames
 
 open Module FunctionFieldCurves IntermediateField SpecialisationHeights UnivFilterCondition Filter DynamicalSetting Val
 open scoped Classical NNReal
@@ -35,4 +35,4 @@ theorem leSelfPowNatAbs : LiftCountCondition_2 := by
       split_ifs <;> simp
   exact ⟨fun γ => (key γ).1, fun γ _ => hx γ, fun w hw j γ _ => (key γ).2 w hw j⟩
 
-end Arithmetic.Parshin.DataImpl
+end Arithmetic.Parshin.BranchFrames

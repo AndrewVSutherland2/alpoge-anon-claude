@@ -62,9 +62,9 @@ theorem idealIdentity_11 (w : FinitePlace K) {a : K} (ha : a ≠ 0) :
       (FractionalIdeal.spanSingleton (𝓞 K)⁰ a)) := by
   rw [← FinitePlace.norm_embedding_eq, FinitePlace.norm_embedding', valuationEqWithZero_3 _ ha,
     WithZeroMulInt.toNNReal_neg_apply _ WithZero.exp_ne_zero]
-  have differentiableOnEqExp : ∀ n : ℤ, Multiplicative.toAdd (WithZero.unzero (WithZero.exp_ne_zero (a := n))) = n :=
+  have argumentInProof_397 : ∀ n : ℤ, Multiplicative.toAdd (WithZero.unzero (WithZero.exp_ne_zero (a := n))) = n :=
     fun _ => rfl
-  rw [differentiableOnEqExp]
+  rw [argumentInProof_397]
   simp [idealAbsNorm_6]
 
 theorem xLeOne_2 {X : FractionalIdeal (𝓞 K)⁰ K} (hX : X ≠ 0)

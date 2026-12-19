@@ -1,4 +1,4 @@
-import P.SiegelThetaBounds.IntegralClosureBounds.ComapSubmodule
+import P.SiegelThetaBounds.IntegralClosureBounds.Comap
 
 set_option autoImplicit false
 noncomputable section
@@ -123,11 +123,11 @@ theorem valuationBound_14 (hF : ArithmeticSubmoduleMatrixCondition K j) (hπ : P
 variable [CharZero K] [IsAlgClosed L]
 
 omit [IsDomain R] [UniqueFactorizationMonoid R] in
-theorem detIdentityLeM : IsGalois K L := have := normalInProof (K := K) (L := L); ⟨⟩
+theorem isGalois_of_isAlgClosed : IsGalois K L := have := normalInProof (K := K) (L := L); ⟨⟩
 
 theorem isIntegralEqMul (hF : ArithmeticSubmoduleMatrixCondition K j) (hW : ∀ x, j x ∈ W) {f : L} (H : ∀ O, intermediateFieldInProof j W O → f ∈ O) : idealMvPolynomial_2 j W f := by
   classical
-  have := detIdentityLeM (K := K) (L := L)
+  have := isGalois_of_isAlgClosed (K := K) (L := L)
   have key : ∀ π, ∃ a, (j.IsIntegralElem a ∧ W.valuation a = 1) ∧
       (Prime π → ∃ O, Over j π O ∧ ∀ g : L ≃ₐ[K] L, g (a * f) ∈ O) := fun π => by
     refine (em (Prime π)).elim (fun hπ => ?_) fun h => ⟨1, ⟨j.isIntegralElem_one, map_one _⟩, fun e => (h e).elim⟩
@@ -169,7 +169,7 @@ def matrixZMod {A : Subring L} (hF : ∀ g : L ≃ₐ[K] L, ∀ a ∈ A, g a ∈
 theorem matrixZModIdentity_16 {A : Subring L} (hF : ∀ g : L ≃ₐ[K] L, ∀ a ∈ A, g a ∈ A) {F : Type} [CommRing F] [IsDomain F] (φ ψ : A →+* F)
     (h : ∀ b : A, b.1 ∈ Set.range (algebraMap K L) → φ b = ψ b) : ∃ g, ∀ b, ψ b = φ (matrixZMod hF g b) := by
   classical
-  have := detIdentityLeM (K := K) (L := L)
+  have := isGalois_of_isAlgClosed (K := K) (L := L)
   have lc : ∀ b, IsLocallyConstant fun g => matrixZMod hF g b := fun b => .desc _ Subtype.val (constEqC b.1) Subtype.val_injective
   have key : ∀ c : A[X], ∃ g, c.map ψ = (c.map (matrixZMod hF g)).map φ := fun c => by
     have fin : IsLocallyConstant fun g => c.map (matrixZMod hF g) := by

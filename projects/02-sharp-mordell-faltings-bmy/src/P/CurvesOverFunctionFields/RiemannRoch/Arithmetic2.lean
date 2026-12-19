@@ -69,7 +69,7 @@ import P.CurvesOverFunctionFields.RiemannRoch.AlgebraMapPlace
 import P.CurvesOverFunctionFields.RiemannRoch.ValuationIdentityNatAbs
 import P.CurvesOverFunctionFields.RiemannRoch.LamPlace
 import P.CurvesOverFunctionFields.RiemannRoch.RatFuncTranscendentalX
-import P.CurvesOverFunctionFields.RepartitionDuality.InlMapZero
+import P.CurvesOverFunctionFields.RepartitionDuality.PrimeXSubC
 import P.CurvesOverFunctionFields.RiemannRoch.FilterValuationIdentity
 import P.CurvesOverFunctionFields.RiemannRoch.HstrictIdeal
 

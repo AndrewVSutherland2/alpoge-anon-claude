@@ -190,13 +190,13 @@ theorem famInProof_5 (E : FieldCharZeroCharZeroQuotData) {g g' : ℕ} (h : g ≤
     E.FamImpl g' w :=
   ⟨hw.1.trans h, hw.2.1.trans h, fun l => algOfSize h (hw.2.2 l)⟩
 
-theorem lamBound_9 (hG : ValuationCondition G) (b : ℕ) : b ≤ G b :=
+theorem lamBound_9 (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b :=
   (Nat.le_add_right b 2).trans ((Nat.le_self_pow (by omega) _).trans (hG.2 b))
 
-theorem powLeSize (hG : ValuationCondition G) {i j : ℕ} (hij : i ≤ j) (b : ℕ) : G^[i] b ≤ G^[j] b :=
+theorem powLeSize (hG : IsGrowthFunction G) {i j : ℕ} (hij : i ≤ j) (b : ℕ) : G^[i] b ≤ G^[j] b :=
   Function.monotone_iterate_of_id_le (fun b => lamBound_9 hG b) hij b
 
-theorem algOfSize_81 (hG : ValuationCondition G) (hA : AlgOfSizeNatAbsCondition G) (E : FieldCharZeroCharZeroQuotData) {h : ℕ} {a b : E.K} (ha : AlgOfSize h E.y a)
+theorem algOfSize_81 (hG : IsGrowthFunction G) (hA : AlgOfSizeNatAbsCondition G) (E : FieldCharZeroCharZeroQuotData) {h : ℕ} {a b : E.K} (ha : AlgOfSize h E.y a)
     (hb : AlgOfSize h E.y b) {t s : ℕ} (ht : t ≤ 2 ^ G h) (hs : s ≤ 2 ^ G h) :
     AlgOfSize (G^[4] h) E.y ((t : E.K) * a - (s : E.K) * b) := by
   have h1 := lamBound_9 hG h
@@ -230,7 +230,7 @@ theorem algOfSizeBound (E : FieldCharZeroCharZeroQuotData) {γ : Type} (c : γ �
   exact ⟨fun k => algOfSize hh (hw k), hi, fun j =>
     isIntegral_algebraMap (R := Algebra.adjoin (gen c) (Set.range w)) (x := ⟨w j, Algebra.subset_adjoin ⟨j, rfl⟩⟩)⟩
 
-theorem mvPolynomialNeAeval_3 (hG : ValuationCondition G) (hA : AlgOfSizeNatAbsCondition G) (hD : FamAlgebraicIndependentCondition_2 G) (E : FieldCharZeroCharZeroQuotData) {γ : Type} [Fintype γ]
+theorem mvPolynomialNeAeval_3 (hG : IsGrowthFunction G) (hA : AlgOfSizeNatAbsCondition G) (hD : FamAlgebraicIndependentCondition_2 G) (E : FieldCharZeroCharZeroQuotData) {γ : Type} [Fintype γ]
     (c : γ → E.K) : ∀ (m h : ℕ) (w : Fin m → E.K), E.FamImpl h c → m ≤ h → (∀ j, AlgOfSize h E.y (w j)) →
       ∃ (r : ℕ) (ℓ : Fin r → Fin m → ℤ), r ≤ m ∧ (∀ k, AlgOfSize (G^[4 * m] h) E.y (∑ j, ℓ k j * w j)) ∧
         AlgebraicIndependent (gen c) (fun k => ∑ j, ℓ k j * w j) ∧

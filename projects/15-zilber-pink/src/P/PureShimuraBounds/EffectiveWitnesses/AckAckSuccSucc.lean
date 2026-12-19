@@ -83,7 +83,7 @@ theorem powBoundInProof_27 (g : submoduleCompletion F) (h : F ≤ G) (k : ℕ) :
   rw [powLeAck_3, powLeAck_3]; exact g.mono.iterate_le_of_le h _
 theorem frameInProof.mvPolynomialPolynomial (M : MonoFamIsClosedIInterData X) (k : ℕ) (h : submoduleCompletion (B m) → X (casesZero^[k] (mvPolynomialPolynomial (casesZero^[i] (B m))))) (a : 6 ≤ m := by decide) (b : i ≤ 999 := by decide) :
     frameInProof (m + 1) k X := fun _ _ l => M _ _ (powBoundInProof_27 (submoduleCompletion_5 (submoduleCompletion_4 (submoduleCompletion_7 a) i)) ((monotoneIterateOfIdLeLtAckRight_3 a b).B.trans l) k) (h (submoduleCompletion_7 a))
-theorem fin (a : 6 ≤ m) (b : i ≤ 999) (R : ℕ) (h : ContainsSpecialLinearImpl R) : casesZero^[i] (B m) R ≤ ack (m + 2) R := by
+theorem fin (a : 6 ≤ m) (b : i ≤ 999) (R : ℕ) (h : IsLarge R) : casesZero^[i] (B m) R ≤ ack (m + 2) R := by
   obtain ⟨r, rfl⟩ := Nat.exists_eq_add_of_le' (le_trans (by decide : 3 ≤ 65536) h)
   refine (ltAckRightAck a b _).trans ?_
   rw [ack_succ_succ (m + 1) (r + 2), ack_succ_succ (m + 1) (r + 1), ack_succ_succ (m + 1) r]

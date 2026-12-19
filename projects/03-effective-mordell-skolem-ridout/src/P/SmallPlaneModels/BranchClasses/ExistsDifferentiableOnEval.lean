@@ -13,7 +13,7 @@ open scoped Polynomial.Bivariate
 namespace Arithmetic.CurveReduction
 
 variable {R A B : Type} [CommRing R] [CommRing A] [CommRing B] {ν : ProjectiveVarietiesCondition_2 R} {π : R →+* A} {ρ : R →+* B}
-  {G : ℕ → ℕ} (hG : ValuationCondition G) {i b : ℕ} {σ : DepTauCardDepData}
+  {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b : ℕ} {σ : DepTauCardDepData}
 
 private theorem mapRingHomIdentity_31 {S : Type} [CommRing S] (f : R →+* S) (x : σ.EqnNumUnitIrredCases → R) (t : σ.mvPowerSeries_2) :
     DepTauCardDepData.chartSize_2 (fun l => f (x l)) t %ₘ DepTauCardDepData.polynomialMvPolynomial_12 (fun l => f (x l)) =
@@ -49,16 +49,16 @@ theorem UnivSupCondition_2.existsDifferentiableOnEval (h : UnivSupCondition_2 ν
     rw [Finset.card_univ, Fintype.card_fin]
     exact hG.up hβ.values (by omega)
   have hde : β.d ≤ G^[i + 3] b := hG.up hβ.degree (by omega)
-  have hpd : σ.irredInProof * β.d ≤ G^[i + 4] b := hG.mulLeMax (hσ.powBoundInProof_39 hG) hde
-  refine ⟨⟨?_, fun k e => ?_, fun k => ?_⟩, fun k l existsDenCast => ?_⟩
+  have hpd : σ.irredInProof * β.d ≤ G^[i + 4] b := hG.mul_le_iterate_succ (hσ.powBoundInProof_39 hG) hde
+  refine ⟨⟨?_, fun k e => ?_, fun k => ?_⟩, fun k l argumentInProof_398 => ?_⟩
   · have hE : ν.finsuppEqAdd.size ((∏ k, C (DPosEtaTopIrredData.monomialCoeff y - C (DPosEtaTopIrredData.valueInProof y k))) *
         DepTauCardDepData.chartSize_2 x (σ.s σ.chartSize 0) ^ β.m - DepTauCardDepData.chartSize_2 x β.eta *
         (C (derivative (DPosEtaTopIrredData.monomialCoeff y)) * derivative (DepTauCardDepData.polynomialMvPolynomial_12 x) ^ σ.irredInProof)) ≤
         G^[i + 18] b := by
       refine ν.finsuppEqAdd.coordLeWithZero hG (hG.up (ν.finsuppEqAdd.mulLeMax hG (hG.up (ν.finsuppEqAdd.logLeCard hG hr fun k _ => hF k) (by omega))
-        (ν.finsuppEqAdd.derivIdealSheafIterate_pow_le hG (hN _) (hG.up hβ.eta (by omega)))) (by omega)) (ν.finsuppEqAdd.mulLeMax hG
+        (ν.finsuppEqAdd.size_pow_le_iterate_succ hG (hN _) (hG.up hβ.eta (by omega)))) (by omega)) (ν.finsuppEqAdd.mulLeMax hG
         (hG.up (hN _) (by omega)) (ν.finsuppEqAdd.mulLeMax hG (hG.up (ν.starRingEndEqPadicAlgCl.sizeLePow_2 hG (ν.sizeLePow_3 hG hp)) (by omega))
-        (ν.finsuppEqAdd.derivIdealSheafIterate_pow_le hG (ν.starRingEndEqPadicAlgCl.sizeLePow_3 hG hP) (hG.up (hσ.powBoundInProof_39 hG) (by omega)))))
+        (ν.finsuppEqAdd.size_pow_le_iterate_succ hG (ν.starRingEndEqPadicAlgCl.sizeLePow_3 hG hP) (hG.up (hσ.powBoundInProof_39 hG) (by omega)))))
     have hd := (h.transitionMapImpl hG (i := i + 18 + 10) (by omega)).mapRingHomDivisibility hG hm (hG.up hP (by omega)) hE
       (by simpa only [DepTauCardDepData.polynomialMvPolynomial_12, DepTauCardDepData.chartSize_2, DepTauCardDepData.mapRingHomIdentity_4, DepTauCardDepData.mapRingHomIdentity_6,
         DPosEtaTopIrredData.polynomialMapAddGt, DPosEtaTopIrredData.valueInProof, Polynomial.map_sub, Polynomial.map_mul,
@@ -73,7 +73,7 @@ theorem UnivSupCondition_2.existsDifferentiableOnEval (h : UnivSupCondition_2 ν
         DepTauCardDepData.chartSize_2 x (β.bot k e) - DepTauCardDepData.chartSize_2 x (β.top k e) * DepTauCardDepData.chartSize_2 x β.eta ^ (e.val + 1)) ≤
         G^[i + 13] b := by
       refine ν.finsuppEqAdd.coordLeWithZero hG (hG.up (ν.finsuppEqAdd.mulLeMax hG (hG.up (hF k) (by omega)) (hN _)) (by omega))
-        (ν.finsuppEqAdd.mulLeMax hG (hG.up (hN _) (by omega)) (ν.finsuppEqAdd.derivIdealSheafIterate_pow_le hG (hN _) (hG.up he (by omega))))
+        (ν.finsuppEqAdd.mulLeMax hG (hG.up (hN _) (by omega)) (ν.finsuppEqAdd.size_pow_le_iterate_succ hG (hN _) (hG.up he (by omega))))
     have hd := (h.transitionMapImpl hG (i := i + 13 + 10) (by omega)).mapRingHomDivisibility hG hm (hG.up hP (by omega)) hE
       (by simpa only [DepTauCardDepData.polynomialMvPolynomial_12, DepTauCardDepData.chartSize_2, DepTauCardDepData.mapRingHomIdentity_4, DepTauCardDepData.mapRingHomIdentity_6,
         DPosEtaTopIrredData.polynomialMapAddGt, DPosEtaTopIrredData.valueInProof,    Polynomial.map_sub, Polynomial.map_mul,
@@ -90,7 +90,7 @@ theorem UnivSupCondition_2.existsDifferentiableOnEval (h : UnivSupCondition_2 ν
         (C (DPosEtaTopIrredData.monomialCoeff y - C (DPosEtaTopIrredData.valueInProof y k)) * DepTauCardDepData.chartSize_2 x (β.finiteIndexInProof_3 k) +
           ∑ e, DepTauCardDepData.chartSize_2 x (β.irredInProof_4 k e) * (DepTauCardDepData.chartSize_2 x (β.top k e) * DepTauCardDepData.chartSize_2 x (β.bot k e)))) ≤
         G^[i + 15] b := by
-      refine ν.finsuppEqAdd.coordLeWithZero hG (hG.up (ν.finsuppEqAdd.derivIdealSheafIterate_pow_le hG (hN _) (hG.up hβ.normIdentity_2 (by omega))) (by omega))
+      refine ν.finsuppEqAdd.coordLeWithZero hG (hG.up (ν.finsuppEqAdd.size_pow_le_iterate_succ hG (hN _) (hG.up hβ.normIdentity_2 (by omega))) (by omega))
         (ν.finsuppEqAdd.add_memInProof hG (hG.up (ν.finsuppEqAdd.mulLeMax hG (hG.up (hF k) (by omega)) (hN _)) (by omega))
         (ν.finsuppEqAdd.infinitePlaceLeLogHeight hG hc fun e _ => ν.finsuppEqAdd.mulLeMax hG (hG.up (hN _) (by omega))
           (ν.finsuppEqAdd.mulLeMax hG (hN _) (hN _))))
@@ -106,7 +106,7 @@ theorem UnivSupCondition_2.existsDifferentiableOnEval (h : UnivSupCondition_2 ν
   · have hz : ν.size ((y (.value k) - y (.value l)) * y (.inverse k l)) ≤ G^[i + 2] b :=
       ν.mulLeMax hG (ν.coordLeWithZero hG (hy _) (hy _)) (hG.up (hy _) (by omega))
     have hk := (h.transitionMapImpl hG (i := i + 2 + 1) (by omega)).eq hG hz (ν.logBound_2 hG)
-      (by rw [map_mul, map_sub, map_one]; exact h4 k l existsDenCast)
+      (by rw [map_mul, map_sub, map_one]; exact h4 k l argumentInProof_398)
     rw [map_mul, map_sub, map_one] at hk
     exact hk
 

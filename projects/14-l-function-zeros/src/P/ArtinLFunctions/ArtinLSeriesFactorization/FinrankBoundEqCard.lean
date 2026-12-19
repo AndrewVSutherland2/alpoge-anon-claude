@@ -5,7 +5,7 @@ public import P.ArtinLFunctions.ArtinLSeriesFactorization.PowIffInertia
 
 @[expose] public section
 
-namespace ArtinLSeries.GalIsDedekindDomainTheory.GalIsPrimeTheory
+namespace ArtinLSeries.LogEulerProduct.GalIsPrimeTheory
 
 open NumberField IsDedekindDomain
 
@@ -50,4 +50,4 @@ theorem finrankBoundEqCard [IsGalois K L] [IsGalois K M] (v : HeightOneSpectrum 
   refine ⟨σ ^ j * i, ?_, (powIffInertia h₀).2 (by rwa [inv_mul_cancel_left])⟩
   rw [map_mul, hri, mul_inv_cancel_left]
 
-end ArtinLSeries.GalIsDedekindDomainTheory.GalIsPrimeTheory
+end ArtinLSeries.LogEulerProduct.GalIsPrimeTheory

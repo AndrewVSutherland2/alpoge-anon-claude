@@ -3,7 +3,7 @@ set_option autoImplicit false
 noncomputable section
 namespace OptimalSubvarieties.EffectiveLieBounds
 open Matrix Complex SiegelModularVarieties NumberField
-open OptimalSubvarieties.ThetaGaloisOrbits (snocLast sInfAlg AlgImpl rtImpl IsSymmSubCondition LieTCondition SubValuationSubringCondition ArtinLSeriesCarrier SubNumberFieldCondition NumberFieldSubCondition submoduleField subInProof_28 ht submoduleInProof_3 NotInPrimeSubalgebraCondition IsAlgebraicValuationCondition MvPolynomialAevalCondition SubNumberFieldCondition_2 kroneckerMapTraceEnd ValuationCondition_3 DimFinrankCondition PrimrecConstCondition idealSpan_2)
+open OptimalSubvarieties.ThetaGaloisOrbits (snocLast sInfAlg AlgImpl rtImpl IsSymmSubCondition LieTCondition SubValuationSubringCondition HasSliceWitness SubNumberFieldCondition NumberFieldSubCondition submoduleField subInProof_28 ht submoduleInProof_3 NotInPrimeSubalgebraCondition IsAlgebraicValuationCondition MvPolynomialAevalCondition SubNumberFieldCondition_2 kroneckerMapTraceEnd ValuationCondition_3 DimFinrankCondition PrimrecConstCondition idealSpan_2)
 open OptimalSubvarieties.ThetaValueBounds (SubmoduleMatrixCondition valuationLePow Ext PolynomialMonicCondition OnePointCenterInvariantCondition SubmoduleSubmonoidMatrixCondition NumberFieldFiniteDimensional MatrixSubmoduleMatrixCondition)
 open OptimalSubvarieties.ThetaGaloisOrbits.G (matrixInProof_23 submoduleMatrixMembership vMembership_3 submoduleMatrixIff aMemU submoduleMatrixMembership_2 lieInProof_8 wMembership normalizerIffMul_2 ddImpl atTopElim pp ConeCondition)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
@@ -75,9 +75,9 @@ theorem integralBoundIffSubmoduleMatrix {𝔲 : Sub r} {Y : matrixSymplecticGrou
   | smul c x _ a =>
     obtain ⟨S, s, rfl⟩ := a
     exact ⟨_, Submodule.smul_mem _ c s, by simp [mulIdentity_42 _ _ _ _ _ E.matrixIdentity_5.1]⟩
-theorem shift {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) {S : Pt r} (hS : S.IsSymm) : T + distBound_6 g S ∈ detEqUniv g r ∧
-    rankLeMinpoly (T + distBound_6 g S) = rankLeMinpoly T ∧ morGt (T + distBound_6 g S) = morGt T ∧ ssImpl (T + distBound_6 g S) = ssImpl T + S ∧
-    grImpl (T + distBound_6 g S) = grImpl T + analyticAtIdentity 0 0 0 ((2 * I) • S) := by
+theorem shift {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) {S : Pt r} (hS : S.IsSymm) : T + lowerRightBlock g S ∈ upperLeftSiegelDomain g r ∧
+    rankLeMinpoly (T + lowerRightBlock g S) = rankLeMinpoly T ∧ morGt (T + lowerRightBlock g S) = morGt T ∧ ssImpl (T + lowerRightBlock g S) = ssImpl T + S ∧
+    grImpl (T + lowerRightBlock g S) = grImpl T + analyticAtIdentity 0 0 0 ((2 * I) • S) := by
   obtain ⟨m1, -, maxLeMaxRightMap, modelInProof, -⟩ := E.matrixIdentity_5
   obtain ⟨-, a, -, b⟩ := (maxLeMaxRightMap g r).1 T hT
   obtain ⟨c, d, e, f, -⟩ := (maxLeMaxRightMap g r).2.1 (rankLeMinpoly T) hT.2 (morGt T) _ (a.add hS)
@@ -87,11 +87,11 @@ theorem shift {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) {S : Pt r} (hS : S.IsS
   simp only [add_zero, smul_add]
   congr 1
   abel
-theorem polynomialEqEval {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) {S : Pt r} (hS : S.IsSymm) :
-    ∃ X ∈ detEqUniv g r, grImpl X = grImpl T + analyticAtIdentity 0 0 0 S := by
+theorem polynomialEqEval {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) {S : Pt r} (hS : S.IsSymm) :
+    ∃ X ∈ upperLeftSiegelDomain g r, grImpl X = grImpl T + analyticAtIdentity 0 0 0 S := by
   obtain ⟨a, -, -, -, b⟩ := shift E hT (hS.smul (2 * I)⁻¹)
   exact ⟨_, a, by rw [b, smul_inv_smul₀ (by simp)]⟩
-theorem isSymmEqMatrix_2 {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) : ∃ v S, S.IsSymm ∧ grImpl T = analyticAtIdentity I (matrixInProof_12 (ofRealIdentity (rankLeMinpoly T))) v S ∧
+theorem isSymmEqMatrix_2 {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) : ∃ v S, S.IsSymm ∧ grImpl T = analyticAtIdentity I (matrixInProof_12 (ofRealIdentity (rankLeMinpoly T))) v S ∧
     grImpl T - I • OptimalSubvarieties.toC (submatrixIdentity_2 g r) = analyticAtIdentity 0 (matrixInProof_12 (ofRealIdentity (rankLeMinpoly T))) v S := by
   obtain ⟨m1, -, maxLeMaxRightMap, modelInProof, -⟩ := E.matrixIdentity_5
   refine ⟨_, _, ?_, (modelInProof g r T hT).2.2.1, ?_⟩

@@ -21,9 +21,9 @@ variable {A : ArithmeticGaussianGeometry} {k : ℕ} (F : NodeInjInjectiveNodeDat
 
 theorem relLeENNReal_9 (ℓ : Nat.Primes) {𝔟 : SaturatedFamily A.M} (hConstBound : 𝔟.HasFiniteDegree) {b i : ℕ}
     (hb : 1 ≤ b) (hbiImpl : b ≤ i) (hi : i ≤ 2 * F.intermediateFieldFrame) {ε : ℝ} (hε : 0 < ε) : ∃ e : ℕ,
-      (A.pl ℓ).T.rel (SubmoduleSystem.Sub.pi fun v => A.realize ℓ (𝔟.supportMemIdeal (F.E.g v) b))
+      (A.pl ℓ).T.rel (SubmoduleSystem.Sub.pi fun v => A.realize ℓ (𝔟.truncComap (F.E.g v) b))
           ((A.realize ℓ (𝔟.b e)).map (F.matrixInProof_231 b e) ⊔
-            SubmoduleSystem.Sub.pi fun v => (A.realize ℓ (𝔟.supportMemIdeal (F.E.g v) b)).map
+            SubmoduleSystem.Sub.pi fun v => (A.realize ℓ (𝔟.truncComap (F.E.g v) b)).map
               (polyMulMatrix (((F.univErase v).comp (Polynomial.X + Polynomial.C (F.node v))) ^ i) b b)) ≤
         ENNReal.ofReal (𝔟.rank * ((b : ℝ) ^ 2 / 2) * ∑ v, (padicValInt ℓ (F.metricStrictBound v) : ℝ)) +
           ENNReal.ofReal (∑ v, F.padicValIntInProof_3 ℓ v * ZeroFreeHalfPlane.valuationIdentity ℓ 𝔟 (F.node v : ZMod ℓ) b) + ENNReal.ofReal ε := by
@@ -48,8 +48,8 @@ theorem relLeENNReal_9 (ℓ : Nat.Primes) {𝔟 : SaturatedFamily A.M} (hConstBo
   have hB : subInProof_133 F ℓ 𝔟 b (E + k * b) ⊔ subInProof_15 F ℓ 𝔟 b i ∈ (A.pl ℓ).T.C (Fin b × Fin k) :=
     ((A.pl ℓ).T.C _).supClosed ((A.pl ℓ).T.map_mem_C _ _ (A.isPure_and_localRank_eq_rank ℓ _).1.1)
       (submoduleSystemMembership_5 _ _ fun v => (A.pl ℓ).T.map_mem_C _ _ (hJC v))
-  have hBLeSubmoduleSystem := sup_le (submoduleSystemBound_11 F ℓ 𝔟 b (E + k * b)) (submoduleSystemBound_14 F ℓ 𝔟 b i)
-  have hsplit := relBound_67 (A.pl ℓ).T (subInProof_130 F ℓ 𝔟 b) hJC hB hBLeSubmoduleSystem _
+  have argumentInProof_276 := sup_le (submoduleSystemBound_11 F ℓ 𝔟 b (E + k * b)) (submoduleSystemBound_14 F ℓ 𝔟 b i)
+  have hsplit := relBound_67 (A.pl ℓ).T (subInProof_130 F ℓ 𝔟 b) hJC hB argumentInProof_276 _
     (fun m => matrixLeSubmoduleSystem_2 F ℓ 𝔟 hbiImpl (e' := E) (e := E + k * b) le_rfl m)
   have elimNode : ∀ m : Fin k, (A.pl ℓ).T.rel (subInProof_130 F ℓ 𝔟 b m)
       ((subInProof_127 F ℓ 𝔟 b E m ⊔ (subInProof_130 F ℓ 𝔟 b m).map (polyMulMatrix (univErase_5 F b i m) b b)).map

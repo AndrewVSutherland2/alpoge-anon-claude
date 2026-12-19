@@ -114,7 +114,7 @@ theorem aevalMemI_2 {I : Ideal (MvPolynomial ι ℂ)} {p : κ → MvPolynomial �
 
 end
 
-theorem countImpl : ∃ Φ, MvPolynomialValuationCondition Φ ∧ ∀ (n : ℕ) (E ι : Type) [NormedAddCommGroup E] [NormedSpace ℂ E]
+theorem exists_homogeneous_integral_relation : ∃ Φ, MvPolynomialValuationCondition Φ ∧ ∀ (n : ℕ) (E ι : Type) [NormedAddCommGroup E] [NormedSpace ℂ E]
     [FiniteDimensional ℂ E] [Fintype ι] (U : Set E) (g : E → ι → ℂ) (F : E → ℂ),
     Module.finrank ℂ E ≤ n → Cone U g → Cone U (ext F g) → FormsNcardCondition U (ext F g) n →
       ∃ P : Fin (Φ n) → MvPolynomial ι ℂ, (∀ j, (P j).IsHomogeneous (j + 1)) ∧ ∀ u ∈ U,
@@ -147,7 +147,7 @@ theorem existsSubalgebraAlgebraicIndependent : ∃ Φ, MvPolynomialValuationCond
     (∀ Q ∈ W, ∃ d ≤ n, Q.IsHomogeneous d) → (∀ u ∈ U, ∃ Q ∈ W, MvPolynomial.eval (g u) Q ≠ 0) →
       ∀ i, ∃ P ∈ Ideal.span W, P.IsHomogeneous (Φ n) ∧
         ∀ u ∈ U, g u i ^ Φ n = MvPolynomial.eval (g u) P := by
-  obtain ⟨Φ, c, H⟩ := countImpl
+  obtain ⟨Φ, c, H⟩ := exists_homogeneous_integral_relation
   refine ⟨fun n => (n + 1) * Φ (n * (n + 1)), ((subgroupEquivGtN.add (subgroupEquivGtK 1)).mul
     (c.at (subgroupEquivGtN.mul (subgroupEquivGtN.add (subgroupEquivGtK 1))))).cbImpl fun n => Nat.lt_of_succ_le (Nat.le_mul_of_pos_right _
       ((Nat.zero_le _).trans_lt (c.2.2 _))), fun n E ι _ _ _ _ U g W s h f a b i => ?_⟩

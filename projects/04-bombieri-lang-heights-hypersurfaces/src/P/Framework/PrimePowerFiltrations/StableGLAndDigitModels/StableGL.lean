@@ -162,21 +162,21 @@ theorem stableGL.atTopSubgroup {R : Type} [CommRing R] (g : stableGL R) : ∀ᶠ
   let T := (Finset.range N).biUnion fun l => (g.1 (Finsupp.single l 1)).support
   filter_upwards [eventually_ge_atTop N, eventually_gt_atTop (T.sup id)] with n signIdentity factorialBound
   refine ⟨fun l hl => hN l (signIdentity.trans hl), fun l hl k hk => Finset.mem_range.2 ?_⟩
-  rcases lt_or_ge l N with isOpenMemTarget | fixed
-  · exact (Finset.le_sup (f := id) (Finset.mem_biUnion.2 ⟨l, Finset.mem_range.2 isOpenMemTarget, hk⟩)).trans_lt factorialBound
+  rcases lt_or_ge l N with argumentInProof_479 | fixed
+  · exact (Finset.le_sup (f := id) (Finset.mem_biUnion.2 ⟨l, Finset.mem_range.2 argumentInProof_479, hk⟩)).trans_lt factorialBound
   · rw [hN l fixed] at hk
     exact Finset.mem_singleton.1 (Finsupp.support_single_subset hk) ▸ hl
 variable (q : ℕ) (ι : ℕ ↪ ℕ)
 def linearForm (a : ℕ →₀ ZMod q) : MixedSampleSpace → ZMod q := fun ω => a.sum fun l c => c * coordVar q (ι l) ω
 def coordIndices (n : ℕ) : Finset MixedAlphabetIndex := (Finset.range n).image fun l => coordIndex q (ι l)
 private theorem renamingArithmeticAction_2 (hq : 2 ≤ q) {g : stableGL (ZMod q)} {n : ℕ} (h : stableGL.ActsBelow g n) :
-    Renaming (SymmCompCompSymmTheory.arithmeticActionImpl ι hq g.1) (coordIndices q ι n) :=
+    Renaming (SymmCompCompSymmTheory.glToPerm ι hq g.1) (coordIndices q ι n) :=
   SymmCompCompSymmTheory.renamingGt_2 ι hq (SymmCompCompSymmTheory.arithmeticActionIdentity_71 ι hq g.1) (fun ω _ => SymmCompCompSymmTheory.arithmeticActionIdentity_67 ι hq g.1 ω)
     (fun l hl => h.1 l (by simpa using hl)) fun l hl => h.2 l (Finset.mem_range.1 hl)
 theorem existsSubgroupZMod_2 : ∃ ρ : stableGL (ZMod q) →* mixedRenamingGroup, 2 ≤ q → ∀ g, (∀ a, moveVar (ρ g) (linearForm q ι a) = linearForm q ι (g.1 a)) ∧
     ∀ n, stableGL.ActsBelow g n → Renaming (ρ g).1 (coordIndices q ι n) := by
   by_cases hq : 2 ≤ q
-  · refine ⟨((SymmCompCompSymmTheory.arithmeticActionImpl ι hq).comp (stableGL (ZMod q)).subtype).codRestrict (renamingGroup MixedAlphabetIndex) fun g => ?_,
+  · refine ⟨((SymmCompCompSymmTheory.glToPerm ι hq).comp (stableGL (ZMod q)).subtype).codRestrict (renamingGroup MixedAlphabetIndex) fun g => ?_,
       fun _ g => ⟨fun a => funext fun ω => SymmCompCompSymmTheory.arithmeticActionIdentity_71 ι hq g.1 ω a, fun n => renamingArithmeticAction_2 q ι hq⟩⟩
     obtain ⟨n, hn⟩ := (stableGL.atTopSubgroup g).exists
     exact ⟨_, renamingArithmeticAction_2 q ι hq hn⟩
@@ -196,7 +196,7 @@ theorem mulEqMvPolynomial (c : ZMod q) (a) : linearForm q ι (c • a) = fun ω 
 theorem dependsOnRangeImage {a : ℕ →₀ ZMod q} {n : ℕ} (h : a.support ⊆ Finset.range n) :
     DependsOn (linearForm q ι a) (coordIndices q ι n : Set MixedAlphabetIndex) :=
   fun _ _ agree => SymmCompCompSymmTheory.evalIdentity_5 ι fun _ hl => agree _ (Finset.mem_image_of_mem _ (h hl))
-theorem rangeImageGtCoord (hq : 2 ≤ q) (n : ℕ) : (FamElimInrDepNilData.cardLeMul (coordIndices q ι n)).Is fun ω (l : Fin n) => coordVar q (ι l) ω := by
+theorem rangeImageGtCoord (hq : 2 ≤ q) (n : ℕ) : (RenamedBlock.ofFinset (coordIndices q ι n)).Is fun ω (l : Fin n) => coordVar q (ι l) ω := by
   refine Setoid.ext fun ω ω' => ⟨fun h => funext fun ⟨m, hm⟩ => ?_, fun h => funext fun l => ?_⟩
   · obtain ⟨l, hl, rfl⟩ := Finset.mem_image.1 hm
     exact (SymmCompCompSymmTheory.coordIff hq).1 (congrFun h ⟨l, Finset.mem_range.1 hl⟩)
@@ -251,14 +251,14 @@ theorem subgroupIdentity : ∃ b : stableGL (ZMod (p ^ (n + 1))) →* stableGL (
 private theorem finsuppIdentity_137 {σ : Type} [Finite σ] (a : σ → ℕ →₀ ZMod (p ^ (n + 1)))
     (h : LinearIndependent (ZMod p) fun i => reduceModP (a i)) (i : σ ↪ ℕ) :
     ∃ g : stableGL (ZMod (p ^ (n + 1))), ∀ l, g.1 (Finsupp.single (i l) 1) = a l := by
-  obtain ⟨g₀, signIdentity, isOpenMemTarget⟩ := SymmCompCompSymmTheory.atTopIdentity_3 _ h i
+  obtain ⟨g₀, signIdentity, argumentInProof_479⟩ := SymmCompCompSymmTheory.atTopIdentity_3 _ h i
   let v : ℕ → ℕ →₀ ZMod (p ^ (n + 1)) := Function.extend i a fun l => (maximalIdealIdentity p n).lift (g₀ (Finsupp.single l 1))
   have off : ∀ l, (¬∃ k, i k = l) → v l = (maximalIdealIdentity p n).lift (g₀ (Finsupp.single l 1)) :=
     fun l hl => Function.extend_apply' _ _ l hl
   have hvImpl : ∀ l, SymmCompCompSymmTheory.grpOver (zMod_112 p n) (v l) = g₀ (Finsupp.single l 1) := fun l => by
     by_cases hl : ∃ k, i k = l
     · obtain ⟨k, rfl⟩ := hl
-      rw [isOpenMemTarget, zModIdentity_352, show v (i k) = a k from i.injective.extend_apply _ _ k]
+      rw [argumentInProof_479, zModIdentity_352, show v (i k) = a k from i.injective.extend_apply _ _ k]
     · rw [off l hl, SymmCompCompSymmTheory.SecNilIsNilpotentSecData.grpOverEqA]
   obtain ⟨g, -, col⟩ := (maximalIdealIdentity p n).algebraMapEqAeval g₀ v hvImpl
   refine ⟨⟨g, ?_⟩, fun l => (col _).trans (i.injective.extend_apply _ _ l)⟩

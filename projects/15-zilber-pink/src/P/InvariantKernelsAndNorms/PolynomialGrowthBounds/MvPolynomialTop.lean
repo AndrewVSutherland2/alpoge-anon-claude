@@ -123,7 +123,7 @@ theorem matrixSubring_5 (fractionRingAlgebraMap : PureShimuraBounds.SizeBounds.S
     · have := mulIdentity_3 (L := D.L) y (cardIdentity_2 a)
       rw [a2, valueEqZero] at this
       rw [← cardIdentityIdentity, PureShimura.L.matrixInProof_17, matrixInProof_21]
-      linear_combination (norm := ((try simp only [mul_add, add_mul, mul_sub, sub_mul, smul_mul_assoc, mul_smul_comm, mul_assoc, mul_one, one_mul, mul_neg, neg_mul, mul_zero, zero_mul, pow_succ, pow_zero]); module)) (2 : ℝ) • (isKillingDistinct D.L ℝ * (this * ad D.L ℝ y + ad D.L ℝ y * this)) -
+      linear_combination (norm := ((try simp only [mul_add, add_mul, mul_sub, sub_mul, smul_mul_assoc, mul_smul_comm, mul_assoc, mul_one, one_mul, mul_neg, neg_mul, mul_zero, zero_mul, pow_succ, pow_zero]); module)) (2 : ℝ) • (killingMatrix D.L ℝ * (this * ad D.L ℝ y + ad D.L ℝ y * this)) -
         mulIdentity_13 (L := D.L) (cardIdentity_2 a) * (1 + (2 : ℝ) • ad D.L ℝ y ^ 2)
   · have := mvPolynomialTop_3.hA _ (primrecGtUnpair A a).1 i j
     rw [← mulIdentity_21, ← mulIdentity_21, matrixIdentity_117 (mvPolynomialPolynomial_3 h hy) (primrecGtUnpair A a).1 (primrecGtUnpair A a).2.1] at this

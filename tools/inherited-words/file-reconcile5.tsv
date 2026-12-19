@@ -1,0 +1,2 @@
+id	name	contents	note
+M-024	UltralimitL2Filtration		The two readers named the file UltralimitFiltration, after its main definition. By rule the file SubmoduleSystemSub.lean of the same directory takes that very name from its first declaration, the abbreviation ultralimitFiltration for finite-mass systems, which the third pass also renamed; the readers could not see this in the tree they read. This file defines the ultralimit filtration of a family of L2Filtration, so it says so.

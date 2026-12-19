@@ -11,7 +11,7 @@ open ArithmeticProofFramework.ZerosVariant
 @[expose] public section
 
 open scoped NNReal BigOperators
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -41,4 +41,4 @@ theorem valueEqZero_96 {h : SubmoduleMaskElimMaskData L} {ι : Type} [Fintype ι
   refine Finset.sum_eq_zero fun j _ => ?_
   rw [L2Filtration.mulIdentity_2, ZeroFreeHalfPlane.valueEqZero_44 h.W (hL j), mul_zero]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

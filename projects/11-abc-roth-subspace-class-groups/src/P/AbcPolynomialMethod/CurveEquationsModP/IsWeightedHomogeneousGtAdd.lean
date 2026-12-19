@@ -51,12 +51,12 @@ private theorem isWeightedHomogeneousGtAdd_3 {p : ℕ} (hp : 1 ≤ p) (a : ℕ)
       push_cast
       ring
 
-theorem isWeightedHomogeneousGtAdd {p : ℕ} (hp : 1 ≤ p) (a : ℕ) {g finsuppStrictBound u : mvPolynomialInProof_148 K}
+theorem isWeightedHomogeneousGtAdd {p : ℕ} (hp : 1 ≤ p) (a : ℕ) {g argumentInProof_399 u : mvPolynomialInProof_148 K}
     {eg e : ℤ}
     (hg : g.IsWeightedHomogeneous (fun v => (explicitBoundsCurves_6 a p v : ℤ)) eg)
-    (hw : finsuppStrictBound.IsWeightedHomogeneous (fun v => (explicitBoundsCurves_6 a p v : ℤ)) (eg + a))
+    (hw : argumentInProof_399.IsWeightedHomogeneous (fun v => (explicitBoundsCurves_6 a p v : ℤ)) (eg + a))
     (hu : u.IsWeightedHomogeneous (fun v => (explicitBoundsCurves_6 a p v : ℤ)) e) :
-    (unfoldProjIdentity p (derivationMvPolynomial_3 p K) g finsuppStrictBound u).IsWeightedHomogeneous (fun v => (explicitBoundsCurves_6 a p v : ℤ))
+    (unfoldProjIdentity p (derivationMvPolynomial_3 p K) g argumentInProof_399 u).IsWeightedHomogeneous (fun v => (explicitBoundsCurves_6 a p v : ℤ))
       (e + 2 * p * eg) := by
   refine MvPolynomial.IsWeightedHomogeneous.add ?_ (sumMemIsWeightedHomogeneous _ _ ?_)
   · convert (hg.pow (2 * p)).mul hu using 1

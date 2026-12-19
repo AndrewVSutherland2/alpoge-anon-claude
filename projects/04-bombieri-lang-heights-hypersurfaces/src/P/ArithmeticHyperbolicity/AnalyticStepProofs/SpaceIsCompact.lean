@@ -243,13 +243,13 @@ theorem spaceIsCompact : EtaleCoordinatesCondition_9 := by
     obtain ⟨i, hi⟩ := hμK k hk
     exact factInProof_2 i i.2 p q L' hp hq (hi (by rw [mem_ball, Prod.dist_eq]; exact max_lt hpk hPowBound_81))
       (hi (by rw [mem_ball, Prod.dist_eq]; exact max_lt hEquivIdentity_2 hPowBound_81)) hpq
-  let ValuationCondition : Space N × (Fin (n + 1) → Space N) × Space (n + 1) → Space N → Prop := fun q p =>
+  let argumentInProof_520 : Space N × (Fin (n + 1) → Space N) × Space (n + 1) → Space N → Prop := fun q p =>
     p ∈ C.pts ∧ dist p q.1 < μ / 2 ∧ ∀ a, q.2.1 a ⬝ᵥ (p - q.1) = q.2.2 a
   let E : Space N × (Fin (n + 1) → Space N) × Space (n + 1) → Space N := fun q =>
-    if h : ∃ p, ValuationCondition q p then h.choose else q.1
-  have hE : ∀ q, (∃ p, ValuationCondition q p) → ValuationCondition q (E q) := fun q h => by
+    if h : ∃ p, argumentInProof_520 q p then h.choose else q.1
+  have hE : ∀ q, (∃ p, argumentInProof_520 q p) → argumentInProof_520 q (E q) := fun q h => by
     simp only [E, h, ↓reduceDIte]; exact h.choose_spec
-  have hValuationCondition : ∀ q p, ValuationCondition q p → (∀ p', ValuationCondition q p' → p' = p) → E q = p := fun q p hp hu => hu _ (hE q ⟨p, hp⟩)
+  have hValuationCondition : ∀ q p, argumentInProof_520 q p → (∀ p', argumentInProof_520 q p' → p' = p) → E q = p := fun q p hp hu => hu _ (hE q ⟨p, hp⟩)
   let τ : Space N × (Fin (n + 1) → Space N) × Space (n + 1) → Space (n + 1) × (Fin (n + 1) → Space N) :=
     fun q => (fun a => q.2.1 a ⬝ᵥ q.1 + q.2.2 a, q.2.1)
   have hτ : ∀ q, AnalyticAt ℂ τ q := by
@@ -280,7 +280,7 @@ theorem spaceIsCompact : EtaleCoordinatesCondition_9 := by
     have hgcImpl : ContinuousOn (g k) (W k) := fun w hw => (hW k hk w hw).1.continuousAt.continuousWithinAt
     exact (hgcImpl.isOpen_inter_preimage (isOpenInProof_31 k hk) isOpen_ball).preimage
       (continuous_iff_continuousAt.2 fun q => (hτ q).continuousAt)
-  have hMulEqE : ∀ k ∈ K, ∀ q ∈ U k, ValuationCondition q (g k (τ q)) ∧ E q = g k (τ q) := by
+  have hMulEqE : ∀ k ∈ K, ∀ q ∈ U k, argumentInProof_520 q (g k (τ q)) ∧ E q = g k (τ q) := by
     intro k hk q hq
     obtain ⟨⟨hq1Impl, hq2Impl⟩, hqW, hEvalIdeal⟩ := hq
     change dist q.1 k.1 < μ / 4 at hq1Impl
@@ -288,12 +288,12 @@ theorem spaceIsCompact : EtaleCoordinatesCondition_9 := by
     rw [mem_preimage, mem_ball] at hEvalIdeal
     obtain ⟨-, hp, -, hpeq⟩ := hW k hk _ hqW
     have hAddIdentity_144 : ∀ a, q.2.1 a ⬝ᵥ g k (τ q) = q.2.1 a ⬝ᵥ q.1 + q.2.2 a := hpeq
-    have key : ∀ p', ValuationCondition q p' → ∀ a, q.2.1 a ⬝ᵥ p' = q.2.1 a ⬝ᵥ q.1 + q.2.2 a := by
+    have key : ∀ p', argumentInProof_520 q p' → ∀ a, q.2.1 a ⬝ᵥ p' = q.2.1 a ⬝ᵥ q.1 + q.2.2 a := by
       intro p' hp' a
       have := hp'.2.2 a
       rw [dotProduct_sub] at this
       rw [← this]; ring
-    have hgood : ValuationCondition q (g k (τ q)) := ⟨hp, by linarith [dist_triangle (g k (τ q)) k.1 q.1, dist_comm q.1 k.1],
+    have hgood : argumentInProof_520 q (g k (τ q)) := ⟨hp, by linarith [dist_triangle (g k (τ q)) k.1 q.1, dist_comm q.1 k.1],
       fun a => by rw [dotProduct_sub, hAddIdentity_144 a]; ring⟩
     refine ⟨hgood, hValuationCondition q _ hgood fun p' hp' => uniq k hk p' _ q.2.1 hp'.1 hp ?_ ?_ hq2Impl fun a => by
       rw [key p' hp' a, hAddIdentity_144 a]⟩
@@ -312,7 +312,7 @@ theorem spaceIsCompact : EtaleCoordinatesCondition_9 := by
   intro y B L hB hyT submoduleMatrix_214 hMulLeT_2 hLogBound_47 hL
   have hk : (y, L) ∈ K := ⟨B, hB, hyT, submoduleMatrix_214, hMulLeT_2, hLogBound_47, hL⟩
   refine ⟨?_, fun v hvImpl => ?_⟩
-  · have hgood : ValuationCondition (y, L, 0) y := ⟨hB.1, by simp; positivity, fun a => by simp⟩
+  · have hgood : argumentInProof_520 (y, L, 0) y := ⟨hB.1, by simp; positivity, fun a => by simp⟩
     refine hValuationCondition _ y hgood fun p' hp' => uniq (y, L) hk p' y L hp'.1 hB.1 ?_ (by simp; positivity)
       (by simp; positivity) fun a => ?_
     · have := hp'.2.1

@@ -107,11 +107,11 @@ private theorem metricEqZero {f g : ℂ → ℂ}
     (hf : DifferentiableOn ℂ f (Metric.ball 0 1)) (hg : DifferentiableOn ℂ g (Metric.ball 0 1))
     (h : ∀ t ∈ Metric.ball (0 : ℂ) 1, f t * g t = 0) :
     (∀ t ∈ Metric.ball (0 : ℂ) 1, f t = 0) ∨ ∀ t ∈ Metric.ball (0 : ℂ) 1, g t = 0 := by
-  rcases Classical.em (∀ t ∈ Metric.ball (0 : ℂ) 1, f t = 0) with rEqZero | rEqZero
-  · exact Or.inl rEqZero
+  rcases Classical.em (∀ t ∈ Metric.ball (0 : ℂ) 1, f t = 0) with argumentInProof_438 | argumentInProof_438
+  · exact Or.inl argumentInProof_438
   right
-  push Not at rEqZero
-  obtain ⟨t₀, ht₀, hNeInProof⟩ := rEqZero
+  push Not at argumentInProof_438
+  obtain ⟨t₀, ht₀, hNeInProof⟩ := argumentInProof_438
   have hnhds : Metric.ball (0 : ℂ) 1 ∈ nhds t₀ := Metric.isOpen_ball.mem_nhds ht₀
   have hloc : g =ᶠ[nhds t₀] 0 := by
     have hcont : ContinuousAt f t₀ := (hf.differentiableAt hnhds).continuousAt

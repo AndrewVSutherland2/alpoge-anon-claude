@@ -27,7 +27,7 @@ theorem memInProof_2 (g : submoduleCompletion F) (dec : MatrixSubalgebraConditio
 variable {D : Dt} {m : ℕ} {E : Fin m → Dt} {π : ∀ j, Matrix (Fin (E j).n) (Fin D.n) ℚ} {ι : ∀ j, Matrix (Fin D.n) (Fin (E j).n) ℚ}
   {B : ℕ} (cn : AutomorphicForms.BasisAevalIdentityCondition) (kroneckerMapEqTrace : ModelClosedConditionCondition) (g : submoduleCompletion F) (c : commuteInProof D E π ι) (sd : mvPowerSeries_3 D B)
   (h : ∀ j, SubgroupSubgroupOfCarrier F (E j) (F (F B)) ∧ subalgebraInProof_3 (F B) (π j) ∧ subalgebraInProof_3 (F B) (ι j) ∧ (E j).n ≤ F B)
-theorem matrixFactorialBound {R} {x : ∀ j, MatrixMvPolynomialCondition (E j).n ℝ} (b : ContainsSpecialLinearImpl R) (l : m ≤ R) (h : ∀ j, MvPolynomialMatrixCondition ℝ (A 2 R) (matrixInProof_4 (ι j) *ᵥ x j)) :
+theorem matrixFactorialBound {R} {x : ∀ j, MatrixMvPolynomialCondition (E j).n ℝ} (b : IsLarge R) (l : m ≤ R) (h : ∀ j, MvPolynomialMatrixCondition ℝ (A 2 R) (matrixInProof_4 (ι j) *ᵥ x j)) :
     MvPolynomialMatrixCondition ℝ (A 3 R) (polynomialMvPolynomial_6 ι x) := fun i => by
   have := sumLeCard_6 (f := fun j => (matrixInProof_4 (ι j) *ᵥ x j) i.1) (ValInvImpTheory.factorialBound (j := 2) b) (powIdentity_2 ((Fintype.card_fin _).trans_le l)) fun j => h j i
   rwa [addIdentity_20, ← Finset.sum_apply] at this
@@ -116,7 +116,7 @@ theorem existsSubMembership_5 (psImpl : AutomorphicForms.submoduleInProof_10) (f
     have t3Impl := g.mono (g.mono t1)
     choose n z z0 w using fun j => (s j).sz.2.2 _ (g.mono t1) _ ⟨hcmImpl (c.h j) p.1, monotoneIterateOfIdLe (mulIdentityCast (b.trans t1)
       (sd.2.1.1.trans (t.trans (succHG g _))) (subalgebraInProof_36 (h j).2.1 t1) (monotoneIterateOfIdLe p.2 (succHG g _))) (toF g (j := 2) le_rfl)⟩
-    have b' : ContainsSpecialLinearImpl (F (F (F B'))) := b3Impl.1.trans t3Impl
+    have b' : IsLarge (F (F (F B'))) := b3Impl.1.trans t3Impl
     refine ⟨fun v => matrixNeZero_7 n (e.surjective.injective_comp_right v), _, Finset.prod_ne_zero_iff.2 fun j (_ : j ∈ Finset.univ) =>
       pow_ne_zero (a j) (z0 j), fun i => ?_⟩
     beta_reduce

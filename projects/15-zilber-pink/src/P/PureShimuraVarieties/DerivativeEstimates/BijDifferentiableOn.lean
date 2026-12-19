@@ -82,12 +82,12 @@ theorem pullIffMono (c : MatrixIsOpenConvexIsConnectedData D) {ι : Type} {l : F
     ((t.comp (Function.update x j)).mono fun w hw => SymplecticEmbeddingZilberPink.MapContinuousIsBoundedSMulTheory.valuationEqOne_6 hx hw).tendstoLocallyUniformlyOn.differentiableOn
       (Eventually.of_forall fun i => SymplecticEmbeddingZilberPink.MapContinuousIsBoundedSMulTheory.aevalNeIdeal (d i) hx j) isOpen_ball).differentiableAt.differentiableWithinAt
 
-theorem arithmeticActionMembership (h : ArithmeticActionCondition_2 D.L D.y₀ γ) (hy : y ∈ D.X) : arithmeticAction γ y ∈ D.X := h.2.subset ⟨y, hy, rfl⟩
+theorem arithmeticActionMembership (h : IsAut D.L D.y₀ γ) (hy : y ∈ D.X) : arithmeticAction γ y ∈ D.X := h.2.subset ⟨y, hy, rfl⟩
 theorem arithmeticActionIdentity (γ δ : memPts D.n) (y : MatrixMvPolynomialCondition D.n ℝ) : arithmeticAction (γ * δ) y = arithmeticAction γ (arithmeticAction δ y) :=
   (congrArg (· *ᵥ y) (idealIdentityIdentity_2 γ δ)).trans (mulVec_mulVec _ _ _).symm
 theorem arithmeticActionEqEval (y : MatrixMvPolynomialCondition D.n ℝ) : arithmeticAction (1 : memPts D.n) y = y := (congrArg (· *ᵥ y) idealIdentityEqOne).trans (one_mulVec y)
 theorem mulIdentity_14 (γ δ : memPts D.n) : adjoinEqA D (γ * δ) = adjoinEqA D γ * adjoinEqA D δ := idealIdentityIdentity_2 γ δ
-theorem arithmeticActionMembership_2 (c : MatrixIsOpenConvexIsConnectedData D) (h : ArithmeticActionCondition_2 D.L D.y₀ γ) (m : f ∈ D.castGtDet) : (fun y => f (arithmeticAction γ y)) ∈ D.castGtDet := by
+theorem arithmeticActionMembership_2 (c : MatrixIsOpenConvexIsConnectedData D) (h : IsAut D.L D.y₀ γ) (m : f ∈ D.castGtDet) : (fun y => f (arithmeticAction γ y)) ∈ D.castGtDet := by
   obtain ⟨a, C, k, b⟩ := m
   have mm := fun v (hvImpl : v ∈ c.Ω) => c.bij.2 _ (arithmeticActionMembership h (c.bij.1 v hvImpl).1)
   obtain ⟨A, p, e⟩ := (idealIdentity ℝ γ).mulVecLin.toContinuousLinearMap.bound
@@ -112,7 +112,7 @@ theorem matrixSumApply : aInProof_2 (E D) := by
   exact this
 theorem castGtMembership (g : FlipCondition D.n ℂ) : D.castGt g ∈ D.castGtDet :=
   ((((aInProof_2.const _).mul (matrixSumApply cn)).mul (aInProof_2.const _)).add (aInProof_2.const _)).det
-theorem valuationSubringValuation (h : ArithmeticActionCondition_2 D.L D.y₀ γ) (hy : y ∈ D.X) : D.castGt (adjoinEqA D γ) y ≠ 0 ∧
+theorem valuationSubringValuation (h : IsAut D.L D.y₀ γ) (hy : y ∈ D.X) : D.castGt (adjoinEqA D γ) y ≠ 0 ∧
     (∀ g, D.castGt (g * adjoinEqA D γ) y = D.castGt g (arithmeticAction γ y) * D.castGt (adjoinEqA D γ) y) ∧
       cardEqT D (arithmeticAction γ y) * ‖D.castGt (adjoinEqA D γ) y‖ ^ 2 = cardEqT D y := by
   obtain ⟨a, b, c⟩ := (cn D).1 _ (mulEqArithmeticAction h).1 y hy _ ((mulEqArithmeticAction h).2.2 y hy)
@@ -123,9 +123,9 @@ theorem castGtEqOne (hy : y ∈ D.X) : D.castGt 1 y = 1 := by
   obtain ⟨a, b, -⟩ := (cn D).1 1 ⟨by simp, by simp⟩ y hy y ⟨hy, by simp⟩
   exact mul_left_cancel₀ a (by rw [← b, mul_one, mul_one])
 
-theorem addBoundIdeal (addBound_2 : BasisDifferentiableCondition) (lv : F.CanonicalHeightsImpl) : SubalgebraCastGtCondition := fun D => by
+theorem addBoundIdeal (addBound_2 : BasisDifferentiableCondition) (lv : F.MemCongruenceSubgroupIff) : SubalgebraCastGtCondition := fun D => by
   obtain ⟨c, -⟩ := addBound_2 D
-  have m : ∀ γ k f, ArithmeticActionCondition_2 D.L D.y₀ γ → f ∈ D.castGtDet → idealInProof D γ k f ∈ D.castGtDet := fun γ k f h m =>
+  have m : ∀ γ k f, IsAut D.L D.y₀ γ → f ∈ D.castGtDet → idealInProof D γ k f ∈ D.castGtDet := fun γ k f h m =>
     powGtMem (arithmeticActionMembership_2 c h ((subalgebraInProof_6 D).mul_mem m ((subalgebraInProof_6 D).pow_mem (castGtMembership cn (adjoinEqA D γ⁻¹)) k))) fun y hy => by
       have e := (valuationSubringValuation cn h hy).2.1 (adjoinEqA D γ⁻¹)
       rw [show adjoinEqA D γ⁻¹ * adjoinEqA D γ = 1 from (idealIdentityIdentity γ).2, castGtEqOne cn hy] at e

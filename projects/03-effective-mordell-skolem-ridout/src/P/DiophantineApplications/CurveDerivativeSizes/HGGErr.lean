@@ -25,7 +25,7 @@ private lemma sizeInProof_2 {k F L M : Type} [Field k] [Field F] [NumberField F]
     (h : MatrixDerivationCondition D z S Ξ E) (hE : E ≤ E') : MatrixDerivationCondition D z S Ξ E' :=
   fun a b ha hb hw => (h a b ha hb hw).trans hE
 
-private lemma powBoundInProof_1828 {G : ℕ → ℕ} (hAlgebraMapIdentity_8 : ValuationConditionJumpCondition) (hG : ValuationCondition G) (g n : ℕ) :
+private lemma powBoundInProof_1828 {G : ℕ → ℕ} (hAlgebraMapIdentity_8 : GrowthIterationLaws) (hG : IsGrowthFunction G) (g n : ℕ) :
     G^[40] g ≤ G^[99] g ∧ 2 * G^[40] g ≤ G^[99] g ∧
       G^[40] (g + G^[40] g + n) + G^[40] g ≤ G^[99] (g + n) := by
   obtain ⟨-, -, -, hmono, hHmonoArithmetic, -⟩ := hAlgebraMapIdentity_8 G hG
@@ -65,11 +65,11 @@ private lemma heightLeMax_2 {ι κ F : Type} [Fintype ι] [Fintype κ] [Field F]
   have hd : (1 : ℝ) ≤ finrank ℚ F := by
     exact_mod_cast Nat.one_le_iff_ne_zero.mpr (Module.finrank_pos (R := ℚ) (M := F)).ne'
   have hd0Impl : (finrank ℚ F : ℝ) ≠ 0 := by positivity
-  have differentiableOnEqExp : ∀ x : F, Height.logHeight₁ x = finrank ℚ F * ht x := by
+  have argumentInProof_397 : ∀ x : F, Height.logHeight₁ x = finrank ℚ F * ht x := by
     intro x
     unfold ht
     field_simp
-  simp only [differentiableOnEqExp, ← Finset.mul_sum]
+  simp only [argumentInProof_397, ← Finset.mul_sum]
   have key : ((1 / gp) * (finrank ℚ F * ∑ j, ht (c j) + finrank ℚ F * ∑ l, ht (p l)) + e) /
       finrank ℚ F = (∑ j, ht (c j) + ∑ l, ht (p l)) / gp + e / finrank ℚ F := by
     field_simp

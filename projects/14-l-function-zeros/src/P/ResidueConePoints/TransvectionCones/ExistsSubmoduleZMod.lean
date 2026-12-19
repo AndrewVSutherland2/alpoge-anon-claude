@@ -16,7 +16,7 @@ noncomputable section
 
 namespace ArtinLSeries.GaloisConjugateShifts
 
-open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
+open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -26,7 +26,7 @@ theorem existsSubmoduleZMod_7 (w : PairMemDomUpperData L) {P : Nat.Primes} (hP :
     (hq₁ : ((P : ℕ) : ℝ) ^ n * S ^ 80 ≤ q₁)
     (hcard : (Fintype.card ((Fin (r + 1) × ν) × (L ≃ₐ[ℚ] L)) : ℝ) ≤ S)
     (X : Fin (r + 1) × ν → MixedSampleSpace → expIdentity w.D q₁) {T : MixedSampleSpace → Θ} (hU : IsUniformLocal (pairVariables (fun o x => X x o) T))
-    (hH : H (pairVariables (fun o x => X x o) T) ≤ S ^ 2) (B : Fin (r + 1) → FamElimInrDepNilData)
+    (hH : H (pairVariables (fun o x => X x o) T) ≤ S ^ 2) (B : Fin (r + 1) → RenamedBlock)
     (hB : ∀ l, (B l).Is (pairVariables T fun o (x : {x : Fin (r + 1) × ν // x.1 < l}) => X x o))
     (hoff : ∀ l, (B l).LocSetoidCondition fun o (x : {x : Fin (r + 1) × ν // l ≤ x.1}) => X x o) :
     ∃ (F : (Fin (r + 1) × ν) × (L ≃ₐ[ℚ] L) → MixedSampleSpace → ZMod ((P : ℕ) ^ n))
@@ -102,7 +102,7 @@ theorem existsSubmoduleZMod_7 (w : PairMemDomUpperData L) {P : Nat.Primes} (hP :
       simp only [ZeroFreeHalfPlane.PairMemDomUpperData.lNeCard, ZeroFreeHalfPlane.Cone.lNeCard, ZeroFreeHalfPlane.spanIdentity_10]
       congr 1
       funext i
-      simp only [ZeroFreeHalfPlane.PairMemDomUpperData.coneImpl, dif_pos h7]
+      simp only [ZeroFreeHalfPlane.PairMemDomUpperData.localDigitFiltration, dif_pos h7]
     have hL : ∀ l : Fin (r + 1), Loc (pairVariables T fun o (x : {x : Fin (r + 1) × ν // x.1 < l}) => X x o) :=
       fun l => hU.1.comp (fun z : (Fin (r + 1) × ν → expIdentity w.D q₁) × Θ =>
         (z.2, fun x : {x : Fin (r + 1) × ν // x.1 < l} => z.1 x.1))

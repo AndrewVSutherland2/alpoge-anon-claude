@@ -71,7 +71,7 @@ theorem injectiveInProof_73 : ∀ j, Function.Injective (fromBlocksIdentity (g :
   | 0 => fun _ _ _ => Subsingleton.elim _ _
   | j + 1 => fun _ _ h => have := fromBlocks_inj.1 ((reindex (elimBoxEq (g * j) (r * j) g r) _).injective h)
     aEqB_140 (injectiveInProof_73 j this.1) this.2.2.2
-theorem initForallFinSuccMem : ∀ j (T : Fin j → Pt (g + r)), fromBlocksIdentity j T ∈ detEqUniv (g * j) (r * j) → ∀ i, T i ∈ detEqUniv g r
+theorem initForallFinSuccMem : ∀ j (T : Fin j → Pt (g + r)), fromBlocksIdentity j T ∈ upperLeftSiegelDomain (g * j) (r * j) → ∀ i, T i ∈ upperLeftSiegelDomain g r
   | 0, _, _ => fun i => i.elim0
   | j + 1, T, h => have := (addIff_5 (fromBlocksIdentity j (Fin.init T)) _).1 h; Fin.forall_fin_succ'.2 ⟨initForallFinSuccMem j _ this.1, this.2⟩
 theorem singleIdentity_118 {X : Type} [Ring X] (G : Fin j → X) (i : Fin j) (A : X) :
@@ -84,16 +84,16 @@ theorem mulMemIntegralBound_3 {𝔩 : Lie (g + r)} {T : Pt (g + r)} (o : Optimal
 
 variable (a : MixedShimura.SubmoduleFrameSubalgebraEmbGraphData)
 include a
-theorem initMulMembershipMem : ∀ j (T : Fin j → Pt (g + r)), (∀ i, T i ∈ detEqUniv g r) → grImpl (fromBlocksIdentity j T) = submoduleInProof_8 ℂ j fun i => grImpl (T i)
+theorem initMulMembershipMem : ∀ j (T : Fin j → Pt (g + r)), (∀ i, T i ∈ upperLeftSiegelDomain g r) → grImpl (fromBlocksIdentity j T) = submoduleInProof_8 ℂ j fun i => grImpl (T i)
   | 0, _, _ => matrixEqZero_4 ℂ _ _
   | j + 1, T, h => (addIffEq a.l.extInProof_9 (fromBlocksIdentity j (Fin.init T)) _ (mulMembership_4 (j + 1) T h)).trans (congrArg (rootMultiplicityEqD · _) (initMulMembershipMem j _ fun _ => h _))
-theorem zIdentity_22 : ∀ j, ∀ Z ∈ detEqUniv (g * j) (r * j), ∀ A, grImpl Z = submoduleInProof_8 ℂ j A → ∃ T, fromBlocksIdentity j T = Z
+theorem zIdentity_22 : ∀ j, ∀ Z ∈ upperLeftSiegelDomain (g * j) (r * j), ∀ A, grImpl Z = submoduleInProof_8 ℂ j A → ∃ T, fromBlocksIdentity j T = Z
   | 0, _, _, _, _ => ⟨0, Matrix.ext fun i => i.elim0⟩
   | j + 1, Z, m, A, h => by
     obtain ⟨s, T, rfl⟩ := detEqFromCols (g₁ := g * j) (r₁ := r * j) a.l.extInProof_9 m h
     obtain ⟨T', rfl⟩ := zIdentity_22 j s ((addIff_5 s T).1 m).1 _ (aIdentity_17 ((addIffEq a.l.extInProof_9 s T m).symm.trans h)).1
     exact ⟨Fin.snoc T' T, congrArg₂ boundedDegreeMembership (congrArg _ (Fin.init_snoc ..)) (Fin.snoc_last ..)⟩
-theorem detLog : ∃ 𝔨, ∀ Z, OptimalSubvarieties.IntegralIdentityLogCondition 𝔨 Z ↔ Z ∈ detEqUniv (g * j) (r * j) ∧ ∃ T, fromBlocksIdentity j T = Z := by
+theorem detLog : ∃ 𝔨, ∀ Z, OptimalSubvarieties.IntegralIdentityLogCondition 𝔨 Z ↔ Z ∈ upperLeftSiegelDomain (g * j) (r * j) ∧ ∃ T, fromBlocksIdentity j T = Z := by
   obtain ⟨𝔭, h, h'⟩ := (a.l.extInProof_3 (g * j) (r * j)).2.1
   refine ⟨𝔭 ⊓ lieSubalgebraOfSubalgebra ℚ _ (submoduleInProof_8 ℚ j).range, fun Z => ⟨fun o => ?_, ?_⟩⟩
   · obtain ⟨A, e⟩ := (Submodule.span_le (p := LinearMap.range (submoduleInProof_8 ℂ j).toLinearMap)).2 (by
@@ -132,9 +132,9 @@ theorem addMemIntegralBound {𝔩 : Lie (g + r)} {T : Pt (g + r)} (o : OptimalSu
   simp only [mul_sub, sub_mul, add_mul, mul_one, one_mul, smul_mul_assoc, mul_smul_comm, smul_add, smul_smul,
     I_mul_I, mul_assoc, a3, a4Impl, mul_neg]
   module
-open MixedShimura.L (nonnegativeInProof nonnegativeIffMatrixDim nonnegativeInProof_2 normalizerValuationBound) in
+open MixedShimura.L (blockKernel nonnegativeIffMatrixDim subSubmoduleCondition_blockKernel normalizerValuationBound) in
 theorem up {𝔩 : Lie (g + r)} (o : ∀ i, OptimalSubvarieties.SubSubmoduleCondition 𝔩 (T i)) (d : ∀ i k, grImpl (T i) - grImpl (T k) ∈ integralBound 𝔩) :
-    OptimalSubvarieties.minpolyIdentity (OptimalSubvarieties.subDep (fromBlocksIdentity j T) ⊓ nonnegativeInProof _ _) (fromBlocksIdentity j T) ≤ (g + r) ^ 2 + ∑ i, OptimalSubvarieties.minpolyIdentity (𝔩 ⊓ OptimalSubvarieties.subDep (T i) ⊓ nonnegativeInProof g r) (T i) := by
+    OptimalSubvarieties.minpolyIdentity (OptimalSubvarieties.subDep (fromBlocksIdentity j T) ⊓ blockKernel _ _) (fromBlocksIdentity j T) ≤ (g + r) ^ 2 + ∑ i, OptimalSubvarieties.minpolyIdentity (𝔩 ⊓ OptimalSubvarieties.subDep (T i) ⊓ blockKernel g r) (T i) := by
   have m := mulMembership_4 j T fun i => (o i).1
   have G := initMulMembershipMem a j T fun i => (o i).1
   have b := fun i => (a.l.extInProof_3 g r).2.2 _ (o i).1
@@ -151,21 +151,21 @@ theorem up {𝔩 : Lie (g + r)} (o : ∀ i, OptimalSubvarieties.SubSubmoduleCond
         noncomm_ring }
   have k1Impl : OptimalSubvarieties.subDep (fromBlocksIdentity j T) ≤ 𝔮 := sInf_le (toCMemIntegralBound.2 fun f => ⟨fun i => (grImpl (T i)).map f, fun i => ⟨toCMemIntegralBound.1 (b i).1.2.2 f, fun k =>
     Matrix.map_sub f f.map_sub _ _ ▸ toCMemIntegralBound.1 (d i k) f⟩, by rw [G, addIdentity_1094 f.map_zero]; rfl⟩)
-  have k2Impl : integralBound (OptimalSubvarieties.subDep (fromBlocksIdentity j T) ⊓ nonnegativeInProof _ _) ≤ (submoduleInProof_36 (fun i => integralBound (OptimalSubvarieties.subDep (T i) ⊓ nonnegativeInProof g r)) (integralBound 𝔩)).map (submoduleInProof_8 ℂ j).toLinearMap :=
+  have k2Impl : integralBound (OptimalSubvarieties.subDep (fromBlocksIdentity j T) ⊓ blockKernel _ _) ≤ (submoduleInProof_36 (fun i => integralBound (OptimalSubvarieties.subDep (T i) ⊓ blockKernel g r)) (integralBound 𝔩)).map (submoduleInProof_8 ℂ j).toLinearMap :=
     Submodule.span_le.2 (by
       rintro _ ⟨Z, ⟨u, v⟩, rfl⟩
       obtain ⟨A, w, rfl⟩ := k1Impl u
       have z := injectiveInProof_124 j (((coeffMembershipIdentity_16 j A).symm.trans ((nonnegativeIffMatrixDim a).1 v).2).trans (map_zero _).symm)
       exact ⟨_, fun i => ⟨Submodule.subset_span ⟨_, ⟨(w i).1, (nonnegativeIffMatrixDim a).2 ⟨(b i).1.2.1 _ (w i).1, congrFun z i⟩⟩, rfl⟩, fun k =>
         Submodule.subset_span ⟨_, (w i).2 k, Matrix.map_sub _ Rat.cast_sub _ _⟩⟩, (toCIdentity_26 A).symm⟩)
-  have N := normalizerValuationBound a ((((a.l.extInProof_3 _ _).2.2 _ m).1).inlEqMvPolynomial a.l) (nonnegativeInProof_2 a m)
+  have N := normalizerValuationBound a ((((a.l.extInProof_3 _ _).2.2 _ m).1).inlEqMvPolynomial a.l) (subSubmoduleCondition_blockKernel a m)
   have p := fun i => proj (subringConditionYPairCondition.matrixIdentity_332 a.l.extInProof_9 (o i).1).1 (subringConditionYPairCondition.matrixIdentity_332 a.l.extInProof_9 (o i).1).2.1
   have P : ∀ A, (1 + I • grImpl (fromBlocksIdentity j T)) * submoduleInProof_8 ℂ j A * (1 - I • grImpl (fromBlocksIdentity j T)) =
       submoduleInProof_8 ℂ j fun i => (1 + I • grImpl (T i)) * A i * (1 - I • grImpl (T i)) := fun A => by
     rw [G, ← map_one (submoduleInProof_8 ℂ j), ← map_smul, ← map_add, ← map_sub, ← map_mul, ← map_mul]; rfl
   have f4 : (4 : ℂ) ≠ 0 := by norm_num
-  have := finrankBound_79 ((integralBound (OptimalSubvarieties.subDep (fromBlocksIdentity j T) ⊓ nonnegativeInProof _ _)).comap (submoduleInProof_8 ℂ j).toLinearMap) (ev (fromBlocksIdentity j T) ∘ₗ (submoduleInProof_8 ℂ j).toLinearMap)
-    (fun i => ev (T i) ∘ₗ LinearMap.proj i) (fun i => evalEqCoeff (𝔩 ⊓ OptimalSubvarieties.subDep (T i) ⊓ nonnegativeInProof g r) (T i)) (fun A u => by
+  have := finrankBound_79 ((integralBound (OptimalSubvarieties.subDep (fromBlocksIdentity j T) ⊓ blockKernel _ _)).comap (submoduleInProof_8 ℂ j).toLinearMap) (ev (fromBlocksIdentity j T) ∘ₗ (submoduleInProof_8 ℂ j).toLinearMap)
+    (fun i => ev (T i) ∘ₗ LinearMap.proj i) (fun i => evalEqCoeff (𝔩 ⊓ OptimalSubvarieties.subDep (T i) ⊓ blockKernel g r) (T i)) (fun A u => by
       have := (proj (subringConditionYPairCondition.matrixIdentity_332 a.l.extInProof_9 m).1 (subringConditionYPairCondition.matrixIdentity_332 a.l.extInProof_9 m).2.1 (submoduleInProof_8 ℂ j A)).1
       rw [P, show (fun i => (1 + I • grImpl (T i)) * A i * (1 - I • grImpl (T i))) = 0 from funext fun i => (p i _).2 (u i), map_zero,
         map_zero] at this
@@ -180,8 +180,8 @@ theorem up {𝔩 : Lie (g + r)} (o : ∀ i, OptimalSubvarieties.SubSubmoduleCond
       rw [map_smul, (p i _).1, inv_smul_smul₀ f4]; rfl
   rwa [Submodule.map_comp, Submodule.map_comap_eq_of_le (k2Impl.trans LinearMap.map_le_range), ← integralBoundIdentity_3, finrank_matrix, finrank_self,
     Fintype.card_fin, mul_one, ← sq] at this
-theorem coeffMembershipOfRealGt (m : ∀ i, T i ∈ detEqUniv g r) : ofRealIdentity (rankLeMinpoly (fromBlocksIdentity j T)) = isPullbackSpec ℝ j fun i => ofRealIdentity (rankLeMinpoly (T i)) := by
-  have e : ∀ g r, ∀ T ∈ detEqUniv g r, coeffMembership (grImpl T) = (ofRealIdentity (rankLeMinpoly T)).map ofReal := fun g r T h => by
+theorem coeffMembershipOfRealGt (m : ∀ i, T i ∈ upperLeftSiegelDomain g r) : ofRealIdentity (rankLeMinpoly (fromBlocksIdentity j T)) = isPullbackSpec ℝ j fun i => ofRealIdentity (rankLeMinpoly (T i)) := by
+  have e : ∀ g r, ∀ T ∈ upperLeftSiegelDomain g r, coeffMembership (grImpl T) = (ofRealIdentity (rankLeMinpoly T)).map ofReal := fun g r T h => by
     rw [(a.l.extInProof_9 g r T h).2.2.1]
     exact ((a.l.extInProof_7 g r).1 ℂ _ 0 0 _ 0 _ 0 _ 0).2.2.1
   refine Matrix.map_injective ofReal_injective ?_

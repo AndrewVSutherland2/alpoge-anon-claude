@@ -47,14 +47,14 @@ private theorem zModCardLe {TrdegOverCondition : ℕ} [NeZero TrdegOverCondition
   simp
 
 private theorem xLeAdd_8 {sc : UltrafilterTendstoAtTopRepData} (hT : TendstoNhdsCondition sc) {G n x : ℝ} (hn : 0 ≤ n)
-    (hx : x ^ 2 ≤ G + n * (1 / sc.T)) : x ≤ √G + artinLSeries_4 sc / 2 * √n := by
+    (hx : x ^ 2 ≤ G + n * (1 / sc.T)) : x ≤ √G + tRpowNegInv27 sc / 2 * √n := by
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := le_trans (one_le_pow₀ (by norm_num : (1 : ℝ) ≤ 10)) hT.1
   have hT0Impl : (0 : ℝ) < sc.T := by linarith
-  have hc0 : 0 ≤ artinLSeries_4 sc := by
-    unfold artinLSeries_4 oneInProof
+  have hc0 : 0 ≤ tRpowNegInv27 sc := by
+    unfold tRpowNegInv27 oneInProof
     exact Real.rpow_nonneg hT0Impl.le _
-  have c3Impl : artinLSeries_4 sc ^ 2 = sc.T ^ (-(2 / 27 : ℝ)) := by
-    unfold artinLSeries_4 oneInProof
+  have c3Impl : tRpowNegInv27 sc ^ 2 = sc.T ^ (-(2 / 27 : ℝ)) := by
+    unfold tRpowNegInv27 oneInProof
     rw [← Real.rpow_natCast, ← Real.rpow_mul hT0Impl.le]
     norm_num
   have hPrimrecSuccEqTotalDegree : (84 : ℝ) ≤ sc.T ^ (1 / 5 : ℝ) := by
@@ -70,11 +70,11 @@ private theorem xLeAdd_8 {sc : UltrafilterTendstoAtTopRepData} (hT : TendstoNhds
     rw [← Real.rpow_add hT0Impl]; norm_num
   have hinv : 1 / sc.T = sc.T ^ (-1 : ℝ) := by rw [Real.rpow_neg_one, one_div]
   have hInvPosIdentity : 0 ≤ sc.T ^ (-1 : ℝ) := Real.rpow_nonneg hT0Impl.le _
-  have hcTImpl : 1 / sc.T ≤ (artinLSeries_4 sc / 2) ^ 2 := by
+  have hcTImpl : 1 / sc.T ≤ (tRpowNegInv27 sc / 2) ^ 2 := by
     rw [div_pow, c3Impl, hsplit, hinv]
     have h := mul_le_mul_of_nonneg_left (hPrimrecSuccEqTotalDegree.trans hb) hInvPosIdentity
     linarith
-  set c := artinLSeries_4 sc / 2 with hc
+  set c := tRpowNegInv27 sc / 2 with hc
   have hCoeffEqPosOfNeZero : 0 ≤ c := by rw [hc]; positivity
   have hsn := Real.sq_sqrt hn
   have hValueNonneg_143 := Real.sqrt_nonneg n
@@ -94,12 +94,12 @@ private theorem xLeAdd_8 {sc : UltrafilterTendstoAtTopRepData} (hT : TendstoNhds
 private theorem famLeCard_6 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {TrdegOverCondition : σ → ℕ} [∀ α, NeZero (TrdegOverCondition α)]
     {p' : σ → ℕ → ℝ → ℝ≥0} {ζ : ∀ α, NeZeroFamZModCellData w sc (TrdegOverCondition α) (p' α)} (hζ : ∀ α, NeZeroSubmoduleZModData (ζ α))
     {E : MixedSampleSpace → ∀ α, ZMod (TrdegOverCondition α)} (hE : IsUniformLocal E) :
-    radius ((FamImpl.productSubmodules fun α => (ζ α).toFamImpl).Y E) ^ 2 ≤
+    radius ((FamImpl.pi fun α => (ζ α).toFamImpl).Y E) ^ 2 ≤
       ∑ α, rangeIoi sc.n (p' α) (p' α) + Fintype.card σ * (1 / sc.T) := by
   have hDs := (iffCardSubmoduleIndep (E := fun α o => E o α)).1 hE
   have mZ : ∀ α, (ζ α).Y (fun o => E o α) ∈ submoduleMatrix_14 w.A (fun o => E o α) :=
     fun α => ⟨(ζ α).toFamImpl.fix _ (hDs.1 α), (ζ α).toFamImpl.mean _ (hDs.1 α)⟩
-  have hZ2 : radius ((FamImpl.productSubmodules fun α => (ζ α).toFamImpl).Y E) ^ 2 = ∑ α, radius ((ζ α).Y fun o => E o α) ^ 2 := by
+  have hZ2 : radius ((FamImpl.pi fun α => (ζ α).toFamImpl).Y E) ^ 2 = ∑ α, radius ((ζ α).Y fun o => E o α) ^ 2 := by
     rw [← matrixEqPow]
     simp only [← matrixEqPow]
     exact InvLeInvMulLtMulTheory.matrixIdentity_82 hDs.2 mZ mZ
@@ -119,10 +119,10 @@ theorem restrictLeCard (hT : TendstoNhdsCondition sc) (hσ : (Fintype.card σ : 
     (v : FamImpl w (∀ α, ZMod (q α)))
     (submoduleZMod_125 : ∀ X : MixedSampleSpace → ∀ α, ZMod (q α), IsUniformLocal X → radius (v.Y X) ≤ sc.T ^ (1 / 2 : ℝ))
     {rpowLeRpowOfExponentLe_3 : ∀ α, NeZeroFamZModCellData w sc (D α) (p' α)} (rpowLeRpowOfExponentLe_2 : ∀ α, NeZeroSubmoduleZModData (rpowLeRpowOfExponentLe_3 α))
-    (hle : Le zMod_2 v (FamImpl.productSubmodules fun α => (rpowLeRpowOfExponentLe_3 α).toFamImpl) (δ' * √(Fintype.card σ))) (hmodImpl : distLeAdd v S Λ e₀)
+    (hle : Le zMod_2 v (FamImpl.pi fun α => (rpowLeRpowOfExponentLe_3 α).toFamImpl) (δ' * √(Fintype.card σ))) (hmodImpl : distLeAdd v S Λ e₀)
     {X : MixedSampleSpace → ∀ α, ZMod (q' α)} (hX : IsUniformLocal X) :
     radius ((restrictImpl 1 q' v).Y X) ≤ √(∑ α, rangeIoi sc.n (p' α) (p' α)) +
-      ((δ' + artinLSeries_4 sc / 2) * √(Fintype.card σ) + e₀ + Λ * toFunToLex (Fintype.card σ * (sc.T ^ 4)⁻¹) S) := by
+      ((δ' + tRpowNegInv27 sc / 2) * √(Fintype.card σ) + e₀ + Λ * toFunToLex (Fintype.card σ * (sc.T ^ 4)⁻¹) S) := by
   classical
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := le_trans (one_le_pow₀ (by norm_num : (1 : ℝ) ≤ 10)) hT.1
   have hT0Impl : (0 : ℝ) < sc.T := by linarith
@@ -154,12 +154,12 @@ theorem restrictLeCard (hT : TendstoNhdsCondition sc) (hσ : (Fintype.card σ : 
   have hsq : conePairing (v.Y PrimeValuationSubringCondition ⊞₂ F') u = radius u ^ 2 := by
     rw [hvImpl]
     exact (projIdentity_6 (SmulBoxSpanDisjointUnionRightData.projIdentitySmul hcone.1 hcone.2) hcone.1.smul _).1
-  set famProductSubmodules_9 : w.A.M.F := (FamImpl.productSubmodules fun α => (rpowLeRpowOfExponentLe_3 α).toFamImpl).Y Dv with famProductSubmodules_7
-  have hIsPrimitiveRootIdentity : IsPolarToInvariants famProductSubmodules_9 := matrixCondition_2 ((FamImpl.productSubmodules fun α => (rpowLeRpowOfExponentLe_3 α).toFamImpl).mean Dv hValuationEqOne)
-  have hFMembership : IsFixedByStabilizer Dv famProductSubmodules_9 := (FamImpl.productSubmodules fun α => (rpowLeRpowOfExponentLe_3 α).toFamImpl).fix Dv hValuationEqOne
-  have hMatrixIdentity_6 : conePairing u famProductSubmodules_9 = 0 := matrixEqZero_3 hDX.symm isUnitSubmoduleSubfield huF hFMembership
-  have hstep1 : radius u ^ 2 ≤ conePairing u ((v.Y PrimeValuationSubringCondition ⊞₂ F') ⊞₂ famProductSubmodules_9) := by
-    have h := matrixBound u (v.Y PrimeValuationSubringCondition ⊞₂ F') famProductSubmodules_9
+  set argumentInProof_209 : w.A.M.F := (FamImpl.pi fun α => (rpowLeRpowOfExponentLe_3 α).toFamImpl).Y Dv with argumentInProof_207
+  have hIsPrimitiveRootIdentity : IsPolarToInvariants argumentInProof_209 := matrixCondition_2 ((FamImpl.pi fun α => (rpowLeRpowOfExponentLe_3 α).toFamImpl).mean Dv hValuationEqOne)
+  have hFMembership : IsFixedByStabilizer Dv argumentInProof_209 := (FamImpl.pi fun α => (rpowLeRpowOfExponentLe_3 α).toFamImpl).fix Dv hValuationEqOne
+  have hMatrixIdentity_6 : conePairing u argumentInProof_209 = 0 := matrixEqZero_3 hDX.symm isUnitSubmoduleSubfield huF hFMembership
+  have hstep1 : radius u ^ 2 ≤ conePairing u ((v.Y PrimeValuationSubringCondition ⊞₂ F') ⊞₂ argumentInProof_209) := by
+    have h := matrixBound u (v.Y PrimeValuationSubringCondition ⊞₂ F') argumentInProof_209
     rw [hMatrixIdentity_6, matrixIdentity, hsq] at h
     linarith
   have hIndepIdentity_130 : Indep Dv (pairVariables A₁ X) :=
@@ -168,15 +168,15 @@ theorem restrictLeCard (hT : TendstoNhdsCondition sc) (hσ : (Fintype.card σ : 
     (v.fix PrimeValuationSubringCondition hAa).mono (dependsOnGt (pairVariables A₁ X) fun p => zMod_2 p.1 p.2)
   have hSubmoduleMatrixIdentity_117 : IsFixedByStabilizer (pairVariables A₁ X) F' :=
     ShareDistSmulTheory.submoduleMatrix_7 ((submoduleMatrix_3 hA₁.1).mono (submoduleInjective A₁ X)) 1
-  have hHB'XIdentity : (v.Y PrimeValuationSubringCondition ⊞₂ F') ⊞₂ famProductSubmodules_9 = (v.Y PrimeValuationSubringCondition ⊞₂ famProductSubmodules_9) ⊞₂ F' := by
+  have hHB'XIdentity : (v.Y PrimeValuationSubringCondition ⊞₂ F') ⊞₂ argumentInProof_209 = (v.Y PrimeValuationSubringCondition ⊞₂ argumentInProof_209) ⊞₂ F' := by
     have h := (distIdentity_3 hIndepIdentity_130 hIsPrimitiveRootIdentity hFMembership hSubmoduleMatrixIdentity_53 hSubmoduleMatrixIdentity_117).2
-    rw [boxMidIdentityEq, h, boxMidIdentityEq famProductSubmodules_9]
+    rw [boxMidIdentityEq, h, boxMidIdentityEq argumentInProof_209]
   set act' : (∀ α, ZMod (q α)) → (∀ α, ZMod (D α)) → ∀ α, ZMod (q α) :=
     fun a d α => a α - (((d α).val : ℕ) : ZMod (q α)) with hBijectiveGtAct
-  have hle' : Le act' v (FamImpl.productSubmodules fun α => (rpowLeRpowOfExponentLe_3 α).toFamImpl) (δ' * √(Fintype.card σ)) :=
+  have hle' : Le act' v (FamImpl.pi fun α => (rpowLeRpowOfExponentLe_3 α).toFamImpl) (δ' * √(Fintype.card σ)) :=
     actInProof_13 hle (fun a d => by funext α; simp [act', zMod_2]) (fun a d => by funext α; simp [act', zMod_2])
   set X₁ : MixedSampleSpace → ∀ α, ZMod (q α) := fun o => act' (PrimeValuationSubringCondition o) (Dv o) with submoduleZMod_153
-  have hd1Impl : dist (v.Y PrimeValuationSubringCondition ⊞₂ famProductSubmodules_9) (v.Y X₁ ⊞₂ famProductSubmodules_9) ≤ δ' * √(Fintype.card σ) := hle'.2 PrimeValuationSubringCondition Dv hIndepIffIdentity_47
+  have hd1Impl : dist (v.Y PrimeValuationSubringCondition ⊞₂ argumentInProof_209) (v.Y X₁ ⊞₂ argumentInProof_209) ≤ δ' * √(Fintype.card σ) := hle'.2 PrimeValuationSubringCondition Dv hIndepIffIdentity_47
   have hSubmoduleConditionIdentity_5 : IsUniformLocal X₁ := by
     have h := (Indep.mvPolynomialDvdAeval hA₁ hZModLoc_2 (fun p : (∀ α, ZMod (q' α)) × (∀ α, ZMod (D α)) =>
       Equiv.addRight fun α => (((p.1 α).val : ℕ) : ZMod (q α)) - (((p.2 α).val : ℕ) : ZMod (q α)))).1
@@ -234,29 +234,29 @@ theorem restrictLeCard (hT : TendstoNhdsCondition sc) (hσ : (Fintype.card σ : 
   have hSubmoduleMatrixIdentity_122 : IsFixedByStabilizer (pairVariables A₁ submoduleZMod_167) F' :=
     ShareDistSmulTheory.submoduleMatrix_7 ((submoduleMatrix_3 hA₁.1).mono (submoduleInjective A₁ submoduleZMod_167)) 1
   have hMatrixIdentity_58 : conePairing u (v.Y X₂ ⊞₂ F') = 0 := matrixEqZero_3 hIndepIdentity_151 isUnitSubmoduleSubfield huF (ShareDistSmulTheory.submoduleMatrixGt hSubmoduleMatrixIdentity_126 hSubmoduleMatrixIdentity_122)
-  have hdA : dist ((v.Y PrimeValuationSubringCondition ⊞₂ famProductSubmodules_9) ⊞₂ F') ((v.Y X₁ ⊞₂ famProductSubmodules_9) ⊞₂ F') ≤ δ' * √(Fintype.card σ) := by
+  have hdA : dist ((v.Y PrimeValuationSubringCondition ⊞₂ argumentInProof_209) ⊞₂ F') ((v.Y X₁ ⊞₂ argumentInProof_209) ⊞₂ F') ≤ δ' * √(Fintype.card σ) := by
     refine (distBound _ _ _ _).trans ?_
     rw [dist_self, add_zero]
     exact hd1Impl
-  have hdB : dist ((v.Y X₁ ⊞₂ famProductSubmodules_9) ⊞₂ F') ((v.Y X₂ ⊞₂ famProductSubmodules_9) ⊞₂ F') ≤
+  have hdB : dist ((v.Y X₁ ⊞₂ argumentInProof_209) ⊞₂ F') ((v.Y X₂ ⊞₂ argumentInProof_209) ⊞₂ F') ≤
       e₀ + Λ * toFunToLex (Fintype.card σ * (sc.T ^ 4)⁻¹) S := by
     refine (distBound _ _ _ _).trans ?_
     rw [dist_self, add_zero]
     refine (distBound _ _ _ _).trans ?_
     rw [dist_self, add_zero]
     exact discriminantInProof_6
-  have hMvPolynomialIdentity_5 : dist ((v.Y X₂ ⊞₂ famProductSubmodules_9) ⊞₂ F') (v.Y X₂ ⊞₂ F') ≤ radius famProductSubmodules_9 := by
+  have hMvPolynomialIdentity_5 : dist ((v.Y X₂ ⊞₂ argumentInProof_209) ⊞₂ F') (v.Y X₂ ⊞₂ F') ≤ radius argumentInProof_209 := by
     refine (distBound _ _ _ _).trans ?_
     rw [dist_self, add_zero, dist_comm, distIdentity_4]
-  have hdist : dist ((v.Y PrimeValuationSubringCondition ⊞₂ famProductSubmodules_9) ⊞₂ F') (v.Y X₂ ⊞₂ F') ≤ δ' * √(Fintype.card σ) +
-      (e₀ + Λ * toFunToLex (Fintype.card σ * (sc.T ^ 4)⁻¹) S) + radius famProductSubmodules_9 :=
+  have hdist : dist ((v.Y PrimeValuationSubringCondition ⊞₂ argumentInProof_209) ⊞₂ F') (v.Y X₂ ⊞₂ F') ≤ δ' * √(Fintype.card σ) +
+      (e₀ + Λ * toFunToLex (Fintype.card σ * (sc.T ^ 4)⁻¹) S) + radius argumentInProof_209 :=
     (dist_triangle _ _ _).trans (add_le_add ((dist_triangle _ _ _).trans (add_le_add hdA hdB)) hMvPolynomialIdentity_5)
-  have hlip := matrixLeDist u ((v.Y PrimeValuationSubringCondition ⊞₂ famProductSubmodules_9) ⊞₂ F') (v.Y X₂ ⊞₂ F')
+  have hlip := matrixLeDist u ((v.Y PrimeValuationSubringCondition ⊞₂ argumentInProof_209) ⊞₂ F') (v.Y X₂ ⊞₂ F')
   rw [hMatrixIdentity_58, sub_zero] at hlip
   rw [hHB'XIdentity] at hstep1
-  have hIsPrimitiveRootEqPowOfCoprime : radius famProductSubmodules_9 ≤ √(∑ α, rangeIoi sc.n (p' α) (p' α)) + artinLSeries_4 sc / 2 * √(Fintype.card σ) := by
+  have hIsPrimitiveRootEqPowOfCoprime : radius argumentInProof_209 ≤ √(∑ α, rangeIoi sc.n (p' α) (p' α)) + tRpowNegInv27 sc / 2 * √(Fintype.card σ) := by
     exact xLeAdd_8 hT (Nat.cast_nonneg _) (famLeCard_6 rpowLeRpowOfExponentLe_2 hValuationEqOne)
-  set R := δ' * √(Fintype.card σ) + (e₀ + Λ * toFunToLex (Fintype.card σ * (sc.T ^ 4)⁻¹) S) + radius famProductSubmodules_9 with hR
+  set R := δ' * √(Fintype.card σ) + (e₀ + Λ * toFunToLex (Fintype.card σ * (sc.T ^ 4)⁻¹) S) + radius argumentInProof_209 with hR
   have hR0Impl : 0 ≤ R := dist_nonneg.trans hdist
   have hu0 := valueNonneg u
   have hmainImpl : radius u ≤ R := by
@@ -264,7 +264,7 @@ theorem restrictLeCard (hT : TendstoNhdsCondition sc) (hσ : (Fintype.card σ : 
       hstep1.trans (hlip.trans (mul_le_mul_of_nonneg_left hdist hu0))
     nlinarith
   have hfin : R ≤ √(∑ α, rangeIoi sc.n (p' α) (p' α)) +
-      ((δ' + artinLSeries_4 sc / 2) * √(Fintype.card σ) + e₀ + Λ * toFunToLex (Fintype.card σ * (sc.T ^ 4)⁻¹) S) := by
+      ((δ' + tRpowNegInv27 sc / 2) * √(Fintype.card σ) + e₀ + Λ * toFunToLex (Fintype.card σ * (sc.T ^ 4)⁻¹) S) := by
     rw [hR]
     nlinarith [hIsPrimitiveRootEqPowOfCoprime]
   exact hmainImpl.trans hfin

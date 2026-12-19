@@ -37,7 +37,7 @@ theorem zModBound_24 (n' m : ℕ) [NeZero m] (ℓ : ℕ → MixedSampleSpace →
     ∃ G : MixedSampleSpace → (Fin n' → ZMod m), IsUniformLocal G ∧ ∀ j : Fin n', eventProbability (fun ω => G ω j ≠ submoduleInProof_2 m (ℓ j) ω) ≤ ε j := by
   have hloc : ∀ j ≤ n', Loc (submoduleInProof_330 n' ℓ j) := by
     intro j hj
-    exact Loc.productSubmodules fun i => (hI (j + i) (by omega)).1
+    exact Loc.pi fun i => (hI (j + i) (by omega)).1
   suffices h : ∀ j ≤ n', ∃ G : MixedSampleSpace → (Fin j → ZMod m), IsUniformLocal G ∧ Indep G (submoduleInProof_330 n' ℓ j) ∧
       ∀ i : Fin j, eventProbability (fun ω => G ω i ≠ submoduleInProof_2 m (ℓ i) ω) ≤ ε i by
     obtain ⟨G, hG, -, he⟩ := h n' le_rfl

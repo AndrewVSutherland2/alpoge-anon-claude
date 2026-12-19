@@ -13,7 +13,7 @@ open scoped Polynomial.Bivariate
 namespace ProjectiveVarietiesCondition_2
 
 section Level
-variable {R : Type} [CommRing R] (ν : ProjectiveVarietiesCondition_2 R) {G : ℕ → ℕ} (hG : ValuationCondition G) {i b n m : ℕ} {p q : R[X]}
+variable {R : Type} [CommRing R] (ν : ProjectiveVarietiesCondition_2 R) {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b n m : ℕ} {p q : R[X]}
 include hG
 
 private theorem sizeLePow_58 (hp : ν.starRingEndEqPadicAlgCl.size p ≤ G^[i] b) (hq : ν.starRingEndEqPadicAlgCl.size q ≤ G^[i] b)
@@ -38,7 +38,7 @@ private theorem sizeLePow_57 {N j : ℕ} (f : R[X]_N) (hN : N ≤ G^[j] b)
 
 theorem sizeLePow_17 (hp : ν.starRingEndEqPadicAlgCl.size p ≤ G^[i] b) (hq : ν.starRingEndEqPadicAlgCl.size q ≤ G^[i] b) (hm : m ≤ G^[i] b)
     (hn : n ≤ G^[i] b) : ν.size (resultant p q m n) ≤ G^[i + 5] b := by
-  have h := ν.valuationBound_19 hG (hG.cardLePow_4 (hG.add_memInProof hm hn)) (ν.sizeLePow_58 hG hp hq)
+  have h := ν.valuationBound_19 hG (hG.cardLePow_4 (hG.add_le_iterate_succ hm hn)) (ν.sizeLePow_58 hG hp hq)
   exact hG.up h (by omega)
 
 theorem degreeEqResultant (hp : ν.starRingEndEqPadicAlgCl.size p ≤ G^[i] b) (hq : ν.starRingEndEqPadicAlgCl.size q ≤ G^[i] b) (hm : m ≤ G^[i] b)
@@ -55,13 +55,13 @@ theorem degreeEqResultant (hp : ν.starRingEndEqPadicAlgCl.size p ≤ G^[i] b) (
   have hsum : p * (w.2 : R[X]) + q * (w.1 : R[X]) = C (resultant p q m n) := by
     simpa [Algebra.smul_def] using heq
   have hcard : Nat.card (Fin (m + n)) ≤ G^[i + 4] b :=
-    hG.cardLePow_4 (hG.up (hG.add_memInProof hm hn) (by omega))
+    hG.cardLePow_4 (hG.up (hG.add_le_iterate_succ hm hn) (by omega))
   have hrep : ∀ j, ν.size ((((degreeLT.basis R m).prod (degreeLT.basis R n)).reindex finSumFinEquiv).repr w j)
       ≤ G^[i + 6] b := by
     intro j
     rw [hw, adjSylvester, Matrix.repr_toLin]
     refine ν.sizeLePow_28 hG hcard (fun k l => ?_) (fun l => ?_) j
-    · exact ν.sizeLePow_16 hG (hG.cardLePow_4 (hG.add_memInProof hm hn)) (ν.sizeLePow_58 hG hp hq) k l
+    · exact ν.sizeLePow_16 hG (hG.cardLePow_4 (hG.add_le_iterate_succ hm hn)) (ν.sizeLePow_58 hG hp hq) k l
     · rw [degreeLT.basis_repr, coeff_one]
       exact ν.sizeLePow_10 hG (ν.logBound_2 hG) (ν.sizeLePow hG)
   refine ⟨w.2, w.1, mem_degreeLT.1 w.2.2, mem_degreeLT.1 w.1.2, hsum, ?_, ?_⟩
@@ -101,7 +101,7 @@ theorem sizeLePow_59 [Algebra ℚ R] (hν : ∀ j : ℕ, ν.size (algebraMap ℚ
       (C (algebraMap ℚ R ((n + 1 : ℚ)⁻¹)) * derivative p)).coeff k) ≤ G^[i + 14] b := by
     intro k l
     have hX : ν.starRingEndEqPadicAlgCl.size ((X : R[X]) ^ (l : ℕ)) ≤ G^[i + 2] b :=
-      ν.starRingEndEqPadicAlgCl.derivIdealSheafIterate_pow_le hG (ν.sizeLePow_4 hG) (hG.up (l.2.le.trans hn) (by omega))
+      ν.starRingEndEqPadicAlgCl.size_pow_le_iterate_succ hG (ν.sizeLePow_4 hG) (hG.up (l.2.le.trans hn) (by omega))
     have hmul : ν.starRingEndEqPadicAlgCl.size (p * X ^ (l : ℕ)) ≤ G^[i + 3] b :=
       ν.starRingEndEqPadicAlgCl.mulLeMax hG (hG.up hp (by omega)) hX
     exact ν.aevalIdentityLeMax hG (ν.sizeLePow_7 hG (hG.up hmul (by omega)) hdivImpl) k
@@ -110,7 +110,7 @@ theorem sizeLePow_59 [Algebra ℚ R] (hν : ∀ j : ℕ, ν.size (algebraMap ℚ
 
 end Level
 
-private theorem sizeBound_28 {R : Type} [CommRing R] [Algebra ℚ R] (ν : ProjectiveVarietiesCondition_2 R) {G : ℕ → ℕ} (hG : ValuationCondition G)
+private theorem sizeBound_28 {R : Type} [CommRing R] [Algebra ℚ R] (ν : ProjectiveVarietiesCondition_2 R) {G : ℕ → ℕ} (hG : IsGrowthFunction G)
     (hν : ∀ j : ℕ, ν.size (algebraMap ℚ R (j : ℚ)⁻¹) ≤ j) (r : ℕ) :
     ∀ (i b : ℕ) (p : R[X]), r ≤ G^[i] b → ν.starRingEndEqPadicAlgCl.size p ≤ G^[i] b →
       ν.starRingEndEqPadicAlgCl.size (matrixCharpoly r p) ≤ G^[26 * r + i + 1] b ∧
@@ -138,13 +138,13 @@ private theorem sizeBound_28 {R : Type} [CommRing R] [Algebra ℚ R] (ν : Proje
       · simp only [consMatrixCharpoly, Fin.cons_succ]
         exact hG.up (h₂ a) (by omega)
 
-theorem sizeLeJump_2 {R : Type} [CommRing R] [Algebra ℚ R] (ν : ProjectiveVarietiesCondition_2 R) {G : ℕ → ℕ} (hG : ValuationCondition G)
+theorem sizeLeJump_2 {R : Type} [CommRing R] [Algebra ℚ R] (ν : ProjectiveVarietiesCondition_2 R) {G : ℕ → ℕ} (hG : IsGrowthFunction G)
     (hν : ∀ j : ℕ, ν.size (algebraMap ℚ R (j : ℚ)⁻¹) ≤ j) {b r : ℕ} {p : R[X]} (hr : r ≤ b)
     (hp : ν.starRingEndEqPadicAlgCl.size p ≤ b) :
     ν.starRingEndEqPadicAlgCl.size (matrixCharpoly r p) ≤ jump G b ∧ ∀ a, ν.size (consMatrixCharpoly r p a) ≤ jump G b := by
   obtain ⟨h₁, h₂⟩ := sizeBound_28 ν hG hν r 0 b p hr hp
   have hle : 26 * r + 0 + 1 ≤ G^[99] b :=
-    hG.up (hG.succLeCastSucc (hG.mulLeMax (hG.subalgebraBound (i := 0) (x := 26) (by norm_num)) (hG.lamInProof_2 2 hr))) (by norm_num)
+    hG.up (hG.succLeCastSucc (hG.mul_le_iterate_succ (hG.subalgebraBound (i := 0) (x := 26) (by norm_num)) (hG.lamInProof_2 2 hr))) (by norm_num)
   exact ⟨h₁.trans (hG.powLeJump_2 hle), fun a => (h₂ a).trans (hG.powLeJump_2 hle)⟩
 
 end ProjectiveVarietiesCondition_2

@@ -67,22 +67,22 @@ private theorem subfieldBound_5 (hinj : Function.Injective (algebraMap A L)) (w 
 
 private theorem leadingCoeffEqMul {g : A[X]} {w : L} (hpos : 0 < g.natDegree)
     (hminImpl : ∀ r : A[X], aeval w r = 0 → r.natDegree < g.natDegree → r = 0)
-    (hEvalEqZero : aeval w g = 0) (f : A[X]) (hf : aeval w f = 0) :
+    (argumentInProof_411 : aeval w g = 0) (f : A[X]) (hf : aeval w f = 0) :
     ∃ (n : ℕ) (Q : A[X]), C (g.leadingCoeff ^ n) * f = Q * g := by
   induction hd : f.natDegree using Nat.strong_induction_on generalizing f with
   | _ m ih =>
   by_cases hlt : m < g.natDegree
   · exact ⟨0, 0, by simp [hminImpl f hf (hd ▸ hlt)]⟩
   rw [not_lt] at hlt
-  by_cases rEqZero : f = 0
-  · exact ⟨0, 0, by simp [rEqZero]⟩
+  by_cases argumentInProof_438 : f = 0
+  · exact ⟨0, 0, by simp [argumentInProof_438]⟩
   have hg0 : g ≠ 0 := by
     rintro rfl
     simp at hpos
   have hLeadingCoeffNeLeadingCoeffNeZero_3 : g.leadingCoeff ≠ 0 := leadingCoeff_ne_zero.mpr hg0
-  have hLeadingCoeffNeLeadingCoeffNeZero_4 : f.leadingCoeff ≠ 0 := leadingCoeff_ne_zero.mpr rEqZero
+  have hLeadingCoeffNeLeadingCoeffNeZero_4 : f.leadingCoeff ≠ 0 := leadingCoeff_ne_zero.mpr argumentInProof_438
   set e := m - g.natDegree
-  have hp0 : C g.leadingCoeff * f ≠ 0 := mul_ne_zero (C_ne_zero.mpr hLeadingCoeffNeLeadingCoeffNeZero_3) rEqZero
+  have hp0 : C g.leadingCoeff * f ≠ 0 := mul_ne_zero (C_ne_zero.mpr hLeadingCoeffNeLeadingCoeffNeZero_3) argumentInProof_438
   have hm0 : C f.leadingCoeff * X ^ e ≠ 0 :=
     mul_ne_zero (C_ne_zero.mpr hLeadingCoeffNeLeadingCoeffNeZero_4) (pow_ne_zero _ X_ne_zero)
   have hq0Impl : C f.leadingCoeff * X ^ e * g ≠ 0 := mul_ne_zero hm0 hg0
@@ -105,7 +105,7 @@ private theorem leadingCoeffEqMul {g : A[X]} {w : L} (hpos : 0 < g.natDegree)
     · rw [← hpd]
       exact natDegree_lt_natDegree h0 hdegImpl
   have hw' : aeval w (C g.leadingCoeff * f - C f.leadingCoeff * X ^ e * g) = 0 := by
-    simp [hf, hEvalEqZero]
+    simp [hf, argumentInProof_411]
   obtain ⟨n, Q, hQ⟩ := ih _ hlt' _ hw' rfl
   refine ⟨n + 1, Q + C (g.leadingCoeff ^ n * f.leadingCoeff) * X ^ e, ?_⟩
   simp only [C_mul, C_pow] at hQ ⊢
@@ -117,7 +117,7 @@ theorem aevalNatDegree : IsDomainCharZeroCondition_6 := by
   have hex : ∃ d : ℕ, ∃ g : A[X], g ≠ 0 ∧ aeval w g = 0 ∧ g.natDegree = d := by
     obtain ⟨g, hg0, hg⟩ := hw
     exact ⟨_, g, hg0, hg, rfl⟩
-  obtain ⟨g, hg0, hEvalEqZero, hgd⟩ := Nat.find_spec hex
+  obtain ⟨g, hg0, argumentInProof_411, hgd⟩ := Nat.find_spec hex
   have hminImpl : ∀ r : A[X], aeval w r = 0 → r.natDegree < g.natDegree → r = 0 := by
     intro r hr hlt
     by_contra hr0
@@ -126,8 +126,8 @@ theorem aevalNatDegree : IsDomainCharZeroCondition_6 := by
     rw [Nat.pos_iff_ne_zero]
     intro h0
     obtain ⟨c, rfl⟩ := natDegree_eq_zero.mp h0
-    rw [aeval_C, map_eq_zero_iff _ hinj] at hEvalEqZero
-    exact hg0 (by rw [hEvalEqZero, C_0])
+    rw [aeval_C, map_eq_zero_iff _ hinj] at argumentInProof_411
+    exact hg0 (by rw [argumentInProof_411, C_0])
   have hderImpl : derivative g ≠ 0 := by
     intro h0
     exact hpos.ne' (derivative_eq_zero.mp h0)
@@ -138,11 +138,11 @@ theorem aevalNatDegree : IsDomainCharZeroCondition_6 := by
   obtain ⟨q', hq', h₀, hh₀⟩ := subfieldIffAlgebraMap.mp (Subfield.inv_mem _ hQuotIdentity)
   have hvan : aeval w (C q' - h₀ * derivative g) = 0 := by
     rw [map_sub, map_mul, aeval_C, ← hh₀, mul_assoc, inv_mul_cancel₀ hAevalDistinct_47, mul_one, sub_self]
-  obtain ⟨n, Q, hQ⟩ := leadingCoeffEqMul hpos hminImpl hEvalEqZero _ hvan
+  obtain ⟨n, Q, hQ⟩ := leadingCoeffEqMul hpos hminImpl argumentInProof_411 _ hvan
   have iooCarrier_4 : ∀ i, ∃ q : A, q ≠ 0 ∧ ∃ p : A[X], algebraMap A L q * z i = aeval w p := fun i =>
     subfieldIffAlgebraMap.mp (subfieldBound_5 hinj w hw (hz i))
   choose q hq p hp using iooCarrier_4
-  refine ⟨g, hpos, hEvalEqZero, hminImpl, ∏ i, q i,
+  refine ⟨g, hpos, argumentInProof_411, hminImpl, ∏ i, q i,
     fun i => C (∏ j ∈ Finset.univ.erase i, q j) * p i,
     Finset.prod_ne_zero_iff.mpr fun i _ => hq i, fun i => ?_,
     g.leadingCoeff ^ n * q', Q, C (g.leadingCoeff ^ n) * h₀,

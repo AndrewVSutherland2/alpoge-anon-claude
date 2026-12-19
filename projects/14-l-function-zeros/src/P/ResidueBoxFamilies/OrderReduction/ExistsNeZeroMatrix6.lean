@@ -6,7 +6,7 @@ public import P.ResidueBoxFamilies.OrderReduction.ElimBoundHRData
 public import P.ResidueBoxFamilies.OrderReduction.PadicAlgCl
 public import P.ResidueBoxFamilies.OrderReduction.ExistsNeZeroMatrix2
 public import P.ResidueBoxProfiles.RationalPointProperty.CoeffConditionGtCard2
-public import P.ResidueBoxFamilies.ProductApproximation.HUSqrtNonneg
+public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
 public import P.ResidueBoxFamilies.OrderReduction.ExistsNeZeroLog
 public import P.ResidueBoxFamilies.UniformVariables.ActGt
 public import P.ResidueBoxProfiles.RampProfileBounds.CoeffCondition
@@ -92,7 +92,7 @@ theorem existsNeZeroMatrix_20 (hS : ZeroFreeHalfPlane.NeZeroMeasurableConditionC
     U + 30 * Real.log sc.T ≤ sc.T ^ (1 / 1000 : ℝ) →
     ∀ (ζ : ∀ α, NeZeroFamZModCellData w sc (q α) (ofApply h η (matrixInProof_118 A f) α)), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
       ResidueFamilyEstimates.AlgebraMapCondition_2 sc (ofApply h η (matrixInProof_148 e h η lam A f))
-        (e.famBox_7 hH.inj wi t R'' hH.completionIdentityGt (FamImpl.productSubmodules fun α => (ζ α).toFamImpl)) lo
+        (e.famBox_7 hH.inj wi t R'' hH.completionIdentityGt (FamImpl.pi fun α => (ζ α).toFamImpl)) lo
         (U - Real.log Hn - 20 * Real.log sc.T) (Θ * Real.sqrt η + 3 * o₁ sc) := by
   obtain ⟨c₀, hlowImpl⟩ := existsNeZeroMatrix_6
   refine ⟨c₀ + 1, ?_⟩
@@ -141,10 +141,10 @@ theorem existsNeZeroMatrix_20 (hS : ZeroFreeHalfPlane.NeZeroMeasurableConditionC
     refine h5.trans ?_
     rw [le_div_iff₀ htposImpl]
     nlinarith
-  have hlab : ∀ v, CoeffCondition_3 (e.famBox_2 (ν v) (FamImpl.productSubmodules fun α => (ζ α).toFamImpl)) ((R'' : ℝ) / t)
+  have hlab : ∀ v, CoeffCondition_3 (e.famBox_2 (ν v) (FamImpl.pi fun α => (ζ α).toFamImpl)) ((R'' : ℝ) / t)
       (((Fintype.card σ : ℝ) + 3) / sc.T) := fun v =>
-    ArtinLSeries.CutOutInWeightImpl.MeasureTheoryMonoTheory.coeffCondition_4 (coeffConditionGtCard_2 e ζ hζ (ν v) hByIdentity hM) hrange
-  have hAlgebraMapIffValuation : ResidueFamilyEstimates.AlgebraMapCondition_2 sc (ofApply h η (matrixInProof_118 A f)) (FamImpl.productSubmodules fun α => (ζ α).toFamImpl) lo U (ResidueFamilyEstimates.oneInProof sc 1) := by
+    ArtinLSeries.ProductFamilyEstimates.MeasureTheoryMonoTheory.coeffCondition_4 (coeffConditionGtCard_2 e ζ hζ (ν v) hByIdentity hM) hrange
+  have hAlgebraMapIffValuation : ResidueFamilyEstimates.AlgebraMapCondition_2 sc (ofApply h η (matrixInProof_118 A f)) (FamImpl.pi fun α => (ζ α).toFamImpl) lo U (ResidueFamilyEstimates.oneInProof sc 1) := by
     intro Q _ hQq hPosOfNeZeroIdentity matrixMorGt
     have key : ∀ α, Le (ResidueFamilyEstimates.zMod_29 (Q α) (q α)) (matrixMorGt α).toNeZeroSubmoduleZModDigitsData.toFamImpl (ζ α).toFamImpl (ResidueFamilyEstimates.oneInProof sc 1) := by
       intro α
@@ -183,8 +183,8 @@ theorem existsNeZeroMatrix_20 (hS : ZeroFreeHalfPlane.NeZeroMeasurableConditionC
     rw [hsq] at hpi
     exact hpi
   have zetaInProof_5 := hlowImpl (R' := R'') (o' := ((Fintype.card σ : ℝ) + 3) / sc.T) (δ := ResidueFamilyEstimates.oneInProof sc 1) hH hE0 ht0Impl hMBound_6 hSup hEvalGtElim hz
-    cardInProof_128 hlo hUT hLogLeU (FamImpl.productSubmodules fun α => (ζ α).toFamImpl) hlab hAlgebraMapIffValuation
-  refine artinLSeriesAct le_rfl ?_ zetaInProof_5
+    cardInProof_128 hlo hUT hLogLeU (FamImpl.pi fun α => (ζ α).toFamImpl) hlab hAlgebraMapIffValuation
+  refine productApprox_mono le_rfl ?_ zetaInProof_5
   have := powBoundInProof_364 hByIdentity (M := (Fintype.card σ : ℝ) + 3) (by positivity) (by linarith [hM]) htT
   linarith
 

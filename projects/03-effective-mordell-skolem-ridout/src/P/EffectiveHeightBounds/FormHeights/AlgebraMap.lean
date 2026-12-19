@@ -37,7 +37,7 @@ theorem algebraMapInProof_33 {A R : ℕ → ℕ → ℕ → ℕ} {algebraMapInPr
   have ha0 : 0 ≤ affineHeight α := by
     by_contra h; push_neg at h; nlinarith [show (0 : ℝ) ≤ algebraMapInProof d from Nat.cast_nonneg _]
   have hk0Impl : (0 : ℝ) ≤ k := Nat.cast_nonneg _
-  have polynomialPadicAlgCl_2 : arithmeticRoth_71 (rangeSup_6 A n d t) (algebraMapInProof d) n e d t ≤ rangeSupAlgebraMap A R algebraMapInProof n e d t := by
+  have polynomialPadicAlgCl_2 : evalArgThreshold (rangeSup_6 A n d t) (algebraMapInProof d) n e d t ≤ rangeSupAlgebraMap A R algebraMapInProof n e d t := by
     simp only [rangeSupAlgebraMap]; omega
   have hSubmoduleIdentity_3 : (d : ℝ) * E ≤ 1 / ((t : ℝ) + 1) * k * affineHeight α := by
     have h := (hC _ _ (algebraMapInProof d) n e d t 1 k X E 0 (affineHeight α) 0 0 polynomialPadicAlgCl_2 hk hd1Impl le_rfl (by omega) hX1 hE0 le_rfl
@@ -74,8 +74,8 @@ theorem algebraMapInProof_33 {A R : ℕ → ℕ → ℕ → ℕ} {algebraMapInPr
       calc (A m d (4 * d * (t + 1)) : ℝ) * (1 + Real.log |(discr K : ℝ)|)
           ≤ (rangeSup_6 A n d t : ℝ) * X := mul_le_mul hle' (by linarith) (by linarith) (Nat.cast_nonneg _)
         _ < affineHeight y := hCombIdentity.1 hm2Impl
-    obtain ⟨infinitePlaceInProof_42, submoduleZMod_2, hLinearIndependentGt, hAddBound_28⟩ := hP K m hm2Impl y hy0 hu0 T hT w
-    have hs1 := hS m d (4 * d * (t + 1)) hm2Impl K hd x hx0 hValuationLeOne hAs T infinitePlaceInProof_42 submoduleZMod_2 hLinearIndependentGt
+    obtain ⟨infinitePlaceInProof_42, argumentInProof_439, hLinearIndependentGt, hAddBound_28⟩ := hP K m hm2Impl y hy0 hu0 T hT w
+    have hs1 := hS m d (4 * d * (t + 1)) hm2Impl K hd x hx0 hValuationLeOne hAs T infinitePlaceInProof_42 argumentInProof_439 hLinearIndependentGt
     rw [hxs] at hs1
     have hFinrankLeFactorial : (Module.finrank ℚ K : ℝ) = d := by rw [hd]
     rw [hFinrankLeFactorial] at hAddBound_28 hs1
@@ -152,7 +152,7 @@ theorem algebraMapInProof_44 {A R : ℕ → ℕ → ℕ → ℕ} {algebraMapInPr
     have : (1 + (e : ℝ)) * X = (1 + e) * (1 + formHeightCoeff e α P + Real.log |(discr K : ℝ)|) + Y + e * Y := by
       rw [hX]; ring
     nlinarith [mul_nonneg he0 hY0Impl]
-  have polynomialPadicAlgCl_2 : arithmeticRoth_71 (rangeSup_6 A n d t) (algebraMapInProof d) n e d t ≤ rangeSupAlgebraMap A R algebraMapInProof n e d t := by
+  have polynomialPadicAlgCl_2 : evalArgThreshold (rangeSup_6 A n d t) (algebraMapInProof d) n e d t ≤ rangeSupAlgebraMap A R algebraMapInProof n e d t := by
     simp only [rangeSupAlgebraMap]; omega
   have hSubmoduleIdentity_3 : (d : ℝ) * E ≤ 1 / ((t : ℝ) + 1) * k * affineHeight α := by
     have h := (hC _ _ (algebraMapInProof d) n e d t 1 k X E 0 (affineHeight α) 0 0 polynomialPadicAlgCl_2 hk hd1Impl le_rfl (by omega) hX1 hE0 le_rfl
@@ -178,7 +178,7 @@ theorem algebraMapInProof_44 {A R : ℕ → ℕ → ℕ → ℕ} {algebraMapInPr
     set x : Fin (m + 1) → K := Fin.cons (-(∑ l, y l)) y with hx
     have hxs : (fun j : Fin m => x j.succ) = y := funext fun j => by simp [hx]
     have hx0 : ∑ j, x j = 0 := by simp [hx, Fin.sum_cons]
-    obtain ⟨infinitePlaceInProof_42, submoduleZMod_2, hLinearIndependentGt, hAddBound_28, hnorm⟩ := hP K m hm2Impl y hy0 hu0 T hT v
+    obtain ⟨infinitePlaceInProof_42, argumentInProof_439, hLinearIndependentGt, hAddBound_28, hnorm⟩ := hP K m hm2Impl y hy0 hu0 T hT v
     have hd0Impl : (0 : ℝ) < d := by exact_mod_cast hd1Impl
     have hAlgebraMapNeIsFractionRing : (d : ℝ) ≠ 0 := hd0Impl.ne'
     have hm0 : (1 : ℝ) ≤ m := by exact_mod_cast hm1
@@ -199,7 +199,7 @@ theorem algebraMapInProof_44 {A R : ℕ → ℕ → ℕ → ℕ} {algebraMapInPr
       calc (A m d (4 * d * (t + 1)) : ℝ) * (1 + Real.log |(discr K : ℝ)|)
           ≤ (rangeSup_6 A n d t : ℝ) * X := mul_le_mul hle' (by linarith) (by linarith) (Nat.cast_nonneg _)
         _ < affineHeight y := hCombIdentity.1 hm2Impl
-    have hs1 := hS m d (4 * d * (t + 1)) hm2Impl K hd x hx0 hValuationLeOne hAs _ infinitePlaceInProof_42 submoduleZMod_2 hLinearIndependentGt
+    have hs1 := hS m d (4 * d * (t + 1)) hm2Impl K hd x hx0 hValuationLeOne hAs _ infinitePlaceInProof_42 argumentInProof_439 hLinearIndependentGt
     rw [hxs] at hs1
     have hFinrankLeFactorial : (Module.finrank ℚ K : ℝ) = d := by rw [hd]
     rw [hFinrankLeFactorial] at hAddBound_28 hs1
@@ -284,14 +284,14 @@ theorem computableGtAlgebraMap {A R : ℕ × ℕ × ℕ → ℕ} {algebraMapInPr
 theorem algebraMapInProof_56 (hS : ComputableComputableCondition) (hP : NumberFieldFinitePlaceCondition_32) (hSub : NumberFieldFinrankCondition_200)
     (hH : AlgebraMapNumberFieldCondition) (hC : LogCondition_26) : ComputableComputableCondition_5 := by
   obtain ⟨A, hA, hW⟩ := hS
-  have houseCoeff := algebraMapComputable _ arithmeticRoth_27 (computableCondition_7 A hA) computableInProof_12
+  have houseCoeff := algebraMapComputable _ nonTorsionHeightConst (computableCondition_7 A hA) computableInProof_12
   exact ⟨_, computableGtAlgebraMap hA houseCoeff computableInProof_12,
     algebraMapInProof_33 hW (computableConditionAlgebraMap hW) finrankCastPos_3 hP hSub hH hC⟩
 
 theorem algebraMapInProof_52 (hS : ComputableComputableCondition) (hP : NumberFieldFinitePlaceCondition_34) (hSub : NumberFieldFinrankCondition_200)
     (hH : AlgebraMapNumberFieldCondition) (hC : LogCondition_26) : ComputableComputableCondition_12 := by
   obtain ⟨A, hA, hW⟩ := hS
-  have houseCoeff := algebraMapComputable _ arithmeticRoth_27 (computableCondition_7 A hA) computableInProof_12
+  have houseCoeff := algebraMapComputable _ nonTorsionHeightConst (computableCondition_7 A hA) computableInProof_12
   exact ⟨_, computableGtAlgebraMap hA houseCoeff computableInProof_12,
     algebraMapInProof_44 hW (computableConditionAlgebraMap hW) finrankCastPos_3 hP hSub
       hH hC⟩

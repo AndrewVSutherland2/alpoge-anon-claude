@@ -30,7 +30,7 @@ theorem numberFieldNonneg (k Q : ℕ) (θ L : ℝ) (hk : 3 ≤ k) (hL : 1 ≤ L)
   have hr0 : 0 < r := by linarith
   have hIsIntegralEqTowerTop : K * θ ≤ r ^ 3 := by rw [← hr2Impl]; nlinarith
   have hq0Impl : (0 : ℝ) < q := by exact_mod_cast (show 0 < q by omega)
-  have differentiableOnEqExp : Real.log q ≤ 31 * r := by
+  have argumentInProof_397 : Real.log q ≤ 31 * r := by
     have e1 : Real.log q ≤ Real.log (2 * (K * θ) ^ 10) := Real.log_le_log hq0Impl realInProof_60
     have hMulEqLtOfLtOfLe_3 : 0 < K * θ := lt_of_lt_of_le (by positivity) (show K * θ ≥ K * s ^ 2 by
       exact mul_le_mul_of_nonneg_left hIcoMembership (by linarith)) |>.trans_le' (by positivity)
@@ -45,7 +45,7 @@ theorem numberFieldNonneg (k Q : ℕ) (θ L : ℝ) (hk : 3 ≤ k) (hL : 1 ≤ L)
   have hPowEqPowNonneg_22 : (620 : ℝ) * (k : ℝ) ^ 4 ≤ K := by rw [← hK1]; nlinarith [pow_nonneg (show (0 : ℝ) ≤ k by linarith) 4]
   have A : (Q : ℝ) * (20 * k ^ 4 * Real.log q) ≤ θ / 100 := by
     calc (Q : ℝ) * (20 * k ^ 4 * Real.log q) ≤ Q * (20 * k ^ 4 * (31 * r)) :=
-          mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left differentiableOnEqExp (by positivity)) hQ
+          mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left argumentInProof_397 (by positivity)) hQ
       _ = (620 * (k : ℝ) ^ 4) * (Q * r) := by ring
       _ ≤ K * (Q * r) := mul_le_mul_of_nonneg_right hPowEqPowNonneg_22 (by positivity)
       _ = (Q * (100 * K)) * r / 100 := by ring
@@ -199,7 +199,7 @@ theorem hformPushNeg : ArithmeticFlatCondition_11 := by
     (((13 * k ^ 4 + 10 * k ^ 3 : ℕ) : ℝ) + 1 + k + ((60 * k ^ 4 : ℕ) + k) / 2) * t
   set Θ : 𝓞 F := ∑ f, H.y f * aeval c.z (c.Λ f) with hΘ
   set ArithmeticActionDenCondition : 𝓞 F := H.M * Θ * H.U * a₁ * M₁ * β with hMb
-  have hlocNoeth := Arithmetic.AllDegreesForm.BinaryForms.DataImpl.finrankFinrankPos_5 F
+  have hlocNoeth := Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates.finrankFinrankPos_5 F
   have hNormLeMul : ∀ f, c.E + c.lam f + 1 ≤ 10 * k ^ 3 := fun f => by
     have h1 := c.size.2.1
     have h2 := (c.lead f).1.2.2.2
@@ -237,7 +237,7 @@ theorem hformPushNeg : ArithmeticFlatCondition_11 := by
     calc B k' ≤ B k' + 1 := Nat.le_succ _
       _ ≤ 100 * k' * (B k' + 1) := Nat.le_mul_of_pos_left _ (by omega)
       _ ≤ _ := Nat.le_self_pow (by norm_num) _
-  have hBLeSubmoduleSystem : (B k' : ℝ) * (1 + Real.log (finrank ℚ F)) ^ E ≤ J := by
+  have argumentInProof_276 : (B k' : ℝ) * (1 + Real.log (finrank ℚ F)) ^ E ≤ J := by
     have := (Nat.cast_le (α := ℝ)).2 topInProof_63
     calc (B k' : ℝ) * (1 + Real.log (finrank ℚ F)) ^ E
         ≤ (arithmeticFlat B k : ℝ) * (1 + Real.log (finrank ℚ F)) ^ E :=
@@ -338,7 +338,7 @@ theorem hformPushNeg : ArithmeticFlatCondition_11 := by
     have h0Impl : 0 ≤ 1000 * (k : ℝ) ^ 4 * c.θ := by positivity
     exact le_mul_of_one_le_left h0Impl (by linarith)
   have hcalc := placeCarrier_2 F (ExtMvPolynomialCarrier ι Φ Ψ) ((κ ⊕ Unit ⊕ Φ × Ψ × Bool) ⊕ Bool ⊕ Φ × Ψ) 2 k' J hcard1 hcard2 (by omega)
-    (by omega) hBLeSubmoduleSystem
+    (by omega) argumentInProof_276
   obtain ⟨q, hq, realInProof_60, hq'⟩ := hcalc pl sigmaInProof g τ γ ArithmeticActionDenCondition (by linarith) hτ hXMemBound hUse_2 hNormFinrankEqBy_3
   obtain ⟨hlq, hLogBoundArithmeticFlat⟩ := ArithmeticFlatCondition.logBound_222 k (B (arithmeticFlat_2 k)) c.θ hk3 hPowIdentity_718 q hq.two_le realInProof_60
   have hLqNonneg : 0 < Real.log q := Real.log_pos (by exact_mod_cast hq.one_lt)
@@ -425,7 +425,7 @@ theorem hformPushNeg : ArithmeticFlatCondition_11 := by
         Real.log_le_log (by positivity) (by linarith)
       rw [Real.log_mul (by norm_num) (by positivity), show (8 : ℝ) = 2 ^ 3 by norm_num, Real.log_pow] at h8Impl
       have h2 : Real.log 2 ≤ 1 := (Real.log_two_lt_d9).le.trans (by norm_num)
-      have hAlgebraMapNeZero := Real.log_nonneg hd0Impl
+      have argumentInProof_405 := Real.log_nonneg hd0Impl
       push_cast at h8Impl
       linarith
     linarith

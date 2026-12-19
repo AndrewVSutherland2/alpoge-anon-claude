@@ -37,14 +37,14 @@ theorem isLocalHomInProof_4 {M : ModelInProof} (Γ : ModelValuationSubringFieldA
     have := congrArg Subtype.val u.mul_inv
     rw [Subring.coe_mul, hu] at this
     exact this
-  have rEqZero : f.1 ≠ 0 := by
+  have argumentInProof_438 : f.1 ≠ 0 := by
     intro h0
     rw [h0, map_zero, zero_mul] at h1
     exact zero_ne_one h1
   have h2 : ι f.1⁻¹ ∈ W := by
     rw [map_inv₀, inv_eq_of_mul_eq_one_right h1]
     exact (u⁻¹ : Wˣ).1.2
-  exact isUnit_iff_exists_inv.mpr ⟨⟨_, (hW _).1 h2⟩, by ext; simp [rEqZero]⟩
+  exact isUnit_iff_exists_inv.mpr ⟨⟨_, (hW _).1 h2⟩, by ext; simp [argumentInProof_438]⟩
 
 theorem adjoinRootMemW {M : ModelInProof} (Γ : ModelValuationSubringFieldAdjoinData M) {h : M.O[X]} {M' : ModelInProof}
     (i : AdjoinRoot (h.map (algebraMap M.O M.K)) ≃+* M'.K) (W : ValuationSubring M'.K)

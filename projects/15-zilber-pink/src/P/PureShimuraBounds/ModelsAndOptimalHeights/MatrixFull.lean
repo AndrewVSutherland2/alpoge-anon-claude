@@ -12,7 +12,7 @@ theorem prodIdentity_5 (wt : mvPolynomialInProof_2.submoduleInProof_3 D M θ k) 
   have := ((wt.2 1 (θ · i)).2 ⟨X i, isHomogeneous_X _ _, fun _ _ => by simp⟩).2 γ g y v
   rw [Nat.mul_one] at this
   exact this
-theorem valuationLePow (lv : PureShimura.F.CanonicalHeightsImpl) (ch : mvPolynomialInProof_2.BasisDifferentiableCondition) (nu : mvPolynomialInProof_2.PrimrecPrimrecRelCondition_2) (M0 : 0 < M) (bs : D.Base M θ 𝒯) (wt : mvPolynomialInProof_2.submoduleInProof_3 D M θ k) {p} (v : {p} ∈ 𝒯) {n : ℕ}
+theorem valuationLePow (lv : PureShimura.F.MemCongruenceSubgroupIff) (ch : mvPolynomialInProof_2.BasisDifferentiableCondition) (nu : mvPolynomialInProof_2.PrimrecPrimrecRelCondition_2) (M0 : 0 < M) (bs : D.Base M θ 𝒯) (wt : mvPolynomialInProof_2.submoduleInProof_3 D M θ k) {p} (v : {p} ∈ 𝒯) {n : ℕ}
     {f : _ → ℂ} {E : ℝ} (h : ∀ y ∈ D.X, ‖f y‖ ≤ ‖θ y p‖ * (E * ‖θ y‖ ^ n)) : AutomorphicForms.Bd D (k * (n + 1)) f := by
   have : ∀ i, AutomorphicForms.Bd D (k * (n + 1)) fun y => θ y p * θ y i ^ n := fun i => mvPolynomialInProof_2.AlgebraicNumbersMatrixIntermediate.differentiableOnIdentity_2 lv ch nu M0 bs v (mvPolynomialInProof_2.mvPolynomialMemMinpolyIdentity bs.differentiableAtGtTop (X i ^ n)).2
     (fun γ g y v => by have := fun i => prodIdentity_5 wt i γ g y v; simp only [this]; ring) fun y => by simp
@@ -42,10 +42,10 @@ theorem ackMembership {B ι μ : Type} [Finite ι] {Y : Set B} {ξ : B → ι �
   · rw [← Finset.add_sum_erase _ e (Finset.mem_univ i), add_right_comm]
     exact (s1 i).mul (IsHomogeneous.prod _ _ _ fun j _ => s2 j)
   · rw [q y w, q y w]; ring
-theorem matrixFull (lv : PureShimura.F.CanonicalHeightsImpl) (fr : mvPolynomialInProof_2.SubringAddSubgroupCondition) (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition) (ch : mvPolynomialInProof_2.BasisDifferentiableCondition) (nu : mvPolynomialInProof_2.PrimrecPrimrecRelCondition_2) (psImpl : mvPolynomialInProof_2.SubMembershipClosedCondition) : CardSubMembershipCondition_2 := by
+theorem matrixFull (lv : PureShimura.F.MemCongruenceSubgroupIff) (fr : mvPolynomialInProof_2.SubringAddSubgroupCondition) (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition) (ch : mvPolynomialInProof_2.BasisDifferentiableCondition) (nu : mvPolynomialInProof_2.PrimrecPrimrecRelCondition_2) (psImpl : mvPolynomialInProof_2.SubMembershipClosedCondition) : CardSubMembershipCondition_2 := by
   rintro D M k n θ 𝒯 M0 - b wt on Γ lm j m η r θ' s R ζ j0Impl natDegreeBound B matrixInProof_54 ⟨-, hSubringIdentity_5, full⟩ ⟨E, hE⟩ minpolyIdentity
   have le : Γ ≤ D.subMembership 1 := fun _ u => mvPolynomialInProof_2.subMembershipMembership lv (mvPolynomialInProof_2.subgroupEquiv_2 lv (lm u))
-  obtain ⟨d, d0, derivationRatFunc_2, up, totalDegreeIffEval⟩ := mvPolynomialInProof_2.AlgebraicNumbersMatrixIntermediate.subfieldIff lv fr ho le
+  obtain ⟨d, d0, derivationRatFunc_2, up, argumentInProof_518⟩ := mvPolynomialInProof_2.AlgebraicNumbersMatrixIntermediate.subfieldIff lv fr ho le
   obtain ⟨k', k1Impl, hLe_87, f1, f2⟩ := minpolyIdentity.form
   obtain ⟨c, hj⟩ := (Nat.dvd_factorial k1Impl hLe_87).trans natDegreeBound
   obtain ⟨l, hl⟩ := Nat.exists_eq_add_one.2 (Nat.mul_pos wt.1 (Nat.pos_of_mul_pos_left (hj ▸ j0Impl : 0 < k' * c)))
@@ -55,10 +55,10 @@ theorem matrixFull (lv : PureShimura.F.CanonicalHeightsImpl) (fr : mvPolynomialI
   obtain ⟨Θ, rfl⟩ : ∃ Θ : MatrixMvPolynomialCondition D.n ℝ → Fin r → ℂ, φ = fun i y => Θ y i := ⟨fun y i => φ i y, rfl⟩
   have hMvPolynomialIdentity_24 : ∀ i, (Θ · i) ∈ mvPolynomialInProof_2.minpolyIdentity D := fun i => (psImpl D _ le).1 ⟨_, p1 i⟩
   have f3Impl : ∀ y F, IsFrame D.L D.y₀ y F → Θ y = d F ^ k' • (θ' · F) := fun y F h => funext fun i => (p2 i y F h).symm.trans (mul_comm _ _)
-  have finsuppStrictBound := fun y F h => pow_ne_zero k' (d0 y F h)
+  have argumentInProof_399 := fun y F h => pow_ne_zero k' (d0 y F h)
   have cn : ∀ W ⊆ D.X, cone D.L D.y₀ θ' W = addSubgroupLam W Θ := fun W hW => Set.ext fun x =>
-    ⟨fun ⟨y, a, F, h, s, s0, e⟩ => ⟨y, a, _, div_ne_zero s0 (finsuppStrictBound y F h), by rw [f3Impl y F h, smul_smul, div_mul_cancel₀ _ (finsuppStrictBound y F h)]; exact e⟩,
-      fun ⟨y, a, t, t0, e⟩ => (derivationRatFunc_2 y (hW a)).elim fun F h => ⟨y, a, F, h, _, mul_ne_zero t0 (finsuppStrictBound y F h), by rw [e, f3Impl y F h, smul_smul]; rfl⟩⟩
+    ⟨fun ⟨y, a, F, h, s, s0, e⟩ => ⟨y, a, _, div_ne_zero s0 (argumentInProof_399 y F h), by rw [f3Impl y F h, smul_smul, div_mul_cancel₀ _ (argumentInProof_399 y F h)]; exact e⟩,
+      fun ⟨y, a, t, t0, e⟩ => (derivationRatFunc_2 y (hW a)).elim fun F h => ⟨y, a, F, h, _, mul_ne_zero t0 (argumentInProof_399 y F h), by rw [e, f3Impl y F h, smul_smul]; rfl⟩⟩
   have mem : ∀ y ∈ D.X, Θ y ∈ cone D.L D.y₀ θ' D.X := fun y u => cn _ le_rfl ▸ ⟨y, u, 1, one_ne_zero, (one_smul _ _).symm⟩
   choose α a2 using fun m : Fin r × Fin r => full (fun y => Θ y m.1 * Θ y m.2 ^ l) (mul_mem (hMvPolynomialIdentity_24 m.1) (pow_mem (hMvPolynomialIdentity_24 m.2) l) :) fun γ g y v => by
     have := fun i => (p1 i).2.1 γ g y v
@@ -75,7 +75,7 @@ theorem matrixFull (lv : PureShimura.F.CanonicalHeightsImpl) (fr : mvPolynomialI
       rw [Finset.prod_singleton] at o
       obtain ⟨z, hz⟩ := Nat.exists_eq_add_of_lt lt
       refine ⟨fun z => minpolyIdentity.ne (z ▸ mem x u), mt ((h' x u).2 t v) o, fun y => θ y t ^ (z + 1), pow_ne_zero _ o, fun i => ?_⟩
-      obtain ⟨f, q1Impl, q2Impl⟩ := totalDegreeIffEval (fun y => θ y t ^ (z + 1) * ξ y i) (k * (w + z + 1)) (mul_mem (pow_mem (polynomialMvPolynomial t).1 _) (h i).1 : _ ∈ mvPolynomialInProof_2.differentiableAtGtTop D)
+      obtain ⟨f, q1Impl, q2Impl⟩ := argumentInProof_518 (fun y => θ y t ^ (z + 1) * ξ y i) (k * (w + z + 1)) (mul_mem (pow_mem (polynomialMvPolynomial t).1 _) (h i).1 : _ ∈ mvPolynomialInProof_2.differentiableAtGtTop D)
         (fun γ g y v => by have := prodIdentity_5 wt t γ (lm g) y v; have := (h i).2 γ g y v; simp only [*]; ring) (valuationLePow lv ch nu M0 b wt v (E := E) fun y v => by
           rw [norm_mul, norm_pow, pow_succ', mul_assoc, pow_add, ← mul_assoc E, mul_comm (E * _)]
           exact mul_le_mul_of_nonneg_left (mul_le_mul (pow_le_pow_left₀ (norm_nonneg _) (norm_le_pi_norm _ t) _) ((h' y v).1 i) (norm_nonneg _)

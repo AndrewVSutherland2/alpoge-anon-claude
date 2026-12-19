@@ -41,22 +41,22 @@ private theorem algOfSize_70 (algOfSizeNatAbs : SizeCalculus.AlgOfSizeNatAbsCond
   obtain ⟨h1, h2, h3, h4, -⟩ := algOfSizeNatAbs E _ a b ha hb
   exact ⟨h1, h2, h3, h4⟩
 
-private theorem algOfSize_22 (hG : ValuationCondition G) {τ K : Type} [CommRing K] {y : τ → K} {x : K} {i j h : ℕ}
+private theorem algOfSize_22 (hG : IsGrowthFunction G) {τ K : Type} [CommRing K] {y : τ → K} {x : K} {i j h : ℕ}
     (hij : i ≤ j) (hx : AlgOfSize (G^[i] h) y x) : AlgOfSize (G^[j] h) y x :=
-  algOfSize (hG.powLeSize hij le_rfl) hx
+  algOfSize (hG.iterate_mono hij le_rfl) hx
 
-private theorem algOfSize_68 (hG : ValuationCondition G) (algOfSizeNatAbs : SizeCalculus.AlgOfSizeNatAbsCondition G) (E : FieldCharZeroCharZeroQuotData) (h : ℕ) (m : ℤ)
+private theorem algOfSize_68 (hG : IsGrowthFunction G) (algOfSizeNatAbs : SizeCalculus.AlgOfSizeNatAbsCondition G) (E : FieldCharZeroCharZeroQuotData) (h : ℕ) (m : ℤ)
     (hm : m.natAbs ≤ 1) : AlgOfSize (G^[2] h) E.y (m : E.K) := by
   have h0 : AlgOfSize (G^[1] h) E.y (0 : E.K) :=
-    algOfSize_2 E.y ((Nat.le_add_left 1 h).trans (hG.addLeMax 1 h))
+    algOfSize_2 E.y ((Nat.le_add_left 1 h).trans (hG.add_le_iterate 1 h))
   have := (algOfSizeNatAbs E (G^[1] h) 0 0 h0 h0).2.2.2.2.2 m (hm.trans Nat.one_le_two_pow)
   rwa [← Function.iterate_succ_apply' G 1 h] at this
 
-private theorem algOfSizeMembership (hG : ValuationCondition G) (bGt : SizeCalculus.ModelCondition G) (E : FieldCharZeroCharZeroQuotData) {n h : ℕ} (hn : n ≤ h)
+private theorem algOfSizeMembership (hG : IsGrowthFunction G) (bGt : SizeCalculus.ModelCondition G) (E : FieldCharZeroCharZeroQuotData) {n h : ℕ} (hn : n ≤ h)
     (a : Fin n → E.K) (ha : ∀ i, AlgOfSize h E.y (a i)) : AlgOfSize (G^[5] h) E.y (∑ i, a i) := by
   classical
   have ha' : ∀ i, AlgOfSize (G^[2] h) E.y (a i) := fun i =>
-    algOfSize (hG.bLePow 2 h) (ha i)
+    algOfSize (hG.le_iterate 2 h) (ha i)
   have h1 : AlgOfSize (G^[2] h) E.y (1 : E.K) := by
     simpa using algOfSize_68 hG bGt.1 E h 1 (by norm_num)
   have hm1 : AlgOfSize (G^[2] h) E.y (-1 : E.K) := by
@@ -73,7 +73,7 @@ private theorem algOfSizeMembership (hG : ValuationCondition G) (bGt : SizeCalcu
     · exact (algOfSize_70 bGt.1 E h1 (ha' j)).1
     · rw [zero_add]; exact algOfSize_22 hG (by norm_num) (ha' j)
   have hdetImpl : AlgOfSize (G^[4] h) E.y M.det := by
-    have := (bGt.2.1 E (G^[3] h) (Fin n)).2 M (by simpa using hn.trans (hG.bLePow 3 h)) hM
+    have := (bGt.2.1 E (G^[3] h) (Fin n)).2 M (by simpa using hn.trans (hG.le_iterate 3 h)) hM
     rwa [← Function.iterate_succ_apply' G 3 h] at this
   have hvalImpl : M.det = 1 + ∑ i, a i := by
     rw [hMdefImpl, Matrix.det_one_add_replicateCol_mul_replicateRow]
@@ -114,7 +114,7 @@ private theorem arithmeticGt_15 (X : EtaleCoordinates) {g : ℕ} {κ κ' : Type}
     (hvImpl : X.LinearIndependentCondition g v) {e : κ' → κ} (he : Function.Injective e) : X.LinearIndependentCondition g (fun x => v (e x)) :=
   ⟨fun a => hvImpl.1 (e a), hvImpl.2.1.comp e he, fun a i => hvImpl.2.2 (e a) i⟩
 
-private theorem algOfSizeAeval_7 (hG : ValuationCondition G) (bGt : SizeCalculus.ModelCondition G) (X : EtaleCoordinates) {g n : ℕ}
+private theorem algOfSizeAeval_7 (hG : IsGrowthFunction G) (bGt : SizeCalculus.ModelCondition G) (X : EtaleCoordinates) {g n : ℕ}
     (hX : X.CardNatAbsCondition g) (hn : n ≤ g) (D : Derivation ℚ X.K X.K) (f γ : Fin n → X.K)
     (hf : ∀ i, AlgOfSize g X.y (f i))
     (hγ : ∀ i, AlgOfSize g X.y (γ i)) (hD : ∀ i, AlgOfSize (G g) X.y (D (f i))) :
@@ -125,10 +125,10 @@ private theorem algOfSizeAeval_7 (hG : ValuationCondition G) (bGt : SizeCalculus
     have hq := (algOfSize_70 (i := 1) bGt.1 (indepInProof_4 X hX) (hD i) hinv).2.1
     rw [div_eq_mul_inv]
     exact (algOfSize_70 (i := 2) bGt.1 (indepInProof_4 X hX) (algOfSize_22 hG (i := 0) (by norm_num) (hγ i)) hq).2.1
-  have := algOfSizeMembership hG bGt (indepInProof_4 X hX) (hn.trans (hG.bLePow 3 g)) _ htermImpl
+  have := algOfSizeMembership hG bGt (indepInProof_4 X hX) (hn.trans (hG.le_iterate 3 g)) _ htermImpl
   rwa [← Function.iterate_add_apply] at this
 
-private theorem algOfSizeSubmoduleDerivation (hG : ValuationCondition G) (bGt : SizeCalculus.ModelCondition G) (X : EtaleCoordinates) {g n : ℕ}
+private theorem algOfSizeSubmoduleDerivation (hG : IsGrowthFunction G) (bGt : SizeCalculus.ModelCondition G) (X : EtaleCoordinates) {g n : ℕ}
     (hX : X.CardNatAbsCondition g) (hn : n ≤ g) (x y : Derivation ℚ X.K X.K) (f γ : Fin n → X.K)
     (hf : ∀ i, AlgOfSize g X.y (f i))
     (hx : ∀ i, AlgOfSize (G g) X.y (x (f i)) ∧ AlgOfSize (G g) X.y (x (γ i)))
@@ -147,7 +147,7 @@ private theorem algOfSizeSubmoduleDerivation (hG : ValuationCondition G) (bGt : 
     have hn' := (algOfSize_70 (i := 3) bGt.1 (indepInProof_4 X hX) hp' hp').2.2.1
     rw [div_eq_mul_inv, div_eq_mul_inv, sub_eq_add_neg]
     exact (algOfSize_70 (i := 4) bGt.1 (indepInProof_4 X hX) (algOfSize_22 hG (by norm_num) hp) hn').1
-  have := algOfSizeMembership hG bGt (indepInProof_4 X hX) (hn.trans (hG.bLePow 5 g)) _ htermImpl
+  have := algOfSizeMembership hG bGt (indepInProof_4 X hX) (hn.trans (hG.le_iterate 5 g)) _ htermImpl
   rwa [← Function.iterate_add_apply] at this
 
 open Classical in
@@ -190,16 +190,16 @@ theorem bracketHGG : LiftBoundConditionCondition_2 := by
   intro maximalIdealEqLog liftCondition_22 bracket G G' hGG' bGt values foldrInProof_3 liftCondition_4 formsImpl liftConditionBracket X E Φ g n r c
     f₀ γ₀ b t Λ J pNat_3 hΦ hb hn hsize ht0Impl hinv hkerImpl hlast hradImpl hdetImpl hloc
   classical
-  have hG : ValuationCondition G := hGG'.1
+  have hG : IsGrowthFunction G := hGG'.1
   obtain ⟨hplImpl, hnon, -⟩ := maximalIdealEqLog
   have heightLeFinrank : X.CardNatAbsCondition g := pNat_3.1
   have maxIdentity : ∀ k, k ≤ 98 → G (G^[k] g) ≤ G' g := fun k hk =>
     hGG'.le (i := k + 1) (by rw [Function.iterate_succ_apply']) (by omega)
   have mem : ∀ k, k ≤ 98 → ∀ x, AlgOfSize (G^[k] g) X.y x → x ∈ X.z.A := fun k hk x hx =>
-    pNat_3.2.2.2 x (algOfSize ((hG.valuationStrictBound_2 _).le.trans (maxIdentity k hk)) hx)
+    pNat_3.2.2.2 x (algOfSize ((hG.lt_apply _).le.trans (maxIdentity k hk)) hx)
   have nz : ∀ k, k ≤ 98 → ∀ x, AlgOfSize (G^[k] g) X.y x → x ≠ 0 → X.z.val x ≠ 0 :=
     fun k hk x hx hx0 =>
-      ((values X (G^[k] g) J).2 (sizeDim X (hG.bLePow k g) (maxIdentity k hk) pNat_3) x hx).1 hx0
+      ((values X (G^[k] g) J).2 (sizeDim X (hG.le_iterate k g) (maxIdentity k hk) pNat_3) x hx).1 hx0
   have hR : X.IntermediateFieldValMaskMaskData g (G g) J := sizeDim X le_rfl (maxIdentity 0 (by norm_num)) pNat_3
   have hD := foldrInProof_3 X g _ b heightLeFinrank hb
   have hcard : r + c + 1 ≤ g := by
@@ -235,7 +235,7 @@ theorem bracketHGG : LiftBoundConditionCondition_2 := by
       (fun i => ⟨hAlgOfSizeEqBy_2 _ _ (hsize i).1, hAlgOfSizeEqBy_2 _ _ (hsize i).2⟩)
   have hMdet : AlgOfSize (G^[11] g) X.y M.det := by
     have := (bGt.2.1 (indepInProof_4 X heightLeFinrank) (G^[10] g) (Fin c)).2 M
-      (by simpa using (show c ≤ g by omega).trans (hG.bLePow 10 g)) hAlgOfSizeEqBy_7
+      (by simpa using (show c ≤ g by omega).trans (hG.le_iterate 10 g)) hAlgOfSizeEqBy_7
     rwa [← Function.iterate_succ_apply' G 10 g] at this
   have hDetIdentity_12 : X.z.val M.det = (M.map X.z.val).det :=
     detEqMatrix X.z M fun a a' => mem 10 (by norm_num) _ (hAlgOfSizeEqBy_7 a a')
@@ -433,8 +433,8 @@ theorem bracketHGG : LiftBoundConditionCondition_2 := by
   simp only [Real.log_pow] at singleIdentity_8
   rw [← mul_finsum, ← mul_finsum] at singleIdentity_8
   have h4 : 4 * g ≤ G^[2] g := by
-    have h1 : g + g ≤ G^[1] g := hG.add_memInProof (i := 0) le_rfl le_rfl
-    have h2 : g + g + (g + g) ≤ G^[2] g := hG.add_memInProof (i := 1) h1 h1
+    have h1 : g + g ≤ G^[1] g := hG.add_le_iterate_succ (i := 0) le_rfl le_rfl
+    have h2 : g + g + (g + g) ≤ G^[2] g := hG.add_le_iterate_succ (i := 1) h1 h1
     omega
   have coeffInProof_58 : Fintype.card Φ ≤ g := by rw [Fintype.card_coe]; exact hΦ.1.1
   have hN : 2 * N₁ + N₂ ≤ G' g := by
@@ -444,8 +444,8 @@ theorem bracketHGG : LiftBoundConditionCondition_2 := by
     have a₂ : G (Fintype.card Φ + Fintype.card (Fin r) + Fintype.card (Fin c) +
         Fintype.card (Fin n ⊕ Fin n)) ≤ G^[3] g := hG.powBoundInProof_4 (i := 2)
       (by simp only [Fintype.card_sum, Fintype.card_fin]; omega)
-    have s₁ := hG.add_memInProof a₁ a₁
-    have s₂ := hG.add_memInProof (i := 4) s₁ (hG.up a₂ (by norm_num))
+    have s₁ := hG.add_le_iterate_succ a₁ a₁
+    have s₂ := hG.add_le_iterate_succ (i := 4) s₁ (hG.up a₂ (by norm_num))
     have := hGG'.le s₂ (by norm_num)
     rw [hN₁, hN₂]
     exact_mod_cast (show 2 * _ + _ ≤ G' g by omega)

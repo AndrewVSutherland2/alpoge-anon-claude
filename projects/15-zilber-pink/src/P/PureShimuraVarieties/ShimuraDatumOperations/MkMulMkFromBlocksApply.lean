@@ -99,13 +99,13 @@ theorem elimBoundIdentity_6 : ad (lieInProof_7 L L') R (elimBound_2 x x') = bkIm
   rw [ad, ad, ad, ← mulEqAdd_29]
   refine Finset.sum_congr rfl fun k _ => congrArg _ ((congrFun (elimBoundIdentity_5 _ _ fun A : FlipCondition (n + n') ℤ => A.map (Int.cast : ℤ → R)) k).trans ?_)
   simp only [matrixMapSubEq _ _ (Int.cast_zero (R := R)), Matrix.map_zero _ (Int.cast_zero (R := R))]
-theorem lieIdentity_7 : isKillingDistinct (lieInProof_7 L L') R = bkImpl R (isKillingDistinct L R, isKillingDistinct L' R) := mvPolynomialIdentity_4 fun u v => by
+theorem lieIdentity_7 : killingMatrix (lieInProof_7 L L') R = bkImpl R (killingMatrix L R, killingMatrix L' R) := mvPolynomialIdentity_4 fun u v => by
   obtain ⟨a, a', rfl⟩ := uEqElimBound u
   obtain ⟨b, b', rfl⟩ := uEqElimBound v
   rw [traceIdentity, elimBoundIdentity_3, elimBoundEqAdd, traceIdentity, traceIdentity, elimBoundIdentity_6, elimBoundIdentity_6, ← map_mul, traceIdentity_81]
   rfl
-theorem elimBoundIffPts (x : MatrixMvPolynomialCondition n ℝ) (x' : MatrixMvPolynomialCondition n' ℝ) : elimBound_2 x x' ∈ pts (lieInProof_7 L L') ↔ x ∈ pts L ∧ x' ∈ pts L' := by
-  simp only [pts, Set.mem_ofPred_eq]
+theorem elimBoundIffPts (x : MatrixMvPolynomialCondition n ℝ) (x' : MatrixMvPolynomialCondition n' ℝ) : elimBound_2 x x' ∈ periodPoints (lieInProof_7 L L') ↔ x ∈ periodPoints L ∧ x' ∈ periodPoints L' := by
+  simp only [periodPoints, Set.mem_ofPred_eq]
   rw [elimBoundIdentity_6, lieIdentity_7, ← map_one (bkImpl ℝ), ← map_pow, ← map_pow, ← map_smul, ← map_add, ← map_mul, ← map_neg, ← map_neg,
     injectiveInProof_143.eq_iff, posDefIff_3, Prod.ext_iff]
   exact and_and_and_comm
@@ -116,7 +116,7 @@ theorem elimBoundIff (x : MatrixMvPolynomialCondition D.n ℝ) (x' : MatrixMvPol
   have m := fun D : Dt => (mem_connectedComponentIn D.mem : D.y₀ ∈ D.X)
   have c := fun D : Dt => (isPreconnected_connectedComponentIn : IsPreconnected D.X)
   have k : ∀ (F : Dt) (f : Fin F.n → Fin D.n ⊕ Fin D'.n), Sum.elim D.y₀ D'.y₀ ∘ f = F.y₀ →
-      (∀ a ∈ pts D.L, ∀ b ∈ pts D'.L, Sum.elim a b ∘ f ∈ pts F.L) → elimBound_2 x x' ∈ (sumInProof D D').X → Sum.elim x x' ∘ f ∈ F.X :=
+      (∀ a ∈ periodPoints D.L, ∀ b ∈ periodPoints D'.L, Sum.elim a b ∘ f ∈ periodPoints F.L) → elimBound_2 x x' ∈ (sumInProof D D').X → Sum.elim x x' ∘ f ∈ F.X :=
     fun F f e s h => ((c (sumInProof D D')).image (fun u : MatrixMvPolynomialCondition (D.n + D'.n) ℝ => fun a => u (eeImpl _ _ (f a)))
       (continuous_pi fun a => continuous_apply _).continuousOn).subset_connectedComponentIn
       ⟨_, m _, (funext fun a => elimBoundEqElim _ _ (f a)).trans e⟩ (by
@@ -147,7 +147,7 @@ theorem expSymIff_5 (M : ℕ) (γ : memPts n) (δ : memPts n') : expSym M (evalE
   simp only [expSym, e, (eeImpl n n').surjective.forall, fromBlocksIdentity_9, Sum.forall, fromBlocks_apply₁₁, fromBlocks_apply₁₂, fromBlocks_apply₂₁,
     fromBlocks_apply₂₂, Matrix.zero_apply, dvd_zero, implies_true, and_true, true_and]
 theorem iffElimBoundMapMul (γ : memPts D.n) (δ : memPts D'.n) :
-    ArithmeticActionCondition_2 (sumInProof D D').L (sumInProof D D').y₀ (evalEqZero γ δ) ↔ ArithmeticActionCondition_2 D.L D.y₀ γ ∧ ArithmeticActionCondition_2 D'.L D'.y₀ δ := by
+    IsAut (sumInProof D D').L (sumInProof D D').y₀ (evalEqZero γ δ) ↔ IsAut D.L D.y₀ γ ∧ IsAut D'.L D'.y₀ δ := by
   have m := fun D : Dt => (mem_connectedComponentIn D.mem : D.y₀ ∈ D.X)
   have k : ∀ a b, bkImpl ℤ (γ.1, δ.1) * ad (lieInProof_7 D.L D'.L) ℤ (elimBound_2 a b) = ad (lieInProof_7 D.L D'.L) ℤ (bkImpl ℤ (γ.1, δ.1) *ᵥ elimBound_2 a b) * bkImpl ℤ (γ.1, δ.1) ↔
       γ.1 * ad D.L ℤ a = ad D.L ℤ (γ.1 *ᵥ a) * γ.1 ∧ δ.1 * ad D'.L ℤ b = ad D'.L ℤ (δ.1 *ᵥ b) * δ.1 := fun a b => by
@@ -169,7 +169,7 @@ theorem iffElimBoundMapMul (γ : memPts D.n) (δ : memPts D'.n) :
     exact (k a b).2 ⟨h.1.1 a, h.2.1 b⟩
   · obtain ⟨a, b, rfl⟩ := uEqElimBound (n := D.n) (n' := D'.n) u
     exact ((i a b).trans (and_congr (Set.ext_iff.1 h.1.2 a) (Set.ext_iff.1 h.2.2 b))).trans (elimBoundIff a b).symm
-theorem mulIdentity_748 {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ pts L) {ε g g' : FlipCondition n ℤ} (id : ε * ε = ε)
+theorem mulIdentity_748 {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ periodPoints L) {ε g g' : FlipCondition n ℤ} (id : ε * ε = ε)
     (hε : ∀ x, ad L ℤ (ε *ᵥ x) = ε * ad L ℤ x ∧ ad L ℤ (ε *ᵥ x) = ad L ℤ x * ε) (hg : MvPolynomialIsHomogeneousCondition L g) (e : g * g' = 1) (c : expSym 3 g 1) :
     g * ε = ε * g := by
   have e' := mul_eq_one_comm.1 e
@@ -209,7 +209,7 @@ theorem mulIdentity_748 {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ 
   refine Int.eq_zero_of_abs_lt_dvd ⟨B i j, congrFun (congrFun hB i) j⟩ ?_
   rw [Int.abs_eq_natAbs]
   exact_mod_cast Nat.lt_pow_self (by norm_num)
-theorem subMembershipIff_2 (lv : F.CanonicalHeightsImpl) {M : ℕ} (h3 : 3 ∣ M) (γ : memPts (D.n + D'.n)) :
+theorem subMembershipIff_2 (lv : F.MemCongruenceSubgroupIff) {M : ℕ} (h3 : 3 ∣ M) (γ : memPts (D.n + D'.n)) :
     γ ∈ (sumInProof D D').subMembership M ↔ ∃ α ∈ D.subMembership M, ∃ β ∈ D'.subMembership M, γ = evalEqZero α β := by
   have k : ∀ α β, evalEqZero α β ∈ (sumInProof D D').subMembership M ↔ α ∈ D.subMembership M ∧ β ∈ D'.subMembership M := fun α β =>
     (((lv (sumInProof D D') M).1 _).trans ((and_congr (iffElimBoundMapMul α β) (expSymIff_5 M α β)).trans and_and_and_comm)).trans

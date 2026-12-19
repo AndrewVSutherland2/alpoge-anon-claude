@@ -34,7 +34,7 @@ private theorem evalIff_50 (M₀ : M ≠ 0) (h₄ : 4 ∣ M) (hM : factorialInPr
     (hy : IdealSpanCondition s y (inlInProof_22 M n Ω 0)) (hy' : IdealSpanCondition s y (inlInProof_22 M n Ω' 0))
     {G : MvPolynomial (CharZeroDerivationRankGermData g M) ℂ} (hG : G.IsHomogeneous k) :
     (∀ z, eval (inlInProof_22 M n Ω z) G = 0) ↔ ∀ z, eval (inlInProof_22 M n Ω' z) G = 0 := by
-  obtain ⟨σ, ε, hε, -, -, mapDomainEqDegree⟩ := tNeZMod (g := g) M₀ h₄ hn
+  obtain ⟨σ, ε, hε, -, -, argumentInProof_483⟩ := tNeZMod (g := g) M₀ h₄ hn
   have ε₀ (c) : ε c ≠ 0 := ne_zero_pow M₀ (hε c ▸ one_ne_zero)
   choose e he using fun c => root (ε (σ.symm c))⁻¹ (by
     rw [inv_pow, show 2 * M ^ 2 = M * (2 * M) by ring, pow_mul, hε, one_pow, inv_one])
@@ -42,12 +42,12 @@ private theorem evalIff_50 (M₀ : M ≠ 0) (h₄ : 4 ∣ M) (hM : factorialInPr
       IdealSpanCondition s (fun c => e c * y (σ.symm c)) (expInProof M W) := by
     convert r.mulGt_73 σ.symm e using 1
     funext c
-    rw [he, mapDomainEqDegree _ _ _ hW, inv_mul_cancel_left₀ (ε₀ _), σ.apply_symm_apply, expInProof]
+    rw [he, argumentInProof_483 _ _ _ hW, inv_mul_cancel_left₀ (ε₀ _), σ.apply_symm_apply, expInProof]
   have ev {W} (hW : subringMvPolynomial W) (z) : eval (inlInProof_22 M n W z) G =
       eval (expInProof_2 M W z) (aeval (fun c => C (ε c) * X (σ c)) G) := by
     rw [← coe_aeval_eq_eval, ← coe_aeval_eq_eval]
     simp only [RingHom.coe_coe, ← AlgHom.comp_apply, comp_aeval, map_mul, aeval_C, aeval_X, Algebra.algebraMap_self,
-      RingHom.id_apply, ← mapDomainEqDegree _ _ _ hW]
+      RingHom.id_apply, ← argumentInProof_483 _ _ _ hW]
   simp only [ev h, ev h']
   exact evalIff_29 s M₀ h₄ hM (root _ (isPrimitiveRoot_13 M₀).pow_eq_one) h h' (rep h hy) (rep h' hy')
     (hG.aeval _ fun c => isHomogeneous_C_mul_X _ _)

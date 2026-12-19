@@ -83,9 +83,9 @@ theorem primeCharP_14 : ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [CharP
       Z β e Q = aevalInlIdentity p R m e.1 e.2 (aevalInProof_8 p (𝒯.ξ β) (𝒯.finiteIndexInProof β) (l * p ^ m) Q) :=
     ⟨fun β e => (aevalInlIdentity p R m e.1 e.2).toLinearMap ∘ₗ LinearMap.mulLeft R (C ((∏ i, 𝒯.finiteIndexInProof β i) ^ (l * p ^ m))) ∘ₗ
       (aeval fun v : Fin s × Fin m => (C (𝒯.ξ β v.1 ^ p ^ ((v.2 : ℕ) + 1)) * X v : mvPolynomialWittVector_2 R s m)).toLinearMap, fun _ _ _ => rfl⟩
-  let ValuationCondition := fun u β => (∀ b ∈ (E β u).support, FinsuppWeightCondition p l c w₀ b) ∧
+  let argumentInProof_520 := fun u β => (∀ b ∈ (E β u).support, FinsuppWeightCondition p l c w₀ b) ∧
     ∀ b, (E β u).coeff b ∈ Φ.F (s * p ^ m + 𝒯.rk β * (25 * g * s * c * p ^ m))
-  have pre : ∀ u β, (∀ β', 𝒯.rk β' < 𝒯.rk β → ValuationCondition u β') → PolynomialCondition (analyticAtMatrix p) w₀ (E β u) ∧
+  have pre : ∀ u β, (∀ β', 𝒯.rk β' < 𝒯.rk β → argumentInProof_520 u β') → PolynomialCondition (analyticAtMatrix p) w₀ (E β u) ∧
       (∀ y ≥ c, ∀ b, FinsuppWeightCondition p l y w₀ b → (E β u).coeff b ∈ Φ.F (s * p ^ m + 25 * g * s ^ 2 * y * p ^ m)) ∧
       ∀ b, FinsuppWeightCondition p l c w₀ b → (E β u).coeff b ∈ Φ.F (s * p ^ m + 𝒯.rk β * (25 * g * s * c * p ^ m)) := by
     intro u β ih
@@ -102,7 +102,7 @@ theorem primeCharP_14 : ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [CharP
         fun b hb => Φ.mono ?_ (e2 c le_rfl b hb)⟩
       rw [add_assoc, ← Nat.succ_mul]
       exact Nat.add_le_add_left (Nat.mul_le_mul_right _ lt) _
-  have good : ∀ u r β, 𝒯.rk β < r → (∀ β', 𝒯.rk β' < r → ∀ x ∈ addEqMin p m l c w₀ s, (E β' u).coeff x.2 = 0) → ValuationCondition u β := by
+  have good : ∀ u r β, 𝒯.rk β < r → (∀ β', 𝒯.rk β' < r → ∀ x ∈ addEqMin p m l c w₀ s, (E β' u).coeff x.2 = 0) → argumentInProof_520 u β := by
     intro u r
     induction r with
     | zero => exact fun β h => absurd h (Nat.not_lt_zero _)
@@ -119,8 +119,8 @@ theorem primeCharP_14 : ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [CharP
       · exact p3Impl b (sh b hb)
       · rw [notMem_support_iff.1 hb]
         exact zero_mem _
-  have twist := fun u β (h : ValuationCondition u β) => hLog s H m l c w₀ _ R Φ (𝒯.ξ β) (𝒯.finiteIndexInProof β) _ (𝒯.inv β) h.1 h.2
-  have small : ∀ u β, ValuationCondition u β → ∀ b, (aevalInProof_8 p (𝒯.ξ β) (𝒯.finiteIndexInProof β) (l * p ^ m) (E β u)).coeff b ∈
+  have twist := fun u β (h : argumentInProof_520 u β) => hLog s H m l c w₀ _ R Φ (𝒯.ξ β) (𝒯.finiteIndexInProof β) _ (𝒯.inv β) h.1 h.2
+  have small : ∀ u β, argumentInProof_520 u β → ∀ b, (aevalInProof_8 p (𝒯.ξ β) (𝒯.finiteIndexInProof β) (l * p ^ m) (E β u)).coeff b ∈
       Φ.F (27 * g * s ^ 2 * c * p ^ m) := fun u β h b =>
     Φ.mono (addLePow_29 (𝒯.finrankBound_2 β) hs hg c0) ((twist u β h).2.1 b)
   obtain ⟨u, u0, hu⟩ := hconstInProof_2 _ R (B × (addEqMin p m l c w₀ s ⊕ valuationConditionIff p m l c w₀ s))
@@ -152,7 +152,7 @@ theorem primeCharP_14 : ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [CharP
       · have : 0 < g * s ^ 2 * c * p ^ m := by positivity
         change 27 * g * s ^ 2 * c * p ^ m + 1 ≤ 52 * g * s ^ 2 * c * p ^ m
         linarith)
-  have all : ∀ β, ValuationCondition u β := fun β =>
+  have all : ∀ β, argumentInProof_520 u β := fun β =>
     good u (s + 1) β (Nat.lt_succ_of_le (𝒯.finrankBound_2 β)) fun β' _ x hx => hu (β', .inl ⟨x, hx⟩)
   obtain ⟨⟨a, -⟩, -⟩ := Function.ne_iff.1 u0
   have hw₀ := powBoundInProof_280 p l (hSubsetIdentity_2.mem_toFinset.1 a.2)

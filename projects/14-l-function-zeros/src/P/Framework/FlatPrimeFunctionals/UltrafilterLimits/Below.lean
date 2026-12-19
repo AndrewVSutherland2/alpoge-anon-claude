@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.FlatPrimeFunctionals.UltrafilterLimits.SValid
+public import P.Framework.FlatPrimeFunctionals.UltrafilterLimits.IsRestriction
 
 @[expose] public section
 
@@ -33,8 +33,8 @@ private theorem inlEqToBlocks (h : IsRowAllocation (s.directSum s').v sh w) :
   · simp [logWeightPlusEntropy, Fintype.sum_sum_type, h₁, h₂, FilteredColumnSystem.directSum, FilteredColumnSystem.blockUpperTriangular, Matrix.toBlocks₁₁,
       Matrix.toBlocks₂₂, Real.negMulLog_zero]
 
-variable [DecidableEq ρ] [DecidableEq ρ'] (haddImpl : IsAdmissibleLocalCondition I E J) (hs : s.IsAdmissible (LocalImpl I E))
-  (hs' : s'.IsAdmissible (LocalImpl I E))
+variable [DecidableEq ρ] [DecidableEq ρ'] (haddImpl : IsAdmissibleLocalCondition I E J) (hs : s.IsAdmissible (IsStepFiltration I E))
+  (hs' : s'.IsAdmissible (IsStepFiltration I E))
 include haddImpl hs hs'
 
 theorem inlGt_10 (h : IsShiftSubgradient J (s.directSum s') sh) : IsShiftSubgradient J s fun i => sh (.inl i) := by
@@ -78,14 +78,14 @@ theorem matrixEqZero_125 [Fintype ρ] [DecidableEq ρ] {sh : ρ → ℝ} {w : Ma
   · simp [hoff j i hji, Real.negMulLog_zero]
 
 theorem belowWittVector [Fintype ρ] [DecidableEq ρ] (hdiag : LocalWittVectorCondition I E J) {x : ρ → PartitionPath BinaryIndex}
-    (hx : ∀ j, LocalImpl I E (x j)) (β : ρ → ℝ) : BelowInProof J W (FilteredColumnSystem.identitySystem x β) (W * ∑ j, β j) := by
+    (hx : ∀ j, IsStepFiltration I E (x j)) (β : ρ → ℝ) : BelowInProof J W (FilteredColumnSystem.identitySystem x β) (W * ∑ j, β j) := by
   intro sh w _ hw
   have h0 : logWeightPlusEntropy (FilteredColumnSystem.identitySystem x β).v w = 0 := matrixEqZero_125 hw
   simp [h0, hdiag x β hx]
 
 theorem rLeLog {P : Finset ℕ} {Δ : ℕ → ColumnFunctional BinaryIndex} : IsAdmissibleLocalCondition_2 I E J P Δ ↔
     ∀ {ρ κ : Type} [Fintype ρ] [DecidableEq ρ] [Fintype κ] (s : FilteredColumnSystem BinaryIndex ρ κ),
-      s.IsAdmissible (LocalImpl I E) →
+      s.IsAdmissible (IsStepFiltration I E) →
       ∀ r, BelowInProof J (∑ ℓ ∈ P, Real.log ℓ) s r → r ≤ ∑ ℓ ∈ P, Real.log ℓ * Δ ℓ s := by
   have key : ∀ {ρ κ : Type} (s : FilteredColumnSystem BinaryIndex ρ κ), ∑ ℓ ∈ P, Real.log ℓ * (J s - Δ ℓ s) =
       (∑ ℓ ∈ P, Real.log ℓ) * J s - ∑ ℓ ∈ P, Real.log ℓ * Δ ℓ s := fun _ => by

@@ -88,13 +88,13 @@ theorem finsuppSingleEqSum (β β' : B) (I : Fin (j β + 1) →₀ ℕ) :
   · exact (if_neg h).symm ▸ Finset.sum_eq_zero fun i _ =>
       (Finsupp.weight_single _ _ _).trans (by simp [elimInr_50, h])
 
-theorem _root_.ArithmeticProofFramework.PrimePowerModules.IsLocalRingIdealCondition.mulMemAddSubmonoid {M : FiniteMassSubmoduleSystem.{0} (intermediateFieldAlgebraicClosure p)} {β : B} {N : MatrixZModCondition M} {D : ℕ}
-    {f : WittVector p (intermediateFieldAlgebraicClosure p) → mvPolynomialMatrix M} {co : (Fin (j β + 1) →₀ ℕ) → mvPolynomialMatrix M} (h : IsLocalRingIdealCondition N D f co)
+theorem _root_.ArithmeticProofFramework.PrimePowerModules.IsLocalRingIdealCondition.mulMemAddSubmonoid {M : FiniteMassSubmoduleSystem.{0} (intermediateFieldAlgebraicClosure p)} {β : B} {N : OppositeFiltrationPair M} {D : ℕ}
+    {f : WittVector p (intermediateFieldAlgebraicClosure p) → systemEndAlgebra M} {co : (Fin (j β + 1) →₀ ℕ) → systemEndAlgebra M} (h : IsLocalRingIdealCondition N D f co)
     (a b : ℤ) :
     (fun ξ => N.degreeOfEqMinpoly p D a * f (ξ β) * N.degreeOfEqMinpoly p D b) ∈
-      addSubmonoidInProof p j (mvPolynomialMatrix M) (Pi.single β ((b - a) * p ^ j β)) := by
+      addSubmonoidInProof p j (systemEndAlgebra M) (Pi.single β ((b - a) * p ^ j β)) := by
   rcases lt_or_ge b a with hba | hab
-  · convert zero_mem (addSubmonoidInProof p j (mvPolynomialMatrix M) _)
+  · convert zero_mem (addSubmonoidInProof p j (systemEndAlgebra M) _)
     exact h.up _ _ _ hba
   obtain ⟨k, rfl⟩ : ∃ k : ℕ, b = a + k := ⟨(b - a).toNat, by omega⟩
   simp_rw [h.poly, ← mvPolynomialIdentity_215 (j := j), ← Finset.sum_fn]

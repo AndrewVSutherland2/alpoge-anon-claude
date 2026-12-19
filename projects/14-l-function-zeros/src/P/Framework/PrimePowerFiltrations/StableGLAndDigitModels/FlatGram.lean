@@ -91,7 +91,7 @@ theorem powBoundInProof_115 (h : ResidueGeometry.IsAdmissibleWindow p η l) {t :
   set L := lo η l
   have hl : l ^ 2 ≤ 2 * L ^ 2 := by nlinarith
   have hPowEqMulLeMulOfNonnegRight_3 : η * η ≤ t ^ 2 * η := mul_le_mul_of_nonneg_right hη hValuePos_3.le
-  have finsuppStrictBound : 0 ≤ windowMass η := by linarith
+  have argumentInProof_399 : 0 ≤ windowMass η := by linarith
   refine ⟨Real.sqrt_le_iff.2 ⟨by positivity, ?_⟩, ?_⟩
   · calc _ = η * η * l ^ 2 * (2 * windowMass η) := by ring
       _ ≤ t ^ 2 * (3 / 2 * windowMass η) * (2 * L ^ 2) * (2 * windowMass η) := by gcongr; nlinarith
@@ -99,19 +99,19 @@ theorem powBoundInProof_115 (h : ResidueGeometry.IsAdmissibleWindow p η l) {t :
         nlinarith [mul_nonneg (by positivity :      0 ≤ t ^ 2 * L ^ 2 * windowMass η ^ 2)
           (by nlinarith : 0 ≤ 16 * L ^ 2 - 6)]
   · have := mul_le_mul hl (by nlinarith : η * η ≤ t / 4) (by positivity) (by positivity)
-    nlinarith [mul_le_mul_of_nonneg_right this finsuppStrictBound]
+    nlinarith [mul_le_mul_of_nonneg_right this argumentInProof_399]
 end flatInProof_16
 
 variable {W : ResidueGaussianGeometry p} {D : PrimeDigitModel W} [W.IsDense] (S : PrimePowerFiltrationSystem D) {γ γ' : ℝ → ℝ≥0} {n : ℕ}
 
 omit [W.IsDense] in
-private theorem elimBoxEq {ℒ : Set W.M.F} (h : SmulBoxMatrixInfixlData ℒ) {a b c d : W.M.F} (ha : a ∈ ℒ) (hb : b ∈ ℒ)
+private theorem elimBoxEq {ℒ : Set W.M.F} (h : IsPairingAdditiveCone ℒ) {a b c d : W.M.F} (ha : a ∈ ℒ) (hb : b ∈ ℒ)
     (hc : c ∈ ℒ) (hd : d ∈ ℒ) : (a ⊞₂ b) ⊞₂ (c ⊞₂ d) = (a ⊞₂ c) ⊞₂ (b ⊞₂ d) := by
   rw [h.elimInProof ha hb (h.box _ hc _ hd), ← h.elimInProof hb hc hd, boxMidIdentityEq b c, h.elimInProof hc hb hd,
     ← h.elimInProof ha hc (h.box _ hb _ hd)]
 
 theorem iciBound {A B : MixedSampleSpace → ZMod (p ^ n)} (hE : IsUniformLocal (pairVariables A B)) :
-    ∃ ℒ : Set W.M.F, SmulBoxMatrixInfixlData ℒ ∧
+    ∃ ℒ : Set W.M.F, IsPairingAdditiveCone ℒ ∧
     (∀ {γ j}, IsWindowRangeWeight p γ → j ≤ n → S.G γ n j A ∈ ℒ ∧ S.G γ n j B ∈ ℒ) ∧
     ∀ {γ γ' j j'}, IsWindowRangeWeight p γ → IsWindowRangeWeight p γ' → j ≤ n → j' ≤ n →
       conePairing (S.G γ n j A) (S.G γ' n j' B) = 0 := by
@@ -234,13 +234,13 @@ theorem matrixEqAdd_13 (hγ : IsWindowRangeWeight p γ) (hγ' : IsWindowRangeWei
     rw [flat.add _ hz _ hw _ (flat.box _ hx _ hy), matrixIdentity _ z, matrixIdentity _ w,
       flat.add _ hx _ hy _ hz, flat.add _ hx _ hy _ hw, matrixIdentity z, matrixIdentity z, matrixIdentity w, matrixIdentity w]
     ring
-  obtain ⟨measureInProof_2, submoduleInProof_8⟩ := mem hγ le_rfl
+  obtain ⟨argumentInProof_487, argumentInProof_510⟩ := mem hγ le_rfl
   obtain ⟨-, matrixInProof_8⟩ := mem hγ m.le_succ
   obtain ⟨ma', mb'⟩ := mem hγ' le_rfl
   obtain ⟨-, mc'⟩ := mem hγ' m.le_succ
-  rw [zModIdentity_93 S hE hγ, zModIdentity_93 S hE hγ', addBound_103 (flat.box _ measureInProof_2 _ submoduleInProof_8) (flat.box _ measureInProof_2 _ matrixInProof_8)
-    (flat.box _ ma' _ mb') (flat.box _ ma' _ mc'), addBound_103 measureInProof_2 submoduleInProof_8 ma' mb', addBound_103 measureInProof_2 submoduleInProof_8 ma' mc',
-    addBound_103 measureInProof_2 matrixInProof_8 ma' mb', addBound_103 measureInProof_2 matrixInProof_8 ma' mc', matrixIdentity (S.G γ _ _ Y), matrixIdentity (S.G γ _ m Y),
+  rw [zModIdentity_93 S hE hγ, zModIdentity_93 S hE hγ', addBound_103 (flat.box _ argumentInProof_487 _ argumentInProof_510) (flat.box _ argumentInProof_487 _ matrixInProof_8)
+    (flat.box _ ma' _ mb') (flat.box _ ma' _ mc'), addBound_103 argumentInProof_487 argumentInProof_510 ma' mb', addBound_103 argumentInProof_487 argumentInProof_510 ma' mc',
+    addBound_103 argumentInProof_487 matrixInProof_8 ma' mb', addBound_103 argumentInProof_487 matrixInProof_8 ma' mc', matrixIdentity (S.G γ _ _ Y), matrixIdentity (S.G γ _ m Y),
     supportIdentity hγ hγ' le_rfl le_rfl, supportIdentity hγ hγ' le_rfl m.le_succ, supportIdentity hγ' hγ le_rfl le_rfl,
     supportIdentity hγ' hγ le_rfl m.le_succ]
   have g := fun {j j' E} hj hj' (hEImpl : IsUniformLocal E) => S.gram γ γ' (m + 1) j j' E hγ hγ' hj hj' hEImpl
@@ -266,14 +266,14 @@ theorem zModIdentity_78 (hγ : IsWindowRangeWeight p γ) (hγ' : IsWindowRangeWe
     zMod_25 S (γ + γ') X Y s = zMod_25 S γ X Y s ⊞₂ zMod_25 S γ' X Y s := by
   obtain ⟨powMemMem, setoidInProof_20, -⟩ := indepIff.1 (zModGt_39 hE s.val)
   obtain ⟨ℒ, flat, mem, -⟩ := iciBound S (zModGt_39 hE s.val)
-  obtain ⟨measureInProof_2, submoduleInProof_8⟩ := mem hγ le_rfl
+  obtain ⟨argumentInProof_487, argumentInProof_510⟩ := mem hγ le_rfl
   obtain ⟨-, matrixInProof_8⟩ := mem hγ m.le_succ
   obtain ⟨ma', mb'⟩ := mem hγ' le_rfl
   obtain ⟨-, mc'⟩ := mem hγ' m.le_succ
   rw [zModIdentity_93 S hE (hγ.add hγ'), zModIdentity_93 S hE hγ, zModIdentity_93 S hE hγ', S.addIdentity_39 hγ hγ' le_rfl powMemMem,
     S.addIdentity_39 hγ hγ' le_rfl setoidInProof_20, S.addIdentity_39 (n := m + 1) hγ hγ' m.le_succ setoidInProof_20,
-    elimBoxEq flat measureInProof_2 ma' submoduleInProof_8 mb', elimBoxEq flat measureInProof_2 ma' matrixInProof_8 mc']
-  exact elimBoxEq flat (flat.box _ measureInProof_2 _ submoduleInProof_8) (flat.box _ ma' _ mb') (flat.box _ measureInProof_2 _ matrixInProof_8)
+    elimBoxEq flat argumentInProof_487 ma' argumentInProof_510 mb', elimBoxEq flat argumentInProof_487 ma' matrixInProof_8 mc']
+  exact elimBoxEq flat (flat.box _ argumentInProof_487 _ argumentInProof_510) (flat.box _ ma' _ mb') (flat.box _ argumentInProof_487 _ matrixInProof_8)
     (flat.box _ ma' _ mc')
 
 theorem matrixBound_35 {ι : Type} {t : Finset ι} {f : ι → ℝ → ℝ≥0} (hf : ∀ i ∈ t, IsWindowRangeWeight p (f i))

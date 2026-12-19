@@ -9,7 +9,7 @@ open PureShimura PureShimura.L MixedShimura MixedShimura.L MixedShimura.Submodul
 open PureShimura.AdelicGaloisAction.RangeIsAlgClosedCondition (elimBound_2 toFunElimBound uEqElimBound elimBoundIdentity_9)
 open PureShimura.AdelicGaloisAction.FiniteDimensionalMatrixCondition (mono adjoinEqTop)
 open PureShimura.AdelicGaloisAction.arithmeticActionSubring (rangeInclusion rangeInclusionIdentity derivationEqRangeInclusion injectiveInProof_6)
-open PureShimuraBounds (ContainsSpecialLinearImpl A submoduleCompletion casesZero mvPowerSeries_3)
+open PureShimuraBounds (IsLarge A submoduleCompletion casesZero mvPowerSeries_3)
 open SiegelModularVarieties (matrixSymplecticGroup idealMvPowerSeries_2 derivationInProof numberFieldHeight)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g r R : ℕ} {B : SubmoduleFinAttributeCandData g} {F : ℕ → ℕ}
@@ -39,7 +39,7 @@ theorem toSubmoduleLeSubmodule {G : ℕ} (γ : SiegelModularVarieties.submoduleA
   | add X Y _ _ hx hy => rw [Matrix.mul_add, Matrix.add_mul]; exact add_mem hx hy
   | smul t X _ hx => rw [Matrix.mul_smul, Matrix.smul_mul]; exact Submodule.smul_mem _ t hx
 
-theorem ackBound {n : ℕ} (factorialBoundIdentity : ContainsSpecialLinearImpl R) (hg : g ≤ R) (hn : n ≤ R) : n.factorial * ((g + g) * (g + g) * (R * R)) ^ n ≤ A 9 R :=
+theorem ackBound {n : ℕ} (factorialBoundIdentity : IsLarge R) (hg : g ≤ R) (hn : n ≤ R) : n.factorial * ((g + g) * (g + g) * (R * R)) ^ n ≤ A 9 R :=
   have a := PureShimuraBounds.ValInvImpTheory.ad (j := 0) factorialBoundIdentity hg hg
   PureShimuraBounds.ValInvImpTheory.up (PureShimuraBounds.ValInvImpTheory.evalGtIdentity (j := 4) factorialBoundIdentity (PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity (PureShimuraBounds.ValInvImpTheory.powIdentity_2 hn)) (PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity (PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity (PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity a a)
     (PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity (PureShimuraBounds.ValInvImpTheory.powIdentity_2 le_rfl) (PureShimuraBounds.ValInvImpTheory.powIdentity_2 le_rfl))) (PureShimuraBounds.ValInvImpTheory.powIdentity_2 hn)))
@@ -101,7 +101,7 @@ theorem existsContainsSpecialLinearLeTrans (x : LieCanonicalHeightsAddBoundGraph
     ∃ m ≤ F^[7 + 1] R, E.MatrixSubmoduleCondition (U ⊓ V) m := by
   obtain ⟨γ, hγ, r⟩ := (re E R s).1 y n.1
   have auImpl := (((x.lv E 3).1 γ).1 hγ).1
-  have b : ContainsSpecialLinearImpl (F^[5] R) := le_trans s.1 (powBoundInProof_28 g (Nat.zero_le 5) R)
+  have b : IsLarge (F^[5] R) := le_trans s.1 (powBoundInProof_28 g (Nat.zero_le 5) R)
   have k : ∀ U N, E.SubSubmoduleCondition U y → E.MatrixSubmoduleCondition U N → N ≤ F^[5] R → AdelicGaloisAction.SubmoduleSpanCondition (U.map (algebraMapIffMul γ).mulVecLin) (F^[6] R) := fun U N n d l => by
     have n' := (TorCondition.algebraicIndependentEqZero x.lv x.mulVecLinArithmeticAction auImpl n).1
     obtain ⟨v, hvImpl⟩ := ((x.addBound_3 E _ _ n').2.1 N).1 (TorCondition.mulVecLinInProof auImpl d)
@@ -117,7 +117,7 @@ theorem existsContainsSpecialLinearLeTrans (x : LieCanonicalHeightsAddBoundGraph
   rwa [← Submodule.map_inf _ (inj γ), auxTerm] at this
 
 theorem minpolyIdentityIdentity_11 (a : SubmoduleFrameSubalgebraEmbGraphData) (tr : BaseVarSubMembershipCondition) {γ} (i : OptimalSubvarieties.baseVarInProof γ) {x : B.P r} (m : x ∈ B.X r) {𝔩 lieInProof_138} (n : OptimalSubvarieties.SubSubmoduleCondition 𝔩 x.1) (c : numberFieldHeight (derivationInProof γ.1) 𝔩 lieInProof_138) :
-    OptimalSubvarieties.minpolyIdentity (lieInProof_138 ⊓ nonnegativeInProof g r) (SiegelModularVarieties.arithmeticActionImpl γ.1 x.1) = OptimalSubvarieties.minpolyIdentity (𝔩 ⊓ nonnegativeInProof g r) x.1 := by
+    OptimalSubvarieties.minpolyIdentity (lieInProof_138 ⊓ blockKernel g r) (SiegelModularVarieties.arithmeticActionImpl γ.1 x.1) = OptimalSubvarieties.minpolyIdentity (𝔩 ⊓ blockKernel g r) x.1 := by
   obtain ⟨η, -, -, -, h⟩ := (tr g r B).1 γ i 1 (one_mem _)
   obtain ⟨l', c', e, -, h⟩ := h (𝔩, ⊥)
   obtain ⟨n', -, -, h, -⟩ := h x ⟨n, submoduleMemBot (filterMembership m)⟩
@@ -137,14 +137,14 @@ theorem filterMemSubmodule_2 (a : SubmoduleFrameSubalgebraEmbGraphData) (d : Sub
   rw [filterIdentity_4]
   exact submoduleIff_2.2 ((lieEqSubDep_2 a d s h.1.1).ge.trans (infLeInfFilterIdentityLe_2 k)) (subDep_2 (comapMembership h.1.1)).2.2
 
-theorem yMemTarget (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieCanonicalHeightsAddBoundGraphData) (d : SubMembershipIsFormCondition) (tr : BaseVarSubMembershipCondition) (smImpl : PureShimuraBounds.MatrixNatCastNatAbsTheory.ContainsSpecialLinearSubDepCondition) : SubmoduleCompletionExplicitCondition_7 := fun F grImpl re g r B R l x s existsCastSubmatrix ad sz => by
+theorem yMemTarget (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieCanonicalHeightsAddBoundGraphData) (d : SubMembershipIsFormCondition) (tr : BaseVarSubMembershipCondition) (smImpl : PureShimuraBounds.MatrixNatCastNatAbsTheory.ContainsSpecialLinearSubDepCondition) : SubmoduleCompletionExplicitCondition_7 := fun F grImpl re g r B R l x s argumentInProof_466 ad sz => by
   obtain ⟨⟨γ₀, i₀, sp⟩, N, submoduleMatrix, N2⟩ := sz
   have n : SubSubmoduleCondition l x := ⟨ad.1.inlEqMvPolynomial a.l, submoduleSpanInduction ad.2⟩
   have m : x ∈ B.X r := xMembership_6 ad.1.1 ad.2.1
   obtain ⟨specCommRingCat_9, auImpl, -, t1, t2⟩ := (tr g r B).1 γ₀ i₀ 1 (one_mem _)
   obtain ⟨l', c, e, -, t2⟩ := t2 l
   obtain ⟨n', addLtR, w', md', -⟩ := t2 x n
-  have hInjectiveIffKerEqBot : PureShimura.ArithmeticActionCondition_2 B.E.L B.E.y₀ specCommRingCat_9⁻¹ :=
+  have hInjectiveIffKerEqBot : PureShimura.IsAut B.E.L B.E.y₀ specCommRingCat_9⁻¹ :=
     (((y.lv B.E 1).1 _).1 (inv_mem (((y.lv B.E 1).1 _).2 ⟨auImpl, fun i j => by simp⟩))).1
   obtain ⟨f1, f2, -⟩ := filterEqY a d n'
   have fx : ∀ z ∈ B.X r, arithmeticAction specCommRingCat_9⁻¹ (B.filterInProof_4 (valuationStrictBound γ₀ 1 z)) = B.filterInProof_4 z := fun z u => by rw [(t1 z u).2, RefFderivCompTheory.algebraicIndependentElim]
@@ -155,7 +155,7 @@ theorem yMemTarget (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieCanonicalH
   have starIdentity_2 := s.2.2.1
   have normedFieldEqNorm := (inlInProof_17 B.prodIdentity_2).inlEqMvPolynomial n'.2.1 (V := inrGtEqMatrix B l'.1) (by rw [filterIdentity_4]; exact (minpolyIdentityIdentity_2 a d n'.1).1)
   obtain ⟨N', M1Impl, M2⟩ := (RefFderivCompTheory.subgroupZMod_6 smImpl grImpl starIdentity_2 le_rfl (subgroupZModInl_2 B.e (le_trans (by decide) (le_trans starIdentity_2.1 (powBoundInProof_28 grImpl (Nat.zero_le 4) R)))
-    (mono (subgroupZMod_94 a s (Nat.le_of_add_right_le existsCastSubmatrix) n'.1.2.1 (toSubmoduleLeSubmodule γ₀ c sp)) ((grImpl.le R).trans (powBoundInProof_28 grImpl (m := 1) (by decide) R))))).1 _ normedFieldEqNorm
+    (mono (subgroupZMod_94 a s (Nat.le_of_add_right_le argumentInProof_466) n'.1.2.1 (toSubmoduleLeSubmodule γ₀ c sp)) ((grImpl.le R).trans (powBoundInProof_28 grImpl (m := 1) (by decide) R))))).1 _ normedFieldEqNorm
   obtain ⟨k, k1Impl, k2Impl⟩ := existsContainsSpecialLinearLeTrans y smImpl grImpl re starIdentity_2 n'.2 normedFieldEqNorm (e ▸ TorCondition.mulVecLinInProof auImpl N2) M2 (submoduleMatrix.trans (powBoundInProof_28 grImpl (Nat.zero_le 5) R)) M1Impl
   refine ⟨(natDegreeEqQ l').map (algebraMapIffMul specCommRingCat_9⁻¹).mulVecLin, ⟨ad.1, u1.1, u1.2.1, u4⟩, Set.ext fun z => ⟨fun h => ⟨h.1, submoduleSubmoduleInclusion ul h.2⟩, fun h => ⟨h.1,
     primrecGtUnpair.le ⟨_, f2 _ (w'.le ⟨z, h, rfl⟩), fx z (xMembership_6 h.1.1 h.2.1)⟩⟩⟩,

@@ -43,7 +43,7 @@ theorem rootFacts_2 : NumberFieldFinrankCondition_218 := by
   rw [← hL, one_mul] at hab
   have hab' : ht (u ^ 4 * a) + ht (u ^ 6 * b) ≤ B₀ := by rw [hB₀]; exact hab
   have hAevalIdentity_43 : 4 * (u ^ 4 * a) ^ 3 + 27 * (u ^ 6 * b) ^ 2 = u ^ 12 * (4 * a ^ 3 + 27 * b ^ 2) := by ring
-  have hValueNeZero_15 : 4 * (u ^ 4 * a) ^ 3 + 27 * (u ^ 6 * b) ^ 2 ≠ 0 := by
+  have argumentInProof_429 : 4 * (u ^ 4 * a) ^ 3 + 27 * (u ^ 6 * b) ^ 2 ≠ 0 := by
     rw [hAevalIdentity_43]; exact mul_ne_zero (pow_ne_zero _ hu) hΔ
   have homogeneousComponentMemMove : ∀ p ∈ goodPlaceIntegralPoints a b c, (u ^ 3 * p.2) ^ 2 = (u ^ 2 * p.1) ^ 3 + u ^ 4 * a * (u ^ 2 * p.1) +
       u ^ 6 * b ∧ logHeightFinrank_2 (u ^ 4 * a) (u ^ 6 * b) (u ^ 2 * p.1) = logHeightFinrank_2 a b p.1 := by
@@ -63,7 +63,7 @@ theorem rootFacts_2 : NumberFieldFinrankCondition_218 := by
       rw [mul_left_cancel₀ (pow_ne_zero 2 hu) h.1, mul_left_cancel₀ (pow_ne_zero 3 hu) h.2]
     obtain ⟨p, hpT, hp⟩ := hsum F (u ^ 4 * a) (u ^ 6 * b) c
       ((fun p : F × F => (u ^ 2 * p.1, u ^ 3 * p.2)) '' {p ∈ goodPlaceIntegralPoints a b c | B₁ < logHeightFinrank_2 a b p.1})
-      hd hc hValueNeZero_15 (by
+      hd hc argumentInProof_429 (by
         rintro _ ⟨q, hq, rfl⟩
         refine ⟨(homogeneousComponentMemMove q hq.1).1, fun w h6Impl hc' ha hb hw => hq.1.2 w u h6Impl hc' ha hb ?_⟩
         rwa [← hAevalIdentity_43])
@@ -78,7 +78,7 @@ theorem rootFacts_2 : NumberFieldFinrankCondition_218 := by
     refine (encardBound_5 _ (fun x => x ^ 3 + a * x + b) {x : F | ht x ≤ HasDerivAtCondition * (1 + B₀ + B₁)}
       (pow_ne_zero 2 hu) fun p hp => ⟨hp.1.1, ?_⟩).trans (add_le_add (hB F hd.le) (hB F hd.le))
     obtain ⟨hPolynomialMembership, hw⟩ := homogeneousComponentMemMove p hp.1
-    have h2 := ((hh F _ _ _ _ hPolynomialMembership hValueNeZero_15).2.1)
+    have h2 := ((hh F _ _ _ _ hPolynomialMembership argumentInProof_429).2.1)
     rw [hw] at h2
     have h3 : HasDerivAtCondition * (1 + ht (u ^ 4 * a) + ht (u ^ 6 * b) + logHeightFinrank_2 a b p.1) ≤ HasDerivAtCondition * (1 + B₀ + B₁) :=
       mul_le_mul_of_nonneg_left (by linarith [hp.2]) pderivInProof_11

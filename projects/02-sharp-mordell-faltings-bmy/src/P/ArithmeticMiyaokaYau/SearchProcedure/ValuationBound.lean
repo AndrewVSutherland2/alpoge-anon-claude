@@ -25,7 +25,7 @@ theorem valuationBoundIdentity_10 {R S : Type} (f : R → S) (x y : ℕ → R) :
 end SpanIUnionMemISupOfDirectedTheory
 open MvPolynomial V.SchemeSetting SearchHeights SpanIUnionMemISupOfDirectedTheory
 
-theorem genSearchProcedure : TopConditionRothConditionCondition_2 := by
+theorem genSearchProcedure : SearchCompactnessOfEmbedding := by
   intro _ tendstoGtCoeff E hE
   let gen : ℕ → SearchProcedure → MvPolynomial (ℕ ⊕ ℕ × ℕ) ℚ := fun i c =>
     c.val (valuationBound (fun j => X (Sum.inl j)) fun j => X (Sum.inr (i, j)))

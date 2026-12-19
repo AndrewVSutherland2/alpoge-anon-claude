@@ -17,7 +17,7 @@ theorem secTwo {G₀ G G' : ℕ → ℕ} (le : ∀ b, G₀ b ≤ G b) (hL : Lift
     (impArithmeticGt : DivisorialModels.RegularConditionCondition G₀) : MvPolynomialDataCondition_19 G' := by
   intro g M r N m k B e p X q hd hX hm ne hq hs sec F _ _ y hy
   have hG := hL.1
-  have up : ∀ i, g ≤ G^[i] g := fun i => hG.bLePow i g
+  have up : ∀ i, g ≤ G^[i] g := fun i => hG.le_iterate i g
   have two : g + 2 ≤ G^[1] g := hG.addBound_4 g
   have hM := hd.1
   have hn := X.dimBound
@@ -29,7 +29,7 @@ theorem secTwo {G₀ G G' : ℕ → ℕ} (le : ∀ b, G₀ b ≤ G b) (hL : Lift
     rw [hc _ _ X.one]
     exact hX c
   have cardFactorial : ∀ {s}, Bounded g s → Bounded (G^[5] g) (ValuationNatAbsCondition.aevalElim X.x s) := fun h =>
-    boundedDegree (hG.up (hG.add_memInProof (up 0) (by simp)) (by norm_num)) (ValuationNatAbsCondition.addSubgroupInProof_10 h)
+    boundedDegree (hG.up (hG.add_le_iterate_succ (up 0) (by simp)) (by norm_num)) (ValuationNatAbsCondition.addSubgroupInProof_10 h)
   have quot : ∀ i, QuotOfSize (G^[5] g) (ValuationNatAbsCondition.inlMemCone X.x X.x) (aeval X.x (p i) * q / X.addLeCard (X.x ∘ X.T) ^ m) := by
     intro i
     have h₄ : AlgOfSize (G (G^[3] g)) X.indepInProof_4.y (aeval X.x (p i) * q / X.addLeCard (X.x ∘ X.T) ^ m) := by
@@ -40,12 +40,12 @@ theorem secTwo {G₀ G G' : ℕ → ℕ} (le : ∀ b, G₀ b ≤ G b) (hL : Lift
         exacts [algOfSize (up 3) hs, algOfSize (up 3) (hX b)]
       · refine boundedDegree ?_ (boundedDegree_3 (boundedDegree_3 (boundedDegreeRename (hd.2.2 i) _) (boundedDegreeMvPolynomial _)) (boundedDegree_4
           ((boundedDegree_2 _ _ 1 1 0 0).2.2.2.2.2.2.2.2.2.2.2.2.1 _ _ fun c _ => boundedDegreeMvPolynomial _).2 m))
-        refine hG.add_memInProof (hG.up (le_trans (by omega) two) (by norm_num)) (hG.mulLeMax (le_trans (by omega) two) ?_)
+        refine hG.add_le_iterate_succ (hG.up (le_trans (by omega) two) (by norm_num)) (hG.mul_le_iterate_succ (le_trans (by omega) two) ?_)
         simpa using le_trans (show X.n ≤ g + 2 by omega) two
       · rw [X.prodIdentity_39]
         simp [aeval_rename, Function.comp_def]
     have h₅ : G (G (G^[3] g)) = G^[5] g := by simp only [Function.iterate_succ_apply']
-    have factorialBound : g + 2 ≤ G (G^[3] g) := (hG.up two (by norm_num)).trans (hG.valuationStrictBound_2 _).le
+    have factorialBound : g + 2 ≤ G (G^[3] g) := (hG.up two (by norm_num)).trans (hG.lt_apply _).le
     rw [← h₅]
     exact bGt.2.2.2.2.1 X.indepInProof_4 _ _ _ _ ⟨(Fintype.card_fin _).trans_le (le_trans (by omega) factorialBound),
       (Fintype.card_fin _).trans_le (le_trans (by omega) factorialBound),
@@ -56,7 +56,7 @@ theorem secTwo {G₀ G G' : ℕ → ℕ} (le : ∀ b, G₀ b ≤ G b) (hL : Lift
   have key := impArithmeticGt (G^[5] g) P X.T m k N (fun i => aeval X.x (p i) * q) (fun i => ValuationNatAbsCondition.aevalElim X.x (p i)) q⁻¹
     ⟨⟨le_trans (show M + r ≤ g by omega) (up 5), by rw [show P.x ∘ X.T = _ from comp _ _]; exact X.basis.1,
       fun b => by rw [show P.x ∘ X.T = _ from comp _ _]; exact algOfSize (up 5) (size b),
-      fun j => cardFactorial (hd.2.1 j).2⟩, hG.up (hG.add_memInProof (i := 0) hm (show N ≤ g by omega)) (by norm_num),
+      fun j => cardFactorial (hd.2.1 j).2⟩, hG.up (hG.add_le_iterate_succ (i := 0) hm (show N ≤ g by omega)) (by norm_num),
       fun i => by rw [show P.x ∘ X.T = _ from comp _ _]; exact quot i⟩
     (fun i O b hO hb => by
       obtain ⟨c, hc, e₁, e₂, e₃⟩ := ValuationNatAbsCondition.chartImpl X.one O b hb
@@ -67,8 +67,8 @@ theorem secTwo {G₀ G G' : ℕ → ℕ} (le : ∀ b, G₀ b ≤ G b) (hL : Lift
       field_simp)
     F (ValuationNatAbsCondition.inlMemCone X.x y) (ValuationNatAbsCondition.specialisesGtElim hy)
   set d := finrank ℚ F
-  have hb : G₀ (G^[5] g + d) ≤ G^[7] (g + d) := (le _).trans (hG.powBoundInProof_4 (hG.add_memInProof
-    (hG.powLeSize le_rfl (Nat.le_add_right _ _)) ((Nat.le_add_left _ _).trans (hG.bLePow 5 _))))
+  have hb : G₀ (G^[5] g + d) ≤ G^[7] (g + d) := (le _).trans (hG.powBoundInProof_4 (hG.add_le_iterate_succ
+    (hG.iterate_mono le_rfl (Nat.le_add_right _ _)) ((Nat.le_add_left _ _).trans (hG.le_iterate 5 _))))
   refine key.imp (fun h => exceptionalInProof (hL.le ((le _).trans (hG.powBoundInProof_4 (i := 5) le_rfl)) (by norm_num))
     (by rwa [comp] at h)) fun h => ?_
   have hc : P.heightOneSpectrumValuation (ValuationNatAbsCondition.inlMemCone X.x y) = count B e y / d := by
@@ -78,7 +78,7 @@ theorem secTwo {G₀ G G' : ℕ → ℕ} (le : ∀ b, G₀ b ≤ G b) (hL : Lift
   rw [hc, ValuationNatAbsCondition.logHeightIdentity_15 h₀ h₁] at h
   have hd₀ : (0 : ℝ) < d := Nat.cast_pos.2 finrank_pos
   have hb' : (d * G₀ (G^[5] g + d) : ℝ) ≤ G' (g + d) := by
-    exact_mod_cast hL.le (hG.mulLeMax ((Nat.le_add_left _ _).trans (hG.bLePow 7 _)) hb) (by norm_num)
+    exact_mod_cast hL.le (hG.mul_le_iterate_succ ((Nat.le_add_left _ _).trans (hG.le_iterate 7 _)) hb) (by norm_num)
   have hε : (1 / ((G^[5] g : ℕ) + 1) : ℝ) ≤ 1 := (div_le_one (by positivity)).2 (by simp)
   have := mul_le_mul_of_nonneg_right hε (logHeight_nonneg y)
   have := mul_le_mul_of_nonneg_right hb' (zero_le_one.trans (oneLeLog_3 F))
@@ -91,25 +91,25 @@ theorem secTwo_2 {G G' : ℕ → ℕ} (hL : Lift G G') (impArithmeticGt : MvPoly
     MvPolynomialDataCondition_4 G' := by
   intro g M r N m k B e p X q hd hX hm ne hq sec F _ _ y hy
   have hG := hL.1
-  have up : ∀ i, g ≤ G^[i] g := fun i => hG.bLePow i g
+  have up : ∀ i, g ≤ G^[i] g := fun i => hG.le_iterate i g
   have two : g + 2 ≤ G^[1] g := hG.addBound_4 g
   obtain ⟨j, hj⟩ : ∃ j, j = 2 * (g + 1) := ⟨_, rfl⟩
-  have j₂ : j ≤ G^[2] g := hj ▸ hG.mulLeMax (le_trans (by omega) two) (le_trans (by omega) two)
-  have withReducibleInProof_5 : j * g ≤ G^[3] g := hG.mulLeMax j₂ (up 2)
+  have j₂ : j ≤ G^[2] g := hj ▸ hG.mul_le_iterate_succ (le_trans (by omega) two) (le_trans (by omega) two)
+  have withReducibleInProof_5 : j * g ≤ G^[3] g := hG.mul_le_iterate_succ j₂ (up 2)
   have hw : m * j + k * j ≤ G^[3] g := le_trans (by nlinarith) withReducibleInProof_5
   have hd' := hd.pow j (up 3) withReducibleInProof_5
   obtain ⟨L, q', L₀, L₁, hq', hs, pIdentity_19⟩ := small (G^[3] g) M r N (m * j) (k * j) B e _ X (q ^ j) hd' (hX.mono (up 3))
     hw ne (pow_ne_zero j hq) fun i => by simpa only [map_pow, mul_pow] using (sec i).pow j
   have four : G (G^[3] g) ≤ G^[4] g := hG.powBoundInProof_4 le_rfl
   have L₄ := L₁.trans four
-  have succ : G^[3] g + 1 ≤ G^[4] g := (hG.valuationStrictBound_2 _).trans_le four
+  have succ : G^[3] g + 1 ≤ G^[4] g := (hG.lt_apply _).trans_le four
   have key := impArithmeticGt (G^[5] g) M r N _ _ B e _ X q' (hd'.pow L (hG.up le_rfl (by norm_num))
-    (hG.mulLeMax L₄ (hG.up le_rfl (by norm_num)))) (hX.mono (up 5))
-    (show m * j * L + (k * j + 1) * L ≤ _ from le_trans (by nlinarith) (hG.mulLeMax succ L₄)) ne hq'
+    (hG.mul_le_iterate_succ L₄ (hG.up le_rfl (by norm_num)))) (hX.mono (up 5))
+    (show m * j * L + (k * j + 1) * L ≤ _ from le_trans (by nlinarith) (hG.mul_le_iterate_succ succ L₄)) ne hq'
     (algOfSize (hG.up four (by norm_num)) hs) (fun i => by simpa only [map_pow] using pIdentity_19 i) F y hy
   set d := finrank ℚ F
-  have hb : G (G^[5] g + d) ≤ G' (g + d) := hL.le (hG.powBoundInProof_4 (hG.add_memInProof
-    (hG.powLeSize le_rfl (Nat.le_add_right _ _)) ((Nat.le_add_left _ _).trans (hG.bLePow 5 _)))) (by norm_num)
+  have hb : G (G^[5] g + d) ≤ G' (g + d) := hL.le (hG.powBoundInProof_4 (hG.add_le_iterate_succ
+    (hG.iterate_mono le_rfl (Nat.le_add_right _ _)) ((Nat.le_add_left _ _).trans (hG.le_iterate 5 _)))) (by norm_num)
   refine key.imp (exceptionalInProof (hL.le (hG.powBoundInProof_4 (i := 5) le_rfl) (by norm_num))) fun h => ?_
   rw [heightIdentity_7, heightIdentity_7] at h
   have hL₁ : (1 : ℝ) ≤ L := Nat.one_le_cast.2 L₀

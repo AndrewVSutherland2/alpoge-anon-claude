@@ -162,7 +162,7 @@ theorem mulOneStep : RangeMaxCondition := by
   have my := hy.addEqRange
   have idealMvPolynomial := hz.addEqRange
   rw [A.eNNRealLeMetric, mul_one] at my idealMvPolynomial
-  have evalEqFderiv := rangeLeMul_8 (fun j => FiniteMassSubmoduleSystem.rank (y.step ((R' : ℝ) - j)))
+  have argumentInProof_463 := rangeLeMul_8 (fun j => FiniteMassSubmoduleSystem.rank (y.step ((R' : ℝ) - j)))
       (fun i => FiniteMassSubmoduleSystem.rank (z.step ((R : ℝ) - i)))
     (2 * R') (2 * R) (fun j => (stepNonneg y _).1) (fun j => (stepNonneg y _).2)
         (fun i => (stepNonneg z _).1)
@@ -170,10 +170,10 @@ theorem mulOneStep : RangeMaxCondition := by
         (powEqRange_4 hz)
   simp only [maxEqMin, Finset.sum_sub_distrib, Finset.sum_const, Finset.card_range,
       nsmul_eq_mul]
-  rw [← my, ← idealMvPolynomial] at evalEqFderiv
+  rw [← my, ← idealMvPolynomial] at argumentInProof_463
   rw [← Finset.mul_sum, ← my]
   push_cast
-  linarith [evalEqFderiv]
+  linarith [argumentInProof_463]
 
 end Arithmetic.AllDegreesForm.GaussianGeometryMethod.BoundedDegreeImpl
 

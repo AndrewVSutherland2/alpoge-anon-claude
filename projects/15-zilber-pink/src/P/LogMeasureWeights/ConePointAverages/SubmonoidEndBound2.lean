@@ -68,7 +68,7 @@ theorem submonoidEndBound_9 {Δ Γ Θ : Type} [Fintype Γ] [AddCommGroup Γ] {T 
   have hTT : ∀ {carrierInProof : Type} {Z : MixedSampleSpace → carrierInProof} {u : W.M.F}, IsDeterminedBy Z T → IsFixedByStabilizer Z u → IsFixedByStabilizer T u := fun hZImpl h => h.mono hZImpl
   have traceEqZero := hR.eqv.aevalEqU locInProof_63
   have notBallCountable := hR.isCentered _ locInProof_63
-  have existsNumberFieldFinrank := hR.isCentered _ hL
+  have argumentInProof_468 := hR.isCentered _ hL
   have e1 : x L ⊞₂ R (fun ω => L ω + -A ω) = x A ⊞₂ R (fun ω => L ω + -A ω) := by
     have h := hle A (fun ω => L ω + -A ω) hAddEqIndepIff.swap
     have hsum : (fun ω => A ω + (L ω + -A ω)) = L := funext fun ω => by abel
@@ -87,7 +87,7 @@ theorem submonoidEndBound_9 {Δ Γ Θ : Type} [Fintype Γ] [AddCommGroup Γ] {T 
     rw [← (distIdentity_3 hIndepEqMono.symm hz' submoduleMatrix_225 (hfix (hV (hx.eqv.aevalEqU hA)) (hSubmoduleMatrixEqMono_6 traceEqZero)) (hV (hR.eqv.aevalEqU hA))).2,
       boxMidIdentityEq (x A), ← (distIdentity_3 hAddEqIndepIff.pEqZero notBallCountable traceEqZero (hx.eqv.aevalEqU hA) (hR.eqv.aevalEqU hA)).2,
       boxMidIdentityEq (x A) (R A), (distIdentity_3 hAddEqIndepIff.pEqZero notBallCountable traceEqZero (hR.eqv.aevalEqU hA) (hx.eqv.aevalEqU hA)).2, ← e2,
-      ← (distIdentity_3 hCoeffMemL.symm existsNumberFieldFinrank (hR.eqv.aevalEqU hL) (hR.eqv.aevalEqU hA) (hx.eqv.aevalEqU hA)).2,
+      ← (distIdentity_3 hCoeffMemL.symm argumentInProof_468 (hR.eqv.aevalEqU hL) (hR.eqv.aevalEqU hA) (hx.eqv.aevalEqU hA)).2,
       (distIdentity_3 hIndepEqMono.symm hz' submoduleMatrix_225 (hVMemL (hR.eqv.aevalEqU hL)) (hV (hfix (hR.eqv.aevalEqU hA) (hx.eqv.aevalEqU hA)))).2,
       boxMidIdentityEq (z' ⊞₂ R L), boxMidIdentityEq (R A) (x A)]
   have hu : IsFixedByStabilizer T (z' ⊞₂ R L) := hfix (hTT logInProof_158 submoduleMatrix_225) (hTT hLogBound_47 (hR.eqv.aevalEqU hL))
@@ -109,11 +109,11 @@ theorem submonoidEndBound_9 {Δ Γ Θ : Type} [Fintype Γ] [AddCommGroup Γ] {T 
   linarith
 
 theorem submonoidEndBound_7 {N : ℕ} (hN : 1 ≤ N) {Γ Γ' : Type} [Fintype Γ] [AddCommGroup Γ] {L : MixedSampleSpace → Γ'} {Y : MixedSampleSpace → Γ}
-    {arithmeticRoth : MixedSampleSpace → Fin N → Γ} (hYW : IsUniformLocal (pairVariables Y arithmeticRoth)) (isIntegralInProof_182 : Indep L (pairVariables Y arithmeticRoth)) {z : W.M.F} (hz : IsPolarToInvariants z)
+    {argumentInProof_131 : MixedSampleSpace → Fin N → Γ} (hYW : IsUniformLocal (pairVariables Y argumentInProof_131)) (isIntegralInProof_182 : Indep L (pairVariables Y argumentInProof_131)) {z : W.M.F} (hz : IsPolarToInvariants z)
     (hIntermediateFieldMembership : IsFixedByStabilizer L z) {e : (MixedSampleSpace → Γ) → W.M.F} (he : IsCenteredEquivariant e) (c : ℝ≥0) (σ : Fin N → mixedRenamingGroup)
-    (hMatrixZModEqAdd : ∀ j, moveVar (σ j) L = L) (hYBound_2 : ∀ j, moveVar (σ j) Y = fun ω => Y ω + arithmeticRoth ω j)
+    (hMatrixZModEqAdd : ∀ j, moveVar (σ j) L = L) (hYBound_2 : ∀ j, moveVar (σ j) Y = fun ω => Y ω + argumentInProof_131 ω j)
     (hMulIdentity_22 : ∀ j s', σ j • η.ringHomBound s' = η.ringHomBound s') :
-    submonoidEnd.isIntegralToSubring s (z ⊞₂ e Y) η - c * conePairing (entropyFiltration W Y) (e Y) - radius (e Y) * dist η (submonoidEnd.coeffEqSupport _ (c • entropyFiltration W arithmeticRoth)) / √(N : ℝ) ≤
+    submonoidEnd.isIntegralToSubring s (z ⊞₂ e Y) η - c * conePairing (entropyFiltration W Y) (e Y) - radius (e Y) * dist η (submonoidEnd.coeffEqSupport _ (c • entropyFiltration W argumentInProof_131)) / √(N : ℝ) ≤
       submonoidEnd.isIntegralToSubring s z η :=
   submonoidEndBound_8 η s hN hYW isIntegralInProof_182 hz hIntermediateFieldMembership he c σ hMatrixZModEqAdd hYBound_2 hMulIdentity_22
 

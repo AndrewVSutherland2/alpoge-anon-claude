@@ -73,12 +73,12 @@ private lemma aEqN_2 {m : ℕ} {Y V : ℂ → Space m} {w : Space m} {n : ℤ} {
     unfold detIdentity
     exact Finset.sum_pos' (fun j _ => by positivity) ⟨i, Finset.mem_univ _, by positivity⟩
   have hN : Tendsto (fun s => detIdentity (V s)) (𝓝[≠] 0) (𝓝 (detIdentity w)) := (hcont.tendsto w).comp hV
-  have differentiableOnEqExp : Tendsto (fun s => Real.log (detIdentity (V s))) (𝓝[≠] 0) (𝓝 (Real.log (detIdentity w))) :=
+  have argumentInProof_397 : Tendsto (fun s => Real.log (detIdentity (V s))) (𝓝[≠] 0) (𝓝 (Real.log (detIdentity w))) :=
     (Real.continuousAt_log hpos.ne').tendsto.comp hN
   have hK : ∀ᶠ s in 𝓝[≠] (0 : ℂ), 0 < detIdentity (V s) ∧
       |Real.log (detIdentity (V s))| ≤ |Real.log (detIdentity w)| + 1 := by
     refine (hN.eventually (lt_mem_nhds hpos)).and ?_
-    filter_upwards [differentiableOnEqExp.eventually (Metric.closedBall_mem_nhds _ one_pos)] with s hs
+    filter_upwards [argumentInProof_397.eventually (Metric.closedBall_mem_nhds _ one_pos)] with s hs
     rw [Real.dist_eq] at hs
     linarith [abs_sub_abs_le_abs_sub (Real.log (detIdentity (V s))) (Real.log (detIdentity w))]
   have hidImpl : ∀ s ≠ (0 : ℂ), 0 < detIdentity (V s) → Real.log (detIdentity (Y s)) - a * Real.log (‖s‖ ^ 2) =

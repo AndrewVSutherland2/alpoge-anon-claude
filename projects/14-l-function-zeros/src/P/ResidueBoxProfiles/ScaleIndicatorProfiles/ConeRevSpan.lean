@@ -67,7 +67,7 @@ theorem spanIdentity_155 {σ : Type} {G : Set W.M.F} (s : Finset σ) (u : σ →
   obtain ⟨i, hi, rfl⟩ := List.mem_map.1 hx
   exact hu i (Finset.mem_toList.1 hi)
 
-theorem artinLSeries_41 {I J : Set ℝ} (hIJ : I ⊆ J) {t : FinSignTypeAttributeData r} (ht : ArtinLSeriesCondition_9 I t) : ArtinLSeriesCondition_9 J t :=
+theorem supportedIn_mono {I J : Set ℝ} (hIJ : I ⊆ J) {t : FinSignTypeAttributeData r} (ht : SupportedIn I t) : SupportedIn J t :=
   fun i j μ hμ => ht i j μ fun h => hμ (hIJ h)
 
 theorem pairwiseDisjointGtDep (a : ℝ) (B : Set ℝ) (s : Finset ℕ) :
@@ -100,7 +100,7 @@ theorem zModBound_22 (hW : ZeroFreeHalfPlane.IooCondition) (hn : 1 ≤ n) (hp : 
       dist (coneRevIdealInclusion S L r N ℓ (fun _ => 0) Z s)
         (coneRevSpan S L B Z s u ⊞₂ fibZMod p N (fun _ => (0 : W.M.F)) (s.idealInclusion p)) ^ 2 ≤ leTransPushNeg p r n := by
   classical
-  have intermediateFieldInProof_131 := ValRevAeRestrictMemTheory.artinLSeries_23 (r := r) L
+  have intermediateFieldInProof_131 := ValRevAeRestrictMemTheory.measurableCondition_indicatorMatrix (r := r) L
   have hSubmoduleLeH := fun e => ValRevAeRestrictMemTheory.depIndicatorPolynomial (r := r) L hB.1 e
   have isPreconnectedInProof_12 := ValRevAeRestrictMemTheory.nNRealCoeNonneg (r := r) L hB.1
   have elimNode : ∀ e : ℕ, ∃ v : SpecAlgebraicClosureCarrier, Odd e → ∀ Z : MixedSampleSpace → Fin (r + 1) → ZMod (p ^ n), IsUniformLocal Z →
@@ -118,8 +118,8 @@ theorem zModBound_22 (hW : ZeroFreeHalfPlane.IooCondition) (hn : 1 ≤ n) (hp : 
       conePairing (coneRevIdealInclusion S L r N ℓ (fun _ => 0) Z s) (coneRev S n (depIndicator r L.a L.c L.polynomialInProof_4 B e) Z (u e)) :=
     fun e he => hu' e he Z hZImpl
   rw [coneRevSpan, OnePointMeasurableRealToNNRealTheory.valueEqZero_38 N (s.idealInclusion p), boxEqTop]
-  have hIsIntegralIdentity_7 : MeasurableSet (artinLSeries_5 (L.a : ℝ)) := by
-    unfold artinLSeries_5
+  have hIsIntegralIdentity_7 : MeasurableSet (tailSet (L.a : ℝ)) := by
+    unfold tailSet
     exact measurableSet_le measurable_const measurable_id
   have finrankLog_3 : ∀ e : ℕ, MeasurableSet (depInProof_20 (L.a : ℝ) B e) := fun e =>
     (hB.1.diff hIsIntegralIdentity_7).inter (measurableSet_lt
@@ -127,17 +127,17 @@ theorem zModBound_22 (hW : ZeroFreeHalfPlane.IooCondition) (hn : 1 ≤ n) (hp : 
       ((by fun_prop : Continuous fun μ : ℝ => μ / 3).measurable))
   have hLogFactorial_2 : MeasurableSet (rangeFilterDep (L.a : ℝ) L.lo B) :=
     (hIsIntegralIdentity_7.union (Finset.measurableSet_biUnion _ fun e _ => finrankLog_3 e)).compl
-  have hArtinLSeriesEqBy : ArtinLSeriesCondition_9 (artinLSeries_5 (L.a : ℝ)) (indicatorMatrixZMod r L.a L.b L.c) := by
+  have argumentInProof_246 : SupportedIn (tailSet (L.a : ℝ)) (indicatorMatrixZMod r L.a L.b L.c) := by
     intro i j μ hμ
     simp [indicatorMatrixZMod, Set.indicator, hμ]
-  have hDepEqBy_4 : ∀ e, ArtinLSeriesCondition_9 (depInProof_20 (L.a : ℝ) B e) (depIndicator r L.a L.c L.polynomialInProof_4 B e) := by
+  have hDepEqBy_4 : ∀ e, SupportedIn (depInProof_20 (L.a : ℝ) B e) (depIndicator r L.a L.c L.polynomialInProof_4 B e) := by
     intro e i j μ hμ
     simp [depIndicator, Set.indicator, hμ]
-  have hByIdentity_573 : ArtinLSeriesCondition_9 (rangeFilterDep (L.a : ℝ) L.lo B) (indicatorToNNReal_2 r L.a L.lo L.b L.c B) := by
+  have hByIdentity_573 : SupportedIn (rangeFilterDep (L.a : ℝ) L.lo B) (indicatorToNNReal_2 r L.a L.lo L.b L.c B) := by
     intro i j μ hμ
     simp [indicatorToNNReal_2, Set.indicator, hμ]
-  have hDepIdentity_13 : ∀ e, depInProof_20 (L.a : ℝ) B e ⊆ (artinLSeries_5 (L.a : ℝ))ᶜ := fun e μ hμ => hμ.1.2
-  have hInlIdentity_46 : artinLSeries_5 (L.a : ℝ) ⊆ (rangeFilterDep (L.a : ℝ) L.lo B)ᶜ := fun μ hμ hr => hr (Or.inl hμ)
+  have hDepIdentity_13 : ∀ e, depInProof_20 (L.a : ℝ) B e ⊆ (tailSet (L.a : ℝ))ᶜ := fun e μ hμ => hμ.1.2
+  have hInlIdentity_46 : tailSet (L.a : ℝ) ⊆ (rangeFilterDep (L.a : ℝ) L.lo B)ᶜ := fun μ hμ hr => hr (Or.inl hμ)
   have hDepIdentity_22 : ∀ e ∈ rangeFilter_14 (L.a : ℝ) L.lo, depInProof_20 (L.a : ℝ) B e ⊆ (rangeFilterDep (L.a : ℝ) L.lo B)ᶜ :=
     fun e he μ hμ hr => hr (Or.inr (Set.mem_biUnion he hμ))
   have hsq : ∀ {t : FinSignTypeAttributeData r}, MeasurableConditionCondition n t → ∀ v : SpecAlgebraicClosureCarrier, radius (coneRev S n t Z v) ^ 2 = coneInProof_3 p n t t := by
@@ -156,19 +156,19 @@ theorem zModBound_22 (hW : ZeroFreeHalfPlane.IooCondition) (hn : 1 ≤ n) (hp : 
   set A := coneRev S n (indicatorMatrixZMod r L.a L.b L.c) Z s with hA
   set X := boxSum (rangeFilter_14 L.a L.lo) fun e => coneRev S n (depIndicator r L.a L.c L.polynomialInProof_4 B e) Z (u e) with hX
   set C := coneRev S n (indicatorToNNReal_2 r L.a L.lo L.b L.c B) Z s with hC
-  have hInrMvPolynomial : X = 0 ∨ BoxAPosCases (coneRev_4 S n Z (artinLSeries_5 (L.a : ℝ))ᶜ) X :=
+  have hInrMvPolynomial : X = 0 ∨ BoxAPosCases (coneRev_4 S n Z (tailSet (L.a : ℝ))ᶜ) X :=
     hSpanIdentityEqConeRev.spanIdentity_155 _ _ fun e _ =>
-      ⟨_, u e, hSubmoduleLeH e, hSpanIdentityEqConeRev.artinLSeries_41 (hDepIdentity_13 e) (hDepEqBy_4 e), rfl⟩
+      ⟨_, u e, hSubmoduleLeH e, hSpanIdentityEqConeRev.supportedIn_mono (hDepIdentity_13 e) (hDepEqBy_4 e), rfl⟩
   have modInProof : conePairing A X ≤ 0 := by
     rcases hInrMvPolynomial with h0 | hw
     · rw [h0, matrixEqZero]
-    · exact matrixNonpos_11 S hW hn hZImpl hIsIntegralIdentity_7 intermediateFieldInProof_131 hArtinLSeriesEqBy s hw
+    · exact matrixNonpos_11 S hW hn hZImpl hIsIntegralIdentity_7 intermediateFieldInProof_131 argumentInProof_246 s hw
   have hConeRevEqBy : BoxAPosCases (coneRev_4 S n Z (rangeFilterDep (L.a : ℝ) L.lo B)ᶜ) (A ⊞₂ X) := by
     have hConeRevIdentity_2 : A ∈ coneRev_4 S n Z (rangeFilterDep (L.a : ℝ) L.lo B)ᶜ :=
-      ⟨_, s, intermediateFieldInProof_131, hSpanIdentityEqConeRev.artinLSeries_41 hInlIdentity_46 hArtinLSeriesEqBy, rfl⟩
+      ⟨_, s, intermediateFieldInProof_131, hSpanIdentityEqConeRev.supportedIn_mono hInlIdentity_46 argumentInProof_246, rfl⟩
     rcases hSpanIdentityEqConeRev.spanIdentity_155 (G := coneRev_4 S n Z (rangeFilterDep (L.a : ℝ) L.lo B)ᶜ)
         (rangeFilter_14 L.a L.lo) (fun e => coneRev S n (depIndicator r L.a L.c L.polynomialInProof_4 B e) Z (u e))
-        (fun e he => ⟨_, u e, hSubmoduleLeH e, hSpanIdentityEqConeRev.artinLSeries_41 (hDepIdentity_22 e he) (hDepEqBy_4 e), rfl⟩) with h0 | hw
+        (fun e he => ⟨_, u e, hSubmoduleLeH e, hSpanIdentityEqConeRev.supportedIn_mono (hDepIdentity_22 e he) (hDepEqBy_4 e), rfl⟩) with h0 | hw
     · rw [← hX] at h0
       rw [h0, boxEqTop]
       exact BoxAPosCases.pt hConeRevIdentity_2

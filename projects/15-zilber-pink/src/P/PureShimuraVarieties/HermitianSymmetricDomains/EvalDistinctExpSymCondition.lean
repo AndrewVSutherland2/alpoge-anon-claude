@@ -35,8 +35,8 @@ theorem Std.natDegreeNeEval (σ : Std H) {y : MatrixMvPolynomialCondition n ℝ}
       obtain ⟨i, hi⟩ := σ.base.1 k
       simpa [valueEqZero, ringHomEqSupport, hi, dotProduct, Pi.single_apply, eq_comm] using congrFun₂ (h2 t 0 (fun _ _ => rfl) h) i i) fun i => y i.1
   exact ⟨t, h2 t y hy ht⟩
-theorem Std.topInProof (σ : Std H) (i) : ∃ j, H.wt i + H.wt j = 0 ∧ PureShimura.isKillingDistinct H.L ℝ i j ≠ 0 := by
-  obtain ⟨j, hj⟩ : ∃ j, PureShimura.isKillingDistinct H.L ℝ i j ≠ 0 := not_forall.1 fun h => σ.leRflCastNeZero.isKillingDistinct.ne_zero (det_eq_zero_of_row_eq_zero i h)
+theorem Std.topInProof (σ : Std H) (i) : ∃ j, H.wt i + H.wt j = 0 ∧ PureShimura.killingMatrix H.L ℝ i j ≠ 0 := by
+  obtain ⟨j, hj⟩ : ∃ j, PureShimura.killingMatrix H.L ℝ i j ≠ 0 := not_forall.1 fun h => σ.leRflCastNeZero.isKillingDistinct.ne_zero (det_eq_zero_of_row_eq_zero i h)
   refine ⟨j, by_contra fun e => hj ?_, hj⟩
   have := traceIdentity (L := H.L) (R := ℝ) (Pi.single i 1) (Pi.single j 1)
   rw [single_one_dotProduct, mulVec_single_one] at this
@@ -63,7 +63,7 @@ theorem Std.arithmeticActionIdentity_3 (σ : Std H) {i j} (hi : H.wt i ≠ 0) (e
     simp [w, eq_neg_of_add_eq_zero_right h, dotProduct]
   have w2Impl : ∀ s a, ringHomEqSupport H s *ᵥ Pi.single a 1 = w a s • Pi.single a 1 := fun s a => by
     rw [ringHomEqSupport, diagonal_mulVec_single, ← smul_eq_mul, Pi.single_smul]
-  have f1 : ∀ s, ∑ a, w a t * w a s = w i s * PureShimura.isKillingDistinct H.L ℝ i j := fun s => by
+  have f1 : ∀ s, ∑ a, w a t * w a s = w i s * PureShimura.killingMatrix H.L ℝ i j := fun s => by
     obtain ⟨z, hz⟩ := γ.valuationBound_6 (singleIdentity_22 s)
     have := traceIdentity (L := H.L) (ad H.L ℝ (Pi.single i 1) *ᵥ Pi.single j 1) z
     rw [ht, ← hz, vecMulTransposeDotProductMulVecEq, mulVecDotProductEq, ← hz, w2Impl, mulVec_neg, dotProduct_neg, neg_neg, traceIdentityTraceMulCommEq, ringHomEqSupport, ringHomEqSupport, diagonal_mul_diagonal,

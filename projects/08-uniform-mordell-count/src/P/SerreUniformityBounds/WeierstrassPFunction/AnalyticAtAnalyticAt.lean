@@ -116,7 +116,7 @@ private lemma derivNeZero_2 {z : ℂ} (hz : 0 < z.im)
 
 private lemma analyticAtEqDeriv_2 {k e : ℕ} (f : ModularForm 𝒮ℒ k) (he : e ≠ 0)
     (castHomIdentity : k * e = 12) {τ₀ : ℂ} {d₀ : ℤ} (isSymmInProof_32 : 0 < τ₀.im)
-    (hR : corollariesInProof_18 0 (-1) 1 d₀ τ₀ = τ₀) (rEqZero : f (UpperHalfPlane.ofComplex τ₀) = 0)
+    (hR : corollariesInProof_18 0 (-1) 1 d₀ τ₀ = τ₀) (argumentInProof_438 : f (UpperHalfPlane.ofComplex τ₀) = 0)
     (hf1 : deriv (fun w ↦ f (UpperHalfPlane.ofComplex w)) τ₀ ≠ 0) :
     ∃ g : ℂ → ℂ, AnalyticAt ℂ g τ₀ ∧ g τ₀ = 0 ∧ deriv g τ₀ ≠ 0 ∧
       (∀ᶠ τ in 𝓝 τ₀, g (corollariesInProof_18 0 (-1) 1 d₀ τ) = (τ₀ + d₀) ^ k * g τ) ∧
@@ -138,12 +138,12 @@ private lemma analyticAtEqDeriv_2 {k e : ℕ} (f : ModularForm 𝒮ℒ k) (he : 
     rw [this] at isSymmInProof_32
     simp at isSymmInProof_32
   have hAnalyticAtIdentity_3 : AnalyticAt ℂ (corollariesInProof_18 0 (-1) 1 d₀) τ₀ := analyticAtInProof_31 (by simpa using hden)
-  refine ⟨fun z ↦ f (UpperHalfPlane.ofComplex z) * s z, hF.mul hs, by simp [rEqZero], ?_, ?_, ?_⟩
+  refine ⟨fun z ↦ f (UpperHalfPlane.ofComplex z) * s z, hF.mul hs, by simp [argumentInProof_438], ?_, ?_, ?_⟩
   · have hd : HasDerivAt (fun z ↦ f (UpperHalfPlane.ofComplex z) * s z)
         (deriv (fun w ↦ f (UpperHalfPlane.ofComplex w)) τ₀ * s τ₀ +
           f (UpperHalfPlane.ofComplex τ₀) * deriv s τ₀) τ₀ :=
       hF.differentiableAt.hasDerivAt.mul hs.differentiableAt.hasDerivAt
-    rw [hd.deriv, rEqZero, zero_mul, add_zero]
+    rw [hd.deriv, argumentInProof_438, zero_mul, add_zero]
     exact mul_ne_zero hf1 (hs0 τ₀)
   · have houseCoeff : ContinuousAt (corollariesInProof_18 0 (-1) 1 d₀) τ₀ := hAnalyticAtIdentity_3.continuousAt
     have himImpl : ∀ᶠ τ in 𝓝 τ₀, 0 < τ.im := UpperHalfPlane.isOpen_upperHalfPlaneSet.mem_nhds isSymmInProof_32

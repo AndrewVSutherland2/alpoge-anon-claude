@@ -152,16 +152,16 @@ theorem Lift.spanGtIndicatorIdentity (hq : O.Lift ϱ γ q) (hq' : O.Lift realInP
     simp [Fin.forall_fin_two, submoduleZMod_14, natDegreeNeEval, zModIdentity_8, funext_iff]
   set c : Fin 2 → ℕ → ℝ → ℝ≥0 := ![liftDigitWeight η l j ϱ γ, liftDigitWeight η l j realInProof_38 γ']
   have coneAckMembershipNe : ∀ α i, IsBoundedWeight p (c α i) := Fin.forall_fin_two.2 ⟨exactsConst hq.isBoundedWeight, exactsConst hq'.isBoundedWeight⟩
-  have isOpenMemTarget := chartImpl (D := D) hL.finTwoArrowEquivFinCasesGt 1 isUnit_one c coneAckMembershipNe ![q L, q' L']
+  have argumentInProof_479 := chartImpl (D := D) hL.finTwoArrowEquivFinCasesGt 1 isUnit_one c coneAckMembershipNe ![q L, q' L']
     (by simpa only [one] using Fin.forall_fin_two.2 ⟨hq.isCenteredEquivariant.eqv.aevalEqU hL.computableGt, hq'.isCenteredEquivariant.eqv.aevalEqU hL.snd⟩)
     (by simpa only [one] using Fin.forall_fin_two.2 ⟨hq.isAsymptotic_digitFiltration L hL.computableGt, hq'.isAsymptotic_digitFiltration L' hL.snd⟩) hp
   obtain ⟨𝒦, flat, mem, -⟩ := D.flat hL.zModGt_9
   have tail := D.spanGtIndicatorIdentity hp hL.zModGt_9 (fun a => c a.1 a.2) fun a => coneAckMembershipNe a.1 a.2
   rw [flat.spanIdentity_15 fun a => mem _ a (coneAckMembershipNe _ _)] at tail
-  rw [spanIdentity_34 zero_ne_one (u := ![q L, q' L']) (by decide) (by simp)] at isOpenMemTarget
+  rw [spanIdentity_34 zero_ne_one (u := ![q L, q' L']) (by decide) (by simp)] at argumentInProof_479
   simp only [digit, fun α => flat.spanIdentity_38 (w := fun i => D.weightedFiltration (c α i) (digitAt p i ∘ ![L, L'] α))
-    fun i hi => mem _ (α, ⟨i, hi⟩) (coneAckMembershipNe α i)] at isOpenMemTarget
-  obtain ⟨law, norm, -⟩ := isOpenMemTarget.castGtNeSec
+    fun i hi => mem _ (α, ⟨i, hi⟩) (coneAckMembershipNe α i)] at argumentInProof_479
+  obtain ⟨law, norm, -⟩ := argumentInProof_479.castGtNeSec
   change IntegrableDoubleFactorialCondition (![q L, q' L'] 0 ⊞₂ ![q L, q' L'] 1)
   rw [IntegrableDoubleFactorialCondition, law, norm]
   exact tail

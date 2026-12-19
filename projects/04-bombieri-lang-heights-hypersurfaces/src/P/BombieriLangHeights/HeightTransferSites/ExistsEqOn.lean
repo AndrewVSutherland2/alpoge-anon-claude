@@ -71,7 +71,7 @@ theorem existsEqOn (A : MvPolynomialLenData k K n) (P : FilterCondition_2 K) (a 
   obtain ⟨l, hl⟩ := detIdentityLeCard_5 (φ.inlIdentity (P.w 0))
   obtain ⟨i, hi⟩ := detIdentityLeCard_5 (φ.inlIdentity (A.w ∘ A.o))
   rw [sum] at hi
-  have evalEqZero_3 := detIdentityLeCard (φ.inlIdentity fun y : Fin A.N × Fin P.len => (A.σ y.1 ^ c * integralIdentity_3 A a y.1) ^ M * P.w 4 y.2 ^ r)
+  have argumentInProof_464 := detIdentityLeCard (φ.inlIdentity fun y : Fin A.N × Fin P.len => (A.σ y.1 ^ c * integralIdentity_3 A a y.1) ^ M * P.w 4 y.2 ^ r)
     (b := detIdentity (φ.inlIdentity fun b => A.σ b ^ c * integralIdentity_3 A a b) ^ M * (1 + detIdentity (φ.inlIdentity (P.w 4))) ^ r) fun y => by
       rw [MvPolynomialAevalCondition.inlIdentity, algebraMapInProof_2 φ (R.pow_mem (hω _) _) (R.pow_mem (hw 4 _).1 _), valuationEqUnder φ (hω _), valuationEqUnder φ (hw 4 _).1,
         norm_mul, norm_pow, norm_pow, mul_pow, pow_right_comm _ M, pow_right_comm _ r]
@@ -79,7 +79,7 @@ theorem existsEqOn (A : MvPolynomialLenData k K n) (P : FilterCondition_2 K) (a 
         (pow_le_pow_left₀ (by positivity) ((normLeSum_5 (φ.inlIdentity (P.w 4)) y.2).trans (by linarith)) r) (by positivity)
         (by positivity)
   have key := (hB (l, i) φ).trans (mul_le_mul ((le_abs_self _).trans (Finset.single_le_sum (f := fun z => |B z|)
-    (fun _ _ => abs_nonneg _) (Finset.mem_univ _))) evalEqZero_3 (valueNonneg_9 _) (by positivity))
+    (fun _ _ => abs_nonneg _) (Finset.mem_univ _))) argumentInProof_464 (valueNonneg_9 _) (by positivity))
   rw [algebraMapInProof_2 φ (R.mul_mem (R.pow_mem (hw 0 _).1 _) hq) (R.pow_mem (hA _) _), algebraMapInProof_2 φ (R.pow_mem (hw 0 _).1 _) hq,
     valuationEqUnder φ (hw 0 _).1, valuationEqUnder φ (hA _), norm_mul, norm_mul, norm_pow, norm_pow, mul_pow, mul_pow,
     pow_right_comm _ s, pow_right_comm _ (c * M)] at key

@@ -16,7 +16,7 @@ structure OnePointFibreZModFibreData (L : OnePoint K → OneCoordFiltration M) (
     ∀ (ω : OnePoint (ZMod p) → ℝ≥0) (w : OnePoint K → ℝ≥0), (∀ v ∈ C, w (onePointEmbedding p v) = ω v) → ∀ s,
       frobeniusLimit p (C.map (onePointEmbedding p)) (fun v => w v • L v ⊞₂ y v) (onePointEmbedding p s) =
         onePointZMod_7 C ω • L (onePointEmbedding p (onePointZMod_14 C ω s)) ⊞₂ frobeniusLimit p (C.map (onePointEmbedding p)) y (onePointEmbedding p s)
-  par : ∀ y ∈ Y, ∀ s s', s ≠ s' → IdealIndRenameBindData (L (onePointEmbedding p s)) (L (onePointEmbedding p s')) y
+  par : ∀ y ∈ Y, ∀ s s', s ≠ s' → ConePairingsCancelAt (L (onePointEmbedding p s)) (L (onePointEmbedding p s')) y
 
 structure IsHomogeneousSubalgebraCondition (L : OnePoint K → OneCoordFiltration M) (Y : Set (OneCoordFiltration M)) (ε : ℝ) : Prop where
   fibre : ∀ (C : Finset (OnePoint (ZMod p))) (y : OnePoint K → OneCoordFiltration M), (∀ v ∈ C, y (onePointEmbedding p v) ∈ Y) →
@@ -37,12 +37,12 @@ theorem OnePointFibreZModFibreData.algebraMapIdentity_20 {L : OnePoint K → One
     fun y hy s s' hs => abs_nonpos_iff.1 (rNonpos_2 fun ε hε => (h ε hε).par y hy s s' hs)⟩
 
 theorem OnePointFibreZModFibreData.approx {L L' : OnePoint K → OneCoordFiltration M} {Y : Set (OneCoordFiltration M)} {ε : ℝ} (h : OnePointFibreZModFibreData p L' Y)
-    (isOpenMemTarget : ∀ s, dist (L' (onePointEmbedding p s)) (L (onePointEmbedding p s)) ≤ ε) : IsHomogeneousSubalgebraCondition p L Y ε := by
+    (argumentInProof_479 : ∀ s, dist (L' (onePointEmbedding p s)) (L (onePointEmbedding p s)) ≤ ε) : IsHomogeneousSubalgebraCondition p L Y ε := by
   have step (a : ℝ≥0) z t : dist (a • L' (onePointEmbedding p t) ⊞₂ z) (a • L (onePointEmbedding p t) ⊞₂ z) ≤ a * ε := by
     refine (RadialMetricAction.distBound _ z _ z).trans ?_
     rw [dist_self, add_zero, RadialMetricAction.distIdentity]
     gcongr
-    exact isOpenMemTarget t
+    exact argumentInProof_479 t
   refine ⟨fun C y hy ω w hw s => ?_, fun y hy s s' hs => ?_⟩
   · rw [add_mul]
     refine (dist_triangle_left _ _ (frobeniusLimit p (C.map (onePointEmbedding p)) (fun v => w v • L' v ⊞₂ y v) (onePointEmbedding p s))).trans
@@ -53,7 +53,7 @@ theorem OnePointFibreZModFibreData.approx {L L' : OnePoint K → OneCoordFiltrat
     · rw [h.fibre C y hy ω w hw s]
       exact step _ _ _
   · have a t : |conePairing y (L' (onePointEmbedding p t)) - conePairing y (L (onePointEmbedding p t))| ≤ radius y * ε :=
-      (matrixLeDist_2 _ _ _).trans (mul_le_mul_of_nonneg_left (isOpenMemTarget t) (valueNonneg y))
+      (matrixLeDist_2 _ _ _).trans (mul_le_mul_of_nonneg_left (argumentInProof_479 t) (valueNonneg y))
     have e : _ + _ = (0 : ℝ) := h.par y hy s s' hs
     rw [abs_le]
     constructor <;> linarith [abs_le.1 (a s), abs_le.1 (a s')]

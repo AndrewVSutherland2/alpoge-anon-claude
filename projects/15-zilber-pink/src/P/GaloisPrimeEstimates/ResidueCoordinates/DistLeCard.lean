@@ -72,8 +72,8 @@ theorem distLeCard_18 {K : Type} [Field K] (W : GaussianGeometry K) {O : Type} [
   have hXInProof_6 : IsDeterminedBy Y' V :=
     xInProof_9 hY' (xInProof_10 hFDivisibility fun ω ω' e => by simp only [hV, Prod.ext_iff] at e; exact e.2)
   have hXInProof_10 : IsDeterminedBy Z₂ V := xInProof_10 hXInProof_9 hXInProof_6
-  have hL₁ : Loc Z₁ := hL.rootSharpMordellConjecture hExtIffIdentity
-  have hL₂ : Loc Z₂ := hL.rootSharpMordellConjecture hXInProof_10
+  have hL₁ : Loc Z₁ := hL.of_isDeterminedBy hExtIffIdentity
+  have hL₂ : Loc Z₂ := hL.of_isDeterminedBy hXInProof_10
   have hLocIdentity_18 : Loc (pairVariables Z₁ Z₂) := hL₁.evalEqZero hL₂
   set N : ℕ := q ^ Fintype.card D * MvPolynomialIsHomogeneousCondition_2 ^ Fintype.card D with hXIdentity_2
   have hcard : ∀ {α : Type} (A : MixedSampleSpace → α), IsDeterminedBy A V → (Set.range A).ncard ≤ N := by
@@ -104,8 +104,8 @@ theorem distLeCard_18 {K : Type} [Field K] (W : GaussianGeometry K) {O : Type} [
       exact h (show (Z₁ ω, Z₂ ω) = (Z₁ ω, colIdentity_3 ω) by rw [show colIdentity_3 ω = Z₂ ω from h'])
     · intro h h'
       exact h (Prod.ext_iff.1 h').2.symm
-  have hAddLeL : Loc (pairVariables AevalCharZeroCondition Z₂) := (hL₂.rootSharpMordellConjecture hXInProof_8).evalEqZero hL₂
-  have frInProof_2 : Loc (pairVariables Z₁ colIdentity_3) := hL₁.evalEqZero (hL₁.rootSharpMordellConjecture hColIdentityIdentity_2)
+  have hAddLeL : Loc (pairVariables AevalCharZeroCondition Z₂) := (hL₂.of_isDeterminedBy hXInProof_8).evalEqZero hL₂
+  have frInProof_2 : Loc (pairVariables Z₁ colIdentity_3) := hL₁.evalEqZero (hL₁.of_isDeterminedBy hColIdentityIdentity_2)
   have hA := subLeBinEntropy hLocIdentity_18 hAddLeL hN
   have hB := subLeBinEntropy hLocIdentity_18 frInProof_2 hN
   have specInProof : IsDeterminedBy (pairVariables AevalCharZeroCondition Z₂) (pairVariables Z₁ Z₂) := fun ω ω' e => by

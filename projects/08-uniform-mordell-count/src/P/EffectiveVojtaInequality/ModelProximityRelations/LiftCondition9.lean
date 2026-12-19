@@ -14,10 +14,10 @@ private theorem exceptionalInProof {σ F : Type} [CommRing F] {e e' : ℕ} {t : 
   obtain ⟨H, hH, ⟨hdegImpl, hsum⟩, ht⟩ := h
   exact ⟨H, hH, ⟨hdegImpl.trans he, hsum.trans (Nat.pow_le_pow_right two_pos he)⟩, ht⟩
 
-private theorem bStrictBound {G : ℕ → ℕ} (hG : ValuationCondition G) (n : ℕ) : n < G n :=
+private theorem bStrictBound {G : ℕ → ℕ} (hG : IsGrowthFunction G) (n : ℕ) : n < G n :=
   Nat.lt_of_lt_of_le (Nat.lt_of_lt_of_le (by omega) (Nat.le_self_pow (by omega) (n + 2))) (hG.2 n)
 
-private theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : ValuationCondition G) {i j : ℕ} (hij : i ≤ j) (b : ℕ) :
+private theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j : ℕ} (hij : i ≤ j) (b : ℕ) :
     G^[i] b ≤ G^[j] b :=
   Function.monotone_iterate_of_id_le (fun n => (bStrictBound hG n).le) hij b
 

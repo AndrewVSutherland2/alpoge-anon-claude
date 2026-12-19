@@ -153,7 +153,7 @@ theorem topLeOverSpec {T : Over (Spec (.of k))} (π : Fin 2 → (T ⟶ X))
       ∀ Q : overSpec_4 e ⟶ T, ⊤ ≤ Q.left ⁻¹ᵁ V →
         c.PrimeValCondition (θ.symm (θ (Q ≫ π 0) - θ (Q ≫ π 1))).left fun i =>
           sectionValueImpl Q.left V (s i) := by
-  have rangeMeasure : ∀ (Q : overSpec_4 e ⟶ T) (j : Fin 2),
+  have argumentInProof_501 : ∀ (Q : overSpec_4 e ⟶ T) (j : Fin 2),
       ![θ (Q ≫ π 0), θ (Q ≫ π 1)] j = θ (Q ≫ π j) := fun Q j => by fin_cases j <;> rfl
   obtain ⟨p, d, p1, p2, p3Impl⟩ := ackMembershipLeCard (θ (P ≫ π 0), θ (P ≫ π 1))
   choose l l1 _ using fun j => h₁ (P ≫ π j)
@@ -168,17 +168,17 @@ theorem topLeOverSpec {T : Over (Spec (.of k))} (π : Fin 2 → (T ⟶ X))
   refine ⟨T.left.basicOpen (t i₀), fun i => Scheme.Hom.appLE (𝟙 T.left) V _ hle (t i),
     (basicOpenIffIsUnit_4 hP _).2 (Ne.isUnit fun z => hi₀ ?_), fun Q hQ => ?_⟩
   · obtain ⟨u, -, hu⟩ := ht P hP
-    simp only [rangeMeasure, hu, z, mul_zero, Pi.zero_apply]
+    simp only [argumentInProof_501, hu, z, mul_zero, Pi.zero_apply]
   · have hQ' : ⊤ ≤ Q.left ⁻¹ᵁ V := fun y hy => hle (hQ hy)
     obtain ⟨u, u0, hu⟩ := ht Q hQ'
     obtain ⟨w, hw⟩ := p3Impl (θ (Q ≫ π 0), θ (Q ≫ π 1))
-    simp only [rangeMeasure, hu] at hw
-    have finsuppStrictBound : w ≠ 0 :=
+    simp only [argumentInProof_501, hu] at hw
+    have argumentInProof_399 : w ≠ 0 :=
       fun z => mul_ne_zero u0 ((basicOpenIffIsUnit_4 hQ' _).1 hQ).ne_zero (by
       simpa [z] using congrFun hw i₀)
     have a := h₁ (θ.symm (θ (Q ≫ π 0) - θ (Q ≫ π 1)))
     rw [Equiv.apply_symm_apply] at a
-    refine a.iffChartSmulApply.2 ⟨Units.mk0 (w / u) (div_ne_zero finsuppStrictBound u0), funext fun i => ?_⟩
+    refine a.iffChartSmulApply.2 ⟨Units.mk0 (w / u) (div_ne_zero argumentInProof_399 u0), funext fun i => ?_⟩
     rw [(sectionValueIdentity_12 hQ (𝟙 _) hle _).2, Category.comp_id]
     have := congrFun hw i
     simp only [Pi.smul_apply, smul_eq_mul, Units.smul_mk0] at this ⊢

@@ -11,7 +11,7 @@ open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
 namespace ArtinLSeries.GaloisConjugateShifts.SliceRevTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ArtinLSeries.GaloisConjugateShifts
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArtinLSeries.GaloisConjugateShifts
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -26,19 +26,19 @@ theorem fieldIdentity (w₀ : PairMemDomUpperData L) {ϖ : 𝓞 L} (hgen : Inter
     (hcard : (Fintype.card (((Fin N × Fin k × Fin M) × Fin (r + 1)) × (L ≃ₐ[ℚ] L)) : ℝ) ≤ S)
     {β₀ : ℝ} (hIcoInclusion : AddMonoidAlgebraCondition ω n k f β₀ h η) (hS : S ^ 12 ≤ h) (hG : h / c₀ ≤ G)
     {q₁ m : ℕ} [NeZero q₁] [NeZero m] (hm : Classical.choose (existsNeZeroMatrix w₀ hgen hconj) ^ r * S ^ 30 ≤ m)
-    (hMLeMul : (4 : ℝ) ^ r * S ^ 30 ≤ m) (hbig : ContainsSpecialLinearImpl ω S n q₁)
+    (hMLeMul : (4 : ℝ) ^ r * S ^ 30 ≤ m) (hbig : PrimePowersLe ω S n q₁)
     (elimSym_2 : (Fintype.card w.D : ℝ) * Real.log (q₁ * m * m) ≤ S)
     {B₁ e₁ ν : ℝ} (hB₁ : 0 ≤ B₁) (he₁ : 0 ≤ e₁) (hν : 0 ≤ ν) (he : e₁ + 3 / S ≤ 1)
     (hbasisApply : B₁ + S ^ 31 + Classical.choose (aevalEqAlgebraMap w₀ hgen hconj elimNode) *
         (h / c₀ * (ν + 3 * (e₁ + 1 / S) + 2) ^ 2 + S ^ 5 * Real.log (2 * h * S ^ 5 / c₀)) + S ^ 40 ≤ G)
     (zMod_272 : ∀ P ∈ ω.S, ∀ (s : ZMod ((P : ℕ) ^ n))
       (E : ((Fin N × Fin k × Fin M) × Fin (r + 1)) × (L ≃ₐ[ℚ] L) → MixedSampleSpace → ZMod ((P : ℕ) ^ n)),
-      IsUniformLocal (fun o i => E i o) → radius (resInProof_7 w P n (fun β i => c₀ • artinLSeries (n := k) f h η r β i) (fun _ => s) E) ≤ ν)
+      IsUniformLocal (fun o i => E i o) → radius (resInProof_7 w P n (fun β i => c₀ • shiftedStepProfile (n := k) f h η r β i) (fun _ => s) E) ≤ ν)
     (hQ : w.derivationInProof.SrcCompatAevalIffTgtData ω S n (fun _ (ν : (Fin N × Fin k × Fin M) × Fin (r + 1) × w.D) =>
-      c₀ • artinLSeries (n := k) f h η r ν.1 ν.2.1) (fun _ => q₁ * m * m) B₁ e₁)
+      c₀ • shiftedStepProfile (n := k) f h η r ν.1 ν.2.1) (fun _ => q₁ * m * m) B₁ e₁)
     (τ : L ≃ₐ[ℚ] L) :
     SubmoduleExpIdentityCondition w ω S n (fun _ (ν : ((Fin N × Fin k × Fin M) × Fin (r + 1)) × (L ≃ₐ[ℚ] L)) =>
-        c₀ • artinLSeries_7 (n := k) f h η r h ν.1.1 (if ν.2 = τ then ν.1.2 else Fin.rev ν.1.2))
+        c₀ • tiltedStepProfile (n := k) f h η r h ν.1.1 (if ν.2 = τ then ν.1.2 else Fin.rev ν.1.2))
       (fun _ => q₁)
       (B₁ + S ^ 31 + Classical.choose (aevalEqAlgebraMap w₀ hgen hconj elimNode) *
         (h / c₀ * (ν + 3 * (e₁ + 1 / S) + 2) ^ 2 + S ^ 5 * Real.log (2 * h * S ^ 5 / c₀)) + S ^ 40)
@@ -76,7 +76,7 @@ theorem fieldIdentity (w₀ : PairMemDomUpperData L) {ϖ : 𝓞 L} (hgen : Inter
         _ ≤ ((P : ℕ) : ℝ) ^ n * S ^ 80 := mul_le_mul_of_nonneg_left h4 hSumMemRange
         _ ≤ q₁ := hbig P hP'
         _ ≤ q := by exact_mod_cast hlo
-  have hContainsSpecialLinearEqHP : ContainsSpecialLinearImpl ω S n (q₁ * m) := fun P hP' => le_trans (hbig P hP') (by exact_mod_cast hl1Impl)
+  have hContainsSpecialLinearEqHP : PrimePowersLe ω S n (q₁ * m) := fun P hP' => le_trans (hbig P hP') (by exact_mod_cast hl1Impl)
   have hnPImpl : ∀ P ∈ ω.S, (n : ℝ) * Real.log ((P : ℕ) : ℝ) ≤ S := by
     intro P hP'
     have hPosOfMulPosRightIdentity : (0 : ℝ) < ((P : ℕ) : ℝ) := by exact_mod_cast P.2.pos
@@ -86,14 +86,14 @@ theorem fieldIdentity (w₀ : PairMemDomUpperData L) {ϖ : 𝓞 L} (hgen : Inter
       have hq : (q₁ : ℝ) ≤ (q₁ : ℝ) * m * m := by exact_mod_cast le_trans hl1Impl hl2Impl
       have hPowEqPowPos_4 : (0 : ℝ) ≤ ((P : ℕ) : ℝ) ^ n := by positivity
       nlinarith
-    have differentiableOnEqExp : (n : ℝ) * Real.log ((P : ℕ) : ℝ) ≤ Real.log ((q₁ : ℝ) * m * m) := by
+    have argumentInProof_397 : (n : ℝ) * Real.log ((P : ℕ) : ℝ) ≤ Real.log ((q₁ : ℝ) * m * m) := by
       rw [← Real.log_pow]
       exact Real.log_le_log (by positivity) hSumMemRange
     have hLogNonneg : 0 ≤ Real.log ((q₁ : ℝ) * m * m) := by
       have := Real.log_natCast_nonneg (q₁ * m * m)
       push_cast at this
       exact this
-    exact le_trans differentiableOnEqExp (le_trans (le_mul_of_one_le_left hLogNonneg hD1) elimSym_2)
+    exact le_trans argumentInProof_397 (le_trans (le_mul_of_one_le_left hLogNonneg hD1) elimSym_2)
   have asIdealInProof_4 : ∀ P ∈ ω.S, r < (P : ℕ) := fun P hP' => (hP P hP').2
   have hHconj : (0 : ℝ) < c₀ := by exact_mod_cast hc₀
   have hMaxEqLeMaxLeft_2 : (c₀ : ℝ) ≤ 1 := by exact_mod_cast hOneBound_55
@@ -143,7 +143,7 @@ theorem fieldIdentity (w₀ : PairMemDomUpperData L) {ϖ : 𝓞 L} (hgen : Inter
       (CardEqNatCardToNNRealLeIffLeCoeTheory.addGt_109 w f h η hOneBound_55 hcard hIcoInclusion hnPImpl) hHconj_2 (by linarith) hQ v ⟨hv1, hOneIdentity_14⟩) τ
   have hHPIdentity_4 := hClosureMembership.2 w hw hreg (fun P hP' => le_trans (le_max_right _ _) (hP P hP').1) f h η hc₀ hOneBound_55 hcard asIdealInProof_4
     hIcoInclusion (q₁ := q₁) (q₂ := q₁ * m) (m := m) rfl hm hbig (toNNRealInProof_28 q₁ le_rfl (le_trans hl1Impl hl2Impl))
-    (toNNRealInProof_28 (q₁ * m) hl1Impl hl2Impl) (CardEqNatCardToNNRealLeIffLeCoeTheory.addGt_68 w.fueterPolyaConjectureStatement f h η hOneBound_55 hcard hIcoInclusion hnPImpl) hDimEqAdd hbasisApply (by positivity)
+    (toNNRealInProof_28 (q₁ * m) hl1Impl hl2Impl) (CardEqNatCardToNNRealLeIffLeCoeTheory.addGt_68 w.window_spec f h η hOneBound_55 hcard hIcoInclusion hnPImpl) hDimEqAdd hbasisApply (by positivity)
     (by linarith) hδ2 τ hPolynomialMembership
   have hExpIdentity_2 : e₁ + 1 / S + 1 / S + 1 / S = e₁ + 3 / S := by ring
   rw [← hExpIdentity_2]

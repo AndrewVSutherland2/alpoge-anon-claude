@@ -45,14 +45,14 @@ theorem zModGt_51 (v : SpecAlgebraicClosureCarrier) (P : MixedSampleSpace → (�
   have hg : ∀ {a' b' : Φ × Fin (r + 1) → ℕ} [∀ α, NeZero (a' α)] [∀ α, NeZero (b' α)],
       SubmoduleCondition_3 (fun p : (∀ α, ZMod (a' α)) × (∀ α, ZMod (b' α)) => zMod_23 p.2 (polynomialIdentityGt_2 v (lift p.1))) :=
     fun {a' b'} _ _ => zModGt_60 (a := a') (b := b') v
-  have hprodImpl : SubmoduleCondition_3 (fun natDegreeEqEval : ((∀ α, ZMod (a α)) × (∀ α, ZMod (b α))) × ((∀ α, ZMod (c α)) × (∀ α, ZMod (d α))) =>
-      (zMod_23 natDegreeEqEval.1.2 (polynomialIdentityGt_2 v (lift natDegreeEqEval.1.1)), zMod_23 natDegreeEqEval.2.2 (polynomialIdentityGt_2 v (lift natDegreeEqEval.2.1)))) := by
+  have hprodImpl : SubmoduleCondition_3 (fun argumentInProof_493 : ((∀ α, ZMod (a α)) × (∀ α, ZMod (b α))) × ((∀ α, ZMod (c α)) × (∀ α, ZMod (d α))) =>
+      (zMod_23 argumentInProof_493.1.2 (polynomialIdentityGt_2 v (lift argumentInProof_493.1.1)), zMod_23 argumentInProof_493.2.2 (polynomialIdentityGt_2 v (lift argumentInProof_493.2.1)))) := by
     rintro ⟨x, y⟩
-    have e : {natDegreeEqEval : ((∀ α, ZMod (a α)) × (∀ α, ZMod (b α))) × ((∀ α, ZMod (c α)) × (∀ α, ZMod (d α))) //
-        (zMod_23 natDegreeEqEval.1.2 (polynomialIdentityGt_2 v (lift natDegreeEqEval.1.1)), zMod_23 natDegreeEqEval.2.2 (polynomialIdentityGt_2 v (lift natDegreeEqEval.2.1))) = (x, y)} ≃
+    have e : {argumentInProof_493 : ((∀ α, ZMod (a α)) × (∀ α, ZMod (b α))) × ((∀ α, ZMod (c α)) × (∀ α, ZMod (d α))) //
+        (zMod_23 argumentInProof_493.1.2 (polynomialIdentityGt_2 v (lift argumentInProof_493.1.1)), zMod_23 argumentInProof_493.2.2 (polynomialIdentityGt_2 v (lift argumentInProof_493.2.1))) = (x, y)} ≃
         {p : (∀ α, ZMod (a α)) × (∀ α, ZMod (b α)) // zMod_23 p.2 (polynomialIdentityGt_2 v (lift p.1)) = x} ×
         {p : (∀ α, ZMod (c α)) × (∀ α, ZMod (d α)) // zMod_23 p.2 (polynomialIdentityGt_2 v (lift p.1)) = y} :=
-      { toFun := fun natDegreeEqEval => (⟨natDegreeEqEval.1.1, congrArg Prod.fst natDegreeEqEval.2⟩, ⟨natDegreeEqEval.1.2, congrArg Prod.snd natDegreeEqEval.2⟩)
+      { toFun := fun argumentInProof_493 => (⟨argumentInProof_493.1.1, congrArg Prod.fst argumentInProof_493.2⟩, ⟨argumentInProof_493.1.2, congrArg Prod.snd argumentInProof_493.2⟩)
         invFun := fun st => ⟨(st.1.1, st.2.1), Prod.ext st.1.2 st.2.2⟩
         left_inv := fun _ => rfl
         right_inv := fun _ => rfl }

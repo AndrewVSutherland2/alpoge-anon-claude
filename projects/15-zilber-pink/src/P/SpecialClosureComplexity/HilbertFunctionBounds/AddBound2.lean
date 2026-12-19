@@ -46,11 +46,11 @@ theorem mvPolynomialEqZero {K : Type} [Field K] {p : K[X]} (p0 : p ≠ 0) (m : �
   refine ⟨fun ⟨c, c0, w, h⟩ => ⟨Sum.elim c fun i => (-w).coeff i, fun z => c0 (funext fun i => congrFun z (.inl i)), ?_⟩,
     fun ⟨c, c0, h⟩ => ⟨c ∘ .inl, fun z => c0 ?_, (dvd_mul_left p _).neg_right.trans (eq_neg_of_add_eq_zero_left h).symm.dvd⟩⟩
   · have d : (-w).natDegree < m + 1 := by
-      rcases eq_or_ne w 0 with rfl | finsuppStrictBound
+      rcases eq_or_ne w 0 with rfl | argumentInProof_399
       · simp
       have : (p * w).natDegree ≤ m + p.natDegree := h ▸ natDegree_sum_le_of_forall_le _ _ fun i _ => (natDegree_smul_le _ _).trans
         (natDegree_mul_le.trans (add_le_add ((natDegree_X_pow_le _).trans i.is_le) ((natDegree_derivative_le p).trans (Nat.sub_le _ _))))
-      rw [natDegree_mul p0 finsuppStrictBound] at this
+      rw [natDegree_mul p0 argumentInProof_399] at this
       rw [natDegree_neg]; omega
     have := as_sum_range_C_mul_X_pow' _ d
     rw [Finset.sum_range] at this

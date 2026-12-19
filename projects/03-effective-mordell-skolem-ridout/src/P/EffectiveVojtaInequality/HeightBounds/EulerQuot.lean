@@ -13,7 +13,7 @@ namespace NumberFieldOrderReductionCondition_2
 
 open Arithmetic.V.EffectiveForm.HeightBounds.SystemLeadCondition_5
 
-theorem powLeAdd_28 {G : ℕ → ℕ} (hG : ValuationCondition G) (n d : ℕ) : 4 * (n + 1) ^ 2 + d ≤ G (n + d) :=
+theorem powLeAdd_28 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (n d : ℕ) : 4 * (n + 1) ^ 2 + d ≤ G (n + d) :=
   (by nlinarith [Nat.zero_le n, Nat.zero_le d] : 4 * (n + 1) ^ 2 + d ≤ 4 * (n + d + 1) ^ 2).trans ((powBoundInProof_225 (n + d)).trans (hG.2 (n + d)))
 
 theorem powLeAdd_16 {G G' : ℕ → ℕ} (hG : Lift G G') (n d : ℕ) : G (G (4 * (n + 1) ^ 2 + d)) ≤ G' (n + d) :=

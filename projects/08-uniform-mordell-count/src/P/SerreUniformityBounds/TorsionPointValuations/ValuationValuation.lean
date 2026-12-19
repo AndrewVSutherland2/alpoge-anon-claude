@@ -128,7 +128,7 @@ private lemma powIdentity_292 {W : WeierstrassCurve K} {x y : K} (h : W.toAffine
 
 private lemma mulLtOne_13 (W : WeierstrassCurve K) (hv2Impl : v 2 = 1)
     (hOneIdentity_14 : v 3 = 1) (hD : v W.Δ ≠ 0) (hc₄ : corollariesInProof_346 v (v W.Δ) 4 W.c₄ ≤ 1)
-    (hValueNeZero_19 : corollariesInProof_346 v (v W.Δ) 6 W.c₆ ≤ 1) {X Y : K}
+    (argumentInProof_432 : corollariesInProof_346 v (v W.Δ) 6 W.c₆ ≤ 1) {X Y : K}
     (hXY : 432 * Y ^ 2 = X ^ 3 - 3 * W.c₄ * X - 2 * W.c₆) (hX : corollariesInProof_346 v (v W.Δ) 2 X ≤ 1)
     (hY : corollariesInProof_346 v (v W.Δ) 3 Y < 1) : ¬corollariesInProof_346 v (v W.Δ) 4 (X * X - W.c₄) < 1 := by
   intro hg
@@ -148,7 +148,7 @@ private lemma mulLtOne_13 (W : WeierstrassCurve K) (hv2Impl : v 2 = 1)
       (W.c₄ * (X * X) - W.c₆ * X - 2 * (W.c₄ * W.c₄)) ≤ 1 := by
     refine subLeOne_5 v _ (subLeOne_5 v _ ?_ ?_) ?_
     · exact addLeOne_9 v _ (k := 4) (l := 4) hc₄ (addLeOne_9 v _ hX hX)
-    · exact addLeOne_9 v _ (k := 6) (l := 2) hValueNeZero_19 hX
+    · exact addLeOne_9 v _ (k := 6) (l := 2) argumentInProof_432 hX
     · rw [mulIdentity_1571 v _ 8 h2]
       exact addLeOne_9 v _ (k := 4) (l := 4) hc₄ hc₄
   have hA : corollariesInProof_346 v (v W.Δ) 12 ((X * X - W.c₄) *
@@ -158,7 +158,7 @@ private lemma mulLtOne_13 (W : WeierstrassCurve K) (hv2Impl : v 2 = 1)
     rw [mulIdentity_1571 v _ 12 hLogIdentity_47]
     refine addLtOne_3 v _ (k := 6) (l := 6)
       (addLtOne_3 v _ (k := 3) (l := 3) hY hY.le) ?_
-    exact subLeOne_5 v _ (addLeOne_9 v _ (k := 4) (l := 2) hc₄ hX) hValueNeZero_19
+    exact subLeOne_5 v _ (addLeOne_9 v _ (k := 4) (l := 2) hc₄ hX) argumentInProof_432
   have hC := subLtOne_10 v _ hA hB
   rw [← hidImpl, mulIdentity_1571 v _ 12 hLogIdentity_117, oneIdentity_461 v _ hD rfl] at hC
   exact lt_irrefl _ hC
@@ -171,7 +171,7 @@ variable {K Γ : Type*} [Field K] [LinearOrderedCommGroupWithZero Γ] (v : Valua
 
 private lemma oneStrictBound_71 (W : WeierstrassCurve K) (hv2Impl : v 2 = 1) (hOneIdentity_14 : v 3 = 1)
     (hD : v W.Δ ≠ 0) (hc₄ : corollariesInProof_346 v (v W.Δ) 4 W.c₄ ≤ 1)
-    (hValueNeZero_19 : corollariesInProof_346 v (v W.Δ) 6 W.c₆ ≤ 1) {X Y Λ : K}
+    (argumentInProof_432 : corollariesInProof_346 v (v W.Δ) 6 W.c₆ ≤ 1) {X Y Λ : K}
     (hXY : 432 * Y ^ 2 = X ^ 3 - 3 * W.c₄ * X - 2 * W.c₆) (hX : corollariesInProof_346 v (v W.Δ) 2 X ≤ 1)
     (hY : corollariesInProof_346 v (v W.Δ) 3 Y < 1) (hΛ : X * X - W.c₄ = 24 * Y * Λ) :
     1 < corollariesInProof_346 v (v W.Δ) 1 Λ := by
@@ -180,12 +180,12 @@ private lemma oneStrictBound_71 (W : WeierstrassCurve K) (hv2Impl : v 2 = 1) (hO
     norm_num at this
     exact this
   exact oneStrictBound_105 v _ (k := 3) (l := 1) hΛ
-    (mulLtOne_13 v W hv2Impl hOneIdentity_14 hD hc₄ hValueNeZero_19 hXY hX hY)
+    (mulLtOne_13 v W hv2Impl hOneIdentity_14 hD hc₄ argumentInProof_432 hXY hX hY)
     (by rw [mulIdentity_1571 v _ 3 zModCastHom_3]; exact hY)
 
 private lemma oneLtCorollaries (W : WeierstrassCurve K) (hv2Impl : v 2 = 1) (hOneIdentity_14 : v 3 = 1)
     (hD : v W.Δ ≠ 0) (hc₄ : corollariesInProof_346 v (v W.Δ) 4 W.c₄ ≤ 1)
-    (hValueNeZero_19 : corollariesInProof_346 v (v W.Δ) 6 W.c₆ ≤ 1) {X₁ Y₁ X₂ Y₂ Λ : K}
+    (argumentInProof_432 : corollariesInProof_346 v (v W.Δ) 6 W.c₆ ≤ 1) {X₁ Y₁ X₂ Y₂ Λ : K}
     (hPowIdentity_30 : 432 * Y₁ ^ 2 = X₁ ^ 3 - 3 * W.c₄ * X₁ - 2 * W.c₆)
     (xInProof_14 : 432 * Y₂ ^ 2 = X₂ ^ 3 - 3 * W.c₄ * X₂ - 2 * W.c₆)
     (hX₁ : corollariesInProof_346 v (v W.Δ) 2 X₁ ≤ 1) (hX₂ : corollariesInProof_346 v (v W.Δ) 2 X₂ ≤ 1)
@@ -208,7 +208,7 @@ private lemma oneLtCorollaries (W : WeierstrassCurve K) (hv2Impl : v 2 = 1) (hOn
         3 * (X₁ * X₁ - W.c₄) + (X₂ - X₁) * (X₂ + 2 * X₁) := by ring
     have hA : ¬corollariesInProof_346 v (v W.Δ) 4 (3 * (X₁ * X₁ - W.c₄)) < 1 := by
       rw [mulIdentity_1571 v _ 4 hOneIdentity_14]
-      exact mulLtOne_13 v W hv2Impl hOneIdentity_14 hD hc₄ hValueNeZero_19 hPowIdentity_30 hX₁ hCoeffMemExpBound_2
+      exact mulLtOne_13 v W hv2Impl hOneIdentity_14 hD hc₄ argumentInProof_432 hPowIdentity_30 hX₁ hCoeffMemExpBound_2
     have hB : corollariesInProof_346 v (v W.Δ) 4 ((X₂ - X₁) * (X₂ + 2 * X₁)) < 1 := by
       refine addLtOne_3 v _ (k := 2) (l := 2) ?_ ?_
       · rw [← neg_sub, valuationMapNegEq_12]
@@ -236,7 +236,7 @@ variable {K Γ : Type*} [Field K] [DecidableEq K] [LinearOrderedCommGroupWithZer
 
 private lemma oneLtToAffine (W : WeierstrassCurve K) (hv2Impl : v 2 = 1) (hOneIdentity_14 : v 3 = 1)
     (hD : v W.Δ ≠ 0) (hc₄ : corollariesInProof_346 v (v W.Δ) 4 W.c₄ ≤ 1)
-    (hValueNeZero_19 : corollariesInProof_346 v (v W.Δ) 6 W.c₆ ≤ 1) {x₁ y₁ x₂ y₂ : K}
+    (argumentInProof_432 : corollariesInProof_346 v (v W.Δ) 6 W.c₆ ≤ 1) {x₁ y₁ x₂ y₂ : K}
     (h₁ : W.toAffine.Equation x₁ y₁) (h₂ : W.toAffine.Equation x₂ y₂)
     (hX₁ : corollariesInProof_346 v (v W.Δ) 2 (12 * x₁ + W.b₂) ≤ 1)
     (hX₂ : corollariesInProof_346 v (v W.Δ) 2 (12 * x₂ + W.b₂) ≤ 1)
@@ -286,7 +286,7 @@ private lemma oneLtToAffine (W : WeierstrassCurve K) (hv2Impl : v 2 = 1) (hOneId
       exact div_mul_cancel₀ _ hden
     generalize W.toAffine.slope x₁ x₂ y₁ (W.toAffine.negY x₂ y₂) = ℓ at hℓ ⊢
     simp only [Affine.negY] at hℓ hy'
-    refine oneStrictBound_71 v W hv2Impl hOneIdentity_14 hD hc₄ hValueNeZero_19 hS₁ hX₁ ?_ ?_
+    refine oneStrictBound_71 v W hv2Impl hOneIdentity_14 hD hc₄ argumentInProof_432 hS₁ hX₁ ?_ ?_
     · have hOneIdentity_12 : 2 * (y₁ - y₂) + W.a₁ * (x₁ - x₂) = 2 * (2 * y₁ + W.a₁ * x₁ + W.a₃) := by
         linear_combination (-2) * hy' - W.a₁ * hx
       rw [hOneIdentity_12, mulIdentity_1571 v _ 3 hv2Impl] at hY
@@ -306,7 +306,7 @@ private lemma oneLtToAffine (W : WeierstrassCurve K) (hv2Impl : v 2 = 1) (hOneId
     have hDerivativeIdentity_3 : 12 * x₁ + W.b₂ - (12 * x₂ + W.b₂) = 12 * (x₁ - x₂) := by ring
     have differentiableOnBall_3 : 2 * y₁ + W.a₁ * x₁ + W.a₃ - (2 * y₂ + W.a₁ * x₂ + W.a₃) =
         2 * (y₁ - y₂) + W.a₁ * (x₁ - x₂) := by ring
-    refine oneLtCorollaries v W hv2Impl hOneIdentity_14 hD hc₄ hValueNeZero_19 hS₁ hS₂ hX₁ hX₂ (by rwa [hDerivativeIdentity_3])
+    refine oneLtCorollaries v W hv2Impl hOneIdentity_14 hD hc₄ argumentInProof_432 hS₁ hS₂ hX₁ hX₂ (by rwa [hDerivativeIdentity_3])
       (by rwa [differentiableOnBall_3]) hne' ?_
     linear_combination (-24) * hℓ
 

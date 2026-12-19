@@ -69,7 +69,7 @@ theorem leRflCast : SubmoduleMatrixCondition_23 := by
   simp [Φ, Matrix.mulVec, dotProduct]
 
 private lemma expBound_176 {σ : Type} [Fintype σ] {n : ℕ} {J t : ℝ} {z : σ → ℝ}
-    (hJImpl : 20 ≤ J) (differentiableOnEqExp : Real.log J ≤ t) (ht : 11 * (n : ℝ) + 20 ≤ t) (hz : ∀ α, t ^ 2 ≤ z α)
+    (hJImpl : 20 ≤ J) (argumentInProof_397 : Real.log J ≤ t) (ht : 11 * (n : ℝ) + 20 ≤ t) (hz : ∀ α, t ^ 2 ≤ z α)
     (hcard : (Fintype.card σ : ℝ) ≤ J) :
     ∑ α, 2 * Real.exp (n * (11 * t) - z α) ≤ J⁻¹ := by
   have hJ0Impl : 0 < J := by linarith
@@ -79,7 +79,7 @@ private lemma expBound_176 {σ : Type} [Fintype σ] {n : ℕ} {J t : ℝ} {z : �
     gcongr
     rw [Real.log_pow]
     push_cast
-    nlinarith [hz α, mul_nonneg (hLogIdentity_9.trans differentiableOnEqExp) (by linarith : (0 : ℝ) ≤ t - 11 * n - 20)]
+    nlinarith [hz α, mul_nonneg (hLogIdentity_9.trans argumentInProof_397) (by linarith : (0 : ℝ) ≤ t - 11 * n - 20)]
   calc ∑ α, 2 * Real.exp (n * (11 * t) - z α)
       ≤ Fintype.card σ * (2 * (J ^ 3)⁻¹) := by
         have h := Finset.sum_le_card_nsmul Finset.univ _ _ fun α _ => htermImpl α

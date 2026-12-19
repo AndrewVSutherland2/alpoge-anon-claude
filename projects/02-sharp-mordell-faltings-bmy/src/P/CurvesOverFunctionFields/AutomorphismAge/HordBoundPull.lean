@@ -24,7 +24,7 @@ theorem valuationIdentityIdentity_98 (hC : CardInjectiveSupportMonomialPrimes) (
     · exact P.valuationIdentityIdentity_9 hC ha (by omega)
 
 theorem mulEqDiagonal_2 (hC : CardInjectiveSupportMonomialPrimes) (toBlocksInProof_3 : ClosedAppSubAppData) (X : Frame L K) (φ : K ≃ₐ[L] K) (P : PlaceImpl L K)
-    (h : arithmeticActionImpl φ P = P) (c : L) (v : K) (hvImpl : v ≠ 0) (hT : pull X φ v = c • v) :
+    (h : mapPlace φ P = P) (c : L) (v : K) (hvImpl : v ≠ 0) (hT : pull X φ v = c • v) :
     c = aevalIdentity_12 φ P ^ (P.valuationIdentity v + 2 * X.K P + 2) := by
   obtain ⟨-, -, hA⟩ := toBlocksInProof_3 L K X
   have := ((hA φ φ).2.2.2.2.2.2 P h).2.1 v hvImpl

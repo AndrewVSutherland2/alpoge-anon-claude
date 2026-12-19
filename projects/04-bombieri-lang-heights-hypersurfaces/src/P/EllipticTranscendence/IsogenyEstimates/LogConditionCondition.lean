@@ -1,5 +1,5 @@
 import Mathlib
-import P.EllipticTranscendence.IsogenyEstimates.AffineHeight
+import P.EllipticTranscendence.IsogenyEstimates.AbsoluteLogHeight
 import P.EllipticTranscendence.IsogenyEstimates.NumberFieldWeierstrassCurveCondition
 import P.EllipticTranscendence.IsogenyEstimates.RatFuncDenom
 import P.EllipticTranscendence.IsogenyEstimates.PeriodPairIsElliptic
@@ -23,14 +23,14 @@ def NumberFieldWeierstrassCurveCondition_99 : Prop :=
 
 def CharZeroAffineHeightCondition_2 : Prop :=
   ∀ (F E : Type) [Field F] [CharZero F] [Field E] [CharZero E] (φ : F →+* E) (x : F),
-    affineHeightImpl (φ x) = affineHeightImpl x
+    absoluteLogHeight (φ x) = absoluteLogHeight x
 
 def NumberFieldPolynomialCondition_16 : Prop :=
   ∀ (l : ℂ) (Λ : PeriodPairMatrixPrimData l) (K1 : Type) [Field K1] [NumberField K1] (ι : K1 →+* ℂ) (l1 : K1)
     (r : Fin 3 → K1), ι l1 = l →
     Λ.traceEqZero 2 = ∏ i : Fin 3, (Polynomial.X - Polynomial.C (ι (r i))) →
       Height.logHeight (periodPair l1 r) / (Module.finrank ℚ K1 : ℝ) ≤
-        3 * affineHeightImpl l1 + 13 * Real.log (Λ.N : ℝ) + 143 / 10
+        3 * absoluteLogHeight l1 + 13 * Real.log (Λ.N : ℝ) + 143 / 10
 
 def HceilCondition : Prop := NumberFieldPolynomialCondition_2 → ValuationConditionDifferentiableOn → U.NumberFieldWeierstrassCurveCondition_18 → NumberFieldWeierstrassCurveCondition_99 → CharZeroAffineHeightCondition_2 → NumberFieldPolynomialCondition_16 → NumberFieldWeierstrassCurveCondition_107
 
@@ -40,8 +40,8 @@ def LogConditionCondition_13 : Prop :=
   NumberFieldPolynomialCondition_2 → ValuationConditionDifferentiableOn → U.NumberFieldWeierstrassCurveCondition_18 → NumberFieldWeierstrassCurveCondition_99 → CharZeroAffineHeightCondition_2 → NumberFieldPolynomialCondition_16 → MatrixTranslateIsSymmPhaseCases → NumberFieldWeierstrassCurveCondition_17 → LogCondition_24 → IsEllipticCondition
 
 open IntermediateField in
-theorem affineHeightNonneg_3 {F : Type} [Field F] [CharZero F] (x : F) : 0 ≤ affineHeightImpl x := by
-  unfold affineHeightImpl NumberField.absLogHeight₁ NumberField.absMulHeight₁
+theorem affineHeightNonneg_3 {F : Type} [Field F] [CharZero F] (x : F) : 0 ≤ absoluteLogHeight x := by
+  unfold absoluteLogHeight NumberField.absLogHeight₁ NumberField.absMulHeight₁
   split_ifs with hx
   · have : FiniteDimensional ℚ ℚ⟮x⟯ := adjoin.finiteDimensional hx
     have : NumberField ℚ⟮x⟯ := {}
@@ -58,9 +58,9 @@ theorem eqZeroOrPosZeroLe_4 : HceilCondition := by
   rcases Nat.eq_zero_or_pos N with hN | hN
   · subst hN; exact Nat.zero_le _
   obtain ⟨ι, Λ, hMulEqMulNonneg_10, K1, _, _, complexInProof_18, l1, r, hl1Impl, hg, hd1Impl⟩ := hOneEqBy K W N l hValueNeZero_21 hst hN
-  have hHiLeMul : affineHeightImpl l1 = affineHeightImpl l := by
+  have hHiLeMul : absoluteLogHeight l1 = absoluteLogHeight l := by
     rw [← hAffineHeightIdentity_2 K1 ℂ complexInProof_18 l1, hl1Impl, hAffineHeightIdentity_2 _ ℂ ι l]
-  have hnn : 0 ≤ affineHeightImpl l := affineHeightNonneg_3 l
+  have hnn : 0 ≤ absoluteLogHeight l := affineHeightNonneg_3 l
   have hd : 1 ≤ Module.finrank ℚ K := Module.finrank_pos
   have hdR : (1 : ℝ) ≤ (Module.finrank ℚ K : ℝ) := by exact_mod_cast hd
   have hFinrankIdentity_9 : (Module.finrank ℚ K1 : ℝ) ≤ 36 * (Module.finrank ℚ K : ℝ) := by exact_mod_cast hd1Impl
@@ -69,13 +69,13 @@ theorem eqZeroOrPosZeroLe_4 : HceilCondition := by
   have hLogIdentity_127 : Real.log (6 * (N : ℝ)) = Real.log 6 + Real.log (N : ℝ) :=
     Real.log_mul (by norm_num) (by positivity)
   have h6Impl := logStrictBound_3
-  have hH : 26 ≤ 3 * affineHeightImpl l + 26 * Real.log (6 * (N : ℝ)) := by
+  have hH : 26 ≤ 3 * absoluteLogHeight l + 26 * Real.log (6 * (N : ℝ)) := by
     rw [hLogIdentity_127]; nlinarith
-  have hceil : 36000 * (Module.finrank ℚ K : ℝ) * (3 * affineHeightImpl l + 26 * Real.log (6 * (N : ℝ))) ≤
-      (logInProof_39 (Module.finrank ℚ K) (affineHeightImpl l) N : ℝ) := Nat.le_ceil _
-  have listHeightLog : canonicalHeights_2 l1 Λ.N = 3 * affineHeightImpl l + 26 * Real.log (6 * (N : ℝ)) := by
+  have hceil : 36000 * (Module.finrank ℚ K : ℝ) * (3 * absoluteLogHeight l + 26 * Real.log (6 * (N : ℝ))) ≤
+      (logInProof_39 (Module.finrank ℚ K) (absoluteLogHeight l) N : ℝ) := Nat.le_ceil _
+  have listHeightLog : canonicalHeights_2 l1 Λ.N = 3 * absoluteLogHeight l + 26 * Real.log (6 * (N : ℝ)) := by
     rw [canonicalHeights_2, hHiLeMul, hMulEqMulNonneg_10]
-  generalize hℓ : logInProof_39 (Module.finrank ℚ K) (affineHeightImpl l) N = ℓ at hceil ⊢
+  generalize hℓ : logInProof_39 (Module.finrank ℚ K) (absoluteLogHeight l) N = ℓ at hceil ⊢
   have hHceil : (46000 : ℝ) ≤ (ℓ : ℝ) := by nlinarith
   have hLe_16 : 46000 ≤ ℓ := by exact_mod_cast hHceil
   have hPowEqLeTrans_2 : 1000 * (Module.finrank ℚ K1 : ℝ) * canonicalHeights_2 l1 Λ.N ≤ ℓ := by

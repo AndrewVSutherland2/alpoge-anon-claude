@@ -2,7 +2,7 @@ module
 
 public import P.GaussianGeometryEstimates.Ultralimits.FinBound
 public import P.GaussianGeometryEstimates.Ultralimits.Isomorphic
-import P.Framework.ArakelovDegreeBounds.FiltrationHeights.MeasureLeScalarColumnImage
+import P.Framework.ArakelovDegreeBounds.FiltrationHeights.LocalBoxSumDefectBound
 import P.Framework.GaussianModels.StepRankIntegrals.TendstoGtAtTop
 import P.GaussianGeometryEstimates.Ultralimits.LamIdentity
 import P.Framework.PointHyperplaneModels.EmbeddingsAndLimits.IsClosed
@@ -33,7 +33,7 @@ private theorem redBound_4 (P : Nat.Primes) {U U' : S.A.M.Sub Unit} (h : S.A.IsS
   obtain ⟨le, index⟩ := S.A.map_red_le_and_rel_le P (Matrix.fromCols (1 : Matrix Unit Unit ℤ) 1) (ArithmeticGaussianGeometry.directSumSubspace U U')
   have bound := ENNReal.toReal_mono fin index
   rw [FiniteMassSubmoduleSystem.relEqSub le, ← ArithmeticGaussianGeometry.toRealIdentity, ← ArithmeticGaussianGeometry.matrixIdentity_86] at bound
-  simpa only [ArithmeticGaussianGeometry.directSumSubspace, cast, S.A.red_directSum, SubmoduleSystem.Sub.directSumSubmodulesIdentity, SubmoduleSystem.Sub.matrixEqS, FiniteMassSubmoduleSystem.subCardEq] using bound
+  simpa only [ArithmeticGaussianGeometry.directSumSubspace, cast, S.A.red_directSum, SubmoduleSystem.Sub.directSumIdentity, SubmoduleSystem.Sub.matrixEqS, FiniteMassSubmoduleSystem.subCardEq] using bound
 
 theorem redBound_8 (P : Nat.Primes) {U U' : S.A.M.Sub Unit} (h : S.A.IsStepGenerated U) (h' : S.A.IsStepGenerated U') :
     rankDistance (S.A.red P (U ⊔ U')) (S.A.red P U ⊔ S.A.red P U') ≤ S.A.localJoinDefect P U U' ∧
@@ -184,7 +184,7 @@ theorem KillingFormToSubmoduleCondition.stepGt_5 (h : S.KillingFormToSubmoduleCo
   refine Tendsto.add (tendsto_order.2 ⟨fun ε hε => .of_forall fun _ => hε.trans_le (relNonneg _ _), fun ε hε => ?_⟩)
     (tendsto_order.2 ⟨fun ε hε => .of_forall fun _ => hε.trans_le (relNonneg _ _), fun ε hε => ?_⟩)
   ·
-    obtain ⟨γ, isOpenMemTarget, lt⟩ := (((hc.eventually (lt_mem_nhds (sub_lt_self _ hε))).filter_mono
+    obtain ⟨γ, argumentInProof_479, lt⟩ := (((hc.eventually (lt_mem_nhds (sub_lt_self _ hε))).filter_mono
       nhdsWithin_le_nhds).and (self_mem_nhdsWithin (s := Set.Ioi β))).exists
     have small : rel (S.idealInclusion T) (S.idealInclusion (S.matrixAckMembership ((S.supIdentity x).step γ))) < ε := by
       rw [e, S.idealInclusionEqT, drop (le_of_lt lt)]
@@ -192,7 +192,7 @@ theorem KillingFormToSubmoduleCondition.stepGt_5 (h : S.KillingFormToSubmoduleCo
     filter_upwards [relStrictBound small (h.tendstoGtRel_13 hb lt (S.idealInclusionEqT _).le)] with p hp
     exact (relBound_2 _ _ _).trans_lt hp
   ·
-    obtain ⟨γ, isOpenMemTarget, lt⟩ := (((hc.eventually (gt_mem_nhds (lt_add_of_pos_right _ hε))).filter_mono
+    obtain ⟨γ, argumentInProof_479, lt⟩ := (((hc.eventually (gt_mem_nhds (lt_add_of_pos_right _ hε))).filter_mono
       nhdsWithin_le_nhds).and (self_mem_nhdsWithin (s := Set.Iio β))).exists
     have small : rel (S.idealInclusion (S.matrixAckMembership ((S.supIdentity x).step γ))) (S.idealInclusion T) < ε := by
       rw [e, S.idealInclusionEqT, drop (le_of_lt lt)]

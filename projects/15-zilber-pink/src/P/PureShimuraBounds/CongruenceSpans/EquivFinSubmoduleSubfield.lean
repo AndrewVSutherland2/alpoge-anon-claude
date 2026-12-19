@@ -46,11 +46,11 @@ theorem existsReplaceContainsSpecialLinear {ℱ : ℕ → ℕ} (epImpl : GaloisA
   · have := neg_mem (sumMemUnivMem (a N U c) inlInProof i)
     rwa [sub_mulVec, ← mulVec_mulVec, ← mulVec_mulVec, z, mulVec_zero, zero_sub, Pi.neg_apply, neg_neg, ← sub_sub_cancel (subringMonomial (torsionPoints_4 U) *ᵥ x)
       (_ *ᵥ _)] at this
-theorem equivFinSubmoduleSubfield {ℱ : ℕ → ℕ} {S : EvenAevalIdentityValuationData} (equivFinInProof : PureShimuraBounds.submoduleCompletion ℱ) (epImpl : GaloisActionOnPoints.IsAlgebraicSubringCondition_2) (tendstoGtAtTop_2 : AdelicGaloisAction.ExpSymSubgroupCondition) (valuationLtOne : FinrankValuationConditionCondition) (en : PureShimuraBounds.M.IsAlgebraicSubringCondition_2 ℱ) (logLeNatAbs : PureShimuraBounds.M.SubmoduleCompletionCoprimeCondition ℱ S) : PureShimuraBounds.M.ExpSymCoprimeCondition (PureShimuraBounds.casesZero ℱ) S := fun D C M T o m R z₀ => by
+theorem equivFinSubmoduleSubfield {ℱ : ℕ → ℕ} {S : EvenAevalIdentityValuationData} (equivFinInProof : PureShimuraBounds.submoduleCompletion ℱ) (epImpl : GaloisActionOnPoints.IsAlgebraicSubringCondition_2) (tendstoGtAtTop_2 : AdelicGaloisAction.ExpSymSubgroupCondition) (valuationLtOne : FinrankValuationConditionCondition) (en : PureShimuraBounds.M.IsAlgebraicSubringCondition_2 ℱ) (argumentInProof_481 : PureShimuraBounds.M.SubmoduleCompletionCoprimeCondition ℱ S) : PureShimuraBounds.M.ExpSymCoprimeCondition (PureShimuraBounds.casesZero ℱ) S := fun D C M T o m R z₀ => by
   obtain ⟨M0, M3Impl, is, _, _⟩ := z₀.toLexIdentity
   have := equivFinInProof.subMemSubmodule z₀.sd.1
-  refine PureShimuraBounds.M.impOnePos (PureShimuraBounds.M.maxGt_3 (existsReplaceContainsSpecialLinear epImpl en z₀.sd) (logLeNatAbs D C M T o m R z₀).2.1) fun p V hp _ ⟨cm, logLeNatAbs⟩ lt σ y y' u Ψ N j A k _ a cN l => ?_
-  obtain ⟨A', l', submoduleSubfield_3, -⟩ := logLeNatAbs lt N j cN
+  refine PureShimuraBounds.M.impOnePos (PureShimuraBounds.M.maxGt_3 (existsReplaceContainsSpecialLinear epImpl en z₀.sd) (argumentInProof_481 D C M T o m R z₀).2.1) fun p V hp _ ⟨cm, argumentInProof_481⟩ lt σ y y' u Ψ N j A k _ a cN l => ?_
+  obtain ⟨A', l', submoduleSubfield_3, -⟩ := argumentInProof_481 lt N j cN
   obtain rfl : A = A' := Subgroup.ext fun g => (l g).trans (l' g).symm
   obtain ⟨u', wf, k', -⟩ := (matrixEqZero_4 D (linExpSym C) σ y y' u k).1
   have inlInr_2 := Nat.mul_pos (Nat.pos_of_ne_zero fun z : N = 0 => hp.ne_one (by simpa [z] using cN)) (pow_pos hp.pos j)

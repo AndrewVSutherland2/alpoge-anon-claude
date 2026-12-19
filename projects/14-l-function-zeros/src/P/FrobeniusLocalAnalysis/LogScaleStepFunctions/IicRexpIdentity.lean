@@ -63,7 +63,7 @@ theorem iicRexpIdentity (sh : G → ℕ → ℝ) (K₀ : ℕ) {η' l U Z : ℝ} 
     refine Finset.sum_congr rfl fun p _ => Finset.sum_congr rfl fun j _ => ?_
     rw [hT]
   rw [hL, hR]
-  have differentiableOnEqExp : ∀ p : ℕ, p.Prime → 0 < Real.log p := fun p hp =>
+  have argumentInProof_397 : ∀ p : ℕ, p.Prime → 0 < Real.log p := fun p hp =>
     Real.log_pos (by exact_mod_cast hp.one_lt)
   have hAsub : (Finset.Iic ⌊Real.exp l⌋₊).filter (fun p => p.Prime ∧ K₀ < p) ⊆
       (Finset.Iic ⌊Z⌋₊).filter (fun p => p.Prime ∧ K₀ < p) := by
@@ -82,13 +82,13 @@ theorem iicRexpIdentity (sh : G → ℕ → ℝ) (K₀ : ℕ) {η' l U Z : ℝ} 
     have hlpImpl : l < Real.log p := (Real.lt_log_iff_exp_lt (by linarith [Real.exp_pos l])).mpr hexpImpl
     refine Finset.sum_eq_zero fun j hj => submoduleMatrix_216 p j ?_
     have hj1 : (1 : ℝ) ≤ j := by exact_mod_cast (Finset.mem_Icc.mp hj).1
-    nlinarith [differentiableOnEqExp p hp.2.1]
+    nlinarith [argumentInProof_397 p hp.2.1]
   have hIicFilter : ∀ p ∈ (Finset.Iic ⌊Z⌋₊).filter (fun p => p.Prime ∧ K₀ < p),
       Finset.Icc 1 ⌊l / Real.log p⌋₊ ⊆ (Finset.Icc 1 ⌊Z⌋₊).filter (fun j => (p : ℝ) ^ j ≤ Z) := by
     intro p hp j hj
     simp only [Finset.mem_filter, Finset.mem_Iic] at hp
     have hpr := hp.2.1
-    have hlpImpl := differentiableOnEqExp p hpr
+    have hlpImpl := argumentInProof_397 p hpr
     rw [Finset.mem_Icc] at hj
     have hjl : (j : ℝ) ≤ l / Real.log p :=
       (Nat.cast_le.mpr hj.2).trans (Nat.floor_le (div_nonneg hl hlpImpl.le))
@@ -110,7 +110,7 @@ theorem iicRexpIdentity (sh : G → ℕ → ℝ) (K₀ : ℕ) {η' l U Z : ℝ} 
       j ∉ Finset.Icc 1 ⌊l / Real.log p⌋₊ → T p j = 0 := by
     intro p hp j hj hj'
     simp only [Finset.mem_filter, Finset.mem_Iic] at hp
-    have hlpImpl := differentiableOnEqExp p hp.2.1
+    have hlpImpl := argumentInProof_397 p hp.2.1
     simp only [Finset.mem_filter, Finset.mem_Icc] at hj hj'
     have hlt : ⌊l / Real.log p⌋₊ < j := by
       by_contra h

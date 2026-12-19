@@ -6,7 +6,7 @@ noncomputable section
 open Matrix
 open Fintype (card)
 
-theorem CanonicalHeights.P.existsIdealSpan (canonicalHeights_6 : CanonicalHeights.FactorialAckCondition) (hk : CanonicalHeights.YPairCondition) (ql : CanonicalHeights.IsOfFinAddOrderSubmoduleCondition) (lin : CanonicalHeights.CardCondition_2) (mod : CanonicalHeights.CharZeroCardCondition) (canonicalHeights_12 : CanonicalHeights.SubringMonomialFinrankCondition) (canonicalHeights_14 : CanonicalHeights.SubmoduleCardCondition_9) (proveClosedDistanceConstraints : CanonicalHeights.ValuationSubringCondition_2) :
+theorem CanonicalHeights.P.existsIdealSpan (canonicalHeights_6 : CanonicalHeights.FactorialAckCondition) (hk : CanonicalHeights.YPairCondition) (ql : CanonicalHeights.IsOfFinAddOrderSubmoduleCondition) (lin : CanonicalHeights.CardCondition_2) (mod : CanonicalHeights.CharZeroCardCondition) (canonicalHeights_12 : CanonicalHeights.SubringMonomialFinrankCondition) (canonicalHeights_14 : CanonicalHeights.SubmoduleCardCondition_9) (argumentInProof_154 : CanonicalHeights.ValuationSubringCondition_2) :
     CanonicalHeights.SubringAddSubgroupCondition := by
   intro ι T D _ _ _ k R β x ξ τ m S t U smImpl den
   classical
@@ -14,7 +14,7 @@ theorem CanonicalHeights.P.existsIdealSpan (canonicalHeights_6 : CanonicalHeight
   have inlEqX := (canonicalHeights_12 ι T D k R β x ξ τ m L G eq).1.2
   have ne : Nonempty ι := Fintype.card_pos_iff.1 (lt_of_lt_of_le two_pos m.le.2.2)
   have pMemIdeal : ∀ a ∈ AddSubgroup.closure S, subringMvPolynomial_3 k (x a) := fun a h => by
-    have c := (proveClosedDistanceConstraints ι T x L eq.expIdentity).2 k eq.subalgebraInProof_26
+    have c := (argumentInProof_154 ι T x L eq.expIdentity).2 k eq.subalgebraInProof_26
     induction h using AddSubgroup.closure_induction with
     | mem a h => exact (smImpl.2.2.1 a h).1
     | zero => exact starIdentitySubEqAddNeg
@@ -25,7 +25,7 @@ theorem CanonicalHeights.P.existsIdealSpan (canonicalHeights_6 : CanonicalHeight
     rintro _ ⟨l, -, h, rfl⟩
     exact list_sum_mem fun b c => (h b c).elim (fun d => AddSubgroup.subset_closure d) fun d =>
       neg_mem_iff.1 (AddSubgroup.subset_closure d)
-  obtain ⟨γ, w, b, g₀, u₀, hw, bindEqAdd⟩ := MulApplyIsUnitNonsingInvDetTheory.fieldIdentity (fun a : submoduleInProof_6 S N => x a) fun l analyticAtInProof => by
+  obtain ⟨γ, w, b, g₀, u₀, hw, argumentInProof_452⟩ := MulApplyIsUnitNonsingInvDetTheory.fieldIdentity (fun a : submoduleInProof_6 S N => x a) fun l analyticAtInProof => by
     obtain ⟨a, ha⟩ := MulApplyIsUnitNonsingInvDetTheory.gen x (AevalNormCondition x) (fun _ => Iff.rfl) m.mNePolynomial.vanishingIdealEqIdeal m.mNePolynomial.lin (l ∘ (Fintype.equivFin ι).symm) fun _ => analyticAtInProof _
     by_contra! n
     have e : ∀ (p : subringInProof_4 (card ι) ι) (z : ι → Q), (fun q : (Fin (card ι) → ι) × (Fin 0 → ι) => p q.1) ⬝ᵥ evalEqSum (optionEquivLeftEqZero _ z) (optionEquivLeftEqZero 0 z) = p ⬝ᵥ optionEquivLeftEqZero _ z :=
@@ -46,14 +46,14 @@ theorem CanonicalHeights.P.existsIdealSpan (canonicalHeights_6 : CanonicalHeight
   have dt : ∀ (P : ι × ι → Q) q, P ⬝ᵥ evalEqSum (w q) (x (b q)) = w q ⬝ᵥ (of fun i j => P (i, j)) *ᵥ x (b q) := fun P q => MulApplyIsUnitNonsingInvDetTheory.inlIdentity_2 P _ _
   obtain ⟨r, hr⟩ : ∃ r, F r ≠ 0 := by
     by_contra! n
-    have a := (f2 fun p => g₀ p.1 p.2).1 fun q => (dt _ q).trans ((bindEqAdd g₀).2 ⟨1, (one_smul _ _).symm⟩ q)
+    have a := (f2 fun p => g₀ p.1 p.2).1 fun q => (dt _ q).trans ((argumentInProof_452 g₀).2 ⟨1, (one_smul _ _).symm⟩ q)
     rw [Submodule.span_eq_bot.2 (Set.forall_mem_range.2 n), Submodule.mem_bot] at a
     exact u₀.ne_zero (Matrix.ext fun i j => congrFun a (i, j))
   obtain ⟨g, hg⟩ : ∃ g : Matrix ι ι Q, g = of fun i j => F r (i, j) := ⟨_, rfl⟩
   have s0 : ∀ q, w q ⬝ᵥ g *ᵥ x (b q) = 0 := fun q => by
     rw [hg, ← dt]
     exact (f2 _).2 (Submodule.subset_span ⟨r, rfl⟩) q
-  obtain ⟨c, hc⟩ := (bindEqAdd g).1 s0
+  obtain ⟨c, hc⟩ := (argumentInProof_452 g).1 s0
   have c0 : c ≠ 0 := by
     rintro rfl
     exact hr (funext fun p => congrFun (congrFun (hg.symm.trans (hc.trans (zero_smul _ _))) p.1) p.2)
@@ -92,5 +92,5 @@ theorem CanonicalHeights.P.existsIdealSpan (canonicalHeights_6 : CanonicalHeight
       exact div_mem (a1 i) (a1 j)
     · rintro s ⟨M, hM⟩
       refine MulApplyIsUnitNonsingInvDetTheory.overSpec s hw s0 (fun g' h' => ?_) (fun q => hM _ (wd _ (b q).2)) (hM a ha) i j
-      obtain ⟨c', e⟩ := (bindEqAdd g').1 h'
+      obtain ⟨c', e⟩ := (argumentInProof_452 g').1 h'
       exact ⟨c' / c, by rw [e, hc, smul_smul, div_mul_cancel₀ _ c0]⟩

@@ -3,11 +3,11 @@ module
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.EtaleCoordinatesCondition
 public import P.ResidueBoxFamilies.FamilyOperations.Restrict
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.SmulIdentity
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.ProductSubmodules
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.DistLeMul2
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.CondSuccConditionAddOfAddEq
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.DistBound4
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.DistBound9
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.DistBound5
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.AbsConePairingSubRangeIoiLe
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.DistLePow2
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.DistBound10
 
@@ -151,13 +151,13 @@ theorem distBound_179 {q q' Q Q₂ : ℕ} [NeZero q] [NeZero q'] [NeZero Q] [NeZ
       (hMinGt.Y Z ⊞₂ minInProof_12.Y X') ≤ oneInProof sc 3 := by
   have hm := zModGt_22 q q'
   let y₀ : FamImpl w (ZMod q × ZMod q') :=
-    distDistBound θ Prod.snd (comapSubmodule (fun v : ZMod q × ZMod q' => v.1 + ((v.2.val : ℕ) : ZMod q)) hm ζ.toFamImpl)
+    distDistBound θ Prod.snd (comap (fun v : ZMod q × ZMod q' => v.1 + ((v.2.val : ℕ) : ZMod q)) hm ζ.toFamImpl)
   let y₁ : FamImpl w (ZMod q × ZMod q') :=
-    distDistBound θ Prod.snd (comapSubmodule (fun v : ZMod q × ZMod q' => v.1 + ((v.2.val : ℕ) : ZMod q)) hm hMinGt.toFamImpl)
+    distDistBound θ Prod.snd (comap (fun v : ZMod q × ZMod q' => v.1 + ((v.2.val : ℕ) : ZMod q)) hm hMinGt.toFamImpl)
   let y₂ : FamImpl w (ZMod q × ZMod q') :=
-    comapSubmodule (fun v : ZMod q × ZMod q' => v.1 + ((v.2.val : ℕ) : ZMod q)) hm minInProof_14.toFamImpl
-  let famZMod_33 : FamImpl w (ZMod q × ZMod q') := distDistBound θ Prod.snd (comapSubmodule Prod.fst toFunInvFunMap_2 hMinGt.toFamImpl)
-  let y₂' : FamImpl w (ZMod q × ZMod q') := comapSubmodule Prod.snd toFunInvFunMap minInProof_12.toFamImpl
+    comap (fun v : ZMod q × ZMod q' => v.1 + ((v.2.val : ℕ) : ZMod q)) hm minInProof_14.toFamImpl
+  let famZMod_33 : FamImpl w (ZMod q × ZMod q') := distDistBound θ Prod.snd (comap Prod.fst toFunInvFunMap_2 hMinGt.toFamImpl)
+  let y₂' : FamImpl w (ZMod q × ZMod q') := comap Prod.snd toFunInvFunMap minInProof_12.toFamImpl
   have hA : CondSuccCondition y₀ (add y₁ y₂) (2 * oneInProof sc 2) := fun V hV =>
     TilesHXTheory.distLeMul_46 hT hQ hLogLePow_11 hq lab_2 Jm hSubGt_5 hZeroGe_18 hZeroGe_13 hZeroGe_17 hζ hPowEqOne minInProof_15 minInProof_16 minInProof_19 minInProof_21
       (Z := fun o => (V o).1) (X' := fun o => (V o).2) hV

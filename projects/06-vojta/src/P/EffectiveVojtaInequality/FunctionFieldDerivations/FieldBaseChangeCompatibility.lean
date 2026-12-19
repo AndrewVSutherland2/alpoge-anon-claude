@@ -144,7 +144,7 @@ theorem fieldBaseChangeCompatibility : ExplicitInequalitiesImpl.NumberFieldFinra
 
 theorem rootIff_6 {B : ℕ → ℕ} (maxInProof_9 : HouseConditionCondition B) : ExplicitInequalitiesImpl.ArithmeticAllDegreesFormCondition_8 (ExplicitInequalitiesImpl.vojtaBoundImpl B) :=
   let hGGIndepHspanHsize := V.arithmeticSubmoduleMatrix
-  ExplicitInequalitiesImpl.vojtaBoundBlockSize valueNonnegUnfold_2 iterateSuccPos ExplicitInequalitiesImpl.blockSizeAddLeAdd LogDerivativeLemmas.Core.cutUniv liftConditionHmonoHG
+  ExplicitInequalitiesImpl.vojtaBoundImpl_allDegreesForm valueNonnegUnfold_2 iterateSuccPos ExplicitInequalitiesImpl.blockSizeAddLeAdd LogDerivativeLemmas.Core.cutUniv liftConditionHmonoHG
     (ExplicitInequalitiesImpl.jumpLift_2 fieldBaseChangeCompatibility hGGIndepHspanHsize UniformlyEncardCondition.baseChangeToAffine WittTaylorExpansion.hsuppWittVector WittTaylorExpansion.PolynomialMonicCondition_2.natDegreeInProof
       (WittTaylorExpansion.aevalIdentity_54 hGGIndepHspanHsize) FinitePlaceCoreTheory.unfoldMvPolynomial_2 primeSubmoduleMatrix finrankFinrankPos_3 ModelProximityRelations.hGGAsSum_2
       ModelProximityRelations.liftCondition_31 ModelProximityRelations.liftCondition_38 ModelProximityRelations.liftCondition_33 ModelProximityRelations.liftCondition_30

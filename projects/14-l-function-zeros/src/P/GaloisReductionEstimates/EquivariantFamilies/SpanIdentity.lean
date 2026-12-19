@@ -6,14 +6,14 @@ public import P.GaloisReductionEstimates.CoordinateRenamings.Matrix
 import P.Framework.PrimePowerFiltrations.EquivariantRules.MatrixCondition
 import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.BoxInner
 import P.Framework.SubmoduleSystems.LatticeSystemsAndDegrees.MatrixDerivationCondition
-import P.Framework.PrimePowerFiltrations.EquivariantRules.ZilberPinkHeightsIdentity
+import P.Framework.PrimePowerFiltrations.EquivariantRules.EntropyDistBound
 import P.Framework.PrimePowerFiltrations.EquivariantRules.DisjointBound
-import P.Framework.GaussianModelRealization.PartitionPaths.ProductSubmodules
+import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 
 @[expose] public section
 
 open scoped NNReal BigOperators
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (h : SubmoduleMaskElimMaskData L)
@@ -32,7 +32,7 @@ theorem distIdentity_114 (hX : MutuallyIndependent submoduleExpIdentity_31) {x x
       boxSum Finset.univ x ⊞₂ boxSum Finset.univ x' = boxSum Finset.univ fun k => x k ⊞₂ x' k := by
   haveI := h.toExt.isDense
   obtain ⟨-, hd, -, hb⟩ := matrixConditionEqDist (W := h.W) (Z' := fun _ : MixedSampleSpace => ()) hX
-    (AbsSubLeExpectEqSumDivCardTheory.indepGt (Loc.productSubmodules hX.1)) (fun k => submoduleMatrixMatrixCondition h (submoduleExpIdentity_31 k))
+    (AbsSubLeExpectEqSumDivCardTheory.indepGt (Loc.pi hX.1)) (fun k => submoduleMatrixMatrixCondition h (submoduleExpIdentity_31 k))
     (fun k y hy => ⟨hy.2, hy.1⟩) hx hx' (y := 0) (y' := 0) (MvPolynomialReflMoveIntegerCases.submoduleMatrix_12 _) (MvPolynomialReflMoveIntegerCases.submoduleMatrix_12 _)
   exact ⟨by simpa using hd, hb⟩
 
@@ -55,4 +55,4 @@ theorem spanIdentity_11 {Δ : κ → Type} {V : ∀ k, MixedSampleSpace → Δ k
   rw [← yIdentity h.W hV hL]
   simp [normLeBoundedContinuousFunction]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

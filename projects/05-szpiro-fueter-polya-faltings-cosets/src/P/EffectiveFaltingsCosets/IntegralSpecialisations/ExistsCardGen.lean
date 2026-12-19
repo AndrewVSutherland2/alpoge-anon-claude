@@ -1,6 +1,6 @@
 module
 public import P.EffectiveFaltingsCosets.IntegralSpecialisations.LamGtSizeZMod
-public import P.EffectiveFaltingsCosets.IntegralSpecialisations.FramesBound
+public import P.EffectiveFaltingsCosets.IntegralSpecialisations.Generator
 public import P.EffectiveFaltingsCosets.IntegralSpecialisations.InfinitePlaceLeC
 public import P.EffectiveFaltingsCosets.IntegralSpecialisations.FinitePlaceBound
 
@@ -11,7 +11,7 @@ namespace Corollaries.LogCotangent.GPointConditionCondition
 open NumberField Height Module MvPolynomial AbcStatement Arithmetic.V Arithmetic.V.EffectiveForm
 
 open Classical in
-theorem existsCardGen {G : ℕ → ℕ} (hL : SizeCalculus.ModelCondition G) (hG : ValuationCondition G) (S : UltrafilterTendstoTendstoCharZero) (g : ℕ) (θ : S.k)
+theorem existsCardGen {G : ℕ → ℕ} (hL : SizeCalculus.ModelCondition G) (hG : IsGrowthFunction G) (S : UltrafilterTendstoTendstoCharZero) (g : ℕ) (θ : S.k)
     (hS : S.GenCardCondition g θ) (hθ : IntermediateField.adjoin ℚ {θ} = ⊤) (C : Type) [Field C] [CharZero C]
     [Algebra S.k C] [Algebra S.E C] [IsScalarTower S.k S.E C] (N p : ℕ) (n : Fin N → ℕ)
     (o : Fin N → Fin (S.r + 1)) (y : Fin N × Fin (S.r + 1) → C) (lam : Fin p × Fin S.ω.g → S.E)
@@ -23,20 +23,20 @@ theorem existsCardGen {G : ℕ → ℕ} (hL : SizeCalculus.ModelCondition G) (hG
     (hind : AlgebraicIndependent ℚ fun t : T₀ => finsuppMembership θ lam y t)
     (heightLeFinrank : ∀ i, AlgOfSize m (fun t : T₀ => finsuppMembership θ lam y t) (finsuppMembership θ lam y i))
     (aevalEqPolynomial : Basis (Fin T₀.card) (gen (finsuppMembership θ lam y)) (Derivation ℚ (gen (finsuppMembership θ lam y)) (gen (finsuppMembership θ lam y))))
-    (hSpanGtWithLp : HeightBounds.ArithmeticEffectiveFormCondition (rootSharpMordellConjecture_2 (finsuppMembership θ lam y) aevalEqPolynomial) (cardInProof_19 T₀)) (j₀ : Fin N) {e : ℕ}
+    (hSpanGtWithLp : HeightBounds.ArithmeticEffectiveFormCondition (pairOfGenerators (finsuppMembership θ lam y) aevalEqPolynomial) (cardInProof_19 T₀)) (j₀ : Fin N) {e : ℕ}
     (J : Fin e → Fin T₀.card → Fin p) :
     ∃ (B : Finset (Fin T₀.card → gen (finsuppMembership θ lam y))) (𝒢 : Finset (gen (finsuppMembership θ lam y))),
       B.card ≤ G^[20] m ∧
-      (∀ β ∈ B, (∀ i, QuotOfSize 2 (rootSharpMordellConjecture_2 (finsuppMembership θ lam y) aevalEqPolynomial).x (β i)) ∧
-        (rootSharpMordellConjecture_2 (finsuppMembership θ lam y) aevalEqPolynomial).matrixDet β ≠ 0) ∧
-      Field.FormsNcardCondition (G^[20] m) ((rootSharpMordellConjecture_2 (finsuppMembership θ lam y) aevalEqPolynomial).x ∘ cardInProof_19 T₀) 𝒢 ∧
+      (∀ β ∈ B, (∀ i, QuotOfSize 2 (pairOfGenerators (finsuppMembership θ lam y) aevalEqPolynomial).x (β i)) ∧
+        (pairOfGenerators (finsuppMembership θ lam y) aevalEqPolynomial).matrixDet β ≠ 0) ∧
+      Field.FormsNcardCondition (G^[20] m) ((pairOfGenerators (finsuppMembership θ lam y) aevalEqPolynomial).x ∘ cardInProof_19 T₀) 𝒢 ∧
       ∀ (F : Type) [Field F] [NumberField F] (z : PointImpl (gen (finsuppMembership θ lam y)) F), (∀ t ∈ 𝒢, t ∈ z.A) →
-        (∀ b, (rootSharpMordellConjecture_2 (finsuppMembership θ lam y) aevalEqPolynomial).x b ∈ z.A) →
+        (∀ b, (pairOfGenerators (finsuppMembership θ lam y) aevalEqPolynomial).x b ∈ z.A) →
         (∃ s, z.val (adjugateEqPerm S θ lam y hθ n o j₀ aevalEqPolynomial (J s)) ≠ 0) → ∀ T : Finset (FinitePlace F),
         (∀ v ∉ T, ∃ j, GCondition_3 S.ω.Λ v fun l => z.val (valuationIdentity_4 S θ lam y j l)) →
         ∃ (a : InfinitePlace F → B) (b : FinitePlace F → B),
           logHeight (fun s => z.val (adjugateEqPerm S θ lam y hθ n o j₀ aevalEqPolynomial (J s))) ≤
-            infinitePlaceMult (fun β : B => z.val ((rootSharpMordellConjecture_2 (finsuppMembership θ lam y) aevalEqPolynomial).matrixDet (β : Fin T₀.card → gen (finsuppMembership θ lam y))))
+            infinitePlaceMult (fun β : B => z.val ((pairOfGenerators (finsuppMembership θ lam y) aevalEqPolynomial).matrixDet (β : Fin T₀.card → gen (finsuppMembership θ lam y))))
               (fun β i => z.val ((β : Fin T₀.card → gen (finsuppMembership θ lam y)) i)) a b +
             ∑ v ∈ T, Real.log (Ideal.absNorm v.maximalIdeal.asIdeal) + G^[20] (m + finrank ℚ F) := by
   obtain ⟨_, hD, -⟩ := id hS
@@ -301,7 +301,7 @@ theorem existsCardGen {G : ℕ → ℕ} (hL : SizeCalculus.ModelCondition G) (hG
     (fun j => ⟨(hy j).1, (hy j).2.1.trans hgm⟩) hA
   have errInProof_14 := AevalMvPowerSeriesTheory.logHeightNeLog stepSub s₀ hs₀
     (fun β : frames S θ lam y aevalEqPolynomial =>
-      z.val ((rootSharpMordellConjecture_2 (finsuppMembership θ lam y) aevalEqPolynomial).matrixDet (β : Fin T₀.card → gen (finsuppMembership θ lam y))))
+      z.val ((pairOfGenerators (finsuppMembership θ lam y) aevalEqPolynomial).matrixDet (β : Fin T₀.card → gen (finsuppMembership θ lam y))))
     (fun β i => z.val ((β : Fin T₀.card → gen (finsuppMembership θ lam y)) i))
     (fun v => ⟨finBasisIntermediateField_3 v, hABound_5 v⟩) (fun ν => ⟨hPowEqPowDvdPow ν, hLogEqBy_3 ν⟩)
     (fun v h0 => absurd ((InfinitePlace.pos_iff (w := v)).2 hs₀)

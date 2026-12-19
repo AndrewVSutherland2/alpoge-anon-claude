@@ -18,9 +18,9 @@ noncomputable section
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.CurToNNRealTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.CurToNNRealTheory
 
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -28,8 +28,8 @@ namespace DataImpl
 
 variable {w : PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {c : ℕ} {σ₀ : Type} [Fintype σ₀] [DecidableEq σ₀]
   {carrierInProof_13 carrierInProof_14 : Type} [Fintype carrierInProof_13] [DecidableEq carrierInProof_13] [Fintype carrierInProof_14] [DecidableEq carrierInProof_14] {N : ℕ} [NeZero N]
-  {AlgebraicNumbersImpl : σ₀ ⊕ Unit → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)] {C : Type} [Fintype C] [DecidableEq C] {p : valuationSubringInProof L}
-  (D : DataImpl w sc g c σ₀ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl C p)
+  {argumentInProof_130 : σ₀ ⊕ Unit → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)] {C : Type} [Fintype C] [DecidableEq C] {p : valuationSubringInProof L}
+  (D : DataImpl w sc g c σ₀ carrierInProof_13 carrierInProof_14 N argumentInProof_130 C p)
 
 theorem logLePow_21 {T x : ℝ} (hT : 100 ≤ T) (hx0 : 0 ≤ x) (hx : x ≤ T ^ 62) :
     Real.log (1 + x) ≤ T ^ 2 := by
@@ -146,7 +146,7 @@ theorem mulLeSubmonoidEnd_2 (v : C) (t : ℝ≥0) (ht : (t : ℝ) ≤ D.lo) :
       exact Real.exp_le_exp.2 D.divisorsImage.hAlgebraicNumbersLeCard.2
     rw [show 2 * sc.T = sc.T + sc.T by ring, Real.exp_add]
     exact mul_le_mul hNdImpl D.divisorsImage.hCardLeExp (by positivity) (Real.exp_pos _).le
-  have differentiableOnEqExp := logLePow_21 hT (NumberField.house_nonneg _) (D.normLeHeight v)
+  have argumentInProof_397 := logLePow_21 hT (NumberField.house_nonneg _) (D.normLeHeight v)
   have hκ : eventProbability (fun o => (fun z : expIdentity w.D N × carrierInProof_13 => lieLeNorm (w.linearIndependentMemSubmodule 1) z.1) (D.submoduleZMod_4 v o, D.divisorsImage.T₀ o) ≠
       D.divisorsImage.V none o + D.ul v * D.divisorsImage.V (some (.inr D.divisorsImage.j)) o) ≤ (sc.T ^ 901)⁻¹ := PowAbsReprSumSelfTheory_2.aMemT D v
   have hfA : ∀ γ ∈ Finset.univ.map (Function.Embedding.inl : σ₀ ↪ σ₀ ⊕ Unit),
@@ -156,7 +156,7 @@ theorem mulLeSubmonoidEnd_2 (v : C) (t : ℝ≥0) (ht : (t : ℝ) ≤ D.lo) :
     obtain ⟨a', -, rfl⟩ := hγ
     intro o o' h
     exact D.divisorsImage.inlInProof_10 a' o o' (congrArg Prod.snd h)
-  obtain ⟨y, hyI, distInProof_13, hyc⟩ := D.cur.hLogLePow_2 (D.ul v) (D.off v) differentiableOnEqExp D.lo hOneLeLo hLogEqBy_2 (expIdentity w.D N × carrierInProof_13) hcard
+  obtain ⟨y, hyI, distInProof_13, hyc⟩ := D.cur.hLogLePow_2 (D.ul v) (D.off v) argumentInProof_397 D.lo hOneLeLo hLogEqBy_2 (expIdentity w.D N × carrierInProof_13) hcard
     _ hZu (fun z => lieLeNorm (w.linearIndependentMemSubmodule 1) z.1) hκ (Finset.univ.map Function.Embedding.inl) (by simp) hfA
   rw [IntegrableOnIocInlApplyTheory.divisorsImageIdentity_2 D] at hyc
   have hg₀ : (matrixInProof_31 (D.divisorsImage.τ • D.ul v)).det = 1 := by simp [matrixInProof_31, Matrix.det_fin_two_of]
@@ -183,12 +183,12 @@ theorem isConstructibleMemAsIdeal (t : ℝ≥0) (ht : (t : ℝ) ≤ D.lo) :
       rw [← Real.exp_log (pow_pos inlInr _), Real.log_pow]
       exact Real.exp_le_exp.2 D.divisorsImage.hAlgebraicNumbersLeCard.2
     exact hNdImpl.trans (Real.exp_le_exp.2 (by linarith))
-  have differentiableOnEqExp := logLePow_21 hT (NumberField.house_nonneg _) (D.normLeHeight D.c₀)
+  have argumentInProof_397 := logLePow_21 hT (NumberField.house_nonneg _) (D.normLeHeight D.c₀)
   have hκ : eventProbability (fun o => (fun z : expIdentity w.D N => lieLeNorm (w.linearIndependentMemSubmodule 1) z) (D.divisorsImage.X o) ≠
       D.divisorsImage.V none o + D.ul D.c₀ * D.divisorsImage.V (some (.inr D.divisorsImage.j)) o) ≤ (sc.T ^ 901)⁻¹ := by
     rw [AbsSubLeExpectEqSumDivCardTheory.valueEqZero_28 (fun o h => h (by simp [D.hValueEqZero, NeZeroAlgebraicNumbersNoneData.V, PairMemDomUpperData.submoduleInProof_5]))]
     positivity
-  obtain ⟨y, hyI, distInProof_13, hyc⟩ := D.cur.hLogLePow_2 (D.ul D.c₀) (D.off D.c₀) differentiableOnEqExp D.lo hOneLeLo hLogEqBy_2 (expIdentity w.D N) hcard
+  obtain ⟨y, hyI, distInProof_13, hyc⟩ := D.cur.hLogLePow_2 (D.ul D.c₀) (D.off D.c₀) argumentInProof_397 D.lo hOneLeLo hLogEqBy_2 (expIdentity w.D N) hcard
     D.divisorsImage.X hX (fun z => lieLeNorm (w.linearIndependentMemSubmodule 1) z) hκ ∅ (by simp) (by simp)
   rw [IntegrableOnIocInlApplyTheory.divisorsImageIdentity D] at hyc
   have hptImpl : D.mvPolynomialEqAeval D.c₀ = ((0 : AlgebraicClosureZMod p.1.P) : OnePoint (AlgebraicClosureZMod p.1.P)) := by simp [DataImpl.mvPolynomialEqAeval, D.hValueEqZero]
@@ -201,4 +201,4 @@ theorem isConstructibleMemAsIdeal (t : ℝ≥0) (ht : (t : ℝ) ≤ D.lo) :
 
 end DataImpl
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.CurToNNRealTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.CurToNNRealTheory

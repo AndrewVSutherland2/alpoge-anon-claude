@@ -5,7 +5,7 @@ noncomputable section
 open MvPolynomial
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.PointedCurveCells
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells
 open HahnSeries (single)
 
 variable {R : Type} [CommRing R]
@@ -140,14 +140,14 @@ private lemma cardInProof_3 {ν : RingSeminorm R} {s : ℕ} {y z : R⸨X⸩} (hy
         _ = 2 ^ (s * (w + 1)) := by rw [← pow_add, ← mul_add, hsum]
     have hcard : (Finset.antidiagonal y.isPWO_support z.isPWO_support n).card ≤ w := by
       calc _ ≤ (Finset.Icc (-(s : ℤ)) (n + s)).card := by
-            refine Finset.card_le_card_of_injOn Prod.fst (fun ijImpl hij => ?_) (fun ijImpl hij kl existsDenCast h => ?_)
+            refine Finset.card_le_card_of_injOn Prod.fst (fun ijImpl hij => ?_) (fun ijImpl hij kl argumentInProof_398 h => ?_)
             · have hij' := Finset.mem_antidiagonal.1 hij
               have := hsy _ hij'.1
               have := heightLeFinrank _ hij'.2.1
               simp only [Finset.coe_Icc, Set.mem_Icc]
               omega
             · have hij' := Finset.mem_antidiagonal.1 hij
-              have hKlEqLog := Finset.mem_antidiagonal.1 existsDenCast
+              have hKlEqLog := Finset.mem_antidiagonal.1 argumentInProof_398
               exact Prod.ext h (by omega)
         _ = w := by rw [Int.card_Icc]; omega
     calc ν (∑ ijImpl ∈ Finset.antidiagonal y.isPWO_support z.isPWO_support n, y.coeff ijImpl.1 * z.coeff ijImpl.2)
@@ -356,4 +356,4 @@ theorem hsCard_2 : SmoothHypersurfacesEffectiveForm := by
     fun s y z F hy hz hF hc => totalDegreeAeval_3 hν s y z F hy hz hF hc,
     fun ι _ _ M s hc hM => ⟨valuationBound_19 hν M s hc hM, sizeLePow_16 hν M s hc hM⟩⟩
 
-end Arithmetic.MilnorWood.GenusImpl.PointedCurveCells
+end Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells

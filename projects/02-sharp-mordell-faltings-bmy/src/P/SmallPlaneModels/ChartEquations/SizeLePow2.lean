@@ -34,7 +34,7 @@ private theorem natDegreeLeB_3 {S : Type} [Semiring S] {p : S[X]} {B : ℕ} (h :
     have := h N h'
     omega
 
-variable {R : Type} [CommRing R] (ν : ProjectiveVarietiesCondition_2 R) {G : ℕ → ℕ} (hG : ValuationCondition G) {i b n d : ℕ} {u v w q : R[X][Y]}
+variable {R : Type} [CommRing R] (ν : ProjectiveVarietiesCondition_2 R) {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b n d : ℕ} {u v w q : R[X][Y]}
 include hG
 
 private theorem sizeLePow_49 (hB : ∀ k l, (u.coeff l).coeff k ≠ 0 → k ≤ G^[i] b ∧ l ≤ G^[i] b)
@@ -79,7 +79,7 @@ theorem sizeLePow_15 (hq : ν.finsuppEqAdd.size q ≤ G^[i] b) (hu : ν.finsuppE
     (ν.finsuppEqAdd.mulLeMax hG (hG.up hvImpl (by omega)) (ν.sizeLePow_51 hG hq hu))) (by omega)
 
 omit ν in
-theorem _root_.Arithmetic.V.EffectiveForm.ValuationCondition.cardLePow_21 (hd : d ≤ G^[i] b) : Nat.card (ArithmeticCarrier_4 d) ≤ G^[i + 2] b := by
+theorem _root_.Arithmetic.V.EffectiveForm.IsGrowthFunction.cardLePow_21 (hd : d ≤ G^[i] b) : Nat.card (ArithmeticCarrier_4 d) ≤ G^[i + 2] b := by
   have h1 : Nat.card (ArithmeticCarrier_4 d) ≤ (d + 1) * (d + 1) :=
     (Finite.card_subtype_le _).trans (by simp)
   have h2 : (d + 1) * (d + 1) ≤ G^[i + 1] b := by
@@ -103,7 +103,7 @@ theorem sizeLePow_19 {A : ArithmeticCarrier_4 d → R} (hd : d ≤ G^[i] b) (hA 
   unfold arithmeticGt_6
   have h1 := ν.sizeLePow_43 hG (A := fun t => if t.1.2.val < d then A t else 0) hd
     (fun t => ν.sizeLePow_10 hG (hA t) (ν.sizeLePow hG))
-  have h2 := ν.finsuppEqAdd.derivIdealSheafIterate_pow_le hG (ν.starRingEndEqPadicAlgCl.sizeLePow_4 hG (i := i + 2) (b := b)) (hG.up hd (show i ≤ i + 3 by omega))
+  have h2 := ν.finsuppEqAdd.size_pow_le_iterate_succ hG (ν.starRingEndEqPadicAlgCl.sizeLePow_4 hG (i := i + 2) (b := b)) (hG.up hd (show i ≤ i + 3 by omega))
   exact ν.finsuppEqAdd.add_memInProof hG h2 h1
 
 theorem sizeLePow_42 (hu : ν.finsuppEqAdd.size u ≤ G^[i] b) (t : ArithmeticCarrier_4 d) :
@@ -139,9 +139,9 @@ theorem sizeLePow_53 {S : Type} [CommRing S] [Algebra R S] (μ : ProjectiveVarie
     have factorialInProof_2 : k ≤ G^[i + 2] b := hG.up ((show k ≤ d by omega).trans hd) (by omega)
     have distMvPolynomial : d - k - j ≤ G^[i + 2] b := hG.up ((show d - k - j ≤ d by omega).trans hd) (by omega)
     have ha : μ.size (algebraMap R S ((q.coeff j).coeff k)) ≤ G^[i + 2] b := (hμ _).trans (ν.sizeLePow_47 hG hq k j)
-    have hy' := μ.derivIdealSheafIterate_pow_le hG (hG.up hy (show i ≤ i + 2 by omega)) factorialInProof_2
-    have hz' := μ.derivIdealSheafIterate_pow_le hG (hG.up hz (show i ≤ i + 2 by omega)) hjd
-    have hx' := μ.derivIdealSheafIterate_pow_le hG (hG.up hx (show i ≤ i + 2 by omega)) distMvPolynomial
+    have hy' := μ.size_pow_le_iterate_succ hG (hG.up hy (show i ≤ i + 2 by omega)) factorialInProof_2
+    have hz' := μ.size_pow_le_iterate_succ hG (hG.up hz (show i ≤ i + 2 by omega)) hjd
+    have hx' := μ.size_pow_le_iterate_succ hG (hG.up hx (show i ≤ i + 2 by omega)) distMvPolynomial
     have h1 := μ.mulLeMax hG (hG.up ha (show i + 2 ≤ i + 3 by omega)) hy'
     have h2 := μ.mulLeMax hG h1 (hG.up hz' (by omega))
     exact μ.mulLeMax hG h2 (hG.up hx' (by omega))

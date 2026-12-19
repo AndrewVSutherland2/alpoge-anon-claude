@@ -63,17 +63,17 @@ theorem mulHeightIdentity_11 {K L : Type*} [Field K] [Field L] [NumberField K]
   have hc0 : ((c : 𝓞 K) : K) ≠ 0 := by
     exact_mod_cast nonZeroDivisors.ne_zero c.2
   set d : K := ((c : 𝓞 K) : K)
-  have hValueEqZero_18 : (fun i => ((b i : 𝓞 K) : K)) = d • a := by
+  have argumentInProof_421 : (fun i => ((b i : 𝓞 K) : K)) = d • a := by
     funext i
     simpa [Algebra.smul_def] using hb i
   have hbL : (fun i => algebraMap K L (b i)) =
       algebraMap K L d • fun i => algebraMap K L (a i) := by
     funext i
-    have hi := congr_fun hValueEqZero_18 i
+    have hi := congr_fun argumentInProof_421 i
     simp only [Pi.smul_apply, smul_eq_mul] at hi ⊢
     rw [hi, map_mul]
   have hK0 : (fun i => ((b i : 𝓞 K) : K)) ≠ 0 := by
-    rw [hValueEqZero_18]
+    rw [argumentInProof_421]
     exact smul_ne_zero hc0 ha
   have hb0Impl : b ≠ 0 := fun h => hK0 (by simp [h]; rfl)
   let b' : ι → 𝓞 L := fun i => algebraMap (𝓞 K) (𝓞 L) (b i)
@@ -91,7 +91,7 @@ theorem mulHeightIdentity_11 {K L : Type*} [Field K] [Field L] [NumberField K]
   have eK := absNorm_mul_finprod_finitePlace_eq_one hb0Impl
   have eL := absNorm_mul_finprod_finitePlace_eq_one hMaxEqLeMaxRight
   rw [hspanImpl, Ideal.absNorm_algebraMap, ← IsFractionRing.finrank_eq (𝓞 K) K (𝓞 L) L] at eL
-  rw [← mulHeight_smul_eq_mulHeight a hc0, ← hValueEqZero_18,
+  rw [← mulHeight_smul_eq_mulHeight a hc0, ← argumentInProof_421,
     ← mulHeight_smul_eq_mulHeight _ ((map_ne_zero (algebraMap K L)).mpr hc0), ← hbL]
   change mulHeight (fun i => ((b' i : 𝓞 L) : L)) = _
   rw [NumberField.mulHeight_eq hL0Impl, NumberField.mulHeight_eq hK0,
@@ -520,8 +520,8 @@ theorem cMemO_3 {O : ValuationSubring AlgebraicClosureCarrier} {N : ℕ} {c : Al
 
 theorem valuationSubringPos {ι : Type} (s : Finset ι) (c : ι → AlgebraicClosureCarrier) :
     ∃ N : ℕ, 0 < N ∧ ∀ (O : ValuationSubring AlgebraicClosureCarrier), ∀ i ∈ s, (N : AlgebraicClosureCarrier) * c i ∈ O := by
-  choose f rEqZero hf using finitePlaceEqAlgebraMap
-  exact ⟨∏ i ∈ s, f (c i), Finset.prod_pos fun i _ => rEqZero _, fun O i hi =>
+  choose f argumentInProof_438 hf using finitePlaceEqAlgebraMap
+  exact ⟨∏ i ∈ s, f (c i), Finset.prod_pos fun i _ => argumentInProof_438 _, fun O i hi =>
     mulMemO_3 (hf (c i) O) (Finset.dvd_prod_of_mem (fun i => f (c i)) hi)⟩
 
 theorem aMemSubfield_3 (a : AlgebraicClosureCarrier) : ∃ N : ℕ, 0 < N ∧ ∀ O : TorCondition, O.v (N : AlgebraicClosureCarrier) = 1 → a ∈ O.subfieldInProof_2 := by

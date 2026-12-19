@@ -5,7 +5,7 @@ public import P.ResidueBoxProfiles.ScaleIndicatorProfiles.BoxMap
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.BoxOneLeSqrtTheory
+namespace ArtinLSeries.ProductFamilyEstimates.BoxOneLeSqrtTheory
 
 theorem addLePow_64 {ρ W D E a b S : ℝ} (hρ : 1 ≤ ρ) (hW : 0 ≤ W) (hDE : D ≤ E) (hE : 0 ≤ E) (ha : 0 ≤ a)
     (hb : 0 ≤ b) (hS : 0 ≤ S)
@@ -112,4 +112,4 @@ theorem addLeT {ρ a b W L R T : ℝ} (hρ : 1 ≤ ρ) (hab : a ≤ b) (ha : 0 �
   have e5 : (R + 1 + b * L) * (W + 1) ≤ ρ * ((R + 1 + b * L) * (W + 1)) := le_mul_of_one_le_left e4 hρ
   linarith
 
-end ArtinLSeries.CutOutInWeightImpl.BoxOneLeSqrtTheory
+end ArtinLSeries.ProductFamilyEstimates.BoxOneLeSqrtTheory

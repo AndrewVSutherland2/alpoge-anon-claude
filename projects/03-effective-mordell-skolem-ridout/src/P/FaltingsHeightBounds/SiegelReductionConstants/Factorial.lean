@@ -8,7 +8,7 @@ import P.FaltingsHeightBounds.SiegelReductionConstants.ExpTsumNonneg2
 import P.FaltingsHeightBounds.SiegelReductionConstants.MaxCondition2
 import P.FaltingsHeightBounds.SiegelReductionConstants.ExpTsumNonneg
 import P.FaltingsHeightBounds.SiegelReductionConstants.MaxMinFactorial
-import P.FaltingsHeightBounds.ThetaMapInjectivity.MatrixSiegelCondition
+import P.FaltingsHeightBounds.ThetaMapInjectivity.ThetaRelationDescent
 import P.FaltingsHeightBounds.ThetaMapInjectivity.LtOfLeOfLtMulLeMulLeft
 import P.FaltingsHeightBounds.ThetaAffineCharts.ArithmeticAbelianHeights2
 import P.FaltingsHeightBounds.ThetaAffineCharts.ArithmeticGtFactorial
@@ -39,7 +39,7 @@ theorem factorialGt_3 :
 
 theorem valuePosLt_4 (g : ℕ) :
     0 < ExplicitAbelianVarieties.factorialInProof_23 g ∧ ∀ M : ℕ, 0 < M → ExplicitAbelianVarieties.factorialInProof_23 g ∣ M →
-      MatrixSiegelCondition_46 g M :=
+      ThetaRelationIdealDefinedOverBase g M :=
   ⟨valuePos_51 g, fun _ hM hd _ hτ L _ _ i y hy hζ =>
     (arithmeticAbelianHeights_184 hM hd hτ L i y hy hζ).ge⟩
 
@@ -47,9 +47,9 @@ theorem unfoldSucc_2 : ArithmeticAbelianHeightsCondition_26 minFactorial :=
   minFactorial_3 unfoldSucc factorialCondition_4
     minCondition
 
-theorem expGt_17 {k : ℕ → ℕ} (hk : MatrixSiegelCondition_45 k)
+theorem expGt_17 {k : ℕ → ℕ} (hk : ThetaImageCutOutInDegree k)
     {m : ℕ → ℕ → ℕ → ℕ} (hm : MatrixMvPolynomialCondition_8 m) {B : ℕ → ℕ}
-    (hB : ∀ g M : ℕ, B g ≤ M → MatrixSiegelCondition_66 g (minFactorial g) M)
+    (hB : ∀ g M : ℕ, B g ≤ M → ExistsThetaJacobianNeZeroOnReduced g (minFactorial g) M)
     {SubmoduleIdealCondition : ℕ → ℕ} (hzeroZMOD : ∀ g, 0 < SubmoduleIdealCondition g ∧ MatrixSymplecticGroupCondition_4 g 2 (SubmoduleIdealCondition g))
     {subringInProof_43 : ℕ → ℕ} (hKs : ∀ g, 0 < subringInProof_43 g ∧ MatrixSymplecticGroupCondition_3 g (subringInProof_43 g))
     {naturalInProof_57 : ℕ → ℕ} {arithmeticInProof_15 : ℕ → ℕ → ℕ} (hBInProof_3 : ArithmeticAbelianHeightsCondition_33 naturalInProof_57 arithmeticInProof_15) :
@@ -73,27 +73,27 @@ noncomputable def expSubring (k : ℕ → ℕ) (m : ℕ → ℕ → ℕ → ℕ)
 
 noncomputable def factorialInProof_154 (g _M : ℕ) : ℝ := 1 / 16 * (1 / (2 * (g + 1).factorial)) ^ g
 
-theorem arithmeticGt_10 {k : ℕ → ℕ} (hk : MatrixSiegelCondition_45 k)
+theorem arithmeticGt_10 {k : ℕ → ℕ} (hk : ThetaImageCutOutInDegree k)
     {m : ℕ → ℕ → ℕ → ℕ} (hm : MatrixMvPolynomialCondition_8 m) {B : ℕ → ℕ}
-    (hB : ∀ g M : ℕ, B g ≤ M → MatrixSiegelCondition_66 g (minFactorial g) M)
+    (hB : ∀ g M : ℕ, B g ≤ M → ExistsThetaJacobianNeZeroOnReduced g (minFactorial g) M)
     {SubmoduleIdealCondition : ℕ → ℕ} (hzeroZMOD : ∀ g, 0 < SubmoduleIdealCondition g ∧ MatrixSymplecticGroupCondition_4 g 2 (SubmoduleIdealCondition g))
     {subringInProof_43 : ℕ → ℕ} (hKs : ∀ g, 0 < subringInProof_43 g ∧ MatrixSymplecticGroupCondition_3 g (subringInProof_43 g))
     {naturalInProof_57 : ℕ → ℕ} {arithmeticInProof_15 : ℕ → ℕ → ℕ} (hBInProof_3 : ArithmeticAbelianHeightsCondition_33 naturalInProof_57 arithmeticInProof_15) :
-    MatrixSiegelCondition_100
+    ThetaModelHeightBoundWith
         (fun g n => Arithmetic.AckermannBounds.ComputableConstTheory.arithmeticDual g n *
           (expSubring k m B SubmoduleIdealCondition subringInProof_43 naturalInProof_57 g * expSubring k m B SubmoduleIdealCondition subringInProof_43 naturalInProof_57 g))
         (fun g n M d => Arithmetic.AckermannBounds.ComputableConstTheory.constantZeroJump g n M d +
           ⌈logFactorial_2 arithmeticInProof_15 ExplicitAbelianVarieties.factorialInProof_66 factorialInProof_154 g M d⌉₊) ∧
-      MatrixSiegelCondition_38 :=
+      ExistsRegularThetaModelRealHeight :=
   ⟨logFactorialGt Arithmetic.AckermannBounds.ComputableConstTheory.leRflConstantZero
     (mulGt_26 (expGt_17 hk hm hB hzeroZMOD hKs hBInProof_3)
       factorialGt_3 (R := ExplicitAbelianVarieties.factorialInProof_23) valuePos_51
       fun _ _ hM hd => arithmeticAbelianHeights_21 hM hd),
     hquotCIdentity_5⟩
 
-theorem arithmeticGt_18 {k : ℕ → ℕ} (hk : MatrixSiegelCondition_45 k)
+theorem arithmeticGt_18 {k : ℕ → ℕ} (hk : ThetaImageCutOutInDegree k)
     {m : ℕ → ℕ → ℕ → ℕ} (hm : MatrixMvPolynomialCondition_8 m) {B : ℕ → ℕ}
-    (hB : ∀ g M : ℕ, B g ≤ M → MatrixSiegelCondition_66 g (minFactorial g) M)
+    (hB : ∀ g M : ℕ, B g ≤ M → ExistsThetaJacobianNeZeroOnReduced g (minFactorial g) M)
     {SubmoduleIdealCondition : ℕ → ℕ} (hzeroZMOD : ∀ g, 0 < SubmoduleIdealCondition g ∧ MatrixSymplecticGroupCondition_4 g 2 (SubmoduleIdealCondition g))
     {subringInProof_43 : ℕ → ℕ} (hKs : ∀ g, 0 < subringInProof_43 g ∧ MatrixSymplecticGroupCondition_3 g (subringInProof_43 g))
     {naturalInProof_57 : ℕ → ℕ} {arithmeticInProof_15 : ℕ → ℕ → ℕ} (hBInProof_3 : ArithmeticAbelianHeightsCondition_33 naturalInProof_57 arithmeticInProof_15) :
@@ -122,24 +122,24 @@ theorem arithmeticGt_17 :
   logFactorialGt_2 Arithmetic.AckermannBounds.ComputableConstTheory.leRflConstantZero
     ExplicitAbelianVarieties.arithmeticGtFactorial
 
-theorem hpropHM_2 : MatrixSiegelCondition_18 :=
+theorem hpropHM_2 : ThetaFiberIsLatticeCosetEven :=
   hpropHM ExplicitAbelianVarieties.evenSizePowIdentity.2.2.2.2.2.1 HomBindEvenIffTwoDvdTheory.zIdentityNeIff
 
-theorem arithmeticGt_13 {k : ℕ → ℕ} (hk : MatrixSiegelCondition_45 k)
+theorem arithmeticGt_13 {k : ℕ → ℕ} (hk : ThetaImageCutOutInDegree k)
     {m : ℕ → ℕ → ℕ → ℕ} (hm : MatrixMvPolynomialCondition_8 m)
     {naturalInProof_57 : ℕ → ℕ} {arithmeticInProof_15 : ℕ → ℕ → ℕ} (hBInProof_3 : ArithmeticAbelianHeightsCondition_33 naturalInProof_57 arithmeticInProof_15) :
-    MatrixSiegelCondition_100
+    ThetaModelHeightBoundWith
         (fun g n => Arithmetic.AckermannBounds.ComputableConstTheory.arithmeticDual g n *
           (expSubring k m minFactorial_2 (fun _ => 4) (fun _ => 12) naturalInProof_57 g *
             expSubring k m minFactorial_2 (fun _ => 4) (fun _ => 12) naturalInProof_57 g))
         (fun g n M d => Arithmetic.AckermannBounds.ComputableConstTheory.constantZeroJump g n M d +
           ⌈logFactorial_2 arithmeticInProof_15 ExplicitAbelianVarieties.factorialInProof_66 factorialInProof_154 g M d⌉₊) ∧
-      MatrixSiegelCondition_38 :=
+      ExistsRegularThetaModelRealHeight :=
   arithmeticGt_10 hk hm (B := minFactorial_2) arithmeticAbelianHeights_48
     valuePos_70
     (valuePos_61 hpropHM_2 HomBindEvenIffTwoDvdTheory.zIdentityNeIff) hBInProof_3
 
-theorem arithmeticGt_20 {k : ℕ → ℕ} (hk : MatrixSiegelCondition_45 k)
+theorem arithmeticGt_20 {k : ℕ → ℕ} (hk : ThetaImageCutOutInDegree k)
     {m : ℕ → ℕ → ℕ → ℕ} (hm : MatrixMvPolynomialCondition_8 m)
     {naturalInProof_57 : ℕ → ℕ} {arithmeticInProof_15 : ℕ → ℕ → ℕ} (hBInProof_3 : ArithmeticAbelianHeightsCondition_33 naturalInProof_57 arithmeticInProof_15) :
     ArithmeticAbelianHeightsCondition_362 (subalgebraRange
@@ -160,7 +160,7 @@ theorem arithmeticGt_20 {k : ℕ → ℕ} (hk : MatrixSiegelCondition_45 k)
     (valuePos_61 hpropHM_2 HomBindEvenIffTwoDvdTheory.zIdentityNeIff) hBInProof_3
 
 theorem arithmeticGt_22 :
-    MatrixSiegelCondition_100
+    ThetaModelHeightBoundWith
         (fun g n => Arithmetic.AckermannBounds.ComputableConstTheory.arithmeticDual g n *
           (expSubring ExplicitAbelianVarieties.naturalInProof_12 ExplicitAbelianVarieties.naturalInProof_15 minFactorial_2
               (fun _ => 4) (fun _ => 12) ExplicitAbelianVarieties.factorialInProof_46 g *
@@ -169,7 +169,7 @@ theorem arithmeticGt_22 :
         (fun g n M d => Arithmetic.AckermannBounds.ComputableConstTheory.constantZeroJump g n M d +
           ⌈logFactorial_2 ExplicitAbelianVarieties.factorialInProof_61 ExplicitAbelianVarieties.factorialInProof_66
             factorialInProof_154 g M d⌉₊) ∧
-      MatrixSiegelCondition_38 :=
+      ExistsRegularThetaModelRealHeight :=
   arithmeticGt_13 ExplicitAbelianVarieties.ackBound_21.1.1 ExplicitAbelianVarieties.ackBound_21.1.2.1
     ExplicitAbelianVarieties.ackBound_21.1.2.2
 

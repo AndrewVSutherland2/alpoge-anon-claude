@@ -1,6 +1,6 @@
 module
 public import P.GaloisPrimeEstimates.ResidueVariableParts.ExpIdentityTopBound
-public import P.GaloisPrimeEstimates.WitnessUpdates.SubEqSubmoduleSystem
+public import P.GaloisPrimeEstimates.WitnessUpdates.PrimeIdealSmallWitnesses
 public import P.GaloisReductionEstimates.LiftingModels.PowLtCard
 public import P.FrobeniusLocalAnalysis.LowDigitEstimates.AddLeCard
 public import P.GaloisReductionEstimates.LiftingModels.ElimInr
@@ -14,7 +14,7 @@ public import P.GaloisPrimeEstimates.WitnessContexts.LogBound
 noncomputable section
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.FrobNatCastEqNatCastIffTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.FrobNatCastEqNatCastIffTheory
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field
 
 theorem decInProof {Γ Δ : Type} {Y : MixedSampleSpace → Δ} {Z : MixedSampleSpace → Γ} (f : Γ → Δ) (h : ∀ ω, Y ω = f (Z ω)) :
@@ -28,11 +28,11 @@ theorem submoduleHA {A B C : Type} [Fintype A] [Fintype B] [Fintype C] {X : Mixe
     ((Equiv.prodAssoc A B C).trans
       ((Equiv.prodCongr (Equiv.refl A) (Equiv.prodComm B C)).trans (Equiv.prodAssoc A C B).symm))
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.FrobNatCastEqNatCastIffTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.FrobNatCastEqNatCastIffTheory
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
-open ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.TEqSumEmptyTheory ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.FrobNatCastEqNatCastIffTheory
+open ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.TEqSumEmptyTheory ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.FrobNatCastEqNatCastIffTheory
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -105,7 +105,7 @@ theorem expIdentityEqW (hH : NeZeroMeasurableConditionCondition L) : ∃ c₂ : 
   have dA := mv (Function.update N α₀ N₁) N hA1 hN hS1 hS0 hoff T1 Ls
     (fun α h => (difNegCastHeq Ls α₀ X₁ h).symm) (N α₀ / K.Γ ^ 2) AevalMatrixCondition hUpdate_10 (by rw [Function.update_self]; exact hUpdate_6)
     hUpdate_4 hBaseChangeIdentity_2 _ hIsUnitEqMapNeZeroIff hls hZModIdentity_18
-  obtain ⟨π, hAlgebraicNumbersEqIntermediate, hWfDvdMonoidExistsIrreducibleFactor, hAlgebraMapShort⟩ := subEqSubmoduleSystem_2 w.toSubmoduleMaskElimMaskData w.algebraMapInProof_5.short w.algebraMapInProof_5.hM0Pos w.algebraMapInProof_5.hAlgebraMapBound_2 p
+  obtain ⟨π, hAlgebraicNumbersEqIntermediate, hWfDvdMonoidExistsIrreducibleFactor, hAlgebraMapShort⟩ := exists_house_le_span_pow_eq w.toSubmoduleMaskElimMaskData w.algebraMapInProof_5.short w.algebraMapInProof_5.hM0Pos w.algebraMapInProof_5.hAlgebraMapBound_2 p
     (by simpa [quantitativeInProof] using K.hAlgebraMapStrictBound_2)
   have hπ' : Ideal.span {π, ((K.Γ ^ 2 : ℕ) : 𝓞 L)} = RingHom.ker p.1.ι := by
     obtain ⟨k, hk⟩ := K.hPowIdentity_2
@@ -220,4 +220,4 @@ theorem expIdentityEqW (hH : NeZeroMeasurableConditionCondition L) : ∃ c₂ : 
     rw [dist_comm] at dA
     linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses

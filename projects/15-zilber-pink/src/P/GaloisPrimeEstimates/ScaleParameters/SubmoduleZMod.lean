@@ -80,7 +80,7 @@ theorem spanUniv_29 (hq : ∀ α, q α = Ω α * v α) (S : ∀ α, (MixedSample
   have hupImpl := spanLeLog w hq S hS hS0 hX P (s P) t (valuationSubringInProof_6 P) hst ht1Impl r hr (hT P hP) (hτ P hP) hLe_55 hnorm
     (hshift P hP) hpos submoduleZMod_126
   have hlowImpl := logLeSubmoduleZMod w hq hX P (s P) (r : ℝ≥0)
-  have differentiableOnEqExp : 0 ≤ Real.log P := Real.log_nonneg (by exact_mod_cast P.2.one_lt.le)
+  have argumentInProof_397 : 0 ≤ Real.log P := Real.log_nonneg (by exact_mod_cast P.2.one_lt.le)
   have e : ∑ α, (s P α : ℝ) * (Real.log P + (2 * r : ℕ) * Real.log (v α)) =
       ∑ α, (s P α : ℝ) * Real.log P + 2 * ((r : ℝ≥0) : ℝ) * ∑ α, (s P α : ℝ) * Real.log (v α) := by
     rw [Finset.mul_sum, ← Finset.sum_add_distrib]
@@ -88,8 +88,8 @@ theorem spanUniv_29 (hq : ∀ α, q α = Ω α * v α) (S : ∀ α, (MixedSample
     push_cast
     ring
   rw [e] at hupImpl
-  have h1 := mul_le_mul_of_nonneg_left hupImpl differentiableOnEqExp
-  have h2 := mul_le_mul_of_nonneg_left hlowImpl differentiableOnEqExp
+  have h1 := mul_le_mul_of_nonneg_left hupImpl argumentInProof_397
+  have h2 := mul_le_mul_of_nonneg_left hlowImpl argumentInProof_397
   nlinarith [h1, h2]
 
 end ZeroFreeHalfPlane

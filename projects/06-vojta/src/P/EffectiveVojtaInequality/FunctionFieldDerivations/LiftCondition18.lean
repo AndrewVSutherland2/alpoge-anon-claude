@@ -32,7 +32,7 @@ theorem oneLeMul_7 {a b : ℕ} {x : ℝ} (hab : a ≤ b) (h : 1 ≤ (a : ℝ) * 
     nlinarith
   nlinarith
 
-theorem powBoundInProof_693 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : (b + 2) ^ 2 ≤ G b :=
+theorem powBoundInProof_693 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : (b + 2) ^ 2 ≤ G b :=
   (Nat.pow_le_pow_right (by omega) (by omega)).trans (hG.2 b)
 
 end LiftCondition_8
@@ -58,7 +58,7 @@ theorem liftCondition_16 : LiftCondition_8 := by
       fun S _ _ _ x hD => ⟨R i f, ((hR i).2 f).1, fun Θ β Z => ((hR i).2 f).2 S x Θ β Z hD⟩
     exact ⟨m, Q, A, R', aevalEqEvalEval, h₀, he, hg, fun i =>
       ⟨depIffSupport.2 fun a ha => (depIffSupport.1 (hR i).1 a ha).trans (Nat.cast_le.2 hk), fun f => ⟨h₁ i f, h₂ i f⟩⟩⟩
-  have hk₁ : k' ≤ G (𝒜.W.natDegree + E + k') := (hG.valuationStrictBound_2 _).le.trans' (by omega)
+  have hk₁ : k' ≤ G (𝒜.W.natDegree + E + k') := (hG.lt_apply _).le.trans' (by omega)
   have hsq := powBoundInProof_693 hG g₁
   have hζ : (card ζ + 1) * (g + 1) ≤ (g + 1) * (g + 1) := Nat.mul_le_mul_right _ (by omega)
   have hcard : n + k' + e + d + card γ + card σ + card (Option ν) + card (Base 𝒜.W.natDegree g ζ) + card φ ≤
@@ -66,19 +66,19 @@ theorem liftCondition_16 : LiftCondition_8 := by
     simp only [Base, Fintype.card_sum, Fintype.card_prod, Fintype.card_option, Fintype.card_fin, Fintype.card_unit]
     refine le_trans ?_ hsq
     nlinarith [hg₁]
-  have hgg : g ≤ G g₁ := le_trans (by omega) (hG.valuationStrictBound_2 g₁).le
+  have hgg : g ≤ G g₁ := le_trans (by omega) (hG.lt_apply g₁).le
   obtain ⟨ρ, hρ, hDenIdentity_3⟩ := h γ σ (Option ν) (Base 𝒜.W.natDegree g ζ) φ ℬ I n k' e d (G g₁) δ C r
     (by simp [hℬ.trivial]) hn et' coverInProof_3 hcard hℬs (oneLeMul_7 hgg hδ)
     (hC.trans (Nat.cast_le.2 hgg)) (oneLeMul_7 hgg hr)
   have h₄ : 𝒜.W.natDegree + E + k' ≤ G^[4] g := by
     have h₀ : g ≤ G^[0] g := le_rfl
     have h₂ : 𝒜.W.natDegree + g + n + k ≤ G^[2] g :=
-      (hG.add_memInProof (hG.add_memInProof h₀ h₀) (hG.add_memInProof h₀ h₀)).trans' (by omega)
+      (hG.add_le_iterate_succ (hG.add_le_iterate_succ h₀ h₀) (hG.add_le_iterate_succ h₀ h₀)).trans' (by omega)
     have h₃ : E + k' ≤ G^[3] g := naturalInProof_42.trans (hG.powBoundInProof_4 h₂)
-    exact (hG.add_memInProof (hG.up h₀ (by omega : 0 ≤ 3)) h₃).trans' (by omega)
+    exact (hG.add_le_iterate_succ (hG.up h₀ (by omega : 0 ≤ 3)) h₃).trans' (by omega)
   have h₆ : g₁ ≤ G^[6] g := by
     have h₀ : g ≤ G^[0] g := le_rfl
-    exact hG.add_memInProof (hG.up (hG.add_memInProof h₀ h₀) (by omega)) (hG.powBoundInProof_4 h₄)
+    exact hG.add_le_iterate_succ (hG.up (hG.add_le_iterate_succ h₀ h₀) (by omega)) (hG.powBoundInProof_4 h₄)
   have h₈ : G (G g₁) ≤ G' g := hL.le (hG.powBoundInProof_4 (hG.powBoundInProof_4 h₆)) (by omega)
   exact ⟨ρ, oneLeMul_7 h₈ hρ, lift γ σ ν ζ φ 𝒜 I g E τ ℬ d e δ C r ρ hE etaleLam hτ hℬ hDenIdentity_3⟩
 

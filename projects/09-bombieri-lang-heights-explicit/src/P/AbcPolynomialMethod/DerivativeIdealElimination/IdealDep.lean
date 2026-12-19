@@ -20,13 +20,13 @@ theorem depDistinct [CharP K p] [Infinite K] {y : elimInr dep} (hy : y.1.2 + 1 =
   obtain ⟨x, hx, hxp⟩ := VarPderivCTheory.sIdentity_4 (p := p) (K := K) hy hy0
   set E := D p K (Finsupp.single x 1) with hE
   set f := VarPderivCTheory.θ K y Q with hf
-  have rEqZero : f ≠ 0 := fun h => hQ (by rw [← VarPderivCTheory.qIdentity_3 (y := y) Q, ← hf, h, map_zero])
+  have argumentInProof_438 : f ≠ 0 := fun h => hQ (by rw [← VarPderivCTheory.qIdentity_3 (y := y) Q, ← hf, h, map_zero])
   have hdy : (1 : ι → ℝ) y.1.1 * natDegreeBound p y = 1 := by rw [VarPderivCTheory.oneIdentity_80 hy, Pi.one_apply, one_mul]
   have hdx : asIdealEqP p 1 (Finsupp.single x 1) = natDegreeBound p x := by
     rw [VarPderivCTheory.finsuppEqMul, Pi.one_apply, Nat.cast_one, one_mul, one_mul]
   have hd : (f.natDegree : ℝ) ≤ γ := by
     have h0 : (f.coeff f.natDegree : idealMvPowerSeries K dep) ≠ 0 := fun h =>
-      rEqZero (Polynomial.leadingCoeff_eq_zero.1 (Subtype.ext h))
+      argumentInProof_438 (Polynomial.leadingCoeff_eq_zero.1 (Subtype.ext h))
     obtain ⟨a, ha⟩ := support_nonempty.2 h0
     have h1 := depIffSupport_2.1 (VarPderivCTheory.coeffMemSubmoduleDep_3 hγ f.natDegree) a ha
     have h2 := degreeNonneg (p := p) (ω := 1) (fun _ => zero_le_one) a
@@ -39,7 +39,7 @@ theorem depDistinct [CharP K p] [Infinite K] {y : elimInr dep} (hy : y.1.2 + 1 =
     rw [← VarPderivCTheory.fIdentity_8 g, VarPderivCTheory.conjEqPow, hxp, VarPderivCTheory.pderivEqPolynomial_4]
   set M := Matrix.of fun i k : Fin (f.natDegree + 1) => ((VarPderivCTheory.conj K y E)^[i] f).coeff k with hM
   refine ⟨(M.det : VarPderivCTheory.subalgebraMvPolynomial K y), ∑ i : Fin (f.natDegree + 1), (γ - i * natDegreeBound p x - i), ?_, ?_, ?_, ?_, M.det.2⟩
-  · exact fun h => htriImpl.matrixNeZero_4 oneLeExpExp rEqZero hdpImpl (Subtype.ext h)
+  · exact fun h => htriImpl.matrixNeZero_4 oneLeExpExp argumentInProof_438 hdpImpl (Subtype.ext h)
   · have hdetImpl : ((M.det : VarPderivCTheory.subalgebraMvPolynomial K y) : idealMvPowerSeries K dep) = ((VarPderivCTheory.subalgebraMvPolynomial K y).val.mapMatrix M).det :=
       AlgHom.map_det (VarPderivCTheory.subalgebraMvPolynomial K y).val M
     rw [hdetImpl]

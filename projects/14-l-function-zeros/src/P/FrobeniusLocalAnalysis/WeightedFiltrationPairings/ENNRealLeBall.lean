@@ -9,7 +9,7 @@ public import P.Framework.GaussianModels.StepRankIntegrals.GeometryPlace
 noncomputable section
 open scoped NNReal BigOperators
 
-namespace ArtinLSeries.LocalImpl.MetricSpaceDivPowTheory
+namespace ArtinLSeries.ResidueTowers.MetricSpaceDivPowTheory
 
 open ArithmeticProofFramework ArithmeticProofFramework.IsCompleteCAT0
 open Filter Topology
@@ -99,4 +99,4 @@ theorem distLePow_47 {K : Set X} (hK : IsClosedConvexNonempty K) {s : Finset ι}
   rw [dist_comm]
   linarith
 
-end ArtinLSeries.LocalImpl.MetricSpaceDivPowTheory
+end ArtinLSeries.ResidueTowers.MetricSpaceDivPowTheory

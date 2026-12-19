@@ -9,7 +9,7 @@ public import Mathlib.Data.ZMod.QuotientRing
 
 @[expose] public section
 
-namespace ArtinLSeries.GalIsDedekindDomainTheory.PadicAlgClCondition_2
+namespace ArtinLSeries.LogEulerProduct.PadicAlgClCondition_2
 
 open NumberField IsDedekindDomain
 
@@ -78,4 +78,4 @@ theorem heightOneSpectrumEqAsIdeal_3 {K : Type} [Field K] [NumberField K] {B : S
     rw [Ideal.mem_comap, map_natCast] at hmem
     exact Ideal.dvd_span_singleton.mpr hmem
 
-end ArtinLSeries.GalIsDedekindDomainTheory.PadicAlgClCondition_2
+end ArtinLSeries.LogEulerProduct.PadicAlgClCondition_2

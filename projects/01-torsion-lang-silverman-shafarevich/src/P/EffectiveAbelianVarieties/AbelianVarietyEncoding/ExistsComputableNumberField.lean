@@ -22,18 +22,18 @@ theorem computableFunProp_2 (hβ : ∀ n, β n ≤ n) (s : ComputableMatrixCondi
     fun n K _ A e g F hb hd hK good => ?_⟩
   have dim := F.dim_eq
   subst dim
-  obtain ⟨Ω, j, fac, -, mapsToIdentity, span⟩ := s n K A _ _ _ _ hb hd hK good F.parameterExp
+  obtain ⟨Ω, j, fac, -, argumentInProof_484, span⟩ := s n K A _ _ _ _ hb hd hK good F.parameterExp
   replace hd := hd.trans (hβ n)
   obtain ⟨j', powEqU, pr⟩ := existsMatrixOfReal fac.1
-  obtain rfl : j = j' := mapsToIdentity.equivEqZero (mapsToIdentity.1.trans powEqU.1.symm)
+  obtain rfl : j = j' := argumentInProof_484.equivEqZero (argumentInProof_484.1.trans powEqU.1.symm)
   have card : Fintype.card (Fin (8 * GaloisIsCommMonObjOfIsProperOfTheory.dim A) ⊕ Fin (8 * GaloisIsCommMonObjOfIsProperOfTheory.dim A)) ≤ t n := by
     rw [Fintype.card_sum, Fintype.card_fin]
     exact le_add_left (by omega)
   replace span : SubringMatrixAddSubgroupCondition j (-J _ ℤ) (t n) := fun T hT => (span T hT).imp fun _ h =>
     ⟨h.1, AddSubgroup.closure_mono (fun _ => And.imp_right (·.trans (Nat.cast_le.2 (Nat.le_add_right _ _)))) h.2⟩
-  exact ⟨MatrixTraceCondition_2.actionInProof (MatrixAddSubgroupCondition.adjointNorm fac F.periodComplex F.kernel mapsToIdentity (MatrixSquareAlternatingBlockData.adjointNorm pr card span))
+  exact ⟨MatrixTraceCondition_2.actionInProof (MatrixAddSubgroupCondition.adjointNorm fac F.periodComplex F.kernel argumentInProof_484 (MatrixSquareAlternatingBlockData.adjointNorm pr card span))
     (Nat.factorial_dvd_factorial (Nat.le_add_right _ _)), (MatrixDetCondition_5.existsIsUnitDet
-      (fac.altPos mapsToIdentity (Nat.factorial_ne_zero _) (f _ j _ _ card pr span))
+      (fac.altPos argumentInProof_484 (Nat.factorial_ne_zero _) (f _ j _ _ card pr span))
       (Nat.factorial_ne_zero _) F.periodComplex F.kernel).imp
       fun E h => MatrixAlternatingPosDefComplexData.actionInProof h (Nat.dvd_factorial (by positivity) (Nat.le_add_left _ _))⟩
 
@@ -65,10 +65,10 @@ theorem computableComputable (hβ : ∀ n, β n ≤ n) (f : ComputableAddSubgrou
     fun_prop
   refine ⟨fun n k => Q (factorialTowerConst (n + 8 + k.factorial) + S n + (9 * n + (F (S n + 16 * n + k)).factorial)),
     hH, fun n k K _ A σ U t u hb hA hK good x Ω ⟨mvPowerSeriesPderiv, N, hN, ker, exp⟩ => ?_⟩
-  obtain ⟨W, j, factor, low, mapsToIdentity, span⟩ := s n K A σ U t u hb hA hK good x
+  obtain ⟨W, j, factor, low, argumentInProof_484, span⟩ := s n K A σ U t u hb hA hK good x
   replace hb := hb.trans (hβ n)
   replace hA := hA.trans (hβ n)
-  have inside := f _ _ (S n + 16 * n + k) _ W j Ω (by omega) factor mapsToIdentity (span.mono (by omega))
+  have inside := f _ _ (S n + 16 * n + k) _ W j Ω (by omega) factor argumentInProof_484 (span.mono (by omega))
     ⟨mvPowerSeriesPderiv, N, hN, ker, fun v hvImpl => by
       obtain ⟨a, ha⟩ := Nat.factorial_dvd_factorial (Nat.le_add_left k (S n + 16 * n))
       rw [ha, mul_nsmul]
@@ -94,16 +94,16 @@ theorem computableFactorial_24 (hβ : ∀ n, β n ≤ n) (h : ComputableFactoria
   obtain ⟨H, hH, h⟩ := h
   obtain ⟨Q, hQ, q⟩ := logHeightBound_5
   obtain ⟨B, hB, b⟩ : ∃ B : ℕ × ℕ → ℕ, Computable B ∧ ∀ n t, ∃ D, (((16 * t) ^ 2) ^ (2 * n)).factorial * n +
-      (16 * t) ^ 2 = D ∧ D + 3 ^ (towerConstImpl D * (n * n.factorial + n + 1)) + (factorialInProof_4 (n + t) + 3 ^
-        (towerConstImpl (factorialInProof_4 (n + t)) * (n * n.factorial + n + 1))) + (H n t + (n + n + 1 + t)) = B (n, t) := by
+      (16 * t) ^ 2 = D ∧ D + 3 ^ (discrBoundConst D * (n * n.factorial + n + 1)) + (factorialInProof_4 (n + t) + 3 ^
+        (discrBoundConst (factorialInProof_4 (n + t)) * (n * n.factorial + n + 1))) + (H n t + (n + n + 1 + t)) = B (n, t) := by
     have c₁ : Computable fun x : ℕ × ℕ => (((16 * x.2) ^ 2) ^ (2 * x.1)).factorial * x.1 + (16 * x.2) ^ 2 := by
       fun_prop
     have c₂ : Computable factorialInProof_4 := by
       unfold factorialInProof_4
       fun_prop
-    have c₃ : Computable fun x : ℕ × ℕ => x.2 + 3 ^ (towerConstImpl x.2 * (x.1 * x.1.factorial + x.1 + 1)) := by
+    have c₃ : Computable fun x : ℕ × ℕ => x.2 + 3 ^ (discrBoundConst x.2 * (x.1 * x.1.factorial + x.1 + 1)) := by
       have := computableTowerConst
-      generalize towerConstImpl = τ at this ⊢
+      generalize discrBoundConst = τ at this ⊢
       fun_prop
     exact ⟨_, affineHeightIdeal.add (affineHeightIdeal.add (c₃.comp (.pair .fst c₁)) (c₃.comp (.pair .fst (c₂.comp (affineHeightIdeal.add .fst .snd)))))
       (affineHeightIdeal.add hH (by fun_prop : Computable fun x : ℕ × ℕ => x.1 + x.1 + 1 + x.2)), fun _ _ => ⟨_, rfl, rfl⟩⟩
@@ -149,7 +149,7 @@ theorem computableFactorial_24 (hβ : ∀ n, β n ≤ n) (h : ComputableFactoria
   replace metricStrictBound := natAbsLeFactorial hK size metricStrictBound
   replace eq := eq.trans eq'
   have minpolyIdentity := eq' ▸ Y.minpolyIdentity
-  generalize 3 ^ (towerConstImpl D * _) = x₁, 3 ^ (towerConstImpl _ * _) = x₂, factorialInProof_4 _ = x₃ at b deg metricStrictBound hFix_2
+  generalize 3 ^ (discrBoundConst D * _) = x₁, 3 ^ (discrBoundConst _ * _) = x₂, factorialInProof_4 _ = x₃ at b deg metricStrictBound hFix_2
   have hL : finrank ℚ L ≤ B := deg.trans (by omega)
   have ht := q _ _ 1 M B L z _ (by omega) one_ne_zero M₀ hL z.pNeEval (eq ▸ low.mono (by omega)) (leRfl_8 _)
   obtain ⟨ω, l₁, o₁, f₁⟩ := existsRangeRingAut z.i hL (metricStrictBound.trans (by omega))

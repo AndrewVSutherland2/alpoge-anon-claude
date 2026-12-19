@@ -7,7 +7,7 @@ open affineHeightIdeal Filter
 
 theorem isSaturatedIff_8 {ι : Type} {F : Filter ι} {p : ℕ} [Fact p.Prime] {w : ι → AlgebraicNumbers → PadicAlgCl p}
     {e : AlgebraicNumbers → PadicAlgCl p} (h : ∀ z, ∀ᶠ i in F, w i z = e z) (φ : BaseIntNotPairCases) (s : ℕ → AlgebraicNumbers) :
-    ∀ᶠ i in F, (φ.IsSaturatedImpl p fun k => w i (s k)) ↔ φ.IsSaturatedImpl p fun k => e (s k) := by
+    ∀ᶠ i in F, (φ.Realize p fun k => w i (s k)) ↔ φ.Realize p fun k => e (s k) := by
   filter_upwards [eventually_all.2 fun k : Fin (φ.encodeBound_2 + 1) => h (s k)] with i hi
   exact isSaturatedIff φ fun k hk => hi ⟨k, Nat.lt_succ_of_le hk⟩
 
@@ -132,7 +132,7 @@ theorem unionEqNumberField (h : ComputablePredPrimeCondition) (hc : ComputablePr
     (ComputableEncodeBoundCondition.const (computablePredIdentity (snd Computable.snd) (const true)))).foldrAndMem id') hxs
   obtain ⟨e, he⟩ := computablePredGt_10 (A := ℕ) (G := fun p => Fact p.Prime)
     (X := fun p _ => AlgebraicNumbers →+* PadicAlgCl p)
-    (fun p _ (q : ℕ × List AlgebraicNumbers) e => ∃ φ : BaseIntNotPairCases, φ.encodeBound_2 = q.1 ∧ φ.IsSaturatedImpl p fun i => e (q.2.getD i 0))
+    (fun p _ (q : ℕ × List AlgebraicNumbers) e => ∃ φ : BaseIntNotPairCases, φ.encodeBound_2 = q.1 ∧ φ.Realize p fun i => e (q.2.getD i 0))
     (fun p _ => ⟨supIdentity p⟩)
     (k1Impl.of_eq fun z => exists_congr fun _ => exists_congr fun e => forall₂_congr fun q hq => by
       have : ∀ i, (xs z.2).getD ((q.1.2.map fun w => (xs z.2).idxOf w).getD i 0) 0 =

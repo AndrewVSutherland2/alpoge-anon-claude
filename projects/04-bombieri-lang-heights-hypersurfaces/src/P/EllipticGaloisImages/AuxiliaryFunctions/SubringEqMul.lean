@@ -88,7 +88,7 @@ private theorem valuationStrictBound_5 {r : ℕ} (β : Fin r → ℕ → ℂ) :
   rw [Matrix.det_unique, Matrix.sub_apply, sub_eq_zero] at h2
   simpa only [Matrix.mul_apply, Matrix.of_apply, Finset.sum_mul] using h2
 
-private theorem isDedekindDomainIdentity {n r : ℕ} (S : Fin n → Fin r) (h : Fin n → Fin r → ℂ) :
+private theorem sum_fiberwise_eq_sum_apply {n r : ℕ} (S : Fin n → Fin r) (h : Fin n → Fin r → ℂ) :
     ∑ i, ∑ a ∈ Finset.univ.filter (fun a => S a = i), h a i = ∑ a, h a (S a) := by
   rw [← Finset.sum_fiberwise Finset.univ S (fun a => h a (S a))]
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun a ha => ?_
@@ -164,13 +164,13 @@ theorem subringEqMul_2 {ι : Type} {r : ℕ} (β : Fin r → ℕ → subringInPr
           simp only [Finset.mul_sum, Finset.sum_mul]
       _ = ∑ i, ∑ a, ∑ a' ∈ Finset.univ.filter (fun a => S a = i), ∑ b, ∑ b',
             w * ((C x (L b') (L b) : ℂ) * A b' a' * A b a) * β i k * β (S a) l :=
-          Finset.sum_congr rfl fun i _ => isDedekindDomainIdentity S (fun a i' => ∑ a' ∈ Finset.univ.filter
+          Finset.sum_congr rfl fun i _ => sum_fiberwise_eq_sum_apply S (fun a i' => ∑ a' ∈ Finset.univ.filter
             (fun a => S a = i), ∑ b, ∑ b',
               w * ((C x (L b') (L b) : ℂ) * A b' a' * A b a) * β i k * β i' l)
       _ = ∑ a, ∑ i, ∑ a' ∈ Finset.univ.filter (fun a => S a = i), ∑ b, ∑ b',
             w * ((C x (L b') (L b) : ℂ) * A b' a' * A b a) * β i k * β (S a) l :=
           Finset.sum_comm
-      _ = _ := Finset.sum_congr rfl fun a _ => isDedekindDomainIdentity S (fun a' i => ∑ b, ∑ b',
+      _ = _ := Finset.sum_congr rfl fun a _ => sum_fiberwise_eq_sum_apply S (fun a' i => ∑ b, ∑ b',
             w * ((C x (L b') (L b) : ℂ) * A b' a' * A b a) * β i k * β (S a) l)
   rw [hL, hC x k l, ← complexInProof_7]
   push_cast

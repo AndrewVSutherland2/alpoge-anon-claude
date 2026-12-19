@@ -1,6 +1,6 @@
 module
 public import P.GaloisPrimeEstimates.BumpProfiles.NeZeroAlgebraMapCondition
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.TowerConstants
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.DigitLevelRules
 public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.IsAdmissibleWindow
 public import P.GaloisPrimeEstimates.ProjectiveLineWindows.AddEqMin
 public import P.ResidueConePoints.DigitShiftInvariance.EmbeddingEqIndicatorIdentity

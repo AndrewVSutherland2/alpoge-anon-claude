@@ -209,7 +209,7 @@ private lemma logHeightLeFinrank_19 {L : Type} [Field L] [NumberField L] {θ : L
       ((minpoly.natDegree_le θ).trans hd))
   have hw : (0 : ℝ) ≤ finrank ℚ L := Nat.cast_nonneg _
   have hd0Impl : (0 : ℝ) ≤ d := Nat.cast_nonneg d
-  have differentiableOnEqExp : 0 ≤ Real.log ((d : ℝ) + 1) := Real.log_nonneg (by linarith)
+  have argumentInProof_397 : 0 ≤ Real.log ((d : ℝ) + 1) := Real.log_nonneg (by linarith)
   refine (logHeightLeFinrank_7 p θ).trans ?_
   have hN' : (p.natDegree : ℝ) ≤ d := by exact_mod_cast hN
   have htermImpl : ∀ i ∈ Finset.range (p.natDegree + 1),
@@ -239,25 +239,25 @@ private lemma logHeightLeFinrank_19 {L : Type} [Field L] [NumberField L] {θ : L
     mul_le_mul_of_nonneg_right (by push_cast; linarith) hτ
   linarith
 
-private lemma addBound_241 {w d T P C' logLeNatAbs : ℝ} (hw : 0 ≤ w) (hWLeD : w ≤ d) (hT : 1 ≤ T)
-    (hP : 0 ≤ P) (hC' : 0 ≤ C') (hlg : 0 ≤ logLeNatAbs) :
-    w * logLeNatAbs + (d + 1) * (2 * w * (C' * (w * (P * T) + 1) + logLeNatAbs) + d * (w * (P * T))) ≤
-      w * ((logLeNatAbs + (d + 1) * (2 * (C' * (d * P + 1) + logLeNatAbs) + d * P)) * T) := by
+private lemma addBound_241 {w d T P C' argumentInProof_481 : ℝ} (hw : 0 ≤ w) (hWLeD : w ≤ d) (hT : 1 ≤ T)
+    (hP : 0 ≤ P) (hC' : 0 ≤ C') (hlg : 0 ≤ argumentInProof_481) :
+    w * argumentInProof_481 + (d + 1) * (2 * w * (C' * (w * (P * T) + 1) + argumentInProof_481) + d * (w * (P * T))) ≤
+      w * ((argumentInProof_481 + (d + 1) * (2 * (C' * (d * P + 1) + argumentInProof_481) + d * P)) * T) := by
   have hd : 0 ≤ d := hw.trans hWLeD
   have hPdimT : 0 ≤ P * T := mul_nonneg hP (by linarith)
-  have e1 : w * logLeNatAbs ≤ w * (logLeNatAbs * T) := mul_le_mul_of_nonneg_left (le_mul_of_one_le_right hlg hT) hw
+  have e1 : w * argumentInProof_481 ≤ w * (argumentInProof_481 * T) := mul_le_mul_of_nonneg_left (le_mul_of_one_le_right hlg hT) hw
   have e2 : C' * (w * (P * T) + 1) ≤ C' * ((d * P + 1) * T) := by
     refine mul_le_mul_of_nonneg_left ?_ hC'
     have := mul_le_mul_of_nonneg_right hWLeD hPdimT
     linarith
-  have e3Impl : 2 * w * (C' * (w * (P * T) + 1) + logLeNatAbs) ≤ 2 * w * (C' * ((d * P + 1) * T) + logLeNatAbs * T) :=
+  have e3Impl : 2 * w * (C' * (w * (P * T) + 1) + argumentInProof_481) ≤ 2 * w * (C' * ((d * P + 1) * T) + argumentInProof_481 * T) :=
     mul_le_mul_of_nonneg_left (add_le_add e2 (le_mul_of_one_le_right hlg hT)) (by linarith)
   have e4 := mul_le_mul_of_nonneg_left (add_le_add_left e3Impl (d * (w * (P * T))))
     (by linarith : (0 : ℝ) ≤ d + 1)
-  have e5 : w * (logLeNatAbs * T) + (d + 1) * (d * (w * (P * T)) + 2 * w * (C' * ((d * P + 1) * T) +
-      logLeNatAbs * T)) = w * ((logLeNatAbs + (d + 1) * (2 * (C' * (d * P + 1) + logLeNatAbs) + d * P)) * T) := by ring
-  have e6 : (d + 1) * (2 * w * (C' * (w * (P * T) + 1) + logLeNatAbs) + d * (w * (P * T))) =
-      (d + 1) * (d * (w * (P * T)) + 2 * w * (C' * (w * (P * T) + 1) + logLeNatAbs)) := by ring
+  have e5 : w * (argumentInProof_481 * T) + (d + 1) * (d * (w * (P * T)) + 2 * w * (C' * ((d * P + 1) * T) +
+      argumentInProof_481 * T)) = w * ((argumentInProof_481 + (d + 1) * (2 * (C' * (d * P + 1) + argumentInProof_481) + d * P)) * T) := by ring
+  have e6 : (d + 1) * (2 * w * (C' * (w * (P * T) + 1) + argumentInProof_481) + d * (w * (P * T))) =
+      (d + 1) * (d * (w * (P * T)) + 2 * w * (C' * (w * (P * T) + 1) + argumentInProof_481)) := by ring
   linarith
 
 private lemma addLeMul_12 {w K1 K2 P T B : ℝ} (hw : 0 ≤ w) (hK1 : 0 ≤ K1) (hT : 1 ≤ T)
@@ -356,7 +356,7 @@ private lemma logBound_251 {σ : Type} [Fintype σ] (P : MvPolynomial σ ℤ) {N
 theorem computableGtIntermediateField : ComputableConditionCondition_12 := by
   rintro ⟨G, hCoeffMemSubring, hCLeH_2⟩
   refine ⟨fun N => arithmeticAbelianHeights_254 (G N) N, computableGt_259 hCoeffMemSubring, ?_⟩
-  intro 𝒞 N g d intermediateFieldInProof_6 C₀ a₀ α hsize hCoeffLeN hDLeN hKN hgood_5
+  intro 𝒞 N g d argumentInProof_435 C₀ a₀ α hsize hCoeffLeN hDLeN hKN hgood_5
   obtain ⟨-, -, -, -, -, -, hNBound_7, hNBound_9, hNatDegreeEqLtSuccSelf, -, -, -, hWDvdN, -, -⟩ := hsize
   have carrierInProof_16 := hCLeH_2 N d hDLeN
   set P : ℝ := (N : ℝ) with hPdef
@@ -487,7 +487,7 @@ theorem computableGtIntermediateField : ComputableConditionCondition_12 := by
   · intro q hq
     simp only [Finset.mem_union, Finset.mem_biUnion, Finset.mem_univ, true_and] at hq
     rcases hq with (h | ⟨i, h⟩) | ⟨i, h⟩ <;> exact Nat.prime_of_mem_primeFactors h
-  · unfold PadicValNatData.PrimeIsDedekindDomainCondition PadicValNatData.IsDedekindDomainHeightOneSpectrum PadicValNatData.IsDedekindDomainHeightOneSpectrum_2
+  · unfold PadicValNatData.UnitsIntegralOutside PadicValNatData.IsPrimitiveAbove PadicValNatData.IsIntegralAbove
     refine ⟨fun q hq hqnImpl => ?_, fun q hq hqS => ?_⟩
     · exact Finset.mem_union_left _ (Finset.mem_union_left _
         (Nat.mem_primeFactors.2 ⟨hq, Int.natCast_dvd.1 hqnImpl, Int.natAbs_ne_zero.2 hn.ne'⟩))

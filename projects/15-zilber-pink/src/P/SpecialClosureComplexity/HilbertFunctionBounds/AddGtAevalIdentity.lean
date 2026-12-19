@@ -1,7 +1,7 @@
 import P.PadicFrobeniusMethod.WeightSupportedMatrices.MvPowerSeriesTop
 import P.SpecialClosureComplexity.HilbertFunctionBounds.CoeNnnormLeToNNRealIffCoeLe
 import P.SpecialClosureComplexity.HilbertFunctionBounds.ConstantZeroNumberField
-import P.SpecialClosureComplexity.HilbertFunctionBounds.NNeBall
+import P.SpecialClosureComplexity.HilbertFunctionBounds.EventuallyApproximatesLinearOnGraph
 import P.SpecialClosureComplexity.HilbertFunctionBounds.Nonnegative
 import P.SpecialClosureComplexity.HilbertFunctionBounds.NaEvalMapAlgebraMap
 set_option autoImplicit false
@@ -20,7 +20,7 @@ theorem addGtAevalIdentity : FiniteDimensionalNumberField_2 := fun n => by
   obtain ⟨s, s0, s1, s2⟩ := h k b X fd (by linarith) fun i => ⟨(hb i).1, (hb i).2.imp fun d e => ⟨e.1, by
     rintro _ (rfl | rfl)
     exacts [e.2.1, e.2.2]⟩⟩
-  obtain ⟨r, existsNumberFieldFinrank, tendstoGtAtTop, r1, r2, addBound⟩ := LieSubtypeCondition.subStrictBound (fun L _ _ => existsCountableFinBasis) k b s fd hX (fun i => (hb i).1) s0 s1 s2
-  exact ⟨r, existsNumberFieldFinrank, tendstoGtAtTop, r1, r2, fun p v => addBound p v.ν v.σ v.sumLeMul v.hp.1 (v.hp.2.trans_lt (inv_lt_one_of_one_lt₀ (Nat.one_lt_cast.2 v.hp.1.one_lt)))
+  obtain ⟨r, argumentInProof_468, tendstoGtAtTop, r1, r2, addBound⟩ := LieSubtypeCondition.subStrictBound (fun L _ _ => existsCountableFinBasis) k b s fd hX (fun i => (hb i).1) s0 s1 s2
+  exact ⟨r, argumentInProof_468, tendstoGtAtTop, r1, r2, fun p v => addBound p v.ν v.σ v.sumLeMul v.hp.1 (v.hp.2.trans_lt (inv_lt_one_of_one_lt₀ (Nat.one_lt_cast.2 v.hp.1.one_lt)))
     fun a => (v.fr a).2⟩
 end PureShimura.PowerSeriesExpansions

@@ -59,7 +59,7 @@ theorem fromColsLeLog (h₀ : A.IsStepGenerated S₀) (ht : (S₀.map t : A.M.Su
   have e : fromCols (c • t) (q • (1 : Matrix Unit Unit ℚ)) = c • fromCols t ((q / c) • 1) := by
     ext k (i | i) <;> simp [mul_div_cancel₀ _ hc.ne']
   have top : (directSumSubspace S₀ U).map (fromCols t ((q / c) • (1 : Matrix Unit Unit ℚ))) = ⊤ := by
-    rw [directSumSubmodulesIdentity, ht, top_sup_eq]
+    rw [directSumIdentity, ht, top_sup_eq]
   have h := (abs_le.1 (d.matrixLeCard_2 h₀ ht hU (div_pos hq hc) hn)).2
   have hc' : (0 : ℝ) < c := Rat.cast_pos.2 hc
   rw [Rat.cast_div, Real.log_div (Rat.cast_pos.2 hq).ne' hc'.ne'] at h
@@ -96,10 +96,10 @@ theorem fromColsBound_2 {Γ : A.M.Sub ι'} (hΓ : A.IsStepGenerated Γ) (h₀ : 
     rw [productSubmodulesIdentity_3, ← subEqTop_7]
     congr 1
     funext j
-    rw [directSumSubmodulesIdentity, smulMemMapSmulEq (hc j).isUnit, ht, top_sup_eq]
+    rw [directSumIdentity, smulMemMapSmulEq (hc j).isUnit, ht, top_sup_eq]
   have snd : Function.Injective (Prod.snd : Unit × J → J) := Prod.snd_injective
   have mon := d.optionEquivLeftEqZero (submoduleSystemSub_3 fun j => submoduleSystemDirectSumSubmodules h₀ (hU j)) hS (t := blockDiagonal T) (t' := blockDiagonal T * G)
-    one_pos norm le (by rw [sub_self, comapSubmoduleEqTop]; exact le_top)
+    one_pos norm le (by rw [sub_self, comapEqTop]; exact le_top)
     (by rw [top', mvPolynomialIffEval, ← SubmoduleSystem.Sub.hIdentity, top, SubmoduleSystem.Sub.subEqTop_5 (matrixEqOne_21 snd)])
   have perm := d.submatrixIdentity_6 (Equiv.refl _) (Equiv.uniqueProd J Unit).symm hS (fromCols r (q • 1))
   rw [AnalyticOnNhdBallMapsToKroneckerData.equivEqS] at perm

@@ -194,16 +194,16 @@ theorem tendstoGtAtTop_41 (u : ℕ → L2Filtration L) (h : ∀ N n m, N ≤ n �
     gcongr
     exacts [ioiNonneg _ _, by simpa using (h 0 n 0 n.zero_le le_rfl).le]
   let y : L2Filtration L := .ofIsL2Filtration s (antitoneMeasurable anti left lim valuationLePow)
-  have isOpenMemTarget : ∀ n, ∀ᶠ m in atTop, l2Dist (u n) (u m) ≤ (1 / 2) ^ n := fun n =>
+  have argumentInProof_479 : ∀ n, ∀ᶠ m in atTop, l2Dist (u n) (u m) ≤ (1 / 2) ^ n := fun n =>
     (eventually_ge_atTop n).mono fun m hm => (h n n m le_rfl hm).le
   have aMemIntermediateField : Tendsto (fun n : ℕ => (1 / 2 : ℝ) ^ n) atTop (𝓝 0) := summable_geometric_two.tendsto_atTop_zero
   have one : ∀ n, ∫ a, rankDistance ((u n).step a) (y.step a) ≤ √(totalRank L) * (1 / 2) ^ n := fun n => by
     rw [← ENNReal.ofReal_le_ofReal_iff (by positivity),
       ofReal_integral_eq_lintegral_ofReal (integrableGtStep_9 _ y) (.of_forall fun a => valueNonneg_8 _ _)]
     refine eNNRealLeC (fun m => measurableGtStep_2 (u n) (u m)) (lim.mono fun a => tendstoGtStep_2 _)
-      ((isOpenMemTarget n).mono fun m hm => (eNNRealBound_27 _ _).trans (ENNReal.ofReal_le_ofReal (by gcongr)))
+      ((argumentInProof_479 n).mono fun m hm => (eNNRealBound_27 _ _).trans (ENNReal.ofReal_le_ofReal (by gcongr)))
   have l1 : Tendsto (fun n => ∫ a, rankDistance ((u n).step a) (y.step a)) atTop (𝓝 0) :=
     squeeze_zero (fun n => integral_nonneg fun a => valueNonneg_8 _ _) one (by simpa using aMemIntermediateField.const_mul √(totalRank L))
-  exact ⟨y, squeeze_zero (fun n => ioiNonneg _ _) (fun n => cBound_15 (by positivity) l1 (isOpenMemTarget n)) aMemIntermediateField⟩
+  exact ⟨y, squeeze_zero (fun n => ioiNonneg _ _) (fun n => cBound_15 (by positivity) l1 (argumentInProof_479 n)) aMemIntermediateField⟩
 
 end ArithmeticProofFramework.IntegrableSqMeasureTheory

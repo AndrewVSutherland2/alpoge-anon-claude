@@ -98,25 +98,25 @@ private lemma powBoundInProof_1732 {d m hCardLeR_2 c' D : ℕ} {κ C' : ℝ} (hD
       _ ≤ y ^ e := pow_le_pow_right₀ hy (by omega)
       _ ≤ _ := hfinalImpl
 
-private lemma powBoundInProof_1963 {G : ℕ → ℕ} (hG : ValuationCondition G) {i b d m hCardLeR_2 c' : ℕ} (hd : d ≤ G^[i] b)
+private lemma powBoundInProof_1963 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b d m hCardLeR_2 c' : ℕ} (hd : d ≤ G^[i] b)
     (hm : m ≤ G^[i] b) (hPowBound_83 : hCardLeR_2 ≤ G^[i] b) (hc' : c' ≤ G^[i] b) : arithmeticInProof_113 d m hCardLeR_2 c' ≤ G^[i + 12] b := by
-  have h1 : hCardLeR_2 + c' ≤ G^[i + 1] b := hG.add_memInProof hPowBound_83 hc'
+  have h1 : hCardLeR_2 + c' ≤ G^[i + 1] b := hG.add_le_iterate_succ hPowBound_83 hc'
   have ha : hCardLeR_2 + c' + 1 ≤ G^[i + 2] b := hG.succLeCastSucc h1
   have ha1Impl : hCardLeR_2 + c' + 1 + 1 ≤ G^[i + 3] b := hG.succLeCastSucc ha
   have hd1Impl : d + 1 ≤ G^[i + 3] b := hG.up (hG.succLeCastSucc hd) (by omega)
-  have hb : (hCardLeR_2 + c' + 1 + 1) * (d + 1) ≤ G^[i + 4] b := hG.mulLeMax ha1Impl hd1Impl
-  have h2aImpl : 2 * (hCardLeR_2 + c' + 1) ≤ G^[i + 3] b := hG.mulLeMax (hG.subalgebraBound (by norm_num)) ha
-  have hda : d + 2 * (hCardLeR_2 + c' + 1) ≤ G^[i + 4] b := hG.add_memInProof (hG.up hd (by omega)) h2aImpl
-  have hDistEqBy_15 : d + 2 * (hCardLeR_2 + c' + 1) + (hCardLeR_2 + c' + 1 + 1) * (d + 1) ≤ G^[i + 5] b := hG.add_memInProof hda hb
+  have hb : (hCardLeR_2 + c' + 1 + 1) * (d + 1) ≤ G^[i + 4] b := hG.mul_le_iterate_succ ha1Impl hd1Impl
+  have h2aImpl : 2 * (hCardLeR_2 + c' + 1) ≤ G^[i + 3] b := hG.mul_le_iterate_succ (hG.subalgebraBound (by norm_num)) ha
+  have hda : d + 2 * (hCardLeR_2 + c' + 1) ≤ G^[i + 4] b := hG.add_le_iterate_succ (hG.up hd (by omega)) h2aImpl
+  have hDistEqBy_15 : d + 2 * (hCardLeR_2 + c' + 1) + (hCardLeR_2 + c' + 1 + 1) * (d + 1) ≤ G^[i + 5] b := hG.add_le_iterate_succ hda hb
   have he : subgroupEquivMvPolynomial d hCardLeR_2 c' ≤ G^[i + 6] b :=
-    hG.add_memInProof hDistEqBy_15 (hG.subalgebraBound (i := i + 3) (by norm_num))
-  have ht1Impl : 10 + hCardLeR_2 ≤ G^[i + 3] b := hG.add_memInProof (hG.subalgebraBound (by norm_num)) (hG.up hPowBound_83 (by omega))
-  have ht2Impl : 10 + hCardLeR_2 + c' ≤ G^[i + 4] b := hG.add_memInProof ht1Impl (hG.up hc' (by omega))
-  have ht : 10 + hCardLeR_2 + c' + m ≤ G^[i + 5] b := hG.add_memInProof ht2Impl (hG.up hm (by omega))
-  have hp : (10 + hCardLeR_2 + c' + m) ^ subgroupEquivMvPolynomial d hCardLeR_2 c' ≤ G^[i + 7] b := hG.derivIdealSheafIterate_pow_le (hG.up ht (by omega)) he
-  exact hG.up (hG.add_memInProof hp (hG.up he (by omega))) (by omega)
+    hG.add_le_iterate_succ hDistEqBy_15 (hG.subalgebraBound (i := i + 3) (by norm_num))
+  have ht1Impl : 10 + hCardLeR_2 ≤ G^[i + 3] b := hG.add_le_iterate_succ (hG.subalgebraBound (by norm_num)) (hG.up hPowBound_83 (by omega))
+  have ht2Impl : 10 + hCardLeR_2 + c' ≤ G^[i + 4] b := hG.add_le_iterate_succ ht1Impl (hG.up hc' (by omega))
+  have ht : 10 + hCardLeR_2 + c' + m ≤ G^[i + 5] b := hG.add_le_iterate_succ ht2Impl (hG.up hm (by omega))
+  have hp : (10 + hCardLeR_2 + c' + m) ^ subgroupEquivMvPolynomial d hCardLeR_2 c' ≤ G^[i + 7] b := hG.pow_le_iterate_succ (hG.up ht (by omega)) he
+  exact hG.up (hG.add_le_iterate_succ hp (hG.up he (by omega))) (by omega)
 
-theorem powBoundInProof_863 {G : ℕ → ℕ} (hG : ValuationCondition G) {i b d m hCardLeR_2 c' D : ℕ} {κ C' : ℝ} (hd : d ≤ G^[i] b)
+theorem powBoundInProof_863 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b d m hCardLeR_2 c' D : ℕ} {κ C' : ℝ} (hd : d ≤ G^[i] b)
     (hm : m ≤ G^[i] b) (hPowBound_83 : hCardLeR_2 ≤ G^[i] b) (hc' : c' ≤ G^[i] b) (hD : 1 ≤ D) (hκ₁ : 1 ≤ κ)
     (hκ : κ ≤ hCardLeR_2 * (D : ℝ) ^ hCardLeR_2) (hC₁ : 1 ≤ C') (hC : C' ≤ c' * (D : ℝ) ^ c') :
     (2 ^ d * D : ℝ) * (1 + m * C' * ((2 + 8 * (⌈8 * κ⌉₊ ^ d : ℕ) * κ) * C')) ≤

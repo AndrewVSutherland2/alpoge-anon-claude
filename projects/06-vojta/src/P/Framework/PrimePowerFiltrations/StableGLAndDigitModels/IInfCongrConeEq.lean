@@ -16,12 +16,12 @@ variable {X : Type} [MetricSpace X] [RadialMetricAction X] [IsCompleteCAT0 X] {�
 theorem spanEqZero (u : σ → X) : boxSum ∅ u = 0 := by simp [boxSum]
 theorem spanIdentity {s : Finset σ} {u v : σ → X} (h : ∀ i ∈ s, u i = v i) : boxSum s u = boxSum s v := by
   rw [boxSum, boxSum, List.map_congr_left fun i hi => h i (Finset.mem_toList.1 hi)]
-theorem smulBox {𝒦 : Set X} (h : SmulBoxMatrixInfixlData 𝒦) : SmulBoxSpanDisjointUnionRightData 𝒦 := ⟨h.zero, h.smul, h.box⟩
-theorem elimBoxEq_2 {𝒦 : Set X} (h : SmulBoxMatrixInfixlData 𝒦) {a b c d : X} (ha : a ∈ 𝒦) (hb : b ∈ 𝒦) (hc : c ∈ 𝒦)
+theorem smulBox {𝒦 : Set X} (h : IsPairingAdditiveCone 𝒦) : SmulBoxSpanDisjointUnionRightData 𝒦 := ⟨h.zero, h.smul, h.box⟩
+theorem elimBoxEq_2 {𝒦 : Set X} (h : IsPairingAdditiveCone 𝒦) {a b c d : X} (ha : a ∈ 𝒦) (hb : b ∈ 𝒦) (hc : c ∈ 𝒦)
     (hd : d ∈ 𝒦) : (a ⊞₂ b) ⊞₂ (c ⊞₂ d) = (a ⊞₂ c) ⊞₂ (b ⊞₂ d) := by
   rw [h.elimInProof ha hb (h.box _ hc _ hd), h.elimInProof ha hc (h.box _ hb _ hd), ← h.elimInProof hb hc hd, ← h.elimInProof hc hb hd,
     boxMidIdentityEq b c]
-theorem spanIdentity_5 {𝒦 : Set X} (h : SmulBoxMatrixInfixlData 𝒦) {s : Finset σ} {u v : σ → X} (hu : ∀ i ∈ s, u i ∈ 𝒦)
+theorem spanIdentity_5 {𝒦 : Set X} (h : IsPairingAdditiveCone 𝒦) {s : Finset σ} {u v : σ → X} (hu : ∀ i ∈ s, u i ∈ 𝒦)
     (hvImpl : ∀ i ∈ s, v i ∈ 𝒦) : boxSum s u ⊞₂ boxSum s v = boxSum s fun i => u i ⊞₂ v i := by
   classical
   induction s using Finset.induction_on with
@@ -62,9 +62,9 @@ theorem powBoundInProof_89 {Ξ : M.F} {x y : ℕ → M.F} {x₀ y₀ : M.F} (hx 
   have disjointBiUnionLeftEq : Continuous (radius : M.F → ℝ) := by unfold radius; fun_prop
   have step : ∀ N, radius (grpOver x N) ^ 2 + (max (asymptoticDist Ξ x₀ y₀ - dist x₀ (grpOver x N) - dist (grpOver y N) y₀) 0) ^ 2 ≤
       radius (grpOver y N) ^ 2 := fun N => by
-    obtain ⟨fixInProof_5, finiteSet_5, topInProof, isOpenMemTarget, le⟩ := h N
-    have d3 := grpOverBound_2 topInProof (x := fun i => x (min i N)) (y := fun i => y (min i N))
-      (fun i => (isOpenMemTarget _ (min_le_right i N)).1) (fun i => (isOpenMemTarget _ (min_le_right i N)).2) N
+    obtain ⟨fixInProof_5, finiteSet_5, argumentInProof_516, argumentInProof_479, le⟩ := h N
+    have d3 := grpOverBound_2 argumentInProof_516 (x := fun i => x (min i N)) (y := fun i => y (min i N))
+      (fun i => (argumentInProof_479 _ (min_le_right i N)).1) (fun i => (argumentInProof_479 _ (min_le_right i N)).2) N
     have cut : ∀ z : ℕ → M.F, grpOver (fun i => z (min i N)) N = grpOver z N := fun z =>
       unfoldFderivEqEq fun i hi => by rw [min_eq_left hi]
     rw [cut, cut] at d3

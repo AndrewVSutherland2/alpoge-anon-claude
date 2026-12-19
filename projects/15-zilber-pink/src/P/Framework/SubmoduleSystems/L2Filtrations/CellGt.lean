@@ -149,17 +149,17 @@ theorem iioConditionGtStep {φ : ℝ → ℝ} (mono : Monotone φ) (x : L2Filtra
     obtain ⟨d, hd, hBd⟩ := exists_lt_of_lt_csSup hNeInProof hB
     exact (keyImpl d hd).trans (x.anti hBd.le)
 
-theorem cellGt {φ : ℝ → ℝ} (mono : Monotone φ) {C : ℝ} (rankLePow : ∀ a, |φ a| ≤ C * (1 + |a|))
+theorem cellGt {φ : ℝ → ℝ} (mono : Monotone φ) {C : ℝ} (argumentInProof_502 : ∀ a, |φ a| ≤ C * (1 + |a|))
     (x : L2Filtration L) :
     IsL2Filtration fun a => ⨆ b ∈ {b | a ≤ φ b}, x.step b := by
-  have hC : 0 ≤ C := by simpa using (abs_nonneg _).trans (rankLePow 0)
+  have hC : 0 ≤ C := by simpa using (abs_nonneg _).trans (argumentInProof_502 0)
   have hk : (0 : ℝ) < 2 * (C + 1) := by linarith
   have bound : ∀ a, 0 ≤ a → φ (a / (2 * (C + 1))) ≤ C + a / 2 ∧
       -(C + a / 2) ≤ φ (-(a / (2 * (C + 1)))) := fun a ha => by
     have hq := div_nonneg ha hk.le
     have e : a / (2 * (C + 1)) * (C + 1) = a / 2 := by field_simp
-    have h1 := abs_le.1 (rankLePow (a / (2 * (C + 1))))
-    have h2 := abs_le.1 (rankLePow (-(a / (2 * (C + 1)))))
+    have h1 := abs_le.1 (argumentInProof_502 (a / (2 * (C + 1))))
+    have h2 := abs_le.1 (argumentInProof_502 (-(a / (2 * (C + 1)))))
     rw [abs_neg, abs_of_nonneg hq] at h2
     rw [abs_of_nonneg hq] at h1
     constructor <;> nlinarith

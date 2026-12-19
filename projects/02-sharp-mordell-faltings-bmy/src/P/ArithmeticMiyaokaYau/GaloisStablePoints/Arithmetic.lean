@@ -1,4 +1,4 @@
-import P.ArithmeticMiyaokaYau.GaloisStablePoints.Points
+import P.ArithmeticMiyaokaYau.GaloisStablePoints.GaloisStablePoints
 
 namespace Arithmetic.Parshin.PluricanonicalDegree
 

@@ -1,6 +1,6 @@
 module
-public import P.FaltingsHeightBounds.RelativeFaltingsHeight.MatrixSiegelCondition
-public import P.FaltingsHeightBounds.RelativeFaltingsHeight.NumberFieldTopFormModelCondition
+public import P.FaltingsHeightBounds.RelativeFaltingsHeight.ThetaTopFormModelRegularity
+public import P.FaltingsHeightBounds.RelativeFaltingsHeight.ThetaModelLocalHeightNeBot
 public import P.FaltingsHeightBounds.RelativeFaltingsHeight.ArithmeticAbelianHeightsCondition2
 
 @[expose] public section
@@ -11,21 +11,21 @@ namespace Arithmetic.AbelianHeights
 
 open MvPolynomial MeasureTheory
 
-theorem arithmeticAbelianHeights_211 (h₁ : MatrixSiegelCondition_115) (h₂ : IsOpenMeasurableSetCondition)
-    (h₃ : MatrixSiegelCondition_70) (h₄ : MatrixSiegelCondition_68) (h₅ : ArithmeticAbelianHeightsCondition_189)
+theorem arithmeticAbelianHeights_211 (h₁ : PeriodBoxMeasurableFiniteVolume) (h₂ : IsOpenMeasurableSetCondition)
+    (h₃ : ExistsLatticeTranslateMemPeriodBox) (h₄ : ThetaVectorLatticeTranslateSmul) (h₅ : ArithmeticAbelianHeightsCondition_189)
     (h₆ : ArithmeticAbelianHeightsCondition_171) : MvPolynomialMatrixCondition_15 :=
   h₆ h₁ h₂ (h₅ h₃ h₄)
 
 theorem dvdDvd_4
-    (hNF : ∀ g, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ (M : ℕ) (hM : 0 < M), M₀ ∣ M → MatrixSiegelCondition_23 g M hM)
+    (hNF : ∀ g, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ (M : ℕ) (hM : 0 < M), M₀ ∣ M → ExistsThetaModelNormalizedAtConjugates g M hM)
     (evalEvalInProof_14 : ∀ g, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ (M : ℕ) (hM : 0 < M), M₀ ∣ M → CoprimeExpCondition g M hM)
-    (hIn : ArithmeticAbelianHeightsCondition_22) (hClosureMembership : MatrixSiegelCondition_15) (hconstInProof : MatrixSiegelCondition_29)
-    (reflInProof_12 : MatrixSiegelCondition_34) (hconstInProof_3 : IsPrimitiveRootExpCondition) (sumElimInProof_5 : NumberFieldCondition_17)
+    (hIn : ArithmeticAbelianHeightsCondition_22) (hClosureMembership : ZeroOfThetaRelationsIsThetaVector) (hconstInProof : ThetaRelationIdealHomogeneous)
+    (reflInProof_12 : ThetaZeroNotMemRelationIdeal) (hconstInProof_3 : IsPrimitiveRootExpCondition) (sumElimInProof_5 : NumberFieldCondition_17)
     (hTB : CoprimeModLtCondition) (hTS : ExpModLtCondition) (logSc : NumberFieldMvPolynomialCondition_74)
-    (onePointData : MatrixSiegelCondition_115) (hconstInProof_2 : MatrixMvPolynomialCondition_21)
+    (onePointData : PeriodBoxMeasurableFiniteVolume) (hconstInProof_2 : MatrixMvPolynomialCondition_21)
     (hPointSubmoduleBound : MatrixMvPolynomialCondition_22) (hK : MatrixDetCondition_18)
     (pderivInProof_11 : MvPolynomialTopFormModelCondition) (hLe : MvPolynomialMatrixCondition_15) (leOfDvd_2 : MvPolynomialTopFormModelCondition_2) :
-    MatrixSiegelCondition_72 := by
+    ExistsRegularThetaModelOfRoots := by
   intro g
   obtain ⟨M₁, hM₁, h₁⟩ := hNF g
   obtain ⟨M₂, hM₂, h₂⟩ := evalEvalInProof_14 g
@@ -96,8 +96,8 @@ theorem dvdDvd_4
     exact lt_of_le_of_lt hle (ENNReal.mul_lt_top (ENNReal.pow_lt_top ENNReal.coe_lt_top)
       (onePointData g τ' M hτ').2)
 
-theorem dvdDvd_9 (hR : MatrixSiegelCondition_72) (hH : MatrixSiegelCondition_141) :
-    MatrixSiegelCondition_38 := by
+theorem dvdDvd_9 (hR : ExistsRegularThetaModelOfRoots) (hH : ThetaModelHeightIsReal) :
+    ExistsRegularThetaModelRealHeight := by
   intro g
   obtain ⟨M₁, hM₁, h₁⟩ := hR g
   obtain ⟨M₂, hM₂, h₂⟩ := hH g

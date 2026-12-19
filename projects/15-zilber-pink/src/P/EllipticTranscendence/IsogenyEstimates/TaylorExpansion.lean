@@ -1,5 +1,5 @@
 import Mathlib
-import P.EllipticTranscendence.IsogenyEstimates.AffineHeight
+import P.EllipticTranscendence.IsogenyEstimates.AbsoluteLogHeight
 import P.EllipticTranscendence.IsogenyEstimates.RatFuncDenom
 
 set_option autoImplicit false
@@ -35,7 +35,7 @@ def coreInProof_2 (K : ℕ) : ℕ := K ^ (50000 ^ 11)
 def Core : Prop :=
   ∀ (F : Type) [Field F] [NumberField F] (y q : Fin 5 → F), ValuationCondition y → ValuationCondition q → q 0 - y 0 ≠ 0 →
     ∀ K : ℕ, 1024 ≤ K →
-      affineHeightImpl (y 0) ≤ (coreInProof_2 K : ℝ) ∨ IntermediateFieldSubmoduleMatrixData y (coreInProof_2 K) ∨
+      absoluteLogHeight (y 0) ≤ (coreInProof_2 K : ℝ) ∨ IntermediateFieldSubmoduleMatrixData y (coreInProof_2 K) ∨
         ∀ S : Finset (HeightOneSpectrum (𝓞 F)), (∀ w ∈ S, ∀ T ≤ coreInProof_2 K, TaylorExpansionImpl w y q T) →
           ∑ w ∈ S, Real.log (numberFieldHeightOneSpectrum w (q 0 - y 0))⁻¹ / (Module.finrank ℚ F : ℝ) ≤
             Height.logHeight (coreInProof_22 y q) / (Module.finrank ℚ F : ℝ) / (K : ℝ) + (coreInProof_2 K : ℝ)

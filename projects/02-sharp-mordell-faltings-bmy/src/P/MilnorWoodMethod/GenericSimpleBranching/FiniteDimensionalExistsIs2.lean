@@ -8,7 +8,7 @@ open Set Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.MarkedCurves.PointsLaurentSeriesTheory
-open GenusImpl (MvPolynomialPolynomialConstBallData)
+open PointedCurveNormalForms (MvPolynomialPolynomialConstBallData)
 open PointedCurveAlgebra (IsCompositumAlgebraMapCondition shift arithmeticInProof_45)
 
 private def subsetAdjoin {g : ℕ} (C : MvPolynomialPolynomialConstBallData ℂ g) (j : ℕ) : C.ring := ⟨C.f j, Algebra.subset_adjoin ⟨j, rfl⟩⟩
@@ -24,12 +24,12 @@ private theorem rankIdentity_8 {A : Type} [CommRing A] [Algebra ℂ A] {x x' : A
   rw [hkerImpl, (LinearMap.quotKerEquivOfSurjective _ (LinearMap.surjective hNeInProof)).rank_eq]
   simp
 
-private theorem xEqY_14 (cl : PointedCurveAlgebra.CardInjectiveSupportMonomialPrimes) (existsCastSubmatrix : PointedCurveAlgebra.IsAdmissibleSubalgebraCondition) {g k : ℕ} {C : MvPolynomialPolynomialConstBallData ℂ g}
+private theorem xEqY_14 (cl : PointedCurveAlgebra.CardInjectiveSupportMonomialPrimes) (argumentInProof_466 : PointedCurveAlgebra.IsAdmissibleSubalgebraCondition) {g k : ℕ} {C : MvPolynomialPolynomialConstBallData ℂ g}
     (hC : C.IsAdmissibleImpl) (hk : 2 * g + 2 ≤ k) {x x' : C.ring →ₐ[ℂ] ℂ}
     (h : ∀ j : Fin k, x (subsetAdjoin C j) = x' (subsetAdjoin C j)) : x = x' := by
   by_contra hNeInProof
   refine hNeInProof (AlgHom.ext fun y => ?_)
-  obtain ⟨y', hy', a, e⟩ := PointedCurveAlgebra.polynomialIdentity_28 cl existsCastSubmatrix hC _ (rankIdentity_8 hNeInProof) (k := k)
+  obtain ⟨y', hy', a, e⟩ := PointedCurveAlgebra.polynomialIdentity_28 cl argumentInProof_466 hC _ (rankIdentity_8 hNeInProof) (k := k)
     (by omega) (by omega) y
   have e' : y = y' + ∑ j, a j • subsetAdjoin C j := Subtype.ext (by
     simpa only [Subalgebra.coe_add, AddSubmonoidClass.coe_finsetSum, PointedCurveAlgebra.smulDefSubalgebraEq, subsetAdjoin] using e)
@@ -44,10 +44,10 @@ private theorem mvPolynomialEqSubsetAdjoin {g k : ℕ} {C : MvPolynomialPolynomi
       ∑ j : Fin k, (x (subsetAdjoin C j) - x' (subsetAdjoin C j)) * a j := by
   simp only [mvPolynomialInProof_376, map_add, map_sum, map_mul, MvPolynomial.eval_C, MvPolynomial.eval_X]
 
-private theorem mvPolynomialNeZero_35 (cl : PointedCurveAlgebra.CardInjectiveSupportMonomialPrimes) (existsCastSubmatrix : PointedCurveAlgebra.IsAdmissibleSubalgebraCondition) {g k : ℕ} {C : MvPolynomialPolynomialConstBallData ℂ g}
+private theorem mvPolynomialNeZero_35 (cl : PointedCurveAlgebra.CardInjectiveSupportMonomialPrimes) (argumentInProof_466 : PointedCurveAlgebra.IsAdmissibleSubalgebraCondition) {g k : ℕ} {C : MvPolynomialPolynomialConstBallData ℂ g}
     (hC : C.IsAdmissibleImpl) (hk : 2 * g + 2 ≤ k) {x x' : C.ring →ₐ[ℂ] ℂ} (h : x ≠ x') :
     mvPolynomialInProof_376 C k x x' ≠ 0 := fun e =>
-  h (xEqY_14 cl existsCastSubmatrix hC hk fun j => by
+  h (xEqY_14 cl argumentInProof_466 hC hk fun j => by
     have h0 := mvPolynomialEqSubsetAdjoin x x' (0 : Fin k → ℂ)
     have h1 := mvPolynomialEqSubsetAdjoin x x' (Pi.single j 1 : Fin k → ℂ)
     rw [e, map_zero] at h0 h1

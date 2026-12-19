@@ -39,8 +39,8 @@ theorem _root_.ModSpecTheory.monoDepGt_2 {infinitePlaceInProof : ℕ} (lb : ModS
         n hV hε).imp fun C h s hs k N F n1 hF => ?_
       obtain ⟨γ₁, i₁, δ₁, d₁, r₁⟩ := red s hs
       refine h ⟨_, r₁⟩ k ⌊N⌋₊ N F n1 (Nat.floor_le (by linarith)) fun p m => ⟨(hF p m).1, (hF p m).2.1, fun z u γ i δ d => ?_⟩
-      obtain ⟨v, -, ⟨𝔮, n₁, v1, v2⟩, U, n₂, v3, gLePow, isDedekindDomainHeightOneSpectrum, v6, hCardEqCardFin⟩ := hF p m
-      exact (nb _ s hs p (wSubsetX_2 hV v) ⟨𝔮, n₁, Nat.cast_le.2 (Nat.le_floor v1), v2⟩ ⟨U, n₂, v3, gLePow, isDedekindDomainHeightOneSpectrum, Nat.cast_le.2 (Nat.le_floor v6), hCardEqCardFin⟩
+      obtain ⟨v, -, ⟨𝔮, n₁, v1, v2⟩, U, n₂, v3, gLePow, argumentInProof_181, v6, hCardEqCardFin⟩ := hF p m
+      exact (nb _ s hs p (wSubsetX_2 hV v) ⟨𝔮, n₁, Nat.cast_le.2 (Nat.le_floor v1), v2⟩ ⟨U, n₂, v3, gLePow, argumentInProof_181, Nat.cast_le.2 (Nat.le_floor v6), hCardEqCardFin⟩
         z u γ₁ γ i₁ i δ₁ d₁ δ d).imp fun _ w => ⟨w.1, rangePolynomialIdentityLe w.2.1 (Nat.pow_le_pow_right (by omega) n.le_succ), w.2.2⟩
     refine (evalEqSuccAbove _ _ (submoduleSubmoduleGt_2 a l1 D.symm fun β _ δ ε hε => toSubtypeValuationIdentity c0 hε ltMinMin cn M0 h3 hb PP) 0 hV hε).imp fun C h k N F n1 hF =>
       h () k N N F (Nat.one_le_cast.2 n1) le_rfl fun p m => ⟨(hF p m).1, (hF p m).2.1, fun z u γ i δ d => ?_⟩
@@ -52,11 +52,11 @@ theorem _root_.ModSpecTheory.monoDepGt_2 {infinitePlaceInProof : ℕ} (lb : ModS
     obtain ⟨⟨_, -, -, -, t⟩, _, -, -, -, t'⟩ := And.intro ((traceMemSpan g r B).1 γ₀ (OptimalSubvarieties.baseVarInProof_2 a.l g1) δ₀ (subMembershipLePow x₀.lv _ h3 g2)) ((traceMemSpan g r B).1 γ i δ d)
     obtain ⟨l', -, -, t1, t2⟩ := t l
     obtain ⟨l'', -, -, t3Impl, univPiFinset⟩ := t' l'
-    obtain ⟨ltOfLeOfNeSubAddCancel, powBoundInProof_10, submoduleIffSubalgebra, -⟩ := t2 w w1Impl
-    rw [← show z = valuationStrictBound γ₀ δ₀ w from subgroupInProof_2] at ltOfLeOfNeSubAddCancel powBoundInProof_10 submoduleIffSubalgebra
-    obtain ⟨-, t8, t9, -⟩ := univPiFinset z ltOfLeOfNeSubAddCancel
+    obtain ⟨argumentInProof_482, powBoundInProof_10, submoduleIffSubalgebra, -⟩ := t2 w w1Impl
+    rw [← show z = valuationStrictBound γ₀ δ₀ w from subgroupInProof_2] at argumentInProof_482 powBoundInProof_10 submoduleIffSubalgebra
+    obtain ⟨-, t8, t9, -⟩ := univPiFinset z argumentInProof_482
     refine ⟨l'', t8 (powBoundInProof_10 ((((L _ _).1 v2).2 w).1 continuousLinearMapInProof)), rangePolynomialIdentityLe (t3Impl _ (t1 _ v3)) (by rw [pow_one]; omega), t9.ge.trans ((Set.image_mono
-      (ringHomBound a x₀ traceMemSpan l1 h3 l2Impl expLeNorm D.symm ltOfLeOfNeSubAddCancel (submoduleIffSubalgebra.ge.trans ?_))).trans (submoduleSubmoduleIdentity_2 traceMemSpan l1 D.symm i d z1Impl).2.1.le)⟩
+      (ringHomBound a x₀ traceMemSpan l1 h3 l2Impl expLeNorm D.symm argumentInProof_482 (submoduleIffSubalgebra.ge.trans ?_))).trans (submoduleSubmoduleIdentity_2 traceMemSpan l1 D.symm i d z1Impl).2.1.le)⟩
     rintro _ ⟨o, oneMemPow, rfl⟩
     exact gLePow.ge ⟨γ₀, g1, δ₀, g2, o, w2Impl.le oneMemPow, rfl⟩
   exact ⟨fun g => MixedSiegelBounds.SubringSubCondition_4.mono (key g) fun M _ h r 𝔲 D h3 B κ _ θ 𝒯 hb => (h r 𝔲 D h3 B κ θ 𝒯 hb).1,

@@ -5,7 +5,7 @@ namespace Arithmetic.FixedDegree
 open NumberField Arithmetic.V.GrowthSteps Arithmetic.RelativeForm
 open Arithmetic.One (AbsoluteValueMatrixCondition)
 
-theorem hbalancedNeZero (hq : MatrixRelativeInequalityAtCondition) (hf : NumberFieldInfinitePlaceCondition_6)
+theorem hbalancedNeZero (hq : MatrixEtalePointTangentFramesCondition) (hf : NumberFieldInfinitePlaceCondition_6)
     (hm : ArithmeticFixedDegreeCondition_18) (hc : CardShiftConditionCondition) (hs : ArithmeticFixedDegreeCondition_21) (hp : ArithmeticFixedDegreeCondition_6) :
     CardConditionLenConditionCondition := by
   intro hF hB hBD hQ hP hLK hM hD F _ _ K k s r D W T θ y g 𝓛 c x V A J hk hs0 hK hbalanced hTSubsetIcc hKW

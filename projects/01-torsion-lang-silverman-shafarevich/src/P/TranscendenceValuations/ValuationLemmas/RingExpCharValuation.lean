@@ -130,17 +130,17 @@ theorem existsBelow [IsAlgClosed Ω] (hO : Over k O) {x : ι → Ω} (hx : ∀ i
   have t3Impl : ∀ a ∈ R, τ.symm a = a := fun a h => τ.symm_apply_eq.2 (t1 a h).symm
   have univPiFinset : ∀ a ∈ E, τ.symm a = a := fun a h => (O.mem_or_inv_mem a).elim (fun c => t3Impl a (hE a h c)) fun c =>
     inv_injective (by rw [← map_inv₀]; exact t3Impl _ (hE _ (inv_mem h) c))
-  have ltOfLeOfNeSubAddCancel := fun a h => isIntegralAdjoin_4 (k := k) (y := fun r : R => (r : Ω)) (τ := τ.symm) (fun r => t3Impl _ r.2) (b := a) h
+  have argumentInProof_482 := fun a h => isIntegralAdjoin_4 (k := k) (y := fun r : R => (r : Ω)) (τ := τ.symm) (fun r => t3Impl _ r.2) (b := a) h
   have powBoundInProof_10 : ∀ a ∈ E, a ∈ V.comap (τ.symm : Ω →+* Ω) ↔ a ∈ V := fun a h => by
     show τ.symm a ∈ V ↔ _
     rw [univPiFinset a h]
   refine ⟨V.comap (τ.symm : Ω →+* Ω), ⟨fun a h => (powBoundInProof_10 a h).trans (h1 a h),
-    fun j => uMemO hV (fun r => hVarsSubsetV _ r.2) (ltOfLeOfNeSubAddCancel _ (hi' j)), w, fun P b1Impl b2Impl α => ?_⟩, fun a h hvImpl => ?_⟩
+    fun j => uMemO hV (fun r => hVarsSubsetV _ r.2) (argumentInProof_482 _ (hi' j)), w, fun P b1Impl b2Impl α => ?_⟩, fun a h hvImpl => ?_⟩
   · have b3Impl := fun α => (powBoundInProof_10 _ (P.coeff α).2).1 (b1Impl α)
     refine (valuationIffMaximalIdeal powBoundInProof_10 (P.coeff α).2).2 (h3 P b3Impl ?_ α)
     rw [← t3Impl _ ((hm _).2 ⟨P, fun α => (h1 _ (P.coeff α).2).1 (b3Impl α), rfl⟩)]
     exact (comapIffValuation_13 _ _ _).1 b2Impl
-  · have := t2 _ ((e' _).1 (ltOfLeOfNeSubAddCancel _ (isIntegralInProof_28 hi' h))) ((comapIffValuation_13 _ _ _).1 hvImpl)
+  · have := t2 _ ((e' _).1 (argumentInProof_482 _ (isIntegralInProof_28 hi' h))) ((comapIffValuation_13 _ _ _).1 hvImpl)
     simpa using this
 theorem den {x : ι → Ω} (s : Finset Ω) (hs : ∀ a ∈ s, IsAlgebraic (fderivIdentity_3 k x) a) : ∃ g : MvPolynomial ι k, aeval x g ≠ 0 ∧
     ∀ (O : ValuationSubring Ω) (D), OverValuationCondition O x D → g ∉ D → ∀ a ∈ s, a ∈ O ∧ (a ≠ 0 → O.valuation a = 1) := by

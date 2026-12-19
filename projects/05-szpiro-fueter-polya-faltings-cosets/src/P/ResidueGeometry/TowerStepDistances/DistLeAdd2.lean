@@ -13,7 +13,7 @@ variable [Arithmetic.ScaleRegime.subringInProof]
 open RadialMetricAction
 variable {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p} [W.IsDense] {n j : ℕ} (hj : j < n)
 include hj
-variable {s : Sc} {C₀ : ℕ} (h : Arithmetic.ScaleRegime.PowBoundAddBoundLamSqLeData s n C₀ p) {T : TowerConstantsImpl W n s.lam (Arithmetic.ScaleRegime.subringMembership s)} {q : ℕ} [NeZero q] {δ : ℝ}
+variable {s : Sc} {C₀ : ℕ} (h : Arithmetic.ScaleRegime.PowBoundAddBoundLamSqLeData s n C₀ p) {T : DigitLevelRules W n s.lam (Arithmetic.ScaleRegime.subringMembership s)} {q : ℕ} [NeZero q] {δ : ℝ}
   {yo : (MixedSampleSpace → ZMod q) → W.M.F} (hS : submoduleInProof_7 T j δ yo) {ρ : ℝ≥0}
 include h hS
 theorem _root_.Arithmetic.ScaleRegime.lamGtLamIdentity (realInProof_31 : (p : ℝ) ^ n / q ≤ s.J⁻¹ ^ 5) (hρ : 1 ≤ ρ) {D ν : ℝ}
@@ -27,29 +27,29 @@ theorem _root_.Arithmetic.ScaleRegime.lamGtLamIdentity (realInProof_31 : (p : �
   obtain ⟨B, hComapEqHB, iMemRules⟩ := isRatLeSqrt (ZMod (p ^ n)) (eInProof.1.evalEqZero hIndepIdentity_74.1)
   have eqvRefl := T.hLtInProof_2 j hj
   have hValuationEqValuationIff := posGt_3 hIndepIdentity_74
-  set arithmeticRoth := mvPolynomialPolynomial_2 X fun ω => -lieLeNorm E ω with hAlgebraMapCoeff
-  have fWImpl : IsDeterminedBy arithmeticRoth (pairVariables X E) := by rw [hAlgebraMapCoeff]; traceDivisibilityY
+  set argumentInProof_131 := mvPolynomialPolynomial_2 X fun ω => -lieLeNorm E ω with hAlgebraMapCoeff
+  have fWImpl : IsDeterminedBy argumentInProof_131 (pairVariables X E) := by rw [hAlgebraMapCoeff]; traceDivisibilityY
   have step : ∀ {B₁ A : MixedSampleSpace → ZMod (p ^ n)}, IsUniformLocal (pairVariables B₁ A) → Indep (pairVariables B₁ A) (pairVariables X E) →
       dist (projFixedByStabilizer (pairVariables A E) ((ρ • T.q j B₁ ⊞₂ s.lamIdentity • entropyFiltration W fun ω => A ω + B₁ ω) ⊞₂ mvPolynomialEqDet s.lamIdentity ρ yo X E))
         (s.lamIdentity • T.G (j + 1) A ⊞₂ submoduleZMod_17 s.lamIdentity ρ yo E) ≤ √(2 * D * ν) + √(s.lam ^ 2 / ρ) ∧
       (ρ • T.q j B₁ ⊞₂ s.lamIdentity • entropyFiltration W fun ω => A ω + B₁ ω) ⊞₂ mvPolynomialEqDet s.lamIdentity ρ yo X E =
-        ρ • (T.q j B₁ ⊞₂ yo arithmeticRoth) ⊞₂ s.lamIdentity • entropyFiltration W (pairVariables (fun ω => A ω + B₁ ω) X) := fun {B₁ A} hProdIdentity_3 mvPolynomialInProof_1032 => by
+        ρ • (T.q j B₁ ⊞₂ yo argumentInProof_131) ⊞₂ s.lamIdentity • entropyFiltration W (pairVariables (fun ω => A ω + B₁ ω) X) := fun {B₁ A} hProdIdentity_3 mvPolynomialInProof_1032 => by
     obtain ⟨hIndepIff_23, powMemMem, i₁⟩ := indepIff.1 hProdIdentity_3
     obtain ⟨uS, algebraMapIdeal⟩ := shift powMemMem i₁.symm (submoduleInjectiveSubmodule B₁)
     have instValuationSubringMax := (eqvRefl.isCentered _ hIndepIff_23).smul ρ
     have hLamEqLamSubmodule := (matrixCondition (W := W) uS.1).smul s.lamIdentity
     have algebraMapIdentity_5 : IsFixedByStabilizer (pairVariables B₁ A) (ρ • T.q j B₁) := submoduleMatrix_33 eqvRefl.eqv hIndepIff_23 (submoduleInjective _ _) ρ
-    have submoduleZMod_2 : IsFixedByStabilizer (pairVariables B₁ A) (s.lamIdentity • entropyFiltration W fun ω => A ω + B₁ ω) := submoduleMatrix_33 eqvSubmodule uS (by traceDivisibilityY) _
+    have argumentInProof_439 : IsFixedByStabilizer (pairVariables B₁ A) (s.lamIdentity • entropyFiltration W fun ω => A ω + B₁ ω) := submoduleMatrix_33 eqvSubmodule uS (by traceDivisibilityY) _
     have casesZero := (polynomialIffMatrixCondition algebraMapIdeal.symm instValuationSubringMax (submoduleMatrix_33 eqvRefl.eqv hIndepIff_23 (submoduleInjectiveSubmodule _) ρ) (submoduleMatrix_7 (submoduleMatrix_3 uS.1) s.lamIdentity)).2 hLamEqLamSubmodule
     constructor
     · have e := addIdentity_17 (eqvSmul eqvRefl.eqv ρ) s.lamIdentity (finTwoArrowEquivLinearIndependent powMemMem hIndepIff_23 i₁.symm)
       obtain ⟨n₄, rationalInProof_4⟩ := T.hLamGt j hj ρ hρ A powMemMem
       have e' := submoduleZModIdentity_10 s.lamIdentity ρ hS.eqv hIndepIdentity_74
-      have := distLeMul_17 mvPolynomialInProof_1032 (submoduleInjective_2 _ _) (submoduleInjective_2 _ _) (submoduleMatrixGt algebraMapIdentity_5 submoduleZMod_2) (submoduleMatrix_75 s.lamIdentity ρ hS.eqv hIndepIdentity_74) casesZero (e ▸ n₄)
+      have := distLeMul_17 mvPolynomialInProof_1032 (submoduleInjective_2 _ _) (submoduleInjective_2 _ _) (submoduleMatrixGt algebraMapIdentity_5 argumentInProof_439) (submoduleMatrix_75 s.lamIdentity ρ hS.eqv hIndepIdentity_74) casesZero (e ▸ n₄)
         (hD _ _ hIndepIff_23 uS) (e' ▸ hν E subInProof_14)
       rw [← e, ← e'] at this
       exact (dist_triangle _ _ _).trans (add_le_add this ((distBound_18 _ _ _).trans (Real.le_sqrt_of_sq_le rationalInProof_4)))
-    · rw [mvPolynomialEqDet, ← (distIdentity_2 mvPolynomialInProof_1032 instValuationSubringMax hLamEqLamSubmodule casesZero algebraMapIdentity_5 submoduleZMod_2 (submoduleMatrix_33 hS.eqv hValuationEqValuationIff fWImpl ρ)
+    · rw [mvPolynomialEqDet, ← (distIdentity_2 mvPolynomialInProof_1032 instValuationSubringMax hLamEqLamSubmodule casesZero algebraMapIdentity_5 argumentInProof_439 (submoduleMatrix_33 hS.eqv hValuationEqValuationIff fWImpl ρ)
         (submoduleMatrix_33 eqvSubmodule eqvInProof_51 (submoduleInjective _ _) _)).2.2, (entropyFiltration_pair_and_orthogonal_of_indep (mvPolynomialInProof_1032.mono (by traceDivisibilityY) (submoduleInjective _ _))).1, boxIdentity,
         boxIdentity]
   have i₀ : Indep (pairVariables B E') (pairVariables X E) := (iMemRules.elimInProof (iX.elimInProof hBoundedDegreeIdentity_2).2).1
@@ -59,7 +59,7 @@ theorem _root_.Arithmetic.ScaleRegime.lamGtLamIdentity (realInProof_31 : (p : �
     shift (f := fun ω => (submoduleInProof_2 _ (lieLeNorm X) ω - E ω, E ω)) u₀ i₀ (by traceDivisibilityY)
   obtain ⟨a₀, b₀⟩ := step u₀ i₀
   obtain ⟨a₁, b₁⟩ := step u₁ i₁
-  have statement_eq_proof_type : entropyFiltration W (pairVariables (fun ω => (E' ω + E ω) + (B ω + (submoduleInProof_2 _ (lieLeNorm X) ω - E ω))) X) =
+  have argumentInProof_159 : entropyFiltration W (pairVariables (fun ω => (E' ω + E ω) + (B ω + (submoduleInProof_2 _ (lieLeNorm X) ω - E ω))) X) =
       entropyFiltration W (pairVariables (fun ω => E' ω + B ω) X) := by
     refine leAntisymmSetoidBoundEq (fun ω ω' e => ?_) fun ω ω' e => ?_ <;>
       simp only [pairVariables, Prod.mk.injEq, submoduleInProof_2, lieLeNorm] at e ⊢ <;> obtain ⟨e₁, e₂⟩ := e
@@ -68,27 +68,27 @@ theorem _root_.Arithmetic.ScaleRegime.lamGtLamIdentity (realInProof_31 : (p : �
   have part : IsDeterminedBy (pairVariables E' E) (pairVariables (fun ω => E' ω + E ω) E) := fun ω ω' e => by
     simp only [pairVariables, Prod.mk.injEq] at e ⊢
     exact ⟨by simpa [e.2] using e.1, e.2⟩
-  have hIndepIdentity_53 : Indep B arithmeticRoth := indepInProof_2 iMemRules (zInProof_2 fWImpl (submoduleInjective_2 _ _))
-  have totalDegreeIffEval := hS.totalDegreeIffEval arithmeticRoth hValuationEqValuationIff B hComapEqHB hIndepIdentity_53
+  have hIndepIdentity_53 : Indep B argumentInProof_131 := indepInProof_2 iMemRules (zInProof_2 fWImpl (submoduleInjective_2 _ _))
+  have argumentInProof_518 := hS.totalDegreeIffEval argumentInProof_131 hValuationEqValuationIff B hComapEqHB hIndepIdentity_53
   have wrap := (submoduleZModLePow eqvInProof_51 (V := fun ω => -lieLeNorm E ω) (indepInProof_2 iX (by traceDivisibilityY)) (m := (p : ℝ) ^ n)
     fun ω => by simpa using qBound E ω).trans realInProof_31
-  have dq := isOpenMemTarget h.powBoundLamLe h.logBound_27 eqvRefl.eqv (valuationIffComap.1 (T.diagonalLePow j hj)) (indepIff.1 u₁).1
-    (shift (f := fun ω => ((arithmeticRoth ω).val : ZMod (p ^ n))) hComapEqHB hIndepIdentity_53 (by traceDivisibilityY)).1
+  have dq := dist_le_of_eventProbability_le h.powBoundLamLe h.logBound_27 eqvRefl.eqv (valuationIffComap.1 (T.diagonalLePow j hj)) (indepIff.1 u₁).1
+    (shift (f := fun ω => ((argumentInProof_131 ω).val : ZMod (p ^ n))) hComapEqHB hIndepIdentity_53 (by traceDivisibilityY)).1
     ((measureRealMonoSubmoduleLe fun ω hNeInProof hw => hNeInProof (by
       have := congrArg (Int.cast : ℤ → ZMod (p ^ n)) hw
       simp only [Int.cast_add, Int.cast_neg, zModIdentity_13] at this
       rw [submoduleInProof_2, sub_eq_add_neg, ← this, lieLeNorm, Int.cast_natCast])).trans
       (wrap.trans (by linarith [h.ncardCard 3, h.ncardCard 4])))
-  have existsMatrixFull : dist (ρ • (T.q j (fun ω => B ω + (submoduleInProof_2 _ (lieLeNorm X) ω - E ω)) ⊞₂ yo arithmeticRoth) ⊞₂
+  have existsMatrixFull : dist (ρ • (T.q j (fun ω => B ω + (submoduleInProof_2 _ (lieLeNorm X) ω - E ω)) ⊞₂ yo argumentInProof_131) ⊞₂
       s.lamIdentity • entropyFiltration W (pairVariables (fun ω => E' ω + B ω) X))
-      (ρ • (T.q j B ⊞₂ yo arithmeticRoth) ⊞₂ s.lamIdentity • entropyFiltration W (pairVariables (fun ω => E' ω + B ω) X)) ≤ ρ * (δ + 1) := by
+      (ρ • (T.q j B ⊞₂ yo argumentInProof_131) ⊞₂ s.lamIdentity • entropyFiltration W (pairVariables (fun ω => E' ω + B ω) X)) ≤ ρ * (δ + 1) := by
     refine (distBound_18 _ _ _).trans ?_
     rw [RadialMetricAction.distIdentity]
     refine mul_le_mul_of_nonneg_left ((dist_triangle _ _ _).trans
-      ((add_le_add ((distBound_18 _ _ _).trans dq) totalDegreeIffEval).trans ?_)) ρ.coe_nonneg
+      ((add_le_add ((distBound_18 _ _ _).trans dq) argumentInProof_518).trans ?_)) ρ.coe_nonneg
     linarith [h.mulLeOne_3 h.lamBound_17.2]
   rw [b₀] at a₀
-  rw [b₁, statement_eq_proof_type, projMonoEq (Z' := pairVariables E' E) (by traceDivisibilityY) part, dist_comm] at a₁
+  rw [b₁, argumentInProof_159, projMonoEq (Z' := pairVariables E' E) (by traceDivisibilityY) part, dist_comm] at a₁
   exact (dist_triangle4 _ _ _ _).trans
     ((add_le_add (add_le_add a₁ ((distBound_12 _ _ _).trans existsMatrixFull)) a₀).trans_eq (by ring))
 theorem _root_.Arithmetic.ScaleRegime.distLeAdd_13 (hq : Real.log (Fintype.card (ZMod q)) ≤ s.J) {m : ℝ} (hP : SubmoduleZModIndepLamData T j δ m yo) {q' : ℕ} [NeZero q']
@@ -120,7 +120,7 @@ theorem _root_.Arithmetic.ScaleRegime.distLeAdd_13 (hq : Real.log (Fintype.card 
       · rw [Int.cast_sub, abs_le]
         constructor <;> linarith
     · exact ⟨dvd_zero _, by rw [Int.cast_zero, abs_zero]; linarith⟩
-  have up := isOpenMemTarget h.powBoundLamLe hq hS.eqv hS.up (indepInProof_7 eqvInProof_51 hi fVImpl).1 (posGt_3 hIndepIdentity_49)
+  have up := dist_le_of_eventProbability_le h.powBoundLamLe hq hS.eqv hS.up (indepInProof_7 eqvInProof_51 hi fVImpl).1 (posGt_3 hIndepIdentity_49)
     ((measureRealMonoSubmoduleLe fun ω hNeInProof e => hNeInProof (by simp only [mvPolynomialPolynomial_2, hV, ite_eq_left e]; push_cast; ring)).trans hat)
   linarith [dist_triangle_left (yo X) (yo (mvPolynomialPolynomial_2 (mvPolynomialPolynomial_2 X (lieLeNorm X')) fun ω => -lieLeNorm E ω)) (yo (mvPolynomialPolynomial_2 X V)),
     h.mulLeOne_3 h.lamBound_17.2]

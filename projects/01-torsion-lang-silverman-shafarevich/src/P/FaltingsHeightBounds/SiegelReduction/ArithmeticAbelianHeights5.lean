@@ -51,20 +51,20 @@ public import P.FaltingsHeightBounds.ThetaCongruenceSubgroups.LamBoundAlgebraMap
 
 namespace Arithmetic.AbelianHeights
 
-theorem arithmeticAbelianHeights_111 : MatrixSiegelCondition_111 :=
+theorem arithmeticAbelianHeights_111 : ThetaMulSurjective :=
   arithmeticAbelianHeights_180 castToBlocks_2 tupleSortSucc
     eqZeroOrPosOneMem minLtMin_2 differentiableExpTsumCongr haNe
     tsumMulTsumOfSummableNormToFun hgeomExpPos arithmeticAbelianHeights_208
     toBlocksCast_2 maxLtOfLtOfLe
 
-theorem arithmeticAbelianHeights_86 : MatrixSiegelCondition_16 :=
+theorem arithmeticAbelianHeights_86 : ExistsThetaFrameDetNeZero :=
   arithmeticAbelianHeights_114 castToBlocks_2 tupleSortSucc
     eqZeroOrPosOneMem minLtMin_2 differentiableExpTsumCongr haNe
     lamBoundAlgebraMap hspanEqZeroOrPos sumBoundCard_2
     expTsumNonneg_4 eqZeroOrPosSubsingleton
     maxDvdMulRight
 
-theorem selUniv : MatrixSiegelCondition_2 :=
+theorem selUniv : ExistsQuarterCharThetaNullProdNeZero :=
   arithmeticAbelianHeights_148 posDefPosDef selUniv_2
 
 theorem htransHsmoothHdiffHbound (argumentInProof : MvPolynomialAevalCondition_12) : ZeroLocusEvalCondition_2 :=
@@ -77,14 +77,14 @@ theorem htransHsmoothHdiffHbound (argumentInProof : MvPolynomialAevalCondition_1
     evalMvPolynomial_2 hdiffHbound hconnReplace
     hpresHdisc hprimeHclosed_2
 
-theorem matrixSiegelHdiffHbound (argumentInProof_34 : MvPolynomialAevalCondition_15) : ZeroLocusEvalCondition :=
+theorem mem_universalThetaCone_of_mem_zeroLocus (argumentInProof_34 : MvPolynomialAevalCondition_15) : ZeroLocusEvalCondition :=
   arithmeticAbelianHeights_182 castToBlocks_2 tupleSortSucc
     eqZeroOrPosOneMem minLtMin_2 differentiableExpTsumCongr haNe
     lamBoundAlgebraMap hspanEqZeroOrPos sumBoundCard_2
     expTsumNonneg_4 eqZeroOrPosSubsingleton
     maxDvdMulRight expTsumNonneg posDefPosDef
     sumBoundCard ltOfLtOfLeSuccPos maxDvdTrans
-    maxDvdTrans_2 matrixSiegel_5 argumentInProof_34
+    maxDvdTrans_2 isPrime_vanishingIdeal_universalThetaCone_of_contDiff argumentInProof_34
     isPrimeGinj hliftZeroLocus
     evalMvPolynomial_2 hdiffHbound hconnReplace
     hpresHdisc hprimeHclosed_3
@@ -106,10 +106,10 @@ theorem selUniv_3 (numInProof_5 : MvPolynomialFrameCondition) (argumentInProof_8
   arithmeticAbelianHeights_190 (hdiffHboundHconnReplace numInProof_5 argumentInProof_8) posDefPosDef
     selUniv_2 dvdTransDvdMulRight_2
 
-theorem arithmeticAbelianHeights_131 (h : MatrixSiegelCondition_7) : MatrixSiegelCondition_27 :=
+theorem arithmeticAbelianHeights_131 (h : ThetaJetLinearIndependentEven) : ExistsThetaRatioJacobianNeZero :=
   arithmeticAbelianHeights_221 h hEvenTwoPos
 
-theorem arithmeticAbelianHeights_239 (h : MatrixSiegelCondition_97) : MatrixSiegelCondition_15 :=
+theorem arithmeticAbelianHeights_239 (h : ThetaImageCutOutByForms) : ZeroOfThetaRelationsIsThetaVector :=
   arithmeticAbelianHeights_158 h twoPosLeOfDvd
 
 end Arithmetic.AbelianHeights

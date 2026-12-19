@@ -89,7 +89,7 @@ theorem valuationEqOne_209 {d : ℕ} (X : LocMeasureCondition d) {O : ValuationS
   rw [eNNRealEqProd_2, map_prod]
   exact Finset.prod_eq_one fun i _ => by rw [map_inv₀, valuationEqOne_217 X hO i, inv_one]
 
-theorem valuationDistinct_13 {K : Type} [Field K] {O : ValuationSubring K} {k : ℕ} {π a a' : K} (hValueNeZero : π ≠ 0)
+theorem valuationDistinct_13 {K : Type} [Field K] {O : ValuationSubring K} {k : ℕ} {π a a' : K} (argumentInProof_428 : π ≠ 0)
     (primrecSuccPolynomial : O.valuation π ≤ 1) (hValuationLtOne_4 : 0 < k → O.valuation π < 1) (hk : 1 ≤ O.valuation (π ^ k * a))
     (ha' : a' ≠ 0) (hlt : O.valuation a < O.valuation a') :
     ∃ π' : K, π' ≠ 0 ∧ O.valuation π' ≤ 1 ∧ O.valuation π' < 1 ∧
@@ -120,7 +120,7 @@ theorem valuationDistinct_13 {K : Type} [Field K] {O : ValuationSubring K} {k : 
       _ ≤ O.valuation ρ ^ k * (O.valuation ρ * O.valuation a') := by gcongr
       _ = O.valuation ρ ^ k * O.valuation ρ * O.valuation a' := by rw [mul_assoc]
   · rw [not_or, not_le] at hc
-    refine ⟨π, hValueNeZero, primrecSuccPolynomial, hValuationLtOne_4 (Nat.pos_of_ne_zero hc.1), ?_⟩
+    refine ⟨π, argumentInProof_428, primrecSuccPolynomial, hValuationLtOne_4 (Nat.pos_of_ne_zero hc.1), ?_⟩
     rw [map_mul, map_pow, pow_succ]
     calc (1 : _) ≤ O.valuation π ^ k * (O.valuation ρ * O.valuation a') := hk
       _ ≤ O.valuation π ^ k * (O.valuation π * O.valuation a') := by gcongr; exact hc.2.le
@@ -133,9 +133,9 @@ theorem leRflKey : LiftConditionLiftCondition_3 := by
   intro G G' hJImpl hR s d L m X b O hy hL hBaseChangeIdentity_2 hms hb hO
   have hG := hJImpl.1
   have hsG : ∀ k ≤ L, G^[k] s ≤ G' s := fun k hk =>
-    (hG.powLeSize hk le_rfl).trans ((hG.powLeJump_2 (hBaseChangeIdentity_2.trans (hG.bLePow 99 s))).trans
+    (hG.iterate_mono hk le_rfl).trans ((hG.powLeJump_2 (hBaseChangeIdentity_2.trans (hG.le_iterate 99 s))).trans
       (by simpa using hJImpl.2 s))
-  have key : ∀ k ≤ L, X.ValuationENNRealCondition O L m b ∨ X.MvPolynomialTotalDegreeCondition_7 (G' s) b {f | X.IsFormImpl m f} ∨
+  have key : ∀ k ≤ L, X.ValuationENNRealCondition O L m b ∨ X.MvPolynomialTotalDegreeCondition_7 (G' s) b {f | X.IsRegularLogPluriform m f} ∨
       ∃ u : Fin X.n → X.K, X.FamImpl (G^[k] s) u ∧ (∀ i, O.valuation (u i) = 1) ∧
         eNNReal_2 X.D u ≠ 0 ∧ ∃ π : X.K, π ≠ 0 ∧ O.valuation π ≤ 1 ∧ (0 < k → O.valuation π < 1) ∧
           1 ≤ O.valuation (π ^ k * eNNReal_2 X.D u) := by
@@ -149,10 +149,10 @@ theorem leRflKey : LiftConditionLiftCondition_3 := by
       rw [h, map_zero] at hvImpl
       exact zero_ne_one hvImpl
     | succ k ih =>
-      rcases ih (by omega) with h | h | ⟨u, hu, hu1, hu0, π, hValueNeZero, primrecSuccPolynomial, hValuationLtOne_4, hπ⟩
+      rcases ih (by omega) with h | h | ⟨u, hu, hu1, hu0, π, argumentInProof_428, primrecSuccPolynomial, hValuationLtOne_4, hπ⟩
       · exact Or.inl h
       · exact Or.inr (Or.inl h)
-      have hsk : s ≤ G^[k] s := hG.bLePow k s
+      have hsk : s ≤ G^[k] s := hG.le_iterate k s
       rcases hR (G^[k] s) d m X b O u (famInProof_5 X hsk hy) (hms.trans hsk) (algOfSize hsk hb)
           hO hu hu1 hu0 with hle | ⟨u', hu', hAlgOfSizeIdentity_2, hlt⟩ | hsep
       · left
@@ -162,18 +162,18 @@ theorem leRflKey : LiftConditionLiftCondition_3 := by
           intro h
           rw [h, map_zero] at hlt
           exact (not_lt.mpr zero_le) hlt
-        obtain ⟨π', h0, h1, h2, h3⟩ := valuationDistinct_13 hValueNeZero primrecSuccPolynomial hValuationLtOne_4 hπ hCoeffEqHu hlt
+        obtain ⟨π', h0, h1, h2, h3⟩ := valuationDistinct_13 argumentInProof_428 primrecSuccPolynomial hValuationLtOne_4 hπ hCoeffEqHu hlt
         refine Or.inr (Or.inr ⟨u', ?_, hAlgOfSizeIdentity_2, hCoeffEqHu, π', h0, h1, fun _ => h2, h3⟩)
         rw [Function.iterate_succ_apply']
         exact hu'
       · refine Or.inr (Or.inl (unfoldInProof_18 X ?_ hsep))
         rw [← Function.iterate_succ_apply' G k s]
         exact hsG _ hk
-  rcases key L le_rfl with h | h | ⟨u, -, hu1, -, π, hValueNeZero, -, hValuationLtOne_4, hπ⟩
+  rcases key L le_rfl with h | h | ⟨u, -, hu1, -, π, argumentInProof_428, -, hValuationLtOne_4, hπ⟩
   · exact Or.inl h
   · exact Or.inr h
   · left
     unfold LocMeasureCondition.ValuationENNRealCondition
-    exact ⟨u, hu1, Or.inr ⟨π, hValueNeZero, hValuationLtOne_4 hL, hπ⟩⟩
+    exact ⟨u, hu1, Or.inr ⟨π, argumentInProof_428, hValuationLtOne_4 hL, hπ⟩⟩
 
 end Arithmetic.MilnorWood.TupleHeightInequality

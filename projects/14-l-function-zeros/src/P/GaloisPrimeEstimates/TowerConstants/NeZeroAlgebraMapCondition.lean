@@ -8,7 +8,7 @@ public import P.GaloisPrimeEstimates.BumpProfiles.NeZeroAlgebraMapCondition
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 def NeZeroAlgebraMapCondition (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] : Prop :=
@@ -19,4 +19,4 @@ def NeZeroAlgebraMapCondition (L : Type) [Field L] [NumberField L] [IsGalois ℚ
     ∃ U : ℝ → ℝ≥0, Measurable U ∧ (∀ μ, U μ ≤ 1) ∧ (∀ μ ∈ Set.Icc (l / 2) (2 * l), U μ = 1) ∧
       w.SrcCompatAevalIffTgtData ω S 1 (fun (_ : Nat.Primes) (_ : Unit) => digitsInProof U) β (fun _ => q) (l * Ls ^ c) (200 / S)
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

@@ -5,7 +5,7 @@ noncomputable section
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.DiscFormComparison.SubalgebraAbsoluteValueCondition.HfTopSmulFinsumTheory
-open GenusImpl GenusImpl.NormalForms
+open PointedCurveNormalForms PointedCurveNormalForms.NormalForms
 
 private theorem coeffDistinct_6 {E : Type} [Field E] (y : E⸨X⸩) :
     {l : ℕ | y.coeff (-(l : ℤ)) ≠ 0}.Finite := by

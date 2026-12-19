@@ -28,7 +28,7 @@ private lemma evalEqCoeff_12 {K : Type} [Field K] (p : Polynomial K) (n : ℕ) :
     eval ![1, 0] (p.homogenize n) = p.coeff n := by
   rw [Polynomial.homogenize, map_sum, Finset.sum_eq_single (n, 0)]
   · simp [eval_monomial, Finsupp.prod_fintype]
-  · rintro ⟨k, l⟩ existsDenCast hNeInProof
+  · rintro ⟨k, l⟩ argumentInProof_398 hNeInProof
     have hl : l ≠ 0 := by
       rintro rfl
       simp_all
@@ -55,7 +55,7 @@ theorem polynomialCoeff_2 : CharZeroMvPolynomialCondition_23 := by
   refine ⟨hdegImpl, ?_⟩
   rw [PerfectField.separable_iff_squarefree]
   rintro p ⟨g, hpg⟩
-  have rEqZero : polynomialInProof_7 G ≠ 0 := fun h => hc (by simp [h])
+  have argumentInProof_438 : polynomialInProof_7 G ≠ 0 := fun h => hc (by simp [h])
   have hp0 : p ≠ 0 := by
     rintro rfl
     simp_all

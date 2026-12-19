@@ -21,7 +21,7 @@ private theorem boundedDegreeMvPolynomial_107 {σ : Type} (i : σ) : Bounded 1 (
   rw [support_X, Finset.sum_singleton, coeff_X]
   norm_num
 
-private theorem bLePow_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : G b ≤ G^[99] b := by
+private theorem bLePow_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : G b ≤ G^[99] b := by
   have hlt : ∀ c, c ≤ G c := fun c => by
     have hpowImpl : c + 2 < (c + 2) ^ (c + 2) := Nat.lt_pow_self (by omega)
     have hgood := hG.2 c

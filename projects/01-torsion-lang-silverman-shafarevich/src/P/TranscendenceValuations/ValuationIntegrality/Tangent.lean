@@ -105,7 +105,7 @@ theorem valuationEqOne_4 (ξ : ι → K) (top : IntermediateField.adjoin k (rang
   rw [show ξ ∘ J = (↑) ∘ e from funext hJImpl, e.surjective.range_comp]
   exact ht.isAlgebraic
 
-theorem tangentImpl [Fintype σ] (ξ : ι → K) (top : IntermediateField.adjoin k (range ξ) = ⊤) (z : σ → K) (tb : IsTranscendenceBasis k z)
+theorem exists_tangent_coords_injective [Fintype σ] (ξ : ι → K) (top : IntermediateField.adjoin k (range ξ) = ⊤) (z : σ → K) (tb : IsTranscendenceBasis k z)
     [Algebra.FormallySmooth k (Algebra.adjoin k (range ξ))] (q : ι → k) (hq : ∀ F : MvPolynomial ι k, aeval ξ F = 0 → aeval q F = 0) :
     ∃ J : σ → ι, ∀ w : ι → k, (∀ F : MvPolynomial ι k, aeval ξ F = 0 → ∑ i, w i * eval q (pderiv i F) = 0) → w ∘ J = 0 → w = 0 := by
   classical
@@ -121,10 +121,10 @@ theorem tangentImpl [Fintype σ] (ξ : ι → K) (top : IntermediateField.adjoin
   let ev := AlgHom.liftOfSurjective _ s _ H
   have singleIdentity : ∀ F, ev (aeval a F) = eval q F := fun F => (AlgHom.liftOfSurjective_apply _ s _ H F).trans (by rw [aeval_eq_eval])
   let T : (ι → k) → Prop := fun w => ∀ F : MvPolynomial ι k, aeval ξ F = 0 → ∑ i, w i * eval q (pderiv i F) = 0
-  obtain ⟨S, hS, aevalEqZero⟩ := exists_min_image {S : Finset ι | ∀ w, T w → (∀ i ∈ S, w i = 0) → w = 0} Finset.card (toFinite _)
+  obtain ⟨S, hS, argumentInProof_447⟩ := exists_min_image {S : Finset ι | ∀ w, T w → (∀ i ∈ S, w i = 0) → w = 0} Finset.card (toFinite _)
     ⟨Finset.univ, fun w _ e => funext fun i => e i (Finset.mem_univ i)⟩
   have ex : ∀ j : S, ∃ W : ι → A, (∀ F : MvPolynomial ι k, aeval a F = 0 → ∑ i, W i * aeval a (pderiv i F) = 0) ∧ ev (W j) ≠ 0 ∧ ∀ l : S, j ≠ l → ev (W l) = 0 := fun j => by
-    have c := mt (aevalEqZero (S.erase j)) (Finset.card_erase_lt_of_mem j.2).not_ge
+    have c := mt (argumentInProof_447 (S.erase j)) (Finset.card_erase_lt_of_mem j.2).not_ge
     simp only [mem_setOf_eq, not_forall] at c
     obtain ⟨w, t, e, n⟩ := c
     obtain ⟨W, b, d⟩ := lift a s ev w fun F m => by simpa only [singleIdentity] using t F ((matrixInProof_62 F).1 m)

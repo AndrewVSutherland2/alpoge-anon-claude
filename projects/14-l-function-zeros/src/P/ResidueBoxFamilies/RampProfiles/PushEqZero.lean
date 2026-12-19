@@ -1,17 +1,17 @@
 module
 
-public import P.ResidueBoxFamilies.RampProfiles.BigOperatorsElim
+public import P.ResidueBoxFamilies.RampProfiles.MiddleShifts
 public import P.ResidueBoxFamilies.RampProfiles.NeZeroMatrixSubringBoxData
 public import P.ResidueBoxFamilies.RampProfiles.ThinNEq
 public import P.ResidueBoxFamilies.RampProfiles.AddBoundThinThinData
 public import P.ResidueBoxFamilies.RampProfiles.Quantitative
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition
+public import P.ResidueBoxFamilies.RampProfiles.ExistsApproximant
 public import P.ResidueBoxFamilies.RampProfiles.ToFunElim
 public import P.ResidueBoxFamilies.ProductApproximation.ULeLog2
 public import P.ResidueBoxFamilies.OrderReduction.LogPos
 public import P.ResidueBoxFamilies.OrderReduction.BoxNatCastZmodVal
 public import P.ResidueBoxFamilies.OrderReduction.ElimBoundHRData
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.ProductSubmodules
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
 public import P.ResidueBoxFamilies.FamilyOperations.FamZMod
 
 @[expose] public section
@@ -39,8 +39,8 @@ theorem pushEqZero (hH : NeZeroMeasurableConditionCondition) : ∃ naturalInProo
     0 ≤ E → N * matrixMatrix_3 h η m f (fun s => if s = 0 then e₀ else side) E ≤ h * sc.T / 4 → ρ ≤ Θ →
     0 ≤ ε → ε ≤ 1 / 4 → 0 ≤ o → o ≤ sc.T ^ (-(6 / 10 : ℝ)) → 0 ≤ δ → sc.T ^ (1 / 1000 : ℝ) / 10 ≤ U →
     U ≤ sc.T ^ (1 / 1000 : ℝ) / 2 →
-    ArtinLSeriesCondition_4 w sc h η m f (fun s => if s = 0 then e₀ else side) E ρ o ε (3 * sc.n * Real.log sc.Y) U δ →
-    ∃ s : mvPolynomialInProof_2 w sc h η (fun α => MatrixInProof.matrixInProof_42 (elimInProof_38 f α)) (fun _ : DerivationParCondition m r Λ ⊕ ArtinLSeriesCarrier m r Λ => 2 ^ side)
+    ExistsApproximant w sc h η m f (fun s => if s = 0 then e₀ else side) E ρ o ε (3 * sc.n * Real.log sc.Y) U δ →
+    ∃ s : mvPolynomialInProof_2 w sc h η (fun α => MatrixInProof.matrixInProof_42 (elimInProof_38 f α)) (fun _ : DerivationParCondition m r Λ ⊕ MiddleShifts m r Λ => 2 ^ side)
         (matrixMatrix_3 h η m f (fun s => if s = 0 then e₀ else side) E + h / N) (Θ ^ 2)
         (o + sc.T ^ (-(19 / 20 : ℝ))) (2 * ε + ResidueFamilyEstimates.oneInProof sc 5),
       ResidueFamilyEstimates.AlgebraMapCondition_2 sc (fun α => (MatrixInProof.matrixInProof_42 (elimInProof_38 f α)).of_applyInProof h η) s.y (3 * sc.n * Real.log sc.Y)
@@ -139,7 +139,7 @@ theorem pushEqZero (hH : NeZeroMeasurableConditionCondition) : ∃ naturalInProo
   have hzeroImpl : ∀ b : Λ, matrixInProof_106 m f (toFunElim_9 hrm (Sum.inr b)) = fun _ _ => 0 := by
     intro b
     funext j k
-    simp only [matrixInProof_106, MatrixInProof.matrixInProof_42, artinLSeries_10, toFunElim_9, Equiv.coe_fn_mk, Sum.elim_inr, Fin.val_zero]
+    simp only [matrixInProof_106, MatrixInProof.matrixInProof_42, FilterExpCondition.shiftedProfile, toFunElim_9, Equiv.coe_fn_mk, Sum.elim_inr, Fin.val_zero]
     have h0 : f b k - m = 0 := Nat.sub_eq_zero_of_le (hfm b k)
     simp [h0]
   have epInProof_3 : ∀ b : Λ, (matrixInProof_106 m f (toFunElim_9 hrm (Sum.inr b))).SubringLamCondition 0 0 0 := by
@@ -151,16 +151,16 @@ theorem pushEqZero (hH : NeZeroMeasurableConditionCondition) : ∃ naturalInProo
   have hm1 : (1 : ℝ) ≤ m := by exact_mod_cast (show 1 ≤ m by omega)
   have hCardIdentity_9 : (Fintype.card (Λ × Fin (m + 1)) : ℝ) = Fintype.card Λ * (m + 1) := by
     rw [Fintype.card_prod, Fintype.card_fin, Nat.cast_mul, Nat.cast_add, Nat.cast_one]
-  have hCardIdentity_67 : (Fintype.card (DerivationParCondition m r Λ ⊕ ArtinLSeriesCarrier m r Λ) : ℝ) = Fintype.card Λ * m := by
+  have hCardIdentity_67 : (Fintype.card (DerivationParCondition m r Λ ⊕ MiddleShifts m r Λ) : ℝ) = Fintype.card Λ * m := by
     rw [hK, Nat.cast_mul]
-  have infinitePlaceInProof_41 : (Fintype.card (Λ × Fin (m + 1)) : ℝ) / Fintype.card (DerivationParCondition m r Λ ⊕ ArtinLSeriesCarrier m r Λ) ≤ 4 := by
+  have infinitePlaceInProof_41 : (Fintype.card (Λ × Fin (m + 1)) : ℝ) / Fintype.card (DerivationParCondition m r Λ ⊕ MiddleShifts m r Λ) ≤ 4 := by
     rw [hCardIdentity_9, hCardIdentity_67, div_le_iff₀ (mul_pos (by linarith) (by linarith))]
     have := mul_le_mul_of_nonneg_left (show (m : ℝ) + 1 ≤ 4 * m by linarith) (show (0 : ℝ) ≤ Fintype.card Λ by linarith)
     linarith
-  have hSqrtIdentity_16 : Real.sqrt ((Fintype.card (Λ × Fin (m + 1)) : ℝ) / Fintype.card (DerivationParCondition m r Λ ⊕ ArtinLSeriesCarrier m r Λ)) ≤ 2 :=
+  have hSqrtIdentity_16 : Real.sqrt ((Fintype.card (Λ × Fin (m + 1)) : ℝ) / Fintype.card (DerivationParCondition m r Λ ⊕ MiddleShifts m r Λ)) ≤ 2 :=
     Real.sqrt_le_iff.2 ⟨by norm_num, by linarith [infinitePlaceInProof_41]⟩
   have hSqrtBound_9 : Real.sqrt (Fintype.card (Λ × Fin (m + 1))) ≤
-      2 * Real.sqrt (Fintype.card (DerivationParCondition m r Λ ⊕ ArtinLSeriesCarrier m r Λ)) := by
+      2 * Real.sqrt (Fintype.card (DerivationParCondition m r Λ ⊕ MiddleShifts m r Λ)) := by
     rw [Real.sqrt_le_iff]
     refine ⟨by positivity, ?_⟩
     rw [mul_pow, Real.sq_sqrt (Nat.cast_nonneg _), hCardIdentity_9, hCardIdentity_67]
@@ -223,11 +223,11 @@ theorem pushEqZero (hH : NeZeroMeasurableConditionCondition) : ∃ naturalInProo
       _ ≤ sc.T ^ 6 * sc.T ^ 2 * sc.T := by gcongr
       _ = sc.T ^ 9 := by ring
       _ ≤ h := hh
-  have hq0Impl : ∀ b : Λ, artinLSeries_13 m (fun s => if s = 0 then e₀ else side) (toFunElim_9 hrm (Sum.inr b)) = 2 ^ e₀ := by
+  have hq0Impl : ∀ b : Λ, dyadicModulus m (fun s => if s = 0 then e₀ else side) (toFunElim_9 hrm (Sum.inr b)) = 2 ^ e₀ := by
     intro b
-    simp [artinLSeries_13, toFunElim_9]
+    simp [dyadicModulus, toFunElim_9]
   have logInProof_150 : ∀ b : Λ,
-      Real.log (artinLSeries_13 m (fun s => if s = 0 then e₀ else side) (toFunElim_9 hrm (Sum.inr b)) : ℝ) ≤ Θ := by
+      Real.log (dyadicModulus m (fun s => if s = 0 then e₀ else side) (toFunElim_9 hrm (Sum.inr b)) : ℝ) ≤ Θ := by
     intro b
     rw [hq0Impl b]
     push_cast
@@ -247,7 +247,7 @@ theorem pushEqZero (hH : NeZeroMeasurableConditionCondition) : ∃ naturalInProo
       max_le (by linarith [mul_nonneg hcs0 hLogBound_42]) (by linarith [mul_nonneg hcs0 hLogBound_42])
     linarith
   have hQ : ∀ b : Λ, ∃ Q : ℕ, 0 < Q ∧
-      (artinLSeries_13 m (fun s => if s = 0 then e₀ else side) (toFunElim_9 hrm (Sum.inr b)) : ℝ) * sc.T ^ 10 ≤ Q ∧
+      (dyadicModulus m (fun s => if s = 0 then e₀ else side) (toFunElim_9 hrm (Sum.inr b)) : ℝ) * sc.T ^ 10 ≤ Q ∧
       max (3 * (sc.n : ℝ) * Real.log sc.Y) (((sc.n : ℝ) + 2) * Real.log sc.Y + cS * Real.log sc.T) ≤
         Real.log Q ∧ Real.log Q ≤ U := fun b =>
     BoxShearEstimates.logPos_26 (Nat.one_le_iff_ne_zero.2 (NeZero.ne _)) sc.tEqLeSelfPowLe
@@ -267,7 +267,7 @@ theorem pushEqZero (hH : NeZeroMeasurableConditionCondition) : ∃ naturalInProo
     refine ⟨hb, fun A X modInProof => (hd A X modInProof).trans (mul_le_mul_of_nonneg_right ?_ (Real.sqrt_nonneg _))⟩
     linarith [mul_le_mul_of_nonneg_left hSqrtIdentity_16 hδ]
   have logHeightLeNum : FamilyOperations.RationalPointInProof (BoxShearEstimates.famZMod_12 (toFunElim_9 hrm) S.y) (Θ ^ 2) ((matrixMatrix_3 h η m f (fun s => if s = 0 then e₀ else side) E) + h / N) (o + sc.T ^ (-(19 / 20 : ℝ))) := by
-    have hp := rationalPointPush hAddLeFoldl hSqrtEqBy_21 hDle (rationalPointComapSubmodule (BoxShearEstimates.boxInProof_15 (toFunElim_9 hrm)) S.rat)
+    have hp := rationalPointPush hAddLeFoldl hSqrtEqBy_21 hDle (rationalPointComap (BoxShearEstimates.boxInProof_15 (toFunElim_9 hrm)) S.rat)
     refine rationalPoint hp ?_ ?_ ?_
     · have : 1 / sc.T ≤ 1 := by rw [div_le_one hT0Impl]; exact coefficientNormInProof
       linarith [pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 100) hΘ 2]
@@ -275,37 +275,37 @@ theorem pushEqZero (hH : NeZeroMeasurableConditionCondition) : ∃ naturalInProo
     · have h2 := powBoundInProof_656 hPowEqLeTrans_4
       rw [show o + 2 * (1 / sc.T) = o + 2 / sc.T by ring]
       exact add_le_add le_rfl h2
-  have valuationAlgebraMap_5 : FamilyOperations.CondSuccCondition (BoxShearEstimates.famZMod_12 (toFunElim_9 hrm) S.y) (FamImpl.productSubmodules fun a => (S.ζ (toFunElim_9 hrm (Sum.inl a))).toFamImpl)
-      ((2 * ε + ResidueFamilyEstimates.oneInProof sc 5) * Real.sqrt (Fintype.card (DerivationParCondition m r Λ ⊕ ArtinLSeriesCarrier m r Λ))) := by
-    have hn := CondSuccCondition.push (CondSuccCondition.comapSubmodule (BoxShearEstimates.boxInProof_15 (toFunElim_9 hrm)) S.isOpenMemTarget)
+  have valuationAlgebraMap_5 : FamilyOperations.CondSuccCondition (BoxShearEstimates.famZMod_12 (toFunElim_9 hrm) S.y) (FamImpl.pi fun a => (S.ζ (toFunElim_9 hrm (Sum.inl a))).toFamImpl)
+      ((2 * ε + ResidueFamilyEstimates.oneInProof sc 5) * Real.sqrt (Fintype.card (DerivationParCondition m r Λ ⊕ MiddleShifts m r Λ))) := by
+    have hn := CondSuccCondition.push (CondSuccCondition.comap (BoxShearEstimates.boxInProof_15 (toFunElim_9 hrm)) S.isOpenMemTarget)
     intro X hX
     calc dist ((BoxShearEstimates.famZMod_12 (toFunElim_9 hrm) S.y).Y X)
-          ((FamImpl.productSubmodules fun a => (S.ζ (toFunElim_9 hrm (Sum.inl a))).toFamImpl).Y X)
+          ((FamImpl.pi fun a => (S.ζ (toFunElim_9 hrm (Sum.inl a))).toFamImpl).Y X)
         = dist ((BoxShearEstimates.famZMod_12 (toFunElim_9 hrm) S.y).Y X)
-          ((BoxShearEstimates.famZMod_12 (toFunElim_9 hrm) (FamImpl.productSubmodules fun α => (S.ζ α).toFamImpl)).Y X) := by
+          ((BoxShearEstimates.famZMod_12 (toFunElim_9 hrm) (FamImpl.pi fun α => (S.ζ α).toFamImpl)).Y X) := by
           rw [BoxShearEstimates.famIdentity_2 (toFunElim_9 hrm) _ X hX]
       _ ≤ ε * Real.sqrt (Fintype.card (Λ × Fin (m + 1))) := hn X hX
-      _ ≤ (2 * ε + ResidueFamilyEstimates.oneInProof sc 5) * Real.sqrt (Fintype.card (DerivationParCondition m r Λ ⊕ ArtinLSeriesCarrier m r Λ)) := by
+      _ ≤ (2 * ε + ResidueFamilyEstimates.oneInProof sc 5) * Real.sqrt (Fintype.card (DerivationParCondition m r Λ ⊕ MiddleShifts m r Λ)) := by
           have h1 := mul_le_mul_of_nonneg_left hSqrtBound_9 hε0
-          have h2 := mul_nonneg hErrBound (Real.sqrt_nonneg (Fintype.card (DerivationParCondition m r Λ ⊕ ArtinLSeriesCarrier m r Λ) : ℝ))
+          have h2 := mul_nonneg hErrBound (Real.sqrt_nonneg (Fintype.card (DerivationParCondition m r Λ ⊕ MiddleShifts m r Λ) : ℝ))
           linarith
   let s' : mvPolynomialInProof_2 w sc h η (fun a => matrixInProof_106 m f (toFunElim_9 hrm (Sum.inl a)))
-      (fun a => artinLSeries_13 m (fun s => if s = 0 then e₀ else side) (toFunElim_9 hrm (Sum.inl a)))
+      (fun a => dyadicModulus m (fun s => if s = 0 then e₀ else side) (toFunElim_9 hrm (Sum.inl a)))
       ((matrixMatrix_3 h η m f (fun s => if s = 0 then e₀ else side) E) + h / N) (Θ ^ 2) (o + sc.T ^ (-(19 / 20 : ℝ))) (2 * ε + ResidueFamilyEstimates.oneInProof sc 5) :=
     ⟨fun a => S.ζ (toFunElim_9 hrm (Sum.inl a)), fun a => S.good (toFunElim_9 hrm (Sum.inl a)),
       BoxShearEstimates.famZMod_12 (toFunElim_9 hrm) S.y, logHeightLeNum, valuationAlgebraMap_5⟩
-  have hP : (fun a : DerivationParCondition m r Λ ⊕ ArtinLSeriesCarrier m r Λ => matrixInProof_106 m f (toFunElim_9 hrm (Sum.inl a))) =
+  have hP : (fun a : DerivationParCondition m r Λ ⊕ MiddleShifts m r Λ => matrixInProof_106 m f (toFunElim_9 hrm (Sum.inl a))) =
       fun α => MatrixInProof.matrixInProof_42 (elimInProof_38 f α) := by
     funext a
     rcases a with k | i <;> rfl
-  have hq : (fun a : DerivationParCondition m r Λ ⊕ ArtinLSeriesCarrier m r Λ =>
-      artinLSeries_13 m (fun s => if s = 0 then e₀ else side) (toFunElim_9 hrm (Sum.inl a))) = fun _ => 2 ^ side := by
+  have hq : (fun a : DerivationParCondition m r Λ ⊕ MiddleShifts m r Λ =>
+      dyadicModulus m (fun s => if s = 0 then e₀ else side) (toFunElim_9 hrm (Sum.inl a))) = fun _ => 2 ^ side := by
     funext a
     rcases a with ⟨α, hk⟩ | ⟨α, h1, h2⟩
     · have h0 : (α.2 : ℕ) ≠ 0 := by omega
-      simp [artinLSeries_13, toFunElim_9, h0]
+      simp [dyadicModulus, toFunElim_9, h0]
     · have h0 : (α.2 : ℕ) ≠ 0 := by omega
-      simp [artinLSeries_13, toFunElim_9, h0]
+      simp [dyadicModulus, toFunElim_9, h0]
   exact ofApplyGt_2 hP hq s' hAEqLeTrans
 
 end ArtinLSeries.RampProfiles.SqrtRpowLeRpowOfExponentLeTheory

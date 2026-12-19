@@ -8,7 +8,7 @@ import P.ClassFieldTheory.LSeriesContinuation.PolyIdentity
 import P.ClassFieldTheory.LSeriesContinuation.LogSpaceLeR
 import P.ClassFieldTheory.LSeriesContinuation.SubmoduleIdentity2
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace LSeriesContinuation
 
@@ -142,4 +142,4 @@ theorem cardIdentity_132 (Λ M : FractionalIdeal (𝓞 K)⁰ K) (hΛ : Λ ≠ 0)
 
 end LSeriesContinuation
 
-end DeductionImpl
+end ClassFieldTheory

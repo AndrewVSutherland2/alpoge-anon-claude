@@ -32,7 +32,7 @@ def LieCastCondition : Prop := ∀ (A : ArithmeticGaussianGeometry) (d : Arakelo
   (∀ T, A.grpOverPrimes q (cardPos_2 A g T) (g • n) = A.grpOverPrimes q T n) ∧
       (∀ T, A.IsStepGenerated T → polynomialInProof_2 d q (g • n) (cardPos_2 A g T) = polynomialInProof_2 d q n T) ∧
   (∀ y, A.IsFiniteStepGenerated y → logInProof_2 d q (g • n) (A.toGaussianGeometry.actFiltration g y) = logInProof_2 d q n y) ∧
-  ∀ y z, A.scalarColumnImage q (A.toGaussianGeometry.actFiltration g y) (A.toGaussianGeometry.actFiltration g z) = A.scalarColumnImage q y z
+  ∀ y z, A.localBoxSumDefect q (A.toGaussianGeometry.actFiltration g y) (A.toGaussianGeometry.actFiltration g z) = A.localBoxSumDefect q y z
 
 def T2Impl : Prop := ∀ (A : ArithmeticGaussianGeometry) (d : ArakelovDegree A) (q : Nat.Primes) (n n' : A.X q), (A.pl q).integralIdentity n = 0 →
     (A.pl q).integralIdentity n' = 0 →

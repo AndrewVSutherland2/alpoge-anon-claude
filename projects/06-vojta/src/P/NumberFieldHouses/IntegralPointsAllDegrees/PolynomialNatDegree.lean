@@ -131,12 +131,12 @@ theorem lamFinrank : NumberFieldSubringCondition_5 polynomialNatDegree := by
     linarith
   have hMBound_11 : M ≤ Λ := extInProof_17.trans hQLeX
   have isHomogeneousGt : (m : F) ≠ 0 := by exact_mod_cast hm0
-  have hValueNeZero_15 : finrankBound (subringInProof_40 matrixSubmoduleZMod) (derivative (subringInProof_40 matrixSubmoduleZMod)) =
+  have argumentInProof_429 : finrankBound (subringInProof_40 matrixSubmoduleZMod) (derivative (subringInProof_40 matrixSubmoduleZMod)) =
       subringInProof_72 (m : F) (j : F) (finrankBound G (derivative G)) := by
     rw [hSubringIdentity_6]
     exact finrankBoundEqSubring hD.form.monic _ _
   have h01Impl : MvPolynomial.eval ![0, 1] (finrankBound (subringInProof_40 matrixSubmoduleZMod) (derivative (subringInProof_40 matrixSubmoduleZMod))) ≠ 0 := by
-    rw [hValueNeZero_15, mvPolynomialIdentity_58, show (m : F) * (0 - (j : F) * 1) = (m : F) * -(j : F) by ring,
+    rw [argumentInProof_429, mvPolynomialIdentity_58, show (m : F) * (0 - (j : F) * 1) = (m : F) * -(j : F) by ring,
       mvPolynomialIdentity_21 hMvPolynomialAlgebraMap]
     exact mul_ne_zero (pow_ne_zero _ isHomogeneousGt) hMvPolynomialDistinct_5
   have hvImpl : ![(m : F) * (1 - (j : F) * (t / (1 + (j : F) * t))), (m : F) * (t / (1 + (j : F) * t))] =
@@ -150,7 +150,7 @@ theorem lamFinrank : NumberFieldSubringCondition_5 polynomialNatDegree := by
       field_simp
   have hMvPolynomialIdentity_38 : MvPolynomial.eval ![1, t / (1 + (j : F) * t)] (finrankBound (subringInProof_40 matrixSubmoduleZMod) (derivative (subringInProof_40 matrixSubmoduleZMod))) =
       ((m : F) / (1 + (j : F) * t)) ^ (N * (a * (N - 1))) * MvPolynomial.eval ![1, t] (finrankBound G (derivative G)) := by
-    rw [hValueNeZero_15, mvPolynomialIdentity_58, hvImpl, mvPolynomialIdentity_21 hMvPolynomialAlgebraMap]
+    rw [argumentInProof_429, mvPolynomialIdentity_58, hvImpl, mvPolynomialIdentity_21 hMvPolynomialAlgebraMap]
   have hptImpl : (subringInProof_40 matrixSubmoduleZMod).eval₂ (MvPolynomial.eval ![1, t / (1 + (j : F) * t)])
       (((m : F) / (1 + (j : F) * t)) ^ a * s) = 0 := by
     rw [hSubringIdentity_6, subringEqEval hD.form (m : F) (j : F) s t hjtImpl, hst, mul_zero]

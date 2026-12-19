@@ -17,7 +17,7 @@ theorem hInProof_2 {p : ℕ} {e : Loc p} {h h' h''} (s : e.SubalgebraToSubringCo
   let ⟨_, m', q'⟩ := t
   ⟨_, mul_mem m m', by rw [q', q, mul_assoc]⟩
 set_option maxHeartbeats 1000000 in
-theorem depGtSubring (k : subringInProof_10 submoduleSubmonoidEnd) (psi : RangeAlgebraMapCondition) (mulMemLinearMap : MatrixConditionMonotoneCondition_2) (constantCoeffEqAlgebraMap : UltrafilterDerivationCondition_2) (natIdealIdentity : SubringFinrankIdentityCondition) (selGrp : RelativeInequalityAtSubringCondition) (finrankBound_12 : MatMatrixCondition) (tow : BoxConditionLamCondition) (depGtTwo : MvPolynomialSubringCondition_8) (matrixEqExp : PtsCardCarrierCondition)
+theorem depGtSubring (k : subringInProof_10 submoduleSubmonoidEnd) (psi : RangeAlgebraMapCondition) (mulMemLinearMap : MatrixConditionMonotoneCondition_2) (constantCoeffEqAlgebraMap : UltrafilterDerivationCondition_2) (natIdealIdentity : SubringFinrankIdentityCondition) (selGrp : PresentedInChartSubringCondition) (finrankBound_12 : MatMatrixCondition) (tow : BoxConditionLamCondition) (depGtTwo : MvPolynomialSubringCondition_8) (matrixEqExp : PtsCardCarrierCondition)
     (depGtSubring_2 : MvPolynomialSubalgebraCondition) (selSubmodule : MvPolynomialCondition_13) (selDen : SubringCondition_10) : SubmoduleCondition_22 := fun D 𝒞 g s => by
   obtain ⟨c, c0, u⟩ := selDen D 𝒞 g s
   obtain ⟨c', -, v⟩ := (k.depGt (subringInProof_10.depGt psi ((subInProof_4 mulMemLinearMap).depGt ((subInProof_4 constantCoeffEqAlgebraMap).depGt (subringInProof_10.depGt natIdealIdentity (subringInProof_10.depGt selGrp (subringInProof_10.depGt finrankBound_12 (subringInProof_10.depGt tow (subringInProof_10.depGt depGtTwo

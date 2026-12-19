@@ -2,8 +2,8 @@ import P.TranscendenceValuations.ProjectiveEndomorphisms.DegreeSym
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
 
-namespace DynamicalSmallPoints.ContainsSpecialLinearImpl.CardToMultisetToFinsuppTheory
-open MvPolynomial Module ValuationHeightToolkit ProjectiveDynamics DynamicalSmallPoints.ContainsSpecialLinearImpl
+namespace DynamicalSmallPoints.PreimageHeightDrop.CardToMultisetToFinsuppTheory
+open MvPolynomial Module ValuationHeightToolkit ProjectiveDynamics DynamicalSmallPoints.PreimageHeightDrop
 noncomputable section
 
 variable {L : Type} [Field L] {N : ℕ}
@@ -205,4 +205,4 @@ theorem existsBasisHomogeneousSubmodule {s b₀ : ℕ} (Φ : Fin (N + 1) → Mod
   exact hBS (Subtype.property _)
 
 end
-end DynamicalSmallPoints.ContainsSpecialLinearImpl.CardToMultisetToFinsuppTheory
+end DynamicalSmallPoints.PreimageHeightDrop.CardToMultisetToFinsuppTheory

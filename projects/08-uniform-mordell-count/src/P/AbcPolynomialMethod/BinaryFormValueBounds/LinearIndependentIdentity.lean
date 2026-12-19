@@ -53,7 +53,7 @@ theorem RelAevalAllRelData.completionIdentity {s m κ d t : ℕ} {h o : ℝ} {z 
     have e6 : h * (1 / w - 6 / (22 * w)) = 16 * y := by rw [hy]; field_simp; ring
     rw [erImpl, hPowEqDivDiv, e6] at h5
     have hT : (1 : ℝ) ≤ submoduleInProof_26 m := Nat.one_le_cast.2 (Nat.succ_le_of_lt (by unfold submoduleInProof_26; positivity))
-    have := orthonormalEqNorm (S := varLocalHeight (z LtImpl.aevalEqCoeff) + varLocalHeight (z LtImpl.b0Impl)) (a := varLocalHeight (z LtImpl.coeffGt) + varLocalHeight (z LtImpl.equivPerm_2))
+    have := orthonormalEqNorm (S := varLocalHeight (z LtImpl.aevalEqCoeff) + varLocalHeight (z LtImpl.b0Impl)) (a := varLocalHeight (z LtImpl.aPowerBase) + varLocalHeight (z LtImpl.bPowerBase))
       (N := intLogHeight (Algebra.norm ℤ (z LtImpl.maxLeRange))) hd' hT (Nat.cast_nonneg s) hw1 hy0 (by linarith) (by linarith)
       (le_trans (mul_le_mul_of_nonneg_left (by linarith) (by linarith)) h5)
     simp only [gam, germFilter, mvPolynomialIffValuation]

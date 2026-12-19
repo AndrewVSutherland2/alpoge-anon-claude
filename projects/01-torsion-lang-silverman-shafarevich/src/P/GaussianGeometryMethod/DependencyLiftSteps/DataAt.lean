@@ -28,14 +28,14 @@ attribute [local instance] MetricSpaceCountablePolynomialDep.gramInProof MetricS
 
 variable {A : SubmoduleMaskElimMaskData} {n : ℕ}
 
-def ElimInlInrCondition (K : RealDepData A n) (s : MetricSpaceCountablePolynomialDep A n) (p : subgroupEquiv × (s.V → submoduleInProof_16)) : Prop :=
+def ElimInlInrCondition (K : RealDepData A n) (s : MetricSpaceCountablePolynomialDep A n) (p : mixedRenamingGroup × (s.V → submoduleInProof_16)) : Prop :=
   LocMeasureCondition (Sum.elim s.Z p.2) (Sum.elim s.z s.z) 0 ∧
     K.subsemiringMvPolynomial (Sum.elim s.Z p.2) (inlInr_4 s.w s.w) (inlInr_5 s.a s.a) (s.y ⊞₂ p.1 • s.y)
       (2 * s.e + 1) 100 (2 * s.c + 1) ∧
     valuationLtOne K.S (inlInr_5 s.a s.a) 0 = √2 * valuationLtOne K.S s.a 0
 
 open Classical in
-def comapEqValuation (K : RealDepData A n) (s : MetricSpaceCountablePolynomialDep A n) : subgroupEquiv × (s.V → submoduleInProof_16) :=
+def comapEqValuation (K : RealDepData A n) (s : MetricSpaceCountablePolynomialDep A n) : mixedRenamingGroup × (s.V → submoduleInProof_16) :=
   if h : ∃ p, ElimInlInrCondition K s p then h.choose else (1, s.Z)
 
 theorem unfoldInProof_11 {K : RealDepData A n} {s : MetricSpaceCountablePolynomialDep A n} (h : ∃ p, ElimInlInrCondition K s p) :

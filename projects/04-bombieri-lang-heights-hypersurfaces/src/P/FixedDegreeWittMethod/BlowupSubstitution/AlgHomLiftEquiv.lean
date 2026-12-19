@@ -203,7 +203,7 @@ def algHomLiftEquiv (M : GenFrRootJacData Λ 𝒜 s g ρ G B) (σ : Λ →+* Wit
   subMembership β i := by
     rw [outEqCoeff]
     exact (algHomIdentity_2 (K := K) S (depthCommutes σ hσ S m χ hχ) (M.gen (M.fr β i))).symm
-  statement_eq_proof_type β hβ i hi j _ := by
+  par_coeff_eq β hβ i hi j _ := by
     show (χ (M.gen (M.fr (M.par β) i))).out.coeff j = (χ (M.gen (M.fr β i))).out.coeff j
     rw [(M.step β hβ).2 i hi]
   rel β h j hj := by

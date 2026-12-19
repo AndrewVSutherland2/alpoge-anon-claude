@@ -42,9 +42,9 @@ theorem sideBound_7 : ∀ (C cp ϑ A₁ a : ℝ) (c : ℕ), ∃ sideBound_14 : �
       (toFunFinsupp C A r N₀ κ hOneNeZero T o ε ≤ 1 / 4) ∧
       (toFunFinsupp C A r N₀ κ hOneNeZero T o ε * n * (eq' * Real.log 2) ^ 2 ≤ n ^ 2) ∧
       (eSImpl C A r N₀ κ hOneNeZero T o ε ≤ 1) ∧
-      (10 * eSImpl C A r N₀ κ hOneNeZero T o ε + artinLSeries_36 T ≤ subringMvPolynomial_2 * ε + x ^ (-(A₁ / 3))) ∧
-      (10 * zMod_16 C A r N₀ κ hOneNeZero T o δ + artinLSeries_36 T ≤ subringMvPolynomial_2 * δ + x ^ (-(A₁ / 3))) ∧
-      (C * sqrtInProof_12 C A₁ r N₀ κ x T o + C * (C * N' * (C / T)) + artinLSeries_36 T ≤ x ^ (-(A₁ / 3))) := by
+      (10 * eSImpl C A r N₀ κ hOneNeZero T o ε + toleranceNine T ≤ subringMvPolynomial_2 * ε + x ^ (-(A₁ / 3))) ∧
+      (10 * zMod_16 C A r N₀ κ hOneNeZero T o δ + toleranceNine T ≤ subringMvPolynomial_2 * δ + x ^ (-(A₁ / 3))) ∧
+      (C * sqrtInProof_12 C A₁ r N₀ κ x T o + C * (C * N' * (C / T)) + toleranceNine T ≤ x ^ (-(A₁ / 3))) := by
   intro C cp ϑ A₁ a c
   refine ⟨⌈(3 : ℝ) ^ 9 * (|A₁| + 4) + 2 * (|depInProof_5 C A₁ a| + |A₁| + 6)⌉₊, ?_⟩
   intro padicIntDistinct algebraMapInProof_149 B
@@ -107,10 +107,10 @@ theorem sideBound_7 : ∀ (C cp ϑ A₁ a : ℝ) (c : ℕ), ∃ sideBound_14 : �
   have hPowLeX_3 : x ≤ x ^ 4 := le_self_pow₀ hx1 (by norm_num)
   have hxq : x * q ≤ Q := by linarith [mul_le_mul_of_nonneg_right hPowLeX_3 hq0Impl]
   have hK : 10 ^ 9 * C ^ 3 * q ≤ Q := by linarith [mul_le_mul_of_nonneg_right hxC hq0Impl]
-  have hE1 : artinLSeries_36 T ≤ q := by
-    rw [hq]; unfold artinLSeries_36
+  have hE1 : toleranceNine T ≤ q := by
+    rw [hq]; unfold toleranceNine
     exact powBoundInProof_402 hT hx1 (by norm_num) (by norm_num; linarith)
-  have hUnfoldIdentity_9 : 0 ≤ artinLSeries_36 T := by unfold artinLSeries_36; exact (Real.rpow_pos_of_pos hT0Impl _).le
+  have hUnfoldIdentity_9 : 0 ≤ toleranceNine T := by unfold toleranceNine; exact (Real.rpow_pos_of_pos hT0Impl _).le
   have ho : o ≤ x ^ (-(depInProof_5 C A₁ a + A₁ + 6)) :=
     le_trans hw.powBoundInProof_47 (powBoundInProof_402 hT hx1 (by norm_num) (by linarith))
   have hPowLeT_3 : T ^ (-(9 / 10 : ℝ)) ≤ x ^ (-(A₁ + 6)) :=
@@ -182,13 +182,13 @@ theorem sideBound_7 : ∀ (C cp ϑ A₁ a : ℝ) (c : ℕ), ∃ sideBound_14 : �
     have e : 100 * C ^ 4 * (1 + 1 / cp) = 100 * C ^ 4 + 100 * C ^ 4 * (1 / cp) := by ring
     linarith
   have heU : toFunFinsupp C A r N₀ κ hOneNeZero T o ε
-      = C ^ 2 * ε + C * artinLSeries_36 T + C * ((r : ℝ) ^ 2 * sqrtInProof_7 N₀ κ T o) + hOneNeZero ^ (-A) := by
+      = C ^ 2 * ε + C * toleranceNine T + C * ((r : ℝ) ^ 2 * sqrtInProof_7 N₀ κ T o) + hOneNeZero ^ (-A) := by
     unfold toFunFinsupp; ring
-  have triMapIntCastEq : eSImpl C A r N₀ κ hOneNeZero T o ε = C ^ 3 * ε + C ^ 2 * artinLSeries_36 T
-      + C ^ 2 * ((r : ℝ) ^ 2 * sqrtInProof_7 N₀ κ T o) + C * hOneNeZero ^ (-A) + C * artinLSeries_36 T := by
+  have triMapIntCastEq : eSImpl C A r N₀ κ hOneNeZero T o ε = C ^ 3 * ε + C ^ 2 * toleranceNine T
+      + C ^ 2 * ((r : ℝ) ^ 2 * sqrtInProof_7 N₀ κ T o) + C * hOneNeZero ^ (-A) + C * toleranceNine T := by
     unfold eSImpl toFunFinsupp; ring
-  have hdSImpl : zMod_16 C A r N₀ κ hOneNeZero T o δ = C ^ 3 * δ + C ^ 2 * artinLSeries_36 T
-      + C ^ 2 * ((r : ℝ) ^ 2 * sqrtInProof_7 N₀ κ T o) + C * hOneNeZero ^ (-A) + C * artinLSeries_36 T := by
+  have hdSImpl : zMod_16 C A r N₀ κ hOneNeZero T o δ = C ^ 3 * δ + C ^ 2 * toleranceNine T
+      + C ^ 2 * ((r : ℝ) ^ 2 * sqrtInProof_7 N₀ κ T o) + C * hOneNeZero ^ (-A) + C * toleranceNine T := by
     unfold zMod_16; ring
   have p1 := mul_le_mul_of_nonneg_left hE1 hC0Impl
   have p2 := mul_le_mul_of_nonneg_left hO hC0Impl
@@ -251,9 +251,9 @@ theorem sideBound_7 : ∀ (C cp ϑ A₁ a : ℝ) (c : ℕ), ∃ sideBound_14 : �
         = (ε * (n : ℝ) ^ 2) * (4 * C ^ 2 * ((n : ℝ) * Real.log x ^ 6))
           + (32 * C * q * ((n : ℝ) * Real.log x ^ 6)) * (n : ℝ) ^ 2 / 2 := by ring
     linarith
-  have hd1Impl : C * sqrtInProof_12 C A₁ r N₀ κ x T o + C * (C * N' * (C / T)) + artinLSeries_36 T
+  have hd1Impl : C * sqrtInProof_12 C A₁ r N₀ κ x T o + C * (C * N' * (C / T)) + toleranceNine T
       = C ^ 3 * ((r : ℝ) ^ 3 * Real.sqrt (x ^ (-A₁))) + C ^ 3 * ((r : ℝ) ^ 2 * sqrtInProof_7 N₀ κ T o)
-        + 2 * (C ^ 2 * artinLSeries_36 T) + C ^ 3 * T⁻¹ + C ^ 3 * ((N' : ℝ) * T⁻¹) + artinLSeries_36 T := by
+        + 2 * (C ^ 2 * toleranceNine T) + C ^ 3 * T⁻¹ + C ^ 3 * ((N' : ℝ) * T⁻¹) + toleranceNine T := by
     unfold sqrtInProof_12; simp only [div_eq_mul_inv]; ring
   have hs : Real.sqrt (x ^ (-A₁)) = x ^ (-A₁ / 2) := by
     rw [Real.sqrt_eq_rpow, ← Real.rpow_mul hx0.le]; congr 1; ring

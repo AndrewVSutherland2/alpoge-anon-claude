@@ -23,7 +23,7 @@ theorem injOnDistinct (hE : Ext) (hC : ClosedConditionDimCondition_2) (hI : Fram
     ∑ t, (1 + finInf (if φ.det = 0 then 3 else 2) (p ^ (4 - if φ.det = 0 then 3 else 2)) (U t) τ (Q t).τ) ≤
       150 * (finrank ℚ K + mulIdentity_5 φ * √(finrank ℚ K)) := by
   obtain ⟨P, rfl⟩ := D.fieldIdentity τ
-  obtain ⟨W, V, w2Impl, -, hW, -, evalEqFderiv⟩ := la hp S.ne S.tr 0
+  obtain ⟨W, V, w2Impl, -, hW, -, argumentInProof_463⟩ := la hp S.ne S.tr 0
   choose rep hrep using cardCondition_2.1.1
   have ex : ∀ (σ : ℂ ≃+* ℂ) (P : frameInProof) (t : ℍ), WithoutComplexMultiplicationImpl P.τ → σ (modularFormDiscriminant P.τ) = modularFormDiscriminant t → ∃ (Q : frameInProof) (M : matrixZMod_2 p), Q.τ = t ∧
       ValuationSubmonoidCondition σ P Q p M ∧ σ (zModStdAddChar p) = zModStdAddChar p ^ M.det.val := fun σ P t c e => by
@@ -60,7 +60,7 @@ theorem injOnDistinct (hE : Ext) (hC : ClosedConditionDimCondition_2) (hI : Fram
       rcases outPrimeEq_3 hC hI (e1 ▸ S.cm) zMod_4 hboundaryEq e1.symm e5 with rfl | rfl <;>
         rcases outPrimeEq_3 hC hI S.cm (r κ) addBound e2 e3Impl with rfl | rfl <;>
         simp only [Matrix.neg_mul, Matrix.mul_neg, neg_neg, nonsing_inv_mul_cancel_left _ _ (u κ), n1, unfoldSupportNegEq_2 n1]
-    obtain ⟨U, hU, m⟩ := (evalEqFderiv _ (u' (u _) hboundaryEq.2.2.1).ne_zero (tr (u κ) powBoundInProof nm)).1
+    obtain ⟨U, hU, m⟩ := (argumentInProof_463 _ (u' (u _) hboundaryEq.2.2.1).ne_zero (tr (u κ) powBoundInProof nm)).1
     refine ⟨(.mk s κ, ⟨U, hU⟩), N, ?_, ?_, fun a ha => ?_, ζ⟩
     · simpa only [Matrix.mul_one, mul_nonsing_inv_cancel_left _ _ (u _)] using
         (iffSubmoduleMemMapEquiv (h := 1) (u (Quotient.mk s κ).out).ne_zero (by simp)).2 m

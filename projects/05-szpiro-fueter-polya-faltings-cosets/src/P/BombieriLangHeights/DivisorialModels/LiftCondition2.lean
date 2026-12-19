@@ -7,7 +7,7 @@ public import P.BombieriLangHeights.DivisorialModels.LogNonneg
 noncomputable section
 namespace Arithmetic.DivisorialModels
 open AbcStatement NumberField Height MvPolynomial Module Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives Arithmetic.V.EffectiveLogDerivatives.HeightTransferImpl
-open Arithmetic.V.SchemeSetting Arithmetic.CompleteVarieties Arithmetic.ExplicitHeights Arithmetic.ExplicitHeights.LiftLangCondition Real
+open Arithmetic.V.SchemeSetting Arithmetic.CompleteVarieties Arithmetic.ExplicitHeights Arithmetic.ExplicitHeights.LiftFormValueInequality Real
 
 private theorem powIdentity_90 {K F : Type} [Field K] [Field F] (z : PointImpl K F) {a : K} (ha : a ∈ z.A) (e : ℕ) :
     z.val (a ^ e) = z.val a ^ e := by
@@ -88,14 +88,14 @@ private theorem valuationEqOne_10 {K : Type} [Field K] (O : ValuationSubring K) 
   refine le_antisymm ((O.valuation_le_one_iff c).2 hc) ?_
   simpa using oneLeValuation_4 O hi (inv_ne_zero h0)
 
-private theorem valuationIdentity_90 {P : Pair} {m k : ℕ} {f : P.K} (hf : ValuationSubringIsDivisorial P m k f) (rEqZero : f ≠ 0)
+private theorem valuationIdentity_90 {P : Pair} {m k : ℕ} {f : P.K} (hf : ValuationSubringIsDivisorial P m k f) (argumentInProof_438 : f ≠ 0)
     (b : Fin (P.M + 1)) (O : ValuationSubring P.K) (hO : IsDivisorial ℚ P.n O) (ht : ∀ i, P.x i / P.x b ∈ O) :
     ∃ u : Fin P.n → P.K, P.matrixDet u ≠ 0 ∧ 1 ≤ O.valuation (P.x b ^ k / f * P.matrixDet u ^ m) ∧
       ((∃ j, O.valuation (aeval (fun i => P.x i / P.x b) (P.g j)) = 1) → ∀ l, O.valuation (u l) = 1) := by
   obtain ⟨u, hJImpl, hc, hu⟩ := hf O b hO ht
   refine ⟨u, hJImpl, ?_, hu⟩
   have hc0 : f / (P.x b ^ k * P.matrixDet u ^ m) ≠ 0 :=
-    div_ne_zero rEqZero (mul_ne_zero (pow_ne_zero _ (P.x_ne b)) (pow_ne_zero _ hJImpl))
+    div_ne_zero argumentInProof_438 (mul_ne_zero (pow_ne_zero _ (P.x_ne b)) (pow_ne_zero _ hJImpl))
   have he : P.x b ^ k / f * P.matrixDet u ^ m = (f / (P.x b ^ k * P.matrixDet u ^ m))⁻¹ := by
     rw [inv_div]; ring
   rw [he]
@@ -122,7 +122,7 @@ private theorem normFinrankUnfoldLe (hPL : NumberFieldPlaceCondition) (P : Pair)
     exact hc
 
 theorem liftCondition_50 : LiftCondition_35 := by
-  intro hPL G G' liftInProof_39 hS errInProof_14 sigmaInProof_5 updateInProof_19 g P T m k N f distCone hT hDiv rEqZero F _ _ z w hz
+  intro hPL G G' liftInProof_39 hS errInProof_14 sigmaInProof_5 updateInProof_19 g P T m k N f distCone hT hDiv argumentInProof_438 F _ _ z w hz
   have hG := liftInProof_39.1
   have logHeightInProof_8 := distCone.1
   have hHt's_3 := distCone.2.1
@@ -176,7 +176,7 @@ theorem liftCondition_50 : LiftCondition_35 := by
     rwa [P.x_zero, oneIdentity_89, ← pow_zero (1 : F), normIdentity_32 hPL, pow_zero] at this
   have hNormEqZeroLtOne : 0 < w.norm (z.val (P.x b0Impl)) := zero_lt_one.trans_le hb01
   obtain ⟨i1Impl, hi1⟩ : ∃ i, f i ≠ 0 := by
-    by_contra h; push_neg at h; exact rEqZero (funext h)
+    by_contra h; push_neg at h; exact argumentInProof_438 (funext h)
   haveI : Nonempty (Fin N) := ⟨i1Impl⟩
   obtain ⟨i0, hi0Impl⟩ := exists_eq_ciSup_of_finite (f := fun i => w.norm (z.val (f i)))
   have hfleImpl : ∀ i, w.norm (z.val (f i)) ≤ w.norm (z.val (f i0)) := fun i => by
@@ -300,8 +300,8 @@ theorem liftCondition_50 : LiftCondition_35 := by
       refine lt_of_le_of_ne (pow_nonneg (hIdealIdentity_5 _) _) fun h0 => ?_
       rw [← h0, mul_zero, mul_zero] at hineq
       exact absurd hineq (by norm_num)
-    have differentiableOnEqExp := log_le_log one_pos hineq
-    rw [log_one, log_mul hB1.ne' (mul_pos hNormIdentity_26 hJLeIsLocalRing).ne', log_mul hNormIdentity_26.ne' hJLeIsLocalRing.ne', log_pow] at differentiableOnEqExp
+    have argumentInProof_397 := log_le_log one_pos hineq
+    rw [log_one, log_mul hB1.ne' (mul_pos hNormIdentity_26 hJLeIsLocalRing).ne', log_mul hNormIdentity_26.ne' hJLeIsLocalRing.ne', log_pow] at argumentInProof_397
     have hmcImpl : 0 ≤ (m : ℝ) * (inrNormFinrank P (z.val ∘ P.x) w - normNormFinrank w (z.val ∘ u)) :=
       mul_nonneg (Nat.cast_nonneg m) (sub_nonneg.2 hcmImpl)
     have he : (m : ℝ) * (log (w.norm (z.val (P.matrixDet u))) - normNormFinrank w (z.val ∘ u) +

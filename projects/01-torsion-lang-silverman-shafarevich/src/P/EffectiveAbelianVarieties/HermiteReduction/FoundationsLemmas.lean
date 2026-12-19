@@ -1,2 +1,2 @@
 import P.EffectiveAbelianVarieties.HermiteReduction.FoundationsLemmas2
-import P.ThetaNullHeights.SiegelMatrices.MatrixSiegelCondition
+import P.ThetaNullHeights.SiegelMatrices.ThetaNullBoundFromFrames

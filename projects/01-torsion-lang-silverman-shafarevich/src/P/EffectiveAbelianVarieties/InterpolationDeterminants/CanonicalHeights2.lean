@@ -1,11 +1,11 @@
 import P.EffectiveAbelianVarieties.InterpolationDeterminants.AckAddSubgroup
-import P.EffectiveAbelianVarieties.InterpolationDeterminants.Tower
+import P.EffectiveAbelianVarieties.InterpolationDeterminants.PowLeFactorialOfLeSq
 set_option autoImplicit false
 
 open CanonicalHeights CanonicalHeights.P.SelfLeFactorialThreeNeZeroTheory Matrix in
 theorem CanonicalHeights.P.canonicalHeights_10 (canonicalHeights_6 : CanonicalHeights.FactorialAckCondition) (hk : CanonicalHeights.YPairCondition) (ql : CanonicalHeights.IsOfFinAddOrderSubmoduleCondition) (mod : CanonicalHeights.CharZeroCardCondition) (canonicalHeights_12 : CanonicalHeights.SubringMonomialFinrankCondition) (canonicalHeights_22 : CanonicalHeights.ValuationSubringIsHomogeneous_3) (canonicalHeights_14 : CanonicalHeights.SubmoduleCardCondition_9) (canonicalHeights_11 : CanonicalHeights.FiniteDimensionalNumberField) (ker : CanonicalHeights.FinrankSubringCondition) (existsIdealSpan : CanonicalHeights.SubringAddSubgroupCondition) (toFunInvFun_2 : CanonicalHeights.RowMatrixCondition)
     (canonicalHeights_33 : CanonicalHeights.SubringFinrankCondition) (canonicalHeights_8 : CanonicalHeights.NumberFieldMatrixCondition_24) : CanonicalHeights.FinrankAddSubgroupCondition := by
-  intro ι T D _ _ _ k R β x ξ τ M d S t hd t0 singleMembership hS totalDegreeIffEval iso
+  intro ι T D _ _ _ k R β x ξ τ M d S t hd t0 singleMembership hS argumentInProof_518 iso
   obtain ⟨L, G₀, E, -, hL⟩ := mod ι T D k R β x ξ τ M
   obtain ⟨⟨-, pr⟩, hq⟩ := canonicalHeights_12 ι T D k R β x ξ τ M L G₀ E
   obtain ⟨q1Impl, -, q3Impl⟩ := ql T _ pr
@@ -47,7 +47,7 @@ theorem CanonicalHeights.P.canonicalHeights_10 (canonicalHeights_6 : CanonicalHe
   have wd : ∀ e ≤ G, ∀ b, b ∈ rowInProof_2 e x {a | a ∈ AddSubgroup.closure S ∧ subringMonomial (ht ∘ x) a ≤ ((G : ℝ) ^ (2 * G)) ^ 2 * t} := fun e he b p hp => by
     have u : ∀ y : ι → Q, (fun r : (Fin e → ι) × (Fin 0 → ι) => p r.1) ⬝ᵥ CanonicalHeights.evalEqSum (optionEquivLeftEqZero e y) (optionEquivLeftEqZero 0 y) = p ⬝ᵥ optionEquivLeftEqZero e y := fun y => by
       simp [dotProduct, CanonicalHeights.evalEqSum, optionEquivLeftEqZero, Fintype.sum_prod_type]
-    refine totalDegreeIffEval b e p fun a s => (u _).symm.trans (canonicalHeights_14 ι ι T x x _ _ e 0 _ S E.expIdentity E.expIdentity (fun w r => (u _).trans (hp w ⟨?_,
+    refine argumentInProof_518 b e p fun a s => (u _).symm.trans (canonicalHeights_14 ι ι T x x _ _ e 0 _ S E.expIdentity E.expIdentity (fun w r => (u _).trans (hp w ⟨?_,
       (q3Impl S _ t t0 (fun a s => (hS a s).2) w r).trans (mul_le_mul_of_nonneg_right (powBoundInProof_16 (by omega) he (by omega)) t0)⟩)) a s)
     obtain ⟨l, -, h, rfl⟩ := r
     exact list_sum_mem fun b hb => (h b hb).elim (fun z => AddSubgroup.subset_closure z) fun z => neg_mem_iff.1 (AddSubgroup.subset_closure z)
@@ -65,9 +65,9 @@ theorem CanonicalHeights.P.canonicalHeights_10 (canonicalHeights_6 : CanonicalHe
   have h0 := (hk _ Unit (co L G₀) 0).1
   obtain ⟨V, jV, locFinrankCondition⟩ : ∃ V, mvPolynomialWittVector_2 ξ V ∧ ∀ H, mvPolynomialWittVector_2 ξ H → V ≤ H := ⟨sInf {H | mvPolynomialWittVector_2 ξ H}, fun n a => le_csInf ⟨_, (eq (.refl _ _) ⊤ (4 * (N ^ 2 * t) + c * (ht (co L G₀) + 1)) (by positivity)
     fun a _ l => ⟨addBoundMinpolyIdentity _, (hq a).trans (add_le_add l le_rfl)⟩).1⟩ fun H j => j n a, fun H j => csInf_le ⟨0, n0⟩ j⟩
-  have valueEqZero_27 := n0 V jV
+  have argumentInProof_442 := n0 V jV
   have w1Impl : (w₁ : ℝ) ≤ c := Nat.cast_le.2 c1
-  obtain ⟨u1, primrecGtUnpair, wittVector⟩ := unitsEqMul_2 C1 w1Impl valueEqZero_27 (hL V jV)
+  obtain ⟨u1, primrecGtUnpair, wittVector⟩ := unitsEqMul_2 C1 w1Impl argumentInProof_442 (hL V jV)
   obtain ⟨U, hU⟩ : ∃ U : ℝ, U = 2 * c ^ 2 * (V + 1) := ⟨_, rfl⟩
   rw [← hU] at u1 primrecGtUnpair wittVector
   have smImpl : subringInProof_5 k x S t U := ⟨t0, primrecGtUnpair, hS, fun a => (hq a).trans (add_le_add le_rfl u1)⟩
@@ -77,16 +77,16 @@ theorem CanonicalHeights.P.canonicalHeights_10 (canonicalHeights_6 : CanonicalHe
     obtain ⟨b1Impl, b2Impl, b3Impl, b4Impl, pointSubmoduleLePow⟩ := factorialBound (κ := κ) C1 (by exact_mod_cast dvdRflAlg) subgroupInProof_6 submoduleMatrix (Nat.one_le_cast.2 d1) t0 hZImpl hU
       ((mul_le_mul_of_nonneg_right (le_self_pow₀ SubmoduleMatrixCondition_2 (by omega)) (by linarith)).trans h.le)
     have hValuePos_44 : 0 ≤ U / Z := div_nonneg (by linarith) (by linarith)
-    obtain ⟨k₁, existsNumberFieldFinrank, kkImpl, fx, morSubalgebraEndGt⟩ := canonicalHeights_11 k (U / Z) M.fd hValuePos_44
-    obtain ⟨g, a1, -, a2⟩ := existsIdealSpan S t U smImpl totalDegreeIffEval
+    obtain ⟨k₁, argumentInProof_468, kkImpl, fx, morSubalgebraEndGt⟩ := canonicalHeights_11 k (U / Z) M.fd hValuePos_44
+    obtain ⟨g, a1, -, a2⟩ := existsIdealSpan S t U smImpl argumentInProof_518
     have pMemIdeal := a2 k₁ fun z hz f => fx z hz fun s polynomialMvPolynomial => f s (iso s (ker s Z S t U singleMembership (by omega) smImpl (h.le.trans wittVector) polynomialMvPolynomial))
     have hb : ∀ a, subringMonomial (ht ∘ x) a ≤ ω → ht (g (x a)) ≤ κ * (G * ω) := fun a l =>
       ((a1 _).trans (add_le_add ((smImpl.2.2.2 a).trans (add_le_add l le_rfl)) (mul_le_mul_of_nonneg_right w1Impl (by linarith)))).trans b4Impl
-    obtain ⟨F, f1, f2⟩ := (eq g k₁ _ (mul_nonneg κ.cast_nonneg valueEqZero_27) fun a ha l => ⟨pMemIdeal a ha, hb a (l.trans b3Impl)⟩).2
-    obtain ⟨g', hg⟩ := canonicalHeights_8 g k₁ existsNumberFieldFinrank F ω (by omega) f1 f2 (asIdealEqP (IntermediateField.finrank_le_of_le_right kkImpl) hd hValuePos_44 morSubalgebraEndGt b1Impl)
+    obtain ⟨F, f1, f2⟩ := (eq g k₁ _ (mul_nonneg κ.cast_nonneg argumentInProof_442) fun a ha l => ⟨pMemIdeal a ha, hb a (l.trans b3Impl)⟩).2
+    obtain ⟨g', hg⟩ := canonicalHeights_8 g k₁ argumentInProof_468 F ω (by omega) f1 f2 (asIdealEqP (IntermediateField.finrank_le_of_le_right kkImpl) hd hValuePos_44 morSubalgebraEndGt b1Impl)
       (fun b p hp => wd G le_rfl b p fun a ha => hp a ⟨pMemIdeal a ha.1, (mul_le_mul_of_nonneg_left ha.2 EvalEvalCondition.le).trans b2Impl⟩) hb
-    exact pointSubmoduleLePow.not_ge (locFinrankCondition _ (eq g' ⊤ _ (div_nonneg valueEqZero_27 κ.cast_nonneg) fun a ha l => ⟨addBoundMinpolyIdentity _, hg a (pMemIdeal a ha) (l.trans b3Impl)⟩).1)
+    exact pointSubmoduleLePow.not_ge (locFinrankCondition _ (eq g' ⊤ _ (div_nonneg argumentInProof_442 κ.cast_nonneg) fun a ha l => ⟨addBoundMinpolyIdentity _, hg a (pMemIdeal a ha) (l.trans b3Impl)⟩).1)
   obtain ⟨f1, f2⟩ := small (d := d) C1 (by exact_mod_cast z2Impl) (Nat.cast_le.2 (by omega)) (by omega) ofNatCond t0 key fun l =>
-    (canonicalHeights_33 (Z ^ (e₆ + 1)) S t U smImpl (((add_le_add (Nat.cast_le.2 hd) hU.le).trans l).trans_eq (Nat.cast_pow _ _).symm) totalDegreeIffEval).trans_eq (by rw [Nat.cast_pow])
+    (canonicalHeights_33 (Z ^ (e₆ + 1)) S t U smImpl (((add_le_add (Nat.cast_le.2 hd) hU.le).trans l).trans_eq (Nat.cast_pow _ _).symm) argumentInProof_518).trans_eq (by rw [Nat.cast_pow])
   have finCasesExacts : (Z : ℝ) ^ (e₆ + 1) ^ 2 * t ≤ (2 * d) ^ W * t := mul_le_mul_of_nonneg_right (by exact_mod_cast powMemAddSubmonoid) t0
   exact ⟨f1.trans finCasesExacts, fun n a => (jV n a).trans (f2.trans finCasesExacts)⟩

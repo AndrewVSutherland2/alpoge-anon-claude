@@ -11,22 +11,22 @@ open scoped MatrixGroups
 
 variable {p : ℕ} [Fact p.Prime]
 
-private lemma valueNeZero_127 (t : ZMod p) : rootSharpMordellConjecture_3 t ≠ 0 := by
+private lemma valueNeZero_127 (t : ZMod p) : diagTOneModP t ≠ 0 := by
   intro h
   have := congrFun (congrFun h 1) 1
-  simp [rootSharpMordellConjecture_3] at this
+  simp [diagTOneModP] at this
 
-private lemma detEqT (t : ZMod p) : (rootSharpMordellConjecture_3 t).det = t := by
-  simp [rootSharpMordellConjecture_3, Matrix.det_fin_two]
+private lemma detEqT (t : ZMod p) : (diagTOneModP t).det = t := by
+  simp [diagTOneModP, Matrix.det_fin_two]
 
-private lemma zModEqMul (k t : ZMod p) : zMod_12 (k • rootSharpMordellConjecture_3 t) (rootSharpMordellConjecture_3 t) = 2 * k * t := by
+private lemma zModEqMul (k t : ZMod p) : zMod_12 (k • diagTOneModP t) (diagTOneModP t) = 2 * k * t := by
   rw [zMod_12, Matrix.trace_fin_two]
-  simp [rootSharpMordellConjecture_3, Matrix.adjugate_fin_two, Matrix.mul_apply, Fin.sum_univ_two]
+  simp [diagTOneModP, Matrix.adjugate_fin_two, Matrix.mul_apply, Fin.sum_univ_two]
   ring
 
 private lemma zModNeZero_15 (hp : p ≠ 2) {t : ZMod p} (ht : t ≠ 0)
-    {X : Matrix (Fin 2) (Fin 2) (ZMod p)} (hX : X ≠ 0) (hk : ∃ k : ZMod p, X = k • rootSharpMordellConjecture_3 t) :
-    zMod_12 X (rootSharpMordellConjecture_3 t) ≠ 0 := by
+    {X : Matrix (Fin 2) (Fin 2) (ZMod p)} (hX : X ≠ 0) (hk : ∃ k : ZMod p, X = k • diagTOneModP t) :
+    zMod_12 X (diagTOneModP t) ≠ 0 := by
   obtain ⟨k, rfl⟩ := hk
   have hk0Impl : k ≠ 0 := by
     rintro rfl
@@ -40,7 +40,7 @@ private lemma zModNeZero_15 (hp : p ≠ 2) {t : ZMod p} (ht : t ≠ 0)
   exact mul_ne_zero (mul_ne_zero h2 hk0Impl) ht
 
 private lemma kEqZero {t k : ZMod p} (ht : t ≠ 0)
-    (h : (k • rootSharpMordellConjecture_3 t).det = 0) : k = 0 := by
+    (h : (k • diagTOneModP t).det = 0) : k = 0 := by
   rw [Matrix.det_smul, detEqT, Fintype.card_fin] at h
   exact pow_eq_zero_iff (n := 2) (by norm_num) |>.mp ((mul_eq_zero.mp h).resolve_right ht)
 
@@ -49,8 +49,8 @@ private lemma addIdentity_346 {i n : ℕ} (h : i / 3 = n) : corollariesInProof_3
   omega
 
 private lemma hkAbsurdEq (hp : p ≠ 2) {t : ZMod p} (ht : t ≠ 0) {i j : ℕ}
-    {X : Matrix (Fin 2) (Fin 2) (ZMod p)} (hi : DepthCondition (rootSharpMordellConjecture_3 t) i X)
-    (hj : DepthCondition (rootSharpMordellConjecture_3 t) j X) : i % 3 = j % 3 := by
+    {X : Matrix (Fin 2) (Fin 2) (ZMod p)} (hi : DepthCondition (diagTOneModP t) i X)
+    (hj : DepthCondition (diagTOneModP t) j X) : i % 3 = j % 3 := by
   obtain ⟨-, hi⟩ := hi
   obtain ⟨-, hj⟩ := hj
   rcases hi with ⟨hDivXIdentity, hX, hPrimrecSuccEqZero_3⟩ | ⟨hDivXIdentity, hX, hk⟩ | ⟨hDivXIdentity, hX⟩ <;>
@@ -63,17 +63,17 @@ private lemma hkAbsurdEq (hp : p ≠ 2) {t : ZMod p} (ht : t ≠ 0) {i j : ℕ}
   | exact absurd hX hY
 
 private lemma expIdentity_128 (hp : p ≠ 2) {t : ZMod p} (ht : t ≠ 0) {i : ℕ}
-    {X : Matrix (Fin 2) (Fin 2) (ZMod p)} (h : DepthCondition (rootSharpMordellConjecture_3 t) i X) :
-    zModExp (rootSharpMordellConjecture_3 t) X (corollariesInProof_32 i) = expInProof_34 p i := by
+    {X : Matrix (Fin 2) (Fin 2) (ZMod p)} (h : DepthCondition (diagTOneModP t) i X) :
+    zModExp (diagTOneModP t) X (corollariesInProof_32 i) = expInProof_34 p i := by
   obtain ⟨-, h⟩ := h
   unfold zModExp expInProof_34
   rcases h with ⟨hi, hX, hPrimrecSuccEqZero_3⟩ | ⟨hi, hX, hk⟩ | ⟨hi, rfl⟩
-  · have hk : ¬ ∃ k : ZMod p, X = k • rootSharpMordellConjecture_3 t := fun hk => zModNeZero_15 hp ht hX hk hPrimrecSuccEqZero_3
+  · have hk : ¬ ∃ k : ZMod p, X = k • diagTOneModP t := fun hk => zModNeZero_15 hp ht hX hk hPrimrecSuccEqZero_3
     rw [ite_eq_left hPrimrecSuccEqZero_3, ite_eq_right hk, ite_eq_right (by omega), ite_eq_left hi]
   · rw [ite_eq_right (zModNeZero_15 hp ht hX hk), ite_eq_left hk, ite_eq_left hi, ite_eq_right (by omega)]
-  · have hk : ∃ k : ZMod p, (0 : Matrix (Fin 2) (Fin 2) (ZMod p)) = k • rootSharpMordellConjecture_3 t :=
+  · have hk : ∃ k : ZMod p, (0 : Matrix (Fin 2) (Fin 2) (ZMod p)) = k • diagTOneModP t :=
       ⟨0, (zero_smul _ _).symm⟩
-    have hPrimrecSuccEqZero_3 : zMod_12 (0 : Matrix (Fin 2) (Fin 2) (ZMod p)) (rootSharpMordellConjecture_3 t) = 0 := by simp [zMod_12]
+    have hPrimrecSuccEqZero_3 : zMod_12 (0 : Matrix (Fin 2) (Fin 2) (ZMod p)) (diagTOneModP t) = 0 := by simp [zMod_12]
     rw [ite_eq_left hPrimrecSuccEqZero_3, ite_eq_left hk, ite_eq_right (by omega), ite_eq_right (by omega)]
 
 private lemma lamEqZero_2 {lam : (ℕ × Matrix (Fin 2) (Fin 2) (ZMod p) →₀ ℚ) →ₗ[ℚ] ℚ}
@@ -87,8 +87,8 @@ theorem hasSumGtExp (hL : PrimeMatrixCondition_3) (hp : p ≠ 2)
       ∃ G, ZModDetCondition_3 G (matrixInlIdentity lam))
     {t : ZMod p} (ht : t ≠ 0) (f : Module.Dual ℚ (MatrixZModCarrier p)) :
     HasSum (fun i => expInProof_34 p i *
-        (f (Submodule.Quotient.mk (matrixZMod_11 (rootSharpMordellConjecture_3 t) i)) : ℝ))
-      (-(f (Submodule.Quotient.mk (matrixZMod_10 (rootSharpMordellConjecture_3 t))) : ℝ)) := by
+        (f (Submodule.Quotient.mk (matrixZMod_11 (diagTOneModP t) i)) : ℝ))
+      (-(f (Submodule.Quotient.mk (matrixZMod_10 (diagTOneModP t))) : ℝ)) := by
   classical
   obtain ⟨lam, hLamIdentity_16⟩ : ∃ lam : (ℕ × Matrix (Fin 2) (Fin 2) (ZMod p) →₀ ℚ) →ₗ[ℚ] ℚ,
       ∀ P, lam P = f (Submodule.Quotient.mk P) :=
@@ -98,7 +98,7 @@ theorem hasSumGtExp (hL : PrimeMatrixCondition_3) (hp : p ≠ 2)
   obtain ⟨G, hG⟩ := hSpanGtWithLp lam hlam
   have hrel := (hG.summableGtHasSum hL (valueNeZero_127 t)).2
   let a : ℕ × Matrix (Fin 2) (Fin 2) (ZMod p) → ℝ := fun gMemIdeal =>
-    zModExp (rootSharpMordellConjecture_3 t) gMemIdeal.2 gMemIdeal.1 * (lam (Finsupp.single gMemIdeal 1) : ℝ)
+    zModExp (diagTOneModP t) gMemIdeal.2 gMemIdeal.1 * (lam (Finsupp.single gMemIdeal 1) : ℝ)
   have ha : HasSum a 0 := by
     rw [← Complex.hasSum_ofReal]
     convert hrel using 1
@@ -123,7 +123,7 @@ theorem hasSumGtExp (hL : PrimeMatrixCondition_3) (hp : p ≠ 2)
     convert ha.sub hb using 1
     funext gMemIdeal
     split_ifs <;> simp
-  let S : Set (ℕ × Matrix (Fin 2) (Fin 2) (ZMod p)) := {q | DepthCondition (rootSharpMordellConjecture_3 t) q.1 q.2}
+  let S : Set (ℕ × Matrix (Fin 2) (Fin 2) (ZMod p)) := {q | DepthCondition (diagTOneModP t) q.1 q.2}
   let e : ℕ × Matrix (Fin 2) (Fin 2) (ZMod p) → ℕ × Matrix (Fin 2) (Fin 2) (ZMod p) :=
     fun q => (corollariesInProof_32 q.1, q.2)
   have hinj : Function.Injective (e ∘ ((↑) : S → ℕ × Matrix (Fin 2) (Fin 2) (ZMod p))) := by
@@ -147,7 +147,7 @@ theorem hasSumGtExp (hL : PrimeMatrixCondition_3) (hp : p ≠ 2)
       by_contra hd
       apply hNeInProof
       simp [a, lamEqZero_2 hlam (Ne.symm hd)]
-    have hw : zMod_12 X (rootSharpMordellConjecture_3 t) = 0 ∨ ∃ k : ZMod p, X = k • rootSharpMordellConjecture_3 t := by
+    have hw : zMod_12 X (diagTOneModP t) = 0 ∨ ∃ k : ZMod p, X = k • diagTOneModP t := by
       by_contra hw
       rw [not_or] at hw
       apply hNeInProof
@@ -195,7 +195,7 @@ theorem hasSumGtExp (hL : PrimeMatrixCondition_3) (hp : p ≠ 2)
     refine Finset.sum_congr rfl fun X _ => ?_
     simp only [a]
     by_cases hd : X.det = 0
-    · have hmul : (∃ k : ZMod p, X = k • rootSharpMordellConjecture_3 t) ↔ X = 0 := by
+    · have hmul : (∃ k : ZMod p, X = k • diagTOneModP t) ↔ X = 0 := by
         constructor
         · rintro ⟨k, rfl⟩
           rw [kEqZero ht hd, zero_smul]

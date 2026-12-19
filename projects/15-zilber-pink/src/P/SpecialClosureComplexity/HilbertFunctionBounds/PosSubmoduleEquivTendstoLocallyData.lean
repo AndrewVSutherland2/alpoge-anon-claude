@@ -132,12 +132,12 @@ theorem existsNumberFieldFinrank (cn : BasisAevalIdentityCondition) (matrixInPro
     (cm : ∀ γ ∈ D.subMembership 3, arithmeticAction γ '' D.submoduleSubmodule V y = D.submoduleSubmodule V y → g * idealIdentity ℝ γ = idealIdentity ℝ γ * g) (h : D.subringInProof_4 M (w * k) f) :
     PosSubmoduleEquivTendstoLocallyData M w k z (D.submoduleSubmodule V y) (idealInProof D g (w * k) f) := by
   have law := fun γ (u : γ ∈ D.subMembership M) s x (m : x ∈ D.X) => idealEqCastGt_2 cn aevalMemSubmodule aevalMemSubmodule u (cm γ (subMembershipLePow M3Impl u) s) (h.2 γ u) m
-  obtain ⟨𝒞, fin, evalEqFderiv, lo⟩ := isUnitComap D M V y M0 n
+  obtain ⟨𝒞, fin, argumentInProof_463, lo⟩ := isUnitComap D M V y M0 n
   choose! C hC using fun a (m : a ∈ 𝒞) => show ∃ C : ℝ, ∀ x ∈ a.set, ‖idealInProof D g (w * k) f x‖ ≤ C * ‖z x‖ ^ k from
     let ⟨_, b, _, _, mvPolynomialInProof, h', l⟩ := lo a m; evalLeK cn matrixInProof_30 c E M0 a aevalMemSubmodule (fun j => fx _ (L.submoduleMembership (b j))) mvPolynomialInProof h' l h
   obtain ⟨C₀, h0⟩ := (fin.image C).bddAbove
   refine ⟨idealMembership_4 cn lieInProof_3 lieInProof_6 c aevalMemSubmodule h.1, law, max C₀ 0, le_max_right _ _, fun x ge => ?_⟩
-  obtain ⟨γ, u, a, m, s⟩ := evalEqFderiv x ge.1
+  obtain ⟨γ, u, a, m, s⟩ := argumentInProof_463 x ge.1
   have b := (hC a m _ s).trans (mul_le_mul_of_nonneg_right ((h0 ⟨a, m, rfl⟩).trans (le_max_left _ 0)) (by positivity))
   obtain ⟨t, -, x₀, m0, tr⟩ := s
   obtain ⟨_, _, -, -, injectiveIdentity, -⟩ := injectiveIdentity D a V y n (lo a m).2.1
@@ -161,7 +161,7 @@ theorem evalIdentity_110 (minpolyIdentity : MonodromyFramework.CharZeroCardCondi
   have lc := fun x => detLog (x := x) fkImpl n
   have mvPolynomialInProof_9 := (al D M _ θ 𝒯 M0 M3Impl b V y n).1
   generalize D.submoduleSubmodule V y = B at *
-  have valuationSubringValuation : ∀ i, (z · i) ∈ finiteDimensionalAdjoin D (D.subMembership M) w := fun i => baseSubMembershipSubset (subMembershipLePow M3Impl) (E.isHomogeneousIdentity i)
+  have argumentInProof_521 : ∀ i, (z · i) ∈ finiteDimensionalAdjoin D (D.subMembership M) w := fun i => baseSubMembershipSubset (subMembershipLePow M3Impl) (E.isHomogeneousIdentity i)
   have aevalMemSubmodule_2 := G.minpolyIdentity.2.2
   obtain ⟨c₀, n0⟩ := Function.ne_iff.1 (b.model.ne _ (mvPolynomialBound_3 y0Impl))
   obtain ⟨i₀, n1⟩ := Function.ne_iff.1 (valueNeZero_12 E (mvPolynomialBound_3 y0Impl))
@@ -175,11 +175,11 @@ theorem evalIdentity_110 (minpolyIdentity : MonodromyFramework.CharZeroCardCondi
       ∀ x ∈ D.X, eval (totalDegreeEqAeval θ c₀ x) p = (θ x c₀)⁻¹ ^ j * f x := fun j f a =>
     (G.full j f a).imp fun p q => ⟨q.1, fun x m => by rw [intermediateFieldIdentity_7, mvPolynomialIdentity_11 q.1, q.2 x m]⟩
   obtain ⟨p, -, hp⟩ := toP j _ (mul_comm j (K + 1) ▸ finrankEqSubmodule G.grImpl c1 (K + 1))
-  choose A a1 a2 using fun i => toP w _ (mul G.grImpl (finrankEqSubmodule G.grImpl (valuationSubringValuation i₀) K) (valuationSubringValuation i) (by ring))
+  choose A a1 a2 using fun i => toP w _ (mul G.grImpl (finrankEqSubmodule G.grImpl (argumentInProof_521 i₀) K) (argumentInProof_521 i) (by ring))
   obtain ⟨l, hl⟩ : ∃ l : MatrixMvPolynomialCondition D.n ℝ → ℂ, ∀ x, l x = (θ x c₀)⁻¹ ^ w * z x i₀ ^ K := ⟨_, fun _ => rfl⟩
   replace a2 : ∀ x ∈ D.X, (fun i => eval (totalDegreeEqAeval θ c₀ x) (A i)) = l x • z x := fun x m => funext fun i => by
     rw [a2 i x m, ← mul_assoc, ← hl]; rfl
-  have pts : ∀ u ∈ zeroLocus ℂ (existsDifferentiableOnMetric θ c₀ (fixedFieldMemIcc (D.subMembership M) B)), eval u (p * ∏ i ∈ T, MvPolynomial.X i) ≠ 0 →
+  have argumentInProof_498 : ∀ u ∈ zeroLocus ℂ (existsDifferentiableOnMetric θ c₀ (fixedFieldMemIcc (D.subMembership M) B)), eval u (p * ∏ i ∈ T, MvPolynomial.X i) ≠ 0 →
       ∃ x, D.GeneralPositionImpl B x ∧ θ x c₀ ≠ 0 ∧ totalDegreeEqAeval θ c₀ x = u := fun u m a => by
     simp only [map_mul, map_prod, eval_X, mul_ne_zero_iff] at a
     obtain ⟨_, ⟨γ, v, x, s, rfl⟩, e, rfl⟩ := k2Impl u m ⟨T, hT, a.2⟩
@@ -196,7 +196,7 @@ theorem evalIdentity_110 (minpolyIdentity : MonodromyFramework.CharZeroCardCondi
     beta_reduce
     generalize σ (totalDegreeEqAeval θ c₀ x) = s at *
     have e1 : θ (arithmeticAction γ s) c₀ = _ * θ s c₀ := (aevalMemSubmodule_2 c₀).2 γ v s (mvPolynomialBound_3 t1.1)
-    have e2 : z (arithmeticAction γ s) i₀ = _ * z s i₀ := (valuationSubringValuation i₀).2 γ v s (mvPolynomialBound_3 t1.1)
+    have e2 : z (arithmeticAction γ s) i₀ = _ * z s i₀ := (argumentInProof_521 i₀).2 γ v s (mvPolynomialBound_3 t1.1)
     have J0Impl := ne_zero_pow K.succ_ne_zero (left_ne_zero_of_mul (e1.symm.trans_ne m'))
     rw [law γ v (t1.2 γ (subMembershipLePow M3Impl v) m) s (mvPolynomialBound_3 t1.1), ← mul_assoc, pow_mul, ← mul_pow, hl, hl, e1, e2]
     generalize D.castGt (γ.1.map Int.cast) s = J at J0Impl
@@ -214,7 +214,7 @@ theorem evalIdentity_110 (minpolyIdentity : MonodromyFramework.CharZeroCardCondi
       simp only [map_mul, map_prod, eval_X, hp _ (mvPolynomialBound_3 y0Impl)] at this
       exact mul_ne_zero (mul_ne_zero (pow_ne_zero _ (inv_ne_zero n0)) (pow_ne_zero _ c2)) (Finset.prod_ne_zero_iff.2 fun i s =>
         div_ne_zero (Finset.prod_ne_zero_iff.1 n2Impl i s) n0) this) fun u m a => by
-    obtain ⟨x, s1, s2, rfl⟩ := pts u m a
+    obtain ⟨x, s1, s2, rfl⟩ := argumentInProof_498 u m a
     refine ⟨(sumGtNorm x s1 s2).trans (by
       rw [mul_assoc, pow_mul, ← mul_pow]
       exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg _) (hC' _) k) C0), ?_⟩
@@ -224,22 +224,22 @@ theorem evalIdentity_110 (minpolyIdentity : MonodromyFramework.CharZeroCardCondi
     have t := p1.continuousAt.tendsto
     rw [p2.self_of_nhds] at t
     refine ⟨fun u => l (c.pt (ψ u)) ^ k * F (c.pt (ψ u)), AnalyticAt.comp_of_eq (g := fun v => l (c.pt v) ^ k * F (c.pt v))
-      (by simp only [hl]; exact (((((analyticAtGtPolynomial _ (aevalMemSubmodule_2 c₀).1.1).inv s2).pow w).mul ((analyticAtGtPolynomial _ (valuationSubringValuation i₀).1.1).pow K)).pow k).mul (analyticAtGtPolynomial _ hF.1))
+      (by simp only [hl]; exact (((((analyticAtGtPolynomial _ (aevalMemSubmodule_2 c₀).1.1).inv s2).pow w).mul ((analyticAtGtPolynomial _ (argumentInProof_521 i₀).1.1).pow K)).pow k).mul (analyticAtGtPolynomial _ hF.1))
       p1 p2.self_of_nhds, ?_⟩
     filter_upwards [p3Impl, (continuous_eval _).continuousAt.eventually_ne a, t.eventually (c.op.1.eventually_mem mv),
       t.eventually ((analyticAtGtPolynomial _ (aevalMemSubmodule_2 c₀).1.1).continuousAt.eventually_ne s2),
       ((c.analyticAtGtPolynomial.1 v mv).continuousAt.tendsto.comp t).eventually (lc _ s1)] with u q1Impl q2Impl q3Impl q4Impl q5 q6
-    obtain ⟨x, r1, r2, rfl⟩ := pts u q6 q2Impl
+    obtain ⟨x, r1, r2, rfl⟩ := argumentInProof_498 u q6 q2Impl
     have e := q1Impl ⟨x, mvPolynomialBound_3 r1.1, r2, rfl⟩
     obtain ⟨γ, o, e'⟩ := (b.sep _ (mvPolynomialBound_3 r1.1) _ (c.bij.1 _ q3Impl).1).1 (lamInProof_9 r2 q4Impl (congrFun e))
     exact hΦ x r1 r2 _ (q5 ⟨γ, subMembershipLePow M3Impl o, x, r1.1, e'⟩) q4Impl e
   obtain ⟨Q, q1Impl, q2Impl⟩ := evalEqZero_7 (a := α) (k := k) ib pr hValuePos_27 A C0 fun u m a => by
-    obtain ⟨x, s1, s2, rfl⟩ := pts u m (hβ u m a).1
+    obtain ⟨x, s1, s2, rfl⟩ := argumentInProof_498 u m (hβ u m a).1
     exact (hβ _ m a).2 ▸ sumGtNorm x s1 s2
   obtain ⟨mulIdentity_60, fa, b1Impl, b2Impl⟩ := hmgImpl G.grImpl aevalMemSubmodule_2 c₀ α
   obtain ⟨mulIdentity, fb, b3Impl, b4Impl⟩ := hmgImpl G.grImpl aevalMemSubmodule_2 c₀ β
-  have hH := mul G.grImpl (finrankEqSubmodule G.grImpl (aevalMemSubmodule_2 c₀) (mulIdentity_60 + 1)) (finrankEqSubmodule G.grImpl (valuationSubringValuation i₀) (K * k + 1)) rfl
-  refine ⟨_, _, mul G.grImpl b3Impl hH rfl, _, mul G.grImpl b1Impl (mul G.grImpl (finrankEqSubmodule G.grImpl (aevalMemSubmodule_2 c₀) (mulIdentity + 1 + w * k)) (valuationSubringValuation i₀) rfl) (by ring),
+  have hH := mul G.grImpl (finrankEqSubmodule G.grImpl (aevalMemSubmodule_2 c₀) (mulIdentity_60 + 1)) (finrankEqSubmodule G.grImpl (argumentInProof_521 i₀) (K * k + 1)) rfl
+  refine ⟨_, _, mul G.grImpl b3Impl hH rfl, _, mul G.grImpl b1Impl (mul G.grImpl (finrankEqSubmodule G.grImpl (aevalMemSubmodule_2 c₀) (mulIdentity + 1 + w * k)) (argumentInProof_521 i₀) rfl) (by ring),
     by_contra fun s => (ir.2 _ _ _ b3Impl _ hH fun x m => by_contra fun e => s ⟨x, m, e⟩).elim (fun e => hValuePos_27 ?_)
       fun e => mul_ne_zero (pow_ne_zero _ n0) (pow_ne_zero _ n1) (e y₀ y0Impl), Q, q1Impl, fun x m a => ?_⟩
   · rintro _ ⟨x, ⟨m, a⟩, rfl⟩
@@ -249,7 +249,7 @@ theorem evalIdentity_110 (minpolyIdentity : MonodromyFramework.CharZeroCardCondi
   replace oneBound := ne_zero_pow (Nat.succ_ne_zero _) oneBound
   replace oneMemPow := right_ne_zero_of_mul ((b4Impl x powBoundInProof).symm.trans_ne oneMemPow)
   obtain ⟨tendstoGtAtTop, e⟩ := hβ _ (isHomogeneousDvdCastRingHom x m powBoundInProof) oneMemPow
-  obtain ⟨x', r1, r2, addBound⟩ := pts _ (isHomogeneousDvdCastRingHom x m powBoundInProof) tendstoGtAtTop
+  obtain ⟨x', r1, r2, addBound⟩ := argumentInProof_498 _ (isHomogeneousDvdCastRingHom x m powBoundInProof) tendstoGtAtTop
   replace e := ((hΦ x' r1 r2 x m powBoundInProof addBound.symm).symm.trans (congrArg Φ addBound)).trans e
   have analyticAtInProof : l x ≠ 0 := (hl x).trans_ne (mul_ne_zero (pow_ne_zero _ (inv_ne_zero powBoundInProof)) (pow_ne_zero _ oneBound))
   refine ⟨?_, fun t => ?_⟩
@@ -294,12 +294,12 @@ theorem traceMemSpan (cn : BasisAevalIdentityCondition) (ch : MonodromyFramework
   have hFinSuccEquivIdentity : MvPolynomialIsHomogeneousCondition_14 (finiteDimensionalAdjoin D (D.subMembership M)) _ := mulEqZeroImp ir ⟨_, yMemSubmoduleSubmodule_2 m.1⟩
   obtain ⟨j, χ, c1, ⟨y₀, y0Impl, c3Impl⟩, ofNatCond⟩ := elimInProof_7 red submoduleInProof_37 arrGt dimInProof_3 boundedDegreePolynomial al n1
   obtain ⟨δ, -, le, -, -, last⟩ := submoduleSubmoduleDistinct dg ind addBound_3 E ⟨M0, M3Impl, le_rfl, subMembershipLePow M3Impl⟩ n1 dl
-  obtain ⟨-, -, -, finsuppStrictBound, wd⟩ := E.pos
-  refine fun k => sumDistinctLtSuccOfLe (existsEqAddOneOfNeZeroNe_3 (grImpl D _) (mulEqZeroImp (addBound_3 D V y n).2.2.2.2.2.2.2.1 ⟨_, yMemSubmoduleSubmodule_2 n.1⟩) finsuppStrictBound
+  obtain ⟨-, -, -, argumentInProof_399, wd⟩ := E.pos
+  refine fun k => sumDistinctLtSuccOfLe (existsEqAddOneOfNeZeroNe_3 (grImpl D _) (mulEqZeroImp (addBound_3 D V y n).2.2.2.2.2.2.2.1 ⟨_, yMemSubmoduleSubmodule_2 n.1⟩) argumentInProof_399
     (m := δ * (k + 1) ^ D.minpolyIdentity V y₁) fun f hf => ?_) subset_rfl subset_rfl (em ▸ Nat.mul_le_mul_right _ (le.trans
       (Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by omega) (by omega)))))
-  have existsNumberFieldFinrank := fun i => existsNumberFieldFinrank cn matrixInProof_30 isUnitComap injectiveIdentity c E M0 M3Impl n1 aevalMemSubmodule fx cm (hf i)
-  choose j H h1 G h2 h3 P h4 h5 using fun i => evalIdentity_110 minpolyIdentity natDegreeEqQ ry ib k2Impl boundedDegreePolynomial al fkImpl c E M0 M3Impl n1 hFinSuccEquivIdentity (baseSubMembershipSubset (subMembershipLePow M3Impl) c1) y0Impl c3Impl ofNatCond (existsNumberFieldFinrank i)
+  have argumentInProof_468 := fun i => existsNumberFieldFinrank cn matrixInProof_30 isUnitComap injectiveIdentity c E M0 M3Impl n1 aevalMemSubmodule fx cm (hf i)
+  choose j H h1 G h2 h3 P h4 h5 using fun i => evalIdentity_110 minpolyIdentity natDegreeEqQ ry ib k2Impl boundedDegreePolynomial al fkImpl c E M0 M3Impl n1 hFinSuccEquivIdentity (baseSubMembershipSubset (subMembershipLePow M3Impl) c1) y0Impl c3Impl ofNatCond (argumentInProof_468 i)
   have hH := inlMemInr (grImpl D _) Finset.univ fun i _ => h1 i
   have H0 : ∀ s : Finset _, ¬ ∀ x ∈ D.submoduleSubmodule V y₁, ∏ i ∈ s, H i x = 0 := fun s => by
     induction s using Finset.induction_on with
@@ -319,7 +319,7 @@ theorem traceMemSpan (cn : BasisAevalIdentityCondition) (ch : MonodromyFramework
         beta_reduce
         rw [e1 i x q s, ← mul_assoc, mul_div_cancel_right₀ _ s]
         exact (h5 i x q (Finset.prod_ne_zero_iff.1 s i (Finset.mem_univ _))).2 t⟩
-  have e2 := (ir _ _ (AutomorphicForms.P.sumIdentity_5 Finset.univ fun i => (subalgebraInProof_6 D).smul_mem (existsNumberFieldFinrank i).1 (a i)).1 hH.1.1 fun x q =>
+  have e2 := (ir _ _ (AutomorphicForms.P.sumIdentity_5 Finset.univ fun i => (subalgebraInProof_6 D).smul_mem (argumentInProof_468 i).1 (a i)).1 hH.1.1 fun x q =>
     (eq_or_ne (∏ i, H i x) 0).elim (mul_eq_zero_of_right _) fun s => (Finset.sum_mul _ _ _).trans
       ((Finset.sum_congr rfl fun i _ => (mul_assoc _ _ _).trans (congrArg _ (e1 i x q s).symm)).trans (ha x q))).resolve_right (H0 _)
   refine ⟨a, a0, fun x q => ?_⟩

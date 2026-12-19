@@ -18,7 +18,7 @@ open scoped BigOperators NumberField NNReal
 namespace ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field
 
-variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {c : ℕ} {B : ℝ}
+variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {c : ℕ} {B : ℝ}
   (R : QuantitativeNeZeroSubmoduleDepthData w sc c B)
 
 theorem indepIffIndepGt {κ : Type} [Fintype κ] [DecidableEq κ] {q q' : ℕ} [NeZero q] [NeZero q']
@@ -70,7 +70,7 @@ theorem toRingHomEqFinrank {κ : Type} [Fintype κ] [DecidableEq κ] {m q q' : �
   have hq0Impl : (0 : ℝ) < q := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne q)
   have zeroRe_2 : H (fun o k => w.submoduleSubfieldZMod 1 (submoduleExpIdentity_31 k) (fun o' => -w.submoduleInProof_5 1 X o') o) ≤ sc.T ^ 2 := by
     refine (ZeroFreeHalfPlane.logBound_3 hLocEqIndepIff_2).trans ?_
-    have differentiableOnEqExp : 0 ≤ Real.log q := Real.log_nonneg (by exact_mod_cast Nat.one_le_iff_ne_zero.2 (NeZero.ne q))
+    have argumentInProof_397 : 0 ≤ Real.log q := Real.log_nonneg (by exact_mod_cast Nat.one_le_iff_ne_zero.2 (NeZero.ne q))
     have hcardImpl : Real.log (Fintype.card (κ → expIdentity w.D q)) =
         Fintype.card κ * (Fintype.card w.D * Real.log q) := by
       simp [Fintype.card_fun, ZMod.card, Real.log_pow] <;> ring
@@ -86,7 +86,7 @@ theorem toRingHomEqFinrank {κ : Type} [Fintype κ] [DecidableEq κ] {m q q' : �
   have hle : ∀ i : κ × (L ≃ₐ[ℚ] L), ∀ j μ, S i.1 i.2 j μ ≤ 1 := fun i => (hSt i.1 i.2).2
   have hMapDivIdentity : ∀ i : κ × (L ≃ₐ[ℚ] L), ∀ j μ, S i.1 i.2 j μ = 0 ∨ S i.1 i.2 j μ = 1 := fun i => h01Impl i.1 i.2
   have hT0Impl : lamInProof w sc c B m (0 : MeasurableBddAboveCarrier L) :=
-    ⟨hm1, hmn, g, hAddLeFoldl, expInProof_153, fun τ => ⟨ZeroFreeHalfPlane.Field.QuantitativeImpl.FoldrConsHconeTheory.HconeSysTheory.LeDivSelfNonemptyOfSumNeZeroTheory.measurableCondition_3 m,
+    ⟨hm1, hmn, g, hAddLeFoldl, expInProof_153, fun τ => ⟨ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FoldrConsHconeTheory.HconeSysTheory.LeDivSelfNonemptyOfSumNeZeroTheory.measurableCondition_3 m,
       ⟨fun _ _ _ _ _ _ _ => rfl, fun _ _ _ => rfl⟩, fun _ _ => by simp⟩⟩
   obtain ⟨⟨-, hArithmeticActionMemSubmodule⟩, -, -, hPowBound_72, hLoBound_3, -⟩ := hAddLeFoldl.1
   have hAddBound_15 : 1 ≤ g.β := (one_le_pow₀ (by linarith : (1 : ℝ) ≤ sc.T)).trans hPowBound_72
@@ -141,8 +141,8 @@ theorem toRingHomEqFinrank {κ : Type} [Fintype κ] [DecidableEq κ] {m q q' : �
       (ε : ℝ) (V : Unit → MixedSampleSpace → 𝓞 L), w.ScCondition P (UltrafilterTendstoAtTopRepData.depth sc m).n ε E' V → IsUniformLocal (fun o i => E' i o) :=
     fun P E' ε V h => by convert h.1 using 2
   have hz : ∀ (P : Nat.Primes) (E' : Unit × (L ≃ₐ[ℚ] L) → MixedSampleSpace → ZMod ((P : ℕ) ^ (UltrafilterTendstoAtTopRepData.depth sc m).n)),
-      IsUniformLocal (fun o i => E' i o) → ∀ i, w.derivationInProof.coneImpl P (UltrafilterTendstoAtTopRepData.depth sc m).n 0 (E' i) = 0 := fun P E' hEImpl i =>
-    ZeroFreeHalfPlane.Field.QuantitativeImpl.FoldrConsHconeTheory.HconeSysTheory.LeDivSelfNonemptyOfSumNeZeroTheory.coneEqZero_4 w.derivationInProof P _ (((iffCardSubmoduleIndep (E := E')).1 hEImpl).1 i)
+      IsUniformLocal (fun o i => E' i o) → ∀ i, w.derivationInProof.localDigitFiltration P (UltrafilterTendstoAtTopRepData.depth sc m).n 0 (E' i) = 0 := fun P E' hEImpl i =>
+    ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FoldrConsHconeTheory.HconeSysTheory.LeDivSelfNonemptyOfSumNeZeroTheory.coneEqZero_4 w.derivationInProof P _ (((iffCardSubmoduleIndep (E := E')).1 hEImpl).1 i)
   have hCardNeZero_3 : Fintype.card κ ≤ 1 → ∀ P ∈ sc.ω.S, ∀ [NeZero ((P : ℕ) ^ (UltrafilterTendstoAtTopRepData.depth sc m).n)], ∃
       (E' : Unit × (L ≃ₐ[ℚ] L) → MixedSampleSpace → ZMod ((P : ℕ) ^ (UltrafilterTendstoAtTopRepData.depth sc m).n)),
       w.ScCondition P (UltrafilterTendstoAtTopRepData.depth sc m).n sc.τ E' (fun _ => w.submoduleInProof_5 1 X) ∧
@@ -161,7 +161,7 @@ theorem toRingHomEqFinrank {κ : Type} [Fintype κ] [DecidableEq κ] {m q q' : �
     exact ⟨E', ⟨hZModConditionEqBy.1, fun α τ' => (hZModConditionEqBy.2 α τ').trans (by linarith)⟩, hHA, hJImpl,
       ⟨idealSpan_49.1, fun α τ' => (idealSpan_49.2 α τ').trans (by linarith)⟩⟩
   have hN : radius (boxSum Finset.univ fun k => R.fractionRingAlgebraMap (S k) q (submoduleExpIdentity_31 k)) ≤ Fintype.card κ * (sc.T / 2) := by
-    refine (ZeroFreeHalfPlane.Field.QuantitativeImpl.SumMapToListSqrtMulTheory.spanLeCard_3 w _ _).trans ?_
+    refine (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.SumMapToListSqrtMulTheory.spanLeCard_3 w _ _).trans ?_
     have h1 : ∀ k, radius (R.fractionRingAlgebraMap (S k) q (submoduleExpIdentity_31 k)) ≤ sc.T / 2 := fun k => by
       have h2 := R.powLeCard hc hc2Impl (hS k) hq (hDepth_3 k)
       have h3 : 0 ≤ radius (R.fractionRingAlgebraMap (S k) q (submoduleExpIdentity_31 k)) := dist_nonneg
@@ -187,7 +187,7 @@ theorem toRingHomEqFinrank {κ : Type} [Fintype κ] [DecidableEq κ] {m q q' : �
             haveI : NeZero ((P : ℕ) ^ (UltrafilterTendstoAtTopRepData.depth sc m).n) := ⟨pow_ne_zero _ P.2.ne_zero⟩
             obtain ⟨E', hZModConditionEqBy, hHA, hJImpl, idealSpan_49⟩ := hCardNeZero_3 h1 P hP
             refine ⟨_, E', idealSpan_49, hZModConditionEqBy, ?_⟩
-            have hc' := AuxInsertEraseTheory.distIdentity_11 w   hSp (fun i => S i.1 i.2) hIsSaturatedIdentity hle hMapDivIdentity (fun k l _ existsDenCast => absurd (Fintype.card_le_one_iff.1 h1 k l) existsDenCast) hAZ E' (hcoord P E' _ _ hZModConditionEqBy)
+            have hc' := AuxInsertEraseTheory.distIdentity_11 w   hSp (fun i => S i.1 i.2) hIsSaturatedIdentity hle hMapDivIdentity (fun k l _ argumentInProof_398 => absurd (Fintype.card_le_one_iff.1 h1 k l) argumentInProof_398) hAZ E' (hcoord P E' _ _ hZModConditionEqBy)
               hHA (fun i a => w.fractionRingAlgebraMap P (UltrafilterTendstoAtTopRepData.depth sc m).n (i.2 • lieLeNorm (w.linearIndependentMemSubmodule 1) (a i.1))) hJImpl
             simp only [one_smul, Finset.sum_apply]
             exact (dist_eq_zero.2 hc').le
@@ -221,9 +221,9 @@ theorem toRingHomEqFinrank {κ : Type} [Fintype κ] [DecidableEq κ] {m q q' : �
             haveI : NeZero ((P : ℕ) ^ (UltrafilterTendstoAtTopRepData.depth sc m).n) := ⟨pow_ne_zero _ P.2.ne_zero⟩
             obtain ⟨E', hZModConditionEqBy, hHA, hJImpl, idealSpan_49⟩ := hCardNeZero_3 h1 P hP
             refine ⟨_, E', idealSpan_49, hZModConditionEqBy, ?_⟩
-            have hc' := AuxInsertEraseTheory.matrixEqZero_41     w hSp (fun i => S i.1 i.2) hIsSaturatedIdentity hle hMapDivIdentity (fun k l _ existsDenCast => absurd (Fintype.card_le_one_iff.1 h1 k l) existsDenCast) hAZ E'
+            have hc' := AuxInsertEraseTheory.matrixEqZero_41     w hSp (fun i => S i.1 i.2) hIsSaturatedIdentity hle hMapDivIdentity (fun k l _ argumentInProof_398 => absurd (Fintype.card_le_one_iff.1 h1 k l) argumentInProof_398) hAZ E'
               (hcoord P E' _ _ hZModConditionEqBy) hHA (fun i a => w.fractionRingAlgebraMap P (UltrafilterTendstoAtTopRepData.depth sc m).n (i.2 • lieLeNorm (w.linearIndependentMemSubmodule 1) (a i.1))) hJImpl
-            simp only [Pi.zero_apply, hz P E' (hcoord P E' _ _ hZModConditionEqBy), ZeroFreeHalfPlane.Field.QuantitativeImpl.FoldrConsHconeTheory.HconeSysTheory.LeDivSelfNonemptyOfSumNeZeroTheory.spanEqZero_6,
+            simp only [Pi.zero_apply, hz P E' (hcoord P E' _ _ hZModConditionEqBy), ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FoldrConsHconeTheory.HconeSysTheory.LeDivSelfNonemptyOfSumNeZeroTheory.spanEqZero_6,
               RadialMetricAction.valueEqZero_3, RadialMetricAction.boxEqTop, RadialMetricAction.xIdentity, one_smul]
             erw [RadialMetricAction.boxEqTop, RadialMetricAction.xIdentity]
             exact ⟨hc'.ge, hc'.le⟩
@@ -240,7 +240,7 @@ theorem toRingHomEqFinrank {κ : Type} [Fintype κ] [DecidableEq κ] {m q q' : �
           obtain ⟨E, E', hE, hEImpl, -, hip⟩ :=
             CompHmnTheory.zModGtDepth S hc hS hsum hdisj h01Impl hcard h2 hq hq' hqqImpl X submoduleExpIdentity_31 hU P hP
           refine ⟨E, E', hE, hEImpl, ?_⟩
-          simp only [Pi.zero_apply, hz P E' (hcoord P E' _ _ hEImpl), ZeroFreeHalfPlane.Field.QuantitativeImpl.FoldrConsHconeTheory.HconeSysTheory.LeDivSelfNonemptyOfSumNeZeroTheory.spanEqZero_6,
+          simp only [Pi.zero_apply, hz P E' (hcoord P E' _ _ hEImpl), ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FoldrConsHconeTheory.HconeSysTheory.LeDivSelfNonemptyOfSumNeZeroTheory.spanEqZero_6,
             RadialMetricAction.valueEqZero_3, RadialMetricAction.boxEqTop, RadialMetricAction.xIdentity, one_smul]
           erw [RadialMetricAction.boxEqTop, RadialMetricAction.xIdentity]
           exact abs_le.1 hip

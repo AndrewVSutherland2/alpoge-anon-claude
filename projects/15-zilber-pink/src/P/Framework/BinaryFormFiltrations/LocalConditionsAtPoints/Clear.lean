@@ -90,7 +90,7 @@ theorem SupIdentityCondition_2.injRatFunc (h : a.IsSaturated) {c : K} {w} (hw : 
   obtain ⟨e, y, hy, he⟩ := h'
   have h0 : arithmeticAction M.W (monomialRow (c, 1) e) y = 0 := by
     funext u; cases u
-    exact ((he ▸ aevalIdentity_142 hw).isomorphicImpl (supIdentityArithmeticAction c e y)).symm
+    exact ((he ▸ aevalIdentity_142 hw).unique (supIdentityArithmeticAction c e y)).symm
   cases e with
   | zero =>
     refine ⟨0, y, hy, smul_right_injective _ (aevalIdentityNeZero c) ?_⟩
@@ -177,7 +177,7 @@ theorem iffOrderEmbOfFin [IsAlgClosed K] (𝔟 : SaturatedFamily M) {s : K} {w} 
   obtain ⟨q₀, hq₀, hnd⟩ := exists_eq_pow_rootMultiplicity_mul_and_not_dvd q hq s
   have hs : q₀.eval s ≠ 0 := fun h0 => hnd (dvd_iff_isRoot.2 h0)
   obtain ⟨e, y, hy, he⟩ := SupIdentityCondition_2.succSmulSmul 𝔟.sat (wMemOnePoint hx) q₀ _ (hq₀ ▸ hI)
-  have hvImpl := (he ▸ evalInProof_8 q₀ hx).isomorphicImpl (supIdentityArithmeticAction s e y)
+  have hvImpl := (he ▸ evalInProof_8 q₀ hx).unique (supIdentityArithmeticAction s e y)
   refine hALe (le_iSup (fun e => (𝔟.b e).map (monomialRow (s, 1) e)) e)
     (iffIffSub_4.2 ⟨(q₀.eval s)⁻¹ • y, Submodule.smul_mem _ _ hy, ?_⟩)
   funext u; cases u

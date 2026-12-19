@@ -11,7 +11,7 @@ noncomputable section
 
 namespace ArtinLSeries.GaloisConjugateShifts.FlatCondition
 
-open ArtinLSeries ArtinLSeries.GaloisConjugateShifts ZeroFreeHalfPlane.Field.QuantitativeImpl
+open ArtinLSeries ArtinLSeries.GaloisConjugateShifts ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 

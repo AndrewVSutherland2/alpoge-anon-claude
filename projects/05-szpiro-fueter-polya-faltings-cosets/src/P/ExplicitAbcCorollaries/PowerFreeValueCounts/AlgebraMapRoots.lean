@@ -18,9 +18,9 @@ theorem separableInProof_2 {K : Type*} [Field K] {g : K[X]} (hg : g.Separable) (
   simpa [add_comp, mul_comp] using h'
 
 theorem subalgebraEndEqCastRingHom (f : ℤ[X]) (S : Finset ℤ) :
-    (subalgebraEnd_4 f S).map (Int.castRingHom ℚ) =
+    (productOfShifts f S).map (Int.castRingHom ℚ) =
       ∏ s ∈ S, (f.map (Int.castRingHom ℚ)).comp (X + C (s : ℚ)) := by
-  simp [subalgebraEnd_4, Polynomial.map_prod, Polynomial.map_comp]
+  simp [productOfShifts, Polynomial.map_prod, Polynomial.map_comp]
 
 theorem addMemAlgebraMap {g : ℚ[X]} (hg : g ≠ 0) {c : ℚ} {z : ℂ}
     (hz : aeval z (g.comp (X + C c)) = 0) : z + (c : ℂ) ∈ (g.map (algebraMap ℚ ℂ)).roots := by

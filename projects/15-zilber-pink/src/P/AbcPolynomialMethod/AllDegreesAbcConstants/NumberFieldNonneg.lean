@@ -84,7 +84,7 @@ theorem sumEqCard (hNeInProof : α ≠ γ) (hK : 𝒥.SubmoduleZModCondition_2) 
   have parts := matrixBound_169 𝒥 (zModInfty hE hNeInProof s) Finset.univ b P
     (expMemC T (fun v => 𝒥.comb (aevalNeIdeal E α γ v) w) s)
   rw [← hw'] at parts
-  have coeffEqSupport := cardLeMatrix_10 𝒥 hE hNeInProof hb w T s
+  have argumentInProof_455 := cardLeMatrix_10 𝒥 hE hNeInProof hb w T s
   have tot := Finset.sum_le_sum fun x (_ : x ∈ Finset.univ) => part x
   have submoduleInProof_37 : natDegreeIdentity η (b + ∑ x, P x) w = natDegreeIdentity η b w + ∑ x, natDegreeIdentity η (P x) w := by
     rw [addIdentity_136, sumIdentity_171]

@@ -1,4 +1,4 @@
-import P.Framework.PrimePowerFiltrations.EquivariantRules.ZilberPinkHeightsIdentity
+import P.Framework.PrimePowerFiltrations.EquivariantRules.EntropyDistBound
 import P.ResidueGeometry.ScaleRegimes.SitesLam2
 import P.ResidueGeometry.ScaleRegimes.KLtPow2
 import P.ResidueGeometry.TowerStepDistances.PowBoundAddBoundLamSqLeData
@@ -16,14 +16,14 @@ structure _root_.Arithmetic.ScaleRegime.PowBoundAddBoundLamSqLeData (s : Sc) (n 
   addBound_6 : (n : ℝ) + 1 ≤ (Arithmetic.ScaleRegime.sumIffAeval s)
   powBoundInProof_15 : (Arithmetic.ScaleRegime.sumIffAeval s) ≤ s.lam
   sq_le : (Arithmetic.ScaleRegime.sumIffAeval s) ^ 2 ≤ s.J
-  powLePowRightLeTransLe : 16 * s.lam ^ 2 * zilberPinkHeightsIdentity s ≤ 1
-  hLogBound_14 : ∀ k ≤ 2 * n + 51, Real.log (s.logHeightLeFinrank_2 n C₀ k) ≤ s.J
+  powLePowRightLeTransLe : 16 * s.lam ^ 2 * entropyDistBound s ≤ 1
+  hLogBound_14 : ∀ k ≤ 2 * n + 51, Real.log (s.powAddTwo n C₀ k) ≤ s.J
   hLogLePow : Real.log (p ^ n : ℕ) ≤ (Arithmetic.ScaleRegime.sumIffAeval s) ^ 2
-  ratio : ∀ k, 2 * (s.logHeightLeFinrank_2 n C₀ k : ℝ) * s.J ^ 5 ≤ s.logHeightLeFinrank_2 n C₀ (k + 1)
-  toSubmoduleBound : ∀ k, 2 * (p : ℝ) ^ (n + 1) * s.J ^ 5 ≤ s.logHeightLeFinrank_2 n C₀ (k + 1)
+  ratio : ∀ k, 2 * (s.powAddTwo n C₀ k : ℝ) * s.J ^ 5 ≤ s.powAddTwo n C₀ (k + 1)
+  toSubmoduleBound : ∀ k, 2 * (p : ℝ) ^ (n + 1) * s.J ^ 5 ≤ s.powAddTwo n C₀ (k + 1)
   hOneLeP : 1 ≤ p
 theorem _root_.Arithmetic.ScaleRegime.lamBound_11 (c : ℕ)
-    (hAddLeArithmetic : 4 * c + 1 ≤ Arithmetic.ScaleRegime.subringInProof.be) : ∀ᶠ s : Sc in Arithmetic.ScaleRegime.subIff_2, s.lam ^ c * zilberPinkHeightsIdentity s ≤
+    (hAddLeArithmetic : 4 * c + 1 ≤ Arithmetic.ScaleRegime.subringInProof.be) : ∀ᶠ s : Sc in Arithmetic.ScaleRegime.subIff_2, s.lam ^ c * entropyDistBound s ≤
         s.tiImpl c := by
   filter_upwards [Arithmetic.ScaleRegime.nLeLam c (Arithmetic.ScaleRegime.mvPolynomialInProof_3 (by intro _ _; omega)),
     Arithmetic.ScaleRegime.cBound 0 (Arithmetic.ScaleRegime.xLeSubring (by norm_num))] with s h h0
@@ -60,15 +60,15 @@ theorem _root_.Arithmetic.ScaleRegime.subIff_12 (n : ℕ) {C₀ : ℕ} (h₀ : 1
           gcongr <;> nlinarith
       _ = A ^ (n + 3) * s.J ^ 20 := by ring
       _ ≤ b := hbase
-  have heightLeFinrank : ∀ k, (s.logHeightLeFinrank_2 n C₀ k : ℝ) = b ^ k + 2 := fun k => by simp [Sc.logHeightLeFinrank_2, hb]
+  have heightLeFinrank : ∀ k, (s.powAddTwo n C₀ k : ℝ) = b ^ k + 2 := fun k => by simp [Sc.powAddTwo, hb]
   have hbkImpl : ∀ k : ℕ, 1 ≤ b ^ k := fun k => one_le_pow₀ (by linarith)
   refine ⟨hJImpl, ht, hn, htlImpl, by linarith, ?_, fun k hk => ?_, ?_, fun k => ?_, fun k => ?_, hp1⟩
   · have hti : s.tiImpl 3 ≤ 1 := pow_le_one₀ (by positivity) (inv_le_one_of_one_le₀ (by linarith))
-    calc 16 * s.lam ^ 2 * zilberPinkHeightsIdentity s ≤ s.lam * s.lam ^ 2 * zilberPinkHeightsIdentity s := by gcongr; exact valueNonneg_23 s
-      _ = s.lam ^ 3 * zilberPinkHeightsIdentity s := by ring
+    calc 16 * s.lam ^ 2 * entropyDistBound s ≤ s.lam * s.lam ^ 2 * entropyDistBound s := by gcongr; exact valueNonneg_23 s
+      _ = s.lam ^ 3 * entropyDistBound s := by ring
       _ ≤ 1 := hκ.trans hti
   · have hk' : (k : ℝ) + 1 ≤ 2 * n + 52 := by exact_mod_cast (by omega : k + 1 ≤ 2 * n + 52)
-    calc Real.log (s.logHeightLeFinrank_2 n C₀ k) ≤ Real.log (b ^ (k + 1)) :=
+    calc Real.log (s.powAddTwo n C₀ k) ≤ Real.log (b ^ (k + 1)) :=
           Real.log_le_log (by rw [heightLeFinrank]; positivity) (by rw [heightLeFinrank, pow_succ]; nlinarith [hbkImpl k])
       _ = (k + 1) * s.logSubIff n C₀ := by rw [Real.log_pow, Sc.logSubIff]; push_cast; rfl
       _ ≤ (2 * n + 52) * (((n + 4) * C₀ + 21) * (Arithmetic.ScaleRegime.sumIffAeval s)) := by

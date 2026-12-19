@@ -16,7 +16,7 @@ theorem pointsCondition_3 : PointsCondition_3 := by
   have h2 : b.1 (2 : Ω) = 1 := by
     have h := b.2.1 (2 : L) two_ne_zero
     rwa [map_ofNat] at h
-  have memComplSingletonIff : (2 : Ω) ≠ 0 := fun h => by rw [h, map_zero] at h2; exact zero_ne_one h2
+  have argumentInProof_436 : (2 : Ω) ≠ 0 := fun h => by rw [h, map_zero] at h2; exact zero_ne_one h2
   have hfin : Module.Finite Ω (X.R 2 0) := by
     rw [← hspanImpl]
     exact FiniteDimensional.span_of_finite Ω (Set.finite_range η)
@@ -88,7 +88,7 @@ theorem pointsCondition_3 : PointsCondition_3 := by
       by_cases hij : i = j
       · subst hij
         simp only [G, ↓reduceIte]
-        rw [mul_sub, inv_mul_cancel₀ memComplSingletonIff]
+        rw [mul_sub, inv_mul_cancel₀ argumentInProof_436]
       · simp only [G, hij, Ne.symm hij, ↓reduceIte, sub_zero]
     rw [e, map_mul, map_inv₀, h2, inv_one, one_mul]
     exact incInProof i j

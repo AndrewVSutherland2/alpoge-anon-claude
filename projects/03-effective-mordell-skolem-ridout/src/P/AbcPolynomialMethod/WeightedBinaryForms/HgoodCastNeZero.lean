@@ -23,19 +23,19 @@ theorem oneIdentity_215 (i : Fin 2) : natDegreeBound p (comapIffValuation i 1) =
   exact div_self (pow_ne_zero _ hp)
 
 theorem powMemSubmoduleDep_9 (a b : ℕ) (i : Fin 2) (k : ℕ) :
-    (X (comapIffValuation i 0) ^ k : idealMvPowerSeries (intermediateFieldAlgebraicClosure p) notAlgebraicIndependent) ∈ submoduleDep_2 p notAlgebraicIndependent (intermediateFieldAlgebraicClosure p) (arithmeticRoth_51 a b) (k * (arithmeticRoth_51 a b i / p)) := by
-  have h := powMemDep_2 (SupportMonomialSubsetWeightTheory.depMembership_12 (p := p) (K := intermediateFieldAlgebraicClosure p) (arithmeticRoth_51 a b) (comapIffValuation i 0)) k
+    (X (comapIffValuation i 0) ^ k : idealMvPowerSeries (intermediateFieldAlgebraicClosure p) notAlgebraicIndependent) ∈ submoduleDep_2 p notAlgebraicIndependent (intermediateFieldAlgebraicClosure p) (wtReal a b) (k * (wtReal a b i / p)) := by
+  have h := powMemDep_2 (SupportMonomialSubsetWeightTheory.depMembership_12 (p := p) (K := intermediateFieldAlgebraicClosure p) (wtReal a b) (comapIffValuation i 0)) k
   rw [castNeZeroOutEq_2, mul_one_div] at h
   exact h
 
 theorem submoduleDepMembership_27 (a b : ℕ) (i : Fin 2) :
-    (X (comapIffValuation i 1) : idealMvPowerSeries (intermediateFieldAlgebraicClosure p) notAlgebraicIndependent) ∈ submoduleDep_2 p notAlgebraicIndependent (intermediateFieldAlgebraicClosure p) (arithmeticRoth_51 a b) (arithmeticRoth_51 a b i) := by
-  have h := SupportMonomialSubsetWeightTheory.depMembership_12 (p := p) (K := intermediateFieldAlgebraicClosure p) (arithmeticRoth_51 a b) (comapIffValuation i 1)
+    (X (comapIffValuation i 1) : idealMvPowerSeries (intermediateFieldAlgebraicClosure p) notAlgebraicIndependent) ∈ submoduleDep_2 p notAlgebraicIndependent (intermediateFieldAlgebraicClosure p) (wtReal a b) (wtReal a b i) := by
+  have h := SupportMonomialSubsetWeightTheory.depMembership_12 (p := p) (K := intermediateFieldAlgebraicClosure p) (wtReal a b) (comapIffValuation i 1)
   rw [oneIdentity_215, mul_one] at h
   exact h
 
 theorem submoduleDepMembership_31 {a b w : ℕ} {f : intermediateFieldFrame p} (hf : f.IsWeightedHomogeneous (Arithmetic.Roth.wt a b) w) :
-    lo p f ∈ submoduleDep_2 p notAlgebraicIndependent (intermediateFieldAlgebraicClosure p) (arithmeticRoth_51 a b) ((w : ℝ) / p) := by
+    lo p f ∈ submoduleDep_2 p notAlgebraicIndependent (intermediateFieldAlgebraicClosure p) (wtReal a b) ((w : ℝ) / p) := by
   classical
   rw [f.as_sum, map_sum]
   refine Submodule.sum_mem _ fun m hm => ?_
@@ -49,30 +49,30 @@ theorem submoduleDepMembership_31 {a b w : ℕ} {f : intermediateFieldFrame p} (
   rw [hmonImpl]
   refine Submodule.smul_mem _ _ ?_
   have h := mulMemDep_3 (powMemSubmoduleDep_9 p a b 0 (m 0)) (powMemSubmoduleDep_9 p a b 1 (m 1))
-  have e0 : arithmeticRoth_51 a b 0 = (a : ℝ) := rfl
-  have e1 : arithmeticRoth_51 a b 1 = (b : ℝ) := rfl
-  have hd : (w : ℝ) / p = (m 0 : ℝ) * (arithmeticRoth_51 a b 0 / p) + (m 1 : ℝ) * (arithmeticRoth_51 a b 1 / p) := by
+  have e0 : wtReal a b 0 = (a : ℝ) := rfl
+  have e1 : wtReal a b 1 = (b : ℝ) := rfl
+  have hd : (w : ℝ) / p = (m 0 : ℝ) * (wtReal a b 0 / p) + (m 1 : ℝ) * (wtReal a b 1 / p) := by
     rw [← hw', e0, e1]
     push_cast
     ring
   rw [hd]
   exact h
 
-theorem submoduleDepMembership_34 (a b : ℕ) : arithmeticRoth p a b ∈ submoduleDep_2 p notAlgebraicIndependent (intermediateFieldAlgebraicClosure p) (arithmeticRoth_51 a b) ((a : ℝ) + b) := by
+theorem submoduleDepMembership_34 (a b : ℕ) : wittCrossTerm p a b ∈ submoduleDep_2 p notAlgebraicIndependent (intermediateFieldAlgebraicClosure p) (wtReal a b) ((a : ℝ) + b) := by
   have hp : (p : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero
   have hx : ∀ i j : Fin 2, (X (comapIffValuation i 0) ^ p * X (comapIffValuation j 1) : idealMvPowerSeries (intermediateFieldAlgebraicClosure p) notAlgebraicIndependent) ∈
-      submoduleDep_2 p notAlgebraicIndependent (intermediateFieldAlgebraicClosure p) (arithmeticRoth_51 a b) (arithmeticRoth_51 a b i + arithmeticRoth_51 a b j) := by
+      submoduleDep_2 p notAlgebraicIndependent (intermediateFieldAlgebraicClosure p) (wtReal a b) (wtReal a b i + wtReal a b j) := by
     intro i j
     have h := mulMemDep_3 (powMemSubmoduleDep_9 p a b i p) (submoduleDepMembership_27 p a b j)
-    have hd : arithmeticRoth_51 a b i + arithmeticRoth_51 a b j = (p : ℝ) * (arithmeticRoth_51 a b i / p) + arithmeticRoth_51 a b j := by
+    have hd : wtReal a b i + wtReal a b j = (p : ℝ) * (wtReal a b i / p) + wtReal a b j := by
       rw [mul_div_cancel₀ _ hp]
     rw [hd]
     exact h
-  have e : ((a : ℝ) + b) = arithmeticRoth_51 a b 1 + arithmeticRoth_51 a b 0 := by
+  have e : ((a : ℝ) + b) = wtReal a b 1 + wtReal a b 0 := by
     show (a : ℝ) + b = b + a
     ring
-  have e' : ((a : ℝ) + b) = arithmeticRoth_51 a b 0 + arithmeticRoth_51 a b 1 := rfl
-  unfold arithmeticRoth
+  have e' : ((a : ℝ) + b) = wtReal a b 0 + wtReal a b 1 := rfl
+  unfold wittCrossTerm
   refine Submodule.sub_mem _ ?_ ?_
   · rw [mul_assoc, C_mul', e]
     exact Submodule.smul_mem _ _ (hx 1 0)
@@ -80,14 +80,14 @@ theorem submoduleDepMembership_34 (a b : ℕ) : arithmeticRoth p a b ∈ submodu
     exact Submodule.smul_mem _ _ (hx 0 1)
 
 theorem supIdentityIdentity_32 (a b : ℕ) (f : intermediateFieldFrame p) : supIdentity p a b (Polynomial.C f) = lo p f := by
-  show Polynomial.eval₂ (lo p).toRingHom (arithmeticRoth p a b) (Polynomial.C f) = lo p f
+  show Polynomial.eval₂ (lo p).toRingHom (wittCrossTerm p a b) (Polynomial.C f) = lo p f
   rw [Polynomial.eval₂_C]
   rfl
 
 theorem algMemSubmoduleDep {a b E : ℕ} {Q : submoduleBinaryPolynomial p} (hQ : CoeffIsWeightedHomogeneousCondition p a b E Q) :
-    supIdentity p a b Q ∈ submoduleDep_2 p notAlgebraicIndependent (intermediateFieldAlgebraicClosure p) (arithmeticRoth_51 a b) ((E : ℝ) / p) := by
+    supIdentity p a b Q ∈ submoduleDep_2 p notAlgebraicIndependent (intermediateFieldAlgebraicClosure p) (wtReal a b) ((E : ℝ) / p) := by
   have hp : (p : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero
-  show Polynomial.eval₂ (lo p).toRingHom (arithmeticRoth p a b) Q ∈ _
+  show Polynomial.eval₂ (lo p).toRingHom (wittCrossTerm p a b) Q ∈ _
   rw [Polynomial.eval₂_eq_sum_range]
   refine Submodule.sum_mem _ fun i _ => ?_
   by_cases h0 : Q.coeff i = 0
@@ -155,28 +155,28 @@ variable (p : ℕ) [Fact p.Prime]
 
 theorem coeffMemSubmoduleDep_20 (isWeightedHomogeneous_37 : PrimeMvPolynomialCondition_7) {a b δ : ℕ} {Φ : MvPolynomial (Fin 2) ℤ}
     (hΦ : IsWeightedHomogeneous (Arithmetic.Roth.wt a b) Φ δ) :
-    (wittVectorSubfield_4 p Φ).coeff 0 ∈ submoduleDep_2 p notAlgebraicIndependent (intermediateFieldAlgebraicClosure p) (arithmeticRoth_51 a b) ((δ : ℝ) / p) := by
+    (wittVectorSubfield_4 p Φ).coeff 0 ∈ submoduleDep_2 p notAlgebraicIndependent (intermediateFieldAlgebraicClosure p) (wtReal a b) ((δ : ℝ) / p) := by
   rw [isWeightedHomogeneous_37 p Φ]
   exact submoduleDepMembership_31 p (mvPolynomialIsWeightedHomogeneous _ hΦ)
 
 theorem coeffMemSubmoduleDep_17 (xMulPderivMonomial : PrimeMvPolynomialCondition_27) {a b δ : ℕ} {Φ : MvPolynomial (Fin 2) ℤ} (ha : a ≤ δ) (hb : b ≤ δ)
     (hΦ : IsWeightedHomogeneous (Arithmetic.Roth.wt a b) Φ δ) :
-    (wittVectorSubfield_4 p Φ).coeff 1 ∈ submoduleDep_2 p notAlgebraicIndependent (intermediateFieldAlgebraicClosure p) (arithmeticRoth_51 a b) (δ : ℝ) := by
+    (wittVectorSubfield_4 p Φ).coeff 1 ∈ submoduleDep_2 p notAlgebraicIndependent (intermediateFieldAlgebraicClosure p) (wtReal a b) (δ : ℝ) := by
   have hp : (p : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero
   have hahnSeries_8 : (castRingHomInProof p Φ).IsWeightedHomogeneous (Arithmetic.Roth.wt a b) δ := mvPolynomialIsWeightedHomogeneous _ hΦ
   have htermImpl : ∀ i : Fin 2, Arithmetic.Roth.wt a b i ≤ δ →
-      lo p (pderiv i (castRingHomInProof p Φ)) ^ p * X (comapIffValuation i 1) ∈ submoduleDep_2 p notAlgebraicIndependent (intermediateFieldAlgebraicClosure p) (arithmeticRoth_51 a b) (δ : ℝ) := by
+      lo p (pderiv i (castRingHomInProof p Φ)) ^ p * X (comapIffValuation i 1) ∈ submoduleDep_2 p notAlgebraicIndependent (intermediateFieldAlgebraicClosure p) (wtReal a b) (δ : ℝ) := by
     intro i hi
     have h := mulMemDep_3 (powMemDep_2 (submoduleDepMembership_31 p (pderivGtSingle hahnSeries_8 i)) p)
       (submoduleDepMembership_27 p a b i)
-    have hwi : arithmeticRoth_51 a b i = (Arithmetic.Roth.wt a b i : ℝ) := by
+    have hwi : wtReal a b i = (Arithmetic.Roth.wt a b i : ℝ) := by
       fin_cases i <;> rfl
-    have hd : (δ : ℝ) = (p : ℝ) * (((δ - Arithmetic.Roth.wt a b i : ℕ) : ℝ) / p) + arithmeticRoth_51 a b i := by
+    have hd : (δ : ℝ) = (p : ℝ) * (((δ - Arithmetic.Roth.wt a b i : ℕ) : ℝ) / p) + wtReal a b i := by
       rw [mul_div_cancel₀ _ hp, hwi, Nat.cast_sub hi]
       ring
     rw [hd]
     exact h
-  have hc : lo p (castRingHomMvPolynomial p Φ) ∈ submoduleDep_2 p notAlgebraicIndependent (intermediateFieldAlgebraicClosure p) (arithmeticRoth_51 a b) (δ : ℝ) := by
+  have hc : lo p (castRingHomMvPolynomial p Φ) ∈ submoduleDep_2 p notAlgebraicIndependent (intermediateFieldAlgebraicClosure p) (wtReal a b) (δ : ℝ) := by
     have h := submoduleDepMembership_31 p (mvPolynomialIsWeightedHomogeneous (Int.castRingHom (intermediateFieldAlgebraicClosure p)) (isWeightedHomogeneous_10 p hΦ))
     have hd : (δ : ℝ) = ((p * δ : ℕ) : ℝ) / p := by
       push_cast
@@ -210,7 +210,7 @@ theorem depIdentity_4 (i : Fin 2) : grpOver p notAlgebraicIndependent (intermedi
   rw [pow_one]
   rfl
 
-private theorem arithmeticRothEq (i : Fin 2) : lo p (X i) = X (comapIffValuation i 0) := rename_X _ _
+private theorem lo_X (i : Fin 2) : lo p (X i) = X (comapIffValuation i 0) := rename_X _ _
 
 theorem supIdentityEqRange (isWeightedHomogeneous_45 : PrimeIsUnitCondition_3) (isWeightedHomogeneous_46 : PrimeIsRelPrimeCondition) (rangeCondition_10 : RangeCondition_2) (isWeightedHomogeneous_43 : PrimeMvPolynomialCondition_26)
     (isWeightedHomogeneous_37 : PrimeMvPolynomialCondition_7) {a b δ ν T : ℕ} {Φ : MvPolynomial (Fin 2) ℤ} {Q : submoduleBinaryPolynomial p} (l m : ZMod p)
@@ -285,7 +285,7 @@ theorem hgoodCastNeZero (dvdMulOfDvdRight : MvPolynomialDataCondition_2) (isWeig
     hr₁₂.pow_left.pow_left.pow_right.pow_right hlt
   have hF : grpOver p notAlgebraicIndependent (intermediateFieldAlgebraicClosure p) (X i) ^ (2 * δ * T) * supIdentity p a b Q = ∑ j ∈ Finset.range (ν + 1),
       ((wittVectorSubfield_4 p Φ).coeff 0 ^ (p * (ν - j)) * (wittVectorSubfield_4 p Φ).coeff 1 ^ j) * (lo p A * A₁ j + lo p B * A₂ j) := by
-    rw [depIdentity_4, ← pow_mul, ← arithmeticRothEq p i, ← map_pow, hAB, map_add, map_mul, map_mul, add_mul, mul_assoc,
+    rw [depIdentity_4, ← pow_mul, ← lo_X p i, ← map_pow, hAB, map_add, map_mul, map_mul, add_mul, mul_assoc,
       mul_assoc, h₁, h₂, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [pow_mul]
@@ -293,27 +293,27 @@ theorem hgoodCastNeZero (dvdMulOfDvdRight : MvPolynomialDataCondition_2) (isWeig
   have mvPowerSeriesConstantCoeff_4 := coeffMemSubmoduleDep_20 p isWeightedHomogeneous_37 hΦ.iso
   have castAddCard := coeffMemSubmoduleDep_17 p xMulPderivMonomial (by omega : a ≤ δ) (by omega : b ≤ δ) hΦ.iso
   have finiteDimensionalInProof_43 : grpOver p notAlgebraicIndependent (intermediateFieldAlgebraicClosure p) (X i) ^ (2 * δ * T) * supIdentity p a b Q ∈
-      submoduleDep_2 p notAlgebraicIndependent (intermediateFieldAlgebraicClosure p) (arithmeticRoth_51 a b) (((2 * δ * T : ℕ) : ℝ) * arithmeticRoth_51 a b i + (E : ℝ) / p) := by
+      submoduleDep_2 p notAlgebraicIndependent (intermediateFieldAlgebraicClosure p) (wtReal a b) (((2 * δ * T : ℕ) : ℝ) * wtReal a b i + (E : ℝ) / p) := by
     refine mulMemDep_3 ?_ (algMemSubmoduleDep p hiso)
     rw [depIdentity_4, ← pow_mul]
     have h := powMemSubmoduleDep_9 p a b i (p * (2 * δ * T))
-    have hd : ((2 * δ * T : ℕ) : ℝ) * arithmeticRoth_51 a b i = ((p * (2 * δ * T) : ℕ) : ℝ) * (arithmeticRoth_51 a b i / p) := by
+    have hd : ((2 * δ * T : ℕ) : ℝ) * wtReal a b i = ((p * (2 * δ * T) : ℕ) : ℝ) * (wtReal a b i / p) := by
       push_cast
       field_simp
       try ring
     rw [hd]
     exact h
   have hG : ∀ j, (wittVectorSubfield_4 p Φ).coeff 0 ^ (p * (ν - j)) * (wittVectorSubfield_4 p Φ).coeff 1 ^ j ∈
-      submoduleDep_2 p notAlgebraicIndependent (intermediateFieldAlgebraicClosure p) (arithmeticRoth_51 a b) (((p * (ν - j) : ℕ) : ℝ) * ((δ : ℝ) / p) + (j : ℝ) * δ) :=
+      submoduleDep_2 p notAlgebraicIndependent (intermediateFieldAlgebraicClosure p) (wtReal a b) (((p * (ν - j) : ℕ) : ℝ) * ((δ : ℝ) / p) + (j : ℝ) * δ) :=
     fun j => mulMemDep_3 (powMemDep_2 mvPowerSeriesConstantCoeff_4 _) (powMemDep_2 castAddCard _)
-  obtain ⟨A', hHAArithmeticRoth, hA'⟩ := memWeightedHomogeneousSubmodule_2 p (arithmeticRoth_51 a b) ν _
+  obtain ⟨A', argumentInProof_286, hA'⟩ := memWeightedHomogeneousSubmodule_2 p (wtReal a b) ν _
     (fun j => (wittVectorSubfield_4 p Φ).coeff 0 ^ (p * (ν - j)) * (wittVectorSubfield_4 p Φ).coeff 1 ^ j)
-    (fun j => lo p A * A₁ j + lo p B * A₂ j) (((2 * δ * T : ℕ) : ℝ) * arithmeticRoth_51 a b i + (E : ℝ) / p)
+    (fun j => lo p A * A₁ j + lo p B * A₂ j) (((2 * δ * T : ℕ) : ℝ) * wtReal a b i + (E : ℝ) / p)
     (fun j => ((p * (ν - j) : ℕ) : ℝ) * ((δ : ℝ) / p) + (j : ℝ) * δ) finiteDimensionalInProof_43 hG hF
   refine ⟨2 * δ * T, A', hEqInProof_35, fun j => ?_, hA'⟩
-  refine SupportMonomialSubsetWeightTheory.qMemDep_2 (fun _ => le_rfl) ?_ (hHAArithmeticRoth j)
-  show ((2 * δ * T : ℕ) : ℝ) * arithmeticRoth_51 a b i + (E : ℝ) / p - (((p * (ν - j) : ℕ) : ℝ) * ((δ : ℝ) / p) + (j : ℝ) * δ) ≤
-    (E : ℝ) / p + arithmeticRoth_51 a b i * ((2 * δ * T : ℕ) : ℝ) - δ * ν
+  refine SupportMonomialSubsetWeightTheory.qMemDep_2 (fun _ => le_rfl) ?_ (argumentInProof_286 j)
+  show ((2 * δ * T : ℕ) : ℝ) * wtReal a b i + (E : ℝ) / p - (((p * (ν - j) : ℕ) : ℝ) * ((δ : ℝ) / p) + (j : ℝ) * δ) ≤
+    (E : ℝ) / p + wtReal a b i * ((2 * δ * T : ℕ) : ℝ) - δ * ν
   have h1 : ((p * (ν - j) : ℕ) : ℝ) * ((δ : ℝ) / p) = ((ν - j : ℕ) : ℝ) * δ := by
     rw [Nat.cast_mul]
     field_simp

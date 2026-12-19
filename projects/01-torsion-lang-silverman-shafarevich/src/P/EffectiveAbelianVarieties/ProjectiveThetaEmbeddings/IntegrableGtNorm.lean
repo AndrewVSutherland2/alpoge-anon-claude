@@ -1,7 +1,7 @@
 import Mathlib
 set_option autoImplicit false
 
-namespace CanonicalHeights.P.GeneralPositionImpl
+namespace CanonicalHeights.P.LatticeTorsion
 open AddSubgroup
 
 theorem nNeClosure {V ι : Type} [AddCommGroup V] [Module ℝ V] [Fintype ι] (B : Module.Basis ι ℝ V) (T : Set V) (h : ∀ t ∈ T, ∀ i, ∃ k : ℤ, B.repr t i = k) (l : V)
@@ -116,4 +116,4 @@ theorem algebraMapMemEval (k2Impl : ∀ a, (0, a) ∈ u → a = 0) (tor : ∀ z 
   rw [← one_zsmul P, ← h, add_zsmul, mul_zsmul, mul_zsmul, natCast_zsmul, natCast_zsmul, hP, zsmul_zero, add_zero, sub_eq_zero.1 (k2Impl _ a2)]
   exact zsmul_mem hb x
 
-end CanonicalHeights.P.GeneralPositionImpl
+end CanonicalHeights.P.LatticeTorsion

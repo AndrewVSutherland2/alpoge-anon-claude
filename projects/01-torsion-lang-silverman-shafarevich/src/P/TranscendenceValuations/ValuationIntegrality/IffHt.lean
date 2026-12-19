@@ -4,11 +4,11 @@ set_option autoImplicit false
 noncomputable section
 namespace UniformPoints.ZeroLtIffLeSupTheory
 open MvPolynomial Set
-open UniformBounds (RelativeInequalityAt TwoFamGenSymData ratFuncSubmodule ht)
+open UniformBounds (BoundedByJacobianPow TwoFamGenSymData ratFuncSubmodule ht)
 open UniformBoundedness.ReductionModP.J (evalInProof)
 open Fintype (card)
 
-theorem gam (matrixInProof_23 : SmoothHypersurfaces.EffectiveFormImpl.PrimrecFactorialCondition) (uniformBounds : UniformBounds.UpdateSubringCondition) (uniformBounds_2 : UniformBounds.RelativeInequalityAtCardCondition) (uniformPoints_11 : UniformPoints.OverEvalCondition_2) (logLeFinrank : UniformPoints.BinaryPolynomialTopCondition) (pts_3 : UniformPoints.SubringCharZeroCondition_5) : UniformPoints.CardValuationCondition := by
+theorem gam (matrixInProof_23 : SmoothHypersurfaces.EffectiveFormImpl.PrimrecFactorialCondition) (uniformBounds : UniformBounds.UpdateSubringCondition) (uniformBounds_2 : UniformBounds.BoundedByJacobianPowCardCondition) (uniformPoints_11 : UniformPoints.OverEvalCondition_2) (logLeFinrank : UniformPoints.BinaryPolynomialTopCondition) (pts_3 : UniformPoints.SubringCharZeroCondition_5) : UniformPoints.CardValuationCondition := by
   obtain ⟨c, cc, hc⟩ := logLeFinrank
   refine ⟨fun s => c s * (2 * s + 1), ((matrixInProof_23 c fun s => 2 * s + 1).2 cc (Computable.succ.comp ((matrixInProof_23 (fun _ => 2) id).2 (.const 2) .id).2.1)).2.1, ?_⟩
   intro s k K _ _ _ _ fg σ _ _ z D isHomogeneousIdentity _ _ M ModelElimCondition x l u x1 _ _ _ existsAnalyticAtMulPos normedFieldEqNorm m m0 matrixIdentity_5 O b J π pd efImpl un
@@ -38,7 +38,7 @@ theorem gam (matrixInProof_23 : SmoothHypersurfaces.EffectiveFormImpl.PrimrecFac
   clear st
   obtain ⟨b0Impl, submoduleInProof_41, v, i, natDegreeBound, -⟩ := pd
   have comapInProof := (uniformBounds k K fg σ O v i natDegreeBound).1
-  obtain ⟨finsuppStrictBound, iff, low⟩ := uniformPoints_11 k K fg σ z D isHomogeneousIdentity O _ comapInProof.2 efImpl
+  obtain ⟨argumentInProof_399, iff, low⟩ := uniformPoints_11 k K fg σ z D isHomogeneousIdentity O _ comapInProof.2 efImpl
   rcases Nat.eq_zero_or_pos j with rfl | j0Impl
   · rw [pow_zero]
     exact UniformBounds.submoduleIff_5.1 ht' O comapInProof
@@ -61,7 +61,7 @@ theorem gam (matrixInProof_23 : SmoothHypersurfaces.EffectiveFormImpl.PrimrecFac
   rw [show ht (fun i => x (J i) / x b) O = 1 from max_eq_left (Finset.sup_le fun i _ => (O.valuation_le_one_iff _).2 (derivationGtGt i)), one_pow, ← mul_div_assoc,
     map_div₀, div_le_one₀ (pos (pow_ne_zero _ (mul_ne_zero (mul_ne_zero g0Impl mInProof_2) (pow_ne_zero _ existsAnalyticAtMulPos.2.1)))), map_mul] at hp
   have a1 := ((pow_le_pow_right_of_le_one' un.2.1.le dp).trans (low π un p p0))
-  have n := mul_ne_zero (mul_ne_zero (pow_ne_zero (a * (2 * s + 1)) un.1) (pow_ne_zero s b0Impl)) (pow_ne_zero m finsuppStrictBound)
+  have n := mul_ne_zero (mul_ne_zero (pow_ne_zero (a * (2 * s + 1)) un.1) (pow_ne_zero s b0Impl)) (pow_ne_zero m argumentInProof_399)
   have a2 := un.2.2 (g / _) (by rwa [map_div₀, div_lt_one₀ (pos n)])
   rw [map_div₀, div_le_iff₀ (pos n)] at a2
   have a3 := (iff _ _ _).1 (pfInProof O comapInProof)

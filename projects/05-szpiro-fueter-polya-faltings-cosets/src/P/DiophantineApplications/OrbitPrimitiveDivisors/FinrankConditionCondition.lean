@@ -128,7 +128,7 @@ def NumberFieldFormConditionCondition_2 (G : ℕ → ℕ) : Prop :=
       OpensCondition (G g) (pNeTotalDegree (f.mvPolynomialInProof_110 β i)) ∧ OpensCondition (G g) (pNeTotalDegree (f.mvPolynomialInProof_90 i 1))
 
 def CorollariesCondition_136 : Prop :=
-  ∀ G G', ClosedConditionDimCondition 1 G G' → NumberFieldMvPolynomialCondition_87 → NumberFieldMvPolynomialCondition_49 G → NumberFieldFormConditionCondition_2 G'
+  ∀ G G', JumpLift 1 G G' → NumberFieldMvPolynomialCondition_87 → NumberFieldMvPolynomialCondition_49 G → NumberFieldFormConditionCondition_2 G'
 
 def NumberFieldPolynomialCondition_22 (G : ℕ → ℕ) : Prop :=
   ∀ (g : ℕ) (F : Type) [Field F] [NumberField F] (d : ℕ) (f : FormMvPolynomialHomogeneousFormData F d) (β : F) (i : ℕ)

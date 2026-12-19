@@ -13,7 +13,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMet
 
 variable {D : Type} [Fintype D] [DecidableEq D]
 
-variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L}
+variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L}
 
 theorem infinitePlaceLeCard {q : ℕ} [NeZero q] (X : MixedSampleSpace → expIdentity w.D q) {Δ : Type} [Fintype Δ] (Z : MixedSampleSpace → Δ)
     (hXZ : IsUniformLocal (pairVariables X Z)) (infinitePlaceInProof : Δ → 𝓞 L) {MvPolynomialCardCondition_2 : ℕ} (hB : ∀ δ, univSup_2 (w.linearIndependentMemSubmodule 1) (infinitePlaceInProof δ) ≤ MvPolynomialCardCondition_2) :

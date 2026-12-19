@@ -14,7 +14,7 @@ variable {D : Dt} {Γ : Subgroup (memPts D.n)} {γ : memPts D.n} {l t : FlipCond
 
 theorem arithmeticActionIff : mvPowerSeries_2 D Γ 1 k f ↔ f ∈ D.castGtDet ∧ ∀ γ ∈ Γ, ∀ y ∈ D.X, f (arithmeticAction γ y) = D.castGt (adjoinEqA D γ) y ^ k * f y := by
   simp only [mvPowerSeries_2, InvariantKernel.distLeAdd, matrixIff_7, mul_one, one_mul, forall_const]; rfl
-theorem subgroupEquiv_2 (h : γ ∈ D.subMembership 3) : ArithmeticActionCondition_2 D.L D.y₀ γ := (((canonicalHeights D 3).1 γ).1 h).1
+theorem subgroupEquiv_2 (h : γ ∈ D.subMembership 3) : IsAut D.L D.y₀ γ := (((canonicalHeights D 3).1 γ).1 h).1
 theorem existsEqNegOfNatSmul (h : γ ∈ D.subMembership 3) : D.subsemiringDep D (isAlgebraicIff γ) := (canonicalHeights D 3).2 γ (subgroupEquiv_2 h)
 theorem aevalIffEqArithmeticAction (γ : memPts D.n) (y : MatrixMvPolynomialCondition D.n ℝ) : aevalIff_2 (isAlgebraicIff γ) y = arithmeticAction γ y := congrArg (· *ᵥ y) (Matrix.ext fun _ _ => Rat.cast_intCast _)
 theorem mulIdentity_7 (γ δ : memPts D.n) : isAlgebraicIff (γ * δ) = isAlgebraicIff γ * isAlgebraicIff δ := idealIdentityIdentity_2 γ δ
@@ -129,12 +129,12 @@ def evalIdentity_24 (y : D.X) : subringInProof_32 D →ₐ[ℂ] ℂ := (Pi.evalA
 theorem evalIdentityEqEval {κ : Type} {s : MatrixMvPolynomialCondition D.n ℝ → κ → ℂ} (h : ∀ i, mvPowerSeries_2 D Γ 1 k (s · i)) (y : D.X) :
     (evalIdentity_24 y).toRingHom.comp (aeval fun i => mk (h i)).toRingHom = eval (s y) :=
   RingHom.ext fun P => comp_aeval_apply _ (evalIdentity_24 y) P
-theorem valuationLtOne {e w Δ : ℕ} {s : MatrixMvPolynomialCondition D.n ℝ → Fin (e + 1) → ℂ} (L : Γ ≤ D.subMembership 3) (finsuppStrictBound : 0 < w) (h : ∀ i, mvPowerSeries_2 D Γ 1 w (s · i)) (i1Impl : AlgebraicIndependentIntermediate D.X s)
+theorem valuationLtOne {e w Δ : ℕ} {s : MatrixMvPolynomialCondition D.n ℝ → Fin (e + 1) → ℂ} (L : Γ ≤ D.subMembership 3) (argumentInProof_399 : 0 < w) (h : ∀ i, mvPowerSeries_2 D Γ 1 w (s · i)) (i1Impl : AlgebraicIndependentIntermediate D.X s)
     (i2Impl : ∀ k f, mvPowerSeries_2 D Γ 1 (w * k) f → Int D.X Set.univ k f s) (d : ∀ k j (f : Fin j → MatrixMvPolynomialCondition D.n ℝ → ℂ), (∀ i, mvPowerSeries_2 D Γ 1 k (f i)) →
       LinearIndependent ℂ (fun i (y : D.X) => f i y) → j ≤ Δ * (k + 1) ^ e) : TwoFamGenSymData (EEImpl D Γ) (fun i => mk (h i)) w Δ where
   one _ _ _ _ _ := by simp
   mul := mulMemAdd_6
-  mem := ⟨finsuppStrictBound, fun i => adjoinRootMembership (h i)⟩
+  mem := ⟨argumentInProof_399, fun i => adjoinRootMembership (h i)⟩
   ind j P p z := i1Impl j P p fun y m => (RingHom.congr_fun (evalIdentityEqEval h ⟨y, m⟩) P).symm.trans ((congrArg (evalIdentity_24 _) z).trans (map_zero _))
   dim k := finrankLeN L (d k)
   int k g m := by

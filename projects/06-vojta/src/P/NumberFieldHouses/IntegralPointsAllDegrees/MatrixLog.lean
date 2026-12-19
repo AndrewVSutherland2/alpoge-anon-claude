@@ -2,7 +2,7 @@ import P.NumberFieldHouses.IntegralPointsAllDegrees.HdiscLogNonneg
 import P.NumberFieldHouses.IntegralPointsAllDegrees.FinrankFinrankPos
 import P.NumberFieldHouses.EffectiveCurveHeights.FactorialBound
 import P.NumberFieldHouses.IntegralPointsAllDegrees.ZMemRange
-import P.NumberFieldHouses.IntegralPointsAllDegrees.LangCondition
+import P.NumberFieldHouses.IntegralPointsAllDegrees.HtRootLe
 import P.NumberFieldHouses.IntegralPointsAllDegrees.RegularCondition
 import P.NumberFieldHouses.IntegralPointsAllDegrees.RelSize
 
@@ -120,7 +120,7 @@ theorem matrixLog_10 (hM : ModelInProof) (hE : PrimeMvPolynomialCondition_2) : P
       (fun v hvSImpl => (Valuation.map_add _ _ _).trans (max_le (hvImpl v hvSImpl) (by
         simpa using v.valuation_le_one (K := F) (j : 𝓞 F)))) (by linarith)
   have hsub := abcStatementBound_16 t hj
-  have oneLeExpExp := fun Λ h₁ h₂ => abcStatementLePow factorialInProof_134 langCondition_4 ha hN hsh (Λ := Λ) h₁ h₂ hDi.ne (t := t + j)
+  have oneLeExpExp := fun Λ h₁ h₂ => abcStatementLePow factorialInProof_134 ht_root_le ha hN hsh (Λ := Λ) h₁ h₂ hDi.ne (t := t + j)
   have hordImpl := fun Λ L h₁ => leTransLogNonneg a N F matrixSubmoduleZMod s' (t + j) x w u1 primrecGtUnpair m0 Λ L ha hN hsh h₁ hptImpl hx hrootsInProof_8
   have hgood := fun z Λ L => hdiscLogNonneg a N 0 F matrixSubmoduleZMod m0 z Λ L hsh hDi hHbd
   generalize AbcStatement.ht (t + j) = h at mvPolynomialBound_2 equivPerm mulVecZeroLie cardPosEquivFinOfCardEq hSubLeNormFinrank hsub oneLeExpExp

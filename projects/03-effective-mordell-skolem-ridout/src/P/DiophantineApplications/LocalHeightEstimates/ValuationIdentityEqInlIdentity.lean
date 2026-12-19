@@ -64,14 +64,14 @@ theorem expBound_108 {F : Type} [Field F] (w : AbsoluteValue F ℝ) {comapIffVal
   linarith
 
 theorem logLeLam_3 {F : Type} [Field F] (w : AbsoluteValue F ℝ) {s q absoluteValueLam_4 absoluteValueLam_2 absoluteValueLam absoluteValueLam_3 : F} {lam : ℝ}
-    (hs : s = q * (absoluteValueLam_4 / absoluteValueLam_2 / (absoluteValueLam / absoluteValueLam_3)) / absoluteValueLam) (hs0 : s ≠ 0) (hValueNeZero_36 : absoluteValueLam_4 ≠ 0) (hValueNeZero_44 : absoluteValueLam_2 ≠ 0) (hValueNeZero_38 : absoluteValueLam ≠ 0)
+    (hs : s = q * (absoluteValueLam_4 / absoluteValueLam_2 / (absoluteValueLam / absoluteValueLam_3)) / absoluteValueLam) (hs0 : s ≠ 0) (hValueNeZero_36 : absoluteValueLam_4 ≠ 0) (hValueNeZero_44 : absoluteValueLam_2 ≠ 0) (argumentInProof_434 : absoluteValueLam ≠ 0)
     (hValueNeZero_54 : absoluteValueLam_3 ≠ 0) (hq : w q ≤ Real.exp lam) :
     Real.log (w s) ≤ lam + Real.log (w absoluteValueLam_4) - Real.log (w absoluteValueLam_2) - 2 * Real.log (w absoluteValueLam) + Real.log (w absoluteValueLam_3) := by
   have hq0Impl : q ≠ 0 := by rintro rfl; simp at hs; exact hs0 hs
   have hlq : Real.log (w q) ≤ lam := by
     rw [← Real.log_exp lam]; exact Real.log_le_log ((AbsoluteValue.pos_iff w).2 hq0Impl) hq
-  rw [hs, logIdentity_240 w (by positivity) hValueNeZero_38, logIdentity_87 w hq0Impl (by positivity), logIdentity_240 w (by positivity)
-    (by positivity), logIdentity_240 w hValueNeZero_36 hValueNeZero_44, logIdentity_240 w hValueNeZero_38 hValueNeZero_54]
+  rw [hs, logIdentity_240 w (by positivity) argumentInProof_434, logIdentity_87 w hq0Impl (by positivity), logIdentity_240 w (by positivity)
+    (by positivity), logIdentity_240 w hValueNeZero_36 hValueNeZero_44, logIdentity_240 w argumentInProof_434 hValueNeZero_54]
   linarith
 
 theorem logBound_297 {F : Type} [Field F] (w : AbsoluteValue F ℝ)
@@ -86,7 +86,7 @@ theorem logBound_297 {F : Type} [Field F] (w : AbsoluteValue F ℝ)
   have hPolynomialGtAlgebraMap : submoduleInProof_53 ≠ 0 := by rintro h; rw [h] at hs; simp at hs; exact hs0 hs
   have hubImpl := arithmeticInProof_373 F w hw A σ σ' α β (Real.exp lam ^ 3) (Real.exp ε₀) (Real.exp ε₁) (by positivity)
     (by positivity) (by positivity) hW hα hβ
-  have differentiableOnEqExp : Real.log (w submoduleInProof_53) ≤ ε₀ + ε₁ + 3 * lam := by
+  have argumentInProof_397 : Real.log (w submoduleInProof_53) ≤ ε₀ + ε₁ + 3 * lam := by
     have := Real.log_le_log ((AbsoluteValue.pos_iff w).2 hPolynomialGtAlgebraMap) hubImpl
     rwa [Real.log_mul (by positivity) (by positivity), Real.log_mul (by positivity) (by positivity),
       Real.log_pow, Real.log_exp, Real.log_exp, Real.log_exp] at this
@@ -204,7 +204,7 @@ theorem valuationIdentityEqInlIdentity {F K : Type} [Field F] [Field K] [Algebra
     (e0 : subalgebraOpensDualNumber P j a₀ o ∈ z.A) (e1 : subalgebraOpensDualNumber P j a₁ o ∈ z.A) (e1' : (subalgebraOpensDualNumber P j a₁ o)⁻¹ ∈ z.A)
     (hdc : ∀ a b, matrixInlIdentity P j a b ∈ z.A)
     (periodPair : ∀ b, inlIdentity P (.inr i) b ∈ z.A ∧ P.x (.inr i) (𝓑.D (𝓑.s b)) ∈ z.A)
-    (hValueNeZero_38 : subalgebraOpensDualNumber P j a₀ i ≠ 0) (hValueNeZero_54 : subalgebraOpensDualNumber P j a₀ o ≠ 0) (hValueNeZero_44 : subalgebraOpensDualNumber P j a₁ o ≠ 0) :
+    (argumentInProof_434 : subalgebraOpensDualNumber P j a₀ i ≠ 0) (hValueNeZero_54 : subalgebraOpensDualNumber P j a₀ o ≠ 0) (hValueNeZero_44 : subalgebraOpensDualNumber P j a₁ o ≠ 0) :
     z.val (valuationIdentity_5 P j o a₀ a₁ i) = z.val (subalgebraOpensDualNumber P j a₀ o) / z.val (subalgebraOpensDualNumber P j a₁ o) *
       ((∑ b, z.val (matrixInlIdentity P j a₀ b) * z.val (inlIdentity P (.inr i) b)) *
           (∑ b, z.val (matrixInlIdentity P j a₁ b) * z.val (P.x (.inr i) (𝓑.D (𝓑.s b)))) -
@@ -222,7 +222,7 @@ theorem valuationIdentityEqInlIdentity {F K : Type} [Field F] [Field K] [Algebra
       ∑ b, z.val (matrixInlIdentity P j a b) * z.val (P.x (.inr i) (𝓑.D (𝓑.s b))) := fun a => by
     rw [algebraMapEqSum z _ _ (fun b _ => z.A.mul_mem (hdc a b) (periodPair b).2)]
     exact Finset.sum_congr rfl fun b _ => algebraMapInProof_2 z (hdc a b) (periodPair b).2
-  have hHsl := valuationIdentityEqEqn P j a₀ a₁ hi inlInProof_59 hValueNeZero_38 hValueNeZero_54 hValueNeZero_44
+  have hHsl := valuationIdentityEqEqn P j a₀ a₁ hi inlInProof_59 argumentInProof_434 hValueNeZero_54 hValueNeZero_44
   rw [inrIdentity_8 P j hi, inrIdentity_8 P j hi] at hHsl
   set W : P.L := subalgebraOpensDualNumber P j a₀ i * (∑ b, matrixInlIdentity P j a₁ b * P.x (.inr i) (𝓑.D (𝓑.s b))) -
     subalgebraOpensDualNumber P j a₁ i * (∑ b, matrixInlIdentity P j a₀ b * P.x (.inr i) (𝓑.D (𝓑.s b))) with hWdef

@@ -47,7 +47,7 @@ theorem logBound_14 {q : ℕ → ℕ} (h : ∀ᶠ i in (R.U : Filter ℕ), (q i 
     exact mul_nonneg (by positivity) (Real.log_nonneg LamAlgebraicNumbersCondition)
   · simpa using Real.log_le_log (by exact_mod_cast pos) le
 
-theorem FilterPrimesPrimesCondition.pairwiseGtDisjoint {σ : Type} [Fintype σ] [DecidableEq σ] {Z : σ → submoduleProjectiveVarieties} {E} (h : R.FilterPrimesPrimesCondition Z E) :
+theorem FilterPrimesPrimesCondition.pairwiseGtDisjoint {σ : Type} [Fintype σ] [DecidableEq σ] {Z : σ → IntVariableSeq} {E} (h : R.FilterPrimesPrimesCondition Z E) :
     ∃ I : ℕ → Finset MixedAlphabetIndex, ∀ᶠ p in R.filterPrimes, DependsOn (fun ω α => E p α ω) (I p.1 : Set MixedAlphabetIndex) := by
   obtain ⟨I, hI⟩ := (h.1.mono fun p hp => hp.1).choice
   refine ⟨fun i => ((R.subInProof i).subtype Nat.Prime : Finset Nat.Primes).biUnion fun P => I (i, P), ?_⟩
@@ -55,7 +55,7 @@ theorem FilterPrimesPrimesCondition.pairwiseGtDisjoint {σ : Type} [Fintype σ] 
   refine hp.mono fun m hm => ?_
   exact Finset.mem_coe.2 (Finset.mem_biUnion.2 ⟨p.2, Finset.mem_subtype.2 hw, hm⟩)
 
-variable {Z : Fin 2 → submoduleProjectiveVarieties} {z : Fin 2 → ℕ → ℝ}
+variable {Z : Fin 2 → IntVariableSeq} {z : Fin 2 → ℕ → ℝ}
 theorem LocMeasureCondition_2.sizeLeMax (hZImpl : R.LocMeasureCondition_2 Z z)
     (hz : ∀ᶠ i in (R.U : Filter ℕ), z 1 i + 2 * Real.log (R.J i) ≤ z 0 i) : R.MeasureUniformOnCondition (Z 0 + Z 1) (z 0) := by
   have below : R.BelowInProof (Z 1) fun i => 1 * Real.exp (z 0 i) / R.J i := by
@@ -68,7 +68,7 @@ theorem LocMeasureCondition_2.sizeLeMax (hZImpl : R.LocMeasureCondition_2 Z z)
     exact measureReal_mono (fun ω hω => le.trans_lt hω) (measure_ne_top productUniformMeasure _)
   exact (updateGt_3 hZImpl 0 (fun _ w => w 1) (fun _ _ _ h => h 1 (by simp)) ⟨1, below⟩).1.addGtLog 0
 
-def formsImpl (Z : Fin 2 → submoduleProjectiveVarieties) : Fin 3 → submoduleProjectiveVarieties := ![Z 0, Z 0 + Z 1, Z 1]
+def formsImpl (Z : Fin 2 → IntVariableSeq) : Fin 3 → IntVariableSeq := ![Z 0, Z 0 + Z 1, Z 1]
 theorem LocMeasureCondition_2.existsForms (hZImpl : R.LocMeasureCondition_2 Z z)
     (hz : ∀ᶠ i in (R.U : Filter ℕ), z 1 i + 2 * Real.log (R.J i) ≤ z 0 i) (v : Fin 3) :
     ∃ y, R.MeasureUniformOnCondition (formsImpl Z v) y := by
@@ -87,8 +87,8 @@ theorem FilterPrimesPrimesCondition.formsImpl {E} (h : R.FilterPrimesPrimesCondi
 end UltrafilterFilterAtTopUniformOnData
 
 namespace IndepCondition
-variable {R : UltrafilterFilterAtTopUniformOnData} (S : IndepCondition R) {Z : Fin 2 → submoduleProjectiveVarieties} {z : Fin 2 → ℕ → ℝ}
-def adjoinEqA (Z : Fin 2 → submoduleProjectiveVarieties) (v : Fin 3) : S.X := S.K (fun _ : Unit => UltrafilterFilterAtTopUniformOnData.formsImpl Z v) fun p => top R.n 1 p.2
+variable {R : UltrafilterFilterAtTopUniformOnData} (S : IndepCondition R) {Z : Fin 2 → IntVariableSeq} {z : Fin 2 → ℕ → ℝ}
+def adjoinEqA (Z : Fin 2 → IntVariableSeq) (v : Fin 3) : S.X := S.K (fun _ : Unit => UltrafilterFilterAtTopUniformOnData.formsImpl Z v) fun p => top R.n 1 p.2
 theorem resGt_2 (hZImpl : R.LocMeasureCondition_2 Z z) (hz : ∀ᶠ i in (R.U : Filter ℕ), z 1 i + 2 * Real.log (R.J i) ≤ z 0 i) {E}
     (hE : R.FilterPrimesPrimesCondition Z E) (v : Fin 3) :
     S.CondSuccCondition (fun p => S.A.reduceFiltration p.2 (S.rep (S.adjoinEqA Z v) p.1)) fun p => isHomogeneousDvdCastRingHom (S.ζ p) (E p) v :=

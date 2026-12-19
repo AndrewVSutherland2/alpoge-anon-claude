@@ -4,7 +4,7 @@ set_option autoImplicit false
 noncomputable section
 namespace OptimalSubvarieties.JacobiForms
 open SiegelModularVarieties Matrix MvPolynomial MixedSiegelBounds MixedSiegelBounds.BaseSubalgebraCondition
-open SiegelOptimalBounds (ContainsSpecialLinearImpl E iteratedTower Le addIdentity_3 stepIffWIdentityLe monotoneNatOfLeSuccXBoundLe rBound cardLeMinpoly integralBoundEqMin)
+open SiegelOptimalBounds (IsLarge E iteratedTower Le addIdentity_3 stepIffWIdentityLe monotoneNatOfLeSuccXBoundLe rBound cardLeMinpoly integralBoundEqMin)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 
 theorem submoduleMatrixSubring_2 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (k : ConjData) (b : MvPolynomialSubringCondition_2) (subringInProof_18 : ValuationConditionDifferentiableOn) (go : SubringSubCondition_2) (sp : IsDomainFiniteTypeCondition) (z : SubringConditionCondition) : SubMembershipSubgroupCondition_2 := by
@@ -14,9 +14,9 @@ theorem submoduleMatrixSubring_2 (G : DomIntegralIdentityFinFaceData) (l : submo
   have lv := intCard hM hd
   have addLePow_2 : subringInProof 6 g M := lv.mono (by norm_num) le_rfl
   have valuationLtOne := (go g M addLePow_2).good
-  have submoduleInProof_8 := b.extInProof_2 g r M _ _ valuationLtOne
+  have argumentInProof_510 := b.extInProof_2 g r M _ _ valuationLtOne
   obtain ⟨⟨finiteSet, md'⟩, -⟩ := b.conjInProof_5 g r M _ _ valuationLtOne
-  obtain ⟨D, e, d1, d2⟩ := matrixGt_7 l.extInProof_3 submoduleInProof_8 md'
+  obtain ⟨D, e, d1, d2⟩ := matrixGt_7 l.extInProof_3 argumentInProof_510 md'
   obtain ⟨polynomialEqMvPolynomial, supportEqUpdate⟩ := closedIdentity_3 G.f l.extInProof_7 l.extInProof_10 l.extInProof_8 l.extInProof_9 l.extInProof_3 l.extInProof_20 l.conjInProof_21 k.conjInProof_20 b.hB1 b.extInProof_2 b.conjInProof_5 b.conjInProof_4 subringInProof_18 valuationLtOne hM
     dvd_rfl D (sp g M addLePow_2 r ⊥ D) h1 hN
   obtain ⟨⟨𝒮, s1, s2⟩, supportEqUpdate⟩ := supportEqUpdate V cVImpl
@@ -26,9 +26,9 @@ theorem submoduleMatrixSubring_2 (G : DomIntegralIdentityFinFaceData) (l : submo
     and_congr_right fun _ => ⟨fun h P x => h _ x.2, fun h f x => ?_⟩)⟩, ?_⟩
   · obtain ⟨j, P, p1, -, rfl⟩ := s1 x
     simpa only [toCIdentity_2] using h P ⟨⟨j, p1⟩, by simpa only [toCIdentity_2] using x⟩
-  rintro δ Dg matrixInProof_38 h0 ⟨K, _, 𝒢, k1Impl, k2Impl, eVImpl⟩
+  rintro δ Dg argumentInProof_485 h0 ⟨K, _, 𝒢, k1Impl, k2Impl, eVImpl⟩
   obtain ⟨ω, ⟨n1, n2Impl, toNNRealSubmodule⟩, w1Impl, w2Impl, submoduleExpSym⟩ := matrixLeDim z lv D e d1 d2 h0 k1Impl k2Impl
-    (Z := up (detEqUniv g r) (co M) (aevalEqPolynomial_2 (M : ℚ)⁻¹) V) (Set.ext fun T => and_congr_right fun t => by
+    (Z := up (upperLeftSiegelDomain g r) (co M) (aevalEqPolynomial_2 (M : ℚ)⁻¹) V) (Set.ext fun T => and_congr_right fun t => by
       rw [eVImpl]
       refine ⟨fun ⟨p, hp, mvPolynomialSubring⟩ P x => ?_, fun h => ⟨aevalEqPolynomial_2 (M : ℚ) T, ⟨(H.pullIdentity_8 _ t).1, ?_⟩, ?_⟩⟩
       · obtain ⟨j, -, y⟩ := (k2Impl P x).1
@@ -36,14 +36,14 @@ theorem submoduleMatrixSubring_2 (G : DomIntegralIdentityFinFaceData) (l : submo
       · rwa [toCIdentity_2, tIdentity_3 (inv_mul_cancel₀ n)]
       · rw [tIdentity_3 (inv_mul_cancel₀ n)]; exact oneNeZeroOneSmul _)
   rw [e2] at w1Impl w2Impl submoduleExpSym
-  have sub : {W | OptimalSubvarieties.Optimal (detEqUniv g r) (zilberPinkConjectureEqForms Γ) (SubmoduleSpanSubgroupCondition Γ) V W} ⊆ (fun W' => isGaloisLeFinrank (ArithmeticActionSubgroupCondition Γ)
-      {p ∈ detEqUniv g r | aevalEqPolynomial_2 (M : ℚ)⁻¹ p ∈ W'}) '' _ := fun W o => let ⟨⟨W', x, y, _⟩, _⟩ := supportEqUpdate W o; ⟨W', x, y.symm⟩
+  have sub : {W | OptimalSubvarieties.Optimal (upperLeftSiegelDomain g r) (jacobiForms Γ) (SubmoduleSpanSubgroupCondition Γ) V W} ⊆ (fun W' => hull (ArithmeticActionSubgroupCondition Γ)
+      {p ∈ upperLeftSiegelDomain g r | aevalEqPolynomial_2 (M : ℚ)⁻¹ p ∈ W'}) '' _ := fun W o => let ⟨⟨W', x, y, _⟩, _⟩ := supportEqUpdate W o; ⟨W', x, y.symm⟩
   refine ⟨(w1Impl.image _).subset sub, le_trans (by
     exact_mod_cast ((Set.ncard_le_ncard sub (w1Impl.image _)).trans (Set.ncard_image_le w1Impl)).trans w2Impl) n1, fun W o => ?_⟩
   obtain ⟨⟨W', x1, -, powBoundInProof_2⟩, powBoundInProof_8⟩ := supportEqUpdate W o
   refine ⟨fun c => ?_, ?_⟩
   · obtain ⟨j, P, p1, p2, p3Impl, primrecGtPair⟩ := mulNeIsHomogeneous (x := fun T => co M T ∘ c) (w1Impl.subset (Set.sep_subset _ fun W' =>
-      F.dim (detEqUniv g r) (F.isHomogeneousIdentity (co M)) W' = OptimalSubvarieties.dim (detEqUniv g r) (zilberPinkConjectureEqForms Γ) W))
+      F.dim (upperLeftSiegelDomain g r) (F.isHomogeneousIdentity (co M)) W' = OptimalSubvarieties.dim (upperLeftSiegelDomain g r) (jacobiForms Γ) W))
       ((Set.ncard_le_ncard (Set.sep_subset _ _) w1Impl).trans w2Impl) fun W' h => by
         have := (submoduleExpSym W' h.1).1
         rw [e1, h.2] at this
@@ -54,6 +54,6 @@ theorem submoduleMatrixSubring_2 (G : DomIntegralIdentityFinFaceData) (l : submo
   · obtain ⟨_, y1Impl, 𝔥, T, y2, hRLeY, rfl⟩ := (submoduleExpSym W' x1).2
     obtain ⟨lieInProof_140, maxInProof, ofRealInv⟩ := submoduleSubmoduleIdentity_8 H l.extInProof_3 l.conjInProof_21 M y2
     refine ⟨_, powBoundInProof_2 _ ⟨lieInProof_140, _, maxInProof, ofRealInv⟩ ?_, hrestInProof G l hM Γ y2 hRLeY toNNRealSubmodule⟩
-    rw [subgroupIdentity_3 H submoduleInProof_8 (by rintro _ ⟨T, t, rfl⟩; rw [tIdentity_3 (inv_mul_cancel₀ n)]; exact t.1), Set.image_image]
+    rw [subgroupIdentity_3 H argumentInProof_510 (by rintro _ ⟨T, t, rfl⟩; rw [tIdentity_3 (inv_mul_cancel₀ n)]; exact t.1), Set.image_image]
     simpa only [tIdentity_3 (inv_mul_cancel₀ n), Set.image_id'] using y1Impl
 end OptimalSubvarieties.JacobiForms

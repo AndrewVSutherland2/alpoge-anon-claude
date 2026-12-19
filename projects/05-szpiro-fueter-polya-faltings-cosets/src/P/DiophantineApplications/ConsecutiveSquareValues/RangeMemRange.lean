@@ -115,7 +115,7 @@ theorem rangeMemRange : CorollariesCondition_358 := by
   intro argumentInProof_16 hInt hLoc F _ _ g x J D hD0 hD hx hrunImpl
   have hNeInProof (i : ℕ) (hi : i ∈ Finset.range J) : x - (i : F) ≠ 0 := by
     simpa using subNeZero_20 hx (hrunImpl i (Finset.mem_range.1 hi)).1
-  have differentiableOnEqExp (v : HeightOneSpectrum (𝓞 F)) : 0 ≤ Real.log (Ideal.absNorm v.asIdeal) :=
+  have argumentInProof_397 (v : HeightOneSpectrum (𝓞 F)) : 0 ≤ Real.log (Ideal.absNorm v.asIdeal) :=
     Real.log_natCast_nonneg _
   have hsub := heightOneSpectrumSubsetValuation hD hx hrunImpl hLoc
   have hA := heightOneSpectrumStrictBound (F := F) (Int.cast_ne_zero.2 hD0)
@@ -128,8 +128,8 @@ theorem rangeMemRange : CorollariesCondition_358 := by
               Real.log (Ideal.absNorm v.asIdeal)) / finrank ℚ F := by
         unfold heightOneSpectrumValuation
         gcongr
-        exact (sumBound_105 differentiableOnEqExp (hA.union ((Finset.range J).finite_toSet.biUnion hB))
-          hsub).trans (sumBound_142 differentiableOnEqExp _ hA hB)
+        exact (sumBound_105 argumentInProof_397 (hA.union ((Finset.range J).finite_toSet.biUnion hB))
+          hsub).trans (sumBound_142 argumentInProof_397 _ hA hB)
     _ = sumInProof_2 (D : F) + ∑ i ∈ Finset.range J, heightOneSpectrumValuation_18 (x - (i : F)) := by
         rw [add_div, Finset.sum_div]
         rfl

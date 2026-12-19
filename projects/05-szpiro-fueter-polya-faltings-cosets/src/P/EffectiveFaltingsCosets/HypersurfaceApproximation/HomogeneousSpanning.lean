@@ -42,7 +42,7 @@ theorem arithmeticEffectiveForm_30 : NumberFieldMvPolynomialCondition_48 (Arithm
     (hderivLiftValuationCondition _ _ (valuationConditionEffectiveForm 5 6) (hGGIndepHspanHsize 5) (valuationConditionIndependent _ _ (valuationConditionEffectiveForm 1 5) (hGGIndepHspanHsize 1))
       (arithmeticEffectiveForm_39 5 (by norm_num)))
     (hsizeHcard_3 hconstHaveI _ _ (degArithmetic vojtaConst _
-      ⟨valuationConditionVojtaConst, fun b => valuationConditionVojtaConst.jumpLeRoot 4 2 b⟩
+      ⟨valuationConditionVojtaConst, fun b => valuationConditionVojtaConst.jump_iterate_le_add 4 2 b⟩
       Arithmetic.AckermannBounds.GeneratedCotangentImpl.vojtaConstInProof_2 Field.aevalIff_11 Arithmetic.VojtaEffective.vojtaConstInProof))
 
 theorem arithmeticEffectiveForm_26 :

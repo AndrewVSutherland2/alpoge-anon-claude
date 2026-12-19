@@ -9,11 +9,11 @@ import P.ClassFieldTheory.IdealLSeries.MvPolynomialLeExp
 import P.ClassFieldTheory.IdealLSeries.DerivEqLog
 import P.ClassFieldTheory.IdealLSeries.MvPolynomialEqStarRingEnd
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
 
-namespace InfinitePlaceIsDedekindDomainTheory
+namespace DedekindZetaLogDeriv
 
 private lemma differentiableAtGamma {s : ℂ} (hs : 0 < s.re) :
     DifferentiableAt ℂ Gammaℝ s := by
@@ -67,6 +67,6 @@ theorem coreMvPolynomial_2 (hFE : NumberFieldDifferentiableCondition_2) (K : Typ
   intro s
   rw [mvPolynomialIdentity_98 hFE K, mvPolynomialEqStarRingEnd hFE K, Complex.norm_conj]
 
-end InfinitePlaceIsDedekindDomainTheory
+end DedekindZetaLogDeriv
 
-end DeductionImpl
+end ClassFieldTheory

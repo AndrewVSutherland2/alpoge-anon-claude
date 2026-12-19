@@ -36,7 +36,7 @@ theorem expBound_22 {c D Y U V L k y e n a d R : ℝ} (hc : 0 ≤ c) (hD : 1 ≤
 
 end GHGGTheory
 
-theorem lLeG {G G' G'' : ℕ → ℕ} (hJImpl : ClosedConditionDimCondition 1 G G') (hJ' : ClosedConditionDimCondition 1 G' G'') {g m : ℕ}
+theorem lLeG {G G' G'' : ℕ → ℕ} (hJImpl : JumpLift 1 G G') (hJ' : JumpLift 1 G' G'') {g m : ℕ}
     (hm : G^[50] m ≤ G' g) {d : ℕ} {c D Y U V L : ℝ} (hc : 0 ≤ c) (hD : 1 ≤ D) {e a n R : ℕ}
     (he : e ≤ G^[10] m) (ha : a ≤ G^[10] m) (hn : n ≤ G^[10] m) (hR : 0 < R) (hR' : R ≤ G^[10] m)
     (hY : (d : ℝ) * Y ≤ (G^[10] m : ℝ) * (c + d * Real.log R) + (G (G^[10] m + d) : ℝ) * D)
@@ -46,31 +46,31 @@ theorem lLeG {G G' G'' : ℕ → ℕ} (hJImpl : ClosedConditionDimCondition 1 G 
   have hG' := hJ'.1
   have hGG' : ∀ x, G x ≤ G' x := fun x => (hG.xLeJump x).trans (hJImpl.2 x)
   have hGEqHG : ∀ x, G' x ≤ G'' x := fun x => (hG'.xLeJump x).trans (hJ'.2 x)
-  have differentiableOnEqExp : Real.log (R : ℝ) ≤ R := (Real.log_le_sub_one_of_pos (by exact_mod_cast hR)).trans (by linarith)
+  have argumentInProof_397 : Real.log (R : ℝ) ≤ R := (Real.log_le_sub_one_of_pos (by exact_mod_cast hR)).trans (by linarith)
   have hY' : (d : ℝ) * Y ≤ (G^[10] m : ℝ) * (c + d * R) + (G (G^[10] m + d) : ℝ) * D :=
     hY.trans (by gcongr)
   have key := GHGGTheory.expBound_22 hc hD (Nat.cast_nonneg _) (Nat.cast_nonneg e) (Nat.cast_nonneg n)
     (Nat.cast_nonneg a) (Nat.cast_nonneg d) (Nat.cast_nonneg R) (Nat.cast_nonneg _) hY' hU hV hL
   obtain ⟨K, hzeroZMOD⟩ : ∃ K, K = G^[10] m := ⟨_, rfl⟩
   rw [← hzeroZMOD] at key he ha hn hR'
-  have hK : 1000 ≤ K := hzeroZMOD ▸ (hG.powBoundInProof_7 m).trans (hG.powLeSize (by norm_num) le_rfl)
+  have hK : 1000 ≤ K := hzeroZMOD ▸ (hG.powBoundInProof_7 m).trans (hG.iterate_mono (by norm_num) le_rfl)
   have hA : e * n * K * a * K * K ≤ G'' g := calc
     e * n * K * a * K * K ≤ K * K * K * K * K * K := by gcongr
     _ = K ^ 6 := by ring
     _ ≤ K ^ K := Nat.pow_le_pow_right (by omega) (by omega)
-    _ ≤ G^[10 + 1] m := hG.derivIdealSheafIterate_pow_le (hzeroZMOD ▸ le_rfl) (hzeroZMOD ▸ le_rfl)
-    _ ≤ G^[50] m := hG.powLeSize (by norm_num) le_rfl
+    _ ≤ G^[10 + 1] m := hG.pow_le_iterate_succ (hzeroZMOD ▸ le_rfl) (hzeroZMOD ▸ le_rfl)
+    _ ≤ G^[50] m := hG.iterate_mono (by norm_num) le_rfl
     _ ≤ G' g := hm
     _ ≤ G'' g := hGEqHG g
   set b := g + d
   have hK1 : K ≤ G'^[1] b := calc
-    K ≤ G^[50] m := hzeroZMOD ▸ hG.powLeSize (by norm_num) le_rfl
+    K ≤ G^[50] m := hzeroZMOD ▸ hG.iterate_mono (by norm_num) le_rfl
     _ ≤ G' g := hm
     _ ≤ G'^[1] b := hG'.1 (by omega)
-  have hd1Impl : d ≤ G'^[1] b := (by omega : d ≤ b).trans (hG'.bLePow 1 b)
-  have hHahnSeriesIdentity : G (K + d) ≤ G'^[2 + 1] b := (hGG' _).trans (hG'.powBoundInProof_4 (hG'.add_memInProof hK1 hd1Impl))
+  have hd1Impl : d ≤ G'^[1] b := (by omega : d ≤ b).trans (hG'.le_iterate 1 b)
+  have hHahnSeriesIdentity : G (K + d) ≤ G'^[2 + 1] b := (hGG' _).trans (hG'.powBoundInProof_4 (hG'.add_le_iterate_succ hK1 hd1Impl))
   set M := G'^[3] b
-  have hM1 : 1000 ≤ M := (hG'.powBoundInProof_7 b).trans (hG'.powLeSize (by norm_num) le_rfl)
+  have hM1 : 1000 ≤ M := (hG'.powBoundInProof_7 b).trans (hG'.iterate_mono (by norm_num) le_rfl)
   have hKM : K ≤ M := hG'.up hK1 (by norm_num)
   have hMulBound_28 : d ≤ M := hG'.up hd1Impl (by norm_num)
   have hOneLeMul_6 : e ≤ M := he.trans hKM
@@ -91,8 +91,8 @@ theorem lLeG {G G' G'' : ℕ → ℕ} (hJImpl : ClosedConditionDimCondition 1 G 
     _ ≤ M * M ^ 8 := Nat.mul_le_mul_right _ (by omega)
     _ = M ^ 9 := by ring
     _ ≤ M ^ M := Nat.pow_le_pow_right (by omega) (by omega)
-    _ ≤ G'^[3 + 1] b := hG'.derivIdealSheafIterate_pow_le le_rfl le_rfl
-    _ ≤ jump G' b := hG'.powLeJump_2 ((by omega : 4 ≤ b + 99).trans (hG'.addLeMax 99 b))
+    _ ≤ G'^[3 + 1] b := hG'.pow_le_iterate_succ le_rfl le_rfl
+    _ ≤ jump G' b := hG'.powLeJump_2 ((by omega : 4 ≤ b + 99).trans (hG'.add_le_iterate 99 b))
     _ ≤ G'' b := hJ'.2 b
   refine key.trans (add_le_add ?_ ?_)
   · exact mul_le_mul_of_nonneg_right (by exact_mod_cast hA) hc

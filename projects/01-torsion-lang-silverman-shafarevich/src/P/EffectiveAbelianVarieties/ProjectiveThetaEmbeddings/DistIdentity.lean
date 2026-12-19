@@ -60,9 +60,9 @@ theorem aevalEqU {K M : snocLast} {A : OverSpecGrpGaloisData K} {e : Q →+* ℂ
   have := act σ u hu a a' r
   rwa [key] at this
 
-theorem mapsToIdentity (pts : FamIsAlgClosedCondition) (canonicalHeights_24 : RangeAddSubmonoidCondition) {h : ℕ} {e : Q →+* ℂ} {W : Matrix (Fin h) (Fin h) ℂ} {c : ℂ} {ε : ℚ → Q} {θ : ZmultiplesCarrier (Fin h) → Q} (minpolyIdentity : AlgebraicNumbersMatrixIntermediate e W c ε θ)
+theorem mapsToIdentity (argumentInProof_498 : FamIsAlgClosedCondition) (canonicalHeights_24 : RangeAddSubmonoidCondition) {h : ℕ} {e : Q →+* ℂ} {W : Matrix (Fin h) (Fin h) ℂ} {c : ℂ} {ε : ℚ → Q} {θ : ZmultiplesCarrier (Fin h) → Q} (minpolyIdentity : AlgebraicNumbersMatrixIntermediate e W c ε θ)
     {a b : ZmultiplesCarrier (Fin h)} (l : a - b ∈ submoduleInProof_19 _) : IdealIndRenameBindData (subIffIdeal 4 ε θ a) (subIffIdeal 4 ε θ b) := by
-  obtain ⟨-, T, _, x, τ, ρ, p⟩ := pts h e W c ε θ minpolyIdentity
+  obtain ⟨-, T, _, x, τ, ρ, p⟩ := argumentInProof_498 h e W c ε θ minpolyIdentity
   obtain ⟨-, q, -⟩ := canonicalHeights_24 h e W c ε θ minpolyIdentity T x τ ρ p
   have t : τ a = τ b := sub_eq_zero.1 ((map_sub τ a b).symm.trans (p.inj (((p.tor _).trans
     ((QuotientAddGroup.eq_zero_iff _).2 (addSubgroupIffSubmodule.2 l))).trans (map_zero ρ).symm)))
@@ -74,7 +74,7 @@ theorem mapsToIdentity (pts : FamIsAlgClosedCondition) (canonicalHeights_24 : Ra
 end CanonicalHeights.P.FramePlaceDimDimData
 
 open AlgebraicNumberSetting ComplexTori.T ThetaCharacteristics.K ChartsAndUniformization subgroupInProof_3 ThetaConstants ThetaConstants.repEqZero CanonicalHeights.P.FramePlaceDimDimData in
-theorem CanonicalHeights.P.distIdentity_6 (pts : CanonicalHeights.FamIsAlgClosedCondition) (canonicalHeights_24 : CanonicalHeights.RangeAddSubmonoidCondition) (canonicalHeights_16 : CanonicalHeights.SubringSubmoduleCondition_4) : CanonicalHeights.IsAlgClosedCharZeroCondition_4 := by
+theorem CanonicalHeights.P.distIdentity_6 (argumentInProof_498 : CanonicalHeights.FamIsAlgClosedCondition) (canonicalHeights_24 : CanonicalHeights.RangeAddSubmonoidCondition) (canonicalHeights_16 : CanonicalHeights.SubringSubmoduleCondition_4) : CanonicalHeights.IsAlgClosedCharZeroCondition_4 := by
   intro K _ A m c s ψ hψ γ a a' r
   have analyticAtInProof : (s.l : ℚ) ≠ 0 := Nat.cast_ne_zero.2 s.un.iso.ne
   obtain ⟨b, rfl⟩ : ∃ b, a = s.l • b := ⟨(s.l : ℚ)⁻¹ • a, by rw [← Nat.cast_smul_eq_nsmul ℚ, smul_inv_smul₀ analyticAtInProof]⟩
@@ -84,7 +84,7 @@ theorem CanonicalHeights.P.distIdentity_6 (pts : CanonicalHeights.FamIsAlgClosed
   have k2Impl : N • ψ (s.l • b) ∈ submoduleInProof_19 _ := map_nsmul ψ N _ ▸ hψ.2 _ ((map_nsmul _ _ _).trans z)
   obtain ⟨U, u1, primrecGtUnpair, wittVector⟩ := s.law γ N inlInr_2
   rw [(canonicalHeights_16 _ _ _ _ _ _ s.minpolyIdentity s.k fun t n n0 => (s.law t n n0).imp fun _ q => ⟨q.1, q.2.1, trivial⟩).2 γ N U _ inlInr_2 u1 primrecGtUnpair k2Impl]
-  refine mapsToIdentity pts canonicalHeights_24 s.minpolyIdentity ?_
+  refine mapsToIdentity argumentInProof_498 canonicalHeights_24 s.minpolyIdentity ?_
   have k3 : ψ (s.l • b') - U (ψ (s.l • b)) ∈ submoduleInProof_19 _ := s.un.low _ fun i => by
     have q := aevalEqU s.un.factorialBoundIdentity (CanonicalHeights.overSpec s.le γ) (fun P p => s.fix γ P (by rw [show 8 = 4 * 2 from rfl, mul_nsmul, p, smul_zero]))
       ⟨s.l • (s.φ i ∘ₗ ψ), nsmul_mem ((subalgebraEndIff s.X.minpolyIdentity.sg).2 (linearMapCompApply hψ.1 (s.un.iso.lin i))) _⟩ (fun x p => s.un.up _ (hψ.2 x p) i) r'

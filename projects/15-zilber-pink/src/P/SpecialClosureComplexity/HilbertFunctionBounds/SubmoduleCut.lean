@@ -16,9 +16,9 @@ theorem submoduleCondition_32 (hO : SpecialClosureComplexity.ValuationSubringCon
   have fx : ∀ (F : snocLast) [FiniteDimensional ℚ F] z, (∀ σ : valuationSubringArithmeticAction, ValuationAlgebraMapCondition F σ (.refl ℂ) → σ z = z) → z ∈ F := fun _ _ _ => TendstoImplicitFunctionOfProdTheory.zMemF
   obtain ⟨q₀, _, q0, hC⟩ : ∃ q ≤ PureShimuraBounds.A 4 R₀, PureShimuraBounds.ValInvImpTheory.valuationLePow (fun h : SpecialClosureComplexity.SubmoduleSpanCondition_20 => h D.n) q := ⟨_, by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity, hC D.n⟩
   obtain ⟨⟨continuousGtFderiv, _, hD⟩, cBImpl, linearIndependentInProof_56, hB⟩ := hf ((D.n + q₀ + 1) ^ (D.n + q₀ + 1)) (by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity)
-  replace factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30 := le_trans factorialBoundIdentity hLe_70
-  refine ⟨cBImpl, linearIndependentInProof_56, (((gam_2 + 2) * matrixInProof_11 + 2) * continuousGtFderiv + 2) * cBImpl + ((gam_2 + 2) * matrixInProof_11 + (((gam_2 + 2) * matrixInProof_11 + 2) * continuousGtFderiv + 2) * cBImpl) + 1, by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity, fun y U B am totalDegreeIffEval valuationBound => ?_⟩
-  obtain ⟨x, 𝔱, δ, tr, le⟩ := hT y U B am totalDegreeIffEval valuationBound
+  replace factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30 := le_trans factorialBoundIdentity hLe_70
+  refine ⟨cBImpl, linearIndependentInProof_56, (((gam_2 + 2) * matrixInProof_11 + 2) * continuousGtFderiv + 2) * cBImpl + ((gam_2 + 2) * matrixInProof_11 + (((gam_2 + 2) * matrixInProof_11 + 2) * continuousGtFderiv + 2) * cBImpl) + 1, by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity, fun y U B am argumentInProof_518 valuationBound => ?_⟩
+  obtain ⟨x, 𝔱, δ, tr, le⟩ := hT y U B am argumentInProof_518 valuationBound
   obtain ⟨R, q, hq, rtImpl, dg, submoduleInProof_2⟩ := hR _ _ _ _ _ _ _ tr
   obtain ⟨P0, r1, r2⟩ := powNeRootSet (minpoly.ne_zero_of_finite ℚ δ) q0 submoduleInProof_2
   obtain ⟨M, mulBoundInProof_3⟩ : ∃ M : snocLast, M = .adjoin ℚ ((minpoly ℚ δ * (X ^ q₀ - C 1)).rootSet ℂ) := ⟨_, rfl⟩
@@ -57,7 +57,7 @@ theorem submoduleCondition_32 (hO : SpecialClosureComplexity.ValuationSubringCon
       rw [← e4 σ.symm fun z m => σ.symm_apply_eq.2 (g z m).symm, ofRealIdentity_4, existsPolyLie, mulIdentity_123 D (aevalGtEval σ hε) hε, e4 σ g,
         e4 σ.symm fun z m => σ.symm_apply_eq.2 (g z m).symm]) a) c) (e4 _ reflSymmApplyEq)
     (fun z => (R.continuousLinearMapProj i).1 (by rw [← e1, z, zero_mulVec])) hε fun ω c => (mulIdentity_511 R (fun s _ => c s) i).2.imp (e3Impl ω c)
-  have valuationSubringValuation {A : FlipCondition D.n ℂ} {u : Fin R.m → ℤ} (p : ∀ s ∈ integralBound 𝔱, A *ᵥ s = s) (h : ∀ j, A *ᵥ R.z j = ζ ^ u j • R.z j) : MatrixCastCondition q A := fun a c => by
+  have argumentInProof_521 {A : FlipCondition D.n ℂ} {u : Fin R.m → ℤ} (p : ∀ s ∈ integralBound 𝔱, A *ᵥ s = s) (h : ∀ j, A *ᵥ R.z j = ζ ^ u j • R.z j) : MatrixCastCondition q A := fun a c => by
     rw [aEqSum_2 R p h, smul_add]
     refine IsIntegral.add ((isIntegral_natCast q).mul ?_) (sumMembership_40 (fun j _ a c => ?_) a c)
     · rw [one_apply]; split_ifs; exacts [isIntegral_one, isIntegral_zero]
@@ -88,8 +88,8 @@ theorem submoduleCondition_32 (hO : SpecialClosureComplexity.ValuationSubringCon
     have rc {k l} (C : Matrix (Fin k) (Fin l) ℚ) (w) : Complex.ofRealHom ∘ aevalIff_2 C w = matrixInProof_8 C *ᵥ (Complex.ofRealHom ∘ w) :=
       (valuationStrictBound _ _ _).trans (congrArg (· *ᵥ _) (Matrix.ext fun _ _ => Complex.ofReal_ratCast _))
     have mLeN := b.toAffinePoint.2.2.1.2.2.2.1 y am.1
-    refine ⟨A, ⟨(((hA D₁).1 A u.1).2.1.1 (((hA D₁).1 A u.1).2.2 ⟨_, mLeN, ?_⟩)).2.2, mulEqA_2 b u rtImpl.pt.2.1 (valuationSubringValuation t1 t2)
-      (valuationSubringValuation (u := fun k => -(ν ⬝ᵥ (R.A · k))) (fun s m => aIdentity_7.1 (inv_mem (aIdentity_7.2 (t1 s m)))) fun k => ?_)⟩,
+    refine ⟨A, ⟨(((hA D₁).1 A u.1).2.1.1 (((hA D₁).1 A u.1).2.2 ⟨_, mLeN, ?_⟩)).2.2, mulEqA_2 b u rtImpl.pt.2.1 (argumentInProof_521 t1 t2)
+      (argumentInProof_521 (u := fun k => -(ν ⬝ᵥ (R.A · k))) (fun s m => aIdentity_7.1 (inv_mem (aIdentity_7.2 (t1 s m)))) fun k => ?_)⟩,
       fun a => ⟨fun m => subMemSubmodule_2 (Rat.castHom ℂ) (by rw [valuationStrictBound, valuationStrictBound]; exact fU _ (castHomIff.2 m)), fun e => or_iff_not_imp_right.2 fun n => ?_⟩⟩
     · rwa [subMemSubmodule_2 Complex.ofRealHom (x := aevalIff_2 A.1 (aevalIff_2 _ y)) (y := aevalIff_2 _ y) (by
         rw [rc, rc]
@@ -129,17 +129,17 @@ open PureShimura.AutomorphicForms.P (arithmeticActionIdentity arithmeticActionEq
 open PureShimura.H (valuationStrictBound)
 open W (aevalIff_2)
 open SiegelModularVarieties.F (isHomogeneousIdentity)
-theorem submoduleCut (cn : AutomorphicForms.BasisAevalIdentityCondition) (ch : MonodromyFramework.BasisDifferentiableCondition) (boundedDegreePolynomial : SubringBaseCondition) (al : CharZeroFamCondition) (k3 : SiegelModularVarieties.F.subgroupInProof_7) (p2 : SiegelModularVarieties.F.BinaryPolynomialImpl) (re : SubmoduleSubMembershipCondition) (elimInProof_5 : CutOutInWeightRowCondition) (S : EvenAevalIdentityValuationData) :
+theorem submoduleCut (cn : AutomorphicForms.BasisAevalIdentityCondition) (ch : MonodromyFramework.BasisDifferentiableCondition) (boundedDegreePolynomial : SubringBaseCondition) (al : CharZeroFamCondition) (k3 : SiegelModularVarieties.F.subgroupInProof_7) (p2 : SiegelModularVarieties.F.GenericPointDimEqTrdeg) (re : SubmoduleSubMembershipCondition) (elimInProof_5 : CutOutInWeightRowCondition) (S : EvenAevalIdentityValuationData) :
     PureShimuraBounds.NumberFieldFullCondition.subalgebraInProof_28 S := by
   rintro D n submoduleInProof_30 cr factorialBoundIdentity submoduleInProof_703 _ ⟨c₁, _, ta⟩ ⟨c₂, _, r, z, polynomialMvPolynomial⟩
   have siImpl : W.IsStarProjectionCondition D := let ⟨_, _, _, _, _, _, _, _, d⟩ := cr; d.cut.existsMvPolynomialIdeal.1
-  obtain ⟨w₀, E₀, -⟩ := (polynomialMvPolynomial D 1 ((isKillingDistinct D.L ℤ).det.natAbs + 3) 3 siImpl (by omega) ⟨⟨1, one_pos, by omega, fun i j => by
+  obtain ⟨w₀, E₀, -⟩ := (polynomialMvPolynomial D 1 ((killingMatrix D.L ℤ).det.natAbs + 3) 3 siImpl (by omega) ⟨⟨1, one_pos, by omega, fun i j => by
     rw [one_apply]; split_ifs <;> rfl⟩, rank_one.trans (Fintype.card_fin _), fun x => by simp, fun y m => Set.mem_of_eq_of_mem (nIdentity_2 y) m, by
     push_cast; omega, fun v _ => Submodule.subset_span ⟨1, v, fun _ => by simp, by simp⟩⟩ three_pos dvd_rfl (by omega)).1
-  have hDetEqBy_3 : ((isKillingDistinct D.L ℤ).det.natAbs + 3 + 2) ^ c₂ ≤ PureShimuraBounds.A 9 submoduleInProof_30 := by
+  have hDetEqBy_3 : ((killingMatrix D.L ℤ).det.natAbs + 3 + 2) ^ c₂ ≤ PureShimuraBounds.A 9 submoduleInProof_30 := by
     have := PureShimuraBounds.ValInvImpTheory.detBound_2 factorialBoundIdentity submoduleInProof_703
     exact by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity
-  generalize ((isKillingDistinct D.L ℤ).det.natAbs + 3 + 2) ^ c₂ = Δ at E₀ hDetEqBy_3
+  generalize ((killingMatrix D.L ℤ).det.natAbs + 3 + 2) ^ c₂ = Δ at E₀ hDetEqBy_3
   refine ⟨Δ + (3 + c₁ * 2) * D.n ^ 2 + (2 * n * w₀ + (c₁ + 3) * c₂) * W.existsFderivContDiff D ^ 2, by
     have := (le_self_add.trans E₀.pos.2.2.2.2).trans hDetEqBy_3
     have := submoduleInProof_703.1
@@ -185,7 +185,7 @@ theorem submoduleCut (cn : AutomorphicForms.BasisAevalIdentityCondition) (ch : M
   rw [show fixedFieldMemIcc (D.subMembership M) (D.submoduleSubmodule ⊤ D.y₀) = D.X from Set.Subset.antisymm (by rintro _ ⟨γ, g, y, n, rfl⟩; exact addSubgroupMembership g n.1)
     fun y n => xMembership ⟨n, L.yMemSubmodule⟩] at t1 t2
   replace t2 : SiegelModularVarieties.F.dim D.X (isHomogeneousIdentity θ) D.X = W.existsFderivContDiff D := by rw [t2, Dt.minpolyIdentity, inf_eq_right.2 fun _ _ => L.yMemSubmodule]; rfl
-  obtain ⟨-, -, -, finsuppStrictBound, wd⟩ := E.pos
+  obtain ⟨-, -, -, argumentInProof_399, wd⟩ := E.pos
   refine fun k => sumDistinctLtSuccOfLe (elimInProof_5 _ _ _ θ 𝒯 _ K G _ _ (e * (w + w)) w₀ (Δ * M ^ D.n ^ 2) _ t1 (fun k f a => by_contra fun n => ?_)
     (Set.image_subset_iff.2 fun f q => re _ (subMembershipLePow M3Impl) _ (subMembershipLePow M3Impl) (ex M M0 M3Impl) _ f (u q)) (by positivity) E₀.pos.2.2.2.1
     (fun y n => ?_) k) (baseSubMembershipSubset (subMembershipLePow ⟨_, hM.trans (mul_comm _ _)⟩)) (fun x m => ⟨_, ⟨(A _ _ (L.submoduleSpanInduction a)).2,

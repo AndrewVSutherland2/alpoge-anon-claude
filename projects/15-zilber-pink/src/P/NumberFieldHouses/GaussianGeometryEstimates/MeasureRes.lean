@@ -32,19 +32,19 @@ end SupportMonomialBelowCondition
 
 open SupportMonomialBelowCondition in
 theorem primesCastNonneg (l1 : PrimesSupportMonomialCondition_4) : SupportMonomialBelowCondition := by
-  intro A y z R _ xEqZero subringInProof_8 hy hz
-  have hPrimesIdentity_3 := fun (P : Nat.Primes) (s : Finset (A.idealMvPowerSeries →+* WittVectorSubfieldCarrier P)) => l1 A y z R P s xEqZero subringInProof_8 hy hz
+  intro A y z R _ argumentInProof_444 subringInProof_8 hy hz
+  have hPrimesIdentity_3 := fun (P : Nat.Primes) (s : Finset (A.idealMvPowerSeries →+* WittVectorSubfieldCarrier P)) => l1 A y z R P s argumentInProof_444 subringInProof_8 hy hz
   have hR : (0 : ℝ) ≤ R := Nat.cast_nonneg R
   refine ⟨⟨fun P => sq_nonneg _, fun P s => ?_⟩, ⟨fun P => sub_nonneg.2 (A.matrixBound_4 P y z), fun P s => ?_⟩⟩
   · calc ∑ τ ∈ s, dist (A.resInProof ⟨P, τ⟩ (y ⊞₂ z)) (A.resInProof ⟨P, τ⟩ y ⊞₂ A.resInProof ⟨P, τ⟩ z) ^ 2
         ≤ ∑ τ ∈ s, 4 * R * measureRes A ⟨P, τ⟩ y z := Finset.sum_le_sum fun τ _ => (distLeMeasureRes A ⟨P, τ⟩ hy hz).1
       _ = 4 * R * ∑ τ ∈ s, measureRes A ⟨P, τ⟩ y z := (Finset.mul_sum _ _ _).symm
-      _ ≤ 4 * R * (A.dim * (2 * A.B.scalarColumnImage P y z)) := mul_le_mul_of_nonneg_left (hPrimesIdentity_3 P s) (by positivity)
-      _ = A.dim * (8 * R * A.B.scalarColumnImage P y z) := by ring
+      _ ≤ 4 * R * (A.dim * (2 * A.B.localBoxSumDefect P y z)) := mul_le_mul_of_nonneg_left (hPrimesIdentity_3 P s) (by positivity)
+      _ = A.dim * (8 * R * A.B.localBoxSumDefect P y z) := by ring
   · calc ∑ τ ∈ s, (conePairing (A.resInProof ⟨P, τ⟩ y) (A.resInProof ⟨P, τ⟩ z) - conePairing y z)
         ≤ ∑ τ ∈ s, 2 * R * measureRes A ⟨P, τ⟩ y z := Finset.sum_le_sum fun τ _ => (distLeMeasureRes A ⟨P, τ⟩ hy hz).2
       _ = 2 * R * ∑ τ ∈ s, measureRes A ⟨P, τ⟩ y z := (Finset.mul_sum _ _ _).symm
-      _ ≤ 2 * R * (A.dim * (2 * A.B.scalarColumnImage P y z)) := mul_le_mul_of_nonneg_left (hPrimesIdentity_3 P s) (by positivity)
-      _ = A.dim * (4 * R * A.B.scalarColumnImage P y z) := by ring
+      _ ≤ 2 * R * (A.dim * (2 * A.B.localBoxSumDefect P y z)) := mul_le_mul_of_nonneg_left (hPrimesIdentity_3 P s) (by positivity)
+      _ = A.dim * (4 * R * A.B.localBoxSumDefect P y z) := by ring
 
 end Arithmetic.AllDegreesForm.GaussianGeometryEstimates.Box

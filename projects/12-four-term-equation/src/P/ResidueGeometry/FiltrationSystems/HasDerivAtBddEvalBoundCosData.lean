@@ -73,7 +73,7 @@ section Sum
 variable {Ω : Type*} [MeasurableSpace Ω] {ν : Measure Ω} [IsFiniteMeasure ν] {f f' : ℝ → ℝ} {L : ℝ}
 
 theorem HasDerivAtBddEvalBoundCosData.depBound_2 (h : HasDerivAtBddEvalBoundCosData f f' L) {X V : Ω → ℝ} (hX : MeasureMeasurableIntIsFiniteData ν X) (hV : Measurable V) {c : ℝ} (hc : 0 ≤ c)
-    (comapSubmodule_5 : ∫ ω, X ω * f (V ω) ∂ν = 0) (var : ∫ ω, X ω ^ 2 * f' (V ω) ∂ν = c * ∫ ω, f' (V ω) ∂ν) :
+    (argumentInProof_176 : ∫ ω, X ω * f (V ω) ∂ν = 0) (var : ∫ ω, X ω ^ 2 * f' (V ω) ∂ν = c * ∫ ω, f' (V ω) ∂ν) :
     |∫ ω, X ω * f (V ω + X ω) ∂ν - c * ∫ ω, f' (V ω + X ω) ∂ν| ≤ L * (∫ ω, |X ω| ^ 3 ∂ν + c * ∫ ω, |X ω| ∂ν) := by
   have hU : Measurable fun ω => V ω + X ω := hV.add hX.measurableGtENNReal
   have i₁ := h.bdd.integrableGtGaussianReal hX.integrableInProof hU
@@ -85,7 +85,7 @@ theorem HasDerivAtBddEvalBoundCosData.depBound_2 (h : HasDerivAtBddEvalBoundCosD
   have split : ∫ ω, X ω * f (V ω + X ω) ∂ν - c * ∫ ω, f' (V ω + X ω) ∂ν =
       ∫ ω, (X ω * f (V ω + X ω) - X ω * f (V ω) - X ω ^ 2 * f' (V ω)) + (c * f' (V ω) - c * f' (V ω + X ω)) ∂ν := by
     rw [integral_add (((i₁.sub' i₂)).sub' i₃) (i₅.sub' i₄), integral_sub (i₁.sub' i₂) i₃,
-      integral_sub i₁ i₂, integral_sub i₅ i₄, comapSubmodule_5, var, integral_const_mul, integral_const_mul]
+      integral_sub i₁ i₂, integral_sub i₅ i₄, argumentInProof_176, var, integral_const_mul, integral_const_mul]
     ring
   rw [split, ← integral_const_mul, ← integral_add (hX.int 3) i₆, ← integral_const_mul, ← Real.norm_eq_abs]
   refine norm_integral_le_of_norm_le (((hX.int 3).add i₆).const_mul L) (ae_of_all _ fun ω => ?_)
@@ -99,7 +99,7 @@ theorem HasDerivAtBddEvalBoundCosData.depBound_2 (h : HasDerivAtBddEvalBoundCosD
   ring
 
 theorem HasDerivAtBddEvalBoundCosData.infinitePlaceLeLogHeight (h : HasDerivAtBddEvalBoundCosData f f' L) {J : Type*} [Fintype J] {X : J → Ω → ℝ} (hX : ∀ j, MeasureMeasurableIntIsFiniteData ν (X j))
-    {c : J → ℝ} (hc : ∀ j, 0 ≤ c j) (comapSubmodule_5 : ∀ j, ∫ ω, X j ω * f (∑ i, X i ω - X j ω) ∂ν = 0)
+    {c : J → ℝ} (hc : ∀ j, 0 ≤ c j) (argumentInProof_176 : ∀ j, ∫ ω, X j ω * f (∑ i, X i ω - X j ω) ∂ν = 0)
     (var : ∀ j, ∫ ω, X j ω ^ 2 * f' (∑ i, X i ω - X j ω) ∂ν = c j * ∫ ω, f' (∑ i, X i ω - X j ω) ∂ν) :
     |∫ ω, (∑ i, X i ω) * f (∑ i, X i ω) ∂ν - (∑ j, c j) * ∫ ω, f' (∑ i, X i ω) ∂ν| ≤
       L * ∑ j, (∫ ω, |X j ω| ^ 3 ∂ν + c j * ∫ ω, |X j ω| ∂ν) := by
@@ -109,7 +109,7 @@ theorem HasDerivAtBddEvalBoundCosData.infinitePlaceLeLogHeight (h : HasDerivAtBd
     simp only [Finset.sum_mul]
   rw [split, Finset.sum_mul, ← Finset.sum_sub_distrib, Finset.mul_sum]
   refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun j _ => ?_)
-  simpa only [sub_add_cancel] using h.depBound_2 (hX j) (hU.intermediateFieldGt (hX j)).measurableGtENNReal (hc j) (comapSubmodule_5 j) (var j)
+  simpa only [sub_add_cancel] using h.depBound_2 (hX j) (hU.intermediateFieldGt (hX j)).measurableGtENNReal (hc j) (argumentInProof_176 j) (var j)
 end Sum
 
 section Char

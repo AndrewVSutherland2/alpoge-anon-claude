@@ -56,7 +56,7 @@ theorem logBound_445 {k : ℕ} (hk : 1 ≤ k) {c setoidSmul : ℕ} {C R₀ t s �
     linarith only [hC, mvPolynomialInProof_12, hBernoulliEqBernoulli'EqZeroOfOdd, hPowEqLeTrans_12]
   · have hMulIdentity_96 : (1 : ℝ) ≤ 2 * a * H := by nlinarith
     have hEquivPermEqPow_3 : (1 : ℝ) ≤ k * (2 * R₀) := by nlinarith
-    have differentiableOnEqExp : Real.log (2 * a * H * k * (2 * R₀)) = Real.log (2 * a * H) + Real.log (k * (2 * R₀)) := by
+    have argumentInProof_397 : Real.log (2 * a * H * k * (2 * R₀)) = Real.log (2 * a * H) + Real.log (k * (2 * R₀)) := by
       rw [show (2 : ℝ) * a * H * k * (2 * R₀) = (2 * a * H) * (k * (2 * R₀)) by ring,
         Real.log_mul (ne_of_gt (by linarith)) (ne_of_gt (by linarith))]
     have hLogIdentity_3 : Real.log 2 ≤ 1 := by
@@ -81,20 +81,20 @@ theorem logBound_445 {k : ℕ} (hk : 1 ≤ k) {c setoidSmul : ℕ} {C R₀ t s �
         norm_num
       have e3Impl : Real.log s ≤ s - 1 := Real.log_le_sub_one_of_pos (by linarith)
       linarith
-    have hAlgebraMapNeZero : 0 ≤ Real.log (2 * a * H) + Real.log (k * (2 * R₀)) := by
+    have argumentInProof_405 : 0 ≤ Real.log (2 * a * H) + Real.log (k * (2 * R₀)) := by
       have := Real.log_nonneg hMulIdentity_96
       have := Real.log_nonneg hEquivPermEqPow_3
       linarith
     have hc1 : 0 ≤ (k : ℝ) ^ 2 * (2 * (207 *  Θ ^ 2 * Real.sqrt M * t)) := by positivity
     have hy0 : 0 ≤ (k : ℝ) ^ 2 * (2 * R₀) *   Real.log (2 * a * H * k * (2 * R₀)) := by
-      rw [differentiableOnEqExp]
-      exact mul_nonneg (by positivity) hAlgebraMapNeZero
+      rw [argumentInProof_397]
+      exact mul_nonneg (by positivity) argumentInProof_405
     have hy : (k : ℝ) ^ 2 * (2 * R₀) * Real.log (2 * a * H * k * (2 * R₀)) ≤
         k ^ 2 * (2 * (207 * Θ ^ 2 * Real.sqrt M * t)) * (3 * Θ + 4 * s) := by
-      rw [differentiableOnEqExp]
+      rw [argumentInProof_397]
       have i1Impl : Real.log (2 * a * H) + Real.log (k * (2 * R₀)) ≤ 3 * Θ + 4 * s := by linarith
       have i2Impl := mul_le_mul (mul_le_mul_of_nonneg_left
-        (show 2 * R₀ ≤ 2 * (207 * Θ ^ 2 * Real.sqrt M * t) by linarith) (sq_nonneg (k : ℝ))) i1Impl hAlgebraMapNeZero hc1
+        (show 2 * R₀ ≤ 2 * (207 * Θ ^ 2 * Real.sqrt M * t) by linarith) (sq_nonneg (k : ℝ))) i1Impl argumentInProof_405 hc1
       linarith
     have hC := mul_le_mul hCLeSetoidSmul hy hy0 hSetoidSmulEqPowNonneg
     have i3Impl : 3 * Θ + 4 * s ≤ 7 * Θ * s := by nlinarith

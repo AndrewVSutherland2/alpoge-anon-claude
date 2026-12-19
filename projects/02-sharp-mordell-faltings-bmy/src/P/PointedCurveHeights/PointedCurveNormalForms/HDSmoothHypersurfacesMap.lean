@@ -4,8 +4,8 @@ noncomputable section
 
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms
-open Arithmetic.MilnorWood.GenusImpl HahnSeries
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms
+open Arithmetic.MilnorWood.PointedCurveNormalForms HahnSeries
 
 variable {R : Type} [CommRing R]
 
@@ -138,4 +138,4 @@ theorem hDSmoothHypersurfacesMap : PolynomialAevalCondition := by
       _ = Ψ (single (-(a : ℤ)) 1) := by rw [hw, one_mul]
   exact ⟨Ψ.symm, ⟨hΦ, hSingleIdentity⟩, fun Φ₂ ⟨h₂, ofPowerSeriesInProof_11⟩ => uniq _ _ hΦ hSingleIdentity h₂ ofPowerSeriesInProof_11⟩
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms

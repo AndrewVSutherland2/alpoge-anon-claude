@@ -20,7 +20,7 @@ theorem drop (sp : Spec) : IsAlgebraicCondition := by
       | mul x y _ _ s t => exact (map_mul j x y).symm ▸ mul_mem s t
     · rintro _ (⟨i, rfl⟩ | ⟨i, rfl⟩)
       exacts [Subring.subset_closure (.inl ⟨i, (li.1 _).symm⟩), Subring.subset_closure (.inr ⟨i, rfl⟩)]
-  have totalDegreeIffEval : ∀ q (τ : Fin q → Ω), AdjoinRangeCondition_4 n R' τ → ∃ (B : Subalgebra E Ω) (t : Fin q → B), Algebra.FiniteType E B ∧
+  have argumentInProof_518 : ∀ q (τ : Fin q → Ω), AdjoinRangeCondition_4 n R' τ → ∃ (B : Subalgebra E Ω) (t : Fin q → B), Algebra.FiniteType E B ∧
       (∀ a, t a = τ a) ∧ ∀ σ : B →ₐ[E] E, AdjoinRangeCondition_4 n R (σ ∘ t) := fun q τ ⟨m, w, η, a, b⟩ => by
     choose d c c0 c1 using fun i => (isAlgebraicIffElim _ _ _).1 (b i)
     let x : Fin m ⊕ Fin n ⊕ Fin m → R' := Sum.elim w (Sum.elim η fun i => (aeval (Sum.elim (algebraMap Ω R' ∘ τ) η) (c i (d i)))⁻¹)
@@ -39,10 +39,10 @@ theorem drop (sp : Spec) : IsAlgebraicCondition := by
       simp only [eval₂_sum, eval₂_mul, eval₂_pow, eval₂_X, e] at this
       exact this (c1 i)
   refine ⟨⟨fun l q τ h => ?_, fun l q τ h => l q _ (up q τ h)⟩, fun τ l h a => by_contra fun tr => ?_⟩
-  · obtain ⟨B, t, _, -, k⟩ := totalDegreeIffEval q τ h
+  · obtain ⟨B, t, _, -, k⟩ := argumentInProof_518 q τ h
     obtain ⟨σ, -⟩ := mvPolynomialEqAeval (E := E) (B := B) bot_ne_top
     exact l q _ (k σ)
-  · obtain ⟨B, t, _, e, k⟩ := totalDegreeIffEval p τ h
+  · obtain ⟨B, t, _, e, k⟩ := argumentInProof_518 p τ h
     obtain ⟨c, σ, hc⟩ := cIdentity_33 (E := E) (t := t a) fun z => tr (e a ▸ z.algHom B.val)
     obtain ⟨m, w, η, g, b⟩ := k σ
     obtain ⟨p, rfl⟩ := Nat.exists_eq_succ_of_ne_zero a.pos.ne'
@@ -53,7 +53,7 @@ theorem drop (sp : Spec) : IsAlgebraicCondition := by
       · exact Subring.subset_closure (.inl ⟨i, rfl⟩)
     · exact Subring.subset_closure (.inr m)
 
-theorem sizeBound (totalDegreeIffEval : UniformBounds.SubringContainsSpecialLinear_2) : CharZeroTrdegCondition_2 := by
+theorem sizeBound (argumentInProof_518 : UniformBounds.SubringContainsSpecialLinear_2) : CharZeroTrdegCondition_2 := by
   rintro n p E Ω R' _ _ _ _ _ _ τ aevalLeMul ⟨m, w, η, a, b⟩
   let _ := ((algebraMap Ω R').comp (algebraMap E Ω)).toAlgebra
   have : IsScalarTower E Ω R' := .of_algebraMap_eq fun _ => rfl
@@ -82,6 +82,6 @@ theorem sizeBound (totalDegreeIffEval : UniformBounds.SubringContainsSpecialLine
   have fg : UniformBounds.IntermediateFieldCharZeroCondition E R := (congrArg IntermediateField.FG g).mp (fg_adjoin_of_finite (Set.finite_range W'))
   have o : adjoin Ω (Set.range R.val) = ⊤ := top_unique (a.ge.trans (adjoin.mono _ _ _ (Set.range_subset_iff.2 fun i =>
     ⟨W' (Fin.castAdd n i), Fin.append_left w η i⟩)))
-  exact ⟨R, inferInstance, inferInstance, R.val.toRingHom, fg, ⟨fun _ => rfl, o, t⟩, ⟨_, W', _, g, d⟩, totalDegreeIffEval E Ω R' R R.val fg ⟨o, t⟩⟩
+  exact ⟨R, inferInstance, inferInstance, R.val.toRingHom, fg, ⟨fun _ => rfl, o, t⟩, ⟨_, W', _, g, d⟩, argumentInProof_518 E Ω R' R R.val fg ⟨o, t⟩⟩
 
 end ProjectiveVarieties.B.S2Impl

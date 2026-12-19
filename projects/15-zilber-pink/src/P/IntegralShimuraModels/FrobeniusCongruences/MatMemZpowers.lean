@@ -7,9 +7,9 @@ set_option maxSynthPendingDepth 3
 noncomputable section
 namespace PureShimura.FrobeniusCongruences
 open Matrix PureShimura.GradedRingModels PureShimura.GradedRingModels.subgroupInProof PureShimura.IntegralExpansions PureShimura.IntegralExpansions.P PureShimura.HeckeFrobenius PureShimura.HeckeFrobenius.Q
-open PureShimura.AdelicGaloisAction.SubmoduleSystem (mulIdentity_7)
+open PureShimura.AdelicGaloisAction.ShimuraDatumOperations (mulIdentity_7)
 open PureShimura.AdelicGaloisAction (isAlgebraicIff expSym_3 isSymmInProof expSym_2 expSym_5 expSym_4 linExpSym)
-open matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv ContainsSpecialLinearImpl algebraicIndependentEqZero)
+open matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv IsAdaptedMaximalAbelian algebraicIndependentEqZero)
 open LieSubmoduleSubmoduleCondition_2 (submoduleInProof_44 modularFormInProof)
 variable {D : Dt} {p M : ℕ} {γ : memPts D.n} {δ β : FlipCondition D.n ℚ}
 
@@ -82,9 +82,9 @@ theorem aevalIdentityAdjoinIff : ValuationSubringPrimeCondition_4 := by
     ← Finset.prod_pow]
   exact qNeAeval (pow_mem (pt.1 _) p) (valuationLtOne_176 fun j => ⟨c'.2.2.1 _, pow_mem (c.2.2.1 _) p, h _⟩)
 theorem finrankBound_12 (epImpl : GaloisActionOnPoints.IsAlgebraicSubringCondition_2) (e2 : GaloisActionOnPoints.OfRealCondition) : CanonicalHeightsSubgroupZMod_3 := by
-  rintro _ _ tendstoGtAtTop_2 factorialBoundIdentity fkImpl traceEqZero pderivGt logLeNatAbs mk rec valuationEqMinpoly S al D c 𝔱 _ T o m factorialBound M0 M3Impl is rfl
+  rintro _ _ tendstoGtAtTop_2 factorialBoundIdentity fkImpl traceEqZero pderivGt argumentInProof_481 mk rec valuationEqMinpoly S al D c 𝔱 _ T o m factorialBound M0 M3Impl is rfl
   obtain ⟨x₀, rfl, r⟩ := (factorialBoundIdentity D _ 3 T o m M0 M3Impl is).1 c (pderivGt D c 𝔱 factorialBound).1
-  obtain ⟨E, ev⟩ := mulIdentity_304 epImpl e2 tendstoGtAtTop_2 factorialBoundIdentity logLeNatAbs mk is
+  obtain ⟨E, ev⟩ := mulIdentity_304 epImpl e2 tendstoGtAtTop_2 factorialBoundIdentity argumentInProof_481 mk is
   refine impValuationSubring (maxGt (maxGt (rec D (S.C D) _ 𝔱 ⟨S⟩ factorialBound).1.2 (valuationEqMinpoly S al D _ 𝔱 3 T o m factorialBound M0 M3Impl is))
     (maxGt (primeImp ev) (aIdentity_5 fkImpl traceEqZero is r (pderivGt D _ 𝔱 factorialBound).1).2)) ?_
   rintro p v hp ⟨⟨rc, etaleLam⟩, ev, fx⟩ δ x y i ty pxImpl z1Impl pt h σ y' u F n N j k
@@ -124,10 +124,10 @@ theorem updateSelfUpdate (S : EvenAevalIdentityValuationData) (al : ∀ S, matri
   classical
   simpa only [Function.update_self] using matrixEqMul_14 (al ⟨Function.update S.C D C⟩) D
 theorem factorialBoundRec (grImpl : FinrankValuationConditionCondition) : SubgroupZModModelCondition := by
-  intro n1 hb rangeLeStar valuationLePow factorialBoundIdentity logLeNatAbs mvPolynomialIff D C M T o m M0 M3Impl is c 𝔱 r factorialBound rec residueEqZero _ den
-  obtain ⟨Δ, -, hNatDegreeEqMul, -⟩ := (logLeNatAbs D C M T o m M0 M3Impl is).1 r M ⊤
+  intro n1 hb rangeLeStar valuationLePow factorialBoundIdentity argumentInProof_481 mvPolynomialIff D C M T o m M0 M3Impl is c 𝔱 r factorialBound rec argumentInProof_503 _ den
+  obtain ⟨Δ, -, hNatDegreeEqMul, -⟩ := (argumentInProof_481 D C M T o m M0 M3Impl is).1 r M ⊤
   refine impValuationSubring (maxGt (maxGt den (maxGt (hb D C M T o m M0 M3Impl is c 𝔱 factorialBound) (rangeLeStar D C M T o m M0 M3Impl is c 𝔱 factorialBound rec))) (primeImp (maxGt_2
-    (maxGt_2 (valuationLePow D C) (mvPolynomialIff D C M T o m M0 M3Impl is)) (maxGt_2 (factorialBoundIdentity D C M T o m M0 M3Impl is).2 (impPrimeGt (primeFactorsCardMem D.n residueEqZero.pos)))))) ?_
+    (maxGt_2 (valuationLePow D C) (mvPolynomialIff D C M T o m M0 M3Impl is)) (maxGt_2 (factorialBoundIdentity D C M T o m M0 M3Impl is).2 (impPrimeGt (primeFactorsCardMem D.n argumentInProof_503.pos)))))) ?_
   rintro p v hp ⟨⟨den, hb, rangeLeStar⟩, ⟨valuationLePow, mvPolynomialIff⟩, factorialBoundIdentity, al⟩ δ x I τ ty pxImpl rtImpl addBound_2
   obtain ⟨s, e⟩ := (o.im.2 (δ • x) x).1 (by rw [o.eqv, pxImpl, submoduleSpanLe factorialBound.1.2.2 ty.2.1])
   obtain ⟨i, n⟩ := m.valueNeZero_12 (δ • x)
@@ -141,17 +141,17 @@ theorem factorialBoundRec (grImpl : FinrankValuationConditionCondition) : Subgro
   obtain ⟨η', h', a⟩ := rangeLeStar δ η x _ ty pxImpl rtImpl q h (((k η h η (Subgroup.mem_zpowers η)).1.2 x).2 addBound_2.1)
   exact ⟨η', k η h, k η' h', a⟩
 theorem submoduleEqM : SubgroupZModModelCondition_2 := by
-  rintro subtypeEqIdeal ijImpl ub fg hb st xEqZero fkImpl valuationLePow factorialBoundIdentity fx pderivGt logLeNatAbs mvPolynomialIff rec totalDegreeIffEval - S al D c 𝔱 _ T o m factorialBound M0 M3Impl is rfl
+  rintro subtypeEqIdeal ijImpl ub fg hb st argumentInProof_444 fkImpl valuationLePow factorialBoundIdentity fx pderivGt argumentInProof_481 mvPolynomialIff rec argumentInProof_518 - S al D c 𝔱 _ T o m factorialBound M0 M3Impl is rfl
   obtain ⟨x, i, rfl, rtImpl, z⟩ : ∃ x i, o.pr x = c ∧ m.RationalPointInProof AlgebraicNumbersImpl x ∧ T.ev x (m.z i) = 1 := by
     obtain ⟨x, a, b⟩ := (factorialBoundIdentity D _ 3 T o m M0 M3Impl is).1 c (pderivGt D c 𝔱 factorialBound).1
     obtain ⟨i, n⟩ := m.valueNeZero_12 x
     exact ⟨Units.mk0 _ (inv_ne_zero n) • x, i, (secAdjoinIffEq _ x).trans a, fun l => (AlgebraicNumbersMatrixIntermediate.renameEqAeval _ x l).symm ▸ mul_mem (inv_mem (b i)) (b l),
       (AlgebraicNumbersMatrixIntermediate.renameEqAeval _ x i).trans (inv_mul_cancel₀ n)⟩
-  obtain ⟨r, -, residueEqZero, addBound, den⟩ := fx.2 _ (totalDegreeIffEval S al D _ 𝔱 3 T o m factorialBound M0 M3Impl is) 3 M0
-  obtain ⟨Δ, -, hNatDegreeEqMul, -⟩ := (logLeNatAbs D _ 3 T o m M0 M3Impl is).1 r 3 ⊤
-  refine impValuationSubring (maxGt (maxGt (maxGt den (valuationLePow D _ 3 T o m M0 M3Impl is _ 𝔱 r factorialBound (rec D _ _ 𝔱 ⟨S⟩ factorialBound) residueEqZero addBound den))
+  obtain ⟨r, -, argumentInProof_503, addBound, den⟩ := fx.2 _ (argumentInProof_518 S al D _ 𝔱 3 T o m factorialBound M0 M3Impl is) 3 M0
+  obtain ⟨Δ, -, hNatDegreeEqMul, -⟩ := (argumentInProof_481 D _ 3 T o m M0 M3Impl is).1 r 3 ⊤
+  refine impValuationSubring (maxGt (maxGt (maxGt den (valuationLePow D _ 3 T o m M0 M3Impl is _ 𝔱 r factorialBound (rec D _ _ 𝔱 ⟨S⟩ factorialBound) argumentInProof_503 addBound den))
     (maxGt (hb D _ 3 T o m M0 M3Impl is _ 𝔱 factorialBound) (maxGt (st D (S.C D) _ 𝔱 factorialBound) (fkImpl S al D _ 𝔱 3 T o m factorialBound M0 M3Impl is rfl)))) (primeImp (maxGt_2
-    (maxGt_2 (matrixEqMul_14 al D) (mvPolynomialIff D _ 3 T o m M0 M3Impl is)) (maxGt_2 (factorialBoundIdentity D _ 3 T o m M0 M3Impl is).2 (maxGt_2 (impPrimeGt (primeFactorsCardMem D.n residueEqZero.pos))
+    (maxGt_2 (matrixEqMul_14 al D) (mvPolynomialIff D _ 3 T o m M0 M3Impl is)) (maxGt_2 (factorialBoundIdentity D _ 3 T o m M0 M3Impl is).2 (maxGt_2 (impPrimeGt (primeFactorsCardMem D.n argumentInProof_503.pos))
       (impPrimeGt ((subtypeEqIdeal T m m).2 x rtImpl))))))) ?_
   rintro p v hp ⟨⟨⟨den, colIdentity⟩, hb, st, fkImpl⟩, ⟨valuationLePow, mvPolynomialIff⟩, factorialBoundIdentity, al, pt⟩ δ ty
   obtain ⟨I, τ, addBound_2⟩ := (ijImpl T m v.V p factorialBoundIdentity.1 x).1 pt
@@ -169,10 +169,10 @@ theorem submoduleEqM : SubgroupZModModelCondition_2 := by
   rw [← secAdjoinIffEq t y] at un ⊢
   obtain ⟨g, a, b, d⟩ := h3 _ pyImpl ((f2 _ pyImpl).1 un)
   obtain ⟨γ, q, e⟩ := (subMembershipIff_3 is).1 a
-  replace xEqZero := fun y' => xEqZero D _ 3 T o m M0 M3Impl is rfl p v _ y' hp pyImpl
-  refine ⟨γ, q, by simpa only [o.eqv (δ * g), map_mul, e] using (xEqZero _).1 b, fun β l u => ?_⟩
+  replace argumentInProof_444 := fun y' => argumentInProof_444 D _ 3 T o m M0 M3Impl is rfl p v _ y' hp pyImpl
+  refine ⟨γ, q, by simpa only [o.eqv (δ * g), map_mul, e] using (argumentInProof_444 _).1 b, fun β l u => ?_⟩
   obtain ⟨β, rfl⟩ := (o.inj.2 β).2 ⟨p, l.1⟩
-  obtain ⟨γ', q', e'⟩ := (subMembershipIff_3 is).1 (d β l ((xEqZero _).2 (by rwa [o.eqv β])))
+  obtain ⟨γ', q', e'⟩ := (subMembershipIff_3 is).1 (d β l ((argumentInProof_444 _).2 (by rwa [o.eqv β])))
   exact ⟨γ', q', ((congrArg₂ (fun a b => a * (o.mat δ * b)) e'.symm e.symm).trans (by rw [← map_mul, ← map_mul, inv_mul_cancel_right])).symm⟩
 
 end PureShimura.FrobeniusCongruences

@@ -235,8 +235,8 @@ theorem idealIdentity_70 (p m : ℕ) (t : Fin m → R) (hp : IsRegular (p : R))
 end
 
 theorem haveIIsRegular : CoprimeSubalgebraConditionCondition := by
-  intro p m R _ t hR rEqZero B _ I hI hpI x τ hτ
-  obtain ⟨f, hf, hft⟩ := rEqZero
+  intro p m R _ t hR argumentInProof_438 B _ I hI hpI x τ hτ
+  obtain ⟨f, hf, hft⟩ := argumentInProof_438
   haveI := hI
   have hp : IsRegular (p : R) := hR.1
   have hle : ∀ n : ℕ, I ^ (n + 1) ≤ I := fun n => Ideal.pow_le_self n.succ_ne_zero

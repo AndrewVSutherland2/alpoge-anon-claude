@@ -55,8 +55,8 @@ end
 variable {D : Dt} {x : MatrixMvPolynomialCondition D.n ℂ}
 theorem rankEqTrace (a : MvPolynomialIdealCondition D.L x) : ((natDegreeNeEval_2 (ad D.L ℂ x)).rank : ℂ) = 2⁻¹ * (ad D.L ℂ x ^ 2).trace := by
   have u := (detNeZero (R := ℂ) D.mem).isUnit
-  have := congrArg (fun M => (M * (isKillingDistinct D.L ℂ)⁻¹).trace) (mulIdentity_13 (L := D.L) x)
-  simp only [mul_nonsing_inv_cancel_right _ _ u, neg_mul, trace_neg, trace_transpose, trace_mul_cycle (isKillingDistinct D.L ℂ), nonsing_inv_mul _ u,
+  have := congrArg (fun M => (M * (killingMatrix D.L ℂ)⁻¹).trace) (mulIdentity_13 (L := D.L) x)
+  simp only [mul_nonsing_inv_cancel_right _ _ u, neg_mul, trace_neg, trace_transpose, trace_mul_cycle (killingMatrix D.L ℂ), nonsing_inv_mul _ u,
     one_mul, self_eq_neg] at this
   rw [← traceEqRank_3 (mulIdentity_73 a), natDegreeNeEval_2, trace_smul, trace_add, this, add_zero, smul_eq_mul]
 
@@ -101,9 +101,9 @@ theorem rep : PrimrecSubringCondition := fun D μ a => by
       rw [← m, ← vecMul_vecMul, z, zero_vecMul,    zero_vecMul, f1] at this
       exact zero_ne_one (this.trans det_one)
     rw [r', ← vecMul_vecMul, ← vecMul_vecMul,      vecMul_vecMul _ B', m, matrixEqTrace_4 e, smul_vecMul, trace_one, Fintype.card_fin]
-  obtain ⟨w, finsuppStrictBound, w1Impl⟩ := spec.1 s
+  obtain ⟨w, argumentInProof_399, w1Impl⟩ := spec.1 s
   obtain ⟨P, P', v, u, e, v1⟩ := mulEqDiagonal_8 c
-  obtain ⟨I, i⟩ := ne_iff.1 (show w ᵥ* B ᵥ* matrixZMod (Fin k) P ≠ 0 from fun z => finsuppStrictBound (by
+  obtain ⟨I, i⟩ := ne_iff.1 (show w ᵥ* B ᵥ* matrixZMod (Fin k) P ≠ 0 from fun z => argumentInProof_399 (by
     rw [← vecMul_one w, ← b1Impl, ← Matrix.mul_one B, ← matrixZModEqOne_6 (mul_eq_one_comm.1 u), ← vecMul_vecMul, ← vecMul_vecMul, ← vecMul_vecMul, z,
       zero_vecMul, zero_vecMul]))
   have k1Impl := congrFun (congrArg (· ᵥ* B ᵥ* matrixZMod (Fin k) P) w1Impl) I

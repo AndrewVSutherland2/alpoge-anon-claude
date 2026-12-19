@@ -60,7 +60,7 @@ theorem spanEqTop {W : Wf AlgebraicClosureCarrier} (red : KillingFormToSubmodule
     (show algebraMap (ValuationSubringOverCondition (W E p)) (ValuationSubringOverCondition (W K p)) ((submoduleInProof_2 (W E p) ∘ z) j) = submoduleInProof_2 (W K p) (algebraMap E K (z j)) from o.boundedDegreeRename_2.2 _), Function.comp_apply]
   ring
 
-theorem aevalDistinct_2 (lim : UniformBounds.SubringCharZeroCondition_2) (rel : UniformBounds.MvPolynomialCardCondition) (subMembership : UniformBounds.SubringSubCondition) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) : UniformBounds.SpanAdjoinCondition := by
+theorem aevalDistinct_2 (lim : UniformBounds.SubringCharZeroCondition_2) (rel : UniformBounds.MvPolynomialCardCondition) (argumentInProof_508 : UniformBounds.SubringSubCondition) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) : UniformBounds.SpanAdjoinCondition := by
   intro k K _ _ _ _ submoduleZMod_8 σ _ _ z D f _ fkImpl m g g0Impl valuationLtOne
   classical
   let _ : Algebra AlgebraicClosureCarrier K := ((algebraMap k K).comp (algebraMap AlgebraicClosureCarrier k)).toAlgebra
@@ -81,7 +81,7 @@ theorem aevalDistinct_2 (lim : UniformBounds.SubringCharZeroCondition_2) (rel : 
     exact isTranscendenceBasisElim prodEvalIdentity f.tb)).1
   have r := (rel AlgebraicClosureCarrier k K _ σ _ D₁ D Function.Embedding.inr f₁ (by rw [z2Impl]; exact f) (Sum.forall.2 ⟨fun i _ => ⟨_, (z1Impl i).symm⟩, fun i n => (n ⟨i, rfl⟩).elim⟩)).2
   obtain ⟨n, ⟨b⟩⟩ : ∃ n, Nonempty (Module.Basis (Fin n) (adjoin k (range z)) K) := ⟨_, ⟨Module.finBasis _ _⟩⟩
-  obtain ⟨d, d0, l, hl⟩ := subMembership k K σ _ z b fun i => f.tb.isAlgebraic_field.isAlgebraic _
+  obtain ⟨d, d0, l, hl⟩ := argumentInProof_508 k K σ _ z b fun i => f.tb.isAlgebraic_field.isAlgebraic _
   obtain ⟨W, red⟩ := UniformBoundedness.RelativeReductionModP.isIntegralIdeal (k := AlgebraicClosureCarrier)
   obtain ⟨M, ptsImage, intermediateFieldInProof_7, -, lm⟩ := lim W red K _ (algebraMap _ K ∘ Z) (l + 1) 1 (span AlgebraicClosureCarrier (range fun q : (τ ⊕ σ → Fin (l + 2)) × Option (Fin n) =>
     (g ^ (Fintype.card σ + 1)) ^ (l + 1) * (∏ i, algebraMap _ K (Z i) ^ (q.1 i).1) * q.2.elim 1 fun i => d * b i)) _ l.succ_pos (fg_span (finite_range _))
@@ -90,9 +90,9 @@ theorem aevalDistinct_2 (lim : UniformBounds.SubringCharZeroCondition_2) (rel : 
     fun α a o => subset_span ⟨(fun i => ⟨α i, Nat.lt_succ_of_le (a i)⟩, o), rfl⟩).ge.trans (span_mono fun x valuationBound => submoduleIff_5.2 fun O o => ?_))
   have o' : KillKillData AlgebraicClosureCarrier O := o.transitionMapImpl
   have h1 := oneBound_2 z O
-  have w : RelativeInequalityAt D₁ O ((Fintype.card σ + 1) * m) (g ^ (Fintype.card σ + 1)) ((ht z O)⁻¹ ^ (Fintype.card σ + 1)) := ((r O o _ _ _).2 (valuationLtOne O o)).pow _
+  have w : BoundedByJacobianPow D₁ O ((Fintype.card σ + 1) * m) (g ^ (Fintype.card σ + 1)) ((ht z O)⁻¹ ^ (Fintype.card σ + 1)) := ((r O o _ _ _).2 (valuationLtOne O o)).pow _
   have hG := (span_le (p := submoduleInProof_104 D₁ ((l + 1) * ((Fintype.card σ + 1) * m)) (ht z O)⁻¹ AlgebraicClosureCarrier o'.2)).2 (range_subset_iff.2 fun q : (τ ⊕ σ → Fin (l + 2)) × Option (Fin n) =>
-    show RelativeInequalityAt D₁ O _ ((g ^ (Fintype.card σ + 1)) ^ (l + 1) * (∏ i, algebraMap _ K (Z i) ^ (q.1 i).1) * q.2.elim 1 fun i => d * b i) _ by
+    show BoundedByJacobianPow D₁ O _ ((g ^ (Fintype.card σ + 1)) ^ (l + 1) * (∏ i, algebraMap _ K (Z i) ^ (q.1 i).1) * q.2.elim 1 fun i => d * b i) _ by
       rw [mul_assoc, mul_comm (_ ^ (l + 1))]
       refine (w.pow (l + 1)).smul ?_
       simp only [map_mul, map_prod, map_pow]
@@ -105,8 +105,8 @@ theorem aevalDistinct_2 (lim : UniformBounds.SubringCharZeroCondition_2) (rel : 
   rw [map_one, one_pow, one_pow, one_mul]
   rcases h1.lt_or_eq with h | h
   · exact .inl ⟨_, inv_lt_one_of_one_lt₀ h, fun y q => hG q⟩
-  refine .inr ⟨fun y q => RelativeInequalityAt.mono (hG q) (inv_le_one_of_one_le₀ h1), fun y q => (span_le (p := submoduleInProof_104 D₁ _ 1 AlgebraicClosureCarrier o'.2)).2 (singleton_subset_iff.2 ?_) q⟩
-  have u : RelativeInequalityAt D O 1 1 1 := ⟨z, fun i => (O.valuation_le_one_iff _).1 ((heightBound z O i).trans h.ge), by
+  refine .inr ⟨fun y q => BoundedByJacobianPow.mono (hG q) (inv_le_one_of_one_le₀ h1), fun y q => (span_le (p := submoduleInProof_104 D₁ _ 1 AlgebraicClosureCarrier o'.2)).2 (singleton_subset_iff.2 ?_) q⟩
+  have u : BoundedByJacobianPow D O 1 1 1 := ⟨z, fun i => (O.valuation_le_one_iff _).1 ((heightBound z O i).trans h.ge), by
     rw [show evalInProof D z = 1 from (congrArg Matrix.det (Matrix.ext fun a c => (f.dual a c).trans Matrix.one_apply.symm)).trans Matrix.det_one]
     simp⟩
   have v := w.mul ((r O o _ _ _).2 u)

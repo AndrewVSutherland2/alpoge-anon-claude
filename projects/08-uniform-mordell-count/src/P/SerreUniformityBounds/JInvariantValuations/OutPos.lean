@@ -44,8 +44,8 @@ theorem outPos : NumberFieldPrimeCondition_29 := by
     IsCyclotomicExtension.adjoin_primitive_root_eq_top hζ
   have hmem := NumberFieldPrimeCondition_29.differentIdealMembership p hpos ζ hpowImpl hadj
   have : Algebra.IsUnramifiedAt (𝓞 F) w.asIdeal := by
-    by_contra isDedekindDomainHeightOneSpectrum_8
-    have hdvd := (dvd_differentIdeal_iff (P := w.asIdeal)).mpr isDedekindDomainHeightOneSpectrum_8
+    by_contra argumentInProof_385
+    have hdvd := (dvd_differentIdeal_iff (P := w.asIdeal)).mpr argumentInProof_385
     have hw : algebraMap (𝓞 F) (𝓞 L) (p : 𝓞 F) ∈ w.asIdeal := by
       rw [map_natCast]
       exact Ideal.dvd_iff_le.mp hdvd hmem

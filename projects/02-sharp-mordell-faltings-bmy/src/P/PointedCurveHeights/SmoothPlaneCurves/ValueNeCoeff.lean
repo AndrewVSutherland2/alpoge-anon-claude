@@ -7,7 +7,7 @@ open NumberField MvPolynomial Module
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PlaneCurves.NumberFieldMvPolynomialCondition_88
-open GenusImpl IsDedekindDomain HeightOneSpectrum
+open PointedCurveNormalForms IsDedekindDomain HeightOneSpectrum
 
 
 theorem valuationSubringAtPrimeIff {K : Type} [Field K] [NumberField K] (v : FinitePlace K) (t : K) :

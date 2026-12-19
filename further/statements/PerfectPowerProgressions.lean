@@ -8,7 +8,7 @@ set_option maxSynthPendingDepth 3
 `l ≥ 2`, `n (n + d) ⋯ (n + (k - 1) d) = y ^ l` in `ℕ`, and `k ≥ 5` or (`k = 4` and `l ≥ 3`), then
 `n, d, k, y, l` are all at most `powerProgressionBound arithmeticInProof_271`.
 The hypotheses are explicit arguments of the internal theorem, so `Statement` quantifies over them.
-Proved in the source as `Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.perfectPowerProgression_bounded`
+Proved in the source as `Arithmetic.AckermannBounds.PolynomialValueApplications.perfectPowerProgression_bounded`
 (project 05). -/
 
 namespace PerfectPowerProgressions

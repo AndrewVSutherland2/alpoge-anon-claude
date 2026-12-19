@@ -55,11 +55,11 @@ end SubgroupOfCondition_2
 
 open SubgroupOfCondition_2 in
 theorem cutPresentation : SubgroupOfCondition_2 := by
-  intro aevalAevalInProof cut presentation effectiveFaltingsIffRoot K _ A m c X hX
+  intro aevalAevalInProof cut presentation argumentInProof_143 K _ A m c X hX
   obtain ⟨r, rfl⟩ := Nat.exists_eq_add_one_of_ne_zero (lamNeZero c)
   obtain ⟨n', σ, hEqInvOfMulEqOneLeftIdentity, hσ⟩ := cut K A r c X hX
   obtain ⟨n, ρ, ω, G, f, hρ, span, closed, hΛ, hf⟩ := mvPolynomialIffEtaleCoordinates aevalAevalInProof presentation c
-  obtain ⟨A₀, B₀, h⟩ := effectiveFaltingsIffRoot K r (Fin n) (Fin n') ρ hρ ω G span closed σ hEqInvOfMulEqOneLeftIdentity
+  obtain ⟨A₀, B₀, h⟩ := argumentInProof_143 K r (Fin n) (Fin n') ρ hρ ω G span closed σ hEqInvOfMulEqOneLeftIdentity
   refine ⟨B₀, fun F _ hKLeF P z hz hP => ?_⟩
   letI : Algebra K F := (IntermediateField.inclusion hKLeF).toRingHom.toAlgebra
   haveI : IsScalarTower K F Algebraic := IsScalarTower.of_algebraMap_eq fun _ => rfl

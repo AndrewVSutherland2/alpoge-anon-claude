@@ -125,7 +125,7 @@ theorem nodeLeLog : ∃ C : ℝ, 0 ≤ C ∧ ∀ (A : ArithmeticGaussianGeometry
   obtain ⟨C0, hC0Impl⟩ := univLeDist
   refine ⟨2 * max C0 0, by positivity, fun A d k node H R z hinj hH elimNode hz hR => ?_⟩
   have hHImpl : (1 : ℝ) ≤ H := by exact_mod_cast hH
-  have differentiableOnEqExp : 0 ≤ Real.log (2 * H) := Real.log_nonneg (by linarith)
+  have argumentInProof_397 : 0 ≤ Real.log (2 * H) := Real.log_nonneg (by linarith)
   have hk : (0 : ℝ) ≤ k := Nat.cast_nonneg k
   have hmgImpl : 0 ≤ lamBinEntropy (6 * k) := valueNonneg_22 _
   have hMaxEqLeMaxRight_5 : 0 ≤ max C0 0 := le_max_right _ _
@@ -159,7 +159,7 @@ theorem nodeLeLog : ∃ C : ℝ, 0 ≤ C ∧ ∀ (A : ArithmeticGaussianGeometry
     linarith
   have hN : 0 ≤ ∑ v, radius (z v) ^ 2 := Finset.sum_nonneg fun v _ => sq_nonneg _
   have hK : C0 * k * Real.log (2 * H) ≤ max C0 0 * k * Real.log (2 * H) :=
-    mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hAlgebraMapNeMapZero hk) differentiableOnEqExp
+    mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hAlgebraMapNeMapZero hk) argumentInProof_397
   have hK0 : 0 ≤ max C0 0 * k * Real.log (2 * H) := by positivity
   have e1 := mul_le_mul_of_nonneg_left hK (add_nonneg ha hb)
   have e2 := mul_le_mul_of_nonneg_right hD hK0

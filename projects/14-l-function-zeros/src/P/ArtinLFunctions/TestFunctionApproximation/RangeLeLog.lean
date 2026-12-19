@@ -191,7 +191,7 @@ theorem rangeLeLog_9 {R : ℕ} {Δ ε T c1 C1 δ : ℝ} (hValueNonneg_26 : 0 < �
   have t3Impl := mul_le_mul_of_nonneg_left constantZeroNumberField hc3
   rw [Finset.mul_sum] at t1 t2 t3Impl
   refine le_trans (add_le_add (add_le_add t1 t2) t3Impl) ?_
-  have hAlgebraMapNeZero : 0 ≤ l := by linarith
+  have argumentInProof_405 : 0 ≤ l := by linarith
   have hul : u0 ≤ u0 * l := le_mul_of_one_le_right hClearValue_2.le hl1Impl
   have hs1 : Δ + u0 * l ≤ 5 / 4 * (u0 * l) := by linarith
   have u1 := mul_le_mul_of_nonneg_left hs1 (show 0 ≤ A * u0 / 2 by positivity)
@@ -211,7 +211,7 @@ theorem rangeLeLog_9 {R : ℕ} {Δ ε T c1 C1 δ : ℝ} (hValueNonneg_26 : 0 < �
       _ ≤ u0 * u0 := mul_le_mul_of_nonneg_left hu0 hClearValue_2.le
       _ = u0 ^ 2 := (sq u0).symm
   have hPowEqPowLtOne_4 : 1 ≤ u0 ^ 2 := by linarith
-  have f1 : A * l * u0 ≤ A * l * u0 ^ 2 := mul_le_mul_of_nonneg_left hu2 (mul_nonneg hA hAlgebraMapNeZero)
+  have f1 : A * l * u0 ≤ A * l * u0 ^ 2 := mul_le_mul_of_nonneg_left hu2 (mul_nonneg hA argumentInProof_405)
   have f2 : A ≤ A * u0 := le_mul_of_one_le_right hA hu0
   have hPowEqLeMulOfOneLeRight_6 : u0 ^ 2 ≤ u0 ^ 2 * M := le_mul_of_one_le_right (by positivity) (by linarith)
   have hPowIdentity_895 : 1 ≤ u0 ^ 2 * M := by linarith

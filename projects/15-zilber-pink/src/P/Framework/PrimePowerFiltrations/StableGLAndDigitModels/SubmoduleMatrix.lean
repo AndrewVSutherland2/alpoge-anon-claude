@@ -34,27 +34,27 @@ theorem rLeMatrix_3 {z x y : X} {r : ℝ} (hx : r ≤ conePairing z x) (hy : r �
   rw [IsCompleteCAT0.mid]
   linarith
 
-theorem powLeMatrix_6 {t u y : X} {δ : ℝ} (h : radius t ^ 2 ≤ conePairing t u) (isOpenMemTarget : dist t y ≤ δ) :
+theorem powLeMatrix_6 {t u y : X} {δ : ℝ} (h : radius t ^ 2 ≤ conePairing t u) (argumentInProof_479 : dist t y ≤ δ) :
     radius y ^ 2 - 3 * radius u * δ - δ ^ 2 ≤ conePairing u y := by
-  have hδ : 0 ≤ δ := dist_nonneg.trans isOpenMemTarget
+  have hδ : 0 ≤ δ := dist_nonneg.trans argumentInProof_479
   have submoduleInProof_36 : radius t ≤ radius u := by
     nlinarith [abs_le.1 (matrixLeMul t u), valueNonneg t, valueNonneg u]
   have hy : radius y ≤ radius t + δ := by unfold radius; linarith [dist_triangle y t 0, dist_comm y t]
   rw [matrixIdentity] at h
-  nlinarith [matrixLeDist u t y, mul_le_mul_of_nonneg_left isOpenMemTarget (valueNonneg u), valueNonneg y]
+  nlinarith [matrixLeDist u t y, mul_le_mul_of_nonneg_left argumentInProof_479 (valueNonneg u), valueNonneg y]
 
 omit [IsCompleteCAT0 X] in
 theorem powLeMatrix_9 {u w : X} (C : ℝ)
     (h : ∀ t : ℝ, 0 < t → t ≤ 1 →
       ∃ w', dist w' w ≤ C * t ∧ (1 - C * t) * radius w' ^ 2 ≤ conePairing u w') :
     radius w ^ 2 ≤ conePairing u w := by
-  choose! w' isOpenMemTarget bound using h
+  choose! w' argumentInProof_479 bound using h
   have small : ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < t ∧ t ≤ 1 := eventually_mem_nhdsWithin.and
     (eventually_nhdsWithin_of_eventually_nhds (eventually_le_nhds one_pos))
   have lin : Tendsto (fun t : ℝ => C * t) (𝓝[>] 0) (𝓝 0) := by
     simpa using ((tendsto_id (x := 𝓝 (0 : ℝ))).mono_left nhdsWithin_le_nhds).const_mul C
   have conv : Tendsto w' (𝓝[>] 0) (𝓝 w) := tendsto_iff_dist_tendsto_zero.2 <|
-    squeeze_zero' (.of_forall fun _ => dist_nonneg) (small.mono fun t ht => isOpenMemTarget t ht.1 ht.2) lin
+    squeeze_zero' (.of_forall fun _ => dist_nonneg) (small.mono fun t ht => argumentInProof_479 t ht.1 ht.2) lin
   have ci : Continuous fun x : X => conePairing u x :=
     continuousGtMatrix.comp (continuous_const.prodMk continuous_id)
   have cn : Continuous fun x : X => radius x := continuous_id.dist continuous_const
@@ -71,7 +71,7 @@ variable {K : Type} [Field K] [Infinite K] {M : FiniteMassSubmoduleSystem.{0} K}
   (hbc : b ≠ c)
 include hab hac hbc
 
-theorem updateInsertSubsetIffLe {z : OnePoint K → M.F} (topInProof : L2Filtration.IsOpposite (z a) (z c)) (s : OnePoint K) :
+theorem updateInsertSubsetIffLe {z : OnePoint K → M.F} (argumentInProof_516 : L2Filtration.IsOpposite (z a) (z c)) (s : OnePoint K) :
     radius (frobeniusLimit p {a, b, c} z s) ≤ radius (z b) := by
   set z₀ := Function.update z b 0
   have zero : frobeniusLimit p {a, b, c} z₀ s = 0 := by
@@ -79,11 +79,11 @@ theorem updateInsertSubsetIffLe {z : OnePoint K → M.F} (topInProof : L2Filtrat
       obtain rfl : v = b := by simp at hvImpl hn; tauto
       simp [z₀], injInjectiveEq p z₀ s hac, show z₀ a = z a from Function.update_of_ne hab _ _,
       show z₀ c = z c from Function.update_of_ne hbc.symm _ _]
-    exact topInProof
+    exact argumentInProof_516
   simpa [hab, hac, hbc, z₀, radius, hbc.symm, zero] using distBound_8 p {a, b, c} z z₀ s
 
 theorem cardBound_34 {z z' : OnePoint K → M.F} {V V' : M.F} (hV : L2Filtration.IsOpposite V V')
-    (topInProof : L2Filtration.IsOpposite (z a) (z c))
+    (argumentInProof_516 : L2Filtration.IsOpposite (z a) (z c))
     (hk : ∀ v ∈ ({a, b, c} : Finset (OnePoint K)), L2Filtration.PairingsCancelOnSteps V V' (z v)) (ha : z' a = z a)
     (hb : z' b = z b) (hc : z' c = z c ⊞₂ V) : radius (submoduleInProof_34 p {a, b, c} z') ≤ radius (V ⊞₂ z b) := by
   set N : Finset (OnePoint K) := {a, b, c}
@@ -97,7 +97,7 @@ theorem cardBound_34 {z z' : OnePoint K → M.F} {V V' : M.F} (hV : L2Filtration
     rcases hvImpl with rfl | rfl | rfl <;> simp [*]
   have sum := matrixBound_6 p N z a V'
   have topIdentity := matrixBound V (z a) (z c)
-  rw [show z a ⊞₂ z c = 0 from topInProof, show conePairing V (0 : M.F) = 0 by simp [conePairing, radius]] at topIdentity
+  rw [show z a ⊞₂ z c = 0 from argumentInProof_516, show conePairing V (0 : M.F) = 0 by simp [conePairing, radius]] at topIdentity
   simp [N, hab, hac, hbc] at sum
   have prod : conePairing h V ≤ conePairing (z b) V := by
     linarith [(hV.sEqStep _).1 (hk a (by simp [N])), (hV.sEqStep _).1 (hk b (by simp [N])),
@@ -106,7 +106,7 @@ theorem cardBound_34 {z z' : OnePoint K → M.F} {V V' : M.F} (hV : L2Filtration
   rw [submoduleIdentity_7 p N z' a, shift]
   refine (pow_le_pow_iff_left₀ (valueNonneg _) (valueNonneg _) two_ne_zero).1 ?_
   rw [powEqMatrix, powEqMatrix, matrixIdentity V (z b)]
-  nlinarith [valueNonneg h, updateInsertSubsetIffLe p hab hac hbc topInProof a]
+  nlinarith [valueNonneg h, updateInsertSubsetIffLe p hab hac hbc argumentInProof_516 a]
 
 omit hab hac hbc [DecidableEq (OnePoint K)] in
 theorem powLeMatrix_7 {N : Finset (OnePoint K)} {z r z' : OnePoint K → M.F}
@@ -153,7 +153,7 @@ variable {V V' : M.F} (hV : L2Filtration.IsOpposite V V') (isNonarchimedeanFacto
   (toSubringInProof : L2Filtration.PairingsCancelOnSteps V V' c)
 include hV isNonarchimedeanFactorial cardFactorial toSubringInProof
 
-theorem cardBoundSubfieldDistinctLe (topInProof : L2Filtration.IsOpposite a c) :
+theorem cardBoundSubfieldDistinctLe (argumentInProof_516 : L2Filtration.IsOpposite a c) :
     radius (submoduleInProof_34 p (onePointZMod_3 p) (onePointZMod_8 a b (c ⊞₂ V))) ≤ radius (V ⊞₂ b) := by
   classical
   have := cardBound_34 p subfieldDistinct (OnePoint.infty_ne_coe _).symm (OnePoint.infty_ne_coe _).symm
@@ -163,7 +163,7 @@ theorem cardBoundSubfieldDistinctLe (topInProof : L2Filtration.IsOpposite a c) :
   convert this using 4
   unfold onePointZMod_3; rfl
 
-theorem cardBoundSubfieldDistinctLe_2 (topInProof : L2Filtration.IsOpposite b c) :
+theorem cardBoundSubfieldDistinctLe_2 (argumentInProof_516 : L2Filtration.IsOpposite b c) :
     radius (submoduleInProof_34 p (onePointZMod_3 p) (onePointZMod_8 a b (c ⊞₂ V))) ≤ radius (V ⊞₂ a) := by
   classical
   have := cardBound_34 p subfieldDistinct.symm (OnePoint.infty_ne_coe _).symm (OnePoint.infty_ne_coe _).symm

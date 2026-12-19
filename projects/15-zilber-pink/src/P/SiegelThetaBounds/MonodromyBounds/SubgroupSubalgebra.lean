@@ -265,14 +265,14 @@ theorem submoduleInProof_182 (powBoundLeTrans : MonodromyFramework.MatrixInterme
     exact eqvInProof_4 (hm _ h₀ j) (hm _ (hS.intermediateFieldAlgebraicNumbers γ hγ _ hq) j) hk3 (eqvY (by positivity) (by positivity) e2 e4)
   choose β γ hγ hβ hWeightNotMem hNotMemEraseIdentity using h1
   have h2 := fun i => (hbrImpl _ (hβ i)).2
-  choose mapsToIdentity T hT hp0 hpX hper using h2
-  have hM := fun i j => prodEqOne (mapsToIdentity i) (fun u => R.pt j (β i u).1) (R.ρ j (T i)) (fun u hu => hm _ ((hβ i).2 u hu) j)
+  choose argumentInProof_484 T hT hp0 hpX hper using h2
+  have hM := fun i j => prodEqOne (argumentInProof_484 i) (fun u => R.pt j (β i u).1) (R.ρ j (T i)) (fun u hu => hm _ ((hβ i).2 u hu) j)
     ((R.analyticAtGtPolynomial j).comp (analyticOnNhdGt_2 (hβ i).1) fun u hu => hH _ ((hβ i).2 u hu)) (hp0 i) (h4 _ (hT i) j) fun u hu => by
       beta_reduce
       rw [hper i u hu]
       exact hact _ ((hβ i).2 u hu) (T i) j
   have hs₀ : ∀ j, R.pt j (a₀.β 0) ∈ D.X := hm _ h₀
-  refine ⟨r, y, T₀.card, β, mapsToIdentity, fun i => ⟨T i, hT i⟩, _, a₀,
+  refine ⟨r, y, T₀.card, β, argumentInProof_484, fun i => ⟨T i, hT i⟩, _, a₀,
     ⟨hind, hr, hBallSubsetBallIdentity, hT₀, hβ, fun β' hβ' => ?_, hFieldTermLeMul, fun i => ⟨hp0 i, hpX i, hper i⟩,
       fun i j => (hM i j).1, fun i j => (hM i j).2.1, fun i j => (hM i j).2.2.1⟩,
     ⟨by linarith, ⟨hS, hcon⟩, h4, hgen, ⟨hok, hc0, le_trans (Real.exp_le_exp.2 (by linarith)) hR, fun t ht =>
@@ -297,7 +297,7 @@ theorem submoduleInProof_182 (powBoundLeTrans : MonodromyFramework.MatrixInterme
     obtain ⟨α, m, hα⟩ := (hA _ hx0 _ h₀ this).2
     exact ⟨⟨α, m⟩, hα.trans (Real.exp_le_exp.2 n2Impl)⟩
   · have hsIImpl := hm _ ((hβ i).2 I iMembership) j
-    have hp : ((mapsToIdentity i : ℝ) + 2) ^ c₄ ≤ Real.exp V := by
+    have hp : ((argumentInProof_484 i : ℝ) + 2) ^ c₄ ≤ Real.exp V := by
       rw [← one_add_one_eq_two, ← add_assoc]
       exact powLeExp_5 (by positivity) ((mul_le_mul_of_nonneg_left (by linarith [hpX i]) c₄.cast_nonneg).trans hV4)
     exact ⟨eqvInProof_4 (hs₀ j) (arithmeticActionMembership _ (hs₀ j)) hVW (eqvY (by positivity) hV0 (eqvY hV0 hV0 (hNotMemEraseIdentity i j) (eqvInProof_4 hsIImpl

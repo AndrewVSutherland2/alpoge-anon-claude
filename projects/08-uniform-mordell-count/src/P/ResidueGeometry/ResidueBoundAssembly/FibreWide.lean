@@ -39,30 +39,30 @@ theorem fibreWide : ArithmeticCondition_89 := by
   have hExpIdentity_15 := ev (Arithmetic.ScaleRegime.evalEqDep 16 (Arithmetic.ScaleRegime.xLeSubring (by norm_num)))
   have h21 : s.lam ^ 21 ≤ s.J := ok.lamBound_13 (Arithmetic.ScaleRegime.mvPolynomialInProof_3 (by intro _ _; omega))
   have hJImpl : 16 ≤ s.J := hExpIdentity_15.trans (htlImpl.trans hLamEqDivEqMulInv)
-  obtain ⟨hQ, -, differentiableOnEqExp⟩ := oneLeLog (show 0 ≤ z by linarith)
+  obtain ⟨hQ, -, argumentInProof_397⟩ := oneLeLog (show 0 ≤ z by linarith)
   have m₁ : (1 : ℝ) ∈ Set.Icc (0 : ℝ) 1 := ⟨zero_le_one, le_rfl⟩
   have m₀ : (0 : ℝ) ∈ Set.Icc (0 : ℝ) 1 := ⟨le_rfl, zero_le_one⟩
   have one : (fun p => (𝒮 p).T.ValuationMvPolynomialCondition j 1) = fun p => (𝒮 p).T.G (j + 1) := funext fun p => addIdentity_35 _ j
-  have zero : ∀ p, (𝒮 p).T.ValuationMvPolynomialCondition j 0 = (𝒮 p).T.G j := fun p => by funext E; simp [TowerConstantsImpl.ValuationMvPolynomialCondition, toNNRealInProof_10]
+  have zero : ∀ p, (𝒮 p).T.ValuationMvPolynomialCondition j 0 = (𝒮 p).T.G j := fun p => by funext E; simp [DigitLevelRules.ValuationMvPolynomialCondition, toNNRealInProof_10]
   set k := sumIdentity_11 (sumIffAeval s) + 2 with hk
   have nonnegativeStarIdentity := submoduleInProof_83 (J := s.J) (z := z / 2 + s.logSubIff n 10) (by linarith) (by linarith) 0
   have sY := submoduleInProof_83 (J := s.J) (z := z - Real.log (expSubIff z)) (by linarith) (by linarith) 1
   obtain ⟨linearMapFstAdd, hg, hEImpl⟩ := hVarsSubsetUniv z 0 1 hz fun h => zero_ne_one (congrArg Prod.snd h)
-  have existsDenCast : (k : ℝ) ≤ s.lam := by
+  have argumentInProof_398 : (k : ℝ) ≤ s.lam := by
     have := Nat.ceil_lt_add_one (show 0 ≤ sumIffAeval s ^ 7 by positivity)
     have h7 : (1 : ℝ) ≤ sumIffAeval s ^ 7 := one_le_pow₀ (by linarith)
     simp only [hk, sumIdentity_11, Nat.cast_add, Nat.cast_ofNat]
     linarith
   choose g hg using fun v : Fin k => hg (existsIdealMvPolynomial k v) (by
-    simpa [existsIdealMvPolynomial] using (Nat.cast_le.2 v.2.le).trans existsDenCast)
+    simpa [existsIdealMvPolynomial] using (Nat.cast_le.2 v.2.le).trans argumentInProof_398)
   choose E' hEImpl using hEImpl
-  choose E₁ E₂ valuationIdentity_2 isOpenMemTarget hu using fun p => hloc p (𝒮 p).W ((𝒮 p).T.ValuationMvPolynomialCondition j 1) ((𝒮 p).T.G j) _ _
+  choose E₁ E₂ valuationIdentity_2 argumentInProof_479 hu using fun p => hloc p (𝒮 p).W ((𝒮 p).T.ValuationMvPolynomialCondition j 1) ((𝒮 p).T.G j) _ _
     (expSubIff z) (E' p) (icc_5 _ hj m₁) (zero p ▸ icc_5 _ hj m₀) (loLe _ hj m₁) (zero p ▸ loLe _ hj m₀) nonnegativeStarIdentity.detLog sY.detLog
     (mulEqCard z _ (by linarith) linearMapFstAdd) (hEImpl p).1 (hEImpl p).2.1 (hEImpl p).2.2
   obtain ⟨y₁, r₁, l₁⟩ := h₁ _ nonnegativeStarIdentity
   obtain ⟨y₂, r₂, l₂⟩ := h₂ _ sY
   let U : Arithmetic.ScaleRegime.IndepCondition d 𝒮 j k 1 ε₁ ε₂ D₁ D₂ := ⟨_, _, nonnegativeStarIdentity.detLog, sY.detLog, y₁, y₂, r₁, r₂, one ▸ l₁, l₂, g, E₁, E₂,
-    valuationIdentity_2, fun p v => locInProof_15 (by linarith) (valuationIdentity_2 p) (isOpenMemTarget p) (hg v)⟩
+    valuationIdentity_2, fun p v => locInProof_15 (by linarith) (valuationIdentity_2 p) (argumentInProof_479 p) (hg v)⟩
   obtain ⟨w, logHeightLeNum, hred⟩ := fibre (Q := expSubIff z) U hA wide hSubmoduleLeM hj hQ (by linarith) hε₁ hε₂ hPowBound_73 hPowBound_75
   have t1 : 1 ≤ sumIffAeval s := by linarith
   have hSupportEqSumLeCardNsmul := powBoundInProof_838 t1

@@ -79,7 +79,7 @@ private lemma powBoundInProof_609 {δ : ℝ} (hδ : 0 < δ) {t r : ℕ} (ht : 1 
   nlinarith [mul_le_mul_of_nonneg_left key hr'.le,
     mul_le_mul_of_nonneg_left hsq (by linarith : (0 : ℝ) ≤ 1 + δ)]
 
-private lemma dsimpInProof_2 {𝓦 : ZeroRelativeInequalityAtSubmodule} {z : ℕ} (β : Bd z Λ) :
+private lemma dsimpInProof_2 {𝓦 : TensorClass} {z : ℕ} (β : Bd z Λ) :
     subsemiringMvPolynomial (𝓦 := 𝓦) (3 * β.1) (fun _ : Unit => id) (fun _ => β.valuationInProof_2) fun x =>
       adjoinEqTop (∀ j : Fin z, j < β.1 → x β.2.1.1 (β.2.2 false j) = x β.2.1.2 (β.2.2 true j)) := by
   refine (((Wf.cardGt_3 (𝓦 := 𝓦) (P := Unit) (en := fun _ => id) (J := {j : Fin z // j < β.1})
@@ -94,22 +94,22 @@ private lemma dsimpInProof_2 {𝓦 : ZeroRelativeInequalityAtSubmodule} {z : ℕ
 theorem norm (Q B : Type) [Fintype Q] [Fintype B] (r : Q → ℕ) (hr : ∀ q, 0 < r q) (c : ℕ)
     {δ : ℝ} (hδ : 0 < δ) :
     ∃ c', ∀ (𝒜 : SubmoduleFinAttributeCandData) (X valuationSubringInProof_14 R Λ : Type) [Fintype X] [Fintype valuationSubringInProof_14] [Fintype R] [Fintype Λ]
-    (wittVector_6 : Q → Bool → valuationSubringInProof_14 → X) (ν : Q → B → valuationSubringInProof_14 → (R → F) → Bd 𝒜.z Λ) (K N submoduleInProof_38 : ℕ) (Ψ : ℝ)
+    (argumentInProof_524 : Q → Bool → valuationSubringInProof_14 → X) (ν : Q → B → valuationSubringInProof_14 → (R → F) → Bd 𝒜.z Λ) (K N submoduleInProof_38 : ℕ) (Ψ : ℝ)
     (lab : R → Option (ℕ × Bool)) (V : (R → F) → (𝒜.submoduleInProof_23 → 𝒜.W) → submoduleInProof_3), DepSubmoduleSubgroupEquivDepData 𝒜.P 𝒜.k 𝒜.f lab V →
-    (∀ q v, (wittVector_6 q v).Injective) → (∀ q b o, MonoCondition 𝒜.Γ c (ν q b o)) →
+    (∀ q v, (argumentInProof_524 q v).Injective) → (∀ q b o, MonoCondition 𝒜.Γ c (ν q b o)) →
     mvPolynomialInProof_2 𝒜 c N (ValuationCondition 𝒜.σ₁ lab) V (fun ω (a : X → Λ → 𝒜.W) =>
       adjoinEqTop (∀ q o b (j : Fin 𝒜.z), j < (ν q b o ω).1 →
-      a (wittVector_6 q (ν q b o ω).2.1.1 o) ((ν q b o ω).2.2 false j) =
-        a (wittVector_6 q (ν q b o ω).2.1.2 o) ((ν q b o ω).2.2 true j))) →
+      a (argumentInProof_524 q (ν q b o ω).2.1.1 o) ((ν q b o ω).2.2 false j) =
+        a (argumentInProof_524 q (ν q b o ω).2.1.2 o) ((ν q b o ω).2.2 true j))) →
     (∀ q b o ω, (ν q b o ω).1 ≤ K) → c' * (K + 1) < 𝒜.z →
     (∀ ω, ValuationCondition 𝒜.σ₁ lab ω → ∑ q, ∑ o, ∑ b, (ν q b o ω).1 ≤ submoduleInProof_38) →
     (∀ ω, ValuationCondition 𝒜.σ₁ lab ω → ∑ q, ∑ o, (∑ b, ((ν q b o ω).valuationInProof_2 : ℝ)) ^ 2 / r q ≤ Ψ) →
-    GaussianRealDistCondition 𝒜 c' (card R) (N + 6 * submoduleInProof_38) (fun k : Σ q, Fin (r q) => wittVector_6 k.1) (c' * (K + 1))
+    GaussianRealDistCondition 𝒜 c' (card R) (N + 6 * submoduleInProof_38) (fun k : Σ q, Fin (r q) => argumentInProof_524 k.1) (c' * (K + 1))
       ((1 + δ) * Ψ + c' * card valuationSubringInProof_14) := by
   obtain ⟨t, ht⟩ : ∃ t : ℕ, 1 + δ⁻¹ ≤ t := exists_nat_ge _
   obtain ⟨c', hc'⟩ : ∃ c', c' = 3 * card B + 1 + (c + card (Q × Bool) + (card B * (c + 2) + c) +
     card (Fin (∑ q, r q)) + 5) + t * ∑ q, r q := ⟨_, rfl⟩
-  refine ⟨c', fun 𝒜 X valuationSubringInProof_14 R Λ _ _ _ _ wittVector_6 ν K N submoduleInProof_38 Ψ lab V hR hvImpl hν hS hK hz hW hΨ => ?_⟩
+  refine ⟨c', fun 𝒜 X valuationSubringInProof_14 R Λ _ _ _ _ argumentInProof_524 ν K N submoduleInProof_38 Ψ lab V hR hvImpl hν hS hK hz hW hΨ => ?_⟩
   have hrq : ∀ q, r q ≤ ∑ q, r q := fun q => single_le_sum (fun _ _ => Nat.zero_le _) (mem_univ q)
   let ld := fun q (T : B → Bd 𝒜.z Λ) (p : Fin (∑ q, r q)) =>
     if (p : ℕ) < r q then (∑ b, (T b).valuationInProof_2) / r q + 1 else 0
@@ -129,9 +129,9 @@ theorem norm (Q B : Type) [Fintype Q] [Fintype B] (r : Q → ℕ) (hr : ∀ q, 0
     have : m q (fun b => ν q b o ω) ≤ card B * (3 * K) :=
       (sum_le_card_nsmul _ _ _ fun b _ => Nat.mul_le_mul_left 3 (hK q b o ω)).trans_eq (by simp)
     nlinarith
-  have h1 := mvPolynomialInProof_2.rw (FinrankCondition := Bool) (en := fun _ : Fin (∑ q, r q) => id) wittVector_6 hvImpl
+  have h1 := mvPolynomialInProof_2.rw (FinrankCondition := Bool) (en := fun _ : Fin (∑ q, r q) => id) argumentInProof_524 hvImpl
     (ν := fun q o ω b => ν q b o ω)
-    (fun q o => MonoCondition.productSubmodules fun b => hν q b o) g ld m (fun q o ω =>
+    (fun q o => MonoCondition.pi fun b => hν q b o) g ld m (fun q o ω =>
       ⟨fun p => (hLdNonneg q o ω p).trans hz.le, mulRightInProof q o ω,
       (subsemiringMvPolynomial.inlMemInr fun b => dsimpInProof_2 _).split (by
         simp only [ld, sum_ite, sum_const_zero, add_zero, sum_const, smul_eq_mul,
@@ -144,7 +144,7 @@ theorem norm (Q B : Type) [Fintype Q] [Fintype B] (r : Q → ℕ) (hr : ∀ q, 0
     fun k b j => .inr ((k.1, b), .inl (Fin.castLE (hrq k.1) k.2, j)),
     fun k o ω => ld k.1 (fun b => ν k.1 b o ω) (Fin.castLE (hrq k.1) k.2), lab, V, le_rfl, hR,
     (h1.mono (by omega) (by simp only [Fintype.card_bool]; omega)).congr fun ω a => ?_,
-    fun k o => ((MonoCondition.productSubmodules fun b => hν k.1 b o).map
+    fun k o => ((MonoCondition.pi fun b => hν k.1 b o).map
       fun T => ld k.1 T (Fin.castLE (hrq k.1) k.2)).mono (by omega),
     fun k o ω => hLdNonneg _ _ _ _, fun ω hω => ?_⟩
   · simp only [one_mul]
@@ -187,7 +187,7 @@ theorem condLeCard (D L ComplIsComplStepRevData C : Type) [Fintype D] [Fintype C
     simp only [Fintype.sum_prod_type, hact, sum_ite_eq', sum_ite_eq, mem_univ, if_true]
     simp only [← Equiv.sum_comp ε, Fintype.sum_prod_type]
     exact (sum_congr rfl fun o _ => sum_comm).trans sum_comm
-  let wittVector_6 : D × ComplIsComplStepRevData × ComplIsComplStepRevData → Bool → X' → X' × ComplIsComplStepRevData := fun q b o => (valuationLtOne_3 π' q.1 b o, cond b q.2.2 q.2.1)
+  let argumentInProof_524 : D × ComplIsComplStepRevData × ComplIsComplStepRevData → Bool → X' → X' × ComplIsComplStepRevData := fun q b o => (valuationLtOne_3 π' q.1 b o, cond b q.2.2 q.2.1)
   let valuationLePow : D × ComplIsComplStepRevData × ComplIsComplStepRevData → (C → L) → X' → ℕ → Bd 𝒜.z ((C → L) × Λ) := fun q f o m =>
     (if act q f o then m else 0, (false, decide (π' q.1 o ≠ o)),
       fun b j => (cond b (f + v q.1 o) f, cl q.1 b j))
@@ -198,7 +198,7 @@ theorem condLeCard (D L ComplIsComplStepRevData C : Type) [Fintype D] [Fintype C
     (fun ω x => by simp [pl]) fun y => MonoCondition.const (pl 0 (ε (y.1.1, y.2)) = y)).mono
       (c' := c + card (C → L) + 414) (by omega) le_rfl
   have hl : (0 : ℝ) < card ComplIsComplStepRevData := by exact_mod_cast Fintype.card_pos_iff.2 ⟨lab 0⟩
-  have hN := hn 𝒜 (X' × ComplIsComplStepRevData) X' R ((C → L) × Λ) wittVector_6 ν K N B (card (C → L) / card ComplIsComplStepRevData ^ 2 * Ψ) lb V h2
+  have hN := hn 𝒜 (X' × ComplIsComplStepRevData) X' R ((C → L) × Λ) argumentInProof_524 ν K N B (card (C → L) / card ComplIsComplStepRevData ^ 2 * Ψ) lb V h2
     (fun q b x y h => injectiveInProof_17 π' q.1 b (congrArg Prod.fst h))
     (fun q f o => ((h4 q.1 (ε (o, f))).map (valuationLePow q f o)).mono (by omega))
     (hP.congr fun ω a => ?_)
@@ -222,13 +222,13 @@ theorem condLeCard (D L ComplIsComplStepRevData C : Type) [Fintype D] [Fintype C
       have ha : act (k, lab (f (χ o)), lab ((f + v k o) (χ (π' k o)))) f o := (hact _ _ _).2 rfl
       have := H (k, lab (f (χ o)), lab ((f + v k o) (χ (π' k o)))) o f j
         (by simp only [ν, valuationLePow, if_pos ha]; exact hj)
-      by_cases ho : π' k o = o <;> simpa [ν, valuationLePow, wittVector_6, pl, hPowIdentity_7.valuationLtOne_3, hL.1, ho, hL.2 k o] using this
+      by_cases ho : π' k o = o <;> simpa [ν, valuationLePow, argumentInProof_524, pl, hPowIdentity_7.valuationLtOne_3, hL.1, ho, hL.2 k o] using this
     · intro H q o f j hj
       obtain ⟨k, l1, l2Impl⟩ := q
       by_cases ha : act (k, l1, l2Impl) f o
       · have := H k (ε (o, f)) j (by simpa only [ν, valuationLePow, if_pos ha] using hj)
         simp only [hact, Prod.mk.injEq] at ha; obtain ⟨rfl, rfl⟩ := ha
-        by_cases ho : π' k o = o <;> simpa [ν, valuationLePow, wittVector_6, pl, hPowIdentity_7.valuationLtOne_3, hL.1, ho, hL.2 k o] using this
+        by_cases ho : π' k o = o <;> simpa [ν, valuationLePow, argumentInProof_524, pl, hPowIdentity_7.valuationLtOne_3, hL.1, ho, hL.2 k o] using this
       · simp only [ν, valuationLePow, if_neg ha] at hj; exact absurd hj (Nat.not_lt_zero _)
   · have hCardIdentity_16 : card ComplIsComplStepRevData = card L := (Fintype.card_congr lab).symm
     have key : ∀ q o, (∑ f, ((ν q f o ω).valuationInProof_2 : ℝ)) ^ 2 ≤ card (C → L) / card ComplIsComplStepRevData ^ 2 *

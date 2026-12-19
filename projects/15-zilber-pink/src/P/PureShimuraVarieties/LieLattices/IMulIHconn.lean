@@ -38,7 +38,7 @@ theorem mapMatrixIdentity_35 (f : ℝ →ₗ[ℚ] ℚ) (t : ℝ) (A : FlipCondit
   Matrix.ext fun i j => (congrArg f (mul_comm t (A i j))).trans ((isForm f t _).trans (mul_comm _ _))
 
 theorem existsMemPtsEnd (dimInProof_2 : F.LieValuationPrimesCondition) (D : Dt) {B : Set (MatrixMvPolynomialCondition D.n ℝ)} {Γ : Set (memPts D.n)} {ι : Type} (π : ι → memPts D.n)
-    (h0 : B.Nonempty) (h1 : B ⊆ D.X) (h2 : ∀ γ ∈ Γ, ArithmeticActionCondition_2 D.L D.y₀ γ ∧ (∀ δ ∈ Γ, γ * δ ∈ Γ) ∧ ∀ y ∈ B, arithmeticAction γ y ∈ B)
+    (h0 : B.Nonempty) (h1 : B ⊆ D.X) (h2 : ∀ γ ∈ Γ, IsAut D.L D.y₀ γ ∧ (∀ δ ∈ Γ, γ * δ ∈ Γ) ∧ ∀ y ∈ B, arithmeticAction γ y ∈ B)
     (h3 : ∀ y ∈ B, ∀ y' ∈ B, ∃ (s : Finset ι) (c : ι → ℝ), (∀ i ∈ s, π i ∈ Γ) ∧ ∀ b,
       ad D.L ℝ (y - y') * b - b * ad D.L ℝ (y - y') = ∑ i ∈ s, c i • (cardIdentity_2 (π i).1 * b * cardIdentity_2 (π i)⁻¹.1 - b)) :
     ∃ U, ProjectiveVarietiesCondition D B Γ U := by
@@ -102,7 +102,7 @@ theorem aevalEqPolynomial {R : Type} [CommRing R] (y u w : MatrixMvPolynomialCon
     ad L R y *ᵥ ad L R u *ᵥ w = ad L R (ad L R y *ᵥ u) *ᵥ w + ad L R u *ᵥ ad L R y *ᵥ w := by
   rw [mulIdentity_3, sub_mulVec, mulVec_mulVec, mulVec_mulVec, sub_add_cancel]
 
-theorem valuationSubringIffMul_2 (D : Dt) {y : MatrixMvPolynomialCondition D.n ℝ} (h : y ∈ pts D.L) (u : MatrixMvPolynomialCondition D.n ℂ) : D.natDegreeNeEval_2 y *ᵥ u = u ↔ D.ofRealIdentity_2 y *ᵥ u = I • u := by
+theorem valuationSubringIffMul_2 (D : Dt) {y : MatrixMvPolynomialCondition D.n ℝ} (h : y ∈ periodPoints D.L) (u : MatrixMvPolynomialCondition D.n ℂ) : D.natDegreeNeEval_2 y *ᵥ u = u ↔ D.ofRealIdentity_2 y *ᵥ u = I • u := by
   have h3 : D.ofRealIdentity_2 y ^ 3 = -D.ofRealIdentity_2 y := comapIdentityIdentity h
   rw [Dt.natDegreeNeEval_2]
   generalize D.ofRealIdentity_2 y = A at h3
@@ -119,7 +119,7 @@ theorem valuationSubringIffMul_2 (D : Dt) {y : MatrixMvPolynomialCondition D.n �
 theorem gEqZero_2 (D : Dt) {y z : MatrixMvPolynomialCondition D.n ℝ} {ξ : MatrixMvPolynomialCondition D.n ℂ} {T' : FlipCondition D.n ℂ} (h1 : MvPolynomialIsHomogeneousCondition D.L (D.e2 ξ)) (h2 : D.subringInProof_7 ξ D.y₀ y)
     (h3 : T' * D.e2 ξ = 1) (hz : z ∈ D.pp y)
     (h : (1 - D.natDegreeNeEval_2 D.y₀) * T' * ad D.L ℂ (comapIdentity z) * D.e2 ξ * D.natDegreeNeEval_2 D.y₀ = 0) : z = 0 := by
-  have hy : y ∈ pts D.L := connectedComponentIn_subset _ _ h2.1
+  have hy : y ∈ periodPoints D.L := connectedComponentIn_subset _ _ h2.1
   have w1Impl := (valuationSubringIffMul_2 D hy _).1 h2.2
   have c3Impl : D.ofRealIdentity_2 y ^ 3 = -D.ofRealIdentity_2 y := comapIdentityIdentity hy
   generalize D.e2 ξ = T at *
@@ -240,7 +240,7 @@ theorem minpolyIdentityLeFinrank (D : Dt) (U : CoeffConstantZeroCondition D.n) (
 end IsLeastCondition
 
 open IsLeastCondition in
-theorem optionEquivLeftEqZero (lv : F.CanonicalHeightsImpl) (dimInProof_2 : F.LieValuationPrimesCondition) (keyHconn : MvPolynomialIsConnectedCondition_2) (subgroupZMod_3 : SubringSubmoduleConditionCondition) : SubmoduleCondition_7 := by
+theorem optionEquivLeftEqZero (lv : F.MemCongruenceSubgroupIff) (dimInProof_2 : F.LieValuationPrimesCondition) (keyHconn : MvPolynomialIsConnectedCondition_2) (subgroupZMod_3 : SubringSubmoduleConditionCondition) : SubmoduleCondition_7 := by
   intro D c M a ρ TotalDegreeValuationSubringCondition matrixInProof_24 h₁ h₂ hg d e _ _ h S Γ hcov hconn
   obtain ⟨R, r1, r2⟩ := subgroupZMod_3 D c M a ρ TotalDegreeValuationSubringCondition matrixInProof_24 h₁ h₂ hg
   have hX : ∀ x ∈ S, c.pt x.2.1 ∈ D.X := fun x hx => (c.bij.1 _ ((hcov.mem x hx).2 1 (one_mem _))).1

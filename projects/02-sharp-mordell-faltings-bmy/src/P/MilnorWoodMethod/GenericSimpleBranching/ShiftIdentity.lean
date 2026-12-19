@@ -6,7 +6,7 @@ open Set Filter Topology Metric Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PointedCurveAlgebra
-open GenusImpl
+open PointedCurveNormalForms
 
 theorem existsInjective_2 (R : Type) [CommRing R] [IsDomain R] [CharZero R] [Countable R] :
     ∃ ι : R →+* ℂ, Function.Injective ι := by

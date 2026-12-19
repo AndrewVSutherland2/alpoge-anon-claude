@@ -119,12 +119,12 @@ theorem submoduleMatrix_103 (P : W.PrimeSubgroupEquivEtaleLamToData N v) (h : co
 theorem submoduleMatrix_127 (e : W.S j ≤ S) (h : W.submonoidAbsoluteValue S σ) : submoduleMatrix_2 K σ := fun a m => by
   have := A.fin.1
   have : NumberField K := {}
-  have q : ∀ b : 𝓞 K, σ (b : K) = (b : K) := fun b => let ⟨c, x, _, z⟩ := A.zilberPinkHeightsIdentity b; x ▸ h c (z ▸ e (A.setoidBoundLeRflMem b))
+  have q : ∀ b : 𝓞 K, σ (b : K) = (b : K) := fun b => let ⟨c, x, _, z⟩ := A.exists_integral_algebraicNumber b; x ▸ h c (z ▸ e (A.setoidBoundLeRflMem b))
   obtain ⟨b, c, -, x⟩ := IsFractionRing.div_surjective (A := 𝓞 K) (⟨a, m⟩ : K)
   rw [show a = ((b : K) : ℂ) / (c : K) from (congrArg Subtype.val x).symm, map_div₀, q, q]
 theorem existsIsIntegralCoreCondition (h : submoduleMatrix_2 K σ) (m : y ∈ D.X) : ∃ y' u, C.SrcTgtCoreConditionToRData σ y y' u ∧ expSym 3 (u 3) 1 := (C.ex 3 σ valuationSubringLePow.1 valuationSubringLePow.2 (h _ A.fin.2.1)).1 y m
 theorem submoduleMatrixToRingHomEq (h : submoduleMatrix_2 K σ) (t : W.ClosedAppSubAppData σ u Ψ) (a : 𝓞 K) : Ψ (W.κ a) = W.κ a := by
-  obtain ⟨c, x, -, z⟩ := A.zilberPinkHeightsIdentity a
+  obtain ⟨c, x, -, z⟩ := A.exists_integral_algebraicNumber a
   rw [z]; exact t.cs c c (by rw [x, h _ (a : K).2])
 theorem toRingHomBound (h : submoduleMatrix_2 K σ) (t : W.ClosedAppSubAppData σ u Ψ) : W.S j ≤ Ψ.toRingHom.eqLocus (.id _) :=
   A.setoidBound.2 ⟨⟨submoduleMatrixToRingHomEq A h t, t.fx _⟩, (map_inv₀ Ψ _).trans (congrArg _ (map_natCast Ψ N)), (map_inv₀ Ψ _).trans (congrArg _

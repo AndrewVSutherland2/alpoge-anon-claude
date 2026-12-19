@@ -20,9 +20,9 @@ private theorem aEqB_23 {Y : Type} {σ σ' : ℂ → Y} {φ : Y → ℝ} {a b : 
     · filter_upwards [self_mem_nhdsWithin] with s hs
       exact pow_ne_zero 2 (norm_ne_zero_iff.2 hs)
   have hpos : 0 < |a - b| := abs_pos.2 (sub_ne_zero.2 hab)
-  have differentiableOnEqExp := (Real.tendsto_log_nhdsNE_zero.comp hsq).eventually
+  have argumentInProof_397 := (Real.tendsto_log_nhdsNE_zero.comp hsq).eventually
     (eventually_le_atBot (-(|c| + |c'| + 1) / |a - b|))
-  obtain ⟨s, hs1, hs2Impl, hEquivIdentity, hSBound_4⟩ := (hc.and (hc'.and (he.and differentiableOnEqExp))).exists
+  obtain ⟨s, hs1, hs2Impl, hEquivIdentity, hSBound_4⟩ := (hc.and (hc'.and (he.and argumentInProof_397))).exists
   set L := Real.log (‖s‖ ^ 2)
   have hL : L ≤ -(|c| + |c'| + 1) / |a - b| := hSBound_4
   have hab' : |(a - b) * L| ≤ |c| + |c'| := by
@@ -37,7 +37,7 @@ private theorem aEqB_23 {Y : Type} {σ σ' : ℂ → Y} {φ : Y → ℝ} {a b : 
     linarith
   linarith
 
-private theorem hballMetric_5 {X : Type} [TopologicalSpace X] (A : TowerConstantsImpl X) {σ σ' : ℂ → X}
+private theorem hballMetric_5 {X : Type} [TopologicalSpace X] (A : CoveringTower X) {σ σ' : ℂ → X}
     {P : A.G → Prop} (he : σ =ᶠ[𝓝[≠] (0 : ℂ)] σ') (h : A.MonoFamIsClosedIInterData σ P) : A.MonoFamIsClosedIInterData σ' P := by
   obtain ⟨ε, hε, hball⟩ := Metric.mem_nhdsWithin_iff.1 he
   filter_upwards [h, Ioo_mem_nhdsGT hε] with r hr hrε γ hγ hπ g hg
@@ -45,7 +45,7 @@ private theorem hballMetric_5 {X : Type} [TopologicalSpace X] (A : TowerConstant
   · simp [norm_circleMap_zero, abs_of_pos hrε.1, hrε.2]
   · exact circleMap_ne_center hrε.1.ne'
 
-private theorem continuousOnIdentity_6 (logBound_18 : IntermediateFieldFiniteDimensional_4) {X : Type} [TopologicalSpace X] (A : TowerConstantsImpl X)
+private theorem continuousOnIdentity_6 (logBound_18 : IntermediateFieldFiniteDimensional_4) {X : Type} [TopologicalSpace X] (A : CoveringTower X)
     (j : ℕ) (σ : ℂ → A.GenElimCondition j) (hσ : ∀ᶠ s in 𝓝[≠] (0 : ℂ), ContinuousAt σ s) :
     ∀ᶠ r in 𝓝[>] (0 : ℝ), ∃ γ : ℝ → A.Z, ContinuousOn γ (Icc 0 (2 * Real.pi)) ∧
       (∀ θ ∈ Icc 0 (2 * Real.pi), A.π (γ θ) = (A.proj j ∘ σ) (circleMap 0 r θ)) ∧

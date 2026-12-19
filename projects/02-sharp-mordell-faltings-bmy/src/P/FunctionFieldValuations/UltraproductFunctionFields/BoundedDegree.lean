@@ -89,7 +89,7 @@ def ValuationSubringTranscendental_2 : Prop := ValuationSubringCondition_8 fun {
 def AlgebraMapCondition_3 : Prop := CharZeroDerivationCondition_28 fun {K L} _ _ _ {Φ _} S => ∀ W : ValuationSubring K, RationalPointInProof W → ∃ τ : Φ.T,
   ∀ U : ValuationSubring L, (∀ a ∈ W, algebraMap K L a ∈ U) → ∃ y, CondSuccCondition S.q U y ∧ Φ.π y ⤳ τ ∧ (HermiteCondition W U → Φ.π y = τ)
 
-def GeneralPositionImpl : Prop := CharZeroDerivationCondition_28 fun S => ∃ γ, S.BaseCondition_2 γ
+def ExistsLocalGenerators : Prop := CharZeroDerivationCondition_28 fun S => ∃ γ, S.BaseCondition_2 γ
 
 def NumberFieldFinrankCondition_17 : Prop := CharZeroDerivationCondition_28 fun {K L} _ _ _ {_ _} S => ∀ (W : ValuationSubring K) (U : ValuationSubring L), RationalPointInProof W →
   HermiteCondition W U → ∃ j > 0, ∃ η γ, S.CardNatAbsCondition U γ ∧ U.valuation η = U.valuation γ ^ j ∧ ∀ U' : ValuationSubring L,
@@ -133,7 +133,7 @@ def IsAlgClosedIntermediateField_2 : Prop := ArithmeticCondition_210 fun 𝒰 {E
   ∀ M : IntermediateField K Ω, AlgebraicFunctionFields.V.submoduleInProof_4 K M → ∀ O : ValuationSubring M, Over K O → ∃ P : ∀ k, ValuationSubring (L k),
     (∀ k, Over (E k) (P k)) ∧ ∀ (z : M) w, z = ℓ w → (∀ᶠ k in 𝒰, w k ∈ P k) → z ∈ O
 
-def BoundedDegreeImpl : Prop := ∀ Φ Φ' : WeilFamily, ∃ N : ℕ+, ∀ (K L : Type) [Field K] [IsAlgClosed K] [CharZero K] [Field L]
+def UniformLeOfLocalLe : Prop := ∀ Φ Φ' : WeilFamily, ∃ N : ℕ+, ∀ (K L : Type) [Field K] [IsAlgClosed K] [CharZero K] [Field L]
   [Algebra K L] (d : Derivation K L L) (S : NumberFieldCloseLogHeightSetupData Φ d) (S' : NumberFieldCloseLogHeightSetupData Φ' d), adjoin K (finrankEqLogHeight S.q) = ⊤ →
   adjoin K (finrankEqLogHeight S'.q) = ⊤ → (∀ O : ValuationSubring L, Over K O → S.Le S' O) → ∀ β, AevalUniformBoundsCondition β → S.Le S' (β N)
 
@@ -173,7 +173,7 @@ structure ValuationDataValuationData : Prop extends ValuationData_5 where
   valuationInProof_36 : SubringMapsCondition.AlgebraMapCondition_3
 
 structure GeneralPositionValuationData : Prop extends ValuationDataValuationData where
-  generalPosition_3 : SubringMapsCondition.GeneralPositionImpl
+  generalPosition_3 : SubringMapsCondition.ExistsLocalGenerators
 
 structure ValuationData : Prop extends GeneralPositionValuationData where
   valuationInProof_35 : SubringMapsCondition.NumberFieldFinrankCondition_17
@@ -209,7 +209,7 @@ structure ValuationSubringData_2 : Prop extends ValuationDataValuationData_6 whe
   valuationInProof_29 : SubringMapsCondition.IsAlgClosedIntermediateField_2
 
 structure BoundedDegreeValuationData : Prop extends ValuationSubringData_2 where
-  boundedDegree_67 : SubringMapsCondition.BoundedDegreeImpl
+  boundedDegree_67 : SubringMapsCondition.UniformLeOfLocalLe
 
 structure ValuationData_6 : Prop extends BoundedDegreeValuationData where
   valuationInProof_27 : SubringMapsCondition.ComputableSizedCondition

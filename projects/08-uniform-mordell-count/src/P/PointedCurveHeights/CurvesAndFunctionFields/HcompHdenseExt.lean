@@ -33,7 +33,7 @@ theorem xMemC_3 (C : Subalgebra O E) (hC : ∀ e : E, ∃ a : O, a ≠ 0 ∧ a �
     (hx : x ∈ evalIdentity_9 F C hC) : x ∈ C := by
   simpa using hx 1
 
-theorem letIMvPolynomial_2 (hB : BoundedDegreeImpl) (hO : IsAdicComplete (IsLocalRing.maximalIdeal O) O)
+theorem letIMvPolynomial_2 (hB : SubmoduleFGOfNoLine) (hO : IsAdicComplete (IsLocalRing.maximalIdeal O) O)
     [FiniteDimensional F E] (C : Subalgebra O E) (hC : ∀ e : E, ∃ a : O, a ≠ 0 ∧ a • e ∈ C)
     (x : E) (hx : x ∈ C) : IsIntegral O (Ideal.Quotient.mk (evalIdentity_9 F C hC) x) := by
   set I := evalIdentity_9 F C hC
@@ -52,7 +52,7 @@ theorem letIMvPolynomial_2 (hB : BoundedDegreeImpl) (hO : IsAdicComplete (IsLoca
     have h2 : c • y - z ∈ I := Ideal.Quotient.eq.mp h1
     simpa using C.add_mem (xMemC_3 C hC h2) hz
 
-theorem isCoprimeEvalIdentity (hB : BoundedDegreeImpl) (hO : IsAdicComplete (IsLocalRing.maximalIdeal O) O)
+theorem isCoprimeEvalIdentity (hB : SubmoduleFGOfNoLine) (hO : IsAdicComplete (IsLocalRing.maximalIdeal O) O)
     [FiniteDimensional F E]
     (C C' : Subalgebra O E) (hC : ∀ e : E, ∃ a : O, a ≠ 0 ∧ a • e ∈ C)
     (hC' : ∀ e : E, ∃ a : O, a ≠ 0 ∧ a • e ∈ C') (h : C ⊔ C' = ⊤) :
@@ -82,7 +82,7 @@ theorem isCoprimeEvalIdentity (hB : BoundedDegreeImpl) (hO : IsAdicComplete (IsL
   refine isUnit_iff_exists_inv.mpr ⟨y, IsFractionRing.injective O F ?_⟩
   rw [map_mul, hy, map_one, mul_inv_cancel₀ hValueNeZero_16]
 
-theorem isAdicCompleteIdeal_3 (hB : BoundedDegreeImpl) (hO : IsAdicComplete (IsLocalRing.maximalIdeal O) O)
+theorem isAdicCompleteIdeal_3 (hB : SubmoduleFGOfNoLine) (hO : IsAdicComplete (IsLocalRing.maximalIdeal O) O)
     [FiniteDimensional F E]
     {ι : Type} [Finite ι] (C : ι → Subalgebra O E)
     (hC : ∀ i (e : E), ∃ a : O, a ≠ 0 ∧ a • e ∈ C i)

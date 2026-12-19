@@ -266,7 +266,7 @@ theorem rangeEqIdeal (hAnalyticAtLeMax : EtaleCoordinates_2) (hFPImpl : CharZero
   have hxb : V.x b ≠ 0 := V.x_ne b
   have hX : V.x = fun a => V.x b * f a := funext fun a => (mul_div_cancel₀ _ hxb).symm
   have hY : y = fun a => y b * g a := funext fun a => (mul_div_cancel₀ _ hyb).symm
-  have hEvalNeZero : aeval V.x G = V.x b ^ e * aeval f G := by
+  have argumentInProof_412 : aeval V.x G = V.x b ^ e * aeval f G := by
     conv_lhs => rw [hX]
     exact evalIff hG _ _
   have hAevalIdentity_5 : aeval V.x H = V.x b ^ e * aeval f H := by
@@ -288,7 +288,7 @@ theorem rangeEqIdeal (hAnalyticAtLeMax : EtaleCoordinates_2) (hFPImpl : CharZero
   have hfH : aeval f H ≠ 0 := left_ne_zero_of_mul_eq_one hv'
   have hValueEqZero_23 : (v : K) = (aeval f H)⁻¹ := eq_inv_of_mul_eq_one_right hv'
   have hr : ((mvPolynomialDetLog G * v : detLog q) : K) = aeval V.x G / aeval V.x H := by
-    rw [Subalgebra.coe_mul, hAevalIdentity_122, hValueEqZero_23, hEvalNeZero, hAevalIdentity_5]
+    rw [Subalgebra.coe_mul, hAevalIdentity_122, hValueEqZero_23, argumentInProof_412, hAevalIdentity_5]
     field_simp [pow_ne_zero e hxb]
   have hMulEqMapMul_3 : addSubmonoidGt_3 (mvPolynomialDetLog H) * addSubmonoidGt_3 v = 1 := by rw [← map_mul, hvImpl, map_one]
   rw [hAevalIdentity_228] at hMulEqMapMul_3

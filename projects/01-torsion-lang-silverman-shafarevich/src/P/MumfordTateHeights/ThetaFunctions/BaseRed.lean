@@ -202,7 +202,7 @@ theorem finrankLeNcard {X A B C κ s : ℕ} (h : s ≤ (X + B * (A * X ^ 2) ^ 2 
   nlinarith
 
 theorem baseRed : CanonicalHeightsModelCondition := by
-  intro base red l2Impl mulVecLinArithmeticAction liftInProof_8 g1 subgroupInProof_2 t1 t2 t3Impl univPiFinset ltOfLeOfNeSubAddCancel powBoundInProof_10 g
+  intro base red l2Impl mulVecLinArithmeticAction liftInProof_8 g1 subgroupInProof_2 t1 t2 t3Impl univPiFinset argumentInProof_482 powBoundInProof_10 g
   obtain ⟨c, c0, red⟩ := red g
   refine impInProof (dvdMulRightDvdMulLeftGt (base g c c0) (g1 g)) ?_
   rintro M hM ⟨⟨-, 𝒯, B⟩, g1⟩
@@ -245,7 +245,7 @@ theorem baseRed : CanonicalHeightsModelCondition := by
     exact ⟨τ', u', δ, a4Impl, hS hAckBound_7 t' τ' δ a1 a2 a3 ackBound_2 (by rw [ackBound_3]; exact_mod_cast tr) hδ⟩
   refine ⟨τ₁, k₁, i₁, d₁.trans (Nat.mul_le_mul_left _ ((finrankLeNcard cS).trans
     (Nat.pow_le_pow_right (by omega) (by omega)))), isHomogeneousIdentity ▸ Submodule.finrank_lt_finrank_of_lt
-      (s := (subDep τ₁).toSubmodule) (t := (subDep τ).toSubmodule) (ltOfLeOfNeSubAddCancel g 𝔫 _ τ τ₁ tiImpl le ne w fullEqSingle), fun N₁ h => ?_⟩
+      (s := (subDep τ₁).toSubmodule) (t := (subDep τ).toSubmodule) (argumentInProof_482 g 𝔫 _ τ τ₁ tiImpl le ne w fullEqSingle), fun N₁ h => ?_⟩
   obtain ⟨N, cN, hN⟩ := powBoundInProof_10 𝔫 τ τ₁ X N₁ tiImpl.1 le w de h
   exact ⟨N, back N cN, hN.trans (Nat.pow_le_pow_right (by omega) (by omega))⟩
 

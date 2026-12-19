@@ -10,7 +10,7 @@ import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.OfApply
 import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.MidLeDist
 import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.MatrixIdentity
 import P.Framework.SubmoduleSystems.FiniteMassSystems.ShiftIsCompl
-import P.Framework.ArakelovDegreeBounds.FiltrationHeights.MeasureLeScalarColumnImage
+import P.Framework.ArakelovDegreeBounds.FiltrationHeights.LocalBoxSumDefectBound
 
 namespace ArithmeticProofFramework.ZerosVariant
 end ArithmeticProofFramework.ZerosVariant
@@ -127,7 +127,7 @@ theorem padicValIntBound_3 {𝔟 : SaturatedFamily A.M} (h : 𝔟.HasFiniteDegre
   have hrk : T.localRank I = 𝔟.rank := by rw [hpure.2, SaturatedFamily.tendstoNhdsUniqueEq 𝔟 hp]
   have hIntegrableOnEqBy : I ≤ T.o.pow Unit := hpure.1.2.1
   have hg : (zMod_9 u).det ≠ 0 := by simp [zMod_9, Matrix.det_fin_two]
-  set hTermAevalIdentity : A.M.Sub (Fin n) := 𝔟.supportMemIdeal (zMod_9 u) n with hLogIdentity_41
+  set hTermAevalIdentity : A.M.Sub (Fin n) := 𝔟.truncComap (zMod_9 u) n with hLogIdentity_41
   have hN : ArithmeticGaussianGeometry.rationalImage (PadicValIntPureTheory.shift n) hTermAevalIdentity ≤ hTermAevalIdentity := by
     rw [ArithmeticGaussianGeometry.rationalImage, PadicValIntPureTheory.shiftIdentity_3]
     exact SaturatedFamily.chartMatrixLe 𝔟 hg Polynomial.X n
@@ -172,7 +172,7 @@ theorem padicValIntBound_3 {𝔟 : SaturatedFamily A.M} (h : 𝔟.HasFiniteDegre
       rw [hG', ArithmeticGaussianGeometry.rationalImage, hToFEqSupportMonomial, SubmoduleSystem.Sub.hIdentity, ← BinaryForms.matrixIdentity_16, hprodImpl, BinaryForms.matrixEqOne_3, SubmoduleSystem.Sub.matrixEqS]
     have hJImpl : ArithmeticGaussianGeometry.rationalImage (BinaryForms.trunc ℤ n e) G' ≤ hTermAevalIdentity := by
       have hDetEqBy : G' ≤ SubmoduleSystem.Sub.comap (BinaryForms.symPowMatrix (zMod_9 u) e) (𝔟.b e) := by
-        rw [← SubmoduleSystem.Sub.comapSubmoduleIff, hback]
+        rw [← SubmoduleSystem.Sub.comapIff, hback]
       rw [ArithmeticGaussianGeometry.rationalImage, PadicValIntPureTheory.truncIdentity_2]
       exact le_trans (SubmoduleSystem.Sub.monoIdentity _ hDetEqBy) (le_iSup (fun e' =>
         SubmoduleSystem.Sub.map (BinaryForms.trunc ℚ n e') (SubmoduleSystem.Sub.comap (BinaryForms.symPowMatrix (zMod_9 u) e') (𝔟.b e'))) e)
@@ -185,10 +185,10 @@ theorem padicValIntBound_3 {𝔟 : SaturatedFamily A.M} (h : 𝔟.HasFiniteDegre
       rw [← logHeightLeFinrank, ← SubmoduleSystem.Sub.hIdentity]
       exact SubmoduleSystem.Sub.monoIdentity _ (A.map_realize_le P F' (𝔟.b e))
     have h3 := PadicValIntPureTheory.grpOverBound P hFinitePlaceIdentity_6 hJImpl
-    set submoduleSystemSub_37 := SubmoduleSystem.Sub.map (PadicValIntPureTheory.ev s e) (A.realize P (𝔟.b e)) with hDifferentiableOnIdentity
-    have hMatrixIdentity_54 : submoduleSystemSub_37 ∈ T.C Unit := T.map_mem_C _ _ (A.isPure_and_localRank_eq_rank P (𝔟.b e)).1.1
-    have t1 : T.rel I N ≤ T.rel I (submoduleSystemSub_37 ⊔ T.scale ((padicValInt P (s - u) : ℕ) * (2 * R : ℝ)) I) +
-        T.rel (submoduleSystemSub_37 ⊔ T.scale ((padicValInt P (s - u) : ℕ) * (2 * R : ℝ)) I) N :=
+    set argumentInProof_393 := SubmoduleSystem.Sub.map (PadicValIntPureTheory.ev s e) (A.realize P (𝔟.b e)) with hDifferentiableOnIdentity
+    have hMatrixIdentity_54 : argumentInProof_393 ∈ T.C Unit := T.map_mem_C _ _ (A.isPure_and_localRank_eq_rank P (𝔟.b e)).1.1
+    have t1 : T.rel I N ≤ T.rel I (argumentInProof_393 ⊔ T.scale ((padicValInt P (s - u) : ℕ) * (2 * R : ℝ)) I) +
+        T.rel (argumentInProof_393 ⊔ T.scale ((padicValInt P (s - u) : ℕ) * (2 * R : ℝ)) I) N :=
       MeasuredSubmoduleSystem.relBound_2 _ _ _ _
     have hPadicValIntEqBy : T.scale ((padicValInt P (s - u) : ℕ) * (2 * R : ℝ)) I ≤ N := by
       refine le_trans ?_ hTraceIdentity
@@ -196,10 +196,10 @@ theorem padicValIntBound_3 {𝔟 : SaturatedFamily A.M} (h : 𝔟.HasFiniteDegre
         simp [hn]; ring
       rw [hAlgebraMapEqAeval, e1]
       exact (T.monotoneInProof _ hpure.1.1 T.hSSIdentityMem).2 hIntegrableOnEqBy
-    have t2 : T.rel (submoduleSystemSub_37 ⊔ T.scale ((padicValInt P (s - u) : ℕ) * (2 * R : ℝ)) I) N ≤ T.rel ratFuncSubmodule_2 N := by
-      calc _ ≤ T.rel submoduleSystemSub_37 N + T.rel (T.scale ((padicValInt P (s - u) : ℕ) * (2 * R : ℝ)) I) N := by
-            simpa using RelAddEdistTheory.relBound_9 _ submoduleSystemSub_37 N _ N
-        _ = T.rel submoduleSystemSub_37 N := by rw [T.rel_eq_zero_of_le hPadicValIntEqBy, add_zero]
+    have t2 : T.rel (argumentInProof_393 ⊔ T.scale ((padicValInt P (s - u) : ℕ) * (2 * R : ℝ)) I) N ≤ T.rel ratFuncSubmodule_2 N := by
+      calc _ ≤ T.rel argumentInProof_393 N + T.rel (T.scale ((padicValInt P (s - u) : ℕ) * (2 * R : ℝ)) I) N := by
+            simpa using RelAddEdistTheory.relBound_9 _ argumentInProof_393 N _ N
+        _ = T.rel argumentInProof_393 N := by rw [T.rel_eq_zero_of_le hPadicValIntEqBy, add_zero]
         _ ≤ T.rel (ratFuncSubmodule_2 ⊔ Y) N := RelAddEdistTheory.relBound_3 _ (h2.trans h3) N
         _ ≤ T.rel ratFuncSubmodule_2 N + T.rel Y N := by simpa using RelAddEdistTheory.relBound_9 _ ratFuncSubmodule_2 N Y N
         _ = T.rel ratFuncSubmodule_2 N := by rw [T.rel_eq_zero_of_le hTraceIdentity, add_zero]

@@ -56,9 +56,9 @@ theorem addLeFactorial_6 {G G' : ℕ → ℕ} (hG : Lift G G') (g : ℕ) :
   have h := hG.1
   have h₁ : G (g + 2) ≤ G^[2] g := h.powBoundInProof_4 (i := 1) (show g + 2 ≤ G^[1] g from h.addBound_4 g)
   have h₂ : (G (g + 2)).factorial * G (g + 2) ^ G (g + 2) ≤ G^[4] g :=
-    h.mulLeMax (h.factorialLeExp h₁) (h.derivIdealSheafIterate_pow_le h₁ h₁)
+    h.mul_le_iterate_succ (h.factorial_le_iterate_succ h₁) (h.pow_le_iterate_succ h₁ h₁)
   have h₃ : G^[4] g < G^[4 + 1] g := by
-    have := h.valuationStrictBound_2 (G^[4] g)
+    have := h.lt_apply (G^[4] g)
     rwa [← Function.iterate_succ_apply' G 4 g] at this
   have h₄ := hG.le (Nat.succ_le_of_lt h₃) (by norm_num)
   exact ⟨hG.le h₁ (by norm_num), by omega⟩

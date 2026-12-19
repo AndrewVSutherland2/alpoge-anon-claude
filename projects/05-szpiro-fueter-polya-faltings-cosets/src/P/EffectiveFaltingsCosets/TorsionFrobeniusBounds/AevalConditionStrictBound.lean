@@ -11,13 +11,13 @@ open NumberField Module MvPolynomial Arithmetic.V.EffectiveForm
 
 namespace GCondition
 
-theorem bBound_2 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b ≤ G b :=
+theorem bBound_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b :=
   (Nat.le_add_right b 2).trans ((Nat.le_self_pow (n := b + 2) (by omega) (b + 2)).trans (hG.2 b))
 
-theorem powBoundInProof_38 {G G' : ℕ → ℕ} (hJImpl : ClosedConditionDimCondition 1 G G') {i b : ℕ} (hi : i ≤ G^[99] b) : G^[i] b ≤ G' b :=
+theorem powBoundInProof_38 {G G' : ℕ → ℕ} (hJImpl : JumpLift 1 G G') {i b : ℕ} (hi : i ≤ G^[99] b) : G^[i] b ≤ G' b :=
   (Function.monotone_iterate_of_id_le (fun x => bBound_2 hJImpl.1 x) hi b).trans (hJImpl.2 b)
 
-theorem powBoundInProof_507 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : 3 * G^[20] b + 20 ≤ G^[99] b := by
+theorem powBoundInProof_507 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : 3 * G^[20] b + 20 ≤ G^[99] b := by
   have hidImpl : id ≤ G := fun x => bBound_2 hG x
   have h4 : 4 ≤ G^[20] b := by
     have h1 : G^[1] b ≤ G^[20] b := Function.monotone_iterate_of_id_le hidImpl (by norm_num) b
@@ -53,7 +53,7 @@ theorem monoInProof_20 {S : UltrafilterTendstoTendstoCharZero} {g g' : ℕ} (h :
   ⟨hδ.1, hδ.2.1, hδ.2.2.1, fun l => (hδ.2.2.2 l).mono h⟩
 
 
-theorem aevalConditionStrictBound {G G' : ℕ → ℕ} (hAC : PointGeneratesCondition) (hIS : MvPolynomialHomogeneousCondition) (hJImpl : ClosedConditionDimCondition 1 G G')
+theorem aevalConditionStrictBound {G G' : ℕ → ℕ} (hAC : PointGeneratesCondition) (hIS : MvPolynomialHomogeneousCondition) (hJImpl : JumpLift 1 G G')
     (hT : BallEtaleSizedIteratesData G) (hRS : PolynomialCardCondition G) (hFPImpl : CharZeroIsAlgClosedCondition_30 G) (hSW : PointSupportMatrixCondition_3 G)
     (S : UltrafilterTendstoTendstoCharZero) (g : ℕ) (θ : S.k) (hS : S.GenCardCondition g θ) (K₀ : Type) [Field K₀] [Algebra S.k K₀] [Algebra S.E K₀]
     [IsScalarTower S.k S.E K₀] (Z : S.G.Point K₀) (finiteIndexInProof_14 : Fin (S.r + 1)) (ζ : Fin (S.r + 1) → K₀)

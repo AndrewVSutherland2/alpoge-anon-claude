@@ -56,12 +56,12 @@ theorem pairIdentity_3 (int : MvPolynomialTopCondition_49) (hq : NumberFieldCond
   have zMod_16 : ∀ {t}, ρ ≤ t → TotalDegreeTopCondition (AevalNormCondition P₀ T) (W ^ t) := fun l _ p => p.1.trans (hT.trans (powBoundInProof_11 h l))
   have hx : ∀ (a : Fin N → AlgebraicClosureCarrier) (H : ℝ), w.U ≤ H → (∀ l, affineHeightEqLogHeight (a l) ≤ H) → computableGt_8 a ≤ W * H := fun a H u l =>
     ((hq.2.1 N a).2.2 H l).trans (mul_le_mul_of_nonneg_right (Nat.cast_le.2 hN) (by linarith))
-  have totalDegreeIffEval : ∀ {f : ℕ → FunctionFieldHeights.EncPrimrecCondition AlgebraicClosureCarrier N}, mvPowerSeries_3 f L W w.U → ∀ a, SubringLamCondition f 0 L a → computableGt_8 (fixedFieldMemIcc f 0 a L) ≤ W * (W ^ c' * w.U) →
+  have argumentInProof_518 : ∀ {f : ℕ → FunctionFieldHeights.EncPrimrecCondition AlgebraicClosureCarrier N}, mvPowerSeries_3 f L W w.U → ∀ a, SubringLamCondition f 0 L a → computableGt_8 (fixedFieldMemIcc f 0 a L) ≤ W * (W ^ c' * w.U) →
       computableGt_8 (fixedFieldMemIcc f 0 a n') ≤ w.U + w.U := fun s a o e => s.totalDegreeIffEval (c' + 1) (by omega) (o.le eL.ge) (by
         rw [← eL, pow_succ', mul_assoc]; linarith)
   have l' : 0 + n' ≤ L := by omega
   have smImpl : ∀ {f : ℕ → FunctionFieldHeights.EncPrimrecCondition AlgebraicClosureCarrier N}, mvPowerSeries_3 f L W w.U → ∀ a, SubringLamCondition f 0 L a → computableGt_8 (fixedFieldMemIcc f 0 a L) ≤ W * (W ^ c' * w.U) →
-      subringInProof_5 (valuationBound_10 f 0 n') (w.U + w.U) a := fun s a o e => s.smImpl l' (o.le (by omega)) (totalDegreeIffEval s a o e)
+      subringInProof_5 (valuationBound_10 f 0 n') (w.U + w.U) a := fun s a o e => s.smImpl l' (o.le (by omega)) (argumentInProof_518 s a o e)
   have dl : ∀ a, (∃ b, w.Dg a b) → SubringLamCondition w.f 0 L a ∧ computableGt_8 (fixedFieldMemIcc w.f 0 a L) ≤ w.U := fun a ⟨b, d⟩ =>
     ⟨(w.dg a b d).1, ((w.dg a b d).2.2 L le_rfl).1⟩
   obtain ⟨x, ex⟩ : ∃ x : ℝ, x = 1 + 1 / (W ^ ρ : ℕ) := ⟨_, rfl⟩
@@ -97,7 +97,7 @@ theorem pairIdentity_3 (int : MvPolynomialTopCondition_49) (hq : NumberFieldCond
       push_cast; rw [pow_succ] at this ⊢; linarith⟩
   have hNLeT_2 := (H0 0).trans (H1 0 (by omega))
   clear n2Impl
-  generalize (W : ℝ) ^ c' * w.U = M at totalDegreeIffEval smImpl H1 hNLeT_2
+  generalize (W : ℝ) ^ c' * w.U = M at argumentInProof_518 smImpl H1 hNLeT_2
   have hSupportEqSumLeCardNsmul : W * (Q * (Q * w.U)) ≤ W * M := mul_le_mul_of_nonneg_left (by linarith) (by linarith)
   have hAddEqProd : W * w.U ≤ W * (Q * (Q * w.U)) := mul_le_mul_of_nonneg_left (by linarith) (by linarith)
   have H3Impl : ∀ n u, u ≤ W * (Q * (Q * w.U)) → x * H n + G * (w.U + u) ≤ H (n + 1) := fun n u hu => by
@@ -112,12 +112,12 @@ theorem pairIdentity_3 (int : MvPolynomialTopCondition_49) (hq : NumberFieldCond
           (∀ l, affineHeightEqLogHeight (fixedFieldMemIcc w.f' 0 b L l) ≤ M) → ∀ j, w.μ.equivPerm_2 (subringInProof_20 j) (ψ j) a b ≤ β + δ) := fun ξ η t β t1 t2 b1Impl i i' g => by
     have constantCoeffEqAdd : ∀ a b, Pt t β a b → computableGt_8 (fixedFieldMemIcc w.f' 0 b L) ≤ W * M := fun a b p => hx _ M (t1.trans t2) fun l => (p.2.2.1 l).trans t2
     have o := (g.mono (fun a b p => bas a b p.1 (p.2.1.le (by omega)) (s'.inlLeExp (by linarith) l' (p.2.1.le (by omega))
-      (totalDegreeIffEval s' b p.2.1 (constantCoeffEqAdd a b p)) (by omega)) fun j => (p.2.2.2 j).trans b1Impl) (hT.trans (powBoundInProof_11 h (by omega)))).on
+      (argumentInProof_518 s' b p.2.1 (constantCoeffEqAdd a b p)) (by omega)) fun j => (p.2.2.2 j).trans b1Impl) (hT.trans (powBoundInProof_11 h (by omega)))).on
     refine ⟨o, ((cardDistinct _ _ _ L W L ρ w.U t Ω ξ η s s' (w.valuationBoundIdentity_39 (by omega)) le_rfl realInProof_37 (by omega) (by linarith) (zMod_16 le_rfl)
       (hvImpl.topElim i o) i (hvImpl.eq i i' o ▸ sInclusion _) (g.mono (fun a b p => ⟨(dl a p.1).1, p.2.1, (dl a p.1).2, p.2.2.1⟩)
         (powBoundInProof_11 h (by omega)))).depGt (evalInProof_2 _ _ _ _ w.μ _ _ Ω ξ η (W ^ (σ + ρ + 2)) _ β J subringInProof_20 ψ (powBoundInProof_461 h (by omega))
       ((univIdentitySupIdentityEq h le_rfl (by omega)).trans d.1) (w.valuationBoundIdentity_39 l') (w.hFinrankBound_2.1.trans (Nat.le_self_pow (by omega) W)) (by linarith)
-      (w.hU2Impl h (by omega)) i (fun j => (fromRowsEqMul j).imp fun B ⟨⟨A, a1, a2, a3, a4Impl, ackBound_2⟩, n⟩ => ⟨⟨A, a1, a2,
+      (w.U_add_U_le_mul_pow h (by omega)) i (fun j => (fromRowsEqMul j).imp fun B ⟨⟨A, a1, a2, a3, a4Impl, ackBound_2⟩, n⟩ => ⟨⟨A, a1, a2,
         a3.trans (powBoundInProof_11 h (by omega)), a4Impl.trans (powBoundInProof_11 h (by omega)), ackBound_2⟩, mt (algebraicIndependent_iff.1 i' B) n⟩)
       (g.mono (fun a b p => ⟨smImpl s a (dl a p.1).1 (by linarith [(dl a p.1).2]), smImpl s' b p.2.1 (constantCoeffEqAdd a b p), p.2.2.2⟩)
         (d'.trans (powBoundInProof_11 h (by omega)))))).mono (fun a b ⟨p, q⟩ => ⟨p.2.1, by rw [ex, hDLeG]; exact p.2.2, fun y z =>

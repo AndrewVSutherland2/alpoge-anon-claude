@@ -35,17 +35,17 @@ theorem powBoundInProof_983 {Θ : ℝ} (hΘ : 2 ≤ Θ) (n : ℕ) : (n : ℝ) �
   nlinarith
 
 theorem logIdentity_48 : ∀ c₀ c : ℕ, ∃ c' : ℕ, ∀ (ce : ℕ) (B x : ℝ) (sc : UltrafilterTendstoAtTopRepData) (h η Θ : ℝ) (hh : 0 < h) (hη : 0 < η)
-    (existsCongr : η ≤ 1 / 50) (i₀ hMap : ℕ), RpowLeRpowOfExponentLeRpowOneTheory.AddBoundThinThinData ce c' B x sc h → c₀ ≤ ce → ResidueFamilyEstimates.TendstoNhdsCondition sc → 100 ≤ Θ →
-    Θ ^ c' ≤ sc.T → η⁻¹ ≤ Θ → (i₀ : ℝ) * η ≤ c * Real.log Θ + 1 → hMap = ⌈Real.log 2 / η⌉₊ →
-    ParWidthFactorialBoundTestData c₀ sc (Base.expMulPos h η hh hη existsCongr i₀ hMap) ∧ SubringOrderExponentTestData c sc (Base.expMulPos h η hh hη existsCongr i₀ hMap) sc.T ∧
-      ((Base.expMulPos h η hh hη existsCongr i₀ hMap).β * sc.T) ^ c ≤ sc.G := by
+    (existsCongr : η ≤ 1 / 50) (i₀ argumentInProof_413 : ℕ), RpowLeRpowOfExponentLeRpowOneTheory.AddBoundThinThinData ce c' B x sc h → c₀ ≤ ce → ResidueFamilyEstimates.TendstoNhdsCondition sc → 100 ≤ Θ →
+    Θ ^ c' ≤ sc.T → η⁻¹ ≤ Θ → (i₀ : ℝ) * η ≤ c * Real.log Θ + 1 → argumentInProof_413 = ⌈Real.log 2 / η⌉₊ →
+    ParWidthFactorialBoundTestData c₀ sc (Base.expMulPos h η hh hη existsCongr i₀ argumentInProof_413) ∧ SubringOrderExponentTestData c sc (Base.expMulPos h η hh hη existsCongr i₀ argumentInProof_413) sc.T ∧
+      ((Base.expMulPos h η hh hη existsCongr i₀ argumentInProof_413).β * sc.T) ^ c ≤ sc.G := by
   intro c₀ c
   refine ⟨c₀ + c + 6, ?_⟩
-  intro ce B x sc h η Θ hh hη existsCongr i₀ hMap hS hce _ hΘ hPowBound_3 hLe_80 hi₀ hLogIdentity_7
-  obtain ⟨g, hg⟩ : ∃ g, g = Base.expMulPos h η hh hη existsCongr i₀ hMap := ⟨_, rfl⟩
+  intro ce B x sc h η Θ hh hη existsCongr i₀ argumentInProof_413 hS hce _ hΘ hPowBound_3 hLe_80 hi₀ hLogIdentity_7
+  obtain ⟨g, hg⟩ : ∃ g, g = Base.expMulPos h η hh hη existsCongr i₀ argumentInProof_413 := ⟨_, rfl⟩
   rw [← hg]
   have hβ : g.β = h * Real.exp (-((i₀ : ℝ) * η)) := by rw [hg]; rfl
-  have hToNatIdentity : g.K = i₀ + hMap := by rw [hg]; rfl
+  have hToNatIdentity : g.K = i₀ + argumentInProof_413 := by rw [hg]; rfl
   have hEqInProof_45 : g.η = η := by rw [hg]; rfl
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := by linarith [sc.tEqLeSelfPowLe]
   have hT0Impl : (0 : ℝ) < sc.T := by linarith
@@ -53,20 +53,20 @@ theorem logIdentity_48 : ∀ c₀ c : ℕ, ∃ c' : ℕ, ∀ (ce : ℕ) (B x : �
   have hFrameIdentity_4 : (0 : ℝ) < Θ := by linarith
   have hPowIdentity_43 : ∀ n, n ≤ c₀ + c + 6 → Θ ^ n ≤ sc.T := fun n hn =>
     (pow_le_pow_right₀ hOneStrictBound_2 hn).trans hPowBound_3
-  have differentiableOnEqExp : 0 ≤ Real.log Θ := Real.log_nonneg hOneStrictBound_2
+  have argumentInProof_397 : 0 ≤ Real.log Θ := Real.log_nonneg hOneStrictBound_2
   have hLogEqBy_5 : Real.log Θ ≤ Θ := (Real.log_le_sub_one_of_pos hFrameIdentity_4).trans (by linarith)
   have hPowBound_98 : 0 < η⁻¹ := inv_pos.mpr hη
   have hl2Impl : Real.log 2 < 7 / 10 := by have := Real.log_two_lt_d9; linarith
   have hLogEqLogNonneg_6 : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)
   have hE : Real.exp (i₀ * η) ≤ sc.T :=
     (expLePow_39 hΘ (by linarith)).trans (hPowIdentity_43 (c + 1) (by omega))
-  have hLogEqBy_265 : (hMap : ℝ) < Real.log 2 / η + 1 := by
+  have hLogEqBy_265 : (argumentInProof_413 : ℝ) < Real.log 2 / η + 1 := by
     rw [hLogIdentity_7]; exact Nat.ceil_lt_add_one (div_nonneg hLogEqLogNonneg_6 hη.le)
-  have hLogEqBy_69 : (hMap : ℝ) * η ≤ 1 := by
-    have h1 : (hMap : ℝ) * η < (Real.log 2 / η + 1) * η := mul_lt_mul_of_pos_right hLogEqBy_265 hη
+  have hLogEqBy_69 : (argumentInProof_413 : ℝ) * η ≤ 1 := by
+    have h1 : (argumentInProof_413 : ℝ) * η < (Real.log 2 / η + 1) * η := mul_lt_mul_of_pos_right hLogEqBy_265 hη
     rw [add_mul, div_mul_cancel₀ _ hη.ne'] at h1
     linarith
-  have hAddEqBy_195 : (hMap : ℝ) ≤ Θ + 1 := by
+  have hAddEqBy_195 : (argumentInProof_413 : ℝ) ≤ Θ + 1 := by
     have h1 : Real.log 2 / η ≤ Θ := by
       rw [div_eq_mul_inv]
       calc Real.log 2 * η⁻¹ ≤ 1 * η⁻¹ := mul_le_mul_of_nonneg_right (by linarith) hPowBound_98.le
@@ -85,8 +85,8 @@ theorem logIdentity_48 : ∀ c₀ c : ℕ, ∃ c' : ℕ, ∀ (ce : ℕ) (B x : �
     have hc := powBoundInProof_983 (by linarith : (2 : ℝ) ≤ Θ) (c + 3)
     push_cast at hc
     have hc0 : (0 : ℝ) ≤ c := Nat.cast_nonneg c
-    have h3 : (i₀ : ℝ) + hMap ≤ (c + 3) * Θ ^ 2 := by nlinarith
-    calc (i₀ : ℝ) + hMap ≤ (c + 3) * Θ ^ 2 := h3
+    have h3 : (i₀ : ℝ) + argumentInProof_413 ≤ (c + 3) * Θ ^ 2 := by nlinarith
+    calc (i₀ : ℝ) + argumentInProof_413 ≤ (c + 3) * Θ ^ 2 := h3
       _ ≤ Θ ^ (c + 3) * Θ ^ 2 := by gcongr
       _ = Θ ^ (c + 5) := by rw [← pow_add]
       _ ≤ sc.T := hPowIdentity_43 (c + 5) (by omega)

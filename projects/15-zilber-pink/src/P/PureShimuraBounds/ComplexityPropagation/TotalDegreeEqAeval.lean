@@ -15,7 +15,7 @@ theorem valuationBoundContainsSpecialLe (k R : ℕ) : A (9 * k) R ≤ F^[k] R :=
   | succ k ih => rw [Function.iterate_succ_apply', mul_add, add_comm, ← addIdentity_4]; exact (g.le _).trans (g.mono ih)
 omit g in
 theorem mulEqDiagonal (j : ℕ) : F (F^[j] R) ≤ F^[j + 1] R := (Function.iterate_succ_apply' F j R).ge
-variable (b : ContainsSpecialLinearImpl R)
+variable (b : IsLarge R)
 include b
 omit g in
 theorem polynomialXSubCNeZero {K : Type} [CommRing K] (l : c ≤ R) : IsAlgebraicSubringCondition R (c : K) := by
@@ -25,7 +25,7 @@ variable (j : ℕ) {K ι : Type} [CommRing K] {x y : K} {s : Finset ι} {u v : �
 theorem evalGtIdentity (h : a ≤ F^[j] R) (h' : c ≤ F^[j] R) : a * c ≤ F^[j + 1] R :=
   (mulLeMax h h').trans ((submoduleCompletionMonotoneIterate g (containsSpecialLinear_2 g b j) (k := 1)).trans (mulEqDiagonal j))
 theorem evalIdentity_4 (h : a ≤ F^[j] R) (h' : c ≤ F^[j] R) : a ^ c ≤ F^[j + 1] R :=
-  (derivIdealSheafIterate_pow_le (le_add_right h) (le_add_right h')).trans ((submoduleCompletionMonotoneIterate g (containsSpecialLinear_2 g b j) (k := 1)).trans (mulEqDiagonal j))
+  (pow_le_of_le_add_two (le_add_right h) (le_add_right h')).trans ((submoduleCompletionMonotoneIterate g (containsSpecialLinear_2 g b j) (k := 1)).trans (mulEqDiagonal j))
 theorem natDegreeNeEval_2 (h : a ≤ F^[j] R) (h' : c ≤ F^[j] R) : a + c ≤ F^[j + 1] R := (addBound_37 g (containsSpecialLinear_2 g b j) h h').trans (mulEqDiagonal j)
 theorem algGt (h : IsAlgebraicSubringCondition (F^[j] R) x) (h' : IsAlgebraicSubringCondition (F^[j] R) y) : IsAlgebraicSubringCondition (F^[j + 1] R) (x + y) := subringMono (subringMonoSubringCard_2 g (containsSpecialLinear_2 g b j) h h') (mulEqDiagonal j)
 theorem subringMonoSubmodule (h : IsAlgebraicSubringCondition (F^[j] R) x) (h' : IsAlgebraicSubringCondition (F^[j] R) y) : IsAlgebraicSubringCondition (F^[j + 1] R) (x - y) := subringMono (subringCardSubringMono g (containsSpecialLinear_2 g b j) h h') (mulEqDiagonal j)
@@ -80,17 +80,17 @@ theorem aevalIdentity_3 (l : n ≤ R) {M : FlipCondition n ℚ} (h : subringInPr
           simp [dotProduct, add_mul, sub_mul, sum_add_distrib, Pi.single_apply, k], by
           rw [map_sub] at hψ
           simpa using (Rat.cast_ne_zero (α := ℂ)).2 hψ⟩
-      have rangeMeasure : ∀ i, ((x i).num : ℚ) = x i := fun i => Rat.coe_int_num_of_den_eq_one (x2Impl i).1
+      have argumentInProof_501 : ∀ i, ((x i).num : ℚ) = x i := fun i => Rat.coe_int_num_of_den_eq_one (x2Impl i).1
       refine ⟨fun i => (x i).num, fun p q r k => ?_, fun i => ?_, fun k => powBoundInProof_2 ?_⟩
       · have := x1 _ ⟨p, q, r, k, rfl⟩
         simp only [dotProduct, add_mul, sub_mul, sum_add_distrib, sum_sub_distrib, Pi.single_apply, ite_mul, one_mul, zero_mul,
           sum_ite_eq', mem_univ, if_true, sub_eq_zero] at this
-        rw [← rangeMeasure p, ← rangeMeasure q, ← rangeMeasure r] at this
+        rw [← argumentInProof_501 p, ← argumentInProof_501 q, ← argumentInProof_501 r] at this
         exact_mod_cast this.symm
       · have := (x2Impl i).2
-        rw [← rangeMeasure i] at this
+        rw [← argumentInProof_501 i] at this
         exact_mod_cast this
-      · rw [map_sub, MvPolynomial.eval_X, MvPolynomial.eval_X, ← rangeMeasure a, ← rangeMeasure a', show (x a).num = (x a').num from k, sub_self])
+      · rw [map_sub, MvPolynomial.eval_X, MvPolynomial.eval_X, ← argumentInProof_501 a, ← argumentInProof_501 a', show (x a).num = (x a').num from k, sub_self])
     (M := F^[7] R) (evalGtIdentity g b 6 (evalIdentity_4 g b 5 (natDegreeNeEval_2 g b 4 (evalGtIdentity g b 3 (b2Impl (B 3)) b3Impl) (b2Impl (B 4))) (lc.trans (up g R 0 5)))
       ((evalGtIdentity g b 3 b3Impl b3Impl).trans (up g R 4 6)))
   replace u1 : u ≤ F^[11] R := u1.trans (evalGtIdentity g b 10 ((evalGtIdentity g b 0 lc lc).trans (up g R 1 10))

@@ -5,7 +5,7 @@ namespace Arithmetic.FunctionFieldCurves.Pair
 
 theorem unfoldCutOutInWeight : CutOutInWeightFinrankCondition := by
   intro hA
-  unfold CutOutInWeightImpl
+  unfold AdelicDegreeBasics
   intro L Ω _ _ _ t hB V _ _ ν W hν
   have := DropEqExistsLtOfLtCsSupTheory.finiteDimensionalInProof_11 hν
   exact ⟨fun a ε hε ha hW => DropEqExistsLtOfLtCsSupTheory.pderivEqAeval hε ha hW,

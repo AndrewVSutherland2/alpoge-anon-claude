@@ -109,7 +109,7 @@ theorem sqrtLeAdd_2 {q b k q₀ q' : ℕ} [NeZero q] [NeZero q₀] [NeZero q'] (
   refine ⟨X, Y, submoduleIndep hMulEqGcdA hDLeG, ?_⟩
   intro m _ hmb
   have hm0 : 0 < m := NeZero.pos m
-  obtain ⟨GenDirectSumSubmodulesMatrixSubCases, hCommuteIdentity_2, hSubmoduleIdentity_3, hSubEqIffEqAdd, hFinsuppIdentityZMod⟩ := finsuppIdentity (ZMod m) (I ∪ SubringSubfieldCondition ∪ LamAlgebraicNumbersCondition)
+  obtain ⟨argumentInProof_178, hCommuteIdentity_2, hSubmoduleIdentity_3, hSubEqIffEqAdd, hFinsuppIdentityZMod⟩ := finsuppIdentity (ZMod m) (I ∪ SubringSubfieldCondition ∪ LamAlgebraicNumbersCondition)
   have hDependsOnIdentity_14 := dependsOnInProof_2 hFinsuppIdentityZMod
   obtain ⟨FC, JD, hDBound, hFinsuppIdentityZMod_2, hFinsuppIdentityZMod_4⟩ := finsuppIdentity (ZMod m) (I ∪ SubringSubfieldCondition ∪ LamAlgebraicNumbersCondition ∪ hCommuteIdentity_2)
   have hDependsOnIdentity_8 := dependsOnInProof_2 hFinsuppIdentityZMod_4
@@ -120,7 +120,7 @@ theorem sqrtLeAdd_2 {q b k q₀ q' : ℕ} [NeZero q] [NeZero q₀] [NeZero q'] (
     have h := ZMod.val_cast_of_lt hv'
     rw [← e]
     exact h.symm
-  let E := submoduleInProof_212 m (q / m) zMod_279 L GenDirectSumSubmodulesMatrixSubCases
+  let E := submoduleInProof_212 m (q / m) zMod_279 L argumentInProof_178
   let HasDerivAtCondition := submoduleInProof_212 m (b / m) zMod_279 C FC
   let E₀ : MixedSampleSpace → ZMod m := fun ω => (((B ω).val : ℕ) : ZMod m) - HasDerivAtCondition ω
   have hIE : Disjoint I hCommuteIdentity_2 := Finset.disjoint_of_subset_left (by intro x hx; simp [hx]) hSubmoduleIdentity_3

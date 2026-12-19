@@ -35,12 +35,12 @@ theorem selSubDep (cn : ClosureIsPreconnectedCondition) (inj : ValuationSubringA
   have cm : ∀ d f, (w.comap (T.ext (T.ρ d).toRingEquiv).toRingHom).valuation (T.ι f) < 1 ↔ w.valuation (T.ι (T.ρ d f)) < 1 := fun d f =>
     (comapIffValuation_8 _ _ _).trans (by rw [show (T.ext (T.ρ d).toRingEquiv).toRingHom (T.ι f) = T.ι (T.ρ d f) from isFractionRingRingEquivOfRingEquivEq _ _])
   obtain ⟨Q, _, hQ⟩ := W.1.cenImpl A'
-  choose R R1Impl R2Impl using fun i => (W.1.comapSubmodule (mul_mem hγ (l.2.1 (a1 i)))).cenImpl A'
+  choose R R1Impl R2Impl using fun i => (W.1.comap (mul_mem hγ (l.2.1 (a1 i)))).cenImpl A'
   obtain ⟨i, -, hi⟩ := (Ideal.subset_union_prime (s := Finset.univ) (f := R) i₀ i₀ (fun i _ _ _ => R1Impl i) (I := Q)).1 fun b hb => by
     have n := (hQ (∏ i, ⟨_, l'.adjoinLeSubmodule V (l.2.1 (a1 i)) b.2⟩)).1 (Q.mem_of_dvd (Finset.dvd_prod_of_mem _ (Finset.mem_univ i₀))
       ((congrArg (· ∈ Q) (Subtype.ext ((m.valuationBound_12.1 b.2).1 _ a2) : ⟨_, l'.adjoinLeSubmodule V (l.2.1 (a1 i₀)) b.2⟩ = b)).mpr hb))
     rw [SubmonoidClass.coe_finset_prod] at n
-    have := (cm _ _).1 (cn T m V K π s' p hp differentiableOnGtEval valuationLtOne cp A l.1 l.2.1 etaleLam w _ W.1 (W.1.comapSubmodule hγ) _ (m.valuationBound_12.2 ⟨(a3 _ (m.valuationBound_12.1 b.2).1).2.2,
+    have := (cm _ _).1 (cn T m V K π s' p hp differentiableOnGtEval valuationLtOne cp A l.1 l.2.1 etaleLam w _ W.1 (W.1.comap hγ) _ (m.valuationBound_12.2 ⟨(a3 _ (m.valuationBound_12.1 b.2).1).2.2,
       (m.valuationBound_12.1 (prod_mem fun i _ => l'.adjoinLeSubmodule V (l.2.1 (a1 i)) b.2)).2⟩) n)
     by_contra z
     refine this.ne ?_
@@ -85,12 +85,12 @@ theorem selSubDep (cn : ClosureIsPreconnectedCondition) (inj : ValuationSubringA
       exact singleEqInr W (subringInProof_116 inj G c (m.aevalMemDegree V n)) (by rw [c.2.2.1, v.2]))⟩) fun f => (w.valuation_lt_one_iff _).2
     (scaleRootsIffEval w ((T.ι.comp (T.ρ d : T.R →+* T.R)).toAddMonoidHom - (T.ι.comp (T.ρ γ' : T.R →+* T.R)).toAddMonoidHom) (fun j f t h => by
       have f1 := (m.valuationBound_12.1 t).1
-      have valuationSubringValuation := m.fMembership_2 (I 0)
+      have argumentInProof_521 := m.fMembership_2 (I 0)
       have u := w.valuation.map_sub_lt (withTopLtAdd W ((cg j _ ((mvPolynomialInProof_3 l).adjoinLeSubmodule V r t) (matrixInProof_130 h)).2 (I 0))) (sf _ (wMemSubmodule le ((subgroupRingAut _).sub_mem
-        ((subgroupRingAut _).mul_mem ((subgroupRingAut _).pow_mem (wMemSubmodule (inf_le_left.trans l.2.1) valuationSubringValuation) _) (wMemSubmodule inf_le_right
-          (subEqZeroMatrixMembershipEq B.pb.1 ((S.2.2.1 f).2 f1)))) ((subgroupRingAut _).mul_mem ((subgroupRingAut _).pow_mem (wMemSubmodule inf_le_right (subEqZeroMatrixMembershipEq B.pb.1 (wMemSubmodule l.2.1 valuationSubringValuation))) _)
+        ((subgroupRingAut _).mul_mem ((subgroupRingAut _).pow_mem (wMemSubmodule (inf_le_left.trans l.2.1) argumentInProof_521) _) (wMemSubmodule inf_le_right
+          (subEqZeroMatrixMembershipEq B.pb.1 ((S.2.2.1 f).2 f1)))) ((subgroupRingAut _).mul_mem ((subgroupRingAut _).pow_mem (wMemSubmodule inf_le_right (subEqZeroMatrixMembershipEq B.pb.1 (wMemSubmodule l.2.1 argumentInProof_521))) _)
           ((subgroupRingAut _).pow_mem (wMemSubmodule inf_le_left f1) _)))) (withTopLtAdd W ((cg j f t h).2 (I 0))))
-      simp only [map_sub, map_mul, map_pow, (mulIdentity_114 B.pb.1 d _).trans (congrArg Φ (k f f1)), subEqZeroMatrixMembershipEq B.pb.1 valuationSubringValuation d d1.1, valuationSubringValuation _ d1.2] at u
+      simp only [map_sub, map_mul, map_pow, (mulIdentity_114 B.pb.1 d _).trans (congrArg Φ (k f f1)), subEqZeroMatrixMembershipEq B.pb.1 argumentInProof_521 d d1.1, argumentInProof_521 _ d1.2] at u
       rw [sub_sub_sub_cancel_left, ← mul_sub, map_mul, map_pow, singleEqInr W (B.fr _).1 (by rw [c.2.2.1, subringConstantCoeffEq B, (valuationIdentity_32 G c).2]), one_pow,
         one_mul] at u
       exact valuationLtOne_142 w hp (by simpa using (W.1.valuationIff_11 p).2 (by simpa using valuationLtOne.existsMvPolynomialTotalDegree.1)) (toSubmoduleInProof_3 d1.2 f t) (toSubmoduleInProof_3 r f t) u) f.1 f.2)
@@ -138,9 +138,9 @@ theorem canonicalHeights_5 (inj : ValuationSubringAevalCondition) : AddSubgroupM
     exact eq_one_of_one_le_mul_left ((V.valuation_le_one_iff _).2 (pt.1 i)) ((V.valuation_le_one_iff _).2 (pow_mem (on.1.1 k) (p ^ e)))
       (by rw [← map_mul, valuationEqOne_75 this (by rw [map_mul, map_pow, u, v, one_pow, one_mul])])
   have n0 : T.ev (s • g • y) (m.z i) ≠ 0 := fun z => by simp [z] at u'
-  have fderivEqAdd : V.valuation (T.ev y (m.z i) ^ p ^ e / T.ev (s • g • y) (m.z i)) = 1 := by rw [map_div₀, map_pow, u, u', one_pow, div_one]
-  let t := Units.mk0 _ fun z => zero_ne_one ((map_zero V.valuation).symm.trans (z ▸ fderivEqAdd))
-  have pt' := motiveMulMem pt (t := t) fderivEqAdd
+  have argumentInProof_470 : V.valuation (T.ev y (m.z i) ^ p ^ e / T.ev (s • g • y) (m.z i)) = 1 := by rw [map_div₀, map_pow, u, u', one_pow, div_one]
+  let t := Units.mk0 _ fun z => zero_ne_one ((map_zero V.valuation).symm.trans (z ▸ argumentInProof_470))
+  have pt' := motiveMulMem pt (t := t) argumentInProof_470
   have c : ∀ f ∈ m.B V A, V.valuation (T.ev (t • s • g • y) f - T.ev y' f) < 1 := fun f r => by
     obtain ⟨f, rfl⟩ := Ψ.surjective f
     refine scaleRootsIffEval V (((T.ev (t • s • g • y) : T.R →+* ℂ).comp Ψ.toRingHom).toAddMonoidHom -

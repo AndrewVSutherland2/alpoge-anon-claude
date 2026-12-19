@@ -17,7 +17,7 @@ private lemma leadingCoeffLeRange {F : Type*} [Field F] (v : AbsoluteValue F ℝ
   have hM : ∀ k ≤ n, v (Q.coeff k) ≤ M := fun k hk =>
     Finite.le_ciSup_of_le (⟨k, by omega⟩ : Fin (n + 1)) le_rfl
   have hlead : v Q.leadingCoeff ≤ M := hM n le_rfl
-  have hAlgebraMapNeZero : 0 < v Q.leadingCoeff := v.pos (leadingCoeff_ne_zero.mpr hQ)
+  have argumentInProof_405 : 0 < v Q.leadingCoeff := v.pos (leadingCoeff_ne_zero.mpr hQ)
   rcases le_or_gt (v α) 1 with hα | hα
   · rw [max_eq_right hα, mul_one]
     linarith
@@ -39,7 +39,7 @@ private lemma leadingCoeffLeRange {F : Type*} [Field F] (v : AbsoluteValue F ℝ
             exact mul_le_mul_of_nonneg_right (hM i (by simp at hi; omega)) (by positivity)
         _ = M * ∑ i ∈ Finset.range n, r ^ i := by rw [Finset.mul_sum]
     have hg := geom_sum_mul r n
-    have hMPos : 0 < M := lt_of_lt_of_le hAlgebraMapNeZero hlead
+    have hMPos : 0 < M := lt_of_lt_of_le argumentInProof_405 hlead
     have hrn : 0 < r ^ n := by positivity
     have h2 : v Q.leadingCoeff * (r - 1) * r ^ n < M * r ^ n := by
       calc v Q.leadingCoeff * (r - 1) * r ^ n = v Q.leadingCoeff * r ^ n * (r - 1) := by ring
@@ -200,7 +200,7 @@ theorem abcStatementLeAdd {P : (𝓞 K)[X]} {Λ : ℝ} (hP0 : P ≠ 0)
   have hbound : Height.mulHeight₁ t₀ ≤ (2 * Real.exp Λ) ^ finrank ℚ K := by
     rw [mul_pow, ← htwImpl]
     exact hmul.trans (mul_le_mul_of_nonneg_left (htwImpl ▸ hb) (by positivity))
-  have differentiableOnEqExp : Height.logHeight₁ t₀ ≤ finrank ℚ K * (Real.log 2 + Λ) := by
+  have argumentInProof_397 : Height.logHeight₁ t₀ ≤ finrank ℚ K * (Real.log 2 + Λ) := by
     rw [Height.logHeight₁_eq_log_mulHeight₁]
     calc Real.log (Height.mulHeight₁ t₀) ≤ Real.log ((2 * Real.exp Λ) ^ finrank ℚ K) :=
           Real.log_le_log (Height.mulHeight₁_pos _) hbound

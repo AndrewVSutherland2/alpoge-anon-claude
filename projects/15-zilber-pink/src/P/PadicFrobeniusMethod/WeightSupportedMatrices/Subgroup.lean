@@ -51,7 +51,7 @@ theorem toLocMvPowerSeries (psImpl : PrimeLiftCondition) (bij : Function.Bijecti
   generalize hs : MvPowerSeries.map e.toRingHomSubtype = s at c ⊢
   have maxInProof_6 : ∀ g : FlipCondition e.s.N e.W, (g.map e.toRingHomSubtype).map C = (g.map C).map s := fun g => by
     rw [← hs]; exact Matrix.ext fun i j => (map_C e.toRingHomSubtype (g i j)).symm
-  have hh : ∀ {G : FlipCondition e.s.N (SubmoduleSystemMatrixCondition 1 e.W)}, (p : SubmoduleSystemMatrixCondition 1 e.W) ∣ coeffEqSum e.H e.μ (G.map s) → (p : SubmoduleSystemMatrixCondition 1 e.W) ∣ coeffEqSum e.H e.μ G := fun {G} d => by
+  have hh : ∀ {G : FlipCondition e.s.N (FinMvPowerSeries 1 e.W)}, (p : FinMvPowerSeries 1 e.W) ∣ coeffEqSum e.H e.μ (G.map s) → (p : FinMvPowerSeries 1 e.W) ∣ coeffEqSum e.H e.μ G := fun {G} d => by
     have := map_dvd (MvPowerSeries.map (RingEquiv.ofBijective _ bij).symm.toRingHom) (dvd_trans d (dvd_of_eq
       (show coeffEqSum e.H e.μ (G.map s) = s (coeffEqSum e.H e.μ G) from (s.map_det _).symm)))
     rwa [map_natCast, ← hs, show ∀ f, MvPowerSeries.map (RingEquiv.ofBijective _ bij).symm.toRingHom (MvPowerSeries.map e.toRingHomSubtype f) = f
@@ -108,20 +108,20 @@ theorem mvPowerSeriesIdentity_16 (psImpl : PrimeLiftCondition) (K : submoduleSub
   obtain ⟨E', o', c, matrixInProof_8, z, oneMemPow, powBoundInProof⟩ := T.on _ _ _ _ _ o m expSym_3
   obtain ⟨isUnitDet_3, w, m, l⟩ := m
   have z := psImpl p 1 _ _ mvPolynomialIsHomogeneous r.finrankEqSubmodule.1.1 r.finrankEqSubmodule.1.2.1
-  refine ⟨⟨y', u * P.a, _⟩, rfl, ⟨c, _, _, _, relativeInequalityAt (h := e.C (h * (k.map constantCoeff).map e.W.subtype)) matrixInProof_8
-    (by rw [← q]; exact coprimeOneLeftAdjoinIff) primeWittVector_2 oneMemPow, relativeInequalityAt matrixInProof_8 coprimeOneLeftAdjoinIff (mulMemExistsSingle isUnitDet_3 primeWittVector_2) powBoundInProof, fun f => G.co _,
+  refine ⟨⟨y', u * P.a, _⟩, rfl, ⟨c, _, _, _, presentedInChart_of_eq (h := e.C (h * (k.map constantCoeff).map e.W.subtype)) matrixInProof_8
+    (by rw [← q]; exact coprimeOneLeftAdjoinIff) primeWittVector_2 oneMemPow, presentedInChart_of_eq matrixInProof_8 coprimeOneLeftAdjoinIff (mulMemExistsSingle isUnitDet_3 primeWittVector_2) powBoundInProof, fun f => G.co _,
     y', w, u, _, m, l, coprimeOneLeftAdjoinIff⟩, T.evalEqZero_3 K z.2.2.1 (z.2.1 _ r.finrankEqSubmodule.1) ⟨φ₀, l₀, famInProof_31 t _ (integralBound psImpl mvPolynomialIsHomogeneous r.finrankEqSubmodule.1)⟩, E', ?_, ?_⟩
   · rwa [← RingHom.comp_assoc _ e.ι, ringHomSubtypeEq G] at o'
   · rw [matrixSuccEq, Matrix.map_mul]; rfl
 include h3
-theorem existsEtaleCoordinatesSubgroup (c : M.Coprime p) {a : EtaleCoordinates e.w 𝒞 e.s (3 * M)} (measureInProof_2 : a ∈ e.𝒜 _) (m : ExistsSingleSubfieldCondition 𝒞 y y' u e.v.σ) :
+theorem existsEtaleCoordinatesSubgroup (c : M.Coprime p) {a : EtaleCoordinates e.w 𝒞 e.s (3 * M)} (argumentInProof_487 : a ∈ e.𝒜 _) (m : ExistsSingleSubfieldCondition 𝒞 y y' u e.v.σ) :
     ∃ (b : EtaleCoordinates e.w 𝒞 e.s (3 * M)) (ι : b.R ≃+* a.R), subgroupInProof u τ' ι := by
   obtain ⟨-, w, h, l⟩ := id m
-  obtain ⟨b, submoduleInProof_8, ι, ⟨c₀, matrixInProof_8, j, s, s'⟩, t⟩ := e.matrixInProof_50.evalGtToSubring _ τ' _ _ _ w (.inl traceEqSum) G.co h a measureInProof_2
+  obtain ⟨b, argumentInProof_510, ι, ⟨c₀, matrixInProof_8, j, s, s'⟩, t⟩ := e.matrixInProof_50.evalGtToSubring _ τ' _ _ _ w (.inl traceEqSum) G.co h a argumentInProof_487
   have c' := (c3Impl h3).mul_left c
   have m' : 0 < 3 * M := Nat.pos_of_ne_zero fun z => (mvPolynomialIsHomogeneous (p := p)).ne_one (by simpa [z] using c')
-  refine ⟨b, ι, ⟨measureInProof_2, submoduleInProof_8⟩, ⟨_, _, m⟩, fun i => ⟨(congrArg ι (s.1 i).1).symm.trans (s'.1 i).1,
-    fun c => (congrArg ι ((s.1 i).2 c)).symm.trans ((s'.1 i).2 c)⟩, e.matrixInProof_50.iso _ a measureInProof_2 b submoduleInProof_8 c₀ matrixInProof_8 ι j s s', ?_⟩
+  refine ⟨b, ι, ⟨argumentInProof_487, argumentInProof_510⟩, ⟨_, _, m⟩, fun i => ⟨(congrArg ι (s.1 i).1).symm.trans (s'.1 i).1,
+    fun c => (congrArg ι ((s.1 i).2 c)).symm.trans ((s'.1 i).2 c)⟩, e.matrixInProof_50.iso _ a argumentInProof_487 b argumentInProof_510 c₀ matrixInProof_8 ι j s s', ?_⟩
   rintro x z E z' v o ⟨-, w', h', l'⟩ q
   obtain ⟨E', o'⟩ := t x z E z' w' o h' (expSym_12 m' c' (expSym_2 (l' _ m' c') (expSym_2 q (isSymmInProof (l _ m' c')))))
   have oneMemPow := subringSubtype_3 h3 (Dvd.intro M rfl) s'.2 o
@@ -185,12 +185,12 @@ theorem toRingHomInProof_3 (bij : Function.Bijective e.toRingHomSubtype) {j : e.
   rw [← G.co, d]
   simp
 omit h3 G fn matrixInProof_26 c T T' hExistsSingleMembership_2
-theorem selSubmodule (fn : YUCondition) (matrixInProof_26 : CoreConditionSpanInsertCondition) (elimBound : SubringCountableCondition) (psImpl : PrimeLiftCondition) (ty : PointsUniformCondition) (nat : MatrixConditionMatrixCondition) (idealIdentity : ValuationConditionInlCondition) (grp : AddSubgroupMatrixCondition) (selGrp : RelativeInequalityAtSubringCondition) :
+theorem selSubmodule (fn : YUCondition) (matrixInProof_26 : CoreConditionSpanInsertCondition) (elimBound : SubringCountableCondition) (psImpl : PrimeLiftCondition) (ty : PointsUniformCondition) (nat : MatrixConditionMatrixCondition) (idealIdentity : ValuationConditionInlCondition) (grp : AddSubgroupMatrixCondition) (selGrp : PresentedInChartSubringCondition) :
     MvPolynomialCondition_13 := fun D 𝒞 g selImpl => by
   obtain ⟨c1, -, K⟩ := submoduleInProof_18.subfieldInProof_5 ty nat idealIdentity _ _ g.H g.hH.1
   obtain ⟨c2, -, grp⟩ := grp D 𝒞 g selImpl
   obtain ⟨c3Impl, -, selGrp⟩ := selGrp D 𝒞 g selImpl
-  refine ⟨c1 + c2 + c3Impl + 1, by omega, fun p _ e he hc r N 𝔞 P Q P' Q' ⟨⟨k, k1Impl, k2Impl, k3⟩, ⟨k', k4, k5, k6⟩, st⟩ countablePolynomial countableAlgebraicNumbers => ?_⟩
+  refine ⟨c1 + c2 + c3Impl + 1, by omega, fun p _ e he hc r N 𝔞 P Q P' Q' ⟨⟨k, k1Impl, k2Impl, k3⟩, ⟨k', k4, k5, k6⟩, st⟩ countablePolynomial argumentInProof_456 => ?_⟩
   replace grp := (grp p e he (by omega)).2.2.2.1
   replace selGrp := fun P => (selGrp p e he (by omega) 1 P).2
   subst he
@@ -203,12 +203,12 @@ theorem selSubmodule (fn : YUCondition) (matrixInProof_26 : CoreConditionSpanIns
     ?_⟩, ⟨_, subalgebraMembership_2 (.inr rfl) k4, kerRange k5 e.σ.toRingHom, ?_⟩, fun M c => ?_⟩
   · have := (selGrp P P' countablePolynomial).2.2.2.2 _ _ k3
     rwa [Matrix.map_mul] at this
-  · have := (selGrp Q Q' countableAlgebraicNumbers).2.2.2.2 _ _ k6
+  · have := (selGrp Q Q' argumentInProof_456).2.2.2.2 _ _ k6
     rwa [Matrix.map_mul, succLocEq] at this
-  obtain ⟨P₁, Q₁, a, a', _, _, e1, e2, measureInProof_2, ma', primeWittVector_2, hExistsSingleMembership, f, k, f', k', rfl, rfl, t, t', x, Y, ty, ψ⟩ := st M c
+  obtain ⟨P₁, Q₁, a, a', _, _, e1, e2, argumentInProof_487, ma', primeWittVector_2, hExistsSingleMembership, f, k, f', k', rfl, rfl, t, t', x, Y, ty, ψ⟩ := st M c
   obtain ⟨y, u, m⟩ := G.ex (t.2.elim fun _ o => yMembership_3 (subringMatrix_2 o.1))
   obtain ⟨y', u', m'⟩ := G.ex (t'.2.elim fun _ o => yMembership_3 (subringMatrix_2 o.1))
-  obtain ⟨b, ι, T⟩ := existsEtaleCoordinatesSubgroup h3 G (c.pow_left 2) measureInProof_2 m
+  obtain ⟨b, ι, T⟩ := existsEtaleCoordinatesSubgroup h3 G (c.pow_left 2) argumentInProof_487 m
   obtain ⟨b', ι', T'⟩ := existsEtaleCoordinatesSubgroup h3 G (c.pow_left 2) ma' m'
   obtain ⟨P₂, a1, j1Impl, t1⟩ := mvPowerSeriesIdentity_16 G psImpl K T m primeWittVector_2 t
   obtain ⟨Q₂, a2, j2Impl, t2⟩ := mvPowerSeriesIdentity_16 G psImpl K T' m' hExistsSingleMembership t'
@@ -222,7 +222,7 @@ theorem selSubmodule (fn : YUCondition) (matrixInProof_26 : CoreConditionSpanIns
   rw [← RingHom.comp_assoc _ r.ι, s1] at ψ' ty'
   rw [Matrix.map_mul, ofRealIdentity_4 _ s1, Matrix.map_mul (f := MvPowerSeries.map e.toRingHomSubtype), Matrix.map_mul (f := MvPowerSeries.map e.toRingHomSubtype),
     evalIff_3 (analyticAtGtDet z), succMatrixEq q] at ψ'
-  refine ⟨P₂, Q₂, b, b', _, _, ((selGrp P P' countablePolynomial).1 _ _ j1Impl).1 e1, ((selGrp Q Q' countableAlgebraicNumbers).1 _ _ j2Impl).1 e2, T.m.2, T'.m.2, a1 ▸ mulMemExistsSingle m.1 primeWittVector_2,
+  refine ⟨P₂, Q₂, b, b', _, _, ((selGrp P P' countablePolynomial).1 _ _ j1Impl).1 e1, ((selGrp Q Q' argumentInProof_456).1 _ _ j2Impl).1 e2, T.m.2, T'.m.2, a1 ▸ mulMemExistsSingle m.1 primeWittVector_2,
     a2 ▸ mulMemExistsSingle m'.1 hExistsSingleMembership, _, _, _, _, rfl, rfl, t1, t2, _, _, ty', ?_⟩
   rw [a1, a2, Matrix.mul_inv_rev, ← mul_assoc, mul_assoc u']
   exact ψ'

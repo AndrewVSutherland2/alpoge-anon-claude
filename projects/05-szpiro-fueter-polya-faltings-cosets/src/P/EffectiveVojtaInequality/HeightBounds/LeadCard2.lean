@@ -93,9 +93,9 @@ theorem leadCard_3 : ArithmeticCondition_377 := by
     have hle : (⨆ J, w (m J)) ≤ (((Fintype.card S.σ : ℝ) + 1) ^ Fintype.card S.σ * 3 ^ Fintype.card S.σ) *
         ((∏ s, ⨆ l : {l // S.β l = S.β (.inl s)}, w (x l)) * w (S.matrixLead lead x v (a w))) :=
       Real.iSup_le (fun J => hab w J.1.1 J.1.2 J.2.1 J.2.2) (by positivity)
-    have differentiableOnEqExp := Real.log_le_log hPosOfMulPosRightIdentity hle
+    have argumentInProof_397 := Real.log_le_log hPosOfMulPosRightIdentity hle
     rw [Real.log_mul hK.ne' (mul_pos hprodImpl hIdealEqBy).ne', Real.log_mul hprodImpl.ne' hIdealEqBy.ne',
-      Real.log_prod (fun s _ => (hMPos s).ne'), ← mul_pow, Real.log_pow] at differentiableOnEqExp
+      Real.log_prod (fun s _ => (hMPos s).ne'), ← mul_pow, Real.log_pow] at argumentInProof_397
     simp only [hP, hJvImpl, hM, hc0]
     linarith
   have hwb : ∀ w : FinitePlace F, P' w ≤ realInProof_100 w + ∑ s, M' s w := by
@@ -110,8 +110,8 @@ theorem leadCard_3 : ArithmeticCondition_377 := by
     have hle : (⨆ J, w (m J)) ≤
         (∏ s, ⨆ l : {l // S.β l = S.β (.inl s)}, w (x l)) * w (S.matrixLead lead x v (b w)) :=
       Real.iSup_le (fun J => hbbImpl w J.1.1 J.1.2 J.2.1 J.2.2) (by positivity)
-    have differentiableOnEqExp := Real.log_le_log hPosOfMulPosRightIdentity hle
-    rw [Real.log_mul hprodImpl.ne' hIdealEqBy.ne', Real.log_prod (fun s _ => (hMPos s).ne')] at differentiableOnEqExp
+    have argumentInProof_397 := Real.log_le_log hPosOfMulPosRightIdentity hle
+    rw [Real.log_mul hprodImpl.ne' hIdealEqBy.ne', Real.log_prod (fun s _ => (hMPos s).ne')] at argumentInProof_397
     simp only [hP', hValuePos_35, hM']
     linarith
   have hic : ∀ w, ind w ≤ logLeFinrank w := by

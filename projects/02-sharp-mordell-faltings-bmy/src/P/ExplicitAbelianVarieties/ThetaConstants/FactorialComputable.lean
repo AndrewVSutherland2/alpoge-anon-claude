@@ -329,7 +329,7 @@ theorem MatrixReduceRelationPhaseData.traceLeR_2 (hP : MatrixIntermediateFieldCo
 theorem MatrixReduceRelationPhaseData.vEqZero_2 (hP : MatrixIntermediateFieldCondition_5) (h : MatrixReduceRelationPhaseData N R F) (hM : M ≠ 0)
     (h₂ : Even M)
     (hN : N ∣ M) (mvPowerSeriesPderiv : Ω ∈ F) {Z : Matrix (Fin g) (Fin g) ℂ} (hZImpl : Z.IsSymm)
-    (isOpenMemTarget : ∀ᶠ t : ℂ in nhds 0, IsSymmPosDefCondition (Ω + t • Z))
+    (argumentInProof_479 : ∀ᶠ t : ℂ in nhds 0, IsSymmPosDefCondition (Ω + t • Z))
     (diff : ∀ b : FactorialCarrier (Fin g) M, DifferentiableAt ℂ (fun t : ℂ =>
       expInProof_6 (Ω + t • Z) (explicitBounds_4 b)) 0)
     (ne : finsuppMembership N M a χ (γ.phaseInProof Ω) ∘ .inr ∘ .inr ≠ 0) {c : ℂ}
@@ -340,7 +340,7 @@ theorem MatrixReduceRelationPhaseData.vEqZero_2 (hP : MatrixIntermediateFieldCon
     γ.phaseInProof (Ω + t • Z) (explicitBounds_4 b₀) none) 0 := by
     obtain ⟨b, η, -, hb⟩ := γ.phaseEqMul hP hM h₂ (phaseInProof_10 b₀)
     refine ((diff b).const_mul η).congr_of_eventuallyEq ?_
-    filter_upwards [isOpenMemTarget] with t ht
+    filter_upwards [argumentInProof_479] with t ht
     rw [hb _ ht, (hP g _ ht _).1]
   obtain ⟨c', hc'⟩ := existsHasDerivAt_2 (c := c) (b₀ := b₀)
     (f := fun (b : FactorialCarrier (Fin g) M) (t : ℂ) =>
@@ -364,7 +364,7 @@ theorem MatrixReduceRelationPhaseData.vEqZero_2 (hP : MatrixIntermediateFieldCon
     rw [PhaseMapZeroEvenPhaseData.phaseInProof, hj _ h', (hP g _ h' _).1, ← mul_assoc (γ.phase _), inv_mul_cancel_left₀ hu]
   have key := ((hc' b').const_mul (γ.phase (explicitBounds_4 b') * η)⁻¹).congr_of_eventuallyEq
     (f₁ := fun t : ℂ => expInProof_6 (Ω + t • Z) (explicitBounds_4 b)) (by
-      filter_upwards [isOpenMemTarget] with t ht
+      filter_upwards [argumentInProof_479] with t ht
       exact row _ ht)
   convert key using 1
   rw [row Ω (h.pNeEval Ω mvPowerSeriesPderiv), zero_smul, add_zero]
@@ -456,16 +456,16 @@ theorem MatrixReduceRelationPhaseData.factorialInProof_78 (hP : MatrixIntermedia
   · simp only [Fintype.card_prod, Fintype.card_fun, Fintype.card_fin, ← pow_add]
     exact Nat.pow_le_pow_right (Nat.pos_of_ne_zero hM) (by nlinarith)
   · have line : DifferentiableAt ℂ (fun t : ℂ => ξ + t • v) 0 := by fun_prop
-    have isOpenMemTarget : ∀ᶠ t : ℂ in 𝓝 0, IsSymmPosDefCondition (matrixInProof_94 M (ξ + t • v)) :=
+    have argumentInProof_479 : ∀ᶠ t : ℂ in 𝓝 0, IsSymmPosDefCondition (matrixInProof_94 M (ξ + t • v)) :=
       line.continuousAt.eventually (isOpenMatrix.mem_nhds (by simpa using h.pNeEval _ hξ))
     refine valueEqZero_80 hM (h.vEqZero_2 (a := nNeValuation M l) (χ := χ)
       (γ := δ s) (c := c)
       hP hM h₂ hN hξ (matrixIsSymm_2 v)
-      (by simpa only [matrixIdentity_105] using isOpenMemTarget) (fun b => ?_)
+      (by simpa only [matrixIdentity_105] using argumentInProof_479) (fun b => ?_)
       (h.finsuppMembershipNeZero hP hA hC hM h₂ hN (h.pNeEval _ hξ)) fun j => by
         simp only [← matrixIdentity_105]; exact hd j)
-    have analyticAtGtPolynomial := (hE g M b none).choose_spec.1.analyticOnNhdValue isOpenMatrix _ isOpenMemTarget.self_of_nhds
-    refine (analyticAtGtPolynomial.differentiableAt.comp 0 line).congr_of_eventuallyEq (isOpenMemTarget.mono fun t ht => ?_)
+    have analyticAtGtPolynomial := (hE g M b none).choose_spec.1.analyticOnNhdValue isOpenMatrix _ argumentInProof_479.self_of_nhds
+    refine (analyticAtGtPolynomial.differentiableAt.comp 0 line).congr_of_eventuallyEq (argumentInProof_479.mono fun t ht => ?_)
     simp only [← matrixIdentity_105, Function.comp_apply, Option.elim, one_mul, (hP g _ ht _).1]
   · obtain ⟨r, hr⟩ := h.traceLeR_2 (a := nNeValuation M l) (γ := δ s) hP hB hR hM h₂ hN hχ hε
     obtain ⟨K, k₁, k₂, k₃⟩ := h.compact r

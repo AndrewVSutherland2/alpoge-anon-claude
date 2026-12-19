@@ -15,18 +15,18 @@ public import P.EffectiveFunctionFields.PlaceDeterminants.Arithmetic2
 public import P.EffectiveFunctionFields.PlaceDeterminants.DetElimCondition
 public import P.EffectiveFunctionFields.PlaceDeterminants.Matrix
 public import P.EffectiveFunctionFields.PlaceDeterminants.FderivIdentityDichotomy
-public import P.EffectiveVojtaInequality.IteratedDerivatives.ComapSubmoduleIdentity
+public import P.EffectiveVojtaInequality.IteratedDerivatives.UltraproductExistsAndPlaceSumLe
 
 @[expose] public section
 
 namespace Arithmetic.V.UltrafilterLogDerivatives.PlaceDeterminants
 
 open Arithmetic.V.UltrafilterLogDerivatives.ContinuousDifferentiableAtCondition in
-theorem algebraMapEqIsUnit : EtaleCoordinatesCardCondition := valDual_2 comapSubmoduleIdentity_7.2.1
+theorem algebraMapEqIsUnit : EtaleCoordinatesCardCondition := valDual_2 ultraproduct_exists_and_placeSum_le.2.1
 
 open Arithmetic.V.UltrafilterLogDerivatives.ContinuousDifferentiableAtCondition in
 theorem dualDualCondition (cardMembership : DerivationLamCondition) (space : DerivationCondition_2) : CharZeroCondition_6 :=
-  stepValuationConditionGt dualInProof_4 finrankFinrankPos_2 (existsIsTranscendenceBasisSuperset DerivationCharZeroTheory.intermediateFieldAdjoin).1 DerivationCharZeroTheory.dualCondition comapSubmoduleIdentity_7.2.1 cardMembership space
+  stepValuationConditionGt dualInProof_4 finrankFinrankPos_2 (existsIsTranscendenceBasisSuperset DerivationCharZeroTheory.intermediateFieldAdjoin).1 DerivationCharZeroTheory.dualCondition ultraproduct_exists_and_placeSum_le.2.1 cardMembership space
     haveIPrime cardMatrix_5 pivotPivotCard arithmeticInProof_104 primesPrime transferLattice aevalIdentityMapZero bracketHsurj
     valuesExpansion liftCondition_41 valDual_2 liftCondition_23 liftCondition_52 hbasisApplyHlength arithmeticInProof_96 shortPrimes
     valuesAdjoin fderivIdentityDichotomy

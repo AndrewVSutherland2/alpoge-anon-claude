@@ -112,9 +112,9 @@ end
 theorem isUnitIdentity {c : ℕ} (h : IsUnit (c.factorial : R)) {m : ℤ} (m0 : m ≠ 0) (hm : m.natAbs ≤ c) : IsUnit (m : R) :=
   isUnit_of_dvd_unit (by exact_mod_cast Int.cast_dvd_cast (α := R) _ _ (Int.natAbs_dvd.1
     (Int.natCast_dvd_natCast.2 (Nat.dvd_factorial (Int.natAbs_pos.2 m0) hm)))) h
-theorem detIdentity_10 : (isKillingDistinct H.L R).det = ((isKillingDistinct H.L ℤ).det : R) := by
+theorem detIdentity_10 : (killingMatrix H.L R).det = ((killingMatrix H.L ℤ).det : R) := by
   rw [Int.cast_det]; rfl
-theorem Std.valuationLtOne (σ : Std H) {c : ℕ} (hc : (PureShimura.isKillingDistinct H.L ℤ).det.natAbs + 3 ≤ c) (h : IsUnit (c.factorial : R)) : TwoFamGenSymData H R :=
+theorem Std.valuationLtOne (σ : Std H) {c : ℕ} (hc : (PureShimura.killingMatrix H.L ℤ).det.natAbs + 3 ≤ c) (h : IsUnit (c.factorial : R)) : TwoFamGenSymData H R :=
   ⟨by exact_mod_cast isUnitIdentity h (m := 2) (by norm_num) (by omega), by exact_mod_cast isUnitIdentity h (m := 3) (by norm_num) (by omega),
     detIdentity_10 (H := H) (R := R) ▸ isUnitIdentity h (fun e => σ.isKillingDistinct (by rw [detIdentity_10, e, Int.cast_zero])) (by omega), fun i hi => by
       have := congrArg (Int.castRingHom R).mapMatrix (σ.expIdentity i hi)

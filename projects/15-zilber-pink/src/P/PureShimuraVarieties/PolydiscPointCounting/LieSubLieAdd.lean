@@ -2,7 +2,7 @@ import P.PureShimuraVarieties.HermitianSymmetricDomains.LieAddLieSkew
 import P.PureShimuraBounds.PolydiscPointCounting.MapsToCondition
 import P.PureShimuraBounds.PolydiscPointCounting.AckAckThree
 import P.PureShimuraVarieties.GaloisActionOnPoints.EvalEqProdRootsGrw
-import P.PureShimuraVarieties.HermitianSymmetricDomains.StatementEqProofType2
+import P.PureShimuraVarieties.HermitianSymmetricDomains.IffOfSubMem
 import P.InvariantKernelsAndNorms.RootOfUnityAverages.MatrixMulContinuousConst
 import P.PureShimuraVarieties.HermitianSymmetricDomains.SemiconjByMulVecMulVec
 
@@ -21,18 +21,18 @@ variable {D : Dt} {x y e h f a b a' b' : MatrixMvPolynomialCondition D.n ℝ} {t
 abbrev Q (y : MatrixMvPolynomialCondition D.n ℝ) := matrixInProof_56 (mvPolynomialIff D) (matrixGtEval D y)
 theorem c3Impl {A : FlipCondition D.n ℝ} (m : ad D.L ℝ y ^ 3 = A) (u : MatrixMvPolynomialCondition D.n ℝ) : ⁅y, ⁅y, ⁅y, u⁆⁆⁆ = A *ᵥ u := by
   rw [← m, pow_three, ← mulVec_mulVec, ← mulVec_mulVec]; rfl
-theorem mvPolynomialEqAeval (m : y ∈ pts D.L) : Pt (mvPolynomialIff D) (matrixGtEval D y) y := { detNeSingle m with
+theorem mvPolynomialEqAeval (m : y ∈ periodPoints D.L) : Pt (mvPolynomialIff D) (matrixGtEval D y) y := { detNeSingle m with
   polynomialMvPolynomial := fun u => by
     show (1 + (2 : ℝ) • ad D.L ℝ y ^ 2) *ᵥ u = u + (2 : ℝ) • ad D.L ℝ y *ᵥ ad D.L ℝ y *ᵥ u
     rw [add_mulVec, one_mulVec, smul_mulVec, pow_two, mulVec_mulVec]
   cbImpl := fun u => (c3Impl m.1 u).trans (neg_mulVec _ _) }
 theorem t3Impl (T : ConstVarSaturationData e h f) : SpanBoundArithmeticActionCondition e h f := ⟨fun u => (c3Impl T.1 u).trans (zero_mulVec u), T.2.1, T.2.2.1, T.2.2.2.trans (neg_smul _ _).symm⟩
-theorem q1Impl (m : y ∈ pts D.L) (u : MatrixMvPolynomialCondition D.n ℝ) : Q y ⁅y, u⁆ ⁅y, u⁆ ≤ Q y u u := by
+theorem q1Impl (m : y ∈ periodPoints D.L) (u : MatrixMvPolynomialCondition D.n ℝ) : Q y ⁅y, u⁆ ⁅y, u⁆ ≤ Q y u u := by
   have P := mvPolynomialEqAeval m
   have := P.valueNonneg_12 (u + ⁅y, ⁅y, u⁆⁆)
   simp only [map_add, LinearMap.add_apply, P.q2Impl, P.matrixIdentity_134 ⁅y, ⁅y, u⁆⁆ u] at this
   linarith [P.evalEqFderivGt u ⁅y, u⁆, P.evalEqFderivGt ⁅y, u⁆ u, P.fderivIdentity y u ⁅y, u⁆]
-theorem coeSmulMapSmulEq (m : y ∈ pts D.L) (u v : MatrixMvPolynomialCondition D.n ℝ) : Q y (u - v) (u - v) ≤ 2 * (Q y u u + Q y v v) ∧ 2 * Q y u v ≤ Q y u u + Q y v v := by
+theorem coeSmulMapSmulEq (m : y ∈ periodPoints D.L) (u v : MatrixMvPolynomialCondition D.n ℝ) : Q y (u - v) (u - v) ≤ 2 * (Q y u u + Q y v v) ∧ 2 * Q y u v ≤ Q y u u + Q y v v := by
   have a := (mvPolynomialEqAeval m).valueNonneg_12 (u + v)
   have b := (mvPolynomialEqAeval m).valueNonneg_12 (u - v)
   simp only [map_add, map_sub, LinearMap.add_apply, LinearMap.sub_apply, (mvPolynomialEqAeval m).matrixIdentity_134 v u] at a b ⊢
@@ -51,13 +51,13 @@ theorem starEqAdd : (star (ofRealIdentity a b) ⬝ᵥ (D.summableGtExp y).map of
   generalize D.summableGtExp y *ᵥ a' = c, D.summableGtExp y *ᵥ b' = d
   simp [dotProduct, ofRealIdentity, comapIdentity, Finset.sum_add_distrib]
 theorem comapIdentityIdentity_19 : isSaturatedComapDistinct D y (comapIdentity a) = Q y a a := by rw [comapIdentityIdentity_71, isSaturatedComapDistinct, starEqAdd]; simp
-theorem subIdentity_290 (m : y ∈ pts D.L) : D.pm y *ᵥ ofRealIdentity a b = ofRealIdentity ((-2⁻¹ : ℝ) • ⁅y, ⁅y, a - ⁅y, b⁆⁆⁆) ((2⁻¹ : ℝ) • ⁅y, a - ⁅y, b⁆⁆) := by
+theorem subIdentity_290 (m : y ∈ periodPoints D.L) : D.pm y *ᵥ ofRealIdentity a b = ofRealIdentity ((-2⁻¹ : ℝ) • ⁅y, ⁅y, a - ⁅y, b⁆⁆⁆) ((2⁻¹ : ℝ) • ⁅y, a - ⁅y, b⁆⁆) := by
   rw [Dt.pm, smul_mulVec, sub_mulVec, smul_mulVec, pow_two, ← mulVec_mulVec, Dt.ofRealIdentity_2, arithmeticActionIdentity_77, arithmeticActionIdentity_77, lie_sub, lie_sub, (mvPolynomialEqAeval m).cbImpl]
   generalize ⁅y, ⁅y, a⁆⁆ = p, ⁅y, ⁅y, b⁆⁆ = q
   generalize ⁅y, a⁆ = r, ⁅y, b⁆ = s
   funext i
   apply Complex.ext <;> simp [ofRealIdentity, comapIdentity] <;> ring
-theorem subIdentity_266 (m : y ∈ pts D.L) : isSaturatedComapDistinct D y (D.pm y *ᵥ ofRealIdentity a b) = Q y ⁅y, a - ⁅y, b⁆⁆ ⁅y, a - ⁅y, b⁆⁆ / 2 := by
+theorem subIdentity_266 (m : y ∈ periodPoints D.L) : isSaturatedComapDistinct D y (D.pm y *ᵥ ofRealIdentity a b) = Q y ⁅y, a - ⁅y, b⁆⁆ ⁅y, a - ⁅y, b⁆⁆ / 2 := by
   rw [subIdentity_290 m, isSaturatedComapDistinct, starEqAdd]
   simp only [map_smul, LinearMap.smul_apply, smul_eq_mul, (mvPolynomialEqAeval m).q2Impl]
   ring
@@ -68,7 +68,7 @@ theorem comapIdentityEqPow : D.e2 ((I * t) • comapIdentity e) *ᵥ ofRealIdent
   generalize ⁅e, a⁆ = r, ⁅e, b⁆ = s
   funext i
   apply Complex.ext <;> simp [ofRealIdentity, comapIdentity] <;> ring
-theorem polynomialEqMatrix (m : y ∈ pts D.L) (r w : MatrixMvPolynomialCondition D.n ℂ) : ‖star r ⬝ᵥ (D.summableGtExp y).map ofReal *ᵥ w‖ ≤ (isSaturatedComapDistinct D y r + isSaturatedComapDistinct D y w) / 2 := by
+theorem polynomialEqMatrix (m : y ∈ periodPoints D.L) (r w : MatrixMvPolynomialCondition D.n ℂ) : ‖star r ⬝ᵥ (D.summableGtExp y).map ofReal *ᵥ w‖ ≤ (isSaturatedComapDistinct D y r + isSaturatedComapDistinct D y w) / 2 := by
   obtain ⟨c, c1, k⟩ := exists_norm_eq_mul_self (star r ⬝ᵥ (D.summableGtExp y).map ofReal *ᵥ w)
   have g : isSaturatedComapDistinct D y (c • w) = isSaturatedComapDistinct D y w := by
     rw [isSaturatedComapDistinct, isSaturatedComapDistinct, star_smul, mulVec_smul, smul_dotProduct, dotProduct_smul, smul_smul, star_def, conj_mul', c1]; simp
@@ -109,7 +109,7 @@ theorem algebraicIndependentEqZero {g : FlipCondition D.n ℂ} (hx : x ∈ D.X) 
       mulVec_mulVec v, mul_eq_one_comm.1 i, one_mulVec, ← mulVec_mulVec, z, mulVec_zero, mulVec_zero]
   · rw [← iffMvPolynomialComapIdentity (yMemPts hx)] at z
     rw [comapIdentityIdentity_2] at z ⊢
-    exact (u.statement_eq_proof_type subIffAsIdeal (MvPolynomialIsHomogeneousCondition.cbImpl k.2 i (comapIdentity_5 (yMemPts hx))) _).2 (MvPolynomialIsHomogeneousCondition.up k.2 i z)
+    exact (u.iff_of_sub_mem subIffAsIdeal (MvPolynomialIsHomogeneousCondition.cbImpl k.2 i (comapIdentity_5 (yMemPts hx))) _).2 (MvPolynomialIsHomogeneousCondition.up k.2 i z)
 
 theorem matrixIdentity_203 {F : ℂ → ℂ} {A M : ℝ} {e : ℕ} (d : ∀ ζ : ℂ, 0 ≤ ζ.im → DifferentiableAt ℂ F ζ)
     (g : ∀ ζ : ℂ, 0 ≤ ζ.im → ‖F ζ‖ ≤ A * (1 + ‖ζ‖) ^ e) (b : ∀ s : ℝ, ‖F s‖ ≤ M) : ‖F I‖ ≤ M := by
@@ -192,10 +192,10 @@ theorem k1Impl (rangeLeStar : N.NumberFieldSubmoduleCondition) (ch : mvPolynomia
   rw [Module.finrank_fin_fun, map_smul, map_smul, LinearMap.smul_apply, smul_eq_mul, smul_eq_mul, ← mul_assoc, ← pow_two, ← comapIdentityIdentity_19] at this
   exact this.trans (by exact_mod_cast n)
 
-theorem infinitePlaceLeLogHeight {n : ℕ} {φ : Fin n → ℝ} {B R : ℝ} (l : n ≤ R) (constantZeroImpl : 0 ≤ B) (k : ∀ i, |φ i| ≤ B) : |∑ i, φ i| ≤ R * B :=
+theorem infinitePlaceLeLogHeight {n : ℕ} {φ : Fin n → ℝ} {B R : ℝ} (l : n ≤ R) (argumentInProof_141 : 0 ≤ B) (k : ∀ i, |φ i| ≤ B) : |∑ i, φ i| ≤ R * B :=
   (Finset.abs_sum_le_sum_abs _ _).trans ((Finset.sum_le_card_nsmul _ _ B fun i _ => k i).trans (by simp; gcongr))
-theorem smImpl {R : ℕ} (s : MatrixDerivationCondition D.L R) (a : MatrixMvPolynomialCondition D.n ℝ) : (∀ b : MatrixMvPolynomialCondition D.n ℝ, ‖ad D.L ℝ a *ᵥ b‖ ≤ R ^ 3 * (‖a‖ * ‖b‖)) ∧
-    ∀ b, |a ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ b| ≤ R ^ 6 * (‖a‖ * ‖b‖) := by
+theorem smImpl {R : ℕ} (s : Small D.L R) (a : MatrixMvPolynomialCondition D.n ℝ) : (∀ b : MatrixMvPolynomialCondition D.n ℝ, ‖ad D.L ℝ a *ᵥ b‖ ≤ R ^ 3 * (‖a‖ * ‖b‖)) ∧
+    ∀ b, |a ⬝ᵥ killingMatrix D.L ℝ *ᵥ b| ≤ R ^ 6 * (‖a‖ * ‖b‖) := by
   have l : (D.n : ℝ) ≤ R := by exact_mod_cast s.1
   have k : ∀ (a : MatrixMvPolynomialCondition D.n ℝ) i j, |ad D.L ℝ a i j| ≤ R * (‖a‖ * R) := fun a i j => by
     rw [ad, Matrix.sum_apply]
@@ -207,7 +207,7 @@ theorem smImpl {R : ℕ} (s : MatrixDerivationCondition D.L R) (a : MatrixMvPoly
   exact (infinitePlaceLeLogHeight l (by positivity) fun i => infinitePlaceLeLogHeight l (by positivity) fun j => (abs_mul _ _).trans_le
     (mul_le_mul (k a i j) (k b j i) (abs_nonneg _) (by positivity))).trans_eq (by ring)
 
-theorem intermediateFieldBound : matrixInProof_59 := fun D R e h f y t B s m T ne _ existsNumberFieldFinrank t0 k l w a => by
+theorem intermediateFieldBound : matrixInProof_59 := fun D R e h f y t B s m T ne _ argumentInProof_468 t0 k l w a => by
   have b : 65536 ≤ R := B
   have r : (2 : ℝ) ≤ R := by exact_mod_cast le_trans (by norm_num) b
   have finsuppAntidiagIffDegree : ∀ {i j : ℕ}, i ≤ j → (R : ℝ) ^ i ≤ R ^ j := pow_le_pow_right₀ (by linarith)
@@ -223,7 +223,7 @@ theorem intermediateFieldBound : matrixInProof_59 := fun D R e h f y t B s m T n
     ((smImpl s _).1 u).trans (by rw [pow_succ _ 3, mul_assoc]; gcongr)
   rw [comapIdentityIdentity_19]
   refine (powBoundInProof_510 (mvPolynomialEqAeval m) (t3Impl T) (normSeminorm ℝ _) (c := R ^ 4) (one_le_pow₀ (by linarith)) t0
-    (fun a b => ((smImpl s a).1 b).trans (mul_le_mul_of_nonneg_right (finsuppAntidiagIffDegree (by norm_num)) (by positivity))) (fun a => ?_) ?_ (o ne) (o existsNumberFieldFinrank)
+    (fun a b => ((smImpl s a).1 b).trans (mul_le_mul_of_nonneg_right (finsuppAntidiagIffDegree (by norm_num)) (by positivity))) (fun a => ?_) ?_ (o ne) (o argumentInProof_468)
     (fun u z i => ?_) l a).trans (mul_le_mul_of_nonneg_right (by exact_mod_cast n) (sq_nonneg _))
   · refine ((neg_le_abs _).trans ((smImpl s a).2 a)).trans ?_
     rw [mul_pow, ← pow_mul, ← pow_two]

@@ -155,8 +155,8 @@ private lemma hLePow_4 {h C X : ℝ} {d e k : ℕ} (hd : 0 < (d : ℝ)) (hh : 0 
     (hC : 0 ≤ C) (hX : 0 ≤ X)
     (hle : h * (log 2 / d) ^ (k - 1) ≤ (4 / 3 : ℝ) ^ e * (C * X)) :
     h ≤ 2 ^ e * C * (2 * d) ^ (k - 1) * X := by
-  have differentiableOnEqExp : (1 : ℝ) ≤ 2 * log 2 := by linarith [Real.log_two_gt_d9]
-  have honeImpl : (1 : ℝ) ≤ (2 * log 2) ^ (k - 1) := one_le_pow₀ differentiableOnEqExp
+  have argumentInProof_397 : (1 : ℝ) ≤ 2 * log 2 := by linarith [Real.log_two_gt_d9]
+  have honeImpl : (1 : ℝ) ≤ (2 * log 2) ^ (k - 1) := one_le_pow₀ argumentInProof_397
   have hsplit : (2 * log 2) ^ (k - 1) = (log 2 / d) ^ (k - 1) * (2 * d) ^ (k - 1) := by
     rw [← mul_pow]
     congr 1

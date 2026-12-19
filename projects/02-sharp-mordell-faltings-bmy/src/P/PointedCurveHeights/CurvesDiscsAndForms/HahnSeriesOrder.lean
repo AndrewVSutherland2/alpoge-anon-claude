@@ -8,7 +8,7 @@ open Set
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.MarkedCurves.ToLinearMapSmulEqZModAddRightData.ArithmeticCondition_6.OrderSingleOrderPowTheory
-open GenusImpl
+open PointedCurveNormalForms
 open HahnSeries (single)
 
 variable {K : Type} [Field K]
@@ -160,7 +160,7 @@ theorem TranscendentalAevalCondition_2.valuationIdentity_4 (h : TranscendentalAe
   rw [hr]
   have hk : RingHom.ker (MvPolynomial.aeval (R := K) ![x, y]).rangeRestrict.toRingHom ≤
       RingHom.ker (MvPolynomial.aeval (R := K) ![0, b]).toRingHom := fun G hG => by
-    obtain ⟨H, rfl⟩ := (GenusImpl.NormalForms.framePre.rootIff.relation K 2 (2 * g + 1) x y two_pos (by omega) (by simp) h.left
+    obtain ⟨H, rfl⟩ := (PointedCurveNormalForms.NormalForms.framePre.rootIff.relation K 2 (2 * g + 1) x y two_pos (by omega) (by simp) h.left
       h.right).2.2.1 _ G (mvPolynomialMonomial_5 (c := 1) (by omega) (by simp [h.eqn])) (congrArg Subtype.val hG)
     simp [RingHom.mem_ker, hb]
   have key := AlgHom.liftOfSurjective_apply _ (AlgHom.rangeRestrict_surjective _) _ hk
@@ -172,25 +172,25 @@ variable [CharZero K]
 
 theorem isIntegrallyClosedInProof [IsAlgClosed K] {C : MvPolynomialPolynomialConstBallData K g} (hC : C.IsAdmissibleImpl) (x y : C.ring) (h : TranscendentalAevalCondition_2 g x.1 y.1) :
     IsIntegrallyClosed C.ring := by
-  refine ((GenusImpl.NormalForms.framePre.extensionsInProof_3 g).1 K C hC).1.2 fun χ => ?_
+  refine ((PointedCurveNormalForms.NormalForms.framePre.extensionsInProof_3 g).1 K C hC).1.2 fun χ => ?_
   have hχ : χ y ^ 2 = χ x ^ (2 * g + 1) + 1 := by
     have h' : y ^ 2 = x ^ (2 * g + 1) + 1 := Subtype.ext h.eqn
     rw [← map_pow, h', map_add, map_pow, map_one]
   by_cases h0 : χ y = 0
   · have hx0 : χ x ≠ 0 := fun h' => by simp [h0, h'] at hχ
-    refine ⟨_, by simp [RingHom.mem_ker], (((GenusImpl.NormalForms.framePre.strictValuation K g (2 * g + 1) 2 C y x _ hC (by omega) two_pos
+    refine ⟨_, by simp [RingHom.mem_ker], (((PointedCurveNormalForms.NormalForms.framePre.strictValuation K g (2 * g + 1) 2 C y x _ hC (by omega) two_pos
       (by simp) h.right h.left (mvPolynomialMonomial_5 (c := -1) (by omega) (by simp [h.eqn]))).2 χ).1 ?_).2⟩
     simpa [hx0] using (Nat.cast_ne_zero (R := K)).2 (2 * g).succ_ne_zero
-  · refine ⟨_, by simp [RingHom.mem_ker], (((GenusImpl.NormalForms.framePre.strictValuation K g 2 (2 * g + 1) C x y _ hC two_pos (by omega)
+  · refine ⟨_, by simp [RingHom.mem_ker], (((PointedCurveNormalForms.NormalForms.framePre.strictValuation K g 2 (2 * g + 1) C x y _ hC two_pos (by omega)
       (by simp) h.left h.right (mvPolynomialMonomial_5 (c := 1) (by omega) (by simp [h.eqn]))).2 χ).1 ?_).2⟩
     simpa using h0
 
 theorem TranscendentalAevalCondition_2.adjoinInProof_3 (h : TranscendentalAevalCondition_2 g x y) (hg : 0 < g) : IsPointedCurve g (Algebra.adjoin K {x, y}) := by
-  obtain ⟨C, hC, -, hring⟩ := (GenusImpl.NormalForms.framePre.rootIff.extensionsInProof K g _).1 h.cardLeDistBound.1 h.cardLeDistBound.2
-  refine ⟨hring ▸ PlaneCurves.hdiscCoprime GenusImpl.NormalForms.framePre K g C hg
+  obtain ⟨C, hC, -, hring⟩ := (PointedCurveNormalForms.NormalForms.framePre.rootIff.extensionsInProof K g _).1 h.cardLeDistBound.1 h.cardLeDistBound.2
+  refine ⟨hring ▸ PlaneCurves.hdiscCoprime PointedCurveNormalForms.NormalForms.framePre K g C hg
     (isUnit_iff_ne_zero.2 (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _))) hC fun L _ _ ρ => ?_, h.cardLeDistBound⟩
   have := ρ.charZero_iff ρ.injective |>.1 inferInstance
-  obtain ⟨hV, -, -, hmem, -⟩ := (GenusImpl.NormalForms.framePre.rootIff.genusInProof K g C hC).2.2.2.2.2.1 L ρ
+  obtain ⟨hV, -, -, hmem, -⟩ := (PointedCurveNormalForms.NormalForms.framePre.rootIff.genusInProof K g C hC).2.2.2.2.2.1 L ρ
   exact iff_of_true ⟨(), by simp⟩ (isIntegrallyClosedInProof hV ⟨_, hmem x (hring ▸ Algebra.subset_adjoin (Or.inl rfl))⟩
     ⟨_, hmem y (hring ▸ Algebra.subset_adjoin (Or.inr rfl))⟩ (h.map ρ))
 
@@ -200,9 +200,9 @@ theorem existsSingle_3 : ∃ y : K⸨X⸩, TranscendentalAevalCondition_2 g (sin
     ⟨by rw [HahnSeries.coeff_add, HahnSeries.coeff_single_same, HahnSeries.coeff_one, if_neg (by omega), add_zero],
       fun n hn => by rw [HahnSeries.coeff_add, HahnSeries.coeff_single_of_ne hn.ne, HahnSeries.coeff_one,
         if_neg (by omega), add_zero]⟩
-  obtain ⟨Φ, ⟨hΦ, e⟩, -⟩ := GenusImpl.NormalForms.framePre.rootIff.root K _ _ (by omega)
+  obtain ⟨Φ, ⟨hΦ, e⟩, -⟩ := PointedCurveNormalForms.NormalForms.framePre.rootIff.root K _ _ (by omega)
     (isUnit_iff_ne_zero.2 (Nat.cast_ne_zero.2 (by omega))) hm
-  have hΨ : CoeffCondition_4 1 Φ.symm := by simpa using (((GenusImpl.NormalForms.framePre.rootIff.genusInProof_2 K).2 1).2 Φ hΦ).1
+  have hΨ : CoeffCondition_4 1 Φ.symm := by simpa using (((PointedCurveNormalForms.NormalForms.framePre.rootIff.genusInProof_2 K).2 1).2 Φ hΦ).1
   refine ⟨_, coeffConditionSingle 2, coeffCondition_93 hΨ (coeffConditionSingle _), ?_⟩
   have e₁ : 2 • (-(2 * g + 1 : ℕ) : ℤ) = -(2 * (2 * g + 1) : ℕ) := by push_cast; ring
   have e₂ : (2 * g + 1) • (-(2 : ℕ) : ℤ) = -(2 * (2 * g + 1) : ℕ) := by rw [nsmul_eq_mul]; push_cast; ring

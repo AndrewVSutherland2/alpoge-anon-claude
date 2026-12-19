@@ -177,7 +177,7 @@ private theorem cNeAlgebraMap_7 (L' K' : Type) [Field L'] [NumberField L']
     refine ⟨c, hc, hcmImpl, r', hSubalgebraEqBy_4, fun h => hValueNonneg_55 (hInjectiveEqHahnSeries (h.trans (map_zero φ).symm)), ?_⟩
     rw [hφ, hMaxEqMaxLt, map_mul, MvPolynomial.aeval_C, ← mul_assoc, ← map_mul, mul_inv_cancel₀ hc,
       map_one, one_mul]
-  refine ⟨B, hL, fun p => ⟨fun hp d => ?_, fun hp => ?_⟩, fun f hf rEqZero => ?_⟩
+  refine ⟨B, hL, fun p => ⟨fun hp d => ?_, fun hp => ?_⟩, fun f hf argumentInProof_438 => ?_⟩
   · by_cases hp0 : p = 0
     · simp [hp0]
     obtain ⟨c, hc, hcmImpl, r', hHsplit_4, hValueNonneg_55, hpr⟩ := hsplit p hp0
@@ -195,8 +195,8 @@ private theorem cNeAlgebraMap_7 (L' K' : Type) [Field L'] [NumberField L']
     obtain ⟨q, rfl⟩ := hmem
     exact hAB ⟨φ q, φ.mem_range_self q⟩
   · obtain ⟨r, s, rfl⟩ := (IntermediateField.mem_adjoin_range_iff L' x f).1 hf
-    have hr0 : r ≠ 0 := by rintro rfl; simp at rEqZero
-    have hs0 : s ≠ 0 := by rintro rfl; simp at rEqZero
+    have hr0 : r ≠ 0 := by rintro rfl; simp at argumentInProof_438
+    have hs0 : s ≠ 0 := by rintro rfl; simp at argumentInProof_438
     obtain ⟨cr, hcrImpl, -, r', hHsplit_4, hValueNonneg_55, hrrImpl⟩ := hsplit r hr0
     obtain ⟨cs, hcs, -, s', hHsplit_7, hFinitePlaceIdentity_2, hss⟩ := hsplit s hs0
     have hMemRangeSelfIdentity_2 := hAB ⟨φ r', φ.mem_range_self _⟩
@@ -324,10 +324,10 @@ private theorem factorialMembership_2 {K : Type*} [Field K]
     rw [← pow_mul, Nat.mul_div_cancel' hkN]
   have hveq : O.valuation (u ^ n.factorial) = O.valuation ((p / q) ^ (n.factorial / (j - i))) := by
     rw [hN, map_pow, zMod_270, ← map_pow]
-  have rEqZero : O.valuation ((p / q) ^ (n.factorial / (j - i))) ≠ 0 := by simp [hp, hq]
+  have argumentInProof_438 : O.valuation ((p / q) ^ (n.factorial / (j - i))) ≠ 0 := by simp [hp, hq]
   constructor
-  · rw [← ValuationSubring.valuation_le_one_iff, map_div₀, hveq, div_self rEqZero]
-  · rw [← ValuationSubring.valuation_le_one_iff, map_div₀, hveq, div_self rEqZero]
+  · rw [← ValuationSubring.valuation_le_one_iff, map_div₀, hveq, div_self argumentInProof_438]
+  · rw [← ValuationSubring.valuation_le_one_iff, map_div₀, hveq, div_self argumentInProof_438]
 
 private theorem fNeFinrank {L' K' : Type} [Field L'] [Field K'] [Algebra L' K']
     (O : ValuationSubring K') (F : IntermediateField L' K') [FiniteDimensional F K'] (u : K')
@@ -403,8 +403,8 @@ private theorem sumIdentity_690 (L' K' : Type) [Field L'] [NumberField L'] [Fiel
   have hN : (N : K') ≠ 0 := Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _)
   have hN1 : 1 ≤ N := Nat.one_le_iff_ne_zero.2 (Nat.factorial_ne_zero _)
   refine ⟨β / N, div_ne_zero hβ hN, fun u => ?_⟩
-  obtain ⟨f, hFMemIntermediateField, rEqZero, hu1, hu2⟩ := fNeFinrank O F (u : K') u.ne_zero
-  obtain ⟨c, hc0, hc1, hc2Impl⟩ := hunit f hFMemIntermediateField rEqZero
+  obtain ⟨f, hFMemIntermediateField, argumentInProof_438, hu1, hu2⟩ := fNeFinrank O F (u : K') u.ne_zero
+  obtain ⟨c, hc0, hc1, hc2Impl⟩ := hunit f hFMemIntermediateField argumentInProof_438
   have hCoeffEqPosOfNeZero : algebraMap L' K' c ≠ 0 := (map_ne_zero _).2 hc0
   have hu0 : (u : K') ≠ 0 := u.ne_zero
   have isUnitSubmoduleSubfield : (u : K') ^ N ≠ 0 := pow_ne_zero _ hu0

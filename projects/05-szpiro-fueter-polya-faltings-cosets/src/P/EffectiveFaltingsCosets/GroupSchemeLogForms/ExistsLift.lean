@@ -20,13 +20,13 @@ theorem monoInProof_24 : Mono (awayMvPolynomial ψ ho) :=
       ((congrArg (Z.affineCover.f _ ≫ ·) h).trans (Category.assoc _ _ _).symm))⟩
 
 theorem topLeOpens : ⊤ ≤ awayMvPolynomial ψ ho ⁻¹ᵁ opensInProof_4 hψ o :=
-  (toMulIffRelativeInequalityAt hψ (coordBlowupChartRing_2 ho) o).2 ⟨_, relativeInequalityAt_21 ho⟩
+  (top_le_preimage_iff_hasChartCoords hψ (coordBlowupChartRing_2 ho) o).2 ⟨_, hasChartCoords_universalPoint ho⟩
 
 theorem exists_liftImpl {A : CommRingCat} (f : Spec A ⟶ G.X.left) (hf : ⊤ ≤ f ⁻¹ᵁ opensInProof_4 hψ o) :
     ∃ g : Spec A ⟶ Spec (.of (coordBlowupChartRing ρ o)), g ≫ awayMvPolynomial ψ ho = f := by
   letI := specPreimage f
   have hP := toMulInProof (ψ := ψ) f (letIInProof_21 f)
-  obtain ⟨y, hy⟩ := (toMulIffRelativeInequalityAt hψ (algHomLiftEquiv (ψ := ψ) f (letIInProof_21 f)) o).1 (by rw [hP]; exact hf)
+  obtain ⟨y, hy⟩ := (top_le_preimage_iff_hasChartCoords hψ (algHomLiftEquiv (ψ := ψ) f (letIInProof_21 f)) o).1 (by rw [hP]; exact hf)
   exact ⟨_, (toMulEqSpecMap ho hψ hy).symm.trans hP⟩
 
 theorem topLeOpens_2 {Y : Scheme} (f : Y ⟶ (opensInProof_4 hψ o).toScheme) :

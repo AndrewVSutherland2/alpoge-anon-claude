@@ -48,10 +48,10 @@ end AddValuationWithTopCondition
 open AddValuationWithTopCondition in
 theorem indAdjoinMap : SmoothHypersurfacesProjectiveData → TrdegFinrankCondition := by
   intro _ k E _ _ _ n l x tr
-  obtain ⟨s, m, z, b, ind, submoduleInProof_8, h⟩ := mvPolynomialMemP (Algebra.adjoin k (range (SmoothHypersurfaces.ackMembership x))) (Subalgebra.fg_def.2 ⟨_, finite_range _, rfl⟩)
+  obtain ⟨s, m, z, b, ind, argumentInProof_510, h⟩ := mvPolynomialMemP (Algebra.adjoin k (range (SmoothHypersurfaces.ackMembership x))) (Subalgebra.fg_def.2 ⟨_, finite_range _, rfl⟩)
   have isUnitEqMul : s ≤ n := by simpa [tr] using ind.cardinalMk_le_trdeg
   obtain ⟨d, d1, d2⟩ := ((h 1 (one_mem _)).and (Filter.eventually_all.2 fun q : Fin (l + 1) × Fin m =>
-    h _ (mul_mem (Algebra.subset_adjoin ⟨q.1, rfl⟩) (submoduleInProof_8 q.2)))).exists
+    h _ (mul_mem (Algebra.subset_adjoin ⟨q.1, rfl⟩) (argumentInProof_510 q.2)))).exists
   have le : ∀ N, span k (range (SmoothHypersurfaces.ackMembership x)) ^ N ≤ V k z b (d * (N + 1)) := fun N => by
     induction N with
     | zero => rw [pow_zero, Submodule.one_le, zero_add, mul_one]; exact d1

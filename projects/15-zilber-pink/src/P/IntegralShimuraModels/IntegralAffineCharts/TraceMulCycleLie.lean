@@ -1,4 +1,4 @@
-import P.IntegralShimuraModels.IntegralLieConnections.RelativeInequalityAt
+import P.IntegralShimuraModels.IntegralLieConnections.IsEvalAt
 import P.PureShimuraVarieties.AdicGaloisImages.NoncommRingTwoSmul
 
 set_option autoImplicit false
@@ -44,9 +44,9 @@ theorem continuousIdentity_2 {c' : Fin N' → FlipCondition N' B} {g : Matrix (F
   exact this
 
 section
-variable (u : IsUnit (isKillingDistinct L B).det)
+variable (u : IsUnit (killingMatrix L B).det)
 include u
-theorem sEqT_8 {S T : FlipCondition N B} (h : ∀ z x, z ⬝ᵥ isKillingDistinct L B *ᵥ S *ᵥ x = z ⬝ᵥ isKillingDistinct L B *ᵥ T *ᵥ x) : S = T :=
+theorem sEqT_8 {S T : FlipCondition N B} (h : ∀ z x, z ⬝ᵥ killingMatrix L B *ᵥ S *ᵥ x = z ⬝ᵥ killingMatrix L B *ᵥ T *ᵥ x) : S = T :=
   ((isUnit_iff_isUnit_det _).2 u).mul_left_cancel (mvPolynomialIdentity_4 fun z x => by rw [← mulVec_mulVec, ← mulVec_mulVec, h])
 theorem injectiveInProof_32 {x y : MatrixMvPolynomialCondition N B} (e : ad L B x = ad L B y) : x = y :=
   mulVec_injective_of_isUnit ((isUnit_iff_isUnit_det _).2 u) (funext fun i => by
@@ -54,7 +54,7 @@ theorem injectiveInProof_32 {x y : MatrixMvPolynomialCondition N B} (e : ad L B 
     rwa [e, ← traceIdentity, single_one_dotProduct, single_one_dotProduct] at this)
 theorem valuationBound_6 {δ : FlipCondition N B} (d : ∀ x, ad L B (δ *ᵥ x) = δ * ad L B x - ad L B x * δ) : ∃ y, δ = ad L B y := by
   let φ : MatrixMvPolynomialCondition N B →ₗ[B] B := traceLinearMap _ B B ∘ₗ LinearMap.mulRight B δ ∘ₗ matrixInProof_14 L B
-  obtain ⟨y, e⟩ : ∃ y, ∀ x, x ⬝ᵥ isKillingDistinct L B *ᵥ y = (ad L B x * δ).trace := ⟨(isKillingDistinct L B)⁻¹ *ᵥ fun i => φ (Pi.single i 1), fun x => by
+  obtain ⟨y, e⟩ : ∃ y, ∀ x, x ⬝ᵥ killingMatrix L B *ᵥ y = (ad L B x * δ).trace := ⟨(killingMatrix L B)⁻¹ *ᵥ fun i => φ (Pi.single i 1), fun x => by
     rw [mulVec_mulVec, mul_nonsing_inv _ u, one_mulVec]
     exact ((congrArg φ (pi_eq_sum_univ' x)).trans (by simp only [map_sum, map_smul]; rfl)).symm⟩
   refine ⟨y, sEqT_8 u fun a b => ?_⟩
@@ -99,7 +99,7 @@ theorem isUnitIdeal_2 {g : FlipCondition N B} (h : IsUnit (q g)) : IsUnit g := b
   rw [← RingHom.map_det, ← map_mul, ← map_one (Ideal.Quotient.mk I), Ideal.Quotient.eq] at e
   exact (isUnit_iff_isUnit_det _).2 (.of_mul_eq_one (b * (2 - g.det * b)) (by linear_combination -mulEqY_2 hI e e))
 
-theorem addIdentity_1032 (u : IsUnit (isKillingDistinct L B).det) (ρ : MatrixMvPolynomialCondition N B →ₗ[B] FlipCondition N B) (h : ∀ x y, ρ (ρ x *ᵥ y) = ρ x * ρ y - ρ y * ρ x)
+theorem addIdentity_1032 (u : IsUnit (killingMatrix L B).det) (ρ : MatrixMvPolynomialCondition N B →ₗ[B] FlipCondition N B) (h : ∀ x y, ρ (ρ x *ᵥ y) = ρ x * ρ y - ρ y * ρ x)
     (e : ∀ x, q (ρ x) = q (ad L B x)) {η : FlipCondition N B} (a : ∀ x, ad L B (η *ᵥ x) = η * ad L B x - ad L B x * η)
     (b : ∀ x, ρ (η *ᵥ x) = η * ρ x - ρ x * η) :
     ∃ ψ, q ψ = 0 ∧ ψ * η = η * ψ ∧ ∀ x, (1 + ψ) * ρ x = ad L B ((1 + ψ) *ᵥ x) * (1 + ψ) := by
@@ -107,14 +107,14 @@ theorem addIdentity_1032 (u : IsUnit (isKillingDistinct L B).det) (ρ : MatrixMv
   simp only [LinearMap.add_apply, ← matrixIdentity_13] at h e b ⊢
   replace e : ∀ x, q (φ x) = 0 := fun x => add_eq_left.1 ((map_add _ _ _).symm.trans (e x))
   obtain ⟨T, hT⟩ := toBilin'.surjective (((LinearMap.mul B (FlipCondition N B)).compl₁₂ (matrixInProof_14 L B) φ).compr₂ (traceLinearMap _ B B))
-  have k : ∀ z x, z ⬝ᵥ isKillingDistinct L B *ᵥ ((isKillingDistinct L B)⁻¹ * T) *ᵥ x = (ad L B z * φ x).trace := fun z x => by
+  have k : ∀ z x, z ⬝ᵥ killingMatrix L B *ᵥ ((killingMatrix L B)⁻¹ * T) *ᵥ x = (ad L B z * φ x).trace := fun z x => by
     rw [mulVec_mulVec, mul_nonsing_inv_cancel_left _ _ u, ← toBilin'_apply', hT]; rfl
   have t : q T = 0 := matrixEqZero_15.2 fun i j => by
     rw [← toBilin'_single T i j, hT]
     exact I.sum_mem (t := univ) fun p _ => matrixEqZero_15.1 (show q (ad L B (Pi.single i 1) * φ (Pi.single j 1)) = 0 by
       rw [map_mul, e, mul_zero]) p p
-  have z : q ((isKillingDistinct L B)⁻¹ * T) = 0 := by rw [map_mul, t, mul_zero]
-  generalize (isKillingDistinct L B)⁻¹ * T = ψ at k z
+  have z : q ((killingMatrix L B)⁻¹ * T) = 0 := by rw [map_mul, t, mul_zero]
+  generalize (killingMatrix L B)⁻¹ * T = ψ at k z
   have v : ∀ S, q S = 0 → ∀ y, φ (S *ᵥ y) = 0 ∧ q (ad L B (S *ᵥ y)) = 0 := fun S p y => by
     have m : ∀ i, (S *ᵥ y) i ∈ I := fun i => I.sum_mem (t := univ) fun j _ => I.mul_mem_right _ (matrixEqZero_15.1 p i j)
     refine ⟨?_, matrixEqZero_15.2 fun i j => ?_⟩

@@ -40,7 +40,7 @@ theorem idealBound_6 {σ ι : Type} [Fintype σ] [DecidableEq σ] [Fintype ι] {
   have hpowImpl : 1 ≤ (Q * (Ideal.absNorm w.maximalIdeal.asIdeal : ℝ)⁻¹) ^ k := one_le_pow₀ hQ1Impl
   have hexpImpl := Real.exp_pos (-b)
   by_cases finsuppSingle_53 : ∀ a, w (r a) ≤ 1
-  · have differentiableOnEqExp : ∀ a, ValuationSubringAlgebraMapCondition_2 w.1 x (e a ᵥ* V) := by
+  · have argumentInProof_397 : ∀ a, ValuationSubringAlgebraMapCondition_2 w.1 x (e a ᵥ* V) := by
       intro a l
       obtain ⟨c, hc1, -, hca⟩ := hc l
       show w _ ≤ 1
@@ -52,7 +52,7 @@ theorem idealBound_6 {σ ι : Type} [Fintype σ] [DecidableEq σ] [Fintype ι] {
     have hreg : RelIndexCondition w x ((0 : σ → F) ᵥ* V) := fun l => by
       simp only [Matrix.zero_vecMul, Pi.zero_apply, zero_div, map_zero]
       exact ⟨hM0Impl.le, fun _ => zero_le_one⟩
-    have h := hB (fun i => e (a i)) 0 hreg fun i => Or.inr (differentiableOnEqExp (a i))
+    have h := hB (fun i => e (a i)) 0 hreg fun i => Or.inr (argumentInProof_397 (a i))
     exact h.trans (le_mul_of_one_le_left hexpImpl.le hpowImpl)
   push_neg at finsuppSingle_53
   obtain ⟨a1, ha1Impl⟩ := finsuppSingle_53
@@ -63,7 +63,7 @@ theorem idealBound_6 {σ ι : Type} [Fintype σ] [DecidableEq σ] [Fintype ι] {
     intro h
     rw [h, map_zero] at h0
     linarith
-  have hValueNeZero : π ≠ 0 := by
+  have argumentInProof_428 : π ≠ 0 := by
     intro h
     rw [h, map_zero] at hπ
     exact (inv_pos.2 hM0Impl).ne' hπ.symm

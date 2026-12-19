@@ -4,7 +4,7 @@ import P.AbcPolynomialMethod.RankDimensionComparison.ComputableComparisonConstan
 open Filter MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepFrobeniusTheory
+namespace Arithmetic.AllDegreesForm.VariableDepthComparison.DepFrobeniusTheory
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits ArithmeticProofFramework.PrimePowerModules ArithmeticProofFramework.PrimePowerModules.WittCellGeometry Arithmetic.AllDegreesForm
 open ArithmeticProofFramework.ResidueGeometry (ResidueGaussianGeometry)
 
@@ -47,7 +47,7 @@ end Constants
 
 def DepConstantFamilyCondition : Prop := ∀ {ι : Type} [Fintype ι] [DecidableEq ι] (dep : ι → ℕ) (n k : ℕ), Nonempty ι →
   (∀ l, 0 < dep l ∧ dep l ≤ n) → 1 ≤ k →
-  ∀ (ε : ℝ) (hε : 0 < ε), ε ≤ 1 → 100 * ((E.ConstantFamily.subgroupEquivEval dep : ℝ) + 1) * ε ≤ 1 → E.ConstantFamily.maxInProof_15 (E.ConstantFamily.subgroupEquivEval dep) * k * ε ≤ 1 / k →
+  ∀ (ε : ℝ) (hε : 0 < ε), ε ≤ 1 → 100 * ((E.ConstantFamily.coordIndexCount dep : ℝ) + 1) * ε ≤ 1 → E.ConstantFamily.maxInProof_15 (E.ConstantFamily.coordIndexCount dep) * k * ε ≤ 1 / k →
   ∀ (A ρ v₀ σ₀ : ℝ) (hA : 0 < A), 0 < v₀ →
   (∀ σ, σ₀ ≤ σ → ∃ P : IdealIndRenameBindData, P.A = A * σ ∧ P.N = ε / A * σ ∧ P.R = ρ * σ ∧ P.ε = ε ∧ P.SubringLamCondition (fIff dep) (σ ^ 2) ∧
     v₀ ≤ P.r * volume.real (coeffCondition (WittCoordinatePolynomials.elimInr dep) P.N)) →
@@ -55,10 +55,10 @@ def DepConstantFamilyCondition : Prop := ∀ {ι : Type} [Fintype ι] [Decidable
 
 def DepConstantFamilyCondition_2 : Prop := ∀ {ι : Type} [Fintype ι] [DecidableEq ι] (dep : ι → ℕ) (n k : ℕ), Nonempty ι →
   (∀ l, 0 < dep l ∧ dep l ≤ n) → 1 ≤ k →
-  ∀ (ε : ℝ) (hε : 0 < ε), ε ≤ 1 → 100 * ((E.ConstantFamily.subgroupEquivEval dep : ℝ) + 1) * ε ≤ 1 → E.ConstantFamily.maxInProof_15 (E.ConstantFamily.subgroupEquivEval dep) * k * ε ≤ 1 / k →
+  ∀ (ε : ℝ) (hε : 0 < ε), ε ≤ 1 → 100 * ((E.ConstantFamily.coordIndexCount dep : ℝ) + 1) * ε ≤ 1 → E.ConstantFamily.maxInProof_15 (E.ConstantFamily.coordIndexCount dep) * k * ε ≤ 1 / k →
   ∀ (A ρ v₀ σ₀ : ℝ) (hA : 0 < A), 0 < v₀ →
   (∀ σ, σ₀ ≤ σ → ∃ P : IdealIndRenameBindData, P.A = A * σ ∧ P.N = ε / A * σ ∧ P.R = ρ * σ ∧ P.ε = ε ∧ P.SubringLamCondition (fIff dep) (σ ^ 2) ∧
     v₀ ≤ P.r * volume.real (coeffCondition (WittCoordinatePolynomials.elimInr dep) P.N)) →
   PrimeNeZeroCondition_88 dep n k ⟨A, ε, hA, hε⟩ (v₀ / 2) (max σ₀ (max 2 (|ρ + ε * (ε / A)| + 2)))
 
-end Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepFrobeniusTheory
+end Arithmetic.AllDegreesForm.VariableDepthComparison.DepFrobeniusTheory

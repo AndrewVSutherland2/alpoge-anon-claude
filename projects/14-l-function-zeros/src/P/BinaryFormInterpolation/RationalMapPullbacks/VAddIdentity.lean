@@ -30,9 +30,9 @@ theorem famBound_3 (g : GL (Fin 2) K) (a : GradedFamily M) (e : ℕ) :
     have := matrixEqU_3 g⁻¹ (D := m) (u := q) hq.minpolyBound
     rw [inv_inv] at this
     rw [this]
-  rw [ValCastSuccValSuccTheory.matrixEqComapSubmodule_2, SubmoduleSystem.Sub.comapEqV, hmat, ← SubmoduleSystem.Sub.comapEqV,
-    ← ValCastSuccValSuccTheory.matrixEqComapSubmodule_2]
-  exact ValCastSuccValSuccTheory.comapSubmoduleBound_2 (a := fun e => (a e).map (symPowMatrix (g : Matrix (Fin 2) (Fin 2) K) e))
+  rw [ValCastSuccValSuccTheory.matrixEqComap_2, SubmoduleSystem.Sub.comapEqV, hmat, ← SubmoduleSystem.Sub.comapEqV,
+    ← ValCastSuccValSuccTheory.matrixEqComap_2]
+  exact ValCastSuccValSuccTheory.comapBound_2 (a := fun e => (a e).map (symPowMatrix (g : Matrix (Fin 2) (Fin 2) K) e))
     (matrixMatrixMatrix_2 g hq) rfl
 
 theorem famIdentity_13 (g : GL (Fin 2) K) (a : GradedFamily M) (e : ℕ) :

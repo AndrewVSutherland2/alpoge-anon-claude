@@ -150,7 +150,7 @@ variable {g r : ℕ} {Ω : Matrix (Fin g) (Fin g) ℂ}
 def expExplicitBounds (r : ℕ) (Ω : Matrix (Fin g) (Fin g) ℂ) (b : FactorialCarrier (Fin g) r) : ℂ :=
   expInProof_6 Ω (explicitBounds_6 (explicitBounds_9 b))
 
-def siegel_2 (g r : ℕ) : Set (FactorialCarrier (Fin g) r → ℂ) :=
+def thetaConstantCone (g r : ℕ) : Set (FactorialCarrier (Fin g) r → ℂ) :=
   {y | ∃ (Ω : _) (c : ℂ), IsSymmPosDefCondition Ω ∧ c ≠ 0 ∧ y = c • expExplicitBounds r Ω}
 
 structure EndMonEquivRoundData (M : End ℂ (FactorialCarrier (Fin g) r → ℂ)) : Prop where
@@ -159,7 +159,7 @@ structure EndMonEquivRoundData (M : End ℂ (FactorialCarrier (Fin g) r → ℂ)
     (∀ b b', 4 • (explicitBounds_9 b' - explicitBounds_9 b) ∈ submoduleInProof_55 _ →
       4 • (explicitBounds_9 (π b') - explicitBounds_9 (π b)) ∈ submoduleInProof_55 _) ∧
     ∀ y b, M y b = ε b * y (π b)
-  map : ∀ y ∈ siegel_2 g r, M y ∈ siegel_2 g r
+  map : ∀ y ∈ thetaConstantCone g r, M y ∈ thetaConstantCone g r
 
 def ExplicitBoundsCompletionCondition (K : ℕ) (Ω : Matrix (Fin g) (Fin g) ℂ) : Prop :=
   IsSymmPosDefCondition Ω ∧ ∀ x : Fin g → ℝ, x ⬝ᵥ x ≤ K * x ⬝ᵥ Ω.map Complex.im *ᵥ x

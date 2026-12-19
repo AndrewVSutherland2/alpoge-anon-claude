@@ -48,7 +48,7 @@ private theorem lenLeAdd {n len i k m f z y : ℕ} (h : n + len + i + k + m * (f
   nlinarith [Nat.zero_le (m * z), Nat.zero_le (m * f), Nat.zero_le (m * f * z)]
 
 theorem logDenominator : EffectiveFormExplicitInequalities_2 := by
-  intro logInProof arithmeticInProof denominator bGt merge sys quot input formula γ ι ζ φ μ κ _ _ _ _ _ _ _ 𝒜 n len y g evalEqZero_3 hn hy
+  intro logInProof arithmeticInProof denominator bGt merge sys quot input formula γ ι ζ φ μ κ _ _ _ _ _ _ _ 𝒜 n len y g argumentInProof_464 hn hy
     hyg hγ hsize hchain F _ _ J c t a b hJImpl hct hD hβ hρ hza hzb
   classical
   have hμ1 : 0 < card μ := Fintype.card_pos
@@ -88,7 +88,7 @@ theorem logDenominator : EffectiveFormExplicitInequalities_2 := by
   refine numberFieldInfinitePlace logInProof denominator bGt (matrixSubmoduleZMod := fun g => (g + 2) ^ 20) (SubringMvPolynomialCondition := fun y => (y + 2) ^ (2 * 10 ^ 19))
     input formula merge 𝒜 n g len (arithmeticFixedDegree_10 n g) (arithmeticFixedDegree_17 n g) (arithmeticFixedDegree_16 n y g) (arithmeticFixedDegree_11 y)
     ((arithmeticFixedDegree_11 y + 2) ^ (2 * 10 ^ 19)) ((y + 2) ^ 10 ^ 20) (arithmeticFixedDegree_8 g) (((g : ℝ) + 2) ^ ((y + 2) ^ 10 ^ 20))
-    evalEqZero_3 den cof num ρ' hn hchain hpres hLamBound_4 (by omega)
+    argumentInProof_464 den cof num ρ' hn hchain hpres hLamBound_4 (by omega)
     ?_ (fun j => ⟨mono₁ (by omega) (hden j), mono₁ (by omega) (hValuedStrictBound j), fun l => mono₁ (by omega) (hnum j l)⟩)
     (by rw [hsL]; omega) ?_ (by rw [hsL, arithmeticFixedDegree_11]; omega) ?_ ?_ (fun i => mono (by rw [hsL]; omega) (hInlIdentity_78 i)) rfl
     (Nat.one_le_pow _ _ (by omega)) ?_ (by rw [arithmeticFixedDegree_17]; omega) (by rw [hsL]; omega) (by rw [hsL]; omega)

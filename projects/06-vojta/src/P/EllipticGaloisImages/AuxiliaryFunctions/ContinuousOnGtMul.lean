@@ -153,7 +153,7 @@ private theorem normBoundInProof_30 {C K s₁ s₂ ρ₁ ρ₂ : ℝ} (hC : 0 �
           (pow_le_of_le_one hNormNonnegIdentity_3 hSizeLePow_2 (by omega)) (by positivity) hNormNonnegIdentity_2
       _ ≤ 1 / 2 := hρ
   refine ⟨finsuppSingle_53, ?_⟩
-  have differentiableOnEqExp : ‖Complex.log (1 - zModStdAddChar_7 (i, b, j) z₁ z₂)‖ ≤
+  have argumentInProof_397 : ‖Complex.log (1 - zModStdAddChar_7 (i, b, j) z₁ z₂)‖ ≤
       3 / 2 * (‖qParam p z₁‖ ^ (i + 1) * ‖qParam p z₂‖ ^ (j + 1)) := by
     have h := Complex.norm_log_one_add_half_le_self (z := -zModStdAddChar_7 (i, b, j) z₁ z₂)
       (by rwa [norm_neg])
@@ -180,7 +180,7 @@ private theorem normBoundInProof_30 {C K s₁ s₂ ρ₁ ρ₂ : ℝ} (hC : 0 �
           ‖Complex.log (1 - zModStdAddChar_7 (i, b, j) z₁ z₂)‖ := norm_mul _ _
     _ ≤ C * (exp (K * s₁) ^ (i + 1) * exp (K * s₂) ^ (j + 1)) *
           (3 / 2 * (‖qParam p z₁‖ ^ (i + 1) * ‖qParam p z₂‖ ^ (j + 1))) :=
-        mul_le_mul hcoefImpl differentiableOnEqExp (norm_nonneg _) (by positivity)
+        mul_le_mul hcoefImpl argumentInProof_397 (norm_nonneg _) (by positivity)
     _ = 3 / 2 * C * ((exp (K * s₁) * ‖qParam p z₁‖) ^ (i + 1) *
           (1 * (exp (K * s₂) * ‖qParam p z₂‖) ^ (j + 1))) := by ring
     _ ≤ 3 / 2 * C * (ρ₁ ^ (i + 1) * (1 * ρ₂ ^ (j + 1))) := by gcongr
@@ -248,8 +248,8 @@ private theorem normLeLog {C K ρ : ℝ}
     rw [hargImpl]
     exact hpowImpl.trans (pow_le_of_le_one kInProof hρ.le (by omega))
   refine ⟨finsuppSingle_53, ?_⟩
-  have differentiableOnEqExp := logLeNorm finsuppSingle_53 hρ
-  rw [hargImpl] at differentiableOnEqExp
+  have argumentInProof_397 := logLeNorm finsuppSingle_53 hρ
+  rw [hargImpl] at argumentInProof_397
   have hcoefImpl : ‖(c ψ 0 (matrixZMod_4 (i + 1 : ℕ) b 0) : ℂ)‖ ≤ C := by
     rw [Complex.norm_intCast]
     simpa using hc 0 (matrixZMod_4 (i + 1 : ℕ) b 0)
@@ -258,7 +258,7 @@ private theorem normLeLog {C K ρ : ℝ}
   calc ‖logInProof_114 c ψ (i, b) z‖ = ‖(c ψ 0 (matrixZMod_4 (i + 1 : ℕ) b 0) : ℂ)‖ *
         ‖Complex.log (1 - zModStdAddChar_10 (i, b) z)‖ := norm_mul _ _
     _ ≤ C * ((1 - ρ)⁻¹ * ‖qParam p z‖ ^ (i + 1)) :=
-        mul_le_mul hcoefImpl differentiableOnEqExp (norm_nonneg _) hC0Impl
+        mul_le_mul hcoefImpl argumentInProof_397 (norm_nonneg _) hC0Impl
     _ ≤ C * ((1 - ρ)⁻¹ * ρ ^ (i + 1)) := by gcongr
     _ = C * (1 - ρ)⁻¹ * (ρ ^ (i + 1) * 1) := by ring
 

@@ -1,4 +1,4 @@
-import P.SiegelModularVarieties.TangentSpaceHeights.ArtinLSeries
+import P.SiegelModularVarieties.TangentSpaceHeights.TangentArcHeightSteps
 import P.SiegelModularVarieties.TangentSpaceHeights.MatrixLogEqSum
 import P.SiegelModularVarieties.TangentSpaceHeights.SMemEval
 set_option autoImplicit false
@@ -6,7 +6,7 @@ noncomputable section
 namespace MixedSiegelBounds.ThetaHeightBounds
 open Matrix Complex SiegelModularVarieties OptimalSubvarieties
 open MvPolynomial (aeval)
-open SiegelOptimalBounds (ContainsSpecialLinearImpl iteratedTower Le)
+open SiegelOptimalBounds (IsLarge iteratedTower Le)
 open OptimalSubvarieties.ThetaGaloisOrbits (snocLast ht tendstoGtAtTop_2 derivLogDeriv hasDerivAtGtEval)
 open OptimalSubvarieties.ThetaGaloisOrbits.AffineHeightSubfieldCondition
 open MixedSiegelBounds.H (MatrixPosDefCondition_4)
@@ -98,31 +98,31 @@ theorem cardBound_263 : Fintype.card (D.expSymElim ⊕ D.Φ) ≤ N ∧ Fintype.c
   omega
 end EncArrTopEncData.SubringLamCondition
 
-def AdImpl {ν : Type} {ρ : ℕ} (v : AbsoluteValue k ℝ) (ι : D.expSymElim → ν) (x : ν → k) (logLeNatAbs : ν → Bool) (d : Fin ρ → ν → k)
+def AdImpl {ν : Type} {ρ : ℕ} (v : AbsoluteValue k ℝ) (ι : D.expSymElim → ν) (x : ν → k) (argumentInProof_481 : ν → Bool) (d : Fin ρ → ν → k)
     (c : expSym M D.T) (w : Fin ρ → k) (b : ℝ) : Prop := 1 ≤ b ∧ ((∃ p, w = fun i => D.submoduleInProof (d i ∘ ι) p) ∨
-  (∃ χ, w = fun i => D.rangeIdentity_3 (d i ∘ ι) (c, χ)) ∨ ∃ j, logLeNatAbs j = false ∧ (w = fun i => d i j) ∧ max 1 (v (x j)) ^ 2 ≤ b)
+  (∃ χ, w = fun i => D.rangeIdentity_3 (d i ∘ ι) (c, χ)) ∨ ∃ j, argumentInProof_481 j = false ∧ (w = fun i => d i j) ∧ max 1 (v (x j)) ^ 2 ≤ b)
 theorem use [NumberField k] (h : D.SubringLamCondition N) {γ ν : Type} [Fintype γ] [Fintype ν] {κ : γ → k}
     (hκ : Set.range D.AlgebraicClosureMvPolynomialCarrier ⊆ Set.range κ) {W : Submodule k (ν → k)} {x : ν → k} {Y : ℝ} (fr : FinrankAbsoluteValueCondition W x D.supportLeLog Y)
-    (hY : ht κ + 1 ≤ Y) (hν : Fintype.card ν ≤ N) (ι : D.expSymElim → ν) (hx : ∀ j, x (ι j) = D.x j) (logLeNatAbs : ν → Bool)
-    (l1 : ∀ j, logLeNatAbs (ι j) = j.2.isRight) {ρ a n : ℕ} (a0 : 0 < a) (a3 : a ≤ 3) (hn : n ≤ iteratedTower 5 N) {d : Fin ρ → ν → k}
+    (hY : ht κ + 1 ≤ Y) (hν : Fintype.card ν ≤ N) (ι : D.expSymElim → ν) (hx : ∀ j, x (ι j) = D.x j) (argumentInProof_481 : ν → Bool)
+    (l1 : ∀ j, argumentInProof_481 (ι j) = j.2.isRight) {ρ a n : ℕ} (a0 : 0 < a) (a3 : a ≤ 3) (hn : n ≤ iteratedTower 5 N) {d : Fin ρ → ν → k}
     (hρ : ρ = Module.finrank k W) (hd : ∀ i, d i ∈ W ∧ ∃ Δ, D.Tn (d i ∘ ι) Δ) {y y' : k} (y0Impl : y' ≠ 0)
     (H : ∀ (v : AbsoluteValue k ℝ) c (E P : ℝ), D.SubmoduleUnivCondition v c → submoduleInProof_103 v E → v 2⁻¹ ≤ E → (∀ z ∈ Set.range κ, v z ≤ E) →
-      (∀ (w : Fin ρ → Fin ρ → k) (b : Fin ρ → ℝ), (∀ j, AdImpl v ι x logLeNatAbs d c (w j) (b j)) → v (of w).det ≤ P * ∏ j, b j) →
+      (∀ (w : Fin ρ → Fin ρ → k) (b : Fin ρ → ℝ), (∀ j, AdImpl v ι x argumentInProof_481 d c (w j) (b j)) → v (of w).det ≤ P * ∏ j, b j) →
         v y ≤ E ^ n * P ^ a ∧ v y' ≤ E ^ n * P ^ a) : decreasingByInProof (y / y') ≤ iteratedTower 8 N * Y := by
   classical
   have : Nonempty (toLexInProof g M) := ⟨D.c₀.1 none⟩
   have hTransLeIdentity_10 : ρ ≤ N := hρ.trans_le (W.finrank_le.trans ((Module.finrank_fintype_fun_eq_card k).trans_le hν))
-  refine (fr (Option γ) ρ a (n + (Fintype.card (Fin ρ → toLexInProof g M) + N * ρ) * a) d logLeNatAbs (fun o => o.elim 2⁻¹ κ) y y' a0 hρ
+  refine (fr (Option γ) ρ a (n + (Fintype.card (Fin ρ → toLexInProof g M) + N * ρ) * a) d argumentInProof_481 (fun o => o.elim 2⁻¹ κ) y y' a0 hρ
     (fun i => (hd i).1) y0Impl fun v => ?_).trans ?_
   · obtain ⟨c, hb⟩ := h.powMemO v
-    refine ⟨{j | logLeNatAbs j = true → ∃ χ, j = ι (c, .inr χ)}, fun j hj e => ?_, fun E R hE ht hR hM => ?_⟩
+    refine ⟨{j | argumentInProof_481 j = true → ∃ χ, j = ι (c, .inr χ)}, fun j hj e => ?_, fun E R hE ht hR hM => ?_⟩
     · obtain ⟨χ, rfl⟩ := hj e
       rw [hx]
       exact ⟨h.inrNeZero_2 c χ, fun O => h.tor v c χ O hb⟩
     have t2 : ∀ z ∈ Set.range κ, v z ≤ E := by rintro _ ⟨z, rfl⟩; exact ht (some z)
     have subalgebraInProof_4 : 1 ≤ E ^ N := one_le_pow₀ hE.1
-    have nlImpl : ∀ j, logLeNatAbs j = false → (logLeNatAbs j = true → ∃ χ, j = ι (c, .inr χ)) ∧ (castHomEqIffEq logLeNatAbs x d j = fun i => d i j) ∧
-        maxAbsoluteValue v logLeNatAbs x j = max 1 (v (x j)) ^ 2 := fun j e =>
+    have nlImpl : ∀ j, argumentInProof_481 j = false → (argumentInProof_481 j = true → ∃ χ, j = ι (c, .inr χ)) ∧ (castHomEqIffEq argumentInProof_481 x d j = fun i => d i j) ∧
+        maxAbsoluteValue v argumentInProof_481 x j = max 1 (v (x j)) ^ 2 := fun j e =>
       ⟨fun z => absurd (e.symm.trans z) Bool.false_ne_true, funext fun i => by simp [castHomEqIffEq, e], by simp [maxAbsoluteValue, e]⟩
     have := H v c E (E ^ (Fintype.card (Fin ρ → toLexInProof g M) + N * ρ) * R) hb hE (ht none) t2 fun w b hr => by
       have b1Impl : ∀ j, b j ≤ E ^ N * b j := fun j => le_mul_of_one_le_left (zero_le_one.trans (hr j).1) subalgebraInProof_4
@@ -144,8 +144,8 @@ theorem use [NumberField k] (h : D.SubringLamCondition N) {γ ν : Type} [Fintyp
     rwa [mul_pow, ← mul_assoc, ← pow_mul, ← pow_add] at this
   have mvPolynomialInProof : 0 ≤ ht κ := (ThetaGaloisOrbits.AffineHeightSubfieldCondition.logIdentity_2 κ).symm ▸ Finset.sum_nonneg fun _ _ => decreasingByNonneg _
   have b : a + 2 * (n + (Fintype.card (Fin ρ → toLexInProof g M) + N * ρ) * a) ≤ iteratedTower 8 N :=
-    ((Le.mvPolynomialOfNat (by omega)).add (Le.mul Le.ackBound (Le.add (fun _ => hn) ((((Le.subInProof_2 hTransLeIdentity_10).cardInProof_13.cardInProof_12 (Le.subInProof_2 h.cardBound_263.2.2.2.2.2)).add
-      ((Le.subInProof_2 le_rfl).mul (Le.subInProof_2 hTransLeIdentity_10))).mul (Le.mvPolynomialOfNat (by omega))))) : Le 8 N _) h.factorialBound
+    ((Le.of_le_65536' (by omega)).add (Le.mul Le.of_le_65536 (Le.add (fun _ => hn) ((((Le.subInProof_2 hTransLeIdentity_10).cardInProof_13.cardInProof_12 (Le.subInProof_2 h.cardBound_263.2.2.2.2.2)).add
+      ((Le.subInProof_2 le_rfl).mul (Le.subInProof_2 hTransLeIdentity_10))).mul (Le.of_le_65536' (by omega))))) : Le 8 N _) h.factorialBound
   generalize n + (Fintype.card (Fin ρ → toLexInProof g M) + N * ρ) * a = m at b
   refine le_trans ?_ (mul_le_mul_of_nonneg_right (Nat.cast_le.2 b) (by linarith))
   rw [ThetaGaloisOrbits.AffineHeightSubfieldCondition.logIdentity_2, Fintype.sum_option, Nat.cast_add, add_mul, Nat.cast_mul, mul_comm _ (m : ℝ), mul_assoc]
@@ -154,7 +154,7 @@ theorem use [NumberField k] (h : D.SubringLamCondition N) {γ ν : Type} [Fintyp
   change decreasingByInProof (2⁻¹ : k) + ∑ i, decreasingByInProof (κ i) + 1 ≤ _
   rw [← ThetaGaloisOrbits.AffineHeightSubfieldCondition.logIdentity_2, Nat.cast_ofNat]
   linarith
-theorem heightLogHeight [NumberField k] (hN : ContainsSpecialLinearImpl N) {β : Type} [Fintype β] (c : Fintype.card β ≤ N) {Y : ℝ} (ContainsSpecialLinearPtsCondition : 0 ≤ Y) {y : β → k}
+theorem heightLogHeight [NumberField k] (hN : IsLarge N) {β : Type} [Fintype β] (c : Fintype.card β ≤ N) {Y : ℝ} (ContainsSpecialLinearPtsCondition : 0 ≤ Y) {y : β → k}
     (h : ∀ i, decreasingByInProof (y i) ≤ iteratedTower 8 N * Y) : ht y ≤ iteratedTower 9 N * Y := by
   rw [ThetaGaloisOrbits.AffineHeightSubfieldCondition.logIdentity_2]
   refine (Finset.sum_le_card_nsmul _ _ _ fun i _ => h i).trans ?_
@@ -169,7 +169,7 @@ theorem subgroupInProof_5 : AddSubgroupRowCondition := by
   refine heightLogHeight h.factorialBound c3Impl (by linarith) fun χ => ?_
   rw [← div_one (D.adjugateEqDet _ _ _ χ)]
   refine use h hκ fr hY c1 .inl (fun _ => rfl) (Sum.elim (fun j => j.2.isRight) fun _ => false) (fun _ => rfl)
-    (a := 3) (n := iteratedTower 4 N + 1) (by norm_num) le_rfl ((Le.add (fun _ => le_rfl) Le.ackBound : Le 5 N _) h.factorialBound)
+    (a := 3) (n := iteratedTower 4 N + 1) (by norm_num) le_rfl ((Le.add (fun _ => le_rfl) Le.of_le_65536 : Le 5 N _) h.factorialBound)
     (d := fun i => Sum.elim (d i) (φ i)) hρ hd one_ne_zero fun v c E R hb hE h2 ht H => ?_
   have h1 : ∀ j, AdImpl v .inl (Sum.elim D.x (D.rangeIdentity_3 (d 0))) (Sum.elim (fun j => j.2.isRight) fun _ => false)
       (fun i => Sum.elim (d i) (φ i)) c (fun i => if j = i then 1 else 0) 1 := fun j =>
@@ -179,9 +179,9 @@ theorem subgroupInProof_5 : AddSubgroupRowCondition := by
   have a3 := powDistinct_5 v H h1 0 ⟨one_le_pow₀ (le_max_left _ _), .inr (.inr ⟨.inr (c, χ), rfl, rfl, le_rfl⟩)⟩
   have s : MatrixPosDefCondition_4 (iteratedTower 1 N) (-∑ o, D.e χ o * MvPolynomial.rename (Prod.mk o) (D.W (c.1 o))) :=
     (MixedSiegelBounds.H.MatrixPosDefCondition_4.mprInProof fun o _ => (MixedSiegelBounds.H.MatrixPosDefCondition_4.int ((h.e χ).2 o)).mul ((h.sq _).1.supportEqAlgebraMap _)).existsCharZeroIsAlgClosed.mono (le_trans (by
-      rw [Finset.card_univ]; omega) ((Le.mul (a := 3) Le.ackBound (Le.subInProof_2 le_rfl) : Le 1 N _) h.factorialBound))
+      rw [Finset.card_univ]; omega) ((Le.mul (a := 3) Le.of_le_65536 (Le.subInProof_2 le_rfl) : Le 1 N _) h.factorialBound))
   have a4Impl := MixedSiegelBounds.H.algebraMapLePow_2 _ k v E _ (fun p : Ox r × _ => mvPowerSeriesDegree D.ζ D.u (fun b => D.submoduleInProof (d 0) (p.1, b))
-    (fun b => D.x (c, .inl (p.1, b))) p.2) _ (h.factorialBound.mapDomainEqDegree 1) (ofNatCond.trans (SiegelOptimalBounds.xBound 1 N)) s hE h2 fun p =>
+    (fun b => D.x (c, .inl (p.1, b))) p.2) _ (h.factorialBound.iteratedTower 1) (ofNatCond.trans (SiegelOptimalBounds.xBound 1 N)) s hE h2 fun p =>
       finCasesExacts_2 (fun z => v z ≤ E) (ht _ (hκ ⟨.inr none, rfl⟩))
         (fun e => ⟨ht _ (hκ ⟨.inr (some (0, e)), rfl⟩), ht _ (hκ ⟨.inr (some (1, e)), rfl⟩)⟩)
         (fun e => ht _ (mvPowerSeriesPderiv ⟨_, rfl⟩)) (fun e => (hb _).trans hE.1) p.2
@@ -193,7 +193,7 @@ theorem subgroupInProof_5 : AddSubgroupRowCondition := by
   simp only [map_neg, map_sum, map_mul, map_intCast, MvPolynomial.aeval_rename]
   rfl
 
-theorem uniformBoundsArtinLSeries : ArtinLSeriesImpl := by
+theorem exists_small_tangent_vector_or_basis : SmallTangentVectorOrBasis := by
   classical
   intro g r M k _ X α γ _ _ _ D N κ h hκ W Y submoduleInProof_24 matrixInProof_26 fr hY
   obtain ⟨c1, c2, -⟩ := h.cardBound_263

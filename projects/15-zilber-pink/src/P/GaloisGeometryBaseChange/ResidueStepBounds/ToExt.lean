@@ -114,17 +114,17 @@ theorem distBound_31 {algebraMapInProof : ℝ} (hB : h.LogPrimesLogCondition alg
   have hW := subEqOne_2 h
   have hR0Impl : 0 ≤ R := hy.range.sizeLePow hW
   have hS : 0 < S := by linarith
-  obtain ⟨y', xEqZero, my, intermediateFieldAdjoin_54, valueEqZero_14, -⟩ := IntegralNonposBasicTheory.inlBound hy hδ (le_refl (R + 2 * δ))
+  obtain ⟨y', argumentInProof_444, my, intermediateFieldAdjoin_54, valueEqZero_14, -⟩ := IntegralNonposBasicTheory.inlBound hy hδ (le_refl (R + 2 * δ))
   obtain ⟨z', subringInProof_8, idealMvPolynomial, htzImpl, totalDegreeEqElim, -⟩ := IntegralNonposBasicTheory.inlBound hz hδ (le_refl (R' + 2 * δ))
-  have fb := rangeStepStepMembership h xEqZero subringInProof_8
+  have fb := rangeStepStepMembership h argumentInProof_444 subringInProof_8
   have key : ∀ s : Finset (valuationSubringInProof L), h.heightImpl (y' ⊞₂ z') + ∑ q ∈ s, h.logCard q * h.resMatrix q y' z' S ≤
       h.heightImpl y' + h.heightImpl z' + algebraMapInProof * S * Real.log (2 * S / δ) := by
     intro s
-    have k := hB y' z' δ S hδ (by linarith) xEqZero subringInProof_8 (antiTopUnique h my hR) (antiTopUnique h idealMvPolynomial hR')
+    have k := hB y' z' δ S hδ (by linarith) argumentInProof_444 subringInProof_8 (antiTopUnique h my hR) (antiTopUnique h idealMvPolynomial hR')
       (toExtInProof_7 h) s (by intro _ _ _ hq; simp [toExtInProof_7] at hq)
     simpa only [suppLogEqHeight_2] using k
-  refine ⟨y', z', fun q => h.resMatrix q y' z' S, valueEqZero_14, totalDegreeEqElim, fb, ?_, ?_, fun q => (distNonneg_2 h q xEqZero subringInProof_8 hS).1,
-    ?_, fun q => (distNonneg_2 h q xEqZero subringInProof_8 hS).2⟩
+  refine ⟨y', z', fun q => h.resMatrix q y' z' S, valueEqZero_14, totalDegreeEqElim, fb, ?_, ?_, fun q => (distNonneg_2 h q argumentInProof_444 subringInProof_8 hS).1,
+    ?_, fun q => (distNonneg_2 h q argumentInProof_444 subringInProof_8 hS).2⟩
   · have e : R + R' + 4 * δ = R + 2 * δ + (R' + 2 * δ) := by ring
     rw [e]
     exact my.2.box idealMvPolynomial.2

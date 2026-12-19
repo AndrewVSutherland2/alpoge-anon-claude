@@ -73,7 +73,7 @@ theorem subLeMatrix_4 {n : ℕ} {E₁ E₂ : MixedSampleSpace → ZMod (p ^ n)} 
     -eNNRealLeMetric p n A - eNNRealLeMetric p n C - δ ≤ conePairing (submonoidEnd.coeffEqSupport (Frobenius.ofPerfectRing (PrimeFieldClosure p) p) (g • negCoordinateFiltration W I₀)) β.η := by
   obtain ⟨B, u, -, hu, hg⟩ := existsLocDisjoint (W := W) (I₀ := I₀) (g := g) hZImpl
   rw [hg, submonoidEndIdentity_13, matrixIdentity]
-  have h1 := matrixBound β.η (submonoidEnd.coeffEqSupport (Frobenius.ofPerfectRing (PrimeFieldClosure p) p) u) (submonoidEnd.coeffEqSupport (Frobenius.ofPerfectRing (PrimeFieldClosure p) p) (B.existsCharZeroIsAlgClosed W))
+  have h1 := matrixBound β.η (submonoidEnd.coeffEqSupport (Frobenius.ofPerfectRing (PrimeFieldClosure p) p) u) (submonoidEnd.coeffEqSupport (Frobenius.ofPerfectRing (PrimeFieldClosure p) p) (B.smulNegCoordinateFiltration W))
   have h2 := β.pos u hu
   have h3 := β.neg B
   rw [matrixIdentity] at h2 h3

@@ -79,16 +79,16 @@ private theorem genEqAdjoin {f : ℕ} {𝔟 limInProof_3 : SaturatedFamily M} (e
 
 theorem stepConstEqSubmonoidEnd (𝔟 : SaturatedFamily M) (h : 𝔟.HasFiniteDegree) (f : ℕ) :
     (stepConst 𝔟 h).submonoidEnd_3 Λ f = L2Filtration.ofLatticeElement (submonoidEnd_2.gen Λ f 𝔟 h) := by
-  have coeffEqSupport : ∀ (S : M.Sub Unit) (hS : (SaturatedFamily.const S).HasFiniteDegree),
+  have argumentInProof_455 : ∀ (S : M.Sub Unit) (hS : (SaturatedFamily.const S).HasFiniteDegree),
       submonoidEnd_2.gen Λ f (SaturatedFamily.const S) hS = submonoidEnd_2.coeffEqSupport Λ S :=
     fun S _ => submonoidEnd_2.ext fun _ => SaturatedFamily.constEqS S _
   refine L2Filtration.ext (funext fun a => ?_)
   simp only [SaturatedFiltration.submonoidEnd_3, IsL2Filtration.stepEqApp, L2Filtration.stepEqBot_2]
   split_ifs with h₀ h₁
-  · rw [← submonoidEnd_2.subEqTop_4, ← coeffEqSupport _ (SaturatedFamily.constEqZero _).1]
+  · rw [← submonoidEnd_2.subEqTop_4, ← argumentInProof_455 _ (SaturatedFamily.constEqZero _).1]
     exact genEqAdjoin (ite_eq_left h₀) _ _
   · exact genEqAdjoin ((ite_eq_right h₀).trans (ite_eq_left h₁)) _ _
-  · rw [← submonoidEnd_2.subEqBot_7, ← coeffEqSupport _ (SaturatedFamily.constEqZero _).1]
+  · rw [← submonoidEnd_2.subEqBot_7, ← argumentInProof_455 _ (SaturatedFamily.constEqZero _).1]
     exact genEqAdjoin ((ite_eq_right h₀).trans (ite_eq_right h₁)) _ _
 
 variable (c c' : SaturatedFiltration M) (f : ℕ) (s : OnePoint K) (z z' : M.F)
@@ -113,7 +113,7 @@ private theorem distIdentity_122 : c.matrixStep c' = dist (c.submonoidEnd_3 Λ f
     ← SaturatedFiltration.matrixIdentity_123 (Λ := Λ) c c' f, RadialMetricAction.matrixEqPow, RadialMetricAction.matrixEqPow, ← RadialMetricAction.integrableOnEqIoi,
     Real.sqrt_sq dist_nonneg]
 
-private theorem negOneSmulNegNeZeroEq : c.fiber (onePointMatrix (toZeroMatrix (Λ.down f s))) = (c.submonoidEnd_3 Λ f).ringHomBound s := by
+private theorem negOneSmulNegNeZeroEq : c.fiber (firstRowKernelVector (toZeroMatrix (Λ.down f s))) = (c.submonoidEnd_3 Λ f).ringHomBound s := by
   rw [SaturatedFiltration.matrixTendstoNhdsUniqueEq]
   rcases onePointAddNegEqZeroEq (Λ.down f s) with e | e
   · rw [e]

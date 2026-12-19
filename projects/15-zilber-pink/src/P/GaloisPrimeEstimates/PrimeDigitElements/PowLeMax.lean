@@ -10,7 +10,7 @@ open ArithmeticProofFramework.ZerosVariant
 
 open scoped BigOperators
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.PowLePowRightLeSelfPowTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PowLePowRightLeSelfPowTheory
 open ZeroFreeHalfPlane
 
 theorem tLePow {T β Λ : ℝ} {a cH aH c : ℕ} (hTBound_2 : 100 ≤ T) (hPowBound_72 : T ^ c ≤ β) (hΛ : (β * T) ^ c ≤ Λ)
@@ -77,4 +77,4 @@ theorem powLeMax_10 {T β Λ G e : ℝ} {Cc ddImpl c : ℕ} (hTBound_2 : 100 ≤
       have hG0Impl : 0 ≤ G := by linarith
       exact pow_le_pow_left₀ (by positivity) (div_le_div_of_nonneg_left hG0Impl he0 hee) 20
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.PowLePowRightLeSelfPowTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PowLePowRightLeSelfPowTheory

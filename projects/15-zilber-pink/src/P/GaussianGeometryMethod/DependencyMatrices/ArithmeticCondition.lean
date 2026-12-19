@@ -30,18 +30,18 @@ theorem auxiliaryConstantUnfold : AuxiliaryConstantSubmoduleCondition := by
     have : 0 < auxiliaryConstant m := by unfold auxiliaryConstant; exact Nat.pos_of_ne_zero (pow_ne_zero _ two_ne_zero)
     exact_mod_cast this
   refine ⟨((Nat.cast_le (α := ℝ)).2 (Arithmetic.E.PairMemDomUpperData.unfoldSubmodule_2 n m hnm)).trans hJImpl, ?_, ?_⟩
-  · have differentiableOnEqExp : Real.log (auxiliaryConstant m : ℝ) ≤ Real.log J := Real.log_le_log hP hJImpl
-    rw [logIdentity_150] at differentiableOnEqExp
+  · have argumentInProof_397 : Real.log (auxiliaryConstant m : ℝ) ≤ Real.log J := Real.log_le_log hP hJImpl
+    rw [logIdentity_150] at argumentInProof_397
     have hR : (2 : ℝ) * ((100 * m ^ 3 : ℕ) : ℝ) ^ 200 ≤ (2 : ℝ) ^ (100000 * m + 100000) := by
       exact_mod_cast powBoundInProof_1176 m
     have hl : (1 : ℝ) / 2 ≤ Real.log 2 := by linarith [Real.log_two_gt_d9]
     have hA0Impl : (0 : ℝ) ≤ (2 : ℝ) ^ (100000 * m + 100000) := pow_nonneg zero_le_two _
     have hClosedBallMembership : (0 : ℝ) ≤ ((100 * m ^ 3 : ℕ) : ℝ) ^ 200 := pow_nonneg (Nat.cast_nonneg _) _
-    generalize (2 : ℝ) ^ (100000 * m + 100000) = A at hR hA0Impl differentiableOnEqExp
+    generalize (2 : ℝ) ^ (100000 * m + 100000) = A at hR hA0Impl argumentInProof_397
     generalize ((100 * m ^ 3 : ℕ) : ℝ) ^ 200 = X at hR hClosedBallMembership ⊢
     calc X ≤ A * (1 / 2) := by linarith
       _ ≤ A * Real.log 2 := mul_le_mul_of_nonneg_left hl hA0Impl
-      _ ≤ Real.log J := differentiableOnEqExp
+      _ ≤ Real.log J := argumentInProof_397
   · have hE : (3 * m + 7) * 12 ≤ 2 ^ (100000 * m + 100000) := by
       have := Nat.lt_two_pow_self (n := 100000 * m + 100000)
       omega

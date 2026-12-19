@@ -29,7 +29,7 @@ structure IndepCondition (c : ℕ) (B x : ℝ) (sc : UltrafilterTendstoAtTopRepD
   hPowBound_5 : (h * sc.T) ^ c ≤ sc.G
   hPowBound_15 : sc.G ^ c ≤ sc.ω.Λ
 
-structure IndepConditionNumberFieldIsGalois {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L)
+structure IndepConditionNumberFieldIsGalois {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L)
     (c : ℕ) (B x : ℝ) (sc : UltrafilterTendstoAtTopRepData) (h : ℝ) : Prop extends IndepCondition c B x sc h where
   thinInProof : w.SubalgebraIdealCondition sc.ω ⌊sc.lo⌋₊ (sc.T ^ c)⁻¹
   algebraMapLeS : w.algebraMapInProof ^ 10 ≤ Real.log x

@@ -1,5 +1,5 @@
 import P.ShafarevichVarieties.DerivationsAtValuations.RingsPatchesGlobalData
-import P.TranscendenceValuations.ResidueMaps.ValuationLeIffComap
+import P.TranscendenceValuations.ResidueMaps.BoundedByJacobianPowOfCompEquiv
 import P.TranscendenceValuations.ResidueMaps.PermIsAlgebraic
 
 set_option autoImplicit false

@@ -2,7 +2,7 @@ import P.AbcPolynomialMethod.AllDegreesAbc.ArithmeticAllDegreesFormCondition2
 
 noncomputable section
 namespace Arithmetic.AllDegreesForm.WeightedHomogenization
-open Arithmetic.E.ConstantHAbcStatementCondition (mvPolynomialSupport zilberPinkHeightsIdentity traceEqMul subgroupInProof_14 inrAevalIff_2 arithmeticInProof_15 arithmeticInProof_29 mvPolynomialSupport_3 mvPolynomialSupport_2)
+open Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget (mvPolynomialSupport varWeight traceEqMul subgroupInProof_14 inrAevalIff_2 arithmeticInProof_15 arithmeticInProof_29 mvPolynomialSupport_3 mvPolynomialSupport_2)
 
 private theorem powIdentity_204 (n k : ℕ) : (mvPolynomialSupport n k : ℝ) = 4 * ((n : ℝ) + 1) * (k : ℝ) ^ 2 := by
   unfold mvPolynomialSupport
@@ -80,7 +80,7 @@ theorem unfoldMulNonneg : ArithmeticAllDegreesFormCondition_59 := by
   · obtain ⟨h0, h4⟩ := hτ l
     have hr0 : (0 : ℝ) ≤ (mvPolynomialSupport n k : ℝ) * τ l := mul_nonneg (Nat.cast_nonneg _) h0
     refine ⟨(Nat.ceil_lt_add_one hr0).le, ?_⟩
-    unfold zilberPinkHeightsIdentity
+    unfold varWeight
     apply Nat.ceil_le.2
     rw [powIdentity_204]
     push_cast

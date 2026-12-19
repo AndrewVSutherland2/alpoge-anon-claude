@@ -155,8 +155,8 @@ theorem ballLeENNReal (hL : SpaceContDiffAtCondition) (hG : ClosedBallContDiffAt
   have hc : closedBall (0 : ℂ) (4 / 3) ⊆ ball (0 : ℂ) (3 / 2) := closedBall_subset_ball (by norm_num)
   obtain ⟨hJ0Impl, hJImpl⟩ := circleAverageEqBall_3 hL hG hvImpl (by norm_num : (0 : ℝ) < 4 / 3) hc
   have hCircleAverageLePow := circleAverageNonpos hvImpl (by norm_num : (0 : ℝ) ≤ 4 / 3) hc
-  have differentiableOnEqExp : 0 < Real.log (16 / 15) := Real.log_pos (by norm_num)
-  rw [ENNReal.ofReal_div_of_pos differentiableOnEqExp, ENNReal.le_div_iff_mul_le (Or.inl (by simpa using differentiableOnEqExp))
+  have argumentInProof_397 : 0 < Real.log (16 / 15) := Real.log_pos (by norm_num)
+  rw [ENNReal.ofReal_div_of_pos argumentInProof_397, ENNReal.le_div_iff_mul_le (Or.inl (by simpa using argumentInProof_397))
     (Or.inl ENNReal.ofReal_ne_top), mul_comm, ← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
   calc ∫⁻ w in ball (0 : ℂ) (5 / 4), ENNReal.ofReal (Real.log (16 / 15)) *
         ENNReal.ofReal (2 / Real.pi * fderivInProof v w 1)

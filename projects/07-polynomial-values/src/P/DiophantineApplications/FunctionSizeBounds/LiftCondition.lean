@@ -143,11 +143,11 @@ private theorem oMembership_22 {S : Set K} {n : ℕ}
   | M + 1, g, hg =>
     oMembership_22 hS M _ (aevalDerivativeMemS (fun e' g hg => hS e' (M + 1) g hg) n g hg)
 
-private theorem valuationBound_142 {O : ValuationSubring K} {π : K} (hValueNeZero : π ≠ 0)
+private theorem valuationBound_142 {O : ValuationSubring K} {π : K} (argumentInProof_428 : π ≠ 0)
     (primrecSuccPolynomial : O.valuation π < 1)
     (hdisc : ∀ f : K, f ≠ 0 → ∃ m : ℤ, O.valuation f = O.valuation π ^ m) {x : K} {j : ℤ}
     (hx : O.valuation x < O.valuation π ^ j) : O.valuation x ≤ O.valuation π ^ (j + 1) := by
-  have hq0Impl : O.valuation π ≠ 0 := (Valuation.ne_zero_iff _).2 hValueNeZero
+  have hq0Impl : O.valuation π ≠ 0 := (Valuation.ne_zero_iff _).2 argumentInProof_428
   by_cases hx0 : x = 0
   · rw [hx0, map_zero]; exact zero_le
   obtain ⟨m, hm⟩ := hdisc x hx0
@@ -156,7 +156,7 @@ private theorem valuationBound_142 {O : ValuationSubring K} {π : K} (hValueNeZe
 
 private theorem valuationIdentity_152 [CharZero K] {O : ValuationSubring K}
     (hc : ∀ c : F, algebraMap F K c ∈ O) (ht : t ∈ O) {e : ℕ} {π : K} (he0 : 0 < e)
-    (hValueNeZero : π ≠ 0) (primrecSuccPolynomial : O.valuation π < 1)
+    (argumentInProof_428 : π ≠ 0) (primrecSuccPolynomial : O.valuation π < 1)
     (hdisc : ∀ f : K, f ≠ 0 → ∃ m : ℤ, O.valuation f = O.valuation π ^ m)
     (hlead : ∀ (f : K) (m : ℤ), f ≠ 0 → O.valuation f = O.valuation π ^ m →
       O.valuation (aeval t r * D f - (m : K) / e * (aeval t (derivative r) * f)) <
@@ -165,7 +165,7 @@ private theorem valuationIdentity_152 [CharZero K] {O : ValuationSubring K}
     O.valuation (aevalDerivative_3 D t r e' i g) ≤ O.valuation π ^ j ∧
       (e' = e → (i : ℤ) = -j →
         O.valuation (aevalDerivative_3 D t r e' i g) ≤ O.valuation π ^ (j + 1)) := by
-  have hq0Impl : O.valuation π ≠ 0 := (Valuation.ne_zero_iff _).2 hValueNeZero
+  have hq0Impl : O.valuation π ≠ 0 := (Valuation.ne_zero_iff _).2 argumentInProof_428
   by_cases hg0 : g = 0
   · have h0 : aevalDerivative_3 D t r e' i g = 0 := by simp [aevalDerivative_3, hg0]
     rw [h0, map_zero]
@@ -191,7 +191,7 @@ private theorem valuationIdentity_152 [CharZero K] {O : ValuationSubring K}
     exact mul_le_of_le_one_left' (mul_le_one' hOneBound_27 hValuationIdentity_28)
   have hmainImpl : O.valuation (aevalDerivative_3 D t r e' i g) ≤ O.valuation g := by
     rw [hsplit]; exact Valuation.map_add_le _ h1.le h2
-  refine ⟨hmainImpl.trans hg, fun hee hij => valuationBound_142 hValueNeZero primrecSuccPolynomial hdisc ?_⟩
+  refine ⟨hmainImpl.trans hg, fun hee hij => valuationBound_142 argumentInProof_428 primrecSuccPolynomial hdisc ?_⟩
   rcases hjm.lt_or_eq with hjm | hjm
   · exact hmainImpl.trans_lt (hm ▸ powStrictBound_45 hq0Impl primrecSuccPolynomial hjm)
   · have he : (e : K) ≠ 0 := Nat.cast_ne_zero.2 he0.ne'
@@ -203,7 +203,7 @@ private theorem valuationIdentity_152 [CharZero K] {O : ValuationSubring K}
 
 private theorem valuationBound_145 [CharZero K] {O : ValuationSubring K}
     (hc : ∀ c : F, algebraMap F K c ∈ O) (ht : t ∈ O) {e : ℕ} {π : K} (he0 : 0 < e)
-    (hValueNeZero : π ≠ 0) (primrecSuccPolynomial : O.valuation π < 1)
+    (argumentInProof_428 : π ≠ 0) (primrecSuccPolynomial : O.valuation π < 1)
     (hdisc : ∀ f : K, f ≠ 0 → ∃ m : ℤ, O.valuation f = O.valuation π ^ m)
     (hlead : ∀ (f : K) (m : ℤ), f ≠ 0 → O.valuation f = O.valuation π ^ m →
       O.valuation (aeval t r * D f - (m : K) / e * (aeval t (derivative r) * f)) <
@@ -212,18 +212,18 @@ private theorem valuationBound_145 [CharZero K] {O : ValuationSubring K}
       O.valuation (aevalDerivative_4 D t r i n g) ≤ O.valuation π ^ (-(i : ℤ) + 1)
   | 0, hn, _, _ => absurd he0 (by omega)
   | n + 1, hn, g, hg => by
-    have hfac := valuationIdentity_152 (D := D) hc ht he0 hValueNeZero primrecSuccPolynomial hdisc hlead (n + 1) i
+    have hfac := valuationIdentity_152 (D := D) hc ht he0 argumentInProof_428 primrecSuccPolynomial hdisc hlead (n + 1) i
     rcases Nat.lt_or_ge n e with hNeInProof | hNeInProof
     · have heq : n + 1 = e := by omega
       have hinImpl : aevalDerivative_4 D t r i n g ∈ {x : K | O.valuation x ≤ O.valuation π ^ (-(i : ℤ))} :=
-        aevalDerivativeMemS (fun e' x         hx => (valuationIdentity_152 (D := D) hc ht he0 hValueNeZero primrecSuccPolynomial hdisc hlead
+        aevalDerivativeMemS (fun e' x         hx => (valuationIdentity_152 (D := D) hc ht he0 argumentInProof_428 primrecSuccPolynomial hdisc hlead
           e' i _ x hx).1) n g hg
       exact (hfac _ _ hinImpl).2 heq (by ring)
-    · exact (hfac _ _ (valuationBound_145 hc ht he0 hValueNeZero primrecSuccPolynomial hdisc hlead i n hNeInProof g hg)).1
+    · exact (hfac _ _ (valuationBound_145 hc ht he0 argumentInProof_428 primrecSuccPolynomial hdisc hlead i n hNeInProof g hg)).1
 
 private theorem valuationBound_94 [CharZero K] {O : ValuationSubring K}
     (hc : ∀ c : F, algebraMap F K c ∈ O) (ht : t ∈ O) {e n : ℕ} {π : K} (he0 : 0 < e)
-    (residueEqZero_2 : e ≤ n) (hValueNeZero : π ≠ 0) (primrecSuccPolynomial : O.valuation π < 1)
+    (residueEqZero_2 : e ≤ n) (argumentInProof_428 : π ≠ 0) (primrecSuccPolynomial : O.valuation π < 1)
     (hdisc : ∀ f : K, f ≠ 0 → ∃ m : ℤ, O.valuation f = O.valuation π ^ m)
     (hlead : ∀ (f : K) (m : ℤ), f ≠ 0 → O.valuation f = O.valuation π ^ m →
       O.valuation (aeval t r * D f - (m : K) / e * (aeval t (derivative r) * f)) <
@@ -234,8 +234,8 @@ private theorem valuationBound_94 [CharZero K] {O : ValuationSubring K}
     change O.valuation g ≤ 1
     simpa using hg
   | M + 1, g, hg => by
-    refine valuationBound_94 hc ht he0 residueEqZero_2 hValueNeZero primrecSuccPolynomial hdisc hlead M _ ?_
-    have h := valuationBound_145 hc ht he0 hValueNeZero primrecSuccPolynomial hdisc hlead (M + 1) n residueEqZero_2 g hg
+    refine valuationBound_94 hc ht he0 residueEqZero_2 argumentInProof_428 primrecSuccPolynomial hdisc hlead M _ ?_
+    have h := valuationBound_145 hc ht he0 argumentInProof_428 primrecSuccPolynomial hdisc hlead (M + 1) n residueEqZero_2 g hg
     have hM : -((M + 1 : ℕ) : ℤ) + 1 = -(M : ℤ) := by push_cast; ring
     rw [hM] at h
     exact h
@@ -245,7 +245,7 @@ theorem liftCondition_125 : LiftCondition_144 := by
   have : CharZero K := charZero_of_injective_algebraMap (algebraMap F K).injective
   refine (isIntegralIff_7 (F := F) t _).1 ?_
   intro O hc ht
-  obtain ⟨hunit, isDedekindDomainHeightOneSpectrum_8⟩ := hframesInProof F K P t y r D k O hK hmodImpl hmonImpl hDt hr hdvd hc ht
+  obtain ⟨hunit, argumentInProof_385⟩ := hframesInProof F K P t y r D k O hK hmodImpl hmonImpl hDt hr hdvd hc ht
   have hAO := eval₂_mem hc ht (oMembership_5 hmonImpl hmodImpl.root hc ht) A
   have hle : ∀ q : F[X], O.valuation (aeval t q) ≤ 1 := fun q =>
     (O.valuation_le_one_iff _).2 (aevalMemAdjoin hc ht q)
@@ -254,9 +254,9 @@ theorem liftCondition_125 : LiftCondition_144 := by
     rw [h, zero_dvd_iff] at hdvd
     exact pow_ne_zero k hr.ne_zero hdvd
   rcases (hle r).lt_or_eq with hlt | heq
-  · obtain ⟨e, π, he0, hEqnEqBy, hValueNeZero, primrecSuccPolynomial, hdisc, hreImpl, hlead⟩ := isDedekindDomainHeightOneSpectrum_8 hlt
+  · obtain ⟨e, π, he0, hEqnEqBy, argumentInProof_428, primrecSuccPolynomial, hdisc, hreImpl, hlead⟩ := argumentInProof_385 hlt
     obtain ⟨a, hHlead_3, hva⟩ := natDegreeEqValuation hc ht hr hlt hValueNonneg_26
-    have hq0Impl : O.valuation π ≠ 0 := (Valuation.ne_zero_iff _).2 hValueNeZero
+    have hq0Impl : O.valuation π ≠ 0 := (Valuation.ne_zero_iff _).2 argumentInProof_428
     have hN : O.valuation (aeval t P.discr) = O.valuation π ^ ((e * a : ℕ) : ℤ) := by
       rw [hva, hreImpl, zpow_natCast, pow_mul]
     have hprodImpl : O.valuation π ^ ((e * a : ℕ) : ℤ) * O.valuation f ≤ 1 := by
@@ -273,7 +273,7 @@ theorem liftCondition_125 : LiftCondition_144 := by
     have hf' : O.valuation f ≤ O.valuation π ^ (-(M : ℤ)) :=
       hf1.trans (powBoundInProof_1629 hq0Impl primrecSuccPolynomial (neg_le_neg hSingleIdentityDivisibility))
     rw [← O.valuation_le_one_iff]
-    exact valuationBound_94 hc ht he0 hEqnEqBy hValueNeZero primrecSuccPolynomial hdisc hlead M f hf'
+    exact valuationBound_94 hc ht he0 hEqnEqBy argumentInProof_428 primrecSuccPolynomial hdisc hlead M f hf'
   · have hD := hunit heq
     obtain ⟨w, hw⟩ := hdvd
     have h1 : O.valuation (aeval t P.discr) * O.valuation (aeval t w) = 1 := by

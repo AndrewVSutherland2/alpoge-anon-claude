@@ -53,9 +53,9 @@ theorem isOfFinOrderIsOfFinOrderIffPowEq_4 : DistConditionCondition_4 := by
   have hφ : IsOfFinOrder φ := isOfFinOrder_iff_pow_eq_one.2 ⟨e, hp.pos, hp.pow⟩
   have pr := ((hA L K X).2.2 φ φ).2.2.2.2.2.1 hφ
   obtain ⟨h, Z, z1Impl, z2Impl⟩ := hH L K φ hφ
-  have inv : ∀ P, mapsToIdentity φ (arithmeticActionImpl φ P) = mapsToIdentity φ P := fun P =>
+  have inv : ∀ P, mapsToIdentity φ (mapPlace φ P) = mapsToIdentity φ P := fun P =>
     Function.minimalPeriod_apply (Function.minimalPeriod_pos_iff_mem_periodicPts.1 (pr P).1)
-  obtain ⟨R, r1, r2, addBound⟩ := MinimalPeriodPosIffMemPeriodicPtsTheory.submoduleZModEqAlg (arithmeticActionImpl φ) (fun P => (pr P).1) (Z ∪ E.support) fun P => by
+  obtain ⟨R, r1, r2, addBound⟩ := MinimalPeriodPosIffMemPeriodicPtsTheory.submoduleZModEqAlg (mapPlace φ) (fun P => (pr P).1) (Z ∪ E.support) fun P => by
     simp only [mem_union, z1Impl, inv, Finsupp.mem_support_iff, hp.inv]
   have e1 : (s : ℤ) = ∑ Q ∈ R, E Q * mapsToIdentity φ Q := by
     rw [← hp.card, EqnLocallyOpensToBaseData.asIdealEqP, Finsupp.sum_of_support_subset _ subset_union_right _ fun _ _ => rfl, addBound _ hp.inv]

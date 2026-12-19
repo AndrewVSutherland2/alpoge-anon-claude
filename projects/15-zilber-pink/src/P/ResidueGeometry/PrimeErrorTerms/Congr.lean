@@ -110,11 +110,11 @@ theorem existsLam {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeomet
     {Λ : Finset ℝ} {𝒥 : ExpSymSubmoduleValuationSubringData W n η Λ} (h : LamSubmoduleCondition 𝒥) (hη : 0 ≤ η) (ne : Λ.Nonempty)
     (sub : ∀ l ∈ Λ, window η l ⊆ windowRange p) (card : Λ.card * windowMass η ≤ 2) {lam : ℝ≥0}
     (hl : ∀ l ∈ Λ, hiEnd η l ≤ lam) : ∃ ζ', PrimeNeZeroLamSideData η Λ lam ζ' (tendstoGtElimDistinct 𝒥) := by
-  obtain ⟨ζ, zeta, exact, isOpenMemTarget⟩ := h ne sub lam hl
+  obtain ⟨ζ, zeta, exact, argumentInProof_479⟩ := h ne sub lam hl
   refine ⟨ζ, zeta, exact, fun E a hE => ?_⟩
   refine (pow_le_pow_iff_left₀ dist_nonneg (by positivity) two_ne_zero).1 ?_
   rw [mul_pow, mul_pow, mul_pow, Real.sq_sqrt (by positivity)]
-  calc _ ≤ _ := isOpenMemTarget E a hE
+  calc _ ≤ _ := argumentInProof_479 E a hE
     _ ≤ n * (∑ q, (a q : ℝ)) ^ 2 * ((η * lam) ^ 2 * 2) := by gcongr
     _ = _ := by ring
 
@@ -126,7 +126,7 @@ theorem primesRes_3 {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A}
       (∀ᶠ J in atTop, PrimesResLargeErrData d b C J (Λ J) (ζ J) ∧
         ∀ P : Nat.Primes, J ^ 10 ≤ (P : ℕ) → (P : ℕ) ≤ 2 * J ^ 10 →
           PrimeNeZeroLamSideData (subringMembership J) (Λ J) (leCeilPrimes b J) (ζ' J P) (ζ J P)) ∧
-      Tendsto (fun J => zilberPinkHeightsIdentity J (Λ J) / (leCeilPrimes b J : ℝ) ^ 2) atTop (𝓝 ((1 - θ ^ 2) / 2)) ∧
+      Tendsto (fun J => windowSecondMoment J (Λ J) / (leCeilPrimes b J : ℝ) ^ 2) atTop (𝓝 ((1 - θ ^ 2) / 2)) ∧
       Tendsto (fun J => subringMembership_3 J (Λ J) / leCeilPrimes b J) atTop (𝓝 (1 - θ)) := by
   obtain ⟨b₀, hb₀⟩ := hB n 10 2 le_rfl
   obtain ⟨b, coeffInProof_53, hbbImpl⟩ : ∃ b, 3 ≤ b ∧ b₀ ≤ b := ⟨max b₀ 3, le_max_right _ _, le_max_left _ _⟩
@@ -171,7 +171,7 @@ theorem primesRes_3 {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A}
     rw [BoundedDegreeCondition.subringMembership, inv_pow, div_inv_eq_mul]
   obtain ⟨z, hz⟩ := Filter.skolem.1 step
   refine ⟨b, C, Λ, fun J => (z J).1, fun J => (z J).2, coeffInProof_53, hz, ?_, ?_⟩
-  · exact tendstoGtAtTop_51 hb 2 (f := fun J => zilberPinkHeightsIdentity J (Λ J))
+  · exact tendstoGtAtTop_51 hb 2 (f := fun J => windowSecondMoment J (Λ J))
       (largeImpl.mono fun J ht => rangeBoundSqNonneg h0 h1 (valueNonneg_19 ht).1 (valueNonneg_19 ht).2
         (pow_pos (by linarith) b))
   · simpa only [pow_one] using tendstoGtAtTop_51 hb 1 (f := fun J => subringMembership_3 J (Λ J))

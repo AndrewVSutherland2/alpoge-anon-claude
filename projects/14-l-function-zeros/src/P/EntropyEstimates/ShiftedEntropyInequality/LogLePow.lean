@@ -22,12 +22,12 @@ section Bounds
 variable {w : ZeroFreeHalfPlane.PairMemDomUpperData}
 
 private lemma submoduleLeB_2 {Γ : Type} [Fintype Γ] (y : FamImpl w Γ) {B : ℝ} (hB : 0 ≤ B)
-    (h : ∀ X : MixedSampleSpace → Γ, IsUniformLocal X → radius (y.Y X) ≤ B) : FamilyOperations.submoduleInProof_46 y ≤ B := by
+    (h : ∀ X : MixedSampleSpace → Γ, IsUniformLocal X → radius (y.Y X) ≤ B) : FamilyOperations.uniformRadius y ≤ B := by
   by_cases hX : ∃ X : MixedSampleSpace → Γ, IsUniformLocal X
   · obtain ⟨X, hXLeExp⟩ := hX
     rw [FamilyOperations.submoduleIdentity_5 y X hXLeExp]
     exact h X hXLeExp
-  · simp [FamilyOperations.submoduleInProof_46, hX, hB]
+  · simp [FamilyOperations.uniformRadius, hX, hB]
 
 private lemma powBoundInProof_1561 {sc : UltrafilterTendstoAtTopRepData} {q : ℕ} [NeZero q] {a : ℕ → ℝ → ℝ≥0} (hT : ResidueFamilyEstimates.TendstoNhdsCondition sc)
     (J : w.AtTopMeasureCondition sc q a) {X : MixedSampleSpace → ZMod q} (hX : IsUniformLocal X) : radius (J.Y X) ≤ 2 * sc.T ^ (1 / 2000 : ℝ) := by
@@ -42,7 +42,7 @@ private lemma powBoundInProof_1561 {sc : UltrafilterTendstoAtTopRepData} {q : �
 private lemma famLeCard_2 {σ : Type} [Fintype σ] [DecidableEq σ] {Γ : σ → Type} [∀ α, Fintype (Γ α)]
     {B M : ℝ} (F : ∀ α, FamImpl w (Γ α)) (c : σ → ℝ≥0) (hc : ∀ α, (c α : ℝ) ≤ M)
     (hF : ∀ α (Z : MixedSampleSpace → Γ α), IsUniformLocal Z → radius ((F α).Y Z) ≤ B) (X : MixedSampleSpace → ∀ α, Γ α) (hX : IsUniformLocal X) :
-    radius ((FamImpl.productSubmodules fun α => FamImpl.smul (c α) (F α)).Y X) ≤ Fintype.card σ * (M * B) := by
+    radius ((FamImpl.pi fun α => FamImpl.smul (c α) (F α)).Y X) ≤ Fintype.card σ * (M * B) := by
   show radius (boxSum Finset.univ fun α => (c α) • (F α).Y fun o => X o α) ≤ _
   refine (spanLeSum _ _).trans ?_
   have hHyx_2 := ((iffCardSubmoduleIndep (E := fun α o => X o α)).mp hX).1
@@ -72,9 +72,9 @@ private lemma famCard {sc : UltrafilterTendstoAtTopRepData} {κ m : ℕ} {Q : Fi
       (FamilyOperations.comapGt (cardOfBijectiveCardCongrGt bijectiveMatrixZMod) X hX)
 
 private lemma oneLeIffNeZeroPos {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {ε Θ : ℝ} {r κ m N : ℕ} [NeZero N] {ϖ : ℝ≥0}
-    {i₀ kl hMap C c : ℕ} (hS : PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl hMap) (realInProof_154 : (40 : ℝ) ≤ ϖ)
+    {i₀ kl argumentInProof_413 C c : ℕ} (hS : PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl argumentInProof_413) (realInProof_154 : (40 : ℝ) ≤ ϖ)
     (𝓔 : Finset (matrixInProof_2 κ m → ℤ)) (hinj : Function.Injective (matrixInProof_47 𝓔 N)) {qInProof : ℝ}
-    (matrixInProof_955 : ∀ x α, |(matrixInProof_47 𝓔 N x α : ℝ)| ≤ qInProof) (differentiableOnEqExp : Real.log qInProof ≤ Θ ^ 2) (R : ℕ)
+    (matrixInProof_955 : ∀ x α, |(matrixInProof_47 𝓔 N x α : ℝ)| ≤ qInProof) (argumentInProof_397 : Real.log qInProof ≤ Θ ^ 2) (R : ℕ)
     (X : MixedSampleSpace → CoeffEvalCondition 𝓔 N) (hXLeExp : IsUniformLocal X) : radius ((mulNotMemNonunits (w := w) 𝓔 N ϖ R).Y X) ≤ Θ ^ 4 := by
   have hΘ := hS.leTransLe
   have hNNRealIdentity_2 : 0 < ϖ := by exact_mod_cast (show (0 : ℝ) < ϖ by linarith)
@@ -192,19 +192,19 @@ private lemma addLeOne_5 {sc : UltrafilterTendstoAtTopRepData} {Θ a b : ℝ} (h
 end Bounds
 
 theorem logLePow_97 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition), padicAlgCl c sc g →
-    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl hMap : ℕ),
-      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl hMap →
+    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl argumentInProof_413 : ℕ),
+      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl argumentInProof_413 →
     ∀ 𝓔 : Finset (matrixInProof_2 κ m → ℤ), Function.Injective (matrixInProof_47 𝓔 N) →
     ∀ qInProof : ℝ, (∀ x α, |(matrixInProof_47 𝓔 N x α : ℝ)| ≤ qInProof) → Real.log qInProof ≤ Θ ^ 2 →
     ∀ (Q' : Fin (m + 1) → ℕ) [∀ i, NeZero (Q' i)], (∀ i, qInProof * (g.β * sc.T) ^ c ≤ Q' i) →
       (∀ i, sc.T ^ (1 / 2000 : ℝ) ≤ Real.log (Q' i)) → (∀ i, Real.log (Q' i) ≤ sc.T ^ (1 / 1000 : ℝ) / 2) →
       UnivFilterCondition_2 ((g.β * sc.T) ^ c) Q' →
-    ∀ Jb : ∀ i, w.AtTopMeasureCondition sc (Q' i) (Cone.coneInProof_2 m ((iocExp g i₀ kl hMap).indicator 1)),
+    ∀ Jb : ∀ i, w.AtTopMeasureCondition sc (Q' i) (Cone.coneInProof_2 m ((iocExp g i₀ kl argumentInProof_413).indicator 1)),
     ∀ R : ℕ, (ϖ : ℝ) * Θ ^ C ≤ R → (R : ℝ) ≤ ϖ * sc.T →
     ∀ R' : ℕ, (ϖ : ℝ) * sc.G ^ 2 ≤ R' → (R' : ℝ) ≤ sc.G ^ 4 →
-    ResidueFamilyEstimates.oneInProof sc 5 * (1 + FamilyOperations.submoduleInProof_46 (famInProof_10 (κ := κ) Jb ϖ R') + FamilyOperations.submoduleInProof_46 (mulNotMemNonunits (w := w) 𝓔 N ϖ R)) ≤ 1 := by
+    ResidueFamilyEstimates.oneInProof sc 5 * (1 + FamilyOperations.uniformRadius (famInProof_10 (κ := κ) Jb ϖ R') + FamilyOperations.uniformRadius (mulNotMemNonunits (w := w) 𝓔 N ϖ R)) ≤ 1 := by
   refine ⟨0, 2916, ?_⟩
-  intro w sc g hE ε Θ r κ m N _ ϖ i₀ kl hMap hS 𝓔 hinj qInProof matrixInProof_955 differentiableOnEqExp Q' _ _ _ _ _ Jb R _ _ R' _ _
+  intro w sc g hE ε Θ r κ m N _ ϖ i₀ kl argumentInProof_413 hS 𝓔 hinj qInProof matrixInProof_955 argumentInProof_397 Q' _ _ _ _ _ Jb R _ _ R' _ _
   have hT := hE.subfieldIdentity_2
   have hΘ := hS.leTransLe
   have hβ : (100 : ℝ) ≤ g.β := by
@@ -234,7 +234,7 @@ theorem logLePow_97 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ, �
         ≤ 2 * Θ ^ 2 * (Θ * (2 * sc.T ^ (1 / 2000 : ℝ))) :=
           mul_le_mul hK hM (by positivity) (by positivity)
       _ = 4 * Θ ^ 3 * sc.T ^ (1 / 2000 : ℝ) := by ring
-  have hxi : FamilyOperations.submoduleInProof_46 (famInProof_10 (κ := κ) Jb ϖ R') ≤ 48 * Θ ^ 3 * sc.T ^ (1 / 2000 : ℝ) + 2 := by
+  have hxi : FamilyOperations.uniformRadius (famInProof_10 (κ := κ) Jb ϖ R') ≤ 48 * Θ ^ 3 * sc.T ^ (1 / 2000 : ℝ) + 2 := by
     refine submoduleLeB_2 _ (by positivity) fun X hX => ?_
     have h1 := addBound_202 hNNRealIdentity_2 R' (famInProof_7 (κ := κ) Jb) hF X hX
     have h2 : radius ((famInProof_10 (κ := κ) Jb ϖ R').Y X) ≤ radius ((famInProof_3 ϖ R' (famInProof_7 (κ := κ) Jb)).Y X) :=
@@ -245,8 +245,8 @@ theorem logLePow_97 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ, �
     have h4 : 3 * ((4 * (4 * Θ ^ 3 * sc.T ^ (1 / 2000 : ℝ)) + 2 / ϖ) + 22 / ϖ) =
         48 * Θ ^ 3 * sc.T ^ (1 / 2000 : ℝ) + 72 / ϖ := by ring
     linarith
-  have hum : FamilyOperations.submoduleInProof_46 (mulNotMemNonunits (w := w) 𝓔 N ϖ R) ≤ Θ ^ 4 :=
-    submoduleLeB_2 _ (by positivity) fun X hX => oneLeIffNeZeroPos hS realInProof_154 𝓔 hinj matrixInProof_955 differentiableOnEqExp R X hX
+  have hum : FamilyOperations.uniformRadius (mulNotMemNonunits (w := w) 𝓔 N ϖ R) ≤ Θ ^ 4 :=
+    submoduleLeB_2 _ (by positivity) fun X hX => oneLeIffNeZeroPos hS realInProof_154 𝓔 hinj matrixInProof_955 argumentInProof_397 R X hX
   exact addLeOne_5 hT.1 hΘ hS.hPowBound_7 hxi hum
 
 end ArtinLSeries.Filter.RLeIndicatorTheory

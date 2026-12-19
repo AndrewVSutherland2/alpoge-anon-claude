@@ -21,7 +21,7 @@ private theorem sumIdentity_155 {β : Fin 4 → Type} [∀ e, Fintype (β e)] (f
   exact Fintype.sum_equiv e _ _ fun _ => rfl
 
 theorem finCasesInProof_3 {X : Type} {p q : ℕ} (T : Fin 4 → X → Fin (2 ^ p) → Fin (2 ^ q) → SignType) :
-    SignTypeCondition (weierstrassCurveSubmodule := fun _ => X) resultantIffRoots ![p, p, q, q] (signType_2 T) := by
+    SignTypeCondition (argumentInProof_522 := fun _ => X) resultantIffRoots ![p, p, q, q] (signType_2 T) := by
   refine ⟨fun v x y => T v x (![y 0, y 0, y 1, y 1] v) (![y 2, y 3, y 3, y 2] v), fun v x y y' h => ?_, fun x => ?_⟩
   · fin_cases v
     · simp [h 0 ⟨false, rfl⟩, h 2 ⟨false, rfl⟩]

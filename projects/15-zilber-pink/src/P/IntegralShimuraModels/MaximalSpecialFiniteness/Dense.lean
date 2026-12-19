@@ -5,7 +5,7 @@ noncomputable section
 namespace PureShimura.HeckeFrobenius.hInlGt
 open Matrix MvPowerSeries PureShimura.GradedRingModels PureShimura.IntegralExpansions
 open PureShimura.GradedRingModels.subgroupInProof hiding X ext
-open matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv ValuationPrimesFinrankCondition ContainsSpecialLinearImpl isAlgebraicIff idealEqFinrank algebraicIndependentEqZero ActValidCondition MvPolynomialIsHomogeneousCondition_4 HasDerivAtCondition Bd subfieldInProof_2 OverValuationCondition_2 SubmoduleSubmoduleValuationCondition)
+open matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv ValuationPrimesFinrankCondition IsAdaptedMaximalAbelian isAlgebraicIff idealEqFinrank algebraicIndependentEqZero ActValidCondition MvPolynomialIsHomogeneousCondition_4 HasDerivAtCondition Bd subfieldInProof_2 OverValuationCondition_2 SubmoduleSubmoduleValuationCondition)
 variable {D : Dt} {C : D.BaseBaseIsAlgebraicYData} {T : subgroupInProof} {o : SubgroupMatRangeMatData T D} {m : T.AlgebraicNumbersMatrixIntermediate} {p j j' : ℕ} {A Δ : Subgroup T.G} {x : T.X} {v : valuationSubringInProof p} {y : MatrixMvPolynomialCondition D.n ℝ}
   {f f' : T.R}
 
@@ -42,11 +42,11 @@ theorem valuationBound_4 (K : intermediateFieldAlgebraicClosure m v.V Δ) (pxImp
   exact l.eq_or_lt.elim (fun a => mul_lt_one_of_nonneg_of_lt_one_right l zero_le (l'.lt_of_ne (k η e a)))
     fun a => mul_lt_one_of_nonneg_of_lt_one_left zero_le a l'
 
-theorem denseInProof_3 (lv : F.CanonicalHeightsImpl) : SubalgebraPrimeCondition_4 := by
+theorem denseInProof_3 (lv : F.MemCongruenceSubgroupIff) : SubalgebraPrimeCondition_4 := by
   intro detMatrix subtypeEqIdeal injSubringIdentity leAntisymmFderivIdentity valuationCen adjoinIffDetMatrix pderivGt iffNeZero colIdentityIntegrableGt detMatrixInj tyInProof valuationEqMinpoly S al D c 𝔱 factorialBoundIdentity n n0
   have M0 : 0 < 3 * n := by omega
   have M3Impl := dvd_mul_right 3 n
-  obtain ⟨T, o, m, is⟩ := towerImpl detMatrix (S.C D) M0 M3Impl
+  obtain ⟨T, o, m, is⟩ := exists_level_model detMatrix (S.C D) M0 M3Impl
   obtain ⟨x, rfl, submatrixInProof⟩ := (adjoinIffDetMatrix _ _ _ _ o m M0 M3Impl is).1 _ (pderivGt D c 𝔱 factorialBoundIdentity).1
   obtain ⟨I, -⟩ := m.imm x
   have := (pderivGt D _ 𝔱 factorialBoundIdentity).2.1.to_subtype
@@ -54,7 +54,7 @@ theorem denseInProof_3 (lv : F.CanonicalHeightsImpl) : SubalgebraPrimeCondition_
   choose W _ _ _ natDegreeEqQ using fun U : {U | ValuationPrimesFinrankCondition (o.pr x) 𝔱 U} => natDegreeEqQ U U.2 x rfl submatrixInProof I
   refine impValuationSubring (maxGt (maxGt (maxGtLeISup natDegreeEqQ) (maxGt den (matInProof colIdentityIntegrableGt al M0 M3Impl is hr))) (maxGt (maxGt (impPrime (adjoinIffDetMatrix _ _ _ _ o m M0 M3Impl is).2)
     (impPrime (iffNeZero _ _ _ _ o m M0 M3Impl is).2.1)) (maxGt (valuationEqMinpoly S al D _ 𝔱 _ T o m factorialBoundIdentity M0 M3Impl is) (impPrimeGt_2 ((subtypeEqIdeal T m m).2 x submatrixInProof)))))
-    fun p v hp ⟨⟨natDegreeEqQ, den, K⟩, ⟨⟨G, colIdentity, op, _, op'⟩, logLeNatAbs⟩, etaleLam, pxImpl⟩ => ?_
+    fun p v hp ⟨⟨natDegreeEqQ, den, K⟩, ⟨⟨G, colIdentity, op, _, op'⟩, argumentInProof_481⟩, etaleLam, pxImpl⟩ => ?_
   obtain ⟨Δ, -, g, -⟩ := (iffNeZero _ _ _ _ o m M0 M3Impl is).1 r (3 * n) ⊤
   have K₀ := K Δ fun η k => ((g η).1 k).1
   replace den := den Δ x g rfl pxImpl
@@ -85,10 +85,10 @@ theorem denseInProof_3 (lv : F.CanonicalHeightsImpl) : SubalgebraPrimeCondition_
       obtain ⟨_, _, _, _, valuationLtOne⟩ := G.2
       exact (valuationLtOne.adjoinMembership_2.mem_or_mem (den (⟨f, _⟩ * ⟨f', _⟩) t)).elim (fun s => u.not_lt (n f b z P s)) fun s => u'.not_lt (n f' b' z' P' s)
     exact ⟨_, top η s, mulIdentity_96 d' (k η s t) (k' η s t')⟩
-  · obtain ⟨A, i, l, -⟩ := logLeNatAbs 1 0 (Nat.coprime_one_left p)
+  · obtain ⟨A, i, l, -⟩ := argumentInProof_481 1 0 (Nat.coprime_one_left p)
     have w : ∀ O, IndexMatrixCondition_2 v o m m.Γ O → IndexMatrixCondition_2 v o m A O := fun O h x P a => (h x P a).imp fun _ => .imp fun _ => .imp_left (cardLePow_5 l.2.1)
     exact (two U rk A l (etaleLam 1 0 A (Nat.coprime_one_left p) i) _ _ (w _ (op k h d)) (w _ (op k h' d')) a a').imp fun _ t => ⟨t.1, mulIdentity_96 d' t.2.1 t.2.2⟩
-  obtain ⟨A, s, l, -⟩ := logLeNatAbs M 0 cp
+  obtain ⟨A, s, l, -⟩ := argumentInProof_481 M 0 cp
   have E := etaleLam M 0 A cp s
   have op := (op' M 0 A cp s E).2.2 i
   obtain rfl | rk := u

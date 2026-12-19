@@ -1,4 +1,4 @@
-import P.SpecialClosureComplexity.HilbertFunctionBounds.StatementEqProofType
+import P.SpecialClosureComplexity.HilbertFunctionBounds.AdMulVecEqOfMemSlice
 import P.SpecialClosureComplexity.HilbertFunctionBounds.MatroidMatroid
 import P.PureShimuraVarieties.GaloisActionOnPoints.SinCos
 import P.PureShimuraVarieties.GaloisActionOnPoints.BijDenNeZero
@@ -38,7 +38,7 @@ theorem evalIdentity_81 (h : ∀ b, ad D.L ℚ t *ᵥ b = 0 → δ *ᵥ b = b) (
     (GaloisActionOnPoints.CosAddSinAddTheory.cardEqLinearMap.2 x k)
 theorem matrixIdentity_276 (δ : FlipCondition D.n ℚ) : InvariantKernel.matrixInProof_8 δ = (matrixInProof_4 δ).map Complex.ofReal := by
   exact Matrix.ext fun _ _ => (Complex.ofReal_ratCast _).symm
-theorem valuationIdentity_10 (cn : AutomorphicForms.BasisAevalIdentityCondition) (lv : F.CanonicalHeightsImpl) (h : D.subsemiringDep D δ) (d : MvPolynomialIsHomogeneousCondition_2 N δ) (g : γ ∈ D.subMembership (3 * N ^ 2)) :
+theorem valuationIdentity_10 (cn : AutomorphicForms.BasisAevalIdentityCondition) (lv : F.MemCongruenceSubgroupIff) (h : D.subsemiringDep D δ) (d : MvPolynomialIsHomogeneousCondition_2 N δ) (g : γ ∈ D.subMembership (3 * N ^ 2)) :
     ∃ γ' ∈ D.subMembership 3, SubgroupZModCondition.isAlgebraicIff γ'.1 * δ = δ * SubgroupZModCondition.isAlgebraicIff γ.1 := by
   obtain ⟨-, d0, A, B, a, b⟩ := d
   have u := mul_nonsing_inv δ d0.isUnit
@@ -65,7 +65,7 @@ theorem valuationIdentity_10 (cn : AutomorphicForms.BasisAevalIdentityCondition)
   rw [show idealIdentity ℝ _ = matrixInProof_4 ((Int.castRingHom ℚ).mapMatrix T) from Matrix.ext fun _ _ => (Rat.cast_intCast _).symm, e, mulIdentity_4, mulIdentity_4,
     ← inv_eq_right_inv (GaloisActionOnPoints.K.matrixEqOne_35 h)]
   exact AutomorphicForms.G.StarCastGtCondition.mul (AutomorphicForms.G.StarCastGtCondition.mul r (subsemiringDepIffMvPolynomial.1 ((lv D 1).2 γ (MonodromyFramework.AlgImpl.canonicalHeightsMulNonneg g)))) ((cn D).2.1 _ r).1
-theorem subMembership_22 (cn : AutomorphicForms.BasisAevalIdentityCondition) (mulBoundInProof : AutomorphicForms.SubalgebraCastGtCondition) (lv : F.CanonicalHeightsImpl) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (g : γ ∈ D.subMembership 3) (o : D.SubSubmoduleCondition V y)
+theorem subMembership_22 (cn : AutomorphicForms.BasisAevalIdentityCondition) (mulBoundInProof : AutomorphicForms.SubalgebraCastGtCondition) (lv : F.MemCongruenceSubgroupIff) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (g : γ ∈ D.subMembership 3) (o : D.SubSubmoduleCondition V y)
     (h : endInProof_3 D (D.subMembership M) (V.map (algebraMapIffMul γ).mulVecLin) (arithmeticAction γ y) d) : endInProof_3 D (D.subMembership M) V y d := by
   obtain ⟨-, a, b⟩ := TorCondition.algebraicIndependentEqZero lv mulVecLinArithmeticAction (MonodromyFramework.AlgImpl.canonicalHeightsMulNonneg g) o
   have g' := MonodromyFramework.AlgImpl.canonicalHeightsMulNonneg (inv_mem g)
@@ -81,7 +81,7 @@ theorem arithmeticInProof_99 {M' d' : ℕ} (h : endInProof_3 D (D.subMembership 
 theorem supIdentity {S : EvenAevalIdentityValuationData} (polynomialMvPolynomial : InvariantKernel.EtaleCoordinatesCondition S) (c : InvariantKernel.PlaceValuationIdentityCondition D) : ∃ w r z Δ, RankMatrixCondition D 3 w (r := r) z Δ := by
   obtain ⟨_, _, _, h⟩ := polynomialMvPolynomial D c D.n
   obtain ⟨_, _, _, _, _, _, _, _, c⟩ := c
-  obtain ⟨w, e, -⟩ := (h D 1 ((isKillingDistinct D.L ℤ).det.natAbs + 3) 3 c.cut.existsMvPolynomialIdeal.1 le_rfl ⟨⟨1, one_pos, by omega, fun i j => by
+  obtain ⟨w, e, -⟩ := (h D 1 ((killingMatrix D.L ℤ).det.natAbs + 3) 3 c.cut.existsMvPolynomialIdeal.1 le_rfl ⟨⟨1, one_pos, by omega, fun i j => by
     rw [one_apply]; split_ifs <;> rfl⟩, by simp, by simp, fun y m => Set.mem_of_eq_of_mem ((congrArg (· *ᵥ y) matrixEqOne).trans
       (one_mulVec y)) m, by simp, fun v _ => Submodule.subset_span ⟨1, v, by simp, by simp⟩⟩ three_pos dvd_rfl le_add_self).1
   exact ⟨w, _, _, _, e⟩
@@ -90,7 +90,7 @@ theorem gen (addBound_3 : F.LieSubmoduleCondition) (o : D.SubSubmoduleCondition 
   have optionEquivLeftEqPolynomial := (addBound_3 D U y o).2.2.2.1
   have st : ∀ a ∈ U, ∀ b ∈ U ⊔ D.cenImpl U, ad D.L ℚ a *ᵥ b ∈ U := fun a h => (sup_le (c := U.comap (ad D.L ℚ a).mulVecLin) (o.2.1 a h)
     fun b k => show ad D.L ℚ a *ᵥ b ∈ U from (cenIff.1 k a h).symm ▸ U.zero_mem :)
-  obtain ⟨N, totalDegreeIffEval⟩ := (addBound_3 D (U ⊔ D.cenImpl U) y ⟨o.1, fun a h b k => by
+  obtain ⟨N, argumentInProof_518⟩ := (addBound_3 D (U ⊔ D.cenImpl U) y ⟨o.1, fun a h b k => by
     obtain ⟨a, p, a', q, rfl⟩ := Submodule.mem_sup.1 h
     obtain ⟨b, p', b', q', rfl⟩ := Submodule.mem_sup.1 k
     rw [addIdentity_2, add_mulVec, mulVec_add (ad D.L ℚ a'), mulVecDotProductEq a' b, cenIff.1 q b p', neg_zero, zero_add]
@@ -98,7 +98,7 @@ theorem gen (addBound_3 : F.LieSubmoduleCondition) (o : D.SubSubmoduleCondition 
     obtain ⟨a, p, a', q, rfl⟩ := Submodule.mem_sup.1 h
     rw [addIdentity_26, mulVec_add, submoduleIdentity_9]
     exact Submodule.add_mem_sup (o.2.2 a p) (optionEquivLeftEqPolynomial.2.2 a' q)⟩).1
-  obtain ⟨v, idealSpan⟩ := existsSingleMatrixIff totalDegreeIffEval
+  obtain ⟨v, idealSpan⟩ := existsSingleMatrixIff argumentInProof_518
   have z := fun b p q => matrixLeBot idealSpan (x := b) ⟨p, q⟩
   obtain ⟨inlInr_2, pj⟩ := matrixIff_13.1 idealSpan
   replace st := fun a h b k => Submodule.mem_sup_left (T := D.cenImpl U) (st a h b k)
@@ -145,7 +145,7 @@ theorem matrixEqCard (addBound_3 : F.LieSubmoduleCondition) (dimInProof_3 : F.Li
     exact optionEquivLeftEqPolynomial.2.2 v q2Impl, m.2⟩)
   exact ⟨t k, le_antisymm s k⟩
 
-theorem supIdentityPowBound (cn : AutomorphicForms.BasisAevalIdentityCondition) (mulBoundInProof : AutomorphicForms.SubalgebraCastGtCondition) (lv : F.CanonicalHeightsImpl) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (re : SubmoduleIsHomogeneousCondition) (leCiSupBddAboveRangeLe : LieDerivationCondition) (S : EvenAevalIdentityValuationData) :
+theorem supIdentityPowBound (cn : AutomorphicForms.BasisAevalIdentityCondition) (mulBoundInProof : AutomorphicForms.SubalgebraCastGtCondition) (lv : F.MemCongruenceSubgroupIff) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (re : SubmoduleIsHomogeneousCondition) (leCiSupBddAboveRangeLe : LieDerivationCondition) (S : EvenAevalIdentityValuationData) :
     TopSubalgebraCondition_2 S := by
   intro polynomialMvPolynomial existsIsUnitFactorial_2 el fx evalEqSuccAbove D cr
   obtain ⟨w, r, z, Δ, E⟩ := supIdentity polynomialMvPolynomial cr
@@ -154,7 +154,7 @@ theorem supIdentityPowBound (cn : AutomorphicForms.BasisAevalIdentityCondition) 
   obtain ⟨c1, existsIsUnitFactorial_2⟩ := existsIsUnitFactorial_2 D
   obtain ⟨c2, el⟩ := el D
   obtain ⟨c3Impl, fx⟩ := fx D.n 1
-  obtain ⟨s, hs⟩ := Finite.exists_le fun p : Fin D.n × Fin D.n => (isKillingDistinct D.L ℤ p.1 p.2).natAbs
+  obtain ⟨s, hs⟩ := Finite.exists_le fun p : Fin D.n × Fin D.n => (killingMatrix D.L ℤ p.1 p.2).natAbs
   obtain ⟨Y, hY, pYImpl⟩ : ∃ Y : ℕ → ℕ, (∀ T, Y T = (PP.sup C * T ^ 2 + D.n + 2) ^ c1) ∧ HFCondition Y := ⟨_, fun _ => rfl, by
     repeat' first | exact .idImpl | exact .coeffEqSupport _ | apply HFCondition.add | apply HFCondition.mul | apply HFCondition.pow⟩
   obtain ⟨e, he⟩ := HFCondition.le (f := fun T => (Δ + D.n) ^ (4 * D.n) * (Δ + T * (3 * ((D.n * (Y T * (D.n * (s * Y T))) + 2) ^ c2) ^ 2) + 2) ^ c3Impl)

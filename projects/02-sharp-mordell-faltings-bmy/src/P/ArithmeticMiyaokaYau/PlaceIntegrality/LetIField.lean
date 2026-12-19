@@ -23,7 +23,7 @@ variable (C : SmoothCurve E)
 
 theorem smoothCurve_3 (hS : Scheme.CMFieldPropertiesCentreSmoothCurve) {t : C.field} (ht : Transcendental E t) :
     SmoothCurve.CoeffSubfieldCondition E t := by
-  have logHeightInProof_9 := (hS.uniformMordellCountSharpEqRoot E C).1
+  have logHeightInProof_9 := (hS.functionFieldGenusAndPoints E C).1
   have hsep := hS.mvPolynomialInProof_17 E C.field logHeightInProof_9.1
   have := hsep.1 t ht
   exact ⟨ht, inferInstance⟩
@@ -31,12 +31,12 @@ theorem smoothCurve_3 (hS : Scheme.CMFieldPropertiesCentreSmoothCurve) {t : C.fi
 theorem bijectiveGtSmoothCurve (hS : Scheme.CMFieldPropertiesCentreSmoothCurve) {t : C.field} (ht : Transcendental E t) (m : ℕ) :
     Function.Bijective fun s : C.field =>
       s • SmoothCurve.power E m (KaehlerDifferential.D E C.field t) :=
-  (hS.powers E C.field (hS.uniformMordellCountSharpEqRoot E C).1.1 t m (smoothCurve_3 C hS ht)).1
+  (hS.powers E C.field (hS.functionFieldGenusAndPoints E C).1.1 t m (smoothCurve_3 C hS ht)).1
 
 theorem smoothCurveIdentity_2 (hS : Scheme.CMFieldPropertiesCentreSmoothCurve) {t : C.field} (ht : Transcendental E t) (m : ℕ) (c : C.field) :
     SmoothCurve.power E m (c • KaehlerDifferential.D E C.field t) =
       c ^ m • SmoothCurve.power E m (KaehlerDifferential.D E C.field t) := by
-  have := (hS.powers E C.field (hS.uniformMordellCountSharpEqRoot E C).1.1 t m (smoothCurve_3 C hS ht)).2 (fun _ => c)
+  have := (hS.powers E C.field (hS.functionFieldGenusAndPoints E C).1.1 t m (smoothCurve_3 C hS ht)).2 (fun _ => c)
   rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin] at this
   exact this
 
@@ -50,7 +50,7 @@ theorem cNeAlgebraMap_2 [Algebra C.field K] [Algebra E K] [IsScalarTower E C.fie
   have h1 : IsAlgebraic E (algebraMap AlgebraicClosureCarrier K a) := ((isAlgebraicInProof_53 (E := E)).isAlgebraic a).algebraMap
   rw [← hφ] at h1
   have h2 : IsAlgebraic E φ := (isAlgebraic_algebraMap_iff (algebraMap C.field K).injective).1 h1
-  obtain ⟨c, hc⟩ := (hS.uniformMordellCountSharpEqRoot E C).1.2 φ h2
+  obtain ⟨c, hc⟩ := (hS.functionFieldGenusAndPoints E C).1.2 φ h2
   refine ⟨c, (algebraMap AlgebraicClosureCarrier K).injective ?_⟩
   rw [← hφ, ← hc, ← IsScalarTower.algebraMap_apply E AlgebraicClosureCarrier K,
     ← IsScalarTower.algebraMap_apply E C.field K]
@@ -119,8 +119,8 @@ theorem evalEqZero_8 (hS : Scheme.CMFieldPropertiesCentreSmoothCurve) (schemeInP
     InfinitePlaceMatrixCondition E (Set.range (algebraMap C.field K)) X m h → EtaleCoordinatesPrimesCondition_2 C m h := by
   intro hF n t s γ γ' htrImpl hs hspanImpl hinf hfin hunit
   have hLevelEqSqrtNonneg := transcendentalAlgebraMap_2 C X ht₀
-  obtain ⟨d, hdt, hDBound, hreg, -, differentiableOnEqExp⟩ := schemeInProof_21 E C t₀ hLevelEqSqrtNonneg
-  have logHeightInProof_9 := (hS.uniformMordellCountSharpEqRoot E C).1
+  obtain ⟨d, hdt, hDBound, hreg, -, argumentInProof_397⟩ := schemeInProof_21 E C t₀ hLevelEqSqrtNonneg
+  have logHeightInProof_9 := (hS.functionFieldGenusAndPoints E C).1
   have hXD := algebraMapIdentity_122 C X ht₀ d hDBound
   have hadj : adjoin AlgebraicClosureCarrier (Set.range (algebraMap C.field K)) = ⊤ := hL.2
   have hx : X.x ∈ Set.range (algebraMap C.field K) := ⟨t₀, ht₀⟩
@@ -171,7 +171,7 @@ theorem evalEqZero_8 (hS : Scheme.CMFieldPropertiesCentreSmoothCurve) (schemeInP
   · intro i v' V hv' hV
     have h1 := (hfin v).2 i
     rw [(hc _).1] at h1
-    obtain ⟨c', hBlowdownMembership, u, hu⟩ := differentiableOnEqExp m _ v.1 h1 (V.comap (algebraMap C.field K)) (fun a => by
+    obtain ⟨c', hBlowdownMembership, u, hu⟩ := argumentInProof_397 m _ v.1 h1 (V.comap (algebraMap C.field K)) (fun a => by
       rw [ValuationSubring.mem_comap, ← IsScalarTower.algebraMap_apply,
         IsScalarTower.algebraMap_apply E AlgebraicClosureCarrier K, hV, hv']
       rfl)
@@ -192,7 +192,7 @@ theorem evalIdentity_35 (hS : Scheme.CMFieldPropertiesCentreSmoothCurve) (scheme
   intro hV N f γ γ' hF
   have hLevelEqSqrtNonneg := transcendentalAlgebraMap_2 C X ht₀
   obtain ⟨d, hdt, hDBound, hreg, -, -⟩ := schemeInProof_21 E C t₀ hLevelEqSqrtNonneg
-  have logHeightInProof_9 := (hS.uniformMordellCountSharpEqRoot E C).1
+  have logHeightInProof_9 := (hS.functionFieldGenusAndPoints E C).1
   have hXD := algebraMapIdentity_122 C X ht₀ d hDBound
   have hadj : adjoin AlgebraicClosureCarrier (Set.range (algebraMap C.field K)) = ⊤ := hL.2
   have hx : X.x ∈ Set.range (algebraMap C.field K) := ⟨t₀, ht₀⟩

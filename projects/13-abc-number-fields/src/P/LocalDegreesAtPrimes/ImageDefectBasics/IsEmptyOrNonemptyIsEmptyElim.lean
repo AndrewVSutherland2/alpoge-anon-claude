@@ -316,7 +316,7 @@ theorem isEmptyOrNonemptyIsEmptyElim_2 : NumberFieldPairwiseCondition := by
           (Module.finrank ℚ F : ℝ) := by
       rw [Finset.sum_div]
       exact Finset.sum_congr rfl fun ℓ _ => by rw [hpad ℓ, mul_div_assoc]
-    have differentiableOnEqExp : Arithmetic.AllDegreesForm.normFinrank (u v) =
+    have argumentInProof_397 : Arithmetic.AllDegreesForm.normFinrank (u v) =
         Real.log (Ideal.absNorm (U v)) / (Module.finrank ℚ F : ℝ) :=
       arithmeticEqLog_2 (hu v)
     have wittVector_115 : Real.log (Ideal.absNorm (∏ v' ∈ Finset.univ.erase v, G v v')) ≤
@@ -358,7 +358,7 @@ theorem isEmptyOrNonemptyIsEmptyElim_2 : NumberFieldPairwiseCondition := by
           rw [Ne, Ideal.absNorm_eq_zero_iff]
           exact hU v
         exact_mod_cast Nat.le_of_dvd (Nat.pos_of_ne_zero hUn) (map_dvd _ (hIdealEqBy_8 v))
-    rw [differentiableOnEqExp]
+    rw [argumentInProof_397]
     refine ⟨le_of_le_of_eq ?_ hx.symm, le_of_eq_of_le hx ?_⟩
     · rw [sub_le_iff_le_add, div_add' _ _ _ hnpos.ne', div_le_div_iff_of_pos_right hnpos]
       nlinarith

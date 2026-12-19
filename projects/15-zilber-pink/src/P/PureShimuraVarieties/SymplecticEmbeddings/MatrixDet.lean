@@ -4,7 +4,7 @@ import P.PureShimuraVarieties.SymplecticEmbeddings.PrimeSubmonoidCondition
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl
+namespace PureShimura.MatrixLieAlgebras
 open Filter Topology
 
 set_option linter.unusedSimpArgs false
@@ -294,4 +294,4 @@ theorem submoduleMemSpanSet_2 : PrimeSubmonoidCondition_2 := by
 
 theorem haveICharZeroOfInjectiveAlgebraMap : EncArrCondition := outPrime_26 submoduleMemSpanSet_2
 
-end PureShimura.BinaryPolynomialImpl
+end PureShimura.MatrixLieAlgebras

@@ -1,9 +1,9 @@
 module
 public import P.ResidueBoxFamilies.ParameterRegimes.IntermediateFieldMvPolynomial
 public import P.ResidueBoxFamilies.OrderReduction.NeZeroMatrixCondition
-public import P.ResidueBoxFamilies.OrderReduction.RBound
+public import P.ResidueBoxFamilies.OrderReduction.CastModulus
 public import P.ResidueBoxFamilies.ParameterRegimes.AevalCondition
-public import P.ResidueBoxFamilies.ProductApproximation.HUSqrtNonneg
+public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
 
 @[expose] public section
 
@@ -134,17 +134,17 @@ theorem lamGe_2 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) (hL 
       updateInProof_2 e s α.2 * Real.log 2 ≤ hToNNRealEqCoeToNNReal * Real.log 2 := fun α =>
     ⟨mul_le_mul_of_nonneg_right (hlm α).1 hl2Impl.le, mul_le_mul_of_nonneg_right (hlm α).2 hl2Impl.le⟩
   obtain ⟨elimSym_2, hqa⟩ := matrixEqUpdate_4 (Λ := Λ) s hs uniformPoints
-  haveI : ∀ α, NeZero ((toFunInl_4 m s hs Λ).matrixInProof_10 2 (artinLSeries_13 m e) α) := fun α => by
+  haveI : ∀ α, NeZero ((toFunInl_4 m s hs Λ).matrixInProof_10 2 (dyadicModulus m e) α) := fun α => by
     rw [hqa]
     infer_instance
-  have hlq : ∀ α : Λ × Fin (m + 1), Real.log ((artinLSeries_13 m e α : ℕ) : ℝ) = e α.2 * Real.log 2 := fun α =>
+  have hlq : ∀ α : Λ × Fin (m + 1), Real.log ((dyadicModulus m e α : ℕ) : ℝ) = e α.2 * Real.log 2 := fun α =>
     logIdentity_30 _
-  have hLogIdentity_244 : ∀ α : Λ × Fin (m + 1), Real.log (((toFunInl_4 m s hs Λ).matrixInProof_10 2 (artinLSeries_13 m e) α : ℕ) : ℝ) =
+  have hLogIdentity_244 : ∀ α : Λ × Fin (m + 1), Real.log (((toFunInl_4 m s hs Λ).matrixInProof_10 2 (dyadicModulus m e) α : ℕ) : ℝ) =
       updateInProof_2 e s α.2 * Real.log 2 := fun α => by
     rw [hqa]
     exact logIdentity_30 _
   have hA : (A : ℝ) ≤ 1 := by exact_mod_cast hA2
-  have hHyp : OrderReductionHypotheses sc h η m 0 (logInProof_3 η) (toFunInl_4 m s hs Λ) (artinLSeries_10 m f) A (artinLSeries_13 m e) 2 ν Hn J ϖ lam t :=
+  have hHyp : OrderReductionHypotheses sc h η m 0 (logInProof_3 η) (toFunInl_4 m s hs Λ) (shiftedProfile m f) A (dyadicModulus m e) 2 ν Hn J ϖ lam t :=
     { subfieldIdentity_2 := env.subfieldIdentity_2
       hValuePos_2 := hη
       rBound_4 := by
@@ -154,7 +154,7 @@ theorem lamGe_2 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) (hL 
         linarith [NNReal.coe_nonneg θ]
       powBoundInProof_5 := hA2
       valuationLeOne_2 := fun α j => by
-        unfold artinLSeries_10
+        unfold shiftedProfile
         have := logBound.valuationLeOne_2 α.1 j
         omega
       natAbsLeSubgroup := logBound.m_le_n
@@ -177,15 +177,15 @@ theorem lamGe_2 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) (hL 
       completionIdentity := fun π => by
         obtain ⟨hu, hl⟩ := addIdentity_374 (Λ := Λ) s hs π
         rw [hu, hl]
-        simpa [artinLSeries_13] using hMatrixBound
+        simpa [dyadicModulus] using hMatrixBound
       powBoundInProof_9 := logBound.powBoundInProof_9
       mulBoundInProof_18 := logBound.mulBoundInProof_18
       hValueNonneg_7 := logBound.hValueNonneg_7
       hPowEqLog_2 := logBound.hPowEqLog_2 }
-  have hAlgebraMapNeZero : 0 ≤ elimInrDep_3 η m f s := Finset.sum_nonneg fun ℓ _ => valueNonneg_26 _ hη _ _ _
+  have argumentInProof_405 : 0 ≤ elimInrDep_3 η m f s := Finset.sum_nonneg fun ℓ _ => valueNonneg_26 _ hη _ _ _
   have hl1Impl : 0 ≤ elimInrDep_3 η m f (s + 1) := Finset.sum_nonneg fun ℓ _ => valueNonneg_26 _ hη _ _ _
-  have hsum : (∑ π : Λ, ((MatrixInProof.matrixInProof_42 (artinLSeries_10 m f ((toFunInl_4 m s hs Λ).up π))).wt η m 0 (logInProof_3 η) -
-      (MatrixInProof.matrixInProof_42 (artinLSeries_10 m f ((toFunInl_4 m s hs Λ).lo π))).wt η m 0 (logInProof_3 η))) =
+  have hsum : (∑ π : Λ, ((MatrixInProof.matrixInProof_42 (shiftedProfile m f ((toFunInl_4 m s hs Λ).up π))).wt η m 0 (logInProof_3 η) -
+      (MatrixInProof.matrixInProof_42 (shiftedProfile m f ((toFunInl_4 m s hs Λ).lo π))).wt η m 0 (logInProof_3 η))) =
       elimInrDep_3 η m f (s + 1) - elimInrDep_3 η m f s := by
     unfold elimInrDep_3
     rw [← Finset.sum_sub_distrib]
@@ -209,7 +209,7 @@ theorem lamGe_2 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) (hL 
     have hc0 : (0 : ℝ) ≤ Fintype.card (Λ × Fin (m + 1)) := Nat.cast_nonneg _
     exact mul_le_mul (mul_le_mul_of_nonneg_left hpowImpl hc0) (by linarith) hx0
       (mul_nonneg hc0 (le_trans (pow_nonneg (by linarith) _) hpowImpl))
-  have hDle : D + matrixLog_4 sc h η m 0 (logInProof_3 η) (toFunInl_4 m s hs Λ) (artinLSeries_10 m f) A 2 k c Θ lam ε ϖ t +
+  have hDle : D + matrixLog_4 sc h η m 0 (logInProof_3 η) (toFunInl_4 m s hs Λ) (shiftedProfile m f) A 2 k c Θ lam ε ϖ t +
         200 * S₁ ^ 6 * Real.log S₀ ≤
       D + A * h * (elimInrDep_3 η m f (s + 1) - elimInrDep_3 η m f s) * Real.log 2 +
         lamSqrt (c + 1) sc h η (Fintype.card (Λ × Fin (m + 1))) k Θ lam ceilInProof_3 ϖ t S₀ S₁ := by
@@ -220,7 +220,7 @@ theorem lamGe_2 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) (hL 
   have hAb : (A : ℝ) * h * (elimInrDep_3 η m f (s + 1) - elimInrDep_3 η m f s) * Real.log 2 ≤
       h * elimInrDep_3 η m f (s + 1) * Real.log 2 := by
     have extraInProof : (A : ℝ) * (elimInrDep_3 η m f (s + 1) - elimInrDep_3 η m f s) ≤ elimInrDep_3 η m f (s + 1) := by
-      nlinarith [mul_nonneg (NNReal.coe_nonneg A) hAlgebraMapNeZero, mul_le_mul_of_nonneg_right hA hl1Impl]
+      nlinarith [mul_nonneg (NNReal.coe_nonneg A) argumentInProof_405, mul_le_mul_of_nonneg_right hA hl1Impl]
     have := mul_le_mul_of_nonneg_left extraInProof (mul_nonneg hh.le hl2Impl.le)
     nlinarith [this]
   have hCardLeR : R ≤ ceilInProof_4 := by
@@ -230,15 +230,15 @@ theorem lamGe_2 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) (hL 
   have hRBound_2 : R / Real.sqrt (Fintype.card (Λ × Fin (m + 1))) ≤ Θ :=
     le_trans (div_le_div_of_nonneg_right hCardLeR (Real.sqrt_nonneg _)) logBound.hSqrtBound
   have hto : 0 ≤ 30 / (t : ℝ) := div_nonneg (by norm_num) ht.le
-  have h7 : ∀ α : Λ × Fin (m + 1), zc + c * Real.log sc.T + Real.log 2 ≤ Real.log ((artinLSeries_13 m e α : ℕ) : ℝ) :=
+  have h7 : ∀ α : Λ × Fin (m + 1), zc + c * Real.log sc.T + Real.log 2 ≤ Real.log ((dyadicModulus m e α : ℕ) : ℝ) :=
     fun α => by rw [hlq α]; linarith [(hb α).1]
-  have h8Impl : ∀ α : Λ × Fin (m + 1), Real.log ((artinLSeries_13 m e α : ℕ) : ℝ) ≤ z :=
+  have h8Impl : ∀ α : Λ × Fin (m + 1), Real.log ((dyadicModulus m e α : ℕ) : ℝ) ≤ z :=
     fun α => by rw [hlq α]; linarith [(hb α).2, logBound.ceil]
-  have h9Impl : ∀ α : Λ × Fin (m + 1), Real.log (((toFunInl_4 m s hs Λ).matrixInProof_10 2 (artinLSeries_13 m e) α : ℕ) : ℝ) ≤ z :=
+  have h9Impl : ∀ α : Λ × Fin (m + 1), Real.log (((toFunInl_4 m s hs Λ).matrixInProof_10 2 (dyadicModulus m e) α : ℕ) : ℝ) ≤ z :=
     fun α => by rw [hLogIdentity_244 α]; linarith [(hba α).2, logBound.ceil]
-  have h21 : D + matrixLog_4 sc h η m 0 (logInProof_3 η) (toFunInl_4 m s hs Λ) (artinLSeries_10 m f) A 2 k c Θ lam ε ϖ t +
+  have h21 : D + matrixLog_4 sc h η m 0 (logInProof_3 η) (toFunInl_4 m s hs Λ) (shiftedProfile m f) A 2 k c Θ lam ε ϖ t +
       200 * S₁ ^ 6 * Real.log S₀ ≤ S₀ / 10 ^ 10 := by linarith [hDle, hDmax, hAb]
-  have memComplSingletonIff_7 : ∀ α : Λ × Fin (m + 1), Real.log ((artinLSeries_13 m e α : ℕ) : ℝ) + Real.log Hn + 70 * Real.log sc.T ≤ Uc :=
+  have memComplSingletonIff_7 : ∀ α : Λ × Fin (m + 1), Real.log ((dyadicModulus m e α : ℕ) : ℝ) + Real.log Hn + 70 * Real.log sc.T ≤ Uc :=
     fun α => by rw [hlq α]; linarith [(hb α).2]
   have memComplSingletonIff_3 : lo + (c + 60) * Real.log sc.T + Real.log Hn ≤ Uc := by
     have h0 := matrixMembership_12 0 (Nat.zero_le m)
@@ -248,11 +248,11 @@ theorem lamGe_2 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) (hL 
   have h32 : (k : ℝ) * Θ ^ c * ϖ ≤ 1 :=
     le_trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hpowImpl (Nat.cast_nonneg k))
       logBound.hValueNonneg_7) logBound.hPowLeOne
-  have famCondition_2 : ∀ α : Λ × Fin (m + 1), ((m : ℝ) + 1) * Real.log 5 + c * Real.log sc.T ≤ Real.log ((artinLSeries_13 m e α : ℕ) : ℝ) ∧
+  have famCondition_2 : ∀ α : Λ × Fin (m + 1), ((m : ℝ) + 1) * Real.log 5 + c * Real.log sc.T ≤ Real.log ((dyadicModulus m e α : ℕ) : ℝ) ∧
       ((m : ℝ) + 1) * Real.log 5 + c * Real.log sc.T ≤
-        Real.log (((toFunInl_4 m s hs Λ).matrixInProof_10 2 (artinLSeries_13 m e) α : ℕ) : ℝ) :=
+        Real.log (((toFunInl_4 m s hs Λ).matrixInProof_10 2 (dyadicModulus m e) α : ℕ) : ℝ) :=
     fun α => ⟨by rw [hlq α]; linarith [(hb α).1], by rw [hLogIdentity_244 α]; linarith [(hba α).1]⟩
-  have dualCondition_5 : ∀ α : Λ × Fin (m + 1), 20 * Θ + c * Real.log sc.T ≤ Uc - Real.log ((artinLSeries_13 m e α : ℕ) : ℝ) - Real.log Hn :=
+  have dualCondition_5 : ∀ α : Λ × Fin (m + 1), 20 * Θ + c * Real.log sc.T ≤ Uc - Real.log ((dyadicModulus m e α : ℕ) : ℝ) - Real.log Hn :=
     fun α => by rw [hlq α]; linarith [(hb α).2]
   have hsup : NumberFieldFinrankCondition_9 w sc h η m 0 (logInProof_3 η) lo (Uc + 30 * Real.log sc.T) zc := NumberFieldFinrankCondition_9.mono (by linarith) logBound.logInProof_10
   have htc : sc.T ^ c ≤ (t : ℝ) := le_trans (pow_le_pow_right₀ coefficientNormInProof (Nat.le_succ c)) logBound.hLe_6
@@ -272,7 +272,7 @@ theorem lamGe_2 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) (hL 
   obtain ⟨s₃, hs₃⟩ := existsMvPolynomial_10 hqa s₂ (ofApply h η (matrixInProof_119 (A - 2 * θ) (matrixInProof_106 m f)))
   refine ⟨s₃, fun δ hδ => hs₃ _ _ _ ?_⟩
   rw [hs₂]
-  exact artinLSeriesAct (by linarith) (by linarith [logBound.hPowBound_51]) (hAlgebraMapIffValuation δ hδ)
+  exact productApprox_mono (by linarith) (by linarith [logBound.hPowBound_51]) (hAlgebraMapIffValuation δ hδ)
 
 structure SubfieldIdentityLogCeilData (c : ℕ) (w : PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (h η : ℝ) (m : ℕ) {Λ : Type} [Fintype Λ]
     (f : Λ → ℤ → ℕ) (lo U zc z S₀ S₁ realInProof_39 hToNNRealEqCoeToNNReal_2 hToNNRealEqCoeToNNReal ceilInProof_4 : ℝ) : Prop where
@@ -337,24 +337,24 @@ theorem existsLog_2 : ∃ c : ℕ, ∀ {w : PairMemDomUpperData} {sc : Ultrafilt
     ⟨mul_le_mul_of_nonneg_right (hu α).1 hl2Impl.le, by
       have := mul_le_mul_of_nonneg_right (hu α).2 hl2Impl.le
       linarith⟩
-  have hlq : ∀ α : Λ × Fin (m + 1), Real.log ((artinLSeries_13 m e α : ℕ) : ℝ) = e α.2 * Real.log 2 := fun α =>
+  have hlq : ∀ α : Λ × Fin (m + 1), Real.log ((dyadicModulus m e α : ℕ) : ℝ) = e α.2 * Real.log 2 := fun α =>
     logIdentity_30 _
-  have hLogEqLogLeLog_14 : ∀ α : Λ × Fin (m + 1), Real.log ((artinLSeries_13 m (Function.update e 0 e₀) α : ℕ) : ℝ) =
+  have hLogEqLogLeLog_14 : ∀ α : Λ × Fin (m + 1), Real.log ((dyadicModulus m (Function.update e 0 e₀) α : ℕ) : ℝ) =
       ((Function.update e 0 e₀ (α.2 : ℕ) : ℕ) : ℝ) * Real.log 2 := fun α => logIdentity_30 _
-  have hq : aevalCondition_3 (matrixInProof_119 A (matrixInProof_106 m f)) (artinLSeries_13 m e) (artinLSeries_13 m (Function.update e 0 e₀)) =
-      artinLSeries_13 m (Function.update e 0 e₀) := by
+  have hq : aevalCondition_3 (matrixInProof_119 A (matrixInProof_106 m f)) (dyadicModulus m e) (dyadicModulus m (Function.update e 0 e₀)) =
+      dyadicModulus m (Function.update e 0 e₀) := by
     funext α
     unfold aevalCondition_3
     split_ifs with hz
     · rfl
     · have h0 : (α.2 : ℕ) ≠ 0 := fun h0 => hz (aevalCondition_4 logBound.valuationLeOne_2 A α h0)
-      simp only [artinLSeries_13, Function.update_of_ne h0]
-  haveI : ∀ α, NeZero (aevalCondition_3 (matrixInProof_119 A (matrixInProof_106 m f)) (artinLSeries_13 m e) (artinLSeries_13 m (Function.update e 0 e₀)) α) :=
+      simp only [dyadicModulus, Function.update_of_ne h0]
+  haveI : ∀ α, NeZero (aevalCondition_3 (matrixInProof_119 A (matrixInProof_106 m f)) (dyadicModulus m e) (dyadicModulus m (Function.update e 0 e₀)) α) :=
     fun α => by
       unfold aevalCondition_3
       split_ifs <;> infer_instance
   obtain ⟨s', -, hAlgebraMapIffValuation⟩ := hc (k₀ := 0) (k₁ := logInProof_3 η) (U := Uc) (S := S₀) (σ := Λ × Fin (m + 1))
-    (P := matrixInProof_119 A (matrixInProof_106 m f)) (q := artinLSeries_13 m e) (artinLSeries_13 m (Function.update e 0 e₀)) logBound.subfieldIdentity_2 logBound.addLeLog
+    (P := matrixInProof_119 A (matrixInProof_106 m f)) (q := dyadicModulus m e) (dyadicModulus m (Function.update e 0 e₀)) logBound.subfieldIdentity_2 logBound.addLeLog
     (NumberFieldFinrankCondition_9.mono (by linarith) logBound.logInProof_10) (fun α => ltSuccIffIsLt_2 hη hA logBound.subInProof logBound.valuationLeOne_2 α)
     (fun α => by rw [hlq α]; linarith [(hb α).1, logBound.floor])
     (fun α => by rw [hlq α]; linarith [(hb α).2, logBound.ceil]) logBound.hOneLeZ logBound.mulLeDim logBound.rat

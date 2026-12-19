@@ -28,24 +28,24 @@ def OrderDualNumberCondition : Prop := ArithmeticGeneratorsCondition_14 fun {d D
     (∀ g, subalgebraMatrixInl ε v (π g) = subalgebraMatrixInl ε' v g ∧ endInProof_2 ε v (π g) = π (endInProof_2 ε' v g)) ∧
     ∀ g, subalgebraMatrixInl ε' v (σ g) = subalgebraMatrixInl ε v g ∧ endInProof_2 ε' v (σ g) = σ (endInProof_2 ε v g)
 
-def ForAllDataIsDiagCondition : Prop := ForAllDataInProof fun ε => ∀ S v, (∀ i, ¬(ε i).IsDiag) → ClosedImpl ε S v → ∀ g ∈ intermediateFieldGt S, subalgebraMatrixInl ε v g = v → endInProof_2 ε v g = 1
+def ForAllDataIsDiagCondition : Prop := ForAllDataInProof fun ε => ∀ S v, (∀ i, ¬(ε i).IsDiag) → HasTrivialCocyclePower ε S v → ∀ g ∈ intermediateFieldGt S, subalgebraMatrixInl ε v g = v → endInProof_2 ε v g = 1
 
-def ClosedRangeCondition : Prop := ArithmeticGeneratorsCondition_14 fun j ε ε' => ∀ S, (∀ v, ClosedImpl ε {i | j i ∈ S} v) →
-  (∀ p ∈ S, ∀ q ∈ S, p ∉ range j → q ∉ range j → ∀ v ∈ ε' p, ∀ g ∈ intermediateFieldGt S, subalgebraMatrixInl ε' v g ∈ ε' q → p = q) → ∀ v, ClosedImpl ε' S v
+def ClosedRangeCondition : Prop := ArithmeticGeneratorsCondition_14 fun j ε ε' => ∀ S, (∀ v, HasTrivialCocyclePower ε {i | j i ∈ S} v) →
+  (∀ p ∈ S, ∀ q ∈ S, p ∉ range j → q ∉ range j → ∀ v ∈ ε' p, ∀ g ∈ intermediateFieldGt S, subalgebraMatrixInl ε' v g ∈ ε' q → p = q) → ∀ v, HasTrivialCocyclePower ε' S v
 
-def ForAllDataClosedCondition_2 : Prop := ForAllDataInProof fun ε => ∀ S v, ∀ p ∈ S, ∀ q ∈ S, p ≠ q → ε p = s(v, v) → ε q = s(v, v) → ¬ClosedImpl ε S v
+def ForAllDataClosedCondition_2 : Prop := ForAllDataInProof fun ε => ∀ S v, ∀ p ∈ S, ∀ q ∈ S, p ≠ q → ε p = s(v, v) → ε q = s(v, v) → ¬HasTrivialCocyclePower ε S v
 
-def ColUnivConditionCondition : Prop := ArithmeticGeneratorsCondition_14 fun j ε ε' => ∀ (col : _ → ℕ) v, UnivCondition_3 ε → ¬ClosedImpl ε .univ v → Monotone col →
+def ColUnivConditionCondition : Prop := ArithmeticGeneratorsCondition_14 fun j ε ε' => ∀ (col : _ → ℕ) v, UnivCondition_3 ε → ¬HasTrivialCocyclePower ε .univ v → Monotone col →
   (∀ n t : ℕ, ¬subalgebraMvPolynomial ε' .univ v (cardLeAdd .univ ^ n * cardLeAdd {p | col p ≤ t})) →
     (∀ n t : ℕ, ¬subalgebraMvPolynomial ε .univ v (cardLeAdd .univ ^ n * cardLeAdd {i | col (j i) ≤ t})) ∧
-      ∀ p ∉ range j, ∃ w, ¬ClosedImpl ε {i | col (j i) = col p} w
+      ∀ p ∉ range j, ∃ w, ¬HasTrivialCocyclePower ε {i | col (j i) = col p} w
 
-def ForAllDataClosedCondition : Prop := ForAllDataInProof fun ε => ∀ S v, ¬ClosedImpl ε S v → ∃ g ∈ intermediateFieldGt S, subalgebraMvPolynomial ε S v g
+def ForAllDataClosedCondition : Prop := ForAllDataInProof fun ε => ∀ S v, ¬HasTrivialCocyclePower ε S v → ∃ g ∈ intermediateFieldGt S, subalgebraMvPolynomial ε S v g
 
 def ColMulAutCondition_2 : Prop := ∀ (d : ℕ) (V : Type) [DecidableEq V] [Fintype V] (ε : Fin (d + 2) → Sym2 V) (m : ℕ)
   (col : Fin (d + 2) → ℕ) (φ : MulAut (Order.DualNumberInProof (d + 2))) (l : List (MulAut (Order.DualNumberInProof (d + 2)))), 0 < m →
   (Fintype.card V).factorial ∣ m → Monotone col → GenColCondition col m φ → (∀ ψ ∈ l, ∃ col', Monotone col' ∧ GenColCondition col' m ψ) →
-    ArithmeticAbelianHeightsCondition_2 (l.prod * φ) ε → ∀ i v, ClosedImpl ε (elimEqMatrix col i) v
+    ArithmeticAbelianHeightsCondition_2 (l.prod * φ) ε → ∀ i v, HasTrivialCocyclePower ε (elimEqMatrix col i) v
 
 def ForAllDataGenCondition_2 : Prop := ForAllDataInProof fun ε => ∀ π φ ε', RedAlgebraMapMapAlgebraMapOnFunData π φ → (∀ v i, subalgebraMatrixInl ε' v (φ (gen i)) = matrixGeneralLinearGroup (ε i) v) →
   (∀ i, (ε i).IsDiag → ∀ v ∈ ε i, endInProof_2 ε' v (φ (gen i)) ≠ 1) → NullCondition φ ε ε'
@@ -57,6 +57,6 @@ def UnivConditionUnivCondition : Prop := ∀ (d : ℕ) (V : Type) [DecidableEq V
     ∀ φ, NullCondition φ ε ε → ∀ s t s' t', s'.1 = endInProof_2 ε v (φ s.1) → t'.1 = endInProof_2 ε v (φ t.1) → c s' t' = c s t
 
 def UnivConditionClosedCondition : Prop := ∀ (d : ℕ) (V : Type) [DecidableEq V] [Fintype V] (ε : Fin (d + 2) → Sym2 V) (v : V),
-  UnivCondition_3 ε → ¬ClosedImpl ε .univ v → Nonempty (GrpSubgroupResidualIsDiagData ε v)
+  UnivCondition_3 ε → ¬HasTrivialCocyclePower ε .univ v → Nonempty (GrpSubgroupResidualIsDiagData ε v)
 
 end Arithmetic.MilnorWood.MarkedCurves

@@ -23,7 +23,7 @@ theorem inrIff_12 (t : Matrix κ κ M.subalgebraEnd) (B : M.Sub κ) :
   classical
   refine ⟨(B.subInProof_53 (Matrix.fromCols (-t) 1)).comap
     (selImpl R (Sum.elim (Prod.mk (.inl ())) (Prod.mk (.inr ())))),
-    fun x => Sub.comapSubmoduleIff_2.trans (iff_of_eq (congrArg (· ∈ B.1) (funext fun k => ?_)))⟩
+    fun x => Sub.comapIff_2.trans (iff_of_eq (congrArg (· ∈ B.1) (funext fun k => ?_)))⟩
   simp [sumIdentity_15, Fintype.sum_sum_type, Matrix.one_apply, apply_ite, ite_apply, sub_eq_neg_add]
 
 theorem submoduleIdentity_32 (hBA : B ≤ A) (t : Matrix κ κ M.subalgebraEnd) (hA : A.subInProof_34 t ≤ A)
@@ -96,7 +96,7 @@ theorem apply (hg : IdealInclusionCondition h f g) (ha : a.subInProof_3 f ≤ a)
     g.1 (idealInclusion h x) = idealInclusion h ⟨fun k => f.1 (x.1 k), ha ⟨x.1, x.2, rfl⟩⟩ :=
   hg x _ rfl
 
-theorem isomorphicImpl (hg : IdealInclusionCondition h f g) (hg' : IdealInclusionCondition h f g') (ha : a.subInProof_3 f ≤ a) : g = g' :=
+theorem unique (hg : IdealInclusionCondition h f g) (hg' : IdealInclusionCondition h f g') (ha : a.subInProof_3 f ≤ a) : g = g' :=
   gIdentity_29 h fun x => (hg.apply ha x).trans (hg'.apply ha x).symm
 
 theorem mul (hg : IdealInclusionCondition h f g) (hg' : IdealInclusionCondition h f' g') (ha' : a.subInProof_3 f' ≤ a) :

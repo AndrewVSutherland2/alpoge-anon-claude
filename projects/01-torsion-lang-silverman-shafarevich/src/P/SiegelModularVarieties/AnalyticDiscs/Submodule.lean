@@ -11,11 +11,11 @@ noncomputable section
 section
 namespace SiegelModularVarieties.GaloisOrbitLemmas
 open Matrix Complex Filter Topology Metric
-open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof zilberPinkHeightsIdentity SubMatrixLowRelEqCases)
+open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof halfPlaneWeight SubMatrixLowRelEqCases)
 open MvPolynomial (eval)
 theorem leRflLeDivIffMap : StarRingEndNcardCondition → ContainsSpecialLinearNcardCondition_2 := by
   intro intermediateFieldIdentity R₀ hR
-  refine ⟨80804, SiegelOptimalBounds.integralBoundEqMin hR (SiegelOptimalBounds.Le.lamInProof_2 (by norm_num) (SiegelOptimalBounds.Le.add (SiegelOptimalBounds.Le.mvPolynomialOfNat le_rfl) (SiegelOptimalBounds.Le.mvPolynomialOfNat le_rfl))), fun P ρ Y t k hP hn ⟨h0, h1, h2, _⟩ hY logInProof_151 hρ ht hk => ?_⟩
+  refine ⟨80804, SiegelOptimalBounds.integralBoundEqMin hR (SiegelOptimalBounds.Le.lamInProof_2 (by norm_num) (SiegelOptimalBounds.Le.add (SiegelOptimalBounds.Le.of_le_65536' le_rfl) (SiegelOptimalBounds.Le.of_le_65536' le_rfl))), fun P ρ Y t k hP hn ⟨h0, h1, h2, _⟩ hY logInProof_151 hρ ht hk => ?_⟩
   have algebraMapInProof_148 : 1 ≤ 1 / ρ := by rw [le_div_iff₀ h0]; linarith
   have e2 : 2 / ρ = 2 * (1 / ρ) := by ring
   have e4 : 4 / ρ = 4 * (1 / ρ) := by ring
@@ -90,7 +90,7 @@ end
 section
 namespace SiegelModularVarieties.GaloisOrbitLemmas
 open Matrix Complex Filter Topology Metric
-open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof zilberPinkHeightsIdentity SubMatrixLowRelEqCases)
+open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof halfPlaneWeight SubMatrixLowRelEqCases)
 open MvPolynomial (eval)
 theorem moveTwoMap : SequenceOfBlowupsCondition.NumberFieldIsCMCondition → SequenceOfBlowupsCondition.MvPolynomialSubgroupCondition_5 → IsAlgClosedCharZeroCondition_3 → ContainsSpecialLinearNcardCondition_2 → MatrixCondition_3 → MvPolynomialSubgroupCondition_42 → ContainsSpecialLinearMvPolynomial_5 := by
   classical
@@ -104,9 +104,9 @@ theorem moveTwoMap : SequenceOfBlowupsCondition.NumberFieldIsCMCondition → Seq
       | with_reducible apply SiegelOptimalBounds.Le.add
       | with_reducible apply SiegelOptimalBounds.Le.mul
       | with_reducible apply SiegelOptimalBounds.Le.pow
-      | with_reducible apply SiegelOptimalBounds.Le.primrecGtFactorial
+      | with_reducible apply SiegelOptimalBounds.Le.factorial
       | with_reducible apply SiegelOptimalBounds.Le.max
-      | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.primeLogbPrime
+      | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.natCeil
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.ofRealIdentity_3
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.add
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mul
@@ -114,8 +114,8 @@ theorem moveTwoMap : SequenceOfBlowupsCondition.NumberFieldIsCMCondition → Seq
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.max
       | with_reducible apply SiegelOptimalBounds.Le.cardInProof_31
       | with_reducible apply SiegelOptimalBounds.Le.cardInProof_26
-      | (apply SiegelOptimalBounds.Le.mvPolynomialOfNat; decide)
-      | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mvPolynomialOfNat; norm_num; done)), fun g d e _ _ h S Γ b o ρ Y hc hH hP hn hsep hY logInProof_151 hρ hColMembership ⟨q₀, hq₀⟩ hj => ?_⟩
+      | (apply SiegelOptimalBounds.Le.of_le_65536'; decide)
+      | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.of_abs_le_65536'; norm_num; done)), fun g d e _ _ h S Γ b o ρ Y hc hH hP hn hsep hY logInProof_151 hρ hColMembership ⟨q₀, hq₀⟩ hj => ?_⟩
   have comapIffValuation : submonoidEnd_2 h S := ⟨fun p hp => (hc.mem p hp).1, analyticOnNhdInProof_2 g d e h S Γ hc⟩
   obtain ⟨σ, H1, H2⟩ := univEvalGt g d e h S Γ b o hc hH hP hn
   have fib : ∀ q, ((0 : ℂ), q) ∈ pMemIdeal S b o Set.univ ↔ (b, q) ∈ S := fun q => by simp [pMemIdeal]
@@ -186,10 +186,10 @@ end
 section
 namespace SiegelModularVarieties.GaloisOrbitLemmas
 open Matrix Complex Filter Topology Metric
-open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof zilberPinkHeightsIdentity SubMatrixLowRelEqCases)
+open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof halfPlaneWeight SubMatrixLowRelEqCases)
 open MvPolynomial (eval)
 variable {g : ℕ}
-theorem coefficientNormInProof_15 : coefficientNormImpl → TendstoFilterCondition → ContainsSpecialLinearAevalIdentity := by
+theorem coefficientNormInProof_15 : ComplexStructureFacts → TendstoFilterCondition → ContainsSpecialLinearAevalIdentity := by
   intro l1 l2Impl g R₀ hR hg₀
   have hC : (1 : ℝ) ≤ g + 1 := by simp
   have hn : ∀ τ ∈ pNeEval g, ∀ x, 0 ≤ aevalIdentity_28 τ x := fun τ hτ x =>
@@ -207,9 +207,9 @@ theorem coefficientNormInProof_15 : coefficientNormImpl → TendstoFilterConditi
       | with_reducible apply SiegelOptimalBounds.Le.add
       | with_reducible apply SiegelOptimalBounds.Le.mul
       | with_reducible apply SiegelOptimalBounds.Le.pow
-      | with_reducible apply SiegelOptimalBounds.Le.primrecGtFactorial
+      | with_reducible apply SiegelOptimalBounds.Le.factorial
       | with_reducible apply SiegelOptimalBounds.Le.max
-      | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.primeLogbPrime
+      | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.natCeil
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.ofRealIdentity_3
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.add
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mul
@@ -217,8 +217,8 @@ theorem coefficientNormInProof_15 : coefficientNormImpl → TendstoFilterConditi
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.max
       | with_reducible apply SiegelOptimalBounds.Le.cardInProof_31
       | with_reducible apply SiegelOptimalBounds.Le.cardInProof_26
-      | (apply SiegelOptimalBounds.Le.mvPolynomialOfNat; decide)
-      | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mvPolynomialOfNat; norm_num; done)), hC, fun τ hτ => ⟨fun γ x => aevalIdentityIdentity_37 l2Impl γ τ hτ x, leTransInr τ hτ, fun x => by simp, fun τ' hτ' =>
+      | (apply SiegelOptimalBounds.Le.of_le_65536'; decide)
+      | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.of_abs_le_65536'; norm_num; done)), hC, fun τ hτ => ⟨fun γ x => aevalIdentityIdentity_37 l2Impl γ τ hτ x, leTransInr τ hτ, fun x => by simp, fun τ' hτ' =>
     ⟨fun B μ A hμ h h' hA => singleMulLeMulOfNonnegLeft l1 τ τ' hτ' B μ A hμ h h' hA _ hC, fun κ hκ hE =>
       ⟨fun x => (hE x).symm, fun κ' hκ' x => ⟨?_, ?_⟩, fun κ' τ'' hκ' hEImpl x => ⟨?_, ?_⟩, fun γ x => ?_,
         fun B h => ?_, fun B γ e h => ⟨hZImpl _ _ ?_, hZImpl _ _ ?_⟩⟩⟩⟩⟩
@@ -251,7 +251,7 @@ end
 section
 namespace SiegelModularVarieties.GaloisOrbitLemmas
 open Matrix Complex Filter Topology Metric
-open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof zilberPinkHeightsIdentity SubMatrixLowRelEqCases)
+open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof halfPlaneWeight SubMatrixLowRelEqCases)
 open MvPolynomial (eval)
 theorem sepResMap : SubsemiringDepCondition → PolynomialNatDegreeCondition → MvPolynomialExpCondition → MvPolynomialBallCondition_2 → ContainsSpecialLinearMvPolynomial := by
   classical
@@ -326,13 +326,13 @@ theorem sepResMap : SubsemiringDepCondition → PolynomialNatDegreeCondition →
     simp [evalGt, mvPolynomialInProof_16]
   · obtain ⟨f, hf1, hf2, hf3Impl⟩ := res _ h X Z q A (fun i => o i) hS hqnImpl hAlgebraMapIdentity_19 fun i => ⟨hA i, by simpa using hWithZeroIdentity_4 i⟩
     simp only [Int.cast_natCast, ← hb] at hf3Impl
-    have rEqZero : f ≠ 0 := by
+    have argumentInProof_438 : f ≠ 0 := by
       rintro rfl
       have := hf3Impl 0
       rw [map_zero, zero_smul, add_zero] at this
       exact mul_ne_zero (pow_ne_zero _ hqCImpl) hb0Impl this.symm
-    have hs := sep (Polynomial.X * f) (f.natDegree + 1) _ (mul_ne_zero Polynomial.X_ne_zero rEqZero)
-      (Polynomial.natDegree_X_mul rEqZero).le (fun i => by
+    have hs := sep (Polynomial.X * f) (f.natDegree + 1) _ (mul_ne_zero Polynomial.X_ne_zero argumentInProof_438)
+      (Polynomial.natDegree_X_mul argumentInProof_438).le (fun i => by
         rcases i with _ | i
         · simpa using (Real.exp_pos (X * (2 * Z + 2))).le
         · rw [Polynomial.coeff_X_mul]; exact hf2 i)
@@ -395,7 +395,7 @@ end
 section
 namespace SiegelModularVarieties.GaloisOrbitLemmas
 open Matrix Complex Filter Topology Metric
-open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof zilberPinkHeightsIdentity SubMatrixLowRelEqCases)
+open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof halfPlaneWeight SubMatrixLowRelEqCases)
 open MvPolynomial (eval)
 variable {g : ℕ}
 theorem cEqPow_2 (c₁ C c₀ : ℕ) : ∃ c : ℕ, c = 3 * (C + 3) + (c₁ + 1) * 3 + (c₁ + 2) * c₀ ∧ ∀ X : ℝ, 2 ≤ X →
@@ -416,7 +416,7 @@ theorem cEqPow_2 (c₁ C c₀ : ℕ) : ∃ c : ℕ, c = 3 * (C + 3) + (c₁ + 1)
     nlinarith [mul_le_mul_of_nonneg_left h2 (zero_le_one.trans h1)]
 theorem submoduleInProof_182 : SequenceOfBlowupsCondition.NumberFieldIsCMCondition → SequenceOfBlowupsCondition.IdealCondition → SequenceOfBlowupsCondition.MatrixIntermediateFieldCondition_3 → ComputableTrdegCondition → MvPolynomialSubgroupCondition_17 → ContainsSpecialLinearMvPolynomial_5 → AevalIdentityArithmeticAction → EqvSymCondition → AnalyticOnNhdMapsToCondition_3 → submoduleInProof_70 → MvPolynomialSubgroupCondition_10 → BallAlgebraicIndependentCondition → ContainsSpecialLinearMvPolynomial → MapsToCondition → MvPolynomialSubgroupCondition_3 → ContainsSpecialLinearMvPolynomial_3 := by
   classical
-  intro j2Impl _ powBoundLeTrans specialisesElim isHomogeneousDvdCastRingHom short valuationEqOne_5 ch prodEqOne colIdentity isOpenMemTarget ind bp uniqInProof_5 evalEqZero_3 g c₀ R₀ hR hg₀ hLe_138
+  intro j2Impl _ powBoundLeTrans specialisesElim isHomogeneousDvdCastRingHom short valuationEqOne_5 ch prodEqOne colIdentity argumentInProof_479 ind bp uniqInProof_5 argumentInProof_464 g c₀ R₀ hR hg₀ hLe_138
   obtain ⟨c₁, b₁, bp⟩ := bp R₀ hR
   obtain ⟨C, b₂, short⟩ := short R₀ hR
   obtain ⟨c, e₁, hc⟩ := cEqPow_2 c₁ C c₀
@@ -435,9 +435,9 @@ theorem submoduleInProof_182 : SequenceOfBlowupsCondition.NumberFieldIsCMConditi
       | with_reducible apply SiegelOptimalBounds.Le.add
       | with_reducible apply SiegelOptimalBounds.Le.mul
       | with_reducible apply SiegelOptimalBounds.Le.pow
-      | with_reducible apply SiegelOptimalBounds.Le.primrecGtFactorial
+      | with_reducible apply SiegelOptimalBounds.Le.factorial
       | with_reducible apply SiegelOptimalBounds.Le.max
-      | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.primeLogbPrime
+      | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.natCeil
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.ofRealIdentity_3
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.add
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mul
@@ -445,10 +445,10 @@ theorem submoduleInProof_182 : SequenceOfBlowupsCondition.NumberFieldIsCMConditi
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.max
       | with_reducible apply SiegelOptimalBounds.Le.cardInProof_31
       | with_reducible apply SiegelOptimalBounds.Le.cardInProof_26
-      | (apply SiegelOptimalBounds.Le.mvPolynomialOfNat; decide)
-      | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mvPolynomialOfNat; norm_num; done)), fun d e _ _ X h S Γ ρ hX heightLeFinrank hz hS hH hcon hB h4 hO hA => ?_⟩
+      | (apply SiegelOptimalBounds.Le.of_le_65536'; decide)
+      | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.of_abs_le_65536'; norm_num; done)), fun d e _ _ X h S Γ ρ hX heightLeFinrank hz hS hH hcon hB h4 hO hA => ?_⟩
   obtain ⟨n1, n2Impl⟩ := hc X hX
-  have hF := evalEqZero_3 g _ e _ S Γ ρ hS hH hcon hB h4
+  have hF := argumentInProof_464 g _ e _ S Γ ρ hS hH hcon hB h4
   obtain ⟨r, ε, a, o, D, hr, hε, hNeInProof, hD, ho, hfin, hnon, hcard, hsep, logHeightLeNum⟩ :=
     bp d h X hX heightLeFinrank (fun h0 => hS.ne (by rw [h0]; exact map_zero _)) hz
   have hb := hNeInProof a (mem_ball_self hε) I iMembership
@@ -490,7 +490,7 @@ theorem submoduleInProof_182 : SequenceOfBlowupsCondition.NumberFieldIsCMConditi
       ∀ j, Eqv κ (sym (symSubmatrix j p.2.1)) (sym (symSubmatrix j q.2.1)) := fun p hp q hq κ hκ =>
     ((hvImpl _).2 (hm p hp)).2.2.2 κ _ (hm q hq) (by rwa [← hd p hp, ← hd q hq])
   obtain ⟨mvPolynomialInProof_1018, h₀⟩ := hLogBound_36 0 (mem_ball_self hok.1)
-  obtain ⟨ε', hε', valuationAlgebraMap_5⟩ := isOpenMemTarget _ _ e _ S Γ _ hS hH hb
+  obtain ⟨ε', hε', valuationAlgebraMap_5⟩ := argumentInProof_479 _ _ e _ S Γ _ hS hH hb
   obtain ⟨y, hy, hind⟩ := ind d a (min ε ε') (lt_min hε hε')
   have hBallSubsetBallIdentity := hNeInProof y (ball_subset_ball (min_le_left _ _) hy)
   have hyb : mvPolynomialEqLam r y I ∈ ball (mvPolynomialEqLam r a I) ε' := by
@@ -517,8 +517,8 @@ theorem submoduleInProof_182 : SequenceOfBlowupsCondition.NumberFieldIsCMConditi
     exact (((E2 _ (hH _ h₀)).2.2.2 _ (hH _ (hS.intermediateFieldAlgebraicNumbers γ hγ _ hq))).2 _ (by linarith) e5).2.1 _ hk3
   choose β γ hγ hβ hWeightNotMem hNotMemEraseIdentity using h1
   have h2 := fun i => (hbrImpl _ (hβ i)).2
-  choose mapsToIdentity T hT hp0 hpX hper using h2
-  have hM := fun i j => prodEqOne g (mapsToIdentity i) (fun u => symSubmatrix j (β i u).1) (ρ j ⟨T i, hT i⟩)
+  choose argumentInProof_484 T hT hp0 hpX hper using h2
+  have hM := fun i j => prodEqOne g (argumentInProof_484 i) (fun u => symSubmatrix j (β i u).1) (ρ j ⟨T i, hT i⟩)
     ((han j Set.univ).comp (analyticOnNhdGt_2 (hβ i).1) (Set.mapsTo_univ _ _)) (fun u hu => hm _ ((hβ i).2 u hu) j) (hp0 i)
     (hF.four j _) fun u hu => by
       rw [hper i u hu]
@@ -530,7 +530,7 @@ theorem submoduleInProof_182 : SequenceOfBlowupsCondition.NumberFieldIsCMConditi
   have hok' : (a₀.map (symSubmatrix false)).subalgebraSubring :=
     (((ch _ 0 a₀ hok).1 a₀ ⟨fun _ => a₀, rfl, rfl, fun _ h => absurd h (Nat.not_lt_zero _)⟩).2.2 g _ (han false _)
       (hpr false)).1
-  refine ⟨r, y, T₀.card, β, mapsToIdentity, fun i => ⟨T i, hT i⟩, _, a₀.map (symSubmatrix false), fun j => sym (symSubmatrix j (a₀.β 0)),
+  refine ⟨r, y, T₀.card, β, argumentInProof_484, fun i => ⟨T i, hT i⟩, _, a₀.map (symSubmatrix false), fun j => sym (symSubmatrix j (a₀.β 0)),
     ⟨hind, hr, hBallSubsetBallIdentity, hT₀, hβ, fun β' hβ' => ?_, hFieldTermLeMul, fun i => ⟨hp0 i, hpX i, hper i⟩,
       fun i j => ⟨(hM i j).1, (hM i j).2.1⟩, fun i j => (hM i j).2.2.1, fun i j => (hM i j).2.2.2.1⟩,
     ⟨by linarith, hF, hgen, ⟨hok', hc0, le_trans (Real.exp_le_exp.2 (by linarith)) hR, ⟨_, h₀, rfl⟩, rfl⟩,
@@ -569,8 +569,8 @@ theorem submoduleInProof_182 : SequenceOfBlowupsCondition.NumberFieldIsCMConditi
   · have hI := (hβ i).2 I iMembership
     have e1 : Eqv (Real.exp V) (sym (symSubmatrix j (a₀.β 0))) (sym (symSubmatrix j (β i I).1)) := hE _ h₀ _ hI _ (hNotMemEraseIdentity i) j
     have hsIImpl : sym (symSubmatrix j (β i I).1) ∈ pNeEval g := hm _ hI j
-    have hp := (powLeExp_11 k (mapsToIdentity i) V hVLeK (by linarith [hpX i])).2
-    have hp1 : (1 : ℝ) ≤ mapsToIdentity i := by exact_mod_cast hp0 i
+    have hp := (powLeExp_11 k (argumentInProof_484 i) V hVLeK (by linarith [hpX i])).2
+    have hp1 : (1 : ℝ) ≤ argumentInProof_484 i := by exact_mod_cast hp0 i
     obtain ⟨f1, -, f2, -⟩ := ((E1Impl _ (hs₀ j)).2.2.2 _ hsIImpl).2 _ hV1 e1
     have hVV : 1 ≤ Real.exp V * Real.exp V := one_le_mul_of_one_le_of_one_le hV1 hV1
     refine ⟨?_, fun b hb => ?_⟩
@@ -580,7 +580,7 @@ theorem submoduleInProof_182 : SequenceOfBlowupsCondition.NumberFieldIsCMConditi
         (Real.exp_pos V).le e3Impl
       exact (((E1Impl _ (hs₀ j)).2.2.2 _ (hsa _ (hm _ h₀ j) _)).2 _ (one_le_mul_of_one_le_of_one_le hVV hV1) e4).2.1 _ hVW
     · have e2 := (((E1Impl _ hsIImpl).2.2.2 _ hb.1).2 _ (by linarith) ((hM i j).2.2.2.2.2 b hb)).2.1 _
-        (le_trans (by nlinarith [sq_nonneg ((mapsToIdentity i : ℝ) - 2)]) hp)
+        (le_trans (by nlinarith [sq_nonneg ((argumentInProof_484 i : ℝ) - 2)]) hp)
       exact (((E1Impl _ (hs₀ j)).2.2.2 _ hb.1).2 _ hVV (f2 _ _ (Real.exp_pos V).le e2)).2.1 _ hExpEqBy_25
 end SiegelModularVarieties.GaloisOrbitLemmas
 end

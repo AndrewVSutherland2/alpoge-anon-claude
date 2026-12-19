@@ -78,7 +78,7 @@ theorem logLeAdd_2 {ι : Type} [Fintype ι] (D : MvPolynomial ι ℤ)
   have honeImpl : (1 : ℝ) ≤ (s + 1) ^ s := one_le_pow₀ (by linarith)
   have hpowImpl : 1 + (s + 1 : ℝ) ^ s * s ≤ (s + 1 : ℝ) ^ (s + 1) := by
     rw [pow_succ]; nlinarith
-  have differentiableOnEqExp : Real.log (s + 1 : ℝ) ≤ s := by
+  have argumentInProof_397 : Real.log (s + 1 : ℝ) ≤ s := by
     have := Real.log_le_sub_one_of_pos (show (0 : ℝ) < s + 1 by positivity)
     linarith
   have hRangeEqSumNonneg : 0 ≤ ∑ m ∈ D.support, |((D.coeff m : ℤ) : ℝ)| :=
@@ -192,9 +192,9 @@ theorem subfieldNeZero_4 {𝒞 : Cone} {g e b : ℕ} {p₀ : ℕ → ℕ}
 
 theorem arithmeticAbelianHeights_116 {𝒞 : Cone} {s s' : ℕ} (h : 𝒞.CardEqnCondition s) (hs : s ≤ s') :
     𝒞.CardEqnCondition s' := by
-  obtain ⟨rangeEqTop, q, h1, h2, h3, h4, h5, h6Impl, h7, h8Impl, h9Impl, h10Impl, h11Impl, h12, h13⟩ := h
+  obtain ⟨argumentInProof_499, q, h1, h2, h3, h4, h5, h6Impl, h7, h8Impl, h9Impl, h10Impl, h11Impl, h12, h13⟩ := h
   have hz : (s : ℤ) ≤ s' := by exact_mod_cast hs
-  refine ⟨rangeEqTop, q, h1, h2.trans hs,
+  refine ⟨argumentInProof_499, q, h1, h2.trans hs,
     fun G hG => ⟨(h3 G hG).1.trans hs, fun a => ((h3 G hG).2 a).trans hz⟩,
     fun y => ⟨(h4 y).1, (h4 y).2.1, (h4 y).2.2.1.trans hs,
       fun k => ⟨((h4 y).2.2.2 k).1.trans hs, fun a => (((h4 y).2.2.2 k).2 a).trans hz⟩⟩,

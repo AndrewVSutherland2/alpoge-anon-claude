@@ -8,7 +8,7 @@ noncomputable section
 namespace MixedSiegelBounds.C.GroundNumberFieldCondition_5
 open SiegelModularVarieties SiegelOptimalBounds SiegelOptimalBounds.P SiegelOptimalBounds.DeprecatedContDiffTheory Matrix Complex Filter Topology Finset
 open SiegelModularVarieties.SequenceOfBlowupsCondition (submoduleInProof_9 matrixInProof_34 sym isTranscendenceBasisEqTrdeg submoduleInProof_11)
-open OptimalSubvarieties (detEqUniv rankLeMinpoly zzImpl elimAddCases)
+open OptimalSubvarieties (upperLeftSiegelDomain rankLeMinpoly zzImpl elimAddCases)
 open MaxSynthPendingDepthDifferentiableTheory (submoduleInProof_4 subringInProof_5 SubringPullCondition_3)
 variable {g r : ℕ}
 
@@ -121,7 +121,7 @@ theorem submoduleExtIdentity {w : submoduleExt I} (h : ContDiffSubmoduleExtCondi
 theorem topEqLam {M R : ℕ} (valuationLtOne : SiegelOptimalBounds.ValuationCondition (g + 1) M b) (hb : b ≤ R) (hr : g + r ≤ R) {n o : ℕ}
     (hn : n ≤ (g + 1) ^ 2 * M ^ (2 * g) + 2) (ho : o ≤ r * r) : 2 * (6 * (g + 2) ^ 2) < M ∧ 9 * (R * R) ≤ E 4 R ∧
       (o + 1) * (M ^ (g + g) * ((g + 1) * (g + 1)) + M ^ (g + g) * ((g + 1) * (g + 1)) + n) + (o + 1) ≤ E 4 R := by
-  have hR : ContainsSpecialLinearImpl R := valuationLtOne.factorialBound.mono hb
+  have hR : IsLarge R := valuationLtOne.factorialBound.mono hb
   have h1 : g + 2 < 2 ^ (g + 2) := Nat.lt_two_pow_self
   have h2 : 2 ^ (4 + (g + 2) * 2) ≤ iteratedTower 2 (g + 1 + 8) := Nat.pow_le_pow_right two_pos (by
     show _ ≤ 2 ^ (g + 2 + 7); rw [pow_add 2 (g + 2)]; omega)
@@ -132,10 +132,10 @@ theorem topEqLam {M R : ℕ} (valuationLtOne : SiegelOptimalBounds.ValuationCond
   have a : ∀ j, Le j R R := fun _ => Le.subInProof_2 le_rfl
   have g1 : Le 0 R (g + 1) := Le.subInProof_2 (valuationLtOne.subalgebraBound_2.trans hb)
   have r1 : Le 0 R r := Le.subInProof_2 (by omega)
-  have oneMemPow : Le 2 R (o + 1) := Le.add ((r1.mul r1).lamInProof_2 ho) Le.ackBound
+  have oneMemPow : Le 2 R (o + 1) := Le.add ((r1.mul r1).lamInProof_2 ho) Le.of_le_65536
   have m1 : Le 2 R (M ^ (g + g) * ((g + 1) * (g + 1))) := (Le.subInProof_2 (two_mul g ▸ m)).mul (g1.mul g1)
-  have n1 : Le 4 R n := (Le.add (Le.mul (Le.pow g1 Le.ackBound) (Le.subInProof_2 m)) Le.ackBound : Le 4 R ((g + 1) ^ 2 * M ^ (2 * g) + 2)).lamInProof_2 hn
-  exact ⟨by omega, up (integralBoundEqMin hR (Le.mul Le.ackBound ((a 0).mul (a 0)) : Le 2 R (9 * (R * R))).mono),
+  have n1 : Le 4 R n := (Le.add (Le.mul (Le.pow g1 Le.of_le_65536) (Le.subInProof_2 m)) Le.of_le_65536 : Le 4 R ((g + 1) ^ 2 * M ^ (2 * g) + 2)).lamInProof_2 hn
+  exact ⟨by omega, up (integralBoundEqMin hR (Le.mul Le.of_le_65536 ((a 0).mul (a 0)) : Le 2 R (9 * (R * R))).mono),
     up (integralBoundEqMin hR (((oneMemPow.mono (k := 5)).mul (((m1.add m1).mono (k := 4)).add n1)).add (oneMemPow.mono (k := 6))).mono)⟩
 
 theorem differentiableAtGt_10 (schemeSetting : ExpSymExpCondition) (mvPolynomialSubring : SubmoduleNonnegativeCondition) {M : ℕ} (hM : submoduleInProof_23 g M) (d : subringInProof_17 g M) {v : submoduleInProof_9 g} (hvImpl : v ∈ mvPowerSeries g) :
@@ -149,7 +149,7 @@ theorem rangeExactsLim (schemeSetting : ExpSymExpCondition) (elimEqMonomial : In
   classical
   have hM1 : submoduleInProof_23 (g + 1) M := ⟨valuationLtOne.low, dvd_trans ⟨16, rfl⟩ valuationLtOne.dvd⟩
   have hM : submoduleInProof_23 g M := ⟨(succPowLePowRightLe 3 (by omega)).trans valuationLtOne.low, hM1.2⟩
-  obtain ⟨Λ, _, _, L, T, t1, t2, t3Impl, univPiFinset, ltOfLeOfNeSubAddCancel, powBoundInProof_10, submoduleIffSubalgebra⟩ := schemeSettingLim.2 _ M b valuationLtOne
+  obtain ⟨Λ, _, _, L, T, t1, t2, t3Impl, univPiFinset, argumentInProof_482, powBoundInProof_10, submoduleIffSubalgebra⟩ := schemeSettingLim.2 _ M b valuationLtOne
   obtain ⟨I, _, _, Y, y1Impl, y2, hRLeY, maxInProof, ofRealInv, hAddEqCastAdd⟩ := ch g r
   obtain ⟨ν, _, den, j1Impl, j2Impl, hValuationSubringGtPowerSeries⟩ := rangeExacts g M hM
   have cs : ∀ n, Fintype.card (matrixInProof_34 n) ≤ n * n := fun n => by
@@ -158,7 +158,7 @@ theorem rangeExactsLim (schemeSetting : ExpSymExpCondition) (elimEqMonomial : In
   have intermediateFieldFrame : 65536 ≤ R := valuationLtOne.factorialBound.mono hb
   have matrixGeneralLinearGroup_2 : g + 1 ≤ R := valuationLtOne.subalgebraBound_2.trans hb
   have CoreConditionGeneralPosition : M ≤ R := valuationLtOne.le.1.trans hb
-  have dEqAdd : 65536 * R ≤ R * R := Nat.mul_le_mul_right R intermediateFieldFrame
+  have argumentInProof_457 : 65536 * R ≤ R * R := Nat.mul_le_mul_right R intermediateFieldFrame
   have e3Impl : E 3 b ≤ E 4 R := up (stepIffWIdentityLe 3 hb)
   have e4 : E 4 b ≤ E 4 R := stepIffWIdentityLe 4 hb
   have e8 : E 4 R ≤ E 8 R := monotoneNatOfLeSuccXBoundLe (by norm_num) R
@@ -220,7 +220,7 @@ theorem rangeExactsLim (schemeSetting : ExpSymExpCondition) (elimEqMonomial : In
       have hl : h p.1 ≤ -Real.log p.2 / Real.pi := p1.le.trans ((le_div_iff₀ Real.pi_pos).2
         (le_neg.1 ((Real.log_le_iff_le_exp p0).2 p2.le)))
       rw [hh] at hl
-      refine ⟨ltOfLeOfNeSubAddCancel _ (symInProof mvPolynomialEqT (ofRealInv _) k hK hl), fun a => Eq.trans ?_ ((hΦ a _ _ _).2 _ (hs _ k _ hl))⟩
+      refine ⟨argumentInProof_482 _ (symInProof mvPolynomialEqT (ofRealInv _) k hK hl), fun a => Eq.trans ?_ ((hΦ a _ _ _).2 _ (hs _ k _ hl))⟩
       rw [mul_div_cancel₀ _ Real.pi_ne_zero, neg_neg, Real.exp_log p0]) a1
   obtain ⟨L₂, c1, c2, c3Impl, ofNatCond⟩ := (casesOnInProof_4 I (submoduleInProof_190 I) B 0 0 0).2.2.2.2 (Option (matrixInProof_34 r) × ((subringInProof_17 g M ⊕ subringInProof_17 g M) ⊕ ν) ⊕ Option (matrixInProof_34 r))
     (Sum.elim (fun a x => Sum.elim (prodEqMul M) (fun a p => (den a p)⁻¹) a.2

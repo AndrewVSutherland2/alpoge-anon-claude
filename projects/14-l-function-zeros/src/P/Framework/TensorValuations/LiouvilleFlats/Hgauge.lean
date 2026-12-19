@@ -13,8 +13,8 @@ open GridTensorNetworks
 namespace IntegralPushTheory
 
 def PolynomialTargetCondition (ε : ℝ) (m q : ℕ) : Prop := ∀ (h k : ℕ), 0 < h →
-  ∀ (Q : Type) [Fintype Q] [DecidableEq Q] (L : Fin 3 → (weierstrassCurveSubmodule → Q) → ℚ) (τ : GeneratorsCondition (2 * m * h) k)
-    (μ : LamDenseIsDenseLamData (2 * m * h) → ℕ), (∀ s, μ s ≤ τ s 0) → ∀ (F : TensorValuation (TendstoFinsetSumCondition m)) (σ : ℝ), DistBoundDistCondition F.d →
+  ∀ (Q : Type) [Fintype Q] [DecidableEq Q] (L : Fin 3 → (CellLeg → Q) → ℚ) (τ : GeneratorsCondition (2 * m * h) k)
+    (μ : GridCell (2 * m * h) → ℕ), (∀ s, μ s ≤ τ s 0) → ∀ (F : TensorValuation (TendstoFinsetSumCondition m)) (σ : ℝ), DistBoundDistCondition F.d →
     (∀ α, F.val (labelledTensor (L 0) (target α)) ≤ σ) →
     F.val (labelledTensor (elimEqMatrix L τ) fun e => elimCenterInvariant (existsTop e)) +
         h * k * q * Real.log (Fintype.card Q) * distBound_61 F.d ≤
@@ -23,11 +23,11 @@ def PolynomialTargetCondition (ε : ℝ) (m q : ℕ) : Prop := ∀ (h k : ℕ), 
         4 * ∑ s, Real.log (k.choose (μ s))) / (2 * m * h : ℕ) +
       (ε * k * (2 * m * h : ℕ) + h * k * q * (8 * √2)) * Real.log (Fintype.card Q)
 
-abbrev generatorsCondition (g k : ℕ) := {p : GeneratorsCondition g k × (LamDenseIsDenseLamData g → Fin (k + 1)) // ∀ s, (p.2 s : ℕ) ≤ p.1 s 0}
+abbrev generatorsCondition (g k : ℕ) := {p : GeneratorsCondition g k × (GridCell g → Fin (k + 1)) // ∀ s, (p.2 s : ℕ) ≤ p.1 s 0}
 
 def rangeIffComap {g k : ℕ} (p : generatorsCondition g k) : ℕ := ∑ s, (p.1.2 s : ℕ)
 
-theorem cardEqPow_8 (g : ℕ) : Fintype.card (LamDenseIsDenseLamData g) = g ^ 2 := by
+theorem cardEqPow_8 (g : ℕ) : Fintype.card (GridCell g) = g ^ 2 := by
   simp
 
 theorem powBoundInProof_848 {g k : ℕ} (p : generatorsCondition g k) : rangeIffComap p ≤ k * g ^ 2 := by
@@ -36,8 +36,8 @@ theorem powBoundInProof_848 {g k : ℕ} (p : generatorsCondition g k) : rangeIff
 
 variable {Q : Type} [Fintype Q] [DecidableEq Q] {m h k q : ℕ} {ε : ℝ}
 
-def pushExistsTop (q : ℕ) (B : (mvPolynomialMatrix (2 * m * h) → Fin k → Q) → ℚ) :
-    (TendstoFinsetSumCondition m → (mvPolynomialMatrix (2 * m * h) → Fin k → Q) × (Bool → Fin (h * k * q) → Q)) → ℚ :=
+def pushExistsTop (q : ℕ) (B : (BoundaryEdge (2 * m * h) → Fin k → Q) → ℚ) :
+    (TendstoFinsetSumCondition m → (BoundaryEdge (2 * m * h) → Fin k → Q) × (Bool → Fin (h * k * q) → Q)) → ℚ :=
   tensorKroneckerProduct (push (fun e => elimCenterInvariant (existsTop e)) B) (wittVector_3 m (Fin (h * k * q) → Q))
 
 noncomputable def hgaugeInProof (ε : ℝ) (q : ℕ) (p : generatorsCondition (2 * m * h) k) : ℝ :=
@@ -48,7 +48,7 @@ theorem valueNonneg_125 (hε : 0 ≤ ε) (p : generatorsCondition (2 * m * h) k)
   have : (rangeIffComap p : ℝ) ≤ k * ((2 * m * h : ℕ) : ℝ) ^ 2 := by exact_mod_cast powBoundInProof_848 p
   exact add_nonneg (div_nonneg (by nlinarith) (Nat.cast_nonneg _)) (by positivity)
 
-theorem polynomialBound_26 [Nonempty Q] (F : TensorValuation (TendstoFinsetSumCondition m)) (B : (mvPolynomialMatrix (2 * m * h) → Fin k → Q) → ℚ) :
+theorem polynomialBound_26 [Nonempty Q] (F : TensorValuation (TendstoFinsetSumCondition m)) (B : (BoundaryEdge (2 * m * h) → Fin k → Q) → ℚ) :
     F.val (labelledTensor (pushExistsTop q B) id) ≤
       F.val (labelledTensor B fun e => elimCenterInvariant (existsTop e)) +
         h * k * q * Real.log (Fintype.card Q) * distBound_61 F.d := by
@@ -58,7 +58,7 @@ theorem polynomialBound_26 [Nonempty Q] (F : TensorValuation (TendstoFinsetSumCo
   push_cast
   ring
 
-theorem logBound_461 {g : ℕ} (μ : LamDenseIsDenseLamData g → ℕ) (hμ : ∀ s, μ s ≤ k) :
+theorem logBound_461 {g : ℕ} (μ : GridCell g → ℕ) (hμ : ∀ s, μ s ≤ k) :
     ∑ s, Real.log (k.choose (μ s)) ≤ g ^ 2 * (k * Real.log 2) := by
   refine (sum_le_card_nsmul _ _ (k * Real.log 2) fun s _ => ?_).trans (by simp)
   rw [← Real.log_pow]
@@ -66,7 +66,7 @@ theorem logBound_461 {g : ℕ} (μ : LamDenseIsDenseLamData g → ℕ) (hμ : �
     (by exact_mod_cast Nat.choose_le_two_pow k (μ s))
 
 theorem polynomialLeLog_7 [Nonempty Q] (hb : PolynomialTargetCondition ε m q) (hm : 0 < m) (hh : 0 < h)
-    (hu : Real.log 2 ≤ ε * Real.log (Fintype.card Q)) (L : Fin 3 → (weierstrassCurveSubmodule → Q) → ℚ)
+    (hu : Real.log 2 ≤ ε * Real.log (Fintype.card Q)) (L : Fin 3 → (CellLeg → Q) → ℚ)
     (p : generatorsCondition (2 * m * h) k) (F : TensorValuation (TendstoFinsetSumCondition m)) (σ : ℝ) (hF : DistBoundDistCondition F.d)
     (hσ : ∀ α, F.val (labelledTensor (L 0) (target α)) ≤ σ) :
     F.val (labelledTensor (pushExistsTop q (elimEqMatrix L p.1.1)) id) ≤
@@ -85,8 +85,8 @@ theorem polynomialLeLog_7 [Nonempty Q] (hb : PolynomialTargetCondition ε m q) (
   linear_combination hd + hb' + h4
 
 theorem logBound_92 [Nonempty Q] (hb : PolynomialTargetCondition ε m q) (hm : 0 < m) (hh : 0 < h) (hε : 0 ≤ ε)
-    (hu : Real.log 2 ≤ ε * Real.log (Fintype.card Q)) (L : Fin 3 → (weierstrassCurveSubmodule → Q) → ℚ)
-    {D : (weierstrassCurveSubmodule → Q) → ℚ} (hD : ∀ (F : TensorValuation (TendstoFinsetSumCondition m)) y, F.val (labelledTensor (L 0) y) ≤ F.val (labelledTensor D y))
+    (hu : Real.log 2 ≤ ε * Real.log (Fintype.card Q)) (L : Fin 3 → (CellLeg → Q) → ℚ)
+    {D : (CellLeg → Q) → ℚ} (hD : ∀ (F : TensorValuation (TendstoFinsetSumCondition m)) y, F.val (labelledTensor (L 0) y) ≤ F.val (labelledTensor D y))
     (p : generatorsCondition (2 * m * h) k)
     (F : TensorValuation (TendstoFinsetSumCondition m)) :
     F.val (labelledTensor (pushExistsTop q (elimEqMatrix L p.1.1)) id) ≤

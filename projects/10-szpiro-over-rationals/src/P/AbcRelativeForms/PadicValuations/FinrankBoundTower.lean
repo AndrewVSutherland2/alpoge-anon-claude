@@ -34,8 +34,8 @@ def arithmeticInProof_20 : ℕ → ℕ :=
   arithmeticSubmoduleMatrix_27 (fieldExchange (FinrankBotMulRelfinrankEqSelfTheory.rangeInProof_45 arithmeticSubmoduleMatrix_34) SumImageSumLeSumOfSubsetOfNonnegTheory.hcolsInProof
     MinpolyDivEqOfIsIntegrallyClosedTheory.factorialInProof_10)
 
-def finrankBoundTower (zilberPinkHeightsIdentity : ℕ → ℕ) (finrankBound_3 : ℕ → ℕ → ℕ) (d n : ℕ) : ℕ :=
-  finrankBound_6 (towerInProof_5 PrimeCharPCondition.arithmeticSubmoduleMatrix_3 NumberFieldLogHeightCondition_5.mulHeightInProof arithmeticInProof_20 fun b => zilberPinkHeightsIdentity (submoduleExtInl b))
+def finrankBoundTower (argumentInProof_168 : ℕ → ℕ) (finrankBound_3 : ℕ → ℕ → ℕ) (d n : ℕ) : ℕ :=
+  finrankBound_6 (towerInProof_5 PrimeCharPCondition.arithmeticSubmoduleMatrix_3 NumberFieldLogHeightCondition_5.mulHeightInProof arithmeticInProof_20 fun b => argumentInProof_168 (submoduleExtInl b))
     (fun b m => 2 * finrankBoundSize submoduleExtInl finrankBound_3 b m) d n
 
 theorem infinitePlaceMult_5 : NumberFieldIsGaloisCondition_2 :=
@@ -57,8 +57,8 @@ theorem aevalIdentitySize : HermiteCondition SumImageSumLeSumOfSubsetOfNonnegThe
   obtain ⟨P, hPs, hMulIdentity_36, hn, hj⟩ := SumImageSumLeSumOfSubsetOfNonnegTheory.aevalIdentity_205 mvPolynomialInductionOn_4 𝒟.D v j h₁ h₂ hX P₀ hP₀ hs hPv
   exact ⟨P, SumImageSumLeSumOfSubsetOfNonnegTheory.sizeInProof_2 hX hPs (hG b), hMulIdentity_36, hn, hj⟩
 
-theorem abcStatementSharpInequalityAt_3 {zilberPinkHeightsIdentity : ℕ → ℕ} {finrankBound_3 : ℕ → ℕ → ℕ} (hV : ModelCardCondition zilberPinkHeightsIdentity finrankBound_3) (d n : ℕ) :
-    AbcStatement.SharpInequalityAt d (1 / (n + 1)) (finrankBoundTower zilberPinkHeightsIdentity finrankBound_3 d n) :=
+theorem abcStatementSharpInequalityAt_3 {argumentInProof_168 : ℕ → ℕ} {finrankBound_3 : ℕ → ℕ → ℕ} (hV : ModelCardCondition argumentInProof_168 finrankBound_3) (d n : ℕ) :
+    AbcStatement.SharpInequalityAt d (1 / (n + 1)) (finrankBoundTower argumentInProof_168 finrankBound_3 d n) :=
   abcStatementGtFinrankBound hV natDegreeInProof_26 (fun _ hG => NumberFieldLogHeightCondition_5.equivFinOfCardEqAlgHom basisFinBasisOfFinrankEq hG)
     (fieldExchangeField rangeInProof_115 aevalIdentitySize
       (MinpolyDivEqOfIsIntegrallyClosedTheory.haveIFiniteDimensional_3 finrankBoundFinrankNonneg aevalDerivation_3 aevalDerivation_2 fun _ => le_rfl))

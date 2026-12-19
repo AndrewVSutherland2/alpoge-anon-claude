@@ -63,7 +63,7 @@ theorem totalDegreeIffFinrank {V W : Type} [AddCommGroup V] [Module ℂ V] [AddC
 end
 
 def MvPolynomialTotalDegreeCondition_2 (ι : Type) (δ : ℕ) (U : Submodule ℂ (matrixSymplecticGroup (g + r) ℂ)) : Prop := ∃ 𝒬 : Set (MvPolynomial (ι ⊕ AlgebraicNumbersCondition (g + r)) ℂ),
-  (∀ P ∈ 𝒬, P.totalDegree ≤ δ) ∧ ∀ d, ∀ T ∈ detEqUniv g r, (∀ P ∈ 𝒬, eval (Sum.elim d (padicIntIffValuation T)) P = 0) ↔ grImpl T ∈ U
+  (∀ P ∈ 𝒬, P.totalDegree ≤ δ) ∧ ∀ d, ∀ T ∈ upperLeftSiegelDomain g r, (∀ P ∈ 𝒬, eval (Sum.elim d (padicIntIffValuation T)) P = 0) ↔ grImpl T ∈ U
 
 theorem integralBound_16 (l : submoduleFrame) (ι : Type) {𝔥 : Lie (g + r)} {y : Pt (g + r)} (a : IntegralIdentityLogCondition 𝔥 y) :
     MvPolynomialTotalDegreeCondition_2 ι ((4 * ((g + r) * (g + r)) + 1) * 2) (integralBound 𝔥) := by

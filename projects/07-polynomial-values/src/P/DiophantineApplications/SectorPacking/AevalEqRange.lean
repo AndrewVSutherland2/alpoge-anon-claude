@@ -213,7 +213,7 @@ theorem subLeSector (n : ℕ) : ∀ s t : ℝ, 0 < t - s → t - s ≤ n + 1 →
 end SinNegOfNegOfNegPiLtSinSubTwoPiTheory
 
 open SinNegOfNegOfNegPiLtSinSubTwoPiTheory in
-theorem aevalEqRange : CutOutInWeightImpl := by
+theorem aevalEqRange : SectorDecomposition := by
   intro s t hst
   obtain ⟨n, hn⟩ := exists_nat_ge (t - s)
   exact subLeSector n s t (by linarith) (by linarith)

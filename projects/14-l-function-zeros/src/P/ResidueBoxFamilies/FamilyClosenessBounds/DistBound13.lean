@@ -117,11 +117,11 @@ theorem distBound_186 (hagImpl : ∀ m μ, a m μ ≤ g m μ) (hQ : (q : ℝ) * 
     matrixEqZero_3 hVBImpl (matrixCondition_4 w.A.prod (eInProof_4.mean V hV)) (eInProof_4.fix V hV) (CoprimeSupportSupMatrixToEData.fix B hB)
   have hn1 := abs_le.mp (PairMemDomUpperData.AtTopMeasureCondition.rangeIoiLeMul w eInProof_4 hV)
   have hn2 := abs_le.mp (PairMemDomUpperData.AtTopMeasureCondition.rangeIoiLeMul w lab_2 hS)
-  have differentiableOnEqExp : Real.log Q ≤ sc.T / 2 := hLogLePow_11.trans (RpowAddOnePowRpowInvNatCastTheory.powBoundInProof_996 sc hT)
+  have argumentInProof_397 : Real.log Q ≤ sc.T / 2 := hLogLePow_11.trans (RpowAddOnePowRpowInvNatCastTheory.powBoundInProof_996 sc hT)
   have hsh : mvPolynomialPolynomial_2 B (lieLeNorm X) = S := by
     funext o
     simp [mvPolynomialPolynomial_2, lieLeNorm, hSdef]
-  have hc := ζ.cell Q hQ differentiableOnEqExp lab_2 B X hBX
+  have hc := ζ.cell Q hQ argumentInProof_397 lab_2 B X hBX
   rw [hsh] at hc
   have hIsPrimitiveRootIdentity : IsPolarToInvariants (ζ.Y X) := matrixCondition_4 w.A.prod (ζ.mean X hX)
   have hprodImpl := (distIdentity_2 (Z := X) (Z' := B) hXB hIsPrimitiveRootIdentity (x' := 0) (fun p _ => by simp)

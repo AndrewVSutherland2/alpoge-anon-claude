@@ -1,11 +1,11 @@
 import P.SiegelThetaBounds.MonodromyBounds.Nonnegative
-import P.SiegelThetaBounds.MonodromyBounds.RowCoordinates
+import P.SiegelThetaBounds.MonodromyBounds.UncurryLinearMap
 
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.MonodromyBounds.Ab
 open PureShimuraBounds.H PureShimuraBounds.H.G
-open PureShimuraBounds.K (Sc mulIdentity subgroupEquivEval)
+open PureShimuraBounds.K (Sc mulIdentity le_seq_of_le)
 variable {s : Sc} {D : Dt} {c c₁ c₂ i j : ℕ}
 open Matrix Complex PureShimura.L PureShimura.Dt Filter
 open PureShimura.N.AddEqOfEqSubTransposePowTheory (submonoidInProof_3 ElimSubmonoidCondition evalEqFderivGt expIdentity idealSpanIdentity_2 idealSpanIdentity mulIdentity_168 idealSpanEqMul mulEqX idealSpanIdentity_9)
@@ -17,14 +17,14 @@ variable {X : Type} {w : X → ℝ → Prop} {m : X → ℝ} (z : Z s D)
 include z
 theorem nonnegativePowTwoGt {ξ : X → MatrixMvPolynomialCondition D.n ℂ} (h : MvPolynomialSubmatrixIdentity s w 1 3 fun x => ad D.L ℂ (ξ x)) :
     (MvPolynomialSubmatrixIdentity s w 1 6 fun x => D.e2 (ξ x)) ∧ MvPolynomialSubmatrixIdentity s w 1 8 fun x => prodMemF (D.e2 (ξ x)) :=
-  have := z.nonnegativeInProof
+  have := z.n_le
   have : MvPolynomialSubmatrixIdentity s w 1 6 fun x => D.e2 (ξ x) := by
     simp only [Dt.e2, pow_two]
     exact (MvPolynomialSubmatrixIdentity.ackMembership.add h).add ((h.submatrixIdentity h).smul (2 : ℂ)⁻¹)
   ⟨this, ((MvPolynomialSubmatrixIdentity.const z.toSubringInProof.2).submatrixIdentity this.algebraicIndependentEqZero).submatrixIdentity (.const z.toSubringInProof.1)⟩
 theorem nonnegativeComapIdentityGt {y : X → MatrixMvPolynomialCondition D.n ℝ} (h : ∀ x B, w x B → ‖y x‖ ≤ s.R ∨ ‖y x‖ ≤ B) :
     (MvPolynomialSubmatrixIdentity s w 1 6 fun x => D.pm (y x)) ∧ MvPolynomialSubmatrixIdentity s w 1 6 fun x => D.natDegreeNeEval_2 (y x) := by
-  have := z.nonnegativeInProof
+  have := z.n_le
   have e : ∀ y : MatrixMvPolynomialCondition D.n ℝ, ‖comapIdentity y‖ ≤ ‖y‖ := fun y => (pi_norm_le_iff_of_nonneg (norm_nonneg _)).2 fun i =>
     (norm_real _).trans_le (norm_le_pi_norm _ i)
   have h : MvPolynomialSubmatrixIdentity s w 1 3 fun x => D.ofRealIdentity_2 (y x) := .countableLeIntermediateField z fun x B _ p => (h x B p).imp (e _).trans (e _).trans
@@ -34,13 +34,13 @@ theorem nonnegativeComapIdentityGt {y : X → MatrixMvPolynomialCondition D.n �
   exact ⟨a, c⟩
 theorem addGt_126 {y : X → MatrixMvPolynomialCondition D.n ℝ} (h : ∀ x B, w x B → ‖y x‖ ≤ s.R ∨ ‖y x‖ ≤ B) {v : X → FlipCondition D.n ℂ} (k : MvPolynomialSubmatrixIdentity s w m i v) (b : Bool) :
     MvPolynomialSubmatrixIdentity s w m (i + 9) fun x => detEqFromCols (y x) (v x) b := by
-  have := z.nonnegativeInProof
+  have := z.n_le
   obtain ⟨a, c⟩ := nonnegativeComapIdentityGt z h
   cases b
   exacts [((a.submatrixIdentity k).r (MvPolynomialSubmatrixIdentity.ackMembership.intermediateFieldGt a)).up _, (((MvPolynomialSubmatrixIdentity.ackMembership.intermediateFieldGt c).submatrixIdentity k).r c).up _]
 end
 theorem coefficientNormPolynomialCondition (ch : N.EqvSymCondition) (auImpl : N.SubfieldCountableCondition) (zzImpl : Z s D) : mulIdentityMatrix D (s.mvPolynomialInProof_3 25) := by
-  have := zzImpl.nonnegativeInProof
+  have := zzImpl.n_le
   have y0Impl : D.y₀ ∈ D.X := mem_connectedComponentIn D.mem
   obtain ⟨a1, a2⟩ := nonnegativePowTwoGt zzImpl (MvPolynomialSubmatrixIdentity.countableLeIntermediateField zzImpl (w := fun (p : MatrixMvPolynomialCondition D.n ℝ × FlipCondition D.n ℝ × ℝ) _ => p.1 ∈ D.X ∧ Bd p.2.2 p.2.1)
     fun p B b h => .inl (zzImpl.co _ h.1))
@@ -55,7 +55,7 @@ theorem coefficientNormPolynomialCondition (ch : N.EqvSymCondition) (auImpl : N.
   beta_reduce at k1Impl k2Impl
   intro z
   have g : submonoidInProof_3 (N.EventuallyNhdsIffBallGermTheory.subalgebraInProof_41 _) fun ξ => D.e2 ξ := ElimSubmonoidCondition.e2 fun i => ⟨.X i, fun _ => MvPolynomial.eval_X _⟩
-  have v := ((((submonoidInProof_3.const (isKillingDistinct D.L ℂ)⁻¹).mul g.algebraicIndependentEqZero).mul (submonoidInProof_3.const (isKillingDistinct D.L ℂ))).mul (submonoidInProof_3.const (z.map ofReal))).mul g
+  have v := ((((submonoidInProof_3.const (killingMatrix D.L ℂ)⁻¹).mul g.algebraicIndependentEqZero).mul (submonoidInProof_3.const (killingMatrix D.L ℂ))).mul (submonoidInProof_3.const (z.map ofReal))).mul g
   have p : ∀ b, submonoidInProof_3 (N.EventuallyNhdsIffBallGermTheory.subalgebraInProof_41 _) fun ξ => detEqFromCols D.y₀ (prodMemF (D.e2 ξ) * z.map ofReal * D.e2 ξ) b :=
     Bool.rec (((submonoidInProof_3.const _).mul v).mul (submonoidInProof_3.const _)) (((submonoidInProof_3.const _).mul v).mul (submonoidInProof_3.const _))
   choose Q hQ using p
@@ -73,11 +73,11 @@ theorem coefficientNormPolynomialCondition (ch : N.EqvSymCondition) (auImpl : N.
   rw [mul_sub, sub_mul, ← mul_assoc, ← mul_assoc, mul_assoc _ (prodMemF _), mul_eq_one_comm.1 (differentiableAtGtIntegral u), one_mul, mul_one]
   exact expIdentityMulIdentity y0Impl _
 open Pointwise in
-theorem coefficientNormInProof_11 (lv : F.CanonicalHeightsImpl) [mulIdentity s D.n 0] [mulIdentity s c₁ 9] [mulIdentity s c₂ 9] (hs : subgroupSubalgebra_3 D c₁) (hg : mulIdentityMatrix_3 D.n c₂) : matrixInProof_7 s 25 (mulIdentityMatrix_2 D) := by
+theorem coefficientNormInProof_11 (lv : F.MemCongruenceSubgroupIff) [mulIdentity s D.n 0] [mulIdentity s c₁ 9] [mulIdentity s c₂ 9] (hs : subgroupSubalgebra_3 D c₁) (hg : mulIdentityMatrix_3 D.n c₂) : matrixInProof_7 s 25 (mulIdentityMatrix_2 D) := by
   obtain ⟨e, he⟩ : ∃ e : ℕ, e = c₁ * (c₁ + 1) + 1 := ⟨_, rfl⟩
-  have : mulIdentity s e 12 := ⟨he ▸ subgroupEquivEval s _ _⟩
+  have : mulIdentity s e 12 := ⟨he ▸ le_seq_of_le s _ _⟩
   obtain ⟨c₃, _, h₃⟩ := existsIsUnitFactorial_2 s (2 * (c₁ + 1) * Fintype.card (Fin D.n) ^ 2) (2 * (c₁ + 1) * Fintype.card (Fin D.n) ^ 2) (e * 2 + e * c₂)
-  refine ⟨c₃ + c₁, ⟨subgroupEquivEval s _ _⟩, fun G _ ρ 𝒯 A B F hA hB η v sh hvImpl τ hτ _ h0 hη hw => ?_⟩
+  refine ⟨c₃ + c₁, ⟨le_seq_of_le s _ _⟩, fun G _ ρ 𝒯 A B F hA hB η v sh hvImpl τ hτ _ h0 hη hw => ?_⟩
   have hSubmoduleEqSubmoduleMatrix : submoduleInProof_7 (ρ false) A⁻¹ B := fun a ha => by
     have h := sh a⁻¹ ha
     rw [map_inv, inv_inv] at h
@@ -89,14 +89,14 @@ theorem coefficientNormInProof_11 (lv : F.CanonicalHeightsImpl) [mulIdentity s D
   obtain ⟨sub, hW⟩ := linearIndependentMemSubmodule hWLeD sp
   have s0 : Stab (Dd (τ false) (τ false)) (submonoidClosure (ρ false) (ρ false) A⁻¹ v) := uMembership_2 _ _ (by
     rintro _ ⟨γ, -, rfl⟩
-    exact proveClosedDistanceConstraints_2 lv F st hτ yMemSubmonoidClosure (by rw [h0]; exact zero_mem _) γ)
+    exact conj_mem_of_mem_span lv F st hτ yMemSubmonoidClosure (by rw [h0]; exact zero_mem _) γ)
   have B1Impl : 1 ≤ B := by linarith
   have hBe : (B ^ c₁) ^ (c₁ + 1) ≤ B ^ e := by
     rw [← pow_mul, he]; exact pow_le_pow_right₀ B1Impl (Nat.le_succ _)
   have hK := (hg _ (hB.trans (he ▸ bLePow_2 hB _) : 2 ≤ B ^ e)).1 n
     (fun i a => ((ρ false (w i)).1.1 * v * (ρ false (w i))⁻¹.1.1) a.1 a.2)
     (fun i a => (Int.norm_eq_abs _).symm.trans_le (xLePow (hbdImpl _ _ (hWLeD i)).1 hBe a.1 a.2))
-    (li.map' (rowCoordinates _) (LinearMap.ker_eq_bot'.2 fun z hz => Matrix.ext fun p q => congrFun hz (p, q)))
+    (li.map' (uncurryLinearMap _) (LinearMap.ker_eq_bot'.2 fun z hz => Matrix.ext fun p q => congrFun hz (p, q)))
   have caImpl : Continuous fun t : Bool → MatrixMvPolynomialCondition D.n ℝ => ad D.L ℝ (t false) :=
     (matrixInProof_14 D.L ℝ).continuous_of_finiteDimensional.comp (continuous_apply false)
   have K0 : 0 < 2 * (c₁ + 1) * (B ^ e) ^ c₂ := by positivity

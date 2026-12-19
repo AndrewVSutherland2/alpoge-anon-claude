@@ -17,21 +17,21 @@ noncomputable section
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
 
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 variable {w : PairMemDomUpperData L} {c cF : ℕ} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {realInProof : ℝ} {σ : L ≃ₐ[ℚ] L} {p : valuationSubringInProof L} {κ : Type}
   [Fintype κ] [DecidableEq κ] {K : ValuationSubringLogBoundTEqTEqData w c cF sc g realInProof σ p κ} {ν : Type} [Fintype ν] [DecidableEq ν]
-  {AlgebraicNumbersImpl : ν → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)] {a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} {bindInProof : ℝ} {Λ : w.FamImpl sc ν AlgebraicNumbersImpl a bindInProof}
-  {X : ∀ γ, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ)} {x y : ν} {lo hi : ℝ} {pos : κ → ν} {α₀ : κ} {lo' hi' : ℝ}
-  {I : ValuationSubringAlgebraicNumbersNe_3 K AlgebraicNumbersImpl a bindInProof Λ X x y lo hi pos α₀ lo' hi'} {hLEquiv : L ≃ₐ[ℚ] L} in
+  {argumentInProof_130 : ν → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)] {a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} {bindInProof : ℝ} {Λ : w.FamImpl sc ν argumentInProof_130 a bindInProof}
+  {X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)} {x y : ν} {lo hi : ℝ} {pos : κ → ν} {α₀ : κ} {lo' hi' : ℝ}
+  {I : ValuationSubringAlgebraicNumbersNe_3 K argumentInProof_130 a bindInProof Λ X x y lo hi pos α₀ lo' hi'} {hLEquiv : L ≃ₐ[ℚ] L} in
 theorem ValuationSubringAlgebraicNumbersNe_2.singleIdentity_87 (Bd : ValuationSubringAlgebraicNumbersNe_2 I hLEquiv)
     (existsValuationSubringAlgebraic : ∀ q, 2 * matrixInProof_92 sc g ≤ q →
       (w.res p).ValuationLamCondition Bd.E.cur.D.saturatedFiltration OnePoint.infty q ≤ Bd.E.hyyHy (6 * Bd.E.curInProof * √sc.T)) :
-    ∃ S : NeZeroAlgebraicNumbersResData w sc g c (TopGoodCutEqnData x y) (ExpIdentityAlgebraicNumbersCarrier w AlgebraicNumbersImpl x y) (expIdentity w.D (AlgebraicNumbersImpl y)) (AlgebraicNumbersImpl x) (rowIdealSpan AlgebraicNumbersImpl x y) Bd.C p,
+    ∃ S : NeZeroAlgebraicNumbersResData w sc g c (TopGoodCutEqnData x y) (ExpIdentityAlgebraicNumbersCarrier w argumentInProof_130 x y) (expIdentity w.D (argumentInProof_130 y)) (argumentInProof_130 x) (rowIdealSpan argumentInProof_130 x y) Bd.C p,
       S.D = Bd.D ∧ S.E = Bd.E ∧ S.realInProof = realInProof ∧ S.xs = Bd.singleInProof ∧ S.us = Bd.unitsEqMul_2 ∧ S.u' = Bd.u' := by
   obtain ⟨B, TrdegSubmoduleCondition, matrixInProof_129, hB, hBX, matrixInProof_88, hBindLeMatrix, negY, resTop_2, resTop_3, resMatrix_2, topInProof_13, topInProof_12⟩ := Bd.powIdentity_45
   obtain ⟨-, hLo_2, hXD, hLo, -, hYEqMul, -, -⟩ := Bd.hD
@@ -91,13 +91,13 @@ theorem expIdentityGtX_2 (hH : NeZeroMeasurableConditionCondition L) :
     ∃ c₀ : ℕ, 1000 ≤ c₀ ∧ ∀ c : ℕ, c₀ ≤ c → ∀ cF : ℕ, c ≤ cF →
     ∀ (w : PairMemDomUpperData L) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition) (realInProof : ℝ) (σ : L ≃ₐ[ℚ] L) (p : valuationSubringInProof L) (κ : Type) [Fintype κ]
       [DecidableEq κ] (K : ValuationSubringLogBoundTEqTEqData w c cF sc g realInProof σ p κ),
-    ∀ (ν : Type) [Fintype ν] [DecidableEq ν] (AlgebraicNumbersImpl : ν → ℕ) [∀ γ, NeZero (AlgebraicNumbersImpl γ)]
-      (a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0) (bindInProof : ℝ) (Λ : w.FamImpl sc ν AlgebraicNumbersImpl a bindInProof), bindInProof ≤ (sc.T ^ 5)⁻¹ →
-      ∀ hOSubsetK : K.MeasurableConditionAlgebraic AlgebraicNumbersImpl a, (Fintype.card ν : ℝ) ≤ realInProof ^ 4 →
-    ∀ X : ∀ γ, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ), IsUniformLocal (fun o γ => X γ o) → radius (Λ.mvPolynomialEqAeval X) ^ 2 ≤ realInProof ^ 6 →
+    ∀ (ν : Type) [Fintype ν] [DecidableEq ν] (argumentInProof_130 : ν → ℕ) [∀ γ, NeZero (argumentInProof_130 γ)]
+      (a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0) (bindInProof : ℝ) (Λ : w.FamImpl sc ν argumentInProof_130 a bindInProof), bindInProof ≤ (sc.T ^ 5)⁻¹ →
+      ∀ hOSubsetK : K.MeasurableConditionAlgebraic argumentInProof_130 a, (Fintype.card ν : ℝ) ≤ realInProof ^ 4 →
+    ∀ X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ), IsUniformLocal (fun o γ => X γ o) → radius (Λ.mvPolynomialEqAeval X) ^ 2 ≤ realInProof ^ 6 →
     ∀ (x y : ν) (lo hi : ℝ), x ≠ y → σ ≠ 1 → g.β ≤ lo → lo ≤ hi → hi ≤ g.β * realInProof ^ 2 →
-      K.NumberFieldCloseLogHeightSetupData (AlgebraicNumbersImpl x) → K.NumberFieldCloseLogHeightSetupData (AlgebraicNumbersImpl y) → (AlgebraicNumbersImpl y : ℝ) * K.Γ ≤ AlgebraicNumbersImpl x →
-    ∀ (pos : κ → ν), Function.Injective pos → (∀ α, K.NumberFieldCloseLogHeightSetupData (AlgebraicNumbersImpl (pos α))) → ∀ α₀ : κ, pos α₀ = x →
+      K.NumberFieldCloseLogHeightSetupData (argumentInProof_130 x) → K.NumberFieldCloseLogHeightSetupData (argumentInProof_130 y) → (argumentInProof_130 y : ℝ) * K.Γ ≤ argumentInProof_130 x →
+    ∀ (pos : κ → ν), Function.Injective pos → (∀ α, K.NumberFieldCloseLogHeightSetupData (argumentInProof_130 (pos α))) → ∀ α₀ : κ, pos α₀ = x →
       y ∉ Set.range pos →
     ∀ (lo' hi' : ℝ), (∀ m μ, (icoIndicatorLog g (K.iA α₀) (quantitativeInProof_2 p) m μ : ℝ) ≠ 0 → lo' ≤ μ ∧ μ ≤ hi') →
       InvNonnegCondition (g := g) a x y σ lo hi → hi ≤ Real.exp (-g.η) * lo' → hi' ≤ hi * quantitativeInProof_2 p →
@@ -108,23 +108,23 @@ theorem expIdentityGtX_2 (hH : NeZeroMeasurableConditionCondition L) :
       (S : NeZeroAlgebraicNumbersResData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N naturalInProof_60 C p),
       S.realInProof = realInProof ∧ Fintype.card C = (quantitativeInProof p) ^ logIdealRingHom p ∧
       S.Φ S.D.c₀ = w.resInProof p (Λ.mvPolynomialEqAeval X) ∧
-      S.u S.D.c₀ = w.resInProof p (K.U.rationalPointEqOne (fun α => AlgebraicNumbersImpl (pos α)) (K.inlInrLeSelfPow fun α => hOSubsetK.2 (pos α))
+      S.u S.D.c₀ = w.resInProof p (K.U.rationalPointEqOne (fun α => argumentInProof_130 (pos α)) (K.inlInrLeSelfPow fun α => hOSubsetK.2 (pos α))
         fun α => X (pos α)) ∧
-      w.resInProof p S.u' = w.resInProof p (K.U.rationalPointEqOne (fun α => AlgebraicNumbersImpl (Function.update pos α₀ y α))
+      w.resInProof p S.u' = w.resInProof p (K.U.rationalPointEqOne (fun α => argumentInProof_130 (Function.update pos α₀ y α))
         (K.inlInrLeSelfPow fun α => hOSubsetK.2 _) fun α => X (Function.update pos α₀ y α)) ∧
       S.D.divisorsImage.τ = σ ∧ S.E.divisorsImage.τ = σ ∧ S.D.lo = lo ∧ S.D.hi = hi ∧ S.E.divisorsImage.matrixInProof_19 = lo ∧
       S.E.lo = Real.exp g.η * hi ∧ S.E.hi = hi' := by
   obtain ⟨c₁, hc₁, hC⟩ := existsValuationSubringAlgebraic_5 hH
   obtain ⟨c₂, -, hO⟩ := ValuationSubringAlgebraicNumbersNe_2.existsValuationSubringAlgebraic hH
   refine ⟨max c₁ c₂, le_max_of_le_left hc₁, ?_⟩
-  intro c hc cF hcF w sc g realInProof σ p κ _ _ K ν _ _ AlgebraicNumbersImpl _ a bindInProof Λ hBindLeSubmoduleZMod hOSubsetK hcard X hX hptImpl x y lo hi hxy hσ hlo hLoLeHi_2 hhi
+  intro c hc cF hcF w sc g realInProof σ p κ _ _ K ν _ _ argumentInProof_130 _ a bindInProof Λ hBindLeSubmoduleZMod hOSubsetK hcard X hX hptImpl x y lo hi hxy hσ hlo hLoLeHi_2 hhi
     hSLeStep hSubMembership hQ pos hpos hCardBound_12 α₀ hα₀ hy lo' hi' hIcoInclusion hOne h1 h2 h3
-  have I : ValuationSubringAlgebraicNumbersNe_3 K AlgebraicNumbersImpl a bindInProof Λ X x y lo hi pos α₀ lo' hi' :=
+  have I : ValuationSubringAlgebraicNumbersNe_3 K argumentInProof_130 a bindInProof Λ X x y lo hi pos α₀ lo' hi' :=
     ⟨hBindLeSubmoduleZMod, hOSubsetK, hcard, hX, hptImpl, hxy, hσ, hlo, hLoLeHi_2, hhi, hSLeStep, hSubMembership, hQ, hpos, hCardBound_12, hα₀, hy, hIcoInclusion⟩
   obtain ⟨Bd, hMulEqBy, hAddEqBy_2, hRealBound_6, hLamBoundIdentity⟩ :=
-    hC c (le_of_max_le_left hc) cF hcF w sc g realInProof σ p κ K ν AlgebraicNumbersImpl a bindInProof Λ X x y lo hi pos α₀ lo' hi' I hOne h1 h2 h3
+    hC c (le_of_max_le_left hc) cF hcF w sc g realInProof σ p κ K ν argumentInProof_130 a bindInProof Λ X x y lo hi pos α₀ lo' hi' I hOne h1 h2 h3
   obtain ⟨S, numInProof_5, hSE, hST, hSingleIdentity_20, hSingleIdentity_25, hSingleIdentity_23⟩ := Bd.singleIdentity_87
-    (hO c (le_of_max_le_right hc) cF hcF w sc g realInProof σ p κ K ν AlgebraicNumbersImpl a bindInProof Λ X x y lo hi pos α₀ lo' hi' I _ Bd)
+    (hO c (le_of_max_le_right hc) cF hcF w sc g realInProof σ p κ K ν argumentInProof_130 a bindInProof Λ X x y lo hi pos α₀ lo' hi' I _ Bd)
   refine ⟨_, inferInstance, inferInstance, _, inferInstance, inferInstance, _, inferInstance, inferInstance, _,
     inferInstance, _, inferInstance, Bd.C, inferInstance, inferInstance, S, hST, Bd.hCardEqPow, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
     ?_, ?_, ?_, ⟩
@@ -143,13 +143,13 @@ theorem expIdentityGtX (hH : NeZeroMeasurableConditionCondition L) :
     ∃ c₀ : ℕ, 1000 ≤ c₀ ∧ ∀ c : ℕ, c₀ ≤ c → ∀ cF : ℕ, c ≤ cF →
     ∀ (w : PairMemDomUpperData L) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition) (realInProof : ℝ) (σ : L ≃ₐ[ℚ] L) (p : valuationSubringInProof L) (κ : Type) [Fintype κ]
       [DecidableEq κ] (K : ValuationSubringLogBoundTEqTEqData w c cF sc g realInProof σ p κ),
-    ∀ (ν : Type) [Fintype ν] [DecidableEq ν] (AlgebraicNumbersImpl : ν → ℕ) [∀ γ, NeZero (AlgebraicNumbersImpl γ)]
-      (a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0) (bindInProof : ℝ) (Λ : w.FamImpl sc ν AlgebraicNumbersImpl a bindInProof), bindInProof ≤ (sc.T ^ 5)⁻¹ →
-      ∀ hOSubsetK : K.MeasurableConditionAlgebraic AlgebraicNumbersImpl a, (Fintype.card ν : ℝ) ≤ realInProof ^ 4 →
-    ∀ X : ∀ γ, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ), IsUniformLocal (fun o γ => X γ o) → radius (Λ.mvPolynomialEqAeval X) ^ 2 ≤ realInProof ^ 6 →
+    ∀ (ν : Type) [Fintype ν] [DecidableEq ν] (argumentInProof_130 : ν → ℕ) [∀ γ, NeZero (argumentInProof_130 γ)]
+      (a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0) (bindInProof : ℝ) (Λ : w.FamImpl sc ν argumentInProof_130 a bindInProof), bindInProof ≤ (sc.T ^ 5)⁻¹ →
+      ∀ hOSubsetK : K.MeasurableConditionAlgebraic argumentInProof_130 a, (Fintype.card ν : ℝ) ≤ realInProof ^ 4 →
+    ∀ X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ), IsUniformLocal (fun o γ => X γ o) → radius (Λ.mvPolynomialEqAeval X) ^ 2 ≤ realInProof ^ 6 →
     ∀ (x y : ν) (lo hi : ℝ), x ≠ y → σ ≠ 1 → g.β ≤ lo → lo ≤ hi → hi ≤ g.β * realInProof ^ 2 →
-      K.NumberFieldCloseLogHeightSetupData (AlgebraicNumbersImpl x) → K.NumberFieldCloseLogHeightSetupData (AlgebraicNumbersImpl y) → (AlgebraicNumbersImpl y : ℝ) * K.Γ ≤ AlgebraicNumbersImpl x →
-    ∀ (pos : κ → ν), Function.Injective pos → (∀ α, K.NumberFieldCloseLogHeightSetupData (AlgebraicNumbersImpl (pos α))) → ∀ α₀ : κ, pos α₀ = x →
+      K.NumberFieldCloseLogHeightSetupData (argumentInProof_130 x) → K.NumberFieldCloseLogHeightSetupData (argumentInProof_130 y) → (argumentInProof_130 y : ℝ) * K.Γ ≤ argumentInProof_130 x →
+    ∀ (pos : κ → ν), Function.Injective pos → (∀ α, K.NumberFieldCloseLogHeightSetupData (argumentInProof_130 (pos α))) → ∀ α₀ : κ, pos α₀ = x →
       y ∉ Set.range pos →
     ∀ (lo' hi' : ℝ), (∀ m μ, (icoIndicatorLog g (K.iA α₀) (quantitativeInProof_2 p) m μ : ℝ) ≠ 0 → lo' ≤ μ ∧ μ ≤ hi') →
       InvNonnegCondition (g := g) a x y 1 lo hi → lo ≤ lo' → quantitativeInProof_2 p * hi ≤ (quantitativeInProof p : ℝ) ^ logIdealRingHom p * lo / 2 →
@@ -160,23 +160,23 @@ theorem expIdentityGtX (hH : NeZeroMeasurableConditionCondition L) :
       (S : NeZeroAlgebraicNumbersResData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N naturalInProof_60 C p),
       S.realInProof = realInProof ∧ Fintype.card C = (quantitativeInProof p) ^ logIdealRingHom p ∧
       S.Φ S.D.c₀ = w.resInProof p (Λ.mvPolynomialEqAeval X) ∧
-      S.u S.D.c₀ = w.resInProof p (K.U.rationalPointEqOne (fun α => AlgebraicNumbersImpl (pos α)) (K.inlInrLeSelfPow fun α => hOSubsetK.2 (pos α))
+      S.u S.D.c₀ = w.resInProof p (K.U.rationalPointEqOne (fun α => argumentInProof_130 (pos α)) (K.inlInrLeSelfPow fun α => hOSubsetK.2 (pos α))
         fun α => X (pos α)) ∧
-      w.resInProof p S.u' = w.resInProof p (K.U.rationalPointEqOne (fun α => AlgebraicNumbersImpl (Function.update pos α₀ y α))
+      w.resInProof p S.u' = w.resInProof p (K.U.rationalPointEqOne (fun α => argumentInProof_130 (Function.update pos α₀ y α))
         (K.inlInrLeSelfPow fun α => hOSubsetK.2 _) fun α => X (Function.update pos α₀ y α)) ∧
       S.D.divisorsImage.τ = 1 ∧ S.E.divisorsImage.τ = σ ∧ S.D.lo = lo ∧ S.D.hi = hi ∧ S.E.divisorsImage.matrixInProof_19 = lo ∧ S.E.lo = lo' ∧
       S.E.hi = hi' ∧ ∀ a : 𝓞 L, p.1.ι (S.E.divisorsImage.τ • a) ^ ((p.1.P : ℕ) ^ (logIdealRingHom p - 1)) = p.1.ι a := by
   obtain ⟨c₁, hc₁, hC⟩ := existsValuationSubringAlgebraic_10 hH
   obtain ⟨c₂, -, hO⟩ := ValuationSubringAlgebraicNumbersNe_2.existsValuationSubringAlgebraic hH
   refine ⟨max c₁ c₂, le_max_of_le_left hc₁, ?_⟩
-  intro c hc cF hcF w sc g realInProof σ p κ _ _ K ν _ _ AlgebraicNumbersImpl _ a bindInProof Λ hBindLeSubmoduleZMod hOSubsetK hcard X hX hptImpl x y lo hi hxy hσ hlo hLoLeHi_2 hhi
+  intro c hc cF hcF w sc g realInProof σ p κ _ _ K ν _ _ argumentInProof_130 _ a bindInProof Λ hBindLeSubmoduleZMod hOSubsetK hcard X hX hptImpl x y lo hi hxy hσ hlo hLoLeHi_2 hhi
     hSLeStep hSubMembership hQ pos hpos hCardBound_12 α₀ hα₀ hy lo' hi' hIcoInclusion hOne h1 h2 h3
-  have I : ValuationSubringAlgebraicNumbersNe_3 K AlgebraicNumbersImpl a bindInProof Λ X x y lo hi pos α₀ lo' hi' :=
+  have I : ValuationSubringAlgebraicNumbersNe_3 K argumentInProof_130 a bindInProof Λ X x y lo hi pos α₀ lo' hi' :=
     ⟨hBindLeSubmoduleZMod, hOSubsetK, hcard, hX, hptImpl, hxy, hσ, hlo, hLoLeHi_2, hhi, hSLeStep, hSubMembership, hQ, hpos, hCardBound_12, hα₀, hy, hIcoInclusion⟩
   obtain ⟨Bd, hMulEqBy, hAddEqBy_2, hRealBound_6, hLamBoundIdentity⟩ :=
-    hC c (le_of_max_le_left hc) cF hcF w sc g realInProof σ p κ K ν AlgebraicNumbersImpl a bindInProof Λ X x y lo hi pos α₀ lo' hi' I hOne h1 h2 h3
+    hC c (le_of_max_le_left hc) cF hcF w sc g realInProof σ p κ K ν argumentInProof_130 a bindInProof Λ X x y lo hi pos α₀ lo' hi' I hOne h1 h2 h3
   obtain ⟨S, numInProof_5, hSE, hST, hSingleIdentity_20, hSingleIdentity_25, hSingleIdentity_23⟩ := Bd.singleIdentity_87
-    (hO c (le_of_max_le_right hc) cF hcF w sc g realInProof σ p κ K ν AlgebraicNumbersImpl a bindInProof Λ X x y lo hi pos α₀ lo' hi' I _ Bd)
+    (hO c (le_of_max_le_right hc) cF hcF w sc g realInProof σ p κ K ν argumentInProof_130 a bindInProof Λ X x y lo hi pos α₀ lo' hi' I _ Bd)
   refine ⟨_, inferInstance, inferInstance, _, inferInstance, inferInstance, _, inferInstance, inferInstance, _,
     inferInstance, _, inferInstance, Bd.C, inferInstance, inferInstance, S, hST, Bd.hCardEqPow, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
     ?_, ?_, ?_, ?_⟩
@@ -194,4 +194,4 @@ theorem expIdentityGtX (hH : NeZeroMeasurableConditionCondition L) :
     rw [hSE, Bd.hE.1]
     exact (logIdealIdentity_2 p K.frob b).symm
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses

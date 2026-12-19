@@ -168,7 +168,7 @@ theorem compactnessCharZero : ArithmeticCondition_453 := by
     hG₀ _ (Finset.mem_union_right _ (Finset.mem_image_of_mem _ ha))
   have mG : ∀ c ∈ s, ∀ a ∈ isAdmissibleUnitUniv Δ D E m f c ∪ subringSubringExt Δ D E c, a ∈ G := fun c hc a ha =>
     Finset.mem_biUnion.2 ⟨c, hc, ha⟩
-  have rEqZero : f 0 ≠ 0 := by
+  have argumentInProof_438 : f 0 ≠ 0 := by
     intro h0
     apply hSLeUniv.2.1.1
     simp [existsSubalgebraAlgebraicIndependent, h0]
@@ -176,7 +176,7 @@ theorem compactnessCharZero : ArithmeticCondition_453 := by
   set sizeInProof_5 : Fin U.card → Fin p → F := fun β i => z.val (mvPolynomialEqDet β i) with sizeCard
   have hJne : ∀ β, J β ≠ 0 := fun β => valuationNeZero z (prodApply β) (hLeSupRightIdentity_2 β) (hIdealGtElim β)
   have hUne : ∀ β i, sizeInProof_5 β i ≠ 0 := fun β i => valuationNeZero z (mu β i) (mu' β i) (hMfInProof β i)
-  have hMfDistinct : z.val (f 0) ≠ 0 := valuationNeZero z (memSupportIffCoeffSum 0) (mf' 0) rEqZero
+  have hMfDistinct : z.val (f 0) ≠ 0 := valuationNeZero z (memSupportIffCoeffSum 0) (mf' 0) argumentInProof_438
   have : Nonempty (Fin U.card) := ⟨⟨0, Finset.card_pos.2 ⟨u₀, Finset.mem_insert_self _ _⟩⟩⟩
   choose aI haI using fun v : InfinitePlace F => Finite.exists_max fun β => v (J β)
   choose hbmaxFinitePlace hbmax using fun w : FinitePlace F => Finite.exists_max fun β => w (J β)

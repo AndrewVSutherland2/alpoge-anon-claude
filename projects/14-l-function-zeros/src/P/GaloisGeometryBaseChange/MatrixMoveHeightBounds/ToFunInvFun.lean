@@ -41,7 +41,7 @@ theorem infIdentity_6 {ι κ J : Type} [Fintype ι] [Fintype κ] (t : Matrix κ 
   classical
   induction s using Finset.induction_on with
   | empty => simp
-  | insert a s ha ih => rw [Finset.inf_insert, Finset.inf_insert, SubmoduleSystem.Sub.comapSubmoduleIdentity_3, ih]
+  | insert a s ha ih => rw [Finset.inf_insert, Finset.inf_insert, SubmoduleSystem.Sub.comapIdentity_3, ih]
 
 theorem submoduleSystemIdentity_26 {κ J : Type} [Fintype κ] [DecidableEq κ] [Fintype J] [DecidableEq J] (A : J → h.W.M.Sub κ) :
     h.e (κ × J) (SubmoduleSystem.Sub.pi A) = ArithmeticGaussianGeometry.reindexSubspace (toFunInvFun_8 κ h.D J) (SubmoduleSystem.Sub.pi fun j => h.e κ (A j)) := by
@@ -52,7 +52,7 @@ theorem submoduleSystemIdentity_26 {κ J : Type} [Fintype κ] [DecidableEq κ] [
     rw [selIdentity, show (⇑(toFunInvFun_8 κ h.D J).symm ∘ ⇑(toFunInvFun_8 κ h.D J)) = id from
       funext (toFunInvFun_8 κ h.D J).symm_apply_apply, oneIdentity_6]
   show _ = SubmoduleSystem.Sub.map (reindexMatrix ℚ (toFunInvFun_8 κ h.D J)) (SubmoduleSystem.Sub.pi fun j => h.e κ (A j))
-  rw [SubmoduleSystem.Sub.subEqUniv A, map_finset_inf, matrixEqSel, SubmoduleSystem.Sub.comapSubmoduleIdentity htsImpl hst,
+  rw [SubmoduleSystem.Sub.subEqUniv A, map_finset_inf, matrixEqSel, SubmoduleSystem.Sub.comapIdentity htsImpl hst,
     SubmoduleSystem.Sub.subEqUniv (fun j => h.e κ (A j)), infIdentity_6]
   refine Finset.inf_congr rfl fun j _ => ?_
   show h.e (κ × J) ((A j).comap (selImpl L fun i => (i, j))) = _
@@ -65,12 +65,12 @@ variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (h : SubmoduleMas
 
 theorem submoduleSystemSub_3 {κ J : Type} [Fintype κ] [DecidableEq κ] [Fintype J] [DecidableEq J] (A : J → h.W.M.Sub κ)
     (hA : ∀ j, h.W.IsStepGenerated (A j)) : h.W.IsStepGenerated (SubmoduleSystem.Sub.pi A) :=
-  SubmoduleSystem.GeneratedBy.productSubmodules hA
+  SubmoduleSystem.GeneratedBy.pi hA
 
 theorem submoduleSystemEqSum_4 {κ J : Type} [Fintype κ] [DecidableEq κ] [Fintype J] [DecidableEq J] (A : J → h.W.M.Sub κ)
     (hA : ∀ j, h.W.IsStepGenerated (A j)) : h.onePoint (SubmoduleSystem.Sub.pi A) = ∑ j, h.onePoint (A j) := by
   have hw : ∀ j, h.A.IsStepGenerated (h.e κ (A j)) := fun j => h.submoduleSystemFinrank (A j) (hA j)
   unfold Ext.onePoint
-  rw [MapFinsetInfInfCongrTheory.submoduleSystemIdentity_26 h.toExt A, h.deg.reindex _ _ (SubmoduleSystem.GeneratedBy.productSubmodules hw), h.deg.subEqDeg hw, Finset.sum_div]
+  rw [MapFinsetInfInfCongrTheory.submoduleSystemIdentity_26 h.toExt A, h.deg.reindex _ _ (SubmoduleSystem.GeneratedBy.pi hw), h.deg.subEqDeg hw, Finset.sum_div]
 
 end ZeroFreeHalfPlane.Field.ToFENNRealTheory.ToFOneLeTheory.ToFToRealMonoTheory.InfSubTheory

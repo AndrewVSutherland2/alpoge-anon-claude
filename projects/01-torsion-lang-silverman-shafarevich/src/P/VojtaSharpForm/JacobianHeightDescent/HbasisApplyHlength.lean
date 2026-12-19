@@ -67,8 +67,8 @@ private lemma logBound_52 (uniformPoints_4 : CharZeroDerivationCondition_3) (hPL
   have hL2 : 𝒢.IntermediateFieldValMaskMaskData a X L 2 := sizeDim hL1Impl hALeL (by omega)
   have hbT : ∀ x j, 𝒢.CoeffEvalCondition X L (b x (𝒢.T j)) := htargetInProof_2.2
   have hfA : ∀ l, f l ∈ 𝒢.z.A := fun l => (hU.2 l).1.1
-  have rEqZero : ∀ l, 𝒢.z.val (f l) ≠ 0 := fun l => (hU.2 l).2
-  have hfi : ∀ l, (f l)⁻¹ ∈ 𝒢.z.A := fun l => isLocalMem (hfA l) (rEqZero l)
+  have argumentInProof_438 : ∀ l, 𝒢.z.val (f l) ≠ 0 := fun l => (hU.2 l).2
+  have hfi : ∀ l, (f l)⁻¹ ∈ 𝒢.z.A := fun l => isLocalMem (hfA l) (argumentInProof_438 l)
   have hbf : ∀ x l, b x (f l) ∈ 𝒢.z.A := fun x l => (dimInProof_15 hR hL2 (hU.2 l).1 (hbT x)).1
   set D := ∑ x, e x • b (.inl x) with hD
   set D' := ∑ x, e' x • b (.inl x) with hD'
@@ -153,7 +153,7 @@ private lemma logBound_52 (uniformPoints_4 : CharZeroDerivationCondition_3) (hPL
       exact ⟨l', by simp only [Function.comp_apply]; rw [hWEqBy, hsvImpl], by rw [hWEqBy, hHtarget],
         by rw [hWEqBy, hHtarget]⟩
   have hbbImpl := htargetInProof ι κ w R (𝒢.z.val ∘ f) _ _ I (fun i => 𝒢.z.val (g' i))
-    (fun i => 𝒢.z.val (D (g' i))) (fun i => 𝒢.z.val (D' (g' i))) hR0Impl rEqZero hu hu' hgleImpl
+    (fun i => 𝒢.z.val (D (g' i))) (fun i => 𝒢.z.val (D' (g' i))) hR0Impl argumentInProof_438 hu hu' hgleImpl
     (hk e) (hk e') subgroupEquiv_26
   rw [hkeyImpl, algebraMapInProof_2 (hCardIdentity_25 l) hHtarget_7, hHtarget_8, ← mul_assoc, habs, map_mul, ← habs, ← habs]
   have h1 := (hγ l).2.1
@@ -192,13 +192,13 @@ private lemma addLeFactorial (a r c k : ℕ) (Λ T : ℝ) (hk : k ≤ a) (hkInPr
   have hk' : (k : ℝ) ≤ a := by exact_mod_cast hk
   have hMonoIdentity_12 : (r : ℝ) + c + 1 ≤ a := by exact_mod_cast hrc
   have hkp : (0 : ℝ) < k := by exact_mod_cast hkInProof
-  have differentiableOnEqExp : Real.log (2 * k) ≤ 2 * k :=
+  have argumentInProof_397 : Real.log (2 * k) ≤ 2 * k :=
     (Real.log_le_sub_one_of_pos (by linarith)).trans (by linarith)
   have hr0 : (0 : ℝ) ≤ r := Nat.cast_nonneg r
   have hc0 : (0 : ℝ) ≤ c := Nat.cast_nonneg c
   have e1 : (c : ℝ) / 2 * Real.log (2 * k) ≤ c * a :=
     calc (c : ℝ) / 2 * Real.log (2 * k)
-        ≤ c / 2 * (2 * k) := mul_le_mul_of_nonneg_left differentiableOnEqExp (by positivity)
+        ≤ c / 2 * (2 * k) := mul_le_mul_of_nonneg_left argumentInProof_397 (by positivity)
       _ = c * k := by ring
       _ ≤ c * a := mul_le_mul_of_nonneg_left hk' hc0
   have e2 : (c : ℝ) * a ≤ (a + 1) ^ 2 := by nlinarith

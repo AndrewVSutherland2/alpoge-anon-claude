@@ -20,7 +20,7 @@ include hJImpl h r
 theorem IsAdmissibleSubringCondition.topMass {I I' : Finset MixedAlphabetIndex} (hd : Disjoint I I') (hI : I.Nonempty) (hI' : I'.Nonempty)
     {ι κ : Type} [Fintype ι] [Fintype κ] {S : M.Sub ι} {T : M.Sub κ} (hS : SubmoduleSystem.GeneratedBy (stepSubspacesOn PartitionPath.IsFinitelySupportedFiltration F I) ι S)
     (hT : SubmoduleSystem.GeneratedBy (stepSubspacesOn PartitionPath.IsFinitelySupportedFiltration F I') κ T) : rank (M := M) (S.rectProd T) = rank S * rank T := by
-  have B : ∀ n : ℕ, SubMassClosedStepsData (m.uniformMordellCountSharpEqRoot I) (m.uniformMordellCountSharpEqRoot I') (m.top I) (m.top I') n (1 / (n + 1)) := fun n =>
+  have B : ∀ n : ℕ, SubMassClosedStepsData (m.generatedByStepsOn I) (m.generatedByStepsOn I') (m.top I) (m.top I') n (1 / (n + 1)) := fun n =>
     (hCHl m.mass (m.prod.pEqZero hd) (SubmoduleSystem.submoduleSystemGt _) (SubmoduleSystem.submoduleSystemGt _) (m.stepConditionTop I)
       (m.stepConditionTop I') (m.topEqZero_3 I) (m.topEqZero_3 I') (m.topEqZero_5 hI) (m.topEqZero_5 hI') n (by positivity)).some
   let Q : PartitionPath MixedAlphabetIndex → Prop := fun x => x.IsFiltrationOn I ∨ x.IsFiltrationOn I'

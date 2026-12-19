@@ -168,15 +168,15 @@ theorem haveICharP_11 : PrimeWittVectorCondition_32 := by
   classical
   haveI : CharP (ResidueGeometry.PrimeFieldClosure p) p :=
     charP_of_injective_algebraMap (algebraMap (ZMod p) (ResidueGeometry.PrimeFieldClosure p)).injective p
-  haveI : CharP (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n)) p :=
+  haveI : CharP (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n)) p :=
     charP_of_injective_algebraMap
-        (algebraMap (ResidueGeometry.PrimeFieldClosure p) (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n))).injective p
+        (algebraMap (ResidueGeometry.PrimeFieldClosure p) (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n))).injective p
   have hn0Impl : 0 < n := hn
-  obtain ⟨l, hl⟩ : ∃ l : Fin d → WittVector p (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n)),
+  obtain ⟨l, hl⟩ : ∃ l : Fin d → WittVector p (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n)),
       l = fun i => wittVectorSubfield p n (α i) (β i) := ⟨_, rfl⟩
-  obtain ⟨U, hU⟩ : ∃ U : Fin d → WittVector p (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n)),
+  obtain ⟨U, hU⟩ : ∃ U : Fin d → WittVector p (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n)),
       ∀ i, U i = ∏ k ∈ Finset.univ.erase i, l k := ⟨_, fun _ => rfl⟩
-  obtain ⟨u, hu⟩ : ∃ u : Fin d → idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n), ∀ i, u i = (U i).coeff 0 :=
+  obtain ⟨u, hu⟩ : ∃ u : Fin d → idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n), ∀ i, u i = (U i).coeff 0 :=
       ⟨_, fun _ => rfl⟩
   have hFUImpl : ∀ i, l i * U i = ∏ i, l i := by
     intro i; rw [hU i]; exact Finset.mul_prod_erase _ _ (Finset.mem_univ i)
@@ -199,18 +199,18 @@ theorem haveICharP_11 : PrimeWittVectorCondition_32 := by
     rw [← mul_pow, hu i, hu k, ← WittVector.mul_coeff_zero, hW, WittVector.mul_coeff_zero, mul_pow]
     exact Ideal.mul_mem_right _ _
         (by simpa using coeffMemIdeal (n := n) (∏ i, l i) hn0Impl (p ^ (n - 1)))
-  have hAlgebraMapNeZero : ∀ i, (l i).coeff 0 =
-      algebraMap (ResidueGeometry.PrimeFieldClosure p) (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n)) ((α i).coeff 0)
+  have argumentInProof_405 : ∀ i, (l i).coeff 0 =
+      algebraMap (ResidueGeometry.PrimeFieldClosure p) (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n)) ((α i).coeff 0)
           * X ⟨((0 : Fin 2), 0), hn0Impl⟩ +
-        algebraMap (ResidueGeometry.PrimeFieldClosure p) (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n)) ((β i).coeff 0)
+        algebraMap (ResidueGeometry.PrimeFieldClosure p) (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n)) ((β i).coeff 0)
             * X ⟨((1 : Fin 2), 0), hn0Impl⟩ := by
     intro i
     rw [hl]
     simp only
         [wittVectorSubfield, aevalIdentity, WittVector.add_coeff_zero, WittVector.mul_coeff_zero, WittVector.map_coeff,
       WittVector.coeff_mk]
-    simp [arithmeticRoth_2, hn0Impl]
-  have hEqInProof_34 : grpOver p (arithmeticRoth_2 n) (ResidueGeometry.PrimeFieldClosure p) (X 1) = X ⟨((1 : Fin 2), 0), hn0Impl⟩ ^ p ^ (n - 1) := by
+    simp [pairDep, hn0Impl]
+  have hEqInProof_34 : grpOver p (pairDep n) (ResidueGeometry.PrimeFieldClosure p) (X 1) = X ⟨((1 : Fin 2), 0), hn0Impl⟩ ^ p ^ (n - 1) := by
     simp [grpOver, aevalIdentity, hn0Impl]
   have hdetImpl : ∀ i ∈ (Finset.univ : Finset (Fin d)), ∀ k ∈ (Finset.univ : Finset (Fin d)), i ≠ k →
       (α i).coeff 0 * (β k).coeff 0 - (α k).coeff 0 * (β i).coeff 0 ≠ 0 := by
@@ -220,21 +220,21 @@ theorem haveICharP_11 : PrimeWittVectorCondition_32 := by
       rw [eq_sub_iff_add_eq, ← WittVector.add_coeff_zero, sub_add_cancel]
     have := hind i k hik
     rwa [hsub, WittVector.mul_coeff_zero, WittVector.mul_coeff_zero] at this
-  have hbasis := cardMemIdeal_2 (S := idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n)) (fun i => (α i).coeff 0)
+  have hbasis := cardMemIdeal_2 (S := idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n)) (fun i => (α i).coeff 0)
     (fun i => (β i).coeff 0) (X ⟨((0 : Fin 2), 0), hn0Impl⟩) (X ⟨((1 : Fin 2), 0), hn0Impl⟩) Finset.univ
     ⟨⟨0, by omega⟩, Finset.mem_univ _⟩ hdetImpl
   rw [Finset.card_univ, Fintype.card_fin, Finset.coe_univ, Set.image_univ] at hbasis
   have hgen : (fun i => ∏ k ∈ Finset.univ.erase i,
-      (algebraMap (ResidueGeometry.PrimeFieldClosure p) (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n)) ((α k).coeff 0)
+      (algebraMap (ResidueGeometry.PrimeFieldClosure p) (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n)) ((α k).coeff 0)
           * X ⟨((0 : Fin 2), 0), hn0Impl⟩ +
-        algebraMap (ResidueGeometry.PrimeFieldClosure p) (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n)) ((β k).coeff 0)
+        algebraMap (ResidueGeometry.PrimeFieldClosure p) (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n)) ((β k).coeff 0)
             * X ⟨((1 : Fin 2), 0), hn0Impl⟩)) = u := by
     funext i
     rw [hu i, hU i, coeffIdentity_53]
-    exact Finset.prod_congr rfl fun k _ => (hAlgebraMapNeZero k).symm
+    exact Finset.prod_congr rfl fun k _ => (argumentInProof_405 k).symm
   rw [hgen] at hbasis
   obtain ⟨r, hr⟩ := (Submodule.mem_span_range_iff_exists_fun _).mp hbasis
-  have hy : grpOver p (arithmeticRoth_2 n) (ResidueGeometry.PrimeFieldClosure p) (X 1) ^ (d - 1) = ∑ i, r i ^ p ^ (n - 1) * u i ^ p ^
+  have hy : grpOver p (pairDep n) (ResidueGeometry.PrimeFieldClosure p) (X 1) ^ (d - 1) = ∑ i, r i ^ p ^ (n - 1) * u i ^ p ^
       (n - 1) := by
     rw [hEqInProof_34, pow_right_comm, ← hr, sum_pow_char_pow]
     simp only [smul_eq_mul, mul_pow]

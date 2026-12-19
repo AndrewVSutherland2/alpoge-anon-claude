@@ -15,7 +15,7 @@ theorem rangeEqIdeal {G G' : ℕ → ℕ} (hS : MatrixCastAddCondition) (hP : Ul
     ∃ t : ℚ, t ≠ 0 ∧ ∀ w, ∃ c : Fin X.s → ℚ, ∀ f ∈ Φ,
       elimPadicNorm w (t * X.row A.aevalEqPolynomial f (Fin.castAdd X.s k) + ∑ a, c a * X.row X.D f a) ≤ bound (J / (g + 1)) w := by
   classical
-  have hG : ValuationCondition G := hL.1
+  have hG : IsGrowthFunction G := hL.1
   have heightLeFinrank : SizedImpl g X.toFieldCharZeroCharZeroContractionData X.y X.c X.w := hR.1
   have hy : AlgebraicIndependent ℚ X.y := heightLeFinrank.indep
   have hclImpl := heightLeFinrank.card_le
@@ -46,19 +46,19 @@ theorem rangeEqIdeal {G G' : ℕ → ℕ} (hS : MatrixCastAddCondition) (hP : Ul
   have h6Impl : g₁ ≤ G^[6] g := by
     rw [hg₁, hCardIdentity_6]
     exact powBoundInProof_344 hG hΦ.1.1 (by omega) hms
-  have h3g : g + 2 ≤ G (G (G (g + 2))) := hG.bLePow 3 (g + 2)
+  have h3g : g + 2 ≤ G (G (G (g + 2))) := hG.le_iterate 3 (g + 2)
   have h7 : G g₁ ≤ G^[7] g := hG.powBoundInProof_4 h6Impl
   have h8Impl : G (G g₁) ≤ G^[8] g := hG.powBoundInProof_4 h7
-  have hHmonoIdentity : g₁ < G g₁ := hG.valuationStrictBound_2 g₁
-  have liftInProof_38 : G g₁ < G (G g₁) := hG.valuationStrictBound_2 (G g₁)
-  have nonnegativeInProof_9 : X.IntermediateFieldValMaskMaskData (G g₁) (G (G g₁)) J :=
+  have hHmonoIdentity : g₁ < G g₁ := hG.lt_apply g₁
+  have liftInProof_38 : G g₁ < G (G g₁) := hG.lt_apply (G g₁)
+  have argumentInProof_388 : X.IntermediateFieldValMaskMaskData (G g₁) (G (G g₁)) J :=
     WronskianSimpleTheory.EtaleCoordinates.sizeDim X hR (by omega) (hL.le h8Impl (by norm_num))
-  have hHinfty := (hV X (G g₁) J).2 nonnegativeInProof_9
+  have hHinfty := (hV X (G g₁) J).2 argumentInProof_388
   have hmem : ∀ x, AlgOfSize (G g₁) X.y x → x ∈ X.z.A := fun x hx =>
-    nonnegativeInProof_9.2.2.2 x (WronskianSimpleTheory.algOfSize hx liftInProof_38.le)
+    argumentInProof_388.2.2.2 x (WronskianSimpleTheory.algOfSize hx liftInProof_38.le)
   have hupImpl : ∀ x, AlgOfSize (G (G (G (g + 2)))) X.y x → AlgOfSize (G g₁) X.y x := fun x hx =>
     WronskianSimpleTheory.algOfSize hx (by omega)
-  have hEquivEqBy : G (G (g + 2)) ≤ G (G (G (g + 2))) := (hG.valuationStrictBound_2 _).le
+  have hEquivEqBy : G (G (g + 2)) ≤ G (G (G (g + 2))) := (hG.lt_apply _).le
   have hNormLeX : ∀ r {x : X.K}, AlgOfSize (g + 2) X.y x → A.aevalEqPolynomial r x / x ∈ X.z.A := fun r x hx =>
     hmem _ (hupImpl _ (WronskianSimpleTheory.algOfSize (algOfSize_48 A phiInProof_4 ofSymmApply hy hms r hx) hEquivEqBy))
   have hAlgOfSize_8 : ∀ a {x : X.K}, AlgOfSize (g + 2) X.y x → X.D a x / x ∈ X.z.A := fun a x hx => by
@@ -89,7 +89,7 @@ theorem rangeEqIdeal {G G' : ℕ → ℕ} (hS : MatrixCastAddCondition) (hP : Ul
     rw [hDn]
     exact Finset.prod_ne_zero_iff.2 fun a _ => by exact_mod_cast (X.z.val a).den_nz
   obtain ⟨t, htdef⟩ : ∃ x : ℚ, x = X.z.val ψ * RangeIsAlgClosedCondition * MvPolynomialIsHomogeneousCondition_2 := ⟨_, rfl⟩
-  have hOneBound_40 : 1 ≤ G' g := hL.le (i := 1) (show 1 ≤ G^[1] g from Nat.one_le_of_lt (hG.valuationStrictBound_2 g)) (by norm_num)
+  have hOneBound_40 : 1 ≤ G' g := hL.le (i := 1) (show 1 ≤ G^[1] g from Nat.one_le_of_lt (hG.lt_apply g)) (by norm_num)
   have hP0 : (0 : ℝ) < G' g := by exact_mod_cast hOneBound_40
   have hPJ : (G' g : ℝ) ≤ J := hR.2.2.1.1
   have hDivNonnegIdentity_12 : 0 ≤ J / G' g := div_nonneg (hP0.le.trans hPJ) hP0.le
@@ -110,13 +110,13 @@ theorem rangeEqIdeal {G G' : ℕ → ℕ} (hS : MatrixCastAddCondition) (hP : Ul
       _ ≤ G g₁ * (G (G g₁) * (1 + g * (J / G' g))) :=
         mul_le_mul_of_nonneg_right (by exact_mod_cast hRootsIdentity)
           (mul_nonneg (Nat.cast_nonneg _) (add_nonneg zero_le_one (mul_nonneg (Nat.cast_nonneg _) hDivNonnegIdentity_12)))
-  have hSubDepLtOne : g + 1 ≤ G^[8] g := (by omega : g + 1 ≤ g + 8).trans (hG.addLeMax 8 g)
+  have hSubDepLtOne : g + 1 ≤ G^[8] g := (by omega : g + 1 ≤ g + 8).trans (hG.add_le_iterate 8 g)
   have hNatDegreeEqLeAntisymm : (g + 1) * (G g₁ + G g₁ * G (G g₁) * (g + 1)) ≤ G' g := by
     have e7Impl := hG.up h7 (show 7 ≤ 8 by norm_num)
-    have intermediateFieldIndepConditionMap := hG.mulLeMax e7Impl h8Impl
-    have subNeZero := hG.mulLeMax intermediateFieldIndepConditionMap (hG.up hSubDepLtOne (show 8 ≤ 8 + 1 by norm_num))
-    have e11 := hG.add_memInProof (hG.up e7Impl (show 8 ≤ 8 + 1 + 1 by norm_num)) subNeZero
-    have e12Impl := hG.mulLeMax (hG.up hSubDepLtOne (show 8 ≤ 8 + 1 + 1 + 1 by norm_num)) e11
+    have intermediateFieldIndepConditionMap := hG.mul_le_iterate_succ e7Impl h8Impl
+    have argumentInProof_440 := hG.mul_le_iterate_succ intermediateFieldIndepConditionMap (hG.up hSubDepLtOne (show 8 ≤ 8 + 1 by norm_num))
+    have e11 := hG.add_le_iterate_succ (hG.up e7Impl (show 8 ≤ 8 + 1 + 1 by norm_num)) argumentInProof_440
+    have e12Impl := hG.mul_le_iterate_succ (hG.up hSubDepLtOne (show 8 ≤ 8 + 1 + 1 + 1 by norm_num)) e11
     exact hL.le e12Impl (by norm_num)
   have hQ : ((g : ℝ) + 1) * (G g₁ + G g₁ * G (G g₁) * (g + 1)) ≤ G' g := by exact_mod_cast hNatDegreeEqLeAntisymm
   have hinfty : (G g₁ : ℝ) * Real.exp (∑ a ∈ S, ht (X.z.val a)) ≤ Real.exp (J / (g + 1)) :=

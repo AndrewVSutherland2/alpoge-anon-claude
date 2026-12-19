@@ -1,4 +1,4 @@
-import P.MumfordTateHeights.EffectiveLieBounds.ComapSubmodule
+import P.MumfordTateHeights.EffectiveLieBounds.OfMap
 
 set_option autoImplicit false
 
@@ -11,7 +11,7 @@ variable {g r : ℕ}
 section placeDistinct
 variable {M : ℕ} {c₀ : toLexInProof g M} {T : Pt (g + r)}
 abbrev subringMatrix_9 (c₀ : toLexInProof g M) (T : Pt (g + r)) (c : elimAddCases g r M) : ℂ := F.totalDegreeEqAeval (OptimalSubvarieties.co M) (none, c₀) T c
-lemma subringMatrix_6 (H : MatrixCoreConditionCondition) {L : ℕ} (hLNonneg : L ≠ 0) (hT : T ∈ detEqUniv g r) (h0 : OptimalSubvarieties.co M T (none, c₀) ≠ 0) :
+lemma subringMatrix_6 (H : MatrixCoreConditionCondition) {L : ℕ} (hLNonneg : L ≠ 0) (hT : T ∈ upperLeftSiegelDomain g r) (h0 : OptimalSubvarieties.co M T (none, c₀) ≠ 0) :
     subringInProof_5 (2 * L) (matrixInProof_49 (2 * L)) (mulNotMemNonunits L c₀ T) ∧ rootsInProof (2 * L) (mulNotMemNonunits L c₀ T) := by
   have S := H g r (2 * L) (by omega) T hT
   rw [show ((2 * L : ℕ) : ℤ) = 2 * L by push_cast; rfl] at S
@@ -42,7 +42,7 @@ lemma sigmaIdentity_2 {k L : ℕ} (hM : M = 4 * k) (hLNonneg : L ≠ 0) (o : Ox 
     · by_cases c : j = p.1.1 ∨ j = p.1.2
       · simp [e3Impl, evalIff_4, c]; field_simp
       · simp [e3Impl, evalIff_4, c]
-lemma nNeEvalIff_2 (H : MatrixCoreConditionCondition) (hT : T ∈ detEqUniv g r) (h0 : OptimalSubvarieties.co M T (none, c₀) ≠ 0) {k L : ℕ} (hM : M = 4 * k) (hLNonneg : L ≠ 0)
+lemma nNeEvalIff_2 (H : MatrixCoreConditionCondition) (hT : T ∈ upperLeftSiegelDomain g r) (h0 : OptimalSubvarieties.co M T (none, c₀) ≠ 0) {k L : ℕ} (hM : M = 4 * k) (hLNonneg : L ≠ 0)
     (mvPolynomialInProof : k ≠ 0) (o : Ox r) (c : LtImpl g) : ∃ (c' : toLexInProof g M) (n : ℕ), n ≠ 0 ∧
       mulNotMemNonunits (k * L) c₀ T ((L : ℤ) • inrGtEqMatrix c + (4 * (k * L) : ℤ) • -vAddRingChar g (evalIff_4 o)) ^ n = subringMatrix_9 c₀ T (o, c') ^ n := by
   have S := (subringMatrix_6 H (mul_ne_zero mvPolynomialInProof hLNonneg) hT h0).1
@@ -63,7 +63,7 @@ lemma nNeEvalIff_2 (H : MatrixCoreConditionCondition) (hT : T ∈ detEqUniv g r)
       conv_lhs => rw [e]
       push_cast; (try simp only [inrGtIdentity, addEqSub_4, addIdentity_299, mapSmulElim, oneIdentity_58]); module
     rw [this, S.mapsToIdentity, mul_pow, natAbsEqOne S.pure, one_mul, sigmaIdentity_2 hM hLNonneg o c' mvPolynomialInProof]
-lemma nNeEvalIff (H : MatrixCoreConditionCondition) (hT : T ∈ detEqUniv g r) (h0 : OptimalSubvarieties.co M T (none, c₀) ≠ 0) {k L : ℕ} (hM : M = 4 * k) (hLNonneg : L ≠ 0)
+lemma nNeEvalIff (H : MatrixCoreConditionCondition) (hT : T ∈ upperLeftSiegelDomain g r) (h0 : OptimalSubvarieties.co M T (none, c₀) ≠ 0) {k L : ℕ} (hM : M = 4 * k) (hLNonneg : L ≠ 0)
     (mvPolynomialInProof : k ≠ 0) (o : Ox r) (c : LtImpl g) : ∃ (c' : toLexInProof g M) (n : ℕ), n ≠ 0 ∧
       mulNotMemNonunits L c₀ T ((L : ℤ) • inrGtEqMatrix c + (L : ℤ) • (4 : ℤ) • -vAddRingChar g (evalIff_4 o)) ^ n = subringMatrix_9 c₀ T (o, c') ^ n := by
   have := nNeEvalIff_2 H hT h0 hM hLNonneg mvPolynomialInProof o ((k : ℤ) • c)
@@ -76,12 +76,12 @@ lemma powLeftInjZeroLeEq {F Γ : Type} [Field F] [LinearOrderedCommGroupWithZero
 
 variable {Γ : Type} [LinearOrderedCommGroupWithZero Γ] (v : Valuation ℂ Γ)
 def subgroupInProof_52 (c₀ : toLexInProof g M) (T : Pt (g + r)) : Prop := ∀ L : ℕ, L ≠ 0 → SiegelModularVarieties.GaloisOrbitLemmas.ValuationCondition v L fun a => mulNotMemNonunits L c₀ T (inrGtEqMatrix a)
-lemma subringMatrixIdentity (H : MatrixCoreConditionCondition) (hT : T ∈ detEqUniv g r) (h0 : OptimalSubvarieties.co M T (none, c₀) ≠ 0) {k L : ℕ} (hM : M = 4 * k) (hLNonneg : L ≠ 0)
+lemma subringMatrixIdentity (H : MatrixCoreConditionCondition) (hT : T ∈ upperLeftSiegelDomain g r) (h0 : OptimalSubvarieties.co M T (none, c₀) ≠ 0) {k L : ℕ} (hM : M = 4 * k) (hLNonneg : L ≠ 0)
     (mvPolynomialInProof : k ≠ 0) (c : LtImpl g) : ∃ c', v (mulNotMemNonunits L c₀ T (inrGtEqMatrix ((L : ℤ) • c))) = v (subringMatrix_9 c₀ T (none, c')) := by
   obtain ⟨c', n, n0, e⟩ := nNeEvalIff H hT h0 hM hLNonneg mvPolynomialInProof none c
   rw [evalIffEqZero_3, neg_zero, smul_zero, smul_zero, add_zero, ← mapSmulElim] at e
   exact ⟨c', powLeftInjZeroLeEq v n0 e⟩
-lemma subgroupInProof_68 (H : MatrixCoreConditionCondition) (hT : T ∈ detEqUniv g r) (h0 : OptimalSubvarieties.co M T (none, c₀) ≠ 0) {k : ℕ} (hM : M = 4 * k) (mvPolynomialInProof : k ≠ 0)
+lemma subgroupInProof_68 (H : MatrixCoreConditionCondition) (hT : T ∈ upperLeftSiegelDomain g r) (h0 : OptimalSubvarieties.co M T (none, c₀) ≠ 0) {k : ℕ} (hM : M = 4 * k) (mvPolynomialInProof : k ≠ 0)
     (h1 : ∀ c, v (subringMatrix_9 c₀ T (none, c)) ≤ 1) (h2 : ∀ a, ∃ c, SiegelModularVarieties.GaloisOrbitLemmas.MvPolynomialSubringCondition a c ∧ v (subringMatrix_9 c₀ T (none, c)) = 1) :
     subgroupInProof_52 v c₀ T := fun L hLNonneg a => by
   refine ⟨by obtain ⟨c', e⟩ := subringMatrixIdentity v H hT h0 hM hLNonneg mvPolynomialInProof a; exact e.trans_le (h1 c'), ?_⟩
@@ -97,7 +97,7 @@ lemma subgroupInProof_68 (H : MatrixCoreConditionCondition) (hT : T ∈ detEqUni
   beta_reduce
   rw [← sigmaIdentity_2 hM hLNonneg none c mvPolynomialInProof, this, evalIffEqZero_3, ← mulIdentity_1133 mvPolynomialInProof L]
   congr 2; (try simp only [inrGtIdentity, addEqSub_4, addIdentity_299, mapSmulElim, oneIdentity_58]); module
-lemma oneIdentity_116 (H : MatrixCoreConditionCondition) (hT : T ∈ detEqUniv g r) (h0 : OptimalSubvarieties.co M T (none, c₀) ≠ 0) (h2 : v 2 = 1) (G : subgroupInProof_52 v c₀ T) {L : ℕ}
+lemma oneIdentity_116 (H : MatrixCoreConditionCondition) (hT : T ∈ upperLeftSiegelDomain g r) (h0 : OptimalSubvarieties.co M T (none, c₀) ≠ 0) (h2 : v 2 = 1) (G : subgroupInProof_52 v c₀ T) {L : ℕ}
     (hLNonneg : L ≠ 0) {ψ : LtImpl (g + r) → Γ} (t : matrixInProof_24 (2 * L) (fun a => v (mulNotMemNonunits L c₀ T a)) ψ) (a : LtImpl g) : ψ (inrGtEqMatrix a) = 1 := by
   obtain ⟨S, N⟩ := subringMatrix_6 H hLNonneg hT h0
   have k := valuationCondition_2 v S.pure N.appIdentity_4 (by omega) h2 (G L hLNonneg)
@@ -105,7 +105,7 @@ lemma oneIdentity_116 (H : MatrixCoreConditionCondition) (hT : T ∈ detEqUniv g
   obtain ⟨m', hm'⟩ := (k a).2
   refine le_antisymm ?_ (hm'.symm.le.trans (t.le1Impl (inrGtEqMatrix a) (inrGtEqMatrix (a + (2 * L : ℤ) • m')) m' (by rw [inrGtIdentity, mapSmulElim])))
   rw [← hm, ← mapSmulElim, ← inrGtIdentity]; exact (k _).1
-lemma evalIffEqSubringMatrix (H : MatrixCoreConditionCondition) (hT : T ∈ detEqUniv g r) (h0 : OptimalSubvarieties.co M T (none, c₀) ≠ 0) {k : ℕ} (hM : M = 4 * k) (mvPolynomialInProof : k ≠ 0)
+lemma evalIffEqSubringMatrix (H : MatrixCoreConditionCondition) (hT : T ∈ upperLeftSiegelDomain g r) (h0 : OptimalSubvarieties.co M T (none, c₀) ≠ 0) {k : ℕ} (hM : M = 4 * k) (mvPolynomialInProof : k ≠ 0)
     (h2 : v 2 = 1) (G : subgroupInProof_52 v c₀ T) {L : ℕ} (hLNonneg : L ≠ 0) {ψ : LtImpl (g + r) → Γ}
     (t : matrixInProof_24 (2 * L) (fun a => v (mulNotMemNonunits L c₀ T a)) ψ) (o : Ox r) (c : toLexInProof g M)
     (hc : ∀ c', v (subringMatrix_9 c₀ T (o, c')) ≤ v (subringMatrix_9 c₀ T (o, c))) :
@@ -129,7 +129,7 @@ lemma evalIffEqSubringMatrix (H : MatrixCoreConditionCondition) (hT : T ∈ detE
     beta_reduce
     rw [← mulIdentity_1133 mvPolynomialInProof L]
     congr 2; push_cast; module
-lemma addEqOne_31 (H : MatrixCoreConditionCondition) (hT : T ∈ detEqUniv g r) (h0 : OptimalSubvarieties.co M T (none, c₀) ≠ 0) {k : ℕ} (hM : M = 4 * k) (mvPolynomialInProof : k ≠ 0)
+lemma addEqOne_31 (H : MatrixCoreConditionCondition) (hT : T ∈ upperLeftSiegelDomain g r) (h0 : OptimalSubvarieties.co M T (none, c₀) ≠ 0) {k : ℕ} (hM : M = 4 * k) (mvPolynomialInProof : k ≠ 0)
     (h2 : v 2 = 1) (G : subgroupInProof_52 v c₀ T) (h1 : ∀ o c, (∀ c', v (subringMatrix_9 c₀ T (o, c')) ≤ v (subringMatrix_9 c₀ T (o, c))) →
       v (subringMatrix_9 c₀ T (o, c)) ≠ 0 → v (subringMatrix_9 c₀ T (o, c)) = 1) {L : ℕ} (hLNonneg : L ≠ 0) (a : LtImpl (g + r)) :
     v (mulNotMemNonunits L c₀ T a) ≤ 1 ∧ ∃ m, v (mulNotMemNonunits L c₀ T (a + (2 * L : ℤ) • inrGtEqMatrix m)) = 1 := by
@@ -143,7 +143,7 @@ lemma addEqOne_31 (H : MatrixCoreConditionCondition) (hT : T ∈ detEqUniv g r) 
     rw [h1 o c hc (e ▸ pow_ne_zero _ (t.ne _)), show (4 : ℤ) = (4 : ℕ) from rfl, t.pow (by omega) p, ← pow_mul] at e
     exact (pow_eq_one_iff_of_nonneg zero_le' (by positivity)).1 e) a
   exact ⟨this ▸ t.le1Impl a a 0 (by (try simp only [inrGtIdentity, addEqSub_4, addIdentity_299, mapSmulElim, oneIdentity_58]); module), this ▸ t.ex a⟩
-lemma isAlgebraicInProof_50 (H : MatrixCoreConditionCondition) (hT : T ∈ detEqUniv g r) (h0 : OptimalSubvarieties.co M T (none, c₀) ≠ 0) {k : ℕ} (hM : M = 4 * k) (mvPolynomialInProof : k ≠ 0)
+lemma isAlgebraicInProof_50 (H : MatrixCoreConditionCondition) (hT : T ∈ upperLeftSiegelDomain g r) (h0 : OptimalSubvarieties.co M T (none, c₀) ≠ 0) {k : ℕ} (hM : M = 4 * k) (mvPolynomialInProof : k ≠ 0)
     (ha : ∀ c, IsAlgebraic ℚ (subringMatrix_9 c₀ T c)) {L : ℕ} (hLNonneg : L ≠ 0) (a : LtImpl (g + r)) : IsAlgebraic ℚ (mulNotMemNonunits L c₀ T a) := by
   have : IsIntegral (algebraicClosure ℚ ℂ) (mulNotMemNonunits L c₀ T a) :=
     (IntegralClosureBounds.isIntegralIffPolynomial (algebraMap (algebraicClosure ℚ ℂ) ℂ)).2 fun O hO => by
@@ -164,7 +164,7 @@ lemma valueNeZero_310 {O : ValuationSubring ℂ} (G : TwoFamGenSymData c₀ T O)
   obtain ⟨-, U, hU, h⟩ := G
   obtain ⟨c, hc⟩ := hU.2 none
   simpa [F.totalDegreeEqAeval, e] using h _ hc
-lemma valuationEqOne_63 (H : MatrixCoreConditionCondition) (hT : T ∈ detEqUniv g r) {k : ℕ} (hM : M = 4 * k) (mvPolynomialInProof : k ≠ 0) {O : ValuationSubring ℂ}
+lemma valuationEqOne_63 (H : MatrixCoreConditionCondition) (hT : T ∈ upperLeftSiegelDomain g r) {k : ℕ} (hM : M = 4 * k) (mvPolynomialInProof : k ≠ 0) {O : ValuationSubring ℂ}
     (h2 : O.valuation 2 = 1) (G : TwoFamGenSymData c₀ T O) {L : ℕ} (hLNonneg : L ≠ 0) (a : LtImpl (g + r)) :
     O.valuation (mulNotMemNonunits L c₀ T a) ≤ 1 ∧ ∃ m, O.valuation (mulNotMemNonunits L c₀ T (a + (2 * L : ℤ) • inrGtEqMatrix m)) = 1 := by
   have h0 := valueNeZero_310 G

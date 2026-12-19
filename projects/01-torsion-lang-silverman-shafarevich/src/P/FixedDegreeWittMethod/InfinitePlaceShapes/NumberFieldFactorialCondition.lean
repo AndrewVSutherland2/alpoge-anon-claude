@@ -12,13 +12,13 @@ open Fintype (card)
 section Hyp
 variable {F : Type} [Field F] [NumberField F] {s r : ℕ} {φ : Type}
 
-def FactorialRelativeInequalityAt (d : NumberFieldMatrixInfinitePlaceData F s r) (k θ g : ℕ) (𝓛 : IsAlgClosedCharZeroCondition_2 (Fin s) r) (c : 𝓛.γ → F)
+def FactorialEtalePointTangentFrames (d : NumberFieldMatrixInfinitePlaceData F s r) (k θ g : ℕ) (𝓛 : IsAlgClosedCharZeroCondition_2 (Fin s) r) (c : 𝓛.γ → F)
     (V : Matrix (Fin s) (Fin s ⊕ Fin r) F) (A : Matrix (Fin 𝓛.s) (Fin s ⊕ Fin r) F)
     (S : Finset (FinitePlace F)) : Prop :=
   0 < k ∧ 0 < s ∧ 0 < r ∧ s + r ≤ d.K ∧ d.D + 1 ≤ d.T ∧ d.T ≤ d.W ∧ (d.K + 1) ^ d.K ≤ d.W ∧
   r * d.T + 3 ≤ θ + d.y ∧
   20 * k * (d.K + 1) ^ 2 * (2 ^ s * (s + 2).factorial * (d.y + 12 * (d.K + 1))) ≤ d.T ∧
-  d.W ≤ g ∧ 𝓛.CardNatAbsCondition g ∧ RelativeInequalityAt 𝓛 c d.x V A ∧ (existsLogCard 0 2 g : ℝ) * (heightImpl c + cfInProof_2 F) ≤ d.J ∧
+  d.W ≤ g ∧ 𝓛.CardNatAbsCondition g ∧ EtalePointTangentFrames 𝓛 c d.x V A ∧ (existsLogCard 0 2 g : ℝ) * (heightImpl c + cfInProof_2 F) ≤ d.J ∧
   ∑ l, ht (d.x l) ≤ d.K * d.J ∧ ¬ MatrixVecMulCondition_2 d.x V (d.J / k) ∧
   (∀ a l, QuotOfSize ((g + 1) ^ 3) (Sum.elim c d.x) (V a l)) ∧
   InfinitePlaceShiftConditionCondition d.K d.D d.W d.x d.J d.u d.infinitePlaceInProof d.κ₁ S ∧
@@ -46,7 +46,7 @@ def NumberFieldFinitePlaceCondition_43 (P : ∀ (F : Type) [Field F] [NumberFiel
     NumberFieldMatrixInfinitePlaceData F s r → ℕ → ℕ → ℕ → ShapeOrderClsShapeData s r φ → Finset (FinitePlace F) → Prop) : Prop :=
   ∀ (F : Type) [Field F] [NumberField F] (s r : ℕ) (φ : Type) [Fintype φ] (d : NumberFieldMatrixInfinitePlaceData F s r)
     (k θ g : ℕ) (𝓛 : IsAlgClosedCharZeroCondition_2 (Fin s) r) (c : 𝓛.γ → F) V A (S : Finset (FinitePlace F))
-    (ch : ShapeOrderClsShapeData s r φ), FactorialRelativeInequalityAt d k θ g 𝓛 c V A S → ShapeClsCondition d g ch → P F s r φ d k θ g ch S
+    (ch : ShapeOrderClsShapeData s r φ), FactorialEtalePointTangentFrames d k θ g 𝓛 c V A S → ShapeClsCondition d g ch → P F s r φ d k θ g ch S
 
 def NumberFieldMatrixCondition_19 : Prop := ∀ (F : Type) [Field F] [NumberField F] (s r : ℕ) (d : NumberFieldMatrixInfinitePlaceData F s r)
   (V : Matrix (Fin s) (Fin s ⊕ Fin r) F), (∀ l, d.x l ≠ 0) →
@@ -70,7 +70,7 @@ def CardBoundCondition_2 : Prop := MonotoneConditionCondition → NumberFieldQuo
 
 def NumberFieldFinitePlaceCondition_12 : Prop := ∀ (F : Type) [Field F] [NumberField F] (s r : ℕ) (φ : Type) [Fintype φ]
   (d : NumberFieldMatrixInfinitePlaceData F s r) (k θ g : ℕ) (𝓛 : IsAlgClosedCharZeroCondition_2 (Fin s) r) (c : 𝓛.γ → F) V A
-  (S : Finset (FinitePlace F)) (ch : ShapeOrderClsShapeData s r φ), FactorialRelativeInequalityAt d k θ g 𝓛 c V A S →
+  (S : Finset (FinitePlace F)) (ch : ShapeOrderClsShapeData s r φ), FactorialEtalePointTangentFrames d k θ g 𝓛 c V A S →
   ShapeClsCondition d g ch → ∀ e i, evalEqZero_4 (fun i => subst c (𝓛.ρ i)) (d.finrankEqLogHeight ch e) i = 0
 
 def InfinitePlaceCardBoundCondition : Prop := AbsoluteValueMatrixCondition → MatrixLeadCondition → NumberFieldFinitePlaceCondition_43

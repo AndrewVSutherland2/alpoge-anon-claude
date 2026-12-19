@@ -1,5 +1,5 @@
 import P.DiophantineApplications.PlaneOcticHeights.ExpInjWithZero
-import P.DiophantineApplications.PlaneOcticHeights.ArithmeticCondition
+import P.DiophantineApplications.PlaneOcticHeights.NondegeneratePowerSumHeightBound
 
 noncomputable section
 
@@ -9,30 +9,30 @@ open NumberField IsDedekindDomain Height Module Arithmetic.LevelSeven Arithmetic
 
 namespace keyAlgebraMap
 
-open Arithmetic.FourTermSeventhPowers
+open Arithmetic.ValuationComplexes
 
-theorem primrecSuccIdentity {x y : Γ} (hx : x ≠ 0) (hy : y ≠ 0) : primrecSucc (x * y) = primrecSucc x + primrecSucc y := by
+theorem primrecSuccIdentity {x y : Γ} (hx : x ≠ 0) (hy : y ≠ 0) : ord (x * y) = ord x + ord y := by
   obtain ⟨a, rfl⟩ := WithZero.ne_zero_iff_exists.mp hx
   obtain ⟨b, rfl⟩ := WithZero.ne_zero_iff_exists.mp hy
-  simp only [primrecSucc, ← WithZero.coe_mul, WithZero.coe_ne_zero, ↓reduceDIte,
+  simp only [ord, ← WithZero.coe_mul, WithZero.coe_ne_zero, ↓reduceDIte,
     WithZero.unzero_coe, toAdd_mul]
   change -((ofLex (Multiplicative.toAdd a)).2 + (ofLex (Multiplicative.toAdd b)).2) = _
   ring
 
-theorem primrecSuccIdentity_2 {x : Γ} (hx : x ≠ 0) (n : ℕ) : primrecSucc (x ^ n) = n * primrecSucc x := by
+theorem primrecSuccIdentity_2 {x : Γ} (hx : x ≠ 0) (n : ℕ) : ord (x ^ n) = n * ord x := by
   induction n with
-  | zero => simp [primrecSucc]; rfl
+  | zero => simp [ord]; rfl
   | succ n ih =>
     rw [pow_succ, primrecSuccIdentity (pow_ne_zero n hx) hx, ih]
     push_cast
     ring
 
-theorem primrecSuccBound_2 {x y : Γ} (hx : x ≠ 0) (hy : y ≠ 0) (hLogLeLx : logLeNatAbs x = 0) (hLogBound_51 : logLeNatAbs y = 0)
-    (h : x ≤ y) : primrecSucc y ≤ primrecSucc x := by
+theorem primrecSuccBound_2 {x y : Γ} (hx : x ≠ 0) (hy : y ≠ 0) (hLogLeLx : logSize x = 0) (hLogBound_51 : logSize y = 0)
+    (h : x ≤ y) : ord y ≤ ord x := by
   obtain ⟨a, rfl⟩ := WithZero.ne_zero_iff_exists.mp hx
   obtain ⟨b, rfl⟩ := WithZero.ne_zero_iff_exists.mp hy
-  simp only [logLeNatAbs, WithZero.coe_ne_zero, ↓reduceDIte, WithZero.unzero_coe] at hLogLeLx hLogBound_51
-  simp only [primrecSucc, WithZero.coe_ne_zero, ↓reduceDIte, WithZero.unzero_coe]
+  simp only [logSize, WithZero.coe_ne_zero, ↓reduceDIte, WithZero.unzero_coe] at hLogLeLx hLogBound_51
+  simp only [ord, WithZero.coe_ne_zero, ↓reduceDIte, WithZero.unzero_coe]
   rw [WithZero.coe_le_coe, ← Multiplicative.toAdd_le, Prod.Lex.le_iff] at h
   rcases h with h | h
   · linarith
@@ -66,12 +66,12 @@ theorem keyAlgebraMap : GenusConditionCondition_9 := by
       (by rw [map_pow]; exact pow_ne_zero _ (hv0Impl m)) (hvImpl.1 _) (hvImpl.1 _) hle
     rw [map_pow, map_pow, keyAlgebraMap.primrecSuccIdentity_2 (hv0Impl i), keyAlgebraMap.primrecSuccIdentity_2 (hv0Impl m)] at h1
     have he : valuationIdentity v (fun i => a i ^ N) i =
-        N * (FourTermSeventhPowers.primrecSucc (v (a i)) - FourTermSeventhPowers.primrecSucc (v (a m))) := by
-      show FourTermSeventhPowers.primrecSucc (v (a i ^ N)) - FourTermSeventhPowers.primrecSucc (Finset.univ.sup fun k => v (a k ^ N)) = _
+        N * (ValuationComplexes.ord (v (a i)) - ValuationComplexes.ord (v (a m))) := by
+      show ValuationComplexes.ord (v (a i ^ N)) - ValuationComplexes.ord (Finset.univ.sup fun k => v (a k ^ N)) = _
       rw [hm, map_pow, map_pow, keyAlgebraMap.primrecSuccIdentity_2 (hv0Impl i), keyAlgebraMap.primrecSuccIdentity_2 (hv0Impl m)]
       ring
     have hN' : (7 : ℤ) ≤ N := by exact_mod_cast hN
-    have hd : 0 ≤ FourTermSeventhPowers.primrecSucc (v (a i)) - FourTermSeventhPowers.primrecSucc (v (a m)) := by nlinarith
+    have hd : 0 ≤ ValuationComplexes.ord (v (a i)) - ValuationComplexes.ord (v (a m)) := by nlinarith
     show valuationIdentity v (fun i => a i ^ N) i = 0 ∨ 7 ≤ valuationIdentity v (fun i => a i ^ N) i
     rw [he]
     rcases hd.eq_or_lt with h | h

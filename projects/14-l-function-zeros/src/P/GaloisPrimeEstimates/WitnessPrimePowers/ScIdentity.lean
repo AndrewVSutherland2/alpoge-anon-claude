@@ -5,7 +5,7 @@ public import P.GaloisPrimeEstimates.ScaleParameters.ScIdentity
 @[expose] public section
 
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ZeroFreeHalfPlane
 
 theorem scIdentity (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (c₁ k : ℕ) (hc₁ : 1 ≤ c₁)
@@ -104,4 +104,4 @@ theorem scIdentity (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (c₁ k
     _ ≤ 1 * ((sc.T ^ k) ^ c₁)⁻¹ := by gcongr
     _ = ((sc.T ^ k) ^ c₁)⁻¹ := one_mul _
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

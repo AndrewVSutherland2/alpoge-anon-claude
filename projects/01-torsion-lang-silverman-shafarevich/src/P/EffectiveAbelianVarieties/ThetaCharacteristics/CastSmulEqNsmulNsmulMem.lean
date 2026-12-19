@@ -201,9 +201,9 @@ theorem inj (h : EvenSubmoduleCardZmultiplesData r e θ) (hr : r.Prime) (h₀ : 
     {a : ZmultiplesCarrier (Fin g)} {m : ℕ} (hm : (m : k) ≠ 0) (ha : m • a ∈ submoduleInProof_19 (Fin g)) {c : k}
     (hc : subIffIdeal (r ^ 2) e θ a = c • subIffIdeal (r ^ 2) e θ 0) : a ∈ submoduleInProof_19 (Fin g) := by
   have L := ringAut h hr.two_le h₀ hs
-  have mapsToIdentity := fun a l hl => addEqPow_18 h (pow_ne_zero 2 hr.ne_zero) a (l := l) hl
+  have argumentInProof_484 := fun a l hl => addEqPow_18 h (pow_ne_zero 2 hr.ne_zero) a (l := l) hl
   have st := fun a ha c hc => polynomialIdentity_2 h h₀ hs he (a := a) ha (c := c) hc
-  generalize subIffIdeal (r ^ 2) e θ = x at L mapsToIdentity st hc
+  generalize subIffIdeal (r ^ 2) e θ = x at L argumentInProof_484 st hc
   have m0 : (m : ℚ) ≠ 0 := Nat.cast_ne_zero.2 (by rintro rfl; exact hm Nat.cast_zero)
   have inj : ∀ y, ∀ s s' : k, s • x y = s' • x y → s = s' := fun y s s' e =>
     smul_left_injective k (L.ne y) e
@@ -245,17 +245,17 @@ theorem inj (h : EvenSubmoduleCardZmultiplesData r e θ) (hr : r.Prime) (h₀ : 
       rw [succ_nsmul, eq_div_of_mul_eq z0 (ad _ y), pow_succ, ← ih]
       ring
   obtain ⟨K, hK⟩ := it m
-  have K1 := inj 0 _ _ ((hK 0).symm.trans (mapsToIdentity 0 _ ha))
+  have K1 := inj 0 _ _ ((hK 0).symm.trans (argumentInProof_484 0 _ ha))
   rw [div_self z0, one_pow, mul_one, valueEqZero_1025, add_zero] at K1
   have four : r ^ 4 • a ∈ submoduleInProof_19 (Fin g) := aMemSubmodule_18 fun l hl => bMemO h he hm (by
     rw [← mulIdentity_964, Nat.cast_smul_eq_nsmul, smul_comm]
     exact zIdentity_10 hl (nsmul_mem ha _)) (by
-    have k1Impl := inj _ _ _ ((hK ((m : ℚ)⁻¹ • l)).symm.trans (mapsToIdentity _ _ ha))
+    have k1Impl := inj _ _ _ ((hK ((m : ℚ)⁻¹ • l)).symm.trans (argumentInProof_484 _ _ ha))
     rw [K1, mul_add, h.add, mul_right_inj' (algebraMapNeZero_2 h _), ← finrankEqSubmodule, ← Nat.cast_smul_eq_nsmul ℚ,
       smul_inv_smul₀ m0, mulIdentity_982, ← Nat.cast_smul_eq_nsmul ℚ, mulIdentity_964, inv_mul_cancel_left₀ m0,
       div_eq_iff z0] at k1Impl
-    have k2Impl := mapsToIdentity a l hl
-    have k3 := mapsToIdentity 0 l hl
+    have k2Impl := argumentInProof_484 a l hl
+    have k3 := argumentInProof_484 0 l hl
     have k4 := hC 0
     rw [add_zero] at k4
     rw [zero_add, valueEqZero_1025, add_zero] at k3

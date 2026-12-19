@@ -7,7 +7,7 @@ public import P.GaloisPrimeEstimates.ScaleParameters.LogBound
 
 noncomputable section
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.LeMulOfOneLeLeftMinTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.LeMulOfOneLeLeftMinTheory
 open ArithmeticProofFramework RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.InvAntiLeMulOfOneLeRightTheory
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -16,10 +16,10 @@ theorem existsMonoHsupp (w : PairMemDomUpperData L) (sc : UltrafilterTendstoAtTo
     {a : ℕ → ℝ → ℝ≥0} {R B e τ ε : ℝ} (ζ : w.NeZeroSubmoduleZModDigitsData sc.ω β q sc.n a R B e τ ε) (hR : R ≤ sc.G) (hB : B ≤ sc.G)
     (he : e ≤ sc.e) (hτ : sc.τ ≤ τ) (hε : ε ≤ sc.e) (hinImpl : w.subalgebraInProof sc.ω) (hs : MeasurableCondition sc.n a)
     (hl : ∀ m μ, a m μ ≤ 1) (hsupp : ∀ m μ, a m μ ≠ 0 → 1 < μ ∧ μ < sc.lo)
-    (submoduleZMod_124 : 10 * (Fintype.card w.D : ℝ) * sc.Y ^ sc.n ≤ sc.τ * q) (differentiableOnEqExp : (Fintype.card w.D : ℝ) * Real.log q ≤ sc.T) :
+    (submoduleZMod_124 : 10 * (Fintype.card w.D : ℝ) * sc.Y ^ sc.n ≤ sc.τ * q) (argumentInProof_397 : (Fintype.card w.D : ℝ) * Real.log q ≤ sc.T) :
     ∃ J : w.AtTopMeasureCondition sc β q a, J.Y = ζ.Y := by
   obtain ⟨ζ', h⟩ := ζ.mono w hR hB he hτ hε
-  exact ⟨⟨ζ', hinImpl, hs, hl, hsupp, submoduleZMod_124, differentiableOnEqExp⟩, h⟩
+  exact ⟨⟨ζ', hinImpl, hs, hl, hsupp, submoduleZMod_124, argumentInProof_397⟩, h⟩
 
 theorem powBoundInProof_302 {d Y B : ℝ} {k : ℕ} (hd : 1 ≤ d) (hY : 0 ≤ Y) (hB : 1 ≤ B) :
     Y * B ^ k ≤ d * Y * B ^ (k + 2) := by
@@ -76,4 +76,4 @@ def minMax_6 (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumConditio
   hPowBound_2 := (min_le_right _ _).trans (powBoundInProof_188 sc.tEqLeSelfPowLe cS).2
   hPowBound := hΛ
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.LeMulOfOneLeLeftMinTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.LeMulOfOneLeLeftMinTheory

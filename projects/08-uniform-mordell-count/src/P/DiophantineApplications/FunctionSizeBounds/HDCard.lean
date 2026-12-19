@@ -225,7 +225,7 @@ open Arithmetic.V.EffectiveForm
 private theorem powBoundInProof_1727 (x n : ℕ) (h : n ≤ x + 2) : (x + 2) ^ n ≤ (x + 2) ^ (x + 2) :=
   Nat.pow_le_pow_right (by omega) h
 
-private theorem dimBound_17 {G : ℕ → ℕ} (hG : ValuationCondition G) (a m k D : ℕ) (hD : G (G (a + m + k)) ≤ D) :
+private theorem dimBound_17 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (a m k D : ℕ) (hD : G (G (a + m + k)) ≤ D) :
     4 * (k + 1) * (2 + (m + 1) * (36 * a * (8 * (k + 1)) + 6)) ≤ D := by
   set u := a + m + k with hu
   set x := G u with hxu
@@ -250,7 +250,7 @@ private theorem dimBound_17 {G : ℕ → ℕ} (hG : ValuationCondition G) (a m k
       _ = (x + 2) ^ 6 := by ring
   exact h1.trans (h2.trans (h3.trans (h4.trans hDx)))
 
-private theorem dBound_12 {G : ℕ → ℕ} (hG : ValuationCondition G) (u D : ℕ) (hD : G (G u) ≤ D) : 216 ≤ D := by
+private theorem dBound_12 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (u D : ℕ) (hD : G (G u) ≤ D) : 216 ≤ D := by
   have hx : (u + 2) ^ 2 ≤ G u := (powBoundInProof_1727 u 2 (by omega)).trans (hG.2 u)
   have hPowLeX_3 : 4 ≤ G u := le_trans (by simpa using Nat.pow_le_pow_left (show 2 ≤ u + 2 by omega) 2) hx
   have h3 : (G u + 2) ^ 3 ≤ D := ((powBoundInProof_1727 (G u) 3 (by omega)).trans (hG.2 (G u))).trans hD
@@ -258,7 +258,7 @@ private theorem dBound_12 {G : ℕ → ℕ} (hG : ValuationCondition G) (u D : �
   norm_num at h6Impl
   omega
 
-private theorem powBoundInProof_1094 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) (hb : 216 ≤ b) :
+private theorem powBoundInProof_1094 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) (hb : 216 ≤ b) :
     1000 ≤ G (G b) ∧ 64 * b + 64 ≤ G (G b) ∧ G (64 * b) ≤ G (G b) ∧
       G (G b) ^ 5 ≤ G (G (G b)) := by
   set z := G b with hz

@@ -11,7 +11,7 @@ theorem aMemIntermediateField {L : Type} [CompleteRankLattice L] (v : GeometryPl
     dist (v.isUnitIffEval (m • x0)) (v.isUnitIffEval (m • x1)) ≤ 2 * m + √(m ^ 2 * (8 * X + 4) + 2 * m * c) := by
   have xNeZeroIsHomogeneousXNotMem : 0 ≤ X := hClosedBallMembership ▸ valueNonneg _
   have m0 : (0 : ℝ) ≤ m := m.2
-  have isOpenMemTarget : dist (v.isUnitIffEval (m • x0)) (v.isUnitIffEval (m • z)) ≤ 2 * m := by
+  have argumentInProof_479 : dist (v.isUnitIffEval (m • x0)) (v.isUnitIffEval (m • z)) ≤ 2 * m := by
     refine (v.integralIdentityIdentity _ _).1.trans ?_
     rw [L2Filtration.eqOrNeFieldSimpEq, L2Filtration.eqOrNeFieldSimpEq, RadialMetricAction.distIdentity]
     have h : dist x0.shiftByNegFirstMoment z.shiftByNegFirstMoment ≤ 2 := (L2Filtration.distBound_2 v.totalRank_eq_one x0 z).trans

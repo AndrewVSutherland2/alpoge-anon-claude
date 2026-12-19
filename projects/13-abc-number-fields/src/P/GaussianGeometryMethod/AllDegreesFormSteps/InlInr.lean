@@ -127,11 +127,11 @@ theorem transferFinish : HeightTransferCondition_25 := by
     have r := finishInProof_5 L.S P (Z ∘ Sum.inl) (Z ∘ Sum.inr) w w' a a' y₁ y₂ _ _ _ _ hP
       (fun α => hZImpl.1 _) (fun α => hZImpl.1 _) r₁ r₂ t
     rw [Sum.elim_comp_inl_inr] at r
-    obtain ⟨fr, isOpenMemTarget⟩ := r
-    refine ⟨fr, fun E hE => isOpenMemTarget E ?_⟩
+    obtain ⟨fr, argumentInProof_479⟩ := r
+    refine ⟨fr, fun E hE => argumentInProof_479 E ?_⟩
     obtain ⟨u, valuationLtOne_3⟩ := hE
     exact ⟨u, valuationLtOne_3.trans (by linarith [hL.arithmeticOrder.1])⟩
-  have evalEqZero_3 : L.S.FamImpl Z L.π := by
+  have argumentInProof_464 : L.S.FamImpl Z L.π := by
     intro P hP
     obtain ⟨E, u, valuationLtOne_3⟩ := (finishInProof_6 Z _ L.x hZImpl).1 L.S ok.factorialBound P hP
     exact ⟨E, u, valuationLtOne_3.trans (spanLeW hL ok.card)⟩
@@ -153,11 +153,11 @@ theorem transferFinish : HeightTransferCondition_25 := by
   obtain ⟨y, hFinishInlInr_2, hFinishInlInr⟩ := finish L hL Z Z id (inlInr_4 w w') (inlInr_4 w w')
     (inlInr_5 a a') (y₁ ⊞₂ y₂) g 1 (D + D' + ((c + c' + 1 : ℕ) : ℝ) * L.h)
     (c * L.ε + c' * L.ε + L.S.algebraicIndependentEqZero) (c * L.μ₁ + c' * L.μ₁ + L.S.lamBinEntropy_2)
-    one_pos (hIntegrableOnGtRel_2.box hIntegrableOnGtRel) hDle (by rw [one_smul, NNReal.coe_one, one_mul]; exact rep) evalEqZero_3 hZImpl.1 off
+    one_pos (hIntegrableOnGtRel_2.box hIntegrableOnGtRel) hDle (by rw [one_smul, NNReal.coe_one, one_mul]; exact rep) argumentInProof_464 hZImpl.1 off
     ⟨⟨fun _ _ => rfl, Function.surjective_id⟩, fun _ _ => rfl⟩ ok.card ok.sum
   refine ⟨y, hFinishInlInr_2, K.mono hFinishInlInr (by push_cast; linarith [addBound_132 hL hTransfer_13]) fun P _ hq => ?_⟩
-  obtain ⟨fr, isOpenMemTarget⟩ := hq
-  exact ⟨fr, fun E hE => (isOpenMemTarget E hE).trans (by push_cast; linarith [submatrixLeTrace hL])⟩
+  obtain ⟨fr, argumentInProof_479⟩ := hq
+  exact ⟨fr, fun E hE => (argumentInProof_479 E hE).trans (by push_cast; linarith [submatrixLeTrace hL])⟩
 
 end Arithmetic.AllDegreesForm.GaussianGeometryMethod.BoundedDegreeImpl
 

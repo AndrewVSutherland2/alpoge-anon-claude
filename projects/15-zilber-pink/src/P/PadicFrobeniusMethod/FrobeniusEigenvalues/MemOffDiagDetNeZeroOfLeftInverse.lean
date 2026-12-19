@@ -26,7 +26,7 @@ theorem eeInProof (k : ℕ) : ∀ S : Finset ℂ, S.card ≤ k → mvPolynomialI
     by_cases h : a ∈ S
     · rw [hu v a h]; exact ((rangeIff_2 v).1 m).1 _
     · simp [u, h]
-  refine ⟨fun a b => ∑ v ∈ V, u v a * u v b, fun a b => ?_, fun a measureInProof_2 b submoduleInProof_8 m c => ?_, fun σ a b => ?_, fun a measureInProof_2 b submoduleInProof_8 ne => ?_⟩
+  refine ⟨fun a b => ∑ v ∈ V, u v a * u v b, fun a b => ?_, fun a argumentInProof_487 b argumentInProof_510 m c => ?_, fun σ a b => ?_, fun a argumentInProof_487 b argumentInProof_510 ne => ?_⟩
   · refine (abs_sum_le_sum_abs _ _).trans ((sum_le_card_nsmul _ _ ((K : ℤ) * K) fun v m => ?_).trans ?_)
     · rw [abs_mul]; exact mul_le_mul (ub v m a) (ub v m b) (abs_nonneg _) K.cast_nonneg
     · have : V.card ≤ (2 * K + 1) ^ k := (card_filter_le _ _).trans (by
@@ -35,7 +35,7 @@ theorem eeInProof (k : ℕ) : ∀ S : Finset ℂ, S.card ≤ k → mvPolynomialI
       rw [nsmul_eq_mul, Nat.cast_mul, Nat.cast_mul K]
       exact mul_le_mul_of_nonneg_right (Int.ofNat_le.2 this) (mul_self_nonneg _)
   · rw [← sum_add_distrib]
-    exact sum_congr rfl fun v mv => by rw [← add_mul, hu v a measureInProof_2, hu v b submoduleInProof_8, hu v _ m, ((rangeIff_2 v).1 mv).2 _ _ ⟨_, m⟩ rfl]
+    exact sum_congr rfl fun v mv => by rw [← add_mul, hu v a argumentInProof_487, hu v b argumentInProof_510, hu v _ m, ((rangeIff_2 v).1 mv).2 _ _ ⟨_, m⟩ rfl]
   · let g : S ≃ S := σ.toEquiv.subtypeEquiv (st σ)
     have e : ∀ v a, u v (σ a) = u (v ∘ g) a := fun v a => by
       by_cases h : a ∈ S
@@ -52,11 +52,11 @@ theorem eeInProof (k : ℕ) : ∀ S : Finset ℂ, S.card ≤ k → mvPolynomialI
         have := ((rangeIff_2 v).1 mv).2 ⟨c, m⟩ ⟨c, m⟩ ⟨c, m⟩ (by simp [c0])
         rw [hu v c m, show v ⟨c, m⟩ = 0 by omega, mul_zero, mul_zero]
       · exact h c m c0
-    obtain ⟨v, h1, h2, h3⟩ := hK S (by simpa using c) Subtype.val ⟨a, measureInProof_2⟩ ⟨b, submoduleInProof_8⟩ ne
+    obtain ⟨v, h1, h2, h3⟩ := hK S (by simpa using c) Subtype.val ⟨a, argumentInProof_487⟩ ⟨b, argumentInProof_510⟩ ne
     have : ∑ v ∈ V, (u v a - u v b) * (u v a - u v b) = 0 := by
-      simp only [mul_sub, sub_mul, sum_sub_distrib, h0 a measureInProof_2, h0 b submoduleInProof_8, sub_self]
+      simp only [mul_sub, sub_mul, sum_sub_distrib, h0 a argumentInProof_487, h0 b argumentInProof_510, sub_self]
     have := (sum_eq_zero_iff_of_nonneg fun _ _ => mul_self_nonneg _).1 this v ((rangeIff_2 v).2 ⟨h1, h2⟩)
-    rw [mul_self_eq_zero, sub_eq_zero, hu _ _ measureInProof_2, hu _ _ submoduleInProof_8] at this
+    rw [mul_self_eq_zero, sub_eq_zero, hu _ _ argumentInProof_487, hu _ _ argumentInProof_510] at this
     exact h3 this
 theorem sMemEval (fx : subgroupRingAut) (k : ℕ) : ∀ (S : Finset ℂ) (R : ℕ), S.card ≤ k → mvPolynomialInProof_2 S → 0 ∈ S → (∀ b ∈ S, NilIsNilpotentEngelCases b ∧ ‖b‖ ≤ R) →
     ∃ (F : ℂ → ℂ) (W : ℕ), 0 < W ∧ W ≤ (R + 2) ^ subalgebraMatrixOfReal k ∧ (∀ (σ : ℂ ≃+* ℂ) b, σ (F b) = F (σ b)) ∧
@@ -77,7 +77,7 @@ theorem sMemEval (fx : subgroupRingAut) (k : ℕ) : ∀ (S : Finset ℂ) (R : �
     rcases ne.lt_or_gt with l | l
     · exact (evalEvalProdNe m c0 (sub_pos.2 l) (sub_nonpos.2 l.le)).symm
     · exact evalEvalProdNe m c0 (sub_pos.2 l) (sub_nonpos.2 l.le))
-  have mvPowerSeries_6 : Q.natDegree ≤ M := (natDegree_prod_le _ _).trans ((sum_le_card_nsmul _ _ _ fun x _ =>
+  have argumentInProof_492 : Q.natDegree ≤ M := (natDegree_prod_le _ _).trans ((sum_le_card_nsmul _ _ _ fun x _ =>
     (natDegree_sub_le _ _).trans (max_le (dg _ _) (dg _ _))).trans (hM ▸ Nat.mul_le_mul_right _
       (by rw [offDiag_card]; exact (Nat.sub_le _ _).trans (Nat.mul_le_mul c c))))
   obtain ⟨s, sl, hs⟩ : ∃ s ≤ M, Q.eval ↑(3 * s) ≠ 0 := by
@@ -102,7 +102,7 @@ theorem sMemEval (fx : subgroupRingAut) (k : ℕ) : ∀ (S : Finset ℂ) (R : �
     rw [← zpow_natCast, ← zpow_natCast, ← zpow_add₀ (u0 c m), Int.toNat_of_nonneg (by have := abs_le.1 (h c); omega)])
   have subfieldInProof_4 : ∀ a, ∏ c ∈ S, u c ^ e a c ≠ 0 := fun a => prod_ne_zero_iff.2 fun c m => zpow_ne_zero _ (u0 c m)
   refine ⟨fun a => ∏ c ∈ S, u c ^ e a c, W, submoduleInProof_24, ?_, fun σ b => st.inlMemInr σ fun c _ => by rw [map_zpow₀, us, e3Impl],
-    fun b => ⟨subfieldInProof_4 b, it _ (e1 b), ?_⟩, fun a measureInProof_2 b submoduleInProof_8 m => ?_, fun m m0 a measureInProof_2 b submoduleInProof_8 h => by_contra fun ne => ?_⟩
+    fun b => ⟨subfieldInProof_4 b, it _ (e1 b), ?_⟩, fun a argumentInProof_487 b argumentInProof_510 m => ?_, fun m m0 a argumentInProof_487 b argumentInProof_510 h => by_contra fun ne => ?_⟩
   · have b : 1 + R * (3 * s) ≤ (R + 2) ^ (3 * M + 1 + 1) := by
       rw [pow_succ]; exact le_trans (by nlinarith) (Nat.mul_le_mul_right _ (bLePow_2 _ R))
     refine le_trans ?_ (Nat.pow_le_pow_right (by omega) (Nat.mul_le_mul_left _ c))
@@ -114,8 +114,8 @@ theorem sMemEval (fx : subgroupRingAut) (k : ℕ) : ∀ (S : Finset ℂ) (R : �
     gcongr; exact (hS c m).2
   · simpa only [zpow_neg, prod_inv_distrib] using it (fun c => -e b c) fun c => (abs_neg _).trans_le (e1 b c)
   · rw [← prod_mul_distrib]
-    exact prod_congr rfl fun c matrixInProof_8 => by rw [e2 a measureInProof_2 b submoduleInProof_8 m, zpow_add₀ (u0 c matrixInProof_8)]
-  · refine hs ((eval_prod _ _ _).trans (prod_eq_zero (i := (a, b)) (mem_offDiag.2 ⟨measureInProof_2, submoduleInProof_8, ne⟩) ?_))
+    exact prod_congr rfl fun c matrixInProof_8 => by rw [e2 a argumentInProof_487 b argumentInProof_510 m, zpow_add₀ (u0 c matrixInProof_8)]
+  · refine hs ((eval_prod _ _ _).trans (prod_eq_zero (i := (a, b)) (mem_offDiag.2 ⟨argumentInProof_487, argumentInProof_510, ne⟩) ?_))
     rw [eval_sub, ev, ev, sub_eq_zero]
     refine aEqB_56 fx (p3Impl _) (p3Impl _) m0 ((div_pow _ _ _).trans ((div_eq_one_iff_eq (pow_ne_zero _ (subfieldInProof_4 b))).2 h)) ?_
     rw [← prod_div_distrib, ← prod_mul_distrib]
@@ -160,15 +160,15 @@ theorem aevalIdentity_4 (auImpl : SpecialPointFrobenius.DetMatrixCondition_2) (D
   have i1Impl : aeval (ad D.L ℚ (zeroLocusGt t)) Q * aeval (ad D.L ℚ (zeroLocusGt t)) P = 1 := (map_mul _ _ _).symm.trans
     ((h.eq fun b m => by rw [map_mul, map_one, hP b m, hQ b m, inv_mul_cancel₀ (NumberFieldLamCondition b).1]).trans (map_one _))
   have i2Impl := mul_eq_one_comm.1 i1Impl
-  have hm := aevalInProof_4 h fun a measureInProof_2 b submoduleInProof_8 m => by rw [hP a measureInProof_2, hP b submoduleInProof_8, hP _ m, hscalarImpl a measureInProof_2 b submoduleInProof_8 m]
-  have xEqZero : ∀ P : ℚ[X], aeval (0 : ℂ) P = 1 → matrixInProof_4 (aeval (ad D.L ℚ (zeroLocusGt t)) P) *ᵥ y = y := fun P h =>
+  have hm := aevalInProof_4 h fun a argumentInProof_487 b argumentInProof_510 m => by rw [hP a argumentInProof_487, hP b argumentInProof_510, hP _ m, hscalarImpl a argumentInProof_487 b argumentInProof_510 m]
+  have argumentInProof_444 : ∀ P : ℚ[X], aeval (0 : ℂ) P = 1 → matrixInProof_4 (aeval (ad D.L ℚ (zeroLocusGt t)) P) *ᵥ y = y := fun P h =>
     (idealSpanEqAeval eyImpl P).trans (by rw [totalDegreeIffEval (r := 1) (by rwa [map_zero, map_one]), one_smul])
   have ddImpl : ∀ P : ℚ[X], (∀ b ∈ S, NilIsNilpotentEngelCases (W * aeval b P)) → ∀ i j, ((d * W : ℕ) * aeval (ad D.L ℚ (zeroLocusGt t)) P i j).den = 1 := fun P h i j => by
     obtain ⟨z, hz⟩ := hd ((W : ℚ) • aeval (ad D.L ℚ (zeroLocusGt t)) P) (fun b m => ⟨_, h b m, fun v e => by
       rw [map_smul, smul_mulVec, idealSpanEqAeval e, mul_smul, Nat.cast_smul_eq_nsmul, Nat.cast_smul_eq_nsmul]⟩) i j
     rw [Nat.cast_mul, mul_assoc, ← show (z : ℚ) = d * (W * _) from hz, Rat.den_intCast]
-  refine ⟨_, d * W, ?_, ⟨mul_pos d0 submoduleInProof_24, (auImpl D y hy _ hm (det_ne_zero_of_left_inverse i1Impl) (xEqZero P ((hP 0 z).trans subfieldInProof_4))).1.2.2, _,
-    (auImpl D y hy _ (hm.fderivIdentity i2Impl) (det_ne_zero_of_left_inverse i2Impl) (xEqZero Q (by rw [hQ 0 z, subfieldInProof_4, inv_one]))).1.2.2, i1Impl, i2Impl, fun i j =>
+  refine ⟨_, d * W, ?_, ⟨mul_pos d0 submoduleInProof_24, (auImpl D y hy _ hm (det_ne_zero_of_left_inverse i1Impl) (argumentInProof_444 P ((hP 0 z).trans subfieldInProof_4))).1.2.2, _,
+    (auImpl D y hy _ (hm.fderivIdentity i2Impl) (det_ne_zero_of_left_inverse i2Impl) (argumentInProof_444 Q (by rw [hQ 0 z, subfieldInProof_4, inv_one]))).1.2.2, i1Impl, i2Impl, fun i j =>
     ⟨ddImpl P (fun b m => hP b m ▸ (NumberFieldLamCondition b).2.1) i j, ddImpl Q (fun b m => hQ b m ▸ (NumberFieldLamCondition b).2.2) j i⟩⟩, aeval_mem_adjoin_singleton ℚ _,
     fun m m0 => ?_⟩
   · rw [pow_mul]
@@ -177,7 +177,7 @@ theorem aevalIdentity_4 (auImpl : SpecialPointFrobenius.DetMatrixCondition_2) (D
   obtain ⟨G, hG⟩ := univGtPow rangeIdentity_2 st (F := id) (FrameCondition_2 m m0) (fun σ b _ => by rw [map_pow, hcoordEach]) fun _ _ _ => rfl
   have hDLeG : aeval (aeval (ad D.L ℚ (zeroLocusGt t)) P ^ m) G = ad D.L ℚ (zeroLocusGt t) := by
     rw [← map_pow, aeval_algHom_apply]
-    exact (h.eq fun b submoduleInProof_8 => by rw [← aeval_algHom_apply, map_pow, hP b submoduleInProof_8, aeval_X]; exact hG b submoduleInProof_8).trans (aeval_X _)
+    exact (h.eq fun b argumentInProof_510 => by rw [← aeval_algHom_apply, map_pow, hP b argumentInProof_510, aeval_X]; exact hG b argumentInProof_510).trans (aeval_X _)
   refine ⟨Set.mem_of_eq_of_mem hDLeG.symm (aeval_mem_adjoin_singleton ℚ _), fun a => ⟨fun e => ?_, fun e => ?_⟩⟩
   · rw [← hDLeG, aevalIdentity_77 (e.trans (one_smul ℚ a).symm), totalDegreeIffEval (r := 0) (by simpa [subfieldInProof_4] using hG 0 z), zero_smul]
   · rw [← map_pow, aevalIdentity_77 (e.trans (zero_smul ℚ a).symm), totalDegreeIffEval (r := 1) (by simp [hP 0 z, subfieldInProof_4]), one_smul]

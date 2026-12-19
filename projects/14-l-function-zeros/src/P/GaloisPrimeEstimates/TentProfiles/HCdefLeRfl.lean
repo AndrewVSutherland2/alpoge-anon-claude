@@ -14,7 +14,7 @@ public import P.GaloisPrimeEstimates.TentProfiles.PowLeLam
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.CeilLtAddOneDivLeDivIffTheory
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -163,8 +163,8 @@ theorem hCdefLeRfl (h : LamNeZeroCondition L) : NeZeroLogCondition L := by
   have hPowEqBy_130 : 2 * hi ≤ 8 * T ^ 5 * hi := by
     have : (1 : ℝ) ≤ T ^ 5 := one_le_pow₀ coefficientNormInProof
     exact mul_le_mul_of_nonneg_right (by linarith) (by linarith)
-  obtain ⟨extInProof, hU2Impl, hNormLeExp⟩ := powLeLam_7 (c := c) hT hLoNonneg_2 hLLeU hPowEqBy_130
-  obtain ⟨hHP_16, hHP_14, hHP_11⟩ := powLeLam_8 hC hT hSBound_8 hlo hlh hX hY (by positivity) hU2Impl hNormLeExp (hAddSubgroupMembership_2 _ hPowEqBy_130)
+  obtain ⟨extInProof, argumentInProof_197, hNormLeExp⟩ := powLeLam_7 (c := c) hT hLoNonneg_2 hLLeU hPowEqBy_130
+  obtain ⟨hHP_16, hHP_14, hHP_11⟩ := powLeLam_8 hC hT hSBound_8 hlo hlh hX hY (by positivity) argumentInProof_197 hNormLeExp (hAddSubgroupMembership_2 _ hPowEqBy_130)
   have unitInProof_4 := one _ _ (by positivity) (hk1Impl _ extInProof) extInProof hHP_16 hHP_14 hHP_11
   have hU := FilterPrimesPrimesCondition.lamPos_4 hLoNonneg_2 (by positivity : (0 : ℝ) < 2 * hi) hm1 rfl
   obtain ⟨hL1Impl, hLogHeightIdentity_3, hL3, frameInProof_5, frameInProof_10⟩ := addLePow_20 (c := c) hT hLoNonneg_2 hlh
@@ -201,4 +201,4 @@ theorem hCdefLeRfl (h : LamNeZeroCondition L) : NeZeroLogCondition L := by
     (by positivity) hf1 coeffCondition_100 unitInProof_4 hLr
   exact monoInProof_5 (evalIff_24 hSumEqZero (by linarith) hSBound_8) hAlgebraMapEqAeval_2 hfe
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

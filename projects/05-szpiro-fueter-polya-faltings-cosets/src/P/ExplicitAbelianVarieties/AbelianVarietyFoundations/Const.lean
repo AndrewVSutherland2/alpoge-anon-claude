@@ -297,7 +297,7 @@ theorem existsAdditiveSurjective_2 {G : Type} [CommGroup G] [TopologicalSpace G]
     have h2 : a.toMul ∈ H := hb ▸ H.pow_index_mem b
     exact h2
   refine ⟨F, hs, ?_, ?_, ⟨k, hF.mono fun v h => congrArg Additive.toMul h, mvPolynomialInProof,
-    hasFDerivAt_of_restrictScalars ℝ k3 rfl⟩, fun E _ _ w L ltOfLeOfNeSubAddCancel h2 => ?_⟩
+    hasFDerivAt_of_restrictScalars ℝ k3 rfl⟩, fun E _ _ w L argumentInProof_482 h2 => ?_⟩
   · have h1 : ∀ᶠ v in 𝓝 0, F v = 0 → v = 0 := by
       filter_upwards [hF, t2.eventually l2Impl, k2Impl] with v h1 h2 h3 h4
       have h5 : e.symm (k v) = 1 := h1.symm.trans h4
@@ -326,8 +326,8 @@ theorem existsAdditiveSurjective_2 {G : Type} [CommGroup G] [TopologicalSpace G]
     have q2Impl : Tendsto (Prod.snd : E × E → _) (𝓝 0) (𝓝 0) := continuous_snd.tendsto 0
     obtain ⟨F', hF'⟩ :=
       NormImageSubLeOfNormFderivLeNormTheory.fIdentity_35 (E := fun v => l (e (w v).toMul)) (by
-      filter_upwards [((t1.comp (ltOfLeOfNeSubAddCancel.comp q1Impl)).prodMk_nhds (t1.comp (ltOfLeOfNeSubAddCancel.comp q2Impl))).eventually a2,
-        (ltOfLeOfNeSubAddCancel.comp q1Impl).eventually l1, (ltOfLeOfNeSubAddCancel.comp q2Impl).eventually l1] with z h3 h4 h5
+      filter_upwards [((t1.comp (argumentInProof_482.comp q1Impl)).prodMk_nhds (t1.comp (argumentInProof_482.comp q2Impl))).eventually a2,
+        (argumentInProof_482.comp q1Impl).eventually l1, (argumentInProof_482.comp q2Impl).eventually l1] with z h3 h4 h5
       simp only [Function.comp] at h3 h4 h5
       rw [← h3, h4, h5, map_add, toMul_add])
     have h3 : HasFDerivAt F' L 0 := by
@@ -336,7 +336,7 @@ theorem existsAdditiveSurjective_2 {G : Type} [CommGroup G] [TopologicalSpace G]
       exact (h4.congr_of_eventuallyEq hF').congr_fderiv (by ext; simp)
     refine NormImageSubLeOfNormFderivLeNormTheory.metricEventuallyNhdsIffEq_2 (F := w) (F' :=
       F.comp L.toLinearMap.toAddMonoidHom) ?_
-    filter_upwards [hF', ltOfLeOfNeSubAddCancel.eventually b1Impl] with v h4 h5
+    filter_upwards [hF', argumentInProof_482.eventually b1Impl] with v h4 h5
     rw [tendstoNhdsUniqueTendstoConstNhdsEq_2 h3] at h4
     exact h5.symm.trans (congrArg F h4.symm)
 

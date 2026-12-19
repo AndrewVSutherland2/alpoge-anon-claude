@@ -11,7 +11,7 @@ noncomputable section
 namespace Corollaries.LogCotangent.PointConditionCondition_3
 open Arithmetic.V.EffectiveForm
 
-theorem algOfSizeGtAlgebraMap_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : BallEtaleSizedIteratesData G) {S : UltrafilterTendstoTendstoCharZero} {g : ℕ} {θ : S.k}
+theorem algOfSizeGtAlgebraMap_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hT : BallEtaleSizedIteratesData G) {S : UltrafilterTendstoTendstoCharZero} {g : ℕ} {θ : S.k}
     {Ω : Type} [Field Ω] [CharZero Ω] [IsAlgClosed Ω] [Algebra S.k Ω] [Algebra S.E Ω] [IsScalarTower S.k S.E Ω]
     {P : S.G.Point Ω} {o : Fin (S.r + 1)} {ξ : Fin (S.r + 1) → Ω}
     {T : Finset (Fin (S.r + 1))} (hbasis : IsTranscendenceBasis S.E fun t : T => ξ t)
@@ -26,7 +26,7 @@ theorem algOfSizeGtAlgebraMap_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (h
   have hcard := Γ.card
   have coefficientNormInProof : Γ.T.card ≤ S.r + 1 := by simpa using Finset.card_le_card (Finset.subset_univ Γ.T)
   have hT2Impl : T.card ≤ S.r + 1 := by simpa using Finset.card_le_card (Finset.subset_univ T)
-  have liftInProof_38 : G g + 1 ≤ G (G g) := hG.addLeMax 1 (G g)
+  have liftInProof_38 : G g + 1 ≤ G (G g) := hG.add_le_iterate 1 (G g)
   have hfam : E.FamImpl (G (G g)) fun o : Option T => o.elim (algebraMap C Ω x) fun t : T => ξ t := by
     refine ⟨?_, ?_, fun o => ?_⟩
     · simp only [E, Fintype.card_sum, Fintype.card_fin, Fintype.card_coe]

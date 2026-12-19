@@ -60,7 +60,7 @@ theorem subEqAddNegNegRight {ε δ : FlipCondition m ℚ_[l]} {E : ℝ} (hE : 1 
 
 theorem normLeOneInProof_22 (c : ℚ_[l]) : ∃ (k s : ℕ), ‖c - (((k : ℚ) / (l : ℚ) ^ s : ℚ) : ℚ_[l])‖ ≤ 1 := by
   have hl : (1 : ℝ) < l := by exact_mod_cast (Fact.out : l.Prime).one_lt
-  have hAlgebraMapNeZero : (0 : ℝ) < l := by linarith
+  have argumentInProof_405 : (0 : ℝ) < l := by linarith
   obtain ⟨s, hs⟩ := pow_unbounded_of_one_lt ‖c‖ hl
   have hz : ‖(l : ℚ_[l]) ^ s * c‖ ≤ 1 := by
     rw [norm_mul, norm_pow, Padic.norm_p, inv_pow, inv_mul_le_iff₀ (by positivity)]
@@ -142,7 +142,7 @@ theorem eqZeroOrPosHaveI : NumberFieldPrimeCondition_18 := by
   rcases Nat.eq_zero_or_pos m with rfl | hm
   · intro i; exact i.elim0
   haveI : Nonempty (Fin m) := ⟨⟨0, hm⟩⟩
-  have hAlgebraMapNeZero : (l : ℚ) ≠ 0 := by exact_mod_cast (Fact.out : l.Prime).ne_zero
+  have argumentInProof_405 : (l : ℚ) ≠ 0 := by exact_mod_cast (Fact.out : l.Prime).ne_zero
   have hl1Impl : (1 : ℝ) < l := by exact_mod_cast (Fact.out : l.Prime).one_lt
   have extInProof_4 : ∀ a ∈ canonicalHeights_3 (l := l) '' Set.range ω, ∀ b ∈ canonicalHeights_3 (l := l) '' Set.range ω, Commute a b := by
     rintro _ ⟨_, ⟨f, rfl⟩, rfl⟩ _ ⟨_, ⟨g, rfl⟩, rfl⟩
@@ -267,7 +267,7 @@ theorem eqZeroOrPosHaveI : NumberFieldPrimeCondition_18 := by
     have h1 : (isAlgebraicIff A) i j = ((l ^ (S * N) : ℕ) : ℚ) * ((ω x) ^ N) i j := by
       rw [← hA, hy', map_mul, map_natCast, map_pow, ← nsmul_eq_mul, Matrix.smul_apply, nsmul_eq_mul]
     have h2 : ((ω x) ^ N) i j = (A i j : ℚ) / (l : ℚ) ^ (S * N) := by
-      rw [eq_div_iff (pow_ne_zero _ hAlgebraMapNeZero)]
+      rw [eq_div_iff (pow_ne_zero _ argumentInProof_405)]
       have h3 : (isAlgebraicIff A) i j = (A i j : ℚ) := rfl
       rw [h3] at h1
       push_cast at h1
@@ -291,7 +291,7 @@ theorem eqZeroOrPosHaveI : NumberFieldPrimeCondition_18 := by
     choose z hz using hNormLeX N
     refine ⟨Matrix.of z, ?_⟩
     ext i j
-    have hle0 : ((l : ℚ) ^ e) ≠ 0 := pow_ne_zero _ hAlgebraMapNeZero
+    have hle0 : ((l : ℚ) ^ e) ≠ 0 := pow_ne_zero _ argumentInProof_405
     show ((l : ℚ) ^ e)⁻¹ * (z i j : ℚ) = _
     rw [← hz i j]
     field_simp

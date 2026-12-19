@@ -68,34 +68,34 @@ theorem mulLeCoeffCondition : ∃ C c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemD
   obtain ⟨R₀, hF⟩ := hSubMemIdeal
   have hValueNeZero_16 : (0 : ℝ≥0) < ϖ := lt_of_lt_of_le one_pos hOneStrictBound_5
   have hptImpl : FamilyOperations.GcdCondition (![0, 1, 2] : Fin 3 → ℤ) (1, 0) := ⟨by decide, fun v => by simp⟩
-  have h1 : ∀ i : Fin 3, Le act (FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i)) (z (artinLSeriesFilter_2 i)))
-      (FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i)) (FamImpl.filterLocal (w := w) (Γ := Δ) ρ)) (4 * δ) := by
+  have h1 : ∀ i : Fin 3, Le act (FamImpl.smul (padicIntDistinct (threePoints i)) (z (threePoints i)))
+      (FamImpl.smul (padicIntDistinct (threePoints i)) (FamImpl.filterLocal (w := w) (Γ := Δ) ρ)) (4 * δ) := by
     intro i
-    refine FamilyOperations.actInProof (FamilyOperations.actSmul (hz (artinLSeriesFilter_2 i)) (padicIntDistinct (artinLSeriesFilter_2 i))) ?_
-    have : (padicIntDistinct (artinLSeriesFilter_2 i) : ℝ) ≤ 4 := by
-      cases h : artinLSeriesFilter_2 i <;> simp [padicIntDistinct]
+    refine FamilyOperations.actInProof (FamilyOperations.actSmul (hz (threePoints i)) (padicIntDistinct (threePoints i))) ?_
+    have : (padicIntDistinct (threePoints i) : ℝ) ≤ 4 := by
+      cases h : threePoints i <;> simp [padicIntDistinct]
       norm_num
     nlinarith
   have h2 := FamilyOperations.actInProof_7 injectiveInProof_2 (pt := (1, 0)) ⟨by decide, fun v => by simp⟩ (by norm_num) hValueNeZero_16 (R := R) (R' := R₀) h1
-    (fun i => hLogLeR_2 (artinLSeriesFilter_2 i)) (fun i => hF (artinLSeriesFilter_2 i))
+    (fun i => hLogLeR_2 (threePoints i)) (fun i => hF (threePoints i))
   have h3 : Le act (famInProof_3 ϖ R z) (FamImpl.smul 3 (FamilyOperations.aevalEqAlgebraMap injectiveInProof_2 (1, 0) ϖ R₀
-      fun i => FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i)) (FamImpl.filterLocal (w := w) (Γ := Δ) ρ)))
+      fun i => FamImpl.smul (padicIntDistinct (threePoints i)) (FamImpl.filterLocal (w := w) (Γ := Δ) ρ)))
       (3 * (4 * δ + 20 * o + 100 / ϖ)) := by
     rw [famInProof_3]
     convert FamilyOperations.actSmul h2 3 using 1
     push_cast
     ring
   have h4 : FamilyOperations.CondSuccCondition (FamImpl.smul 3 (FamilyOperations.aevalEqAlgebraMap injectiveInProof_2 (1, 0) ϖ R₀
-      fun i => FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i)) (FamImpl.filterLocal (w := w) (Γ := Δ) ρ)))
+      fun i => FamImpl.smul (padicIntDistinct (threePoints i)) (FamImpl.filterLocal (w := w) (Γ := Δ) ρ)))
       (FamImpl.filterLocal (w := w) (Γ := Δ) (10 * ρ)) (400 * o + 4000 / ϖ) := by
     rcases eq_zero_or_pos ρ with hρ | hρ
     · subst hρ
-      have ez : (fun i : Fin 3 => FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i)) (FamImpl.filterLocal (w := w) (Γ := Δ) 0))
+      have ez : (fun i : Fin 3 => FamImpl.smul (padicIntDistinct (threePoints i)) (FamImpl.filterLocal (w := w) (Γ := Δ) 0))
           = fun _ => (FamilyOperations.aevalIff : FamImpl w Δ) := by
         funext i
         apply yIdentity_65
         funext X
-        show padicIntDistinct (artinLSeriesFilter_2 i) • (0 : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry X = (0 : w.A.M.F)
+        show padicIntDistinct (threePoints i) • (0 : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry X = (0 : w.A.M.F)
         rw [RadialMetricAction.valueEqZero_3, RadialMetricAction.valueEqZero_10]
       have epImpl : FamImpl.filterLocal (w := w) (Γ := Δ) (10 * 0) = FamImpl.smul 3 (FamilyOperations.aevalIff : FamImpl w Δ) := by
         apply yIdentity_65
@@ -105,7 +105,7 @@ theorem mulLeCoeffCondition : ∃ C c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemD
       rw [ez, epImpl]
       have hz0Impl : FamilyOperations.CoeffCondition_3 (FamilyOperations.aevalIff : FamImpl w Δ) (R₀ / ϖ) o := by
         intro X hX
-        obtain ⟨u, hu, -⟩ := hF (artinLSeriesFilter_2 0) X hX
+        obtain ⟨u, hu, -⟩ := hF (threePoints 0) X hX
         refine ⟨(0 : ℝ≥0) • u, (hu.smul 0).mono (by simp; positivity), ?_⟩
         show dist ((0 : ℝ≥0) • u) (0 : w.A.M.F) ≤ o
         rw [RadialMetricAction.valueEqZero_3, dist_self]
@@ -121,22 +121,22 @@ theorem mulLeCoeffCondition : ∃ C c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemD
     · have kInProof : ρ ≠ 0 := hρ.ne'
       have hρr : (0 : ℝ) < ρ := hρ
       set n : Fin 3 → ℕ := ![4, 3, 3] with hn
-      have el : (fun i : Fin 3 => FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i)) (FamImpl.filterLocal (w := w) (Γ := Δ) ρ))
+      have el : (fun i : Fin 3 => FamImpl.smul (padicIntDistinct (threePoints i)) (FamImpl.filterLocal (w := w) (Γ := Δ) ρ))
           = fun i => FamImpl.smul ρ (FamilyOperations.distDistBound (n i : ℝ≥0) id (FamilyOperations.aevalIff : FamImpl w Δ)) := by
         funext i
         apply yIdentity_65
         funext X
-        show padicIntDistinct (artinLSeriesFilter_2 i) • ρ • entropyFiltration w.A.toGaussianGeometry X
+        show padicIntDistinct (threePoints i) • ρ • entropyFiltration w.A.toGaussianGeometry X
           = ρ • ((0 : w.A.M.F) ⊞₂ (n i : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry fun o => id (X o))
         rw [RadialMetricAction.xIdentity, smul_smul, smul_smul]
         congr 1
-        fin_cases i <;> simp [n, padicIntDistinct, artinLSeriesFilter_2, mul_comm]
+        fin_cases i <;> simp [n, padicIntDistinct, threePoints, mul_comm]
       rw [el, famIdentity_26 injectiveInProof_2 (1, 0) ϖ R₀ kInProof]
       have ht : (0 : ℝ≥0) < ϖ * ρ := mul_pos hValueNeZero_16 hρ
       have hToNNRealEqCoeToNNReal_9 : (0 : ℝ) < ϖ := hValueNeZero_16
       have hz : FamilyOperations.CoeffCondition_3 (FamilyOperations.aevalIff : FamImpl w Δ) (R₀ / ((ϖ * ρ : ℝ≥0) : ℝ)) (o / ρ) := by
         intro X hX
-        obtain ⟨u, hu, -⟩ := hF (artinLSeriesFilter_2 0) X hX
+        obtain ⟨u, hu, -⟩ := hF (threePoints 0) X hX
         refine ⟨(0 : ℝ≥0) • u, (hu.smul 0).mono (by simp; positivity), ?_⟩
         show dist ((0 : ℝ≥0) • u) (0 : w.A.M.F) ≤ o / ρ
         rw [RadialMetricAction.valueEqZero_3, dist_self]
@@ -144,9 +144,9 @@ theorem mulLeCoeffCondition : ∃ C c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemD
       have iooCarrier_4 : ∀ v, FamilyOperations.CoeffCondition_3 (FamilyOperations.distDistBound (n v : ℝ≥0) id (FamilyOperations.aevalIff : FamImpl w Δ))
           (R₀ / ((ϖ * ρ : ℝ≥0) : ℝ)) (o / ρ) := by
         intro v X hX
-        obtain ⟨u, hu, hd⟩ := hF (artinLSeriesFilter_2 v) X hX
+        obtain ⟨u, hu, hd⟩ := hF (threePoints v) X hX
         have eyImpl : (FamilyOperations.distDistBound (n v : ℝ≥0) id (FamilyOperations.aevalIff : FamImpl w Δ)).Y X
-            = ρ⁻¹ • (FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 v)) (FamImpl.filterLocal (w := w) (Γ := Δ) ρ)).Y X := by
+            = ρ⁻¹ • (FamImpl.smul (padicIntDistinct (threePoints v)) (FamImpl.filterLocal (w := w) (Γ := Δ) ρ)).Y X := by
           have := congrArg (fun y : FamImpl w Δ => y.Y X) (congrFun el v)
           rw [this]
           show _ = ρ⁻¹ • ρ • _
@@ -162,13 +162,13 @@ theorem mulLeCoeffCondition : ∃ C c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemD
           exact mul_le_mul_of_nonneg_left hd (by positivity)
       have hF1Impl : FamilyOperations.CoeffCondition_3 (FamImpl.filterLocal (w := w) (Γ := Δ) 1) (R₀ / ((ϖ * ρ : ℝ≥0) : ℝ)) (o / ρ) := by
         intro X hX
-        obtain ⟨u, hu, hd⟩ := hF (artinLSeriesFilter_2 0) X hX
+        obtain ⟨u, hu, hd⟩ := hF (threePoints 0) X hX
         have eyImpl : (FamImpl.filterLocal (w := w) (Γ := Δ) 1).Y X
-            = (4 * ρ)⁻¹ • (FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 0)) (FamImpl.filterLocal (w := w) (Γ := Δ) ρ)).Y X := by
-          show (1 : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry X = (4 * ρ)⁻¹ • padicIntDistinct (artinLSeriesFilter_2 0) • ρ • entropyFiltration w.A.toGaussianGeometry X
+            = (4 * ρ)⁻¹ • (FamImpl.smul (padicIntDistinct (threePoints 0)) (FamImpl.filterLocal (w := w) (Γ := Δ) ρ)).Y X := by
+          show (1 : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry X = (4 * ρ)⁻¹ • padicIntDistinct (threePoints 0) • ρ • entropyFiltration w.A.toGaussianGeometry X
           rw [smul_smul, smul_smul]
           congr 1
-          simp only [artinLSeriesFilter_2, padicIntDistinct, Matrix.cons_val_zero]
+          simp only [threePoints, padicIntDistinct, Matrix.cons_val_zero]
           field_simp
         refine ⟨(4 * ρ)⁻¹ • u, ?_, ?_⟩
         · refine (hu.smul (4 * ρ)⁻¹).mono ?_

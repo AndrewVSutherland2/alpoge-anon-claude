@@ -38,8 +38,8 @@ theorem hwEqZero {E Ω ι κ ν : Type} [Field E] [IsAlgClosed E] [Field Ω] [Al
       liftInProof (IsLocalization.mk' Lp t s) = v ↔ wittVector_22 t = wittVector_22 s * v := fun t s v => IsLocalization.lift_mk'_spec _ _ _ _
   have hLogLeLx : ∀ (t : MvPolynomial ι E) (s : P.primeCompl) (v : E),
       lx (IsLocalization.mk' Lp t s) = v ↔ mvPolynomialMonomial t = mvPolynomialMonomial s * v := fun t s v => IsLocalization.lift_mk'_spec _ _ _ _
-  let dEqAdd : Subalgebra E Ω := liftInProof.range
-  let rr : Lp →+* dEqAdd := (liftInProof.rangeRestrict : Lp →+* dEqAdd)
+  let argumentInProof_457 : Subalgebra E Ω := liftInProof.range
+  let rr : Lp →+* argumentInProof_457 := (liftInProof.rangeRestrict : Lp →+* argumentInProof_457)
   have hrrImpl : Function.Surjective rr := liftInProof.rangeRestrict_surjective
   let hEqInProof_70 : Lp →+* E := lx
   have hkerImpl : RingHom.ker rr ≤ RingHom.ker hEqInProof_70 := by
@@ -51,9 +51,9 @@ theorem hwEqZero {E Ω ι κ ν : Type} [Field E] [IsAlgClosed E] [Field Ω] [Al
       exact this
     rw [hMvPolynomialPrimeCompl, mul_zero] at h0
     exact (hLogLeLx t s 0).2 (by rw [mul_zero]; exact hWx _ h0)
-  let finiteIndexInProof_29 : dEqAdd →+* E := rr.liftOfSurjective hrrImpl ⟨hEqInProof_70, hkerImpl⟩
+  let finiteIndexInProof_29 : argumentInProof_457 →+* E := rr.liftOfSurjective hrrImpl ⟨hEqInProof_70, hkerImpl⟩
   have hRangeMembership : ∀ z, finiteIndexInProof_29 (rr z) = lx z := fun z => rr.liftOfSurjective_comp_apply hrrImpl ⟨hEqInProof_70, hkerImpl⟩ z
-  have hunit : ∀ z : dEqAdd, finiteIndexInProof_29 z ≠ 0 → IsUnit z := by
+  have hunit : ∀ z : argumentInProof_457, finiteIndexInProof_29 z ≠ 0 → IsUnit z := by
     intro z hz
     obtain ⟨y, rfl⟩ := hrrImpl z
     obtain ⟨⟨t, s⟩, rfl⟩ := IsLocalization.mk'_surjective P.primeCompl y
@@ -65,7 +65,7 @@ theorem hwEqZero {E Ω ι κ ν : Type} [Field E] [IsAlgClosed E] [Field Ω] [Al
   have hAlgebraMapEqIsLocalization_3 : ∀ p, finiteIndexInProof_29 (rr (algebraMap _ Lp p)) = mvPolynomialMonomial p := fun p => (hRangeMembership _).trans (IsLocalization.lift_eq _ _)
   have hBNotMemRoots : ∀ j, MvPolynomial.map (algebraMap ℤ E) (b j) ∈ P.primeCompl := fun j h =>
     hb j (by rw [← aevalIdentity_69 (E := E)]; exact RingHom.mem_ker.1 h)
-  let isLocalizationMk : κ → dEqAdd := fun j => rr (IsLocalization.mk' Lp (MvPolynomial.map (algebraMap ℤ E) (a j)) ⟨_, hBNotMemRoots j⟩)
+  let isLocalizationMk : κ → argumentInProof_457 := fun j => rr (IsLocalization.mk' Lp (MvPolynomial.map (algebraMap ℤ E) (a j)) ⟨_, hBNotMemRoots j⟩)
   have hLogLeR : ∀ j, (isLocalizationMk j : Ω) = w j := fun j => by
     show liftInProof _ = w j
     rw [hMvPolynomialPrimeCompl]
@@ -78,15 +78,15 @@ theorem hwEqZero {E Ω ι κ ν : Type} [Field E] [IsAlgClosed E] [Field Ω] [Al
     show aeval x (MvPolynomial.map (algebraMap ℤ E) (a j)) = aeval x (MvPolynomial.map (algebraMap ℤ E) (b j)) * _
     rw [aevalIdentity_69, aevalIdentity_69]
     field_simp
-  let subringWittVector_2 : ι → dEqAdd := fun i => rr (algebraMap (MvPolynomial ι E) Lp (X i))
+  let subringWittVector_2 : ι → argumentInProof_457 := fun i => rr (algebraMap (MvPolynomial ι E) Lp (X i))
   have extInProof_6 : ∀ i, (subringWittVector_2 i : Ω) = W i := fun i => (hembImpl _).trans (by simp [wittVector_22])
   have hGInProof_7 : ∀ i, finiteIndexInProof_29 (subringWittVector_2 i) = x i := fun i => (hAlgebraMapEqIsLocalization_3 _).trans (by simp [mvPolynomialMonomial])
-  let ρ : MvPolynomial κ ℤ →+* dEqAdd := (aeval isLocalizationMk : MvPolynomial κ ℤ →ₐ[ℤ] dEqAdd).toRingHom
-  have hρ : (algebraMap dEqAdd Ω).comp ρ = (aeval w).toRingHom :=
+  let ρ : MvPolynomial κ ℤ →+* argumentInProof_457 := (aeval isLocalizationMk : MvPolynomial κ ℤ →ₐ[ℤ] argumentInProof_457).toRingHom
+  have hρ : (algebraMap argumentInProof_457 Ω).comp ρ = (aeval w).toRingHom :=
     MvPolynomial.ringHom_ext (fun n => by simp [ρ]) (fun j => by simp [ρ, hLogLeR])
   have hAevalIdentity_46 : finiteIndexInProof_29.comp ρ = (aeval fun j => aeval x (a j) / aeval x (b j)).toRingHom :=
     MvPolynomial.ringHom_ext (fun n => by simp [ρ]) (fun j => by simp [ρ, hAevalIdentity_148])
-  have hint : ∀ l, IsIntegral dEqAdd (η l) := by
+  have hint : ∀ l, IsIntegral argumentInProof_457 (η l) := by
     intro l
     have hu0 : finiteIndexInProof_29 (ρ (R l).leadingCoeff) ≠ 0 := by
       rw [← RingHom.comp_apply, hAevalIdentity_46]; exact hlead l
@@ -94,45 +94,45 @@ theorem hwEqZero {E Ω ι κ ν : Type} [Field E] [IsAlgClosed E] [Field Ω] [Al
     have hNeInProof : ρ (R l).leadingCoeff ≠ 0 := fun h => hu0 (by rw [h, map_zero])
     have hlc : ((R l).map ρ).leadingCoeff = ρ (R l).leadingCoeff :=
       Polynomial.leadingCoeff_map_of_leadingCoeff_ne_zero ρ hNeInProof
-    refine ⟨Polynomial.C (↑u⁻¹ : dEqAdd) * (R l).map ρ,
+    refine ⟨Polynomial.C (↑u⁻¹ : argumentInProof_457) * (R l).map ρ,
       Polynomial.monic_C_mul_of_mul_leadingCoeff_eq_one (by rw [hlc, ← hu, Units.inv_mul]), ?_⟩
     rw [Polynomial.eval₂_mul, Polynomial.eval₂_map, hρ, hR l, mul_zero]
-  let S' : Subalgebra dEqAdd Ω := Algebra.adjoin dEqAdd (Set.range η)
-  have hS' : ∀ y : S', IsIntegral dEqAdd (y : Ω) := fun y =>
-    (mem_integralClosure_iff dEqAdd Ω).1 (Algebra.adjoin_le (Set.range_subset_iff.2 fun l =>
-      (mem_integralClosure_iff dEqAdd Ω).2 (hint l)) y.2)
-  obtain ⟨ψ, hψ, -⟩ := Corollaries.LogCotangent.IsDomainFiniteTypeCondition_2.castSuccEqLast (R := dEqAdd) (S := S') (F := Ω) (L := E)
+  let S' : Subalgebra argumentInProof_457 Ω := Algebra.adjoin argumentInProof_457 (Set.range η)
+  have hS' : ∀ y : S', IsIntegral argumentInProof_457 (y : Ω) := fun y =>
+    (mem_integralClosure_iff argumentInProof_457 Ω).1 (Algebra.adjoin_le (Set.range_subset_iff.2 fun l =>
+      (mem_integralClosure_iff argumentInProof_457 Ω).2 (hint l)) y.2)
+  obtain ⟨ψ, hψ, -⟩ := Corollaries.LogCotangent.IsDomainFiniteTypeCondition_2.castSuccEqLast (R := argumentInProof_457) (S := S') (F := Ω) (L := E)
     (fun _ _ h => Subtype.ext h) S'.val 1 one_ne_zero (fun y => ⟨0, by simpa using hS' y⟩) finiteIndexInProof_29 (by simp)
   let A : Subalgebra E Ω := S'.restrictScalars E
-  have hcomm : ∀ e : E, ψ (algebraMap dEqAdd S' (algebraMap E dEqAdd e)) = e := fun e => by
+  have hcomm : ∀ e : E, ψ (algebraMap argumentInProof_457 S' (algebraMap E argumentInProof_457 e)) = e := fun e => by
     rw [← RingHom.comp_apply, hψ]
-    have : algebraMap E dEqAdd e = rr (algebraMap _ Lp (C e)) := Subtype.ext (by rw [hembImpl]; simp [wittVector_22])
+    have : algebraMap E argumentInProof_457 e = rr (algebraMap _ Lp (C e)) := Subtype.ext (by rw [hembImpl]; simp [wittVector_22])
     rw [this, hAlgebraMapEqIsLocalization_3]
     simp [mvPolynomialMonomial]
   let f : A →+* S' := RingHom.codRestrict (A.val : A →+* Ω) S' fun z => (Subalgebra.mem_restrictScalars E).1 z.2
   have hf : ∀ z : A, (f z : Ω) = z := fun z => rfl
   have hCNotMemAdjoin : ∀ e : E, (ψ.comp f) (algebraMap E A e) = e := fun e => by
-    have h : f (algebraMap E A e) = algebraMap dEqAdd S' (algebraMap E dEqAdd e) := Subtype.ext (by
+    have h : f (algebraMap E A e) = algebraMap argumentInProof_457 S' (algebraMap E argumentInProof_457 e) := Subtype.ext (by
       rw [hf, Subalgebra.coe_algebraMap, Subalgebra.coe_algebraMap]
-      exact (IsScalarTower.algebraMap_apply E dEqAdd Ω e))
+      exact (IsScalarTower.algebraMap_apply E argumentInProof_457 Ω e))
     rw [RingHom.comp_apply, h]
     exact hcomm e
   obtain ⟨φ, hφψ⟩ : ∃ φ : A →ₐ[E] E, ∀ (v : Ω) (h : v ∈ A), φ ⟨v, h⟩ = ψ ⟨v, h⟩ :=
     ⟨{ toRingHom := ψ.comp f, commutes' := hCNotMemAdjoin }, fun v h => rfl⟩
-  have hRS : ∀ r : dEqAdd, (r : Ω) ∈ A := fun r => (Subalgebra.mem_restrictScalars E).2 (S'.algebraMap_mem r)
+  have hRS : ∀ r : argumentInProof_457, (r : Ω) ∈ A := fun r => (Subalgebra.mem_restrictScalars E).2 (S'.algebraMap_mem r)
   have hAMembership : ∀ i, W i ∈ A := fun i => by rw [← extInProof_6 i]; exact hRS _
   have hwA : ∀ j, w j ∈ A := fun j => by rw [← hLogLeR j]; exact hRS _
   have algebraMapInProof_165 : ∀ l, η l ∈ A := fun l => (Subalgebra.mem_restrictScalars E).2 (Algebra.subset_adjoin ⟨l, rfl⟩)
-  have hvalImpl : ∀ (v : Ω) (r : dEqAdd), (r : Ω) = v → ∀ h : v ∈ A, φ ⟨v, h⟩ = finiteIndexInProof_29 r := by
+  have hvalImpl : ∀ (v : Ω) (r : argumentInProof_457), (r : Ω) = v → ∀ h : v ∈ A, φ ⟨v, h⟩ = finiteIndexInProof_29 r := by
     rintro v r rfl h
-    have e : (⟨r, h⟩ : S') = algebraMap dEqAdd S' r := Subtype.ext (Subalgebra.coe_algebraMap S' r).symm
+    have e : (⟨r, h⟩ : S') = algebraMap argumentInProof_457 S' r := Subtype.ext (Subalgebra.coe_algebraMap S' r).symm
     exact (hφψ _ h).trans ((congrArg ψ e).trans (RingHom.congr_fun hψ r))
   have hφw : (fun j => φ ⟨w j, hwA j⟩) = fun j => aeval x (a j) / aeval x (b j) :=
     funext fun j => by rw [hvalImpl (w j) (isLocalizationMk j) (hLogLeR j) (hwA j), hAevalIdentity_148 j]
   refine ⟨A, φ, hAMembership, hwA, algebraMapInProof_165, fun i => by rw [hvalImpl (W i) (subringWittVector_2 i) (extInProof_6 i) (hAMembership i), hGInProof_7 i],
     fun j => by rw [hvalImpl (w j) (isLocalizationMk j) (hLogLeR j) (hwA j), hAevalIdentity_148 j], fun l => ?_⟩
   rw [hφw, hφψ]
-  let ρ' : MvPolynomial κ ℤ →+* S' := (algebraMap dEqAdd S').comp ρ
+  let ρ' : MvPolynomial κ ℤ →+* S' := (algebraMap argumentInProof_457 S').comp ρ
   have hval' : ∀ p, (ρ' p : Ω) = aeval w p := fun p => by
     rw [RingHom.comp_apply, Subalgebra.coe_algebraMap]
     exact RingHom.congr_fun hρ p
@@ -228,7 +228,7 @@ private theorem aevalEqAlgebraMap_5 {κ F : Type} [Fintype κ] [CommRing F] {d :
   rw [this]
   ring
 
-theorem aevalNeZero_14 {E Ω ι κ : Type} [Field E] [Field Ω] [Algebra E Ω] [Fintype κ] {G : ℕ → ℕ} (hG : ValuationCondition G)
+theorem aevalNeZero_14 {E Ω ι κ : Type} [Field E] [Field Ω] [Algebra E Ω] [Fintype κ] {G : ℕ → ℕ} (hG : IsGrowthFunction G)
     {M g' g'' : ℕ} (hM : G (g' + g'' + Fintype.card κ) ≤ M) (W : ι → Ω) (x : ι → E)
     (hAevalNeZero_3 : ∀ h : MvPolynomial ι ℤ, Bounded M h → aeval W h ≠ 0 → aeval x h ≠ 0) (a b : κ → MvPolynomial ι ℤ)
     (hab : ∀ j, Bounded g' (a j) ∧ Bounded g' (b j)) (w : κ → Ω) (hb : ∀ j, aeval W (b j) ≠ 0)

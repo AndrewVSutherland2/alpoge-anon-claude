@@ -15,7 +15,7 @@ theorem addGt_169 {X μ : Type} [Fintype μ] {C : HasDerivAtCondition X} {d e : 
       .mul (ha (φ.comp (m.flip fun j => if i = j then 1 else 0))) (hb (.proj i)))
 
 theorem mulIdentity_41 {X κ μ ι : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X] [Fintype κ] [Fintype μ]
-    [Fintype ι] [Nonempty ι] {C : HasDerivAtCondition X} {y : ℕ} {ξ : X → X →L[ℝ] X} {b : ℕ → ℕ} (submoduleInProof_8 : Monotone b) (hC : SmoothSmoothBijContDiffOnData C y ξ)
+    [Fintype ι] [Nonempty ι] {C : HasDerivAtCondition X} {y : ℕ} {ξ : X → X →L[ℝ] X} {b : ℕ → ℕ} (argumentInProof_510 : Monotone b) (hC : SmoothSmoothBijContDiffOnData C y ξ)
     (hb : NormedAddCommGroupNormedSpace_4 C b) (hy : 16 ≤ y) (h1 : finrank ℝ X = Fintype.card κ) (h2 : Fintype.card κ ≤ y) (h3 : Fintype.card μ ≤ y)
     (h4 : Fintype.card ι ≤ y) (m : (μ → ℝ) →L[ℝ] (μ → ℝ) →L[ℝ] μ → ℝ) (o : μ → ℝ)
     (as : ∀ u v w, m (m u v) w = m u (m v w)) (oneMemPow : ∀ u, m u o = u) (powBoundInProof : ∀ u, m o u = u) (oneBound : ‖o‖ ≤ 1)
@@ -73,7 +73,7 @@ theorem mulIdentity_41 {X κ μ ι : Type} [NormedAddCommGroup X] [NormedSpace �
   have maxInProof : (y : ℝ) ^ 2 ≤ y ^ 4 := pow_le_pow_right₀ (by linarith) (by norm_num)
   have main := avImpl (N := N) (K := 3 * y ^ 4) (l := l) (ψ := Sum.elim (fun j p => ψ j p.1.1) fun a p => P p a)
     (g := fun n => Sum.elim (0 : κ → ℝ) n) (Metric.isOpen_ball (x := o) (ε := 1 / (2 * y))) (by simp [hd])
-    (continuous_pi (by rintro (i | i); exacts [continuous_const, continuous_apply i])) Finset.univ submoduleInProof_8
+    (continuous_pi (by rintro (i | i); exacts [continuous_const, continuous_apply i])) Finset.univ argumentInProof_510
     ((smoothBijSmooth.1 _ _ y _).1 (3 * y) (by omega) N2) (continuousLinearEquivProdAssoc submoduleMatrix.smooth (continuousLinearEquivProdAssoc hC.smooth hb))
     ⟨cl, ⟨fun p => m.flip (c p.1.1), fun p hp u v e => by
         rw [← (cc _ hp.1.1 u).1, show m u _ = m v _ from e, (cc _ hp.1.1 v).1], fun e φ => .congr (fun p hp => by
@@ -138,7 +138,7 @@ theorem mulIdentity_41 {X κ μ ι : Type} [NormedAddCommGroup X] [NormedSpace �
     ENNReal.ofReal_le_natCast, show (2 * (1 / (2 * y)) : ℝ) = (y : ℝ)⁻¹ by field_simp, inv_pow,
     mul_inv_le_iff₀' (by positivity), ← Nat.cast_pow, ← Nat.cast_mul, Nat.cast_le, ← mul_assoc, ← mul_pow, hd,
     Finset.card_univ, Fintype.card_sum, Fintype.card_sum] at main
-  refine main.trans (Nat.mul_le_mul ((Nat.pow_le_pow_left ?_ _).trans (Nat.pow_le_pow_right (by positivity) h3)) (submoduleInProof_8 ?_))
+  refine main.trans (Nat.mul_le_mul ((Nat.pow_le_pow_left ?_ _).trans (Nat.pow_le_pow_right (by positivity) h3)) (argumentInProof_510 ?_))
   · calc _ ≤ y * ((y + y) * (3 * y ^ 4) * (2 * (3 * y ^ 4))) := by gcongr
       _ = 36 * y ^ 10 := by ring
       _ ≤ y ^ 2 * y ^ 10 := Nat.mul_le_mul_right _ (by nlinarith)

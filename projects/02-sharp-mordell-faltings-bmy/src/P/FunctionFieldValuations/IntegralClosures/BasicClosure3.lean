@@ -9,7 +9,7 @@ theorem basicClosure_3 (h : ContractData_6) : ValuationSubringDetLogCondition :=
   obtain ⟨φ, hφ, hTraceIdentity_2, hMeasurableIdentity_2, polynomialEqMvPolynomial, el⟩ := transcendentalEqDetLog hU (h.closure K L W hW f hf).2.2.1 hf m
   simp only [AnalyticOnNhdSubfieldCondition.detLog, polynomialEqMvPolynomial, el]
   obtain ⟨fin, ne, -, top, cl, -⟩ := h.closure K L W hW φ hTraceIdentity_2
-  have isOpenMemTarget := (h.contractInProof K L W hW φ hTraceIdentity_2 U hU).2.2.2.2.2.2.1 hMeasurableIdentity_2
+  have argumentInProof_479 := (h.contractInProof K L W hW φ hTraceIdentity_2 U hU).2.2.2.2.2.2.1 hMeasurableIdentity_2
   obtain ⟨a, ha, va⟩ := genEqAeval hU hφ hMeasurableIdentity_2
   have mem : φ - algebraMap K L a ∈ detLog W φ U := sub_mem (subringLeDetLog_2 hφ subringMembership_8) (algebraMapMemLoc ha)
   have a0 : φ - algebraMap K L a ≠ 0 := fun e => hTraceIdentity_2 (sub_eq_zero.1 e ▸ isAlgebraic_algebraMap a)
@@ -52,7 +52,7 @@ theorem basicClosure_3 (h : ContractData_6) : ValuationSubringDetLogCondition :=
         map_mul, Q.2.2 _ (by simpa using c0), one_mul] at this
       exact this.not_gt (Q.specMapIdentity (le x hx))
     refine ((valuationStrictBound_7 hU differentiableOnIdentity).2 fun x hx => ⟨?_, lt x hx⟩).symm
-    obtain ⟨c, hc, l⟩ := isOpenMemTarget x hx
+    obtain ⟨c, hc, l⟩ := argumentInProof_479 x hx
     simpa using (bijectiveKer W Q).add_mem _ _ (((bijectiveKer W Q).valuation_le_one_iff _).1
       (lt _ (sub_mem hx (algebraMapMemLoc hc)) l).le) ((differentiableOnIdentity c).2 hc)
   have hB : ∀ V ∈ isReducedCompleteOrthogonal W φ, subringInProof_23 W.toSubring φ ≤ V.V.toSubring := fun V rangeIff_2 => subringLeToSubring V.above rangeIff_2.1

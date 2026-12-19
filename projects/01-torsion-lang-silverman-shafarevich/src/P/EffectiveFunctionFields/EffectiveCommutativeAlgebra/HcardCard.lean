@@ -15,7 +15,7 @@ theorem totalDegreeBound_29 {Λ σ : Type} [CommRing Λ] (p : MvPolynomial σ �
   unfold totalDegree
   exact Finset.sup_mono (support_map_subset _ _)
 
-theorem powBoundInProof_1788 {G : ℕ → ℕ} (hG : ValuationCondition G) {g n a b β : ℕ} (hn : n ≤ g) (ha : a ≤ g) (hb
+theorem powBoundInProof_1788 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {g n a b β : ℕ} (hn : n ≤ g) (ha : a ≤ g) (hb
     : b ≤ g)
     (hβ : β ≤ G g) :
     n + b + b * (β + 1) ^ n ≤ G^[6] g ∧
@@ -24,31 +24,31 @@ theorem powBoundInProof_1788 {G : ℕ → ℕ} (hG : ValuationCondition G) {g n 
       (b * (β + 1) ^ n + 1)! * (a * (β + g + 1) ^ n * (2 ^ g * 2 ^ g) + 1) ^ (b * (β + 1) ^ n + 1)
           + n * β +
         (β + 1) ^ n ≤ G^[11] g := by
-  have g1 : g ≤ G^[1] g := hG.bLePow 1 g
+  have g1 : g ≤ G^[1] g := hG.le_iterate 1 g
   have hAevalEqDFunLike : β ≤ G^[1] g := by simpa using hβ
-  have wittVector_7 : 1 ≤ G^[1] g := by have := hG.valuationStrictBound_2 g; simp only [Function.iterate_one]; omega
-  have s2 : β + g ≤ G^[2] g := hG.add_memInProof hAevalEqDFunLike g1
-  have hCardEqPolynomialIdentity : β + 1 ≤ G^[2] g := hG.add_memInProof hAevalEqDFunLike wittVector_7
-  have s3Impl : β + g + 1 ≤ G^[3] g := hG.add_memInProof s2 (hG.up wittVector_7 (by norm_num))
-  have primrecGtPair : (β + g + 1) ^ n ≤ G^[4] g := hG.derivIdealSheafIterate_pow_le s3Impl (hG.up (hn.trans g1) (by norm_num))
-  have q4Impl : (β + 1) ^ n ≤ G^[4] g := hG.derivIdealSheafIterate_pow_le (hG.up hCardEqPolynomialIdentity (by norm_num)) (hG.up (hn.trans g1) (by
+  have wittVector_7 : 1 ≤ G^[1] g := by have := hG.lt_apply g; simp only [Function.iterate_one]; omega
+  have s2 : β + g ≤ G^[2] g := hG.add_le_iterate_succ hAevalEqDFunLike g1
+  have hCardEqPolynomialIdentity : β + 1 ≤ G^[2] g := hG.add_le_iterate_succ hAevalEqDFunLike wittVector_7
+  have s3Impl : β + g + 1 ≤ G^[3] g := hG.add_le_iterate_succ s2 (hG.up wittVector_7 (by norm_num))
+  have primrecGtPair : (β + g + 1) ^ n ≤ G^[4] g := hG.pow_le_iterate_succ s3Impl (hG.up (hn.trans g1) (by norm_num))
+  have q4Impl : (β + 1) ^ n ≤ G^[4] g := hG.pow_le_iterate_succ (hG.up hCardEqPolynomialIdentity (by norm_num)) (hG.up (hn.trans g1) (by
       norm_num))
-  have MvPolynomialTotalDegreeCondition_10 : a * (β + g + 1) ^ n ≤ G^[5] g := hG.mulLeMax (hG.up (ha.trans g1) (by norm_num)) primrecGtPair
-  have matrixLeSubmodule : b * (β + 1) ^ n ≤ G^[5] g := hG.mulLeMax (hG.up (hb.trans g1) (by norm_num)) q4Impl
+  have MvPolynomialTotalDegreeCondition_10 : a * (β + g + 1) ^ n ≤ G^[5] g := hG.mul_le_iterate_succ (hG.up (ha.trans g1) (by norm_num)) primrecGtPair
+  have matrixLeSubmodule : b * (β + 1) ^ n ≤ G^[5] g := hG.mul_le_iterate_succ (hG.up (hb.trans g1) (by norm_num)) q4Impl
   have t2 : 2 ^ g ≤ G^[2] g := hG.powLeExp g1
-  have t3Impl : 2 ^ g * 2 ^ g ≤ G^[3] g := hG.mulLeMax t2 t2
-  have AlgebraicNumbersProjCondition : a * (β + g + 1) ^ n * (2 ^ g * 2 ^ g) ≤ G^[6] g := hG.mulLeMax MvPolynomialTotalDegreeCondition_10 (hG.up t3Impl (by norm_num))
-  have AlgebraicNumbersProjCondition_3 : a * (β + g + 1) ^ n * (2 ^ g * 2 ^ g) + 1 ≤ G^[7] g := hG.add_memInProof AlgebraicNumbersProjCondition (hG.up wittVector_7 (by
+  have t3Impl : 2 ^ g * 2 ^ g ≤ G^[3] g := hG.mul_le_iterate_succ t2 t2
+  have AlgebraicNumbersProjCondition : a * (β + g + 1) ^ n * (2 ^ g * 2 ^ g) ≤ G^[6] g := hG.mul_le_iterate_succ MvPolynomialTotalDegreeCondition_10 (hG.up t3Impl (by norm_num))
+  have AlgebraicNumbersProjCondition_3 : a * (β + g + 1) ^ n * (2 ^ g * 2 ^ g) + 1 ≤ G^[7] g := hG.add_le_iterate_succ AlgebraicNumbersProjCondition (hG.up wittVector_7 (by
       norm_num))
-  have evalNeEvalEval : b * (β + 1) ^ n + 1 ≤ G^[6] g := hG.add_memInProof matrixLeSubmodule (hG.up wittVector_7 (by norm_num))
-  have euclideanSpace : (b * (β + 1) ^ n + 1)! ≤ G^[7] g := hG.factorialLeExp evalNeEvalEval
-  have NumberFieldAlgebraicNumbersCondition_3 := hG.derivIdealSheafIterate_pow_le AlgebraicNumbersProjCondition_3 (hG.up evalNeEvalEval (by norm_num : 6 ≤ 7))
-  have AckFrameCondition_2 := hG.mulLeMax (hG.up euclideanSpace (by norm_num : 7 ≤ 8)) NumberFieldAlgebraicNumbersCondition_3
-  have nβ : n * β ≤ G^[2] g := hG.mulLeMax (hn.trans g1) hAevalEqDFunLike
-  have AckFrameCondition := hG.add_memInProof AckFrameCondition_2 (hG.up nβ (by norm_num : 2 ≤ 9))
-  have hAddMemIdentity_3 := hG.add_memInProof AckFrameCondition (hG.up q4Impl (by norm_num : 4 ≤ 10))
-  have N2 : n + b ≤ G^[2] g := hG.add_memInProof (hn.trans g1) (hb.trans g1)
-  exact ⟨hG.add_memInProof (hG.up N2 (by norm_num)) matrixLeSubmodule, AckFrameCondition_2, hAddMemIdentity_3⟩
+  have evalNeEvalEval : b * (β + 1) ^ n + 1 ≤ G^[6] g := hG.add_le_iterate_succ matrixLeSubmodule (hG.up wittVector_7 (by norm_num))
+  have euclideanSpace : (b * (β + 1) ^ n + 1)! ≤ G^[7] g := hG.factorial_le_iterate_succ evalNeEvalEval
+  have NumberFieldAlgebraicNumbersCondition_3 := hG.pow_le_iterate_succ AlgebraicNumbersProjCondition_3 (hG.up evalNeEvalEval (by norm_num : 6 ≤ 7))
+  have AckFrameCondition_2 := hG.mul_le_iterate_succ (hG.up euclideanSpace (by norm_num : 7 ≤ 8)) NumberFieldAlgebraicNumbersCondition_3
+  have nβ : n * β ≤ G^[2] g := hG.mul_le_iterate_succ (hn.trans g1) hAevalEqDFunLike
+  have AckFrameCondition := hG.add_le_iterate_succ AckFrameCondition_2 (hG.up nβ (by norm_num : 2 ≤ 9))
+  have hAddMemIdentity_3 := hG.add_le_iterate_succ AckFrameCondition (hG.up q4Impl (by norm_num : 4 ≤ 10))
+  have N2 : n + b ≤ G^[2] g := hG.add_le_iterate_succ (hn.trans g1) (hb.trans g1)
+  exact ⟨hG.add_le_iterate_succ (hG.up N2 (by norm_num)) matrixLeSubmodule, AckFrameCondition_2, hAddMemIdentity_3⟩
 
 theorem hcardCard_7 : LiftIsFieldCondition_2 := by
   intro hH G G' hL hD g σ μ ι _ _ _ A hA

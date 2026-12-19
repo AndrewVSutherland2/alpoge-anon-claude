@@ -16,7 +16,7 @@ open PureShimura.Z.subringInProof (subringInProof_33 valuationIdentity_10 ratLog
 open PureShimura.AdelicGaloisAction.Ab (subringInProof_77)
 open PureShimuraBounds.CanonicalModels (expAevalIdentity subgroupEquiv_3 TrdegOverCondition Val TotalDegreeMatrixCondition succHG matrixEqTrace monotoneIterateOfIdLeLtAckRightLe_2 ofNatLeSubsemiringDep impOfNatLe matrixCommuteEq)
 variable {D : Dt} {α : FlipCondition D.n ℚ} {q k n r M Z : ℕ} {f : MatrixMvPolynomialCondition D.n ℝ → ℂ} {θ g : MatrixMvPolynomialCondition D.n ℝ → Fin r → ℂ} {y : MatrixMvPolynomialCondition D.n ℝ} {F : ℕ → ℕ} {S : EvenAevalIdentityValuationData}
-  (lv : PureShimura.F.CanonicalHeightsImpl) (it : mvPolynomialInProof_2.MvPolynomialTopCondition) (cn : AutomorphicForms.BasisAevalIdentityCondition) (sl : AdelicGaloisAction.SL)
+  (lv : PureShimura.F.MemCongruenceSubgroupIff) (it : mvPolynomialInProof_2.MvPolynomialTopCondition) (cn : AutomorphicForms.BasisAevalIdentityCondition) (sl : AdelicGaloisAction.SL)
 
 theorem valuationBound {κ : Type} [Fintype κ] (i₀ : κ) (x : κ → ℂ) : ∃ i, ‖x‖ ≤ ‖x i‖ :=
   have : Nonempty κ := ⟨i₀⟩
@@ -24,7 +24,7 @@ theorem valuationBound {κ : Type} [Fintype κ] (i₀ : κ) (x : κ → ℂ) : �
 theorem isAlgebraicInProof_16 {z : ℚ} (h : IsAlgebraicSubringCondition Z z) : IsAlgebraicSubringCondition Z (z : ℝ) := h.imp fun P u => ⟨u.1, u.2.1, u.2.2.1,
   (Polynomial.aeval_algHom_apply (Rat.castHom ℝ).toIntAlgHom z P).trans (by rw [u.2.2.2, map_zero])⟩
 def rangeIdentity_3 (θ g : MatrixMvPolynomialCondition D.n ℝ → Fin r → ℂ) (n : ℕ) (x : MatrixMvPolynomialCondition D.n ℝ) (p : Fin r × Fin r) : ℂ := θ x p.1 ^ n * g x p.2
-theorem rangeIdentity_283 (B : ContainsSpecialLinearImpl Z) (l : n ≤ Z) (a : expAevalIdentity Z (θ y)) (b : expAevalIdentity Z (g y)) : expAevalIdentity (A 2 Z) (rangeIdentity_3 θ g n y) := by
+theorem rangeIdentity_283 (B : IsLarge Z) (l : n ≤ Z) (a : expAevalIdentity Z (θ y)) (b : expAevalIdentity Z (g y)) : expAevalIdentity (A 2 Z) (rangeIdentity_3 θ g n y) := by
   obtain ⟨a0, s, s0, a⟩ := a
   obtain ⟨b0Impl, t, t0, b⟩ := b
   obtain ⟨i, u⟩ := Function.ne_iff.1 a0
@@ -50,7 +50,7 @@ theorem rangeIdentity_233 (W : mvPolynomialInProof_2.submoduleInProof_3 D 3 θ k
   refine (b _).trans (mul_le_mul (le_abs_self C) ?_ (by positivity) (abs_nonneg C))
   rw [pow_mul]
   exact pow_le_pow_left₀ (by positivity) t j
-theorem polynomialIdentityBound_3 (addBound_3 : PureShimura.F.LieSubmoduleCondition) (mulVecLinArithmeticAction : PureShimura.F.SymplecticGroupSubDepCondition) (lieClosure : PureShimura.F.LieClosureCondition) (z : ContainsSpecialLinearImpl Z) (n : D.n ≤ Z) (h : D.subsemiringDep D α) (s : subalgebraInProof_3 Z α) (c : subgroupEquiv_3 D Z y) :
+theorem polynomialIdentityBound_3 (addBound_3 : PureShimura.F.LieSubmoduleCondition) (mulVecLinArithmeticAction : PureShimura.F.SymplecticGroupSubDepCondition) (lieClosure : PureShimura.F.LieClosureCondition) (z : IsLarge Z) (n : D.n ≤ Z) (h : D.subsemiringDep D α) (s : subalgebraInProof_3 Z α) (c : subgroupEquiv_3 D Z y) :
     subgroupEquiv_3 D (A 1 Z) (valuationStrictBound D α y) := by
   obtain ⟨-, -, a, b, -⟩ := mulVecLinArithmeticAction D D _ _ y h (L.submoduleSpanInduction (addBound_3 D ⊤ y ⟨c.1.1, fun _ _ _ _ => trivial, fun _ _ => L.yMemSubmodule⟩).2.2.2.2.1)
   exact ⟨((lieClosure D).2.1 _ (shiftBoundSubtype h c.1.1)).2 ((congrArg (D.minpolyIdentity · _) b).trans (a.trans (((lieClosure D).2.1 y c.1.1).1 c.1))),
@@ -61,7 +61,7 @@ theorem co (G : submoduleCompletion F) (nm : ExplicitInequalitiesImpl F S) (sd :
     ⟨fun x => by simp, ⟨by rw [z, Matrix.mul_zero], c.1.2⟩, fun x _ => by rw [z, zero_mulVec, zero_add]; exact c.1.1⟩
   simp only [z, zero_mulVec, zero_add] at d
   have r := (nm.nm D M Z sd l).r
-  have B : ContainsSpecialLinearImpl (F Z) := sd.1.trans (succHG G Z)
+  have B : IsLarge (F Z) := sd.1.trans (succHG G Z)
   generalize (S.C D).θ M = θ at *
   have := ForAllDataInProof.intermediateFieldInProof_11.sAImpl B
   have : mulIdentity (sAImpl B) ((S.C D).r M) 0 := ⟨r⟩
@@ -130,7 +130,7 @@ theorem pyImpl (subringMonomial : AppendBijTheory.ValCondition_3 F) (va : Append
   obtain ⟨n, rfl⟩ := Nat.exists_eq_add_one_of_ne_zero bs.2.1.ne'
   have b2Impl := (u B).trans (u _)
   have b3Impl := b2Impl.trans (u _)
-  have B2Impl : ContainsSpecialLinearImpl (F (F B)) := le_trans sd.1 b2Impl
+  have B2Impl : IsLarge (F (F B)) := le_trans sd.1 b2Impl
   have : mulIdentity (cardGt B2Impl) n 0 := ⟨n.le_succ.trans k2Impl⟩
   have : mulIdentity (cardGt B2Impl) k 0 := ⟨k1Impl.trans b2Impl⟩
   have : mulIdentity (cardGt B2Impl) ((S.C D).r M) 0 := ⟨N.r⟩
@@ -168,7 +168,7 @@ theorem succHGAnalyticAt {H : ℕ → ℕ} (hH : ∀ x, F^[30] x ≤ H x) {R R' 
   have l2Impl := (u _).trans l
   have l1 := (u _).trans l2Impl
   have analyticAtInProof := (u _).trans l1
-  have expLeNorm : ∀ x, ContainsSpecialLinearImpl x → subringInProof 3 x := fun x b => ⟨by decide, dvd_rfl, le_trans (by decide) b⟩
+  have expLeNorm : ∀ x, IsLarge x → subringInProof 3 x := fun x b => ⟨by decide, dvd_rfl, le_trans (by decide) b⟩
   have s1 := ofNatLeSubsemiringDep sd (u R)
   have N := nm.nm D 3 R sd (expLeNorm R sd.1)
   obtain ⟨k, k1Impl, bs⟩ := N.bs

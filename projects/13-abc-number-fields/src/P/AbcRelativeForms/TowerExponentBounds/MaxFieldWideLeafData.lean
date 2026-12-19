@@ -9,7 +9,7 @@ open Arithmetic.AllDegreesForm Arithmetic.AllDegreesForm.UniformVojtaSteps
 open AbcStatement (ht)
 open Arithmetic.WittVectorMethod.Core (ModelInProof)
 open Arithmetic.V.DegreeOneTransfer (specialize SubmoduleDenCondition MvPolynomialDenCondition MvPolynomialIsHomogeneousCondition_5)
-open Arithmetic.V.EffectiveForm (Bounded NumberFieldQuotOfSizeCondition ChainLiftValidData)
+open Arithmetic.V.EffectiveForm (Bounded NumberFieldQuotOfSizeCondition HoldsAbove)
 open Fintype (card)
 
 variable (a : ℕ) (G : ℕ → ℕ)
@@ -98,15 +98,15 @@ structure MaxFieldWideLeafData : Prop where
 variable {a} in
 theorem bGtLtSuccSelf (s : MaxFieldWideLeafData) (maxInProof_9 : ArithmeticRelativeFormCondition_16) (logInProof : NumberFieldLogFinrankCondition) (cancel : NumberFieldCondition_5)
     (denominator : NumberFieldAbcStatementCondition) (lifts : ExplicitInequalitiesImpl.IdealMvPolynomialCondition_9) (sizes : FinitePlaceCoreTheory.NumberFieldInfinitePlaceCondition_4) (bGt : MonotoneConditionCondition)
-    (rankLePow : ArithmeticCondition_16) (height : IntermediateFieldSubmoduleMatrixData NumberFieldQuotOfSizeCondition) (formallySmoothIsLocalRing : IntermediateFieldSubmoduleMatrixData EffectiveForm.ModelProximityRelations.MvPolynomialBoundedDegreeCondition_2)
+    (argumentInProof_502 : ArithmeticCondition_16) (height : IntermediateFieldSubmoduleMatrixData NumberFieldQuotOfSizeCondition) (formallySmoothIsLocalRing : IntermediateFieldSubmoduleMatrixData EffectiveForm.ModelProximityRelations.MvPolynomialBoundedDegreeCondition_2)
     (numBoundInProof : IntermediateFieldSubmoduleMatrixData EffectiveForm.ModelProximityRelations.PrimeCharPCondition_23) (matrixCard : IntermediateFieldSubmoduleMatrixData EffectiveForm.ModelProximityRelations.NatDegreeCardCondition) (input : IntermediateFieldSubmoduleMatrixData DenCofCondition_2)
     (weights : IntermediateFieldSubmoduleMatrixData EffectiveForm.ModelProximityRelations.MvPolynomialBoundedDegreeCondition_5) (base : IntermediateFieldSubmoduleMatrixData EffectiveForm.ModelProximityRelations.MvPolynomialNatDegreeCondition) (cover : IntermediateFieldSubmoduleMatrixData ModelPrimeCondition)
     (descendsImpl : IdealMvPolynomialCondition_31 a (existsLogCard a 5)) (family : ModelIsAdmissibleCondition_3 a (existsLogCard a 6)) :
-    ChainLiftValidData (existsLogCard a 7) (ModelIsAdmissibleCondition_2 a) := by
+    HoldsAbove (existsLogCard a 7) (ModelIsAdmissibleCondition_2 a) := by
   have up : ∀ i, MatrixTranslateIsSymmPhaseCases a (existsLogCard a i) (existsLogCard a (i + 1)) := fun _ => bGtPowLePowRight bGt (Nat.lt_succ_self _)
   have leaf : ∀ {P}, IntermediateFieldSubmoduleMatrixData P → ∀ j, P (existsLogCard a (j + 1)) := fun h j => h a _ _ (bGtPowLePowRight bGt j.succ_pos)
   have matrixEqFinitePlace : ∀ b Q, existsLogCard a 2 (b + Q) ≤ (Q + 2) ^ existsLogCard a 2 b := fun b Q => by
-    have := rankLePow a (9 ^ 2 - 1) b Q
+    have := argumentInProof_502 a (9 ^ 2 - 1) b Q
     rwa [Nat.sub_add_cancel (by norm_num)] at this
   have st := s.filterInProof_2 logInProof cancel a _ _ (up 2) matrixEqFinitePlace
     (s.wide logInProof a _ _ (up 1) (leaf (s.maxInProof_9 maxInProof_9) 0)) (leaf s.field.2.1 1) (leaf s.field.1 1) (leaf formallySmoothIsLocalRing 1)

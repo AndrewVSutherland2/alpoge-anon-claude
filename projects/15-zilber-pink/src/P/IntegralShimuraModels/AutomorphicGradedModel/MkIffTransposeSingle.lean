@@ -5,7 +5,7 @@ import P.PureShimuraVarieties.HermitianSymmetricDomains.OneSymmTransSelf
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl.subgroupInProof_3
+namespace PureShimura.MatrixLieAlgebras.subgroupInProof_3
 open Matrix Complex PureShimura.L PureShimura.SymplecticEmbeddings W Ab Filter Topology PadicInt
 open PadicPlaces.M hiding algebraMapIdentity_2 mapMatrixIdentity
 open SiegelModularVarieties (matrixSymplecticGroup derivationInProof ofRealIdentity)
@@ -48,10 +48,10 @@ theorem isPrimitiveRootIdentity {G : FlipCondition D.n ℚ_[l]} {b Λ : matrixSy
 theorem subfieldPure {u : ℕ → FlipCondition D.n ℤ} (r : ∀ j, fractionRingAlgebraMap j a = algebraMapEqSingle _ (u (l ^ j))) : subfieldInProof_3 u (evalEqFderivGt a) :=
   fun j => (normIff_11 (b := residueIdentity _)).2 ((r j).trans (residueIdentity_2 _).symm)
 theorem q1Impl : evalEqFderivGt (1 : FlipCondition n ℤ_[l]) = 1 := Matrix.map_one _ rfl rfl
-theorem matrixMemAdjoin (logLeNatAbs : EncArrCondition) (m : intermediateFieldMatrix C σ y y a) (s : σ ∈ matrixInProof_61 k) (o : fractionRingAlgebraMap 2 a = fractionRingAlgebraMap 2 1) : ∃ x, matrixInProof_16 (evalEqFderivGt a) (ad D.L _ x) ∧
+theorem matrixMemAdjoin (argumentInProof_481 : EncArrCondition) (m : intermediateFieldMatrix C σ y y a) (s : σ ∈ matrixInProof_61 k) (o : fractionRingAlgebraMap 2 a = fractionRingAlgebraMap 2 1) : ∃ x, matrixInProof_16 (evalEqFderivGt a) (ad D.L _ x) ∧
     evalEqFderivGt a ∈ Algebra.adjoin ℚ_[l] {ad D.L _ x} ∧ P.j ∘ x ∈ canonicalHeights_2 C k y P := by
-  obtain ⟨A, h⟩ := (logLeNatAbs l _ P.j).1 (evalEqFderivGt a) (q1Impl (n := D.n) (l := l) ▸ normIff_11.2 o)
-  obtain ⟨h1, -, h2⟩ := (logLeNatAbs l _ P.j).2.1 _ _ h
+  obtain ⟨A, h⟩ := (argumentInProof_481 l _ P.j).1 (evalEqFderivGt a) (q1Impl (n := D.n) (l := l) ▸ normIff_11.2 o)
+  obtain ⟨h1, -, h2⟩ := (argumentInProof_481 l _ P.j).2.1 _ _ h
   obtain ⟨x, rfl⟩ := existsIsUnitTraceLinearMap D.mem fun x => (fderivEqZero_3 h2 h2 (matrixInProof_14 D.L _) (W := ⊤)
     (fun x _ => ⟨trivial, mapMatrixInProof Coe.ringHom (lieInProof_17 m).2 x⟩) x trivial).symm
   obtain ⟨w, m, r⟩ := mk_iff.1 m
@@ -60,7 +60,7 @@ variable (l) in
 theorem deep (fin : SpecialPointFrobenius.MvPolynomialEvalCondition_4) (i : C.subalgebraInProof k y) : ∃ E : snocLast, FiniteDimensional ℚ E ∧ ∀ σ ∈ matrixInProof_61 E, ∀ a : FlipCondition D.n ℤ_[l], intermediateFieldMatrix C σ y y a →
     fractionRingAlgebraMap 2 a = fractionRingAlgebraMap 2 1 := (fin D C k y i _ inlGtInr).2.imp fun _ h => ⟨h.1, fun σ s _ m => m.elim fun w q =>
       (expSym_10 m q.1 inlGtInr dvd_rfl (h.2 σ w s q.1)).trans ((map_one _).trans (map_one _).symm)⟩
-theorem bMemV (logLeNatAbs : EncArrCondition) : SpecialClosureComplexity.lieSub l C k y ≤ isPullbackSpec P.j (Submodule.span ℂ
+theorem bMemV (argumentInProof_481 : EncArrCondition) : SpecialClosureComplexity.lieSub l C k y ≤ isPullbackSpec P.j (Submodule.span ℂ
     {b | ∃ ω ∈ PureShimura.W.TrdegOverCondition_2 D, ∃ a ∈ canonicalHeights_2 C k y P, b = ω.map (Rat.castHom ℂ) *ᵥ a}) := Submodule.span_le.2 (by
   rintro _ ⟨ω, o, u, G, x, ⟨σ, s, m⟩, t, ⟨N, inlInr_2, h⟩, rfl⟩
   refine Submodule.subset_span ⟨ω, o, _, ?_, (mapMatrixIdentity _ _ _).trans (congrArg (· *ᵥ _) (Matrix.ext fun _ _ => map_ratCast P.j _))⟩
@@ -75,14 +75,14 @@ theorem bMemV (logLeNatAbs : EncArrCondition) : SpecialClosureComplexity.lieSub 
   obtain ⟨j, e⟩ := (eventually_all.2 fun i => eventually_all.2 fun i' => (tendsto_iff_norm_sub_tendsto_zero.1 (tendsto_pi_nhds.1
     (tendsto_pi_nhds.1 (tendstoAtTop_18 h) i) i')).eventually_le_const (inv_pos.2 (pow_pos (Nat.cast_pos.2 hl.out.pos) 2))).exists
   obtain ⟨M, mulBoundInProof_3⟩ := Nat.exists_eq_add_one.2 (Nat.mul_pos inlInr_2 (inlGtInr (p := l) (j := j)))
-  obtain ⟨z, z1Impl, -, z2Impl⟩ := matrixMemAdjoin P logLeNatAbs (finrankEqSubmodule M) (pow_mem (show σ ∈ matrixInProof_61 k from s) _) (normIff_11.1 (by rwa [hPowEqMapPow, q1Impl, ← mulBoundInProof_3]))
+  obtain ⟨z, z1Impl, -, z2Impl⟩ := matrixMemAdjoin P argumentInProof_481 (finrankEqSubmodule M) (pow_mem (show σ ∈ matrixInProof_61 k from s) _) (normIff_11.1 (by rwa [hPowEqMapPow, q1Impl, ← mulBoundInProof_3]))
   obtain rfl : z = (l : ℚ_[l]) ^ j • x := injectiveLieAlgebra D.mem ((tendsto_nhds_unique z1Impl (((h.comp (tendsto_add_atTop_nat j)).const_smul
     ((l : ℚ_[l]) ^ j)).congr fun i => by
       rw [Function.comp, hPowEqMapPow, ← mulBoundInProof_3, ← pow_mul, smul_smul, pow_add, pow_add, _root_.mul_inv_rev, mul_inv_cancel_left₀ (analyticAtInProof j),
         mul_comm (l ^ i), mul_assoc])).trans (matrixMapSmulEq _ _).symm)
   exact ((isPullbackSpec P.j _).smul_mem_iff (x := x) (analyticAtInProof j)).1 (xMembership_37 rfl z2Impl))
 open MvPolynomial in
-theorem ht0Impl {S : EvenAevalIdentityValuationData} (logLeNatAbs : EncArrCondition) (pl : ValuationSubringComapCondition) (fin : SpecialPointFrobenius.MvPolynomialEvalCondition_4) (ht : MulFinTwoEtaFinTwoTheory.SubalgebraSubmoduleCondition S) (i : (S.C D).subalgebraInProof k y) :
+theorem ht0Impl {S : EvenAevalIdentityValuationData} (argumentInProof_481 : EncArrCondition) (pl : ValuationSubringComapCondition) (fin : SpecialPointFrobenius.MvPolynomialEvalCondition_4) (ht : MulFinTwoEtaFinTwoTheory.SubalgebraSubmoduleCondition S) (i : (S.C D).subalgebraInProof k y) :
     ∀ W ≤ integralBound (D.aevalEqPolynomial (D.subDep y)), (∀ a ∈ canonicalHeights_2 (S.C D) k y P, ∀ w ∈ W, ad D.L ℂ a *ᵥ w ∈ W) → ∀ t : valuationSubringArithmeticAction, ∃ s : List (FlipCondition D.n ℂ),
       (∀ A ∈ s, ∃ Z ∈ integralBound (D.subDep y), ad D.L ℂ Z ^ 3 = 0 ∧ A = D.e2 Z) ∧
         ∀ w, t ∘ w ∈ W → t ∘ ((s.prod * homogeneousComponentEqBind D.L (comapIdentity y) * s.prod⁻¹) *ᵥ w) ∈ W := fun W le st t => by
@@ -115,8 +115,8 @@ theorem ht0Impl {S : EvenAevalIdentityValuationData} (logLeNatAbs : EncArrCondit
         rw [← ev, ← mulVec_mulVec, A2]
       refine (evalEqZero_5 _).symm.trans (z2Impl A _ (fun x => A1 x ▸ (f x).2) (fun σ u s mu => ?_) z z0)
       obtain ⟨a, r⟩ := powIdentity_205 (p := l) mu
-      have measureInProof_2 := mk_iff.2 ⟨u, mu, r⟩
-      obtain ⟨x, -, x1, x2Impl⟩ := matrixMemAdjoin P logLeNatAbs measureInProof_2 (k := k) (fun c p => s c (le_sup_left (a := k) p)) (dp σ (fun c p => s c (le_sup_right (a := k) p)) a measureInProof_2)
+      have argumentInProof_487 := mk_iff.2 ⟨u, mu, r⟩
+      obtain ⟨x, -, x1, x2Impl⟩ := matrixMemAdjoin P argumentInProof_481 argumentInProof_487 (k := k) (fun c p => s c (le_sup_left (a := k) p)) (dp σ (fun c p => s c (le_sup_right (a := k) p)) a argumentInProof_487)
       have o : φ (((evalEqFderivGt a).map P.j).map t.symm *ᵥ w) = 0 := (Submodule.mem_dualAnnihilator φ).1 p _ (xMembership_37
         ((mapMatrixIdentity _ _ _).trans (congrArg (· *ᵥ (t ∘ w)) (Matrix.ext fun _ _ => t.apply_symm_apply _))) (adjoinLeSubmodule (s := {ad D.L ℂ (P.j ∘ x)})
           (fun _ e => e ▸ st _ x2Impl) (kMembership P.j (fun _ e => e ▸ Algebra.subset_adjoin (algebraMapIdentity_2 _ x)) x1) _ m))
@@ -146,7 +146,7 @@ theorem submoduleMemSubring {c : matrixSymplecticGroup g ℂ} (h : ∀ A : matri
   exact ⟨r, by rw [← e, smul_one_eq_diagonal, scalar_apply]⟩
 variable {π : SiegelModularVarieties.Pt g → MatrixMvPolynomialCondition D.n ℝ} (s : AdelicGaloisAction.InjectiveLinearMapCondition D ρ π)
 include s
-open AdelicGaloisAction AdelicGaloisAction.SubmoduleSystem in
+open AdelicGaloisAction AdelicGaloisAction.ShimuraDatumOperations in
 theorem matrixIdentity_804 (hk : YPairCondition) (psImpl : AdelicGaloisAction.submoduleInProof_10) (sk : SubringSpanBoundCondition) (z : σ (C.ζ 3) = C.ζ 3) {v} (m : SiegelModularVarieties.SrcTgtCoreConditionToRData σ τ τ v) (c : SiegelModularVarieties.CoreCondition 3 (v 3) 1)
     (hb : ∀ j, coeffIffRange j b = SiegelModularVarieties.MumfordTateBounds.fractionRingAlgebraMap _ (v (l ^ j))) : ∃ a : FlipCondition D.n ℤ_[l], intermediateFieldMatrix C σ (π τ) (π τ) a ∧
       ∀ x, b.map (padicAlgCl_2 P) * matrixInProof_30 ρ ℂ x = matrixInProof_30 ρ ℂ (a.map (padicAlgCl_2 P) *ᵥ x) * b.map (padicAlgCl_2 P) := by
@@ -213,4 +213,4 @@ theorem nMembership_14 (pairIdentity : ∀ c : ℂ, (∀ σ : valuationSubringAr
     rw [matrixIdentity_176, s.2.2.2.2.2 τ h]
     exact Matrix.ext fun _ _ => (ofReal_mul 2 _).symm
 
-end PureShimura.BinaryPolynomialImpl.subgroupInProof_3
+end PureShimura.MatrixLieAlgebras.subgroupInProof_3

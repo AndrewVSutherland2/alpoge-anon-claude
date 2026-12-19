@@ -203,7 +203,7 @@ theorem wittVector_35 {n m p T u h l : ℕ} (hp : 0 < p) {z : ℝ≥0∞} (hz : 
       2 * 2 ^ h * (m + 1) ^ n * ∏ v : Fin n × Fin (m + 1),
         (if (v.2 : ℕ) = 0 then 1 else if v.1 = i0 then 2 * (v.2 : ℕ) - 1 else 2 * (v.2 : ℕ)) := by
     rw [Fintype.prod_prod_type, Fintype.prod_prod_type]
-    have towerImpl : ∀ i : Fin n, ∏ j : Fin (m + 1), (if (j : ℕ) = 0 then 1 else 2 * (j : ℕ) + 2) ≤
+    have argumentInProof_163 : ∀ i : Fin n, ∏ j : Fin (m + 1), (if (j : ℕ) = 0 then 1 else 2 * (j : ℕ) + 2) ≤
         ((m + 1) * if i = i0 then 2 * 2 ^ h else 1) * ∏ j : Fin (m + 1),
           (if (j : ℕ) = 0 then 1 else if i = i0 then 2 * (j : ℕ) - 1 else 2 * (j : ℕ)) := by
       intro i
@@ -224,7 +224,7 @@ theorem wittVector_35 {n m p T u h l : ℕ} (hp : 0 < p) {z : ℝ≥0∞} (hz : 
         rw [hB, mul_one]
     calc _ ≤ ∏ i : Fin n, (((m + 1) * if i = i0 then 2 * 2 ^ h else 1) * ∏ j : Fin (m + 1),
           (if (j : ℕ) = 0 then 1 else if i = i0 then 2 * (j : ℕ) - 1 else 2 * (j : ℕ))) :=
-          prod_le_prod fun i _ => towerImpl i
+          prod_le_prod fun i _ => argumentInProof_163 i
       _ = _ := by
           rw [prod_mul_distrib, prod_mul_distrib, prod_const, card_univ, Fintype.card_fin,
             prod_ite_eq' univ i0]

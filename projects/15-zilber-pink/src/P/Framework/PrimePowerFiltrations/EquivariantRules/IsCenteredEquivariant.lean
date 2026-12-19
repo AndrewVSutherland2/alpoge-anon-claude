@@ -402,18 +402,18 @@ theorem powLeMatrix {δ : ℝ} {q : (MixedSampleSpace → Γ) → W.M.F} (hq : I
     (DependsOnIndATheory.submoduleInjectiveSubmodule E) (DependsOnIndATheory.dependsOnGt f Z))
   have hshift := h (f ∘ Z) E (indepIff.2 ⟨hf, hE, hzInProof⟩)
   simp only [Function.comp_apply, add_comm (f (Z _))] at hshift
-  have hO := FamElimInrDepNilData.topInProof (W := W) (FamElimInrDepNilData.cardLeMul J)
-  have hTopIdentity_44 := FamElimInrDepNilData.topInProof_3 (W := W) (B := FamElimInrDepNilData.cardLeMul J) (show RenamingDisjointCondition J ((1 : mixedRenamingGroup)⁻¹ • q E)
+  have hO := RenamedBlock.topInProof (W := W) (RenamedBlock.ofFinset J)
+  have hTopIdentity_44 := RenamedBlock.topInProof_3 (W := W) (B := RenamedBlock.ofFinset J) (show RenamingDisjointCondition J ((1 : mixedRenamingGroup)⁻¹ • q E)
     by rw [inv_one, one_smul]; exact (Eqv.aevalEqU hq.eqv hE).renamingZIdentity hELeJ)
-  have hSubmoduleMatrixTop : ∀ {w : W.M.F}, IsFixedByStabilizer Z w → (FamElimInrDepNilData.top W (FamElimInrDepNilData.cardLeMul J)).PairingsCancelOnSteps
-      (FamElimInrDepNilData.existsCharZeroIsAlgClosed W (FamElimInrDepNilData.cardLeMul J)) w :=
-    fun hw => FamElimInrDepNilData.lamInProof_4 (show StepIntegrableCondition W J ((1 : mixedRenamingGroup)⁻¹ • _) by
+  have hSubmoduleMatrixTop : ∀ {w : W.M.F}, IsFixedByStabilizer Z w → (RenamedBlock.top W (RenamedBlock.ofFinset J)).PairingsCancelOnSteps
+      (RenamedBlock.smulNegCoordinateFiltration W (RenamedBlock.ofFinset J)) w :=
+    fun hw => RenamedBlock.lamInProof_4 (show StepsMemDisjointStepClosure W J ((1 : mixedRenamingGroup)⁻¹ • _) by
       rw [inv_one, one_smul]; exact RenamingDisjointCondition.existsMvPolynomialAeval (hw.renamingZIdentity hI) hIJ.symm)
   have haddImpl := (hO.smul ϱ).matrixBound
     ((hO.smul ϱ).iffStepAddComm.2 ((hO.iffStepAddComm.1 (hSubmoduleMatrixTop hqV)).stepCondition ϱ))
     ((hO.smul ϱ).iffStepAddComm.2 ((hO.iffStepAddComm.1
         (hO.stepInProof hTopIdentity_44 (hSubmoduleMatrixTop hy))).stepCondition ϱ))
-  rw [FamElimInrDepNilData.Is.top hB] at haddImpl
+  rw [RenamedBlock.Is.top hB] at haddImpl
   have h₃ := matrixBound (q E ⊞₂ y) (q fun ω => E ω + f (Z ω)) (ϱ • entropyFiltration W E)
   rw [hshift, haddImpl] at h₃
   have hprodImpl := (distIdentity_2 hEZ (hq.isCentered E hE) (fun p _ => by simp [conePairing, radius, dist_comm])

@@ -1,10 +1,10 @@
 import P.AbcPolynomialMethod.NullSpaceVanishing.LeTransLtOfLtOfLe2
 import P.AbcPolynomialMethod.TowerConstants.CardCondition4
-import P.AbcPolynomialMethod.TowerConstants.AbcStatementTowerCondition2
+import P.AbcPolynomialMethod.TowerConstants.CriterionBudgetAndTowerSteps
 
 namespace Arithmetic.ConstantTuple.SizedImpl
 
-theorem letITransLe (h : CardCondition_15) : TowerConstantsImpl.AbcStatementRelativeInequalityAt := by
+theorem letITransLe (h : CardCondition_15) : TowerConstantsImpl.CoprimeCriterionBudgetOfRuleBudget := by
   intro F hF ι κ φ _ _ _ n s a k hι hκ hφ hn hna hs hak
   letI := towerConstantsFactorialBound a
   have a1 : 1 ≤ a := hn.trans_le hna

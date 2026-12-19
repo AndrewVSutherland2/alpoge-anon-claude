@@ -48,7 +48,7 @@ private lemma oneIdentity_345 (hvImpl : IsNonarchimedean v) {p : ℕ} (hp : p.Pr
     refine addLtC_2 hvImpl hvp ?_
     rw [AbsoluteValue.map_neg, map_mul]
     have hm1 := nBound_5 hvImpl (K := K) m
-    have memComplSingletonIff : 0 ≤ v (2 : K) := v.nonneg _
+    have argumentInProof_436 : 0 ≤ v (2 : K) := v.nonneg _
     nlinarith
   simp at hlt
 

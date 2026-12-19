@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.TendstoCofinite
+public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.ComapEqBot3
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.CountEqProd
 import P.Framework.BinaryFormFiltrations.SaturatedFamilies.SubEqTop
 
@@ -60,16 +60,16 @@ theorem isHomogeneousEqAdd {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) {n 
     ring
   · simp
 
-theorem comapSubmoduleEqSub_4 {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) (q m : ℕ) :
+theorem comapEqSub_4 {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) (q m : ℕ) :
     comap (matrixInProof_66 g q (m + q)) (⊥ : M.Sub _) = (⊤ : M.Sub _).map (polyMulMatrix (rowPolynomial g 0 ^ q) m (m + q)) := by
-  refine comapSubmoduleEqTop_2 ?_ fun x hx => ?_
+  refine comap_bot_eq_map_top_of_exact ?_ fun x hx => ?_
   · ext i j
     exact congrFun (ValInjValAddNatTheory.matrixEqZero_62 hg q (ValInjValAddNatTheory.degreeLtE_3 j)) i
   · obtain ⟨f, hf, rfl⟩ := ValInjValAddNatTheory.degreeEqProdGt x
     obtain ⟨u, hu, rfl⟩ := ValInjValAddNatTheory.analyticAtNeAnalyticOrderNatAt hg hf hx
     exact ⟨_, ValInjValAddNatTheory.matrixEqProdGt _ hu _⟩
 
-section CMFieldPropertiesImpl
+section Auxiliary
 variable {𝒰 : Set (M.Sub Unit)} {ι J : Type} [Fintype ι] [Fintype J] {A : J → M.Sub ι}
 
 theorem submoduleSystemSub (h : ∀ j, SubmoduleSystem.GeneratedBy 𝒰 ι (A j)) : SubmoduleSystem.GeneratedBy 𝒰 ι (⨅ j, A j : M.Sub ι) :=
@@ -77,7 +77,7 @@ theorem submoduleSystemSub (h : ∀ j, SubmoduleSystem.GeneratedBy 𝒰 ι (A j)
 
 theorem submoduleSystemSub_12 (h : ∀ j, SubmoduleSystem.GeneratedBy 𝒰 ι (A j)) : SubmoduleSystem.GeneratedBy 𝒰 ι (⨆ j, A j : M.Sub ι) :=
   Finset.sup_univ_eq_iSup A ▸ SubmoduleSystem.GeneratedBy.subringMemSup _ fun j _ => h j
-end CMFieldPropertiesImpl
+end Auxiliary
 
 variable {e e' e'' : ℕ}
 
@@ -114,7 +114,7 @@ theorem atomBoundNatDegreeXPowLe {a : GradedFamily M} (ha : a.FamIsSaturatedCond
 
 theorem eBound_3 (he : e ≤ e') {q : K[X]} (hq : q.natDegree + e' ≤ e'') :
     (isUnitGtElim A e').map (polyMulMatrix q e' e'') ≤ isUnitGtElim A e'' := by
-  refine comapSubmoduleIff.2 (atomBound he fun i hi => comapSubmoduleIff.1 ?_)
+  refine comapIff.2 (atomBound he fun i hi => comapIff.1 ?_)
   rw [hIdentity, eIdentity_2 q (by simpa using hi)]
   exact sumRangeLe (by have := natDegreeBound_11 q i; omega)
 
@@ -128,7 +128,7 @@ theorem eBound_4 (he : e ≤ e') (heImpl : e' ≤ e'') : isUnitGtElim A e'' ≤ 
 theorem existsEqAddOfLeLeAntisymmEq {p : K × K} (hp : p ≠ 0) (he : e ≤ e') : (isUnitGtElim A e').map (monomialRow p e') = A.map (monomialRow p e) := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le he
   apply le_antisymm
-  · refine comapSubmoduleIff.2 (atomBound he fun i hi => comapSubmoduleIff.1 ?_)
+  · refine comapIff.2 (atomBound he fun i hi => comapIff.1 ?_)
     rw [hIdentity, mulEqEval_2 p (m := m) (by rw [natDegree_X_pow]; omega) rfl]
     exact matrixLeS _ _ _
   · obtain ⟨j, hj, val⟩ := powNeZero_6 hp m
@@ -148,22 +148,22 @@ theorem addLePow_97 (j : ℕ) : isUnitGtElim A (e + j + 1) ≤
   rw [← eIdentity_2 _ (e' := e + j) (by omega), ← hIdentity, matrixIdentity_30]
   exact monoIdentity _ (sumRangeLe (by omega))
 
-theorem comapSubmoduleLeSub (n : ℕ) :
+theorem comapLeSub (n : ℕ) :
     comap (polyMulMatrix (rowPolynomial g 1 ^ n) (e + 1) (e + n + 1)) ((⊤ : M.Sub _).map (linearMulMatrix (g 0 0) (g 0 1) (e + n))) ≤
       (⊤ : M.Sub _).map (linearMulMatrix (g 0 0) (g 0 1) e) := by
-  have hp : onePointMatrix g ≠ 0 := fun h => hg (by
+  have hp : firstRowKernelVector g ≠ 0 := fun h => hg (by
     obtain ⟨h₀, h₁⟩ := Prod.mk_eq_zero.1 h
     simp [Matrix.det_fin_two, h₁, neg_eq_zero.1 h₀])
-  have ker : ∀ d, (⊤ : M.Sub _).map (linearMulMatrix (g 0 0) (g 0 1) d) = comap (monomialRow (onePointMatrix g) (d + 1)) ⊥ := fun d => by
-    rw [submoduleSystemSub_2 hp, onePointMatrix, neg_neg]
-  have val : ValInjValAddNatTheory.val (onePointMatrix g) n (rowPolynomial g 1 ^ n) ≠ 0 := by
+  have ker : ∀ d, (⊤ : M.Sub _).map (linearMulMatrix (g 0 0) (g 0 1) d) = comap (monomialRow (firstRowKernelVector g) (d + 1)) ⊥ := fun d => by
+    rw [submoduleSystemSub_2 hp, firstRowKernelVector, neg_neg]
+  have val : ValInjValAddNatTheory.val (firstRowKernelVector g) n (rowPolynomial g 1 ^ n) ≠ 0 := by
     rw [ValInjValAddNatTheory.matrixMatrixEqPow]
     refine pow_ne_zero _ fun h => hg ?_
     rw [Matrix.det_fin_two]
-    simp only [onePointMatrix] at h
+    simp only [firstRowKernelVector] at h
     linear_combination h
   rw [ker, ker, comapEqV, mulEqEval_2 _ (ValInjValAddNatTheory.natDegreeLeN g 1 n) (by omega),
-    comapSubmoduleIdentity_6 val.isUnit]
+    comapIdentity_6 val.isUnit]
 
 theorem addBound_175 {a : GradedFamily M} (ha : a.FamIsSaturatedCondition) (sat : FamDegNatDegreeTruncData a (rowPolynomial g 1) 1) (e j : ℕ) :
     isUnitGtElim (a e) (e + j + 1) ⊓ (a (e + j)).map (linearMulMatrix (g 0 0) (g 0 1) (e + j)) ≤
@@ -181,7 +181,7 @@ theorem addBound_175 {a : GradedFamily M} (ha : a.FamIsSaturatedCondition) (sat 
   have eReal_5 := ValInjValAddNatTheory.natDegreeLeOne_2 g 0
   have logInProof_16 := ValInjValAddNatTheory.natDegreeLeOne_2 g 1
   obtain ⟨f₂, -, rfl⟩ : f ∈ ((⊤ : M.Sub _).map (linearMulMatrix (g 0 0) (g 0 1) d)).1 := by
-    have := comapSubmoduleLeSub (M := M) hg (e := d) (j + 1)
+    have := comapLeSub (M := M) hg (e := d) (j + 1)
     rw [show d + (j + 1) = d + 1 + j by omega] at this
     exact this (submoduleSystemIffArithmeticAction.2 ⟨f₁, xMemSub _, e₁⟩)
   have comm : polyMulMatrix (rowPolynomial g 1 ^ (j + 1)) (d + 1) (d + 1 + j + 1) * linearMulMatrix (g 0 0) (g 0 1) d =
@@ -190,7 +190,7 @@ theorem addBound_175 {a : GradedFamily M} (ha : a.FamIsSaturatedCondition) (sat 
       eIdentity_2 _ (by have := deg (j + 1); omega), mul_comm]
   rw [arithmeticActionIdentity_4, comm, ← arithmeticActionIdentity_4] at e₁ ⊢
   have e₂ : f₁ = arithmeticAction M.W (polyMulMatrix (rowPolynomial g 1 ^ (j + 1)) d (d + 1 + j)) f₂ :=
-    sub_eq_zero.1 (subIff_3.1 ((ValCastSuccValSuccTheory.comapSubmoduleEqBot_3 hl _).le (submoduleSystemIffArithmeticAction.2 (subIff_3.2 (by rw [map_sub, e₁, sub_self])))))
+    sub_eq_zero.1 (subIff_3.1 ((ValCastSuccValSuccTheory.comapEqBot_3 hl _).le (submoduleSystemIffArithmeticAction.2 (subIff_3.2 (by rw [map_sub, e₁, sub_self])))))
   have hf₂ : f₂ ∈ (a d).1 := ((sat.pow (j + 1)).comap_eq d _ (by omega)).le (submoduleSystemIffArithmeticAction.2 (e₂ ▸ hf₁))
   refine ⟨_, ?_, rfl⟩
   rw [pow_succ, ← eIdentity_2 _ (e' := d + 1) (by omega), ← arithmeticActionIdentity_4]

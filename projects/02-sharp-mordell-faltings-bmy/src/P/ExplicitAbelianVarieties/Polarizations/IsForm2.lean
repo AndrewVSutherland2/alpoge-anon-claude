@@ -123,7 +123,7 @@ structure InrInlCondition_4 (d : ℕ) (S : Set (C × C')) : Prop where
   dense : Y.IsDense (denseInProof_5 g q d) (Prod.fst '' S)
   hMap_36 : ∃ G, Y.ArithmeticAbelianHeightsCondition_4 Y' d S G
 
-def evalDistinctEqComapSubmodule (U : FinInProof (Fin g) →ₗ[ℝ] FinInProof (Fin g)) : Set (C × C') :=
+def graph (U : FinInProof (Fin g) →ₗ[ℝ] FinInProof (Fin g)) : Set (C × C') :=
   Set.range fun a => (Y.cover.map a, Y'.cover.map (U a))
 
 end SubgroupRingAutCoverCoverData
@@ -138,7 +138,7 @@ def AlgebraicNumbersChartOpensComplex.IsThetaGenEvalIdentityActionData (Y : Subg
     ∀ σ P, (Y.action σ P).specInProof_2 = CategoryTheory.CategoryStruct.comp
       (specInProof_5 (σ.1 : ℂ →+* ℂ)) P.specInProof_2
 
-structure AlgebraicNumbersChartOpensComplex.IsFormImpl (Ω N : Matrix (Fin g) (Fin g) ℂ) (T : (ComplexCarrier g →
+structure AlgebraicNumbersChartOpensComplex.IsSymplecticBasisChange (Ω N : Matrix (Fin g) (Fin g) ℂ) (T : (ComplexCarrier g →
     ℝ) ≃ₗ[ℝ] FinInProof (Fin g))
     (E : Matrix (ComplexCarrier g) (ComplexCarrier g) ℤ) : Prop where
   linear : ∀ x, N *ᵥ explicitBounds_3 Ω (T x) = F.period *ᵥ fun i => (x i : ℂ)
@@ -194,7 +194,7 @@ private theorem injectiveMulVec_9 {Ω N : Matrix (Fin g) (Fin g) ℂ} {C : Matri
 private theorem existsIsForm {Ω N : Matrix (Fin g) (Fin g) ℂ} {C : Matrix (ComplexCarrier g)
     (ComplexCarrier g) ℤ}
     (hP : N * (matrixInProof_84 Ω * C.map ((↑) : ℤ → ℂ)) = F.period) :
-    ∃ T, F.IsFormImpl Ω N T (Cᵀ * -J (Fin g) ℤ * C) := by
+    ∃ T, F.IsSymplecticBasisChange Ω N T (Cᵀ * -J (Fin g) ℤ * C) := by
   let T : (ComplexCarrier g → ℝ) ≃ₗ[ℝ] FinInProof (Fin g) :=
     (LinearEquiv.ofInjectiveEndo (C.map ((↑) : ℤ → ℝ)).mulVecLin
     (injectiveMulVec_9 F hP)).trans (LinearEquiv.sumArrowLequivProdArrow _ _ ℝ ℝ)
@@ -221,7 +221,7 @@ private theorem matrixIdentity_924 (Ω : Matrix (Fin g) (Fin g) ℂ) (l : (Fin g
 theorem AlgebraicNumbersChartOpensComplex.mulIdentity_200 {Γ} (X : UniformlyEncardCondition g q (AdditiveOverSpecCarrier A (e.comp (algebraMap K AlgebraicClosureCarrier)))
     Γ) {N : Matrix (Fin g) (Fin g) ℂ}
     (hN : N.det ≠ 0) (map : ∀ a, X.map a = F.exp (N *ᵥ explicitBounds_3 X.Ω a)) :
-    ∃ T E, F.IsFormImpl X.Ω N T E ∧ MatrixAlternatingPosDefComplexData F.complex E (q * q).factorial := by
+    ∃ T E, F.IsSymplecticBasisChange X.Ω N T E ∧ MatrixAlternatingPosDefComplexData F.complex E (q * q).factorial := by
   obtain ⟨P, hper⟩ := X.pNeEval.existsToFunMapAdd
   obtain ⟨j, hj, qDvdA⟩ := existsMatrixOfReal X.pNeEval
   have first (u : ComplexCarrier g) :
@@ -295,7 +295,7 @@ theorem AlgebraicNumbersChartOpensComplex.mulIdentity_200 {Γ} (X : UniformlyEnc
 
 theorem AlgebraicNumbersChartOpensComplex.detNeIsForm {E : Matrix (ComplexCarrier g) (ComplexCarrier g) ℤ} (alt : Eᵀ = -E)
     (pos : (F.complexᵀ * E.map ((↑) : ℤ → ℝ)).PosDef) :
-      ∃ Ω N T, IsSymmPosDefCondition Ω ∧ N.det ≠ 0 ∧ F.IsFormImpl Ω N T E := by
+      ∃ Ω N T, IsSymmPosDefCondition Ω ∧ N.det ≠ 0 ∧ F.IsSymplecticBasisChange Ω N T E := by
   obtain ⟨Ω, N, C, mvPowerSeriesPderiv, hN, hP, rfl⟩ := mulIdentity_43 F.periodComplex alt pos
   obtain ⟨T, hT⟩ := existsIsForm F hP
   exact ⟨Ω, N, T, mvPowerSeriesPderiv, hN, hT⟩
@@ -354,7 +354,7 @@ theorem AddSubgroupDifferentiableData.existsExistsEtaleChartZeroSmul (h : AddSub
   have afImpl : AnalyticOnNhd ℂ f Set.univ :=
     analyticOnNhdInProof_4 isOpen_univ h.differentiable.differentiableOn
   have depInProof_5 : AnalyticAt ℂ (fun z => p (Φ z)) 0 := ap.comp (analyticAtInProof_2 0 trivial)
-  have isOpenMemTarget : ∀ᶠ z in 𝓝 0, Φ z ≠ 0 ∧ Φ z = q (Φ z) • f (p (Φ z)) :=
+  have argumentInProof_479 : ∀ᶠ z in 𝓝 0, Φ z ≠ 0 ∧ Φ z = q (Φ z) • f (p (Φ z)) :=
     (hΦ.continuous.continuousAt.eventually_ne ne).and
       ((hΦ.continuous.continuousAt.eventually hx).mono fun z hz => hz (cone z))
   have two : Tendsto (fun z : Fin g → ℂ => 2 • z) (𝓝 0) (𝓝 0) :=
@@ -364,7 +364,7 @@ theorem AddSubgroupDifferentiableData.existsExistsEtaleChartZeroSmul (h : AddSub
   have small : Tendsto (fun z => p (Φ (2 • z)) - 2 • p (Φ z)) (𝓝 0) (𝓝 0) := by
     simpa using (evalIff_6.comp two).sub (two.comp evalIff_6)
   have lin := metricEventuallyNhdsIffBallEq depInProof_5.differentiableAt.hasFDerivAt p₀ (by
-    filter_upwards [isOpenMemTarget, two.eventually isOpenMemTarget,
+    filter_upwards [argumentInProof_479, two.eventually argumentInProof_479,
       small.eventually (AddSubgroupDifferentiableData.vEqZero_4 h)] with z z₁ z₂ z₃
     obtain ⟨c', e'⟩ := double z _ _ (fun o => z₁.1 (by rw [z₁.2, o, zero_smul])) z₁.2
     have q₀ : q (Φ (2 • z)) ≠ 0 := fun o => z₂.1 (by rw [z₂.2, o, zero_smul])
@@ -379,7 +379,7 @@ theorem AddSubgroupDifferentiableData.existsExistsEtaleChartZeroSmul (h : AddSub
     (g := fun z => Φ z j • f (T z)) (z₀ := 0)
     (fun z _ => (analyticAt_pi_iff.1 (tMembership z trivial) j).smul (analyticAtInProof_2 z trivial))
     (fun z _ => (analyticAt_pi_iff.1 (analyticAtInProof_2 z trivial) j).smul (tMembership z trivial)) (by
-      filter_upwards [isOpenMemTarget, lin] with z z₁ z₂
+      filter_upwards [argumentInProof_479, lin] with z z₁ z₂
       have := z₁.2
       rw [z₂] at this
       generalize q (Φ z) = a at this

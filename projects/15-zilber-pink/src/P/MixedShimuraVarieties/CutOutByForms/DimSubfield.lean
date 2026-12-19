@@ -19,7 +19,7 @@ theorem mulIdentity_18 (a : SubmoduleFrameSubalgebraEmbGraphData) {γ γ' : Sieg
     valuationStrictBound (γ' * γ) (δ' * δ) x = valuationStrictBound γ' δ' (valuationStrictBound γ δ x) := Prod.ext (OptimalSubvarieties.arithmeticActionIdentity a.G a.l h h' hx.1) (arithmeticActionIdentity_89 _ _ _)
 theorem subringEqNorm (a : SubmoduleFrameSubalgebraEmbGraphData) {γ : SiegelModularVarieties.submoduleAddSubmonoid (g + r)} (h : OptimalSubvarieties.baseVarInProof γ) (δ : memPts B.D.n) {x : B.P r} (hx : x ∈ B.X r) :
     valuationStrictBound γ⁻¹ δ⁻¹ (valuationStrictBound γ δ x) = x := by rw [← mulIdentity_18 a h (OptimalSubvarieties.baseVarInProof_3 a.l h) _ _ hx, inv_mul_cancel, inv_mul_cancel, nIdentity_2]
-theorem subMembershipLePow (lv : F.CanonicalHeightsImpl) (D : Dt) {M' : ℕ} (h : M' ∣ M) : D.subMembership M ≤ D.subMembership M' := fun γ u =>
+theorem subMembershipLePow (lv : F.MemCongruenceSubgroupIff) (D : Dt) {M' : ℕ} (h : M' ∣ M) : D.subMembership M ≤ D.subMembership M' := fun γ u =>
   ((lv D M').1 γ).2 ⟨(((lv D M).1 γ).1 u).1, fun i j => (Int.natCast_dvd_natCast.2 h).trans ((((lv D M).1 γ).1 u).2 i j)⟩
 theorem xMembership {W : Set (B.P r)} {x : B.P r} (h : x ∈ W) : x ∈ fixedFieldMemIcc M W := ⟨1, one_mem _, 1, one_mem _, x, h, (nIdentity_2 x).symm⟩
 theorem lieSubset {W W' : Set (B.P r)} (h : W ⊆ W') : fixedFieldMemIcc M W ⊆ fixedFieldMemIcc M W' := fun _ ⟨γ, a, δ, b, x, c, e⟩ => ⟨γ, a, δ, b, x, h c, e⟩
@@ -36,9 +36,9 @@ theorem submoduleSubmoduleIdentity_2 (traceMemSpan : BaseVarSubMembershipConditi
       minpolyIdentity (lieInProof_2 𝔲 (valuationStrictBound γ δ x)) (valuationStrictBound γ δ x) = minpolyIdentity (lieInProof_2 𝔲 x) x := by
   obtain ⟨η, -, -, t1, t2⟩ := (traceMemSpan g r B).1 γ h δ h'
   obtain ⟨l', -, -, -, t3Impl⟩ := t2 (lieInProof_2 𝔲 x)
-  obtain ⟨-, -, univPiFinset, ltOfLeOfNeSubAddCancel, powBoundInProof_10⟩ := t3Impl x (((l1 g r B).2 _ x).1 ((l1 g r B).1 𝔲 subIsSymm x hx).1).1
-  rw [powBoundInProof_10 𝔲 rfl] at univPiFinset ltOfLeOfNeSubAddCancel
-  exact ⟨(t1 x hx).1, univPiFinset, ltOfLeOfNeSubAddCancel⟩
+  obtain ⟨-, -, univPiFinset, argumentInProof_482, powBoundInProof_10⟩ := t3Impl x (((l1 g r B).2 _ x).1 ((l1 g r B).1 𝔲 subIsSymm x hx).1).1
+  rw [powBoundInProof_10 𝔲 rfl] at univPiFinset argumentInProof_482
+  exact ⟨(t1 x hx).1, univPiFinset, argumentInProof_482⟩
 theorem SubmoduleFinAttributeCandData.submoduleInProof_25.move {l : B.L r} {lieInProof_139 t} {x z : B.P r} {x'} (l1 : LieMinpolyIdentityCondition) (h : submoduleInProof_25 l lieInProof_139 t x x') (hz : z ∈ submoduleSubmodule l x) : submoduleInProof_25 l lieInProof_139 t z x' :=
   ⟨((((l1 g r B).2 l x).2 h.1).2.2.1 z hz).1, ⟨h.2.1.1, by simpa using sub_mem h.2.1.2 hz.1.2⟩, h.2.2.1,
     ⟨h.2.2.2.1.1, by simpa using sub_mem h.2.2.2.1.2 hz.2.2⟩, h.2.2.2.2⟩

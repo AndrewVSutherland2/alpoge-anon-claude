@@ -75,11 +75,11 @@ theorem trdegEqM {γ : SiegelModularVarieties.submoduleAddSubmonoid (g + r)} (i 
   refine ⟨(ofNatCond x g1).1, u1 _ g2, wittVector.ge.trans ((Set.image_mono continuousLinearMapInProof).trans hNLeT_2.le), ?_, ?_⟩
   · rw [(t1 x h).2, c2, v3, ← v1, ← gLePow]; exact Set.image_mono subgroupInProof_2
   · rw [(t1 x h).2, c2, v2, ← decayLog]; exact congrArg (· + _) u4
-theorem isOpenIsOpenLt (fractionRingAlgebraMap : MemPtsBaseVarCondition) (singleMembership : SubmoduleSubmoduleCondition_4) {𝒯} (submoduleInProof_8 : OptimalSubvarieties.OffMonoBaseVarTData g r M 𝒯) (M0 : 0 < M) (N : ℕ) : ∃ 𝒩 : Set (B.L r), 𝒩.Finite ∧
+theorem isOpenIsOpenLt (fractionRingAlgebraMap : MemPtsBaseVarCondition) (singleMembership : SubmoduleSubmoduleCondition_4) {𝒯} (argumentInProof_510 : OptimalSubvarieties.OffMonoBaseVarTData g r M 𝒯) (M0 : 0 < M) (N : ℕ) : ∃ 𝒩 : Set (B.L r), 𝒩.Finite ∧
     ∀ n l, ∀ x ∈ B.X r, TwoFamGenSymData 𝔲 n l x → TotalDegreeCondition l N → ∃ l' ∈ 𝒩, ∃ z ∈ fixedFieldMemIcc M {x}, TwoFamGenSymData 𝔲 n l' z := by
   obtain ⟨c, F, c0, f, hr⟩ := fractionRingAlgebraMap g r B
   choose 𝒩 n1 n2Impl using fun p : memPts B.E.n × B.D.IsCompactIndLinearIndependentYData => (singleMembership g r B).2 p.1 p.2 c N c0
-  obtain ⟨G, hG⟩ := submoduleInProof_8.fin
+  obtain ⟨G, hG⟩ := argumentInProof_510.fin
   obtain ⟨T, t1, t2⟩ := submoduleZModEqAlg (subMembershipLePow x₀.lv B.D (one_dvd 3)) ((x₀.idx B.D).1 M M0).2
   choose! τ _ hτ using fun (γ : SiegelModularVarieties.submoduleAddSubmonoid (g + r)) (i : OptimalSubvarieties.baseVarInProof γ) δ d => (trdegEqM (𝔲 := 𝔲) (B := B) (δ := δ) a x₀ traceMemSpan i d).2
   refine ⟨_, ((G.finite_toSet.prod t1).prod (f.biUnion fun p _ => n1 p)).image fun q => τ q.1.1⁻¹ q.1.2⁻¹ q.2, fun n l x h valuationLtOne sz => ?_⟩
@@ -99,7 +99,7 @@ omit traceMemSpan in
 set_option maxHeartbeats 800000 in
 theorem sumLeCardNsmulNsmulEqMul (oneLtLog : AdelicGaloisAction.MvPolynomialSubgroupCondition) (continuousLinearMapProj : MonodromyBounds.MatrixContainsSpecialLinearCondition) : ClsConditionCondition_4 := by
   classical
-  intro cjImpl traceMemSpan fractionRingAlgebraMap l1 singleMembership aevalEqZero al mk sl S g
+  intro cjImpl traceMemSpan fractionRingAlgebraMap l1 singleMembership argumentInProof_447 al mk sl S g
   refine PrimesPminLogPminData.mono (PrimesPminLogPminData.depGt (PrimesPminLogPminData.depGt (al g) (mk S g)) (PrimesPminLogPminData.depGt (sl S g) (PrimesPminLogPminData.depGt (a.b.extInProof_13 g) (a.b.conjInProof_13 g)))) ?_
   rintro M M0 ⟨⟨al, mk⟩, sl, ⟨c₀, 𝒯, hg⟩, am⟩ h3 f b
   have bs := fun D => (S.C D).base M M0 h3
@@ -157,7 +157,7 @@ theorem sumLeCardNsmulNsmulEqMul (oneLtLog : AdelicGaloisAction.MvPolynomialSubg
     have y2 : minpolyIdentity (lieInProof_2 (subInProof_23 j) x') x' = minpolyIdentity (lieInProof_2 (subInProof_23 j) p') p' := (inv ⟨_, _, ptrInProof j, b.B.up (h j)⟩ p' hp' x' v).2.1
     have hRLeY : _ + finrank ℚ (subInProof_23 j) = minpolyIdentity (lieInProof_2 (subInProof_23 j) p') p' := hAevalIdentityEqMinpolyIdentity ⟨_, _, ptrInProof j, b.B.up (h j)⟩ p' hp'
     have maxInProof := hAevalIdentityEqMinpolyIdentity b p hp
-    have ofRealInv := (aevalEqZero g b.r b.B _ _ (h j) _ _ _ b.𝔲 _ _ x x' (s1 j) g2 (s2 j x g1).1 w).1
+    have ofRealInv := (argumentInProof_447 g b.r b.B _ _ (h j) _ _ _ b.𝔲 _ _ x x' (s1 j) g2 (s2 j x g1).1 w).1
     have hAddEqCastAdd := (((L _ x).2 g1).2.2.2 _ ((L _ x).1 (ad b x y0Impl)).1).2.2.2.1 fun z q => ⟨continuousLinearMapInProof q.1, subgroupInProof_2 q.2⟩
     have hMulEqCastMul := (s2 j x g1).2.1
     have hPowEqPowMul_4 := s3Impl j
@@ -191,8 +191,8 @@ theorem sumLeCardNsmulNsmulEqMul (oneLtLog : AdelicGaloisAction.MvPolynomialSubg
     have e5 := (s2 j x g1).1.minpolyIdentityIdentity a.l (s2 j y w'.1).1
     have e6 := w.2.2.1.minpolyIdentityIdentity a.l w'.2.2.1
     have e7Impl : _ ≤ OptimalSubvarieties.minpolyIdentity (_ ⊓ OptimalSubvarieties.lieInProof_2 b.𝔲 x.1) x.1 := OptimalSubvarieties.minpolyIdentityBound_3 a.l g1.1 ((ad b x a0).1.inlEqMvPolynomial a.l) continuousLinearMapInProof
-    have f1 := (aevalEqZero g b.r b.B _ _ (h j) _ _ _ b.𝔲 _ _ x x' (s1 j) g2 (s2 j x g1).1 w).2.1
-    have f2 := (aevalEqZero g b.r b.B _ _ (h j) _ _ _ b.𝔲 _ _ y y' (s1 j) g2 (s2 j y w'.1).1 w').2.1
+    have f1 := (argumentInProof_447 g b.r b.B _ _ (h j) _ _ _ b.𝔲 _ _ x x' (s1 j) g2 (s2 j x g1).1 w).2.1
+    have f2 := (argumentInProof_447 g b.r b.B _ _ (h j) _ _ _ b.𝔲 _ _ y y' (s1 j) g2 (s2 j y w'.1).1 w').2.1
     have f3Impl := minpolyIdentityBound_5 x₀ g1.2 (submoduleSpanInduction (subDep_2 g1.2.1)) subgroupInProof_2
     have f4 := minpolyIdentityBound_2 g1.2 w'.1.2.1
     have f5 := minpolyIdentityBound_2 w'.1.2 g1.2.1

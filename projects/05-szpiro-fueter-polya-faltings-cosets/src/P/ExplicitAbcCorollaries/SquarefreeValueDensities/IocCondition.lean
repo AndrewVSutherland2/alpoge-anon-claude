@@ -93,7 +93,7 @@ theorem iocCondition_2 : ∀ (hT : IccArithmeticFunctionCondition_2) (hL : IccEv
   obtain ⟨C', hC'⟩ := hD f k K ε hk hε0 (by norm_num [hε]) hK
   obtain ⟨CastCharZeroIntegerData, hCwImpl⟩ := hW (2 - ε) (by norm_num [hε])
   obtain ⟨A, hA0Impl, hA⟩ := evalDistinct_31 hO hr hValueNonneg_21
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     rintro rfl
     simp at hr
   have hk2Impl : (2 : ℝ) ≤ k := by exact_mod_cast hk
@@ -126,7 +126,7 @@ theorem iocCondition_2 : ∀ (hT : IccArithmeticFunctionCondition_2) (hL : IccEv
     rw [e]
     refine (abs_add_three _ _ _).trans (le_of_eq ?_)
     rw [abs_mul, abs_of_nonneg (Nat.cast_nonneg (α := ℝ) X), abs_sub_comm P]
-  have h1 := hT f k Y X (by omega) rEqZero
+  have h1 := hT f k Y X (by omega) argumentInProof_438
   have h2 := hS f k Y X (by omega)
   have h3 := hC' Y hHahnSeriesIdentity
   have h4 := hL f k Y X hk hHahnSeriesIdentity
@@ -189,7 +189,7 @@ theorem iocCondition_2 : ∀ (hT : IccArithmeticFunctionCondition_2) (hL : IccEv
       exact Real.rpow_le_rpow (by positivity) hTensorProductEqAlgebraMap (by linarith)
   have hsdImpl := Finset.sum_le_sum hdivImpl
   rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum] at hsdImpl
-  have hb : (heightOneSpectrumValuation_4 f X : ℝ) ≤ |CardBoxCondition| * (X : ℝ) ^ (1 - 3 * η / 4) :=
+  have hb : (largePrimeSquareCount f X : ℝ) ≤ |CardBoxCondition| * (X : ℝ) ^ (1 - 3 * η / 4) :=
     (hCB X).trans (mul_le_mul (le_abs_self _) (hupImpl _ _ (by linarith)) (by positivity) (abs_nonneg _))
   have hA1 : (X : ℝ) * K₂ * ∑ e ∈ Finset.Ioc Y (Y * Nat.sqrt X) with Squarefree e, (e : ℝ) ^ (-(2 - ε)) ≤
       K₂ * |CastCharZeroIntegerData| * c * (X : ℝ) ^ (1 - 3 * η / 4) := by

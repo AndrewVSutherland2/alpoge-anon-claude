@@ -20,7 +20,7 @@ open Polynomial in
 theorem subgroupZModEqSingle : ContainsSpecialLinearSubmodule_2 := fun D => by
   obtain ⟨t₀, h0⟩ := hMulEqZero_9.isUnitEqResidue D
   obtain ⟨c₁, pj⟩ := continuousLinearMapProj t₀
-  obtain ⟨A, -, hA⟩ := MonodromyFramework.AnalyticOnNhdCongrExistsGtTheory.singleIdentity_8 (toBilin' (isKillingDistinct D.L ℝ))
+  obtain ⟨A, -, hA⟩ := MonodromyFramework.AnalyticOnNhdCongrExistsGtTheory.singleIdentity_8 (toBilin' (killingMatrix D.L ℝ))
   obtain ⟨K, hK⟩ := exists_nat_ge A
   obtain ⟨c, H⟩ := isPullbackSpec ((C K * (C D.n * (X * X)) + 1) * (X + 2) ^ c₁ + C D.n * (X * X))
   simp only [eval_add, eval_mul, eval_pow, eval_C, eval_X, eval_ofNat, eval_one] at H
@@ -30,7 +30,7 @@ theorem subgroupZModEqSingle : ContainsSpecialLinearSubmodule_2 := fun D => by
   rw [← Nat.cast_add]
   generalize B + κ = Y at sp derivationSubmodule ⊢
   obtain ⟨l, w, analyticAtInProof, w1Impl, w2Impl, submoduleExpSym⟩ := pj V y Y h sp
-  obtain ⟨m, g, aevalEqZero, g1, -, g2⟩ := linearIndependentMemSubmodule (fun a => zeroLocusGt a ∈ V ∧ ∀ i, |a i| ≤ Y) (adjoinEqTop sp fun a u v => Submodule.subset_span ⟨a, ⟨u, v⟩, rfl⟩)
+  obtain ⟨m, g, argumentInProof_447, g1, -, g2⟩ := linearIndependentMemSubmodule (fun a => zeroLocusGt a ∈ V ∧ ∀ i, |a i| ≤ Y) (adjoinEqTop sp fun a u v => Submodule.subset_span ⟨a, ⟨u, v⟩, rfl⟩)
   obtain ⟨Z, hZImpl⟩ : ∃ Z, Z = D.n * (Y * Y) := ⟨_, rfl⟩
   replace H := H Y
   rw [← hZImpl] at H
@@ -44,7 +44,7 @@ theorem subgroupZModEqSingle : ContainsSpecialLinearSubmodule_2 := fun D => by
   obtain ⟨s, s1, s2⟩ : ∃ s : MatrixMvPolynomialCondition D.n ℤ, ∑ l, (ν l : ℚ) • zeroLocusGt (g l) = zeroLocusGt s ∧ ∀ i, |s i| ≤ Z :=
     ⟨fun i => ∑ l, (ν l : ℤ) * g l i, funext fun i => by simp [zeroLocusGt, Finset.sum_apply], fun i =>
       (valuationLePow (fun l => (Nat.abs_cast _).trans_le (Int.ofNat_le.2 (n1 l))) fun l => (g1 l).2 i).trans
-        (Int.ofNat_le.2 (hZImpl ▸ Nat.mul_le_mul_right _ aevalEqZero))⟩
+        (Int.ofNat_le.2 (hZImpl ▸ Nat.mul_le_mul_right _ argumentInProof_447))⟩
   have s3Impl : zeroLocusGt s ∈ V := s1 ▸ sum_mem fun l _ => V.smul_mem _ (g1 l).1
   rw [s1] at n2Impl
   have e : ∀ (k : ℤ) (u : MatrixMvPolynomialCondition D.n ℤ), zeroLocusGt (k • u + s) = (k : ℚ) • zeroLocusGt u + zeroLocusGt s := fun k u => funext fun i => by simp [zeroLocusGt]
@@ -61,7 +61,7 @@ theorem subgroupZModEqSingle : ContainsSpecialLinearSubmodule_2 := fun D => by
     rw [toBilin'_apply', Real.norm_eq_abs] at b1Impl
     rw [lamNeZero_2] at pointSubmoduleLePow
     rw [e', lamNeZero_2, add_dotProduct, smul_dotProduct, smul_eq_mul]
-    linarith [le_abs_self (isAdicCompleteIdeal (zeroLocusGt s) ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ x)]
+    linarith [le_abs_self (isAdicCompleteIdeal (zeroLocusGt s) ⬝ᵥ killingMatrix D.L ℝ *ᵥ x)]
   obtain ⟨x, x1, x2Impl⟩ := subIffLeY (t := ((K * Z + 1 : ℕ) : ℤ) • w + s) pr h
     (by rw [e]; exact add_mem (V.smul_mem _ w1Impl) s3Impl) fun x hx => by
       rw [e, e, add_sub_add_right_eq_sub, Int.cast_mul, mul_smul, ← smul_sub, smul_dotProduct, w2Impl x hx, smul_zero]

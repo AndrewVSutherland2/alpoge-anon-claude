@@ -14,7 +14,7 @@ set_option maxHeartbeats 800000 in
 theorem valuationBound_6 (l2Impl : SiegelModularVarieties.TendstoFilterCondition) (addBound_3 : F.LieSubmoduleCondition) (mu : SubringSubalgebraCondition_2) (up : CoreConditionArithmeticAction) (normIff : IsAlgClosedMvPolynomialCondition) (fg : SubringCondition_3) (detMatrix : LieCardCondition) (subringEqOne : EvalExpCondition) (factorialBound_4 : NumberFieldGeneralPositionCondition) (re : MvPolynomialCardCondition) :
     SubmonoidEndIntermediateField := fun g => by
   obtain ⟨⟨M₁, m1, mu⟩, M₂, prodEqMul, normIff⟩ := mu g, normIff g
-  refine ⟨_, Nat.mul_pos m1 prodEqMul, fun M M0 d q p b c₁ _ submoduleInProof_8 D₀ y₀ t₀ C n => ?_⟩
+  refine ⟨_, Nat.mul_pos m1 prodEqMul, fun M M0 d q p b c₁ _ argumentInProof_510 D₀ y₀ t₀ C n => ?_⟩
   choose matrixInProof_11 re using re
   obtain ⟨cr, hr⟩ := (Set.finite_range fun e : Fin (n + 1) => matrixInProof_11 e).bddAbove
   obtain ⟨⟨isUnitComap, up⟩, c₂, detMatrix⟩ := up n g q, detMatrix D₀ C.existsMvPolynomialIdeal.1 n
@@ -41,7 +41,7 @@ theorem valuationBound_6 (l2Impl : SiegelModularVarieties.TendstoFilterCondition
     obtain ⟨σ, -, e⟩ := evalIffAeval l2Impl st _ (sg y (matrixIff_7.2 m)).1
     have := polynomialMvPolynomial.eqv γ (L.1 a.1) δ (fun i j => Dvd.dvd.trans ⟨2 * M ^ 2, by push_cast; ring⟩ (d1 i j)) (by simp)
       (fun y m => d2 y m.1) y (matrixIff_7.2 m)
-    rw [fderivEqAdd, fderivEqAdd, d2 y m, e, Pi.smul_apply, smul_eq_mul, mul_pow, submoduleInProof_8 δ σ _ (sg y (matrixIff_7.2 m)).1 st e, ← mul_assoc, this, mul_one,
+    rw [fderivEqAdd, fderivEqAdd, d2 y m, e, Pi.smul_apply, smul_eq_mul, mul_pow, argumentInProof_510 δ σ _ (sg y (matrixIff_7.2 m)).1 st e, ← mul_assoc, this, mul_one,
       mul_assoc]⟩
   unfold ModelEmbZetaZetaData at fr
   unfold MvPolynomialMemEvalIsPrimeData at bs ⊢
@@ -92,7 +92,7 @@ theorem valuationBound_6 (l2Impl : SiegelModularVarieties.TendstoFilterCondition
   have q3Impl := p3Impl W IsOpenConvexCondition
   have q4Impl : ∀ j x, j ≤ W → x ≤ W + W ^ a₃ + (W ^ a₃) ^ cc → j * x ^ c₁ ≤ W ^ a₄ := fun j x u v => le_trans (by gcongr) (primrecGtPair W IsOpenConvexCondition)
   have hOneMulIdentity := fun x v => (one_mul _).ge.trans (q4Impl 1 x (by omega) v)
-  have zilberPinkConjectureEqToL : ∀ j m (f : Fin m → MatrixMvPolynomialCondition D.n ℝ → ℂ), (∀ i, mvPowerSeries_2 D (Γ ⊓ Γ₁) 1 (p * j) (f i)) → LinearIndependent ℂ (fun i (y : D.X) => f i y) →
+  have argumentInProof_167 : ∀ j m (f : Fin m → MatrixMvPolynomialCondition D.n ℝ → ℂ), (∀ i, mvPowerSeries_2 D (Γ ⊓ Γ₁) 1 (p * j) (f i)) → LinearIndependent ℂ (fun i (y : D.X) => f i y) →
       m ≤ W ^ a₂ * (j + 1) ^ existsFderivContDiff D := fun j m f u v => (detMatrix D ι B _ _ _ m f s hn toAffinePoint L₂ u v).trans (le_trans (by
     have := Nat.pow_le_pow_left (show p * j + 1 ≤ p * (j + 1) by rw [mul_add]; omega) (existsFderivContDiff D)
     rw [mul_pow] at this
@@ -113,7 +113,7 @@ theorem valuationBound_6 (l2Impl : SiegelModularVarieties.TendstoFilterCondition
       · exact mul_pow σ _ _ ▸ AevalIdentityDenseConditionCondition.P.pow (s1 (.inl _)) (k + 1)
       · exact (congrArg (PowLePowRightOneLeTwoCondition _) (show (σ * (D.castGt (adjoinEqA D γ) y ^ p * θ y (i₀ y))) ^ (k + 1) = σ ^ (k + 1) *
           (D.castGt (adjoinEqA D γ) y ^ (p * (k + 1)) * θ y (i₀ y) ^ (k + 1)) by ring)).mp (AevalIdentityDenseConditionCondition.P.pow (s1 (.inr (i₀ y))) (k + 1))⟩
-  clear factorialBound_4 fr bs submoduleInProof_8 mu normIff up u b1Impl polynomialMvPolynomial comapIffValuation detMatrix q4Impl p1 p2 p3Impl primrecGtPair l2Impl L₁
+  clear factorialBound_4 fr bs argumentInProof_510 mu normIff up u b1Impl polynomialMvPolynomial comapIffValuation detMatrix q4Impl p1 p2 p3Impl primrecGtPair l2Impl L₁
   obtain ⟨g1, g2⟩ := fg D _ _ p _ θ s L₂ p0 (fun i => mul_one p ▸ hNormEqPiNormLeIffOfNonneg i) fun j f h => b2Impl _ 1 j f ⟨le_rfl, by simp⟩ (arithmeticActionIff.2 h)
   have c1 : matrixInProof_11 (existsFderivContDiff D) ≤ cr := hr ⟨⟨existsFderivContDiff D, by omega⟩, rfl⟩
   choose e e0 _ e1 using fun j => by
@@ -121,7 +121,7 @@ theorem valuationBound_6 (l2Impl : SiegelModularVarieties.TendstoFilterCondition
       rintro (_ | i); exacts [conMvPolynomial (z2Impl.1 j) inf_le_left, hNormEqPiNormLeIffOfNonneg i]
     exact re (existsFderivContDiff D) _ _ D.X (φ · j) θ (k + 1) (W ^ a₂) (W ^ a₅ : ℕ) k.succ_pos (Nat.cast_nonneg _) ⟨fun _ _ P P' u u' h =>
       ir _ _ (mulGtEval injectiveIdentity u).1.1 (mulGtEval injectiveIdentity u').1.1 fun y a => (map_mul _ _ _).symm.trans (h y a),
-      fun i _ P u => zilberPinkConjectureEqToL i _ _ fun a => mulGtEval injectiveIdentity (u a),
+      fun i _ P u => argumentInProof_167 i _ _ fun a => mulGtEval injectiveIdentity (u a),
       {y | (∃ l, KInProof D (W ^ a₃) (t 0) l ∧ aevalIff_2 l y = y) ∧ submoduleAddSubmonoid D (W ^ a₃) y ∧ v y ≠ 0}, fun y a => a.2.1.1.1, fun y ⟨⟨l, a1, a2⟩, a3, a4Impl⟩ => by
         obtain ⟨⟨-, σ, s0, s1⟩, -, ρ, tendstoGtAtTop, r1⟩ := connInProof l y a1 a2 a3 a4Impl,
           cardCondition_6 (pairIdentity _ y a3) (β' := (W ^ a₄ : ℕ)) (by norm_cast; exact hOneMulIdentity _ (by omega)) (pairIdentity _ y a3).1 fun i => ⟨i, rfl⟩
@@ -141,7 +141,7 @@ theorem valuationBound_6 (l2Impl : SiegelModularVarieties.TendstoFilterCondition
         ⟨unfoldNormBound finCasesExacts.1 (mulGtEval injectiveIdentity u).1, fun γ a x y c => (congrArg₂ (· * ·) (finCasesExacts.2 γ a.1 x y c) ((mulGtEval injectiveIdentity u).2 γ a x y c)).trans
           (by rw [pow_add]; exact mul_mul_mul_comm _ _ _ _)⟩ fun l y a1 a2 a3 => mul_eq_zero.2 (or_iff_not_imp_left.2
             fun a4Impl => h y ⟨⟨l, a1, a2⟩, a3, a4Impl⟩))).resolve_left fun x => y2 (x y₁ y1Impl)⟩ g1 (g2 Γ B _ _ L (z2Impl.1 j))
-  refine ⟨m, (zilberPinkConjectureEqToL _ _ _ (fun j => conMvPolynomial (z2Impl.1 j) inf_le_left) z1Impl).trans (hW ▸ le_trans (le_trans (Nat.mul_le_mul_left _
+  refine ⟨m, (argumentInProof_167 _ _ _ (fun j => conMvPolynomial (z2Impl.1 j) inf_le_left) z1Impl).trans (hW ▸ le_trans (le_trans (Nat.mul_le_mul_left _
     ((Nat.pow_le_pow_left (by omega) _).trans (Nat.pow_le_pow_right (by omega) en))) (Nat.le_add_left _ _)) (mulVecAddMulVecSmul W IsOpenConvexCondition)),
     fun y j => e j * φ y j, ⟨fun j => unfoldHy (z2Impl.1 j) _, fun f h => (z2Impl.2 f h).elim fun a x => ⟨fun j => a j / e j,
       fun y c => (x y c.1).trans (Finset.sum_congr rfl fun j _ => by rw [← mul_assoc, div_mul_cancel₀ _ (e0 j)])⟩⟩,

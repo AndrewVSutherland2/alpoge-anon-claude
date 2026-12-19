@@ -156,7 +156,7 @@ def AddSubmonoidEvalCondition : Prop := NormedAddCommGroupInnerProduct_26 fun n 
 
 def AddSubmonoidIsFormCondition_4 : Prop := NormedAddCommGroupInnerProduct_26 fun n _ _ _ M => ∀ (d : ℕ) (F : addSubmonoidInProof n), 2 ≤ d → IsFormImpl d F → M.AddSubmonoidTotalDegreeCondition d F
 
-def UniformImpl : Prop := NormedAddCommGroupInnerProduct_26 fun n _ _ _ M => ∀ (d : ℕ) (F : addSubmonoidInProof n), 2 ≤ d → M.AddSubmonoidTotalDegreeCondition d F → ∃ C > (0 : ℝ),
+def DegreeFormsRelativelyBounded : Prop := NormedAddCommGroupInnerProduct_26 fun n _ _ _ M => ∀ (d : ℕ) (F : addSubmonoidInProof n), 2 ≤ d → M.AddSubmonoidTotalDegreeCondition d F → ∃ C > (0 : ℝ),
   ∀ ζ : addSubmonoidInProof n, ζ.IsHomogeneous d → ∀ u v, ‖M.A ζ u‖ ≤ C * size ζ * valuationLeOne (M.D F) (M.D' F) u ∧
     ‖M.A' ζ u‖ ≤ C * size ζ * valuationLeOne (M.D F) (M.D' F) u ∧
       ‖⟪v, M.m ζ u⟫_ℂ‖ ≤ C * size ζ * valuationLeOne (M.D F) (M.D' F) v * valuationLeOne (M.D F) (M.D' F) u
@@ -168,7 +168,7 @@ def AddSubmonoidEndCondition : Prop := NormedAddCommGroupInnerProduct_26 fun n S
   (∀ i, φ (X i) = (2 : ℂ) • M.c (.inr i)) → F.IsHomogeneous d → ξ.IsHomogeneous d → ξ ∉ tangentImpl F →
     ∃ q, (∀ i, M.e (.inr i) q = 0 ∧ φ (pderiv i F) q = 0) ∧ φ ξ q = M.w
 
-def ClosedImpl : Prop := NormedAddCommGroupInnerProduct_26 fun n _ _ _ M => ∀ (d : ℕ) (F ξ : addSubmonoidInProof n), 1 ≤ d → F.IsHomogeneous d → ξ.IsHomogeneous d →
+def ClosedDetectsNontangent : Prop := NormedAddCommGroupInnerProduct_26 fun n _ _ _ M => ∀ (d : ℕ) (F ξ : addSubmonoidInProof n), 1 ≤ d → F.IsHomogeneous d → ξ.IsHomogeneous d →
   ξ ∉ tangentImpl F → ∃ u, M.D F u = 0 ∧ M.l (M.m ξ u) = 1
 
 def OrthonormalCondition {r : ℕ} (h : ConeFintypeDecEqLabelData S) (b : Fin r → S) : Prop :=

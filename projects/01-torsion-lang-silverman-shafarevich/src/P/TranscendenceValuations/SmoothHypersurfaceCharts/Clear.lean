@@ -46,7 +46,7 @@ theorem spec {Ω k ι : Type} [Field Ω] [IsAlgClosed Ω] [Field k] [Fintype ι]
   exact left_ne_zero_of_mul_eq_one (by rw [← map_mul, h2, map_one])
 
 theorem sMemEval {J ι : Type} [Fintype J] [Fintype ι] (w : J → ι → ℕ) (𝒮 : Set (Set J)) (hNeInProof : 𝒮.Nonempty)
-    (isOpenMemTarget : ∀ S ∈ 𝒮, ∀ [Fintype S], ∃ c : S → ℚ, (∀ s, 0 ≤ c s) ∧ ∑ s, c s = 1 ∧ ∀ t : S,
+    (argumentInProof_479 : ∀ S ∈ 𝒮, ∀ [Fintype S], ∃ c : S → ℚ, (∀ s, 0 ≤ c s) ∧ ∑ s, c s = 1 ∧ ∀ t : S,
       (∑ s, c s • fun i => (w s i : ℚ)) ⬝ᵥ (∑ s, c s • fun i => (w s i : ℚ)) ≤ (∑ s, c s • fun i => (w s i : ℚ)) ⬝ᵥ fun i => (w t i : ℚ)) :
     ∃ S ∈ 𝒮, ∃ (d : ℕ) (n : ι → ℕ), 0 < d ∧ (∀ I ∈ S, ∑ i, n i ^ 2 ≤ d * ∑ i, w I i * n i) ∧ ∀ S' ∈ 𝒮,
       (∀ I ∈ S', ∑ i, n i ^ 2 ≤ d * ∑ i, w I i * n i) → ∃ c : J → ℕ, c ≠ 0 ∧
@@ -55,7 +55,7 @@ theorem sMemEval {J ι : Type} [Fintype J] [Fintype ι] (w : J → ι → ℕ) (
   have valuationIff_2 : ∀ S ∈ 𝒮, ∃ (c : J → ℚ) (β : ι → ℚ), (∀ I, 0 ≤ c I) ∧ (∀ I ∉ S, c I = 0) ∧ ∑ I, c I = 1 ∧
       (∀ i, β i = ∑ I, c I * w I i) ∧ ∀ t ∈ S, ∑ i, β i * β i ≤ ∑ i, β i * w t i := by
     intro S hS
-    obtain ⟨c, h0, h1, h2⟩ := isOpenMemTarget S hS
+    obtain ⟨c, h0, h1, h2⟩ := argumentInProof_479 S hS
     have key : ∀ f : J → ℚ, ∑ I, (if h : I ∈ S then c ⟨I, h⟩ else 0) * f I = ∑ s : S, c s * f s := fun f => by
       rw [← Fintype.sum_subtype_add_sum_subtype (fun I => I ∈ S)]
       rw [Finset.sum_eq_zero (s := Finset.univ (α := {I // ¬ I ∈ S})) (fun I _ => by rw [dif_neg I.2, zero_mul]), add_zero]

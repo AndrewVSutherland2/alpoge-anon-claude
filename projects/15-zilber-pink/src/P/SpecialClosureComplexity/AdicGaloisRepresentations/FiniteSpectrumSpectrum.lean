@@ -7,7 +7,7 @@ open Matrix PureShimura.L Module Polynomial
 open PureShimura.SpecialClosureComplexity (adjoinFiniteDimensional wt rangeIdentity_2 inlEqMvPolynomial IsComplToBilinCondition isMaximalIffAlgebraMap PlaceSubmoduleCondition LieSubCondition_3 ColIdentityCharpolyCondition)
 open Algebra (adjoin)
 variable {n : ℕ} {L : LieLattice n} {K : Type} [Field K] [CharZero K] {A M N : FlipCondition n K} {V W I minimalInProof_3 : adjoinFiniteDimensional n K} {a b c s h u v w x y z : MatrixMvPolynomialCondition n K}
-  {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ pts L)
+  {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ periodPoints L)
 variable (L I) in
 def idealMvPolynomial_6 : Prop := ∀ x, ∀ y ∈ I, ad L K x *ᵥ y ∈ I
 omit [CharZero K] in
@@ -145,9 +145,9 @@ variable (d : matrixInProof_16 (ad L K a))
 include d
 theorem sEqZero_8 (m : s ∈ inrInl L I a) (e : ∀ t ∈ inrInl L I a, subalgebraInProof_15 L s t = 0) : s = 0 :=
   addIdentity_591 hJImpl (d.subringLinearMap m.2) fun t f => e t ⟨iccMembership_2 hJImpl i m.1 f, nMemAdjoin m.2 f⟩
-variable [IsAlgClosed K] (le : minimalInProof_3 ≤ I) (measureInProof_2 : a ∈ minimalInProof_3)
+variable [IsAlgClosed K] (le : minimalInProof_3 ≤ I) (argumentInProof_487 : a ∈ minimalInProof_3)
   (valuationBound : ∀ b ∈ minimalInProof_3, (spectrum K (ad L K b)).ncard ≤ (spectrum K (ad L K a)).ncard)
-include le measureInProof_2 valuationBound
+include le argumentInProof_487 valuationBound
 theorem sMemEval (m : b ∈ minimalInProof_3) (e : ad L K a *ᵥ b = 0) : ∃ s ∈ inrInl L I a, IsNilpotent (ad L K (b - s)) := by
   obtain ⟨s, s1, s2, s3Impl⟩ := adjoinMembership_9 hJImpl b
   refine ⟨s, ⟨iccMembership_2 hJImpl i (le m) s1, ?_⟩, s3Impl⟩
@@ -168,10 +168,10 @@ theorem sMemEval (m : b ∈ minimalInProof_3) (e : ad L K a *ᵥ b = 0) : ∃ s 
       rw [mem_spectrum_iff_isRoot_charpoly, smImpl, ← mem_spectrum_iff_isRoot_charpoly]
       exact specIffRange.2 ⟨v, f, by rw [addIdentity_2, matrixMapSmulEq, add_mulVec, smul_mulVec, g.1, g.2, add_smul, mul_smul]⟩) (fun q f r g o => by
       have : q.2 = r.2 := by_contra fun z => t ⟨q, f, r, g, (div_eq_iff (sub_ne_zero.2 z)).2 (by linear_combination -o)⟩
-      exact Prod.ext (by linear_combination o - τ * this) this) (finite_spectrum _)).trans ((valuationBound _ (add_mem measureInProof_2 (minimalInProof_3.smul_mem τ m))).trans
+      exact Prod.ext (by linear_combination o - τ * this) this) (finite_spectrum _)).trans ((valuationBound _ (add_mem argumentInProof_487 (minimalInProof_3.smul_mem τ m))).trans
     (Set.ncard_le_ncard (fun μ f => by
-      obtain ⟨w, finsuppStrictBound, f⟩ := specIffRange.1 f
-      obtain ⟨v, g, v0, ν, g'⟩ := vDistinct (st μ) (End.mem_eigenspace_iff.2 f) finsuppStrictBound
+      obtain ⟨w, argumentInProof_399, f⟩ := specIffRange.1 f
+      obtain ⟨v, g, v0, ν, g'⟩ := vDistinct (st μ) (End.mem_eigenspace_iff.2 f) argumentInProof_399
       exact ⟨(μ, ν), ⟨v, v0, End.mem_eigenspace_iff.1 g, g'⟩, rfl⟩) (singleMembership.image _))))) singleMembership
   refine d.zModIff (ψ := fun μ => (Function.invFunOn Prod.fst P μ).2) fun μ v f => ?_
   show ad L K s *ᵥ v = (Function.invFunOn Prod.fst P μ).2 • v
@@ -193,7 +193,7 @@ theorem isNilpotentEqZero (st : ∀ y ∈ minimalInProof_3, ad L K a *ᵥ y ∈ 
   have c1 : ∀ b ∈ minimalInProof_3 ⊔ inrInl L I a, ad L K a *ᵥ b = 0 → ∃ s ∈ inrInl L I a, (b - s ∈ minimalInProof_3 ⊔ inrInl L I a ∧ ad L K a *ᵥ (b - s) = 0) ∧
       IsNilpotent (ad L K (b - s)) := fun b m e => by
     obtain ⟨u, f, t, g, rfl⟩ := Submodule.mem_sup.1 m
-    obtain ⟨s, s1, s2⟩ := sMemEval hJImpl i d le measureInProof_2 valuationBound f (by rwa [mulVec_add, ta t g, add_zero] at e)
+    obtain ⟨s, s1, s2⟩ := sMemEval hJImpl i d le argumentInProof_487 valuationBound f (by rwa [mulVec_add, ta t g, add_zero] at e)
     exact ⟨s + t, add_mem s1 g, ⟨sub_mem m (Submodule.mem_sup_right (add_mem s1 g)), by rw [mulVec_sub, e, ta _ (add_mem s1 g),
       sub_self]⟩, by rwa [add_sub_add_right_eq_sub]⟩
   have c2 : ∀ x, ad L K a *ᵥ x = 0 → IsNilpotent (ad L K x) → ∀ t ∈ inrInl L I a, subalgebraInProof_15 L t x = 0 := fun x e k t m =>

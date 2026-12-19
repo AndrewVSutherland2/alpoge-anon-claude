@@ -6,7 +6,7 @@ namespace SubdomainZilberPink.IsAlgClosedDenCondition
 open Matrix SiegelModularVarieties
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 
-theorem mvPolynomialEqAdjoin (l1 : coefficientNormImpl) : SubdomainZilberPink.IsAlgClosedDenCondition := by
+theorem mvPolynomialEqAdjoin (l1 : ComplexStructureFacts) : SubdomainZilberPink.IsAlgClosedDenCondition := by
   intro g 𝔥 G _ a j w D γ 𝔨 le
   obtain ⟨φ, ψ, h1, h2⟩ := D.rat γ
   have mp : ∀ U V : Set (matrixSymplecticGroup g ℚ), U ⊆ 𝔥 → (∀ B, B ∈ V ↔ ∃ A : 𝔥, A.1 ∈ U ∧ (φ A).1 = B) →

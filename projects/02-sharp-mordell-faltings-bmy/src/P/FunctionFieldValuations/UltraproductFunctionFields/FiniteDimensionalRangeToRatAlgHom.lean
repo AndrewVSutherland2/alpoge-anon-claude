@@ -68,7 +68,7 @@ theorem logHeightIdentity_31 [NumberField M] (ha : a ≠ 0) (hb : b ≠ 0) :
     logHeight (singleIdentity_2 k k' a b) = k * logHeight a + k' * logHeight b := by
   rw [singleIdentity_2, logHeight_comp_equiv, logHeight_fun_mul_eq (algebraMapNeZero_3 ha k) (algebraMapNeZero_3 hb k'), logHeight_pow, logHeight_pow]
 
-theorem singleIdentityIffScalarColumnImage {s t : Set M} (st : s ⊆ t) (h : Le s k k' l a b a' b') : ∃ j, ∀ i, ∃ G ∈ t,
+theorem exists_mul_eq_of_le {s t : Set M} (st : s ⊆ t) (h : Le s k k' l a b a' b') : ∃ j, ∀ i, ∃ G ∈ t,
     l * singleIdentity_2 k' k a b' i ^ 1 = G * singleIdentity_2 k' k b a' j ^ 1 * 1 ^ 0 := by
   obtain ⟨j, i', H⟩ := h
   refine ⟨finProdFinEquiv (j, i'), fun p => ?_⟩
@@ -88,15 +88,15 @@ theorem sMemEval [CharZero K] [Algebra.IsAlgebraic ℚ K] [NumberField M] (τ : 
     simp only [Nat.cast_one, Nat.cast_zero, zero_mul] at this
     linarith
   · obtain ⟨χ, e⟩ := existsToAlgebraIsAlgebraic τ v.embedding
-    refine singleIdentityIffScalarColumnImage (t := {G | v G ≤ (N : ℕ)}) (fun x m => ?_)
+    refine exists_mul_eq_of_le (t := {G | v G ≤ (N : ℕ)}) (fun x m => ?_)
       (sizeBound τ ha hb' hl (h _ ((locInProof_2.restrictInProof_21 K).2.1 χ)))
     rwa [Set.mem_preimage, Set.mem_ofPred_eq, e, InfinitePlace.norm_embedding_eq] at m
   · obtain ⟨A, e⟩ := castSuccEqLast τ (ring v)
-    refine singleIdentityIffScalarColumnImage (t := {G | v ((N : ℕ) * G) ≤ 1}) (fun x m => e _ ?_)
+    refine exists_mul_eq_of_le (t := {G | v ((N : ℕ) * G) ≤ 1}) (fun x m => e _ ?_)
       (sizeBound τ ha hb' hl (h _ ((locInProof_2.restrictInProof_21 K).1 A)))
     rwa [map_mul, map_natCast]
 
-theorem subEqSubmoduleSystem {E : Type} [Field E] [NumberField E] [NumberField M] (ι : E →+* M) {n : ℕ} (x : Fin n → E) :
+theorem logHeight_comp_ringHom {E : Type} [Field E] [NumberField E] [NumberField M] (ι : E →+* M) {n : ℕ} (x : Fin n → E) :
     logHeight (ι ∘ x) = finrank ℚ M * (logHeight x / finrank ℚ E) := by
   let _ := ι.toAlgebra
   have p : (finrank ℚ E : ℝ) ≠ 0 := Nat.cast_ne_zero.2 finrank_pos.ne'
@@ -130,7 +130,7 @@ theorem posExistsNatOneDivLt (_h : ValuationDataValuationData_5) : HyperbolicUni
   have := sMemEval (k := k) (k' := k') (algebraMap M K) N (valueNeZero_194 (σ.codRestrict M m) ha) (valueNeZero_194 (σ.codRestrict M m) hb)
     (valueNeZero_194 (σ'.codRestrict M m') ha') (valueNeZero_194 (σ'.codRestrict M m') hb') (l := (⟨l, matrixIdentity_5⟩ : M))
     (fun z => hl (congrArg Subtype.val z)) (by exact H)
-  simp only [FiniteDimensionalRangeFiniteRangeTheory.subEqSubmoduleSystem] at this
+  simp only [FiniteDimensionalRangeFiniteRangeTheory.logHeight_comp_ringHom] at this
   have p : (0 : ℝ) < finrank ℚ M := Nat.cast_pos.2 finrank_pos
   have q : (0 : ℝ) < k := Nat.cast_pos.2 hk
   have q' : (0 : ℝ) < k' := Nat.cast_pos.2 hk'

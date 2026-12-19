@@ -12,7 +12,7 @@ variable {k Ω Ω' ι σ τ : Type} [Field k] [Field Ω] [Field Ω'] [Algebra k 
 
 variable [Fintype ι] {S : Set (MvPolynomial ι k)} {T : ℕ}
 
-theorem subEqSubmoduleSystem [Finite σ] {u : σ → Ω} (h : AlgebraicIndependent k u) : IsIntegrallyClosed (Algebra.adjoin k (range u)) :=
+theorem isIntegrallyClosed_adjoin_range [Finite σ] {u : σ → Ω} (h : AlgebraicIndependent k u) : IsIntegrallyClosed (Algebra.adjoin k (range u)) :=
   have : IsIntegrallyClosed (MvPolynomial σ k) := UniqueFactorizationMonoid.instIsIntegrallyClosed
   .of_equiv h.aevalEquiv.toRingEquiv
 omit [Fintype ι] in
@@ -56,7 +56,7 @@ theorem rangeLePow_37 [Infinite k] [Fintype τ] (hT : 1 ≤ T) {φ : MvPolynomia
       simp only [Sum.elim_inr, Option.elim_none], fun _ _ => by simp only [Sum.elim_inr, Option.elim_some]⟩
   have euImpl : (fun a => aeval (φ ∘ Y) (X (.inl a) : MvPolynomial _ k)) = φ ∘ U :=
     funext fun a => by simp only [aeval_X, Function.comp_apply, y1Impl]
-  have key := ValuationHeightToolkit.D.aevalEqEncard (k := k) (φ ∘ Y) (fun a => X (.inl a)) (by rw [euImpl]; exact subEqSubmoduleSystem valuationEqOne_8) (by
+  have key := ValuationHeightToolkit.D.aevalEqEncard (k := k) (φ ∘ Y) (fun a => X (.inl a)) (by rw [euImpl]; exact isIntegrallyClosed_adjoin_range valuationEqOne_8) (by
     rw [euImpl]
     rintro (a | ⟨z, _ | i⟩) <;> rw [Function.comp_apply]
     · rw [y1Impl]

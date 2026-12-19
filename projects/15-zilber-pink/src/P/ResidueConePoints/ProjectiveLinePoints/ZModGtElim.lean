@@ -125,12 +125,12 @@ theorem zModLeMatrix_2 (w : PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRe
 theorem zModGtElim {c : ℕ} (hc : 2 ≤ c) {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} (hAddLeFoldl : ParWidthFactorialBoundTestData c sc g) {σ₀ σ₁ : Type} [Fintype σ₀]
     [DecidableEq σ₀] [Fintype σ₁] [DecidableEq σ₁] (j : σ₁) {N : ℕ} [NeZero N] {carrierInProof_13 carrierInProof_14 : Type} [Fintype carrierInProof_13]
     [DecidableEq carrierInProof_13] [Fintype carrierInProof_14] [DecidableEq carrierInProof_14] {X : MixedSampleSpace → ZMod N} {T₀ : MixedSampleSpace → carrierInProof_13} {T₁ : MixedSampleSpace → carrierInProof_14}
-    (hNormLeT : IsUniformLocal fun ω => (X ω, T₀ ω, T₁ ω)) {AlgebraicNumbersImpl : σ₀ ⊕ σ₁ → ℕ} [∀ β, NeZero (AlgebraicNumbersImpl β)] {U : ∀ β, MixedSampleSpace → ZMod (AlgebraicNumbersImpl β)}
+    (hNormLeT : IsUniformLocal fun ω => (X ω, T₀ ω, T₁ ω)) {argumentInProof_130 : σ₀ ⊕ σ₁ → ℕ} [∀ β, NeZero (argumentInProof_130 β)] {U : ∀ β, MixedSampleSpace → ZMod (argumentInProof_130 β)}
     (hU₀ : ∀ a, IsDeterminedBy (U (.inl a)) T₀) (hU₁ : ∀ b, IsDeterminedBy (U (.inr b)) T₁)
-    (hQb : ∀ β, sc.Y ^ sc.n * (g.β * sc.T) ^ c ≤ AlgebraicNumbersImpl β ∧ (AlgebraicNumbersImpl β : ℝ) ≤ Real.exp sc.T)
+    (hQb : ∀ β, sc.Y ^ sc.n * (g.β * sc.T) ^ c ≤ argumentInProof_130 β ∧ (argumentInProof_130 β : ℝ) ≤ Real.exp sc.T)
     (submoduleZMod_129 : ∀ P ∈ sc.ω.S, ∃ E : σ₀ ⊕ σ₁ → MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), IsUniformLocal (fun ω β => E β ω) ∧
       ∀ β, eventProbability (fun ω => E β ω ≠ submoduleInProof_2 _ (lieLeNorm (U β)) ω) ≤ sc.τ / 4)
-    (algebraicNumbersInr : (AlgebraicNumbersImpl (.inr j) : ℝ) * sc.T ^ c ≤ N) :
+    (algebraicNumbersInr : (argumentInProof_130 (.inr j) : ℝ) * sc.T ^ c ≤ N) :
     ∀ P ∈ sc.ω.S, ∃ E : Option (σ₀ ⊕ σ₁) → MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n),
       SubmoduleCondition_2 (sc.τ / 4) E (fun α => α.elim (lieLeNorm X) fun β => lieLeNorm (U β)) := by
   intro P hP
@@ -162,11 +162,11 @@ theorem zModGtElim {c : ℕ} (hc : 2 ≤ c) {sc : UltrafilterTendstoAtTopRepData
   have hSumMemRange : ((P : ℕ) : ℝ) ^ sc.n ≤ sc.Y ^ sc.n := pow_le_pow_left₀ hP0 hPY _
   have hPowEqPowPos_4 : (0 : ℝ) ≤ ((P : ℕ) : ℝ) ^ sc.n := by positivity
   obtain ⟨hQ, -⟩ := hQb (.inr j)
-  have hAevalGtElim : (0 : ℝ) ≤ (AlgebraicNumbersImpl (.inr j) : ℝ) := by positivity
-  have polynomialCondition_12 : (AlgebraicNumbersImpl (.inr j) : ℝ) ≤ N := le_trans (le_mul_of_one_le_right hAevalGtElim isPreconnectedInProof_12) algebraicNumbersInr
+  have hAevalGtElim : (0 : ℝ) ≤ (argumentInProof_130 (.inr j) : ℝ) := by positivity
+  have polynomialCondition_12 : (argumentInProof_130 (.inr j) : ℝ) ≤ N := le_trans (le_mul_of_one_le_right hAevalGtElim isPreconnectedInProof_12) algebraicNumbersInr
   have hPQ : ((P : ℕ) : ℝ) ^ sc.n * (g.β * sc.T) ^ c ≤ N := by
     calc ((P : ℕ) : ℝ) ^ sc.n * (g.β * sc.T) ^ c ≤ sc.Y ^ sc.n * (g.β * sc.T) ^ c := by gcongr
-      _ ≤ AlgebraicNumbersImpl (.inr j) := hQ
+      _ ≤ argumentInProof_130 (.inr j) := hQ
       _ ≤ N := polynomialCondition_12
   have hm : (P : ℕ) ^ sc.n ≤ N := by
     have : ((P : ℕ) : ℝ) ^ sc.n ≤ N := by

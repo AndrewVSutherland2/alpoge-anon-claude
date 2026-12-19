@@ -1,12 +1,12 @@
 import Mathlib
-import P.SpecialClosureComplexity.AdicGaloisRepresentations.ArtinLSeries
+import P.SpecialClosureComplexity.AdicGaloisRepresentations.GaloisRepresentationSteps
 import P.SiegelThetaBounds.ThetaNullValues.SubIffHscalarCondition
 
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.GaloisRepresentations
 open NumberField Module
-open E (snocLast EqvSymCondition)
+open E (snocLast ChebotarevBound)
 open Cardinal
 
 theorem algebraMapIdentity_470 {R K L : Type} [Field R] [Countable R] [Field K] [Field L] [Algebra R K]
@@ -151,7 +151,7 @@ def intermediateFieldFixedField {F E : Type} [Field F] [Field E] [Algebra F E] (
 theorem fullConditionEq_4 {F E : Type} [Field F] [Field E] [Algebra F E] (g : E ≃ₐ[F] E) (x : E) :
     intermediateFieldFixedField g x = g x := rfl
 
-theorem powBoundNumberField (hCLeH_2 : EqvSymCondition) (fixedFieldInProof : ToMonoidHomUnderTheory.ValuationSubringComapCondition) (hD : _root_.SiegelModularVarieties.GaloisOrbitLemmas.IntermediateFieldIsAlgClosed) (hR : _root_.SiegelModularVarieties.GaloisOrbitLemmas.NumberFieldPrimeCondition) : SubmoduleFiniteDimensionalCondition := by
+theorem powBoundNumberField (hCLeH_2 : ChebotarevBound) (fixedFieldInProof : ToMonoidHomUnderTheory.ValuationSubringComapCondition) (hD : _root_.SiegelModularVarieties.GaloisOrbitLemmas.IntermediateFieldIsAlgClosed) (hR : _root_.SiegelModularVarieties.GaloisOrbitLemmas.NumberFieldPrimeCondition) : SubmoduleFiniteDimensionalCondition := by
   classical
   obtain ⟨c₁, hc₁⟩ := hCLeH_2
   obtain ⟨c₂, hc₂⟩ := hD
@@ -220,7 +220,7 @@ theorem powBoundNumberField (hCLeH_2 : EqvSymCondition) (fixedFieldInProof : ToM
     have e' : v.σ x = τ x := (hvImpl ⟨x, hxL⟩).trans (hValuationGt ⟨x, hxL⟩)
     change τ.symm (v.σ x) = x
     rw [e', τ.symm_apply_apply]
-  have isDedekindDomainHeightOneSpectrum_8 : ∀ ℓ ∈ (discr L).natAbs.primeFactors, ℓ ∈ r.primeFactors := by
+  have argumentInProof_385 : ∀ ℓ ∈ (discr L).natAbs.primeFactors, ℓ ∈ r.primeFactors := by
     intro ℓ hℓ
     rw [Nat.mem_primeFactors] at hℓ ⊢
     obtain ⟨hPrimeFactorsEqMemPrimeFactors, hHasDerivAtIdentity, -⟩ := hℓ
@@ -231,7 +231,7 @@ theorem powBoundNumberField (hCLeH_2 : EqvSymCondition) (fixedFieldInProof : ToM
   have hS : ∑ ℓ ∈ (discr L).natAbs.primeFactors, Real.log ℓ ≤ Real.log r := by
     have hPrNePolynomial : ∀ ℓ ∈ r.primeFactors, ℓ ≠ 0 := fun ℓ hℓ => (Nat.prime_of_mem_primeFactors hℓ).ne_zero
     calc _ ≤ ∑ ℓ ∈ r.primeFactors, Real.log ℓ :=
-          Finset.sum_le_sum_of_subset_of_nonneg isDedekindDomainHeightOneSpectrum_8 fun ℓ _ _ => Real.log_natCast_nonneg ℓ
+          Finset.sum_le_sum_of_subset_of_nonneg argumentInProof_385 fun ℓ _ _ => Real.log_natCast_nonneg ℓ
       _ = Real.log ((∏ ℓ ∈ r.primeFactors, ℓ : ℕ) : ℝ) := by
           rw [Nat.cast_prod, Real.log_prod]
           intro ℓ hℓ

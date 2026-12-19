@@ -16,12 +16,12 @@ theorem algOfSize {g g' : ℕ} {τ K : Type} [CommRing K] {y : τ → K} {x : K}
   obtain ⟨H, hNeInProof, ⟨hdegImpl, hsum⟩, logHeightLeFinrank⟩ := h
   exact ⟨H, hNeInProof, ⟨hdegImpl.trans hg, hsum.trans (Nat.pow_le_pow_right two_pos hg)⟩, logHeightLeFinrank⟩
 
-theorem addBound_9 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b ≤ G b := by
+theorem addBound_9 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b := by
   have h1 : b < (b + 2) ^ (b + 2) :=
     (Nat.lt_of_lt_of_le (by omega) (Nat.lt_pow_self (by omega : 1 < b + 2)))
   exact (h1.trans_le (hG.2 b)).le
 
-theorem powBoundInProof_1197 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : G (G b) ≤ G^[5] b := by
+theorem powBoundInProof_1197 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : G (G b) ≤ G^[5] b := by
   have hm : Monotone G^[2] := hG.1.iterate 2
   have h3 : b ≤ G^[3] b := by
     have h := addBound_9 hG b

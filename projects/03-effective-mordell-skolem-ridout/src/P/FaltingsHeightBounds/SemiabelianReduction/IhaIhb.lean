@@ -335,7 +335,7 @@ theorem coordEqAdd (hXY : ∀ i, NumberFieldMvPolynomialCondition_9 t (m.coord i
   rw [← map_pow, powEqAdd_19 (hXY i)]
   simp [hφ, map_ofNat φ 4]
 
-theorem valueImpl (hXY : ∀ i, NumberFieldMvPolynomialCondition_9 t (m.coord i) (Y i)) (hW : W * ∏ i, (2 * Y i + m.coord i) ^ 2 = 1)
+theorem nnnorm_coeff_sq_eq_prod (hXY : ∀ i, NumberFieldMvPolynomialCondition_9 t (m.coord i) (Y i)) (hW : W * ∏ i, (2 * Y i + m.coord i) ^ 2 = 1)
     (hcoeff : m.coeff = W * ∏ i, (2 * Y i + m.coord i)) (z : Fin g → ℂ) (φ : m.ring →+* ℂ)
     (hφ : ∀ j, φ (m.coord j) = z j) :
     (‖φ m.coeff‖₊ : ℝ≥0∞) ^ 2 = ∏ i, (‖z i * (4 * z i + 1) * (z i + 4 * t)‖₊ : ℝ≥0∞)⁻¹ := by
@@ -390,7 +390,7 @@ theorem logHeightLeFinrank_3 (hXY : ∀ i, NumberFieldMvPolynomialCondition_9 t 
         beta_reduce
         have hvImpl : ∀ φ : {φ : m.ring →+* ℂ // φ.comp (algebraMap K m.ring) = s ∧
             ∀ j, φ (m.coord j) = z j}, (‖φ.1 m.coeff‖₊ : ℝ≥0∞) ^ 2 = ∏ i, h (z i) :=
-          fun φ => valueImpl m Y W hXY hW hcoeff z φ.1 φ.2.2
+          fun φ => nnnorm_coeff_sq_eq_prod m Y W hXY hW hcoeff z φ.1 φ.2.2
         simp only [hvImpl]
         rw [ENNReal.tsum_const]
         gcongr
@@ -442,7 +442,7 @@ theorem finitePlaceLeInfinitePlace (hXY : ∀ i, NumberFieldMvPolynomialConditio
         by_cases hz : z ∈ U
         · rw [Set.indicator_of_mem hz]
           obtain ⟨φ, hφ1, hφ2⟩ := hex z (unitMapOne z hz)
-          exact (valueImpl m Y W hXY hW hcoeff z φ hφ2).symm.le.trans (ENNReal.le_tsum
+          exact (nnnorm_coeff_sq_eq_prod m Y W hXY hW hcoeff z φ hφ2).symm.le.trans (ENNReal.le_tsum
             (f := fun φ : {φ : m.ring →+* ℂ // φ.comp (algebraMap K m.ring) = s ∧
               ∀ j, φ (m.coord j) = z j} => (‖φ.1 m.coeff‖₊ : ℝ≥0∞) ^ 2) ⟨φ, hφ1, hφ2⟩)
         · rw [Set.indicator_of_notMem hz]

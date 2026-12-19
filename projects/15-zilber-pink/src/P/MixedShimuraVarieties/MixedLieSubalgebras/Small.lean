@@ -6,7 +6,7 @@ set_option autoImplicit false
 noncomputable section
 namespace MixedShimura.T
 open Matrix PureShimura PureShimura.L PureShimura.AdelicGaloisAction PureShimura.AdelicGaloisAction.RangeIsAlgClosedCondition PureShimura.AdelicGaloisAction.arithmeticActionSubring SubmoduleFinAttributeCandData MixedShimuraBounds MixedShimuraBounds.MaxSizeSynthInstanceTheory
-open PureShimuraBounds (ContainsSpecialLinearImpl A submoduleCompletion IsAlgebraicSubringCondition mvPowerSeries_3 subalgebraInProof_3 submoduleInProof_31)
+open PureShimuraBounds (IsLarge A submoduleCompletion IsAlgebraicSubringCondition mvPowerSeries_3 subalgebraInProof_3 submoduleInProof_31)
 open PureShimuraBounds.AckLeAckLtAckRightTheory (subringMono subringInProof_14 subringCard)
 open PureShimuraBounds.K (cardGt sAImpl containsSpecialLinearIntermediate)
 open SiegelModularVarieties (matrixSymplecticGroup)
@@ -25,7 +25,7 @@ theorem castHomCastIntCast {B : SubmoduleFinAttributeCandData g} {b} (e : B.ρ =
   have := PureShimuraBounds.K.P.algebraMapIff_2 (Rat.castHom ℂ) (h.2.2.2 i p q)
   rw [e, rangeInclusionEqDerivation] at this
   exact Rat.cast_intCast (α := ℂ) (b i p q) ▸ this
-theorem continuousLinearMapProj {D E : Dt} (ε : Fin D.n → Fin E.n) (z : ContainsSpecialLinearImpl Z) (h : ∀ y ∈ E.X, (fun a => y (ε a)) ∈ D.X)
+theorem continuousLinearMapProj {D E : Dt} (ε : Fin D.n → Fin E.n) (z : IsLarge Z) (h : ∀ y ∈ E.X, (fun a => y (ε a)) ∈ D.X)
     (colIdentity : ∀ x y : MatrixMvPolynomialCondition E.n ℚ, (fun a => (ad E.L ℚ x *ᵥ y) (ε a)) = ad D.L ℚ (fun a => x (ε a)) *ᵥ fun a => y (ε a)) :
     ∃ α, subalgebraInProof_3 Z α ∧ submoduleInProof_31 E D α 0 ∧ ∀ y, matrixInProof_4 α *ᵥ y + 0 = fun a => y (ε a) := by
   obtain ⟨α, e⟩ : ∃ α : Matrix (Fin D.n) (Fin E.n) ℚ, ∀ a k, α a k = if ε a = k then 1 else 0 := ⟨of fun a k => _, fun _ _ => rfl⟩
@@ -79,13 +79,13 @@ theorem matrixInProof_25.existsCastMulVecLin (h : matrixInProof_25 e e₂ b b' b
   have sp : SubmoduleSpanCondition _ (F (F Z) * N ^ 2) := LeAddOneMapMonoTheory.idealBound hvImpl o' fun i => Submodule.subset_span ⟨(hvImpl.2 _).1, _, rfl, fun j => by
     rw [show (v *ᵥ Pi.single i 1) j = v j i by simp]
     exact_mod_cast (fractionRingAlgebraMap E₂ _ (castLeMatrix s₂ (rStrictBound grImpl Z).le)).2.1 _ _ N v q o' hvImpl j i⟩
-  obtain ⟨N', nb, totalDegreeIffEval⟩ := (ha _ (E₂.n * (A 5 Z * (F (F Z) * N ^ 2))) (Submodule.map_le_iff_le_comap.2 (FiniteDimensionalMatrixCondition.adjoinEqTop sp fun w u v =>
+  obtain ⟨N', nb, argumentInProof_518⟩ := (ha _ (E₂.n * (A 5 Z * (F (F Z) * N ^ 2))) (Submodule.map_le_iff_le_comap.2 (FiniteDimensionalMatrixCondition.adjoinEqTop sp fun w u v =>
     Submodule.subset_span ⟨⟨_, u, rfl⟩, Λ *ᵥ w, (TorCondition.castInProof _ _).symm, fun i => FiniteDimensionalMatrixCondition.valuationLePow (hA i) v⟩))).1 _
     (h.evalIdentity.inlEqMvPolynomial (fun w => by rw [matrixCast_4, h.colIdentity]) (h.castInProof_13 a₀.l o'.1) o')
   obtain ⟨η, i, j⟩ := h.subgroupEquiv_2 a₀.G.f.coefficientNormInProof_4 a₀.G.f.coeffX x.lv (inv_mem hγ)
   refine ⟨N', nb.trans ?_, ?_⟩
   · have l : Z ≤ F^[4] Z := powBoundInProof_28 grImpl (Nat.zero_le 4) Z
-    have z : ContainsSpecialLinearImpl (F^[4] Z) := le_trans s.1 l
+    have z : IsLarge (F^[4] Z) := le_trans s.1 l
     have c := fun j (u : j ≤ 9 * 4) => (MixedShimuraBounds.monotoneIterateOfIdLeLtAckRightLe_2 u Z).trans (powBoundInProof_22 grImpl 4 Z)
     have : PureShimuraBounds.K.mulIdentity (cardGt z) E₂.n 0 := ⟨s₂.2.1.1.trans l⟩
     have : PureShimuraBounds.K.mulIdentity (cardGt z) N 0 := ⟨n.trans l⟩
@@ -93,7 +93,7 @@ theorem matrixInProof_25.existsCastMulVecLin (h : matrixInProof_25 e e₂ b b' b
     have : PureShimuraBounds.K.mulIdentity (cardGt z) (A 5 Z) 0 := ⟨c 5 (by omega)⟩
     have : PureShimuraBounds.K.mulIdentity (cardGt z) (F (F Z)) 0 := ⟨powBoundInProof_28 grImpl (m := 2) (by omega) Z⟩
     exact (containsSpecialLinearIntermediate z _).trans (((MixedShimuraBounds.monotoneIterateOfIdLeLtAckRightLe_2 (by omega) _).trans (grImpl.le _)).trans (powBoundInProof_66 grImpl le_rfl))
-  convert TorCondition.mulVecLinInProof i totalDegreeIffEval using 1
+  convert TorCondition.mulVecLinInProof i argumentInProof_518 using 1
   rw [← Submodule.map_comp, ← Submodule.map_comp]
   refine congrArg (Submodule.map · _) (LinearMap.ext fun w => ?_)
   simp only [LinearMap.comp_apply, mulVecLin_apply, j]

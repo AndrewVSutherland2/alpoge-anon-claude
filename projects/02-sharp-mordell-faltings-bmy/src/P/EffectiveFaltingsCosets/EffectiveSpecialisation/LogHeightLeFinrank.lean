@@ -80,12 +80,12 @@ theorem logHeightLeFinrank_12 {F : Type} [Field F] [NumberField F] {g : ℕ}
   rw [multisetCard] at oneLeExpExp
   simp only [Finset.univ_eq_empty, Finset.sum_empty, add_zero] at hloc
   have hd : (0 : ℝ) ≤ finrank ℚ F := Nat.cast_nonneg _
-  have differentiableOnEqExp : Real.log ((L : ℝ) + 1) ≤ g := by
+  have argumentInProof_397 : Real.log ((L : ℝ) + 1) ≤ g := by
     have := Real.log_le_sub_one_of_pos (by positivity : (0 : ℝ) < L + 1)
     have : (L : ℝ) ≤ g := by exact_mod_cast hAddLeL
     linarith
   have hLogIdentity_3 : Real.log 2 ≤ 1 := by linarith [Real.log_two_lt_d9]
-  have e1 := mul_le_mul_of_nonneg_left differentiableOnEqExp hd
+  have e1 := mul_le_mul_of_nonneg_left argumentInProof_397 hd
   have e2 : (finrank ℚ F : ℝ) * (g * Real.log 2) ≤ finrank ℚ F * g :=
     mul_le_mul_of_nonneg_left (by nlinarith [(Nat.cast_nonneg g : (0 : ℝ) ≤ g)]) hd
   nlinarith

@@ -11,9 +11,9 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.NeZeroZModTheory
+namespace ArtinLSeries.ProductFamilyEstimates.NeZeroZModTheory
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.CutOutInWeightImpl.IsAlgebraicCondition
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProductFamilyEstimates.IsAlgebraicCondition
 
 variable {σ₁ σ₀ : Type} [Fintype σ₁] [DecidableEq σ₁] [Fintype σ₀] [DecidableEq σ₀]
 
@@ -21,7 +21,7 @@ theorem zModEqA_3 {m n : ℕ} [NeZero n] (h : m = n) (a : ZMod n) : (((a.val : Z
   subst h
   rw [ZMod.natCast_zmod_val, ZMod.natCast_zmod_val]
 
-theorem artinLSeriesEqInl (N : ℕ) (q : σ₁ ⊕ σ₀ → ℕ) (q' : σ₀ → ℕ) (i : σ₁) (l : Fin N) :
+theorem modulus_inl (N : ℕ) (q : σ₁ ⊕ σ₀ → ℕ) (q' : σ₀ → ℕ) (i : σ₁) (l : Fin N) :
     ArtinLSeries.isClosedLe N (univFilter_16 σ₁ σ₀) q (elimInl_5 q q') (Sum.inl i, l) = q (Sum.inl i) := by
   simp [ArtinLSeries.isClosedLe, univFilter_16]
 
@@ -41,4 +41,4 @@ def equivOfBijective_6 (N : ℕ) : σ₁ × Fin N ≃ {k : (σ₁ ⊕ σ₀) × 
       | inl i => exact ⟨(i, l), rfl⟩
       | inr j => exact absurd h (by simp [univFilter_16])⟩
 
-end ArtinLSeries.CutOutInWeightImpl.NeZeroZModTheory
+end ArtinLSeries.ProductFamilyEstimates.NeZeroZModTheory

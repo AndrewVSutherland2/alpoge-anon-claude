@@ -17,7 +17,7 @@ def PrimeTopCondition (S : EvenAevalIdentityValuationData) : Prop := ∀ D, Top.
   IsAlgebraic ℚ ζ ∧ ∀ p (v : MatrixSubmoduleArithmeticAction p) y γ, affineHeightIdeal v → subringInProof_5 D r₀ y → expSym r₀ (γ r₀) 1 → c' < p → v.σ ζ = ζ → ValuationCondition (S.C D) v y →
     (S.C D).SrcTgtCoreConditionToRData v.σ y y γ →
     ∃ E e x w 𝔱 δ₀ δ, SubmoduleParSubalgebraMatrixBindData (S.C D) v r₀ y γ c E e x w 𝔱 δ₀ δ ∧ e ∣ natDegreeBound c p ∧ TrdegOverCondition_2 p (p ^ c') γ w δ
-def BoxSubmoduleCondition (S : EvenAevalIdentityValuationData) : Prop := NumberFieldDifferentiableOnCondition → ∀ D, Top.CastAddCondition D → ∀ (r₀ : ℕ) [Fact r₀.Prime], 2 < r₀ → ∃ c c' : ℕ, 0 < c ∧
+def BoxSubmoduleCondition (S : EvenAevalIdentityValuationData) : Prop := UniformZeroFreeStrip → ∀ D, Top.CastAddCondition D → ∀ (r₀ : ℕ) [Fact r₀.Prime], 2 < r₀ → ∃ c c' : ℕ, 0 < c ∧
   ∀ y k η U (t : MatrixMvPolynomialCondition D.n ℤ) (B : ℕ), subringInProof_5 D r₀ y → (S.C D).subalgebraInProof k y → (S.C D).DerivationMvPolynomialCondition k y η → D.IntegralIdentityLogCondition U y → D.MatrixSubmoduleCondition U B →
   (∀ i, |t i| ≤ B) → zeroLocusGt t ∈ U → (∀ a ∈ U, ad D.L ℚ (zeroLocusGt t) *ᵥ a = 0) →
   (∀ a ∈ U, (∀ a' ∈ U, ad D.L ℚ a *ᵥ a' = 0) → ∀ b, ad D.L ℚ (zeroLocusGt t) *ᵥ b = 0 → ad D.L ℚ a *ᵥ b = 0) →

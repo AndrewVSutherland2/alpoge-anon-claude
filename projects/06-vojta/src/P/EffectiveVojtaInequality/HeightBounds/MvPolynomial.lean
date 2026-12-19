@@ -81,12 +81,12 @@ theorem mvPolynomialEqAeval_41 {m D : ℕ} (P : MvPolynomial (Fin m) ℤ) (x : F
 theorem boundedDegree {σ : Type} {e e' : ℕ} {P : MvPolynomial σ ℤ} (h : e ≤ e') (hP : Bounded e P) : Bounded e' P :=
   ⟨hP.1.trans h, hP.2.trans (Nat.pow_le_pow_right (by norm_num) h)⟩
 
-theorem mulLePow_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b + 1 ≤ G b :=
+theorem mulLePow_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b + 1 ≤ G b :=
   calc b + 1 ≤ b + 2 := by omega
     _ ≤ (b + 2) ^ (b + 2) := Nat.le_self_pow (by omega) _
     _ ≤ G b := hG.2 b
 
-theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : ValuationCondition G) {i j : ℕ} (h : i ≤ j) (b : ℕ) : G^[i] b ≤ G^[j] b :=
+theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j : ℕ} (h : i ≤ j) (b : ℕ) : G^[i] b ≤ G^[j] b :=
   Function.monotone_iterate_of_id_le (fun b => (Nat.le_succ b).trans (mulLePow_3 hG b)) h b
 
 theorem powBoundInProof_95 {G G' : ℕ → ℕ} (hL : Lift G G') {i : ℕ} (hi : i ≤ 99) (b : ℕ) : G^[i] b ≤ G' b :=
@@ -262,12 +262,12 @@ theorem liftCondition_42 : LiftCondition_94 := by
         exact_mod_cast Int.one_le_abs (ha _)
       exact h1.trans (hM 0)
     have hε : (0 : ℝ) ≤ 1 + 1 / (g + 1) := by positivity
-    have differentiableOnEqExp : Real.log M ≤ (1 + 1 / (g + 1)) * Real.log R + G (g + 1) := by
+    have argumentInProof_397 : Real.log M ≤ (1 + 1 / (g + 1)) * Real.log R + G (g + 1) := by
       rw [hh] at hbdImpl
       exact hbdImpl.trans (by gcongr)
     have hLamBound_6 : M ≤ Real.exp (G (g + 1)) * R ^ (1 + 1 / (g + 1) : ℝ) := by
       calc M = Real.exp (Real.log M) := (Real.exp_log (by linarith)).symm
-        _ ≤ Real.exp ((1 + 1 / (g + 1)) * Real.log R + G (g + 1)) := Real.exp_le_exp.2 differentiableOnEqExp
+        _ ≤ Real.exp ((1 + 1 / (g + 1)) * Real.log R + G (g + 1)) := Real.exp_le_exp.2 argumentInProof_397
         _ = Real.exp (G (g + 1)) * R ^ (1 + 1 / (g + 1) : ℝ) := by
           rw [Real.rpow_def_of_pos hR0Impl, ← Real.exp_add]
           ring_nf

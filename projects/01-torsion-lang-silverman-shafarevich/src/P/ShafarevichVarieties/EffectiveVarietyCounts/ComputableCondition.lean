@@ -3,7 +3,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open MvPolynomial NumberField Module SmoothHypersurfaces SmoothHypersurfaces.EffectiveFormImpl ProjectiveVarieties.E ProjectiveVarieties.B ProjectiveVarieties.C ProjectiveVarieties.K.GeneralPositionImpl
+open MvPolynomial NumberField Module SmoothHypersurfaces SmoothHypersurfaces.EffectiveFormImpl ProjectiveVarieties.E ProjectiveVarieties.B ProjectiveVarieties.C ProjectiveVarieties.K.GoodReductionCount
 
 namespace ProjectiveVarieties.L
 
@@ -45,7 +45,7 @@ theorem computableCondition_36 : ConductorGenConditionEffectiveData → GenGener
   have a2 := e2 σ
   obtain ⟨k, prodEqZero, h⟩ := hf (s₁ σ) ⟨s, N, n, d, cm σ, 0, e, ce (σ + σ + 1), toAffinePoint φ G, φ ∘ y, 1⟩ ⟨show s + N + n + d + cm σ + 0 + e + ce (σ + σ + 1) ≤ s₁ σ by omega,
     fun j => (fa.1 j).totalDegree_le.trans (show d ≤ s₁ σ by omega)⟩
-  obtain ⟨p, lp, τ, c1, c2⟩ := h ⟨(hm σ).1, nN⟩ fa.1 (fun e _ => (o.shafarevichVarietiesIffRoot N d ℂ _ _ fa.1 _).1 fa.2.1 e)
+  obtain ⟨p, lp, τ, c1, c2⟩ := h ⟨(hm σ).1, nN⟩ fa.1 (fun e _ => (o.local_jacobian_gen_iff_truncated N d ℂ _ _ fa.1 _).1 fa.2.1 e)
     ((ir N d ℂ _ _ fa.1 _ fa.2.1).1 pr k) ga submoduleArgProdGt
   obtain ⟨τ, rfl, c3Impl⟩ := ((o.transfer _ K ℂ φ _ k p y).2 τ).1 c1
   have l1 : (1 : ℝ) ≤ 1 + Real.log M + Real.log |(discr K : ℝ)| := by

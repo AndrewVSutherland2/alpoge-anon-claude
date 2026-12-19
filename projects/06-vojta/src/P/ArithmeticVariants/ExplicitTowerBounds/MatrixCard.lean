@@ -2,15 +2,15 @@ import P.ArithmeticVariants.ExplicitTowerBounds.TowerConditionTowerCondition
 import P.ArithmeticVariants.EtaleCoordinateSystems.SupportCoeff
 
 noncomputable section
-namespace Arithmetic.PointsImpl
+namespace Arithmetic.ExplicitTowerBounds
 open Arithmetic.V Arithmetic.V.GrowthSteps Arithmetic.AllDegreesForm Arithmetic.AllDegreesForm.UniformVojtaSteps
 open MvPolynomial Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveForm.MvPolynomialBoundedDegreeCondition AbcStatement Height
 open Arithmetic.V.EffectiveLogDerivatives.TopologicalSpaceENNRealCondition (subst)
 open Fintype (card)
-open Arithmetic.RelativeForm (RelativeInequalityAt DerivationPderivCondition heightImpl)
+open Arithmetic.RelativeForm (EtalePointTangentFrames DerivationPderivCondition heightImpl)
 variable {F : Type} [Field F]
 
-namespace LangRelativeFormCondition
+namespace ZeroDimHeightBound
 variable {γ ι : Type}
 
 theorem aevalIdentity_15 (c : γ → F) (y : ι → F) (f : MvPolynomial (γ ⊕ ι) ℤ) :
@@ -52,7 +52,7 @@ theorem boundedDegreeMatrixCard {𝓛 : IsAlgClosedCharZeroCondition_2 σ r} {g 
   · exact h.2.2 j
 
 theorem algebraMapGt_7 {𝓛 : IsAlgClosedCharZeroCondition_2 σ r} {c₀ : 𝓛.γ → F}
-    {x : σ ⊕ Fin r → F} {V A} (h : RelativeInequalityAt 𝓛 c₀ x V A) (hs : 𝓛.s = 0) :
+    {x : σ ⊕ Fin r → F} {V A} (h : EtalePointTangentFrames 𝓛 c₀ x V A) (hs : 𝓛.s = 0) :
     AevalPderivCondition (∅ : Finset (σ ⊕ Fin r)) (fun i => subst c₀ (matrixCard 𝓛 i)) x := by
   have hT : ∀ i, i ∉ Finset.univ.map 𝓛.e := fun i hi => by
     obtain ⟨j, -, -⟩ := Finset.mem_map.1 hi
@@ -105,10 +105,10 @@ theorem bLePow {a : ℕ} {G : ℕ → ℕ} (hG : MonotoneCondition a G) (n b : �
   | zero => rfl
   | succ n ih => rw [Function.iterate_succ_apply']; exact ih.trans (mulBoundInProof_275 hG _).2
 
-theorem heightLogHeight [NumberField F] {a : ℕ} {G : ℕ → ℕ} (hG : MonotoneCondition a G) (oneLeExpExp : LangImpl.NumberFieldPolynomialCondition G)
+theorem heightLogHeight [NumberField F] {a : ℕ} {G : ℕ → ℕ} (hG : MonotoneCondition a G) (oneLeExpExp : PairHeightBounds.NumberFieldPolynomialCondition G)
     (hparImpl : CharZeroMvPolynomialCondition_4 a G) {g : ℕ} {𝓛 : IsAlgClosedCharZeroCondition_2 σ r} {c₀ : 𝓛.γ → F}
     {x : σ ⊕ Fin r → F} {V A} (hcard : card σ + r ≤ a)
-    (hsize : 𝓛.CardNatAbsCondition g) (h : RelativeInequalityAt 𝓛 c₀ x V A) (hs : 𝓛.s = 0) (l : σ ⊕ Fin r) :
+    (hsize : 𝓛.CardNatAbsCondition g) (h : EtalePointTangentFrames 𝓛 c₀ x V A) (hs : 𝓛.s = 0) (l : σ ⊕ Fin r) :
     ht (x l) ≤ G (G (G g)) * heightImpl c₀ := by
   have hg : 1 ≤ G g := by
     have hpos : 0 < arithmeticInProof a g := by unfold arithmeticInProof; positivity
@@ -151,10 +151,10 @@ theorem heightNonneg [NumberField F] {𝓛 : IsAlgClosedCharZeroCondition_2 σ r
   have := Finset.sum_nonneg fun k (_ : k ∈ Finset.univ) => this k
   linarith
 
-end LangRelativeFormCondition
+end ZeroDimHeightBound
 
-open LangRelativeFormCondition in
-theorem hstepHcard_2 : LangRelativeFormCondition := by
+open ZeroDimHeightBound in
+theorem hstepHcard_2 : ZeroDimHeightBound := by
   intro a G G' hstepImpl oneLeExpExp hparImpl F _ _ σ _ _ r g 𝓛 c₀ x V A hcard hsize h hs
   have hcoord := heightLogHeight hstepImpl.1 oneLeExpExp hparImpl hcard hsize h hs
   have hconst : ((a * G (G (G g)) : ℕ) : ℝ) ≤ G' g := by
@@ -173,4 +173,4 @@ theorem hstepHcard_2 : LangRelativeFormCondition := by
           (mul_nonneg (Nat.cast_nonneg _) heightNonneg)
     _ ≤ G' g * heightImpl c₀ := mul_le_mul_of_nonneg_right hconst heightNonneg
 
-end Arithmetic.PointsImpl
+end Arithmetic.ExplicitTowerBounds

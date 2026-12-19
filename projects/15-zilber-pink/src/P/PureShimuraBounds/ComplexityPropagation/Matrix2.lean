@@ -5,10 +5,10 @@ set_option autoImplicit false
 noncomputable section
 namespace PureShimura.LT.A
 open Matrix PureShimura.L PureShimura.Lie Complex
-open PureShimura.MinusculeWeights (subringInProof_27 PrimrecConstCondition DiagonalMvPolynomialCondition ringHomEqSupport inlGtInr fderivEqAdd mvPolynomialInProof_2 subgroupEquiv_3 SingleSubmoduleCondition subringInProof artinLSeriesFilter AdImpl)
+open PureShimura.MinusculeWeights (subringInProof_27 PrimrecConstCondition DiagonalMvPolynomialCondition ringHomEqSupport inlGtInr fderivEqAdd mvPolynomialInProof_2 subgroupEquiv_3 SingleSubmoduleCondition subringInProof TransverseInvolutions AdImpl)
 open PureShimura.W (aevalIff_2 matrixInProof_6 TrdegOverCondition_2)
 open PureShimura.InvariantKernel (matrixInProof_8)
-open PureShimuraBounds (ContainsSpecialLinearImpl subalgebraInProof_3 IsAlgebraicSubringCondition)
+open PureShimuraBounds (IsLarge subalgebraInProof_3 IsAlgebraicSubringCondition)
 open PureShimuraBounds.ComplexityBounds (submoduleInProof_32 subgroupInProof_3 CardCondition_2 MvPolynomialMulIdentityCondition MatrixSubmoduleCondition_4 MatrixEncardCondition WithTopCondition algebraMapIff_2 sumMemMul subringCardSubringMono submoduleInProof_157 b2Impl containsSpecialLinear_2 up submoduleMono submoduleIff_6)
 
 section
@@ -16,7 +16,7 @@ variable {n r : ℕ} {L : LieLattice n} {E : IntermediateField ℚ ℂ} {A : Mat
 theorem ConstVarSaturationData.derivationRatFunc_3 {e f : Fin r → MatrixMvPolynomialCondition n ℂ} {c : Fin r → ℂ} (t : ConstVarSaturationData L E A e f c) (cm : FiniteDimensionalStarCondition E) (aevalIff_3 : TwoNegPosLieSubalgebraData A ∧ 0 < r) (F : BaseBaseInjAckData L E e f)
     {J : MatrixMvPolynomialCondition n ℝ} {μ : valuationSubringArithmeticAction → Fin r → ℤ} (h : ∀ σ i, B L (comapIdentity J) (S σ (e i)) = (I * μ σ i) • S σ (e i)) {U : CoeffConstantZeroCondition n}
     (s : Lie.Sub L (integralBound U)) (m : ∀ σ i, S σ (e i) ∈ integralBound U) (g : ∀ W, (∀ σ, ∀ x ∈ submoduleInProof_24 L e f, S σ x ∈ W) → integralBound U ≤ W) :
-    ∃ P : IntermediateFieldMatrixSubmoduleData L J E A U, P.FullImpl ∧ P.μ = μ ∧ P.e = e ∧ P.f = f := by
+    ∃ P : IntermediateFieldMatrixSubmoduleData L J E A U, P.ConjugatesCommute ∧ P.μ = μ ∧ P.e = e ∧ P.f = f := by
   refine ⟨⟨e, f, c, μ, aevalIff_3, fun i => ⟨t.e0 i, fun k => ⟨t.toSubmoduleInProof_2 i k, t.memSupportIffCoeffSum i k⟩, t.starIdentity_2 i⟩, fun i j =>
     ⟨(t.he i j).trans (Int.cast_smul_eq_zsmul ℂ _ _), t.efImpl i j⟩, h, fun σ i j => ?_, ⟨⟨s, m⟩,
     fun W w => g W fun σ x a => wMembership_8 w.1 (fun i => ⟨w.2 σ i, by
@@ -34,7 +34,7 @@ end
 variable {D : Dt} {J : MatrixMvPolynomialCondition D.n ℝ} {E : IntermediateField ℚ ℂ} {ι : Type} [Fintype ι] [DecidableEq ι] {h : ι → ℂ} {ν : valuationSubringArithmeticAction → ι → ℤ}
   {𝔪 submoduleInProof_681 : Submodule ℂ (PrimrecConstCondition ι)} {ρ : MatrixMvPolynomialCondition D.n ℂ →ₗ[ℂ] PrimrecConstCondition ι} {Φ G : ℕ → ℕ} {N : ℕ}
 section
-variable (R : subringInProof_27 D J E h ν 𝔪 ρ) (ln : CardCondition_2 Φ) (b₀ : ContainsSpecialLinearImpl N) (c₀ : D.n ≤ N) (s₀ : ∀ k, PureShimuraBounds.ComplexityBounds.subringInProof_5 N (ρ (Pi.single k 1)))
+variable (R : subringInProof_27 D J E h ν 𝔪 ρ) (ln : CardCondition_2 Φ) (b₀ : IsLarge N) (c₀ : D.n ≤ N) (s₀ : ∀ k, PureShimuraBounds.ComplexityBounds.subringInProof_5 N (ρ (Pi.single k 1)))
 include R ln b₀ c₀ s₀
 theorem submoduleInProof_612 {x : MatrixMvPolynomialCondition D.n ℂ} (a : x ∈ KInProof E ρ) (v : PureShimuraBounds.ComplexityBounds.subringInProof_5 N (ρ x)) : submoduleInProof_32 (Φ N) x := by
   let M : Matrix ({σ : valuationSubringArithmeticAction // σ = .refl ℂ ∨ ¬ valuationSubringInProof E σ (.refl ℂ)} × ι × ι) (Fin D.n) ℂ :=
@@ -56,7 +56,7 @@ theorem submoduleInProof_612 {x : MatrixMvPolynomialCondition D.n ℂ} (a : x �
   have k : ∀ σ : valuationSubringArithmeticAction, σ = .refl ℂ ∨ ¬ valuationSubringInProof E σ (.refl ℂ) → ρ (S σ y) = ρ (S σ x) := fun σ p => Matrix.ext fun i j =>
     σ.symm.injective ((e y (⟨σ, p⟩, i, j)).symm.trans ((congrFun u _).trans (e x _)))
   exact xEqY_33 R (valuationSubringIff_4.2 fun σ => (em _).imp_right fun p => (k σ (.inr p)).trans ((valuationSubringIff_4.1 a σ).resolve_left p)) a (k _ (.inl rfl)) ▸ t
-theorem xMemIntegralBound_4 (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (le : submoduleInProof_681 ≤ 𝔪) {N₀ : ℕ} (genIdentity : subgroupInProof_3 N₀ E h ν submoduleInProof_681) (l : N₀ ≤ N) : ∃ (V : CoeffConstantZeroCondition D.n) (r : ℕ) (A : Matrix (Fin r) (Fin r) ℤ) (P : IntermediateFieldMatrixSubmoduleData D.L J E A V), P.FullImpl ∧ Aᵀ = A ∧ 2 ≤ r ∧
+theorem xMemIntegralBound_4 (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (le : submoduleInProof_681 ≤ 𝔪) {N₀ : ℕ} (genIdentity : subgroupInProof_3 N₀ E h ν submoduleInProof_681) (l : N₀ ≤ N) : ∃ (V : CoeffConstantZeroCondition D.n) (r : ℕ) (A : Matrix (Fin r) (Fin r) ℤ) (P : IntermediateFieldMatrixSubmoduleData D.L J E A V), P.ConjugatesCommute ∧ Aᵀ = A ∧ 2 ≤ r ∧
     (∃ σ, P.μ σ ≠ 0) ∧ (∀ v, v ∈ integralBound V ↔ ∀ σ, ρ (S σ v) ∈ submoduleInProof_681) ∧ (∀ x ∈ KInProof E ρ, ρ x ∈ submoduleInProof_681 → x ∈ integralBound V) ∧
       ∀ i, submoduleInProof_32 (Φ N) (P.e i) ∧ submoduleInProof_32 (Φ N) (P.f i) := by
   have cm := R.mem.2.1
@@ -112,7 +112,7 @@ section
 variable {V : CoeffConstantZeroCondition D.n} {H H' : Dt} {α : Matrix (Fin D.n) (Fin H.n) ℚ}
 theorem matrixIdentity_870 {n m : ℕ} (φ : Matrix (Fin n) (Fin m) ℤ) : matrixInProof_49 φ = matrixInProof_8 (φ.map Int.cast) ∧ matrixInProof_65 φ = matrixInProof_4 (φ.map Int.cast) :=
   ⟨Matrix.ext fun _ _ => (Rat.cast_intCast _).symm, Matrix.ext fun _ _ => (Rat.cast_intCast _).symm⟩
-theorem matrixInj_2 {r A} (hJImpl : J ∈ pts D.L) (P : IntermediateFieldMatrixSubmoduleData D.L J E (r := r) A V) : ∃ H α, matrixInProof_97 J V H α := by
+theorem matrixInj_2 {r A} (hJImpl : J ∈ periodPoints D.L) (P : IntermediateFieldMatrixSubmoduleData D.L J E (r := r) A V) : ∃ H α, matrixInProof_97 J V H α := by
   obtain ⟨m, L', φ, J', h', ⟨-, z, -⟩, k⟩ := fullEqMatrix hJImpl P
   rw [(matrixIdentity_870 φ).1] at k
   rw [(matrixIdentity_870 φ).2] at z
@@ -184,7 +184,7 @@ theorem constantCoeffEqAdd (a2 : SiegelModularVarieties.F.SubfieldCountableCondi
       injectiveComapIdentity ((comapIdentityEqMatrix α y).trans (by rw [f, e])), fun ⟨y, e⟩ => comapIdentityIffSubmodule.1 ((coeffIffRange _).2 ⟨comapIdentity y, (comapIdentityEqMatrix α y).symm.trans (congrArg comapIdentity e)⟩)⟩
   have onePointValuationBound := submoduleMono (hG.valuationBound_10 N 3) t1
   have toNNRealInProof := s3Impl.mono (hG.valuationBound_10 N 0)
-  have mapDomainEqDegree : ∀ (ω : FlipCondition D.n ℚ) (ω' : FlipCondition H.n ℚ) (f : ℂ), (∀ x, ρ (matrixInProof_8 ω *ᵥ x) = f • ρ x) →
+  have argumentInProof_483 : ∀ (ω : FlipCondition D.n ℚ) (ω' : FlipCondition H.n ℚ) (f : ℂ), (∀ x, ρ (matrixInProof_8 ω *ᵥ x) = f • ρ x) →
       (∀ x, ρ (matrixInProof_8 α *ᵥ matrixInProof_8 ω' *ᵥ x) = f • ρ (matrixInProof_8 α *ᵥ x)) → ω * α = α * ω' := fun ω ω' f b c =>
     ext_iff_mulVec.2 fun v => injectiveInProof_12 (powIdentity_87 R fun σ => by simp only [← mulVec_mulVec, matrixIdentity_333, matrixIdentity_297, b, c])
   have qs : ∀ {k} (q : ℚ) (x : MatrixMvPolynomialCondition k ℂ), matrixInProof_8 (q • 1 : FlipCondition k ℚ) *ᵥ x = (q : ℂ) • x := fun q => linearMapCongrFunEq_4 (f := mulVecLin _)
@@ -203,10 +203,10 @@ theorem constantCoeffEqAdd (a2 : SiegelModularVarieties.F.SubfieldCountableCondi
   · obtain ⟨x, rfl⟩ := (coeffIffRange v).1 b
     exact (coeffIffRange _).2 ⟨_, hj x⟩
   · obtain ⟨f, c, d, e⟩ := starEqMatrix R b
-    exact (matEqMul R' a2 c d).imp fun ω' g => ⟨g.1, mapDomainEqDegree ω ω' f e g.2⟩
+    exact (matEqMul R' a2 c d).imp fun ω' g => ⟨g.1, argumentInProof_483 ω ω' f e g.2⟩
   · obtain ⟨f, c, d, e⟩ := starEqMatrix R' b
-    exact (matEqMul R a2 c d).imp fun ω' g => ⟨g.1, mapDomainEqDegree ω' ω f g.2 e⟩
-  · simpa [mul_apply, isKillingDistinct, matrixInProof_4, Rat.smul_def] using congrFun (congrFun hq u) v
+    exact (matEqMul R a2 c d).imp fun ω' g => ⟨g.1, argumentInProof_483 ω' ω f g.2 e⟩
+  · simpa [mul_apply, killingMatrix, matrixInProof_4, Rat.smul_def] using congrFun (congrFun hq u) v
   · obtain ⟨ω, b, nb⟩ := factorialBoundIdentity
     obtain ⟨f, c, d, e⟩ := starEqMatrix R b
     obtain ⟨v, hvImpl⟩ := valueNeZero_51 R'

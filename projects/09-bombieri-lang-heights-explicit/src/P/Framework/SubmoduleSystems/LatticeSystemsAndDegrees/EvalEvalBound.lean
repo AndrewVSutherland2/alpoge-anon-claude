@@ -81,10 +81,10 @@ theorem subIdentity_26 (gen : ∀ (ι : Type) [Fintype ι], M.genClosure (Set.ra
   have inf : ∀ (ι : Type) [Fintype ι] {S X S' X'}, P ι S X → P ι S' X' → P ι (S ⊓ S') (X ⊓ X') := by
     rintro ι _ _ _ _ _ ⟨d, rfl, rfl⟩ ⟨d', rfl, rfl⟩
     exact ⟨d.degreeOfLeN d', PosSubmoduleEquivTendstoLocallyData.evalIdentity_20 U d d', pureIdentity pure d d'⟩
-  have dense : ∀ (ι : Type) [Fintype ι] (S : M.Sub ι), S ∈ RealValuedLattice.isAlgClosedIsLocalRing {B | ∃ X, P ι B X} := fun ι _ S ε hε => by
-    obtain ⟨B, hB, isOpenMemTarget⟩ := (Set.eq_univ_iff_forall.1 (gen ι) S) ε hε
+  have dense : ∀ (ι : Type) [Fintype ι] (S : M.Sub ι), S ∈ RealValuedLattice.rankClosure {B | ∃ X, P ι B X} := fun ι _ S ε hε => by
+    obtain ⟨B, hB, argumentInProof_479⟩ := (Set.eq_univ_iff_forall.1 (gen ι) S) ε hε
     obtain ⟨d, rfl⟩ := PosSubmoduleEquivTendstoLocallyData.evalEqX top hB
-    exact ⟨_, ⟨_, d, rfl, rfl⟩, isOpenMemTarget⟩
+    exact ⟨_, ⟨_, d, rfl, rfl⟩, argumentInProof_479⟩
   choose f ext toPIdentitySubringEq valEqInf using fun (ι : Type) [Fintype ι] => RealValuedLattice.appEqRel (val_eq ι) (inf ι) (dense ι)
   have evalBoundInProof : ∀ (ι : Type) [Fintype ι] (S S' : M.Sub ι), RealValuedLattice.rankDistance (f ι S) (f ι S') ≤ RealValuedLattice.rankDistance S S' := fun ι _ =>
     RealValuedLattice.subBound_4 (Monotone.of_map_inf (valEqInf ι)) (toPIdentitySubringEq ι)

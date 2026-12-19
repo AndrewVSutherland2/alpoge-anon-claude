@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 namespace SiegelModularVarieties.N
-open SiegelModularVarieties.SchemeSettingImpl Arithmetic.AbelianHeights Matrix Complex MvPolynomial
+open SiegelModularVarieties.ThetaCharacteristicMaps Arithmetic.AbelianHeights Matrix Complex MvPolynomial
 
 theorem addBoundZModGt : ThetaEmbeddingBounds.ArithmeticAbelianHeightsCondition_26 fun g => 1 / (polynomialIdentity g : ℝ) := fun g =>
   ⟨by have := polynomialIdentityPos g; positivity, fun τ hτ => by
@@ -19,7 +19,7 @@ theorem addBoundZModGt : ThetaEmbeddingBounds.ArithmeticAbelianHeightsCondition_
 
 theorem valuePos_229 (g : ℕ) : 0 < polynomialIdentityFactorial g := Nat.succ_pos _
 
-theorem castNeZeroNe_9 : ThetaEmbeddingBounds.MatrixSiegelCondition_131 polynomialIdentityFactorial := by
+theorem castNeZeroNe_9 : ThetaEmbeddingBounds.ThetaProductsSpan polynomialIdentityFactorial := by
   have h := maxCondition_11 _ _ castToBlocks_2 addBoundZModGt
     (betaReduceInProof _ differentiableExpTsumCongr haNe tsumMulTsumOfSummableNormToFun powGt_44)
     toBlocksCast_2
@@ -29,7 +29,7 @@ theorem castNeZeroNe_9 : ThetaEmbeddingBounds.MatrixSiegelCondition_131 polynomi
     max_le (Nat.succ_le_succ (Nat.ceil_le.2 (le_of_eq (by push_cast; field_simp; ring)))) (valuePos_229 g)
   exact h g a b (hle.trans ha) (hle.trans hb)
 
-theorem matrixSiegel_9 (g n : ℕ) (hn : n = polynomialIdentityFactorial g) : ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ → ∀ k : ℕ,
+theorem exists_homogeneous_thetaExpression (g n : ℕ) (hn : n = polynomialIdentityFactorial g) : ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ → ∀ k : ℕ,
     ∀ F, DifferentiableExpCondition_4 ((k + 1) * (2 * n) ^ 2) τ F → InlCondition (2 * n) (k + 1) τ F := by
   have h := castNeZeroNe_9 g
   rw [← hn] at h
@@ -51,9 +51,9 @@ theorem matrixSiegel_9 (g n : ℕ) (hn : n = polynomialIdentityFactorial g) : �
     obtain ⟨Q, hQ, e'⟩ := h1 f' hf'
     exact ⟨P * Q, hP.mul hQ, fun w => by simp [e, e']⟩
 
-theorem matrixSiegel_8 (g n : ℕ) (en : n = polynomialIdentityFactorial g) : ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ →
+theorem thetaMap_immersion_and_addition_formula (g n : ℕ) (en : n = polynomialIdentityFactorial g) : ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ →
     ValuationSubringIntComputablePred.FamImpl (expInProof_9 (2 * n) τ) := by
-  have h := matrixSiegel_9 g n en
+  have h := exists_homogeneous_thetaExpression g n en
   have hn : 0 < n := en ▸ valuePos_229 g
   intro τ hτ
   have hN : 0 < 2 * n := by omega
@@ -172,7 +172,7 @@ theorem factorialMatrix_4 (g N K : ℕ) (hN : 0 < N) (h2 : 2 ∣ N) : ∀ M : �
     obtain ⟨l, hl⟩ : m k ∣ M := (mul_dvd_mul_left N (Nat.factorial_dvd_factorial hk)).trans hd
     rw [e]
     refine h k τ P hτ hP (fun p q => ?_) z
-    have hAlgebraMapNeZero : (l : ℂ) ≠ 0 := by
+    have argumentInProof_405 : (l : ℂ) ≠ 0 := by
       rintro h0
       rw [Nat.cast_eq_zero.1 h0] at hl
       omega
@@ -192,7 +192,7 @@ theorem subalgebraIffLie (g M : ℕ) (hM : 0 < M) (hdivImpl : xLeJ g ∣ M) (τ 
     ∃ γ ∈ symplecticGroup (Fin g) ℤ, ArithmeticAbelianHeightsCondition_3 (M * 2) γ ∧ τ' = matrixInProof_64 γ τ := by
   obtain ⟨n, en⟩ : ∃ n, n = polynomialIdentityFactorial g := ⟨_, rfl⟩
   have hn : 0 < n := en ▸ valuePos_229 g
-  have hfam := matrixSiegel_8 g n en
+  have hfam := thetaMap_immersion_and_addition_formula g n en
   have hN : 0 < 2 * n := by omega
   have hrel := mvPolynomialNeIsHomogeneous_6 g (2 * n) _ hN rfl
   have hden := factorialMatrix_4 g (2 * n) (submonoidEnd_5 g) hN ⟨n, rfl⟩

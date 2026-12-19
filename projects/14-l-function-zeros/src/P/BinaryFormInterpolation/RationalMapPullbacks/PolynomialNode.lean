@@ -195,7 +195,7 @@ theorem nodeInProof_3 {a : ℕ} (ha : 1 ≤ a) (hu : ∀ w v, F.u a w v ≠ 0) (
     push_cast [NodeInjInjectiveNodeData.u]
     linear_combination h
 
-theorem comapSubmoduleIdentity_85 {a : ℕ} (ha : 1 ≤ a) (hu : ∀ w v, F.u a w v ≠ 0) (c : Fin k) (n : ℕ) :
+theorem comapIdentity_85 {a : ℕ} (ha : 1 ≤ a) (hu : ∀ w v, F.u a w v ≠ 0) (c : Fin k) (n : ℕ) :
     ∀ e e' : ℕ, e' = e + n →
       (F.E.sections e').comap (polyMulMatrix (∏ m ∈ Finset.range n, F.ProjectiveVarietiesCondition_3 a c m) e e') = F.E.sections e := by
   induction n with
@@ -213,7 +213,7 @@ theorem comapSubmoduleIdentity_85 {a : ℕ} (ha : 1 ≤ a) (hu : ∀ w v, F.u a 
       ih (e + 1) e' (by omega), polynomialIdentity_45, ← matrixIdentity_30]
     have h : F.E.subalgebraMvPolynomial (-((a : ℚ) * F.node (F.mvPolynomialNeZero_3 c n) + 1), -(a : ℚ)) := by
       simpa [neg_one_mul] using nodeInProof_3 F ha hu (F.mvPolynomialNeZero_3 c n) (s := -1) (by norm_num)
-    exact F.E.comapSubmoduleIdentity_5 h e
+    exact F.E.comapIdentity_5 h e
 
 variable (d : ArakelovDegree A)
 
@@ -222,7 +222,7 @@ theorem torIdentity {ι κ : Type} [Fintype ι] [Fintype κ] {S : A.M.Sub ι} (h
     tor d S (q • t) = tor d S t + FiniteMassSubmoduleSystem.rank (M := A.M) (S.map t : A.M.Sub κ) * Real.log |(q : ℝ)| := by
   unfold tor
   rw [d.addIdentity_31 hS t hq, SubmoduleSystem.Sub.smulMemMapSmulEq (IsUnit.mk0 q hq),
-    SubmoduleSystem.Sub.comapSubmoduleIdentity_6 (IsUnit.mk0 q hq)]
+    SubmoduleSystem.Sub.comapIdentity_6 (IsUnit.mk0 q hq)]
   ring
 
 theorem idealMvPolynomial_34 {ι κ : Type} [Fintype ι] [Fintype κ] (t : Matrix κ ι ℚ) :
@@ -236,7 +236,7 @@ theorem torEqZero {a : ℕ} (c : Fin k) (n e e' : ℕ) (he : e' = e + n) {X : A.
   obtain ⟨s, hs⟩ := matrixEqOne_65 F (a := a) c n e e' he
   rw [← matrixIdentity_747, torIdentity_4 d hX]
   refine (evalDistinctIdentity_14 hX _ s ?_).1
-  rw [hs, sub_self, MatrixDegreeCalculus.matrixEqZero_27, SubmoduleSystem.Sub.comapSubmoduleEqTop]
+  rw [hs, sub_self, MatrixDegreeCalculus.matrixEqZero_27, SubmoduleSystem.Sub.comapEqTop]
   exact le_top
 
 end ArtinLSeries.NodeInterpolation.QuotKerEquivRangeSymmApplyImageTheory

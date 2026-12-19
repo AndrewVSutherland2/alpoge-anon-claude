@@ -14,7 +14,7 @@ def FamImpl (S : PrimesPminLogPminData d n) (Z : σ → submoduleInProof_16) (p 
 abbrev MvPolynomialIsAlgebraicCondition (A : ArithmeticGaussianGeometry) (n : ℕ) (σ : Type) := ∀ P : Nat.Primes, (σ → MixedSampleSpace → ZMod ((P : ℕ) ^ n)) → (A.res P).M.F
 
 def SubAppCondition_2 (S : PrimesPminLogPminData d n) (w : MvPolynomialIsAlgebraicCondition A n σ) : Prop :=
-  ∀ P ∈ S.W, ∀ E (g : subgroupEquiv), IsUniformLocal (fun ω α => E α ω) → g • w P E = w P fun α => moveVar g (E α)
+  ∀ P ∈ S.W, ∀ E (g : mixedRenamingGroup), IsUniformLocal (fun ω α => E α ω) → g • w P E = w P fun α => moveVar g (E α)
 
 def ZModConditionDistCondition (S : PrimesPminLogPminData d n) (Z : σ → submoduleInProof_16) (w : MvPolynomialIsAlgebraicCondition A n σ) (y : A.M.F) (e p m : ℝ) : Prop :=
   S.EvalGtNcardCondition m fun P => ∀ E, ZModCondition ((P : ℕ) ^ n) Z E p → dist (A.reduceFiltration P y) (w P E) ≤ e

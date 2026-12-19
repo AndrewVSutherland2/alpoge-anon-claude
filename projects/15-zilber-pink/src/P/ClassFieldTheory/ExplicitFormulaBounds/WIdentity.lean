@@ -5,7 +5,7 @@ import P.ClassFieldTheory.ExplicitFormulaBounds.HeightOneSpectrum
 import P.ClassFieldTheory.ArtinReciprocity.InertiaIffRamificationIdx
 import P.ClassFieldTheory.ExplicitFormulaBounds.HeightOneSpectrum2
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace IicPrimeCardCondition
 
 open NumberField IsDedekindDomain
@@ -57,4 +57,4 @@ theorem wIdentity_20 {σ : Gal(L/K)} (w : HeightOneSpectrum (𝓞 (intermediateF
 end
 
 end IicPrimeCardCondition
-end DeductionImpl
+end ClassFieldTheory

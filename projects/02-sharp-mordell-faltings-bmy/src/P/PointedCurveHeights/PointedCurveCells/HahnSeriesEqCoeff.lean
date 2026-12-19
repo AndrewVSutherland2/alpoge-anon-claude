@@ -6,7 +6,7 @@ open scoped LaurentSeries
 open PowerSeries Finset
 open HahnSeries (single)
 
-namespace Arithmetic.MilnorWood.GenusImpl.PointedCurveCells.CoeffSingleMulSinglePowTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells.CoeffSingleMulSinglePowTheory
 
 variable {R : Type} [CommRing R]
 
@@ -114,4 +114,4 @@ theorem hahnSeriesEqCoeff_2 {Φ : R⸨X⸩ ≃ₐ[R] R⸨X⸩} (hΦ : CoeffCondi
     rw [mul_assoc, PowerSeries.coeff_C_mul, PowerSeries.coeff_X_pow_mul']
     simp only [show j ≤ n by omega, show ((n : ℤ) - j).toNat = n - j by omega, ↓reduceIte]
 
-end Arithmetic.MilnorWood.GenusImpl.PointedCurveCells.CoeffSingleMulSinglePowTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells.CoeffSingleMulSinglePowTheory

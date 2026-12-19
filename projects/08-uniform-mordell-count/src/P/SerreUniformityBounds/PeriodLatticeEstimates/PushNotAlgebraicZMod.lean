@@ -62,7 +62,7 @@ private theorem pushNotInProof_34 (weierstrassPInProof_13 : PeriodPairLatticeCon
     rw [hsum]
     simp
   have hlowImpl := cardFinset_2 weierstrassPInProof_14 p L j Λ _ _ γ hp3 hred hMem_20 hγ hValueNonneg_24
-  have hValueNeZero_18 : Λ.ω₁ ≠ 0 := by
+  have argumentInProof_431 : Λ.ω₁ ≠ 0 := by
     intro h0
     have := Λ.indep.ne_zero 0
     simp [h0] at this
@@ -70,7 +70,7 @@ private theorem pushNotInProof_34 (weierstrassPInProof_13 : PeriodPairLatticeCon
     le_trans (Nat.pow_le_pow_left hmax 4) hM
   refine hquotInProof_2 p (finrank ℚ L) (max measureInProof_22.natAbs ν₁.natAbs) (ht j) ‖((γ : AlgebraicImpl) : ℂ)‖ ‖Λ.ω₁‖
     ‖Λ'.ω₁‖ |(Λ.ω₂ / Λ.ω₁).im| (‖(measureInProof_22 : ℂ) + ν₁ * (Λ.ω₂ / Λ.ω₁)‖ ^ 2) |(Λ'.ω₂ / Λ'.ω₁).im| hh hp hMp
-    ?_ (norm_pos_iff.mpr hValueNeZero_18) (abs_nonneg _) ?_ hIm hN2 (by simpa using hlowImpl) hω ?_ ?_
+    ?_ (norm_pos_iff.mpr argumentInProof_431) (abs_nonneg _) ?_ hIm hN2 (by simpa using hlowImpl) hω ?_ ?_
   · rw [norm_pos_iff]
     intro h0
     apply hValueNonneg_24

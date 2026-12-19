@@ -14,8 +14,8 @@ open ArithmeticProofFramework.ZerosVariant
 
 noncomputable section
 open scoped NNReal BigOperators
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.AbsLeOfSqLeSqScTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.AbsLeOfSqLeSqScTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -98,4 +98,4 @@ theorem powBoundInProof_178 {T x : ℝ} (hT : 100 ≤ T) (hx0 : 0 ≤ x) (hx : x
   calc √(Real.binEntropy x + x * T ^ 20) ≤ √((2 * (T ^ 10)⁻¹) ^ 2) := Real.sqrt_le_sqrt key
     _ = 2 * (T ^ 10)⁻¹ := Real.sqrt_sq (by positivity)
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.AbsLeOfSqLeSqScTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.AbsLeOfSqLeSqScTheory

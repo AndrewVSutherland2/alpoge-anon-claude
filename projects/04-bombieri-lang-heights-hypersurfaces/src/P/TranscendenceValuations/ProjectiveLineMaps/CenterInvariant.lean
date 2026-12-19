@@ -103,7 +103,7 @@ def CenterInvariant : Prop := ∀ (K : Type) [Field K] [NumberField K] (σ σ' :
 
 structure BinaryPolynomialSubIffPrimrecGtData : Prop where
   p1 : colIdentityMemValuationSubring
-  p2 : colIdentityMemValuationSubring → BinaryPolynomialImpl
+  p2 : colIdentityMemValuationSubring → ExistsAddMulEqMax
   p3Impl : subIff
   subIff_21 : subIff → distIdentityEqFilter
   finitePlace_12 : NumberFieldCondition_12
@@ -115,7 +115,7 @@ structure BinaryPolynomialSubIffPrimrecGtData : Prop where
   x2Impl : injectiveNeSubmatrix → logLeSubmodule
   powBoundInProof_2 : finitePlaceLeHeight
   powBoundInProof_8 : logLeSubmodule → aLeCard
-  valuePos_6 : BinaryPolynomialImpl → subIff → finitePlaceLeHeight → aLeCard → BoxSwapCondition → SubmoduleSpanCondition_25 → NumberFieldValuationCondition_3
+  valuePos_6 : ExistsAddMulEqMax → subIff → finitePlaceLeHeight → aLeCard → BoxSwapCondition → SubmoduleSpanCondition_25 → NumberFieldValuationCondition_3
   finitePlace_4 : BoxSwapCondition
   hMap_66 : BoxSwapCondition → SubmodulePtsCondition
   hMap_129 : BoxSwapCondition → CardBoxCondition_2

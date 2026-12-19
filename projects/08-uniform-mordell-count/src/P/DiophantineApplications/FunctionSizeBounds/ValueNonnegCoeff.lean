@@ -236,7 +236,7 @@ private lemma logBound_669 [NumberField F] (x : ι → F) {n : ℕ} {C : ℝ} (h
   have hd : (0 : ℝ) < finrank ℚ F := by exact_mod_cast Module.finrank_pos
   have hP : (∏ i, mulHeight₁ (x i) ^ n) ≠ 0 :=
     Finset.prod_ne_zero_iff.mpr fun i _ => pow_ne_zero _ (mulHeight₁_ne_zero _)
-  have differentiableOnEqExp : logHeight₁ z ≤ totalWeight F * Real.log C + n * ∑ i, logHeight₁ (x i) := by
+  have argumentInProof_397 : logHeight₁ z ≤ totalWeight F * Real.log C + n * ∑ i, logHeight₁ (x i) := by
     rw [logHeight₁_eq_log_mulHeight₁]
     calc Real.log (mulHeight₁ z) ≤ Real.log (C ^ totalWeight F * ∏ i, mulHeight₁ (x i) ^ n) :=
           Real.log_le_log (mulHeight₁_pos z) h
@@ -251,7 +251,7 @@ private lemma logBound_669 [NumberField F] (x : ι → F) {n : ℕ} {C : ℝ} (h
       finrank ℚ F * Real.log C + n * ∑ i, logHeight₁ (x i) := by
     field_simp
   rw [this, ← hw]
-  exact differentiableOnEqExp
+  exact argumentInProof_397
 
 end Height
 

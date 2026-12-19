@@ -76,11 +76,11 @@ theorem sMemEval [DecidableEq ι] {S : Finset ι} {β : ι → Ω} (ρ : ι → 
     | mul x y u v p q => rw [Derivation.leibniz]; exact add_mem (mul_mem u q) (mul_mem v p)
   obtain ⟨u, mu, w, toSubmoduleInProof_3, rfl⟩ := Subfield.mem_closure_iff.1 (top.ge (Subfield.mem_top a))
   have cl : Subring.closure (range β) ≤ A.toSubring := Subring.closure_le.2 (range_subset_iff.2 m)
-  by_cases finsuppStrictBound : w = 0
-  · rw [finsuppStrictBound, div_zero]; exact zero_mem _
+  by_cases argumentInProof_399 : w = 0
+  · rw [argumentInProof_399, div_zero]; exact zero_mem _
   have aevalMemSubmodule : ∀ x : Algebra.adjoin ℤ (range fun t : S => β t), ∃ P : MvPolynomial S ℤ, aeval (fun t : S => β t) P = x := fun x =>
     (Algebra.adjoin_range_eq_range_aeval ℤ _).le x.2
-  obtain ⟨t, mt, x, x0, e⟩ := (al w).exists_nonzero_eq_adjoin_mul (mem_nonZeroDivisors_of_ne_zero finsuppStrictBound)
+  obtain ⟨t, mt, x, x0, e⟩ := (al w).exists_nonzero_eq_adjoin_mul (mem_nonZeroDivisors_of_ne_zero argumentInProof_399)
   replace mt : t ∈ A := Subring.closure_le (t := A.toSubring).2 (union_subset (range_subset_iff.2 fun x => let ⟨P, e⟩ := aevalMemSubmodule x
     show x.1 ∈ A from e ▸ zModIff (fun t => m _) P) (singleton_subset_iff.2 (cl toSubmoduleInProof_3))) (Algebra.mem_adjoin_iff.1 mt)
   obtain ⟨P, hP⟩ := aevalMemSubmodule x
@@ -90,7 +90,7 @@ theorem sMemEval [DecidableEq ι] {S : Finset ι} {β : ι → Ω} (ρ : ι → 
     simpa [hD, Pi.single_apply] using this) (P.totalDegree + 1) P (fun z => x0 (Subtype.ext (by rw [← hP, z, map_zero]; rfl)))
     (fun k c => Nat.lt_succ_of_le (le_totalDegree (mem_support_iff.2 c))) (by
       show _ * _ ∈ A
-      rw [hP, show x.1 = w * t from e.symm, ← mul_assoc, div_mul_cancel₀ _ finsuppStrictBound]
+      rw [hP, show x.1 = w * t from e.symm, ← mul_assoc, div_mul_cancel₀ _ argumentInProof_399]
       exact mul_mem (cl mu) mt)
   have := mul_mem j (A.algebraMap_mem (c : ℚ)⁻¹)
   rwa [aeval_C, map_inv₀, map_intCast, eq_intCast, mul_inv_cancel_right₀ (Int.cast_ne_zero.2 c0)] at this

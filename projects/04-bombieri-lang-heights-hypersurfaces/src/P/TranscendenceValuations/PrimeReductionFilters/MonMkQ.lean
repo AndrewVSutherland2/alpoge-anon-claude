@@ -43,7 +43,7 @@ def submoduleInProof_18 : Submodule Ω R where
   zero_mem' c := by rw [smul_zero, map_zero]
   smul_mem' a _ h c := by rw [smul_smul, h]
 def submoduleInProof_12 (F : Submodule Ω R) : Submodule Ω R := span Ω ((· ^ p * Y) '' F) ⊔ submoduleInProof_18 Ω C
-def zilberPinkConjectureEqToL (U : Submodule Ω R) : ℕ := finrank Ω (U.map (submoduleInProof_18 Ω C).mkQ)
+def rankModKer (U : Submodule Ω R) : ℕ := finrank Ω (U.map (submoduleInProof_18 Ω C).mkQ)
 variable {p C Y} (h1 : ∀ a b, C (a ^ p * b) = a * C b)
 def submoduleInProof_146 (Θ : Submodule Ω R) : Submodule Ω R where
   carrier := C '' Θ
@@ -72,7 +72,7 @@ theorem pNeNatDegree_2 (h2 : ∀ c : Ω, C (c • Y) ∈ range (algebraMap Ω R)
   | add x y _ _ a b => rw [smul_add, map_add]; exact add_mem a b
   | smul c x _ a => rw [smul_smul]; exact a
 omit h1 in
-theorem fin [Fact p.Prime] [CharP R p] {V : Submodule Ω R} (f : V.FG) : ((submoduleInProof_12 p C Y V).map (submoduleInProof_18 Ω C).mkQ).FG ∧ zilberPinkConjectureEqToL C (submoduleInProof_12 p C Y V) ≤ finrank Ω V := by
+theorem fin [Fact p.Prime] [CharP R p] {V : Submodule Ω R} (f : V.FG) : ((submoduleInProof_12 p C Y V).map (submoduleInProof_18 Ω C).mkQ).FG ∧ rankModKer C (submoduleInProof_12 p C Y V) ≤ finrank Ω V := by
   have := Module.Finite.iff_fg.2 f
   let b := finBasis Ω V
   have l : (submoduleInProof_12 p C Y V).map (submoduleInProof_18 Ω C).mkQ ≤ span Ω (range fun i => (submoduleInProof_18 Ω C).mkQ ((b i : R) ^ p * Y)) := by
@@ -87,7 +87,7 @@ theorem fin [Fact p.Prime] [CharP R p] {V : Submodule Ω R} (f : V.FG) : ((submo
   have := Module.Finite.iff_fg.2 (fg_span (R := Ω) (finite_range fun i => (submoduleInProof_18 Ω C).mkQ ((b i : R) ^ p * Y)))
   exact ⟨(fg_span (finite_range _)).of_le l, (Submodule.finrank_mono l).trans ((finrank_range_le_card _).trans_eq (Fintype.card_fin _))⟩
 omit h1 in
-theorem iffFgFinrankLtFinrankOfLtLt {U U' : Submodule Ω R} (f : (U'.map (submoduleInProof_18 Ω C).mkQ).FG) (n : submoduleInProof_18 Ω C ≤ U) (l : U < U') : zilberPinkConjectureEqToL C U < zilberPinkConjectureEqToL C U' := by
+theorem iffFgFinrankLtFinrankOfLtLt {U U' : Submodule Ω R} (f : (U'.map (submoduleInProof_18 Ω C).mkQ).FG) (n : submoduleInProof_18 Ω C ≤ U) (l : U < U') : rankModKer C U < rankModKer C U' := by
   have := Module.Finite.iff_fg.2 f
   refine finrank_lt_finrank_of_lt ((map_mono l.le).lt_of_ne fun e => l.not_ge ?_)
   have := congrArg (comap (submoduleInProof_18 Ω C).mkQ) e
@@ -104,12 +104,12 @@ theorem aevalEqU [Fact p.Prime] [CharP R p] (h2 : ∀ c : Ω, C (c • Y) ∈ ra
   obtain ⟨fVImpl, mvPolynomialInProof_44⟩ := fin (p := p) (C := C) (Y := Y) f
   have pm : ∀ {F F' : Submodule Ω R}, F ≤ F' → submoduleInProof_12 p C Y F ≤ submoduleInProof_12 p C Y F' := fun l => sup_le_sup_right (span_mono (image_mono l)) _
   have tm : ∀ {F F' : Submodule Ω R} i, F ≤ F' → F ^ (J - i) * K i ≤ F' ^ (J - i) * K i := fun i l => mul_le_mul' (pow_le_pow_left' l _) le_rfl
-  have lt : ∀ {U U' : Submodule Ω R}, submoduleInProof_18 Ω C ≤ U → U < U' → U' ≤ submoduleInProof_12 p C Y V → zilberPinkConjectureEqToL C U < zilberPinkConjectureEqToL C U' := fun n l q => iffFgFinrankLtFinrankOfLtLt (fVImpl.of_le (map_mono q)) n l
-  have le : ∀ {U U' : Submodule Ω R}, submoduleInProof_18 Ω C ≤ U → U ≤ U' → U' ≤ submoduleInProof_12 p C Y V → zilberPinkConjectureEqToL C U ≤ zilberPinkConjectureEqToL C U' := fun n l q => l.eq_or_lt.elim (fun e => e ▸ le_rfl) fun l => (lt n l q).le
+  have lt : ∀ {U U' : Submodule Ω R}, submoduleInProof_18 Ω C ≤ U → U < U' → U' ≤ submoduleInProof_12 p C Y V → rankModKer C U < rankModKer C U' := fun n l q => iffFgFinrankLtFinrankOfLtLt (fVImpl.of_le (map_mono q)) n l
+  have le : ∀ {U U' : Submodule Ω R}, submoduleInProof_18 Ω C ≤ U → U ≤ U' → U' ≤ submoduleInProof_12 p C Y V → rankModKer C U ≤ rankModKer C U' := fun n l q => l.eq_or_lt.elim (fun e => e ▸ le_rfl) fun l => (lt n l q).le
   have up : ∀ Θ, Θ ⊔ submoduleInProof_18 Ω C ≤ submoduleInProof_12 p C Y (submoduleInProof_146 h1 Θ) := fun Θ => sup_le (fun g m => h4 g _ fun c => ⟨_, smul_mem _ c m, rfl⟩) le_sup_right
-  let St := {s : Submodule Ω R × ℕ // E ≤ s.1 ∧ s.1 ≤ V ∧ s.2 ≤ zilberPinkConjectureEqToL C (submoduleInProof_12 p C Y s.1) ∧ submoduleInProof_12 p C Y s.1 ≤ s.1 ^ (J - s.2) * K s.2 ⊔ submoduleInProof_18 Ω C}
+  let St := {s : Submodule Ω R × ℕ // E ≤ s.1 ∧ s.1 ≤ V ∧ s.2 ≤ rankModKer C (submoduleInProof_12 p C Y s.1) ∧ submoduleInProof_12 p C Y s.1 ≤ s.1 ^ (J - s.2) * K s.2 ⊔ submoduleInProof_18 Ω C}
   have step : ∀ s : St, ∃ s' : St, s'.1.2 ≤ ρ ∧ ((∀ g ∈ s.1.1 ^ (J - s'.1.2) * K s'.1.2, C g ∈ s'.1.1) ∧ submoduleInProof_12 p C Y s'.1.1 ≤ s.1.1 ^ (J - s'.1.2) * K s'.1.2 ⊔ submoduleInProof_18 Ω C) ∧
-      (s' = s ∨ zilberPinkConjectureEqToL C (submoduleInProof_12 p C Y s.1.1) < zilberPinkConjectureEqToL C (submoduleInProof_12 p C Y s'.1.1)) := by
+      (s' = s ∨ rankModKer C (submoduleInProof_12 p C Y s.1.1) < rankModKer C (submoduleInProof_12 p C Y s'.1.1)) := by
     rintro ⟨⟨F, i⟩, a1, a2, a3, a4Impl⟩
     dsimp only at a1 a2 a3 a4Impl ⊢
     have iVImpl : ∀ j ≤ ρ, submoduleInProof_146 h1 (F ^ (J - j) * K j) ≤ V := fun j l _ ⟨g, m, e⟩ => e ▸ cl j l g (tm j a2 m)
@@ -118,11 +118,11 @@ theorem aevalEqU [Fact p.Prime] [CharP R p] (h2 : ∀ c : Ω, C (c • Y) ∈ ra
     have finsuppAntidiagIffDegree : ∀ j < ρ, F ^ (J - j) * K j ⊔ submoduleInProof_18 Ω C ≤ F ^ (J - (j + 1)) * K (j + 1) ⊔ submoduleInProof_18 Ω C := fun j l => sup_le_sup_right (by
       rw [argInProof j l, pow_succ, mul_assoc]
       exact mul_le_mul' le_rfl (mul_le.2 fun v m η q => (ch j l v (a2 m) η q).1)) _
-    have matrixInProof_114 : zilberPinkConjectureEqToL C (submoduleInProof_12 p C Y F) < ρ := (le le_sup_right (pm a2) le_rfl).trans_lt (mvPolynomialInProof_44.trans_lt r)
-    obtain ⟨n, b1Impl, b2Impl, b3Impl, b4Impl⟩ : ∃ n, i + n < ρ ∧ zilberPinkConjectureEqToL C (submoduleInProof_12 p C Y F) + n ≤ zilberPinkConjectureEqToL C (F ^ (J - (i + n)) * K (i + n) ⊔ submoduleInProof_18 Ω C) ∧
+    have matrixInProof_114 : rankModKer C (submoduleInProof_12 p C Y F) < ρ := (le le_sup_right (pm a2) le_rfl).trans_lt (mvPolynomialInProof_44.trans_lt r)
+    obtain ⟨n, b1Impl, b2Impl, b3Impl, b4Impl⟩ : ∃ n, i + n < ρ ∧ rankModKer C (submoduleInProof_12 p C Y F) + n ≤ rankModKer C (F ^ (J - (i + n)) * K (i + n) ⊔ submoduleInProof_18 Ω C) ∧
         submoduleInProof_12 p C Y F ≤ F ^ (J - (i + n)) * K (i + n) ⊔ submoduleInProof_18 Ω C ∧ F ^ (J - (i + n)) * K (i + n) ⊔ submoduleInProof_18 Ω C = F ^ (J - (i + n + 1)) * K (i + n + 1) ⊔ submoduleInProof_18 Ω C := by
       by_contra! H
-      have : ∀ n, i + n ≤ ρ → zilberPinkConjectureEqToL C (submoduleInProof_12 p C Y F) + n ≤ zilberPinkConjectureEqToL C (F ^ (J - (i + n)) * K (i + n) ⊔ submoduleInProof_18 Ω C) ∧ submoduleInProof_12 p C Y F ≤ F ^ (J - (i + n)) * K (i + n) ⊔ submoduleInProof_18 Ω C := fun n => by
+      have : ∀ n, i + n ≤ ρ → rankModKer C (submoduleInProof_12 p C Y F) + n ≤ rankModKer C (F ^ (J - (i + n)) * K (i + n) ⊔ submoduleInProof_18 Ω C) ∧ submoduleInProof_12 p C Y F ≤ F ^ (J - (i + n)) * K (i + n) ⊔ submoduleInProof_18 Ω C := fun n => by
         induction n with
         | zero => exact fun l => ⟨le le_sup_right a4Impl (valuationLePow i l), a4Impl⟩
         | succ n ih =>
@@ -165,7 +165,7 @@ theorem aevalEqU [Fact p.Prime] [CharP R p] (h2 : ∀ c : Ω, C (c • Y) ∈ ra
   choose casesZero n1 n2Impl toNNRealSubmodule using step
   let s : ℕ → St := fun a => casesZero^[a] ⟨(E, 0), le_rfl, MvPolynomialCardCondition_5, Nat.zero_le _, st⟩
   have ssImpl : ∀ a, s (a + 1) = casesZero (s a) := fun a => Function.iterate_succ_apply' _ _ _
-  have : ∀ a, casesZero (s a) = s a ∨ a < zilberPinkConjectureEqToL C (submoduleInProof_12 p C Y (casesZero (s a)).1.1) := fun a => by
+  have : ∀ a, casesZero (s a) = s a ∨ a < rankModKer C (submoduleInProof_12 p C Y (casesZero (s a)).1.1) := fun a => by
     induction a with
     | zero => exact (toNNRealSubmodule _).imp_right (Nat.zero_le _).trans_lt
     | succ a ih =>

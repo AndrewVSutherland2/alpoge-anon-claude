@@ -28,13 +28,13 @@ private theorem cNeNatDegree_3 (g : ℕ) {F : Type} [Field F] [NumberField F]
   set N : ℕ := 3 ^ (g * g) with hN
   have hDPos : (0 : ℝ) < finrank ℚ F := by exact_mod_cast finrank_pos
   have hN1 : 1 ≤ N := Nat.one_le_pow _ _ (by norm_num)
-  have differentiableOnEqExp : Height.logHeight₁ α ≤ (g * g : ℕ) := by
+  have argumentInProof_397 : Height.logHeight₁ α ≤ (g * g : ℕ) := by
     have h₁ : Height.logHeight₁ α ≤ g * finrank ℚ F := (div_le_iff₀ hDPos).1 hh
     have h₂ : (finrank ℚ F : ℝ) ≤ g := by exact_mod_cast hd
     push_cast
     nlinarith [Nat.cast_nonneg (α := ℝ) g]
   have hexpImpl : Real.exp (Height.logHeight₁ α) ≤ N := by
-    refine (Real.exp_le_exp.2 differentiableOnEqExp).trans ?_
+    refine (Real.exp_le_exp.2 argumentInProof_397).trans ?_
     rw [hN]
     exact_mod_cast expLePow_3 (g * g)
   have hH : Height.mulHeight₁ α ≤ N := by
@@ -118,15 +118,15 @@ theorem liftCondition_113 : LiftCondition_103 := by
   obtain ⟨f, c, hc, hdegImpl, hcoeff, hmapImpl⟩ := cNeNatDegree_3 g α hd hh
   have hG := hL.1
   have h3 : 3 ≤ G^[2] g := le_trans (by norm_num) (hG.powBoundInProof_7 g)
-  have hgg : g * g ≤ G^[1] g := hG.mulLeMax (hG.bLePow 0 g) (hG.bLePow 0 g)
-  have hN : 3 ^ (g * g) ≤ G^[3] g := hG.derivIdealSheafIterate_pow_le h3 (hG.up hgg (by norm_num))
-  have hNN : 3 ^ (g * g) * 3 ^ (g * g) ≤ G^[4] g := hG.mulLeMax hN hN
-  have hA : (3 ^ (g * g) * 3 ^ (g * g)) ^ g ≤ G^[5] g := hG.derivIdealSheafIterate_pow_le hNN (hG.bLePow 4 g)
-  have h2 : 2 ^ g ≤ G^[5] g := hG.up (hG.powLeExp (hG.bLePow 0 g)) (by norm_num)
+  have hgg : g * g ≤ G^[1] g := hG.mul_le_iterate_succ (hG.le_iterate 0 g) (hG.le_iterate 0 g)
+  have hN : 3 ^ (g * g) ≤ G^[3] g := hG.pow_le_iterate_succ h3 (hG.up hgg (by norm_num))
+  have hNN : 3 ^ (g * g) * 3 ^ (g * g) ≤ G^[4] g := hG.mul_le_iterate_succ hN hN
+  have hA : (3 ^ (g * g) * 3 ^ (g * g)) ^ g ≤ G^[5] g := hG.pow_le_iterate_succ hNN (hG.le_iterate 4 g)
+  have h2 : 2 ^ g ≤ G^[5] g := hG.up (hG.powLeExp (hG.le_iterate 0 g)) (by norm_num)
   have hB : (3 ^ (g * g)) ^ g ≤ G^[6] g :=
-    hG.up (hG.derivIdealSheafIterate_pow_le hN (hG.bLePow 3 g)) (by norm_num)
-  have hM := hL.le (hG.mulLeMax (hG.mulLeMax hA h2) hB) (by norm_num)
-  refine ⟨f, c, hc, ⟨hdegImpl.trans (hL.le (hG.bLePow 0 g) (by norm_num)), fun k => ?_⟩, hmapImpl⟩
+    hG.up (hG.pow_le_iterate_succ hN (hG.le_iterate 3 g)) (by norm_num)
+  have hM := hL.le (hG.mul_le_iterate_succ (hG.mul_le_iterate_succ hA h2) hB) (by norm_num)
+  refine ⟨f, c, hc, ⟨hdegImpl.trans (hL.le (hG.le_iterate 0 g) (by norm_num)), fun k => ?_⟩, hmapImpl⟩
   exact (hcoeff k).trans (by exact_mod_cast hM)
 
 end Corollaries.EffectiveNumberFieldBounds

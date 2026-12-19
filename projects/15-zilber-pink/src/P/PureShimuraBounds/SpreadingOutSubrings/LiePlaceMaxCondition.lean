@@ -14,7 +14,7 @@ open M (existsSingle_2 inlEqPow submoduleAddSubmonoid modelInProof_2 ModelElimCo
 
 section
 variable (R : ℕ) {σ B : Type} [Fintype σ] [CommRing B] (ρ : σ → B)
-def AnalyticOnNhdBallMapsToKroneckerData (a : B) : Prop := ∃ P, TotalDegreeCondition R P ∧ a = aeval ρ P
+def AnalyticOnNhdBallMapsToKroneckerData (a : B) : Prop := ∃ P, SizeAtMost R P ∧ a = aeval ρ P
 def MatrixRootCondition : Prop := Fintype.card σ ≤ R ∧ Subring.closure (Set.range ρ) = ⊤ ∧ ElimCardValuationSubringCondition R fun ξ : σ → ℂ => ∃ x : B →+* ℂ, ξ = x ∘ ρ
 def TotalDegreeCoeffCondition_3 {N n : ℕ} (P : RangeIsAlgClosedCondition B N n) (𝒬 : Finset (MvPolynomial (Fin N) ℤ)) : Prop := MatrixRootCondition R ρ ∧
   (∀ b, AnalyticOnNhdBallMapsToKroneckerData R ρ (P.t b) ∧ (∀ i, AnalyticOnNhdBallMapsToKroneckerData R ρ (P.d b (ρ i))) ∧ ∀ i, AnalyticOnNhdBallMapsToKroneckerData R ρ (P.l b i) ∧ ∀ j, AnalyticOnNhdBallMapsToKroneckerData R ρ (P.Γ b i j)) ∧
@@ -29,14 +29,14 @@ def PrimeIsAlgClosedCondition_11 (N₀ : ℕ) {s : DepTauCardDepData} {B : Type}
     ∃ (U : Type) (_ : CommRing U) (ι : B →+* U) (g : FlipCondition s.N U) (y : U →+* k), ι.Etale ∧ subsemiringDep P 𝒬 ι g ∧ y.comp ι = x ∧ ∀ r, y r ^ p ^ e = y r
 structure SubmoduleMvPolynomialOutRowData (R : ℕ) (s : DepTauCardDepData) {l : ℕ} (H : SubgroupZModCondition.SingleSubmoduleSpanCoprimeData s.N l) (μ : Fin l → ℤ) (𝒬 : Finset (MvPolynomial (Fin s.N) ℤ)) : Prop
     extends submoduleInProof_7 s H μ 𝒬 where
-  sz : MatrixDerivationCondition s.L R ∧ l ≤ R ∧ (∀ i a, |H.wt i a| ≤ R) ∧ (∀ a, |μ a| ≤ R) ∧ ∀ Q ∈ 𝒬, TotalDegreeCondition R Q
+  sz : Small s.L R ∧ l ≤ R ∧ (∀ i a, |H.wt i a| ≤ R) ∧ (∀ a, |μ a| ≤ R) ∧ ∀ Q ∈ 𝒬, SizeAtMost R Q
   out : ∃ S : Finset (FlipCondition s.N ℚ), (∀ δ ∈ S, ∀ i j, IsAlgebraicSubringCondition R (δ i j)) ∧ ∀ g, Lie.IsUnitCondition H.L g → ∃ δ ∈ S, ∃ k ∈ ChevalleyGroups.G H ⊤ ⊤, g = k * idealEqFinrank δ
   lang : ∀ (p e : ℕ) (k : Type) [Field k] [IsAlgClosed k] [CharP k p], p.Prime → R < p → 0 < e → ∀ g : FlipCondition s.N k, Lie.IsUnitCondition H.L g →
     Commute g (matrixMembership s k) → (∀ Q ∈ 𝒬, constantCoeffEqAdd (Int.castRingHom k) g Q = map (Int.castRingHom k) Q) → ∃ u : FlipCondition s.N k, Lie.IsUnitCondition H.L u ∧
       Commute u (matrixMembership s k) ∧ (∀ Q ∈ 𝒬, constantCoeffEqAdd (Int.castRingHom k) u Q = map (Int.castRingHom k) Q) ∧ u.map (· ^ p ^ e) * g = u
 variable (F : ℕ → ℕ)
 def MvPolynomialTotalDegreeCondition_13 (Q : ∀ (_ : ℕ) {σ B : Type} [Fintype σ] [CommRing B], (σ → B) → Prop) : Prop :=
-  ∀ R (σ B : Type) [Fintype σ] [CommRing B] [IsDomain B] [CharZero B] (ρ : σ → B), ContainsSpecialLinearImpl R → MatrixRootCondition R ρ → Q R ρ
+  ∀ R (σ B : Type) [Fintype σ] [CommRing B] [IsDomain B] [CharZero B] (ρ : σ → B), IsLarge R → MatrixRootCondition R ρ → Q R ρ
 def CardCondition_64 : Prop := MvPolynomialTotalDegreeCondition_13 fun R _ B _ _ ρ => ∀ (ι : Type) [Fintype ι] (a : ι → B) b, Fintype.card ι ≤ R → (∀ i, AnalyticOnNhdBallMapsToKroneckerData R ρ (a i)) → AnalyticOnNhdBallMapsToKroneckerData R ρ b →
   (∀ x : B →+* ℂ, (∀ i, x (a i) = 0) → x b = 0) → ∃ N e : ℕ, 0 < N ∧ N ≤ F R ∧ e ≤ F R ∧ ∃ c : ι → B, (∀ i, AnalyticOnNhdBallMapsToKroneckerData (F R) ρ (c i)) ∧
     N * b ^ e = ∑ i, c i * a i
@@ -49,7 +49,7 @@ def IsLocalizationAwayCondition : Prop := ∀ R N (s : DepTauCardDepData) (σ B 
   (P : RangeIsAlgClosedCondition B s.N s.m) P' 𝒬, P.mvPolynomialInProof_6 (algebraMap B B') 𝒬 P' → IdealIsMaximalCondition_3 N R ρ P 𝒬 →
     IdealIsMaximalCondition_3 1 R (algebraMap B B' ∘ ρ) P' 𝒬
 def subgroupInProof_3 (R : ℕ) {K : dualNumber} (ζ : 𝓞 K) : Prop := IsAlgebraicSubringCondition R ζ ∧ K = .adjoin ℚ {((ζ : K) : ℂ)}
-def ContainsSpecialLinearElimCard_3 : Prop := ∀ R, ContainsSpecialLinearImpl R → ∃ (ζ : 𝓞 (existsSingle_2 R)) (N : ℕ), 0 < N ∧ N ≤ F R ∧ subgroupInProof_3 (F R) ζ ∧
+def ContainsSpecialLinearElimCard_3 : Prop := ∀ R, IsLarge R → ∃ (ζ : 𝓞 (existsSingle_2 R)) (N : ℕ), 0 < N ∧ N ≤ F R ∧ subgroupInProof_3 (F R) ζ ∧
   (∀ z, IsAlgebraicSubringCondition R z → AnalyticOnNhdBallMapsToKroneckerData (F R) ![((ζ : existsSingle_2 R) : ℂ), (N : ℂ)⁻¹] z) ∧ (∀ a : 𝓞 (existsSingle_2 R), ((a : existsSingle_2 R) : ℂ) ∈ Subring.closure {((ζ : existsSingle_2 R) : ℂ), (N : ℂ)⁻¹}) ∧
     Ab (F R) fun p V => ∀ a ∈ existsSingle_2 R, V.valuation a < 1 → a / p ∈ V
 
@@ -57,7 +57,7 @@ def subringInProof_13 (D : Dt) (α : FlipCondition D.n ℚ) (y : MatrixMvPolynom
   LinearMap.range (D.pm y).mulVecLin ≤ ⨆ l, ⨆ _ : V.valuation l = V.valuation e, Module.End.eigenspace (idealEqFinrank α).mulVecLin l
 section
 variable {D : Dt} {K : HasDerivAtCondition D} {μ : IdealMembershipIsOpenIsCompactData K} {n : ℕ} (c : IntegralLieConnections.LstSubgroupCondition μ n)
-def cardEqT (w : List (Fin n)) (b : Fin n) (w' : List (Fin n)) (b' : Fin n) : μ.M := c.row w b ⬝ᵥ (isKillingDistinct D.L μ.M)⁻¹ *ᵥ c.row w' b'
+def cardEqT (w : List (Fin n)) (b : Fin n) (w' : List (Fin n)) (b' : Fin n) : μ.M := c.row w b ⬝ᵥ (killingMatrix D.L μ.M)⁻¹ *ᵥ c.row w' b'
 def SubMembershipSubmoduleCondition_2 (a : μ.M) : Prop := ∀ γ ∈ D.subMembership 3, ∀ π, μ.SubalgebraAbsoluteValueCondition (algebraMapIffMul γ) π → π a = a
 end
 def SubmoduleSubMembershipCondition_2 : Prop := ∀ (D : Dt) (W : Submodule ℂ (MatrixMvPolynomialCondition D.n ℂ)), (∀ x, CutOutInWeightContainsSpecial D x → x ∈ W) → (∀ γ ∈ D.subMembership 3, ∀ x ∈ W, idealEqFinrank (algebraMapIffMul γ) *ᵥ x ∈ W) →
@@ -72,7 +72,7 @@ def SubtypeRowCondition : Prop := ValuationSubringCondition_4 fun {_ D} o _ {_} 
   P.SubringLamCondition ∧ a.SrcCompatAevalIffTgtData P ∧ Real c P (ψ.comp L.subtype) (of fun i => c.row (w i) (b i)) ∧ ((of fun i => c.row (w i) (b i)).map (μ.val (o.pr x))).rank = s.N ∧
     ∀ i, (w i).length ≤ 2 ∧ P.supportMemIdeal (w i) (b i) = Pi.single i 1 ∧ (P.h i = 0 ∨ P.h i = -1)
 def TraceCondition : Prop := IsTranscendenceBasisSubringCondition fun {D _} μ {n} c => ∀ N (A : Type) [CommRing A] (P : RangeIsAlgClosedCondition A N n) (φ : A →+* μ.M) 𝓔, Real c P φ 𝓔 →
-  𝓔 * (isKillingDistinct D.L μ.M)⁻¹ * 𝓔ᵀ * (of fun i j => φ (P.c i * P.c j).trace) = 1 ∧
+  𝓔 * (killingMatrix D.L μ.M)⁻¹ * 𝓔ᵀ * (of fun i j => φ (P.c i * P.c j).trace) = 1 ∧
     ∀ b j k, φ ((P.l b ᵥ* P.c j) k) = φ (∑ i, (P.l i k * P.supportMemIdeal [i] b j - P.l i j * P.supportMemIdeal [i] b k))
 def SecSubgroupZModCondition : Prop := SubalgebraEndCondition fun {T D} o m => ∀ (K : HasDerivAtCondition D) (h : K.N = T.n), ∃ t : ℂ, t ≠ 0 ∧ ∀ I, ∀ y ∈ D.X, T.ev (o.sec y) (m.J I) =
   t * AdelicGaloisAction.pderivDivisibility K.toMatrixIsOpenConvexIsConnectedData (fun i x => T.ev (o.sec x) (m.z (I (i.cast (congrArg (· + 1) h))))) y ^ T.k
@@ -102,7 +102,7 @@ def submonoidInProof (S : ∀ {T : subgroupInProof}, T.AlgebraicNumbersMatrixInt
   ∃ f, ψ f = cardEqT c w b w' b' ∧ subringMvPolynomial_3 (F R) m a (S m (F R)) f
 def idealMvPowerSeries_3 (S : ∀ {T : subgroupInProof}, T.AlgebraicNumbersMatrixIntermediate → ℕ → T.R → Prop) : Prop := UniformBoundsCondition_2 fun {_ D} _ m R s E₀ _ μ ψ a c => ∀ l (H : SubgroupZModCondition.SingleSubmoduleSpanCoprimeData s.N l) ν 𝒬, SubmoduleMvPolynomialOutRowData R s H ν 𝒬 →
   ∀ (w : Fin s.N → List (Fin s.m)) (b : Fin s.N → Fin s.m), (∀ i, (w i).length ≤ 2) → ∀ Q ∈ 𝒬, ∀ e, ∃ f, subringMvPolynomial_3 (F R) m a (S m (F R)) f ∧
-    ψ f = (constantCoeffEqAdd (Int.castRingHom μ.M) (E₀.map (algebraMap ℂ μ.M) * (isKillingDistinct D.L μ.M)⁻¹ * (of fun i => c.row (w i) (b i))ᵀ) Q).coeff e
+    ψ f = (constantCoeffEqAdd (Int.castRingHom μ.M) (E₀.map (algebraMap ℂ μ.M) * (killingMatrix D.L μ.M)⁻¹ * (of fun i => c.row (w i) (b i))ᵀ) Q).coeff e
 def OneCoreCondition : Prop := submonoidInProof F (fun _ _ _ => True) ∧ idealMvPowerSeries_3 F fun _ _ _ => True
 def SubmonoidAlgebraicNumbersCondition : Prop := submonoidInProof F submoduleAddSubmonoid
 def AlgebraicNumbersSubringCondition : Prop := idealMvPowerSeries_3 F submoduleAddSubmonoid

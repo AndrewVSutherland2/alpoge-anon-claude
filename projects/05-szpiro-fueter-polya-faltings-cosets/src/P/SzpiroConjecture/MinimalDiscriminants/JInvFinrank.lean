@@ -206,20 +206,20 @@ private lemma heightOneSpectrumEqFinrank_6 :
   have hnorm : Algebra.norm ℚ (1728 : F) = 1728 ^ finrank ℚ F := by
     rw [show (1728 : F) = algebraMap ℚ F 1728 by norm_num, Algebra.norm_algebraMap]
   rw [hnorm] at hprodImpl
-  have differentiableOnEqExp := congrArg Real.log hprodImpl
+  have argumentInProof_397 := congrArg Real.log hprodImpl
   rw [Real.log_finprod (f := fun w : FinitePlace F ↦ w (1728 : F))
-    fun w ↦ FinitePlace.pos_iff.2 h1728] at differentiableOnEqExp
+    fun w ↦ FinitePlace.pos_iff.2 h1728] at argumentInProof_397
   have h1 : ∑ᶠ v : HeightOneSpectrum (𝓞 F), log (FinitePlace.mk v (1728 : F)) =
       ∑ᶠ w : FinitePlace F, log (w (1728 : F)) :=
     finsum_comp_equiv FinitePlace.equivHeightOneSpectrum.symm (f := fun w ↦ log (w (1728 : F)))
-  rw [← h1] at differentiableOnEqExp
+  rw [← h1] at argumentInProof_397
   have h2 : ∀ v : HeightOneSpectrum (𝓞 F), (vAdd v (1728 : F) : ℝ) *
       log (Ideal.absNorm v.asIdeal) = -log (FinitePlace.mk v (1728 : F)) := by
     intro v
     rw [logEqVAdd_5 v h1728]
     ring
   simp_rw [h2]
-  rw [finsum_neg_distrib, differentiableOnEqExp]
+  rw [finsum_neg_distrib, argumentInProof_397]
   push_cast
   rw [abs_of_pos (by positivity), Real.log_inv, Real.log_pow]
   ring

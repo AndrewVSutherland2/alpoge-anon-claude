@@ -1,7 +1,7 @@
 import Mathlib
 import P.ClassFieldTheory.LSeriesContinuation.ExpConjIdentity
 
-namespace DeductionImpl.LSeriesContinuation.AddSubmonoidIsFormCondition
+namespace ClassFieldTheory.LSeriesContinuation.AddSubmonoidIsFormCondition
 
 open NumberField NumberField.InfinitePlace NumberField.mixedEmbedding Complex MeasureTheory
 
@@ -123,4 +123,4 @@ theorem expPos_13 (A : Finset {v : InfinitePlace K // v.IsReal}) (y : InfinitePl
         congr 2
         ring
 
-end DeductionImpl.LSeriesContinuation.AddSubmonoidIsFormCondition
+end ClassFieldTheory.LSeriesContinuation.AddSubmonoidIsFormCondition

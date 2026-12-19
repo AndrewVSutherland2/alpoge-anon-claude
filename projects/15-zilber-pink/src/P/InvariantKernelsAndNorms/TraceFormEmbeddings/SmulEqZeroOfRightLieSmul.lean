@@ -20,7 +20,7 @@ theorem spanMembership_3 {R M N P : Type} [CommRing R] [AddCommGroup M] [AddComm
   (span_le (p := V.comap (f.flip b))).2 (fun a p => (span_le (p := V.comap (f a))).2 (h a p) q) p
 def colIdentity (D : Dt) (R : Type) [CommRing R] : MatrixMvPolynomialCondition D.n R →ₗ[R] MatrixMvPolynomialCondition D.n R →ₗ[R] MatrixMvPolynomialCondition D.n R := toLin'.toLinearMap ∘ₗ matrixInProof_14 D.L R
 def submoduleInProof_25 (D : Dt) (x : MatrixMvPolynomialCondition D.n ℝ) (T : ℝ) : Set (MatrixMvPolynomialCondition D.n ℝ) := {v | v ∈ laurentSeries D.n ∧ 𝐐[D, x] v v ≤ T}
-def SubringLamCondition (n W : ℕ) (D : Dt) : Prop := D.n ≤ n ∧ IsStarProjectionCondition D ∧ |(isKillingDistinct D.L ℤ).det| ≤ W ∧ 2 ≤ W
+def SubringLamCondition (n W : ℕ) (D : Dt) : Prop := D.n ≤ n ∧ IsStarProjectionCondition D ∧ |(killingMatrix D.L ℤ).det| ≤ W ∧ 2 ≤ W
 theorem submoduleInclusion_2 (l : T ≤ T') : submoduleInProof_25 D x T ⊆ submoduleInProof_25 D x T' := fun _ a => ⟨a.1, a.2.trans l⟩
 theorem SubringLamCondition.mono (o : SubringLamCondition n W D) {W' : ℕ} (l : W ≤ W') : SubringLamCondition n W' D := ⟨o.1, o.2.1, o.2.2.1.trans (Nat.cast_le.2 l), o.2.2.2.trans l⟩
 theorem SubringLamCondition.starIdentity (o : SubringLamCondition n W D) : (2 : ℝ) ≤ W := by exact_mod_cast o.2.2.2
@@ -53,19 +53,19 @@ theorem maximalIdealIdentity (l : D.n ≤ n) (t : 2 ≤ T) (m : x ∈ D.X) (h : 
       (q.2.trans this.le))
   have a3 := finsuppAntidiagIffDegree k.zero_le a2
   exact e0.ne' (neg_eq_zero.2 (mvPolynomialInProof _ a3 _ ((denProdPos D).polynomialMvPolynomial x _ ▸ add_mem a3 (smul_mem _ _ (st _ (st _ a3))))))⟩
-theorem metricStrictBound (l : D.n ≤ n) (t : 2 ≤ W) (m : x ∈ D.X) (h : ⊤ ≤ span ℝ (submoduleInProof_25 D x W)) : |(isKillingDistinct D.L ℤ).det| ≤ (W ^ (n * n + n) : ℕ) := by
+theorem metricStrictBound (l : D.n ≤ n) (t : 2 ≤ W) (m : x ∈ D.X) (h : ⊤ ≤ span ℝ (submoduleInProof_25 D x W)) : |(killingMatrix D.L ℤ).det| ≤ (W ^ (n * n + n) : ℕ) := by
   obtain ⟨s, s1, s2, s3Impl⟩ := exists_linearIndependent ℝ (submoduleInProof_25 D x W)
   let e := (Module.Basis.mk s3Impl (by rw [Subtype.range_coe, s2]; exact h)).indexEquiv (Pi.basisFun ℝ (Fin D.n))
   choose a p using fun i => (s1 (e.symm i).2).1
   have q : (of a).map (Int.cast : ℤ → ℝ) = of fun i => (e.symm i).1 := Matrix.ext fun i j => (Rat.cast_intCast _).symm.trans (congrFun (p i) j)
   have u := sq1Impl ⟨_, (Int.cast_det (of a)).symm⟩ ((isUnit_iff_isUnit_det _).1 (linearIndependent_rows_iff_isUnit.1
     (q ▸ s3Impl.comp _ e.symm.injective))).ne_zero
-  have b := detLePow_2 l (T := W) (by exact_mod_cast t) (A := (of a).map (Int.cast : ℤ → ℝ) * (isKillingDistinct D.L ℝ * ((of a).map (Int.cast : ℤ → ℝ))ᵀ))
+  have b := detLePow_2 l (T := W) (by exact_mod_cast t) (A := (of a).map (Int.cast : ℤ → ℝ) * (killingMatrix D.L ℝ * ((of a).map (Int.cast : ℤ → ℝ))ᵀ))
     fun i j => abs_le_of_sq_le_sq' (by
       rw [q, sq (W : ℝ)]
       exact ((addBound_2 m).matrixInProof_58 _ _).trans (mul_le_mul (s1 (e.symm i).2).2 (s1 (e.symm j).2).2 ((addBound_2 m).valueNonneg_12 _) W.cast_nonneg)) W.cast_nonneg |> abs_le.2
   rw [det_mul, det_mul, det_transpose, mul_left_comm, ← sq, abs_mul, ← detIdentity_8, abs_sq] at b
-  exact_mod_cast (show ((|(isKillingDistinct D.L ℤ).det| : ℤ) : ℝ) ≤ _ from (Int.cast_abs.le.trans (le_mul_of_one_le_right (abs_nonneg _) u)).trans b)
+  exact_mod_cast (show ((|(killingMatrix D.L ℤ).det| : ℤ) : ℝ) ≤ _ from (Int.cast_abs.le.trans (le_mul_of_one_le_right (abs_nonneg _) u)).trans b)
 theorem constantCoeffEqAdd (w : MemPtsSubMembershipCondition) (n : ℕ) : ∃ c, ∀ D W x, SubringLamCondition n W D → SecNilIsNilpotentSecData D W x → ∃ P, MatrixEncardCondition D x P (W ^ (c + 1)) := by
   obtain ⟨c, w⟩ := succPosLeAddOfNonnegLeftLt w n
   refine ⟨3 * c, fun D W x o h => ((w D W o.1 o.2.1 o.2.2.1).2 W x h).imp fun P s => s.mono ?_⟩
@@ -127,7 +127,7 @@ theorem aevalIffEqSubmodule (w : MemPtsSubMembershipCondition) (z : ContainsSpec
   obtain ⟨c, w⟩ := constantCoeffEqAdd w n
   obtain ⟨c1, z1Impl⟩ := cardEqLinearMap z n 3
   obtain ⟨c2, z2Impl⟩ := cardEqLinearMap z n (c1 + 4)
-  refine ⟨(c + 1) * c2, fun D W x l o ⟨polynomialMvPolynomial, s0, N, n1, U, u1, primrecGtUnpair, n0, wittVector⟩ i ⟨q, q0, q1Impl, totalDegreeIffEval⟩ e => ?_⟩
+  refine ⟨(c + 1) * c2, fun D W x l o ⟨polynomialMvPolynomial, s0, N, n1, U, u1, primrecGtUnpair, n0, wittVector⟩ i ⟨q, q0, q1Impl, argumentInProof_518⟩ e => ?_⟩
   obtain ⟨P, B⟩ := w D W x o polynomialMvPolynomial
   have t := B.2.1
   have C := addBound_2 polynomialMvPolynomial.1
@@ -154,7 +154,7 @@ theorem aevalIffEqSubmodule (w : MemPtsSubMembershipCondition) (z : ContainsSpec
       have := idealIdentityMulVecMulVecEq (subringMatrix_3 i).1 x (elimInProof_5 P k) (elimInProof_5 P k)
       have a := linearMapAddApply t (B.ackMembership k) (B.ackMembership k)
       rw [show matrixInProof_6 l *ᵥ x = x from e] at this
-      exact ⟨smul_sub (q : ℝ) _ (elimInProof_5 P k) ▸ sub_mem (matrixMemLaurentSeries totalDegreeIffEval (elimMemLaurentSeries k)) (laurentSeriesMembership_2 ⟨q, rfl⟩ (elimMemLaurentSeries k)), (matrixIdentity_39 _ _).trans_le
+      exact ⟨smul_sub (q : ℝ) _ (elimInProof_5 P k) ▸ sub_mem (matrixMemLaurentSeries argumentInProof_518 (elimMemLaurentSeries k)) (laurentSeriesMembership_2 ⟨q, rfl⟩ (elimMemLaurentSeries k)), (matrixIdentity_39 _ _).trans_le
         ((forallFinTwoSignIdentityMap t (powBoundInProof_67 t q.cast_nonneg ((Nat.cast_le.2 q1Impl).trans (le1Impl o.starIdentity c))) ((C.matrixGt_4 _ _).trans
           (by linarith [linearMapAddApply t a a] : _ ≤ ((W : ℝ) ^ (c + 1)) ^ (1 + 1 + 1))) (C.valueNonneg_12 _)).trans (idealBound t (by omega)))⟩
     exacts [⟨laurentSeriesMembership (k1Impl.1 j).1 (elimMemLaurentSeries k), ((C.mvPowerSeriesDvdDiagonal _ _).trans (forallFinTwoSignIdentityMap t (k1Impl.1 j).2.1 (B.ackMembership k) (C.valueNonneg_12 _))).trans (idealBound t (by omega))⟩,

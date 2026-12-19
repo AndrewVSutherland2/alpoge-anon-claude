@@ -18,14 +18,14 @@ variable {p} {m : ℕ} (U V : PadEtaleLamMvPolynomialMvPowerData p W m)
 variable {U V}
 end
 def MvPolynomialTopCondition_129 : Prop := ConstantCoeffCondition_2 (naturalInProof_36 := (PureShimuraBounds.Y.mvPolynomialInProof_3 1)) (Sₜ := PureShimuraBounds.Y.EncArrTopEncData.top) fun {p} e r _ => ∀ m (U V : PadEtaleLamMvPolynomialMvPowerData p e.W m) π, MvPolynomialIsHomogeneousCondition U V π → U.TrdegOverCondition → Nontrivial V.S → ∀ z ∈ U.mvPowerSeries_2,
-  ∃ (f : U.S →+* SubmoduleSystemMatrixCondition 1 e.W) (F : V.S →+* r.O), f.comp U.j = C ∧ constantCoeff.comp f = z ∧ F.comp π = r.ι.comp f
+  ∃ (f : U.S →+* FinMvPowerSeries 1 e.W) (F : V.S →+* r.O), f.comp U.j = C ∧ constantCoeff.comp f = z ∧ F.comp π = r.ι.comp f
 section
 variable (p : ℕ) {n l m : ℕ} (H : SingleSubmoduleSpanCoprimeData n l) (μ : Fin l → ℤ) {A R W : Type} [CommRing A] [CommRing R] [CommRing W] (σ : W →+* W)
 variable {p H μ σ} {k : ℕ} {a : HasDerivAtCondition n m R} {U J : PadEtaleLamMvPolynomialMvPowerData p W m}
 end
 def ValuationSubringLiftCondition (naturalInProof_36 : ℕ) (Sₜ : PureShimuraBounds.Y.EncArrTopEncData) (Q : ∀ (p : ℕ) {n l m : ℕ} (_ : SingleSubmoduleSpanCoprimeData n l) (_ : Fin l → ℤ) {R W : Type} [CommRing R] [CommRing W], (W →+* W) → HasDerivAtCondition n m R →
     PadEtaleLamMvPolynomialMvPowerData p W m → Prop) : Prop := XCondition (naturalInProof_36 := naturalInProof_36) (Sₜ := Sₜ) fun p _ _ m H μ Λ _ _ a W _ => Λ = ⊤ → ∀ σ (U : PadEtaleLamMvPolynomialMvPowerData p W m), valuationSubringInProof_5 p W → Lift p σ → Q p H μ σ a U
-theorem ValuationSubringLiftCondition.up {exponentiationInProof_2 naturalInProof_36 localPriority : ℕ} {Sₜ exponentiationInProof_3 : PureShimuraBounds.Y.EncArrTopEncData} {Q} (hEqInProof_47 : ValuationSubringLiftCondition (naturalInProof_36 := exponentiationInProof_2) (Sₜ := exponentiationInProof_3) Q) [hRelativeInequalityAtIdentity : PureShimuraBounds.Y.Bd Sₜ exponentiationInProof_3 localPriority]
+theorem ValuationSubringLiftCondition.up {exponentiationInProof_2 naturalInProof_36 localPriority : ℕ} {Sₜ exponentiationInProof_3 : PureShimuraBounds.Y.EncArrTopEncData} {Q} (hEqInProof_47 : ValuationSubringLiftCondition (naturalInProof_36 := exponentiationInProof_2) (Sₜ := exponentiationInProof_3) Q) [argumentInProof_314 : PureShimuraBounds.Y.Bd Sₜ exponentiationInProof_3 localPriority]
     [PureShimuraBounds.Y.Le (Nat.add exponentiationInProof_2 localPriority) naturalInProof_36] : ValuationSubringLiftCondition (naturalInProof_36 := naturalInProof_36) (Sₜ := Sₜ) Q := PureShimura.PadicFrobenius.XCondition.up hEqInProof_47
 def MvPolynomialTopCondition_84 : Prop := SubalgebraPrimeCondition (naturalInProof_36 := (PureShimuraBounds.Y.mvPolynomialInProof_3 3)) (Sₜ := PureShimuraBounds.Y.EncArrTopEncData.top) fun p _ _ H _ _ _ => ∀ (A : Type) [CommRing A] [IsDomain A] (g : FlipCondition _ A), (p : A) ∈ (⊥ : Ideal A).jacobson →
   IsUnitCondition H.L g → ∀ (F : Type) [Field F] (f : A →+* F), g.map f ∈ ChevalleyGroups.G H ⊤ (⊤ : Subring F) → SubalgebraSubringCondition H g

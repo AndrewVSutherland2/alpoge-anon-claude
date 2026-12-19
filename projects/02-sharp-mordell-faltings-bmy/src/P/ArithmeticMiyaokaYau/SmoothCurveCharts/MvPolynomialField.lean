@@ -124,8 +124,8 @@ theorem mvPolynomialField : ClosedCondition_6 := by
     · rintro ⟨z, hz, c, hc, rfl⟩
       rw [pow_one, mul_smul, hd z]
       exact Submodule.subset_span ⟨c, hc, z, hz, rfl⟩
-  · intro m φ v differentiableOnEqExp W hW
-    obtain ⟨c, hc, u, hu⟩ := differentiableOnEqExp W hW
+  · intro m φ v argumentInProof_397 W hW
+    obtain ⟨c, hc, u, hu⟩ := argumentInProof_397 W hW
     refine ⟨c, hc, u, ?_⟩
     rw [← hd u, smul_smul, mvPolynomialField.smoothCurveIdentity, smul_smul] at hu
     rw [hinj m hu, div_eq_mul_inv, mul_comm (d u)]

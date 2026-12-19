@@ -88,9 +88,9 @@ theorem submoduleSubmodulePairIdentity : SpecConditionCondition_7 := by
   obtain ⟨τ, hτ, -⟩ := (G.arithmeticSmoothCurve_2 E φ.C 0).1 x
   obtain ⟨-, hWittVectorIdentity_8, overInProof_24⟩ := submoduleSubmodule_2 E φ.C x τ hτ
   obtain ⟨ϑ, hValuePos_4⟩ := hcoordEachInl Φ E φ
-  obtain ⟨hPairIdentity_3, hPairIdentity_2, hPairIdentity_5, hreg, pairIdentity, rEqZero, e0, he0, hPairIdentity_4⟩ := SubSubalgebraCondition Φ E φ ϑ hValuePos_4 x.valuationLtOne_4
+  obtain ⟨hPairIdentity_3, hPairIdentity_2, hPairIdentity_5, hreg, pairIdentity, argumentInProof_438, e0, he0, hPairIdentity_4⟩ := SubSubalgebraCondition Φ E φ ϑ hValuePos_4 x.valuationLtOne_4
   obtain ⟨e2, hDetFinThree_8, hKaehlerDifferentialIdentity⟩ := hreg τ hWittVectorIdentity_8
-  obtain ⟨e1, hAddEqEq, hPairIdentity_6⟩ := overInProof_24 pairIdentity rEqZero
+  obtain ⟨e1, hAddEqEq, hPairIdentity_6⟩ := overInProof_24 pairIdentity argumentInProof_438
   have he : e0 = e1 * e2 := by
     have h := hPairIdentity_4.symm.trans hPairIdentity_6
     rw [hKaehlerDifferentialIdentity, smul_smul] at h
@@ -105,32 +105,32 @@ theorem submoduleSubmodulePairIdentity : SpecConditionCondition_7 := by
   obtain ⟨⟨ψ, hSubmoduleIdentity_16, hSubmoduleIdentity_17⟩, -⟩ := nonUnitalNonAssocRingLeftDistrib φ.C.X E x.1
   obtain ⟨l, hl⟩ : ∃ l, ψ ⟨e2⁻¹, hLocalRingEqBy_2⟩ = l := ⟨_, rfl⟩
   have hDepEqAlgebraMap : Value x.1 e2⁻¹ l := (hSubmoduleIdentity_16 _ _).2 ⟨hLocalRingEqBy_2, hl⟩
-  have hAlgebraMapNeZero : l ≠ 0 :=
+  have argumentInProof_405 : l ≠ 0 :=
     hl ▸ (hSubmoduleIdentity_17 ⟨e2⁻¹, hLocalRingEqBy_2⟩).2 ⟨inv_ne_zero he2Impl, hLocalRingEqBy_2, by rw [inv_inv]; exact hDetFinThree_8⟩
   have hw0 : e2 * hPairIdentity_3 ≠ 0 := mul_ne_zero he2Impl hPairIdentity_2
-  refine ⟨τ, (e2 * hPairIdentity_3)⁻¹, l, hτ, hAlgebraMapNeZero, ?_, ?_⟩
+  refine ⟨τ, (e2 * hPairIdentity_3)⁻¹, l, hτ, argumentInProof_405, ?_, ?_⟩
   · rw [hKaehlerDifferentialIdentity, smul_smul, inv_mul_cancel₀ hw0, one_smul]
     exact hValuePos_4
   intro T m η η' α hT existsCongr hα hα0
   have tendstoAtTop_26 : comapAlgebraMap (CategoryTheory.CategoryStruct.comp x.1 φ.i) = φ.i x.valuationLtOne_4 := rfl
   rw [tendstoAtTop_26] at hα
-  refine ⟨?_, ?_, mul_ne_zero hα0 (pow_ne_zero _ hAlgebraMapNeZero)⟩
+  refine ⟨?_, ?_, mul_ne_zero hα0 (pow_ne_zero _ argumentInProof_405)⟩
   · simp only [submoduleField_3, Submodule.mem_iInf]
     intro y hy
-    obtain ⟨aevalDef, hFunctionField_2, hFunctionField_3, -, xEqZero, hfy, eyImpl, hValueNonneg_46, hEvalEqBy_4⟩ := SubSubalgebraCondition Φ E φ ϑ hValuePos_4 y
+    obtain ⟨aevalDef, hFunctionField_2, hFunctionField_3, -, argumentInProof_444, hfy, eyImpl, hValueNonneg_46, hEvalEqBy_4⟩ := SubSubalgebraCondition Φ E φ ϑ hValuePos_4 y
     have hR := (powIff_69 nonUnitalNonAssocRingLeftDistrib MvPolynomialTotalDegreeCondition_18 SL φ m η η' y aevalDef hFunctionField_2 hFunctionField_3 existsCongr
       (hT y hy)).1
-    have hKaehlerDifferentialIdentity_7 : ϑ = (eyImpl * aevalDef)⁻¹ • KaehlerDifferential.D E φ.C.field xEqZero := by
+    have hKaehlerDifferentialIdentity_7 : ϑ = (eyImpl * aevalDef)⁻¹ • KaehlerDifferential.D E φ.C.field argumentInProof_444 := by
       rw [hEvalEqBy_4, smul_smul, inv_mul_cancel₀ (mul_ne_zero hValueNonneg_46.1 hFunctionField_2), one_smul]
     have hs : (η' * (e2 * hPairIdentity_3)⁻¹ ^ m) • power E m (KaehlerDifferential.D E φ.C.field τ)
-        = (η' * aevalDef⁻¹ ^ m * eyImpl⁻¹ ^ m) • power E m (KaehlerDifferential.D E φ.C.field xEqZero) := by
+        = (η' * aevalDef⁻¹ ^ m * eyImpl⁻¹ ^ m) • power E m (KaehlerDifferential.D E φ.C.field argumentInProof_444) := by
       rw [mul_smul, ← powIdentity_1086, hKaehlerDifferentialIdentity, smul_smul, inv_mul_cancel₀ hw0,
         one_smul, hKaehlerDifferentialIdentity_7, powIdentity_1086, smul_smul]
       congr 1
       ring
     rw [hs]
     exact Submodule.subset_span
-      ⟨_, mul_mem hR (pow_mem hValueNonneg_46.2.2 m), fun _ => xEqZero, fun _ => hfy, rfl⟩
+      ⟨_, mul_mem hR (pow_mem hValueNonneg_46.2.2 m), fun _ => argumentInProof_444, fun _ => hfy, rfl⟩
   · have hR := powIff_69 nonUnitalNonAssocRingLeftDistrib MvPolynomialTotalDegreeCondition_18 SL φ m η η' x.valuationLtOne_4 hPairIdentity_3 hPairIdentity_2 hPairIdentity_5 existsCongr
       (by have h := fMemLocalRing _ hα; rwa [tendstoAtTop_26] at h)
     have hvImpl := (hR.2 E x.1 α rfl).1 hα

@@ -257,7 +257,7 @@ theorem finsuppMapRange {p m : ℕ} [Fact p.Prime] {Ω : FiniteMassSubmoduleSyst
   refine h₂.symm.trans (h₁.trans (AtTopCondition.of_eqImpl fun D i => ?_))
   rw [SubfieldActSubgroupZModModulesData.aevalIdentityIdentity_18, aevalIdentityIdentity_54 X one_ne_zero ha]
 
-section CMFieldPropertiesImpl
+section Auxiliary
 variable {p m : ℕ} [Fact p.Prime]
 
 def subfieldInProof_42 (p : ℕ) [Fact p.Prime] : PrimeFieldClosure p →+* (ℕ → PrimeFieldClosure p) :=
@@ -306,7 +306,7 @@ theorem subfieldEqWittVector (a : ℕ) (u : List (VectorModPow p m × PrimeField
     simp only [subfieldInProof_75, List.map_cons, List.sum_cons, map_add] at ih ⊢
     rw [ih, e, Finsupp.add_apply, map_add, map_zsmul, aevalIdentityEqWittVector, Finsupp.smul_apply, mvPolynomialInProof_30, Finsupp.mapRange_apply,
       smul_eq_mul, map_mul, WittVector.map_teichmuller, map_natCast, zsmul_eq_mul, Int.cast_natCast, mul_comm]
-end CMFieldPropertiesImpl
+end Auxiliary
 
 private theorem perfectRingSubfield (p : ℕ) [Fact p.Prime] : PerfectRing (ℕ → PrimeFieldClosure p) p :=
   ⟨(PerfectRing.bijective_frobenius (R := PrimeFieldClosure p) (p := p)).comp_left⟩
@@ -357,10 +357,10 @@ theorem huToFinset : ArithmeticAllDegreesFormCondition_9 := by
     refine Finset.sum_congr rfl fun a _ => ?_
     rw [sub_eq_add_neg, addIdentity_37, submoduleSubfieldSubfieldEq]
     abel
-  have isOpenMemTarget := sumMembership_27 X (finiteDimensionalAdjoin (subfieldInProof_78 u')) S _ fun a ha =>
+  have argumentInProof_479 := sumMembership_27 X (finiteDimensionalAdjoin (subfieldInProof_78 u')) S _ fun a ha =>
     ⟨Finset.ne_of_mem_erase ha, subfieldInProof_80 hc a⟩
-  rw [← e] at isOpenMemTarget
-  obtain ⟨c, hc⟩ := ((X.valuationBound_35 _).trans isOpenMemTarget).trans (X.valuationBound_35 _).symm
+  rw [← e] at argumentInProof_479
+  obtain ⟨c, hc⟩ := ((X.valuationBound_35 _).trans argumentInProof_479).trans (X.valuationBound_35 _).symm
   exact ⟨c, hc.mono fun D hD => by rw [valuationBoundIdentity_28, valuationBoundIdentity_28]; exact hD D⟩
 
 end Arithmetic.AllDegreesForm.ModFibreTransportBotData

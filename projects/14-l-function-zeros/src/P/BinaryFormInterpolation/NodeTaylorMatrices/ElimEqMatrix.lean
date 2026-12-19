@@ -64,7 +64,7 @@ theorem isUnitMatrix_2 (hinj : Function.Injective node) (b : ℕ) :
   rw [Matrix.det_of_isLowerTriangular _ fun i j h => matrixEqZero_147 node b v i j (OrderDual.toDual_lt_toDual.mp h)]
   exact Finset.prod_ne_zero_iff.mpr fun i _ => matrixNeZero_89 node hinj b v i
 
-theorem comapSubmoduleIdentity_93 (hinj : Function.Injective node) (b : ℕ) {U : Fin k → Fin (2 * b) → A.M.Sub Unit}
+theorem comapIdentity_93 (hinj : Function.Injective node) (b : ℕ) {U : Fin k → Fin (2 * b) → A.M.Sub Unit}
     (hU : ∀ v, Monotone (U v)) :
     (subInProof_96 U).comap (intMatrixCast ℚ (matrixInProof_55 node b) * intMatrixCast ℚ (PbImpl node b)) = subInProof_96 U := by
   rw [matrixIdentity_1132]
@@ -72,7 +72,7 @@ theorem comapSubmoduleIdentity_93 (hinj : Function.Injective node) (b : ℕ) {U 
   rw [SubmoduleSystem.Sub.productSubmodulesIdentity_2]
   congr 1
   funext v
-  exact comapSubmoduleIdentity_27 (hU v) (matrixEqZero_147 node b v) (matrixNeZero_89 node hinj b v)
+  exact comapIdentity_27 (hU v) (matrixEqZero_147 node b v) (matrixNeZero_89 node hinj b v)
 
 end IdealMvPolynomialBaseDenData
 
@@ -84,15 +84,15 @@ theorem matrixEqPull (hinj : Function.Injective node) (b : ℕ) {U : Fin k → F
   rw [Matrix.det_mul] at hD
   have hT : IsUnit (intMatrixCast ℚ (matrixInProof_55 node b)).det := isUnit_of_mul_isUnit_left hD
   have hP : IsUnit (intMatrixCast ℚ (PbImpl node b)).det := isUnit_of_mul_isUnit_right hD
-  have hV := IdealMvPolynomialBaseDenData.comapSubmoduleIdentity_93 (A := A) node hinj b hU
+  have hV := IdealMvPolynomialBaseDenData.comapIdentity_93 (A := A) node hinj b hU
   unfold pull
   constructor
-  · rw [SubmoduleSystem.Sub.comapSubmoduleIdentity (Matrix.mul_nonsing_inv _ hP) (Matrix.nonsing_inv_mul _ hP)]
+  · rw [SubmoduleSystem.Sub.comapIdentity (Matrix.mul_nonsing_inv _ hP) (Matrix.nonsing_inv_mul _ hP)]
     have hTe : intMatrixCast ℚ (matrixInProof_55 node b) =
         (intMatrixCast ℚ (matrixInProof_55 node b) * intMatrixCast ℚ (PbImpl node b)) * (intMatrixCast ℚ (PbImpl node b))⁻¹ := by
       rw [Matrix.mul_assoc, Matrix.mul_nonsing_inv _ hP, Matrix.mul_one]
     rw [hTe, ← SubmoduleSystem.Sub.comapEqV, hV]
-  · rw [SubmoduleSystem.Sub.comapSubmoduleEqSub, SubmoduleSystem.Sub.comapSubmoduleIdentity (Matrix.mul_nonsing_inv _ hT) (Matrix.nonsing_inv_mul _ hT),
+  · rw [SubmoduleSystem.Sub.comapEqSub, SubmoduleSystem.Sub.comapIdentity (Matrix.mul_nonsing_inv _ hT) (Matrix.nonsing_inv_mul _ hT),
       SubmoduleSystem.Sub.subEqTop_2, top_inf_eq]
 
 end TaylorMatrix

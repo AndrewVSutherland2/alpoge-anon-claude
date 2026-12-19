@@ -55,8 +55,8 @@ theorem integrableOnGtRexp_3 {f : ℝ → ℝ} {F : ℂ → ℂ} {σ₀ σ₁ σ
   set σs := sInf S with sInfInProof_3
   have sizedInProof_31 : σ ≤ σs := le_csInf hNeInProof (fun τ hτ => (hbelow τ hτ).le)
   have hgt : ∀ τ : ℝ, σs < τ → τ ∈ S := fun τ hτ => by
-    obtain ⟨τ', hSiegelIdentity_2, hτ'⟩ := exists_lt_of_csInf_lt hNeInProof hτ
-    exact integrableOnGtRexp_6 hτ'.le hSiegelIdentity_2
+    obtain ⟨τ', argumentInProof_355, hτ'⟩ := exists_lt_of_csInf_lt hNeInProof hτ
+    exact integrableOnGtRexp_6 hτ'.le argumentInProof_355
   have hByIdentity_724 : σs ≤ σ₁ := by
     by_contra h
     have hmem : (σ₁ + σs) / 2 ∈ S := hint _ (by linarith)

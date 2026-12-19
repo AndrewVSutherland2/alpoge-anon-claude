@@ -9,7 +9,7 @@ import P.ClassFieldTheory.LSeriesContinuation.IntegrableEqFinrank
 import P.ClassFieldTheory.LSeriesContinuation.PolyIdentity
 import P.ClassFieldTheory.IdealLSeries.LSeriesLeOne
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace LSeriesContinuation
 
@@ -35,7 +35,7 @@ private theorem torsionEqA (b a : K)
 
 private theorem summableGtIdeal (σ : ℝ) (hσ : 1 < σ) :
     Summable (fun I : Ideal (𝓞 K) ↦ (Ideal.absNorm I : ℝ) ^ (-σ)) := by
-  have h := DeductionImpl.InfinitePlaceIsDedekindDomainTheory.lSeriesSummableIdentity (K := K) (s := (σ : ℂ)) (by simpa using hσ)
+  have h := ClassFieldTheory.DedekindZetaLogDeriv.lSeriesSummableIdentity (K := K) (s := (σ : ℂ)) (by simpa using hσ)
   have hr : Summable (fun n : ℕ ↦
       (Nat.card {I : Ideal (𝓞 K) // Ideal.absNorm I = n} : ℝ) * (n : ℝ) ^ (-σ)) := by
     refine h.norm.congr fun n ↦ ?_
@@ -115,4 +115,4 @@ theorem summableMemMixedEmbedding (S : FractionalIdeal (𝓞 K)⁰ K) (hS : S �
 
 end LSeriesContinuation
 
-end DeductionImpl
+end ClassFieldTheory

@@ -14,7 +14,7 @@ open PureShimura.GradedRingModels.subgroupInProof hiding X ext
 variable {T : subgroupInProof} {m : T.AlgebraicNumbersMatrixIntermediate} {R : ℕ} {ι : Type} {b : ι → T.R}
 set_option synthInstance.maxSize 9999 in
 set_option synthInstance.maxHeartbeats 400000 in
-theorem valuationIdentity_8 {κ : Type} [Fintype κ] (B : ContainsSpecialLinearImpl R) (n : Fintype.card κ ≤ R) {G : (κ → ℂ) → Prop} (g : ElimCardValuationSubringCondition R G) {P : ι → MvPolynomial κ ℂ}
+theorem valuationIdentity_8 {κ : Type} [Fintype κ] (B : IsLarge R) (n : Fintype.card κ ≤ R) {G : (κ → ℂ) → Prop} (g : ElimCardValuationSubringCondition R G) {P : ι → MvPolynomial κ ℂ}
     (p : ∀ I, matrixInProof_9 R (P I)) (s : Finset κ) : EqvAddSubmonoidCondition intermediateFieldInProof_21 (A 1 R) fun O (_ : Unit) => ¬ ∃ u, G u ∧ (∀ i, u i ∈ O.1 ∧ (i ∈ s → O.1.valuation (u i) = 1)) ∧
       ∀ I, ¬ O.1.valuation (eval u (P I)) = 1 := by
   classical
@@ -45,7 +45,7 @@ theorem valuationEqOne_215 [Fintype ι] (h : modelInProof_2 m R) (s : ∀ I, sub
   exact z I (ev x I ▸ t)
 set_option synthInstance.maxSize 9999 in
 set_option synthInstance.maxHeartbeats 400000 in
-theorem prodMulDistribMulDivMulLeft (B : ContainsSpecialLinearImpl R) {Y : Type} {U : Set Y} {r r' a a' : ℕ} {θ : Y → Fin r → ℂ} {θ' : Y → Fin r' → ℂ} {f : ι → Fin a → Fin r}
+theorem prodMulDistribMulDivMulLeft (B : IsLarge R) {Y : Type} {U : Set Y} {r r' a a' : ℕ} {θ : Y → Fin r → ℂ} {θ' : Y → Fin r' → ℂ} {f : ι → Fin a → Fin r}
     {f' : m.κ → Fin a' → Fin r'} {π : T.X → Y} (p : ∀ x, π x ∈ U) (injectiveIdentity : ∀ y ∈ U, ∃ x, ∀ u : ℂˣ, π (u • x) = y) (fx : ∀ I, b I ∈ T.aevalEqU m.Γ)
     (v : ∀ x, ∃ s ≠ 0, ∀ I, T.ev x (b I) = s * ∏ k, θ (π x) (f I k)) (v' : ∀ x, ∃ s ≠ 0, ∀ i, inlEqPow m x i = s * ∏ k, θ' (π x) (f' i k))
     (g : ElimCardValuationSubringCondition R (MatrixCardCondition U θ' θ)) (l : r ≤ R ∧ r' ≤ R ∧ a ≤ R ∧ a' ≤ R ∧ Fintype.card m.κ ≤ R) (ξ I J) :
@@ -79,14 +79,14 @@ theorem prodMulDistribMulDivMulLeft (B : ContainsSpecialLinearImpl R) {Y : Type}
     rw [← i, comp_aeval_apply, comp_aeval_apply]; exact congrArg (aeval · P) e
   rw [Set.mem_singleton_iff, e, e, k _ t n, w]
   exact (em _).elim (fun y => (z y).trans (div_eq_zero_iff.2 (.inr y)).symm) fun y => (eq_div_iff y).2 (z' y)
-theorem sq1Impl {n : ℕ} (B : ContainsSpecialLinearImpl R) : subalgebraInProof_3 R (1 : FlipCondition n ℚ) := fun i j => by
+theorem sq1Impl {n : ℕ} (B : IsLarge R) : subalgebraInProof_3 R (1 : FlipCondition n ℚ) := fun i j => by
   rw [Matrix.one_apply]; split_ifs
   exacts [Int.cast_one (R := ℚ) ▸ subringInProof_14 (by exact_mod_cast P.starIdentity B (k := 1)) (P.starIdentity B), subringCard (P.starIdentity B)]
 end PureShimuraBounds.M.AndMaxSizeTheory
 namespace PureShimura.AutomorphicModel.B
 open Matrix PureShimura.GradedRingModels PureShimura.GradedRingModels.subgroupInProof PureShimura.GradedRingModels.subgroupInProof.AlgebraicNumbersMatrixIntermediate MvPolynomial PureShimura.MBImpl PureShimuraBounds PureShimuraBounds.ValInvImpTheory
 open matrixInProof_3 (DenEqvCondition algebraicIndependentEqZero isAlgebraicIff idealEqFinrank valuationSubringInProof HasDerivAtCondition MvPolynomialIsHomogeneousCondition_4 Bd submoduleAddSubmonoid mvPolynomialInProof_3)
-theorem analyticAtSubring {F : ℕ → ℕ} (g : submoduleCompletion F) (fl : PureShimura.F.CanonicalHeightsImpl) (polynomialMvPolynomial : DimRangeCondition) (etaleLamSubringIdentity : ValuationRationalPointCondition) (b1Impl : AlgRationalPointCondition) (fr : RangeGenCondition) (ta : ForAllDataIsLocalRingCondition) {S : EvenAevalIdentityValuationData} (nm : ExplicitInequalitiesImpl F S) (detMatrix : M.MatrixMatrixCondition_3 F S)
+theorem analyticAtSubring {F : ℕ → ℕ} (g : submoduleCompletion F) (fl : PureShimura.F.MemCongruenceSubgroupIff) (polynomialMvPolynomial : DimRangeCondition) (etaleLamSubringIdentity : ValuationRationalPointCondition) (b1Impl : AlgRationalPointCondition) (fr : RangeGenCondition) (ta : ForAllDataIsLocalRingCondition) {S : EvenAevalIdentityValuationData} (nm : ExplicitInequalitiesImpl F S) (detMatrix : M.MatrixMatrixCondition_3 F S)
     (hk : M.SubsemiringDepMatrixCondition_3 F S) (sp : M.AlgSubfieldCondition F) (sr : M.FullCondition_2 F) (mvPolynomialMemP : M.CardAlgebraicIndependentCondition F) (unitsEqMul : M.CardGeneralPositionCondition F) : M.ElimMvPolynomialCondition (casesZero F) S := by
   rintro D _ M T o m R ⟨I, rfl⟩
   obtain ⟨B, -, ⟨p0, t0, analyticAtInProof⟩, ms, d, h⟩ := I.sz
@@ -104,16 +104,16 @@ theorem analyticAtSubring {F : ℕ → ℕ} (g : submoduleCompletion F) (fl : Pu
       exact mulVec_zero _))⟩, fun y k => by rwa [add_zero, show matrixInProof_4 1 *ᵥ y = y from adjoinIff y]⟩
   have valuationLtIsAlgebraic := (hk _ _ _ _ _ _ _ _ I₃).1 _ _ _ m' 1 1 I' (PureShimuraBounds.M.AndMaxSizeTheory.sq1Impl I'.sz.1.1) (by rw [map_one])
   have cm := (hk _ _ _ _ _ _ _ _ I).2
-  obtain ⟨⟨addBound, ⟨w, w1Impl, -, finsuppStrictBound, w2Impl, -, submoduleExpSym⟩, -⟩, i₃, i', s₃, s'⟩ := And.intro (nm.nm D 3 R B expLeNorm) (And.intro I₃.is (And.intro I'.is
+  obtain ⟨⟨addBound, ⟨w, w1Impl, -, argumentInProof_399, w2Impl, -, submoduleExpSym⟩, -⟩, i₃, i', s₃, s'⟩ := And.intro (nm.nm D 3 R B expLeNorm) (And.intro I₃.is (And.intro I'.is
     (And.intro I₃.sz.2.2.2.1 I'.sz.2.2.2.1)))
   clear I I₃ I' q
   generalize S.C D = C at *
   obtain ⟨A', l', natAbsInProof_2, al⟩ := (b1Impl T' D D o' 1 C m₃ ⟨d, h⟩ i₃).2.2.2.2 M p0 t0
   obtain ⟨_, _, c₃⟩ := valuationSubringGt_2 polynomialMvPolynomial h i₃
   obtain ⟨A₃, l₃⟩ := existsSubMembershipMat (D' := D) o 1 3
-  have := polynomialMvPolynomial T D D o 1 C M m 3 w ⟨d, h⟩ p0 t0 is three_pos dvd_rfl ⟨finsuppStrictBound, fun j f => ⟨submoduleExpSym j f, fun ⟨P, a, b⟩ =>
+  have := polynomialMvPolynomial T D D o 1 C M m 3 w ⟨d, h⟩ p0 t0 is three_pos dvd_rfl ⟨argumentInProof_399, fun j f => ⟨submoduleExpSym j f, fun ⟨P, a, b⟩ =>
     AutomorphicForms.IntermediateFieldAdjoinCondition.subringInProof_61 fl (GaloisActionOnPoints.K.subringGtMvPolynomial w2Impl a) b⟩⟩ A₃ l₃
-  obtain ⟨w, rfl⟩ := Nat.exists_eq_add_one.2 finsuppStrictBound
+  obtain ⟨w, rfl⟩ := Nat.exists_eq_add_one.2 argumentInProof_399
   obtain ⟨a, singleIdentity⟩ := Nat.exists_eq_add_one.2 T.kpos
   have a1 := (singleIdentity.ge.trans ms.1.2.2.2.2.1).trans (g.auxTerm R)
   rw [singleIdentity] at this
@@ -123,7 +123,7 @@ theorem analyticAtSubring {F : ℕ → ℕ} (g : submoduleCompletion F) (fl : Pu
   have fx := fun I γ k => (q I).2.1 γ ((l₃ γ).2 (((is.subMembership γ).1 k).imp fun _ => And.imp_left fun s => AdelicGaloisAction.subMembershipLePow t0 s))
   obtain ⟨ξ, mvPolynomialInProof_10⟩ := (mvPolynomialMemP T m R ms.1).2.1
   obtain ⟨r1, a', a2, f', v'⟩ := PureShimuraBounds.M.AndMaxSizeTheory.inrGt_3 is (ms.1.2.1.trans (g.auxTerm R))
-  have B' : ContainsSpecialLinearImpl (F R) := B.1.trans (g.auxTerm R)
+  have B' : IsLarge (F R) := B.1.trans (g.auxTerm R)
   obtain ⟨c, c0, smImpl⟩ := unitsEqMul T m _ (ms.1.up (powIdentity_2 (powIdentity_2 (g.auxTerm R)))) _ b₀ ξ _ (powIdentity_2 (powIdentity_2 w1Impl)) (powIdentity_2 (by simpa using finrankEqSubmodule (j := 0) B' addBound a1)) mvPolynomialInProof_10 (fun I => ⟨fx I, (q I).1,
     PureShimuraBounds.M.AndMaxSizeTheory.prodMulDistribMulDivMulLeft B' (f := id) (π := o.pr) stepMembershipMem (fun y k => ⟨o.sec y, fun u => ((o.im.2 _ _).2 ⟨u, rfl⟩).symm.trans (o.sc y k).1⟩) fx
       (fun x => by simp only [add_zero]; exact v₀ x) v' grImpl ⟨addBound, r1, a1, a2, ms.1.2.1.trans (g.auxTerm R)⟩ ξ I⟩)

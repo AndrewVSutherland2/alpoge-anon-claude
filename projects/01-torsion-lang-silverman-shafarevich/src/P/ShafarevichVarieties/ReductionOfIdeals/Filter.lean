@@ -14,7 +14,7 @@ theorem evalIdentity_80 {σ τ : Type} (z : σ → ℚ) (u : τ → MvPolynomial
     eval z (aeval u Q) = eval (fun j => eval z (u j)) Q := comp_aeval_apply u (aeval z) Q
 
 theorem aevalIdentity_16 (G : Set (Matrix ι ι ℚ)) (mul : ∀ a ∈ G, ∀ b ∈ G, a * b ∈ G) (S : Set ℚ) (inf : S.Infinite)
-    (dg : ∀ d : ι → ℚ, (∀ i, d i ∈ S) → diagonal d ∈ G) (fderivEqAdd : ∀ i j, i ≠ j → ∀ c ∈ S, transvection i j c ∈ G) (g : Matrix ι ι ℚ) :
+    (dg : ∀ d : ι → ℚ, (∀ i, d i ∈ S) → diagonal d ∈ G) (argumentInProof_470 : ∀ i j, i ≠ j → ∀ c ∈ S, transvection i j c ∈ G) (g : Matrix ι ι ℚ) :
     ∀ f, filterInProof f → (∀ a ∈ G, f a = 0) → f g = 0 := by
   have par : ∀ (σ : Type) (M : Matrix ι ι (MvPolynomial σ ℚ)), (∀ x : σ → ℚ, (∀ i, x i ∈ S) → M.map (eval x) ∈ G) →
       ∀ x f, filterInProof f → (∀ a ∈ G, f a = 0) → f (M.map (eval x)) = 0 := fun σ M h x f ⟨P, e⟩ v => by
@@ -31,7 +31,7 @@ theorem aevalIdentity_16 (G : Set (Matrix ι ι ℚ)) (mul : ∀ a ∈ G, ∀ b 
   · have e : ∀ x : Unit → ℚ, (transvection t.i t.j (X ())).map (eval x) = transvection t.i t.j (x ()) := fun x => by
       ext u v
       simp [transvection, one_apply, single_apply, apply_ite (eval x)]
-    have := par Unit _ (fun x m => (e x).symm ▸ fderivEqAdd _ _ t.hij _ (m ())) fun _ => t.c
+    have := par Unit _ (fun x m => (e x).symm ▸ argumentInProof_470 _ _ t.hij _ (m ())) fun _ => t.c
     rwa [e] at this
   · simpa using ha _ (sub f p 1 b) fun x m => by
       simpa using hb _ (sub f p x 1) fun y k => by simpa using v _ (mul x m y k)

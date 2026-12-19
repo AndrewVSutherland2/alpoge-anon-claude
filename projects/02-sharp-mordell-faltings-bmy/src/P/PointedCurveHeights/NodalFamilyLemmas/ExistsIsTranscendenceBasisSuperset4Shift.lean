@@ -75,7 +75,7 @@ theorem castSuccEqLast (E : Type) [Field E] (k : Subfield E) {ι : Type} (x : ι
 
 end existsIsTranscendenceBasisSuperset_4
 
-theorem existsIsTranscendenceBasisSuperset_4 : AvoidsCentersLangConditionCondition := by
+theorem existsIsTranscendenceBasisSuperset_4 : InfinitelyManyConjugatesOfTranscendental := by
   intro _ E _ _ k α hα
   classical
   obtain ⟨s, hsub, hs⟩ := exists_isTranscendenceBasis_superset (R := k) (s := ({α} : Set E))

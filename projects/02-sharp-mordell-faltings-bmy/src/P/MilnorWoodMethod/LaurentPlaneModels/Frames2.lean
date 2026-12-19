@@ -7,13 +7,13 @@ open Set Filter Topology Metric Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PointedCurveAlgebra
-open GenusImpl
+open PointedCurveNormalForms
 
 theorem framesInProof_4 : TowerConditionTowerCondition := by
-  intro cl existsCastSubmatrix fl dl ratFuncEqTop fa g k d C a u β φ f hk hg ⟨r, hr, hd, hvImpl⟩ hφ hf
+  intro cl argumentInProof_466 fl dl ratFuncEqTop fa g k d C a u β φ f hk hg ⟨r, hr, hd, hvImpl⟩ hφ hf
   have h₀ : (0 : ℂ) ∈ ball 0 r := mem_ball_self hr
   have hp := (hvImpl 0 h₀).2.2 φ f hφ hf
-  have hA := existsCastSubmatrix.1 g _ (hvImpl 0 h₀).2.1
+  have hA := argumentInProof_466.1 g _ (hvImpl 0 h₀).2.1
   obtain ⟨⟨h, hh⟩, -, -, hSLeUniv⟩ := fl _ g k φ f hA hk hp.1 hp.2.1
   obtain ⟨χ, E, P, H, han, memSpanPair, hH⟩ :=
     separableEqEval cl ratFuncEqTop fa d h₀ hd (fun s hs => ⟨(hvImpl s hs).1, (hvImpl s hs).2.1⟩) hk hg a h
@@ -33,7 +33,7 @@ theorem framesInProof_4 : TowerConditionTowerCondition := by
     let h' : Fin k → (C s).ring := fun i => ⟨H s i, (hH s hs).1 i⟩
     have hp' := hplImpl φ' f' rfl rfl
     have key := (hH s hs).2 φ' f' h' (u s) rfl rfl (fun _ => rfl) hp'
-    obtain ⟨⟨b', hb'⟩, -, -, hCountSizeIdentity⟩ := fl _ g k φ' f' (existsCastSubmatrix.1 g _ hC) hk hp'.1 hp'.2.1
+    obtain ⟨⟨b', hb'⟩, -, -, hCountSizeIdentity⟩ := fl _ g k φ' f' (argumentInProof_466.1 g _ hC) hk hp'.1 hp'.2.1
     have hbij := (hCountSizeIdentity d (u s) hp'.2.2.1).2
     have hx : ∀ T, ((u s).F T).Separable → ∀ x ∈ pts φ' T, ∀ i,
         (∑ j, P i j (s, T) * x f' ^ (j : ℕ)) / E (s, T) = x (h' i) := fun T hT x hx i => by

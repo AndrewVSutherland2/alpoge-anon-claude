@@ -63,7 +63,7 @@ theorem powBoundInProof_1306 (hN : Λ.N ≠ 0)
   have hN1 : (1 : ℝ) ≤ Λ.N := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr hN
   let f : Fin 4 → ℝ := fun k => if (k : ℕ) < 2 then ‖v k‖ ^ 2 else (Λ.N : ℝ) * ‖v k‖ ^ 2
   obtain ⟨j, -, hj⟩ := Finset.exists_max_image Finset.univ f ⟨0, Finset.mem_univ 0⟩
-  have rEqZero : ∀ k, f k = 0 → v k = 0 := by
+  have argumentInProof_438 : ∀ k, f k = 0 → v k = 0 := by
     intro k hk
     simp only [f] at hk
     split_ifs at hk
@@ -79,7 +79,7 @@ theorem powBoundInProof_1306 (hN : Λ.N ≠ 0)
     intro hvj
     apply hv0Impl
     funext k
-    apply rEqZero
+    apply argumentInProof_438
     have h1 := hj k (Finset.mem_univ k)
     have h2 : f j = 0 := by simp [f, hvj]
     linarith [hDerivIdentity_2 k]

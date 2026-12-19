@@ -217,9 +217,9 @@ private theorem affineIdentity_11 {W : WeierstrassCurve ℂ} (h₁ : W.a₁ = 0)
       rw [hk'] at h
       exact h
   refine ⟨?_, fun k hk hkp ↦ (hallImpl k hk hkp).2⟩
-  obtain ⟨hAlgebraMapNeZero, hLogLeLx⟩ := hallImpl (p - 1) (by omega) (by omega)
+  obtain ⟨argumentInProof_405, hLogLeLx⟩ := hallImpl (p - 1) (by omega) (by omega)
   have hxr : ((p - 1) • S).xRep = S.xRep :=
-    xRepIdentity_7 hAlgebraMapNeZero hS0 (by rw [hLogLeLx, hlast, hSLeStep])
+    xRepIdentity_7 argumentInProof_405 hS0 (by rw [hLogLeLx, hlast, hSLeStep])
   have hsplit : (p - 1) • S = (p - 2) • S + S := by
     rw [← succ_nsmul]
     congr 1

@@ -21,10 +21,10 @@ namespace ValuationCondition_4
 variable {R : DepSubmoduleDisjointSpanDepData K dep τ} {q : Nat.Primes} {m : ℕ}
 
 theorem fieldIdentity_15 (h : K.AddBoundPowBoundLevelLamLevelData) (hs : DepCardDepData K dep τ) (hg : ValuationCondition_4 R q m)
-    (ω : ι → ℝ≥0) (hω : ∀ l, ω l = τ l ∨ ω l = 0) (hc : R.ScalarColumnImageLevelCondition q ω) :
+    (ω : ι → ℝ≥0) (hω : ∀ l, ω l = τ l ∨ ω l = 0) (hc : R.LocalBoxSumDefectLevelCondition q ω) :
     LevelConditionDepCondition K q (R.iffLinearIndependentSubmodule q m) R.fieldIdentity ω (R.depInProof_68 q m ω) := by
   intro x hx
-  have evalEqZero_3 := (LevelLevelData.levelInProof_3 h (Z' := R.fieldIdentity) 1 R.depFilter (fun α => (depBound_10 h _).2)
+  have argumentInProof_464 := (LevelLevelData.levelInProof_3 h (Z' := R.fieldIdentity) 1 R.depFilter (fun α => (depBound_10 h _).2)
     (cardBound_13 h hs).2.2).2.1
   have hOneDistinct_2 : ∀ β : FamElimInrDepNilData dep, (0 : ℝ≥0) ≤ 1 ∧ ω (G.FamElimInrDepNilData.submatrixIdentity β) ≤ 1 := fun β =>
     ⟨zero_le_one, by rcases hω (G.FamElimInrDepNilData.submatrixIdentity β) with e | e <;> simp [e, hs.hOneBound_13]⟩
@@ -37,8 +37,8 @@ theorem fieldIdentity_15 (h : K.AddBoundPowBoundLevelLamLevelData) (hs : DepCard
   have valuePosOneNeZero : K.Q ^ 10 + K.Q ^ 10 ≤ K.Q ^ 59 := by
     have := h.powBoundInProof_56 (show 10 < 59 by norm_num)
     omega
-  have hSingleIdentity_5 := ((R.depMatrix ω).distLevel h evalEqZero_3 (hx.valuationLeSize h (K.Q ^ 13)) (by norm_num) le_rfl hPowEqBy_395).1
-  have hxx := (hx.distLevel h evalEqZero_3 hx le_rfl le_rfl valuePosOneNeZero).2.2.1
+  have hSingleIdentity_5 := ((R.depMatrix ω).distLevel h argumentInProof_464 (hx.valuationLeSize h (K.Q ^ 13)) (by norm_num) le_rfl hPowEqBy_395).1
+  have hxx := (hx.distLevel h argumentInProof_464 hx le_rfl le_rfl valuePosOneNeZero).2.2.1
   have hCutEqMin := levelLeLevelLam_3 h hs ω hω
   have hwt := (depLeLam h hs 1 0 _ hOneDistinct_2).1
   simp only [Nat.cast_one, one_smul, one_mul] at hwt
@@ -55,7 +55,7 @@ theorem fieldIdentity_15 (h : K.AddBoundPowBoundLevelLamLevelData) (hs : DepCard
     rw [Nat.cast_pow]; exact h.logFinrankIdentity rfl
   have e11 : K.levelInProof_2 * ((K.Q : ℝ) ^ 2 * K.levelLam) = K.logFinrank_3 11 * K.J := by
     simp only [LevelLevelData.levelInProof_2, LevelLevelData.logFinrankEqLevelLam]; field_simp
-  have subNeZero : 100 * K.logFinrank_3 11 ≤ K.logFinrank_3 10 := h.logFinrankBound (by norm_num)
+  have argumentInProof_440 : 100 * K.logFinrank_3 11 ≤ K.logFinrank_3 10 := h.logFinrankBound (by norm_num)
   have hValuePosIdentity := h.logFinrankPos 11
   have ha : radius x.shiftByNegFirstMoment ≤ K.Q * K.levelLam := by
     linarith [(abs_le.1 hxx).2, erImpl 50, pow_one (K.Q : ℝ) ▸ hQl one_pos]
@@ -69,7 +69,7 @@ theorem fieldIdentity_15 (h : K.AddBoundPowBoundLevelLamLevelData) (hs : DepCard
     rw [RadialMetricAction.valuationIdentity_3, NNReal.coe_natCast] at h₁
     push_cast at h₁ hδ
     linarith
-  have differentiableOnEqExp : 0 < Real.log (q : ℕ) := Real.log_pos (by exact_mod_cast q.2.one_lt)
+  have argumentInProof_397 : 0 < Real.log (q : ℕ) := Real.log_pos (by exact_mod_cast q.2.one_lt)
   have hm1 : (1 : ℝ) ≤ m := by exact_mod_cast hg.pos
   have hu0 : 0 ≤ (m : ℝ) * Real.log (q : ℕ) := by positivity
   have hIntegrableIdentity : (m : ℝ) * Real.log (q : ℕ) ≤ K.levelInProof_2 :=
@@ -87,7 +87,7 @@ theorem fieldIdentity_15 (h : K.AddBoundPowBoundLevelLamLevelData) (hs : DepCard
         NNReal.coe_natCast]
     calc Real.log (q : ℕ) * dist (R.depInProof_68 q m ω) (R.iffLinearIndependentSubmodule q m)
         ≤ m * Real.log (q : ℕ) * radius (R.Θ ω).shiftByNegFirstMoment := by
-          rw [mul_comm (m : ℝ), mul_assoc]; exact mul_le_mul_of_nonneg_left hd differentiableOnEqExp.le
+          rw [mul_comm (m : ℝ), mul_assoc]; exact mul_le_mul_of_nonneg_left hd argumentInProof_397.le
       _ ≤ K.levelInProof_2 * ((K.Q : ℝ) ^ 13 * radius x.shiftByNegFirstMoment + (K.Q : ℝ) ^ 2 * K.levelLam) :=
           mul_le_mul hIntegrableIdentity ht (valueNonneg _) hL.le
       _ = K.J * radius x.shiftByNegFirstMoment + K.logFinrank_3 11 * K.J := by rw [mul_add, e11, ← fieldRangeInProof_3]; ring
@@ -103,7 +103,7 @@ theorem fieldIdentity_15 (h : K.AddBoundPowBoundLevelLamLevelData) (hs : DepCard
         R.inlDep.1.1
       (R.depMatrix ω).1.1 R.inlDep.1.2.1 (R.depMatrix ω).1.2.1 (h.oneLePow_3 24)
     push_cast at g2
-    have hcol : A.scalarColumnImage q (((K.Q ^ 24 : ℕ) : ℝ≥0) • R.y₀) (R.Θ ω) ≤ (1 / (K.Q : ℝ) ^ 30) ^ 2 := by
+    have hcol : A.localBoxSumDefect q (((K.Q ^ 24 : ℕ) : ℝ≥0) • R.y₀) (R.Θ ω) ≤ (1 / (K.Q : ℝ) ^ 30) ^ 2 := by
       refine hc.trans (h.trace.2.trans_eq ?_)
       rw [div_pow, one_pow, ← pow_mul]
     push_cast at hcol
@@ -132,7 +132,7 @@ theorem fieldIdentity_15 (h : K.AddBoundPowBoundLevelLamLevelData) (hs : DepCard
         Real.log (q : ℕ) * (radius v.shiftByNegFirstMoment * √(2 * PrimesStepTheory.matrixSupportMonomial q ((m : ℝ≥0) • R.Θ ω) ((m : ℝ≥0)
             • R.y₀))) ≤
           3 * (radius v.shiftByNegFirstMoment * (K.logFinrank_3 11 * K.J)) := by
-      have h₁ := mul_le_mul_of_nonneg_left hsq (mul_nonneg differentiableOnEqExp.le hvImpl)
+      have h₁ := mul_le_mul_of_nonneg_left hsq (mul_nonneg argumentInProof_397.le hvImpl)
       have h₂ := mul_le_mul_of_nonneg_left (mul_le_mul hIntegrableIdentity hb (by positivity) hL.le) hvImpl
       rw [← e11]
       linarith
@@ -159,8 +159,8 @@ theorem fieldIdentity_15 (h : K.AddBoundPowBoundLevelLamLevelData) (hs : DepCard
               (abs_nonneg _) (by positivity)
         _ = radius v.shiftByNegFirstMoment * (K.J / (K.Q : ℝ) ^ 47 * (K.Q * K.levelLam)) := by ring
         _ ≤ _ := mul_le_mul_of_nonneg_left hε hvImpl
-    have hMulLeMulOfNonnegLeftIdentity_6 := mul_le_mul_of_nonneg_left subNeZero (mul_nonneg hvImpl hJImpl.le)
-    have subalgebraCoreCondition := mul_le_mul_of_nonneg_left g1 differentiableOnEqExp.le
+    have hMulLeMulOfNonnegLeftIdentity_6 := mul_le_mul_of_nonneg_left argumentInProof_440 (mul_nonneg hvImpl hJImpl.le)
+    have subalgebraCoreCondition := mul_le_mul_of_nonneg_left g1 argumentInProof_397.le
     have hMulNonnegIdentity_12 := mul_nonneg hvImpl (mul_pos hValuePosIdentity hJImpl).le
     push_cast at hMulLeMulOfNonnegLeftIdentity_49 hdist
     linarith

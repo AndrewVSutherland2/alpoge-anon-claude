@@ -1,5 +1,5 @@
 import P.TranscendenceValuations.NumberFieldDescent.UncurryAck
-import P.TranscendenceValuations.NumberFieldDescent.RelativeInequalityAt
+import P.TranscendenceValuations.NumberFieldDescent.MemRationalImage
 import P.TranscendenceValuations.DescentWindows.SMemEval
 import P.TranscendenceValuations.DescentWindows.DisjSumEquivMapOfInjective
 import P.TranscendenceValuations.DescentWindows.HcAnd
@@ -18,11 +18,11 @@ theorem evalIdentity_22 (k : ℕ) : 2 ^ k ≤ T 1 k := Nat.pow_le_pow_right two_
 attribute [local irreducible] EffectiveElimination.iteratedTower
 
 theorem pullIdentity : CharZeroIsAlgClosedCondition_3 := fun ι K F _ _ _ _ _ _ g β b P t ⟨τ, κ, _, _, Y, c, toNNRealInProof_4, h⟩ => by
-  obtain ⟨μ, R, -, n, r, k⟩ := EffectiveElimination.uNeFinrank ι τ κ F g g Y b c toNNRealInProof_4
+  obtain ⟨μ, R, -, n, r, k⟩ := EffectiveElimination.boundedElimination ι τ κ F g g Y b c toNNRealInProof_4
   have x : ∀ {j}, Le j (T 0 g) g := .subInProof_2 (xBound_2 0 g)
   have l : arithmeticInProof_13 g g ≤ T 8 g := by
     unfold arithmeticInProof_13
-    exact cMFieldProperties 8 0 (.pow (.add (.add x x) .ackBound) (.mul .ackBound (.pow (.add x .ackBound) .ackBound)))
+    exact le_T_of_tower_bound 8 0 (.pow (.add (.add x x) .of_le_65536) (.mul .of_le_65536 (.pow (.add x .of_le_65536) .of_le_65536)))
   rw [h, h]
   exact k K β (fun o => n (t.1 μ o)) fun q m => t.2 q (boundedDegree_10 (r q m).1 l) (r q m).2
 
@@ -49,20 +49,20 @@ theorem mvPolynomialEqT : CardAlgOfSizeCondition := by
   intro ι _ b S k G hk hG a e
   classical
   have traceEqMul_2 := xBound_2 2 k
-  have traceEnd : 65536 ≤ T 2 k := containsSpecialLinear 2 k
-  choose ρ hSpanLeGrpOver r d using fun i => LtRootMultiplicityIffIsRootIterateTheory.hcAnd NumberFieldFinrankCarrier S _ (b i) k (fun h => e (exceptionalInProof_2 h (cardLeMinpoly 10))) (a i)
+  have traceEnd : 65536 ≤ T 2 k := isLarge_T 2 k
+  choose ρ hSpanLeGrpOver r d using fun i => LtRootMultiplicityIffIsRootIterateTheory.hcAnd NumberFieldFinrankCarrier S _ (b i) k (fun h => e (exceptionalInProof_2 h (le_T_of_le 10))) (a i)
   obtain ⟨K, _, _, x, z, lc, v, s, i⟩ : ∃ (K : Type) (_ : Field K) (_ : CharZero K) (x : ι → K) (z : PointImpl K NumberFieldFinrankCarrier), SubmonoidEtaleCoordinatesIsOpenData z ∧
       (∀ i, x i ∈ z.A ∧ z.val (x i) = b i) ∧ (∀ i ∉ S, aeval (fun o : Option S => o.elim (x i) fun t : S => x t) (ρ i) = 0) ∧
       AlgebraicIndependent ℚ fun t : S => x t := by
     obtain ⟨K, _, c, x, z, lc, v, s, i⟩ := Z.lift (π := Empty) (Sum.elim b Empty.elim) ρ r d
     exact ⟨K, _, c, x ∘ .inl, z, lc, fun i => v (.inl i), s, i.comp Sum.inl Sum.inl_injective⟩
   have A : ∀ i, AlgOfSize (T 2 k) (fun t : S => x t) (x i) := fun i => if m : i ∈ S then exceptionalInProof_2 (algOfSize_11 (fun t : S => x t) ⟨i, m⟩) (by omega) else
-    ⟨ρ i, fun o => d i (by simp [o]), boundedDegree_10 (hSpanLeGrpOver i) (cMFieldProperties 1 1 (Le.mul (j := 0) (.subInProof_2 (evalIdentity_22 k)) (.subInProof_2 (xBound_2 1 k)))), s i m⟩
+    ⟨ρ i, fun o => d i (by simp [o]), boundedDegree_10 (hSpanLeGrpOver i) (le_T_of_tower_bound 1 1 (Le.mul (j := 0) (.subInProof_2 (evalIdentity_22 k)) (.subInProof_2 (xBound_2 1 k)))), s i m⟩
   have c : card S + card ι ≤ T 2 k := by
     have : card S ≤ card ι := Fintype.card_le_of_injective _ Subtype.val_injective
     omega
   have ty : ∀ R, Arithmetic.V.EffectiveForm.Bounded G R → aeval b R = 0 → aeval x R = 0 := fun R hAckBound h => by_contra fun n => n (nz (evalIdentity_38 v R).1
-    (aMembership_2 lc v (ε := Subtype.val) ⟨i, c.trans hG, fun i => exceptionalInProof_2 (A i) hG⟩ (fun h => e (exceptionalInProof_2 h (unfoldContainsSpecialLinearLe (by omega) le_rfl)))
+    (aMembership_2 lc v (ε := Subtype.val) ⟨i, c.trans hG, fun i => exceptionalInProof_2 (A i) hG⟩ (fun h => e (exceptionalInProof_2 h (T_mono (by omega) le_rfl)))
       ⟨1, R, b1Impl, hAckBound, n, by rw [map_one, mul_inv_cancel₀ n]⟩) ((evalIdentity_38 v R).2.trans h))
   obtain ⟨Ω, _, φ, β, rfl, top⟩ := intermediateFieldGt x
   have := φ.charZero

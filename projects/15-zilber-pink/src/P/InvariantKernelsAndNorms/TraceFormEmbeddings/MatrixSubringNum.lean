@@ -29,10 +29,10 @@ theorem matrixSubring_24 (num : MvPolynomialTopCondition_10) (cenImpl : MvPolyno
   obtain ⟨-, S, e, sz⟩ := cenImpl D X l s₁ b.2.2.2.2.1
   obtain ⟨q, q0, q1Impl, hq⟩ := existsSubringMemBot b.1
   refine ⟨m, fun a a0 => ?_⟩
-  obtain ⟨ω, w, i, h⟩ : ∃ ω ∈ S, ∃ i, zeroLocusGt a ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ SubgroupZModCondition.isAlgebraicIff ω *ᵥ ι *ᵥ zeroLocusGt (Pi.single i 1) ≠ 0 := by
+  obtain ⟨ω, w, i, h⟩ : ∃ ω ∈ S, ∃ i, zeroLocusGt a ⬝ᵥ killingMatrix D.L ℚ *ᵥ SubgroupZModCondition.isAlgebraicIff ω *ᵥ ι *ᵥ zeroLocusGt (Pi.single i 1) ≠ 0 := by
     by_contra! z
-    have : ∀ v, (zeroLocusGt a ᵥ* isKillingDistinct D.L ℚ) ⬝ᵥ v = 0 := gen b (P := LinearMap.ker (dotProductBilin ℚ ℚ (zeroLocusGt a ᵥ* isKillingDistinct D.L ℚ))) fun ω w x => by
-      change (zeroLocusGt a ᵥ* isKillingDistinct D.L ℚ) ⬝ᵥ _ = 0
+    have : ∀ v, (zeroLocusGt a ᵥ* killingMatrix D.L ℚ) ⬝ᵥ v = 0 := gen b (P := LinearMap.ker (dotProductBilin ℚ ℚ (zeroLocusGt a ᵥ* killingMatrix D.L ℚ))) fun ω w x => by
+      change (zeroLocusGt a ᵥ* killingMatrix D.L ℚ) ⬝ᵥ _ = 0
       replace w := e.ge w
       induction w using Submodule.span_induction with
       | mem ω w =>
@@ -47,12 +47,12 @@ theorem matrixSubring_24 (num : MvPolynomialTopCondition_10) (cenImpl : MvPolyno
     have := eq_zero_of_vecMul_eq_zero (detNeZero D.mem) (dotProduct_eq_zero _ this)
     exact a0 (funext fun i => Int.cast_eq_zero.1 (congrFun this i))
   obtain ⟨v, hvImpl⟩ := hq (Pi.single i 1)
-  have z : a ⬝ᵥ isKillingDistinct D.L ℤ *ᵥ ω *ᵥ v ≠ 0 := fun z => mul_ne_zero (Nat.cast_ne_zero.2 q0.ne' : (q : ℚ) ≠ 0) h (by
+  have z : a ⬝ᵥ killingMatrix D.L ℤ *ᵥ ω *ᵥ v ≠ 0 := fun z => mul_ne_zero (Nat.cast_ne_zero.2 q0.ne' : (q : ℚ) ≠ 0) h (by
     rw [← smul_eq_mul, ← dotProduct_smul, ← mulVec_smul, ← mulVec_smul, ← hvImpl]
     simpa [zeroLocusGt, SubgroupZModCondition.isAlgebraicIff, matrixInProof_58, mulVec, dotProduct] using congrArg (Int.cast : ℤ → ℚ) z)
   have k1Impl := ((num D l _ m _ m).2.2.2.2.2.2.2 (isAdicCompleteIdeal (zeroLocusGt a)) (ω.map Int.cast *ᵥ isAdicCompleteIdeal (zeroLocusGt v))).2
-  rw [show isAdicCompleteIdeal (zeroLocusGt a) ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ ω.map Int.cast *ᵥ isAdicCompleteIdeal (zeroLocusGt v) = (a ⬝ᵥ isKillingDistinct D.L ℤ *ᵥ ω *ᵥ v : ℤ) by
-    simp [isAdicCompleteIdeal, zeroLocusGt, isKillingDistinct, mulVec, dotProduct]] at k1Impl
+  rw [show isAdicCompleteIdeal (zeroLocusGt a) ⬝ᵥ killingMatrix D.L ℝ *ᵥ ω.map Int.cast *ᵥ isAdicCompleteIdeal (zeroLocusGt v) = (a ⬝ᵥ killingMatrix D.L ℤ *ᵥ ω *ᵥ v : ℤ) by
+    simp [isAdicCompleteIdeal, zeroLocusGt, killingMatrix, mulVec, dotProduct]] at k1Impl
   have k2Impl : instValuationSubringMax D (aevalIff_2 ι y) (isAdicCompleteIdeal (zeroLocusGt v)) ≤ (X + 2) ^ 2 * (X + 2) ^ (n * K) := by
     have t := matrixEqMul_21 s₀ s₁ b y (isAdicCompleteIdeal (zeroLocusGt (Pi.single i 1)))
     have n0 : (1 : ℝ) ≤ D₀.n := Nat.one_le_cast.2 (valuationIdentity_7 s₀)
@@ -69,10 +69,10 @@ theorem matrixSubringNum (num : MvPolynomialTopCondition_10) (cenImpl : MvPolyno
   intro D₀ y₀ t₀ C n
   have s₀ := C.existsMvPolynomialIdeal.1
   obtain ⟨c₁, h1⟩ := matrixSubring_24 num cenImpl s₀ C.existsMvPolynomialIdeal.2.2.2 n
-  choose c hRelativeInequalityAtIdentity hc using fun i => (matrixEqPow_8 s₀ (C.inv i).2.2.1).ex
+  choose c argumentInProof_314 hc using fun i => (matrixEqPow_8 s₀ (C.inv i).2.2.1).ex
   obtain ⟨c₂, l₂⟩ : PureShimuraBounds.SizeBounds.matrixInProof_7 (PureShimuraBounds.SizeBounds.ZcImpl D₀ y₀ t₀) (PureShimuraBounds.SizeBounds.mvPolynomialInProof_3 3) PureShimuraBounds.SizeBounds.subringInProof_5 fun c₂ : ℕ => ∀ i, c i ≤ c₂ := .intro (Finset.univ.sup c)
-    (b := ⟨fun R s => Finset.sup_le fun i _ => (hRelativeInequalityAtIdentity i).le R ⟨s.1.1, s.2.2 i⟩⟩) fun i => Finset.le_sup (Finset.mem_univ i)
-  clear hRelativeInequalityAtIdentity
+    (b := ⟨fun R s => Finset.sup_le fun i _ => (argumentInProof_314 i).le R ⟨s.1.1, s.2.2 i⟩⟩) fun i => Finset.le_sup (Finset.mem_univ i)
+  clear argumentInProof_314
   refine ⟨c₁ + c₂ + 3, (), trivial, fun D ι X t s₁ l b E => ?_⟩
   obtain ⟨r, e, s, p, e1, -, S, k⟩ := cardIdentity s₀ s₁ b
   have h := matrixIdentity_14 (α := ι) ⟨b.2.2.1, b.2.2.2.1⟩

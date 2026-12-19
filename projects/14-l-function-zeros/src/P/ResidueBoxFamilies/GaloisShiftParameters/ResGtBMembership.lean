@@ -31,7 +31,7 @@ theorem ofApplyLeOne (g : ℤ → ℕ) (h η : ℝ) (j : ℕ) (μ : ℝ) : Matri
   simp only [MatrixInProof.of_applyInProof, MatrixInProof.matrixInProof_42]
   split_ifs <;> simp
 
-theorem jLtExp {β₀ η h : ℝ} {n : ℕ} {g : ℤ → ℕ} (hg : ArtinLSeriesCondition_3 β₀ η n g) (hη : 0 < η) (hh : 0 < h)
+theorem jLtExp {β₀ η h : ℝ} {n : ℕ} {g : ℤ → ℕ} (hg : BoundedWindowProfile β₀ η n g) (hη : 0 < η) (hh : 0 < h)
     (k' : ℕ) {j : ℕ} {μ : ℝ} (hNeInProof : MatrixInProof.of_applyInProof (MatrixInProof.matrixInProof_42 fun k => g k - k') h η j μ ≠ 0) :
     j < n ∧ h < μ ∧ μ ≤ h * Real.exp β₀ := by
   simp only [MatrixInProof.of_applyInProof, MatrixInProof.matrixInProof_42] at hNeInProof
@@ -56,7 +56,7 @@ theorem jLtExp {β₀ η h : ℝ} {n : ℕ} {g : ℤ → ℕ} (hg : ArtinLSeries
     linarith
   have formHeightInProof_9 : 0 < μ / h := div_pos hμ hh
   have hLogLeLx : Real.log (μ / h) = x * η := by rw [hx]; field_simp
-  have hAlgebraMapNeZero : 0 < Real.log (μ / h) := by rw [hLogLeLx]; exact mul_pos hx0 hη
+  have argumentInProof_405 : 0 < Real.log (μ / h) := by rw [hLogLeLx]; exact mul_pos hx0 hη
   have hl1Impl : Real.log (μ / h) ≤ β₀ := by
     have := mul_le_mul_of_nonneg_right hx1 hη.le
     rw [hLogLeLx]
@@ -65,7 +65,7 @@ theorem jLtExp {β₀ η h : ℝ} {n : ℕ} {g : ℤ → ℕ} (hg : ArtinLSeries
   refine ⟨by omega, ?_, ?_⟩
   · have h1 : 1 < μ / h := by
       rw [← he, ← Real.exp_zero]
-      exact Real.exp_lt_exp.2 hAlgebraMapNeZero
+      exact Real.exp_lt_exp.2 argumentInProof_405
     exact (one_lt_div hh).1 h1
   · have h1 : μ / h ≤ Real.exp β₀ := by
       rw [← he]
@@ -73,8 +73,8 @@ theorem jLtExp {β₀ η h : ℝ} {n : ℕ} {g : ℤ → ℕ} (hg : ArtinLSeries
     rw [div_le_iff₀ hh] at h1
     linarith
 
-theorem matrixLog_3 {β₀ η : ℝ} {n m : ℕ} {g : ℤ → ℕ} (hg : ArtinLSeriesCondition_3 β₀ η n g) (hη : 0 < η) (hnm : n ≤ m)
-    (k' : ℕ) : (MatrixInProof.matrixInProof_42 fun k => g k - k').SubringLamCondition m 0 (artinLSeries_8 β₀ η) := by
+theorem matrixLog_3 {β₀ η : ℝ} {n m : ℕ} {g : ℤ → ℕ} (hg : BoundedWindowProfile β₀ η n g) (hη : 0 < η) (hnm : n ≤ m)
+    (k' : ℕ) : (MatrixInProof.matrixInProof_42 fun k => g k - k').SubringLamCondition m 0 (windowSteps β₀ η) := by
   refine ⟨fun k a b hab => ?_, fun j k => ?_, fun j k hj => ?_, fun j k hNeInProof => ?_⟩
   · simp only [MatrixInProof.matrixInProof_42]
     split_ifs <;> first | exact le_rfl | exact zero_le_one | (exfalso; omega)
@@ -87,7 +87,7 @@ theorem matrixLog_3 {β₀ η : ℝ} {n m : ℕ} {g : ℤ → ℕ} (hg : ArtinLS
     by_cases hj : j < g k - k'
     · obtain ⟨hk0Impl, hSubmoduleIdentity_15⟩ := hg.2 k (by omega)
       refine ⟨hk0Impl, ?_⟩
-      unfold artinLSeries_8
+      unfold windowSteps
       rw [Int.lt_ceil, lt_div_iff₀ hη]
       linarith
     · rw [if_neg hj] at hNeInProof
@@ -109,13 +109,13 @@ section TruncCarrier
 variable {N n M : ℕ} (f : Fin N → ℤ → ℕ) (h η : ℝ)
 
 theorem matrixOfApply_10 (r : ℕ) (β : Fin N × Fin n × Fin M) (i : Fin (r + 1)) (j : ℕ) (μ : ℝ) :
-    artinLSeries (n := n) f h η r β i j μ =
+    shiftedStepProfile (n := n) f h η r β i j μ =
       ((r - (i : ℕ) : ℕ) : ℝ≥0) * MatrixInProof.of_applyInProof (MatrixInProof.matrixInProof_42 fun k => f β.1 k - β.2.1) h η j μ +
         ∑ k' : Fin n, MatrixInProof.of_applyInProof (MatrixInProof.matrixInProof_42 fun k => f β.1 k - k') h η j μ := by
-  simp only [artinLSeries, artinLSeries_2, matrixOfApply, matrixOfApply_2, Finset.sum_apply]
+  simp only [shiftedStepProfile, affineProfile, matrixOfApply, matrixOfApply_2, Finset.sum_apply]
 
-theorem expMatrix_2 {β₀ : ℝ} (hw : ∀ t, ArtinLSeriesCondition_3 β₀ η n (f t)) (hη : 0 < η) (hh : 0 < h) (r : ℕ)
-    (β : Fin N × Fin n × Fin M) (i : Fin (r + 1)) {j : ℕ} {μ : ℝ} (hNeInProof : artinLSeries (n := n) f h η r β i j μ ≠ 0) :
+theorem expMatrix_2 {β₀ : ℝ} (hw : ∀ t, BoundedWindowProfile β₀ η n (f t)) (hη : 0 < η) (hh : 0 < h) (r : ℕ)
+    (β : Fin N × Fin n × Fin M) (i : Fin (r + 1)) {j : ℕ} {μ : ℝ} (hNeInProof : shiftedStepProfile (n := n) f h η r β i j μ ≠ 0) :
     j < n ∧ h < μ ∧ μ ≤ h * Real.exp β₀ := by
   by_contra hc
   have hz : ∀ k' : ℕ, MatrixInProof.of_applyInProof (MatrixInProof.matrixInProof_42 fun k => f β.1 k - k') h η j μ = 0 := fun k' => by
@@ -126,7 +126,7 @@ theorem expMatrix_2 {β₀ : ℝ} (hw : ∀ t, ArtinLSeriesCondition_3 β₀ η 
   simp only [hz, mul_zero, Finset.sum_const_zero, add_zero]
 
 theorem rangeInclusionMatrix (β : Fin N × Fin n × Fin M) (i : Fin (rangeInclusion n + 1)) (j : ℕ) (μ : ℝ) :
-    (artinLSeries (n := n) f h η (rangeInclusion n) β i j μ : ℝ) ≤ 51 * n := by
+    (shiftedStepProfile (n := n) f h η (rangeInclusion n) β i j μ : ℝ) ≤ 51 * n := by
   rw [matrixOfApply_10]
   have h1 := ofApplyLeOne (fun k => f β.1 k - β.2.1) h η j μ
   have h2 : ∑ k' : Fin n, MatrixInProof.of_applyInProof (MatrixInProof.matrixInProof_42 fun k => f β.1 k - k') h η j μ ≤ n := by
@@ -143,9 +143,9 @@ theorem rangeInclusionMatrix (β : Fin N × Fin n × Fin M) (i : Fin (rangeInclu
     exact h5
   exact_mod_cast key
 
-theorem measurableCondition_73 {β₀ : ℝ} {m : ℕ} (hw : ∀ t, ArtinLSeriesCondition_3 β₀ η n (f t)) (hη : 0 < η) (hnm : n ≤ m) (r : ℕ)
-    (β : Fin N × Fin n × Fin M) (i : Fin (r + 1)) : MeasurableCondition m (artinLSeries (n := n) f h η r β i) := by
-  have e : artinLSeries (n := n) f h η r β i = ((r - (i : ℕ) : ℕ) : ℝ≥0) • matrixOfApply f h η β + matrixOfApply_2 (n := n) f h η β.1 := by
+theorem measurableCondition_73 {β₀ : ℝ} {m : ℕ} (hw : ∀ t, BoundedWindowProfile β₀ η n (f t)) (hη : 0 < η) (hnm : n ≤ m) (r : ℕ)
+    (β : Fin N × Fin n × Fin M) (i : Fin (r + 1)) : MeasurableCondition m (shiftedStepProfile (n := n) f h η r β i) := by
+  have e : shiftedStepProfile (n := n) f h η r β i = ((r - (i : ℕ) : ℕ) : ℝ≥0) • matrixOfApply f h η β + matrixOfApply_2 (n := n) f h η β.1 := by
     funext j μ
     rfl
   rw [e]
@@ -243,7 +243,7 @@ end ArtinLSeries.GaloisConjugateShifts.OneLeCeilIffRestrictRestrictTheory
 
 namespace ArtinLSeries.GaloisConjugateShifts
 
-open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
+open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -253,12 +253,12 @@ theorem resGtBMembership (w : PairMemDomUpperData L) (sc : UltrafilterTendstoAtT
     (s : ZMod ((P : ℕ) ^ sc.n))
     (E : ((Fin N × Fin n × Fin M) × Fin (rangeInclusion n + 1)) × (L ≃ₐ[ℚ] L) → MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n))
     (hE : IsUniformLocal (fun o i => E i o)) :
-    radius (resInProof_7 w P sc.n (fun β i => bMembership N n M • artinLSeries (n := n) f h η (rangeInclusion n) β i) (fun _ => s) E) ^ 2 ≤
+    radius (resInProof_7 w P sc.n (fun β i => bMembership N n M • shiftedStepProfile (n := n) f h η (rangeInclusion n) β i) (fun _ => s) E) ^ 2 ≤
       2000 * Fintype.card (L ≃ₐ[ℚ] L) * (n : ℝ) ^ 4 := by
   obtain ⟨listHeightLog, hη, -, hnn, hwf, hβ, hh1Impl, hValueNeZero_24⟩ := hIcoInclusion
   have h7 := sc.ω.naturalInProof P hP
   set A : ((Fin N × Fin n × Fin M) × Fin (rangeInclusion n + 1)) × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0 :=
-    fun ν => bMembership N n M • artinLSeries (n := n) f h η (rangeInclusion n) ν.1.1 ν.1.2 with hA
+    fun ν => bMembership N n M • shiftedStepProfile (n := n) f h η (rangeInclusion n) ν.1.1 ν.1.2 with hA
   have hU : IsUniformLocal fun o (ν : ((Fin N × Fin n × Fin M) × Fin (rangeInclusion n + 1)) × (L ≃ₐ[ℚ] L)) =>
       ProjectiveLineCones.aevalIdentity_6 s (fun i => E ((ν.1.1, i), ν.2) o) ν.1.2 := by
     let Φ : ((((Fin N × Fin n × Fin M) × Fin (rangeInclusion n + 1)) × (L ≃ₐ[ℚ] L)) → ZMod ((P : ℕ) ^ sc.n)) ≃
@@ -280,7 +280,7 @@ theorem resGtBMembership (w : PairMemDomUpperData L) (sc : UltrafilterTendstoAtT
     (E := fun ν o => ProjectiveLineCones.aevalIdentity_6 s (fun i => E ((ν.1.1, i), ν.2) o) ν.1.2) (by convert hU)
   have hsupp : ∀ ν j μ, A ν j μ ≠ 0 → j < n ∧ h < μ ∧ μ ≤ h * Real.exp (max β₀ 0) := by
     intro ν j μ hNeInProof
-    have hne' : artinLSeries (n := n) f h η (rangeInclusion n) ν.1.1 ν.1.2 j μ ≠ 0 := by
+    have hne' : shiftedStepProfile (n := n) f h η (rangeInclusion n) ν.1.1 ν.1.2 j μ ≠ 0 := by
       intro h0
       apply hNeInProof
       simp [hA, h0]
@@ -303,7 +303,7 @@ theorem resGtBMembership (w : PairMemDomUpperData L) (sc : UltrafilterTendstoAtT
   have transvectionInProof_6 : ∀ ν, ZeroFreeHalfPlane.Cone.cardEqT (P : ℕ) sc.n (A ν) (A ν) ≤
       n * (((bMembership N n M : ℝ) * (51 * n)) ^ 2 * max β₀ 0) := by
     intro ν
-    rw [ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.HstAbsDistSubLeTheory.coneIdentity_8 w.fueterPolyaConjectureStatement (hValueNeZero_24 P hP) (hs2Impl ν) (hs2Impl ν)]
+    rw [ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.HstAbsDistSubLeTheory.coneIdentity_8 w.window_spec (hValueNeZero_24 P hP) (hs2Impl ν) (hs2Impl ν)]
     exact OneLeCeilIffRestrictRestrictTheory.rangeIoiLePow_3 listHeightLog (le_max_right _ _) (hvalImpl ν) (hsupp ν)
   rw [← matrixEqPow]
   refine (le_of_eq hip).trans ?_

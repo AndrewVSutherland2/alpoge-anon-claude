@@ -19,17 +19,17 @@ private theorem coreEqSpan_3 (w : ZeroFreeHalfPlane.PairMemDomUpperData) (P : Na
     (hE : IsUniformLocal fun o α => E α o) (c : ℝ≥0) :
     (w.core P).evalEqZero_2 (c • boxSum Finset.univ fun k : Fin κ =>
         ZeroFreeHalfPlane.Cone.lNeCard (w.sys P h7) n (fun _ : Fin (m + 1) => a) (fun o i => E (k, i) o)) =
-      c • boxSum Finset.univ fun α : matrixInProof_2 κ m => w.coneImpl P n a (E α) := by
+      c • boxSum Finset.univ fun α : matrixInProof_2 κ m => w.localDigitFiltration P n a (E α) := by
   classical
   rw [Core.isometryDistEqEq]
   congr 1
   have hHyx := evalAddMonoidHomZMod hE
   obtain ⟨K, hK, hmem, -⟩ := matrixConditionMembership (cardZModGt hE) (x := fun α => spanRange (w.sys P h7) n a (E α))
     fun α => ⟨(ZeroFreeHalfPlane.Cone.spanRange_4 (w.sys P h7) ha).isCentered _ (hHyx α), (ZeroFreeHalfPlane.Cone.spanRange_4 (w.sys P h7) ha).eqv.aevalEqU (hHyx α)⟩
-  simp only [PairMemDomUpperData.coneImpl, h7, ↓reduceDIte]
+  simp only [PairMemDomUpperData.localDigitFiltration, h7, ↓reduceDIte]
   rw [← Core.spanIdentity_10]
   congr 1
-  rw [SmulBoxMatrixInfixlData.spanIdentity_15 hK (w := fun α : matrixInProof_2 κ m => spanRange (w.sys P h7) n a (E α)) hmem]
+  rw [IsPairingAdditiveCone.spanIdentity_15 hK (w := fun α : matrixInProof_2 κ m => spanRange (w.sys P h7) n a (E α)) hmem]
   rfl
 
 private theorem logBound_240 {G e Λ T N : ℝ} (hT : 100 ≤ T) (hIndepGt : T ≤ G) (he : 0 < e) (he1 : e ≤ 1) (hN1 : 1 ≤ N)
@@ -102,7 +102,7 @@ theorem existsNeZeroSubmodule_5 : ∃ c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMe
       sc.ω.EvalGtNcardCondition (1 / 8) fun P => ∀ (h7 : 7 ≤ (P : ℕ)) (E : matrixInProof_2 κ m → MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n)),
         SubmoduleCondition_2 sc.τ E (fun α o => ((B o α).val : ℤ)) →
         dist (w.A.reduceFiltration P ((FamImpl.smul ((5 * m : ℕ) : ℝ≥0)
-            (FamImpl.productSubmodules fun α : matrixInProof_2 κ m => (J α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y B))
+            (FamImpl.pi fun α : matrixInProof_2 κ m => (J α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y B))
           ((w.core P).evalEqZero_2 (((5 * m : ℕ) : ℝ≥0) • boxSum Finset.univ fun k : Fin κ =>
             ZeroFreeHalfPlane.Cone.lNeCard (w.sys P h7) sc.n (fun _ : Fin (m + 1) => a) (fun o i => E (k, i) o))) ≤
           ResidueFamilyEstimates.oneInProof sc 3 := by
@@ -143,7 +143,7 @@ theorem existsNeZeroSubmodule_5 : ∃ c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMe
   simp only [one_smul] at hOrderOfEqP
   have hCardEqStep := TotalDegreeRegularCondition.inductionOnEmptyMem sc.ω (Finset.univ : Finset (matrixInProof_2 κ m)) (fun _ => sc.e)
     (fun α P => ∀ E : MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), ZModCondition_2 sc.τ E (lieLeNorm fun o => B o α) →
-      dist (w.A.reduceFiltration P (x α)) (w.coneImpl P sc.n a E) ≤ sc.e)
+      dist (w.A.reduceFiltration P (x α)) (w.localDigitFiltration P sc.n a E) ≤ sc.e)
     fun α _ => (J α.2).names _ (hCells α)
   simp only [Finset.sum_const, nsmul_eq_mul, Finset.card_univ] at hCardEqStep
   have hcard : (Fintype.card (matrixInProof_2 κ m) : ℝ) = N - 1 := by rw [hXIdentity_2]; push_cast; ring
@@ -161,11 +161,11 @@ theorem existsNeZeroSubmodule_5 : ∃ c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMe
   show dist (w.A.reduceFiltration P (((5 * m : ℕ) : ℝ≥0) • boxSum Finset.univ fun α => x α)) _ ≤ _
   rw [ArithmeticGaussianGeometry.resIdentity, RadialMetricAction.distIdentity]
   have hsum : dist (w.A.reduceFiltration P (boxSum Finset.univ fun α => x α))
-      (boxSum Finset.univ fun α : matrixInProof_2 κ m => w.coneImpl P sc.n a (E α)) ≤ 21 * N * sc.e := by
+      (boxSum Finset.univ fun α : matrixInProof_2 κ m => w.localDigitFiltration P sc.n a (E α)) ≤ 21 * N * sc.e := by
     calc _ ≤ dist (w.A.reduceFiltration P (boxSum Finset.univ fun α => x α)) (boxSum Finset.univ fun α => w.A.reduceFiltration P (x α)) +
           dist (boxSum Finset.univ fun α => w.A.reduceFiltration P (x α))
-            (boxSum Finset.univ fun α : matrixInProof_2 κ m => w.coneImpl P sc.n a (E α)) := dist_triangle _ _ _
-      _ ≤ (20 * N * sc.e + sc.e) + ∑ α : matrixInProof_2 κ m, dist (w.A.reduceFiltration P (x α)) (w.coneImpl P sc.n a (E α)) :=
+            (boxSum Finset.univ fun α : matrixInProof_2 κ m => w.localDigitFiltration P sc.n a (E α)) := dist_triangle _ _ _
+      _ ≤ (20 * N * sc.e + sc.e) + ∑ α : matrixInProof_2 κ m, dist (w.A.reduceFiltration P (x α)) (w.localDigitFiltration P sc.n a (E α)) :=
           add_le_add hm' (distBound_7 _ _ _)
       _ ≤ (20 * N * sc.e + sc.e) + ∑ _α : matrixInProof_2 κ m, sc.e := by
           gcongr with α
@@ -177,7 +177,7 @@ theorem existsNeZeroSubmodule_5 : ∃ c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMe
     have : (210 : ℝ) ≤ Θ ^ 3 := by nlinarith [pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 100) hΘ 3]
     nlinarith [pow_pos (show (0:ℝ) < Θ by linarith) 3]
   have hfin : (((5 * m : ℕ) : ℝ≥0) : ℝ) * dist (w.A.reduceFiltration P (boxSum Finset.univ fun α => x α))
-      (boxSum Finset.univ fun α : matrixInProof_2 κ m => w.coneImpl P sc.n a (E α)) ≤ sc.T * sc.e := by
+      (boxSum Finset.univ fun α : matrixInProof_2 κ m => w.localDigitFiltration P sc.n a (E α)) ≤ sc.T * sc.e := by
     calc _ ≤ (5 * Θ) * (21 * N * sc.e) := mul_le_mul hc hsum dist_nonneg (by linarith)
       _ ≤ (5 * Θ) * (21 * (2 * Θ ^ 2) * sc.e) := by gcongr
       _ = 210 * Θ ^ 3 * sc.e := by ring

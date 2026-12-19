@@ -28,7 +28,7 @@ theorem spanIdentity_41 (h : MutuallyIndependent Z) (hx : ∀ α, IsPolarToInvar
     ⟨IsPolarToInvariants.matrixEqZero_10 (hx α).1 (IsFixedByStabilizer.monoSubsetUnionLeft (hx α).2 (h.1 α)) hq,
       IsPolarToInvariants.matrixEqZero_10 (hV α).1 (IsFixedByStabilizer.monoSubsetUnionLeft (hV α).2 (h.1 α)) hq⟩
   have hind : Indep (fun ω α => Z α ω) (fun _ : MixedSampleSpace => ()) := by
-    refine ⟨Loc.productSubmodules h.1, ⟨∅, fun _ _ _ => rfl⟩, fun c z => ?_⟩
+    refine ⟨Loc.pi h.1, ⟨∅, fun _ _ _ => rfl⟩, fun c z => ?_⟩
     simp [ExportDependsOnTheory.oneIdentity_10 (fun _ => trivial : ∀ _ : MixedSampleSpace, True)]
   let C : σ → Set W.M.F := fun α => {y | ∃ a b : NNReal, y = a • x α ⊞₂ b • V α}
   have hC : ∀ α, ∀ y ∈ C α, IsPolarToInvariants y ∧ IsFixedByStabilizer (Z α) y := by
@@ -43,11 +43,11 @@ theorem spanIdentity_41 (h : MutuallyIndependent Z) (hx : ∀ α, IsPolarToInvar
 
 theorem spanUniv_16 (h : MutuallyIndependent Z) (hx : ∀ α, IsPolarToInvariants (x α) ∧ IsFixedByStabilizer (Z α) (x α))
     (hy : ∀ α, IsPolarToInvariants (y α) ∧ IsFixedByStabilizer (Z α) (y α)) (hV : ∀ α, IsPolarToInvariants (V α) ∧ IsFixedByStabilizer (Z α) (V α))
-    (mvPolynomialBound_2 : ∀ α, IsPolarToInvariants (x α ⊞₂ V α)) (subIsSymm : ∀ α, IsPolarToInvariants (y α ⊞₂ V α)) (isOpenMemTarget : ∀ α, IsAsymptotic (V α) (x α) (y α)) :
+    (mvPolynomialBound_2 : ∀ α, IsPolarToInvariants (x α ⊞₂ V α)) (subIsSymm : ∀ α, IsPolarToInvariants (y α ⊞₂ V α)) (argumentInProof_479 : ∀ α, IsAsymptotic (V α) (x α) (y α)) :
     IsAsymptotic (boxSum Finset.univ V) (boxSum Finset.univ x) (boxSum Finset.univ y) := by
   have hsum :
       Tendsto (fun t : NNReal => ∑ α, dist (x α ⊞₂ t • V α) (y α ⊞₂ t • V α)) atTop (𝓝 0) := by
-    rw [← Finset.sum_eq_zero (s := Finset.univ) fun α _ => isOpenMemTarget α]
+    rw [← Finset.sum_eq_zero (s := Finset.univ) fun α _ => argumentInProof_479 α]
     exact tendsto_finsetSum Finset.univ fun α _ => tendstoGeDist_2 (V α) (x α) (y α)
   refine le_antisymm (le_of_tendsto_of_tendsto' (tendstoGeDist_2 _ _ _) hsum fun t => ?_)
     (distMeasureNonneg _ _ _)
@@ -71,7 +71,7 @@ theorem iInfCongrConeEq {Δ Θ : Type} {Y : MixedSampleSpace → Δ} {Y' : Mixed
 end Products
 
 private theorem spanIdentity_130 {K : Type} [Field K] {M : FiniteMassSubmoduleSystem K} {σ : Type} [Fintype σ]
-    {𝒦 : Set M.F} (h : SmulBoxMatrixInfixlData 𝒦) (s : Finset ℕ) {a : σ → ℕ → M.F} {F : ℕ → M.F}
+    {𝒦 : Set M.F} (h : IsPairingAdditiveCone 𝒦) (s : Finset ℕ) {a : σ → ℕ → M.F} {F : ℕ → M.F}
     (ha : ∀ α, ∀ i ∈ s, a α i ∈ 𝒦) (hF : ∀ i ∈ s, F i ∈ 𝒦) (ϱ : ℝ≥0) :
     ((boxSum Finset.univ fun α => boxSum s (a α)) ⊞₂ ((Fintype.card σ * ϱ : ℝ≥0) • boxSum s F)) =
       boxSum Finset.univ fun α => boxSum s fun i => a α i ⊞₂ ϱ • F i := by

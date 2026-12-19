@@ -33,10 +33,10 @@ theorem powBoundInProof_1225 {T e τ : ℝ} (hT : 100 ≤ T) (he0 : 0 ≤ e) (he
     have h1 : (e / T) ^ 4 ≤ e / T := pow_le_of_le_one (by positivity) hEBound (by norm_num)
     have h2 : e / T ≤ e := div_le_self he0 coefficientNormInProof
     linarith
-  have memComplSingletonIff : (T ^ 20)⁻¹ ≤ (T ^ 10)⁻¹ :=
+  have argumentInProof_436 : (T ^ 20)⁻¹ ≤ (T ^ 10)⁻¹ :=
     inv_anti₀ (by positivity) (pow_le_pow_right₀ coefficientNormInProof (by norm_num))
   set π := 2 * (T ^ 10)⁻¹ + 2 * τ with hπ
-  have hValueNeZero : 0 ≤ π := by positivity
+  have argumentInProof_428 : 0 ≤ π := by positivity
   have hPowIdentity_479 : π ≤ 4 * (T ^ 10)⁻¹ := by linarith
   have hx : (0 : ℝ) < (T ^ 2)⁻¹ := by positivity
   have hx1 : (T ^ 2)⁻¹ ≤ 1 / 100 := by
@@ -66,7 +66,7 @@ theorem powBoundInProof_1225 {T e τ : ℝ} (hT : 100 ≤ T) (he0 : 0 ≤ e) (he
       have h4 : 0 < T ^ 4 := by positivity
       nlinarith
     linarith
-  have h := ArtinLSeries.ResidueFamilyEstimates.AddLeftHconeTheory.binEntropyLePow_3 hValueNeZero hx hx1 hA hB
+  have h := ArtinLSeries.ResidueFamilyEstimates.AddLeftHconeTheory.binEntropyLePow_3 argumentInProof_428 hx hx1 hA hB
   unfold binEntropyBound
   rw [← Real.sqrt_sq (by positivity : (0 : ℝ) ≤ 2 * (T ^ 2)⁻¹)]
   exact Real.sqrt_le_sqrt h
@@ -129,7 +129,7 @@ theorem sqrtBound_18 {T e τ τ' S d : ℝ} {M : ℕ} (hT : (10 : ℝ) ^ 5000 �
     rw [Real.rpow_neg hT0Impl.le] at he
     exact_mod_cast he
   have hf := powBoundInProof_1225 hTBound_2 he0 heImpl inlInProof_57 hτ
-  have memComplSingletonIff : (T ^ 20)⁻¹ ≤ (T ^ 2)⁻¹ := inv_anti₀ (by positivity) (pow_le_pow_right₀ coefficientNormInProof (by norm_num))
+  have argumentInProof_436 : (T ^ 20)⁻¹ ≤ (T ^ 2)⁻¹ := inv_anti₀ (by positivity) (pow_le_pow_right₀ coefficientNormInProof (by norm_num))
   have hδ : (M : ℝ) * (50 * e + 20 * binEntropyBound (2 * (T ^ 10)⁻¹ + 2 * τ) T) ≤ 90 * T⁻¹ := by
     have h1 : 50 * e + 20 * binEntropyBound (2 * (T ^ 10)⁻¹ + 2 * τ) T ≤ 90 * (T ^ 2)⁻¹ := by linarith
     have h2 : (M : ℝ) * (50 * e + 20 * binEntropyBound (2 * (T ^ 10)⁻¹ + 2 * τ) T) ≤ T * (90 * (T ^ 2)⁻¹) :=

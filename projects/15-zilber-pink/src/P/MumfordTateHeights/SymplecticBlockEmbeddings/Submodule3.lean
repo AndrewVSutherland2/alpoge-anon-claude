@@ -2,7 +2,7 @@ import P.MumfordTateHeights.SymplecticBlockEmbeddings.InlInr
 
 set_option autoImplicit false
 open PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory (submoduleInProof_35 inlInr_2 adjoinMembership mulLePow_21 powBoundInProof_201 mvPolynomialGt_2 mvPolynomialGt)
-variable {R₀ : ℕ} (B₀ : PureShimuraBounds.ContainsSpecialLinearImpl R₀)
+variable {R₀ : ℕ} (B₀ : PureShimuraBounds.IsLarge R₀)
 include B₀
 
 section
@@ -10,10 +10,10 @@ section
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.SymplecticEmbeddings.subgroupInProof_12
-open Matrix BinaryPolynomialImpl
+open Matrix MatrixLieAlgebras
 open SiegelModularVarieties (matrixSymplecticGroup idealMvPowerSeries_2 SubringIsHomogeneousOneData)
 variable {g l : ℕ} [Fact l.Prime]
-theorem submoduleInProof_507 (l1 : SiegelModularVarieties.coefficientNormImpl) (dimInProof_2 : F.LieValuationPrimesCondition) (tendstoGtAtTop : SubmoduleMatrixCondition_6) (r1 : SubfieldSubringCondition_2) (D : Dt) {g : ℕ} (io : Fintype.card (idealMvPowerSeries_2 g) ≤ R₀) :
+theorem submoduleInProof_507 (l1 : SiegelModularVarieties.ComplexStructureFacts) (dimInProof_2 : F.LieValuationPrimesCondition) (tendstoGtAtTop : SubmoduleMatrixCondition_6) (r1 : SubfieldSubringCondition_2) (D : Dt) {g : ℕ} (io : Fintype.card (idealMvPowerSeries_2 g) ≤ R₀) :
     submoduleInProof_35 9 R₀ (PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.submoduleBinaryPolynomial_7 D g) := ⟨(Fintype.card (idealMvPowerSeries_2 g)).factorial, (by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | with_reducible (first | apply PureShimuraBounds.ValInvImpTheory.ad B₀ | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity B₀ | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule B₀ | apply PureShimuraBounds.ValInvImpTheory.traceEqZero B₀ | apply PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.valuationBound_13) | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport B₀ (by decide)), fun y U ρ τ i u M M0 => by
   clear io
   obtain ⟨_, z⟩ := r1 D g
@@ -78,14 +78,14 @@ section
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.SymplecticEmbeddings
-open Matrix BinaryPolynomialImpl Polynomial
+open Matrix MatrixLieAlgebras Polynomial
 open SiegelModularVarieties (matrixSymplecticGroup Pt idealMvPowerSeries_2 ofRealIdentity matrixInProof_17 pNeEval)
 variable {D : Dt} {g : ℕ} {y : MatrixMvPolynomialCondition D.n ℝ} {U : CoeffConstantZeroCondition D.n} {ρ : MatrixMvPolynomialCondition D.n ℚ →ₗ[ℚ] matrixSymplecticGroup g ℚ} {τ : Pt g} {i : matrixSymplecticGroup g ℚ}
   {c c₁ c₂ c₃ : numberFieldHeight y U ρ i}
-theorem submoduleInProof_578 (relativeInequalityAtMono : IsOfFinOrderExpCondition) (D : Dt) {g : ℕ} (io : Fintype.card (idealMvPowerSeries_2 g) ≤ R₀) : submoduleInProof_35 8 R₀ (PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.submoduleBinaryPolynomial_6 D g) :=
+theorem submoduleInProof_578 (argumentInProof_187 : IsOfFinOrderExpCondition) (D : Dt) {g : ℕ} (io : Fintype.card (idealMvPowerSeries_2 g) ≤ R₀) : submoduleInProof_35 8 R₀ (PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.submoduleBinaryPolynomial_6 D g) :=
   ⟨((Fintype.card (idealMvPowerSeries_2 g) + 1) ^ Fintype.card (idealMvPowerSeries_2 g) ^ 2) ^ Fintype.card (idealMvPowerSeries_2 g × idealMvPowerSeries_2 g) + 1, by
     rw [Fintype.card_prod]; exact (by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | with_reducible (first | apply PureShimuraBounds.ValInvImpTheory.ad B₀ | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity B₀ | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule B₀ | apply PureShimuraBounds.ValInvImpTheory.traceEqZero B₀ | apply PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.valuationBound_13) | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport B₀ (by decide)), fun y U ρ τ i h z => by
-  choose α hα using subgroupEquiv_2 relativeInequalityAtMono h z
+  choose α hα using subgroupEquiv_2 argumentInProof_187 h z
   obtain ⟨_, _, d⟩ := z.dA
   obtain ⟨π, k⟩ := ((subalgebraInProof_20 U ρ i).val.toLinearMap ∘ₗ (Subalgebra.center ℚ (subalgebraInProof_20 U ρ i)).val.toLinearMap
     ).exists_leftInverse_of_injective (LinearMap.ker_eq_bot.2 (Subtype.val_injective.comp Subtype.val_injective))
@@ -130,14 +130,14 @@ section
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.SymplecticEmbeddings
-open Matrix BinaryPolynomialImpl Polynomial
+open Matrix MatrixLieAlgebras Polynomial
 open SiegelModularVarieties (matrixSymplecticGroup Pt idealMvPowerSeries_2 ofRealIdentity matrixInProof_17 pNeEval)
 variable {D : Dt} {g : ℕ} {y : MatrixMvPolynomialCondition D.n ℝ} {U : CoeffConstantZeroCondition D.n} {ρ : MatrixMvPolynomialCondition D.n ℚ →ₗ[ℚ] matrixSymplecticGroup g ℚ} {τ : Pt g} {i : matrixSymplecticGroup g ℚ}
   {c c₁ c₂ c₃ : numberFieldHeight y U ρ i}
-theorem submoduleFactorialBound (l1 : SiegelModularVarieties.coefficientNormImpl) (tendstoGtAtTop : SubmoduleMatrixCondition_6) (r1 : SubfieldSubringCondition_2) (relativeInequalityAtMono : IsOfFinOrderExpCondition) (D : Dt) {g : ℕ} (io : Fintype.card (idealMvPowerSeries_2 g) ≤ R₀) :
+theorem submoduleFactorialBound (l1 : SiegelModularVarieties.ComplexStructureFacts) (tendstoGtAtTop : SubmoduleMatrixCondition_6) (r1 : SubfieldSubringCondition_2) (argumentInProof_187 : IsOfFinOrderExpCondition) (D : Dt) {g : ℕ} (io : Fintype.card (idealMvPowerSeries_2 g) ≤ R₀) :
     submoduleInProof_35 9 R₀ (PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.submoduleBinaryPolynomial_4 D g) := by
   classical
-  obtain ⟨a, a₀, h1⟩ := submoduleInProof_578 B₀ relativeInequalityAtMono D io
+  obtain ⟨a, a₀, h1⟩ := submoduleInProof_578 B₀ argumentInProof_187 D io
   refine ⟨a * ((2 + 1) ^ Fintype.card (idealMvPowerSeries_2 g) ^ 2 + 1), (by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | with_reducible (first | apply PureShimuraBounds.ValInvImpTheory.ad B₀ | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity B₀ | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule B₀ | apply PureShimuraBounds.ValInvImpTheory.traceEqZero B₀ | apply PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.valuationBound_13) | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport B₀ (by decide)), fun y U ρ τ i h => ?_⟩
   have z := (r1 D g).choose_spec y U ρ τ i h
   obtain ⟨f, hf⟩ := h1 y U ρ τ i h z
@@ -188,7 +188,7 @@ section
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.SymplecticEmbeddings.CastNeOneIsOpenSphereTheory
-open Matrix BinaryPolynomialImpl Topology
+open Matrix MatrixLieAlgebras Topology
 open SiegelModularVarieties (matrixSymplecticGroup Pt idealMvPowerSeries_2)
 variable {D : Dt} {g : ℕ} {y : MatrixMvPolynomialCondition D.n ℝ} {U : CoeffConstantZeroCondition D.n} {ρ : MatrixMvPolynomialCondition D.n ℚ →ₗ[ℚ] matrixSymplecticGroup g ℚ} {τ : Pt g} {i : matrixSymplecticGroup g ℚ} {c₁ c₂ c₃ : numberFieldHeight y U ρ i}
 variable {l m : ℕ} [Fact l.Prime] {n n' χ : matrixSymplecticGroup g ℚ_[l]}
@@ -214,10 +214,10 @@ theorem sepResMap (algebraMapEqSingle : SubfieldSubringCondition_2) (existsMvPol
     have h₁ := hχ c₁
     replace h := (Fintype.equivFin _).injective (Fin.castAdd_injective _ _ h)
     rw [Quotient.sound (s := S) ⟨Units.map (matrixInProof_10 ℚ_[l]).toMonoidHom φ, subalgebraMatrix_8 k⟩] at h₁ h
-    obtain ⟨a, measureInProof_2, k', e₁, k₁, k₂⟩ := hf _ _ _ _ (dNotMemAdjoin u z G.pos (hχ c₂)) (dNotMemAdjoin u z G.pos h₁) h.symm
+    obtain ⟨a, argumentInProof_487, k', e₁, k₁, k₂⟩ := hf _ _ _ _ (dNotMemAdjoin u z G.pos (hχ c₂)) (dNotMemAdjoin u z G.pos h₁) h.symm
     refine ⟨c₂.V l * (⟨_, k', e₁, mul_eq_one_comm.1 e₁⟩ * (c₁.V l)⁻¹), ?_, mul_mem (c₂.int l).1.1 (mul_mem (G.supportLeLog l valueEqZero_22 k₁) (c₁.int l).1.2),
       mul_mem (mul_mem (c₁.int l).1.1 (G.supportLeLog l valueEqZero_22 k₂)) (c₂.int l).1.2⟩
-    convert subalgebraInProof_34 (subalgebraInProof_34 (subalgebraInProof_49 h₁) (hχ c₂)) (up ((subalgebraMatrixIff (c₁ := c₂) u z G.pos).1 measureInProof_2)) using 1
+    convert subalgebraInProof_34 (subalgebraInProof_34 (subalgebraInProof_49 h₁) (hχ c₂)) (up ((subalgebraMatrixIff (c₁ := c₂) u z G.pos).1 argumentInProof_487)) using 1
     simp only [Units.val_mul, mul_assoc, Units.mul_inv_cancel_left, Units.mul_inv, mul_one]
   have valuationBound := (subalgebraMatrixIff u z G.pos).2 (totalDegreeIffEval (subalgebraInProof_34 (subalgebraMatrix_8 pr.1) (subalgebraInProof_49 a)))
   obtain ⟨s, t, e₂, h⟩ : ∃ s t : ℕ, r = l ^ s * t ∧ (s = 1 ∨ ¬ l ∣ r) := (em (l ∣ r)).elim (fun ⟨t, e⟩ => ⟨1, t, by rw [e, pow_one], .inl rfl⟩)
@@ -262,20 +262,20 @@ section
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.SymplecticEmbeddings.MvPolynomialTotalDegreeCondition_6
-open Matrix PureShimura.L BinaryPolynomialImpl
+open Matrix PureShimura.L MatrixLieAlgebras
 open SiegelModularVarieties (matrixSymplecticGroup Pt idealMvPowerSeries_2 ofRealIdentity matrixInProof_17 pNeEval)
 variable {D : Dt} {g : ℕ} {y : MatrixMvPolynomialCondition D.n ℝ} {U : CoeffConstantZeroCondition D.n} {ρ : MatrixMvPolynomialCondition D.n ℚ →ₗ[ℚ] matrixSymplecticGroup g ℚ} {τ : Pt g} {i : matrixSymplecticGroup g ℚ}
   {l : ℕ} [Fact l.Prime] {m M : ℕ}
-theorem posGramMap (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (l1 : SiegelModularVarieties.coefficientNormImpl) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (tendstoGtAtTop : SubmoduleMatrixCondition_6) (r1 : SubfieldSubringCondition_2) (D : Dt) {g : ℕ}
-    (io : Fintype.card (idealMvPowerSeries_2 g) ≤ R₀) (n₀ : D.n ≤ R₀) (k₀ : (isKillingDistinct D.L ℤ).det.natAbs ≤ R₀) : submoduleInProof_35 20 R₀ (PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.submoduleBinaryPolynomial_3 D g) := by
+theorem posGramMap (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (l1 : SiegelModularVarieties.ComplexStructureFacts) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (tendstoGtAtTop : SubmoduleMatrixCondition_6) (r1 : SubfieldSubringCondition_2) (D : Dt) {g : ℕ}
+    (io : Fintype.card (idealMvPowerSeries_2 g) ≤ R₀) (n₀ : D.n ≤ R₀) (k₀ : (killingMatrix D.L ℤ).det.natAbs ≤ R₀) : submoduleInProof_35 20 R₀ (PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.submoduleBinaryPolynomial_3 D g) := by
   obtain ⟨_, r1⟩ := r1 D g
   refine ⟨mvPolynomialBound D.n (Fintype.card (idealMvPowerSeries_2 g × idealMvPowerSeries_2 g)) + Fintype.card (idealMvPowerSeries_2 g) ^ 2 * (Fintype.card (idealMvPowerSeries_2 g)).factorial + 2 +
-    (isKillingDistinct D.L ℤ).det.natAbs, by
-      rw [mvPolynomialBound, isPrincipalInProof, isPrincipalInProof, Fintype.card_prod]; exact (by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | with_reducible (first | apply PureShimuraBounds.ValInvImpTheory.ad B₀ | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity B₀ | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule B₀ | apply PureShimuraBounds.ValInvImpTheory.traceEqZero B₀ | apply PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.valuationBound_13) | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport B₀ (by decide)), fun y U ρ τ i m M N h totalDegreeIffEval c₁ c₂ l _ n T hT => ?_⟩
+    (killingMatrix D.L ℤ).det.natAbs, by
+      rw [mvPolynomialBound, isPrincipalInProof, isPrincipalInProof, Fintype.card_prod]; exact (by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | with_reducible (first | apply PureShimuraBounds.ValInvImpTheory.ad B₀ | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity B₀ | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule B₀ | apply PureShimuraBounds.ValInvImpTheory.traceEqZero B₀ | apply PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.valuationBound_13) | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport B₀ (by decide)), fun y U ρ τ i m M N h argumentInProof_518 c₁ c₂ l _ n T hT => ?_⟩
   have u := fun (a : ℕ) e => show (a : ℚ)⁻¹ ∈ subringInProof_37 l from a.eq_zero_or_pos.elim (fun o => by simp [o]) fun o =>
     subringMembership_30 fun d => n (((d.trans (Nat.dvd_factorial o e)).mul_right _).mul_right _)
   have nm : ¬l ∣ m := fun d => n ((d.mul_left _).mul_right _)
-  have hf := @mulMemOfReal (idealMvPowerSeries_2 g) _ _ D y U (subringInProof_37 l) (fun c => GaloisActionOnPoints.CosAddSinAddTheory.aIdentity_6 a2) addBound_3 dimInProof_2 h.un.re.1 N totalDegreeIffEval (subringMembership_30 fun d => n (d.mul_left _))
+  have hf := @mulMemOfReal (idealMvPowerSeries_2 g) _ _ D y U (subringInProof_37 l) (fun c => GaloisActionOnPoints.CosAddSinAddTheory.aIdentity_6 a2) addBound_3 dimInProof_2 h.un.re.1 N argumentInProof_518 (subringMembership_30 fun d => n (d.mul_left _))
     (PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.detIdentity_3 (u _ (le_add_left le_rfl))) fun a e => u a (le_add_right (le_add_right (le_add_right e)))
   obtain ⟨π₀, p⟩ := hf (submoduleSubsetSpan l1 tendstoGtAtTop h nm) (submoduleSubsetSpan l1 tendstoGtAtTop h nm)
   obtain ⟨π, q⟩ := hf (matrixInProof_12 l1 tendstoGtAtTop h nm c₁) (matrixInProof_12 l1 tendstoGtAtTop h nm c₂)
@@ -302,17 +302,17 @@ section
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.SymplecticEmbeddings
-open Matrix BinaryPolynomialImpl Polynomial
+open Matrix MatrixLieAlgebras Polynomial
 open SiegelModularVarieties (matrixSymplecticGroup Pt idealMvPowerSeries_2 ofRealIdentity matrixInProof_17 pNeEval)
 variable {D : Dt} {g : ℕ} {y : MatrixMvPolynomialCondition D.n ℝ} {U : CoeffConstantZeroCondition D.n} {ρ : MatrixMvPolynomialCondition D.n ℚ →ₗ[ℚ] matrixSymplecticGroup g ℚ} {τ : Pt g} {i : matrixSymplecticGroup g ℚ}
   {c c₁ c₂ c₃ : numberFieldHeight y U ρ i}
-theorem submoduleInProof_379 (l1 : SiegelModularVarieties.coefficientNormImpl) (elimMono : CoreConditionSubmoduleCondition) (r1 : SubfieldSubringCondition_2) (primrecGtUnpair : SubfieldCardCondition) {S : EvenAevalIdentityValuationData} {D : Dt} {g G : ℕ} (hG : 4 * Fintype.card (idealMvPowerSeries_2 g) = G) (g₀ : G ≤ R₀)
-    (existsCastSubmatrix : inlInr_2 R₀ (PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.submoduleBinaryPolynomial_7 D g)) (gp : inlInr_2 R₀ (PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.submoduleBinaryPolynomial_3 D G)) (is : inlInr_2 R₀ (PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.submoduleBinaryPolynomial_4 D G)) (bp : inlInr_2 R₀ (PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.submoduleBinaryPolynomial_5 D G))
+theorem submoduleInProof_379 (l1 : SiegelModularVarieties.ComplexStructureFacts) (elimMono : CoreConditionSubmoduleCondition) (r1 : SubfieldSubringCondition_2) (primrecGtUnpair : SubfieldCardCondition) {S : EvenAevalIdentityValuationData} {D : Dt} {g G : ℕ} (hG : 4 * Fintype.card (idealMvPowerSeries_2 g) = G) (g₀ : G ≤ R₀)
+    (argumentInProof_466 : inlInr_2 R₀ (PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.submoduleBinaryPolynomial_7 D g)) (gp : inlInr_2 R₀ (PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.submoduleBinaryPolynomial_3 D G)) (is : inlInr_2 R₀ (PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.submoduleBinaryPolynomial_4 D G)) (bp : inlInr_2 R₀ (PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.submoduleBinaryPolynomial_5 D G))
     (cjImpl : inlInr_2 R₀ (PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.submoduleIdeal S D G)) (addBound_2 : inlInr_2 R₀ (PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.SubmoduleSubsemiringDepCondition G)) (fl : inlInr_2 R₀ (PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.submoduleElim_3 G)) : submoduleInProof_35 20 R₀ (PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.binaryPolynomialPrime S D g) := by
   classical
-  obtain ⟨m, m₀, existsCastSubmatrix⟩ := existsCastSubmatrix
-  dsimp only [PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.submoduleBinaryPolynomial_7, PureShimuraBounds.ValInvImpTheory.valuationLePow] at existsCastSubmatrix
-  rw [hG] at existsCastSubmatrix
+  obtain ⟨m, m₀, argumentInProof_466⟩ := argumentInProof_466
+  dsimp only [PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.submoduleBinaryPolynomial_7, PureShimuraBounds.ValInvImpTheory.valuationLePow] at argumentInProof_466
+  rw [hG] at argumentInProof_466
   clear hG
   obtain ⟨a, a₀, gp⟩ := gp
   obtain ⟨b, b₀, is⟩ := is
@@ -321,10 +321,10 @@ theorem submoduleInProof_379 (l1 : SiegelModularVarieties.coefficientNormImpl) (
   obtain ⟨e, e₀, addBound_2⟩ := addBound_2
   obtain ⟨f, f₀, fl⟩ := fl
   obtain ⟨C, hC⟩ : ∃ C, C = f * d * b * (c + 1) ^ (a.factorial * m).primeFactors.card * (2 * c.factorial) ^ e := ⟨_, rfl⟩
-  refine ⟨G + m + (c + 1) + (e + C), by rw [hC]; exact (by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | with_reducible (first | apply PureShimuraBounds.ValInvImpTheory.ad B₀ | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity B₀ | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule B₀ | apply PureShimuraBounds.ValInvImpTheory.traceEqZero B₀ | apply PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.valuationBound_13) | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport B₀ (by decide)), fun y k U N ρ τ i r hk un cr totalDegreeIffEval => ?_⟩
-  have m0 : 0 < m := let ⟨_, _, _, h, _⟩ := existsCastSubmatrix y U ρ τ i un 1 one_pos; h.pos
-  have M0 := mul_pos (mul_pos a.factorial_pos m0) totalDegreeIffEval.1
-  obtain ⟨ρ, τ, i, h, hMulIdentity_75⟩ := existsCastSubmatrix y U ρ τ i un _ M0
+  refine ⟨G + m + (c + 1) + (e + C), by rw [hC]; exact (by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | with_reducible (first | apply PureShimuraBounds.ValInvImpTheory.ad B₀ | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity B₀ | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule B₀ | apply PureShimuraBounds.ValInvImpTheory.traceEqZero B₀ | apply PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.valuationBound_13) | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport B₀ (by decide)), fun y k U N ρ τ i r hk un cr argumentInProof_518 => ?_⟩
+  have m0 : 0 < m := let ⟨_, _, _, h, _⟩ := argumentInProof_466 y U ρ τ i un 1 one_pos; h.pos
+  have M0 := mul_pos (mul_pos a.factorial_pos m0) argumentInProof_518.1
+  obtain ⟨ρ, τ, i, h, hMulIdentity_75⟩ := argumentInProof_466 y U ρ τ i un _ M0
   have z := (r1 D G).choose_spec y U ρ τ i h.un
   obtain ⟨k₁, k1Impl, k2Impl, k3, cjImpl⟩ := cjImpl y U ρ τ i h.un k hk
   obtain ⟨F, hF⟩ := is y U ρ τ i h.un
@@ -338,11 +338,11 @@ theorem submoduleInProof_379 (l1 : SiegelModularVarieties.coefficientNormImpl) (
         obtain ⟨s, s'⟩ := Prod.ext_iff.1 (p.trans s.2.symm)
         obtain ⟨⟨u, u1⟩, hDivisors⟩ := hF _ _ s
         obtain ⟨γ, w⟩ := t.2 _ c₂.re.2.1 ⟨submoduleInProof_59 c₁ c₂ ℚ, ⟨u, u1, u.isUnit⟩, hDivisors, fun T sqrtInProof_5 => by
-          obtain ⟨φ, p, -⟩ := gp y U ρ τ i m _ N h totalDegreeIffEval c₁ c₂ q (Nat.not_dvd_of_pos_of_lt M0 q1Impl) T sqrtInProof_5
+          obtain ⟨φ, p, -⟩ := gp y U ρ τ i m _ N h argumentInProof_518 c₁ c₂ q (Nat.not_dvd_of_pos_of_lt M0 q1Impl) T sqrtInProof_5
           refine ⟨φ, p.1, numCoeIntNumOfDenEqOne fun l hl => (em (l ∣ a.factorial * m * N)).elim (fun v => (bp y U ρ τ i m _ h l v).2 _
             ((primrecGtUnpair D G).choose_spec y U ρ τ i h.un r (hMulIdentity_75 r cr)) c₁ c₂ T φ (hF' ⟨l, Nat.mem_primeFactors.2 ⟨hl.1, v, M0.ne'⟩⟩ _ _
               (congrFun s' _) ⟨u, u1⟩) sqrtInProof_5 p) fun v => ?_, fun ψ v => p.2 _ (subalgebraInProof_22.ringHomEqSupport z v)⟩
-          obtain ⟨φ', p', w⟩ := gp y U ρ τ i m _ N h totalDegreeIffEval c₁ c₂ l v T sqrtInProof_5
+          obtain ⟨φ', p', w⟩ := gp y U ρ τ i m _ N h argumentInProof_518 c₁ c₂ l v T sqrtInProof_5
           have o : subalgebraInProof_22 c₁ c₂ (φ - φ') := (submoduleInProof_59 c₁ c₂ ℚ).sub_mem p.1 p'.1
           rw [sub_eq_zero.1 (matrixIdentity_52 ((valueEqZero_397 ((l1 G).1 _ c₁.re.2.1).2.2.1 ((l1 G).1 _ c₂.re.2.1).2.2.1
             (matrixIdentity_244 l1 c₁.re.2.1 c₂.re.2.1 (hDivisors _ o)) (by
@@ -363,7 +363,7 @@ theorem submoduleInProof_379 (l1 : SiegelModularVarieties.coefficientNormImpl) (
     exact powIdentity_38 (natCast_mem _ n) (h.int l _ (.inr ⟨_, ⟨Submodule.subset_span ⟨_, p, rfl⟩, fun j => by
       simp only [zeroLocusGt, Rat.cast_intCast]; exact intCast_mem _ _⟩, congrArg _ (matrixEqCast ρ _ _)⟩))
   simp only [Finset.card_univ, Fintype.card_prod, Fintype.card_fin, Fintype.card_pi, Finset.prod_const, Fintype.card_coe,
-    Nat.primeFactors_mul (mul_pos a.factorial_pos m0).ne' totalDegreeIffEval.1.ne'] at t1
+    Nat.primeFactors_mul (mul_pos a.factorial_pos m0).ne' argumentInProof_518.1.ne'] at t1
   have : C ≤ (r + 2) ^ C := (Nat.lt_pow_self (by omega)).le
   calc _ ≤ f * (d * Module.finrank ℚ k) * (b * (c + 1) ^ ((a.factorial * m).primeFactors.card + N.primeFactors.card) *
         (2 * c.factorial * (r + 2)) ^ e) := by

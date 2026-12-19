@@ -2,7 +2,7 @@ import P.SpecialClosureComplexity.Eigenspaces.KerEqMaximalIdealIsKilling
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl.W
+namespace PureShimura.MatrixLieAlgebras.W
 open LieAlgebra LieModule Polynomial Matrix
 open Module (End)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
@@ -182,4 +182,4 @@ theorem tEqZero_7 (it : ∀ i, DiagonalMvPolynomialCondition O (σ (b.h i))) :
   rw [map_sub, map_mul, map_mul]
   exact a _ ⟨s, ⟨_, (map_smul σ _ _).trans r⟩, rfl⟩
 
-end PureShimura.BinaryPolynomialImpl.W
+end PureShimura.MatrixLieAlgebras.W

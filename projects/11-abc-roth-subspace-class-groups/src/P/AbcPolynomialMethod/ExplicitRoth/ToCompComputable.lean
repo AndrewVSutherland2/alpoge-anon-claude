@@ -1,11 +1,11 @@
-import P.AbcPolynomialMethod.ExplicitRoth.ComputableCondition
+import P.AbcPolynomialMethod.ExplicitRoth.BinaryFormBoundOfAddZero
 import P.AbcPolynomialMethod.ExplicitRoth.MvPolynomialFinSuccEquiv
 import P.AbcPolynomialMethod.ExplicitRoth.InlKey
 import P.AbcPolynomialMethod.ExplicitRoth.HaveICharP2
 import P.AbcPolynomialMethod.ExplicitRoth.MvPolynomial
 import P.AbcPolynomialMethod.ExplicitRoth.FactorialMulLeMul
 import P.AbcPolynomialMethod.ExplicitRoth.TotalDegreeXPowTotalDegreeMul
-import P.AbcPolynomialMethod.ExplicitRoth.ExplicitBoundsRothTheorem
+import P.AbcPolynomialMethod.ExplicitRoth.ExistsWeightBoundedReduction
 import P.AbcPolynomialMethod.ExplicitRoth.HaveICharP
 import P.AbcPolynomialMethod.DerivativeIdealElimination.UnfoldMulLeMu
 import P.AbcPolynomialMethod.ExplicitRoth.FinsuppSingle
@@ -19,13 +19,13 @@ import P.AbcPolynomialMethod.NumberFieldAbcTriples.ExplicitBounds
 namespace ExplicitBounds.RothTheorem
 open Arithmetic Arithmetic.Roth
 
-theorem lamInlKey : AdmCondition arithmeticRoth_30 IsRothExponentAdmissible :=
+theorem lamInlKey : AdmCondition sizeParam IsRothExponentAdmissible :=
   admCondition_3 lamCondition_7 lamInProof_56
       unfoldMulLeMu mvPolynomialFinSuccEquiv_5
     inlKey_2 haveICharP_11 subfieldUnfold_2 factorialMulLeMul
-    mvPolynomialPowAdd_2 explicitBoundsRothTheorem_3 haveICharP_9
+    mvPolynomialPowAdd_2 exists_weightBounded_reduction haveICharP_9
 
-theorem logInProof_131 {B : ℕ → ℕ} (hB : CardCondition_5 B) : RothThresholds (logInProof_40 (arithmeticRoth_62
+theorem logInProof_131 {B : ℕ → ℕ} (hB : CardCondition_5 B) : RothThresholds (logInProof_40 (binaryFormCutoff
     B)) :=
   logInProof_107 hB lamInlKey pushNegHG unfoldMaxIdentity_3
     rothThresholds_of_binaryFormBounds
@@ -34,7 +34,7 @@ theorem computableCondition_132 {B : ℕ → ℕ} (hB : CardCondition_5 B) (cBIm
   computableCondition_71 hB cBImpl computableComputableGt_5 lamInlKey pushNegHG
     unfoldMaxIdentity_3 rothThresholds_of_binaryFormBounds
 
-theorem logInProof_126 : RothThresholds (logInProof_40 (arithmeticRoth_62 explicitBounds_48)) :=
+theorem logInProof_126 : RothThresholds (logInProof_40 (binaryFormCutoff explicitBounds_48)) :=
   logInProof_131 cardCondition_19
 
 theorem computableCondition_100 : ComputableCondition_21 :=

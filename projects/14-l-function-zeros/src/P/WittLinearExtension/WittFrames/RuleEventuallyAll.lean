@@ -6,7 +6,7 @@ public import P.Framework.PointHyperplaneModels.ModelAxioms.MatrixBound
 public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.PrimePowerFiltrationSystem
 public import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.WeightedProjectiveModel
 public import P.Framework.GaussianModelRealization.PartitionPaths.ResidueGaussianGeometry
-public import P.CellFunctionalCalculus.CellStabilisers.OrderIsoSymmApplyLe
+public import P.CellFunctionalCalculus.CellStabilisers.SystemEndAlgebra
 public import P.Framework.SubmoduleSystems.MeasuredSystems.FiniteMassSubmoduleSystemSub
 public import P.Framework.SubmoduleSystems.FiniteMassSystems.FinrankLeMinpoly
 
@@ -17,7 +17,7 @@ open scoped NNReal BigOperators
 noncomputable section
 namespace ArtinLSeries.WittLinearExtension.ModuleRealization.FramesImpl
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricAction ArtinLSeries.WittLinearExtension
-open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases CondSuccCondition isHomogeneousInProof)
+open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases ShiftClose isHomogeneousInProof)
 
 namespace SubfieldMatrixCondition
 
@@ -42,7 +42,7 @@ theorem matrixIdentity_202 {A σ : Type} [Fintype A] [DecidableEq A] (l : A) (t 
   · rw [Function.update_self, ite_eq_left rfl, mul_comm]
   · rw [Function.update_of_ne hk, ite_eq_right hk, Pi.one_apply, mul_one]
 
-theorem isHomogeneousIdentity_3 {W : ResidueGeometry.ResidueGaussianGeometry p} (u : (ArithmeticProofFramework.PrimePowerModules.mvPolynomialMatrix W.M)ˣ) :
+theorem isHomogeneousIdentity_3 {W : ResidueGeometry.ResidueGaussianGeometry p} (u : (ArithmeticProofFramework.PrimePowerModules.systemEndAlgebra W.M)ˣ) :
     ∃ (Φ : W.M.toSubmoduleSystem.Hom W.M.toSubmoduleSystem) (hΦ : FiniteMassSubmoduleSystem.SubAppCondition Φ), ∀ x, isHomogeneousInProof hΦ x = ArithmeticProofFramework.PrimePowerModules.subgroupSub u • x := by
   obtain ⟨Φ, hΦ, app⟩ := FiniteMassSubmoduleSystem.appIdentity_12 u
   exact ⟨Φ, hΦ, fun x => L2Filtration.ext (funext fun s => by rw [ArithmeticProofFramework.PrimePowerModules.isHomogeneousEqApp, ArithmeticProofFramework.PrimePowerModules.subgroupSubEqStep, app])⟩

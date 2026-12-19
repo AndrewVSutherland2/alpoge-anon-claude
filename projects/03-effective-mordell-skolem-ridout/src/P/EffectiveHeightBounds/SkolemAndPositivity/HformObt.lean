@@ -15,7 +15,7 @@ theorem iMemDominantIndices {i : Fin s}
   rw [hi, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hρ]
 
 theorem starRingEndDistinct (hinj : Function.Injective β)
-    (hq : ArithmeticRothCondition β) {i₀ i : Fin s} (hi₀ : β i₀ = (dominantModulus β : ℂ))
+    (hq : IsNondegenerateBases β) {i₀ i : Fin s} (hi₀ : β i₀ = (dominantModulus β : ℂ))
     (hi : i ∈ dominantIndices β) (hNeInProof : i ≠ i₀) : starRingEnd ℂ (β i) ≠ β i := by
   intro h
   have hρ : (dominantModulus β : ℂ) ≠ 0 := hi₀ ▸ hq.1 i₀
@@ -34,7 +34,7 @@ theorem starRingEndDistinct (hinj : Function.Injective β)
     norm_num
 
 theorem dominantDegreeLeDominantCount (hinj : Function.Injective β)
-    (hq : ArithmeticRothCondition β)
+    (hq : IsNondegenerateBases β)
     (hclImpl : ∀ i, ∃ j, β j = starRingEnd ℂ (β i) ∧ Q j = (Q i).map (starRingEnd ℂ))
     {i₀ j : Fin s} (hi₀ : β i₀ = (dominantModulus β : ℂ))
     (starRingEndInProof_7 : (Q i₀).natDegree = dominantDegree β Q) (hj : j ∈ dominantIndices β)
@@ -87,7 +87,7 @@ theorem dominantDegreeLeDominantCount (hinj : Function.Injective β)
   refine ⟨by omega, ?_⟩
   rwa [Nat.add_sub_cancel_left]
 
-theorem hformObt : ArithmeticRothCondition_36 := by
+theorem hformObt : DominantCountBoundOfSteps := by
   intro hcan oneLeExpExp pairInProof_27 k H a u hrec r hr s β Q hform hs hst hLdNonneg
   obtain ⟨-, hq, hclImpl⟩ := hcan k H a u hrec r hr s β Q hform
   obtain ⟨i₀, hi₀, starRingEndInProof_7⟩ := oneLeExpExp k H a u hrec r hr s β Q hform hs hLdNonneg

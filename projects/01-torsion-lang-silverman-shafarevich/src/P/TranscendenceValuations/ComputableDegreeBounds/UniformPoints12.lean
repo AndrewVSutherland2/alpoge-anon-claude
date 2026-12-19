@@ -26,7 +26,7 @@ theorem algebraMapIdentity_96 {K L : Type} [Field K] [Field L] (φ : K →+* L) 
 
 theorem uniformPoints_26 (up : UniformPoints.LieFinrankCondition) : UniformPoints.CoreUniformCondition := by
   rintro ⟨c, hc, H⟩
-  refine ⟨c, hc, fun σ k _ _ _ K L _ _ _ _ j m C N s r κ ξ η f _ l uniformPointsSucc Ω _ _ ρ e pts id => ?_⟩
+  refine ⟨c, hc, fun σ k _ _ _ K L _ _ _ _ j m C N s r κ ξ η f _ l uniformPointsSucc Ω _ _ ρ e argumentInProof_498 id => ?_⟩
   obtain ⟨top, tb, ind, hy, valuationIdentity_7⟩ := uniformPointsSucc
   obtain ⟨F, _, _, cl, zeroLocusGt, addBound_2, hS⟩ := small ((countable_range κ).union (countable_range (ρ ∘ e)))
   obtain ⟨_, _⟩ := tow F k K
@@ -61,7 +61,7 @@ theorem uniformPoints_26 (up : UniformPoints.LieFinrankCondition) : UniformPoint
     rw [eeImpl, algebraMapIdentity_96]
     exact aevalIdentity_196 k (Algebra.ofId F k) _ P
   obtain ⟨n, hn, P, instProperSpaceMatrix, derivationSubmodule, hP⟩ := H σ F K₀ L₀ j₀ m C N s r infinitePlaceInProof mvPolynomialInProof_1018 specCommRingCat_9 f₀ (supIdentity L₀) l ⟨yMemV, hIsTranscendenceBasisIdentity, hAlgebraicIndependentIdentity_3, hy₀, fun o p => valuationIdentity_7 o (up F k K K₀ iK cl fr _ _ m _ p)⟩ Ω₀ ρ₀ e₀
-    (UniformBounds.ToRatAlgebraDivisionRingTheory.adjoinSubalgebra letIResidueField_2.toRatAlgHom pts) fun i P p => (map_eq_zero (algebraMap F k)).1 ((e2 i P).symm.trans (id i (show aeval (iL ∘ mvPolynomialInProof_1018) (map (algebraMap F k) P) = 0 by
+    (UniformBounds.ToRatAlgebraDivisionRingTheory.adjoinSubalgebra letIResidueField_2.toRatAlgHom argumentInProof_498) fun i P p => (map_eq_zero (algebraMap F k)).1 ((e2 i P).symm.trans (id i (show aeval (iL ∘ mvPolynomialInProof_1018) (map (algebraMap F k) P) = 0 by
       rw [aevalIdentity_196, show aeval mvPolynomialInProof_1018 P = 0 from p, map_zero])))
   refine ⟨n, hn, map (algebraMap F k) P, fun p => instProperSpaceMatrix ((map_eq_zero iL).1 ((aevalIdentity_196 k iL mvPolynomialInProof_1018 P).symm.trans p)), ?_, fun i p => (e2 i P).trans ?_⟩
   · exact (Finset.sup_mono (support_map_subset _ P)).trans derivationSubmodule

@@ -2,7 +2,7 @@ import Mathlib
 import P.PureShimuraVarieties.SymplecticEmbeddings.FreeAlgebraN
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl
+namespace PureShimura.MatrixLieAlgebras
 
 section
 variable {l : ℕ} [hl : Fact l.Prime]
@@ -150,4 +150,4 @@ end
 
 theorem valuationSubringNormIdentity : ValuationSubringComapCondition := fun l _ => ⟨valuationSubringInProof_94 l, fun P τ => normIdentity_97 P τ⟩
 
-end PureShimura.BinaryPolynomialImpl
+end PureShimura.MatrixLieAlgebras

@@ -195,14 +195,14 @@ theorem addPos_14 {m : ℕ} (hm : 0 < m) (e : ℝ) (he : e = Real.exp (-2 * Real
     have h1 : 1 + a ≤ Real.exp a := by linarith [Real.add_one_le_exp a]
     have h2 : Real.exp (-a) * Real.exp a = 1 := by rw [← Real.exp_add]; simp
     rw [hSingleIdentityDivisibility]; nlinarith [Real.exp_pos (-a)]
-  have charZeroSubEqZero : a * m = 2 * Real.pi := by rw [ha]; field_simp
+  have argumentInProof_395 : a * m = 2 * Real.pi := by rw [ha]; field_simp
   have hpi : 3 < Real.pi := Real.pi_gt_three
   refine ⟨by linarith, ?_, ?_⟩
   · rw [le_div_iff₀ (by linarith)]; linarith
   · rw [div_le_iff₀ (by linarith)]
     by_cases finsuppSingle_53 : e ≤ 1 / 2
     · nlinarith
-    · have h3 : e * m + 2 * Real.pi * e ≤ m := by nlinarith [hAddEqBy_11, charZeroSubEqZero, hm0]
+    · have h3 : e * m + 2 * Real.pi * e ≤ m := by nlinarith [hAddEqBy_11, argumentInProof_395, hm0]
       push_neg at finsuppSingle_53
       nlinarith
 

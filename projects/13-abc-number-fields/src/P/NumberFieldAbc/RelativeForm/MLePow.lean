@@ -1,4 +1,4 @@
-import P.NumberFieldAbc.RelativeForm.Height
+import P.NumberFieldAbc.RelativeForm.EtalePointTangentFrames
 
 namespace Arithmetic.RelativeForm.NumberFieldFinrankCondition_24
 open Arithmetic.One Arithmetic.V.GrowthSteps

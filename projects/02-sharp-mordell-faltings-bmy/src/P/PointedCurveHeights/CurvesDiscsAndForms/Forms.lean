@@ -5,7 +5,7 @@ import P.PointedCurveHeights.CellHeightBounds.Filter
 import P.MilnorWoodMethod.GoodReductionHeights.Genus
 import P.PointedCurveHeights.RootDifferenceHeights.HeightOneSpectrumNatGenerator
 
-namespace Arithmetic.MilnorWood.GenusImpl
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms
 open Cone
 
 theorem factorialConditionMonicCondition : ArithmeticGenusCondition := CellHeightBounds.filterInProof_2.top bGt (CoeffCondition.factorialConditionMonicCondition bGt).constantCoeffEqAlgebraMap CoversAndRothBounds.univIdentity_4 NormalForms.framePre
@@ -18,4 +18,4 @@ theorem cellConditionSystem : CellCondition System.CharZeroIsPointCondition :=
 theorem formsImpl : CellCondition System.SubgroupCoreConditionCondition := fun g S Q co cell pos h =>
   hsplitHrange Q (factorialConditionMonicCondition.1 g S Q co cell pos h) (cellConditionSystem g S Q co cell pos h)
 
-end Arithmetic.MilnorWood.GenusImpl
+end Arithmetic.MilnorWood.PointedCurveNormalForms

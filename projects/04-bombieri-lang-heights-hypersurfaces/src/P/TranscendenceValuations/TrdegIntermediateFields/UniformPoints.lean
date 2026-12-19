@@ -9,7 +9,7 @@ open IntermediateField GT ValuationHeightToolkit UniformBoundedness.ReductionMod
 open UniformBounds.CoeffSuccCCurryUncurryTheory (coeffIffRange)
 open DynamicalSetting (AlgebraicClosureCarrier)
 
-theorem spanEqTop_4 (lim : UniformBounds.SubringCharZeroCondition_2) (rel : UniformBounds.MvPolynomialCardCondition) (subMembership : UniformBounds.SubringSubCondition) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) {k K σ : Type} [Field k] [CharZero k] [Field K]
+theorem spanEqTop_4 (lim : UniformBounds.SubringCharZeroCondition_2) (rel : UniformBounds.MvPolynomialCardCondition) (argumentInProof_508 : UniformBounds.SubringSubCondition) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) {k K σ : Type} [Field k] [CharZero k] [Field K]
     [Algebra k K] [Fintype σ] [DecidableEq σ] {z : σ → K} {D : σ → Derivation k K K} (f : subringInProof_4 z D) [Algebra AlgebraicClosureCarrier k]
     (fkImpl : IntermediateFieldCharZeroCondition AlgebraicClosureCarrier k) {μ : ValuationSubring K → ℕ} {m : ℕ} {g : K} (g0Impl : g ≠ 0)
     (valuationLtOne : subalgebraInProof_8 D μ m (fun O => (ht z O)⁻¹ ^ (Fintype.card σ + 1)) (g ^ (Fintype.card σ + 1))) :
@@ -34,7 +34,7 @@ theorem spanEqTop_4 (lim : UniformBounds.SubringCharZeroCondition_2) (rel : Unif
     exact isTranscendenceBasisElim prodEvalIdentity f.tb)).1
   have r := (rel AlgebraicClosureCarrier k K _ σ _ D₁ D Function.Embedding.inr f₁ (by rw [z2Impl]; exact f) (Sum.forall.2 ⟨fun i _ => ⟨_, (z1Impl i).symm⟩, fun i n => (n ⟨i, rfl⟩).elim⟩)).2
   obtain ⟨n, ⟨b⟩⟩ : ∃ n, Nonempty (Module.Basis (Fin n) (adjoin k (range z)) K) := ⟨_, ⟨Module.finBasis _ _⟩⟩
-  obtain ⟨d, d0, l, hl⟩ := subMembership k K σ _ z b fun i => f.tb.isAlgebraic_field.isAlgebraic _
+  obtain ⟨d, d0, l, hl⟩ := argumentInProof_508 k K σ _ z b fun i => f.tb.isAlgebraic_field.isAlgebraic _
   obtain ⟨W, red⟩ := UniformBoundedness.RelativeReductionModP.isIntegralIdeal (k := AlgebraicClosureCarrier)
   obtain ⟨M, ptsImage, intermediateFieldInProof_7, -, lm⟩ := lim W red K _ (algebraMap _ K ∘ Z) (l + 1) 1 (span AlgebraicClosureCarrier (range fun q : (τ ⊕ σ → Fin (l + 2)) × Option (Fin n) =>
     (g ^ (Fintype.card σ + 1)) ^ (l + 1) * (∏ i, algebraMap _ K (Z i) ^ (q.1 i).1) * q.2.elim 1 fun i => d * b i)) _ l.succ_pos (fg_span (finite_range _))
@@ -56,7 +56,7 @@ theorem spanEqTop_4 (lim : UniformBounds.SubringCharZeroCondition_2) (rel : Unif
   rw [mul_comm (_ : K)⁻¹, mul_inv_cancel_right₀ (pow_ne_zero _ u.1)] at w
   have hValuePos_27 : (π ^ e)⁻¹ ≠ 0 := inv_ne_zero (pow_ne_zero _ u.1)
   have hG := (span_le (p := submoduleInProof_104 D₁ ((l + 1) * m) (O.valuation (π ^ e)⁻¹ ^ (l + 1) * (ht z O)⁻¹) AlgebraicClosureCarrier o'.2)).2 (range_subset_iff.2 fun q : (τ ⊕ σ → Fin (l + 2)) × Option (Fin n) =>
-    show RelativeInequalityAt D₁ O _ ((g ^ (Fintype.card σ + 1)) ^ (l + 1) * (∏ i, algebraMap _ K (Z i) ^ (q.1 i).1) * q.2.elim 1 fun i => d * b i) _ by
+    show BoundedByJacobianPow D₁ O _ ((g ^ (Fintype.card σ + 1)) ^ (l + 1) * (∏ i, algebraMap _ K (Z i) ^ (q.1 i).1) * q.2.elim 1 fun i => d * b i) _ by
       rw [mul_assoc, mul_comm (_ ^ (l + 1))]
       refine (w.pow (l + 1)).smul ?_
       rw [mul_pow, mul_left_comm]
@@ -72,23 +72,23 @@ theorem spanEqTop_4 (lim : UniformBounds.SubringCharZeroCondition_2) (rel : Unif
   rw [pow_one, one_mul]
   rcases h1.lt_or_eq with h | h
   · exact .inl ⟨_, mul_lt_of_lt_one_right (pow_pos (zero_lt_iff.2 ((map_ne_zero _).2 hValuePos_27)) _) (inv_lt_one_of_one_lt₀ h), fun y q => hG q⟩
-  refine .inr ⟨fun y q => RelativeInequalityAt.mono (hG q) (mul_le_of_le_one_right' (inv_le_one_of_one_le₀ h1)), fun y q =>
+  refine .inr ⟨fun y q => BoundedByJacobianPow.mono (hG q) (mul_le_of_le_one_right' (inv_le_one_of_one_le₀ h1)), fun y q =>
     (span_le (p := submoduleInProof_104 D₁ _ _ AlgebraicClosureCarrier o'.2)).2 (singleton_subset_iff.2 ?_) q⟩
-  have u' : RelativeInequalityAt D O 1 1 1 := ⟨z, fun i => (O.valuation_le_one_iff _).1 ((heightBound z O i).trans h.ge), by
+  have u' : BoundedByJacobianPow D O 1 1 1 := ⟨z, fun i => (O.valuation_le_one_iff _).1 ((heightBound z O i).trans h.ge), by
     rw [show evalInProof D z = 1 from (congrArg Matrix.det (Matrix.ext fun a c => (f.dual a c).trans Matrix.one_apply.symm)).trans Matrix.det_one]
     simp⟩
   have v := w.mul ((r O o _ _ _).2 u')
   rw [mul_one, mul_one, ← h, inv_one, one_pow, mul_one] at v
   exact v
 
-theorem uniformPoints_44 (lim : UniformBounds.SubringCharZeroCondition_2) (rel : UniformBounds.MvPolynomialCardCondition) (subMembership : UniformBounds.SubringSubCondition) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (uniformPoints_9 : UniformPoints.C.SubmoduleSubalgebraCondition_2) (uniformBounds_4 : UniformBounds.SubmoduleSubalgebraCondition) : UniformPoints.C.CardSubmoduleCondition_4 := by
+theorem uniformPoints_44 (lim : UniformBounds.SubringCharZeroCondition_2) (rel : UniformBounds.MvPolynomialCardCondition) (argumentInProof_508 : UniformBounds.SubringSubCondition) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (uniformPoints_9 : UniformPoints.C.SubmoduleSubalgebraCondition_2) (uniformBounds_4 : UniformBounds.SubmoduleSubalgebraCondition) : UniformPoints.C.CardSubmoduleCondition_4 := by
   rintro k K _ _ _ _ submoduleZMod_8 σ _ _ z D f _ μ l fkImpl _ ⟨analyticAtInProof, y, g, ty, n, hg⟩ m hm
   obtain ⟨r, -, ch⟩ := uniformPoints_9 k K submoduleZMod_8 σ z D f
   obtain ⟨D', f', -⟩ := (vEqZero k K submoduleZMod_8 σ y ty).1
   obtain ⟨c, c0, hc⟩ := ch k σ y D' f'
   have eq : ∀ a w x, subalgebraInProof_8 D' μ a w (x * c ^ a) ↔ subalgebraInProof_8 D μ a w x := fun a w x =>
     forall₂_congr fun O o => forall₂_congr fun π _ => by rw [mul_right_comm, hc O o]
-  have sp := spanEqTop_4 lim rel subMembership vEqZero f' fkImpl (mul_ne_zero n (pow_ne_zero l c0))
+  have sp := spanEqTop_4 lim rel argumentInProof_508 vEqZero f' fkImpl (mul_ne_zero n (pow_ne_zero l c0))
     (subalgebraGtPow uniformBounds_4 f' ((eq _ _ _).2 (low fun a q => ((r μ l).1 _).1 (hg a q))) _)
   rw [mul_comm l] at sp
   refine UniformBounds.AdjoinMapTopUniqueTheory.largeImpl (UniformPoints.C.submoduleInProof_30 D μ) (((r μ 0).1 _).2 C.g0Impl) (rangeIdentity_19 uniformPoints_9 uniformBounds_4 f μ) y (c := Fintype.card σ + 1) analyticAtInProof n

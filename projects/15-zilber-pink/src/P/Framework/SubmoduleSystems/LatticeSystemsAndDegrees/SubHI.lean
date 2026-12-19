@@ -24,7 +24,7 @@ theorem submoduleSystemInf {S S' : A.M.Sub ι} (h : A.IsStepGenerated S) (h' : A
 theorem submoduleSystemSup {S S' : A.M.Sub ι} (h : A.IsStepGenerated S) (h' : A.IsStepGenerated S') : A.IsStepGenerated (S ⊔ S') := h.sup h'
 theorem subInProof_16 (t : Matrix κ ι ℚ) {S : A.M.Sub ι} (h : A.IsStepGenerated S) : A.IsStepGenerated (S.map t : A.M.Sub κ) :=
   h.map t
-theorem comapSubmoduleSub (t : Matrix κ ι ℚ) {S : A.M.Sub κ} (h : A.IsStepGenerated S) :
+theorem comapSub (t : Matrix κ ι ℚ) {S : A.M.Sub κ} (h : A.IsStepGenerated S) :
     A.IsStepGenerated (S.comap t : A.M.Sub ι) :=
   h.comap t
 theorem subSubmoduleSystem (t : Matrix κ ι ℤ) {S : A.M.Sub ι} (h : A.IsStepGenerated S) : A.IsStepGenerated (restrictedKernel t S) :=
@@ -33,14 +33,14 @@ theorem submoduleSystemDirectSumSubmodules {S : A.M.Sub ι} {S' : A.M.Sub κ} (h
     A.IsStepGenerated (directSumSubspace S S') :=
   h.directSumSubmodules h'
 theorem submoduleSystemSub_3 {J : Type} [Fintype J] {S : J → A.M.Sub ι} (h : ∀ j, A.IsStepGenerated (S j)) :
-    A.IsStepGenerated (SubmoduleSystem.Sub.pi S : A.M.Sub (ι × J)) := .productSubmodules h
+    A.IsStepGenerated (SubmoduleSystem.Sub.pi S : A.M.Sub (ι × J)) := .pi h
 theorem submoduleSystemSub {J : Type} [Finite J] {S : J → A.M.Sub ι} (h : ∀ j, A.IsStepGenerated (S j)) :
     A.IsStepGenerated (⨅ j, S j) := by
   have := Fintype.ofFinite J; exact Finset.inf_univ_eq_iInf S ▸ .infGtPow _ fun j _ => h j
 theorem submoduleSystem {U : ι → A.M.Sub Unit} (h : ∀ j, A.IsStepGenerated (U j)) : A.IsStepGenerated (BinaryForms.piSubspace U) :=
   submoduleSystemSub fun j => (h j).comap _
 theorem actApp (g : renamingGroup MixedAlphabetIndex) {S : A.M.Sub ι} (h : A.IsStepGenerated S) : A.IsStepGenerated ((A.act.hom g).app ι S) :=
-  h.arithmeticActionImpl g
+  h.act_app g
 theorem closedSub {P : ∀ (ι : Type) [Fintype ι], A.M.Sub ι → Prop}
     (step : ∀ U ∈ A.stepSubspaces, P Unit U)
     (hsum : ∀ {ι κ : Type} [Fintype ι] [Fintype κ] (S : A.M.Sub ι) (S' : A.M.Sub κ),
@@ -85,7 +85,7 @@ theorem IsFiniteStepGenerated.inlBound (h : A.IsFiniteStepGenerated y) {δ : ℝ
   h.subBound_6 fun a => .inr (.inr ⟨_, rfl⟩)
 theorem IsFiniteStepGenerated.valuationStrictBound (h : A.IsFiniteStepGenerated y) (g : renamingGroup MixedAlphabetIndex) : A.IsFiniteStepGenerated (A.toGaussianGeometry.actFiltration g y) :=
   ⟨(h.1.image _).subset (Set.range_subset_iff.2 fun a => ⟨_, ⟨a, rfl⟩, rfl⟩),
-    fun a => (h.2 a).arithmeticActionImpl g⟩
+    fun a => (h.2 a).act_app g⟩
 theorem IsFiniteStepGenerated.box (h : A.IsFiniteStepGenerated y) (h' : A.IsFiniteStepGenerated z) : A.IsFiniteStepGenerated (y ⊞₂ z) := ⟨L2Filtration.rangeStep_4 h.1 h'.1,
   L2Filtration.stepMembership (fun _ => FiniteMassSubmoduleSystem.submoduleSystemSSup) (fun _ => FiniteMassSubmoduleSystem.submoduleSystemSInf) h.1 h'.1 h.2 h'.2⟩
 theorem atTopSubmoduleSystem {S : A.M.Sub ι} (h : A.IsStepGenerated S) :

@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.TensorValuations.LabelSpaceGeometry.CutAndInteriorCoordinates
+public import P.Framework.TensorValuations.LabelSpaceGeometry.CellIndicator
 public import P.Framework.TensorValuations.LiouvilleFlats.DistNonneg
 import P.Framework.TensorValuations.LabelSpaceGeometry.EvalNeTop
 
@@ -49,7 +49,7 @@ private theorem addBound_322 {P : Type} (G : IccMaxData P) (z c p : P) {t η ρ 
 private theorem targetLePow {P : Type} (G : IccMaxData P) {m h : ℕ} {ι : TendstoFinsetSumCondition m → P} {Φ : EuclideanPlane → P} {κ η : ℝ}
     (hm : 2 ≤ m) (hh : 0 < h) (hκ : κ ≤ 1) (hη : 0 < η) (hΦ : DivNatRevTheory.ElimExpCondition G.toTensorValuation Φ)
     (hι : DivNatRevTheory.CondSuccCondition G.toTensorValuation ι Φ κ) :
-    ∑ s : LamDenseIsDenseLamData (2 * m * h), ∑ l, G.d (G.aMemIntermediateField (Φ (withLpToLp_3 s)) (ι (target (oneLeValuation s) l)) (1 / (2 * m * h : ℕ)))
+    ∑ s : GridCell (2 * m * h), ∑ l, G.d (G.aMemIntermediateField (Φ (withLpToLp_3 s)) (ι (target (oneLeValuation s) l)) (1 / (2 * m * h : ℕ)))
         (Φ (withLpToLp_2 (succCastSucc s l))) ≤
       (4 * (κ + 2 / m + η / 2) + 3 / η * (8 * m * (1 / m ^ 2 + 2 * κ))) * (2 * m * h : ℕ) := by
   have hg : (1 : ℝ) ≤ (2 * m * h : ℕ) := by exact_mod_cast (by positivity : 0 < 2 * m * h)
@@ -57,12 +57,12 @@ private theorem targetLePow {P : Type} (G : IccMaxData P) {m h : ℕ} {ι : Tend
   have hρ : κ + 2 / m ≤ 2 := by
     have : (2 : ℝ) / m ≤ 1 := (div_le_one (by positivity)).2 (by exact_mod_cast hm)
     linarith
-  calc _ ≤ ∑ s : LamDenseIsDenseLamData (2 * m * h), ∑ l : weierstrassCurveSubmodule,
+  calc _ ≤ ∑ s : GridCell (2 * m * h), ∑ l : CellLeg,
         (1 / (2 * m * h : ℕ) * (κ + 2 / m + η / 2) + 3 / η * DivNatRevTheory.evalNeTop G.toTensorValuation ι Φ s l) :=
         sum_le_sum fun s _ => sum_le_sum fun l _ =>
           addBound_322 G _ _ _ ht (hΦ.transEqFalseEqTrueLe s l) hη (hι.targetAbsSubLe s l) hρ
     _ = 4 * (κ + 2 / m + η / 2) * (2 * m * h : ℕ) +
-        3 / η * ∑ s : LamDenseIsDenseLamData (2 * m * h), ∑ l : weierstrassCurveSubmodule, DivNatRevTheory.evalNeTop G.toTensorValuation ι Φ s l := by
+        3 / η * ∑ s : GridCell (2 * m * h), ∑ l : CellLeg, DivNatRevTheory.evalNeTop G.toTensorValuation ι Φ s l := by
         simp only [sum_add_distrib, ← mul_sum, sum_const, card_univ, nsmul_eq_mul, Fintype.card_fun,
           Fintype.card_fin, Fintype.card_prod, Fintype.card_bool]
         rw [Nat.cast_pow, add_left_inj]
@@ -78,9 +78,9 @@ theorem distLeTarget {ε : ℝ} (hε : 0 < ε) : ∀ᶠ m : ℕ in atTop, ∃ κ
     ∀ {P : Type} (G : IccMaxData P) (ι : TendstoFinsetSumCondition m → P) (Φ : EuclideanPlane → P),
       (∀ a a' : EuclideanPlane, (∀ i, |a i| ≤ 2) → (∀ i, |a' i| ≤ 2) → G.d (Φ a) (Φ a') ≤ |a 0 - a' 0| + |a 1 - a' 1|) →
       (∀ a : EuclideanPlane, (∀ i, |a i| ≤ 2) → ∀ p, |G.d (Φ a) (ι p) - dist a (withLpToLp p)| ≤ κ) →
-      ∑ s : LamDenseIsDenseLamData (2 * m * h), ∑ l, G.d (G.aMemIntermediateField (Φ (withLpToLp_3 s)) (ι (target (oneLeValuation s) l)) (1 / (2 * m * h : ℕ)))
+      ∑ s : GridCell (2 * m * h), ∑ l, G.d (G.aMemIntermediateField (Φ (withLpToLp_3 s)) (ι (target (oneLeValuation s) l)) (1 / (2 * m * h : ℕ)))
           (Φ (withLpToLp_2 (succCastSucc s l))) ≤ ε * (2 * m * h : ℕ) ∧
-        ∀ e : mvPolynomialMatrix (2 * m * h), G.d (Φ (withLpToLp_2 (lastInProof e))) (ι (elimCenterInvariant (existsTop e))) ≤ ε := by
+        ∀ e : BoundaryEdge (2 * m * h), G.d (Φ (withLpToLp_2 (lastInProof e))) (ι (elimCenterInvariant (existsTop e))) ≤ ε := by
   have hlim : ∀ᶠ m : ℕ in atTop, (12 + 288 / ε) / (m : ℝ) ≤ ε / 2 :=
     (tendsto_const_div_atTop_nhds_zero_nat _).eventually_le_const (half_pos hε)
   filter_upwards [hlim, eventually_ge_atTop 2] with m finsuppSingle_53 hm

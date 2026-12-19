@@ -66,11 +66,11 @@ section Sums
 variable {K : Set W.M.F} {u v : ℕ → MixedSampleSpace → ZMod p}
 
 omit [W.IsDense] in
-theorem sumMemAeval (hK : SmulBoxMatrixInfixlData K) (hm : ∀ i < n, ∀ γ, IsBoundedWeight p γ → D.weightedFiltration γ (u i) ∈ K) {β : ℕ → ℝ → ℝ≥0}
+theorem sumMemAeval (hK : IsPairingAdditiveCone K) (hm : ∀ i < n, ∀ γ, IsBoundedWeight p γ → D.weightedFiltration γ (u i) ∈ K) {β : ℕ → ℝ → ℝ≥0}
     (hβ : ∀ i, IsBoundedWeight p (β i)) : (boxSum (Finset.range n) fun i => D.weightedFiltration (β i) (u i)) ∈ K :=
   (IndepIsDenseTheory.coneGen hK).spanInProof fun i hi => hm i (Finset.mem_range.1 hi) _ (hβ i)
 
-theorem spanIdentity_57 (hK : SmulBoxMatrixInfixlData K) (hm : ∀ i < n, ∀ γ, IsBoundedWeight p γ → D.weightedFiltration γ (u i) ∈ K)
+theorem spanIdentity_57 (hK : IsPairingAdditiveCone K) (hm : ∀ i < n, ∀ γ, IsBoundedWeight p γ → D.weightedFiltration γ (u i) ∈ K)
     (hu : ∀ i < n, IsUniformLocal (u i)) {β β' : ℕ → ℝ → ℝ≥0} (hβ : ∀ i, IsBoundedWeight p (β i)) (hβ' : ∀ i, IsBoundedWeight p (β' i)) :
     (boxSum (Finset.range n) fun i => D.weightedFiltration (β i + β' i) (u i)) =
       (boxSum (Finset.range n) fun i => D.weightedFiltration (β i) (u i)) ⊞₂ boxSum (Finset.range n) fun i => D.weightedFiltration (β' i) (u i) := by
@@ -79,7 +79,7 @@ theorem spanIdentity_57 (hK : SmulBoxMatrixInfixlData K) (hm : ∀ i < n, ∀ γ
   exact IndepIsDenseTheory.spanIdentity fun i hi => D.add (hβ i) (hβ' i) (hu i (Finset.mem_range.1 hi))
 
 omit [W.IsDense] in
-theorem rangeIdentity_35 (hK : SmulBoxMatrixInfixlData K) (hm : ∀ i < n, ∀ γ, IsBoundedWeight p γ → D.weightedFiltration γ (u i) ∈ K)
+theorem rangeIdentity_35 (hK : IsPairingAdditiveCone K) (hm : ∀ i < n, ∀ γ, IsBoundedWeight p γ → D.weightedFiltration γ (u i) ∈ K)
     (hm' : ∀ i < n, ∀ γ, IsBoundedWeight p γ → D.weightedFiltration γ (v i) ∈ K) {β β' : ℕ → ℝ → ℝ≥0} (hβ : ∀ i, IsBoundedWeight p (β i))
     (hβ' : ∀ i, IsBoundedWeight p (β' i)) :
     (boxSum (Finset.range n) fun i => D.weightedFiltration (β i) (u i) ⊞₂ D.weightedFiltration (β' i) (v i)) =
@@ -88,7 +88,7 @@ theorem rangeIdentity_35 (hK : SmulBoxMatrixInfixlData K) (hm : ∀ i < n, ∀ �
     (fun i hi => hm' i (Finset.mem_range.1 hi) _ (hβ' i))
 
 omit [W.IsDense] in
-theorem matrixEqRange_6 (hK : SmulBoxMatrixInfixlData K) (hm : ∀ i < n, ∀ γ, IsBoundedWeight p γ → D.weightedFiltration γ (u i) ∈ K)
+theorem matrixEqRange_6 (hK : IsPairingAdditiveCone K) (hm : ∀ i < n, ∀ γ, IsBoundedWeight p γ → D.weightedFiltration γ (u i) ∈ K)
     (hm' : ∀ i < n, ∀ γ, IsBoundedWeight p γ → D.weightedFiltration γ (v i) ∈ K) {β β' : ℕ → ℝ → ℝ≥0} (hβ : ∀ i, IsBoundedWeight p (β i))
     (hβ' : ∀ i, IsBoundedWeight p (β' i)) :
     conePairing (boxSum (Finset.range n) fun i => D.weightedFiltration (β i) (u i)) (boxSum (Finset.range n) fun j => D.weightedFiltration (β' j) (v j)) =
@@ -98,7 +98,7 @@ theorem matrixEqRange_6 (hK : SmulBoxMatrixInfixlData K) (hm : ∀ i < n, ∀ γ
   rw [matrixIdentity, IndepIsDenseTheory.matrixIdentity_40 hK (hm' j (Finset.mem_range.1 hj) _ (hβ' j))
     (fun i hi => hm i (Finset.mem_range.1 hi) _ (hβ i))]
 
-theorem matrixEqRange_7 (hK : SmulBoxMatrixInfixlData K) (hm : ∀ i < n, ∀ γ, IsBoundedWeight p γ → D.weightedFiltration γ (u i) ∈ K)
+theorem matrixEqRange_7 (hK : IsPairingAdditiveCone K) (hm : ∀ i < n, ∀ γ, IsBoundedWeight p γ → D.weightedFiltration γ (u i) ∈ K)
     (hu : ∀ i < n, IsUniformLocal (u i)) (hind : ∀ i < n, ∀ j < n, i ≠ j → Indep (u i) (u j)) {β β' : ℕ → ℝ → ℝ≥0}
     (hβ : ∀ i, IsBoundedWeight p (β i)) (hβ' : ∀ i, IsBoundedWeight p (β' i)) :
     conePairing (boxSum (Finset.range n) fun i => D.weightedFiltration (β i) (u i)) (boxSum (Finset.range n) fun j => D.weightedFiltration (β' j) (u j)) =
@@ -114,7 +114,7 @@ theorem matrixEqRange_7 (hK : SmulBoxMatrixInfixlData K) (hm : ∀ i < n, ∀ γ
       ((D.eqvRefl (hβ' j)).eqv.aevalEqU (hu j hj')) ((D.eqvRefl (hβ i)).eqv.aevalEqU (hu i (Finset.mem_range.1 hi)))
   · intro h; exact absurd hj h
 
-theorem matrixEqZero_130 (hK : SmulBoxMatrixInfixlData K) (hm : ∀ i < n, ∀ γ, IsBoundedWeight p γ → D.weightedFiltration γ (u i) ∈ K)
+theorem matrixEqZero_130 (hK : IsPairingAdditiveCone K) (hm : ∀ i < n, ∀ γ, IsBoundedWeight p γ → D.weightedFiltration γ (u i) ∈ K)
     (hm' : ∀ i < n, ∀ γ, IsBoundedWeight p γ → D.weightedFiltration γ (v i) ∈ K) (hu : ∀ i < n, IsUniformLocal (u i)) (hvImpl : ∀ i < n, IsUniformLocal (v i))
     (hind : ∀ i < n, ∀ j < n, Indep (v j) (u i)) {β β' : ℕ → ℝ → ℝ≥0} (hβ : ∀ i, IsBoundedWeight p (β i))
     (hβ' : ∀ i, IsBoundedWeight p (β' i)) :

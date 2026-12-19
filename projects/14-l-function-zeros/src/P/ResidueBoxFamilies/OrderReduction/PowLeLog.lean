@@ -7,9 +7,9 @@ public import P.ResidueBoxFamilies.OrderReduction.PadicAlgCl
 public import P.ResidueBoxFamilies.OrderReduction.ExistsNeZeroMatrix4
 public import P.ResidueBoxFamilies.OrderReduction.ExistsNeZeroMatrix5
 public import P.ResidueBoxFamilies.OrderReduction.ExistsNeZeroMatrix2
-public import P.ResidueBoxFamilies.OrderReduction.RIsCoprimeIffGcdEqOne
+public import P.ResidueBoxFamilies.OrderReduction.BoxTransformationErrorBound
 public import P.ResidueBoxProfiles.RationalPointProperty.CoeffConditionGtCard2
-public import P.ResidueBoxFamilies.ProductApproximation.HUSqrtNonneg
+public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
 public import P.ResidueBoxFamilies.OrderReduction.LamEqMul
 
 @[expose] public section
@@ -193,7 +193,7 @@ theorem powLeLog_17 (hS : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) 
   refine ⟨c₄ + diagonalInProof_6 + c₆ + 1, ?_⟩
   intro w sc h η m k₀ k₁ lo U zc z Θ σ Pl rInProof_4 _ _ _ _ e f A q _ _ D R o ε S S₁ realInProof_39 k ν Hn J ϖ lam t hH hE ht hSup
     hZcLeLog_2 hqa hqz hz1Impl cardInProof_128 hMBound_6 submoduleFrame_36 hRBound_2 submoduleFrame_37 hCardLeR hδr hMulNonnegIdentity_15 sqrtInProof_54 hD0 hDS hONonneg_2 hOLePow hε0 hSubMemPow hDifferentiableAtIdentity hLogEqBy_15 hUT isOfFinAddOrderInProof_5 submoduleFrame_38 hM1
-    conjInProof_134 h5 hLogEqBy_11 memComplSingletonIff s
+    conjInProof_134 h5 hLogEqBy_11 argumentInProof_436 s
   have hByIdentity := hE.subfieldIdentity_2
   have subgroupInProof_18 : (10 : ℝ) ^ 6 ≤ sc.T := le_trans (pow_le_pow_right₀ (by norm_num) (by norm_num)) hByIdentity.1
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := le_trans (by norm_num) subgroupInProof_18
@@ -207,7 +207,7 @@ theorem powLeLog_17 (hS : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) 
   have hOneStrictBound_2 : 1 ≤ Θ := hLogEqBy_37.trans hE.logBound_22
   have hc₄ : c₄ ≤ c₄ + diagonalInProof_6 + c₆ + 1 := by omega
   have hAddIdentity_14 : diagonalInProof_6 ≤ c₄ + diagonalInProof_6 + c₆ + 1 := by omega
-  have hValueNeZero_19 : c₆ ≤ c₄ + diagonalInProof_6 + c₆ + 1 := by omega
+  have argumentInProof_432 : c₆ ≤ c₄ + diagonalInProof_6 + c₆ + 1 := by omega
   have hclImpl : ∀ c' ≤ c₄ + diagonalInProof_6 + c₆ + 1, (c' : ℝ) * Real.log sc.T ≤ ((c₄ + diagonalInProof_6 + c₆ + 1 : ℕ) : ℝ) * Real.log sc.T :=
     fun c' hc' => mul_le_mul_of_nonneg_right (by exact_mod_cast hc') hLogEqLogNonneg_5
   have isPreconnectedInProof_12 : ∀ c' ≤ c₄ + diagonalInProof_6 + c₆ + 1, sc.T ^ c' ≤ (t : ℝ) := fun c' hc' => (pow_le_pow_right₀ coefficientNormInProof hc').trans ht
@@ -244,19 +244,19 @@ theorem powLeLog_17 (hS : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) 
   have hG1Impl : (100 : ℝ) ≤ sc.G := le_trans (le_trans (by norm_num) subgroupInProof_18) hG
   have hMatrixLogBound_2 : matrixLog_4 sc h η m k₀ k₁ e f A 2 k c₆ Θ lam ε ϖ t ≤
       matrixLog_4 sc h η m k₀ k₁ e f A 2 k (c₄ + diagonalInProof_6 + c₆ + 1) Θ lam ε ϖ t :=
-    matrixLogBound hValueNeZero_19 hOneStrictBound_2 hLamNonneg_2 hε0 hValueNeZero_16 listHeightLog
+    matrixLogBound argumentInProof_432 hOneStrictBound_2 hLamNonneg_2 hε0 hValueNeZero_16 listHeightLog
   have hMatrixLogIdentity_2 : 0 ≤ matrixLog_4 sc h η m k₀ k₁ e f A 2 k (c₄ + diagonalInProof_6 + c₆ + 1) Θ lam ε ϖ t :=
     matrixLogNonneg (fun π j => (hH.finsuppEqAdd π j).1) hH.hValuePos_2 listHeightLog (by linarith) hLamNonneg_2 hε0 hT0Impl.le
   have hLogEqMulNonneg_14 : 0 ≤ 100 * S₁ ^ 6 * Real.log S := mul_nonneg (by positivity) hLogBound_40
   have hDle : D ≤ S / 10 ^ 10 := by linarith
   have hRS : R ≤ S₁ / 2 := by linarith
   have hPowIdentity_462 : (k : ℝ) * Θ ^ c₆ * ϖ ≤ 1 :=
-    le_trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (hPowEqHc c₆ hValueNeZero_19) (Nat.cast_nonneg k)) hValueNeZero_16) conjInProof_134
-  obtain ⟨wi, R', hEvalGtElim, hAddEqBy_7, hAddEqBy_8, logHeightLeNum⟩ := h₆ hH (padicAlgCl.mono hValueNeZero_19 hE) (isPreconnectedInProof_12 c₆ hValueNeZero_19) hSup hLogEqBy_15 hDifferentiableAtIdentity
-    (fun α => ⟨by linarith [hZcLeLog_2 α, (hQEqNumDivDen α).1, hclImpl c₆ hValueNeZero_19], hqz α, hqa α⟩) hz1Impl cardInProof_128 hMBound_6 submoduleFrame_36 hRBound_2 submoduleFrame_37 hCardLeR hδr
+    le_trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (hPowEqHc c₆ argumentInProof_432) (Nat.cast_nonneg k)) hValueNeZero_16) conjInProof_134
+  obtain ⟨wi, R', hEvalGtElim, hAddEqBy_7, hAddEqBy_8, logHeightLeNum⟩ := h₆ hH (padicAlgCl.mono argumentInProof_432 hE) (isPreconnectedInProof_12 c₆ argumentInProof_432) hSup hLogEqBy_15 hDifferentiableAtIdentity
+    (fun α => ⟨by linarith [hZcLeLog_2 α, (hQEqNumDivDen α).1, hclImpl c₆ argumentInProof_432], hqz α, hqa α⟩) hz1Impl cardInProof_128 hMBound_6 submoduleFrame_36 hRBound_2 submoduleFrame_37 hCardLeR hδr
     hMulNonnegIdentity_15 sqrtInProof_54 hD0 (le_trans (by linarith) hDS) submoduleFrame_38 hM1 (fun v v' => by omega) hONonneg_2 hOLePow hε0 hSubMemPow hPowIdentity_462
-    (fun α => ⟨by linarith [(h5 α).1, hclImpl c₆ hValueNeZero_19], by linarith [(h5 α).2, hclImpl c₆ hValueNeZero_19]⟩) hLogEqBy_11
-    (fun α => by linarith [memComplSingletonIff α, hclImpl c₆ hValueNeZero_19]) hUT s
+    (fun α => ⟨by linarith [(h5 α).1, hclImpl c₆ argumentInProof_432], by linarith [(h5 α).2, hclImpl c₆ argumentInProof_432]⟩) hLogEqBy_11
+    (fun α => by linarith [argumentInProof_436 α, hclImpl c₆ argumentInProof_432]) hUT s
   have hcell : ∀ α, ∃ ζ : NeZeroFamZModCellData w sc (e.matrixInProof_10 2 q α) (ofApply h η (matrixInProof_148 e h η lam A f) α), ResidueFamilyEstimates.NeZeroSubmoduleZModData ζ := by
     intro α
     exact (hSup _ (lamInProof_21 hH α)).2 (e.matrixInProof_10 2 q α)
@@ -322,7 +322,7 @@ theorem powLeLog_17 (hS : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) 
     linarith only [h7, hPowEqBy_458]
   have hValueNonneg : 0 ≤ realInProof_39 := (div_nonneg zero_le_one (by linarith)).trans hCardLeR.hLe_9
   have hCardEqDivNonneg_2 : 0 ≤ ((Fintype.card σ : ℝ) + 3) / sc.T := div_nonneg (by positivity) hT0Impl.le
-  have hlab' : ∀ v, CoeffCondition_3 (e.famBox_2 (ν v) (FamImpl.productSubmodules fun α => (s.ζ α).toFamImpl))
+  have hlab' : ∀ v, CoeffCondition_3 (e.famBox_2 (ν v) (FamImpl.pi fun α => (s.ζ α).toFamImpl))
       ((((⌈(t : ℝ) * sc.G ^ 5⌉₊ + 2 : ℕ) : ℝ)) / t) (o + 3 * realInProof_39 + (Fintype.card σ + 3) / sc.T) := fun v =>
     coeffCondition_54 (coeffConditionGtCard_2 e s.ζ s.good (ν v) hByIdentity hMle) hrange' (by linarith)
   have hInjIdentity_3 := rInProof_2 hH.inj hH.completionIdentityGt wi (by have := hH.powLeCur; omega) hEvalGtElim.2.2 hH.valuePos_5 hRIdentity
@@ -331,7 +331,7 @@ theorem powLeLog_17 (hS : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) 
     (fun α => ⟨by linarith [hZcLeLog_2 α, hclImpl diagonalInProof_6 hAddIdentity_14, Real.log_nonneg (one_le_two : (1 : ℝ) ≤ 2)],
       by linarith [hZcLeLog_2 α, (hQEqNumDivDen α).1, hclImpl diagonalInProof_6 hAddIdentity_14], hqz α, hqa α⟩) cardInProof_128 hLogEqBy_15 hDifferentiableAtIdentity
     (fun α => ⟨by linarith [(h5 α).1, hclImpl diagonalInProof_6 hAddIdentity_14], by linarith [(h5 α).2, hclImpl diagonalInProof_6 hAddIdentity_14]⟩) hLogEqBy_11
-    (fun α => by linarith [memComplSingletonIff α, hclImpl diagonalInProof_6 hAddIdentity_14]) hUT hM1 s.ζ ζ' s.good hζ'
+    (fun α => by linarith [argumentInProof_436 α, hclImpl diagonalInProof_6 hAddIdentity_14]) hUT hM1 s.ζ ζ' s.good hζ'
   have hErrBound := addBound_455 hByIdentity hOLePow hδr hMle tendstoFilter_6
   have hSqrtBound_4 : Θ ^ diagonalInProof_6 * (Real.sqrt ϖ + η ^ (1 / 4 : ℝ) + Real.sqrt (o₁ sc)) * Real.sqrt (Fintype.card σ : ℝ) ≤
       Θ ^ (c₄ + diagonalInProof_6 + c₆ + 1) * (Real.sqrt ϖ + η ^ (1 / 4 : ℝ) + Real.sqrt (o₁ sc)) * Real.sqrt (Fintype.card σ : ℝ) :=
@@ -340,7 +340,7 @@ theorem powLeLog_17 (hS : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) 
       (Real.sqrt_nonneg _)
   have hValueNonneg_85 : 0 ≤ o₁ sc := Real.rpow_nonneg hT0Impl.le _
   have hno := mul_le_mul_of_nonneg_left hMBound_13 hValueNonneg_85
-  have hDistIdentity_7 : CondSuccCondition (e.famBox_7 hH.inj wi t R' hH.completionIdentityGt s.y) (FamImpl.productSubmodules fun α => (ζ' α).toFamImpl)
+  have hDistIdentity_7 : CondSuccCondition (e.famBox_7 hH.inj wi t R' hH.completionIdentityGt s.y) (FamImpl.pi fun α => (ζ' α).toFamImpl)
       ((ε + Θ ^ (c₄ + diagonalInProof_6 + c₆ + 1) * (Real.sqrt ϖ + η ^ (1 / 4 : ℝ) + Real.sqrt (o₁ sc)) + 2 * o₁ sc) * Real.sqrt (Fintype.card σ)) := by
     refine sqrtInProof_11 (yInProof_2 hInjIdentity_3 hMonoIdentity_59) ?_
     linarith only [hSqrtBound_4, hErrBound, hno]

@@ -378,7 +378,7 @@ theorem TwoCosTwoSinTheory.valuationConditionIcc (h2f : IsogenyEstimates.Transce
   obtain ⟨t1, t2⟩ := h2f l Λ ℓ K1 ι l1 r H
   have hg := valuationCondition_2 Λ ℓ (by linarith) t1 t2 i
   have hc := finsuppLeCard Λ ℓ H.hLe_16 i hg
-  have hAlgebraMapNeZero : (0 : ℝ) < ℓ := by linarith
+  have argumentInProof_405 : (0 : ℝ) < ℓ := by linarith
   have hf : ∀ k ∈ Finset.Icc (-(A.CutOutInWeightContainsSpecial Λ ℓ i : ℤ)) (A.CutOutInWeightContainsSpecial Λ ℓ i),
       1 / (4 * (ℓ : ℝ)) ≤ ‖Complex.sin ((Real.pi : ℂ) * (ζ - k * degreeOfInProof Λ i))‖ := by
     intro k _

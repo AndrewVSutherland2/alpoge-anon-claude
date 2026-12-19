@@ -157,7 +157,7 @@ theorem isAdmissibleEqRange (C₁ : ℝ) : ∃ C' : ℕ, ∀ᶠ s : Sc in subIff
   refine ⟨C₂ + C₃ + 1, ?_⟩
   filter_upwards [hC₂, hValuePos_31, sumLeDist hA h₀ C₁, oneLeSubringMembership, lamBound_2, lamBound 1 2, lamBound 1 (C₂ + 2)]
     with s hL hH hF hlo hp hJ2 hJC
-  intro 𝒮 j k Q α ε₁ ε₂ D₁ D₂ U hj hk existsDenCast hQ hLogLePow_12 hα hPowBound_73 hPowBound_75
+  intro 𝒮 j k Q α ε₁ ε₂ D₁ D₂ U hj hk argumentInProof_398 hQ hLogLePow_12 hα hPowBound_73 hPowBound_75
   obtain ⟨ht2Impl, htlImpl, hLamEqDivEqMulInv⟩ := hp
   have hl2Impl : 2 ≤ s.lam := by linarith
   have hJImpl : 2 ≤ s.J := by linarith
@@ -166,7 +166,7 @@ theorem isAdmissibleEqRange (C₁ : ℝ) : ∃ C' : ℕ, ∀ᶠ s : Sc in subIff
   obtain ⟨z, R, hf, hz, hR, hm, hD, good⟩ :=
     hL 𝒮 j k α ε₁ ε₂ D₁ D₂ U hj hα (hPowBound_73.trans idealCondition) (hPowBound_75.trans idealCondition)
   have hk1Impl : (1 : ℝ) ≤ k := by exact_mod_cast hk
-  have hLogEqCeilLtAddOne_3 : (k : ℝ) ≤ s.lam ^ 2 := existsDenCast.trans (by nlinarith)
+  have hLogEqCeilLtAddOne_3 : (k : ℝ) ≤ s.lam ^ 2 := argumentInProof_398.trans (by nlinarith)
   obtain ⟨spanUniv_33, logHeightLeNum⟩ := isRatOff hA hf hz hQ hm
   have hHImpl : d.D ((dataExtIff z R hf hz).ringHomBound (atTopElim (Q, 1))) ≤ ∑ v, d.D (z v) + Real.log Q *
       (radius ((dataExtIff z R hf hz).ringHomBound (atTopElim (Q, 1))).shiftByNegFirstMoment * (∑ v, radius (z v).shiftByNegFirstMoment -
@@ -200,7 +200,7 @@ theorem isAdmissibleEqRange (C₁ : ℝ) : ∃ C' : ℕ, ∀ᶠ s : Sc in subIff
       have h3 : 0 ≤ s.lam ^ C₃ := by positivity
       nlinarith
     nlinarith [hHImpl, hD, key]
-  · refine (good.depGt (hF 𝒮 z R Q hf hz hQ existsDenCast hR hLogLePow_12 hSLeMul_2)).mono (by linarith) ?_
+  · refine (good.depGt (hF 𝒮 z R Q hf hz hQ argumentInProof_398 hR hLogLePow_12 hSLeMul_2)).mono (by linarith) ?_
     rintro p ⟨hg, hr⟩
     have hk0Impl : (0 : ℝ) ≤ k := by linarith
     refine ⟨fun v => ?_, ?_⟩
@@ -232,11 +232,11 @@ theorem polynomialEqIdeal (C₁ : ℝ) (κ : ℕ) : ∃ C' : ℕ, ∀ᶠ s : Sc 
   obtain ⟨ht2Impl, htlImpl, hLamEqDivEqMulInv⟩ := hp
   obtain ⟨hb1, hb2, coeffInProof_53⟩ := hb
   have hMulEqMulLeMul : (5 : ℝ) ≤ k := by exact_mod_cast hk
-  have existsDenCast : (k : ℝ) ≤ s.lam := by linarith
+  have argumentInProof_398 : (k : ℝ) ≤ s.lam := by linarith
   have hlo := hw.mulBoundInProof_2
   have hLoNonneg_2 : 0 < lo s.subringMembership s.lam := by linarith
   obtain ⟨h, a, logHeightLeNum, hDepGtIdentity⟩ :=
-    hC 𝒮 j k Q α ε₁ ε₂ D₁ D₂ U hj (by omega) existsDenCast hQ hLogLePow_12 ⟨by linarith, hα'⟩ hPowBound_73 hPowBound_75
+    hC 𝒮 j k Q α ε₁ ε₂ D₁ D₂ U hj (by omega) argumentInProof_398 hQ hLogLePow_12 ⟨by linarith, hα'⟩ hPowBound_73 hPowBound_75
   set u := √(windowMass s.subringMembership) / (16 * √(n : ℝ) * √s.t) with hu
   have hSubMemPow : ε₁ + ε₂ ≤ 1 / 16 := by rcases le_or_gt (ε₁ + ε₂) 0 with h0 | h0 <;> nlinarith
   have hβ : (k : ℝ) * (lo s.subringMembership s.lam * (ε₁ + ε₂) + 6) ≤
@@ -269,11 +269,11 @@ theorem polynomialEqIdeal (C₁ : ℝ) (κ : ℕ) : ∃ C' : ℕ, ∀ᶠ s : Sc 
     have : 0 ≤ s.lam ^ 4 := by positivity
     nlinarith
   · rw [hcrImpl, mul_add, ← mul_assoc, inv_mul_cancel₀ hLogEqMulNonneg_11.ne', one_mul]
-    have differentiableOnEqExp : 0 ≤ Real.log Q := Real.log_nonneg (by exact_mod_cast hQ)
+    have argumentInProof_397 : 0 ≤ Real.log Q := Real.log_nonneg (by exact_mod_cast hQ)
     have : ((k : ℝ) * lo s.subringMembership s.lam)⁻¹ * (Real.log Q * (radius h * (∑ v, a v - radius h))) ≤
         s.valuationIdentity_5 * Real.log Q := by
       rw [mul_left_comm, mul_comm s.valuationIdentity_5]
-      refine mul_le_mul_of_nonneg_left ?_ differentiableOnEqExp
+      refine mul_le_mul_of_nonneg_left ?_ argumentInProof_397
       rw [inv_mul_le_iff₀ hLogEqMulNonneg_11, Sc.valuationIdentity_5]
       calc _ ≤ (1 + 3 / √s.t) * (k * lo s.subringMembership s.lam ^ 2 * windowMass s.subringMembership) := hH
         _ = _ := by ring

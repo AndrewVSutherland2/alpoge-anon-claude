@@ -493,10 +493,10 @@ theorem exists_irreducibleComponent_isGenericPoint_strictTransformMap [Algebraic
     refine ⟨isIrreducible_singleton.closure, ?_⟩
     intro D hD hsub
     obtain ⟨ξ, hξ⟩ := QuasiSober.sober hD.closure isClosed_closure
-    have hValueNeZero_17 : (S.strictTransformMap i).base η ∈ closure ({ξ} : Set ↥(S.strictTransform_2 i)) := by
+    have argumentInProof_430 : (S.strictTransformMap i).base η ∈ closure ({ξ} : Set ↥(S.strictTransform_2 i)) := by
       rw [hξ]
       exact subset_closure (hsub (subset_closure rfl))
-    obtain ⟨z, hfz, hPowEqDivMulCancel⟩ := frameCondition_2 ξ hValueNeZero_17
+    obtain ⟨z, hfz, hPowEqDivMulCancel⟩ := frameCondition_2 ξ argumentInProof_430
     have hCz : C ⊆ closure ({z} : Set ↥(S.strictTransform_2 (i + 1))) := by
       rw [← hη]
       exact closure_minimal (Set.singleton_subset_iff.mpr hPowEqDivMulCancel) isClosed_closure

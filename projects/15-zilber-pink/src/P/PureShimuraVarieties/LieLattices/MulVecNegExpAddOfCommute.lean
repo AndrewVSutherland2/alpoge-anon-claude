@@ -34,36 +34,36 @@ theorem addLeN : v ∈ submoduleInProof_3 L h a ↔ ad L ℝ h *ᵥ v = a • v 
 theorem submoduleMembership_16 (hu : u ∈ submoduleInProof_3 L h a) (hvImpl : v ∈ submoduleInProof_3 L h b) : ad L ℝ u *ᵥ v ∈ submoduleInProof_3 L h (a + b) := by
   rw [addLeN] at *
   rw [arithmeticEqMvPolynomial, hu, hvImpl, matrixMapSmulEq, smul_mulVec, mulVec_smul, add_smul]
-theorem valueEqZero_591 (hu : u ∈ submoduleInProof_3 L h a) (hvImpl : v ∈ submoduleInProof_3 L h b) (e : a + b ≠ 0) : u ⬝ᵥ isKillingDistinct L ℝ *ᵥ v = 0 := by
+theorem valueEqZero_591 (hu : u ∈ submoduleInProof_3 L h a) (hvImpl : v ∈ submoduleInProof_3 L h b) (e : a + b ≠ 0) : u ⬝ᵥ killingMatrix L ℝ *ᵥ v = 0 := by
   have := vecMulTransposeDotProductMulVecEq (L := L) h u v
   rw [addLeN.1 hu, addLeN.1 hvImpl, mulVec_smul, smul_dotProduct, dotProduct_smul, smul_eq_mul, smul_eq_mul] at this
   exact (mul_eq_zero.1 (by linear_combination this)).resolve_left e
-theorem vEqZero_7 (hy : y ∈ pts L) (e : v ⬝ᵥ isKillingDistinct L ℝ *ᵥ matrixInProof_21 L y *ᵥ v = 0) : v = 0 := by_contra fun h0 => by
+theorem vEqZero_7 (hy : y ∈ periodPoints L) (e : v ⬝ᵥ killingMatrix L ℝ *ᵥ matrixInProof_21 L y *ᵥ v = 0) : v = 0 := by_contra fun h0 => by
   have := hy.2.dotProduct_mulVec_pos h0
   rw [star_trivial, neg_mulVec, ← mulVec_mulVec, dotProduct_neg] at this
   exact this.ne' (neg_eq_zero.2 e)
-theorem continuousLinearMapProj (hy : y ∈ pts L) (W : Submodule ℝ (Fin n → ℝ)) (v : Fin n → ℝ) :
-    ∃ w ∈ W, ∀ u ∈ W, u ⬝ᵥ isKillingDistinct L ℝ *ᵥ matrixInProof_21 L y *ᵥ (v - w) = 0 := by
-  let B : (Fin n → ℝ) →ₗ[ℝ] (Fin n → ℝ) →ₗ[ℝ] ℝ := (Matrix.toLinearMap₂' ℝ (isKillingDistinct L ℝ * matrixInProof_21 L y)).flip
-  have hB : ∀ w u, B w u = u ⬝ᵥ isKillingDistinct L ℝ *ᵥ matrixInProof_21 L y *ᵥ w := fun w u => by
-    rw [mulVec_mulVec]; exact Matrix.toLinearMap₂'_apply' (isKillingDistinct L ℝ * matrixInProof_21 L y) u w
+theorem continuousLinearMapProj (hy : y ∈ periodPoints L) (W : Submodule ℝ (Fin n → ℝ)) (v : Fin n → ℝ) :
+    ∃ w ∈ W, ∀ u ∈ W, u ⬝ᵥ killingMatrix L ℝ *ᵥ matrixInProof_21 L y *ᵥ (v - w) = 0 := by
+  let B : (Fin n → ℝ) →ₗ[ℝ] (Fin n → ℝ) →ₗ[ℝ] ℝ := (Matrix.toLinearMap₂' ℝ (killingMatrix L ℝ * matrixInProof_21 L y)).flip
+  have hB : ∀ w u, B w u = u ⬝ᵥ killingMatrix L ℝ *ᵥ matrixInProof_21 L y *ᵥ w := fun w u => by
+    rw [mulVec_mulVec]; exact Matrix.toLinearMap₂'_apply' (killingMatrix L ℝ * matrixInProof_21 L y) u w
   obtain ⟨w, hw⟩ := (LinearMap.injective_iff_surjective_of_finrank_eq_finrank (f := B.domRestrict₁₂ W W)
     Subspace.dual_finrank_eq.symm).1 ((injective_iff_map_eq_zero _).2 fun w hw =>
       Subtype.ext (vEqZero_7 hy ((hB _ _).symm.trans (LinearMap.congr_fun hw w)))) ((B v).domRestrict W)
   exact ⟨w, w.2, fun u hu => by
     rw [← hB, map_sub, LinearMap.sub_apply, sub_eq_zero]; exact (LinearMap.congr_fun hw ⟨u, hu⟩).symm⟩
-theorem matrixEqV_2 (hy : y ∈ pts L) (v : Fin n → ℝ) : matrixInProof_21 L y *ᵥ matrixInProof_21 L y *ᵥ v = v := by
+theorem matrixEqV_2 (hy : y ∈ periodPoints L) (v : Fin n → ℝ) : matrixInProof_21 L y *ᵥ matrixInProof_21 L y *ᵥ v = v := by
   rw [mulVec_mulVec, matrixEqOne_6 hy.1, one_mulVec]
-theorem matrixIdentity_240 (hy : y ∈ pts L) (e : matrixInProof_21 L y *ᵥ h = -h) :
-    (ad L ℝ h)ᵀ * -(isKillingDistinct L ℝ * matrixInProof_21 L y) = -(isKillingDistinct L ℝ * matrixInProof_21 L y) * ad L ℝ h := by
-  rw [mul_neg, neg_mul, ← mul_assoc, mulIdentity_13, mul_assoc (isKillingDistinct L ℝ) (matrixInProof_21 L y), matrixInProof_71 hy.1 h, e, matrixMapNegEq]
+theorem matrixIdentity_240 (hy : y ∈ periodPoints L) (e : matrixInProof_21 L y *ᵥ h = -h) :
+    (ad L ℝ h)ᵀ * -(killingMatrix L ℝ * matrixInProof_21 L y) = -(killingMatrix L ℝ * matrixInProof_21 L y) * ad L ℝ h := by
+  rw [mul_neg, neg_mul, ← mul_assoc, mulIdentity_13, mul_assoc (killingMatrix L ℝ) (matrixInProof_21 L y), matrixInProof_71 hy.1 h, e, matrixMapNegEq]
   simp only [neg_mul, mul_neg, mul_assoc]
-theorem matrixMemSubmodule_5 (hy : y ∈ pts L) (e : matrixInProof_21 L y *ᵥ h = -h) (hvImpl : v ∈ submoduleInProof_3 L h a) : matrixInProof_21 L y *ᵥ v ∈ submoduleInProof_3 L h (-a) := by
+theorem matrixMemSubmodule_5 (hy : y ∈ periodPoints L) (e : matrixInProof_21 L y *ᵥ h = -h) (hvImpl : v ∈ submoduleInProof_3 L h a) : matrixInProof_21 L y *ᵥ v ∈ submoduleInProof_3 L h (-a) := by
   have := (matrixInProof_71 hy.1).colIdentity h v
   rw [addLeN.1 hvImpl, e, matrixMapNegEq, neg_mulVec, mulVec_smul] at this
   rw [addLeN, neg_smul, this, neg_neg]
 
-theorem matrixEqExp_2 (hy : y ∈ pts L) (e : matrixInProof_21 L y *ᵥ v = -v) : matrixInProof_21 L y * exp (-ad L ℝ v) * matrixInProof_21 L y = exp (ad L ℝ v) := by
+theorem matrixEqExp_2 (hy : y ∈ periodPoints L) (e : matrixInProof_21 L y *ᵥ v = -v) : matrixInProof_21 L y * exp (-ad L ℝ v) * matrixInProof_21 L y = exp (ad L ℝ v) := by
   have h2 := matrixEqOne_6 hy.1
   have := Matrix.exp_conj (matrixInProof_21 L y) (-ad L ℝ v) (IsUnit.of_mul_eq_one _ h2)
   rw [inv_eq_right_inv h2] at this
@@ -71,7 +71,7 @@ theorem matrixEqExp_2 (hy : y ∈ pts L) (e : matrixInProof_21 L y *ᵥ v = -v) 
 
 variable (L) in
 structure ConstVarSaturationData (x h : Fin n → ℝ) : Prop where
-  mem : x ∈ pts L
+  mem : x ∈ periodPoints L
   p : matrixInProof_21 L x *ᵥ h = -h
   triImpl : ad L ℝ h ^ 3 *ᵥ x = ad L ℝ h *ᵥ x
   subalgebraGt : ad L ℝ h * (ad L ℝ h ^ 2 - 1) * ((4 : ℝ) • ad L ℝ h ^ 2 - 1) = 0
@@ -124,7 +124,7 @@ theorem mulMemOfReal (hvImpl : v ∈ submoduleInProof_3 L h 2⁻¹) : v ∈ zzIm
   rw [e, matrixMapSmulEq, smul_mulVec, ← h1] at h2
   exact (Submodule.smul_mem_iff _ (by norm_num : (2⁻¹ : ℝ) ≠ 0)).1
     (h2 ▸ Submodule.smul_mem _ _ (Submodule.subset_span ⟨p, hp, _, rfl⟩))
-theorem idealEqLog (hy : y ∈ pts L) (e : ad L ℝ h *ᵥ matrixInProof_21 L y *ᵥ h = 0) : matrixInProof_21 L y *ᵥ h = -h := by
+theorem idealEqLog (hy : y ∈ periodPoints L) (e : ad L ℝ h *ᵥ matrixInProof_21 L y *ᵥ h = 0) : matrixInProof_21 L y *ᵥ h = -h := by
   obtain ⟨c⟩ := mulEqOneCommMatrix t.mem.2 (matrixIdentity_240 t.mem t.p)
   refine injectiveLieAlgebra hy ((c.ext' fun a _ v hvImpl => ?_).trans (matrixMapNegEq h).symm)
   rw [neg_mulVec, hvImpl, ← add_eq_zero_iff_eq_neg]
@@ -137,7 +137,7 @@ theorem idealEqLog (hy : y ∈ pts L) (e : ad L ℝ h *ᵥ matrixInProof_21 L y 
     add_neg_cancel]
 theorem matrixEqExp (hy : y ∈ hermitianDomain L x) : ∃ b ∈ zzImpl L h, ∃ a ∈ zzImpl L h, ∃ y' ∈ hermitianDomain L x, matrixInProof_21 L y' *ᵥ h = -h ∧
     y = exp (ad L ℝ b) *ᵥ exp (ad L ℝ a) *ᵥ y' := by
-  have hy0 : y ∈ pts L := connectedComponentIn_subset _ _ hy
+  have hy0 : y ∈ periodPoints L := connectedComponentIn_subset _ _ hy
   obtain ⟨c⟩ := mulEqOneCommMatrix t.mem.2 (matrixIdentity_240 t.mem t.p)
   obtain ⟨_, hw, hk⟩ := continuousLinearMapProj hy0 (submoduleInProof_3 L h 1 ⊔ submoduleInProof_3 L h 2⁻¹) h
   obtain ⟨b, hb, a, ha, rfl⟩ := Submodule.mem_sup.1 hw
@@ -145,9 +145,9 @@ theorem matrixEqExp (hy : y ∈ hermitianDomain L x) : ∃ b ∈ zzImpl L h, ∃
   have h1 : ∀ s, s < 0 → c.E s *ᵥ k = 0 := fun s hs => vEqZero_7 t.mem (by
     have h2 := matrixMemSubmodule_5 t.mem t.p (addLeN.2 (c.mulVecMulVecSmulMulVecEq s k))
     have h3 := hk _ (t.vMemSubmodule_2 h2 (neg_pos.2 hs))
-    rw [← c.sumEqV k, mulVec_sum (isKillingDistinct L ℝ), dotProduct_sum, c.sumEqV, Finset.sum_eq_single s
+    rw [← c.sumEqV k, mulVec_sum (killingMatrix L ℝ), dotProduct_sum, c.sumEqV, Finset.sum_eq_single s
       (fun s' _ e => valueEqZero_591 h2 (addLeN.2 (c.mulVecMulVecSmulMulVecEq s' k)) fun h => e (by linarith))
-      fun e => by rw [c.valueEqZero_366 e, zero_mulVec, mulVec_zero (isKillingDistinct L ℝ), dotProduct_zero]] at h3
+      fun e => by rw [c.valueEqZero_366 e, zero_mulVec, mulVec_zero (killingMatrix L ℝ), dotProduct_zero]] at h3
     rwa [traceIdentityTraceMulCommEq])
   have h2 : ad L ℝ (h - (b + a)) *ᵥ k ∈ submoduleInProof_3 L h 1 ⊔ submoduleInProof_3 L h 2⁻¹ := by
     rw [← c.sumEqV k, mulVec_sum]
@@ -209,9 +209,9 @@ theorem matrixEqSubmodule (hc : ∀ y ∈ hermitianDomain L x, ∃ Y, matrixInPr
     rw [hθ.colIdentity, matrixEqV_2 t.mem, mulVecDotProductEq]
     exact neg_mem (Submodule.subset_span ⟨z, hz, u, hu, rfl⟩))
   obtain ⟨l, hl, h3⟩ := continuousLinearMapProj t.mem 𝔩 Z
-  have hMatrixIdentity_76 : ∀ u v, (matrixInProof_21 L x *ᵥ u) ⬝ᵥ isKillingDistinct L ℝ *ᵥ matrixInProof_21 L x *ᵥ v = u ⬝ᵥ isKillingDistinct L ℝ *ᵥ v := fun u v => by
+  have hMatrixIdentity_76 : ∀ u v, (matrixInProof_21 L x *ᵥ u) ⬝ᵥ killingMatrix L ℝ *ᵥ matrixInProof_21 L x *ᵥ v = u ⬝ᵥ killingMatrix L ℝ *ᵥ v := fun u v => by
     rw [← vecMul_transpose, ← dotProduct_mulVec, mulVec_mulVec, mulVec_mulVec, hθ.isKillingDistinct hIsNonarchimedeanBound]
-  have h4 : ∀ u ∈ 𝔩, u ⬝ᵥ isKillingDistinct L ℝ *ᵥ (Z - l) = 0 := fun u hu => (hMatrixIdentity_76 _ _).symm.trans (h3 _ (l1 hu).1)
+  have h4 : ∀ u ∈ 𝔩, u ⬝ᵥ killingMatrix L ℝ *ᵥ (Z - l) = 0 := fun u hu => (hMatrixIdentity_76 _ _).symm.trans (h3 _ (l1 hu).1)
   have h5 : matrixInProof_21 L x *ᵥ (Z - l) = -(Z - l) := eq_neg_of_add_eq_zero_left (vEqZero_7 t.mem (by
     have hm : matrixInProof_21 L x *ᵥ (Z - l) + (Z - l) ∈ 𝔩 := by
       rw [mulVec_sub, hZImpl, show -Z - matrixInProof_21 L x *ᵥ l + (Z - l) = -(matrixInProof_21 L x *ᵥ l + l) by abel]

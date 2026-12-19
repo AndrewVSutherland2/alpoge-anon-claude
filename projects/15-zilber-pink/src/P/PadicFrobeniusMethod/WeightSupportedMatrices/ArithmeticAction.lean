@@ -1,5 +1,5 @@
 import P.PadicFrobeniusMethod.WeightSupportedMatrices.SubalgebraDerivationCondition
-import P.PadicFrobeniusMethod.WeightSupportedMatrices.RowCoordinates
+import P.PadicFrobeniusMethod.WeightSupportedMatrices.UncountablePadicInt
 
 set_option autoImplicit false
 set_option linter.style.haveILetI false
@@ -278,19 +278,19 @@ theorem varAtlas (valuationEqMinpoly : PadicFrobenius.CoprimeSubalgebraCondition
   have ws : ∀ {h}, (∃ y, U C e.w h y) → ∃ y ∈ D.submoduleSubmodule ⊤ D.y₀, subfieldInProof_2 e.w C (map (algebraMap ℤ _) h) y := fun ⟨y, u⟩ =>
     ⟨y, ⟨u.elim fun _ c => c.1.1, (Pi.basisFun ℝ _).sum_repr (y - D.y₀) ▸ sum_mem fun i _ => Submodule.smul_mem _ _
       (Submodule.subset_span ⟨Pi.single i 1, trivial, funext fun j => by simp [isAdicCompleteIdeal, Pi.single_apply, apply_ite]⟩)⟩, un.2 u⟩
-  have existsCastSubmatrix : ∀ y, MvPolynomialIsHomogeneousCondition_4 e.w C y → ∃ a ∈ e.𝒜 3, ∃ g ∈ e.𝒢, ∃ j x E, SubringSubtypeCondition a g j ∧ a.subringInProof_3 x y E := fun y h => by
+  have argumentInProof_466 : ∀ y, MvPolynomialIsHomogeneousCondition_4 e.w C y → ∃ a ∈ e.𝒜 3, ∃ g ∈ e.𝒢, ∃ j x E, SubringSubtypeCondition a g j ∧ a.subringInProof_3 x y E := fun y h => by
     obtain ⟨g, hg, x, E, o, m⟩ := e.addGtCard.2.2.2.evalEqFderiv p hp.out e.fix.1 e.w y h
     obtain ⟨a, ha, j, x', q, -, -, on⟩ := e.matrixInProof_50.ballContinuousAt g hg (x.codRestrict e.w.V m) y E o
     exact ⟨a, ha, g, hg, j, x', E, fun x y E o => ⟨E, (on x y E).1 o⟩, (on x' y E).2 (q.symm ▸ o)⟩
   refine ⟨e.matrixInProof_50.all, fun a h => (e.matrixInProof_50.phi _ a h).1, fun a h => (e.matrixInProof_50.fn _ a h).imp fun _ => Exists.imp fun _ => And.left,
-    e.matrixInProof_50.eta _, e.matrixInProof_50.fin 1 (Nat.coprime_one_left p), existsCastSubmatrix, fun k h h' a b c d => ?_,
+    e.matrixInProof_50.eta _, e.matrixInProof_50.fin 1 (Nat.coprime_one_left p), argumentInProof_466, fun k h h' a b c d => ?_,
     fun y y' i a b c => (e.oneLtLog.red y y').2 ⟨i, a, b, c⟩, fun a ha b hb x x' y E E' o o' => ?_, ?_, mvPolynomialEqT⟩
   · obtain ⟨_, α, -, -, -, -, u⟩ := e.oneLtLog.dense.1 k _ _ (a.map _) (b.map _) (ws c) (ws d)
     exact ⟨_, un.1 (by rwa [_root_.map_mul])⟩
   · obtain ⟨c, hc, η, η', _, _, _, v, v', -⟩ := e.matrixInProof_50.meet _ a ha b hb x x' y E E' o o'
     exact ⟨c, hc, η, η', pMemIdeal v, pMemIdeal v'⟩
   obtain ⟨k, h, -, ⟨i, ch, -⟩, -⟩ := e.oneLtLog.idealIdentity_2.2
-  obtain ⟨a, ha, g, hg, j, x, E, inrLeValuation, on⟩ := existsCastSubmatrix D.y₀ ⟨i, ch⟩
+  obtain ⟨a, ha, g, hg, j, x, E, inrLeValuation, on⟩ := argumentInProof_466 D.y₀ ⟨i, ch⟩
   haveI := (e.matrixInProof_50.phi _ a ha).1
   haveI : CharP (a.R ⧸ Ideal.span {(p : a.R)}) p := (CharP.charP_iff_prime_eq_zero hp.out).2 (by
     rw [← map_natCast (idealSpan_3 p a.R), matrixIdentity_91])

@@ -23,7 +23,7 @@ theorem ringHomBound (l2Impl : MinpolyIdentityIsOpenCondition) (expLeNorm : IsOp
     ⟨0, c3Impl, Filter.eventually_of_mem (c1.mem_nhds c3Impl) fun w m => let ⟨γ, u, δ, v, p, o, e⟩ := s (ofNatCond.le ⟨w, m, rfl⟩)
       ⟨_, ⟨(γ, δ), ⟨OptimalSubvarieties.baseVarInProof_2 a.l u, subMembershipLePow x₀.lv _ h3 v⟩, rfl⟩, p, o, e.symm⟩⟩
   replace v := (ofNatCond.ge.trans v).trans (t γ u).2.1.le
-  exact v.trans (statement_eq_proof_type a l1 subIsSymm (t γ u).1 (v n1) (t γ u).2.2.le).le
+  exact v.trans (slice_eq_of_mem_of_dim_le a l1 subIsSymm (t γ u).1 (v n1) (t γ u).2.2.le).le
 
 theorem top [Fintype κ] {c₀ 𝒯} (hg : OptimalSubvarieties.ValuationCondition g M c₀ 𝒯) (D : OptimalSubvarieties.distLeAdd g r M 𝔲) {θ : MatrixMvPolynomialCondition B.D.n ℝ → κ → ℂ} (n0 : ∀ y ∈ B.D.X, θ y ≠ 0)
     (M0 : 0 < M) {Θ : B.P r → κ' → ℂ} (finsuppAntidiagIffDegree : ∀ x ∈ B.X r, ∀ z ∈ B.X r, IdealIndRenameBindData (Θ x) (Θ z) ↔ z ∈ fixedFieldMemIcc M (submoduleSubmodule (detNeAlgebraMap g 𝔲, ⊥) x))
@@ -39,7 +39,7 @@ theorem top [Fintype κ] {c₀ 𝒯} (hg : OptimalSubvarieties.ValuationConditio
       ∀ z ∈ submoduleSubmodule (detNeAlgebraMap g 𝔲, ⊥) p, ∀ γ, baseVarInProof γ → ∀ δ ∈ B.D.subMembership 3, Q s ((N + 2) ^ (e + 1)) (valuationStrictBound γ δ z)) →
       (∀ p ∈ F, ∀ q ∈ F, IdealIndRenameBindData (Θ p) (Θ q) → p = q) → C * Y ^ ε < F.card → ∃ p ∈ F, ClosedConditionDimCondition (B.X r) Θ (aevalIdentity_2 M 𝔲) V p := by
   classical
-  have submoduleInProof_8 := a.b.extInProof_2 g r M c₀ 𝒯 hg
+  have argumentInProof_510 := a.b.extInProof_2 g r M c₀ 𝒯 hg
   have tr : ∀ γ, baseVarInProof γ → ∀ δ ∈ B.D.subMembership 3, ∀ W, ClosedImpl (B.X r) (isHomogeneousIdentity Θ) W → ClosedImpl (B.X r) (isHomogeneousIdentity Θ) (valuationStrictBound γ δ '' W) ∧
       (Subvariety (B.X r) (isHomogeneousIdentity Θ) W → Subvariety (B.X r) (isHomogeneousIdentity Θ) (valuationStrictBound γ δ '' W)) ∧
         dim (B.X r) (isHomogeneousIdentity Θ) (valuationStrictBound γ δ '' W) = dim (B.X r) (isHomogeneousIdentity Θ) W := fun γ i δ d W hW => by
@@ -48,12 +48,12 @@ theorem top [Fintype κ] {c₀ 𝒯} (hg : OptimalSubvarieties.ValuationConditio
       fun T => and_congr_right fun h => (and_iff_right (wSubsetX_2 hW h)).trans eq_comm] at a1 a2 a3
     exact ⟨a1, a2, congrArg sSup a3⟩
   have mm := fun γ i δ d x h => submoduleSubmoduleIdentity_2 (γ := γ) (δ := δ) (x := x) (B := B) traceMemSpan l1 D.symm i d h
-  obtain ⟨Γ, hΓ⟩ := submoduleInProof_8.fin
+  obtain ⟨Γ, hΓ⟩ := argumentInProof_510.fin
   obtain ⟨T, t1, t2⟩ := submoduleZModEqAlg (subMembershipLePow x₀.lv B.D (one_dvd 3)) ((x₀.idx B.D).1 M M0).2
   obtain ⟨⟨𝒮, s0, s1⟩, s2⟩ := a.b.conjInProof_11 g r M c₀ 𝒯 hg 𝔲 D
   let J := {i : (SiegelModularVarieties.submoduleAddSubmonoid (g + r) × memPts B.D.n) × OptimalSubvarieties.mvPowerSeries_2 g r M 𝔲 | i ∈ ((Γ : Set _) ×ˢ T) ×ˢ 𝒮 ∧ baseVarInProof i.1.1 ∧ i.1.2 ∈ B.D.subMembership 3}
   have : Fintype J := (((Γ.finite_toSet.prod t1).prod s0).subset fun _ h => h.1).fintype
-  choose Z hZImpl using fun i : J => OptimalSubvarieties.N.subgroupMembership_5 a.G a.l submoduleInProof_8 i.1.2 i.2.2.1
+  choose Z hZImpl using fun i : J => OptimalSubvarieties.N.subgroupMembership_5 a.G a.l argumentInProof_510 i.1.2 i.2.2.1
   choose f f1 f2 using fun i : J => OptimalSubvarieties.N.evalEqZero_10 (intermediateFieldIdentity (OptimalSubvarieties.co M) θ) {z ∈ valuationStrictBound i.1.1.1 i.1.1.2 '' V | z.1 ∈ (Z i).Z}
   choose C hC using fun i : J => hC (f i) (ε / (e + 1 : ℕ)) (fun P m => (f1 i P m).1) (by positivity)
   refine ⟨|∑ i, C i| * 3 ^ ε, fun s k N Y F hMap_4 hNLeY h1 h2 h4 => ?_⟩
@@ -66,7 +66,7 @@ theorem top [Fintype κ] {c₀ 𝒯} (hg : OptimalSubvarieties.ValuationConditio
     obtain ⟨b3Impl, -, -, _, -, b4Impl⟩ := s2 W _ b2Impl
     obtain ⟨z, z1Impl, z2Impl⟩ : ∃ z ∈ submoduleSubmodule (detNeAlgebraMap g 𝔲, ⊥) p, z.1 ∈ W.Z := ⟨(_, p.2), ⟨(((a.l.extInProof_3 g r).2.2 _ m.1).2.2.2.2.2 𝔲 D.symm).2.2.2.ge
       ⟨_, (b4Impl.self_of_nhdsWithin m.1).1, rfl⟩, Set.mem_of_eq_of_mem (congrArg (fun τ => AdelicGaloisAction.degreeOfEqMinpoly B.e (B.π τ) p.2)
-        (by ext i j; simp [OptimalSubvarieties.rankLeMinpoly, OptimalSubvarieties.distBound_6])) (TorCondition.yMemSubmoduleSubmodule (filterMembership m))⟩, (b4Impl.self_of_nhdsWithin m.1).2⟩
+        (by ext i j; simp [OptimalSubvarieties.rankLeMinpoly, OptimalSubvarieties.lowerRightBlock])) (TorCondition.yMemSubmoduleSubmodule (filterMembership m))⟩, (b4Impl.self_of_nhdsWithin m.1).2⟩
     obtain ⟨powMemAddSubmonoid, -, finCasesExacts⟩ := subfieldInProof_23 a l1 D.symm m z1Impl
     obtain ⟨γ, g1, δ, g2, continuousLinearMapInProof⟩ := red z powMemAddSubmonoid
     obtain ⟨⟨γ', subgroupInProof_2, decayLog, liftExistsNatGe⟩, δ', impLieMem, subDep_3, finrankPosTransLe⟩ := And.intro (hΓ γ g1).2 (t2 δ g2)
@@ -148,8 +148,8 @@ theorem monoDepGt_2 (y₀ : SubgroupZModSpanIdentityDerivation) (l2Impl : Minpol
         n hV hε).imp fun C h s hs k N F n1 hF => ?_
       obtain ⟨γ₁, i₁, δ₁, d₁, r₁⟩ := red s hs
       refine h ⟨_, r₁⟩ k ⌊N⌋₊ N F n1 (Nat.floor_le (by linarith)) fun p m => ⟨(hF p m).1, (hF p m).2.1, fun z u γ i δ d => ?_⟩
-      obtain ⟨v, -, ⟨𝔮, n₁, v1, v2⟩, U, n₂, v3, gLePow, isDedekindDomainHeightOneSpectrum, v6, hCardEqCardFin⟩ := hF p m
-      exact (nb _ s hs p (wSubsetX_2 hV v) ⟨𝔮, n₁, Nat.cast_le.2 (Nat.le_floor v1), v2⟩ ⟨U, n₂, v3, gLePow, isDedekindDomainHeightOneSpectrum, Nat.cast_le.2 (Nat.le_floor v6), hCardEqCardFin⟩
+      obtain ⟨v, -, ⟨𝔮, n₁, v1, v2⟩, U, n₂, v3, gLePow, argumentInProof_181, v6, hCardEqCardFin⟩ := hF p m
+      exact (nb _ s hs p (wSubsetX_2 hV v) ⟨𝔮, n₁, Nat.cast_le.2 (Nat.le_floor v1), v2⟩ ⟨U, n₂, v3, gLePow, argumentInProof_181, Nat.cast_le.2 (Nat.le_floor v6), hCardEqCardFin⟩
         z u γ₁ γ i₁ i δ₁ d₁ δ d).imp fun _ w => ⟨w.1, rangePolynomialIdentityLe w.2.1 (Nat.pow_le_pow_right (by omega) n.le_succ), w.2.2⟩
     refine (evalEqSuccAbove _ _ (submoduleSubmoduleGt_2 a l1 D.symm fun β _ δ ε hε => toSubtypeValuationIdentity c0 hε ltMinMin cn M0 h3 hb PP) 0 hV hε).imp fun C h k N F n1 hF =>
       h () k N N F (Nat.one_le_cast.2 n1) le_rfl fun p m => ⟨(hF p m).1, (hF p m).2.1, fun z u γ i δ d => ?_⟩
@@ -161,11 +161,11 @@ theorem monoDepGt_2 (y₀ : SubgroupZModSpanIdentityDerivation) (l2Impl : Minpol
     obtain ⟨⟨_, -, -, -, t⟩, _, -, -, -, t'⟩ := And.intro ((traceMemSpan g r B).1 γ₀ (OptimalSubvarieties.baseVarInProof_2 a.l g1) δ₀ (subMembershipLePow x₀.lv _ h3 g2)) ((traceMemSpan g r B).1 γ i δ d)
     obtain ⟨l', -, -, t1, t2⟩ := t l
     obtain ⟨l'', -, -, t3Impl, univPiFinset⟩ := t' l'
-    obtain ⟨ltOfLeOfNeSubAddCancel, powBoundInProof_10, submoduleIffSubalgebra, -⟩ := t2 w w1Impl
-    rw [← show z = valuationStrictBound γ₀ δ₀ w from subgroupInProof_2] at ltOfLeOfNeSubAddCancel powBoundInProof_10 submoduleIffSubalgebra
-    obtain ⟨-, t8, t9, -⟩ := univPiFinset z ltOfLeOfNeSubAddCancel
+    obtain ⟨argumentInProof_482, powBoundInProof_10, submoduleIffSubalgebra, -⟩ := t2 w w1Impl
+    rw [← show z = valuationStrictBound γ₀ δ₀ w from subgroupInProof_2] at argumentInProof_482 powBoundInProof_10 submoduleIffSubalgebra
+    obtain ⟨-, t8, t9, -⟩ := univPiFinset z argumentInProof_482
     refine ⟨l'', t8 (powBoundInProof_10 ((((L _ _).1 v2).2 w).1 continuousLinearMapInProof)), rangePolynomialIdentityLe (t3Impl _ (t1 _ v3)) (by rw [pow_one]; omega), t9.ge.trans ((Set.image_mono
-      (ringHomBound a x₀ traceMemSpan l1 h3 l2Impl expLeNorm D.symm ltOfLeOfNeSubAddCancel (submoduleIffSubalgebra.ge.trans ?_))).trans (submoduleSubmoduleIdentity_2 traceMemSpan l1 D.symm i d z1Impl).2.1.le)⟩
+      (ringHomBound a x₀ traceMemSpan l1 h3 l2Impl expLeNorm D.symm argumentInProof_482 (submoduleIffSubalgebra.ge.trans ?_))).trans (submoduleSubmoduleIdentity_2 traceMemSpan l1 D.symm i d z1Impl).2.1.le)⟩
     rintro _ ⟨o, oneMemPow, rfl⟩
     exact gLePow.ge ⟨γ₀, g1, δ₀, g2, o, w2Impl.le oneMemPow, rfl⟩
   exact ⟨fun g => PrimesPminLogPminData.mono (key g) fun M _ h r 𝔲 D h3 B κ _ θ 𝒯 hb => (h r 𝔲 D h3 B κ θ 𝒯 hb).1,

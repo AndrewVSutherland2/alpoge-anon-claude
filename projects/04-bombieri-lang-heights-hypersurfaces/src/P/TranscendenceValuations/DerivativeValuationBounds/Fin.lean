@@ -5,9 +5,9 @@ set_option autoImplicit false
 namespace UniformBounds.IsAlgebraicFieldHomCongrTheory
 open MvPolynomial
 
-theorem fin (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (natDegreeBound : UniformBounds.UpdateSubringCondition) (eta : UniformBounds.ValuationSubringPolynomialCondition) (subMembership : UniformBounds.SubringSubCondition) : UniformBounds.MvPolynomialEvalCondition_4 := by
+theorem fin (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (natDegreeBound : UniformBounds.UpdateSubringCondition) (eta : UniformBounds.ValuationSubringPolynomialCondition) (argumentInProof_508 : UniformBounds.SubringSubCondition) : UniformBounds.MvPolynomialEvalCondition_4 := by
   intro Ω R _ _ _ _ _ κ _ _ y D f
-  refine powMemSubmodule_2 (fun O i t o q z p => ?_) vEqZero natDegreeBound eta subMembership f
+  refine powMemSubmodule_2 (fun O i t o q z p => ?_) vEqZero natDegreeBound eta argumentInProof_508 f
   have p' : O.valuation (Function.update y i t i) < 1 := by rwa [Function.update_self]
   have q' : ∀ P : MvPolynomial κ Ω, P ≠ 0 → i ∉ P.vars → O.valuation (aeval (Function.update y i t) P) = 1 := fun P n v => by
     refine Eq.trans (congrArg _ ?_) (q P n v)

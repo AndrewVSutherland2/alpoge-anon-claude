@@ -7,8 +7,8 @@ public import P.Framework.GaussianModelRealization.PartitionPaths.HIDependsOn
 
 noncomputable section
 open scoped NNReal NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.LogZeroIsGaloisTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.LogZeroIsGaloisTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -30,14 +30,14 @@ theorem matrixBound_89 (w : PairMemDomUpperData L) {T matrixInProof_20 t : ℝ} 
   have hHImpl : ArithmeticProofFramework.ResidueGeometry.H Z ≤ T ^ 2 := by nlinarith
   have hLogBound_37 : Real.log T ≤ T := (Real.log_le_sub_one_of_pos hT0Impl).trans (by linarith)
   have hLogIdentity_19 : Real.log t ≤ matrixInProof_20 := (Real.log_le_sub_one_of_pos (by linarith)).trans (by linarith)
-  have differentiableOnEqExp : Real.log (T * t) ≤ T + matrixInProof_20 := by
+  have argumentInProof_397 : Real.log (T * t) ≤ T + matrixInProof_20 := by
     rw [Real.log_mul (by linarith) (by linarith)]; linarith
   have hR₀ : t * 20 * T * (1 + Real.log (T * t)) + 3 ≤ (matrixInProof_105 matrixInProof_20 T : ℝ) := by
     have h1 : t * 20 * T * (1 + Real.log (T * t)) ≤ matrixInProof_20 * 20 * T * (1 + T + matrixInProof_20) := by
-      have hAlgebraMapNeZero : 0 ≤ 1 + Real.log (T * t) := by
+      have argumentInProof_405 : 0 ≤ 1 + Real.log (T * t) := by
         have := Real.log_nonneg (by nlinarith : (1 : ℝ) ≤ T * t); linarith
       calc t * 20 * T * (1 + Real.log (T * t)) ≤ matrixInProof_20 * 20 * T * (1 + Real.log (T * t)) := by
-            apply mul_le_mul_of_nonneg_right _ hAlgebraMapNeZero
+            apply mul_le_mul_of_nonneg_right _ argumentInProof_405
             nlinarith
         _ ≤ matrixInProof_20 * 20 * T * (1 + T + matrixInProof_20) := by
             apply mul_le_mul_of_nonneg_left _ (by positivity)
@@ -83,4 +83,4 @@ theorem matrixBound_89 (w : PairMemDomUpperData L) {T matrixInProof_20 t : ℝ} 
       nlinarith [Real.sqrt_nonneg T, sq_nonneg (3 - matrixInProof_20 * (2 * √T)), Real.sqrt_le_sqrt (show (100:ℝ) ≤ T from hT)]
     nlinarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.LogZeroIsGaloisTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.LogZeroIsGaloisTheory

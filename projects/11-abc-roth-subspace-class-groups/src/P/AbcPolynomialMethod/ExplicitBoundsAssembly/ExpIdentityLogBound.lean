@@ -49,7 +49,7 @@ private lemma logBound_72 :
   obtain ⟨hpos, -, hle⟩ := expIdentity_89
   set y := Real.exp (-Real.log 2 / 4)
   have hb : (0.159 : ℝ) ≤ 1 - y := by linarith
-  have differentiableOnEqExp : Real.log 0.159 ≤ Real.log (1 - y) := Real.log_le_log (by norm_num) hb
+  have argumentInProof_397 : Real.log 0.159 ≤ Real.log (1 - y) := Real.log_le_log (by norm_num) hb
   have hc : (1 / 256 : ℝ) ≤ 0.159 ^ 3 := by norm_num
   have hl : Real.log (1 / 256) ≤ Real.log ((0.159 : ℝ) ^ 3) := Real.log_le_log (by norm_num) hc
   rw [Real.log_pow, one_div, Real.log_inv, show (256 : ℝ) = 2 ^ 8 by norm_num, Real.log_pow] at hl

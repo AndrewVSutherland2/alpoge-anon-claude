@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.AckermannDegreeBounds.DerivIdealSheafIteratePowLe
+import P.TranscendenceValuations.AckermannDegreeBounds.RelationDegreeAndPrimeCount
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
 
@@ -51,7 +51,7 @@ theorem aevalEqRange [CharZero k] [IsAlgClosed Ω] (hT : 2 ≤ T) (hS : TotalDeg
     (isIntegral_algebraMap (x := (⟨z' i, Algebra.subset_adjoin ⟨i, rfl⟩⟩ : Algebra.adjoin k (range z'))))
   have valuationEqOne_8 : AlgebraicIndependent k fun a => aeval z' (lin (c a)) := aEqZero_3.2 ((Nat.cast_le.2 (Fintype.card_fin _).le).trans
     ((aEqZero_3.1 i1Impl).trans (finrankBound_2 (t := fun a => aeval z' (lin (c a))) fun i => (int i.1).isAlgebraic)))
-  obtain ⟨d, hd⟩ := ValuationHeightToolkit.D.cardNeOne (k := k) _ ((finite_of_encard_le_coe (ValuationHeightToolkit.D.aevalEqEncard z' (fun a => lin (c a)) (subEqSubmoduleSystem valuationEqOne_8)
+  obtain ⟨d, hd⟩ := ValuationHeightToolkit.D.cardNeOne (k := k) _ ((finite_of_encard_le_coe (ValuationHeightToolkit.D.aevalEqEncard z' (fun a => lin (c a)) (isIntegrallyClosed_adjoin_range valuationEqOne_8)
     int Ω fun a => aeval z (lin (c a)))).insert z)
   obtain ⟨Y, y0Impl, y1Impl, y2⟩ : ∃ Y : Option (Fin (Fintype.card I)) → MvPolynomial ι k, (∀ o, (Y o).totalDegree ≤ 1) ∧ Y none = lin d ∧
     ∀ a, lin (c a) = Y (some a) := ⟨fun o => lin (o.elim d c), fun _ => l1 _, rfl, fun _ => rfl⟩
@@ -59,7 +59,7 @@ theorem aevalEqRange [CharZero k] [IsAlgClosed Ω] (hT : 2 ≤ T) (hS : TotalDeg
   obtain ⟨R, -, r2, addBound⟩ := irreducibleIff (by omega) hS Y (fun o => (y0Impl o).trans (by omega)) hz valuationEqOne_8 fun i => by
     simp only [← y2]; exact (int i).isAlgebraic
   refine ⟨aeval Y R, aevalIff_15.2 ((comp_aeval_apply Y (aeval z') R).trans ((addBound R).2 dvd_rfl)), fun h => hn ?_,
-    (aevalLeTotalDegree_8 y0Impl R).trans ((mul_one _).trans_le (r2.trans (derivIdealSheafIterate_pow_le hT _)))⟩
+    (aevalLeTotalDegree_8 y0Impl R).trans ((mul_one _).trans_le (r2.trans (succ_mul_pow_le_pow_two_mul hT _)))⟩
   obtain ⟨O, r, o, hr, e⟩ := overIdentity (k := k) (y' := fun o => aeval z' (Y o)) (y := fun o => aeval z (Y o)) fun P hP =>
     Ideal.mem_of_dvd _ ((addBound P).1 (aevalIff_15.1 hP)) (aevalIff_15.2 ((comp_aeval_apply Y (aeval z) R).symm.trans (aevalIff_15.1 h)))
   have ev := hr.aeval o (oMembership_18 (hc O o) fun a => (e (some a)).1)

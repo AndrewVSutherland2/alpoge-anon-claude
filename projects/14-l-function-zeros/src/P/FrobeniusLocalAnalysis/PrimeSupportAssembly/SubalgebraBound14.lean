@@ -103,7 +103,7 @@ theorem logLePow_95 {N Z x algebraMapInProof δ e : ℝ} {k j : ℕ} (inlInr : 0
     have d3 : Z ^ (k + 7) = Z ^ 2 * (Z ^ 5 * Z ^ k) := by ring
     have mulLePow : 48 * (Z + 1) ≤ Z ^ 2 := by nlinarith
     have valuationIdentity_8 : 0 ≤ Z ^ 5 * Z ^ k := by positivity
-    have valueEqZero_18 := mul_le_mul_of_nonneg_right mulLePow valuationIdentity_8
+    have argumentInProof_441 := mul_le_mul_of_nonneg_right mulLePow valuationIdentity_8
     rw [d2] at d1
     rw [d3]
     linarith
@@ -186,14 +186,14 @@ theorem filterLeDist {algebraMapInProof T e δ' : ℝ} (hAlgebraMapNonneg : 0 �
 end ResIsGaloisTheory
 
 theorem subalgebraBound_18 :
-    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 primitiveElementConstantImpl c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
-    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl), x₀ ≤ subalgebraInProof.x →
+    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 argumentInProof_152 c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
+    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152), x₀ ≤ subalgebraInProof.x →
     ∀ {Γ : Type} [Fintype Γ] (V : MixedSampleSpace → Γ), IsUniformLocal V → Real.log (Fintype.card Γ) ≤ R.Z →
-    ∀ ρ : ℝ≥0, 1 ≤ ρ → (ρ : ℝ) ≤ R.Z → ∀ δ : ℝ, (subalgebraInProof.x * (1 + Real.exp (R.Z ^ primitiveElementConstantImpl)))⁻¹ ≤ δ → δ ≤ 1 →
+    ∀ ρ : ℝ≥0, 1 ≤ ρ → (ρ : ℝ) ≤ R.Z → ∀ δ : ℝ, (subalgebraInProof.x * (1 + Real.exp (R.Z ^ argumentInProof_152)))⁻¹ ≤ δ → δ ≤ 1 →
     ∃ y : subalgebraInProof.w.W.M.F, subalgebraInProof.w.IsRat y (R.Z ^ 20) (subalgebraInProof.h / subalgebraInProof.x) ∧ radius (polynomialIff y) ≤ δ ∧
       dist y (ρ • entropyFiltration subalgebraInProof.w.W V) ≤ (R.sc'.T)⁻¹ := by
   intro β₀ A a K₀ Q cH
-  refine ⟨0, fun gamPrimitiveElementConstant_8 _ gam_2 primitiveElementConstantImpl c B => ⟨max 1 (21 * ((gam_2 : ℝ) + 9)), ?_⟩⟩
+  refine ⟨0, fun gamPrimitiveElementConstant_8 _ gam_2 argumentInProof_152 c B => ⟨max 1 (21 * ((gam_2 : ℝ) + 9)), ?_⟩⟩
   intro subalgebraInProof R hx Γ _ V hV hVc ρ algebraMapInProof_148 aevalInProof_85 δ expInProof_159 hδ1
   have hx1 : 1 ≤ subalgebraInProof.x := le_trans (le_max_left _ _) hx
   have hxc : 21 * ((gam_2 : ℝ) + 9) ≤ subalgebraInProof.x := le_trans (le_max_right _ _) hx
@@ -239,7 +239,7 @@ theorem subalgebraBound_18 :
       calc R.Z = R.Z ^ 1 := (pow_one _).symm
         _ ≤ R.Z ^ 2 := pow_le_pow_right₀ hZ1 (by norm_num)
     linarith
-  obtain ⟨y₁, hy₁, hd₁, -⟩ := ZeroFreeHalfPlane.Field.QuantitativeImpl.isRatLePrimes subalgebraInProof.w hV.1 hZ1 hDivPosIdentity_10 hByIdentity_526 hH
+  obtain ⟨y₁, hy₁, hd₁, -⟩ := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.isRatLePrimes subalgebraInProof.w hV.1 hZ1 hDivPosIdentity_10 hByIdentity_526 hH
   have hGamEqBy_3 : R.Z / δ₁ ≤ R.Z ^ (gam_2 + 4) := by
     rw [hδ₁, hMulEqMulNonneg_6]
     exact ResIsGaloisTheory.logHeightBound_3 hZBound_4 aevalInProof_85 hAlgebraMapNonneg hAlgebraMapLeZ
@@ -258,7 +258,7 @@ theorem subalgebraBound_18 :
     calc (ρ : ℝ) * dist y₁ (entropyFiltration subalgebraInProof.w.W V) ≤ ρ * δ₁ := mul_le_mul_of_nonneg_left hd₁ ρ.2
       _ = e := by rw [hδ₁]; field_simp
   have hR1 : 1 ≤ (ρ : ℝ) * (20 * R.Z * (1 + L₁)) := by
-    have memComplSingletonIff : 20 * R.Z ≤ 20 * R.Z * (1 + L₁) := le_mul_of_one_le_right (by linarith) (by linarith)
+    have argumentInProof_436 : 20 * R.Z ≤ 20 * R.Z * (1 + L₁) := le_mul_of_one_le_right (by linarith) (by linarith)
     exact one_le_mul_of_one_le_of_one_le hBMembershipIdentity (by linarith)
   have hValuationEqZeroLtIff : 0 < δ := lt_of_lt_of_le (by positivity) expInProof_159
   have hLtMinIdentity_3 : 0 < min δ e := lt_min hValuationEqZeroLtIff hEPos

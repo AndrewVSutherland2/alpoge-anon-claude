@@ -1,5 +1,5 @@
 import P.FaltingsHeightBounds.SemiabelianReduction.Split
-import P.FaltingsHeightBounds.SemiabelianReduction.RelativeInequalityAt
+import P.FaltingsHeightBounds.SemiabelianReduction.HasPrimitiveCoordsMod
 
 noncomputable section
 namespace Arithmetic.AbelianHeights.SpaceAnalyticAtCondition
@@ -43,9 +43,9 @@ theorem detNeRange (q : Ideal B) [hq : q.IsPrime] [(q.under O).IsMaximal] : ∃ 
     rw [← subalgebraMatrixGt, eq_sub_iff_add_eq, ← map_add]
     simp [f, τ]
   have valuationBound : ∀ c, l c ∈ maximalIdeal T ↔ lmul' O c ∈ q := IsLocalization.AtPrime.to_map_mem_maximal_iff T Q
-  have zilberPinkConjectureEqToL : ∀ b, l (1 ⊗ₜ b) - l (b ⊗ₜ 1) ∈ maximalIdeal T := fun b => by rw [← map_sub, valuationBound]; simp
+  have argumentInProof_167 : ∀ b, l (1 ⊗ₜ b) - l (b ⊗ₜ 1) ∈ maximalIdeal T := fun b => by rw [← map_sub, valuationBound]; simp
   have le : (idealOfVars _ B).map f ≤ maximalIdeal T := Ideal.map_le_iff_le_comap.2
-    (Ideal.span_le.2 (Set.range_subset_iff.2 fun i => show f (X i) ∈ _ from xMembership_2 i ▸ zilberPinkConjectureEqToL _))
+    (Ideal.span_le.2 (Set.range_subset_iff.2 fun i => show f (X i) ∈ _ from xMembership_2 i ▸ argumentInProof_167 _))
   have top := ne_top_of_le_ne_top (maximalIdeal.isMaximal T).ne_top le
   refine ⟨T, inferInstance, inferInstance, inferInstance, inferInstance, n, f, l.comp includeRight,
     (RingHom.Flat.of_bijective (RingEquiv.bijective _)).comp ((RingHom.Flat.tensorProductMap (.id B) fl).comp
@@ -63,7 +63,7 @@ theorem detNeRange (q : Ideal B) [hq : q.IsPrime] [(q.under O).IsMaximal] : ∃ 
     have := IsLocalHom.of_surjective _ (Ideal.Quotient.mk_surjective (I := I))
     exact Ideal.Quotient.eq.1 (algebraizeDFunLikeEq hg (m.comp includeRight).toRingHom (m.comp includeLeft).toRingHom
       (congrArg AlgHom.toRingHom (algHom_ext (f := (m.comp includeRight).comp g) (g := (m.comp includeLeft).comp g)
-        fun i => Ideal.Quotient.eq.2 (v i))) (fun x => map_nonunit (Ideal.Quotient.mk I) _ (zilberPinkConjectureEqToL x)) b).symm
+        fun i => Ideal.Quotient.eq.2 (v i))) (fun x => map_nonunit (Ideal.Quotient.mk I) _ (argumentInProof_167 x)) b).symm
   · obtain ⟨u, e⟩ := (IsLocalization.map_eq_zero_iff Q.primeCompl T _).1 h
     simpa [show lmul' O u.1 ≠ 0 from fun z => u.2 (show _ ∈ q from z ▸ zero_mem q)] using congrArg (lmul' O) e
   rw [show f.comp C = (algebraMap (B ⊗[O] B) T).comp includeLeftRingHom from RingHom.ext subalgebraMatrixGt, ← Ideal.map_map] at h
@@ -163,7 +163,7 @@ theorem rangeIdentity_21 {a : O} (hΔ : IsUnit (comapIffValuation a).Δ) {y : Fi
   obtain ⟨Q, hQ⟩ := pt j j₀ (fieldRangeInProof_6 a)
   have nz : ∀ {z : Fin 3 → B} {t} {p : Ideal B}, z t ∉ p → z ≠ 0 := fun h k => h (k ▸ zero_mem _)
   have monoImp := ne_of_mem_of_not_mem (zero_mem η) isHomogeneousDvdCastRingHom
-  obtain ⟨w, hw, t, wt⟩ := RelativeInequalityAt.intermediateFieldGt hφ hΔ (r := ⊥) ⟨_, hQ z par (nz isHomogeneousDvdCastRingHom), l, (map_ne_zero_iff j j₀).2 monoImp.symm⟩
+  obtain ⟨w, hw, t, wt⟩ := HasPrimitiveCoordsMod.intermediateFieldGt hφ hΔ (r := ⊥) ⟨_, hQ z par (nz isHomogeneousDvdCastRingHom), l, (map_ne_zero_iff j j₀).2 monoImp.symm⟩
     ⟨_, hP z par (nz isHomogeneousDvdCastRingHom), l, (map_ne_zero_iff i i₀).2 monoImp.symm⟩
   let J : Ideal T := ⨅ u, Submodule.comap (LinearMap.toSpanSingleton T T (w u)) (Ideal.span {w 1})
   have hJImpl : ∀ x, x ∈ J ↔ ∀ u, w 1 ∣ x * w u := fun x => by simp [J, Ideal.mem_span_singleton]
@@ -191,14 +191,14 @@ theorem rangeIdentity_21 {a : O} (hΔ : IsUnit (comapIffValuation a).Δ) {y : Fi
     ((hJImpl u).1 u₁ t) ((hJImpl v).1 v₁ t) (map_pow i _ N ▸ lamSubmodule) v₂
   obtain ⟨r, r₀, r₁, r₂⟩ := (q.map i).exists_le_prime_disjoint (η.primeCompl.map j)
     (Set.disjoint_left.2 fun _ m ⟨s, p, e⟩ => p (signIdentity η le s (e ▸ m)))
-  obtain ⟨v, hvImpl, t, wittVector_6⟩ := RelativeInequalityAt.intermediateFieldGt hφ hΔ (r := r) ⟨_, hQ z par (nz isHomogeneousDvdCastRingHom), l, fun m => Set.disjoint_left.1 r₂
+  obtain ⟨v, hvImpl, t, argumentInProof_524⟩ := HasPrimitiveCoordsMod.intermediateFieldGt hφ hΔ (r := r) ⟨_, hQ z par (nz isHomogeneousDvdCastRingHom), l, fun m => Set.disjoint_left.1 r₂
       m ⟨_, isHomogeneousDvdCastRingHom, rfl⟩⟩
     ⟨x, hw.trans ((congrArg _ (funext fun t => (congrArg φ (hx t)).trans (map_mul φ _ _))).trans
       (WeierstrassCurve.Projective.smul_eq _ ((map_ne_zero_iff φ hφ).2 w₁).isUnit)), 1,
       (mul_eq_left₀ w₁).1 (hx 1).symm ▸ r₀.one_notMem⟩
   rw [sub_sub_cancel] at hvImpl
   choose s m d using fun u => down (Dvd.intro _ ((lamInProof_9 hφ (hP y (fun _ _ => mul_comm _ _) y₀) hvImpl t u).trans
-    (mul_comm _ _))) fun m => wittVector_6 (r₁ m)
+    (mul_comm _ _))) fun m => argumentInProof_524 (r₁ m)
   choose x e using fun u => (d u).trans (mul_dvd_mul_right (Finset.dvd_prod_of_mem s (Finset.mem_univ u)) _)
   have s₀ : ∏ u, s u ∉ q := prod_mem (S := q.primeCompl) fun u _ => m u
   have isSymmOneUnivIdentity : y t ≠ 0 := fun k => y₀ (funext fun u => (mul_eq_zero.1 ((e u).trans (by rw [k, zero_mul]))).resolve_left

@@ -66,22 +66,22 @@ private theorem mulIdentity_1065 (hW : ForAllDataGenCondition) (ε ε' : Fin (d 
   have d1 : ∀ e w, subalgebraMatrixInl e w 1 = w := fun e w => (hW d V e w).2.1
   have l1 : ∀ e w, endInProof_2 e w 1 = 1 := fun e w => (hW d V e w).2.2.1
   have dg : ∀ e w i, subalgebraMatrixInl e w (gen i) = matrixGeneralLinearGroup (e i) w := fun e w i => ((hW d V e w).2.2.2.1 i).1
-  have logLeNatAbs : ∀ e w i, endInProof_2 e w (gen i) = if w ∈ e i then gen i else 1 :=
+  have argumentInProof_481 : ∀ e w i, endInProof_2 e w (gen i) = if w ∈ e i then gen i else 1 :=
     fun e w i => ((hW d V e w).2.2.2.1 i).2
-  have zilberPinkConjectureEqToL : ∀ e w x y, subalgebraMatrixInl e w (x * y) = subalgebraMatrixInl e (subalgebraMatrixInl e w x) y :=
+  have argumentInProof_167 : ∀ e w x y, subalgebraMatrixInl e w (x * y) = subalgebraMatrixInl e (subalgebraMatrixInl e w x) y :=
     fun e w x y => (((hW d V e w).2.2.2.2 x).1 y).1
   have lm : ∀ e w x y, endInProof_2 e w (x * y) = endInProof_2 e w x * endInProof_2 e (subalgebraMatrixInl e w x) y :=
     fun e w x y => (((hW d V e w).2.2.2.2 x).1 y).2
   have hgen : ∀ i, i = a ∨ i = b → ∀ v, subalgebraMatrixInl ε' v (φ (gen i)) = subalgebraMatrixInl ε v (gen i) ∧
       endInProof_2 ε' v (φ (gen i)) = (c v)⁻¹ * φ (endInProof_2 ε v (gen i)) * c (subalgebraMatrixInl ε v (gen i)) := by
     rintro i (rfl | rfl) v
-    · rw [hφ.2.1, dg, dg, h1, logLeNatAbs, logLeNatAbs, h1]
+    · rw [hφ.2.1, dg, dg, h1, argumentInProof_481, argumentInProof_481, h1]
       refine ⟨rfl, ?_⟩
       by_cases hA : v ∈ ε i
       · simp [hA, hc, eMembership_8 hA, hφ.2.1]
       · simp [hA, vIdentity_20 hA]
     · rw [hφ.2.2.1]
-      simp only [zilberPinkConjectureEqToL, lm, dg, logLeNatAbs, h1, h2, algebraMapIffProdGt, indMapMkEq, permInvEqIffEqEq, eIdentity_4, iffEIdentityEMembership]
+      simp only [argumentInProof_167, lm, dg, argumentInProof_481, h1, h2, algebraMapIffProdGt, indMapMkEq, permInvEqIffEqEq, eIdentity_4, iffEIdentityEMembership]
       refine ⟨by trivial, ?_⟩
       by_cases hB : v ∈ ε i
       · have hBBound_12 := eMembership_8 hB
@@ -106,7 +106,7 @@ private theorem mulIdentity_1065 (hW : ForAllDataGenCondition) (ε ε' : Fin (d 
     intro v
     obtain ⟨hd1Impl, hl1Impl⟩ := ihx v
     obtain ⟨hd2Impl, hl2Impl⟩ := ihy (subalgebraMatrixInl ε v x)
-    rw [map_mul, zilberPinkConjectureEqToL, hd1Impl, hd2Impl, zilberPinkConjectureEqToL, lm, hd1Impl, hl1Impl, hl2Impl, lm, map_mul]
+    rw [map_mul, argumentInProof_167, hd1Impl, hd2Impl, argumentInProof_167, lm, hd1Impl, hl1Impl, hl2Impl, lm, map_mul]
     refine ⟨rfl, ?_⟩
     group
 

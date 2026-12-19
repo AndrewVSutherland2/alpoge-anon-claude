@@ -7,7 +7,7 @@ import P.ClassFieldTheory.KummerIndexBounds.AlgebraMapGalCondition
 import P.ClassFieldTheory.ArtinReciprocity.FinrankLocalIndex
 import P.ClassFieldTheory.ArtinReciprocity.IsMaximalEqIdeal
 
-namespace DeductionImpl.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition
+namespace ClassFieldTheory.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition
 
 open NumberField NumberField.InfinitePlace Complex
 
@@ -17,7 +17,7 @@ variable {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L] [Algeb
 
 
 private theorem idealDistinct_6 [IsGalois K L] (hcyc : IsCyclic Gal(L/K))
-    (isDedekindDomainHeightOneSpectrum_8 : ∀ p : Ideal (𝓞 K), p.IsMaximal → ¬ ArtinReciprocity.IdealIsMaximalCondition K L p)
+    (argumentInProof_385 : ∀ p : Ideal (𝓞 K), p.IsMaximal → ¬ ArtinReciprocity.IdealIsMaximalCondition K L p)
     (S : Finset (Ideal (𝓞 K)))
     (isIntegralInProof_184 : ∀ p ∈ S, ArtinReciprocity.valuationBound_3 K L p = 1) (J : Ideal (𝓞 K)) :
     J ≠ ⊥ → (∀ Q : Ideal (𝓞 K), Q.IsMaximal → J ≤ Q → Q ∈ S) →
@@ -38,7 +38,7 @@ private theorem idealDistinct_6 [IsGalois K L] (hcyc : IsCyclic Gal(L/K))
     have hIsMaximalEqIdeal : p.IsMaximal :=
       ((Ideal.prime_iff_isPrime hp0).mp hp).isMaximal hp0
     have hpS : p ∈ S := hsupp p hIsMaximalEqIdeal Ideal.mul_le_left
-    obtain ⟨P, _, _, hP⟩ := ArtinReciprocity.isMaximalEqIdeal hab hIsMaximalEqIdeal (isDedekindDomainHeightOneSpectrum_8 p hIsMaximalEqIdeal)
+    obtain ⟨P, _, _, hP⟩ := ArtinReciprocity.isMaximalEqIdeal hab hIsMaximalEqIdeal (argumentInProof_385 p hIsMaximalEqIdeal)
       (isIntegralInProof_184 p hpS)
     obtain ⟨MatrixFrameConeData, hHsuppLeTrans, hOneLePow⟩ := ih ha (fun Q hQ hle => hsupp Q hQ (le_trans Ideal.mul_le_right hle))
     have hP0 : P ≠ ⊥ := by
@@ -50,7 +50,7 @@ private theorem idealDistinct_6 [IsGalois K L] (hcyc : IsCyclic Gal(L/K))
 
 theorem finrankEqOne [IsGalois K L] (hcyc : IsCyclic Gal(L/K))
     (hK : ∀ v : InfinitePlace K, v.IsComplex)
-    (isDedekindDomainHeightOneSpectrum_8 : ∀ p : Ideal (𝓞 K), p.IsMaximal → ¬ ArtinReciprocity.IdealIsMaximalCondition K L p)
+    (argumentInProof_385 : ∀ p : Ideal (𝓞 K), p.IsMaximal → ¬ ArtinReciprocity.IdealIsMaximalCondition K L p)
     (S : Finset (Ideal (𝓞 K))) (hS : ∀ p ∈ S, p.IsMaximal)
     (hclImpl : ArtinReciprocity.NormIndex.IdealSpanCondition_4 K (· ∈ S)) (isIntegralInProof_184 : ∀ p ∈ S, ArtinReciprocity.valuationBound_3 K L p = 1) :
     Module.finrank K L = 1 := by
@@ -58,7 +58,7 @@ theorem finrankEqOne [IsGalois K L] (hcyc : IsCyclic Gal(L/K))
   have hTopIdentity_51 : m₀ = ⊤ := by
     by_contra h
     obtain ⟨p, hp, hle'⟩ := Ideal.exists_le_maximal m₀ h
-    exact isDedekindDomainHeightOneSpectrum_8 p hp ((hdivImpl p hp).mp hle')
+    exact argumentInProof_385 p hp ((hdivImpl p hp).mp hle')
   have h1 := hle ⊤ top_ne_bot (le_of_eq hTopIdentity_51.symm)
   have logInProof_154 : ∀ a : 𝓞 K, a ≠ 0 → ArtinReciprocity.EmbeddingOfIsRealCondition K L ⊤ a := by
     intro a ha
@@ -78,7 +78,7 @@ theorem finrankEqOne [IsGalois K L] (hcyc : IsCyclic Gal(L/K))
     have key : ∀ I : ArtinReciprocity.IsCommMonObjPointConditionCondition K ⊤, ArtinReciprocity.IdealIsCoprimeCondition K L ⊤ I.1 ⊤ := by
       intro I
       obtain ⟨J, a, b, ha, hb, hJImpl, heq, hsupp⟩ := hclImpl I.1 I.2.1
-      obtain ⟨B, hB0, hB⟩ := idealDistinct_6 hcyc isDedekindDomainHeightOneSpectrum_8 S isIntegralInProof_184 J hJImpl hsupp
+      obtain ⟨B, hB0, hB⟩ := idealDistinct_6 hcyc argumentInProof_385 S isIntegralInProof_184 J hJImpl hsupp
       refine ⟨a, b, ⊤, B, logInProof_154 a ha, logInProof_154 b hb, top_ne_bot, hB0, hcop ⊤, hcop B, ?_⟩
       rw [Ideal.relNorm_top, hB, Ideal.mul_top (Ideal.span {a}), Ideal.mul_top (Ideal.span {b} * J), heq]
     have hsub : Subsingleton
@@ -103,4 +103,4 @@ theorem finrankEqOne [IsGalois K L] (hcyc : IsCyclic Gal(L/K))
 
 end
 
-end DeductionImpl.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition
+end ClassFieldTheory.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition

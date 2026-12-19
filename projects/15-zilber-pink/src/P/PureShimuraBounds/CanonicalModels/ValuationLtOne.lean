@@ -10,7 +10,7 @@ open W (existsFderivContDiff aevalIff_2)
 open MaxSizeSynthInstanceTheory (hom)
 variable {D : Dt} {κ : Type} {M w r Z Δ d₀ : ℕ} {β : Fin (existsFderivContDiff D) → MatrixMvPolynomialCondition D.n ℂ} {cd : MatrixMvPolynomialCondition D.n ℝ → Fin (existsFderivContDiff D) → ℂ} {y₀ : MatrixMvPolynomialCondition D.n ℝ}
   {η : MatrixMvPolynomialCondition D.n ℝ → Fin r → ℂ} {𝒞 : MatrixMvPolynomialCondition D.n ℝ → Prop}
-theorem totalDegreeEqAeval [Fintype κ] (c : subalgebraInProof_5 D β cd) (z : ContainsSpecialLinearImpl Z) {V : MatrixMvPolynomialCondition D.n ℝ → κ → ℂ} (isHomogeneousIdentity : ∀ i, D.subringInProof_4 M w (V · i)) (I₀ : Fin (existsFderivContDiff D + 1) → κ)
+theorem totalDegreeEqAeval [Fintype κ] (c : subalgebraInProof_5 D β cd) (z : IsLarge Z) {V : MatrixMvPolynomialCondition D.n ℝ → κ → ℂ} (isHomogeneousIdentity : ∀ i, D.subringInProof_4 M w (V · i)) (I₀ : Fin (existsFderivContDiff D + 1) → κ)
     (m₀ : y₀ ∈ D.X) (n₀ : W.pderivDivisibility D β (fun x => V x ∘ I₀) y₀ ≠ 0) (hd : d₀ = (existsFderivContDiff D + 1) * (Δ * (w * (existsFderivContDiff D + 1) + 1) ^ existsFderivContDiff D + 1))
     (l : existsFderivContDiff D + 1 + 1 ≤ Z ∧ d₀ ≤ Z ∧ w ≤ Z)
     (dim : ∀ k n (f : _ → Fin n → ℂ), (∀ i, D.subringInProof_4 M k (f · i)) → StarIdentityConstantCoeffCondition D f → n ≤ Δ * (k + 1) ^ existsFderivContDiff D)
@@ -25,7 +25,7 @@ theorem totalDegreeEqAeval [Fintype κ] (c : subalgebraInProof_5 D β cd) (z : C
   have zeroLocusGt : Fintype.card (Option (Fin (existsFderivContDiff D + 1))) ≤ Z := by simpa using l.1
   have k : ∀ i, ∃ d ≤ d₀, ∃ Q : MvPolynomial _ ℂ, Q.IsHomogeneous d ∧ matrixInProof_9 (A 4 Z) Q ∧ (∀ x ∈ D.X, eval (fun o => V x (p i o)) Q = 0) ∧
       ∃ x ∈ D.X, eval (fun o => V x (p i o)) (pderiv none Q) ≠ 0 := fun i => by
-    obtain ⟨P, a1, a2, a3⟩ := countImpl (Δ := Δ) (w := w) (fun (x : D.X) o => V x (p i o)) fun j m P a b =>
+    obtain ⟨P, a1, a2, a3⟩ := exists_homogeneous_relation (Δ := Δ) (w := w) (fun (x : D.X) o => V x (p i o)) fun j m P a b =>
       dim _ m (fun x k => eval (fun o => V x (p i o)) (P k)) (fun k => subringGtMvPolynomial (fun o => isHomogeneousIdentity _) (a k)) b
     have e0 : ∃ P : MvPolynomial _ ℂ, P ≠ 0 ∧ P.IsHomogeneous d₀ ∧ ∀ x ∈ D.X, eval (fun o => V x (p i o)) P = 0 :=
       ⟨P, a1, hd ▸ a2, fun x m => a3 ⟨x, m⟩⟩
@@ -59,7 +59,7 @@ theorem totalDegreeEqAeval [Fintype κ] (c : subalgebraInProof_5 D β cd) (z : C
     simp only [hom (q1Impl _).pderiv, mul_smul, ← Finset.smul_sum, ← smul_add, this, smul_zero]
   · rw [zero_sub, hom (q1Impl _).pderiv]
     exact neg_ne_zero.2 (mul_ne_zero (pow_ne_zero _ (t0 y h)) (Finset.prod_ne_zero_iff.1 g _ (Finset.mem_univ _)))
-theorem valuationLtOne_7 (z : ContainsSpecialLinearImpl Z) {r' a : ℕ} {η₁ : MatrixMvPolynomialCondition D.n ℝ → Fin r → ℂ} {η' : MatrixMvPolynomialCondition D.n ℝ → Fin r' → ℂ} (p : 0 < a) (l : a ≤ Z ∧ r' ≤ Z)
+theorem valuationLtOne_7 (z : IsLarge Z) {r' a : ℕ} {η₁ : MatrixMvPolynomialCondition D.n ℝ → Fin r → ℂ} {η' : MatrixMvPolynomialCondition D.n ℝ → Fin r' → ℂ} (p : 0 < a) (l : a ≤ Z ∧ r' ≤ Z)
     (h : TotalDegreeMatrixCondition D (IsAlgebraicSubringCondition Z) 1 η' fun y i => η y i ^ a) (h' : TotalDegreeMatrixCondition D (IsAlgebraicSubringCondition Z) 1 η' fun y i => η₁ y i ^ a) : ∃ k : ℂ, k ≠ 0 ∧ ∀ y ∈ D.X, expAevalIdentity Z (η' y) →
       ∃ s : ℂ, s ≠ 0 ∧ (∀ i, IsAlgebraicSubringCondition (A 3 Z) (s * η y i)) ∧ ∀ i, IsAlgebraicSubringCondition (A 3 Z) (s * (k * η₁ y i)) := by
   obtain ⟨t, P, t0, e⟩ := h

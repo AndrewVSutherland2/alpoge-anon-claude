@@ -1,4 +1,4 @@
-import P.ShafarevichVarieties.HypersurfaceFiniteness.ExplicitBounds
+import P.ShafarevichVarieties.HypersurfaceFiniteness.HyperbolicityInputs
 import P.ShafarevichVarieties.HypersurfaceFiniteness.AcRflMulLeMul
 
 set_option autoImplicit false

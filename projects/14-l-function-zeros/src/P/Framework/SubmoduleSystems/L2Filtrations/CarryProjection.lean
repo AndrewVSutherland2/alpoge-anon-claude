@@ -116,7 +116,7 @@ private theorem leadBound_2 (h₀ : (c.R : ℤ) ≤ N) (h₁ : N - n ≤ -c.R) (
   have e := addIdentity_153 𝔟 (fun m => mulEqDiagonal c.z m ⊓ mulEqDiagonal c'.z m) hg (n := n) (N := N)
     (by simp only [botIdentity_6 c.int (by omega : (c.R : ℤ) < N + 1), bot_inf_eq])
     (by simp only [topIdentity_8 c.int h₁, topIdentity_8 c'.int h₁', inf_top_eq])
-  have := subBound_59 (𝔟.supportMemIdeal g (n + 1))
+  have := subBound_59 (𝔟.truncComap g (n + 1))
     (le_inf (addBound_64 hΓ (n + 1) N) (supportMonomialLe (s' := mulEqDiagonal c.z) fun _ => inf_le_left))
   have := supportMonomial_37 sumMemSubmodule_2 h (n := n + 1) (N := N)
   rw [leadEqSub hS]

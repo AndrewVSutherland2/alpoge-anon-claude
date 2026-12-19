@@ -15,7 +15,7 @@ public import P.BoxTileEstimates.RationalApproximation.HcposSqrt
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.FullImpl.ExistsLeOfExpectLeExpectSumCommTheory
+namespace ArtinLSeries.CoreApproximation.ExistsLeOfExpectLeExpectSumCommTheory
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0
 
 variable {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData}
@@ -65,9 +65,9 @@ private theorem stepEqIcc (w : ZeroFreeHalfPlane.PairMemDomUpperData) (ω : Tota
 private theorem isRatLeDist_9 (w : ZeroFreeHalfPlane.PairMemDomUpperData) (ω : TotalDegreeRegularCondition) {N : ℕ} {u : ℕ → w.A.M.F} {R δ S : ℝ}
     (hu : ∀ i < N, IsRat w.d (u i) R R) (hδ : 0 < δ) (hS : N * (R + 8 * δ) + R + 2 * δ ≤ S) :
     ∀ j ≤ N, ∃ p, IsRat w.d p (j * (R + 8 * δ)) (j * (R + 2000 * S * (2 * S / δ))) ∧
-      dist p (ResidueGeometry.succBoxMem u j) ≤ j * (8 * δ) ∧
+      dist p (ResidueGeometry.partialBoxSum u j) ≤ j * (8 * δ) ∧
       ω.EvalGtNcardCondition (j * (N * (R + 2000 * S * (2 * S / δ)) / (δ ^ 2 / (8 * S) * ω.Λ))) fun P =>
-        dist (w.A.reduceFiltration P p) (ResidueGeometry.succBoxMem (fun i => w.A.reduceFiltration P (u i)) j) ≤ j * (9 * δ) := by
+        dist (w.A.reduceFiltration P p) (ResidueGeometry.partialBoxSum (fun i => w.A.reduceFiltration P (u i)) j) ≤ j * (9 * δ) := by
   have hm := subEqOne w.A
   have hValueNonneg : 0 ≤ δ := hδ.le
   intro j
@@ -76,8 +76,8 @@ private theorem isRatLeDist_9 (w : ZeroFreeHalfPlane.PairMemDomUpperData) (ω : 
     intro _
     refine ⟨0, ?_, ?_, ?_⟩
     · simpa using IsRat.aevalIff w.bGt
-    · simp [ResidueGeometry.succBoxMem]
-    · simpa [ResidueGeometry.succBoxMem] using
+    · simp [ResidueGeometry.partialBoxSum]
+    · simpa [ResidueGeometry.partialBoxSum] using
         TotalDegreeRegularCondition.arithmeticInProof_4 ω (Q := fun P => dist (w.A.reduceFiltration P 0) 0 ≤ 0) fun P _ => distNonpos P
   | succ j ih =>
     intro hj
@@ -94,26 +94,26 @@ private theorem isRatLeDist_9 (w : ZeroFreeHalfPlane.PairMemDomUpperData) (ω : 
     have hH0 : 0 ≤ H := by positivity
     have hMulEqLtOfLtOfLe : 0 < δ ^ 2 / (8 * S) * ω.Λ := mul_pos (by positivity) ω.hValuePos_5
     refine ⟨v, hvImpl.mono (by push_cast; nlinarith) (by push_cast; nlinarith), ?_, ?_⟩
-    · have e : ResidueGeometry.succBoxMem u (j + 1) = ResidueGeometry.succBoxMem u j ⊞₂ u j := rfl
+    · have e : ResidueGeometry.partialBoxSum u (j + 1) = ResidueGeometry.partialBoxSum u j ⊞₂ u j := rfl
       rw [e]
-      have := RadialMetricAction.distBound p (u j) (ResidueGeometry.succBoxMem u j) (u j)
+      have := RadialMetricAction.distBound p (u j) (ResidueGeometry.partialBoxSum u j) (u j)
       rw [dist_self] at this
       push_cast
-      linarith [dist_triangle v (p ⊞₂ u j) (ResidueGeometry.succBoxMem u j ⊞₂ u j)]
+      linarith [dist_triangle v (p ⊞₂ u j) (ResidueGeometry.partialBoxSum u j ⊞₂ u j)]
     · have hsh : j * H + R + 2000 * S * (2 * S / δ) ≤ N * H := by nlinarith
       have hEDistinct : (j * H + R + 2000 * S * (2 * S / δ)) / (δ ^ 2 / (8 * S) * ω.Λ) ≤
           N * H / (δ ^ 2 / (8 * S) * ω.Λ) := div_le_div_of_nonneg_right hsh hMulEqLtOfLtOfLe.le
       refine TotalDegreeRegularCondition.EvalGtNcardCondition.mono ω (TotalDegreeRegularCondition.EvalGtNcardCondition.depGt ω hmo hvm) (by push_cast; nlinarith) ?_
       rintro P - ⟨h1, h2⟩
-      have e : ResidueGeometry.succBoxMem (fun i => w.A.reduceFiltration P (u i)) (j + 1)  =
-          ResidueGeometry.succBoxMem (fun i => w.A.reduceFiltration P (u i)) j ⊞₂ w.A.reduceFiltration P (u j) := rfl
+      have e : ResidueGeometry.partialBoxSum (fun i => w.A.reduceFiltration P (u i)) (j + 1)  =
+          ResidueGeometry.partialBoxSum (fun i => w.A.reduceFiltration P (u i)) j ⊞₂ w.A.reduceFiltration P (u j) := rfl
       rw [e]
-      have := RadialMetricAction.distBound (w.A.reduceFiltration P p) (w.A.reduceFiltration P (u j)) (ResidueGeometry.succBoxMem (fun i => w.A.reduceFiltration P (u i)) j)
+      have := RadialMetricAction.distBound (w.A.reduceFiltration P p) (w.A.reduceFiltration P (u j)) (ResidueGeometry.partialBoxSum (fun i => w.A.reduceFiltration P (u i)) j)
         (w.A.reduceFiltration P (u j))
       rw [dist_self] at this
       push_cast
       linarith [dist_triangle (w.A.reduceFiltration P v) (w.A.reduceFiltration P p ⊞₂ w.A.reduceFiltration P (u j))
-        (ResidueGeometry.succBoxMem (fun i => w.A.reduceFiltration P (u i)) j ⊞₂ w.A.reduceFiltration P (u j))]
+        (ResidueGeometry.partialBoxSum (fun i => w.A.reduceFiltration P (u i)) j ⊞₂ w.A.reduceFiltration P (u j))]
 
 private theorem powGtRes (w : ZeroFreeHalfPlane.PairMemDomUpperData) (ω : TotalDegreeRegularCondition) {N : ℕ} (hN : 0 < N) {u : ℕ → w.A.M.F} {R δ S : ℝ}
     (hu : ∀ i < N, IsRat w.d (u i) R R) (hδ : 0 < δ) (hS : N * (R + 8 * δ) + R + 2 * δ ≤ S) :
@@ -124,15 +124,15 @@ private theorem powGtRes (w : ZeroFreeHalfPlane.PairMemDomUpperData) (ω : Total
   rintro P - h
   have hLogBound : (0 : ℝ) < N := by exact_mod_cast hN
   have e1 : radius (spanToList (fun i => w.A.reduceFiltration P (u i)) N) =
-      (N : ℝ)⁻¹ * radius (ResidueGeometry.succBoxMem (fun i => w.A.reduceFiltration P (u i)) N) := by
+      (N : ℝ)⁻¹ * radius (ResidueGeometry.partialBoxSum (fun i => w.A.reduceFiltration P (u i)) N) := by
     unfold spanToList; rw [valuationIdentity_3]; simp
-  have e2 : radius (spanToList u N) = (N : ℝ)⁻¹ * radius (ResidueGeometry.succBoxMem u N) := by
+  have e2 : radius (spanToList u N) = (N : ℝ)⁻¹ * radius (ResidueGeometry.partialBoxSum u N) := by
     unfold spanToList; rw [valuationIdentity_3]; simp
-  have a1 := distBound_15 (ResidueGeometry.succBoxMem (fun i => w.A.reduceFiltration P (u i)) N) (w.A.reduceFiltration P p)
-  have a2 := distBound_15 p (ResidueGeometry.succBoxMem u N)
+  have a1 := distBound_15 (ResidueGeometry.partialBoxSum (fun i => w.A.reduceFiltration P (u i)) N) (w.A.reduceFiltration P p)
+  have a2 := distBound_15 p (ResidueGeometry.partialBoxSum u N)
   rw [(resIdentity_2 P p).2] at a1
   rw [dist_comm] at a1
-  have hb : radius (ResidueGeometry.succBoxMem (fun i => w.A.reduceFiltration P (u i)) N) ≤ radius (ResidueGeometry.succBoxMem u N) + N * (17 * δ) := by
+  have hb : radius (ResidueGeometry.partialBoxSum (fun i => w.A.reduceFiltration P (u i)) N) ≤ radius (ResidueGeometry.partialBoxSum u N) + N * (17 * δ) := by
     linarith
   rw [e1, e2]
   have := mul_le_mul_of_nonneg_left hb (inv_nonneg.2 hLogBound.le)
@@ -246,4 +246,4 @@ theorem polynomialIffGt (hT : ResidueFamilyEstimates.TendstoNhdsCondition sc) (h
   rw [dist_comm y x] at hyx
   linarith
 
-end ArtinLSeries.FullImpl.ExistsLeOfExpectLeExpectSumCommTheory
+end ArtinLSeries.CoreApproximation.ExistsLeOfExpectLeExpectSumCommTheory

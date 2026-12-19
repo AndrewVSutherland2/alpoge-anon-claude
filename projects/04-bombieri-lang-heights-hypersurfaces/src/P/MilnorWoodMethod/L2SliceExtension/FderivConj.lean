@@ -22,24 +22,24 @@ theorem addIdentity_847 (c : ℂ) (v : E) : c • v = c.re • v + c.im • (I �
   conv_lhs => rw [← Complex.re_add_im c]
   rw [add_smul, mul_smul, Complex.coe_smul, Complex.coe_smul]
 
-theorem comapSubmoduleIdentity_13 (L : E →L[ℝ] ℂ) (c : ℂ) (v : E) :
+theorem map_smul_re_im (L : E →L[ℝ] ℂ) (c : ℂ) (v : E) :
     L (c • v) = c.re * L v + c.im * L (I • v) := by
   rw [addIdentity_847, map_add, L.map_smul, L.map_smul, Complex.real_smul, Complex.real_smul]
 
 theorem mulIdentity_1303 (L : E →L[ℝ] ℂ) (c : ℂ) (v : E) :
     L (I • c • v) = c.re * L (I • v) - c.im * L v := by
-  rw [smul_comm I c v, comapSubmoduleIdentity_13, smul_smul, I_mul_I, neg_smul, one_smul, map_neg]
+  rw [smul_comm I c v, map_smul_re_im, smul_smul, I_mul_I, neg_smul, one_smul, map_neg]
   ring
 
 theorem matrixIdentityIdentity_28 (L : E →L[ℝ] ℂ) (c : ℂ) (v : E) : matrixIdentity_10 L (c • v) = c * matrixIdentity_10 L v := by
   unfold matrixIdentity_10
-  rw [mulIdentity_1303, comapSubmoduleIdentity_13]
+  rw [mulIdentity_1303, map_smul_re_im]
   have hc : c = c.re + c.im * I := (Complex.re_add_im c).symm
   linear_combination (-((L v - I * L (I • v)) / 2)) * hc + (c.im * L (I • v) / 2) * I_sq
 
 theorem symDistinctEqConj (L : E →L[ℝ] ℂ) (c : ℂ) (v : E) : symDistinct L (c • v) = conj c * symDistinct L v := by
   unfold symDistinct
-  rw [mulIdentity_1303, comapSubmoduleIdentity_13]
+  rw [mulIdentity_1303, map_smul_re_im]
   have hc : conj c = c.re - c.im * I := by apply Complex.ext <;> simp
   linear_combination (-((L v + I * L (I • v)) / 2)) * hc + (c.im * L (I • v) / 2) * I_sq
 
@@ -141,7 +141,7 @@ theorem differentiableAtGtTop (g : Space n → ℂ) (y : Space n) (hg : Differen
         fderiv ℝ g y (c • v) = (RingHom.id ℂ) c • fderiv ℝ g y v := by
       intro c v
       simp only [RingHom.id_apply, smul_eq_mul]
-      rw [comapSubmoduleIdentity_13, h]
+      rw [map_smul_re_im, h]
       have hc : c = c.re + c.im * I := (Complex.re_add_im c).symm
       linear_combination (-(fderiv ℝ g y v)) * hc
     let g' : Space n →L[ℂ] ℂ :=

@@ -1,5 +1,5 @@
 import P.PureShimuraVarieties.LieLattices.Ext
-import P.IntegralShimuraModels.AutomorphicGradedModel.RingHomEqSupport
+import P.IntegralShimuraModels.AutomorphicGradedModel.ThetaImageDegreeHeightBound
 import P.PureShimuraVarieties.AdelicGaloisAction.ValueEqZero
 import P.PureShimuraVarieties.AdelicGaloisAction.FractionRingAlgebraMap
 import P.PureShimuraBounds.AlgebraicPointConditions.InfinitePlace

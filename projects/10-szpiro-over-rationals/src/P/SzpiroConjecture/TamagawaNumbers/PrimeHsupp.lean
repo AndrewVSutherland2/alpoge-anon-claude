@@ -20,7 +20,7 @@ private theorem oneLeLocalIndex (hT : WeierstrassCurvePrimeCondition_8) (hA : Pr
     1 ≤ localIndex (W.baseChange ℤ_[p]) ∧
       localIndex (W.baseChange ℤ_[p]) ≤ max 1 (padicValInt p W.Δ) := by
   obtain ⟨C, κ, hu, hκ⟩ := hT W p hΔ hW
-  have hValueNeZero_15 : (C • W.baseChange ℤ_[p]).Δ = (W.Δ : ℤ_[p]) := by
+  have argumentInProof_429 : (C • W.baseChange ℤ_[p]).Δ = (W.Δ : ℤ_[p]) := by
     simp [variableChange_Δ, hu, baseChange, map_Δ]
   have hNeInProof : (W.Δ : ℤ_[p]) ≠ 0 := Int.cast_ne_zero.mpr hΔ
   rw [← hL p (W.baseChange ℤ_[p]) C]
@@ -29,14 +29,14 @@ private theorem oneLeLocalIndex (hT : WeierstrassCurvePrimeCondition_8) (hA : Pr
     obtain ⟨h1, h2⟩ := hN p _ n hκ
     have hn : n ≤ padicValInt p W.Δ := by
       rw [← valuationEqPadicValInt, ← PadicInt.mem_span_pow_iff_le_valuation _ hNeInProof,
-        Ideal.mem_span_singleton, ← hValueNeZero_15]
+        Ideal.mem_span_singleton, ← argumentInProof_429]
       exact hκ.1
     exact ⟨h1, h2.trans (max_le (le_max_of_le_right hn) (le_max_left _ _))⟩
   · push Not at hI
-    have hne' : (C • W.baseChange ℤ_[p]).Δ ≠ 0 := hValueNeZero_15 ▸ hNeInProof
+    have hne' : (C • W.baseChange ℤ_[p]).Δ ≠ 0 := argumentInProof_429 ▸ hNeInProof
     obtain ⟨h1, h2⟩ := hAI p _ κ hne' hκ hI
     have h3 := (hA p _ κ hne' hκ hI).2.1
-    rw [hValueNeZero_15, valuationEqPadicValInt] at h3
+    rw [argumentInProof_429, valuationEqPadicValInt] at h3
     exact ⟨h1, h2.trans ((min_le_right _ _).trans (le_max_of_le_right (by omega)))⟩
 
 private noncomputable def primeHaveI_2 (W : WeierstrassCurve ℤ) (n : ℕ) : ℕ :=

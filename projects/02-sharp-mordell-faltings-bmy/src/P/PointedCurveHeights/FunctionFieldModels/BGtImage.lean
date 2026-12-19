@@ -7,16 +7,16 @@ open NumberField Module IntermediateField
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.Field
-open GenusImpl GenusImpl.NormalForms
+open PointedCurveNormalForms PointedCurveNormalForms.NormalForms
 
 theorem bGtImage : ArithmeticCondition_517 := by
   classical
-  intro bGt image placeDistinct g r ε B hg h0 h1 form F E K _ _ _ _ _ _ _ j S hr genusImpl t good m hm
-  obtain ⟨aevalEqAlgebraMap, reduce⟩ := placeDistinct F K g j hg genusImpl t
+  intro bGt image placeDistinct g r ε B hg h0 h1 form F E K _ _ _ _ _ _ _ j S hr argumentInProof_179 t good m hm
+  obtain ⟨argumentInProof_446, reduce⟩ := placeDistinct F K g j hg argumentInProof_179 t
   have hpos : 0 < small g := by unfold small; positivity
   have hT : {w : FinitePlace F | w (small g) ≠ 1}.Finite :=
     FinitePlace.hasFiniteMulSupport (K := F) (Nat.cast_ne_zero.mpr hpos.ne')
-  have key := image E m _ _ (form F E hr _ (S ∪ hT.toFinset) aevalEqAlgebraMap (fun w hw => by
+  have key := image E m _ _ (form F E hr _ (S ∪ hT.toFinset) argumentInProof_446 (fun w hw => by
     rw [Finset.mem_union, not_or, Set.Finite.mem_toFinset] at hw
     exact reduce w (not_not.mp hw.2) (good w hw.1)) m hm)
   have hsum : primeSum ((S ∪ hT.toFinset : Finset _) : Set (FinitePlace F)) ≤

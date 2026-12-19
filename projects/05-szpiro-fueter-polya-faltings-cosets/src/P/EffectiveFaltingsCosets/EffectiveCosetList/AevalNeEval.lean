@@ -55,7 +55,7 @@ end SomeNeNoneXInjectiveTheory
 
 open SomeNeNoneXInjectiveTheory
 
-theorem aevalEqZero_40 {G : ℕ → ℕ} (hG : SizeCalculus.ModelCondition G) (filterInProof_55 : ValuationCondition G) {E C : Type} [Field E]
+theorem aevalEqZero_40 {G : ℕ → ℕ} (hG : SizeCalculus.ModelCondition G) (filterInProof_55 : IsGrowthFunction G) {E C : Type} [Field E]
     [CharZero E] [Field C] [CharZero C]
     [Algebra E C] [Algebra.IsAlgebraic ℚ E] {a : ℕ} (u : Fin a → C) (hu : AlgebraicIndependent ℚ u)
     {κ : Type} [Fintype κ] (y : κ → C) {g : ℕ}

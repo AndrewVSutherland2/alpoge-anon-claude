@@ -36,20 +36,20 @@ def SubringCharZeroCondition : Prop := ∀ g M m n, subringInProof g M → ∃ c
 def SubringCharZeroCondition_4 : Prop := ∀ g M m n, subringInProof g M → ∃ c : ℕ, ∀ (L : Type) [Field L] [CharZero L] [IsAlgClosed L] (I : CardZModCondition g M m) c₀ S X Z (T : Fin (n + 1) → L) ξ ev N Y J 𝒮 Γ ρ,
   ModelInProof (F := ℂ) S X Z T ξ ev N → 2 ≤ X → X ≤ Y → MvPolynomialSubmoduleSubgroupData I c₀ T ξ Y J 𝒮 Γ ρ → LieSymCondition c Y 𝒮
 def CharZeroIsAlgClosedCondition_23 : Prop := ∀ g M m n, 16 ∣ M → 0 < M → ∃ c : ℕ, ∀ (L : Type) [Field L] [CharZero L] [IsAlgClosed L] (I : CardZModCondition g M m) c₀ S X Z (T : Fin (n + 1) → L) ξ ev N
-  (l : ℕ) (G : GeneralPositionImpl g L), ModelInProof (F := ℂ) S X Z T ξ ev N → 2 ≤ X → Odd l → G.SubringLamCondition I c₀ l ξ →
+  (l : ℕ) (G : ThetaRatioPair g L), ModelInProof (F := ℂ) S X Z T ξ ev N → 2 ≤ X → Odd l → G.SubringLamCondition I c₀ l ξ →
   (∀ k, G.ζ k ∈ subringInProof_15 T) ∧ (∀ a, 2 ^ g * N * G.U a ∈ subringInProof_15 T ∧ 2 ^ g * N * G.U' a ∈ subringInProof_15 T) ∧
   ∃ (κ : Type) (_ : Fintype κ) (x : κ → L), Fintype.card κ ≤ (X + l) ^ c ∧
     G.K T ξ = IntermediateField.adjoin (submoduleMatrix_5 T) (Set.range x) ∧ ∀ i, HsImpl T (x i) (X ^ c) (2 ^ X ^ c)
-def SpanIffSubringCondition {g M m n : ℕ} {L : Type} [Field L] [CharZero L] (G : GeneralPositionImpl g L) (c₀ : toLexInProof g M) (l : ℕ) (T : Fin (n + 1) → L)
+def SpanIffSubringCondition {g M m n : ℕ} {L : Type} [Field L] [CharZero L] (G : ThetaRatioPair g L) (c₀ : toLexInProof g M) (l : ℕ) (T : Fin (n + 1) → L)
     (ξ : Fin m → L) (φ : L → ℂ) (p : submoduleInProof_26 g n m) : Prop :=
   p.1 = padicIntDistinct (fun i => φ (T i)) ∧ (∀ i, p.2.2 i = φ (ξ i)) ∧ G.MatrixGeneralPositionCondition c₀ l φ (linearIndependentIff p.2) (spanIff p.2)
 def SubringCharZeroCondition_3 : Prop := ∀ g M m n, subringInProof g M → ∀ (L : Type) [Field L] [CharZero L] [IsAlgClosed L] (I : CardZModCondition g M m) c₀ (T : Fin (n + 1) → L) ξ Y J 𝒮 Γ ρ (l : ℕ),
   IsTranscendenceBasis ℚ T → (∀ i, ξ i ∈ subringInProof_12 T) → MvPolynomialSubmoduleSubgroupData I c₀ T ξ Y J 𝒮 Γ ρ → Odd l → ∀ p₀ ∈ 𝒮, AlgebraicIndependent ℚ p₀.1 →
-  ∃ G : GeneralPositionImpl g L, G.SubringLamCondition I c₀ l ξ ∧ SpanIffSubringCondition G c₀ l T ξ G.j p₀ ∧ (∀ p ∈ 𝒮, ∃ φ : subringInProof_12 T →+* ℂ, SpanIffSubringCondition G c₀ l T ξ (val φ) p ∧
+  ∃ G : ThetaRatioPair g L, G.SubringLamCondition I c₀ l ξ ∧ SpanIffSubringCondition G c₀ l T ξ G.j p₀ ∧ (∀ p ∈ 𝒮, ∃ φ : subringInProof_12 T →+* ℂ, SpanIffSubringCondition G c₀ l T ξ (val φ) p ∧
       ∀ a, IsAlgebraic ℚ a → val φ a = G.j a) ∧
     ∀ p ∈ 𝒮, p.1 = p₀.1 → ∃ σ : L ≃ₐ[submoduleMatrix_5 T] L, (∀ a, IsAlgebraic ℚ a → σ a = a) ∧
       SpanIffSubringCondition G c₀ l T ξ (fun a => G.j (σ a)) p
-def AddSubgroupRowCondition : Prop := ∀ g M m n, subringInProof g M → ∀ (L : Type) [Field L] [CharZero L] [IsAlgClosed L] (I : CardZModCondition g M m) c₀ (T : Fin (n + 1) → L) ξ Y J 𝒮 Γ ρ (l : ℕ) (G : GeneralPositionImpl g L),
+def AddSubgroupRowCondition : Prop := ∀ g M m n, subringInProof g M → ∀ (L : Type) [Field L] [CharZero L] [IsAlgClosed L] (I : CardZModCondition g M m) c₀ (T : Fin (n + 1) → L) ξ Y J 𝒮 Γ ρ (l : ℕ) (G : ThetaRatioPair g L),
   IsTranscendenceBasis ℚ T → (∀ i, ξ i ∈ subringInProof_12 T) → (∀ a, G.U a ∈ subringInProof_12 T ∧ G.U' a ∈ subringInProof_12 T) → MvPolynomialSubmoduleSubgroupData I c₀ T ξ Y J 𝒮 Γ ρ →
   0 < l → G.SubringLamCondition I c₀ l ξ → (∀ p ∈ 𝒮, ∃ φ : subringInProof_12 T →+* ℂ, SpanIffSubringCondition G c₀ l T ξ (val φ) p ∧
       ∀ a, IsAlgebraic ℚ a → val φ a = G.j a) →
@@ -77,18 +77,18 @@ def SubringSpanBoundCondition : Prop := ∀ g M, subringInProof g M → ∀ (σ 
   ∃ u, SrcTgtCoreConditionToRData σ τ τ' u ∧ CoreCondition (2 * M) (u (2 * M)) 1 ∧ ∃ k : ℕ, ∀ l N : ℕ, 0 < N → 32 * l ^ 2 ∣ N → ∀ a,
     σ (detNeAlgebraMap l c₀ τ a) = ex (1 / (8 * M ^ 2)) ^ k * detNeAlgebraMap l c₀ τ' (u N *ᵥ a)
 def BinaryPolynomialIsAlgClosedCondition : Prop := ∀ g M m n, subringInProof g M → ∃ c : ℕ, ∀ (L : Type) [Field L] [CharZero L] [IsAlgClosed L] (I : CardZModCondition g M m) c₀ S X Z (T : Fin (n + 1) → L) ξ ev N
-  (l : ℕ) (G : GeneralPositionImpl g L), ModelInProof (F := ℂ) S X Z T ξ ev N → 2 ≤ X → 0 < l → G.SubringLamCondition I c₀ l ξ →
+  (l : ℕ) (G : ThetaRatioPair g L), ModelInProof (F := ℂ) S X Z T ξ ev N → 2 ≤ X → 0 < l → G.SubringLamCondition I c₀ l ξ →
   FiniteDimensional (submoduleMatrix_5 T) (G.K T ξ) ∧ Module.finrank (submoduleMatrix_5 T) (G.K T ξ) ≤ (X + l) ^ c
 def SubringCharZeroCondition_6 : Prop := ∀ g M m n, subringInProof g M → ∀ (L : Type) [Field L] [CharZero L] [IsAlgClosed L] (I : CardZModCondition g M m) c₀ t τ τ' S X Z (T : Fin (n + 1) → L) ξ ev N
-  Y J 𝒮 Γ ρ (l : ℕ) (G : GeneralPositionImpl g L), CardSubMembershipCondition I c₀ t τ τ' S X Z T ξ ev N → MvPolynomialSubmoduleSubgroupData I c₀ T ξ Y J 𝒮 Γ ρ → l.Prime → Odd l →
+  Y J 𝒮 Γ ρ (l : ℕ) (G : ThetaRatioPair g L), CardSubMembershipCondition I c₀ t τ τ' S X Z T ξ ev N → MvPolynomialSubmoduleSubgroupData I c₀ T ξ Y J 𝒮 Γ ρ → l.Prime → Odd l →
   G.SubringLamCondition I c₀ l ξ → SubmoduleLiftCondition T (G.K T ξ) (T 0 * MvPolynomial.aeval T J)
 def SubringCharZeroCondition_5 : Prop := ∀ g M m n, subringInProof g M → ∀ (L : Type) [Field L] [CharZero L] [IsAlgClosed L] (I : CardZModCondition g M m) c₀ (T : Fin (n + 1) → L) ξ Y J 𝒮 Γ ρ r y β,
   IsTranscendenceBasis ℚ T → (∀ i, ξ i ∈ subringInProof_12 T) → MvPolynomialSubmoduleSubgroupData I c₀ T ξ Y J 𝒮 Γ ρ → AnalyticOnNhdSubfieldCondition 𝒮 r y β →
   (∀ i, AnalyticOnNhdPolynomialCondition r y fun u => (β u).2 i) ∧ ∀ l : ℕ, 0 < l → ∀ a,
     AnalyticOnNhdPolynomialCondition r y (fun u => detNeAlgebraMap l c₀ (linearIndependentIff (β u)) a) ∧ AnalyticOnNhdPolynomialCondition r y fun u => detNeAlgebraMap l c₀ (spanIff (β u)) a
 def SubringCharZeroCondition_2 : Prop := ∀ g M m n, subringInProof g M → ∀ (L : Type) [Field L] [CharZero L] [IsAlgClosed L] (I : CardZModCondition g M m) c₀ t τ τ' S X Z (T : Fin (n + 1) → L) ξ ev N
-  (Y : ℕ) J 𝒮 Γ ρ r y k β mapsToIdentity R, CardSubMembershipCondition I c₀ t τ τ' S X Z T ξ ev N → MvPolynomialSubmoduleSubgroupData I c₀ T ξ Y J 𝒮 Γ ρ →
-  MvPolynomialSubgroupIndKroneckerData (mvPolynomialInProof_16 (mvPolynomialInProof_26 J)) 𝒮 Γ ρ Y r y k β mapsToIdentity R → ∀ i, (∃ s, 0 < s ∧ TendstoComapCondition (fun u => (β i u).2 I.z) s) →
+  (Y : ℕ) J 𝒮 Γ ρ r y k β argumentInProof_484 R, CardSubMembershipCondition I c₀ t τ τ' S X Z T ξ ev N → MvPolynomialSubmoduleSubgroupData I c₀ T ξ Y J 𝒮 Γ ρ →
+  MvPolynomialSubgroupIndKroneckerData (mvPolynomialInProof_16 (mvPolynomialInProof_26 J)) 𝒮 Γ ρ Y r y k β argumentInProof_484 R → ∀ i, (∃ s, 0 < s ∧ TendstoComapCondition (fun u => (β i u).2 I.z) s) →
   (t.isLeft → ∃ κ ∈ adjoinLeSubmodule g M, CoreCondition 32 κ.1 1 ∧ ∃ b, spanBound M (sym b) c₀ ≠ 0 ∧ subfieldInProof_3 (fun u => symSubmatrix false (β i u).1) b ∧
     subfieldInProof_3 (fun u => symSubmatrix true (β i u).1) (submoduleInProof_13 κ b)) ∧ (t.isRight → ρ false (R i) ≠ 1)
 def LamSubgroupCondition : Prop := ∀ (G Ω : Type) [Group G] [Finite Ω] (π : G → Ω) (lam : G → Prop) (B : Set Ω) (K c : ℕ)
@@ -100,7 +100,7 @@ def SubringPrimeCondition_2 : Prop := ∀ g M, subringInProof g M → ∀ (c₀ 
   (∀ u ∈ HsInProof, τ u ∈ pNeEval g ∧ spanBound M (τ u) c₀ ≠ 0 ∧ τ (u + e) = arithmeticActionImpl R.1 (τ u) ∧ z (u + e) = z u) →
   TendstoComapCondition z s₀ → Dv l (Nᵀ * J (Fin g) ℤ + J (Fin g) ℤ * N) →
   (∀ a, ∃ (η : LtImpl g) (D k : ℕ) (q : ℚ), 0 < D ∧ TendstoComapCondition (fun u => detNeAlgebraMap l c₀ (τ u) ((4 : ℤ) • a + (2 * l : ℤ) • η)) q ∧
-    D * q = k * s₀ ∧ AevalIdentitySubmoduleSystem l N s a D k) → ∃ b : ℤ, Dv l (s • (R.1 - 1) - b • N)
+    D * q = k * s₀ ∧ SymplecticFormCongruence l N s a D k) → ∃ b : ℤ, Dv l (s • (R.1 - 1) - b • N)
 def AnalyticOnNhdSymCondition : Prop := ∀ g (y : idealMvPowerSeries_2 g → ℚ), AnalyticOnNhd ℂ (fun v : submoduleInProof_9 g => polynomialMvPolynomial (sym v) y) (SequenceOfBlowupsCondition.submoduleInProof_11 g)
 def SubringCoreConditionCondition : Prop := ∀ g M, subringInProof g M → ∀ (c₀ : toLexInProof g M) (γ : submoduleAddSubmonoid g), γ ∈ adjoinLeSubmodule g M → CoreCondition 4 γ.1 1 → CoreCondition (2 * M) γ.1 1 ∧
   ∃ k : ℕ, ∀ τ ∈ pNeEval g, spanBound M τ c₀ ≠ 0 → spanBound M (arithmeticActionImpl γ.1 τ) c₀ ≠ 0 ∧ matrixIdentity_3 M c₀ (arithmeticActionImpl γ.1 τ) = matrixIdentity_3 M c₀ τ ∧
@@ -109,7 +109,7 @@ def SubringCoreConditionCondition : Prop := ∀ g M, subringInProof g M → ∀ 
 def ValuationSubringComapCondition : Prop := ∀ g M (E F : Type) [Field E] [Field F] (ι : E →+* F) (O : ValuationSubring F) l v v' (ω z : E)
   (U U' : LtImpl g → E) (t : PrimrecPrimrecRelCondition g M), ((O.comap ι).valuation z < 1 ↔ O.valuation (ι z) < 1) ∧
   (SubmonoidSubmoduleCondition ω U U' (O.comap ι) ↔ SubmonoidSubmoduleCondition (ι ω) (ι ∘ U) (ι ∘ U') O) ∧
-  (SubmoduleSystem l v v' ω z U U' (O.comap ι) t ↔ SubmoduleSystem l v v' (ι ω) (ι z) (ι ∘ U) (ι ∘ U') O t)
+  (ThetaSymplecticWitness l v v' ω z U U' (O.comap ι) t ↔ ThetaSymplecticWitness l v v' (ι ω) (ι z) (ι ∘ U) (ι ∘ U') O t)
 def ValuationLamCondition {n : ℕ} (r : ℝ) (y : Fin n → ℂ) (u₀ : ℂ) (O : ValuationSubring ℂ) : Prop := u₀ ∈ HsInProof ∧
   (∀ f, AnalyticOnNhdPolynomialCondition r y f → f u₀ = 0 → ∀ u ∈ HsInProof, f u = 0) ∧ ∀ f f' ρ ρ', AnalyticOnNhdPolynomialCondition r y f → AnalyticOnNhdPolynomialCondition r y f' → TendstoComapCondition f ρ → TendstoComapCondition f' ρ' →
     (O.valuation (f u₀) ≤ O.valuation (f' u₀) ↔ ρ' ≤ ρ)
@@ -125,7 +125,7 @@ def SubringCharZeroCondition_7 : Prop := ∀ g M m n, subringInProof g M → ∀
   (t.isLeft → κ ∈ adjoinLeSubmodule g M ∧ CoreCondition 32 κ.1 1 ∧ ∃ b, spanBound M (sym b) c₀ ≠ 0 ∧ subfieldInProof_3 (fun u => symSubmatrix false (β u).1) b ∧
     subfieldInProof_3 (fun u => symSubmatrix true (β u).1) (submoduleInProof_13 κ b)) →
   (t.isLeft → SubmonoidSubmoduleCondition ((β u₀).2 I.ζ) (detNeAlgebraMap l c₀ (linearIndependentIff (inrIdentity γ.1 (β u₀)))) (detNeAlgebraMap l c₀ (spanIff (inrIdentity γ.1 (β u₀)))) O) ∧
-  (SubmoduleSystem l v v' ((β u₀).2 I.ζ) ((β u₀).2 I.z) (detNeAlgebraMap l c₀ (linearIndependentIff (inrIdentity γ.1 (β u₀)))) (detNeAlgebraMap l c₀ (spanIff (inrIdentity γ.1 (β u₀)))) O t →
+  (ThetaSymplecticWitness l v v' ((β u₀).2 I.ζ) ((β u₀).2 I.z) (detNeAlgebraMap l c₀ (linearIndependentIff (inrIdentity γ.1 (β u₀)))) (detNeAlgebraMap l c₀ (spanIff (inrIdentity γ.1 (β u₀)))) O t →
     lam ρ l v v' κ R γ t)
 def DisjointNcardCondition : Prop := ∀ (Ω : Type) [Finite Ω] (k K c : ℕ) (A : Fin k → Set Ω) (B : Set Ω),
   (∀ i i', A i = A i' ∨ Disjoint (A i) (A i')) → (∀ i, (B ∩ A i).ncard * K ≤ c * (A i).ncard) →

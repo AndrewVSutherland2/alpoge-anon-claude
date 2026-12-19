@@ -166,17 +166,17 @@ theorem isDiscreteValuationRingExists : GroundLiftCondition := by
   classical
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible M.O
   have hIsLocalRingIdentity_2 : π ∈ IsLocalRing.maximalIdeal M.O := (IsLocalRing.mem_maximalIdeal _).mpr hπ.not_isUnit
-  have hValueNeZero : π ≠ 0 := hπ.ne_zero
+  have argumentInProof_428 : π ≠ 0 := hπ.ne_zero
   have hK0Membership : algebraMap M.O M.K π ≠ 0 := by
     rw [IsScalarTower.algebraMap_apply M.O M.F M.K]
-    exact (map_ne_zero _).mpr ((map_ne_zero_iff _ (IsFractionRing.injective M.O M.F)).mpr hValueNeZero)
+    exact (map_ne_zero _).mpr ((map_ne_zero_iff _ (IsFractionRing.injective M.O M.F)).mpr argumentInProof_428)
   have hl := fun i => isDiscreteValuationRingExists.finrankEqGenus hPl leMaxRight (hA i) (t i) (ht i) π hIsLocalRingIdentity_2
   choose α hMulEqSubMem_2 hCardEqBy_37 using hl
   have happ : ∀ p : (Σ i, Fin (finrankEqA M.AlgebraicClosureMvPolynomialCarrier (Q i) ((Γ i).ρ (t i)))), ∃ b ∈ existsCharZeroIsAlgClosed_2 M.F ψ⁻¹,
       ∀ k, ∃ a' ∈ A k, EvalCondition ψ (A k) (b - (if k = p.1 then
         (algebraMap M.O M.K π)⁻¹ * (α p.1 p.2).1 else 0) - a') := by
     intro p
-    refine psumInProof_2 M ι Γ Q A ψ hA hinj hψ _ (fun k => ⟨π, hValueNeZero, ?_⟩)
+    refine psumInProof_2 M ι Γ Q A ψ hA hinj hψ _ (fun k => ⟨π, argumentInProof_428, ?_⟩)
     split_ifs with h
     · subst h
       rw [Algebra.smul_def, ← mul_assoc, mul_inv_cancel₀ hK0Membership, one_mul]

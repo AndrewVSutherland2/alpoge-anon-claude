@@ -33,7 +33,7 @@ theorem sumGt_5 (h : ∀ x, z * ad L R x = ad L R x * z) : ∀ x, z.map f * ad L
     ← Matrix.map_mul, mulIffCast.1 h, Matrix.map_mul]
 theorem mulIdentity_394 (h : ∀ x, z * ad L R x = ad L R x * z) (a : MatrixMvPolynomialCondition n R) : ad L R (z *ᵥ a) = z * ad L R a := mvPolynomialIdentity_4 fun u y => by
   rw [mulVecDotProductEq, mulVec_mulVec, ← h y, ← mulVec_mulVec, mulVecDotProductEq y a, mulVec_neg, neg_neg, mulVec_mulVec]
-theorem mulIdentity_590 (h : ∀ x, z * ad L R x = ad L R x * z) : zᵀ * isKillingDistinct L R = isKillingDistinct L R * z := mvPolynomialIdentity_4 fun u y => by
+theorem mulIdentity_590 (h : ∀ x, z * ad L R x = ad L R x * z) : zᵀ * killingMatrix L R = killingMatrix L R * z := mvPolynomialIdentity_4 fun u y => by
   rw [← mulVec_mulVec, ← mulVec_mulVec, dotProduct_mulVec u, vecMul_transpose, traceIdentity, traceIdentity, mulIdentity_394 h, mulIdentity_394 h, h, mul_assoc]
 end
 section
@@ -78,7 +78,7 @@ theorem cardInProof_3 (p : Bd v r g) (q : Bd v s k) (tendstoGtAtTop : 0 ≤ r) (
   ⟨p.1.mul q.1 tendstoGtAtTop s0, mul_comm s r ▸ q.2.mul p.2 s0 tendstoGtAtTop⟩
 theorem castMatrixLinearCombination (p : Bd v r g) : Bd v r g⁻¹ := ⟨p.2, p.1⟩
 variable [CharZero K]
-theorem mulIdentity_468 {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ pts L) {a c : FlipCondition n K} (p : a ∈ cenImpl L K) (q : c ∈ cenImpl L K) : a * c = c * a :=
+theorem mulIdentity_468 {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ periodPoints L) {a c : FlipCondition n K} (p : a ∈ cenImpl L K) (q : c ∈ cenImpl L K) : a * c = c * a :=
   ((isUnit_iff_isUnit_det _).2 (detNeZero hJImpl).isUnit).mul_left_cancel (by
     rw [← mulIdentity_590 (z := a * c) fun x => by rw [mul_assoc, q, ← mul_assoc, p, mul_assoc], transpose_mul, mul_assoc, mulIdentity_590 p,
       ← mul_assoc, mulIdentity_590 q, mul_assoc])
@@ -160,8 +160,8 @@ theorem aMembership_38 (p : ℕ) [Fact p.Prime] (p3Impl : 3 ≤ p) (h : MvPolyno
 theorem connectedComponentInEqIs (h : MvPolynomialIsHomogeneousCondition D.L g.1) {x} (a : x ∈ D.X) (b : aevalIff_2 g.1 x ∈ D.X) : D.Hom D g.1 := ⟨h, fun y c => by
   rw [Dt.X, hermitianDomain, connectedComponentIn_eq b]
   exact (isPreconnected_connectedComponentIn.image (aevalIff_2 g.1) (continuous_const.matrix_mulVec
-    continuous_id).continuousOn).subset_connectedComponentIn (F := pts D.L) ⟨x, a, rfl⟩ (Set.image_subset_iff.2 fun z m =>
-      (mapMatrixInProof (Rat.castHom ℝ) h).pts (GeneralLinearGroup.map (Rat.castHom ℝ) g).mul_inv (connectedComponentIn_subset _ _ m)) ⟨y, c, rfl⟩⟩
+    continuous_id).continuousOn).subset_connectedComponentIn (F := periodPoints D.L) ⟨x, a, rfl⟩ (Set.image_subset_iff.2 fun z m =>
+      (mapMatrixInProof (Rat.castHom ℝ) h).mulVec_mem_periodPoints (GeneralLinearGroup.map (Rat.castHom ℝ) g).mul_inv (connectedComponentIn_subset _ _ m)) ⟨y, c, rfl⟩⟩
 theorem iffAndCongrRightMemConnected : g ∈ Q D ↔ g ∈ G D.L ℚ ∧ D.Hom D g.1 := and_congr_right' ⟨fun h => by
   have o : D.y₀ ∈ D.X := mem_connectedComponentIn D.mem
   induction h using Subgroup.closure_induction with

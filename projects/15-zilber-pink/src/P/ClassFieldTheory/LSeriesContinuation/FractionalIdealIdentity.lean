@@ -7,7 +7,7 @@ import P.ClassFieldTheory.LSeriesContinuation.FractionalIdealIdentity2
 import P.ClassFieldTheory.LSeriesContinuation.FractionalIdealEqNorm
 import P.ClassFieldTheory.LSeriesContinuation.FractionalIdealDistinct
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace LSeriesContinuation
 
@@ -56,7 +56,7 @@ theorem fractionalIdealIdentity_4 (K : Type*) [Field K] [NumberField K] :
       have h1 : (NumberFieldToFunIdealModulusData.ackMembership K).modulus = ⊤ := rfl
       rw [h1, ← Ideal.one_eq_top]
       exact isCoprime_one_right
-    rw [← NumberFieldToFunIdealModulusData.ackMembershipEqDedekindZeta (K := K) s, unitsIdentity_5 (NumberFieldToFunIdealModulusData.ackMembership K) J hJb hcop hs]
+    rw [← NumberFieldToFunIdealModulusData.lSeries_trivial_eq_dedekindZeta (K := K) s, unitsIdentity_5 (NumberFieldToFunIdealModulusData.ackMembership K) J hJb hcop hs]
     congr 1
     refine Finset.sum_congr rfl fun i _ ↦ ?_
     rw [FractionalIdeal.coeIdeal_absNorm]
@@ -99,4 +99,4 @@ theorem fractionalIdealIdentity_4 (K : Type*) [Field K] [NumberField K] :
 
 end LSeriesContinuation
 
-end DeductionImpl
+end ClassFieldTheory

@@ -23,12 +23,12 @@ def zMod_111 (N : ℕ) (τ : Type) (q : ℕ) : (∀ _k : τ × Fin N, ZMod q) �
 
 def famZMod_9 {w : PairMemDomUpperData} (N : ℕ) {τ : Type} [Fintype τ] [DecidableEq τ] {q : ℕ} [NeZero q]
     (y : FamImpl w (Box fun _ : τ => q)) : FamImpl w (∀ _k : τ × Fin N, ZMod q) :=
-  FamilyOperations.comapSubmodule (zMod_111 N τ q) (FamilyOperations.uniqueApplySymmApply (zMod_111 N τ q)) (famBox_9 N y)
+  FamilyOperations.comap (zMod_111 N τ q) (FamilyOperations.uniqueApplySymmApply (zMod_111 N τ q)) (famBox_9 N y)
 
-theorem comapSubmoduleGt_5 {w : PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {N : ℕ} {τ : Type} [Fintype τ] [DecidableEq τ] {q : ℕ} [NeZero q]
+theorem comapGt_5 {w : PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {N : ℕ} {τ : Type} [Fintype τ] [DecidableEq τ] {q : ℕ} [NeZero q]
     {p : τ → ℕ → ℝ → ℝ≥0} {y : FamImpl w (Box fun _ : Fin N × τ => q)} {lo U δ : ℝ}
     (h : ResidueFamilyEstimates.AlgebraMapCondition_2 sc (fun k : Fin N × τ => p k.2) y lo U δ) :
-    ResidueFamilyEstimates.AlgebraMapCondition_2 sc (fun k : τ × Fin N => p k.1) (FamilyOperations.comapSubmodule (zMod_111 N τ q) (FamilyOperations.uniqueApplySymmApply _) y) lo U δ := by
+    ResidueFamilyEstimates.AlgebraMapCondition_2 sc (fun k : τ × Fin N => p k.1) (FamilyOperations.comap (zMod_111 N τ q) (FamilyOperations.uniqueApplySymmApply _) y) lo U δ := by
   intro Q _ hQ hLogEqMulLeMulOfNonnegLeft J
   have hi := h (fun k : Fin N × τ => Q (k.2, k.1)) (fun k => hQ (k.2, k.1)) (fun k => hLogEqMulLeMulOfNonnegLeft (k.2, k.1))
     (fun k => J (k.2, k.1))
@@ -40,7 +40,7 @@ theorem comapSubmoduleGt_5 {w : PairMemDomUpperData} {sc : UltrafilterTendstoAtT
       invFun := fun b k => b (k.2, k.1)
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl }
-  have hl := PiCongrLeftActTheory.actComapSubmodule_2 (act := zMod_2) (act' := zMod_2) f (zMod_111 N τ q) (fun _ _ => rfl) hi
+  have hl := PiCongrLeftActTheory.actComap_2 (act := zMod_2) (act' := zMod_2) f (zMod_111 N τ q) (fun _ _ => rfl) hi
   refine PiCongrLeftActTheory.actInProof_12 (fun A hA => ?_) hl
   exact PiCongrLeftMapUnivEquivTheory.famIdentity (Equiv.prodComm τ (Fin N)) (fun k => (J k).toNeZeroSubmoduleZModDigitsData.toFamImpl) A hA
 

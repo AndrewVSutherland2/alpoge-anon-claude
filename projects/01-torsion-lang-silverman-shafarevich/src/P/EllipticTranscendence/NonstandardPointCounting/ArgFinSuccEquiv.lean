@@ -313,8 +313,8 @@ theorem analyticAtEqInjective_2 {N ℓ s : ℕ} (π : IdealIndRenameBindData ℓ
   have hFc : ContDiffAt ℂ ω F x := hFa.contDiffAt
   have hn : (ω : WithTop ℕ∞) ≠ 0 := by simp
   let G := hFc.localInverse hSubIdentity_3 hn
-  have hPolynomialEqZero_2 : AnalyticAt ℂ G (F x) := (hFc.to_localInverse hSubIdentity_3 hn).analyticAt
-  have hEvalNeZero : G (F x) = x := hFc.localInverse_apply_image hSubIdentity_3 hn
+  have argumentInProof_417 : AnalyticAt ℂ G (F x) := (hFc.to_localInverse hSubIdentity_3 hn).analyticAt
+  have argumentInProof_412 : G (F x) = x := hFc.localInverse_apply_image hSubIdentity_3 hn
   have hOneLeMul_4 : ∀ᶠ q in 𝓝 (F x), F (G q) = q :=
     (hFc.hasStrictFDerivAt' hSubIdentity_3 hn).eventually_right_inverse
   let Ψ : (AnalyticAtCarrier N s ℓ → ℂ) → X N ℓ := fun y => G (F x + ((0 : Fin s → ℂ), y))
@@ -330,11 +330,11 @@ theorem analyticAtEqInjective_2 {N ℓ s : ℕ} (π : IdealIndRenameBindData ℓ
   have hAnalyticAtEqBy_3 : AnalyticAt ℂ Ψ 0 := by
     have hc : AnalyticAt ℂ (fun y : AnalyticAtCarrier N s ℓ → ℂ => F x + ((0 : Fin s → ℂ), y)) 0 :=
       analyticAt_const.add (analyticAt_const.prod analyticAt_id)
-    exact AnalyticAt.comp_of_eq hPolynomialEqZero_2 hc (by simp)
+    exact AnalyticAt.comp_of_eq argumentInProof_417 hc (by simp)
   have hXIdentity_4 : Ψ 0 = x := by
     show G (F x + ((0 : Fin s → ℂ), (0 : AnalyticAtCarrier N s ℓ → ℂ))) = x
     rw [Prod.mk_zero_zero, add_zero]
-    exact hEvalNeZero
+    exact argumentInProof_412
   have hBallEqCen : ∀ᶠ y in 𝓝 (0 : AnalyticAtCarrier N s ℓ → ℂ), F (Ψ y) = ((0 : Fin s → ℂ), elimIsLt A s x + y) := by
     filter_upwards [hPolynomialMembership.eventually hOneLeMul_4] with y hy
     show F (G (F x + ((0 : Fin s → ℂ), y))) = _
@@ -451,9 +451,9 @@ def matrixElim_13 {N ℓ s : ℕ} (π : IdealIndRenameBindData ℓ) (A : (Fin N 
       xiImpl π (P j) (elimInProof_127 A i b) ((fun q => w.1 (Fin.castAdd (s + 1) q)), w.2.1, w.2.2)).det
 
 theorem analyticAtGtDet_2 {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {n : Type}
-    [Fintype n] [DecidableEq n] (M : E → Matrix n n ℂ) (finsuppStrictBound : E)
-    (hM : ∀ a b, AnalyticAt ℂ (fun w => M w a b) finsuppStrictBound) :
-    AnalyticAt ℂ (fun w => (M w).det) finsuppStrictBound := by
+    [Fintype n] [DecidableEq n] (M : E → Matrix n n ℂ) (argumentInProof_399 : E)
+    (hM : ∀ a b, AnalyticAt ℂ (fun w => M w a b) argumentInProof_399) :
+    AnalyticAt ℂ (fun w => (M w).det) argumentInProof_399 := by
   simp only [Matrix.det_apply]
   refine Finset.analyticAt_fun_sum _ fun σ _ => ?_
   simp only [Units.smul_def, zsmul_eq_mul]

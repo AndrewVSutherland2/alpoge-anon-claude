@@ -13,7 +13,7 @@ variable {A κ : Type} [Fintype κ] {Y : Set A} {z : A → κ → ℂ} {e Δ : �
 theorem isOfFinOrderLeSpan (hd : TotalDegreeTopCondition Y 1 z e Δ) : ∃ a : Option (Fin (e + 1)) × κ → ℂ, nonUnitalSubalgebra Y z a := by
   classical
   obtain ⟨M, -, m⟩ := proj (τ := Fin (e + 1)) (fun i => polynomialMvPolynomial_6 Y 1 z (X i)) ((e + 1) * (Δ * (e + 1) ^ e)) (fun M i => by
-    obtain ⟨F, pairIdentity, f1, -, f2⟩ := countImpl hd 1 (fun o => o.elim (X i) (natDegreeEqQ M X)) fun o =>
+    obtain ⟨F, pairIdentity, f1, -, f2⟩ := exists_weightedHomogeneous_relation hd 1 (fun o => o.elim (X i) (natDegreeEqQ M X)) fun o =>
       o.rec (isHomogeneous_X ℂ i) (isWeightedHomogeneous_2 1 M X (isHomogeneous_X ℂ))
     rw [mul_one, show (fun o : Option (Fin (e + 1)) => o.elim 1 fun _ => 1) = 1 from oneIdentity_77] at f1
     have := aevalEqZero_14 (polynomialMvPolynomial_6 Y 1 z) (logHeightFinrank_5.2 f2)

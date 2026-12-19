@@ -4,7 +4,7 @@ noncomputable section
 
 open PowerSeries Finset
 
-namespace Arithmetic.MilnorWood.GenusImpl.PointedCurveCells.CharZeroIntermediateFieldCondition_9
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells.CharZeroIntermediateFieldCondition_9
 
 open SumIcoIcoCommCoeffZeroXMulTheory
 
@@ -208,4 +208,4 @@ theorem inrInlBound_5 (ν : RingSeminorm R) (hν : ν 1 ≤ 1) {a : ℕ} (ha : 0
   rw [← aevalCoeff_6, ← gramSchmidtNormedInProof]
   exact (key N).trans hLe_52
 
-end Arithmetic.MilnorWood.GenusImpl.PointedCurveCells.CharZeroIntermediateFieldCondition_9
+end Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells.CharZeroIntermediateFieldCondition_9

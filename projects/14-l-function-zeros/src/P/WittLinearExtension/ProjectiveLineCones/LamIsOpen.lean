@@ -51,7 +51,7 @@ end DependsOnIsLtTheory
 open DependsOnIsLtTheory in
 theorem lamInProof_4 (hW : ZeroFreeHalfPlane.IooCondition) (hUo : IsOpen U) (hUI : U ⊆ windowRange p) (hok : SubringLamCondition p (gam U) lam)
     {u v : SpecAlgebraicClosureCarrier} (huv : SpecAlgebraicClosureCarrier.idealInclusion p u ≠ SpecAlgebraicClosureCarrier.idealInclusion p v) {y : W.M.F}
-    (hy : (FamElimInrDepNilData.cardLeMul (coordIndices (p ^ (0 + 1)) ι (r + 1))).subalgebraMvPolynomial W y) :
+    (hy : (RenamedBlock.ofFinset (coordIndices (p ^ (0 + 1)) ι (r + 1))).InvSmulStepsMemDisjointStepClosure W y) :
     L2Filtration.PairingsCancelOnSteps (mvPolynomialEqAeval S U lam ι r u) (mvPolynomialEqAeval S U lam ι r v) y :=
   (matrixIdentity_58 (lamInProof_31 S hW hUo hUI hok huv)
     ⟨matrixConditionLam S hW hUo hUI hok u, LevelLift.subringIff.2 (rangeImageLam S hW hUo hUI hok u)⟩

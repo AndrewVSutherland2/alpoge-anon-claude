@@ -57,7 +57,7 @@ theorem LtPowSelfCondition.add (h : LtPowSelfCondition f) (h' : LtPowSelfConditi
     exact (add_le_add ((h q).trans (k a).1) ((h' q).trans (k b).1)).trans
       ((Nat.add_le_mul (k a).2 (k b).2).trans_eq (pow_add _ _ _).symm)⟩
 
-theorem cardDistinct : CanonicalHeightsSubringCondition_3 := fun ch _ addBound_3 zilberPinkConjectureEqToL subringInProof_501 cn mvPolynomialPolynomial_7 evalEqDerivative_2 cos sym boundedDegreeRename_2 padicAlgCl_2 D C c k wt ζ z y subInProof_6 cm => by
+theorem cardDistinct : CanonicalHeightsSubringCondition_3 := fun ch _ addBound_3 argumentInProof_167 subringInProof_501 cn mvPolynomialPolynomial_7 evalEqDerivative_2 cos sym boundedDegreeRename_2 padicAlgCl_2 D C c k wt ζ z y subInProof_6 cm => by
   classical
   obtain ⟨A, _, _, R, τ, e, K, c₀, t, dom, loc, e0, fd, tendstoGtAtTop_2, tt, ⟨I, hI⟩, sz⟩ := padicAlgCl_2 D C c k wt ζ z y subInProof_6 cm
   replace boundedDegreeRename_2 := fun q α (h : Dd D q α) => boundedDegreeRename_2 D C c k wt α h.1.1
@@ -66,7 +66,7 @@ theorem cardDistinct : CanonicalHeightsSubringCondition_3 := fun ch _ addBound_3
   generalize bbImpl C c k = β at sz boundedDegreeRename_2 ⊢
   have isHomogeneousIdentity : ∀ i, D.subringInProof_4 3 (k * 1) (polynomialMvPolynomial C i) := fun i => (wt.2 1 _).2 ⟨.X i, isHomogeneous_X _ i, fun x _ => (eval_X (f := C.θ 3 x) i).symm⟩
   let ev : MatrixMvPolynomialCondition D.n ℝ → subalgebraInProof_6 D →+* ℂ := fun x => (Pi.evalRingHom (fun _ => ℂ) x).comp (subalgebraInProof_6 D).val.toRingHom
-  have fderivEqAdd : ∀ {κ : Type} (u : κ → Fin (C.r 3)) x, (ev x).comp (aeval (t ∘ u) : MvPolynomial κ ℂ →ₐ[ℂ] _).toRingHom =
+  have argumentInProof_470 : ∀ {κ : Type} (u : κ → Fin (C.r 3)) x, (ev x).comp (aeval (t ∘ u) : MvPolynomial κ ℂ →ₐ[ℂ] _).toRingHom =
       eval fun o => C.θ 3 x (u o) := fun u x => ringHom_ext (fun a => (congrArg (ev x) (aeval_C _ a)).trans (eval_C a).symm)
     fun o => (congrArg (ev x) (aeval_X _ o)).trans ((congrFun (tt _) x).trans (eval_X (f := fun o => C.θ 3 x (u o)) o).symm)
   have hC : ∀ {κ : Type} (u : κ → Fin (C.r 3)), ((aeval fun o => e * τ (t (u o))).toRingHom.comp MvPolynomial.C : ℂ →+* A) =
@@ -74,11 +74,11 @@ theorem cardDistinct : CanonicalHeightsSubringCondition_3 := fun ch _ addBound_3
   have hX : ∀ {κ : Type} (u : κ → Fin (C.r 3)) i, (aeval (R := ℂ) fun o => e * τ (t (u o))).toRingHom (.X i) =
       e * (τ.toRingHom.comp (aeval (R := ℂ) (t ∘ u)).toRingHom) (.X i) := fun u i => by simp
   obtain ⟨c₁, ord⟩ := mvPolynomialPolynomial_7 A _ R dom loc _ _ I hI fun a => by
-    obtain ⟨P, p0, v⟩ := AdelicGaloisAction.EvalZeroDenseComplSingletonTheory.rel subringInProof_501 zilberPinkConjectureEqToL three_pos dvd_rfl (AutomorphicForms.IntermediateFieldAdjoinCondition.minpolyIdentityIdentity_3 ch addBound_3 c)
+    obtain ⟨P, p0, v⟩ := AdelicGaloisAction.EvalZeroDenseComplSingletonTheory.rel subringInProof_501 argumentInProof_167 three_pos dvd_rfl (AutomorphicForms.IntermediateFieldAdjoinCondition.minpolyIdentityIdentity_3 ch addBound_3 c)
       (G := fun o => polynomialMvPolynomial C (o.elim a I)) fun o => isHomogeneousIdentity _
     obtain ⟨n, Q, q0, h, w⟩ := top p0
     exact ⟨n, Q, q0, h, (mvPowerSeriesDvdDiagonal _ _ (hC (Option.elim · a I)) (hX _) h).trans (mul_eq_zero_of_right _ ((tendstoGtAtTop_2 _).2 fun x m =>
-      (DFunLike.congr_fun (fderivEqAdd (Option.elim · a I) x) Q).trans (w _ (v x m))))⟩
+      (DFunLike.congr_fun (argumentInProof_470 (Option.elim · a I) x) Q).trans (w _ (v x m))))⟩
   obtain ⟨c₂, evalEqDerivative_2⟩ := evalEqDerivative_2 K (C.r 3) fd
   have g1 := (((LtPowSelfCondition.c 3).mul (LtPowSelfCondition.idImpl.pow 3)).pow (D.n ^ 2)).mul (.c (Fintype.card (toLexInProof C c)))
   have g2 := (LtPowSelfCondition.c c₁).mul (((LtPowSelfCondition.c j).mul ((LtPowSelfCondition.c c₂).mul g1)).mul g1)
@@ -105,7 +105,7 @@ theorem cardDistinct : CanonicalHeightsSubringCondition_3 := fun ch _ addBound_3
     (fun f => e ^ j * τ (b _ f.1.2.1 f.2)) j _ (c₁ * (j * (c₂ * d) * d)) _ p ((sz q _ q0).imp fun _ h => ⟨h.1, h.2.1, fun a m => h.2.2 a
       (m.imp_right fun ⟨f, w⟩ => ⟨⟨_, _, _, f.1.2.1.1, f.1.2.2, rfl⟩, w⟩)⟩) p1 (p2.trans_le s0) p3Impl fun f =>
     (aevalIdentity_45 _ _ (hC id) (hX id) p3Impl _).trans (mul_eq_zero_of_right _ ((Polynomial.hom_eval₂ p _ τ.toRingHom _).symm.trans
-      ((tendstoGtAtTop_2 _).2 fun x m => (Polynomial.hom_eval₂ p _ (ev x) _).trans ((congrArg (p.eval₂ · _) (fderivEqAdd id x)).trans
+      ((tendstoGtAtTop_2 _).2 fun x m => (Polynomial.hom_eval₂ p _ (ev x) _).trans ((congrArg (p.eval₂ · _) (argumentInProof_470 id x)).trans
         ((primrecGtPair ⟨x, m⟩ _).trans (Finset.prod_eq_zero ((idealMvPowerSeries_4 _).2 ⟨_, f.1.2.1, f.2, rfl⟩) (sub_self _)))))))
   refine ⟨n, p', n0, ⟨s1.1, s1.2.1.trans num, fun i => (s1.2.2 i).mono num (pow_le_pow_right₀ one_le_two num)⟩,
     s3Impl, fun g h fx a x₀ m₀ => by_contra fun ne => ?_⟩
@@ -119,7 +119,7 @@ theorem cardDistinct : CanonicalHeightsSubringCondition_3 := fun ch _ addBound_3
       fun f => Finset.mem_erase.trans (and_congr_right' (Finset.mem_image.trans ⟨fun ⟨u, m, e⟩ =>
         let ⟨α, h, a, k⟩ := (idealMvPowerSeries_4 u).1 m; ⟨α, h, a, e.symm.trans (k ▸ funext fun x => (iooCarrier _ _).symm)⟩,
         fun ⟨α, h, a, e⟩ => ⟨_, (idealMvPowerSeries_4 _).2 ⟨α, h, a, rfl⟩, (e.trans (funext fun x => iooCarrier _ _)).symm⟩⟩))⟩
-  obtain ⟨P, -, BinaryPolynomialImpl, subIff, ModelSpecCondition⟩ := sym D 3 k (j * p'.natDegree) _ _ S' wt fun f m => by
+  obtain ⟨P, -, argumentInProof_136, subIff, ModelSpecCondition⟩ := sym D 3 k (j * p'.natDegree) _ _ S' wt fun f m => by
     obtain ⟨pairIdentity, α, h, a, rfl⟩ := (hCardGtCard f).1 m
     refine ⟨_, (F _).2, rfl, fun γ g => ?_⟩
     have J : ∀ x ∈ D.X, D.castGt (AutomorphicForms.adjoinEqA D γ) x ≠ 0 := fun x m => (AutomorphicForms.P.valuationSubringValuation cn (AdelicGaloisAction.MvPolynomialBallCondition.subgroupEquiv_2 g) m).1
@@ -136,9 +136,9 @@ theorem cardDistinct : CanonicalHeightsSubringCondition_3 := fun ch _ addBound_3
   have mapMulMulNeZeroEq : ∀ f f' : subalgebraInProof_6 D, (∀ x ∈ D.X, f.1 x = f'.1 x) → τ f = τ f' := fun f f' h =>
     sub_eq_zero.1 ((map_sub τ _ _).symm.trans ((tendstoGtAtTop_2 _).2 fun x m => sub_eq_zero.2 (h x m)))
   have E : aeval (fun i => e * τ (t i)) (P.coeff 0) = ∏ f ∈ S', e ^ (j * p'.natDegree) * -τ (G f) := by
-    rw [Finset.prod_mul_distrib, Finset.prod_const, ← pow_mul, ← BinaryPolynomialImpl]
+    rw [Finset.prod_mul_distrib, Finset.prod_const, ← pow_mul, ← argumentInProof_136]
     refine (mvPowerSeriesDvdDiagonal _ _ (hC id) (hX id) (subIff 0)).trans (congrArg _ ((mapMulMulNeZeroEq _ (∏ f ∈ S', -G f) fun x m => ?_).trans (by simp)))
-    refine (DFunLike.congr_fun (fderivEqAdd id x) _).trans ((Polynomial.eval₂_at_zero _).symm.trans ((ModelSpecCondition ⟨x, m⟩ 0).trans
+    refine (DFunLike.congr_fun (argumentInProof_470 id x) _).trans ((Polynomial.eval₂_at_zero _).symm.trans ((ModelSpecCondition ⟨x, m⟩ 0).trans
       (.trans (Finset.prod_congr rfl fun f a => ?_) (map_prod (ev x) _ _).symm)))
     exact (zero_sub _).trans (congrArg _ (congrFun (hG f a) _))
   have fl : R.Flat _ (p'.eval₂ (eval₂Hom (Int.castRingHom A) fun o => e * τ (t o)) (n * (e ^ j * τ (b g h a)))) := s4Impl (⟨g, h, fx⟩, a)
@@ -150,7 +150,7 @@ theorem cardDistinct : CanonicalHeightsSubringCondition_3 := fun ch _ addBound_3
   obtain ⟨f, f1, f2⟩ := Finset.prod_eq_zero_iff.1 (E.symm.trans (ord _ _ (subIff 0) fun w l => by
     rw [E, ← Finset.mul_prod_erase _ _ m, mul_neg, neg_mul_comm]
     exact DvdOfMulRightDvdExistsConsOfLengthTheory.flatInProof_2 fl _ w (l.trans (Nat.mul_le_mul_left _ (Nat.mul_le_mul (Nat.mul_le_mul_left _ s2)
-      (BinaryPolynomialImpl.trans_le (cardGt.trans s0)))))))
+      (argumentInProof_136.trans_le (cardGt.trans s0)))))))
   exact ((hCardGtCard f).1 f1).1 ((hG f f1).trans (funext fun x => (tendstoGtAtTop_2 _).1 (neg_eq_zero.1
     ((mul_eq_zero.1 f2).resolve_left (pow_ne_zero _ e0))) x x.2))
 

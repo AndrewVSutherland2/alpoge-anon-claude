@@ -6,7 +6,7 @@ public import P.ResidueBoxFamilies.ProductApproximation.PowBound
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.MulLeOfLeOneLeftAddNonnegTheory
+namespace ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.MulLeOfLeOneLeftAddNonnegTheory
 
 theorem powBoundInProof_858 {N h D Θ K n eeImpl l2Impl ε η S A b T q : ℝ} (hN1 : 1 ≤ N) (hh : 0 < h) (hDle : D ≤ h * Θ)
     (hOneStrictBound_2 : 1 ≤ Θ) (hK0 : 0 ≤ K) (hK : 2 * K ≤ Θ) (hn0Impl : 0 ≤ n) (hNBound_8 : n ≤ Θ) (hS0 : 0 ≤ S)
@@ -76,4 +76,4 @@ theorem submoduleLePow_11 {N h D K n eeImpl l2Impl ε η S A b T submoduleInProo
   have hByIdentity_281 : N * h * ((K * n) * (5 * n)) = 5 * (K * N * h * n ^ 2) := by ring
   linarith
 
-end ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.MulLeOfLeOneLeftAddNonnegTheory
+end ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.MulLeOfLeOneLeftAddNonnegTheory

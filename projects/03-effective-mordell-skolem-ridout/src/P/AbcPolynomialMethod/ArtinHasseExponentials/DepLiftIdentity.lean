@@ -11,7 +11,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.FiniteMassSubmoduleSystem
 open ArithmeticProofFramework.PrimePowerModules.WittCellGeometry (intermediateFieldAlgebraicClosure subringInProof aevalIdentity_3 SubalgebraEndIdemSupportIdentityData SubalgebraEndRepCellData MatrixMvPolynomialMatrixZeroLocus IdealIndRenameBindData idealSpan fIff)
 open ArithmeticProofFramework.PrimePowerModules.WittCellGeometry.RestrictSupportUnivSpanRightTheory (emptyEqZero mulIdentity_224 mulEqZero_13
   fEqZero_5 hneSupportLe submoduleSubalgebraEnd commuteInProof_9 finsuppWeightIdentity)
-open ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials (ProjectiveVarietiesCondition elimInr idealMvPowerSeries wittVector_2 finsuppWeight affineHeightImpl valuationLtOne_2 Lift iteratedPreimage submoduleInProof_196 mapDomainEqDegree val)
+open ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials (ProjectiveVarietiesCondition elimInr idealMvPowerSeries wittVector_2 finsuppWeight coordIndexWeight valuationLtOne_2 Lift iteratedPreimage submoduleInProof_196 mapDomainEqDegree val)
 
 section AlgebraMapCardCondition
 variable {K : Type} [Field K] {N : FiniteMassSubmoduleSystem.{0} K} {B : Type}
@@ -285,7 +285,7 @@ private theorem finsuppEqInl {C : Type} (w : C → ℝ) (a : C →₀ ℕ) :
 
 private theorem supportEqPow_2 {β : elimInr dep} {s : ProjectiveVarietiesCondition dep}
     (hdegImpl : ∀ l, finsuppWeight p (valuationLtOne_2 {l}) s = finsuppWeight p (valuationLtOne_2 {l}) (Finsupp.single β 1))
-    (affineHeightFinsupp : affineHeightImpl p (Finsupp.single β 1) < affineHeightImpl p s) :
+    (affineHeightFinsupp : coordIndexWeight p (Finsupp.single β 1) < coordIndexWeight p s) :
     (∀ β' ∈ s.support, β'.1.1 = β.1.1 ∧ β.1.2 < β'.1.2) ∧ finsuppWeight p 1 s = 1 / (p : ℝ) ^ β.1.2 := by
   have hp : (1 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).one_lt
   have pos : ∀ k : ℕ, (0 : ℝ) < (p : ℝ) ^ k := fun k => pow_pos (by linarith) k
@@ -299,10 +299,10 @@ private theorem supportEqPow_2 {β : elimInr dep} {s : ProjectiveVarietiesCondit
     rwa [finsuppWeight, finsuppWeight, single, finsuppEqInl] at h
   have height : (β.1.2 : ℝ) / (p : ℝ) ^ β.1.2 <
       ∑ γ ∈ s.support, (s γ : ℝ) * (γ.1.2 / (p : ℝ) ^ γ.1.2) := by
-    rwa [affineHeightImpl, affineHeightImpl, single, finsuppEqInl] at affineHeightFinsupp
+    rwa [coordIndexWeight, coordIndexWeight, single, finsuppEqInl] at affineHeightFinsupp
   have one : ∀ γ ∈ s.support, (1 : ℝ) ≤ s γ := fun γ hγ => by
     exact_mod_cast Nat.one_le_iff_ne_zero.2 (Finsupp.mem_support_iff.1 hγ)
-  have towerImpl : ∀ γ ∈ s.support, γ.1.1 = β.1.1 := by
+  have argumentInProof_163 : ∀ γ ∈ s.support, γ.1.1 = β.1.1 := by
     intro γ hγ
     by_contra hNeInProof
     have h := deg γ.1.1
@@ -315,7 +315,7 @@ private theorem supportEqPow_2 {β : elimInr dep} {s : ProjectiveVarietiesCondit
       exact mul_pos (by linarith [one γ hγ]) (div_pos one_pos (pos _))
     rw [zero, zero_div] at h
     linarith
-  refine ⟨fun γ hγ => ⟨towerImpl γ hγ, ?_⟩, ?_⟩
+  refine ⟨fun γ hγ => ⟨argumentInProof_163 γ hγ, ?_⟩, ?_⟩
   · by_contra hk
     rw [not_lt] at hk
     set f : elimInr dep → ℝ := fun γ' => (s γ' : ℝ) / (p : ℝ) ^ γ'.1.2 with hf
@@ -324,7 +324,7 @@ private theorem supportEqPow_2 {β : elimInr dep} {s : ProjectiveVarietiesCondit
       have e : ∀ γ' ∈ s.support,
           (s γ' : ℝ) * (valuationLtOne_2 {β.1.1} γ'.1.1 / (p : ℝ) ^ γ'.1.2) = f γ' := by
         intro γ' h'
-        have one' : valuationLtOne_2 {β.1.1} γ'.1.1 = 1 := by simp [valuationLtOne_2, towerImpl γ' h']
+        have one' : valuationLtOne_2 {β.1.1} γ'.1.1 = 1 := by simp [valuationLtOne_2, argumentInProof_163 γ' h']
         rw [one']
         simp only [hf]
         ring
@@ -358,7 +358,7 @@ private theorem mvPolynomialEqSum_9 [Fintype ι] {E : Type} [Ring E] [Algebra (i
     ∃ r : ProjectiveVarietiesCondition dep →₀ E, ϱ (MvPolynomial.X β) = ν β + (r.sum fun _ f => f) ∧
       ∀ s, r s ∈ submoduleInProof_196 p (intermediateFieldAlgebraicClosure p) D T s ∧ (s ∈ r.support →
         (∀ l, finsuppWeight p (valuationLtOne_2 {l}) s = finsuppWeight p (valuationLtOne_2 {l}) (Finsupp.single β 1)) ∧
-          affineHeightImpl p (Finsupp.single β 1) < affineHeightImpl p s) := by
+          coordIndexWeight p (Finsupp.single β 1) < coordIndexWeight p s) := by
   classical
   have h := hl.lead (Finsupp.single β 1) Finset.univ.toList (Finset.nodup_toList _)
     fun β' => Finset.mem_toList.2 (Finset.mem_univ β')
@@ -409,8 +409,8 @@ theorem depLiftIdentity : PrimeDepCondition_33 := by
   · obtain ⟨J, hJImpl, hErrBound⟩ := hlift.point z
     rw [sub_eq_zero.1 (fEqZero_50 g hp hErrBound)]
     exact idealSpanLeLift_2 g _ T (iteratedPreimageBound_4 (fun w hw β _ => hw β) hJImpl) t c hc
-  · obtain ⟨J, hJImpl, f, rEqZero, hf⟩ := hlift.top β
-    refine ⟨f, rEqZero, fun t c hc => ?_⟩
+  · obtain ⟨J, hJImpl, f, argumentInProof_438, hf⟩ := hlift.top β
+    refine ⟨f, argumentInProof_438, fun t c hc => ?_⟩
     rw [← hf, ← aevalIdentityEqSingle β]
     refine idealSpanLeLift_2 g _ {β} (iteratedPreimageBound_4 (fun w hw β' hβ' => ?_) hJImpl) t c ?_
     · rw [Finset.mem_singleton.1 hβ']; exact hw.1

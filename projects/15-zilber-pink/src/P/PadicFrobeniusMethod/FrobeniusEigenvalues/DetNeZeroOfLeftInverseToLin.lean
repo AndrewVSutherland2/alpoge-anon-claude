@@ -23,22 +23,22 @@ theorem aevalInProof_4 {t : MatrixMvPolynomialCondition n ℚ} (h : SubColIdenti
   have E := fun {v b} e => idealSpanEqAeval (K := ℂ) (A := ad L ℚ t) (v := v) (b := b) e P
   rw [map_mul, map_mul, idealSpanEqAlgebraMap ℂ x, idealSpanEqAlgebraMap ℂ (_ *ᵥ x), ← idealSpanEqAlgebraMap_2]
   generalize idealSpan_3 ℂ (aeval (ad L ℚ t) P) = g at E
-  refine h.ext (f := LinearMap.mulLeft ℂ g ∘ₗ matrixInProof_14 L ℂ) (f' := LinearMap.mulRight ℂ g ∘ₗ matrixInProof_14 L ℂ ∘ₗ toLin' g) (fun a measureInProof_2 u euImpl => ?_) _
+  refine h.ext (f := LinearMap.mulLeft ℂ g ∘ₗ matrixInProof_14 L ℂ) (f' := LinearMap.mulRight ℂ g ∘ₗ matrixInProof_14 L ℂ ∘ₗ toLin' g) (fun a argumentInProof_487 u euImpl => ?_) _
   refine Matrix.ext_of_mulVec_single fun i => h.ext (f := toLin' (g * ad L ℂ u)) (f' := toLin' (ad L ℂ (g *ᵥ u) * g))
-    (fun b submoduleInProof_8 v ev => ?_) _
+    (fun b argumentInProof_510 v ev => ?_) _
   have e : idealSpan_3 ℂ (ad L ℚ t) *ᵥ ad L ℂ u *ᵥ v = (a + b) • ad L ℂ u *ᵥ v := by
     rw [idealSpanEqAlgebraMap] at euImpl ev ⊢
     rw [arithmeticEqMvPolynomial, euImpl, ev, matrixMapSmulEq, smul_mulVec, mulVec_smul, add_smul]
   rw [toLin'_apply, toLin'_apply, ← mulVec_mulVec, ← mulVec_mulVec, E e, E euImpl, E ev, matrixMapSmulEq, smul_mulVec, mulVec_smul, smul_smul]
   by_cases z : ad L ℂ u *ᵥ v = 0
   · rw [z, smul_zero, smul_zero]
-  · rw [m a measureInProof_2 b submoduleInProof_8 (h.zModIff e z)])
-theorem minpolySeparable_4 {y : MatrixMvPolynomialCondition n ℝ} (h : y ∈ pts L) {t : MatrixMvPolynomialCondition n ℚ} (e : ad L ℝ y *ᵥ isAdicCompleteIdeal t = 0) : (minpoly ℚ (ad L ℚ t)).Separable := by
+  · rw [m a argumentInProof_487 b argumentInProof_510 (h.zModIff e z)])
+theorem minpolySeparable_4 {y : MatrixMvPolynomialCondition n ℝ} (h : y ∈ periodPoints L) {t : MatrixMvPolynomialCondition n ℚ} (e : ad L ℝ y *ᵥ isAdicCompleteIdeal t = 0) : (minpoly ℚ (ad L ℚ t)).Separable := by
   refine minpolySeparable_2 (matrixPosDef h) ?_ (Commute.refl _).neg_right
   have c := mulIdentity_3 (L := L) y (isAdicCompleteIdeal t)
   rw [e, valueEqZero] at c
   rw [show idealSpan_3 ℝ (ad L ℚ t) = ad L ℝ (isAdicCompleteIdeal t) from idealSpanEqAlgebraMap ℝ t, matrixInProof_17, mul_neg, ← mul_assoc, mulIdentity_13, matrixInProof_21, two_smul]
-  linear_combination (norm := noncomm_ring) 2 * (isKillingDistinct L ℝ * (ad L ℝ y * c + c * ad L ℝ y))
+  linear_combination (norm := noncomm_ring) 2 * (killingMatrix L ℝ * (ad L ℝ y * c + c * ad L ℝ y))
 
 theorem aevalIdentity_4 (auImpl : SpecialPointFrobenius.DetMatrixCondition_2) : IntermediateFieldPrimesCondition := fun D => by
   classical
@@ -75,15 +75,15 @@ theorem aevalIdentity_4 (auImpl : SpecialPointFrobenius.DetMatrixCondition_2) : 
   have i1Impl : aeval (ad D.L ℚ (zeroLocusGt t)) Q * aeval (ad D.L ℚ (zeroLocusGt t)) P = 1 := (map_mul _ _ _).symm.trans
     ((h.eq fun b m => by rw [map_mul, map_one, hP b m, hQ b m, inv_mul_cancel₀ (NumberFieldLamCondition b).1]).trans (map_one _))
   have i2Impl := mul_eq_one_comm.1 i1Impl
-  have hm := aevalInProof_4 h fun a measureInProof_2 b submoduleInProof_8 m => by rw [hP a measureInProof_2, hP b submoduleInProof_8, hP _ m, hscalarImpl a measureInProof_2 b submoduleInProof_8 m]
-  have xEqZero : ∀ P : ℚ[X], aeval (0 : ℂ) P = 1 → matrixInProof_4 (aeval (ad D.L ℚ (zeroLocusGt t)) P) *ᵥ y = y := fun P h =>
+  have hm := aevalInProof_4 h fun a argumentInProof_487 b argumentInProof_510 m => by rw [hP a argumentInProof_487, hP b argumentInProof_510, hP _ m, hscalarImpl a argumentInProof_487 b argumentInProof_510 m]
+  have argumentInProof_444 : ∀ P : ℚ[X], aeval (0 : ℂ) P = 1 → matrixInProof_4 (aeval (ad D.L ℚ (zeroLocusGt t)) P) *ᵥ y = y := fun P h =>
     (idealSpanEqAeval eyImpl P).trans (by rw [totalDegreeIffEval (r := 1) (by rwa [map_zero, map_one]), one_smul])
   have ddImpl : ∀ P : ℚ[X], (∀ b ∈ S, NilIsNilpotentEngelCases (W * aeval b P)) → ∀ i j, ((d * W : ℕ) * aeval (ad D.L ℚ (zeroLocusGt t)) P i j).den = 1 := fun P h i j => by
     obtain ⟨z, hz⟩ := hd ((W : ℚ) • aeval (ad D.L ℚ (zeroLocusGt t)) P) (fun b m => ⟨_, h b m, fun v e => by
       rw [map_smul, smul_mulVec, idealSpanEqAeval e, mul_smul, Nat.cast_smul_eq_nsmul, Nat.cast_smul_eq_nsmul]⟩) i j
     rw [Nat.cast_mul, mul_assoc, ← show (z : ℚ) = d * (W * _) from hz, Rat.den_intCast]
-  refine ⟨_, d * W, ?_, ⟨mul_pos d0 submoduleInProof_24, (auImpl D y hy _ hm (det_ne_zero_of_left_inverse i1Impl) (xEqZero P ((hP 0 z).trans subfieldInProof_4))).1.2.2, _,
-    (auImpl D y hy _ (hm.fderivIdentity i2Impl) (det_ne_zero_of_left_inverse i2Impl) (xEqZero Q (by rw [hQ 0 z, subfieldInProof_4, inv_one]))).1.2.2, i1Impl, i2Impl, fun i j =>
+  refine ⟨_, d * W, ?_, ⟨mul_pos d0 submoduleInProof_24, (auImpl D y hy _ hm (det_ne_zero_of_left_inverse i1Impl) (argumentInProof_444 P ((hP 0 z).trans subfieldInProof_4))).1.2.2, _,
+    (auImpl D y hy _ (hm.fderivIdentity i2Impl) (det_ne_zero_of_left_inverse i2Impl) (argumentInProof_444 Q (by rw [hQ 0 z, subfieldInProof_4, inv_one]))).1.2.2, i1Impl, i2Impl, fun i j =>
     ⟨ddImpl P (fun b m => hP b m ▸ (NumberFieldLamCondition b).2.1) i j, ddImpl Q (fun b m => hQ b m ▸ (NumberFieldLamCondition b).2.2) j i⟩⟩, aeval_mem_adjoin_singleton ℚ _,
     fun m m0 => ?_⟩
   · rw [pow_mul]
@@ -92,7 +92,7 @@ theorem aevalIdentity_4 (auImpl : SpecialPointFrobenius.DetMatrixCondition_2) : 
   obtain ⟨G, hG⟩ := univGtPow rangeIdentity_2 st (F := id) (FrameCondition_2 m m0) (fun σ b _ => by rw [map_pow, hcoordEach]) fun _ _ _ => rfl
   have hDLeG : aeval (aeval (ad D.L ℚ (zeroLocusGt t)) P ^ m) G = ad D.L ℚ (zeroLocusGt t) := by
     rw [← map_pow, aeval_algHom_apply]
-    exact (h.eq fun b submoduleInProof_8 => by rw [← aeval_algHom_apply, map_pow, hP b submoduleInProof_8, aeval_X]; exact hG b submoduleInProof_8).trans (aeval_X _)
+    exact (h.eq fun b argumentInProof_510 => by rw [← aeval_algHom_apply, map_pow, hP b argumentInProof_510, aeval_X]; exact hG b argumentInProof_510).trans (aeval_X _)
   refine ⟨Set.mem_of_eq_of_mem hDLeG.symm (aeval_mem_adjoin_singleton ℚ _), fun a => ⟨fun e => ?_, fun e => ?_⟩⟩
   · rw [← hDLeG, aevalIdentity_77 (e.trans (one_smul ℚ a).symm), totalDegreeIffEval (r := 0) (by simpa [subfieldInProof_4] using hG 0 z), zero_smul]
   · rw [← map_pow, aevalIdentity_77 (e.trans (zero_smul ℚ a).symm), totalDegreeIffEval (r := 1) (by simp [hP 0 z, subfieldInProof_4]), one_smul]

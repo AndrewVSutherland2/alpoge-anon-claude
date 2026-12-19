@@ -1,6 +1,6 @@
 import P.MumfordTateHeights.ThetaFunctions.CardMembershipHcomap
 import P.SiegelThetaBounds.IntegralClosureBounds.MonMultiset
-import P.SiegelThetaBounds.ThetaCharacteristics.StatementEqProofType2
+import P.SiegelThetaBounds.ThetaCharacteristics.ThetaValueEqOfDvdSub
 import P.MumfordTateHeights.EffectiveLieBounds.ExtNatAdd
 import P.SiegelThetaBounds.ThetaNullValues.NatAddPure
 
@@ -14,11 +14,11 @@ open SiegelModularVarieties.IntegralClosureBounds (PbImpl)
 variable {g r M : ℕ}
 
 theorem elimCard_10 : EffectiveLieBounds.SubmoduleSublatticeSubCondition := by
-  rintro ⟨-, -, -, -, -, ⟨-, -, -, good, submoduleInProof_8, gc⟩, -, continuousLinearMapInProof, -⟩ g
+  rintro ⟨-, -, -, -, -, ⟨-, -, -, good, argumentInProof_510, gc⟩, -, continuousLinearMapInProof, -⟩ g
   obtain ⟨M₀, p, h⟩ := good g
   refine ⟨M₀, p, fun M hM matrixInProof_35 r T k σ ⟨hT, _, hz, hk⟩ hσ => ?_⟩
   obtain ⟨c, 𝒯, G⟩ := h M hM matrixInProof_35
-  have B := submoduleInProof_8 g r M c 𝒯 G
+  have B := argumentInProof_510 g r M c 𝒯 G
   obtain ⟨T₁, u, m, -, -, s, s0, hs⟩ := gc g r M hM G.overSpec σ (by
     rw [SiegelModularVarieties.InrInlCondition.mvPolynomialEqPow, map_pow]; exact congrArg (· ^ 4) (hσ _ hz)) T hT
   obtain ⟨c₀, n0⟩ := (B.off T hT).2 none
@@ -37,7 +37,7 @@ theorem elimCard_10 : EffectiveLieBounds.SubmoduleSublatticeSubCondition := by
     ((continuousLinearMapInProof g r).2 ε e0 (colIdentityMemValuationSubring.coreCondition (G.maxIdentity.2.1.mul_left 2) e1) T₁ m.tgt)
   exact ⟨_, (e.trans e2).symm ▸ prodEqMul⟩
 
-theorem finrankIdentityEqAdd (b1Impl : B1Impl) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) {N : ℕ} (hN : 0 < N) (x : idealMvPowerSeries_2 g → ℤ) (m : Fin r → ℤ) :
+theorem finrankIdentityEqAdd (b1Impl : B1Impl) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) {N : ℕ} (hN : 0 < N) (x : idealMvPowerSeries_2 g → ℤ) (m : Fin r → ℤ) :
     polynomialMvPolynomial_3 T (ThetaFunctions.finrankIdentity N x) m = linearIndependentEqInl T fun i => ((inrGtEqMatrix x + up (-(N : ℤ) • m) : LtImpl (g + r)) i : ℚ) / N := by
   have inlInr_2 : (N : ℚ) ≠ 0 := by positivity
   have := ((b1Impl g r).1 T hT).1 (fun i => x i / N) 0 fun l => m l
@@ -54,7 +54,7 @@ theorem addIdentity_435 {q : ℕ} (hq : 0 < q) (N : ℕ) (T : Pt (g + r)) (a : L
   simp only [Pi.smul_apply, smul_eq_mul]; push_cast
   rw [mul_div_mul_left _ _ this]
 
-theorem valueNeZero_286 (h4 : 4 ∣ M) (hM : 0 < M) (c₀ : toLexInProof g M) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r)
+theorem valueNeZero_286 (h4 : 4 ∣ M) (hM : 0 < M) (c₀ : toLexInProof g M) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r)
     (n0 : OptimalSubvarieties.co M T (none, c₀) ≠ 0) (o : Ox r) (m : LtImpl g) : ∃ c : toLexInProof g M, SiegelModularVarieties.GaloisOrbitLemmas.MvPolynomialSubringCondition m c ∧ OptimalSubvarieties.co M T (o, c) ≠ 0 := by
   obtain ⟨q, hq⟩ := h4
   have S := matrixInProof_318 InrInlCondition.castNeZeroNe_4 (Nat.mul_pos hM one_pos) c₀ hT n0
@@ -74,7 +74,7 @@ theorem valueNeZero_286 (h4 : 4 ∣ M) (hM : 0 < M) (c₀ : toLexInProof g M) {T
   simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, hc]; push_cast
   rw [hq']; linear_combination (4 * q : ℤ) * h i
 
-theorem vIdentity_3 (h4 : 4 ∣ M) (hM : 0 < M) (c₀ : toLexInProof g M) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r)
+theorem vIdentity_3 (h4 : 4 ∣ M) (hM : 0 < M) (c₀ : toLexInProof g M) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r)
     (n0 : OptimalSubvarieties.co M T (none, c₀) ≠ 0) : ∃ U, ExpConditionInlCondition U ∧ ∀ c ∈ U, OptimalSubvarieties.co M T c ≠ 0 := by
   classical
   choose f f1 f2 using fun e => valueNeZero_286 h4 hM c₀ hT n0 none (relIndexIdentity e)
@@ -187,7 +187,7 @@ theorem submoduleInProof_393 : ThetaValueBounds.ExtSubmoduleFieldCondition_5 := 
     obtain ⟨z, z0, hz⟩ := m.val
     obtain ⟨d, hd⟩ := subIdentity_137 (K := 2 * (M * N) ^ 2) (by positivity) (m.row (2 * (M * N) ^ 2))
     have e : ∀ a, σ (s a) = z * s (fderivEqAdd d a) := fun a =>
-      (hz _ _ (by positivity) dvd_rfl a).trans (congrArg _ (InrInlCondition.statement_eq_proof_type hT.1 analyticAtInProof (hd a).1 (hd a).2))
+      (hz _ _ (by positivity) dvd_rfl a).trans (congrArg _ (InrInlCondition.thetaValue_eq_of_dvd_sub hT.1 analyticAtInProof (hd a).1 (hd a).2))
     obtain ⟨i, hi, condInr⟩ := pr.eq_pow_of_pow_eq_one (ξ := σ (ex (1 / (2 * N ^ 2 : ℕ)))) (by
       rw [← map_pow, pr.pow_eq_one, map_one])
     refine Finset.mem_image.2 ⟨(⟨i, hi⟩, d), Finset.mem_univ _, funext fun o => ?_⟩
@@ -207,7 +207,7 @@ theorem submoduleInProof_393 : ThetaValueBounds.ExtSubmoduleFieldCondition_5 := 
     clear_value x'
     choose y hy using d
     rw [← (((b1Impl g r).1 T hT).2.2.2 M (none, c₀)).2, finrankIdentityEqAdd b1Impl hT hN, InrInlCondition.addIdentity_11 hM, addIdentity_435 hN M, mul_comm N,
-      InrInlCondition.statement_eq_proof_type hT.1 hN (b := inrGtEqMatrix (fun i => ((x' i : ℕ) : ℤ)) + up (-(N : ℤ) • m)) (fun i => ⟨inrGtEqMatrix y i, by
+      InrInlCondition.thetaValue_eq_of_dvd_sub hT.1 hN (b := inrGtEqMatrix (fun i => ((x' i : ℕ) : ℤ)) + up (-(N : ℤ) • m)) (fun i => ⟨inrGtEqMatrix y i, by
         rw [show x = (fun i => ((x' i : ℕ) : ℤ)) + ((2 * N ^ 2 : ℕ) : ℤ) • y from funext fun i => eq_add_of_sub_eq' (hy i),
           inrGtIdentity, mapSmulElim]
         simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]; ring⟩) (funext fun j => by simp), addIdentity_435 hM N]

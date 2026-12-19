@@ -101,7 +101,7 @@ theorem hcoeffFinrank : NumberFieldMvPolynomialCondition_37 := by
   have hH : 1 ≤ (N : ℝ) ^ totalWeight F * ∏ x ∈ T, mulHeight₁ ((p x.1).coeff x.2) :=
     one_le_mul_of_one_le_of_one_le (one_le_pow₀ (mod_cast Nat.one_le_pow _ _ n.succ_pos))
       (one_le_prod₀ fun _ _ ↦ one_le_mulHeight₁ _)
-  have differentiableOnEqExp : ∀ x ∈ T, logHeight₁ ((p x.1).coeff x.2) = finrank ℚ F * ht ((p x.1).coeff x.2) :=
+  have argumentInProof_397 : ∀ x ∈ T, logHeight₁ ((p x.1).coeff x.2) = finrank ℚ F * ht ((p x.1).coeff x.2) :=
     fun x _ ↦ by rw [ht, mul_div_cancel₀ _ hd.ne']
   calc Real.log (max (mulHeightBound p) 1)
       ≤ Real.log ((N : ℝ) ^ totalWeight F * ∏ x ∈ T, mulHeight₁ ((p x.1).coeff x.2)) :=
@@ -110,7 +110,7 @@ theorem hcoeffFinrank : NumberFieldMvPolynomialCondition_37 := by
     _ = finrank ℚ F * Real.log N + ∑ x ∈ T, finrank ℚ F * ht ((p x.1).coeff x.2) := by
         rw [Real.log_mul (by positivity) (by positivity), Real.log_pow,
           NumberField.totalWeight_eq_finrank, Real.log_prod fun _ _ ↦ (mulHeight₁_pos _).ne',
-          ← sum_congr rfl differentiableOnEqExp]
+          ← sum_congr rfl argumentInProof_397]
         rfl
     _ ≤ finrank ℚ F * N + ∑ _x ∈ T, finrank ℚ F * b := by
         gcongr with x

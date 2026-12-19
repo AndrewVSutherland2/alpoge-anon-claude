@@ -319,7 +319,7 @@ private theorem supportCoeffLeFactorial_2 (E : ℕ) :
   exact (supportCoeffLeFactorial N _).trans
     (Nat.mul_le_mul_left _ (Nat.factorial_le (Nat.succ_le_succ h3)))
 
-private theorem addLeFactorial_2 {G : ℕ → ℕ} (hG : ValuationCondition G) (N E : ℕ) :
+private theorem addLeFactorial_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (N E : ℕ) :
     E + E * (N + 1) ≤ G (G (N + E)) ∧
       (N + 1) ^ E * ((N + 1) ^ E * ((N + 1) * (E * (N + 1) + 1).factorial)) ≤
         2 ^ G (G (N + E)) := by
@@ -344,7 +344,7 @@ private theorem addLeFactorial_2 {G : ℕ → ℕ} (hG : ValuationCondition G) (
     _ = 2 ^ (y * y) := (pow_mul 2 y y).symm
     _ ≤ 2 ^ G y := Nat.pow_le_pow_right (by norm_num) polynomialEval_19
 
-private theorem hmonoLeSelfPowLe_2 {G G' : ℕ → ℕ} (hJImpl : ClosedConditionDimCondition 1 G G') (b : ℕ) : G (G b) ≤ G' b := by
+private theorem hmonoLeSelfPowLe_2 {G G' : ℕ → ℕ} (hJImpl : JumpLift 1 G G') (b : ℕ) : G (G b) ≤ G' b := by
   obtain ⟨⟨hmono, hG2Impl⟩, hJ2⟩ := hJImpl
   have hle : ∀ x, x + 2 ≤ G x := fun x =>
     (Nat.le_self_pow (by omega : x + 2 ≠ 0) (x + 2)).trans (hG2Impl x)

@@ -72,10 +72,10 @@ private lemma valueNonneg_205 (m D i : ℕ) {T : ℝ} (hT : 0 < T) : 0 ≤ expLo
     Real.exp_le_one_iff.mpr (div_nonpos_of_nonpos_of_nonneg (by simp) hT.le)
   have hl : Real.log (1 - Real.exp (-(i : ℝ) / T)) ≤ 0 :=
     Real.log_nonpos (by linarith) (by linarith [Real.exp_pos (-(i : ℝ) / T)])
-  have differentiableOnEqExp : 0 ≤ -T * Real.log (1 - Real.exp (-(i : ℝ) / T)) :=
+  have argumentInProof_397 : 0 ≤ -T * Real.log (1 - Real.exp (-(i : ℝ) / T)) :=
     mul_nonneg_of_nonpos_of_nonpos (by linarith) hl
   exact mul_nonneg (mul_nonneg (by positivity) (Real.exp_pos _).le)
-    (add_nonneg differentiableOnEqExp (by positivity))
+    (add_nonneg argumentInProof_397 (by positivity))
 
 theorem hZtopMatrixIdentity : ArithmeticCardConditionCondition := by
   intro spanUniv_33 valuationWithZero_4 q p m D i N T hq hp hT hm hi hAddLeFoldl

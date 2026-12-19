@@ -10,7 +10,7 @@ open ArithmeticProofFramework Arithmetic
 open ArithmeticProofFramework.PrimePowerModules (submoduleInProof_6 UltrafilterTendstoAtTopRepData)
 open ArithmeticProofFramework.PrimePowerModules.WittCellGeometry (subalgebraMvPolynomial_2)
 
-section CMFieldPropertiesImpl
+section Auxiliary
 
 variable {α β : Type}
 
@@ -36,7 +36,7 @@ private theorem accCardIdentity_4 {γ : Type} (g : α → submoduleInProof_6 β)
     (x.accCard g).map h = x.accCard fun a => (g a).map h :=
   submoduleInProof_6.accCardIdentity _ _ _
 
-end CMFieldPropertiesImpl
+end Auxiliary
 
 section UltrafilterTendstoAtTopRepData
 

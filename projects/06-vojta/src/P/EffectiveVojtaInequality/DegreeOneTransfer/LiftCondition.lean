@@ -4,7 +4,7 @@ import P.EffectiveVojtaInequality.DegreeOneCharPStep.PderivLogHeight
 noncomputable section
 namespace Arithmetic.AllDegreesForm.UniformVojtaSteps.ExplicitInequalitiesImpl
 open AbcStatement NumberField Height MvPolynomial Module Arithmetic.V
-open Arithmetic.V.EffectiveForm (ValuationCondition Lift Bounded TangentImpl)
+open Arithmetic.V.EffectiveForm (IsGrowthFunction Lift Bounded TangentImpl)
 
 namespace LiftCondition_28
 open Arithmetic.V.EffectiveForm.HeightBounds.MvPolynomialIsHomogeneousCondition_11

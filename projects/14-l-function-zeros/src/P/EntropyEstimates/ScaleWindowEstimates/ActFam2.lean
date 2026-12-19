@@ -20,10 +20,10 @@ variable {w : ZeroFreeHalfPlane.PairMemDomUpperData}
 
 theorem actFam {Γ Δ : Type} [Fintype Γ] [Fintype Δ] (act : Γ → Δ → Γ) (u v : FamImpl w Γ)
     (v₁ : FamImpl w Δ) (K : ℝ≥0) {δ₁ δ₂ δ₃ specCommRingCat_9 : ℝ} (h₁ : Le act u (FamImpl.filterLocal K) δ₁)
-    (h₂ : Le act v v₁ δ₂) (h₃ : FamilyOperations.submoduleInProof_46 (FamilyOperations.univCard 1 v) ≤ δ₃)
+    (h₂ : Le act v v₁ δ₂) (h₃ : FamilyOperations.uniformRadius (FamilyOperations.univCard 1 v) ≤ δ₃)
     (h₄ : ∀ X : MixedSampleSpace → Γ, IsUniformLocal X → conePairing (u.Y X) (entropyFiltration w.A.toGaussianGeometry X) - specCommRingCat_9 ≤ conePairing (u.Y X) (v.Y X)) :
     Le act u (FamImpl.smul K v₁)
-      (δ₁ + K * δ₂ + 2 * √(2 * K * specCommRingCat_9 + 2 * K * δ₃ * FamilyOperations.submoduleInProof_46 u + (K : ℝ) ^ 2 * δ₃ ^ 2)) := by
+      (δ₁ + K * δ₂ + 2 * √(2 * K * specCommRingCat_9 + 2 * K * δ₃ * FamilyOperations.uniformRadius u + (K : ℝ) ^ 2 * δ₃ ^ 2)) := by
   have hA := FamilyOperations.eNNRealBound (FamilyOperations.actSmul h₂ K) h₁
   have hC := FamilyOperations.actUnivCard hA K
   have hR := FamilyOperations.actInProof_2 hC (FixBoxTheory.univCardSmul v₁ K)

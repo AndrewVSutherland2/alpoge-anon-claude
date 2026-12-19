@@ -36,12 +36,12 @@ theorem primrecInProof_4 : Primrec explicitBounds_48 :=
   have pow : Primrec₂ ((· ^ ·) : ℕ → ℕ → ℕ) := Primrec₂.unpaired'.1 Nat.Primrec.pow
   pow.comp (.const 2) (pow.comp (Primrec.nat_add.comp .id (.const 2)) (.const 80))
 
-theorem belowInProof_54 {h y k : ℕ} (hy : 20 ≤ y) (hk : LamIdentityAbcStatementCondition.BelowInProof h y 0 k) :
-    LamIdentityAbcStatementCondition.BelowInProof (h + 1) y 130 (explicitBounds_48 k) :=
-  ((hk.add (LamIdentityAbcStatementCondition.belowBelow hy 2)).pow 80).exp.mono (by decide)
+theorem belowInProof_54 {h y k : ℕ} (hy : 20 ≤ y) (hk : ConstantTowerBounds.BelowInProof h y 0 k) :
+    ConstantTowerBounds.BelowInProof (h + 1) y 130 (explicitBounds_48 k) :=
+  ((hk.add (ConstantTowerBounds.belowBelow hy 2)).pow 80).exp.mono (by decide)
 
-theorem belowInProof_36 {h y k : ℕ} (hy : 20 ≤ y) (hk : LamIdentityAbcStatementCondition.BelowInProof h y 0 k) :
-    LamIdentityAbcStatementCondition.BelowInProof (h + 6) y 130 (explicitBounds_48 k) :=
+theorem belowInProof_36 {h y k : ℕ} (hy : 20 ≤ y) (hk : ConstantTowerBounds.BelowInProof h y 0 k) :
+    ConstantTowerBounds.BelowInProof (h + 6) y 130 (explicitBounds_48 k) :=
   (belowInProof_54 hy hk).up.up.up.up.up
 
 end ExplicitBounds

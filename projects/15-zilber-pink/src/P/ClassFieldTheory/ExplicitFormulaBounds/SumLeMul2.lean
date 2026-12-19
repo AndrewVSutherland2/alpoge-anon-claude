@@ -5,7 +5,7 @@ import P.ClassFieldTheory.ExplicitFormulaBounds.AnalyticOrderNatAtCore
 import P.ClassFieldTheory.ExplicitFormulaBounds.PowIdentity
 import P.ClassFieldTheory.ExplicitFormulaBounds.LogNonneg
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace Core
 namespace IsCompactContDiffCondition
 
@@ -153,4 +153,4 @@ theorem sumLeMul_12 (x : ℝ) (hx : 2 ≤ x) :
 
 end IsCompactContDiffCondition
 end Core
-end DeductionImpl
+end ClassFieldTheory

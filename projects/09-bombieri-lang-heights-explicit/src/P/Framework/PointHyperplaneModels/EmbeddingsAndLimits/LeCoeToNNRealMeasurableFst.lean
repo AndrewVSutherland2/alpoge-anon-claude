@@ -64,9 +64,9 @@ theorem lowLeRfl {R : ℝ} (h : ∀ᶠ i in (𝒰 : Filter I), LowStepFtopData (
 
 theorem rootFilter (h : ∀ ε > 0, ∃ y, FilterDistCondition 𝒰 y ∧ ∀ᶠ i in (𝒰 : Filter I), dist (x i) (y i) ≤ ε) : FilterDistCondition 𝒰 x := by
   intro ε hε
-  obtain ⟨y, hy, isOpenMemTarget⟩ := h (ε / 4) (by positivity)
+  obtain ⟨y, hy, argumentInProof_479⟩ := h (ε / 4) (by positivity)
   obtain ⟨A, hA⟩ := hy (ε / 4) (by positivity)
-  refine ⟨A, (isOpenMemTarget.and hA).mono fun i hi => ?_⟩
+  refine ⟨A, (argumentInProof_479.and hA).mono fun i hi => ?_⟩
   linarith [distBound_53 (x := x i) (lowIteEqLeft (y i) A), dist_triangle (x i) (y i) ((y i).truncate A),
     hi.1, hi.2]
 

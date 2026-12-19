@@ -48,14 +48,14 @@ theorem mulIdentity_1268 {R : Type} [CommRing R] (f : ℚ →+* R) (δ : Matrix 
   simpa [matrixEqMul_39, sub_eq_zero] using this
 
 theorem traceIdentity_57 (R : Type) [CommRing R] (a b : Fin n → R) :
-    a ⬝ᵥ (isKillingDistinct L R *ᵥ b) = (ad L R a * ad L R b).trace := by
+    a ⬝ᵥ (killingMatrix L R *ᵥ b) = (ad L R a * ad L R b).trace := by
   have hC : ∀ x : Fin n → R, ad L R x = ∑ i, x i • (L.c i).map (Int.cast : ℤ → R) := fun x => rfl
   have ht : ∀ i j, ((L.c i).map (Int.cast : ℤ → R) * (L.c j).map (Int.cast : ℤ → R)).trace =
       (((L.c i * L.c j).trace : ℤ) : R) := by
     intro i j; simp [Matrix.trace, Matrix.mul_apply]
   rw [hC a, hC b, Finset.sum_mul, Matrix.trace_sum]
   simp_rw [Finset.mul_sum, Matrix.trace_sum, Matrix.smul_mul, Matrix.mul_smul, Matrix.trace_smul, ht]
-  simp only [dotProduct, mulVec, isKillingDistinct, Matrix.of_apply, Finset.mul_sum, smul_eq_mul]
+  simp only [dotProduct, mulVec, killingMatrix, Matrix.of_apply, Finset.mul_sum, smul_eq_mul]
   exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
 
 theorem aEqB_114 {R : Type} [CommRing R] {A B : Matrix (Fin n) (Fin n) R}
@@ -69,7 +69,7 @@ section hfxInProof
 variable {n : ℕ} (L : LieLattice n)
 
 theorem mulIdentity_1290 {R : FlipCondition n ℝ} (hR : ∀ z, R * ad L ℝ z = ad L ℝ (R *ᵥ z) * R) (hu : IsUnit R.det) :
-    Rᵀ * isKillingDistinct L ℝ * R = isKillingDistinct L ℝ := by
+    Rᵀ * killingMatrix L ℝ * R = killingMatrix L ℝ := by
   have hc : ∀ z, ad L ℝ (R *ᵥ z) = R * ad L ℝ z * R⁻¹ := fun z => by
     rw [hR z, mul_assoc, Matrix.mul_nonsing_inv _ hu, mul_one]
   refine aEqB_114 fun a b => ?_
@@ -80,7 +80,7 @@ theorem mulIdentity_1290 {R : FlipCondition n ℝ} (hR : ∀ z, R * ad L ℝ z =
   rw [Matrix.trace_mul_cycle, Matrix.nonsing_inv_mul _ hu, one_mul]
 
 theorem ptsMembership_5 {R : FlipCondition n ℝ} (hR : ∀ z, R * ad L ℝ z = ad L ℝ (R *ᵥ z) * R) (hu : IsUnit R.det)
-    {J : Fin n → ℝ} (hJImpl : J ∈ pts L) : R *ᵥ J ∈ pts L := by
+    {J : Fin n → ℝ} (hJImpl : J ∈ periodPoints L) : R *ᵥ J ∈ periodPoints L := by
   obtain ⟨h3, hp⟩ := hJImpl
   have hK := mulIdentity_1290 L hR hu
   have hs : ∀ k : ℕ, R * ad L ℝ J ^ k = ad L ℝ (R *ᵥ J) ^ k * R := fun k => (SemiconjBy.pow_right (hR J) k)
@@ -91,14 +91,14 @@ theorem ptsMembership_5 {R : FlipCondition n ℝ} (hR : ∀ z, R * ad L ℝ z = 
   · have h1 := hc 1
     rw [pow_one, pow_one] at h1
     rw [hc 3, h3, h1]; simp [Matrix.mul_neg, Matrix.neg_mul]
-  · have hT : (R⁻¹)ᴴ * isKillingDistinct L ℝ = isKillingDistinct L ℝ * R := by
+  · have hT : (R⁻¹)ᴴ * killingMatrix L ℝ = killingMatrix L ℝ * R := by
       rw [Matrix.conjTranspose_eq_transpose_of_trivial]
       conv_lhs => rw [← hK]
       rw [← mul_assoc, ← mul_assoc, ← Matrix.transpose_mul, hCastSuccIdentity_2, Matrix.transpose_one, one_mul]
-    have e : -(isKillingDistinct L ℝ * (1 + (2:ℝ) • ad L ℝ (R *ᵥ J) ^ 2)) =
-        (R⁻¹)ᴴ * (-(isKillingDistinct L ℝ * (1 + (2:ℝ) • ad L ℝ J ^ 2))) * R⁻¹ := by
+    have e : -(killingMatrix L ℝ * (1 + (2:ℝ) • ad L ℝ (R *ᵥ J) ^ 2)) =
+        (R⁻¹)ᴴ * (-(killingMatrix L ℝ * (1 + (2:ℝ) • ad L ℝ J ^ 2))) * R⁻¹ := by
       rw [hc]
-      calc _ = -(isKillingDistinct L ℝ * R * (1 + (2:ℝ) • ad L ℝ J ^ 2) * R⁻¹) := by
+      calc _ = -(killingMatrix L ℝ * R * (1 + (2:ℝ) • ad L ℝ J ^ 2) * R⁻¹) := by
               simp only [Matrix.mul_add, Matrix.add_mul, Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_one,
                 Matrix.one_mul, mul_assoc, hCastSuccIdentity_2]
         _ = _ := by rw [← hT]; simp only [Matrix.mul_neg, Matrix.neg_mul, mul_assoc]
@@ -119,10 +119,10 @@ theorem subsemiringDep_21 (D : Dt) {x : MatrixMvPolynomialCondition D.n ℝ} (hx
   · rw [Matrix.rank_of_isUnit _ ((Matrix.isUnit_iff_isUnit_det _).2 hd.isUnit), Fintype.card_fin]
   · set R := Q.map (Rat.cast : ℚ → ℝ)
     have cont : Continuous (fun v : MatrixMvPolynomialCondition D.n ℝ => R *ᵥ v) := (Matrix.mulVecLin R).continuous_of_finiteDimensional
-    have hx' : x ∈ connectedComponentIn (pts D.L) D.y₀ := hx
-    have hc : IsPreconnected ((fun v => R *ᵥ v) '' connectedComponentIn (pts D.L) D.y₀) :=
+    have hx' : x ∈ connectedComponentIn (periodPoints D.L) D.y₀ := hx
+    have hc : IsPreconnected ((fun v => R *ᵥ v) '' connectedComponentIn (periodPoints D.L) D.y₀) :=
       isPreconnected_connectedComponentIn.image _ cont.continuousOn
-    have hp : (fun v => R *ᵥ v) '' connectedComponentIn (pts D.L) D.y₀ ⊆ pts D.L := by
+    have hp : (fun v => R *ᵥ v) '' connectedComponentIn (periodPoints D.L) D.y₀ ⊆ periodPoints D.L := by
       rintro _ ⟨z, hz, rfl⟩; exact ptsMembership_5 D.L hR hu (connectedComponentIn_subset _ _ hz)
     have h2 := hc.subset_connectedComponentIn ⟨x, hx', hfx⟩ hp
     rw [← connectedComponentIn_eq hx'] at h2
@@ -300,14 +300,14 @@ theorem aevalNeZero_20 {δ : FlipCondition n ℚ} {P : ℚ[X]} (h : ∀ b ∈ rt
 
 theorem aevalEqW_2 {δ : FlipCondition n ℚ} {P : ℚ[X]} (hP : AevalCondition_10 (rtImpl δ) P) {R : Type} [Field R] [Algebra ℚ R]
     {w : Fin n → R} (hw : δ.map (algebraMap ℚ R) *ᵥ w = w) : aeval (δ.map (algebraMap ℚ R)) P *ᵥ w = w := by
-  by_cases finsuppStrictBound : w = 0
-  · simp [finsuppStrictBound]
+  by_cases argumentInProof_399 : w = 0
+  · simp [argumentInProof_399]
   have hw1 : δ.map (algebraMap ℚ R) *ᵥ w = (1 : R) • w := by rw [hw, one_smul]
   have m0 := minpoly.ne_zero (isIntegralInProof_36 δ)
   have e1 := aevalIdentity_163 hw1 (minpoly ℚ δ)
   rw [← aevalIdentity_234, minpoly.aeval, Matrix.map_zero _ (map_zero _), Matrix.zero_mulVec] at e1
   have h1 : aeval (1 : R) (minpoly ℚ δ) = 0 := by
-    by_contra hNeInProof; exact finsuppStrictBound ((smul_eq_zero.1 e1.symm).resolve_left hNeInProof)
+    by_contra hNeInProof; exact argumentInProof_399 ((smul_eq_zero.1 e1.symm).resolve_left hNeInProof)
   have hChartEqIdeal : aeval (1 : ℚ) (minpoly ℚ δ) = 0 := by
     have := aeval_algebraMap_apply (B := R) (1 : ℚ) (minpoly ℚ δ)
     rw [map_one, h1] at this
@@ -333,23 +333,23 @@ theorem aevalIdentity_758 {δ : FlipCondition n ℚ} (hδ : ∀ a, δ * ad L ℚ
     (hs : (minpoly ℚ δ).Separable) {P : ℚ[X]} (hP : AevalCondition_10 (rtImpl δ) P) :
     ∀ a, aeval δ P * ad L ℚ a = ad L ℚ (aeval δ P *ᵥ a) * aeval δ P := by
   set hAlgebraMapIdentity_37 := δ.map (algebraMap ℚ ℂ) with algebraMapInProof_201
-  set AevalIdentitySubmoduleSystem := aeval hAlgebraMapIdentity_37 P with hUnderNeBot
+  set argumentInProof_169 := aeval hAlgebraMapIdentity_37 P with hUnderNeBot
   have m0 := minpoly.ne_zero (isIntegralInProof_36 δ)
   have traceInProof_6 : ∀ z, hAlgebraMapIdentity_37 * ad L ℂ z = ad L ℂ (hAlgebraMapIdentity_37 *ᵥ z) * hAlgebraMapIdentity_37 := mulIdentity_1268 L (algebraMap ℚ ℂ) δ hδ
   have submoduleInProof_287 : ∀ (c : ℂ) (u : Fin n → ℂ), ad L ℂ (c • u) = c • ad L ℂ u := fun c u => (matrixInProof_859 L ℂ).map_smul c u
   have matrixInProof_158 : ad L ℂ 0 = 0 := (matrixInProof_859 L ℂ).map_zero
   have oneLeExpExp : ∀ (μ : ℂ) (w : Fin n → ℂ), w ≠ 0 → hAlgebraMapIdentity_37 *ᵥ w = μ • w → μ ∈ rtImpl δ := by
-    intro μ w finsuppStrictBound hw
+    intro μ w argumentInProof_399 hw
     have e1 := aevalIdentity_163 hw (minpoly ℚ δ)
     rw [algebraMapInProof_201, ← aevalIdentity_234, minpoly.aeval, Matrix.map_zero _ (map_zero _), Matrix.zero_mulVec] at e1
-    exact mem_rootSet.2 ⟨m0, by by_contra hNeInProof; exact finsuppStrictBound ((smul_eq_zero.1 e1.symm).resolve_left hNeInProof)⟩
+    exact mem_rootSet.2 ⟨m0, by by_contra hNeInProof; exact argumentInProof_399 ((smul_eq_zero.1 e1.symm).resolve_left hNeInProof)⟩
   have hbrImpl : ∀ (μ ν : ℂ) (u v : Fin n → ℂ), hAlgebraMapIdentity_37 *ᵥ u = μ • u → hAlgebraMapIdentity_37 *ᵥ v = ν • v →
       hAlgebraMapIdentity_37 *ᵥ (ad L ℂ u *ᵥ v) = (μ * ν) • (ad L ℂ u *ᵥ v) := by
     intro μ ν u v hu hvImpl
     rw [Matrix.mulVec_mulVec, traceInProof_6, ← Matrix.mulVec_mulVec, hvImpl, hu, submoduleInProof_287, Matrix.mulVec_smul, Matrix.smul_mulVec,
       smul_smul, mul_comm]
   have logHeightLeFinrank : ∀ (μ ν : ℂ) (u v : Fin n → ℂ), hAlgebraMapIdentity_37 *ᵥ u = μ • u → hAlgebraMapIdentity_37 *ᵥ v = ν • v →
-      AevalIdentitySubmoduleSystem *ᵥ (ad L ℂ u *ᵥ v) = ad L ℂ (AevalIdentitySubmoduleSystem *ᵥ u) *ᵥ (AevalIdentitySubmoduleSystem *ᵥ v) := by
+      argumentInProof_169 *ᵥ (ad L ℂ u *ᵥ v) = ad L ℂ (argumentInProof_169 *ᵥ u) *ᵥ (argumentInProof_169 *ᵥ v) := by
     intro μ ν u v hu hvImpl
     rw [hUnderNeBot, aevalIdentity_163 hu, aevalIdentity_163 hvImpl, submoduleInProof_287, Matrix.mulVec_smul, Matrix.smul_mulVec, smul_smul]
     by_cases h0 : ad L ℂ u *ᵥ v = 0
@@ -369,15 +369,15 @@ theorem aevalIdentity_758 {δ : FlipCondition n ℚ} (hδ : ∀ a, δ * ad L ℚ
   have htop := (Module.End.isSemisimple_of_squarefree_aeval_eq_zero hsq hz).iSup_eigenspace_eq_top
   have powIff_10 : ∀ (μ : ℂ) (u : Fin n → ℂ), u ∈ Module.End.eigenspace (Matrix.toLinAlgEquiv' hAlgebraMapIdentity_37) μ → hAlgebraMapIdentity_37 *ᵥ u = μ • u := by
     intro μ u hu; rw [Module.End.mem_eigenspace_iff] at hu; simpa using hu
-  have h1 : ∀ (μ : ℂ) (u : Fin n → ℂ), hAlgebraMapIdentity_37 *ᵥ u = μ • u → matrixInProof_482 L AevalIdentitySubmoduleSystem u = 0 := by
+  have h1 : ∀ (μ : ℂ) (u : Fin n → ℂ), hAlgebraMapIdentity_37 *ᵥ u = μ • u → matrixInProof_482 L argumentInProof_169 u = 0 := by
     intro μ u hu
-    have hk : LinearMap.ker (Matrix.toLin' (matrixInProof_482 L AevalIdentitySubmoduleSystem u)) = ⊤ := by
+    have hk : LinearMap.ker (Matrix.toLin' (matrixInProof_482 L argumentInProof_169 u)) = ⊤ := by
       rw [eq_top_iff, ← htop, iSup_le_iff]
       intro ν v hvImpl
       rw [LinearMap.mem_ker, Matrix.toLin'_apply, matrixEqMul_39, Matrix.sub_mulVec, ← Matrix.mulVec_mulVec,
         ← Matrix.mulVec_mulVec, logHeightLeFinrank μ ν u v hu (powIff_10 ν v hvImpl), sub_self]
     exact Matrix.toLin'.injective (by rw [LinearMap.ker_eq_top.1 hk, map_zero])
-  have hF : matrixInProof_482 L AevalIdentitySubmoduleSystem = 0 := by
+  have hF : matrixInProof_482 L argumentInProof_169 = 0 := by
     refine LinearMap.ker_eq_top.1 (eq_top_iff.2 ?_)
     rw [← htop, iSup_le_iff]
     intro μ u hu
@@ -385,7 +385,7 @@ theorem aevalIdentity_758 {δ : FlipCondition n ℚ} (hδ : ∀ a, δ * ad L ℚ
   intro a
   have e := congrArg (fun F => F (fun i => algebraMap ℚ ℂ (a i))) hF
   simp only [matrixEqMul_39, LinearMap.zero_apply, sub_eq_zero] at e
-  have hQ : AevalIdentitySubmoduleSystem = (aeval δ P).map (algebraMap ℚ ℂ) := (aevalIdentity_234 δ P).symm
+  have hQ : argumentInProof_169 = (aeval δ P).map (algebraMap ℚ ℂ) := (aevalIdentity_234 δ P).symm
   rw [hQ, ← sumIdentityMapSumGt,
     show ((aeval δ P).map (algebraMap ℚ ℂ)) *ᵥ (fun i => algebraMap ℚ ℂ (a i)) =
       fun i => algebraMap ℚ ℂ ((aeval δ P *ᵥ a) i) from
@@ -402,7 +402,7 @@ theorem hfxAlgebraMap : DetMatrixCondition_2 := by
     rw [show (δ.map (algebraMap ℚ ℝ)).det = algebraMap ℚ ℝ δ.det from ((algebraMap ℚ ℝ).map_det δ).symm]
     exact ((algebraMap ℚ ℝ).injective.ne_iff.2 hd |>.trans_eq (map_zero _)).isUnit
   have hR := mulIdentity_1268 D.L (algebraMap ℚ ℝ) δ hδ
-  have hxp : x ∈ pts D.L := connectedComponentIn_subset _ _ hx
+  have hxp : x ∈ periodPoints D.L := connectedComponentIn_subset _ _ hx
   have hM := hxp.2
   have hK := mulIdentity_1290 D.L hR hu
   have hcx : δ.map (algebraMap ℚ ℝ) * ad D.L ℝ x = ad D.L ℝ x * δ.map (algebraMap ℚ ℝ) := by rw [hR x, hfx']
@@ -410,9 +410,9 @@ theorem hfxAlgebraMap : DetMatrixCondition_2 := by
       (1 + (2:ℝ) • ad D.L ℝ x ^ 2) * δ.map (algebraMap ℚ ℝ) := by
     have := (SemiconjBy.pow_right (show SemiconjBy (δ.map (algebraMap ℚ ℝ)) (ad D.L ℝ x) (ad D.L ℝ x) from hcx) 2).eq
     simp only [Matrix.mul_add, Matrix.add_mul, Matrix.mul_one, Matrix.one_mul, Matrix.mul_smul, Matrix.smul_mul, this]
-  have naturalInProof_41 : (δ.map (algebraMap ℚ ℝ))ᵀ * (-(isKillingDistinct D.L ℝ * (1 + (2:ℝ) • ad D.L ℝ x ^ 2))) * δ.map (algebraMap ℚ ℝ) =
-      -(isKillingDistinct D.L ℝ * (1 + (2:ℝ) • ad D.L ℝ x ^ 2)) := by
-    calc _ = -((δ.map (algebraMap ℚ ℝ))ᵀ * isKillingDistinct D.L ℝ * (δ.map (algebraMap ℚ ℝ) * (1 + (2:ℝ) • ad D.L ℝ x ^ 2))) := by
+  have naturalInProof_41 : (δ.map (algebraMap ℚ ℝ))ᵀ * (-(killingMatrix D.L ℝ * (1 + (2:ℝ) • ad D.L ℝ x ^ 2))) * δ.map (algebraMap ℚ ℝ) =
+      -(killingMatrix D.L ℝ * (1 + (2:ℝ) • ad D.L ℝ x ^ 2)) := by
+    calc _ = -((δ.map (algebraMap ℚ ℝ))ᵀ * killingMatrix D.L ℝ * (δ.map (algebraMap ℚ ℝ) * (1 + (2:ℝ) • ad D.L ℝ x ^ 2))) := by
           rw [h2]; simp only [Matrix.mul_neg, Matrix.neg_mul, mul_assoc]
       _ = _ := by rw [← mul_assoc, hK]
   have hsep := minpolySeparable_8 hM naturalInProof_41 hd

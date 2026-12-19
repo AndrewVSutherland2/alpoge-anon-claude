@@ -10,7 +10,7 @@ open ArithmeticProofFramework.ZerosVariant
 open MeasureTheory
 open scoped BigOperators
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.DvdModIffTrueTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.DvdModIffTrueTheory
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry
 
 theorem indepBound {Γ Δ Θ ρ : Type} [Fintype Γ] [Fintype Δ] [Fintype ρ] [Nonempty ρ] [DecidableEq ρ]
@@ -120,4 +120,4 @@ theorem indepBound {Γ Δ Θ ρ : Type} [Fintype Γ] [Fintype Δ] [Fintype ρ] [
         simp_rw [hC]
         rw [Finset.expect_sum_comm]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.DvdModIffTrueTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.DvdModIffTrueTheory

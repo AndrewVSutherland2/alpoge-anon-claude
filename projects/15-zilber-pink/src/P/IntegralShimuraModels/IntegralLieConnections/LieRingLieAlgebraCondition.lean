@@ -1,5 +1,5 @@
 import Mathlib
-import P.IntegralShimuraModels.IntegralLieConnections.RelativeInequalityAt
+import P.IntegralShimuraModels.IntegralLieConnections.IsEvalAt
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
@@ -820,7 +820,7 @@ theorem hbaseHrank_2 (polynomialPadicAlgCl_2 : LieTraceCondition_3) : LieTraceCo
   · refine detNeZero_42 E _ hE hK _ ?_
     ext i j
     rw [← traceIdentity_114 E hE c C hb' i j]
-    simp [isKillingDistinct]
+    simp [killingMatrix]
     rfl
   · intro i hi
     rw [singleCast_4, mIdentity_34]
@@ -1069,8 +1069,8 @@ theorem supportLieAlgebra (hq : LieRingLieAlgebraCondition_9) : LieRingLieAlgebr
       rw [← LieSubmodule.iSup_toSubmodule, iSup_genWeightSpace_eq_top, LieSubmodule.top_toSubmodule]
     rw [← htop', iSup_le_iff]
     intro χ
-    by_cases hValueEqZero_20 : χ = 0
-    · subst hValueEqZero_20
+    by_cases argumentInProof_422 : χ = 0
+    · subst argumentInProof_422
       intro x hx
       change x ∈ ((rootSpace H 0 : LieSubmodule ℂ H L) : Submodule ℂ L) at hx
       rw [rootSpace_zero_eq] at hx
@@ -1083,7 +1083,7 @@ theorem supportLieAlgebra (hq : LieRingLieAlgebraCondition_9) : LieRingLieAlgebr
     · by_cases hbot : genWeightSpace L χ = ⊥
       · rw [hbot]; simp
       · let β : Weight ℂ H L := ⟨χ, hbot⟩
-        have hβ : β.IsNonZero := fun h0 => hValueEqZero_20 h0
+        have hβ : β.IsNonZero := fun h0 => argumentInProof_422 h0
         let α : LieSubalgebraRootCarrier H := ⟨β, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hβ⟩⟩
         intro x hx
         have h1 := finrank_rootSpace_eq_one β hβ

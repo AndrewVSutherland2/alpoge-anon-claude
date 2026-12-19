@@ -131,14 +131,14 @@ theorem submoduleConditionIdentity_2 {K : Type} [Field K] {W : GaussianGeometry 
       by_cases hn : n ∈ I
       exacts [ElimCondition.valuationBoundIff.1 e.1 n hn, ElimCondition.iffElimCondition.1 e.2 n hn]
     · refine le_antisymm (sup_le inf_le_left h) fun a b e => ?_
-      have isOpenMemTarget : coordinatePartition I a fun n => if n ∈ I then a n else b n := ElimCondition.valuationBoundIff.2 fun n hn => (ite_eq_left hn).symm
-      exact (Y ⊓ outsidePartition I ⊔ coordinatePartition I).trans' (le_sup_right (a := Y ⊓ outsidePartition I) isOpenMemTarget) (le_sup_left (b := coordinatePartition I)
-        ⟨Y.trans' (Y.symm' (h isOpenMemTarget)) e, ElimCondition.iffElimCondition.2 fun n hn => ite_eq_right hn⟩)
+      have argumentInProof_479 : coordinatePartition I a fun n => if n ∈ I then a n else b n := ElimCondition.valuationBoundIff.2 fun n hn => (ite_eq_left hn).symm
+      exact (Y ⊓ outsidePartition I ⊔ coordinatePartition I).trans' (le_sup_right (a := Y ⊓ outsidePartition I) argumentInProof_479) (le_sup_left (b := coordinatePartition I)
+        ⟨Y.trans' (Y.symm' (h argumentInProof_479)) e, ElimCondition.iffElimCondition.2 fun n hn => ite_eq_right hn⟩)
     · exact top_sup_eq _
   have comapBound := W.valuationBound_40 on (PartitionPath.aevalIff_6 (I := ∅)) (Finset.disjoint_empty_right I)
   rw [PartitionPath.aevalIffEqX, (W.valuationBound_30 I).sEqStep] at comapBound
   rw [← lift, W.lift 1 I _ on, one_smul, boxMidIdentityEq (W.F (.F _))]
-  exact (IdealIndRenameBindData.equivEqZero (W.valuationBound_30 I) comapBound).symm
+  exact (ConePairingsCancelAt.equivEqZero (W.valuationBound_30 I) comapBound).symm
 
 variable {W : ResidueGaussianGeometry p} (D : PrimeDigitModel W)
 theorem allIdentity {d : FpSpace p} (hd : d ≠ 0) : (D.B all).F 1 d = entropyFiltration W (linearForm p all d) :=
@@ -151,7 +151,7 @@ theorem allIdentity_2 (g : eventuallyFixingGL p) {φ : FpDual p} (hφ : IsNonzer
     ((eventually_forall_ge_atTop.2 hφ.2).and (eventually_forall_ge_atTop.2 (hφ.toLinearMapOnePoint g).2))).exists
   have supportEqAlgebraMap : Renaming (supportEqAlgebraMap g).1 (coordIndices p all n) := renamingMatrixZMod all hp.out.two_le hg
   have neg : DisjointLeftFactTheory.supportEqAlgebraMap g • negCoordinateFiltration W (coordIndices p all n) = negCoordinateFiltration W (coordIndices p all n) :=
-    (FamElimInrDepNilData.subIdentityBackEq (B := ⟨_, _⟩) (B' := .cardLeMul _) supportEqAlgebraMap.valuationBoundIdentity.2).trans (one_smul _ _)
+    (RenamedBlock.subIdentityBackEq (B := ⟨_, _⟩) (B' := .ofFinset _) supportEqAlgebraMap.valuationBoundIdentity.2).trans (one_smul _ _)
   have val : ∀ ω d, moveVar (DisjointLeftFactTheory.supportEqAlgebraMap g) (kerFormValues all n φ) ω d = linearForm p all (g.1 d) ω := fun ω d =>
     congrFun (locEqAll g d) ω
   rw [D.H_one all φ n h₁ hφ.1, D.H_one all _ n h₂ (hφ.toLinearMapOnePoint g).1, isometrySmulLipschitzWithEq, neg, locIdentity _ ⟨_, dependsOnSubmoduleZMod_2 all φ⟩]

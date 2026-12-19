@@ -1,5 +1,5 @@
 import Mathlib
-import P.EllipticTranscendence.IsogenyEstimates.AffineHeight
+import P.EllipticTranscendence.IsogenyEstimates.AbsoluteLogHeight
 import P.EllipticTranscendence.UnlikelyIntersections.RingKrullDimRingKrullDimEqOfRingEquiv
 import P.EllipticTranscendence.UnlikelyIntersections.ArithmeticAction
 import P.EllipticTranscendence.PeriodLattices.EvalEvalCondition
@@ -45,30 +45,30 @@ def EvalEvalCondition_4 : Prop :=
       ∀ j : Fin k, |(u : ℝ) * θ j - (b j : ℝ)| < 1 / (Q : ℝ)
 
 def IsAlgebraicAffineHeightCondition_2 : Prop :=
-  ∀ u v : ℂ, IsAlgebraic ℚ u → IsAlgebraic ℚ v → IsogenyEstimates.affineHeightImpl (u * v) ≤ IsogenyEstimates.affineHeightImpl u + IsogenyEstimates.affineHeightImpl v
+  ∀ u v : ℂ, IsAlgebraic ℚ u → IsAlgebraic ℚ v → IsogenyEstimates.absoluteLogHeight (u * v) ≤ IsogenyEstimates.absoluteLogHeight u + IsogenyEstimates.absoluteLogHeight v
 
 def IsAlgebraicAffineHeightCondition_4 : Prop :=
   ∀ u v : ℂ, IsAlgebraic ℚ u → IsAlgebraic ℚ v →
-    IsogenyEstimates.affineHeightImpl (u + v) - Real.log 2 ≤ IsogenyEstimates.affineHeightImpl u + IsogenyEstimates.affineHeightImpl v
+    IsogenyEstimates.absoluteLogHeight (u + v) - Real.log 2 ≤ IsogenyEstimates.absoluteLogHeight u + IsogenyEstimates.absoluteLogHeight v
 
 def IsAlgebraicAffineHeightCondition_3 : Prop :=
-  ∀ (u : ℂ) (m : ℤ), IsAlgebraic ℚ u → IsogenyEstimates.affineHeightImpl (u ^ m) = |(m : ℝ)| * IsogenyEstimates.affineHeightImpl u
+  ∀ (u : ℂ) (m : ℤ), IsAlgebraic ℚ u → IsogenyEstimates.absoluteLogHeight (u ^ m) = |(m : ℝ)| * IsogenyEstimates.absoluteLogHeight u
 
 def IsAlgebraicPolynomialCondition : Prop :=
   ∀ u : ℂ, IsAlgebraic ℚ u → ∀ u' : ℂ, Polynomial.aeval u' (minpoly ℚ u) = 0 →
-    Real.log ‖u'‖ ≤ ((minpoly ℚ u).natDegree : ℝ) * IsogenyEstimates.affineHeightImpl u
+    Real.log ‖u'‖ ≤ ((minpoly ℚ u).natDegree : ℝ) * IsogenyEstimates.absoluteLogHeight u
 
 def PolynomialIsAlgebraicCondition_2 : Prop :=
   ∀ f : Polynomial ℂ, f ≠ 0 → (∀ i : ℕ, IsAlgebraic ℚ (f.coeff i)) →
     ∀ α : ℂ, f.eval α = 0 →
-      IsogenyEstimates.affineHeightImpl α ≤ (∑ i ∈ Finset.range (f.natDegree + 1), IsogenyEstimates.affineHeightImpl (f.coeff i)) +
+      IsogenyEstimates.absoluteLogHeight α ≤ (∑ i ∈ Finset.range (f.natDegree + 1), IsogenyEstimates.absoluteLogHeight (f.coeff i)) +
         Real.log (f.natDegree : ℝ)
 
 def PolynomialNatDegreeCondition_19 : Prop :=
   ∃ C : ℝ, 0 < C ∧ ∀ (e : ℕ) (R : Polynomial ℂ) (B : ℝ), R.natDegree ≤ e →
-    (∀ a : ℕ, a ≤ e → IsAlgebraic ℚ (R.eval (a : ℂ)) ∧ IsogenyEstimates.affineHeightImpl (R.eval (a : ℂ)) ≤ B) →
+    (∀ a : ℕ, a ≤ e → IsAlgebraic ℚ (R.eval (a : ℂ)) ∧ IsogenyEstimates.absoluteLogHeight (R.eval (a : ℂ)) ≤ B) →
       ∀ i : ℕ, IsAlgebraic ℚ (R.coeff i) ∧
-        IsogenyEstimates.affineHeightImpl (R.coeff i) ≤ C * ((e : ℝ) + 1) ^ 2 * (B + Real.log ((e : ℝ) + 2))
+        IsogenyEstimates.absoluteLogHeight (R.coeff i) ≤ C * ((e : ℝ) + 1) ^ 2 * (B + Real.log ((e : ℝ) + 2))
 
 def submoduleField : Prop := IsAlgebraicAffineHeightCondition_2 ∧ IsAlgebraicAffineHeightCondition_4 ∧ IsAlgebraicAffineHeightCondition_3 ∧ IsAlgebraicPolynomialCondition ∧ PolynomialIsAlgebraicCondition_2 ∧ PolynomialNatDegreeCondition_19
 
@@ -79,30 +79,30 @@ def PolynomialMonicCondition : Prop :=
 
 def IsAlgebraicAffineHeightCondition : Prop :=
   ∃ C : ℝ, 0 < C ∧ ∀ (N : ℕ) (x y : ℂ), JInvariantUnlikelyIntersections.DiscriminantCondition N x y → IsAlgebraic ℚ x →
-    IsogenyEstimates.affineHeightImpl y ≤ C * (IsogenyEstimates.affineHeightImpl x + Real.log (N : ℝ) + 1)
+    IsogenyEstimates.absoluteLogHeight y ≤ C * (IsogenyEstimates.absoluteLogHeight x + Real.log (N : ℝ) + 1)
 
 def H3Impl : Prop :=
   ∀ (n k : ℕ) (p : Ideal (MvPolynomialAlgebraicNumbersCarrier n k)), IsPrimeRingKrullDimCondition p → IsCMInlCondition p →
     ∃ C : ℝ, 0 < C ∧ ∀ P ∈ algebraicNumbersMvPolynomial p, ∀ (i i' : Fin n) (N : ℕ), JInvariantUnlikelyIntersections.ValuationSubmonoidCondition N (inlInProof_26 P) i i' →
       ∃ v : Fin n, (v = i ∨ v = i') ∧ Sum.inl v ∈ setoidSmul p ∧
-        IsogenyEstimates.affineHeightImpl (P (Sum.inl v)) ≤ C * (N : ℝ) ^ 40
+        IsogenyEstimates.absoluteLogHeight (P (Sum.inl v)) ≤ C * (N : ℝ) ^ 40
 
 def CharZeroIsAlgClosedCondition_2 : Prop :=
   ∀ (n k : ℕ) (p : Ideal (MvPolynomialAlgebraicNumbersCarrier n k)), IsPrimeRingKrullDimCondition p → ∀ v ∈ setoidSmul p,
     ∃ (C : ℝ) (E : Set (Fin n ⊕ Fin k → ℂ)), 0 < C ∧ E.Finite ∧
-      ∀ P ∈ algebraicNumbersMvPolynomial p, P ∉ E → ∀ w : Fin n ⊕ Fin k, IsogenyEstimates.affineHeightImpl (P w) ≤ C * (IsogenyEstimates.affineHeightImpl (P v) + 1)
+      ∀ P ∈ algebraicNumbersMvPolynomial p, P ∉ E → ∀ w : Fin n ⊕ Fin k, IsogenyEstimates.absoluteLogHeight (P w) ≤ C * (IsogenyEstimates.absoluteLogHeight (P v) + 1)
 
 def PolynomialIsAlgebraicCondition : Prop :=
   ∀ (G : Polynomial (Polynomial ℂ)) (δ : ℕ),
     (∀ i j : ℕ, IsAlgebraic ℚ ((G.coeff i).coeff j)) → (∀ i : ℕ, (G.coeff i).natDegree ≤ δ) →
       ∃ C : ℝ, ∀ φ y : ℂ, IsAlgebraic ℚ φ → Polynomial.evalEval φ y G = 0 →
-        G.map (Polynomial.evalRingHom φ) ≠ 0 → IsogenyEstimates.affineHeightImpl y ≤ (δ : ℝ) * IsogenyEstimates.affineHeightImpl φ + C
+        G.map (Polynomial.evalRingHom φ) ≠ 0 → IsogenyEstimates.absoluteLogHeight y ≤ (δ : ℝ) * IsogenyEstimates.absoluteLogHeight φ + C
 
 def SubmoduleFieldCondition_3 : Prop := submoduleField → PolynomialMonicCondition → IsAlgebraicAffineHeightCondition → H3Impl ∧ CharZeroIsAlgClosedCondition_2 ∧ PolynomialIsAlgebraicCondition
 
-def coefficientNormImpl : Prop :=
+def NonTorsionHeightLowerBound : Prop :=
   ∀ α : ℂ, α ≠ 0 → IsAlgebraic ℚ α → (∀ m : ℕ, 0 < m → α ^ m ≠ 1) →
-    1 / (50 * ((minpoly ℚ α).natDegree : ℝ) ^ 3) ≤ IsogenyEstimates.affineHeightImpl α
+    1 / (50 * ((minpoly ℚ α).natDegree : ℝ) ^ 3) ≤ IsogenyEstimates.absoluteLogHeight α
 
 def TendstoFilterCondition : Prop :=
   ∀ (ζ : ℂ) (m d : ℕ), 0 < m → ζ ^ m = 1 → (minpoly ℚ ζ).natDegree ≤ d →
@@ -111,16 +111,16 @@ def TendstoFilterCondition : Prop :=
 def TendstoFilterCondition_8 : Prop :=
   ∀ (n k : ℕ) (P : Fin n ⊕ Fin k → ℂ) (a : Fin k → ℤ) (H : ℝ) (Q : ℕ),
     (∀ j : Fin k, P (Sum.inr j) ≠ 0) → (∀ j : Fin k, IsAlgebraic ℚ (P (Sum.inr j))) →
-      (∀ j : Fin k, IsogenyEstimates.affineHeightImpl (P (Sum.inr j)) ≤ H) → a ≠ 0 → inrInProof_13 a P = 1 → 1 ≤ Q →
+      (∀ j : Fin k, IsogenyEstimates.absoluteLogHeight (P (Sum.inr j)) ≤ H) → a ≠ 0 → inrInProof_13 a P = 1 → 1 ≤ Q →
         ∃ b : Fin k → ℤ, b ≠ 0 ∧ (∀ j, |b j| ≤ (Q : ℤ) ^ k) ∧ (∀ j, a j = 0 → b j = 0) ∧
           (∀ j, (a j).natAbs = univSup_15 a → b j ≠ 0) ∧
-            IsogenyEstimates.affineHeightImpl (inrInProof_13 b P) ≤ (k : ℝ) * H / (Q : ℝ)
+            IsogenyEstimates.absoluteLogHeight (inrInProof_13 b P) ≤ (k : ℝ) * H / (Q : ℝ)
 
 def TendstoFilterCondition_9 : Prop :=
   ∀ (n k : ℕ) (P : Fin n ⊕ Fin k → ℂ) (a : Fin k → ℤ) (H : ℝ) (Q d : ℕ)
     (F : IntermediateField ℚ ℂ), FiniteDimensional ℚ F → Module.finrank ℚ F ≤ d →
       (∀ j : Fin k, P (Sum.inr j) ∈ F) → (∀ j : Fin k, P (Sum.inr j) ≠ 0) →
-        (∀ j : Fin k, IsogenyEstimates.affineHeightImpl (P (Sum.inr j)) ≤ H) → a ≠ 0 → inrInProof_13 a P = 1 → 1 ≤ Q →
+        (∀ j : Fin k, IsogenyEstimates.absoluteLogHeight (P (Sum.inr j)) ≤ H) → a ≠ 0 → inrInProof_13 a P = 1 → 1 ≤ Q →
           50 * (k : ℝ) * H * (d : ℝ) ^ 3 < (Q : ℝ) →
             ∃ c : Fin k → ℤ, c ≠ 0 ∧ inrInProof_13 c P = 1 ∧
               (∀ j, |c j| ≤ 2 * (d : ℤ) ^ 2 * (Q : ℤ) ^ k) ∧ (∀ j, a j = 0 → c j = 0) ∧
@@ -139,13 +139,13 @@ def IntermediateFieldFiniteDimensional_15 : Prop :=
   ∀ (n k : ℕ) (P : Fin n ⊕ Fin k → ℂ) (a a' : Fin k → ℤ) (H : ℝ) (Q d : ℕ)
     (F : IntermediateField ℚ ℂ), FiniteDimensional ℚ F → Module.finrank ℚ F ≤ d →
       (∀ j : Fin k, P (Sum.inr j) ∈ F) → (∀ j : Fin k, P (Sum.inr j) ≠ 0) →
-        (∀ j : Fin k, IsogenyEstimates.affineHeightImpl (P (Sum.inr j)) ≤ H) → LinearIndependent ℤ ![a, a'] →
+        (∀ j : Fin k, IsogenyEstimates.absoluteLogHeight (P (Sum.inr j)) ≤ H) → LinearIndependent ℤ ![a, a'] →
           inrInProof_13 a P = 1 → inrInProof_13 a' P = 1 → 1 ≤ Q → 50 * (k : ℝ) * H * (d : ℝ) ^ 3 < (Q : ℝ) →
             ∃ (j j' : Fin k) (c c' : Fin k → ℤ), j ≠ j' ∧ c j ≠ 0 ∧ c j' = 0 ∧ c' j = 0 ∧
               c' j' ≠ 0 ∧ (∀ l, |c l| ≤ 2 * (d : ℤ) ^ 2 * (Q : ℤ) ^ k) ∧
                 (∀ l, |c' l| ≤ 2 * (d : ℤ) ^ 2 * (Q : ℤ) ^ k) ∧ inrInProof_13 c P = 1 ∧ inrInProof_13 c' P = 1
 
-def CoefficientNormCondition_3 : Prop := coefficientNormImpl → TendstoFilterCondition → TendstoFilterCondition_8 → InrLinearIndependentCondition_2 → TendstoFilterCondition_9 ∧ IntermediateFieldFiniteDimensional_15
+def CoefficientNormCondition_3 : Prop := NonTorsionHeightLowerBound → TendstoFilterCondition → TendstoFilterCondition_8 → InrLinearIndependentCondition_2 → TendstoFilterCondition_9 ∧ IntermediateFieldFiniteDimensional_15
 
 def IdealInlCondition_2 : Prop :=
   ∀ (n k : ℕ) (p : Ideal (MvPolynomialAlgebraicNumbersCarrier n k)), IsPrimeRingKrullDimCondition p → (∃ i : Fin n, Sum.inl i ∈ setoidSmul p) →
@@ -171,7 +171,7 @@ def EvalEvalCondition_5 : Prop := TorsionValuationSubringCondition → IdealInlC
 
 def EvalEvalCondition_3 : Prop := EvalEvalCondition_4 → TendstoFilterCondition_8
 
-def CoefficientNormCondition_2 : Prop := coefficientNormImpl → TendstoFilterCondition → EvalEvalCondition_4 → InrLinearIndependentCondition_2 → TendstoFilterCondition_8 ∧ TendstoFilterCondition_9 ∧ IntermediateFieldFiniteDimensional_15
+def CoefficientNormCondition_2 : Prop := NonTorsionHeightLowerBound → TendstoFilterCondition → EvalEvalCondition_4 → InrLinearIndependentCondition_2 → TendstoFilterCondition_8 ∧ TendstoFilterCondition_9 ∧ IntermediateFieldFiniteDimensional_15
 
 def IdealConditionSubalgebraCondition_2 : Prop := JInvariantUnlikelyIntersections.subringMvPolynomial_4 → TorsionValuationSubringCondition → IdealCondition_7 → IdealInlCondition_3 → IdealInlCondition → UnlikelyIntersections.subalgebraInProof_6
 

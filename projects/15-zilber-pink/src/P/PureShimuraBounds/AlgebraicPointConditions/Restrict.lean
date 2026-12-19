@@ -89,9 +89,9 @@ theorem dimGt_2 (k1Impl : SiegelModularVarieties.F.submoduleMatrix_9) (k2Impl : 
     {c₀ : κ} (h : ∀ t ∈ ball (0 : ℂ) 1, y t ∈ W ∧ θ (y t) c₀ ≠ 0) :
     MvPolynomialMetricCondition (SiegelModularVarieties.F.dim D.X (SiegelModularVarieties.F.isHomogeneousIdentity θ) W) fun t => SiegelModularVarieties.F.totalDegreeEqAeval θ c₀ (y t) := fun j => by
   have h0 : ∃ τ ∈ W, θ τ c₀ ≠ 0 := ⟨_, h 0 (mem_ball_self one_pos)⟩
-  have zilberPinkConjectureEqToL := (kroneckerMapEqTrace _ _ _ _ _ B.model).2 W c₀ uniformPointsIffValuationSubring h0
+  have argumentInProof_167 := (kroneckerMapEqTrace _ _ _ _ _ B.model).2 W c₀ uniformPointsIffValuationSubring h0
   have pr := (((k2Impl _ _ _ _ _ B.model).2 c₀).1 W uniformPointsIffValuationSubring h0).1
-  generalize SiegelModularVarieties.F.dim D.X (SiegelModularVarieties.F.isHomogeneousIdentity θ) W = d at j zilberPinkConjectureEqToL
+  generalize SiegelModularVarieties.F.dim D.X (SiegelModularVarieties.F.isHomogeneousIdentity θ) W = d at j argumentInProof_167
   by_contra e
   have : d + 1 ≤ SiegelModularVarieties.F.mulEqSum (SiegelModularVarieties.F.existsDifferentiableOnMetric θ c₀ W) := by
     refine ((k1Impl _ _ pr).1 _).2 ⟨j, fun R a => by_contra fun b => e ⟨R, b, fun t ht => ?_⟩⟩
@@ -137,20 +137,20 @@ theorem sliceIdentity (addBound_3 : F.LieSubmoduleCondition) {U : CoeffConstantZ
 
 theorem spanIff (addBound_3 : F.LieSubmoduleCondition) (dimInProof_5 : F.LieSubmoduleSubmoduleCondition_3) (ch : N.EqvSymCondition) (auImpl : N.SubfieldCountableCondition) (al : CharZeroFamCondition) (as : SequenceOfBlowupsCondition) (k1Impl : SiegelModularVarieties.F.submoduleMatrix_9) (k2Impl : SiegelModularVarieties.F.ModelClosedConditionCondition_2)
     (kroneckerMapEqTrace : SiegelModularVarieties.F.ModelClosedConditionCondition) (n1 : SiegelModularVarieties.F.submoduleMatrix) (t0 : F.LieArithmeticActionCondition) (t1 : F.LieCastCondition) : F.T2Impl := by
-  rintro D _ κ _ θ 𝒯 M0 M3Impl B rfl V U N v y w hV hy hw rk finsuppStrictBound hvImpl hU hm h
+  rintro D _ κ _ θ 𝒯 M0 M3Impl B rfl V U N v y w hV hy hw rk argumentInProof_399 hvImpl hU hm h
   replace t0 := t0 D 3 κ θ 𝒯 M0 M3Impl B rfl
-  obtain ⟨c₀, y', w', e0, a1, c1, hw, rk, finsuppStrictBound, h⟩ : ∃ (c₀ : κ) (y' : ℂ → MatrixMvPolynomialCondition D.n ℝ) (w' : ℂ → FlipCondition D.n ℂ), y 0 = y' 0 ∧
+  obtain ⟨c₀, y', w', e0, a1, c1, hw, rk, argumentInProof_399, h⟩ : ∃ (c₀ : κ) (y' : ℂ → MatrixMvPolynomialCondition D.n ℝ) (w' : ℂ → FlipCondition D.n ℂ), y 0 = y' 0 ∧
       D.MetricBallCondition y' ∧ (∀ t ∈ ball (0 : ℂ) 1, θ (y' t) c₀ ≠ 0) ∧ SiegelModularVarieties.OpensDifferentiableAtToMulData (existsNeZeroInjective w') ∧ MvPolynomialMetricCondition 1 (existsNeZeroInjective w') ∧
       w' 0 = v.map (Int.cast : ℤ → ℂ) ∧ ∀ t ∈ ball (0 : ℂ) 1, y' t ∈ V ∧ D.DifferentiableOnIccCondition (w' t) (y' t) := by
     obtain ⟨c₀, r, m, a1⟩ := restrictImpl_2 ch auImpl B hy
     refine ⟨c₀, fun t => y (r * t), fun t => w (r * t), congrArg y (mul_zero r).symm, a1, fun t ht => (m t ht).2, fun i =>
       (hw i).comp (differentiable_id.const_mul r).differentiableOn fun t ht => (m t ht).1, fun j => ?_,
-      (congrArg w (mul_zero r)).trans finsuppStrictBound, fun t ht => h _ (m t ht).1⟩
+      (congrArg w (mul_zero r)).trans argumentInProof_399, fun t ht => h _ (m t ht).1⟩
     exact (rk j).imp fun P a => ⟨a.1, fun t ht => a.2 _ (m t ht).1⟩
   rw [e0] at hU hm ⊢
   clear e0 hy
   obtain ⟨U', u1, primrecGtUnpair, wittVector⟩ := as D 3 κ θ 𝒯 M0 M3Impl B _ c₀ a1 c1
-  have addBound := t1 D U U' N v y' w' a1 hw rk finsuppStrictBound hvImpl hU u1 fun t ht => ⟨primrecGtUnpair t ht, (h t ht).2⟩
+  have addBound := t1 D U U' N v y' w' a1 hw rk argumentInProof_399 hvImpl hU u1 fun t ht => ⟨primrecGtUnpair t ht, (h t ht).2⟩
   obtain ⟨W, uniformPointsIffValuationSubring, IsOpenConvexCondition, InlIdentityReprCondition⟩ := isGaloisLeFinrank k2Impl B a1
   have zMod_4 := wittVector _ _ addBound (dimGt_2 k1Impl k2Impl kroneckerMapEqTrace B uniformPointsIffValuationSubring fun t ht => ⟨IsOpenConvexCondition t ht, c1 t ht⟩)
   obtain ⟨s1, s2⟩ := (dimInProof_5 D U' _).2 u1

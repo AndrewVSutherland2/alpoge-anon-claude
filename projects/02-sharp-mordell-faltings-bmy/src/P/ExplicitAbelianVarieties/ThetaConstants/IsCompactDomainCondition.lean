@@ -10,7 +10,7 @@ namespace ExplicitAbelianVarieties
 
 open Arithmetic.AbelianHeights MvPolynomial QExpansionSystems
 
-def siegel_2 (g M : ℕ) : Set (CharZeroDerivationRankGermData g M → ℂ) :=
+def thetaConstantCone (g M : ℕ) : Set (CharZeroDerivationRankGermData g M → ℂ) :=
   {p | ∃ τ, SiegelImpl τ ∧ ∃ c : ℂ, c ≠ 0 ∧ p = c • expInProof M τ}
 
 noncomputable def mvPowerSeries_10 {K : Type} [CommRing K] {g : ℕ} (M : ℕ) (ζ : K)
@@ -20,15 +20,15 @@ noncomputable def mvPowerSeries_10 {K : Type} [CommRing K] {g : ℕ} (M : ℕ) (
     (∀ i, (M : ℤ) ∣ v i - (b.1 i : ℕ)) ∧ ∀ i j, d s(i, j) = (v i + v j).natAbs ^ 2,
       ζ ^ ((∑ i, v i * (b.2 i : ℕ)) % M ^ 2).toNat
 
-def FactorialSiegelCondition : Prop :=
-  ∀ g M : ℕ, factorialInProof g ≤ M → 4 ∣ M → ∀ p : CharZeroDerivationRankGermData g M → ℂ, p ∈ siegel_2 g M ↔
+def ThetaConstantConeCutOutByForms : Prop :=
+  ∀ g M : ℕ, factorialInProof g ≤ M → 4 ∣ M → ∀ p : CharZeroDerivationRankGermData g M → ℂ, p ∈ thetaConstantCone g M ↔
   (∃ χ, PhaseCondition χ ∧ ∀ c, p (χ c) ≠ 0) ∧ ∀ G : MvPolynomial _ ℂ,
     G.IsHomogeneous (systemInProof (factorialInProof_107 g M)) →
-    (∀ q ∈ siegel_2 g M, eval q G = 0) → eval p G = 0
+    (∀ q ∈ thetaConstantCone g M, eval q G = 0) → eval p G = 0
 
 def FactorialMvPolynomialCondition_2 : Prop :=
   ∀ g M : ℕ, factorialInProof g ≤ M → 4 ∣ M → ∀ (k : ℕ) (G : MvPolynomial (CharZeroDerivationRankGermData g M) ℂ),
-  G.IsHomogeneous k → ((∀ q ∈ siegel_2 g M, eval q G = 0) ↔ ∀ d : _ →₀ ℕ,
+  G.IsHomogeneous k → ((∀ q ∈ thetaConstantCone g M, eval q G = 0) ↔ ∀ d : _ →₀ ℕ,
     d.degree ≤ factorialInProof_107 g M ^ 3 * k →
     MvPowerSeries.coeff d (aeval (mvPowerSeries_10 M (expInProof_3 (2 / M ^ 2))) G) = 0)
 
@@ -326,7 +326,7 @@ private theorem cNeNull {s t : PhaseSurjectiveSurjectivePhaseData g M} {Ω W Z :
 theorem valueIdentity_16 (hL : factorialInProof g ≤ M) (h₄ : 4 ∣ M) : ∃ (S : Type) (_ : Fintype S)
     (X : System (Sym2 (Fin g)) (CharZeroDerivationRankGermData g M) S (factorialInProof_107 g M)) (o : S),
       X.domain = {ξ | IsSymmPosDefCondition (matrixInProof_94 M ξ)} ∧
-      X.domain.Nonempty ∧ X.coneImpl = siegel_2 g M ∧ X.ReducedHasDerivAtCondition id ∧ (∀ χ, PhaseCondition χ →
+      X.domain.Nonempty ∧ X.coneImpl = thetaConstantCone g M ∧ X.ReducedHasDerivAtCondition id ∧ (∀ χ, PhaseCondition χ →
         X.IsCompactDomainCondition χ) ∧
       (∀ ξ, X.value o ξ = expInProof M (matrixInProof_94 M ξ)) ∧
       ∀ s i, ∃ (c : ℂ) (j : CharZeroDerivationRankGermData g M), ∀ ξ, X.value o ξ i = c * X.value s ξ j := by
@@ -443,7 +443,7 @@ open Arithmetic.AbelianHeights MvPolynomial QExpansionSystems
 private theorem mNeZero {g M : ℕ} (h : factorialInProof g ≤ M) : M ≠ 0 :=
   (lt_of_lt_of_le (by unfold factorialInProof; positivity) h).ne'
 
-theorem addCommMulNeZero : FactorialSiegelCondition := by
+theorem addCommMulNeZero : ThetaConstantConeCutOutByForms := by
   intro g M hL h₄ p
   refine ⟨fun hp => ⟨?_, fun G _ h => h p hp⟩, fun ⟨⟨χ, hχ, h₀⟩, h⟩ => ?_⟩
   · obtain ⟨τ, hτ, c, c₀, rfl⟩ := hp

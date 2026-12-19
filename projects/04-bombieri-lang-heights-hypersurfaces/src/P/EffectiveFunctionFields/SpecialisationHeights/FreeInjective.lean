@@ -5,7 +5,7 @@ import P.EffectiveFunctionFields.DivisorialForms.BoundedDegree
 namespace Arithmetic.MilnorWood.Cone
 open MvPolynomial Arithmetic.V.EffectiveForm
 
-private theorem addLeMax {G : ℕ → ℕ} (hG : Arithmetic.V.EffectiveForm.ValuationCondition G) (k b : ℕ) : b + k ≤ G^[k] b := by
+private theorem addLeMax {G : ℕ → ℕ} (hG : Arithmetic.V.EffectiveForm.IsGrowthFunction G) (k b : ℕ) : b + k ≤ G^[k] b := by
   induction k with
   | zero => simp
   | succ k ih =>
@@ -14,7 +14,7 @@ private theorem addLeMax {G : ℕ → ℕ} (hG : Arithmetic.V.EffectiveForm.Valu
     have h2 := hG.2 (G^[k] b)
     omega
 
-private theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : Arithmetic.V.EffectiveForm.ValuationCondition G) {i j : ℕ} (h : i ≤ j) (b : ℕ) :
+private theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : Arithmetic.V.EffectiveForm.IsGrowthFunction G) {i j : ℕ} (h : i ≤ j) (b : ℕ) :
     G^[i] b ≤ G^[j] b := by
   obtain ⟨c, rfl⟩ := Nat.exists_eq_add_of_le h
   rw [add_comm, Function.iterate_add_apply]
@@ -48,7 +48,7 @@ private theorem addIdentity_1070 {r : ℕ → ℕ} {N : ℕ} (hr : ∀ i, r (i +
   have := key (N + 1) le_rfl
   omega
 
-private theorem addLePow_234 {G : ℕ → ℕ} (hG : Arithmetic.V.EffectiveForm.ValuationCondition G) (g : ℕ) : 100 * (g + 100) ≤ G^[99] g := by
+private theorem addLePow_234 {G : ℕ → ℕ} (hG : Arithmetic.V.EffectiveForm.IsGrowthFunction G) (g : ℕ) : 100 * (g + 100) ≤ G^[99] g := by
   have hx : g + 98 ≤ G^[98] g := addLeMax hG 98 g
   rw [Function.iterate_succ_apply']
   set x := G^[98] g

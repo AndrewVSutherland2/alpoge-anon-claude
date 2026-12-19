@@ -57,7 +57,7 @@ theorem NumberFieldOrderReductionCondition.atomLeMul (L : NumberFieldOrderReduct
     cardOneLePow T s m h false (.atom (.t T.o {f.ϖ} (f.g + r.θ)))
   have cardBound_14 := L.evalLeMul_3 hε (some r.z) (M ⊓ Y) O hAZ.1 hAZ.2 (by omega)
   have cardBound_43 := L.evalLeMul_3 hε none M Y' hAO.1.1 hAO.1.2 (by omega)
-  have isOpenMemTarget : L.arithmeticCarrier r f (Y.eval L.value) (Y'.eval L.value) ≤ ε :=
+  have argumentInProof_479 : L.arithmeticCarrier r f (Y.eval L.value) (Y'.eval L.value) ≤ ε :=
     L.rulesInProof r hr f hf
   have split := L.hSubmoduleMembership_2 r hr f hf (M ⊓ Y) O
     (M.eval L.value ⊓ Y'.eval L.value ⊔ O.eval L.value)

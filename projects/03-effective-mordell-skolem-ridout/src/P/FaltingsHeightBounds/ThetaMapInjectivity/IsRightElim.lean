@@ -1,5 +1,5 @@
 import P.EffectiveAbelianVarieties.QExpansionSystems.OnePosFactorial
-import P.FaltingsHeightBounds.ThetaMapInjectivity.ArithmeticAbelianHeightsCondition5
+import P.FaltingsHeightBounds.ThetaMapInjectivity.ExistsCongruentThetaNullNeZeroTwo
 import P.FaltingsHeightBounds.ThetaMapInjectivity.DifferentiableGt
 
 noncomputable section

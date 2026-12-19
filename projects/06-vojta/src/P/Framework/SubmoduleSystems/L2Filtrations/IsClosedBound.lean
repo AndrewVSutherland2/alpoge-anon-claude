@@ -24,7 +24,7 @@ theorem stepStrictBound_4 (x : L2Filtration L) {D : Set ℝ} (hD : Dense D) (a :
   rw [subIdentity_3 (x.anti h₂.le)]
   linarith
 
-theorem isClosedMembership {S : Set L} (hS : isAlgClosedIsLocalRing S ⊆ S) : IsClosed {x : L2Filtration L | ∀ a, x.step a ∈ S} := by
+theorem isClosedMembership {S : Set L} (hS : rankClosure S ⊆ S) : IsClosed {x : L2Filtration L | ∀ a, x.step a ∈ S} := by
   refine IsSeqClosed.isClosed fun x y hx lim a => ?_
   obtain ⟨k, -, conv⟩ := strictMonoGtStep lim
   have mem : ∀ᵐ b, y.step b ∈ S := by
@@ -33,8 +33,8 @@ theorem isClosedMembership {S : Set L} (hS : isAlgClosedIsLocalRing S ⊆ S) : I
     obtain ⟨n, hn⟩ := (hb.eventually (gt_mem_nhds hε)).exists
     exact ⟨_, hx (k n) b, by rwa [supCommInfCommEq]⟩
   refine hS fun ε hε => ?_
-  obtain ⟨b, hb, isOpenMemTarget⟩ := stepStrictBound_4 y (Measure.dense_of_ae mem) a hε
-  exact ⟨_, hb, isOpenMemTarget⟩
+  obtain ⟨b, hb, argumentInProof_479⟩ := stepStrictBound_4 y (Measure.dense_of_ae mem) a hε
+  exact ⟨_, hb, argumentInProof_479⟩
 
 theorem isClosedBound : IsClosed {p : L2Filtration L × L2Filtration L | p.1 ≤ p.2} := by
   refine IsSeqClosed.isClosed fun p q hp lim => ?_

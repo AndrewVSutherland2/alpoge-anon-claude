@@ -8,7 +8,7 @@ import P.ClassFieldTheory.IdealLSeries.AckMembershipIdentity
 import P.ClassFieldTheory.IdealLSeries.DivisorsEqCoeff
 import P.ClassFieldTheory.IdealLSeries.LSeriesEqExp
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
 
@@ -51,7 +51,7 @@ private theorem lSeriesLeArithmeticFunction (d : ℝ) (f : ℕ → ℂ)
 
 private theorem normLeFinrank_9 (c : NumberFieldToFunIdealModulusData K) (n : ℕ) :
     ‖c.heightOneSpectrumIcc n‖ ≤ Module.finrank ℚ K * ArithmeticFunction.vonMangoldt n :=
-  (c.normBoundInProof_48 n).trans (InfinitePlaceIsDedekindDomainTheory.finrankBound_17 n)
+  (c.normBoundInProof_48 n).trans (DedekindZetaLogDeriv.finrankBound_17 n)
 
 theorem lSeriesSummable (c : NumberFieldToFunIdealModulusData K) {s : ℂ} (hs : 1 < s.re) :
     LSeriesSummable c.heightOneSpectrumIcc s := by
@@ -61,7 +61,7 @@ theorem lSeriesSummable (c : NumberFieldToFunIdealModulusData K) {s : ℂ} (hs :
 
 theorem expIdentity_44 (c : NumberFieldToFunIdealModulusData K) {s : ℂ} (hs : 1 < s.re) :
     c.lSeriesCoeff s = exp (LSeries (fun n ↦ c.heightOneSpectrumIcc n / (Real.log n : ℂ)) s) := by
-  exact (InfinitePlaceIsDedekindDomainTheory.lSeriesEqExp c.coeffEqOne_6 (fun s hs ↦ c.lSeriesSummableCoeff hs)
+  exact (DedekindZetaLogDeriv.lSeriesEqExp c.coeffEqOne_6 (fun s hs ↦ c.lSeriesSummableCoeff hs)
     (fun s hs ↦ c.lSeriesSummable hs) c.divisorsEqCoeff hs).1
 
 theorem valueNeZero_187 (c : NumberFieldToFunIdealModulusData K) {s : ℂ} (hs : 1 < s.re) : c.lSeriesCoeff s ≠ 0 := by
@@ -70,7 +70,7 @@ theorem valueNeZero_187 (c : NumberFieldToFunIdealModulusData K) {s : ℂ} (hs :
 
 theorem derivEqLSeries (c : NumberFieldToFunIdealModulusData K) {s : ℂ} (hs : 1 < s.re) :
     -deriv c.lSeriesCoeff s / c.lSeriesCoeff s = LSeries c.heightOneSpectrumIcc s := by
-  exact (InfinitePlaceIsDedekindDomainTheory.lSeriesEqExp c.coeffEqOne_6 (fun s hs ↦ c.lSeriesSummableCoeff hs)
+  exact (DedekindZetaLogDeriv.lSeriesEqExp c.coeffEqOne_6 (fun s hs ↦ c.lSeriesSummableCoeff hs)
     (fun s hs ↦ c.lSeriesSummable hs) c.divisorsEqCoeff hs).2
 
 theorem differentiableAtInProof_10 (c : NumberFieldToFunIdealModulusData K) {s : ℂ} (hs : 1 < s.re) :
@@ -86,13 +86,13 @@ theorem lSeriesLeFinrank (c : NumberFieldToFunIdealModulusData K) {s : ℂ} (hs 
 
 end NumberFieldToFunIdealModulusData
 
-namespace InfinitePlaceIsDedekindDomainTheory
+namespace DedekindZetaLogDeriv
 
 variable {K : Type*} [Field K] [NumberField K]
 
-private theorem dedekindZetaEqAckMembership (K : Type*) [Field K] [NumberField K] :
+private theorem dedekindZeta_eq_lSeries_trivial (K : Type*) [Field K] [NumberField K] :
     dedekindZeta K = (NumberFieldToFunIdealModulusData.ackMembership K).lSeriesCoeff :=
-  funext fun s ↦ (NumberFieldToFunIdealModulusData.ackMembershipEqDedekindZeta s).symm
+  funext fun s ↦ (NumberFieldToFunIdealModulusData.lSeries_trivial_eq_dedekindZeta s).symm
 
 private theorem ackMembershipIdentity_7 (K : Type*) [Field K] [NumberField K] (n : ℕ) :
     (heightOneSpectrumIcc_2 K n : ℂ) = (NumberFieldToFunIdealModulusData.ackMembership K).heightOneSpectrumIcc n :=
@@ -109,21 +109,21 @@ theorem lSeriesSummable_2 {s : ℂ} (hs : 1 < s.re) :
 
 theorem dedekindZetaEqExp {s : ℂ} (hs : 1 < s.re) :
     dedekindZeta K s = exp (LSeries (fun n ↦ (heightOneSpectrumIcc_2 K n : ℂ) / (Real.log n : ℂ)) s) := by
-  simp only [ackMembershipIdentity_7 K, dedekindZetaEqAckMembership K]
+  simp only [ackMembershipIdentity_7 K, dedekindZeta_eq_lSeries_trivial K]
   exact (NumberFieldToFunIdealModulusData.ackMembership K).expIdentity_44 hs
 
 theorem dedekindZetaNeZero {s : ℂ} (hs : 1 < s.re) : dedekindZeta K s ≠ 0 := by
-  rw [dedekindZetaEqAckMembership K]
+  rw [dedekindZeta_eq_lSeries_trivial K]
   exact (NumberFieldToFunIdealModulusData.ackMembership K).valueNeZero_187 hs
 
 theorem derivEqLSeries_2 {s : ℂ} (hs : 1 < s.re) :
     -deriv (dedekindZeta K) s / dedekindZeta K s = LSeries (fun n ↦ (heightOneSpectrumIcc_2 K n : ℂ)) s := by
-  rw [dedekindZetaEqAckMembership K, ackMembershipIdentity_8 K]
+  rw [dedekindZeta_eq_lSeries_trivial K, ackMembershipIdentity_8 K]
   exact (NumberFieldToFunIdealModulusData.ackMembership K).derivEqLSeries hs
 
 theorem differentiableAtDedekindZeta {s : ℂ} (hs : 1 < s.re) :
     DifferentiableAt ℂ (dedekindZeta K) s := by
-  rw [dedekindZetaEqAckMembership K]
+  rw [dedekindZeta_eq_lSeries_trivial K]
   exact (NumberFieldToFunIdealModulusData.ackMembership K).differentiableAtInProof_10 hs
 
 theorem lSeriesLeFinrank_2 {s : ℂ} (hs : 1 < s.re) :
@@ -132,6 +132,6 @@ theorem lSeriesLeFinrank_2 {s : ℂ} (hs : 1 < s.re) :
   rw [ackMembershipIdentity_8 K]
   exact (NumberFieldToFunIdealModulusData.ackMembership K).lSeriesLeFinrank hs
 
-end InfinitePlaceIsDedekindDomainTheory
+end DedekindZetaLogDeriv
 
-end DeductionImpl
+end ClassFieldTheory

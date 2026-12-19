@@ -37,8 +37,8 @@ private theorem aevalIdentityEqZ_6 {R : Type*} [CommRing R] {r : ℕ} (Z : Fin (
 private theorem coreEqSpan_2 (P : Nat.Primes) (h7 : 7 ≤ (P : ℕ)) (n : ℕ) {a' : Φ × Fin (r + 1) → ℕ → ℝ → ℝ≥0}
     (ha : ∀ α, MeasurableCondition n (a' α)) {E : MixedSampleSpace → Φ × Fin (r + 1) → ZMod ((P : ℕ) ^ n)} (hE : IsUniformLocal E) :
     (w.core P).evalEqZero_2 (coreInProof_5 P n (fun φ l => a' (φ, l)) E (some 0)) =
-      boxSum Finset.univ fun α => w.coneImpl P n (a' α) (fun o => E o α) := by
-  simp only [PairMemDomUpperData.coneImpl, h7, coreInProof_5, coneRev, coneAevalIdentity, Int.cast_zero, aevalIdentityEqZ_6, ZeroFreeHalfPlane.Cone.lNeCard, dite_true]
+      boxSum Finset.univ fun α => w.localDigitFiltration P n (a' α) (fun o => E o α) := by
+  simp only [PairMemDomUpperData.localDigitFiltration, h7, coreInProof_5, coneRev, coneAevalIdentity, Int.cast_zero, aevalIdentityEqZ_6, ZeroFreeHalfPlane.Cone.lNeCard, dite_true]
   rw [← Core.spanIdentity_10]
   congr 1
   have hHyx := evalAddMonoidHomZMod (E := fun α o => E o α) hE
@@ -103,9 +103,9 @@ theorem fullGtCore {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFamil
     (hst' : ∀ α, MeasurableCondition sc.n (a' α)) (ha' : ∀ α m μ, a' α m μ ≤ 1) (J' : ∀ α, w.AtTopMeasureCondition sc q₀ (a' α))
     (hnm : (Fintype.card (Φ × Fin (r + 1)) : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ))
     (hq₀ : 10 * sc.Y ^ sc.n * sc.T ≤ sc.τ * q₀) (hlq : ∀ _ : Φ × Fin (r + 1), Real.log q₀ ≤ sc.T ^ (1 / 1000 : ℝ)) :
-    FullImpl.ArithmeticSearchHeightsCondition sc (sc.τ / sc.T) (FamImpl.smul c' (FamImpl.productSubmodules fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl))
+    CoreApproximation.ArithmeticSearchHeightsCondition sc (sc.τ / sc.T) (FamImpl.smul c' (FamImpl.pi fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl))
       (fun P E => c' • coreInProof_5 P sc.n (fun φ l => a' (φ, l)) E (some 0)) (ResidueFamilyEstimates.oneInProof sc 6) ∧
-    FamilyOperations.RationalPointInProof (FamImpl.smul c' (FamImpl.productSubmodules fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl)) (sc.G ^ 4) (sc.G ^ 30) (1 / sc.T) := by
+    FamilyOperations.RationalPointInProof (FamImpl.smul c' (FamImpl.pi fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl)) (sc.G ^ 4) (sc.G ^ 30) (1 / sc.T) := by
   obtain ⟨hPowEqBy, -, hEBound⟩ := hscImpl
   have hT0Impl : 0 < sc.T := lt_of_lt_of_le (by norm_num) sc.tEqLeSelfPowLe
   have coefficientNormInProof : 1 ≤ sc.T := le_trans (by norm_num) sc.tEqLeSelfPowLe
@@ -207,7 +207,7 @@ theorem fullGtCore {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFamil
     obtain ⟨-, hOrderOfEqP⟩ := key X hX
     have hCardEqStep := TotalDegreeRegularCondition.inductionOnEmptyMem sc.ω (Finset.univ : Finset (Φ × Fin (r + 1))) (fun _ => sc.e)
       (fun α P => ∀ E : MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), ZModCondition_2 sc.τ E (lieLeNorm fun o => X o α) →
-        dist (w.A.reduceFiltration P ((J' α).Y fun o => X o α)) (w.coneImpl P sc.n (a' α) E) ≤ sc.e)
+        dist (w.A.reduceFiltration P ((J' α).Y fun o => X o α)) (w.localDigitFiltration P sc.n (a' α) E) ≤ sc.e)
       fun α _ => (J' α).names _ (hHyx_2 α)
     simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul] at hCardEqStep
     have integerInProof_15 : (N : ℝ) ≤ k := hnm
@@ -226,11 +226,11 @@ theorem fullGtCore {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFamil
       ((w.core P).evalEqZero_2 (c' • coreInProof_5 P sc.n (fun φ l => a' (φ, l)) E (some 0))) ≤ ResidueFamilyEstimates.oneInProof sc 6
     rw [ArithmeticGaussianGeometry.resIdentity, Core.isometryDistEqEq, coreEqSpan_2 P h7 sc.n hst' hE, RadialMetricAction.distIdentity]
     have hd : dist (w.A.reduceFiltration P (boxSum Finset.univ fun α => (J' α).Y fun o => X o α))
-        (boxSum Finset.univ fun α => w.coneImpl P sc.n (a' α) (fun o => E o α)) ≤
+        (boxSum Finset.univ fun α => w.localDigitFiltration P sc.n (a' α) (fun o => E o α)) ≤
         (20 * ((N + 1 : ℕ) : ℝ) * u ^ 2 + u) + N * sc.e := by
       refine (dist_triangle _ (boxSum Finset.univ fun α => w.A.reduceFiltration P ((J' α).Y fun o => X o α)) _).trans
         (add_le_add hm ((distBound_7 _ _ _).trans ?_))
-      calc ∑ α ∈ Finset.univ, dist (w.A.reduceFiltration P ((J' α).Y fun o => X o α)) (w.coneImpl P sc.n (a' α) (fun o => E o α))
+      calc ∑ α ∈ Finset.univ, dist (w.A.reduceFiltration P ((J' α).Y fun o => X o α)) (w.localDigitFiltration P sc.n (a' α) (fun o => E o α))
           ≤ ∑ _α ∈ (Finset.univ : Finset (Φ × Fin (r + 1))), sc.e := by
             gcongr with α hα
             exact hn α (Finset.mem_univ α) _ ⟨hHyx α, (hEX α).trans (div_le_self sc.valuePos_2.le coefficientNormInProof)⟩

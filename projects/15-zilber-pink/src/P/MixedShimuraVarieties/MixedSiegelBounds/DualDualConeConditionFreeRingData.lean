@@ -36,7 +36,7 @@ structure DualDualConeConditionFreeRingData (k : ℕ) : Prop where
   pair : OptimalSubvarieties.InfinitePlaceLieCondition_2 k
   as : OptimalSubvarieties.InfinitePlaceMetricCondition k
   fpImpl : OptimalSubvarieties.InfinitePlaceClosedCondition_7 k
-  jumpImpl : OptimalSubvarieties.InfinitePlaceClosedCondition_6 k
+  disc_subvariety : OptimalSubvarieties.InfinitePlaceClosedCondition_6 k
   jt : OptimalSubvarieties.InfinitePlaceClosedCondition_5 k
   mvPolynomialDivisibility_2 : OptimalSubvarieties.InfinitePlaceClosedCondition_4 k
   redInProof_8 : OptimalSubvarieties.ThetaGaloisOrbits.InfinitePlaceMvPolynomialCondition_2 k

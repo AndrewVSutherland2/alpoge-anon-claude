@@ -30,8 +30,8 @@ open ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory
 
 set_option maxHeartbeats 800000 in
 theorem gamPrimitiveElementConstant_6 :
-    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 primitiveElementConstantImpl c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
-    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl), x₀ ≤ subalgebraInProof.x →
+    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 argumentInProof_152 c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
+    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152), x₀ ≤ subalgebraInProof.x →
     ∀ (X : R.cardCharZero → MixedSampleSpace → expIdentity subalgebraInProof.w.D subalgebraInProof.q) (Xb : Fin subalgebraInProof.I → MixedSampleSpace → expIdentity subalgebraInProof.w.D R.q'), R.HaveISubalgebraCondition X Xb →
     haveI := subalgebraInProof.neZeroInProof
     haveI : NeZero (Q ^ R.r') := ⟨pow_ne_zero _ R.primeInProof_3.ne_zero⟩
@@ -39,8 +39,8 @@ theorem gamPrimitiveElementConstant_6 :
       Real.log (Fintype.card ((Fin subalgebraInProof.I → expIdentity subalgebraInProof.w.D (Q ^ R.r')) × (R.cardCharZero → expIdentity subalgebraInProof.w.D subalgebraInProof.q))) ≤ R.Z := by
   intro β₀ A a K₀ Q cH
   obtain ⟨ofNatCond_2, complexInProof_9⟩ := SubalgebraGamPrimitiveElementData.algebraMapMapRingHom (L := L) β₀ A a K₀ Q cH
-  refine ⟨ofNatCond_2, fun gamPrimitiveElementConstant_8 hOneBound_41 gam_2 primitiveElementConstantImpl c B => ?_⟩
-  obtain ⟨valuePos_6, hSubalgebraEqLeTrans_2⟩ := complexInProof_9 gamPrimitiveElementConstant_8 hOneBound_41 gam_2 primitiveElementConstantImpl c B
+  refine ⟨ofNatCond_2, fun gamPrimitiveElementConstant_8 hOneBound_41 gam_2 argumentInProof_152 c B => ?_⟩
+  obtain ⟨valuePos_6, hSubalgebraEqLeTrans_2⟩ := complexInProof_9 gamPrimitiveElementConstant_8 hOneBound_41 gam_2 argumentInProof_152 c B
   obtain ⟨d, hd⟩ : ∃ d : ℝ, d = (Fintype.card (L ≃ₐ[ℚ] L) : ℝ) := ⟨_, rfl⟩
   have hd1Impl : (1 : ℝ) ≤ d := by rw [hd]; exact_mod_cast Fintype.card_pos
   have hd0Impl : (0 : ℝ) ≤ d := by linarith
@@ -58,11 +58,11 @@ theorem gamPrimitiveElementConstant_6 :
   have hcc : 1 ≤ c := le_trans R.hOneLeCH R.hCHLeC
   have hT : (100 : ℝ) ≤ subalgebraInProof.sc.T := subalgebraInProof.sc.tEqLeSelfPowLe
   have isPreconnectedInProof_12 : subalgebraInProof.sc.T ≤ subalgebraInProof.sc.T ^ c := le_self_pow₀ (by linarith) (by omega)
-  have hSubalgebraEqLeTrans_5 : subalgebraInProof.sc.T ≤ subalgebraInProof.h := le_trans isPreconnectedInProof_12 subalgebraInProof.isDedekindDomainNeIsIntegral.hPowLeH
+  have hSubalgebraEqLeTrans_5 : subalgebraInProof.sc.T ≤ subalgebraInProof.h := le_trans isPreconnectedInProof_12 subalgebraInProof.scales.hPowLeH
   have hh : 0 < subalgebraInProof.h := by linarith
   have hhT : subalgebraInProof.h ≤ subalgebraInProof.h * subalgebraInProof.sc.T := le_mul_of_one_le_right (by linarith) (by linarith)
   have hSubalgebraIdentity_15 : subalgebraInProof.h ≤ subalgebraInProof.sc.lo :=
-    le_trans hhT (le_trans (le_self_pow₀ (by nlinarith) (by omega)) subalgebraInProof.isDedekindDomainNeIsIntegral.mulBoundInProof_2)
+    le_trans hhT (le_trans (le_self_pow₀ (by nlinarith) (by omega)) subalgebraInProof.scales.mulBoundInProof_2)
   have hOneLeLo : (1 : ℝ) ≤ subalgebraInProof.sc.lo := by linarith
   have ha0 : 0 < subalgebraInProof.a₀ := by show 0 < subalgebraInProof.h * subalgebraInProof.x; exact mul_pos hh hx0
   have hNormEqNormPosIff : (0 : ℝ) < R.q₀ := by exact_mod_cast R.primeInProof_2.pos
@@ -148,7 +148,7 @@ theorem gamPrimitiveElementConstant_6 :
     refine Prod.ext ?_ rfl
     funext b j
     show expIdentity_2 (subalgebraInProof.w.linearIndependentMemSubmodule 1) (Q ^ R.r') (subalgebraInProof.w.submoduleInProof_5 1 (Xb b) o) j = φ (Xb b o j)
-    simp only [ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.submoduleInProof_5]
+    simp only [ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.submoduleInProof_5]
     rw [ArtinLSeries.LocalResolutionData.SumProductRightUnivProductUnivTheory.zModIdentity_107]
     simp only [φ, RingHom.toAddMonoidHom_eq_coe, AddMonoidHom.coe_coe, ZMod.castHom_apply, ZMod.cast_eq_val]
   ·

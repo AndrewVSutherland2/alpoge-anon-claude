@@ -80,7 +80,7 @@ private theorem matrixIdentity_1056 (x x' : M.F) (a c : ℝ≥0) :
 private theorem addIdentity_961 (x x' : M.F) (a b c d : ℝ≥0) :
     (a • x ⊞₂ b • x') ⊞₂ (c • x ⊞₂ d • x') = (a + c) • x ⊞₂ (b + d) • x' := by
   rw [addIdentity_130 x' _ _ (matrixIdentity_1056 x x' a c), addIdentity_5]
-theorem smulBoxIdentityGe (x x' : M.F) : SmulBoxMatrixInfixlData {y | ∃ a b : ℝ≥0, y = a • x ⊞₂ b • x'} where
+theorem smulBoxIdentityGe (x x' : M.F) : IsPairingAdditiveCone {y | ∃ a b : ℝ≥0, y = a • x ⊞₂ b • x'} where
   zero := ⟨0, 0, by simp⟩
   smul := by
     rintro c _ ⟨a, b, rfl⟩

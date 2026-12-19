@@ -21,7 +21,7 @@ structure ClosedSubUZeroData (Q : PartitionPath N → Prop) (f : ColumnFunctiona
   U : PartitionPath N → T.Sub Unit
   U_zero : U PartitionPath.zero = T.o
   mem : ∀ x, Q x → U x ∈ T.C Unit
-  gen : T.toLatticeSystem.GeneralPositionImpl fun p : {x // Q x} × ℝ => T.scale p.2 (U p.1.1)
+  gen : T.toLatticeSystem.DenselyGenerates fun p : {x // Q x} × ℝ => T.scale p.2 (U p.1.1)
   value : ∀ {ρ κ : Type} [Fintype ρ] [DecidableEq ρ] [Fintype κ] (s : FilteredColumnSystem N ρ κ), s.IsAdmissible Q →
     T.toLatticeSystem.logIndex (SubmoduleSystem.Sub.isUnitGtElim s.v fun i => T.scale (-s.β i) (U (s.x i))) = f s
 

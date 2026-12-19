@@ -66,7 +66,7 @@ theorem distLePow_22 {X : Type} [MetricSpace X] [RadialMetricAction X] [IsComple
     have expInProof_148 : 3 * ((T + 1) * (T ^ 3 + 1)) * (1024 * T ^ 12) ≤ 6144 * T ^ 16 := by
       have := mul_le_mul_of_nonneg_right aevalEqEvalEval (show 0 ≤ 3 * 1024 * T ^ 12 by positivity)
       nlinarith [this]
-    have memComplSingletonIff : 6144 * T ^ 16 ≤ T ^ 4 * T ^ 16 := mul_le_mul_of_nonneg_right hcoordEach_2 (by positivity)
+    have argumentInProof_436 : 6144 * T ^ 16 ≤ T ^ 4 * T ^ 16 := mul_le_mul_of_nonneg_right hcoordEach_2 (by positivity)
     have : T ^ 4 * T ^ 16 = 1 * T ^ 20 := by ring
     linarith
   have hsy : √((T + 1) * ((T ^ 3 + 1) * (3 * (T ^ 20)⁻¹))) ≤ (((T ^ 3)⁻¹ / 2) ^ 2) / 8 := by

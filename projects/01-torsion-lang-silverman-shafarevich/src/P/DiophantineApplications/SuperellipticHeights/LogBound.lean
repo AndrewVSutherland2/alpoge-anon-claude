@@ -199,7 +199,7 @@ theorem logBound_60 {F L : Type} [Field F] [NumberField F] [Field L] [NumberFiel
     rw [aeval_eq_sum_range, Finset.sum_range_succ, hf.coeff_natDegree, one_smul] at hρ
     simp only [Algebra.smul_def] at hρ
     linear_combination hρ
-  have differentiableOnEqExp : Height.logHeight₁ ρ ≤
+  have argumentInProof_397 : Height.logHeight₁ ρ ≤
       Module.finrank ℚ L * Real.log 2 + ∑ i ∈ Finset.range n, Height.logHeight₁ (c i) := by
     have hm := heightLeRange c hLamBound_4
     rw [NumberField.totalWeight_eq_finrank L] at hm

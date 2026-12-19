@@ -41,14 +41,14 @@ end
 
 open SiegelModularVarieties SiegelModularVarieties.N OptimalSubvarieties OptimalSubvarieties.ThetaGaloisOrbits
 
-def constantSizeCImpl (G : ℕ → ℕ) (g M : ℕ) : ℕ :=
+def thetaHeightConstant (G : ℕ → ℕ) (g M : ℕ) : ℕ :=
   finiteDimensionalLeDegree G g * (QExpansionSystems.systemInProof_2 (ExplicitAbelianVarieties.factorialInProof_20 g M (4 * (g + 1).factorial)) + 1) +
     ∑ n ∈ Finset.range (finiteDimensionalLeDegree G g), G n * (3 * (G n).factorial)
 
 open ExplicitAbelianVarieties in
 theorem heightLeConstantSizeC {G : ℕ → ℕ} (h : IsLeftHeightTheory.One.MvPolynomialCardCondition_52 G (oneInProof G)) {g M : ℕ} (M0 : M ≠ 0) (hM : factorialBound_15 G g ∣ M)
     (k : snocLast) [NumberField k] (z : MatrixRootIntermediateFieldData g M k) :
-    Height.logHeight z.y / finrank ℚ k ≤ constantSizeCImpl G g M * (logDiscr_2 k + finrank ℚ k) := by
+    Height.logHeight z.y / finrank ℚ k ≤ thetaHeightConstant G g M * (logDiscr_2 k + finrank ℚ k) := by
   have inlInr_2 : factorialInProof g ≠ 0 := by unfold factorialInProof; positivity
   have AlgebraicNumbersIsCMCondition_2 : 4 ∣ factorialInProof g := Dvd.dvd.mul_right (pow_dvd_pow 2 (show 2 ≤ g + 4 by omega)) _
   have analyticAtInProof := logNonneg_68 k
@@ -58,7 +58,7 @@ theorem heightLeConstantSizeC {G : ℕ → ℕ} (h : IsLeftHeightTheory.One.MvPo
     ((factorialMatrix g).mulNeZeroProdNeZeroIff addCommInProof reflTail inlInr_2) M0 hM
     ((factorialMatrix g).factorialInProof_78 addCommInProof reflTail neIffEvenTwo matrixCondition_15 keyElim (by positivity) M0 AlgebraicNumbersIsCMCondition_2
       ((dvd_mul_right _ _).trans hM)) k (fun m => by unfold oneInProof; positivity) z
-  rw [div_le_iff₀ (by linarith), mul_assoc, add_mul, logDiscr_2, div_mul_cancel₀ _ (by linarith), constantSizeCImpl, Nat.cast_add, add_mul,
+  rw [div_le_iff₀ (by linarith), mul_assoc, add_mul, logDiscr_2, div_mul_cancel₀ _ (by linarith), thetaHeightConstant, Nat.cast_add, add_mul,
     Nat.cast_sum, Finset.sum_mul]
   refine this.trans (add_le_add ?_ le_rfl)
   rw [← finiteDimensionalLeDegree]
@@ -68,7 +68,7 @@ theorem heightLeConstantSizeC {G : ℕ → ℕ} (h : IsLeftHeightTheory.One.MvPo
 def NumberFieldMvPolynomialCondition_152 (g M C : ℕ) : Prop := ∀ τ ∈ pNeEval g, ∀ (k : snocLast) [NumberField k] (y : toLexInProof g M × toLexInProof g M → k),
   ThetaGaloisOrbits.mvPolynomialInProof_7 M ∈ k → (∀ c, (y c : ℂ) = spanBound M τ c.1 / spanBound M τ c.2) → ht y ≤ C * (logDiscr_2 k + finrank ℚ k)
 
-open SiegelModularVarieties.SchemeSettingImpl Arithmetic.AbelianHeights Complex in
+open SiegelModularVarieties.ThetaCharacteristicMaps Arithmetic.AbelianHeights Complex in
 theorem cardInProof_116 (h0 : submoduleField) {g M C : ℕ} (hM : 0 < M) (h : ∀ (k : snocLast) [NumberField k] (z : ExplicitAbelianVarieties.MatrixRootIntermediateFieldData g M k),
     Height.logHeight z.y / finrank ℚ k ≤ C * (logDiscr_2 k + finrank ℚ k)) : NumberFieldMvPolynomialCondition_152 g M (Fintype.card (toLexInProof g M) ^ 2 * C) := by
   haveI : NeZero M := ⟨hM.ne'⟩
@@ -129,23 +129,23 @@ theorem NumberFieldMvPolynomialCondition_152.mono {g M C C' : ℕ} (h : NumberFi
     (add_nonneg (div_nonneg (logNonneg_68 k) (Nat.cast_nonneg _)) (Nat.cast_nonneg _)))
 
 open SiegelOptimalBounds SiegelOptimalBounds.G in
-theorem cardBound_265 {c R g M : ℕ} {G : ℕ → ℕ} (h : subgroupInProof c G) (hR : ContainsSpecialLinearImpl R) (hg : g ≤ R) (hM : M ≤ R) (hc : c ≤ E 1 R) :
-    Fintype.card (toLexInProof g M) ^ 2 * constantSizeCImpl G g M ≤ E 7 R := by
+theorem cardBound_265 {c R g M : ℕ} {G : ℕ → ℕ} (h : subgroupInProof c G) (hR : IsLarge R) (hg : g ≤ R) (hM : M ≤ R) (hc : c ≤ E 1 R) :
+    Fintype.card (toLexInProof g M) ^ 2 * thetaHeightConstant G g M ≤ E 7 R := by
   have h0 := factorialBoundPolynomialIdentityLe h hR hg hc
   have h1 : ∑ n ∈ Finset.range (finiteDimensionalLeDegree G g), G n * (3 * (G n).factorial) ≤ E 6 R := up (polynomialIdentity_2 (k := 4) hR (Le.mprInProof
     (Le.subInProof_2 (by rw [Finset.card_range]; exact up h0)) fun n hn => by
       have := h.up hR ((Finset.mem_range.1 hn).le.trans h0) (up hc)
-      repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.primrecGtFactorial | apply Le.max | apply Le.intermediateFieldGt | apply lamDivLeSelf) | exact Le.ackBound))
+      repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.factorial | apply Le.max | apply Le.sub | apply lamDivLeSelf) | exact Le.of_le_65536))
   have h2 : finiteDimensionalLeDegree G g * (QExpansionSystems.systemInProof_2 (ExplicitAbelianVarieties.factorialInProof_20 g M (4 * (g + 1).factorial)) + 1) ≤ E 6 R :=
     (Nat.le_add_right _ _).trans (rangePolynomialIdentityLe h hR hg hM hc).1
   have h3 := cardLeMinpoly 6 hg
   have h4 := cardLeMinpoly 6 hM
   refine polynomialIdentity_2 (k := 6) hR ?_
-  rw [constantSizeCImpl, Fintype.card_fun, Fintype.card_fin, Fintype.card_sum, Fintype.card_fin]
-  repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.primrecGtFactorial | apply Le.max | apply Le.intermediateFieldGt | apply lamDivLeSelf) | exact Le.ackBound
+  rw [thetaHeightConstant, Fintype.card_fun, Fintype.card_fin, Fintype.card_sum, Fintype.card_fin]
+  repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.factorial | apply Le.max | apply Le.sub | apply lamDivLeSelf) | exact Le.of_le_65536
 
 open SiegelOptimalBounds SiegelOptimalBounds.G in
-theorem cardNe (h0 : submoduleField) {R g M : ℕ} (hR : ContainsSpecialLinearImpl R) (hg : g ≤ R) (hM : 0 < M) (hR' : M ≤ R) (hd : factorialBound_15 PosDefIsUnitTheory.size g ∣ M) :
+theorem cardNe (h0 : submoduleField) {R g M : ℕ} (hR : IsLarge R) (hg : g ≤ R) (hM : 0 < M) (hR' : M ≤ R) (hd : factorialBound_15 PosDefIsUnitTheory.size g ∣ M) :
     NumberFieldMvPolynomialCondition_152 g M (E 7 R) :=
   (cardInProof_116 h0 hM (heightLeConstantSizeC (oneInProof_6 PosDefIsUnitTheory.explicitInequalitiesSize) hM.ne' hd)).mono (cardBound_265 subgroupSize hR hg hR' (subalgebraBound hR))
 

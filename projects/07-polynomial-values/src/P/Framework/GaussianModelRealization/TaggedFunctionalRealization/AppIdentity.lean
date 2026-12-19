@@ -14,7 +14,7 @@ variable {M N : SubmoduleSystem.{0} ℚ} {ι ι' κ μ : Type} [Fintype ι] [Fin
 
 theorem mulIdentity_217 (p : Matrix κ μ ℚ) (q : Matrix μ ι ℚ) (U : ι → M.Sub Unit) : (detNeZero_2 q U).map p = detNeZero_2 (p * q) U := by
   unfold detNeZero_2
-  rw [Finset.apply_sup_eq_sup_comp (Sub.map p) (Sub.subDirectSumSubmodules p) (Sub.subEqBot_2 p)]
+  rw [Finset.apply_sup_eq_sup_comp (Sub.map p) (Sub.map_sup p) (Sub.subEqBot_2 p)]
   refine Finset.sup_congr rfl fun i _ => ?_
   exact Sub.hIdentity p _ (U i)
 
@@ -41,10 +41,10 @@ theorem matrixIdentity_65 [DecidableEq κ] (K : κ → M.Sub Unit) :
     ext k l
     simp [Matrix.sum_apply, mul_apply, one_apply]
 
-theorem comapSubmoduleEqMul (p : Matrix κ μ ℚ) (q : Matrix μ ι ℚ) (K : κ → M.Sub Unit) :
+theorem comapEqMul (p : Matrix κ μ ℚ) (q : Matrix μ ι ℚ) (K : κ → M.Sub Unit) :
     (mvPolynomialIffEval p K).comap q = mvPolynomialIffEval (p * q) K := by
   unfold mvPolynomialIffEval
-  rw [Finset.apply_inf_eq_inf_comp (Sub.comap q) (Sub.comapSubmoduleIdentity_3 q) (Sub.subEqTop_2 q)]
+  rw [Finset.apply_inf_eq_inf_comp (Sub.comap q) (Sub.comapIdentity_3 q) (Sub.subEqTop_2 q)]
   refine Finset.inf_congr rfl fun i _ => ?_
   exact Sub.comapEqV _ q (K i)
 

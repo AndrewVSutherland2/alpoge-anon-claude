@@ -26,7 +26,7 @@ theorem bindEqAdd (y : Fin 4 → ℂ) (hQ : y 2 ≠ 0) (hR : y 3 ≠ 0) (h : y 2
     rw [h0, zero_pow two_ne_zero, mul_zero] at hValuationSubringGtPowerSeries
     rw [h0, (mul_eq_zero.1 hValuationSubringGtPowerSeries.symm).resolve_left (pow_ne_zero _ hR)]; simp)
   have h4 : eisensteinSeriesUpperHalfPlane p 2 ≠ 0 := fun h0 => mul_ne_zero (pow_ne_zero 3 hQ) (pow_ne_zero 2 h6Impl) (by rw [hValuationSubringGtPowerSeries, h0]; simp)
-  obtain ⟨w, finsuppStrictBound, w2Impl, submoduleExpSym⟩ : ∃ w : ℂ, w ≠ 0 ∧ w ^ 2 * eisensteinSeriesUpperHalfPlane p 2 = y 2 ∧ w ^ 3 * eisensteinSeriesUpperHalfPlane p 3 = y 3 := by
+  obtain ⟨w, argumentInProof_399, w2Impl, submoduleExpSym⟩ : ∃ w : ℂ, w ≠ 0 ∧ w ^ 2 * eisensteinSeriesUpperHalfPlane p 2 = y 2 ∧ w ^ 3 * eisensteinSeriesUpperHalfPlane p 3 = y 3 := by
     refine ⟨y 3 * eisensteinSeriesUpperHalfPlane p 2 / (y 2 * eisensteinSeriesUpperHalfPlane p 3), div_ne_zero (mul_ne_zero hR h4) (mul_ne_zero hQ h6Impl), ?_, ?_⟩
     · field_simp
       linear_combination -hValuationSubringGtPowerSeries
@@ -54,14 +54,14 @@ theorem bindEqAdd (y : Fin 4 → ℂ) (hQ : y 2 ≠ 0) (hR : y 3 ≠ 0) (h : y 2
     linear_combination (-(w / κ) * ρ T) * k1Impl
   refine ⟨z, fun T => ![T, w * ρ T ^ 2 * eisensteinSeriesUpperHalfPlane (z T) 1 + e * ρ T, (w * ρ T ^ 2) ^ 2 * eisensteinSeriesUpperHalfPlane (z T) 2,
     (w * ρ T ^ 2) ^ 3 * eisensteinSeriesUpperHalfPlane (z T) 3], κ * (1 + e * y 0), y 0 * w - κ * p * (1 + e * y 0), e * κ, w - e * κ * p,
-    funext fun i => by fin_cases i <;> simp [ackBound_4, z0, he, w2Impl, submoduleExpSym], fun h0 => mul_ne_zero padicAlgCl_21 finsuppStrictBound (by
+    funext fun i => by fin_cases i <;> simp [ackBound_4, z0, he, w2Impl, submoduleExpSym], fun h0 => mul_ne_zero padicAlgCl_21 argumentInProof_399 (by
       linear_combination h0), ?_⟩
   filter_upwards [h1, h1.self_of_nhds.2.2.continuousAt.eventually
     (UpperHalfPlane.isOpen_upperHalfPlaneSet.mem_nhds (show 0 < (z _).im from z0 ▸ hp))] with T ⟨k1Impl, k2Impl, k3⟩ k4
   have k5 : ∀ i, HasDerivAt (fun u => eisensteinSeriesUpperHalfPlane (z u) i) (zMod_7 (eisensteinSeriesUpperHalfPlane (z T)) i * (w * ρ T ^ 2)) T := fun i =>
     ((hasDerivAtGtZMod k4 i).comp T k3).congr_deriv (by rw [← hκ]; field_simp)
   have k6 := (k2Impl.fun_pow 2).const_mul w
-  have frameInProof_6 : w * ρ T ≠ 0 := mul_ne_zero finsuppStrictBound (left_ne_zero_of_mul_eq_one k1Impl)
+  have frameInProof_6 : w * ρ T ≠ 0 := mul_ne_zero argumentInProof_399 (left_ne_zero_of_mul_eq_one k1Impl)
   have frameInProof_7 : κ * (z T - p) = w * ((T - y 0) * ρ T) := by rw [hz]; field_simp; ring
   refine ⟨k4, k3.differentiableAt, fun i => ?_, rfl, ?_, fun h0 => frameInProof_6 ?_, ?_⟩
   · fin_cases i
@@ -113,13 +113,13 @@ theorem algebraMapInProof_7 (a b c d : Fin 2 → ℂ) (h : ∀ i, a i * d i - b 
 
 theorem existsTotalDegree (C : IntermediateField ℚ ℂ) (D : Derivation C ℂ ℂ) (t P Q R : Fin 2 → ℂ) (H G : MvPolynomial (Fin 2) C)
     (h : ∀ i, D (t i) ≠ 0 ∧ SubalgebraInsertCondition_2 D (t i) (P i) (Q i) (R i)) (h1 : D (t 0) = 1) (hH : H ≠ 0) (hG : G ≠ 0)
-    (matrixInProof_38 : aeval t H = 0) (StdIsUnitSepData : aeval (jInvariant Q R) G = 0) : ∃ N ≤ G.totalDegree, JInvariantUnlikelyIntersections.DiscriminantCondition N (jInvariant Q R 0) (jInvariant Q R 1) := by
+    (argumentInProof_485 : aeval t H = 0) (StdIsUnitSepData : aeval (jInvariant Q R) G = 0) : ∃ N ≤ G.totalDegree, JInvariantUnlikelyIntersections.DiscriminantCondition N (jInvariant Q R 0) (jInvariant Q R 1) := by
   have ind : AlgebraicIndependent C fun i : ({0} : Finset (Fin 2)) => t i :=
     nontrivialTensorProduct _ Empty.elim (fun a => a.elim) algebraicIndependent_empty_type fun F hF i _ => by
       have := aevalIdentity_297 D (fun i : ({0} : Finset (Fin 2)) => t i) F
       rw [hF, map_zero, Fintype.sum_subsingleton _ i] at this
       exact (mul_eq_zero.1 this.symm).resolve_right (h i).1
-  have dep : ¬ AlgebraicIndependent C t := fun hi => hH (algebraicIndependent_iff.1 hi H matrixInProof_38)
+  have dep : ¬ AlgebraicIndependent C t := fun hi => hH (algebraicIndependent_iff.1 hi H argumentInProof_485)
   obtain ⟨F, subfieldInProof_4, hcoordEach⟩ : ∃ F : MvPolynomial (Fin 2) C, aeval t F = 0 ∧ aeval t (pderiv 1 F) ≠ 0 := by
     by_contra! hc
     refine dep (nontrivialTensorProduct t _ Subtype.val_injective ind fun F hF i hi => ?_)
@@ -193,7 +193,7 @@ theorem existsTotalDegree (C : IntermediateField ℚ ℂ) (D : Derivation C ℂ 
   have matrixInProof_62 : ∀ i, AnalyticAt ℂ (fun u => z i (θ i u)) 0 := fun i => Complex.analyticAt_iff_eventually_differentiableAt.2 (by
     filter_upwards [ev i, analyticAtGtPolynomial i] with u k1Impl k2Impl using k1Impl.2.1.comp u k2Impl.differentiableAt)
   obtain ⟨δ, hδ, hb⟩ := Metric.eventually_nhds_iff_ball.1 ((eventually_all.2 fun i => (ev i).and
-    ((matrixInProof_62 i).eventually_analyticAt.and ((ixImpl i).analyticAtGtPolynomial fa).eventually_analyticAt)).and ((valuationSubringInProof_117 H matrixInProof_38).and
+    ((matrixInProof_62 i).eventually_analyticAt.and ((ixImpl i).analyticAtGtPolynomial fa).eventually_analyticAt)).and ((valuationSubringInProof_117 H argumentInProof_485).and
       ((subalgebraInProof.aeval ixImpl G).aevalIff D hf (by simpa only [x0] using StdIsUnitSepData))))
   have posOfNeZero : ∀ i, AnalyticOnNhd ℂ (fun u => z i (θ i u)) (Metric.ball 0 δ) := fun i u hu => ((hb u hu).1 i).2.1
   have inj := map_injective (σ := Fin 2) (algebraMap C ℂ) (algebraMap C ℂ).injective

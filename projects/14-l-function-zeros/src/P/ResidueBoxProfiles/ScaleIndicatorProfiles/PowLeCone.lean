@@ -21,7 +21,7 @@ theorem rangeLeCone (hW : ZeroFreeHalfPlane.IooCondition) (hp : 7 ≤ p) (L : Po
         ∑ e ∈ rangeFilter_14 L.a L.lo, coneInProof_3 p n (depIndicator r L.a L.c L.polynomialInProof_4 B e) (depIndicator r L.a L.c L.polynomialInProof_4 B e) +
           coneInProof_3 p n (indicatorToNNReal_2 r L.a L.lo L.b L.c B) (indicatorToNNReal_2 r L.a L.lo L.b L.c B) + leTransPushNeg p r n := by
   haveI : IsFiniteMeasure (logMeasure p) := ZeroFreeHalfPlane.ComplexCarrier.isFiniteMeasureMeasure
-  have intermediateFieldInProof_131 := ValRevAeRestrictMemTheory.artinLSeries_23 (r := r) L
+  have intermediateFieldInProof_131 := ValRevAeRestrictMemTheory.measurableCondition_indicatorMatrix (r := r) L
   have hSubmoduleLeH := fun e => ValRevAeRestrictMemTheory.depIndicatorPolynomial (r := r) L hB.1 e
   have isPreconnectedInProof_12 := ValRevAeRestrictMemTheory.nNRealCoeNonneg (r := r) L hB.1
   have transvectionInProof_6 : ∀ t : FinSignTypeAttributeData r, coneInProof_3 p n t t =

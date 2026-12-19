@@ -22,8 +22,8 @@ structure mvPolynomialInProof_6 (p : ℕ) [Fact p.Prime] where
 variable {p n : ℕ} [Fact p.Prime] (u : mvPolynomialInProof_6 p)
 def mvPolynomialInProof_6.G (b : Finset ℂ) : Set valuationSubringArithmeticAction := {σ | (∀ a, u.v.ν (σ a) = u.v.ν a) ∧ (∀ a ∈ u.K, σ a = a) ∧ ∀ a ∈ b, σ a = a}
 def mvPolynomialInProof_6.IsAlgebraicSubringCondition (b : Finset ℂ) : Prop := ∀ a ∈ b, IsAlgebraic u.K a
-def subsemiringMvPolynomial (G : Set valuationSubringArithmeticAction) (IsAlgebraicSubringCondition : Finset ℂ → Prop) (ρ : valuationSubringArithmeticAction → FlipCondition n ℤ_[p]) : Prop := ρ 1 = 1 ∧ (∀ σ ∈ G, ∀ τ ∈ G, ρ (σ * τ) = ρ σ * ρ τ) ∧
-  ∀ ε : ℝ, 0 < ε → ∃ b, IsAlgebraicSubringCondition b ∧ ∀ σ ∈ G, (∀ a ∈ b, σ a = a) → ∀ i i', ‖(ρ σ - 1) i i'‖ < ε
+def subsemiringMvPolynomial (G : Set valuationSubringArithmeticAction) (argumentInProof_478 : Finset ℂ → Prop) (ρ : valuationSubringArithmeticAction → FlipCondition n ℤ_[p]) : Prop := ρ 1 = 1 ∧ (∀ σ ∈ G, ∀ τ ∈ G, ρ (σ * τ) = ρ σ * ρ τ) ∧
+  ∀ ε : ℝ, 0 < ε → ∃ b, argumentInProof_478 b ∧ ∀ σ ∈ G, (∀ a ∈ b, σ a = a) → ∀ i i', ‖(ρ σ - 1) i i'‖ < ε
 def mvPolynomialInProof_6.InlCondition (b : Finset ℂ) (ρ : valuationSubringArithmeticAction → FlipCondition n ℤ_[p]) : Prop := u.IsAlgebraicSubringCondition b ∧ subsemiringMvPolynomial (u.G b) u.IsAlgebraicSubringCondition ρ
 def evalEqFderivGt (A : FlipCondition n ℤ_[p]) : FlipCondition n ℚ_[p] := A.map (↑)
 abbrev addSubmonoidInProof (n : ℕ) (R : Type) [CommRing R] := MvPolynomial (Fin n × Fin n) R

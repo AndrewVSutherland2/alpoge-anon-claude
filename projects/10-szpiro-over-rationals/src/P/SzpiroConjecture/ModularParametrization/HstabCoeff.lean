@@ -46,13 +46,13 @@ private noncomputable def coeffCardZMod (W : WeierstrassCurve ℤ) (χ : ℚ⟦X
     (if p ^ 2 ∣ n then corollariesInProof_16 W p * coeff (n / p ^ 2) χ else 0)) / p
 
 private lemma coeffEqC {W : WeierstrassCurve ℤ} {φ ψ : ℚ⟦X⟧} (hφ : PrimeCoeffCondition W φ)
-    (hψ : PrimeCoeffCondition W ψ) (hConstantCoeffEqZero : constantCoeff φ = 0) (finsuppSingle_54 : constantCoeff ψ = 0) {n : ℕ}
+    (hψ : PrimeCoeffCondition W ψ) (argumentInProof_407 : constantCoeff φ = 0) (finsuppSingle_54 : constantCoeff ψ = 0) {n : ℕ}
     (h : ∀ j < n, coeff j φ = coeff j ψ) : ∃ c : ℤ, coeff n φ - coeff n ψ = c := by
   have finsuppSingle_53 : ∀ k : ℕ, 1 < k → coeff (n / k) φ = coeff (n / k) ψ := by
     intro k hk
     rcases Nat.eq_zero_or_pos n with rfl | hn
     · rw [Nat.zero_div, coeff_zero_eq_constantCoeff_apply, coeff_zero_eq_constantCoeff_apply,
-        hConstantCoeffEqZero, finsuppSingle_54]
+        argumentInProof_407, finsuppSingle_54]
     · exact h _ (Nat.div_lt_self hn hk)
   have hden : ∀ p : ℕ, p.Prime → ¬ p ∣ (coeff n φ - coeff n ψ).den := by
     intro p hp hpd
@@ -77,12 +77,12 @@ private def ConstantCoeffCoeffCondition_2 (W : WeierstrassCurve ℤ) (φ : ℚ�
   constantCoeff t = 0 ∧ ∃ P ψ, P.1 = t ∧ CastRingHomCondition_2 W P ψ ∧ ∀ j < n, coeff j ψ = coeff j φ
 
 private lemma finrankEqSpan (hU : WeierstrassCurveConstantCoeff) (hT : CharZeroWeierstrassCurveCondition_4)
-    (hL : WeierstrassCurveCondition_4) {W : WeierstrassCurve ℤ} {φ : ℚ⟦X⟧} (hConstantCoeffEqZero : constantCoeff φ = 0)
+    (hL : WeierstrassCurveCondition_4) {W : WeierstrassCurve ℤ} {φ : ℚ⟦X⟧} (argumentInProof_407 : constantCoeff φ = 0)
     (hφ : PrimeCoeffCondition W φ) {n : ℕ} {t : ℤ⟦X⟧} (ht : ConstantCoeffCoeffCondition_2 W φ n t) :
     ∃ t', ConstantCoeffCoeffCondition_2 W φ (n + 1) t' ∧ ∀ j < n, coeff j t' = coeff j t := by
   obtain ⟨ht0Impl, P, ψ, rfl, hP, hagreeImpl⟩ := ht
   obtain ⟨c, hc⟩ :=
-    coeffEqC hφ (hL W P ψ hP) hConstantCoeffEqZero hP.2.1 (fun j hj => (hagreeImpl j hj).symm)
+    coeffEqC hφ (hL W P ψ hP) argumentInProof_407 hP.2.1 (fun j hj => (hagreeImpl j hj).symm)
   have hcoeff : ∀ j, coeff j (P.1 + C c * X ^ n) = coeff j P.1 + if j = n then c else 0 := by
     intro j
     rw [map_add, coeff_C_mul_X_pow]
@@ -91,7 +91,7 @@ private lemma finrankEqSpan (hU : WeierstrassCurveConstantCoeff) (hT : CharZeroW
     split_ifs with h0
     · subst h0
       have hc0 : (c : ℚ) = 0 := by
-        rw [← hc, coeff_zero_eq_constantCoeff_apply, coeff_zero_eq_constantCoeff_apply, hConstantCoeffEqZero,
+        rw [← hc, coeff_zero_eq_constantCoeff_apply, coeff_zero_eq_constantCoeff_apply, argumentInProof_407,
           hP.2.1, sub_zero]
       rw [zero_add]
       exact_mod_cast hc0
@@ -110,14 +110,14 @@ private lemma finrankEqSpan (hU : WeierstrassCurveConstantCoeff) (hT : CharZeroW
     linarith
 
 private lemma evalEqGerm (hU : WeierstrassCurveConstantCoeff) (hT : CharZeroWeierstrassCurveCondition_4)
-    (hL : WeierstrassCurveCondition_4) {W : WeierstrassCurve ℤ} {φ : ℚ⟦X⟧} (hConstantCoeffEqZero : constantCoeff φ = 0)
+    (hL : WeierstrassCurveCondition_4) {W : WeierstrassCurve ℤ} {φ : ℚ⟦X⟧} (argumentInProof_407 : constantCoeff φ = 0)
     (hφ : PrimeCoeffCondition W φ) : ∃ s : ℕ → ℤ⟦X⟧, (∀ n, ConstantCoeffCoeffCondition_2 W φ n (s n)) ∧
       ∀ n, ∀ j < n, coeff j (s (n + 1)) = coeff j (s n) := by
   have base : ConstantCoeffCoeffCondition_2 W φ 0 0 := by
     obtain ⟨P, ψ, hP1, hP⟩ := existsCastRingHom hU hT W (t := 0) (map_zero _)
     exact ⟨map_zero _, P, ψ, hP1, hP, fun j hj => absurd hj (Nat.not_lt_zero j)⟩
   choose! g hg hg' using fun n (t : ℤ⟦X⟧) (ht : ConstantCoeffCoeffCondition_2 W φ n t) =>
-    finrankEqSpan hU hT hL hConstantCoeffEqZero hφ ht
+    finrankEqSpan hU hT hL argumentInProof_407 hφ ht
   have hs : ∀ n, ConstantCoeffCoeffCondition_2 W φ n (Nat.rec (motive := fun _ => ℤ⟦X⟧) 0 g n) := by
     intro n
     induction n with
@@ -126,8 +126,8 @@ private lemma evalEqGerm (hU : WeierstrassCurveConstantCoeff) (hT : CharZeroWeie
   exact ⟨fun n => Nat.rec (motive := fun _ => ℤ⟦X⟧) 0 g n, hs, fun n => hg' n _ (hs n)⟩
 
 public theorem hstabCoeff : CorollariesCondition_219 := by
-  intro hU hT hL W φ hConstantCoeffEqZero hφ
-  obtain ⟨s, hs, hss⟩ := evalEqGerm hU hT hL hConstantCoeffEqZero hφ
+  intro hU hT hL W φ argumentInProof_407 hφ
+  obtain ⟨s, hs, hss⟩ := evalEqGerm hU hT hL argumentInProof_407 hφ
   have hstab : ∀ j m, j < m → coeff j (s m) = coeff j (s (j + 1)) := by
     intro j m hm
     induction m with

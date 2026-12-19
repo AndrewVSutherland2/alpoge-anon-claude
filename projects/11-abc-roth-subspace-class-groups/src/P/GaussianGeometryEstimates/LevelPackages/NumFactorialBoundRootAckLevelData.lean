@@ -34,7 +34,7 @@ def InjectiveTopCondition {B σ : Type} (top bot : B → σ) : Prop :=
 
 def SubgroupEquivDistCondition {A : ArithmeticGaussianGeometry} {q : Nat.Primes} {σ : Type} [Fintype σ] (Z : σ → submoduleInProof_63)
     (pt : A.X q) (φ : (σ → ℤ) → σ → ℤ) (p δ : ℝ) : Prop :=
-  ∃ g : subgroupEquiv, ExplicitBoundsCondition (submoduleInProof_91 g Z) (submoduleInProof_211 φ Z) p ∧ dist (g • pt) pt ≤ δ
+  ∃ g : mixedRenamingGroup, ExplicitBoundsCondition (submoduleInProof_91 g Z) (submoduleInProof_211 φ Z) p ∧ dist (g • pt) pt ≤ δ
 
 namespace LevelLevelData
 variable {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} (K : LevelLevelData d n)

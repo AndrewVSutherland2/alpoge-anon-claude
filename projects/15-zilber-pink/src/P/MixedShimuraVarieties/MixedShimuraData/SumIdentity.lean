@@ -34,7 +34,7 @@ open SiegelModularVarieties.F (isHomogeneousIdentity)
 open SiegelModularVarieties.SequenceOfBlowupsCondition (HsInProof)
 open OptimalSubvarieties (co ssImpl)
 variable {n g r M : ℕ} {B : SubmoduleFinAttributeCandData g} {κ : Type} [Fintype κ] {θ : MatrixMvPolynomialCondition B.D.n ℝ → κ → ℂ} {D : Datum n} {μ₀ : MatrixMvPolynomialCondition n ℂ} {𝔲 : OptimalSubvarieties.Sub r}
-  (auImpl : SubfieldCountableCondition) (fx : CharZeroIntermediateFieldCondition_7) (im : ComapIdentityOfRealCondition) (h₀ : μ₀ ∈ pts D) (e : RankMatrixCondition D μ₀ r B 𝔲)
+  (auImpl : SubfieldCountableCondition) (fx : CharZeroIntermediateFieldCondition_7) (im : ComapIdentityOfRealCondition) (h₀ : μ₀ ∈ periodPoints D) (e : RankMatrixCondition D μ₀ r B 𝔲)
 include auImpl fx im h₀
 theorem summableGtExp : ∃ (F' : MatrixMvPolynomialCondition n ℂ → FrameMatrix D μ₀) (η : MatrixMvPolynomialCondition n ℚ → MatrixMvPolynomialCondition n ℂ → ℝ), (∀ μ ∈ hermitianDomain D μ₀, IsFrame D μ₀ μ (F' μ)) ∧ 0 ≤ η ∧
     (∀ Λ k χ f, IsForm D μ₀ Λ k χ f → ∃ C : ℝ, ∀ μ ∈ hermitianDomain D μ₀, ‖f (F' μ)‖ ≤ η χ μ * C) ∧ ∀ ν : ℂ → MatrixMvPolynomialCondition n ℂ, (∀ u ∈ HsInProof, ν u ∈ hermitianDomain D μ₀) →
@@ -46,7 +46,7 @@ theorem summableGtExp : ∃ (F' : MatrixMvPolynomialCondition n ℂ → FrameMat
   choose! A t a1 a2 a3 a4Impl ackBound_2 using fun μ m => (hi μ m).2
   obtain ⟨g1, g2, -⟩ := auImpl n D μ₀ h₀
   obtain ⟨-, -, C', N, g2⟩ := g2 μ₀ m₀
-  refine ⟨_, fun χ μ => ‖OptimalSubvarieties.eeImpl (ofRealIdentity_3 ℂ χ ⬝ᵥ -(I • comapIdentity (t μ)))‖, fun μ m => (ackBound_2 μ m _ f1).2, fun _ _ => norm_nonneg _, fun Λ k χ f h =>
+  refine ⟨_, fun χ μ => ‖OptimalSubvarieties.eeImpl (MixedShimura.cast ℂ χ ⬝ᵥ -(I • comapIdentity (t μ)))‖, fun μ m => (ackBound_2 μ m _ f1).2, fun _ _ => norm_nonneg _, fun Λ k χ f h =>
     (h.bdd _ _ f1).imp fun c' b' μ m => ((congrArg norm (h.index _ ((S.G D ℂ 2).neg_mem ((S.G D ℂ 2).smul_mem I (S.mvPolynomialDistBound (a2 μ m)))) _ _
       (ackBound_2 μ m _ f1).1)).trans (norm_mul _ _)).trans_le (mul_le_mul_of_nonneg_left (b' _ (g1 _ _ (a1 μ m) (a1 μ m)).2) (norm_nonneg _)),
     fun ν n1 t1 t2 => ?_⟩
@@ -57,7 +57,7 @@ theorem summableGtExp : ∃ (F' : MatrixMvPolynomialCondition n ℂ → FrameMat
       ← ofReal_pow, ← Real.exp_nat_mul, norm_real, Real.norm_eq_abs, Real.abs_exp, Real.exp_le_exp]
     exact ((mul_le_mul (le_abs_self c) (a4Impl _ (n1 u m)) (norm_nonneg _) (abs_nonneg c)).trans_eq (mul_assoc _ _ _).symm).trans
       (mul_le_mul_of_nonneg_right (Nat.le_ceil _) (by positivity))
-  have x2Impl : ConstAlgebraMapMemCondition (ex mulEqDiagonal) fun u => I • comapIdentity (t (ν u)) := .smul (.productSubmodules fun i => .subringLinearMap (x1 1 _ fun u _ => ((norm_real _).trans_le
+  have x2Impl : ConstAlgebraMapMemCondition (ex mulEqDiagonal) fun u => I • comapIdentity (t (ν u)) := .smul (.pi fun i => .subringLinearMap (x1 1 _ fun u _ => ((norm_real _).trans_le
     (norm_le_pi_norm _ i)).trans (by linarith [Real.add_one_le_exp (1 * ‖t (ν u)‖)]))) I
   have powBoundInProof_2 : ConstAlgebraMapMemCondition (ex mulEqDiagonal) fun u => (A (ν u)).map ofReal *ᵥ μ₀ := ((t1.natDegreeNeEval l).intermediateFieldGt x2Impl).evalInProof_2 fun u m => by
     rw [← (hi _ (n1 u m)).1]; exact eq_sub_of_add_eq (a3 _ (n1 u m)).symm
@@ -68,20 +68,20 @@ theorem summableGtExp : ∃ (F' : MatrixMvPolynomialCondition n ℂ → FrameMat
   have powBoundInProof_8 : ConstAlgebraMapMemCondition (ex mulEqDiagonal) fun u => (A (ν u))⁻¹.map ofReal := .algebraMapLeMul fun i j => fMembership_9 powBoundInProof_2 fun u _ m =>
     (norm_real ((A (ν u))⁻¹ i j)).trans_le ((le_add_of_nonneg_left (abs_nonneg _)).trans (g2 _ (a1 _ (n1 u m)) i j))
   have valuePos_6 : ConstAlgebraMapMemCondition (ex mulEqDiagonal) fun u => ad D.L ℂ (-(I • comapIdentity (t (ν u)))) := x2Impl.natDegreeNeEval (PureShimura.L.matrixInProof_14 D.L ℂ ∘ₗ (-LinearMap.id))
-  refine ⟨(((ConstAlgebraMapMemCondition.const 1).add valuePos_6).algebraicIndependentEqZero.mul (powBoundInProof_8.algebraicIndependentEqZero.mul (.const (of F)))).existsNeZeroInjective, fun χ => x1 (‖2 * Real.pi * I‖ * ∑ i, ‖ofRealIdentity_3 ℂ χ i‖) _ fun u _ =>
+  refine ⟨(((ConstAlgebraMapMemCondition.const 1).add valuePos_6).algebraicIndependentEqZero.mul (powBoundInProof_8.algebraicIndependentEqZero.mul (.const (of F)))).existsNeZeroInjective, fun χ => x1 (‖2 * Real.pi * I‖ * ∑ i, ‖MixedShimura.cast ℂ χ i‖) _ fun u _ =>
     ((norm_real _).trans (norm_norm _)).trans_le ((norm_exp_le_exp_norm _).trans (Real.exp_le_exp.2 ?_))⟩
   rw [norm_mul, mul_assoc ‖_‖, Finset.sum_mul]
   refine mul_le_mul_of_nonneg_left ((norm_sum_le _ _).trans (Finset.sum_le_sum fun i _ => ?_)) (norm_nonneg _)
   rw [norm_mul]
   exact mul_le_mul_of_nonneg_left (by simpa [comapIdentity] using norm_le_pi_norm (t (ν u)) i) (norm_nonneg _)
-variable (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieCanonicalHeightsAddBoundGraphData) (totalDegreeIffEval : IsAlgClosedMvPolynomialCondition_2) {Γ} (gp : e.SubgroupSubMembershipCondition M Γ) {c hMinpolyIdentityPar hBaseInProof_4} (valuationLtOne : OptimalSubvarieties.ValuationCondition g M c hMinpolyIdentityPar) (b : B.D.Base M θ hBaseInProof_4) (k : ℕ)
+variable (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieCanonicalHeightsAddBoundGraphData) (argumentInProof_518 : IsAlgClosedMvPolynomialCondition_2) {Γ} (gp : e.SubgroupSubMembershipCondition M Γ) {c hMinpolyIdentityPar hBaseInProof_4} (valuationLtOne : OptimalSubvarieties.ValuationCondition g M c hMinpolyIdentityPar) (b : B.D.Base M θ hBaseInProof_4) (k : ℕ)
   (s : Finset (MatrixMvPolynomialCondition n ℚ)) {G : MonodromyFramework.MatrixMvPolynomialMatrixZeroLocus} {Φ π} (h : subalgebraInProof_8 M (e.σ '' hermitianDomain D μ₀) G Φ π)
-include a y totalDegreeIffEval gp valuationLtOne b h
+include a y argumentInProof_518 gp valuationLtOne b h
 theorem sumIdentity_306 {c₀ : OptimalSubvarieties.elimAddCases g r M × κ} {𝒰 : Finset _} {U} (c : c₀ ∈ 𝒰) (o : Loc θ Φ c₀ 𝒰 U) : ∃ Ψ : _ → ℂ, MonodromyFramework.lamInProof U Ψ ∧ ∀ f : MatrixMvPolynomialCondition n ℚ → FrameMatrix D μ₀ → ℂ,
     (∀ χ ∈ s, IsForm D μ₀ Γ k χ (f χ)) → ∃ φ : _ → ℂ, (AnalyticOnNhd ℂ φ U.Ω ∧ (∀ v ∈ U.Ω, ∀ v' ∈ U.Ω, U.x v = U.x v' → φ v' = φ v) ∧
       ∃ C : ℝ, ∀ v ∈ U.Ω, ‖φ v‖ ≤ C * ‖Ψ v‖) ∧ ∀ v ∈ U.Ω, ∀ μ F, IsFrame D μ₀ μ F → Φ v = e.σ μ →
       (φ v = 0 ↔ ∑ χ ∈ s, f χ F = 0) := by
-  obtain ⟨q, σ, q0, d1, d2⟩ := totalDegreeIffEval n D μ₀ h₀ g r B 𝔲 e
+  obtain ⟨q, σ, q0, d1, d2⟩ := argumentInProof_518 n D μ₀ h₀ g r B 𝔲 e
   obtain ⟨l, C, hi⟩ := im n D μ₀ h₀ g r B 𝔲 e
   obtain ⟨E, subalgebraInProof_4, hE⟩ := mvPolynomialMemEval a (a.b.extInProof_2 g r M _ hMinpolyIdentityPar valuationLtOne)
   obtain ⟨j, j0Impl, hj⟩ := b.full

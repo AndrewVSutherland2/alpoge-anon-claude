@@ -19,7 +19,7 @@ open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.matrixInProof_102.EnvRpowLeOneOfOneLeOfNonposTheory_2
+namespace ArtinLSeries.ProductFamilyEstimates.matrixInProof_102.EnvRpowLeOneOfOneLeOfNonposTheory_2
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations
 
 theorem distDistBound_3 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {P : Nat.Primes} {σ : Type} [Fintype σ] [DecidableEq σ] {n : ℕ}
@@ -42,7 +42,7 @@ theorem distDistBound_3 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {P : Nat.Pri
 theorem fullInProof_5 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {σ : Type} [Fintype σ] [DecidableEq σ] {q : σ → ℕ}
     [∀ α, NeZero (q α)] {τ' e e' : ℝ} {y : FamImpl w (∀ α, ZMod (q α))}
     {yp : ∀ P : Nat.Primes, (MixedSampleSpace → σ → ZMod ((P : ℕ) ^ sc.n)) → (w.core P).W'.M.F}
-    (h : FullImpl.ArithmeticSearchHeightsCondition sc τ' y yp e) (he : e ≤ e') : FullImpl.ArithmeticSearchHeightsCondition sc τ' y yp e' :=
+    (h : CoreApproximation.ArithmeticSearchHeightsCondition sc τ' y yp e) (he : e ≤ e') : CoreApproximation.ArithmeticSearchHeightsCondition sc τ' y yp e' :=
   fun X hX => ZeroFreeHalfPlane.TotalDegreeRegularCondition.EvalGtNcardCondition.mono _ (h X hX) he fun _ _ hP E hE hτ => (hP E hE hτ).trans he
 
 theorem actInProof_28 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Γ Δ : Type} [Fintype Γ] [Fintype Δ] {act : Γ → Δ → Γ}
@@ -52,10 +52,10 @@ theorem actInProof_28 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Γ Δ : Type}
   have := h.2 A X modInProof
   rwa [e] at this
 
-end ArtinLSeries.CutOutInWeightImpl.matrixInProof_102.EnvRpowLeOneOfOneLeOfNonposTheory_2
+end ArtinLSeries.ProductFamilyEstimates.matrixInProof_102.EnvRpowLeOneOfOneLeOfNonposTheory_2
 
-namespace ArtinLSeries.CutOutInWeightImpl.matrixInProof_102
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.CutOutInWeightImpl ArtinLSeries.ShiftedCoefficientFamilies.MeasureTheoryBigOperatorsTheory_2
+namespace ArtinLSeries.ProductFamilyEstimates.matrixInProof_102
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.ProductFamilyEstimates ArtinLSeries.ShiftedCoefficientFamilies.MeasureTheoryBigOperatorsTheory_2
 
 theorem distLeE : ∃ c : ℕ, ∃ C : ℝ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {h η β : ℝ} {r : ℕ} {Φ : Type} [Fintype Φ]
     [DecidableEq Φ] {k₀ : ℤ} {Θ z lo U envInProof US zc : ℝ} {FixMemMvPolynomialSymplecticGroup Q Q₂ : ℕ} [NeZero FixMemMvPolynomialSymplecticGroup] [NeZero Q] [NeZero Q₂],
@@ -64,9 +64,9 @@ theorem distLeE : ∃ c : ℕ, ∃ C : ℝ, ∀ {w : ZeroFreeHalfPlane.PairMemDo
     10 * sc.Y ^ sc.n * sc.T ^ 2 ≤ sc.τ * Q₂ →
     ∀ (labOfApply : ∀ x : SubringOrderExponentTestData Φ β r, w.AtTopMeasureCondition sc FixMemMvPolynomialSymplecticGroup (dotProductInProof h η β r k₀ (x.1.2 : ℕ) (x.2 : ℕ)))
       (J₂ : ∀ x : SubringOrderExponentTestData Φ β r, w.AtTopMeasureCondition sc Q₂ ((matrixInProof_145 (β := β) h η k₀ x).of_applyInProof h η)) (α : Φ × Fin (r + 1)),
-      Le zMod_2 (detEqFromCols h η β r k₀ Q labOfApply α) (FamImpl.productSubmodules fun b : Unit × Fin (artinLSeriesCutOutInWeight β r + 1) => (J₂ (α, b.2)).toNeZeroSubmoduleZModDigitsData.toFamImpl)
-        (C * ResidueFamilyEstimates.oneInProof sc 6 + C * η * Real.sqrt (r * Θ * (artinLSeriesCutOutInWeight β r + 1))) := by
-  obtain ⟨cS, hS⟩ := ArtinLSeries.CutOutInWeightImpl.HPosRpowNegOneTheory.topBound_3
+      Le zMod_2 (detEqFromCols h η β r k₀ Q labOfApply α) (FamImpl.pi fun b : Unit × Fin (stepCount β r + 1) => (J₂ (α, b.2)).toNeZeroSubmoduleZModDigitsData.toFamImpl)
+        (C * ResidueFamilyEstimates.oneInProof sc 6 + C * η * Real.sqrt (r * Θ * (stepCount β r + 1))) := by
+  obtain ⟨cS, hS⟩ := ArtinLSeries.ProductFamilyEstimates.HPosRpowNegOneTheory.topBound_3
   obtain ⟨cF, hF⟩ := coreMembership
   obtain ⟨gam_2, hadmImpl⟩ := IndicatorLeSelfPunitProdTheory.zModGeRangeIdentity
   obtain ⟨cBImpl, hB⟩ := logConditionGtCore
@@ -94,17 +94,17 @@ theorem distLeE : ∃ c : ℕ, ∃ C : ℝ, ∀ {w : ZeroFreeHalfPlane.PairMemDo
     exact Real.rpow_le_rpow_of_exponent_le coefficientNormInProof (by norm_num)
   have hAevalGtElim : (0 : ℝ) < Q := Nat.cast_pos.mpr (NeZero.pos Q)
   have hCastPosIdentity_3 : (0 : ℝ) < Q₂ := Nat.cast_pos.mpr (NeZero.pos Q₂)
-  have hr1 : (1 : ℝ) ≤ (artinLSeriesCutOutInWeight β r : ℝ) + 1 := by linarith [Nat.cast_nonneg (α := ℝ) (artinLSeriesCutOutInWeight β r)]
+  have hr1 : (1 : ℝ) ≤ (stepCount β r : ℝ) + 1 := by linarith [Nat.cast_nonneg (α := ℝ) (stepCount β r)]
   have hLeTransIdentity_37 : (Q : ℝ) ≤ FixMemMvPolynomialSymplecticGroup := by
     refine le_trans ?_ hOneLeMul_3
-    have h4 : (1 : ℝ) ≤ 4 ^ artinLSeriesCutOutInWeight β r := one_le_pow₀ (by norm_num)
+    have h4 : (1 : ℝ) ≤ 4 ^ stepCount β r := one_le_pow₀ (by norm_num)
     have hExpBound_10 : (1 : ℝ) ≤ sc.T ^ 10 := one_le_pow₀ coefficientNormInProof
-    have h1 : (1 : ℝ) ≤ 4 ^ artinLSeriesCutOutInWeight β r * ((artinLSeriesCutOutInWeight β r : ℝ) + 1) * sc.T ^ 10 := by
+    have h1 : (1 : ℝ) ≤ 4 ^ stepCount β r * ((stepCount β r : ℝ) + 1) * sc.T ^ 10 := by
       have := mul_le_mul h4 hr1 zero_le_one (by linarith)
       have := mul_le_mul this hExpBound_10 zero_le_one (by linarith)
       linarith
     calc (Q : ℝ) = 1 * Q := (one_mul _).symm
-      _ ≤ 4 ^ artinLSeriesCutOutInWeight β r * ((artinLSeriesCutOutInWeight β r : ℝ) + 1) * sc.T ^ 10 * Q := mul_le_mul_of_nonneg_right h1 hAevalGtElim.le
+      _ ≤ 4 ^ stepCount β r * ((stepCount β r : ℝ) + 1) * sc.T ^ 10 * Q := mul_le_mul_of_nonneg_right h1 hAevalGtElim.le
   have hLogEqLogNonneg_57 : 0 ≤ Real.log FixMemMvPolynomialSymplecticGroup := Real.log_nonneg (by exact_mod_cast Nat.one_le_iff_ne_zero.mpr (NeZero.ne FixMemMvPolynomialSymplecticGroup))
   have hLogLePow_12 : Real.log Q ≤ sc.T ^ (1 / 1000 : ℝ) := by
     have := Real.log_le_log hAevalGtElim hLeTransIdentity_37
@@ -119,16 +119,16 @@ theorem distLeE : ∃ c : ℕ, ∃ C : ℝ, ∀ {w : ZeroFreeHalfPlane.PairMemDo
     · exact le_trans (mul_le_mul_of_nonneg_left hTT (mul_nonneg (by norm_num) hy)) hY
     · have h0 : 10 * sc.Y ^ sc.n * sc.T ≤ 0 := mul_nonpos_of_nonpos_of_nonneg (by linarith) hT0Impl.le
       exact h0.trans (mul_pos sc.valuePos_2 hCastPosIdentity_3).le
-  have hnm : (Fintype.card (Unit × Fin (artinLSeriesCutOutInWeight β r + 1)) : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ) := by
+  have hnm : (Fintype.card (Unit × Fin (stepCount β r + 1)) : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ) := by
     have hr : (1 : ℝ) ≤ r := by exact_mod_cast hN.hOneLeR
     have := hcTImpl
-    have hi : (0 : ℝ) ≤ (((artinLSeriesCutOutInWeight_2 β r : ℝ≥0)⁻¹ : ℝ≥0) : ℝ) := NNReal.coe_nonneg _
+    have hi : (0 : ℝ) ≤ (((interpDenominator β r : ℝ≥0)⁻¹ : ℝ≥0) : ℝ) := NNReal.coe_nonneg _
     have hAddNeZero : ((2 * r : ℝ≥0) : ℝ) = 2 * (r : ℝ) := by push_cast; ring
     rw [hAddNeZero] at this
     simp only [Fintype.card_prod, Fintype.card_unit, Fintype.card_fin, one_mul, Nat.cast_add, Nat.cast_one]
     linarith
   obtain ⟨hyS, hyR⟩ := fullGtCore hscImpl Q₂ 1 (by rw [NNReal.coe_one]; exact hPowEqPowLePowRight_4)
-    (a' := fun b : Unit × Fin (artinLSeriesCutOutInWeight β r + 1) => (matrixInProof_145 (β := β) h η k₀ (α, b.2)).of_applyInProof h η)
+    (a' := fun b : Unit × Fin (stepCount β r + 1) => (matrixInProof_145 (β := β) h η k₀ (α, b.2)).of_applyInProof h η)
     (fun b => (J₂ (α, b.2)).of_applyInProof) (fun b => (J₂ (α, b.2)).le_one) (fun b => J₂ (α, b.2)) hnm hPowEqBy_797
     (fun _ => hLogIdentity_22)
   have hε : 11 * ResidueFamilyEstimates.oneInProof sc 6 ≤ 1 / 10 := by linarith
@@ -138,11 +138,11 @@ theorem distLeE : ∃ c : ℕ, ∃ C : ℝ, ∀ {w : ZeroFreeHalfPlane.PairMemDo
   have hHySIdentity := EnvRpowLeOneOfOneLeOfNonposTheory_2.fullInProof_5 hyS (show ResidueFamilyEstimates.oneInProof sc 6 ≤ 11 * ResidueFamilyEstimates.oneInProof sc 6 by linarith)
   have hτ : 0 < sc.τ / sc.T := div_pos sc.valuePos_2 hT0Impl
   have tendstoAtTop_25 : sc.τ / sc.T ≤ sc.τ := div_le_self sc.valuePos_2.le coefficientNormInProof
-  have hq : ∀ _ : Unit × Fin (artinLSeriesCutOutInWeight β r + 1), 10 * sc.Y ^ sc.n ≤ sc.τ / sc.T * Q₂ := fun _ => by
+  have hq : ∀ _ : Unit × Fin (stepCount β r + 1), 10 * sc.Y ^ sc.n ≤ sc.τ / sc.T * Q₂ := fun _ => by
     rw [div_mul_eq_mul_div, le_div_iff₀ hT0Impl]
     exact hPowEqBy_797
   have hh1Impl : (1 : ℝ) ≤ h := le_trans (one_le_pow₀ coefficientNormInProof) hR.env.maxBound
-  have hQ' : ∀ _ : Unit × Fin (artinLSeriesCutOutInWeight β r + 1), (Q₂ : ℝ) ≤ sc.τ / sc.T * Q := fun _ => by
+  have hQ' : ∀ _ : Unit × Fin (stepCount β r + 1), (Q₂ : ℝ) ≤ sc.τ / sc.T * Q := fun _ => by
     rw [div_mul_eq_mul_div, le_div_iff₀ hT0Impl]
     have listHeightLog : 0 < h := by linarith
     have hAlgebraMapIdentity_16 : h⁻¹ * Q ≤ sc.τ * Q := mul_le_mul_of_nonneg_right hR.env.hLe_13 hAevalGtElim.le
@@ -154,26 +154,26 @@ theorem distLeE : ∃ c : ℕ, ∃ C : ℝ, ∀ {w : ZeroFreeHalfPlane.PairMemDo
   have hG1Impl : (1 : ℝ) ≤ sc.G := coefficientNormInProof.trans sc.maxBound
   have hΛ : sc.G ^ 1000 ≤ sc.ω.Λ :=
     le_trans (pow_le_pow_right₀ hG1Impl (le_max_left 1000 _)) hR.env.hPowBound_16
-  have eqvInProof_54 : ∀ P : Nat.Primes, Eqv fun E : MixedSampleSpace → Unit × Fin (artinLSeriesCutOutInWeight β r + 1) → ZMod ((P : ℕ) ^ sc.n) =>
+  have eqvInProof_54 : ∀ P : Nat.Primes, Eqv fun E : MixedSampleSpace → Unit × Fin (stepCount β r + 1) → ZMod ((P : ℕ) ^ sc.n) =>
       coreInProof_34 h η β r k₀ w sc.n (α.2 : ℕ) P E := fun P =>
     HantiConstSmulTheory.zModGtUniv (w := w) P sc.n onePointZMod_3 (fun v => some (onePointZMod_3 v)) (rangeIdentity_4 h β r)
-      (fun _ => (artinLSeriesCutOutInWeight_2 β r : ℝ≥0)⁻¹) (fun _ => (2 * r : ℝ≥0)) (fun _ b => dotProductInProof h η β r k₀ (α.2 : ℕ) (b.2 : ℕ))
+      (fun _ => (interpDenominator β r : ℝ≥0)⁻¹) (fun _ => (2 * r : ℝ≥0)) (fun _ b => dotProductInProof h η β r k₀ (α.2 : ℕ) (b.2 : ℕ))
       (fun _ b => (labOfApply (α, b.2)).of_applyInProof) _ (0, 1)
   have isAlgebraicInProof_148 := fun P : Nat.Primes => HantiConstSmulTheory.zModGtCore_2 (w := w) P sc.n
-    (fun b : Unit × Fin (artinLSeriesCutOutInWeight β r + 1) => (matrixInProof_145 (β := β) h η k₀ (α, b.2)).of_applyInProof h η)
+    (fun b : Unit × Fin (stepCount β r + 1) => (matrixInProof_145 (β := β) h η k₀ (α, b.2)).of_applyInProof h η)
     (fun b => (J₂ (α, b.2)).of_applyInProof) 1 (some 0)
-  have hD : sc.ω.EvalGtNcardCondition (1 / 4) fun P => DistSubmoduleCondition (ResidueFamilyEstimates.oneInProof sc 1 + 2 * (10 * η * Real.sqrt (r * Θ * (artinLSeriesCutOutInWeight β r + 1))))
-      (fun E : MixedSampleSpace → Unit × Fin (artinLSeriesCutOutInWeight β r + 1) → ZMod ((P : ℕ) ^ sc.n) => coreInProof_34 h η β r k₀ w sc.n (α.2 : ℕ) P E)
+  have hD : sc.ω.EvalGtNcardCondition (1 / 4) fun P => DistSubmoduleCondition (ResidueFamilyEstimates.oneInProof sc 1 + 2 * (10 * η * Real.sqrt (r * Θ * (stepCount β r + 1))))
+      (fun E : MixedSampleSpace → Unit × Fin (stepCount β r + 1) → ZMod ((P : ℕ) ^ sc.n) => coreInProof_34 h η β r k₀ w sc.n (α.2 : ℕ) P E)
       (fun E => (1 : ℝ≥0) • ShiftedCoefficientFamilies.coreInProof_5 (w := w) P sc.n
         (fun φ l => (matrixInProof_145 (β := β) h η k₀ (α, l)).of_applyInProof h η) E (some 0)) := by
     refine ZeroFreeHalfPlane.TotalDegreeRegularCondition.EvalGtNcardCondition.mono _ (ZeroFreeHalfPlane.TotalDegreeRegularCondition.arithmeticInProof_4 _ fun P hP => ?_) (by norm_num) fun _ _ hQ => hQ
     refine EnvRpowLeOneOfOneLeOfNonposTheory_2.distDistBound_3 (hF hN injectiveAlgebraMap_26 P hP (α.2 : ℕ)).1 fun E hE => ?_
     rw [one_smul]
     exact hadmImpl hN hRT P hP (α.2 : ℕ) E hE
-  have hLe := FullImpl.zMod_166 hscImpl hτ tendstoAtTop_25 hnm hq (fun _ => hLogIdentity_22) hQ' (fun _ => hLogLePow_12) hΛ hε hONonneg_2 hPrimrecSuccIdentity
+  have hLe := CoreApproximation.zMod_166 hscImpl hτ tendstoAtTop_25 hnm hq (fun _ => hLogIdentity_22) hQ' (fun _ => hLogLePow_12) hΛ hε hONonneg_2 hPrimrecSuccIdentity
     rationalPoint_11 hRationalPointIdentity eqvInProof_54 isAlgebraicInProof_148 hIntermediateFieldIdentity_5 hHySIdentity hD
   refine FamilyOperations.actInProof (EnvRpowLeOneOfOneLeOfNonposTheory_2.actInProof_28 hLe) ?_
-  have hS0 : 0 ≤ η * Real.sqrt (r * Θ * (artinLSeriesCutOutInWeight β r + 1)) := mul_nonneg hN.hValuePos_2.le (Real.sqrt_nonneg _)
+  have hS0 : 0 ≤ η * Real.sqrt (r * Θ * (stepCount β r + 1)) := mul_nonneg hN.hValuePos_2.le (Real.sqrt_nonneg _)
   linarith
 
-end ArtinLSeries.CutOutInWeightImpl.matrixInProof_102
+end ArtinLSeries.ProductFamilyEstimates.matrixInProof_102

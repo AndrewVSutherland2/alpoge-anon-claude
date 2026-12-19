@@ -292,8 +292,8 @@ open MvPolynomialCharZeroCondition_2 in
 theorem hnormHcard : MonotoneConditionCondition_11 := by
   intro a G hG hnorm γ σ _ _ _ s r g 𝒮 ρ c t ϑ H K _ _ T Θ hcard hsize hH hc hreg hT oneLeExpExp hminImpl E _ _ z t₀ germInProof_16 h hz
     hspecInProof_2 hSubmoduleEqTop
-  set countableAlgebraicNumbers : γ ⊕ (Fin (card σ) × γ) → ℚ := Sum.elim c fun p => (z p.1 p.2 : ℚ) with hBoundedDegreeIdentity_3
-  have hmapImpl : ∀ (F : Type) [Field F] [CharZero F], algebraMap ℚ F ∘ countableAlgebraicNumbers =
+  set argumentInProof_456 : γ ⊕ (Fin (card σ) × γ) → ℚ := Sum.elim c fun p => (z p.1 p.2 : ℚ) with hBoundedDegreeIdentity_3
+  have hmapImpl : ∀ (F : Type) [Field F] [CharZero F], algebraMap ℚ F ∘ argumentInProof_456 =
       Sum.elim (algebraMap ℚ F ∘ c) fun p : Fin (card σ) × γ => (z p.1 p.2 : F) := by
     intro F _ _
     rw [hBoundedDegreeIdentity_3, Sum.comp_elim]
@@ -301,20 +301,20 @@ theorem hnormHcard : MonotoneConditionCondition_11 := by
     funext p
     simp
   obtain ⟨J, hJImpl⟩ := (submoduleMembership_25 𝒮 hspecInProof_2 _).1 hSubmoduleEqTop
-  have hE : evalDerivation (algebraMap ℚ E ∘ countableAlgebraicNumbers) t₀ germInProof_16 (polynomialMvPolynomial_23 𝒮 J) ≠ 0 := by
+  have hE : evalDerivation (algebraMap ℚ E ∘ argumentInProof_456) t₀ germInProof_16 (polynomialMvPolynomial_23 𝒮 J) ≠ 0 := by
     rw [hmapImpl E]
     exact (elimEqSubmatrix 𝒮 _ (fun b k => (z b k : E)) t₀ germInProof_16 J).trans_ne hJImpl
   set W' := 𝒮.W.map (rename (Sum.map Sum.inl id : γ ⊕ Fin s → (γ ⊕ (Fin (card σ) × γ)) ⊕ Fin s)).toRingHom
-  have hAlgebraMapNeNeEq : evalDerivation (algebraMap ℚ K ∘ countableAlgebraicNumbers) T Θ W' = 0 := by
+  have hAlgebraMapNeNeEq : evalDerivation (algebraMap ℚ K ∘ argumentInProof_456) T Θ W' = 0 := by
     rw [hmapImpl K, elimIdentity_42]
     exact oneLeExpExp
-  have hMinpolyIdentity_12 : MvPolynomialPolynomialRootClsData.DegreeEvalDerivationCondition (algebraMap ℚ K ∘ countableAlgebraicNumbers) T Θ W' := by
+  have hMinpolyIdentity_12 : MvPolynomialPolynomialRootClsData.DegreeEvalDerivationCondition (algebraMap ℚ K ∘ argumentInProof_456) T Θ W' := by
     rw [hmapImpl K]
     exact elimGtRename z 𝒮.monic hminImpl
-  have withTopInProof_5 : evalDerivation (algebraMap ℚ E ∘ countableAlgebraicNumbers) t₀ germInProof_16 W' = 0 := by
+  have withTopInProof_5 : evalDerivation (algebraMap ℚ E ∘ argumentInProof_456) t₀ germInProof_16 W' = 0 := by
     rw [hmapImpl E, elimIdentity_42]
     exact hspecInProof_2.1
-  have hK := algebraMapNeZero_14 countableAlgebraicNumbers (polynomialMvPolynomial_23 𝒮 J) (𝒮.monic.map _) hT hAlgebraMapNeNeEq hMinpolyIdentity_12 withTopInProof_5 hE
+  have hK := algebraMapNeZero_14 argumentInProof_456 (polynomialMvPolynomial_23 𝒮 J) (𝒮.monic.map _) hT hAlgebraMapNeNeEq hMinpolyIdentity_12 withTopInProof_5 hE
   have hcastInProof := addBound_68 (g := g) (show card σ ≤ a by omega)
   have hFInProof := hG.2 g
   have hγ := hsize.1
@@ -325,14 +325,14 @@ theorem hnormHcard : MonotoneConditionCondition_11 := by
   have hsizeInProof_2 : NatDegreeBoundedDegreeCondition (G g) W' := boundedDegree_7 (by nlinarith) (renameToRingHom_2 _ hsize.2.1)
   have hfb : NatDegreeBoundedDegreeCondition (G g) (polynomialMvPolynomial_23 𝒮 J) := boundedDegree_7 (by omega) (cardInProof_64 𝒮 hsize J)
   have hHImpl : 1 ≤ H + |h| := by linarith [abs_nonneg h]
-  have hc' : ∀ k, ht (countableAlgebraicNumbers k) ≤ H + |h| := by
+  have hc' : ∀ k, ht (argumentInProof_456 k) ≤ H + |h| := by
     rintro (k | p)
     · exact (hc k).trans (by linarith [abs_nonneg h])
     · exact (hz p.1 p.2).trans (by linarith [le_abs_self h])
-  have hWLePow : evalDerivation countableAlgebraicNumbers t ϑ W' = 0 := by
+  have hWLePow : evalDerivation argumentInProof_456 t ϑ W' = 0 := by
     rw [hBoundedDegreeIdentity_3, elimIdentity_42]
     exact hreg.1
-  rcases hnorm _ s (G g) W' (polynomialMvPolynomial_23 𝒮 J) countableAlgebraicNumbers (H + |h|) K T Θ t ϑ hCardEqBy_29 (𝒮.monic.map _) hsizeInProof_2 hfb hHImpl hc' hT hAlgebraMapNeNeEq
+  rcases hnorm _ s (G g) W' (polynomialMvPolynomial_23 𝒮 J) argumentInProof_456 (H + |h|) K T Θ t ϑ hCardEqBy_29 (𝒮.monic.map _) hsizeInProof_2 hfb hHImpl hc' hT hAlgebraMapNeNeEq
     hMinpolyIdentity_12 hK hWLePow with hrel | hNeInProof
   · left
     obtain ⟨P, hP, hdegImpl, hcoefImpl, logHeightLeFinrank⟩ := hrel

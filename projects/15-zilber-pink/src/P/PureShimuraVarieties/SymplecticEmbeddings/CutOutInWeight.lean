@@ -7,7 +7,7 @@ import P.PureShimuraVarieties.AdelicGaloisAction.CoePadicInt
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl.Ab
+namespace PureShimura.MatrixLieAlgebras.Ab
 open Matrix PureShimura.L PureShimura.SymplecticEmbeddings
 open SiegelModularVarieties (matrixSymplecticGroup toR derivationInProof ofRealIdentity)
 open E (snocLast)
@@ -52,7 +52,7 @@ lemma addIdentity_244 (r : Real D U ρ y τ) {x} (m : x ∈ submoduleInProof_2 U
   obtain rfl : s = matrixInProof_30 ρ ℝ := LinearMap.ext fun x => (submoduleIff (W := LinearMap.eqLocus s (matrixInProof_30 ρ ℝ))).2
     (fun u _ => (s1 u).trans (matrixEqCast_3 ρ u).symm) yMemSubmodule
   exact s2 x m
-lemma valuationPrimes_2 (l1 : SiegelModularVarieties.coefficientNormImpl) (r : Real D U ρ y τ) : SiegelModularVarieties.valuationPrimes (integrableGtNorm r) τ := by
+lemma valuationPrimes_2 (l1 : SiegelModularVarieties.ComplexStructureFacts) (r : Real D U ρ y τ) : SiegelModularVarieties.valuationPrimes (integrableGtNorm r) τ := by
   have finrankEqProd := wMembership r.1.1.2.2
   refine ⟨⟨r.2.1, ?_, ?_⟩, fun W h => ?_⟩
   · rintro _ ⟨a, p, rfl⟩
@@ -145,10 +145,10 @@ lemma wMembership_6 {U : CoeffConstantZeroCondition n} {W : Submodule ℂ (Matri
 
 def matrixInProof_61 (k : snocLast) : Subgroup valuationSubringArithmeticAction := ⟨⟨⟨{σ | ∀ a ∈ k, σ a = a}, fun {σ _} p q a m => (congrArg σ (q a m)).trans (p a m)⟩,
   fun _ _ => rfl⟩, fun {σ} p a m => σ.symm_apply_eq.2 (p a m).symm⟩
-def CutOutInWeightImpl {k : snocLast} (H : Subgroup (matrixInProof_61 k)) (k' : snocLast) : Prop := FiniteDimensional ℚ k' ∧ ∀ σ : matrixInProof_61 k, σ.1 ∈ matrixInProof_61 k' → σ ∈ H
+def FixingSubgroupLe {k : snocLast} (H : Subgroup (matrixInProof_61 k)) (k' : snocLast) : Prop := FiniteDimensional ℚ k' ∧ ∀ σ : matrixInProof_61 k, σ.1 ∈ matrixInProof_61 k' → σ ∈ H
 open Polynomial in
-lemma kLeCutOutInWeight (f1 : ThetaFunctions.hcoordEach) {k k₁ : snocLast} [FiniteDimensional ℚ k] {H : Subgroup (matrixInProof_61 k)} (h0 : H.index ≠ 0) (c : CutOutInWeightImpl H k₁) :
-    ∃ k', k ≤ k' ∧ CutOutInWeightImpl H k' ∧ Module.finrank ℚ k' ≤ Module.finrank ℚ k * H.index := by
+lemma kLeCutOutInWeight (f1 : ThetaFunctions.hcoordEach) {k k₁ : snocLast} [FiniteDimensional ℚ k] {H : Subgroup (matrixInProof_61 k)} (h0 : H.index ≠ 0) (c : FixingSubgroupLe H k₁) :
+    ∃ k', k ≤ k' ∧ FixingSubgroupLe H k' ∧ Module.finrank ℚ k' ≤ Module.finrank ℚ k * H.index := by
   classical
   have := c.1
   obtain ⟨a, ha⟩ := Field.exists_primitive_element ℚ k₁
@@ -186,7 +186,7 @@ lemma kLeCutOutInWeight (f1 : ThetaFunctions.hcoordEach) {k k₁ : snocLast} [Fi
 
 section
 open SiegelModularVarieties SiegelModularVarieties.MumfordTateBounds
-variable (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) {σ : valuationSubringArithmeticAction} {v w : ℕ → matrixSymplecticGroup g ℤ}
+variable (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) {σ : valuationSubringArithmeticAction} {v w : ℕ → matrixSymplecticGroup g ℤ}
 include l1 l2Impl
 lemma oneMemInjectiveEq (m : SrcTgtCoreConditionToRData σ τ τ v) (m' : SrcTgtCoreConditionToRData σ τ τ w) (c : CoreCondition 3 (v 3) 1) (c' : CoreCondition 3 (w 3) 1) {N : ℕ} (inlInr_2 : 0 < N) :
     fractionRingAlgebraMap N (w N) = fractionRingAlgebraMap N (v N) := by
@@ -238,4 +238,4 @@ lemma finiteDimensionalMemMatrix (base : SiegelModularVarieties.SubringBaseCondi
   exact ⟨x.1, k _ ((dvd_mul_right _ _).trans d), k _ ((dvd_mul_left _ _).trans d)⟩
 end
 
-end PureShimura.BinaryPolynomialImpl.Ab
+end PureShimura.MatrixLieAlgebras.Ab

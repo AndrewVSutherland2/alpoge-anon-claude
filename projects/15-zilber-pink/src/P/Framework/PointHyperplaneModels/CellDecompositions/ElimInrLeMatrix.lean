@@ -27,12 +27,12 @@ theorem matrixBound_54 (hM : M.mass = 1) {ι : Type} [Fintype ι] (𝒢 : ι →
   set X := 𝒢 i₀
   have hc : ∀ i, Compatible X (𝒢 i) := h i₀
   have hβ : L2Filtration.IsOpposite (X.h 1) (X.f 1) := (eqOrNeElim X 1).symm
-  obtain ⟨η, hη, finrankBound_7⟩ := existsSubalgebraEndSubmoduleSystem hM hc h hε Finset.univ hε
+  obtain ⟨η, hη, finrankBound_7⟩ := exists_laxHom_forall_mem_le hM hc h hε Finset.univ hε
   obtain ⟨j₁, hFibre, hIntegrableOnGtRel_2⟩ := icoEqTop hM X hη
   obtain ⟨j₂, hSubringMembershipIdentity_4, hIntegrableOnGtRel⟩ := icoEqTop hM X.evalIdentity_3 hε
   obtain ⟨B, hB, hBBound_6⟩ : ∃ B > 0, radius X.evalIdentity_3.onePointInfty_3 + ε + (p + 1) / 2 * radius (X.evalIdentity_3.f 0) ≤ B :=
     ⟨max 1 _, lt_max_of_lt_left one_pos, le_max_right _ _⟩
-  obtain ⟨ϱ, hLamBound_3, j, hj, j', hj', θ', hIcoMembership, isOpenMemTarget⟩ := icoGe_2 hM (onePoint_7 p K) (onePoint_6 p X.pointFiltration) (topEqOrNe X)
+  obtain ⟨ϱ, hLamBound_3, j, hj, j', hj', θ', hIcoMembership, argumentInProof_479⟩ := icoGe_2 hM (onePoint_7 p K) (onePoint_6 p X.pointFiltration) (topEqOrNe X)
     hβ (memMapZModMem fun s => by rw [leftInverseInvFunInjective]; exact (X.topConstSmul.setoidInProof_5 s).1)
     (div_pos hε hB) (max j₁ j₂) (max hFibre hSubringMembershipIdentity_4)
   obtain ⟨Φ₀, pointIsOfFinAddOrder, elimPos_10, -, hLeOfMaxLeLeftHj⟩ := hIntegrableOnGtRel_2 j' (le_of_max_le_left hj') ϱ (le_of_max_le_left hLamBound_3) 0
@@ -47,7 +47,7 @@ theorem matrixBound_54 (hM : M.mass = 1) {ι : Type} [Fintype ι] (𝒢 : ι →
     · linarith [cut.distLeMul_8 fun k => eqOrNeInl (h i k) 2, valueNonpos_4 elimPos_10 (hc i)]
   have hd : dist ((supportMonomial_3 p X.antipodal j' 0 ϱ).valueNonnegPolynomialLe.mapFiltration (a.smul (subgroupZMod_5 p 0 1) Ψ.sig)) Φ₀.sig ≤ ε / B := by
     rw [dist_comm, ZModTailDistSigData.sig, ZModTailDistSigData.H₀, pointIsOfFinAddOrder, topEqSetoid hM X, ZModTailDistSigData.sig, ZModTailDistSigData.H₀, hΨ, subgroupZModEqSetoid hM X hβ]
-    exact isOpenMemTarget
+    exact argumentInProof_479
   set c := supportMonomial_3 p X.antipodal j' 0 ϱ
   set u := a.smul (subgroupZMod_5 p 0 1) Ψ.fromBlocksIdentity
   set w := a.smul (subgroupZMod_5 p 0 1) Ψ.sig

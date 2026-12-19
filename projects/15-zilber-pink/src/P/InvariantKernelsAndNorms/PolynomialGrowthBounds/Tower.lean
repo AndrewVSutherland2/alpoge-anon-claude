@@ -4,7 +4,7 @@ import P.InvariantKernelsAndNorms.PolynomialGrowthBounds.CutOutInWeightMatrixCon
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.FixedLocusForms.hMap_24
-open Matrix SubmoduleSystem ModCastBetaReduceTheory
+open Matrix TraceFormEmbeddings ModCastBetaReduceTheory
 open W (aevalIff_2 matrixInProof_6 subgroupInProof_4 subgroupRingAut DenMatrixCondition IsStarProjectionCondition PrimeMatrixCondition)
 open InvariantKernel (TrdegOverCondition submonoidInProof_4 KInProof isAlgebraicIff SubmoduleMvPolynomialCondition_2)
 variable {m X Y B : ℕ} {D D₀ : Dt} {ρ : Fin D.n → FlipCondition m ℚ} {ψ a : FlipCondition m ℚ} {z : FlipCondition m ℝ} {t : Fin 2 → FlipCondition D.n ℚ} {e : Fin 2 → FlipCondition m ℚ}
@@ -42,7 +42,7 @@ theorem existsSubmoduleAnalyticAt (withLpEqStar : SubsemiringDepCoprimeCondition
   exact ⟨fun l => isAlgebraicIff (δ l) * Classical.epsilon (P l), fun l h => ⟨submonoidInProof_12 withLpEqStar s (u l h) (k l h).1, v l h, fun γ m =>
     ⟨γ * δ l * (δ _)⁻¹, mul_mem (mul_mem m (u l h)) (inv_mem (u _ (matrixMulIdentity InvariantKernel.A.mvPolynomialIdentity_8 withLpEqStar s m h))), by
       simp only [p l γ m]; simp only [mulIdentity_7, mul_assoc, c]⟩⟩⟩
-theorem towerImpl (C : ℕ) : ∃ (u : ℕ → ℕ) (c : ℕ), C ≤ c ∧ Monotone u ∧ (∀ Y, C ≤ u Y ∧ Y + Y ≤ u Y ∧ Y * (Y * Y) * Y ≤ u Y ∧
+theorem exists_poly_bound_iterate_le (C : ℕ) : ∃ (u : ℕ → ℕ) (c : ℕ), C ≤ c ∧ Monotone u ∧ (∀ Y, C ≤ u Y ∧ Y + Y ≤ u Y ∧ Y * (Y * Y) * Y ≤ u Y ∧
     u (u (u (u Y))) ≤ (Y + 2) ^ c) ∧ ∀ {A Y c'}, A ≤ Y + Y → c' ≤ C → (A + 2) ^ c' ≤ u Y := by
   have p : ∀ {Y Y' a : ℕ}, Y' ≤ (Y + 2) ^ a → (Y' + Y' + 2) ^ (C + 4) ≤ (Y + 2) ^ ((a + 2) * (C + 4)) := fun {Y Y' a} h => by
     have : 0 < (Y + 2) ^ a := by positivity
@@ -67,14 +67,14 @@ theorem evalIdentity_61 (withLpEqStar : SubsemiringDepCoprimeCondition) (subIsSy
   choose dvdRflAlg mvPolynomialBound_2 using fun i j => mvPolynomialBound_2 _ _ _ _ _ _ _ _ _ i _ _ _ _ _ j _ _ _ _ existsMvPolynomialIdeal (h1 i) (h2 i) (h4 i j) (h5 i j) (h6Impl i j) (h7 i j) n
   obtain ⟨C, hC⟩ := Finite.exists_le fun x : Fin (m₀ * n + 1) × Fin 2 × Fin 2 =>
     c1 + c2 + c3Impl x.1 + ofNatCond x.1 + ofNatCond_2 x.1 + dvdRflAlg x.2.1 x.2.2 + (2 * (x.1 * (1 + x.1) + x.1) + 6) + 8 * x.1
-  obtain ⟨u, c, Cc, finsuppAntidiagIffDegree, u1, primrecGtUnpair⟩ := towerImpl C
+  obtain ⟨u, c, Cc, finsuppAntidiagIffDegree, u1, primrecGtUnpair⟩ := exists_poly_bound_iterate_le C
   refine ⟨c, q, η, hValuePos_3, fun D ι X t B s l toAffinePoint ex => ?_⟩
   obtain ⟨m, ρ, ψ, a, z, e, R, prodEqZero⟩ := normLeC D ι X t s l toAffinePoint ex
   replace hC := fun i j => hC (⟨m, Nat.lt_succ_of_le ((Nat.le_mul_of_pos_right m (Nat.pos_of_ne_zero fun z => existsMvPolynomialIdeal.cut.existsMvPolynomialIdeal.1.1
     (funext fun i => (i.cast z).elim0))).trans (prodEqZero.elim fun _ k => k.2.le.trans (Nat.mul_le_mul_left _ l)))⟩, i, j)
   have hc := hC 0 0
   simp only at hC hc
-  obtain ⟨-, -, fderivEqAdd, mapMapEvalEq⟩ := mapMapEvalEq D ι X t s l toAffinePoint ex
+  obtain ⟨-, -, argumentInProof_470, mapMapEvalEq⟩ := mapMapEvalEq D ι X t s l toAffinePoint ex
   have y1Impl := (u1 (X + B)).2.1
   have y2 := (u1 (u (X + B))).2.1
   have hRLeY := (u1 (u (u (X + B)))).2.1
@@ -86,7 +86,7 @@ theorem evalIdentity_61 (withLpEqStar : SubsemiringDepCoprimeCondition) (subIsSy
   replace toAffinePoint := impOfNatLe_3 toAffinePoint (show X ≤ u (X + B) by omega)
   have p := R.pair.1
   obtain ⟨-, -, hCut_2, hCut⟩ := mvPolynomialEqT m D _ _ _ _ _ _ _ _ _ l R
-  obtain ⟨w, w1Impl, mulEqPow_2⟩ := (mulEqPow_2 n m).choose_spec D _ _ _ _ _ _ _ _ _ l R fderivEqAdd
+  obtain ⟨w, w1Impl, mulEqPow_2⟩ := (mulEqPow_2 n m).choose_spec D _ _ _ _ _ _ _ _ _ l R argumentInProof_470
   obtain ⟨g', idealIdentity, σ, Z, z1Impl, uniformPoints_10⟩ := uniformPoints_10 m ψ a _ w p.cm.1 p.cm.2.1 p.cm.2.2.1 p.cm.2.2.2.1 R.den.2.1 R.den.2.2.1 R.den.2.2.2.1
     R.den.2.2.2.2.1 w1Impl ⟨_, psImpl R R.cut.2.1, (aMembership R R.cut.2.1).trans (mul_neg _ _)⟩
   obtain ⟨g, hg⟩ := evenRank (p.inv 0).2.2.2.1 p.cm.1 p.cm.2.1 (p.inv 0).2.2.2.2.1
@@ -106,7 +106,7 @@ theorem evalIdentity_61 (withLpEqStar : SubsemiringDepCoprimeCondition) (subIsSy
     exact ⟨e', S, S', b1Impl, b2Impl, b3Impl, V, F, submoduleMatrixNoethLe d (primrecGtUnpair (by omega) (by omega)), submoduleMatrixNoethLe d' (primrecGtUnpair (by omega) (by omega))⟩
   choose! e' S S' k1Impl k2Impl k3 V F k4 k5 using key
   refine ⟨g + g', by omega, α, fun i l k => polynomialMvPolynomial (S i l) (S' i l) (ρ k, 0), fun i l => aevalIdentity_46 ρ z (S i l) (S' i l) (σ i), fun l T x h k => ?_,
-    fun i l h => ⟨(hα i l h).1, (hα i l h).2.1, ?_, fun γ existsCastSubmatrix T y f k => ?_, fun H' φ ι' s' B' j l' b1Impl b2Impl b3Impl b4Impl pointSubmoduleLePow phiInProof => ?_⟩⟩
+    fun i l h => ⟨(hα i l h).1, (hα i l h).2.1, ?_, fun γ argumentInProof_466 T y f k => ?_, fun H' φ ι' s' B' j l' b1Impl b2Impl b3Impl b4Impl pointSubmoduleLePow phiInProof => ?_⟩⟩
   · have hx : ∀ i, x ∈ subgroupRingAut D (matrixInProof_6 (l i)) := fun i => ⟨k.1.1.1, k.2.1 i⟩
     have r := pairPos D ι _ t m ρ ψ a z e q toAffinePoint ex R prodEqZero B T (fun i => α i (l i)) l (fun i => e' i (l i)) x
       (fun i => ⟨(hα i _ (h i)).1, (hα i _ (h i)).2.1, k1Impl i _ (h i)⟩) k
@@ -127,9 +127,9 @@ theorem evalIdentity_61 (withLpEqStar : SubsemiringDepCoprimeCondition) (subIsSy
     have b := primrecGtUnpair (A := u (X + B)) (Y := u (u (X + B))) (c' := ofNatCond m) (by omega) (by omega)
     exact comapIffValuation R (V i l h) (F i l h) (z1Impl i).1 ⟨oneMemPow, powBoundInProof, submoduleMatrixNoethLe oneBound (by omega)⟩ (k4 i l h) (k5 i l h) (by omega) (z1Impl i).2.1
       (fun A v => ⟨((z1Impl i).2.2 A v).1.trans (by exact_mod_cast b), ((z1Impl i).2.2 A v).2⟩) (fin 0 (by omega))
-  · have h' := matrixMulIdentity InvariantKernel.A.mvPolynomialIdentity_8 withLpEqStar s existsCastSubmatrix h
-    obtain ⟨γ', m', v⟩ := (hα i l h).2.2 γ existsCastSubmatrix
-    obtain ⟨A, a1, a2, a3, a4Impl⟩ := hCut γ existsCastSubmatrix
+  · have h' := matrixMulIdentity InvariantKernel.A.mvPolynomialIdentity_8 withLpEqStar s argumentInProof_466 h
+    obtain ⟨γ', m', v⟩ := (hα i l h).2.2 γ argumentInProof_466
+    obtain ⟨A, a1, a2, a3, a4Impl⟩ := hCut γ argumentInProof_466
     have o := Bc.projectiveVarieties (hα i _ h').1.1
     have b := primrecGtUnpair (A := u (X + B)) (Y := u (X + B)) (c' := c3Impl m) (by omega) (by omega)
     have := k3 i _ h' γ' m' (by
@@ -137,7 +137,7 @@ theorem evalIdentity_61 (withLpEqStar : SubsemiringDepCoprimeCondition) (subIsSy
         ← mul_assoc (isAlgebraicIff γ'), ← v]
       simp only [mul_assoc, ← mul_assoc (isAlgebraicIff γ⁻¹), (invEqRightInvSubMembershipEq γ).2, one_mul])
     rw [← v, matrixIdentity_125] at this
-    have hy := arithmeticActionMemMatrix existsCastSubmatrix (show y ∈ subgroupRingAut D (matrixInProof_6 l) from ⟨k.1, f⟩)
+    have hy := arithmeticActionMemMatrix argumentInProof_466 (show y ∈ subgroupRingAut D (matrixInProof_6 l) from ⟨k.1, f⟩)
     rw [← aevalIffEqArithmeticAction] at hy ⊢
     exact gam R (V i l h) (F i l h) (z1Impl i).1 (V i _ h') (F i _ h') ⟨k.1, f⟩ hy (k4 i _ h') (k5 i l h) (submoduleMatrixNoethLe (k2Impl i l h) (by omega)) a1
       ((add_le_add_left a2 _).trans (by exact_mod_cast (by omega : (u (X + B) + 2) ^ c3Impl m + (g' + g') ≤ u (u (u (X + B)))))) a3

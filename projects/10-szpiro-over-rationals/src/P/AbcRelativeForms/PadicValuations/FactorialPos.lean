@@ -17,7 +17,7 @@ theorem maxLeLog_5 (differentiableOnIdentity : AbsoluteValue L ℝ) {y : L} (h1 
     (h : 1 / 2 ≤ differentiableOnIdentity (1 - y)) :
     maxInProof_10 (fun z => -Real.log (differentiableOnIdentity z)) y + Real.log (differentiableOnIdentity y) ≤ Real.log 2 := by
   have hb : 0 < differentiableOnIdentity (1 - y) := differentiableOnIdentity.pos (sub_ne_zero.mpr (Ne.symm h1))
-  have differentiableOnEqExp : -Real.log 2 ≤ Real.log (differentiableOnIdentity (1 - y)) := by
+  have argumentInProof_397 : -Real.log 2 ≤ Real.log (differentiableOnIdentity (1 - y)) := by
     rw [← Real.log_inv]
     exact Real.log_le_log (by norm_num) (by rw [inv_eq_one_div]; exact h)
   have h2 : 0 < Real.log 2 := Real.log_pos (by norm_num)

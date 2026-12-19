@@ -64,7 +64,7 @@ theorem maxIdentity_9 (hm : M.mass = 1) (y y' : M.F) (ϑ : ℝ) :
     jd (fun (_ : Unit) (_ : Bool) => 1) (fun b => if b then y' else y) (fun b => if b then ϑ else 0) =
       ∫ p, max p.1 (p.2 + ϑ) ∂ L2Filtration.jointRankMeasure y y' := by
   have hvImpl : GaussianRealCondition (fun (_ : Unit) (_ : Bool) => (1 : ℤ)) := fun _ => ⟨true, fun _ => rfl⟩
-  have submoduleSystemEqU : ∀ U : M.Sub Unit, SubmoduleSystem.Sub.columnImage (fun _ : Unit => ((1 : ℤ) : K)) U = U := fun U =>
+  have argumentInProof_191 : ∀ U : M.Sub Unit, SubmoduleSystem.Sub.columnImage (fun _ : Unit => ((1 : ℤ) : K)) U = U := fun U =>
     (congrArg U.map (by ext; simp)).trans (SubmoduleSystem.Sub.matrixEqS U)
   have measurableGtENNReal : Measurable fun p : ℝ × ℝ => max p.1 (p.2 + ϑ) := by fun_prop
   rw [stepIdentityEq_2 hm hvImpl, L2Filtration.firstMoment, L2Filtration.measureExtOfIciEq _ (μ := (L2Filtration.jointRankMeasure y y').map fun p => max p.1 (p.2 + ϑ)) fun b => ?_,
@@ -72,7 +72,7 @@ theorem maxIdentity_9 (hm : M.mass = 1) (y y' : M.F) (ϑ : ℝ) :
   have step : (subInProof_98 hvImpl (fun b => if b then y' else y) fun b => if b then ϑ else 0).step b =
       y'.step (b - ϑ) ⊔ y.step b := by
     refine (stepIdentity_14 hvImpl _ _ b).trans ?_
-    simp only [columnSpan, submoduleSystemEqU, iSup_bool_eq, ite_true, Bool.false_eq_true, ite_false, sub_zero]
+    simp only [columnSpan, argumentInProof_191, iSup_bool_eq, ite_true, Bool.false_eq_true, ite_false, sub_zero]
   have pre : (fun p : ℝ × ℝ => max p.1 (p.2 + ϑ)) ⁻¹' Set.Ici b =
       Set.Ici b ×ˢ Set.univ ∪ Set.univ ×ˢ Set.Ici (b - ϑ) := by
     ext p

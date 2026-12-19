@@ -24,7 +24,7 @@ theorem hyperbolicInProof : AddSubmonoidCoeffCondition → MatrixMvPolynomialCon
   obtain ⟨L₀, -, c₀⟩ := h 1 one_pos
   refine (alt L₀ G c₀).elim (fun ⟨hF, hG⟩ => ?_) id
   obtain ⟨δ, δ0, C, C0, st⟩ := morSubalgebraEndGt n d F d3 hF
-  have isOpenMemTarget : ∀ L G, MvPolynomialReflMoveIntegerCases d F L G → C * L < δ → ∃ g : GL (Fin n) ℂ, size (subst g.val G - F) ≤ C * L := fun L G c => by
+  have argumentInProof_479 : ∀ L G, MvPolynomialReflMoveIntegerCases d F L G → C * L < δ → ∃ g : GL (Fin n) ℂ, size (subst g.val G - F) ≤ C * L := fun L G c => by
     induction c with
     | refl => exact fun _ => ⟨1, by rw [one, sub_self]; simp [size]⟩
     | move L G g _ ih => exact fun l => (ih l).elim fun g' e => ⟨g⁻¹ * g', by rwa [mul, mul_inv_cancel_left]⟩
@@ -41,7 +41,7 @@ theorem hyperbolicInProof : AddSubmonoidCoeffCondition → MatrixMvPolynomialCon
     obtain ⟨L, l, c⟩ := h _ (div_pos m c1)
     have b : C * L < min δ (1 / ((k : ℝ) + 1)) := (mul_le_mul_of_nonneg_left l.le C0).trans_lt
       ((mul_lt_mul_of_pos_right (lt_add_one C) (div_pos m c1)).trans_eq (mul_div_cancel₀ _ c1.ne'))
-    exact (isOpenMemTarget L G c (b.trans_le (min_le_left _ _))).imp fun g e => e.trans (b.le.trans (min_le_right _ _))
+    exact (argumentInProof_479 L G c (b.trans_le (min_le_left _ _))).imp fun g e => e.trans (b.le.trans (min_le_right _ _))
   choose g hg using this
   obtain ⟨g₀, e⟩ := pr n d (fun _ => G) g G F d3 hG.2 hF.2 ⟨hG.1, .of_forall fun _ => hG.1, fun _ => tendsto_const_nhds⟩
     (((sz n d).2.2.1 ℕ atTop (fun k => subst (g k).val G) F hF.1 (.of_forall fun k => (isHomogeneousIdentity _ G hG).1)).2 (squeeze_zero

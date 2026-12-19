@@ -4,7 +4,7 @@ set_option autoImplicit false
 namespace ProjectiveVarieties.W
 open MvPolynomial SmoothHypersurfaces.EffectiveFormImpl
 
-theorem cutOutInWeight_5 : CramerGeneratesSolutionsGlobalData → PrimrecFactorialCondition → ModelCondition → IsDiscreteValuationRingSubmodule → CutOutInWeightImpl → IsHomogeneousGenCondition_2 → CharZeroIdealCondition_4 := by
+theorem cutOutInWeight_5 : CramerGeneratesSolutionsGlobalData → PrimrecFactorialCondition → ModelCondition → IsDiscreteValuationRingSubmodule → SaturationEqOfJacobian → IsHomogeneousGenCondition_2 → CharZeroIdealCondition_4 := by
   rintro o - bGt ⟨c, cc, hc⟩ cut ge
   refine ⟨c, cc, fun σ N n d a b K _ _ I l m => ?_⟩
   have derivationInProof_6 : d ≤ c σ := ((Nat.le_add_left d N).trans l).trans (hc σ).1

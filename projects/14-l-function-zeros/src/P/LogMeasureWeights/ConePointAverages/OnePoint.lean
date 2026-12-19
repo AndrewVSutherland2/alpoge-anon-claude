@@ -152,29 +152,29 @@ theorem measureEqMeasurePrime (γ : ℝ → ℝ≥0) :
   funext μ
   by_cases h : μ ∈ windowRange p <;> simp [ZeroFreeHalfPlane.aevalEqRange, h]
 
-theorem subMembershipLeLog (hW : ZeroFreeHalfPlane.IooCondition) (hp : 7 ≤ p) {subMembership : ℝ≥0} {J : Set ℝ} (hJImpl : MeasurableSet J)
-    (hJSubsetIci : J ⊆ Set.Ici (2 * (subMembership : ℝ)) ∩ windowRange p) {j : ℕ} (hj : j < n) :
+theorem subMembershipLeLog (hW : ZeroFreeHalfPlane.IooCondition) (hp : 7 ≤ p) {argumentInProof_508 : ℝ≥0} {J : Set ℝ} (hJImpl : MeasurableSet J)
+    (hJSubsetIci : J ⊆ Set.Ici (2 * (argumentInProof_508 : ℝ)) ∩ windowRange p) {j : ℕ} (hj : j < n) :
     coneToNNReal p r (onePointZMod_16 p)
-        (fun x => (subMembership * (coeffGt (idealInclusion_2 p x)).toNNReal) • ZeroFreeHalfPlane.Cone.coneInProof_2 n (J.indicator fun _ => (1 : ℝ≥0)))
+        (fun x => (argumentInProof_508 * (coeffGt (idealInclusion_2 p x)).toNNReal) • ZeroFreeHalfPlane.Cone.coneInProof_2 n (J.indicator fun _ => (1 : ℝ≥0)))
         (fun _ => 0) j ≤
-      (r + 1) * r ^ 2 * Real.log p + (r + 1) * ((r : ℝ) * subMembership) ^ 2 *
+      (r + 1) * r ^ 2 * Real.log p + (r + 1) * ((r : ℝ) * argumentInProof_508) ^ 2 *
         weightInner p (ZeroFreeHalfPlane.aevalEqRange p (J.indicator fun _ => (1 : ℝ≥0))) (ZeroFreeHalfPlane.aevalEqRange p (J.indicator fun _ => (1 : ℝ≥0))) := by
   classical
   set γ : ℝ → ℝ≥0 := J.indicator fun _ => (1 : ℝ≥0) with hγ
   set ω : OnePoint (ZMod p) → ℕ → ℝ → ℝ≥0 :=
-    fun x => (subMembership * (coeffGt (idealInclusion_2 p x)).toNNReal) • ZeroFreeHalfPlane.Cone.coneInProof_2 n γ with expInProof_161
+    fun x => (argumentInProof_508 * (coeffGt (idealInclusion_2 p x)).toNNReal) • ZeroFreeHalfPlane.Cone.coneInProof_2 n γ with expInProof_161
   have := SubalgebraEndIdemSupportIdentityData_3.instIsFiniteMeasureMeasure (p := p)
   have measurableInProof_42 : Measurable γ := measurable_const.indicator hJImpl
   have hMeasureRealRestrictApplyUniv : ∀ μ, (γ μ : ℝ) = if μ ∈ J then 1 else 0 := fun μ => by
     by_cases h : μ ∈ J <;> simp [hγ, h]
-  have hω : ∀ v μ, (ω v j μ : ℝ) = subMembership * coeffGt (idealInclusion_2 p v) * γ μ := fun v μ => by
+  have hω : ∀ v μ, (ω v j μ : ℝ) = argumentInProof_508 * coeffGt (idealInclusion_2 p v) * γ μ := fun v μ => by
     simp [expInProof_161, ZeroFreeHalfPlane.Cone.coneInProof_2, hj, Real.coe_toNNReal _ (coeffGtIdentity_9.1 _).1]
-  have hS : ∀ μ, ∑ v ∈ onePointZMod_16 p, (ω v j μ : ℝ) = 2 * subMembership * γ μ := fun μ => by
+  have hS : ∀ μ, ∑ v ∈ onePointZMod_16 p, (ω v j μ : ℝ) = 2 * argumentInProof_508 * γ μ := fun μ => by
     simp_rw [hω]
-    rw [sumIdentity_105 (fun k => (subMembership : ℝ) * coeffGt k * γ μ), ← Finset.sum_mul, ← Finset.mul_sum, coeffGtIdentity_9.2]
+    rw [sumIdentity_105 (fun k => (argumentInProof_508 : ℝ) * coeffGt k * γ μ), ← Finset.sum_mul, ← Finset.mul_sum, coeffGtIdentity_9.2]
     ring
   have hK : ∀ μ, ∑ v ∈ onePointZMod_16 p, ((((fun _ => (0 : ℕ → ℝ → ℝ≥0)) v j μ : ℝ≥0) : ℝ) + r * (ω v j μ : ℝ) / 2) =
-      r * subMembership * γ μ := fun μ => by
+      r * argumentInProof_508 * γ μ := fun μ => by
     simp only [Pi.zero_apply, NNReal.coe_zero, zero_add]
     rw [← Finset.sum_div, ← Finset.mul_sum, hS]
     ring
@@ -198,10 +198,10 @@ theorem subMembershipLeLog (hW : ZeroFreeHalfPlane.IooCondition) (hp : 7 ≤ p) 
       rw [← Finset.sum_div, hS, hω, Real.coe_toNNReal _ hμ0.le]
       have h1 := (coeffGtIdentity_9.2 ▸ coeffGtIdentity_9).1 (idealInclusion_2 p v)
       have hValueNonneg_24 : (0 : ℝ) ≤ γ μ := NNReal.coe_nonneg _
-      have hAlgebraMapNeZero : (0 : ℝ) ≤ subMembership := NNReal.coe_nonneg _
+      have argumentInProof_405 : (0 : ℝ) ≤ argumentInProof_508 := NNReal.coe_nonneg _
       rw [← mul_div_assoc]
       apply div_le_div_of_nonneg_right _ hμ0.le
-      nlinarith [mul_nonneg hAlgebraMapNeZero hValueNonneg_24, h1.1, h1.2]
+      nlinarith [mul_nonneg argumentInProof_405 hValueNonneg_24, h1.1, h1.2]
     have hd := hbestZModLe hp cardIdentity_71 hsum htriImpl
     unfold ZeroFreeHalfPlane.Cone.toNNRealInProof_5
     push_cast
@@ -215,7 +215,7 @@ theorem subMembershipLeLog (hW : ZeroFreeHalfPlane.IooCondition) (hp : 7 ≤ p) 
     refine (integrable_const (1 : ℝ)).mono' ?_ (ae_of_all _ fun μ => ?_)
     · exact ((measurable_coe_nnreal_real.comp measurableInProof_42).mul (measurable_coe_nnreal_real.comp measurableInProof_42)).aestronglyMeasurable
     · rw [hMeasureRealRestrictApplyUniv]; split_ifs <;> simp
-  have hint : Integrable (fun μ => ((r : ℝ) + 1) * r ^ 2 + (r + 1) * ((r : ℝ) * subMembership) ^ 2 * ((γ μ : ℝ) * γ μ))
+  have hint : Integrable (fun μ => ((r : ℝ) + 1) * r ^ 2 + (r + 1) * ((r : ℝ) * argumentInProof_508) ^ 2 * ((γ μ : ℝ) * γ μ))
       (logMeasure p |>.restrict (windowRange p)) :=
     (integrable_const _).add (hIsIntegralEqTowerTop_3.const_mul _)
   refine le_trans (integral_mono_of_nonneg (ae_of_all _ fun μ => Finset.sum_nonneg fun i _ => sq_nonneg _) hint
@@ -225,8 +225,8 @@ theorem subMembershipLeLog (hW : ZeroFreeHalfPlane.IooCondition) (hp : 7 ≤ p) 
     have hg0 : (0 : ℝ) ≤ ZeroFreeHalfPlane.Cone.toNNRealInProof_5 (onePointZMod_16 p) ω j μ := NNReal.coe_nonneg _
     have hg1 := hg μ hμ
     set g : ℝ := (ZeroFreeHalfPlane.Cone.toNNRealInProof_5 (onePointZMod_16 p) ω j μ : ℝ)
-    have hexpImpl : ∀ i : Fin (r + 1), (g * ProjectiveLineCones.matrixZMod r i + r * subMembership * γ μ) ^ 2 =
-        g ^ 2 * ProjectiveLineCones.matrixZMod r i ^ 2 + 2 * g * (r * subMembership * γ μ) * ProjectiveLineCones.matrixZMod r i + (r * subMembership * γ μ) ^ 2 := fun i => by ring
+    have hexpImpl : ∀ i : Fin (r + 1), (g * ProjectiveLineCones.matrixZMod r i + r * argumentInProof_508 * γ μ) ^ 2 =
+        g ^ 2 * ProjectiveLineCones.matrixZMod r i ^ 2 + 2 * g * (r * argumentInProof_508 * γ μ) * ProjectiveLineCones.matrixZMod r i + (r * argumentInProof_508 * γ μ) ^ 2 := fun i => by ring
     rw [Finset.sum_congr rfl fun i _ => hexpImpl i, Finset.sum_add_distrib, Finset.sum_add_distrib,
       ← Finset.mul_sum, ← Finset.mul_sum, rangeEqSum_2, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
       nsmul_eq_mul]

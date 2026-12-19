@@ -52,7 +52,7 @@ theorem oneLeSqrt_3 (n C : ℝ) (hn : 1 ≤ n) : ∃ X₀ : ℝ, ∀ X : ℝ, X�
   have hy0 : 0 < 2 * X := by linarith
   have ha0 : 0 ≤ (2 * X) ^ (1 / 10 : ℝ) := Real.rpow_nonneg hy0.le _
   have hb0Impl : 0 ≤ (2 * X) ^ (1 / 2 : ℝ) := Real.rpow_nonneg hy0.le _
-  have differentiableOnEqExp : Real.log (2 * X) ≤ 10 * (2 * X) ^ (1 / 10 : ℝ) := by
+  have argumentInProof_397 : Real.log (2 * X) ≤ 10 * (2 * X) ^ (1 / 10 : ℝ) := by
     have := Real.log_le_rpow_div hy0.le (by norm_num : (0 : ℝ) < 1 / 10)
     have e : (2 * X) ^ (1 / 10 : ℝ) / (1 / 10) = 10 * (2 * X) ^ (1 / 10 : ℝ) := by ring
     linarith
@@ -70,7 +70,7 @@ theorem oneLeSqrt_3 (n C : ℝ) (hn : 1 ≤ n) : ∃ X₀ : ℝ, ∀ X : ℝ, X�
       (2 * (2 * X) ^ (1 / 2 : ℝ)) * (20 * (2 * X) ^ (1 / 10 : ℝ)) :=
     mul_le_mul hsq hdivImpl (div_nonneg hLogNonneg hLogEqLogPos_3.le) (by positivity)
   have h2 : Real.log (2 * X) * n ≤ 10 * (2 * X) ^ (1 / 10 : ℝ) * n :=
-    mul_le_mul_of_nonneg_right differentiableOnEqExp (by linarith)
+    mul_le_mul_of_nonneg_right argumentInProof_397 (by linarith)
   have hR : (Real.sqrt (2 * X) + 1) * (Real.log (2 * X) / Real.log 2) * (Real.log (2 * X) * n) ≤
       (2 * (2 * X) ^ (1 / 2 : ℝ)) * (20 * (2 * X) ^ (1 / 10 : ℝ)) *
         (10 * (2 * X) ^ (1 / 10 : ℝ) * n) :=

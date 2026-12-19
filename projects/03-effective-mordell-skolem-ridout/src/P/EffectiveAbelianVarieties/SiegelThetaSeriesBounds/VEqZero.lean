@@ -154,14 +154,14 @@ theorem MatrixIsSymmHermiteHermiteData.dEqZero_18 (h : MatrixIsSymmHermiteHermit
 theorem MatrixIsSymmHermiteHermiteData.vEqZero_2 (h : MatrixIsSymmHermiteHermiteData Ω) (hM : factorialInProof g ≤ M) {D : Matrix (Fin g) (Fin g) ℂ}
     (hD : D.IsSymm) {c : ℂ}
     (k : ∀ b : toLexInProof (Fin g) M, HasDerivAt (fun t : ℂ => intermediateFieldInProof (Ω + t • D) (mvPolynomialEqAeval b)) (c * intermediateFieldInProof Ω (mvPolynomialEqAeval b)) 0) : D = 0 := by
-  have hAlgebraMapNeZero_2 : (Real.pi : ℂ) * I ≠ 0 := mul_ne_zero (ofReal_ne_zero.2 Real.pi_ne_zero) I_ne_zero
+  have argumentInProof_406 : (Real.pi : ℂ) * I ≠ 0 := mul_ne_zero (ofReal_ne_zero.2 Real.pi_ne_zero) I_ne_zero
   refine h.dEqZero_18 hM hD (c := (Real.pi * I)⁻¹ * c) fun b => ?_
   have d := hasDerivAtGtTerm h.pNeEval.2 D (mvPolynomialEqAeval b)
   simp only [fun t : ℂ => intermediateFieldIdentity_3 (h.symm.add (hD.smul t)) (mvPolynomialEqAeval b)] at d
   have e (l : Fin g → ℤ) : (ofRealIdentity fun i => (l i : ℝ) + (mvPolynomialEqAeval b).1 i) = mvPolynomialPolynomial_4 (mvPolynomialEqAeval b) l := by
     funext i
     simp [ofRealIdentity, mvPolynomialPolynomial_4]
-  rw [intermediateFieldIdentity_21 h.symm, mul_assoc, ← d.unique (k b), inv_mul_cancel_left₀ hAlgebraMapNeZero_2, termGt]
+  rw [intermediateFieldIdentity_21 h.symm, mul_assoc, ← d.unique (k b), inv_mul_cancel_left₀ argumentInProof_406, termGt]
   simp only [e]
 
 end ExplicitAbelianVarieties

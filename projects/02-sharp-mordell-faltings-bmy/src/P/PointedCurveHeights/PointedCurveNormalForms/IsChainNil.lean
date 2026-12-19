@@ -9,7 +9,7 @@ noncomputable section
 open scoped LaurentSeries
 open HahnSeries (single)
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms
 
 open NthStrictMonoOfPredTheory CoeffSingleSameCoeffSingleOfNeTheory
 
@@ -138,4 +138,4 @@ theorem isChainNil : LiftCondition_96 := by
       exact Subalgebra.map_id C.ring
     exact ⟨(hS.genusInProof R g C hC).2.2.1 C' hC' hOrderDistinct hring, hΦ⟩
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms

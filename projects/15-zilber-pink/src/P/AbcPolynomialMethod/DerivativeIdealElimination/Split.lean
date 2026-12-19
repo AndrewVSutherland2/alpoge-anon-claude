@@ -1,5 +1,5 @@
 module
-public import P.AbcPolynomialMethod.AllDegreesAbcConstants.SigDiff
+public import P.AbcPolynomialMethod.AllDegreesAbcConstants.DegreeZeroApprox
 
 @[expose] public section
 

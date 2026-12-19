@@ -46,7 +46,7 @@ namespace ProjectiveVarieties
 open AdjoinInsertAdjoinMapCoordZeroTheory
 attribute [local irreducible] elimInr_3 aevalInProof elimInrMonomial valueEqZero_11
 
-theorem boundedDegree_70 : CramerGeneratesSolutionsGlobalData → ArithmeticUnivCondition → ComputableFactorialCondition → CharZeroDerivationCondition → ProjectiveVarietiesCondition_31 → ProjectiveVarietiesCondition_37 → ProjectiveVarietiesCondition_29 → ProjectiveVarietiesCondition_26 → ProjectiveVarietiesCondition_38 → FderivMvPolynomialCondition → ProjectiveVarietiesCondition_20 → BoundedDegreeImpl → AlgebraicNumbersSubalgebraCondition := by
+theorem boundedDegree_70 : CramerGeneratesSolutionsGlobalData → ArithmeticUnivCondition → ComputableFactorialCondition → CharZeroDerivationCondition → ProjectiveVarietiesCondition_31 → ProjectiveVarietiesCondition_37 → ProjectiveVarietiesCondition_29 → ProjectiveVarietiesCondition_26 → ProjectiveVarietiesCondition_38 → FderivMvPolynomialCondition → ProjectiveVarietiesCondition_20 → UniformBoundOfDerivGrowth → AlgebraicNumbersSubalgebraCondition := by
   intro o hvImpl genIdentity coeffIffRange pa psImpl existsIsUnitFactorial_2 pu pm sl ilImpl valuationLePow s N n d a b p E _ _ τ δ F ha hb base aMemIntermediateField inj _
   have : CharZero E := charZero_of_injective_algebraMap (algebraMap AlgebraicNumbersImpl E).injective
   obtain ⟨u, u', hvImpl⟩ := hvImpl N n d
@@ -58,21 +58,21 @@ theorem boundedDegree_70 : CramerGeneratesSolutionsGlobalData → ArithmeticUniv
   obtain ⟨⟨m, y, A₀, r₀, hy⟩, -⟩ := coeffIffRange AlgebraicNumbersImpl E p τ δ (insert (mvPolynomialElimInr_2 F (el.φ t))⁻¹ (T₀ ∪ (range F.coeff ∪ ⋃ i, δ i '' range F.coeff))) base
     ((f₀.union ((fin F).union (finite_iUnion fun i => (fin F).image _))).insert _)
   have submoduleSubfield_4 : range y ⊆ A₀ := r₀.gen ▸ Algebra.subset_adjoin
-  have evalEqZero_3 : ∀ A : Subalgebra AlgebraicNumbersImpl E, A₀ ≤ A → ∃ F₁ : LieSubmoduleSubmoduleCondition_2 s N A, map (A.val : A →+* E) F₁ = F ∧ toAffinePoint (A.val : A →+* E) (valueEqZero_11 d F₁) = valueEqZero_11 d F ∧ IsHomogeneousGenCondition n d a b (valueEqZero_11 d F₁) := fun A h => by
+  have argumentInProof_464 : ∀ A : Subalgebra AlgebraicNumbersImpl E, A₀ ≤ A → ∃ F₁ : LieSubmoduleSubmoduleCondition_2 s N A, map (A.val : A →+* E) F₁ = F ∧ toAffinePoint (A.val : A →+* E) (valueEqZero_11 d F₁) = valueEqZero_11 d F ∧ IsHomogeneousGenCondition n d a b (valueEqZero_11 d F₁) := fun A h => by
     obtain ⟨F₁, e⟩ := lift A F fun x m => h (submoduleSubfield_4 (hy (.inr (.inr (.inl m)))))
     have e' := (coeffMapEq_2 o.valueEqZero_11 (d := d) _ F₁).trans (congrArg _ e)
     exact ⟨F₁, e, e', sp A _ _ Subtype.val_injective (fun x m => ⟨⟨x, h (submoduleSubfield_4 (hy (.inr (.inl m))))⟩, rfl⟩) e'⟩
-  obtain ⟨F₀, -, g₀, -, -, e₀, γ₀, can⟩ := evalEqZero_3 A₀ le_rfl
+  obtain ⟨F₀, -, g₀, -, -, e₀, γ₀, can⟩ := argumentInProof_464 A₀ le_rfl
   choose δ₀ hδ₀ using fun i => finrankBound A₀ (δ i) (r₀.keep i)
   let τ₀ : Fin p → A₀ := fun i => ⟨τ i, submoduleSubfield_4 (r₀.mem ⟨i, rfl⟩)⟩
   let y₀ : Fin m → A₀ := fun i => ⟨y i, submoduleSubfield_4 ⟨i, rfl⟩⟩
   obtain ⟨κ, valuationLePow⟩ := valuationLePow AlgebraicNumbersImpl E p m A₀ τ₀ δ δ₀ y₀ base r₀ hδ₀ (u₁ + u' + 1)
-  obtain ⟨r, L, _, _, _, _, l₀, S₀, x, D, ω, mvPolynomialInProof_4⟩ := genIdentity s N n d a b p E τ δ F ha hb base aMemIntermediateField inj m e₀ κ y A₀ _ γ₀ r₀ g₀ can
-  obtain ⟨N', d', q, e, q', l, S, G', P, z, polynomialInProof⟩ := pa AlgebraicNumbersImpl E L _ N n d a b e₀ r m p κ τ δ y A₀ _ _ _ γ₀ l₀ S₀ x D ω ha base r₀ g₀ (fun _ _ => rfl) aMemIntermediateField.nice.1.1 can mvPolynomialInProof_4
-  obtain ⟨T₁, f₁, psImpl⟩ := psImpl AlgebraicNumbersImpl E L _ N n d a b e₀ r m p κ τ δ y A₀ _ _ _ γ₀ l₀ S₀ x D ω ha base r₀ g₀ (fun _ _ => rfl) aMemIntermediateField.nice.1.1 can mvPolynomialInProof_4 N' d' q e q' l S G' P z polynomialInProof
-  obtain ⟨T₂, f₂, existsIsUnitFactorial_2⟩ := existsIsUnitFactorial_2 AlgebraicNumbersImpl E L _ N n d a b e₀ r m p κ τ δ y A₀ _ _ _ γ₀ l₀ S₀ x D ω ha base r₀ g₀ (fun _ _ => rfl) aMemIntermediateField.nice.1.1 can mvPolynomialInProof_4 N' d' q e q' l S G' P z polynomialInProof
-  obtain ⟨T₃, f₃, pu⟩ := pu AlgebraicNumbersImpl E L _ N n d a b e₀ r m p κ τ δ y A₀ _ _ _ γ₀ l₀ S₀ x D ω ha base r₀ g₀ (fun _ _ => rfl) aMemIntermediateField.nice.1.1 can mvPolynomialInProof_4 N' d' q e q' l S G' P z polynomialInProof
-  obtain ⟨filterEmb, f₄, pm⟩ := pm AlgebraicNumbersImpl E L _ N n d a b e₀ r m p κ τ δ y A₀ _ _ _ γ₀ l₀ S₀ x D ω ha base r₀ g₀ (fun _ _ => rfl) aMemIntermediateField.nice.1.1 can mvPolynomialInProof_4 N' d' q e q' l S G' P z polynomialInProof
+  obtain ⟨r, L, _, _, _, _, l₀, S₀, x, D, ω, argumentInProof_490⟩ := genIdentity s N n d a b p E τ δ F ha hb base aMemIntermediateField inj m e₀ κ y A₀ _ γ₀ r₀ g₀ can
+  obtain ⟨N', d', q, e, q', l, S, G', P, z, polynomialInProof⟩ := pa AlgebraicNumbersImpl E L _ N n d a b e₀ r m p κ τ δ y A₀ _ _ _ γ₀ l₀ S₀ x D ω ha base r₀ g₀ (fun _ _ => rfl) aMemIntermediateField.nice.1.1 can argumentInProof_490
+  obtain ⟨T₁, f₁, psImpl⟩ := psImpl AlgebraicNumbersImpl E L _ N n d a b e₀ r m p κ τ δ y A₀ _ _ _ γ₀ l₀ S₀ x D ω ha base r₀ g₀ (fun _ _ => rfl) aMemIntermediateField.nice.1.1 can argumentInProof_490 N' d' q e q' l S G' P z polynomialInProof
+  obtain ⟨T₂, f₂, existsIsUnitFactorial_2⟩ := existsIsUnitFactorial_2 AlgebraicNumbersImpl E L _ N n d a b e₀ r m p κ τ δ y A₀ _ _ _ γ₀ l₀ S₀ x D ω ha base r₀ g₀ (fun _ _ => rfl) aMemIntermediateField.nice.1.1 can argumentInProof_490 N' d' q e q' l S G' P z polynomialInProof
+  obtain ⟨T₃, f₃, pu⟩ := pu AlgebraicNumbersImpl E L _ N n d a b e₀ r m p κ τ δ y A₀ _ _ _ γ₀ l₀ S₀ x D ω ha base r₀ g₀ (fun _ _ => rfl) aMemIntermediateField.nice.1.1 can argumentInProof_490 N' d' q e q' l S G' P z polynomialInProof
+  obtain ⟨filterEmb, f₄, pm⟩ := pm AlgebraicNumbersImpl E L _ N n d a b e₀ r m p κ τ δ y A₀ _ _ _ γ₀ l₀ S₀ x D ω ha base r₀ g₀ (fun _ _ => rfl) aMemIntermediateField.nice.1.1 can argumentInProof_490 N' d' q e q' l S G' P z polynomialInProof
   obtain ⟨c, θ, ϑ, ν, chartAtIdentity, iter⟩ := hvImpl ⟨N, n, d, N', d', r, q, e, l, S⟩ (CardZModCondition s N d) (Fin q') rfl rfl rfl
   refine ⟨N', d', r, q, e, q', u, u', l, S, c, θ, ϑ, ν, G', chartAtIdentity, polynomialInProof.evalEqZero_3, fun T submoduleInProof_51 => ?_⟩
   obtain ⟨Δ, A, hAevalGt, r₁, hT⟩ := (coeffIffRange AlgebraicNumbersImpl E p τ δ ((T ∪ (T₁ ∪ T₂ ∪ (T₃ ∪ filterEmb))) ∪ (((⋃ j, range (G' j).coeff) ∪ ⋃ β, range (P.h β).coeff) ∪
@@ -85,7 +85,7 @@ theorem boundedDegree_70 : CramerGeneratesSolutionsGlobalData → ArithmeticUniv
     rw [r₁.gen, Fin.range_cons, r₀.gen, Algebra.adjoin_insert_adjoin]
   have h : A₀ ≤ A := fun w m => eA ▸ Algebra.subset_adjoin (.inr m)
   have fg : A.FG := Subalgebra.fg_def.2 ⟨_, finite_range _, r₁.gen.symm⟩
-  obtain ⟨F₁, iooCarrier, g₁, hIooCarrier_4⟩ := evalEqZero_3 A h
+  obtain ⟨F₁, iooCarrier, g₁, hIooCarrier_4⟩ := argumentInProof_464 A h
   choose δ₁ hδ₁ using fun i => finrankBound A (δ i) (r₁.keep i)
   choose G₁ hDLeG using fun j => lift A _ (c1 j)
   choose polynomialMvPolynomial_6 submoduleGt_4 using fun β => lift A _ (c2 β)

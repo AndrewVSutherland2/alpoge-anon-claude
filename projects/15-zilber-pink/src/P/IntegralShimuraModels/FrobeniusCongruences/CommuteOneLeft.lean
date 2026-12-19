@@ -11,7 +11,7 @@ theorem sMemEval {G : Set (FlipCondition n A)} {c t : A} {u u' Δ Δ' π : FlipC
     (i : u * u' = 1) (a : MvPolynomialIsHomogeneousCondition L u) (j : Δ * Δ' = t ^ 2 • 1) (j' : Δ' * Δ = t ^ 2 • 1) (b : ∀ x, t • (Δ' * ad L A x) = ad L A (Δ' *ᵥ x) * Δ')
     (p1 : ∀ v, Commute π (ad L A v)) (p2 : Commute π u) (p3Impl : Commute π Δ')
     (h : ∀ g ∈ G, Commute π g ∧ ∃ d d', d * π = g * π ∧ d' * Δ = Δ * d ∧ u * d * π = d' * u * π) :
-    ((isKillingDistinct L A).det * c * t ^ 5) • ((t • u - Δ) * π) = 0 := by
+    ((killingMatrix L A).det * c * t ^ 5) • ((t • u - Δ) * π) = 0 := by
   have q := (p3Impl.mul_right p2).eq
   have s : Δ' * u * π * u' * Δ = t ^ 2 • π := by rw [← q, mul_assoc π, mul_assoc Δ', i, mul_one, mul_assoc, j', mul_smul_comm, mul_one]
   have k := hc (t ^ 2 • (Δ' * u * π)) fun g m => by
@@ -20,19 +20,19 @@ theorem sMemEval {G : Set (FlipCondition n A)} {c t : A} {u u' Δ Δ' π : FlipC
     linear_combination (norm := (simp only [mul_add, add_mul, mul_sub, sub_mul, mul_assoc, smul_mul_assoc, mul_smul_comm, one_mul]; module))
       t ^ 2 • (Δ' * u * c.eq) - t ^ 2 • (Δ' * u * e1) + t ^ 2 • (Δ' * e3Impl) - Δ' * d' * j * u * π + Δ' * e2 * Δ' * u * π +
         j' * d * Δ' * u * π - t ^ 2 • (d * q) + t ^ 2 • (e1 * Δ' * u) + t ^ 2 • (g * q)
-  have : (isKillingDistinct L A).det • (c * t ^ 4) • (π * (Δ' * u - t • 1)) = 0 := mulVec_injective (funext fun x => by
+  have : (killingMatrix L A).det • (c * t ^ 4) • (π * (Δ' * u - t • 1)) = 0 := mulVec_injective (funext fun x => by
     have : ad L A ((c * t ^ 4) • π *ᵥ (Δ' *ᵥ u *ᵥ x - t • x)) = 0 := by
       rw [matrixMapSmulEq, show ∀ v, ad L A (π *ᵥ v) = ad L A v * π from fun v => mulVec_injective (funext fun z => by
         rw [mulVecDotProductEq, mulVec_mulVec, ← (p1 _).eq, ← mulVec_mulVec, mulVecDotProductEq z, mulVec_neg, neg_neg, mulVec_mulVec, (p1 _).eq]), subIdentity, matrixMapSmulEq]
       linear_combination (norm := (simp only [mul_add, add_mul, mul_sub, sub_mul, mul_assoc, smul_mul_assoc, mul_smul_comm, one_mul]; module))
         t • ((k x).eq * u' * Δ) - (c * t ^ 2) • (ad L A (Δ' *ᵥ u *ᵥ x) * s) - (c * t ^ 2) • (b (u *ᵥ x) * u * π * u' * Δ) -
           (c * t ^ 3) • (Δ' * a x * π * u' * Δ) - (c * t ^ 3) • (Δ' * u * (p1 x).eq * u' * Δ) + (c * t ^ 3) • (ad L A x * s)
-    have := congrArg ((isKillingDistinct L A).adjugate *ᵥ ·) (dotProduct_eq_zero _ fun y => (dotProduct_comm _ y).trans ((traceIdentity y _).trans
+    have := congrArg ((killingMatrix L A).adjugate *ᵥ ·) (dotProduct_eq_zero _ fun y => (dotProduct_comm _ y).trans ((traceIdentity y _).trans
       (by rw [this, mul_zero, trace_zero])))
-    simp only [mulVec_mulVec _ _ (isKillingDistinct L A), adjugate_mul, smul_mulVec, one_mulVec, mulVec_zero] at this
+    simp only [mulVec_mulVec _ _ (killingMatrix L A), adjugate_mul, smul_mulVec, one_mulVec, mulVec_zero] at this
     simpa only [smul_mulVec, ← mulVec_mulVec, sub_mulVec, one_mulVec, zero_mulVec] using this)
   linear_combination (norm := (simp only [mul_sub, sub_mul, mul_assoc, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, mul_zero]; module))
-    Δ * this - ((isKillingDistinct L A).det * c * t ^ 4) • (Δ * q + j * u * π)
+    Δ * this - ((killingMatrix L A).det * c * t ^ 4) • (Δ * q + j * u * π)
 variable (A) in
 abbrev onePointSubfield : FlipCondition n ℤ →+* FlipCondition n A := (Int.castRingHom A).mapMatrix
 theorem injectiveInProof_5 : Function.Injective (onePointSubfield ℚ : FlipCondition n ℤ → _) := map_injective Int.cast_injective
@@ -113,16 +113,16 @@ theorem commuteInProof_4 (topSubmodule : ValuationPrimesSubmoduleCondition) (epI
     exact (this.smul_right _).smul_right _
   have c0 := nonZeroDivisors.coe_ne_zero (∏ i, c i)
   generalize (∏ i, c i).1 = c at hc c0
-  have κ : ∀ (A : Type) [CommRing A], (isKillingDistinct D.L A).det = ((isKillingDistinct D.L ℤ).det : ℤ) := fun A _ => ((Int.castRingHom A).map_det (isKillingDistinct D.L ℤ)).symm
-  replace c0 : (isKillingDistinct D.L ℤ).det * c ≠ 0 := mul_ne_zero (fun z => detNeZero (R := ℚ) D.mem (by simp [κ ℚ, z])) c0
-  refine ⟨_, Int.natAbs_pos.2 c0, fun p v a N₁ i δ u u' hp e1 ⟨t0, _, β, hβ, b, b', totalDegreeIffEval⟩ _ _ w zeroLocusGt => ?_⟩
+  have κ : ∀ (A : Type) [CommRing A], (killingMatrix D.L A).det = ((killingMatrix D.L ℤ).det : ℤ) := fun A _ => ((Int.castRingHom A).map_det (killingMatrix D.L ℤ)).symm
+  replace c0 : (killingMatrix D.L ℤ).det * c ≠ 0 := mul_ne_zero (fun z => detNeZero (R := ℚ) D.mem (by simp [κ ℚ, z])) c0
+  refine ⟨_, Int.natAbs_pos.2 c0, fun p v a N₁ i δ u u' hp e1 ⟨t0, _, β, hβ, b, b', argumentInProof_518⟩ _ _ w zeroLocusGt => ?_⟩
   obtain ⟨Δ, d1⟩ : ∃ Δ, onePointSubfield ℚ Δ = p ^ i • δ := ⟨of fun a b => _, Matrix.ext fun a b =>
-    (Rat.coe_int_num_of_den_eq_one (totalDegreeIffEval a b).1).trans (nsmul_eq_mul _ _).symm⟩
+    (Rat.coe_int_num_of_den_eq_one (argumentInProof_518 a b).1).trans (nsmul_eq_mul _ _).symm⟩
   obtain ⟨Δ', d2⟩ : ∃ Δ, onePointSubfield ℚ Δ = p ^ i • β := ⟨of fun a b => _, Matrix.ext fun a b =>
-    (Rat.coe_int_num_of_den_eq_one (totalDegreeIffEval b a).2).trans (nsmul_eq_mul _ _).symm⟩
+    (Rat.coe_int_num_of_den_eq_one (argumentInProof_518 b a).2).trans (nsmul_eq_mul _ _).symm⟩
   have k : ∀ (A : Type) [CommRing A] (N : ℕ) (π : FlipCondition D.n A), 0 < N → (N : A) = 0 → (∀ v, Commute π (ad D.L A v)) → Commute π (onePointSubfield A (u N)) →
       Commute π (onePointSubfield A Δ') → (∀ γ ∈ D.subMembership M, Commute π (onePointSubfield A γ.1) ∧ ∃ d d' : memPts D.n, onePointSubfield A ((d⁻¹ * γ ^ e).1 - 1) * π = 0 ∧ algebraMapIffMul d' * δ = δ * algebraMapIffMul d ∧
-        onePointSubfield A (u N * d.1 - d'.1 * u N) * π = 0) → onePointSubfield A (((isKillingDistinct D.L ℤ).det * c * (p ^ i) ^ 5) • (p ^ i • u N - Δ)) * π = 0 := fun A _ N π inlInr_2 z p1 p2 p3Impl h => by
+        onePointSubfield A (u N * d.1 - d'.1 * u N) * π = 0) → onePointSubfield A (((killingMatrix D.L ℤ).det * c * (p ^ i) ^ 5) • (p ^ i • u N - Δ)) * π = 0 := fun A _ N π inlInr_2 z p1 p2 p3Impl h => by
     have j : ∀ {Δ Δ' δ β}, onePointSubfield ℚ Δ = p ^ i • δ → onePointSubfield ℚ Δ' = p ^ i • β → δ * β = (1 : FlipCondition D.n ℚ) → onePointSubfield A Δ * onePointSubfield A Δ' = ((p ^ i : ℕ) : A) ^ 2 • 1 :=
       fun {Δ Δ' _ _} a b c => by
         rw [← map_mul, show Δ * Δ' = (p ^ i) ^ 2 • 1 from injectiveInProof_5 (by rw [map_mul, a, b, smul_mul_smul_comm, c, map_nsmul, map_one, sq]),
@@ -202,7 +202,7 @@ theorem commuteInProof_4 (topSubmodule : ValuationPrimesSubmoduleCondition) (epI
   have a2 : ∀ b, (Δ l b : ℂ) = p ^ i * δ l b := fun b => by simpa using congrArg (Rat.cast : ℚ → ℂ) (padicIntIffValuation d1 l b)
   have a3 : ∀ b, (u (p ^ j) l b : ℂ) = p ^ j * Z l b + u (p ^ J) l b := fun b => by
     simpa [sub_eq_iff_eq_add] using congrArg (Int.cast : ℤ → ℂ) (hZImpl l b)
-  obtain ⟨ε, a4Impl⟩ := Int.dvd_natAbs.2 (dvd_refl ((isKillingDistinct D.L ℤ).det * c))
+  obtain ⟨ε, a4Impl⟩ := Int.dvd_natAbs.2 (dvd_refl ((killingMatrix D.L ℤ).det * c))
   have ackBound_2 := congrArg (fun a : ℕ => ((a : ℤ) : ℂ)) r
   simp only [Nat.cast_mul, a4Impl] at ackBound_2
   have n0 : (N' : ℂ) ≠ 0 := Nat.cast_ne_zero.2 fun z => q (z ▸ dvd_zero p)

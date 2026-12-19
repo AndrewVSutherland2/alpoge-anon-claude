@@ -220,7 +220,7 @@ theorem topGt_7 {k : Type} [Field k] (e : k →+* ℂ) {ζ : k} {D : ℕ}
 open MvPolynomial in
 theorem evalEqZero_159 (z : r ≠ 0) {D : ℕ} {y : FactorialCarrier (Fin g) r →
     ℂ} (h : ToNatCondition_2 (expInProof_3 (1 / r ^ 2)) D ⊤ y)
-    {Q : MvPolynomial (FactorialCarrier (Fin g) r) ℂ} (d : Q.totalDegree ≤ D) (q : ∀ v ∈ siegel_2 g r,
+    {Q : MvPolynomial (FactorialCarrier (Fin g) r) ℂ} (d : Q.totalDegree ≤ D) (q : ∀ v ∈ thetaConstantCone g r,
       eval v Q = 0) :
     eval y Q = 0 := by
   rw [← sum_homogeneousComponent Q, map_sum]
@@ -238,18 +238,18 @@ theorem evalEqZero_159 (z : r ≠ 0) {D : ℕ} {y : FactorialCarrier (Fin g) r �
   exact q _ ⟨Ω, c, s, k, rfl⟩
 
 open MvPolynomial in
-theorem yMemSiegel (d : 8 ∣ r) (z : r ≠ 0) {D : ℕ} (D₁ : 1 ≤ D)
+theorem mem_thetaConstantCone_of_relations (d : 8 ∣ r) (z : r ≠ 0) {D : ℕ} (D₁ : 1 ≤ D)
     (rel : ∀ L : Fin (finrank ℂ (IsIntegralAdjoinCondition g) + 1) → FactorialCarrier (Fin g) r → ℂ,
       ∃ Q : MvPolynomial _ ℂ, Q ≠ 0 ∧
-      Q.totalDegree ≤ D ∧ ∀ v ∈ siegel_2 g r,
+      Q.totalDegree ≤ D ∧ ∀ v ∈ thetaConstantCone g r,
         eval (fun j => L j ⬝ᵥ v) Q = 0) {y : FactorialCarrier (Fin g) r → ℂ}
     (p : SubmoduleCondition_32 (y · ≠ 0)) (h : ToNatCondition_2 (expInProof_3 (1 / r ^ 2)) D ⊤ y) :
-      y ∈ siegel_2 g r := by
+      y ∈ thetaConstantCone g r := by
   obtain ⟨o, c, u₀, s₀⟩ := isOpenMatrix_4 (g := g)
   have im := fun u (s : u ∈ {u : IsIntegralAdjoinCondition g | IsSymmPosDefCondition (matrixInProof_394 u)}) =>
     injectiveFderiv_5 ((by norm_num : 4 ∣ 8).trans d) z s
   have mem : ∀ u ∈ {u : IsIntegralAdjoinCondition g | IsSymmPosDefCondition (matrixInProof_394 u)},
-    frameInProof_15 r u ∈ siegel_2 g r := fun u s => frameEqSiegel ▸ ⟨u, s, rfl⟩
+    frameInProof_15 r u ∈ thetaConstantCone g r := fun u s => image_eq_thetaConstantCone ▸ ⟨u, s, rfl⟩
   obtain ⟨I, idealValuationSubring, hI⟩ :=
     isPrimeIffEval_2 o c ⟨u₀, s₀⟩ (analyticOnNhdFrame (r := r))
   obtain ⟨w, hw⟩ :=
@@ -262,12 +262,12 @@ theorem yMemSiegel (d : 8 ∣ r) (z : r ≠ 0) {D : ℕ} (D₁ : 1 ≤ D)
       rw [evalIdentity_99]
       simpa [dotProduct] using q _ (mem u s)) (x := y) fun Q q k =>
         evalEqZero_159 z h k (by
-        rw [← frameEqSiegel]
+        rw [← image_eq_thetaConstantCone]
         rintro _ ⟨u, s, rfl⟩
         exact (hI _).1 q u s)
   choose b b₁ b₂ using submoduleConditionDistinct ((by norm_num : 2 ∣ 8).trans d) z s₀
   refine pMemCone d z ?_ p
-  rw [← frameEqSiegel]
+  rw [← image_eq_thetaConstantCone]
   refine vMemClosure o c analyticOnNhdFrame im (fun t => ?_) (x := ∏ i,
     X (b i)) ⟨u₀, s₀, ?_⟩ (fun v k e => ?_)
     fun P k => a P ((hI P).2 k)
@@ -276,7 +276,7 @@ theorem yMemSiegel (d : 8 ∣ r) (z : r ≠ 0) {D : ℕ} (D₁ : 1 ≤ D)
     rw [eval_rename]
     simpa [Function.comp_def] using q _ (mem u s)
   · simpa [Finset.prod_eq_zero_iff, frameInProof_15] using b₂
-  · rw [frameEqSiegel] at k ⊢
+  · rw [image_eq_thetaConstantCone] at k ⊢
     refine pMemCone d z k fun i => ⟨b i, b₁ i, ?_⟩
     revert i
     simpa [Finset.prod_eq_zero_iff] using e
@@ -300,9 +300,9 @@ theorem existsComputableExp_2 :
     (q.add (NumberFieldFinrankCondition_5.kGt_2 1))).add
     (NumberFieldFinrankCondition_5.kGt_2 1))).1, fun g r k _ e ζ commuteInProof_58 d z y p h => ?_⟩
   obtain ⟨Ω, c, s, c₀, t⟩ :=
-    yMemSiegel d z (Nat.mul_pos (Nat.succ_pos _) (Nat.succ_pos _)) (fun L => by
+    mem_thetaConstantCone_of_relations d z (Nat.mul_pos (Nat.succ_pos _) (Nat.succ_pos _)) (fun L => by
     obtain ⟨Q, q₀, q₁, q⟩ :=
-      qNeTotalDegree_3 (fun u : siegel_2 g r => u.1) (hA g r ((by
+      qNeTotalDegree_3 (fun u : thetaConstantCone g r => u.1) (hA g r ((by
         norm_num : 2 ∣ 8).trans d) z) L
     refine ⟨Q, q₀, q₁.trans ?_, fun v k => q ⟨v, k⟩⟩
     have : finrank ℂ (IsIntegralAdjoinCondition g) ≤ (g + r) * (g + r) + 1 := by

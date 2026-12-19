@@ -18,7 +18,7 @@ theorem algebraMapInProof_57 {A : ℕ → ℕ → ℕ → ℕ} {algebraMapInProo
   have hq0Impl : α i / α j ≠ 0 := div_ne_zero (hα0 i) (hα0 j)
   have hlowImpl := finrankLog_3 K d hd (α i / α j) hq0Impl (oneLeExpExp i j hij)
   have hk0Impl : (0 : ℝ) ≤ |(k : ℝ)| := abs_nonneg _
-  have existsDenCast : |(k : ℝ)| ≤ (algebraMapInProof d : ℝ) * (|(k : ℝ)| * formHeight ![α i / α j]) := by
+  have argumentInProof_398 : |(k : ℝ)| ≤ (algebraMapInProof d : ℝ) * (|(k : ℝ)| * formHeight ![α i / α j]) := by
     have := mul_le_mul_of_nonneg_left hlowImpl hk0Impl
     linarith
   obtain ⟨hA0Impl, hAD⟩ := hB.1 K n α

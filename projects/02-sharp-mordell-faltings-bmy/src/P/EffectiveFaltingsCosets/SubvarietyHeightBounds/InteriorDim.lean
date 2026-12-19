@@ -191,9 +191,9 @@ private theorem dimLogValue (hx : ∀ i, aeval x (eqns (S := S) ρ i) = 0) (ω :
     by_cases hl : l ∈ ω.Λ b
     · rw [if_pos (dimIff_2.2 (Or.inl ⟨hl, rfl⟩)), if_pos hl]
       have := adjugateEqPerm hx l κ b none
-      have hAlgebraMapNeZero := hunit l hl
-      have hEqns := valueNeZero_82 hx hAlgebraMapNeZero κ
-      rw [div_eq_div_iff hEqns hAlgebraMapNeZero]
+      have argumentInProof_405 := hunit l hl
+      have hEqns := valueNeZero_82 hx argumentInProof_405 κ
+      rw [div_eq_div_iff hEqns argumentInProof_405]
       linear_combination -this
     · rw [if_neg hl]
       split_ifs with h

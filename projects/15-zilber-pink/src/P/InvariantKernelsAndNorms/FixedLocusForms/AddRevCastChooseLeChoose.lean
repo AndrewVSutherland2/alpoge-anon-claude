@@ -170,9 +170,9 @@ theorem idealIdentity_3 {f : 𝓕} (m : f ∈ T κ) (l : rNeEval w h a κ ≤ Q)
     by_contra! c
     have k : ∀ i ≤ M, i * (a * (M + e).choose e) ≤ d i := fun i => i.rec (by simp) fun i ih l =>
       (Nat.succ_mul _ _).le.trans ((Nat.add_le_add_right (ih (Nat.le_of_succ_le l)) _).trans (c i l))
-    have finsuppStrictBound := Nat.mul_pos G.mem.1 h0
+    have argumentInProof_399 := Nat.mul_pos G.mem.1 h0
     have k1Impl := ((k M le_rfl).trans (G.dim _).2).trans (Nat.mul_le_mul_left Δ (Nat.pow_le_pow_left
-      (show κ + w * (2 * h * (M + M)) + 1 ≤ 5 * w * h * M by nlinarith [Nat.mul_le_mul_right M finsuppStrictBound]) _))
+      (show κ + w * (2 * h * (M + M)) + 1 ≤ 5 * w * h * M by nlinarith [Nat.mul_le_mul_right M argumentInProof_399]) _))
     have k2Impl := Nat.mul_le_mul_left (M * a) ((Nat.pow_le_pow_left (Nat.le_succ M) e).trans (symGt M e))
     have k3 := Nat.mul_lt_mul_of_pos_right ha (pow_pos (show 0 < M by omega) (e + 1))
     rw [mul_pow _ M] at k1Impl

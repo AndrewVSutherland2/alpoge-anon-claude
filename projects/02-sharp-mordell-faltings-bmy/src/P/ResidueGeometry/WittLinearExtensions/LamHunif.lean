@@ -34,15 +34,15 @@ theorem lamHunif_2 : LamSubmoduleCondition_12 := by
   have depInProof_51 : N.up = S.G (gam U) (m + 1) (m + 1) E := by
     rw [hNu, S.lamEqWittVector (Submodule.fg_span_singleton _), ← addEqSpan,
       S.wittVectorEqAdd hγ (show SubgroupZModFinrankIdentityCondition (basisVec 1 : VectorModPow p m) from finrankIdentity_4 1 1) le_rfl]
-  have hGamIdentity_8 : N'.totalDegreeIffEval = S.co (gam U) lam (o + 1) V ⊞₂ lam • negCoordinateFiltration W I₀ :=
+  have hGamIdentity_8 : N'.down = S.co (gam U) lam (o + 1) V ⊞₂ lam • negCoordinateFiltration W I₀ :=
     lamHunif_5.trans (lamSubmoduleSubfield p W Dg S U lam o ι 0 hU hI ok).1
-  have hGamIdentity_10 : N.totalDegreeIffEval = S.co (gam U) lam (m + 1) E ⊞₂ lam • negCoordinateFiltration W I₁ :=
+  have hGamIdentity_10 : N.down = S.co (gam U) lam (m + 1) E ⊞₂ lam • negCoordinateFiltration W I₁ :=
     hNdImpl.trans (lamSubmoduleSubfield p W Dg S U lam m ι 1 hU hI ok).1
   have cVImpl := coneLam S hγ hV lam
   have subalgebraMatrixOfReal := coneLam S hγ hE lam
   have gVImpl := coneInProof_11 S hγ hV
   have inlInProof_2 := coneInProof_11 S hγ hE
-  have totalDegreeIffEval : N'.totalDegreeIffEval ⊞₂ N.totalDegreeIffEval =
+  have argumentInProof_518 : N'.down ⊞₂ N.down =
       (S.co (gam U) lam (o + 1) V ⊞₂ S.co (gam U) lam (m + 1) E) ⊞₂ lam • negCoordinateFiltration W (I₀ ∪ I₁) := by
     rw [hGamIdentity_8, hGamIdentity_10, UnionSdiffOfSubsetDisjointSdiffTheory.lamSubmoduleIdentity_2 hd (cVImpl.2.renamingZIdentity mvPolynomialInProof_44) (subalgebraMatrixOfReal.2.renamingZIdentity contDiffAtInProof)]
   have top : (S.G (gam U) (o + 1) (o + 1) V ⊞₂ S.G (gam U) (m + 1) (m + 1) E) ⊞₂
@@ -71,7 +71,7 @@ theorem lamHunif_2 : LamSubmoduleCondition_12 := by
   have low : ∀ γ, S.G γ (m + 1) (o + 1) Za = S.G γ (o + 1) (o + 1) V := fun γ => by
     rw [← S.addIdentityFilterEq le_rfl hj]
     exact congrArg _ hred
-  have mvPolynomialDvdAeval : ∀ γ, IsWindowRangeWeight p γ → S.G γ (o + 1) (o + 1) V ⊞₂ S.G γ (m + 1) (m + 1) E =
+  have argumentInProof_489 : ∀ γ, IsWindowRangeWeight p γ → S.G γ (o + 1) (o + 1) V ⊞₂ S.G γ (m + 1) (m + 1) E =
       S.G γ (m + 1) (o + 1) Y ⊞₂ S.G γ (m + 1) (m + 1) E := fun γ linkInProof_2 => by
     have sh := S.submoduleZMod_25 linkInProof_2 hj le_rfl (by omega : o + 1 ≤ m + 1 + c) 1 Za E hZE
     simp only [mul_one] at sh
@@ -99,9 +99,9 @@ theorem lamHunif_2 : LamSubmoduleCondition_12 := by
       RenamingDisjointCondition (I₀ ∪ I₁) (S.co (gam U) lam (o + 1) V ⊞₂ S.co (gam U) lam (m + 1) E) :=
     ⟨AddEquivToEquivTheory.topEqv (S.lamInProof_15 hγ lam (o + 1)) (S.lamInProof_15 hγ lam (m + 1)) (indepIff.2 ⟨hV, hE, hIndepEqMvPolynomial_2⟩),
       (isClosedInProof _).1.box _ (cVImpl.2.renamingZIdentity (mvPolynomialInProof_44.mono hUnionEqCoeSubset)) _ (subalgebraMatrixOfReal.2.renamingZIdentity (contDiffAtInProof.mono hUnionEqCoeSubset_2))⟩
-  obtain ⟨-, -, -, comapBound⟩ := pointSubmoduleMatrixCondition (B := FamElimInrDepNilData.cardLeMul (I₀ ∪ I₁)) ⟨hxc.1, subringIff_3.2 hxc.2⟩ (subringIff_3.2 hx)
+  obtain ⟨-, -, -, comapBound⟩ := pointSubmoduleMatrixCondition (B := RenamedBlock.ofFinset (I₀ ∪ I₁)) ⟨hxc.1, subringIff_3.2 hxc.2⟩ (subringIff_3.2 hx)
     (by rw [topEqSubmoduleSize_2]; exact top)
-  rw [zMod_14, depInProof_51, totalDegreeIffEval, ← oneSmulSubringEq]
+  rw [zMod_14, depInProof_51, argumentInProof_518, ← oneSmulSubringEq]
   have hConeIdentity_10 := (coneInProof_11 S hγ hYSubsetMulAction).2
   refine comapBound _ (subringIff_3.2 (hConeIdentity_10.renamingZIdentity fun ω ω' h => ?_)) ?_
   · rw [split, split, mvPolynomialInProof_44 fun n hn => h n (hUnionEqCoeSubset hn), contDiffAtInProof fun n hn => h n (hUnionEqCoeSubset_2 hn)]
@@ -123,7 +123,7 @@ theorem lamHunif_2 : LamSubmoduleCondition_12 := by
         show submoduleZMod_147 ω = submoduleZMod_147 ω'
         rw [split, split, show V ω = V ω' from e₁, show E ω = E ω' from e₂]
     rw [e, (matrixIdentity_19 hIndepIdentity_62 hConeIdentity_10).1, matrixIdentity, S.matrixEqMul_2 hγ le_rfl hYSubsetMulAction]
-  rw [topEqSubmoduleSize_2, mass, hGamIdentity_3, mvPolynomialDvdAeval _ hγ, zMod_8, mvPolynomialDvdAeval _ hγ']
+  rw [topEqSubmoduleSize_2, mass, hGamIdentity_3, argumentInProof_489 _ hγ, zMod_8, argumentInProof_489 _ hγ']
   have pos : ∀ u, SubmoduleMatrixSubmoduleSize u → 0 ≤ RadialMetricAction.conePairing (S.G (gam U) (m + 1) (o + 1) Y) u := fun u hu =>
     matrixNonneg (S.eqvReflSubmoduleMatrix hγ hj) (S.diffHj hγ hγ le_rfl le_rfl hj) hY hu
   have n₁ := pos _ ⟨I₁, inlInProof_2.2.mono (submoduleSize_2 contDiffAtInProof)⟩

@@ -8,7 +8,7 @@ public import P.GaloisPrimeEstimates.ProfileRealization.LamMatrix
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -28,8 +28,8 @@ theorem PairMemDomUpperData.powGt_5 {w : PairMemDomUpperData L} {ω : TotalDegre
   have hS : (1 : ℝ) ≤ S := by linarith [hreg.1.1]
   have hCardEqCardLeUniv_2 : IsUniformLocal fun o (_ : Unit) => Z o := submoduleIndep hZImpl (Equiv.funUnique Unit (expIdentity w.D q₁)).symm
   have addBoundCls : w.lamInProof ω S 1 (fun P (_ : Unit) => digitsInProof (f P)) (fun _ => w.submoduleInProof_5 β Z) :=
-    ZeroFreeHalfPlane.Field.QuantitativeImpl.lamMatrix w hS hreg.2.1 unitInProof_5 elimSym_2 (X := fun _ => Z) hCardEqCardLeUniv_2
-  have hLocIdentity_11 : Loc (w.submoduleInProof_5 β Z) := hZImpl.1.rootSharpMordellConjecture fun ω ω' e => by simp [PairMemDomUpperData.submoduleInProof_5, e]
+    ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.lamMatrix w hS hreg.2.1 unitInProof_5 elimSym_2 (X := fun _ => Z) hCardEqCardLeUniv_2
+  have hLocIdentity_11 : Loc (w.submoduleInProof_5 β Z) := hZImpl.1.of_isDeterminedBy fun ω ω' e => by simp [PairMemDomUpperData.submoduleInProof_5, e]
   have htjImpl : w.lamInProof ω S 1 (fun P => Sum.elim (fun (_ : Unit) => digitsInProof (f P)) (fun (_ : Unit) => digitsInProof (g P)))
       (Sum.elim (fun _ => w.submoduleInProof_5 β Z) (fun _ => V₂)) := by
     refine ⟨fun α => ?_, hst.2.1, fun P hP => ⟨(hst.1 P hP).1, (hst.1 P hP).2, hst.2.2 P hP, ?_⟩⟩
@@ -43,4 +43,4 @@ theorem PairMemDomUpperData.powGt_5 {w : PairMemDomUpperData L} {ω : TotalDegre
   have h1 := h.drop hreg htjImpl addBoundCls hind (by linarith) (by linarith)
   exact PairMemDomUpperData.hXConj unitInProof_5 hreg.2.1 (X := fun _ => Z) hCardEqCardLeUniv_2 h1
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

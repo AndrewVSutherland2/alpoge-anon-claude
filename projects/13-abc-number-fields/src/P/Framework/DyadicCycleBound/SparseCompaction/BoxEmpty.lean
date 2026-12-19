@@ -46,7 +46,7 @@ def SubmoduleCardCondition_4 (s α a : ℕ) (f : (zMod T → ι → F) → submo
 def submoduleInProof_87 {Q J submoduleSubmonoidEnd Kv : Type} [Fintype Q] (x : zMod T → Q × J × ((Bool ⊕ submoduleSubmonoidEnd) ⊕ Kv) → F) : submoduleInProof_3 :=
   ∏ g, ∏ q, PrImpl fun p => x g (q, p)
 def submoduleInProof_148 {Q J submoduleSubmonoidEnd Kv : Type} [Fintype Q] (x : zMod T → Q × J × (submoduleSubmonoidEnd ⊕ Kv) → F) : submoduleInProof_3 :=
-  ∏ g, ∏ q, DeductionImpl fun p => x g (q, p)
+  ∏ g, ∏ q, functionalDependenceIndicator fun p => x g (q, p)
 def submoduleInProof_93 {J submoduleSubmonoidEnd Kv : Type} (x : zMod T → J × ((Bool ⊕ submoduleSubmonoidEnd) ⊕ Kv) → F) : submoduleInProof_3 :=
   PrImpl (J := zMod T × J) fun p => x p.1.1 (p.1.2, p.2)
 def both (f : (zMod T → ι → F) → submoduleInProof_3) (g : (zMod T → κ → F) → submoduleInProof_3) (x : zMod T → ι ⊕ κ → F) : submoduleInProof_3 :=

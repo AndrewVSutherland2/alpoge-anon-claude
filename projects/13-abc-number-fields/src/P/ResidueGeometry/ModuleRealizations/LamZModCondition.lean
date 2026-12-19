@@ -105,8 +105,8 @@ def finsuppSingle_7 {A : Type} [Fintype A] (r : A → WittVectorSubfieldCarrier 
   ∑ k, Finsupp.single (matrixInProof_57 A k) (r k)
 
 open Classical in
-def actInProof_4 {A : Type} [Fintype A] (m : ℕ) (Z : A → MixedSampleSpace → ZMod (p ^ (m + 1))) : subgroupEquiv :=
-  if h : ∃ g : subgroupEquiv, ∀ k, moveVar g (isHomogeneousIdentity (Function.Embedding.refl ℕ) (basisVec (matrixInProof_57 A k) : VectorModPow p m)) =
+def actInProof_4 {A : Type} [Fintype A] (m : ℕ) (Z : A → MixedSampleSpace → ZMod (p ^ (m + 1))) : mixedRenamingGroup :=
+  if h : ∃ g : mixedRenamingGroup, ∀ k, moveVar g (isHomogeneousIdentity (Function.Embedding.refl ℕ) (basisVec (matrixInProof_57 A k) : VectorModPow p m)) =
       Z k then h.choose else 1
 
 def actSpan {S : PrimePowerFiltrationSystem D} {U : Set ℝ} {lam : ℝ≥0} {m : ℕ} (R : LamSubfieldGamLamData S U lam m) :
@@ -138,7 +138,7 @@ def PrimeNeZeroCondition_11 : Prop := ∀ (p : ℕ) [Fact p.Prime] [NeZero p] (m
     ∀ k, moveVar (actInProof_4 m Z) (isHomogeneousIdentity (Function.Embedding.refl ℕ) (basisVec (matrixInProof_57 A k) : VectorModPow p m)) = Z k
 
 def LamSubgroupEquivCondition : Prop := PrimeNeZeroCondition_3 fun {p} _ _ {_} _ S U lam m =>
-  ∀ (R : LamSubfieldGamLamData S U lam m) (h h' : subgroupEquiv) (g : stableGLModPow p m) (v : IsUnitRealZMODConditionCarrier p) (j : ℕ), v 0 = 0 →
+  ∀ (R : LamSubfieldGamLamData S U lam m) (h h' : mixedRenamingGroup) (g : stableGLModPow p m) (v : IsUnitRealZMODConditionCarrier p) (j : ℕ), v 0 = 0 →
       v.IsUnitRealZMODConditionCondition → j ≤ m + 1 →
     g.1 (basisVec 0) = basisVec 0 → valuationStrictBound g (hyp 1 0) = hyp 1 0 →
     (∀ l, v l ≠ 0 → moveVar h' (isHomogeneousIdentity (Function.Embedding.refl ℕ) (basisVec l : VectorModPow p m)) =
@@ -191,7 +191,7 @@ def LamSubmoduleCondition_3 : Prop := PrimeNeZeroCondition_11 → LamSubgroupEqu
     LamSubfieldGamLamData S U lam m,
   ∀ {A σ : Type} [Fintype A] [DecidableEq A] [Fintype σ] (Z : A → MixedSampleSpace → ZMod (p ^ (m + 1)))
       (w : Matrix σ A (WittVectorSubfieldCarrier p)) a
-    (g : subgroupEquiv), IsUniformLocal (fun ω α => Z α ω) → OrthonormalCondition w → g • actSpan R Z w a =
+    (g : mixedRenamingGroup), IsUniformLocal (fun ω α => Z α ω) → OrthonormalCondition w → g • actSpan R Z w a =
         actSpan R (fun α => moveVar g (Z α)) w a
 
 def LamSubmoduleCondition_8 : Prop := PrimeNeZeroCondition_11 → LamSubgroupEquivCondition → PrimeSubmoduleCondition_3 →
@@ -220,21 +220,21 @@ open ArithmeticProofFramework.ResidueGeometry (PrimeFieldClosure VectorModPow st
 
 variable {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p} {D : PrimeDigitModel W}
 
-def factorialMatrixMatrix {S : PrimePowerFiltrationSystem D} {U : Set ℝ} {lam : ℝ≥0} {m : ℕ} (R : LamSubfieldGamLamData S U lam m) (h : subgroupEquiv)
+def factorialMatrixMatrix {S : PrimePowerFiltrationSystem D} {U : Set ℝ} {lam : ℝ≥0} {m : ℕ} (R : LamSubfieldGamLamData S U lam m) (h : mixedRenamingGroup)
     (g : stableGLModPow p m) (a : ℕ) :
-    MatrixZModCondition W.M :=
-  MatrixZModCondition.map (R.hφ.comp (W.rank_act h)) (MatrixZModCondition.map (R.X.act.coneStep g) (R.X.nlImpl a))
+    OppositeFiltrationPair W.M :=
+  OppositeFiltrationPair.map (R.hφ.comp (W.rank_act h)) (OppositeFiltrationPair.map (R.X.act.coneStep g) (R.X.nlImpl a))
 
 def LamSubmoduleCondition_6 : Prop := PrimeNeZeroCondition_3 fun {p} _ _ {_} _ S U lam m => ∀ R : LamSubfieldGamLamData S U lam m,
-  ∀ {A : Type} [Fintype A] [DecidableEq A] (Z : A → MixedSampleSpace → ZMod (p ^ (m + 1))) (h : subgroupEquiv) (g : stableGLModPow p m)
+  ∀ {A : Type} [Fintype A] [DecidableEq A] (Z : A → MixedSampleSpace → ZMod (p ^ (m + 1))) (h : mixedRenamingGroup) (g : stableGLModPow p m)
       (l : A),
     IsUniformLocal (fun ω α => Z α ω) → g.1 (basisVec 0) = basisVec 0 → valuationStrictBound g (hyp 1 0) = hyp 1 0 →
     (∀ k, moveVar h (isHomogeneousIdentity (Function.Embedding.refl ℕ) (g.1 (basisVec (matrixInProof_57 A k)))) = Z k) →
-    ∀ a, (factorialMatrixMatrix R h g (matrixInProof_57 A l)).DifferentiableOnIccCondition (S.gramEqDet (gam U) (m + 1) Z a)
+    ∀ a, (factorialMatrixMatrix R h g (matrixInProof_57 A l)).PairingsCancelOnSteps (S.gramEqDet (gam U) (m + 1) Z a)
 
 def LamSubmoduleCondition_4 : Prop := PrimeNeZeroCondition_11 → LamSubgroupEquivCondition → PrimeNeZeroCondition_3 fun {p} _ _ {_} _ S U lam m => ∀ R :
     LamSubfieldGamLamData S U lam m,
-  ∀ {A : Type} [Fintype A] [DecidableEq A] (Z : A → MixedSampleSpace → ZMod (p ^ (m + 1))) (h : subgroupEquiv) (g : stableGLModPow p m)
+  ∀ {A : Type} [Fintype A] [DecidableEq A] (Z : A → MixedSampleSpace → ZMod (p ^ (m + 1))) (h : mixedRenamingGroup) (g : stableGLModPow p m)
       (l : A),
     IsUniformLocal (fun ω α => Z α ω) → g.1 (basisVec 0) = basisVec 0 → valuationStrictBound g (hyp 1 0) = hyp 1 0 →
     (∀ k, moveVar h (isHomogeneousIdentity (Function.Embedding.refl ℕ) (g.1 (basisVec (matrixInProof_57 A k)))) = Z k) →
@@ -261,7 +261,7 @@ def LamZModCondition : Prop := PrimeNeZeroCondition_11 → LamSubgroupEquivCondi
         (Function.update (fun k => isHomogeneousIdentity ι (basisVec (i k) : VectorModPow p m)) l
             (isHomogeneousIdentity ι (∑ k, c k • basisVec (i k) : VectorModPow p m))) l N ∧
       N.up = S.wittVectorLow (gam U) lam ι (aevalIdentity_2 (∑ k, c k • basisVec (i k) : VectorModPow p m)) ∧
-      N.totalDegreeIffEval = S.wittVectorLow (gam U) lam ι (hyp (1 : stableGLModPow p m) (i l))
+      N.down = S.wittVectorLow (gam U) lam ι (hyp (1 : stableGLModPow p m) (i l))
 
 end Arithmetic.AllDegreesForm.ModFibreTransportBotData
 
@@ -280,7 +280,7 @@ open ArithmeticProofFramework.ResidueGeometry (PrimeFieldClosure VectorModPow st
 theorem linesLam (data : LamCondition_7) (dataInProof_12 : PrimeNeZeroCondition_11) (move : ArithmeticAllDegreesFormCondition_34)
     (base : LamSubmoduleCondition_10)
     (congr : LamSubmoduleCondition_7) (zMod_5 : LamSubmoduleCondition_3) (names : PrimeSubmoduleCondition_3) (pull : LamSubmoduleCondition_8) (comapBound : LamSubmoduleCondition_6)
-    (dataInProof_13 : LamSubmoduleCondition_4) (indepFunGt : LamSubmoduleCondition_5) (mvPolynomialDvdAeval : SubmoduleZModCondition_16) (second : LamZModCondition)
+    (dataInProof_13 : LamSubmoduleCondition_4) (indepFunGt : LamSubmoduleCondition_5) (argumentInProof_489 : SubmoduleZModCondition_16) (second : LamZModCondition)
     (dataInProof_14 : PrimeNeZeroCondition_4)
     (maxIdentity : PrimeNeZeroCondition_7) : LamCondition_4 := by
   intro _ supportEqAlgebraMap lines p _ _ W _ D S U lam m hU hI ok
@@ -306,7 +306,7 @@ theorem linesLam (data : LamCondition_7) (dataInProof_12 : PrimeNeZeroCondition_
   · intro A B _ _ _ _ Z Z' hZImpl hZ'
     exact indepFunGt dataInProof_12 hCardEqBy_5 comapBound dataInProof_13 dataInProof_14 maxIdentity p W D S U lam m hU hI ok R Z Z' hZImpl hZ'
   · intro σ _ _ E a α γ i χ ne hE hl
-    exact mvPolynomialDvdAeval p W D S U lam m hU hI ok E a α γ i χ ne hE hl
+    exact argumentInProof_489 p W D S U lam m hU hI ok E a α γ i χ ne hE hl
   · intro ι A _ _ i l c hc
     exact second dataInProof_12 hCardEqBy_5 comapBound dataInProof_13 dataInProof_14 maxIdentity p W D S U lam m hU hI ok R ι i l c hc
 
@@ -341,10 +341,10 @@ open ArithmeticProofFramework.ResidueGeometry (PrimeFieldClosure VectorModPow st
 
 namespace ArithmeticAllDegreesFormCondition_34
 
-theorem locIdentity_4 {Γ : Type} (a b : subgroupEquiv) (Z : MixedSampleSpace → Γ) : moveVar (a * b) Z = moveVar a (moveVar b Z) := by
+theorem locIdentity_4 {Γ : Type} (a b : mixedRenamingGroup) (Z : MixedSampleSpace → Γ) : moveVar (a * b) Z = moveVar a (moveVar b Z) := by
   rfl
 
-theorem eIdentity {Γ : Type} (a : subgroupEquiv) (Z : MixedSampleSpace → Γ) : moveVar a⁻¹ (moveVar a Z) = Z := by
+theorem eIdentity {Γ : Type} (a : mixedRenamingGroup) (Z : MixedSampleSpace → Γ) : moveVar a⁻¹ (moveVar a Z) = Z := by
   rw [← locIdentity_4, inv_mul_cancel]
   rfl
 
@@ -390,7 +390,7 @@ private theorem submoduleSubfieldMatrix {p : ℕ} [Fact p.Prime] (m : ℕ) {σ :
 
 private theorem gamIdentity_5 {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} {D : PrimeDigitModel W} [W.IsDense]
     (S : PrimePowerFiltrationSystem D)
-    {U : Set ℝ} {lam : ℝ≥0} (ok : SubringLamCondition p (gam U) lam) {m : ℕ} (g : subgroupEquiv) {a : VectorModPow p m}
+    {U : Set ℝ} {lam : ℝ≥0} (ok : SubringLamCondition p (gam U) lam) {m : ℕ} (g : mixedRenamingGroup) {a : VectorModPow p m}
     (ha : SubgroupZModFinrankIdentityCondition a) {i : ℕ}
     (hi : i ≤ m + 1) :
     g • S.wittVectorLow (gam U) lam (Function.Embedding.refl ℕ) (isHomogeneousMemAlgebraMap a i) =

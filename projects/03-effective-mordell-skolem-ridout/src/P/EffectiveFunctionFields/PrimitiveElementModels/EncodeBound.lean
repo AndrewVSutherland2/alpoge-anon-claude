@@ -32,7 +32,7 @@ public theorem encodeBound : RedData := by
   have hMulEqAlgebraMap : ∀ o, AlgOfSize (G s) E'.y (lt o) := by
     rintro (_ | l)
     · exact hy1 none
-    · exact algOfSize_4 (hG.valuationStrictBound_2 s).le (algOfSizeGtElim Z (hw.2.2 l))
+    · exact algOfSize_4 (hG.lt_apply s).le (algOfSizeGtElim Z (hw.2.2 l))
   have hform : ∀ j, AlgOfSize (G (G s)) E'.y (formsEncodeBound cone j) := by
     intro j
     have icc_28 : ∀ q, Bounded (ρ + 3) (isHomogeneousEqEval_2 ρ θ u
@@ -67,7 +67,7 @@ public theorem encodeBound : RedData := by
       exact pow_ne_zero _ ((map_ne_zero _).2 cone.ne_zero.2.2)
     · rw [map_pow, map_pow, hden, ← mul_pow, cone.residueNeEval.1]
   set g2 := G (G s) with hg2
-  have hs2Impl : s + 2 ≤ g2 := hG.addLeMax 2 s
+  have hs2Impl : s + 2 ≤ g2 := hG.add_le_iterate 2 s
   have hτ : Fintype.card E'.τ ≤ g2 := by
     change Fintype.card (Option E.τ) ≤ g2
     rw [Fintype.card_option]
@@ -76,14 +76,14 @@ public theorem encodeBound : RedData := by
   have hFc : E'.FamImpl g2 (formsEncodeBound cone) := ⟨hτ, by rw [Fintype.card_fin]; omega, hform⟩
   have hFMemDep : E'.FamImpl g2 (fun i : Fin d => cone.y ^ (i : ℕ)) :=
     ⟨hτ, by rw [Fintype.card_fin]; omega, fun i => hpowImpl i (by have := i.2; omega)⟩
-  have hAlgOfSizeIdentity_49 : ∀ o, AlgOfSize g2 E'.y (lt o) := fun o => algOfSize_4 (hG.valuationStrictBound_2 _).le (hMulEqAlgebraMap o)
+  have hAlgOfSizeIdentity_49 : ∀ o, AlgOfSize g2 E'.y (lt o) := fun o => algOfSize_4 (hG.lt_apply _).le (hMulEqAlgebraMap o)
   obtain ⟨F', hCone_19, hCone_20, hCone_22⟩ := monicEqNatDegree_6 cone
   have hmem : ∀ o, lt o ∈ Submodule.span (gen (formsEncodeBound cone)) (Set.range fun i : Fin d => cone.y ^ (i : ℕ)) :=
     fun o => submoduleMembership_19 _ hCone_19 hCone_20 hCone_22 (cone.residueNeEval.2 o)
   choose a ha hx using fun o =>
     spanInProof_20 E' g2 (Fin (n + 2)) (Fin d) (formsEncodeBound cone) _ (lt o) hFc hFMemDep (hAlgOfSizeIdentity_49 o) (hmem o)
-  have hContinuousEqContinuousFderiv : E'.FamImpl (G g2) (formsEncodeBound cone) := ⟨hFc.1.trans (hG.valuationStrictBound_2 _).le, hFc.2.1.trans (hG.valuationStrictBound_2 _).le,
-    fun j => algOfSize_4 (hG.valuationStrictBound_2 _).le (hFc.2.2 j)⟩
+  have hContinuousEqContinuousFderiv : E'.FamImpl (G g2) (formsEncodeBound cone) := ⟨hFc.1.trans (hG.lt_apply _).le, hFc.2.1.trans (hG.lt_apply _).le,
+    fun j => algOfSize_4 (hG.lt_apply _).le (hFc.2.2 j)⟩
   choose p q hp hq hq0Impl hpq using fun o j =>
     quotInProof_4 E' (G g2) (Fin (n + 2)) (formsEncodeBound cone) (a o j) hContinuousEqContinuousFderiv (ha o j).2 (ha o j).1
   obtain ⟨D₀, hCone_24, hCone_32, hCone_28, hFactorialIdentity, hidImpl⟩ := polynomialNeNum (formsEncodeBound cone) cone.y lt a p q hp hq hq0Impl hpq hx
@@ -93,12 +93,12 @@ public theorem encodeBound : RedData := by
       have := hw.2.1
       have : (Fintype.card ι + 1) * d ≤ (s + 1) * s := Nat.mul_le_mul (by omega) hds
       nlinarith [hPowEqPowLePowRight_42, toIntegerInProof, hMvPolynomialEqZero]
-    exact h1.trans (hG.powLeSize (i := 1) (by norm_num) le_rfl)
+    exact h1.trans (hG.iterate_mono (i := 1) (by norm_num) le_rfl)
   have hPowBound_78 : G (G g2) = G^[4] s := rfl
   have hbig : (Fintype.card (Option ι) * d + 1) * G (G g2) + d ≤ G^[2000] s := by
     rw [hPowBound_78]
-    exact hG.up (hG.add_memInProof (hG.up (hG.mulLeMax hN le_rfl) (by norm_num : 5 ≤ 6))
-      (hds.trans (hG.bLePow 6 s))) (by norm_num)
+    exact hG.up (hG.add_le_iterate_succ (hG.up (hG.mul_le_iterate_succ hN le_rfl) (by norm_num : 5 ≤ 6))
+      (hds.trans (hG.le_iterate 6 s))) (by norm_num)
   set m := D₀.totalDegree with hm
   have hDne : homogeneousComponent m D₀ ≠ 0 := mvPolynomialNeZero_5 hFactorialIdentity
   have isHomogeneousTotalDegree_4 : (homogeneousComponent m D₀).IsHomogeneous m := homogeneousComponent_isHomogeneous m D₀

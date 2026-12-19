@@ -317,7 +317,7 @@ theorem _root_.Arithmetic.AllDegreesForm.GaussianGeometryMethod.contMatrix : Hei
         rw [e]
         exact ⟨hw, fun _ _ => rfl⟩
       | insert b s hb ih =>
-        obtain ⟨frame, pts⟩ := ih
+        obtain ⟨frame, argumentInProof_498⟩ := ih
         set w₀ := matrixInProof_31 top bot (fun β => if β ∈ s then c β else 0) w with hw₀
         have hNeInProof : top b ≠ bot b := hs.2 b b
         have mat : (Matrix.of fun α l =>
@@ -336,7 +336,7 @@ theorem _root_.Arithmetic.AllDegreesForm.GaussianGeometryMethod.contMatrix : Hei
         · unfold MatrixCondition_2
           rw [mat]
           exact updateRowInProof frame hNeInProof _
-        · rw [← pts a cond, SubReadSurjReadData.mvPolynomialEqAeval, SubReadSurjReadData.mvPolynomialEqAeval, mat]
+        · rw [← argumentInProof_498 a cond, SubReadSurjReadData.mvPolynomialEqAeval, SubReadSurjReadData.mvPolynomialEqAeval, mat]
           rcases cond b with h0 | hl
           · simp [h0]
           · exact C.mvPolynomialDvdAeval E _ a (top b) (bot b) 0 _ hNeInProof hU frame fun m => by simpa using hl m

@@ -92,15 +92,15 @@ def SizeDepthCondition_2 : Prop := ∀ a β, arithmeticInProof_35 a β * (1 + 2 
 def OneCondition : Prop := MonotoneConditionCondition → MvPolynomialBoundedDegreeCondition → (∀ a, CharZeroMvPolynomialCondition_4 a (arithmeticInProof a)^[81]) → GermSizeCondition → CharZeroGermCondition_4 →
   NumberFieldMvPolynomialCondition_134
 def OneCondition_2 : Prop := UltrafilterLogDerivatives.mvPolynomialMatrix.NumberFieldFinitePlaceCondition_4 → One.MatrixPrimeCondition_2 → PrimesMatrixCondition_2 → NumberFieldGermCondition_10
-def LangConditionCondition_2 : Prop := CharZeroGermCondition → PrimeCharPCondition_4 → InrInlCarrier → CharZeroGermCondition_12
-def LangConditionCondition : Prop := CharZeroGermCondition → GermSizeCondition → LogFinInfCondition → MvPolynomialBoundedDegreeCondition_11 → CharZeroGermCondition_6 → CharZeroGermCondition_3 → GermFinInfCondition →
+def ExistsSeparatingTangentBasis : Prop := CharZeroGermCondition → PrimeCharPCondition_4 → InrInlCarrier → CharZeroGermCondition_12
+def ExistsDerivMatrixPlaceBounds : Prop := CharZeroGermCondition → GermSizeCondition → LogFinInfCondition → MvPolynomialBoundedDegreeCondition_11 → CharZeroGermCondition_6 → CharZeroGermCondition_3 → GermFinInfCondition →
   NumberFieldGermCondition_10 → NumberFieldGermCondition_5
-def LangCondition_17 : Prop := MvPolynomialBoundedDegreeCondition → CharZeroGermCondition → LogFinInfCondition → CharZeroGermCondition_6 → NumberFieldMvPolynomialCondition_134 → NumberFieldGermCondition_5 → CharZeroGermCondition_12 → NumberFieldMvPolynomialCondition_6 →
+def ExceptionalOrDiscrBound : Prop := MvPolynomialBoundedDegreeCondition → CharZeroGermCondition → LogFinInfCondition → CharZeroGermCondition_6 → NumberFieldMvPolynomialCondition_134 → NumberFieldGermCondition_5 → CharZeroGermCondition_12 → NumberFieldMvPolynomialCondition_6 →
   NumberFieldMatrixCondition_12 → NumberFieldMvPolynomialCondition_149
-def LangCondition_12 : Prop := EffectiveLogDerivatives.mvPolynomialMatrix.NumberFieldMinpolyCondition → CharZeroGermCondition → GermSizeCondition → LogFinInfCondition → EtaleCoordinatesCardCondition → NumberFieldMvPolynomialCondition_149 →
+def ExceptionalOrDiscrBoundOfLargeHeight : Prop := EffectiveLogDerivatives.mvPolynomialMatrix.NumberFieldMinpolyCondition → CharZeroGermCondition → GermSizeCondition → LogFinInfCondition → EtaleCoordinatesCardCondition → NumberFieldMvPolynomialCondition_149 →
   NumberFieldMvPolynomialCondition_112
-def LangCondition_10 : Prop := MonotoneConditionCondition → MvPolynomialBoundedDegreeCondition → CharZeroCondition.NumberFieldInfinitePlaceCondition_2 → IntermediateFieldSubmoduleMatrixData NumberFieldQuotOfSizeCondition → IntermediateFieldSubmoduleMatrixData MvPolynomialCardCondition_9 →
-  IntermediateFieldSubmoduleMatrixData LangImpl.NumberFieldPolynomialCondition → NumberFieldMvPolynomialCondition_154
+def DiscrBoundLinearInHeight : Prop := MonotoneConditionCondition → MvPolynomialBoundedDegreeCondition → CharZeroCondition.NumberFieldInfinitePlaceCondition_2 → IntermediateFieldSubmoduleMatrixData NumberFieldQuotOfSizeCondition → IntermediateFieldSubmoduleMatrixData MvPolynomialCardCondition_9 →
+  IntermediateFieldSubmoduleMatrixData PairHeightBounds.NumberFieldPolynomialCondition → NumberFieldMvPolynomialCondition_154
 def TowerConditionCondition_3 : Prop := LogFinInfCondition → SizeDepthCondition_2
 def TowerConditionCondition_4 : Prop := NumberFieldMvPolynomialCondition_112 → NumberFieldMvPolynomialCondition_154 → SizeDepthCondition_2 → TowerCondition_5
 

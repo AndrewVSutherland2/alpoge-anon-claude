@@ -27,7 +27,7 @@ theorem SatCondition.mono {θ σ θ' σ' : ℝ≥0} (h : SatCondition P R θ σ)
     _ ≤ σ * pairing R G := h G c hG hP
     _ ≤ σ' * pairing R G := mul_le_mul_of_nonneg_right hσ (mulIdentityPowEqZeroIff hG).symm.valueNonneg_57
 
-def IsSaturatedImpl (P R : PointHyperplaneModel a) : Prop :=
+def HasExtremalCompanions (P R : PointHyperplaneModel a) : Prop :=
   ∀ s t : ℚ≥0, ∃ Y Q : PointHyperplaneModel a, IsBoxSum ((s : ℝ≥0) • P) ((t : ℝ≥0) • R) Y ∧ ExpSymCondition Y Q ∧ Compatible P Q ∧ Compatible R Q
 
 variable [IsAlgClosed K] (hM : M.mass = 1)
@@ -98,7 +98,7 @@ theorem submonoidLePow {ε θ σ t : ℝ≥0} (hR : R.IsStarExtremal) (h : Compa
   have h₄ := mul_le_mul_of_nonneg_left h₁ hk.le
   linarith
 
-theorem linarSmulGe {θ σ : ℚ≥0} (hR : R.IsStarExtremal) (h : Compatible P R) (sat : IsSaturatedImpl P R) (hle : Le ((θ : ℝ≥0) • P) R)
+theorem linarSmulGe {θ σ : ℚ≥0} (hR : R.IsStarExtremal) (h : Compatible P R) (sat : HasExtremalCompanions P R) (hle : Le ((θ : ℝ≥0) • P) R)
     (hd : SatCondition P R θ σ) : Le ((θ : ℝ≥0) • P) ((σ : ℝ≥0) • R) := by
   refine linar hle (h.smul _ _) (xIdentitySmul R.topConstSmul _) ?_
   have hp : (0 : ℝ) < p - 1 := by linarith [pBound (p := p)]
@@ -122,7 +122,7 @@ theorem linarSmulGe {θ σ : ℚ≥0} (hR : R.IsStarExtremal) (h : Compatible P 
   rw [h₂] at h₁
   linarith
 
-theorem existsTopBound (hR : R.IsStarExtremal) (hP : P.IsStarExtremal) (h : Compatible P R) (sat : IsSaturatedImpl P R) {θ : ℝ≥0}
+theorem existsTopBound (hR : R.IsStarExtremal) (hP : P.IsStarExtremal) (h : Compatible P R) (sat : HasExtremalCompanions P R) {θ : ℝ≥0}
     (hθ : 1 < p * θ) (hIcoMembership : θ < 1) (hle : Le (θ • P) R) : ∃ θ' > θ, Le (θ' • P) R := by
   have h0 : θ ≠ 0 := by rintro rfl; simp at hθ
   have h2 : 2 - p * θ < 1 := by
@@ -147,7 +147,7 @@ theorem tendstoAtTop_16 (h : Compatible P R) {u : ℕ → ℝ≥0} {θ : ℝ≥0
   exact Le.ecInProof (Y := fun _ => R) hle (fun _ _ => P.topConstSmul.smul _ _) (fun _ _ => xIdentitySmul h _)
     (fun _ _ => R.topConstSmul) ⟨hc _, hc _⟩ ⟨tendsto_const_nhds, tendsto_const_nhds⟩
 
-theorem downActSmul (hR : R.IsStarExtremal) (hP : P.IsStarExtremal) (h : Compatible P R) (sat : IsSaturatedImpl P R) {θ : ℝ≥0}
+theorem downActSmul (hR : R.IsStarExtremal) (hP : P.IsStarExtremal) (h : Compatible P R) (sat : HasExtremalCompanions P R) {θ : ℝ≥0}
     (hθ : 1 < p * θ) (hle : Le (θ • P) R) : Le P R := by
   have down : ∀ {s t : ℝ≥0}, s ≤ t → Le (t • P) R → Le (s • P) R := fun hst ht =>
     (actSmul P hst).trans ht (xIdentitySmul h _)

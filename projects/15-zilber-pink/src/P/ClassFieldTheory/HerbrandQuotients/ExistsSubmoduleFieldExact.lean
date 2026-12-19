@@ -2,7 +2,7 @@ import Mathlib
 import P.ClassFieldTheory.HerbrandQuotients.SubmoduleFieldCondition
 import P.ClassFieldTheory.HerbrandQuotients.RangeLeKer
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -329,4 +329,4 @@ end AddMonoidEndTheory
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

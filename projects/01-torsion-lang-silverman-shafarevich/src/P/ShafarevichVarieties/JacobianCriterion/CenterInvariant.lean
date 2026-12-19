@@ -65,8 +65,8 @@ theorem ackMembership (gb : SubringGenCondition) (fr : LeadInlCarrier) (al : Cha
   obtain ⟨l, e, hl⟩ := al N (FractionRing A) J (toAffinePoint (algebraMap A _) G) d fun j => (h j).map _
   obtain ⟨u, u0, hu⟩ := fr N A (FractionRing A) J G d h
   obtain ⟨v, v0, hvImpl⟩ := fr N A (FractionRing A) (Option J) (fun o => o.elim (natDegreeNeEval A l) G) (fun o => o.elim 1 d) (by rintro (_ | j); exacts [isHomogeneousInProof_9 A l, h j])
-  obtain ⟨w, finsuppStrictBound, hw⟩ := fr N A (FractionRing A) Unit (fun _ => 1) (fun _ => 0) fun _ => isHomogeneous_one _ _
-  refine ⟨l, e, u * v * w, mul_ne_zero (mul_ne_zero u0 v0) finsuppStrictBound, fun L _ φ n k hk => ?_⟩
+  obtain ⟨w, argumentInProof_399, hw⟩ := fr N A (FractionRing A) Unit (fun _ => 1) (fun _ => 0) fun _ => isHomogeneous_one _ _
+  refine ⟨l, e, u * v * w, mul_ne_zero (mul_ne_zero u0 v0) argumentInProof_399, fun L _ φ n k hk => ?_⟩
   rw [map_mul, map_mul, mul_ne_zero_iff, mul_ne_zero_iff] at n
   have p := hu L φ n.1.1
   have q := hvImpl L φ n.1.2

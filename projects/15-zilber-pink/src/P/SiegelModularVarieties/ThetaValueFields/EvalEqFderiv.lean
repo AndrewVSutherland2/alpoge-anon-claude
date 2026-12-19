@@ -40,11 +40,11 @@ theorem linearIndependentMemSubmodule {L : Type} [Field L] [CharZero L] [IsAlgCl
         (fun l => le_trans ?_ (norm_le_of_mem_closedBall hw)) k))
     simpa [show w = _ from h1, padicIntDistinct] using norm_le_pi_norm w (finSuccEquiv n l)
 
-theorem evalEqFderiv (subringInProof_26 : MonodromyFramework.BasisDifferentiableCondition) (ub : MonodromyFramework.UniformBoundsImpl) (c0 : SiegelModularVarieties.SequenceOfBlowupsCondition.addSubgroupToAffine) (caImpl : MonodromyFramework.SubmoduleCharZeroCondition_2) (c2 : MonodromyFramework.MatrixIntermediateFieldCondition) (p1 : SiegelModularVarieties.IntegralClosureBounds.colIdentityMemValuationSubring) (matrixInProof_30 : PtsMatrixCondition) (eqn : SubringMvPolynomialCondition_3)
+theorem evalEqFderiv (subringInProof_26 : MonodromyFramework.BasisDifferentiableCondition) (ub : MonodromyFramework.AffineCoordinateCharts) (c0 : SiegelModularVarieties.SequenceOfBlowupsCondition.addSubgroupToAffine) (caImpl : MonodromyFramework.SubmoduleCharZeroCondition_2) (c2 : MonodromyFramework.MatrixIntermediateFieldCondition) (p1 : SiegelModularVarieties.IntegralClosureBounds.colIdentityMemValuationSubring) (matrixInProof_30 : PtsMatrixCondition) (eqn : SubringMvPolynomialCondition_3)
     (re : SiegelModularVarieties.GaloisOrbitLemmas.MvPolynomialCardCondition) (aevalNeEval : SiegelModularVarieties.GaloisOrbitLemmas.CharZeroIsAlgClosedCondition_11) (op : SiegelModularVarieties.GaloisOrbitLemmas.CharZeroIsAlgClosedCondition_5) : SubringCharZeroCondition := fun D C ζ mvPolynomialInProof_7 m n _ => by
   classical
   choose 𝓔 E1Impl using eqn D C ζ mvPolynomialInProof_7
-  obtain ⟨P, colIdentityMemValuationSubring, BinaryPolynomialImpl⟩ := mvPolynomialInProof_7.1
+  obtain ⟨P, colIdentityMemValuationSubring, argumentInProof_136⟩ := mvPolynomialInProof_7.1
   obtain ⟨matrixInProof_11, R⟩ := re m
   obtain ⟨c, Eq⟩ := aevalNeEval n m
   obtain ⟨k, hk⟩ := eventually_atTop.1 ((atTopSubmodule (P.aeval (.X (none : Option (Fin (C.r 3)))))).and
@@ -73,7 +73,7 @@ theorem evalEqFderiv (subringInProof_26 : MonodromyFramework.BasisDifferentiable
     simp [algebraMapInProof_2 φ (natCast_mem _ N) (a1 i)])) (i := I.ζ) (P.rootSet_finite ℂ) fun φ => by
       have e : ∀ s : Fin m → ℂ, aeval s (rename (fun o => Option.elim o I.ζ (I.u true))
           (P.aeval (.X none : MvPolynomial _ ℤ))) = P.aeval (s I.ζ) := fun s => by rw [aeval_rename, ← Polynomial.aeval_algHom_apply, aeval_X]; rfl
-      have := congrArg (val φ) (R _ _ y1Impl ((e S).trans (dt.loc.1 ▸ BinaryPolynomialImpl)))
+      have := congrArg (val φ) (R _ _ y1Impl ((e S).trans (dt.loc.1 ▸ argumentInProof_136)))
       rw [mvPolynomialIdentity_3 φ a1, e, valueEqZero_2] at this
       exact colIdentityMemValuationSubring.mem_rootSet.2 this
   obtain ⟨T₀, t1, A, -, -, t2⟩ := dt.ty.1

@@ -1,9 +1,9 @@
 import P.EffectiveHeightBounds.FormHeights.AlgebraMap4
-import P.EffectiveHeightBounds.LinearRecurrences.ArithmeticRoth
+import P.EffectiveHeightBounds.LinearRecurrences.SimplePositivityAssembly
 import P.EffectiveHeightBounds.FormHeights.ExplicitConstantsForm
 
 namespace Arithmetic.Roth.Subspace
-open Arithmetic.E.LamIdentityAbcStatementCondition
+open Arithmetic.E.ConstantTowerBounds
 open AbcStatement (tower)
 
 def signsExplicit (k H : ℕ) : ℕ := (fun x : ℕ => 2 ^ x)^[7] (k.factorial + H + 490)
@@ -51,13 +51,13 @@ theorem belowFactorial {m : ℕ} (hd : BelowInProof 0 y 0 d) (hn : BelowInProof 
   have c2 := @belowBelow 2 y hy
   have c3Impl := @belowBelow 3 y hy
   have side := ((c1 2).mul hn.up).mul hD
-  have N : BelowInProof 1 y 60 ((2 * arithmeticRoth_8 n D) ^ n) := (((c1 2).mul (side.add (c1 1))).belowMax hn).mono (by decide)
-  have T : BelowInProof 1 y 65 (arithmeticRoth_14 n D) :=
+  have N : BelowInProof 1 y 60 ((2 * penaltyExponent n D) ^ n) := (((c1 2).mul (side.add (c1 1))).belowMax hn).mono (by decide)
+  have T : BelowInProof 1 y 65 (matrixEntryDegBound n D) :=
     (((hn.up.mul ((side.add ((c1 2).mul hD)).add (c1 1))).add (c1 1)).mul (hn.up.add (c1 1))).mono (by decide)
-  have box : BelowInProof 2 y 80 (arithmeticRoth_17 n m D a) :=
+  have box : BelowInProof 2 y 80 (matrixCoeffHeightBound n m D a) :=
     (hm.up.up.mul (((((hm.up.up.add (c2 1)).belowMax T).mul
       ((T.mul ((ha.up.add hD).add (c1 1))).add (c1 1)).up).add ha.up.up).add (c2 1))).mono (by decide)
-  have det : BelowInProof 2 y 90 (factorialInProof_32 ((2 * arithmeticRoth_8 n D) ^ n) (arithmeticRoth_14 n D) (arithmeticRoth_17 n m D a)) :=
+  have det : BelowInProof 2 y 90 (factorialInProof_32 ((2 * penaltyExponent n D) ^ n) (matrixEntryDegBound n D) (matrixCoeffHeightBound n m D a)) :=
     (((belowFactorial_2 N).mul ((T.add (c1 2)).up.belowMax N)).mul ((N.up.mul box).add (c2 1))).mono (by decide)
   exact ((N.add (c1 1)).up.up.mul ((c3Impl 3).belowMax (((c2 2).mul hd.up.up).mul det))).mono (by decide)
 
@@ -71,11 +71,11 @@ theorem belowInProof_40 (hn : n ≤ y) (hd : d + 1 ≤ y) (ha : BelowInProof 0 y
   have L := belowTorsionBound_2 hy hd
   have ν : BelowInProof 0 y 24 (2 * a * torsionBound d) := (((c 2).mul ha).mul L).mono (by decide)
   have e : BelowInProof 0 y 30 (2 * a + 2 * a * torsionBound d + 2) := ((((c 2).mul ha).add ν).add (c 2)).mono (by decide)
-  have hBelowIdentity_3 : BelowInProof 1 y 12 (arithmeticRoth_29 d) :=
+  have hBelowIdentity_3 : BelowInProof 1 y 12 (rootOfUnityHeightDenom d) :=
     (((c1 4).mul (d0.up.pow 2)).mul (((d0.add (c 2)).exp.add (c1 1)).belowMax (d0.add (c 1)))).mono (by decide)
-  have rel : BelowInProof 1 y 40 (arithmeticRoth_19 n d (2 * a * torsionBound d)) :=
+  have rel : BelowInProof 1 y 40 (multRelationBound n d (2 * a * torsionBound d)) :=
     ((((((n0.mul ν).up.mul hBelowIdentity_3).add ((c 2).mul n0).up).add (c1 2)).belowMax n0).add (c1 1)).mono (by decide)
-  have par : BelowInProof 1 y 50 (factorialInProof_28 n (arithmeticRoth_19 n d (2 * a * torsionBound d))) :=
+  have par : BelowInProof 1 y 50 (factorialInProof_28 n (multRelationBound n d (2 * a * torsionBound d))) :=
     ((belowFactorial_2 n0).mul ((rel.add (c1 1)).belowMax n0)).mono (by decide)
   have δ := belowFactorial hy d0 n0 (((c 2).mul n0).mono (by decide)) par e
   have κ := (((((c 2).mul n0).up.mul ((c1 3).belowMax (d0.mul e))).up.up.mul δ).add (c3Impl 1)).mono (show _ ≤ 110 by decide)
@@ -115,9 +115,9 @@ theorem belowRangeSup (hn : n ≤ y) (hd : d ≤ y) (ha : BelowInProof 0 y 20 a)
   have c1 := @belowBelow 1 y hy
   have n0 : BelowInProof 0 y 0 n := belowInProof_25 hn
   have d0 : BelowInProof 0 y 0 d := belowInProof_25 hd
-  have G : BelowInProof 1 y 32 (2 * arithmeticRoth_25 d a) :=
+  have G : BelowInProof 1 y 32 (2 * modulusGapDenom d a) :=
     ((c1 2).mul ((c1 2).mul ((c1 3).belowMax (d0.mul (((c 4).mul ha).add (c 1)))))).mono (by decide)
-  have t : BelowInProof 1 y 40 (2 * arithmeticRoth_25 d a * n * a) := ((G.mul n0.up).mul ha.up).mono (by decide)
+  have t : BelowInProof 1 y 40 (2 * modulusGapDenom d a * n * a) := ((G.mul n0.up).mul ha.up).mono (by decide)
   have s := belowRange fun m (hm : m ≤ n) => belowInProof_46 hy hS hR hK (hm.trans hn) hd t
   exact (((s.mul (((c 1).add (((c 2).mul n0).mul ha)).add hD).up.up.up.up.up).add
     (G.mul (n0.add (((c 2).mul d0).mul ha)).up).up.up.up.up).add (belowBelow hy 1)).mono (by decide)
@@ -142,7 +142,7 @@ theorem rangeFactorialBound (A : ℕ → ℕ → ℕ → ℕ → ℕ) (C : ℕ �
     (Nat.succ_le_succ (Finset.sup_mono_fun fun _ _ => Nat.le_add_right _ _))
 
 omit hS hR hK in
-theorem belowInProof_63 (hd : d ≤ y) : BelowInProof 1 y 20 (arithmeticRoth_27 d) := by
+theorem belowInProof_63 (hd : d ≤ y) : BelowInProof 1 y 20 (nonTorsionHeightConst d) := by
   have c := @belowBelow 0 y hy
   have c1 := @belowBelow 1 y hy
   have d0 : BelowInProof 0 y 0 d := belowInProof_25 hd
@@ -159,7 +159,7 @@ theorem powEqTower (h z : ℕ) : (fun x : ℕ => 2 ^ x)^[h] z = tower h z := by
 theorem rangeFactorialLeSignsExplicit {S R : ℕ → ℕ → ℕ → ℕ}
     (hS : ∀ y n d t, 20 ≤ y → n ≤ y → d ≤ y → BelowInProof 0 y 0 t → BelowInProof 4 y 380 (S n d t))
     (hR : ∀ y n d, 20 ≤ y → n ≤ y → d ≤ y → BelowInProof 4 y 420 (R n 0 d)) (k H : ℕ) :
-    rangeFactorial_3 (rangeSupAlgebraMap S R arithmeticRoth_27) arithmeticAbelianHeights_16 k H ≤ signsExplicit k H := by
+    rangeFactorial_3 (rangeSupAlgebraMap S R nonTorsionHeightConst) arithmeticAbelianHeights_16 k H ≤ signsExplicit k H := by
   have hy : 20 ≤ k.factorial + H + 20 := by omega
   have key := belowRangeFactorial (k := k) (H := H) hy hS (fun n d => hR _ n d hy) (fun _ => belowInProof_63 hy)
     (by omega) (by omega)
@@ -175,7 +175,7 @@ theorem positivity_explicit : PositivityThresholdWith signsExplicit ∧ Positivi
   have le := ExplicitConstantsFormImpl.rangeFactorialLeSignsExplicit
     (S := kappa39 blockSizeInProof_7 kappa34 (kappa33 kappa32) (kappa35 kappa34) kappa36)
     (R := algebraMapInProof_16 (kappa40 (kappa39 blockSizeInProof_7 kappa34 (kappa33 kappa32) (kappa35 kappa34)
-      kappa36)) arithmeticRoth_27) (fun _ _ _ _ => ExplicitConstantsFormImpl.belowBlockSize_2)
+      kappa36)) nonTorsionHeightConst) (fun _ _ _ _ => ExplicitConstantsFormImpl.belowBlockSize_2)
     fun _ _ _ hy hn hd => ExplicitConstantsFormImpl.belowBlockSize_4 hy hn (Nat.zero_le _) hd
   exact ⟨fun k H a u simple eventually m hm => threshold k H a u simple eventually m
       (((ExplicitConstantsFormImpl.rangeFactorialBound _ _ k H).trans (le k H)).trans hm),

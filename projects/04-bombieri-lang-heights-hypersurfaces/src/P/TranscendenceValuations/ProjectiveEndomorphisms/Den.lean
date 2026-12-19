@@ -4,7 +4,7 @@ import P.TranscendenceValuations.ProjectiveLineMaps.ContainsSpecialLinearConditi
 set_option autoImplicit false
 
 noncomputable section
-namespace ProjectiveLineDynamics.SchemeSettingImpl
+namespace ProjectiveLineDynamics.PairedDifferenceHeights
 open Finset Real NumberField Height Module MvPolynomial
 
 def MvPolynomialNumberFieldCondition_3 (m : ℕ) : Prop :=
@@ -158,4 +158,4 @@ theorem finSumFinEquivFinCongr_4 (hT : ∀ m, MvPolynomialNumberFieldCondition_3
   rw [div_le_iff₀ hd, add_mul, mul_assoc, div_mul_cancel₀ _ hd.ne']
   exact h11Impl
 
-end ProjectiveLineDynamics.SchemeSettingImpl
+end ProjectiveLineDynamics.PairedDifferenceHeights

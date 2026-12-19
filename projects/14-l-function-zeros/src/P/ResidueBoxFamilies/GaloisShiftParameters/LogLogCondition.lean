@@ -1,7 +1,7 @@
 module
-public import P.ResidueBoxFamilies.GaloisShiftParameters.ArtinLSeries2
+public import P.ResidueBoxFamilies.GaloisShiftParameters.ModulusExponentRaising
 public import P.ResidueBoxFamilies.GaloisShiftParameters.LogBound
-public import P.ResidueBoxFamilies.ProductApproximation.HUSqrtNonneg
+public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
 
 @[expose] public section
 
@@ -12,11 +12,11 @@ namespace ArtinLSeries.RpowLeRpowOfExponentLeRpowOneTheory
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates ArtinLSeries.FilterExpCondition
 
 set_option maxHeartbeats 800000 in
-theorem logLogCondition : ∀ (c₂ : ℝ) (cG cS : ℕ), ArtinLSeriesCondition_14 1 c₂ cG →
-    ∀ (ϑ A a₄ CutOutInWeightContainsSpecial : ℝ) (K countableAlgebraicNumbers : ℕ), 0 < ϑ → 6 ≤ K → A + 1 ≤ K → 3 * K ≤ a₄ →
-    1000 * (⌈a₄⌉₊ + cG + cS + 3 * K + 20) ≤ countableAlgebraicNumbers →
+theorem logLogCondition : ∀ (c₂ : ℝ) (cG cS : ℕ), RefinementStepWith 1 c₂ cG →
+    ∀ (ϑ A a₄ CutOutInWeightContainsSpecial : ℝ) (K argumentInProof_456 : ℕ), 0 < ϑ → 6 ≤ K → A + 1 ≤ K → 3 * K ≤ a₄ →
+    1000 * (⌈a₄⌉₊ + cG + cS + 3 * K + 20) ≤ argumentInProof_456 →
     ∀ B : ℝ, ∃ x₀ : ℝ, ∀ x : ℝ, x₀ ≤ x → ∀ η : ℝ, 0 < η → ∀ n : ℕ, x ^ ϑ ≤ n → (n : ℝ) ≤ x ^ (0.95 : ℝ) →
-    ∀ (w : PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (h : ℝ), sc.n = n → x ^ countableAlgebraicNumbers ≤ sc.T → 0 < Real.log sc.Y →
+    ∀ (w : PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (h : ℝ), sc.n = n → x ^ argumentInProof_456 ≤ sc.T → 0 < Real.log sc.Y →
       Real.log sc.T ≤ Real.log sc.Y → Real.log sc.Y ≤ B * Real.log x → LogCondition_9 w sc h η cS →
     ∀ (q : ℕ) [NeZero q], x ^ 2 ≤ Real.log q → Real.log q ≤ x ^ 3 →
     ∀ (r N M' : ℕ) (g : Fin N → ℤ → ℕ) (e₀ G' : ℕ) (subalgebraInProof_29 : ℝ), r ≤ n → 1 ≤ N → 1 ≤ M' → AddMonoidAlgebraCondition η g → (∀ t k, g t k ≤ r) →
@@ -30,8 +30,8 @@ theorem logLogCondition : ∀ (c₂ : ℝ) (cG cS : ℕ), ArtinLSeriesCondition_
       ∃ (EsImpl : ℕ) (E ρ o ε : ℝ), (q : ℝ) * sc.T ^ 10 ≤ 2 ^ EsImpl ∧ (2 : ℝ) ^ EsImpl ≤ 2 * q * sc.T ^ 10 ∧
         0 ≤ E ∧ E ≤ max subalgebraInProof_29 0 + 1 ∧ E ≤ x ^ 6 ∧ 0 ≤ ρ ∧ ρ ≤ x ^ a₄ ∧ 0 ≤ o ∧ o ≤ sc.T ^ (-(1 / 2 : ℝ)) ∧
         0 ≤ ε ∧ ε ≤ x ^ (-(A + 1)) ∧
-        Nonempty (MvPolynomialMatrixCarrier_2 w sc h η r (Λ := Fin N × Fin M') (fun α => g α.1) (artinLSeries_16 e₀ EsImpl) E ρ o ε) := by
-  intro c₂ cG cS hG ϑ A a₄ CutOutInWeightContainsSpecial K countableAlgebraicNumbers hValuePos_4 hScInProof_4 hAK hHahnSeriesIdentity_3 hBoundedDegreeIdentity_3 B
+        Nonempty (MvPolynomialMatrixCarrier_2 w sc h η r (Λ := Fin N × Fin M') (fun α => g α.1) (initThenConst e₀ EsImpl) E ρ o ε) := by
+  intro c₂ cG cS hG ϑ A a₄ CutOutInWeightContainsSpecial K argumentInProof_456 hValuePos_4 hScInProof_4 hAK hHahnSeriesIdentity_3 hBoundedDegreeIdentity_3 B
   obtain ⟨x₁, hx₁⟩ := logBound_239
   obtain ⟨x₂, hx₂⟩ := Filter.eventually_atTop.mp
     ((tendsto_rpow_atTop hValuePos_4).eventually_ge_atTop ((cG : ℝ) + cS + 2))
@@ -45,14 +45,14 @@ theorem logLogCondition : ∀ (c₂ : ℝ) (cG cS : ℕ), ArtinLSeriesCondition_
   have hx0 : (0 : ℝ) < x := by linarith only [hx1]
   have hLogEqLogNonneg_20 : 0 ≤ Real.log x := Real.log_nonneg hx1
   have hLogLeLx : Real.log x ≤ x := (Real.log_le_sub_one_of_pos hx0).trans (by linarith only [])
-  have hAddIdentity_303 : (1000 : ℝ) * ((⌈a₄⌉₊ : ℝ) + cG + cS + 3 * K + 20) ≤ countableAlgebraicNumbers := by exact_mod_cast hBoundedDegreeIdentity_3
+  have hAddIdentity_303 : (1000 : ℝ) * ((⌈a₄⌉₊ : ℝ) + cG + cS + 3 * K + 20) ≤ argumentInProof_456 := by exact_mod_cast hBoundedDegreeIdentity_3
   have hLeCeilIdentity_9 : a₄ ≤ (⌈a₄⌉₊ : ℝ) := Nat.le_ceil a₄
   have hCastNonnegIdentity_47 : (0 : ℝ) ≤ cG := Nat.cast_nonneg _
   have hAlgebraMapDistinct_3 : (0 : ℝ) ≤ cS := Nat.cast_nonneg _
   have hK0 : (0 : ℝ) ≤ K := Nat.cast_nonneg _
-  have hByIdentity_586 : (20000 : ℝ) ≤ countableAlgebraicNumbers := by
+  have hByIdentity_586 : (20000 : ℝ) ≤ argumentInProof_456 := by
     linarith only [hAddIdentity_303, (Nat.cast_nonneg ⌈a₄⌉₊ : (0 : ℝ) ≤ ⌈a₄⌉₊), hCastNonnegIdentity_47, hAlgebraMapDistinct_3, hK0]
-  have hRpowAdd_2 : countableAlgebraicNumbers ≠ 0 := by omega
+  have hRpowAdd_2 : argumentInProof_456 ≠ 0 := by omega
   have hEvalGtInl : x ≤ sc.T := (le_self_pow₀ hx1 hRpowAdd_2).trans hT
   have hT0Impl : 0 < sc.T := by linarith only [hEvalGtInl, hx0]
   have coefficientNormInProof : 1 ≤ sc.T := by linarith only [hEvalGtInl, hx1]
@@ -71,17 +71,17 @@ theorem logLogCondition : ∀ (c₂ : ℝ) (cG cS : ℕ), ArtinLSeriesCondition_
   have hrn : (r : ℝ) ≤ n := by exact_mod_cast hr
   have hrx : (r : ℝ) ≤ x := hrn.trans hnx
   have hAddIdentity_262 : (cG : ℝ) + cS + 2 ≤ n := (hx₂ x hx₂').trans hn1
-  have hPowEqPolynomial : ∀ p y : ℝ, 0 ≤ y → p ≤ (countableAlgebraicNumbers : ℝ) * y → x ^ p ≤ sc.T ^ y := by
+  have hPowEqPolynomial : ∀ p y : ℝ, 0 ≤ y → p ≤ (argumentInProof_456 : ℝ) * y → x ^ p ≤ sc.T ^ y := by
     intro p y hy hp
-    calc x ^ p ≤ x ^ ((countableAlgebraicNumbers : ℝ) * y) := Real.rpow_le_rpow_of_exponent_le hx1 hp
-      _ = (x ^ (countableAlgebraicNumbers : ℝ)) ^ y := Real.rpow_mul hx0.le _ _
-      _ = (x ^ countableAlgebraicNumbers) ^ y := by rw [Real.rpow_natCast]
+    calc x ^ p ≤ x ^ ((argumentInProof_456 : ℝ) * y) := Real.rpow_le_rpow_of_exponent_le hx1 hp
+      _ = (x ^ (argumentInProof_456 : ℝ)) ^ y := Real.rpow_mul hx0.le _ _
+      _ = (x ^ argumentInProof_456) ^ y := by rw [Real.rpow_natCast]
       _ ≤ sc.T ^ y := Real.rpow_le_rpow (pow_nonneg hx0.le _) hT hy
-  have hTn : ∀ (k : ℕ) (y : ℝ), 0 ≤ y → (k : ℝ) ≤ (countableAlgebraicNumbers : ℝ) * y → x ^ k ≤ sc.T ^ y := by
+  have hTn : ∀ (k : ℕ) (y : ℝ), 0 ≤ y → (k : ℝ) ≤ (argumentInProof_456 : ℝ) * y → x ^ k ≤ sc.T ^ y := by
     intro k y hy hk
     rw [← Real.rpow_natCast]
     exact hPowEqPolynomial _ _ hy hk
-  have hPowEqBy_614 : ∀ y : ℝ, 0 ≤ y → 1 ≤ (countableAlgebraicNumbers : ℝ) * y → x ≤ sc.T ^ y := by
+  have hPowEqBy_614 : ∀ y : ℝ, 0 ≤ y → 1 ≤ (argumentInProof_456 : ℝ) * y → x ≤ sc.T ^ y := by
     intro y hy hk
     simpa using hTn 1 y hy (by simpa using hk)
   have hPowEqLeSelfPow_52 : x ≤ x ^ K := le_self_pow₀ hx1 (by omega)
@@ -128,9 +128,9 @@ theorem logLogCondition : ∀ (c₂ : ℝ) (cG cS : ℕ), ArtinLSeriesCondition_
     have : ((e₀ + (G' + 1) * r : ℕ) : ℝ) ≤ EsImpl := hmodImpl.trans ((hx₁ x hWithTopIdentity n hn2).trans hPowEqBy_640)
     exact_mod_cast this
   have hLeTransIdentity_172 : e₀ ≤ EsImpl := le_trans (Nat.le_add_right _ _) hAddEqBy_111
-  have hlast : ∀ s, artinLSeries_16 e₀ EsImpl s ≤ EsImpl := by
+  have hlast : ∀ s, initThenConst e₀ EsImpl s ≤ EsImpl := by
     intro s
-    unfold artinLSeries_16
+    unfold initThenConst
     split_ifs <;> omega
   have hPowEqBy_314 : 2 * x ^ 3 ≤ sc.T ^ (1 / 2000 : ℝ) := by
     have h1 : 2 * x ^ 3 ≤ x ^ 10 := by
@@ -246,9 +246,9 @@ theorem logLogCondition : ∀ (c₂ : ℝ) (cG cS : ℕ), ArtinLSeriesCondition_
   have hbEq_2 : ((r : ℝ) + 1) * Real.log 5 + ((cG : ℝ) + cS) * Real.log sc.T ≤ ((e₀ : ℝ) - 1) * Real.log 2 := by
     push_cast at he₀
     linarith only [he₀]
-  have ofNatCond : ∀ s ≤ r, e₀ + (G' + 1) * s ≤ artinLSeries_16 e₀ EsImpl s := by
+  have ofNatCond : ∀ s ≤ r, e₀ + (G' + 1) * s ≤ initThenConst e₀ EsImpl s := by
     intro s hs
-    unfold artinLSeries_16
+    unfold initThenConst
     split_ifs with h0
     · subst h0
       simp
@@ -257,11 +257,11 @@ theorem logLogCondition : ∀ (c₂ : ℝ) (cG cS : ℕ), ArtinLSeriesCondition_
       (((e₀ + (G' + 1) * 0 : ℕ) : ℝ) - 1) * Real.log 2 := by
     simp only [mul_zero, add_zero]
     linarith only [hbEq_2, mul_nonneg hAlgebraMapDistinct_3 hValueNonneg_49]
-  have mkHu : ∀ s ≤ r, (r : ℝ) ^ 2 * (artinLSeries_16 e₀ EsImpl s : ℝ) ≤ x ^ K := by
+  have mkHu : ∀ s ≤ r, (r : ℝ) ^ 2 * (initThenConst e₀ EsImpl s : ℝ) ≤ x ^ K := by
     intro s _
-    have h1 : ((artinLSeries_16 e₀ EsImpl s : ℕ) : ℝ) ≤ EsImpl := by exact_mod_cast hlast s
+    have h1 : ((initThenConst e₀ EsImpl s : ℕ) : ℝ) ≤ EsImpl := by exact_mod_cast hlast s
     have h2 : (r : ℝ) ^ 2 ≤ x ^ 2 := pow_le_pow_left₀ (Nat.cast_nonneg _) hrx 2
-    have h3 : (r : ℝ) ^ 2 * (artinLSeries_16 e₀ EsImpl s : ℝ) ≤ x ^ 2 * (3 * x ^ 3) :=
+    have h3 : (r : ℝ) ^ 2 * (initThenConst e₀ EsImpl s : ℝ) ≤ x ^ 2 * (3 * x ^ 3) :=
       mul_le_mul h2 (h1.trans hPowEqBy_579) (Nat.cast_nonneg _) (pow_nonneg hx0.le 2)
     have h4 : x ^ 2 * (3 * x ^ 3) ≤ x ^ 6 := by
       have e1 : x ^ 6 = x * x ^ 5 := by ring
@@ -271,10 +271,10 @@ theorem logLogCondition : ∀ (c₂ : ℝ) (cG cS : ℕ), ArtinLSeriesCondition_
     linarith only [h3, h4, hPowEqPowLePowRight_162]
   have hAddCommIdentity_2 : x ^ (-((K : ℝ) * c₂)) ≤ (x ^ K) ^ (-c₂) :=
     le_of_eq (by rw [← Real.rpow_natCast, ← Real.rpow_mul hx0.le]; congr 1; ring)
-  have hCardEqCardUnionLe : ∀ s ≤ r, Real.log ((2 : ℝ) ^ artinLSeries_16 e₀ EsImpl s) ≤ sc.T ^ (1 / 2000 : ℝ) := by
+  have hCardEqCardUnionLe : ∀ s ≤ r, Real.log ((2 : ℝ) ^ initThenConst e₀ EsImpl s) ≤ sc.T ^ (1 / 2000 : ℝ) := by
     intro s _
     rw [Real.log_pow]
-    have h1 : ((artinLSeries_16 e₀ EsImpl s : ℕ) : ℝ) * Real.log 2 ≤ EsImpl * Real.log 2 :=
+    have h1 : ((initThenConst e₀ EsImpl s : ℕ) : ℝ) * Real.log 2 ≤ EsImpl * Real.log 2 :=
       mul_le_mul_of_nonneg_right (by exact_mod_cast hlast s) hLogIdentity_300.le
     linarith only [h1, hLogEqBy_277, hPowEqBy_314]
   have hValuationBoundIdentity_2 : ∀ s ≤ r, (r : ℝ) * Real.log 5 + cS * Real.log sc.T + cG * Real.log sc.T + Real.log 2 ≤
@@ -308,10 +308,10 @@ theorem logLogCondition : ∀ (c₂ : ℝ) (cG cS : ℕ), ArtinLSeriesCondition_
     linarith only [h1, h2]
   have hrs : r ≤ sc.n := by rw [hsn]; exact hr
   obtain ⟨S', -⟩ := hG (x ^ K) hΘ w sc h η r (Fin N × Fin M') (fun α => g α.1)
-    (fun s => e₀ + (G' + 1) * s) (artinLSeries_16 e₀ EsImpl) G' (max subalgebraInProof_29 0) (n : ℝ) (sc.T ^ (-(3 / 5 : ℝ)))
+    (fun s => e₀ + (G' + 1) * s) (initThenConst e₀ EsImpl) G' (max subalgebraInProof_29 0) (n : ℝ) (sc.T ^ (-(3 / 5 : ℝ)))
     (x ^ (-((K : ℝ) * c₂))) (3 * (n : ℝ) * Real.log sc.Y) (sc.T ^ (1 / 1000 : ℝ) - 30 * Real.log sc.T) 0
     ((r : ℝ) * Real.log 5 + cS * Real.log sc.T) hrs (fun ℓ k hk => sizesInProof_7 ℓ.1 k hk) (fun ℓ k => hg ℓ.1 k) ofNatCond
-    (by simp [artinLSeries_16]) dvdRflAlg
+    (by simp [initThenConst]) dvdRflAlg
     (by
       intro s _
       show e₀ + (G' + 1) * s + G' + 1 ≤ e₀ + (G' + 1) * (s + 1)

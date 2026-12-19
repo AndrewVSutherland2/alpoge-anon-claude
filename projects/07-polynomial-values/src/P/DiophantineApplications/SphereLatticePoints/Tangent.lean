@@ -110,13 +110,13 @@ def PrimesPadicNormCondition : Prop := ∀ (f : ℤ) (v : ℚ), f ≠ 0 → (∀
 
 def TorsionChoiceCondition : Prop := FinrankSubmoduleCondition_5 → SubmoduleFinrankCondition_11 → PrimesPadicNormCondition → MvPolynomialCondition_7
 def TorsionChoiceCondition_3 : Prop := ContinuousDifferentiableAtCondition.DerivationValuationCondition → MvPolynomialParCondition_2
-def TorsionChoiceCondition_2 : Prop := ContinuousDifferentiableAtCondition.DerivationValuationCondition → FieldRangeSubfieldCondition → EtaleCoordinatesPrimesCondition → V.TorsionImpl.CharZeroTowerConstantsCondition_2 → MvPolynomialParCondition_2 →
+def TorsionChoiceCondition_2 : Prop := ContinuousDifferentiableAtCondition.DerivationValuationCondition → FieldRangeSubfieldCondition → EtaleCoordinatesPrimesCondition → V.NumberFieldCounting.CharZeroTowerConstantsCondition_2 → MvPolynomialParCondition_2 →
   MvPolynomialCondition_7 → MvPolynomialParCondition
 def AvoidsCentersCondition_2 : Prop := UltrafilterNumberFieldCondition → MvPolynomialParCondition → CoprimeCoeffConditionCondition
 def ChoiceCondition_3 : Prop := Choice → CoprimeCoeffConditionCondition → MvPolynomialParCondition_3
 
 theorem framesRelation (values : ContinuousDifferentiableAtCondition.DerivationValuationCondition) (ambientImpl : UltrafilterNumberFieldCondition) (fderivIdentity_2 : FieldRangeSubfieldCondition)
-    (pole : EtaleCoordinatesPrimesCondition) (rank : V.TorsionImpl.CharZeroTowerConstantsCondition_2) (choice : Choice) (box : FinrankSubmoduleCondition_5)
+    (pole : EtaleCoordinatesPrimesCondition) (rank : V.NumberFieldCounting.CharZeroTowerConstantsCondition_2) (choice : Choice) (box : FinrankSubmoduleCondition_5)
     (component : SubmoduleFinrankCondition_11) (integral : PrimesPadicNormCondition) (parInProof_22 : TorsionChoiceCondition) (castNonnegDivNonneg : TorsionChoiceCondition_3)
     (sequence : TorsionChoiceCondition_2) (relation : AvoidsCentersCondition_2) (frames : ChoiceCondition_3) : MvPolynomialParCondition_3 :=
   frames choice (relation ambientImpl (sequence values fderivIdentity_2 pole rank (castNonnegDivNonneg values) (parInProof_22 box component integral)))

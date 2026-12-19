@@ -47,12 +47,12 @@ theorem natAbsInProof_17 {ν : ℤ} (hν : ν ≠ 0) {V : L} {c : ℕ → L} {d 
   have h1 : ν * V ∈ subringInProof_15 T := aMemO.2 fun O hO => by
     rcases O.mem_or_inv_mem V with l | l
     · exact mul_mem (intCast_mem _ _) l
-    by_cases valueEqZero_27 : V = 0
-    · simp [valueEqZero_27]
+    by_cases argumentInProof_442 : V = 0
+    · simp [argumentInProof_442]
     obtain rfl | ⟨m, rfl⟩ := d.eq_zero_or_eq_succ_pred.imp id fun e => (⟨_, e⟩ : ∃ m, d = m + 1)
     · simp [hν] at h
     have e : ν * V = -∑ k ∈ Finset.range (m + 1), c k * V⁻¹ ^ (m - k) := by
-      apply mul_right_cancel₀ (pow_ne_zero m valueEqZero_27)
+      apply mul_right_cancel₀ (pow_ne_zero m argumentInProof_442)
       rw [mul_assoc, ← pow_succ', ← neg_eq_of_add_eq_zero_right h, neg_mul, Finset.sum_mul]
       congr 1
       refine Finset.sum_congr rfl fun k hk => ?_

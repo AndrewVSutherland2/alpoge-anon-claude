@@ -151,7 +151,7 @@ theorem placeIff_7 (b : FieldPointAbsoluteValueStrictData L t) (E : Intermediate
 
 end primeAlgebraicNumbers
 
-section CoeffCondition
+section Auxiliary
 
 variable {L Ω : Type} [Field L] [Field Ω] [Algebra L Ω] {t : Ω}
 
@@ -191,7 +191,7 @@ theorem existsIsAlgebraicEval (hB : ElimInrCondition L t) (hC : CardInjectiveSup
   rw [hlift, ← placeIff_7, ← placeIff_7 b' N'.1 ⟨a, haN⟩, ← hσ]
   rfl
 
-end CoeffCondition
+end Auxiliary
 
 section MvPolynomialEvalCondition_23
 

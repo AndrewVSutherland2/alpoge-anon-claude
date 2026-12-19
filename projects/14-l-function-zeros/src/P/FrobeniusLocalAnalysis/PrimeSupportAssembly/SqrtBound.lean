@@ -26,7 +26,7 @@ theorem sqrtBound_17 (d PosLinMonLinData DifferentiableCondition_2 hXIdentity_3 
     ⟨Real.sqrt x, Real.sqrt_nonneg _, (Real.sq_sqrt (by linarith)).symm⟩
   have hy4Impl : 4 ≤ y := by nlinarith
   have hyCImpl : C ≤ y := by nlinarith
-  have differentiableOnEqExp : Real.log (y ^ 2) ≤ 2 * y := by
+  have argumentInProof_397 : Real.log (y ^ 2) ≤ 2 * y := by
     rw [Real.log_pow]
     have := Real.log_le_sub_one_of_pos (by linarith : 0 < y)
     push_cast

@@ -61,7 +61,7 @@ theorem valuationIdentityIdentity_65 {F L : Type} [Field F] [NumberField F] [Fie
     (hS : ∀ y : F, P.valuation F y < 1 ↔ w.valuation L (ι y) < 1) :
     ∃ e : ℤ, 0 < e ∧ ∀ y : F, y ≠ 0 → valuationIdentity w (ι y) = e * valuationIdentity P y := by
   obtain ⟨π, hπ⟩ := HeightOneSpectrum.valuation_exists_uniformizer F P
-  have hValueNeZero : π ≠ 0 := by
+  have argumentInProof_428 : π ≠ 0 := by
     intro h
     rw [h, map_zero] at hπ
     exact WithZero.exp_ne_zero hπ.symm
@@ -81,21 +81,21 @@ theorem valuationIdentityIdentity_65 {F L : Type} [Field F] [NumberField F] [Fie
     rw [map_inv₀, valuationIdentityIdentity_45] at h2
     omega
   refine ⟨valuationIdentity w (ι π), ?_, fun y hy => ?_⟩
-  · rw [← valuationIffValuationIdentity_3 w ((map_ne_zero ι).2 hValueNeZero), ← hS, valuationIffValuationIdentity_3 P hValueNeZero,
+  · rw [← valuationIffValuationIdentity_3 w ((map_ne_zero ι).2 argumentInProof_428), ← hS, valuationIffValuationIdentity_3 P argumentInProof_428,
       hValuationIdentityIdentity_22]
     exact one_pos
   · obtain ⟨k, hk⟩ : ∃ k, k = valuationIdentity P y := ⟨_, rfl⟩
-    have hValuationLtOne_4 : π ^ (-k) ≠ 0 := zpow_ne_zero _ hValueNeZero
+    have hValuationLtOne_4 : π ^ (-k) ≠ 0 := zpow_ne_zero _ argumentInProof_428
     have hz0Impl : y * π ^ (-k) ≠ 0 := mul_ne_zero hy hValuationLtOne_4
     have hzPImpl : valuationIdentity P (y * π ^ (-k)) = 0 := by
       rw [valuationIdentityIdentity_58 P hy hValuationLtOne_4, valuationIdentityIdentity_46, hValuationIdentityIdentity_22, mul_one]
       omega
     have hzw := hunit _ hz0Impl hzPImpl
     have hy' : y * π ^ (-k) * π ^ k = y := by
-      rw [mul_assoc, ← zpow_add₀ hValueNeZero, neg_add_cancel, zpow_zero, mul_one]
+      rw [mul_assoc, ← zpow_add₀ argumentInProof_428, neg_add_cancel, zpow_zero, mul_one]
     rw [← hk]
     conv_lhs => rw [← hy']
-    rw [map_mul, valuationIdentityIdentity_58 w ((map_ne_zero ι).2 hz0Impl) ((map_ne_zero ι).2 (zpow_ne_zero _ hValueNeZero)), hzw,
+    rw [map_mul, valuationIdentityIdentity_58 w ((map_ne_zero ι).2 hz0Impl) ((map_ne_zero ι).2 (zpow_ne_zero _ argumentInProof_428)), hzw,
       map_zpow₀, valuationIdentityIdentity_46]
     ring
 

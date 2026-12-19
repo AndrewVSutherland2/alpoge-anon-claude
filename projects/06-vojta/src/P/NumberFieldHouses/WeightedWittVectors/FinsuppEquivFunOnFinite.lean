@@ -205,7 +205,7 @@ theorem weightEqPow {w' : ElimInrCarrier m → ℕ} (hMvPolynomialEqK : ∀ l, W
 
 end special
 
-section algebraMapIff
+section Auxiliary
 variable {p : ℕ} [Fact p.Prime] {K : Type} [Field K] {r m : ℕ} {ρ : Fin 5 → MvPolynomial (IhCases r) (WittVector p K)}
   {w : WittVector p (idealMvPowerSeries K (arithmeticInProof_2 r m))} {c' : WittVector p K} {j₀ : Fin 5}
 
@@ -237,7 +237,7 @@ theorem coeffMemFinsupp {Γ : ℝ} (hw : ∀ j ≤ m, w.coeff j ∈ submoduleDep
   refine Finset.sum_congr rfl fun j _ => ?_
   ring
 
-end algebraMapIff
+end Auxiliary
 
 section sumNeClosedBall
 variable {p : ℕ} [Fact p.Prime] {K : Type} [Field K] {r m k : ℕ}

@@ -1,4 +1,4 @@
-import P.AbcPolynomialMethod.BinaryFormValueBounds.ArithmeticRothCondition
+import P.AbcPolynomialMethod.BinaryFormValueBounds.AuxParamNu
 import P.AbcPolynomialMethod.ExplicitRoth.OneBound
 
 section

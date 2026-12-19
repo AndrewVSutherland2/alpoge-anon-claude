@@ -4,8 +4,8 @@ public import P.ResidueBoxFamilies.RampProfiles.NeZeroMatrixSubringBoxData
 public import P.ResidueBoxFamilies.RampProfiles.ThinNEq
 public import P.ResidueBoxFamilies.RampProfiles.AddBoundThinThinData
 public import P.ResidueBoxFamilies.RampProfiles.Quantitative
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition2
+public import P.ResidueBoxFamilies.RampProfiles.ExistsApproximant
+public import P.ResidueBoxFamilies.RampProfiles.ExistsCoefficientNetWithTransfer
 public import P.ResidueBoxFamilies.RampProfiles.ExistsNeZeroMeasurableCondition
 public import P.ResidueBoxFamilies.ProductApproximation.ExpToNat
 
@@ -93,7 +93,7 @@ theorem logLeOfApply_4 (hH : NeZeroMeasurableConditionCondition) : ∀ ce : ℕ,
   set k₁ : ℤ := ⌈Real.log 1.47 / η⌉ with hk₁
   set grImpl := BoxShearEstimates.MeasurableCeilLtSelfPowTheory.expToNat listHeightLog hValueNonneg_21 hLe_62 0 k₁ with hgr
   have hβ : grImpl.β = h := by simp [grImpl, BoxShearEstimates.MeasurableCeilLtSelfPowTheory.expToNat]
-  have differentiableOnEqExp : Real.log 1.47 ≤ 1 / 2 := by
+  have argumentInProof_397 : Real.log 1.47 ≤ 1 / 2 := by
     have := Real.log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 1.47)
     linarith
   have hx0 : 0 ≤ Real.log 1.47 / η := div_nonneg (Real.log_nonneg (by norm_num)) hValueNonneg_21.le
@@ -107,7 +107,7 @@ theorem logLeOfApply_4 (hH : NeZeroMeasurableConditionCondition) : ∀ ce : ℕ,
     refine ⟨?_, ?_, ?_, ?_, ?_, hSet.realInProof_7, ?_, hSet.powBoundInProof_17⟩
     · rw [hK]
       have h1 : Real.log 1.47 / η ≤ 1 / 2 * η⁻¹ := by
-        rw [div_eq_mul_inv]; exact mul_le_mul_of_nonneg_right differentiableOnEqExp (inv_nonneg.2 hValueNonneg_21.le)
+        rw [div_eq_mul_inv]; exact mul_le_mul_of_nonneg_right argumentInProof_397 (inv_nonneg.2 hValueNonneg_21.le)
       have h2 := stepsInProof.eta
       have h3 := stepsInProof.ge
       nlinarith

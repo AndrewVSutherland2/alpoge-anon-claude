@@ -407,9 +407,9 @@ private theorem logBound_498 {g M : ℕ} {c : ℝ} (hc : 0 < c) (hM : 0 < M) (hA
     have h3 : S / 2 * (c₀ ^ e * Real.exp ℓ ^ B) ≤ S / 2 * (2 * A ^ e) := by linarith
     exact le_of_mul_le_mul_left h3 (by positivity)
   have hA1 : 0 < A := lt_of_lt_of_le one_pos hOneLePowIdentity_5
-  have differentiableOnEqExp := Real.log_le_log (by positivity) key2Impl
+  have argumentInProof_397 := Real.log_le_log (by positivity) key2Impl
   rw [Real.log_mul (by positivity) (by positivity), Real.log_mul (by norm_num) (by positivity), Real.log_pow,
-    Real.log_pow, Real.log_pow, Real.log_exp] at differentiableOnEqExp
+    Real.log_pow, Real.log_pow, Real.log_exp] at argumentInProof_397
   have hL : Real.log (A / c₀) = Real.log A - Real.log c₀ := Real.log_div hA1.ne' hc₀.ne'
   rw [div_mul_eq_mul_div, le_div_iff₀ hValueNonneg_25]
   have h2 : 0 ≤ Real.log 2 := Real.log_nonneg one_le_two

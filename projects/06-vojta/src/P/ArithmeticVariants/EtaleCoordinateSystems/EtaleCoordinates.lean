@@ -109,7 +109,7 @@ end EtaleCoordinates
 
 variable (G G' : ℕ → ℕ)
 
-def EtaleCoordinatesValuationCondition : Prop := ∀ (G G' : ℕ → ℕ) (X : EtaleCoordinates) (g g₁ k : ℕ) (J : ℝ), ValuationCondition G → g ≤ g₁ → g₁ ≤ G^[k] g →
+def EtaleCoordinatesValuationCondition : Prop := ∀ (G G' : ℕ → ℕ) (X : EtaleCoordinates) (g g₁ k : ℕ) (J : ℝ), IsGrowthFunction G → g ≤ g₁ → g₁ ≤ G^[k] g →
   (∀ b ≥ g, G^[k + 3] b ≤ G' b) → X.DisjointSubgroupEquivCondition G' g J → X.DisjointSubgroupEquivCondition G g₁ J
 
 def DerivationValuationCondition : Prop := ∀ (X : EtaleCoordinates) (g : ℕ) (J : ℝ), (X.DisjointSubgroupEquivCondition G g J → X.IntermediateFieldValMaskMaskData g g J) ∧
@@ -167,8 +167,8 @@ def LiftConditionSubmoduleCondition_2 : Prop := EtaleCoordinatesValuationConditi
   DerivationLamCondition G → DerivationCondition_2 G → EtaleCoordinatesPrimesCondition_3 G H → EtaleCoordinatesPrimesCondition_6 G n → EtaleCoordinatesPrimesCondition_6 G' (n + 1)
 def LiftConditionSubmoduleCondition : Prop := EtaleCoordinatesValuationCondition → ContinuousDifferentiableAtCondition.CharZeroIntermediateFieldCondition_6 → ∀ n G G₁ H G', LiftCondition_17 G G₁ H G' → DerivationValuationCondition G →
   SubmoduleCondition_12 G → EtaleCoordinatesPrimesCondition_3 G H → EtaleCoordinatesPrimesCondition_6 G n → CharZeroCondition_6 G' (· ≤ n)
-def ValuationConditionJumpCondition_2 : Prop := EtaleCoordinatesValuationCondition → ∀ G, ValuationCondition G → ValuationCondition (lLeSubring G) ∧ (∀ b, G b ≤ lLeSubring G b) ∧
-  ((∀ n, CharZeroCondition_6 (jump^[4 * n + 4] G) (· ≤ n)) → ChainLiftValidData (lLeSubring G) fun G' => CharZeroCondition_6 G' fun _ => True)
+def ValuationConditionJumpCondition_2 : Prop := EtaleCoordinatesValuationCondition → ∀ G, IsGrowthFunction G → IsGrowthFunction (lLeSubring G) ∧ (∀ b, G b ≤ lLeSubring G b) ∧
+  ((∀ n, CharZeroCondition_6 (jump^[4 * n + 4] G) (· ≤ n)) → HoldsAbove (lLeSubring G) fun G' => CharZeroCondition_6 G' fun _ => True)
 def BlockSizeComputableCondition_4 : Prop := ∀ B blockSizeImpl : ℕ → ℕ, Computable B → Computable blockSizeImpl → Computable (jumpBaseBound B blockSizeImpl)
 def PairConditionCondition_4 : Prop := ∀ e C, PairMvPolynomialCondition e C → PairCondition_3
 

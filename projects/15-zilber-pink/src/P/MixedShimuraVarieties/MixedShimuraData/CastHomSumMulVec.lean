@@ -1,4 +1,4 @@
-import P.MixedShimuraVarieties.MixedShimuraData.RelativeInequalityAt
+import P.MixedShimuraVarieties.MixedShimuraData.ComplexStructureMatches
 import P.MixedShimuraVarieties.MixedShimuraData.SumMulVecDotProductNeg
 
 set_option autoImplicit false
@@ -19,7 +19,7 @@ theorem submoduleIdentityMapSumEq (φ : K →ₗ[ℚ] ℚ) (x : MatrixMvPolynomi
   rw [← convRhsPiEqSumUnivEq_3, submoduleIdentity_23, submoduleIdentity_23]
   exact (map_sum φ.mapMatrix _ _).trans (Finset.sum_congr rfl fun _ _ => mvPolynomialIdentity_39 φ _ _)
 theorem finrankIdentity_11 (f : K →+* K') (x : MatrixMvPolynomialCondition n K) : (finrankLeMinpoly ρ K x).map f = finrankLeMinpoly ρ K' (f ∘ x) := by ext; simp [submoduleIdentity_23, mvPolynomialInProof_5, Matrix.sum_apply]
-theorem castIdentity_11 (x : MatrixMvPolynomialCondition n ℚ) : finrankLeMinpoly ρ K (ofRealIdentity_3 K x) = mvPolynomialInProof_5 K (ρ x) := (finrankIdentity_11 (Rat.castHom K) x).symm.trans (by rw [convRhsPiEqSumUnivEq_3]; rfl)
+theorem castIdentity_11 (x : MatrixMvPolynomialCondition n ℚ) : finrankLeMinpoly ρ K (cast K x) = mvPolynomialInProof_5 K (ρ x) := (finrankIdentity_11 (Rat.castHom K) x).symm.trans (by rw [convRhsPiEqSumUnivEq_3]; rfl)
 theorem iffMatrixMapAdd {G : ℕ} {A : matrixSymplecticGroup G K} : SubringIsHomogeneousOneData A ↔ ∀ φ : K →ₗ[ℚ] ℚ, SubringIsHomogeneousOneData (A.map φ) := by
   have e : ∀ φ : K →ₗ[ℚ] ℚ, (Aᵀ * J (Fin G) K + J (Fin G) K * A).map φ = (A.map φ)ᵀ * J (Fin G) ℚ + J (Fin G) ℚ * A.map φ := fun φ => by
     rw [Matrix.map_add _ φ.map_add, show J (Fin G) K = mvPolynomialInProof_5 K (J (Fin G) ℚ) from (castInProof_5 (Rat.castHom K)).symm, algebraMapEqMul_2, algebraMapEqMul_3]; rfl
@@ -55,22 +55,22 @@ theorem gEqInl (c : K) (h : SubringIsHomogeneousOneData a) (v : subringInProof_9
   obtain ⟨p, q⟩ := ((M g r).2.1 K _ c).2 ⟨a, v, S, h, h', rfl⟩
   generalize analyticAtIdentity c a v S = A at p q
   obtain ⟨Λ, l⟩ := ρ.exists_leftInverse_of_injective (LinearMap.ker_eq_bot.2 P.inj)
-  refine ⟨∑ i, ∑ j, A i j • ofRealIdentity_3 K (Λ (single i j 1)), mEqN fun φ => ?_⟩
+  refine ⟨∑ i, ∑ j, A i j • cast K (Λ (single i j 1)), mEqN fun φ => ?_⟩
   obtain ⟨x, e⟩ := (P.mulMemLinearMap (A.map φ)).1 ⟨iffMatrixMapAdd.1 p φ, φ (-c), fun j => funext fun i => by
     have := congrArg φ (congrFun (q j) i)
     by_cases e : i = .inl (Fin.natAdd g j) <;> simpa [low, e] using this⟩
   rw [submoduleIdentityMapSumEq, ← e, ← show Λ (ρ x) = x from LinearMap.congr_fun l x, e, matrix_eq_sum_single (A.map φ)]
   refine congrArg ρ (funext fun k => ?_)
-  simp only [map_sum, Function.comp, Finset.sum_apply, Pi.smul_apply, ofRealIdentity_3, smul_eq_mul, map_apply]
+  simp only [map_sum, Function.comp, Finset.sum_apply, Pi.smul_apply, cast, smul_eq_mul, map_apply]
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
   rw [mul_comm, ← Rat.smul_def, map_smul, ← mul_one (φ _), ← smul_eq_mul (φ _), ← smul_single, map_smul]; simp [mul_comm]
 omit M in
 theorem mulIdentity_480 (x y : MatrixMvPolynomialCondition n K) : finrankLeMinpoly ρ K (ad D.L K x *ᵥ y) = finrankLeMinpoly ρ K x * finrankLeMinpoly ρ K y - finrankLeMinpoly ρ K y * finrankLeMinpoly ρ K x := by
-  have : ∀ u, finrankLeMinpoly ρ K (ad D.L K (ofRealIdentity_3 K u) *ᵥ y) = finrankLeMinpoly ρ K (ofRealIdentity_3 K u) * finrankLeMinpoly ρ K y - finrankLeMinpoly ρ K y * finrankLeMinpoly ρ K (ofRealIdentity_3 K u) := fun u =>
+  have : ∀ u, finrankLeMinpoly ρ K (ad D.L K (cast K u) *ᵥ y) = finrankLeMinpoly ρ K (cast K u) * finrankLeMinpoly ρ K y - finrankLeMinpoly ρ K y * finrankLeMinpoly ρ K (cast K u) := fun u =>
     mEqN fun φ => by
       rw [submoduleIdentityMapSumEq, Matrix.map_sub _ φ.map_sub, castIdentity_11, algebraMapEqMul_2, algebraMapEqMul_3, submoduleIdentityMapSumEq, ← P.colIdentity, ← castHomIdentity_2]
       exact congrArg (fun A => ρ (φ ∘ (A *ᵥ y))) (algebraMapIdentity_2 (Rat.castHom K) u).symm
-  rw [show x = ∑ i, x i • ofRealIdentity_3 K (Pi.single i 1) from funext fun j => by simp [ofRealIdentity_3, Pi.single_apply, apply_ite (Rat.cast : ℚ → K)]]
+  rw [show x = ∑ i, x i • cast K (Pi.single i 1) from funext fun j => by simp [cast, Pi.single_apply, apply_ite (Rat.cast : ℚ → K)]]
   simp only [sumIdentity_2, matrixMapSmulEq, sum_mulVec, smul_mulVec, map_sum, map_smul, this, Finset.sum_mul, Finset.mul_sum, smul_mul_assoc,
     mul_smul_comm, smul_sub, Finset.sum_sub_distrib]
 theorem aevalIdentity_2 (e : finrankLeMinpoly ρ K x = analyticAtIdentity c a v S) : SubringIsHomogeneousOneData a ∧ S.IsSymm := by
@@ -80,7 +80,7 @@ theorem aevalIdentity_2 (e : finrankLeMinpoly ρ K x = analyticAtIdentity c a v 
 theorem addIdentity_301 (e : finrankLeMinpoly ρ K x = analyticAtIdentity c a v S) (e' : finrankLeMinpoly ρ K y = analyticAtIdentity c' a' v' S') : finrankLeMinpoly ρ K (ad D.L K x *ᵥ y) =
     analyticAtIdentity 0 (a * a' - a' * a) (a * v' - a' * v + c' • v - c • v') (bkImpl v v' + (2 * c') • S - (2 * c) • S') := by
   rw [P.mulIdentity_480, e, e', ((M g r).1 K _ _ 0 _ _ _ _ _ _).2.2.2.2 (P.aevalIdentity_2 M e).1 (P.aevalIdentity_2 M e').1]
-theorem castHomEqIffEq : finrankLeMinpoly ρ K (ofRealIdentity_3 K D.w) = analyticAtIdentity (-1) 0 0 0 := by
+theorem castHomEqIffEq : finrankLeMinpoly ρ K (cast K D.w) = analyticAtIdentity (-1) 0 0 0 := by
   rw [castIdentity_11, P.w, OptimalSubvarieties.submatrixIdentity_2, mulIdentityInjectiveEq M]
   exact (mulIdentitySurjectiveEq (Rat.castHom K) _ _ _ _).trans (by simp)
 theorem zModIff {k : ℕ} (e : finrankLeMinpoly ρ K x = analyticAtIdentity c a v S) :

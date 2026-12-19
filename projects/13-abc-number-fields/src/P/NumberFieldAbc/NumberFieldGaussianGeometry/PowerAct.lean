@@ -17,7 +17,7 @@ private theorem keySumConstEq_2 {A : ArithmeticGaussianGeometry} {𝔽 : Type} [
   exact (mul_left_cancel₀ hd key).symm
 
 theorem powerAct : NumberFieldBasisCondition := by
-  intro power act A 𝔽 _ _ ω E uniformMordellCountSharpEqRoot scalar powerAct_4 heightInProof_8 powerAct_3
+  intro power act A 𝔽 _ _ ω E argumentInProof_166 scalar powerAct_4 heightInProof_8 powerAct_3
   have : Nonempty (Fin (finrank ℚ 𝔽)) := ⟨⟨0, Module.finrank_pos⟩⟩
   choose T' hT' using fun ℓ : Nat.Primes => power (A.pl ℓ).T (Fin (finrank ℚ 𝔽))
   let h : ∀ ℓ, ClosedSubMatrixActData (A.pl ℓ).T (T' ℓ) (Fin (finrank ℚ 𝔽)) := fun ℓ => (hT' ℓ).some
@@ -32,8 +32,8 @@ theorem powerAct : NumberFieldBasisCondition := by
             grpOver := fun ℓ ι _ => E.subInProof_84 ℓ (h ℓ) ι
             hGrpOverIdentity_2 := fun _ _ => rfl
             hGrpOverIdentity := fun ℓ _ _ S => E.keyCardEq ℓ (h ℓ) S
-            subInProof_17 := fun ℓ _ _ _ _ S S' => E.directSumSubmodulesIdentity_10 ℓ (h ℓ) S S'
-            grpOverIdentity := fun ℓ _ _ _ _ t S S' => E.comapSubmoduleIdentity_26 ℓ (h ℓ) t S S'
+            subInProof_17 := fun ℓ _ _ _ _ S S' => E.directSumIdentity_10 ℓ (h ℓ) S S'
+            grpOverIdentity := fun ℓ _ _ _ _ t S S' => E.comapIdentity_26 ℓ (h ℓ) t S S'
             aevalEqValuationSubring := a
             hAppEqGrpOver := fun ℓ g ι _ S => E.appEqAct ℓ (h ℓ) (a ℓ) (ha ℓ) g ι S
             op := fun ℓ _ _ _ _ t X => (h ℓ).subInProof_88 ω t X
@@ -54,9 +54,9 @@ theorem powerAct : NumberFieldBasisCondition := by
             ext := E.ext Unit
             hEqInProof_11 := hEqInProof_11
             ext_top := CompleteRankLattice.aEqTop (((hEqInProof_11 ⊤).trans A.mass).trans E.B.mass.symm).ge
-            hMap_44 := fun U hU => uniformMordellCountSharpEqRoot.2.1 Unit U hU
+            hMap_44 := fun U hU => argumentInProof_166.2.1 Unit U hU
             hRedIdentity := fun π U => (heightInProof_8 π).2.2.2 U },
-    ⟨{ toNumberFieldBasisFinrankActData_2 := ⟨E.b, E.b_eq, E.st, E.act, uniformMordellCountSharpEqRoot.1, E.zEqW Unit,
+    ⟨{ toNumberFieldBasisFinrankActData_2 := ⟨E.b, E.b_eq, E.st, E.act, argumentInProof_166.1, E.zEqW Unit,
           fun ℓ _ _ _ _ t S => E.finrankIdentity_15 ℓ (h ℓ) t S⟩
        pow := h
        hGrpOverIdentity_5 := fun ℓ _ _ S => E.grpOverIdentity_10 ℓ (h ℓ) S

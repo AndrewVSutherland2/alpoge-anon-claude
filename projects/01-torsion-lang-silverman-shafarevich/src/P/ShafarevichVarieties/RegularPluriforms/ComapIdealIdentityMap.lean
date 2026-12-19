@@ -22,7 +22,7 @@ theorem comapIdealIdentityMap : RingsProductRootAdaptData → IsAlgebraicConditi
     obtain ⟨ι, t, b⟩ := exists_isTranscendenceBasis' E R
     obtain ⟨e⟩ := Cardinal.mk_eq_nat_iff.1 (b.cardinalMk_eq_trdeg.trans hn)
     exact ⟨_, b.comp_equiv e.symm⟩
-  obtain ⟨s₁, mapDomainEqDegree⟩ := o.toAddEquivInProof E R r ψ idealIdentity aevalDistinct_2
+  obtain ⟨s₁, argumentInProof_483⟩ := o.toAddEquivInProof E R r ψ idealIdentity aevalDistinct_2
   refine ⟨s₁ + 4, fun L _ _ _ _ ι finrankEqSubmodule w => by_contra fun h => ?_⟩
   let _ : Algebra AlgebraicNumbersImpl R := ((algebraMap E R).comp (algebraMap AlgebraicNumbersImpl E)).toAlgebra
   have : IsScalarTower AlgebraicNumbersImpl E R := IsScalarTower.of_algebraMap_eq fun _ => rfl
@@ -38,7 +38,7 @@ theorem comapIdealIdentityMap : RingsProductRootAdaptData → IsAlgebraicConditi
       (congrArg (algebraMap F _) (hj ⟨c, a⟩)).trans (IsScalarTower.algebraMap_apply L F _ c).symm,
       (transcendental_algebraMap_iff (algebraMap F (AlgebraicClosure F)).injective).2 t⟩
   obtain ⟨g, g0Impl, hg⟩ := algebraMapLeMul (algebraMap L F) j M0
-  obtain ⟨T, _, _, i', j', li, valuationEqMatrix⟩ := mapDomainEqDegree L F _ ι (algebraMap L F) j g (by
+  obtain ⟨T, _, _, i', j', li, valuationEqMatrix⟩ := argumentInProof_483 L F _ ι (algebraMap L F) j g (by
     rw [Fintype.card_prod, Fintype.card_fin, Fintype.card_fin]
     exact (Nat.le_add_right _ 4).trans (Nat.le_mul_of_pos_right _ tendstoGtAtTop)) finrankEqSubmodule g0Impl fun z => by
       obtain ⟨c, ν, m, q⟩ := hM z

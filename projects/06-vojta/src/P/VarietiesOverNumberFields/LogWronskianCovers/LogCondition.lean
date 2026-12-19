@@ -1,14 +1,14 @@
 import P.VarietiesOverNumberFields.LogWronskianCovers.DepthBound
 import P.VarietiesOverNumberFields.LogWronskianCovers.LogLeAddOfNonnegRight
 import P.VarietiesOverNumberFields.LogWronskianCovers.AdjoinRange
-import P.ArithmeticVariants.ExplicitTowerBounds.ValueHNSupportIdentity
+import P.ArithmeticVariants.ExplicitTowerBounds.AtlasBoundOfTangentBound
 
 namespace Arithmetic.TowerBounds
 open Arithmetic.V Arithmetic.TowerFactorials
 
 theorem towerCondition_7 : TowerLogCondition_4 := towerCondition_4.2 arithmeticInProof_250
 
-theorem langUnfold : TowerLogCondition_5 := by
+theorem smoothHypersurface_heightBound : TowerLogCondition_5 := by
   have lang := arithmeticInProof_208
   unfold TowerLogCondition at lang
   have h := powGtErr lang

@@ -9,27 +9,27 @@ open SubgroupZModCondition (SingleSubmoduleSpanCoprimeData)
 open Decompositions (StdIsUnitSepKaData ProjectiveVarietiesCondition diagonalFMembershipDiagonal)
 variable {N l R : ℕ} {H : SingleSubmoduleSpanCoprimeData N l}
 
-theorem matrixInProof_747 {K : Type} [Field K] {w : diagonalFMembershipDiagonal l} {g g' : FlipCondition N K} (s : SubMatrixRelEqCases H w g g') (δ : StdIsUnitSepKaData H K) {r : Fin N → Fin N}
+theorem matrixInProof_747 {K : Type} [Field K] {w : diagonalFMembershipDiagonal l} {g g' : FlipCondition N K} (s : NormalizedMonomialMatrix H w g g') (δ : StdIsUnitSepKaData H K) {r : Fin N → Fin N}
     (e : ∀ a, H.wt (r a) = w (H.wt a)) : matrixInProof_2 H H r g' :=
   have m := s.mon.fderivIdentity s.inv
   have i : g' * g = 1 := mul_eq_one_comm.1 s.inv
   ⟨δ, s.hm.fderivIdentity s.inv, fun a p =>
     have z : H.wt (r a) ≠ 0 := fun z => p (w.map_eq_zero_iff.1 ((e a).symm.trans z))
-    have c := m.scalarColumnImage z (i := a) (by rw [e, w.symm_apply_apply])
+    have c := m.apply_eq_zero_of_ne z (i := a) (by rw [e, w.symm_apply_apply])
     ⟨z, let ⟨b, f⟩ := Decompositions.valueNeZero_27 i (r a); not_not.1 (mt (c b) f) ▸ f, c, fun j f => m a j fun u =>
       f (H.one _ _ (by rw [e, u, w.apply_symm_apply]) z).symm⟩,
   fun a j p q => m a j fun u => q (w.symm.map_eq_zero_iff.1 (u.symm.trans p)), fun a k p => by
     have := congrFun₂ i a a
-    rwa [mul_apply, Finset.sum_eq_single_of_mem (r a) (Finset.mem_univ _) fun c _ u => by rw [s.mon.scalarColumnImage (by simp [p]) (e a) c u, mul_zero],
+    rwa [mul_apply, Finset.sum_eq_single_of_mem (r a) (Finset.mem_univ _) fun c _ u => by rw [s.mon.apply_eq_zero_of_ne (by simp [p]) (e a) c u, mul_zero],
       s.idealEqLog _ a k p (e a), mul_one, one_apply_eq] at this⟩
 theorem existsIsUnitFactorial_5 (σ : Std H) (s : Sc R H.L) (h : 99 ≤ R) {w : diagonalFMembershipDiagonal l} (d : ∀ b, ∃ a, H.wt a = w (H.wt b)) (c : ℕ) (e : subgroupInProof R 6 ≤ c) : ∃ δ δ' : FlipCondition N ℤ,
-    (∃ (k : Type) (_ : Field k), IsUnit (c.factorial : k) ∧ ∃ g g' : FlipCondition N k, SubMatrixRelEqCases H w g g') →
-      ∀ (A : Type) [CommRing A] (r : A), c.factorial * r = 1 → SubMatrixRelEqCases H w (aevalEqPolynomial_2 r δ) (aevalEqPolynomial_2 r δ') := by
+    (∃ (k : Type) (_ : Field k), IsUnit (c.factorial : k) ∧ ∃ g g' : FlipCondition N k, NormalizedMonomialMatrix H w g g') →
+      ∀ (A : Type) [CommRing A] (r : A), c.factorial * r = 1 → NormalizedMonomialMatrix H w (aevalEqPolynomial_2 r δ) (aevalEqPolynomial_2 r δ') := by
   choose r hr using d
   obtain ⟨D', δ', b1Impl, b2Impl, b3Impl⟩ := den σ s s h r
   have MvPolynomialTotalDegreeCondition_10 : 5 * R + 9 ≤ R ^ 5 := le_trans (by nlinarith) (Nat.pow_le_pow_right (by omega) (by omega : 2 ≤ 5))
-  obtain ⟨D, hD⟩ : ∃ D, D = (isKillingDistinct H.L ℤ).det * D' := ⟨_, rfl⟩
-  obtain ⟨δ, hδ⟩ : ∃ δ, δ = (isKillingDistinct H.L ℤ).adjugate * (δ'ᵀ * isKillingDistinct H.L ℤ) := ⟨_, rfl⟩
+  obtain ⟨D, hD⟩ : ∃ D, D = (killingMatrix H.L ℤ).det * D' := ⟨_, rfl⟩
+  obtain ⟨δ, hδ⟩ : ∃ δ, δ = (killingMatrix H.L ℤ).adjugate * (δ'ᵀ * killingMatrix H.L ℤ) := ⟨_, rfl⟩
   have a1 : BoundedDegreeCondition_3 R (2 * R ^ 5) D := hD ▸ ((matrixDet_8 h s.1 s.isKillingDistinct).mul b1Impl).le h
   have a2 : ∀ a b, BoundedDegreeCondition_3 R (2 * R ^ 5) (δ a b) := fun a b => hδ ▸ (matrixDetDet s.1 (fun i j => by
     rw [adjugate_apply]
@@ -43,11 +43,11 @@ theorem existsIsUnitFactorial_5 (σ : Std H) (s : Sc R H.L) (h : 99 ≤ R) {w : 
   obtain ⟨c3Impl, ofNatCond⟩ := b3Impl k g' (matrixInProof_747 q γ hr)
   have c1 : (D : k) ≠ 0 := by rw [hD, Int.cast_mul, ← detIdentity_10]; exact mul_ne_zero γ.isKillingDistinct.ne_zero c3Impl
   have c2 : δ.map (Int.cast : ℤ → k) = (D : k) • g := by
-    have t : g'ᵀ * isKillingDistinct H.L k = isKillingDistinct H.L k * g := by
+    have t : g'ᵀ * killingMatrix H.L k = killingMatrix H.L k * g := by
       conv_lhs => rw [← q.hm.isKillingDistinct q.inv, ← mul_assoc, ← mul_assoc, ← transpose_mul, q.inv, transpose_one, one_mul]
     change (Int.castRingHom k).mapMatrix δ = _
-    rw [hδ, hD, map_mul, map_mul, RingHom.map_adjugate, show (Int.castRingHom k).mapMatrix (isKillingDistinct H.L ℤ) = isKillingDistinct H.L k from
-      Matrix.ext fun _ _ => by simp [isKillingDistinct], show (Int.castRingHom k).mapMatrix δ'ᵀ = (D' : k) • g'ᵀ from congrArg transpose ofNatCond,
+    rw [hδ, hD, map_mul, map_mul, RingHom.map_adjugate, show (Int.castRingHom k).mapMatrix (killingMatrix H.L ℤ) = killingMatrix H.L k from
+      Matrix.ext fun _ _ => by simp [killingMatrix], show (Int.castRingHom k).mapMatrix δ'ᵀ = (D' : k) • g'ᵀ from congrArg transpose ofNatCond,
       smul_mul_assoc, t, mul_smul_comm, ← mul_assoc, adjugate_mul, smul_mul_assoc, one_mul, smul_smul, Int.cast_mul, detIdentity_10, mul_comm]
   have AlgebraicNumbersProjCondition : 4 * R ^ 5 + 9 ≤ R ^ 6 := by have := Nat.le_self_pow (n := 5) (by omega) R; rw [pow_succ R 5]; nlinarith
   have z : ∀ {x y : ℤ}, BoundedDegreeCondition_3 R (4 * R ^ 5 + 8) x → BoundedDegreeCondition_3 R (4 * R ^ 5 + 8) y → (x : k) = y → x = y := fun a b f => sub_eq_zero.1 (by_contra fun o =>

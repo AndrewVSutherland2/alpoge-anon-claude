@@ -98,13 +98,13 @@ theorem DPosEtaTopIrredData.EvalDerivationPolynomialCondition.coreBranch {β : D
     (ha : Function.Injective a) : β.InjectiveInjectiveMvPolynomialEta ξ (σ.chartSize_5 ξ υ G N) π a := by
   obtain ⟨onePoint_33, hsep, hΔ⟩ := hA.chartMonic.aevalAevalNeZero
   have hG0Impl : aevalAeval ξ υ (G σ.chartSize) = 0 := onePoint_33.aeval_eq_zero
-  have hValueNeZero : 0 < π.natDegree := hd ▸ β.d_pos
+  have argumentInProof_428 : 0 < π.natDegree := hd ▸ β.d_pos
   set n := σ.irredInProof
   set t := aeval ξ π with ht
   set f := σ.chartSize_5 ξ υ G N
   set s0 := σ.s σ.chartSize 0
   set τ : Fin β.r → K := fun i => t - algebraMap k K (a i) with hτ
-  have hTranscendentalIdentity_7 : Transcendental k t := (transcendentalEqNatDegree hsep.1 hValueNeZero).1
+  have hTranscendentalIdentity_7 : Transcendental k t := (transcendentalEqNatDegree hsep.1 argumentInProof_428).1
   have inlInProof_57 : ∀ i, τ i ≠ 0 := fun i e => hTranscendentalIdentity_7 (by
     rw [hτ, sub_eq_zero] at e
     rw [e]
@@ -193,7 +193,7 @@ theorem DPosEtaTopIrredData.EvalDerivationPolynomialCondition.coreBranch {β : D
     have h2 : P.valuationIdentity ξ < 0 := lt_of_not_ge fun c => hP ((P.vAddIffValuation _).1 c)
     have hξ : P.valuationIdentity ξ = -1 := by omega
     refine ⟨hξ, ?_⟩
-    have e := congrArg (· P) (aevalEqNatDegree ξ hValueNeZero)
+    have e := congrArg (· P) (aevalEqNatDegree ξ argumentInProof_428)
     simp only [negPart_def, Finsupp.sup_apply, Finsupp.neg_apply, Finsupp.zero_apply,
       Finsupp.smul_apply, smul_eq_mul, valuationIdentityIdentity_3, hξ] at e
     rw [hd] at e

@@ -47,7 +47,7 @@ theorem valueEqZero_859 (hC : SequenceOfBlowupsCondition.AddSubgroupCardConditio
   obtain ⟨s1, s2⟩ := b1Impl s hs
   choose F' a1 a2 using fun i => (F i).2
   have sub : closedBall p.1 (r / 2) ⊆ ball p.1 r := closedBall_subset_ball (half_lt_self hr)
-  have totalDegreeIffEval := dense_iUnion_interior_of_closed (f := fun o : Option ι => o.elim (ball p.1 (r / 2))ᶜ fun i =>
+  have argumentInProof_518 := dense_iUnion_interior_of_closed (f := fun o : Option ι => o.elim (ball p.1 (r / 2))ᶜ fun i =>
       closedBall p.1 (r / 2) ∩ (fun w => F' i (w, s w)) ⁻¹' {0}) (by
     rintro (_ | i)
     · exact isOpen_ball.isClosed_compl
@@ -59,7 +59,7 @@ theorem valueEqZero_859 (hC : SequenceOfBlowupsCondition.AddSubgroupCardConditio
       · obtain ⟨i, hi⟩ := hF ⟨_, s2 w (sub (ball_subset_closedBall hw))⟩
         exact ⟨some i, ball_subset_closedBall hw, (a2 i _).symm.trans hi⟩
       · exact ⟨none, hw⟩))
-  obtain ⟨w, h1, h2⟩ := totalDegreeIffEval.exists_mem_open isOpen_ball (nonempty_ball.2 (half_pos hr) : (ball p.1 (r / 2)).Nonempty)
+  obtain ⟨w, h1, h2⟩ := argumentInProof_518.exists_mem_open isOpen_ball (nonempty_ball.2 (half_pos hr) : (ball p.1 (r / 2)).Nonempty)
   obtain ⟨_ | i, h3⟩ := Set.mem_iUnion.1 h1
   · exact (interior_subset h3 h2).elim
   refine ⟨i, aEqB_27 fun q => (a2 i q).trans (hC G d _ h S Γ hc hS.isPreconnected (F' i)
@@ -72,7 +72,7 @@ variable {𝕃 : Type} [Field 𝕃] [CharZero 𝕃] [IsAlgClosed 𝕃] {I : subm
   {ξ : Fin m → 𝕃} {c Y : ℕ} {MatrixCenDecData : MvPolynomial (Fin (n + 1)) ℤ} {𝒮 : Set (TM g r n m)} {Γ : Subgroup (submoduleAddSubmonoid (subgroupEquiv g r))}
   {ρ : Bool → Γ →* submoduleAddSubmonoid (g + r)}
 theorem subfieldGt_4 (extInProof_30 : IdealMvPolynomialCondition_4) (hP1 : F.colIdentityMemValuationSubring) (withReducibleInProof_5 : SequenceOfBlowupsCondition.SubmoduleSubalgebraSubringCondition) (matrixIdentity_5 : LieCondition) (b1Impl : B1Impl) (hA : SubgroupCoreConditionCondition_2) (lw : Lw g M)
-    (hT : IsTranscendenceBasis ℚ T) (hξ : ∀ i, ξ i ∈ subringInProof_12 T) (evalEqFderiv : CastCharZeroIntegerData I c₀ T ξ c Y MatrixCenDecData 𝒮 Γ ρ) (G : subgroupInProof_3 g r 𝕃) {l e : ℕ}
+    (hT : IsTranscendenceBasis ℚ T) (hξ : ∀ i, ξ i ∈ subringInProof_12 T) (argumentInProof_463 : CastCharZeroIntegerData I c₀ T ξ c Y MatrixCenDecData 𝒮 Γ ρ) (G : subgroupInProof_3 g r 𝕃) {l e : ℕ}
     (hl : 0 < l) (hU : ∀ a, submoduleInProof_39 l a → T 0 ^ e * G.U l a ∈ subringInProof_12 T ∧ T 0 ^ e * G.U' l a ∈ subringInProof_12 T)
     (root : ∀ k, G.j (G.ζ l k) = matrixInProof_49 (2 * l) k) (hspImpl : ∀ p ∈ 𝒮, ∃ φ : subringInProof_12 T →+* ℂ, subfieldInProof_2 G c₀ e l T ξ (val φ) p ∧
       ∀ a, IsAlgebraic ℚ a → val φ a = G.j a) (s : 𝕃 ≃ₐ[submoduleMatrix_5 T] 𝕃) (hs : ∀ a, IsAlgebraic ℚ a → s a = a) :
@@ -92,14 +92,14 @@ theorem subfieldGt_4 (extInProof_30 : IdealMvPolynomialCondition_4) (hP1 : F.col
     funext k
     rcases k with i | ⟨b, a⟩
     · simp only [f, Sum.elim_inl, inrIdentity]
-    · have hq := evalEqFderiv.comapIffValuation.evalEqFderiv.intermediateFieldAlgebraicNumbers δ.1 δ.2 p hp
-      have hp' := condDistinct evalEqFderiv b hq
-      obtain ⟨-, -, _, h1⟩ := hA g r M lw c₀ (ρ b (γ * δ⁻¹)) (evalEqFderiv.st b _).1 (coreConditionCoeffMembership evalEqFderiv b _)
+    · have hq := argumentInProof_463.comapIffValuation.evalEqFderiv.intermediateFieldAlgebraicNumbers δ.1 δ.2 p hp
+      have hp' := condDistinct argumentInProof_463 b hq
+      obtain ⟨-, -, _, h1⟩ := hA g r M lw c₀ (ρ b (γ * δ⁻¹)) (argumentInProof_463.st b _).1 (coreConditionCoeffMembership argumentInProof_463 b _)
       have h2 := (h1 _ hp'.1 hp'.2.1 l hl).2 (by rw [map_mul, map_inv]; exact coreCondition_40 (congrFun e' b))
-      have h3 := mulIdentity_33 withReducibleInProof_5 evalEqFderiv (γ * δ⁻¹) δ hp
+      have h3 := mulIdentity_33 withReducibleInProof_5 argumentInProof_463 (γ * δ⁻¹) δ hp
       rw [inv_mul_cancel_right] at h3
       show w ^ e * mulNotMemNonunits l c₀ (tj b (inrIdentity γ.1 p.2).1) a = w ^ e * mulNotMemNonunits l c₀ (tj b (inrIdentity δ.1 p.2).1) a
-      rw [h3, inrIdentityEqArithmeticAction withReducibleInProof_5 matrixIdentity_5 evalEqFderiv (γ * δ⁻¹) hq b, h2]
+      rw [h3, inrIdentityEqArithmeticAction withReducibleInProof_5 matrixIdentity_5 argumentInProof_463 (γ * δ⁻¹) hq b, h2]
   have logHeightLeFinrank : ∀ w : Fin (n + 1) → ℂ, eval w (rename (finSuccEquiv n).symm (mvPolynomialInProof_16 (mvPolynomialInProof_26 MatrixCenDecData))) =
       eval (padicIntDistinct w) (mvPolynomialInProof_16 (mvPolynomialInProof_26 MatrixCenDecData)) := fun w => eval_rename _ _ _
   have algebraMapInProof_149 : ∀ w : Option (Fin n) → ℂ, padicIntDistinct (fun i => w (finSuccEquiv n i)) = w := fun w =>
@@ -109,30 +109,30 @@ theorem subfieldGt_4 (extInProof_30 : IdealMvPolynomialCondition_4) (hP1 : F.col
   obtain ⟨q, hq, e'⟩ := valuationBound_36 extInProof_30 hP1 x hx G.j (rename (finSuccEquiv n).symm (mvPolynomialInProof_16 (mvPolynomialInProof_26 MatrixCenDecData)))
     {a | ∃ q, (padicIntDistinct a.1, q) ∈ 𝒮 ∧ a.2 = f (a.1 0) q}
     (by
-      obtain ⟨p, hp⟩ := evalEqFderiv.comapIffValuation.conn.nonempty
+      obtain ⟨p, hp⟩ := argumentInProof_463.comapIffValuation.conn.nonempty
       exact ⟨(fun i => p.1 (finSuccEquiv n i), f _ p.2), p.2, by rwa [algebraMapInProof_149], rfl⟩)
-    (fun a ⟨q, hq, _⟩ => by rw [logHeightLeFinrank]; exact (evalEqFderiv.comapIffValuation.evalEqFderiv.mem _ hq).1)
-    (fun finsuppStrictBound h0 => by
+    (fun a ⟨q, hq, _⟩ => by rw [logHeightLeFinrank]; exact (argumentInProof_463.comapIffValuation.evalEqFderiv.mem _ hq).1)
+    (fun argumentInProof_399 h0 => by
       rw [logHeightLeFinrank] at h0
-      obtain ⟨r', hr, 𝓑, b0Impl, hLocBoundIdentity, b2Impl⟩ := evalEqFderiv.comapIffValuation.evalEqFderiv.loc _ h0
+      obtain ⟨r', hr, 𝓑, b0Impl, hLocBoundIdentity, b2Impl⟩ := argumentInProof_463.comapIffValuation.evalEqFderiv.loc _ h0
       refine ⟨r', hr, Set.image2 (fun c t w => f (w 0) (inrIdentity (Function.invFun cls c).1 (t (padicIntDistinct w)))) Set.univ 𝓑,
         Set.finite_univ.image2 _ b0Impl, ?_, ?_⟩
       · rintro _ ⟨c, -, t, ht, rfl⟩
         have hm := fun w hw => (hLocBoundIdentity t ht).2 (padicIntDistinct w) (ballMembership_4 hr hw)
-        have hm' := fun w hw => evalEqFderiv.comapIffValuation.evalEqFderiv.intermediateFieldAlgebraicNumbers _ (Function.invFun cls c).2 _ (hm w hw)
+        have hm' := fun w hw => argumentInProof_463.comapIffValuation.evalEqFderiv.intermediateFieldAlgebraicNumbers _ (Function.invFun cls c).2 _ (hm w hw)
         refine ⟨fun k w hw => DifferentiableAt.differentiableWithinAt ?_, fun w hw => ⟨_, hm' w hw, rfl⟩⟩
         have d0 : DifferentiableAt ℂ (padicIntDistinct (n := n)) w := differentiableAt_pi.2 fun o => differentiableAt_apply _ _
         have d1 : DifferentiableAt ℂ (fun w => t (padicIntDistinct w)) w :=
           ((hLocBoundIdentity t ht).1 _ (ballMembership_4 hr hw)).differentiableAt.comp w d0
         have d2 : DifferentiableAt ℂ (fun w => submoduleInProof_13 (Function.invFun cls c).1 (t (padicIntDistinct w)).1) w :=
           DifferentiableAt.comp (g := submoduleInProof_13 (Function.invFun cls c).1) (f := fun w => (t (padicIntDistinct w)).1) w
-            ((withReducibleInProof_5 _ _).2 _ ((evalEqFderiv.comapIffValuation.evalEqFderiv.mem _ (hm w hw)).2 _ (Function.invFun cls c).2)).1.differentiableAt d1.fst
+            ((withReducibleInProof_5 _ _).2 _ ((argumentInProof_463.comapIffValuation.evalEqFderiv.mem _ (hm w hw)).2 _ (Function.invFun cls c).2)).1.differentiableAt d1.fst
         rcases k with i | ⟨b, a⟩
         · exact differentiableAt_pi.1 d1.snd i
         · have d3 : DifferentiableAt ℂ (fun w => mulNotMemNonunits l c₀ (tj b (submoduleInProof_13 (Function.invFun cls c).1 (t (padicIntDistinct w)).1)) a) w :=
             DifferentiableAt.comp (g := fun v => mulNotMemNonunits l c₀ (tj b v) a)
               (f := fun w => submoduleInProof_13 (Function.invFun cls c).1 (t (padicIntDistinct w)).1) w
-              (analyticAtGt_17 b1Impl b (condDistinct evalEqFderiv b (hm' w hw)).1 (condDistinct evalEqFderiv b (hm' w hw)).2.1 l a).differentiableAt d2
+              (analyticAtGt_17 b1Impl b (condDistinct argumentInProof_463 b (hm' w hw)).1 (condDistinct argumentInProof_463 b (hm' w hw)).2.1 l a).differentiableAt d2
           have mulLePow : DifferentiableAt ℂ (fun w : Fin (n + 1) → ℂ => w 0 ^ e) w := by fun_prop
           simp only [f, Sum.elim_inr, inrIdentity]
           exact mulLePow.fun_mul d3
@@ -155,7 +155,7 @@ theorem subfieldGt_4 (extInProof_30 : IdealMvPolynomialCondition_4) (hP1 : F.col
           (rename (_root_.finSuccEquiv n) : MvPolynomial (Fin (n + 1)) ℤ →ₐ[ℤ] _).toRingHom) = G.j.comp (mvPolynomialInProof_8 T) :=
         ringHom_ext' (RingHom.ext_int _ _) fun i => by simp [padicIntDistinct, mvPolynomialInProof_8, hvImpl _ (IntegralClosureBounds.aMembershipSubringMembershipMem T i), IntegralClosureBounds.commutesSubgroupEquivEq]
       rw [logHeightLeFinrank]
-      have hJ0Impl : MatrixCenDecData ≠ 0 := fun hJ0Impl => evalEqFderiv.nd (by rw [hJ0Impl]; exact dvd_zero _)
+      have hJ0Impl : MatrixCenDecData ≠ 0 := fun hJ0Impl => argumentInProof_463.nd (by rw [hJ0Impl]; exact dvd_zero _)
       refine fun h0 => mul_ne_zero (X_ne_zero (0 : Fin (n + 1))) hJ0Impl ?_
       refine IntegralClosureBounds.injectiveInProof_14 hT.1 (G.j.injective ?_)
       rw [map_zero, map_zero]
@@ -174,12 +174,12 @@ end
 
 theorem haveIConn_2 (hC : SequenceOfBlowupsCondition.AddSubgroupCardCondition) (withReducibleInProof_5 : SequenceOfBlowupsCondition.SubmoduleSubalgebraSubringCondition) (hE : IntegralClosureBounds.PtsMatrixCondition) (extInProof_30 : IdealMvPolynomialCondition_4) (hP1 : F.colIdentityMemValuationSubring) (matrixIdentity_5 : LieCondition) (b1Impl : B1Impl) (hA : SubgroupCoreConditionCondition_2)
     (hi : ValuationSubringValueGroupCondition) : CharZeroIsAlgClosedCondition_43 := by
-  intro g r M m n lw 𝕃 _ _ _ I c₀ C' t S X₀ Z T ξ ev N c Y MatrixCenDecData 𝒮 Γ ρ D evalEqFderiv p₀ hp₀ hind
+  intro g r M m n lw 𝕃 _ _ _ I c₀ C' t S X₀ Z T ξ ev N c Y MatrixCenDecData 𝒮 Γ ρ D argumentInProof_463 p₀ hp₀ hind
   classical
-  haveI := isDomainSubring hC withReducibleInProof_5 evalEqFderiv.comapIffValuation.evalEqFderiv evalEqFderiv.comapIffValuation.conn
+  haveI := isDomainSubring hC withReducibleInProof_5 argumentInProof_463.comapIffValuation.evalEqFderiv argumentInProof_463.comapIffValuation.conn
   have hT := D.mod.basis
   have hξ := subringMembership_37 D
-  obtain ⟨e₀, he₀⟩ := powMemSubring_2 hi lw D evalEqFderiv
+  obtain ⟨e₀, he₀⟩ := powMemSubring_2 hi lw D argumentInProof_463
   let W : Fin (n + 1) → subringInProof_2 𝒮 := fun i => subringInProof_180 (fun p => p.1 (finSuccEquiv n i)) fun p _ =>
     ((ContinuousLinearMap.proj (finSuccEquiv n i)).comp (ContinuousLinearMap.fst ℂ _ _)).analyticAt p
   let mvPowerSeriesDegree : MvPolynomial (Fin (n + 1)) ℚ →+* subringInProof_2 𝒮 := eval₂Hom ((coeffEqSupport 𝒮).comp (algebraMap ℚ ℂ)) W
@@ -190,7 +190,7 @@ theorem haveIConn_2 (hC : SequenceOfBlowupsCondition.AddSubgroupCardCondition) (
       (MvPolynomial.cardinalMk_le_max.trans (by simp))
     have c2 : Countable (Polynomial (MvPolynomial (Fin (n + 1)) ℚ)) := Cardinal.mk_le_aleph0_iff.1
       (Polynomial.cardinalMk_le_max.trans (by simp))
-    obtain ⟨P, hP⟩ := valueEqZero_859 hC evalEqFderiv.comapIffValuation.evalEqFderiv evalEqFderiv.comapIffValuation.conn (ι := {P : Polynomial (MvPolynomial (Fin (n + 1)) ℚ) // P.Monic})
+    obtain ⟨P, hP⟩ := valueEqZero_859 hC argumentInProof_463.comapIffValuation.evalEqFderiv argumentInProof_463.comapIffValuation.conn (ι := {P : Polynomial (MvPolynomial (Fin (n + 1)) ℚ) // P.Monic})
       (fun P => P.1.eval₂ mvPowerSeriesDegree b) fun p => by
         obtain ⟨P, h1, h2⟩ := mvPolynomialIff_7.1 (IntegralClosureBounds.aMemO_2.2 fun O h1 h2 => IntegralClosureBounds.aMemO_2.1 (hb p) O
           (fun o => by simpa using h1 ((finSuccEquiv n).symm o)) h2 : mvPowerSeriesCoeff p b ∈ subringInProof_12 fun i => p.1.1 (finSuccEquiv n i))
@@ -201,23 +201,23 @@ theorem haveIConn_2 (hC : SequenceOfBlowupsCondition.AddSubgroupCardCondition) (
   let matrixInProof_32 : Fin m → subringInProof_2 𝒮 := fun i => subringInProof_180 (fun p => p.2.2 i) fun p _ =>
     ((ContinuousLinearMap.proj i).comp ((ContinuousLinearMap.snd ℂ _ _).comp
       (ContinuousLinearMap.snd ℂ _ _))).analyticAt p
-  have iX : ∀ i, mvPowerSeriesDegree.IsIntegralElem (matrixInProof_32 i) := fun i => int _ fun p => (subringEqMvPolynomial D evalEqFderiv p.2).2.1 i
+  have iX : ∀ i, mvPowerSeriesDegree.IsIntegralElem (matrixInProof_32 i) := fun i => int _ fun p => (subringEqMvPolynomial D argumentInProof_463 p.2).2.1 i
   let U : Bool → ℕ → LtImpl (g + r) → subringInProof_2 𝒮 := fun b L a => subringInProof_180 (fun p => mulNotMemNonunits L c₀ (tj b p.2.1) a) fun p hp =>
     AnalyticAt.comp (g := fun v => mulNotMemNonunits L c₀ (tj b v) a) (f := fun p : TM g r n m => p.2.1)
-      (analyticAtGt_17 b1Impl b (condDistinct evalEqFderiv b hp).1 (condDistinct evalEqFderiv b hp).2.1 L a) (analyticAt_fst.comp analyticAt_snd)
+      (analyticAtGt_17 b1Impl b (condDistinct argumentInProof_463 b hp).1 (condDistinct argumentInProof_463 b hp).2.1 L a) (analyticAt_fst.comp analyticAt_snd)
   have toFunFinsupp : ∀ b L a E (p : 𝒮), mvPowerSeriesCoeff p (W 0 ^ E * U b L a) = p.1.1 (finSuccEquiv n 0) ^ E * mulNotMemNonunits L c₀ (tj b p.1.2.1) a :=
     fun b L a E p => by rw [map_mul, map_pow]; rfl
   have iU : ∀ b (L k E : ℕ) (a : LtImpl (g + r)), 0 < L → ∑ i, |a (.inr (Fin.natAdd g i))| ≤ 4 * L * k → e₀ k ≤ E →
       mvPowerSeriesDegree.IsIntegralElem (W 0 ^ E * U b L a) := fun b L k E a h1 h2 h3 => int _ fun p => by
     rw [toFunFinsupp, finSuccEquiv_zero]; exact he₀ p p.2 b L k E a h1 h2 (.inr h3)
-  obtain ⟨isIntegralInProof_181, φ₀, e1, e2⟩ := evalEqFderiv.pts p₀ hp₀
+  obtain ⟨isIntegralInProof_181, φ₀, e1, e2⟩ := argumentInProof_463.pts p₀ hp₀
   have linearIndependentInProof_55 : AlgebraicIndependent ℚ fun i => p₀.1 (finSuccEquiv n i) := hind.comp _ (finSuccEquiv n).injective
   obtain ⟨j, hj⟩ := intermediateFieldEqAlgebraMap hT φ₀ (by rw [funext (finSuccEquivIff.1 e1)]; exact linearIndependentInProof_55)
   have hjT : ∀ i, j (T i) = p₀.1 (finSuccEquiv n i) := fun i => (hj _ (IntegralClosureBounds.aMembershipSubringMembershipMem T i)).trans (finSuccEquivIff.1 e1 i)
   have hSpecMapIdentity : ∀ i, j (ξ i) = p₀.2.2 i := fun i => (hj _ (hξ i)).trans (e2 i).symm
   obtain ⟨h1, h2⟩ := isIntegralElemInProof_2 hE hT.1 mvPowerSeriesDegree (mvPowerSeriesCoeff ⟨p₀, hp₀⟩) j (by
     rw [hValuationLeOne_2]; exact hom_ext_of_comp_eq fun i => by rw [mvPolynomialIdentity_55, RingHom.comp_apply, mvPolynomialIdentity_55, hjT])
-  have finsuppStrictBound : p₀.1 (finSuccEquiv n 0) ≠ 0 := by rw [finSuccEquiv_zero]; exact valueNeZero_104 evalEqFderiv hp₀
+  have argumentInProof_399 : p₀.1 (finSuccEquiv n 0) ≠ 0 := by rw [finSuccEquiv_zero]; exact valueNeZero_104 argumentInProof_463 hp₀
   have natAbsBound_15 : ∀ (L : ℕ) k, ∃ z : 𝕃, 0 < L → z ∈ subringInProof_12 T ∧ j z = matrixInProof_49 (2 * L) k := fun L k => by
     by_cases hL : 0 < L
     · obtain ⟨z, hz⟩ := h1 _ (iC _ (isAlgebraicMatrix (by omega : 0 < 2 * L) k))
@@ -228,7 +228,7 @@ theorem haveIConn_2 (hC : SequenceOfBlowupsCondition.AddSubgroupCardCondition) (
     · have nn : 0 ≤ ∑ i, |a (.inr (Fin.natAdd g i))| := Finset.sum_nonneg fun _ _ => abs_nonneg _
       obtain ⟨z, -, hz⟩ := h1 _ (iU b L (∑ i, |a (.inr (Fin.natAdd g i))|).toNat _ a hL (by
         rw [Int.toNat_of_nonneg nn]; exact le_mul_of_one_le_left nn (by omega)) le_rfl)
-      exact ⟨z / T 0 ^ _, fun _ => by rw [map_div₀, hz, toFunFinsupp, map_pow, hjT, mul_div_cancel_left₀ _ (pow_ne_zero _ finsuppStrictBound)]⟩
+      exact ⟨z / T 0 ^ _, fun _ => by rw [map_div₀, hz, toFunFinsupp, map_pow, hjT, mul_div_cancel_left₀ _ (pow_ne_zero _ argumentInProof_399)]⟩
     · exact ⟨0, fun h => (hL h).elim⟩
   choose IsIntegralSubgroupCondition z1Impl using natAbsBound_15
   choose V v1 using existsIsNoetherianNoetherian
@@ -250,7 +250,7 @@ theorem haveIConn_2 (hC : SequenceOfBlowupsCondition.AddSubgroupCardCondition) (
     exact ⟨ψ, ⟨finSuccEquivIff.2 fun i => hψ _ (subtypeRange i) _ (hjT i), fun i => (hψ _ (iX i) _ (hSpecMapIdentity i)).symm,
       fun k => hψ _ (iC _ (isAlgebraicMatrix (by have := hL.pos; omega) k)) _ (z1Impl L k hL.pos).2,
       fun a ha => ⟨k false a ha, k true a ha⟩⟩, fun a ha => hψ _ (iC (j a) (ha.algHom j.toRatAlgHom)) a rfl⟩
-  refine ⟨fun p hp => (h3 p hp).imp fun _ h => h.1, fun p hp e' => ?_, subfieldGt_4 extInProof_30 hP1 withReducibleInProof_5 matrixIdentity_5 b1Impl hA lw hT hξ evalEqFderiv G hL.pos
+  refine ⟨fun p hp => (h3 p hp).imp fun _ h => h.1, fun p hp e' => ?_, subfieldGt_4 extInProof_30 hP1 withReducibleInProof_5 matrixIdentity_5 b1Impl hA lw hT hξ argumentInProof_463 G hL.pos
     (fun a ha => ⟨zMod_34 false a ha, zMod_34 true a ha⟩) (fun k => (z1Impl L k hL.pos).2) h3⟩
   obtain ⟨ψ, ⟨u1, primrecGtUnpair, wittVector, u4⟩, ha⟩ := h3 p hp
   obtain ⟨j', hj'⟩ := intermediateFieldEqAlgebraMap hT ψ (by rw [funext (finSuccEquivIff.1 u1), e']; exact linearIndependentInProof_55)

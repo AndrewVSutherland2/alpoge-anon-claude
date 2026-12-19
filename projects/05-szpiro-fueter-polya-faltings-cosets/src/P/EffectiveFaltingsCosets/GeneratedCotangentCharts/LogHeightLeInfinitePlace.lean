@@ -68,7 +68,7 @@ theorem logHeightLeInfinitePlace_2 {F : Type} [Field F] [NumberField F] {β ι :
   set absoluteValueLog_2 : AbsoluteValue F ℝ → ℝ := fun v => Real.log (⨆ i, v (x i))
   set absoluteValueLog : AbsoluteValue F ℝ → ℝ := fun v => Real.log (⨆ i, v (γ i))
   set hLogLeMul : AbsoluteValue F ℝ → ℝ := fun v => Real.log (v t) with hLogBound_37
-  have hFinitePlaceIdentity : (fun w : FinitePlace F => a * absoluteValueLog_2 w.1).HasFiniteSupport :=
+  have argumentInProof_474 : (fun w : FinitePlace F => a * absoluteValueLog_2 w.1).HasFiniteSupport :=
     (finitePlaceGtLog_3 x).subset fun w hw => right_ne_zero_of_mul hw
   have hFinitePlaceIdentity_23 : (fun w : FinitePlace F => a' * absoluteValueLog w.1).HasFiniteSupport :=
     (finitePlaceGtLog_3 γ).subset fun w hw => right_ne_zero_of_mul hw
@@ -76,7 +76,7 @@ theorem logHeightLeInfinitePlace_2 {F : Type} [Field F] [NumberField F] {β ι :
     refine (FinitePlace.hasFiniteMulSupport ht).subset fun w hw h1 => hw ?_
     simp only [hLogBound_37, ← FinitePlace.coe_apply, h1, Real.log_one, mul_zero]
   have hFinitePlaceIdentity_15 : (fun w : FinitePlace F => a * absoluteValueLog_2 w.1 + a' * absoluteValueLog w.1).HasFiniteSupport :=
-    (hFinitePlaceIdentity.union hFinitePlaceIdentity_23).subset (Function.support_add _ _)
+    (argumentInProof_474.union hFinitePlaceIdentity_23).subset (Function.support_add _ _)
   have hFinitePlaceIdentity_21 :
       (fun w : FinitePlace F => a * absoluteValueLog_2 w.1 + a' * absoluteValueLog w.1 + b * hLogLeMul w.1).HasFiniteSupport :=
     (hFinitePlaceIdentity_15.union hFinitePlaceEqBy_2).subset (Function.support_add _ _)
@@ -85,7 +85,7 @@ theorem logHeightLeInfinitePlace_2 {F : Type} [Field F] [NumberField F] {β ι :
   have orderInProof_9 : ∑ᶠ w : FinitePlace F, (a * absoluteValueLog_2 w.1 + a' * absoluteValueLog w.1 + b * hLogLeMul w.1) =
       a * ∑ᶠ w : FinitePlace F, absoluteValueLog_2 w.1 + a' * ∑ᶠ w : FinitePlace F, absoluteValueLog w.1 +
         b * ∑ᶠ w : FinitePlace F, hLogLeMul w.1 := by
-    rw [finsum_add_distrib hFinitePlaceIdentity_15 hFinitePlaceEqBy_2, finsum_add_distrib hFinitePlaceIdentity hFinitePlaceIdentity_23, mul_finsum, mul_finsum,
+    rw [finsum_add_distrib hFinitePlaceIdentity_15 hFinitePlaceEqBy_2, finsum_add_distrib argumentInProof_474 hFinitePlaceIdentity_23, mul_finsum, mul_finsum,
       mul_finsum]
   have hInfinitePlaceIdentity_17 :
       ∑ w : InfinitePlace F, (w.mult : ℝ) * (a * absoluteValueLog_2 w.1 + a' * absoluteValueLog w.1 + b * hLogLeMul w.1) =

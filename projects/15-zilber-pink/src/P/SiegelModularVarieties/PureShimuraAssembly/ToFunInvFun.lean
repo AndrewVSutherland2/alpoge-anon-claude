@@ -179,7 +179,7 @@ theorem iEqJ_32 (hW : SubringCountableCondition) (ε : ℕ) (hε : 0 < ε) (w : 
   have hj' : (j : ℤ) < ε := by exact_mod_cast hj
   have hi0Impl : (0 : ℤ) ≤ i := by positivity
   have hj0 : (0 : ℤ) ≤ j := by positivity
-  have existsDenCast : k = l := by
+  have argumentInProof_398 : k = l := by
     rcases lt_trichotomy k l with hlt | heq | hgt
     · exfalso
       have : (ε : ℤ) * k ≤ ε * l - ε := by nlinarith
@@ -188,7 +188,7 @@ theorem iEqJ_32 (hW : SubringCountableCondition) (ε : ℕ) (hε : 0 < ε) (w : 
     · exfalso
       have : (ε : ℤ) * l ≤ ε * k - ε := by nlinarith
       linarith
-  subst existsDenCast
+  subst argumentInProof_398
   have : (i : ℤ) = j := by linarith
   exact_mod_cast this
 
@@ -1040,7 +1040,7 @@ theorem powIdentity_1146 (hW : SubringCountableCondition) (hG : FiniteDimensiona
     intro τ hτ hFixingSubgroupEqIntermediateField z hz hzf hz0Impl
     obtain ⟨m, hm⟩ := hValuationIdentity_33 z hz hzf hz0Impl
     have hPowerBasis := v0NeZero e ε hε v0 hv0Impl
-    have rEqZero : v0 ^ (m * (ε / Nat.card φ.range : ℕ)) ≠ 0 := zpow_ne_zero _ hPowerBasis
+    have argumentInProof_438 : v0 ^ (m * (ε / Nat.card φ.range : ℕ)) ≠ 0 := zpow_ne_zero _ hPowerBasis
     have hνf : e.v.ν (v0 ^ (m * (ε / Nat.card φ.range : ℕ))) = e.v.ν z := by rw [map_zpow₀, hm]
     have hCardIdentity_10 : τ (v0 ^ (m * (ε / Nat.card φ.range : ℕ))) = v0 ^ (m * (ε / Nat.card φ.range : ℕ)) := by
       rw [map_zpow₀, hFixingSubgroupEqIntermediateField _ (v0MemIntermediateField e v0)]
@@ -1228,7 +1228,7 @@ theorem unfoldIsAlgClosed : SubalgebraForAllDataCondition_4 := by
   have isIntegralInProof_186 := isIntegralInProof_126 e ε hε v0 hv0Impl
   have hdim := intermediateFieldIdentity_39 e hW ε hε v0 hv0Impl
   obtain ⟨realInProof_32, onePoint_30⟩ := valuePos_184 e ε hε v0 hVDistinct
-  obtain ⟨mvPowerSeriesConstantCoeff_5, hSiegelEqBy, hFixingSubgroupMembership, hMulIdentity_12⟩ := subsemiringDepEqY e hW hG ε hε v0 (naturalInProof_46 * v0) hv0Impl
+  obtain ⟨mvPowerSeriesConstantCoeff_5, argumentInProof_350, hFixingSubgroupMembership, hMulIdentity_12⟩ := subsemiringDepEqY e hW hG ε hε v0 (naturalInProof_46 * v0) hv0Impl
     (by rw [mul_pow, hζ.pow_eq_one, one_mul, hv0Impl])
   have supportedInProof : (e.v.σ v0) ^ ε = p := by rw [← map_pow, hv0Impl, map_natCast]
   obtain ⟨ρ, hMulEqMulMem, hasCompactSupportInProof_7, valuationInProof_90⟩ := subsemiringDepEqY e hW hG ε hε (e.v.σ v0) v0 supportedInProof hv0Impl
@@ -1317,7 +1317,7 @@ theorem unfoldIsAlgClosed : SubalgebraForAllDataCondition_4 := by
         · rw [iffValuationSubringMemComap, iffValuationSubringMemComap]
           exact Iff.of_eq (congrArg (· ≤ (1 : ℝ)) (hSubsemiringDepIdentity_4 x))
         · rw [iffValuationSubringMemComap, iffValuationSubringMemComap]
-          exact Iff.of_eq (congrArg (· ≤ (1 : ℝ)) (hSiegelEqBy x))
+          exact Iff.of_eq (congrArg (· ≤ (1 : ℝ)) (argumentInProof_350 x))
         · have hx1 := (iffValuationSubringMemComap e v0 x).1 hx
           rw [iffValuationSubringMemComap]
           show e.v.ν ((ρ (e.v.σ x) - (x : ℂ) ^ p) / v0) ≤ 1
@@ -1334,7 +1334,7 @@ theorem unfoldIsAlgClosed : SubalgebraForAllDataCondition_4 := by
         · have hx1 := (iffValuationSubringMemComap e v0 x).1 hx
           rw [iffValuationSubringMemComap]
           show e.v.ν ((mvPowerSeriesConstantCoeff_5 x - (x : ℂ)) / v0) ≤ 1
-          have hlt := subLtOne_28 e hW mvPowerSeriesConstantCoeff_5 hSiegelEqBy hFixingSubgroupMembership _ hx1
+          have hlt := subLtOne_28 e hW mvPowerSeriesConstantCoeff_5 argumentInProof_350 hFixingSubgroupMembership _ hx1
           have hmem : mvPowerSeriesConstantCoeff_5 x - (x : ℂ) ∈ IntermediateField.adjoin e.K {v0} :=
             sub_mem (hst mvPowerSeriesConstantCoeff_5 (fun a => by rw [hFixingSubgroupMembership]; exact a.2) x x.2) x.2
           have hle := powIdentityIsIntegralLe e hW ε hε v0 hv0Impl _ hmem hlt
@@ -1347,7 +1347,7 @@ theorem unfoldIsAlgClosed : SubalgebraForAllDataCondition_4 := by
     · rw [h]
       exact ⟨e.v.σ.trans ρ, hSubsemiringDepIdentity_4, fun x => rfl⟩
     · rw [Set.mem_singleton_iff.1 h]
-      exact ⟨mvPowerSeriesConstantCoeff_5, hSiegelEqBy, fun x => rfl⟩
+      exact ⟨mvPowerSeriesConstantCoeff_5, argumentInProof_350, fun x => rfl⟩
   · intro d hd Γ Q _ φ hΓ hQ x hx hxf
     exact powIdentity_1146 e hW hG ε hε hεp v0 hv0Impl d hd Γ Q φ hΓ hQ x hx hxf
 

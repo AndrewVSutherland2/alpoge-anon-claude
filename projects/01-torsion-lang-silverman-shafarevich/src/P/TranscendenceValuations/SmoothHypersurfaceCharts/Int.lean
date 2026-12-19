@@ -156,7 +156,7 @@ theorem localInProof_3 : LocalImpl → SubmoduleBddAboveCondition → FiniteDime
   have dt : ∀ p, (k p).det * ((a p).det * (c p).det) * ((h'.map (A.e p)).submatrix id η).det = (g p).det := fun p => by
     rw [← det_fromBlocks_zero₂₁ _ (b p), ← det_mul, ← e, ← det_mul, ← submatrix_mul _ _ _ _ _ Function.bijective_id, Matrix.mul_assoc, ← Matrix.map_mul, e1,
       Matrix.map_one _ (map_zero _) (map_one _), Matrix.mul_one, det_submatrix_equiv_self]
-  have totalDegreeIffEval := fun p => mul_ne_zero_iff.1 (right_ne_zero_of_mul (left_ne_zero_of_mul ((dt p).trans_ne (factorialBoundIdentity.1 p))))
+  have argumentInProof_518 := fun p => mul_ne_zero_iff.1 (right_ne_zero_of_mul (left_ne_zero_of_mul ((dt p).trans_ne (factorialBoundIdentity.1 p))))
   have singleMembership : {p | ¬ (SubgroupZModFinrankIdentityCondition (A.v p) (a p) ∧ SubgroupZModFinrankIdentityCondition (A.v p) (c p))}.Finite := (factorialBoundIdentity.2.union (Set.finite_iUnion fun q : ι × (Fin s ⊕ Fin r) =>
       (A.fin (fromCols H H' q.1 q.2)).union (A.fin (h' q.2 q.1)))).subset fun p n => by_contra fun y => n (by
     simp only [Set.mem_union, Set.mem_iUnion, Set.mem_setOf_eq, not_or, not_exists, not_lt, not_not, Prod.forall] at y
@@ -169,9 +169,9 @@ theorem localInProof_3 : LocalImpl → SubmoduleBddAboveCondition → FiniteDime
     have := valuationEqOne_15 (univMembership ia) (univMembership isIntegrallyClosedMvPolynomial) (valuationEqOne_15 (u p).2.le d (valuationEqOne_15 (mul_mem (s := int (A.sumLeMul p)) (u p).2.le d)
       (univMembership (O := int (A.sumLeMul p)) fun i j => (y.2 _ i).2) ((congrArg _ (dt p)).trans y.1.2)).1).2
     exact ⟨⟨ia, this.1⟩, isIntegrallyClosedMvPolynomial, this.2⟩)
-  have boundedDegreePolynomial : DetCondition_3 A a := ⟨fun p => (totalDegreeIffEval p).1, singleMembership.subset fun p => mt And.left⟩
-  have toAffinePoint : DetCondition_3 A c := ⟨fun p => (totalDegreeIffEval p).2, singleMembership.subset fun p => mt And.right⟩
-  have bi : DetCondition_3 A fun p => (a p)⁻¹ᵀ := ⟨fun p => by simpa using (totalDegreeIffEval p).1, singleMembership.subset fun p => mt fun y => detTranspose (matrixRange lo (A.sumLeMul p) y.1)⟩
+  have boundedDegreePolynomial : DetCondition_3 A a := ⟨fun p => (argumentInProof_518 p).1, singleMembership.subset fun p => mt And.left⟩
+  have toAffinePoint : DetCondition_3 A c := ⟨fun p => (argumentInProof_518 p).2, singleMembership.subset fun p => mt And.right⟩
+  have bi : DetCondition_3 A fun p => (a p)⁻¹ᵀ := ⟨fun p => by simpa using (argumentInProof_518 p).1, singleMembership.subset fun p => mt fun y => detTranspose (matrixRange lo (A.sumLeMul p) y.1)⟩
   have tr : ∀ {σ : Type} [Fintype σ] [DecidableEq σ] (S : Matrix (Fin s ⊕ Fin r) σ E) p, idealEqLog (A.v p) (g p * (fromCols H H' * S).map (A.e p)) =
       idealEqLog (A.v p) (fromBlocks (a p) (b p) 0 (c p) * S.map (A.e p)) := fun S p => by
     rw [← mulIdentity_16 lo (A.sumLeMul p) (u p) (_ * _), ← Matrix.mul_assoc, ← e, Matrix.map_mul, ← Matrix.mul_assoc, submatrixIdentity_3 _ η fun i n => (n (η.surjective i)).elim]
@@ -225,7 +225,7 @@ theorem localInProof_3 : LocalImpl → SubmoduleBddAboveCondition → FiniteDime
     obtain ⟨q, S', Q, q1Impl, q2Impl, ⟨θ⟩⟩ := isAdicCompleteIdeal_3 l1
     have lq : LinearIndependent E Qᵀᵀ := linearIndependentAdjoin (S' := (fromCols _ S')ᵀ) (by rw [← transpose_mul, q2Impl, transpose_one])
     have x := addEqG lo dl bi boundedDegreePolynomial (g'' := a) (S'' := Qᵀ.toCols₂) l1 lq fun p => evalIdentity_3 lo (A.sumLeMul p) (M := (a p)⁻¹ᵀ * (fromCols (S.submatrix .inl id) S').map (A.e p)) θ (by
-      rw [transpose_mul, Matrix.mul_assoc, ← Matrix.mul_assoc (a p)ᵀ, ← transpose_mul, nonsing_inv_mul _ (totalDegreeIffEval p).1.isUnit, transpose_one, Matrix.one_mul,
+      rw [transpose_mul, Matrix.mul_assoc, ← Matrix.mul_assoc (a p)ᵀ, ← transpose_mul, nonsing_inv_mul _ (argumentInProof_518 p).1.isUnit, transpose_one, Matrix.one_mul,
         ← transpose_map, transpose_transpose, ← Matrix.map_mul, q2Impl, Matrix.map_one _ (map_zero _) (map_one _)])
     rw [uniformPointsSucc lq, uniformPointsSucc (S := Qᵀ.toCols₂) (lq.comp _ Sum.inr_injective), mulVecLin_mul, LinearMap.range_comp_of_range_eq_top _ (LinearMap.range_eq_top.2
       (mulVec_surjective_iff_exists_right_inverse.2 ⟨(fromCols _ S')ᵀ, by rw [← transpose_mul, q1Impl, transpose_one]⟩))] at x

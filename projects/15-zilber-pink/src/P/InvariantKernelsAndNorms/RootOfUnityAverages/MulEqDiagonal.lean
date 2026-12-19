@@ -24,7 +24,7 @@ def mulEqDiagonal (U : Submodule ℝ (MatrixMvPolynomialCondition D.n ℝ)) : Su
   add_mem' a b x m := by rw [addIdentity_2, add_mulVec]; exact add_mem (a x m) (b x m)
   zero_mem' x _ := by rw [valueEqZero, zero_mulVec]; exact zero_mem _
   smul_mem' c _ a x m := by rw [matrixMapSmulEq, smul_mulVec]; exact U.smul_mem c (a x m)
-variable (h : y ∈ pts D.L)
+variable (h : y ∈ periodPoints D.L)
 include h
 theorem yMembership_33 (p : PpImpl D.L y Y) (k : intermediateFieldAlgebraicClosure U (matrixInProof_21 D.L y * matrixInProof_21 D.L (oneLeFinrank D.L y Y))) : Y ∈ mulEqDiagonal D U := by
   obtain ⟨c⟩ := mulEqOneCommMatrix (matrixPosDef h) (p.sym h)
@@ -117,7 +117,7 @@ theorem isMaximalIffAlgebraMap : IsFieldAdjoinCondition_2 := fun gp rowIdentity 
   have pXImpl := fun a m => matrixPosDef (yMemPts (ch.pt a m).1.1)
   have ms : ∀ (i : Fin d) (m : ℕ) (ζ : ℂ), ‖ζ‖ = 2⁻¹ → Pi.single i (I ^ m * ζ) ∈ ball (0 : Fin d → ℂ) 1 := fun i m ζ e => by
     rw [mem_ball_zero_iff, Pi.norm_single, norm_mul, norm_pow, norm_I, e]; norm_num
-  let K := fun j => {z : ℂ × Matrix (Fin j) (Fin D.n) ℝ | ‖z.1‖ = 2⁻¹ ∧ z.2 * D.summableGtExp D.y₀ * z.2ᵀ = 1 ∧ z.2 * isKillingDistinct D.L ℝ * z.2ᵀ = 0 ∧
+  let K := fun j => {z : ℂ × Matrix (Fin j) (Fin D.n) ℝ | ‖z.1‖ = 2⁻¹ ∧ z.2 * D.summableGtExp D.y₀ * z.2ᵀ = 1 ∧ z.2 * killingMatrix D.L ℝ * z.2ᵀ = 0 ∧
     P * z.2ᵀ = z.2ᵀ * (z.2 * D.summableGtExp D.y₀ * (P * z.2ᵀ)) ∧ (1 - z.2 * D.summableGtExp D.y₀ * (P * z.2ᵀ)).det = 0}
   have rk : ∀ j, ∀ z ∈ K j, z.2ᵀ.rank = j := fun j z k => (rank_le_width _).antisymm
     (by simpa [k.2.1] using rank_mul_le_right (z.2 * D.summableGtExp D.y₀) z.2ᵀ)
@@ -157,7 +157,7 @@ theorem isMaximalIffAlgebraMap : IsFieldAdjoinCondition_2 := fun gp rowIdentity 
       rw [← Pi.single_smul', smul_eq_mul, pow_succ', mul_assoc]
     have e2 : ∀ (i : Fin d) (m : ℕ), (Pi.single i (I ^ (m + 2) * ζ) : Fin d → ℂ) = -Pi.single i (I ^ m * ζ) := fun i m => by
       rw [e1, e1, smul_smul, I_mul_I, neg_smul, one_smul]
-    have mapDomainEqDegree : ∀ i m, (∀ m' ≤ 2, intermediateFieldAlgebraicClosure U (matrixInProof_21 D.L D.y₀ * matrixInProof_21 D.L (primrecGtUnpair_2 D.L D.y₀ (ρ (Pi.single i (I ^ m' * ζ)))))) → m ≤ 1 →
+    have argumentInProof_483 : ∀ i m, (∀ m' ≤ 2, intermediateFieldAlgebraicClosure U (matrixInProof_21 D.L D.y₀ * matrixInProof_21 D.L (primrecGtUnpair_2 D.L D.y₀ (ρ (Pi.single i (I ^ m' * ζ)))))) → m ≤ 1 →
         ρ (Pi.single i (I ^ m * ζ)) ∈ mulEqDiagonal D U := fun i m s o => by
       have u := (hb _ (ms i (m + 1) ζ k1Impl)).2.2
       rw [← e1, e2, map_neg, neg_inj] at u
@@ -181,7 +181,7 @@ theorem isMaximalIffAlgebraMap : IsFieldAdjoinCondition_2 := fun gp rowIdentity 
       rw [show a i = (a i / ζ).re • (I ^ 0 * ζ) + (a i / ζ).im • (I ^ 1 * ζ) by
         rw [real_smul, real_smul, pow_zero, pow_one, one_mul, ← mul_assoc, ← add_mul, re_add_im, div_mul_cancel₀ _ z0],
         Pi.single_add, Pi.single_smul', Pi.single_smul', map_add, map_smul, map_smul]
-      exact add_mem (Submodule.smul_mem _ _ (mapDomainEqDegree i 0 s' zero_le_one)) (Submodule.smul_mem _ _ (mapDomainEqDegree i 1 s' le_rfl))
+      exact add_mem (Submodule.smul_mem _ _ (argumentInProof_483 i 0 s' zero_le_one)) (Submodule.smul_mem _ _ (argumentInProof_483 i 1 s' le_rfl))
     have := hW (LinearMap.range (P * Bᵀ).mulVecLin) (by
       rintro _ ⟨u, rfl⟩
       rw [mulVecLin_apply]
@@ -211,7 +211,7 @@ theorem isMaximalIffAlgebraMap : IsFieldAdjoinCondition_2 := fun gp rowIdentity 
     rw [valuationLtOne, valuationLtOne, valuationLtOne, cjImpl, show Bᵀ * D.summableGtExp D.y₀ * B = _ from e]
     simp only [det_mul C, det_mul _ C, det_mul Cᵀ, det_mul C'ᵀ, det_transpose, det_one] at this ⊢
     linear_combination -(Bᵀ * Q * B).det * (C.det * C'.det + 1) * this
-  have io : (B * C)ᵀ * isKillingDistinct D.L ℝ * (B * C) = 0 := by rw [cjImpl, iso, mul_zero, zero_mul]
+  have io : (B * C)ᵀ * killingMatrix D.L ℝ * (B * C) = 0 := by rw [cjImpl, iso, mul_zero, zero_mul]
   generalize C' * A * C = A' at a1
   generalize B * C = B' at o a1 a0 g io
   have a2 : B'ᵀ * D.summableGtExp D.y₀ * (P * B') = A' := by rw [a1, ← Matrix.mul_assoc, o, one_mul]

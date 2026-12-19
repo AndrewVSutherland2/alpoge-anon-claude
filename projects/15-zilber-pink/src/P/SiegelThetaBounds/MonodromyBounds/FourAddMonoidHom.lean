@@ -78,7 +78,7 @@ theorem subalgebraMvPolynomial.instMaxInProof {W : ℝ} {q : Prop} {p : ℕ → 
   by_cases k : q
   exacts [(h k).mono le_rfl fun _ a _ => a, ⟨1, one_pos, Nat.cast_one.trans_le (Real.one_le_exp l), fun _ _ _ a => absurd a k⟩]
 
-theorem ackMembership (valuationEqOne_5 : AevalIdentityArithmeticAction) (evalEqZero_3 : MvPolynomialSubgroupCondition_3) (gp : IsHomogeneousAevalCondition) (aevalEqSpan : SubmonoidCondition) (genMulMembership : SubmoduleCoreCondition_2) (en : SubfieldAddSubmonoidCondition) (genIdentity : ExpLieCondition) (D : Dt) (c₀ : ℕ) : ∃ c : ℕ,
+theorem ackMembership (valuationEqOne_5 : AevalIdentityArithmeticAction) (argumentInProof_464 : MvPolynomialSubgroupCondition_3) (gp : IsHomogeneousAevalCondition) (aevalEqSpan : SubmonoidCondition) (genMulMembership : SubmoduleCoreCondition_2) (en : SubfieldAddSubmonoidCondition) (genIdentity : ExpLieCondition) (D : Dt) (c₀ : ℕ) : ∃ c : ℕ,
     ∀ (g : MatrixMvPolynomialMatrixZeroLocus) (R : PrImpl D g) (d e : Type) [Fintype d] [Fintype e] h (S : Set (inrIdentitySubmodule g d e)) Γ A a Y, submoduleInProof_22 c₀ R h S Γ A a Y →
     ‖R.pt false (a.β 0)‖ ≤ Real.exp Y → ∀ s ∈ S, ∀ U (N : ℕ) v (K : ℕ), LieValuationPrimesCondition_3 D U (R.pt false s.2.1) → D.AddSubmonoidFormIsHomogeneousData U N v →
     (N : ℝ) ≤ Real.exp Y → ¬ MatrixDerivationCondition D (R.pt false s.2.1) (Y ^ c) →
@@ -93,7 +93,7 @@ theorem ackMembership (valuationEqOne_5 : AevalIdentityArithmeticAction) (evalEq
   obtain ⟨c₄, en⟩ := en D
   obtain ⟨diagonalInProof_6, genIdentity⟩ := genIdentity D c₀
   refine ⟨c₃ + (diagonalInProof_6 + 1) * c₄, fun g R d e _ _ h S Γ A a Y P hb s hs U N v K ha hp hN smImpl => ?_⟩
-  have G := P.valuationLtOne evalEqZero_3
+  have G := P.valuationLtOne argumentInProof_464
   have hY := P.two
   have ms := subsetClosureMemMem (R := R) P.evalEqFderiv.1 hs
   have notBallCountable : ¬ Core (rangeInclusion R Γ false) v (R.pt false s.2.1) := fun k => by
@@ -116,10 +116,10 @@ theorem ackMembership (valuationEqOne_5 : AevalIdentityArithmeticAction) (evalEq
   obtain ⟨r1, r2⟩ := genMulMembership Γ _ _ A _ G.evalEqZero_3 G.gen (e0.trans expLeNorm) _ ms U N v (L.submoduleSpanInduction ha.1) hp (hN.trans expLeNorm) s0
   have w : (Y + K) ^ c₃ ≤ (Y + K) ^ (c₃ + (diagonalInProof_6 + 1) * c₄) :=
     pow_le_pow_right₀ (by linarith [K.cast_nonneg (α := ℝ)]) (Nat.le_add_right _ _)
-  refine ⟨fun b submoduleInProof_8 q ne => ?_, fun T q ne => ?_⟩
-  · have s1 : submoduleInProof_7 (rangeInclusion R Γ true) A _ := fun γ m => valuationLePow true _ (P.eq γ m true) ((sz _ (submoduleInProof_8.2 true) _ (m0 true) (singleSubalgebra (q true)) _ l1
-      ((sz _ (m0 false) _ (submoduleInProof_8.2 true) (q false) _ le_rfl hb).1.trans (up le_rfl))).1.trans (up l1))
-    obtain ⟨m, k1Impl, k2Impl, k3⟩ := (r1 s1 ⟨b, submoduleInProof_8⟩ ne).resolve_left notBallCountable
+  refine ⟨fun b argumentInProof_510 q ne => ?_, fun T q ne => ?_⟩
+  · have s1 : submoduleInProof_7 (rangeInclusion R Γ true) A _ := fun γ m => valuationLePow true _ (P.eq γ m true) ((sz _ (argumentInProof_510.2 true) _ (m0 true) (singleSubalgebra (q true)) _ l1
+      ((sz _ (m0 false) _ (argumentInProof_510.2 true) (q false) _ le_rfl hb).1.trans (up le_rfl))).1.trans (up l1))
+    obtain ⟨m, k1Impl, k2Impl, k3⟩ := (r1 s1 ⟨b, argumentInProof_510⟩ ne).resolve_left notBallCountable
     exact subalgebraMvPolynomial.mono w (fun l k v' => ncardLeNcardToFiniteMap (fun _ x => x) (Nat.le_add_right _ _) (k _ v' (k3 l v')))
       (fin Γ _ _ A 1 (fun γ => (R.ρ true γ * (R.ρ false γ)⁻¹).1.1) Y _ K m (fun γ => by rw [mul_one]; rfl)
         (by rw [pow_mul, pow_mul]) G.gen (G.evalEqZero_3.four true) (G.evalEqZero_3.four false) hY (e0.trans expLeNorm) (fun i j => le_trans (by
@@ -131,13 +131,13 @@ theorem ackMembership (valuationEqOne_5 : AevalIdentityArithmeticAction) (evalEq
         (by rw [pow_mul, pow_mul]) G.gen (G.evalEqZero_3.four false) (G.evalEqZero_3.four false) hY (e0.trans expLeNorm) traceEnd s0 s0 k1Impl k2Impl)
 
 theorem matrixEqMul_6 : CanonicalHeightsSubmoduleCondition_2 := by
-  intro _ _ _ powBoundLeTrans bp ind us impAckBound colIdentity valuationEqOne_5 prodEqOne evalEqZero_3 gp aevalEqSpan continuousLinearMapProj genMulMembership en ch genIdentity D c₀ d _
+  intro _ _ _ powBoundLeTrans bp ind us impAckBound colIdentity valuationEqOne_5 prodEqOne argumentInProof_464 gp aevalEqSpan continuousLinearMapProj genMulMembership en ch genIdentity D c₀ d _
   obtain ⟨c1, h1⟩ := submoduleCondition_4 powBoundLeTrans bp ind us impAckBound colIdentity prodEqOne ch D c₀
-  obtain ⟨c2, h2⟩ := ackMembership valuationEqOne_5 evalEqZero_3 gp aevalEqSpan genMulMembership en genIdentity D c₀
+  obtain ⟨c2, h2⟩ := ackMembership valuationEqOne_5 argumentInProof_464 gp aevalEqSpan genMulMembership en genIdentity D c₀
   obtain ⟨_, continuousLinearMapProj⟩ := continuousLinearMapProj D
   refine ⟨(c1 + 2) * c2 + 2, fun g R e _ X h S Γ hX a1 a2 a3 a4Impl ackBound_2 ackBound_3 a7 => ?_⟩
-  obtain ⟨r, y, n, β, mapsToIdentity, T, A, a, hP, hG, hXY, ⟨α, hα⟩, hE⟩ := h1 g R d e X h S Γ hX a1 a2 a3 a4Impl ackBound_2 ackBound_3 a7
-  refine ⟨r, y, n, β, mapsToIdentity, T, hP, fun s hs U N v K κ b1Impl b2Impl b3Impl => or_iff_not_imp_left.2 fun hsmImpl => ?_⟩
+  obtain ⟨r, y, n, β, argumentInProof_484, T, A, a, hP, hG, hXY, ⟨α, hα⟩, hE⟩ := h1 g R d e X h S Γ hX a1 a2 a3 a4Impl ackBound_2 ackBound_3 a7
+  refine ⟨r, y, n, β, argumentInProof_484, T, hP, fun s hs U N v K κ b1Impl b2Impl b3Impl => or_iff_not_imp_left.2 fun hsmImpl => ?_⟩
   have hX1 : 1 ≤ X := by linarith
   have hK : (0 : ℝ) ≤ K := Nat.cast_nonneg K
   have hW1Impl : 1 ≤ X + K := by linarith

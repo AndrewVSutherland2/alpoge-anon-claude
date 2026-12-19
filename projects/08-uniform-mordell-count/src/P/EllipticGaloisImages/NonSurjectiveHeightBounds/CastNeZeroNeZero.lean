@@ -105,7 +105,7 @@ theorem castNeZeroNeZero_7 : CorollariesCondition_467 := by
           refine Finset.sum_congr rfl fun v _ => ?_
           ring
       _ ≤ _ := by gcongr
-  have differentiableOnEqExp : 12 * log p / ((p : ℝ) ^ 2 - 1) ≤ 12 := by
+  have argumentInProof_397 : 12 * log p / ((p : ℝ) ^ 2 - 1) ≤ 12 := by
     rw [div_le_iff₀ hq]
     have := Real.log_le_sub_one_of_pos (by positivity : (0 : ℝ) < p)
     nlinarith

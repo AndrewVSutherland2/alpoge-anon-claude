@@ -10,7 +10,7 @@ open PureShimura PureShimura.Z PureShimura.H PureShimura.Z.subringInProof MvPoly
 open SiegelModularVarieties.F (AlgebraicNumbersImpl idealMvPolynomial_5 totalDegreeEqAeval)
 open OptimalSubvarieties.ThetaGaloisOrbits (sInfAlg logDiscr_2)
 open Module (finrank)
-theorem matrixMemMvPolynomial {κ ι : Type} [Fintype κ] {R : ℕ} (b : ContainsSpecialLinearImpl R) (n : Fintype.card κ ≤ R) (e : ι → κ) {T : Finset ι} (c : T.card ≤ R) :
+theorem matrixMemMvPolynomial {κ ι : Type} [Fintype κ] {R : ℕ} (b : IsLarge R) (n : Fintype.card κ ≤ R) (e : ι → κ) {T : Finset ι} (c : T.card ≤ R) :
     matrixInProof_9 (A 1 R) (∏ j ∈ T, X (e j) : MvPolynomial κ ℂ) := matrixInProof_151 (AckLeAckLtAckRightTheory.submoduleMemCard n c fun _ _ => AckLeAckLtAckRightTheory.matrixMvPolynomial_2 (K.P.starIdentity b) _) (AckLeAckLtAckRightTheory.powBoundUnfold b)
 theorem genNeZero {κ α : Type} {θ : α → κ → ℂ} {p c} {T : Finset κ} (t : ∏ j ∈ T, θ p j ≠ 0) (n : θ p c ≠ 0) : ∏ j ∈ T, totalDegreeEqAeval θ c p j ≠ 0 :=
   Finset.prod_ne_zero_iff.2 fun j m => div_ne_zero (Finset.prod_ne_zero_iff.1 t j m) n
@@ -19,7 +19,7 @@ theorem oneLeCard_6 {D : Dt} {κ : Type} [Fintype κ] {θ : MatrixMvPolynomialCo
     1 ≤ B ^ (T.card + 1) * castSubsemiringDep D θ 𝒯 p := by
   have n0 := norm_pos_iff.2 n
   have n1 := n0.trans_le (norm_le_pi_norm _ c)
-  have constantZeroImpl := (norm_nonneg _).trans h'
+  have argumentInProof_141 := (norm_nonneg _).trans h'
   have a : ‖θ p‖ ≤ B * ‖θ p c‖ := (pi_norm_le_iff_of_nonneg (by positivity)).2 fun j => (div_le_iff₀ n0).1 ((norm_div _ _).ge.trans (h j))
   have b : ‖∏ j ∈ T, totalDegreeEqAeval θ c p j‖ ≤ B ^ T.card * ∏ j ∈ T, ‖θ p j‖ / ‖θ p‖ := by
     rw [norm_prod, ← Finset.prod_const, ← Finset.prod_mul_distrib]
@@ -28,7 +28,7 @@ theorem oneLeCard_6 {D : Dt} {κ : Type} [Fintype κ] {θ : MatrixMvPolynomialCo
     nlinarith [mul_le_mul_of_nonneg_left a (norm_nonneg (θ p j))]
   rw [← norm_one (α := ℂ), ← inv_mul_cancel₀ t, norm_mul, pow_succ', mul_assoc]
   exact mul_le_mul h' (b.trans (mul_le_mul_of_nonneg_left (Finset.single_le_sum (f := fun T => ∏ j ∈ T, ‖θ p j‖ / ‖θ p‖)
-    (fun _ _ => by positivity) m) (by positivity))) (norm_nonneg _) constantZeroImpl
+    (fun _ _ => by positivity) m) (by positivity))) (norm_nonneg _) argumentInProof_141
 theorem algebraMapMemEval {h l r : ℝ} {a b c d : ℕ} (tendstoGtAtTop : 0 ≤ r) (h1 : h ≤ a * l) (h2 : l ≤ (d + 2) ^ b * (r + 1)) (e : a + b + 1 ≤ c) :
     h * d ≤ (d + 2) ^ c * (r + 1) := by
   have d0 : (0 : ℝ) ≤ d := d.cast_nonneg
@@ -45,7 +45,7 @@ theorem resultantLeLog {F : ℕ → ℕ} (g : submoduleCompletion F) {R i : ℕ}
   rw [mvPolynomialPolynomial, ← Function.iterate_mul, ← Function.iterate_add_apply, ← Function.iterate_add_apply]
   exact (matrixEqTrace g (by omega) R).trans_eq (congrFun (Function.iterate_mul F 99 _) R)
 attribute [local irreducible] A
-theorem logHeightLeFinrank_2 (subMembership : SubringSubCondition) (h0 : OptimalSubvarieties.ThetaGaloisOrbits.submoduleField) (f3Impl : ThetaFunctions.hscalarImpl) : YUConditionMatrixConditionCondition := by
+theorem logHeightLeFinrank_2 (argumentInProof_508 : SubringSubCondition) (h0 : OptimalSubvarieties.ThetaGaloisOrbits.submoduleField) (f3Impl : ThetaFunctions.hscalarImpl) : YUConditionMatrixConditionCondition := by
   intro derivationEqTop subringAddBound aevalEqSpan mulEqPow_2 logHeightBound valuationBoundImage plus colOfRealNeZero ncardUniv D C c F R g polyInProof_5
   classical
   refine ⟨_, le_rfl, fun y k _ r hi hr => ?_⟩
@@ -113,7 +113,7 @@ theorem logHeightLeFinrank_2 (subMembership : SubringSubCondition) (h0 : Optimal
     ⟨matrixInProof_151 (matrixMemMvPolynomial (bG 1) countableMvPolynomial _ ((card_finset_fin_le T').trans (le_trans (by omega) (up (Nat.zero_le 1))))) (st 1 1 (by omega) le_rfl), by
       rw [map_prod]; simp only [eval_X]; exact genNeZero t1 p0⟩) aevalEqSpan (K.P.starIdentity (bG 2) (k := 1)) (fun j => .inr (0, c₁, j)) (I' := I) rfl
     (x := totalDegreeEqAeval (C.θ 3) c₁ y) (by rw [hMapRingHomIdentity_2, Yv, e2.trans e1]; exact inlInProof) (indepInProof_15 ind (st 1 2 (by omega) (by omega)))
-  obtain ⟨x, hx, x0, rfl⟩ := (subMembership D C M _ 𝒜 c₀ L p hp p0).1 y' y1Impl ⟨T', hT', by simpa only [map_prod, eval_X] using hRLeY ()⟩
+  obtain ⟨x, hx, x0, rfl⟩ := (argumentInProof_508 D C M _ 𝒜 c₀ L p hp p0).1 y' y1Impl ⟨T', hT', by simpa only [map_prod, eval_X] using hRLeY ()⟩
   have maxInProof := (hMapRingHomIdentity_2 x).symm.trans y2
   obtain ⟨k', _, k1Impl, k2Impl, k3⟩ := ncardUniv D C _ M a 𝒜 (bG 20) (addSubgroupInProof.mono (up (by omega))) y k r hi hr x hx (lamInProof_9 n₁ (fun u => one_ne_zero
     ((div_self n₁).symm.trans ((congrFun maxInProof c₁).symm.trans (by rw [totalDegreeEqAeval, u, div_zero])))) (congrFun maxInProof)) c₀

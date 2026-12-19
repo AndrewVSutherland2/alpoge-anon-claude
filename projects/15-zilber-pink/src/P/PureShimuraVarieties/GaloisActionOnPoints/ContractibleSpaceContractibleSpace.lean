@@ -59,7 +59,7 @@ theorem isIntegralToSubring {S : Set (MatrixMvPolynomialCondition D.n ℝ)} (a :
     ⟨⟨Y, (iffMulVecLinApplyMulVecNeg h0).2 k.1⟩, k.2.symm⟩).symm.contractibleSpace
 theorem den (sp : SubmoduleMeasureCondition) (hy : y ∈ D.X) : y ∈ closure ((fun a => matrixInProof_4 a *ᵥ x) '' {a | SubsemiringDepSubringCondition D a}) := by
   obtain ⟨Y, p, rfl⟩ := mNePolynomial h hy
-  have q := (submoduleSystemMembership_4 p 2⁻¹).ex (yMemPts h)
+  have q := (ppImpl_smul p 2⁻¹).ex (yMemPts h)
   have := map_mem_closure (f := (· *ᵥ x)) (t := (fun a => matrixInProof_4 a *ᵥ x) '' {a | SubsemiringDepSubringCondition D a}) (by fun_prop)
     (matrixMemClosure (expMembership ((2⁻¹ : ℝ) • Y) h) sp) (by
       rintro _ ⟨a, m, rfl⟩

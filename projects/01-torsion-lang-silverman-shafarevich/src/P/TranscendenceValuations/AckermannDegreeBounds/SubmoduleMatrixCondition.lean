@@ -75,9 +75,9 @@ theorem differentiableAtEqToP (det : CardFiniteDimensionalCondition) : DetCondit
     isHomogeneous_one _ _⟩ (by omega)
   simp only [eval_X] at y2
   obtain ⟨B, hB⟩ : ∃ B, B = (of y)ᵀ.adjugate := ⟨_, rfl⟩
-  have constantZeroImpl : B.det ≠ 0 := by rw [hB, det_adjugate, det_transpose]; exact pow_ne_zero _ y2
+  have argumentInProof_141 : B.det ≠ 0 := by rw [hB, det_adjugate, det_transpose]; exact pow_ne_zero _ y2
   obtain ⟨z, z1Impl, z2Impl⟩ := ok.dense _ (matrixInProof_20.impPrime_2 (matrixInProof_20.cardInProof_66 (g := 1) (H := fun i => ∑ l, C (B i l) * X l) fun i =>
-    ⟨fun q => constantZeroImpl (det_eq_zero_of_row_eq_zero i (congrFun (li _ q))), 1, le_rfl, .sum _ _ _ fun l _ => isHomogeneous_C_mul_X _ _⟩)
+    ⟨fun q => argumentInProof_141 (det_eq_zero_of_row_eq_zero i (congrFun (li _ q))), 1, le_rfl, .sum _ _ _ fun l _ => isHomogeneous_C_mul_X _ _⟩)
       (by rw [Fintype.card_fin]; omega))
   simp only [map_prod, map_sum, map_mul, eval_C, eval_X, Finset.prod_ne_zero_iff, Finset.mem_univ, forall_const] at z2Impl
   replace z2Impl : ∀ i, (B *ᵥ z) i ≠ 0 := z2Impl
@@ -89,7 +89,7 @@ theorem differentiableAtEqToP (det : CardFiniteDimensionalCondition) : DetCondit
     exact ⟨of fun i j => (r i)⁻¹ * (of q)ᵀ.adjugate i j, Matrix.ext fun i j => by rw [diagonal_mul, e, hr]; simp⟩
   have A0Impl : IsUnit A.det := Ne.isUnit ((map_ne_zero (algebraMap ℚ AlgebraicClosureCarrier)).1 (by
     rw [RingHom.map_det, RingHom.mapMatrix_apply, hA, det_mul, det_diagonal]
-    exact mul_ne_zero (Finset.prod_ne_zero_iff.2 fun i _ => inv_ne_zero (z2Impl i)) constantZeroImpl))
+    exact mul_ne_zero (Finset.prod_ne_zero_iff.2 fun i _ => inv_ne_zero (z2Impl i)) argumentInProof_141))
   have ev : ∀ (N : Matrix (Fin (M + 1)) _ AlgebraicClosureCarrier) (x : SubmoduleSubringCarrier M), matrixInProof_44 (fun i => elimEqMonomial (N i) X) x = N *ᵥ x := fun N x => funext fun i => mvPolynomialIdentity_62 _ _
   have lieLeNorm : ∀ N N' : Matrix (Fin (M + 1)) (Fin (M + 1)) ℚ, N * N' = 1 → ∀ j, bind₁ (fun i => elimEqMonomial (N'.map (algebraMap ℚ AlgebraicClosureCarrier) i) X)
       (elimEqMonomial (N.map (algebraMap ℚ AlgebraicClosureCarrier) j) X) = X j := fun N N' e j => MvPolynomial.funext fun x => by
@@ -109,8 +109,8 @@ theorem differentiableAtEqToP (det : CardFiniteDimensionalCondition) : DetCondit
   have natDegreeBound : ∀ w i, (of fun l => if l = i then w else y l).det = (B *ᵥ w) i := fun w i => by
     rw [hB, ← cramer_eq_adjugate_mulVec, cramer_transpose_apply]
     exact congrArg Matrix.det (Matrix.ext fun k l => by by_cases e : k = i <;> simp [updateRow_apply, e])
-  have c : ((M + 1) * (2 * (M + 1) * (1 + (M + 1))) : ℕ) ≤ T 4 k := cMFieldProperties 3 0 ((Le.subInProof_2 (cardLeMinpoly 0)).mul
-    ((Le.mul Le.ackBound (Le.subInProof_2 (cardLeMinpoly 0))).mul (Le.subInProof_2 (cardLeMinpoly 0))))
+  have c : ((M + 1) * (2 * (M + 1) * (1 + (M + 1))) : ℕ) ≤ T 4 k := le_T_of_tower_bound 3 0 ((Le.subInProof_2 (le_T_of_le 0)).mul
+    ((Le.mul Le.of_le_65536 (Le.subInProof_2 (le_T_of_le 0))).mul (Le.subInProof_2 (le_T_of_le 0))))
   rw [one_mulVec, ← affineHeightIdentity v (inv_ne_zero v0)]
   refine ((affineHeightBound (Fin.cons 1 ((v j)⁻¹ • v) : Fin (M + 2) → AlgebraicClosureCarrier) Fin.succ).trans ((matrixInProof_20.hv0Impl _).trans (Finset.sum_le_card_nsmul _ _
     (2 * (M + 1 : ℕ) * (U + (1 : ℕ) * (M + 1 : ℕ))) fun i _ => ?_))).trans (le_trans ?_ (mul_le_mul_of_nonneg_right (Nat.cast_le.2 c) (by linarith)))

@@ -4,7 +4,7 @@ public import P.GaloisGeometryBaseChange.BaseChangeData.ToFCast
 public import P.Framework.GaussianModelRealization.TaggedFunctionalRealization.Shift2
 public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.RedBound
 public import P.Framework.SubmoduleSystems.LatticeSystemsAndDegrees.SubHI
-public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.PowLeAdd
+public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.GraphMatrix
 
 @[expose] public section
 
@@ -67,37 +67,37 @@ end CoeffEvalCondition
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem directSumSubmodulesEqEquiv (h : Ext L) {κ κ' : Type} [Fintype κ] [Fintype κ'] [DecidableEq κ] [DecidableEq κ']
+theorem directSumEqEquiv (h : Ext L) {κ κ' : Type} [Fintype κ] [Fintype κ'] [DecidableEq κ] [DecidableEq κ']
     (S : h.W.M.Sub κ) (S' : h.W.M.Sub κ') :
     h.e (κ ⊕ κ') (S.directSum S') =
       ArithmeticGaussianGeometry.reindexSubspace (Equiv.sumProdDistrib κ κ' h.D).symm (ArithmeticGaussianGeometry.directSumSubspace (h.e κ S) (h.e κ' S')) := by
   dsimp only [ArithmeticGaussianGeometry.reindexSubspace, ArithmeticGaussianGeometry.directSumSubspace]
-  rw [SubmoduleSystem.Sub.comapSubmoduleIdentity (s := reindexMatrix ℚ (Equiv.sumProdDistrib κ κ' h.D))
+  rw [SubmoduleSystem.Sub.comapIdentity (s := reindexMatrix ℚ (Equiv.sumProdDistrib κ κ' h.D))
       (by simpa using mulEqOne_17 (Equiv.sumProdDistrib κ κ' h.D).symm)
       (mulEqOne_17 (Equiv.sumProdDistrib κ κ' h.D)),
-    SubmoduleSystem.Sub.directSumSubmodulesEqComap, SubmoduleSystem.Sub.directSumSubmodulesEqComap, map_inf, h.matrixSub, h.matrixSub, SubmoduleSystem.Sub.comapSubmoduleIdentity_3, SubmoduleSystem.Sub.comapEqV,
+    SubmoduleSystem.Sub.directSumEqComap, SubmoduleSystem.Sub.directSumEqComap, map_inf, h.matrixSub, h.matrixSub, SubmoduleSystem.Sub.comapIdentity_3, SubmoduleSystem.Sub.comapEqV,
     SubmoduleSystem.Sub.comapEqV, selInl, selInr]
 
 
 theorem submatrixIdentity_12 {D : Type} [Fintype D] [DecidableEq D] (ω : Module.Basis D ℤ (𝓞 L)) {ι κ : Type} [Fintype ι]
     [Fintype κ] [DecidableEq ι] [DecidableEq κ] (t : Matrix κ ι (𝓞 L)) :
-    idealMemAdjoin ω (RedDisjointEmptyLeftTheory.evalDistinctElim t) =
-      (RedDisjointEmptyLeftTheory.evalDistinctElim (idealMemAdjoin ω t)).submatrix id (Equiv.sumProdDistrib ι κ D) := by
+    idealMemAdjoin ω (RedDisjointEmptyLeftTheory.graphMatrix t) =
+      (RedDisjointEmptyLeftTheory.graphMatrix (idealMemAdjoin ω t)).submatrix id (Equiv.sumProdDistrib ι κ D) := by
   ext ⟨k, a⟩ ⟨j, c⟩
   rcases j with j | j
-  · simp [idealMemAdjoin, RedDisjointEmptyLeftTheory.evalDistinctElim]
+  · simp [idealMemAdjoin, RedDisjointEmptyLeftTheory.graphMatrix]
   · rcases eq_or_ne j k with rfl | hk <;> rcases eq_or_ne c a with rfl | hc <;>
       first
-        | simp [idealMemAdjoin, RedDisjointEmptyLeftTheory.evalDistinctElim, Matrix.one_apply, Finsupp.single_apply, hk, hc, Ne.symm hk, Ne.symm hc]
-        | simp [idealMemAdjoin, RedDisjointEmptyLeftTheory.evalDistinctElim, Matrix.one_apply, Finsupp.single_apply, hk, Ne.symm hk]
-        | simp [idealMemAdjoin, RedDisjointEmptyLeftTheory.evalDistinctElim, Matrix.one_apply, Finsupp.single_apply, hc, Ne.symm hc]
-        | simp [idealMemAdjoin, RedDisjointEmptyLeftTheory.evalDistinctElim, Matrix.one_apply, Finsupp.single_apply]
+        | simp [idealMemAdjoin, RedDisjointEmptyLeftTheory.graphMatrix, Matrix.one_apply, Finsupp.single_apply, hk, hc, Ne.symm hk, Ne.symm hc]
+        | simp [idealMemAdjoin, RedDisjointEmptyLeftTheory.graphMatrix, Matrix.one_apply, Finsupp.single_apply, hk, Ne.symm hk]
+        | simp [idealMemAdjoin, RedDisjointEmptyLeftTheory.graphMatrix, Matrix.one_apply, Finsupp.single_apply, hc, Ne.symm hc]
+        | simp [idealMemAdjoin, RedDisjointEmptyLeftTheory.graphMatrix, Matrix.one_apply, Finsupp.single_apply]
 
 theorem subEqEquiv (h : Ext L) {κ κ' : Type} [Fintype κ] [Fintype κ'] [DecidableEq κ] [DecidableEq κ']
     (S' : h.W.M.Sub κ') :
     h.e (κ ⊕ κ') ((⊤ : h.W.M.Sub κ).directSum S') =
       ArithmeticGaussianGeometry.reindexSubspace (Equiv.sumProdDistrib κ κ' h.D).symm (ArithmeticGaussianGeometry.directSumSubspace ⊤ (h.e κ' S')) := by
-  rw [directSumSubmodulesEqEquiv, map_top]
+  rw [directSumEqEquiv, map_top]
 
 end SumProdDistribMapInfTheory
 

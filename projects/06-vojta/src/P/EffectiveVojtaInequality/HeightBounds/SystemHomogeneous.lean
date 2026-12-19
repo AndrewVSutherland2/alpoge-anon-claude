@@ -7,7 +7,7 @@ open IsWeightedHomogeneousLogHeightTheory NumberField Height MvPolynomial Module
 
 namespace LiftCondition_27
 
-private theorem mulLePow_3 {G : ℕ → ℕ} (hG : EffectiveForm.ValuationCondition G) (b : ℕ) : b ≤ G b :=
+private theorem mulLePow_3 {G : ℕ → ℕ} (hG : EffectiveForm.IsGrowthFunction G) (b : ℕ) : b ≤ G b :=
   (Nat.le_add_right b 2).trans ((Nat.le_self_pow (by omega) (b + 2)).trans (hG.2 b))
 
 private theorem leAddRightLeSelfPowLe {G G' : ℕ → ℕ} (h : EffectiveForm.Lift G G') (b : ℕ) : G b ≤ G' b := by

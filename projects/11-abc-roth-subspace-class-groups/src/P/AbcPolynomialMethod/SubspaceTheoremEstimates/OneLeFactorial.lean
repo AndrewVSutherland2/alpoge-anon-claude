@@ -236,81 +236,81 @@ private theorem matrixLeFactorial_4 {R : ℕ} {L : Fin R → Fin n → K} {h₁ 
 
 theorem oneLeFactorial_2 {R : ℕ} (L : Fin R → Fin n → K) (h₁ : ℝ) (hL : IsIntegralHouseCondition L h₁)
     (hh : 0 ≤ h₁) (T : Finset (FinitePlace K)) (infinitePlaceInProof_42 : InfinitePlace K → Fin n → Fin R)
-    (submoduleZMod_2 : FinitePlace K → Fin n → Fin R) (hF : Frames L T infinitePlaceInProof_42 submoduleZMod_2) :
+    (argumentInProof_439 : FinitePlace K → Fin n → Fin R) (hF : Frames L T infinitePlaceInProof_42 argumentInProof_439) :
     1 ≤ ((n.factorial : ℝ) * Real.exp (n * h₁)) ^
         (Module.finrank ℚ K * Module.finrank ℚ K + Module.finrank ℚ K * R ^ n) *
-      ((∏ w : InfinitePlace K, w ((EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 submoduleZMod_2).inf w).det ^ w.mult) *
-        ∏ v ∈ T, v ((EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 submoduleZMod_2).fin v).det) := by
+      ((∏ w : InfinitePlace K, w ((EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 argumentInProof_439).inf w).det ^ w.mult) *
+        ∏ v ∈ T, v ((EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 argumentInProof_439).fin v).det) := by
   classical
   set d := Module.finrank ℚ K with hd
   set H : ℝ := n.factorial * Real.exp (n * h₁) with hH
   have expInProof_149 : 1 ≤ H := one_le_mul_of_one_le_of_one_le
     (by exact_mod_cast Nat.one_le_iff_ne_zero.2 (Nat.factorial_ne_zero n))
     (Real.one_le_exp (by positivity))
-  have hdetImpl : ∀ J : Fin n → Fin R, ((∃ w : InfinitePlace K, infinitePlaceInProof_42 w = J) ∨ ∃ v ∈ T, submoduleZMod_2 v = J) →
+  have hdetImpl : ∀ J : Fin n → Fin R, ((∃ w : InfinitePlace K, infinitePlaceInProof_42 w = J) ∨ ∃ v ∈ T, argumentInProof_439 v = J) →
       (Matrix.of fun i j => L (J i) j).det ≠ 0 := by
     rintro J (⟨w, rfl⟩ | ⟨v, hvImpl, rfl⟩)
     · exact ((isUnit_iff_isUnit_det _).mp ((linearIndependent_rows_iff_isUnit
         (A := Matrix.of fun i j => L (infinitePlaceInProof_42 w i) j)).mp (hF.1 w))).ne_zero
     · exact ((isUnit_iff_isUnit_det _).mp ((linearIndependent_rows_iff_isUnit
-        (A := Matrix.of fun i j => L (submoduleZMod_2 v i) j)).mp (hF.2 v hvImpl))).ne_zero
+        (A := Matrix.of fun i j => L (argumentInProof_439 v i) j)).mp (hF.2 v hvImpl))).ne_zero
   have hint : ∀ J : Fin n → Fin R, IsIntegral ℤ (Matrix.of fun i j => L (J i) j).det :=
     fun J => isIntegralDet_2 _ fun i j => (hL (J i) j).1
   have hcard : Fintype.card (InfinitePlace K) ≤ d := by
     rw [hd, ← InfinitePlace.sum_mult_eq, Fintype.card_eq_sum_ones]
     exact sum_le_sum fun w _ => Nat.succ_le_of_lt InfinitePlace.mult_pos
   have hI : 1 ≤ H ^ (d * d) *
-      ∏ w : InfinitePlace K, w ((EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 submoduleZMod_2).inf w).det ^ w.mult := by
+      ∏ w : InfinitePlace K, w ((EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 argumentInProof_439).inf w).det ^ w.mult := by
     have h1 : ∀ w : InfinitePlace K,
-        1 ≤ H ^ d * w ((EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 submoduleZMod_2).inf w).det ^ w.mult :=
+        1 ≤ H ^ d * w ((EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 argumentInProof_439).inf w).det ^ w.mult :=
       fun w => oneLeFinrank_8 (hint (infinitePlaceInProof_42 w)) (hdetImpl _ (Or.inl ⟨w, rfl⟩)) expInProof_149
         (fun w' => matrixLeFactorial_4 hL (infinitePlaceInProof_42 w) w') w
     have h2 : (1 : ℝ) ≤ ∏ w : InfinitePlace K,
-        H ^ d * w ((EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 submoduleZMod_2).inf w).det ^ w.mult := by
+        H ^ d * w ((EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 argumentInProof_439).inf w).det ^ w.mult := by
       exact one_le_prod₀ fun w _ => h1 w
     calc (1 : ℝ) ≤ ∏ w : InfinitePlace K,
-          H ^ d * w ((EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 submoduleZMod_2).inf w).det ^ w.mult := h2
+          H ^ d * w ((EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 argumentInProof_439).inf w).det ^ w.mult := h2
       _ = (H ^ d) ^ Fintype.card (InfinitePlace K) *
-          ∏ w : InfinitePlace K, w ((EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 submoduleZMod_2).inf w).det ^ w.mult := by
+          ∏ w : InfinitePlace K, w ((EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 argumentInProof_439).inf w).det ^ w.mult := by
           rw [prod_mul_distrib, prod_const, card_univ]
       _ ≤ H ^ (d * d) *
-          ∏ w : InfinitePlace K, w ((EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 submoduleZMod_2).inf w).det ^ w.mult := by
+          ∏ w : InfinitePlace K, w ((EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 argumentInProof_439).inf w).det ^ w.mult := by
           refine mul_le_mul_of_nonneg_right ?_
             (prod_nonneg fun w _ => pow_nonneg (w.1.nonneg _) _)
           rw [← pow_mul]
           exact pow_le_pow_right₀ expInProof_149 (Nat.mul_le_mul_left _ hcard)
-  have hT : 1 ≤ H ^ (d * R ^ n) * ∏ v ∈ T, v ((EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 submoduleZMod_2).fin v).det := by
+  have hT : 1 ≤ H ^ (d * R ^ n) * ∏ v ∈ T, v ((EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 argumentInProof_439).fin v).det := by
     set α : (Fin n → Fin R) → K := fun J => (Matrix.of fun i j => L (J i) j).det with hα
-    have hSLeUniv : ∏ v ∈ T, v ((EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 submoduleZMod_2).fin v).det =
-        ∏ J ∈ T.image submoduleZMod_2, ∏ v ∈ T with submoduleZMod_2 v = J, v (α J) := by
-      rw [← prod_fiberwise_of_maps_to (g := submoduleZMod_2) (t := T.image submoduleZMod_2)
-        (fun v hvImpl => mem_image_of_mem submoduleZMod_2 hvImpl)]
+    have hSLeUniv : ∏ v ∈ T, v ((EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 argumentInProof_439).fin v).det =
+        ∏ J ∈ T.image argumentInProof_439, ∏ v ∈ T with argumentInProof_439 v = J, v (α J) := by
+      rw [← prod_fiberwise_of_maps_to (g := argumentInProof_439) (t := T.image argumentInProof_439)
+        (fun v hvImpl => mem_image_of_mem argumentInProof_439 hvImpl)]
       refine prod_congr rfl fun J _ => prod_congr rfl fun v hvImpl => ?_
-      show v (Matrix.of fun i j => L (submoduleZMod_2 v i) j).det = v (α J)
+      show v (Matrix.of fun i j => L (argumentInProof_439 v i) j).det = v (α J)
       rw [(mem_filter.1 hvImpl).2]
-    have hJImpl : ∀ J ∈ T.image submoduleZMod_2, 1 ≤ H ^ d * ∏ v ∈ T with submoduleZMod_2 v = J, v (α J) := by
+    have hJImpl : ∀ J ∈ T.image argumentInProof_439, 1 ≤ H ^ d * ∏ v ∈ T with argumentInProof_439 v = J, v (α J) := by
       intro J hJImpl
       obtain ⟨v, hvImpl, rfl⟩ := mem_image.1 hJImpl
-      exact oneLeFinrank_6 (hint (submoduleZMod_2 v)) (hdetImpl _ (Or.inr ⟨v, hvImpl, rfl⟩)) expInProof_149
-        (fun w => matrixLeFactorial_4 hL (submoduleZMod_2 v) w) _
-    have h2 : (1 : ℝ) ≤ ∏ J ∈ T.image submoduleZMod_2, H ^ d * ∏ v ∈ T with submoduleZMod_2 v = J, v (α J) := by
+      exact oneLeFinrank_6 (hint (argumentInProof_439 v)) (hdetImpl _ (Or.inr ⟨v, hvImpl, rfl⟩)) expInProof_149
+        (fun w => matrixLeFactorial_4 hL (argumentInProof_439 v) w) _
+    have h2 : (1 : ℝ) ≤ ∏ J ∈ T.image argumentInProof_439, H ^ d * ∏ v ∈ T with argumentInProof_439 v = J, v (α J) := by
       exact one_le_prod₀ hJImpl
-    have hcardTImpl : (T.image submoduleZMod_2).card ≤ R ^ n := by
-      calc (T.image submoduleZMod_2).card ≤ Fintype.card (Fin n → Fin R) := card_le_univ _
+    have hcardTImpl : (T.image argumentInProof_439).card ≤ R ^ n := by
+      calc (T.image argumentInProof_439).card ≤ Fintype.card (Fin n → Fin R) := card_le_univ _
         _ = R ^ n := by simp [Fintype.card_fun, Fintype.card_fin]
     rw [hSLeUniv]
-    calc (1 : ℝ) ≤ ∏ J ∈ T.image submoduleZMod_2, H ^ d * ∏ v ∈ T with submoduleZMod_2 v = J, v (α J) := h2
-      _ = (H ^ d) ^ (T.image submoduleZMod_2).card *
-          ∏ J ∈ T.image submoduleZMod_2, ∏ v ∈ T with submoduleZMod_2 v = J, v (α J) := by
+    calc (1 : ℝ) ≤ ∏ J ∈ T.image argumentInProof_439, H ^ d * ∏ v ∈ T with argumentInProof_439 v = J, v (α J) := h2
+      _ = (H ^ d) ^ (T.image argumentInProof_439).card *
+          ∏ J ∈ T.image argumentInProof_439, ∏ v ∈ T with argumentInProof_439 v = J, v (α J) := by
           rw [prod_mul_distrib, prod_const]
-      _ ≤ H ^ (d * R ^ n) * ∏ J ∈ T.image submoduleZMod_2, ∏ v ∈ T with submoduleZMod_2 v = J, v (α J) := by
+      _ ≤ H ^ (d * R ^ n) * ∏ J ∈ T.image argumentInProof_439, ∏ v ∈ T with argumentInProof_439 v = J, v (α J) := by
           refine mul_le_mul_of_nonneg_right ?_
             (prod_nonneg fun J _ => prod_nonneg fun v _ => v.val.nonneg _)
           rw [← pow_mul]
           exact pow_le_pow_right₀ expInProof_149 (Nat.mul_le_mul_left _ hcardTImpl)
   calc (1 : ℝ) ≤ (H ^ (d * d) *
-        ∏ w : InfinitePlace K, w ((EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 submoduleZMod_2).inf w).det ^ w.mult) *
-        (H ^ (d * R ^ n) * ∏ v ∈ T, v ((EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 submoduleZMod_2).fin v).det) :=
+        ∏ w : InfinitePlace K, w ((EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 argumentInProof_439).inf w).det ^ w.mult) *
+        (H ^ (d * R ^ n) * ∏ v ∈ T, v ((EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 argumentInProof_439).fin v).det) :=
         one_le_mul_of_one_le_of_one_le hI hT
     _ = _ := by rw [pow_add]; ring
 

@@ -14,9 +14,9 @@ theorem existsLam_3 {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGeometry.Res
     (card : Λ.card * ResidueGeometry.windowMass η ≤ 2) {lam : ℝ≥0} (hl : ∀ l ∈ Λ, ResidueGeometry.hiEnd η l ≤ lam) :
     ∃ (ζ' : BotStepLinesCases W n) (ξ : SubmoduleZModCarrier W n),
       PrimeNeZeroLamSideData η Λ lam ζ' (tendstoGtElimDistinct 𝒥) ∧ ModFibreTransportBotData ζ' ξ (zetaInProof η Λ) lam := by
-  obtain ⟨ζ', ξ, lamInProof_3, cont, isOpenMemTarget⟩ := h ne sub lam hl
+  obtain ⟨ζ', ξ, lamInProof_3, cont, argumentInProof_479⟩ := h ne sub lam hl
   refine ⟨ζ', ξ, ⟨lamInProof_3, cont.exact, fun E a hE =>
-    le_of_sq_le_sq ((isOpenMemTarget E a hE).trans ?_) (by positivity)⟩, cont⟩
+    le_of_sq_le_sq ((argumentInProof_479 E a hE).trans ?_) (by positivity)⟩, cont⟩
   calc _ ≤ n * (∑ q, (a q : ℝ)) ^ 2 * ((η * lam) ^ 2 * 2) := by gcongr
     _ = _ := by
       rw [mul_pow, mul_pow, mul_pow, mul_pow, Real.sq_sqrt (by positivity)]
@@ -53,7 +53,7 @@ theorem primesRes_2 {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n :
   have hAddBound_17 : 2 * t ^ b ≤ J ^ 10 := by
     nlinarith [pow_le_pow_right₀ (by linarith : 1 ≤ J) (by norm_num : 2 ≤ 10)]
   let StepCondition (P : Nat.Primes) : Prop := J ^ 10 ≤ (P : ℕ) ∧ (P : ℕ) ≤ 2 * J ^ 10
-  choose ζ' ξ hComapSubmoduleIdentity_2 hcont using fun (P : Nat.Primes) (h : StepCondition P) =>
+  choose ζ' ξ argumentInProof_281 hcont using fun (P : Nat.Primes) (h : StepCondition P) =>
     existsLam_3 (hKN P h.1 h.2).2 hη.le (nonemptyIffNeEmptyEmpty h0 h1 hη existsCongr hL small)
       (lowIooSubsetIooSubset h0 h1 hη existsCongr hlowImpl (hAddBound_17.trans h.1)) (cardBound_21 h0 h1 hη existsCongr)
       (lam := leCeilPrimes b t) fun l hl => (hmem l hl).2.trans Arithmetic.E.LeFloorIffPrimesTheory.logBound_17
@@ -66,7 +66,7 @@ theorem primesRes_2 {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n :
   · rw [subringMembership, inv_pow, div_inv_eq_mul]
   · funext σ _
     exact dite_eq_left ⟨h, h'⟩
-  · refine (hComapSubmoduleIdentity_2 P ⟨h, h'⟩).congr ?_ ?_ <;> funext σ _ <;> exact dite_eq_left ⟨h, h'⟩
+  · refine (argumentInProof_281 P ⟨h, h'⟩).congr ?_ ?_ <;> funext σ _ <;> exact dite_eq_left ⟨h, h'⟩
   · refine (hcont P ⟨h, h'⟩).congr ?_ ?_
     · funext σ _
       exact dite_eq_left ⟨h, h'⟩
@@ -174,7 +174,7 @@ theorem sizesEqSubringMembership (sizesInProof_7 : PrimesCardCondition_4) (isInt
   have hlift : ∀ (z : ℝ) (j : Fin n), ∃ (y : A.M.F) (B : Finset Nat.Primes),
       W.t ^ 2 ≤ z ∧ z ≤ 2 * W.J →
       A.IsFiniteStepGenerated y ∧ BinaryForms.IsIntegerStepWithin y W.subringMembership_7 ∧
-        d.D y ≤ (1 + W.subringMembership_2) * ((j : ℕ) + 1) * LeFloorIffPrimesTheory.zilberPinkHeightsIdentity W.t W.Λ * z + W.subringMembershipCard_2 ∧
+        d.D y ≤ (1 + W.subringMembership_2) * ((j : ℕ) + 1) * LeFloorIffPrimesTheory.windowSecondMoment W.t W.Λ * z + W.subringMembershipCard_2 ∧
         (B.card : ℝ) ≤ 2 * W.t⁻¹ ^ 3 * BoundedDegreeCondition.idealNeZero W.J + 2 * W.J ^ 4 ∧
         ∀ P ∈ primesInProof W.J, P ∉ B → ∃ E,
           ZModCondition ((P : ℕ) ^ n) (fun _ : Unit => ResidueGeometry.submoduleInProof_60 z 0) E (W.J⁻¹ ^ 4) ∧
@@ -201,10 +201,10 @@ theorem sizesEqSubringMembership (sizesInProof_7 : PrimesCardCondition_4) (isInt
     pmin := ⌈W.J ^ 10⌉₊
     memOfValuationLeOne := 11 * W.t
     hP := fun P hP => by
-      obtain ⟨-, -, hceil, differentiableOnEqExp⟩ := hIcoInclusion P (hsub hP)
-      exact ⟨hceil, differentiableOnEqExp.trans (by linarith [hB.logBound_7])⟩
+      obtain ⟨-, -, hceil, argumentInProof_397⟩ := hIcoInclusion P (hsub hP)
+      exact ⟨hceil, argumentInProof_397.trans (by linarith [hB.logBound_7])⟩
     lam := (leCeilPrimes W.b W.t : ℝ≥0)
-    κ := LeFloorIffPrimesTheory.zilberPinkHeightsIdentity W.t W.Λ
+    κ := LeFloorIffPrimesTheory.windowSecondMoment W.t W.Λ
     κ₁ := LeFloorIffPrimesTheory.subringMembership_3 W.t W.Λ
     κ' := PrimePowerModules.zetaInProof (subringMembership W.t) W.Λ
     hValueNonneg_3 := le_trans (by positivity) hKW.1
@@ -249,7 +249,7 @@ theorem sizesEqSubringMembership (sizesInProof_7 : PrimesCardCondition_4) (isInt
       memOfValuationLeOne := rfl
       c₀ := hB.hLe_6.2.2
       lam := NNReal.coe_natCast _
-      zilberPinkHeightsIdentity := ?_
+      kappa_bounds := ?_
       eXImpl := ?_
       hLamNonneg := ?_
       naturalInProof_4 := Nat.floor_le (pow_nonneg ht0Impl _)

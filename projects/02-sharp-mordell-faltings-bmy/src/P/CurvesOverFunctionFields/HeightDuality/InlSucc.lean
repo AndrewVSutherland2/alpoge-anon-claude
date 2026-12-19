@@ -16,7 +16,7 @@ theorem liftEqEval : LiftConeConditionCondition := by
     refine (mem_adjoin_range_iff _ _ _).2 ⟨a, b, ?_⟩
     simp only [MvPolynomial.aeval_algebraMap_apply, MvPolynomial.aeval_X_left_apply]
   intro E _ _ W W' h h'
-  have key : ∀ W : σ → E, GeneralPositionImpl M W → ∃ e : FractionRing (MvPolynomial σ M) ≃ₐ[M] E,
+  have key : ∀ W : σ → E, IsPureTranscendenceBasis M W → ∃ e : FractionRing (MvPolynomial σ M) ≃ₐ[M] E,
       ∀ p, e (algebraMap (MvPolynomial σ M) _ (.X p)) = W p := fun W h =>
     ⟨h.free.aevalEquivField.trans ((equivOfEq h.top).trans topEquiv), fun p =>
       (h.free.aevalEquivField_algebraMap_apply_coe _).trans (MvPolynomial.aeval_X _ _)⟩

@@ -68,9 +68,9 @@ theorem tendstoGtLam_9 (hP : (valuationSubringInProof.fin P).SubringLamCondition
       (𝓝 ((S.surjectiveIffValuation (.fin P)).limUnderAtTop x (S.mvPolynomialEqAeval P n))) := by
   refine ((S.finInProof_3 hP).hTendstoGt x y n hy hn).congr' ?_
   filter_upwards [hℓ] with i hi
-  have differentiableOnEqExp : Real.log ((ℓ i : ℕ) : ℝ) ≠ 0 := (Real.log_pos (by exact_mod_cast (ℓ i).2.one_lt)).ne'
+  have argumentInProof_397 : Real.log ((ℓ i : ℕ) : ℝ) ≠ 0 := (Real.log_pos (by exact_mod_cast (ℓ i).2.one_lt)).ne'
   simp only [hi, IndepCondition.primeFactorsMemSingletonEq, Finset.sum_singleton]
-  exact mul_div_mul_left _ _ differentiableOnEqExp
+  exact mul_div_mul_left _ _ argumentInProof_397
 
 theorem tendstoGtLam_22 (hP : (valuationSubringInProof.fin P).SubringLamCondition R) (hℓ : ∀ᶠ i in (R.U : Filter ℕ), P i = ℓ i) (hy : S.InlCondition y x.1)
     (hy' : S.InlCondition y' z.1) : Tendsto (fun i => (S.A.pl (ℓ i)).b (y i) ((S.A.pl (ℓ i)).isUnitIffEval (y' i)) / (S.lam i : ℝ) ^ 2)
@@ -97,24 +97,24 @@ theorem filterConditionGtFin_3 (x z : S.X) : R.FilterCondition fun P => S.valuat
   have hy' := S.inlConditionRep z
   have prodMulDistribHprod := (IndepCondition.InlCondition.box hy hy').1
   obtain ⟨ρ, hρ⟩ := filterLePow hy.1 hy'.1
-  refine ((UltrafilterFilterAtTopUniformOnData.primesIdentity (IndepCondition.scalarColumnImageLeDist hρ)).depGt UltrafilterFilterAtTopUniformOnData.filterConditionGtFin).mono fun P ⟨⟨ℓ, hℓ⟩, hP⟩ => ?_
+  refine ((UltrafilterFilterAtTopUniformOnData.primesIdentity (IndepCondition.localBoxSumDefectLeDist hρ)).depGt UltrafilterFilterAtTopUniformOnData.filterConditionGtFin).mono fun P ⟨⟨ℓ, hℓ⟩, hP⟩ => ?_
   intro p
   obtain ⟨n, hn, rfl⟩ := (S.finInProof_3 hP).surj p
-  have isOpenMemTarget := hℓ.mono fun i hi => hi.1
-  have lim := ((tendstoGtLam_9 hP isOpenMemTarget hy hn).add (tendstoGtLam_9 hP isOpenMemTarget hy' hn)).sub (tendstoGtLam_19 S 1)
+  have argumentInProof_479 := hℓ.mono fun i hi => hi.1
+  have lim := ((tendstoGtLam_9 hP argumentInProof_479 hy hn).add (tendstoGtLam_9 hP argumentInProof_479 hy' hn)).sub (tendstoGtLam_19 S 1)
   rw [sub_zero] at lim
-  refine le_of_tendsto_of_tendsto lim (tendstoGtLam_9 (x := x ⊞ z) hP isOpenMemTarget prodMulDistribHprod hn) ?_
+  refine le_of_tendsto_of_tendsto lim (tendstoGtLam_9 (x := x ⊞ z) hP argumentInProof_479 prodMulDistribHprod hn) ?_
   filter_upwards [hℓ, hρ, TransIsBigOCeilLtAddOneTheory.oneBound_6 R] with i hi hr hJImpl
   obtain ⟨-, hc, -⟩ := hi
-  obtain ⟨xEqZero, closeInProof, ly, hHy_3, -⟩ := hr
-  have key := S.d.scalarColumnImageBound_3 one_pos xEqZero closeInProof (supportMonomialIff.2 ly) (supportMonomialIff.2 hHy_3) (ℓ i)
+  obtain ⟨argumentInProof_444, closeInProof, ly, hHy_3, -⟩ := hr
+  have key := S.d.localBoxSumDefectBound_3 one_pos argumentInProof_444 closeInProof (supportMonomialIff.2 ly) (supportMonomialIff.2 hHy_3) (ℓ i)
     (n i (ℓ i)) (hn.1 i (ℓ i))
   have one := hc.trans (div_le_one_of_le₀ (one_le_pow₀ hJImpl) (sq_nonneg _))
   rw [← add_div, ← sub_div]
   exact div_le_div_of_nonneg_right (by linarith) (sq_nonneg _)
 
-theorem filterConditionGtFin_2 {σ : Type} [Fintype σ] {Z : σ → submoduleProjectiveVarieties} (hZImpl : ConeActMulActionDepthData.FamImpl R Z) :
-    R.FilterCondition fun P => S.valuationLePow_3.ScalarColumnImageDepCondition (.fin P) (Set.range (S.K Z)) := by
+theorem filterConditionGtFin_2 {σ : Type} [Fintype σ] {Z : σ → IntVariableSeq} (hZImpl : ConeActMulActionDepthData.FamImpl R Z) :
+    R.FilterCondition fun P => S.valuationLePow_3.IsClean (.fin P) (Set.range (S.K Z)) := by
   obtain ⟨T, isPreconnectedInProof_12, argumentInProof⟩ := TopologicalSpace.exists_countable_dense (σ × Fin R.n → ℝ≥0)
   have mvPolynomialLeCard : R.FilterCondition fun P => ∀ q ∈ T ×ˢ T, S.valuationLePow_3.HZCondition (.fin P) (S.K Z q.1) (S.K Z q.2) :=
     UltrafilterFilterAtTopUniformOnData.FilterCondition.tailGt (isPreconnectedInProof_12.prod isPreconnectedInProof_12) fun q _ => filterConditionGtFin_3 (S.K Z q.1) (S.K Z q.2)

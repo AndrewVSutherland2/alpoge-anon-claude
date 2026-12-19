@@ -57,7 +57,7 @@ theorem idealMemAdjoin (wd : SupportMonomialCondition_2) (ih : GaussianRealDistC
     (p2 : ¬ ∀ᶠ u in 𝓝 0, P.1 (fun o => o.elim u fun _ => 0) = 0) : submoduleMatrix φ h := by
   obtain ⟨μ, hμ⟩ := ENat.ne_top_iff_exists.1 (analyticOrderAt_eq_top.not.2 p2)
   choose q W q1Impl _ q2Impl using fun f : subringInProof_2 (Option Y → ℂ) => analyticAtEqEval_2 wd P.2 hμ.symm f.2
-  obtain ⟨q0, submoduleInProof_24, finsuppStrictBound, w1Impl, w2Impl, submoduleExpSym⟩ := analyticAtEqEval_5 wd P.2 hμ.symm
+  obtain ⟨q0, submoduleInProof_24, argumentInProof_399, w1Impl, w2Impl, submoduleExpSym⟩ := analyticAtEqEval_5 wd P.2 hμ.symm
   have c := fun o => analyticAt_pi_iff.1 (analyticAt_id (𝕜 := ℂ) (z := (0 : Option Y → ℂ))) o
   have isUnitInProof_122 : AnalyticAt ℂ (fun (w : Option Y → ℂ) y => w (some y)) 0 := analyticAt_pi_iff.2 fun y => c (some y)
   have a0 : ∀ (f q : subringInProof_2 (Option Y → ℂ)) (W : (subringInProof_2 (Y → ℂ))[X]), (∀ᶠ w in 𝓝 0, mvPolynomialMonomial w f = mvPolynomialMonomial w q * mvPolynomialMonomial w P +
@@ -66,7 +66,7 @@ theorem idealMemAdjoin (wd : SupportMonomialCondition_2) (ih : GaussianRealDistC
       rw [map_sub, map_add, map_mul, e, hom_eval₂]; exact sub_self _)
     rwa [map_sub, map_add, map_mul, p1, mul_zero, zero_add, hom_eval₂, sub_eq_zero] at this
   have a1 := fun f => a0 f ⟨_, q1Impl f⟩ _ (q2Impl f)
-  have a2 := (a0 0 (-⟨_, finsuppStrictBound⟩) submoduleInProof_24 (submoduleExpSym.mono fun w e => by rw [e.2, map_neg, neg_mul]; exact (neg_add_cancel _).symm)).trans φ.map_zero
+  have a2 := (a0 0 (-⟨_, argumentInProof_399⟩) submoduleInProof_24 (submoduleExpSym.mono fun w e => by rw [e.2, map_neg, neg_mul]; exact (neg_add_cancel _).symm)).trans φ.map_zero
   obtain ⟨Q, t, a3, a4Impl, ackBound_2⟩ := vanishingIdealIff _ ⟨submoduleInProof_24, w1Impl, a2⟩ ((a1 h).trans_ne hh)
   obtain ⟨α, U, x, hx, continuousLinearMapInProof, subgroupInProof_2⟩ := ih _ _ (l.comp isUnitInProof_122 rfl) a4Impl
   obtain ⟨θ, hθ⟩ := ((Ultrafilter.eventually_not.2 (filterIff_7.not.1 subgroupInProof_2)).mono fun s c => IsAlgClosed.exists_root (Q.map (mvPolynomialMonomial (x s))) (by

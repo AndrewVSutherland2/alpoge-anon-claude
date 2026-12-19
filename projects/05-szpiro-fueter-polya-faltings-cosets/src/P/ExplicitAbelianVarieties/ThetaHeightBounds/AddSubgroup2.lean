@@ -113,7 +113,7 @@ theorem iffLatticeQuotientAddGroup (h' : ActionCondition X.Ω X.lattice q F') (c
     (X.action σ) F F')
     (e : X.action σ a = a') : F' (explicitBounds_6 a') = 0 ↔ F (explicitBounds_6 a) = 0 := by
   obtain ⟨n, n₀, hn⟩ := c a
-  obtain ⟨b, hb⟩ := X.relativeInequalityAtGtInl σ n₀ a
+  obtain ⟨b, hb⟩ := X.exists_matrixAlgCondition σ n₀ a
   have hl : -b + a' ∈ X.lattice :=
     QuotientAddGroup.eq.1 (by simpa [MatrixAlgCondition, e, eq_comm] using MatrixAlgCondition.actionInProof n₀ (one_dvd n) hb)
   rw [← σ.1.map_eq_zero_iff (x := F _), hn b hb, ← congrFun (h'.2 _ hl) (explicitBounds_6 b),

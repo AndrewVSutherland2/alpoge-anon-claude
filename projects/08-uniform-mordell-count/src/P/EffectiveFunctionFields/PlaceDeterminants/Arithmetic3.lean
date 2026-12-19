@@ -24,9 +24,9 @@ private theorem algOfSize_2 {τ K : Type} [CommRing K] (y : τ → K) {g : ℕ} 
 
 private theorem leAddRightLeSelfPowLe {G G' : ℕ → ℕ} (hG : Lift G G') (g : ℕ) :
     g ≤ G' g ∧ G g ≤ G' g ∧ G (G g) ≤ G' g :=
-  ⟨(hG.1.bLePow 99 g).trans (hG.2 g),
-    (hG.1.powLeSize (i := 1) (by norm_num) le_rfl).trans (hG.2 g),
-    (hG.1.powLeSize (i := 2) (by norm_num) le_rfl).trans (hG.2 g)⟩
+  ⟨(hG.1.le_iterate 99 g).trans (hG.2 g),
+    (hG.1.iterate_mono (i := 1) (by norm_num) le_rfl).trans (hG.2 g),
+    (hG.1.iterate_mono (i := 2) (by norm_num) le_rfl).trans (hG.2 g)⟩
 
 private theorem sumIdentity_9 {K ι : Type} [Field K] [CharZero K] (s : Finset ι) (c : ι → K)
     (v : ι → Derivation ℚ K K) (x : K) : (∑ a ∈ s, c a • v a) x = ∑ a ∈ s, c a * v a x := by
@@ -160,7 +160,7 @@ private theorem derivationIffSum {G G' : ℕ → ℕ} (hV : CharZeroIntermediate
   have hS' : Arithmetic.V.EffectiveForm.Field.SizedImpl g X.toFieldCharZeroCharZeroContractionData X.y X.c X.w := hS
   have hsg : X.s ≤ g := by have := hS'.card_le; omega
   obtain ⟨hG1Impl, hG2Impl, hG3⟩ := leAddRightLeSelfPowLe hG g
-  have hDerivativeIdentity_2 : g ≤ G g := (hG.1.valuationStrictBound_2 g).le
+  have hDerivativeIdentity_2 : g ≤ G g := (hG.1.lt_apply g).le
   obtain ⟨F, hsurj, hinj⟩ := xEqZero_33 A
   have hw : ∀ f : F, ∃ w : Fin X.s → X.K, (∀ j, AlgOfSize (G (G g)) X.y (w j)) ∧
       (∀ m, ∑ i, A m i * w i = 0) ∧ ∀ f' : F, w f' = if f' = f then 1 else 0 := by

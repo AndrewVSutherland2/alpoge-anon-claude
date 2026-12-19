@@ -11,22 +11,22 @@ noncomputable section
 namespace Arithmetic.AbelianHeights.ThetaEmbeddingBounds
 
 def ArithmeticAbelianHeightsCondition_383 : Prop :=
-  MatrixIsSymmCondition_2 → MatrixSiegelCondition_3 → MatrixSiegelCondition_13 → MatrixSiegelCondition_9 →
-    MatrixSiegelCondition_51 →
-    ∀ (k : ℕ → ℕ) (m : ℕ → ℕ → ℕ → ℕ), MatrixSiegelCondition_45 k → MatrixMvPolynomialCondition_8 m →
-      ∀ g M : ℕ, 0 < M → 2 * m g 2 (k g) ∣ M → MatrixSiegelCondition_112 g M
+  MatrixIsSymmCondition_2 → ThetaVectorNeZeroEven → ThetaMatchAffineTwo → ThetaFiberIsLatticeCosetTwo →
+    AffineThetaMatchSymplecticTwo →
+    ∀ (k : ℕ → ℕ) (m : ℕ → ℕ → ℕ → ℕ), ThetaImageCutOutInDegree k → MatrixMvPolynomialCondition_8 m →
+      ∀ g M : ℕ, 0 < M → 2 * m g 2 (k g) ∣ M → ThetaConstDetermineOrbit g M
 
 def ArithmeticAbelianHeightsCondition_312 : Prop :=
-  MatrixSiegelCondition_3 → MatrixSiegelCondition_18 → MatrixSiegelCondition_80 →
-    ∀ g K₁ K₂ K₃ : ℕ, (∀ M : ℕ, 0 < M → 2 * K₁ ∣ M → MatrixSiegelCondition_112 g M) →
+  ThetaVectorNeZeroEven → ThetaFiberIsLatticeCosetEven → ExistsCongruentThetaNullNeZeroTwo →
+    ∀ g K₁ K₂ K₃ : ℕ, (∀ M : ℕ, 0 < M → 2 * K₁ ∣ M → ThetaConstDetermineOrbit g M) →
       MatrixSymplecticGroupCondition_23 g 2 K₂ → MatrixSymplecticGroupCondition_3 g K₃ →
-      ∀ M : ℕ, 0 < M → 2 * K₁ * K₂ * K₃ ∣ M → MatrixSiegelCondition_102 g M
+      ∀ M : ℕ, 0 < M → 2 * K₁ * K₂ * K₃ ∣ M → ThetaEmbeddingBounds.ScaledThetaJacobianWellDefined g M
 
 def ArithmeticAbelianHeightsCondition_367 : Prop :=
-  MatrixSiegelCondition_18 → MatrixSiegelCondition_80 →
-    ∀ g K K₂ : ℕ, (∀ M : ℕ, 0 < M → 2 * K ∣ M → MatrixSiegelCondition_112 g M) →
+  ThetaFiberIsLatticeCosetEven → ExistsCongruentThetaNullNeZeroTwo →
+    ∀ g K K₂ : ℕ, (∀ M : ℕ, 0 < M → 2 * K ∣ M → ThetaConstDetermineOrbit g M) →
       MatrixSymplecticGroupCondition_4 g 2 K₂ →
-      ∀ M : ℕ, 0 < M → 2 * K * K₂ ∣ M → MatrixSiegelCondition_174 g M
+      ∀ M : ℕ, 0 < M → 2 * K * K₂ ∣ M → ThetaEmbeddingBounds.ThetaMapFiberNearbyParams g M
 
 def lcmMax (k : ℕ → ℕ) (m : ℕ → ℕ → ℕ → ℕ) (KInProof B B' SubmoduleIdealCondition subringInProof_43 idealMvPolynomial_2 naturalInProof_57 : ℕ → ℕ) (g : ℕ) : ℕ :=
   4 * lcmInProof (maxInProof_50 KInProof B B') (lcmInProof_2 k m fun _ N => 2 * N) g *
@@ -45,30 +45,30 @@ theorem lcmMaxSubring
     (lcmPos_16 : ArithmeticAbelianHeightsCondition_90) (lcmPos_6 : ArithmeticAbelianHeightsCondition_153)
     (lcmPos_11 : ArithmeticAbelianHeightsCondition_165) (lcmPos_5 : ArithmeticAbelianHeightsCondition_103)
     (lcmPos_18 : ArithmeticAbelianHeightsCondition_199)
-    (hBD : MvPolynomialIsWeightedHomogeneous) (argumentInProof_29 : MatrixSiegelCondition_9) (argumentInProof_30 : MatrixSiegelCondition_13)
-    (hdescInProof_2 : MatrixSiegelCondition_3) (argumentInProof_36 : MatrixSiegelCondition_7)
-    {k : ℕ → ℕ} (hk : MatrixSiegelCondition_45 k) {m : ℕ → ℕ → ℕ → ℕ}
+    (hBD : MvPolynomialIsWeightedHomogeneous) (argumentInProof_29 : ThetaFiberIsLatticeCosetTwo) (argumentInProof_30 : ThetaMatchAffineTwo)
+    (hdescInProof_2 : ThetaVectorNeZeroEven) (argumentInProof_36 : ThetaJetLinearIndependentEven)
+    {k : ℕ → ℕ} (hk : ThetaImageCutOutInDegree k) {m : ℕ → ℕ → ℕ → ℕ}
     (hm : MatrixMvPolynomialCondition_8 m) {KInProof : ℕ → ℕ}
-    (frInProof_2 : ∀ g, 0 < KInProof g ∧ ∀ M : ℕ, 0 < M → KInProof g ∣ M → MatrixSiegelCondition_92 g M)
+    (frInProof_2 : ∀ g, 0 < KInProof g ∧ ∀ M : ℕ, 0 < M → KInProof g ∣ M → ExistsFrameDetNeZero g M)
     {c : ℕ → ℝ} (hc : ArithmeticAbelianHeightsCondition_26 c) {B B' : ℕ → ℕ}
-    (hB : ∀ g M : ℕ, B g ≤ M → MatrixSiegelCondition_66 g (c g) M)
-    (hB' : ∀ g M : ℕ, B' g ≤ M → MatrixSiegelCondition_133 g (c g) M) {SubmoduleIdealCondition : ℕ → ℕ}
+    (hB : ∀ g M : ℕ, B g ≤ M → ExistsThetaJacobianNeZeroOnReduced g (c g) M)
+    (hB' : ∀ g M : ℕ, B' g ≤ M → ReducedThetaConstBounds g (c g) M) {SubmoduleIdealCondition : ℕ → ℕ}
     (hzeroZMOD : ∀ g, 0 < SubmoduleIdealCondition g ∧ MatrixSymplecticGroupCondition_4 g 2 (SubmoduleIdealCondition g)) {subringInProof_43 : ℕ → ℕ}
     (hKs : ∀ g, 0 < subringInProof_43 g ∧ MatrixSymplecticGroupCondition_3 g (subringInProof_43 g)) {idealMvPolynomial_2 : ℕ → ℕ}
-    (hIcoMembership_2 : ∀ g, 0 < idealMvPolynomial_2 g ∧ ∀ M : ℕ, 0 < M → idealMvPolynomial_2 g ∣ M → MatrixSiegelCondition_46 g M)
+    (hIcoMembership_2 : ∀ g, 0 < idealMvPolynomial_2 g ∧ ∀ M : ℕ, 0 < M → idealMvPolynomial_2 g ∣ M → ThetaRelationIdealDefinedOverBase g M)
     {naturalInProof_57 : ℕ → ℕ} {D : ℕ → ℕ → ℕ} (hBInProof_3 : ArithmeticAbelianHeightsCondition_33 naturalInProof_57 D) :
     ArithmeticAbelianHeightsCondition_34 (lcmMax k m KInProof B B' SubmoduleIdealCondition subringInProof_43 idealMvPolynomial_2 naturalInProof_57) D := by
-  have hχ : MatrixSiegelCondition_2 := selUniv
-  have distCone : MatrixSiegelCondition_25 := inlInrNe
-  have hprime : MatrixSiegelCondition_19 := analyticOnNhdConst lamLamBound
-  have hdescInProof_5 : MatrixSiegelCondition_24 := arithmeticAbelianHeights_36 lamLamBound
+  have hχ : ExistsQuarterCharThetaNullProdNeZero := selUniv
+  have distCone : ThetaFormsFinrankLe := inlInrNe
+  have hprime : TwistedThetaRelationIdealPrime := analyticOnNhdConst lamLamBound
+  have hdescInProof_5 : TwistedThetaRelationTrdeg := arithmeticAbelianHeights_36 lamLamBound
     cexpIdentityTsumMulLeft argumentInProof_36 distCone
-  have hHpropHMIdentity : MatrixSiegelCondition_18 := hpropHM argumentInProof_29 hdescInProof_2
-  have submoduleMatrix_8 : MatrixSiegelCondition_80 := posOfNeZeroNeIff hdescInProof_2
-  have hAevalEqDerivation : MatrixSiegelCondition_109 := hpropDvdRefl
+  have hHpropHMIdentity : ThetaFiberIsLatticeCosetEven := hpropHM argumentInProof_29 hdescInProof_2
+  have submoduleMatrix_8 : ExistsCongruentThetaNullNeZeroTwo := posOfNeZeroNeIff hdescInProof_2
+  have hAevalEqDerivation : AffineThetaMatchExpQuadraticTwo := hpropDvdRefl
     differentiableGt_2 hdescInProof_2 argumentInProof_29 cexpIdentityTsumMulLeft
     fderivFderivIdentity
-  have hJ2 : MatrixSiegelCondition_51 :=
+  have hJ2 : AffineThetaMatchSymplecticTwo :=
     hpropHcong cexpIdentityTsumMulLeft hdescInProof_2 hAevalEqDerivation
   have hU : ∀ g : ℕ, MatrixIsSymmCondition_3 g :=
     hsuppSupport summableMFourier
@@ -115,30 +115,30 @@ theorem lcmMaxSubring
     have h2 := Nat.le_of_dvd hM h1
     have h3 := le_max_left (B' g) 1
     omega
-  have hLcmPos_3 : ∀ M' : ℕ, 0 < M' → 2 * m g 2 (k g) ∣ M' → MatrixSiegelCondition_112 g M' :=
+  have hLcmPos_3 : ∀ M' : ℕ, 0 < M' → 2 * m g 2 (k g) ∣ M' → ThetaConstDetermineOrbit g M' :=
     lcmPos_4 hpropExpIdentity hdescInProof_2 argumentInProof_30 argumentInProof_29 hJ2 k m hk hm g
   have hLcmPos_6 : MatrixSymplecticGroupCondition_23 g 2 4 := fun M' h0 h1 h2 =>
     (lcmPos_7 g 2 le_rfl).2 M' h0 h1 h2
-  have hFEqMvPolynomial : MatrixSiegelCondition_92 g M := (frInProof_2 g).2 M hM hFiniteDimensionalIdentity_5
-  have hzjImpl : MatrixSiegelCondition_98 g M :=
+  have hFEqMvPolynomial : ExistsFrameDetNeZero g M := (frInProof_2 g).2 M hM hFiniteDimensionalIdentity_5
+  have hzjImpl : ThetaEmbeddingBounds.ExistsThetaJacobianNeZero g M :=
     maxCondition_21 castToBlocks_2 arithmeticAbelianHeights_17 sumBoundCard
       g (c g) (B g) (hc g).1 (hc g).2 (hB g) M hM hZImpl
   have hLcmPos_7 : ZeroLocusEvalCondition_3 g M := (hHBIdentity_3 g).2 M hM hLbImpl
-  have hLcmPos_4 : MatrixSiegelCondition_102 g M :=
+  have hLcmPos_4 : ThetaEmbeddingBounds.ScaledThetaJacobianWellDefined g M :=
     lcmPos_2 hdescInProof_2 hHpropHMIdentity submoduleMatrix_8 g (m g 2 (k g)) 4 (subringInProof_43 g) hLcmPos_3 hLcmPos_6 (hKs g).2 M hM hW
-  have hMulEqLeMulOfOneLeLeft_4 : MatrixSiegelCondition_174 g M :=
+  have hMulEqLeMulOfOneLeLeft_4 : ThetaEmbeddingBounds.ThetaMapFiberNearbyParams g M :=
     lcmPos_13 hHpropHMIdentity submoduleMatrix_8 g (m g 2 (k g)) (SubmoduleIdealCondition g) hLcmPos_3 (hzeroZMOD g).2 M hM
       (dvd_trans ⟨4 * max (B' g) 1, by ring⟩ hP)
-  have hbdd : MatrixSiegelCondition_184 g M :=
+  have hbdd : ThetaEmbeddingBounds.ThetaMapCompactLocalPreimage g M :=
     lcmPos_6 continuousOnMatrix hcongEqZeroOrPos hdescInProof_2 g (c g)
       (hc g).1 (hc g).2 (B' g) (fun M' h => hB' g M' h) M hM h4 hAddBound_33
-  have valuationAlgebraMap_5 : MatrixSiegelCondition_101 g M :=
+  have valuationAlgebraMap_5 : ExistsNearbyThetaPreimage g M :=
     lcmPos_16 continuousOnMatrix g M hM hbdd hMulEqLeMulOfOneLeLeft_4
   have hwc : ContinuousOnCondition_2 g M :=
     lcmPos_5 sumBoundCard g M hM hLcmPos_4 hLcmPos_7 valuationAlgebraMap_5
-  have zeroLocusInProof : MatrixSiegelCondition_177 g M := lcmPos_19 sumBoundCard g M hM hFEqMvPolynomial hzjImpl
-  have hcov : MatrixSiegelCondition_147 g M := lcmPos_12 hχ g M hM h4 hLcmPos_7 valuationAlgebraMap_5
-  have hgp : MatrixSiegelCondition_104 g M := lcmPos_9 hχ matrixSiegel_4
+  have zeroLocusInProof : ThetaMapLocalImmersion g M := lcmPos_19 sumBoundCard g M hM hFEqMvPolynomial hzjImpl
+  have hcov : ThetaEmbeddingBounds.ZeroLocusLocallyInThetaImage g M := lcmPos_12 hχ g M hM h4 hLcmPos_7 valuationAlgebraMap_5
+  have hgp : ExistsChartAtThetaPoint g M := lcmPos_9 hχ isPrime_vanishingIdeal_universalThetaCone
     (hcovNhds isPrimeGinj
       coordSep coordEval hpresContinuousOn
       filterUpwardsMvPolynomial
@@ -150,23 +150,23 @@ theorem lcmMaxSubring
   have hLcmPos_2 : PolynomialMvPolynomialCondition_10 g M := fun I => by
     obtain ⟨q, hq, -, hrel⟩ := hden I
     exact ⟨q, hq, hrel⟩
-  have hLcmPos_5 : MatrixSiegelCondition_121 g M :=
+  have hLcmPos_5 : ThetaEmbeddingBounds.ThetaJacobianIsFraction g M :=
     lcmPos_11 (hpresHcont
         (hbaseLogDistinct arithmeticAbelianHeights_30))
-      hpresIrreducible matrixSiegel_4 arithmeticAbelianHeights_39
+      hpresIrreducible isPrime_vanishingIdeal_universalThetaCone arithmeticAbelianHeights_39
       lamLamBound polynomialClosureMono hχ g M hM h4 hLcmPos_2 hLcmPos_4 hwc hgp
-  have hLcmPos : MatrixSiegelCondition_105 g M :=
+  have hLcmPos : ThetaJacobianIsCyclotomicFraction g M :=
     lcmPos_8 (fun g M => huniqSubfieldHuniq
       (matrixSupport (g := g) (M := M)) (subsetOfFinite g M) (hU g))
       g M hM hLcmPos_5
-  have hnfImpl : MatrixSiegelCondition_23 g M hM :=
+  have hnfImpl : ExistsThetaModelNormalizedAtConjugates g M hM :=
     lcmPos_14 hHdesc (aevalIdentityAeval_3 rangeIntermediateField)
       (hcoordHcoeff_2
         (notExistsNotNot lamLamBound arithmeticAbelianHeights_11)
         matrixElim_7 lamLamBound)
       (hconeInfinite hdescInProof_5) arithmeticAbelianHeights_39 fieldRangeSubfield
       coprimeIdentityMapOfInjective cardinalMkComplex hχ g M hM h4 hLcmPos ((hIcoMembership_2 g).2 M hM hDvdTransIdentity_10) hzjImpl
-  have hbrImpl : MatrixSiegelCondition_61 g M hM (D g M) :=
+  have hbrImpl : NormalizedThetaModelIntegral g M hM (D g M) :=
     hbaseHform hsmulExteriorPower unfoldSmulSum
       existsBasisCoord arithmeticAbelianHeights_87 hconeReduceDIte coneDifferentiable
       differentiableOnUnivDifferentiable_2 hχ g M hM (D g M) h4 (lcmPos_18 g M (D g M) hD0 hden)

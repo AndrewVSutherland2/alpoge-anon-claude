@@ -11,19 +11,19 @@ open PadicEtaleCharts.SplitTorusWeights (matrixIff_3 mvPolynomialEqInr)
 open SubgroupZModCondition (SingleSubmoduleSpanCoprimeData)
 variable {R b : ℕ}
 
-theorem existsRBoundSep {s : matrixInProof_3.DepTauCardDepData} {l} {H : SingleSubmoduleSpanCoprimeData s.N l} {μ} (d : s.L = H.L ∧ Std H ∧ ∀ i, ((s.w i : ℕ) : ℤ) = 1 - H.wt i ⬝ᵥ μ) (hR : ContainsSpecialLinearImpl R)
+theorem existsRBoundSep {s : matrixInProof_3.DepTauCardDepData} {l} {H : SingleSubmoduleSpanCoprimeData s.N l} {μ} (d : s.L = H.L ∧ Std H ∧ ∀ i, ((s.w i : ℕ) : ℤ) = 1 - H.wt i ⬝ᵥ μ) (hR : IsLarge R)
     (sz : Sc R H.L) (e : submoduleInProof_12 R 6 ≤ b) : ∃ 𝒬, C.SubmoduleMvPolynomialOutRowData b s H μ 𝒬 := by
   have σ := d.2.1
   have h := rBound_8 hR
   obtain ⟨c, c1, 𝒬, q, sep⟩ := subalgebraIffLie H σ hR sz
-  obtain ⟨c', c2, subMembership⟩ := gMemSubalgebra H σ hR sz
-  obtain ⟨c'', c3Impl, -, logLeNatAbs⟩ := valuationLtOne_14 _ l H σ R hR sz
+  obtain ⟨c', c2, argumentInProof_508⟩ := gMemSubalgebra H σ hR sz
+  obtain ⟨c'', c3Impl, -, argumentInProof_481⟩ := valuationLtOne_14 _ l H σ R hR sz
   obtain ⟨S, s1, s2⟩ := topEqMatrix_2 σ sz h
   have tendstoGtAtTop : R ≤ b := (xLePow_2 6 R).trans e
   have addBound : submoduleInProof_12 R 3 ≤ b := (powBoundInProof_27 (by omega) R).trans e
   have z : ∀ {x : ℤ}, BoundedDegreeCondition_3 R 1 x → |x| ≤ b := fun a => by rw [Int.abs_eq_natAbs]; exact Nat.cast_le.2 ((a.trans_eq (pow_one R)).trans tendstoGtAtTop)
   refine ⟨𝒬, ⟨d, ⟨max c c', fun k _ _ ok g => ⟨sep k (subalgebraInProof_100 (le_max_left _ _) ok) g, fun μ =>
-    ⟨subalgebraInProof_99 ⊤ g, fun h => subMembership k (subalgebraInProof_100 (le_max_right _ _) ok) μ g h.1 h.2⟩⟩⟩, ⟨S, s2⟩,
+    ⟨subalgebraInProof_99 ⊤ g, fun h => argumentInProof_508 k (subalgebraInProof_100 (le_max_right _ _) ok) μ g h.1 h.2⟩⟩⟩, ⟨S, s2⟩,
       lieMemSubalgebra genSubmodule comapIdentityConnectedComponentIn submoduleMatrixSubalgebra Decompositions.unitRangeFilter PureShimura.PadicFrobenius.hInlGt.subringInProof_264 H σ⟩, ⟨d.1 ▸ ⟨sz.1.trans tendstoGtAtTop, fun i j k => z (sz.c i j k)⟩,
     ((lLeN σ).trans sz.1).trans tendstoGtAtTop, fun i a => z (sz.wt σ i a), fun a => z ?_, fun Q u => ⟨(q Q u).1.trans addBound, fun m =>
       ((q Q u).2 m).trans (Nat.cast_le.2 addBound)⟩⟩, ⟨S, fun δ u i j => subringMono (s1 δ u i j) e, s2⟩, fun p n k _ _ _ hp lt n0 g a1 a2 a3 => ?_⟩
@@ -39,17 +39,17 @@ theorem existsRBoundSep {s : matrixInProof_3.DepTauCardDepData} {l} {H : SingleS
     (forall₃_congr fun i j _ => by have := d.2.2 i; have := d.2.2 j; omega)
   replace sep := sep k (Decompositions.subringInProof_78 (un c c1))
   obtain ⟨g', g1, g2⟩ := Decompositions.mulEqOne (subalgebraInProof_57 σ sz h le_rfl k (un _ (ackBound_9 h (by omega)))).1.toTwoFamGenSymData
-    (subMembership k (Decompositions.subringInProof_78 (un c' (c2.trans (ackBound_9 h (by omega))))) μ g ((sep g).2 ⟨a1, a3⟩) ((w g).1 a2))
+    (argumentInProof_508 k (Decompositions.subringInProof_78 (un c' (c2.trans (ackBound_9 h (by omega))))) μ g ((sep g).2 ⟨a1, a3⟩) ((w g).1 a2))
   haveI : ExpChar k p := .prime hp
   haveI : IsAdicComplete (maximalIdeal k) k := by rw [maximalIdeal_eq_bot]; infer_instance
   haveI : IsAlgClosed (ResidueField k) := .of_ringEquiv k _ (.ofBijective (residue k) ⟨(residue k).injective, Ideal.Quotient.mk_surjective⟩)
-  obtain ⟨u, u1, primrecGtUnpair⟩ := logLeNatAbs (evalGt ⊤ μ) k (iterateFrobenius k p n) (p ^ n) 1 (hp.two_le.trans (Nat.le_self_pow n0.ne' p))
+  obtain ⟨u, u1, primrecGtUnpair⟩ := argumentInProof_481 (evalGt ⊤ μ) k (iterateFrobenius k p n) (p ^ n) 1 (hp.two_le.trans (Nat.le_self_pow n0.ne' p))
     (Decompositions.subringInProof_78 (un c'' (c3Impl.trans (ackBound_9 h (by omega))))) (fun a => by simp [iterateFrobenius_def]) ⟨isUnit_one, fun y => by simp⟩
     (fun i j o => by rw [not_not.1 (mt one_apply_ne o)]) g' g1
   obtain ⟨wittVector, u4⟩ := subalgebraInProof_99 ⊤ u u1
   rw [mul_one, one_mul] at primrecGtUnpair
   exact ⟨u, ((sep u).1 wittVector).1, (w u).2 u4, ((sep u).1 wittVector).2, (congrArg (· * g) primrecGtUnpair.symm).trans (by rw [mul_assoc, mul_eq_one_comm.1 g2, mul_one])⟩
-theorem existsMatrix_26 (o : SubringMatrixConditionCondition) (D : Dt) (hR : ContainsSpecialLinearImpl R) (c : D.n ≤ R) (e : A 1 R ≤ b) :
+theorem existsMatrix_26 (o : SubringMatrixConditionCondition) (D : Dt) (hR : IsLarge R) (c : D.n ≤ R) (e : A 1 R ≤ b) :
     ∃ (s : matrixInProof_3.DepTauCardDepData) (l : ℕ) (H : SingleSubmoduleSpanCoprimeData s.N l), ∃ ν 𝒬 E₀, C.SubmoduleMvPolynomialOutRowData b s H ν 𝒬 ∧ FInProof D s E₀ := by
   obtain ⟨s, l, H, ν, -, E, ⟨⟨d1, σ, d2⟩, -⟩, b1Impl, ⟨f1, f2, f3Impl, f4, f5⟩, b2Impl⟩ := o D
   have h := rBound_8 hR

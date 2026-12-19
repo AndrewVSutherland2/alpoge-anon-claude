@@ -40,7 +40,7 @@ theorem addEqMul_8 (h : 99 ≤ R) : 99 * subgroupInProof R k ≤ subgroupInProof
 theorem BoundedDegreeCondition_3.mapDomainEqDegree (a : BoundedDegreeCondition_3 R d x) (h : 99 ≤ R) (b : d ≤ R ^ k) : x.natAbs ≤ subgroupInProof R k := a.le h b
 theorem Sc.c {L : LieLattice n} (s : Sc R L) (i a b) : BoundedDegreeCondition_3 R 1 (L.c i a b) := by
   have := s.2 i a b; rw [Int.abs_eq_natAbs] at this; rw [BoundedDegreeCondition_3, pow_one]; exact_mod_cast this
-theorem Sc.isKillingDistinct {L : LieLattice n} (s : Sc R L) (i j) : BoundedDegreeCondition_3 R 4 (isKillingDistinct L ℤ i j) := boundedDegreeLeRfl (by simpa using s.1) fun a => matrixDetDet s.1 (s.c i) (s.c j) a a
+theorem Sc.isKillingDistinct {L : LieLattice n} (s : Sc R L) (i j) : BoundedDegreeCondition_3 R 4 (killingMatrix L ℤ i j) := boundedDegreeLeRfl (by simpa using s.1) fun a => matrixDetDet s.1 (s.c i) (s.c j) a a
 theorem Sc.colIdentity {L : LieLattice n} (s : Sc R L) (h : 99 ≤ R) (i j a b) : BoundedDegreeCondition_3 R 4 ((L.c i * L.c j - L.c j * L.c i) a b) :=
   (matrixDetDet s.1 (s.c i) (s.c j) a b).intermediateFieldGt h (matrixDetDet s.1 (s.c j) (s.c i) a b)
 

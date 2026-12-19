@@ -14,7 +14,7 @@ theorem integralRingHomMap : CramerGeneratesSolutionsGlobalData → PrimrecFacto
   have le : n + 1 ≤ N := by simpa using li.fintype_card_le_finrank
   obtain ⟨J, j1Impl, j2Impl, hValuationSubringGtPowerSeries, hPowerSeriesGt⟩ := InlIdentityReprCondition.mvPolynomialNeAeval_2 I w hI fun P h f z m =>
     (submoduleMatrix.comp h one_pos m f).symm.trans (by rw [z, map_zero])
-  obtain ⟨l, hl, nz⟩ := nlImpl N (n + 1) k J j2Impl fun l hl => hPowerSeriesGt l (InlIdentityReprCondition.coneImpl (P := P) (o := ⟨0, n.succ_pos.trans_le le⟩)
+  obtain ⟨l, hl, nz⟩ := nlImpl N (n + 1) k J j2Impl fun l hl => hPowerSeriesGt l (InlIdentityReprCondition.exists_ne_zero_aeval_mem (P := P) (o := ⟨0, n.succ_pos.trans_le le⟩)
     (fun f m => (hP f).2 fun _ => ⟨0, I.mul_mem_left _ m⟩) (fun f m => (hP f).1 m)
     (fun m => X_ne_zero _ (l1 _ m (isHomogeneous_X _ _)))
     (fun L _ φ x a b => (smImpl.smooth L φ x a b).imp fun _ h _ q => h.2.ge q) l (hl 0))

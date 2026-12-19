@@ -60,24 +60,24 @@ private lemma mulEqOne_132 {p : ℕ} [Fact p.Prime] (x : SL(2, ZMod p))
   obtain ⟨c₁, h₁⟩ := hx ![1, 0] (fun h => by simpa using congrFun h 0)
   obtain ⟨c₂, h₂⟩ := hx ![0, 1] (fun h => by simpa using congrFun h 1)
   obtain ⟨c₃, h₃⟩ := hx ![1, 1] (fun h => by simpa using congrFun h 0)
-  have subNeZero : (x : Matrix (Fin 2) (Fin 2) (ZMod p)) 1 0 = 0 := by
+  have argumentInProof_440 : (x : Matrix (Fin 2) (Fin 2) (ZMod p)) 1 0 = 0 := by
     simpa [Matrix.mulVec, dotProduct, Fin.sum_univ_two] using congrFun h₁ 1
   have hPermIdentity : (x : Matrix (Fin 2) (Fin 2) (ZMod p)) 0 1 = 0 := by
     simpa [Matrix.mulVec, dotProduct, Fin.sum_univ_two] using congrFun h₂ 0
   have a₀ := congrFun h₃ 0
   have a₁ := congrFun h₃ 1
-  simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, subNeZero, hPermIdentity] at a₀ a₁
+  simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, argumentInProof_440, hPermIdentity] at a₀ a₁
   have hd : (x : Matrix (Fin 2) (Fin 2) (ZMod p)) 0 0 = (x : Matrix (Fin 2) (Fin 2) (ZMod p)) 1 1 := by
     rw [a₀, a₁]
   have hdetImpl := x.det_coe
-  rw [Matrix.det_fin_two, hPermIdentity, subNeZero] at hdetImpl
+  rw [Matrix.det_fin_two, hPermIdentity, argumentInProof_440] at hdetImpl
   ext i j
   fin_cases i <;> fin_cases j
-  · simp [Matrix.mul_apply, Fin.sum_univ_two, hPermIdentity, subNeZero]
+  · simp [Matrix.mul_apply, Fin.sum_univ_two, hPermIdentity, argumentInProof_440]
     linear_combination hdetImpl + (x : Matrix (Fin 2) (Fin 2) (ZMod p)) 0 0 * hd
   · simp [Matrix.mul_apply, Fin.sum_univ_two, hPermIdentity]
-  · simp [Matrix.mul_apply, Fin.sum_univ_two, subNeZero]
-  · simp [Matrix.mul_apply, Fin.sum_univ_two, hPermIdentity, subNeZero]
+  · simp [Matrix.mul_apply, Fin.sum_univ_two, argumentInProof_440]
+  · simp [Matrix.mul_apply, Fin.sum_univ_two, hPermIdentity, argumentInProof_440]
     linear_combination hdetImpl - (x : Matrix (Fin 2) (Fin 2) (ZMod p)) 1 1 * hd
 
 theorem zModMemH (hT : PrimeSubgroupCondition) {p : ℕ} [Fact p.Prime] (hp : 5 ≤ p)

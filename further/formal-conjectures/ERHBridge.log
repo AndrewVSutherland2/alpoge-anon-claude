@@ -1,0 +1,4 @@
+def FC.ERH.extended_riemann_hypothesis_statement.{u} : Prop :=
+∀ (K : Type u) [inst : Field K] [inst_1 : NumberField K], FC.ERH.ExtendedRiemannHypothesis K
+'ERHBridge.fc_extendedRiemannHypothesis_type_of_alpoge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ERHBridge.fc_extended_riemann_hypothesis_of_alpoge' depends on axioms: [propext, Classical.choice, Quot.sound]

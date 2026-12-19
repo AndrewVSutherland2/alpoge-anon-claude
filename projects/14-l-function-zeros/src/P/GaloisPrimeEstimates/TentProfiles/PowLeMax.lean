@@ -15,7 +15,7 @@ theorem factorialBound_7 {C n : ℕ} {S T hi : ℝ} {Y q : ℕ} (hC : 1 ≤ C) (
   have hDivDivEqMulDiv : (100 : ℝ) ≤ Y := by linarith
   have hSqrtBound_2 : 1 ≤ (Y : ℝ) ^ n := one_le_pow₀ (by linarith)
   have hPowEqLeTrans_60 : (hi * S) ^ C ≤ q := le_trans (le_mul_of_one_le_left (by positivity) hSqrtBound_2) hq
-  have differentiableOnEqExp : (C : ℝ) * Real.log (hi * S) ≤ T := by
+  have argumentInProof_397 : (C : ℝ) * Real.log (hi * S) ≤ T := by
     rw [← Real.log_pow]
     calc Real.log ((hi * S) ^ C) ≤ Real.log (Real.exp T) := Real.log_le_log (by positivity) (hPowEqLeTrans_60.trans hLogLePow_13)
       _ = T := Real.log_exp T
@@ -27,12 +27,12 @@ theorem factorialBound_7 {C n : ℕ} {S T hi : ℝ} {Y q : ℕ} (hC : 1 ≤ C) (
   have hLogBound_44 := hl1Impl _ hSumMemRange_2
   have hLLeY := hl1Impl (2 * Y) (by linarith)
   refine ⟨?_, ?_, ?_, hDivDivEqMulDiv, ?_⟩
-  · exact (le_mul_of_one_le_right (by positivity) hLogBound_44).trans differentiableOnEqExp
+  · exact (le_mul_of_one_le_right (by positivity) hLogBound_44).trans argumentInProof_397
   · exact (le_mul_of_one_le_right (by positivity) hLLeY).trans logInProof_151
   · exact (le_mul_of_one_le_left (by linarith) hn1).trans logInProof_151
   · calc Real.log hi ≤ Real.log (hi * S) := Real.log_le_log (by linarith) (by nlinarith)
       _ ≤ C * Real.log (hi * S) := le_mul_of_one_le_left (by linarith) hcomapImpl
-      _ ≤ T := differentiableOnEqExp
+      _ ≤ T := argumentInProof_397
 
 theorem pLePow {P Y ζ : ℝ} {n : ℕ} (hn : 1 ≤ n) (hY : 0 ≤ Y) (hζ : 0 ≤ ζ) (hMulLeOne_7 : n * ζ ≤ 1)
     (hP0 : 0 ≤ P) (hP : P ≤ Y * (1 + ζ)) : P ≤ 2 * Y ∧ P ^ n ≤ 3 * Y ^ n := by

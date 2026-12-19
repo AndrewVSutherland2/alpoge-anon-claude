@@ -22,7 +22,7 @@ variable {Pl rInProof_4 σ : Type} [Fintype Pl] [Fintype rInProof_4] [Fintype σ
 
 open Classical in
 theorem resLeMatrix (w : ZeroFreeHalfPlane.PairMemDomUpperData) (e : InjectiveElimCondition Pl rInProof_4 σ) (st : σ → ℕ → ℝ → ℝ≥0) (n : ℕ)
-    (hst : ∀ α, MeasurableCondition n (st α)) (onePoint_33 : ArtinLSeriesCondition_5 e st) (hle : ∀ α j μ, st α j μ ≤ 1)
+    (hst : ∀ α, MeasurableCondition n (st α)) (onePoint_33 : ProfilesInterlace e st) (hle : ∀ α j μ, st α j μ ≤ 1)
     {lo hi Lp : ℝ} (hsupp : ∀ α j μ, st α j μ ≠ 0 → lo ≤ μ ∧ μ ≤ hi) (hlo : 1 ≤ lo) (hlh : lo ≤ hi)
     (hhi : hi ≤ 19 / 10 * lo) (hs1 : ∀ α j μ, st α j μ ≠ 0 → 1 < μ ∧ μ < Lp)
     (P : Nat.Primes) [Fact (P : ℕ).Prime] (naturalInProof_35 : 7 ≤ (P : ℕ)) (hLp : Lp ≤ P)

@@ -75,7 +75,7 @@ theorem hKHa : ArithmeticCondition_251 := by
   obtain ⟨ha, ha', hNeInProof⟩ := Finset.mem_offDiag.1 hπ₀
   have hd : π₀.2 - π₀.1 ≠ 0 := sub_ne_zero.2 (Ne.symm hNeInProof)
   have hz := hK'.offDiagInProof_2 β.1
-  have hValueEqZero_22 : ¬V.CoeffEvalCondition (V.z β.1) β := by
+  have argumentInProof_423 : ¬V.CoeffEvalCondition (V.z β.1) β := by
     unfold ValuationRedRedData.CoeffEvalCondition; rw [(hV.frame β.1).2]; exact hX
   have ht : b (π.2 - π.1) ≤ b (π₀.1 - p π) := by
     rw [Valuation.map_sub_swap b π₀.1]; exact hp.off π hπ π₀.1 ha
@@ -92,6 +92,6 @@ theorem hKHa : ArithmeticCondition_251 := by
     rw [h1, algebraMapInProof_19, map_mul, mul_inv, div_eq_mul_inv, ← mul_assoc, mul_assoc (algebraMap Ω F s),
       mul_comm _ (algebraMap Ω F s)⁻¹, ← mul_assoc, mul_inv_cancel₀ hs', one_mul]
   rw [ValuationRedRedData.CoeffEvalCondition, hpr]
-  exact (polynomialIdentity_5 hC hV (algebraMapBound_6 hC hb hV hst) (algebraMapBound_31 hC hb hV hz hValueEqZero_22 hsdImpl hmax)).2
+  exact (polynomialIdentity_5 hC hV (algebraMapBound_6 hC hb hV hst) (algebraMapBound_31 hC hb hV hz argumentInProof_423 hsdImpl hmax)).2
 
 end Arithmetic.FunctionFieldCurves.NodalReduction

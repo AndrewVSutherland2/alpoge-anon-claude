@@ -34,7 +34,7 @@ theorem valuationIff_99 {p : ValuationSubring F → Prop} {q : FinitePlace F →
 include U
 
 theorem genusNotMemGoodReduction {C : SmoothCurve F} {x : C.Point} {j : C.field →ₐ[F] F⸨X⸩} (hx : OrderLocalRingCondition x j) (pos : 0 < C.genus)
-    {S : Finset (FinitePlace F)} (good : C.PrimeIsDedekindDomainCondition (idealNeZero S)) :
+    {S : Finset (FinitePlace F)} (good : C.IsGoodOutside (idealNeZero S)) :
     IsPointedCurve C.genus (regularOff j) ∧ ∀ w ∉ S, GoodReduction C.genus (regularOff j) w.1 :=
   ⟨(U.topFilter_2 F ⟨C, x, ∅, by simp, by simp⟩ j hx).1,
     (valuationIff_99 T S fun w O hO => (U.ratFunc_32 F C x w O hO).2 j pos hx).1 good⟩
@@ -52,7 +52,7 @@ theorem goodLogBound (pos : 0 < g) (h : NumberFieldFinrankCondition_49 g r a b B
 omit U in
 theorem submatrixIdentity_5 {C : SmoothCurve F} {x : C.Point} {j : C.field →ₐ[F] F⸨X⸩} (hx : OrderLocalRingCondition x j) (c : regularOff j) :
     ∃ f, j f = c.1 := by
-  obtain ⟨V, -, hV⟩ := (T.szpiroCount_3 F C).2.2 x
+  obtain ⟨V, -, hV⟩ := (T.points_laurentExpansions F C).2.2 x
   obtain ⟨f, -, hf⟩ := (hV j hx).le c.2
   exact ⟨f, hf⟩
 
@@ -65,8 +65,8 @@ theorem idealIdentity_3 {P : Pair F} {j : P.C.field →ₐ[F] F⸨X⸩} (hx : Or
 theorem goodLogBound_2 (pos : 0 < g) (h : DivisorHeightAt g n r ε B) : PairHeightAt g n r ε B := by
   rintro F _ _ P j I S hr rfl rfl hx hI good
   obtain ⟨S, rfl⟩ := logBound_196 S
-  obtain ⟨ne, idealMembership, deg⟩ := idealIdentity_3 T U hx hI
-  exact distIdentity_53 S ▸ h F hr _ I S (U.topFilter_2 F P j hx).1 ne idealMembership deg
+  obtain ⟨ne, argumentInProof_477, deg⟩ := idealIdentity_3 T U hx hI
+  exact distIdentity_53 S ▸ h F hr _ I S (U.topFilter_2 F P j hx).1 ne argumentInProof_477 deg
     ((valuationIff_99 T S fun w O hO => (U.topFilter_4 F P w O hO).1 j I pos hx hI).1 good)
 
 omit T U [NumberField F] in
@@ -84,7 +84,7 @@ theorem algebraMapIffIsLocalRing {C : SmoothCurve F} {y : C.X} {f : C.field} {c 
 theorem injGood (pos : 0 < g) (h : NumberFieldFinrankCondition_149 g n r ε B) : PoleHeightAt g n r ε B := by
   rintro F E _ _ _ _ _ P j y χ S hr rfl hx inj hΔ val good
   obtain ⟨S, rfl⟩ := logBound_196 S
-  obtain ⟨aevalEqAlgebraMap, I, hI, -⟩ := U.topFilter_2 F P j hx
+  obtain ⟨argumentInProof_446, I, hI, -⟩ := U.topFilter_2 F P j hx
   obtain ⟨e, he⟩ := U.values F P.C P.x j hx
   have ne (i) : y i ≠ P.x := fun e => P.off (e ▸ hΔ.ge ⟨i, rfl⟩)
   have inj' : Function.Injective χ := fun i i' hi => inj (congrArg Subtype.val
@@ -92,7 +92,7 @@ theorem injGood (pos : 0 < g) (h : NumberFieldFinrankCondition_149 g n r ε B) :
   have mem (c) : c ∈ I ↔ ∀ i, χ i c = 0 := by
     obtain ⟨f, hf⟩ := submatrixIdentity_5 T hx c
     simp only [hI f c hf, ← Finset.mem_coe, hΔ, Set.forall_mem_range, algebraMapIffIsLocalRing (val _ f c hf)]
-  exact distIdentity_53 S ▸ h F E hr _ χ S aevalEqAlgebraMap inj' ((valuationIff_99 T S fun w O hO =>
+  exact distIdentity_53 S ▸ h F E hr _ χ S argumentInProof_446 inj' ((valuationIff_99 T S fun w O hO =>
     ((U.topFilter_4 F P w O hO).1 j I pos hx hI).trans (U.finrankBoundIffToSubring F _ n _ χ I w inj' mem)).1 good)
 
 theorem goodLogBound_4 (bGt : CoversAndRothBounds.NumberFieldFinitePlaceCondition) (h0 : 0 ≤ ε) (h : NumberFieldFinrankCondition_190 n r ε B) :
@@ -139,13 +139,13 @@ theorem separableCondition_2 (bGt : CoversAndRothBounds.NumberFieldFinitePlaceCo
 
 theorem posIdealMembership (back : LaurentSeriesOrderTheory.NumberFieldSubalgebraCondition_9) (matrixInProof_15 : NumberFieldSubalgebraCondition_16) (h : MilnorWood.IntermediateFieldAlgebraicClosure) : NumberFieldPairCondition_8 := by
   refine fun F _ _ => ⟨fun g pos => ?_, fun P pos => ?_⟩
-  · obtain ⟨A, -, I, aevalEqAlgebraMap, -, -, ⟨ne, idealMembership, deg⟩, -⟩ := h F g pos
-    obtain ⟨C, x, j, rfl, hx, rfl, -⟩ := T.pNeNatDegree_2 back pos aevalEqAlgebraMap
-    obtain ⟨Δ, h₁, h₂, hI⟩ := U.topFilter_5 F C x j I hx ne idealMembership
+  · obtain ⟨A, -, I, argumentInProof_446, -, -, ⟨ne, argumentInProof_477, deg⟩, -⟩ := h F g pos
+    obtain ⟨C, x, j, rfl, hx, rfl, -⟩ := T.pNeNatDegree_2 back pos argumentInProof_446
+    obtain ⟨Δ, h₁, h₂, hI⟩ := U.topFilter_5 F C x j I hx ne argumentInProof_477
     exact ⟨⟨C, x, Δ, h₁, h₂⟩, rfl, (idealIdentity_3 T U (P := ⟨C, x, Δ, h₁, h₂⟩) hx hI).2.2.symm.trans deg⟩
-  · obtain ⟨j, hx⟩ := (T.szpiroCount_3 F P.C).1 P.x
-    obtain ⟨aevalEqAlgebraMap, I, hI, ne, idealMembership, -⟩ := U.topFilter_2 F P j hx
-    exact ⟨_, (valuationIff_99 T ((matrixInProof_15 F _ _ pos aevalEqAlgebraMap).2 I ne idealMembership).toFinset fun w O hO =>
+  · obtain ⟨j, hx⟩ := (T.points_laurentExpansions F P.C).1 P.x
+    obtain ⟨argumentInProof_446, I, hI, ne, argumentInProof_477, -⟩ := U.topFilter_2 F P j hx
+    exact ⟨_, (valuationIff_99 T ((matrixInProof_15 F _ _ pos argumentInProof_446).2 I ne argumentInProof_477).toFinset fun w O hO =>
       (U.topFilter_4 F P w O hO).1 j I pos hx hI).2 fun w hw => by simpa using hw⟩
 
 end Arithmetic.SmoothCurve

@@ -106,7 +106,7 @@ def CharZeroDegreeLeCondition_4 : Prop := ∀ n, ∃ c : ℕ, ∀ (k K : Type) [
 def NormedAddCommGroupInnerProduct_3 (n : ℕ → ℕ) : Prop := ∀ (k K : Type) [Field k] [CharZero k] [Field K] [Algebra k K], IsCurveFunctionField k K →
   2 ≤ functionFieldGenus k K → ∃ (G : k[X][X]) (t y : K), IsModel G t y ∧ DegreeLe G (n (functionFieldGenus k K))
 
-def TowerConstantsImpl (𝒟 : Set ℕ) (err : ℝ → ℝ → ℝ) : Prop := ∀ (σ : Type) [Fintype σ] (X : Base σ), ∃ T : Finset X.k, 0 ∉ T ∧
+def LogDerivHeightBound (𝒟 : Set ℕ) (err : ℝ → ℝ → ℝ) : Prop := ∀ (σ : Type) [Fintype σ] (X : Base σ), ∃ T : Finset X.k, 0 ∉ T ∧
   ∀ (K : Type) [Field K] [Algebra X.k K] (G : X.k[X][X]) (t y : K) (D : Derivation X.k K K), IsModel G t y → D t = 1 →
     ∀ (A M : Type) [Fintype A] [Fintype M] [DecidableEq A] [DecidableEq M] (P : PadicAlgClCondition D (A ⊕ M)) (S : Finset P.L)
       (Ξ : M → Finset P.L), 0 ∉ S → (∀ c ∈ T, algebraMap X.k P.L c ∈ S) → (∀ a, P.x (.inl a) t ∈ S) →
@@ -198,7 +198,7 @@ def DualConditionErrCondition_3 : Prop := MatrixTranslateIsSymmPhaseCases → Ch
 def DualConditionErrCondition : Prop := CharZeroCondition.CharZeroIntermediateFieldCondition_13 → CharZeroIsAlgebraicCondition_2
 def DualConditionErrCondition_5 : Prop := NumberFieldIsIntegralCondition → CharZeroDegreeLeCondition_4
 def ArithmeticCondition_22 : Prop := CharZeroTranscendentalCondition_2 → CharZeroLinearIndependentCondition → ∀ n, EtaleCoordinatesFrameCurParData n → NormedAddCommGroupInnerProduct_3 n
-def TowerConstantsFinrankCondition : Prop := DualCondition_2 → ∀ 𝒟 err, PairNumberFieldCondition_2 𝒟 err → TowerConstantsImpl 𝒟 err
+def TowerConstantsFinrankCondition : Prop := DualCondition_2 → ∀ 𝒟 err, PairNumberFieldCondition_2 𝒟 err → LogDerivHeightBound 𝒟 err
 def ArithmeticCondition_35 : Prop := CharZeroLinearIndependentCondition → UniformlyEncardCondition → CharZeroIsAlgebraicCondition_2 → SpaceAnalyticOnNhdCondition
 def CorollariesCurvesCondition_6 : Prop := CharZeroLinearIndependentCondition → DerivationLinearIndependentCondition → CharZeroCardCarrierCondition
 def CardConditionCondition_39 : Prop := CharZeroLinearIndependentCondition → DerivationLinearIndependentCondition → CardCarrierPowerSeriesCondition → CharZeroSmoothCondition_2 → CharZeroCardCarrierCondition_10 → ValuationCoeffTaylorData →
@@ -207,10 +207,10 @@ def CardConditionErrCondition : Prop := CharZeroCardCarrierCondition → Uniform
 def CardConditionErrCondition_2 : Prop := CharZeroAdjoinCondition → CharZeroLinearIndependentCondition → DerivationLinearIndependentCondition → CharZeroCardCarrierCondition → CharZeroPointCondition_3 → NumberFieldIsGaloisCondition_3 →
   ∀ n, EtaleCoordinatesFrameCurParData n → CharZeroSmoothCondition_3 n
 def CardCondition_15 : Prop := UnivFilterCondition → CharZeroPointCondition_4 → CharZeroPointCondition_3 → CharZeroTranscendentalCondition_2 → MatrixTranslateIsSymmPhaseCases → SpaceAnalyticOnNhdCondition → CharZeroCondition.CharZeroIntermediateFieldCondition_13 →
-  ∀ 𝒟 err, (∀ L, 0 ≤ L → Monotone fun C => err C L) → TowerConstantsImpl 𝒟 err → toAffinePoint_2 𝒟 err
+  ∀ 𝒟 err, (∀ L, 0 ≤ L → Monotone fun C => err C L) → LogDerivHeightBound 𝒟 err → toAffinePoint_2 𝒟 err
 def CenterInvariantDualCondition : Prop := UnivFilterCondition → CharZeroPointCondition_4 → CharZeroPointCondition_3 → CharZeroTranscendentalCondition_2 → CharZeroLinearIndependentCondition → CharZeroDerivationCondition_4 → DerivationRangeCondition →
   MvPolynomialNumberFieldCondition → CharZeroBirationalCondition → SpaceAnalyticOnNhdCondition → CharZeroSmoothCondition_5 → CharZeroCondition.CharZeroIntermediateFieldCondition_13 → ∀ n, CharZeroSmoothCondition_3 n →
-    ∀ 𝒟 err, (∀ L, 0 ≤ L → Monotone fun C => err C L) → TowerConstantsImpl 𝒟 err → CenterInvariant n 𝒟 err
+    ∀ 𝒟 err, (∀ L, 0 ≤ L → Monotone fun C => err C L) → LogDerivHeightBound 𝒟 err → CenterInvariant n 𝒟 err
 def CenterInvariantUnivCondition : Prop := CharZeroDegreeLeCondition_4 → NumberFieldFinrankCondition_20 → ∀ n, NormedAddCommGroupInnerProduct_3 n →
   (∀ d, toAffinePoint_2 {d} fun C L => C * (1 + L)) → (∀ d, CenterInvariant n {d} fun C L => C * (1 + L)) → NumberFieldGenusCondition_5
 def UnivCenterInvariantCondition : Prop := CharZeroDegreeLeCondition_4 → ∀ n, NormedAddCommGroupInnerProduct_3 n →
@@ -221,20 +221,20 @@ def CenterInvariantCondition : Prop := CharZeroDegreeLeCondition_4 → NumberFie
 def ArithmeticCondition_79 : Prop := CharZeroDegreeLeCondition_4 → NumberFieldFinrankCondition_33 → NumberFieldFinrankCondition_63
 
 theorem boundRange_2 {n : ℕ → ℕ} (compare : CharZeroDegreeLeCondition_4) (facts : NumberFieldFinrankCondition_20) (model : NormedAddCommGroupInnerProduct_3 n)
-    (towerImpl : ∀ 𝒟 err, PairNumberFieldCondition_2 𝒟 err → TowerConstantsImpl 𝒟 err)
-    (largeImpl : ∀ 𝒟 err, (∀ L, 0 ≤ L → Monotone fun C => err C L) → TowerConstantsImpl 𝒟 err → toAffinePoint_2 𝒟 err)
-    (key : ∀ 𝒟 err, (∀ L, 0 ≤ L → Monotone fun C => err C L) → TowerConstantsImpl 𝒟 err → CenterInvariant n 𝒟 err)
+    (argumentInProof_163 : ∀ 𝒟 err, PairNumberFieldCondition_2 𝒟 err → LogDerivHeightBound 𝒟 err)
+    (largeImpl : ∀ 𝒟 err, (∀ L, 0 ≤ L → Monotone fun C => err C L) → LogDerivHeightBound 𝒟 err → toAffinePoint_2 𝒟 err)
+    (key : ∀ 𝒟 err, (∀ L, 0 ≤ L → Monotone fun C => err C L) → LogDerivHeightBound 𝒟 err → CenterInvariant n 𝒟 err)
     (field : CenterInvariantUnivCondition) (powLeDist : UnivCenterInvariantCondition) (evalEqMul_2 : ArithmeticCondition_311) (degree : CenterInvariantCondition)
-    (finsuppEqAdd : ArithmeticCondition_79) : CMFieldPropertiesRangeSumCondition := by
+    (argumentInProof_472 : ArithmeticCondition_79) : CMFieldPropertiesRangeSumCondition := by
   have weak : ∀ L : ℝ, 0 ≤ L → Monotone fun C : ℝ => C * (1 + L) := fun L hL _ _ h =>
     mul_le_mul_of_nonneg_right h (by linarith)
   have elimInProof_3 : ∀ L : ℝ, 0 ≤ L → Monotone fun C : ℝ => L + C := fun L _ _ _ h => by simpa using h
-  refine ⟨fun h => field compare facts n model (fun d => largeImpl _ _ weak (towerImpl _ _ (h d)))
-    fun d => key _ _ weak (towerImpl _ _ (h d)), fun h => ?_, fun h => ?_⟩
-  · have hs := powLeDist compare n model (largeImpl _ _ weak (towerImpl _ _ h)) (key _ _ weak (towerImpl _ _ h))
+  refine ⟨fun h => field compare facts n model (fun d => largeImpl _ _ weak (argumentInProof_163 _ _ (h d)))
+    fun d => key _ _ weak (argumentInProof_163 _ _ (h d)), fun h => ?_, fun h => ?_⟩
+  · have hs := powLeDist compare n model (largeImpl _ _ weak (argumentInProof_163 _ _ h)) (key _ _ weak (argumentInProof_163 _ _ h))
     exact ⟨hs, evalEqMul_2 facts hs⟩
-  · have hd := degree compare facts n model (fun d => largeImpl _ _ elimInProof_3 (towerImpl _ _ (h d)))
-      fun d => key _ _ elimInProof_3 (towerImpl _ _ (h d))
-    exact ⟨hd, finsuppEqAdd compare hd⟩
+  · have hd := degree compare facts n model (fun d => largeImpl _ _ elimInProof_3 (argumentInProof_163 _ _ (h d)))
+      fun d => key _ _ elimInProof_3 (argumentInProof_163 _ _ (h d))
+    exact ⟨hd, argumentInProof_472 compare hd⟩
 
 end Corollaries.Curves

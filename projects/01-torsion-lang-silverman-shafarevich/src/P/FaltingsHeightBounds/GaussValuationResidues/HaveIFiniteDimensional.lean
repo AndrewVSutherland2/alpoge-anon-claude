@@ -33,8 +33,8 @@ theorem evalLePow_7 {N : Type*} [Field N] (w : Valuation N ℝ≥0) (f : N[X]) (
 theorem atTopIdentity (hC : PrimeIsPrimitiveRootCondition) (s : FieldPointAbsoluteValueStrictData) {N : Type*} [Field N] (w : Valuation N ℝ≥0) (j : AlgebraicClosureCarrier →+* N)
     (hj : ∀ c, w (j c) = s.v c) (S : Finset N) : ∃ c : AlgebraicClosureCarrier, s.v c ≤ 1 ∧ ∀ z ∈ S, 1 ≤ w (j c - z) := by
   obtain ⟨l, hLogBound_44, hl⟩ := Nat.exists_infinite_primes (S.card + s.p + 1)
-  have hAlgebraMapNeZero : l ≠ 0 := hl.ne_zero
-  haveI : NeZero (l : AlgebraicClosureCarrier) := ⟨Nat.cast_ne_zero.2 hAlgebraMapNeZero⟩
+  have argumentInProof_405 : l ≠ 0 := hl.ne_zero
+  haveI : NeZero (l : AlgebraicClosureCarrier) := ⟨Nat.cast_ne_zero.2 argumentInProof_405⟩
   obtain ⟨ζ, hζ⟩ := HasEnoughRootsOfUnity.exists_primitiveRoot AlgebraicClosureCarrier l
   have hunit : ∀ ξ : AlgebraicClosureCarrier, IsPrimitiveRoot ξ l → s.v (ξ - 1) = 1 := fun ξ hξ => by
     obtain ⟨h1, h2⟩ := (hC s).2.2.2 l ξ hl hξ
@@ -43,7 +43,7 @@ theorem atTopIdentity (hC : PrimeIsPrimitiveRootCondition) (s : FieldPointAbsolu
   have hζ1 : s.v ζ = 1 := by
     have h := congrArg s.v hζ.pow_eq_one
     rw [map_pow, map_one] at h
-    exact (pow_eq_one_iff_of_nonneg (zero_le) hAlgebraMapNeZero).1 h
+    exact (pow_eq_one_iff_of_nonneg (zero_le) argumentInProof_405).1 h
   have hsep : ∀ a b, a < b → b < l → s.v (ζ ^ b - ζ ^ a) = 1 := fun a b hab hb => by
     have hcop : Nat.Coprime (b - a) l := Nat.coprime_comm.1
       ((Nat.Prime.coprime_iff_not_dvd hl).2 (Nat.not_dvd_of_pos_of_lt (by omega) (by omega)))
@@ -93,13 +93,13 @@ theorem algebraMapIdentity_261 {s : FieldPointAbsoluteValueStrictData} {v : Valu
       rwa [map_inv₀, map_inv₀, inv_inj] at this
   intro x hx
   classical
-  obtain ⟨K, π, hSK, hK0Membership, hValueNeZero, primrecSuccPolynomial, hvalImpl⟩ := hP.level (insert x (Finset.univ.image T))
+  obtain ⟨K, π, hSK, hK0Membership, argumentInProof_428, primrecSuccPolynomial, hvalImpl⟩ := hP.level (insert x (Finset.univ.image T))
   have hxK : x ∈ K := hSK (by simp)
   have hTK : ∀ i, T i ∈ K := fun i => hSK (by simp)
   have hSubfieldIdentity_32 : Subfield.closure (Set.range T) ≤ K := Subfield.closure_le.2 (by rintro _ ⟨i, rfl⟩; exact hTK i)
   have hcl0 : ∀ y ∈ Subfield.closure (Set.range T), σ y = algebraMap F N y := fun y hy =>
     algebraMapIdentity_533 σ ((Subfield.closure_le (t := K₀.toSubfield)).2 (by rintro _ ⟨i, rfl⟩; exact hT i) hy)
-  have hValuationLtOne : 0 < s.v π := pos_iff_ne_zero.2 ((Valuation.ne_zero_iff _).2 hValueNeZero)
+  have hValuationLtOne : 0 < s.v π := pos_iff_ne_zero.2 ((Valuation.ne_zero_iff _).2 argumentInProof_428)
   have hP0 : w (algebraMap F N (algebraMap AlgebraicClosureCarrier F π)) = s.v π := by rw [hw, hP.const]
   have key : ∀ k : ℕ, ∀ y ∈ K, v y ≤ 1 → w (σ y - algebraMap F N y) ≤ s.v π ^ k := by
     intro k

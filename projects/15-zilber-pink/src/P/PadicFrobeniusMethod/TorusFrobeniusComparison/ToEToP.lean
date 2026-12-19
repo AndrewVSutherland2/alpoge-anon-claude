@@ -10,7 +10,7 @@ open matrixInProof_3 (DenEqvCondition algebraicIndependentEqZero idealEqFinrank)
 theorem toEToP_2 (elimBound : SubringCountableCondition) (mvPolynomialSubring : ProdSymCondition) (zMod_11 : NontrivialIsSaturatedCondition) (el : IdealIsAdicCompleteCondition) (eps : EtaleIsNoetherianRingCondition) (subfieldNat : MatrixLiftCondition_2) (subringEqRingHom : IsUnitSubringCondition) (nb : mulIdentityEqMatrix) (span : SubmoduleAdjoinCondition) (inc : SubalgebraForAllDataCondition_2)
     (leRflElimBound : SubmonoidEvalConditionCondition) (rowIdentity_4 : EvalConditionSubalgebraCondition) (autDepGt_2 : MvPolynomialIsUnitCondition_2) (matrixMvPolynomial : ChevalleyGroups.MorGtSubringCondition) (arithmeticActionIdentity_3 : SubLieCondition) (topEquivFin : IntegralBoundCenCondition) : EvalConditionCondition :=
   submoduleAbsLeGt (toE (toP inc)) <| submoduleAbsLeGt (toE leRflElimBound) <| submoduleAbsLeGt rowIdentity_4 <| submoduleAbsLeGt autDepGt_2 <| submoduleAbsLeGt (subfieldInProof_5 ⟨elimBound, mvPolynomialSubring, zMod_11, el, eps, subfieldNat, subringEqRingHom, nb, span⟩) <|
-    langSilvermanConjectureCanonical fun D _ p _ e _ h3 _ κ _ autDepGt_2 _ rowIdentity_4 _ leRflElimBound _ inc k E₀ r M countableMvPolynomial a ha U φ I natDegreeEqQ n g m f v => by
+    largePrimes_of_forall_gt_three fun D _ p _ e _ h3 _ κ _ autDepGt_2 _ rowIdentity_4 _ leRflElimBound _ inc k E₀ r M countableMvPolynomial a ha U φ I natDegreeEqQ n g m f v => by
   obtain ⟨c1, c2, -⟩ := rowIdentity_4 k E₀ r
   have hs : ∀ g ∈ EvalCondition_2 e.H e.μ e.toRingHomSubtype, g ∈ HsImpl e k E₀ := fun g m => by
     rcases k.eq_zero_or_pos with rfl | mvPolynomialInProof
@@ -19,7 +19,7 @@ theorem toEToP_2 (elimBound : SubringCountableCondition) (mvPolynomialSubring : 
       (autDepGt_2 k E₀ mvPolynomialInProof r)).ge m
   let J : CoprimeSupportSupMatrixToEData e k := ⟨M, countableMvPolynomial, a, ha, U, φ, I, natDegreeEqQ, n⟩
   refine κ.fixedFieldMemIcc r J f fun z s ⟨α, E, al, on⟩ => ?_
-  obtain ⟨ε, u, a1, a2, G, b, d1, d2⟩ := κ.rtImpl r (submoduleSystem_6 al) on
+  obtain ⟨ε, u, a1, a2, G, b, d1, d2⟩ := κ.rtImpl r (pIntegralAutomorphism_of_congruenceStep al) on
   have P := κ.valuationInProof_2.2.1
   have i : SubalgebraSubringCondition e.H ε := inc _ ε (by
     have := P.2
@@ -44,7 +44,7 @@ theorem toEToP_2 (elimBound : SubringCountableCondition) (mvPolynomialSubring : 
   obtain ⟨x, ⟨x1, x2Impl⟩, -⟩ := t.un _ _ z G _ _ P κ.natDegreeEqQ b (aevalIdentityMembership I.fr.1 z) (kerRange I.fr.2.1 z) (aevalIdentitySumIdentityMap z I.ok.2.2) d2
   obtain ⟨g', m', c⟩ := t.tr _ y x P κ.valuationInProof_2.2.2.1.isPrime (y1Impl.trans x1.symm)
   rw [← t.hm.1.jjImpl, y1Impl, show z.comp J.U.j = _ from s] at c
-  refine κ.centerInvariant (J := J) r m (hs _ (mulMemEvalCondition (evalConditionMembership κ.valuationLtOne m) m')) ⟨s, α, E, ε, submoduleSystem_6 al, on, u, ?_⟩ f v
+  refine κ.centerInvariant (J := J) r m (hs _ (mulMemEvalCondition (evalConditionMembership κ.valuationLtOne m) m')) ⟨s, α, E, ε, pIntegralAutomorphism_of_congruenceStep al, on, u, ?_⟩ f v
   rw [mul_nonsing_inv_cancel_left _ _ (analyticAtGtDet (subalgebraEvalGt_2 κ.valuationLtOne m))]
   exact gInProof_2 (spanIffG x2Impl) (gInProof_2 c (spanIffMapMul_2 g' y2))
 

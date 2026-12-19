@@ -37,7 +37,7 @@ theorem powLeCoeffCondition_2 (hS : NeZeroMeasurableConditionCondition) (c₁ : 
   set R₀ : ℕ := ⌈(Fintype.card σ : ℝ) * (sc.G + 2)⌉₊ with hMatrixIdentity_8
   have hR₀ : (Fintype.card σ : ℝ) * (((1 : ℝ≥0) : ℝ) * sc.G + 2) ≤ R₀ := by
     simpa using Nat.le_ceil ((Fintype.card σ : ℝ) * (sc.G + 2))
-  obtain ⟨u₁, hu₁, hd₁⟩ := ArtinLSeries.BoxShearEstimates.ApproxBoxTheory.coeffConditionGtCard J (e.mvPolynomialDvdAeval u) (e.submoduleCondition_3 u) one_pos hR₀
+  obtain ⟨u₁, hu₁, hd₁⟩ := ArtinLSeries.BoxShearEstimates.ApproxBoxTheory.coeffConditionGtCard J (e.boxShearEquiv u) (e.submoduleCondition_3 u) one_pos hR₀
     _ hV
   set e₂ : ℝ := (sc.T ^ (c₁ + 1))⁻¹ with wInProof_4
   have he₂ : 0 < e₂ := by positivity

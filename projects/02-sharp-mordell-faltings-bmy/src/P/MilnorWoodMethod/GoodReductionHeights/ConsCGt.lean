@@ -50,17 +50,17 @@ private lemma eNNRealBound_4 {k m : ℕ} (hk : 0 < k) {C₁ C ofRealInProof_13 s
   have hK : 0 < C₁ ^ (k : ℝ)⁻¹ * C ^ m := by positivity
   have subalgebraInProof_119 : ∀ z : ℂ, ENNReal.ofReal (‖z‖ ^ 2) = ‖z‖ₑ ^ 2 := fun z => by
     rw [ENNReal.ofReal_pow (norm_nonneg _), ofReal_norm]
-  by_cases rEqZero : fx = 0
+  by_cases argumentInProof_438 : fx = 0
   · by_cases hF0 : subgroupRingAut = 0
     · simp [hF0]
     have htop : ENNReal.ofReal (‖fx‖ ^ 2) ^ (-(k : ℝ)⁻¹) = ⊤ := by
-      rw [rEqZero, norm_zero]
+      rw [argumentInProof_438, norm_zero]
       simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, ENNReal.ofReal_zero]
       exact ENNReal.zero_rpow_of_neg (by simp [hk])
     rw [htop, ENNReal.top_mul (by simp; positivity),
       ENNReal.mul_top (by simp [hF0]), ENNReal.mul_top (by simp [hK])]
     exact le_top
-  have ha : 0 < ‖fx‖ ^ 2 := pow_pos (norm_pos_iff.2 rEqZero) 2
+  have ha : 0 < ‖fx‖ ^ 2 := pow_pos (norm_pos_iff.2 argumentInProof_438) 2
   have hs1 : 0 < 1 + s := by linarith
   have hP1 : 0 < 1 + P := by linarith
   have e1 : ‖subgroupRingAut * hx ^ m‖ₑ ^ 2 * ENNReal.ofReal (Real.exp (-(ofRealInProof_13 + m * Real.log (1 + s)))) =
@@ -125,13 +125,13 @@ theorem consCGt : SubalgebraConditionCondition_13 := by
   obtain ⟨hCovers, ⟨x₁, hx₁⟩, ⟨h', hByIdentity_60, hVeqImpl, -⟩, hBGtIdentity_5, -, hJImpl, -⟩ := hSubmoduleIdentity_9
   obtain ⟨-, reflInProof_11, -, -, hadj⟩ := hcov X id 1 (isEvenlyCoveredToIsEvenlyCovered U)
   obtain ⟨-, -, -, -, -, hcont, hdenseImpl, -⟩ := h.bGt.fderivIdentity_2 n X U hU.1
-  obtain ⟨k, hk, f, ⟨hPull_16, hToFinset_2, C₁, hfC⟩, rEqZero⟩ := hNInProof_4
+  obtain ⟨k, hk, f, ⟨hPull_16, hToFinset_2, C₁, hfC⟩, argumentInProof_438⟩ := hNInProof_4
   have hf' : ∀ x ∈ U.Ω, ‖f x‖ ^ 2 ≤ max C₁ 1 * Real.exp (k * Λ x) := fun x hx =>
     (hfC x hx).trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (Real.exp_pos _).le)
   have hfne : ∃ x ∈ U.Ω, f x ≠ 0 := by
     by_contra hNeInProof
     simp only [not_exists, not_and, not_not] at hNeInProof
-    refine rEqZero (funext fun x => ?_)
+    refine argumentInProof_438 (funext fun x => ?_)
     by_cases hx : x ∈ U.Ω
     exacts [hNeInProof x hx, hToFinset_2 x hx]
   have hHxUIdentity : x₁ ∈ U.Ω ∧ h' x₁ ≠ 0 := by rw [hVeqImpl] at hx₁; exact hx₁

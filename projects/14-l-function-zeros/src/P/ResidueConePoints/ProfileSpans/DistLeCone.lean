@@ -1,7 +1,7 @@
 module
 public import P.ResidueConePoints.ProfileSpans.IntermediateFieldGt
 import P.ResidueConePoints.ProfileSpans.MeasurableGe2
-import P.ResidueConePoints.ProfileSpans.ConeGtMax
+import P.ResidueConePoints.ProfileSpans.IsUniformLocalMapSurjective
 import P.ResidueConePoints.ProfileSpans.DistLeMatrix2
 import P.ResidueConePoints.ProfileSpans.SumLeMatrix
 import P.ResidueConePoints.ProfileSpans.ValuePos
@@ -11,8 +11,8 @@ import P.ResidueConePoints.ProfileSpans.ValuePos
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.FullImpl
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.IsSaturatedImpl
+namespace ArtinLSeries.CoreApproximation
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.ProfileConeEstimates
 
 variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} [W.IsDense] {D : PrimeDigitModel W}
 
@@ -128,4 +128,4 @@ theorem distLeCone (S : ArithmeticProofFramework.PrimePowerModules.PrimePowerFil
   push_cast
   ring
 
-end ArtinLSeries.FullImpl
+end ArtinLSeries.CoreApproximation

@@ -34,7 +34,7 @@ private theorem submoduleSubfieldMatrix {p : ℕ} [Fact p.Prime] (m : ℕ) {σ :
   isUnitOneDFunLike (l := matrixInProof_57 σ α) (by simp)
 
 private theorem gamIdentity_5 {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} {D : PrimeDigitModel W} [W.IsDense] (S : PrimePowerFiltrationSystem D)
-    {U : Set ℝ} {lam : ℝ≥0} (ok : SubringLamCondition p (gam U) lam) {m : ℕ} (g : subgroupEquiv) {a : VectorModPow p m} (ha : SubgroupZModFinrankIdentityCondition a) {i : ℕ}
+    {U : Set ℝ} {lam : ℝ≥0} (ok : SubringLamCondition p (gam U) lam) {m : ℕ} (g : mixedRenamingGroup) {a : VectorModPow p m} (ha : SubgroupZModFinrankIdentityCondition a) {i : ℕ}
     (hi : i ≤ m + 1) :
     g • S.wittVectorLow (gam U) lam (Function.Embedding.refl ℕ) (isHomogeneousMemAlgebraMap a i) =
       S.G (gam U) (m + 1) i (moveVar g (isHomogeneousIdentity (Function.Embedding.refl ℕ) a)) := by

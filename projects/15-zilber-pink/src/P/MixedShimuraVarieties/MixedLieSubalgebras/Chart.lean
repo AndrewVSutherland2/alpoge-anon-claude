@@ -1,4 +1,4 @@
-import P.PureShimuraVarieties.LieLattices.ScalarColumnImage
+import P.PureShimuraVarieties.LieLattices.MulVecEqSumSmulColumn
 
 set_option autoImplicit false
 noncomputable section
@@ -107,7 +107,7 @@ theorem chartImpl (ch : N.EqvSymCondition) (auImpl : N.SubfieldCountableConditio
   ⟨h.1 ▸ submoduleInProof_230 hx _, (auImpl D).1 _ (((auImpl D).2.2 x hx).2.1 _ h.1), h.2.1⟩
 
 theorem linearIndependentIff (ta : SiegelModularVarieties.MvPolynomialSubmoduleCondition) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (ch : N.EqvSymCondition) (auImpl : N.SubfieldCountableCondition) : F.LieCastCondition := by
-  intro D U U' N v y w hy hw rk finsuppStrictBound hvImpl hU hU' h
+  intro D U U' N v y w hy hw rk argumentInProof_399 hvImpl hU hU' h
   have x0 : D.y₀ ∈ D.X := mem_connectedComponentIn D.mem
   have b0Impl : (0 : ℂ) ∈ Metric.ball (0 : ℂ) 1 := Metric.mem_ball_self one_pos
   obtain ⟨⟨N', d⟩, a1, -, -, -, -, -, -, a2⟩ := addBound_3 D U' _ hU'
@@ -152,13 +152,13 @@ theorem linearIndependentIff (ta : SiegelModularVarieties.MvPolynomialSubmoduleC
       exact this)
   have d1 : submoduleInProof_3 D.y₀ (-I) Δ := d0 ▸ submoduleInProof_230 x0 Δ
   refine IsOpenConvexCondition Δ d0 ⟨⟨integralBoundMembership_9 hv' (aevalEqPolynomial x0 k1Impl k2Impl k3 (c1 0 b0Impl) (c2 0 b0Impl) d1 fun i => ?_), _, rfl⟩, integralBoundMembership_9 hvImpl (aevalEqPolynomial (q := 0) x0 k1Impl k2Impl k3
-    (castIdentity_10 auImpl hU.1 (finsuppStrictBound ▸ (h 0 b0Impl).2)) (by rw [sub_zero]; exact castEqZero hvImpl (submoduleSubmoduleIdentity hU) hU.2.2) d1 fun i => ?_), _, rfl⟩
+    (castIdentity_10 auImpl hU.1 (argumentInProof_399 ▸ (h 0 b0Impl).2)) (by rw [sub_zero]; exact castEqZero hvImpl (submoduleSubmoduleIdentity hU) hU.2.2) d1 fun i => ?_), _, rfl⟩
   · have := k (.inr (.inr i))
     simp only [Sum.elim_inr, e2] at this
     exact this
   · have := k (.inr (.inl i))
     simp only [Sum.elim_inr, Sum.elim_inl, e1] at this
-    rw [← finsuppStrictBound]
+    rw [← argumentInProof_399]
     exact this
 
 end PureShimura.SubmoduleCondition_4

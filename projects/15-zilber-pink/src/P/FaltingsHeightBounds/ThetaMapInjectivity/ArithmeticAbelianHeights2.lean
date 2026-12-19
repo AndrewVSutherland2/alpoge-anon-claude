@@ -1,5 +1,5 @@
 module
-public import P.FaltingsHeightBounds.ThetaMapInjectivity.ArithmeticAbelianHeightsCondition2
+public import P.FaltingsHeightBounds.ThetaMapInjectivity.ThetaFormsFinrankLe
 
 @[expose] public section
 
@@ -131,7 +131,7 @@ private lemma evalIdentity_401 (σ : CharZeroDerivationRankGermData g M ≃ Char
   | add p q hp hq => simp_all
   | mul_X p i hp => simp_all
 
-private lemma finiteDimensionalLePow_4 (hF : MatrixSiegelCondition_25) (τ : Matrix (Fin g) (Fin g) ℂ)
+private lemma finiteDimensionalLePow_4 (hF : ThetaFormsFinrankLe) (τ : Matrix (Fin g) (Fin g) ℂ)
     (σ : CharZeroDerivationRankGermData g M ≃ CharZeroDerivationRankGermData g M) (ε : CharZeroDerivationRankGermData g M → ℂ) (hM : 0 < M)
     (hτ : SiegelImpl τ) (d : ℕ) :
     FiniteDimensional ℂ
@@ -206,7 +206,7 @@ private lemma expStrictBound_2 (g M e : ℕ) (hM : 1 ≤ M) (he : 1 ≤ e) :
     _ = k ^ (g + 2) := by rw [← hk]; ring
     _ < (k + 1) ^ (g + 2) := Nat.pow_lt_pow_left (Nat.lt_succ_self k) (by omega)
 
-private lemma algebraicIndependentGtElim_2 (hF : MatrixSiegelCondition_25) (τ : Matrix (Fin g) (Fin g) ℂ)
+private lemma algebraicIndependentGtElim_2 (hF : ThetaFormsFinrankLe) (τ : Matrix (Fin g) (Fin g) ℂ)
     (σ : CharZeroDerivationRankGermData g M ≃ CharZeroDerivationRankGermData g M) (ε : CharZeroDerivationRankGermData g M → ℂ) (hM : 0 < M)
     (hτ : SiegelImpl τ)
     (v : Fin (g + 2) →
@@ -427,7 +427,7 @@ private lemma injectiveInProof_165 (σ : CharZeroDerivationRankGermData g M ≃ 
     Equiv.apply_symm_apply, smul_eq_mul] at this
   exact mul_left_cancel₀ (hε _) this
 
-private lemma linearIndependentGtElim (hA : MatrixSiegelCondition) (hI : MatrixSiegelCondition_7)
+private lemma linearIndependentGtElim (hA : ThetaEntireInZ) (hI : ThetaJetLinearIndependentEven)
     (τ : Matrix (Fin g) (Fin g) ℂ) (σ : CharZeroDerivationRankGermData g M ≃ CharZeroDerivationRankGermData g M)
     (ε : CharZeroDerivationRankGermData g M → ℂ) (hM : 2 ≤ M) (hM2 : 2 ∣ M) (hτ : SiegelImpl τ) (hε : ∀ c, ε c ≠ 0) :
     LinearIndependent ℂ fun s : Option (Fin g) =>
@@ -449,21 +449,21 @@ private lemma aevalEqSum_15 {κ : Type} [Fintype κ] (w : κ → (Fin g → ℂ)
     (z : Fin g → ℂ) : aeval w (∑ c, C (a c) * X c) z = ∑ c, a c * w c z := by
   simp [aevalEqEval_34]
 
-private lemma existsMvPolynomialRingHom (hA : MatrixSiegelCondition) (hQ : MatrixIsSymmCondition)
-    (hI : MatrixSiegelCondition_7) (τ : Matrix (Fin g) (Fin g) ℂ)
+private lemma existsMvPolynomialRingHom (hA : ThetaEntireInZ) (hQ : MatrixIsSymmCondition)
+    (hI : ThetaJetLinearIndependentEven) (τ : Matrix (Fin g) (Fin g) ℂ)
     (σ : CharZeroDerivationRankGermData g M ≃ CharZeroDerivationRankGermData g M) (ε : CharZeroDerivationRankGermData g M → ℂ) (hg : 1 ≤ g)
     (hM : 2 ≤ M) (hM2 : 2 ∣ M) (hτ : SiegelImpl τ) (hε : ∀ c, ε c ≠ 0) :
     ∃ v : Fin (g + 1) →
         MvPolynomial (CharZeroDerivationRankGermData g M) ℂ ⧸ idealMvPolynomial_7 ℂ (RingHom.id ℂ) τ M σ ε,
       AlgebraicIndependent ℂ v := by
   classical
-  set evalEqZero_3 : Option (Fin g) → CharZeroDerivationRankGermData g M → ℂ := fun s =>
+  set argumentInProof_464 : Option (Fin g) → CharZeroDerivationRankGermData g M → ℂ := fun s =>
     s.elim (fun c => ε c * expInProof_2 M τ 0 (σ c)) fun j c =>
       fderiv ℂ (fun w => ε c * expInProof_2 M τ w (σ c)) 0 (Pi.single j 1) with hfam
   have hli := linearIndependentGtElim hA hI τ σ ε hM hM2 hτ hε
-  obtain ⟨L, hL⟩ := LinearMap.exists_leftInverse_of_injective (Fintype.linearCombination ℂ evalEqZero_3)
+  obtain ⟨L, hL⟩ := LinearMap.exists_leftInverse_of_injective (Fintype.linearCombination ℂ argumentInProof_464)
     (LinearMap.ker_eq_bot.mpr hli.fintypeLinearCombination_injective)
-  have hSingleIdentity_16 : ∀ s, L (evalEqZero_3 s) = Pi.single s 1 := by
+  have hSingleIdentity_16 : ∀ s, L (argumentInProof_464 s) = Pi.single s 1 := by
     intro s
     have := congrArg (fun f => f (Pi.single s (1 : ℂ))) hL
     simpa using this

@@ -134,7 +134,7 @@ theorem swap (sub : UniformBounds.GeneralTypeIsAlgebraicCondition) (down : Unifo
 open DynamicalSetting (AlgebraicClosureCarrier)
 theorem low (uniformBounds : UniformBounds.UpdateSubringCondition) (sub : UniformBounds.GeneralTypeIsAlgebraicCondition) (down : UniformBounds.SubringContainsSpecialLinear_2) (lift : UniformBounds.SubringMatrixCondition_3) {k S Ω L σ κ : Type} [Field k] [CharZero k] [Field S] [Algebra k S] [Field Ω] [Field L] [Algebra AlgebraicClosureCarrier Ω]
     [Algebra Ω L] [Algebra AlgebraicClosureCarrier L] [IsScalarTower AlgebraicClosureCarrier Ω L] [Fintype σ] [Fintype κ] (fg : IntermediateFieldCharZeroCondition AlgebraicClosureCarrier L) {t : Option σ → Ω} {y : κ → L} (prodEvalIdentity : IsTranscendenceBasis AlgebraicClosureCarrier t)
-    (fromBlocksIdentity : IsTranscendenceBasis Ω y) {O : ValuationSubring L} (ξ : O →+* AlgebraicClosure S) (ker : ∀ a, ξ a = 0 ↔ O.valuation a < 1) (idealSpan_2 : ∀ c, algebraMap AlgebraicClosureCarrier L c ∈ O)
+    (argumentInProof_473 : IsTranscendenceBasis Ω y) {O : ValuationSubring L} (ξ : O →+* AlgebraicClosure S) (ker : ∀ a, ξ a = 0 ↔ O.valuation a < 1) (idealSpan_2 : ∀ c, algebraMap AlgebraicClosureCarrier L c ∈ O)
     (t1 : O.valuation (algebraMap Ω L (t none)) < 1) {s : σ → k} (hs : AlgebraicIndependent ℚ s) {w : κ → S} (logMax_2 : IsTranscendenceBasis k w)
     (r1 : ∀ j, ∃ h, ξ ⟨algebraMap Ω L (t (some j)), h⟩ = algebraMap k _ (s j)) (r2 : ∀ i, ∃ h, ξ ⟨y i, h⟩ = algebraMap S _ (w i)) {G : Set S} (hG : adjoin k G = ⊤)
     (addBound : ∀ g ∈ G, algebraMap S _ g ∈ range ξ) (gt : GT.GeneralType k S) : GT.GeneralType Ω L := by
@@ -146,7 +146,7 @@ theorem low (uniformBounds : UniformBounds.UpdateSubringCondition) (sub : Unifor
   have b' : IsTranscendenceBasis k (algebraMap S (AlgebraicClosure S) ∘ w) := logMax_2.algebraMap_comp
   choose zModMatrix hvImpl using show ∀ j, ∃ h, ξ ⟨u (e j), h⟩ = Sum.elim (algebraMap S _ ∘ w) (algebraMap k _ ∘ s) j from Sum.rec r2 r1
   have natDegreeBound : IsTranscendenceBasisValuation AlgebraicClosureCarrier O u (.inl none) := ⟨by
-    have := (prodEvalIdentity.sumElim_comp fromBlocksIdentity).comp_equiv (Equiv.sumComm _ _)
+    have := (prodEvalIdentity.sumElim_comp argumentInProof_473).comp_equiv (Equiv.sumComm _ _)
     rwa [show _ ∘ _ = u from _root_.funext (Sum.rec (fun _ => rfl) fun _ => rfl)] at this, t1, fun P p0 p1 => by
     obtain ⟨Q, rfl⟩ := exists_rename_eq_of_vars_subset_range P e (by rintro (_ | _) (_ | _) <;> simp [e]) (by
       rintro ((_ | j) | j) m
@@ -198,7 +198,7 @@ theorem sumEqMul (lo : IsLocalHom φ) (a : O) (l : O.valuation a < 1) : φ a = 0
 variable [CharZero k] (sj : Function.Surjective φ) (c : ∀ c : k, ∃ h, φ ⟨algebraMap k R c, h⟩ = algebraMap k S c)
 include sj c
 theorem differentiableAtGtIntegral (uniformBounds : UniformBounds.UpdateSubringCondition) (sub : UniformBounds.GeneralTypeIsAlgebraicCondition) (down : UniformBounds.SubringContainsSpecialLinear_2) (lift : UniformBounds.SubringMatrixCondition_3) [Fintype κ] (fg : IntermediateFieldCharZeroCondition Ω R) {t : Ω} {y : κ → O} (tm : algebraMap Ω R t ∈ O) (t1 : φ ⟨_, tm⟩ = 0)
-    (elimInProof_5 : IsTranscendenceBasis k fun o : Option κ => o.elim (algebraMap Ω R t) (Subtype.val ∘ y)) (fromBlocksIdentity : IsTranscendenceBasis Ω (Subtype.val ∘ y))
+    (elimInProof_5 : IsTranscendenceBasis k fun o : Option κ => o.elim (algebraMap Ω R t) (Subtype.val ∘ y)) (argumentInProof_473 : IsTranscendenceBasis Ω (Subtype.val ∘ y))
     (logMax_2 : IsTranscendenceBasis k (φ ∘ y)) (gt : GT.GeneralType k S) : GT.GeneralType Ω R := by
   have := charZero_of_injective_algebraMap (algebraMap k Ω).injective
   have := charZero_of_injective_algebraMap (algebraMap k R).injective
@@ -223,7 +223,7 @@ theorem differentiableAtGtIntegral (uniformBounds : UniformBounds.UpdateSubringC
     · exact (show _ = T none from IsScalarTower.algebraMap_apply Ω R E t) ▸ F.algebraMap_mem _
     · exact (show _ = T (some j) from (IsScalarTower.algebraMap_apply k Ω E (s j)).symm) ▸ F.algebraMap_mem _) x.1 x.2
   let _ : Algebra Ω₁ F := ((algebraMap Ω₁ E).codRestrict F mF).toAlgebra
-  have b := isTranscendenceBasisAlgebraic fromBlocksIdentity
+  have b := isTranscendenceBasisAlgebraic argumentInProof_473
   let L := adjoin Ω₁ (range (algebraMap R E ∘ Subtype.val ∘ y) ∪ algebraMap R E '' ((fun g => (natDegreeEqQ g).1) '' G))
   let y₁ : κ → L := fun i => ⟨_, subset_adjoin _ _ (.inl ⟨i, rfl⟩)⟩
   have b₁ : IsTranscendenceBasis Ω₁ y₁ := rangeInclusion_2 L y₁ (b.1.of_ringHom_of_comp_eq (algebraMap Ω₁ F) (RingHom.id E) (algebraMap Ω₁ F).injective rfl)
@@ -248,7 +248,7 @@ theorem differentiableAtGtIntegral (uniformBounds : UniformBounds.UpdateSubringC
     have := essFiniteType_iff.2 (fg_adjoin_of_finite (F := Ω₁) ((finite_range (algebraMap R E ∘ Subtype.val ∘ y)).union (subgroupInProof_16.image (algebraMap R E))))
     exact fg_top_iff.2 (.comp AlgebraicClosureCarrier Ω₁ L)
   let ξ₁ : V.comap (algebraMap L E) →+* AlgebraicClosure S := ξ.comp (((algebraMap L E).comp (V.comap (algebraMap L E)).subtype).codRestrict V fun a => a.2)
-  refine swap sub down Ω₁ Ω F (algebraMap L E) (algebraMap R E) (fun _ => rfl) (fun c => (IsScalarTower.algebraMap_apply Ω R E c).symm) fg fromBlocksIdentity b (fun i => ⟨y₁ i, rfl⟩)
+  refine swap sub down Ω₁ Ω F (algebraMap L E) (algebraMap R E) (fun _ => rfl) (fun c => (IsScalarTower.algebraMap_apply Ω R E c).symm) fg argumentInProof_473 b (fun i => ⟨y₁ i, rfl⟩)
     (fun a => comapIffValuation_2 (RingHom.id E) _ (fun c => (adjoin F (range (algebraMap R E))).algebraMap_mem (algebraMap Ω₁ F c)) (by
       rintro _ (⟨i, rfl⟩ | ⟨g, -, rfl⟩) <;> exact subset_adjoin _ _ ⟨_, rfl⟩) a.1 a.2)
     (low uniformBounds sub down lift fL (gen hBoundedDegreeIdentity_2) b₁ ξ₁ (fun a => (h2 _).trans (valuationIffComap_3 (algebraMap L E) V a.1)) (fun c => algebraMapMemO V (fun a => (km a).1) (isAlgebraicInProof_86 k (algebraMap AlgebraicClosureCarrier E) c))

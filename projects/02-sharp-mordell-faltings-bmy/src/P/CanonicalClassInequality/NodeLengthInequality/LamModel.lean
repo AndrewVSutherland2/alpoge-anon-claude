@@ -180,7 +180,7 @@ theorem lamModel_5 : CountConditionCondition_3 := by
       split_ifs
       · exact hO _ (hmodImpl.par β).1
       · exact V.one_mem
-    have hrel := ArithmeticCondition_223.lamEqGen_2 E.X M P lam io β (G β) (hF.jumpImpl β) hxy.1 hxy.2 hg0 hDivNeZeroDistinct
+    have hrel := ArithmeticCondition_223.lamEqGen_2 E.X M P lam io β (G β) (hF.lam_jump β) hxy.1 hxy.2 hg0 hDivNeZeroDistinct
     have hball : ∀ j, (Pi.single j (1 : Ω) : Fin ρ → Ω) ∈ tailGt b.1 d := fun j i hi => by
       rw [hd.hasFDerivAtIdentity.1 i hi, one_smul]
       exact Submodule.subset_span (by rw [hd.hasFDerivAtIdentity.2]; exact Set.mem_insert_of_mem _ ⟨j, rfl⟩)

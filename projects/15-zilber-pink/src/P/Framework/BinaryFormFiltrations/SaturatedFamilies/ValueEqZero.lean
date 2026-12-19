@@ -3,7 +3,7 @@ public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.SaturatedHull
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.LimUnderLeMatrix
 import P.Framework.BinaryFormFiltrations.SaturatedFamilies.SqrtBound
 import P.Framework.BinaryFormFiltrations.SaturatedFamilies.StepBound
-import P.Framework.BinaryFormFiltrations.SaturatedFamilies.TendstoCofinite
+import P.Framework.BinaryFormFiltrations.SaturatedFamilies.ComapEqBot3
 import P.Framework.BinaryFormFiltrations.LocalConditionsAtPoints.SqEqSqValueNonnegLe
 
 @[expose] public section
@@ -83,7 +83,7 @@ theorem tendstoGt_34 {𝔟 : SaturatedFamily M} (h : 𝔟.HasFiniteDegree) : Ten
   have hj := 𝔟.tendstoGt_5 D.g D.det D.pairwise_point_ne (fun v => 2 * D.R v) fun v => mulEqPrime (D.z v) (D.R v)
   beta_reduce at hj
   rw [hq] at hj
-  simp only [← comapSubmoduleIdentity_11] at hj
+  simp only [← comapIdentity_11] at hj
   rw [← Filter.tendsto_add_atTop_iff_nat (2 * D.sumR)]
   convert (hj.sub h.tendstoGtAtTop_5).sub_const (D.sumR * 𝔟.rank) using 1
   · funext e
@@ -107,11 +107,11 @@ private theorem matrixZModIdentity_29 (e : ℕ) {p : K × K} (hp : p ≠ 0) :
       FiniteMassSubmoduleSystem.rank (M := M) ((D.saturatedHull e).fiber p ⊓ (D.saturatedFiltration.fiber p).step (D.sumR - i)) =
         FiniteMassSubmoduleSystem.rank (M := M) ((D.saturatedFiltration.fiber p).step (D.sumR - i)) := fun i hi => by
     rw [stepEqAdd_2,
-      inf_eq_right.2 (SaturatedFamily.iSupMonoSubmoduleSystemLe (AntiSumRangeSuccTheory.isSaturatedBound_2 D (by simp at hi; omega)) p)]
+      inf_eq_right.2 (SaturatedFamily.fiber_mono (AntiSumRangeSuccTheory.isSaturatedBound_2 D (by simp at hi; omega)) p)]
   have h3 : ∀ i ∈ Finset.range (2 * D.sumR),
       FiniteMassSubmoduleSystem.rank (M := M) ((D.saturatedHull e).fiber p ⊓ (D.saturatedFiltration.fiber p).step (D.sumR - (e + i : ℕ))) =
         D.matrixZMod e := fun i _ => by
-    rw [stepEqAdd_2, inf_eq_left.2 (SaturatedFamily.iSupMonoSubmoduleSystemLe (AntiSumRangeSuccTheory.isSaturatedBound_2 D (by omega)) p),
+    rw [stepEqAdd_2, inf_eq_left.2 (SaturatedFamily.fiber_mono (AntiSumRangeSuccTheory.isSaturatedBound_2 D (by omega)) p),
       SaturatedFamily.tendstoNhdsUniqueEq _ hp, isSaturatedEqMatrixZMod]
   rw [Finset.sum_congr rfl h2, ← D.rangeIdentity_12 hp, Finset.sum_congr rfl h3, Finset.sum_const,
     Finset.card_range, nsmul_eq_mul, SaturatedFamily.tendstoNhdsUniqueEq _ hp, isSaturatedEqMatrixZMod] at h1

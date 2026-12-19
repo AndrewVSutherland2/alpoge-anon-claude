@@ -1,8 +1,8 @@
 import Mathlib
 import P.EllipticTranscendence.PeriodLattices.MaxSynthPendingDepth
 import P.EllipticTranscendence.UnlikelyIntersections.IteratedTower
-import P.EllipticTranscendence.UnlikelyIntersections.DerivIdealSheafIteratePowLe
-import P.EllipticTranscendence.UnlikelyIntersections.ContainsSpecialLinear
+import P.EllipticTranscendence.UnlikelyIntersections.IteratedTowerBounds
+import P.EllipticTranscendence.UnlikelyIntersections.IsLarge
 import P.EllipticTranscendence.UnlikelyIntersections.Model
 
 set_option autoImplicit false
@@ -132,19 +132,19 @@ theorem coeffIdentityLePow {V A : ℝ} (hV : 2 ≤ V) (hA1 : 1 ≤ A) (hstrictIm
 
 theorem addBound_629 (B : ℕ) :
     3 + 14400 + 360 * (9 + (12 + 6 * (B + 4)) * (IsogenyEstimates.k1Impl + 2)) +
-      2 * JInvariantUnlikelyIntersections.G.CompAlgebraMapOfTowerBaseChangeTheory.zilberPinkHeightsIdentity B ≤ ModularRelationBounds.zilberPinkHeightsIdentity B := by
-  unfold JInvariantUnlikelyIntersections.G.CompAlgebraMapOfTowerBaseChangeTheory.zilberPinkHeightsIdentity ModularRelationBounds.zilberPinkHeightsIdentity IsogenyEstimates.k1Impl
+      2 * JInvariantUnlikelyIntersections.G.CompAlgebraMapOfTowerBaseChangeTheory.degreeExponent B ≤ ModularRelationBounds.boundExponent B := by
+  unfold JInvariantUnlikelyIntersections.G.CompAlgebraMapOfTowerBaseChangeTheory.degreeExponent ModularRelationBounds.boundExponent IsogenyEstimates.k1Impl
   norm_num
   nlinarith
 
 theorem addBound_612 (B : ℕ) :
-    4 * (10 + (12 + 9 * (B + 4)) * IsogenyEstimates.k1Impl) + JInvariantUnlikelyIntersections.G.CompAlgebraMapOfTowerBaseChangeTheory.zilberPinkHeightsIdentity B ≤ ModularRelationBounds.zilberPinkHeightsIdentity B := by
-  unfold JInvariantUnlikelyIntersections.G.CompAlgebraMapOfTowerBaseChangeTheory.zilberPinkHeightsIdentity ModularRelationBounds.zilberPinkHeightsIdentity IsogenyEstimates.k1Impl
+    4 * (10 + (12 + 9 * (B + 4)) * IsogenyEstimates.k1Impl) + JInvariantUnlikelyIntersections.G.CompAlgebraMapOfTowerBaseChangeTheory.degreeExponent B ≤ ModularRelationBounds.boundExponent B := by
+  unfold JInvariantUnlikelyIntersections.G.CompAlgebraMapOfTowerBaseChangeTheory.degreeExponent ModularRelationBounds.boundExponent IsogenyEstimates.k1Impl
   norm_num
   nlinarith
 
 theorem powBoundInProof_1128 {A : ℝ} (hA1 : 1 ≤ A) (B d m : ℕ) (hd : 1 ≤ d) (hdm : d ≤ m * m) :
-    JInvariantUnlikelyIntersections.G.injectiveNeSubmatrix A B d ≤ (2 * A * m) ^ ModularRelationBounds.zilberPinkHeightsIdentity B := by
+    JInvariantUnlikelyIntersections.G.injectiveNeSubmatrix A B d ≤ (2 * A * m) ^ ModularRelationBounds.boundExponent B := by
   have hm1 : 1 ≤ m := by
     rcases Nat.eq_zero_or_pos m with h | h
     · subst h; omega
@@ -160,8 +160,8 @@ theorem powBoundInProof_1128 {A : ℝ} (hA1 : 1 ≤ A) (B d m : ℕ) (hd : 1 ≤
   have hdr : (d : ℝ) ≤ V ^ 2 := by
     have : (d : ℝ) ≤ (m : ℝ) * m := by exact_mod_cast hdm
     nlinarith
-  have h3 : (d : ℝ) ^ JInvariantUnlikelyIntersections.G.CompAlgebraMapOfTowerBaseChangeTheory.zilberPinkHeightsIdentity B ≤ V ^ (2 * JInvariantUnlikelyIntersections.G.CompAlgebraMapOfTowerBaseChangeTheory.zilberPinkHeightsIdentity B) := by
-    calc (d : ℝ) ^ JInvariantUnlikelyIntersections.G.CompAlgebraMapOfTowerBaseChangeTheory.zilberPinkHeightsIdentity B ≤ (V ^ 2) ^ JInvariantUnlikelyIntersections.G.CompAlgebraMapOfTowerBaseChangeTheory.zilberPinkHeightsIdentity B :=
+  have h3 : (d : ℝ) ^ JInvariantUnlikelyIntersections.G.CompAlgebraMapOfTowerBaseChangeTheory.degreeExponent B ≤ V ^ (2 * JInvariantUnlikelyIntersections.G.CompAlgebraMapOfTowerBaseChangeTheory.degreeExponent B) := by
+    calc (d : ℝ) ^ JInvariantUnlikelyIntersections.G.CompAlgebraMapOfTowerBaseChangeTheory.degreeExponent B ≤ (V ^ 2) ^ JInvariantUnlikelyIntersections.G.CompAlgebraMapOfTowerBaseChangeTheory.degreeExponent B :=
           pow_le_pow_left₀ (Nat.cast_nonneg _) hdr _
       _ = _ := by rw [← pow_mul]
   refine h1.trans ?_
@@ -170,7 +170,7 @@ theorem powBoundInProof_1128 {A : ℝ} (hA1 : 1 ≤ A) (B d m : ℕ) (hd : 1 ≤
   exact pow_le_pow_right₀ hV1 (addBound_629 B)
 
 theorem powBoundInProof_1590 {A : ℝ} (hA1 : 1 ≤ A) (B d m : ℕ) (hd : 1 ≤ d) (hdm : d ≤ m) :
-    JInvariantUnlikelyIntersections.G.logLeSubmodule A B d 15 ≤ (2 * A * m) ^ ModularRelationBounds.zilberPinkHeightsIdentity B := by
+    JInvariantUnlikelyIntersections.G.logLeSubmodule A B d 15 ≤ (2 * A * m) ^ ModularRelationBounds.boundExponent B := by
   have hMLeR_2 : (1 : ℝ) ≤ m := by exact_mod_cast hd.trans hdm
   set V : ℝ := 2 * A * m with hDerivBound
   have hV : 2 ≤ V := by nlinarith
@@ -180,7 +180,7 @@ theorem powBoundInProof_1590 {A : ℝ} (hA1 : 1 ≤ A) (B d m : ℕ) (hd : 1 ≤
   have h1 := JInvariantUnlikelyIntersections.G.CompAlgebraMapOfTowerBaseChangeTheory.coeffIdentityBound A (by linarith) B d hd 15 (by norm_num)
   have h2 := coeffIdentityLePow hV hA1 hstrictImpl B
   have hdr : (d : ℝ) ≤ V := le_trans (by exact_mod_cast hdm) hSupportSubsetV
-  have h3 : (d : ℝ) ^ JInvariantUnlikelyIntersections.G.CompAlgebraMapOfTowerBaseChangeTheory.zilberPinkHeightsIdentity B ≤ V ^ JInvariantUnlikelyIntersections.G.CompAlgebraMapOfTowerBaseChangeTheory.zilberPinkHeightsIdentity B :=
+  have h3 : (d : ℝ) ^ JInvariantUnlikelyIntersections.G.CompAlgebraMapOfTowerBaseChangeTheory.degreeExponent B ≤ V ^ JInvariantUnlikelyIntersections.G.CompAlgebraMapOfTowerBaseChangeTheory.degreeExponent B :=
     pow_le_pow_left₀ (Nat.cast_nonneg _) hdr _
   refine h1.trans ?_
   refine (mul_le_mul h2 h3 (pow_nonneg (Nat.cast_nonneg _) _) (pow_nonneg (by linarith) _)).trans ?_
@@ -233,7 +233,7 @@ theorem powLeFinrank_3 (hW : ModularRelationBounds.submoduleInProof_24) (A : ℝ
     ring
   set X : ℝ := ((|b ^ 2 - 4 * c| : ℤ) : ℝ) with hX
   by_cases hY : (2 : ℝ) ≤ mvPowerSeriesConstantCoeff_5.im
-  · have differentiableOnEqExp := hW.1 mvPowerSeriesConstantCoeff_5 hY
+  · have argumentInProof_397 := hW.1 mvPowerSeriesConstantCoeff_5 hY
     obtain ⟨d1, N, hd1Impl, hN1, hNX, hXN, hcaseImpl⟩ :=
       JInvariantUnlikelyIntersections.G.MaxSynthPendingDepthMemZmultiplesTheory.d1LeFinrank A B hA hU subfieldInProof_4 hF0 mvPowerSeriesConstantCoeff_5 b c inlInProof_57 hq hj0 r hRMemSubfield hr2Impl
     have hLattice_3 : (N : ℝ) ≤ X := by rw [hX]; exact_mod_cast hNX
@@ -262,7 +262,7 @@ theorem powLeFinrank_3 (hW : ModularRelationBounds.submoduleInProof_24) (A : ℝ
         exact mul_le_mul_of_nonneg_left (le_trans hLogBound_38 hq4) hPowEqMulNonneg_11
       have hFinrankIdentity_3 : 2 * Real.pi * mvPowerSeriesConstantCoeff_5.im - 10 ≤
           8 * ((d1 : ℝ) * (IsogenyEstimates.CutOutInWeightContainsSpecial A B d1 : ℝ) ^ IsogenyEstimates.k1Impl) * X ^ ((1 : ℝ) / 4) := by
-        have := le_trans (le_trans differentiableOnEqExp hc2Impl) h2
+        have := le_trans (le_trans argumentInProof_397 hc2Impl) h2
         linarith
       have hAddLeZ : 8 * ((d1 : ℝ) * (IsogenyEstimates.CutOutInWeightContainsSpecial A B d1 : ℝ) ^ IsogenyEstimates.k1Impl) + 15 ≤ Z := by
         rw [hZImpl]
@@ -336,7 +336,7 @@ theorem powBoundInProof_1498 (A : ℝ) (B : ℕ) (hA : 1 ≤ A) (hU : IsogenyEst
     (ht : AlgebraicIndependent ℚ t) (m : ℕ) (x y : ℂ) (N : ℕ) (hxa : IsAlgebraic (intermediateFieldInProof_8 t) x)
     (hya : IsAlgebraic (intermediateFieldInProof_8 t) y) (hdx : (minpoly (intermediateFieldInProof_8 t) x).natDegree ≤ m)
     (hdy : (minpoly (intermediateFieldInProof_8 t) y).natDegree ≤ m) (isCM_5 : ¬ IsCMImpl x) (hmodImpl : DiscriminantCondition N x y) :
-    (N : ℝ) ≤ (2 * A * m) ^ ModularRelationBounds.zilberPinkHeightsIdentity B := by
+    (N : ℝ) ≤ (2 * A * m) ^ ModularRelationBounds.boundExponent B := by
   classical
   have hMatrixBound_2 : matrixInProof_20 := matrixInProof_452 JInvariantUnlikelyIntersections.G.subgroupConditionSubgroup
   have hC3 : fEqFinrank := addGt_8
@@ -393,8 +393,8 @@ open Polynomial IntermediateField JInvariantUnlikelyIntersections JInvariantUnli
 theorem comapIffValuation_2 (hW : ModularRelationBounds.submoduleInProof_24) (A : ℝ) (B : ℕ) (hA : 1 ≤ A) (hU : IsogenyEstimates.NumberFieldAffineHeightCondition A B) (r : ℕ)
     (t : Fin r → ℂ) (ht : AlgebraicIndependent ℚ t) (m : ℕ) (x : ℂ)
     (hdx : (minpoly (intermediateFieldInProof_8 t) x).natDegree ≤ m) (hcmImpl : IsCMImpl x) :
-    ModularRelationBounds.DiscriminantCondition_3 ((2 * A * m) ^ ModularRelationBounds.zilberPinkHeightsIdentity B) x ∧
-      ∃ N : ℕ, 2 ≤ N ∧ (N : ℝ) ≤ (2 * A * m) ^ ModularRelationBounds.zilberPinkHeightsIdentity B ∧ DiscriminantCondition N x x := by
+    ModularRelationBounds.DiscriminantCondition_3 ((2 * A * m) ^ ModularRelationBounds.boundExponent B) x ∧
+      ∃ N : ℕ, 2 ≤ N ∧ (N : ℝ) ≤ (2 * A * m) ^ ModularRelationBounds.boundExponent B ∧ DiscriminantCondition N x x := by
   obtain ⟨inlInr_2, inlInr, hm0⟩ := (JInvariantUnlikelyIntersections.J.hyNPos x).1 hcmImpl
   have hAlgebraicClosureEqInlInr : x ∈ algebraicClosure ℚ ℂ := polynomialEvalAddGt inlInr_2 inlInr x hm0
   have hDLtQ := isAlgebraicIntermediateField_4 mvPolynomialInProof_142 r t ht m x hAlgebraicClosureEqInlInr hdx

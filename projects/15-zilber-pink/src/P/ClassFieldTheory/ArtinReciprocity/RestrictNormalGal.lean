@@ -4,7 +4,7 @@ import P.ClassFieldTheory.ArtinReciprocity.NumberFieldIsGaloisCondition
 import P.ClassFieldTheory.ArtinReciprocity.IsArithFrobAtRestrictNormal
 import P.ClassFieldTheory.ArtinReciprocity.IsArithFrobAtValuationBound
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -18,7 +18,7 @@ theorem valuationBoundIdentity_30 {K L L' : Type} [Field K] [NumberField K] [Fie
     (galInProof_11 : ∀ g : Gal(L'/K), (∀ x : L, g (algebraMap L L' x) = algebraMap L L' x) → g • ζ = ζ →
       g = 1) (hab : ∀ a b : Gal(L/K), a * b = b * a)
     (hab' : ∀ a b : Gal(L'/K), a * b = b * a) {p : Ideal (𝓞 K)} (hp : p.IsMaximal)
-    (hpQ : (Q : 𝓞 K) ∉ p) (isDedekindDomainHeightOneSpectrum_8 : ¬ IdealIsMaximalCondition K L p) (restrictNormalInProof : ¬ IdealIsMaximalCondition K L' p) :
+    (hpQ : (Q : 𝓞 K) ∉ p) (argumentInProof_385 : ¬ IdealIsMaximalCondition K L p) (restrictNormalInProof : ¬ IdealIsMaximalCondition K L' p) :
     (valuationBound_3 K L' p).restrictNormal L = valuationBound_3 K L p ∧ valuationBound_3 K L' p • ζ = ζ ^ Ideal.absNorm p := by
   obtain ⟨P, hPmax, hHPmaxIdeal_2⟩ := Ideal.exists_maximal_ideal_liesOver_of_isIntegral (S := 𝓞 L') p
   have hPp : P.under (𝓞 K) = p := hHPmaxIdeal_2.over.symm
@@ -27,7 +27,7 @@ theorem valuationBoundIdentity_30 {K L L' : Type} [Field K] [NumberField K] [Fie
   · have h1 := isArithFrobAtRestrictNormal (F := L) P (valuationBound_3 K L' p) hσ
     have hunder : (P.under (𝓞 L)).under (𝓞 K) = p := by
       rw [Ideal.under_under]; exact hPp
-    have hinImpl := inertiaEqBot isDedekindDomainHeightOneSpectrum_8 (P.under (𝓞 L)) hunder
+    have hinImpl := inertiaEqBot argumentInProof_385 (P.under (𝓞 L)) hunder
     have h2 := valuationBoundIdentity_9 hab (P.under (𝓞 L)) hinImpl _ h1
     rw [hunder] at h2
     exact h2.symm
@@ -60,4 +60,4 @@ end
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

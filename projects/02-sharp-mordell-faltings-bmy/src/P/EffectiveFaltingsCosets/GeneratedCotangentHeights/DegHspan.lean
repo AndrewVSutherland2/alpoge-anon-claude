@@ -227,7 +227,7 @@ private lemma sumBound_149 {r : ℕ} {F : Type} [Field F] [NumberField F]
     ∃ b, v.valuation F ((m : F) * t) < v.valuation F (z b) ^ e}
   set B := {v : HeightOneSpectrum (𝓞 F) | ∃ b, v.valuation F t < v.valuation F (z b) ^ e}
   have hf : ∀ v, 0 ≤ f v := fun v => Real.log_natCast_nonneg _
-  have differentiableOnEqExp : 0 ≤ finrank ℚ F * Real.log m :=
+  have argumentInProof_397 : 0 ≤ finrank ℚ F * Real.log m :=
     mul_nonneg (Nat.cast_nonneg _) (Real.log_natCast_nonneg _)
   have hBA : B ⊆ A := by
     rintro v ⟨b, hb⟩

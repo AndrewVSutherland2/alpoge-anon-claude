@@ -1,7 +1,7 @@
 import P.EffectiveAbelianVarieties.BoxEnumeration.BasisMemRangeImage
 import P.EffectiveAbelianVarieties.BoxEnumeration.NatAbs
 import P.EffectiveAbelianVarieties.BoxEnumeration.PiFinsetGtIcc
-import P.EffectiveAbelianVarieties.BoxEnumeration.ExplicitConstantsForm
+import P.EffectiveAbelianVarieties.BoxEnumeration.EncodedEquations
 
 namespace ExplicitAbelianVarieties.AbelianVarietyEnumeration
 

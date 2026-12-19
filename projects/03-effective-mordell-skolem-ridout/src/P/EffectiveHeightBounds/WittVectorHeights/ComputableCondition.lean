@@ -16,23 +16,23 @@ section logHeightInProof_34
 variable {𝒞 : Cone} {d₀ d' : ℕ}
 
 variable (𝒞 d') in
-abbrev arithmeticAbelianHeights_156 (rangeEqTop : Finset (MvPolynomial (𝒞.θ ⊕ 𝒞.η) ℤ)) :=
-  Fin d' ⊕ ({G // G ∈ rangeEqTop} × Fin d') ⊕ Fin d'
+abbrev arithmeticAbelianHeights_156 (argumentInProof_499 : Finset (MvPolynomial (𝒞.θ ⊕ 𝒞.η) ℤ)) :=
+  Fin d' ⊕ ({G // G ∈ argumentInProof_499} × Fin d') ⊕ Fin d'
 
 variable (𝒞 d') in
-abbrev arithmeticAbelianHeights_97 (rangeEqTop : Finset (MvPolynomial (𝒞.θ ⊕ 𝒞.η) ℤ)) :=
-  (Bool × arithmeticAbelianHeights_156 𝒞 d' rangeEqTop) ⊕ depthInProof_11 𝒞 d' ⊕ Fin 3
+abbrev arithmeticAbelianHeights_97 (argumentInProof_499 : Finset (MvPolynomial (𝒞.θ ⊕ 𝒞.η) ℤ)) :=
+  (Bool × arithmeticAbelianHeights_156 𝒞 d' argumentInProof_499) ⊕ depthInProof_11 𝒞 d' ⊕ Fin 3
 
-def inlInr_72 (rangeEqTop : Finset (MvPolynomial (𝒞.θ ⊕ 𝒞.η) ℤ)) (g : ℕ) (c : Bool) :
-    arithmeticAbelianHeights_156 𝒞 d' rangeEqTop → mvPolynomialInProof_47 𝒞 d₀ d'
+def inlInr_72 (argumentInProof_499 : Finset (MvPolynomial (𝒞.θ ⊕ 𝒞.η) ℤ)) (g : ℕ) (c : Bool) :
+    arithmeticAbelianHeights_156 𝒞 d' argumentInProof_499 → mvPolynomialInProof_47 𝒞 d₀ d'
   | Sum.inl k => mvPolynomialInProof_132 c ((polynomialMvPolynomial_18 c).comp (polynomialMvPolynomial_15 c)) k
   | Sum.inr (Sum.inl (G, k)) => mvPolynomialInProof_132 c (aeval (frameInProof_15 c) G.1) k
   | Sum.inr (Sum.inr k) => mvPolynomialInProof_132 c
       (∑ f, polynomialMvPolynomial_20 c f * aeval (frameInProof_15 c) (𝒞.W f) ^ g - polynomialMvPolynomial_27 c ^ g) k
 
-def inlInlInr (rangeEqTop : Finset (MvPolynomial (𝒞.θ ⊕ 𝒞.η) ℤ)) (g e a a' : ℕ) :
-    arithmeticAbelianHeights_97 𝒞 d' rangeEqTop → mvPolynomialInProof_47 𝒞 d₀ d'
-  | Sum.inl (c, i) => mvPolynomialInProof_59 (inlInr_72 rangeEqTop g c i)
+def inlInlInr (argumentInProof_499 : Finset (MvPolynomial (𝒞.θ ⊕ 𝒞.η) ℤ)) (g e a a' : ℕ) :
+    arithmeticAbelianHeights_97 𝒞 d' argumentInProof_499 → mvPolynomialInProof_47 𝒞 d₀ d'
+  | Sum.inl (c, i) => mvPolynomialInProof_59 (inlInr_72 argumentInProof_499 g c i)
   | Sum.inr (Sum.inl i) => mvPolynomialInProof_59 (mvPolynomialInProof_236 i)
   | Sum.inr (Sum.inr i) => mvPolynomialInProof_149 g e a a' i
 
@@ -40,26 +40,26 @@ end logHeightInProof_34
 
 def ConeMvPolynomialCondition_3 : Prop :=
   ∀ (𝒞 : Cone) (d₀ d' g e a a' : ℕ) (a₀ : 𝒞.θ) (α : 𝒞.A)
-    (rangeEqTop : Finset (MvPolynomial (𝒞.θ ⊕ 𝒞.η) ℤ)),
-    Ideal.span (rangeEqTop : Set (MvPolynomial (𝒞.θ ⊕ 𝒞.η) ℤ)) = 𝒞.I →
+    (argumentInProof_499 : Finset (MvPolynomial (𝒞.θ ⊕ 𝒞.η) ℤ)),
+    Ideal.span (argumentInProof_499 : Set (MvPolynomial (𝒞.θ ⊕ 𝒞.η) ℤ)) = 𝒞.I →
     (∀ ζ : depthInProof 𝒞 d₀ d' → ℤ, ζ (den true) ≠ 0 → ζ (den false) ≠ 0 → ζ inrInl_3 ≠ 0 →
       ((∀ i, eval ζ (mvPolynomialInProof_146 (𝒞 := 𝒞) (d₀ := d₀) (d' := d') g e a a' i) = 0) ↔
-        ∀ i, eval ζ (inlInlInr (d₀ := d₀) (d' := d') rangeEqTop g e a a' i) = 0)) ∧
+        ∀ i, eval ζ (inlInlInr (d₀ := d₀) (d' := d') argumentInProof_499 g e a a' i) = 0)) ∧
     ∀ (p : ℕ) [Fact p.Prime] (S : Type) [Field S] [Algebra (ResidueGeometry.PrimeFieldClosure p) S]
       (x : Pt p (depthInProof 𝒞 d₀ d') S),
       IsUnit ((aeval x (mvPolynomialInProof_94 (𝒞 := 𝒞) (d₀ := d₀) (d' := d') a₀ α)).coeff 0) →
       ((∀ i, aeval x (mvPolynomialInProof_146 (𝒞 := 𝒞) (d₀ := d₀) (d' := d') g e a a' i) = 0) ↔
-        ∀ i, aeval x (inlInlInr (d₀ := d₀) (d' := d') rangeEqTop g e a a' i) = 0)
+        ∀ i, aeval x (inlInlInr (d₀ := d₀) (d' := d') argumentInProof_499 g e a a' i) = 0)
 
 def ConeMvPolynomialCondition_2 (F : ℕ → ℕ → ℕ → ℕ) : Prop :=
   ∀ (𝒞 : Cone) (N d₀ d' g e a a' : ℕ) (a₀ : 𝒞.θ) (α : 𝒞.A)
-    (rangeEqTop : Finset (MvPolynomial (𝒞.θ ⊕ 𝒞.η) ℤ)),
-    rangeEqTop.card ≤ N → (∀ G ∈ rangeEqTop, G.totalDegree ≤ N ∧ ∀ m, |G.coeff m| ≤ N) →
+    (argumentInProof_499 : Finset (MvPolynomial (𝒞.θ ⊕ 𝒞.η) ℤ)),
+    argumentInProof_499.card ≤ N → (∀ G ∈ argumentInProof_499, G.totalDegree ≤ N ∧ ∀ m, |G.coeff m| ≤ N) →
     Fintype.card 𝒞.θ ≤ N → Fintype.card 𝒞.η ≤ N → Fintype.card 𝒞.Φ ≤ N → 𝒞.k₁ ≤ N →
     (∀ y, 𝒞.wt y ≤ N) → (∀ f, (𝒞.W f).totalDegree ≤ N ∧ ∀ m, |(𝒞.W f).coeff m| ≤ N) →
     (𝒞.Δ α).totalDegree ≤ N → (∀ m, |(𝒞.Δ α).coeff m| ≤ N) →
     d₀ ≤ N → d' ≤ N → g ≤ N → e ≤ N →
-    CardTotalDegreeCondition (inlInlInr (d₀ := d₀) (d' := d') rangeEqTop g e a a') (F N a a') ∧
+    CardTotalDegreeCondition (inlInlInr (d₀ := d₀) (d' := d') argumentInProof_499 g e a a') (F N a a') ∧
       (mvPolynomialInProof_94 (𝒞 := 𝒞) (d₀ := d₀) (d' := d') a₀ α).totalDegree ≤ F N a a' ∧
       ∀ m, |(mvPolynomialInProof_94 (𝒞 := 𝒞) (d₀ := d₀) (d' := d') a₀ α).coeff m| ≤ F N a a'
 
@@ -161,7 +161,7 @@ def ConeNumberFieldCondition_19 (F : ℕ → ℕ) : Prop :=
       (∀ v, logHeight ![(1 : L'), D.valuationIdentity_4 t y v] / finrank ℚ L' ≤ C₀ * (logHeightFinrank t + 1)) →
       logHeight ![(1 : L'), D.G] / finrank ℚ L' ≤ C₀ * (logHeightFinrank t + 1) →
       0 < n → Real.log n ≤ C₀ * (logHeightFinrank t + 1) →
-      ∃ S : Finset ℕ, (∀ q ∈ S, q.Prime) ∧ D.PrimeIsDedekindDomainCondition S n t y ∧
+      ∃ S : Finset ℕ, (∀ q ∈ S, q.Prime) ∧ D.UnitsIntegralOutside S n t y ∧
         ∑ q ∈ S, Real.log q ≤ F N * (logHeightFinrank t + 1)
 
 def ConeNumberFieldCondition_13 (c₀ F : ℕ → ℕ) : Prop :=
@@ -171,7 +171,7 @@ def ConeNumberFieldCondition_13 (c₀ F : ℕ → ℕ) : Prop :=
       (t : 𝒞.θ → L) (y : 𝒞.η → L') (D : PadicValNatData 𝒞 L L') (n : ℤ) (S : Finset ℕ),
       𝒞.FinrankIntermediateFieldCondition d K a₀ α t y → D.IntermediateFieldAdjoinCondition_7 g t y → D.ExpValuationIdentityCondition C₀ t y →
       (∀ v, logHeight ![(1 : L'), D.valuationIdentity_4 t y v] / finrank ℚ L' ≤ C₀ * (logHeightFinrank t + 1)) →
-      (∀ q ∈ S, q.Prime) → D.PrimeIsDedekindDomainCondition S n t y → ∑ q ∈ S, Real.log q ≤ C₀ * (logHeightFinrank t + 1) →
+      (∀ q ∈ S, q.Prime) → D.UnitsIntegralOutside S n t y → ∑ q ∈ S, Real.log q ≤ C₀ * (logHeightFinrank t + 1) →
       ∃ subringMvPowerSeries : PadicValNatData 𝒞 L L', subringMvPowerSeries.IntermediateFieldAdjoinCondition_7 g t y ∧ subringMvPowerSeries.PadicValNatAdjoinCondition S (c₀ N) t y ∧
         logHeight ![(1 : L'), subringMvPowerSeries.padicValNatInProof] / finrank ℚ L' ≤ F N * (logHeightFinrank t + 1) ∧
         logHeight ![(1 : L), subringMvPowerSeries.polynomialMvPolynomial] / finrank ℚ L ≤ F N * (logHeightFinrank t + 1) ∧
@@ -233,7 +233,7 @@ def ConeNumberFieldCondition_15 (F : ℕ → ℕ → ℕ) : Prop :=
     ∀ (L L' : Type) [Field L] [NumberField L] [Field L'] [NumberField L'] [Algebra L L']
       (t : 𝒞.θ → L) (y : 𝒞.η → L') (D subringMvPowerSeries : PadicValNatData 𝒞 L L') (n boxSubmoduleZMod : ℤ) (S : Finset ℕ),
       𝒞.FinrankIntermediateFieldCondition d K a₀ α t y → D.IntermediateFieldAdjoinCondition_7 g t y → D.ExpValuationIdentityCondition C₀ t y →
-      (∀ q ∈ S, q.Prime) → D.PrimeIsDedekindDomainCondition S n t y → 0 < n →
+      (∀ q ∈ S, q.Prime) → D.UnitsIntegralOutside S n t y → 0 < n →
       subringMvPowerSeries.IntermediateFieldAdjoinCondition_7 g t y → subringMvPowerSeries.PadicValNatAdjoinCondition S c₀ t y → 0 < boxSubmoduleZMod →
       (∀ q ∈ S, padicValInt q boxSubmoduleZMod ≤ padicValNat q c₀) →
       (a' : ℝ) * Real.log n + a * finrank ℚ L' * (g * (logHeight

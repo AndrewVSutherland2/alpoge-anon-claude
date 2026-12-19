@@ -1,5 +1,5 @@
 module
-public import P.ResidueConePoints.PrimewiseSpans.OnePointZMod
+public import P.ResidueConePoints.PrimewiseSpans.AffineProfile
 public import P.GaloisReductionEstimates.PrimeDigitCones.DigitsCore
 public import P.ResidueConePoints.PrimewiseSpans.SrcCompatAevalIffTgtData
 public import P.ResidueConePoints.PrimewiseSpans.InlIdentity
@@ -18,7 +18,7 @@ namespace ArtinLSeries.GaloisConjugateShifts.UnivProductUnivToNNRealLeToNNRealTh
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction ArtinLSeries.ProjectiveLineCones
 
 theorem measurableInProof_8 {n r : ℕ} (a : ℝ≥0) {b c : ℕ → ℝ → ℝ≥0} (hb : ZeroFreeHalfPlane.MeasurableCondition n b) (hc : ZeroFreeHalfPlane.MeasurableCondition n c) :
-    MeasurableConditionCondition n (a • artinLSeries_2 r b c) := by
+    MeasurableConditionCondition n (a • affineProfile r b c) := by
   intro i
   obtain ⟨hbmImpl, ⟨B₁, hB₁⟩, hba, hbz⟩ := hb
   obtain ⟨hcmImpl, ⟨B₂, hB₂⟩, hca, hcz⟩ := hc
@@ -27,17 +27,17 @@ theorem measurableInProof_8 {n r : ℕ} (a : ℝ≥0) {b c : ℕ → ℝ → ℝ
     have h2 := hcmImpl m
     show Measurable fun μ => a * (((r - (i : ℕ) : ℕ) : ℝ≥0) * b m μ + c m μ)
     fun_prop
-  · simp only [Pi.smul_apply, smul_eq_mul, artinLSeries_2]
+  · simp only [Pi.smul_apply, smul_eq_mul, affineProfile]
     have hr : ((r - (i : ℕ) : ℕ) : ℝ≥0) ≤ r := by exact_mod_cast Nat.sub_le r i
     gcongr
     · exact hB₁ m μ
     · exact hB₂ m μ
-  · simp only [Pi.smul_apply, smul_eq_mul, artinLSeries_2]
+  · simp only [Pi.smul_apply, smul_eq_mul, affineProfile]
     gcongr
     · exact hba m μ
     · exact hca m μ
   · funext μ
-    simp [artinLSeries_2, hbz m hm, hcz m hm]
+    simp [affineProfile, hbz m hm, hcz m hm]
 
 theorem matrixZModToNNReal_2 {n r : ℕ} {a : ℝ≥0} (ha : 0 < a) {b c : ℕ → ℝ → ℝ≥0} (hb : ZeroFreeHalfPlane.MeasurableCondition n b)
     (hc : ZeroFreeHalfPlane.MeasurableCondition n c) (hb01 : ∀ j μ, b j μ = 0 ∨ b j μ = 1)

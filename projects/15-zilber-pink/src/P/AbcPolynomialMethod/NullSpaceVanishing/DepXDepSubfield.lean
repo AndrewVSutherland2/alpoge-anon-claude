@@ -28,6 +28,6 @@ open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoo
 theorem depXDepSubfield (hT : NumberFieldLogCondition) : ConstantCConstantHCondition_2 :=
   leTransCard hT depX depSubfield_2 depInProof_46 constantTuple (constantSizeCInProof_2 arithmeticConstantTuple_3) oneLePow_2
     (cardHk depInProof_46 arithmeticConstantTuple_3 ltOfLtOfLeUnfold mvPolynomialSubfield_4 transLeSubgroup oneLeCastInl supIdentitySubfield) hspanValuePos leIffValLeVal arithmeticConstantTuple_3
-    E.ConstantHAbcStatementCondition.constantSizeCUnfold memMapLengthMap leTransMulNonneg_2 cardConstantSizeC castNeZeroNeZero
+    E.IntegerCriterionBudgetOfCoprimeBudget.constantSizeCUnfold memMapLengthMap leTransMulNonneg_2 cardConstantSizeC castNeZeroNeZero
 
 end Arithmetic.AllDegreesForm.MvPolynomialEvalCondition_2

@@ -1,5 +1,5 @@
 module
-public import P.GaussianGeometryMethod.UltralimitSequences.TowerConstants
+public import P.GaussianGeometryMethod.UltralimitSequences.StepShiftsMem
 public import P.GaussianGeometryMethod.UltralimitSequences.IsCMCondition
 
 @[expose] public section
@@ -25,11 +25,11 @@ theorem expBound_23 {t v : ℝ} (ht : 0 < t) (hvImpl : 0 < v) : ∃ B : ℕ, B *
   · linarith [(div_le_iff₀ hvImpl).1 (Nat.le_ceil (t / v))]
 
 theorem filterUpwardsEventually {u : ℕ → ℕ} {w : ℝ}
-    (h : Tendsto (fun i => Real.log (u i) / R.J i) (R.U : Filter ℕ) (𝓝 w)) : R.FilterExpCondition_2 (coeffEqSupport u) := by
+    (h : Tendsto (fun i => Real.log (u i) / R.J i) (R.U : Filter ℕ) (𝓝 w)) : R.FilterExpCondition_2 (castNatSeq u) := by
   refine ⟨w + 1, ?_⟩
   filter_upwards [h.eventually (gt_mem_nhds (lt_add_one w)), UltrafilterFilterAtTopUniformOnData.tendstoFilter.eventually_gt_atTop 0] with i hi hJImpl
   rw [div_lt_iff₀ hJImpl] at hi
-  simpa [coeffEqSupport] using (Real.le_exp_log _).trans (Real.exp_le_exp.2 hi.le)
+  simpa [castNatSeq] using (Real.le_exp_log _).trans (Real.exp_le_exp.2 hi.le)
 
 theorem filterInProof_17 {u : ℕ → ℕ} {w : ℝ} (hw : 0 < w)
     (h : Tendsto (fun i => Real.log (u i) / R.J i) (R.U : Filter ℕ) (𝓝 w)) :
@@ -51,7 +51,7 @@ theorem tendstoGtLog_15 {κ : Type} (s : Finset κ) {u : κ → ℕ → ℕ} (h0
   rw [Real.log_prod fun b _ => pow_ne_zero _ (Nat.cast_ne_zero.2 (h0 b i).ne'), Finset.sum_div]
   simp [Real.log_pow, mul_div_assoc]
 
-theorem realZMODCondition_5 {Q Q' : ℕ → ℕ} {Z Z' : submoduleProjectiveVarieties} (h : R.RealZMODCondition Q Z Z')
+theorem realZMODCondition_5 {Q Q' : ℕ → ℕ} {Z Z' : IntVariableSeq} (h : R.RealZMODCondition Q Z Z')
     (hd : ∀ᶠ i in (R.U : Filter ℕ), Q' i ∣ Q i) : R.RealZMODCondition Q' Z Z' := by
   refine UltrafilterFilterAtTopUniformOnData.FilterRealCondition.mono' h (Eventually.of_forall fun _ => measureReal_nonneg) ?_
   filter_upwards [hd] with i hi
@@ -61,7 +61,7 @@ theorem mulLeCard_2 (d : DistGtValuationSubringFilterDepth.BaseRedAlgebraMapOnFu
     {w : ℝ} (hw : 0 < w) (hu : ∀ b, Tendsto (fun i => Real.log (u b i) / R.J i) (R.U : Filter ℕ) (𝓝 w))
     (hcop : ∀ i, Pairwise fun b b' => Nat.Coprime (u b i) (u b' i)) {r : ℕ} (hr : 0 < r)
     (ht : ∀ k, ∑ b with c b = k, r * w < d.t k) :
-    ∃ H : Fin m → Set ProjectiveVarietiesImpl, UltrafilterFilterAtTopUniformOnData.ProjectiveVarietiesPairwiseCondition H ∧
+    ∃ H : Fin m → Set RenamingSeq, UltrafilterFilterAtTopUniformOnData.IsDisjointBlockStabilizerFamily H ∧
       ∀ b, ∀ g ∈ H b, ∀ α, d.detEqFromCols α = c b → R.RealZMODCondition (fun i => u b i ^ r) (d.Z α) (g • d.Z α) := by
   let Q : d.ι → ℕ → ℕ := fun k i => ∏ b with c b = k, u b i ^ r
   have hQ1Impl : ∀ k i, 1 ≤ Q k i := fun k i =>
@@ -80,8 +80,8 @@ theorem mulLeCard_2 (d : DistGtValuationSubringFilterDepth.BaseRedAlgebraMapOnFu
 theorem mvPolynomialIdentity_10 (W : ConeActMulActionDepthData R) {𝔖 : Set (ℕ → ℝ)} {Ps : ℕ → Finset ℕ} (hIcoInclusion : ∀ i, Ps i ⊆ R.subInProof i)
     (hgood : ∀ P : ℕ → ℕ, (∀ᶠ i in (R.U : Filter ℕ), P i ∈ Ps i) → W.ValuationCondition 𝔖 P)
     (ok : (valuationSubringInProof.fin fun i => ∏ P ∈ Ps i, P).SubringLamCondition R) {σ : Type} [Fintype σ] (hσ : Fintype.card σ ≤ 2)
-    {z : σ → ℕ → ℝ} (hz : ∀ α, ConeActMulActionDepthData.TowerConstantsImpl R 𝔖 (z α) ∧ 0 < R.logHeightLeFinrank_2 (z α)) {Z : σ → submoduleProjectiveVarieties} (h : R.LocMeasureCondition_2 Z z)
-    {r : ℕ} (hr : 0 < r) (G : Subgroup ProjectiveVarietiesImpl)
+    {z : σ → ℕ → ℝ} (hz : ∀ α, ConeActMulActionDepthData.StepShiftsMem R 𝔖 (z α) ∧ 0 < R.scaledUltralimit (z α)) {Z : σ → IntVariableSeq} (h : R.LocMeasureCondition_2 Z z)
+    {r : ℕ} (hr : 0 < r) (G : Subgroup RenamingSeq)
     (hG : ∀ g ∈ G, ∀ α, R.RealZMODCondition (fun i => (∏ P ∈ Ps i, P) ^ r) (Z α) (g • Z α)) :
     ∃ p : W.B (.fin fun i => ∏ P ∈ Ps i, P), (∀ g ∈ G, g • p = p) ∧
       dist p (W.ν _ ((r : ℝ≥0) • W.K Z fun p => top R.n 1 p.2)) ≤ depthInProof_6 R.n r * r * √W.z2Impl := by
@@ -100,7 +100,7 @@ theorem mvPolynomialIdentity_10 (W : ConeActMulActionDepthData R) {𝔖 : Set (�
       fun α => realZMODCondition_5 (hG g hg α) ?_
     filter_upwards [hP] with i hi
     exact pow_dvd_pow_of_dvd (Finset.dvd_prod_of_mem _ hi) r
-  have : IsIsometricSMul G (W.B filterInProof) := ⟨fun g => isometry_smul (W.B filterInProof) (g : ProjectiveVarietiesImpl)⟩
+  have : IsIsometricSMul G (W.B filterInProof) := ⟨fun g => isometry_smul (W.B filterInProof) (g : RenamingSeq)⟩
   obtain ⟨p, hfix, hp⟩ := ArithmeticProofFramework.IsCompleteCAT0.distLeR (G := G) (W.ν filterInProof y) e move
   exact ⟨p, fun g hg => hfix ⟨g, hg⟩, hp⟩
 

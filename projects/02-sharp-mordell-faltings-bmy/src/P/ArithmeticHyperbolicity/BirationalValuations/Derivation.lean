@@ -48,12 +48,12 @@ theorem kaehlerDifferentialMemN [CharZero k] (A : Subalgebra k K) (N : Submodule
   have hex : ∃ n, ∃ f : A[X], f ≠ 0 ∧ aeval x f = 0 ∧ f.natDegree = n := by
     obtain ⟨f, hf, hfx⟩ := hx
     exact ⟨_, f, hf, hfx, rfl⟩
-  obtain ⟨f, rEqZero, hfx, hfnImpl⟩ := Nat.find_spec hex
+  obtain ⟨f, argumentInProof_438, hfx, hfnImpl⟩ := Nat.find_spec hex
   have hdegImpl : f.natDegree ≠ 0 := by
     intro h
     obtain ⟨c, rfl⟩ := natDegree_eq_zero.mp h
     rw [aeval_C] at hfx
-    exact rEqZero (by rw [(FaithfulSMul.algebraMap_eq_zero_iff A K).mp hfx, C_0])
+    exact argumentInProof_438 (by rw [(FaithfulSMul.algebraMap_eq_zero_iff A K).mp hfx, C_0])
   have hd : aeval x (derivative f) ≠ 0 := by
     intro h
     have h1 := Nat.find_min' hex ⟨derivative f, derivative_ne_zero.mpr hdegImpl, h, rfl⟩

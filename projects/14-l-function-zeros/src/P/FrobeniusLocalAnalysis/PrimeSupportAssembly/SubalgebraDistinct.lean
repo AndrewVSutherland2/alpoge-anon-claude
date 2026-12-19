@@ -81,16 +81,16 @@ open ArtinLSeries.ExistsPropLtCeilTheory
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 theorem subalgebraDistinct_2 :
-    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 primitiveElementConstantImpl c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
-    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl), x₀ ≤ subalgebraInProof.x → ∀ p : R.supp,
+    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 argumentInProof_152 c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
+    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152), x₀ ≤ subalgebraInProof.x → ∀ p : R.supp,
       1 ≤ subalgebraInProof.mvPolynomialInProof_5 / 2 ∧ (subalgebraInProof.mvPolynomialInProof_5 : ℝ) ≤ (R.L' p).Z ∧ 0 < ((R.L' p).A : ℝ) ∧
       ((subalgebraInProof.mvPolynomialInProof_5 / 2 : ℕ) : ℝ) * (2 * subalgebraInProof.a₀) / (R.L' p).P ≤ (R.L' p).A ∧
       ∀ (k : R.cardCharZero) (τ : L ≃ₐ[ℚ] L) (j : ℕ), (R.L' p).flat subalgebraInProof.a₀ (R.S k) τ j ≠ 0 →
         j + (R.L' p).m₁ < (R.L' p).intermediateFieldAlgebraicClosure ∧ (R.L' p).expInProof_12 (j + 1) ≤ 2 * subalgebraInProof.a₀ := by
   intro β₀ A a K₀ Q cH
   obtain ⟨c₀, hc₀⟩ := SubalgebraGamPrimitiveElementData.algebraMapMapRingHom (L := L) β₀ A a K₀ Q cH
-  refine ⟨c₀, fun gamPrimitiveElementConstant_8 hOneBound_41 gam_2 primitiveElementConstantImpl c B => ?_⟩
-  obtain ⟨x₁, hx₁⟩ := hc₀ gamPrimitiveElementConstant_8 hOneBound_41 gam_2 primitiveElementConstantImpl c B
+  refine ⟨c₀, fun gamPrimitiveElementConstant_8 hOneBound_41 gam_2 argumentInProof_152 c B => ?_⟩
+  obtain ⟨x₁, hx₁⟩ := hc₀ gamPrimitiveElementConstant_8 hOneBound_41 gam_2 argumentInProof_152 c B
   refine ⟨max x₁ 3, fun subalgebraInProof R hx p => ?_⟩
   have hx3 : (3 : ℝ) ≤ subalgebraInProof.x := le_trans (le_max_right _ _) hx
   have hF := (hx₁ subalgebraInProof R (le_trans (le_max_left _ _) hx)).1

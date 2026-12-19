@@ -91,7 +91,7 @@ theorem rangeLeDist (ha : MeasurableCondition (n + 1) a) (hc : MeasurableConditi
   have hSubmoduleMatrixEqLeSucc : IsFixedByStabilizer R idealInProof_3 := (submoduleMatrixEqSpanRange S hc (Nat.le_succ n) hE2Impl).1
   have hSubmoduleMatrixEqEqv_4 : IsFixedByStabilizer L spanRange_27 := (spanRange_4 S ha).eqv.aevalEqU hValueNonneg_33
   have hSubmoduleMatrixEqEqv_7 : IsFixedByStabilizer L' spanRange_29 := (spanRange_4 S ha).eqv.aevalEqU hComputableGtIdentity
-  have submoduleZMod_2 : IsFixedByStabilizer T F := ((submoduleInProof_64 (W := W)).eqv.smul ϱ).aevalEqU hTuImpl
+  have argumentInProof_439 : IsFixedByStabilizer T F := ((submoduleInProof_64 (W := W)).eqv.smul ϱ).aevalEqU hTuImpl
   have hLamEqLamSubmodule : IsPolarToInvariants F := ((submoduleInProof_64 (W := W)).eqv.smul ϱ |>.aevalEqU hTuImpl) |> fun _ => (submoduleInProof_64.isCentered T hTuImpl).smul ϱ
   have hMatrixConditionEqTop_4 : IsPolarToInvariants Pa := (spanRange_4 S ha).isCentered E₁ hE1
   have hMatrixConditionEqTop_6 : IsPolarToInvariants idealInProof_3 := (spanRange_4 S hc1).isCentered E₂ hE2Impl
@@ -106,10 +106,10 @@ theorem rangeLeDist (ha : MeasurableCondition (n + 1) a) (hc : MeasurableConditi
   have hIndepIdentity_63 : Indep R (pairVariables L' T) := hSumUnivTwo_3.pEqZero.symm
   have hIndepEqMvPolynomial_3 : Indep L T := mvPolynomialInProof_224.pEqZero.mono hSumUnivTwo_5 fun _ _ h => h
   have d0 : dist (F ⊞₂ (Pa ⊞₂ idealInProof_3)) (F ⊞₂ (spanRange_27 ⊞₂ idealInProof_3)) = dist (Pa ⊞₂ idealInProof_3) (spanRange_27 ⊞₂ idealInProof_3) :=
-    (distIdentity_3 hIndepEqMvPolynomial hLamEqLamSubmodule submoduleZMod_2 (submoduleMatrixGt (hSubmoduleMatrixEqEqv_5.mono hBEqBy) (hSubmoduleMatrixEqLeSucc.mono hSumUnivTwo_8)) (submoduleMatrixGt (hSubmoduleMatrixEqEqv_4.mono hSumUnivTwo_5) (hSubmoduleMatrixEqLeSucc.mono hSumUnivTwo_8))).1
+    (distIdentity_3 hIndepEqMvPolynomial hLamEqLamSubmodule argumentInProof_439 (submoduleMatrixGt (hSubmoduleMatrixEqEqv_5.mono hBEqBy) (hSubmoduleMatrixEqLeSucc.mono hSumUnivTwo_8)) (submoduleMatrixGt (hSubmoduleMatrixEqEqv_4.mono hSumUnivTwo_5) (hSubmoduleMatrixEqLeSucc.mono hSumUnivTwo_8))).1
   have mvPolynomialInProof_10 : F ⊞₂ (Pa ⊞₂ idealInProof_3) = Pa ⊞₂ (F ⊞₂ idealInProof_3) := by
-    rw [(distIdentity_3 hIndepEqMvPolynomial hLamEqLamSubmodule submoduleZMod_2 (hSubmoduleMatrixEqEqv_5.mono hBEqBy) (hSubmoduleMatrixEqLeSucc.mono hSumUnivTwo_8)).2, boxMidIdentityEq F Pa,
-      ← (distIdentity_3 hE.pEqZero hMatrixConditionEqTop_4 hSubmoduleMatrixEqEqv_5 (submoduleZMod_2.mono hCompApplyIdentity_2) (hSubmoduleMatrixEqLeSucc.mono hCompApplyIdentity)).2]
+    rw [(distIdentity_3 hIndepEqMvPolynomial hLamEqLamSubmodule argumentInProof_439 (hSubmoduleMatrixEqEqv_5.mono hBEqBy) (hSubmoduleMatrixEqLeSucc.mono hSumUnivTwo_8)).2, boxMidIdentityEq F Pa,
+      ← (distIdentity_3 hE.pEqZero hMatrixConditionEqTop_4 hSubmoduleMatrixEqEqv_5 (argumentInProof_439.mono hCompApplyIdentity_2) (hSubmoduleMatrixEqLeSucc.mono hCompApplyIdentity)).2]
   have hlength : (fun ω => L ω + (κ : ZMod (p ^ (n + 1))) * ((T ω).val : ZMod (p ^ (n + 1)))) = L' := by
     funext ω
     simp only [hL, hL', hV, zMod_86]
@@ -121,8 +121,8 @@ theorem rangeLeDist (ha : MeasurableCondition (n + 1) a) (hc : MeasurableConditi
     rw [hlength] at h
     exact h.symm
   have subgroupEquiv_9 : F ⊞₂ (spanRange_27 ⊞₂ idealInProof_3) = spanRange_29 ⊞₂ (F ⊞₂ idealInProof_3) := by
-    rw [(distIdentity_3 hIndepEqMvPolynomial hLamEqLamSubmodule submoduleZMod_2 (hSubmoduleMatrixEqEqv_4.mono hSumUnivTwo_5) (hSubmoduleMatrixEqLeSucc.mono hSumUnivTwo_8)).2, boxMidIdentityEq F spanRange_27, shift]
-    have h1 := (distIdentity_3 hIndepIdentity_63 hMatrixConditionEqTop_6 hSubmoduleMatrixEqLeSucc (submoduleZMod_2.mono hSumUnivTwo_4) (hSubmoduleMatrixEqEqv_7.mono hSumUnivTwo_2)).2
+    rw [(distIdentity_3 hIndepEqMvPolynomial hLamEqLamSubmodule argumentInProof_439 (hSubmoduleMatrixEqEqv_4.mono hSumUnivTwo_5) (hSubmoduleMatrixEqLeSucc.mono hSumUnivTwo_8)).2, boxMidIdentityEq F spanRange_27, shift]
+    have h1 := (distIdentity_3 hIndepIdentity_63 hMatrixConditionEqTop_6 hSubmoduleMatrixEqLeSucc (argumentInProof_439.mono hSumUnivTwo_4) (hSubmoduleMatrixEqEqv_7.mono hSumUnivTwo_2)).2
     calc (spanRange_29 ⊞₂ F) ⊞₂ idealInProof_3 = idealInProof_3 ⊞₂ (F ⊞₂ spanRange_29) := by rw [boxMidIdentityEq, boxMidIdentityEq spanRange_29 F]
       _ = (idealInProof_3 ⊞₂ F) ⊞₂ spanRange_29 := h1
       _ = spanRange_29 ⊞₂ (F ⊞₂ idealInProof_3) := by rw [boxMidIdentityEq, boxMidIdentityEq        idealInProof_3 F]
@@ -157,7 +157,7 @@ theorem rangeLeDist (ha : MeasurableCondition (n + 1) a) (hc : MeasurableConditi
   have hContinuousOnIdentity : idealInProof_3 = spanRange S n c R := (submoduleMatrixEqSpanRange S hc (Nat.le_succ n) hE2Impl).2
   have hIndepIdentity_58 : Indep T R := (Indep.mono mvPolynomialInProof_224.pEqZero hSumUnivTwo_8 fun _ _ h => h).symm
   have hSubmoduleMatrixIdentity_33 : IsFixedByStabilizer R (spanRange S n c R) := by rw [← hContinuousOnIdentity]; exact hSubmoduleMatrixEqLeSucc
-  have nb := IndepIsDenseTheory.matrixInProof_149 hIndepIdentity_58 hLamEqLamSubmodule submoduleZMod_2 (matrixConditionMatrix_2 aevalInProof_82).2 hSubmoduleMatrixIdentity_33
+  have nb := IndepIsDenseTheory.matrixInProof_149 hIndepIdentity_58 hLamEqLamSubmodule argumentInProof_439 (matrixConditionMatrix_2 aevalInProof_82).2 hSubmoduleMatrixIdentity_33
     ((spanRange_5 (D := D) (indicatorMeasurableSetIoo_2 hc)).eqv.aevalEqU aevalInProof_82) ((n : ℝ≥0) / ϱ) (matrixGt_8 S hc aevalInProof_82)
   have e1 : truncEntropySum W (n + 1) V = ((n : ℝ≥0) / ϱ) • F ⊞₂ truncEntropySum W n R := by
     rw [(matrixEqZMod_2 hOneIdentity_15).1, hZModIdentity_38, hSumUnivTwo, hF, smul_smul, div_mul_cancel₀ _ (by positivity : ϱ ≠ 0)]
@@ -191,7 +191,7 @@ theorem rangeLeDist (ha : MeasurableCondition (n + 1) a) (hc : MeasurableConditi
   have hSumUnivTwo_9 : IsDeterminedBy R V := fun ω ω' h => by
     have := congrArg (down p n) h
     simpa [hV, zModEqR] using this
-  have fVImpl : IsFixedByStabilizer V (F ⊞₂ idealInProof_3) := submoduleMatrixGt (submoduleZMod_2.mono hSumUnivTwo_6) (hSubmoduleMatrixEqLeSucc.mono hSumUnivTwo_9)
+  have fVImpl : IsFixedByStabilizer V (F ⊞₂ idealInProof_3) := submoduleMatrixGt (argumentInProof_439.mono hSumUnivTwo_6) (hSubmoduleMatrixEqLeSucc.mono hSumUnivTwo_9)
   set γ : Fin 2 → ℕ → ℝ → ℝ≥0 := ![fun i => ZeroFreeHalfPlane.aevalEqRange p (a i), gcdInProof_2] with gcdInProof_6
   have hγ : ∀ α i, IsBoundedWeight p (γ α i) := by
     intro α i
@@ -220,7 +220,7 @@ theorem rangeLeDist (ha : MeasurableCondition (n + 1) a) (hc : MeasurableConditi
       digitAt p 0 (β : ZMod (p ^ (n + 1))) * digitAt p i (E₁ ω) + digitAt p 0 (κ : ZMod (p ^ (n + 1))) * digitAt p i (V ω)) ⊞₂
     boxSum (Finset.range (n + 1)) (fun i => D.weightedFiltration (gcdInProof_2 i) (digitAt p i ∘ V)) with hY'
   obtain ⟨B, hB⟩ := IsUniformLocal.existsIndRangeIdentity squarefreeInProof_10
-  obtain ⟨hyInProof_2, topInProof, -, -, -, detBound⟩ := existsSpanUnivMatrixCondition_2 (W := W) squarefreeInProof_10 hB
+  obtain ⟨hyInProof_2, argumentInProof_516, -, -, -, detBound⟩ := existsSpanUnivMatrixCondition_2 (W := W) squarefreeInProof_10 hB
   have powEqMul_2 : ∀ (s : Finset ℕ) (u : ℕ → W.M.F), (∀ i ∈ s, L2Filtration.PairingsCancelOnSteps (spanUniv_4 W (n + 1) ![E₁, V]) hyInProof_2 (u i)) →
       L2Filtration.PairingsCancelOnSteps (spanUniv_4 W (n + 1) ![E₁, V]) hyInProof_2 (boxSum s u) := by
     intro s u hu
@@ -229,11 +229,11 @@ theorem rangeLeDist (ha : MeasurableCondition (n + 1) a) (hc : MeasurableConditi
         L2Filtration.PairingsCancelOnSteps (spanUniv_4 W (n + 1) ![E₁, V]) hyInProof_2 ((l.map u).foldr (· ⊞₂ ·) 0) := by
       intro l
       induction l with
-      | nil => intro _; simpa using topInProof.smulStep topInProof.constSmul 0
+      | nil => intro _; simpa using argumentInProof_516.smulStep argumentInProof_516.constSmul 0
       | cons x l ih =>
         intro h
         simp only [List.map_cons, List.foldr_cons]
-        exact topInProof.stepInProof (h x (by simp)) (ih fun i hi => h i (by simp [hi]))
+        exact argumentInProof_516.stepInProof (h x (by simp)) (ih fun i hi => h i (by simp [hi]))
     exact key _ fun i hi => hu i (Finset.mem_toList.1 hi)
   have hSubmoduleZMod_3 : ∀ i < n + 1, ∀ (δ : ℝ → ℝ≥0), IsBoundedWeight p δ → ∀ f : MixedSampleSpace → ZMod p, IsUniformLocal f →
       IsDeterminedBy f (fun ω α => digitAt p i (![E₁, V] α ω)) →
@@ -254,13 +254,13 @@ theorem rangeLeDist (ha : MeasurableCondition (n + 1) a) (hc : MeasurableConditi
       (boxSum (Finset.range (n + 1)) fun i => D.weightedFiltration (gcdInProof_2 i) (digitAt p i ∘ V)) :=
     powEqMul_2 _ _ fun i hi => hSubmoduleZMod_3 i (Finset.mem_range.1 hi) _ (hSubMemIdeal_2 i) _ (hZModIdentity_30 i (Finset.mem_range.1 hi)).snd (hZModIdentity_48 i)
   have kY : L2Filtration.PairingsCancelOnSteps (spanUniv_4 W (n + 1) ![E₁, V]) hyInProof_2 Y :=
-    topInProof.stepInProof (powEqMul_2 _ _ fun i hi => hSubmoduleZMod_3 i (Finset.mem_range.1 hi) _ (indicatorMeasurableSetIoo_2 ha i) _
+    argumentInProof_516.stepInProof (powEqMul_2 _ _ fun i hi => hSubmoduleZMod_3 i (Finset.mem_range.1 hi) _ (indicatorMeasurableSetIoo_2 ha i) _
       (hZModIdentity_30 i (Finset.mem_range.1 hi)).computableGt (hZModIdentity_43 i)) mulIdentity_70
   have hSpanUnivIdentity_8 : L2Filtration.PairingsCancelOnSteps (spanUniv_4 W (n + 1) ![E₁, V]) hyInProof_2 Y' :=
-    topInProof.stepInProof (powEqMul_2 _ _ fun i hi => hSubmoduleZMod_3 i (Finset.mem_range.1 hi) _ (indicatorMeasurableSetIoo_2 ha i) _
+    argumentInProof_516.stepInProof (powEqMul_2 _ _ fun i hi => hSubmoduleZMod_3 i (Finset.mem_range.1 hi) _ (indicatorMeasurableSetIoo_2 ha i) _
       (addGt_94 (hZModIdentity_30 i (Finset.mem_range.1 hi)) (zModNeZero_13 β) _) (hZModGt_2 i _ _)) mulIdentity_70
   have detLaw : asymptoticDist (spanUniv_4 W (n + 1) ![E₁, V]) (Pa ⊞₂ (F ⊞₂ idealInProof_3)) (spanRange_29 ⊞₂ (F ⊞₂ idealInProof_3)) = dist Y Y' := by
-    rw [ofRealIdentity.distIdentity_28, distMeasureIdentity_2, upTop.distIdentity_28, distMeasureIdentity_2, distMeasureEqDist topInProof kY hSpanUnivIdentity_8]
+    rw [ofRealIdentity.distIdentity_28, distMeasureIdentity_2, upTop.distIdentity_28, distMeasureIdentity_2, distMeasureEqDist argumentInProof_516 kY hSpanUnivIdentity_8]
   have key : dist Y Y' ^ 2 =
       ∑ i ∈ Finset.range (n + 1), 2 * ∫ μ, ((ZeroFreeHalfPlane.aevalEqRange p (a i) μ - gcdInProof_2 i μ : ℝ≥0) : ℝ) ^ 2 ∂D.m :=
     distEqRange D hSumUnivTwo_7 (zModNeZero_13 β) (zModNeZero_13 κ) (indicatorMeasurableSetIoo_2 ha) hSubMemIdeal_2

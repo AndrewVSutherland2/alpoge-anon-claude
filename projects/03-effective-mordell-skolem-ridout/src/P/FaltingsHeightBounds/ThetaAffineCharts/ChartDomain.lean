@@ -1,5 +1,5 @@
 module
-public import P.FaltingsHeightBounds.ThetaAffineCharts.ArithmeticAbelianHeightsCondition2
+public import P.FaltingsHeightBounds.ThetaAffineCharts.ThetaEntireInZ
 
 @[expose] public section
 
@@ -47,14 +47,14 @@ def matrixFderiv_3 (M : ℕ) (τ : Matrix (Fin g) (Fin g) ℂ) (b : CharZeroDeri
   (Matrix.of fun j k : Fin g => fderiv ℂ
     (fun w => expInProof_2 M τ w (I j) / expInProof_2 M τ w b) z (Pi.single k 1)).det
 
-def MatrixSiegelCondition_90 : Prop :=
+def DerivThetaRatioIsPolynomial : Prop :=
   ∀ g : ℕ, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ M : ℕ, 0 < M → M₀ ∣ M →
     ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ → ∀ (b c : CharZeroDerivationRankGermData g M) (k : Fin g),
       ∃ P : MvPolynomial (CharZeroDerivationRankGermData g M) ℂ, ∀ z, expInProof_2 M τ z b ≠ 0 →
         fderiv ℂ (fun w => expInProof_2 M τ w c / expInProof_2 M τ w b) z (Pi.single k 1) =
           eval (fun a => expInProof_2 M τ z a / expInProof_2 M τ z b) P
 
-def MatrixSiegelCondition_85 : Prop :=
+def ChartAlgebraTrdegLe : Prop :=
   ∀ g : ℕ, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ M : ℕ, 0 < M → M₀ ∣ M →
     ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ → ∀ b : CharZeroDerivationRankGermData g M,
       Algebra.trdeg ℂ (subalgebraChartDomain M τ b) ≤ Fintype.card (Fin g)
@@ -65,8 +65,8 @@ def IsLocalRingMaximalIdealCondition_2 (M : ℕ) (τ : Matrix (Fin g) (Fin g) �
     Ideal.span (Set.range fun j => algebraMap (subalgebraChartDomain M τ b) (LocalizationAtPrimeCarrier M τ b z₀)
       (chartDomainSubsetAdjoin M τ b z₀ I j))
 
-def MatrixSiegelCondition_91 : Prop :=
-  MatrixSiegelCondition_90 → MatrixSiegelCondition_85 →
+def LocalCoordsGenerateMaximalIdeal : Prop :=
+  DerivThetaRatioIsPolynomial → ChartAlgebraTrdegLe →
     ∀ g : ℕ, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ M : ℕ, 0 < M → M₀ ∣ M →
       ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ → ∀ (b : CharZeroDerivationRankGermData g M)
         (z₀ : chartDomain M τ b) (I : Fin g → CharZeroDerivationRankGermData g M),
@@ -83,8 +83,8 @@ def ChartDomainAlgebraMapCondition (M : ℕ) (τ : Matrix (Fin g) (Fin g) ℂ) (
     (fun z : chartDomain M τ b => H z - (a : chartDomain M τ b → ℂ) z) =O[𝓝 z₀]
       (fun z : chartDomain M τ b => ‖(z : Fin g → ℂ) - z₀‖ ^ k)
 
-def MatrixSiegelCondition_84 : Prop :=
-  MatrixSiegelCondition → ∀ (g M : ℕ) (τ : Matrix (Fin g) (Fin g) ℂ), SiegelImpl τ →
+def ChartJetsMatchAnalytic : Prop :=
+  ThetaEntireInZ → ∀ (g M : ℕ) (τ : Matrix (Fin g) (Fin g) ℂ), SiegelImpl τ →
     ∀ (b : CharZeroDerivationRankGermData g M) (z₀ : chartDomain M τ b) (I : Fin g → CharZeroDerivationRankGermData g M),
       matrixFderiv_3 M τ b I z₀ ≠ 0 → IsLocalRingMaximalIdealCondition_2 M τ b z₀ I →
         ChartDomainAlgebraMapCondition M τ b z₀
@@ -96,16 +96,16 @@ def AnalyticAtChartDomainCondition (M : ℕ) (τ : Matrix (Fin g) (Fin g) ℂ) (
       ∀ᶠ z in 𝓝 z₀, (s : chartDomain M τ b → ℂ) z = (t : chartDomain M τ b → ℂ) z * H z) →
     ∃ u v : subalgebraChartDomain M τ b, (u : chartDomain M τ b → ℂ) z₀ ≠ 0 ∧ s * u = t * v
 
-def MatrixSiegelCondition_79 : Prop :=
-  MatrixSiegelCondition → ∀ (g M : ℕ) (τ : Matrix (Fin g) (Fin g) ℂ), SiegelImpl τ →
+def AnalyticDivisibilityDescendsToChart : Prop :=
+  ThetaEntireInZ → ∀ (g M : ℕ) (τ : Matrix (Fin g) (Fin g) ℂ), SiegelImpl τ →
     ∀ (b : CharZeroDerivationRankGermData g M) (z₀ : chartDomain M τ b),
       ChartDomainAlgebraMapCondition M τ b z₀ → AnalyticAtChartDomainCondition M τ b z₀
 
-def MatrixSiegelCondition_78 : Prop :=
-  MatrixSiegelCondition → MatrixSiegelCondition_31 →
+def RegularAtPointOfAnalyticDivisibility : Prop :=
+  ThetaEntireInZ → AlgebraicRelationOfComplexRelation →
     (∀ g : ℕ, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ M : ℕ, 0 < M → M₀ ∣ M →
       ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ → ∀ (b : CharZeroDerivationRankGermData g M)
         (z₀ : chartDomain M τ b), AnalyticAtChartDomainCondition M τ b z₀) →
-    MatrixSiegelCondition_30
+    RegularAtPointOfLocallyAnalytic
 
 end Arithmetic.AbelianHeights

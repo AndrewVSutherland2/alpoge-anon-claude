@@ -38,14 +38,14 @@ theorem powBoundInProof_25 {c t : ℝ} {a b : ℕ} (hc : c ≤ t) (ht : 1 ≤ t)
 theorem powBoundInProof_603 {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {C t : ℝ} (hC : 0 ≤ C) {y : Fin 3 → A.M.F} {ρ : ℕ} (ht : 13 ≤ t)
     (hCt : 5 * C ≤ t) (hρ : (ρ : ℝ) ≤ 4 * t ^ 3) (hD : ∀ v, d.D (y v) ≤ t ^ 24) : logInProof_66 d C y ρ ≤ t ^ 60 := by
   have t1 : (1 : ℝ) ≤ t := by linarith
-  have logLeNatAbs : Real.log (2 * (3 * ρ + 1)) ≤ 2 * (3 * ρ + 1) :=
+  have argumentInProof_481 : Real.log (2 * (3 * ρ + 1)) ≤ 2 * (3 * ρ + 1) :=
     (Real.log_le_sub_one_of_pos (by positivity)).trans (by linarith)
   have sD : ∑ v, d.D (y v) ≤ 3 * t ^ 24 := by
     simpa using Finset.sum_le_sum fun v (_ : v ∈ Finset.univ) => hD v
   have univPiFinset : (13 : ℝ) ^ 4 ≤ t ^ 4 := pow_le_pow_left₀ (by norm_num) ht 4
   have e : (3 * (ρ : ℝ) + 1) ^ 2 * Real.log (2 * (3 * ρ + 1)) ≤ t ^ 24 :=
     calc _ ≤ 2 * (3 * (ρ : ℝ) + 1) ^ 3 := by
-          nlinarith [mul_le_mul_of_nonneg_left logLeNatAbs (sq_nonneg (3 * (ρ : ℝ) + 1))]
+          nlinarith [mul_le_mul_of_nonneg_left argumentInProof_481 (sq_nonneg (3 * (ρ : ℝ) + 1))]
       _ ≤ 2 * (13 * t ^ 3) ^ 3 := by gcongr; linarith [one_le_pow₀ (n := 3) t1]
       _ ≤ t ^ 4 * t ^ 9 := by nlinarith [pow_nonneg (by linarith : (0 : ℝ) ≤ t) 9]
       _ ≤ t ^ 24 := by rw [← pow_add]; exact pow_le_pow_right₀ t1 (by norm_num)
@@ -100,7 +100,7 @@ theorem SubmoduleCondition_8.box (h : S.SubmoduleCondition_8 1 y) (h' : S.Submod
   have main := S.d.logBound_30 (ArithmeticGaussianGeometry.CharZeroInjectiveCondition.triv _) S.hA.box one_pos hOfRealEqDet xEqZero subringInProof_8 (supportMonomialIff.2 ly)
     (supportMonomialIff.2 mvPolynomialInProof_15)
   simp only [ArakelovDegree.trivIdentity, div_one] at main
-  have logLeNatAbs := mul_le_mul_of_nonneg_left
+  have argumentInProof_481 := mul_le_mul_of_nonneg_left
     ((Real.log_le_sub_one_of_pos (by linarith : (0 : ℝ) < 2 * R.matrixZMod i)).trans
       (sub_le_self _ one_pos.le))
     (mul_nonneg c0 (by linarith : (0 : ℝ) ≤ R.matrixZMod i))
@@ -116,7 +116,7 @@ theorem distLeOne_3 (h : ∀ᶠ i in (R.U : Filter ℕ), S.A.IsFiniteStepGenerat
       S.d.D (y i) ≤ R.sumIffAeval i ^ 60)
     (h' : ∀ᶠ i in (R.U : Filter ℕ), S.A.IsFiniteStepGenerated (z i) ∧ BinaryForms.IsIntegerStepWithin (z i) (3 * R.matrixZMod i) ∧ S.d.D (z i) ≤ R.sumIffAeval i ^ 60) :
     ∀ᶠ p in R.filterPrimes, dist (S.A.reduceFiltration p.2 (y p.1 ⊞₂ z p.1)) (S.A.reduceFiltration p.2 (y p.1) ⊞₂ S.A.reduceFiltration p.2 (z p.1)) ≤ 1 := by
-  refine (scalarColumnImageLeDist (ρ := fun i => 3 * R.matrixZMod i) ?_).mono fun _ hp => hp.2
+  refine (localBoxSumDefectLeDist (ρ := fun i => 3 * R.matrixZMod i) ?_).mono fun _ hp => hp.2
   filter_upwards [h, h', R.powIdentity_142, R.oneLeMatrixZMod, R.cBound_7 6]
     with i ⟨xEqZero, ly, valueEqZero_14⟩ ⟨subringInProof_8, mvPolynomialInProof_15, totalDegreeEqElim⟩ ⟨hJImpl, _⟩ ⟨r1, _, r2⟩ powBoundInProof_10
   have t1 : (1 : ℝ) ≤ R.sumIffAeval i := by linarith

@@ -62,18 +62,18 @@ theorem pairIdentityIsAlgebraicZero (h : LiftLiftContractData) : OrderCoeffCondi
     exact mul_le_mul_of_nonneg_right (by exact_mod_cast h1) h0) (hc a)
   obtain ⟨n₀, hn₀⟩ := submoduleIdentity (C := C) (T W f β) (fun n v hvImpl a => natDegreeLeAdd W f β hf hcoordEach_2 hSubringSubring hC hvImpl a)
     (fun n => unfoldContainsSpecialLinearLe W f β pairIdentity) (fun n v hvImpl => residueFieldMemAdd W f β pairIdentity hfc hvImpl)
-  have weierstrassPIdentity : ∀ n : ℕ, ∃ (r : ℕ) (e : Fin r → L),
+  have argumentInProof_523 : ∀ n : ℕ, ∃ (r : ℕ) (e : Fin r → L),
       LinearIndependent (ResidueField W) (fun i (V : isReducedCompleteOrthogonal W f) => V.1.polynomialIdentity (e i)) ∧
         ∀ x, OfEquivEquivCondition W.toSubring e x ↔ x ∈ submoduleInProof_106 W f n := fun n => by
     obtain ⟨e, -, -, h1, h2⟩ := h.lattice K L W hW f hf (pImpl (n • (natDegreeBound K f)⁻)) inferInstance
     exact ⟨_, e, h1, fun x => (h2 x).trans (submoduleIff_35 W f).symm⟩
   have step : ∀ n, n₀ ≤ n → submoduleInProof_106 W f (n + 1) ≤ submoduleInProof_106 W f n ⊔ (submoduleInProof_106 W f n).map (toFunMapAdd_11 W f) := fun n hn => by
-    obtain ⟨r, e, h1, h2⟩ := weierstrassPIdentity (n + 1)
+    obtain ⟨r, e, h1, h2⟩ := argumentInProof_523 (n + 1)
     refine sLeN h2 (fun x hx => ((submoduleIff_35 W f).1 hx).2) h1 fun x hx => ?_
     refine approx β pairIdentity hfc (fun w hw q hq hq0Impl V hV => ?_) (hn₀ n hn) hx (faceInProof_4 x (hSubringIdentity_30 _ x hx))
     exact polynomialIdentityEqZero_7 β (Matrix.of p') hpmImpl V (hfc V hV) (hred V hV) hD
       (fun a => ((hClosure_2 _).1 (hβ a)).2 V hV) (hw V hV) q hq hq0Impl
-  obtain ⟨r, e₀, -, he₀⟩ := weierstrassPIdentity n₀
+  obtain ⟨r, e₀, -, he₀⟩ := argumentInProof_523 n₀
   refine ⟨Finset.univ.image e₀, fun x hx => ?_, fun x hx => ?_⟩
   · obtain ⟨j, -, argInProof⟩ := Finset.mem_image.1 (Finset.mem_coe.1 hx)
     rw [← argInProof]

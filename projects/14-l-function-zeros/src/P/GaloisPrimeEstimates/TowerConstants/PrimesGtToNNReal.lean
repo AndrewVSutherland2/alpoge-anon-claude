@@ -12,7 +12,7 @@ public import P.GaloisPrimeEstimates.TowerConstants.PrimesGtToNNReal3
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.DepTauCardDepData ZeroFreeHalfPlane.MGeRevPermApplyTheory
 
 namespace MGeRevPermApplyTheory
@@ -80,10 +80,10 @@ theorem primesGtToNNReal (isLtInProof_6 : w.AlgebraMapCondition_7 κ ω g Lp m h
   have hSumMemRange : ∀ n : ℕ, n ≤ 2 * m → ∀ P ∈ ω.S, (n : ℝ) * Real.log P ≤ S := by
     intro n hn P hP
     have hl := hR1.hLogLePow P hP
-    have hAlgebraMapNeZero : 0 ≤ Real.log P := Real.log_nonneg (by exact_mod_cast P.2.one_lt.le)
+    have argumentInProof_405 : 0 ≤ Real.log P := Real.log_nonneg (by exact_mod_cast P.2.one_lt.le)
     have hn' : (n : ℝ) ≤ 2 * m := by exact_mod_cast hn
     have hHmeas : ℓ ≤ m := by linarith
-    calc (n : ℝ) * Real.log P ≤ (2 * m) * m := mul_le_mul hn' (hl.trans hHmeas) hAlgebraMapNeZero (by positivity)
+    calc (n : ℝ) * Real.log P ≤ (2 * m) * m := mul_le_mul hn' (hl.trans hHmeas) argumentInProof_405 (by positivity)
       _ ≤ (m : ℝ) ^ 3 := by nlinarith [sq_nonneg (m : ℝ)]
       _ ≤ (m : ℝ) ^ 13 := pow_le_pow_right₀ hm1 (by norm_num)
       _ ≤ S := hValuationIdentity_2
@@ -211,4 +211,4 @@ end ConeClosedBallCondition
 
 end MGeRevPermApplyTheory
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

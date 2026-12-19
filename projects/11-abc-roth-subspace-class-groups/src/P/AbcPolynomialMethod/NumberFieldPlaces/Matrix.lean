@@ -260,8 +260,8 @@ theorem logBound_664 (bGt : PadicNormAbsoluteValueTheory.ZModPointsCondition.Num
   have hx := valuePos_44 bGt (some q) hClosedBallMembership
   have hb := valuePos_44 bGt (some q) (padicNormInProof_3 q)
   have hp := valuePos_44 bGt (some q) hP0
-  have differentiableOnEqExp := congrArg Real.log habs
-  rw [Real.log_mul ha.ne' hx.ne', Real.log_mul hp.ne' hb.ne'] at differentiableOnEqExp
+  have argumentInProof_397 := congrArg Real.log habs
+  rw [Real.log_mul ha.ne' hx.ne', Real.log_mul hp.ne' hb.ne'] at argumentInProof_397
   have hLogLeS : Real.log (PadicNormAbsoluteValueTheory.elimPadicNorm (some q) ((M * ∏ k, explicitBoundsCountingFieldsBounds_6 M (f (J q k)) : ℕ) :
       ℚ)) +
       Real.log (PadicNormAbsoluteValueTheory.elimPadicNorm (some q) (adjugateEqPerm μ (J q))) ≤ logInProof_148 (adjugateEqPerm μ)

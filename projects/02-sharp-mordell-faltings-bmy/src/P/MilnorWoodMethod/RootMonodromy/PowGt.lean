@@ -4,7 +4,7 @@ open Set
 
 namespace Arithmetic.MilnorWood.RootMonodromy
 
-variable {B : Type} [TopologicalSpace B] (A : TowerConstantsImpl B)
+variable {B : Type} [TopologicalSpace B] (A : CoveringTower B)
 
 private theorem isCoveringMapInProof : IsCoveringMap A.π :=
   isCoveringMap_iff_isCoveringMapOn_univ.mpr A.principal.covering

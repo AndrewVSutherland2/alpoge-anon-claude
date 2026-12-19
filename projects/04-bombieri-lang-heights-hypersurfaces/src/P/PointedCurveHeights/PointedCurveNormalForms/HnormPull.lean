@@ -4,7 +4,7 @@ noncomputable section
 
 open MvPolynomial
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms
 
 private theorem ringHomBound_9 {K σ : Type} [Field K] (J : Ideal (MvPolynomial σ K)) (z : σ → K)
     (hJImpl : J ≤ RingHom.ker (eval z))
@@ -221,4 +221,4 @@ theorem hnormPull : OrderOneCentersIsolated := by
   obtain ⟨T, hT⟩ := existsSubalgebraEval P m hfin.toFinset hZImpl
   exact ⟨hfin.toFinset, T, hZImpl, hT⟩
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms

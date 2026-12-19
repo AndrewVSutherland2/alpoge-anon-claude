@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.TaylorEmbeddings.ArtinLSeries
+import P.TranscendenceValuations.TaylorEmbeddings.TaylorEmbeddingStatements
 
 set_option autoImplicit false
 noncomputable section
@@ -129,14 +129,14 @@ theorem step1Impl (box : TrdegSubmoduleCondition_4) (elimEqMonomial : Intermedia
     Algebra.trdeg F K = d → submoduleInProof_39 F D μ → submoduleInProof_19 F D d μ →
       ∃ E : IntermediateField F K, NumberFieldHeightOneSpectrum E K ∧ (∃ d' < d, Algebra.trdeg E K = (d' : ℕ)) ∧ submoduleInProof_39 E D (μ + (μ + 1) * c) := by
   obtain ⟨c, hc⟩ := box n
-  refine ⟨c, fun k F K σ _ _ _ _ _ _ _ _ _ _ z D f gt g d μ totalDegreeIffEval e ⟨w, finsuppStrictBound, N, inlInr_2, hNMembership_2, B⟩ ⟨m, b, b0Impl, submoduleInProof_8, L⟩ => ?_⟩
+  refine ⟨c, fun k F K σ _ _ _ _ _ _ _ _ _ _ z D f gt g d μ argumentInProof_518 e ⟨w, argumentInProof_399, N, inlInr_2, hNMembership_2, B⟩ ⟨m, b, b0Impl, argumentInProof_510, L⟩ => ?_⟩
   have := zeroLocusGt k F
   have R := uniformBounds_3 k K f.fg σ z D f
   obtain ⟨i, i0, ne, ge⟩ := (R 0).2.2.2.2.2 gt
   have fg : ∀ m, (span F (ratFuncSubmodule D m : Set K)).FG := fun m => by
     obtain ⟨S, h⟩ := (R m).1
     exact ⟨S, by rw [← h, span_span_of_tower]⟩
-  obtain ⟨E, subalgebraInProof_4, AevalCondition_6, j, j0Impl, M, B', l⟩ := hc F K (IntermediateFieldCharZeroCondition.top F f.fg) g d totalDegreeIffEval e _ _ b i (fg m) (fg i)
+  obtain ⟨E, subalgebraInProof_4, AevalCondition_6, j, j0Impl, M, B', l⟩ := hc F K (IntermediateFieldCharZeroCondition.top F f.fg) g d argumentInProof_518 e _ _ b i (fg m) (fg i)
     (fun h => ne (eq_bot_iff.2 fun x hx => (span_eq_bot.1 h x hx :))) (intermediateFieldAdjoin_14 ge subset_span) b0Impl i0 L
   have M0 : 0 < M := Nat.pos_of_ne_zero (by
     rintro rfl

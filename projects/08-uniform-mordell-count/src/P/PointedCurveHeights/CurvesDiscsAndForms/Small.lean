@@ -4,7 +4,7 @@ noncomputable section
 
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms
 open HahnSeries (single)
 
 variable {R : Type} [CommRing R] {g : ℕ}
@@ -92,4 +92,4 @@ def CharZeroAbsoluteValueCondition_12 : Prop := ∀ (E : Type) [Field E] [CharZe
     ((∀ a : ℕ, 0 < a → 1 ≤ v a) → v (C.c j w) ≤ (2 ^ 2 ^ (4 * g + 4) ^ 2) ^ w) ∧
     (IsNonarchimedean v → v (C.c j w) * v (small g) ^ (2 * w) ≤ 1)
 
-end Arithmetic.MilnorWood.GenusImpl
+end Arithmetic.MilnorWood.PointedCurveNormalForms

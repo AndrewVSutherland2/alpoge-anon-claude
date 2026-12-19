@@ -21,7 +21,7 @@ theorem closedLeRflLe (t : Matrix κ' κ O) (c : O) (N : ℕ) :
   have hClosedIdentity_3 : T.o.pow (κ' × D) ∈ T.C (κ' × D) := ClosedSubmoduleSystem.hSSIdentityMem
   have hmo : (T.o.pow (κ × D)).map (idealMemAdjoin ω t) ≤ T.o.pow (κ' × D) := SubalgebraIsFractionRingCondition.monoIdentityLe _ le_rfl
   simp only [subInProof_36, subInProof_33]
-  rw [SubmoduleSystem.Sub.subDirectSumSubmodules]
+  rw [SubmoduleSystem.Sub.map_sup]
   refine sup_le_sup ?_ ?_
   · have e : idealMemAdjoin ω t * idealMemAdjoin ω (c • (1 : Matrix κ κ O)) = idealMemAdjoin ω (c • (1 : Matrix κ' κ' O)) * idealMemAdjoin ω t := by
       rw [← polynomialIdentity_5, ← polynomialIdentity_5, Matrix.mul_smul, Matrix.mul_one, Matrix.smul_mul, Matrix.one_mul]

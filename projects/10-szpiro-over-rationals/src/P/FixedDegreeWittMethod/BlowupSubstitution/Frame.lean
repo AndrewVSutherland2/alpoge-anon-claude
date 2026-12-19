@@ -96,7 +96,7 @@ abbrev ArithmeticSubmoduleMatrixCarrier_2 (d s : ℕ) (S : Finset (Frame d s)) :
 
 structure ModelEmptyNumberFieldPermData {s : ℕ} {Φ B : Type} (𝓜 : ModelInProof Empty s Φ B) (b : ℕ) (t : Fin s → ℚ) (L : Type) [Field L]
     [NumberField L] (ϑ : L) : Prop where
-  theoremProved : 𝓜.ValuationConditionConjCondition Empty.elim
+  relations : 𝓜.ValuationConditionConjCondition Empty.elim
   ne : polynomialAlgebraicNumbers Empty.elim t 𝓜.dl ≠ 0
   sep : ∀ f, ((𝓜.mp f).map (polynomialAlgebraicNumbers Empty.elim t)).Separable
   card : Nat.card (L ≃ₐ[ℚ] L) ≤ b
@@ -104,7 +104,7 @@ structure ModelEmptyNumberFieldPermData {s : ℕ} {Φ B : Type} (𝓜 : ModelInP
     ∀ f, ((𝓜.mp f).map (polynomialAlgebraicNumbers Empty.elim fun i => (t i : L))).Splits
   root : subInProof_4 Empty.elim (fun i => (t i : L)) ϑ 𝓜.W = 0
 
-def MvPolynomialCardCondition_4 (d : ℕ) (zilberPinkHeightsIdentity : ℕ → ℕ) (finrankBound_3 : ℕ → ℕ → ℕ) : Prop :=
+def MvPolynomialCardCondition_4 (d : ℕ) (argumentInProof_168 : ℕ → ℕ) (finrankBound_3 : ℕ → ℕ → ℕ) : Prop :=
   ∀ (s : ℕ) (S : Finset (Frame d s)) (𝓜 : ModelInProof Empty s (ArithmeticSubmoduleMatrixCarrier_2 d s S) S) (X b m : ℕ) (J : ℝ) (t : Fin s → ℚ)
     (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (ϑ : L) (w : Nat.Primes → PrImpl L) (β : Nat.Primes → S)
     (τ : L →+* ℂ) (βi : S),
@@ -114,10 +114,10 @@ def MvPolynomialCardCondition_4 (d : ℕ) (zilberPinkHeightsIdentity : ℕ → �
     J / b ≤ (∑ᶠ q : Nat.Primes, (pMemIdeal (w q) q (𝓜.val Empty.elim t ϑ (𝓜.primrecGtUnpair_2 (β q))) -
         𝓜.inlEqOne Empty.elim t ϑ (w q) (β q)) * Real.log (q : ℕ)) -
       Real.log ‖τ (𝓜.val Empty.elim t ϑ (𝓜.primrecGtUnpair_2 βi))‖ →
-    ValuationSubmonoidCondition (zilberPinkHeightsIdentity b) m J t
+    ValuationSubmonoidCondition (argumentInProof_168 b) m J t
 
 def FinrankBoundCondition_5 : Prop :=
-  ModelHeightCondition → ∀ d, ∃ (zilberPinkHeightsIdentity : ℕ → ℕ) (finrankBound_3 : ℕ → ℕ → ℕ), ∀ G : ℕ → ℕ, (∀ b, zilberPinkHeightsIdentity b ≤ G b) → MvPolynomialCardCondition_4 d G finrankBound_3
+  ModelHeightCondition → ∀ d, ∃ (argumentInProof_168 : ℕ → ℕ) (finrankBound_3 : ℕ → ℕ → ℕ), ∀ G : ℕ → ℕ, (∀ b, argumentInProof_168 b ≤ G b) → MvPolynomialCardCondition_4 d G finrankBound_3
 
 def lmulCharpoly {F : Type} [Field F] [NumberField F] (d : ℕ) (x₀ : F) : Fin d → ℚ :=
   fun i => (Algebra.lmul ℚ F x₀).charpoly.coeff i

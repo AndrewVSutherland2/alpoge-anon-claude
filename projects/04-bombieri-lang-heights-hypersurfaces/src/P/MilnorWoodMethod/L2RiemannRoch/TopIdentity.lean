@@ -2,7 +2,7 @@ import P.MilnorWoodMethod.L2RiemannRoch.SaturationPointCount
 
 noncomputable section
 
-namespace Arithmetic.MilnorWood.CountImpl
+namespace Arithmetic.MilnorWood.L2RiemannRoch
 
 open MeasureTheory Metric Set Filter Topology
 open scoped ENNReal NNReal
@@ -16,12 +16,12 @@ theorem orderNonpos {X : Type} (Ω : Set X) (σ : ℂ → X) (θ : X → ℝ) (t
   by_contra h
   replace h := not_le.mp h
   obtain ⟨c, hc⟩ := ht
-  have differentiableOnEqExp : Tendsto (fun s : ℂ => Real.log (‖s‖ ^ 2)) (𝓝[≠] (0 : ℂ)) atBot := by
+  have argumentInProof_397 : Tendsto (fun s : ℂ => Real.log (‖s‖ ^ 2)) (𝓝[≠] (0 : ℂ)) atBot := by
     simp_rw [Real.log_pow]
     push_cast
     exact (Real.tendsto_log_nhdsGT_zero.comp tendsto_norm_nhdsNE_zero).const_mul_atBot two_pos
   obtain ⟨s, hs1, hs2Impl, hEquivIdentity⟩ :=
-    ((differentiableOnEqExp.eventually_lt_atBot ((-K - c - 1) / t)).and (hc.and mvPowerSeriesPderiv)).exists
+    ((argumentInProof_397.eventually_lt_atBot ((-K - c - 1) / t)).and (hc.and mvPowerSeriesPderiv)).exists
   have h1 := (lt_div_iff₀ h).mp hs1
   have h2 := (abs_le.mp hs2Impl).2
   have h3 := hK _ hEquivIdentity
@@ -104,9 +104,9 @@ theorem topIdentity_40 : ModelConditionCondition_84 := by
   simp only [Nat.cast_one, one_smul, zero_add, d0] at hg
   have hsum := Finset.sum_le_sum (fun i (_ : i ∈ Finset.univ) => hstepImpl i)
   rw [← Finset.mul_sum, Finset.sum_add_distrib] at hsum
-  unfold SpaceMvPolynomialIsCoveringMapOnData.genusImpl
+  unfold SpaceMvPolynomialIsCoveringMapOnData.l2DimSubDegree
   rw [hSumIdentity_6, groupInProof_4]
   push_cast
   linarith
 
-end Arithmetic.MilnorWood.CountImpl
+end Arithmetic.MilnorWood.L2RiemannRoch

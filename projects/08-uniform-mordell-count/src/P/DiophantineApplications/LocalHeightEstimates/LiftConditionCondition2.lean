@@ -39,19 +39,19 @@ def NumberFieldCardCarrierCondition_22 (G : ℕ → ℕ) : Prop := ∀ (F K : Ty
 def CorollariesCurvesCondition_7 : Prop := DerivationValuationCondition → NumberFieldPointsCondition_2
 
 def ValuationConditionCondition_57 : Prop :=
-  DerivationValuationCondition → NumberFieldPointsCondition_2 → ∀ G : ℕ → ℕ, ValuationCondition G → NumberFieldPointsCondition_4 (G^[3])
+  DerivationValuationCondition → NumberFieldPointsCondition_2 → ∀ G : ℕ → ℕ, IsGrowthFunction G → NumberFieldPointsCondition_4 (G^[3])
 
 def ValuationConditionCondition_56 : Prop :=
-  DerivationValuationCondition → ∀ G : ℕ → ℕ, ValuationCondition G → NumberFieldPointsCondition_4 G → NumberFieldPointsCondition (G^[3])
+  DerivationValuationCondition → ∀ G : ℕ → ℕ, IsGrowthFunction G → NumberFieldPointsCondition_4 G → NumberFieldPointsCondition (G^[3])
 
 def ValuationConditionCondition_58 : Prop :=
-  DerivationValuationCondition → ∀ G : ℕ → ℕ, ValuationCondition G → NumberFieldPointsCondition G → NumberFieldCardCarrierCondition_21 (G^[3])
+  DerivationValuationCondition → ∀ G : ℕ → ℕ, IsGrowthFunction G → NumberFieldPointsCondition G → NumberFieldCardCarrierCondition_21 (G^[3])
 
 def ValuationConditionCondition_54 : Prop :=
-  ∀ G : ℕ → ℕ, ValuationCondition G → NumberFieldCardCarrierCondition_21 G → NumberFieldCardCarrierCondition_22 (G^[3])
+  ∀ G : ℕ → ℕ, IsGrowthFunction G → NumberFieldCardCarrierCondition_21 G → NumberFieldCardCarrierCondition_22 (G^[3])
 
 def ValuationConditionCondition_55 : Prop :=
-  DerivationValuationCondition → ∀ G : ℕ → ℕ, ValuationCondition G → NumberFieldCardCarrierCondition_22 G → NumberFieldCardCarrierCondition (G^[3])
+  DerivationValuationCondition → ∀ G : ℕ → ℕ, IsGrowthFunction G → NumberFieldCardCarrierCondition_22 G → NumberFieldCardCarrierCondition (G^[3])
 
 def LiftConditionCondition_30 : Prop :=
   CorollariesCurvesCondition_7 → ValuationConditionCondition_57 → ValuationConditionCondition_56 → LiftCondition_76

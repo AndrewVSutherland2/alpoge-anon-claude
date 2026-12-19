@@ -1,5 +1,5 @@
 module
-public import P.FaltingsHeightBounds.RelativeFaltingsHeight.IntermediateFieldAlgebraicClosure
+public import P.FaltingsHeightBounds.RelativeFaltingsHeight.IsThetaUniformization
 public import P.FaltingsHeightBounds.RelativeFaltingsHeight.DvdDvd
 
 @[expose] public section
@@ -18,10 +18,10 @@ private theorem xIdentity_189 {n : ℝ} (hn : 0 < n) {x x' : EReal}
 
 theorem dvdDvd_6
     (evalEvalInProof_14 : ∀ g, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ (M : ℕ) (hM : 0 < M), M₀ ∣ M → CoprimeExpCondition g M hM)
-    (hIn : ArithmeticAbelianHeightsCondition_22) (hClosureMembership : MatrixSiegelCondition_15) (hMulDistinct_2 : MatrixMvPolynomialCondition_34)
+    (hIn : ArithmeticAbelianHeightsCondition_22) (hClosureMembership : ZeroOfThetaRelationsIsThetaVector) (hMulDistinct_2 : MatrixMvPolynomialCondition_34)
     (hconstInProof_3 : IsPrimitiveRootExpCondition) (sumElimInProof_5 : NumberFieldCondition_17) (hTB : CoprimeModLtCondition)
     (hTS : ExpModLtCondition) (hconstInProof_2 : MatrixMvPolynomialCondition_21)
-    (hPointSubmoduleBound : MatrixMvPolynomialCondition_22) : MatrixSiegelCondition_124 := by
+    (hPointSubmoduleBound : MatrixMvPolynomialCondition_22) : ExistsThetaUniformization := by
   intro g
   obtain ⟨M₂, hM₂, h₂⟩ := evalEvalInProof_14 g
   obtain ⟨M₃, hComputable, h₃⟩ := hIn g
@@ -52,8 +52,8 @@ theorem dvdDvd_6
     iSupConstZero τ hτ L i y hy F ρ hρ s τ' σ _ hτ' hε hkerImpl⟩
 
 theorem dimPositivi (hLF : IntermediateFieldAlgebraicClosure_3) (eReal_10 : IntermediateFieldAlgebraicClosure_4)
-    (hMem_2 : IntermediateFieldAlgebraicClosure_5) (hMem : MatrixSiegelCondition_38)
-    (eReal_12 : MatrixSiegelCondition_137) (isWeightedHomogeneous_33 : MatrixSiegelCondition_71) (primeCondition_23 : MatrixSiegelCondition_154)
+    (hMem_2 : IntermediateFieldAlgebraicClosure_5) (hMem : ExistsRegularThetaModelRealHeight)
+    (eReal_12 : ThetaModelHeightUnique) (isWeightedHomogeneous_33 : ThetaModelFormsProportional) (primeCondition_23 : ThetaModelRegularOfFormSmul)
     (wittVector_117 : NumberFieldIsGaloisCondition_34)
     (hFLeM_2 : FiniteDimensionalIsCompositum) (hBC : NumberFieldIsCompositumCondition_5)
     (iSupConstZero_3 : AbelianVarietyFunctionFieldCondition) : IntermediateFieldAlgebraicClosure_7 := by
@@ -88,7 +88,7 @@ theorem dimPositivi (hLF : IntermediateFieldAlgebraicClosure_3) (eReal_10 : Inte
   rw [← hh, hu, hr, ← EReal.coe_mul, mul_div_cancel₀ r hn.ne']
 
 theorem hmDim (hLF : IntermediateFieldAlgebraicClosure_3) (eReal_10 : IntermediateFieldAlgebraicClosure_4)
-    (hMem_2 : IntermediateFieldAlgebraicClosure_5) (eReal_12 : MatrixSiegelCondition_137)
+    (hMem_2 : IntermediateFieldAlgebraicClosure_5) (eReal_12 : ThetaModelHeightUnique)
     (eReal_34 : NumberFieldIsCompositumCondition) (hBC : NumberFieldIsCompositumCondition_5)
     (iSupConstZero_3 : AbelianVarietyFunctionFieldCondition) : IntermediateFieldAlgebraicClosure_6 := by
   intro K _ A hA S hS m m' hm hm'

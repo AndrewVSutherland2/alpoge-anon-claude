@@ -203,7 +203,7 @@ theorem hkDen : ArithmeticVariantsCondition_17 := by
     simpa using depMembership_4 (p := p) (K := ResidueGeometry.PrimeFieldClosure p) m (1 : α ⊕ β → ℝ) (.inl u) (by norm_num)
   have hU0Impl : ∀ f, U 0 f = mvPolynomialBound_3 (.inr (.inl 1)) := fun _ => pow_one _
   have extInProof : ∀ f, U 1 f = mvPolynomialBound_3 (.inl (.inl u)) ^ a := fun _ => rfl
-  have hU2Impl : ∀ f, U 2 f = mvPolynomialBound_3 (.inr (.inl 2)) ^ G := fun _ => rfl
+  have argumentInProof_197 : ∀ f, U 2 f = mvPolynomialBound_3 (.inr (.inl 2)) ^ G := fun _ => rfl
   have hXMemBound : ∀ Q ∈ 𝒳, P Q ∈ Z 2 := by
     intro Q hQ
     obtain ⟨B, hB, hMon_4⟩ := hloc Q hQ
@@ -272,7 +272,7 @@ theorem hkDen : ArithmeticVariantsCondition_17 := by
         Submodule.smul_mem _ _ (depBound_5 (hsmImpl b j) (hArithmeticCarrier _))) (a' + G)))
       push_cast
       nlinarith
-    rw [hU2Impl f, show IsIntegralIsIntegralAlgebraMap ^ E * (∑ j, α' j • mvPolynomialBound_3 (.inr (.inr (.inr (b, j, true))))) ^ (a' + G) =
+    rw [argumentInProof_197 f, show IsIntegralIsIntegralAlgebraMap ^ E * (∑ j, α' j • mvPolynomialBound_3 (.inr (.inr (.inr (b, j, true))))) ^ (a' + G) =
       ((∑ j, α' j • mvPolynomialBound_3 (.inr (.inr (.inr (b, j, true))))) ^ (a' + G) - (mvPolynomialBound_3 (.inr (.inr (.inl b))) * CoeffWeightedHomogeneousComponent +
         mvPolynomialBound_3 (.inr (.inl 2)) * ∑ j, α' j • mvPolynomialBound_3 (.inr (.inr (.inr (b, j, false))))) ^ (a' + G)) * IsIntegralIsIntegralAlgebraMap ^ E +
       IsIntegralIsIntegralAlgebraMap ^ E * (mvPolynomialBound_3 (.inr (.inr (.inl b))) * CoeffWeightedHomogeneousComponent +

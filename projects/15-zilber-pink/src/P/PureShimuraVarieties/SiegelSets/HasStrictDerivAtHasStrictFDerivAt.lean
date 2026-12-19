@@ -220,7 +220,7 @@ open Polynomial (aeval)
 variable {D : Dt} {R b : ℕ}
 theorem ValuationMatrixCondition.sNeMass {n H B : ℕ} {β : FlipCondition n ℚ} : ValuationMatrixCondition H β → H ≤ B → subalgebraInProof_3 B β
   | ⟨_, _, d0, a, b⟩, l => fun i j => AckLeAckLtAckRightTheory.subringMono (R := H) (pNeNatDegree_3 d0 a (b i j).1 (b i j).2) l
-theorem coneImpl (D : Dt) : ∀ᶠ u : ℝ in atTop, ‖D.y₀‖ ≤ u ∧ ∀ v : MatrixMvPolynomialCondition D.n ℝ, ‖v - u • D.y₀‖ ≤ 1 → ∃ x ∈ D.X, ad D.L ℝ x *ᵥ v = 0 := by
+theorem eventually_exists_ad_mulVec_eq_zero (D : Dt) : ∀ᶠ u : ℝ in atTop, ‖D.y₀‖ ≤ u ∧ ∀ v : MatrixMvPolynomialCondition D.n ℝ, ‖v - u • D.y₀‖ ≤ 1 → ∃ x ∈ D.X, ad D.L ℝ x *ᵥ v = 0 := by
   obtain ⟨c, -, h⟩ := SupportMonomialDegCondition.evalGt D.n
   have k : Continuous fun v => c * InvariantKernel.derivLogDeriv D D.y₀ v := by unfold InvariantKernel.derivLogDeriv InvariantKernel.instValuationSubringMax; fun_prop
   obtain ⟨ε, ε0, e⟩ := Metric.eventually_nhds_iff.1 ((k.tendsto D.y₀).eventually (gt_mem_nhds (a := 1) (by simp [InvariantKernel.derivLogDeriv, InvariantKernel.instValuationSubringMax])))
@@ -275,10 +275,10 @@ theorem addNotMemInsert {u : ℕ} (u0 : 0 < u) (h : mvPolynomialInProof_2 R G q 
     rw [Pi.sub_apply, cr, div_sub' submoduleMatrix.ne', norm_div, Real.norm_of_nonneg submoduleMatrix.le, div_div, ← Nat.cast_mul, mul_comm Q, mul_comm _ (z l)]
     exact div_le_div_of_nonneg_right (abs_le.2 ⟨by linarith [Int.lt_floor_add_one (z l * (u * Q : ℕ))],
       by linarith [Int.floor_le (z l * (u * Q : ℕ))]⟩) submoduleMatrix.le)
-  obtain ⟨v, w, finsuppStrictBound, p, t⟩ := t _ (o.trans ((div_le_one (Nat.cast_pos.2 LatticeSubmoduleCondition)).2 (Nat.one_le_cast.2 LatticeSubmoduleCondition)))
+  obtain ⟨v, w, argumentInProof_399, p, t⟩ := t _ (o.trans ((div_le_one (Nat.cast_pos.2 LatticeSubmoduleCondition)).2 (Nat.one_le_cast.2 LatticeSubmoduleCondition)))
   have k : ∀ k : Fin (D.n + 1 + 1), ∃ β, D.subsemiringDep D β ∧ ValuationMatrixCondition (((D.n + 1) * ((R + 1) * (R * (u * Q) ^ R))) ^ k.1) β ∧ H.valuationStrictBound D β x = w k := fun k => by
     induction k using Fin.induction with
-    | zero => exact ⟨1, Z.subringInProof.subsemiringDep_6, ValuationMatrixCondition.ackMembership, (Z.subringInProof.nIdentity_2 x).trans finsuppStrictBound.symm⟩
+    | zero => exact ⟨1, Z.subringInProof.subsemiringDep_6, ValuationMatrixCondition.ackMembership, (Z.subringInProof.nIdentity_2 x).trans argumentInProof_399.symm⟩
     | succ k ih =>
       obtain ⟨β, i, j, e⟩ := ih
       have n0 : aeval (r k) (q k) ≠ 0 := fun e => (t k).1 (by rw [← aevalIdentity_211, e, Rat.cast_zero])

@@ -4,7 +4,7 @@ public import P.BombieriLangHeights.ExplicitHeights.Regular
 @[expose] public section
 
 noncomputable section
-namespace Arithmetic.ExplicitHeights.LiftLangCondition
+namespace Arithmetic.ExplicitHeights.LiftFormValueInequality
 open AbcStatement NumberField Height MvPolynomial Module Arithmetic.V Arithmetic.V.EffectiveForm
 
 theorem boundedDegree {σ : Type} {g g' : ℕ} {p : MvPolynomial σ ℤ} (h : g ≤ g') (hp : Bounded g p) :
@@ -33,20 +33,20 @@ theorem boundedDegree_9 {g g' : ℕ} {P : Pair} {T : Fin P.n → Fin (P.M + 1)} 
 section Bounds
 variable {G : ℕ → ℕ}
 
-theorem addBound_4 (hG : ValuationCondition G) (b : ℕ) : b + 2 ≤ G b :=
+theorem addBound_4 (hG : IsGrowthFunction G) (b : ℕ) : b + 2 ≤ G b :=
   (Nat.le_self_pow (by omega) _).trans (hG.2 b)
 
-theorem powBoundInProof_6 (hG : ValuationCondition G) {i j : ℕ} (hij : i ≤ j) (b : ℕ) : G^[i] b ≤ G^[j] b := by
+theorem powBoundInProof_6 (hG : IsGrowthFunction G) {i j : ℕ} (hij : i ≤ j) (b : ℕ) : G^[i] b ≤ G^[j] b := by
   obtain ⟨c, rfl⟩ := Nat.exists_eq_add_of_le hij
   rw [Nat.add_comm, Function.iterate_add_apply]
   exact Function.id_le_iterate_of_id_le
     (fun x => (Nat.le_add_right x 2).trans (addBound_4 hG x)) c _
 
-theorem powBoundInProof_4 (hG : ValuationCondition G) {x i b : ℕ} (hx : x ≤ G^[i] b) : G x ≤ G^[i + 1] b := by
+theorem powBoundInProof_4 (hG : IsGrowthFunction G) {x i b : ℕ} (hx : x ≤ G^[i] b) : G x ≤ G^[i + 1] b := by
   rw [Function.iterate_succ_apply']
   exact hG.1 hx
 
-theorem addLeMax_3 (hG : ValuationCondition G) {x y i b : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[i] b) :
+theorem addLeMax_3 (hG : IsGrowthFunction G) {x y i b : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[i] b) :
     x + y ≤ G^[i + 1] b ∧ x * y ≤ G^[i + 1] b := by
   rw [Function.iterate_succ_apply']
   set c := G^[i] b
@@ -107,4 +107,4 @@ theorem logNonneg (F : Type) [Field F] [NumberField F] :
   rw [← Int.cast_abs]
   exact_mod_cast Int.one_le_abs (discr_ne_zero F)
 
-end Arithmetic.ExplicitHeights.LiftLangCondition
+end Arithmetic.ExplicitHeights.LiftFormValueInequality

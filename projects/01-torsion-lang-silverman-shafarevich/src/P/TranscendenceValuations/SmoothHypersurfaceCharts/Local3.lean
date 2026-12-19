@@ -31,10 +31,10 @@ def asIdealEqP (A : AbsoluteValueIsNonarchimedeanNatData E L) (g : A.P → Matri
 def MatrixLinearIndependentCondition_2 (A : AbsoluteValueIsNonarchimedeanNatData E L) (g : A.P → Matrix ι ι L) (T : Set ι) (a : ℝ) : Prop := ∀ (s : ℕ) (S : Matrix ι (Fin s) E),
   LinearIndependent E Sᵀ → (∀ i ∉ T, S i = 0) → asIdealEqP A g S ≤ a * s
 
-def arithmeticActionImpl (g : Matrix ι ι R) (x : (Fin m → ι) → R) (I : Fin m → ι) : R := ∑ J, (∏ s, g (I s) (J s)) * x J
+def tensorPowerMulVec (g : Matrix ι ι R) (x : (Fin m → ι) → R) (I : Fin m → ι) : R := ∑ J, (∏ s, g (I s) (J s)) * x J
 
 def aevalLeTotalDegree_2 (A : AbsoluteValueIsNonarchimedeanNatData E L) (g : A.P → Matrix ι ι L) (x : (Fin m → ι) → E) : ℝ :=
-  -∑ᶠ p, Real.log (⨆ I, A.v p (arithmeticActionImpl (g p) (A.e p ∘ x) I))
+  -∑ᶠ p, Real.log (⨆ I, A.v p (tensorPowerMulVec (g p) (A.e p ∘ x) I))
 
 def FamElimInrDepNilData (κ : ι → Λ) (g : Matrix ι ι R) : Prop := ∀ i j, κ i ≠ κ j → g i j = 0
 
@@ -57,19 +57,19 @@ def CharZeroIsAlgClosedCondition_104 (Q : ∀ (E L ι : Type) [Field E] [Field L
 def LocalImpl : Prop := ∀ (L ι σ Λ : Type) [Field L] [Fintype ι] [DecidableEq ι] [Fintype σ] [DecidableEq σ]
   (v : AbsoluteValue L ℝ), IsNonarchimedean v → (∀ (k : Matrix ι ι L) (S : Matrix ι σ L) (h : Matrix σ σ L),
     (SubgroupZModFinrankIdentityCondition v k → idealEqLog v (k * S) = idealEqLog v S ∧ SubgroupZModFinrankIdentityCondition v k⁻¹ ∧ ∀ (m : ℕ) (x : (Fin m → ι) → L),
-      ⨆ I, v (arithmeticActionImpl k x I) = ⨆ I, v (x I)) ∧ idealEqLog v (S * h) = idealEqLog v S * v h.det ∧ (LinearIndependent L Sᵀ → 0 < idealEqLog v S) ∧
+      ⨆ I, v (tensorPowerMulVec k x I) = ⨆ I, v (x I)) ∧ idealEqLog v (S * h) = idealEqLog v S * v h.det ∧ (LinearIndependent L Sᵀ → 0 < idealEqLog v S) ∧
       ∀ f : σ → ι, (∀ i ∉ Set.range f, S i = 0) → idealEqLog v S = v (S.submatrix f id).det) ∧
   ∀ (F : Subfield L) (κ : ι → Λ) (n : ι → ℕ) (g : Matrix ι ι L), FamElimInrDepNilData κ g → (∀ i j, g i j ∈ F) → ∃ k b, g = k * b ∧ SubgroupZModFinrankIdentityCondition v k ∧
     FamElimInrDepNilData κ k ∧ FamElimInrDepNilData κ b ∧ ∀ i j, k i j ∈ F ∧ b i j ∈ F ∧ (n i < n j → b i j = 0)
 
 def MatrixArithmeticActionCondition : Prop := ∀ (R ι : Type) [CommRing R] [Fintype ι] [DecidableEq ι] (m d : ℕ) (n : ι → ℕ) (g h : Matrix ι ι R)
-  (x : (Fin m → ι) → R), arithmeticActionImpl (g * h) x = arithmeticActionImpl g (arithmeticActionImpl h x) ∧ arithmeticActionImpl 1 x = x ∧
-    (∀ c : ι → R, aevalIdentity_3 n (diagonal c) = ∏ i, c i ^ n i ∧ ∀ I, arithmeticActionImpl (diagonal c) x I = (∏ i, c i ^ wt I i) * x I) ∧
+  (x : (Fin m → ι) → R), tensorPowerMulVec (g * h) x = tensorPowerMulVec g (tensorPowerMulVec h x) ∧ tensorPowerMulVec 1 x = x ∧
+    (∀ c : ι → R, aevalIdentity_3 n (diagonal c) = ∏ i, c i ^ n i ∧ ∀ I, tensorPowerMulVec (diagonal c) x I = (∏ i, c i ^ wt I i) * x I) ∧
     (FamElimInrDepNilData n h → aevalIdentity_3 n (g * h) = aevalIdentity_3 n g * aevalIdentity_3 n h ∧ aevalIdentity_3 n hᵀ = aevalIdentity_3 n h ∧ (IsUnit h.det → IsUnit (aevalIdentity_3 n h))) ∧
-    (∀ (R' : Type) [CommRing R'] (φ : R →+* R'), φ ∘ arithmeticActionImpl g x = arithmeticActionImpl (g.map φ) (φ ∘ x) ∧ φ (aevalIdentity_3 n g) = aevalIdentity_3 n (g.map φ)) ∧
+    (∀ (R' : Type) [CommRing R'] (φ : R →+* R'), φ ∘ tensorPowerMulVec g x = tensorPowerMulVec (g.map φ) (φ ∘ x) ∧ φ (aevalIdentity_3 n g) = aevalIdentity_3 n (g.map φ)) ∧
     ((∀ i j, n i < n j → g i j = 0) → (∀ i j, h i j = if n i = n j then g i j else 0) → aevalIdentity_3 n g = aevalIdentity_3 n h ∧
-      ((∀ I, x I ≠ 0 → ∑ i, n i ^ 2 ≤ d * ∑ s, n (I s)) → 0 < d → lead d n (arithmeticActionImpl g x) = arithmeticActionImpl h (lead d n x) ∧
-        ∀ I, arithmeticActionImpl g x I ≠ 0 → ∑ i, n i ^ 2 ≤ d * ∑ s, n (I s)))
+      ((∀ I, x I ≠ 0 → ∑ i, n i ^ 2 ≤ d * ∑ s, n (I s)) → 0 < d → lead d n (tensorPowerMulVec g x) = tensorPowerMulVec h (lead d n x) ∧
+        ∀ I, tensorPowerMulVec g x I ≠ 0 → ∑ i, n i ^ 2 ≤ d * ∑ s, n (I s)))
 
 def SubmoduleBddAboveCondition : Prop := CharZeroIsAlgClosedCondition_104 fun E _ ι _ _ _ _ A g => ∃ δ : Submodule E (ι → E) → ℝ, BddAbove (Set.range δ) ∧
   (∀ U W, δ U + δ W ≤ δ (U ⊓ W) + δ (U ⊔ W)) ∧ ∀ (σ : Type) [Fintype σ] [DecidableEq σ] (S : Matrix ι σ E),
@@ -91,13 +91,13 @@ def ProjectiveVarietiesCondition_28 : Prop := ∀ (ι σ : Type) [Fintype ι] [F
 
 def IsAlgClosedMatrixCondition_3 : Prop := ∀ (Ω ι Λ : Type) [Field Ω] [IsAlgClosed Ω] [Fintype ι] [DecidableEq ι] (m : ℕ) (κ : ι → Λ)
   (x : (Fin m → ι) → Ω), x ≠ 0 → ∃ (h : Matrix ι ι Ω) (d : ℕ) (n : ι → ℕ), FamElimInrDepNilData κ h ∧ h.det ≠ 0 ∧ 0 < d ∧
-    (∀ I, arithmeticActionImpl h x I ≠ 0 → ∑ i, n i ^ 2 ≤ d * ∑ s, n (I s)) ∧ ∀ (k : Type) [Field k] (φ : Ω →+* k) (l : Matrix ι ι k),
-      FamElimInrDepNilData κ l → FamElimInrDepNilData n l → l.det ≠ 0 → ProjectiveVarietiesCondition_50 d n (arithmeticActionImpl l (φ ∘ lead d n (arithmeticActionImpl h x)))
+    (∀ I, tensorPowerMulVec h x I ≠ 0 → ∑ i, n i ^ 2 ≤ d * ∑ s, n (I s)) ∧ ∀ (k : Type) [Field k] (φ : Ω →+* k) (l : Matrix ι ι k),
+      FamElimInrDepNilData κ l → FamElimInrDepNilData n l → l.det ≠ 0 → ProjectiveVarietiesCondition_50 d n (tensorPowerMulVec l (φ ∘ lead d n (tensorPowerMulVec h x)))
 
 def CharZeroMatrixCondition_7 (Q : ∀ (Ω ι Λ : Type) [Field Ω] [CharZero Ω] [Fintype ι] [DecidableEq ι] (m _d : ℕ) (_ : ι → ℕ) (_ : ι → Λ)
     (_ : (Fin m → ι) → Ω), Prop) : Prop := ∀ (Ω ι Λ : Type) [Field Ω] [CharZero Ω] [Fintype ι] [DecidableEq ι] (m d : ℕ)
   (n : ι → ℕ) (κ : ι → Λ) (x : (Fin m → ι) → Ω), (∀ i j, κ i = κ j → n i = n j) →
-    (∀ (k : Type) [Field k] (φ : Ω →+* k) (l : Matrix ι ι k), FamElimInrDepNilData κ l → l.det ≠ 0 → ProjectiveVarietiesCondition_50 d n (arithmeticActionImpl l (φ ∘ x))) →
+    (∀ (k : Type) [Field k] (φ : Ω →+* k) (l : Matrix ι ι k), FamElimInrDepNilData κ l → l.det ≠ 0 → ProjectiveVarietiesCondition_50 d n (tensorPowerMulVec l (φ ∘ x))) →
       Q Ω ι Λ m d n κ x
 
 def ValuationSubringMatrixCondition : Prop := ∀ (K ι Λ : Type) [Field K] [Fintype ι] [DecidableEq ι] (O : ValuationSubring K) (κ : ι → Λ)
@@ -106,7 +106,7 @@ def ValuationSubringMatrixCondition : Prop := ∀ (K ι Λ : Type) [Field K] [Fi
 
 def ValuationSubringMatrixCondition_5 : Prop := CharZeroMatrixCondition_7 fun Ω ι _ _ _ _ _ _ d n κ x => ∀ (K : Type) [Field K] (φ : Ω →+* K)
   (O : ValuationSubring K) (l : Matrix ι ι K), (∀ c, φ c ∈ O) → FamElimInrDepNilData κ l → l.det ≠ 0 →
-    ∃ I, O.valuation (aevalIdentity_3 n l) ≤ O.valuation (arithmeticActionImpl l (φ ∘ x) I) ^ d
+    ∃ I, O.valuation (aevalIdentity_3 n l) ≤ O.valuation (tensorPowerMulVec l (φ ∘ x) I) ^ d
 
 def evalEqZero {R σ : Type} [CommRing R] (P Q : MvPolynomial σ R) : R :=
   ∑ α ∈ P.support, (α.prod fun _ k => (k.factorial : R)) * P.coeff α * Q.coeff α
@@ -117,13 +117,13 @@ def MatrixMvPolynomialCondition_20 : Prop := (∀ (R σ : Type) [CommRing R] [Fi
 
 def AddSubmonoidEuclideanSpaceCondition : Prop := CharZeroMatrixCondition_7 fun _ ι _ _ _ _ _ m d n κ x => ∃ (i : ℕ) (f : MvPolynomial (Fin m → ι) ℚ), 0 < i ∧
   f.IsHomogeneous (i * d) ∧ aeval x f ≠ 0 ∧ ∀ (k : Type) [Field k] [CharZero k] (l : Matrix ι ι k) (y : (Fin m → ι) → k),
-    FamElimInrDepNilData κ l → l.det ≠ 0 → aeval (arithmeticActionImpl l y) f = aevalIdentity_3 n l ^ i * aeval y f
+    FamElimInrDepNilData κ l → l.det ≠ 0 → aeval (tensorPowerMulVec l y) f = aevalIdentity_3 n l ^ i * aeval y f
 
 def MvPolynomialCharZeroCondition_4 : Prop := CharZeroIsAlgClosedCondition_104 fun E _ ι _ _ _ _ A g => ∀ (Λ : Type) (κ : ι → Λ) (a : Λ → ℝ) (m d i : ℕ) (n : ι → ℕ)
   (x : (Fin m → ι) → E) (f : MvPolynomial (Fin m → ι) ℚ) [CharZero E], (∀ p, FamElimInrDepNilData κ (g p)) →
   (∀ l, MatrixLinearIndependentCondition_2 A g {j | κ j = l} (a l)) → 0 < d → 0 < i → (∀ I, x I ≠ 0 → ∑ j, n j ^ 2 ≤ d * ∑ s, n (I s)) →
   f.IsHomogeneous (i * d) → aeval (lead d n x) f ≠ 0 → (∀ (k : Type) [Field k] [CharZero k] (l : Matrix ι ι k) y, FamElimInrDepNilData κ l →
-    FamElimInrDepNilData n l → l.det ≠ 0 → aeval (arithmeticActionImpl l y) f = aevalIdentity_3 n l ^ i * aeval y f) → d * aevalLeTotalDegree_2 A g x ≤ ∑ j, n j * a (κ j)
+    FamElimInrDepNilData n l → l.det ≠ 0 → aeval (tensorPowerMulVec l y) f = aevalIdentity_3 n l ^ i * aeval y f) → d * aevalLeTotalDegree_2 A g x ≤ ∑ j, n j * a (κ j)
 
 def ProjectiveVarietiesCondition_11 : Prop := CharZeroIsAlgClosedCondition_104 fun E _ ι _ _ _ _ A g => ∀ (Λ : Type) (κ : ι → Λ) (a : Λ → ℝ) (m : ℕ) (l : Fin m → Λ)
   (x : (Fin m → ι) → E), (∀ p, FamElimInrDepNilData κ (g p)) → (∀ l, MatrixLinearIndependentCondition_2 A g {j | κ j = l} (a l)) → x ≠ 0 →

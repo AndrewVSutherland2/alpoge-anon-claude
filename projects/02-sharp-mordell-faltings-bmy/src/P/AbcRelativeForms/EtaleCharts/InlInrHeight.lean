@@ -1,5 +1,5 @@
 module
-public import P.AbcRelativeForms.EtaleCharts.AbcStatementTowerCondition
+public import P.AbcRelativeForms.EtaleCharts.SharpInequalityOfSteps
 public import P.AbcRelativeForms.MinimalPolynomialModels.BasisFinBasisOfFinrankEq
 public import P.AbcRelativeForms.MinimalPolynomialModels.MulHeight
 

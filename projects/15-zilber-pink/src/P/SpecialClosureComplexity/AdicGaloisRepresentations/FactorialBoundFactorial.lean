@@ -6,8 +6,8 @@ noncomputable section
 namespace PureShimura.GaloisRepresentations.B
 open Matrix NumberField Module L AdicIndexBounds.NormNatCastEqOneIffPadicTheory
 open SubgroupZModCondition (MatrixSubmoduleArithmeticAction isAlgebraicIff MvPolynomialIsHomogeneousCondition_2 subringInProof)
-open E (snocLast PushLamCondition canonicalHeights_3 EqvSymCondition)
-open SpecialClosureComplexity hiding valuationSubringInProof GeneralPositionImpl InjInjectivePadicValNatData
+open E (snocLast PushLamCondition canonicalHeights_3 ChebotarevBound)
+open SpecialClosureComplexity hiding valuationSubringInProof BoundedStabilizers InjInjectivePadicValNatData
 open AdicIndexBounds (Val matrixInProof_25 valuationSubringInProof subIffIdeal)
 open InvariantKernel (matrixInProof_8)
 open Filter Topology
@@ -41,7 +41,7 @@ theorem minpolySeparable_5 {W A x x' : FlipCondition n ℂ} {P : Polynomial ℂ}
   refine (PerfectField.separable_iff_squarefree.2 (minpoly.algEquiv_eq toLinAlgEquiv' x' ▸ this.minpoly_squarefree)).of_dvd
     (minpoly.dvd _ _ (u.mul_left_eq_zero.1 ?_))
   rw [← (semiconjByPolynomial h _).eq, minpoly.aeval, mul_zero]
-theorem spectrumBound {J} (hJImpl : J ∈ pts L) {g ε : FlipCondition n ℂ} {a : MatrixMvPolynomialCondition n ℂ} (m : g ∈ Algebra.adjoin ℂ {ad L ℂ a}) (h : MvPolynomialIsHomogeneousCondition L g) (u : IsUnit g)
+theorem spectrumBound {J} (hJImpl : J ∈ periodPoints L) {g ε : FlipCondition n ℂ} {a : MatrixMvPolynomialCondition n ℂ} (m : g ∈ Algebra.adjoin ℂ {ad L ℂ a}) (h : MvPolynomialIsHomogeneousCondition L g) (u : IsUnit g)
     (e : ε * ε = ε) (c : Commute ε (ad L ℂ a)) : mvPolynomialXCharpoly (ε * g + (1 - ε)) ≤ mvPolynomialXCharpoly (ε * ad L ℂ a) := by
   obtain _ | n := n
   · exact (spectrumLeN _).trans (Nat.zero_le _)
@@ -173,7 +173,7 @@ theorem addLeM_2 (valuationBound : NormedFieldCharZeroCondition) (log : EncArrCo
 end
 variable {S : EvenAevalIdentityValuationData}
 theorem factorialBoundFactorial_2 (dimInProof_2 : F.LieValuationPrimesCondition) (valuationBound : NormedFieldCharZeroCondition) (oneLtValuation : NumberFieldMvPolynomialCondition_2) (log : EncArrCondition) (fullCondition_66 : CenLieCondition) (submoduleBound_3 : MatrixPrimeCondition) (powMemIdeal : MatrixIsIntegralCondition) (commuteRefl : ValuationConditionLieCondition) (idealMvPolynomial : ValuationPrimesAevalIdentity_2)
-    (extInProof_123 : Ext S → SubmoduleSubalgebraCondition_5 S) : ExtArtinLSeriesCondition_2 S := fun x rk D U₀ s => by
+    (extInProof_123 : Ext S → SubmoduleSubalgebraCondition_5 S) : FrobeniusIntegralityStep S := fun x rk D U₀ s => by
   obtain ⟨r₀, _, r2, factorialBound⟩ := x.prodEqZero.1 D U₀ s
   obtain ⟨c, c', ζ, c0, az, prodEqZero⟩ := x.prodEqZero.2.1 D (topInProof_11 s) r₀ r2
   obtain ⟨c₁, valuationLtOne⟩ := x.ar.2.2.2.1 D
@@ -197,14 +197,14 @@ theorem factorialBoundFactorial_2 (dimInProof_2 : F.LieValuationPrimesCondition)
       cenIff.trans (prodEqZero.tor.2.1 b).symm) ⟨(isUnit_iff_isUnit_det _).2 d3.2.1.isUnit, d1.1⟩ d2 ω h).symm).eq.symm) n2Impl powBoundInProof_3 addLePow
   have t := submoduleBound_3 D _ k y R _ p w r₀ γ c E f z ω 𝔱 δ₀ δ (by omega) mk prodEqZero
   obtain ⟨W', -, submoduleInProof_20, hValuationEqMax, mvPolynomialEval, -⟩ := t 3 (by omega)
-  refine ⟨d, (dl.trans ?_).trans (Nat.pow_le_pow_right (by omega) (Nat.le_add_left _ _)), d0, fun l _ v a o logLeNatAbs => ?_⟩
+  refine ⟨d, (dl.trans ?_).trans (Nat.pow_le_pow_right (by omega) (Nat.le_add_left _ _)), d0, fun l _ v a o argumentInProof_481 => ?_⟩
   · have p2 : (2 : ℝ) ≤ p := by exact_mod_cast (by omega : 2 ≤ p)
     exact_mod_cast powMulPowLePowLeft (addLePow_6 p2 (addLePow_6 p2 (show (N : ℝ) ≤ p ^ c' by exact_mod_cast n1) (show (N' : ℝ) ≤ p ^ c' by exact_mod_cast toNNRealSubmodule))
       (p2.trans_eq (pow_one _).symm)) c₂
   obtain ⟨W, -, w1Impl, w2Impl, submoduleExpSym, -⟩ := t l o
   have u := w1Impl.1.1.map v.κ.mapMatrix
   obtain ⟨A, a1, a2⟩ : ∃ A ∈ Algebra.adjoin ℂ {matrixInProof_8 θ}, SemiconjBy (W.map v.κ) A (ad D.L ℂ (v.κ ∘ a)) := by
-    obtain ⟨a, q, -, hSupportMonomialIdentity_2, rfl⟩ := qNeSubmodule log logLeNatAbs (mul_pos c0 pairIdentity)
+    obtain ⟨a, q, -, hSupportMonomialIdentity_2, rfl⟩ := qNeSubmodule log argumentInProof_481 (mul_pos c0 pairIdentity)
     rw [← algebraMapIdentity_2, matrixMapSmulEq]
     refine semiconjByMembership ?_ _ (kMembership v.κ (Subalgebra.smul_mem _ ((log _ _ l _ ⟨_, D.mem⟩ (isNonarchimedeanFactorial R l _)).2 a hSupportMonomialIdentity_2).1 q))
     rintro _ rfl
@@ -213,9 +213,9 @@ theorem factorialBoundFactorial_2 (dimInProof_2 : F.LieValuationPrimesCondition)
     exact SemiconjBy.map submoduleExpSym v.κ.mapMatrix
   refine ⟨fun π m e => ?_, fun U ex => idealMvPolynomial D U y _ (commuteRefl D U y ex.1).1 (integralBoundIff_4.2 (Submodule.span_mono (Set.image_mono (subDepLeAevalIdentity dimInProof_2 ex.1 ex.2.1))
     (integralBoundIff_4.1 (normalizerIffMul.2 (vMembership_7 (mvPolynomialIffMatrix (polynomialEqMatrix R mk) (x.prodEqZero.2.2.2.2.1 D σ y γ _ mk (subDep_2 hi.1)) v.κ) (algebraMapIdentity_2 v.κ a ▸ kMembership v.κ
-      ((log _ _ l _ ⟨_, D.mem⟩ (isNonarchimedeanFactorial R l σ)).2 a logLeNatAbs).1)))))) (minpolySeparable_5 (sep.map (f := Rat.castHom ℂ)) ((aevalIdentity_47 (Rat.castHom ℂ) θ _).symm.trans
+      ((log _ _ l _ ⟨_, D.mem⟩ (isNonarchimedeanFactorial R l σ)).2 a argumentInProof_481).1)))))) (minpolySeparable_5 (sep.map (f := Rat.castHom ℂ)) ((aevalIdentity_47 (Rat.castHom ℂ) θ _).symm.trans
         (by rw [minpoly.aeval]; simp)) a1 u a2) fun ε e b q => (addLeM_2 valuationBound log fullCondition_66 v e (fun τ => extInProof_123 x D U₀ s y hy k η R i σ hi hh top l v ε τ e)
-          (rk D y k U hi ex l) logLeNatAbs b q).trans ?_⟩
+          (rk D y k U hi ex l) argumentInProof_481 b q).trans ?_⟩
   · obtain ⟨π', m', e'⟩ := semiconjByMembership (W := W.map v.κ) (𝒜 := vanishingIdealIff D (matrixInProof_8 θ)) (by
       rintro _ (rfl | ⟨ω, h, rfl⟩)
       exacts [⟨A, Algebra.adjoin_mono (by simp) a1, a2⟩, ⟨_, Algebra.subset_adjoin (.inr ⟨ω, h, rfl⟩), (commuteMatrix_3 v.κ w2Impl ω h).symm⟩]) π m
@@ -229,7 +229,7 @@ theorem factorialBoundFactorial_2 (dimInProof_2 : F.LieValuationPrimesCondition)
   have o' := mul_pos (mul_pos c0 pairIdentity) o
   rw [← pow_mul] at h
   rw [← powIdentity_72 i oneLtValuation log (show σ ∈ K R (3 ^ 2) from top.1) e o', powEqMatrix_2 i fullCondition_66 submoduleInProof_20 hValuationEqMax mvPolynomialEval e, ← powEqMatrix_2 v.κ fullCondition_66 w1Impl w2Impl submoduleExpSym e]
-  obtain ⟨a', q, q0, hSupportMonomialIdentity_2, e'⟩ := qNeSubmodule log logLeNatAbs o'
+  obtain ⟨a', q, q0, hSupportMonomialIdentity_2, e'⟩ := qNeSubmodule log argumentInProof_481 o'
   refine spectrumBound D.mem (algebraMapIdentity_2 v.κ a ▸ kMembership v.κ (Algebra.adjoin_le ?_ (adjoinMembership_8 log h hSupportMonomialIdentity_2))) (mapMatrixInProof _ (isNonarchimedeanFactorial R l _).1.2)
     ((isNonarchimedeanFactorial R l _).1.1.map v.κ.mapMatrix) e.1 (e.2.1 _)
   rintro _ rfl

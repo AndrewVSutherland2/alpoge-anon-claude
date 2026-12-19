@@ -141,11 +141,11 @@ theorem RedAlgebraMapMapAlgebraMapOnFunData.fieldRangeMembership (withTopInProof
     refine mul_left_cancel₀ ?_ h3
     exact Nat.cast_ne_zero.2
       (pow_ne_zero _ (mul_ne_zero (by norm_num) (Fact.out : p.Prime).ne_zero))
-  obtain ⟨γ', hSubMemIdeal_2, hSiegelIdentity⟩ := zModIdentity_51 fieldRangeInProof_4 iSupConstZero hJImpl fieldRangeInProof_3 hF hp τ g hVDistinct_2
+  obtain ⟨γ', hSubMemIdeal_2, argumentInProof_353⟩ := zModIdentity_51 fieldRangeInProof_4 iSupConstZero hJImpl fieldRangeInProof_3 hF hp τ g hVDistinct_2
   have h4 : f (g • c i) τ = b i τ := by
     calc f (g • c i) τ = f (g • c i) (g • g⁻¹ • τ) := by rw [smul_inv_smul]
       _ = f (c i) (g⁻¹ • τ) := hfi g (c i) _
-      _ = b i (γ' • τ) := by rw [hfc, hSiegelIdentity]
+      _ = b i (γ' • τ) := by rw [hfc, argumentInProof_353]
       _ = b i τ := hL.level γ' i hSubMemIdeal_2 τ
   have he : (⟨b i τ, hEMembership⟩ : K.toSubfield) =
       ⟨Sum.elim f (periodPair_17 p) (g • Sum.inl (c i)) τ, hdescInProof_2 _⟩ :=

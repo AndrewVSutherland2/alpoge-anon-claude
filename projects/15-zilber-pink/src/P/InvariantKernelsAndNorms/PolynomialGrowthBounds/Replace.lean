@@ -14,7 +14,7 @@ variable [PureShimuraBounds.SizeBounds.Sc]
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.FixedLocusForms.hMap_24
-open Matrix SubmoduleSystem ModCastBetaReduceTheory
+open Matrix TraceFormEmbeddings ModCastBetaReduceTheory
 open W (aevalIff_2 matrixInProof_6 subgroupInProof_4 subgroupRingAut DenMatrixCondition IsStarProjectionCondition PrimeMatrixCondition)
 open InvariantKernel (TrdegOverCondition submonoidInProof_4 KInProof isAlgebraicIff SubmoduleMvPolynomialCondition_2 MatrixSubringCondition_14)
 variable {m X Y B : ℕ} {D D₀ : Dt} {ρ : Fin D.n → FlipCondition m ℚ} {ψ a : FlipCondition m ℚ} {z : FlipCondition m ℝ} {t : Fin 2 → FlipCondition D.n ℚ} {e : Fin 2 → FlipCondition m ℚ}
@@ -33,12 +33,12 @@ theorem powBoundInProof_1403 (C : ℕ) : ∃ (u : ℕ → ℕ), PureShimuraBound
 theorem replaceInProof (withLpEqStar : SubsemiringDepCoprimeCondition) (subIsSymm : MatrixSubringCondition_14) (evalIdentity_4 : MatrixPosDefCondition_3) (normLeC : MatrixDepGtCondition_3) (mvPolynomialEqT : MvPolynomialTopCondition_145) (pairPos : MatrixMvPolynomialCondition_17) (mulEqPow_2 : SubalgebraEndCondition_2) (uniformPoints_10 : MatrixSubringCondition_23) (mapMapEvalEq : MvPolynomialTopCondition_25) (mvPolynomialBound_2 : MulLeftRightNsmulMemTheory.CutOutInWeightMatrixCondition_2) :
     AddSubgroupMatrixCondition_7 := by
   intro D₀ y₀ t₀ cr
-  obtain ⟨m₀, ρ₀, matrixInProof_953, a₀, z₀, e₀, existsMvPolynomialIdeal, hValuePos_27, sub⟩ := PureShimuraBounds.SizeBounds.existsRelativeInequalityAt_6 cr
+  obtain ⟨m₀, ρ₀, matrixInProof_953, a₀, z₀, e₀, existsMvPolynomialIdeal, hValuePos_27, sub⟩ := PureShimuraBounds.SizeBounds.existsSizeBoundAt_6 cr
   choose H φ₀ c₀ y' s₀ h1 h2 hAevalEqDFunLike H₁ φ₁ c₁ e₁ h4 h5 h6Impl h7 hCardEqPolynomialIdentity using sub
   replace hValuePos_27 := hValuePos_27.le
   replace hAevalEqDFunLike := fun i => (hAevalEqDFunLike i).le
   replace hCardEqPolynomialIdentity := fun i j => (hCardEqPolynomialIdentity i j).le
-  refine .intro ⟨H, φ₀, c₀, y', s₀, fun i => ⟨h1 i, h2 i, fun j => ⟨_, _, _, h4 i j⟩⟩⟩ (b := PureShimuraBounds.SizeBounds.RelativeInequalityAt.mono (j := 0) ⟨fun R s i =>
+  refine .intro ⟨H, φ₀, c₀, y', s₀, fun i => ⟨h1 i, h2 i, fun j => ⟨_, _, _, h4 i j⟩⟩⟩ (b := PureShimuraBounds.SizeBounds.SizeBoundAt.mono (j := 0) ⟨fun R s i =>
     ⟨hAevalEqDFunLike i R s.2, fun j => ⟨R, le_rfl, _, _, _, h4 i j, (hCardEqPolynomialIdentity i j R s.2).1⟩⟩⟩ (Nat.zero_le _)) fun n => ?_
   have hValuePos_30 : PureShimuraBounds.SizeBounds.Bd ((PureShimuraBounds.SizeBounds.AevalMatrixCondition D₀ y₀ t₀).depGt (PureShimuraBounds.SizeBounds.subringInProof_5 n)) (PureShimuraBounds.SizeBounds.Zd ρ₀ matrixInProof_953 a₀ y₀ z₀ t₀ e₀) 0 := ⟨fun R s => hValuePos_27 R s.1.2⟩
   have gcdInProof_2 : PureShimuraBounds.SizeBounds.Bd ((PureShimuraBounds.SizeBounds.AevalMatrixCondition D₀ y₀ t₀).depGt (PureShimuraBounds.SizeBounds.subringInProof_5 n)) (PureShimuraBounds.SizeBounds.subringInProof_5 m₀) 0 := ⟨fun R s => (hValuePos_27 R s.1.2).2.1⟩
@@ -48,20 +48,20 @@ theorem replaceInProof (withLpEqStar : SubsemiringDepCoprimeCondition) (subIsSym
   choose c3Impl hzInProof_3 mvPolynomialEqT using fun m => (mvPolynomialEqT n m).ex
   choose ofNatCond hImpIdentity uniformPoints_10 using fun m => (uniformPoints_10 m).ex
   choose ofNatCond_2 matrixSubring_41 subIsSymm using fun m => (matrixSubring_18 subIsSymm m).ex
-  choose dvdRflAlg hRelativeInequalityAtIdentity mvPolynomialBound_2 using fun i j => (mvPolynomialBound_2 _ _ _ _ _ _ _ _ _ i _ _ _ _ _ j _ _ _ _ existsMvPolynomialIdeal (h1 i) (h2 i) (h4 i j) (h5 i j) (h6Impl i j) (h7 i j) n).ex
-  replace hRelativeInequalityAtIdentity : ∀ i j, PureShimuraBounds.SizeBounds.Bd ((PureShimuraBounds.SizeBounds.AevalMatrixCondition D₀ y₀ t₀).depGt (PureShimuraBounds.SizeBounds.subringInProof_5 n)) (PureShimuraBounds.SizeBounds.subringInProof_5 (dvdRflAlg i j)) (PureShimuraBounds.SizeBounds.mvPolynomialInProof_3 72) := fun i j => ⟨fun R s => (hRelativeInequalityAtIdentity i j).le R
+  choose dvdRflAlg argumentInProof_314 mvPolynomialBound_2 using fun i j => (mvPolynomialBound_2 _ _ _ _ _ _ _ _ _ i _ _ _ _ _ j _ _ _ _ existsMvPolynomialIdeal (h1 i) (h2 i) (h4 i j) (h5 i j) (h6Impl i j) (h7 i j) n).ex
+  replace argumentInProof_314 : ∀ i j, PureShimuraBounds.SizeBounds.Bd ((PureShimuraBounds.SizeBounds.AevalMatrixCondition D₀ y₀ t₀).depGt (PureShimuraBounds.SizeBounds.subringInProof_5 n)) (PureShimuraBounds.SizeBounds.subringInProof_5 (dvdRflAlg i j)) (PureShimuraBounds.SizeBounds.mvPolynomialInProof_3 72) := fun i j => ⟨fun R s => (argumentInProof_314 i j).le R
     ⟨hValuePos_27 R s.1.2, (hAevalEqDFunLike i R s.1.2).1, (hAevalEqDFunLike i R s.1.2).2.2.1, (hCardEqPolynomialIdentity i j R s.1.2).1.1, (hCardEqPolynomialIdentity i j R s.1.2).1.2.1, (hCardEqPolynomialIdentity i j R s.1.2).2, s.2⟩⟩
   obtain ⟨C, hC⟩ := PureShimuraBounds.SizeBounds.NcardLeNcardElimNoneTheory.maxLeFinitePlace ((PureShimuraBounds.SizeBounds.AevalMatrixCondition D₀ y₀ t₀).depGt (PureShimuraBounds.SizeBounds.subringInProof_5 n)) (PureShimuraBounds.SizeBounds.mvPolynomialInProof_3 73) (fun x : Fin (m₀ * n + 1) × Fin 2 × Fin 2 =>
     c1 + c2 + c3Impl x.1 + ofNatCond x.1 + ofNatCond_2 x.1 + dvdRflAlg x.2.1 x.2.2 + (2 * (x.1 * (1 + x.1) + x.1) + 6) + 8 * x.1) fun _ => inferInstance
   obtain ⟨u, c, Cc, finsuppAntidiagIffDegree, u1, primrecGtUnpair⟩ := powBoundInProof_1403 C
   refine ⟨c, q, η, hValuePos_3, fun D ι X t B s l toAffinePoint ex => ?_⟩
-  clear hValuePos_27 hAevalEqDFunLike hCardEqPolynomialIdentity hValuePos_30 gcdInProof_2 hzInProof_3 hImpIdentity matrixSubring_41 hRelativeInequalityAtIdentity
+  clear hValuePos_27 hAevalEqDFunLike hCardEqPolynomialIdentity hValuePos_30 gcdInProof_2 hzInProof_3 hImpIdentity matrixSubring_41 argumentInProof_314
   obtain ⟨m, ρ, ψ, a, z, e, R, prodEqZero⟩ := normLeC D ι X t s l toAffinePoint ex
   replace hC := fun i j => hC (⟨m, Nat.lt_succ_of_le ((Nat.le_mul_of_pos_right m (Nat.pos_of_ne_zero fun z => existsMvPolynomialIdeal.cut.existsMvPolynomialIdeal.1.1
     (funext fun i => (i.cast z).elim0))).trans (prodEqZero.elim fun _ k => k.2.le.trans (Nat.mul_le_mul_left _ l)))⟩, i, j)
   have hc := hC 0 0
   simp only at hC hc
-  obtain ⟨-, -, fderivEqAdd, mapMapEvalEq⟩ := mapMapEvalEq D ι X t s l toAffinePoint ex
+  obtain ⟨-, -, argumentInProof_470, mapMapEvalEq⟩ := mapMapEvalEq D ι X t s l toAffinePoint ex
   have y1Impl := (u1 (X + B)).2.1
   have y2 := (u1 (u (X + B))).2.1
   have hRLeY := (u1 (u (u (X + B)))).2.1
@@ -73,7 +73,7 @@ theorem replaceInProof (withLpEqStar : SubsemiringDepCoprimeCondition) (subIsSym
   replace toAffinePoint := impOfNatLe_3 toAffinePoint (show X ≤ u (X + B) by omega)
   have p := R.pair.1
   obtain ⟨-, -, hCut_2, hCut⟩ := mvPolynomialEqT m D _ _ _ _ _ _ _ _ _ l R
-  obtain ⟨w, w1Impl, mulEqPow_2⟩ := (mulEqPow_2 n m).choose_spec D _ _ _ _ _ _ _ _ _ l R fderivEqAdd
+  obtain ⟨w, w1Impl, mulEqPow_2⟩ := (mulEqPow_2 n m).choose_spec D _ _ _ _ _ _ _ _ _ l R argumentInProof_470
   obtain ⟨g', idealIdentity, σ, Z, z1Impl, uniformPoints_10⟩ := uniformPoints_10 m ψ a _ w p.cm.1 p.cm.2.1 p.cm.2.2.1 p.cm.2.2.2.1 R.den.2.1 R.den.2.2.1 R.den.2.2.2.1
     R.den.2.2.2.2.1 w1Impl ⟨_, psImpl R R.cut.2.1, (aMembership R R.cut.2.1).trans (mul_neg _ _)⟩
   obtain ⟨g, hg⟩ := evenRank (p.inv 0).2.2.2.1 p.cm.1 p.cm.2.1 (p.inv 0).2.2.2.2.1
@@ -93,7 +93,7 @@ theorem replaceInProof (withLpEqStar : SubsemiringDepCoprimeCondition) (subIsSym
     exact ⟨e', S, S', b1Impl, b2Impl, b3Impl, V, F, submoduleMatrixNoethLe d (primrecGtUnpair (by omega) (by omega)), submoduleMatrixNoethLe d' (primrecGtUnpair (by omega) (by omega))⟩
   choose! e' S S' k1Impl k2Impl k3 V F k4 k5 using key
   refine ⟨g + g', by omega, α, fun i l k => polynomialMvPolynomial (S i l) (S' i l) (ρ k, 0), fun i l => aevalIdentity_46 ρ z (S i l) (S' i l) (σ i), fun l T x h k => ?_,
-    fun i l h => ⟨(hα i l h).1, (hα i l h).2.1, ?_, fun γ existsCastSubmatrix T y f k => ?_, fun H' φ ι' s' B' j l' b1Impl b2Impl b3Impl b4Impl pointSubmoduleLePow phiInProof => ?_⟩⟩
+    fun i l h => ⟨(hα i l h).1, (hα i l h).2.1, ?_, fun γ argumentInProof_466 T y f k => ?_, fun H' φ ι' s' B' j l' b1Impl b2Impl b3Impl b4Impl pointSubmoduleLePow phiInProof => ?_⟩⟩
   · have hx : ∀ i, x ∈ subgroupRingAut D (matrixInProof_6 (l i)) := fun i => ⟨k.1.1.1, k.2.1 i⟩
     have r := pairPos D ι _ t m ρ ψ a z e q toAffinePoint ex R prodEqZero B T (fun i => α i (l i)) l (fun i => e' i (l i)) x
       (fun i => ⟨(hα i _ (h i)).1, (hα i _ (h i)).2.1, k1Impl i _ (h i)⟩) k
@@ -114,9 +114,9 @@ theorem replaceInProof (withLpEqStar : SubsemiringDepCoprimeCondition) (subIsSym
     have b := primrecGtUnpair (A := u (X + B)) (Y := u (u (X + B))) (c' := ofNatCond m) (by omega) (by omega)
     exact comapIffValuation R (V i l h) (F i l h) (z1Impl i).1 ⟨oneMemPow, powBoundInProof, submoduleMatrixNoethLe oneBound (by omega)⟩ (k4 i l h) (k5 i l h) (by omega) (z1Impl i).2.1
       (fun A v => ⟨((z1Impl i).2.2 A v).1.trans (by exact_mod_cast b), ((z1Impl i).2.2 A v).2⟩) (fin 0 (by omega))
-  · have h' := matrixMulIdentity InvariantKernel.A.mvPolynomialIdentity_8 withLpEqStar s existsCastSubmatrix h
-    obtain ⟨γ', m', v⟩ := (hα i l h).2.2 γ existsCastSubmatrix
-    obtain ⟨A, a1, a2, a3, a4Impl⟩ := hCut γ existsCastSubmatrix
+  · have h' := matrixMulIdentity InvariantKernel.A.mvPolynomialIdentity_8 withLpEqStar s argumentInProof_466 h
+    obtain ⟨γ', m', v⟩ := (hα i l h).2.2 γ argumentInProof_466
+    obtain ⟨A, a1, a2, a3, a4Impl⟩ := hCut γ argumentInProof_466
     have o := Bc.projectiveVarieties (hα i _ h').1.1
     have b := primrecGtUnpair (A := u (X + B)) (Y := u (X + B)) (c' := c3Impl m) (by omega) (by omega)
     have := k3 i _ h' γ' m' (by
@@ -124,7 +124,7 @@ theorem replaceInProof (withLpEqStar : SubsemiringDepCoprimeCondition) (subIsSym
         ← mul_assoc (isAlgebraicIff γ'), ← v]
       simp only [mul_assoc, ← mul_assoc (isAlgebraicIff γ⁻¹), (invEqRightInvSubMembershipEq γ).2, one_mul])
     rw [← v, matrixIdentity_125] at this
-    have hy := arithmeticActionMemMatrix existsCastSubmatrix (show y ∈ subgroupRingAut D (matrixInProof_6 l) from ⟨k.1, f⟩)
+    have hy := arithmeticActionMemMatrix argumentInProof_466 (show y ∈ subgroupRingAut D (matrixInProof_6 l) from ⟨k.1, f⟩)
     rw [← aevalIffEqArithmeticAction] at hy ⊢
     exact gam R (V i l h) (F i l h) (z1Impl i).1 (V i _ h') (F i _ h') ⟨k.1, f⟩ hy (k4 i _ h') (k5 i l h) (submoduleMatrixNoethLe (k2Impl i l h) (by omega)) a1
       ((add_le_add_left a2 _).trans (by exact_mod_cast (by omega : (u (X + B) + 2) ^ c3Impl m + (g' + g') ≤ u (u (u (X + B)))))) a3

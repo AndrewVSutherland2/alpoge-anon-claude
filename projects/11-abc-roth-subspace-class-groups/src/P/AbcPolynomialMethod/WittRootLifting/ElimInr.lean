@@ -164,7 +164,7 @@ theorem submoduleDepMembership_26 (N M n k : ℕ) (hn : 0 < n) :
     hMonic.trans (Fintype.prod_equiv (finCongr hdegImpl) _ _ fun i => rfl)
   have hInjectiveEqFinCongr : Function.Injective fun i => cc (Θ i) := hInjectiveEqCoeff.comp (finCongr hdegImpl.symm).injective
   have hu0 : cc u ≠ 0 := fun h0 => by simpa [h0] using congrArg cc hu
-  have hEvalDerivationEqZero : cc ((𝒜.W.map χ).eval ϑ) ≠ 0 := by
+  have argumentInProof_410 : cc ((𝒜.W.map χ).eval ϑ) ≠ 0 := by
     rw [Polynomial.eval_map, Polynomial.hom_eval₂, hlev,
       show cc ∘ c' = algebraMap (ResidueGeometry.PrimeFieldClosure p) Ω ∘ fun g => (c g).coeff 0 from
         funext fun g => WittVector.map_coeff _ _ _]
@@ -172,7 +172,7 @@ theorem submoduleDepMembership_26 (N M n k : ℕ) (hn : 0 < n) :
       (by rintro (l | l) <;> simp) (fun g => (c g).coeff 0) 𝒜.W 𝒜.monic
   have hValueNonneg_21 : cc ((∏ i, (X - C (Θ i))).eval ϑ * u) ≠ 0 := by
     rw [← hW, map_mul]
-    exact mul_ne_zero hEvalDerivationEqZero hu0
+    exact mul_ne_zero argumentInProof_410 hu0
   obtain ⟨hε, hcoefImpl, hexpImpl⟩ := ExplicitBounds.EsymmEqMultisetEsymmComplEqUnivTheory.evalUniv Θ ϑ u (by rwa [← hW])
     fun h0 => hValueNonneg_21 (by rw [h0, map_zero])
   set ε : Fin 𝒜.W.natDegree → WittVector p Ω :=

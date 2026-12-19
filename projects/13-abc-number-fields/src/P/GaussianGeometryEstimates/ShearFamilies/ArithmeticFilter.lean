@@ -16,7 +16,7 @@ theorem sMemEval (resInProof_25 : NeZeroSubmoduleCondition_5) (resInProof_22 : N
     (a : σ × Fin n → ℝ≥0) (e p : ℝ) (P : Nat.Primes) (hP : P ∈ S.W)
     (hn : 0 < n) (hαγ : α ≠ γ) (hk : 0 < k) (hAddLePmin : 2 * k + 8 ≤ S.pmin)
     (hint : SubMembershipCondition (fun j => a (α, j)) (fun j => a (γ, j)))
-    (subgroupEquiv_26 : ∀ (g : subgroupEquiv) E, ZModCondition ((P : ℕ) ^ n) (submoduleInProof_21 g Z) E p →
+    (subgroupEquiv_26 : ∀ (g : mixedRenamingGroup) E, ZModCondition ((P : ℕ) ^ n) (submoduleInProof_21 g Z) E p →
         dist (A.reduceFiltration P (g • y)) (S.ζ P E a) ≤ e)
     (hnd : ¬ ((P : ℕ) : ℤ) ∣ s.2) (hinj : Function.Injective (fun v => (N v : ZMod P)))
     (hred : dist (A.reduceFiltration P (F.ringHomBound s)) (evalIdentity_7 (K := AlgebraicClosure (ZMod P)) P

@@ -36,7 +36,7 @@ theorem genusExactModCas : ArithmeticLocCondition_10 := by
     · exact ⟨1, one_ne_zero, by simp, by simpa, by simp [valueEqZero_15, rankLeMinpoly]⟩
   obtain ⟨C, rfl⟩ := T.evalEqPow.family L Ω F t₀ hB X
   obtain ⟨S₀, M₀, hM, -⟩ := T.evalEqPow.intermediateFieldAlgebraicNumbers L Ω F t₀ hB hg C β
-  have fromBlocksIdentity := hb L Ω F t₀ hB C.X β S₀ M₀ hM.pre 2
+  have argumentInProof_473 := hb L Ω F t₀ hB C.X β S₀ M₀ hM.pre 2
   obtain ⟨S, M, P, μ, p1, p2, p3Impl, primrecGtPair, primrecGt, mulVecAddMulVecSmul⟩ := h1 L Ω F t₀ hB C.X β hg
     (.range fun j : Fin (dim (genusImpl Ω F) 2) => (if ν ≤ j then κ else q' * κ) • G 2 j) (by
       rintro _ ⟨j, rfl⟩
@@ -44,14 +44,14 @@ theorem genusExactModCas : ArithmeticLocCondition_10 := by
       dsimp only
       split_ifs
       · exact this
-      · exact mul_smul q' κ (G 2 j) ▸ fromBlocksIdentity.2.2.1 (spanIdentityEq q1Impl (aMembership_8 this))) (Set.finite_range _) η hη
+      · exact mul_smul q' κ (G 2 j) ▸ argumentInProof_473.2.2.1 (spanIdentityEq q1Impl (aMembership_8 this))) (Set.finite_range _) η hη
   have c0 : μ * κ ^ 4 ≠ 0 := mul_ne_zero p2 (pow_ne_zero _ mvPolynomialInProof)
   have c1 : logLeNatAbs (β.1 (μ * κ ^ 4)) = logLeNatAbs (β.1 μ) + 4 * logLeNatAbs (β.1 κ) := by
     rw [map_mul, map_pow, mulBoundInProof_5 ((map_ne_zero _).mpr p2) (pow_ne_zero _ cardFactorial), subEqCard_2]
     rfl
   have d1 := h3 L Ω F t₀ hB C.X β hg s b hbrImpl r u ξ S M P (θ + logLeNatAbs (β.1 (μ * κ ^ 4)))
     (by linarith [analyticAtInProof μ p2 p3Impl, analyticAtInProof κ mvPolynomialInProof k3]) p1 hξ fun φ hφ a => by
-    have := hc.op _ (h5 Ω F C.X β.1 _ ν G q q' κ μ φ k3 p3Impl q2Impl sc (fromBlocksIdentity.2.2.2 30) ⟨hφ.1, hφ.2.1⟩ (mulVecAddMulVecSmul φ hφ)) a
+    have := hc.op _ (h5 Ω F C.X β.1 _ ν G q q' κ μ φ k3 p3Impl q2Impl sc (argumentInProof_473.2.2.2 30) ⟨hφ.1, hφ.2.1⟩ (mulVecAddMulVecSmul φ hφ)) a
     have c2 : (0 : ℝ) < β.1 (μ * κ ^ 4) := NNReal.coe_pos.mpr (pos_iff_ne_zero.mpr ((map_ne_zero _).mpr c0))
     rw [← hξ a _ (Submodule.smul_mem _ _ hφ.1), map_smul, smul_eq_mul, map_mul, NNReal.coe_mul] at this
     rwa [Real.exp_add, logLeNatAbs, Real.exp_neg, Real.exp_log c2, le_mul_inv_iff₀ c2, mul_comm]
@@ -72,7 +72,7 @@ theorem genusExactModCas : ArithmeticLocCondition_10 := by
   simp only [d3, Finset.sum_add_distrib, ← Finset.sum_filter, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
     nsmul_eq_mul, valuationIdentity_8] at d2
   refine ⟨S, M, P, p1, ?_⟩
-  have valueEqZero_18 := mul_le_mul mulLePow q3Impl (analyticAtInProof q' q0 q1Impl) (Nat.cast_nonneg ν)
+  have argumentInProof_441 := mul_le_mul mulLePow q3Impl (analyticAtInProof q' q0 q1Impl) (Nat.cast_nonneg ν)
   rw [show (2 * genusImpl Ω F - 2 : ℝ) = 2 * γ by linarith, ← hγ, e1]
   nlinarith [mul_le_mul_of_nonneg_left d1 (show 0 ≤ γ by linarith), mul_le_mul_of_nonneg_left k4 (show 0 ≤ γ by linarith),
     mul_le_mul_of_nonneg_left primrecGtPair (show 0 ≤ γ by linarith)]

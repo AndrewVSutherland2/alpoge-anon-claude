@@ -125,7 +125,7 @@ theorem distBound_91 {θ : ℝ≥0} (hLe_117 : ∀ m μ, a m μ ≤ θ) (hOneLeE
   set u := ζ.Y X with hudef
   set u' := ζ.Y (mvPolynomialPolynomial_2 X (κ ∘ β)) with maxInProof_126
   let y : FamImpl w (ZMod q × Δ) :=
-    add (comapSubmodule Prod.fst toFunInvFunMap_2 ζ.toFamImpl) (distDistBound θ Prod.snd (aevalIff : FamImpl w (ZMod q × Δ)))
+    add (comap Prod.fst toFunInvFunMap_2 ζ.toFamImpl) (distDistBound θ Prod.snd (aevalIff : FamImpl w (ZMod q × Δ)))
   have hYEqSingle : ∀ V : MixedSampleSpace → ZMod q × Δ,
       y.Y V = ζ.Y (fun o => (V o).1) ⊞₂ θ • entropyFiltration w.A.toGaussianGeometry (fun o => (V o).2) := by
     intro V
@@ -150,7 +150,7 @@ theorem distBound_91 {θ : ℝ≥0} (hLe_117 : ∀ m μ, a m μ ≤ θ) (hOneLeE
     exact h
   have L2 : Le (fun (b : ZMod Q) (v : ZMod q × Δ) => b + ((κ v.2 : ℤ) : ZMod Q)) _J.toNeZeroSubmoduleZModDigitsData.toFamImpl y
       (oneInProof sc 1) :=
-    actInProof_14 (actInProof_6 hZModGt_4 (comapSubmodule Prod.fst toFunInvFunMap_2 ζ.toFamImpl))
+    actInProof_14 (actInProof_6 hZModGt_4 (comap Prod.fst toFunInvFunMap_2 ζ.toFamImpl))
       (fun V => boxMidIdentityEq _ _)
   have IsOpenIsConnectedCondition := actGt_4 L1 L2
   let χ : ZMod q × Δ → ZMod q := fun v => v.1 + ((κ v.2 : ℤ) : ZMod q)
@@ -208,14 +208,14 @@ theorem distBound_91 {θ : ℝ≥0} (hLe_117 : ∀ m μ, a m μ ≤ θ) (hOneLeE
   have h0 : conePairing u F = 0 := (matrixIdentity_19 (W := w.A.toGaussianGeometry) indepInProof_53 (ζ.fix X hX)).2
   have h0Impl : conePairing u' F = 0 := (matrixIdentity_19 (W := w.A.toGaussianGeometry) hIndepIdentity_160 (ζ.fix _ hIndepIffIdentity)).2
   set f := θ • F with hfdefImpl
-  have rEqZero : conePairing u f = 0 := by rw [hfdefImpl, matrixIdentity_2, h0, mul_zero]
-  have hValueEqZero_26 : conePairing u' f = 0 := by rw [hfdefImpl, matrixIdentity_2, h0Impl, mul_zero]
-  have hn1 : radius (u ⊞₂ f) ^ 2 = radius u ^ 2 + radius f ^ 2 := by rw [powEqMatrix, rEqZero]; ring
-  have hn2 : radius (u' ⊞₂ f) ^ 2 = radius u' ^ 2 + radius f ^ 2 := by rw [powEqMatrix, hValueEqZero_26]; ring
+  have argumentInProof_438 : conePairing u f = 0 := by rw [hfdefImpl, matrixIdentity_2, h0, mul_zero]
+  have argumentInProof_425 : conePairing u' f = 0 := by rw [hfdefImpl, matrixIdentity_2, h0Impl, mul_zero]
+  have hn1 : radius (u ⊞₂ f) ^ 2 = radius u ^ 2 + radius f ^ 2 := by rw [powEqMatrix, argumentInProof_438]; ring
+  have hn2 : radius (u' ⊞₂ f) ^ 2 = radius u' ^ 2 + radius f ^ 2 := by rw [powEqMatrix, argumentInProof_425]; ring
   have hsup : conePairing (u ⊞₂ f) u' + conePairing (u ⊞₂ f) f ≤ conePairing (u ⊞₂ f) (u' ⊞₂ f) := matrixBound _ _ _
   have hff : radius f ^ 2 ≤ conePairing (u ⊞₂ f) f := by
     have h := matrixBound f u f
-    rw [matrixIdentity f u, rEqZero, matrixEqPow, zero_add] at h
+    rw [matrixIdentity f u, argumentInProof_438, matrixEqPow, zero_add] at h
     rwa [matrixIdentity]
   have hd2Impl : dist (u' ⊞₂ f) (u ⊞₂ f) ^ 2 ≤ 2 / sc.T + 2 * oneInProof sc 1 + 80 * (oneInProof sc 1 * mulIdentity) := by
     rw [integrableOnEqIoi, hn1, hn2, matrixIdentity (u' ⊞₂ f)]

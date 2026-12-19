@@ -1,4 +1,4 @@
-import P.PureShimuraBounds.CanonicalModels.SubmoduleSystem
+import P.PureShimuraBounds.CanonicalModels.GaloisConjugateDerivative
 
 set_option autoImplicit false
 noncomputable section

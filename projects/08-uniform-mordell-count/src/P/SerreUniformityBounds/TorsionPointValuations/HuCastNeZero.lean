@@ -94,23 +94,23 @@ private lemma powIdentity_494 {K : Type} [Field K] {p : ℕ} (hp : p.Prime) {θ 
   · left
     have hN : (a * c + b * d) ^ 2 + (a * d - b * c) ^ 2 = (p : ℤ) ^ 2 := by
       linear_combination (c ^ 2 + d ^ 2) * hab + (p : ℤ) * hcd
-    obtain ⟨k, l, hk, hl, existsDenCast⟩ := xEqPow_6 realInProof_45 hN h
+    obtain ⟨k, l, hk, hl, argumentInProof_398⟩ := xEqPow_6 realInProof_45 hN h
     have e : ((a : K) - b * θ) * ((c : K) + d * θ) = (p : K) * ((k : K) + l * θ) := by
       have hk' : ((a * c + b * d : ℤ) : K) = ((p * k : ℤ) : K) := by rw [hk]
       have hl' : ((a * d - b * c : ℤ) : K) = ((p * l : ℤ) : K) := by rw [hl]
       push_cast at hk' hl'
       linear_combination (-(b : K) * d) * hθ + hk' + θ * hl'
-    rw [← mul_pow, e, mul_pow, powEqOne_50 hθ existsDenCast, mul_one]
+    rw [← mul_pow, e, mul_pow, powEqOne_50 hθ argumentInProof_398, mul_one]
   · right
     have hN : (a * c - b * d) ^ 2 + (a * d + b * c) ^ 2 = (p : ℤ) ^ 2 := by
       linear_combination (c ^ 2 + d ^ 2) * hab + (p : ℤ) * hcd
-    obtain ⟨k, l, hk, hl, existsDenCast⟩ := xEqPow_6 realInProof_45 hN h
+    obtain ⟨k, l, hk, hl, argumentInProof_398⟩ := xEqPow_6 realInProof_45 hN h
     have e : ((a : K) + b * θ) * ((c : K) + d * θ) = (p : K) * ((k : K) + l * θ) := by
       have hk' : ((a * c - b * d : ℤ) : K) = ((p * k : ℤ) : K) := by rw [hk]
       have hl' : ((a * d + b * c : ℤ) : K) = ((p * l : ℤ) : K) := by rw [hl]
       push_cast at hk' hl'
       linear_combination ((b : K) * d) * hθ + hk' + θ * hl'
-    rw [← mul_pow, e, mul_pow, powEqOne_50 hθ existsDenCast, mul_one]
+    rw [← mul_pow, e, mul_pow, powEqOne_50 hθ argumentInProof_398, mul_one]
 
 private lemma powIdentity_691 {K : Type} [Field K] {p : ℕ} (hp : p.Prime) {θ : K}
     (hθ : θ ^ 2 + θ + 1 = 0) {a b c d : ℤ} (hab : a ^ 2 - a * b + b ^ 2 = p)
@@ -125,24 +125,24 @@ private lemma powIdentity_691 {K : Type} [Field K] {p : ℕ} (hp : p.Prime) {θ 
     have hN : (a * c - b * c + b * d) ^ 2 - (a * c - b * c + b * d) * (a * d - b * c) +
         (a * d - b * c) ^ 2 = (p : ℤ) ^ 2 := by
       linear_combination (c ^ 2 - c * d + d ^ 2) * hab + (p : ℤ) * hcd
-    obtain ⟨k, l, hk, hl, existsDenCast⟩ := xEqPow_5 realInProof_45 hN h
+    obtain ⟨k, l, hk, hl, argumentInProof_398⟩ := xEqPow_5 realInProof_45 hN h
     have e : ((a : K) - b - b * θ) * ((c : K) + d * θ) = (p : K) * ((k : K) + l * θ) := by
       have hk' : ((a * c - b * c + b * d : ℤ) : K) = ((p * k : ℤ) : K) := by rw [hk]
       have hl' : ((a * d - b * c : ℤ) : K) = ((p * l : ℤ) : K) := by rw [hl]
       push_cast at hk' hl'
       linear_combination (-(b : K) * d) * hθ + hk' + θ * hl'
-    rw [← mul_pow, e, mul_pow, powEqOne_67 hθ existsDenCast, mul_one]
+    rw [← mul_pow, e, mul_pow, powEqOne_67 hθ argumentInProof_398, mul_one]
   · right
     have hN : (a * c - b * d) ^ 2 - (a * c - b * d) * (a * d + b * c - b * d) +
         (a * d + b * c - b * d) ^ 2 = (p : ℤ) ^ 2 := by
       linear_combination (c ^ 2 - c * d + d ^ 2) * hab + (p : ℤ) * hcd
-    obtain ⟨k, l, hk, hl, existsDenCast⟩ := xEqPow_5 realInProof_45 hN h
+    obtain ⟨k, l, hk, hl, argumentInProof_398⟩ := xEqPow_5 realInProof_45 hN h
     have e : ((a : K) + b * θ) * ((c : K) + d * θ) = (p : K) * ((k : K) + l * θ) := by
       have hk' : ((a * c - b * d : ℤ) : K) = ((p * k : ℤ) : K) := by rw [hk]
       have hl' : ((a * d + b * c - b * d : ℤ) : K) = ((p * l : ℤ) : K) := by rw [hl]
       push_cast at hk' hl'
       linear_combination ((b : K) * d) * hθ + hk' + θ * hl'
-    rw [← mul_pow, e, mul_pow, powEqOne_67 hθ existsDenCast, mul_one]
+    rw [← mul_pow, e, mul_pow, powEqOne_67 hθ argumentInProof_398, mul_one]
 
 theorem huCastNeZero : CharZeroPrimeCondition_4 := by
   intro K _ _ p j₀ u u' hp hu hu'

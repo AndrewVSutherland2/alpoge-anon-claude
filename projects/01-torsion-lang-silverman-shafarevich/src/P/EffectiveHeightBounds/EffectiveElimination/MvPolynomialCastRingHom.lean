@@ -138,20 +138,20 @@ theorem mvPolynomialCastRingHom_4 : MvPolynomialVarsCondition_3 := by
     rw [h0] at this
     exact zero_dvd_iff.mp this
   have transcendentalAlgebraMap_9 : ∀ q : MvPolynomial ι ℤ, (∀ v ∈ q.vars, v ∉ V.dependent) →
-      P.towerImpl ∉ (map (Int.castRingHom K) q).vars :=
+      P.primitive ∉ (map (Int.castRingHom K) q).vars :=
     fun q hq hy => hq _ (vars_map (p := q) (f := Int.castRingHom K) hy) P.zMembership_3
   have hG := P.hEqnEqLeading
-  set G := V.eqn ⟨P.towerImpl, P.zMembership_3⟩ with hGdef
-  set g := mvPolynomialPolynomial_28 P.towerImpl (map (Int.castRingHom K) G) with hgdef
-  have hlead := evalNeZero_66 P.towerImpl (transcendentalAlgebraMap_9 _ P.hVNotMemDependent)
+  set G := V.eqn ⟨P.primitive, P.zMembership_3⟩ with hGdef
+  set g := mvPolynomialPolynomial_28 P.primitive (map (Int.castRingHom K) G) with hgdef
+  have hlead := evalNeZero_66 P.primitive (transcendentalAlgebraMap_9 _ P.hVNotMemDependent)
     (hmapImpl _ P.hLeadingDivisibility)
-  have hTowerIdentity : (mvPolynomialPolynomial_28 P.towerImpl (map (Int.castRingHom K) P.leading)).natDegree = 0 := by
+  have hTowerIdentity : (mvPolynomialPolynomial_28 P.primitive (map (Int.castRingHom K) P.leading)).natDegree = 0 := by
     refine Nat.eq_zero_of_le_zero ((natDegreeLeDegreeOf_6 _ _).trans (le_of_eq ?_))
     rw [degreeOf_def, Multiset.count_eq_zero]
     intro hm
     exact transcendentalAlgebraMap_9 _ P.hVNotMemDependent (by rw [vars_def]; exact Multiset.mem_toFinset.2 hm)
   have hlc := Polynomial.eq_C_of_natDegree_eq_zero hTowerIdentity
-  have hc0 : (mvPolynomialPolynomial_28 P.towerImpl (map (Int.castRingHom K) P.leading)).coeff 0 ≠ 0 := by
+  have hc0 : (mvPolynomialPolynomial_28 P.primitive (map (Int.castRingHom K) P.leading)).coeff 0 ≠ 0 := by
     have h := hlead 0
     rwa [hlc, Polynomial.eval_C] at h
   have hNatDegreeMapOfLeadingCoeffNeZero : g.natDegree = P.degree := by
@@ -167,13 +167,13 @@ theorem mvPolynomialCastRingHom_4 : MvPolynomialVarsCondition_3 := by
     exact P.degree_pos.ne hNatDegreeMapOfLeadingCoeffNeZero
   have hAevalGtElim_2 : ∀ ρ, g.IsRoot ρ → ¬ (Polynomial.derivative g).IsRoot ρ := by
     intro ρ hρ hd
-    have hb := congrArg (fun q => (mvPolynomialPolynomial_28 P.towerImpl (map (Int.castRingHom K) q)).eval ρ)
+    have hb := congrArg (fun q => (mvPolynomialPolynomial_28 P.primitive (map (Int.castRingHom K) q)).eval ρ)
       P.normIdentity_2
     simp only [map_add, map_mul, Polynomial.eval_add, Polynomial.eval_mul] at hb
     rw [← pderiv_map, ← polynomialEqPderiv_6, ← hgdef] at hb
     rw [Polynomial.IsRoot.def] at hρ hd
     rw [hρ, hd, mul_zero, mul_zero, add_zero] at hb
-    exact evalNeZero_66 P.towerImpl (transcendentalAlgebraMap_9 _ P.hVNotMemDependent_3)
+    exact evalNeZero_66 P.primitive (transcendentalAlgebraMap_9 _ P.hVNotMemDependent_3)
       (hmapImpl _ P.hDiscriminantDivisibility) ρ hb.symm
   have hRootEqBy : g.roots.Nodup := by
     rw [Multiset.nodup_iff_count_le_one]
@@ -184,26 +184,26 @@ theorem mvPolynomialCastRingHom_4 : MvPolynomialVarsCondition_3 := by
     exact hAevalGtElim_2 t h0 h1
   have hcard : g.roots.toFinset.card = P.degree := by
     rw [Multiset.toFinset_card_of_nodup hRootEqBy, IsAlgClosed.card_roots_eq_natDegree, hNatDegreeMapOfLeadingCoeffNeZero]
-  have hAevalIdentity_16 : ∀ ρ ∈ g.roots.toFinset, (mvPolynomialPolynomial_28 P.towerImpl r).eval ρ = 0 := by
+  have hAevalIdentity_16 : ∀ ρ ∈ g.roots.toFinset, (mvPolynomialPolynomial_28 P.primitive r).eval ρ = 0 := by
     intro ρ hρ
     have oneLeExpExp : g.eval ρ = 0 := (Polynomial.mem_roots hg0).1 (Multiset.mem_toFinset.1 hρ)
-    set pt := baseChangeToAffine P.towerImpl ρ with hptImpl
-    set ev := eval₂Hom (Int.castRingHom (AlgebraicClosureFractionRingCarrier P.towerImpl K)) with logHeightLeFinrank
-    let x : ι → AlgebraicClosureFractionRingCarrier P.towerImpl K := fun v =>
-      if v ∈ V.dependent ∧ v ≠ P.towerImpl then ev pt (P.aevalDistinct_3 v) / ev pt P.denominator
+    set pt := baseChangeToAffine P.primitive ρ with hptImpl
+    set ev := eval₂Hom (Int.castRingHom (AlgebraicClosureFractionRingCarrier P.primitive K)) with logHeightLeFinrank
+    let x : ι → AlgebraicClosureFractionRingCarrier P.primitive K := fun v =>
+      if v ∈ V.dependent ∧ v ≠ P.primitive then ev pt (P.aevalDistinct_3 v) / ev pt P.denominator
       else pt v
-    have hagreeImpl : ∀ v, (v ∉ V.dependent ∨ v = P.towerImpl) → x v = pt v := by
+    have hagreeImpl : ∀ v, (v ∉ V.dependent ∨ v = P.primitive) → x v = pt v := by
       intro v hvImpl
       simp only [x]
       rw [ite_eq_right (by tauto)]
     have hden : ev pt P.denominator ≠ 0 := by
       rw [logHeightLeFinrank, ← evalIdentity_319, ← evalIdentity_320]
-      exact evalNeZero_66 P.towerImpl (transcendentalAlgebraMap_9 _ P.hVNotMemDependent_2)
+      exact evalNeZero_66 P.primitive (transcendentalAlgebraMap_9 _ P.hVNotMemDependent_2)
         (hmapImpl _ P.hDenominatorDivisibility) ρ
-    have heq : ∀ i, eval₂Hom (Int.castRingHom (AlgebraicClosureFractionRingCarrier P.towerImpl K)) x (V.eqn i) = 0 := by
+    have heq : ∀ i, eval₂Hom (Int.castRingHom (AlgebraicClosureFractionRingCarrier P.primitive K)) x (V.eqn i) = 0 := by
       rintro ⟨i, hi⟩
-      by_cases hOneDivPosIdentity : i = P.towerImpl
-      · have hsub : (⟨i, hi⟩ : V.dependent) = ⟨P.towerImpl, P.zMembership_3⟩ := Subtype.ext hOneDivPosIdentity
+      by_cases hOneDivPosIdentity : i = P.primitive
+      · have hsub : (⟨i, hi⟩ : V.dependent) = ⟨P.primitive, P.zMembership_3⟩ := Subtype.ext hOneDivPosIdentity
         rw [hsub, evalIdentity_502 _ (g₂ := pt)
           (fun v hvImpl => hagreeImpl v (P.hVarsEqTower v hvImpl)), ← hGdef, ← evalIdentity_319,
           ← evalIdentity_320, ← hgdef]
@@ -215,12 +215,12 @@ theorem mvPolynomialCastRingHom_4 : MvPolynomialVarsCondition_3 := by
             (fun v hvImpl => hagreeImpl v (P.dependentTower i hi hOneDivPosIdentity v hvImpl))]
         simp only [x, ite_eq_left (And.intro hi hOneDivPosIdentity)]
         rw [← logHeightLeFinrank, mul_div_cancel₀ _ hden, sub_self]
-    have hr := @hvan (AlgebraicClosureFractionRingCarrier P.towerImpl K) _ (mvPolynomialInProof_734 P.towerImpl).toAlgebra x
+    have hr := @hvan (AlgebraicClosureFractionRingCarrier P.primitive K) _ (mvPolynomialInProof_734 P.primitive).toAlgebra x
       (fun i => by rw [aevalEqEval_33]; exact heq i)
     rw [evalIdentity_320, ← evalIdentity_502 _ (fun v hvImpl => hagreeImpl v (hrv v hvImpl))]
     exact hr
-  have hzeroImpl := Polynomial.eq_zero_of_natDegree_lt_card_of_eval_eq_zero' (mvPolynomialPolynomial_28 P.towerImpl r)
+  have hzeroImpl := Polynomial.eq_zero_of_natDegree_lt_card_of_eval_eq_zero' (mvPolynomialPolynomial_28 P.primitive r)
     g.roots.toFinset hAevalIdentity_16 (by rw [hcard]; exact (natDegreeLeDegreeOf_6 _ r).trans_lt hrd)
-  exact injectiveInProof_221 P.towerImpl (hzeroImpl.trans (map_zero _).symm)
+  exact injectiveInProof_221 P.primitive (hzeroImpl.trans (map_zero _).symm)
 
 end Arithmetic.AbelianHeights

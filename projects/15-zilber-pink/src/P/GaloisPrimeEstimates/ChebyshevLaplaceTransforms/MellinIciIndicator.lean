@@ -119,7 +119,7 @@ lemma ioiEqZetaAsymptotics {σ : ℝ} (hσ : 0 < σ) :
     exact Int.fract_eq_iff.2 ⟨by linarith [hx.1], by linarith [hx.2], ⟨n + 1, by push_cast; ring⟩⟩
   rw [hfr, show -σ - 1 = -(σ + 1) by ring, Real.rpow_neg hx0.le, div_eq_mul_inv, mul_comm]
 
-lemma riemannZetaEqMul_2 {σ : ℝ} (hσ : 1 < σ) :
+lemma riemannZeta1_eq_sub_mellin_of_one_lt {σ : ℝ} (hσ : 1 < σ) :
     riemannZeta₁ σ = σ - σ * (σ - 1) * mellinIciIndicator σ := by
   have hNeInProof : (σ : ℂ) ≠ 1 := by exact_mod_cast hσ.ne'
   have h1 : riemannZeta₁ σ = (σ - 1) * riemannZeta σ := by
@@ -142,7 +142,7 @@ lemma riemannZetaEqMul_2 {σ : ℝ} (hσ : 1 < σ) :
     ring
   exact_mod_cast h4
 
-lemma riemannZetaEqMul {s : ℂ} (hs : 0 < s.re) :
+lemma riemannZeta1_eq_sub_mellin_of_re_pos {s : ℂ} (hs : 0 < s.re) :
     riemannZeta₁ s = s - s * (s - 1) * mellinIciIndicator s := by
   have hU : IsOpen {s : ℂ | 0 < s.re} := isOpen_lt continuous_const Complex.continuous_re
   have hf : AnalyticOnNhd ℂ riemannZeta₁ {s : ℂ | 0 < s.re} :=
@@ -165,7 +165,7 @@ lemma riemannZetaEqMul {s : ℂ} (hs : 0 < s.re) :
       have h7 : 0 < 1 / ((n : ℝ) + 1) := by positivity
       linarith
   have evalIdentity_510 : ∃ᶠ z in 𝓝[≠] (2 : ℂ), riemannZeta₁ z = z - z * (z - 1) * mellinIciIndicator z := by
-    refine ht.frequently (Frequently.of_forall fun n => riemannZetaEqMul_2 ?_)
+    refine ht.frequently (Frequently.of_forall fun n => riemannZeta1_eq_sub_mellin_of_one_lt ?_)
     have h7 : 0 < 1 / ((n : ℝ) + 1) := by positivity
     linarith
   exact hf.eqOn_of_preconnected_of_frequently_eq hg (convex_halfSpace_re_gt (r := 0)).isPreconnected
@@ -181,7 +181,7 @@ theorem riemannZetaNeZero {σ : ℝ} (h0 : 0 < σ) (h1 : σ < 1) :
     rcases mul_eq_zero.1 h2.symm with h | h
     · exact absurd h (inv_ne_zero (sub_ne_zero.2 hNeInProof))
     · exact h
-  rw [riemannZetaEqMul (by simpa using h0), ioiIdentity_17] at hz1Impl
+  rw [riemannZeta1_eq_sub_mellin_of_re_pos (by simpa using h0), ioiIdentity_17] at hz1Impl
   have hI := ioiNonneg_2 σ
   set I := ∫ t in Ioi (0 : ℝ), t ^ (-σ - 1) * iciIndicator_2 t
   have h3 : σ - σ * (σ - 1) * I = 0 := by exact_mod_cast hz1Impl

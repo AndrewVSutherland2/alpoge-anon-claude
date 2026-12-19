@@ -72,7 +72,7 @@ theorem factorialRange_8 (h₁ : IntermediateFieldAlgebraicClosure_26) (h₂ : I
     ring
   linarith
 
-theorem dvdMulRightDvdMulLeft (hT : MatrixSiegelCondition_4) (hA : IntermediateFieldAlgebraicClosure_15)
+theorem dvdMulRightDvdMulLeft (hT : ThetaNullHeightBound) (hA : IntermediateFieldAlgebraicClosure_15)
     (hB : IntermediateFieldAlgebraicClosure_19) : IntermediateFieldAlgebraicClosure_12 := by
   intro g ε hε
   obtain ⟨M₁, hM₁, hExpIdentity_3⟩ := hT (8 * g) ε hε
@@ -108,7 +108,7 @@ theorem dvdMulRightDvdMulLeft (hT : MatrixSiegelCondition_4) (hA : IntermediateF
   have hmul := mul_le_mul_of_nonneg_left hdisc hgeImpl
   nlinarith
 
-theorem factorialRange_12 (hT : MatrixSiegelCondition_4) (hA : IntermediateFieldAlgebraicClosure_15)
+theorem factorialRange_12 (hT : ThetaNullHeightBound) (hA : IntermediateFieldAlgebraicClosure_15)
     (h₁ : IntermediateFieldAlgebraicClosure_26) (h₂ : IntermediateFieldAlgebraicClosure_27) (h₃ : IntermediateFieldAlgebraicClosure_24)
     (h₄ : NumberFieldHeightOneSpectrum_66) (h₅ : NumberFieldLogCondition_23) (h₆ : NumberFieldIsGaloisCondition_9) :
     IntermediateFieldAlgebraicClosure_12 :=

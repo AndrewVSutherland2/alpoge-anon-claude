@@ -38,26 +38,26 @@ theorem subInfBotEq {t : Matrix κ ι K} (ht : comap t (⊥ : M.Sub κ) = ⊥) (
     rank (M := M) (A.map t) = rank A := by
   rw [eq_comm, rank_eq_rank_map_add_rank_inf_ker t A, ht, inf_bot_eq, FiniteMassSubmoduleSystem.rank_bot, add_zero]
 
-theorem comapSubmoduleEqBot_2 [DecidableEq ι] {t : Matrix ι ι K} (ht : t.det ≠ 0) : comap t (⊥ : M.Sub ι) = ⊥ :=
-  comapSubmoduleEqBot (Matrix.nonsing_inv_mul t (isUnit_iff_ne_zero.2 ht))
+theorem comapEqBot_2 [DecidableEq ι] {t : Matrix ι ι K} (ht : t.det ≠ 0) : comap t (⊥ : M.Sub ι) = ⊥ :=
+  comapEqBot (Matrix.nonsing_inv_mul t (isUnit_iff_ne_zero.2 ht))
 
-theorem comapSubmoduleEqA [DecidableEq ι] {t : Matrix ι ι K} (ht : t.det ≠ 0) (A : M.Sub ι) :
+theorem comapEqA [DecidableEq ι] {t : Matrix ι ι K} (ht : t.det ≠ 0) (A : M.Sub ι) :
     (A.map t).comap t = A := by
-  rw [algebraMapEqI, comapSubmoduleEqBot_2 ht, sup_bot_eq]
+  rw [algebraMapEqI, comapEqBot_2 ht, sup_bot_eq]
 
-theorem comapSubmoduleIdentity_24 [DecidableEq ι] {t : Matrix ι ι K} (ht : t.det ≠ 0) (A : M.Sub ι) :
+theorem comapIdentity_24 [DecidableEq ι] {t : Matrix ι ι K} (ht : t.det ≠ 0) (A : M.Sub ι) :
     A.comap t = A.map t⁻¹ :=
-  (comapSubmoduleIdentity (Matrix.nonsing_inv_mul t (isUnit_iff_ne_zero.2 ht))
+  (comapIdentity (Matrix.nonsing_inv_mul t (isUnit_iff_ne_zero.2 ht))
     (Matrix.mul_nonsing_inv t (isUnit_iff_ne_zero.2 ht)) A).symm
 
-theorem comapSubmoduleEqA_2 [DecidableEq ι] {t : Matrix ι ι K} (ht : t.det ≠ 0) (A : M.Sub ι) :
+theorem comapEqA_2 [DecidableEq ι] {t : Matrix ι ι K} (ht : t.det ≠ 0) (A : M.Sub ι) :
     (A.comap t).map t = A := by
-  rw [comapSubmoduleEqSub, subEqTop_5 (Matrix.mul_nonsing_inv t (isUnit_iff_ne_zero.2 ht)), top_inf_eq]
+  rw [comapEqSub, subEqTop_5 (Matrix.mul_nonsing_inv t (isUnit_iff_ne_zero.2 ht)), top_inf_eq]
 
-theorem comapSubmoduleInfCommEq {μ : Type} [Fintype μ] {J : Matrix μ κ K} {t : Matrix κ ι K}
+theorem comapInfCommEq {μ : Type} [Fintype μ] {J : Matrix μ κ K} {t : Matrix κ ι K}
     (ht : comap t (⊥ : M.Sub κ) = ⊥) (hJImpl : comap J (⊥ : M.Sub μ) = (⊤ : M.Sub ι).map t) (B : M.Sub κ) :
     rank B = rank (M := M) (B.map J) + rank (M := M) (B.comap t) := by
-  rw [rank_eq_rank_map_add_rank_inf_ker J B, hJImpl, inf_comm, ← comapSubmoduleEqSub, subInfBotEq ht]
+  rw [rank_eq_rank_map_add_rank_inf_ker J B, hJImpl, inf_comm, ← comapEqSub, subInfBotEq ht]
 
 section Blocks
 variable {J : Type} [Fintype J] {τ : J → Type} [∀ j, Fintype (τ j)] (f : ∀ j, τ j → ι)
@@ -65,7 +65,7 @@ variable {J : Type} [Fintype J] {τ : J → Type} [∀ j, Fintype (τ j)] (f : �
 def subInProof_55 (A : ∀ j, M.Sub (τ j)) : M.Sub ι := ⨅ j, (A j).comap (selImpl K (f j))
 
 theorem iffApp {A : ∀ j, M.Sub (τ j)} {x} : x ∈ (subInProof_55 f A).1 ↔ ∀ j, x ∘ f j ∈ (A j).1 :=
-  iffKeyInf.trans (forall_congr' fun _ => comapSubmoduleIff_2)
+  iffKeyInf.trans (forall_congr' fun _ => comapIff_2)
 
 theorem iffIffForallAndGt (A B : ∀ j, M.Sub (τ j)) :
     subInProof_55 f A ⊓ subInProof_55 f B = subInProof_55 f fun j => A j ⊓ B j :=
@@ -100,7 +100,7 @@ private theorem insertEqBot (A : ∀ j, M.Sub (τ j)) (s : Finset J) {j : J} (hj
       rank (A j) + rank (subInProof_55 f fun i => if i ∈ s then A i else ⊥) := by
   have inj : ∀ {a b : J} {k : τ a} {l : τ b}, f a k = f b l → a = b ∧ HEq k l := fun e =>
     Sigma.mk.inj_iff.1 (hf.1 e)
-  have statement_eq_proof_type : ∀ i, i ≠ j → (if i ∈ insert j s then A i else ⊥) = (if i ∈ s then A i else ⊥) :=
+  have argumentInProof_159 : ∀ i, i ≠ j → (if i ∈ insert j s then A i else ⊥) = (if i ∈ s then A i else ⊥) :=
     fun i hij => by simp [Finset.mem_insert, hij]
   have himImpl : (subInProof_55 f fun i => if i ∈ insert j s then A i else ⊥).map (selImpl K (f j)) = A j := by
     refine le_antisymm ?_ fun y hy => ?_
@@ -120,13 +120,13 @@ private theorem insertEqBot (A : ∀ j, M.Sub (τ j)) (s : Finset J) {j : J} (hj
   have hkerImpl : (subInProof_55 f fun i => if i ∈ insert j s then A i else ⊥) ⊓ comap (selImpl K (f j)) ⊥ =
       subInProof_55 f fun i => if i ∈ s then A i else ⊥ := by
     refine aEqB fun x => ?_
-    simp only [iffIff, iffApp, comapSubmoduleIff_2, subIff_3]
+    simp only [iffIff, iffApp, comapIff_2, subIff_3]
     refine ⟨fun ⟨h, h0⟩ i => ?_, fun h => ⟨fun i => ?_, by simpa [hj] using h j⟩⟩ <;>
       rcases eq_or_ne i j with rfl | hij
     · simp [hj, h0]
-    · exact statement_eq_proof_type i hij ▸ h i
+    · exact argumentInProof_159 i hij ▸ h i
     · simp [show x ∘ f i = 0 by simpa [hj] using h i]
-    · exact (statement_eq_proof_type i hij).symm ▸ h i
+    · exact (argumentInProof_159 i hij).symm ▸ h i
   rw [rank_eq_rank_map_add_rank_inf_ker (selImpl K (f j)), himImpl, hkerImpl]
 
 theorem sumIdentity_34 (A : ∀ j, M.Sub (τ j)) : rank (subInProof_55 f A) = ∑ j, rank (A j) := by
@@ -158,7 +158,7 @@ theorem appISupCongr (A : M.Sub ι) : rank (M := N) (φ.app ι A) = rank A := by
       have h0 : Z ∅ = ⊥ := by
         rw [hZImpl, Finset.sdiff_empty]
         exact bot_unique fun x hx => subIff_3.2 <| funext fun k =>
-          congrFun (subIff_3.1 (comapSubmoduleIff_2.1 (infIff.1 hx k (Finset.mem_univ k)))) ()
+          congrFun (subIff_3.1 (comapIff_2.1 (infIff.1 hx k (Finset.mem_univ k)))) ()
       rw [h0, inf_bot_eq, φ.appEqBot, FiniteMassSubmoduleSystem.rank_bot, FiniteMassSubmoduleSystem.rank_bot]
     | insert i s hi ih =>
       have hs : Finset.univ \ s = insert i (Finset.univ \ insert i s) := by

@@ -92,7 +92,7 @@ theorem sizeCarrierEqX_3 (x : SizeCarrier_3 H N') : sizeCarrier_2 H N' (ltOfLtOf
     have h' := congrArg (fun n : MixedAlphabetIndex => n.2) h
     simp only [coordIndex] at h'
     omega
-  have memComplSingletonIff : coordIndex N' 2 ≠ coordIndex H 0 := by
+  have argumentInProof_436 : coordIndex N' 2 ≠ coordIndex H 0 := by
     intro h
     have h' := congrArg (fun n : MixedAlphabetIndex => n.2) h
     simp only [coordIndex] at h'
@@ -116,7 +116,7 @@ theorem sizeCarrierEqX_3 (x : SizeCarrier_3 H N') : sizeCarrier_2 H N' (ltOfLtOf
     rw [if_neg h10Impl, if_pos rfl]
     exact toNatEqK hlt
   · dsimp only [sizeCarrier_2]
-    rw [if_neg memComplSingletonIff, if_neg h21]
+    rw [if_neg argumentInProof_436, if_neg h21]
     exact toNatEqK hlt
 
 theorem sizeCarrierEqX_2 (hH : 2 ≤ H) (x : SizeCarrier_3 H N') :

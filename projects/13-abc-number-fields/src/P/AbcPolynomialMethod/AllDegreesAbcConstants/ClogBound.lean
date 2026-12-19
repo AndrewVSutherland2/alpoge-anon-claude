@@ -106,7 +106,7 @@ theorem logGramSchmidt : NormedAddCommGroupInnerProduct_10 := by
   have hij' : (j : ℕ) - ((j : ℕ) - i) = i := by have := Fin.le_def.1 hij; omega
   have hmainImpl := harmonicBound g hg0 w ((j : ℕ) + 1) h0 hrec ((j : ℕ) - i) (by omega)
   have hH := harmonic_le_one_add_log ((j : ℕ) - i)
-  have differentiableOnEqExp : Real.log (((j : ℕ) - i : ℕ) : ℝ) ≤ Real.log d := by
+  have argumentInProof_397 : Real.log (((j : ℕ) - i : ℕ) : ℝ) ≤ Real.log d := by
     rcases Nat.eq_zero_or_pos ((j : ℕ) - i) with h | h
     · rw [h]; simpa using Real.log_nonneg hd
     · exact Real.log_le_log (by exact_mod_cast h) (by exact_mod_cast (by omega : (j : ℕ) - i ≤ d))

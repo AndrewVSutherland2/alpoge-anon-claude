@@ -208,13 +208,13 @@ theorem topEqLam {A : SubmoduleMaskElimMaskData} {n : ℕ} {L : LiftData A n} (h
   · rw [LiftData.ε]
     field_simp
   · nlinarith
-  · have szpiro_3 : (4 : ℝ) ≤ (L.U : ℝ) ^ 15 := by
+  · have argumentInProof_193 : (4 : ℝ) ≤ (L.U : ℝ) ^ 15 := by
       nlinarith [one_le_pow₀ (M₀ := ℝ) (a := (L.U : ℝ)) (n := 14) (by linarith),
         pow_succ (L.U : ℝ) 14]
     have e : (L.U : ℝ) ^ 15 = (L.U : ℝ) ^ 14 * L.U := pow_succ _ 14
     have hMap_56 := pow_pos U0Impl 14
     have NumberFieldIsCMCondition := sq_nonneg L.J
-    have a1 : 4 * L.J ^ 2 ≤ L.μ₁ := (mul_le_mul_of_nonneg_right szpiro_3 NumberFieldIsCMCondition).trans hJ2
+    have a1 : 4 * L.J ^ 2 ≤ L.μ₁ := (mul_le_mul_of_nonneg_right argumentInProof_193 NumberFieldIsCMCondition).trans hJ2
     rcases le_or_gt L.S.lamBinEntropy_2 0 with h | h
     · nlinarith [mul_nonpos_of_nonneg_of_nonpos hMap_56.le h]
     · have a2 : 2 * ((L.U : ℝ) ^ 14 * L.S.lamBinEntropy_2) ≤ (L.U : ℝ) ^ 15 * L.S.lamBinEntropy_2 := by
@@ -229,7 +229,7 @@ theorem expBound_94 {A : SubmoduleMaskElimMaskData} {n : ℕ} {L : LiftData A n}
   have U1Impl : (100 : ℝ) ≤ L.U := by exact_mod_cast hU
   have submoduleMatrix : (1 : ℝ) ≤ L.N := by exact_mod_cast hN
   have hm' : (m : ℝ) ≤ L.N + (L.U : ℝ) ^ 15 := by exact_mod_cast hm
-  have szpiro_3 : (1 : ℝ) ≤ (L.U : ℝ) ^ 15 := one_le_pow₀ (by linarith)
+  have argumentInProof_193 : (1 : ℝ) ≤ (L.U : ℝ) ^ 15 := one_le_pow₀ (by linarith)
   have hMap_41 : (4 : ℝ) ≤ (L.U : ℝ) ^ 5 :=
     le_trans (by linarith) (le_self_pow₀ (by linarith) (by norm_num))
   have hPowEqBy_312 : 4 * (L.U : ℝ) ^ 15 ≤ (L.U : ℝ) ^ 20 := by
@@ -248,7 +248,7 @@ theorem existsSubgroupEquivSubmodule {A : SubmoduleMaskElimMaskData} {n : ℕ} {
     (z : 𝒜 → ℝ) (k : σ' → 𝒜 → ℤ) (Z : 𝒜 → submoduleInProof_16) (V : Fin N × σ' → submoduleInProof_16)
     (elimInProof_171 : LocMeasureCondition (Sum.elim Z V) (Sum.elim z fun _ => L.x) 0) (hσ' : Fintype.card σ' ≤ L.U)
     (hk : ∀ β l, |(k β l : ℝ)| * Real.exp (3 * L.x) ≤ Real.exp (z l)) (i : Fin N) :
-    ∃ g : subgroupEquiv, subalgebraMvPolynomial (submoduleInProof_21 g Z) (eNNRealIdentity (shift k i) (Sum.elim Z V))
+    ∃ g : mixedRenamingGroup, subalgebraMvPolynomial (submoduleInProof_21 g Z) (eNNRealIdentity (shift k i) (Sum.elim Z V))
       (2 * (Fintype.card (𝒜 ⊕ Fin N × σ') : ℝ) * Real.exp (-L.x)) := by
   classical
   have hCardEqBy_63 : (Fintype.card σ' : ℝ) ≤ Real.exp L.x := by
@@ -296,7 +296,7 @@ theorem elimInlInr (typCondition_2 : TypCondition_2) (lamInProof_85 : SubmoduleD
     [Fintype σ'] [DecidableEq σ'] {N : ℕ} {Z : 𝒜 → submoduleInProof_16} (hZImpl : ∀ l, ResidueGeometry.Loc (Z l))
     (V : Fin N × σ' → submoduleInProof_16) (w : σ → 𝒜 → A.idealMvPowerSeries) (w' : σ' → 𝒜 → A.idealMvPowerSeries) (k : σ' → 𝒜 → ℤ)
     (hkerImpl : ∀ α β, natDegreeIdentity w α (k β) = 0) (a : (σ ⊕ σ') × Fin n → ℝ≥0) (y : A.M.F) (e p p' : ℝ)
-    (i : Fin N) (g : subgroupEquiv) (hrep : S.MatrixConditionZModCondition P Z (Sum.elim w w') a y e p)
+    (i : Fin N) (g : mixedRenamingGroup) (hrep : S.MatrixConditionZModCondition P Z (Sum.elim w w') a y e p)
     (hu : IsUnit (P.2 (Matrix.of fun β β' => natDegreeIdentity w' β (k β')).det))
     (hoff : subalgebraMvPolynomial (submoduleInProof_21 g Z) (eNNRealIdentity (shift k i) (Sum.elim Z V)) p') :
     S.MatrixConditionZModCondition P (Sum.elim Z V) (inlInr_103 w w' k) (inlInr_93 a i) (g • y) e (p - p') := by
@@ -396,7 +396,7 @@ theorem cardCondition_10 : TypConditionCardConditionCondition_3 := by
       (by norm_num))) hL.low.1
   have hstepImpl : D + c * L.h + L.S.lamBinEntropy ≤ L.top := by
     have hc : (c : ℝ) ≤ L.U := by exact_mod_cast epInProof_3.logLeFinrank
-    have hU2Impl : 4 * (L.U : ℝ) ≤ (L.U : ℝ) ^ 2 := by nlinarith
+    have argumentInProof_197 : 4 * (L.U : ℝ) ≤ (L.U : ℝ) ^ 2 := by nlinarith
     have hPowEqPowLePowRight_110 : (L.U : ℝ) ^ 2 ≤ (L.U : ℝ) ^ 4 := pow_le_pow_right₀ (by linarith) (by norm_num)
     have h1 := mul_le_mul_of_nonneg_right hc hh
     have h2 : 2 * ((L.U : ℝ) + 1) * L.h ≤ (L.U : ℝ) ^ 4 * L.h :=

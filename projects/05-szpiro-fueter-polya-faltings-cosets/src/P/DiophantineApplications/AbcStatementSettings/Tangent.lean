@@ -52,7 +52,7 @@ def NumberFieldProjectivizationCondition_4 : Prop := ∀ (F : Type) [Field F] [N
     ∃ y : Fin n → Fin (r + 1) → F, matrixCons_2 P.rep y ≠ 0 ∧ logHeight (matrixCons_2 P.rep y) ≤ (n + 1 + ε) * logHeight P.rep + C ∧
       ∀ (G : MvPolynomial (Fin (r + 1)) F) (e : ℕ), G.IsHomogeneous e → (∀ Q ∈ S, eval Q.rep G = 0) →
         ∀ j, ∑ l, y j l * eval P.rep (pderiv l G) = 0
-def AbcStatementPairConditionCondition : Prop := MvPolynomialIsHomogeneousCondition_93 → MatrixHomogeneousSubmoduleCondition → NumberFieldTangentCondition
+def TangentHeightBoundOfNullstellensatz : Prop := MvPolynomialIsHomogeneousCondition_93 → MatrixHomogeneousSubmoduleCondition → NumberFieldTangentCondition
 def AbcStatementPairConditionCondition_3 : Prop := AbcStatement.PairCondition_2 → NumberFieldProjectivizationCondition_4
 def MaxCandidateOrderCondition : Prop := NumberFieldTangentCondition → NumberFieldProjectivizationCondition_4 → NumberFieldMvPolynomialCondition_86
 end Arithmetic.AmpleCotangent

@@ -1,5 +1,5 @@
 import Mathlib
-import P.EllipticTranscendence.IsogenyEstimates.AffineHeight
+import P.EllipticTranscendence.IsogenyEstimates.AbsoluteLogHeight
 import P.EllipticTranscendence.IsogenyEstimates.RatFuncDenom
 
 set_option autoImplicit false
@@ -22,7 +22,7 @@ def logInProof_39 (d : ℕ) (hl : ℝ) (N : ℕ) : ℕ :=
 def NumberFieldWeierstrassCurveCondition_107 : Prop :=
   ∀ (K : Type) [Field K] [NumberField K] (W : WeierstrassCurve K) [W.IsElliptic] (N : ℕ)
     (l : AlgebraicClosure K), SubmonoidEndWeierstrassCurve W l → ¬ AlgebraicClosureToAffineCondition W → AddOrderOfAlgebraicClosureCondition W N →
-      N ≤ logInProof_39 (Module.finrank ℚ K) (affineHeightImpl l) N ^ 90
+      N ≤ logInProof_39 (Module.finrank ℚ K) (absoluteLogHeight l) N ^ 90
 
 def MatrixIsSymmHermiteHermiteData (L : PeriodPair) : Prop :=
   0 < (L.ω₂ / L.ω₁).im ∧ |(L.ω₂ / L.ω₁).re| ≤ 1 / 2 ∧ 1 ≤ ‖L.ω₂ / L.ω₁‖
@@ -109,7 +109,7 @@ def periodPair {K1 : Type} [Field K1] (l1 : K1) (r : Fin 3 → K1) : Fin 9 → K
     r 0, r 1, r 2]
 
 def canonicalHeights_2 {K1 : Type} [Field K1] [CharZero K1] (l1 : K1) (N : ℕ) : ℝ :=
-  3 * affineHeightImpl l1 + 26 * Real.log (6 * (N : ℝ))
+  3 * absoluteLogHeight l1 + 26 * Real.log (6 * (N : ℝ))
 
 def NumberFieldPolynomialCondition_2 : Prop :=
   ∀ (l : ℂ) (Λ : PeriodPairMatrixPrimData l) (ℓ : ℕ) (K1 : Type) [Field K1] [NumberField K1] (ι : K1 →+* ℂ) (l1 : K1)
@@ -130,7 +130,7 @@ def ValuationConditionDifferentiableOn : Prop :=
 
 def NumberFieldWeierstrassCurveCondition_17 : Prop :=
   ∀ (K : Type) [Field K] [NumberField K] (W : WeierstrassCurve K) [W.IsElliptic]
-    (l : AlgebraicClosure K), SubmonoidEndWeierstrassCurve W l → affineHeightImpl l ≤ affineHeightImpl W.j + 10
+    (l : AlgebraicClosure K), SubmonoidEndWeierstrassCurve W l → absoluteLogHeight l ≤ absoluteLogHeight W.j + 10
 
 def LogCondition_24 : Prop :=
   ∀ N : ℕ, 1 ≤ N → Real.log (6 * (N : ℝ)) ≤ 180 * (6 * (N : ℝ)) ^ ((1 : ℝ) / 180)

@@ -1,5 +1,5 @@
 import P.FunctionFieldValuations.LaurentExpansions.Points
-import P.FunctionFieldValuations.UltraproductFunctionFields.StatementEqProofType
+import P.FunctionFieldValuations.UltraproductFunctionFields.ValuationDivEqOfMaxDeriv
 
 noncomputable section
 namespace Arithmetic.FunctionFieldValuations.LaurentExpansions

@@ -1,6 +1,6 @@
 import Mathlib
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms.MaxMulOfNonnegApplyNatCastLeOneTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.MaxMulOfNonnegApplyNatCastLeOneTheory
 
 open PowerSeries
 
@@ -304,4 +304,4 @@ theorem powerSeriesLePow {E : Type} [Field E] (v : AbsoluteValue E ℝ) {ι : Ty
       _ ≤ 1 * B ^ k := mul_le_mul_of_nonneg_right hα1 (by positivity)
       _ = B ^ k := one_mul _
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms.MaxMulOfNonnegApplyNatCastLeOneTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.MaxMulOfNonnegApplyNatCastLeOneTheory

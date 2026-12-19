@@ -4,8 +4,8 @@ public import P.GaloisReductionEstimates.LiftingModels.TopToExt
 public import P.GaloisReductionEstimates.LiftingModels.ResTop
 import P.GaloisReductionEstimates.LiftingModels.HuMove
 import P.Framework.PointHyperplaneModels.EmbeddingsAndLimits.Setoid
-import P.Framework.PrimePowerFiltrations.EquivariantRules.GeneralPosition
-import P.GaloisReductionEstimates.EquivariantFamilies.ZilberPinkHeightsIdentity
+import P.Framework.PrimePowerFiltrations.EquivariantRules.IsUniformEncoding
+import P.GaloisReductionEstimates.EquivariantFamilies.EntropyDistBound
 
 namespace ArithmeticProofFramework.ZerosVariant
 end ArithmeticProofFramework.ZerosVariant
@@ -16,8 +16,8 @@ open ArithmeticProofFramework.ZerosVariant
 noncomputable section
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.TEqIndepTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.TEqIndepTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -85,18 +85,18 @@ theorem existsValuationSubringNeZero_2 (hH : NeZeroMeasurableConditionCondition 
       exact ((iffCardSubmoduleIndep (E := fun α : {α // α ≠ α₀} => Ls α.1)).mp hConstantZeroIdentity).1 ⟨α, hα⟩
   set y := K.U.rationalPointEqOne N hN submoduleExpIdentity_33 with hy
   have minpolyInProof_4 : IsPolarToInvariants y := by
-    rw [hy]; unfold ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.NeZeroCardLogPartData.rationalPointEqOne
+    rw [hy]; unfold ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.NeZeroCardLogPartData.rationalPointEqOne
     exact matrixConditionSpan w _ fun α _ => (K.U.idealUpdateMembership α (N α) _ _).topInProof_2 (submoduleExpIdentity_33 α) (hunif α)
   have nonnegativeGt : ResidueGeometry.IsFixedByStabilizer T y := by
-    rw [hy]; unfold ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.NeZeroCardLogPartData.rationalPointEqOne
+    rw [hy]; unfold ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.NeZeroCardLogPartData.rationalPointEqOne
     exact submoduleMatrixGtSpan w _ fun α _ =>
       ((K.U.idealUpdateMembership α (N α) _ _).fix (submoduleExpIdentity_33 α) (hunif α)).mono (fun o o' h => congrFun h α)
-  have htop : B.top w.W = entropyFiltration w.W X := FamElimInrDepNilData.Is.top (W := w.W) hBX
-  have ihInProof_2 : L2Filtration.IsOpposite (B.top w.W) (B.existsCharZeroIsAlgClosed w.W) := topInProof_6 w.toSubmoduleMaskElimMaskData B
+  have htop : B.top w.W = entropyFiltration w.W X := RenamedBlock.Is.top (W := w.W) hBX
+  have ihInProof_2 : L2Filtration.IsOpposite (B.top w.W) (B.smulNegCoordinateFiltration w.W) := topInProof_6 w.toSubmoduleMaskElimMaskData B
   have hTopEqDetLog : QuantitativeCondition w.toSubmoduleMaskElimMaskData (B.top w.W) := htop ▸ setoidKer_2 hBX.detLog
-  have hMulEqMono : QuantitativeCondition w.toSubmoduleMaskElimMaskData (B.existsCharZeroIsAlgClosed w.W) := renamingConditionSubmodule B
+  have hMulEqMono : QuantitativeCondition w.toSubmoduleMaskElimMaskData (B.smulNegCoordinateFiltration w.W) := renamingConditionSubmodule B
   have hk := topEqMatrix w.toSubmoduleMaskElimMaskData B minpolyInProof_4 (IsFixedByStabilizer.existsMvPolynomialAeval (W := w.W) nonnegativeGt hByIdentity_3)
-  have hr : L2Filtration.IsOpposite (w.toSubmoduleMaskElimMaskData.resInProof p (B.top w.W)) (w.toSubmoduleMaskElimMaskData.resInProof p (B.existsCharZeroIsAlgClosed w.W)) := by
+  have hr : L2Filtration.IsOpposite (w.toSubmoduleMaskElimMaskData.resInProof p (B.top w.W)) (w.toSubmoduleMaskElimMaskData.resInProof p (B.smulNegCoordinateFiltration w.W)) := by
     simpa only [one_smul] using resTop w.toSubmoduleMaskElimMaskData p B 1
   have hrk := resEqMatrix w.toSubmoduleMaskElimMaskData p hTopEqDetLog hMulEqMono ihInProof_2 ihInProof_2 hk.1 hr
   have hred : w.resInProof p (B.top w.W) = entropyFiltration (w.A.res p.1.P) X := by
@@ -106,4 +106,4 @@ theorem existsValuationSubringNeZero_2 (hH : NeZeroMeasurableConditionCondition 
   rw [matrixIdentity y, hk.2.1] at this
   exact this.le
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.TEqIndepTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.TEqIndepTheory

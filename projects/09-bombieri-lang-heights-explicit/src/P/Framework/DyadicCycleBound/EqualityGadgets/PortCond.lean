@@ -18,7 +18,7 @@ variable {H D : Type} [Fintype H] [Fintype D] [AddCommGroup H]
 
 def elimInr_21 (p : Option (Bool × H)) (b : Bool) : Bool × H ⊕ Bool := p.elim (.inr b) fun s => cond b (.inr s.1) (.inl s)
 
-lemma inlGt_7 {𝓦 : ZeroRelativeInequalityAtSubmodule} {Λ : Type} {z : ℕ} (cl : Bool → Fin z → Λ) (s : H → ℕ) :
+lemma inlGt_7 {𝓦 : TensorClass} {Λ : Type} {z : ℕ} (cl : Bool → Fin z → Λ) (s : H → ℕ) :
     subsemiringMvPolynomial (11 * ∑ f, s f) elimInr_21 (fun p => p.elim (∑ f, s f) fun t => s t.2) fun x : Bool × H ⊕ Bool → Λ → 𝓦.W =>
       adjoinEqTop (∀ t : Σ f, {j : Fin z // j < s f},
         x (.inl (false, t.1)) (cl false t.2) = x (.inl (true, t.1)) (cl true t.2)) := by
@@ -78,7 +78,7 @@ lemma portGt (port : D × Bool ↪ H) {𝒜 : SubmoduleFinAttributeCandData} {R 
       · exact le_trans (by simp only [Option.elim]; omega) this
       · have k := single_le_sum (f := fun f => n k (ε (o, f)) ω) (fun _ _ => zero_le) (mem_univ p.2)
         exact le_trans (by simp only [Option.elim]; omega) this,
-      hz k o ω, inlGt_7 (𝓦 := 𝒜.relativeInequalityAt_3) (cl k) _⟩)
+      hz k o ω, inlGt_7 (𝓦 := 𝒜.tensorClass) (cl k) _⟩)
     (fun ω hω => by
       have := hB ω hω
       simp only [← ε.sum_comp, Fintype.sum_prod_type] at this

@@ -1,6 +1,6 @@
 module
 
-public import P.ResidueBoxFamilies.BoxPlaceSplittings.ArtinLSeries
+public import P.ResidueBoxFamilies.BoxPlaceSplittings.PlaceShiftAndCarryDigits
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.SmulIdentity
 public import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.SpanIdentity
 public import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.Surjective
@@ -50,7 +50,7 @@ theorem boxGtSqrt {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterT
     (hLogLePow_11 : ∀ α, Real.log (Q α) ≤ sc.T ^ (1 / 1000 : ℝ)) {st' : σ → ℕ → ℝ → ℝ≥0}
     (J' : ∀ α, w.AtTopMeasureCondition sc (e.matrixInProof_10 a Q α) (st' α)) (famZMod_32 : ∀ π, w.AtTopMeasureCondition sc (Q (e.lo π)) (st' (e.lo π))) :
     CondSuccCondition (distDistBound 1 e.boxInProof_4 (famBox_6 e fixInProof_2 (fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (fun π => (famZMod_32 π).toNeZeroSubmoduleZModDigitsData.toFamImpl)))
-      (distDistBound 1 e.boxInProof_4 (FamImpl.productSubmodules fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl))
+      (distDistBound 1 e.boxInProof_4 (FamImpl.pi fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl))
       (ResidueFamilyEstimates.oneInProof sc 2 * Real.sqrt (Fintype.card σ)) := by
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := le_trans (one_le_pow₀ (by norm_num)) hT.1
   have hT0Impl : (0 : ℝ) < sc.T := by linarith
@@ -85,8 +85,8 @@ theorem boxGtSqrt_2 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultrafilte
     (boxInProof_31 : ∀ π, Hn * sc.T ^ 4 * Q (e.lo π) ≤ Q (e.up π)) (hQ : ∀ α, (q α : ℝ) * sc.T ^ 10 ≤ Q α)
     (hLogLePow_11 : ∀ α, Real.log (Q α) ≤ sc.T ^ (1 / 1000 : ℝ)) {st' : σ → ℕ → ℝ → ℝ≥0}
     (J' : ∀ α, w.AtTopMeasureCondition sc (e.matrixInProof_10 a Q α) (st' α)) (famZMod_32 : ∀ π, w.AtTopMeasureCondition sc (Q (e.lo π)) (st' (e.lo π))) :
-    CondSuccCondition (toExtLeMatrix 1 e.boxInProof_4 e.mvPowerSeries_5 (FamImpl.productSubmodules fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl))
-      (FamImpl.productSubmodules fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl)
+    CondSuccCondition (toExtLeMatrix 1 e.boxInProof_4 e.mvPowerSeries_5 (FamImpl.pi fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl))
+      (FamImpl.pi fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl)
       (ResidueFamilyEstimates.oneInProof sc 2 * Real.sqrt (Fintype.card σ)) := by
   classical
   intro X hX
@@ -96,7 +96,7 @@ theorem boxGtSqrt_2 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultrafilte
   have hSubmoduleMatrixEqFix_2 : ∀ α, IsFixedByStabilizer (fun o => X o α) (u α) := fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl.fix _ (hXc α)
   have isUnitSubmoduleSubfield : ∀ α, IsPolarToInvariants (u α) := fun α => matrixCondition_4 w.A.prod ((J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl.mean _ (hXc α))
   obtain ⟨K, hK, hKMembership_3, hKN⟩ := matrixConditionMembership hXI (x := u) fun α => ⟨isUnitSubmoduleSubfield α, hSubmoduleMatrixEqFix_2 α⟩
-  have hy : (FamImpl.productSubmodules fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y X =
+  have hy : (FamImpl.pi fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y X =
       boxSum (Finset.univ.filter fun α => ¬ e.BoxCondition_3 α) u ⊞₂ boxSum (Finset.univ.filter fun α => e.BoxCondition_3 α) u := by
     have hU : (Finset.univ : Finset σ) =
         (Finset.univ.filter fun α => ¬ e.BoxCondition_3 α) ∪ Finset.univ.filter fun α => e.BoxCondition_3 α := by

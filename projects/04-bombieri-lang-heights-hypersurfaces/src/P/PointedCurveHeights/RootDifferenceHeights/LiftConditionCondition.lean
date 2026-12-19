@@ -44,7 +44,7 @@ def LiftConditionCurvesCondition_2 : Prop := SizeDepthCondition → MaxIoiCondit
   LiftCondition_210 (fun d _ => NatDegreeDiscrCondition d) fun d _ ε B => 3 ≤ d → NatDegreeDiscrCondition_3 d ε B
 def LiftConditionCurvesCondition : Prop := SizeDepthCondition → MvPolynomialIsHomogeneousCondition_39 →
   LiftCondition_210 (fun d _ ε B => 3 ≤ d → NatDegreeDiscrCondition_3 d ε B) fun d _ ε B => 3 ≤ d → MvPolynomialIsHomogeneousCondition_31 d ε B
-def CurvesLiftConditionCondition : Prop := CurvesImpl.NumberFieldInjectiveCondition_2 → CurvesImpl.NumberFieldInjectiveCondition_4 →
+def CurvesLiftConditionCondition : Prop := SuperellipticBounds.NumberFieldInjectiveCondition_2 → SuperellipticBounds.NumberFieldInjectiveCondition_4 →
   LiftCondition_210 NumberFieldFinrankCondition_190 fun d r ε B => ∀ m, m ∣ d → d < m * (d - 2) → NumberFieldFinrankCondition_246 d m r ε B
 def LiftConditionCondition_19 : Prop :=
   LiftCondition_210 (fun d _ ε B => 3 ≤ d → MvPolynomialIsHomogeneousCondition_31 d ε B) fun d _ ε B => 3 ≤ d → ∀ m, 0 < m → MvPolynomialIsHomogeneousCondition_58 d m ε B

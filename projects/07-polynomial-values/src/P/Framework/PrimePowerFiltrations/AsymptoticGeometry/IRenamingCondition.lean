@@ -62,8 +62,8 @@ theorem projIdentity_10 {o : X} (ho : ∀ g : mixedRenamingGroup, g • o = o) {
     have mem := renamingDisjointMembership hQ hσ hA hy
     refine ⟨σ • y, sub J' indepFunGt.2.1 mem, mem g I' q hg indepFunGt.2.2.symm, le_of_eq ?_⟩
     rw [← dist_smul σ u y, hu σ _ hσ.renaming.1 hA]
-  have statement_eq_proof_type : ∀ J, Disjoint J A → proj (renamingDisjoint X Q J) u = proj (closure D) u := fun J hJImpl =>
+  have argumentInProof_159 : ∀ J, Disjoint J A → proj (renamingDisjoint X Q J) u = proj (closure D) u := fun J hJImpl =>
     projIdentity_4 (cc J) hD ((sub J hJImpl).trans subset_closure) (monotoneRenamingDisjoint Q (Finset.empty_subset J) fixed)
-  rw [statement_eq_proof_type J hJImpl, statement_eq_proof_type ∅ (Finset.disjoint_empty_left A)]
+  rw [argumentInProof_159 J hJImpl, argumentInProof_159 ∅ (Finset.disjoint_empty_left A)]
 
 end ArithmeticProofFramework.ResidueGeometry.ILeSqrtOfSqLeTheory

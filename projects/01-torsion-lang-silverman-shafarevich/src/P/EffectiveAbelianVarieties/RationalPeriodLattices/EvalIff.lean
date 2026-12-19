@@ -10,7 +10,7 @@ variable {g k : ℕ} {C : Type} [AddCommGroup C] {Γ : Subgroup (RingAut ℂ)} (
 
 private theorem kerGt {F : V (Fin g) → ℂ} (h : X.AddSubmonoidModelCondition F) :
     ActionCondition X.Ω (X.map.comp (addMonoidHomMk g)).ker (16 ^ 2) fun a => F (16 • a) := by
-  obtain ⟨⟨f, hf, e⟩, mapsToIdentity⟩ := h
+  obtain ⟨⟨f, hf, e⟩, argumentInProof_484⟩ := h
   refine ⟨⟨fun z => f ((16 : ℂ) • z), by fun_prop, fun a => ?_⟩, fun l hl =>
     funext fun a => ?_⟩
   · simp only [e, ← Nat.cast_smul_eq_nsmul ℝ, Prod.smul_fst, symEq_2, smulFstSmulSndEq, smul_dotProduct,
@@ -18,7 +18,7 @@ private theorem kerGt {F : V (Fin g) → ℂ} (h : X.AddSubmonoidModelCondition 
     congr 2
     push_cast
     ring
-  rw [← congrFun (mapsToIdentity _ hl) (16 • a), algebraicIndependentEqZero, algebraicIndependentEqZero, smul_add, symIdentity_23, symIdentity_18]
+  rw [← congrFun (argumentInProof_484 _ hl) (16 • a), algebraicIndependentEqZero, algebraicIndependentEqZero, smul_add, symIdentity_23, symIdentity_18]
   congr 2
   push_cast
   rw [← mul_assoc, ← mul_assoc]
@@ -62,7 +62,7 @@ theorem existsMassInt : ∃ Y, X.MeasureMassUnivIntegrableData Y := by
     have := QuotientAddGroup.eq_iff_sub_mem.1 ((hΦ σ _ _ fun _ => hb).symm.trans h)
     rw [AddMonoidHom.mem_ker, map_sub, sub_eq_zero] at this
     exact hb.trans this
-  have atTopAlgebraMap {σ n a a'} (h : MatrixAlgCondition (Φ σ) n a a') :
+  have argumentInProof_451 {σ n a a'} (h : MatrixAlgCondition (Φ σ) n a a') :
       X.action σ (X.map ((n : ℝ)⁻¹ • existsEncArr a)) = X.map ((n : ℝ)⁻¹ • existsEncArr a') := by
     simpa [π, addMonoidHomMk, actionEq_2] using (action _ _ _).1 h
   refine ⟨⟨X.Ω, π.ker, Φ, X.pNeEval, X.ne_zero, fun a h => PadicAlgClRingAutTheory.submoduleIff_7.2 (X.integral _ h), up, fun σ a b => ?_,
@@ -72,8 +72,8 @@ theorem existsMassInt : ∃ Y, X.MeasureMassUnivIntegrableData Y := by
     refine ⟨8 * N, n₀, fun a' b' h h' => ?_⟩
     obtain ⟨F, -, -, law⟩ := X.conjugate σ
     obtain ⟨U, d, hU⟩ := law (N * (8 * N)) (by positivity)
-    replace h := atTopAlgebraMap h
-    replace h' := atTopAlgebraMap h'
+    replace h := argumentInProof_451 h
+    replace h' := argumentInProof_451 h'
     rw [← aIdentity_8 n₀ (existsEncArr a), ← mul_smul] at ha
     rw [← aIdentity_8 n₀ (existsEncArr b), ← mul_smul] at hb
     rw [← Complex.ofReal_ratCast, ← Complex.ofReal_ratCast, ← symIdentity_11, ← symIdentity_11, ← aIdentity_8 n₀ (existsEncArr a),
@@ -104,7 +104,7 @@ theorem existsMassInt : ∃ Y, X.MeasureMassUnivIntegrableData Y := by
       exact hb (by simp [ThetaCharacteristics.K.inlIdentity, algebraicIndependentEqZero, this])
     obtain ⟨N, N₀, ha, -⟩ := order a a
     refine ⟨N, N₀, fun a' h => ?_⟩
-    simpa only [mul_smul, aIdentity_8 N₀] using c N _ _ N₀ (by rwa [sq, mul_smul, aIdentity_8 N₀]) (atTopAlgebraMap h)
+    simpa only [mul_smul, aIdentity_8 N₀] using c N _ _ N₀ (by rwa [sq, mul_smul, aIdentity_8 N₀]) (argumentInProof_451 h)
 
 noncomputable def evalIff {t : ℕ} (t₀ : t ≠ 0) : UniformlyEncardCondition g (t * k) C Γ where
   Ω := X.Ω
@@ -170,7 +170,7 @@ theorem MeasureMassUnivIntegrableData.evalIffGtMul {ι : Type} {ψ : ι → V (F
     have move : MatrixAlgCondition (Y.action σ) n (n • x) (n • x') := by
       rw [MatrixAlgCondition, smul_comm, smul_comm _ n, aIdentity_9 n₀, aIdentity_9 n₀, h.hActionIff, hx, hx']
       exact e
-    obtain ⟨y, hy⟩ := Y.relativeInequalityAtGtInl σ (mul_ne_zero two_ne_zero n₀) (n • x)
+    obtain ⟨y, hy⟩ := Y.exists_matrixAlgCondition σ (mul_ne_zero two_ne_zero n₀) (n • x)
     obtain ⟨l, hl, rfl⟩ := move.aEqAdd (hy.mono (by omega) (dvd_mul_left n 2)) n₀
     obtain ⟨z, hz⟩ := Y.zIdentity_9 hl (move.lMembership n₀ mem)
     beta_reduce

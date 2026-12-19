@@ -26,16 +26,16 @@ theorem errBound_3 {d : ArakelovDegree A} {C : ℝ} (hA : d.NumberFieldAlgebraMa
       ∀ P, dist (A.reduceFiltration P (massOnePoint A y)) (resInProof_9 A P fun v => A.reduceFiltration P (y v)) ^ 2 ≤ 12 * ρ * err P := by
   obtain ⟨D, hg, rfl, hR⟩ := equivFinIdentity (M := A.M) injectiveOnePoint (ρ := fun _ => ρ) hρ
   let E : ArithmeticGaussianGeometry.SupportMonomialDataMatrixDegData A 3 := ⟨D, matrixInProof_228, fun v => (hg v).trans (matrixIdentity_237 ℚ v), matrixEqOne_34, hf, 1, matrixLeOne⟩
-  have dEqAdd : D.sumR = 3 * ρ := by simp [BinaryForms.Data.sumR, hR]
+  have argumentInProof_457 : D.sumR = 3 * ρ := by simp [BinaryForms.Data.sumR, hR]
   have e : massOnePoint A D.z = (D.h A.mass).fiber (atTopElim (0, 1)) := by
     rw [show atTopElim (0, 1) = (0, 1) by simp [atTopElim]]
     exact oneSmulEq_2 _ D hg (valueNeZero_108 ℚ)
   have eβ : d.logInProof_14 C E (0, 1) = logInProof_66 d C D.z ρ := by
-    simp [ArakelovDegree.logInProof_14, logInProof_66, E, dEqAdd, ht]
+    simp [ArakelovDegree.logInProof_14, logInProof_66, E, argumentInProof_457, ht]
   obtain ⟨fin, hD, err, h0, hs, hd⟩ := hA.node E (0, 1) isCoprime_one_right
   rw [eβ] at hD hs
   refine ⟨e ▸ fin, ?_, e ▸ hD, err, h0, hs, fun P => ?_⟩
-  · rw [massOnePoint, oneSmulEq_2 _ D hg (valueNeZero_108 ℚ), ← dEqAdd]
+  · rw [massOnePoint, oneSmulEq_2 _ D hg (valueNeZero_108 ℚ), ← argumentInProof_457]
     exact D.onePointInfty (valueNeZero_108 ℚ)
   · obtain ⟨D', hg', hz', hR'⟩ := equivFinIdentity (M := (A.res P).M) injectiveOnePoint (ρ := fun _ => ρ)
       fun v => ArithmeticGaussianGeometry.supportMonomialRes P (hρ v)
@@ -47,7 +47,7 @@ theorem errBound_3 {d : ArakelovDegree A} {C : ℝ} (hA : d.NumberFieldAlgebraMa
     rw [e, e']
     refine h.trans_eq ?_
     change 4 * (D.sumR : ℝ) * _ = _
-    rw [dEqAdd]
+    rw [argumentInProof_457]
     push_cast
     ring
 

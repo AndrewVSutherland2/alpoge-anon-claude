@@ -10,7 +10,7 @@ namespace Arithmetic.AbelianHeights.ThetaNullHeight.ValuationConditionArithmetic
 
 open MvPolynomial Arithmetic.V.EffectiveForm Fintype Arithmetic.EffectiveAlgebra
 
-def ValuationConditionArithmetic_3 : Prop := ∀ G, ValuationCondition G → Arithmetic.AbelianHeights.ThetaNullHeight.BallEtaleSizedIteratesData G → ∀ (E : FieldCharZeroCharZeroQuotData) (s : ℕ)
+def ValuationConditionArithmetic_3 : Prop := ∀ G, IsGrowthFunction G → Arithmetic.AbelianHeights.ThetaNullHeight.BallEtaleSizedIteratesData G → ∀ (E : FieldCharZeroCharZeroQuotData) (s : ℕ)
   (F : Polynomial (MvPolynomial E.τ ℤ)) (Y : E.K) (κ : Type) [Fintype κ] (x : κ → E.K),
   card E.τ ≤ s → card κ ≤ s → F.Monic → NatDegreeBoundedDegreeCondition s F →
   (∀ P : Polynomial (MvPolynomial E.τ ℤ), P.eval₂ (aeval E.y).toRingHom Y = 0 ↔ F ∣ P) →

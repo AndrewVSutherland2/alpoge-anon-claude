@@ -14,10 +14,10 @@ open W (PowLePowRightOneLeTwoCondition CardCondition)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 attribute [local irreducible] PureShimuraBounds.A SiegelOptimalBounds.E
 variable {g m N : ℕ} {τ τ' : Pt g} {V : Fin m → matrixSymplecticGroup g ℤ}
-theorem addBound_673 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) {c : ℝ} (hc : 0 < c) (matrixGeneralLinearGroup_2 : g ≤ submoduleInProof_30) (matrixInProof_11 : c⁻¹ ≤ submoduleInProof_30) : ∃ C ≤ PureShimuraBounds.A 3 submoduleInProof_30, ∀ (τ : Pt g) (A : matrixSymplecticGroup g ℤ) (N : ℕ), MatrixIsSymmHermiteHermiteData c τ → derivationInProof A ∈ subringMatrix_4 τ → traceLeMul A ≤ N →
+theorem addBound_673 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) {c : ℝ} (hc : 0 < c) (matrixGeneralLinearGroup_2 : g ≤ submoduleInProof_30) (matrixInProof_11 : c⁻¹ ≤ submoduleInProof_30) : ∃ C ≤ PureShimuraBounds.A 3 submoduleInProof_30, ∀ (τ : Pt g) (A : matrixSymplecticGroup g ℤ) (N : ℕ), MatrixIsSymmHermiteHermiteData c τ → derivationInProof A ∈ subringMatrix_4 τ → traceLeMul A ≤ N →
     ∀ i j, |(A i j : ℝ)| ≤ (C * (N + 1) : ℕ) := by
   obtain ⟨c', β, hc', s4Impl⟩ := cardFactorial_3 g c hc submoduleInProof_30 factorialBoundIdentity matrixGeneralLinearGroup_2 matrixInProof_11
-  obtain ⟨C, β', cardGt⟩ := hcCardFactorial (idealMvPowerSeries_2 g) c' hc' _ (SiegelOptimalBounds.ContainsSpecialLinearImpl.E factorialBoundIdentity 2) (SiegelOptimalBounds.up (SiegelOptimalBounds.cardBound_14 factorialBoundIdentity matrixGeneralLinearGroup_2)) β
+  obtain ⟨C, β', cardGt⟩ := hcCardFactorial (idealMvPowerSeries_2 g) c' hc' _ (SiegelOptimalBounds.IsLarge.E factorialBoundIdentity 2) (SiegelOptimalBounds.up (SiegelOptimalBounds.cardBound_14 factorialBoundIdentity matrixGeneralLinearGroup_2)) β
   refine ⟨⌈C⌉₊, PureShimuraBounds.MatrixNatCastNatAbsTheory.submoduleSubfield_2 factorialBoundIdentity ((Nat.ceil_le.2 β').trans_eq (SiegelOptimalBounds.addIdentity_3 5 2 submoduleInProof_30)), fun τ A N r a1 a2 i j => ?_⟩
   obtain ⟨-, j1Impl, j2Impl, -⟩ := (coefficientNormInProof_2 g).1 τ r.1
   replace j1Impl : _ = _ := j1Impl
@@ -51,11 +51,11 @@ theorem addBound_673 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureS
       ← mul_assoc (J (Fin g) ℤ) (J _ _), one_mul, mul_one]
   · push_cast
     exact mul_le_mul_of_nonneg_right (Nat.le_ceil C) (by positivity)
-theorem powBoundInProof_1857 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) (base : SiegelModularVarieties.SubringBaseCondition) (liftExistsNatGe : ContainsSpecialLinearLieCondition_3) {c : ℝ} (hc : 0 < c) (matrixGeneralLinearGroup_2 : g ≤ submoduleInProof_30) (matrixInProof_11 : c⁻¹ ≤ submoduleInProof_30) : ∃ κ ≤ PureShimuraBounds.A 12 submoduleInProof_30, ∀ (τ : Pt g) m (V : Fin m → matrixSymplecticGroup g ℤ) (N : ℕ), MatrixIsSymmHermiteHermiteData c τ →
+theorem powBoundInProof_1857 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) (base : SiegelModularVarieties.SubringBaseCondition) (liftExistsNatGe : ContainsSpecialLinearLieCondition_3) {c : ℝ} (hc : 0 < c) (matrixGeneralLinearGroup_2 : g ≤ submoduleInProof_30) (matrixInProof_11 : c⁻¹ ≤ submoduleInProof_30) : ∃ κ ≤ PureShimuraBounds.A 12 submoduleInProof_30, ∀ (τ : Pt g) m (V : Fin m → matrixSymplecticGroup g ℤ) (N : ℕ), MatrixIsSymmHermiteHermiteData c τ →
     (∀ k, derivationInProof (V k) ∈ subringMatrix_4 τ ∧ traceLeMul (V k) ≤ N) → (∀ k l, V k * V l = V l * V k) →
     ofRealIdentity τ ∈ Submodule.span ℝ (Set.range fun k => matrixInProof_33 (V k)) → ∃ N', EncArrTopEncData τ N' ∧ (N' : ℝ) ≤ (N + 2) ^ κ := by
   obtain ⟨C, hAevalEqDFunLike, en⟩ := addBound_673 factorialBoundIdentity hc matrixGeneralLinearGroup_2 matrixInProof_11
-  obtain ⟨b, hCardEqPolynomialIdentity, Z⟩ := ThetaFunctions.Z.cardMatrix_2 ThetaFunctions.residueIffSub (idealMvPowerSeries_2 g) _ (SiegelOptimalBounds.ContainsSpecialLinearImpl.E factorialBoundIdentity 1) (SiegelOptimalBounds.cardBound_14 factorialBoundIdentity matrixGeneralLinearGroup_2)
+  obtain ⟨b, hCardEqPolynomialIdentity, Z⟩ := ThetaFunctions.Z.cardMatrix_2 ThetaFunctions.residueIffSub (idealMvPowerSeries_2 g) _ (SiegelOptimalBounds.IsLarge.E factorialBoundIdentity 1) (SiegelOptimalBounds.cardBound_14 factorialBoundIdentity matrixGeneralLinearGroup_2)
   replace hCardEqPolynomialIdentity := PureShimuraBounds.MatrixNatCastNatAbsTheory.submoduleSubfield_2 factorialBoundIdentity (hCardEqPolynomialIdentity.trans_eq (SiegelOptimalBounds.addIdentity_3 2 1 submoduleInProof_30))
   obtain ⟨κ, hCardEqPolynomialIdentity_2, H⟩ := liftExistsNatGe g c hc submoduleInProof_30 factorialBoundIdentity matrixGeneralLinearGroup_2 matrixInProof_11
   replace hCardEqPolynomialIdentity_2 := PureShimuraBounds.MatrixNatCastNatAbsTheory.submoduleSubfield_2 factorialBoundIdentity hCardEqPolynomialIdentity_2
@@ -84,7 +84,7 @@ theorem powBoundInProof_1857 {submoduleInProof_30 : ℕ} (factorialBoundIdentity
   exact ⟨N', ⟨_, ⟨ad, fun A hA B hB => (a3 A hA.1 B hB.1).symm ▸ zero_mem _⟩, b1Impl⟩,
     b2Impl.trans (T.up x2Impl (by positivity) (T.up x2Impl (by positivity) le_rfl b) κ)⟩
 theorem containsSpecialLinearFactorial (base : SiegelModularVarieties.SubringBaseCondition) (g1 : FromBlocksUCondition) (liftExistsNatGe : ContainsSpecialLinearLieCondition_3) : PureShimuraBounds.MatrixNatCastNatAbsTheory.ValuationConditionInrInlCondition := fun g M c₁ valuationLtOne ht => by
-  have factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl c₁ := valuationLtOne.factorialBound
+  have factorialBoundIdentity : PureShimuraBounds.IsLarge c₁ := valuationLtOne.factorialBound
   have hM := valuationLtOne.aIdentity
   have matrixGeneralLinearGroup_2 := valuationLtOne.subalgebraBound_2
   have hc : (0 : ℝ) < 1 / SiegelModularVarieties.N.polynomialIdentity g := one_div_pos.2 (by exact_mod_cast SiegelModularVarieties.N.polynomialIdentityPos g)
@@ -154,13 +154,13 @@ theorem containsSpecialLinearFactorial (base : SiegelModularVarieties.SubringBas
       fun i => ⟨(hs i).1, W.ConsInjectiveIffLinearIndependentTheory.mono (hs i).2 ?_⟩⟩
     have inlInr_2 : (0 : ℝ) ≤ N := N.cast_nonneg
     have x2Impl : (2 : ℝ) ≤ N + 2 := by linarith
-    have logLeNatAbs : 0 ≤ Real.log (3 * N') := by exact_mod_cast Real.log_natCast_nonneg (3 * N')
+    have argumentInProof_481 : 0 ≤ Real.log (3 * N') := by exact_mod_cast Real.log_natCast_nonneg (3 * N')
     refine (T.up x2Impl (by positivity) (le_trans ?_ (starRingEndEqPadicAlgCl _ _ x2Impl)) _).trans (pow_le_pow_right₀ (by linarith) hFinrankEqRepeat)
     have y1Impl : (S.card : ℝ) ≤ (N + 2) ^ ((2 * C + 1 + 1) * (g + g) ^ 4) := by
       rw [pow_mul]
       exact le_trans (by exact_mod_cast sc) (pow_le_pow_left₀ (by positivity) (starRingEndEqPadicAlgCl (2 * C + 1) 1 x2Impl) _)
     have y2 : Real.log (3 * N') ≤ 3 * (N + 2) ^ κ := (Real.log_le_self (by positivity)).trans (by linarith)
-    refine (mul_le_mul (Nat.cast_le.2 k2Impl) y2 logLeNatAbs (by positivity)).trans ?_
+    refine (mul_le_mul (Nat.cast_le.2 k2Impl) y2 argumentInProof_481 (by positivity)).trans ?_
     rw [pow_add]
     push_cast
     refine le_of_le_of_eq (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left y1Impl C'.cast_nonneg)

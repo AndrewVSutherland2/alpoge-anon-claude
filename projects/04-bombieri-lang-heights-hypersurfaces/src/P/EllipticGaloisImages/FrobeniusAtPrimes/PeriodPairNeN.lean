@@ -175,7 +175,7 @@ private lemma sqrtEqZero (hJImpl : PeriodPairCondition) : modularFormDiscriminan
   simp
 
 private lemma upperHalfPlaneIdentity (hF : CorollariesCondition) (hJImpl : PeriodPairCondition) : modularFormDiscriminant UpperHalfPlane.I = 1728 := by
-  have hValueNeZero_19 : periodPair_8 UpperHalfPlane.I = 0 := by
+  have argumentInProof_432 : periodPair_8 UpperHalfPlane.I = 0 := by
     rw [periodPair_8, PeriodPair.g₃, periodPairEqZero_8]
     simp
   by_cases hc₄ : periodPair_6 UpperHalfPlane.I = 0
@@ -185,7 +185,7 @@ private lemma upperHalfPlaneIdentity (hF : CorollariesCondition) (hJImpl : Perio
       simp
     obtain ⟨g, hg⟩ := (hF.2 sqrtInProof_20 UpperHalfPlane.I).1 h0
     exact sqrtNeUpperHalfPlane g hg
-  · rw [← hJImpl, periodPair_7, periodPair_5, hValueNeZero_19]
+  · rw [← hJImpl, periodPair_7, periodPair_5, argumentInProof_432]
     field_simp
     ring
 

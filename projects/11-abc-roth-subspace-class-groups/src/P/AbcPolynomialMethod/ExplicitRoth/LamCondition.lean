@@ -1,4 +1,4 @@
-import P.AbcPolynomialMethod.ExplicitRoth.ExplicitBoundsRothTheoremCondition
+import P.AbcPolynomialMethod.ExplicitRoth.PairDep
 
 section
 
@@ -95,13 +95,13 @@ theorem lamCondition_7 : LamCondition_25 := by
   intro n d t hn hd κ hκ hβ
   obtain ⟨hCardBound_13, lamInProof_90⟩ := hκ
   set β : ℝ := 1 / ((t : ℝ) + 1) with hAddIdentity_9
-  set e : ℕ := arithmeticRoth_13 n d t with he
-  set K : ℕ := arithmeticRoth_12 n d t with hK
-  set h : ℕ := arithmeticRoth_53 n d t with hh
-  set k : ℕ := arithmeticRoth_30 n d t with hk
+  set e : ℕ := auxParamE n d t with he
+  set K : ℕ := auxParamK n d t with hK
+  set h : ℕ := paramH n d t with hh
+  set k : ℕ := sizeParam n d t with hk
   have hEEqPow : e = 32 * n * d ^ 2 * (t + 1) := rfl
   have hKEqAdd : K = (d - 1) * (n + 2) * (e + 1) := rfl
-  have hHEqFactorial : h = explicitBoundsRothTheorem (2 * (n - 1)) e + K + 4 * n := rfl
+  have hHEqFactorial : h = eliminationDegreeBound (2 * (n - 1)) e + K + 4 * n := rfl
   have hKEqFactorial : k = 6 * h + e + 8 * (d + 2) := rfl
   have hPowEqBy_124 : 64 * d ^ 2 ≤ e := by
     rw [hEEqPow]
@@ -203,14 +203,14 @@ theorem lamCondition_7 : LamCondition_25 := by
   have hcountImpl := powStrictBound_34 (n := n) (d := (d : ℝ)) (by omega) hd0Impl hCardBound_13 hDStrictBound lamInProof_90 hByIdentity_77
     (Nat.cast_nonneg ν) (by linarith) lamInProof_91
   refine ⟨K, h, e, t₀, ν, κ - 2, ?_, ?_, by omega, by linarith, hcountImpl⟩
-  · unfold ArithmeticRothCondition_8
+  · unfold FormBoundParams
     refine ⟨by omega, by omega, by omega, by omega, by omega, by omega, by omega, by omega,
       by linarith, ?_, ?_⟩
     · linarith [mul_le_mul_of_nonneg_right hAddIdentity_77 hCastNonnegIdentity_2]
     · have hMatrixBound : (κ + β) * (x - 5 * n) ≤ (κ + β) * ((t₀ : ℝ) - 1) :=
         mul_le_mul_of_nonneg_left (by linarith) (by linarith)
       linarith [mul_le_mul_of_nonneg_left hAddIdentity_77 (by positivity : (0 : ℝ) ≤ 5 * n)]
-  · unfold ExplicitBoundsRothTheoremCondition
+  · unfold AuxParamsAdmissible
     exact ⟨by omega, by omega, Nat.mul_le_mul_left _ (by omega), by omega, by omega, by omega⟩
 
 end ExplicitBounds.RothTheorem

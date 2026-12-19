@@ -65,8 +65,8 @@ theorem logDetNeEval {σ : Type} (Nf logDet : σ → Polynomial ℂ) (Q : MvPoly
   | C a => exact ⟨Polynomial.C a, 1, fun s _ => ⟨by simp, by simp⟩⟩
   | add p q hp hq =>
     obtain ⟨colIdentityMemValuationSubring, E1Impl, h1⟩ := hp
-    obtain ⟨BinaryPolynomialImpl, E2, h2⟩ := hq
-    refine ⟨colIdentityMemValuationSubring * E2 + BinaryPolynomialImpl * E1Impl, E1Impl * E2, fun s hs => ?_⟩
+    obtain ⟨argumentInProof_136, E2, h2⟩ := hq
+    refine ⟨colIdentityMemValuationSubring * E2 + argumentInProof_136 * E1Impl, E1Impl * E2, fun s hs => ?_⟩
     obtain ⟨e1, f1⟩ := h1 s hs
     obtain ⟨e2, f2⟩ := h2 s hs
     refine ⟨by simp [e1, e2], ?_⟩
@@ -164,7 +164,7 @@ theorem hgoodPolynomial : JInvariantUnlikelyIntersections.I.IndepConditionOverCo
     intro k
     exact (Polynomial.continuous (logDet k)).continuousAt.eventually_ne (by simpa using hDne 0 k)
   let x : ℂ → X.S0 → ℂ := fun s k => (Nf k).eval s / (logDet k).eval s
-  have rEqZero : (fun s => eval (x s) Q) =ᶠ[𝓝 0] fun _ => (0 : ℂ) := by
+  have argumentInProof_438 : (fun s => eval (x s) Q) =ᶠ[𝓝 0] fun _ => (0 : ℂ) := by
     filter_upwards [logHeightLeFinrank] with s hs
     obtain ⟨hE, h1⟩ := hpreimageSub s hs
     rw [hP0, Polynomial.eval_zero] at h1
@@ -197,7 +197,7 @@ theorem hgoodPolynomial : JInvariantUnlikelyIntersections.I.IndepConditionOverCo
     linear_combination (P.e k : ℂ) * ((γ k 0 0 : ℂ) * (γ k 1 1 : ℂ) - (γ k 0 1 : ℂ) * (γ k 1 0 : ℂ) + 1) * hdetImpl
   have hderImpl := DerivationCMkDerivationXTheory.hasDerivAtGtEval_4 _ x v 0 hx hw Q
   have h00Impl : HasDerivAt (fun s => eval (x s) Q) 0 0 :=
-    (hasDerivAt_const (0 : ℂ) (0 : ℂ)).congr_of_eventuallyEq rEqZero
+    (hasDerivAt_const (0 : ℂ) (0 : ℂ)).congr_of_eventuallyEq argumentInProof_438
   have hvalImpl := hderImpl.unique h00Impl
   have hx0 : x 0 = fun k : X.S0 => JInvariantUnlikelyIntersections.I.arithmeticActionInProof_3 γ P u k := by
     funext k

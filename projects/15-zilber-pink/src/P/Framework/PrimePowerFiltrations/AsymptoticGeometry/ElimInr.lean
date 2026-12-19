@@ -18,7 +18,7 @@ theorem locMono {V : MixedSampleSpace → Θ} {Z : MixedSampleSpace → Γ} {W :
     ConditionallyIndependent V (pairVariables Z W) Z := by
   have hA := mulIdentity_56 (Indep.mono h.symm (fun ω ω' e => Prod.ext e (hZImpl ω ω' e))
     (submoduleInjectiveSubmodule W) : Indep (pairVariables V Z) W)
-  refine ⟨h.2.1, Loc.evalEqZero (Loc.rootSharpMordellConjecture h.2.1 hZImpl) h.1, Loc.rootSharpMordellConjecture h.2.1 hZImpl, fun c ⟨z, w⟩ e => ?_⟩
+  refine ⟨h.2.1, Loc.evalEqZero (Loc.of_isDeterminedBy h.2.1 hZImpl) h.1, Loc.of_isDeterminedBy h.2.1 hZImpl, fun c ⟨z, w⟩ e => ?_⟩
   rcases eq_or_ne z e with rfl | hSubringMemDep
   · have e1 : (eventProbability fun ω => V ω = c ∧ pairVariables Z W ω = (z, w) ∧ Z ω = z) = _ := (propextSubmoduleEq fun ω => by
       simp only [pairVariables, Prod.mk.injEq]; tauto).trans (hA (fun p => p.1 = c ∧ p.2 = z) (· = w))

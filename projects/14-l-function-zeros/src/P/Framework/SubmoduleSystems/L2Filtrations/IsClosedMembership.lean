@@ -141,7 +141,7 @@ theorem distLeMul_4 {x y : L2Filtration L} {δ : ℝ} (hδ : 0 ≤ δ) (h₁ : x
 
 theorem isClosedBound : IsClosed {p : L2Filtration L × L2Filtration L | p.1 ≤ p.2} := IntegralMapAemeasurableTheory.isClosedBound
 
-theorem isClosedMembership {S : Set L} (hS : RealValuedLattice.isAlgClosedIsLocalRing S ⊆ S) :
+theorem isClosedMembership {S : Set L} (hS : RealValuedLattice.rankClosure S ⊆ S) :
     IsClosed {x : L2Filtration L | ∀ a, x.step a ∈ S} :=
   IntegralMapAemeasurableTheory.isClosedMembership hS
 

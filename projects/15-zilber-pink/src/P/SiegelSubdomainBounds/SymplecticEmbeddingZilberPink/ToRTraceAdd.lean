@@ -2,7 +2,7 @@ import P.SiegelSubdomainBounds.SymplecticEmbeddingZilberPink.RatFuncEqTop
 
 set_option autoImplicit false
 noncomputable section
-namespace SubdomainZilberPink.artinLSeries
+namespace SubdomainZilberPink.CliffordEmbedding
 open Matrix Complex SiegelModularVarieties
 open SubdomainZilberPink.ColIdentityBallData (singleIdentity_8 coneImpl valuationStrictBound RelEvalCondition)
 variable {m g : ℕ} {Q : Matrix (Fin m) (Fin m) ℤ}
@@ -19,7 +19,7 @@ theorem addGt_39 {Y Z : matrixSymplecticGroup g ℝ} (a : SubringIsHomogeneousOn
   rw [transpose_add, transpose_smul, add_mul, mul_add, smul_mul_assoc, mul_smul_comm, add_add_add_comm, ← smul_add, a, b,
     smul_zero, add_zero]
 section
-variable (l1 : coefficientNormImpl) {τ : Pt g} (h : τ ∈ pNeEval g) {Y Z : matrixSymplecticGroup g ℝ} (a : SubringIsHomogeneousOneData Y)
+variable (l1 : ComplexStructureFacts) {τ : Pt g} (h : τ ∈ pNeEval g) {Y Z : matrixSymplecticGroup g ℝ} (a : SubringIsHomogeneousOneData Y)
 include l1 h a
 theorem intermediateFieldAdjoin_4 : (matrixInProof_17 τ)⁻¹ * Yᵀ * matrixInProof_17 τ = ofRealIdentity τ * Y * ofRealIdentity τ := by
   have s := ((l1 g).1 τ h).1
@@ -57,7 +57,7 @@ theorem cardIdentityEqOne_2 (δ : submoduleAddSubmonoid g) : cardIdentity_2 δ�
   rw [← map_mul, ← Submonoid.coe_mul, inv_mul_cancel]; exact map_one _
 def ad (δ : submoduleAddSubmonoid g) : matrixSymplecticGroup g ℝ →ₐ[ℝ] matrixSymplecticGroup g ℝ :=
   .ofLinearMap (.mulRight ℝ (cardIdentity_2 δ⁻¹.1) ∘ₗ .mulLeft ℝ (cardIdentity_2 δ.1))
-    ((congrArg (· * _) (mul_one _)).trans (mul_eq_one_comm.1 (cardIdentityEqOne_2 δ))) fun A B => (artinLSeries.D.coeffMemW (cardIdentityEqOne_2 δ) A B).symm
+    ((congrArg (· * _) (mul_one _)).trans (mul_eq_one_comm.1 (cardIdentityEqOne_2 δ))) fun A B => (CliffordEmbedding.D.coeffMemW (cardIdentityEqOne_2 δ) A B).symm
 theorem cardIdentityIdentity_4 (δ : submoduleAddSubmonoid g) (Y : matrixSymplecticGroup g ℝ) : ad δ Y = cardIdentity_2 δ.1 * Y * cardIdentity_2 δ⁻¹.1 := rfl
 theorem traceIdentity_78 (δ : submoduleAddSubmonoid g) (Y : matrixSymplecticGroup g ℝ) : (ad δ Y).trace = Y.trace := by
   rw [cardIdentityIdentity_4, trace_mul_comm, ← mul_assoc, cardIdentityEqOne_2, one_mul]
@@ -98,16 +98,16 @@ theorem liftEqEval (δ : submoduleAddSubmonoid g) (h : subalgebraInProof_3 m ℤ
 end N
 open N
 
-theorem totalDegreeIffEval (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (alg : CharZeroFamCondition) (mapsToIdentity : AnalyticOnNhdMapsToCondition) : SubmoduleNontrivialCondition := by
+theorem totalDegreeIffEval (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (alg : CharZeroFamCondition) (argumentInProof_484 : AnalyticOnNhdMapsToCondition) : SubmoduleNontrivialCondition := by
   intro m g Q K N inlInr_2 z hz
   obtain ⟨-, q0, al, -⟩ := alg m g Q K
-  obtain ⟨p1, p2, -⟩ := mapsToIdentity m g Q K
+  obtain ⟨p1, p2, -⟩ := argumentInProof_484 m g Q K
   have sp := fun v => ((al ℝ).2.1 v).1
   have tr := fun v w => (((al ℝ).2.1 v).2 w).2.1
   have polynomialMvPolynomial : ∀ z ∈ K.ElimInrCondition_2, ∀ v, ∃ w, ofRealIdentity (K.flipCondition z) * K.comapIffValuation ℝ v * ofRealIdentity (K.flipCondition z) = K.comapIffValuation ℝ w := fun z h v =>
     let ⟨_, _, _, _, e⟩ := (p1 z h.1).2.2.2
     ⟨_, by rw [(p2 z h).2.1, e, ← map_neg]⟩
-  clear al p1 alg mapsToIdentity
+  clear al p1 alg argumentInProof_484
   obtain ⟨D, C, D0Impl, hC⟩ := cardIdentityEqSingle K
   obtain ⟨N₂, hN⟩ := exists_nat_gt (∑ i, mulSumProdUnivTwo (ofRealIdentity (K.flipCondition z)) (K.comapIffValuation ℝ (Pi.single i 1)) (K.comapIffValuation ℝ (Pi.single i 1)))
   have g0Impl := K.pos
@@ -134,7 +134,7 @@ theorem totalDegreeIffEval (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCon
     have b : ∀ Y, ad δ Y = Y + (cardIdentity_2 δ.1 * Y - Y * cardIdentity_2 δ.1) * cardIdentity_2 δ⁻¹.1 := fun Y => by
       rw [sub_mul, mul_assoc Y, mul_eq_one_comm.1 (cardIdentityEqOne_2 δ), mul_one, add_sub_cancel, cardIdentityIdentity_4]
     rw [eq_sub_of_add_eq (hy _).symm, b, eXImpl, add_mul 1, mul_add (K.comapIffValuation ℝ _) 1, one_mul, mul_one, add_sub_add_left_eq_sub,
-      mul_sub, mul_add (K.comapIffValuation ℝ _), trace_sub, trace_add, tr, tr, mulVec_mulVec, ← artinLSeries.D.mulIdentity_835, hM, mul_add Q, mul_one, Matrix.mul_smul Q]
+      mul_sub, mul_add (K.comapIffValuation ℝ _), trace_sub, trace_add, tr, tr, mulVec_mulVec, ← CliffordEmbedding.D.mulIdentity_835, hM, mul_add Q, mul_one, Matrix.mul_smul Q]
     simp only [map_mul, map_sub, hC, mul_smul_comm, smul_mul_assoc, ← smul_sub, trace_smul, smul_eq_mul, eq_intCast,
       atTopElim, mulVec_single_one, single_one_dotProduct, col_apply, map_apply, Matrix.add_apply, Matrix.smul_apply] at a ⊢
     push_cast at a ⊢
@@ -147,7 +147,7 @@ theorem totalDegreeIffEval (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCon
     have := traceIdentity_78 δ (K.comapIffValuation ℝ v * K.comapIffValuation ℝ w)
     rw [map_mul, hy, hy, add_mul, mul_add, mul_add, trace_add, trace_add, trace_add, trace_mul_comm _ (K.comapIffValuation ℝ _), h1,
       h1, tr, tr, ← vecMul_transpose, ← dotProduct_mulVec, mulVec_mulVec, mulVec_mulVec] at this
-    rw [show atTopElim ℝ (Q - Mᵀ * Q * M) = atTopElim ℝ Q - atTopElim ℝ (Mᵀ * Q * M) by ext; simp [atTopElim], artinLSeries.D.mulIdentity_835, artinLSeries.D.mulIdentity_835, sub_mulVec,
+    rw [show atTopElim ℝ (Q - Mᵀ * Q * M) = atTopElim ℝ Q - atTopElim ℝ (Mᵀ * Q * M) by ext; simp [atTopElim], CliffordEmbedding.D.mulIdentity_835, CliffordEmbedding.D.mulIdentity_835, sub_mulVec,
       dotProduct_sub, show atTopElim ℝ Mᵀ = (atTopElim ℝ M)ᵀ from rfl]
     linarith
   have s := (p2 z hz).1
@@ -193,12 +193,12 @@ theorem totalDegreeIffEval (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCon
     rw [← Submonoid.coe_mul, inv_mul_cancel]
     exact Matrix.map_one _ (map_zero _) (map_one _)
   refine ⟨h, ⟨h5.symm, Set.Subset.antisymm ?_ fun w hw => ⟨valuationStrictBound h⁻¹ w, ((p2 w hw).2.2.2.2 δ⁻¹ h⁻¹
-    (artinLSeries.D.mulEqDet h6Impl (one_mul 1) (mul_eq_one_comm.1 (t δ)) (t δ) h.mul_inv)).1, ?_⟩⟩, fun i j => ?_, h6Impl⟩
+    (CliffordEmbedding.D.mulEqDet h6Impl (one_mul 1) (mul_eq_one_comm.1 (t δ)) (t δ) h.mul_inv)).1, ?_⟩⟩, fun i j => ?_, h6Impl⟩
   · rintro _ ⟨w, hw, rfl⟩
     exact ((p2 w hw).2.2.2.2 δ h h6Impl).1
   · change atTopElim ℂ _ *ᵥ atTopElim ℂ _ *ᵥ w = w
-    rw [mulVec_mulVec, ← artinLSeries.D.mulIdentity_835, h.mul_inv, artinLSeries.D.subalgebraEqOne, one_mulVec]
+    rw [mulVec_mulVec, ← CliffordEmbedding.D.mulIdentity_835, h.mul_inv, CliffordEmbedding.D.subalgebraEqOne, one_mulVec]
   · rw [hM, add_sub_cancel_left]
     exact (dvd_mul_right _ _).mul_right _
 
-end SubdomainZilberPink.artinLSeries
+end SubdomainZilberPink.CliffordEmbedding

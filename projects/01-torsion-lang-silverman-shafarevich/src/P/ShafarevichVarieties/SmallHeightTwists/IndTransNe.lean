@@ -37,7 +37,7 @@ open LawSubgroupBaseVarCastData
 
 theorem rangeIdentitySingleMembershipMap : SmoothHypersurfacesCondition → MvPolynomialIsHomogeneousCondition_3 → ValuationSubringMvPolynomial_4 → MvPolynomialIsHomogeneousCondition_6 → CharZeroMvPolynomialCondition_33 → CharZeroAlgebraicClosureCondition_7 → CharZeroIntermediateFieldCondition_45 := by
   classical
-  intro el constantCoeffEqAdd gi fb rangeIdentity_3 singleMembership n d K _ _ x d3 top
+  intro el constantCoeffEqAdd gi fb argumentInProof_500 singleMembership n d K _ _ x d3 top
   obtain ⟨s, ψ, g⟩ := maxLeRange el constantCoeffEqAdd gi n d
   have d0 : d ≠ 0 := by omega
   by_cases c : ∃ l, aeval x (ψ l) ≠ 0
@@ -59,7 +59,7 @@ theorem rangeIdentitySingleMembershipMap : SmoothHypersurfacesCondition → MvPo
   obtain ⟨p, m, τ, f, γ, ind, pairIdentity, al, fr⟩ := fb n d ℚ K _ 𝒯 d3 (hom x) s₀ fin fun T t O o u =>
     ⟨_, 1, (g K O x d0 (by simpa using o (d : ℚ)⁻¹)).2 ((hT O o).1 ⟨T, t, u⟩), ((constantCoeffEqAdd n _ _).1).symm⟩
   choose Q hQ using fun α => valuationEqAeval ind (al α)
-  obtain ⟨u₀, w, u0, hw, hF⟩ := rangeIdentity_3 K _ s p m x ψ τ f top c ind pairIdentity fun O o => by simpa only [hT O o] using fr O o
+  obtain ⟨u₀, w, u0, hw, hF⟩ := argumentInProof_500 K _ s p m x ψ τ f top c ind pairIdentity fun O o => by simpa only [hT O o] using fr O o
   obtain ⟨u, u1, hu⟩ := singleMembership n d p K x τ γ Q u₀ w top hw hQ
   refine ⟨u * u₀, (map_mul _ _ _).trans_ne (mul_ne_zero u1 u0), fun F Ω _ _ _ _ _ T fg => ?_⟩
   have : CharZero Ω := charZero_of_injective_algebraMap (algebraMap F Ω).injective

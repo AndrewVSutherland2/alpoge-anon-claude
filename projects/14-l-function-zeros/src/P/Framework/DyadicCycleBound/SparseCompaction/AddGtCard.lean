@@ -3,7 +3,7 @@ public import P.Framework.DyadicCycleBound.SparseCompaction.ValuationConditionGt
 
 @[expose] public section
 
-namespace ArithmeticProofFramework.DyadicCycleBound.PlaceImpl
+namespace ArithmeticProofFramework.DyadicCycleBound.Routing
 open Finset hPowIdentity_7 Classical
 open MulUnusedSectionVarsTheory (zMod)
 open W (F)
@@ -146,4 +146,4 @@ lemma addIdentity_222 [Fintype J] (v : zMod T × J → F) (g : zMod T) (p : P) :
 end
 
 end
-end ArithmeticProofFramework.DyadicCycleBound.PlaceImpl
+end ArithmeticProofFramework.DyadicCycleBound.Routing

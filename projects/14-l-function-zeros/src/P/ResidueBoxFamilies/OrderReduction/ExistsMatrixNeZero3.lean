@@ -2,7 +2,7 @@ module
 
 public import P.ResidueBoxFamilies.OrderReduction.BoxNatCastZmodVal
 public import P.ResidueBoxFamilies.OrderReduction.ElimBoundHRData
-public import P.ResidueBoxFamilies.RationalPointProperty.ZModGtRestrict
+public import P.ResidueBoxFamilies.RationalPointProperty.DistLeAddComap
 public import P.ResidueBoxFamilies.UniformVariables.ActMemRange
 public import P.ResidueBoxFamilies.RampProfiles.FamZMod
 public import P.ResidueBoxFamilies.RationalPointProperty.ZModRpowNonneg
@@ -23,7 +23,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.SumPiEquivProdPiMinLeMinRightTheory
+namespace ArtinLSeries.ProductFamilyEstimates.SumPiEquivProdPiMinLeMinRightTheory
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates
 
@@ -110,8 +110,8 @@ private def zModInr (Q : σ ⊕ σ → ℕ) :
 
 private theorem zMod_208 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Q P : σ ⊕ σ → ℕ} [∀ s, NeZero (Q s)] [∀ s, NeZero (P s)]
     (F : ∀ s, FamImpl w (ZMod (Q s))) (hN : ∀ s (X : MixedSampleSpace → ZMod (Q s)), IsUniformLocal X → IsPolarToInvariants ((F s).Y X))
-    {y : FamImpl w (∀ s, ZMod (P s))} {δ : ℝ} (h : Le zMod_2 (FamImpl.productSubmodules F) y δ) :
-    Le (zMod_192 (Q := fun i => Q (Sum.inr i)) (P := P)) (FamImpl.productSubmodules fun i => F (Sum.inr i)) y δ := by
+    {y : FamImpl w (∀ s, ZMod (P s))} {δ : ℝ} (h : Le zMod_2 (FamImpl.pi F) y δ) :
+    Le (zMod_192 (Q := fun i => Q (Sum.inr i)) (P := P)) (FamImpl.pi fun i => F (Sum.inr i)) y δ := by
   classical
   have hBijectiveEqBy : ∀ d : (∀ s, ZMod (P s)),
       Function.Bijective fun a => zMod_192 (Q := fun i => Q (Sum.inr i)) (P := P) a d := by
@@ -141,10 +141,10 @@ private theorem zMod_208 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Q P : σ �
     intro a d
     funext s
     cases s <;> rfl
-  have h2 := ActHcommTheory.actComapSubmodule h (ResidueGeometry.uniqueApplySymmApply (zModInr Q)) hBijectiveEqProdMap hcomm
+  have h2 := ActHcommTheory.actComap h (ResidueGeometry.uniqueApplySymmApply (zModInr Q)) hBijectiveEqProdMap hcomm
   have h3 := pushInProof (hMap_290 := zMod_192 (Q := fun i => Q (Sum.inr i)) (P := P)) hBijectiveEqBy (fun _ _ => rfl) h2
-  have h4 : CondSuccCondition (push (comapSubmodule (zModInr Q) (ResidueGeometry.uniqueApplySymmApply (zModInr Q)) (FamImpl.productSubmodules F)))
-      (FamImpl.productSubmodules fun i => F (Sum.inr i)) 0 := by
+  have h4 : CondSuccCondition (push (comap (zModInr Q) (ResidueGeometry.uniqueApplySymmApply (zModInr Q)) (FamImpl.pi F)))
+      (FamImpl.pi fun i => F (Sum.inr i)) 0 := by
     intro A hA
     obtain ⟨U, hU, hSuppLogBound⟩ := isRatLeSqrt (∀ i, ZMod (Q (Sum.inl i))) hA.1
     have hAU : IsUniformLocal (pairVariables A U) := indepIff.2 ⟨hA, hU, hSuppLogBound.symm⟩
@@ -156,11 +156,11 @@ private theorem zMod_208 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Q P : σ �
       (x := fun s => (F s).Y fun o => zModInr Q (pairVariables A U o) s)
       (fun s => ⟨hN s _ (hZ'.1 s), (F s).fix _ (hZ'.1 s)⟩)
     have hsplit := spanIdentity_30 hK hmem
-    have hL : (FamImpl.productSubmodules fun i => F (Sum.inl i)).Y U ∈ K := spanMembership_8 hK _ fun i => hmem (Sum.inl i)
-    have hFamIdentity_6 := (FamImpl.productSubmodules fun i => F (Sum.inl i)).fix U hU
-    have hSubmoduleMatrixEqBy := (FamImpl.productSubmodules fun i => F (Sum.inr i)).fix A hA
-    have hY : (comapSubmodule (zModInr Q) (ResidueGeometry.uniqueApplySymmApply (zModInr Q)) (FamImpl.productSubmodules F)).Y (pairVariables A U) =
-        (FamImpl.productSubmodules fun i => F (Sum.inl i)).Y U ⊞₂ (FamImpl.productSubmodules fun i => F (Sum.inr i)).Y A := hsplit
+    have hL : (FamImpl.pi fun i => F (Sum.inl i)).Y U ∈ K := spanMembership_8 hK _ fun i => hmem (Sum.inl i)
+    have hFamIdentity_6 := (FamImpl.pi fun i => F (Sum.inl i)).fix U hU
+    have hSubmoduleMatrixEqBy := (FamImpl.pi fun i => F (Sum.inr i)).fix A hA
+    have hY : (comap (zModInr Q) (ResidueGeometry.uniqueApplySymmApply (zModInr Q)) (FamImpl.pi F)).Y (pairVariables A U) =
+        (FamImpl.pi fun i => F (Sum.inl i)).Y U ⊞₂ (FamImpl.pi fun i => F (Sum.inr i)).Y A := hsplit
     rw [hY, projectionToBaseCongrMatrixEq hSuppLogBound (ExportDependsOnTheory.submoduleInjectiveSubmodule A) (hKN _ hL) hFamIdentity_6 hSubmoduleMatrixEqBy, InjInjectivePadicValNatData.vIdentity_5 hSubmoduleMatrixEqBy,
       dist_self]
   simpa using actInProof_3 h3 h4
@@ -170,7 +170,7 @@ end Helpers
 theorem existsMatrixNeZero_3 : ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤ c → ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {h η : ℝ} {m : ℕ} {k₀ k₁ : ℤ} {lo U zc z : ℝ}
     {σ : Type} [Fintype σ] [DecidableEq σ] {K P' P : σ → MatrixInProof} {q qx q₁ q₁' q₃ Q : σ → ℕ} [∀ α, NeZero (q α)]
     [∀ α, NeZero (qx α)] [∀ α, NeZero (q₁ α)] [∀ α, NeZero (q₁' α)] [∀ α, NeZero (q₃ α)] [∀ α, NeZero (Q α)]
-    {R D o ε δ δ₁ S Λ e₀ SubmoduleSystemMatrixCondition S₁ realInProof_39 s : ℝ} (θ : ℝ≥0) (u : FamImpl w (∀ α, ZMod (q α))),
+    {R D o ε δ δ₁ S Λ e₀ argumentInProof_192 S₁ realInProof_39 s : ℝ} (θ : ℝ≥0) (u : FamImpl w (∀ α, ZMod (q α))),
     ResidueFamilyEstimates.TendstoNhdsCondition sc → sc.e ≤ (sc.T ^ c)⁻¹ → NumberFieldFinrankCondition_9 w sc h η m k₀ k₁ lo (U + 30 * Real.log sc.T) zc →
     (∀ α, (K α).SubringLamCondition m k₀ k₁) → (∀ α, (P' α).SubringLamCondition m k₀ k₁) → (∀ α, (P α).SubringLamCondition m k₀ k₁) → (sc.T)⁻¹ ≤ θ → θ ≤ 1 →
     (∀ α j k, K α j k - θ = P α j k) → (∀ α j k, P' α j k - θ = P α j k) →
@@ -182,19 +182,19 @@ theorem existsMatrixNeZero_3 : ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤ c → ∀ {
     (∀ α, (q₃ α : ℝ) * sc.T ^ c ≤ q₁' α) → (∀ α, (q α : ℝ) * sc.T ^ 10 ≤ Q α) →
     (∀ α, Real.log (Q α) ≤ sc.T ^ (1 / 1000 : ℝ)) →
     (∀ J : ∀ α, w.AtTopMeasureCondition sc (q α) (ofApply h η K α),
-      CondSuccCondition u (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (ε * Real.sqrt (Fintype.card σ))) →
+      CondSuccCondition u (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (ε * Real.sqrt (Fintype.card σ))) →
     RationalPointInProof u R D o → ResidueFamilyEstimates.AlgebraMapCondition_2 sc (ofApply h η K) u lo U δ →
     (∀ ζ : ∀ α, NeZeroFamZModCellData w sc (q₁ α) (ofApply h η P' α), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
-      Le zMod_2 u (FamImpl.productSubmodules fun α => (ζ α).toFamImpl) (δ₁ * Real.sqrt (Fintype.card σ))) →
+      Le zMod_2 u (FamImpl.pi fun α => (ζ α).toFamImpl) (δ₁ * Real.sqrt (Fintype.card σ))) →
     distLeAdd u S Λ e₀ → (∑ α, Real.log (q α) ≤ S) → (∑ α, Real.log (qx α) ≤ S) →
-    ElimBoundHRData SubmoduleSystemMatrixCondition S₁ realInProof_39 → 1 ≤ s → s ≤ S₁ → Real.log ((∏ α, (q α : ℝ)) * ∏ α, (qx α : ℝ)) ≤ s ^ 2 →
-    R ≤ S₁ → D ≤ SubmoduleSystemMatrixCondition / 10 ^ 9 →
+    ElimBoundHRData argumentInProof_192 S₁ realInProof_39 → 1 ≤ s → s ≤ S₁ → Real.log ((∏ α, (q α : ℝ)) * ∏ α, (qx α : ℝ)) ≤ s ^ 2 →
+    R ≤ S₁ → D ≤ argumentInProof_192 / 10 ^ 9 →
     (∀ (naturalInProof_43 : σ → ℕ) [∀ i, NeZero (naturalInProof_43 i)], (∀ i, (qx i : ℝ) * sc.T ^ 10 ≤ naturalInProof_43 i) →
         (∀ i, lo ≤ Real.log (naturalInProof_43 i) ∧ Real.log (naturalInProof_43 i) ≤ U - 10 * Real.log sc.T) → ∀ J : ∀ i, w.AtTopMeasureCondition sc (naturalInProof_43 i) (ofApply h η P i),
-          Le zMod_192 (FamImpl.productSubmodules fun i => (J i).toNeZeroSubmoduleZModDigitsData.toFamImpl) (ResidueFamilyEstimates.famZMod_8 θ qx u)
+          Le zMod_192 (FamImpl.pi fun i => (J i).toNeZeroSubmoduleZModDigitsData.toFamImpl) (ResidueFamilyEstimates.famZMod_8 θ qx u)
             ((δ + ResidueFamilyEstimates.oneInProof sc 4) * Real.sqrt (Fintype.card (σ ⊕ σ)))) := by
   refine ⟨0, fun c _ => ?_⟩
-  intro w sc h η m k₀ k₁ lo U zc z σ _ _ K P' P q qx q₁ q₁' q₃ Q _ _ _ _ _ _ R D o ε δ δ₁ S Λ e₀ SubmoduleSystemMatrixCondition S₁ realInProof_39 s θ u
+  intro w sc h η m k₀ k₁ lo U zc z σ _ _ K P' P q qx q₁ q₁' q₃ Q _ _ _ _ _ _ R D o ε δ δ₁ S Λ e₀ argumentInProof_192 S₁ realInProof_39 s θ u
     hT _ hSup hK _ hP expInProof_156 hOneLeExp hKP _ hcard hUT hlo _ hz1Impl hLogLeU hzcImpl evalDerivative_2 _ sumPiEquivProdPiInProof _ hValueNonneg_42 _ _ _ _ hAlgebraMapIffValuation _ _ _ _ _ _ _ _ _ _ naturalInProof_43 _ realInProof_53
     hQInProof_8 J
   have hExpBound_10 : (10 : ℝ) ≤ sc.T := le_trans (le_self_pow₀ (by norm_num) (by norm_num)) hT.1
@@ -279,9 +279,9 @@ theorem existsMatrixNeZero_3 : ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤ c → ∀ {
     funext fun i => castIdentity_14 (hPe i) (J i)
   rw [hfam] at h2
   refine actInProof h2 (mul_le_mul_of_nonneg_right ?_ (Real.sqrt_nonneg _))
-  have ltTransPolynomialIdentityLt : ResidueFamilyEstimates.artinLSeries_4 sc ≤ ResidueFamilyEstimates.oneInProof sc 4 := by
-    unfold ResidueFamilyEstimates.artinLSeries_4 ResidueFamilyEstimates.oneInProof
+  have ltTransPolynomialIdentityLt : ResidueFamilyEstimates.tRpowNegInv27 sc ≤ ResidueFamilyEstimates.oneInProof sc 4 := by
+    unfold ResidueFamilyEstimates.tRpowNegInv27 ResidueFamilyEstimates.oneInProof
     exact Real.rpow_le_rpow_of_exponent_le coefficientNormInProof (by norm_num)
   linarith
 
-end ArtinLSeries.CutOutInWeightImpl.SumPiEquivProdPiMinLeMinRightTheory
+end ArtinLSeries.ProductFamilyEstimates.SumPiEquivProdPiMinLeMinRightTheory

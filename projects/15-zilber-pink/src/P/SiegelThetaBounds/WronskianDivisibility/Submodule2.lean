@@ -18,16 +18,16 @@ theorem powIdentity_498 {D : Dt} (C : D.BaseBaseIsAlgebraicYData) (c : MatrixIsO
   obtain ⟨s, r, a⟩ := aevalEqPolynomial_2 C c wz disjointCen three_pos dvd_rfl w (eqLocusFieldRingHomEq mvPolynomialInProof_7.2 e) h
   obtain ⟨hx, hx', -⟩ := C.wf _ _ _ _ h.choose_spec.1
   obtain ⟨I, hI⟩ : ∃ I, PureShimura.AdelicGaloisAction.pderivDivisibility c (polynomialMvPolynomial C ∘ I) x ≠ 0 := (wz D 3 _ _ _ three_pos dvd_rfl (C.base 3 three_pos dvd_rfl).1 c x hx).2
-  obtain ⟨Q, hQ, countableAlgebraicNumbers, eQImpl⟩ := hq.2 I
+  obtain ⟨Q, hQ, argumentInProof_456, eQImpl⟩ := hq.2 I
   have mQ : map (σ : ℂ →+* ℂ) Q = Q := MvPolynomial.ext _ _ fun ν => by
-    rw [coeff_map]; exact eqLocusFieldRingHomEq (hK (IntermediateField.subset_adjoin _ _ (countableAlgebraicNumbers ν))) e
+    rw [coeff_map]; exact eqLocusFieldRingHomEq (hK (IntermediateField.subset_adjoin _ _ (argumentInProof_456 ν))) e
   have h1 := eQImpl x' hx'
   rw [show C.θ 3 x' = s • fun i => σ (C.θ 3 x i) from funext a.2.2.1, RelAevalAllRelData.mvPolynomialIdentity_2 hQ, ← mQ, ← aevalIdentity_11, ← eQImpl x hx,
     show PureShimura.AdelicGaloisAction.pderivDivisibility c (polynomialMvPolynomial C ∘ I) x' = r * σ (PureShimura.AdelicGaloisAction.pderivDivisibility c (polynomialMvPolynomial C ∘ I) x) from a.2.2.2 I, map_mul, map_pow] at h1
   refine ⟨s, r, a, mul_right_cancel₀ (pow_ne_zero k ((map_ne_zero σ).2 hI)) ?_⟩
   linear_combination h1
 
-theorem submoduleInProof_490 (hc : Lie.PtsBijOnCondition) (ce : Lie.TailGtPolynomialCondition) (cn : BasisAevalIdentityCondition) (lv : PureShimura.F.CanonicalHeightsImpl) (wo : MonodromyFramework.SubringMatrixCondition) (wz : MinpolyIdentityPderivDivisibility) (disjointCen : SubringPderivDivisibilityCondition) (sl : SL) :
+theorem submoduleInProof_490 (hc : Lie.PtsBijOnCondition) (ce : Lie.TailGtPolynomialCondition) (cn : BasisAevalIdentityCondition) (lv : PureShimura.F.MemCongruenceSubgroupIff) (wo : MonodromyFramework.SubringMatrixCondition) (wz : MinpolyIdentityPderivDivisibility) (disjointCen : SubringPderivDivisibilityCondition) (sl : SL) :
     PureShimuraBounds.submoduleInProof_11.MeasurableConditionSubsemiringDep := fun D C c k w R z ζ hq mvPolynomialInProof_7 hK => by
   have H := powIdentity_498 C c wz disjointCen w hq mvPolynomialInProof_7 hK
   have z0 : z ≠ 0 := hq.1

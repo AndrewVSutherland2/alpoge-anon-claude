@@ -119,8 +119,8 @@ theorem normBoundInProof_129 (E : Set ℂ) (submoduleSpanInProof_53 : E ⊆ Metr
   choose! a haE hlo hhi using rulesInProof_11
   refine ⟨a, haE, ?_⟩
   have key : ∀ k l, k ≤ N → l ≤ N → k < l → ((l : ℝ) - k) * δ ≤ ‖a l - a k‖ := by
-    intro k l hk hl existsDenCast
-    have hKlEqLog : (k : ℝ) + 1 ≤ l := by exact_mod_cast existsDenCast
+    intro k l hk hl argumentInProof_398
+    have hKlEqLog : (k : ℝ) + 1 ≤ l := by exact_mod_cast argumentInProof_398
     have hm := mul_nonneg (sub_nonneg.2 hKlEqLog) hpos.le
     have hdiff : ((l : ℝ) - k) * (2 * δ) ≤ F (a l).re - F (a k).re := by
       nlinarith [hlo l hl, hhi k hk]
@@ -134,14 +134,14 @@ theorem normBoundInProof_129 (E : Set ℂ) (submoduleSpanInProof_53 : E ⊆ Metr
       rw [← Complex.sub_re]; exact Complex.re_le_norm _
     nlinarith
   intro k hk l hl
-  rcases lt_trichotomy k l with existsDenCast | rfl | existsDenCast
-  · have h1 := key k l hk hl existsDenCast
-    have hKlEqLog : (k : ℝ) ≤ l := by exact_mod_cast existsDenCast.le
+  rcases lt_trichotomy k l with argumentInProof_398 | rfl | argumentInProof_398
+  · have h1 := key k l hk hl argumentInProof_398
+    have hKlEqLog : (k : ℝ) ≤ l := by exact_mod_cast argumentInProof_398.le
     rw [abs_sub_comm, abs_of_nonneg (by linarith), norm_sub_rev]
     exact h1
   · simp
-  · have h1 := key l k hl hk existsDenCast
-    have hKlEqLog : (l : ℝ) ≤ k := by exact_mod_cast existsDenCast.le
+  · have h1 := key l k hl hk argumentInProof_398
+    have hKlEqLog : (l : ℝ) ≤ k := by exact_mod_cast argumentInProof_398.le
     rw [abs_of_nonneg (by linarith)]
     exact h1
 
@@ -203,10 +203,10 @@ theorem evalLePow_9 (N : ℕ) (q : Polynomial ℂ) (a : ℕ → ℂ) (δ C : ℝ
   classical
   have hmem : ∀ k, k ∈ Finset.range (N + 1) ↔ k ≤ N := fun k => by simp
   have hinj : Set.InjOn a (Finset.range (N + 1) : Set ℕ) := by
-    intro k hk l hl existsDenCast
+    intro k hk l hl argumentInProof_398
     by_contra hNeInProof
     have h1 := ha k ((hmem k).1 hk) l ((hmem l).1 hl)
-    rw [existsDenCast, sub_self, norm_zero] at h1
+    rw [argumentInProof_398, sub_self, norm_zero] at h1
     have h2 : (0 : ℝ) < |(k : ℝ) - l| * δ :=
       mul_pos (abs_pos.2 (sub_ne_zero.2 (by exact_mod_cast hNeInProof))) hδ
     linarith

@@ -8,11 +8,11 @@ open MvPolynomial
 namespace CanonicalHeights.P.NsmulMemCondTheory
 variable {g n : ℕ} {I I' : Type} [Fintype I] [Fintype I'] {ϑ : (Fin g → ℂ) → I → ℂ} {sumSubtypeAddSumSubtype : (Fin g → ℂ) → I' → ℂ}
 theorem analyticAtGtPolynomial (h : Differentiable ℂ ϑ) : AnalyticOnNhd ℂ ϑ Set.univ := ThetaCharacteristics.K.differentiableOnContDiffOn isOpen_univ h.continuous.continuousOn fun u _ t => aevalNeIdeal h u t
-theorem evalEqZero {Λ Λ' : AddSubgroup (Fin g → ℂ)} {f : (Fin g → ℂ) → Fin n → ℂ} (weierstrassPIdentity : ComplexTori.T.PeriodPairMatrixPrimData Λ) (le : Λ ≤ Λ') (idealInProof_2 : ComplexTori.T.NormedAddCommGroupNormedSpaceAddData (RingHom.id ℂ) Λ' f)
+theorem evalEqZero {Λ Λ' : AddSubgroup (Fin g → ℂ)} {f : (Fin g → ℂ) → Fin n → ℂ} (argumentInProof_523 : ComplexTori.T.PeriodPairMatrixPrimData Λ) (le : Λ ≤ Λ') (idealInProof_2 : ComplexTori.T.NormedAddCommGroupNormedSpaceAddData (RingHom.id ℂ) Λ' f)
     {H H' : Matrix (Fin g) (Fin g) ℂ} (t : ComplexTori.T.AddSubgroupMatrixWIdentityData Λ H ϑ) (t' : ComplexTori.T.AddSubgroupMatrixWIdentityData Λ H' sumSubtypeAddSumSubtype) (n0 : ∀ z, ϑ z ≠ 0) (hValueNeZero_40 : ∀ z, sumSubtypeAddSumSubtype z ≠ 0) {p : I → ℂ} {p' : I' → ℂ}
     (p0 : p ≠ 0) (hValueNeZero_39 : p' ≠ 0) (h : ∀ m : MvPolynomial (I ⊕ I') ℂ, (∀ z (s s' : ℂ), eval (Sum.elim (s • ϑ z) (s' • sumSubtypeAddSumSubtype z)) m = 0) → eval (Sum.elim p p') m = 0) :
     ∃ z, (∃ c : ℂ, p = c • ϑ z) ∧ ∃ c : ℂ, p' = c • sumSubtypeAddSumSubtype z := by
-  obtain ⟨K, toXInProof, hK⟩ := existsValuationSubringAlgebraMap weierstrassPIdentity.2
+  obtain ⟨K, toXInProof, hK⟩ := existsValuationSubringAlgebraMap argumentInProof_523.2
   have q : ∀ w, ∀ l ∈ Λ, ∃ c : ℂ, f (w + l) = c • f w := fun w l m => (idealInProof_2.inj _ _).2 (by rw [add_sub_cancel_left]; exact le m)
   have co : ThetaCharacteristics.K.IsOpenIsOpenConnConnData (ι := fun _ : Unit => Fin n) Set.univ fun _ => f := by
     refine ⟨isOpen_univ, isPreconnected_univ, fun _ => analyticAtGtPolynomial idealInProof_2.diff, fun u _ _ => idealInProof_2.ne u, ⟨K, toXInProof, Set.subset_univ _, fun u _ => ?_⟩, fun u _ v r => ?_⟩
@@ -61,10 +61,10 @@ theorem CanonicalHeights.P.canonicalHeights_4 : CanonicalHeights.TypCondition :=
     rw [q]
     refine congrFun (Continuous.ext_on (CanonicalHeights.P.NsmulMemCondTheory.aevalIdentity_16 B.weierstrassPIdentity.2) (mvPolynomialEqSubtype e t.diff.continuous t'.diff.continuous s s' P) (continuous_const (y := (0 : ℂ))) ?_) z
     rintro x ⟨r, tendstoGtAtTop, m⟩
-    obtain ⟨b, submoduleInProof_8⟩ := B.tor x r tendstoGtAtTop m
-    have nb : r • b = 0 := B.ker.2 _ (by simpa using u.sub_mem (u.nsmul_mem submoduleInProof_8 r) ((B.ker.1 _).2 m))
-    obtain ⟨c, p⟩ := v x b submoduleInProof_8
-    obtain ⟨c', p'⟩ := v' x b submoduleInProof_8
+    obtain ⟨b, argumentInProof_510⟩ := B.tor x r tendstoGtAtTop m
+    have nb : r • b = 0 := B.ker.2 _ (by simpa using u.sub_mem (u.nsmul_mem argumentInProof_510 r) ((B.ker.1 _).2 m))
+    obtain ⟨c, p⟩ := v x b argumentInProof_510
+    obtain ⟨c', p'⟩ := v' x b argumentInProof_510
     show eval₂ e (Sum.elim (s • ϑ x) (s' • sumSubtypeAddSumSubtype x)) P = 0
     rw [p, p', smul_smul, smul_smul]
     exact aevalEqPolynomial_2 e (fun c c' => hP b r c c' tendstoGtAtTop nb) _ _

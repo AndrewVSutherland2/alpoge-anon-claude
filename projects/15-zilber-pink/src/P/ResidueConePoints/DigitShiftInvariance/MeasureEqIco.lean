@@ -53,10 +53,10 @@ theorem powEqMul_37 (k : ℕ) (f : ℝ → ℝ≥0) {μ : ℝ} (hμ : 0 < μ) :
       · left
         have h0 : f μ - Real.toNNReal μ / k = 0 := tsub_eq_zero_of_le (le_of_not_ge hle)
         rw [h0] at h ⊢
-        have rEqZero : f μ = 0 := by
+        have argumentInProof_438 : f μ = 0 := by
           have : f μ / 2 = 0 := le_antisymm h (by positivity)
           simpa using this
-        simp [rEqZero]
+        simp [argumentInProof_438]
   have hk' : (k : ℝ) ≠ 0 := Nat.cast_ne_zero.2 hk
   rcases key with h | h
   · rw [h]

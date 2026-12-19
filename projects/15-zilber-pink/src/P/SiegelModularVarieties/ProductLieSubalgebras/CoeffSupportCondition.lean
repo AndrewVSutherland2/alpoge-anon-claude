@@ -41,7 +41,7 @@ end
 theorem submoduleMembership_28 {U V W : Lie g} (h : ∀ A ∈ U, ∀ B ∈ V, A * B - B * A ∈ W) : ∀ Y ∈ submoduleInProof_2 U, ∀ Z ∈ submoduleInProof_2 V, Y * Z - Z * Y ∈ submoduleInProof_2 W :=
   submoduleMatrixMembership_2 (U := U.toSubmodule) (V := V.toSubmodule) (W := W.toSubmodule) h
 section
-variable (l1 : coefficientNormImpl) {τ : Pt g} {κ : Type} [Fintype κ]
+variable (l1 : ComplexStructureFacts) {τ : Pt g} {κ : Type} [Fintype κ]
 include l1
 theorem mulEqZero (hτ : τ ∈ pNeEval g) {W : Submodule ℚ (Matrix (idealMvPowerSeries_2 g) κ ℚ)} (hW : ∀ w ∈ W, ofRealIdentity τ * matrixInProof_23 ℝ w ∈ submoduleMatrix_6 ℝ W) {x}
     (hx : x ∈ W) (h : ∀ w ∈ W, (xᵀ * J (Fin g) ℚ * w).trace = 0) : x = 0 := by
@@ -90,7 +90,7 @@ structure CoeffSupportCondition (𝒰 : Lie g) (ε : matrixSymplecticGroup g ℚ
   unit : ∀ y ∈ submoduleInProof_2 𝒰, matrixInProof_23 ℝ ε * y = y
   kill : ∀ (κ : Type) (b : Matrix (idealMvPowerSeries_2 g) κ ℝ), (∀ x ∈ 𝒰, matrixInProof_23 ℝ x * b = 0) → matrixInProof_23 ℝ ε * b = 0
   comm : ∀ A : matrixSymplecticGroup g ℚ, (∀ y ∈ submoduleInProof_2 𝒰, matrixInProof_23 ℝ A * y - y * matrixInProof_23 ℝ A ∈ submoduleInProof_2 𝒰) → A * ε = ε * A
-theorem inlEqOne (l1 : coefficientNormImpl) {τ : Pt g} {𝒰 : Lie g} (hn : SiegelModularVarieties.SubSubmoduleCondition 𝒰 τ) : ∃ ε, CoeffSupportCondition 𝒰 ε := by
+theorem inlEqOne (l1 : ComplexStructureFacts) {τ : Pt g} {𝒰 : Lie g} (hn : SiegelModularVarieties.SubSubmoduleCondition 𝒰 τ) : ∃ ε, CoeffSupportCondition 𝒰 ε := by
   obtain ⟨ε, e1, e2⟩ := mulEqSubring l1 hn (κ := idealMvPowerSeries_2 g) (B := ⊤) (fun _ _ _ _ => trivial) (fun _ _ => submoduleMatrixIff.2 fun _ => trivial) 1 trivial
   have hLe_87 : ∀ (κ : Type) (Y : Matrix κ (idealMvPowerSeries_2 g) ℝ), (∀ x ∈ 𝒰, Y * matrixInProof_23 ℝ x = 0) → Y * matrixInProof_23 ℝ ε = 0 := fun κ Y h =>
     matrixMemV (matrixInProof_89 Y) ⊥ (by
@@ -137,7 +137,7 @@ theorem inlEqOne (l1 : coefficientNormImpl) {τ : Pt g} {𝒰 : Lie g} (hn : Sie
     rw [matrixIdentity_79, matrixIdentity_79]
     linear_combination (norm := noncomm_ring) b1Impl - b2Impl
 
-theorem zIdentity_24 (l1 : coefficientNormImpl) {τ : Pt g} (hτ : τ ∈ pNeEval g) {z : matrixSymplecticGroup g ℝ} (h : z * ofRealIdentity τ = ofRealIdentity τ * z) :
+theorem zIdentity_24 (l1 : ComplexStructureFacts) {τ : Pt g} (hτ : τ ∈ pNeEval g) {z : matrixSymplecticGroup g ℝ} (h : z * ofRealIdentity τ = ofRealIdentity τ * z) :
     (zᵀ * J (Fin g) ℝ * z * J (Fin g) ℝ).trace ≤ 0 ∧ ((zᵀ * J (Fin g) ℝ * z * J (Fin g) ℝ).trace = 0 → z = 0) := by
   by_cases h0 : z = 0
   · simp [h0]
@@ -153,7 +153,7 @@ theorem zIdentity_24 (l1 : coefficientNormImpl) {τ : Pt g} (hτ : τ ∈ pNeEva
   exact ⟨by linarith, fun e => by linarith⟩
 theorem traceIdentity_37 (x : matrixSymplecticGroup g ℝ) : (J (Fin g) ℝ * x * J (Fin g) ℝ).trace = -x.trace := by
   rw [trace_mul_comm, ← mul_assoc, J_squared]; simp
-theorem oneLtLog (l1 : coefficientNormImpl) (addBound_3 : LieSubmoduleCondition) {𝔩 : Lie g} {τ : Pt g} (hn : SiegelModularVarieties.SubSubmoduleCondition 𝔩 τ) {X : matrixSymplecticGroup g ℝ}
+theorem oneLtLog (l1 : ComplexStructureFacts) (addBound_3 : LieSubmoduleCondition) {𝔩 : Lie g} {τ : Pt g} (hn : SiegelModularVarieties.SubSubmoduleCondition 𝔩 τ) {X : matrixSymplecticGroup g ℝ}
     (h : ∀ Y ∈ submoduleInProof_2 𝔩, X * Y - Y * X ∈ submoduleInProof_2 𝔩) : ∃ z, X - z ∈ submoduleInProof_2 𝔩 ∧ (∀ Y ∈ submoduleInProof_2 𝔩, z * Y = Y * z ∧ (z * Y).trace = 0) ∧
       (ofRealIdentity τ * X + X * ofRealIdentity τ = 0 → ofRealIdentity τ * z + z * ofRealIdentity τ = 0) := by
   obtain ⟨-, a2, ⟨N, a3⟩, a4Impl, -, ackBound_3⟩ := addBound_3 g 𝔩 τ hn
@@ -188,7 +188,7 @@ theorem oneLtLog (l1 : coefficientNormImpl) (addBound_3 : LieSubmoduleCondition)
     rw [mul_sub, sub_mul, mul_smul_comm, smul_mul_assoc, sub_add_sub_comm, ← smul_add, k, e3Impl]; simp
 theorem submoduleSubmoduleIdentity {𝔪 : Lie g} {τ : Pt g} (h : SiegelModularVarieties.IntegralIdentityLogCondition 𝔪 τ) : SiegelModularVarieties.SubSubmoduleCondition 𝔪 τ :=
   ⟨h.1, h.2.1, fun _ hA => submoduleMembership_28 (fun _ a _ b => wMembership a b) _ h.2.2 _ (toRMemSubmodule_2 hA)⟩
-theorem xIdentity_63 (l1 : coefficientNormImpl) (logLeMul : ModelSequenceOfBlowupsCondition) (addBound_3 : LieSubmoduleCondition) {𝔪 : Lie g} {τ : Pt g} (h : SiegelModularVarieties.IntegralIdentityLogCondition 𝔪 τ) {x : matrixSymplecticGroup g ℚ} (x1 : SubringIsHomogeneousOneData x)
+theorem xIdentity_63 (l1 : ComplexStructureFacts) (logLeMul : ModelSequenceOfBlowupsCondition) (addBound_3 : LieSubmoduleCondition) {𝔪 : Lie g} {τ : Pt g} (h : SiegelModularVarieties.IntegralIdentityLogCondition 𝔪 τ) {x : matrixSymplecticGroup g ℚ} (x1 : SubringIsHomogeneousOneData x)
     (x2Impl : x * x = 0) (powBoundInProof_2 : x ∈ 𝔪.normalizer) : x ∈ 𝔪 := by
   obtain ⟨z, z1Impl, z2Impl, -⟩ := oneLtLog l1 addBound_3 (submoduleSubmoduleIdentity h) (submoduleMembership_28 (fun _ a => normalizerIffMul_2.1 a) (matrixInProof_23 ℝ x) (toRMemSubmodule_2 powBoundInProof_2))
   have s := transposeSubLinearCombination (matrixInProof_631 (K := ℝ) x1) (submoduleInProof_147 logLeMul h.2.1 z1Impl)
@@ -213,7 +213,7 @@ theorem yMemSubmodule_5 {𝔪 : Lie g} {j Y : matrixSymplecticGroup g ℝ} (s : 
   linear_combination (norm := noncomm_ring) s * Y + 3 * Y * s - 2 * a * j
 theorem trdegBound_3 {A : matrixSymplecticGroup g ℝ} (h : A + A = 0) : A = 0 := by
   rw [← two_smul ℝ] at h; simpa using h
-theorem normLePadicAlgCl (l1 : coefficientNormImpl) (logLeMul : ModelSequenceOfBlowupsCondition) (addBound_3 : LieSubmoduleCondition) {𝒰 : Lie g} {τ : Pt g} (hn : SiegelModularVarieties.SubSubmoduleCondition 𝒰 τ) {Y x : matrixSymplecticGroup g ℝ}
+theorem normLePadicAlgCl (l1 : ComplexStructureFacts) (logLeMul : ModelSequenceOfBlowupsCondition) (addBound_3 : LieSubmoduleCondition) {𝒰 : Lie g} {τ : Pt g} (hn : SiegelModularVarieties.SubSubmoduleCondition 𝒰 τ) {Y x : matrixSymplecticGroup g ℝ}
     (a : ofRealIdentity τ * Y + Y * ofRealIdentity τ = 0) (c : ∀ y ∈ submoduleInProof_2 𝒰, Y * y = y * Y) (hx : x ∈ submoduleInProof_2 𝒰) (x2Impl : x * x = 0) : x * Y = 0 := by
   obtain ⟨s, -, a3, -⟩ := (l1 g).1 τ hn.1
   have m := (addBound_3 g 𝒰 τ hn).1 x hx

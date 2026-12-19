@@ -17,10 +17,10 @@ open ArithmeticProofFramework.ResidueGeometry (PrimeFieldClosure VectorModPow st
 
 namespace ArithmeticAllDegreesFormCondition_34
 
-theorem locIdentity_4 {Γ : Type} (a b : subgroupEquiv) (Z : MixedSampleSpace → Γ) : moveVar (a * b) Z = moveVar a (moveVar b Z) := by
+theorem locIdentity_4 {Γ : Type} (a b : mixedRenamingGroup) (Z : MixedSampleSpace → Γ) : moveVar (a * b) Z = moveVar a (moveVar b Z) := by
   rfl
 
-theorem eIdentity {Γ : Type} (a : subgroupEquiv) (Z : MixedSampleSpace → Γ) : moveVar a⁻¹ (moveVar a Z) = Z := by
+theorem eIdentity {Γ : Type} (a : mixedRenamingGroup) (Z : MixedSampleSpace → Γ) : moveVar a⁻¹ (moveVar a Z) = Z := by
   rw [← locIdentity_4, inv_mul_cancel]
   rfl
 

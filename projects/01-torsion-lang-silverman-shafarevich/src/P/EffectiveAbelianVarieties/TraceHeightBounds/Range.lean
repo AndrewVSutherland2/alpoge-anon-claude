@@ -27,22 +27,22 @@ private theorem maxLeAdd {S d u v w x m h η l : ℝ} (hS : 0 ≤ S) (hd : 0 ≤
 variable {e : ℕ → ℕ} {C : ℕ → ℕ → ℕ} {g k N c d : ℕ} {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L]
   [Algebra K L] [IsGalois K L]
 
-theorem MatrixValuationIdentityDenseLogData.logHeightLeRange (algebraicIndependentIdentity : IsWeightedHomogeneousLogHeightTheory.MvPolynomialCardCondition_3 e C) (mvPolynomialInProof_4 : NumberFieldMatrixCondition_5 g N c) (N₀ : N ≠ 0)
+theorem MatrixValuationIdentityDenseLogData.logHeightLeRange (argumentInProof_448 : IsWeightedHomogeneousLogHeightTheory.MvPolynomialCardCondition_3 e C) (argumentInProof_490 : NumberFieldMatrixCondition_5 g N c) (N₀ : N ≠ 0)
     (even : Even N) (k₀ : k ≠ 0) (deg : finrank ℚ L ≤ d) (o : MatrixValuationIdentityDenseLogData g N L) {Ω i} (mvPowerSeriesPderiv : o.Ω = Ω) (hi : o.i = i)
     (D : MatrixFormIsSectionFormData K L Ω (2 * k) N) {a : V (Fin g)}
     (hp : ∀ (j : ℕ) (s : L ≃ₐ[K] L), IdealSpanCondition i (s ∘ o.y j) fun b => D.form s b (j • a))
     (dense : ∀ (κ : Type) (δ : κ → L) (Q : MvPolynomial _ ℂ) n, Q.IsHomogeneous n →
       (∀ j : ℕ, Q.eval (D.trace i δ · (j • a)) = 0) → ∀ x, Q.eval (D.trace i δ · x) = 0) {η : ℝ}
-    (rankLePow : o.FilterAtTopCondition η) :
+    (argumentInProof_502 : o.FilterAtTopCondition η) :
     logHeight (o.y 0) ≤ rangeInProof_55 e C g k N c d * (η + 1 + Real.log |(discr K : ℝ)|) := by
   classical
   subst mvPowerSeriesPderiv hi
   obtain ⟨n, hn⟩ : ∃ n, n = denseInProof_7 g k N d := ⟨_, rfl⟩
   obtain ⟨m, hm⟩ : ∃ m, m = negOneSmul g (2 * k) (boundInProof_3 e N d n) := ⟨_, rfl⟩
   have d₀ : 0 < finrank K L := finrank_pos
-  have towerImpl := finrank_mul_finrank ℚ K L
-  have d₁ : finrank K L ≤ d := (Nat.le_mul_of_pos_left _ finrank_pos).trans (towerImpl.trans_le deg)
-  have d₂ : finrank ℚ K ≤ d := (Nat.le_mul_of_pos_right _ d₀).trans (towerImpl.trans_le deg)
+  have argumentInProof_163 := finrank_mul_finrank ℚ K L
+  have d₁ : finrank K L ≤ d := (Nat.le_mul_of_pos_left _ finrank_pos).trans (argumentInProof_163.trans_le deg)
+  have d₂ : finrank ℚ K ≤ d := (Nat.le_mul_of_pos_right _ d₀).trans (argumentInProof_163.trans_le deg)
   obtain ⟨δ, ω, frame⟩ := existsFinrankFactorial L
   have hF : factorialInProof_26 (finrank ℚ L) ≤ factorialInProof_26 d := by
     unfold factorialInProof_26
@@ -69,10 +69,10 @@ theorem MatrixValuationIdentityDenseLogData.logHeightLeRange (algebraicIndepende
   have h₁ : logHeight (o.y 0) ≤ d * h := by
     rw [← div_mul_cancel₀ (logHeight (o.y 0)) (Nat.cast_ne_zero.2 d₀.ne'), mul_comm]
     gcongr
-  have specCommRingCat_9 := rankLePow.valueNonneg_3
+  have specCommRingCat_9 := argumentInProof_502.valueNonneg_3
   have l₀ : 0 ≤ Real.log |(discr K : ℝ)| := (Real.log_intCast_nonneg _).trans_eq (Real.log_abs _).symm
   generalize hl : Real.log |(discr K : ℝ)| = l at l₀
-  have key := mulLeFinrank algebraicIndependentIdentity (o.i.comp (algebraMap K L)) (n := n) (r := formInProof_2 n * d + 1)
+  have key := mulLeFinrank argumentInProof_448 (o.i.comp (algebraMap K L)) (n := n) (r := formInProof_2 n * d + 1)
     (p := fun (x : {x | ∀ s, ∃ b, D.form s b x ≠ 0}) l => D.trace o.i δ l x) (fun x => matrixInProof_216 (D.trace o.i δ) x)
     (WittVectorMvPolynomialCondition.ofFiniteSecGt o.pNeEval theta hE E₀ hS) (fun j Q hQ z x => evalEqZero_39 (fun l => (theta l).differentiableAtGtTop) hQ
       (WittVectorMvPolynomialCondition.mvPolynomialEqZero_8 o.pNeEval theta hE E₀ hQ fun x hx => z ⟨x, hS x hx⟩) x)
@@ -97,11 +97,11 @@ theorem MatrixValuationIdentityDenseLogData.logHeightLeRange (algebraicIndepende
       have h₂ := hl ▸ frame.logHeightBound_29 (K := K) (o.y j)
       have h₃ : (finrank ℚ K : ℝ) * (l + (finrank ℚ L * factorialInProof_26 (finrank ℚ L) : ℕ)) ≤
           d * (l + (d * factorialInProof_26 d : ℕ)) := by gcongr
-      have h₄ := rankLePow.logHeightBound_22 N₀ even deg j
+      have h₄ := argumentInProof_502.logHeightBound_22 N₀ even deg j
       push_cast at h₂ h₃ ⊢
       linarith)
     fun j π hπ => by
-      refine le_trans ?_ (hl ▸ D.logHeightBound_17 o.pNeEval frame N₀ even mvPolynomialInProof_4 (o.matrixIdentityEqOne_2 ▸ o.addSubgroupInProof_4 0) (hp j) hπ)
+      refine le_trans ?_ (hl ▸ D.logHeightBound_17 o.pNeEval frame N₀ even argumentInProof_490 (o.matrixIdentityEqOne_2 ▸ o.addSubgroupInProof_4 0) (hp j) hπ)
       rw [Nat.cast_succ g]
       gcongr
       rw [Fintype.card_sum, Fintype.card_fin]

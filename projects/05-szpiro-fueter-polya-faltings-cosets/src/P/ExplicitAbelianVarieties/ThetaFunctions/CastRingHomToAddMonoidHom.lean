@@ -338,7 +338,7 @@ theorem cardEqExp (h : IsSymmPosDefCondition Ω) {r m : ℕ} (hr : r ≠ 0) (S :
   have := NeZero.mk hr
   have tendstoGtAtTop : (r : ℂ) ≠ 0 := Nat.cast_ne_zero.2 hr
   let A : Fin m → Matrix (Fin g) (Fin g) ℂ := fun i => (S i).map (↑)
-  have RelativeInequalityAt : ∀ i, (S i)ᵀ.map (↑) = (A i)ᵀ := fun _ => rfl
+  have argumentInProof_155 : ∀ i, (S i)ᵀ.map (↑) = (A i)ᵀ := fun _ => rfl
   have sAImpl : ∑ i, A i * A i = (2 * r : ℂ) • 1 := by
     have := congrArg (Int.castRingHom ℂ).mapMatrix hS
     rw [map_sum, map_zsmul, map_one, ← Int.cast_smul_eq_zsmul ℂ] at this
@@ -440,7 +440,7 @@ theorem cardEqExp (h : IsSymmPosDefCondition Ω) {r m : ℕ} (hr : r ≠ 0) (S :
       simp only [← dotProductMulVecVecMulTransposeEq]
       rw [← sum_dotProduct, ← hW]
     simp only [Prod.fst_add, Prod.snd_add, map_add, rootExplicitBounds, mulVecDotProductEq_26, b₁, b₂, c₁,
-      c₂, RelativeInequalityAt]
+      c₂, argumentInProof_155]
     change _ = _ + ∑ i, explicitBounds_79 Ω (castRingHomToAddMonoidHom_2 (K i) + (x i + A i *ᵥ β b.1))
       (y i + (A i)ᵀ *ᵥ β b.2)
       (x i + A i *ᵥ β b.1)

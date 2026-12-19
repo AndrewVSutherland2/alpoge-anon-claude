@@ -72,10 +72,10 @@ theorem impSubring : LiftCondition_193 := by
     refine (Finset.sum_le_card_nsmul _ _ 2 fun r _ => distBound_212 hp _ _).trans ?_
     simp [Finset.card_product]
   have hb : G g + 1 ≤ G^[2] g := by
-    have h₁ := hG.addLeMax 1 g
-    exact hG.add_memInProof (by rw [Function.iterate_one]) (by omega)
-  have hD : D.card ≤ G^[3] g := (subringLeAdd _).trans (hG.mulLeMax hb hb)
+    have h₁ := hG.add_le_iterate 1 g
+    exact hG.add_le_iterate_succ (by rw [Function.iterate_one]) (by omega)
+  have hD : D.card ≤ G^[3] g := (subringLeAdd _).trans (hG.mul_le_iterate_succ hb hb)
   have h₂ : 2 ≤ G^[4] g := hG.up (le_trans (by norm_num) (hG.powBoundInProof_7 g)) (by norm_num)
-  exact hcountImpl.trans (Nat.cast_le.mpr (hL.le (hG.mulLeMax (hG.mulLeMax hD hD) h₂) (by norm_num)))
+  exact hcountImpl.trans (Nat.cast_le.mpr (hL.le (hG.mul_le_iterate_succ (hG.mul_le_iterate_succ hD hD) h₂) (by norm_num)))
 
 end Corollaries.EffectiveNumberFieldBounds

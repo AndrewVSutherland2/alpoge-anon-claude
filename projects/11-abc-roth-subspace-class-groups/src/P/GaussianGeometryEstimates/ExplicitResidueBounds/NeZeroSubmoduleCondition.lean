@@ -29,7 +29,7 @@ def NeZeroSubmoduleCondition_21 : Prop := ∀ {σ : Type} [Fintype σ] [Decidabl
 
 def NeZeroSubmoduleCondition_14 : Prop := ∀ {σ : Type} [Fintype σ] [DecidableEq σ] (q : ℕ) [NeZero q]
   (Z : σ → submoduleInProof_63) (E : σ → MixedSampleSpace → ZMod q) (p : ℝ), ZModCondition_2 q Z E p → (∀ α, Loc (Z α)) →
-  ∀ g : subgroupEquiv, ZModCondition_2 q (submoduleInProof_91 g Z) (fun α => moveVar g (E α)) p
+  ∀ g : mixedRenamingGroup, ZModCondition_2 q (submoduleInProof_91 g Z) (fun α => moveVar g (E α)) p
 
 def NeZeroSubmoduleCondition_16 : Prop := ∀ {σ τ : Type} [Fintype σ] [DecidableEq σ] [Fintype τ]
   [DecidableEq τ] (q : ℕ) [NeZero q] (Z : σ → submoduleInProof_63) (E : σ → MixedSampleSpace → ZMod q) (p : ℝ)
@@ -82,10 +82,10 @@ theorem finsuppIdentityZMod : NeZeroSubmoduleCondition_15 := by
     fun ω ω' e => funext fun α =>
       congrArg (fun z : ℤ => (z : ZMod q)) (hZImpl α fun i hi => e i (by simp [hi]))
   have mulMemToSubmodule : Loc fun ω α => Z α ω % (q : ℤ) :=
-    (ResidueGeometry.Loc.productSubmodules fun α => ⟨I, hZImpl α⟩).comp fun x α => x α % (q : ℤ)
+    (ResidueGeometry.Loc.pi fun α => ⟨I, hZImpl α⟩).comp fun x α => x α % (q : ℤ)
   have lv : Loc fun ω α => ((E₀ ω α).val : ℤ) := distInProof_12.1.comp fun x α => ((x α).val : ℤ)
   obtain ⟨g, hg, hgp⟩ := ResidueGeometry.renamingBound hDependsOnIdentity_3 hZc
-    (ε := fderivEqAdd (productUniformMeasure.map fun ω α => Z α ω % (q : ℤ)) (Measure.pi fun _ => measureInProof_6 q)) fun A => by
+    (ε := tvDist (productUniformMeasure.map fun ω α => Z α ω % (q : ℤ)) (Measure.pi fun _ => measureInProof_6 q)) fun A => by
       rw [← IndexOfDiscreteTheory.measureIdentity_16 distInProof_12, absSubCommMeasureEq]
       have h := (abs_sub_le_iff.1 (realBound (productUniformMeasure.map fun ω α => ((E₀ ω α).val : ℤ))
         (productUniformMeasure.map fun ω α => Z α ω % (q : ℤ)) {c | (fun α => (c α : ZMod q)) ∈ A})).1
@@ -113,7 +113,7 @@ theorem addBoundAddLeAdd : NeZeroSubmoduleCondition_21 := by
 theorem locZMod : NeZeroSubmoduleCondition_14 := by
   intro σ _ _ q _ Z E p h hl g
   have hA : Loc fun ω => ∃ α, E α ω ≠ (Z α ω : ZMod q) :=
-    (h.1.1.evalEqZero (ResidueGeometry.Loc.productSubmodules hl)).comp
+    (h.1.1.evalEqZero (ResidueGeometry.Loc.pi hl)).comp
       fun x : (σ → ZMod q) × (σ → ℤ) => ∃ α, x.1 α ≠ (x.2 α : ZMod q)
   exact ⟨h.1.locInProof g, (ResidueGeometry.locIdentity_2 g hA).le.trans h.2⟩
 
@@ -187,7 +187,7 @@ theorem hELoc_2 : NeZeroSubmoduleCondition_20 := by
   have submoduleDep_17 : Real.binEntropy r ≤ Real.binEntropy (p + p') :=
     Real.binEntropy_strictMonoOn.monotoneOn ⟨hr0, by norm_num; linarith⟩
       ⟨hr0.trans hr, by norm_num; linarith⟩ hr
-  have differentiableOnEqExp : 0 ≤ Real.log q := Real.log_nonneg (by exact_mod_cast NeZero.one_le)
-  nlinarith [mul_le_mul_of_nonneg_right hr differentiableOnEqExp]
+  have argumentInProof_397 : 0 ≤ Real.log q := Real.log_nonneg (by exact_mod_cast NeZero.one_le)
+  nlinarith [mul_le_mul_of_nonneg_right hr argumentInProof_397]
 
 end ExplicitBounds

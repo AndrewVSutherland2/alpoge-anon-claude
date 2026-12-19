@@ -43,7 +43,7 @@ theorem adjoinLeSubmodule {φ : Module.End ℝ (FlipCondition D.n ℝ)} {Λ : Se
   fun _ m => (Submodule.span_le (p := (submoduleInProof_67 Λ).comap φ)).2 (Set.image_subset_iff.2 h) m
 theorem arithmeticActionIdentity_9 (γ : memPts D.n) (y : MatrixMvPolynomialCondition D.n ℝ) : matrixInProof_4 (algebraMapIffMul γ) *ᵥ y = arithmeticAction γ y :=
   congrArg (· *ᵥ y) (Matrix.ext fun _ _ => Rat.cast_intCast _)
-theorem powIdentity_46 (lv : F.CanonicalHeightsImpl) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (c2 : F.C2Impl) {B : Set (MatrixMvPolynomialCondition D.n ℝ)} {U : CoeffConstantZeroCondition D.n}
+theorem powIdentity_46 (lv : F.MemCongruenceSubgroupIff) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (c2 : F.C2Impl) {B : Set (MatrixMvPolynomialCondition D.n ℝ)} {U : CoeffConstantZeroCondition D.n}
     (n : B.Nonempty) (h : ∀ y ∈ B, D.SubSubmoduleCondition U y ∧ B ⊆ D.submoduleSubmodule U y) :
     ∃ Z, (∀ y ∈ B, y - Z ∈ submoduleInProof_2 U) ∧ ∀ γ ∈ D.subMembership 3, arithmeticAction γ '' B = B → arithmeticAction γ Z = Z := by
   obtain ⟨y, m⟩ := n
@@ -69,8 +69,8 @@ theorem powIdentity_46 (lv : F.CanonicalHeightsImpl) (addBound_3 : F.LieSubmodul
     (fun z b => (matrixIdentity_8 _ z).trans (congrArg isAdicCompleteIdeal (f z b))) a2)
 
 theorem evalEqZero_3 (u1 : U1Impl) (primrecGtUnpair : U2Impl) (subgroupZMod_3 : SubringSubmoduleConditionCondition) : SymCondition_3 := by
-  intro lv addBound_3 dimInProof_2 mulVecLinArithmeticAction c2 subringInProof_26 _ key mon D g R d e _ _ h S Γ evalEqFderiv con four
-  have valuationBound : ∀ p ∈ S, p.2.1 ∈ g.X := fun p m => (evalEqFderiv.mem p m).2 1 (one_mem Γ)
+  intro lv addBound_3 dimInProof_2 mulVecLinArithmeticAction c2 subringInProof_26 _ key mon D g R d e _ _ h S Γ argumentInProof_463 con four
+  have valuationBound : ∀ p ∈ S, p.2.1 ∈ g.X := fun p m => (argumentInProof_463.mem p m).2 1 (one_mem Γ)
   choose addBound_2 H r1 r2 using continuousOnIdentity subringInProof_26 subgroupZMod_3 R
   have caImpl : Continuous (ad D.L ℝ) := (matrixInProof_14 D.L ℝ).continuous_of_finiteDimensional
   have mv : ∀ (γ : Γ), ∀ p ∈ S, ∀ j, R.pt j (p.1, inrIdentity γ.1 p.2).2.1 = arithmeticAction (rangeInclusion R Γ j γ).1 (R.pt j p.2.1) :=
@@ -82,14 +82,14 @@ theorem evalEqZero_3 (u1 : U1Impl) (primrecGtUnpair : U2Impl) (subgroupZMod_3 : 
         (Set.image_subset_iff.2 fun p m j => (R.mem j _ (valuationBound p m)).1)) Set.inter_subset_left,
     fun j γ => four γ γ.2 j, fun i j Λ lieLeNorm τ m τ' m' => adjoinLeSubmodule fun y k => ?_, ?_⟩
   · rintro _ ⟨p, m, rfl⟩
-    exact ⟨_, evalEqFderiv.intermediateFieldAlgebraicNumbers γ γ.2 p m, funext (mv γ p m)⟩
+    exact ⟨_, argumentInProof_463.intermediateFieldAlgebraicNumbers γ γ.2 p m, funext (mv γ p m)⟩
   · refine (submoduleInProof_67 Λ).closed_of_finiteDimensional.closure_subset (map_mem_closure₂ (f := fun τ τ' : Bool → MatrixMvPolynomialCondition D.n ℝ =>
       ad D.L ℝ (τ j - τ' j) * spanInsert y - spanInsert y * ad D.L ℝ (τ i - τ' i)) (by unfold Function.uncurry; fun_prop) m.1 m'.1 ?_)
     rintro _ ⟨p, a, rfl⟩ _ ⟨q, b, rfl⟩
     obtain ⟨R', s1, s2⟩ : ∃ R' : MatrixSubmodulePosIsConnectedData g (Fin D.n × Fin D.n), (∀ γ, R'.ρ γ = (H j).ρ γ ⊗ₖ ((H i).ρ γ⁻¹)ᵀ) ∧
         ∀ v, R'.K v = (H j).K v ⊗ₖ (1 : FlipCondition D.n ℝ)ᵀ + (1 : FlipCondition D.n ℝ) ⊗ₖ (-(H i).K v)ᵀ :=
       ⟨supportLeCard (H j) (evalIdentity_3 u1 primrecGtUnpair (H i)), fun γ => rfl, fun v => by rw [transpose_one]; rfl⟩
-    have kkImpl := key g d e h S Γ evalEqFderiv con _ R' (Submodule.span ℤ
+    have kkImpl := key g d e h S Γ argumentInProof_463 con _ R' (Submodule.span ℤ
       ((fun (z : FlipCondition D.n ℤ) (y : Fin D.n × Fin D.n) => z y.1 y.2) '' Λ)) (fun γ c z t => (Submodule.span_le (p :=
         (Submodule.span ℤ ((fun (z : FlipCondition D.n ℤ) (y : Fin D.n × Fin D.n) => z y.1 y.2) '' Λ)).comap
           (R'.ρ γ).mulVecLin)).2 (by
@@ -105,13 +105,13 @@ theorem evalEqZero_3 (u1 : U1Impl) (primrecGtUnpair : U2Impl) (subgroupZMod_3 : 
       fun j => r2 j _ (valuationBound q b), subIdentity, mul_one, one_mul, mul_neg, smul_mul_assoc, mul_smul_comm, sub_mul, mul_sub,
       Matrix.sub_apply, Matrix.smul_apply, Matrix.neg_apply, smul_eq_mul]
     ring
-  obtain ⟨U, t1, t2⟩ := mon D g R d e h S Γ false evalEqFderiv con
+  obtain ⟨U, t1, t2⟩ := mon D g R d e h S Γ false argumentInProof_463 con
   obtain ⟨Z, z1Impl, z2Impl⟩ := powIdentity_46 lv addBound_3 dimInProof_2 mulVecLinArithmeticAction c2 (con.nonempty.image _) fun y m => (t1 y m).imp_left And.left
   refine ⟨Z, fun γ => z2Impl _ (rangeInclusion R Γ false γ).2 (Set.Subset.antisymm ?_ ?_), fun Λ lieLeNorm τ m => adjoinLeSubmodule fun y k => ?_⟩
   · rintro _ ⟨_, ⟨p, m, rfl⟩, rfl⟩
-    exact ⟨_, evalEqFderiv.intermediateFieldAlgebraicNumbers γ γ.2 p m, mv γ p m false⟩
+    exact ⟨_, argumentInProof_463.intermediateFieldAlgebraicNumbers γ γ.2 p m, mv γ p m false⟩
   · rintro _ ⟨p, m, rfl⟩
-    refine ⟨_, ⟨_, evalEqFderiv.intermediateFieldAlgebraicNumbers _ γ⁻¹.2 p m, mv γ⁻¹ p m false⟩, ?_⟩
+    refine ⟨_, ⟨_, argumentInProof_463.intermediateFieldAlgebraicNumbers _ γ⁻¹.2 p m, mv γ⁻¹ p m false⟩, ?_⟩
     rw [map_inv, arithmeticAction, arithmeticAction, mulVec_mulVec]
     exact (congrArg (· *ᵥ _) (idealIdentityIdentity _).1).trans (one_mulVec _)
   refine (submoduleIff (W := (submoduleInProof_67 Λ).comap ((LinearMap.mulRight ℝ (spanInsert y) - LinearMap.mulLeft ℝ (spanInsert y)) ∘ₗ matrixInProof_14 D.L ℝ))).2

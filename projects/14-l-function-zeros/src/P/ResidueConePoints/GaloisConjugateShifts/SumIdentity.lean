@@ -42,13 +42,13 @@ private theorem sliceLeOne {D : ℕ} {Θ : ℝ} (a : ℕ → ℝ → ℝ≥0) (�
 
 private theorem matrixZModToNNReal_3 {N n M : ℕ} (f : Fin N → ℤ → ℕ) (η : ℝ) (r : ℕ) (β : Fin N × Fin n × Fin M)
     (i : Fin (r + 1)) (j : ℕ) (μ : ℝ) :
-    artinLSeries_7 (n := n) f 1 η r 1 β i j μ = (∑ k' : Fin n, matrixOfApply f 1 η (β.1, k', β.2.2) j μ) +
+    tiltedStepProfile (n := n) f 1 η r 1 β i j μ = (∑ k' : Fin n, matrixOfApply f 1 η (β.1, k', β.2.2) j μ) +
       ((r : ℝ) / 2 + (1 - 2 * μ / (3 * 1)) * ProjectiveLineCones.matrixZMod r i).toNNReal * matrixOfApply f 1 η β j μ := by
-  simp only [artinLSeries_7, matrixZModToNNReal, matrixOfApply_2, matrixOfApply, Finset.sum_apply]
+  simp only [tiltedStepProfile, matrixZModToNNReal, matrixOfApply_2, matrixOfApply, Finset.sum_apply]
 
 private theorem measurableInProof_36 {N n M : ℕ} (f : Fin N → ℤ → ℕ) (η : ℝ) (r : ℕ) (β : Fin N × Fin n × Fin M)
-    (i : Fin (r + 1)) (j : ℕ) : Measurable (artinLSeries_7 (n := n) f 1 η r 1 β i j) := by
-  rw [show artinLSeries_7 (n := n) f 1 η r 1 β i j = fun μ => (∑ k' : Fin n, matrixOfApply f 1 η (β.1, k', β.2.2) j μ) +
+    (i : Fin (r + 1)) (j : ℕ) : Measurable (tiltedStepProfile (n := n) f 1 η r 1 β i j) := by
+  rw [show tiltedStepProfile (n := n) f 1 η r 1 β i j = fun μ => (∑ k' : Fin n, matrixOfApply f 1 η (β.1, k', β.2.2) j μ) +
       ((r : ℝ) / 2 + (1 - 2 * μ / (3 * 1)) * ProjectiveLineCones.matrixZMod r i).toNNReal * matrixOfApply f 1 η β j μ from
     funext (matrixZModToNNReal_3 f η r β i j)]
   refine (Finset.measurable_sum _ fun k' _ => measurableOfApply _ _ _ _).add
@@ -64,7 +64,7 @@ private theorem expBound_198 {β₀ : ℝ} (hLe_68 : β₀ ≤ 1 / 100) : Real.e
   calc Real.exp β₀ ≤ Real.exp (Real.log (3 / 2)) := Real.exp_le_exp.mpr (by linarith)
     _ = 3 / 2 := Real.exp_log (by norm_num)
 
-private theorem logPos_14 {N n M : ℕ} (f : Fin N → ℤ → ℕ) {β₀ η : ℝ} (hIcoInclusion : ∀ t, ArtinLSeriesCondition_3 β₀ η n (f t))
+private theorem logPos_14 {N n M : ℕ} (f : Fin N → ℤ → ℕ) {β₀ η : ℝ} (hIcoInclusion : ∀ t, BoundedWindowProfile β₀ η n (f t))
     (hη : 0 < η) (β : Fin N × Fin n × Fin M) (j : ℕ) (μ : ℝ) (h0 : matrixOfApply f 1 η β j μ ≠ 0) :
     0 < μ ∧ Real.log μ ≤ β₀ := by
   unfold matrixOfApply MatrixInProof.of_applyInProof at h0
@@ -87,7 +87,7 @@ private theorem logPos_14 {N n M : ℕ} (f : Fin N → ℤ → ℕ) {β₀ η : 
 
 private theorem rangeInclusionNNReal {N n M : ℕ} (f : Fin N → ℤ → ℕ) (η : ℝ) (β : Fin N × Fin n × Fin M)
     (i : Fin (rangeInclusion n + 1)) (j : ℕ) {μ : ℝ} (hμ1 : 1 < μ) (coeffFinsupp_4 : μ ≤ 3 / 2) :
-    (artinLSeries_7 (n := n) f 1 η (rangeInclusion n) 1 β i j μ : ℝ) ≤ 51 * n := by
+    (tiltedStepProfile (n := n) f 1 η (rangeInclusion n) 1 β i j μ : ℝ) ≤ 51 * n := by
   rw [matrixZModToNNReal_3, NNReal.coe_add, NNReal.coe_sum, NNReal.coe_mul, Real.coe_toNNReal']
   have h1 : ∑ k' : Fin n, (matrixOfApply f 1 η (β.1, k', β.2.2) j μ : ℝ) ≤ n := by
     calc _ ≤ ∑ cardCardUniv : Fin n, (1 : ℝ) :=
@@ -113,10 +113,10 @@ private theorem rangeInclusionNNReal {N n M : ℕ} (f : Fin N → ℤ → ℕ) (
   have h5 := mul_le_mul hc h2 h3 (Nat.cast_nonneg _)
   linarith
 
-theorem rangeInclusionMemRange {N n M : ℕ} (f : Fin N → ℤ → ℕ) {β₀ η : ℝ} (hIcoInclusion : ∀ t, ArtinLSeriesCondition_3 β₀ η n (f t))
+theorem rangeInclusionMemRange {N n M : ℕ} (f : Fin N → ℤ → ℕ) {β₀ η : ℝ} (hIcoInclusion : ∀ t, BoundedWindowProfile β₀ η n (f t))
     (hn : 1 ≤ n) (hLe_68 : β₀ ≤ 1 / 100) (hη : 0 < η) (D : ℕ) (β : Fin N × Fin n × Fin M) (j : ℕ) :
     ∑ i : Fin (rangeInclusion n + 1), ∑ α ∈ Finset.range D,
-        ∫ μ in Set.Ioc 1 (1 * Real.exp β₀), (slice D (64 * n) (artinLSeries_7 (n := n) f 1 η (rangeInclusion n) 1 β i) α j μ : ℝ) / 1 =
+        ∫ μ in Set.Ioc 1 (1 * Real.exp β₀), (slice D (64 * n) (tiltedStepProfile (n := n) f 1 η (rangeInclusion n) 1 β i) α j μ : ℝ) / 1 =
       D / (64 * n) * ((∑ i : Fin (rangeInclusion n + 1), ((rangeInclusion n - i : ℕ) : ℝ)) *
           (∫ μ in Set.Ioc 1 (1 * Real.exp β₀), (matrixOfApply f 1 η β j μ : ℝ) / 1) +
         (rangeInclusion n + 1) * ∑ k' : Fin n, ∫ μ in Set.Ioc 1 (1 * Real.exp β₀), (matrixOfApply f 1 η (β.1, k', β.2.2) j μ : ℝ) / 1) := by
@@ -131,7 +131,7 @@ theorem rangeInclusionMemRange {N n M : ℕ} (f : Fin N → ℤ → ℕ) {β₀ 
       MeasureTheory.IntegrableOn (fun μ => (matrixOfApply f 1 η β' j μ : ℝ) / 1) (Set.Ioc 1 (1 * Real.exp β₀)) :=
     fun β' => hint _ (measurableOfApply _ _ _ _) fun μ => matrixLeOne_3 _ _ _ _ _
   have hsIImpl : ∀ (i : Fin (rangeInclusion n + 1)) (α : ℕ), MeasureTheory.IntegrableOn
-      (fun μ => (slice D (64 * n) (artinLSeries_7 (n := n) f 1 η (rangeInclusion n) 1 β i) α j μ : ℝ) / 1)
+      (fun μ => (slice D (64 * n) (tiltedStepProfile (n := n) f 1 η (rangeInclusion n) 1 β i) α j μ : ℝ) / 1)
       (Set.Ioc 1 (1 * Real.exp β₀)) :=
     fun i α => hint _ (measurableSlice_2 (measurableInProof_36 f η _ β i j) α) fun μ => sliceLeOne _ _ _ _
   have hsupp : ∀ j' μ, matrixOfApply f 1 η β j' μ ≠ 0 → μ ≤ 3 * 1 := by
@@ -142,22 +142,22 @@ theorem rangeInclusionMemRange {N n M : ℕ} (f : Fin N → ℤ → ℕ) {β₀ 
     linarith [expBound_198 hLe_68]
   have hptImpl : Set.EqOn
       (fun μ => ∑ i : Fin (rangeInclusion n + 1), ∑ α ∈ Finset.range D,
-        (slice D (64 * n) (artinLSeries_7 (n := n) f 1 η (rangeInclusion n) 1 β i) α j μ : ℝ) / 1)
+        (slice D (64 * n) (tiltedStepProfile (n := n) f 1 η (rangeInclusion n) 1 β i) α j μ : ℝ) / 1)
       (fun μ => D / (64 * n) * ((∑ i : Fin (rangeInclusion n + 1), ((rangeInclusion n - i : ℕ) : ℝ)) * ((matrixOfApply f 1 η β j μ : ℝ) / 1) +
         (rangeInclusion n + 1) * ∑ k' : Fin n, (matrixOfApply f 1 η (β.1, k', β.2.2) j μ : ℝ) / 1)) (Set.Ioc 1 (1 * Real.exp β₀)) := by
     intro μ hμ
     have hμ1 : 1 < μ := hμ.1
     have coeffFinsupp_4 : μ ≤ 3 / 2 := hμ.2.trans (by rw [one_mul]; exact expBound_198 hLe_68)
     simp only [div_one]
-    have hK : ∀ i : Fin (rangeInclusion n + 1), (artinLSeries_7 (n := n) f 1 η (rangeInclusion n) 1 β i j μ : ℝ) ≤ 64 * n := fun i =>
+    have hK : ∀ i : Fin (rangeInclusion n + 1), (tiltedStepProfile (n := n) f 1 η (rangeInclusion n) 1 β i j μ : ℝ) ≤ 64 * n := fun i =>
       (rangeInclusionNNReal f η β i j hμ1 coeffFinsupp_4).trans (by linarith)
     rw [Finset.sum_congr rfl fun i _ => rangeEqMul_7 hn0Impl _ j μ (hK i), ← Finset.sum_div,
       ← Finset.mul_sum]
-    have hsum : (∑ i : Fin (rangeInclusion n + 1), (artinLSeries_7 (n := n) f 1 η (rangeInclusion n) 1 β i j μ : ℝ)) =
+    have hsum : (∑ i : Fin (rangeInclusion n + 1), (tiltedStepProfile (n := n) f 1 η (rangeInclusion n) 1 β i j μ : ℝ)) =
         (∑ i : Fin (rangeInclusion n + 1), ((rangeInclusion n - i : ℕ) : ℝ)) * (matrixOfApply f 1 η β j μ : ℝ) +
           (rangeInclusion n + 1) * ∑ k' : Fin n, (matrixOfApply f 1 η (β.1, k', β.2.2) j μ : ℝ) := by
       rw [← NNReal.coe_sum, matrixOfApply_7 f (rangeInclusion n) one_pos β hsupp j μ, NNReal.coe_sum]
-      simp only [artinLSeries, artinLSeries_2, matrixOfApply_2, Finset.sum_apply, NNReal.coe_add, NNReal.coe_mul, NNReal.coe_natCast,
+      simp only [shiftedStepProfile, affineProfile, matrixOfApply_2, Finset.sum_apply, NNReal.coe_add, NNReal.coe_mul, NNReal.coe_natCast,
         NNReal.coe_sum]
       rw [Finset.sum_add_distrib, ← Finset.sum_mul, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
         nsmul_eq_mul]
@@ -167,9 +167,9 @@ theorem rangeInclusionMemRange {N n M : ℕ} (f : Fin N → ℤ → ℕ) {β₀ 
     rw [hsum]
     ring
   have e1 : ∑ i : Fin (rangeInclusion n + 1), ∑ α ∈ Finset.range D,
-        ∫ μ in Set.Ioc 1 (1 * Real.exp β₀), (slice D (64 * n) (artinLSeries_7 (n := n) f 1 η (rangeInclusion n) 1 β i) α j μ : ℝ) / 1 =
+        ∫ μ in Set.Ioc 1 (1 * Real.exp β₀), (slice D (64 * n) (tiltedStepProfile (n := n) f 1 η (rangeInclusion n) 1 β i) α j μ : ℝ) / 1 =
       ∫ μ in Set.Ioc 1 (1 * Real.exp β₀), ∑ i : Fin (rangeInclusion n + 1), ∑ α ∈ Finset.range D,
-        (slice D (64 * n) (artinLSeries_7 (n := n) f 1 η (rangeInclusion n) 1 β i) α j μ : ℝ) / 1 := by
+        (slice D (64 * n) (tiltedStepProfile (n := n) f 1 η (rangeInclusion n) 1 β i) α j μ : ℝ) / 1 := by
     rw [MeasureTheory.integral_finset_sum _ fun i _ =>
       MeasureTheory.integrable_finset_sum _ fun α _ => hsIImpl i α]
     exact Finset.sum_congr rfl fun i _ => (MeasureTheory.integral_finset_sum _ fun α _ => hsIImpl i α).symm

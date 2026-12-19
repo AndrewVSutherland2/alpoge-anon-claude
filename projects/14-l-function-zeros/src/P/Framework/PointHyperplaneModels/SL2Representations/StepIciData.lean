@@ -22,7 +22,7 @@ structure AppSubMatrixAppData (M N : FiniteMassSubmoduleSystem.{0} K) where
   appEqBot : ∀ ι [Fintype ι], app ι ⊥ = ⊥
 theorem AppSubMatrixAppData.appBound_4 (π : AppSubMatrixAppData M N) {ι κ : Type} [Fintype ι] [Fintype κ] (t : Matrix κ ι K) (B : M.Sub κ) :
     π.app ι (B.comap t) ≤ (π.app κ B).comap t :=
-  SubmoduleSystem.Sub.comapSubmoduleIff.1 ((π.kroneckerMapApplyOneApplyEq t _).symm.trans_le ((π.app κ).mono (SubmoduleSystem.Sub.comapSubmoduleLeB t B)))
+  SubmoduleSystem.Sub.comapIff.1 ((π.kroneckerMapApplyOneApplyEq t _).symm.trans_le ((π.app κ).mono (SubmoduleSystem.Sub.comapLeB t B)))
 private theorem AppSubMatrixAppData.appIdentity_7 (π : AppSubMatrixAppData M N) {ι J : Type} [Fintype ι] [Fintype J] (A : J → M.Sub ι) :
     π.app ι (⨆ j, A j) = ⨆ j, π.app ι (A j) := by
   classical

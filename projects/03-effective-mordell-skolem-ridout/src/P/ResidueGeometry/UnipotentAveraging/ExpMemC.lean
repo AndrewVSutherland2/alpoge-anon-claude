@@ -49,10 +49,10 @@ theorem stepEqTop_7 (s : K) : ((expMemC hM hc U).fiber (s, 1)).step 0 = ⊤ := b
   let D₀ : BinaryForms.Data M k := { dataInProof_2 c hc U with z := fun _ => 0, R := fun _ => 0, int := fun _ => ceilNonpos }
   have top : ((D₀.h hM).fiber (s, 1)).step (-(D₀.sumR : ℝ)) = ⊤ :=
     ((sumIdentity_319 hM D₀).2 _ (valueNeZero_4 s)).1.2.1
-  have dEqAdd : D₀.sumR = 0 := Finset.sum_const_zero
-  rw [dEqAdd, Nat.cast_zero, neg_zero] at top
+  have argumentInProof_457 : D₀.sumR = 0 := Finset.sum_const_zero
+  rw [argumentInProof_457, Nat.cast_zero, neg_zero] at top
   rw [eq_top_iff, ← top]
-  refine BinaryForms.SaturatedFamily.iSupMonoSubmoduleSystemLe (BinaryForms.stepBoundInProof_12 D₀ (dataInProof_2 c hc U) rfl (fun v a => ?_) 0) _
+  refine BinaryForms.SaturatedFamily.fiber_mono (BinaryForms.stepBoundInProof_12 D₀ (dataInProof_2 c hc U) rfl (fun v a => ?_) 0) _
   change (0 : M.F).step a ≤ (L2Filtration.ofLatticeElement (U v)).step a
   rw [L2Filtration.stepEqBot, L2Filtration.stepEqBot_2]
   split_ifs <;> simp
@@ -60,8 +60,8 @@ theorem stepEqTop_7 (s : K) : ((expMemC hM hc U).fiber (s, 1)).step 0 = ⊤ := b
 theorem stepEqBot_6 (s : K) {a : ℝ} (ha : (k : ℝ) < a) : ((expMemC hM hc U).fiber (s, 1)).step a = ⊥ := by
   have lab : BinaryForms.IsIntegerStepWithin ((expMemC hM hc U).fiber (s, 1)) (dataInProof_2 c hc U).sumR :=
     ((sumIdentity_319 hM (dataInProof_2 c hc U)).2 _ (valueNeZero_4 s)).1
-  have dEqAdd : (dataInProof_2 c hc U).sumR = k := by simp [BinaryForms.Data.sumR, dataInProof_2]
-  rw [dEqAdd] at lab
+  have argumentInProof_457 : (dataInProof_2 c hc U).sumR = k := by simp [BinaryForms.Data.sumR, dataInProof_2]
+  rw [argumentInProof_457] at lab
   rw [lab.1, eq_bot_iff, ← lab.2.2]
   refine L2Filtration.anti _ ?_
   have : (k : ℤ) < ⌈a⌉ := Int.lt_ceil.2 (by exact_mod_cast ha)

@@ -51,11 +51,11 @@ def sublatticeSub (D : Dt) : Subalgebra ℚ (FlipCondition D.n ℚ) := Subalgebr
 theorem integralBound : ω ∈ sublatticeSub D ↔ ω ∈ TrdegOverCondition_2 D := Set.forall_mem_range.trans (forall_congr' fun _ => eq_comm)
 theorem coeffMemW (a : A ∈ TrdegOverCondition_2 D) (b : B ∈ TrdegOverCondition_2 D) : A * B ∈ TrdegOverCondition_2 D := integralBound.1 (mul_mem (integralBound.2 a) (integralBound.2 b))
 theorem computableGtSub (a : A ∈ TrdegOverCondition_2 D) (b : B ∈ TrdegOverCondition_2 D) : A - B ∈ TrdegOverCondition_2 D := integralBound.1 (sub_mem (integralBound.2 a) (integralBound.2 b))
-theorem coneImpl : 1 ∈ TrdegOverCondition_2 D := integralBound.1 (one_mem _)
-theorem continuousLinearMapProj {V : CoeffConstantZeroCondition D.n} (h : ∀ w ∈ V, (∀ x ∈ V, w ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ x = 0) → w = 0) : ∃ π : FlipCondition D.n ℚ, (∀ z, π *ᵥ z ∈ V) ∧
-    (∀ z ∈ V, π *ᵥ z = z) ∧ ∀ A A' : FlipCondition D.n ℚ, Aᵀ * isKillingDistinct D.L ℚ = isKillingDistinct D.L ℚ * A' → (∀ z ∈ V, A *ᵥ z ∈ V ∧ A' *ᵥ z ∈ V) → A * π = π * A := by
+theorem one_mem_commutant : 1 ∈ TrdegOverCondition_2 D := integralBound.1 (one_mem _)
+theorem continuousLinearMapProj {V : CoeffConstantZeroCondition D.n} (h : ∀ w ∈ V, (∀ x ∈ V, w ⬝ᵥ killingMatrix D.L ℚ *ᵥ x = 0) → w = 0) : ∃ π : FlipCondition D.n ℚ, (∀ z, π *ᵥ z ∈ V) ∧
+    (∀ z ∈ V, π *ᵥ z = z) ∧ ∀ A A' : FlipCondition D.n ℚ, Aᵀ * killingMatrix D.L ℚ = killingMatrix D.L ℚ * A' → (∀ z ∈ V, A *ᵥ z ∈ V ∧ A' *ᵥ z ∈ V) → A * π = π * A := by
   choose b b1Impl b2Impl using fun i => subEqZero_6 V h (Pi.single i 1)
-  have p : ∀ z, (of b)ᵀ *ᵥ z ∈ V ∧ ∀ x ∈ V, (z - (of b)ᵀ *ᵥ z) ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ x = 0 := fun z => by
+  have p : ∀ z, (of b)ᵀ *ᵥ z ∈ V ∧ ∀ x ∈ V, (z - (of b)ᵀ *ᵥ z) ⬝ᵥ killingMatrix D.L ℚ *ᵥ x = 0 := fun z => by
     rw [mulVec_transpose, vecMul_eq_sum]
     refine ⟨sum_mem fun i _ => smul_mem _ _ (b1Impl i), fun x m => ?_⟩
     nth_rw 1 [pi_eq_sum_univ' z]
@@ -68,7 +68,7 @@ theorem continuousLinearMapProj {V : CoeffConstantZeroCondition D.n} (h : ∀ w 
   rw [← mulVec_mulVec, ← mulVec_mulVec, ← sub_sub_sub_cancel_left _ _ (A *ᵥ z), sub_dotProduct, this, (p _).2 x m, sub_self]
 theorem aevalNeIdeal (s : IsStarProjectionCondition D) : ∃ (x : MatrixMvPolynomialCondition D.n ℚ) (π : FlipCondition D.n ℚ), x ≠ 0 ∧ (∀ ω ∈ TrdegOverCondition_2 D, ω * π = π * ω) ∧ π *ᵥ x = x ∧
     ∀ z, ∃ ω ∈ TrdegOverCondition_2 D, ω *ᵥ x = π *ᵥ z := by
-  obtain ⟨x, d⟩ : ∃ x, x ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ x ≠ 0 := by
+  obtain ⟨x, d⟩ : ∃ x, x ⬝ᵥ killingMatrix D.L ℚ *ᵥ x ≠ 0 := by
     by_contra! c
     exact detNeZero (R := ℚ) D.mem ((congrArg det (mvPolynomialIdentity_4 (B := 0) fun u v => by
       have := c (u + v)
@@ -153,13 +153,13 @@ variable {D H : Dt} {l : FlipCondition D.n ℚ} {φ : Matrix (Fin D.n) (Fin H.n)
   {y : MatrixMvPolynomialCondition H.n ℝ} {n W : ℕ}
 theorem matrixIdentity_93 {a b : ℕ} (q : ℚ) (A : Matrix (Fin a) (Fin b) ℚ) : matrixInProof_4 (q • A) = (q : ℝ) • matrixInProof_4 A := Matrix.ext fun _ _ => Rat.cast_mul _ _
 theorem matrixIdentity_101 {a b : ℕ} (A B : Matrix (Fin a) (Fin b) ℚ) : matrixInProof_4 (A + B) = matrixInProof_4 A + matrixInProof_4 B := Matrix.ext fun _ _ => Rat.cast_add _ _
-theorem matrixIdentity_296 (D : Dt) : matrixInProof_4 (isKillingDistinct D.L ℚ) = isKillingDistinct D.L ℝ := Matrix.ext fun _ _ => Rat.cast_intCast _
+theorem matrixIdentity_296 (D : Dt) : matrixInProof_4 (killingMatrix D.L ℚ) = killingMatrix D.L ℝ := Matrix.ext fun _ _ => Rat.cast_intCast _
 theorem aEqB_100 {R : Type} [Field R] [CharZero R] {m : ℕ} {q : R} (d : q ≠ 0) {A B : Matrix (Fin H.n) (Fin m) R}
-    (e : q • isKillingDistinct H.L R * A = q • isKillingDistinct H.L R * B) : A = B := overEqLift (mulVec_injective_iff_isUnit.2 ((isUnit_iff_isUnit_det _).2
+    (e : q • killingMatrix H.L R * A = q • killingMatrix H.L R * B) : A = B := overEqLift (mulVec_injective_iff_isUnit.2 ((isUnit_iff_isUnit_det _).2
       (by rw [det_smul]; exact (mul_ne_zero (pow_ne_zero _ d) (detNeZero H.mem)).isUnit))) e
 theorem countableLeIntermediateField {R : Type} [Field R] [CharZero R] {q : R} (d : q ≠ 0) {φ : Matrix (Fin D.n) (Fin H.n) R} {ψ : Matrix (Fin H.n) (Fin D.n) R}
-    (p : q • isKillingDistinct H.L R * ψ = φᵀ * isKillingDistinct D.L R) {A A' : FlipCondition D.n R} {B B' : FlipCondition H.n R} (a : A'ᵀ * isKillingDistinct D.L R = isKillingDistinct D.L R * A)
-    (b : B'ᵀ * isKillingDistinct H.L R = isKillingDistinct H.L R * B) (e : A' * φ = φ * B') : ψ * A = B * ψ := aEqB_100 d (by
+    (p : q • killingMatrix H.L R * ψ = φᵀ * killingMatrix D.L R) {A A' : FlipCondition D.n R} {B B' : FlipCondition H.n R} (a : A'ᵀ * killingMatrix D.L R = killingMatrix D.L R * A)
+    (b : B'ᵀ * killingMatrix H.L R = killingMatrix H.L R * B) (e : A' * φ = φ * B') : ψ * A = B * ψ := aEqB_100 d (by
   rw [← Matrix.mul_assoc, p, Matrix.mul_assoc, ← a, ← Matrix.mul_assoc, ← transpose_mul, e, transpose_mul, Matrix.mul_assoc, ← p,
     ← Matrix.mul_assoc, ← Matrix.mul_assoc, mul_smul_comm, b, smul_mul_assoc])
 theorem expIdentity_59 {a b : ℕ} {α : Matrix (Fin a) (Fin b) ℝ} {A : FlipCondition b ℝ} {A' : FlipCondition a ℝ} (h : α * A = A' * α) (y) :
@@ -177,17 +177,17 @@ structure MulNeZeroMapMulCondition : Prop where
   S : MatrixRankEvalDistinctSpanData D l H φ c
   i : D.subsemiringDep D l
   q0 : 0 < q
-  k : φᵀ * isKillingDistinct D.L ℚ * φ = q • isKillingDistinct H.L ℚ
-  p : q • isKillingDistinct H.L ℚ * ψ = φᵀ * isKillingDistinct D.L ℚ
+  k : φᵀ * killingMatrix D.L ℚ * φ = q • killingMatrix H.L ℚ
+  p : q • killingMatrix H.L ℚ * ψ = φᵀ * killingMatrix D.L ℚ
 namespace MulNeZeroMapMulCondition
 variable (Y : MulNeZeroMapMulCondition D H l φ ψ c q)
 include Y
 theorem pairEqBase : ψ * φ = 1 := aEqB_100 Y.q0.ne' (by rw [← Matrix.mul_assoc, Y.p, Y.k, mul_one])
 theorem residueIffSub (u) : matrixInProof_4 ψ *ᵥ matrixInProof_4 φ *ᵥ u = u := by rw [mulVec_mulVec, ← mulIdentity_4, Y.pairEqBase, matrixEqOne, one_mulVec]
 theorem traceEqQ_2 : (q : ℝ) ≠ 0 := Rat.cast_ne_zero.2 Y.q0.ne'
-theorem residueEqZero : (q : ℝ) • isKillingDistinct H.L ℝ * matrixInProof_4 ψ = (matrixInProof_4 φ)ᵀ * isKillingDistinct D.L ℝ := by rw [← matrixIdentity_296, ← matrixIdentity_296, ← matrixIdentity_93, ← mulIdentity_4, Y.p, mulIdentity_4]; rfl
+theorem residueEqZero : (q : ℝ) • killingMatrix H.L ℝ * matrixInProof_4 ψ = (matrixInProof_4 φ)ᵀ * killingMatrix D.L ℝ := by rw [← matrixIdentity_296, ← matrixIdentity_296, ← matrixIdentity_93, ← mulIdentity_4, Y.p, mulIdentity_4]; rfl
 theorem kkImpl (u v) : mvPolynomialIff D (matrixInProof_4 φ *ᵥ u) v = q * mvPolynomialIff H u (matrixInProof_4 ψ *ᵥ v) := by
-  change (matrixInProof_4 φ *ᵥ u) ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ v = q * (u ⬝ᵥ isKillingDistinct H.L ℝ *ᵥ matrixInProof_4 ψ *ᵥ v)
+  change (matrixInProof_4 φ *ᵥ u) ⬝ᵥ killingMatrix D.L ℝ *ᵥ v = q * (u ⬝ᵥ killingMatrix H.L ℝ *ᵥ matrixInProof_4 ψ *ᵥ v)
   rw [← vecMul_transpose, ← dotProduct_mulVec, mulVec_mulVec, ← Y.residueEqZero, ← mulVec_mulVec, smul_mulVec, dotProduct_smul, smul_eq_mul]
 theorem evalIdentity_40 (u v) : matrixInProof_4 φ *ᵥ ⁅u, v⁆ = ⁅matrixInProof_4 φ *ᵥ u, matrixInProof_4 φ *ᵥ v⁆ :=
   (mulVec_mulVec _ _ _).trans ((congrArg (· *ᵥ v) (matrixIdentity_386 (fun x => (Y.S.hom.2.2 x).1) u)).trans (mulVec_mulVec _ _ _).symm)

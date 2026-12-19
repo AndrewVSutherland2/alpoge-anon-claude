@@ -1,5 +1,5 @@
 import P.DiophantineApplications.PlaneOcticHeights.ExpInjWithZero
-import P.DiophantineApplications.PlaneOcticHeights.ArithmeticCondition
+import P.DiophantineApplications.PlaneOcticHeights.NondegeneratePowerSumHeightBound
 
 noncomputable section
 
@@ -93,7 +93,7 @@ theorem coneCondition_10 : ConeCondition_12 := by
         (by simp [h2, Algebra.smul_def])
       simp only [map_sub, map_mul, MvPolynomial.eval_X, MvPolynomial.eval_C] at this
       exact sub_eq_zero.mp this
-  · rintro ⟨hx0, hx2⟩ n G hG hPolynomialEqZero_2
+  · rintro ⟨hx0, hx2⟩ n G hG argumentInProof_417
     have e1 : a = fun i => a 3 * ((a 1 / a 3) * algebraMap k L (u i) + algebraMap k L (v i)) := by
       funext i
       fin_cases i <;> simp [u, v, h0, h2, Algebra.smul_def] <;> field_simp
@@ -102,12 +102,12 @@ theorem coneCondition_10 : ConeCondition_12 := by
       fin_cases i <;> simp [u, v, h0, h2, Algebra.smul_def] <;> field_simp
     have hl1Impl : MvPolynomial.aeval
         (fun i => (a 1 / a 3) * algebraMap k L (u i) + algebraMap k L (v i)) G = 0 := by
-      have hG' := hPolynomialEqZero_2
+      have hG' := argumentInProof_417
       rw [e1, Arithmetic.PlaneOctic.coneCondition_10.mvPolynomialIdentity_19 hG] at hG'
       exact (mul_eq_zero.mp hG').resolve_left (pow_ne_zero _ ha3Impl)
     have hl2Impl : MvPolynomial.aeval
         (fun i => (a 3 / a 1) * algebraMap k L (v i) + algebraMap k L (u i)) G = 0 := by
-      have hG' := hPolynomialEqZero_2
+      have hG' := argumentInProof_417
       rw [e2, Arithmetic.PlaneOctic.coneCondition_10.mvPolynomialIdentity_19 hG] at hG'
       exact (mul_eq_zero.mp hG').resolve_left (pow_ne_zero _ ha1Impl)
     by_cases hx3 : x 3 = 0

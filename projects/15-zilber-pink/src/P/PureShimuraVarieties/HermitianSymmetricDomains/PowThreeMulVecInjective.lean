@@ -76,7 +76,7 @@ theorem valuationLePow (auImpl : SubfieldCountableCondition) (measurableGtMvPoly
 omit M m0 T hN valuationLtOne
 theorem iioIffEval (s2 : SiegelModularVarieties.S2Impl) (auImpl : SubfieldCountableCondition) (sp : IsDomainFiniteTypeCondition) (sl : ColIdentityCondition) (tr : SubringComapIdentityCondition) (ev : ExpSubmoduleCondition) (lt : LT) (measurableGtMvPolynomial : ElimValuationSubringCondition) (cn : BasisAevalIdentityCondition) :
     AutomorphicForms.UltrafilterFilterCondition_2 := fun D P c U y₁ 𝒰 c0 finrankEqProd h => by
-  have M : DifferentiableAtMatrixCondition D := zilberPinkConjectureEqToL sp sl tr ev lt
+  have M : DifferentiableAtMatrixCondition D := hermitianDomain_axioms sp sl tr ev lt
   obtain ⟨φ, R⟩ := rtImpl (D := D)
   obtain ⟨bs, χ, C, zMod_4, h0, fractionRingAlgebraMap⟩ := polynomialIdentity s2 P c0
   obtain ⟨x₀, E, w, r, V, s, O, B, m0, z0, T, f5, finsuppAntidiagIffDegree, v0, vr, finrankIdentity_2, hs, valuationLtOne, fin⟩ := M.rangeEqIdeal bs 𝒰 c0 h0 (S := submoduleInProof_2 U) (lieSub_2 finrankEqProd.2.1)

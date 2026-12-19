@@ -178,7 +178,7 @@ def ArithmeticCondition_611 : Prop := ∀ (L Ω : Type) [Field L] [Field Ω] [Al
   ∀ (τ : Ω) (φ : FieldPointAbsoluteValueStrictData L t → ℚ), (∀ b, AlgebraMapCondition_18 b τ (φ b)) →
     (∀ (b : FieldPointAbsoluteValueStrictData L t) ρ, AlgebraMapCondition_18 b τ ρ → ρ = φ b) ∧ SubmoduleColIdentityCondition (fun b => (φ b : ℝ)) ∧ eNNRealLeBall (fun b => (φ b : ℝ)) = 0
 
-def StepSubmoduleSystemCondition : Prop := ∀ (L Ω : Type) [Field L] [Field Ω] [Algebra L Ω] (t : Ω), ElimInrCondition L t →
+def ExistsDerivationOrderResidues : Prop := ∀ (L Ω : Type) [Field L] [Field Ω] [Algebra L Ω] (t : Ω), ElimInrCondition L t →
   ∃ d : Derivation ℤ Ω Ω, (∀ c, d (algebraMap L Ω c) = 0) ∧ ∀ b : FieldPointAbsoluteValueStrictData L t, ∃ u : Ω, IntegrableLogCondition_2 b.1 (u • d) ∧
     (∀ c, c ≠ 0 → ∃ ρ : ℚ, logLeNatAbs (b.1 c) = ρ ∧ b.1 (u * d c / c - ρ) < 1) ∧
     ∀ τ (ρ : ℚ), b.1 (u * τ - ρ) < 1 → AlgebraMapCondition_18 b τ ρ
@@ -226,9 +226,9 @@ def DerivativeConditionCondition_3 : Prop := CardInjectiveSupportMonomialPrimes 
 def DerivativeConditionCondition_4 : Prop := CardInjectiveSupportMonomialPrimes → NormValuationMeanVData → DerivativeCondition
 def DerivativeConditionCondition_2 : Prop := NormValuationMeanVData → GenusConditionEtaleCoordinates_2 → FrameDerivationCondition → DerivativeCondition → SSupFlatCondition → GenusConditionValuationCondition → GenusConditionDerivationCondition
 def DerivativeConditionCondition_5 : Prop := CardInjectiveSupportMonomialPrimes → NormValuationMeanVData → ArithmeticCondition_611
-def DerivativeConditionCondition : Prop := CardInjectiveSupportMonomialPrimes → DerivativeCondition → StepSubmoduleSystemCondition
+def DerivativeConditionCondition : Prop := CardInjectiveSupportMonomialPrimes → DerivativeCondition → ExistsDerivationOrderResidues
 def SchemeSettingIsCMConditionCondition : Prop := CardInjectiveSupportMonomialPrimes → NormValuationMeanVData → SkelGaussSumVertexParData → GenusConditionSubmoduleCondition → DerivationValuationIdentityCondition → DerivationPlaceCondition → GenusPlaceCondition_2 → DepMatrixCondition →
-  AppSubMatrixDistribSMulData → PlaceFlatCondition_2 → StepSubmoduleSystemCondition → DepSubalgebraEndDegreeDepData
+  AppSubMatrixDistribSMulData → PlaceFlatCondition_2 → ExistsDerivationOrderResidues → DepSubalgebraEndDegreeDepData
 def ArithmeticConditionCondition_59 : Prop := NormValuationMeanVData → GenusConditionEtaleCoordinates → GenusConditionSubmoduleCondition → ArithmeticCondition_611 → DepSubalgebraEndDegreeDepData → GenusConditionDeltaCondition
 
 end Arithmetic.FunctionFieldCurves.LieDerivativeTraces

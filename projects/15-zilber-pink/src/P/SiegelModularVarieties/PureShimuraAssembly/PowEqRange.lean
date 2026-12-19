@@ -27,9 +27,9 @@ theorem powEqRange (hc : Lie.PtsBijOnCondition) (coe : Lie.TailGtPolynomialCondi
   obtain ⟨C₂, c₂, hC₂, hZImpl⟩ := ((k zero_le_three).mul completionInProof_5.detNeTrace).pow (Fintype.card (Fin N → Fin D.n) * Fintype.card (Fin d))
   obtain ⟨_, _, -, hZ0⟩ := completionInProof_5
   obtain ⟨C₁, c₁, hC₁, hΛ⟩ := hCastNonnegIdentity_41
-  have main : ∀ y ∈ D.X, ∀ γ, ArithmeticActionCondition_2 D.L D.y₀ γ → ∀ S, 1 + ‖y‖ ≤ S → 1 ≤ ‖D.castGt (g * adjoinEqA D γ) y‖ ^ 2 * Λ S ∧
+  have main : ∀ y ∈ D.X, ∀ γ, IsAut D.L D.y₀ γ → ∀ S, 1 + ‖y‖ ≤ S → 1 ≤ ‖D.castGt (g * adjoinEqA D γ) y‖ ^ 2 * Λ S ∧
       (‖D.castGt (g * adjoinEqA D γ) y‖ ≤ S → MvPolynomialCardCondition_2 ((W * matrixZMod (Fin N) γ.1).map (Int.castRingHom ℝ)) (Z S)) := fun y hy γ hγ S hS => by
-    obtain ⟨σ, p, k, q, R, hσ, residueEqZero, rk, aevalIff_2, hk, hq, hR, e1, e2, e3Impl⟩ := h3 y hy γ hγ
+    obtain ⟨σ, p, k, q, R, hσ, argumentInProof_503, rk, aevalIff_2, hk, hq, hR, e1, e2, e3Impl⟩ := h3 y hy γ hγ
     have hS1 : 1 ≤ S := le_trans (le_add_of_nonneg_right (norm_nonneg _)) hS
     have logHeightBound : ∀ m u, StarCastGtCondition D m → ‖m *ᵥ D.y₀‖ ≤ u → MvPolynomialCardCondition_2 (W.map (Int.castRingHom ℝ) * matrixZMod (Fin N) (g₁ * m * q⁻¹)) (β u S) :=
       fun m u zMod_10 hu => hw.mul ((ha.mul (B := m) fun i j => (hb m zMod_10 i j).1.trans (by gcongr)).mul (B := q⁻¹)
@@ -40,7 +40,7 @@ theorem powEqRange (hc : Lie.PtsBijOnCondition) (coe : Lie.TailGtPolynomialCondi
       rwa [show γ.1.map (Int.castRingHom ℂ) * idealIdentity ℂ γ⁻¹ = 1 from (idealIdentityIdentity γ).1, matrixZModEqOne_2, Matrix.mul_one] at this)) hR
       (logHeightBound k _ rk (by rw [hk])) e2
     obtain ⟨y1Impl, -, -, maxInProof, -⟩ := hg y hy
-    obtain ⟨p1, p2, p3Impl, -⟩ := hg _ (residueEqZero.2 _ ho)
+    obtain ⟨p1, p2, p3Impl, -⟩ := hg _ (argumentInProof_503.2 _ ho)
     have hG : 1 ≤ C * S ^ c * cardEqT D y := maxInProof.trans (by gcongr)
     have hG0Impl : 0 ≤ C * S ^ c := mul_nonneg hC (pow_nonneg (zero_le_one.trans hS1) _)
     have hValueNonneg_23 := (hΛ S hS1).1
@@ -61,7 +61,7 @@ theorem powEqRange (hc : Lie.PtsBijOnCondition) (coe : Lie.TailGtPolynomialCondi
         _ = ‖p *ᵥ D.y₀‖ * cardEqT D (p *ᵥ D.y₀) * (j ^ 2 * Λ S) := by ring
         _ ≤ _ := mul_le_mul p3Impl (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hj hjSImpl 2) hValueNonneg_23) (mul_nonneg (sq_nonneg _) hValueNonneg_23) hC
     rw [e1, Matrix.smul_apply, smul_eq_mul, abs_mul, abs_of_pos hσ]
-    exact mul_le_mul (by nlinarith only [sq_nonneg (σ - 1), hσ, expLeNorm]) (logHeightBound p _ residueEqZero logLeMul i l) (abs_nonneg _)
+    exact mul_le_mul (by nlinarith only [sq_nonneg (σ - 1), hσ, expLeNorm]) (logHeightBound p _ argumentInProof_503 logLeMul i l) (abs_nonneg _)
       (add_nonneg zero_le_one (mul_nonneg (sq_nonneg _) hG0Impl))
   have fin : ∀ S, 1 ≤ S → C₁ * S ^ c₁ ≤ C₁ * C₂ * S ^ (c₁ + c₂) ∧ C₂ * S ^ c₂ ≤ C₁ * C₂ * S ^ (c₁ + c₂) ∧
       1 ≤ C₁ * S ^ c₁ := fun S hS => by

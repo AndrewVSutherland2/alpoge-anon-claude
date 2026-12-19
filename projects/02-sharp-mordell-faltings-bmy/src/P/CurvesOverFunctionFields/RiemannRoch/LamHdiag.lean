@@ -205,7 +205,7 @@ theorem lamHdiag : PlaceConditionCondition_22 := by
       rw [placeIff_5 hI]
       intro P
       by_contra hgeImpl
-      have rEqZero : f ≠ 0 := fun h0 => hgeImpl (Or.inl h0)
+      have argumentInProof_438 : f ≠ 0 := fun h0 => hgeImpl (Or.inl h0)
       have hlt : P.valuationIdentity f < E P - Φ.K P := by
         by_contra hle
         exact hgeImpl (Or.inr (by omega))
@@ -230,8 +230,8 @@ theorem lamHdiag : PlaceConditionCondition_22 := by
         simp only [placeInProof_22]
         split_ifs <;> simp
       rw [hloc, lamEqFinrankBound Φ lam hlam] at h1
-      refine resultantNeZero_2 hM hA hP hV hK hRS Φ P (mul_ne_zero rEqZero hv0Impl) ?_ h1
-      rw [hM k F P f v rEqZero hv0Impl, hValuationIdentityIdentity_14]
+      refine resultantNeZero_2 hM hA hP hV hK hRS Φ P (mul_ne_zero argumentInProof_438 hv0Impl) ?_ h1
+      rw [hM k F P f v argumentInProof_438 hv0Impl, hValuationIdentityIdentity_14]
       ring
     apply hμβ
     have hABound_5 : β ∈ submodulePlace k F := submoduleSubsetSpanMem_9 S β fun P hP => by simp [hβ, hP]

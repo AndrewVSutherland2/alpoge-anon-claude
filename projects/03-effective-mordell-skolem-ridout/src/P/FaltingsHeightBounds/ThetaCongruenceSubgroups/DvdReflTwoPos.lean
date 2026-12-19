@@ -2,7 +2,7 @@ module
 public import P.FaltingsHeightBounds.ThetaCongruenceSubgroups.ArithmeticAbelianHeightsCondition2
 public import P.FaltingsHeightBounds.ThetaCongruenceSubgroups.HVHcong
 public import P.FaltingsHeightBounds.ThetaTransformationFormula.LamBound2
-public import P.FaltingsHeightBounds.ThetaCongruenceSubgroups.HzeroSiegel
+public import P.FaltingsHeightBounds.ThetaCongruenceSubgroups.ExistsThetaConstNeZero
 
 @[expose] public section
 
@@ -127,7 +127,7 @@ private lemma expIdentity_242 {γ : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) �
   refine ⟨exp (-(2 * Real.pi * I * (x ⬝ᵥ eqnInProof l))) *
     exp (Real.pi * I * (x ⬝ᵥ y - arithmeticAbelianHeights_198 u ⬝ᵥ arithmeticAbelianHeights_198 v)), by
       exact mul_ne_zero (Complex.exp_ne_zero _) (Complex.exp_ne_zero _), fun τ hτ s hs => ?_⟩
-  obtain ⟨dvdTrans_4, -, hP₁, hP₂, hQ, hN⟩ := siegelEqMatrix castToBlocks_2 hγ hτ
+  obtain ⟨dvdTrans_4, -, hP₁, hP₂, hQ, hN⟩ := siegel_action_and_invTranspose_eq castToBlocks_2 hγ hτ
   have hs' : ∀ w, expInProof_18 (matrixInProof_70 γ τ) 0 0 ((matrixInProof_79 γ τ)⁻¹ᵀ *ᵥ w) *
       exp (-(Real.pi * I * (w ⬝ᵥ (Ccᵀ * (matrixInProof_79 γ τ)⁻¹ᵀ) *ᵥ w))) =
         s * expInProof_18 τ 0 0 w := fun w => hs w
@@ -240,7 +240,7 @@ theorem dvdReflTwoPos : MatrixSymplecticGroupCondition_7 := by
       rintro rfl
       exact hd (by rw [← hPowEqDet]; ring)
     set V : CharZeroDerivationRankGermData g 2 → ℂ := fun c => expInProof 2 τ c with hV
-    obtain ⟨c₀, hc₀⟩ := hzeroSiegel g 2 (dvd_refl 2) two_pos τ hτ
+    obtain ⟨c₀, hc₀⟩ := exists_thetaConst_ne_zero g 2 (dvd_refl 2) two_pos τ hτ
     have hV0 : V ≠ 0 := fun h0 => hc₀ (congrFun h0 c₀)
     have dvdRefl : T *ᵥ V = (s / h) • V := by
       ext c
@@ -269,7 +269,7 @@ theorem dvdReflTwoPos : MatrixSymplecticGroupCondition_7 := by
   have huniq : ∀ τ, SiegelImpl τ → ∀ s s', ExpMatrixCondition γ τ s → ExpMatrixCondition γ τ s' →
       s = s' := by
     intro τ hτ s s' hs hs'
-    obtain ⟨c₀, hc₀⟩ := hzeroSiegel g 2 (dvd_refl 2) two_pos τ hτ
+    obtain ⟨c₀, hc₀⟩ := exists_thetaConst_ne_zero g 2 (dvd_refl 2) two_pos τ hτ
     have e := (hθ τ hτ s hs c₀).symm.trans (hθ τ hτ s' hs' c₀)
     exact mul_left_cancel₀ (hε0 c₀) (mul_right_cancel₀ hc₀ e)
   set F : Matrix (Fin g) (Fin g) ℂ → ℂ := fun τ => if hτ : SiegelImpl τ then
@@ -285,7 +285,7 @@ theorem dvdReflTwoPos : MatrixSymplecticGroupCondition_7 := by
     exact ((continuous_const.matrix_mul continuous_id).add continuous_const).matrix_det
   have hcont : ContinuousOn F {τ | SiegelImpl τ} := by
     intro τ₀ isSymmInProof_32
-    obtain ⟨c₀, hc₀⟩ := hzeroSiegel g 2 (dvd_refl 2) two_pos τ₀ isSymmInProof_32
+    obtain ⟨c₀, hc₀⟩ := exists_thetaConst_ne_zero g 2 (dvd_refl 2) two_pos τ₀ isSymmInProof_32
     have hPolynomialEqZero_3 : ContinuousOn (fun τ => expInProof 2 τ c₀) {τ | SiegelImpl τ} :=
       ((lamBound_47 g 2).1 c₀).2.mono fun τ hτ => posDefMem hτ
     have hContinuousOnIdentity_25 : ContinuousOn (fun τ => expInProof 2 (matrixInProof_64 γ τ) c₀) {τ | SiegelImpl τ} :=
@@ -312,7 +312,7 @@ theorem dvdReflTwoPos : MatrixSymplecticGroupCondition_7 := by
       filter_upwards [self_mem_nhdsWithin, hNeInProof] with τ hτ hAlgebraMapDistinct_5
       exact hFG τ hτ hAlgebraMapDistinct_5
     exact hG.congr_of_eventuallyEq logHeightLeFinrank (hFG τ₀ isSymmInProof_32 hc₀)
-  have hSiegelEqBy : SiegelImpl (I • (1 : Matrix (Fin g) (Fin g) ℂ)) := by
+  have argumentInProof_350 : SiegelImpl (I • (1 : Matrix (Fin g) (Fin g) ℂ)) := by
     refine ⟨Matrix.isSymm_one.smul I, ?_⟩
     have h1 : (I • (1 : Matrix (Fin g) (Fin g) ℂ)).map Complex.im = 1 := by
       ext i j
@@ -324,7 +324,7 @@ theorem dvdReflTwoPos : MatrixSymplecticGroupCondition_7 := by
     rw [hF τ hτ s hs]
     exact hvalImpl τ hτ s hs
   refine ⟨F (I • 1), fun τ hτ s hs => ?_⟩
-  have hc := convexMatrix_2.isPreconnected.constant_of_mapsTo hSfinImpl.isDiscrete hcont hmaps hτ hSiegelEqBy
+  have hc := convexMatrix_2.isPreconnected.constant_of_mapsTo hSfinImpl.isDiscrete hcont hmaps hτ argumentInProof_350
   rw [← hc, hF τ hτ s hs, div_mul_cancel₀ _ (hdetImpl τ hτ)]
 
 end Arithmetic.AbelianHeights

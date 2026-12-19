@@ -17,19 +17,19 @@ theorem logNonneg (L : Type) [Field L] [NumberField L] : 0 ≤ Real.log |(discr 
 theorem logBound_5 {G G' : ℕ → ℕ} (hL : Lift G G') {s s' : ℕ} (hs : s ≤ s') :
     10 * (s + 1) ^ 3 * (G (G s' + 8 * (s' + 1) ^ 3) + 1) ≤ G' s' := by
   have h := hL.1
-  have h1 : s' + 1 ≤ G^[2] s' := h.up (i := 1) (by simpa using h.valuationStrictBound_2 s') (by norm_num)
+  have h1 : s' + 1 ≤ G^[2] s' := h.up (i := 1) (by simpa using h.lt_apply s') (by norm_num)
   have h2 : 1000 ≤ G^[2] s' := h.powBoundInProof_7 s'
-  have h3 : (s' + 1) ^ 3 ≤ G^[3] s' := h.derivIdealSheafIterate_pow_le h1 (by omega)
-  have h4 : 8 * (s' + 1) ^ 3 ≤ G^[4] s' := h.mulLeMax (h.up h2 (by norm_num) |>.trans' (by norm_num)) h3
+  have h3 : (s' + 1) ^ 3 ≤ G^[3] s' := h.pow_le_iterate_succ h1 (by omega)
+  have h4 : 8 * (s' + 1) ^ 3 ≤ G^[4] s' := h.mul_le_iterate_succ (h.up h2 (by norm_num) |>.trans' (by norm_num)) h3
   have h5 : G s' ≤ G^[4] s' := h.up (i := 1) (by simp) (by norm_num)
-  have h6Impl : G s' + 8 * (s' + 1) ^ 3 ≤ G^[5] s' := h.add_memInProof h5 h4
+  have h6Impl : G s' + 8 * (s' + 1) ^ 3 ≤ G^[5] s' := h.add_le_iterate_succ h5 h4
   have h7 : G (G s' + 8 * (s' + 1) ^ 3) ≤ G^[6] s' := h.powBoundInProof_4 h6Impl
   have h8Impl : G (G s' + 8 * (s' + 1) ^ 3) + 1 ≤ G^[7] s' :=
-    h.add_memInProof h7 (h.up h2 (by norm_num) |>.trans' (by norm_num))
+    h.add_le_iterate_succ h7 (h.up h2 (by norm_num) |>.trans' (by norm_num))
   have h9Impl : (s + 1) ^ 3 ≤ G^[6] s' :=
     le_trans (Nat.pow_le_pow_left (by omega) 3) (h.up h3 (by norm_num))
-  have h10Impl : 10 * (s + 1) ^ 3 ≤ G^[7] s' := h.mulLeMax (h.up h2 (by norm_num) |>.trans' (by norm_num)) h9Impl
-  have h11Impl := h.mulLeMax h10Impl h8Impl
+  have h10Impl : 10 * (s + 1) ^ 3 ≤ G^[7] s' := h.mul_le_iterate_succ (h.up h2 (by norm_num) |>.trans' (by norm_num)) h9Impl
+  have h11Impl := h.mul_le_iterate_succ h10Impl h8Impl
   exact hL.le h11Impl (by norm_num)
 
 theorem neron (hA : ValuationConditionConeCondition) (hR : ValuationConditionConeCondition_2) (hB : ValuationConditionNumberField_4) (hC : SubmoduleMatrixCondition_17) :
@@ -54,7 +54,7 @@ theorem neron (hA : ValuationConditionConeCondition) (hR : ValuationConditionCon
   have hxe : logHeight (x ∘ Sum.inl) = finrank L L' * logHeight y := by
     rw [hxy]; exact Arithmetic.MatrixConditionSubmonoidSingleData.heightEqFinrank y
   have hdisc := logNonneg L
-  have hsG : s ≤ G s' := hs'.trans (hTrans.valuationStrictBound_2 s').le
+  have hsG : s ≤ G s' := hs'.trans (hTrans.lt_apply s').le
   rcases isEmpty_or_nonempty T with hE | hNeInProof
   ·
     right
@@ -70,9 +70,9 @@ theorem neron (hA : ValuationConditionConeCondition) (hR : ValuationConditionCon
     have hN : 2 * (G^[9] (G s') * s) ≤ G' s' := by
       have a1 : G^[9] (G s') ≤ G^[10] s' := by rw [← Function.iterate_succ_apply]
       have a2 : s ≤ G^[10] s' := hsG.trans (hTrans.up (i := 1) (by simp) (by norm_num))
-      have a3 := hTrans.mulLeMax a1 a2
+      have a3 := hTrans.mul_le_iterate_succ a1 a2
       have a4Impl : 2 ≤ G^[11] s' := (hTrans.up (hTrans.powBoundInProof_7 s') (by norm_num)).trans' (by norm_num)
-      exact hL.le (hTrans.mulLeMax a4Impl a3) (by norm_num)
+      exact hL.le (hTrans.mul_le_iterate_succ a4Impl a3) (by norm_num)
     have hN' : (2 * (G^[9] (G s') * s) : ℝ) ≤ G' s' := by exact_mod_cast hN
     have hpos : 0 ≤ ((g : ℝ) / 2 + 1 / (n + 1 : ℝ)) * Real.log |(discr L : ℝ)| := by positivity
     have frameInProof_17 : (0 : ℝ) ≤ G^[9] (G s') := Nat.cast_nonneg _

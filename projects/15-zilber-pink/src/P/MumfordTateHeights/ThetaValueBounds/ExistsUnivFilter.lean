@@ -23,8 +23,8 @@ theorem mulMembershipEqAdd_3 (prodEqMul : CharZeroSymplecticGroupCondition) (v :
     mul_nonsing_inv_cancel_right _ _ (SymplecticGroup.symplectic_det (mulMembership_14 prodEqMul v h).1)]
   simp
 
-theorem coeffMembershipEqDerivation (maxLeMaxRightMap : MorGtIsSymmCondition) (l2Impl : TendstoFilterCondition) {T : Pt (g + r)} (h : T ∈ detEqUniv g r) (v : OptimalSubvarieties.subringInProof_9 g r ℚ) {s : subalgebraInProof_3 r ℚ} (hs : s.IsSymm)
-    (hT : castToBlocks (mulMembership 1 v s) T ∈ detEqUniv g r) : rankLeMinpoly (castToBlocks (mulMembership 1 v s) T) = rankLeMinpoly T ∧ morGt (castToBlocks (mulMembership 1 v s) T) = morGt T + matrixInProof_4 v ∧
+theorem coeffMembershipEqDerivation (maxLeMaxRightMap : MorGtIsSymmCondition) (l2Impl : TendstoFilterCondition) {T : Pt (g + r)} (h : T ∈ upperLeftSiegelDomain g r) (v : OptimalSubvarieties.subringInProof_9 g r ℚ) {s : subalgebraInProof_3 r ℚ} (hs : s.IsSymm)
+    (hT : castToBlocks (mulMembership 1 v s) T ∈ upperLeftSiegelDomain g r) : rankLeMinpoly (castToBlocks (mulMembership 1 v s) T) = rankLeMinpoly T ∧ morGt (castToBlocks (mulMembership 1 v s) T) = morGt T + matrixInProof_4 v ∧
       ssImpl (castToBlocks (mulMembership 1 v s) T) = intermediateFieldBound T v + matrixInProof_12 (matrixInProof_4 s) := by
   obtain ⟨a1, a2, -⟩ := (maxLeMaxRightMap g r).1 T h
   have e := ((maxLeMaxRightMap g r).2.1 (rankLeMinpoly T) h.2 (morGt T) _ a2).2.2.2.2 1 (one_mem _) v s hs
@@ -40,7 +40,7 @@ theorem coeffMembershipEqDerivation (maxLeMaxRightMap : MorGtIsSymmCondition) (l
 theorem existsUnivFilter (x : Ext) : MorGtMulMembershipCondition := by
   obtain ⟨f, -, -, ⟨m1, prodEqMul, maxLeMaxRightMap, modelInProof, sizeInProof, modelInProof_3, lieInProof_5⟩, -⟩ := x
   intro g r T hT v₀ U s₀ L mU matrixInProof_89
-  have cjImpl : ∀ T ∈ detEqUniv g r, ∀ v s, s.IsSymm → castToBlocks (mulMembership 1 v s) T ∈ detEqUniv g r ∧
+  have cjImpl : ∀ T ∈ upperLeftSiegelDomain g r, ∀ v s, s.IsSymm → castToBlocks (mulMembership 1 v s) T ∈ upperLeftSiegelDomain g r ∧
       numberFieldHeight (mulMembership 1 v s) (OptimalSubvarieties.subDep T) (OptimalSubvarieties.subDep (castToBlocks (mulMembership 1 v s) T)) := fun T h v s hs =>
     ⟨((modelInProof g r T h).2.2.2 _ (mulMembership_14 prodEqMul v hs)).1, by simpa only [lieEqSubDep m1] using (modelInProof_3 g r _ (mulMembership_14 prodEqMul v hs)).2.2.1 ⊥ T h⟩
   obtain ⟨h0, c0⟩ := cjImpl T hT v₀ s₀ matrixInProof_89.1

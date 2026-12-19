@@ -9,9 +9,9 @@ namespace Arithmetic.Roth.Positivity
 
 open Arithmetic.Roth.Subspace Polynomial
 
-private lemma unfoldAbsSumLeSumAbs {s : ℕ} (D : ℕ) {x : Fin s → ℂ} (hx : ArithmeticRothCondition_2 x) :
-    |arithmeticRoth_43 D x| ≤ 2 * s := by
-  unfold arithmeticRoth_43
+private lemma unfoldAbsSumLeSumAbs {s : ℕ} (D : ℕ) {x : Fin s → ℂ} (hx : OnUnitTorus x) :
+    |zpowAddInvReSum D x| ≤ 2 * s := by
+  unfold zpowAddInvReSum
   calc |∑ j, (x j ^ (D : ℤ) + x j ^ (-(D : ℤ))).re|
       ≤ ∑ j, |(x j ^ (D : ℤ) + x j ^ (-(D : ℤ))).re| := Finset.abs_sum_le_sum_abs _ _
     _ ≤ ∑ _j : Fin s, (2 : ℝ) := by
@@ -22,10 +22,10 @@ private lemma unfoldAbsSumLeSumAbs {s : ℕ} (D : ℕ) {x : Fin s → ℂ} (hx :
           _ = 2 := by rw [norm_zpow, norm_zpow, hx j]; norm_num
     _ = 2 * s := by simp [mul_comm]
 
-private lemma isCompactInProof_2 (s : ℕ) : IsCompact {x : Fin s → ℂ | ArithmeticRothCondition_2 x} := by
-  have h : {x : Fin s → ℂ | ArithmeticRothCondition_2 x} = Set.pi Set.univ (fun _ => Metric.sphere (0 : ℂ) 1) := by
+private lemma isCompactInProof_2 (s : ℕ) : IsCompact {x : Fin s → ℂ | OnUnitTorus x} := by
+  have h : {x : Fin s → ℂ | OnUnitTorus x} = Set.pi Set.univ (fun _ => Metric.sphere (0 : ℂ) 1) := by
     ext x
-    simp [ArithmeticRothCondition_2]
+    simp [OnUnitTorus]
   rw [h]
   exact isCompact_univ_pi fun _ => isCompact_sphere 0 1
 
@@ -77,14 +77,14 @@ private lemma valueNeZero_239 {R : Type} [CommRing R] [Nontrivial R] {ι : Type}
 
 private lemma evalRingHomEqZero {s D : ℕ} (hD : 0 < D)
     (A : Matrix (Fin s → Fin (2 * D)) (Fin s → Fin (2 * D)) ℂ[X]) (u y : ℂ) (x : Fin s → ℂ)
-    (hrel : ∀ a, ∑ b, (A a b).eval u * arithmeticRoth_11 x (finsuppEquivFunOnFinite D b) =
-      y * arithmeticRoth_11 x (finsuppEquivFunOnFinite D a)) :
+    (hrel : ∀ a, ∑ b, (A a b).eval u * laurentMonomial x (finsuppEquivFunOnFinite D b) =
+      y * laurentMonomial x (finsuppEquivFunOnFinite D a)) :
     ((polynomialInProof_14 A).map (evalRingHom y)).eval u = 0 := by
   rw [evalRingHomEqMatrix]
   refine Matrix.exists_mulVec_eq_zero_iff.mp
-    ⟨fun b => arithmeticRoth_11 x (finsuppEquivFunOnFinite D b), fun hvImpl => ?_, ?_⟩
+    ⟨fun b => laurentMonomial x (finsuppEquivFunOnFinite D b), fun hvImpl => ?_, ?_⟩
   · have h := congrFun hvImpl (fun _ => ⟨D, by omega⟩)
-    simp [finsuppEquivFunOnFinite, arithmeticRoth_11] at h
+    simp [finsuppEquivFunOnFinite, laurentMonomial] at h
   · ext a
     simp only [Matrix.mulVec, dotProduct, Matrix.of_apply, sub_mul, Finset.sum_sub_distrib,
       ite_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, ite_true, Pi.zero_apply, hrel a,
@@ -93,30 +93,30 @@ private lemma evalRingHomEqZero {s D : ℕ} (hD : 0 < D)
 
 theorem matrixEqZero_167 {R : Type} [CommRing R] {s m : ℕ} (D₀ : ℕ)
     (c : Fin m → R) (e : Fin m → Fin s → ℤ) (he : ∀ i j, |e i j| ≤ D₀) (σ : R →+* ℂ)
-    (hRealEqTrue : ∀ x, ArithmeticRothCondition_2 x → (arithmeticRoth_16 (fun i => σ (c i)) e x).im = 0)
-    {xs : Fin s → ℂ} (hxs : ArithmeticRothCondition_2 xs)
-    (hminImpl : ∀ x, ArithmeticRothCondition_2 x → (arithmeticRoth_16 (fun i => σ (c i)) e xs).re ≤
-      (arithmeticRoth_16 (fun i => σ (c i)) e x).re) :
+    (hRealEqTrue : ∀ x, OnUnitTorus x → (laurentEval (fun i => σ (c i)) e x).im = 0)
+    {xs : Fin s → ℂ} (hxs : OnUnitTorus xs)
+    (hminImpl : ∀ x, OnUnitTorus x → (laurentEval (fun i => σ (c i)) e xs).re ≤
+      (laurentEval (fun i => σ (c i)) e x).re) :
     (polynomialInProof_14 ((matrixInProof_309 D₀ c e).map (Polynomial.map σ))).leadingCoeff.eval
-      ((arithmeticRoth_16 (fun i => σ (c i)) e xs).re : ℂ) = 0 := by
+      ((laurentEval (fun i => σ (c i)) e xs).re : ℂ) = 0 := by
   set A := matrixInProof_309 D₀ c e with hA
-  have hNNRealIdentity : 0 < arithmeticRoth_8 s D₀ := by simp [arithmeticRoth_8]
+  have hNNRealIdentity : 0 < penaltyExponent s D₀ := by simp [penaltyExponent]
   have key : ∀ t : ℝ, 0 < t → ∃ x : Fin s → ℂ,
-      (arithmeticRoth_16 (fun i => σ (c i)) e xs).re ≤ (arithmeticRoth_16 (fun i => σ (c i)) e x).re ∧
-      (arithmeticRoth_16 (fun i => σ (c i)) e x).re ≤
-        (arithmeticRoth_16 (fun i => σ (c i)) e xs).re + 4 * s * t ∧
-      (arithmeticRoth_16 (fun i => σ (c i)) e x).im = 0 ∧
+      (laurentEval (fun i => σ (c i)) e xs).re ≤ (laurentEval (fun i => σ (c i)) e x).re ∧
+      (laurentEval (fun i => σ (c i)) e x).re ≤
+        (laurentEval (fun i => σ (c i)) e xs).re + 4 * s * t ∧
+      (laurentEval (fun i => σ (c i)) e x).im = 0 ∧
       ((polynomialInProof_14 (A.map (Polynomial.map σ))).map
-        (evalRingHom (arithmeticRoth_16 (fun i => σ (c i)) e x))).eval
-          (1 / ((t : ℂ) * (arithmeticRoth_8 s D₀ : ℂ))) = 0 := by
+        (evalRingHom (laurentEval (fun i => σ (c i)) e x))).eval
+          (1 / ((t : ℂ) * (penaltyExponent s D₀ : ℂ))) = 0 := by
     intro t ht
     obtain ⟨x, hx, hCardConditionEqBy, hxrel⟩ :=
-      isCompactExistsIsMinOn s m (fun i => σ (c i)) e hRealEqTrue (arithmeticRoth_8 s D₀) t ht
+      isCompactExistsIsMinOn s m (fun i => σ (c i)) e hRealEqTrue (penaltyExponent s D₀) t ht
     refine ⟨x, hminImpl x hx, ?_, hRealEqTrue x hx, ?_⟩
     · have h1 := hCardConditionEqBy xs hxs
-      have h2 := abs_le.mp (unfoldAbsSumLeSumAbs (arithmeticRoth_8 s D₀) hx)
-      have h3 := abs_le.mp (unfoldAbsSumLeSumAbs (arithmeticRoth_8 s D₀) hxs)
-      have h4 : arithmeticRoth_43 (arithmeticRoth_8 s D₀) xs - arithmeticRoth_43 (arithmeticRoth_8 s D₀) x ≤ 4 * s := by
+      have h2 := abs_le.mp (unfoldAbsSumLeSumAbs (penaltyExponent s D₀) hx)
+      have h3 := abs_le.mp (unfoldAbsSumLeSumAbs (penaltyExponent s D₀) hxs)
+      have h4 : zpowAddInvReSum (penaltyExponent s D₀) xs - zpowAddInvReSum (penaltyExponent s D₀) x ≤ 4 * s := by
         linarith [h2.1, h3.2]
       nlinarith [mul_le_mul_of_nonneg_left h4 ht.le]
     · refine evalRingHomEqZero hNNRealIdentity _ _ _ x fun a => ?_
@@ -126,21 +126,21 @@ theorem matrixEqZero_167 {R : Type} [CommRing R] {s m : ℕ} (D₀ : ℕ)
         exact zero_ne_one h1
       simpa only [Matrix.map_apply, eval_map] using
         matrixEqMul_47 D₀ c e he σ _ x hx0 (fun j => hxrel j) a
-  exact polynomialHcont (Fin s → Fin (2 * arithmeticRoth_8 s D₀)) (A.map (Polynomial.map σ))
-    ((arithmeticRoth_16 (fun i => σ (c i)) e xs).re : ℂ) fun ε hε U => by
+  exact polynomialHcont (Fin s → Fin (2 * penaltyExponent s D₀)) (A.map (Polynomial.map σ))
+    ((laurentEval (fun i => σ (c i)) e xs).re : ℂ) fun ε hε U => by
       obtain ⟨V, hV⟩ : ∃ V : ℝ, V = |U| + 4 * s / ε + 1 := ⟨_, rfl⟩
       have hENNRealIdentity_2 : 0 < V := by rw [hV]; positivity
-      have hDr : (1 : ℝ) ≤ (arithmeticRoth_8 s D₀ : ℝ) := by exact_mod_cast hNNRealIdentity
-      obtain ⟨t, ht⟩ : ∃ t : ℝ, t = 1 / ((arithmeticRoth_8 s D₀ : ℝ) * V) := ⟨_, rfl⟩
+      have hDr : (1 : ℝ) ≤ (penaltyExponent s D₀ : ℝ) := by exact_mod_cast hNNRealIdentity
+      obtain ⟨t, ht⟩ : ∃ t : ℝ, t = 1 / ((penaltyExponent s D₀ : ℝ) * V) := ⟨_, rfl⟩
       have htposImpl : 0 < t := by rw [ht]; positivity
-      have hMulIdentity_128 : t * ((arithmeticRoth_8 s D₀ : ℝ) * V) = 1 := by
+      have hMulIdentity_128 : t * ((penaltyExponent s D₀ : ℝ) * V) = 1 := by
         rw [ht]
         field_simp
       obtain ⟨x, h1, h2, h3, h4⟩ := key t htposImpl
-      refine ⟨1 / ((t : ℂ) * (arithmeticRoth_8 s D₀ : ℂ)), arithmeticRoth_16 (fun i => σ (c i)) e x, ?_, ?_,
+      refine ⟨1 / ((t : ℂ) * (penaltyExponent s D₀ : ℂ)), laurentEval (fun i => σ (c i)) e x, ?_, ?_,
         h4⟩
-      · have hu : 1 / ((t : ℂ) * (arithmeticRoth_8 s D₀ : ℂ)) = ((V : ℝ) : ℂ) := by
-          have hV' : V = 1 / (t * (arithmeticRoth_8 s D₀ : ℝ)) := by
+      · have hu : 1 / ((t : ℂ) * (penaltyExponent s D₀ : ℂ)) = ((V : ℝ) : ℂ) := by
+          have hV' : V = 1 / (t * (penaltyExponent s D₀ : ℝ)) := by
             field_simp
             linarith
           rw [hV']
@@ -149,8 +149,8 @@ theorem matrixEqZero_167 {R : Type} [CommRing R] {s m : ℕ} (D₀ : ℕ)
         rw [hu, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hENNRealIdentity_2, hV]
         have : 0 ≤ 4 * (s : ℝ) / ε := by positivity
         linarith [le_abs_self U]
-      · have hfx : arithmeticRoth_16 (fun i => σ (c i)) e x =
-            ((arithmeticRoth_16 (fun i => σ (c i)) e x).re : ℂ) := by
+      · have hfx : laurentEval (fun i => σ (c i)) e x =
+            ((laurentEval (fun i => σ (c i)) e x).re : ℂ) := by
           apply Complex.ext <;> simp [h3]
         rw [hfx, ← Complex.ofReal_sub, Complex.norm_real, Real.norm_eq_abs,
           abs_of_nonneg (by linarith)]
@@ -172,16 +172,16 @@ theorem valueNeZero_302 {S : Type} [CommRing S] [Nontrivial S] {s m : ℕ} (D₀
 
 private lemma evalGt_35 {S : Type} [CommRing S] {s m : ℕ} (σ : S →+* ℂ)
     (c : Fin m → S[X]) (e : Fin m → Fin s → ℤ) :
-    Continuous fun q : ℝ × {z : Fin s → ℂ // ArithmeticRothCondition_2 z} =>
-      (arithmeticRoth_16 (fun i => (c i).eval₂ σ (q.1 : ℂ)) e q.2.1).re := by
-  have hNeInProof : ∀ (z : {z : Fin s → ℂ // ArithmeticRothCondition_2 z}) (j : Fin s), z.1 j ≠ 0 := fun z j h0 => by
+    Continuous fun q : ℝ × {z : Fin s → ℂ // OnUnitTorus z} =>
+      (laurentEval (fun i => (c i).eval₂ σ (q.1 : ℂ)) e q.2.1).re := by
+  have hNeInProof : ∀ (z : {z : Fin s → ℂ // OnUnitTorus z}) (j : Fin s), z.1 j ≠ 0 := fun z j h0 => by
     have h1 := z.2 j
     rw [h0, norm_zero] at h1
     exact zero_ne_one h1
-  unfold arithmeticRoth_16 arithmeticRoth_11
+  unfold laurentEval laurentMonomial
   refine Complex.continuous_re.comp (continuous_finset_sum _ fun i _ => ?_)
   refine Continuous.mul ?_ (continuous_finset_prod _ fun j _ => ?_)
-  · have h : (fun q : ℝ × {z : Fin s → ℂ // ArithmeticRothCondition_2 z} => (c i).eval₂ σ (q.1 : ℂ)) =
+  · have h : (fun q : ℝ × {z : Fin s → ℂ // OnUnitTorus z} => (c i).eval₂ σ (q.1 : ℂ)) =
         fun q => ((c i).map σ).eval (q.1 : ℂ) := by
       funext q
       rw [eval_map]
@@ -193,24 +193,24 @@ private lemma evalGt_35 {S : Type} [CommRing S] {s m : ℕ} (σ : S →+* ℂ)
 theorem evalNonnegInProof_3 {S : Type} [CommRing S] [Nontrivial S] {s m : ℕ}
     (D₀ : ℕ) (c : Fin m → S[X]) (e : Fin m → Fin s → ℤ) (he : ∀ i j, |e i j| ≤ D₀)
     (σ : S →+* ℂ) {X₀ : ℝ}
-    (hRealEqTrue : ∀ (x : ℝ) (z : Fin s → ℂ), ArithmeticRothCondition_2 z →
-      (arithmeticRoth_16 (fun i => (c i).eval₂ σ (x : ℂ)) e z).im = 0)
+    (hRealEqTrue : ∀ (x : ℝ) (z : Fin s → ℂ), OnUnitTorus z →
+      (laurentEval (fun i => (c i).eval₂ σ (x : ℂ)) e z).im = 0)
     (hX : ∀ x : ℝ, X₀ < x → (matrixLeadingCoeff D₀ c e).eval₂ σ (x : ℂ) ≠ 0)
-    (logHeightLeFinrank : ∀ᶠ x : ℝ in Filter.atTop, ∀ z : Fin s → ℂ, ArithmeticRothCondition_2 z →
-      0 ≤ (arithmeticRoth_16 (fun i => (c i).eval₂ σ (x : ℂ)) e z).re)
-    {x : ℝ} (hx : X₀ < x) {z : Fin s → ℂ} (hz : ArithmeticRothCondition_2 z) :
-    0 ≤ (arithmeticRoth_16 (fun i => (c i).eval₂ σ (x : ℂ)) e z).re := by
+    (logHeightLeFinrank : ∀ᶠ x : ℝ in Filter.atTop, ∀ z : Fin s → ℂ, OnUnitTorus z →
+      0 ≤ (laurentEval (fun i => (c i).eval₂ σ (x : ℂ)) e z).re)
+    {x : ℝ} (hx : X₀ < x) {z : Fin s → ℂ} (hz : OnUnitTorus z) :
+    0 ≤ (laurentEval (fun i => (c i).eval₂ σ (x : ℂ)) e z).re := by
   classical
-  set F : ℝ → {z : Fin s → ℂ // ArithmeticRothCondition_2 z} → ℝ :=
-    fun x z => (arithmeticRoth_16 (fun i => (c i).eval₂ σ (x : ℂ)) e z.1).re with hF
+  set F : ℝ → {z : Fin s → ℂ // OnUnitTorus z} → ℝ :=
+    fun x z => (laurentEval (fun i => (c i).eval₂ σ (x : ℂ)) e z.1).re with hF
   have hFc : Continuous (Function.uncurry F) := evalGt_35 σ c e
-  haveI : CompactSpace {z : Fin s → ℂ // ArithmeticRothCondition_2 z} :=
+  haveI : CompactSpace {z : Fin s → ℂ // OnUnitTorus z} :=
     isCompact_iff_compactSpace.1 (isCompactInProof_2 s)
-  have hNeInProof : (Set.univ : Set {z : Fin s → ℂ // ArithmeticRothCondition_2 z}).Nonempty :=
+  have hNeInProof : (Set.univ : Set {z : Fin s → ℂ // OnUnitTorus z}).Nonempty :=
     ⟨⟨fun _ => 1, fun _ => by simp⟩, trivial⟩
   set μ : ℝ → ℝ := fun x => sInf (F x '' Set.univ) with hμ
   have hNormBound_3 : Continuous μ := isCompact_univ.continuous_sInf hFc
-  have hminImpl : ∀ x, ∃ z₀ : {z : Fin s → ℂ // ArithmeticRothCondition_2 z}, F x z₀ = μ x ∧ ∀ z, μ x ≤ F x z := by
+  have hminImpl : ∀ x, ∃ z₀ : {z : Fin s → ℂ // OnUnitTorus z}, F x z₀ = μ x ∧ ∀ z, μ x ≤ F x z := by
     intro x
     have hK : IsCompact (F x '' Set.univ) :=
       isCompact_univ.image (hFc.comp (Continuous.prodMk_right x))
@@ -259,7 +259,7 @@ theorem evalNonnegInProof_3 {S : Type} [CommRing S] [Nontrivial S] {s m : ℕ}
       exact hmapImpl)] at h
     rw [coe_mapRingHom, ← hp, hp₁, Polynomial.map_mul, Polynomial.map_pow, map_X, eval_mul,
       eval_pow, eval_X] at h
-    have hF0 : (arithmeticRoth_16 (fun i => (eval₂RingHom σ (x : ℂ)) (c i)) e z₀.1).re = μ x := hz₀
+    have hF0 : (laurentEval (fun i => (eval₂RingHom σ (x : ℂ)) (c i)) e z₀.1).re = μ x := hz₀
     rw [hF0] at h
     rcases mul_eq_zero.1 h with h2 | h2
     · exact Or.inl (by exact_mod_cast pow_eq_zero_iff'.1 h2 |>.1)

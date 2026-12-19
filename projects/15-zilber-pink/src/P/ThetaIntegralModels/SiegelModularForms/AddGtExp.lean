@@ -196,7 +196,7 @@ private theorem aevalElimLeMax {M : ℕ} [DecidableEq (EquivPermCarrier_3 g M)] 
         Real.exp (-c' * hermiteInProof τ / M ^ 2) := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_right h3 hE
 
-private theorem siegelConditionExp {M : ℕ} [DecidablePred (ArithmeticAbelianHeightsCondition_9 (g := g) (M := M))]
+private theorem norm_pow_le_norm_monomials_pow {M : ℕ} [DecidablePred (ArithmeticAbelianHeightsCondition_9 (g := g) (M := M))]
     (hM : 0 < M) (h2 : 2 ∣ M) {c c' K C₁ A : ℝ} (hc : 0 < c) (hC₁ : 0 < C₁) (hA0Impl : 0 ≤ A) (hred : MatrixSiegelCondition_53 g M c)
     (hlowImpl : ∀ τ, SiegelCondition c τ → ∀ s : CharZeroDerivationRankGermData g M, ∃ a, ArithmeticAbelianHeightsCondition_16 a s ∧
       C₁ * Real.exp (-K * hermiteInProof τ / M ^ 2) ≤ ‖expInProof M τ a‖)
@@ -395,7 +395,7 @@ theorem addGtExp {g' M : ℕ} {c : ℝ} (hg : 1 ≤ g')
     have : (0 : ℝ) ≤ n₂ * c' := mul_nonneg (Nat.cast_nonneg _) hc'.le
     push_cast
     nlinarith
-  have hbound := siegelConditionExp hM h2 hc hC₁ hA0Impl (hL.infInProof_2 le_rfl) hlowImpl hExpBound_9 hn₂ hp
+  have hbound := norm_pow_le_norm_monomials_pow hM h2 hc hC₁ hA0Impl (hL.infInProof_2 le_rfl) hlowImpl hExpBound_9 hn₂ hp
     (fun s τ hτ => aevalElimLeMax r CsImpl B hB0 hCs hB (hC₀ M) s hτ) hℓ
   have hform : ∀ i : {σ : CharZeroDerivationRankGermData (g' + 1) 2 → CharZeroDerivationRankGermData (g' + 1) M // ArithmeticAbelianHeightsCondition_9 σ} ×
       CharZeroDerivationRankGermData (g' + 1) M, MatrixOpensCondition (n₂ + ℓ) (aevalElim_7 (g' + 1) M (arithmeticAbelianHeights_305 ℓ i)) := by

@@ -8,7 +8,7 @@ public import P.Framework.SubmoduleSystems.FiniteMassSystems.ShiftIsCompl
 
 noncomputable section
 open scoped NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {h : SubmoduleMaskElimMaskData L}
@@ -46,4 +46,4 @@ theorem hxHTLe (p : valuationSubringInProof L) {x x' T T' Λ : h.W.M.F} (hx : Qu
   have hSubmoduleMatrixIdentity_9 := (ihInProof_2.sEqStep Λ).1 hTInProof
   linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

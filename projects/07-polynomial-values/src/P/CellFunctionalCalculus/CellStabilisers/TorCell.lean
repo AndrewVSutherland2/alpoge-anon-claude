@@ -1,6 +1,6 @@
 module
 
-public import P.CellFunctionalCalculus.CellStabilisers.CellStab
+public import P.CellFunctionalCalculus.CellStabilisers.OppositeFiltrationPair
 public import P.Framework.PointHyperplaneModels.SL2Representations.StabSpecialLinearGroup
 import P.CellFunctionalCalculus.CellStabilisers.Periodic
 
@@ -18,33 +18,33 @@ def PderivGtCondition {β : Type} (p D : ℕ) (f : ℝ → β) : Prop := ∀ a, 
 private theorem PderivGtCondition.polynomialIdentityIdentity_68 {β : Type} {p D : ℕ} {f : ℝ → β} (hf : PderivGtCondition p D f) (a : ℝ) : f (polynomialIdentity p D a) = f a :=
   polynomialIdentityIdentity_16 hf a
 
-def MatrixZModCondition.TorCondition (N : MatrixZModCondition M) (p D : ℕ) (c : ℝ) (y : M.F) : Prop :=
+def OppositeFiltrationPair.TorCondition (N : OppositeFiltrationPair M) (p D : ℕ) (c : ℝ) (y : M.F) : Prop :=
   ∀ f : ℝ → K, MeasurableSetRangeCountableCellData f → PderivGtCondition p D f → LocSubmoduleCondition_2 (N.instMulIdentityCard f) y y (c / (p : ℝ) ^ D)
 
-namespace MatrixZModCondition.TorCondition
-variable {N N' : MatrixZModCondition M} {p D : ℕ} {c c' : ℝ} {y y' : M.F}
-theorem zeroDivStab (h : N.DifferentiableOnIccCondition y) : N.TorCondition p D 0 y := fun f _ _ => by
+namespace OppositeFiltrationPair.TorCondition
+variable {N N' : OppositeFiltrationPair M} {p D : ℕ} {c c' : ℝ} {y y' : M.F}
+theorem zeroDivStab (h : N.PairingsCancelOnSteps y) : N.TorCondition p D 0 y := fun f _ _ => by
   rw [zero_div]
   exact LocSubmoduleCondition_2.subZeroSubmoduleSystem fun a => stabInProof (h a) f
 theorem mono (h : N.TorCondition p D c y) (hc : c ≤ c') : N.TorCondition p D c' y :=
   fun f hf hp => (h f hf hp).mono (div_le_div_of_nonneg_right hc (by positivity))
-theorem existsCharZeroIsAlgClosed (h : N.TorCondition p D c y) : N.existsCharZeroIsAlgClosed.TorCondition p D c y := fun f hf hp => by
+theorem swap (h : N.TorCondition p D c y) : N.swap.TorCondition p D c y := fun f hf hp => by
   rw [measurableNegFramePreGt]
   refine h _ (hf.comp measurable_neg) fun a => ?_
   rw [← hp (-(a + _)), neg_add, neg_add_cancel_right]
 theorem box (h : N.TorCondition p D c y) (h' : N.TorCondition p D c' y') : N.TorCondition p D (c + c') (y ⊞₂ y') := fun f hf hp => by
   rw [add_div]
   exact (h f hf hp).box (h' f hf hp)
-theorem isOpenMemTarget (h : N.TorCondition p D c y) (h' : CondSuccCondition y y' (c' / (p : ℝ) ^ D)) : N.TorCondition p D (c + 2 * c') y' := fun f hf hp =>
+theorem isOpenMemTarget (h : N.TorCondition p D c y) (h' : ShiftClose y y' (c' / (p : ℝ) ^ D)) : N.TorCondition p D (c + 2 * c') y' := fun f hf hp =>
   (((h f hf hp).addCommSubSub h'.symm).subSubSubgroupSub h').mono (le_of_eq (by ring))
-theorem mvPolynomialIdentity (h : N.TorCondition p D c y) {u : (mvPolynomialMatrix M)ˣ} (hu : N.CommuteIsHomogeneousCondition u.1) : N.TorCondition p D c (subgroupSub u • y) :=
+theorem mvPolynomialIdentity (h : N.TorCondition p D c y) {u : (systemEndAlgebra M)ˣ} (hu : N.CommuteIsHomogeneousCondition u.1) : N.TorCondition p D c (subgroupSub u • y) :=
   fun f hf hp => (h f hf hp).conj (hu f)
 theorem isHomogeneousIff_2 {Φ : M.toSubmoduleSystem.Hom M'.toSubmoduleSystem} (h : FiniteMassSubmoduleSystem.SubAppCondition Φ) : (N.map h).TorCondition p D c (isHomogeneousInProof h y) ↔ N.TorCondition p D c y := by
-  simp only [MatrixZModCondition.TorCondition, ← measurableIdCellIdentityEq, isHomogeneousIff_3]
-theorem equivEqZero (hy : N'.DifferentiableOnIccCondition y) (h₁ : N'.DifferentiableOnIccCondition N.up) (h₂ : N'.DifferentiableOnIccCondition N.totalDegreeIffEval) (h : N.TorCondition p D c (y ⊞₂ N'.up)) :
+  simp only [OppositeFiltrationPair.TorCondition, ← measurableIdCellIdentityEq, isHomogeneousIff_3]
+theorem equivEqZero (hy : N'.PairingsCancelOnSteps y) (h₁ : N'.PairingsCancelOnSteps N.up) (h₂ : N'.PairingsCancelOnSteps N.down) (h : N.TorCondition p D c (y ⊞₂ N'.up)) :
     N.TorCondition p D c y :=
-  fun f hf hp => (h f hf hp).equivEqZero N'.topInProof hy hy (stabIff.1 (topStabIff h₁ h₂ f)).2
-end MatrixZModCondition.TorCondition
+  fun f hf hp => (h f hf hp).equivEqZero N'.isOpposite hy hy (stabIff.1 (topStabIff h₁ h₂ f)).2
+end OppositeFiltrationPair.TorCondition
 
 section Cell
 variable {C : MeasurableSpaceMeasureFinCellData X (M.Sub Unit)} {h₁ h₂ : X → ℝ} (H₁ : SubMeasurableMemCellData C h₁) (H₂ : SubMeasurableMemCellData C h₂) {p D : ℕ} {c c' : ℝ} {y : M.F}
@@ -72,7 +72,7 @@ theorem powGt_18 (F₁ : (subMembershipMem H₁).TorCondition p D c y) (F₂ : (
   · rintro _ ⟨f, g, hf, hg, rfl⟩
     exact (hf.1.comp H₁.measurableGtENNReal).map₂ (hg.1.comp H₂.measurableGtENNReal) (· * ·)
   · rintro _ ⟨f, g, hf, hg, rfl⟩
-    rw [addIdentityIdentity (hf.1.comp H₁.measurableGtENNReal) (hg.1.comp H₂.measurableGtENNReal), ← comapSubmoduleCellEq H₁ hf.1, ← comapSubmoduleCellEq H₂ hg.1, add_div]
+    rw [addIdentityIdentity (hf.1.comp H₁.measurableGtENNReal) (hg.1.comp H₂.measurableGtENNReal), ← mapCellEq H₁ hf.1, ← mapCellEq H₂ hg.1, add_div]
     exact (F₁ f hf.1 hf.2).mul (F₂ g hg.1 hg.2)
   · refine Measurable.prodMk (m := .generateFrom (indicatorSubmodule S)) (measurableGenerateFrom fun T hT => ?_)
       (measurableGenerateFrom fun T hT => ?_)
@@ -80,7 +80,7 @@ theorem powGt_18 (F₁ : (subMembershipMem H₁).TorCondition p D c y) (F₂ : (
     · exact ⟨1, _, one, ind T hT, (one_mul _).symm⟩
 theorem measurableFstMeasurableSnd (F₁ : (subMembershipMem H₁).TorCondition p D c y) (F₂ : (subMembershipMem H₂).TorCondition p D c' y) : (subMembershipMem (H₁.add H₂)).TorCondition p D (c + c') y := by
   intro f hf hp
-  rw [comapSubmoduleCellEq _ hf]
+  rw [mapCellEq _ hf]
   have hφ : MeasurableSetRangeCountableCellData fun q : ℝ × ℝ => f (q.1 + q.2) := hf.comp (measurable_fst.add measurable_snd)
   have p₁ : ∀ b, PderivGtCondition p D fun a => f (a + b) := fun b a => by
     simp only
@@ -91,7 +91,7 @@ theorem measurableFstMeasurableSnd (F₁ : (subMembershipMem H₁).TorCondition 
   have h := powGt_18 H₁ H₂ F₁ F₂ hφ p₁ p₂
   exact h
 theorem torInProof (hp : p ≠ 0) (F₁ : (subMembershipMem H₁).TorCondition p D c y) (F₂ : (subMembershipMem H₂).TorCondition p D c' y) (t : Kˣ) :
-    CondSuccCondition (subgroupSub ((subMembershipMem (H₁.add H₂)).tor p D t) • y) (subgroupSub ((subMembershipMem H₁).tor p D t * (subMembershipMem H₂).tor p D t) • y)
+    ShiftClose (subgroupSub ((subMembershipMem (H₁.add H₂)).tor p D t) • y) (subgroupSub ((subMembershipMem H₁).tor p D t * (subMembershipMem H₂).tor p D t) • y)
       ((c + c') / (p : ℝ) ^ D) := by
   have hq : (p : ℝ) ^ D ≠ 0 := pow_ne_zero D (by exact_mod_cast hp)
   let ψ : ℝ × ℝ → Kˣ := fun q => t ^ (coeffFinsuppMeasurableId p D (q.1 + q.2) - coeffFinsuppMeasurableId p D q.1 - coeffFinsuppMeasurableId p D q.2)
@@ -111,8 +111,8 @@ theorem torInProof (hp : p ≠ 0) (F₁ : (subMembershipMem H₁).TorCondition p
   obtain ⟨u, hu⟩ : ∃ u, (subMembershipMem (H₁.add H₂)).tor p D t = T * u := ⟨_, (mul_inv_cancel_left T _).symm⟩
   have hu' : u.1 = addIdentity_57 C fun x => ψ (h₁ x, h₂ x) := by
     rw [← T.mul_right_inj, ← Units.val_mul, ← hu, hT, Units.val_mul]
-    simp only [MatrixZModCondition.torEqPow]
-    rw [comapSubmoduleCellEq _ tor, comapSubmoduleCellEq _ tor, comapSubmoduleCellEq _ tor, ← addIdentityIdentity (tor.comp H₁.measurableGtENNReal) (tor.comp H₂.measurableGtENNReal),
+    simp only [OppositeFiltrationPair.torEqPow]
+    rw [mapCellEq _ tor, mapCellEq _ tor, mapCellEq _ tor, ← addIdentityIdentity (tor.comp H₁.measurableGtENNReal) (tor.comp H₂.measurableGtENNReal),
       ← addIdentityIdentity (by exact (tor.comp H₁.measurableGtENNReal).map₂ (tor.comp H₂.measurableGtENNReal) (· * ·)) (hψ'.map Units.val)]
     congr 1
     funext x
@@ -121,7 +121,7 @@ theorem torInProof (hp : p ≠ 0) (F₁ : (subMembershipMem H₁).TorCondition p
     congr 1
     ring
   rw [hu, map_mul, mul_smul]
-  refine CondSuccCondition.smul _ (subgroupSubIff.2 ?_)
+  refine ShiftClose.smul _ (subgroupSubIff.2 ?_)
   rw [unitsInvEqOfMulEqOneRightGt hψ' hu', hu']
   exact ⟨sh Units.val, sh fun s => ((s⁻¹ : Kˣ) : K)⟩
 theorem powNeZeroMeasurableId (hp : p ≠ 0) (e : ℕ) (F : (subMembershipMem (H₁.mul ((p : ℝ) ^ e))).TorCondition p D c y) :
@@ -134,12 +134,12 @@ theorem powNeZeroMeasurableId (hp : p ≠ 0) (e : ℕ) (F : (subMembershipMem (H
     exact hper _
   have e₁ : (f ∘ fun b => b / (p : ℝ) ^ e) ∘ (fun x => (p : ℝ) ^ e * h₁ x) = f ∘ h₁ :=
     funext fun x => congrArg f (mul_div_cancel_left₀ _ hq)
-  rw [comapSubmoduleCellEq _ hg, e₁] at h
-  rw [comapSubmoduleCellEq _ hf, pow_add, mul_div_mul_right _ _ hq]
+  rw [mapCellEq _ hg, e₁] at h
+  rw [mapCellEq _ hf, pow_add, mul_div_mul_right _ _ hq]
   exact h
 end Cell
 
-theorem outPrime_12 (p : ℕ) [Fact p.Prime] [CharP K p] {N : MatrixZModCondition M} {y : M.F}
+theorem outPrime_12 (p : ℕ) [Fact p.Prime] [CharP K p] {N : OppositeFiltrationPair M} {y : M.F}
     (h : ∀ j i : ℕ, LocSubmoduleCondition_2 (N.instMulIdentityCard fun a => stabInProof_2 K (-1) (-1) i (coeffFinsuppMeasurableId p j a)) y y (i / (p : ℝ) ^ j)) (D : ℕ) :
     N.TorCondition p D 1 y := by
   intro f hf hper
@@ -167,12 +167,12 @@ theorem outPrime_12 (p : ℕ) [Fact p.Prime] [CharP K p] {N : MatrixZModConditio
     exact Submodule.sum_mem _ fun i hi =>
       Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, Finset.mem_range.1 hi, rfl⟩)
 
-def AtTopOfForallCondition (N : MatrixZModCondition M) (p : ℕ) {ι : Type} (y : ℕ → ι → M.F) : Prop := ∃ c : ℝ, ∀ᶠ D in atTop, ∀ i, N.TorCondition p D c (y D i)
+def AtTopOfForallCondition (N : OppositeFiltrationPair M) (p : ℕ) {ι : Type} (y : ℕ → ι → M.F) : Prop := ∃ c : ℝ, ∀ᶠ D in atTop, ∀ i, N.TorCondition p D c (y D i)
 namespace AtTopOfForallCondition
-variable {N N' : MatrixZModCondition M} {p : ℕ} {ι ι' : Type} {y y' : ℕ → ι → M.F}
-theorem zeroDivStab (h : ∀ D i, N.DifferentiableOnIccCondition (y D i)) : AtTopOfForallCondition N p y :=
+variable {N N' : OppositeFiltrationPair M} {p : ℕ} {ι ι' : Type} {y y' : ℕ → ι → M.F}
+theorem zeroDivStab (h : ∀ D i, N.PairingsCancelOnSteps (y D i)) : AtTopOfForallCondition N p y :=
   ⟨0, .of_forall fun D i => .zeroDivStab (h D i)⟩
-theorem existsCharZeroIsAlgClosed (h : AtTopOfForallCondition N p y) : AtTopOfForallCondition N.existsCharZeroIsAlgClosed p y := h.imp fun _ hc => hc.mono fun _ hD i => (hD i).existsCharZeroIsAlgClosed
+theorem swap (h : AtTopOfForallCondition N p y) : AtTopOfForallCondition N.swap p y := h.imp fun _ hc => hc.mono fun _ hD i => (hD i).swap
 theorem box (h : AtTopOfForallCondition N p y) (h' : AtTopOfForallCondition N p y') : AtTopOfForallCondition N p fun D i => y D i ⊞₂ y' D i := by
   obtain ⟨c, hc⟩ := h
   obtain ⟨c', hc'⟩ := h'
@@ -181,7 +181,7 @@ theorem hcAnd (h : AtTopOfForallCondition N p y) (h' : AtTopCondition p y y') : 
   obtain ⟨c, hc⟩ := h
   obtain ⟨c', hc'⟩ := h'
   exact ⟨c + 2 * c', (hc.and hc').mono fun _ hD i => (hD.1 i).isOpenMemTarget (hD.2 i)⟩
-theorem mvPolynomialIdentity (h : AtTopOfForallCondition N p y) {u : ℕ → ι → (mvPolynomialMatrix M)ˣ} (hu : ∀ D i, N.CommuteIsHomogeneousCondition (u D i).1) :
+theorem mvPolynomialIdentity (h : AtTopOfForallCondition N p y) {u : ℕ → ι → (systemEndAlgebra M)ˣ} (hu : ∀ D i, N.CommuteIsHomogeneousCondition (u D i).1) :
     AtTopOfForallCondition N p fun D i => subgroupSub (u D i) • y D i :=
   h.imp fun _ hc => hc.mono fun D hD i => (hD i).mvPolynomialIdentity (hu D i)
 theorem comp (h : AtTopOfForallCondition N p y) (f : ℕ → ι' → ι) : AtTopOfForallCondition N p fun D i => y D (f D i) :=

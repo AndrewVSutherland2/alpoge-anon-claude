@@ -8,7 +8,7 @@ section
 open IntermediateField GT ValuationHeightToolkit UniformBoundedness.ReductionModP.J Set Filter UniformBounds
 
 theorem frames {k K σ ι : Type} [Field k] [Field K] [Algebra k K] [Fintype σ] [DecidableEq σ] [Finite ι] (D : σ → Derivation k K K)
-    {m : ℕ} (hm : 0 < m) (g : ι → K) (i₀ : ι) (h0 : g i₀ ≠ 0) (h : ∀ i O, Over k O → RelativeInequalityAt D O m (g i) 1) :
+    {m : ℕ} (hm : 0 < m) (g : ι → K) (i₀ : ι) (h0 : g i₀ ≠ 0) (h : ∀ i O, Over k O → BoundedByJacobianPow D O m (g i) 1) :
     ∃ U : Finset (σ → K), (∀ u ∈ U, evalInProof D u ≠ 0 ∧ ∀ j, u j ≠ 0) ∧ ∀ O : ValuationSubring K, Over k O →
       ∃ u ∈ U, (∀ j, u j ∈ O ∧ (u j)⁻¹ ∈ O) ∧ ∀ i, g i / evalInProof D u ^ m ∈ O := by
   classical
@@ -58,8 +58,8 @@ theorem valuationLtOne {k L : Type} [Field k] [Field L] [Algebra k L] {n m : ℕ
   exact mul_le_mul' (O.valuation_le_one a) le_rfl
 end
 
-theorem prodIdentity_3 (coeffMembership : UniformBounds.OverRelativeInequalityAtCondition) (sz : SmoothHypersurfaces.EffectiveFormImpl.SizedImpl) (cc : SmoothHypersurfaces.EffectiveFormImpl.CharZeroValuationSubringCondition_20) : UniformPoints.submoduleInProof_33 := by
-  rintro E W _ _ ⟨fg, p, z, D, m, g, tb, du, m0, g0Impl, tendstoGtAtTop, r1⟩ logLeNatAbs
+theorem prodIdentity_3 (coeffMembership : UniformBounds.OverBoundedByJacobianPowCondition) (sz : SmoothHypersurfaces.EffectiveFormImpl.SizedImpl) (cc : SmoothHypersurfaces.EffectiveFormImpl.CharZeroValuationSubringCondition_20) : UniformPoints.submoduleInProof_33 := by
+  rintro E W _ _ ⟨fg, p, z, D, m, g, tb, du, m0, g0Impl, tendstoGtAtTop, r1⟩ argumentInProof_481
   refine tb.isEmpty_iff_isAlgebraic.1 ⟨fun i₀ => ?_⟩
   have algebraMapInProof_173 : ∀ a b, D a (z b) = if a = b then 1 else 0 := fun a b => (Matrix.ext_iff.2 du a b).trans Matrix.one_apply
   have z0 : ∀ a, z a ≠ 0 := tb.1.ne_zero
@@ -77,7 +77,7 @@ theorem prodIdentity_3 (coeffMembership : UniformBounds.OverRelativeInequalityAt
       rw [smoothHypersurfacesEqEval]
       exact ProdInvDistribInvLeOneTheory.oneLeValuation (mu j).2 (mu j).1 g0Impl z0 a b k
   obtain ⟨b, ⟨h1, h2⟩, h3⟩ := ((e1.and e2).and (Filter.eventually_ge_atTop (p + c + m))).exists
-  exact logLeNatAbs b m p c z u g ⟨i₀.pos, by omega, by omega, by omega, fun P _ => ProdInvDistribInvLeOneTheory.vEqAlgebraicIndependent tb.1 P, g0Impl, z0, fun j a i => D a (u j i),
+  exact argumentInProof_481 b m p c z u g ⟨i₀.pos, by omega, by omega, by omega, fun P _ => ProdInvDistribInvLeOneTheory.vEqAlgebraicIndependent tb.1 P, g0Impl, z0, fun j a i => D a (u j i),
     fun j => ⟨(smoothHypersurfacesEqEval D (u j)).trans_ne (mul_ne_zero (Finset.prod_ne_zero_iff.2 fun i _ => inv_ne_zero ((mu j).2 i)) (mu j).1), h1 j⟩, h2⟩
 
 end UniformPoints.FiniteRangeIntermediateFieldTheory

@@ -7,9 +7,9 @@ namespace Arithmetic.MilnorWood.FormsL2Norm
 
 open MeasureTheory Set Filter Topology Metric Polynomial
 open scoped LaurentSeries ENNReal ComplexOrder
-open GenusImpl PointedCurveAlgebra
+open PointedCurveNormalForms PointedCurveAlgebra
 open Hyperbolic (Space detIdentity)
-open GenusImpl PointedCurveAlgebra
+open PointedCurveNormalForms PointedCurveAlgebra
 open Hyperbolic (Space detIdentity)
 
 theorem hEqConjTranspose {g : ℕ} (H : Matrix (Fin g) (Fin g) ℂ) (hH : H.PosSemidef) :
@@ -50,9 +50,9 @@ theorem matrixNeZero_66 {Y : Type} {g : ℕ} (Ω : Set Y) (h : Fin g → Y → �
   let v : Ω → (Fin g → ℂ) := fun y i => h i y.1
   have hspanImpl : Submodule.span ℂ (Set.range v) = ⊤ := by
     by_contra hNeInProof
-    obtain ⟨f, rEqZero, hfp⟩ :=
+    obtain ⟨f, argumentInProof_438, hfp⟩ :=
       Submodule.exists_dual_map_eq_bot_of_lt_top (lt_top_iff_ne_top.2 hNeInProof) inferInstance
-    apply rEqZero
+    apply argumentInProof_438
     have hc := hind (fun i => f (fun j => if i = j then 1 else 0)) (by
       intro y hy
       have h1 : f (v ⟨y, hy⟩) = 0 := by
@@ -224,7 +224,7 @@ theorem hBHh : ModelConditionCondition_66 := by
     have hENNRealGt : (existsSubalgebraAlgebraicIndependent F (l * g)).eNNRealLeMetric (fun y => ‖G y‖ₑ ^ 2) = ENNReal.ofReal (detIdentity d) := by
       rw [← hT'.1 d]
       exact unfoldTsumCongrEq _ fun y hy => by rw [hd y hy]
-    set hOneIdentity_16 : ℂ := ∑ I, d I * ∏ m, matrixSubmatrix_2 (equivArrowCongr_3 l g I m) with hValueNeZero_17
+    set hOneIdentity_16 : ℂ := ∑ I, d I * ∏ m, matrixSubmatrix_2 (equivArrowCongr_3 l g I m) with argumentInProof_430
     refine ⟨hOneIdentity_16 * N.det ^ l, fun y hy => ?_, ?_⟩
     · have hA : (Matrix.of fun i j => h' i (y j)).det =
           N.det * (Matrix.of fun i j => h i (y j)).det := by
@@ -251,7 +251,7 @@ theorem hBHh : ModelConditionCondition_66 := by
             simp_rw [submatrixEqMatrixSubmatrix]
             rw [Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ, Fintype.card_fin]
         _ = hOneIdentity_16 * N.det ^ l * (Matrix.of fun i j => h i (y j)).det ^ l := by
-            rw [hA, mul_pow, hValueNeZero_17, Finset.sum_mul, Finset.sum_mul]
+            rw [hA, mul_pow, argumentInProof_430, Finset.sum_mul, Finset.sum_mul]
             exact Finset.sum_congr rfl fun I _ => by ring
     · have hnorm : ‖hOneIdentity_16 * N.det ^ l‖ ^ 2 * H.det.re ^ l = ‖hOneIdentity_16‖ ^ 2 := by
         rw [norm_mul, norm_pow]
@@ -259,7 +259,7 @@ theorem hBHh : ModelConditionCondition_66 := by
             ‖hOneIdentity_16‖ ^ 2 * (‖N.det‖ ^ 2 * H.det.re) ^ l := by ring
         rw [e, hdetImpl, one_pow, mul_one]
       have h1 : ‖hOneIdentity_16‖ ≤ ∑ I, ‖d I‖ * ‖∏ m, matrixSubmatrix_2 (equivArrowCongr_3 l g I m)‖ := by
-        rw [hValueNeZero_17]
+        rw [argumentInProof_430]
         refine (norm_sum_le _ _).trans (le_of_eq ?_)
         simp_rw [norm_mul]
       have h2 := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ (fun I => ‖d I‖)

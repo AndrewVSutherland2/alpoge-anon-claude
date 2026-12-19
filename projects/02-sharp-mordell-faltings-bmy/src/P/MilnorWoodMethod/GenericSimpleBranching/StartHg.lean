@@ -8,10 +8,10 @@ open Set Filter Topology Metric Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PointedCurveAlgebra
-open GenusImpl
+open PointedCurveNormalForms
 
 theorem hCHg : ArithmeticCondition_152 := by
-  intro cl existsCastSubmatrix pf sc nm sp isUnitComap g k d N e C C' a y hg hd hM hb hy
+  intro cl argumentInProof_466 pf sc nm sp isUnitComap g k d N e C C' a y hg hd hM hb hy
   obtain ⟨hN, r, hr, hc, hC', Φ, hΦ, hiso⟩ := hM
   have hk : 0 < k := by omega
   have hg' : 2 * g ≤ k := by omega
@@ -38,7 +38,7 @@ theorem hCHg : ArithmeticCondition_152 := by
     have h := ShiftCondition_2.shiftConditionEvalIff cl sc (hy _).1 (hC' s hs.1).2 hI hk hg' (hμ ▸ hvImpl)
     have h₁ : v.evalIff (s ^ (-e)) = y (s ^ N) := by
       rw [zpow_neg, ← hμ]
-      exact ShiftCondition_2.isomorphicImpl cl pf (hy _).1 hk hg' hd h (hyp _)
+      exact ShiftCondition_2.unique cl pf (hy _).1 hk hg' hd h (hyp _)
     refine ⟨h₁, (sc k d _ v (hκ s hs) hk).1.1 ?_⟩
     rw [h₁]
     exact (hy _).2.1.2
@@ -46,24 +46,24 @@ theorem hCHg : ArithmeticCondition_152 := by
   have h₀ := (hv₀ s₀ hs₀ 0).2
   simp only [sub_zero, one_smul, zero_smul, add_zero] at h₀
   obtain ⟨b, u, hu, hcusp, hupImpl, hsep⟩ :=
-    analyticAtNeSeparable cl existsCastSubmatrix pf sp isUnitComap hg hd hr hc hC' hb hs₀.1 h₀ (start s₀ hs₀ _ h₀).2
+    analyticAtNeSeparable cl argumentInProof_466 pf sp isUnitComap hg hd hr hc hC' hb hs₀.1 h₀ (start s₀ hs₀ _ h₀).2
   obtain ⟨v, hvImpl⟩ := line b
   refine ⟨u, ⟨hN, hu, fun p => (v p).evalIff (p.1 ^ (-e)), ?_⟩, hcusp,
-    (hupImpl 0 (mem_ball_self hr)).isIntegrallyClosedIff cl existsCastSubmatrix nm (hC' 0 (mem_ball_self hr)).2 hk hg'⟩
+    (hupImpl 0 (mem_ball_self hr)).isIntegrallyClosedIff cl argumentInProof_466 nm (hC' 0 (mem_ball_self hr)).2 hk hg'⟩
   filter_upwards [logHeightLeFinrank, hsep] with s hs hsep
   have hvalImpl := (hC' s hs.1).2
   have hn : IsIntegrallyClosed (C' s).ring := (isIntegrallyClosedIff_3 (hI s hs).choose_spec.2).1
-    (((hyp _).isIntegrallyClosedIff cl existsCastSubmatrix nm (hy _).1 hk hg').1 (hy _).2.1.1)
+    (((hyp _).isIntegrallyClosedIff cl argumentInProof_466 nm (hy _).1 hk hg').1 (hy _).2.1.1)
   have hnorm : ∀ l, ((v (s, l)).evalIff (s ^ (-e))).SubMatrixLowRelEqCases := fun l =>
-    (sc k d _ _ (hκ s hs) hk).2.1.2 (((hvImpl s hs l).2.isIntegrallyClosedIff cl existsCastSubmatrix nm hvalImpl hk hg').2 hn)
+    (sc k d _ _ (hκ s hs) hk).2.1.2 (((hvImpl s hs l).2.isIntegrallyClosedIff cl argumentInProof_466 nm hvalImpl hk hg').2 hn)
   have h₀ := (hvImpl s hs 0).2
   have h₁ := (hvImpl s hs 1).2
   simp only [sub_zero, sub_self, one_smul, zero_smul, add_zero, zero_add] at h₀ h₁
   refine ⟨fun l => ⟨continuousAtGtEvalIff ?_ (hvImpl s hs l).1, hnorm l⟩, ?_, (start s hs _ h₀).1, ?_,
-    ((hupImpl s hs.1).isIntegrallyClosedIff cl existsCastSubmatrix nm hvalImpl hk hg').2 hn, hsep⟩
+    ((hupImpl s hs.1).isIntegrallyClosedIff cl argumentInProof_466 nm hvalImpl hk hg').2 hn, hsep⟩
   · exact ((hμ (-e)).continuousAt (hO.mem_nhds hs)).comp_of_eq continuousAt_fst rfl
   · refine (separableInProof cl pf hvalImpl hk hg' hd (fun l => (hvImpl s hs l).2) (start s hs _ h₀).2).subset ?_
     exact fun l hl h => hl ⟨hnorm l, (sc k d _ _ (hκ s hs) hk).1.2 h⟩
-  · rw [ShiftCondition_2.isomorphicImpl cl pf hvalImpl hk hg' hd h₁ (hupImpl s hs.1)]
+  · rw [ShiftCondition_2.unique cl pf hvalImpl hk hg' hd h₁ (hupImpl s hs.1)]
 
 end Arithmetic.MilnorWood.PointedCurveAlgebra

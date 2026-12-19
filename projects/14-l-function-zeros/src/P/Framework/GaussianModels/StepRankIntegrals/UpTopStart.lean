@@ -35,7 +35,7 @@ private theorem liftMemIcc_2 {I : Finset MixedAlphabetIndex} {x x' : PartitionPa
   have le := LeOfTendstoOfTendstoCongrTheory.antitoneOnGtIci m hf hvImpl (Set.mem_Ici.2 le_rfl) hLamBound_3 hLamBound_3
   simp only [LeOfTendstoOfTendstoCongrTheory.liftIdentity_11] at le
   refine ⟨?_, by linarith⟩
-  rw [m.rep.withLpIdentity leTopImpMap m.uniformMordellCountSharpIffRoot (hc ϱ hLamBound_3).1 (hc ϱ hLamBound_3).2, add_sub_cancel_left]
+  rw [m.rep.withLpIdentity leTopImpMap m.gaussianFunctionalAxioms (hc ϱ hLamBound_3).1 (hc ϱ hLamBound_3).2, add_sub_cancel_left]
   exact integral_nonneg fun _ => le_max_right _ _
 
 private theorem distIdentity_155 {I I' : Finset MixedAlphabetIndex} {x y x' y' : PartitionPath MixedAlphabetIndex} (ofRealIdentity : x.IsNonnegativeFiltration) (subIffAsIdeal : y.IsNonnegativeFiltration)
@@ -46,7 +46,7 @@ private theorem distIdentity_155 {I I' : Finset MixedAlphabetIndex} {x y x' y' :
       ∀ a, (m.F z).step a ∈ {S | SubmoduleSystem.GeneratedBy (stepSubspacesOn PartitionPath.IsNonnegativeFiltration m.F K) Unit S} :=
     fun c o a => SubmoduleSystem.GeneratedBy.gen ⟨_, a, c, o, rfl⟩
   have mean : ∀ {z : PartitionPath MixedAlphabetIndex}, z.IsNonnegativeFiltration → (m.F z).firstMoment = 0 :=
-    fun c => (m.rep.addEqRange leTopImpMap m.uniformMordellCountSharpIffRoot c).1
+    fun c => (m.rep.addEqRange leTopImpMap m.gaussianFunctionalAxioms c).1
   rw [m.add I I' x x' ofRealIdentity upTop hx hx' hd, m.add I I' y y' subIffAsIdeal upTop_2 hy hy' hd]
   exact FiniteMassSubmoduleSystem.Indep.distIdentity_29 (m.prod.pEqZero hd) (SubmoduleSystem.submoduleSystemGt _) (SubmoduleSystem.submoduleSystemGt _) m.mass
     (w ofRealIdentity hx) (w upTop hx')
@@ -63,7 +63,7 @@ theorem IsAdmissibleSubringCondition.tendstoGtDist {I : Finset MixedAlphabetInde
   have hc : ∀ ϱ, realInProof_75 ≤ ϱ → (x.lift ϱ I).IsNonnegativeFiltration ∧ (x'.lift ϱ I).IsNonnegativeFiltration := fun ϱ hLamBound_3 => (hEventuallyAtTop ϱ hLamBound_3).1
   have h0 : 0 ≤ realInProof_75 := (hEventuallyAtTop realInProof_75 le_rfl).2
   have sq0Impl := fun ϱ (hLamBound_3 : realInProof_75 ≤ ϱ) =>
-    m.rep.integrableOnEqIoi leTopImpMap m.uniformMordellCountSharpIffRoot (hc ϱ hLamBound_3).1 (hc ϱ hLamBound_3).2
+    m.rep.integrableOnEqIoi leTopImpMap m.gaussianFunctionalAxioms (hc ϱ hLamBound_3).1 (hc ϱ hLamBound_3).2
   have lim : ∀ {y y' : PartitionPath MixedAlphabetIndex}, y.IsFiltrationOn I → y'.IsFiltrationOn I → ∀ ϑ : ℝ,
       Tendsto (fun ϱ : ℝ => integratedColumnRank m.F (FilteredColumnSystem.twoColumnTest (y.lift ϱ I) (y'.lift ϱ I) ϑ)) atTop
         (𝓝 (J (FilteredColumnSystem.twoColumnTest y y' ϑ))) :=

@@ -16,7 +16,7 @@ import P.PointedCurveHeights.PointedCurveCells.RangeIccCard
 import P.PointedCurveHeights.PointedCurveCells.IdealMvPolynomial2
 import P.PointedCurveHeights.PointedCurveCells.CoeffConditionMatrix
 
-namespace Arithmetic.MilnorWood.GenusImpl.PointedCurveCells
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells
 
 theorem filterInProof_2 : BirationalData where
   cellsInProof_7 := ringSeminormMapOne
@@ -38,4 +38,4 @@ theorem filterInProof_2 : BirationalData where
 
 theorem existsMvPolynomialAeval_3 : PrimeCharPCondition_20 := filterInProof_2.top NormalForms.framePre.rootIff NormalForms.framePre
 
-end Arithmetic.MilnorWood.GenusImpl.PointedCurveCells
+end Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells

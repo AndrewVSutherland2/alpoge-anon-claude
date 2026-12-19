@@ -1,11 +1,11 @@
-import P.TranscendenceValuations.DerivativeValuationBounds.RelativeInequalityAt
+import P.TranscendenceValuations.DerivativeValuationBounds.BoundedByJacobianPow
 
 set_option autoImplicit false
 noncomputable section
 namespace UniformBounds
 open IntermediateField GT ValuationHeightToolkit UniformBoundedness.ReductionModP.J Submodule Set
 open DynamicalSetting (AlgebraicClosureCarrier)
-section uniformMordellCountSharpEqRoot
+section Auxiliary
 variable {k Ω R L κ τ ι I : Type} [Field k] [Field Ω] [Field R] [Field L] [Algebra Ω R] [Fintype κ] [DecidableEq κ] [Fintype τ] [DecidableEq τ]
 def pderivDivisibility (D : κ → R → R) (f : Option κ → R) : R := (Matrix.of fun a b : Option κ => a.elim (f b) fun a => D a (f b)).det
 variable (Ω) in
@@ -34,7 +34,7 @@ variable (k) in
 def Φ [Algebra k L] : IntermediateField k L := adjoin k (range fun π : Equiv.Perm (Λ × Fin r) => colIdentity ψ (j ∘ π) / colIdentity ψ j)
 variable (Ω) in
 def IsHomogeneousBindCondition : Prop := 0 < r ∧ LinearIndependent Ω ψ ∧ adjoin Ω {a | ∃ i i', a = ψ i / ψ i'} = ⊤
-end uniformMordellCountSharpEqRoot
+end Auxiliary
 def IsAlgClosedIsTranscendenceBasis (k : Type) [Field k] (p : ∀ (Ω R τ κ : Type) [Field Ω] [Field R] [Algebra k Ω] [Algebra Ω R] [Algebra k R] [IsScalarTower k Ω R] [Fintype τ] [DecidableEq τ]
     [Fintype κ] [DecidableEq κ], (τ → Ω) → (κ → R) → (κ → Derivation Ω R R) → Prop) : Prop :=
   ∀ (Ω R τ κ : Type) [Field Ω] [Field R] [Algebra k Ω] [Algebra Ω R] [Algebra k R] [IsScalarTower k Ω R] [Fintype τ] [DecidableEq τ] [Fintype κ] [DecidableEq κ]
@@ -88,7 +88,7 @@ def SubfieldCountableCondition : Prop := FinrankConditionDimCondition fun k Ω R
   Algebra.IsAlgebraic (adjoin Ω (Φ k ψ ι : Set L)) L
 def IntermediateFieldGeneralType_2 : Prop := IsAlgClosedIsTranscendenceBasis AlgebraicClosureCarrier fun Ω R _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ => ∃ n > 0, CharZeroCondition_3 AlgebraicClosureCarrier Ω R (Fin n) fun L _ _ _ _ _ =>
   ∃ W : IntermediateField AlgebraicClosureCarrier L, GeneralType AlgebraicClosureCarrier W ∧ Algebra.IsAlgebraic (adjoin Ω (W : Set L)) L
-def SubfieldAddSubmonoidCondition : Prop := MatrixIsHomogeneousCondition → RelativeInequalityAtCardCondition → MvPolynomialCardCondition → NumberFieldSubfieldCondition → IntermediateFieldIsAlgClosed → AlgebraicIndependentAdjoinCondition_3 → ColIdentityCardCondition → SubfieldCountableCondition → submoduleInProof_70 → IntermediateFieldGeneralType_2
+def SubfieldAddSubmonoidCondition : Prop := MatrixIsHomogeneousCondition → BoundedByJacobianPowCardCondition → MvPolynomialCardCondition → NumberFieldSubfieldCondition → IntermediateFieldIsAlgClosed → AlgebraicIndependentAdjoinCondition_3 → ColIdentityCardCondition → SubfieldCountableCondition → submoduleInProof_70 → IntermediateFieldGeneralType_2
 def SubmoduleConditionUniformBounds : Prop := MatrixIsHomogeneousCondition → GeneralTypeIsAlgebraicCondition → SubringContainsSpecialLinear_2 → MatrixLogAddSubgroupCondition → NumberFieldSubfieldCondition → IntermediateFieldGeneralType → FiniteDimensionalFinrankCondition → IntermediateFieldGeneralType_2 → GeneralTypeIntermediateField
 def UniformBoundsCondition_8 : Prop := UpdateSubringCondition → GeneralTypeIsAlgebraicCondition → SubringContainsSpecialLinear_2 → SubringMatrixCondition_3 → IntermediateFieldTrdegCondition
 

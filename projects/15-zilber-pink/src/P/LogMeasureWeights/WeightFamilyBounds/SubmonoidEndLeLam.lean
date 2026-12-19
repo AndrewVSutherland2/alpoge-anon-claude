@@ -8,7 +8,7 @@ public import P.LogMeasureWeights.WeightFamilyBounds.DistEqFinrankZMod
 public import P.PrimeDigitModels.StableGLModPrimePower.SubgroupZModOnePointZModPairAddData
 public import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.ExactModel
 public import P.Framework.PointHyperplaneModels.EmbeddingsAndLimits.Setoid
-public import P.Framework.GaussianModelRealization.PartitionPaths.ProductSubmodules
+public import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 public import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.StableGL
 public import P.ResidueGeometry.UnipotentAveraging.DistBound
 public import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.OnePointForallMemMap
@@ -24,7 +24,7 @@ open ArithmeticProofFramework.ZerosVariant
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.GeneralPositionImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ProjectiveLinePointBounds
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction IsCompleteCAT0 BinaryForms ZeroFreeHalfPlane.Cone ZeroFreeHalfPlane.ToNNRealZeroKPosTheory ZeroFreeHalfPlane.AeOfAllMinLtIffTheory
 
 variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} [W.IsDense] {D : PrimeDigitModel W} {IsSymmSubCondition : PrimePowerFiltrationSystem D} {n : ℕ}
@@ -92,9 +92,9 @@ theorem toNNRealLePow_3 (L : MixedSampleSpace → ℤ) (hL : radius (entropyFilt
       (1 / 2 + e.toNNReal) • (g • negCoordinateFiltration W I₀))) ≤ 8 * t * M ^ 2 := by
   have ht0Impl : 0 ≤ t := F.hyps.valuePos_5.le
   rw [valuationIdentity_3, Real.coe_toNNReal _ ht0Impl]
-  have h1 := ArithmeticProofFramework.ResidueGeometry.MatrixTranslateIsSymmPhaseCases.spanLeCard (spanRange_8 IsSymmSubCondition n om submoduleZMod_135 submoduleZMod_136 ⊞₂ entropyFiltration W L)
+  have h1 := ArithmeticProofFramework.ResidueGeometry.MatrixTranslateIsSymmPhaseCases.radius_box_le_add (spanRange_8 IsSymmSubCondition n om submoduleZMod_135 submoduleZMod_136 ⊞₂ entropyFiltration W L)
     ((1 / 2 + e.toNNReal) • (g • negCoordinateFiltration W I₀))
-  have h2 := ArithmeticProofFramework.ResidueGeometry.MatrixTranslateIsSymmPhaseCases.spanLeCard (spanRange_8 IsSymmSubCondition n om submoduleZMod_135 submoduleZMod_136) (entropyFiltration W L)
+  have h2 := ArithmeticProofFramework.ResidueGeometry.MatrixTranslateIsSymmPhaseCases.radius_box_le_add (spanRange_8 IsSymmSubCondition n om submoduleZMod_135 submoduleZMod_136) (entropyFiltration W L)
   rw [valuationIdentity_3, OnePointIcoTheory.distSmulEqvEq, submoduleSizeIdentity_6 F] at h1
   have h3 := powBoundInProof_310 F
   have h5 := F.hSubmoduleSizeLeM
@@ -236,7 +236,7 @@ theorem submonoidEndLeLam (F : SubmoduleZModLamOnePointData IsSymmSubCondition n
     intro j
     have hclImpl : ((((sl (a' j) : ℤ)) : ZMod p) : OnePoint (ZMod p)) =
         ((((sl (a j) : ℤ)) : ZMod p) : OnePoint (ZMod p)) := by
-      rw [F.lifts.statement_eq_proof_type j]
+      rw [F.lifts.sl_cast_eq j]
     simp only [hf, hclImpl]
     split_ifs with h
     · obtain ⟨c, hc, hcb, -⟩ := hA' h
@@ -281,4 +281,4 @@ theorem submonoidEndLeLam (F : SubmoduleZModLamOnePointData IsSymmSubCondition n
   rw [spanUniv_33]
   nlinarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.GeneralPositionImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ProjectiveLinePointBounds

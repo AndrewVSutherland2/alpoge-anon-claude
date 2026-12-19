@@ -91,7 +91,7 @@ theorem mulNeZeroMonoEq (N₀ : N ≠ 0) (hN : ∀ l ∈ X.lattice, algebraicInd
     (h : MatrixAlgCondition (X.action σ) (2 * n * N) a a') : σ.1 (F (existsEncArr a)) = F' (existsEncArr a') := by
   obtain ⟨m, m₀, e⟩ := c a
   have n₁ : 2 * n * N ≠ 0 := by positivity
-  obtain ⟨x, hx⟩ := relativeInequalityAtGtInl (X := X) σ (mul_ne_zero n₁ m₀) a
+  obtain ⟨x, hx⟩ := exists_matrixAlgCondition (X := X) σ (mul_ne_zero n₁ m₀) a
   rw [e x (hx.mono (mul_ne_zero n₁ m₀) (dvd_mul_left _ _))]
   obtain ⟨l, hl, rfl⟩ := h.aEqAdd (hx.mono (mul_ne_zero n₁ m₀) (dvd_mul_right _ _)) n₁
   simpa [algebraicIndependentEqZero, sym, SpanBoundArithmeticActionCondition.oneIdentity] using congrFun (addEqSym_10 hN (h.lMembership n₁ ha) hl).1 0
@@ -107,7 +107,7 @@ theorem actionInProof_9 (N₀ : N ≠ 0) (hN : ∀ l ∈ X.lattice, algebraicInd
   obtain ⟨m, m₀, ha⟩ := X.nNeAddSubgroup a
   have n₁ : 2 * n * N ≠ 0 := by positivity
   have M₀ : 2 * (n * m) * N ≠ 0 := by positivity
-  obtain ⟨x, hx⟩ := relativeInequalityAtGtInl (X := X) σ M₀ t
+  obtain ⟨x, hx⟩ := exists_matrixAlgCondition (X := X) σ M₀ t
   obtain ⟨l, hl, e⟩ := h.aEqAdd (hx.mono M₀ ⟨m, by ring⟩) n₁
   refine ⟨_, M₀, fun a' h' => ?_⟩
   have ha' := lMembership_2 ha (dvd_mul_left m n)
@@ -160,7 +160,7 @@ theorem actionF (h' : ActionCondition X.Ω X.lattice q F') (h'' : ActionConditio
     ActionCondition_2 (τ * σ).1 (X.action (τ * σ)) F F'' := fun a => by
   obtain ⟨n, n₀, ha⟩ := X.nNeAddSubgroup a
   have n₁ : 2 * n ≠ 0 := by positivity
-  obtain ⟨a', h⟩ := relativeInequalityAtGtInl (X := X) σ n₁ a
+  obtain ⟨a', h⟩ := exists_matrixAlgCondition (X := X) σ n₁ a
   refine ⟨_, n₁, fun a'' e => ?_⟩
   rw [map_mul] at e
   rw [← oneNeZeroOneSmulEq h'' c' n₀ (h.lMembership n₁ ha) (e.aInProof h), ← oneNeZeroOneSmulEq h' c n₀ ha h]

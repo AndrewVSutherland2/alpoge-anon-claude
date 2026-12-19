@@ -23,23 +23,23 @@ theorem coeffIdentity_310 {R : Type*} [CommRing R] (p : R[X]) (a : R) (n : ℕ) 
     · simp
 
 open scoped IntermediateField.algebraAdjoinAdjoin in
-theorem leadingCoeffHsurj {zilberPinkHeightsIdentity FractionRingMvPolynomialCarrier : Type} [Field zilberPinkHeightsIdentity] [CharZero zilberPinkHeightsIdentity] [Field FractionRingMvPolynomialCarrier]
-    [Algebra zilberPinkHeightsIdentity FractionRingMvPolynomialCarrier] {σ : FractionRingMvPolynomialCarrier} (hK : FiniteDimensional (IntermediateField.adjoin zilberPinkHeightsIdentity {σ}) FractionRingMvPolynomialCarrier)
-    (A : Subalgebra zilberPinkHeightsIdentity FractionRingMvPolynomialCarrier) (hA : A = Algebra.adjoin zilberPinkHeightsIdentity {σ})
+theorem leadingCoeffHsurj {argumentInProof_168 FractionRingMvPolynomialCarrier : Type} [Field argumentInProof_168] [CharZero argumentInProof_168] [Field FractionRingMvPolynomialCarrier]
+    [Algebra argumentInProof_168 FractionRingMvPolynomialCarrier] {σ : FractionRingMvPolynomialCarrier} (hK : FiniteDimensional (IntermediateField.adjoin argumentInProof_168 {σ}) FractionRingMvPolynomialCarrier)
+    (A : Subalgebra argumentInProof_168 FractionRingMvPolynomialCarrier) (hA : A = Algebra.adjoin argumentInProof_168 {σ})
     {ValuationSubringOverCondition : Type} [CommRing ValuationSubringOverCondition] [IsDomain ValuationSubringOverCondition] [UniqueFactorizationMonoid ValuationSubringOverCondition]
     (ι : ValuationSubringOverCondition →+* A) (hι : Function.Injective ι)
     (Z : Submonoid ValuationSubringOverCondition) (hZImpl : ∀ d ∈ Z, d ≠ 0 → IsUnit (ι d))
     (hlift : ∀ a : A, ∃ d ∈ Z, d ≠ 0 ∧ ∃ x : ValuationSubringOverCondition, ι x = ι d * a)
     (P : ValuationSubringOverCondition[X]) (hP : Irreducible P) (hdegImpl : 1 ≤ P.natDegree) (φ : FractionRingMvPolynomialCarrier)
     (hφ : aeval φ (P.map ι) = 0) (N : ValuationSubringOverCondition)
-    (hN : ∀ (v : AddValuation FractionRingMvPolynomialCarrier (WithTop ℤ)) (π : FractionRingMvPolynomialCarrier), IsogenyEstimates.G.AlgebraMapCondition_10 (κ := zilberPinkHeightsIdentity) σ v π →
+    (hN : ∀ (v : AddValuation FractionRingMvPolynomialCarrier (WithTop ℤ)) (π : FractionRingMvPolynomialCarrier), IsogenyEstimates.G.AlgebraMapCondition_10 (κ := argumentInProof_168) σ v π →
       0 < v ((ι N : A) : FractionRingMvPolynomialCarrier) → 0 ≤ v φ) :
     ∃ x y d : ValuationSubringOverCondition, d ∈ Z ∧ d ≠ 0 ∧ x * N + y * P.leadingCoeff = d := by
   classical
   have hsurj : Function.Surjective
-      (aeval (⟨σ, hA ▸ Algebra.self_mem_adjoin_singleton zilberPinkHeightsIdentity σ⟩ : A) : zilberPinkHeightsIdentity[X] →ₐ[zilberPinkHeightsIdentity] A) := by
+      (aeval (⟨σ, hA ▸ Algebra.self_mem_adjoin_singleton argumentInProof_168 σ⟩ : A) : argumentInProof_168[X] →ₐ[argumentInProof_168] A) := by
     rintro ⟨a, ha⟩
-    have ha' : a ∈ Algebra.adjoin zilberPinkHeightsIdentity {σ} := hA ▸ ha
+    have ha' : a ∈ Algebra.adjoin argumentInProof_168 {σ} := hA ▸ ha
     rw [Algebra.adjoin_singleton_eq_range_aeval] at ha'
     obtain ⟨p, rfl⟩ := ha'
     exact ⟨p, Subtype.ext (by simp [Polynomial.aeval_subalgebra_coe])⟩
@@ -75,12 +75,12 @@ theorem leadingCoeffHsurj {zilberPinkHeightsIdentity FractionRingMvPolynomialCar
       ⟨Submodule.IsPrincipal.generator 𝔭, Ideal.span_singleton_generator 𝔭⟩
     have hAddValuation_18 : ∀ x : A, x ∈ 𝔭 ↔ π ∣ x := fun x => by
       rw [← hspanImpl, Ideal.mem_span_singleton]
-    have hValueNeZero : π ≠ 0 := by
+    have argumentInProof_428 : π ≠ 0 := by
       rintro h0
       have := (hAddValuation_18 _).1 hLeadingCoeffEqIdeal
       rw [h0, zero_dvd_iff] at this
       exact hMapNeZeroIffDistinct this
-    have hPrimeEqIdeal : Prime π := (Ideal.span_singleton_prime hValueNeZero).1 (hspanImpl ▸ hWeightedHomogeneousComponent.isPrime)
+    have hPrimeEqIdeal : Prime π := (Ideal.span_singleton_prime argumentInProof_428).1 (hspanImpl ▸ hWeightedHomogeneousComponent.isPrime)
     have hDvdRflIdentity_4 : π ∈ 𝔭 := (hAddValuation_18 π).2 dvd_rfl
     have mulRingNorm : (P.map ι).natDegree = P.natDegree := natDegree_map_eq_of_injective hι P
     have hLeadingCoeffIdentity : (P.map ι).leadingCoeff = ι P.leadingCoeff := leadingCoeff_map_of_injective hι P
@@ -194,7 +194,7 @@ theorem leadingCoeffHsurj {zilberPinkHeightsIdentity FractionRingMvPolynomialCar
     have hAckBoundEqMvPolynomial : ackBound_4 ≠ 0 := by
       rintro rfl
       rw [map_zero] at kInProof
-      exact mul_ne_zero (hAlgebraMapNeRoot mulLePow distInProof_14) hValueNeZero kInProof.symm
+      exact mul_ne_zero (hAlgebraMapNeRoot mulLePow distInProof_14) argumentInProof_428 kInProof.symm
     have hAckBoundEqIdeal : ι ackBound_4 ∈ 𝔭 := by rw [kInProof]; exact Ideal.mul_mem_left _ _ hDvdRflIdentity_4
     have hPrimeEqBy_3 : ∀ x : ValuationSubringOverCondition, x ≠ 0 → ι x ∈ 𝔭 → ∃ ρ : ValuationSubringOverCondition, Prime ρ ∧ ρ ∣ x ∧ ι ρ ∈ 𝔭 := by
       intro x
@@ -214,15 +214,15 @@ theorem leadingCoeffHsurj {zilberPinkHeightsIdentity FractionRingMvPolynomialCar
     have hCoeffEqBy_22 : ∀ n, ρ ∣ P.coeff n := by
       intro n
       obtain ⟨a, ha⟩ := (hAddValuation_18 _).1 (hIdealIdentity_26 n)
-      obtain ⟨totalDegreeIffEval, hHlift_13, hdn, bddSigmaLe, hxn⟩ := hlift a
-      have h1 : mulLePow * totalDegreeIffEval * P.coeff n = ackBound_4 * bddSigmaLe := by
+      obtain ⟨argumentInProof_518, hHlift_13, hdn, bddSigmaLe, hxn⟩ := hlift a
+      have h1 : mulLePow * argumentInProof_518 * P.coeff n = ackBound_4 * bddSigmaLe := by
         apply hι
         rw [map_mul, map_mul, map_mul, ha, kInProof, hxn]; ring
-      have h2 : ρ ∣ (mulLePow * totalDegreeIffEval) * P.coeff n := h1 ▸ dvd_mul_of_dvd_left hAckBound_12 bddSigmaLe
+      have h2 : ρ ∣ (mulLePow * argumentInProof_518) * P.coeff n := h1 ▸ dvd_mul_of_dvd_left hAckBound_12 bddSigmaLe
       rcases hρ.dvd_or_dvd h2 with h3 | h3
       · exfalso
         obtain ⟨y, hy⟩ := h3
-        apply hAddValuation_16 (mulLePow * totalDegreeIffEval) (Z.mul_mem hAckBoundHlift hHlift_13) (mul_ne_zero distInProof_14 hdn)
+        apply hAddValuation_16 (mulLePow * argumentInProof_518) (Z.mul_mem hAckBoundHlift hHlift_13) (mul_ne_zero distInProof_14 hdn)
         rw [hy, map_mul]
         exact Ideal.mul_mem_right _ _ hAddValuation_30
       · exact h3

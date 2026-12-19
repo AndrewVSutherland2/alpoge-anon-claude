@@ -8,7 +8,7 @@ public import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.TendstoNh
 public import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.VectorModPow
 public import P.Framework.SubmoduleSystems.MeasuredSystems.FiniteMassSubmoduleSystemSub
 public import P.ResidueGeometry.GroupActionModules.Low
-public import P.CellFunctionalCalculus.CellStabilisers.OrderIsoSymmApplyLe
+public import P.CellFunctionalCalculus.CellStabilisers.SystemEndAlgebra
 
 @[expose] public section
 

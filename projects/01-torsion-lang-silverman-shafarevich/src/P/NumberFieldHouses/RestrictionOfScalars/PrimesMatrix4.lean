@@ -30,12 +30,12 @@ theorem matrixEqMul_32 (ℓ : Nat.Primes) (t : Matrix κ ι (𝓞 F)) (S : B.M.S
   rw [ArithmeticGaussianGeometry.localImageDefectENNReal_eq_zero_of_leftInverse ℓ hV, add_zero] at ha
   rw [ArithmeticGaussianGeometry.localImageDefectENNReal_eq_zero_of_leftInverse ℓ hVLeK, zero_add] at hb
   have hkbImpl : ArithmeticGaussianGeometry.restrictedKernel (matrixFinrank_3 ω e κ) (ArithmeticGaussianGeometry.rationalImage (Matrix.fromBlocks (funcGtCardIdentity ω t) 0 0 (funcGtCardIdentity ω t)) Z) = ⊥ := by
-    rw [ArithmeticGaussianGeometry.restrictedKernel, SubmoduleSystem.Sub.comapSubmoduleEqBot hMatrixFinrankIdentity_2, inf_bot_eq]
+    rw [ArithmeticGaussianGeometry.restrictedKernel, SubmoduleSystem.Sub.comapEqBot hMatrixFinrankIdentity_2, inf_bot_eq]
   rw [hkbImpl, ArithmeticGaussianGeometry.subEqBot, (A.pl ℓ).T.rel_eq_zero_of_le bot_le, add_zero, hc] at hb
   have hka : ArithmeticGaussianGeometry.restrictedKernel (matrixInProof_198 e t) (ArithmeticGaussianGeometry.rationalImage (matrixFinrank_3 ω e ι) Z) =
       ArithmeticGaussianGeometry.rationalImage (matrixFinrank_3 ω e ι) (ArithmeticGaussianGeometry.restrictedKernel (matrixInProof_198 e t * matrixFinrank_3 ω e ι) Z) := by
-    rw [ArithmeticGaussianGeometry.rationalImage, ArithmeticGaussianGeometry.rationalImage, SubmoduleSystem.Sub.comapSubmoduleIdentity hMatrixFinrankIdentity hPowLePowLeftIdentity, SubmoduleSystem.Sub.comapSubmoduleIdentity hMatrixFinrankIdentity hPowLePowLeftIdentity, ArithmeticGaussianGeometry.restrictedKernel, ArithmeticGaussianGeometry.restrictedKernel,
-      SubmoduleSystem.Sub.comapSubmoduleIdentity_3, SubmoduleSystem.Sub.comapEqV, MatrixDegreeCalculus.castIdentity_3, Matrix.mul_assoc, hMatrixFinrankIdentity, Matrix.mul_one]
+    rw [ArithmeticGaussianGeometry.rationalImage, ArithmeticGaussianGeometry.rationalImage, SubmoduleSystem.Sub.comapIdentity hMatrixFinrankIdentity hPowLePowLeftIdentity, SubmoduleSystem.Sub.comapIdentity hMatrixFinrankIdentity hPowLePowLeftIdentity, ArithmeticGaussianGeometry.restrictedKernel, ArithmeticGaussianGeometry.restrictedKernel,
+      SubmoduleSystem.Sub.comapIdentity_3, SubmoduleSystem.Sub.comapEqV, MatrixDegreeCalculus.castIdentity_3, Matrix.mul_assoc, hMatrixFinrankIdentity, Matrix.mul_one]
   rw [hka, ArithmeticGaussianGeometry.grpOverIdentity_3 ℓ hV, (A.pl ℓ).T.rel_eq_zero_of_le le_rfl, add_zero] at ha
   show A.localImageDefectENNReal ℓ (matrixInProof_198 e t) (ArithmeticGaussianGeometry.rationalImage (matrixFinrank_3 ω e ι) Z) = _
   rw [← ha, hb, ArithmeticGaussianGeometry.localImageDefectENNReal_blockDiagonal, two_mul]

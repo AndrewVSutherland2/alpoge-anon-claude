@@ -133,11 +133,11 @@ theorem tendstoGtSym_3 (maxNumInProof : AnalyticOnNhdSymCondition) {β : ℂ →
   (tendstoGtSym maxNumInProof h _).div (tendstoGtSym maxNumInProof h _) h0
 
 theorem colIdentityReplace (l2Impl : TendstoFilterCondition) (maxNumInProof : AnalyticOnNhdSymCondition) (pu : AlgebraicIndependentValuation) (colIdentity : SubringCharZeroCondition_5) (hA : SubringCoreConditionCondition) (adjoinIffSubmodule : PrimeOddCondition) (isUnitDet_3 : SubringPrimeCondition_2) : SubringCharZeroCondition_7 := by
-  intro g M m n lv L _ _ _ I c₀ t X T ξ Y J 𝒮 Γ ρ r y β e l R γ κ u₀ O v v' hT hξ ty _ C B o z0 hl lamInProof_80 he mapsToIdentity u1 primrecGtUnpair hκ
+  intro g M m n lv L _ _ _ I c₀ t X T ξ Y J 𝒮 Γ ρ r y β e l R γ κ u₀ O v v' hT hξ ty _ C B o z0 hl lamInProof_80 he argumentInProof_484 u1 primrecGtUnpair hκ
   obtain ⟨A1, A2⟩ := colIdentity g M m n lv L I c₀ T ξ Y J 𝒮 Γ ρ r y β hT hξ C B
   replace A2 := A2 l hl.pos
   have ⟨expInProof_148, ⟨_, ⟨hM, _⟩, _⟩, _⟩ := lv
-  have pt : ∀ u ∈ HsInProof, RelativeInequalityAt I c₀ (linearIndependentIff (β u)) (spanIff (β u)) (β u).2 := fun u hu => (C.pts _ (B.2 u hu)).1
+  have pt : ∀ u ∈ HsInProof, EncodesThetaRatios I c₀ (linearIndependentIff (β u)) (spanIff (β u)) (β u).2 := fun u hu => (C.pts _ (B.2 u hu)).1
   have hByIdentity_506 : Is I X (β u₀).2 t := by
     obtain ⟨-, φ, -, a2⟩ := C.pts _ (B.2 _ o.1)
     exact (funext a2 : (β u₀).2 = _) ▸ prodIdentityAlgebraMapGt φ hξ ty
@@ -199,8 +199,8 @@ theorem colIdentityReplace (l2Impl : TendstoFilterCondition) (maxNumInProof : An
     rw [← eRImpl] at c1 c2
     obtain ⟨b, hb⟩ := isUnitDet_3 g M lv c₀ (fun u => arithmeticActionImpl (ρ false γ).1 (linearIndependentIff (β u))) (fun u => (β u).2 I.z) _ e l s₀ N s hl lamInProof_80 he (C.st false _).1
       (C.st false _).2 c1 c2 (fun u hu => ⟨(ThetaGaloisAction.arithmeticActionIdentity_16 l2Impl _ (pt u hu).1).1, (j1Impl _ (pt u hu).1 (pt u hu).2.2.1).1, by
-        rw [mapsToIdentity u hu, show linearIndependentIff (inrIdentity R.1 (β u)) = _ from (C.zMod_5 R _ (B.2 u hu)).1, ← arithmeticActionIdentity l2Impl _ _ (pt u hu).1,
-          ← arithmeticActionIdentity l2Impl _ _ (pt u hu).1, eRImpl, inv_mul_cancel_right], by rw [mapsToIdentity u hu]; rfl⟩) az nlImpl.1 fun a => by
+        rw [argumentInProof_484 u hu, show linearIndependentIff (inrIdentity R.1 (β u)) = _ from (C.zMod_5 R _ (B.2 u hu)).1, ← arithmeticActionIdentity l2Impl _ _ (pt u hu).1,
+          ← arithmeticActionIdentity l2Impl _ _ (pt u hu).1, eRImpl, inv_mul_cancel_right], by rw [argumentInProof_484 u hu]; rfl⟩) az nlImpl.1 fun a => by
         obtain ⟨η, D, k, ⟨hD, sl⟩, qc⟩ := ha a
         rw [← map_pow, ← map_pow] at sl
         obtain ⟨q, -, aMembership⟩ := pu _ r y _ (U1Impl ((4 : ℤ) • a + (2 * l : ℤ) • η)) ⟨u₀, o.1, fun h => by

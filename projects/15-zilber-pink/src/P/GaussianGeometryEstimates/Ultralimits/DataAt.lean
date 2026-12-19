@@ -79,24 +79,24 @@ theorem distLeLam_2 (hm : 2 ≤ m) (p q : PiLpEvalIffCarrier A m) :
   rw [submoduleEqOne hm, div_one] at this
   refine this.trans_eq ((Finset.sum_congr rfl fun ℓ _ => ?_).trans (distEqSubmodule p q).symm)
   field_simp [(submodulePos_2 ℓ).ne', (factorizationStrictBound ℓ).ne'] <;> ring
-def valuationStrictBound (g : subgroupEquiv) (p : PiLpEvalIffCarrier A m) : PiLpEvalIffCarrier A m :=
+def valuationStrictBound (g : mixedRenamingGroup) (p : PiLpEvalIffCarrier A m) : PiLpEvalIffCarrier A m :=
   mk (fun ℓ => g • p.coordImpl ℓ) fun ℓ => (A.integralIdentityIdentity_3 ℓ.1 g _).1.trans (p.integralIdentityEqZero_4 ℓ)
 theorem nIdentity_2 (p : PiLpEvalIffCarrier A m) : valuationStrictBound 1 p = p := 
-  PiLpEvalIffCarrier.ext fun ℓ => one_smul subgroupEquiv (p.coordImpl ℓ)
-theorem mulIdentity_18 (g h : subgroupEquiv) (p : PiLpEvalIffCarrier A m) : valuationStrictBound (g * h) p = valuationStrictBound g (valuationStrictBound h p) := 
+  PiLpEvalIffCarrier.ext fun ℓ => one_smul mixedRenamingGroup (p.coordImpl ℓ)
+theorem mulIdentity_18 (g h : mixedRenamingGroup) (p : PiLpEvalIffCarrier A m) : valuationStrictBound (g * h) p = valuationStrictBound g (valuationStrictBound h p) := 
   PiLpEvalIffCarrier.ext fun ℓ => mul_smul g h (p.coordImpl ℓ)
-instance : MulAction subgroupEquiv (PiLpEvalIffCarrier A m) where
+instance : MulAction mixedRenamingGroup (PiLpEvalIffCarrier A m) where
   smul := valuationStrictBound
   one_smul := nIdentity_2
   mul_smul := mulIdentity_18
-@[simp] theorem coordIdentity_2 (g : subgroupEquiv) (p : PiLpEvalIffCarrier A m) (ℓ : valueEqZero_7 m) :
+@[simp] theorem coordIdentity_2 (g : mixedRenamingGroup) (p : PiLpEvalIffCarrier A m) (ℓ : valueEqZero_7 m) :
     (g • p).coordImpl ℓ = g • p.coordImpl ℓ := rfl
-theorem isometryGt_2 (g : subgroupEquiv) : Isometry fun p : PiLpEvalIffCarrier A m => g • p := 
+theorem isometryGt_2 (g : mixedRenamingGroup) : Isometry fun p : PiLpEvalIffCarrier A m => g • p := 
   Isometry.of_dist_eq fun p q => (pow_left_inj₀ dist_nonneg dist_nonneg two_ne_zero).1
     (by simp only [PiLpEvalIffCarrier.distEqSubmodule, coordIdentity_2, _root_.dist_smul])
-instance : IsIsometricSMul subgroupEquiv (PiLpEvalIffCarrier A m) := ⟨isometryGt_2⟩
+instance : IsIsometricSMul mixedRenamingGroup (PiLpEvalIffCarrier A m) := ⟨isometryGt_2⟩
 def algebraMapIdentity : PiLpEvalIffCarrier A m := mk (fun _ => L2Point.o) fun ℓ => (A.pl ℓ.1).integralIdentityEqZero
-theorem factorizationSubmoduleEq (g : subgroupEquiv) : g • (algebraMapIdentity : PiLpEvalIffCarrier A m) = algebraMapIdentity := 
+theorem factorizationSubmoduleEq (g : mixedRenamingGroup) : g • (algebraMapIdentity : PiLpEvalIffCarrier A m) = algebraMapIdentity := 
   PiLpEvalIffCarrier.ext fun ℓ => (A.integralIdentityIdentity_3 ℓ.1 g L2Point.o).2
 def isUnitIffEval (y : A.M.F) : PiLpEvalIffCarrier A m :=
   mk (fun ℓ => (A.pl ℓ.1).isUnitIffEval ((m.factorization ℓ.1 : ℝ≥0) • y))
@@ -157,7 +157,7 @@ private theorem distBound_124 (y : A.M.F) (p : PiLpEvalIffCarrier A m) :
   simp only [isUnitIffEval, algebraMapIdentity, coordIdentity_15]
   linear_combination mul_le_mul_of_nonneg_left this (div_nonneg (submoduleNonneg _ _) (factorizationStrictBound ℓ).le) -
     2 * (A.pl ℓ.1).b y (p.coordImpl ℓ) * div_mul_cancel₀ (submoduleInProof_112 m ℓ.1) (factorizationStrictBound ℓ).ne'
-private theorem placeEq (g : subgroupEquiv) (y : A.M.F) : (isUnitIffEval (g • y) : PiLpEvalIffCarrier A m) = g • isUnitIffEval y := 
+private theorem placeEq (g : mixedRenamingGroup) (y : A.M.F) : (isUnitIffEval (g • y) : PiLpEvalIffCarrier A m) = g • isUnitIffEval y := 
   PiLpEvalIffCarrier.ext fun ℓ => (congrArg (A.pl ℓ.1).isUnitIffEval (A.toGaussianGeometry.subgroupEquivNatAbsEq g _ y).symm).trans
     (A.placeEq ℓ.1 g _ 0 L2Point.o).1
 private theorem distSubZero (y : A.M.F) : IsCompleteCAT0.IsGeodesicallyConcave (b y : PiLpEvalIffCarrier A m → ℝ) := by
@@ -169,7 +169,7 @@ private theorem valueEqZero_54 (y : A.M.F) : b y (algebraMapIdentity : PiLpEvalI
   Finset.sum_eq_zero fun ℓ _ => mul_eq_zero_of_right _ ((A.pl ℓ.1).valueEqZero_16 y)
 private theorem natAbsEqMul (t : ℝ≥0) (y : A.M.F) (p : PiLpEvalIffCarrier A m) : b (t • y) p = t * b y p := by
   simp only [b, mulIdentity_823, Finset.mul_sum, mul_left_comm]
-private theorem sumCongrEq (g : subgroupEquiv) (y : A.M.F) (p : PiLpEvalIffCarrier A m) : b (g • y) (g • p) = b y p := 
+private theorem sumCongrEq (g : mixedRenamingGroup) (y : A.M.F) (p : PiLpEvalIffCarrier A m) : b (g • y) (g • p) = b y p := 
   Finset.sum_congr rfl fun ℓ _ => congrArg (submoduleInProof_112 m ℓ.1 * ·) (A.placeEq ℓ.1 g 0 y (p.coordImpl ℓ)).2
 end PiLpEvalIffCarrier
 

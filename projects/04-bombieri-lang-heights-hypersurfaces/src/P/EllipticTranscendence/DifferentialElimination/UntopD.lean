@@ -231,10 +231,10 @@ section Poly
 
 open Polynomial
 
-variable {zilberPinkHeightsIdentity K : Type} [Field zilberPinkHeightsIdentity] [Field K] [Algebra zilberPinkHeightsIdentity K]
+variable {argumentInProof_168 K : Type} [Field argumentInProof_168] [Field K] [Algebra argumentInProof_168 K]
 
 theorem aevalNonneg (σ : K) (v : AddValuation K (WithTop ℤ))
-    (h0 : ∀ c : zilberPinkHeightsIdentity, c ≠ 0 → v (algebraMap zilberPinkHeightsIdentity K c) = 0) (hs : 0 ≤ v σ) (p : zilberPinkHeightsIdentity[X]) :
+    (h0 : ∀ c : argumentInProof_168, c ≠ 0 → v (algebraMap argumentInProof_168 K c) = 0) (hs : 0 ≤ v σ) (p : argumentInProof_168[X]) :
     0 ≤ v (aeval σ p) := by
   induction p using Polynomial.induction_on' with
   | add p q hp hq => rw [map_add]; exact le_trans (le_min hp hq) (v.map_add _ _)
@@ -245,7 +245,7 @@ theorem aevalNonneg (σ : K) (v : AddValuation K (WithTop ℤ))
     · rw [h0 a ha, zero_add]; exact nsmul_nonneg hs n
 
 theorem aevalEqZero_153 (σ : K) (v : AddValuation K (WithTop ℤ))
-    (h0 : ∀ c : zilberPinkHeightsIdentity, c ≠ 0 → v (algebraMap zilberPinkHeightsIdentity K c) = 0) (hs : 0 ≤ v σ) {q f : zilberPinkHeightsIdentity[X]}
+    (h0 : ∀ c : argumentInProof_168, c ≠ 0 → v (algebraMap argumentInProof_168 K c) = 0) (hs : 0 ≤ v σ) {q f : argumentInProof_168[X]}
     (hq : Irreducible q) (hqv : 0 < v (aeval σ q)) (hf : ¬ q ∣ f) : v (aeval σ f) = 0 := by
   obtain ⟨u, w, huw⟩ := (hq.coprime_iff_not_dvd).mpr hf
   have e := congrArg (aeval σ) huw
@@ -263,18 +263,18 @@ theorem aevalEqZero_153 (σ : K) (v : AddValuation K (WithTop ℤ))
   rw [e, v.map_one] at h3
   exact lt_irrefl _ h3
 
-theorem aevalNeZero_82 {σ : K} (htrImpl : Transcendental zilberPinkHeightsIdentity σ) {p : zilberPinkHeightsIdentity[X]} (hp : p ≠ 0) :
+theorem aevalNeZero_82 {σ : K} (htrImpl : Transcendental argumentInProof_168 σ) {p : argumentInProof_168[X]} (hp : p ≠ 0) :
     aeval σ p ≠ 0 := fun h => hp (transcendental_iff.mp htrImpl p h)
 
-theorem untopDIdentity_3 (σ : K) (htrImpl : Transcendental zilberPinkHeightsIdentity σ) (v : AddValuation K (WithTop ℤ))
-    (h0 : ∀ c : zilberPinkHeightsIdentity, c ≠ 0 → v (algebraMap zilberPinkHeightsIdentity K c) = 0) (hs : 0 ≤ v σ) {q : zilberPinkHeightsIdentity[X]}
-    (hq : Irreducible q) (hqv : 0 < v (aeval σ q)) (n : ℕ) {f1 : zilberPinkHeightsIdentity[X]} (hf1 : f1 ≠ 0)
+theorem untopDIdentity_3 (σ : K) (htrImpl : Transcendental argumentInProof_168 σ) (v : AddValuation K (WithTop ℤ))
+    (h0 : ∀ c : argumentInProof_168, c ≠ 0 → v (algebraMap argumentInProof_168 K c) = 0) (hs : 0 ≤ v σ) {q : argumentInProof_168[X]}
+    (hq : Irreducible q) (hqv : 0 < v (aeval σ q)) (n : ℕ) {f1 : argumentInProof_168[X]} (hf1 : f1 ≠ 0)
     (hnd : ¬ q ∣ f1) : untopDInProof v (aeval σ (q ^ n * f1)) = n * untopDInProof v (aeval σ q) := by
   have hq0Impl := aevalNeZero_82 htrImpl hq.ne_zero
-  have rEqZero := aevalNeZero_82 htrImpl hf1
-  rw [map_mul, map_pow, untopDIdentity_6 v (pow_ne_zero _ hq0Impl) rEqZero, untopDIdentity_2 v hq0Impl]
+  have argumentInProof_438 := aevalNeZero_82 htrImpl hf1
+  rw [map_mul, map_pow, untopDIdentity_6 v (pow_ne_zero _ hq0Impl) argumentInProof_438, untopDIdentity_2 v hq0Impl]
   have h := aevalEqZero_153 σ v h0 hs hq hqv hnd
-  rw [untopDIdentity v rEqZero] at h
+  rw [untopDIdentity v argumentInProof_438] at h
   have h' : untopDInProof v (aeval σ f1) = 0 := by exact_mod_cast h
   rw [h', add_zero]
 
@@ -283,12 +283,12 @@ theorem untopDPos (v : AddValuation K (WithTop ℤ)) {x : K} (hx : x ≠ 0) (h :
   rw [untopDIdentity v hx] at h
   exact_mod_cast h
 
-theorem valueNonneg_439 (σ : K) (htrImpl : Transcendental zilberPinkHeightsIdentity σ) (v1 v2 : AddValuation K (WithTop ℤ))
-    (h01Impl : ∀ c : zilberPinkHeightsIdentity, c ≠ 0 → v1 (algebraMap zilberPinkHeightsIdentity K c) = 0) (hs1 : 0 ≤ v1 σ)
-    (hAddSubgroupBound : ∀ c : zilberPinkHeightsIdentity, c ≠ 0 → v2 (algebraMap zilberPinkHeightsIdentity K c) = 0) (hs2Impl : 0 ≤ v2 σ) {q : zilberPinkHeightsIdentity[X]}
+theorem valueNonneg_439 (σ : K) (htrImpl : Transcendental argumentInProof_168 σ) (v1 v2 : AddValuation K (WithTop ℤ))
+    (h01Impl : ∀ c : argumentInProof_168, c ≠ 0 → v1 (algebraMap argumentInProof_168 K c) = 0) (hs1 : 0 ≤ v1 σ)
+    (hAddSubgroupBound : ∀ c : argumentInProof_168, c ≠ 0 → v2 (algebraMap argumentInProof_168 K c) = 0) (hs2Impl : 0 ≤ v2 σ) {q : argumentInProof_168[X]}
     (hq : Irreducible q) (hq1Impl : 0 < v1 (aeval σ q)) (hq2Impl : 0 < v2 (aeval σ q)) {c : K}
-    (hc : c ∈ IntermediateField.adjoin zilberPinkHeightsIdentity {σ}) (h : 0 ≤ v1 c) : 0 ≤ v2 c := by
-  obtain ⟨r, s, rfl⟩ := (IntermediateField.mem_adjoin_simple_iff (F := zilberPinkHeightsIdentity) c).mp hc
+    (hc : c ∈ IntermediateField.adjoin argumentInProof_168 {σ}) (h : 0 ≤ v1 c) : 0 ≤ v2 c := by
+  obtain ⟨r, s, rfl⟩ := (IntermediateField.mem_adjoin_simple_iff (F := argumentInProof_168) c).mp hc
   rcases eq_or_ne r 0 with rfl | hr
   · simp
   rcases eq_or_ne s 0 with rfl | hs
@@ -326,9 +326,9 @@ section Count
 
 open Polynomial
 
-variable {zilberPinkHeightsIdentity K : Type} [Field zilberPinkHeightsIdentity] [Field K] [Algebra zilberPinkHeightsIdentity K]
+variable {argumentInProof_168 K : Type} [Field argumentInProof_168] [Field K] [Algebra argumentInProof_168 K]
 
-theorem aevalEqZero_146 (σ : K) (v : AddValuation K (WithTop ℤ)) (s : Multiset zilberPinkHeightsIdentity[X])
+theorem aevalEqZero_146 (σ : K) (v : AddValuation K (WithTop ℤ)) (s : Multiset argumentInProof_168[X])
     (h : ∀ q ∈ s, v (aeval σ q) = 0) : v (aeval σ s.prod) = 0 := by
   induction s using Multiset.induction_on with
   | empty => simp
@@ -336,14 +336,14 @@ theorem aevalEqZero_146 (σ : K) (v : AddValuation K (WithTop ℤ)) (s : Multise
     rw [Multiset.prod_cons, map_mul, v.map_mul, h a (Multiset.mem_cons_self _ _),
       ih (fun q hq => h q (Multiset.mem_cons_of_mem hq)), add_zero]
 
-theorem injectiveIrreducible (σ : K) (htrImpl : Transcendental zilberPinkHeightsIdentity σ)
-    [FiniteDimensional (IntermediateField.adjoin zilberPinkHeightsIdentity {σ}) K]
+theorem injectiveIrreducible (σ : K) (htrImpl : Transcendental argumentInProof_168 σ)
+    [FiniteDimensional (IntermediateField.adjoin argumentInProof_168 {σ}) K]
     {ι : Type} [Fintype ι] [DecidableEq ι] (nu : ι → AddValuation K (WithTop ℤ)) (pi : ι → K)
-    (hP : ∀ j, IsogenyEstimates.G.AlgebraMapCondition_10 (κ := zilberPinkHeightsIdentity) σ (nu j) (pi j)) (hinj : Function.Injective nu)
-    {q : zilberPinkHeightsIdentity[X]} (hq : Irreducible q) (G : Finset ι) (hG : ∀ j ∈ G, 0 < nu j (aeval σ q)) :
-    G.card ≤ Module.finrank (IntermediateField.adjoin zilberPinkHeightsIdentity {σ}) K := by
+    (hP : ∀ j, IsogenyEstimates.G.AlgebraMapCondition_10 (κ := argumentInProof_168) σ (nu j) (pi j)) (hinj : Function.Injective nu)
+    {q : argumentInProof_168[X]} (hq : Irreducible q) (G : Finset ι) (hG : ∀ j ∈ G, 0 < nu j (aeval σ q)) :
+    G.card ≤ Module.finrank (IntermediateField.adjoin argumentInProof_168 {σ}) K := by
   classical
-  set L := IntermediateField.adjoin zilberPinkHeightsIdentity {σ} with hL
+  set L := IntermediateField.adjoin argumentInProof_168 {σ} with hL
   have hx : ∀ j, ∃ x : K, x ≠ 0 ∧ untopDInProof (nu j) x < 0 ∧
       ∀ i ∈ Finset.univ.erase j, 0 < untopDInProof (nu i) x :=
     fun j => tendstoIdentity nu pi (fun j => (hP j).2.2) hinj j _ (Finset.notMem_erase j _)
@@ -401,7 +401,7 @@ theorem injectiveIrreducible (σ : K) (htrImpl : Transcendental zilberPinkHeight
   simpa using this
 
 theorem uniqueFactorizationMonoidInProof_5 : IsogenyEstimates.X.CharZeroTranscendentalCondition_23 := by
-  intro zilberPinkHeightsIdentity K _ _ _ _ σ htrImpl hfin N ρ sumSubDistribSubEqAddNegGt hN hdegImpl hρ ι _ nu pi hinj hP hpos
+  intro argumentInProof_168 K _ _ _ _ σ htrImpl hfin N ρ sumSubDistribSubEqAddNegGt hN hdegImpl hρ ι _ nu pi hinj hP hpos
   classical
   set T := (UniqueFactorizationMonoid.normalizedFactors N).toFinset with hT
   obtain ⟨u, hu⟩ := UniqueFactorizationMonoid.prod_normalizedFactors hN
@@ -414,7 +414,7 @@ theorem uniqueFactorizationMonoidInProof_5 : IsogenyEstimates.X.CharZeroTranscen
         (aevalNonneg σ (nu j) (hP j).1 (hP j).2.1 q)
     have hprodImpl := aevalEqZero_146 σ (nu j) _ hz
     obtain ⟨r, hr, hCr⟩ := Polynomial.isUnit_iff.mp u.isUnit
-    have hu0 : nu j (aeval σ (u : zilberPinkHeightsIdentity[X])) = 0 := by
+    have hu0 : nu j (aeval σ (u : argumentInProof_168[X])) = 0 := by
       rw [← hCr, aeval_C]
       exact (hP j).1 r hr.ne_zero
     have h := hpos j

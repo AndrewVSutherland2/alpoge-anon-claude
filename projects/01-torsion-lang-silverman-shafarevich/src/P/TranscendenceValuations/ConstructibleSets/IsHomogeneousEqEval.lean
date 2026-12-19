@@ -31,11 +31,11 @@ theorem isHomogeneousEqEval_8 (neBotIffMemIff : A.IdealValuationSubringCondition
   refine ⟨fun ι _ T w hw h => ?_, fun N T cn x hx x0 => ?_⟩
   · obtain ⟨q, a, b, c, d, -⟩ := qBound_2 T hw h
     exact ⟨q, a, b, c, (((neBotIffMemIff ι q).1 b).2.2 T).2.2 d⟩
-  obtain ⟨q, a, b, c, d, aevalEqZero⟩ := qBound_2 T (RingHom.ker_isPrime (eval x)) hx
+  obtain ⟨q, a, b, c, d, argumentInProof_447⟩ := qBound_2 T (RingHom.ker_isPrime (eval x)) hx
   have sc : ∀ (s : ℂ) (y : Fin (N + 1) → ℂ) (P : valuationSubringInProof (Fin (N + 1))), eval y (bind₁ (fun i => C s * X i) P) = eval (s • y) P := fun s y P =>
     (aeval_bind₁ y _ P).trans (congrArg (fun z => aeval z P) (funext fun i => by simp))
   obtain ⟨Q, IsNoetherianRingIsAlgebraicCondition, valuationSubringInProof_4⟩ := core _ Unit (fun _ => ()) q b
-  have hQBound_5 := aevalEqZero Q (fun P m => by simpa using (valuationSubringInProof_4 P).1 m (fun _ => 1) fun _ => one_ne_zero) IsNoetherianRingIsAlgebraicCondition fun P m =>
+  have hQBound_5 := argumentInProof_447 Q (fun P m => by simpa using (valuationSubringInProof_4 P).1 m (fun _ => 1) fun _ => one_ne_zero) IsNoetherianRingIsAlgebraicCondition fun P m =>
     (valuationSubringInProof_4 P).2 fun s s0 => c _ fun y hy => (sc _ y P).trans (m _ (cn y hy _ (s0 _)))
   obtain ⟨i, hi⟩ := Function.ne_iff.1 x0
   have key : ∀ A, (∀ y ∈ T ∩ {y | y ≠ 0 ∧ ∀ P ∈ q, eval y P = 0}, eval y A = 0) → A ∈ q := fun A hA => by_contra fun n => by

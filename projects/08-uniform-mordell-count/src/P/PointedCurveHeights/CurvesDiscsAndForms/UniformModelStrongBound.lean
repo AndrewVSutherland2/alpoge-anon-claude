@@ -1,5 +1,5 @@
 import P.PointedCurveHeights.CurvesDiscsAndForms.UniformModel
-import P.PointedCurveHeights.CurvesAndFunctionFields.SzpiroCount
+import P.PointedCurveHeights.CurvesAndFunctionFields.CurveFunctionFieldFacts
 
 namespace Arithmetic.SmoothCurve
 open CurveBounds

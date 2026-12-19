@@ -28,7 +28,7 @@ theorem leadingCoeffHmonic : NumberFieldAevalCondition := by
           gcongr
           rw [hQ, natDegree_mul_leadingCoeff_inv _ hP]
           exact_mod_cast hn
-  have differentiableOnEqExp : Real.log 2 ≤ 1 := (Real.log_two_lt_d9.trans (by norm_num)).le
+  have argumentInProof_397 : Real.log 2 ≤ 1 := (Real.log_two_lt_d9.trans (by norm_num)).le
   calc ht ρ ≤ rangeNatDegree_4 Q + Real.log 2 := logBound_60 hmonic oneLeExpExp
     _ ≤ 2 * (n + 1) * b + 1 := by linarith
 

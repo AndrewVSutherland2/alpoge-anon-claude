@@ -7,7 +7,7 @@ set_option autoImplicit false
 noncomputable section
 namespace PureShimura.AdelicGaloisAction.arithmeticActionSubring
 open Matrix SymplecticEmbeddingZilberPink.B
-open SiegelModularVarieties (matrixSymplecticGroup Pt idealMvPowerSeries_2 submoduleAddSubmonoid SubringIsHomogeneousOneData pNeEval ofRealIdentity derivationInProof toR CoreCondition coefficientNormImpl TendstoFilterCondition ModelSequenceOfBlowupsCondition)
+open SiegelModularVarieties (matrixSymplecticGroup Pt idealMvPowerSeries_2 submoduleAddSubmonoid SubringIsHomogeneousOneData pNeEval ofRealIdentity derivationInProof toR CoreCondition ComplexStructureFacts TendstoFilterCondition ModelSequenceOfBlowupsCondition)
 variable {g n : ℕ}
 section
 variable {R : Type} [CommRing R]
@@ -216,7 +216,7 @@ theorem rangeInclusionIdentity {D : Dt} {ρ : MatrixMvPolynomialCondition D.n �
     rw [matrixIdentity_13, matrixInProof_14, Fintype.linearCombination_apply_single, one_smul, mulVec_single_one]
     rfl
 
-theorem spanIdentity_13 (l1 : coefficientNormImpl) (logLeMul : ModelSequenceOfBlowupsCondition) (pt : SymplecticEmbeddingZilberPink.FamIsAlgClosedCondition) (on : SymplecticEmbeddingZilberPink.ForAllDataFrameCondition_2) : DerivationCondition_3 := fun g => by
+theorem spanIdentity_13 (l1 : ComplexStructureFacts) (logLeMul : ModelSequenceOfBlowupsCondition) (pt : SymplecticEmbeddingZilberPink.FamIsAlgClosedCondition) (on : SymplecticEmbeddingZilberPink.ForAllDataFrameCondition_2) : DerivationCondition_3 := fun g => by
   obtain ⟨n, L, b, h⟩ := weierstrassPIdentity g
   have p0 : ∀ τ, ∃ x, τ ∈ pNeEval g → ofRealIdentity τ = (2 : ℝ) • rangeInclusion ℝ b x := fun τ => by
     by_cases t : τ ∈ pNeEval g
@@ -237,7 +237,7 @@ theorem spanIdentity_13 (l1 : coefficientNormImpl) (logLeMul : ModelSequenceOfBl
     rw [cardEqAdd, castInProof_10, Fin.sum_univ_zero, add_zero, castInProof_3, rangeInclusionCast]; simp only [c, derivationCast]
   have pMemIdeal : ∀ τ ∈ pNeEval g, c.subringMvPolynomial_3 τ (π τ) := fun τ t => matrixMembershipSubIff c l1 t ((hπ τ t).trans (io _).symm)
   have o := pMemIdeal _ t₀
-  have m : π τ₀ ∈ pts L := open SymplecticEmbeddingZilberPink.VecDotProductVecVecEqZeroIffTheory in
+  have m : π τ₀ ∈ periodPoints L := open SymplecticEmbeddingZilberPink.VecDotProductVecVecEqZeroIffTheory in
     ⟨expIdentity c (matrixIdentity_453 l1 o), .of_dotProduct_mulVec_pos (wIdentity_2 matrixCastEq (addEqZero _)) fun y y0Impl => by
       rw [star_trivial, neg_mulVec, dotProduct_neg, ← mulVec_mulVec, traceIdentity, ← trace_neg, ← mul_neg]
       refine tracePos (posDefInProof_10 l1 logLeMul o) ?_ fun e => y0Impl (h.injectiveRangeInclusion ((xEqZero_4 (h.castMatrix y) fun u _ => ?_).trans (map_zero _).symm))

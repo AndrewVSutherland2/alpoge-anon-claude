@@ -24,7 +24,7 @@ open scoped BigOperators NumberField NNReal
 namespace ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.SmulOneHqTheory
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field
 
-variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {c : ℕ} {B : ℝ}
+variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {c : ℕ} {B : ℝ}
   (R : QuantitativeNeZeroSubmoduleDepthData w sc c B)
 
 def zMod_259 {ν : Type} {m : ℕ} (σ : ν → ZMod m) (e : (ν ⊕ ν) × (L ≃ₐ[ℚ] L) → ZMod m) :
@@ -64,16 +64,16 @@ def liftInProof_4 {D : Type} {ν : Type} {q q' : ν → ℕ} (X : ∀ i, MixedSa
   | Sum.inr i => Y i
 
 open Classical in
-theorem spanIdentity_153 (w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L) {P : Nat.Primes} {n : ℕ} [NeZero ((P : ℕ) ^ n)]
+theorem spanIdentity_153 (w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L) {P : Nat.Primes} {n : ℕ} [NeZero ((P : ℕ) ^ n)]
     {ν : Type} [Fintype ν] {A : (ν ⊕ ν) × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} (hA : ∀ j, MeasurableCondition n (A j))
     (hle : ∀ i τ k μ, A (Sum.inl i, τ) k μ ≤ A (Sum.inr i, τ) k μ)
     {E : (ν ⊕ ν) × (L ≃ₐ[ℚ] L) → MixedSampleSpace → ZMod ((P : ℕ) ^ n)} (hE : IsUniformLocal fun o j => E j o)
     (σ : ν → ZMod ((P : ℕ) ^ n)) :
-    (boxSum Finset.univ fun j => w.derivationInProof.coneImpl P n (A j) (submoduleZMod_109 σ E j)) =
-      boxSum Finset.univ fun j => w.derivationInProof.coneImpl P n (A j) (E j) := by
+    (boxSum Finset.univ fun j => w.derivationInProof.localDigitFiltration P n (A j) (submoduleZMod_109 σ E j)) =
+      boxSum Finset.univ fun j => w.derivationInProof.localDigitFiltration P n (A j) (E j) := by
   by_cases h7 : 7 ≤ (P : ℕ)
   swap
-  · simp only [PairMemDomUpperData.coneImpl, dif_neg h7]
+  · simp only [PairMemDomUpperData.localDigitFiltration, dif_neg h7]
   change w.derivationInProof.lNeCard P n A (submoduleZMod_109 σ E) = w.derivationInProof.lNeCard P n A E
   rw [PairMemDomUpperData.coreIdentity_2 _ P h7, PairMemDomUpperData.coreIdentity_2 _ P h7]
   congr 1
@@ -130,13 +130,13 @@ theorem spanIdentity_153 (w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDo
   rw [hallImpl]
   exact (key Finset.univ).2
 
-theorem submoduleZModGtElim (w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L) {P : Nat.Primes} (hP : P ∈ w.submoduleAddSubmonoid) {n : ℕ} {ε δ : ℝ}
+theorem submoduleZModGtElim (w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L) {P : Nat.Primes} (hP : P ∈ w.submoduleAddSubmonoid) {n : ℕ} {ε δ : ℝ}
     {ν : Type} [Fintype ν] [DecidableEq ν] {E : (ν ⊕ ν) × (L ≃ₐ[ℚ] L) → MixedSampleSpace → ZMod ((P : ℕ) ^ n)}
     {V W V' : ν → MixedSampleSpace → 𝓞 L} (hE : w.ScCondition P n ε E (Sum.elim V W)) (s : ν → 𝓞 L)
     (hs : ∀ i, s i = 1 ∨ s i = -1) (h : ∀ i, eventProbability (fun o => V' i o ≠ V i o + s i * W i o) ≤ δ) :
     w.ScCondition P n (δ + 2 * ε) (submoduleZMod_109 (fun i => w.fractionRingAlgebraMap P n (s i)) E) (Sum.elim V' W) := by
   classical
-  unfold ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.ScCondition at hE ⊢
+  unfold ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.ScCondition at hE ⊢
   obtain ⟨hU, hpr⟩ := hE
   refine ⟨?_, fun α τ' => ?_⟩
   · have hU' : IsUniformLocal (fun o j => E j o) := by convert hU
@@ -255,7 +255,7 @@ theorem distLePow_24 {ν : Type} [Fintype ν] [DecidableEq ν] {m : ℕ} {q q' q
   have hx := depthGtElim R hν ha ha' hq'' hq' hGt_35
   have hx' := depthGtElim R hν ha ha' hq hq' hXY
   obtain ⟨⟨⟨-, hArithmeticActionMemSubmodule⟩, -, -, hPowBound_72, hLoBound_3, -⟩, -, consValFinOne, hAlgebraMapLeT⟩ := hAddLeFoldl
-  have hinImpl : w.subalgebraInProof sc.ω := ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.SubalgebraIdealCondition.subalgebraInProof_10 w consValFinOne
+  have hinImpl : w.subalgebraInProof sc.ω := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.SubalgebraIdealCondition.subalgebraInProof_10 w consValFinOne
   have hd1Impl : (1 : ℝ) ≤ Fintype.card w.D := by exact_mod_cast w.oneLeCard
   have algebraMapInProof_150 : (Fintype.card w.D : ℝ) ≤ w.algebraMapInProof := w.cardLeAlgebraMap
   have hOneLeC_2 : 1 ≤ w.algebraMapInProof := hd1Impl.trans algebraMapInProof_150

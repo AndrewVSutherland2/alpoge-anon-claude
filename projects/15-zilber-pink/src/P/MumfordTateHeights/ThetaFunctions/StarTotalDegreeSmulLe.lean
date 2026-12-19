@@ -99,10 +99,10 @@ theorem detNePow {u : ℤ → ℂ} {χ : ℂ} (c0 : χ ≠ 0) (u0 : u ≠ 0) (h 
   obtain ⟨Λ, a, b⟩ := h
   obtain ⟨Λ', a', b'⟩ := h'
   let W := Submodule.span ℂ (Λ : Set (ℤ → ℂ)) ⊓ (Submodule.span ℂ (Λ' : Set (ℤ → ℂ))).comap (LinearMap.mulLeft ℂ fun m => χ ^ m)
-  have mapDomainEqDegree : ∀ e : ℤ → ℂ, mvPolynomialPolynomial_2 1 ((fun m : ℤ => χ ^ m) * e) = χ • ((fun m : ℤ => χ ^ m) * mvPolynomialPolynomial_2 1 e) := fun e => funext fun m => by
+  have argumentInProof_483 : ∀ e : ℤ → ℂ, mvPolynomialPolynomial_2 1 ((fun m : ℤ => χ ^ m) * e) = χ • ((fun m : ℤ => χ ^ m) * mvPolynomialPolynomial_2 1 e) := fun e => funext fun m => by
     simp [mvPolynomialPolynomial_2, zpow_add_one₀ c0]; ring
   have hW : ∀ e ∈ W, mvPolynomialPolynomial_2 1 e ∈ W := fun e he => ⟨a.mvPolynomialPolynomial_2 he.1, Submodule.mem_comap.2 ((Submodule.smul_mem_iff _ c0).1
-    (Set.mem_of_eq_of_mem (mapDomainEqDegree e).symm (a'.mvPolynomialPolynomial_2 he.2)))⟩
+    (Set.mem_of_eq_of_mem (argumentInProof_483 e).symm (a'.mvPolynomialPolynomial_2 he.2)))⟩
   obtain ⟨s, hs⟩ := a.1
   have : FiniteDimensional ℂ W := by
     have := FiniteDimensional.span_of_finite ℂ s.finite_toSet
@@ -117,7 +117,7 @@ theorem detNePow {u : ℤ → ℂ} {χ : ℂ} (c0 : χ ≠ 0) (u0 : u ≠ 0) (h 
   have i1Impl := a.int 1 he.1 e2 e1
   have i2Impl := a.int (-1) he.1 e2 ((eq_inv_smul_iff₀ m0).2 e3Impl)
   have i3Impl := a'.int 1 he.2 (fun z => e2 (funext fun m => by simpa [zpow_ne_zero m c0] using congrFun z m)) (μ := χ * μ)
-    ((mapDomainEqDegree e).trans (by rw [e1, mul_smul_comm, mul_smul]; rfl))
+    ((argumentInProof_483 e).trans (by rw [e1, mul_smul_comm, mul_smul]; rfl))
   convert (i3Impl.sub i1Impl).mul ((i2Impl.smul (3 : ℤ)).add isIntegral_one) using 1
   simp only [zsmul_eq_mul]
   field_simp

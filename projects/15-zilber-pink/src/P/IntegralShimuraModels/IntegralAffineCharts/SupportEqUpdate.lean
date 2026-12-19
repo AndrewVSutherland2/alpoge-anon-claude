@@ -104,7 +104,7 @@ theorem sumGt_43 {s : DepTauCardDepData} [Fintype ι] {P : RangeIsAlgClosedCondi
   rw [L.matrixMapSmulEq, mul_smul_comm, smul_mul_assoc, ← smul_add, ← Matrix.map_mul, ← Matrix.map_add _ (map_add η), (h l).2, Matrix.map_mul, algebraMapIdentity_2]
   rfl
 theorem subfieldInProof_18 {s : DepTauCardDepData} (h : subfieldInProof_2 s A) (φ : A →+* B) : subfieldInProof_2 s B := ⟨map_ofNat φ 2 ▸ h.1.map φ, by
-  rw [show isKillingDistinct s.L B = φ.mapMatrix (isKillingDistinct s.L A) from Matrix.ext fun _ _ => (map_intCast φ _).symm, ← φ.map_det]; exact h.2.map φ⟩
+  rw [show killingMatrix s.L B = φ.mapMatrix (killingMatrix s.L A) from Matrix.ext fun _ _ => (map_intCast φ _).symm, ← φ.map_det]; exact h.2.map φ⟩
 theorem invEqLeftInvMatrixEq (u : IsUnit c) (β : B →+* R) : c⁻¹.map β = (c.map β)⁻¹ := (inv_eq_left_inv (by
   rw [← Matrix.map_mul, nonsing_inv_mul _ ((isUnit_iff_isUnit_det c).1 u), Matrix.map_one _ (map_zero β) (map_one β)])).symm
 theorem mulEqOne_35 {m : ℕ} {E : Matrix (Fin N) (Fin m) ℂ} (h : E.rank = N) : ∃ X : Matrix (Fin m) (Fin N) ℂ, E * X = 1 :=

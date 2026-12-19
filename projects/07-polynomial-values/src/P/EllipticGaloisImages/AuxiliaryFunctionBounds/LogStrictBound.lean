@@ -52,7 +52,7 @@ theorem oneLeLog_14 {p : ℕ} (hp : p.Prime) {η : ℝ} (hη : η ≤ 1)
   rcases hp2.eq_or_lt with h2 | h3
   · exfalso
     have hp' : (p : ℝ) = 2 := by exact_mod_cast h2.symm
-    have differentiableOnEqExp : 0 ≤ log (p : ℝ) := Real.log_nonneg (by rw [hp']; norm_num)
+    have argumentInProof_397 : 0 ≤ log (p : ℝ) := Real.log_nonneg (by rw [hp']; norm_num)
     have hLogIdentity_5 : 0 ≤ log (p : ℝ) ^ 3 := by positivity
     have hr : (p : ℝ) ^ (1 / 4 : ℝ) ≤ (p : ℝ) := by
       have := Real.rpow_le_rpow_of_exponent_le (x := (p : ℝ)) (by rw [hp']; norm_num)

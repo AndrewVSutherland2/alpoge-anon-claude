@@ -7,12 +7,12 @@ open MvPolynomial IntermediateField FunctionFieldHeights
 open ValuationHeightToolkit (totalDegreeEqAeval)
 variable {κ : Type} [Field κ]
 
-theorem memResolveRight (analyticAtInr : ∀ {κ : Type} [Field κ] {f : EncPrimrecCondition κ 2} {Y : Set (ContainsSpecialLinearCardCondition_6 → κ)}, AddSubmonoidIsHomogeneousCondition_2 f → SubmoduleCondition_10 Y → NumberFieldSubringCondition f Y → False) : PullCondition_3 := fun existsMonicNatDegree mem submoduleConditionPullCondition_2 submoduleConditionPullCondition_3 submoduleConditionPullCondition κ Ω _ _ _ _ _ _ f d2 P p φ e N Z₂ O kt Y nu smImpl cl totalDegreeIffEval tt fx => by
-  have valuationIdentity_7 := fun h => analyticAtInr h totalDegreeIffEval fx
-  have aevalEqZero := fun h => (submoduleConditionPullCondition κ f d2 kt Y cl h totalDegreeIffEval tt).resolve_right valuationIdentity_7
+theorem memResolveRight (analyticAtInr : ∀ {κ : Type} [Field κ] {f : EncPrimrecCondition κ 2} {Y : Set (ContainsSpecialLinearCardCondition_6 → κ)}, AddSubmonoidIsHomogeneousCondition_2 f → SubmoduleCondition_10 Y → NumberFieldSubringCondition f Y → False) : PullCondition_3 := fun existsMonicNatDegree mem submoduleConditionPullCondition_2 submoduleConditionPullCondition_3 submoduleConditionPullCondition κ Ω _ _ _ _ _ _ f d2 P p φ e N Z₂ O kt Y nu smImpl cl argumentInProof_518 tt fx => by
+  have valuationIdentity_7 := fun h => analyticAtInr h argumentInProof_518 fx
+  have argumentInProof_447 := fun h => (submoduleConditionPullCondition κ f d2 kt Y cl h argumentInProof_518 tt).resolve_right valuationIdentity_7
   have fj := (SubfieldWittVectorCondition.totalDegreeEqM f.isHomogeneousInProof_2 f.valueNeZero_18).1
   by_cases h : SubElimCondition f f.arithmeticEqMvPolynomial
-  · exact aevalEqZero ((existsMonicNatDegree κ f d2 h).resolve_right valuationIdentity_7)
+  · exact argumentInProof_447 ((existsMonicNatDegree κ f d2 h).resolve_right valuationIdentity_7)
   obtain ⟨E, hE, contDiffAtInProof, oneLeMulOfOneLeOfOneLe_2⟩ : ∃ E, Prime E ∧ E ∣ f.arithmeticEqMvPolynomial ∧ ¬ SubElimCondition f E := by
     by_contra! c
     exact h ⟨fj, fun E a b => (c E a b).2 E a dvd_rfl⟩
@@ -20,7 +20,7 @@ theorem memResolveRight (analyticAtInr : ∀ {κ : Type} [Field κ] {f : EncPrim
   swap
   · obtain ⟨j, v⟩ := not_forall.1 v
     obtain ⟨b, hb⟩ := submoduleConditionPullCondition_3 κ Ω f d2 P p φ e N Z₂ E j nu hE contDiffAtInProof oneLeMulOfOneLeOfOneLe_2 v
-    exact aevalEqZero ((mem κ f d2 b E hb).resolve_left oneLeMulOfOneLeOfOneLe_2)
+    exact argumentInProof_447 ((mem κ f d2 b E hb).resolve_left oneLeMulOfOneLeOfOneLe_2)
   have k : ∀ i j, N j {a | aeval (p j a) ((f.pow i).pull E) = 0} := fun i => by
     induction i with
     | zero => rwa [EncPrimrecCondition.ackMembershipIdentity_2, EncPrimrecCondition.ackMembershipEqA]

@@ -270,11 +270,11 @@ theorem logLeFinrank_7 (evalEqPow : SchemeBranchSmoothCurveIntegralData) (h : El
     rw [e] at hQ
     unfold PlaceImpl.oneLeFinrank at hQ
     push Not at hQ
-    obtain ⟨rEqZero, hflt⟩ := hQ
-    have hfge : -(D (π b)) ≤ (π b).valuationIdentity f := (hfDImpl (π b)).resolve_left rEqZero
+    obtain ⟨argumentInProof_438, hflt⟩ := hQ
+    have hfge : -(D (π b)) ≤ (π b).valuationIdentity f := (hfDImpl (π b)).resolve_left argumentInProof_438
     have hOrderEqCastGt : (π b).valuationIdentity f = -(D (π b)) := by omega
     have hfacInProof : 0 < b.1 f :=
-      pos_iff_ne_zero.2 ((Valuation.ne_zero_iff _).2 fun e => rEqZero (Subtype.ext e))
+      pos_iff_ne_zero.2 ((Valuation.ne_zero_iff _).2 fun e => argumentInProof_438 (Subtype.ext e))
     have hbf : b.1 f = φ b * max 1 (b.1 t) ^ k :=
       xEqY_22 hfacInProof hT (by rw [hlg b f, hD b, hOrderEqCastGt]; push_cast; ring)
     rw [← hbf]

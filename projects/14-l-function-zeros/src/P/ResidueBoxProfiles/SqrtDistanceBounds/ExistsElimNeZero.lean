@@ -5,7 +5,7 @@ public import P.ResidueBoxProfiles.RampProfileBounds.EnvRLe
 public import P.ResidueBoxProfiles.RampProfileBounds.LogConditionGtCore
 public import P.ResidueBoxProfiles.RampProfileBounds.CoreMembership
 public import P.ResidueBoxProfiles.RampProfileBounds.MatrixConditionBound
-public import P.GaloisReductionEstimates.RationalBoxSums.MatrixBound2
+public import P.GaloisReductionEstimates.RationalBoxSums.IsUniformLocalOfPi
 public import P.ResidueBoxProfiles.SqrtDistanceBounds.ValuePosDivPos
 public import P.ResidueBoxProfiles.SqrtDistanceBounds.Matrix2
 public import P.ResidueBoxFamilies.OrderReduction.MatrixInProofShift
@@ -21,9 +21,9 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.matrixInProof_102.ToListSingletonEnvTheory
+namespace ArtinLSeries.ProductFamilyEstimates.matrixInProof_102.ToListSingletonEnvTheory
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.CutOutInWeightImpl ArtinLSeries.CutOutInWeightImpl.matrixInProof_102
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.ProductFamilyEstimates ArtinLSeries.ProductFamilyEstimates.matrixInProof_102
 
 theorem ofApplyIdentity_21 (h η : ℝ) (r : ℕ) (k₀ : ℤ) :
     matrixOfApply_4 h η r k₀ = (EnvBoxTheory.matrixInProof_481 η r k₀).of_applyInProof h η := by
@@ -179,11 +179,11 @@ theorem sqrtLePow_5 {T K lq e : ℝ} (hT : (10 : ℝ) ^ 5000 ≤ T) (hK1 : 1 ≤
   rw [e7Impl]
   linarith [hCoefBound, hMonomialIdentity_2, hfin]
 
-end ArtinLSeries.CutOutInWeightImpl.matrixInProof_102.ToListSingletonEnvTheory
+end ArtinLSeries.ProductFamilyEstimates.matrixInProof_102.ToListSingletonEnvTheory
 
-namespace ArtinLSeries.CutOutInWeightImpl.matrixInProof_102
+namespace ArtinLSeries.ProductFamilyEstimates.matrixInProof_102
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.CutOutInWeightImpl ToListSingletonEnvTheory
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.ProductFamilyEstimates ToListSingletonEnvTheory
 
 theorem existsElimNeZero : ∃ c : ℕ, ∃ C : ℝ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {h η β : ℝ} {r : ℕ} {Φ : Type}
     [Fintype Φ] [DecidableEq Φ] {k₀ : ℤ} {Θ z lo U envInProof US zc : ℝ} {FixMemMvPolynomialSymplecticGroup Q elimInProof_9 : ℕ} [NeZero FixMemMvPolynomialSymplecticGroup] [NeZero Q]
@@ -191,7 +191,7 @@ theorem existsElimNeZero : ∃ c : ℕ, ∃ C : ℝ, ∀ {w : ZeroFreeHalfPlane.
     PowBoundAddBoundLamSqLeData h η β r k₀ → ParWidthFactorialBoundTestData c Θ w sc h η β r Φ k₀ z lo U envInProof US zc 0 0 0 0 0 → LogCondition_3 β r sc envInProof US FixMemMvPolynomialSymplecticGroup Q →
     envInProof ≤ Real.log Q → sc.T ^ C * elimInProof_9 ≤ Q → zc ≤ Real.log elimInProof_9 →
     ∀ (labOfApply : ∀ x : SubringOrderExponentTestData Φ β r, w.AtTopMeasureCondition sc FixMemMvPolynomialSymplecticGroup (dotProductInProof h η β r k₀ (x.1.2 : ℕ) (x.2 : ℕ))) (α : Φ × Fin (r + 1))
-      (B' : MixedSampleSpace → Unit × Fin (artinLSeriesCutOutInWeight β r + 1) → ZMod Q) (Z : MixedSampleSpace → Unit × Fin (artinLSeriesCutOutInWeight β r + 1) → ZMod elimInProof_9),
+      (B' : MixedSampleSpace → Unit × Fin (stepCount β r + 1) → ZMod Q) (Z : MixedSampleSpace → Unit × Fin (stepCount β r + 1) → ZMod elimInProof_9),
       IsUniformLocal (fun o => (B' o, Z o)) →
       conePairing ((detEqFromCols h η β r k₀ Q labOfApply α).Y fun o => zMod_2 (B' o) (Z o)) (entropyFiltration w.A.toGaussianGeometry B') ≤ ResidueFamilyEstimates.oneInProof sc 7 := by
   obtain ⟨c₁, h₁⟩ := logConditionGtCore
@@ -206,27 +206,27 @@ theorem existsElimNeZero : ∃ c : ℕ, ∃ C : ℝ, ∀ {w : ZeroFreeHalfPlane.
   have hT : (10 : ℝ) ^ 5000 ≤ sc.T := hEnvIdentity.1
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := le_trans (one_le_pow₀ (by norm_num)) hT
   have hT0Impl : (0 : ℝ) < sc.T := lt_of_lt_of_le one_pos coefficientNormInProof
-  have hCardEqFinrank : Fintype.card (Unit × Fin (artinLSeriesCutOutInWeight β r + 1)) = artinLSeriesCutOutInWeight β r + 1 := by simp
-  have hcard1 : (1 : ℝ) ≤ Fintype.card (Unit × Fin (artinLSeriesCutOutInWeight β r + 1)) := by
-    rw [hCardEqFinrank]; push_cast; linarith [(Nat.cast_nonneg (artinLSeriesCutOutInWeight β r) : (0 : ℝ) ≤ artinLSeriesCutOutInWeight β r)]
-  have hCardEqCardLeOfInjective : (Fintype.card (Unit × Fin (artinLSeriesCutOutInWeight β r + 1)) : ℝ) ≤ sc.T ^ (1 / 100000 : ℝ) := by
+  have hCardEqFinrank : Fintype.card (Unit × Fin (stepCount β r + 1)) = stepCount β r + 1 := by simp
+  have hcard1 : (1 : ℝ) ≤ Fintype.card (Unit × Fin (stepCount β r + 1)) := by
+    rw [hCardEqFinrank]; push_cast; linarith [(Nat.cast_nonneg (stepCount β r) : (0 : ℝ) ≤ stepCount β r)]
+  have hCardEqCardLeOfInjective : (Fintype.card (Unit × Fin (stepCount β r + 1)) : ℝ) ≤ sc.T ^ (1 / 100000 : ℝ) := by
     refine le_trans ?_ invLeInv.card_le
     exact_mod_cast Fintype.card_le_of_injective
-      (fun b : Unit × Fin (artinLSeriesCutOutInWeight β r + 1) => ((α, b.2) : SubringOrderExponentTestData Φ β r)) fun x y hxy => by
+      (fun b : Unit × Fin (stepCount β r + 1) => ((α, b.2) : SubringOrderExponentTestData Φ β r)) fun x y hxy => by
         obtain ⟨⟨⟩, i⟩ := x
         obtain ⟨⟨⟩, j⟩ := y
         simp only [Prod.mk.injEq] at hxy
         rw [hxy.2]
-  have hσ : (Fintype.card (Unit × Fin (artinLSeriesCutOutInWeight β r + 1)) : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ) :=
+  have hσ : (Fintype.card (Unit × Fin (stepCount β r + 1)) : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ) :=
     hCardEqCardLeOfInjective.trans (Real.rpow_le_rpow_of_exponent_le coefficientNormInProof (by norm_num))
   have hS' := elimInProof_182
   obtain ⟨hOneLeMul_3, -, hHS_8, hHS_3, hScEqBy_3⟩ := hS'
   have hAevalGtElim : (0 : ℝ) < Q := Nat.cast_pos.2 (Nat.pos_of_ne_zero (NeZero.ne Q))
   have hElimEqCastPos : (0 : ℝ) < elimInProof_9 := Nat.cast_pos.2 (Nat.pos_of_ne_zero (NeZero.ne elimInProof_9))
-  have hK1 : (1 : ℝ) ≤ (4 : ℝ) ^ artinLSeriesCutOutInWeight β r * (artinLSeriesCutOutInWeight β r + 1) * sc.T ^ 10 :=
+  have hK1 : (1 : ℝ) ≤ (4 : ℝ) ^ stepCount β r * (stepCount β r + 1) * sc.T ^ 10 :=
     one_le_mul_of_one_le_of_one_le
       (one_le_mul_of_one_le_of_one_le (one_le_pow₀ (by norm_num))
-        (by linarith [(Nat.cast_nonneg (artinLSeriesCutOutInWeight β r) : (0 : ℝ) ≤ artinLSeriesCutOutInWeight β r)]))
+        (by linarith [(Nat.cast_nonneg (stepCount β r) : (0 : ℝ) ≤ stepCount β r)]))
       (one_le_pow₀ coefficientNormInProof)
   have hLeTransIdentity_37 : (Q : ℝ) ≤ FixMemMvPolynomialSymplecticGroup := le_trans (le_mul_of_one_le_left hAevalGtElim.le hK1) hOneLeMul_3
   have hLogEqLogNonneg_8 : 0 ≤ Real.log Q := Real.log_nonneg (by exact_mod_cast Nat.one_le_iff_ne_zero.2 (NeZero.ne Q))
@@ -245,7 +245,7 @@ theorem existsElimNeZero : ∃ c : ℕ, ∃ C : ℝ, ∀ {w : ZeroFreeHalfPlane.
   have hs : MeasurableCondition sc.n (matrixOfApply_4 h η r k₀) := measurableCondition_56 h η k₀ invLeInv.r_le
   have hsh := (h₁ hquotInProof_2 hR₁ elimInProof_182 labOfApply α).1
   have hP : ∀ P ∈ sc.ω.S, ∀ h7 : 7 ≤ (P : ℕ),
-      ∀ E : MixedSampleSpace → Unit × Fin (artinLSeriesCutOutInWeight β r + 1) → ZMod ((P : ℕ) ^ sc.n), IsUniformLocal E →
+      ∀ E : MixedSampleSpace → Unit × Fin (stepCount β r + 1) → ZMod ((P : ℕ) ^ sc.n), IsUniformLocal E →
         conePairing (coreInProof_34 h η β r k₀ w sc.n (α.2 : ℕ) P E) (entropyFiltration (w.core P).W' B') ≤
           1 * conePairing (Cone.lNeCard (w.sys P h7) sc.n (fun _ => matrixOfApply_4 h η r k₀) E) (entropyFiltration (w.core P).W' B') +
             4 * ResidueFamilyEstimates.oneInProof sc 1 * radius (entropyFiltration (w.core P).W' B') := by
@@ -267,12 +267,12 @@ theorem existsElimNeZero : ∃ c : ℕ, ∃ C : ℝ, ∀ {w : ZeroFreeHalfPlane.
   have hε0 : 0 ≤ 11 * ResidueFamilyEstimates.oneInProof sc 6 := mul_nonneg (by norm_num) (Real.rpow_nonneg hT0Impl.le _)
   have hε : 11 * ResidueFamilyEstimates.oneInProof sc 6 ≤ 1 / 4 := powBoundInProof_1068 hT
   have hValueNonneg : 0 ≤ 4 * ResidueFamilyEstimates.oneInProof sc 1 := mul_nonneg (by norm_num) (Real.rpow_nonneg hT0Impl.le _)
-  have hmainImpl := MulNegOfNegOfPosSubLeIffLeAddTheory.matrixLeSqrt_2 hEnvIdentity hσ (fun _ : Unit × Fin (artinLSeriesCutOutInWeight β r + 1) => J0Impl) ζ hQMembership_3 hLogIdentity_193
+  have hmainImpl := MulNegOfNegOfPosSubLeIffLeAddTheory.matrixLeSqrt_2 hEnvIdentity hσ (fun _ : Unit × Fin (stepCount β r + 1) => J0Impl) ζ hQMembership_3 hLogIdentity_193
     hScEqBy_3 hsh hε0 hε zero_le_one hValueNonneg hBZ hP
   refine hmainImpl.trans ?_
   unfold ResidueFamilyEstimates.oneInProof
   exact sqrtLePow_5 hT hcard1 hCardEqCardLeOfInjective hLogEqLogNonneg_8 hLogIdentity_193 hEnvIdentity.2.2
 
-end ArtinLSeries.CutOutInWeightImpl.matrixInProof_102
+end ArtinLSeries.ProductFamilyEstimates.matrixInProof_102
 
 end

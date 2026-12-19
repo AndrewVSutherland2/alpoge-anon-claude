@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.DerivativeValuationBounds.RelativeInequalityAt
+import P.TranscendenceValuations.DerivativeValuationBounds.BoundedByJacobianPow
 import P.TranscendenceValuations.BoundedComplexityLifts.KIdeal
 import P.TranscendenceValuations.BoundedComplexityLifts.SubIsSymm
 set_option autoImplicit false
@@ -31,7 +31,7 @@ theorem mvPolynomialEqAlgebraMap_13 {A B ι : Type} [Field A] [CharZero A] [Fiel
   rw [show aeval (j ∘ x) P = j (aeval x P) from (comp_aeval_apply x j.toRatAlgHom P).symm, map_eq_zero]
 
 variable [Algebra AlgebraicClosureCarrier K]
-theorem cardEqAdjoin (ids : AlgebraicIndependentMatrixCondition) (totalDegreeIffEval : UniformBounds.SubringContainsSpecialLinear_2) (s : MatrixSymCondition g w) (top : adjoin AlgebraicClosureCarrier (range w) = ⊤) (gt : GeneralType AlgebraicClosureCarrier K) (e : Fin (card σ) ≃ σ) :
+theorem cardEqAdjoin (ids : AlgebraicIndependentMatrixCondition) (argumentInProof_518 : UniformBounds.SubringContainsSpecialLinear_2) (s : MatrixSymCondition g w) (top : adjoin AlgebraicClosureCarrier (range w) = ⊤) (gt : GeneralType AlgebraicClosureCarrier K) (e : Fin (card σ) ≃ σ) :
     ∃ (E : Type) (_ : Field E) (_ : CharZero E) (n : ℕ) (x : Fin (card σ) → E) (T : Fin n → Fin (card σ)) (j : E →+* K), j ∘ x = w ∘ e ∧
       adjoin ℚ (range x) = ⊤ ∧ IsTranscendenceBasis ℚ (x ∘ T) ∧ (∀ b, AlgOfSize (U 40 (g + g)) (x ∘ T) (x b)) ∧ GeneralType ℚ E ∧
       IsTranscendenceBasis AlgebraicClosureCarrier (w ∘ e ∘ T) := by
@@ -54,13 +54,13 @@ theorem cardEqAdjoin (ids : AlgebraicIndependentMatrixCondition) (totalDegreeIff
   have tb : IsTranscendenceBasis ℚ (x ∘ T) := i.isTranscendenceBasis_iff_isAlgebraic.2 (isAlgebraic_adjoin_iff_top.1 ⟨fun a =>
     mem_algebraicClosure_iff.1 ((adjoin_le_iff (T := (algebraicClosure (adjoin ℚ (range (x ∘ T))) E).restrictScalars ℚ)).2
       (range_subset_iff.2 fun l => mem_algebraicClosure_iff.2 (isAlgebraic_adjoin_iff.2 (of_not_not fun c => ?_))) (matrixAddBoundGt.ge trivial))⟩)
-  · refine ⟨E, _, inferInstance, n, x, T, j, hx, matrixAddBoundGt, tb, sz, totalDegreeIffEval ℚ AlgebraicClosureCarrier K E j.toRatAlgHom (show FG ⊤ from matrixAddBoundGt ▸ fg_adjoin_of_finite (finite_range x))
+  · refine ⟨E, _, inferInstance, n, x, T, j, hx, matrixAddBoundGt, tb, sz, argumentInProof_518 ℚ AlgebraicClosureCarrier K E j.toRatAlgHom (show FG ⊤ from matrixAddBoundGt ▸ fg_adjoin_of_finite (finite_range x))
       ⟨top_le_iff.1 (top.ge.trans (adjoin.mono _ _ _ (range_subset_iff.2 fun l => ⟨x (e.symm l), by simpa using congrFun hx (e.symm l)⟩))),
         b.cardinalMk_eq_trdeg.symm.trans tb.cardinalMk_eq_trdeg⟩ gt, b⟩
   · obtain ⟨H, h0, -, h2⟩ := sz l
     exact h0 ((((i.option_iff_transcendental _).2 c).restrictScalars (algebraMap ℤ ℚ).injective_int).eq_zero_of_aeval_eq_zero H h2)
 
-theorem cardIdentity (ids : AlgebraicIndependentMatrixCondition) (totalDegreeIffEval : UniformBounds.SubringContainsSpecialLinear_2) (s : MatrixSymCondition g w) (gt : GeneralType AlgebraicClosureCarrier (adjoin AlgebraicClosureCarrier (range w))) (nb : adjoin AlgebraicClosureCarrier (range w) ≠ ⊥)
+theorem cardIdentity (ids : AlgebraicIndependentMatrixCondition) (argumentInProof_518 : UniformBounds.SubringContainsSpecialLinear_2) (s : MatrixSymCondition g w) (gt : GeneralType AlgebraicClosureCarrier (adjoin AlgebraicClosureCarrier (range w))) (nb : adjoin AlgebraicClosureCarrier (range w) ≠ ⊥)
     (e : Fin (card σ) ≃ σ) : ∃ (E : Type) (_ : Field E) (_ : CharZero E) (n : ℕ) (x : Fin (card σ) → E) (T : Fin (n + 1) → Fin (card σ)),
       adjoin ℚ (range x) = ⊤ ∧ IsTranscendenceBasis ℚ (x ∘ T) ∧ (∀ b, AlgOfSize (U 40 (g + g)) (x ∘ T) (x b)) ∧ GeneralType ℚ E ∧
       AlgebraicIndependent AlgebraicClosureCarrier (w ∘ e ∘ T) ∧ ∀ y : σ → AlgebraicClosureCarrier, colLeSpan AlgebraicClosureCarrier w ≤ colLeSpan AlgebraicClosureCarrier y → ∀ (F : Type) [Field F] [CharZero F] (φ : F →+* AlgebraicClosureCarrier)
@@ -70,7 +70,7 @@ theorem cardIdentity (ids : AlgebraicIndependentMatrixCondition) (totalDegreeIff
   have top : adjoin AlgebraicClosureCarrier (range u) = ⊤ := lift_injective A (by rw [lift_adjoin, lift_top, ← range_comp]; rfl)
   have id : colLeSpan AlgebraicClosureCarrier u = colLeSpan AlgebraicClosureCarrier w := Ideal.ext fun P => (map_eq_zero_iff A.val Subtype.val_injective).symm.trans
     (Eq.congr_left (comp_aeval_apply u A.val P))
-  obtain ⟨E, _, _, n, x, T, j, hx, a1, a2, a3, a4Impl, b⟩ := cardEqAdjoin ids totalDegreeIffEval (w := u) ⟨s.1, id ▸ s.2⟩ top gt e
+  obtain ⟨E, _, _, n, x, T, j, hx, a1, a2, a3, a4Impl, b⟩ := cardEqAdjoin ids argumentInProof_518 (w := u) ⟨s.1, id ▸ s.2⟩ top gt e
   have : CharZero A := charZero_of_injective_algebraMap (algebraMap AlgebraicClosureCarrier A).injective
   cases n with
   | zero =>

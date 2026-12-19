@@ -78,16 +78,16 @@ lemma cardBound_101 (h1 : ElimCondition A) (h5 : RangeRenamingElimCondition IsOp
   have j2Impl := L.inlLeSum h5
   have ha := eNNRealLeMul fun j => z (.inl (.inl (.inl (j, .inl (.inl true)))))
   have hq : ((x : ℝ) + 2) * (N * w / (2 * (x + 2))) = N * w / 2 := by field_simp
-  have finsuppStrictBound : (0 : ℝ) ≤ w := by positivity
+  have argumentInProof_399 : (0 : ℝ) ≤ w := by positivity
   have p : 0 ≤ ∑ b, (wt fun j => z (.inl (.inr (.inr (b, j)))) : ℝ) := by positivity
   rify at j1Impl j2Impl ha hN
   rw [rangeInclusionEqInl_2]; push_cast
   simp only [mvPolynomialInProof_4, hq, Fintype.sum_prod_type, sum_sub_distrib, sum_add_distrib, ← mul_sum,
     ← sum_div, ← sum_mul, sum_const, card_univ, Fintype.card_bool, nsmul_eq_mul] at j1Impl j2Impl p ⊢
-  nlinarith [mul_le_mul_of_nonneg_right j1Impl finsuppStrictBound,
+  nlinarith [mul_le_mul_of_nonneg_right j1Impl argumentInProof_399,
     mul_le_mul_of_nonneg_right j2Impl (by positivity : (0 : ℝ) ≤ (x + 2) * w),
-    mul_le_mul_of_nonneg_right ha finsuppStrictBound, mul_le_mul_of_nonneg_right hN finsuppStrictBound,
-    mul_nonneg (Nat.cast_nonneg N : (0 : ℝ) ≤ N) finsuppStrictBound,
-    mul_nonneg finsuppStrictBound p, mul_nonneg (mul_nonneg (Nat.cast_nonneg x : (0 : ℝ) ≤ x) finsuppStrictBound) p]
+    mul_le_mul_of_nonneg_right ha argumentInProof_399, mul_le_mul_of_nonneg_right hN argumentInProof_399,
+    mul_nonneg (Nat.cast_nonneg N : (0 : ℝ) ≤ N) argumentInProof_399,
+    mul_nonneg argumentInProof_399 p, mul_nonneg (mul_nonneg (Nat.cast_nonneg x : (0 : ℝ) ≤ x) argumentInProof_399) p]
 end
 end ArithmeticProofFramework.DyadicCycleBound.CompValTheory

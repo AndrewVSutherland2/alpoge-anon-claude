@@ -165,8 +165,8 @@ theorem derivativeInProof_12 {a N l : ℕ} {G : (𝓞 F)[X][X]} {Λ : ℝ} (hG :
   refine ⟨logBound_700 hValueNonneg_27 (hH.mono ?_), logBound_700 hValueNonneg_27 (ofSymmApply.mono ?_), logBound_700 hValueNonneg_27 (hC.mono ?_)⟩
   · rw [hexpImpl]
     have h1 : (l : ℝ) * (N * Real.exp Λ) + ((a * N : ℕ) : ℝ) * Real.exp Λ ≤ ((l : ℝ) + 1) * algebraMapIdentity a N 1 * Real.exp Λ := by
-      have hAlgebraMapNeZero : (0 : ℝ) ≤ l := Nat.cast_nonneg l
-      nlinarith [mul_le_mul_of_nonneg_left hMulIdentityEqSqrt hAlgebraMapNeZero]
+      have argumentInProof_405 : (0 : ℝ) ≤ l := Nat.cast_nonneg l
+      nlinarith [mul_le_mul_of_nonneg_left hMulIdentityEqSqrt argumentInProof_405]
     have h2 : ((l : ℝ) + 1) * algebraMapIdentity a N 1 * Real.exp Λ ≤ Real.exp Λ * Real.exp (algebraMapIdentity a N 1) * Real.exp Λ := by
       gcongr
     linarith

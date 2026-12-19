@@ -72,13 +72,13 @@ theorem lamLeDiscr (aevalCoeff_5 : NumberFieldFractionalIdealCondition_3) (hInse
     have hD := discrBound_3 K
     set D : ℝ := ((discr K).natAbs : ℝ) with denInProof_12
     have hnt : Nontrivial E := Module.nontrivial_of_finrank_pos (by rw [hE]; omega)
-    obtain ⟨f, hfM, rEqZero, lam, hlam, hfleImpl, hminImpl⟩ := hSV hCD K E N M hFG hspanImpl hnt
-    obtain ⟨I, I₁, hHnorm_3, hI₁, hnorm, hint⟩ := hIooIdentity hCD K E M f hFG hfM rEqZero
-    obtain ⟨hCInProof_12, hbal_2⟩ := hFV aevalCoeff_5 K E N M f lam I I₁ rEqZero hlam hHnorm_3 hnorm hfleImpl hminImpl
+    obtain ⟨f, hfM, argumentInProof_438, lam, hlam, hfleImpl, hminImpl⟩ := hSV hCD K E N M hFG hspanImpl hnt
+    obtain ⟨I, I₁, hHnorm_3, hI₁, hnorm, hint⟩ := hIooIdentity hCD K E M f hFG hfM argumentInProof_438
+    obtain ⟨hCInProof_12, hbal_2⟩ := hFV aevalCoeff_5 K E N M f lam I I₁ argumentInProof_438 hlam hHnorm_3 hnorm hfleImpl hminImpl
     obtain ⟨N', hq1Impl, hq2Impl⟩ := polynomialCondition_12 K E N f
     have hEImpl : finrank K (E ⧸ Submodule.span K {f}) = m := by
       have h1 := Submodule.finrank_quotient_add_finrank (Submodule.span K {f})
-      rw [finrank_span_singleton rEqZero, hE] at h1
+      rw [finrank_span_singleton argumentInProof_438, hE] at h1
       omega
     have hIsMaxOrderIndexSetEqHbest : (submoduleSpanInProof_6 M f).FG := hFG.map _
     have hspan' :
@@ -94,7 +94,7 @@ theorem lamLeDiscr (aevalCoeff_5 : NumberFieldFractionalIdealCondition_3) (hInse
     rw [hd] at hLogFactorial hProjectiveVarietiesBound
     have hcard : Fintype.card ι = m := by
       rw [← hEImpl, Module.finrank_eq_card_basis b']
-    obtain ⟨b, hb0Impl, hHbHlift, hbMImpl, hNormIdentity_11⟩ := hlowerEq K E N M f κ N' b' schemeInProof_21 hfM rEqZero hq2Impl hHint_4
+    obtain ⟨b, hb0Impl, hHbHlift, hbMImpl, hNormIdentity_11⟩ := hlowerEq K E N M f κ N' b' schemeInProof_21 hfM argumentInProof_438 hq2Impl hHint_4
     set Q : ℕ := ⌈8 * κ⌉₊ ^ d with hQ
     have hlowImpl : ∀ a, lam ≤ 8 * Q * C' * mvPolynomialInProof_1020 a := by
       intro a

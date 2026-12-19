@@ -7,9 +7,9 @@ namespace PureShimura.LT.A
 open Matrix PureShimura.L PureShimura.Lie Complex
 variable {n m r : ℕ} {L : LieLattice n} {L' : LieLattice m} {E E' : IntermediateField ℚ ℂ} {A : Matrix (Fin r) (Fin r) ℤ} {J : MatrixMvPolynomialCondition m ℝ}
 
-theorem xEqZero_20 (h : J ∈ pts L') {x : MatrixMvPolynomialCondition m ℂ} (z : ∀ y, B L' x y = 0) : x = 0 :=
+theorem xEqZero_20 (h : J ∈ periodPoints L') {x : MatrixMvPolynomialCondition m ℂ} (z : ∀ y, B L' x y = 0) : x = 0 :=
   xEqZero_2 h (ext_iff_mulVec.2 fun y => (z y).trans (zero_mulVec y).symm)
-theorem continuousLinearMapProj (h : J ∈ pts L') (P : IntermediateFieldMatrixSubmoduleData L' J E' A ⊤) (t : ConstVarSaturationData L' E A P.e P.f P.c) (cm : FiniteDimensionalStarCondition E) : ∃ π : MatrixMvPolynomialCondition m ℂ →ₗ[ℂ] MatrixMvPolynomialCondition m ℂ,
+theorem continuousLinearMapProj (h : J ∈ periodPoints L') (P : IntermediateFieldMatrixSubmoduleData L' J E' A ⊤) (t : ConstVarSaturationData L' E A P.e P.f P.c) (cm : FiniteDimensionalStarCondition E) : ∃ π : MatrixMvPolynomialCondition m ℂ →ₗ[ℂ] MatrixMvPolynomialCondition m ℂ,
     (∀ x, π x ∈ submoduleInProof_24 L' P.e P.f) ∧ (∀ w ∈ submoduleInProof_24 L' P.e P.f, π w = w) ∧ (∀ x y, B L' (π x) (π y) = B L' x (π y)) ∧
       (∀ x y, π (B L' x y) = B L' (π x) (π y)) ∧ ∀ σ, valuationSubringInProof E σ (.refl ℂ) → ∀ x, π (S σ x) = S σ (π x) := by
   have i : ∀ x, ∀ w ∈ submoduleInProof_24 L' P.e P.f, B L' x w ∈ submoduleInProof_24 L' P.e P.f := fun x w => colLeSpan P (toCMemIntegralBound.2 fun _ => trivial)

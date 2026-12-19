@@ -1,5 +1,5 @@
 import P.ResidueGeometry.DenseGeometryEstimates.PrimeNeZeroCondition
-import P.Framework.PrimePowerFiltrations.EquivariantRules.ZilberPinkHeightsIdentity
+import P.Framework.PrimePowerFiltrations.EquivariantRules.EntropyDistBound
 
 section
 
@@ -21,14 +21,14 @@ theorem zModLoc_2 : PrimeNeZeroCondition_13 := by
   have submoduleZMod : IsDeterminedBy E (pairVariables E Z) := ENNRealIsDenseTheory.submoduleInjective _ _
   have hValuationSubringEqRangeStep : IsDeterminedBy Z (pairVariables E Z) := ENNRealIsDenseTheory.submoduleInjective_2 _ _
   set X : MixedSampleSpace → ZMod Q := x ∘ Z with hX
-  set arithmeticRoth : MixedSampleSpace → ZMod Q := mvPolynomialPolynomial_2 X (lieLeNorm E) with hAlgebraMapCoeff
-  set F : W.M.F := l • entropyFiltration W arithmeticRoth with hF
-  have hArithmeticRothIdentity_3 : IsDeterminedBy arithmeticRoth (pairVariables E Z) := fun ω ω' h => by
+  set argumentInProof_131 : MixedSampleSpace → ZMod Q := mvPolynomialPolynomial_2 X (lieLeNorm E) with hAlgebraMapCoeff
+  set F : W.M.F := l • entropyFiltration W argumentInProof_131 with hF
+  have argumentInProof_232 : IsDeterminedBy argumentInProof_131 (pairVariables E Z) := fun ω ω' h => by
     simp only [pairVariables, Prod.mk.injEq] at h
     simp [hAlgebraMapCoeff, hX, mvPolynomialPolynomial_2, lieLeNorm, h.1, h.2]
   have fa : IsFixedByStabilizer (pairVariables E Z) a := hS.fix.mono hValuationSubringEqRangeStep
-  have submoduleZMod_2 : IsFixedByStabilizer (pairVariables E Z) F := submoduleMatrix_7 ((submoduleMatrix_3 ((subInProof_14.1.evalEqZero hS.loc).rootSharpMordellConjecture hArithmeticRothIdentity_3)).mono hArithmeticRothIdentity_3) l
-  have primeInProof : IsFixedByStabilizer (pairVariables E Z) (a ⊞₂ F) := submoduleMatrixGt fa submoduleZMod_2
+  have argumentInProof_439 : IsFixedByStabilizer (pairVariables E Z) F := submoduleMatrix_7 ((submoduleMatrix_3 ((subInProof_14.1.evalEqZero hS.loc).of_isDeterminedBy argumentInProof_232)).mono argumentInProof_232) l
+  have primeInProof : IsFixedByStabilizer (pairVariables E Z) (a ⊞₂ F) := submoduleMatrixGt fa argumentInProof_439
   have hYE : Y E = projFixedByStabilizer E (a ⊞₂ F) := by
     rw [hY.2 E subInProof_14 (ENNRealIsDenseTheory.indepInProof_3 hEvalDistinctEqPull (ENNRealIsDenseTheory.submoduleInjective_2 A E)), eqvIndep]
     refine projMonoEq (fun ω ω' h => by simp [lieLeNorm, h]) (fun ω ω' h => ?_) _
@@ -38,7 +38,7 @@ theorem zModLoc_2 : PrimeNeZeroCondition_13 := by
       projFixedByStabilizer (pairVariables S E) (r S ⊞₂ (a ⊞₂ F)) = r S ⊞₂ Y E := fun S uS algebraMapIdeal => by
     rw [hYE]
     exact distBoundUIdentityEq algebraMapIdeal submoduleZMod (hr.isCentered S uS) (hr.eqv.aevalEqU uS) primeInProof
-  obtain ⟨-, -, -, ⟨differentiableOnEqExp, ht, htJ⟩, hCardEqBy⟩ := hN
+  obtain ⟨-, -, -, ⟨argumentInProof_397, ht, htJ⟩, hCardEqBy⟩ := hN
   have hJImpl : 16 ≤ J := by nlinarith
   have hJ0Impl : 0 < J := by linarith
   have hQ : (0 : ℝ) < Q := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne Q)
@@ -54,10 +54,10 @@ theorem zModLoc_2 : PrimeNeZeroCondition_13 := by
     simp [castAddInProof_7, h.2]
   set D : MixedSampleSpace → ZMod (p ^ j) := fun ω => A ω + -Rx ω with hD
   set κ : ZMod Q → ZMod (p ^ j) := fun w => (w.val : ZMod (p ^ j)) with hκ
-  obtain ⟨hShiftArithmeticRoth_2, hShiftArithmeticRoth⟩ := ENNRealIsDenseTheory.shift (f := fun ω => κ (arithmeticRoth ω)) uD frameFrame fun ω ω' h =>
-      congrArg κ (hArithmeticRothIdentity_3 ω ω' h)
-  have wrap : eventProbability (fun ω => A ω + E ω ≠ D ω + κ (arithmeticRoth ω)) ≤ 2 * J⁻¹ ^ 3 := by
-    have sub : ∀ ω, lieLeNorm (mvPolynomialPolynomial_2 X (lieLeNorm E)) ω = lieLeNorm X ω + lieLeNorm E ω → A ω + E ω = D ω + κ (arithmeticRoth ω) :=
+  obtain ⟨argumentInProof_349, argumentInProof_348⟩ := ENNRealIsDenseTheory.shift (f := fun ω => κ (argumentInProof_131 ω)) uD frameFrame fun ω ω' h =>
+      congrArg κ (argumentInProof_232 ω ω' h)
+  have wrap : eventProbability (fun ω => A ω + E ω ≠ D ω + κ (argumentInProof_131 ω)) ≤ 2 * J⁻¹ ^ 3 := by
+    have sub : ∀ ω, lieLeNorm (mvPolynomialPolynomial_2 X (lieLeNorm E)) ω = lieLeNorm X ω + lieLeNorm E ω → A ω + E ω = D ω + κ (argumentInProof_131 ω) :=
         fun ω hw => by
       have h2 := congrArg (Int.cast : ℤ → ZMod (p ^ j)) hw
       simp only [lieLeNorm, Int.cast_add, Int.cast_natCast, ZMod.natCast_zmod_val] at h2
@@ -76,13 +76,13 @@ theorem zModLoc_2 : PrimeNeZeroCondition_13 := by
       have e : J⁻¹ ^ 5 * J ^ 5 = 1 := by rw [← mul_pow, inv_mul_cancel₀ hJ0Impl.ne', one_pow]
       have m0 : 0 ≤ m := by linarith [hS.size.1]
       nlinarith [hS.size.2.1, pow_nonneg hDivPosIdentity 5, pow_nonneg hDivPosIdentity 3]
-  have c1 : dist (r (fun ω => A ω + E ω)) (r fun ω => D ω + κ (arithmeticRoth ω)) ≤ 1 := by
-    refine (distLeBinEntropy_2 hr.eqv (valuationIffComap.1 hle) hZModIdentity_28 hShiftArithmeticRoth_2 wrap (by linarith)).trans ?_
+  have c1 : dist (r (fun ω => A ω + E ω)) (r fun ω => D ω + κ (argumentInProof_131 ω)) ≤ 1 := by
+    refine (distLeBinEntropy_2 hr.eqv (valuationIffComap.1 hle) hZModIdentity_28 argumentInProof_349 wrap (by linarith)).trans ?_
     have card : Real.log (Fintype.card (ZMod (p ^ j))) ≤ J := by
       rw [ZMod.card, Nat.cast_pow, Real.log_pow]
       have := Real.log_nonneg (Nat.one_le_cast.2 (Fact.out : p.Prime).one_lt.le)
       calc (j : ℝ) * Real.log p ≤ n * Real.log p := by gcongr
-        _ ≤ J := differentiableOnEqExp.trans htJ
+        _ ≤ J := argumentInProof_397.trans htJ
     have le : √(Real.binEntropy (2 * J⁻¹ ^ 3) + 2 * J⁻¹ ^ 3 * Real.log
         (Fintype.card (ZMod (p ^ j)))) ≤
         √(Real.binEntropy (2 * J⁻¹ ^ 3) + 2 * J⁻¹ ^ 3 * J) := by
@@ -90,17 +90,17 @@ theorem zModLoc_2 : PrimeNeZeroCondition_13 := by
     have analyticAtInProof : (0 : ℝ) ≤ l := l.coe_nonneg
     nlinarith [Real.sqrt_nonneg (Real.binEntropy (2 * J⁻¹ ^ 3) + 2 * J⁻¹ ^ 3 * J)]
   have boundRange := hr.isCentered D uD
-  have c2 : r (fun ω => D ω + κ (arithmeticRoth ω)) ⊞₂ (a ⊞₂ F) = (r D ⊞₂ a) ⊞₂ F := by
-    calc r (fun ω => D ω + κ (arithmeticRoth ω)) ⊞₂ (a ⊞₂ F) = r (fun ω => D ω + κ (arithmeticRoth ω)) ⊞₂ (F ⊞₂ a) := by
+  have c2 : r (fun ω => D ω + κ (argumentInProof_131 ω)) ⊞₂ (a ⊞₂ F) = (r D ⊞₂ a) ⊞₂ F := by
+    calc r (fun ω => D ω + κ (argumentInProof_131 ω)) ⊞₂ (a ⊞₂ F) = r (fun ω => D ω + κ (argumentInProof_131 ω)) ⊞₂ (F ⊞₂ a) := by
           rw [boxMidIdentityEq a F]
-      _ = (r (fun ω => D ω + κ (arithmeticRoth ω)) ⊞₂ F) ⊞₂ a :=
-          (distIdentity_3 hShiftArithmeticRoth (hr.isCentered _ hShiftArithmeticRoth_2) (hr.eqv.aevalEqU hShiftArithmeticRoth_2) submoduleZMod_2 fa).2
+      _ = (r (fun ω => D ω + κ (argumentInProof_131 ω)) ⊞₂ F) ⊞₂ a :=
+          (distIdentity_3 argumentInProof_348 (hr.isCentered _ argumentInProof_349) (hr.eqv.aevalEqU argumentInProof_349) argumentInProof_439 fa).2
       _ = (r D ⊞₂ F) ⊞₂ a := by rw [hF, addIdentity_10 hr.eqv hle uD
-                                  (ENNRealIsDenseTheory.indepInProof_2 frameFrame hArithmeticRothIdentity_3) κ]
-      _ = r D ⊞₂ (a ⊞₂ F) := by rw [← (distIdentity_3 frameFrame boundRange (hr.eqv.aevalEqU uD) submoduleZMod_2 fa).2, boxMidIdentityEq F a]
-      _ = (r D ⊞₂ a) ⊞₂ F := (distIdentity_3 frameFrame boundRange (hr.eqv.aevalEqU uD) fa submoduleZMod_2).2
+                                  (ENNRealIsDenseTheory.indepInProof_2 frameFrame argumentInProof_232) κ]
+      _ = r D ⊞₂ (a ⊞₂ F) := by rw [← (distIdentity_3 frameFrame boundRange (hr.eqv.aevalEqU uD) argumentInProof_439 fa).2, boxMidIdentityEq F a]
+      _ = (r D ⊞₂ a) ⊞₂ F := (distIdentity_3 frameFrame boundRange (hr.eqv.aevalEqU uD) fa argumentInProof_439).2
   have c3Impl : dist ((r D ⊞₂ a) ⊞₂ F) (r A ⊞₂ (a ⊞₂ F)) ≤ d := by
-    rw [(distIdentity_3 iA (hr.isCentered A powMemMem) (hr.eqv.aevalEqU powMemMem) fa submoduleZMod_2).2]
+    rw [(distIdentity_3 iA (hr.isCentered A powMemMem) (hr.eqv.aevalEqU powMemMem) fa argumentInProof_439).2]
     refine (distBound_17 _ _ _).trans ?_
     have back : (fun ω => D ω + ((x (Z ω)).val : ZMod (p ^ j))) = A := funext fun ω => by
       simp [hD, castAddInProof_7]
@@ -112,7 +112,7 @@ theorem zModLoc_2 : PrimeNeZeroCondition_13 := by
       simp only [pairVariables, Prod.mk.injEq] at h ⊢; exact ⟨by rw [h.1, h.2], h.2⟩) (fun ω ω' h => by
       simp only [pairVariables, Prod.mk.injEq] at h ⊢; exact ⟨by simpa [h.2] using h.1, h.2⟩)]
   refine (distBound_12 _ _ _).trans ((dist_triangle _
-      (r (fun ω => D ω + κ (arithmeticRoth ω)) ⊞₂ (a ⊞₂ F)) _).trans ?_)
+      (r (fun ω => D ω + κ (argumentInProof_131 ω)) ⊞₂ (a ⊞₂ F)) _).trans ?_)
   have hCardEqGcongr := (distBound_17 _ _ (a ⊞₂ F)).trans c1
   rw [c2] at hCardEqGcongr ⊢
   linarith
@@ -154,7 +154,7 @@ private theorem distLeOne_4 {n j Q : ℕ} [NeZero Q] {l θ R : ℝ≥0} {t J : �
     have : J⁻¹ ≤ 1 / 16 := by rw [inv_eq_one_div]; exact one_div_le_one_div_of_le (by norm_num) hJImpl
     calc J⁻¹ ^ 3 ≤ J⁻¹ := pow_le_of_le_one (by positivity) (this.trans (by norm_num)) (by norm_num)
       _ ≤ 1 / 16 := this
-  have isOpenMemTarget := distLeBinEntropy_2 (x := entropyFiltration W) eqvSubmodule (ENNRealIsDenseTheory.oneSmulGe submoduleInProof_68) hU hU' hpr (by linarith)
+  have argumentInProof_479 := distLeBinEntropy_2 (x := entropyFiltration W) eqvSubmodule (ENNRealIsDenseTheory.oneSmulGe submoduleInProof_68) hU hU' hpr (by linarith)
   have hp : (0 : ℝ) ≤ Real.log p := Real.log_natCast_nonneg p
   have card : Real.log (Fintype.card (ZMod (p ^ j) × ZMod Q)) ≤ 2 * J := by
     rw [Fintype.card_prod, ZMod.card, ZMod.card, Nat.cast_mul,
@@ -173,7 +173,7 @@ private theorem distLeOne_4 {n j Q : ℕ} [NeZero Q] {l θ R : ℝ≥0} {t J : �
   have hs := Real.sqrt_nonneg (Real.binEntropy (2 * J⁻¹ ^ 3) + 2 * J⁻¹ ^ 3 * J)
   calc (l : ℝ) * dist (entropyFiltration W U) (entropyFiltration W U') ≤
         l * (4 * √(Real.binEntropy (2 * J⁻¹ ^ 3) + 2 * J⁻¹ ^ 3 * J)) := by
-        refine mul_le_mul_of_nonneg_left (isOpenMemTarget.trans ?_) hl
+        refine mul_le_mul_of_nonneg_left (argumentInProof_479.trans ?_) hl
         simp only [NNReal.coe_one, mul_zero, zero_add, mul_one]
         linarith
     _ ≤ 1 := by nlinarith
@@ -187,7 +187,7 @@ private theorem zMod_8 {j : ℕ} {Δ Γ : Type} {q : PrimePowerFiltrationRule W 
   obtain ⟨powMemMem, hComapEqHB, hHBIdentity⟩ := indepIff.1 hAB
   obtain ⟨uS, algebraMapIdeal⟩ := ENNRealIsDenseTheory.shift powMemMem hHBIdentity (ENNRealIsDenseTheory.submoduleInjectiveSubmodule B)
   have hK' : Indep (pairVariables (fun ω => A ω + B ω) B) K := hK.mono (by traceDivisibilityY) (ENNRealIsDenseTheory.submoduleInjectiveSubmodule K)
-  have locFinrankCondition : Loc V := hK.2.1.rootSharpMordellConjecture hV
+  have locFinrankCondition : Loc V := hK.2.1.of_isDeterminedBy hV
   rw [boxMidIdentityEq (q B) (l • entropyFiltration W _), boxMidIdentityEq a (l • entropyFiltration W V),
     indepIndepGtEq algebraMapIdeal hK' ((matrixCondition uS.1).smul l) (submoduleMatrix_7 (submoduleMatrix_3 uS.1) l) (hq.isCentered B hComapEqHB) (hq.eqv.aevalEqU hComapEqHB)
       (submoduleMatrix_7 ((submoduleMatrix_3 locFinrankCondition).mono hV) l) ha, ← boxIdentity,
@@ -225,7 +225,7 @@ theorem locLoc_2 : PrimeNeZeroCondition_46 := by
     have h₁ := hqnImpl B hComapEqHB
     have h₂ := sqrtBound_7 (W := W) hN hj submoduleInProof_74
     have hl : (0 : ℝ) ≤ l := l.coe_nonneg
-    refine (spanLeCard _ _).trans ?_
+    refine (radius_box_le_add _ _).trans ?_
     rw [valuationIdentity_3]
     nlinarith [mul_le_mul_of_nonneg_left h₂ hl, mul_le_mul_of_nonneg_right hLamBound_4 (mul_nonneg hl ht)]
   have toSubmoduleInProof_2 : shiftProj W l q A = projFixedByStabilizer A matrixLog := addIdentity_17 hq.eqv l spanUniv_9
@@ -236,7 +236,7 @@ theorem locLoc_2 : PrimeNeZeroCondition_46 := by
     have fVImpl : IsDeterminedBy (mvPolynomialPolynomial_2 (x ∘ Z) (lieLeNorm E')) (pairVariables Z E') := by traceDivisibilityY
     have hy : IsFixedByStabilizer (pairVariables Z E') (a ⊞₂ l • entropyFiltration W (mvPolynomialPolynomial_2 (x ∘ Z) (lieLeNorm E'))) :=
       submoduleMatrixGt (hS.fix.mono (ENNRealIsDenseTheory.submoduleInjective _ _))
-          (submoduleMatrix_7 ((submoduleMatrix_3 ((hZImpl.evalEqZero u'.1).rootSharpMordellConjecture fVImpl)).mono fVImpl) l)
+          (submoduleMatrix_7 ((submoduleMatrix_3 ((hZImpl.evalEqZero u'.1).of_isDeterminedBy fVImpl)).mono fVImpl) l)
     have ye : Y E' = projFixedByStabilizer E' (a ⊞₂ l • entropyFiltration W (mvPolynomialPolynomial_2 (x ∘ Z) (lieLeNorm E'))) := by
       rw [hY.2 E' u' i', eqvIndep, projMonoEq (fun ω ω' e => by simp [lieLeNorm, e])
           (ENNRealIsDenseTheory.zModValInjective E')]

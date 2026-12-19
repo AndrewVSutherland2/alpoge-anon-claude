@@ -3,7 +3,7 @@ module
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.EntryLoc
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.EtaleCoordinatesCondition
 public import P.ResidueBoxFamilies.CoefficientNets.UnivFilterCondition
-public import P.ResidueBoxFamilies.CoefficientNets.ArtinLSeriesMatrixCondition
+public import P.ResidueBoxFamilies.CoefficientNets.AddOverflows
 public import P.ResidueBoxFamilies.CoefficientNets.PowBound
 
 @[expose] public section
@@ -34,9 +34,9 @@ theorem zModGt_56 {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFamily
   have hR : YChooseEqZeroOfLtTheory.UnivFilterCondition_5 v T q q' (sc.T ^ (-3 : ℝ)) (sc.T ^ (1 / 2 : ℝ)) :=
     ⟨Real.rpow_nonneg (le_trans (by positivity) hscImpl.1) _, CardFilterPiFinsetEqOfMemToNatEqTheory.univLeCard_9 hscImpl v T hT hnm,
       CardFilterPiFinsetEqOfMemToNatEqTheory.logLePow_33 hscImpl v T hq hΓ⟩
-  have h1 := YChooseEqZeroOfLtTheory.famZMod_17 (w := w) (q' := q') v ρ₀ Y T (fun i => artinLSeriesFilter_3 v i) (fun _ x => x)
+  have h1 := YChooseEqZeroOfLtTheory.famZMod_17 (w := w) (q' := q') v ρ₀ Y T (fun i => truncatedShift v i) (fun _ x => x)
     (fun _ _ => rfl) hR
-  have hN : CondSuccCondition (add (CoefficientNets.InjIffRangeAddOneTheory.differentialEqAevalAeval (fun i => CoefficientNets.InjIffRangeAddOneTheory.famInProof_11 1 fun γ => artinLSeriesFilter_3 v i (T γ)) r)
+  have hN : CondSuccCondition (add (CoefficientNets.InjIffRangeAddOneTheory.differentialEqAevalAeval (fun i => CoefficientNets.InjIffRangeAddOneTheory.famInProof_11 1 fun γ => truncatedShift v i (T γ)) r)
       (CoefficientNets.InjIffRangeAddOneTheory.famInProof_11 ρ₀ T)) (famInProof_19 (w := w) r v ρ₀ T) 0 := by
     have := YChooseEqZeroOfLtTheory.valuationStrictBound_3
       (CondSuccCondition.add (YChooseEqZeroOfLtTheory.leAntisymmTransEq_3 (CoefficientNets.InjIffRangeAddOneTheory.famInProof_16 r v T))

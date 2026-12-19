@@ -50,7 +50,7 @@ theorem logBound_53 {G e N Λ : ℝ} (hG : 100 ≤ G) (he : 0 < e) (he1 : e ≤ 
   have hq : 1 ≤ 2 * S' / e := by
     rw [le_div_iff₀ he]; nlinarith
   have hLogNonneg : 0 ≤ Real.log (2 * S' / e) := Real.log_nonneg hq
-  have differentiableOnEqExp : Real.log (2 * S' / e) ≤ 2 * S' / e :=
+  have argumentInProof_397 : Real.log (2 * S' / e) ≤ 2 * S' / e :=
     (Real.log_le_sub_one_of_pos (by positivity)).trans (by linarith)
   set I := N * G + 2000 * N * S' * Real.log (2 * S' / e) with hI
   have hI0 : 0 ≤ I := by positivity
@@ -64,7 +64,7 @@ theorem logBound_53 {G e N Λ : ℝ} (hG : 100 ≤ G) (he : 0 < e) (he1 : e ≤ 
       linarith
     have h2 : e * (2000 * N * S' * Real.log (2 * S' / e)) ≤ 4000 * N * S' ^ 2 := by
       have : e * (2000 * N * S' * Real.log (2 * S' / e)) ≤ e * (2000 * N * S' * (2 * S' / e)) :=
-        mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left differentiableOnEqExp (by positivity)) he.le
+        mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left argumentInProof_397 (by positivity)) he.le
       calc _ ≤ e * (2000 * N * S' * (2 * S' / e)) := this
         _ = 4000 * N * S' ^ 2 := by field_simp; ring
     have h3 : 4000 * N * S' ^ 2 ≤ 16000 * G ^ 5 := by
@@ -88,7 +88,7 @@ theorem logBound_53 {G e N Λ : ℝ} (hG : 100 ≤ G) (he : 0 < e) (he1 : e ≤ 
       _ ≤ G ^ 10 := pow_le_pow_left₀ (by norm_num) hG 10
   have hbig : 16 * G ^ 5 * (16001 * G ^ 5) * 64 ≤ Λ * e ^ 4 := by
     have : 16 * G ^ 5 * (16001 * G ^ 5) * 64 = 16385024 * G ^ 10 := by ring
-    have memComplSingletonIff : G ^ 20 = G ^ 10 * G ^ 10 := by ring
+    have argumentInProof_436 : G ^ 20 = G ^ 10 * G ^ 10 := by ring
     nlinarith
   rw [div_le_iff₀ (by positivity)]
   have hprodImpl : (8 * S' * N ^ 3 * I) * e ≤ 16 * G ^ 5 * (16001 * G ^ 5) := by
@@ -127,7 +127,7 @@ theorem logBound_102 {G e N Λ B : ℝ} (hG : 100 ≤ G) (he : 0 < e) (he1 : e �
   have hTleImpl : T ≤ 5 * G ^ 2 := by linarith
   have hq : 1 ≤ 2 * M / e := by rw [le_div_iff₀ he]; linarith
   have hLogNonneg : 0 ≤ Real.log (2 * M / e) := Real.log_nonneg hq
-  have differentiableOnEqExp : Real.log (2 * M / e) ≤ 2 * M / e :=
+  have argumentInProof_397 : Real.log (2 * M / e) ≤ 2 * M / e :=
     (Real.log_le_sub_one_of_pos (div_pos (by linarith) he)).trans (by linarith)
   have hIe : e * I ≤ 16001 * G ^ 5 := by
     have h1 : e * (N * G) ≤ G ^ 5 := by
@@ -138,7 +138,7 @@ theorem logBound_102 {G e N Λ B : ℝ} (hG : 100 ≤ G) (he : 0 < e) (he1 : e �
     have h2 : e * (2000 * N * M * Real.log (2 * M / e)) ≤ 4000 * N * M ^ 2 := by
       have hk : 0 ≤ 2000 * N * M := mul_nonneg (mul_nonneg (by norm_num) inlInr) (by linarith)
       have : e * (2000 * N * M * Real.log (2 * M / e)) ≤ e * (2000 * N * M * (2 * M / e)) :=
-        mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left differentiableOnEqExp hk) he.le
+        mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left argumentInProof_397 hk) he.le
       have heq : e * (2000 * N * M * (2 * M / e)) = 4000 * N * M ^ 2 := by
         field_simp <;> ring
       linarith

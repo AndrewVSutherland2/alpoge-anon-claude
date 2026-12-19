@@ -12,10 +12,10 @@ open AutomorphicForms.P (arithmeticActionMembership arithmeticActionIdentity mul
 section
 variable {D : Dt} {w : ℕ} {f : MatrixMvPolynomialCondition D.n ℝ → ℂ} {y : MatrixMvPolynomialCondition D.n ℝ} {γ δ : memPts D.n} (cn : BasisAevalIdentityCondition)
 include cn
-theorem idealEqCastGt (h : ArithmeticActionCondition_2 D.L D.y₀ γ) (hy : y ∈ D.X) : idealInProof D δ w f (arithmeticAction γ y) = D.castGt (adjoinEqA D γ) y ^ w * idealInProof D (δ * γ) w f y := by
+theorem idealEqCastGt (h : IsAut D.L D.y₀ γ) (hy : y ∈ D.X) : idealInProof D δ w f (arithmeticAction γ y) = D.castGt (adjoinEqA D γ) y ^ w * idealInProof D (δ * γ) w f y := by
   rw [idealInProof, idealInProof, arithmeticActionIdentity, mulIdentity_14, (valuationSubringValuation cn h hy).2.1, mul_pow, ← mul_div_assoc, mul_comm (D.castGt (adjoinEqA D γ) y ^ w),
     mul_div_mul_right _ _ (pow_ne_zero _ (valuationSubringValuation cn h hy).1)]
-theorem idealIdentity_23 {Γ : Subgroup (memPts D.n)} (l : matrixInProof_18 D Γ w f) (m : δ ∈ Γ) (d : ArithmeticActionCondition_2 D.L D.y₀ δ) (h : ArithmeticActionCondition_2 D.L D.y₀ γ) (hy : y ∈ D.X) :
+theorem idealIdentity_23 {Γ : Subgroup (memPts D.n)} (l : matrixInProof_18 D Γ w f) (m : δ ∈ Γ) (d : IsAut D.L D.y₀ δ) (h : IsAut D.L D.y₀ γ) (hy : y ∈ D.X) :
     idealInProof D (δ * γ) w f y = idealInProof D γ w f y := by
   rw [idealInProof, idealInProof, arithmeticActionIdentity, mulIdentity_14, (valuationSubringValuation cn h hy).2.1, mul_pow, l δ m _ (arithmeticActionMembership h hy),
     mul_div_mul_left _ _ (pow_ne_zero _ (valuationSubringValuation cn d (arithmeticActionMembership h hy)).1)]
@@ -39,8 +39,8 @@ theorem isUnitGtElim {A : Type} (Y : Set A) (S : (A → ℂ) → Prop) (d : ℕ)
   obtain ⟨c, e⟩ := (Submodule.mem_span_range_iff_exists_fun ℂ).1 m
   exact ⟨c, fun y hy => (congrFun e ⟨y, hy⟩).symm.trans (by simp)⟩
 
-theorem dimSep (cn : BasisAevalIdentityCondition) (mulBoundInProof : SubalgebraCastGtCondition) (lv : F.CanonicalHeightsImpl) : SubMembershipRelIndexCondition := fun D M w d Γ le _ ixImpl dim sep => by
-  have auImpl : ∀ g : D.subMembership M, ArithmeticActionCondition_2 D.L D.y₀ g.1 := fun g => (((lv D M).1 g.1).1 g.2).1
+theorem dimSep (cn : BasisAevalIdentityCondition) (mulBoundInProof : SubalgebraCastGtCondition) (lv : F.MemCongruenceSubgroupIff) : SubMembershipRelIndexCondition := fun D M w d Γ le _ ixImpl dim sep => by
+  have auImpl : ∀ g : D.subMembership M, IsAut D.L D.y₀ g.1 := fun g => (((lv D M).1 g.1).1 g.2).1
   obtain ⟨m, minpolyIdentity, f, a, b⟩ := isUnitGtElim D.X (fun φ => φ ∈ D.castGtDet ∧ matrixInProof_18 D Γ w φ) d fun n f a b => dim n f (fun i =>
     let ⟨⟨p, B, c, q⟩, l⟩ := a i
     ⟨⟨p, B, c, fun y hy => q y hy.1⟩, fun γ hγ _ y hy => l γ hγ y hy.1⟩) b

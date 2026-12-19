@@ -5,7 +5,7 @@ noncomputable section
 namespace PureShimura.PadicFrobenius.ExistsMaximalForSubEqSelfTheory
 open Matrix Polynomial PureShimura.L PureShimura.ChevalleyGroups.Jm
 variable {n : ℕ} {L : LieLattice n} {K : Type} [Field K] [CharZero K] {h : MatrixMvPolynomialCondition n K}
-theorem factorialMembership (u : (isKillingDistinct L K).det ≠ 0) {z : K} (z0 : z ≠ 0) {s : Finset ℤ} (hs : ValuationSubringValuationCondition L s h) :
+theorem factorialMembership (u : (killingMatrix L K).det ≠ 0) {z : K} (z0 : z ≠ 0) {s : Finset ℤ} (hs : ValuationSubringValuationCondition L s h) :
     traceEqZero L s (fun i => z ^ ((((n + 1) ^ n).factorial : ℕ) * i)) h ∈ U L K := by
   classical
   have it : ∀ t, (∃ w ∈ U L K, w *ᵥ h = t) → ValuationSubringValuationCondition L s t := by

@@ -140,8 +140,8 @@ theorem hgFinrankExp : ProConditionBirationalDataCondition := by
     have hle : (Real.exp X / 2) ^ finrank ℚ F ≤ max 1 |((Algebra.norm ℤ (1 + a * g) : ℤ) : ℝ)| :=
       le_max_of_le_right (by nlinarith)
     have hd : (0 : ℝ) < finrank ℚ F := by exact_mod_cast Module.finrank_pos
-    have differentiableOnEqExp := Real.log_le_log hpowImpl hle
-    rw [Real.log_pow, Real.log_div hE.ne' two_ne_zero, Real.log_exp] at differentiableOnEqExp
+    have argumentInProof_397 := Real.log_le_log hpowImpl hle
+    rw [Real.log_pow, Real.log_div hE.ne' two_ne_zero, Real.log_exp] at argumentInProof_397
     show X - 1 ≤ Real.log (max 1 |((Algebra.norm ℤ (1 + a * g) : ℤ) : ℝ)|) / finrank ℚ F
     rw [le_div_iff₀ hd]
     have h2 : (X - 1) * finrank ℚ F ≤ finrank ℚ F * (X - Real.log 2) := by nlinarith [Real.log_two_lt_d9]

@@ -7,7 +7,7 @@ import R.ResolutionOfSingularities.MonomialPrincipalization.OrderReductionAlgori
 import R.ResolutionOfSingularities.MonomialPrincipalization.SequencePrefix
 import R.ResolutionOfSingularities.MonomialPrincipalization.SequenceOfBlowupsPullback
 import R.ResolutionOfSingularities.MonomialPrincipalization.BlowupDataOfSequence
-import R.ResolutionOfSingularities.MonomialPrincipalization.ComapSubmodule
+import R.ResolutionOfSingularities.MonomialPrincipalization.Comap
 import R.ResolutionOfSingularities.OrderReduction.TunedMarkedBlowupSeq
 import R.ResolutionOfSingularities.OrderReduction.LowerDimReductionSmoothPullback
 import R.ResolutionOfSingularities.OrderReduction.BlowupSeqComparison
@@ -128,24 +128,24 @@ private theorem isPullbackBlowupSequence_pullbackAlong
     (hftV' : AlgebraicGeometry.LocallyOfFiniteType
       ((V.pullbackAlong Y qy hmapImpl).withBoundary LT).objSpec)
     (hDb' : ((V.pullbackAlong Y qy hmapImpl).withBoundary LT).IsBalancedImpl hftV')
-    (CanonicalHeightsImpl : List V.scheme.IdealSheafData) (hBoundaryEqCanonicalHeights : V.boundary = CanonicalHeightsImpl)
-    (hjLbd : j < CanonicalHeightsImpl.length) (hcLT : c < LT.length)
-    (hgetImpl : (CanonicalHeightsImpl[j]'hjLbd).comap hmapImpl = LT[c]'hcLT)
-    (hfull : MarkedIdealWithBoundary.SameNontrivialBoundary (CanonicalHeightsImpl.map (fun D => D.comap hmapImpl)) LT)
-    (hpre : MarkedIdealWithBoundary.SameNontrivialBoundary ((CanonicalHeightsImpl.take j).map (fun D => D.comap hmapImpl)) (LT.take c))
-    (hsuf : MarkedIdealWithBoundary.SameNontrivialBoundary ((CanonicalHeightsImpl.drop (j + 1)).map (fun D => D.comap hmapImpl))
+    (argumentInProof_138 : List V.scheme.IdealSheafData) (hBoundaryEqCanonicalHeights : V.boundary = argumentInProof_138)
+    (hjLbd : j < argumentInProof_138.length) (hcLT : c < LT.length)
+    (hgetImpl : (argumentInProof_138[j]'hjLbd).comap hmapImpl = LT[c]'hcLT)
+    (hfull : MarkedIdealWithBoundary.SameNontrivialBoundary (argumentInProof_138.map (fun D => D.comap hmapImpl)) LT)
+    (hpre : MarkedIdealWithBoundary.SameNontrivialBoundary ((argumentInProof_138.take j).map (fun D => D.comap hmapImpl)) (LT.take c))
+    (hsuf : MarkedIdealWithBoundary.SameNontrivialBoundary ((argumentInProof_138.drop (j + 1)).map (fun D => D.comap hmapImpl))
       (LT.drop (c + 1))) :
     IsPullbackBlowupSequence hmapImpl (A c ((V.pullbackAlong Y qy hmapImpl).withBoundary LT)).toSequenceOfBlowups
       (A j V).toSequenceOfBlowups := by
   have := hsmImpl
-  have hPBb : (V.pullbackAlong Y qy hmapImpl).boundary = CanonicalHeightsImpl.map (fun D => D.comap hmapImpl) :=
+  have hPBb : (V.pullbackAlong Y qy hmapImpl).boundary = argumentInProof_138.map (fun D => D.comap hmapImpl) :=
     (MarkedIdealWithBoundary.pullbackAlong_boundary V Y qy hmapImpl).trans
       (congrArg (List.map (fun D => D.comap hmapImpl)) hBoundaryEqCanonicalHeights)
   have hjVImpl : j < V.boundary.length := by
     rw [hBoundaryEqCanonicalHeights]
     exact hjLbd
-  have hmaplen : (CanonicalHeightsImpl.map (fun D => D.comap hmapImpl)).length = CanonicalHeightsImpl.length := by simp
-  have hlenPB : (V.pullbackAlong Y qy hmapImpl).boundary.length = CanonicalHeightsImpl.length := by
+  have hmaplen : (argumentInProof_138.map (fun D => D.comap hmapImpl)).length = argumentInProof_138.length := by simp
+  have hlenPB : (V.pullbackAlong Y qy hmapImpl).boundary.length = argumentInProof_138.length := by
     rw [hPBb]
     exact hmaplen
   have hjPB : j < (V.pullbackAlong Y qy hmapImpl).boundary.length := by
@@ -157,21 +157,21 @@ private theorem isPullbackBlowupSequence_pullbackAlong
   have hDW : (V.pullbackAlong Y qy hmapImpl).IsBalancedImpl hftW := hDb'
   have hLTbe : MarkedIdealWithBoundary.SameNontrivialBoundary LT (V.pullbackAlong Y qy hmapImpl).boundary :=
     markedIdealWithBoundarySame LT (V.pullbackAlong Y qy hmapImpl).boundary
-      (CanonicalHeightsImpl.map (fun D => D.comap hmapImpl)) hPBb hfull.symm
+      (argumentInProof_138.map (fun D => D.comap hmapImpl)) hPBb hfull.symm
   have hPBV : (V.pullbackAlong Y qy hmapImpl).IsAdmissibleImpl :=
     MarkedIdealWithBoundary.validOfSameNontrivialBoundary ((V.pullbackAlong Y qy hmapImpl).withBoundary LT)
       (V.pullbackAlong Y qy hmapImpl).boundary hVv' hLTbe
-  have hsplitImpl : (CanonicalHeightsImpl.take j).map (fun D => D.comap hmapImpl) ++ (LT[c]'hcLT)
-        :: (CanonicalHeightsImpl.drop (j + 1)).map (fun D => D.comap hmapImpl) = CanonicalHeightsImpl.map (fun D => D.comap hmapImpl) := by
+  have hsplitImpl : (argumentInProof_138.take j).map (fun D => D.comap hmapImpl) ++ (LT[c]'hcLT)
+        :: (argumentInProof_138.drop (j + 1)).map (fun D => D.comap hmapImpl) = argumentInProof_138.map (fun D => D.comap hmapImpl) := by
     rw [← hgetImpl]
     have h := congrArg (fun L : List V.scheme.IdealSheafData => L.map (fun D => D.comap hmapImpl))
-      (take_append_getElem_cons_drop CanonicalHeightsImpl j hjLbd)
+      (take_append_getElem_cons_drop argumentInProof_138 j hjLbd)
     simpa only [List.map_append, List.map_cons] using h
   have hsplitLT : LT.take c ++ (LT[c]'hcLT) :: LT.drop (c + 1) = LT :=
     take_append_getElem_cons_drop LT c hcLT
   have hPBself : (V.pullbackAlong Y qy hmapImpl).withBoundary
-        ((CanonicalHeightsImpl.take j).map (fun D => D.comap hmapImpl) ++ (LT[c]'hcLT)
-          :: (CanonicalHeightsImpl.drop (j + 1)).map (fun D => D.comap hmapImpl)) = V.pullbackAlong Y qy hmapImpl :=
+        ((argumentInProof_138.take j).map (fun D => D.comap hmapImpl) ++ (LT[c]'hcLT)
+          :: (argumentInProof_138.drop (j + 1)).map (fun D => D.comap hmapImpl)) = V.pullbackAlong Y qy hmapImpl :=
     (congrArg (MarkedIdealWithBoundary.withBoundary (V.pullbackAlong Y qy hmapImpl))
       (hsplitImpl.trans hPBb.symm)).trans (MarkedIdealWithBoundary.withBoundary_self _)
   have hPBeq : (V.pullbackAlong Y qy hmapImpl).withBoundary
@@ -181,28 +181,28 @@ private theorem isPullbackBlowupSequence_pullbackAlong
   have hpullPB := hspec.isPullbackBlowupSequence_of_smooth V hVv hP hO hDb hjVImpl Y qy hmapImpl hqyImpl hPBV hPW hOW hDW hjPB
   have hpull1 : IsPullbackBlowupSequence hmapImpl
       (A j ((V.pullbackAlong Y qy hmapImpl).withBoundary
-        ((CanonicalHeightsImpl.take j).map (fun D => D.comap hmapImpl) ++ (LT[c]'hcLT)
-          :: (CanonicalHeightsImpl.drop (j + 1)).map (fun D => D.comap hmapImpl)))).toSequenceOfBlowups
+        ((argumentInProof_138.take j).map (fun D => D.comap hmapImpl) ++ (LT[c]'hcLT)
+          :: (argumentInProof_138.drop (j + 1)).map (fun D => D.comap hmapImpl)))).toSequenceOfBlowups
       (A j V).toSequenceOfBlowups :=
     isPullback_congr_2 hmapImpl (A j V).toSequenceOfBlowups
       (eq_of_heq ((A j).toSequenceOfBlowups_heq_of_eq hPBself.symm)) hpullPB
   have hV1 : ((V.pullbackAlong Y qy hmapImpl).withBoundary
-      ((CanonicalHeightsImpl.take j).map (fun D => D.comap hmapImpl) ++ (LT[c]'hcLT)
-        :: (CanonicalHeightsImpl.drop (j + 1)).map (fun D => D.comap hmapImpl))).IsAdmissibleImpl := by
+      ((argumentInProof_138.take j).map (fun D => D.comap hmapImpl) ++ (LT[c]'hcLT)
+        :: (argumentInProof_138.drop (j + 1)).map (fun D => D.comap hmapImpl))).IsAdmissibleImpl := by
     rw [hPBself]
     exact hPBV
   have hV2 : ((V.pullbackAlong Y qy hmapImpl).withBoundary
       (LT.take c ++ (LT[c]'hcLT) :: LT.drop (c + 1))).IsAdmissibleImpl := by
     rw [hPBeq]
     exact hVv'
-  have hlenE1 : ((CanonicalHeightsImpl.take j).map (fun D => D.comap hmapImpl)).length = j := by
+  have hlenE1 : ((argumentInProof_138.take j).map (fun D => D.comap hmapImpl)).length = j := by
     simp only [List.length_map, List.length_take]
     omega
   have hlenE1' : (LT.take c).length = c := by
     simp only [List.length_take]
     omega
   have hres := isPullback_of_sameNontrivialBoundary P A j c hshift (V.pullbackAlong Y qy hmapImpl) hPW hOW hftW hDW
-    ((CanonicalHeightsImpl.take j).map (fun D => D.comap hmapImpl)) ((CanonicalHeightsImpl.drop (j + 1)).map (fun D => D.comap hmapImpl))
+    ((argumentInProof_138.take j).map (fun D => D.comap hmapImpl)) ((argumentInProof_138.drop (j + 1)).map (fun D => D.comap hmapImpl))
     (LT.take c) (LT.drop (c + 1)) (LT[c]'hcLT) hpre hsuf hlenE1 hlenE1' hV1 hV2 hmapImpl
     (A j V).toSequenceOfBlowups hpull1
   exact isPullback_congr_2 hmapImpl (A j V).toSequenceOfBlowups

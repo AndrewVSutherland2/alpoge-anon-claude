@@ -10,7 +10,7 @@ theorem move : IsAlgClosedCharZeroCondition_3 := by
   have := hZImpl.fin
   have memSupMapAddMem : IsTranscendenceBasis ℚ Z := hZImpl.ind.isTranscendenceBasis_iff_isAlgebraic.2
     (IntermediateField.isAlgebraic_adjoin_iff_top.1 inferInstance)
-  obtain ⟨al, e, j, j0Impl, hj⟩ := RangeFinSuccSubAddSubCommTheory.isDedekindDomainNeIsIntegral memSupMapAddMem hZImpl.dual cr.tb cr.dual hy
+  obtain ⟨al, e, j, j0Impl, hj⟩ := RangeFinSuccSubAddSubCommTheory.isAlgebraic_and_jacobianDet_ne_zero memSupMapAddMem hZImpl.dual cr.tb cr.dual hy
   refine ⟨j, j0Impl, fun O u ⟨hk, u0, ht, hw⟩ => ?_⟩
   have submoduleInProof_36 := RangeFinSuccSubAddSubCommTheory.isTranscendenceBasisInProof_8 cr.tb u0 ht hw
   obtain ⟨u', isTranscendenceBasisInProof_34, h1, h2, pr⟩ := RangeFinSuccSubAddSubCommTheory.comapEqValuation memSupMapAddMem e hk u0 ht hw

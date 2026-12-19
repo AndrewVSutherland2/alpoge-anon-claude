@@ -9,7 +9,7 @@ noncomputable section
 namespace Arithmetic.CurveReduction
 open Arithmetic.V.EffectiveForm NumberField Matrix
 
-variable {F : Type} [Field F] [NumberField F] {J : ℝ} {G : ℕ → ℕ} (hG : ValuationCondition G) {i b : ℕ}
+variable {F : Type} [Field F] [NumberField F] {J : ℝ} {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b : ℕ}
   {m n : Type*} [Finite m] [Fintype n]
 include hG
 

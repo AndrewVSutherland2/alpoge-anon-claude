@@ -10,7 +10,7 @@ open SiegelModularVarieties.GaloisOrbitLemmas (LtImpl aevalIdentity_2 matrixInPr
 variable {g r M m n : ℕ}
 open SiegelModularVarieties.GaloisOrbitLemmas.R (algebraicIndependentIffLinear tendstoGtAtTop_29 tendstoGtAtTop_20 tendstoGtAtTop_3 uMembership_4)
 
-theorem existsContinuousMatrix (l : submoduleFrame) {K : Set (Pt (g + r))} (h : K ⊆ detEqUniv g r) (hK : IsCompact K) : ∃ B, ∀ T ∈ K, Bd B (grImpl T) := by
+theorem existsContinuousMatrix (l : submoduleFrame) {K : Set (Pt (g + r))} (h : K ⊆ upperLeftSiegelDomain g r) (hK : IsCompact K) : ∃ B, ∀ T ∈ K, Bd B (grImpl T) := by
   have c1 : ∀ a j, Continuous fun T : Pt (g + r) => matrixInProof_37 T a j := by
     rintro (a | a) j
     exacts [continuous_apply_apply a j, continuous_const]
@@ -26,11 +26,11 @@ theorem existsContinuousMatrix (l : submoduleFrame) {K : Set (Pt (g + r))} (h : 
   obtain ⟨B, hB⟩ := hK.exists_bound_of_continuousOn (E := idealMvPowerSeries_2 (g + r) → idealMvPowerSeries_2 (g + r) → ℂ) (f := fun T => grImpl T) c3Impl
   exact ⟨B, fun T hT i j => ((norm_le_pi_norm (grImpl T i) j).trans
     (norm_le_pi_norm (G := fun _ => idealMvPowerSeries_2 (g + r) → ℂ) (grImpl T) i)).trans (hB T hT)⟩
-theorem properClosedBall (SubringSubtypeCondition : DomIntegralIdentityFinFaceData) (l : submoduleFrame) {𝒯 : Finset (Finset (toLexInProof g M))} (submoduleInProof_8 : OffMonoBaseVarTData g r M 𝒯) (hq : ∀ U, U ∈ 𝒯 ↔ CardSubalgebraCondition U)
+theorem properClosedBall (SubringSubtypeCondition : DomIntegralIdentityFinFaceData) (l : submoduleFrame) {𝒯 : Finset (Finset (toLexInProof g M))} (argumentInProof_510 : OffMonoBaseVarTData g r M 𝒯) (hq : ∀ U, U ∈ 𝒯 ↔ CardSubalgebraCondition U)
     {U : Finset (elimAddCases g r M)} (hU : ExpConditionInlCondition U) {c₀ : toLexInProof g M} {β : ℂ → Pt (g + r)} {B : ℝ}
-    (h : ∀ᶠ t : ℝ in atTop, β (t * I) ∈ detEqUniv g r ∧ (∀ c, ‖F.totalDegreeEqAeval (OptimalSubvarieties.co M) (none, c₀) (β (t * I)) c‖ ≤ B) ∧
+    (h : ∀ᶠ t : ℝ in atTop, β (t * I) ∈ upperLeftSiegelDomain g r ∧ (∀ c, ‖F.totalDegreeEqAeval (OptimalSubvarieties.co M) (none, c₀) (β (t * I)) c‖ ≤ B) ∧
       ∃ x : ℂ, ‖x‖ ≤ B ∧ x * ∏ c ∈ U, F.totalDegreeEqAeval (OptimalSubvarieties.co M) (none, c₀) (β (t * I)) c = 1) : AtTopBaseVarCondition β := by
-  obtain ⟨K, k1Impl, k2Impl, k3⟩ := submoduleInProof_8.proper (closedBall 0 B ∩ {x | 1 ≤ B * ‖∏ c ∈ U, x c‖})
+  obtain ⟨K, k1Impl, k2Impl, k3⟩ := argumentInProof_510.proper (closedBall 0 B ∩ {x | 1 ≤ B * ‖∏ c ∈ U, x c‖})
     ((isCompact_closedBall _ _).inter_right (isClosed_le continuous_const (by fun_prop))) fun x hx => by
       have : ∀ c ∈ U, x c ≠ 0 := Finset.prod_ne_zero_iff.1 fun e => by
         have := hx.2
@@ -55,7 +55,7 @@ theorem properClosedBall (SubringSubtypeCondition : DomIntegralIdentityFinFaceDa
 theorem tendstoGtAtTop_85 (b1Impl : B1Impl) {β : ℂ → Pt (g + r)} {b : Pt (g + r)} (h : TendstoAtTopCondition β b) (y : idealMvPowerSeries_2 (g + r) → ℚ) :
     Tendsto (fun t : ℝ => linearIndependentEqInl (β (t * I)) y) atTop (𝓝 (linearIndependentEqInl b y)) :=
   (((b1Impl g r).1 _ h.1).2.2.1 y).continuousAt.tendsto.comp h.2
-theorem mulDistinct_3 (b1Impl : B1Impl) {𝒯 : Finset (Finset (toLexInProof g M))} (submoduleInProof_8 : OffMonoBaseVarTData g r M 𝒯) {c₀ : toLexInProof g M} {β : ℂ → Pt (g + r)}
+theorem mulDistinct_3 (b1Impl : B1Impl) {𝒯 : Finset (Finset (toLexInProof g M))} (argumentInProof_510 : OffMonoBaseVarTData g r M 𝒯) {c₀ : toLexInProof g M} {β : ℂ → Pt (g + r)}
     {b : Pt (g + r)} (hb : TendstoAtTopCondition β b) {x : ℝ → elimAddCases g r M → ℂ} {a : elimAddCases g r M → ℂ}
     (hx : ∀ c, Tendsto (fun t => x t c) atTop (𝓝 (a c))) (h : ∀ᶠ t : ℝ in atTop, OptimalSubvarieties.co M (β (t * I)) (none, c₀) ≠ 0 ∧
       ∀ c, x t c = F.totalDegreeEqAeval (OptimalSubvarieties.co M) (none, c₀) (β (t * I)) c) :
@@ -65,19 +65,19 @@ theorem mulDistinct_3 (b1Impl : B1Impl) {𝒯 : Finset (Finset (toLexInProof g M
       change OptimalSubvarieties.co M _ c = OptimalSubvarieties.co M _ (none, c₀) * x t c
       rw [ht.2, F.totalDegreeEqAeval, mul_div_cancel₀ _ ht.1])
   refine ⟨fun h0 => ?_, h1⟩
-  obtain ⟨c, hc⟩ := (submoduleInProof_8.off _ hb.1).2 none
+  obtain ⟨c, hc⟩ := (argumentInProof_510.off _ hb.1).2 none
   exact hc (by rw [h1, h0, zero_mul])
-theorem mvPolynomialEqArithmeticAction (SubringSubtypeCondition : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (hMDivisibility : 64 ∣ M) {𝒯 : Finset (Finset (toLexInProof g M))} (submoduleInProof_8 : OffMonoBaseVarTData g r M 𝒯) {T T' : Pt (g + r)}
-    (h : T ∈ detEqUniv g r) (h' : T' ∈ detEqUniv g r) (e : IdealIndRenameBindData (OptimalSubvarieties.co M T) (OptimalSubvarieties.co M T')) : ∃ κ, mvPolynomialInProof_2 M κ ∧ T' = arithmeticActionImpl κ.1 T := by
-  obtain ⟨γ, hγ, e⟩ := submoduleInProof_8.sep _ h _ h' e
+theorem mvPolynomialEqArithmeticAction (SubringSubtypeCondition : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (hMDivisibility : 64 ∣ M) {𝒯 : Finset (Finset (toLexInProof g M))} (argumentInProof_510 : OffMonoBaseVarTData g r M 𝒯) {T T' : Pt (g + r)}
+    (h : T ∈ upperLeftSiegelDomain g r) (h' : T' ∈ upperLeftSiegelDomain g r) (e : IdealIndRenameBindData (OptimalSubvarieties.co M T) (OptimalSubvarieties.co M T')) : ∃ κ, mvPolynomialInProof_2 M κ ∧ T' = arithmeticActionImpl κ.1 T := by
+  obtain ⟨γ, hγ, e⟩ := argumentInProof_510.sep _ h _ h' e
   have d : 32 ∣ 2 * M := Dvd.dvd.mul_left (Dvd.dvd.trans (by norm_num) hMDivisibility) 2
-  rcases (submoduleInProof_8.idealIdentity_2 γ hγ).1 with c | ⟨rfl, c⟩
+  rcases (argumentInProof_510.idealIdentity_2 γ hγ).1 with c | ⟨rfl, c⟩
   · exact ⟨γ, ⟨hγ, ThetaGaloisAction.expSym.actionInProof c d⟩, e⟩
   let ε : submoduleAddSubmonoid (g + 0) := ⟨-1, SymplecticGroup.neg_mem (one_mem _)⟩
   have q : derivationInProof ε.1 = -1 := by ext i j; simp [ε, derivationInProof, one_apply]
   have a : ∀ x, arithmeticActionImpl ε.1 x = x := fun x => by rw [(SubringSubtypeCondition.f.coeffX _).1, q]; exact ((SubringSubtypeCondition.f.coeffX _).2.2.1 x).2
   have i : baseVarInProof ε := fun j => j.elim0
-  refine ⟨γ * ε, ⟨mul_mem hγ ((submoduleInProof_8.mem ε).2 ⟨i, fun x _ => ⟨1, one_ne_zero, by rw [a, one_smul]⟩⟩), ?_⟩,
+  refine ⟨γ * ε, ⟨mul_mem hγ ((argumentInProof_510.mem ε).2 ⟨i, fun x _ => ⟨1, one_ne_zero, by rw [a, one_smul]⟩⟩), ?_⟩,
     by rw [arithmeticActionIdentity SubringSubtypeCondition l i (baseVarInProof_2 l hγ) h, a, e]⟩
   have : coeffMembership (γ * ε).1 = -coeffMembership γ.1 := by rw [Submonoid.coe_mul, show ε.1 = -1 from rfl, mul_neg, mul_one]; rfl
   rw [this]
@@ -91,21 +91,21 @@ variable {𝕃 : Type} [Field 𝕃] [CharZero 𝕃] {I : submoduleSubmoduleZMod 
 theorem analyticAtPiIffAnalyticAtSndGt (D : Dt I C' t S X Z T ξ ev N) (C : CastCharZeroIntegerData I c₀ T ξ c Y MatrixCenDecData 𝒮 Γ ρ) (B : AnalyticOnNhdSubfieldCondition 𝒮 s y β) (i : Fin m) :
     AnalyticOnNhdPolynomialCondition s y fun u => (β u).2 i :=
   algebraicIndependentIffLinear.2 ⟨fun u hu => analyticAt_pi_iff.1 (analyticAt_snd.comp (B.1 u hu)) i, fun u hu => (subringEqMvPolynomial D C (B.2 u hu)).2.1 i⟩
-theorem tendstoNeCond (b1Impl : B1Impl) (pu : SiegelModularVarieties.GaloisOrbitLemmas.AlgebraicIndependentValuation) {𝒯 : Finset (Finset (toLexInProof g M))} (submoduleInProof_8 : OffMonoBaseVarTData g r M 𝒯) (D : Dt I C' t S X Z T ξ ev N)
+theorem tendstoNeCond (b1Impl : B1Impl) (pu : SiegelModularVarieties.GaloisOrbitLemmas.AlgebraicIndependentValuation) {𝒯 : Finset (Finset (toLexInProof g M))} (argumentInProof_510 : OffMonoBaseVarTData g r M 𝒯) (D : Dt I C' t S X Z T ξ ev N)
     (C : CastCharZeroIntegerData I c₀ T ξ c Y MatrixCenDecData 𝒮 Γ ρ) (B : AnalyticOnNhdSubfieldCondition 𝒮 s y β) : ∃ a : Fin m → ℂ,
     (∀ i, Tendsto (fun x : ℝ => (β (x * Complex.I)).2 i) atTop (𝓝 (a i))) ∧ ∀ j b, TendstoAtTopCondition (fun u => tj j (β u).1) b →
       OptimalSubvarieties.co M b (none, c₀) ≠ 0 ∧ ∀ k, OptimalSubvarieties.co M b k = OptimalSubvarieties.co M b (none, c₀) * a (cond j (I.u' k) (I.u k)) := by
   choose a ha using fun j => tendstoGtAtTop_29 pu (analyticAtPiIffAnalyticAtSndGt D C B j)
-  exact ⟨a, ha, fun j b hb => mulDistinct_3 b1Impl submoduleInProof_8 hb (fun k => ha _)
+  exact ⟨a, ha, fun j b hb => mulDistinct_3 b1Impl argumentInProof_510 hb (fun k => ha _)
     ((tendstoGtAtTop_3.eventually uMembership_4).mono fun x hx => (condDistinct C j (B.2 _ hx)).2)⟩
 end
 
 theorem colIdentityInl (SubringSubtypeCondition : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (b1Impl : B1Impl) (hM : MBImpl) (pu : SiegelModularVarieties.GaloisOrbitLemmas.AlgebraicIndependentValuation) : CharZeroIsAlgClosedCondition_48 := by
-  intro g r M m n lw 𝕃 _ _ _ I c₀ C' t S X Z T ξ ev N c Y MatrixCenDecData 𝒮 Γ ρ s y k β mapsToIdentity R D C P i
+  intro g r M m n lw 𝕃 _ _ _ I c₀ C' t S X Z T ξ ev N c Y MatrixCenDecData 𝒮 Γ ρ s y k β argumentInProof_484 R D C P i
   refine ⟨analyticAtPiIffAnalyticAtSndGt D C (P.colIdentity i), fun ⟨q, hq, hz⟩ => ?_⟩
   obtain ⟨c', 𝒯, valuationLtOne, hT⟩ := lw.2.1 g (.inl rfl)
-  have submoduleInProof_8 := hM g r M c' 𝒯 valuationLtOne
-  obtain ⟨a, ha, lc⟩ := tendstoNeCond b1Impl pu submoduleInProof_8 D C (P.colIdentity i)
+  have argumentInProof_510 := hM g r M c' 𝒯 valuationLtOne
+  obtain ⟨a, ha, lc⟩ := tendstoNeCond b1Impl pu argumentInProof_510 D C (P.colIdentity i)
   have z0 : a I.z = 0 := tendsto_nhds_unique (ha _) (tendstoGtAtTop_20 hz hq)
   have pt : ∀ᶠ x : ℝ in atTop, (mvPolynomialEqLam s y (x * Complex.I), β i (x * Complex.I)) ∈ 𝒮 :=
     (tendstoGtAtTop_3.eventually uMembership_4).mono fun x hx => (P.colIdentity i).2 _ hx
@@ -114,7 +114,7 @@ theorem colIdentityInl (SubringSubtypeCondition : DomIntegralIdentityFinFaceData
   · have valuationLePow : ∀ᶠ x : ℝ in atTop, ∀ j, ‖(β i (x * Complex.I)).2 j‖ ≤ ‖a‖ + 1 :=
       (((tendsto_pi_nhds.2 ha).norm).eventually_le_const (lt_add_one ‖a‖)).mono fun x hx j =>
         (norm_le_pi_norm _ j).trans hx
-    have ex : ∀ j, ∃ b, TendstoAtTopCondition (fun u => tj j (β i u).1) b := fun j => (P.lim i j).1 (properClosedBall SubringSubtypeCondition l submoduleInProof_8 hT D.ty.1 (c₀ := c₀)
+    have ex : ∀ j, ∃ b, TendstoAtTopCondition (fun u => tj j (β i u).1) b := fun j => (P.lim i j).1 (properClosedBall SubringSubtypeCondition l argumentInProof_510 hT D.ty.1 (c₀ := c₀)
       (((pt.and ty).and valuationLePow).mono fun x ⟨⟨p, q⟩, w⟩ => by
         obtain ⟨p1, -, p3Impl⟩ := condDistinct C j p
         refine ⟨p1, fun c => (congrArg norm (p3Impl c)).symm.trans_le (w _), _, w (cond j I.χ' I.χ),
@@ -129,7 +129,7 @@ theorem colIdentityInl (SubringSubtypeCondition : DomIntegralIdentityFinFaceData
       have := tendsto_nhds_unique_of_eventuallyEq ((ha (I.u c)).sub (ha (I.u' c))) ((ha I.z).mul (ha (I.ρ c)))
         (ty.mono fun x hx => hx.2.2.2.2 c)
       rwa [z0, zero_mul, sub_eq_zero] at this
-    obtain ⟨κ, k1Impl, k2Impl⟩ := mvPolynomialEqArithmeticAction SubringSubtypeCondition l lw.1 submoduleInProof_8 hb.1 hb'.1 ⟨_, div_ne_zero f1 e1, funext fun c => by
+    obtain ⟨κ, k1Impl, k2Impl⟩ := mvPolynomialEqArithmeticAction SubringSubtypeCondition l lw.1 argumentInProof_510 hb.1 hb'.1 ⟨_, div_ne_zero f1 e1, funext fun c => by
       rw [Pi.smul_apply, smul_eq_mul, e2 c, f2 c, cond_false, cond_true, e3Impl, ← mul_assoc, div_mul_cancel₀ _ e1]⟩
     exact ⟨κ, k1Impl, b, hb, k2Impl ▸ hb'⟩
   · refine ⟨1, fun h1 => ?_⟩

@@ -10,7 +10,7 @@ noncomputable section
 
 namespace ArtinLSeries.GaloisConjugateShifts.FlatCondition
 
-open ArtinLSeries ArtinLSeries.GaloisConjugateShifts ZeroFreeHalfPlane.Field.QuantitativeImpl
+open ArtinLSeries ArtinLSeries.GaloisConjugateShifts ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -26,7 +26,7 @@ theorem integralIdentityCoeffIdentity (w₀ : PairMemDomUpperData L) (ϖ : 𝓞 
     ∀ h : ℝ, 1 ≤ h → (x ^ c₀) ^ 50 ≤ h → ∀ lq sqrtInProof_29 : ℝ, x ^ 2 ≤ lq → lq ≤ 2 * x ^ 2 → x ^ 2 ≤ sqrtInProof_29 →
     sqrtInProof_29 ≤ lq + comapIffValuation_2 w₀ ϖ * n + Real.log x ^ 3 → ∀ ν : ℝ, 0 ≤ ν →
     ν ^ 2 ≤ 2000 * Fintype.card (L ≃ₐ[ℚ] L) * (n : ℝ) ^ 4 → ∀ eL : ℝ, 0 ≤ eL → eL ≤ 1 →
-      artinLSeries_19 (galInProof_2 A x) (64 * n) (bMembership N n M)
+      approxDegreeBound (galInProof_2 A x) (64 * n) (bMembership N n M)
           (rangeInclusionLog (Fintype.card (L ≃ₐ[ℚ] L)) n (bMembership N n M)
             (h * W * sqrtInProof_29 + ((N * n * M : ℕ) : ℝ) * h * n ^ 2 *
               (C * Real.log n + δ / (1000 * Fintype.card (L ≃ₐ[ℚ] L)) * Real.log x))
@@ -121,7 +121,7 @@ theorem integralIdentityCoeffIdentity (w₀ : PairMemDomUpperData L) (ϖ : 𝓞 
     unfold bMembership
     rw [Real.coe_toNNReal _ (Real.rpow_nonneg (by linarith) _), Real.rpow_neg (by linarith),
       Real.sqrt_eq_rpow]
-  unfold artinLSeries_19 rangeInclusionLog
+  unfold approxDegreeBound rangeInclusionLog
   rw [hbEq, hnp]
   rw [hnp] at hWcImpl
   simp only [div_inv_eq_mul]
@@ -255,12 +255,12 @@ theorem integralIdentityCoeffIdentity (w₀ : PairMemDomUpperData L) (ϖ : 𝓞 
       have := mul_le_mul_of_nonneg_right v2 (by positivity : (0 : ℝ) ≤ S ^ 9)
       calc 2 * |cc| * S ^ 9 ≤ δ / 488 * S * S ^ 9 := this
         _ = δ / 488 * S ^ 10 := by ring
-    have isDedekindDomainHeightOneSpectrum : δ / 488 * S ^ 10 * Real.sqrt h ≤ δ / 488 * Real.sqrt h * Real.sqrt h :=
+    have argumentInProof_181 : δ / 488 * S ^ 10 * Real.sqrt h ≤ δ / 488 * Real.sqrt h * Real.sqrt h :=
       mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left v3 hε.le) (Real.sqrt_nonneg h)
     have v6 := mul_le_mul_of_nonneg_right gLePow (Real.sqrt_nonneg h)
     have hr' : δ / 488 * Real.sqrt h * Real.sqrt h = δ / 488 * h := by rw [mul_assoc, hr]
     have intermediateFieldIndepConditionMap : |cc| * (S ^ 5 * (2 * (Real.sqrt h * S ^ 4))) = 2 * |cc| * S ^ 9 * Real.sqrt h := by ring
-    linarith only [v1, isDedekindDomainHeightOneSpectrum, v6, hr', intermediateFieldIndepConditionMap]
+    linarith only [v1, argumentInProof_181, v6, hr', intermediateFieldIndepConditionMap]
   have hLogBound_79 : T / (64 * m) * s * (|cc| * (S ^ 5 * Real.log (2 * h * S ^ 5 * s))) ≤
       P * (50 * m + 1) * T * m ^ 2 * (δ / 488 * h) :=
     mul_le_mul hTs hLogEqBy_325 (mul_nonneg (abs_nonneg _) (mul_nonneg (by positivity) (Real.log_nonneg hy1)))

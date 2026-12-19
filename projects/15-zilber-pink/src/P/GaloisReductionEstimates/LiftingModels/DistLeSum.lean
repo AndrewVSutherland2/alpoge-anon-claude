@@ -13,8 +13,8 @@ open ArithmeticProofFramework.ZerosVariant
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition.ResIsGaloisTheory_2
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition.ResIsGaloisTheory_2
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -47,15 +47,15 @@ private theorem rangeBound_36 {w : PairMemDomUpperData L} {c cF : ℕ} {sc : Ult
 
 theorem distLeSum_4 {w : PairMemDomUpperData L} {c cF : ℕ} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {realInProof : ℝ} {σ : L ≃ₐ[ℚ] L} {p : valuationSubringInProof L}
     {κ : Type} [Fintype κ] [DecidableEq κ] {K : ValuationSubringLogBoundTEqTEqData w c cF sc g realInProof σ p κ} {ν : Type} [Fintype ν]
-    [DecidableEq ν] {AlgebraicNumbersImpl : ν → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)] {a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} {bindInProof : ℝ}
-    {Λ : w.FamImpl sc ν AlgebraicNumbersImpl a bindInProof} {X : ∀ γ, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ)} {pos : κ → ν} {ω : ℕ} [NeZero ω]
-    {W : κ → MixedSampleSpace → expIdentity w.D ω} (hG : ValuationSubringAlgebraicNumbersNe K AlgebraicNumbersImpl a Λ X pos ω W) (t : κ → ℝ≥0) :
+    [DecidableEq ν] {argumentInProof_130 : ν → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)] {a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} {bindInProof : ℝ}
+    {Λ : w.FamImpl sc ν argumentInProof_130 a bindInProof} {X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)} {pos : κ → ν} {ω : ℕ} [NeZero ω]
+    {W : κ → MixedSampleSpace → expIdentity w.D ω} (hG : ValuationSubringAlgebraicNumbersNe K argumentInProof_130 a Λ X pos ω W) (t : κ → ℝ≥0) :
     dist (normLeBoundedContinuousFunction (w.A.res p.1.P) (fun α => submoduleInProof_48 p (submoduleExpIdentity w X pos W (pos α))) t)
       (normLeBoundedContinuousFunction (w.A.res p.1.P) (fun α o => submoduleInProof_48 p (X (pos α)) o + submoduleInProof_48 p (W α) o) t) ≤
         ∑ α, (t α : ℝ) * (2 * binEntropyBound (sc.τ / 4) sc.T) := by
   obtain ⟨hfin, hcardTImpl⟩ := rangeBound_36 K
   letI : Fintype p.1.ι.range := Fintype.ofFinite _
-  have differentiableOnEqExp : Real.log (Fintype.card p.1.ι.range) ≤ sc.T := by
+  have argumentInProof_397 : Real.log (Fintype.card p.1.ι.range) ≤ sc.T := by
     rw [Fintype.card_eq_nat_card]
     exact (Real.log_le_self (Nat.cast_nonneg _)).trans hcardTImpl
   have hT0Impl : (0 : ℝ) < sc.T := by linarith [sc.tEqLeSelfPowLe]
@@ -67,7 +67,7 @@ theorem distLeSum_4 {w : PairMemDomUpperData L} {c cF : ℕ} {sc : UltrafilterTe
   have hτ2 : sc.τ / 4 ≤ 1 / 2 := by linarith
   have hV : Loc (fun o => ((fun γ => X γ o), (fun α => W α o))) := hG.hGt.1
   have hfunImpl : ∀ {Δ : Type} (Z : MixedSampleSpace → Δ), (∀ o o', (∀ γ, X γ o = X γ o') → (∀ α, W α o = W α o') → Z o = Z o') →
-      Loc Z := fun Z hZImpl => hV.rootSharpMordellConjecture fun o o' h => by
+      Loc Z := fun Z hZImpl => hV.of_isDeterminedBy fun o o' h => by
     obtain ⟨h₁, h₂⟩ := Prod.mk.inj h
     exact hZImpl o o' (fun γ => congrFun h₁ γ) (fun α => congrFun h₂ α)
   unfold normLeBoundedContinuousFunction
@@ -88,7 +88,7 @@ theorem distLeSum_4 {w : PairMemDomUpperData L} {c cF : ℕ} {sc : UltrafilterTe
       funext fun o => propext (not_congr Subtype.ext_iff)
     rw [e]
     exact posBound_5 hG α
-  refine distLeMul_3 _ (hfunImpl Z₁ fun o o' hX hW => ?_) (hfunImpl Z₂ fun o o' hX hW => ?_) hpr hτ2 differentiableOnEqExp
+  refine distLeMul_3 _ (hfunImpl Z₁ fun o o' hX hW => ?_) (hfunImpl Z₂ fun o o' hX hW => ?_) hpr hτ2 argumentInProof_397
   · have hs : submoduleExpIdentity w X pos W (pos α) o = submoduleExpIdentity w X pos W (pos α) o' := by
       unfold submoduleExpIdentity
       split
@@ -99,4 +99,4 @@ theorem distLeSum_4 {w : PairMemDomUpperData L} {c cF : ℕ} {sc : UltrafilterTe
   · apply Subtype.ext
     simp only [Z₂, submoduleInProof_48, PairMemDomUpperData.submoduleInProof_5, hX, hW]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition.ResIsGaloisTheory_2
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition.ResIsGaloisTheory_2

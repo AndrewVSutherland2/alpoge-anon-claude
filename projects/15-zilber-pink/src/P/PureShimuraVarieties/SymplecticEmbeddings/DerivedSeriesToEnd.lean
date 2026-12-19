@@ -4,7 +4,7 @@ import P.PureShimuraVarieties.SymplecticEmbeddings.Submodule
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl.W
+namespace PureShimura.MatrixLieAlgebras.W
 open LieAlgebra LieModule Module
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {F L M : Type} [Field F] [CharZero F] [LieRing L] [LieAlgebra F L] [FiniteDimensional F L] [AddCommGroup M]
@@ -210,4 +210,4 @@ theorem isKillingDerivedSeries : IsAlgClosedSubmoduleCondition_2 := fun F _ _ L 
   rw [add_lie, ← lie_skew v, q, neg_zero, add_zero]
   exact congrArg Subtype.val (a ⟨u, p⟩)
 
-end PureShimura.BinaryPolynomialImpl.W
+end PureShimura.MatrixLieAlgebras.W

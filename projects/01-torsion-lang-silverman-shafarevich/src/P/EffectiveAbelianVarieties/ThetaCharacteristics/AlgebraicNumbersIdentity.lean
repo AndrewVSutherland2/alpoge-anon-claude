@@ -102,7 +102,7 @@ theorem existsZModExpPeriod (h : AlgebraicNumbersMatrixIntermediate e Ω c E θ)
     obtain ⟨y, y0Impl, q'⟩ := PrImpl.mapsToIdentity zMod_10 zMod_10 (a := a') (a' := a') (b := a') (b' := a'')
       ⟨1, one_ne_zero, (one_smul _ _).symm⟩ (by simp) (QuotientAddGroup.eq_iff_sub_mem.1 q.symm)
     exact ⟨x * y, mul_ne_zero x0 y0Impl, by rw [p, q', mul_smul]⟩
-  have subMembership : ∀ (τ : DualCondition L) (N : ℕ), N ≠ 0 → ∃ U, ComplexTori.SubmoduleCondition_5 E θ τ.1 N U ∧
+  have argumentInProof_508 : ∀ (τ : DualCondition L) (N : ℕ), N ≠ 0 → ∃ U, ComplexTori.SubmoduleCondition_5 E θ τ.1 N U ∧
       ∀ a, N • a ∈ submoduleInProof_19 _ → P τ a (U a) := fun τ N z => by
     obtain ⟨U, A, u⟩ := k τ (4 * N) (by omega)
     have up : ∀ {a : ZmultiplesCarrier (Fin g)}, N • a ∈ submoduleInProof_19 _ → (4 * N) • a ∈ submoduleInProof_19 _ := submoduleMembership_121 (dvd_mul_left N 4)
@@ -112,7 +112,7 @@ theorem existsZModExpPeriod (h : AlgebraicNumbersMatrixIntermediate e Ω c E θ)
         exact fourNeZeroSubmoduleEq zMod_10.matrixInProof_21 τ.1 A u (dvd_mul_right 4 N) (up ha) b⟩⟩
   choose f hf using fun (τ : DualCondition L) (a : ZmultiplesCarrier (Fin g)) => show ∃ a', P τ a a' by
     obtain ⟨m, m0, hm⟩ := PadicAlgClRingAutTheory.finitePlaceEqAlgebraMap a
-    obtain ⟨U, -, u⟩ := subMembership τ m m0
+    obtain ⟨U, -, u⟩ := argumentInProof_508 τ m m0
     exact ⟨_, u a hm⟩
   have ex : ∀ τ : DualCondition L, ∃ ψ : AddMonoid.End (ZmultiplesCarrier (Fin g) ⧸ submoduleInProof_19 (Fin g)), ∀ a : ZmultiplesCarrier (Fin g),
       ψ a = f τ a := fun τ => by
@@ -120,13 +120,13 @@ theorem existsZModExpPeriod (h : AlgebraicNumbersMatrixIntermediate e Ω c E θ)
       fun a b => ?_) fun l hl => ?_, fun a => rfl⟩
     · obtain ⟨m, m0, hm⟩ := PadicAlgClRingAutTheory.finitePlaceEqAlgebraMap a
       obtain ⟨m', m1, hm'⟩ := PadicAlgClRingAutTheory.finitePlaceEqAlgebraMap b
-      obtain ⟨U, -, u⟩ := subMembership τ (m * m') (mul_ne_zero m0 m1)
+      obtain ⟨U, -, u⟩ := argumentInProof_508 τ (m * m') (mul_ne_zero m0 m1)
       have ha := submoduleMembership_121 (dvd_mul_right m m') hm
       have hb := submoduleMembership_121 (dvd_mul_left m' m) hm'
       rw [(one _ _ _ _ (hf τ a)).1 (u a ha), (one _ _ _ _ (hf τ b)).1 (u b hb),
         (one _ _ _ _ (hf τ _)).1 (u (a + b) (by rw [smul_add]; exact add_mem ha hb)), map_add]
       rfl
-    · obtain ⟨U, A, u⟩ := subMembership τ 1 one_ne_zero
+    · obtain ⟨U, A, u⟩ := argumentInProof_508 τ 1 one_ne_zero
       exact ((one _ _ _ _ (hf τ l)).1 (u l (by rwa [one_smul]))).trans
         ((QuotientAddGroup.eq_zero_iff _).2 (A.1 l hl))
   choose ψ hψ using ex
@@ -141,16 +141,16 @@ theorem existsZModExpPeriod (h : AlgebraicNumbersMatrixIntermediate e Ω c E θ)
         obtain ⟨a, rfl⟩ := QuotientAddGroup.mk_surjective x
         obtain ⟨b, hb⟩ := QuotientAddGroup.mk_surjective (ψ g' a)
         obtain ⟨d, hd⟩ := QuotientAddGroup.mk_surjective (ψ g b)
-        obtain ⟨μ, valueNeZero_2, p⟩ := (key g' a b).1 hb.symm
+        obtain ⟨μ, argumentInProof_443, p⟩ := (key g' a b).1 hb.symm
         obtain ⟨ν, hValuePos_28, q⟩ := (key g b d).1 hd.symm
-        refine ((key (g * g') a d).2 ⟨g.1 μ * ν, mul_ne_zero ((map_ne_zero g.1).2 valueNeZero_2) hValuePos_28,
+        refine ((key (g * g') a d).2 ⟨g.1 μ * ν, mul_ne_zero ((map_ne_zero g.1).2 argumentInProof_443) hValuePos_28,
           funext fun i => ?_⟩).trans (hd.trans (congrArg (ψ g) hb))
         change g.1 (g'.1 _) = _
         have p' := congrFun p i
         have q' := congrFun q i
         simp only [Pi.smul_apply, smul_eq_mul] at p' q' ⊢
         rw [p', map_mul, q', mul_assoc] }
-  refine ⟨Φ, ⟨fun τ N z => (subMembership τ N z).imp fun U u => ⟨u.1, fun a ha => (key τ _ _).2 (u.2 a ha)⟩,
+  refine ⟨Φ, ⟨fun τ N z => (argumentInProof_508 τ N z).imp fun U u => ⟨u.1, fun a ha => (key τ _ _).2 (u.2 a ha)⟩,
     fun N z => ?_⟩, fun τ a a' p => (key τ a a').1 p⟩
   classical
   refine ⟨Finset.univ.image fun p : toLexInProof (Fin g) N × toLexInProof (Fin g) 4 => subIffIdeal 4 E θ (natDegreeEqEval p.1) p.2,

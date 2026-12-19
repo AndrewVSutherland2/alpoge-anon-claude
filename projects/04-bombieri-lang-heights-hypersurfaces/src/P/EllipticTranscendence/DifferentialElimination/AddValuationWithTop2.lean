@@ -164,12 +164,12 @@ theorem mulEqAdd_50 (A B : Matrix (Fin 3) (Fin 3) K) :
 
 variable {π : K}
 
-theorem productSubmodulesNeZero (hValuationLtOne : v π = 1) : π ≠ 0 := by
+theorem ne_zero_of_valuation_eq_one (hValuationLtOne : v π = 1) : π ≠ 0 := by
   rintro rfl; simp at hValuationLtOne
 
 theorem contDiffAtEqDeriv (hπ : θ π = π) (hValuationLtOne : v π = 1) (hO : ∀ g, 0 ≤ v g → 1 ≤ v (θ g)) {y : K}
     (hy : y ≠ 0) : 0 ≤ v (θ y / y) := by
-  have hValueNeZero := productSubmodulesNeZero hValuationLtOne
+  have argumentInProof_428 := ne_zero_of_valuation_eq_one hValuationLtOne
   have key : ∀ m : ℕ, ∀ y : K, v y = ((m : ℤ) : WithTop ℤ) → 0 ≤ v (θ y / y) := by
     intro m
     induction m with
@@ -210,7 +210,7 @@ theorem polynomialIdentityWithTop (hπ : θ π = π) (hValuationLtOne : v π = 1
     (A B Y : Matrix (Fin 3) (Fin 3) K) (hA : AddValuationCondition_3 (v := v) A) (hB : AddValuationCondition_3 (v := v) B)
     (hA3 : (A.map (polynomialIdentity v)) ^ 3 = 0) (frameInProof_3 : (B.map (polynomialIdentity v)) ^ 3 = 0)
     (hY : Y.map θ = A * Y - Y * B) : AddValuationCondition_3 (v := v) Y := by
-  have hValueNeZero := productSubmodulesNeZero hValuationLtOne
+  have argumentInProof_428 := ne_zero_of_valuation_eq_one hValuationLtOne
   have hPowEqWithTop : ∀ k : ℕ, v (π ^ k) = ((k : ℤ) : WithTop ℤ) := by
     intro k; rw [AddValuation.map_pow, hValuationLtOne]; simp
   have step : ∀ k : ℕ, AddValuationCondition_3 (v := v) (π ^ (k + 1) • Y) → AddValuationCondition_3 (v := v) (π ^ k • Y) := by
@@ -341,7 +341,7 @@ theorem matrixPolynomialIdentity_2 (hπ : θ π = π) (hValuationLtOne : v π = 
     AddValuationCondition_3 (v := v) (matrixInProof_904 v θ x) ∧ ((matrixInProof_904 v θ x).map (polynomialIdentity v)) ^ 3 = 0 := by
   have hx1Impl : x - 1 ≠ 0 := sub_ne_zero.2 hx1
   have h2' : (0 : WithTop ℤ) ≤ v (2 : K) := h2.symm.le
-  have memComplSingletonIff : (2 : K) ≠ 0 := by
+  have argumentInProof_436 : (2 : K) ≠ 0 := by
     intro h; rw [h, AddValuation.map_zero] at h2; exact WithTop.top_ne_zero h2
   have hi2Impl : 0 ≤ v (2 : K)⁻¹ := by rw [AddValuation.map_inv, h2]; simp
   have hsub : θ (x - 1) = θ x := by simp
@@ -396,7 +396,7 @@ theorem matrixPolynomialIdentity_2 (hπ : θ π = π) (hValuationLtOne : v π = 
       ext i j
       fin_cases i <;> fin_cases j <;>
         simp [matrixInProof_904, gam, hx, matrixInProof_135, matrixInProof_162, Matrix.mul_apply, Fin.sum_univ_three, hnuImpl] <;>
-        first | ring1 | simp [memComplSingletonIff]
+        first | ring1 | simp [argumentInProof_436]
     have hAevalIdentity_30 : 1 ≤ v (θ x) := hO x (not_lt.1 hx)
     have hLeTransIdentity_132 : 0 ≤ v (θ x) := le_trans zero_le_one hAevalIdentity_30
     have hDerivativeLeMul : 0 ≤ v nu := by
@@ -436,14 +436,14 @@ variable {R K : Type*} [CommRing R] [Field K] [Algebra R K] {v : AddValuation K 
   (θ : Derivation R K K) {π : K}
 
 theorem gamNonneg (hπ : θ π = π) (hValuationLtOne : v π = 1) (hO : ∀ g, 0 ≤ v g → 1 ≤ v (θ g))
-    (hn : ∀ n : ℕ, n ≠ 0 → v (n : K) = 0) {l l' : K} (hAlgebraMapNeZero : l ≠ 0) (hl1Impl : l ≠ 1)
+    (hn : ∀ n : ℕ, n ≠ 0 → v (n : K) = 0) {l l' : K} (argumentInProof_405 : l ≠ 0) (hl1Impl : l ≠ 1)
     (hValueNeZero_41 : l' ≠ 0) (hOneDistinct_3 : l' ≠ 1) (Ψ : Matrix (Fin 3) (Fin 3) K)
     (hΨ : Ψ.map θ = θ l' • (matrixInProof_135 l' * Ψ) - θ l • (Ψ * matrixInProof_135 l)) :
     0 ≤ v (gam v l' 0 * Ψ 0 2 * (gam v l 2)⁻¹) := by
   have h2 : v (2 : K) = 0 := by simpa using hn 2 (by norm_num)
   obtain ⟨hA, hA3⟩ := matrixPolynomialIdentity_2 θ hπ hValuationLtOne hO h2 hValueNeZero_41 hOneDistinct_3
-  obtain ⟨hB, frameInProof_3⟩ := matrixPolynomialIdentity_2 θ hπ hValuationLtOne hO h2 hAlgebraMapNeZero hl1Impl
-  have heq := conjEqLam θ (gam v l') (gam v l) (gamNeTop_2 hValueNeZero_41) (gamNeTop_2 hAlgebraMapNeZero) Ψ (matrixInProof_135 l') (matrixInProof_135 l)
+  obtain ⟨hB, frameInProof_3⟩ := matrixPolynomialIdentity_2 θ hπ hValuationLtOne hO h2 argumentInProof_405 hl1Impl
+  have heq := conjEqLam θ (gam v l') (gam v l) (gamNeTop_2 hValueNeZero_41) (gamNeTop_2 argumentInProof_405) Ψ (matrixInProof_135 l') (matrixInProof_135 l)
     (θ l') (θ l) hΨ
   have hY := polynomialIdentityWithTop θ hπ hValuationLtOne hO hn _ _ _ hA hB hA3 frameInProof_3
     (show _ = matrixInProof_904 v θ l' * _ - _ * matrixInProof_904 v θ l from heq) 0 2

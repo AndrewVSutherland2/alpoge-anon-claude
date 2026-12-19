@@ -38,7 +38,7 @@ private theorem submoduleSystemIdentity_34 {M : SubmoduleSystem.{0} ℚ}
     SubmoduleSystem.Sub.map (intMatrixCast ℚ (matrixFinrank_3 ω e ι)) Z =
         SubmoduleSystem.Sub.comap (intMatrixCast ℚ (matrixFinrank_4 ω e ι)) Z := by
   classical
-  exact SubmoduleSystem.Sub.comapSubmoduleIdentity (by rw [← MatrixDegreeCalculus.castIdentity_3, matrixFinrankEqOne_2, MatrixDegreeCalculus.oneIdentity_8])
+  exact SubmoduleSystem.Sub.comapIdentity (by rw [← MatrixDegreeCalculus.castIdentity_3, matrixFinrankEqOne_2, MatrixDegreeCalculus.oneIdentity_8])
     (by rw [← MatrixDegreeCalculus.castIdentity_3, matrixFinrankEqOne, MatrixDegreeCalculus.oneIdentity_8]) Z
 
 end Helpers
@@ -58,19 +58,19 @@ variable {A : ArithmeticGaussianGeometry} {F : Type} [Field F] [NumberField F] {
   {ι κ : Type} [Fintype ι]
   [Fintype κ]
 
-theorem directSumSubmodulesEqEquiv_2 (S : B.M.Sub ι) (S' : B.M.Sub κ) :
+theorem directSumEqEquiv_2 (S : B.M.Sub ι) (S' : B.M.Sub κ) :
     subInProof_51 parInProof_2 e (S.directSum S' : B.M.Sub (ι ⊕ κ)) =
       ArithmeticGaussianGeometry.reindexSubspace (Equiv.sumProdDistrib ι κ (ComputableIrreducibleCondition F)).symm
           (ArithmeticGaussianGeometry.directSumSubspace (subInProof_51 parInProof_2 e S) (subInProof_51 parInProof_2 e S')) := by
   unfold subInProof_51
-  rw [StableProdCongrApplyTheory.directSumSubmodulesEqEquiv parInProof_2.st]
+  rw [StableProdCongrApplyTheory.directSumEqEquiv parInProof_2.st]
   dsimp only [ArithmeticGaussianGeometry.rationalImage, ArithmeticGaussianGeometry.directSumSubspace]
   rw [submoduleSystemIdentity_34, submoduleSystemIdentity_34, submoduleSystemIdentity_34]
   refine SubmoduleSystem.Sub.aEqB fun y => ?_
-  rw [MatrixDegreeCalculus.iffSub, SubmoduleSystem.Sub.directSumSubmodulesIffInl, SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction,
-      SubmoduleSystem.Sub.directSumSubmodulesIffInl,
-    SubmoduleSystem.Sub.directSumSubmodulesIffInl, SubmoduleSystem.Sub.directSumSubmodulesIffInl, MatrixDegreeCalculus.iffSub, MatrixDegreeCalculus.iffSub, SubmoduleSystem.Sub.directSumSubmodulesIffInl,
-        SubmoduleSystem.Sub.directSumSubmodulesIffInl]
+  rw [MatrixDegreeCalculus.iffSub, SubmoduleSystem.Sub.directSumIffInl, SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction,
+      SubmoduleSystem.Sub.directSumIffInl,
+    SubmoduleSystem.Sub.directSumIffInl, SubmoduleSystem.Sub.directSumIffInl, MatrixDegreeCalculus.iffSub, MatrixDegreeCalculus.iffSub, SubmoduleSystem.Sub.directSumIffInl,
+        SubmoduleSystem.Sub.directSumIffInl]
   simp only [Equiv.sumProdDistrib_symm_apply_left, Equiv.sumProdDistrib_symm_apply_right,
     arithmeticActionIdentity_95 ω e (Sum.inl : ι → ι ⊕ κ),
         arithmeticActionIdentity_95 ω e (Sum.inr : κ → ι ⊕ κ),
@@ -92,7 +92,7 @@ theorem submoduleSystemIdentity_25 (U : A.M.Sub Unit) : subInProof_51 parInProof
   dsimp only [ArithmeticGaussianGeometry.rationalImage, ArithmeticGaussianGeometry.directSumSubspace]
   rw [submoduleSystemIdentity_34]
   refine SubmoduleSystem.Sub.aEqB fun y => ?_
-  rw [SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, SubmoduleSystem.Sub.directSumSubmodulesIffInl, SubmoduleSystem.Sub.submoduleSystemIff, SubmoduleSystem.Sub.submoduleSystemIff, SubmoduleSystem.Sub.submoduleSystemIff]
+  rw [SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, SubmoduleSystem.Sub.directSumIffInl, SubmoduleSystem.Sub.submoduleSystemIff, SubmoduleSystem.Sub.submoduleSystemIff, SubmoduleSystem.Sub.submoduleSystemIff]
   constructor
   · rintro ⟨h₁, h₂⟩ p
     have hz : ∀ j, (fun _ : Unit => arithmeticAction A.M.W (intMatrixCast ℚ (matrixFinrank_4 ω e Unit)) y j) ∈ U.1 := by

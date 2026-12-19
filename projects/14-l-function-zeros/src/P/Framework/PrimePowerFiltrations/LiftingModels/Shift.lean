@@ -156,9 +156,9 @@ theorem Lift.spanGtIndicatorIdentity (hq : O.Lift ϱ γ q) (hq' : O.Lift realInP
   have hSubmoduleZModIdentity_11 : ∀ α i, submoduleZMod_14 i ((1 : Matrix (Fin 2) (Fin 2) (ZMod (p ^ (j + 1)))) α) ![L, L'] =
       digitAt p i ∘ ![L, L'] α := fun α i => funext fun ω => by
     simp [submoduleZMod_14, natDegreeNeEval, Matrix.one_apply, apply_ite (digitAt p 0), zModIdentity_8]
-  have isOpenMemTarget := chartImpl (D := D) hL.finTwoArrowEquivFinCasesGt 1 isUnit_one hZeroGe_2 hγ ![q L, q' L']
+  have argumentInProof_479 := chartImpl (D := D) hL.finTwoArrowEquivFinCasesGt 1 isUnit_one hZeroGe_2 hγ ![q L, q' L']
     (fun α => by rw [one]; exact fx α) (fun α => by rw [one]; exact xs α) hp
-  simp only [hSubmoduleZModIdentity_11] at isOpenMemTarget
+  simp only [hSubmoduleZModIdentity_11] at argumentInProof_479
   obtain ⟨𝒦, flat, mem, -⟩ := D.flat (E := fun a : Fin 2 × Fin (j + 1) => digitAt p a.2 ∘ ![L, L'] a.1)
     hL.zModGt_9
   have sub := D.spanGtIndicatorIdentity hp (E := fun a : Fin 2 × Fin (j + 1) => digitAt p a.2 ∘ ![L, L'] a.1)
@@ -166,9 +166,9 @@ theorem Lift.spanGtIndicatorIdentity (hq : O.Lift ϱ γ q) (hq' : O.Lift realInP
   rw [flat.spanIdentity_15 fun a => mem _ a (hγ _ _)] at sub
   rw [spanIdentity fun α _ => flat.spanIdentity_38 fun i hi => mem _ (α, ⟨i, hi⟩) (hγ α i),
     spanIdentity_34 (zero_ne_one (α := Fin 2)) (fun α _ => by fin_cases α <;> simp)
-      (by simp)] at isOpenMemTarget
+      (by simp)] at argumentInProof_479
   rw [IntegrableDoubleFactorialCondition] at sub ⊢
-  rwa [← isOpenMemTarget.castGtNeSec.1, ← isOpenMemTarget.castGtNeSec.2.1] at sub
+  rwa [← argumentInProof_479.castGtNeSec.1, ← argumentInProof_479.castGtNeSec.2.1] at sub
 end LiftingModel
 
 end ArithmeticProofFramework.ResidueGeometry

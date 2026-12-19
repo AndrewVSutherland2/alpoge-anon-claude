@@ -31,13 +31,13 @@ theorem labGe (f : ℕ) (z : M.F) : IsIntegerStepWithin ((p : ℝ≥0) ^ f • l
 
 theorem distBound_122 (f : ℕ) (z : M.F) : dist (lab p f z) z ≤ √M.mass / p ^ f + dist z (z.truncate f) := by
   have round : dist (lab p f z) (z.truncate f) ≤ √M.mass / p ^ f := by
-    have isOpenMemTarget := L2Filtration.distLeMul (θ := 0) one_pos ((p : ℝ≥0) ^ f • z.truncate f)
+    have argumentInProof_479 := L2Filtration.distLeMul (θ := 0) one_pos ((p : ℝ≥0) ^ f • z.truncate f)
     conv_lhs => rw [← inv_smul_smul₀ (algebraMapNeZero_3 p f) (z.truncate f)]
     rw [lab, RadialMetricAction.distIdentity, roundedTruncation, Nat.cast_mul, Nat.cast_pow, L2Filtration.mulIdentity_66 (algebraMapNeZero_3 p f), dist_comm,
       div_eq_inv_mul]
     push_cast
     gcongr
-    exact isOpenMemTarget.trans_eq (one_mul _)
+    exact argumentInProof_479.trans_eq (one_mul _)
   linarith [dist_triangle_right (lab p f z) z (z.truncate f)]
 
 theorem tendstoGtLab (z : M.F) : Tendsto (fun f => lab p f z) atTop (𝓝 z) := by
@@ -113,7 +113,7 @@ theorem tendstoGtLab_2 (z : OnePoint K → OneCoordFiltration M) (s : OnePoint K
     Tendsto (fun f => frobeniusLimit p N (fun v => lab p f (z v)) s) atTop (𝓝 (frobeniusLimit p N z s)) :=
   tendstoGtAtTop_25 p N (fun v _ => tendstoGtLab p (z v)) s
 
-theorem stepMembership_4 {𝒟 : Set (OneCoordSub M)} (top : ⊤ ∈ 𝒟) (bot : ⊥ ∈ 𝒟) (closed : RealValuedLattice.isAlgClosedIsLocalRing 𝒟 ⊆ 𝒟)
+theorem stepMembership_4 {𝒟 : Set (OneCoordSub M)} (top : ⊤ ∈ 𝒟) (bot : ⊥ ∈ 𝒟) (closed : RealValuedLattice.rankClosure 𝒟 ⊆ 𝒟)
     (fib : ∀ D : Data M N.card, (∀ v a, (D.z v).step a ∈ 𝒟) → ∀ q ≠ 0, ∀ a, (D.saturatedFiltration.fiber q).step a ∈ 𝒟)
     {z : OnePoint K → OneCoordFiltration M} (hz : ∀ v ∈ N, ∀ a, (z v).step a ∈ 𝒟) (s : OnePoint K) (a : ℝ) :
     (frobeniusLimit p N z s).step a ∈ 𝒟 := by

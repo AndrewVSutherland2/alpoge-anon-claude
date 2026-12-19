@@ -84,7 +84,7 @@ public theorem haveICharZero_3 : ValuationIsAlgebraicCondition := by
     rw [← c.commutes]; exact hT.place.const x
   have hint : ∀ n : ℤ, w (n : Φ) = s.v (n : AlgebraicClosureCarrier) := fun n => by rw [← hvImpl, map_intCast (algebraMap AlgebraicClosureCarrier Φ) n]
   have hnatImpl : ∀ n : ℕ, w (n : Φ) = s.v (n : AlgebraicClosureCarrier) := fun n => by rw [← hvImpl, map_natCast (algebraMap AlgebraicClosureCarrier Φ) n]
-  have algebraicIndependentIdentity : ∀ Y : MvPolynomial (Fin g) ℤ,
+  have argumentInProof_448 : ∀ Y : MvPolynomial (Fin g) ℤ,
       w (c (MvPolynomial.aeval T Y)) = Y.support.sup fun d => s.v (Y.coeff d : AlgebraicClosureCarrier) := by
     intro Y
     have h := hT.algebraicIndependentIdentity (Y.map (algebraMap ℤ AlgebraicClosureCarrier))
@@ -155,7 +155,7 @@ public theorem haveICharZero_3 : ValuationIsAlgebraicCondition := by
     have hn0Impl : Z.coeff d₀ ≠ 0 := MvPolynomial.mem_support_iff.1 hd₀
     have submoduleZMod_125 : s.v (Z.coeff d₀ : AlgebraicClosureCarrier) ≠ 0 := (Valuation.ne_zero_iff _).2 (Int.cast_ne_zero.2 hn0Impl)
     have wz : w (c (MvPolynomial.aeval T Z)) = s.v (Z.coeff d₀ : AlgebraicClosureCarrier) := by
-      rw [algebraicIndependentIdentity]
+      rw [argumentInProof_448]
       exact le_antisymm (Finset.sup_le hmax) (Finset.le_sup (f := fun d => s.v (Z.coeff d : AlgebraicClosureCarrier)) hd₀)
     have wyImpl : w (c (MvPolynomial.aeval T Y)) ≤ s.v (Z.coeff d₀ : AlgebraicClosureCarrier) := by
       rw [map_div₀, map_div₀, wz] at hOneStrictBound_3
@@ -163,7 +163,7 @@ public theorem haveICharZero_3 : ValuationIsAlgebraicCondition := by
     have differentiableOnBall_3 : ∀ d, s.v (Y.coeff d : AlgebraicClosureCarrier) ≤ s.v (Z.coeff d₀ : AlgebraicClosureCarrier) := by
       intro d
       by_cases hd : d ∈ Y.support
-      · exact (Finset.le_sup (f := fun d => s.v (Y.coeff d : AlgebraicClosureCarrier)) hd).trans ((algebraicIndependentIdentity Y).symm.le.trans wyImpl)
+      · exact (Finset.le_sup (f := fun d => s.v (Y.coeff d : AlgebraicClosureCarrier)) hd).trans ((argumentInProof_448 Y).symm.le.trans wyImpl)
       · rw [MvPolynomial.notMem_support_iff.1 hd, Int.cast_zero, map_zero]; exact zero_le
     have hZIdentity : ∀ d, s.v (Z.coeff d : AlgebraicClosureCarrier) ≤ s.v (Z.coeff d₀ : AlgebraicClosureCarrier) := by
       intro d

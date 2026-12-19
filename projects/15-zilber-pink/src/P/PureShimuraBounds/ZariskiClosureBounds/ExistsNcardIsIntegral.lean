@@ -10,7 +10,7 @@ open Polynomial Filter Finset
 variable {d : ℕ}
 
 set_option maxHeartbeats 800000 in
-theorem existsSubmoduleRange_2 (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) (hn : d ≤ submoduleInProof_30) (T : Set (Fin d × Fin d × Fin d)) (B : ℕ) (r : Fin d → ℂ)
+theorem existsSubmoduleRange_2 (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) (hn : d ≤ submoduleInProof_30) (T : Set (Fin d × Fin d × Fin d)) (B : ℕ) (r : Fin d → ℂ)
     (inj : Function.Injective r) (hT : ∀ a b c, (a, b, c) ∈ T ↔ r a + r b = r c)
     (hr : ∀ a, IsIntegral ℤ (r a) ∧ ‖r a‖ ≤ B ∧ ∀ σ : ℂ ≃+* ℂ, ∃ b, r b = σ (r a)) :
     ∃ P q m z₀, LinearIndependentEvalCondition (12 ^ PureShimuraBounds.A 6 submoduleInProof_30) B (Set.range r) P q m z₀ := by

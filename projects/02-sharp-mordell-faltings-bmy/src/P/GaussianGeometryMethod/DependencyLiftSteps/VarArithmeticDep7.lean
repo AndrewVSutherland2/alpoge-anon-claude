@@ -41,14 +41,14 @@ private theorem powBoundInProof_309 {A : SubmoduleMaskElimMaskData} {n : ℕ} {K
 
 theorem varArithmeticDep_9 : DepConditionCondition_19 := by
   intro finishInProof A n ι _ _ K dep τ a hK _ T T' U U' ϱ realInProof_38 c c' hT
-  have algebraMapGt := finishInProof K.S
+  have argumentInProof_449 := finishInProof K.S
   obtain ⟨hTMembership_2, natDegreeLeIffCoeffEqZeroCoeffEq, addMembership⟩ := hT
   have hD := hK.valuePos_12
   have hμ := hK.valueNonneg_10
   refine ⟨fun hLamBound_3 hc => ?_, fun hT' hcc => ?_⟩
   · have hc' : (c : ℝ) ≤ c' := by exact_mod_cast hc
     exact ⟨hTMembership_2, natDegreeLeIffCoeffEqZeroCoeffEq.trans (mul_le_mul_of_nonneg_right hc' hD.le),
-      algebraMapGt.mono addMembership (mul_le_mul_of_nonneg_right hc' hμ) fun P _ hP E hE => (hP E hE).trans hLamBound_3⟩
+      argumentInProof_449.mono addMembership (mul_le_mul_of_nonneg_right hc' hμ) fun P _ hP E hE => (hP E hE).trans hLamBound_3⟩
   obtain ⟨hHTInProof_2, hHTInProof_3, hHTInProof⟩ := hT'
   obtain ⟨hsum, hsup, hinf, bsup, hBsupBGt⟩ := K.S.bGt.box.sup T T' hTMembership_2 hHTInProof_2
   have hε : (0 : ℝ) < 1 / (K.Q : ℝ) ^ 60 := by
@@ -60,10 +60,10 @@ theorem varArithmeticDep_9 : DepConditionCondition_19 := by
       ((c + c' + 1 : ℕ) : ℝ) * K.μ := by
     push_cast
     linarith
-  have hAndIdentity_2 := algebraMapGt.and (algebraMapGt.and addMembership hHTInProof) (algebraMapGt.hMulGt bsup hsum hε)
-  have hAndIdentity := algebraMapGt.and (algebraMapGt.and addMembership hHTInProof) (algebraMapGt.hMulGt hBsupBGt hsum hε)
-  refine ⟨⟨SubmoduleMaskElimMaskData.submoduleSystemSup hTMembership_2 hHTInProof_2, ?_, algebraMapGt.mono hAndIdentity_2 count fun P _ hP E hE => ?_⟩,
-    ⟨SubmoduleMaskElimMaskData.submoduleSystemInf hTMembership_2 hHTInProof_2, ?_, algebraMapGt.mono hAndIdentity count fun P _ hP E hE => ?_⟩⟩
+  have hAndIdentity_2 := argumentInProof_449.and (argumentInProof_449.and addMembership hHTInProof) (argumentInProof_449.hMulGt bsup hsum hε)
+  have hAndIdentity := argumentInProof_449.and (argumentInProof_449.and addMembership hHTInProof) (argumentInProof_449.hMulGt hBsupBGt hsum hε)
+  refine ⟨⟨SubmoduleMaskElimMaskData.submoduleSystemSup hTMembership_2 hHTInProof_2, ?_, argumentInProof_449.mono hAndIdentity_2 count fun P _ hP E hE => ?_⟩,
+    ⟨SubmoduleMaskElimMaskData.submoduleSystemInf hTMembership_2 hHTInProof_2, ?_, argumentInProof_449.mono hAndIdentity count fun P _ hP E hE => ?_⟩⟩
   · push_cast
     linarith
   · linarith [addBound_39 (A.polynomialIdentity P T) (A.polynomialIdentity P T') (U P E) (U' P E),

@@ -206,7 +206,7 @@ def NumberFieldDimCondition_12 : Prop :=
 variable {E ι : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E] [Fintype ι]
   {e : algebraicClosureInProof →+* ℂ} {Λ : AddSubgroup E} {f : E → ι → ℂ}
 
-theorem ringAutIdentity (h : SiegelAlgebraMapCondition e Λ f) :
+theorem ringAutIdentity (h : IsProjectiveEmbeddingWithAlgTorsion e Λ f) :
     ∃ s : Finset algebraicClosureInProof, ∀ σ : RingAut ℂ, (∀ x ∈ s, σ (e x) = e x) →
     ∀ z, ∃ w, ExplicitBoundsCondition_8 f σ z w := by
   classical
@@ -225,8 +225,8 @@ theorem ringAutIdentity (h : SiegelAlgebraMapCondition e Λ f) :
   rw [map_mul, hσ _ (Finset.mem_biUnion.2 ⟨q, hq, coeff_mem_coeffs _ (mem_support_iff.1 hd)⟩)]
   simp
 
-theorem prodGt_23 (h : SiegelAlgebraMapCondition e Λ f) :
-    SiegelAlgebraMapCondition e (Λ.prod Λ) fun (z : E × E) (x : Fin 3 → ι) => ∏ j,
+theorem prodGt_23 (h : IsProjectiveEmbeddingWithAlgTorsion e Λ f) :
+    IsProjectiveEmbeddingWithAlgTorsion e (Λ.prod Λ) fun (z : E × E) (x : Fin 3 → ι) => ∏ j,
       f (![z.1, z.2, z.1 + z.2] j) (x j) := by
   let T : E × E →L[ℂ] (Fin 3 → E) := .pi ![.fst ℂ E E, .snd ℂ E E, .fst ℂ E E + .snd ℂ E E]
   have hT : ∀ z, ![z.1, z.2, z.1 + z.2] = T z := fun z => funext fun j => by fin_cases j <;> rfl
@@ -248,7 +248,7 @@ theorem prodGt_23 (h : SiegelAlgebraMapCondition e Λ f) :
     obtain ⟨b, hb, hb'⟩ := hC' z.2
     exact ⟨(a, b), ⟨ha, hb⟩, ha', hb'⟩
 
-theorem existsNumberFieldDepCondition (h : SiegelAlgebraMapCondition e Λ f) :
+theorem existsNumberFieldDepCondition (h : IsProjectiveEmbeddingWithAlgTorsion e Λ f) :
     ∃ (K : intermediateFieldAlgebraicClosure_2) (_ : NumberField K) (A : IrredInlCondition K) (c u : _),
       AlgebraicClosureAddSubgroupAlgebra e A c Λ f u := by
   obtain ⟨s, hs⟩ := ringAutIdentity (prodGt_23 h)
@@ -272,12 +272,12 @@ theorem existsNumberFieldDepCondition (h : SiegelAlgebraMapCondition e Λ f) :
 theorem keyFiniteEmpty : NumberFieldDimCondition_12 := by
   intro g
   obtain ⟨τ, hτ, -, -, key⟩ := numberFieldEqDiagonal Set.finite_empty
-  have h := siegelGtMul (ν := Fin g) hτ
+  have h := siegel_diagonal_of_im_pos (ν := Fin g) hτ
   have := AlgebraicClosure.isAlgebraic ℚ
   let e : algebraicClosureInProof →+* ℂ := (IsAlgClosed.lift : algebraicClosureInProof →ₐ[ℚ] ℂ)
   obtain ⟨Λ, hΛ, k⟩ := addSubgroupIff_6 h
   obtain ⟨P, hP⟩ := h.existsToFunMapAdd
-  have tor : SiegelAlgebraMapCondition e Λ (expInProof_24 4 _) :=
+  have tor : IsProjectiveEmbeddingWithAlgTorsion e Λ (expInProof_24 4 _) :=
     ⟨k.diff, k.ne, k.inj, k.imm, k.existsValuationSubringAlgebraMap, fun z n n₀ m => by
     obtain ⟨a, rfl⟩ := P.surjective z
     rw [← map_nsmul, hP, hΛ, addSubgroupIff_9] at m

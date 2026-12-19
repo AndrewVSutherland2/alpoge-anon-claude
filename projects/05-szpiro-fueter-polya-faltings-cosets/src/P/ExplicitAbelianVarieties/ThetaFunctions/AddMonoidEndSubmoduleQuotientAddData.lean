@@ -209,7 +209,7 @@ theorem existsSpec_2 {F k G J : Type} [Field F] [Field k] [IsAlgClosed k]
   have : IsIntegral X.left := GeometricallyIntegral.isIntegral_of_subsingleton X.hom
   obtain ⟨_, _⟩ := isIntegralLocallyOfFiniteType_2 X X
   obtain ⟨_, _⟩ := isIntegralLocallyOfFiniteType_2 (X ⊗ X) X
-  have aevalEqZero : ∀ (T : Over (Spec (.of F))) [LocallyOfFiniteType T.hom],
+  have argumentInProof_447 : ∀ (T : Over (Spec (.of F))) [LocallyOfFiniteType T.hom],
       IsClosedIsOpenCondition_2 ((·.left) '' (Set.univ : Set (overSpec_4 i ⟶ T))) := fun T _ => by
     rw [Set.image_univ]
     exact rangeGt_2 _ T
@@ -219,7 +219,7 @@ theorem existsSpec_2 {F k G J : Type} [Field F] [Field k] [IsAlgClosed k]
     · exact mvPolynomialInProof_9 g a.1
     · exact mvPolynomialInProof_9 g a.2, by
     simpa only [← map_sub] using (mvPolynomialInProof_9 g (a.1 - a.2)).imp fun _ h => h.2⟩
-  obtain ⟨s, hs⟩ := existsSpecDefault c (aevalEqZero (X ⊗ X))
+  obtain ⟨s, hs⟩ := existsSpecDefault c (argumentInProof_447 (X ⊗ X))
     (fun P => θ.symm (θ (P.1 ≫ fst X X) - θ (P.1 ≫ snd X X))) fun P =>
       (topLeOverSpec h₁ ![fst X X, snd X X] ackMembershipLeCard P.1).imp fun _ a => a.imp fun _ b =>
         ⟨b.1, fun Q => b.2 Q.1⟩
@@ -244,8 +244,8 @@ theorem existsSpec_2 {F k G J : Type} [Field F] [Field k] [IsAlgClosed k]
       Equiv.apply_symm_apply]
   obtain ⟨grp, hg⟩ := liftEqAdd_2 θ s z (fun P Q => by
       rw [hs ⟨lift P Q, trivial⟩, Equiv.apply_symm_apply, lift_fst, lift_snd]) hz
-    (fun f g e => fEqG_6 (aevalEqZero X) fun P _ => e P) fun f g e =>
-      fEqG_6 (aevalEqZero _) fun P _ => e P
+    (fun f g e => fEqG_6 (argumentInProof_447 X) fun P _ => e P) fun f g e =>
+      fEqG_6 (argumentInProof_447 _) fun P _ => e P
   exact ⟨⟨X, grp, inferInstance, inferInstance⟩, c, ⟨Additive.toMul.trans θ, hg⟩, h₁⟩
 
 open MvPolynomial in

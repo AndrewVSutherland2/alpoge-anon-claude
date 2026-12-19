@@ -18,17 +18,17 @@ theorem zInProof {Γ' : Type} {A : MixedSampleSpace → Γ} {B : MixedSampleSpac
 
 theorem submoduleMatrixMonoEq {K : Type} [Field K] {W : GaussianGeometry K} [W.IsDense] {A : MixedSampleSpace → Γ}
     {B : MixedSampleSpace → Δ} {Z : MixedSampleSpace → Θ} (hA : Indep A (pairVariables B Z)) (hB : Indep B Z) {a b y d : W.M.F}
-    (sumLeMul : IsPolarToInvariants a) (fa : IsFixedByStabilizer A a) (nb : IsPolarToInvariants b) (fb : IsFixedByStabilizer B b) (xEqZero : IsFixedByStabilizer Z y) (fd : IsFixedByStabilizer Z d) :
+    (sumLeMul : IsPolarToInvariants a) (fa : IsFixedByStabilizer A a) (nb : IsPolarToInvariants b) (fb : IsFixedByStabilizer B b) (argumentInProof_444 : IsFixedByStabilizer Z y) (fd : IsFixedByStabilizer Z d) :
     (a ⊞₂ b) ⊞₂ (y ⊞₂ d) = (a ⊞₂ y) ⊞₂ (b ⊞₂ d) := by
   have hAB : Indep A B := hA.mono submoduleInjectiveSubmodule fun _ _ e => (Prod.mk.inj e).1
   exact (distIdentity_2 (hA.elimInProof hB).1 sumLeMul nb ((polynomialIffMatrixCondition hAB sumLeMul fa fb).2 nb)
-    (fa.mono fun _ _ e => (Prod.mk.inj e).1) (fb.mono fun _ _ e => (Prod.mk.inj e).2) xEqZero
+    (fa.mono fun _ _ e => (Prod.mk.inj e).1) (fb.mono fun _ _ e => (Prod.mk.inj e).2) argumentInProof_444
     fd).2.2.symm
 
 variable {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p} [W.IsDense] {n : ℕ} {lam η : ℝ}
-  {T : TowerConstantsImpl W n lam η} {j : ℕ} {E₁ E₂ : MixedSampleSpace → ZMod (p ^ n)}
+  {T : DigitLevelRules W n lam η} {j : ℕ} {E₁ E₂ : MixedSampleSpace → ZMod (p ^ n)}
 
-abbrev polynomialInProof_2 (T : TowerConstantsImpl W n lam η) (j : ℕ) (E₁ E₂ : MixedSampleSpace → ZMod (p ^ n)) (s : ℤ) : W.M.F :=
+abbrev polynomialInProof_2 (T : DigitLevelRules W n lam η) (j : ℕ) (E₁ E₂ : MixedSampleSpace → ZMod (p ^ n)) (s : ℤ) : W.M.F :=
   T.q j (isHomogeneousMemAlgebraMap E₁ E₂ s) ⊞₂ hiN η lam • T.G j E₂
 
 omit [Fact p.Prime] in
@@ -79,7 +79,7 @@ theorem distLeAdd_30 (hj : j < n) (h : submoduleInProof_7 T j δ yo) (hX : IsUni
   have fVImpl := (h.eqv.aevalEqU hV).mono (injGt f)
   have hSubmoduleMatrixIdentity_28 := submoduleMatrix_7 ((hG.eqv.aevalEqU hE).mono hSubmoduleZModIdentity_14) c
   have hIndepEqMono_12 : Indep L V := iL.mono submoduleInjectiveSubmodule fun _ _ e => injGt f _ _ (Prod.mk.inj e).2
-  have isOpenMemTarget : dist (T.q j (moveVar g L)) (T.q j L') ≤ κ := by
+  have argumentInProof_479 : dist (T.q j (moveVar g L)) (T.q j L') ≤ κ := by
     obtain ⟨hL', -⟩ := hIndepEqMono_12.mvPolynomialDvdAeval hL fun v => Equiv.addRight (finrankBound p n v)
     refine mod _ _ (hL.locInProof g) hL' (le_of_eq_of_le (congrArg eventProbability (funext fun ω => propext ?_)) wrap)
     rw [show moveVar g L = isHomogeneousMemAlgebraMap (moveVar g E₁) (moveVar g E₂) s from rfl, g₁, g₂]
@@ -134,7 +134,7 @@ theorem finrankBoundLoc (hj : j < n) (h : submoduleInProof_7 T j δ yo) (hX : Is
     (hs : LowOrbitRangeActionData L ν ϑ R τ D (pairVariables X Z) (fun i => yo (mvPolynomialPolynomial_2 X fun ω => f i (Z ω)) ⊞₂ y) u)
     (hy : dist y (hiN η lam • T.G j fun ω => ε (Z ω)) ≤ τ) {a : ℝ≥0} (ha : (a : ℝ) ≤ R)
     (clip : ∀ E₁ E₂ s, IsUniformLocal (pairVariables E₁ E₂) → dist (polynomialInProof_2 T j E₁ E₂ s) ((polynomialInProof_2 T j E₁ E₂ s).truncate a) ≤ τ)
-    (aevalEqAlgebraMap : ∀ E₁ E₂, IsUniformLocal (pairVariables E₁ E₂) → ∃ χ : L2Filtration L.S, StepCondition χ R ∧ L.stepSub_2 χ ≠ ∞ ∧
+    (argumentInProof_446 : ∀ E₁ E₂, IsUniformLocal (pairVariables E₁ E₂) → ∃ χ : L2Filtration L.S, StepCondition χ R ∧ L.stepSub_2 χ ≠ ∞ ∧
       ϑ * (L.stepSub_2 χ).toReal ≤ 1 ∧
       ∀ s : ℤ, dist (L.evalIdentity_14 (s : AlgebraicClosure (ZMod p)) χ) (polynomialInProof_2 T j E₁ E₂ s) ≤ 3)
     (wrap : ∀ i, eventProbability (fun ω => finrankBound p n (X ω) + c i * ε (Z ω) ≠
@@ -155,14 +155,14 @@ theorem finrankBoundLoc (hj : j < n) (h : submoduleInProof_7 T j δ yo) (hX : Is
   have g₁ : moveVar g F₁ = fun ω => F₁ ω + finrankBound p n (X ω) :=
     funext fun ω => congrArg Prod.fst (congrFun equivFinInProof ω)
   have g₂ : moveVar g F₂ = fun ω => F₂ ω + ε (Z ω) := funext fun ω => congrArg Prod.snd (congrFun equivFinInProof ω)
-  obtain ⟨χ, hχ, fin, dg, isOpenMemTarget⟩ := aevalEqAlgebraMap F₁ F₂ hF'
+  obtain ⟨χ, hχ, fin, dg, argumentInProof_479⟩ := argumentInProof_446 F₁ F₂ hF'
   set G := hiN η lam • T.G j fun ω => ε (Z ω)
   have move := hs F (fun i => polynomialInProof_2 T j F₁ F₂ (c i)) (fun i => (polynomialInProof_2 T j F₁ F₂ (c i)).truncate a)
     (polynomialInProof_2 T j F₁ F₂ 0) χ g (δ + κ + 4 * τ) hF fractionRingMvPolynomial_13
     (fun i => ⟨(matrixConditionPolynomial hj hF' _).1, (matrixConditionPolynomial hj hF' _).2, (stepCondition_2 a _).mono ha,
       by rw [dist_comm]; exact clip F₁ F₂ (c i) hF'⟩)
-    (matrixConditionPolynomial hj hF' 0).1 (matrixConditionPolynomial hj hF' 0).2 hχ fin dg (fun i => by rw [hν]; exact isOpenMemTarget (c i))
-    (by have := isOpenMemTarget 0; rwa [Int.cast_zero] at this) fun i => by
+    (matrixConditionPolynomial hj hF' 0).1 (matrixConditionPolynomial hj hF' 0).2 hχ fin dg (fun i => by rw [hν]; exact argumentInProof_479 (c i))
+    (by have := argumentInProof_479 0; rwa [Int.cast_zero] at this) fun i => by
       beta_reduce
       set V := yo (mvPolynomialPolynomial_2 X fun ω => f i (Z ω))
       set x := polynomialInProof_2 T j F₁ F₂ (c i)

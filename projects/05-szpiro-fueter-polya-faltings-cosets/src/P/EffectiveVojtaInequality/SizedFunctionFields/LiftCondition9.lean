@@ -21,7 +21,7 @@ private lemma boundedDegreeMvPolynomial_2 {σ : Type} (g : ℕ) : Bounded g (1 :
   rw [support_one]
   simpa using Nat.one_le_two_pow
 
-private lemma mulLePow_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b ≤ G b :=
+private lemma mulLePow_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b :=
   ((Nat.le_add_right b 2).trans (Nat.le_self_pow (by omega) _)).trans (hG.2 b)
 
 private lemma powBoundLe_2 {G G' : ℕ → ℕ} (hL : Lift G G') (b : ℕ) : G (G b) ≤ G' b :=

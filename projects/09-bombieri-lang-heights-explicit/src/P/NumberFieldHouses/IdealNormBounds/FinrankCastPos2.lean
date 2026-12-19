@@ -155,20 +155,20 @@ theorem finrankCastPos_7 : NumberFieldAbcStatementCondition_3 := by
     fun v hvImpl => valuationLtOne_193 hAddNeZero_4 v hvImpl
   have hUnionIdentity_2 := (hfX.union hAlgebraMapEqAeval_2).subset hsub
   have hT := heightOneSpectrumLeLogHeight_2 hu0
-  have mapDomainEqDegree : ((totalWeight F : ℕ) : ℝ) = finrank ℚ F := by exact_mod_cast totalWeight_eq_finrank F
+  have argumentInProof_483 : ((totalWeight F : ℕ) : ℝ) = finrank ℚ F := by exact_mod_cast totalWeight_eq_finrank F
   have hh1Impl : logHeight₁ (1 + X) ≤ finrank ℚ F * Real.log 2 + logHeight₁ X := by
     have := logHeight₁_add_le (1 : F) X
-    rw [logHeight₁_one, mapDomainEqDegree] at this
+    rw [logHeight₁_one, argumentInProof_483] at this
     linarith
   have hh2Impl : logHeight₁ (2 : F) ≤ finrank ℚ F * Real.log 2 := by
     have e : (2 : F) = 1 + 1 := by norm_num
     have := logHeight₁_add_le (1 : F) 1
-    rw [logHeight₁_one, mapDomainEqDegree] at this
+    rw [logHeight₁_one, argumentInProof_483] at this
     rw [e]
     linarith
   have hAevalNeRightNeZeroOfMul_2 := logHeight₁_mul_le (2 : F) (1 + X)
-  have differentiableOnEqExp : Real.log 2 < 1 := by have := Real.log_two_lt_d9; linarith
-  have hdl : (finrank ℚ F : ℝ) * Real.log 2 ≤ finrank ℚ F := mul_le_of_le_one_right hd.le differentiableOnEqExp.le
+  have argumentInProof_397 : Real.log 2 < 1 := by have := Real.log_two_lt_d9; linarith
+  have hdl : (finrank ℚ F : ℝ) * Real.log 2 ≤ finrank ℚ F := mul_le_of_le_one_right hd.le argumentInProof_397.le
   have hg : ∀ v : HeightOneSpectrum (𝓞 F), 0 ≤ Real.log (Ideal.absNorm v.asIdeal : ℝ) :=
     fun v => Real.log_natCast_nonneg _
   have key : ∑ᶠ v ∈ {v : HeightOneSpectrum (𝓞 F) | v.valuation F (maxLeRange X) ≠ 1 ∨ v.valuation F (maxLeRange X - 1) ≠ 1},

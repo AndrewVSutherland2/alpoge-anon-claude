@@ -30,10 +30,10 @@ theorem valuationIdentityDistinct_12 [Algebra E L] [IsScalarTower k E L] : ∃ T
     ((σ : M →ₐ[E] M).comp (IsScalarTower.toAlgHom E L M)).restrictScalars k
   have p2 : ∀ σ, (ψ σ).comp (IsScalarTower.toAlgHom k E L) = IsScalarTower.toAlgHom k E M := fun σ =>
     AlgHom.ext ((σ : M →ₐ[E] M).comp (IsScalarTower.toAlgHom E L M)).commutes
-  refine ⟨Algebra.trace E M ∘ₗ (IsScalarTower.toAlgHom E L M).toLinearMap, fun v w finsuppStrictBound h0 h => ?_⟩
+  refine ⟨Algebra.trace E M ∘ₗ (IsScalarTower.toAlgHom E L M).toLinearMap, fun v w argumentInProof_399 h0 h => ?_⟩
   obtain ⟨c, hc⟩ := v.bNeMvPolynomial ((valuationIdentityIff_5 v le_rfl).2 h0.ge)
   have c0 : c ≠ 0 := fun e => by
-    rw [e, map_zero, sub_zero, v.valuationIff_3 finsuppStrictBound] at hc
+    rw [e, map_zero, sub_zero, v.valuationIff_3 argumentInProof_399] at hc
     omega
   obtain ⟨W, rfl⟩ := surjectiveFinrankBound (ψ 1) v
   have h1 := PlaceImpl.WithTopCondition.mprInProof (v := W) (s := Finset.univ) (n := 1) (u := fun σ => ψ σ (w - algebraMap k L
@@ -165,11 +165,11 @@ theorem completionIdentity (h : Lst O x) {l : ℕ} (hl : ∀ a, a ≠ 0 → Coef
     obtain ⟨r, rfl⟩ := Int.eq_ofNat_of_zero_le (nonneg_of_mul_nonneg_right (hq ▸ sub_nonneg.2 le) (Nat.cast_pos.2 m0))
     exact ⟨r, by rw [O.orderIdentity_2 (pow_ne_zero _ x0) (w1Impl j).1, O.orderIdentity_3, hm]; linarith⟩
   have t1 : ∀ w, w ≠ 0 → ((O.valuationIdentity w : ℤ) : ZMod m) = 0 → T w ≠ 0 ∧ O.valuationIdentity (algebraMap F Φ (T w)) = O.valuationIdentity w := by
-    intro w finsuppStrictBound e
+    intro w argumentInProof_399 e
     obtain ⟨r, hr⟩ := (ZMod.intCast_zmod_eq_zero_iff_dvd _ m).1 e
     have z0 := zpow_ne_zero r x0
-    obtain ⟨a1, a2⟩ := hT O (g ^ r • w) (by rw [Algebra.smul_def, map_zpow₀, hg]; exact mul_ne_zero z0 finsuppStrictBound)
-      (by rw [Algebra.smul_def, map_zpow₀, hg, O.orderIdentity_2 z0 finsuppStrictBound, O.valuationIdentityIdentity, hm, hr]; ring) fun v hvImpl e => by
+    obtain ⟨a1, a2⟩ := hT O (g ^ r • w) (by rw [Algebra.smul_def, map_zpow₀, hg]; exact mul_ne_zero z0 argumentInProof_399)
+      (by rw [Algebra.smul_def, map_zpow₀, hg, O.orderIdentity_2 z0 argumentInProof_399, O.valuationIdentityIdentity, hm, hr]; ring) fun v hvImpl e => by
         have a := (finrankBoundIff_4 (IsScalarTower.toAlgHom k F Φ) v g).1 (hg.symm ▸ h.reg v hvImpl :  v.WithTopCondition (algebraMap F Φ g) 0)
         rw [e, ← finrankBoundIff_4, valuationIdentityIff_5 _ le_rfl] at a
         exact absurd (hg ▸ a : 0 ≤ O.valuationIdentity x) h.neg.not_ge

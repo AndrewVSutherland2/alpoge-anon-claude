@@ -19,22 +19,22 @@ theorem sizeBound : CharZeroTrdegCondition_2 := by
     rw [← Module.finrank_mul_finrank ℚ K' K]; push_cast; ring
   have hd' : (0 : ℝ) < finrank ℚ K' := by exact_mod_cast Module.finrank_pos
   have hd : (0 : ℝ) < finrank K' K := by exact_mod_cast Module.finrank_pos
-  have differentiableOnEqExp : ∀ {L : Type} [Field L] [NumberField L] (p : HeightOneSpectrum (𝓞 L)), 0 ≤ normFinrank p :=
+  have argumentInProof_397 : ∀ {L : Type} [Field L] [NumberField L] (p : HeightOneSpectrum (𝓞 L)), 0 ≤ normFinrank p :=
     fun p => Real.log_natCast_nonneg _
   refine ⟨fun x => ?_, S.image u, ?_, fun x => ?_, fun x hx hS p hp => ?_⟩
-  · simp only [affineHeightImpl, hφ, CharZeroTrdegCondition_2.InstFintypeElemIdealPrimesOverTheory.heightEqFinrank_3, hdegImpl]
+  · simp only [absoluteLogHeight, hφ, CharZeroTrdegCondition_2.InstFintypeElemIdealPrimesOverTheory.heightEqFinrank_3, hdegImpl]
     field_simp
   · have h1 : ∑ p ∈ S.image u, normFinrank p ≤ ∑ q ∈ S, normFinrank q := by
-      refine (Finset.sum_image_le_of_nonneg fun p _ => differentiableOnEqExp p).trans (Finset.sum_le_sum fun q _ => ?_)
+      refine (Finset.sum_image_le_of_nonneg fun p _ => argumentInProof_397 p).trans (Finset.sum_le_sum fun q _ => ?_)
       rw [hnorm q]
       have : (1 : ℝ) ≤ f q := by exact_mod_cast hf q
-      nlinarith [differentiableOnEqExp (u q)]
-    have h0 : 0 ≤ ∑ p ∈ S.image u, normFinrank p := Finset.sum_nonneg fun p _ => differentiableOnEqExp p
+      nlinarith [argumentInProof_397 (u q)]
+    have h0 : 0 ≤ ∑ p ∈ S.image u, normFinrank p := Finset.sum_nonneg fun p _ => argumentInProof_397 p
     rw [div_le_iff₀ hd']
     have : (1 : ℝ) ≤ finrank ℚ K' := by exact_mod_cast Module.finrank_pos
     nlinarith
   · set g : HeightOneSpectrum (𝓞 K') → ℝ := fun p => (max 0 (valuationIdentity p x) : ℝ) * normFinrank p with hg
-    have hg0 : ∀ p, 0 ≤ g p := fun p => mul_nonneg (le_max_left _ _) (differentiableOnEqExp p)
+    have hg0 : ∀ p, 0 ≤ g p := fun p => mul_nonneg (le_max_left _ _) (argumentInProof_397 p)
     have htermImpl : ∀ q ∈ S, (max 0 (valuationIdentity q (φ x)) : ℝ) * normFinrank q = (e q * f q : ℕ) * g (u q) := by
       intro q _
       rw [hφ, hordImpl, hnorm]

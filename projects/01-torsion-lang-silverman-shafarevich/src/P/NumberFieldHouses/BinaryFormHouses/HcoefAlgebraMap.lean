@@ -53,16 +53,16 @@ theorem hcoefAlgebraMap : NumberFieldPolynomialCondition_4 := by
   intro F _ _ q f B' hq hdegImpl hsep hB hcoefImpl
   set φ := algebraMap (𝓞 F) F
   have hφ : Function.Injective φ := RingOfIntegers.coe_injective
-  set submoduleZMod_2 := f.map φ with hFMemIntermediateField
-  have hNatDegreeIdentity_3 : submoduleZMod_2.natDegree = q := by rw [hFMemIntermediateField, natDegree_map_eq_of_injective hφ, hdegImpl]
-  have hDerivativeEqNatDegreeDerivative : (derivative submoduleZMod_2).natDegree = q - 1 := by rw [natDegree_derivative, hNatDegreeIdentity_3]
+  set argumentInProof_439 := f.map φ with hFMemIntermediateField
+  have hNatDegreeIdentity_3 : argumentInProof_439.natDegree = q := by rw [hFMemIntermediateField, natDegree_map_eq_of_injective hφ, hdegImpl]
+  have hDerivativeEqNatDegreeDerivative : (derivative argumentInProof_439).natDegree = q - 1 := by rw [natDegree_derivative, hNatDegreeIdentity_3]
   obtain ⟨u, w, -, -, hidImpl⟩ := exists_mul_add_mul_eq_C_resultant (m := q) (n := q - 1) f (derivative f)
     hdegImpl.le ((natDegree_derivative_le f).trans (by rw [hdegImpl])) (Or.inl (by omega))
-  have hmapImpl : φ (resultant f (derivative f) q (q - 1)) = resultant submoduleZMod_2 (derivative submoduleZMod_2) q (q - 1) := by
+  have hmapImpl : φ (resultant f (derivative f) q (q - 1)) = resultant argumentInProof_439 (derivative argumentInProof_439) q (q - 1) := by
     rw [hFMemIntermediateField, derivative_map, resultant_map_map]
   refine ⟨resultant f (derivative f) q (q - 1), u, w, ?_, ?_, ?_⟩
   · intro h0
-    have hNeInProof := resultant_ne_zero submoduleZMod_2 (derivative submoduleZMod_2) hsep
+    have hNeInProof := resultant_ne_zero argumentInProof_439 (derivative argumentInProof_439) hsep
     rw [hNatDegreeIdentity_3, hDerivativeEqNatDegreeDerivative, ← hmapImpl, h0, map_zero] at hNeInProof
     exact hNeInProof rfl
   · rw [← hidImpl]; ring
@@ -75,19 +75,19 @@ theorem hcoefAlgebraMap : NumberFieldPolynomialCondition_4 := by
     set x : ℝ := q * Real.exp B' with hx
     have hMulLeM : (1 : ℝ) ≤ q := by exact_mod_cast hq
     have hx1 : 1 ≤ x := one_le_mul_of_one_le_of_one_le hMulLeM (Real.one_le_exp hB)
-    have hcf : ∀ k, house (submoduleZMod_2.coeff k) ≤ x := by
+    have hcf : ∀ k, house (argumentInProof_439.coeff k) ≤ x := by
       intro k
       rw [hFMemIntermediateField, coeff_map]
       calc house (φ (f.coeff k)) ≤ 1 * Real.exp B' := by rw [one_mul]; exact hc k
         _ ≤ x := mul_le_mul_of_nonneg_right hMulLeM (Real.exp_pos _).le
-    have hcd : ∀ k, house ((derivative submoduleZMod_2).coeff k) ≤ x := by
+    have hcd : ∀ k, house ((derivative argumentInProof_439).coeff k) ≤ x := by
       intro k
       rw [coeff_derivative]
       by_cases hk : k + 1 ≤ q
       · have hcast : ((k : F) + 1) = ((k + 1 : ℕ) : F) := by push_cast; ring
         rw [hcast, mul_comm, house_nat_mul]
         have hk' : ((k + 1 : ℕ) : ℝ) ≤ q := by exact_mod_cast hk
-        calc ((k + 1 : ℕ) : ℝ) * house (submoduleZMod_2.coeff (k + 1)) ≤ q * Real.exp B' :=
+        calc ((k + 1 : ℕ) : ℝ) * house (argumentInProof_439.coeff (k + 1)) ≤ q * Real.exp B' :=
               mul_le_mul hk' (by rw [hFMemIntermediateField, coeff_map]; exact hc (k + 1)) (house_nonneg _) (by positivity)
           _ = x := rfl
       · rw [coeff_eq_zero_of_natDegree_lt (by omega), zero_mul]
@@ -97,7 +97,7 @@ theorem hcoefAlgebraMap : NumberFieldPolynomialCondition_4 := by
         ((q + (q - 1)).factorial : ℝ) * x ^ (q + (q - 1)) := by
       rw [hmapImpl]
       refine houseLeB _ (by positivity) fun σ => ?_
-      have hdetImpl := Matrix.det_le (abv := absoluteValueInProof_5 σ) (A := sylvester submoduleZMod_2 (derivative submoduleZMod_2) q (q - 1)) (x := x)
+      have hdetImpl := Matrix.det_le (abv := absoluteValueInProof_5 σ) (A := sylvester argumentInProof_439 (derivative argumentInProof_439) q (q - 1)) (x := x)
         (abvLeX _ _ _ _ _ (by positivity)
           (fun k => (norm_embedding_le_house _ σ).trans (hcf k))
           (fun k => (norm_embedding_le_house _ σ).trans (hcd k)))

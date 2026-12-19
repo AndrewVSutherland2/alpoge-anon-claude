@@ -136,8 +136,8 @@ theorem onePointReplace (lim : SubringCharZeroCondition_2) (onePoint_9 : MvPolyn
     rw [map_inv, e, Matrix.mul_assoc, ← g2, ← Matrix.mul_assoc, ← Matrix.mul_assoc, ← Units.val_mul, ← Units.val_mul]
     congr 2
     group
-  intro Γ _ ρ residueEqZero h
-  choose ϱ li _ using fun l : PrImpl => lim D Γ ρ l (τ.v l) residueEqZero
+  intro Γ _ ρ argumentInProof_503 h
+  choose ϱ li _ using fun l : PrImpl => lim D Γ ρ l (τ.v l) argumentInProof_503
   have kroneckerMapEqTrace : ∀ (l : PrImpl) j, j ≤ (C + 3 * C') * q₁.factorization l → let H := (mvPolynomialInProof_23 D.L (subIffIdeal l) (l.1 ^ j)⁻¹).comap (ϱ l)
       H.index ≠ 0 ∧ H.index ≤ l.1 ^ ((C + 3 * C') * c₁ ^ 2 * q₁.factorization l) := fun l j hj => by
     obtain ⟨t, t1, t2⟩ := logLeFinrank _ D.L l 0 j
@@ -164,7 +164,7 @@ theorem onePointReplace (lim : SubringCharZeroCondition_2) (onePoint_9 : MvPolyn
     rw [prod_coe_sort κ.g.T fun l => (H l).index]
     refine (prod_le_prod' fun l _ => h2 l).trans ?_
     rw [prod_mul_distrib, prod_ite_mem, prod_const, pow_add]
-    refine Nat.mul_le_mul ((derivIdealSheafIterate_pow_le (addBound_15 le_rfl C₃) _).trans ?_) ((Nat.le_of_dvd (pow_pos κ.b.toAffinePoint.2.1 _) (prodMemAsIdeal _ _ fun l _ => by
+    refine Nat.mul_le_mul ((pow_le_pow_mul_of_le (addBound_15 le_rfl C₃) _).trans ?_) ((Nat.le_of_dvd (pow_pos κ.b.toAffinePoint.2.1 _) (prodMemAsIdeal _ _ fun l _ => by
       rw [pow_mul']; exact pow_dvd_pow_of_dvd (Nat.ordProj_dvd _ _) _)).trans (Nat.pow_le_pow_left
         (Nat.le_mul_of_pos_right _ ((pow_pos two_pos _).trans_le (natDegreeBound _ inlInr_2).2)) _))
     rw [pow_mul']

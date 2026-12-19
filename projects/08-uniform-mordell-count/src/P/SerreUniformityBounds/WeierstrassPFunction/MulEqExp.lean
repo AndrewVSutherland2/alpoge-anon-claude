@@ -228,11 +228,11 @@ private lemma mulIdentity_900 (p : ℕ) [hp : Fact p.Prime] (e : ℤ) (τ₀ θ 
     have := (ZMod.intCast_zmod_eq_zero_iff_dvd _ p).mpr hab
     push_cast at this
     exact this
-  have hAlgebraMapNeZero : (l : ZMod p) ≠ 0 := by
+  have argumentInProof_405 : (l : ZMod p) ≠ 0 := by
     intro h
     rw [h] at hNormStrictBound
     simp at hNormStrictBound
-  obtain ⟨hx, hβ⟩ := powDistinct_31 L p e τ₀ θ hω hτ hθ l hAlgebraMapNeZero ha₀ weierstrassPInProof_12
+  obtain ⟨hx, hβ⟩ := powDistinct_31 L p e τ₀ θ hω hτ hθ l argumentInProof_405 ha₀ weierstrassPInProof_12
   have hidx : corollariesInProof_146 a₀ = (a₀ 1 / a₀ 0).val := by simp [corollariesInProof_146, hx]
   have hlt : corollariesInProof_146 a₀ < p := hidx ▸ ZMod.val_lt _
   have hHasStrictDerivAtSmulIdentity : corollariesInProof_18 (corollariesInProof_138 p (corollariesInProof_146 a₀)) (corollariesInProof_149 p (corollariesInProof_146 a₀)) 0

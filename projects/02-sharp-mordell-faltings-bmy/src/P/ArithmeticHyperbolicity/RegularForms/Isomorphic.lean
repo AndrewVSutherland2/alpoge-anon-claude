@@ -29,7 +29,7 @@ theorem bijectiveStalkMap (A : (Fin N → ℂ) →L[ℂ] (Fin r → ℂ)) (B : (
   exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hr
     (f := ((A.prod B : (Fin N → ℂ) →L[ℂ] _) : (Fin N → ℂ) →ₗ[ℂ] _))).mpr hs
 
-theorem isomorphicImpl_2 (A : (Fin N → ℂ) →L[ℂ] (Fin r → ℂ)) (B : (Fin N → ℂ) →L[ℂ] (Fin n → ℂ))
+theorem exists_continuousLinearEquiv_eq_prod (A : (Fin N → ℂ) →L[ℂ] (Fin r → ℂ)) (B : (Fin N → ℂ) →L[ℂ] (Fin n → ℂ))
     (hrn : r + n = N) (hA : Function.Surjective A)
     (hvImpl : ∀ i, ∃ v, A v = 0 ∧ B v = Pi.single i 1) :
     ∃ E : (Fin N → ℂ) ≃L[ℂ] ((Fin r → ℂ) × (Fin n → ℂ)),
@@ -56,7 +56,7 @@ theorem hsurjContDiffOn : IsOpenContDiffOnCondition_3 := by
   obtain ⟨Φ', latticeInProof_18⟩ : ∃ Φ' : (Fin N → ℂ) ≃L[ℂ] ((Fin r → ℂ) × (Fin n → ℂ)),
       (Φ' : (Fin N → ℂ) →L[ℂ] _) = fderiv ℂ Φ y₀ := by
     rw [hFderivIdentity_5 y₀ hy₀]
-    exact hsurjContDiffOn.isomorphicImpl_2 _ _ hrn hsurj hvImpl
+    exact hsurjContDiffOn.exists_continuousLinearEquiv_eq_prod _ _ hrn hsurj hvImpl
   have mvPowerSeriesConstantCoeff_4 : HasFDerivAt Φ (Φ' : (Fin N → ℂ) →L[ℂ] _) y₀ := by
     rw [latticeInProof_18]
     exact ((hContDiffAtIdentity_13 y₀ hy₀).differentiableAt one_ne_zero).hasFDerivAt

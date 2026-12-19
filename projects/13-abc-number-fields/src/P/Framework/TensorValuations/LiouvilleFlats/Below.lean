@@ -12,7 +12,7 @@ open GridTensorNetworks
 
 namespace IntegralPushTheory
 
-variable {Q : Type} [Fintype Q] [DecidableEq Q] {m h k q j ϱ ρ : ℕ} {ε e b : ℝ} {L : Fin 3 → (weierstrassCurveSubmodule → Q) → ℚ}
+variable {Q : Type} [Fintype Q] [DecidableEq Q] {m h k q j ϱ ρ : ℕ} {ε e b : ℝ} {L : Fin 3 → (CellLeg → Q) → ℚ}
   {Y₁ Y₂ : TendstoFinsetSumCondition m → Type} [∀ v, Fintype (Y₁ v)] [∀ v, Fintype (Y₂ v)] {T₁ : (∀ v, Y₁ v) → ℚ} {T₂ : (∀ v, Y₂ v) → ℚ}
 
 noncomputable def hkjInProof (ε : ℝ) (m q ϱ : ℕ) : ℝ := 8 * m * (ϱ - 1) + 10 * ε * m * ϱ + 8 * √2 * ϱ * q
@@ -22,7 +22,7 @@ theorem valueNonneg_106 (hε : 0 ≤ ε) (hLamBound_3 : 1 ≤ ϱ) : 0 ≤ hkjInP
   unfold hkjInProof
   positivity
 
-def BelowInProof (ε : ℝ) (q : ℕ) (L : Fin 3 → (weierstrassCurveSubmodule → Q) → ℚ) (T₁ : (∀ v, Y₁ v) → ℚ) (T₂ : (∀ v, Y₂ v) → ℚ) : Prop :=
+def BelowInProof (ε : ℝ) (q : ℕ) (L : Fin 3 → (CellLeg → Q) → ℚ) (T₁ : (∀ v, Y₁ v) → ℚ) (T₂ : (∀ v, Y₂ v) → ℚ) : Prop :=
   ∀ h k : ℕ, 0 < h → ∀ (p : generatorsCondition (2 * m * h) k) (F : TensorValuation (TendstoFinsetSumCondition m)),
     F.val (labelledTensor (pushExistsTop q (elimEqMatrix L p.1.1)) id) ≤
       rangeIffComap p / (2 * m * h : ℕ) * F.val (labelledTensor T₁ id) + hgaugeInProof ε q p * F.val (labelledTensor T₂ id)

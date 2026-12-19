@@ -187,11 +187,11 @@ theorem hclosureHcong : PrimeSubmoduleSubfieldCondition := by
     · exact Finsupp.mem_support_iff.1 ha (hFInProof_2 _ hf)
   let w : Matrix Unit v.support (WittVectorSubfieldCarrier p) := fun _ l => v l
   have hw : OrthonormalCondition w := by
-    obtain ⟨analyticAtInProof, hAlgebraMapNeZero⟩ := hvImpl
+    obtain ⟨analyticAtInProof, argumentInProof_405⟩ := hvImpl
     rw [OrthonormalCondition, linearIndependent_unique_iff]
     intro h
-    have h0 := congrFun h ⟨analyticAtInProof, Finsupp.mem_support_iff.2 hAlgebraMapNeZero.ne_zero⟩
-    exact (hAlgebraMapNeZero.map WittVector.constantCoeff).ne_zero
+    have h0 := congrFun h ⟨analyticAtInProof, Finsupp.mem_support_iff.2 argumentInProof_405.ne_zero⟩
+    exact (argumentInProof_405.map WittVector.constantCoeff).ne_zero
         (by simpa [WittVector.constantCoeff_apply, w] using h0)
   obtain ⟨i, g, hg, mulLeAdd⟩ := hclosureImpl p v.support Unit w hw
   have hQ := (hIndepGt_3 p (m + 1) (Option v.support) (DifferentiableOnIccCondition ν C)
@@ -242,44 +242,44 @@ namespace PrimeNeZeroCondition_30
 variable {p m : ℕ} [Fact p.Prime]
 
 open Classical in
-def rootSharpMordellConjecture_3 {M : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} (L : VectorModPow p m → MatrixZModCondition M) (D : ℕ) : VectorModPow p m → List (VectorModPow p m × PrimeFieldClosure p) →
-    (mvPolynomialMatrix M)ˣ
+def torPathProd {M : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} (L : VectorModPow p m → OppositeFiltrationPair M) (D : ℕ) : VectorModPow p m → List (VectorModPow p m × PrimeFieldClosure p) →
+    (systemEndAlgebra M)ˣ
   | _, [] => 1
-  | v, l :: u => if h : l.2 = 0 then rootSharpMordellConjecture_3 L D v u else
-      ((L v).tor p D (Units.mk0 _ h))⁻¹ * (L (v + l.1)).tor p D (Units.mk0 _ h) * rootSharpMordellConjecture_3 L D
+  | v, l :: u => if h : l.2 = 0 then torPathProd L D v u else
+      ((L v).tor p D (Units.mk0 _ h))⁻¹ * (L (v + l.1)).tor p D (Units.mk0 _ h) * torPathProd L D
           (v + l.1) u
 
 variable {Ω : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} {κ : ℝ} (X : SubfieldActSubgroupZModModulesData m Ω κ)
 
 theorem indicatorIdentity_9 (D : ℕ) (v : VectorModPow p m) (u : List (VectorModPow p m × PrimeFieldClosure p)) : X.maxLeRange D v u =
-    rootSharpMordellConjecture_3 X.mvPolynomialInProof_3 D v u := by
+    torPathProd X.mvPolynomialInProof_3 D v u := by
   induction u generalizing v with
   | nil => rfl
-  | cons l u ih => simp only [SubfieldActSubgroupZModModulesData.maxLeRange, rootSharpMordellConjecture_3, ih]
+  | cons l u ih => simp only [SubfieldActSubgroupZModModulesData.maxLeRange, torPathProd, ih]
 
 theorem unitsIdentity_7 {M M' : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} {Φ : M.toSubmoduleSystem.Hom M'.toSubmoduleSystem} (hΦ : FiniteMassSubmoduleSystem.SubAppCondition Φ)
-    (L : VectorModPow p m → MatrixZModCondition M)
+    (L : VectorModPow p m → OppositeFiltrationPair M)
     (D : ℕ) (v : VectorModPow p m) (u : List (VectorModPow p m × PrimeFieldClosure p)) :
-    Units.map (appIdentitySub Φ).toMonoidHom (rootSharpMordellConjecture_3 L D v u) = rootSharpMordellConjecture_3 (fun w => MatrixZModCondition.map hΦ (L w)) D v u := by
+    Units.map (appIdentitySub Φ).toMonoidHom (torPathProd L D v u) = torPathProd (fun w => OppositeFiltrationPair.map hΦ (L w)) D v u := by
   induction u generalizing v with
   | nil => exact map_one _
   | cons l u ih =>
-    simp only [rootSharpMordellConjecture_3]
+    simp only [torPathProd]
     split_ifs
     · exact ih v
-    · rw [map_mul, map_mul, map_inv, MatrixZModCondition.unitsEqTor, MatrixZModCondition.unitsEqTor, ih]
+    · rw [map_mul, map_mul, map_inv, OppositeFiltrationPair.unitsEqTor, OppositeFiltrationPair.unitsEqTor, ih]
 
-theorem nilConsMem {M : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} (L L' : VectorModPow p m → MatrixZModCondition M) (g : stableGLModPow p m)
+theorem nilConsMem {M : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} (L L' : VectorModPow p m → OppositeFiltrationPair M) (g : stableGLModPow p m)
     (P : AddSubmonoid (VectorModPow p m))
     (hL : ∀ w ∈ P, L w = L' (g.1 w)) (D : ℕ) (u : List (VectorModPow p m × PrimeFieldClosure p)) (hu : ∀ l ∈ u, l.1 ∈ P) :
-    ∀ v ∈ P, rootSharpMordellConjecture_3 L D v u = rootSharpMordellConjecture_3 L' D (g.1 v) (u.map fun l => (g.1 l.1, l.2)) := by
+    ∀ v ∈ P, torPathProd L D v u = torPathProd L' D (g.1 v) (u.map fun l => (g.1 l.1, l.2)) := by
   induction u with
   | nil => intro v _; rfl
   | cons l u ih =>
     intro v hvImpl
     have ih := ih fun l hl => hu l (List.mem_cons_of_mem _ hl)
     have hl := add_mem hvImpl (hu l List.mem_cons_self)
-    simp only [List.map_cons, rootSharpMordellConjecture_3]
+    simp only [List.map_cons, torPathProd]
     split_ifs
     · exact ih v hvImpl
     · rw [hL v hvImpl, hL _ hl, ih _ hl, map_add]
@@ -304,8 +304,8 @@ theorem mvPolynomialIdentity_48 (D : ℕ) (u : List (VectorModPow p m × PrimeFi
 
 theorem isHomogeneousEqMvPolynomial {M : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} {Φ : Ω.toSubmoduleSystem.Hom M.toSubmoduleSystem} (hΦ : FiniteMassSubmoduleSystem.SubAppCondition Φ) (D : ℕ)
     (u : List (VectorModPow p m × PrimeFieldClosure p)) :
-    isHomogeneousInProof hΦ (X.finrankEqSubmodule D u) = subgroupSub (rootSharpMordellConjecture_3 (fun w => MatrixZModCondition.map hΦ (X.mvPolynomialInProof_3 w)) D 0 u) •
-        (MatrixZModCondition.map hΦ (X.mvPolynomialInProof_3 (supportLeUniv u))).up := by
+    isHomogeneousInProof hΦ (X.finrankEqSubmodule D u) = subgroupSub (torPathProd (fun w => OppositeFiltrationPair.map hΦ (X.mvPolynomialInProof_3 w)) D 0 u) •
+        (OppositeFiltrationPair.map hΦ (X.mvPolynomialInProof_3 (supportLeUniv u))).up := by
   rw [mvPolynomialIdentity_48, isHomogeneousEqSubgroupSub, indicatorIdentity_9, unitsIdentity_7]
   rfl
 
@@ -327,10 +327,10 @@ theorem wIdentity_18 {s : stableGLModPow p m} {i : ℕ} (hs : EquivSwapCondition
   simp only [Finsupp.sum, map_sum]
   refine Finset.sum_congr rfl fun l hl => ?_
   have hw := Finsupp.mem_support_iff.1 hl
-  have hAlgebraMapNeZero : l ≠ 0 := by rintro rfl; exact hw h0
+  have argumentInProof_405 : l ≠ 0 := by rintro rfl; exact hw h0
   have hli : l ≠ i := by rintro rfl; exact hw hi
   have e := hs l
-  rw [Equiv.swap_apply_of_ne_of_ne hAlgebraMapNeZero hli] at e
+  rw [Equiv.swap_apply_of_ne_of_ne argumentInProof_405 hli] at e
   rw [← Finsupp.smul_single_one, map_smul]
   exact congrArg _ e
 
@@ -353,7 +353,7 @@ theorem isHomogeneousEqAevalIdentity {M : FiniteMassSubmoduleSystem.{0} (PrimeFi
     (hz : ∀ N, ModulesCondition N → isHomogeneousInProof hφ (X.ζ N) = z N) {s : stableGLModPow p m} {i : ℕ} (hs : EquivSwapCondition s i) {w : VectorModPow p m}
     (h0 : w 0 = 0) (hi : w i = 0) :
     isHomogeneousInProof ((X.act.coneStep s).comp hφ) (X.mvPolynomialInProof_3 w).up = z (aevalIdentity_2 (basisVec i + w)) ∧
-      isHomogeneousInProof ((X.act.coneStep s).comp hφ) (X.mvPolynomialInProof_3 w).totalDegreeIffEval = z (hyp 1 i) := by
+      isHomogeneousInProof ((X.act.coneStep s).comp hφ) (X.mvPolynomialInProof_3 w).down = z (hyp 1 i) := by
   constructor
   · change isHomogeneousInProof _ (X.ζ (aevalIdentity_2 (basisVec 0 + w.erase 0))) = _
     rw [← actIdentity_4, X.zModSubfieldEq s (.inl (Submodule.fg_span_singleton _)), spanIdentity_21, Set.image_singleton,
@@ -370,7 +370,7 @@ theorem addIdentity_300 (ι : ℕ ↪ ℕ) (a b : VectorModPow p m) : isHomogene
   funext ω
   simp [isHomogeneousIdentity, ResidueGeometry.linearForm, Finsupp.sum_add_index', add_mul]
 
-def addSubmonoidSubmoduleSubfield (h : subgroupEquiv) (g : stableGLModPow p m) (ι : ℕ ↪ ℕ) (i : ℕ) : AddSubmonoid (VectorModPow p m) where
+def addSubmonoidSubmoduleSubfield (h : mixedRenamingGroup) (g : stableGLModPow p m) (ι : ℕ ↪ ℕ) (i : ℕ) : AddSubmonoid (VectorModPow p m) where
   carrier := {w | w 0 = 0 ∧ w i = 0 ∧ g.1 w 0 = 0 ∧ g.1 w i = 0 ∧ moveVar h (isHomogeneousIdentity ι w) = isHomogeneousIdentity ι (g.1 w)}
   add_mem' := by
     rintro a b ⟨a0, algebraicIndependentElim, swapApplyEqIff_4, swapApplyEqIff_3, ha⟩ ⟨b0Impl, bi, swapApplyEqIff_2, swapApplyEqIff_5, hb⟩
@@ -390,24 +390,24 @@ theorem lamAct : PrimeNeZeroCondition_30 := by
   intro hHZ lamInProof_118 p _ _ W _ D S U lam m hU hUI epInProof_3 ι Ω κ X φ hφ zetaInProof_5 h g s i E u hs hi0Impl hu heiImpl hfix
   let K := (X.act.coneStep s).comp hφ
   have hu' : ∀ l ∈ u, l.1 ∈ addSubmonoidSubmoduleSubfield h g ι i := hu
-  have hL : ∀ w ∈ addSubmonoidSubmoduleSubfield h g ι i, MatrixZModCondition.map (K.comp (W.rank_act h)) (X.mvPolynomialInProof_3 w) =
-      MatrixZModCondition.map K (X.mvPolynomialInProof_3 (g.1 w)) := by
+  have hL : ∀ w ∈ addSubmonoidSubmoduleSubfield h g ι i, OppositeFiltrationPair.map (K.comp (W.rank_act h)) (X.mvPolynomialInProof_3 w) =
+      OppositeFiltrationPair.map K (X.mvPolynomialInProof_3 (g.1 w)) := by
     rintro w ⟨h0, hi, hg0, hgi, hvImpl⟩
-    obtain ⟨up, totalDegreeIffEval⟩ := isHomogeneousEqAevalIdentity X hφ _ zetaInProof_5 hs h0 hi
+    obtain ⟨up, argumentInProof_518⟩ := isHomogeneousEqAevalIdentity X hφ _ zetaInProof_5 hs h0 hi
     obtain ⟨up', hAddEqCastLe⟩ := isHomogeneousEqAevalIdentity X hφ _ zetaInProof_5 hs hg0 hgi
-    refine MatrixZModCondition.ext ?_ ?_
+    refine OppositeFiltrationPair.ext ?_ ?_
     · change isHomogeneousInProof (K.comp (W.rank_act h)) (X.mvPolynomialInProof_3 w).up = isHomogeneousInProof K (X.mvPolynomialInProof_3 (g.1 w)).up
       rw [isHomogeneousIdentity_2 K (W.rank_act h), up, up']
       have e := lamInProof_118 p W D S U lam m hU hUI epInProof_3 ι h (basisVec i + w) (basisVec i + g.1 w) (m + 1)
         (isUnitOneDFunLike (l := i) (by simp [hi])) (isUnitOneDFunLike (l := i) (by simp [hgi])) le_rfl
         (by rw [addIdentity_300, addIdentity_300, ← hvImpl]; exact congrArg (· + moveVar h (isHomogeneousIdentity ι w)) heiImpl)
       rwa [addEqSpan, addEqSpan] at e
-    · change isHomogeneousInProof (K.comp (W.rank_act h)) (X.mvPolynomialInProof_3 w).totalDegreeIffEval = isHomogeneousInProof K (X.mvPolynomialInProof_3 (g.1 w)).totalDegreeIffEval
-      rw [isHomogeneousIdentity_2 K (W.rank_act h), totalDegreeIffEval, hAddEqCastLe]
+    · change isHomogeneousInProof (K.comp (W.rank_act h)) (X.mvPolynomialInProof_3 w).down = isHomogeneousInProof K (X.mvPolynomialInProof_3 (g.1 w)).down
+      rw [isHomogeneousIdentity_2 K (W.rank_act h), argumentInProof_518, hAddEqCastLe]
       exact hfix _ (hHZ p W D S U lam m ι i hU hUI epInProof_3).2
   rw [actIdentity_4, actIdentity_4, show h • isHomogeneousInProof K (X.finrankEqSubmodule E u) = isHomogeneousInProof (K.comp (W.rank_act h)) (X.finrankEqSubmodule E u) from
     L2Filtration.ext (funext fun _ => rfl), isHomogeneousEqMvPolynomial, isHomogeneousEqMvPolynomial,
-        nilConsMem _ (fun w => MatrixZModCondition.map K (X.mvPolynomialInProof_3 w)) g _ hL E u hu' 0
+        nilConsMem _ (fun w => OppositeFiltrationPair.map K (X.mvPolynomialInProof_3 w)) g _ hL E u hu' 0
     (zero_mem _), map_zero,
     mapListSumMapMapGt, hL _ (pMembership_4 hu')]
 

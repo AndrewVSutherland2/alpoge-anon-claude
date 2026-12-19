@@ -1,5 +1,5 @@
 module
-public import P.ResidueBoxFamilies.GaloisShiftParameters.ArtinLSeries2
+public import P.ResidueBoxFamilies.GaloisShiftParameters.ModulusExponentRaising
 
 @[expose] public section
 
@@ -64,14 +64,14 @@ theorem logLePow_88 {x b c : ℝ} (hb : 0 ≤ b) (hc : 0 ≤ c) (hx1 : 1 ≤ x) 
     (hx3 : 16 * (b + 2) ^ 2 ≤ x) : (x + 2 + c) * (b + 2) * Real.log x ≤ x ^ 2 := by
   have hx0 : 0 < x := by linarith
   have hl := logLeSqrt_11 hx0
-  have hAlgebraMapNeZero : 0 ≤ Real.log x := Real.log_nonneg hx1
+  have argumentInProof_405 : 0 ≤ Real.log x := Real.log_nonneg hx1
   have hs : 4 * (b + 2) ≤ Real.sqrt x := by
     have h1 : (4 * (b + 2)) ^ 2 ≤ x := by nlinarith
     have h2 := Real.sqrt_le_sqrt h1
     rwa [Real.sqrt_sq (by positivity)] at h2
   have hsq : Real.sqrt x * Real.sqrt x = x := Real.mul_self_sqrt hx0.le
   calc (x + 2 + c) * (b + 2) * Real.log x ≤ (2 * x) * (b + 2) * (2 * Real.sqrt x) := by
-        apply mul_le_mul (mul_le_mul_of_nonneg_right (by linarith) (by linarith)) hl hAlgebraMapNeZero (by positivity)
+        apply mul_le_mul (mul_le_mul_of_nonneg_right (by linarith) (by linarith)) hl argumentInProof_405 (by positivity)
     _ = x * (4 * (b + 2)) * Real.sqrt x := by ring
     _ ≤ x * Real.sqrt x * Real.sqrt x := by
         apply mul_le_mul_of_nonneg_right _ (Real.sqrt_nonneg _)
@@ -150,10 +150,10 @@ theorem measurableConditionOfApply_6 {P : MatrixInProof} {m : ℕ} {k₀ k₁ : 
     · exact hz _ _ hj
     · rfl
 
-def ScIndepConditionCondition_3 : Prop := ∃ c₀ : ℕ, ∀ c₄ : ℕ, c₀ ≤ c₄ → ∀ (A a₄ : ℝ) (ce cS countableAlgebraicNumbers : ℕ), c₄ ≤ ce →
-    c₄ * (⌈A⌉₊ + ⌈a₄⌉₊ + ce + cS + 1) ≤ countableAlgebraicNumbers → ∀ B : ℝ, ∃ x₀ : ℝ, ∀ x : ℝ, x₀ ≤ x →
+def ScIndepConditionCondition_3 : Prop := ∃ c₀ : ℕ, ∀ c₄ : ℕ, c₀ ≤ c₄ → ∀ (A a₄ : ℝ) (ce cS argumentInProof_456 : ℕ), c₄ ≤ ce →
+    c₄ * (⌈A⌉₊ + ⌈a₄⌉₊ + ce + cS + 1) ≤ argumentInProof_456 → ∀ B : ℝ, ∃ x₀ : ℝ, ∀ x : ℝ, x₀ ≤ x →
     ∀ η : ℝ, 0 < η → η ≤ 1 / 100 → ∀ n : ℕ, 1 ≤ n → (n : ℝ) ≤ x ^ (0.95 : ℝ) →
-    ∀ (w : PairMemDomUpperData) (sc sc' : UltrafilterTendstoAtTopRepData) (h : ℝ) (k₀ : ℤ), IndepCondition countableAlgebraicNumbers B x sc h → 0 ≤ k₀ → |(k₀ : ℝ) * η| ≤ 1 →
+    ∀ (w : PairMemDomUpperData) (sc sc' : UltrafilterTendstoAtTopRepData) (h : ℝ) (k₀ : ℤ), IndepCondition argumentInProof_456 B x sc h → 0 ≤ k₀ → |(k₀ : ℝ) * η| ≤ 1 →
       sc'.n = n → sc'.T = sc.T → sc'.Y = sc.Y → sc'.e = (sc.T ^ ce)⁻¹ → ResidueFamilyEstimates.TendstoNhdsCondition sc' →
       AddBoundThinThinData ce c₄ B x sc' (h * Real.exp (-(k₀ * η))) → LogCondition_9 w sc' (h * Real.exp (-(k₀ * η))) η cS →
     ∀ (q : ℕ) [NeZero q], x ^ 2 ≤ Real.log q → Real.log q ≤ x ^ 3 →
@@ -163,9 +163,9 @@ def ScIndepConditionCondition_3 : Prop := ∃ c₀ : ℕ, ∀ c₄ : ℕ, c₀ �
       (q : ℝ) * sc.T ^ 10 ≤ 2 ^ EsImpl → (2 : ℝ) ^ EsImpl ≤ 2 * q * sc.T ^ 10 →
       0 ≤ E → E ≤ x ^ 6 → 0 ≤ ρ → ρ ≤ x ^ a₄ → 0 ≤ o → o ≤ sc.T ^ (-(1 / 2 : ℝ)) → 0 ≤ ε →
       ε ≤ x ^ (-(A + 1)) →
-      matrixMatrix_3 (h * Real.exp (-(k₀ * η))) η r (fun α : Fin N × Fin M' => g α.1) (artinLSeries_16 e₀ EsImpl) E + h ≤ D →
+      matrixMatrix_3 (h * Real.exp (-(k₀ * η))) η r (fun α : Fin N × Fin M' => g α.1) (initThenConst e₀ EsImpl) E + h ≤ D →
       x ^ (3 * a₄ + 10) ≤ R →
-      MvPolynomialMatrixCarrier_2 w sc' (h * Real.exp (-(k₀ * η))) η r (Λ := Fin N × Fin M') (fun α => g α.1) (artinLSeries_16 e₀ EsImpl) E ρ o ε →
+      MvPolynomialMatrixCarrier_2 w sc' (h * Real.exp (-(k₀ * η))) η r (Λ := Fin N × Fin M') (fun α => g α.1) (initThenConst e₀ EsImpl) E ρ o ε →
         (Real.log q ≤ sc'.T ^ (1 / 1000 : ℝ)) ∧
       (∀ α : Fin N × Fin n × Fin M', MeasurableCondition n ((MatrixInProof.matrixInProof_42 fun k => g α.1 (k + k₀) - α.2.1).of_applyInProof h η)) ∧
       (∀ α : Fin N × Fin n × Fin M', ∃ Q : ℕ, ∃ _ : NeZero Q, (q : ℝ) * sc'.T ^ 10 ≤ Q ∧
@@ -176,7 +176,7 @@ def ScIndepConditionCondition_3 : Prop := ∃ c₀ : ℕ, ∀ c₄ : ℕ, c₀ �
           ResidueFamilyEstimates.NeZeroSubmoduleZModData ζ)
 
 theorem maxSc : ScIndepConditionCondition_3 := by
-  refine ⟨6000, fun c₄ hc₄ A a₄ ce cS countableAlgebraicNumbers hce hBoundedDegreeIdentity_3 B => ?_⟩
+  refine ⟨6000, fun c₄ hc₄ A a₄ ce cS argumentInProof_456 hce hBoundedDegreeIdentity_3 B => ?_⟩
   refine ⟨max (max 100 (2 + (cS : ℝ))) (16 * (max B 0 + 2) ^ 2), ?_⟩
   intro x hx η hη existsCongr n hn hnx w sc sc' h k₀ hSet hk₀ hSideHM hn' hT' hY' heImpl hByIdentity hSE hSup q _ hq1Impl hq2Impl
     r N M' g e₀ EsImpl cF E ρ o ε D R hr1 hr hN hM' he₀ hNM sizesInProof_7 hg differentiableOnEqExp hScInProof_30 hScInProof_32 hE0 hE1 kInProof algebraMapInProof_148 hONonneg_2 hPrimrecSuccIdentity hε0 hSubMemPow
@@ -186,7 +186,7 @@ theorem maxSc : ScIndepConditionCondition_3 := by
   have hxb : 16 * (max B 0 + 2) ^ 2 ≤ x := le_trans (le_max_right _ _) hx
   have hx1 : (1 : ℝ) ≤ x := by linarith
   have hx0 : (0 : ℝ) < x := by linarith
-  have hByIdentity_644 : 6000 ≤ countableAlgebraicNumbers := by
+  have hByIdentity_644 : 6000 ≤ argumentInProof_456 := by
     have : c₄ ≤ c₄ * (⌈A⌉₊ + ⌈a₄⌉₊ + ce + cS + 1) := Nat.le_mul_of_pos_right _ (Nat.succ_pos _)
     omega
   have subgroupInProof_18 : x ^ 6000 ≤ sc.T := (pow_le_pow_right₀ hx1 hByIdentity_644).trans hSet.tEqLeSelfPowLe
@@ -201,7 +201,7 @@ theorem maxSc : ScIndepConditionCondition_3 := by
     have hhT : sc.T ≤ h * sc.T := le_mul_of_one_le_left hLtOfLtOfLeIdentity.le hh1Impl
     have hMulEqOneLeMulOfOneLeOfOneLe : (1 : ℝ) ≤ h * sc.T := coefficientNormInProof.trans hhT
     calc sc.T ≤ h * sc.T := hhT
-      _ ≤ (h * sc.T) ^ countableAlgebraicNumbers := le_self_pow₀ hMulEqOneLeMulOfOneLeOfOneLe (by omega)
+      _ ≤ (h * sc.T) ^ argumentInProof_456 := le_self_pow₀ hMulEqOneLeMulOfOneLeOfOneLe (by omega)
       _ ≤ sc.lo := hSet.mulBoundInProof_2
       _ ≤ sc.Y := notNonemptyIffEqEmptySumEmptyLe_2 sc
   have hLogEqLogLeLog_20 : Real.log sc.T ≤ Real.log sc.Y := Real.log_le_log hLtOfLtOfLeIdentity hTY

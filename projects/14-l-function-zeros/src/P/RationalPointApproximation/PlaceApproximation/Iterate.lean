@@ -138,7 +138,7 @@ theorem aevalIdentityLeAlgebraMap : ∃ C : ℝ, 0 < C ∧ ∀ (h : SubmoduleMas
     rw [hAddIdentity_8, one_div, inv_mul_le_iff₀ (by linarith)]; linarith
   have hy' : h.IsRat y R (h.heightImpl y) := ⟨hy.fin, hy.mean, hy.range, le_rfl⟩
   obtain ⟨w, hw, hWMemM, derivationInProof_133, hWLeD, -⟩ := IntegralNonposBasicTheory.inlBound hy' hδ (show R + 2 * δ ≤ 3 * R by linarith)
-  obtain ⟨I, hI⟩ := ZeroFreeHalfPlane.Field.QuantitativeImpl.PairwiseOfForallNeUnionSdiffSelfEqTheory.existsImpSubsetRfl h.toExt hw
+  obtain ⟨I, hI⟩ := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairwiseOfForallNeUnionSdiffSelfEqTheory.existsImpSubsetRfl h.toExt hw
   have hMulEqLeRfl_2 : StepLogCondition w δ (3 * R) := IntegralNonposMulNonnegIffOfPosTheory.antiTopUnique h hWMemM le_rfl
   set Λ := Real.log (2 ^ (ν + 1) * (3 * R) * (1 + Θ)) with expInProof_162
   have hValueNonneg_23 : 0 ≤ Λ := by

@@ -4,14 +4,14 @@ public import P.ResidueBoxFamilies.RampProfiles.NeZeroMatrixSubringBoxData
 public import P.ResidueBoxFamilies.RampProfiles.ThinNEq
 public import P.ResidueBoxFamilies.RampProfiles.AddBoundThinThinData
 public import P.ResidueBoxFamilies.RampProfiles.Quantitative
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition
+public import P.ResidueBoxFamilies.RampProfiles.ExistsApproximant
 public import P.ResidueBoxFamilies.RampProfiles.SubmoduleLeSqrt
 public import P.RationalPointApproximation.StepIntegrals.UnpairPairLeAevalMembership
 public import P.ResidueBoxFamilies.RationalPointProperty.SubmoduleLeAdd
 public import P.ResidueBoxProfiles.RationalPointProperty.SubmoduleIdentity
 public import P.ResidueBoxFamilies.RampProfiles.NormLeEval
 public import P.ResidueBoxProfiles.RationalPointProperty.Chart
-public import P.ResidueBoxFamilies.RationalPointProperty.ZModGtRestrict
+public import P.ResidueBoxFamilies.RationalPointProperty.DistLeAddComap
 
 @[expose] public section
 
@@ -35,11 +35,11 @@ theorem logLeSqrt (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInProo
     0 ≤ D → D ≤ h * sc.T → 1 ≤ R → Nonempty σ₀ → 0 ≤ o → o ≤ sc.T ^ (-(6 / 10 : ℝ)) → 0 ≤ δ → U ≤ sc.T ^ (1 / 1000 : ℝ) →
     ∀ S : NeZeroMvPolynomialMatrixBoxData w sc h η σ₀ g q D R o ε (3 * sc.n * Real.log sc.Y) U δ,
       RationalPointInProof (famBox_10 r S.st.y q' (Real.toNNReal (2 / 5 * h)) unpairPair) (unpairPair / (2 / 5 * h) + 2)
-              ((10 * r : ℝ)⁻¹ * (10 * (r + 1).choose 2 * D + C * (2 / 5 * h) * r ^ 3 * (submoduleInProof_46 S.st.y + 1) ^ 2) +
+              ((10 * r : ℝ)⁻¹ * (10 * (r + 1).choose 2 * D + C * (2 / 5 * h) * r ^ 3 * (uniformRadius S.st.y + 1) ^ 2) +
                 sc.T ^ c)
               (C * r ^ 2 * o + sc.T ^ (-(9 / 10 : ℝ))) ∧
         CoeffCondition_3 (famBox_10 r S.st.y q' (Real.toNNReal (2 / 5 * h)) unpairPair) (unpairPair / (2 / 5 * h) + 2) (C * r ^ 2 * o + sc.T ^ (-(9 / 10 : ℝ))) ∧
-        submoduleInProof_46 (famBox_10 r S.st.y q' (Real.toNNReal (2 / 5 * h)) unpairPair) ≤ C * Real.sqrt r * (submoduleInProof_46 S.st.y + 1) ∧
+        uniformRadius (famBox_10 r S.st.y q' (Real.toNNReal (2 / 5 * h)) unpairPair) ≤ C * Real.sqrt r * (uniformRadius S.st.y + 1) ∧
         distLeAdd (famBox_10 r S.st.y q' (Real.toNNReal (2 / 5 * h)) unpairPair) (sc.T ^ (1 / 1000 : ℝ)) 100 (C / sc.T) := by
   obtain ⟨C₀, hC₀, hInjBound⟩ := HsoneDivLtDivOfPosRightTheory.unpairPairLeAevalMembership
   refine ⟨0, 1000 * C₀, by linarith, fun ce _ => ⟨10000 * (⌈1000 * C₀⌉₊ + 1), ?_⟩⟩
@@ -61,8 +61,8 @@ theorem logLeSqrt (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInProo
     have hq3 : Real.exp 1 ≤ (q : ℝ) := by linarith [Real.exp_one_lt_d9, sc.tEqLeSelfPowLe]
     calc (1 : ℝ) = Real.log (Real.exp 1) := (Real.log_exp 1).symm
       _ ≤ Real.log q := Real.log_le_log (Real.exp_pos 1) hq3
-  have realInProof_32 : 0 ≤ submoduleInProof_46 S.st.y := by
-    unfold submoduleInProof_46; split_ifs
+  have realInProof_32 : 0 ≤ uniformRadius S.st.y := by
+    unfold uniformRadius; split_ifs
     exacts [dist_nonneg, le_rfl]
   have onePoint_30 := DiteEqRightIffIsRatTheory.submoduleLeAdd_2 (by linarith) hONonneg_2 S.st.rat
   have hch : (((r + 1).choose 2 : ℕ) : ℝ) ≤ ((r : ℝ) + 1) ^ 2 := by
@@ -73,7 +73,7 @@ theorem logLeSqrt (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInProo
     push_cast at h1 h2
     linarith
   have N := LeOfPowLePowLeftSqrtTheory.normLeEval C₀ sc.T h Θ sc.ω.Λ r (Fintype.card (σ₀ × Fin (r + 1))) (Real.log q) R D o unpairPair
-    (submoduleInProof_46 S.st.y) (((r + 1).choose 2 : ℕ) : ℝ) hC₀ sc.tEqLeSelfPowLe stepsInProof.ge stepsInProof.pow_le hSet.hPowLeH hSet.hPowBound stepsInProof.hT
+    (uniformRadius S.st.y) (((r + 1).choose 2 : ℕ) : ℝ) hC₀ sc.tEqLeSelfPowLe stepsInProof.ge stepsInProof.pow_le hSet.hPowLeH hSet.hPowBound stepsInProof.hT
     (by exact_mod_cast hr1) hrM stepsInProof.names hL1Impl hlq sqrtInProof_23 unpairPair_7 hD0 hD1 hR1 hONonneg_2 hPrimrecSuccIdentity realInProof_32 onePoint_30 (by positivity) hch
   dsimp only at N
   obtain ⟨⟨listHeightLog, hSBound_3, hPowLeT_3, hTS, hderivPowAt, hδ1, hδ2, hwit⟩, ⟨hLogLeR, hDerivativeEqPos⟩, ⟨hExpIdentity_45, hσ1, cardInProof_130, quotientAddGroup, heR, hLeNatDegreeOfMemSuppIdentity⟩,
@@ -96,14 +96,14 @@ theorem logLeSqrt (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInProo
     have := ArtinLSeries.ShiftedCoefficientFamilies.logLeSqrt (q := fun _ : σ₀ × Fin (r + 1) => q) (q' := fun _ : σ₀ × Fin (r + 1) => q') hAddLeFoldl v 0 (by rw [NNReal.coe_zero, add_zero]; exact hExpIdentity_45) hσ1 cardInProof_130 hHImpl
       (by rw [NNReal.coe_zero, add_zero]; exact heR) hLeNatDegreeOfMemSuppIdentity hrows
     simpa only [NNReal.coe_zero, add_zero] using this
-  have hsum : ∀ E : ℝ, ∑ i, ((ArtinLSeries.Filter.padicIntDistinct (ArtinLSeries.Filter.artinLSeriesFilter_2 i) : ℝ≥0) : ℝ) * E = 10 * E := by
+  have hsum : ∀ E : ℝ, ∑ i, ((ArtinLSeries.Filter.padicIntDistinct (ArtinLSeries.Filter.threePoints i) : ℝ≥0) : ℝ) * E = 10 * E := by
     intro E
-    simp [Fin.sum_univ_three, ArtinLSeries.Filter.artinLSeriesFilter_2, ArtinLSeries.Filter.padicIntDistinct] <;> ring
+    simp [Fin.sum_univ_three, ArtinLSeries.Filter.threePoints, ArtinLSeries.Filter.padicIntDistinct] <;> ring
   obtain ⟨hNNRealCoeLeCoe, hPowEqBy_217⟩ := hInjBound w hAddLeFoldl ϖ (by rw [← NNReal.coe_le_coe, NNReal.coe_one, hϖ]; exact hOneStrictBound_5) unpairPair
     (fun v => ArtinLSeries.ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : σ₀ × Fin (r + 1) => q') v 0 (famBox_5 r S.st.y))
     (fun _ => (((r + 1).choose 2 : ℕ) : ℝ) * D + ((r : ℝ) + 1) ^ 2 * sc.T ^ 6 * Real.log ((h * sc.T) ^ 3) +
         ((r : ℝ) + 2) * sc.T ^ 6 * Real.log ((h * sc.T) ^ 3))
-    (ν := Real.sqrt ((r : ℝ) ^ 3) * submoduleInProof_46 S.st.y) hIdealMembershipEqRpowNonneg hElimIdentityEqBy (by positivity) (fun _ => hERk)
+    (ν := Real.sqrt ((r : ℝ) ^ 3) * uniformRadius S.st.y) hIdealMembershipEqRpowNonneg hElimIdentityEqBy (by positivity) (fun _ => hERk)
     (fun i => hNormLeX _)
     (fun i => (ArtinLSeries.ShiftedCoefficientFamilies.submoduleBound_13 (q := fun _ : σ₀ × Fin (r + 1) => q) (q' := fun _ : σ₀ × Fin (r + 1) => q') _ _ _).trans (SumRangeIdChooseTwoRightTheory.submoduleLeSqrt r _))
     (by rw [hϖ]; exact hc1) (by rw [hϖ]; exact hc2Impl) (by rw [hsum, hϖ]; exact hc3)
@@ -115,19 +115,19 @@ theorem logLeSqrt (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInProo
   refine ⟨hfin, fun X hX => ?_, ?_, ?_⟩
   · obtain ⟨u, hu, hd⟩ := hfin X hX
     exact ⟨u, hu.range, hd⟩
-  · show submoduleInProof_46 (FamImpl.smul (10 * r : ℝ≥0)⁻¹ (ArtinLSeries.Filter.famInProof_3 ϖ unpairPair _)) ≤ _
+  · show uniformRadius (FamImpl.smul (10 * r : ℝ≥0)⁻¹ (ArtinLSeries.Filter.famInProof_3 ϖ unpairPair _)) ≤ _
     rw [SmulBigOperatorsTheory.submoduleIdentity_65, hcs]
     refine le_trans ?_ hfnImpl
     gcongr
   · have hS' : Real.log (∏ _α : σ₀ × Fin (r + 1), (q : ℝ)) ≤ sc.T ^ (1 / 1000 : ℝ) := by
       rw [Finset.prod_const, Finset.card_univ, Real.log_pow]; exact hmSImpl
-    have hw : ∀ i : Fin 3, distLeAdd (FamImpl.smul (ArtinLSeries.Filter.padicIntDistinct (ArtinLSeries.Filter.artinLSeriesFilter_2 i))
-        (ArtinLSeries.ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : σ₀ × Fin (r + 1) => q') (ArtinLSeries.Filter.artinLSeriesFilter_2 i) 0 (famBox_5 r S.st.y)))
+    have hw : ∀ i : Fin 3, distLeAdd (FamImpl.smul (ArtinLSeries.Filter.padicIntDistinct (ArtinLSeries.Filter.threePoints i))
+        (ArtinLSeries.ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : σ₀ × Fin (r + 1) => q') (ArtinLSeries.Filter.threePoints i) 0 (famBox_5 r S.st.y)))
         (sc.T ^ (1 / 1000 : ℝ)) (8 * r) 0 := by
       intro i
-      refine hXValueNonneg (smulInProof _ (ArtinLSeries.ShiftedCoefficientFamilies.evalIdentity_53 (q := fun _ : σ₀ × Fin (r + 1) => q) (q' := fun _ : σ₀ × Fin (r + 1) => q') (ArtinLSeries.Filter.artinLSeriesFilter_2 i) 0 _ hS')) ?_ (by simp)
-      have algebraMapInProof_149 : ((ArtinLSeries.Filter.padicIntDistinct (ArtinLSeries.Filter.artinLSeriesFilter_2 i) : ℝ≥0) : ℝ) ≤ 4 := by
-        fin_cases i <;> simp [ArtinLSeries.Filter.artinLSeriesFilter_2, ArtinLSeries.Filter.padicIntDistinct] <;> norm_num
+      refine hXValueNonneg (smulInProof _ (ArtinLSeries.ShiftedCoefficientFamilies.evalIdentity_53 (q := fun _ : σ₀ × Fin (r + 1) => q) (q' := fun _ : σ₀ × Fin (r + 1) => q') (ArtinLSeries.Filter.threePoints i) 0 _ hS')) ?_ (by simp)
+      have algebraMapInProof_149 : ((ArtinLSeries.Filter.padicIntDistinct (ArtinLSeries.Filter.threePoints i) : ℝ≥0) : ℝ) ≤ 4 := by
+        fin_cases i <;> simp [ArtinLSeries.Filter.threePoints, ArtinLSeries.Filter.padicIntDistinct] <;> norm_num
       have : (0 : ℝ) ≤ r := Nat.cast_nonneg r
       have h8Impl := mul_le_mul_of_nonneg_right algebraMapInProof_149 (by positivity : (0 : ℝ) ≤ 2 * r)
       rw [NNReal.coe_zero, add_zero]

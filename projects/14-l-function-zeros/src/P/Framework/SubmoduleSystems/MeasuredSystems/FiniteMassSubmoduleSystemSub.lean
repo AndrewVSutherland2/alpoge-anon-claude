@@ -76,7 +76,7 @@ private theorem rankBound {A B : M.Sub ι} {C D : M.Sub κ} (h : M.rel C D ≤ M
 theorem subBound_7 (t : Matrix κ ι R) (A B : M.Sub ι) :
     RealValuedLattice.rankDistance (A.map t : M.Sub κ) (B.map t) ≤ RealValuedLattice.rankDistance A B :=
   rankBound (RelAddEdistTheory.relBound_5 M.toMeasuredSubmoduleSystem t A B) (RelAddEdistTheory.relBound_5 M.toMeasuredSubmoduleSystem t B A)
-theorem comapSubmoduleBound (t : Matrix κ ι R) (A B : M.Sub κ) :
+theorem comapBound (t : Matrix κ ι R) (A B : M.Sub κ) :
     RealValuedLattice.rankDistance (A.comap t : M.Sub ι) (B.comap t) ≤ RealValuedLattice.rankDistance A B :=
   rankBound (RelAddEdistTheory.relBound_8 M.toMeasuredSubmoduleSystem t A B) (RelAddEdistTheory.relBound_8 M.toMeasuredSubmoduleSystem t B A)
 theorem submoduleSystemEqSub {J : Sort*} (t : Matrix κ ι R) (A : J → M.Sub ι) :

@@ -56,7 +56,7 @@ import P.SiegelModularVarieties.ThetaValueFields.MvPolynomial
 import P.SiegelModularVarieties.PureShimuraAssembly.OrbitOver
 import P.SiegelModularVarieties.PureShimuraAssembly.MapDomainEqDegree
 import P.SiegelModularVarieties.ArithmeticSubgroupGrowth.HaveIAlgebraMap
-import P.SiegelModularVarieties.AnalyticDiscs.RowCoordinates
+import P.SiegelModularVarieties.AnalyticDiscs.UncurryLinearMap
 import P.SiegelModularVarieties.AnalyticDiscs.ISqEval
 import P.SiegelModularVarieties.PureShimuraAssembly.TotalDegreeEqAeval
 import P.SiegelModularVarieties.PureShimuraAssembly.MvPolynomialIffValuation
@@ -123,7 +123,7 @@ import P.SiegelModularVarieties.BoundedRealizations.FillMetric
 import P.PureShimuraVarieties.GaloisActionOnPoints.AppendGt
 import P.SpecialClosureComplexity.AdicGaloisRepresentations.FullCondition
 import P.SpecialClosureComplexity.Eigenspaces.OutPrime
-import P.SpecialClosureComplexity.AuxiliaryModularForms.WithReducibleLie
+import P.SpecialClosureComplexity.AuxiliaryModularForms.CollectedInputs
 import P.SiegelModularVarieties.PureShimuraAssembly.MulVecLinLeAntisymm
 import P.SiegelModularVarieties.PureShimuraAssembly.VanishingIdealIff
 import P.SiegelModularVarieties.PureShimuraAssembly.OfNatCond
@@ -153,7 +153,7 @@ import P.SiegelThetaBounds.IntegralClosureBounds.MonomialEqPow
 import P.SiegelThetaBounds.ThetaMapImages.MvPolynomialCardCondition
 import P.SiegelThetaBounds.WronskianDivisibility.OptionEquivLeftPderiv
 import P.SiegelModularVarieties.PureShimuraAssembly.MulEqDiagonal
-import P.PureShimuraVarieties.HermitianSymmetricDomains.StatementEqProofType4
+import P.PureShimuraVarieties.HermitianSymmetricDomains.ExistsEqMulOfMulEq
 import P.PureShimuraVarieties.HermitianSymmetricDomains.MinpolySeparable
 import P.SiegelModularVarieties.PureShimuraAssembly.SubringTotalDegree
 import P.SiegelModularVarieties.PureShimuraAssembly.EvalEqDerivative
@@ -301,8 +301,8 @@ set_option autoImplicit false
 namespace PureShimuraProof
 
 structure AllData : Prop where
-  topInProof_47 : DedekindZetaIsArithFrobAtTheory_2.NumberFieldDifferentiableOnCondition
-  topInProof_42 : DedekindZetaIsArithFrobAtTheory_2.EqvSymCondition
+  topInProof_47 : DedekindZetaIsArithFrobAtTheory_2.UniformZeroFreeStrip
+  topInProof_42 : DedekindZetaIsArithFrobAtTheory_2.ChebotarevBound
 
 theorem allDataHcomapRange (_o : AllData) : SiegelModularVarieties.F.SubfieldCountableCondition :=
   SiegelModularVarieties.F.cardinalInProof
@@ -324,7 +324,7 @@ theorem submoduleMatrixCoefficientNorm (_o : AllData) : SiegelModularVarieties.F
   SiegelModularVarieties.F.isInvertible
 theorem binaryPolynomialSubmoduleMatrix (o : AllData) : SiegelModularVarieties.F.IdealMvPolynomialCondition_11 :=
   SiegelModularVarieties.F.isNoetherianNoetherianMap (allDataHcomapRange o)
-theorem binaryPolynomial_2 (o : AllData) : SiegelModularVarieties.F.BinaryPolynomialImpl :=
+theorem binaryPolynomial_2 (o : AllData) : SiegelModularVarieties.F.GenericPointDimEqTrdeg :=
   SiegelModularVarieties.F.submoduleMatrixBinaryPolynomial_3 (submoduleMatrix_34 o) (submoduleMatrixHselfUnfold_2 o) (submoduleMatrixHselfUnfold o) (submoduleMatrixCoefficientNorm o) (binaryPolynomialSubmoduleMatrix o)
 theorem submoduleMatrixCoefficientNorm_3 (_o : AllData) : SiegelModularVarieties.F.FlipClosedCondition :=
   SiegelModularVarieties.F.wMembershipLeAntisymm
@@ -342,7 +342,7 @@ theorem submoduleMatrixSubgroup_2 (o : AllData) : SiegelModularVarieties.F.Model
   SiegelModularVarieties.F.submoduleMatrixSubgroup (allDataHcomapRange o) (powerSeriesCoefficientNorm o) (submoduleMatrix_29 o) (submoduleMatrix_34 o) (submoduleMatrixHselfUnfold_2 o) (submoduleMatrixHselfUnfold o) (subgroupInProof_33 o) (binaryPolynomial_2 o) (subIff_13 o) (subgroupBinaryPolynomial o) (subIffSubmoduleMatrix o) (submoduleMatrixBinaryPolynomial_2 o)
 theorem subgroupZMod_65 (_o : AllData) : PureShimura.AdelicGaloisAction.SubgroupCanonicalHeightsCondition :=
   PureShimura.AdelicGaloisAction.CountGeneralPositionCondition.infinitePlaceInProof_6
-theorem canonicalHeights_7 (_o : AllData) : PureShimura.F.CanonicalHeightsImpl :=
+theorem canonicalHeights_7 (_o : AllData) : PureShimura.F.MemCongruenceSubgroupIff :=
   PureShimura.L.canonicalHeights
 theorem lieInProof_11 (_o : AllData) : PureShimura.Lie.PtsBijOnCondition :=
   PureShimura.L.lieInProof_3
@@ -367,7 +367,7 @@ theorem lieTheor (_o : AllData) : PureShimura.N.EqvSymCondition :=
 theorem lieLieTheor_2 (o : AllData) : PureShimura.F.LieSubmoduleSubmoduleCondition :=
   PureShimura.L.antisymmPowBound (lieInProof_11 o) (lieInProof_10 o) (lieTheor o)
 theorem schemeSettingSubmoduleMatrix (_o : AllData) : SiegelModularVarieties.SubmoduleMatrixSpanBoundCondition :=
-  SiegelModularVarieties.SchemeSettingImpl.subgroupSubDep
+  SiegelModularVarieties.ThetaCharacteristicMaps.subgroupSubDep
 theorem submoduleMatrixIdealCondition_4 (_o : AllData) : SiegelModularVarieties.IsOpenDifferentiableOnCondition_3 :=
   SiegelModularVarieties.withTopZeroAdd
 theorem submoduleMatrixIdealCondition (o : AllData) : SiegelModularVarieties.IdealMvPolynomialCondition_4 :=
@@ -421,7 +421,7 @@ theorem subringSubmodule (o : AllData) : PureShimura.AutomorphicForms.submoduleI
 theorem subringInProof_133 (_o : AllData) : PureShimura.AutomorphicForms.CanonicalHeightsSubmoduleCondition :=
   PureShimura.AutomorphicForms.Y.redSubring
 theorem schemeSettingHcHbase (_o : AllData) : SiegelModularVarieties.SubmoduleIsHomogeneousCondition :=
-  SiegelModularVarieties.SchemeSettingImpl.minLeLeft
+  SiegelModularVarieties.ThetaCharacteristicMaps.minLeLeft
 theorem schemeSettingCoefficientNorm (_o : AllData) : SiegelModularVarieties.TendstoFilterCondition :=
   SiegelModularVarieties.zmultiplesInProof
 theorem mvPolynomialHcMin (_o : AllData) : SiegelModularVarieties.NumberFieldIndepConditionCondition :=
@@ -552,7 +552,7 @@ theorem lieUniformBounds (o : AllData) : PureShimura.MonodromyFramework.UniformB
   PureShimura.MonodromyFramework.mvPolynomialLeValuationSubring (lieInProof_11 o)
 theorem uniformBoundsUniformBounds (_o : AllData) : OptimalSubvarieties.UniformizingMaps.IsOpenConvexCondition_2 :=
   OptimalSubvarieties.UniformizingMaps.P.analyticAtAnalyticAtConst
-theorem uniformBounds_32 (o : AllData) : PureShimura.MonodromyFramework.UniformBoundsImpl :=
+theorem uniformBounds_32 (o : AllData) : PureShimura.MonodromyFramework.AffineCoordinateCharts :=
   lieUniformBounds o (uniformBoundsUniformBounds o) (allDataKeyHconn_2 o) (lieSubringLie o)
 theorem uniformBoundsSubringLie (o : AllData) : PureShimura.TorCondition :=
   uniformBounds_53 o (subringLie o) (lieSubringLie o) (allDataKeyHconn_2 o) (allDataKeyHconn_3 o) (allDataKeyHconn o) (submoduleCondition_17 o) (uniformBounds_32 o)
@@ -575,11 +575,11 @@ theorem subgroupZMod_22 (_o : AllData) : PureShimura.AdelicGaloisAction.divisors
 theorem subgroupZMod_17 (o : AllData) : PureShimura.AdelicGaloisAction.SubMembershipMemPtsCondition :=
   PureShimura.AdelicGaloisAction.RangeIsAlgClosedCondition.mvPolynomialPolynomial (lieTheor o) (canonicalHeights_7 o)
 theorem subgroupZModSubmonoid (o : AllData) : PureShimura.AdelicGaloisAction.submonoidInProof_3 :=
-  PureShimura.AdelicGaloisAction.SubmoduleSystem.pm (subgroupZMod_17 o)
+  PureShimura.AdelicGaloisAction.ShimuraDatumOperations.pm (subgroupZMod_17 o)
 theorem subgroupZMod_27 (o : AllData) : PureShimura.AdelicGaloisAction.BaseClosedCondition :=
   PureShimura.AdelicGaloisAction.RangeIsAlgClosedCondition.baseEvalGt (lieTheor o) (subringInProof_46 o) (canonicalHeights_7 o) (subringSubgroupZMod o) (mvPolynomialCanonicalHeights o)
 theorem subgroupZModSubmodule_2 (o : AllData) : PureShimura.AdelicGaloisAction.submoduleInProof_14 :=
-  PureShimura.AdelicGaloisAction.SubmoduleSystem.evalIdentity_12 (subgroupZMod_22 o) (subgroupZModSubmonoid o) (subgroupZMod_27 o) (subgroupZModModel o)
+  PureShimura.AdelicGaloisAction.ShimuraDatumOperations.evalIdentity_12 (subgroupZMod_22 o) (subgroupZModSubmonoid o) (subgroupZMod_27 o) (subgroupZModModel o)
 theorem subgroupZMod_43 (_o : AllData) : PureShimura.AdelicGaloisAction.RankMulVecLinCondition :=
   PureShimura.AdelicGaloisAction.traceDivisibility_2
 theorem subgroupZMod_42 (_o : AllData) : PureShimura.AdelicGaloisAction.SubalgebraSubmoduleSubmodule :=
@@ -587,11 +587,11 @@ theorem subgroupZMod_42 (_o : AllData) : PureShimura.AdelicGaloisAction.Subalgeb
 theorem subgroupZModTypCondition (_o : AllData) : PureShimura.AdelicGaloisAction.TypCondition :=
   PureShimura.AdelicGaloisAction.RangeIsAlgClosedCondition.canonicalHeights_4
 theorem subgroupZMod_30 (o : AllData) : PureShimura.AdelicGaloisAction.PairSubalgebraCondition :=
-  PureShimura.AdelicGaloisAction.SubmoduleSystem.evalDistinctEqComapSubmodule (subgroupZModModel o) (subgroupZMod_31 o) (subgroupZMod_42 o) (subgroupZModTypCondition o)
+  PureShimura.AdelicGaloisAction.ShimuraDatumOperations.exists_conj_graph_of_pair (subgroupZModModel o) (subgroupZMod_31 o) (subgroupZMod_42 o) (subgroupZModTypCondition o)
 theorem subgroupZMod_62 (_o : AllData) : PureShimura.AdelicGaloisAction.SubsemiringDepMatrixCondition_4 :=
-  PureShimura.AdelicGaloisAction.SubmoduleSystem.specIdentity_2
+  PureShimura.AdelicGaloisAction.ShimuraDatumOperations.specIdentity_2
 theorem subgroupZModYPairCondition (o : AllData) : PureShimura.AdelicGaloisAction.YPairCondition :=
-  PureShimura.AdelicGaloisAction.SubmoduleSystem.existsDetNatAbs (subgroupZModModel o) (subgroupZMod_43 o) (subgroupZMod_14 o) (subgroupZMod_42 o) (subgroupZMod_30 o) (subgroupZMod_62 o)
+  PureShimura.AdelicGaloisAction.ShimuraDatumOperations.existsDetNatAbs (subgroupZModModel o) (subgroupZMod_43 o) (subgroupZMod_14 o) (subgroupZMod_42 o) (subgroupZMod_30 o) (subgroupZMod_62 o)
 theorem subgroupZMod_51 (_o : AllData) : PureShimura.AdelicGaloisAction.PolynomialInjOnCondition :=
   PureShimura.AdelicGaloisAction.SplittingFieldNormalBasisTheory.aevalIdentity_3
 theorem subgroupZMod_34 (o : AllData) : PureShimura.AdelicGaloisAction.NumberFieldSubfieldCondition_2 :=
@@ -777,12 +777,12 @@ theorem topInProof_33 (o : AllData) : PureShimura.Top.MatrixSubmoduleCondition_3
 theorem topInProof_34 (o : AllData) : PureShimura.Top.IdealMvPolynomialCondition_3 :=
   PureShimura.Top.NnnormPosNotIsPrimeIffTheory.ringHomBound (binaryPolynomialSubmoduleMatrix o) (powerSeriesCoefficientNorm o) (hcoordEach_3 o)
 theorem subgroupZMod_48 (o : AllData) : PureShimura.AdelicGaloisAction.PtsFullCondition :=
-  PureShimura.AdelicGaloisAction.SubmoduleSystem.matrixEqCard (powerSeriesCoefficientNorm o) (subgroupInProof_33 o) (lieLieTheor_2 o) (lieHcMin_2 o) (lieHcMin_3 o) (subgroupZMod_19 o) (mvPolynomialInProof_48 o) (subringSubgroupZMod o) (mvPolynomialCanonicalHeights o) (submoduleMatrixCanonicalHeights o) (subgroupZMod_27 o) (subgroupZModTypCondition o)
+  PureShimura.AdelicGaloisAction.ShimuraDatumOperations.matrixEqCard (powerSeriesCoefficientNorm o) (subgroupInProof_33 o) (lieLieTheor_2 o) (lieHcMin_2 o) (lieHcMin_3 o) (subgroupZMod_19 o) (mvPolynomialInProof_48 o) (subringSubgroupZMod o) (mvPolynomialCanonicalHeights o) (submoduleMatrixCanonicalHeights o) (subgroupZMod_27 o) (subgroupZModTypCondition o)
 theorem topInProof_40 (o : AllData) : PureShimura.Top.SubalgebraFinrankCondition :=
   PureShimura.Top.LieFibTheory.ringHomEqSupport (topInProof_34 o) (lieHcMin_3 o) (subgroupZMod_22 o) (subgroupZMod_17 o) (subgroupZModTypCondition o) (subgroupZMod_14 o) (subgroupZMod_48 o)
 theorem topInProof_44 (o : AllData) : PureShimura.Top.MatrixSubgroupCondition :=
   PureShimura.Top.MemGraphIffEqAddNegOfAddEqTheory.leRflSubMembership (lieTheorSubring o) (findLie o) (canonicalHeights_7 o) (lieLieTheor o) (lieHcMin o)
-theorem coefficientNormInProof_6 (_o : AllData) : SiegelModularVarieties.coefficientNormImpl :=
+theorem coefficientNormInProof_6 (_o : AllData) : SiegelModularVarieties.ComplexStructureFacts :=
   SiegelModularVarieties.coefficientNormInProof_2
 theorem hselfUnfoldAllData (_o : AllData) : SiegelModularVarieties.ModelSequenceOfBlowupsCondition :=
   SiegelModularVarieties.submoduleIdentityLie
@@ -803,9 +803,9 @@ theorem coefficientNormHselfUnfold_7 (o : AllData) : SiegelModularVarieties.Cont
 theorem mvPolynomialInProof_171 (_o : AllData) : SiegelModularVarieties.mvPolynomialInProof_18 :=
   SiegelModularVarieties.mvPolynomialInProof_101
 theorem schemeSettingSubmoduleMatrix_2 (_o : AllData) : SiegelModularVarieties.SubringBaseCondition :=
-  SiegelModularVarieties.SchemeSettingImpl.baseInProof_3
+  SiegelModularVarieties.ThetaCharacteristicMaps.baseInProof_3
 theorem schemeSettingCoefficientNorm_2 (_o : AllData) : SiegelModularVarieties.FromBlocksCondition :=
-  SiegelModularVarieties.SchemeSettingImpl.dvdTransHL
+  SiegelModularVarieties.ThetaCharacteristicMaps.dvdTransHL
 theorem coefficientNormInProof_7 (o : AllData) : SiegelModularVarieties.FromBlocksUCondition :=
   SiegelModularVarieties.ThetaGaloisAction.coefficientNormInProof_22 (coefficientNormInProof_6 o) (schemeSettingCoefficientNorm o) (schemeSettingSubmoduleMatrix_2 o) (schemeSettingCoefficientNorm_2 o)
 theorem coefficientNormSchemeSetting (o : AllData) : SiegelModularVarieties.CoreConditionToRCondition :=
@@ -1133,9 +1133,9 @@ theorem subIff_76 (o : AllData) : SiegelModularVarieties.MumfordTateBounds.Conta
 theorem schemeSettingSubmoduleMatrix_4 (_o : AllData) : SiegelModularVarieties.GaloisOrbitLemmas.SubIffHscalarCondition :=
   SiegelModularVarieties.GaloisOrbitLemmas.heightLeFinrank_5
 theorem schemeSettingSubmoduleMatrix_3 (o : AllData) : SiegelModularVarieties.GaloisOrbitLemmas.NumberFieldSubalgebraCondition_3 :=
-  SiegelModularVarieties.SchemeSettingImpl.bijOnInProof (submoduleMatrix_99 o)
+  SiegelModularVarieties.ThetaCharacteristicMaps.bijOnInProof (submoduleMatrix_99 o)
 theorem schemeSettingValuationBound (_o : AllData) : SiegelModularVarieties.GaloisOrbitLemmas.NumberFieldSubalgebraCondition :=
-  SiegelModularVarieties.SchemeSettingImpl.sizeGtPosOfNeZero
+  SiegelModularVarieties.ThetaCharacteristicMaps.sizeGtPosOfNeZero
 theorem valuationBound_50 (_o : AllData) : SiegelModularVarieties.GaloisOrbitLemmas.IntermediateFieldIsAlgClosed :=
   SiegelModularVarieties.hPowIdentity_8.valuationBound_5
 theorem forAllData_3 (o : AllData) : SiegelModularVarieties.GaloisOrbitLemmas.NumberFieldPrimeCondition :=
@@ -1327,7 +1327,7 @@ theorem coefficientNormAIdentity_2 (_o : AllData) : SiegelModularVarieties.Galoi
 theorem allDataCoefficientNorm (_o : AllData) : SiegelModularVarieties.GaloisOrbitLemmas.FamClosureCondition_2 :=
   SiegelModularVarieties.GaloisOrbitLemmas.G.idealIdentityCard
 theorem coefficientNormAIdentity (_o : AllData) : SiegelModularVarieties.GaloisOrbitLemmas.CoefficientNormCoreCondition :=
-  SiegelModularVarieties.GaloisOrbitLemmas.G.proveClosedDistanceConstraints_2
+  SiegelModularVarieties.GaloisOrbitLemmas.G.famClosure_of_complexStructureFacts
 theorem coefficientNormInProof_60 (_o : AllData) : SiegelModularVarieties.GaloisOrbitLemmas.CoefficientNormFamCondition_2 :=
   SiegelModularVarieties.GaloisOrbitLemmas.G.residueIffSub
 theorem coefficientNormInProof_43 (_o : AllData) : SiegelModularVarieties.GaloisOrbitLemmas.CoefficientNormFamCondition :=
@@ -1430,7 +1430,7 @@ theorem coefficientNormIdealCondition_7 (o : AllData) : SiegelModularVarieties.G
   SiegelModularVarieties.GaloisOrbitLemmas.R.inlInrAbel (coefficientNormInProof_6 o) (schemeSettingCoefficientNorm o)
 theorem idealConditionCanonicalHeights (o : AllData) : SiegelModularVarieties.GaloisOrbitLemmas.SubringCharZeroCondition_7 :=
   SiegelModularVarieties.GaloisOrbitLemmas.R.colIdentityReplace (schemeSettingCoefficientNorm o) (idealCondition_20 o) (coefficientNormAllData o) (idealConditionMvPolynomial_2 o) (submoduleMatrixCoefficientNorm_9 o) (idealConditionCoefficientNorm_9 o) (coefficientNormIdealCondition_7 o)
-theorem canonicalHeights_47 (o : AllData) : SiegelModularVarieties.GaloisOrbitLemmas.CanonicalHeightsImpl :=
+theorem canonicalHeights_47 (o : AllData) : SiegelModularVarieties.GaloisOrbitLemmas.SpecialOrFewDegenerateConjugates :=
   coefficientNormHselfUnfold_17 o (coefficientNormHselfUnfold_19 o) (submoduleMatrixSubgroupRel o) (subgroupRelSubIff o) (idealCondition_14 o) (idealConditionSubmoduleMatrix_3 o) (idealConditionHcoordEach_3 o) (hcoordEach_5 o) (coefficientNormAllData o) (coefficientNormInProof_8 o) (coefficientNormIdealCondition_3 o) (idealConditionMvPolynomial o) (idealConditionMvPolynomial_2 o) (idealConditionNcardCard o) (ncardCardIdealCondition o) (idealConditionCoefficientNorm o) (submoduleMatrixCoefficientNorm_9 o) (idealConditionCoefficientNorm_7 o) (idealConditionCanonicalHeights o) (allDataSubmoduleMatrix o) (idealConditionAllData o) (submoduleMatrixAllData o)
 theorem idealCondition_6 (_o : AllData) : SiegelModularVarieties.IntegralClosureBounds.CharZeroIsAlgClosedCondition_15 :=
   SiegelModularVarieties.IntegralClosureBounds.haveIIsAlgebraicField
@@ -1499,7 +1499,7 @@ theorem subgroupZModSubmodule_4 (o : AllData) : PureShimura.AdelicGaloisAction.s
 theorem subgroupZMod_73 (o : AllData) : PureShimura.CoreConditionCondition :=
   subgroupZMod_95 o (subgroupZModModel o) (subgroupZMod_21 o) (subgroupZMod_43 o) (subgroupZMod_30 o) (subgroupZModDerivationCondition o) (subgroupZMod_78 o) (subgroupZModSubmodule_4 o)
 theorem subgroupZMod_80 (_o : AllData) : PureShimura.AdelicGaloisAction.ModelSubmoduleCondition_5 :=
-  PureShimura.AdelicGaloisAction.SubmoduleSystem.traceDivisibilityY
+  PureShimura.AdelicGaloisAction.ShimuraDatumOperations.traceDivisibilityY
 theorem yUCondition (o : AllData) : PureShimura.YUCondition :=
   subgroupZMod_80 o (lieCanonicalHeights_2 o) (subgroupZModModel o) (subgroupZMod_21 o) (subgroupZMod_37 o) (subgroupZMod_43 o) (subgroupZMod_14 o) (subgroupZMod_42 o) (subgroupZModSubmodule_2 o) (subgroupZMod_30 o) (subgroupZMod_41 o) (subgroupZMod_50 o)
 theorem subgroupZMod_60 (_o : AllData) : PureShimura.AdelicGaloisAction.HscalarModelCondition :=
@@ -1508,13 +1508,13 @@ theorem subgroupZModSubmodule (o : AllData) : PureShimura.CoreConditionSpanInser
   subgroupZMod_60 o (subgroupZModHscalar o) (subgroupZModModel o) (subgroupZMod_37 o) (subgroupZMod_14 o) (subgroupZModSubmodule_2 o) (subgroupZMod_41 o)
 theorem subalgebraInProof_242 (_o : AllData) : PureShimura.SpecialPointFrobenius.RootSetAevalCondition :=
   PureShimura.SpecialPointFrobenius.overSpecNumberField
-theorem theor (o : AllData) : DedekindZetaIsArithFrobAtTheory_2.NumberFieldDifferentiableOnCondition :=
+theorem theor (o : AllData) : DedekindZetaIsArithFrobAtTheory_2.UniformZeroFreeStrip :=
   o.topInProof_47
-theorem theorTop (o : AllData) : DedekindZetaIsArithFrobAtTheory_2.EqvSymCondition :=
+theorem theorTop (o : AllData) : DedekindZetaIsArithFrobAtTheory_2.ChebotarevBound :=
   o.topInProof_42
-theorem theorTheorTop (o : AllData) : DedekindZetaIsArithFrobAtTheory_2.KeepCondition :=
+theorem theorTheorTop (o : AllData) : DedekindZetaIsArithFrobAtTheory_2.AnalyticInputs :=
   ⟨(theor o), (theorTop o)⟩
-theorem topLie_6 (o : AllData) : PureShimura.E.EqvSymCondition :=
+theorem topLie_6 (o : AllData) : PureShimura.E.ChebotarevBound :=
   GivenLeafTheory.subMemSubmodule (theorTheorTop o)
 theorem topLie_5 (_o : AllData) : PureShimura.ToMonoidHomUnderTheory.ValuationSubringComapCondition :=
   PureShimura.ToMonoidHomUnderTheory.mvPolynomialIffValuation
@@ -1754,7 +1754,7 @@ theorem polynomialIdentityIdealSpan (o : AllData) : PureShimura.PadicFrobenius.S
   PureShimura.PadicFrobenius.A.polynomialIdentity (mulMembershipSubalgebra o) (subalgebraRedSubalgebra o) (idealSpanIdealIdentity o) (idealSpan_20 o) (submoduleSubfieldNat o) (starIdentitySubalgebra o) (subalgebraInProof_135 o)
 theorem submoduleSubalgebra_8 (o : AllData) : PureShimura.PadicFrobenius.SubringFinrankIdentityCondition :=
   PureShimura.PadicFrobenius.submoduleInProof_18.natIdealIdentity (idealSpanIdealIdentity_2 o) (idealIdentitySubmodule_2 o) (idealIdentitySubmodule o) (starIdentitySubalgebra o) (subalgebraInProof_80 o) (idealSpanIdealIdentity o) (polynomialIdentityIdealSpan o)
-theorem selGrpYUCondition (o : AllData) : PureShimura.PadicFrobenius.RelativeInequalityAtSubringCondition :=
+theorem selGrpYUCondition (o : AllData) : PureShimura.PadicFrobenius.PresentedInChartSubringCondition :=
   PureShimura.PadicFrobenius.A.selGrp (mulMembershipSubalgebra o) (yUCondition o)
 theorem submoduleSubalgebraTop (_o : AllData) : PureShimura.PadicFrobenius.SubalgebraForAllDataCondition_3 :=
   PureShimura.PadicFrobenius.hInlGt.leRflUnit
@@ -1926,7 +1926,7 @@ theorem subalgebraMatrixSubalgebra (o : AllData) : PureShimura.PadicFrobenius.Va
   subringSubgroupZMod_6 o (uniformPointsSubring o) (subalgebraMatrix_7 o)
 theorem subalgebraMatrix_11 (o : AllData) : PureShimura.PadicFrobenius.SubringCardCondition :=
   PureShimura.PadicFrobenius.B.redSelGrp (subalgebraInProof_117 o) (subalgebraCanonicalHeights_2 o) (subalgebraCanonicalHeights o) (matrixInProof_401 o) (polynomialIdentityIdealSpan o) (selGrpYUCondition o)
-theorem subalgebraMatrixSubalgebra_4 (o : AllData) : PureShimura.PadicFrobenius.SubringRelativeInequalityAtCondition_2 :=
+theorem subalgebraMatrixSubalgebra_4 (o : AllData) : PureShimura.PadicFrobenius.FrobeniusGeneratorBound :=
   PureShimura.PadicFrobenius.hMap_11.selRedGrp (schemeSettingHcHbase o) (schemeSettingCoefficientNorm o) (mvPolynomialHcMin o) (hcMinCoefficientNorm o) (mulMembershipSubalgebra o) (polynomialIdentityIdealSpan o) (submoduleSubalgebraMatrix o) (idealSpanIdealIdentity o) (subalgebraMatrix_11 o) (subalgebraMatrix_16 o) (subalgebraInProof_55 o)
 theorem coreSubalgebra (o : AllData) (S : PureShimura.EvenAevalIdentityValuationData) : PureShimura.ToMonoidHomUnderTheory.PrimeTopCondition S :=
   envRecSubalgebra o S (coreInProof_88 o S) (subalgebraMatrixSubalgebra o) (subalgebraMatrixSubalgebra_4 o)
@@ -1947,7 +1947,7 @@ theorem selSubgroupZMod_3 (o : AllData) : PureShimura.PowerSeriesExpansions.Subm
 theorem selSubgroupZMod (o : AllData) (S : PureShimura.EvenAevalIdentityValuationData) : PureShimura.PowerSeriesExpansions.SubgroupTopCondition_5 S :=
   PureShimura.PowerSeriesExpansions.hMap_17.selInProof_2 (S := S) (subgroupZModSubgroup o) (subgroupZMod_25 o) (subgroupZModSubmodule o) (submoduleMatrixCanonicalHeights o) (mvPolynomialCanonicalHeights o) (lieCanonicalHeights_2 o) (lieHcMin o) (canonicalHeightsMvPolynomial o) (aevalIdentitySubalgebra_2 o) (subringLieBallEval o) (ballEvalSubalgebra o) (lieTheorProdIdentity o) (subalgebraLieTheor_2 o) (lieTheorSel o) (selSubgroupZMod_2 o) (selSubgroupZMod_3 o)
 theorem affineHeightLieTheor (o : AllData) : PureShimura.PowerSeriesExpansions.MvPolynomialFiniteDimensional :=
-  PureShimura.PowerSeriesExpansions.hMap_17.affineHeightImpl (lieTheor o)
+  PureShimura.PowerSeriesExpansions.hMap_17.frameImage_bounded_equations (lieTheor o)
 theorem subringCanonicalHeights_13 (o : AllData) (S : PureShimura.EvenAevalIdentityValuationData) : PureShimura.SpecialClosureComplexity.CanonicalHeightsSubringCondition_3 S :=
   PureShimura.SpecialClosureComplexity.MaxStepsIsLeTheory.baseThreePos_2 (S := S) (subringInProof_46 o) (canonicalHeights_7 o) (lieLieTheor o)
 theorem forAllDataLow (o : AllData) : PureShimura.Z.SubringSubCondition_3 :=
@@ -2098,18 +2098,18 @@ theorem numDenBinaryPolynomial_2 (o : AllData) : PureShimura.InvariantKernel.Sub
   PureShimura.InvariantKernel.T.renameLeAdd (schemeSettingSubmoduleMatrix_2 o)
 theorem numDenBinaryPolynomial (_o : AllData) : PureShimura.InvariantKernel.SubmoduleMvPolynomialCondition_2 :=
   PureShimura.InvariantKernel.numDen_8
-theorem binaryPolynomial_11 (_o : AllData) : PureShimura.BinaryPolynomialImpl.LieAlgebraIsKillingCondition :=
-  PureShimura.BinaryPolynomialImpl.W.addLeMax_2
+theorem binaryPolynomial_11 (_o : AllData) : PureShimura.MatrixLieAlgebras.LieAlgebraIsKillingCondition :=
+  PureShimura.MatrixLieAlgebras.W.addLeMax_2
 theorem aIdentityBinaryPolynomial_3 (o : AllData) : PureShimura.FixedLocusForms.MatrixPosDefCondition_3 :=
   PureShimura.LT.A.AddSubmonoidSubmoduleCarrier.aIdentity (binaryPolynomial_11 o)
-theorem submoduleSystem_24 (o : AllData) : PureShimura.FixedLocusForms.ContainsSpecialLinearAevalIff :=
+theorem bounded_involution_pairs (o : AllData) : PureShimura.FixedLocusForms.ContainsSpecialLinearAevalIff :=
   PureShimura.FixedLocusForms.Bc.mapMapEvalEq (ackBoundCardFactorial o) (uniformPointsMatrixCondition o)
-theorem submoduleSystemSubmoduleSystem (o : AllData) : PureShimura.FixedLocusForms.BaseVarArithmeticActionCondition :=
-  PureShimura.FixedLocusForms.sourceInProof.normLeC (uniformPointsMatrixCondition o) (submoduleSystem_24 o)
-theorem submoduleSystemCardFactorial (_o : AllData) : PureShimura.FixedLocusForms.MatrixAevalIffCondition_3 :=
-  PureShimura.FixedLocusForms.SubmoduleSystem.mvPolynomialEqT
+theorem transfer_along_bounded_embedding (o : AllData) : PureShimura.FixedLocusForms.BaseVarArithmeticActionCondition :=
+  PureShimura.FixedLocusForms.sourceInProof.normLeC (uniformPointsMatrixCondition o) (bounded_involution_pairs o)
+theorem exists_bounded_intertwiners (_o : AllData) : PureShimura.FixedLocusForms.MatrixAevalIffCondition_3 :=
+  PureShimura.FixedLocusForms.TraceFormEmbeddings.mvPolynomialEqT
 theorem cardFactorialSubringCondition (o : AllData) : PureShimura.FixedLocusForms.CardAlgOfSizeCondition :=
-  submoduleSystemCardFactorial o (subgroupZModLieTheor o) (ackBoundCardFactorial o) (coneConditionMatrixCondition o) (cardFactorial_19 o) (allDataTendstoComap_2 o) (subringCondition_13 o)
+  exists_bounded_intertwiners o (subgroupZModLieTheor o) (ackBoundCardFactorial o) (coneConditionMatrixCondition o) (cardFactorial_19 o) (allDataTendstoComap_2 o) (subringCondition_13 o)
 theorem pairPosUniformPoints (o : AllData) : PureShimura.FixedLocusForms.MatrixAevalIffCondition_2 :=
   PureShimura.FixedLocusForms.CentralizerPairTheory.pairPos (aIdentityBinaryPolynomial_3 o)
 theorem uniformPoints_186 (_o : AllData) : PureShimura.FixedLocusForms.SubalgebraEndCondition_2 :=
@@ -2119,7 +2119,7 @@ theorem uniformPointsEvalIdentity (o : AllData) : PureShimura.FixedLocusForms.Un
 theorem evalIdentitySubringCondition_2 (o : AllData) : PureShimura.MulLeftRightNsmulMemTheory.CutOutInWeightMatrixCondition :=
   PureShimura.MulLeftRightNsmulMemTheory.cutPair (aIdentityBinaryPolynomial_3 o) (subgroupZModCardFactorial o)
 theorem evalIdentitySubringCondition (o : AllData) : PureShimura.FixedLocusForms.AddSubgroupSubgroupCondition :=
-  PureShimura.FixedLocusForms.hMap_24.evalIdentity_61 (subringCondition_13 o) (numDenBinaryPolynomial o) (aIdentityBinaryPolynomial_3 o) (submoduleSystemSubmoduleSystem o) (cardFactorialSubringCondition o) (pairPosUniformPoints o) (uniformPoints_186 o) (uniformPointsEvalIdentity o) (submoduleSystem_24 o) (evalIdentitySubringCondition_2 o)
+  PureShimura.FixedLocusForms.hMap_24.evalIdentity_61 (subringCondition_13 o) (numDenBinaryPolynomial o) (aIdentityBinaryPolynomial_3 o) (transfer_along_bounded_embedding o) (cardFactorialSubringCondition o) (pairPosUniformPoints o) (uniformPoints_186 o) (uniformPointsEvalIdentity o) (bounded_involution_pairs o) (evalIdentitySubringCondition_2 o)
 theorem maxNumCoefficientNorm (o : AllData) : PureShimura.InvariantKernel.AnalyticOnNhdSymCondition :=
   PureShimura.InvariantKernel.R.maxNumInProof (subringSubringLie o)
 theorem coefficientNormInProof_31 (_o : AllData) : PureShimura.InvariantKernel.PosDefSubmoduleCondition :=
@@ -2172,16 +2172,16 @@ theorem cardIdentitySubmoduleMatrix_2 (o : AllData) : PureShimura.InvariantKerne
   PureShimura.FixedLocusForms.V.constOfNotNot (subringConeCondition o) (cardFactorialCoefficientNorm_3 o)
 theorem cardIdentitySubmoduleMatrix (o : AllData) : PureShimura.InvariantKernel.U.ContainsSpecialLinearSubmonoidEnd :=
   PureShimura.InvariantKernel.FiniteDimensionalCardInjAckData.cardIdentity (submoduleMatrixCoefficientNorm_4 o) (submoduleMatrix_39 o) (lieLieTheor o) (subringInProof_46 o) (subringInProof_52 o) (numDenBinaryPolynomial_2 o) (allDataAllData_5 o) (subringCountDen o) (subringCountSubringCondition o) (subringCondition_25 o) (dimCanonicalHeights o) (subringSubringLie_10 o) (cardIdentitySubmoduleMatrix_2 o)
-theorem subringConditionSubmoduleSystem (o : AllData) : PureShimura.FixedLocusForms.ModCastBetaReduceTheory.NumberFieldSubmoduleCondition :=
-  PureShimura.FixedLocusForms.ModCastBetaReduceTheory.fixedFieldMemIcc (subgroupZModLieTheor o) (subringCondition_13 o) (uniformPointsConeCondition_3 o) (allDataTendstoComap_2 o) (submoduleSystem_24 o)
+theorem exists_small_conj_class_reps (o : AllData) : PureShimura.FixedLocusForms.ModCastBetaReduceTheory.NumberFieldSubmoduleCondition :=
+  PureShimura.FixedLocusForms.ModCastBetaReduceTheory.fixedFieldMemIcc (subgroupZModLieTheor o) (subringCondition_13 o) (uniformPointsConeCondition_3 o) (allDataTendstoComap_2 o) (bounded_involution_pairs o)
 theorem triMulIdentity (_o : AllData) : PureShimura.FixedLocusForms.NormedAddCommGroupNormedSpace_16 :=
   PureShimura.FixedLocusForms.triImpl
-theorem mulIdentitySubmoduleSystem (_o : AllData) : PureShimura.FixedLocusForms.SubsemiringDepMatrixCondition_3 :=
+theorem inv_den_and_action_bounds (_o : AllData) : PureShimura.FixedLocusForms.SubsemiringDepMatrixCondition_3 :=
   PureShimura.FixedLocusForms.Bc.mulIdentity_8
-theorem submoduleSystemSubring_2 (o : AllData) : PureShimura.FixedLocusForms.ForAllDataMatrixCondition_3 :=
-  PureShimura.FixedLocusForms.hbcInProof (allDataSubringCondition o) (subringSubringLie o) (allData_12 o) (uniformPointsMatrixCondition_3 o) (submoduleSystem_24 o) (mulIdentitySubmoduleSystem o)
+theorem exists_bounded_fixed_point_comparison (o : AllData) : PureShimura.FixedLocusForms.ForAllDataMatrixCondition_3 :=
+  PureShimura.FixedLocusForms.hbcInProof (allDataSubringCondition o) (subringSubringLie o) (allData_12 o) (uniformPointsMatrixCondition_3 o) (bounded_involution_pairs o) (inv_den_and_action_bounds o)
 theorem subringUniformPoints (o : AllData) : PureShimura.FixedLocusForms.SubMembershipMatrixCondition :=
-  PureShimura.FixedLocusForms.V.mulEqZero_3 (subringInProof_46 o) (subringSubringLie o) (ackBoundCardFactorial o) (uniformPoints_216 o) (triMulIdentity o) (allDataTendstoComap_2 o) (uniformPointsConeCondition_3 o) (allDataNhdsCondition o) (uniformPointsSubring_3 o) (coneCondition_18 o) (submoduleSystemSubring_2 o) (submoduleSystem_24 o)
+  PureShimura.FixedLocusForms.V.mulEqZero_3 (subringInProof_46 o) (subringSubringLie o) (ackBoundCardFactorial o) (uniformPoints_216 o) (triMulIdentity o) (allDataTendstoComap_2 o) (uniformPointsConeCondition_3 o) (allDataNhdsCondition o) (uniformPointsSubring_3 o) (coneCondition_18 o) (exists_bounded_fixed_point_comparison o) (bounded_involution_pairs o)
 theorem forAllDataBijectiveIdentity (_o : AllData) : PureShimura.FixedLocusForms.ExpConditionForAllDataCondition :=
   PureShimura.FixedLocusForms.hSHD
 theorem forAllDataBijectiveIdentity_2 (o : AllData) : PureShimura.InvariantKernel.SubmoduleMatrixAlgebraicCondition :=
@@ -2199,7 +2199,7 @@ theorem projSubring_3 (o : AllData) : PureShimura.InvariantKernel.SubmoduleTrans
 theorem polynomialIdentitySubring_5 (o : AllData) : PureShimura.W.SubmoduleIsSaturatedCondition :=
   PureShimura.SupportMonomialCondition_2.polynomialIdentity_2 (subringInProof_46 o) (allDataSubringCondition o) (subringSubringLie o) (subgroupZModLieTheor o) (ackBoundCardFactorial o) (uniformPoints_216 o) (haveITorsionPoints_2 o) (projSubring_3 o)
 theorem stdSubring (o : AllData) : PureShimura.FixedLocusForms.ForAllDataCondition_4 :=
-  PureShimura.FixedLocusForms.Std.hasFDerivAtIdentity (subringInProof_46 o) (allDataSubringCondition o) (subringSubringLie o) (subgroupZModLieTheor o) (ackBoundCardFactorial o) (allData_12 o) (subringCondition_13 o) (forAllDataBijectiveIdentity_2 o) (cardFactorialCoefficientNorm_3 o) (polynomialIdentitySubring_5 o) (submoduleSystem_24 o)
+  PureShimura.FixedLocusForms.Std.hasFDerivAtIdentity (subringInProof_46 o) (allDataSubringCondition o) (subringSubringLie o) (subgroupZModLieTheor o) (ackBoundCardFactorial o) (allData_12 o) (subringCondition_13 o) (forAllDataBijectiveIdentity_2 o) (cardFactorialCoefficientNorm_3 o) (polynomialIdentitySubring_5 o) (bounded_involution_pairs o)
 theorem expCondition_13 (o : AllData) : PureShimura.FixedLocusForms.ExpCondition_17 :=
   forAllDataBijectiveIdentity o (stdSubring o) (allDataNhdsCondition o)
 theorem subringExpCondition_2 (_o : AllData) : PureShimura.FixedLocusForms.NormedAddCommGroupNormedSpace :=
@@ -2209,9 +2209,9 @@ theorem subringExpCondition_3 (o : AllData) : PureShimura.FixedLocusForms.SpanFo
 theorem subringCondition_19 (_o : AllData) : PureShimura.FixedLocusForms.DifferentiableContinuousCondition :=
   PureShimura.FixedLocusForms.circleMapInProof_2
 theorem subringSubringLie_16 (o : AllData) : PureShimura.FixedLocusForms.LocMeasureCondition_3 :=
-  PureShimura.FixedLocusForms.ModCastBetaReduceTheory.linearIndependentIdentity (subringInProof_46 o) (subringLie o) (lieLieTheor o) (subringConditionSubmoduleSystem o) (subringSubringLie_13 o) (subringCondition_12 o) (dimCanonicalHeights o) (forAllDataSubgroupZMod o) (subringUniformPoints o) (subringExpCondition_3 o) (subringCondition_19 o)
+  PureShimura.FixedLocusForms.ModCastBetaReduceTheory.linearIndependentIdentity (subringInProof_46 o) (subringLie o) (lieLieTheor o) (exists_small_conj_class_reps o) (subringSubringLie_13 o) (subringCondition_12 o) (dimCanonicalHeights o) (forAllDataSubgroupZMod o) (subringUniformPoints o) (subringExpCondition_3 o) (subringCondition_19 o)
 theorem factorialBoundSubring_2 (o : AllData) : PureShimura.FixedLocusForms.NumberFieldGeneralPositionCondition :=
-  PureShimura.FixedLocusForms.ModCastBetaReduceTheory.factorialBound_4 (subringInProof_46 o) (subringLie o) (lieLieTheor o) (subringConditionSubmoduleSystem o) (dimCanonicalHeights o) (forAllDataSubgroupZMod o) (subringSubringLie_16 o)
+  PureShimura.FixedLocusForms.ModCastBetaReduceTheory.factorialBound_4 (subringInProof_46 o) (subringLie o) (lieLieTheor o) (exists_small_conj_class_reps o) (dimCanonicalHeights o) (forAllDataSubgroupZMod o) (subringSubringLie_16 o)
 theorem relValuationBound (_o : AllData) : PureShimura.W.MvPolynomialCardCondition :=
   PureShimura.W.LtPowSelfAddOneLeExpTheory.rel
 theorem valuationBoundSubringCondition (o : AllData) : PureShimura.InvariantKernel.SubmonoidEndIntermediateField :=
@@ -2234,7 +2234,7 @@ theorem matrixLamChart_3 (_o : AllData) : PureShimura.AlgebraicCoordinates.YUCon
   PureShimura.AlgebraicCoordinates.posFintypeCardLeFinrank
 theorem matrixLamChart (o : AllData) : PureShimura.W.ElimIsHomogeneousCondition :=
   matrixLamChart_3 o (allDataLieTheor o)
-theorem matrixLamChart_2 (o : AllData) : PureShimura.W.ProConditionRelativeInequalityAt :=
+theorem matrixLamChart_2 (o : AllData) : PureShimura.W.BoundedJacobianScaling :=
   matrixLam_2 o (allDataLieTheor o) (subringConditionAllData o) (matrixLamChart o)
 theorem chartFrame (_o : AllData) : PureShimura.AlgebraicCoordinates.T2SpaceCondition_2 :=
   PureShimura.AlgebraicCoordinates.K.chartImpl
@@ -2255,7 +2255,7 @@ theorem theoreAllData (o : AllData) : PureShimura.AlgebraicCoordinates.Different
 theorem subgroupTower_2 (_o : AllData) : PureShimura.W.DifferentiableOnMetricCondition_2 :=
   PureShimura.W.ballHasDerivAt
 theorem subgroupTower (o : AllData) : PureShimura.W.TendstoFilterCondition_2 :=
-  PureShimura.LT.A.subgroupInProof.towerImpl (subgroupTower_2 o)
+  PureShimura.LT.A.subgroupInProof.zero_free_polydisc_of_logDeriv_bound (subgroupTower_2 o)
 theorem theore (_o : AllData) : PureShimura.W.MvPolynomialVolumeCondition :=
   PureShimura.W.succVolume
 theorem lieTheorSubgroupTower (_o : AllData) : PureShimura.W.MvPolynomialVolumeCondition_2 :=
@@ -2370,7 +2370,7 @@ theorem smallSubalgebraMatrix (o : AllData) : PureShimura.PadicFrobenius.Coprime
   PureShimura.PadicFrobenius.A.small (mulMembershipSubalgebra o) (subalgebraMatrix_16 o) (logPosSubalgebra o) (submoduleSubalgebraMatrix o) (vIdentitySubalgebra o) (subalgebraInProof_55 o) (hcoordEach_3 o) (forAllData_3 o) (valuationBound_50 o) (fun _ => (topLie_6 o))
 theorem valuationIffSubalgebra_2 (o : AllData) : PureShimura.PadicFrobenius.MvPolynomialSubgroupCondition_10 :=
   PureShimura.PadicFrobenius.B.valuationIff_2 (subalgebraInProof_137 o) (subalgebraInProof_55 o)
-theorem subalgebraMatrixSubalgebra_3 (o : AllData) : PureShimura.PadicFrobenius.SubringRelativeInequalityAtCondition :=
+theorem subalgebraMatrixSubalgebra_3 (o : AllData) : PureShimura.PadicFrobenius.TorusCentralizerCountBound :=
   PureShimura.PadicFrobenius.hMap_11.selGrpGrp (schemeSettingHcHbase o) (schemeSettingCoefficientNorm o) (mvPolynomialHcMin o) (hcMinCoefficientNorm o) (mulMembershipSubalgebra o) (polynomialIdentityIdealSpan o) (submoduleSubalgebraMatrix o) (idealSpanIdealIdentity o) (subalgebraMatrix_11 o) (subalgebraMatrix_16 o) (subgroupZModSubmodule o) (vIdentitySubalgebra o)
 theorem subalgebraValuationCore (o : AllData) (S : PureShimura.EvenAevalIdentityValuationData) : PureShimura.PadicFrobenius.BoxSubmoduleCondition S :=
   subalgebraValuation o S (coreInProof_88 o S) (subgroupCondition_10 o S) (frameSubmoduleSubmoduleLie o S) (subalgebraFCondition_3 o) (subalgebraMatrixSubalgebra_5 o) (smallSubalgebraMatrix o) (valuationIffSubalgebra_2 o) (subalgebraMatrixSubalgebra_3 o)
@@ -2382,8 +2382,8 @@ theorem subringSubMembership_2 (o : AllData) : PureShimura.Z.SubringSubCondition
   PureShimura.Z.subringInProof.subMembership (subringInProof_46 o) (subringLie o) (powerSeriesCoefficientNorm o) (subringOverSpec o) (subringOverSpec_2 o)
 theorem torAdjoinMembership_2 (o : AllData) : PureShimura.H.TorsionPointsIsOfFinAddOrder :=
   PureShimura.H.MaxStepsIsLeTheory.tor (allDataHcomapRange o)
-theorem binaryPolynomial_8 (_o : AllData) : PureShimura.BinaryPolynomialImpl.NumberFieldValuationSubringCondition :=
-  PureShimura.BinaryPolynomialImpl.binaryPolynomial_4
+theorem binaryPolynomial_8 (_o : AllData) : PureShimura.MatrixLieAlgebras.NumberFieldValuationSubringCondition :=
+  PureShimura.MatrixLieAlgebras.binaryPolynomial_4
 theorem subalgebraInProof_248 (_o : AllData) : PureShimura.SpecialPointFrobenius.PrimeNatDegreeCondition_2 :=
   PureShimura.SpecialPointFrobenius.SubgroupMatRangeMatData.types
 theorem matrixMvPolynomial_24 (o : AllData) (S : PureShimura.EvenAevalIdentityValuationData) : PureShimura.MulFinTwoEtaFinTwoTheory.SubalgebraSubmoduleCondition S :=
@@ -2394,7 +2394,7 @@ theorem subgroupZModLie_2 (o : AllData) (S : PureShimura.EvenAevalIdentityValuat
   PureShimura.IsLeastCondition.hasDerivAtEqEta (S := S) (powerSeriesCoefficientNorm o) (subgroupZMod_29 o) (subgroupZModEvalIff_2 o) (subgroupZModModel o) (subgroupZMod_32 o) (lieInProof_11 o) (lieInProof_10 o) (subringInProof_46 o) (subringLie o) (lieSubringLie o) (lieLieTheor o) (lieHcMin o) (lieHcMin_3 o) (subgroupZMod_19 o) (canonicalHeightsSubgroupZMod o) (lieSubring o) (subgroupZMod_24 o) (subgroupZMod_33 o) (subringInProof_52 o) (subringSubringSubmodule o) (mvPolynomialInProof_79 o) (mvPolynomialInProof_68 o) (subgroupZModSubmodule_2 o) (subgroupZModYPairCondition o) (mvPolynomialInProof_48 o) (canonicalHeights_7 o) (lieLieTheor_2 o) (lieCanonicalHeights_2 o) (subgroupZMod_14 o) (mvPolynomialInProof_66 o) (mvPolynomialCanonicalHeights o) (uniformBoundsSubringLie o) (submoduleMatrixCanonicalHeights o) (subgroupZModSubgroup o) (yUCondition o) (subgroupZModSubmodule o) (subgroupZModSubgroup_2 o) (forAllDataSubring_2 o) (submoduleLie o) (subgroupZMod_22 o) (subgroupZMod_30 o) (subgroupZMod_48 o) (subgroupZMod_61 o) (subgroupZMod_42 o) (subringFullCondition o) (subgroupZMod_31 o) (subgroupZModHscalar o) (subringSubgroupZMod o) (canonicalHeightsMvPolynomial o) (lieTheor o) (allDataHcomapRange o) (subringInProof_196 o) (submoduleMatrixCoefficientNorm o) (binaryPolynomialSubmoduleMatrix o) (lieLieTheor_3 o) (lieTheorSubring_2 o) (subgroupZMod_17 o) (subgroupZModTypCondition o)
 theorem submoduleInProof_618 (_o : AllData) : PureShimura.InvariantKernel.submoduleInProof_11 :=
   PureShimura.InvariantKernel.IsPrincipalLocalizationTheory.mvPowerSeriesDvdDiagonal
-theorem squarefreeConditionAlgebIdentity (o : AllData) : PureShimura.NumberFieldDifferentiableOnCondition :=
+theorem squarefreeConditionAlgebIdentity (o : AllData) : PureShimura.UniformZeroFreeStrip :=
   GivenLeafTheory.valuationSubringValuation (theorTheorTop o)
 theorem squarefreeConditionAlgebIdentity_2 (_o : AllData) (S : PureShimura.EvenAevalIdentityValuationData) : PureShimura.E.SubalgebraNumberFieldCondition S :=
   PureShimura.E.SquarefreeCondition.baseThreePos_4 (S := S)
@@ -2420,7 +2420,7 @@ theorem forAllDataSubmoduleMatrix_2 (_o : AllData) : PureShimura.Z.IdealMvPolyno
   PureShimura.Z.A.analyticAtConstOfForall
 theorem forAllDataSubmoduleMatrix (_o : AllData) : PureShimura.InvariantKernel.CharZeroIsNilpotentCondition :=
   PureShimura.InvariantKernel.M.isNilpotentExpIdentity
-theorem forAllData_13 (o : AllData) : PureShimura.SpecialClosureComplexity.ForAllDataInProof.PostCarrier :=
+theorem forAllData_13 (o : AllData) : PureShimura.SpecialClosureComplexity.ForAllDataInProof.CollectedInputs :=
   ⟨(allDataHcomapRange o), ⟨(powerSeriesCoefficientNorm o), ⟨(submoduleMatrix_29 o), ⟨(submoduleMatrix_34 o), ⟨(submoduleMatrixHselfUnfold_2 o), ⟨(subgroupInProof_33 o), ⟨(submoduleMatrixHselfUnfold o), ⟨(binaryPolynomial_2 o), ⟨(schemeSettingHcHbase o), ⟨(coefficientNormInProof_6 o), ⟨(schemeSettingCoefficientNorm o), ⟨(valuationBound_50 o), ⟨(forAllData_3 o), ⟨(hcoordEach_3 o), ⟨(lieMatrixCondition_2 o), ⟨(lieTheorSubring o), ⟨(subringCount o), ⟨(findLie o), ⟨(subringSubgroupZMod o), ⟨(mvPolynomialCanonicalHeights o), ⟨(submoduleMatrixCanonicalHeights o), ⟨(uniformBoundsSubringLie o), ⟨(yUCondition o), ⟨(subgroupZModSubmodule o), ⟨(canonicalHeights_7 o), ⟨(lieLieTheor o), ⟨(lieLieTheor_2 o), ⟨(lieCanonicalHeights_2 o), ⟨(lieHcMin o), ⟨(lieHcMin_3 o), ⟨(canonicalHeightsSubgroupZMod o), ⟨(subgroupZMod_19 o), ⟨(findFindLie o), ⟨(canonicalHeightsMvPolynomial_2 o), ⟨(canonicalHeightsMvPolynomial o), ⟨(canonicalHeightsMvPolynomial_4 o), ⟨(lieInProof_11 o), ⟨(lieInProof_10 o), ⟨(lieTheor o), ⟨(lieLieTheor_3 o), ⟨(lieTheorSubring_2 o), ⟨(subringInProof_46 o), ⟨(subringInProof_52 o), ⟨(subringInProof_87 o), ⟨(subringInProof_137 o), ⟨(subringInProof_107 o), ⟨(subringLie o), ⟨(lieSubringLie o), ⟨(lieSubring o), ⟨(mvPolynomialInProof_68 o), ⟨(mvPolynomialInProof_48 o), ⟨(mvPolynomialInProof_231 o), ⟨(lieSubringLie_2 o), ⟨(canonicalHeights_46 o), ⟨(subgroupZModHscalar o), ⟨(subgroupZModModel o), ⟨(subgroupZMod_21 o), ⟨(subgroupZMod_37 o), ⟨(subgroupZMod_46 o), ⟨(subgroupZMod_31 o), ⟨(subgroupZModTypCondition o), ⟨(subgroupZModSubmodule_2 o), ⟨(subgroupZModYPairCondition o), ⟨(subgroupZMod_14 o), ⟨(subgroupZModMatrixCondition o), ⟨(subgroupZMod_59 o), ⟨(subgroupZMod_41 o), ⟨(subgroupZMod_61 o), ⟨(subgroupZMod_40 o), ⟨(subgroupZMod_35 o), ⟨(subgroupZMod_23 o), ⟨(subgroupZMod_25 o), ⟨(subgroupZMod_32 o), ⟨(subgroupZMod_24 o), ⟨(subgroupZMod_33 o), ⟨(subalgebraInProof_164 o), ⟨(forAllDataSubring o), ⟨(subringLieSubmoduleCondition_2 o), ⟨(forAllDataLow o), ⟨(lieLie o), ⟨(forAllDataSubmoduleMatrix_2 o), ⟨(subringInProof_100 o), ⟨(topLie_5 o), ⟨(subringCanonicalHeights o), ⟨(allDataSubringCondition o), ⟨(subringSubringLie o), ⟨(ackBoundCardFactorial o), ⟨(matrixCondition_73 o), ⟨(uniformPoints_216 o), (forAllDataSubmoduleMatrix o)⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩
 theorem matrixMvPolynomial_23 (o : AllData) (S : PureShimura.EvenAevalIdentityValuationData) : PureShimura.SpecialClosureComplexity.SubalgebraPrimeCondition_2 S :=
   ((PureShimura.SpecialClosureComplexity.ForAllDataInProof.all (S := S) (forAllData_13 o) (frameSubmodule_3 o S) (extInProof_109 o S)).2).1
@@ -2494,7 +2494,7 @@ theorem isoCoreHcoordEach (o : AllData) (S : PureShimura.EvenAevalIdentityValuat
   PureShimura.SpecialClosureComplexity.R.isoCore (S := S) (hcoordEach_3 o) (canonicalHeights_7 o) (lieLieTheor_2 o) (lieCanonicalHeights_2 o) (canonicalHeightsSubgroupZMod o) (subgroupZModModel o) (subgroupZMod_23 o) (subgroupZModSubmodule o) (subgroupZMod_25 o) (subgroupZMod_32 o)
 theorem findLieCanonicalHeights (o : AllData) (S : PureShimura.EvenAevalIdentityValuationData) : PureShimura.SpecialClosureComplexity.ExtSubalgebraCondition S :=
   PureShimura.SpecialClosureComplexity.R.polynomialIdentityEqIdeal (S := S) (lieTheorSubring o) (findLie o) (canonicalHeights_7 o) (lieLieTheor o) (lieLieTheor_2 o) (lieCanonicalHeights_2 o) (lieHcMin o) (findFindLie o) (subgroupZModHscalar o) (subgroupZModModel o) (subgroupZMod_21 o) (subgroupZMod_31 o) (subgroupZModTypCondition o) (subgroupZModSubmodule_2 o) (subgroupZMod_14 o) (subgroupZModMatrixCondition o) (subgroupZMod_40 o) (subgroupZMod_35 o) (subgroupZMod_23 o) (lieMatrixCondition_2 o)
-theorem fullCondition_27 (o : AllData) (S : PureShimura.EvenAevalIdentityValuationData) : PureShimura.GaloisRepresentations.ExtArtinLSeriesCondition S :=
+theorem fullCondition_27 (o : AllData) (S : PureShimura.EvenAevalIdentityValuationData) : PureShimura.GaloisRepresentations.SmallFrobeniusPrimeStep S :=
   PureShimura.GaloisRepresentations.B.polynomialIdentityLog (S := S) (fun _ => (fullCondition_18 o)) (fullCondition_17 o) (fullCondition_13 o) (fullCondition_20 o) (fullCondition_9 o) (fullCondition_19 o) (fullCondition_14 o)
 theorem fullConditionFullCondition_9 (_o : AllData) : PureShimura.SpecialClosureComplexity.NormedFieldCharZeroCondition :=
   PureShimura.SpecialClosureComplexity.expAevalIdentity.addBoundContinuous
@@ -2504,7 +2504,7 @@ theorem fullCondition_62 (o : AllData) : PureShimura.GaloisRepresentations.Valua
   PureShimura.GaloisRepresentations.B1Impl.sepMatrix (lieCanonicalHeights_2 o) (fullCondition_14 o)
 theorem fullCondition_53 (o : AllData) (S : PureShimura.EvenAevalIdentityValuationData) : PureShimura.GaloisRepresentations.SubmoduleSubalgebraCondition_5 S :=
   PureShimura.GaloisRepresentations.B.topFactorialBound (S := S) (fun _ => (fullCondition_18 o)) (fullCondition_17 o) (fullCondition_13 o) (fullCondition_20 o) (fullCondition_9 o) (fullCondition_19 o) (fullCondition_14 o) (fullCondition_23 o) (extInProof_109 o S)
-theorem fullCondition_29 (o : AllData) (S : PureShimura.EvenAevalIdentityValuationData) : PureShimura.GaloisRepresentations.ExtArtinLSeriesCondition_2 S :=
+theorem fullCondition_29 (o : AllData) (S : PureShimura.EvenAevalIdentityValuationData) : PureShimura.GaloisRepresentations.FrobeniusIntegralityStep S :=
   PureShimura.GaloisRepresentations.B.factorialBoundFactorial_2 (S := S) (lieCanonicalHeights_2 o) (fullConditionFullCondition_9 o) (fullCondition_9 o) (fullCondition_19 o) (fullCondition_14 o) (fullCondition_23 o) (fullCondition_11 o) (fullCondition_58 o) (fullCondition_62 o) (fun _ => (fullCondition_53 o S))
 theorem fullCondition_64 (o : AllData) : PureShimura.GaloisRepresentations.SubfieldSubringCondition :=
   PureShimura.GaloisRepresentations.addBound_432 (lieLieTheor o) (lieCanonicalHeights_2 o) (subgroupZModMatrixCondition o)
@@ -2540,19 +2540,19 @@ theorem fullCondition_57 (o : AllData) : PureShimura.GaloisRepresentations.Range
   PureShimura.GaloisRepresentations.subgroupInProof_6.impHa (fullCondition_34 o)
 theorem fullCondition_31 (o : AllData) : PureShimura.GaloisRepresentations.MvPolynomialSubgroupCondition :=
   PureShimura.GaloisRepresentations.B1Impl.oneLtLog (lieCanonicalHeights_2 o)
-theorem fullCondition_37 (o : AllData) (S : PureShimura.EvenAevalIdentityValuationData) : PureShimura.GaloisRepresentations.ArtinLSeriesCondition_6 S :=
-  PureShimura.GaloisRepresentations.subgroupInProof_6.uniformBoundsArtinLSeries (S := S) (fun _ => (fullCondition_49 o)) (fullCondition_56 o) (fullCondition_61 o) (fullCondition_9 o) (fullCondition_57 o) (fullCondition_34 o) (fullCondition_23 o) (fullCondition_64 o) (fullCondition_58 o) (fullCondition_39 o) (fullCondition_31 o)
+theorem fullCondition_37 (o : AllData) (S : PureShimura.EvenAevalIdentityValuationData) : PureShimura.GaloisRepresentations.FrobeniusCongruenceStep S :=
+  PureShimura.GaloisRepresentations.subgroupInProof_6.exists_frobenius_congruence_class (S := S) (fun _ => (fullCondition_49 o)) (fullCondition_56 o) (fullCondition_61 o) (fullCondition_9 o) (fullCondition_57 o) (fullCondition_34 o) (fullCondition_23 o) (fullCondition_64 o) (fullCondition_58 o) (fullCondition_39 o) (fullCondition_31 o)
 theorem fullCondition_43 (_o : AllData) : PureShimura.GaloisRepresentations.DifferentiableDimCondition :=
   PureShimura.GaloisRepresentations.leAntisymmFinrankBound
 theorem fullCondition_52 (_o : AllData) : PureShimura.GaloisRepresentations.DiagonalFMembershipSubalgebra :=
   PureShimura.GaloisRepresentations.A.submodulePderivGt
-theorem fullCondition_40 (o : AllData) (S : PureShimura.EvenAevalIdentityValuationData) : PureShimura.GaloisRepresentations.ArtinLSeriesCondition_8 S :=
+theorem fullCondition_40 (o : AllData) (S : PureShimura.EvenAevalIdentityValuationData) : PureShimura.GaloisRepresentations.FrobeniusLevelBoundStep S :=
   PureShimura.GaloisRepresentations.subgroupInProof_6.valuationBound_5 (S := S) (fun _ => (fullCondition_18 o)) (fullCondition_17 o) (fullCondition_55 o) (fullCondition_9 o) (fullCondition_57 o) (fullCondition_34 o) (fullCondition_23 o) (fullCondition_64 o) (fullCondition_58 o) (fullCondition_39 o) (fullCondition_43 o) (fullCondition_31 o) (fullCondition_52 o) (valuationBound_148 o)
 theorem fullCondition_35 (_o : AllData) : PureShimura.GaloisRepresentations.ValuationSubringIsHomogeneous :=
   PureShimura.GaloisRepresentations.B1Impl.impCoprimeFactorialOfLt
 theorem fullCondition_45 (o : AllData) : PureShimura.GaloisRepresentations.FiniteDimensionalFinrankCondition_2 :=
   PureShimura.GaloisRepresentations.isFractionRingIsAlgebraicIff (fullConditionFullCondition_8 o)
-theorem fullCondition_36 (o : AllData) (S : PureShimura.EvenAevalIdentityValuationData) : PureShimura.GaloisRepresentations.ArtinLSeriesCondition_10 S :=
+theorem fullCondition_36 (o : AllData) (S : PureShimura.EvenAevalIdentityValuationData) : PureShimura.GaloisRepresentations.FrobeniusDataTransferStep S :=
   PureShimura.GaloisRepresentations.MvPowerSeriesMonomialCondition.matrixAckMembership (S := S) (canonicalHeights_7 o) (lieCanonicalHeights_2 o) (fullCondition_35 o) (fullCondition_45 o) (fullCondition_23 o) (fullCondition_19 o) (fullCondition_34 o) (fullCondition_39 o) (fullCondition_31 o) (fullCondition_58 o) (fullCondition_64 o) (fullConditionFullCondition_8 o)
 theorem fullCondition_48 (o : AllData) : PureShimura.GaloisRepresentations.MatrixContainsSpecialLinearCondition :=
   PureShimura.GaloisRepresentations.B1Impl.continuousLinearMapProj (lieCanonicalHeights_2 o)
@@ -2565,7 +2565,7 @@ theorem fullCondition_59 (o : AllData) (S : PureShimura.EvenAevalIdentityValuati
 theorem subalgebraInProof_206 (o : AllData) (S : PureShimura.EvenAevalIdentityValuationData) : PureShimura.E.subalgebraInProof_25 S :=
   PureShimura.SpecialClosureComplexity.subalgebraInProof_122 (S := S) (extInProof_109 o S) (subgroupZModCanonicalHeights o) (frameSubgroupZMod o S) (canonicalHeightsSubring_2 o S) (matrixMvPolynomial_23 o S) (elimForAllData o) (forAllDataEngelBound o S) (isoCoreHcoordEach o S) (findLieCanonicalHeights o S) (fullCondition_27 o S) (fullCondition_29 o S) (fullCondition_42 o S) (fullCondition_32 o S) (fullCondition_37 o S) (fullCondition_40 o S) (fullCondition_36 o S) (fullCondition_51 o S) (fullCondition_59 o S)
 theorem topSubmoduleCondition_4 (o : AllData) (S : PureShimura.EvenAevalIdentityValuationData) : PureShimura.Top.SubmoduleCondition_17 S :=
-  PureShimura.BinaryPolynomialImpl.ForAllDataInProof.all (S := S) (powerSeriesCoefficientNorm o) (coefficientNormInProof_6 o) (schemeSettingCoefficientNorm o) (hselfUnfoldAllData o) (hselfUnfold_2 o) (hselfUnfold_3 o) (mvPolynomialAllData o) (mvPolynomialInProof_62 o) (mvPolynomialHcMin_3 o) (coefficientNormHselfUnfold_7 o) (schemeSettingHcHbase o) (mvPolynomialHcMin_2 o) (mvPolynomialHcMin o) (mvPolynomialInProof_171 o) (hcMinCoefficientNorm o) (schemeSettingSubmoduleMatrix_2 o) (coefficientNormInProof_7 o) (coefficientNormSchemeSetting o) (subIffBoundBound o) (subIff_32 o) (subgroupZMod_74 o) (hcoordEach_3 o) (lieInProof_70 o) (lieMatrixCondition o) (canonicalHeights_7 o) (lieLieTheor o) (lieCanonicalHeights_2 o) (lieHcMin_3 o) (canonicalHeightsSubgroupZMod o) (subalgebraInProof_165 o) (subgroupZMod_73 o) (subgroupZModSubgroup o) (yUCondition o) (subgroupZModSubmodule o) (subgroupZMod_25 o) (subgroupZModDerivationCondition o) (subgroupZModHscalar o) (subgroupZModModel o) (subgroupZMod_21 o) (subgroupZMod_31 o) (subgroupZModTypCondition o) (subgroupZModSubmodule_2 o) (subgroupZMod_23 o) (subgroupZMod_14 o) (subgroupZModYPairCondition o) (subgroupZModSubmodule_4 o) (subgroupZMod_78 o) (topInProof_33 o) (subalgebraInProof_89 o) (subalgebraInProof_62 o) (subalgebraInProof_55 o) (subalgebraInProof_94 o) (subalgebraInProof_107 o) (subalgebraInProof_124 o S) (fullCondition_13 o) (fullCondition_20 o) (fullCondition_9 o) (fun _ => (fullCondition_18 o)) (fullCondition_17 o) (fullCondition_23 o) (fullCondition_19 o) (fullCondition_14 o) (fullCondition_11 o) (fullCondition_12 o) (extInProof_109 o S) (matrixMvPolynomial_23 o S) (subalgebraInProof_206 o S)
+  PureShimura.MatrixLieAlgebras.ForAllDataInProof.all (S := S) (powerSeriesCoefficientNorm o) (coefficientNormInProof_6 o) (schemeSettingCoefficientNorm o) (hselfUnfoldAllData o) (hselfUnfold_2 o) (hselfUnfold_3 o) (mvPolynomialAllData o) (mvPolynomialInProof_62 o) (mvPolynomialHcMin_3 o) (coefficientNormHselfUnfold_7 o) (schemeSettingHcHbase o) (mvPolynomialHcMin_2 o) (mvPolynomialHcMin o) (mvPolynomialInProof_171 o) (hcMinCoefficientNorm o) (schemeSettingSubmoduleMatrix_2 o) (coefficientNormInProof_7 o) (coefficientNormSchemeSetting o) (subIffBoundBound o) (subIff_32 o) (subgroupZMod_74 o) (hcoordEach_3 o) (lieInProof_70 o) (lieMatrixCondition o) (canonicalHeights_7 o) (lieLieTheor o) (lieCanonicalHeights_2 o) (lieHcMin_3 o) (canonicalHeightsSubgroupZMod o) (subalgebraInProof_165 o) (subgroupZMod_73 o) (subgroupZModSubgroup o) (yUCondition o) (subgroupZModSubmodule o) (subgroupZMod_25 o) (subgroupZModDerivationCondition o) (subgroupZModHscalar o) (subgroupZModModel o) (subgroupZMod_21 o) (subgroupZMod_31 o) (subgroupZModTypCondition o) (subgroupZModSubmodule_2 o) (subgroupZMod_23 o) (subgroupZMod_14 o) (subgroupZModYPairCondition o) (subgroupZModSubmodule_4 o) (subgroupZMod_78 o) (topInProof_33 o) (subalgebraInProof_89 o) (subalgebraInProof_62 o) (subalgebraInProof_55 o) (subalgebraInProof_94 o) (subalgebraInProof_107 o) (subalgebraInProof_124 o S) (fullCondition_13 o) (fullCondition_20 o) (fullCondition_9 o) (fun _ => (fullCondition_18 o)) (fullCondition_17 o) (fullCondition_23 o) (fullCondition_19 o) (fullCondition_14 o) (fullCondition_11 o) (fullCondition_12 o) (extInProof_109 o S) (matrixMvPolynomial_23 o S) (subalgebraInProof_206 o S)
 theorem topSubgroupTop (o : AllData) (S : PureShimura.EvenAevalIdentityValuationData) : PureShimura.ContainsSpecialLinearCondition S :=
   topSubgroup o (topInProof_33 o) (topInProof_40 o) (topInProof_44 o) S (topSubmoduleCondition_4 o S)
 theorem subgroupSubalgebraSubring_2 (_o : AllData) : PureShimura.H.SubIffHscalarCondition :=
@@ -2684,7 +2684,7 @@ theorem mvPolynomialHcoordEach (o : AllData) : PureShimura.H.SubringCharZeroCond
   PureShimura.H.E.mvPolynomialIffHyperfilter (mvPolynomialInProof_48 o) (matrixIdentitySubgroupRel o) (coefficientNormAllData o)
 theorem mvPolynomialHcoordEach_2 (o : AllData) : PureShimura.H.SubringCharZeroCondition_7 :=
   PureShimura.H.E.colIdentityReplace (mvPolynomialInProof_48 o) (coefficientNormAllData o)
-theorem canonicalHeights_45 (o : AllData) : PureShimura.H.CanonicalHeightsImpl :=
+theorem canonicalHeights_45 (o : AllData) : PureShimura.H.SpecialOrFewDegenerateConjugates :=
   subgroupSubalgebraEquivPerm o (subgroupSubalgebraCanonicalHeights_3 o) (subringLieUniformBounds o) (subgroupRelMvPolynomial o) (subgroupSubalgebra_5 o) (mvPolynomialInProof_253 o) (spanBoundMvPolynomial o) (mvPolynomialHcoordEach o) (mvPolynomialHcoordEach_2 o) (hcoordEach_5 o) (coefficientNormAllData o) (coefficientNormInProof_8 o) (ncardCardIdealCondition o) (idealConditionCoefficientNorm o) (equivPerm_12 o)
 theorem uniformPointsSubgroupSubalgebra_2 (o : AllData) : PureShimura.H.SubringNumberFieldCondition :=
   hcomapRangeForAllData_2 o (forAllDataStar_3 o) (forAllDataStar_2 o) (forAllDataStar o) (relSubgroupRel o) (idealConditionAll o) (allSubgroupRel o) (allAdjoinMembership o) (uniformPoints_39 o) (subgroupSubalgebra_5 o) (canonicalHeights_45 o)
@@ -2757,7 +2757,7 @@ theorem submoduleCanonicalHeights_2 (o : AllData) (S : PureShimura.EvenAevalIden
 theorem subgroupSubalgebraSpanBound (o : AllData) (S : PureShimura.EvenAevalIdentityValuationData) : PureShimura.AffineHeightInlIdentityCondition S :=
   PureShimura.MonodromyBounds.idealMembershipAddBound (S := S) (subgroupSubalgebraSubring_2 o) (fun S => (forAllDataSubring_3 o S)) (hcomapRangeForAllData o) (lieLieTheor o) (forAllData_3 o) (uniformPointsSubgroupSubalgebra_2 o) (spanBound_21 o) (spanBoundAllHscalar o) (aevalIffSubgroupZMod o) (subgroupZModSubgroup o) (subgroupZModSubmodule o) (fun S => (submoduleCanonicalHeights_2 o S)) (topSubgroupTop o S)
 theorem elimInProof_134 (o : AllData) : GivenLeafTheory.sumsTailGt :=
-  Nonempty.elim (subgroupSubalgebraSubring o) fun S => GivenLeafTheory.fueterPolyaConjectureStatement (S := S) (lieSubringLie_3 o) (topSubgroupTop o S) (subgroupSubalgebraSpanBound o S)
+  Nonempty.elim (subgroupSubalgebraSubring o) fun S => GivenLeafTheory.zilberPink_of_witness (S := S) (lieSubringLie_3 o) (topSubgroupTop o S) (subgroupSubalgebraSpanBound o S)
 
-theorem t3Impl : DedekindZetaIsArithFrobAtTheory_2.KeepCondition → PureShimura.ZilberPink := fun h => elimInProof_134 ⟨h.valuationSubringValuation, h.ch⟩ ()
+theorem t3Impl : DedekindZetaIsArithFrobAtTheory_2.AnalyticInputs → PureShimura.ZilberPink := fun h => elimInProof_134 ⟨h.zeroFreeStrip, h.ch⟩ ()
 end PureShimuraProof

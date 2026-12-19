@@ -39,10 +39,10 @@ theorem evalEqZero_178 (he : ∀ R, ∃ h, PureShimuraBounds.K.IsComplToBilinCon
   exact u ⟨_, (PureShimuraBounds.K.IsComplToBilinCondition.aevalLeTotalDegree_3 (Option.rec (by simp) fun _ => (MvPolynomial.totalDegree_X _).le) R).trans d, (ev _).trans_ne w,
     fun v' i' y => (ev _).trans (by have := z ⟨v', i'⟩; rw [← y] at this ⊢; exact this)⟩
 variable {n g r M : ℕ} {B : SubmoduleFinAttributeCandData g} {κ : Type} [Fintype κ] {θ : MatrixMvPolynomialCondition B.D.n ℝ → κ → ℂ} {D : Datum n} {μ₀ : MatrixMvPolynomialCondition n ℂ} {𝔲 : OptimalSubvarieties.Sub r}
-  (auImpl : SubfieldCountableCondition) (fx : CharZeroIntermediateFieldCondition_7) (im : ComapIdentityOfRealCondition) (h₀ : μ₀ ∈ pts D) (e : RankMatrixCondition D μ₀ r B 𝔲) (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieCanonicalHeightsAddBoundGraphData) (totalDegreeIffEval : IsAlgClosedMvPolynomialCondition_2) {Γ : Subgroup (memPts n)}
+  (auImpl : SubfieldCountableCondition) (fx : CharZeroIntermediateFieldCondition_7) (im : ComapIdentityOfRealCondition) (h₀ : μ₀ ∈ periodPoints D) (e : RankMatrixCondition D μ₀ r B 𝔲) (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieCanonicalHeightsAddBoundGraphData) (argumentInProof_518 : IsAlgClosedMvPolynomialCondition_2) {Γ : Subgroup (memPts n)}
   (gp : e.SubgroupSubMembershipCondition M Γ) {c hMinpolyIdentityPar hBaseInProof_4} (valuationLtOne : OptimalSubvarieties.ValuationCondition g M c hMinpolyIdentityPar) (b : B.D.Base M θ hBaseInProof_4) (k : ℕ) (s : Finset (MatrixMvPolynomialCondition n ℚ)) {G : MonodromyFramework.MatrixMvPolynomialMatrixZeroLocus} {Φ π}
   (h : subalgebraInProof_8 M (e.σ '' hermitianDomain D μ₀) G Φ π)
-include auImpl fx im h₀ a y totalDegreeIffEval gp valuationLtOne b h in
+include auImpl fx im h₀ a y argumentInProof_518 gp valuationLtOne b h in
 theorem evalEqZero_108 (he : ∀ R, ∃ h, PureShimuraBounds.K.IsComplToBilinCondition.ContDiffPosOutBoundedContinuousData ℂ R h) (subringInProof_19 : subringInProof_16) (M0 : 0 < M) {𝒯} (minpolyIdentity : SiegelModularVarieties.F.ModelInProof (B.X r) (intermediateFieldIdentity (co M) θ) 𝒯)
     (mvPolynomialInProof_9 : SiegelModularVarieties.F.Subvariety (B.X r) (isHomogeneousIdentity (intermediateFieldIdentity (co M) θ)) (fixedFieldMemIcc M (e.σ '' hermitianDomain D μ₀))) : ∀ᶠ d in atTop, ∀ f : MatrixMvPolynomialCondition n ℚ → FrameMatrix D μ₀ → ℂ,
       (∀ χ ∈ s, IsForm D μ₀ Γ k χ (f χ)) → ∀ p F, IsFrame D μ₀ p F → ∑ χ ∈ s, f χ F ≠ 0 → ∃ P, SubfieldWittVectorCondition Set.univ d P ∧
@@ -58,7 +58,7 @@ theorem evalEqZero_108 (he : ∀ R, ∃ h, PureShimuraBounds.K.IsComplToBilinCon
       ⟨v, o.om.ge ⟨l, l'.symm.subst (motive := (· ∈ _)) i⟩, l', (congrFun o.x v).trans (congrArg _ l')⟩
   obtain ⟨v₀, n₀, -⟩ := g1 p₀ m₀ finiteIndexInProof_14
   obtain ⟨P, zc⟩ := o.evalIdentity_18 ⟨v₀, n₀⟩
-  obtain ⟨Ψ, t, q⟩ := sumIdentity_306 auImpl fx im h₀ e a y totalDegreeIffEval gp valuationLtOne b k s h c0 o
+  obtain ⟨Ψ, t, q⟩ := sumIdentity_306 auImpl fx im h₀ e a y argumentInProof_518 gp valuationLtOne b k s h c0 o
   obtain ⟨N, w⟩ := evalEqZero_178 he a.G.f.conjInProof_12 U zc o.conn n₀ t
   refine (eventually_ge_atTop ((1 + 𝒰.card) * (N + 1))).mono fun d l f f1 p F m z evalIdentity_4 => ?_
   obtain ⟨φ, q1Impl, q2Impl⟩ := q f f1

@@ -25,7 +25,7 @@ theorem boundedDegree {ι : Type} {e e' : ℕ} {P : MvPolynomial ι ℤ} (h : e 
     Bounded e' P :=
   ⟨hP.1.trans h, hP.2.trans (Nat.pow_le_pow_right (by norm_num) h)⟩
 
-theorem bLePow {G : ℕ → ℕ} (hG : ValuationCondition G) (n b : ℕ) : b ≤ G^[n] b := by
+theorem bLePow {G : ℕ → ℕ} (hG : IsGrowthFunction G) (n b : ℕ) : b ≤ G^[n] b := by
   induction n generalizing b with
   | zero => exact le_rfl
   | succ n ih =>

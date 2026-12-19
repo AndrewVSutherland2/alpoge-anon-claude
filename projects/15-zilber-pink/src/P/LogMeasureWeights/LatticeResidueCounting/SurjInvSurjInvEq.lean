@@ -12,7 +12,7 @@ open ArithmeticProofFramework.ZerosVariant
 noncomputable section
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.ZeroHomSurjInvEqTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ZeroHomSurjInvEqTheory
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 def zModElim {G H : Type} [AddCommGroup G] [AddCommGroup H] (f : G →+ H) (hf : Function.Surjective f) :
@@ -85,4 +85,4 @@ theorem fEqCoeff (w : PairMemDomUpperData L) (β : L ≃ₐ[ℚ] L) {P : Nat.Pri
   rw [← zModEqAdd_8 w β hP n c₁]
   exact aIdentity_112 _ _ a r
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.ZeroHomSurjInvEqTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ZeroHomSurjInvEqTheory

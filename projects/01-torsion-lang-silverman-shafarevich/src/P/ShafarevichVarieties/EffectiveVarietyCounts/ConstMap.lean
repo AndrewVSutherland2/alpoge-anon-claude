@@ -4,16 +4,16 @@ set_option autoImplicit false
 
 noncomputable section
 
-open MvPolynomial NumberField Module SmoothHypersurfaces SmoothHypersurfaces.EffectiveFormImpl ProjectiveVarieties.E ProjectiveVarieties.B ProjectiveVarieties.C ProjectiveVarieties.K.GeneralPositionImpl
+open MvPolynomial NumberField Module SmoothHypersurfaces SmoothHypersurfaces.EffectiveFormImpl ProjectiveVarieties.E ProjectiveVarieties.B ProjectiveVarieties.C ProjectiveVarieties.K.GoodReductionCount
 
 namespace ProjectiveVarieties.L
 
 theorem constMapInProof_2 : ConductorGenConditionEffectiveData → NumberFieldInrBoundCondition → NumberFieldHeightOneSpectrum_13 → IdealBirationalCaseCondition_2 := by
-  rintro o ⟨f, hf, ge⟩ ⟨g, hg, existsCastSubmatrix⟩
+  rintro o ⟨f, hf, ge⟩ ⟨g, hg, argumentInProof_466⟩
   have k := fun {f g} a b => (o.searchInProof f g).2 a b
   refine ⟨fun σ => f (σ + g σ + g σ) + (g σ + 1 + 1), (k (hf.comp (k (k .id hg).1 hg).1) (k (k hg (.const 1)).1 (.const 1)).1).1,
     fun σ N n d K _ _ S sz I hI => ?_⟩
-  obtain ⟨D, l, γ, t, G, t0, t1, e, m, gt, go⟩ := existsCastSubmatrix σ N n d K S I (by omega) hI
+  obtain ⟨D, l, γ, t, G, t0, t1, e, m, gt, go⟩ := argumentInProof_466 σ N n d K S I (by omega) hI
   have nz : ∀ w ∈ S, Ideal.absNorm w.asIdeal ≠ 0 := fun w _ => mt Ideal.absNorm_eq_zero_iff.1 w.ne_bot
   obtain ⟨L, R, _, _, _, _, _, x, u, χ, a1, a2, a3, a4Impl, ackBound_2, ackBound_3, a7⟩ := ge (σ + g σ + g σ) N n D _ _ K G (by omega)
     (Nat.mul_pos t0 (Nat.pos_of_ne_zero (Finset.prod_ne_zero_iff.2 nz))) (e.symm ▸ m) gt go

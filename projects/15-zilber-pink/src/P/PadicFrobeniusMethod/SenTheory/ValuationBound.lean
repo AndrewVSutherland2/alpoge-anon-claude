@@ -32,7 +32,7 @@ theorem Base.finrankEqSubmodule {M M' : IntermediateField K C} (le : M ≤ M') {
       have := norm_pos_iff.1 inlInr_2
       rw [show x - (u + π * z) ^ p = ((x - u ^ p) / N - z ^ p) * N + (N - π ^ p) * z ^ p -
         ((u + π * z) ^ p - u ^ p - (π * z) ^ p) by field_simp; ring]
-      refine coordLeWithZero (add_memInProof ?_ (le_max_of_le_left (mulLeMax c (derivIdealSheafIterate_pow_le z1Impl p)))) (le_max_of_le_left
+      refine coordLeWithZero (add_memInProof ?_ (le_max_of_le_left (mulLeMax c (norm_pow_le_one z1Impl p)))) (le_max_of_le_left
         ((finrankIdentity B.prime u1 (mulLeMax isUnitInProof_122 z1Impl)).trans ((mul_le_of_le_one_right (norm_nonneg _) (mulLeMax isUnitInProof_122 z1Impl)).trans pt)))
       obtain a | a := le_max_iff.1 z2Impl
       · exact le_max_of_le_left (mulLeMax a submoduleMatrix.le)

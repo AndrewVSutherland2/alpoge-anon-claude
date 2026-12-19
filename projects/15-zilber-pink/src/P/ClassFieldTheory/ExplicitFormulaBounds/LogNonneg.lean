@@ -4,7 +4,7 @@ import P.ClassFieldTheory.ExplicitFormulaBounds.IsGreatestIsSquare
 import P.ClassFieldTheory.ExplicitFormulaBounds.AnalyticOrderNatAtCore
 import P.ClassFieldTheory.ExplicitFormulaBounds.PowIdentity
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace Core
 namespace IsCompactContDiffCondition
 
@@ -201,4 +201,4 @@ theorem logNonneg_66 (x : ℝ) (hx : 2 ≤ x) :
 
 end IsCompactContDiffCondition
 end Core
-end DeductionImpl
+end ClassFieldTheory

@@ -3,7 +3,7 @@ import P.EffectiveVojtaInequality.FunctionFieldDerivations.VojtaBound
 noncomputable section
 namespace Arithmetic.AllDegreesForm.UniformVojtaSteps.ExplicitInequalitiesImpl
 open NumberField Height MvPolynomial Module Arithmetic.V
-open Arithmetic.V.EffectiveForm (ValuationCondition Lift Bounded Exceptional TangentImpl matrixDet_3)
+open Arithmetic.V.EffectiveForm (IsGrowthFunction Lift Bounded Exceptional TangentImpl matrixDet_3)
 open Fintype (card)
 
 private theorem supportBound {σ : Type} (P Q : MvPolynomial σ ℤ) :
@@ -53,10 +53,10 @@ private theorem mvPolynomialNeZero_6 {σ : Type} {n : ℕ} (f : Fin n → σ) :
   have := congrArg (fun P : MvPolynomial σ ℤ => P.coeff 0) h
   simp [coeff_zero_X] at this
 
-private theorem bBound_2 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b ≤ G b :=
+private theorem bBound_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b :=
   (Nat.le_add_right b 2).trans ((Nat.le_self_pow (by omega) _).trans (hG.2 b))
 
-private theorem monotoneGtPow_2 {G : ℕ → ℕ} (hG : ValuationCondition G) {i j : ℕ} (hij : i ≤ j) (b : ℕ) :
+private theorem monotoneGtPow_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j : ℕ} (hij : i ≤ j) (b : ℕ) :
     G^[i] b ≤ G^[j] b := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le hij
   rw [Function.iterate_add_apply]
@@ -274,7 +274,7 @@ private theorem logBound_544 (hT : NumberFieldLogCondition) {G G' : ℕ → ℕ}
   set c := G ((g + 2) ^ 2)
   have hgcImpl : g + 1 ≤ c :=
     le_trans (by nlinarith) (bBound_2 hL.1 ((g + 2) ^ 2))
-  have differentiableOnEqExp : Real.log (n + 1) ≤ c := by
+  have argumentInProof_397 : Real.log (n + 1) ≤ c := by
     have h1 : Real.log (n + 1) ≤ n + 1 :=
       (Real.log_le_sub_one_of_pos (by positivity)).trans (by linarith)
     have h2 : ((n : ℝ) + 1) ≤ c := by exact_mod_cast (Nat.succ_le_succ hn).trans hgcImpl

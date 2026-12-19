@@ -22,7 +22,7 @@ theorem natDegreeNeEval_2 {π₁ : κ₂ → κ} {π₂ : κ₂ → ι} {a a' : 
   exact invNeZeroSmulSmul ⟨_, fun z => n (by rw [e, z, zero_smul]), e⟩
 theorem containsSpecialLinearInlIdentity {α : Type} [LstSubgroupCondition ℂ α] {S S' : α → Prop} (h : ElimCardValuationSubringCondition Z S) (l : Z ≤ n) (e : ∀ w, S' w ↔ S w) : ElimCardValuationSubringCondition n S' :=
   P.eqvAddSubmonoid (fun _ _ _ _ q k => (e _).2 (h _ _ _ _ q ((e _).1 k))) l
-variable (z : ContainsSpecialLinearImpl Z)
+variable (z : IsLarge Z)
 include z
 theorem inlIdentity_2 (l : n ≤ Z) {a b : Fin n → ℂ} (u : ∀ i, IsAlgebraicSubringCondition Z (a i)) (v : ∀ i, IsAlgebraicSubringCondition Z (b i)) : IsAlgebraicSubringCondition (A 1 Z) (∑ i, a i * b i) :=
   have : mulIdentity (cardGt z) n 0 := ⟨l⟩

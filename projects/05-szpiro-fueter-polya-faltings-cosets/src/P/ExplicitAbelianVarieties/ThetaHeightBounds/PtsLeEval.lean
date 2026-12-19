@@ -148,7 +148,7 @@ theorem existsFormProdNeZeroIff (h : IntegralIsIntegralDualFormData c δ ω) (ne
   rw [Pi.smul_apply, smul_eq_mul, div_mul_eq_mul_div, eq_div_iff E₀, ← h₁]
   ring
 
-theorem logHeightBound_17 (h : IntegralIsIntegralDualFormData c δ ω) (N₀ : N ≠ 0) (hN : Even N) (mvPolynomialInProof_4 : NumberFieldMatrixCondition_5 g N c')
+theorem logHeightBound_17 (h : IntegralIsIntegralDualFormData c δ ω) (N₀ : N ≠ 0) (hN : Even N) (argumentInProof_490 : NumberFieldMatrixCondition_5 g N c')
     (hy : IdealSpanCondition i y (intermediateFieldInProof_3 N X.Ω)) (hp : ∀ s : L ≃ₐ[ℚ] L, IdealSpanCondition i (s ∘ p) fun b =>
       D.form s b a) {π}
     (hπ : IdealSpanCondition (algebraMap ℚ ℂ) π (matrixGt (matrixInProof_216 (D.trace δ) a))) :
@@ -205,7 +205,7 @@ theorem logHeightBound_17 (h : IntegralIsIntegralDualFormData c δ ω) (N₀ : N
   simp only [Function.comp_def, h₃] at h₅
   rw [logHeight_fun_mul_eq (Function.ne_iff.2 ⟨fun _ => b, pow_ne_zero _ E₀⟩) w₀,
     logHeight_pow] at h₅
-  have h₆ := mvPolynomialInProof_4 L i X.Ω _ y p w X.pNeEval hy hx ⟨_,
+  have h₆ := argumentInProof_490 L i X.Ω _ y p w X.pNeEval hy hx ⟨_,
     div_ne_zero u₀ (mul_ne_zero (pow_ne_zero _ F₀) e₀), funext h₂⟩
   have h₇ := mul_le_mul_of_nonneg_left (h.logHeightBound_10 p) (show (0 : ℝ) ≤ finrank ℚ L *
     (g + 1) by positivity)
@@ -229,7 +229,7 @@ open Height Module
 
 variable {e : ℕ → ℕ} {C : ℕ → ℕ → ℕ} {g k N c r d n : ℕ}
 
-theorem SubgroupRingAutMatrixActionData.MvPolynomialTotalDegreeCondition_7.ringHomLeT (algebraicIndependentIdentity : IsWeightedHomogeneousLogHeightTheory.MvPolynomialCardCondition_3 e C) (mvPolynomialInProof_4 : NumberFieldMatrixCondition_5 g N c)
+theorem SubgroupRingAutMatrixActionData.MvPolynomialTotalDegreeCondition_7.ringHomLeT (argumentInProof_448 : IsWeightedHomogeneousLogHeightTheory.MvPolynomialCardCondition_3 e C) (argumentInProof_490 : NumberFieldMatrixCondition_5 g N c)
     (N₀ : N ≠ 0) (hN : 8 ∣ N)
     {X : SubgroupRingAutMatrixActionData g k ⊤} (sep : X.MvPolynomialTotalDegreeCondition_7 r) (r₀ : r ≠ 0) (hd : d = factorialInProof_15 g k N)
     (hn : n = denseInProof_7 g k N d) (hr : (boundInProof_3 e N d n).factorial ∣ r) :
@@ -296,7 +296,7 @@ theorem SubgroupRingAutMatrixActionData.MvPolynomialTotalDegreeCondition_7.ringH
       (Nat.mul_le_mul deg hF))
     rw [Nat.cast_add] at h₄
     linarith
-  have key := mulLeRange_3 algebraicIndependentIdentity (n := n) (r := formInProof_2 n * d + 1) (p := fun (x : {x | ∀ s, ∃ b,
+  have key := mulLeRange_3 argumentInProof_448 (n := n) (r := formInProof_2 n * d + 1) (p := fun (x : {x | ∀ s, ∃ b,
     D.form s b x ≠ 0}) l =>
       D.trace δ l x) (fun x => matrixInProof_216 (D.trace δ) x) (SubgroupRingAutMatrixActionData.ofFiniteSecGt theta hE E₀ hS)
     (fun j Q hQ z x => evalEqZero_39 (fun l => (theta l).1) hQ
@@ -316,7 +316,7 @@ theorem SubgroupRingAutMatrixActionData.MvPolynomialTotalDegreeCondition_7.ringH
       (Nat.mul_le_mul hj (Nat.mul_le_mul_right _ deg)) hr (fun b hb => z ⟨b, hb⟩) x)
     (η := h - (c + (g + 1) * (3 * d * factorialInProof_26 d) : ℕ)) (by
       positivity) (fun b => low b b.2) fun b π hπ => by
-      refine le_trans ?_ (D.logHeightBound_17 frame N₀ even mvPolynomialInProof_4 hy (hp b b.2) hπ)
+      refine le_trans ?_ (D.logHeightBound_17 frame N₀ even argumentInProof_490 hy (hp b b.2) hπ)
       gcongr
       rw [Fintype.card_sum, Fintype.card_fin]
       omega

@@ -434,15 +434,15 @@ theorem dLePderiv (S : MvPolynomial (Fin (t + 1)) k → Prop)
 
 omit [CharZero k] in
 theorem primeInProof_27 (p : Ideal (MvPolynomial (Fin (t + 1)) k)) (hp : p.IsPrime)
-    {f : MvPolynomial (Fin (t + 1)) k} {d : ℕ} (hf : f ∈ p) (rEqZero : f ≠ 0) (hd : f.IsHomogeneous d)
+    {f : MvPolynomial (Fin (t + 1)) k} {d : ℕ} (hf : f ∈ p) (argumentInProof_438 : f ≠ 0) (hd : f.IsHomogeneous d)
     (hminImpl : ∀ g ∈ p, g ≠ 0 → ∀ e, g.IsHomogeneous e → d ≤ e) : Prime f := by
   refine Irreducible.prime (irreducible_iff.2
     ⟨fun hu => hp.ne_top (Ideal.eq_top_of_isUnit_mem _ hf hu), fun a b hab => ?_⟩)
-  have hF := (SubfieldWittVectorCondition.totalDegreeEqM hd rEqZero).1
+  have hF := (SubfieldWittVectorCondition.totalDegreeEqM hd argumentInProof_438).1
   have ha := SubfieldWittVectorCondition.actionInProof hF ⟨b, hab⟩
   have hb := SubfieldWittVectorCondition.actionInProof hF ⟨a, by rw [hab, mul_comm]⟩
   have hdegImpl : d = a.totalDegree + b.totalDegree :=
-    hd.inj_right (hab ▸ ha.2.mul hb.2) rEqZero
+    hd.inj_right (hab ▸ ha.2.mul hb.2) argumentInProof_438
   rcases hp.mem_or_mem (hab ▸ hf) with h | h
   · have := hminImpl a h ha.1 _ ha.2
     exact Or.inr (isUnitInProof_87 hb.1 (by omega))
@@ -456,10 +456,10 @@ theorem iNePderiv (A : Set (MvPolynomial (Fin (t + 1)) k)) (h1 : ∀ P ∈ A, �
   classical
   obtain ⟨P, absoluteValueInProof_13, polynomialInProof_119⟩ := h2 (X 0) X_prime
   have hP0 : P ≠ 0 := fun h => polynomialInProof_119 (h ▸ dvd_zero _)
-  obtain ⟨f, hf, d, -, rEqZero, hfd, hminImpl, i, hi⟩ := dLePderiv (fun _ => True)
+  obtain ⟨f, hf, d, -, argumentInProof_438, hfd, hminImpl, i, hi⟩ := dLePderiv (fun _ => True)
     (fun _ _ _ => trivial) p hp h0 ⟨P, hA absoluteValueInProof_13, trivial, hP0, h1 P absoluteValueInProof_13⟩
   have hfp : Prime f :=
-    primeInProof_27 p hp hf rEqZero hfd fun g hg hg0 e he => hminImpl g hg trivial hg0 e he
+    primeInProof_27 p hp hf argumentInProof_438 hfd fun g hg hg0 e he => hminImpl g hg trivial hg0 e he
   obtain ⟨P', hHex_4, hCore⟩ := h2 f hfp
   have hPolynomialDistinct : P' ≠ 0 := fun h => hCore (h ▸ dvd_zero _)
   obtain ⟨a, b, hAevalGtElim, hQ⟩ := addNePderiv hfp hCore i.succ
@@ -477,7 +477,7 @@ theorem iNePderiv (A : Set (MvPolynomial (Fin (t + 1)) k)) (h1 : ∀ P ∈ A, �
   obtain ⟨m', hm'⟩ := h1 P' hHex_4
   have hnp : homogeneousComponent n (a * f + b * P') ∈ p := by
     rw [map_add]
-    exact p.add_mem (hcomp a (SubfieldWittVectorCondition.totalDegreeEqM hfd rEqZero).1 hf)
+    exact p.add_mem (hcomp a (SubfieldWittVectorCondition.totalDegreeEqM hfd argumentInProof_438).1 hf)
       (hcomp b (SubfieldWittVectorCondition.totalDegreeEqM hm' hPolynomialDistinct).1 (hA hHex_4))
   obtain ⟨g, hg, -, hAddIdentity_10, -, -, -, j, hj⟩ := dLePderiv (fun g => pderiv i.succ g = 0)
     (fun l g hg => by rw [pderivIdentity_40, hg, map_zero]) p hp h0

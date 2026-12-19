@@ -2,7 +2,7 @@ import P.ArithmeticMiyaokaYau.BranchFrames.FrameConst
 
 noncomputable section
 
-namespace Arithmetic.Parshin.DataImpl
+namespace Arithmetic.Parshin.BranchFrames
 
 open Module FunctionFieldCurves IntermediateField SpecialisationHeights UnivFilterCondition Filter DynamicalSetting Val
 open scoped Classical NNReal
@@ -53,4 +53,4 @@ theorem algebraMapAdjoin : FinrankConditionCutOutInWeight_3 := by
     · have := (SrcCompatAevalIffTgtData.intermediateFieldGt cl ⟨y1Impl, hRLeY.trans h⟩ (.const cl (l' : k))).2
       exact hl' (Finset.mem_image.mpr ⟨y, Finsupp.mem_support_iff.mpr y2, by simpa [X, neg_eq_iff_eq_neg] using this⟩)
 
-end Arithmetic.Parshin.DataImpl
+end Arithmetic.Parshin.BranchFrames

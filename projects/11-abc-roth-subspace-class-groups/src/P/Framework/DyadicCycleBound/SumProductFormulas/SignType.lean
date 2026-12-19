@@ -36,7 +36,7 @@ theorem linearIndependentGt_4 {P : FrameFrameNormData} {k σ₁ nR tNotMem G q�
   have hX : card X = card (submoduleInProof_23 × zMod l) := Fintype.card_congr e
   let ε : (X → F) ≃ (submoduleInProof_23 → submoduleInProof_6 l) := (e.arrowCongr (.refl F)).trans (Equiv.curry ..)
   refine ⟨R, ‹_›, lab, fun κ x => V κ (ε x), ?_, hR, fun factorialBound => ?_⟩
-  · simpa [ε] using argInProof_14.isomorphicImpl_2 ε
+  · simpa [ε] using argInProof_14.comp_equiv ε
   have h1 := h1 factorialBound
   rw [mul_add (linearIndependentInProof factorialBound)] at h1
   have hAddLeL : card submoduleInProof_23 ≤ card X := by

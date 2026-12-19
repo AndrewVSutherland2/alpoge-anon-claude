@@ -2,13 +2,13 @@ import P.DiophantineApplications.WronskianRatioBounds.ValuationNeZeroIffEq
 
 noncomputable section
 namespace Arithmetic.TwoAdicEighthPowers
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs
 
 section
 variable {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F) (v : Valuation F Γ) (δ : F → F)
 
 theorem mulStrictBound_15 [CharZero F] {c : Fin 4 → F} (hNeInProof : ∀ i, c i ≠ 0) (e : c 0 ^ 8 + c 3 ^ 8 = c 1 ^ 8 + c 2 ^ 8)
-    (algebraMapInProof_147 : ∀ i j, i ≠ j → coordinateWronskian D c i j ≠ 0) (hR : FourTermEighthPowers.ToMultisetCondition D v δ c) {i j : Fin 4} (hi : i = 0 ∨ i = 1)
+    (algebraMapInProof_147 : ∀ i j, i ≠ j → coordinateWronskian D c i j ≠ 0) (hR : FourTermEighthPowers.WronskianValuationBounds D v δ c) {i j : Fin 4} (hi : i = 0 ∨ i = 1)
     (hj : j = 2 ∨ j = 3) (hmi : v (c i) = max (v (c 0)) (v (c 1))) (hmjImpl : v (c j) = max (v (c 2)) (v (c 3))) :
     (∀ l, v (c l) * v (coordinateWronskian D c 0 1) < v (c i) * univSup_11 D v c) ∧
       v (c i) * v (coordinateWronskian D c 2 3) < v (c j) * univSup_11 D v c := by
@@ -24,7 +24,7 @@ theorem mulStrictBound_15 [CharZero F] {c : Fin 4 → F} (hNeInProof : ∀ i, c 
   have e2 : c 2 ^ 8 - c 3 ^ 8 = c 0 ^ 8 - c 1 ^ 8 := by linear_combination -e
   have U : (∀ l, v (c l) * v (coordinateWronskian D c 0 1) < v (c i) * E) ∧ v (c i) * v (coordinateWronskian D c 2 3) < v (c j) * E ∧
       v (coordinateWronskian D c 0 1) < E ∧ v (coordinateWronskian D c 2 3) < E := by
-    unfold FourTermEighthPowers.ToMultisetCondition at hR
+    unfold FourTermEighthPowers.WronskianValuationBounds at hR
     split_ifs at hR with hem
     · have hMaxEqDivLtOne : max (v (c 0)) (v (c 1)) < N := (div_lt_one₀ inlInr).1 (by simpa [FourTermEighthPowers.firstPairValuationRatio] using hem)
       have hMaxEqDivEqOneIffEq : max (v (c 2)) (v (c 3)) = N := by
@@ -82,7 +82,7 @@ theorem mulStrictBound_15 [CharZero F] {c : Fin 4 → F} (hNeInProof : ∀ i, c 
         have := hac
         simp only [FourTermEighthPowers.firstPairValuationRatio, hA] at this
         have h' := (div_eq_one_iff_eq hN).1 this
-        simpa [existsFrameFlat] using h'
+        simpa [swapCoordinatePairs] using h'
       have hbe : v (c 0 ^ 8 - c 1 ^ 8) < N ^ 8 := by
         simp only [FourTermEighthPowers.eighthPowerGapRatio, FourTermEighthPowers.eighthPowerDifference] at hnb
         exact (div_lt_one₀ (pow_pos inlInr 8)).1 hnb
@@ -101,21 +101,21 @@ theorem mulStrictBound_15 [CharZero F] {c : Fin 4 → F} (hNeInProof : ∀ i, c 
   exact ⟨U.1, U.2.1⟩
 
 theorem finCasesEq_17 (b : Fin 4 → F) (k l : Fin 4) :
-    coordinateWronskian D (existsFrameFlat b) k l = coordinateWronskian D b (![2, 3, 0, 1] k) (![2, 3, 0, 1] l) := by
+    coordinateWronskian D (swapCoordinatePairs b) k l = coordinateWronskian D b (![2, 3, 0, 1] k) (![2, 3, 0, 1] l) := by
   fin_cases k <;> fin_cases l <;> rfl
 
-theorem leAntisymmFinCasesEq_2 (b : Fin 4 → F) : univSup_11 D v (existsFrameFlat b) = univSup_11 D v b := by
+theorem leAntisymmFinCasesEq_2 (b : Fin 4 → F) : univSup_11 D v (swapCoordinatePairs b) = univSup_11 D v b := by
   apply le_antisymm
-  · obtain ⟨k, l, h⟩ := univSupIdentity_3 D v (existsFrameFlat b)
+  · obtain ⟨k, l, h⟩ := univSupIdentity_3 D v (swapCoordinatePairs b)
     rw [← h, finCasesEq_17]; exact univSupBound D v b _ _
   · obtain ⟨k, l, h⟩ := univSupIdentity_3 D v b
     rw [← h]
     have e : ∀ m : Fin 4, ![2, 3, 0, 1] (![2, 3, 0, 1] m) = m := fun m => by fin_cases m <;> rfl
-    have := univSupBound D v (existsFrameFlat b) (![2, 3, 0, 1] k) (![2, 3, 0, 1] l)
+    have := univSupBound D v (swapCoordinatePairs b) (![2, 3, 0, 1] k) (![2, 3, 0, 1] l)
     rwa [finCasesEq_17, e, e] at this
 
-theorem maxIdentity_50 [CharZero F] {b : Fin 4 → F} (s : FourTermEighthPowers.SubMatrixRelEqCases D b) (side : Bool)
-    (hR : FourTermEighthPowers.ToMultisetCondition D v δ (FourTermEighthPowers.resultantIffRoots side b)) :
+theorem maxIdentity_50 [CharZero F] {b : Fin 4 → F} (s : FourTermEighthPowers.EighthPowerSolution D b) (side : Bool)
+    (hR : FourTermEighthPowers.WronskianValuationBounds D v δ (FourTermEighthPowers.swapPairsIf side b)) :
     (∀ i j, (i = 0 ∨ i = 1) → (j = 2 ∨ j = 3) → v (b i) = max (v (b 0)) (v (b 1)) →
       v (b j) = max (v (b 2)) (v (b 3)) → v (coordinateWronskian D b i j) = univSup_11 D v b) ∧
     max (v (b 2)) (v (b 3)) * v (coordinateWronskian D b 0 1) < max (v (b 0)) (v (b 1)) * univSup_11 D v b ∧
@@ -132,29 +132,29 @@ theorem maxIdentity_50 [CharZero F] {b : Fin 4 → F} (s : FourTermEighthPowers.
   obtain ⟨i0, hi0Impl, hCoeffNeMemSupportIff⟩ := expBound_6
   obtain ⟨j0Impl, hj0, hExpBound_24⟩ := expBound_7
   cases side
-  · have hs : FourTermEighthPowers.resultantIffRoots false b = b := by simp [FourTermEighthPowers.resultantIffRoots]
+  · have hs : FourTermEighthPowers.swapPairsIf false b = b := by simp [FourTermEighthPowers.swapPairsIf]
     rw [hs] at hR
     obtain ⟨U1Impl, U2Impl⟩ := mulStrictBound_15 D v δ hNeInProof e algebraMapInProof_147 hR hi0Impl hj0 hCoeffNeMemSupportIff hExpBound_24
     refine ⟨fun i j hi hj hmi hmjImpl => valuationNeZeroIffEq D v δ hNeInProof e algebraMapInProof_147 hR hi hj hmi hmjImpl, ?_, ?_⟩
     · have := U1Impl j0Impl; rwa [hExpBound_24, hCoeffNeMemSupportIff] at this
     · rwa [hCoeffNeMemSupportIff, hExpBound_24] at U2Impl
-  · have hs : FourTermEighthPowers.resultantIffRoots true b = existsFrameFlat b := by simp [FourTermEighthPowers.resultantIffRoots]
+  · have hs : FourTermEighthPowers.swapPairsIf true b = swapCoordinatePairs b := by simp [FourTermEighthPowers.swapPairsIf]
     rw [hs] at hR
-    have hne' : ∀ i, existsFrameFlat b i ≠ 0 := fun i => by fin_cases i <;> simp [existsFrameFlat, hNeInProof]
-    have e' : existsFrameFlat b 0 ^ 8 + existsFrameFlat b 3 ^ 8 = existsFrameFlat b 1 ^ 8 + existsFrameFlat b 2 ^ 8 := by
-      simp [existsFrameFlat]; linear_combination -e
-    have hOfReal : ∀ i j, i ≠ j → coordinateWronskian D (existsFrameFlat b) i j ≠ 0 := fun i j hij => by
+    have hne' : ∀ i, swapCoordinatePairs b i ≠ 0 := fun i => by fin_cases i <;> simp [swapCoordinatePairs, hNeInProof]
+    have e' : swapCoordinatePairs b 0 ^ 8 + swapCoordinatePairs b 3 ^ 8 = swapCoordinatePairs b 1 ^ 8 + swapCoordinatePairs b 2 ^ 8 := by
+      simp [swapCoordinatePairs]; linear_combination -e
+    have hOfReal : ∀ i j, i ≠ j → coordinateWronskian D (swapCoordinatePairs b) i j ≠ 0 := fun i j hij => by
       rw [finCasesEq_17]; apply algebraMapInProof_147
       fin_cases i <;> fin_cases j <;> simp_all
-    have hA0Impl : existsFrameFlat b 0 = b 2 := rfl
-    have hA1 : existsFrameFlat b 1 = b 3 := rfl
-    have hA2 : existsFrameFlat b 2 = b 0 := rfl
-    have hA3 : existsFrameFlat b 3 = b 1 := rfl
+    have hA0Impl : swapCoordinatePairs b 0 = b 2 := rfl
+    have hA1 : swapCoordinatePairs b 1 = b 3 := rfl
+    have hA2 : swapCoordinatePairs b 2 = b 0 := rfl
+    have hA3 : swapCoordinatePairs b 3 = b 1 := rfl
     have tr : ∀ i j, (i = 0 ∨ i = 1) → (j = 2 ∨ j = 3) → v (b i) = max (v (b 0)) (v (b 1)) →
         v (b j) = max (v (b 2)) (v (b 3)) → v (coordinateWronskian D b i j) = univSup_11 D v b := by
       intro i j hi hj hmi hmjImpl
-      have key : ∀ i' j', (i' = 0 ∨ i' = 1) → (j' = 2 ∨ j' = 3) → existsFrameFlat b i' = b j → existsFrameFlat b j' = b i →
-          coordinateWronskian D (existsFrameFlat b) i' j' = -coordinateWronskian D b i j := by
+      have key : ∀ i' j', (i' = 0 ∨ i' = 1) → (j' = 2 ∨ j' = 3) → swapCoordinatePairs b i' = b j → swapCoordinatePairs b j' = b i →
+          coordinateWronskian D (swapCoordinatePairs b) i' j' = -coordinateWronskian D b i j := by
         intro i' j' hi' hj' h1 h2
         simp only [coordinateWronskian, h1, h2]; ring
       rcases hi with rfl | rfl <;> rcases hj with rfl | rfl
@@ -173,11 +173,11 @@ theorem maxIdentity_50 [CharZero F] {b : Fin 4 → F} (s : FourTermEighthPowers.
            rw [key 1 3 (Or.inr rfl) (Or.inr rfl) rfl rfl, Valuation.map_neg, leAntisymmFinCasesEq_2] at h; exact h)
     refine ⟨tr, ?_, ?_⟩
     ·
-      have sideInProof_7 : ∃ i', (i' = 0 ∨ i' = 1) ∧ v (existsFrameFlat b i') = max (v (existsFrameFlat b 0)) (v (existsFrameFlat b 1)) := by
+      have sideInProof_7 : ∃ i', (i' = 0 ∨ i' = 1) ∧ v (swapCoordinatePairs b i') = max (v (swapCoordinatePairs b 0)) (v (swapCoordinatePairs b 1)) := by
         rcases max_choice (v (b 2)) (v (b 3)) with h | h
         · exact ⟨0, Or.inl rfl, by simpa [hA0Impl, hA1] using h.symm⟩
         · exact ⟨1, Or.inr rfl, by simpa [hA0Impl, hA1] using h.symm⟩
-      have sideInProof_8 : ∃ j', (j' = 2 ∨ j' = 3) ∧ v (existsFrameFlat b j') = max (v (existsFrameFlat b 2)) (v (existsFrameFlat b 3)) := by
+      have sideInProof_8 : ∃ j', (j' = 2 ∨ j' = 3) ∧ v (swapCoordinatePairs b j') = max (v (swapCoordinatePairs b 2)) (v (swapCoordinatePairs b 3)) := by
         rcases max_choice (v (b 0)) (v (b 1)) with h | h
         · exact ⟨2, Or.inl rfl, by simpa [hA2, hA3] using h.symm⟩
         · exact ⟨3, Or.inr rfl, by simpa [hA2, hA3] using h.symm⟩
@@ -186,11 +186,11 @@ theorem maxIdentity_50 [CharZero F] {b : Fin 4 → F} (s : FourTermEighthPowers.
       have U2Impl := (mulStrictBound_15 D v δ hne' e' hOfReal hR hi' hj' h1 h2).2
       rw [h1, h2, leAntisymmFinCasesEq_2, finCasesEq_17] at U2Impl
       simpa [hA0Impl, hA1, hA2, hA3] using U2Impl
-    · have sideInProof_7 : ∃ i', (i' = 0 ∨ i' = 1) ∧ v (existsFrameFlat b i') = max (v (existsFrameFlat b 0)) (v (existsFrameFlat b 1)) := by
+    · have sideInProof_7 : ∃ i', (i' = 0 ∨ i' = 1) ∧ v (swapCoordinatePairs b i') = max (v (swapCoordinatePairs b 0)) (v (swapCoordinatePairs b 1)) := by
         rcases max_choice (v (b 2)) (v (b 3)) with h | h
         · exact ⟨0, Or.inl rfl, by simpa [hA0Impl, hA1] using h.symm⟩
         · exact ⟨1, Or.inr rfl, by simpa [hA0Impl, hA1] using h.symm⟩
-      have sideInProof_8 : ∃ j', (j' = 2 ∨ j' = 3) ∧ v (existsFrameFlat b j') = max (v (existsFrameFlat b 2)) (v (existsFrameFlat b 3)) := by
+      have sideInProof_8 : ∃ j', (j' = 2 ∨ j' = 3) ∧ v (swapCoordinatePairs b j') = max (v (swapCoordinatePairs b 2)) (v (swapCoordinatePairs b 3)) := by
         rcases max_choice (v (b 0)) (v (b 1)) with h | h
         · exact ⟨2, Or.inl rfl, by simpa [hA2, hA3] using h.symm⟩
         · exact ⟨3, Or.inr rfl, by simpa [hA2, hA3] using h.symm⟩

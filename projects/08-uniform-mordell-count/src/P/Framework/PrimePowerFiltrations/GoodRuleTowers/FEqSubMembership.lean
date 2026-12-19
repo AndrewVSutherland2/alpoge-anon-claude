@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.ComapSubmodule
+public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.Map
 
 @[expose] public section
 

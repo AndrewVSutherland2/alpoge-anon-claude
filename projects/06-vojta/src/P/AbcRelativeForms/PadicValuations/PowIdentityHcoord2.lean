@@ -66,9 +66,9 @@ theorem valuationIdentity_21 {w : PrImpl L} {q n : ℕ} (hw : Over w q) (hn : ¬
 theorem valuationEqOne_56 {w : PrImpl L} {q n : ℕ} (hw : Over w q) (hn : ¬ q ∣ n) {ξ : L}
     (hPowEqOne_5 : ξ ^ n = 1) (hξ : ξ ≠ 1) : w.valuation L (1 - ξ) = 1 := by
   have hn0Impl : 0 < n := Nat.pos_of_ne_zero fun h => hn (h ▸ dvd_zero q)
-  have hValueEqZero_25 := valuationLeOne_33 w hn0Impl hPowEqOne_5
+  have argumentInProof_424 := valuationLeOne_33 w hn0Impl hPowEqOne_5
   have hle : w.valuation L (1 - ξ) ≤ 1 :=
-    (Valuation.map_sub _ _ _).trans (max_le (by simp) hValueEqZero_25)
+    (Valuation.map_sub _ _ _).trans (max_le (by simp) argumentInProof_424)
   refine le_antisymm hle (not_lt.1 fun hlt => ?_)
   have hpowImpl : ∀ j : ℕ, w.valuation L (1 - ξ ^ j) < 1 := by
     intro j
@@ -79,7 +79,7 @@ theorem valuationEqOne_56 {w : PrImpl L} {q n : ℕ} (hw : Over w q) (hn : ¬ q 
       rw [he]
       refine (Valuation.map_add _ _ _).trans_lt (max_lt ih ?_)
       rw [map_mul, map_pow]
-      exact lt_of_le_of_lt (mul_le_of_le_one_left' (pow_le_one' hValueEqZero_25 j)) hlt
+      exact lt_of_le_of_lt (mul_le_of_le_one_left' (pow_le_one' argumentInProof_424 j)) hlt
   have hgeom : ∑ j ∈ Finset.range n, ξ ^ j = 0 := by
     rw [geom_sum_eq hξ, hPowEqOne_5, sub_self, zero_div]
   have hsum : (n : L) = ∑ j ∈ Finset.range n, (1 - ξ ^ j) := by

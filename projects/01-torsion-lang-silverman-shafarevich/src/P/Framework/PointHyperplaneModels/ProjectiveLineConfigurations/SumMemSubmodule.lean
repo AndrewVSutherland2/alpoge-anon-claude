@@ -84,12 +84,12 @@ theorem supEqSum : val (s.sup A) = ∑ m ∈ s, val (A m) := by
   | empty => exact CompleteRankLattice.val_bot
   | insert m s hm ih =>
     have h := RealValuedLattice.val_sup_add_val_inf (A m) (s.sup A)
-    have finSuccEquivGtScalarColumnImage : A m ⊓ s.sup A = ⊥ := by
+    have argumentInProof_177 : A m ⊓ s.sup A = ⊥ := by
       have := supEqBot s hA m
       rw [ite_eq_right hm] at this
       rw [← le_bot_iff, inf_comm, ← this]
       exact inf_le_inf_left _ (hA m)
-    rw [finSuccEquivGtScalarColumnImage, CompleteRankLattice.val_bot, add_zero] at h
+    rw [argumentInProof_177, CompleteRankLattice.val_bot, add_zero] at h
     rw [Finset.sup_insert, Finset.sum_insert hm, h, ih]
 end ClsPrimesCondition
 

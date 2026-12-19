@@ -23,7 +23,7 @@ private theorem tendstoGtAtTop_84 {S : Set L} (ne : S.Nonempty) {M : L} (hM : Is
     ⟨val M, by rintro _ ⟨x, hx, rfl⟩; exact strictMonotoneLe (lub.1 hx)⟩
   obtain rfl := lub.unique hValSupClosedSupClosure
   refine tendsto_order.2 ⟨fun ε hε => Eventually.of_forall fun n => hε.trans_le (valueNonneg_8 ..), fun ε hε => ?_⟩
-  obtain ⟨_, ⟨x, hx, rfl⟩, isOpenMemTarget, -⟩ := val'.exists_between (sub_lt_self _ (half_pos hε))
+  obtain ⟨_, ⟨x, hx, rfl⟩, argumentInProof_479, -⟩ := val'.exists_between (sub_lt_self _ (half_pos hε))
   filter_upwards [(hSupClosureEqSupClosureMin hx).eventually_lt_const (half_pos hε)] with n hn
   rw [subIdentity_3 (le n)]
   linarith [subEqRel x (J n), relNonneg (J n) x]
@@ -65,10 +65,10 @@ private theorem distBound_252 {M : L2Point L} (hM : IsLUB (range fun s => (term 
     refine squeeze_zero' (Eventually.of_forall fun _ => relNonneg ..) ?_
       (by simpa only [zero_mul] using small.mul_const (rank L))
     filter_upwards [factorialBound.eventually_ge_atTop (|t| + 1), small.eventually_le_const one_pos] with n signIdentity one
-    obtain ⟨j, hj, isOpenMemTarget⟩ := addBound_134 (a := a n) (t := t) (k := k n) (pos n)
+    obtain ⟨j, hj, argumentInProof_479⟩ := addBound_134 (a := a n) (t := t) (k := k n) (pos n)
       (by linarith [start n, neg_abs_le t]) (by linarith [stop n, le_abs_self t])
     refine (relBound _ (termLeOfApply F G τ _ _ hj)).trans ((relLeRank_2 F G hτ ..).trans ?_)
-    exact mul_le_mul_of_nonneg_right (isOpenMemTarget.trans (cellInProof n)) rankNonneg
+    exact mul_le_mul_of_nonneg_right (argumentInProof_479.trans (cellInProof n)) rankNonneg
   have bound := ((tendstoGtLog_3 F G H τ).comp factorialBound).add small
   refine le_of_forall_pos_le_add fun ε hε => distLeC lim H ?_
   filter_upwards [bound.eventually_le_const (add_lt_add_right hε _)] with n hn

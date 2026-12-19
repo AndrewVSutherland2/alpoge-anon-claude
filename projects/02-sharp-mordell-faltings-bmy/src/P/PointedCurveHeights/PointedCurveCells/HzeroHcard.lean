@@ -5,7 +5,7 @@ noncomputable section
 open MvPolynomial
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.PointedCurveCells
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells
 
 variable {L : Type} [Field L]
 
@@ -450,7 +450,7 @@ private lemma powLeMul_63 {g N : ℕ} (hN : N ≤ (4 * g) ^ (4 * g + 1)) :
       unfold ex
       exact Nat.pow_le_pow_right (by omega) (by omega)
 
-theorem hzeroHcard : AbcStatementTowerCondition := by
+theorem hzeroHcard : RemainderOrderBoundOfEigenBound := by
   intro hzeroImpl L _ g C hg hC i hi j hj
   obtain ⟨F, hcard, hf⟩ := cardLeSubalgebraCondition_2 C hg hC
   have hrestImpl : F.SubalgebraCondition ((4 * g + 2) ^ 2 : ℕ) (C.sumMemSubmodule_2 i j) := by
@@ -482,4 +482,4 @@ theorem hzeroHcard : AbcStatementTowerCondition := by
   calc (C.sumMemSubmodule_2 i j).order ≤ (Fintype.card F.ι * (4 * g + 2) ^ 2 : ℕ) := by exact_mod_cast key
     _ ≤ (ex (ex (4 * g)) : ℕ) := by exact_mod_cast powLeMul_63 hcard
 
-end Arithmetic.MilnorWood.GenusImpl.PointedCurveCells
+end Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells

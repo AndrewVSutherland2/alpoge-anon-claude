@@ -38,7 +38,7 @@ theorem rangeEqPow_22 {n : ℕ} {ω : ℂ} (hω : IsPrimitiveRoot ω n) (ρ : �
     ∑ i ∈ range n, (ρ * ω ^ i) ^ m / (ρ * ω ^ i) ^ k =
       if k = m % n then n * (ρ ^ m / ρ ^ k) else 0 := by
   have hn : 0 < n := by omega
-  have hValueNeZero_18 : ω ≠ 0 := hω.ne_zero hn.ne'
+  have argumentInProof_431 : ω ≠ 0 := hω.ne_zero hn.ne'
   have hmodImpl : ω ^ m = ω ^ (m % n) := by
     conv_lhs => rw [← Nat.div_add_mod m n, pow_add, pow_mul, hω.pow_eq_one, one_pow, one_mul]
   have htermImpl : ∀ i, (ρ * ω ^ i) ^ m / (ρ * ω ^ i) ^ k =
@@ -49,10 +49,10 @@ theorem rangeEqPow_22 {n : ℕ} {ω : ℂ} (hω : IsPrimitiveRoot ω n) (ρ : �
   rw [sum_congr rfl fun i _ ↦ htermImpl i, ← mul_sum]
   split_ifs with h
   · subst h
-    simp [div_self (pow_ne_zero _ hValueNeZero_18), mul_comm]
+    simp [div_self (pow_ne_zero _ argumentInProof_431), mul_comm]
   · have hx1 : ω ^ (m % n) / ω ^ k ≠ 1 := by
       intro h1
-      rw [div_eq_one_iff_eq (pow_ne_zero _ hValueNeZero_18)] at h1
+      rw [div_eq_one_iff_eq (pow_ne_zero _ argumentInProof_431)] at h1
       exact h (hω.pow_inj hk (Nat.mod_lt _ hn) h1.symm)
     have hxn : (ω ^ (m % n) / ω ^ k) ^ n = 1 := by
       rw [div_pow, ← pow_mul, ← pow_mul, mul_comm _ n, mul_comm k n, pow_mul, pow_mul,

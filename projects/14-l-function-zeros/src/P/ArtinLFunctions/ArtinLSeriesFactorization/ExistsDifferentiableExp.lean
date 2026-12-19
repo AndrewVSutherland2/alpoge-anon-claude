@@ -10,7 +10,7 @@ public import P.ArtinLFunctions.ArtinLSeriesFactorization.ValueNeZero3
 public import P.ArtinLFunctions.ArtinLSeriesFactorization.DifferentiableEqGamma
 public import P.ArtinLFunctions.ArtinLSeriesFactorization.CardNonneg
 public import P.ArtinLFunctions.ArtinLSeriesFactorization.ProdIdentity
-public import P.ArtinLFunctions.ArtinLSeriesFactorization.ArtinLSeriesEqOne
+public import P.ArtinLFunctions.ArtinLSeriesFactorization.IntPowProductsAndTrivialChar
 public import P.ArtinLFunctions.ArtinLSeriesFactorization.NormLeC
 
 @[expose] public section
@@ -30,21 +30,21 @@ theorem kNonneg_2 (k : ℤ) (z : ℂ) (h : (k : ℂ) = z) (hz : 0 ≤ z.re) : 0 
 
 theorem cardEqSum_11 (hMI : SubgroupCardCondition_2) {ι : Type} [Fintype ι] (H : ι → Subgroup Gal(M/ℚ))
     (ψ : ∀ i, H i →* ℂˣ) (n : ι → ℤ) (χ : Gal(M/ℚ) → ℂ)
-    (hχ : ∀ g, χ g = ∑ i, (n i : ℂ) * artinLSeries_3 (H i) (ψ i) g) :
-    (Nat.card Gal(M/ℚ) : ℂ)⁻¹ * ∑ g, χ g = ((∑ i, n i * (artinLSeries_14 (ψ i) : ℤ) : ℤ) : ℂ) := by
+    (hχ : ∀ g, χ g = ∑ i, (n i : ℂ) * inducedLinearCharacter (H i) (ψ i) g) :
+    (Nat.card Gal(M/ℚ) : ℂ)⁻¹ * ∑ g, χ g = ((∑ i, n i * (trivialCharIndicator (ψ i) : ℤ) : ℤ) : ℂ) := by
   classical
   simp_rw [hχ]
   rw [Finset.sum_comm, Finset.mul_sum]
   push_cast
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [← Finset.mul_sum, mul_left_comm, hMI Gal(M/ℚ) (H i) (ψ i)]
-  unfold artinLSeries_14
+  unfold trivialCharIndicator
   split_ifs <;> simp
 
 theorem sumEqAdd_20 {ι : Type} [Fintype ι] (H : ι → Subgroup Gal(M/ℚ)) (ψ : ∀ i, H i →* ℂˣ)
-    (n : ι → ℤ) (χ : Gal(M/ℚ) → ℂ) (hχ : ∀ g, χ g = ∑ i, (n i : ℂ) * artinLSeries_3 (H i) (ψ i) g)
+    (n : ι → ℤ) (χ : Gal(M/ℚ) → ℂ) (hχ : ∀ g, χ g = ∑ i, (n i : ℂ) * inducedLinearCharacter (H i) (ψ i) g)
     (τ : Gal(M/ℚ)) (ε : ℂ) (a : ι → ℕ)
-    (ha : ∀ i, (a i : ℂ) = (artinLSeries_3 (H i) (ψ i) 1 + ε * artinLSeries_3 (H i) (ψ i) τ) / 2) :
+    (ha : ∀ i, (a i : ℂ) = (inducedLinearCharacter (H i) (ψ i) 1 + ε * inducedLinearCharacter (H i) (ψ i) τ) / 2) :
     ((∑ i, n i * (a i : ℤ) : ℤ) : ℂ) = (χ 1 + ε * χ τ) / 2 := by
   push_cast
   rw [hχ 1, hχ τ, Finset.mul_sum, ← Finset.sum_add_distrib, Finset.sum_div]
@@ -53,7 +53,7 @@ theorem sumEqAdd_20 {ι : Type} [Fintype ι] (H : ι → Subgroup Gal(M/ℚ)) (�
   ring
 
 theorem valueNeZero_401 {H : Subgroup Gal(M/ℚ)} {ψ : H →* ℂˣ} {F : ℂ → ℂ}
-    (hSubIdentity_3 : ∀ s : ℂ, 1 < s.re → F s = (s - 1) ^ artinLSeries_14 ψ * Complex.exp (artinLSeries_6 (artinLSeries_3 H ψ) s))
+    (hSubIdentity_3 : ∀ s : ℂ, 1 < s.re → F s = (s - 1) ^ trivialCharIndicator ψ * Complex.exp (logArtinLSeries (inducedLinearCharacter H ψ) s))
     (s : ℂ) (hs : 1 < s.re) : F s ≠ 0 := by
   rw [hSubIdentity_3 s hs]
   refine mul_ne_zero (pow_ne_zero _ ?_) (Complex.exp_ne_zero _)
@@ -63,23 +63,23 @@ theorem valueNeZero_401 {H : Subgroup Gal(M/ℚ)} {ψ : H →* ℂˣ} {F : ℂ �
   simp at hs
 
 theorem prodEqExp {ι : Type} [Fintype ι] (H : ι → Subgroup Gal(M/ℚ)) (ψ : ∀ i, H i →* ℂˣ)
-    (n : ι → ℤ) (χ : Gal(M/ℚ) → ℂ) (hχ : ∀ g, χ g = ∑ i, (n i : ℂ) * artinLSeries_3 (H i) (ψ i) g)
-    (m : ℕ) (hm : ∑ i, n i * (artinLSeries_14 (ψ i) : ℤ) = m) (F : ι → ℂ → ℂ)
+    (n : ι → ℤ) (χ : Gal(M/ℚ) → ℂ) (hχ : ∀ g, χ g = ∑ i, (n i : ℂ) * inducedLinearCharacter (H i) (ψ i) g)
+    (m : ℕ) (hm : ∑ i, n i * (trivialCharIndicator (ψ i) : ℤ) = m) (F : ι → ℂ → ℂ)
     (hSubIdentity_3 : ∀ i, ∀ s : ℂ, 1 < s.re →
-      F i s = (s - 1) ^ artinLSeries_14 (ψ i) * Complex.exp (artinLSeries_6 (artinLSeries_3 (H i) (ψ i)) s))
+      F i s = (s - 1) ^ trivialCharIndicator (ψ i) * Complex.exp (logArtinLSeries (inducedLinearCharacter (H i) (ψ i)) s))
     (s : ℂ) (hs : 1 < s.re) :
-    ∏ i, F i s ^ n i = (s - 1) ^ m * Complex.exp (artinLSeries_6 χ s) := by
+    ∏ i, F i s ^ n i = (s - 1) ^ m * Complex.exp (logArtinLSeries χ s) := by
   have hs1 : s - 1 ≠ 0 := by
     intro h
     have h1 : s = 1 := by linear_combination h
     rw [h1] at hs
     simp at hs
   rw [Finset.prod_congr rfl fun i _ => by rw [hSubIdentity_3 i s hs],
-    expIdentity_148 (s - 1) hs1 (fun i => artinLSeries_14 (ψ i)) (fun i => artinLSeries_6 (artinLSeries_3 (H i) (ψ i)) s) n]
-  have hlinImpl : artinLSeries_6 χ s = ∑ i, (n i : ℂ) * artinLSeries_6 (artinLSeries_3 (H i) (ψ i)) s := by
-    rw [show χ = fun g => ∑ i ∈ Finset.univ, (n i : ℂ) * artinLSeries_3 (H i) (ψ i) g from funext hχ]
-    exact GalIsDedekindDomainTheory.sumIdentity_65 Finset.univ (fun i => (n i : ℂ)) (fun i => artinLSeries_3 (H i) (ψ i)) hs
-  have hm' : ∑ i, (artinLSeries_14 (ψ i) : ℤ) * n i = m := by
+    expIdentity_148 (s - 1) hs1 (fun i => trivialCharIndicator (ψ i)) (fun i => logArtinLSeries (inducedLinearCharacter (H i) (ψ i)) s) n]
+  have hlinImpl : logArtinLSeries χ s = ∑ i, (n i : ℂ) * logArtinLSeries (inducedLinearCharacter (H i) (ψ i)) s := by
+    rw [show χ = fun g => ∑ i ∈ Finset.univ, (n i : ℂ) * inducedLinearCharacter (H i) (ψ i) g from funext hχ]
+    exact LogEulerProduct.sumIdentity_65 Finset.univ (fun i => (n i : ℂ)) (fun i => inducedLinearCharacter (H i) (ψ i)) hs
+  have hm' : ∑ i, (trivialCharIndicator (ψ i) : ℤ) * n i = m := by
     rw [← hm]
     exact Finset.sum_congr rfl fun i _ => mul_comm _ _
   rw [hlinImpl, hm', zpow_natCast]
@@ -89,10 +89,10 @@ theorem expEqPow_2 (hH : NumberFieldDifferentiableCondition) (hR : NumberFieldIs
     (hE : ∀ D : MatrixInProof_3 (ZeroFreeHalfPlane.frobeniusWeight M), ∑ σ, D.aevalIdentity_4 0 σ = 0 →
       (∀ γ : ℝ, 0 ≤ (∑ σ, D.aevalIdentity_4 γ σ).re) → ∀ γ : ℝ, StarRingEndCondition (D.aevalIdentity_4 γ))
     {ι : Type} [Fintype ι] (H : ι → Subgroup Gal(M/ℚ)) (ψ : ∀ i, H i →* ℂˣ) (n : ι → ℤ)
-    (χ : Gal(M/ℚ) → ℂ) (hχ : ∀ g, χ g = ∑ i, (n i : ℂ) * artinLSeries_3 (H i) (ψ i) g)
-    (hpos : ArtinLSeriesCondition_12 χ) (m : ℕ) (hm : (Nat.card Gal(M/ℚ) : ℂ)⁻¹ * ∑ g, χ g = m) :
+    (χ : Gal(M/ℚ) → ℂ) (hχ : ∀ g, χ g = ∑ i, (n i : ℂ) * inducedLinearCharacter (H i) (ψ i) g)
+    (hpos : NonnegAgainstPositiveType χ) (m : ℕ) (hm : (Nat.card Gal(M/ℚ) : ℂ)⁻¹ * ∑ g, χ g = m) :
     ∃ f : ℂ → ℂ, Differentiable ℂ f ∧ (∀ s : ℂ, 0 < s.re → f s = 0 → s.re = 1 / 2) ∧
-      ∀ s : ℂ, 1 < s.re → Complex.exp (artinLSeries_6 χ s) = f s / (s - 1) ^ m := by
+      ∀ s : ℂ, 1 < s.re → Complex.exp (logArtinLSeries χ s) = f s / (s - 1) ^ m := by
   classical
   obtain ⟨φ, τ, hτ, hdiagInProof⟩ := complexEmbeddingEqOne (M := M)
   choose F hF hSubIdentity_3 _ using fun i => normBoundInProof_25 hH hR (H i) (ψ i)
@@ -123,7 +123,7 @@ theorem expEqPow_2 (hH : NumberFieldDifferentiableCondition) (hR : NumberFieldIs
   have hFibIdentity_2 : ∀ i, ∀ s : ℂ, 1 < s.re → F i s ≠ 0 := fun i => valueNeZero_401 (hSubIdentity_3 i)
   have spanUniv_33 := cardEqSum_11 hMI H ψ n χ hχ
   rw [hm] at spanUniv_33
-  have realInProof_34 : ∑ i, n i * (artinLSeries_14 (ψ i) : ℤ) = m := by exact_mod_cast spanUniv_33.symm
+  have realInProof_34 : ∑ i, n i * (trivialCharIndicator (ψ i) : ℤ) = m := by exact_mod_cast spanUniv_33.symm
   have hA := sumEqAdd_20 H ψ n χ hχ τ 1 a (fun i => by rw [ha i, one_mul])
   have hB := sumEqAdd_20 H ψ n χ hχ τ (-1) b (fun i => by rw [hb i]; ring)
   obtain ⟨hg1, hg2⟩ := cardNonneg_8 χ hpos τ hdiagInProof
@@ -145,21 +145,21 @@ theorem expEqPow_2 (hH : NumberFieldDifferentiableCondition) (hR : NumberFieldIs
         rw [orderIdentity_6 hR hMI D (H i) (ψ i) (F i) (hF i) (hSubIdentity_3 i) γ, Finset.mul_sum]
         exact Finset.sum_congr rfl fun g _ => by ring
       exact kNonneg_2 _ _ hsum (hpos _ (hdInProof γ))
-    · have key := fun i => analyticOrderNatAtEqAdd (F i) (Ξ i) (artinLSeries_14 (ψ i)) (a i) (b i) (hF i) (powerSeriesCoeff_13 i)
+    · have key := fun i => analyticOrderNatAtEqAdd (F i) (Ξ i) (trivialCharIndicator (ψ i)) (a i) (b i) (hF i) (powerSeriesCoeff_13 i)
         (hFibIdentity_2 i) (hGammaIdentity i) z (hAnalyticOrderAtEqAnalyticOrderAtEq i z hz)
       have hCA : z = 0 → ∃ k : ℕ, z = -(2 * k : ℂ) := fun h => ⟨0, by simp [h]⟩
       have hk : ∀ i, (analyticOrderNatAt (F i) z : ℤ) =
           (if ∃ k : ℕ, z = -(2 * k : ℂ) then (1 : ℤ) else 0) * (a i : ℤ) +
             (if ∃ k : ℕ, z = -(2 * k + 1 : ℂ) then (1 : ℤ) else 0) * (b i : ℤ) -
-            (if z = 0 then (1 : ℤ) else 0) * (artinLSeries_14 (ψ i) : ℤ) := by
+            (if z = 0 then (1 : ℤ) else 0) * (trivialCharIndicator (ψ i) : ℤ) := by
         intro i
         rw [key i]
         split_ifs <;> ring
       simp_rw [hk]
-      have hsum : ∀ countablePolynomial countableAlgebraicNumbers matrixInProof_11 : ℤ, ∑ i, n i * (countablePolynomial * (a i : ℤ) + countableAlgebraicNumbers * (b i : ℤ) - matrixInProof_11 * (artinLSeries_14 (ψ i) : ℤ)) =
-          countablePolynomial * ∑ i, n i * (a i : ℤ) + countableAlgebraicNumbers * ∑ i, n i * (b i : ℤ) -
-            matrixInProof_11 * ∑ i, n i * (artinLSeries_14 (ψ i) : ℤ) := by
-        intro countablePolynomial countableAlgebraicNumbers matrixInProof_11
+      have hsum : ∀ countablePolynomial argumentInProof_456 matrixInProof_11 : ℤ, ∑ i, n i * (countablePolynomial * (a i : ℤ) + argumentInProof_456 * (b i : ℤ) - matrixInProof_11 * (trivialCharIndicator (ψ i) : ℤ)) =
+          countablePolynomial * ∑ i, n i * (a i : ℤ) + argumentInProof_456 * ∑ i, n i * (b i : ℤ) -
+            matrixInProof_11 * ∑ i, n i * (trivialCharIndicator (ψ i) : ℤ) := by
+        intro countablePolynomial argumentInProof_456 matrixInProof_11
         rw [Finset.mul_sum, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib,
           ← Finset.sum_sub_distrib]
         exact Finset.sum_congr rfl fun i _ => by ring
@@ -197,13 +197,13 @@ theorem expEqPow_2 (hH : NumberFieldDifferentiableCondition) (hR : NumberFieldIs
 theorem existsDifferentiableExp (hH : NumberFieldDifferentiableCondition) (hR : NumberFieldIsGaloisCondition) (hZImpl : NumberFieldDifferentiableCondition_2) (nhdsInProof : ZeroFreeHalfPlane.AllRegularizedZetaZeroFreeRightOfHalf)
     (errInProof_14 : FiniteDimensionalCharZeroCondition_2) (hMI : SubgroupCardCondition_2) {ι : Type} [Fintype ι] (H : ι → Subgroup Gal(M/ℚ))
     (ψ : ∀ i, H i →* ℂˣ) (n : ι → ℤ) (χ : Gal(M/ℚ) → ℂ)
-    (hχ : ∀ g, χ g = ∑ i, (n i : ℂ) * artinLSeries_3 (H i) (ψ i) g) (m : ℕ)
+    (hχ : ∀ g, χ g = ∑ i, (n i : ℂ) * inducedLinearCharacter (H i) (ψ i) g) (m : ℕ)
     (hm : (Nat.card Gal(M/ℚ) : ℂ)⁻¹ * ∑ g, χ g = m)
     (hN : ∀ τ : Gal(M/ℚ), τ * τ = 1 → ∃ AevalMatrixCondition_2 matrixInProof_2 : ℕ, (χ 1 + χ τ) / 2 = AevalMatrixCondition_2 ∧
       (χ 1 - χ τ) / 2 = matrixInProof_2 ∧ m ≤ AevalMatrixCondition_2) :
     ∃ f g : ℂ → ℂ, Differentiable ℂ f ∧ Differentiable ℂ g ∧ (∃ s, g s ≠ 0) ∧
       (∀ s : ℂ, g s = 0 → s.re = 1 / 2) ∧ (∀ s : ℂ, 0 < s.re → f s = 0 → s.re = 1 / 2) ∧
-      (∀ s : ℂ, 1 < s.re → Complex.exp (artinLSeries_6 χ s) = f s / (g s * (s - 1) ^ m)) ∧
+      (∀ s : ℂ, 1 < s.re → Complex.exp (logArtinLSeries χ s) = f s / (g s * (s - 1) ^ m)) ∧
       ((∀ i, 0 ≤ n i) → ∀ s, g s = 1) := by
   classical
   obtain ⟨φ, τ, hτ, hdiagInProof⟩ := complexEmbeddingEqOne (M := M)
@@ -216,7 +216,7 @@ theorem existsDifferentiableExp (hH : NumberFieldDifferentiableCondition) (hR : 
       (hb i) (Ξ i) (powerSeriesCoeff_13 i) (hGammaIdentity i)
   have spanUniv_33 := cardEqSum_11 hMI H ψ n χ hχ
   rw [hm] at spanUniv_33
-  have realInProof_34 : ∑ i, n i * (artinLSeries_14 (ψ i) : ℤ) = m := by exact_mod_cast spanUniv_33.symm
+  have realInProof_34 : ∑ i, n i * (trivialCharIndicator (ψ i) : ℤ) = m := by exact_mod_cast spanUniv_33.symm
   have hA := sumEqAdd_20 H ψ n χ hχ τ 1 a (fun i => by rw [ha i, one_mul])
   have hB := sumEqAdd_20 H ψ n χ hχ τ (-1) b (fun i => by rw [hb i]; ring)
   have hAZ : ∑ i, n i * (a i : ℤ) = AevalMatrixCondition_2 := by
@@ -263,11 +263,11 @@ theorem existsDifferentiableExp (hH : NumberFieldDifferentiableCondition) (hR : 
     have hG2Impl : Complex.Gammaℝ (s + 1) ≠ 0 := Complex.Gammaℝ_ne_zero_of_re_pos (by simp; linarith)
     have hPQ := toNatEqProd (fun i => Ξ i s) hPeriodPairIdentity_6 n
     have hfac : ∏ i, Ξ i s ^ n i = s ^ (m : ℤ) * Complex.Gammaℝ s ^ (AevalMatrixCondition_2 : ℤ) * Complex.Gammaℝ (s + 1) ^ (matrixInProof_2 : ℤ) *
-        ((s - 1) ^ m * Complex.exp (artinLSeries_6 χ s)) := by
+        ((s - 1) ^ m * Complex.exp (logArtinLSeries χ s)) := by
       rw [Finset.prod_congr rfl fun i _ => by rw [hGammaIdentity i s hs0],
-        prodEqSum_18 s (Complex.Gammaℝ s) (Complex.Gammaℝ (s + 1)) heightLeFinrank hG1Impl hG2Impl (fun i => artinLSeries_14 (ψ i)) a b
+        prodEqSum_18 s (Complex.Gammaℝ s) (Complex.Gammaℝ (s + 1)) heightLeFinrank hG1Impl hG2Impl (fun i => trivialCharIndicator (ψ i)) a b
           (fun i => F i s) n, prodEqExp H ψ n χ hχ m realInProof_34 F hSubIdentity_3 s hs]
-      have e1 : ∑ i, (artinLSeries_14 (ψ i) : ℤ) * n i = m := by
+      have e1 : ∑ i, (trivialCharIndicator (ψ i) : ℤ) * n i = m := by
         rw [← realInProof_34]; exact Finset.sum_congr rfl fun i _ => mul_comm _ _
       have e2 : ∑ i, (a i : ℤ) * n i = AevalMatrixCondition_2 := by
         rw [← hAZ]; exact Finset.sum_congr rfl fun i _ => mul_comm _ _

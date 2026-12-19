@@ -8,7 +8,7 @@ public import P.EffectiveVojtaInequality.IteratedDerivatives.LiftCondition9
 public import P.EffectiveVojtaInequality.IteratedDerivatives.LiftCondition11
 public import P.EffectiveVojtaInequality.IteratedDerivatives.LiftCondition3
 public import P.EffectiveVojtaInequality.IteratedDerivatives.LiftCondition4
-public import P.EffectiveVojtaInequality.IteratedDerivatives.InsertRange
+public import P.EffectiveVojtaInequality.IteratedDerivatives.IteratedDerivSet
 public import P.EffectiveVojtaInequality.IteratedDerivatives.LiftCondition6
 public import P.EffectiveVojtaInequality.IteratedDerivatives.LiftCondition7
 public import P.EffectiveVojtaInequality.IteratedDerivatives.DualIndep

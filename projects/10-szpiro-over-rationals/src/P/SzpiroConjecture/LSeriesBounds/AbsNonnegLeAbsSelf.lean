@@ -52,9 +52,9 @@ private lemma differentiableOnIdentity_3 {g : ℂ → ℂ} (hg : DifferentiableO
     hg.mul hDifferentiableOnStrictBound.neg.cexp
   have hk' : Set.EqOn (deriv fun w => g w * Complex.exp (-L w)) 0 (Metric.ball 0 1) := by
     intro w hw
-    have hEvalEqZero : HasDerivAt g (deriv g w) w :=
+    have argumentInProof_411 : HasDerivAt g (deriv g w) w :=
       (hg.differentiableAt (Metric.isOpen_ball.mem_nhds hw)).hasDerivAt
-    have := hEvalEqZero.mul (hL w hw).neg.cexp
+    have := argumentInProof_411.mul (hL w hw).neg.cexp
     refine this.deriv.trans ?_
     simp only [Pi.zero_apply]
     field_simp [hg0 w hw]
@@ -179,7 +179,7 @@ private lemma powLeAdd_42 {p ε : ℝ} (hp0 : 0 ≤ p) (hp1 : p < 1) (hε : 0 < 
 
 private lemma normLeAdd_4 {G h : ℂ → ℂ} {a m η : ℝ} (ha : 1 ≤ a)
     (hm : 0 ≤ m) (hη : 0 < η) (hh : DifferentiableOn ℂ h {s | 1 < s.re})
-    (hexpImpl : ∀ s : ℂ, 1 < s.re → Complex.exp (h s) = G s) (differentiableOnEqExp : ∀ s : ℂ, 4 < s.re → ‖h s‖ ≤ 1)
+    (hexpImpl : ∀ s : ℂ, 1 < s.re → Complex.exp (h s) = G s) (argumentInProof_397 : ∀ s : ℂ, 4 < s.re → ‖h s‖ ≤ 1)
     (hA : ∀ s : ℂ, 0 ≤ s.re → s.re ≤ 12 → ‖G s‖ ≤ Real.exp (a * (1 + |s.im| + m)))
     {s : ℂ} (hs1 : 1 + η ≤ s.re) (absDiv : s.re ≤ 5) :
     ‖h s‖ ≤ 16 * (a * (5 + |s.im| + m) + 1) / η := by
@@ -221,7 +221,7 @@ private lemma normLeAdd_4 {G h : ℂ → ℂ} {a m η : ℝ} (ha : 1 ≤ a)
     linarith
   have key := Complex.borelCaratheodory hM hdiff hmaps hR hzb
   simp only [add_sub_cancel, add_zero] at key
-  have hc1 : ‖h c‖ ≤ 1 := differentiableOnEqExp c (by norm_num [hc])
+  have hc1 : ‖h c‖ ≤ 1 := argumentInProof_397 c (by norm_num [hc])
   rw [hnz] at key
   have hd : η / 2 ≤ 4 - η / 2 - (5 - s.re) := by linarith
   have hd0Impl : 0 < η / 2 := by linarith
@@ -235,7 +235,7 @@ private lemma normLeAdd_4 {G h : ℂ → ℂ} {a m η : ℝ} (ha : 1 ≤ a)
 
 private lemma normLeExp_12 {G h : ℂ → ℂ} {a m η : ℝ} (ha : 1 ≤ a) (hm : 0 ≤ m) (hη : 0 < η)
     (hOneBound_22 : η ≤ 1 / 2) (hh : DifferentiableOn ℂ h {s | 1 < s.re})
-    (hexpImpl : ∀ s : ℂ, 1 < s.re → Complex.exp (h s) = G s) (differentiableOnEqExp : ∀ s : ℂ, 4 < s.re → ‖h s‖ ≤ 1)
+    (hexpImpl : ∀ s : ℂ, 1 < s.re → Complex.exp (h s) = G s) (argumentInProof_397 : ∀ s : ℂ, 4 < s.re → ‖h s‖ ≤ 1)
     (hA : ∀ s : ℂ, 0 ≤ s.re → s.re ≤ 12 → ‖G s‖ ≤ Real.exp (a * (1 + |s.im| + m)))
     {z : ℂ} (hz : z.re = 1 + 2 * η) :
     ‖h z‖ ≤ Real.exp 25 *
@@ -258,7 +258,7 @@ private lemma normLeExp_12 {G h : ℂ → ℂ} {a m η : ℝ} (ha : 1 ≤ a) (hm
   have hbound : ∀ s ∈ verticalClosedStrip (1 + η) 5, ‖F s‖ ≤ B := by
     intro s hs
     obtain ⟨hs1, absDiv⟩ := hs
-    have hhs := normLeAdd_4 ha hm hη hh hexpImpl differentiableOnEqExp hA hs1 absDiv
+    have hhs := normLeAdd_4 ha hm hη hh hexpImpl argumentInProof_397 hA hs1 absDiv
     simp only [hF, norm_mul, hExpIdentity_43]
     have hu := expLeOne (s.im - t)
     have expBound_44 : Real.exp (s.re ^ 2 - (s.im - t) ^ 2) ≤
@@ -297,7 +297,7 @@ private lemma normLeExp_12 {G h : ℂ → ℂ} {a m η : ℝ} (ha : 1 ≤ a) (hm
     intro s hs
     have absDiv : s.re = 5 := hs
     simp only [hF, norm_mul, hExpIdentity_43, absDiv]
-    have h1 := differentiableOnEqExp s (by rw [absDiv]; norm_num)
+    have h1 := argumentInProof_397 s (by rw [absDiv]; norm_num)
     have h2 : Real.exp (5 ^ 2 - (s.im - t) ^ 2) ≤ Real.exp 25 :=
       Real.exp_le_exp.mpr (by nlinarith [sq_nonneg (s.im - t)])
     calc ‖h s‖ * Real.exp (5 ^ 2 - (s.im - t) ^ 2) ≤ 1 * Real.exp 25 :=
@@ -349,14 +349,14 @@ private lemma normLeExp_12 {G h : ℂ → ℂ} {a m η : ℝ} (ha : 1 ≤ a) (hm
 
 private lemma normLeExp_10 {G h : ℂ → ℂ} {a m η δ T : ℝ} (ha : 1 ≤ a) (hm : 0 ≤ m)
     (hη : 0 < η) (hOneBound_22 : η ≤ 1 / 2) (hδ : 0 < δ) (hh : DifferentiableOn ℂ h {s | 1 < s.re})
-    (hexpImpl : ∀ s : ℂ, 1 < s.re → Complex.exp (h s) = G s) (differentiableOnEqExp : ∀ s : ℂ, 4 < s.re → ‖h s‖ ≤ 1)
+    (hexpImpl : ∀ s : ℂ, 1 < s.re → Complex.exp (h s) = G s) (argumentInProof_397 : ∀ s : ℂ, 4 < s.re → ‖h s‖ ≤ 1)
     (hA' : ∀ s : ℂ, 0 ≤ s.re → s.re ≤ 12 → ‖G s‖ ≤ Real.exp (a * (1 + |s.im| + m)))
     (hT : ∀ x : ℝ, 0 ≤ x → x ^ (1 - η / (4 - η)) ≤
       δ / 2 * η / (16 * (Real.exp 25 * Real.exp 25) * a) * x + T)
     {z : ℂ} (hz' : z.re = 1 + 2 * η) :
     ‖G z‖ ≤ Real.exp (δ / 2 * (|z.im| + m) + (7 * (δ / 2) + Real.exp 25 * T)) := by
   have h1 : 1 < z.re := by rw [hz']; linarith
-  have hb := normLeExp_12 ha hm hη hOneBound_22 hh hexpImpl differentiableOnEqExp hA' hz'
+  have hb := normLeExp_12 ha hm hη hOneBound_22 hh hexpImpl argumentInProof_397 hA' hz'
   have hB0 : 0 ≤ 16 * Real.exp 25 * (a * (6 + |z.im| + m) + 1) / η := by
     have : 0 ≤ a * (6 + |z.im| + m) + 1 := by
       have := abs_nonneg z.im
@@ -514,9 +514,9 @@ theorem absNonnegLeAbsSelf : DifferentiableExpCondition_7 := by
     have := abs_nonneg s.im
     nlinarith
   obtain ⟨h, hh, hexpImpl, h5⟩ := expEqLog hG hz
-  have differentiableOnEqExp : ∀ s : ℂ, 4 < s.re → ‖h s‖ ≤ 1 := fun s hs => normLeOneInProof_9 hG h4 hh hexpImpl h5 hs
+  have argumentInProof_397 : ∀ s : ℂ, 4 < s.re → ‖h s‖ ≤ 1 := fun s hs => normLeOneInProof_9 hG h4 hh hexpImpl h5 hs
   have hright := fun (z : ℂ) (hz' : z.re = 1 + 2 * η) =>
-    normLeExp_10 ha hm hη hOneBound_22 hδ hh hexpImpl differentiableOnEqExp hA' hT hz'
+    normLeExp_10 ha hm hη hOneBound_22 hδ hh hexpImpl argumentInProof_397 hA' hT hz'
   have valuationAlgebraMap_5 := normLeExp_11 ha hm hη hOneBound_22 (by linarith : (0 : ℝ) ≤ δ / 2) hD hG hA' hright hs
   rw [← Real.exp_add]
   refine valuationAlgebraMap_5.trans (Real.exp_le_exp.mpr ?_)

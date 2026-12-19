@@ -24,7 +24,7 @@ theorem setoidIdentity_11 {γ : ℝ → ℝ≥0} (hγ : IsBoundedWeight p γ) {I
       (onePointZMod_7 N ω • setoidInProof B γ (onePointZMod_14 N ω s) ⊞₂ fibZMod p N y s) ⊞₂
         (∑ v ∈ N, (ω v * (1 / 2) + β v)) • OnePointMeasurableRealToNNRealTheory.V B γ := by
   have hV : L2Filtration.IsOpposite (V B γ) (V' B γ) := zeroNeOneSub B hγ
-  have hValueNeZero_21 : ∀ (a : ℝ≥0) u, RadialMetricAction.IdealIndRenameBindData (V B γ) (V' B γ) (a • setoidInProof B γ u) := fun a u =>
+  have hValueNeZero_21 : ∀ (a : ℝ≥0) u, RadialMetricAction.ConePairingsCancelAt (V B γ) (V' B γ) (a • setoidInProof B γ u) := fun a u =>
     monoFderiv (setoidInProof_7 B hγ hγ u).1 a
   have hA : ∀ v ∈ N, (ω v • OnePointMeasurableRealToNNRealTheory.natDegreeNeEval B γ v ⊞₂ β v • OnePointMeasurableRealToNNRealTheory.V B γ) ⊞₂ y v =
       (ω v • setoidInProof B γ v ⊞₂ y v) ⊞₂ (ω v * (1 / 2) + β v) • OnePointMeasurableRealToNNRealTheory.V B γ := by

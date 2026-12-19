@@ -171,8 +171,8 @@ theorem colInProof_2 {col : Fin d → ℕ} (hcol : Monotone col) {ρ : Perm (Fin
       · exact h
       · exact absurd (h ▸ ha) hb.2
       · exact absurd (hJImpl a ha b hb.1 h) hb.2
-    have hBLeSubmoduleSystem : B = J ∪ J' := (Finset.union_sdiff_of_subset hJB).symm
-    have hsplit : cardLeAdd B = cardLeAdd J * cardLeAdd J' := by rw [hBLeSubmoduleSystem]; exact unionEqMul hInlIdentity_15
+    have argumentInProof_276 : B = J ∪ J' := (Finset.union_sdiff_of_subset hJB).symm
+    have hsplit : cardLeAdd B = cardLeAdd J * cardLeAdd J' := by rw [argumentInProof_276]; exact unionEqMul hInlIdentity_15
     have e1 : φ (cardLeAdd J) = cardLeAdd (J.map ρ.toEmbedding) := toEmbeddingIdentity_4 hφ J fun p hp q hq hqp => by
       have hpB := (hmemB p).1 (hJB hp)
       have coeffInProof_55 : ¬col q = col i := fun h => hq (hJImpl p hp q ((hmemB q).2 h) hqp)
@@ -182,7 +182,7 @@ theorem colInProof_2 {col : Fin d → ℕ} (hcol : Monotone col) {ρ : Perm (Fin
       have coeffInProof_55 : ¬col q = col i := fun h => hq ((hmemB q).2 h)
       exact h1 q p (hColIdentity_5 p q (fun h => coeffInProof_55 (h.trans hpB)) hqp)
     have e2 : cardLeAdd (B.map ρ.toEmbedding) = cardLeAdd (J'.map ρ.toEmbedding) * cardLeAdd (J.map ρ.toEmbedding) := by
-      rw [hBLeSubmoduleSystem, Finset.map_union, Finset.union_comm]
+      rw [argumentInProof_276, Finset.map_union, Finset.union_comm]
       refine unionEqMul ?_
       rintro _ hx _ hy
       obtain ⟨a, ha, rfl⟩ := Finset.mem_map.1 hx

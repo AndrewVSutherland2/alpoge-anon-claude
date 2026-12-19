@@ -22,7 +22,7 @@ private theorem ofFiniteInProof {σ : Type} [Finite σ] [DecidableEq σ] {Z Z' :
   convert submoduleCondition_11 Z Z' p hZImpl (fun x v => if x = α then b * v α + c * v γ else v x) using 1 <;>
     funext x ω <;> by_cases hx : x = α <;> simp [submoduleInProof_131, hx]
 
-private theorem submoduleEqZ_6 {σ : Type} (g : subgroupEquiv) (Z : σ → submoduleInProof_63) : submoduleInProof_91 g⁻¹ (submoduleInProof_91 g
+private theorem submoduleEqZ_6 {σ : Type} (g : mixedRenamingGroup) (Z : σ → submoduleInProof_63) : submoduleInProof_91 g⁻¹ (submoduleInProof_91 g
     Z) = Z :=
   funext fun α => ResidueGeometry.ILeSqrtOfSqLeTheory.eIdentity g (Z α)
 
@@ -237,7 +237,7 @@ theorem logBound_177 (h : K.BaseAlgebraMapCondition) (hs : DepCardDepData K dep 
     mul_le_mul hgQImpl hσ hN.levelPos.le hN.starPos.le
   have hMapDivIdentity_9 := hN.powBoundInProof_113 zero_le_one (i := 4) (j := 32) (by norm_num)
   have hZeroLeOneIdentity_2 := hN.powBoundInProof_113 zero_le_one (i := 4) (j := 60) (by norm_num)
-  have hAlgebraMapNeZero := hN.levelLamPos.ne'
+  have argumentInProof_405 := hN.levelLamPos.ne'
   have hq4 := (hN.powStrictBound_3 4).ne'
   have hr₁ : 2 * (2 * K.logFinrank_3 4) / K.levelLam = 4 * (1 / (K.Q : ℝ) ^ 4) := by
     rw [LevelLevelData.logFinrankEqLevelLam]

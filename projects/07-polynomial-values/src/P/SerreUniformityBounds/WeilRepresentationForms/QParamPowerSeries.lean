@@ -27,9 +27,9 @@ theorem InfinitePlaceFinitePlaceCondition.mul {P Q : PowerSeries ℤ} {q x y : �
       ∑ kl ∈ Finset.HasAntidiagonal.antidiagonal m, (((coeff kl.1 P : ℤ) : ℂ) * q ^ kl.1) * (((coeff kl.2 Q : ℤ) : ℂ) * q ^ kl.2) := by
     funext m
     rw [coeff_mul, Int.cast_sum, Finset.sum_mul]
-    refine Finset.sum_congr rfl fun kl existsDenCast => ?_
-    rw [Finset.HasAntidiagonal.mem_antidiagonal] at existsDenCast
-    rw [← existsDenCast, pow_add]
+    refine Finset.sum_congr rfl fun kl argumentInProof_398 => ?_
+    rw [Finset.HasAntidiagonal.mem_antidiagonal] at argumentInProof_398
+    rw [← argumentInProof_398, pow_add]
     push_cast
     ring
   have hs := summable_norm_sum_mul_antidiagonal_of_summable_norm hP.1 hQ.1

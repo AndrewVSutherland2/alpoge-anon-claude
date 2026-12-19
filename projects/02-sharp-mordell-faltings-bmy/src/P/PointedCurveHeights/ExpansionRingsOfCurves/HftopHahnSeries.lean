@@ -313,7 +313,7 @@ theorem isLocalRingNeZero {p : O[X]} (hp : SubgroupCondition O p) :
 
 end DepSubalgebraEndDegreeDepData
 
-section PairingsCancelOnSteps
+section Auxiliary
 variable {F K : Type} [Field F] [Field K] [Algebra F K] (O : ValuationSubring F) {y : K}
 variable (hy : Transcendental F y) (htop : F⟮y⟯ = ⊤)
 
@@ -365,7 +365,7 @@ theorem genInProof_6 (monicInProof_37 : PerfectFieldTranscendentalCondition) (pe
   · rw [IntermediateField.finrank_eq_one_iff_eq_top.mpr htop',
       IntermediateField.finrank_eq_one_iff_eq_top.mpr (show F⟮(gen O hy htop).1⟯ = ⊤ from htop)]
 
-end PairingsCancelOnSteps
+end Auxiliary
 
 section FiniteDimensionalSubalgebraCondition
 variable {F : Type} [Field F]
@@ -386,7 +386,7 @@ theorem mvPowerSeriesIdentity_20 (c : F) (z : F⸨X⸩) (m : ℤ) :
     (algebraMap F F⸨X⸩ c * z).coeff m = c * z.coeff m := by
   rw [algebraMapEqHahnSeries_2, HahnSeries.C_mul_eq_smul, HahnSeries.coeff_smul, smul_eq_mul]
 
-theorem orderIdentity_22 {μ : Fˣ} {Φ : F⸨X⸩ ≃ₐ[F] F⸨X⸩} (hΦ : GenusImpl.CoeffCondition_4 μ Φ) {z : F⸨X⸩}
+theorem orderIdentity_22 {μ : Fˣ} {Φ : F⸨X⸩ ≃ₐ[F] F⸨X⸩} (hΦ : PointedCurveNormalForms.CoeffCondition_4 μ Φ) {z : F⸨X⸩}
     (h : (Φ z).order = -1) : z.order = -1 := by
   have hHahnSeriesIdentity_6 : Φ z ≠ 0 := by intro h0; rw [h0, HahnSeries.order_zero] at h; norm_num at h
   have hz : z ≠ 0 := by rintro rfl; exact hHahnSeriesIdentity_6 (map_zero Φ)
@@ -405,7 +405,7 @@ theorem orderIdentity_22 {μ : Fˣ} {Φ : F⸨X⸩ ≃ₐ[F] F⸨X⸩} (hΦ : Ge
 
 end FiniteDimensionalSubalgebraCondition
 
-section Generate
+section GenerateImpl
 variable {F K : Type} [Field F] [PerfectField F] [Field K] [Algebra F K]
 
 theorem intermediateFieldEqTop_4 (hPL : Field.NumberFieldPlaceCondition) (hPl : primeAlgebraicNumbers) {j : K →ₐ[F] F⸨X⸩} (hg : AlgebraMapRangeCondition F K 0)
@@ -446,7 +446,7 @@ theorem intermediateFieldEqTop_4 (hPL : Field.NumberFieldPlaceCondition) (hPl : 
   exact mul_mem (IntermediateField.inv_mem _ (IntermediateField.algebraMap_mem _ _))
     (sub_mem (IntermediateField.mem_adjoin_simple_self F f) (IntermediateField.algebraMap_mem _ _))
 
-end Generate
+end GenerateImpl
 
 section Main
 open NumberField

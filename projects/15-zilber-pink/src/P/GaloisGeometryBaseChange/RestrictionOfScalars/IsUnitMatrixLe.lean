@@ -22,7 +22,7 @@ theorem isUnitMatrixLe {A : ArithmeticGaussianGeometry} {ι : Type} [Fintype ι]
   have hX' : X.map (intMatrixCast ℚ t) = X := hX
   have hY' : Y.map (intMatrixCast ℚ t) = Y := hY
   have hc : X.comap (intMatrixCast ℚ t) = X := by
-    have e : X.map (intMatrixCast ℚ t) = X.comap (intMatrixCast ℚ t)⁻¹ := SubmoduleSystem.Sub.comapSubmoduleIdentity h1 h2 X
+    have e : X.map (intMatrixCast ℚ t) = X.comap (intMatrixCast ℚ t)⁻¹ := SubmoduleSystem.Sub.comapIdentity h1 h2 X
     calc X.comap (intMatrixCast ℚ t) = (X.comap (intMatrixCast ℚ t)⁻¹).comap (intMatrixCast ℚ t) := by rw [← e, hX']
       _ = X.comap ((intMatrixCast ℚ t)⁻¹ * intMatrixCast ℚ t) := SubmoduleSystem.Sub.comapEqV _ _ _
       _ = X := by rw [h2, SubmoduleSystem.Sub.comapIffValuation_4]
@@ -31,7 +31,7 @@ theorem isUnitMatrixLe {A : ArithmeticGaussianGeometry} {ι : Type} [Fintype ι]
     rwa [hc, inf_eq_right.mpr hXY] at h
   have hm : (A.realize ℓ X).map t = (A.realize ℓ Y).map t ⊓ A.realize ℓ X := by
     conv_lhs => rw [hb]
-    exact SubmoduleSystem.Sub.comapSubmoduleIdentity_2 _ _ _
+    exact SubmoduleSystem.Sub.comapIdentity_2 _ _ _
   unfold ArithmeticGaussianGeometry.localImageDefectENNReal
   rw [hX', hY', hm]
   calc (A.pl ℓ).T.rel (A.realize ℓ X) ((A.realize ℓ Y).map t ⊓ A.realize ℓ X)

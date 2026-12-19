@@ -133,7 +133,7 @@ private lemma primeLeP (hτ : DivisorsCardCondition_4) (hradImpl : CorollariesCo
     have : (1 : ℝ) ≤ Y := by exact_mod_cast hHahnSeriesIdentity
     have : (2 : ℝ) ≤ a := by exact_mod_cast ha
     nlinarith
-  have differentiableOnEqExp : Real.log c + n / 2 * Real.log a ≤ s * τ * Real.log (a * Y) := by
+  have argumentInProof_397 : Real.log c + n / 2 * Real.log a ≤ s * τ * Real.log (a * Y) := by
     calc Real.log c + n / 2 * Real.log a = Real.log (c * (a : ℝ) ^ ((n : ℝ) * (1 - 1 / 2))) := by
           rw [Real.log_mul hc.ne' (by positivity), Real.log_rpow ha0]; ring
       _ ≤ Real.log (((a * Y) ^ (s * τ) : ℕ) : ℝ) :=

@@ -1,5 +1,5 @@
 module
-public import P.FaltingsHeightBounds.ThetaAffineCharts.CoordBlowupChartRing
+public import P.FaltingsHeightBounds.ThetaAffineCharts.ThetaNotIdenticallyZero
 
 @[expose] public section
 
@@ -9,9 +9,9 @@ namespace Arithmetic.AbelianHeights
 
 open NumberField IsDedekindDomain
 
-theorem arithmeticAbelianHeights_99 (h₂ : MatrixSiegelCondition_11) (h₃ : TopFormModelCondition)
-    (h₄ : TopFormModelCondition_2) (h₅ : MatrixSiegelCondition_58) (h₆ : TopFormModelCondition_4) (h₇ : TopFormModelCondition_3)
-    (h₈ : ∀ g, @NumberFieldTopFormModelCondition_12 g) (h₉ : ∀ g, @NumberFieldTopFormModelCondition_9 g) : MatrixSiegelCondition_172 := by
+theorem arithmeticAbelianHeights_99 (h₂ : ThetaNotIdenticallyZero) (h₃ : TopFormModelCondition)
+    (h₄ : TopFormModelCondition_2) (h₅ : TopFormInChartSpanOfWedges) (h₆ : TopFormModelCondition_4) (h₇ : TopFormModelCondition_3)
+    (h₈ : ∀ g, @NumberFieldTopFormModelCondition_12 g) (h₉ : ∀ g, @NumberFieldTopFormModelCondition_9 g) : FinitePlaceTermLeLogAbs := by
   have hnz := h₃ h₂
   have hlc := h₇ (h₄ hnz) (h₆ hnz h₅)
   intro g
@@ -19,8 +19,8 @@ theorem arithmeticAbelianHeights_99 (h₂ : MatrixSiegelCondition_11) (h₃ : To
   refine ⟨M₁, hM₁, fun M hM hdvd τ hτ L _ _ i y hy F _ _ ρ hρ m hm => ?_⟩
   exact h₉ g L _ m (h₈ g L _ m (hA M hM hdvd τ hτ L i y hy F ρ hρ m hm))
 
-theorem dvdDvd (hA : MatrixSiegelCondition_172) (h₁₀ : MatrixSiegelCondition_35)
-    (h₁₁ : ∀ g, @NumberFieldTopFormModelCondition_6 g) : MatrixSiegelCondition_57 := by
+theorem dvdDvd (hA : FinitePlaceTermLeLogAbs) (h₁₀ : ThetaModelLocalHeightEventuallyNonneg)
+    (h₁₁ : ∀ g, @NumberFieldTopFormModelCondition_6 g) : ThetaModelLocalHeightBoundedFiniteSupport := by
   intro g
   obtain ⟨M₁, hM₁, hA⟩ := hA g
   obtain ⟨M₂, hM₂, hB⟩ := h₁₀ g

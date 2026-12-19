@@ -78,7 +78,7 @@ open IndexLatticeConditionCondition
 
 theorem uniqueFieldMap : AddSubgroupActionCondition → EvenValuationIdentityCondition → IndexAddSubgroupCondition → MatrixNumberFieldCondition_3 → EvenFactorialCondition → PrimeMatrixCondition_11 →
     NumberFieldLogCondition_7 → IndexLatticeConditionCondition := by
-  intro unique field rules bound comapBound red mvPolynomialLeFinrank e C elimInProof_3 g k Γ X d t a η g₀ hgt i₀ hd fixed height uniqueField
+  intro unique field rules bound comapBound red argumentInProof_491 e C elimInProof_3 g k Γ X d t a η g₀ hgt i₀ hd fixed height uniqueField
   have specCommRingCat_9 : 0 ≤ η := height.1
   set N := 2 * factorialInProof g with hN
   have four : 4 ∣ N := ⟨2 ^ (g + 3) * (g + 2).factorial, by simp only [hN, factorialInProof]; ring⟩
@@ -105,7 +105,7 @@ theorem uniqueFieldMap : AddSubgroupActionCondition → EvenValuationIdentityCon
   have fL : (0 : ℝ) < finrank ℚ L := by exact_mod_cast Module.finrank_pos
   set η' : ℝ := finrank ℚ L * (N ^ 2 * η) with existsCongr
   have hSlope : 0 ≤ η' := by positivity
-  have rankLePow : FilterAtTopCondition_3 y η' := by
+  have argumentInProof_502 : FilterAtTopCondition_3 y η' := by
     intro ε ε₀
     filter_upwards [(height.2 N (toLexInProof (Fin g) N) (valuationIdentity_18 N X.Ω) rat) (ε / finrank ℚ L) (by positivity)]
       with j hj
@@ -120,7 +120,7 @@ theorem uniqueFieldMap : AddSubgroupActionCondition → EvenValuationIdentityCon
     exact Finset.single_le_sum (f := fun k' => (rangeBound_7 e C g (2 * factorialInProof g) (factorialInProof_35 g k' d) + 2) *
       (2 * factorialInProof g) ^ 2) (fun _ _ => Nat.zero_le _) (Finset.mem_range.2 (show k < t + 1 by omega))
   obtain ⟨eqOrNeEvalGt, keep⟩ := comapBound g k Γ X (rangeRangeBound e C d t) N (rangeBound_7 e C g N D) a N₀ even hUnfoldDistinct dvd uniqueField
-  obtain ⟨hBoundElim_2, hBoundElim⟩ := bound e C g N D X.Ω a₀ L i y η' elimInProof_3 g₀ le_rfl four X.pNeEval hL' repr rankLePow eqOrNeEvalGt
+  obtain ⟨hBoundElim_2, hBoundElim⟩ := bound e C g N D X.Ω a₀ L i y η' elimInProof_3 g₀ le_rfl four X.pNeEval hL' repr argumentInProof_502 eqOrNeEvalGt
   set dimForAllData : toLexInProof (Fin g) 8 → L := y 0 ∘ mulLtMulOfPosLeft hPosOfNeZeroIdentity_16 hFactorial_2
   have finrankIdentity_2 : IdealSpanCondition i dimForAllData (intermediateFieldInProof_3 8 X.Ω) := by
     obtain ⟨κ, infinitePlaceInProof, hκ⟩ := repr 0
@@ -140,8 +140,8 @@ theorem uniqueFieldMap : AddSubgroupActionCondition → EvenValuationIdentityCon
     (pow_ne_zero _ (mul_ne_zero N₀ X.ne_zero))))
   have μ₀ : 0 ≤ μ := (logHeight_nonneg _).trans (hFinsuppIdentity ⟨0, M₀⟩)
   obtain ⟨F, _, _, f, x, -, metricStrictBound, hx⟩ := finrankLeLog_5 (α := Fin M) (y := fun j => y j) hL' μ₀ hFinsuppIdentity
-  obtain ⟨S₁, s₁, hToLex⟩ := (mvPolynomialLeFinrank L).1 (toLexInProof (Fin g) 8) dimForAllData
-  obtain ⟨S₂, s₂, hSpecMapEqCover⟩ := (mvPolynomialLeFinrank F).2.1
+  obtain ⟨S₁, s₁, hToLex⟩ := (argumentInProof_491 L).1 (toLexInProof (Fin g) 8) dimForAllData
+  obtain ⟨S₂, s₂, hSpecMapEqCover⟩ := (argumentInProof_491 F).2.1
   have arith := normLeEval (η := η) (fL := finrank ℚ L) (N2 := (N : ℝ) ^ 2) (M2 := (M : ℝ) ^ 2)
     (sc := ((sumRangeBound e C g N D : ℕ) : ℝ)) (FrameCondition_2 := 4 ^ g) (D := D) (hDivMem := 64 ^ g)
     (slope := computableInProof_4 D) (h0 := logHeight (y 0)) (hn := logHeight dimForAllData)

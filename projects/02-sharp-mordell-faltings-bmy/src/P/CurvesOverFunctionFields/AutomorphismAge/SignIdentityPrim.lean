@@ -21,7 +21,7 @@ theorem signIdentityPrim : IsCMConditionCardConditionCondition := by
     exact mem_image.2 ⟨_, (h β hβ).1, (mp β hβ).symm⟩
   let v : I → α → L := fun s x => if x ∈ s.1 then 1 else 0
   generalize hT : LinearMap.funLeft L L π.symm = T
-  have artinLSeriesFilter : ∀ s, T (v s) = v (σ s) := fun s => funext fun x => by
+  have argumentInProof_135 : ∀ s, T (v s) = v (σ s) := fun s => funext fun x => by
     rw [← hT]
     exact if_congr mem_map_equiv.symm rfl rfl
   have NormedAddCommGroupNormedSpaceAddData : ∀ (k : ℕ) (f : α → L) x, (T ^ k) f ((π ^ k) x) = f x := fun k f x => by
@@ -41,7 +41,7 @@ theorem signIdentityPrim : IsCMConditionCardConditionCondition := by
     have : ∀ k : ℕ, v ((σ ^ k) s) = (T ^ k) (v s) := fun k => by
       induction k with
       | zero => rfl
-      | succ k ih => rw [pow_succ', pow_succ', End.mul_apply, Equiv.Perm.mul_apply, ← artinLSeriesFilter, ih]
+      | succ k ih => rw [pow_succ', pow_succ', End.mul_apply, Equiv.Perm.mul_apply, ← argumentInProof_135, ih]
     exact (this e).trans (IntermediateFieldLeAntisymmIffClass _))
   have sp : mvPolynomialLeCard L E signIdentity = ⨆ s, L ∙ v s := by
     rw [← Submodule.span_range_eq_iSup, mvPolynomialLeCard]
@@ -55,14 +55,14 @@ theorem signIdentityPrim : IsCMConditionCardConditionCondition := by
     exact ⟨β, hβ, k.symm.trans (this β hβ)⟩
   have mv : ∀ s, ∀ f ∈ L ∙ v s, T f ∈ L ∙ v (σ s) := fun s f hf => by
     obtain ⟨c, rfl⟩ := Submodule.mem_span_singleton.1 hf
-    exact Submodule.mem_span_singleton.2 ⟨c, by rw [map_smul, artinLSeriesFilter]⟩
+    exact Submodule.mem_span_singleton.2 ⟨c, by rw [map_smul, argumentInProof_135]⟩
   obtain ⟨B, b1Impl, b2Impl, b3Impl⟩ := hB L _ I e ζ T (fun s => L ∙ v s) σ ⟨e0, prim, inferInstance, fun f hf =>
     (iSup_le fun s f hf => Submodule.mem_iSup_of_mem (σ s) (mv s f hf) : _ ≤ (⨆ s, L ∙ v s).comap T) hf,
     fun f _ => IntermediateFieldLeAntisymmIffClass f⟩ adjoinRootRingEquiv li.iSupIndep_span_singleton mv
   have fx : ∀ s, σ s = s → rangeFinInf e ζ T (L ∙ v s) = 0 ∧ matrixEqExp e ζ T (L ∙ v s) = 0 := fun s k => by
     simpa using ((hE L _ e ζ T _ ⟨e0, prim, inferInstance, fun f hf => k ▸ mv s f hf, fun f _ => IntermediateFieldLeAntisymmIffClass f⟩).2.2 Unit
       (fun _ => v s) 0 (linearIndependent_unique_iff.2 (li.ne_zero s))
-      (fun _ => Submodule.mem_span_singleton_self _) fun _ => by simp [artinLSeriesFilter, k]).2 (by simp)
+      (fun _ => Submodule.mem_span_singleton_self _) fun _ => by simp [argumentInProof_135, k]).2 (by simp)
   replace b1Impl := b1Impl.trans (congrArg (· + B) (sum_eq_zero fun s hs => (fx s (by simpa using hs)).1))
   replace b2Impl := b2Impl.trans_eq (congrArg (· + 4 * B) (sum_eq_zero fun s hs => (fx s (by simpa using hs)).2))
   rw [sum_congr rfl fun s _ => by rw [finrank_span_singleton (li.ne_zero s), Nat.cast_one], sum_const,

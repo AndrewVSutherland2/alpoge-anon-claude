@@ -89,7 +89,7 @@ theorem traceNeZero (mvPowerSeriesPderiv : subringMvPolynomial Ω) (h : Integral
   rw [he]
   exact mul_ne_zero (pow_ne_zero _ (Finset.prod_ne_zero_iff.2 fun s _ => hJImpl s)) (mul_ne_zero e₀ hI)
 
-theorem logHeightBound_17 (mvPowerSeriesPderiv : subringMvPolynomial Ω) (h : IntegralIsIntegralDualFormData c δ ω) (N₀ : N ≠ 0) (hN : Even N) (mvPolynomialInProof_4 : NumberFieldMatrixCondition_5 g N c')
+theorem logHeightBound_17 (mvPowerSeriesPderiv : subringMvPolynomial Ω) (h : IntegralIsIntegralDualFormData c δ ω) (N₀ : N ≠ 0) (hN : Even N) (argumentInProof_490 : NumberFieldMatrixCondition_5 g N c')
     (hy : IdealSpanCondition i y (intermediateFieldInProof_3 N Ω)) (hp : ∀ s : L ≃ₐ[K] L, IdealSpanCondition i (s ∘ p) fun b => D.form s b a) {π}
     (hπ : IdealSpanCondition (i.comp (algebraMap K L)) π (matrixGt (matrixInProof_216 (D.trace i δ) a))) :
     logHeight y / finrank K L - finrank ℚ K * ((c' + (g + 1) * ((Fintype.card κ + finrank ℚ L) * c) : ℕ) +
@@ -140,7 +140,7 @@ theorem logHeightBound_17 (mvPowerSeriesPderiv : subringMvPolynomial Ω) (h : In
   have h₅ := logHeight_comp_le (fun (q : (_ → toLexInProof (Fin g) N) × (_ → toLexInProof (Fin g) N)) t => castSuccEqLast q.1 (q.2 t)) Y
   simp only [Function.comp_def, h₃] at h₅
   rw [logHeight_fun_mul_eq (Function.ne_iff.2 ⟨fun _ => b, pow_ne_zero _ E₀⟩) w₀, logHeight_pow] at h₅
-  have h₆ := mvPolynomialInProof_4 L i Ω _ y p w mvPowerSeriesPderiv hy hx ⟨_, div_ne_zero u₀ (mul_ne_zero (pow_ne_zero _ F₀) e₀), funext h₂⟩
+  have h₆ := argumentInProof_490 L i Ω _ y p w mvPowerSeriesPderiv hy hx ⟨_, div_ne_zero u₀ (mul_ne_zero (pow_ne_zero _ F₀) e₀), funext h₂⟩
   have h₇ := mul_le_mul_of_nonneg_left (h.logHeightBound_29 (K := K) p)
     (show (0 : ℝ) ≤ finrank K L * (g + 1) by positivity)
   rw [sub_add_eq_add_sub, sub_le_iff_le_add, ← le_sub_iff_add_le, div_le_iff₀ d₀]

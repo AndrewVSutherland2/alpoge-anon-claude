@@ -13,7 +13,7 @@ theorem preLoc : FamQuantitativeCondition := by
   have hP := hM.pre
   have sk := T.loc.skel L S
   have grImpl := T.evalEqPow.form.redInProof L Ω F t hB X b S M hP
-  have fromBlocksIdentity := (hAlgebraMapIdentity_8 L Ω F t hB X b S M hP 15).1
+  have argumentInProof_473 := (hAlgebraMapIdentity_8 L Ω F t hB X b S M hP 15).1
   have wr := (hW L Ω F t hB X b S M hP).1
   have en : ∀ {β}, β ∈ S.topIdentity ↔ β ∈ S.rangeBound ∧ 0 < S.d β.1 := Finset.mem_filter
   have hValuationIdentity_70 : ∀ (γ : S.endInProof) (y : S.K γ.1), y ≠ 0 → γ.2.valuationIdentity y = 0 → γ.2.val y ≠ 0 := fun γ y h0 h =>
@@ -24,7 +24,7 @@ theorem preLoc : FamQuantitativeCondition := by
     obtain ⟨u, u0, u1, -, hu⟩ := (grImpl γ ((15 : ℕ) : ℤ) q).2.2.2
     have e1 := (grImpl γ ((15 : ℕ) : ℤ) q).1
     rw [zpow_natCast] at e1 hu
-    exact ⟨u, u0, u1, hu (e1 ▸ ((fromBlocksIdentity q).mp hq γ).2.1)⟩
+    exact ⟨u, u0, u1, hu (e1 ▸ ((argumentInProof_473 q).mp hq γ).2.1)⟩
   have hTailGtIdealIdentity : ∀ q ∈ tailGt X b.1 15, ∀ γ : S.endInProof, idealIdentity_6 X M 15 γ q ≠ 0 → M.ratFuncEqTop X ((15 : ℕ) : ℤ) q γ.1 ≠ 0 := by
     intro q hq γ h h0
     obtain ⟨u, -, -, e⟩ := key q hq γ
@@ -94,17 +94,17 @@ theorem preLoc : FamQuantitativeCondition := by
     apply (hs1 (pt i₀) (pt₁ i₀ hi₀)).1
     simp only [idealIdentity_6, zero_mul]
     exact hM.toValuationAlgebraMapInjRedData.redEqZero _
-  have primrecSucc : ∀ β ∈ S.topIdentity, ∀ y : S.K β.1, CosSinDistCondition β y → β.2.valuationIdentity y = 1 := fun β hβ y h => by
+  have argumentInProof_497 : ∀ β ∈ S.topIdentity, ∀ y : S.K β.1, CosSinDistCondition β y → β.2.valuationIdentity y = 1 := fun β hβ y h => by
     simpa [(en.mp hβ).1] using h.2
   refine ⟨s, hs, r, hr, ⟨⟨hPowEqPowLePowRight_59, (wr r hr).1, s0⟩, fun β hβ => ⟨(wr s hs).2 β hβ, (wr r hr).2 β hβ⟩,
     fun β hβ => ⟨?_, ?_⟩, fun β hβ hEImpl => ⟨?_, ?_⟩, fun β hn hd => ?_⟩⟩
-  · exact primrecSucc β (hE hβ) _ (hs1 β (Finset.mem_union_left _ (hE hβ)))
+  · exact argumentInProof_497 β (hE hβ) _ (hs1 β (Finset.mem_union_left _ (hE hβ)))
   · refine hr2Impl β (en.mp (hE hβ)).1 fun h => ?_
     rcases Finset.mem_union.mp h with h | h
     · exact (Finset.mem_sdiff.mp h).2 hβ
     · exact ((hZs.mem_toFinset).mp h).1 (en.mp (hE hβ)).1
-  · exact primrecSucc β hβ _ (hs1 β (Finset.mem_union_left _ hβ))
-  · exact primrecSucc β hβ _ (hr1 β (Finset.mem_union_left _ (Finset.mem_sdiff.mpr ⟨hβ, hEImpl⟩)))
+  · exact argumentInProof_497 β hβ _ (hs1 β (Finset.mem_union_left _ hβ))
+  · exact argumentInProof_497 β hβ _ (hr1 β (Finset.mem_union_left _ (Finset.mem_sdiff.mpr ⟨hβ, hEImpl⟩)))
   · by_cases hvImpl : β.2.val (idealIdentity_6 X M 15 β s) = 0
     · right
       have h := hr1 β (Finset.mem_union_right _ ((hZs.mem_toFinset).mpr ⟨hn, hd, hvImpl⟩))

@@ -45,7 +45,7 @@ theorem monoLeRfl_12 (g : submoduleCompletion F) (en : SubalgebraAddSubgroupCond
   rw [powIdentity_714, powIdentity_714] at q4Impl
   exact ⟨q1Impl.mono (xLePow_2 g (by omega)) le_rfl, q4Impl.mono (xLePow_2 g h) le_rfl fun _ _ _ _ u => u⟩
 
-theorem szpiro (F : ℕ → ℕ) : MatCondition F := fun g en sr quantitativeInProof_4 sp de fractionRingAlgebraMap H => by
+theorem form_bounds_of_stepwise (F : ℕ → ℕ) : MatCondition F := fun g en sr quantitativeInProof_4 sp de fractionRingAlgebraMap H => by
   rw [powLeAck_3]
   exact monoLeRfl_12 g en sr quantitativeInProof_4 sp de fractionRingAlgebraMap H 99 rfl (by norm_num) (by norm_num)
 
@@ -81,8 +81,8 @@ theorem overEqLift (g : submoduleCompletion F) (cn : GaloisActionOnPoints.RCondi
   swap
   · exact ⟨(cn D).some, fun R _ s => (ex ⟨R, s⟩).elim⟩
   have s := Nat.find_spec ex
-  have aevalEqZero : ∀ R, mvPowerSeries_3 D R → Nat.find ex ≤ R := fun R => Nat.find_min' ex
-  generalize Nat.find ex = R₀ at s aevalEqZero
+  have argumentInProof_447 : ∀ R, mvPowerSeries_3 D R → Nat.find ex ≤ R := fun R => Nat.find_min' ex
+  generalize Nat.find ex = R₀ at s argumentInProof_447
   obtain ⟨q, hs⟩ := al D R₀ s
   obtain ⟨Y, smImpl, sc⟩ := subIsSymm g s hs
   rw [e] at smImpl
@@ -98,8 +98,8 @@ theorem overEqLift (g : submoduleCompletion F) (cn : GaloisActionOnPoints.RCondi
   subst c1
   obtain rfl := eq_of_heq c2
   refine ⟨C, fun R M t m => ?_⟩
-  obtain ⟨x, v⟩ := smImpl R (aevalEqZero R t) M m
-  obtain ⟨z, o⟩ := c3Impl R (aevalEqZero R t) M m
+  obtain ⟨x, v⟩ := smImpl R (argumentInProof_447 R t) M m
+  obtain ⟨z, o⟩ := c3Impl R (argumentInProof_447 R t) M m
   have x : w M + C.r M ≤ F^[a] R := x
   have l : F^[a] R ≤ F^[k] R := matrixEqTrace g (by omega) R
   exact ⟨⟨by omega, ⟨w M, by omega, (bs M m.1 m.2.1).2⟩, o, impOfNatLe z (matrixEqTrace g h R), sc M m.1 m.2.1⟩, w M, x, (bs M m.1 m.2.1).2, v⟩

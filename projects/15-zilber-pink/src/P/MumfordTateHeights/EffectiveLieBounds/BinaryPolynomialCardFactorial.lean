@@ -45,16 +45,16 @@ theorem binaryPolynomial_7 (cardFactorial_4 : SubmoduleSpanCondition_6) : SubSub
     ((β l).map (Int.cast : ℤ → ℚ)).IsSymm).apply i j)
   have h7 : ∀ m k, (β m * β k).trace = ∑ p : Fin r × Fin r, β m p.1 p.2 * β k p.1 p.2 := fun m k => by
     simp only [trace, diag_apply, Matrix.mul_apply, Fintype.sum_prod_type, (h6Impl k).apply]
-  have submoduleInProof_8 : ∀ {a b x y : ℤ}, |a| ≤ x → |b| ≤ y → |a * b| ≤ x * y := fun ha hb =>
+  have argumentInProof_510 : ∀ {a b x y : ℤ}, |a| ≤ x → |b| ≤ y → |a * b| ≤ x * y := fun ha hb =>
     (abs_mul _ _).trans_le (mul_le_mul ha hb (abs_nonneg _) ((abs_nonneg _).trans ha))
   have y0Impl : (0 : ℤ) ≤ Y := Int.natCast_nonneg Y
   obtain ⟨q, z, q0, q1Impl, z1Impl, z2Impl⟩ := (he ((Fin r × Fin r) × Fin n) (r * r * (Y * Y) * Y + Y)
     (fun a p => (β p.2 * β a.2).trace * β p.1 a.1.1 a.1.2) (fun a => β a.2 a.1.1 a.1.2) fun a =>
       ⟨(h4 _ _ _).trans (by push_cast; exact le_add_of_nonneg_left (by positivity)), fun p => by
-        refine (submoduleInProof_8 (x := r * r * (Y * Y)) ?_ (h4 _ _ _)).trans (by push_cast; linarith)
+        refine (argumentInProof_510 (x := r * r * (Y * Y)) ?_ (h4 _ _ _)).trans (by push_cast; linarith)
         rw [h7]
         exact (Finset.abs_sum_le_sum_abs _ _).trans ((Finset.sum_le_card_nsmul _ _ _ fun p _ =>
-          submoduleInProof_8 (h4 _ _ _) (h4 _ _ _)).trans_eq (by simp))⟩).2 (by
+          argumentInProof_510 (h4 _ _ _) (h4 _ _ _)).trans_eq (by simp))⟩).2 (by
       obtain ⟨Z, hZImpl⟩ := mulEqC (of fun (a : Fin r × Fin r) l => (β l a.1 a.2 : ℝ))
       refine ⟨fun p => Z p.1 p.2, fun a => Eq.trans ?_ (congrFun₂ hZImpl a.1 a.2)⟩
       rw [Fintype.sum_prod_type, Matrix.mul_apply]
@@ -85,9 +85,9 @@ theorem binaryPolynomial_7 (cardFactorial_4 : SubmoduleSpanCondition_6) : SubSub
   · refine le_trans ?_ (by exact_mod_cast b2Impl : ((2 + 2 * (n * n)) * (W * (Y + 2) ^ 2) : ℤ) ≤ _)
     simp only [Matrix.sub_apply, Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul]
     rw [add_mul, mul_comm (2 : ℤ) (W * _)]
-    refine (abs_sub _ _).trans (add_le_add (submoduleInProof_8 (by rw [Nat.abs_cast]; exact_mod_cast b3Impl) ?_)
+    refine (abs_sub _ _).trans (add_le_add (argumentInProof_510 (by rw [Nat.abs_cast]; exact_mod_cast b3Impl) ?_)
       ((Finset.abs_sum_le_sum_abs _ _).trans ((Finset.sum_le_card_nsmul _ _ _ fun p _ =>
-        submoduleInProof_8 (submoduleInProof_8 (submoduleInProof_8 abs_two.le (z1Impl p)) ((h4 _ _ _).trans (le_add_of_nonneg_right zero_le_two)))
+        argumentInProof_510 (argumentInProof_510 (argumentInProof_510 abs_two.le (z1Impl p)) ((h4 _ _ _).trans (le_add_of_nonneg_right zero_le_two)))
           ((h4 _ _ _).trans (le_add_of_nonneg_right zero_le_two))).trans_eq (by simp; ring))))
     rw [Matrix.add_apply, single_apply, single_apply]
     split_ifs <;> simp

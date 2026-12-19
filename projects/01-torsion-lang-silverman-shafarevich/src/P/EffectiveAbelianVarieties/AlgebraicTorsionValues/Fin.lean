@@ -1,5 +1,5 @@
 import P.EffectiveAbelianVarieties.AlgebraicTorsionValues.AckCondition
-import P.EffectiveAbelianVarieties.AlgebraicTorsionValues.StatementEqProofType
+import P.EffectiveAbelianVarieties.AlgebraicTorsionValues.EqIffSubMem
 set_option autoImplicit false
 
 theorem CanonicalHeights.P.fin (hul : CanonicalHeights.AddSubgroupSubmoduleCondition_2) : CanonicalHeights.MvPolynomialEvalCondition_4 := by

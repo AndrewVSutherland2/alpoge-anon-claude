@@ -17,7 +17,7 @@ theorem matrixMatrixIdentity_5 : ArithmeticConditionCondition_59 := by
         ψ b = (13 * (n * (n - 1) / 2 : ℝ) - ofSupportFiniteCoe n) * M'.disjointUnionImpl := by
     intro n hn
     obtain ⟨analyticAtGtPolynomial, -, ⟨r, e, isUnitEqMul, li, -⟩, -⟩ := bu L Ω F t ht hg C n hn
-    obtain ⟨valuationLeOne, totalDegreeIffEval, -⟩ := dl.basis (C.ν n) r e (isUnitEqMul ▸ analyticAtGtPolynomial) li
+    obtain ⟨valuationLeOne, argumentInProof_518, -⟩ := dl.basis (C.ν n) r e (isUnitEqMul ▸ analyticAtGtPolynomial) li
     obtain ⟨τ, hτ⟩ := re L Ω F t ht hg C n hn r r' e e' ⟨li, isUnitEqMul⟩ ⟨i2Impl, s2⟩
     choose φ hφ _ using fun b => hτ b (S b) (M b) (hM b) (hB b)
     obtain ⟨un, siImpl, toSubmoduleInProof_2⟩ := matrixInProof_6 L Ω t ht τ φ hφ
@@ -28,7 +28,7 @@ theorem matrixMatrixIdentity_5 : ArithmeticConditionCondition_59 := by
     refine ⟨(fun b => (φ b : ℝ)) + ((-13 : ℝ) • (fun b => logLeNatAbs (integralIdentity Ω (C.ν n b) e)) +
       (ofSupportFiniteCoe n : ℝ) • fun b => logLeNatAbs (integralIdentity Ω (C.ν 2 b) e')), mulBoundInProof _ _ siImpl (mulBoundInProof _ _ (sc _ _ valuationLeOne) (sc _ _ v2)), ?_, ?_⟩
     · rw [matrixIdentity_5.vInProof.add _ _ siImpl (mulBoundInProof _ _ (sc _ _ valuationLeOne) (sc _ _ v2)), matrixIdentity_5.vInProof.add _ _ (sc _ _ valuationLeOne) (sc _ _ v2),
-        matrixIdentity_5.vInProof.smul _ _ valuationLeOne, matrixIdentity_5.vInProof.smul _ _ v2, toSubmoduleInProof_2, ← totalDegreeIffEval, ← d2, isUnitEqMul, s2]
+        matrixIdentity_5.vInProof.smul _ _ valuationLeOne, matrixIdentity_5.vInProof.smul _ _ v2, toSubmoduleInProof_2, ← argumentInProof_518, ← d2, isUnitEqMul, s2]
       ring
     · intro b S' M' h h'
       obtain ⟨ρ, h1, h2⟩ := hτ b S' M' h h'

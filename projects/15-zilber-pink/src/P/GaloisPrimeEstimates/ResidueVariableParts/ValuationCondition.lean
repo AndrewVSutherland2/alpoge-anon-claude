@@ -15,15 +15,15 @@ open ArithmeticProofFramework.ZerosVariant
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 namespace FoldrConsHconeTheory
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : PairMemDomUpperData L)
 
-theorem inrEqZero_5 {sc' : UltrafilterTendstoAtTopRepData} {ν : Type} {AlgebraicNumbersImpl : ν → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)]
+theorem inrEqZero_5 {sc' : UltrafilterTendstoAtTopRepData} {ν : Type} {argumentInProof_130 : ν → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)]
     {a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} (inrInProof_2 : Finset (ν × (L ≃ₐ[ℚ] L)))
-    (J : ∀ i : inrInProof_2, w.AtTopMeasureCondition sc' i.1.2 (AlgebraicNumbersImpl i.1.1) (a i.1)) {γ : ν} (hγ : ∀ τ', (γ, τ') ∉ inrInProof_2) :
+    (J : ∀ i : inrInProof_2, w.AtTopMeasureCondition sc' i.1.2 (argumentInProof_130 i.1.1) (a i.1)) {γ : ν} (hγ : ∀ τ', (γ, τ') ∉ inrInProof_2) :
     w.spanUniv_11 inrInProof_2 J γ = 0 := by
   funext X
   rw [Pi.zero_apply]
@@ -45,15 +45,15 @@ end FoldrConsHconeTheory
 namespace PairMemDomUpperData
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : PairMemDomUpperData L)
 
-theorem FamImpl.partEqZero {sc sc' : UltrafilterTendstoAtTopRepData} {ν : Type} [Fintype ν] [DecidableEq ν] {AlgebraicNumbersImpl : ν → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)]
+theorem FamImpl.partEqZero {sc sc' : UltrafilterTendstoAtTopRepData} {ν : Type} [Fintype ν] [DecidableEq ν] {argumentInProof_130 : ν → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)]
     {a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} (inrInProof_2 : Finset (ν × (L ≃ₐ[ℚ] L))) (ha0 : ∀ i ∉ inrInProof_2, a i = 0)
-    (J : ∀ i : inrInProof_2, w.AtTopMeasureCondition sc' i.1.2 (AlgebraicNumbersImpl i.1.1) (a i.1)) (hω : w.subalgebraInProof sc.ω) (hc : w.algebraMapInProof ≤ sc'.T)
+    (J : ∀ i : inrInProof_2, w.AtTopMeasureCondition sc' i.1.2 (argumentInProof_130 i.1.1) (a i.1)) (hω : w.subalgebraInProof sc.ω) (hc : w.algebraMapInProof ≤ sc'.T)
     (hScIdentity_10 : sc'.ω = sc.ω) (hn : sc'.n = sc.n) (hτ : sc'.τ = sc.τ) (hY : sc'.Y = sc.Y) (hT : sc.T ≤ sc'.T)
     (hs : ∀ i, MeasurableCondition sc.n (a i)) (hε : inrInProof_2.card * sc'.e + sc.e / 2 ≤ 1 / 10)
     (he : 3600 * inrInProof_2.card * sc'.e ≤ sc.e) (logSc : Real.log (sc'.G / sc'.e) ≤ sc.T)
     (hN : (inrInProof_2.card : ℝ) ≤ Real.exp sc.T) (hG : (50 * w.algebraMapInProof * (inrInProof_2.card : ℝ) ^ 2 * sc.T) ^ 2 * sc'.G ≤ sc.G) {o : ℝ} (hPrimrecSuccIdentity : o ≤ 1)
     (ho : 1000 * (Fintype.card (L ≃ₐ[ℚ] L) : ℝ) ^ 2 * sc'.e * sc'.T ^ 2 ≤ o) :
-    ∃ Λ : w.FamImpl sc ν AlgebraicNumbersImpl a o, (∀ γ X, Λ.part γ X = w.spanUniv_11 inrInProof_2 J γ X) ∧
+    ∃ Λ : w.FamImpl sc ν argumentInProof_130 a o, (∀ γ X, Λ.part γ X = w.spanUniv_11 inrInProof_2 J γ X) ∧
       ∀ γ, (∀ τ', (γ, τ') ∉ inrInProof_2) → Λ.part γ = 0 := by
   classical
   have hfm : ∀ γ, rangeIoi_11 sc a γ = rangeIoi_11 sc' a γ := fun γ => by simp only [rangeIoi_11, hn]
@@ -135,24 +135,24 @@ theorem extendPosEqZero {κ ν : Type} [Fintype κ] (pos : κ → ν) (σ : L �
   · rfl
 
 def algebraicNumbersExtendPos {tEq : UltrafilterTendstoAtTopRepData} {σ : L ≃ₐ[ℚ] L} {κ : Type} {SubmoduleMemPtsCondition : κ → ℕ → ℝ → ℝ≥0} {β c : ℝ}
-    (U : w.NeZeroCardLogPartData tEq σ κ SubmoduleMemPtsCondition β c) {ν : Type} {AlgebraicNumbersImpl : ν → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)] {pos : κ → ν}
-    (hpos : Function.Injective pos) (hN : U.IntegralIdentityLogCondition fun α => AlgebraicNumbersImpl (pos α)) (α : κ) (p : ν × (L ≃ₐ[ℚ] L))
-    (hp : (pos α, σ) = p) : w.AtTopMeasureCondition tEq p.2 (AlgebraicNumbersImpl p.1) (PairMemDomUpperData.extendPos pos σ SubmoduleMemPtsCondition p) := by
+    (U : w.NeZeroCardLogPartData tEq σ κ SubmoduleMemPtsCondition β c) {ν : Type} {argumentInProof_130 : ν → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)] {pos : κ → ν}
+    (hpos : Function.Injective pos) (hN : U.IntegralIdentityLogCondition fun α => argumentInProof_130 (pos α)) (α : κ) (p : ν × (L ≃ₐ[ℚ] L))
+    (hp : (pos α, σ) = p) : w.AtTopMeasureCondition tEq p.2 (argumentInProof_130 p.1) (PairMemDomUpperData.extendPos pos σ SubmoduleMemPtsCondition p) := by
   subst hp
-  exact scInProof_6 w (extendPosIdentity hpos σ SubmoduleMemPtsCondition α).symm (U.idealUpdateMembership α (AlgebraicNumbersImpl (pos α)) (hN α).2.1 (hN α).2.2)
+  exact scInProof_6 w (extendPosIdentity hpos σ SubmoduleMemPtsCondition α).symm (U.idealUpdateMembership α (argumentInProof_130 (pos α)) (hN α).2.1 (hN α).2.2)
 
 def univImagePos {tEq : UltrafilterTendstoAtTopRepData} {σ : L ≃ₐ[ℚ] L} {κ : Type} [Fintype κ] {SubmoduleMemPtsCondition : κ → ℕ → ℝ → ℝ≥0} {β c : ℝ}
-    (U : w.NeZeroCardLogPartData tEq σ κ SubmoduleMemPtsCondition β c) {ν : Type} {AlgebraicNumbersImpl : ν → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)] {pos : κ → ν}
-    (hpos : Function.Injective pos) (hN : U.IntegralIdentityLogCondition fun α => AlgebraicNumbersImpl (pos α)) :
-    ∀ i : univImage_21 pos σ, w.AtTopMeasureCondition tEq i.1.2 (AlgebraicNumbersImpl i.1.1) (PairMemDomUpperData.extendPos pos σ SubmoduleMemPtsCondition i.1) := fun i =>
+    (U : w.NeZeroCardLogPartData tEq σ κ SubmoduleMemPtsCondition β c) {ν : Type} {argumentInProof_130 : ν → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)] {pos : κ → ν}
+    (hpos : Function.Injective pos) (hN : U.IntegralIdentityLogCondition fun α => argumentInProof_130 (pos α)) :
+    ∀ i : univImage_21 pos σ, w.AtTopMeasureCondition tEq i.1.2 (argumentInProof_130 i.1.1) (PairMemDomUpperData.extendPos pos σ SubmoduleMemPtsCondition i.1) := fun i =>
   algebraicNumbersExtendPos w U hpos hN ((univImageIffPos pos σ i.1).1 i.2).choose i.1 ((univImageIffPos pos σ i.1).1 i.2).choose_spec
 
 theorem posEqAlgebraicNumbers {tEq : UltrafilterTendstoAtTopRepData} {σ : L ≃ₐ[ℚ] L} {κ : Type} [Fintype κ] {SubmoduleMemPtsCondition : κ → ℕ → ℝ → ℝ≥0} {β c : ℝ}
-    (U : w.NeZeroCardLogPartData tEq σ κ SubmoduleMemPtsCondition β c) {ν : Type} {AlgebraicNumbersImpl : ν → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)] {pos : κ → ν}
-    (hpos : Function.Injective pos) (hN : U.IntegralIdentityLogCondition fun α => AlgebraicNumbersImpl (pos α)) (α : κ) (h : (pos α, σ) ∈ univImage_21 pos σ) :
-    (univImagePos w U hpos hN ⟨(pos α, σ), h⟩).Y = (U.idealUpdateMembership α (AlgebraicNumbersImpl (pos α)) (hN α).2.1 (hN α).2.2).Y := by
+    (U : w.NeZeroCardLogPartData tEq σ κ SubmoduleMemPtsCondition β c) {ν : Type} {argumentInProof_130 : ν → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)] {pos : κ → ν}
+    (hpos : Function.Injective pos) (hN : U.IntegralIdentityLogCondition fun α => argumentInProof_130 (pos α)) (α : κ) (h : (pos α, σ) ∈ univImage_21 pos σ) :
+    (univImagePos w U hpos hN ⟨(pos α, σ), h⟩).Y = (U.idealUpdateMembership α (argumentInProof_130 (pos α)) (hN α).2.1 (hN α).2.2).Y := by
   have key : ∀ (α' : κ) (hp : (pos α', σ) = (pos α, σ)),
-      (algebraicNumbersExtendPos w U hpos hN α' (pos α, σ) hp).Y = (U.idealUpdateMembership α (AlgebraicNumbersImpl (pos α)) (hN α).2.1 (hN α).2.2).Y := by
+      (algebraicNumbersExtendPos w U hpos hN α' (pos α, σ) hp).Y = (U.idealUpdateMembership α (argumentInProof_130 (pos α)) (hN α).2.1 (hN α).2.2).Y := by
     intro α' hp
     obtain rfl : α' = α := hpos (congrArg Prod.fst hp)
     exact scEq w _ _
@@ -165,17 +165,17 @@ variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : PairMemDomUp
 
 theorem NeZeroCardLogPartData.evalEqZero_3 {sc tEq : UltrafilterTendstoAtTopRepData} {σ : L ≃ₐ[ℚ] L} {κ : Type} [Fintype κ] [DecidableEq κ]
     {SubmoduleMemPtsCondition : κ → ℕ → ℝ → ℝ≥0} {β c : ℝ} (U : w.NeZeroCardLogPartData tEq σ κ SubmoduleMemPtsCondition β c) {ν : Type} [Fintype ν] [DecidableEq ν]
-    {AlgebraicNumbersImpl : ν → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)] (pos : κ → ν) (hpos : Function.Injective pos)
-    (hN : U.IntegralIdentityLogCondition fun α => AlgebraicNumbersImpl (pos α)) (hω : w.subalgebraInProof sc.ω) (hc : w.algebraMapInProof ≤ tEq.T)
+    {argumentInProof_130 : ν → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)] (pos : κ → ν) (hpos : Function.Injective pos)
+    (hN : U.IntegralIdentityLogCondition fun α => argumentInProof_130 (pos α)) (hω : w.subalgebraInProof sc.ω) (hc : w.algebraMapInProof ≤ tEq.T)
     (hScIdentity_10 : tEq.ω = sc.ω) (hn : tEq.n = sc.n) (hτ : tEq.τ = sc.τ) (hY : tEq.Y = sc.Y) (hT : sc.T ≤ tEq.T)
     (hs : ∀ α, MeasurableCondition sc.n (SubmoduleMemPtsCondition α)) (hε : Fintype.card κ * tEq.e + sc.e / 2 ≤ 1 / 10)
     (he : 3600 * Fintype.card κ * tEq.e ≤ sc.e) (logSc : Real.log (tEq.G / tEq.e) ≤ sc.T)
     (cardInProof_125 : (Fintype.card κ : ℝ) ≤ Real.exp sc.T)
     (hG : (50 * w.algebraMapInProof * (Fintype.card κ : ℝ) ^ 2 * sc.T) ^ 2 * tEq.G ≤ sc.G) {o : ℝ} (hPrimrecSuccIdentity : o ≤ 1)
     (ho : 1000 * (Fintype.card (L ≃ₐ[ℚ] L) : ℝ) ^ 2 * tEq.e * tEq.T ^ 2 ≤ o) :
-    ∃ Λ : w.FamImpl sc ν AlgebraicNumbersImpl (extendPos pos σ SubmoduleMemPtsCondition) o,
-      (∀ X : ∀ γ, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ), IsUniformLocal (fun t α => X (pos α) t) →
-        Λ.mvPolynomialEqAeval X = U.rationalPointEqOne (fun α => AlgebraicNumbersImpl (pos α)) hN fun α => X (pos α)) ∧
+    ∃ Λ : w.FamImpl sc ν argumentInProof_130 (extendPos pos σ SubmoduleMemPtsCondition) o,
+      (∀ X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ), IsUniformLocal (fun t α => X (pos α) t) →
+        Λ.mvPolynomialEqAeval X = U.rationalPointEqOne (fun α => argumentInProof_130 (pos α)) hN fun α => X (pos α)) ∧
       ∀ γ, γ ∉ Set.range pos → Λ.part γ = 0 := by
   classical
   have hcard := FoldrConsHconeTheory.univImageEqCard (L := L) hpos σ
@@ -195,12 +195,12 @@ theorem NeZeroCardLogPartData.evalEqZero_3 {sc tEq : UltrafilterTendstoAtTopRepD
     (FoldrConsHconeTheory.univImagePos w U hpos hN) hω hc hScIdentity_10 hn hτ hY hT hs' (by rw [hcard]; exact hε)
     (by rw [hcard]; exact he) logSc (by rw [hcard]; exact cardInProof_125) (by rw [hcard]; exact hG) hPrimrecSuccIdentity ho
   refine ⟨Λ, fun X hX => ?_, fun γ hγ => hzeroImpl γ (hUnivImageEqBy γ hγ)⟩
-  set y : κ → w.W.M.F := fun α => (U.idealUpdateMembership α (AlgebraicNumbersImpl (pos α)) (hN α).2.1 (hN α).2.2).Y (X (pos α)) with hy
+  set y : κ → w.W.M.F := fun α => (U.idealUpdateMembership α (argumentInProof_130 (pos α)) (hN α).2.1 (hN α).2.2).Y (X (pos α)) with hy
   haveI : w.W.IsDense := Ext.isDense w.toSubmoduleMaskElimMaskData.toExt
   have hXLeExp := (iffCardSubmoduleIndep (E := fun α => X (pos α))).1 hX
   obtain ⟨𝒦, spanInProof_19, hmem, -⟩ := matrixConditionMembership hXLeExp.2 (x := y) fun α =>
-    ⟨(U.idealUpdateMembership α (AlgebraicNumbersImpl (pos α)) (hN α).2.1 (hN α).2.2).topInProof_2 _ (hXLeExp.1 α),
-      (U.idealUpdateMembership α (AlgebraicNumbersImpl (pos α)) (hN α).2.1 (hN α).2.2).fix _ (hXLeExp.1 α)⟩
+    ⟨(U.idealUpdateMembership α (argumentInProof_130 (pos α)) (hN α).2.1 (hN α).2.2).topInProof_2 _ (hXLeExp.1 α),
+      (U.idealUpdateMembership α (argumentInProof_130 (pos α)) (hN α).2.1 (hN α).2.2).fix _ (hXLeExp.1 α)⟩
   set f : ν → w.W.M.F := fun γ => w.spanUniv_11 (FoldrConsHconeTheory.univImage_21 pos σ) (FoldrConsHconeTheory.univImagePos w U hpos hN) γ (X γ)
     with hf
   have hfacInProof : ∀ α, f (pos α) = y α := by
@@ -256,11 +256,11 @@ theorem NeZeroCardLogPartData.evalEqZero_3 {sc tEq : UltrafilterTendstoAtTopRepD
 variable {w} in
 def NeZeroCardLogPartData.ValuationCondition {tEq : UltrafilterTendstoAtTopRepData} {σ : L ≃ₐ[ℚ] L} {κ : Type} [Fintype κ] [DecidableEq κ] {SubmoduleMemPtsCondition : κ → ℕ → ℝ → ℝ≥0} {β c : ℝ}
     (U : w.NeZeroCardLogPartData tEq σ κ SubmoduleMemPtsCondition β c) (sc : UltrafilterTendstoAtTopRepData) (o : ℝ) : Prop :=
-  ∀ (ν : Type) [Fintype ν] [DecidableEq ν] (AlgebraicNumbersImpl : ν → ℕ) [∀ γ, NeZero (AlgebraicNumbersImpl γ)] (pos : κ → ν),
-    Function.Injective pos → ∀ hN : U.IntegralIdentityLogCondition fun α => AlgebraicNumbersImpl (pos α),
-    ∃ Λ : w.FamImpl sc ν AlgebraicNumbersImpl (extendPos pos σ SubmoduleMemPtsCondition) o,
-      (∀ X : ∀ γ, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ), IsUniformLocal (fun t α => X (pos α) t) →
-        Λ.mvPolynomialEqAeval X = U.rationalPointEqOne (fun α => AlgebraicNumbersImpl (pos α)) hN fun α => X (pos α)) ∧
+  ∀ (ν : Type) [Fintype ν] [DecidableEq ν] (argumentInProof_130 : ν → ℕ) [∀ γ, NeZero (argumentInProof_130 γ)] (pos : κ → ν),
+    Function.Injective pos → ∀ hN : U.IntegralIdentityLogCondition fun α => argumentInProof_130 (pos α),
+    ∃ Λ : w.FamImpl sc ν argumentInProof_130 (extendPos pos σ SubmoduleMemPtsCondition) o,
+      (∀ X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ), IsUniformLocal (fun t α => X (pos α) t) →
+        Λ.mvPolynomialEqAeval X = U.rationalPointEqOne (fun α => argumentInProof_130 (pos α)) hN fun α => X (pos α)) ∧
       ∀ γ, γ ∉ Set.range pos → Λ.part γ = 0
 
 theorem NeZeroCardLogPartData.algebIdentity {sc tEq : UltrafilterTendstoAtTopRepData} {σ : L ≃ₐ[ℚ] L} {κ : Type} [Fintype κ] [DecidableEq κ]
@@ -272,9 +272,9 @@ theorem NeZeroCardLogPartData.algebIdentity {sc tEq : UltrafilterTendstoAtTopRep
     (hG : (50 * w.algebraMapInProof * (Fintype.card κ : ℝ) ^ 2 * sc.T) ^ 2 * tEq.G ≤ sc.G) {o : ℝ} (hPrimrecSuccIdentity : o ≤ 1)
     (ho : 1000 * (Fintype.card (L ≃ₐ[ℚ] L) : ℝ) ^ 2 * tEq.e * tEq.T ^ 2 ≤ o) :
     U.ValuationCondition sc o := by
-  intro ν _ _ AlgebraicNumbersImpl _ pos hpos hN
+  intro ν _ _ argumentInProof_130 _ pos hpos hN
   exact NeZeroCardLogPartData.evalEqZero_3 w U pos hpos hN hω hc hScIdentity_10 hn hτ hY hT hs hε he logSc cardInProof_125 hG hPrimrecSuccIdentity ho
 
 end PairMemDomUpperData
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

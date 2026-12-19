@@ -13,7 +13,7 @@ variable {L : Type*} [CompleteRankLattice L]
 
 theorem distLeAdd_33 (g : L2Filtration L → L2Filtration L) (hg : Isometry g) (prodMulDistribHprod : ∀ x x', g (x ⊞₂ x') = g x ⊞₂ g x')
     (h0 : g 0 = 0) {y u F subringInProof_4 : L2Filtration L} {o finiteIndexInProof_14 : ℝ} (ihInProof_2 : L2Filtration.IsOpposite F subringInProof_4) (hy : L2Filtration.PairingsCancelOnSteps F subringInProof_4 y)
-    (hu : L2Filtration.PairingsCancelOnSteps F subringInProof_4 u) (constantHImpl : g F = F) (nonnegativeGt : conePairing y F = 0) (huF : conePairing u F = 0)
+    (hu : L2Filtration.PairingsCancelOnSteps F subringInProof_4 u) (argumentInProof_140 : g F = F) (nonnegativeGt : conePairing y F = 0) (huF : conePairing u F = 0)
     (hdy : dist (g (y ⊞₂ F)) (y ⊞₂ F) ≤ o) (hdu : dist (g (u ⊞₂ F)) (u ⊞₂ F) ≤ o)
     (hyuImpl : conePairing y u ≤ conePairing u (g y) + finiteIndexInProof_14) :
     dist ((y ⊞₂ u) ⊞₂ F) (g ((y ⊞₂ u) ⊞₂ F)) ^ 2 ≤ 2 * finiteIndexInProof_14 + 2 * o * (radius ((y ⊞₂ u) ⊞₂ F) + radius u) := by
@@ -55,10 +55,10 @@ theorem distLeAdd_33 (g : L2Filtration L → L2Filtration L) (hg : Isometry g) (
   nlinarith [hp2, hA, hB, hC, hD, hE, hF, hG, hcu, hyuImpl]
 
 theorem matrixLeDist_7 (g : L2Filtration L → L2Filtration L) (hg : Isometry g) (prodMulDistribHprod : ∀ x x', g (x ⊞₂ x') = g x ⊞₂ g x')
-    (h0 : g 0 = 0) {y u F subringInProof_4 a artinLSeriesCutOutInWeight_3 C submoduleInProof_109 subringSubmodule_5 hBaseVarIdentity subringSubmodule_6 : L2Filtration L} {hVariableChangeA κ H υ : ℝ} (ihInProof_2 : L2Filtration.IsOpposite F subringInProof_4)
-    (hy : L2Filtration.PairingsCancelOnSteps F subringInProof_4 y) (hu : L2Filtration.PairingsCancelOnSteps F subringInProof_4 u) (constantHImpl : g F = F)
-    (isometryInProof_8 : L2Filtration.IsOpposite hBaseVarIdentity subringSubmodule_6) (isometryInProof_9 : L2Filtration.PairingsCancelOnSteps hBaseVarIdentity subringSubmodule_6 ((y ⊞₂ u) ⊞₂ F)) (isometryInProof_10 : L2Filtration.PairingsCancelOnSteps hBaseVarIdentity subringSubmodule_6 artinLSeriesCutOutInWeight_3)
-    (distInProof_14 : dist (g a ⊞₂ hBaseVarIdentity) (artinLSeriesCutOutInWeight_3 ⊞₂ hBaseVarIdentity) ≤ hVariableChangeA) (hC : artinLSeriesCutOutInWeight_3 ⊞₂ C = submoduleInProof_109 ⊞₂ F) (hFV : L2Filtration.PairingsCancelOnSteps F subringInProof_4 submoduleInProof_109)
+    (h0 : g 0 = 0) {y u F subringInProof_4 a argumentInProof_172 C submoduleInProof_109 subringSubmodule_5 hBaseVarIdentity subringSubmodule_6 : L2Filtration L} {hVariableChangeA κ H υ : ℝ} (ihInProof_2 : L2Filtration.IsOpposite F subringInProof_4)
+    (hy : L2Filtration.PairingsCancelOnSteps F subringInProof_4 y) (hu : L2Filtration.PairingsCancelOnSteps F subringInProof_4 u) (argumentInProof_140 : g F = F)
+    (isometryInProof_8 : L2Filtration.IsOpposite hBaseVarIdentity subringSubmodule_6) (isometryInProof_9 : L2Filtration.PairingsCancelOnSteps hBaseVarIdentity subringSubmodule_6 ((y ⊞₂ u) ⊞₂ F)) (isometryInProof_10 : L2Filtration.PairingsCancelOnSteps hBaseVarIdentity subringSubmodule_6 argumentInProof_172)
+    (distInProof_14 : dist (g a ⊞₂ hBaseVarIdentity) (argumentInProof_172 ⊞₂ hBaseVarIdentity) ≤ hVariableChangeA) (hC : argumentInProof_172 ⊞₂ C = submoduleInProof_109 ⊞₂ F) (hFV : L2Filtration.PairingsCancelOnSteps F subringInProof_4 submoduleInProof_109)
     (submoduleInProof_687 : L2Filtration.IsOpposite submoduleInProof_109 subringSubmodule_5) (h1 : 0 ≤ conePairing F a) (h2 : 0 ≤ conePairing y C) (h3 : 0 ≤ conePairing u C) (h4 : 0 ≤ conePairing u subringSubmodule_5)
     (h5 : 0 ≤ conePairing F subringSubmodule_5) (nonnegativeGt : conePairing y F ≤ 0) (huF : conePairing u F ≤ 0) (hκ : radius F ^ 2 - κ ≤ conePairing F C) (hH : -H ≤ conePairing y subringSubmodule_5) (hArithmeticIdentity : υ ≤ conePairing u a) :
     conePairing y a ≤ κ - υ + H + dist ((y ⊞₂ u) ⊞₂ F) (g ((y ⊞₂ u) ⊞₂ F)) * radius a +
@@ -80,14 +80,14 @@ theorem matrixLeDist_7 (g : L2Filtration L → L2Filtration L) (hg : Isometry g)
     have h := matrixLeDist (g a) (g p) p
     rw [sqrtLog_7, dist_comm] at h
     linarith [mul_comm (radius a) (dist p (g p))]
-  have s4Impl : conePairing p (g a) ≤ conePairing p artinLSeriesCutOutInWeight_3 + hVariableChangeA * radius p := by
+  have s4Impl : conePairing p (g a) ≤ conePairing p argumentInProof_172 + hVariableChangeA * radius p := by
     have h := matrixBound p (g a) hBaseVarIdentity
-    have h' := matrixLeDist p (g a ⊞₂ hBaseVarIdentity) (artinLSeriesCutOutInWeight_3 ⊞₂ hBaseVarIdentity)
+    have h' := matrixLeDist p (g a ⊞₂ hBaseVarIdentity) (argumentInProof_172 ⊞₂ hBaseVarIdentity)
     have h'' := isometryInProof_8.matrixBound isometryInProof_10 isometryInProof_9
     have h4Impl := mul_le_mul_of_nonneg_left distInProof_14 (valueNonneg p)
     linarith [mul_comm (radius p) hVariableChangeA]
-  have cardGt : conePairing p artinLSeriesCutOutInWeight_3 + conePairing p C ≤ conePairing p submoduleInProof_109 + conePairing p F := by
-    have h := matrixBound p artinLSeriesCutOutInWeight_3 C
+  have cardGt : conePairing p argumentInProof_172 + conePairing p C ≤ conePairing p submoduleInProof_109 + conePairing p F := by
+    have h := matrixBound p argumentInProof_172 C
     rw [hC, ihInProof_2.matrixBound hFV hpk] at h
     exact h
   have synthInstanceCheckSynthOrder := submoduleInProof_687.matrixNonpos p

@@ -1,5 +1,5 @@
 import Mathlib
-import P.EllipticTranscendence.IsogenyEstimates.AffineHeight
+import P.EllipticTranscendence.IsogenyEstimates.AbsoluteLogHeight
 import P.EllipticTranscendence.IsogenyEstimates.HeightDistinct
 import P.EllipticTranscendence.UnlikelyIntersections.RingKrullDimRingKrullDimEqOfRingEquiv
 import P.EllipticTranscendence.UnlikelyIntersections.SetTrdeg
@@ -112,8 +112,8 @@ theorem haExistsMaxImage : UnlikelyIntersections.HeightInequalities.InrLinearInd
   · rw [inrIdentity_47 P hP, ha, ha', one_zpow, one_zpow, one_mul]
   · rw [inrIdentity_47 P hP, ha, ha', one_zpow, one_zpow, one_mul]
 
-theorem affineHeightNonneg_2 {F : Type*} [Field F] [CharZero F] (t : F) : 0 ≤ IsogenyEstimates.affineHeightImpl t := by
-  unfold IsogenyEstimates.affineHeightImpl NumberField.absLogHeight₁
+theorem affineHeightNonneg_2 {F : Type*} [Field F] [CharZero F] (t : F) : 0 ≤ IsogenyEstimates.absoluteLogHeight t := by
+  unfold IsogenyEstimates.absoluteLogHeight NumberField.absLogHeight₁
   apply Real.log_nonneg
   unfold NumberField.absMulHeight₁
   split_ifs with h
@@ -126,7 +126,7 @@ theorem affineHeightNonneg_2 {F : Type*} [Field F] [CharZero F] (t : F) : 0 ≤ 
 theorem affineHeightBound_10 {n k : ℕ} (P : Fin n ⊕ Fin k → ℂ) (hP0 : ∀ j, P (Sum.inr j) ≠ 0)
     (halg : ∀ j, IsAlgebraic ℚ (P (Sum.inr j))) (b e : Fin k → ℤ) (m : ℕ)
     (hm : inrInProof_13 b P ^ m = inrInProof_13 e P) :
-    (m : ℝ) * IsogenyEstimates.affineHeightImpl (inrInProof_13 b P) ≤ ∑ j, |(e j : ℝ)| * IsogenyEstimates.affineHeightImpl (P (Sum.inr j)) := by
+    (m : ℝ) * IsogenyEstimates.absoluteLogHeight (inrInProof_13 b P) ≤ ∑ j, |(e j : ℝ)| * IsogenyEstimates.absoluteLogHeight (P (Sum.inr j)) := by
   classical
   let K : IntermediateField ℚ ℂ := IntermediateField.adjoin ℚ (Set.range fun j => P (Sum.inr j))
   have hS : ∀ z ∈ Set.range (fun j => P (Sum.inr j)), IsIntegral ℚ z := by
@@ -137,9 +137,9 @@ theorem affineHeightBound_10 {n k : ℕ} (P : Fin n ⊕ Fin k → ℂ) (hP0 : �
   have hx : ∀ j, algebraMap K ℂ (x j) = P (Sum.inr j) := fun j => rfl
   have hyP : ∀ c : Fin k → ℤ, inrInProof_13 c P = algebraMap K ℂ (∏ j, x j ^ c j) := by
     intro c; unfold inrInProof_13; rw [map_prod]; simp only [map_zpow₀, hx]
-  have hbrImpl : ∀ z : K, IsogenyEstimates.affineHeightImpl (algebraMap K ℂ z) = IsogenyEstimates.affineHeightImpl z :=
+  have hbrImpl : ∀ z : K, IsogenyEstimates.absoluteLogHeight (algebraMap K ℂ z) = IsogenyEstimates.absoluteLogHeight z :=
     fun z => IsogenyEstimates.G.affineHeightIdentity_2 K ℂ (algebraMap K ℂ) z
-  have hb1 : ∀ z : K, Height.logHeight₁ z = (Module.finrank ℚ K : ℝ) * IsogenyEstimates.affineHeightImpl z :=
+  have hb1 : ∀ z : K, Height.logHeight₁ z = (Module.finrank ℚ K : ℝ) * IsogenyEstimates.absoluteLogHeight z :=
     IsogenyEstimates.G.heightEqFinrank_2 K
   have hD : (0 : ℝ) < (Module.finrank ℚ K : ℝ) := by
     have := Module.finrank_pos (R := ℚ) (M := K); exact_mod_cast this
@@ -155,12 +155,12 @@ theorem affineHeightBound_10 {n k : ℕ} (P : Fin n ⊕ Fin k → ℂ) (hP0 : �
   rw [hb1] at hL
   simp only [hb1] at hL
   rw [hyP b, hbrImpl]
-  have hxj : ∀ j, IsogenyEstimates.affineHeightImpl (P (Sum.inr j)) = IsogenyEstimates.affineHeightImpl (x j) := fun j => by rw [← hx j, hbrImpl]
+  have hxj : ∀ j, IsogenyEstimates.absoluteLogHeight (P (Sum.inr j)) = IsogenyEstimates.absoluteLogHeight (x j) := fun j => by rw [← hx j, hbrImpl]
   simp only [hxj]
-  have e1 : (m : ℝ) * ((Module.finrank ℚ K : ℝ) * IsogenyEstimates.affineHeightImpl (∏ j, x j ^ b j)) =
-      (Module.finrank ℚ K : ℝ) * ((m : ℝ) * IsogenyEstimates.affineHeightImpl (∏ j, x j ^ b j)) := by ring
-  have e2 : ∑ j, |(e j : ℝ)| * ((Module.finrank ℚ K : ℝ) * IsogenyEstimates.affineHeightImpl (x j)) =
-      (Module.finrank ℚ K : ℝ) * ∑ j, |(e j : ℝ)| * IsogenyEstimates.affineHeightImpl (x j) := by
+  have e1 : (m : ℝ) * ((Module.finrank ℚ K : ℝ) * IsogenyEstimates.absoluteLogHeight (∏ j, x j ^ b j)) =
+      (Module.finrank ℚ K : ℝ) * ((m : ℝ) * IsogenyEstimates.absoluteLogHeight (∏ j, x j ^ b j)) := by ring
+  have e2 : ∑ j, |(e j : ℝ)| * ((Module.finrank ℚ K : ℝ) * IsogenyEstimates.absoluteLogHeight (x j)) =
+      (Module.finrank ℚ K : ℝ) * ∑ j, |(e j : ℝ)| * IsogenyEstimates.absoluteLogHeight (x j) := by
     rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun j _ => ?_; ring
   rw [e1, e2] at hL
   exact le_of_mul_le_mul_left hL hD
@@ -232,15 +232,15 @@ theorem divLeOneNeIff : UnlikelyIntersections.HeightInequalities.EvalEvalConditi
           (univSup_15 a : ℝ) * (1 / (Q : ℝ)) := mul_lt_mul_of_pos_left h hToRealEqENNReal
       rw [mul_one_div] at this
       exact this.le
-    have hsum : ∑ j, |(e j : ℝ)| * IsogenyEstimates.affineHeightImpl (P (Sum.inr j)) ≤
+    have hsum : ∑ j, |(e j : ℝ)| * IsogenyEstimates.absoluteLogHeight (P (Sum.inr j)) ≤
         ∑ _j : Fin k, (univSup_15 a : ℝ) / (Q : ℝ) * H := by
       refine Finset.sum_le_sum fun j _ => ?_
       exact mul_le_mul (he j) (coeffInProof_61 j) (affineHeightNonneg_2 _) (by positivity)
     rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at hsum
     rw [le_div_iff₀ hQPos]
-    have h6Impl : (univSup_15 a : ℝ) * (IsogenyEstimates.affineHeightImpl (inrInProof_13 b P) * (Q : ℝ)) ≤ (univSup_15 a : ℝ) * ((k : ℝ) * H) := by
-      calc (univSup_15 a : ℝ) * (IsogenyEstimates.affineHeightImpl (inrInProof_13 b P) * (Q : ℝ))
-          = ((univSup_15 a : ℝ) * IsogenyEstimates.affineHeightImpl (inrInProof_13 b P)) * (Q : ℝ) := by ring
+    have h6Impl : (univSup_15 a : ℝ) * (IsogenyEstimates.absoluteLogHeight (inrInProof_13 b P) * (Q : ℝ)) ≤ (univSup_15 a : ℝ) * ((k : ℝ) * H) := by
+      calc (univSup_15 a : ℝ) * (IsogenyEstimates.absoluteLogHeight (inrInProof_13 b P) * (Q : ℝ))
+          = ((univSup_15 a : ℝ) * IsogenyEstimates.absoluteLogHeight (inrInProof_13 b P)) * (Q : ℝ) := by ring
         _ ≤ ((k : ℝ) * ((univSup_15 a : ℝ) / (Q : ℝ) * H)) * (Q : ℝ) :=
             mul_le_mul_of_nonneg_right (le_trans hle hsum) hQPos.le
         _ = (univSup_15 a : ℝ) * ((k : ℝ) * H) := by field_simp
@@ -248,7 +248,7 @@ theorem divLeOneNeIff : UnlikelyIntersections.HeightInequalities.EvalEvalConditi
 
 theorem fractRange : UnlikelyIntersections.HeightInequalities.TendstoFilterCondition_8 := divLeOneNeIff fractRange_2
 
-theorem nNRealLipschitzOnWith (h1 : UnlikelyIntersections.HeightInequalities.coefficientNormImpl) (h2 : UnlikelyIntersections.HeightInequalities.TendstoFilterCondition) : UnlikelyIntersections.HeightInequalities.TendstoFilterCondition_9 := by
+theorem nNRealLipschitzOnWith (h1 : UnlikelyIntersections.HeightInequalities.NonTorsionHeightLowerBound) (h2 : UnlikelyIntersections.HeightInequalities.TendstoFilterCondition) : UnlikelyIntersections.HeightInequalities.TendstoFilterCondition_9 := by
   intro n k P a H Q d F finiteDimensionalInProof_43 hLinearIndependentGt overInProof_24 hP0 coeffInProof_61 ha0 ha1Impl hQ hCardIdentity_19
   classical
   have hint : ∀ z : ℂ, z ∈ F → IsIntegral ℚ z := fun z hz =>
@@ -323,7 +323,7 @@ theorem natAbsEqUnivSup {k : ℕ} (c : Fin k → ℤ) (j : Fin k) (h : ∀ l, |c
   rw [Int.abs_eq_natAbs, Int.abs_eq_natAbs] at this
   exact_mod_cast this
 
-theorem haInProof_2 (h1 : UnlikelyIntersections.HeightInequalities.coefficientNormImpl) (h2 : UnlikelyIntersections.HeightInequalities.TendstoFilterCondition) : UnlikelyIntersections.HeightInequalities.IntermediateFieldFiniteDimensional_15 := by
+theorem haInProof_2 (h1 : UnlikelyIntersections.HeightInequalities.NonTorsionHeightLowerBound) (h2 : UnlikelyIntersections.HeightInequalities.TendstoFilterCondition) : UnlikelyIntersections.HeightInequalities.IntermediateFieldFiniteDimensional_15 := by
   intro n k P a a' H Q d F finiteDimensionalInProof_43 hLinearIndependentGt overInProof_24 hP0 coeffInProof_61 hind ha ha' hQ hCardIdentity_19
   obtain ⟨j, j', c, c', hjj, hM, -, hcj, hNormEqBy_7, hFract_6, hFract_5, hclImpl, hFract_4, hyc, hPointSubmoduleIdentity⟩ :=
     haExistsMaxImage n k P a a' hP0 hind ha ha'

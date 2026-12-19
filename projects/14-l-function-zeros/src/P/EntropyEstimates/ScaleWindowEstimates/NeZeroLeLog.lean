@@ -18,20 +18,20 @@ namespace ArtinLSeries.Filter.RLeRpowNegOneTheory
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter
 
 theorem neZeroLeLog_11 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition), padicAlgCl c sc g →
-    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl hMap : ℕ),
-      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl hMap →
+    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl argumentInProof_413 : ℕ),
+      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl argumentInProof_413 →
     ∀ 𝓔 : Finset (matrixInProof_2 κ m → ℤ), Function.Injective (matrixInProof_47 𝓔 N) →
     ∀ qInProof : ℝ, (∀ x α, |(matrixInProof_47 𝓔 N x α : ℝ)| ≤ qInProof) → Real.log qInProof ≤ Θ ^ 2 →
     ∀ (Q : Fin (m + 1) → ℕ) [∀ i, NeZero (Q i)], (∀ i, qInProof * sc.T ^ c ≤ Q i) →
       (∀ i, Real.log (Q i) ≤ sc.T ^ (1 / 1000 : ℝ) / 2) →
-    ∀ J : ∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc (Q α.2) (icoIndicator_2 g i₀ kl hMap α),
+    ∀ J : ∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc (Q α.2) (icoIndicator_2 g i₀ kl argumentInProof_413 α),
     ∀ (B' : MixedSampleSpace → AffineHeightSubfieldCondition (κ := κ) Q) (X : MixedSampleSpace → CoeffEvalCondition 𝓔 N), IsUniformLocal (pairVariables B' X) →
-      |conePairing ((FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun o => zMod_19 1 (B' o) (X o)))
+      |conePairing ((FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun o => zMod_19 1 (B' o) (X o)))
         (entropyFiltration w.A.toGaussianGeometry B')| ≤ ResidueFamilyEstimates.oneInProof sc 5 := by
   obtain ⟨C₀, c₀, hF⟩ := ArtinLSeries.Filter.PowLeOfLeOneInvAntiTheory.neZeroLeLog_5 hH 1
   refine ⟨C₀, max c₀ 4, ?_⟩
-  intro w sc g hE ε Θ r κ m N _ ϖ i₀ kl hMap hS 𝓔 hinj qInProof matrixInProof_955 hLogLePow_15 Q _ hQ hLogLePow_11 J B' X hBX
-  have hupImpl := hF C₀ (max c₀ 4) le_rfl (le_max_left _ _) w sc g hE ε Θ r κ m N ϖ i₀ kl hMap hS 𝓔 hinj qInProof
+  intro w sc g hE ε Θ r κ m N _ ϖ i₀ kl argumentInProof_413 hS 𝓔 hinj qInProof matrixInProof_955 hLogLePow_15 Q _ hQ hLogLePow_11 J B' X hBX
+  have hupImpl := hF C₀ (max c₀ 4) le_rfl (le_max_left _ _) w sc g hE ε Θ r κ m N ϖ i₀ kl argumentInProof_413 hS 𝓔 hinj qInProof
     matrixInProof_955 hLogLePow_15 Q hQ hLogLePow_11 J B' X hBX
   clear hF
   obtain ⟨hPowEqBy, -, hE2Nonneg⟩ := hE.subfieldIdentity_2
@@ -54,7 +54,7 @@ theorem neZeroLeLog_11 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ
     unfold ResidueFamilyEstimates.oneInProof
     rw [← Real.rpow_neg_one]
     exact Real.rpow_le_rpow_of_exponent_le coefficientNormInProof (by norm_num)
-  have hLogBound_50 : conePairing ((FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun o => zMod_19 1 (B' o) (X o)))
+  have hLogBound_50 : conePairing ((FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun o => zMod_19 1 (B' o) (X o)))
       (entropyFiltration w.A.toGaussianGeometry B') ≤ ResidueFamilyEstimates.oneInProof sc 5 := by
     refine hupImpl.trans (le_trans (le_of_eq ?_) fullCondition)
     simp
@@ -91,10 +91,10 @@ theorem neZeroLeLog_11 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ
     refine le_trans ?_ fullCondition
     have he0 : 0 ≤ sc.e := sc.valuePos.le
     have hTe : sc.e * sc.T ^ 20 ≤ 1 := by
-      have memComplSingletonIff : sc.T ^ (-20 : ℝ) = (sc.T ^ 20)⁻¹ := by
+      have argumentInProof_436 : sc.T ^ (-20 : ℝ) = (sc.T ^ 20)⁻¹ := by
         rw [Real.rpow_neg hT0Impl.le]; norm_cast
       have hp : 0 < sc.T ^ 20 := by positivity
-      have := mul_le_mul_of_nonneg_right (hE2Nonneg.trans_eq memComplSingletonIff) hp.le
+      have := mul_le_mul_of_nonneg_right (hE2Nonneg.trans_eq argumentInProof_436) hp.le
       rwa [inv_mul_cancel₀ hp.ne'] at this
     have hPowEqLeTrans_4 : 200 * sc.T ^ 3 ≤ sc.T ^ 20 := by
       have h1 : sc.T ^ 3 * 200 ≤ sc.T ^ 3 * sc.T := by

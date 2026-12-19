@@ -14,17 +14,17 @@ open SubmoduleSystem SubmoduleSystem.Sub
 namespace FiniteMassSubmoduleSystem
 variable {R : Type} [CommRing R] {M : FiniteMassSubmoduleSystem.{u} R} {ι κ : Type} [Fintype ι] [Fintype κ]
 
-theorem comapSubmoduleSel (e : κ ≃ ι) (X : M.Sub κ) : rank (M := M) (X.comap (selImpl R e)) = rank X := by
+theorem comapSel (e : κ ≃ ι) (X : M.Sub κ) : rank (M := M) (X.comap (selImpl R e)) = rank X := by
   have hbot : SubmoduleSystem.Sub.comap (M := M.toSubmoduleSystem) (selImpl R e) (⊥ : M.Sub κ) = ⊥ := by
     ext x
-    simp only [comapSubmoduleIff_2, subEqBot_3, Submodule.mem_bot]
+    simp only [comapIff_2, subEqBot_3, Submodule.mem_bot]
     refine ⟨fun hx => funext fun i => ?_, fun hx => by subst hx; rfl⟩
     simpa using congrFun hx (e.symm i)
   have htop : SubmoduleSystem.Sub.map (M := M.toSubmoduleSystem) (selImpl R e) (⊤ : M.Sub ι) = ⊤ := by
     ext y
     simp only [selIff, subEqTop_6, Submodule.mem_top, true_and, iff_true]
     exact ⟨y ∘ e.symm, by ext; simp⟩
-  rw [rank_eq_rank_map_add_rank_inf_ker (selImpl R e), comapSubmoduleEqSub, htop, top_inf_eq, hbot, inf_bot_eq, rank_bot, add_zero]
+  rw [rank_eq_rank_map_add_rank_inf_ker (selImpl R e), comapEqSub, htop, top_inf_eq, hbot, inf_bot_eq, rank_bot, add_zero]
 
 omit [Fintype κ] in
 theorem iffIInfLeOfFinite [Finite κ] {S : κ → M.Sub ι} {y} :

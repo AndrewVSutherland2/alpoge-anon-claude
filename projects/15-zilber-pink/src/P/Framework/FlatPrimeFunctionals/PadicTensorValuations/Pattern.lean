@@ -1,7 +1,7 @@
 module
 
 public import P.Framework.FlatPrimeFunctionals.PadicTensorValuations.DetEqUniv
-public import P.Framework.FlatPrimeFunctionals.PadicTensorValuations.UniformMordellCountSharpEqRoot
+public import P.Framework.FlatPrimeFunctionals.PadicTensorValuations.TensorBinomialTerm
 import P.Framework.FlatPrimeFunctionals.PadicTensorValuations.Kernel
 
 @[expose] public section
@@ -16,7 +16,7 @@ variable {V A : Type} {X : V → Type} [Fintype V] [DecidableEq V] [Fintype A] [
 
 variable (Y E θ) in
 def pattern (c : (V → Fin (m + 1)) → Fin (ν + 1)) : (∀ s : LeadInlCarrier V m, Fin ν → X s.1.2) → ℚ :=
-  detEqUniv (Ξ := fun v => Fin ν → X v) r θ fun t => uniformMordellCountSharpEqRoot Y E ν (c t)
+  detEqUniv (Ξ := fun v => Fin ν → X v) r θ fun t => tensorBinomialTerm Y E ν (c t)
 
 variable (Y E θ) in
 def evalEqMul_2 (k : ℝ) : (∀ s : LeadInlCarrier V m, Fin ν → X s.1.2) → ℚ :=

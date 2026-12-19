@@ -39,7 +39,7 @@ private lemma derivEqMatrix (L : Matrix n n ℂ →ₗ[ℂ] Matrix n n ℂ) {F :
   rw [h.deriv]
   rfl
 
-private lemma mulMemV_2 (extInProof : U1Impl) (hU2Impl : U2Impl) (hB0 : constantZeroImpl)
+private lemma mulMemV_2 (extInProof : U1Impl) (argumentInProof_197 : U2Impl) (hB0 : LinearODEUniqueness)
     {𝔥 V : Submodule ℂ (Matrix n n ℂ)} {b : Matrix n n ℂ}
     (hV : ∀ a ∈ 𝔥, ∀ z ∈ V, a * z - z * a ∈ V) (hb : ∀ a ∈ 𝔥, a * b - b * a ∈ V)
     {C Ω : ℂ → Matrix n n ℂ} {T : Set ℂ} (isOpenInProof_32 : IsOpen T) (isPreconnectedInProof_12 : IsPreconnected T)
@@ -49,7 +49,7 @@ private lemma mulMemV_2 (extInProof : U1Impl) (hU2Impl : U2Impl) (hB0 : constant
     ∀ t ∈ T, C t * b * (C t)⁻¹ - b ∈ V := by
   obtain ⟨W, hW⟩ := V.exists_isCompl
   obtain ⟨π, hπ⟩ : ∃ π : Matrix n n ℂ →ₗ[ℂ] Matrix n n ℂ, π = W.projection V hW.symm := ⟨_, rfl⟩
-  have hValueNeZero : ∀ x, π x = 0 ↔ x ∈ V := fun x => by
+  have argumentInProof_428 : ∀ x, π x = 0 ↔ x ∈ V := fun x => by
     rw [hπ]; exact Submodule.projection_apply_eq_zero_iff _
   have hSurjectiveEqIdeal : ∀ x, x - π x ∈ V := fun x => by
     rw [hπ]; exact Submodule.sub_projection_mem _ x
@@ -65,7 +65,7 @@ private lemma mulMemV_2 (extInProof : U1Impl) (hU2Impl : U2Impl) (hB0 : constant
       Ω t * (C t * b * (C t)⁻¹) - C t * b * (C t)⁻¹ * Ω t := by
     intro t ht
     have hCt : AnalyticOnNhdMatrixCondition ℂ C {t} := fun i j => (hC i j).mono (Set.singleton_subset_iff.2 ht)
-    have hinv := (hU2Impl ℂ ℂ n C t 1 hCt (hdetImpl t ht)).1
+    have hinv := (argumentInProof_197 ℂ ℂ n C t 1 hCt (hdetImpl t ht)).1
     have hIntegrableGtMul : C t * (C t)⁻¹ = 1 := Matrix.mul_nonsing_inv _ (isUnit_iff_ne_zero.2 (hdetImpl t ht))
     have e1 : matrixInProof_35 ℂ (fun s => C s * b * (C s)⁻¹ - b) t 1 = matrixInProof_35 ℂ (fun s => C s * b * (C s)⁻¹) t 1 := by
       ext i j; simp [matrixInProof_35]
@@ -85,7 +85,7 @@ private lemma mulMemV_2 (extInProof : U1Impl) (hU2Impl : U2Impl) (hB0 : constant
     rw [hY]
     have hdiff : π (Ω t * (C t * b * (C t)⁻¹) - C t * b * (C t)⁻¹ * Ω t) =
         π (Ω t * Y - Y * Ω t) := by
-      rw [← sub_eq_zero, ← map_sub, hValueNeZero]
+      rw [← sub_eq_zero, ← map_sub, argumentInProof_428]
       have e : Ω t * (C t * b * (C t)⁻¹) - C t * b * (C t)⁻¹ * Ω t - (Ω t * Y - Y * Ω t) =
           (Ω t * b - b * Ω t) + (Ω t * (C t * b * (C t)⁻¹ - b - Y) -
             (C t * b * (C t)⁻¹ - b - Y) * Ω t) := by
@@ -113,7 +113,7 @@ private lemma mulMemV_2 (extInProof : U1Impl) (hU2Impl : U2Impl) (hB0 : constant
     (fun t k l => π (Ω t * single l.1 l.2 1 - single l.1 l.2 1 * Ω t) k.1 k.2) 0
     (fun k => analyticAtGt_53 π (fun i j => hz i j 0 h0) k.1 k.2) hAnalyticAt_6 hDerivEqMul hinit
   intro t ht
-  rw [← hValueNeZero]
+  rw [← argumentInProof_428]
   ext p q
   have hk := AnalyticOnNhd.eqOn_zero_of_preconnected_of_eventuallyEq_zero
     (f := fun s => π (C s * b * (C s)⁻¹ - b) p q)
@@ -124,7 +124,7 @@ private lemma mulMemV_2 (extInProof : U1Impl) (hU2Impl : U2Impl) (hB0 : constant
 end
 
 theorem hDrestrict_2 : ConstantZeroIdealIdentityCondition := by
-  intro extInProof hU2Impl hB0 extInProof_102 d n _ _ _ _ c D 𝔥 hIsOpenEqIsOpenBall hDrestrict hc hdetImpl hom hw1 w hw
+  intro extInProof argumentInProof_197 hB0 extInProof_102 d n _ _ _ _ c D 𝔥 hIsOpenEqIsOpenBall hDrestrict hc hdetImpl hom hw1 w hw
   obtain ⟨w1Impl, hAnalyticAtFunSum, hc1⟩ := hw1
   refine ⟨hdetImpl w hw, fun V b hV hb => ?_⟩
   show c w * b * (c w)⁻¹ - b ∈ V
@@ -168,7 +168,7 @@ theorem hDrestrict_2 : ConstantZeroIdealIdentityCondition := by
     intro t ht
     rw [hchain ℓ t (hAnalyticAtEqBy_10 t) ht]
     simp only [hderImpl]
-  have key := mulMemV_2 extInProof hU2Impl hB0 hV hb (hIsOpenEqIsOpenBall.preimage hContinuousEqContinuousConst)
+  have key := mulMemV_2 extInProof argumentInProof_197 hB0 hV hb (hIsOpenEqIsOpenBall.preimage hContinuousEqContinuousConst)
     isPreconnectedInProof_12.isPreconnected hT0Impl (by rw [hValueNonneg_25]; exact hc1) hC (fun t ht => hdetImpl _ ht) mvPowerSeriesPderiv hAnalyticAtGt hd 1 coefficientNormInProof
   rwa [hLogEqLeTrans] at key
 

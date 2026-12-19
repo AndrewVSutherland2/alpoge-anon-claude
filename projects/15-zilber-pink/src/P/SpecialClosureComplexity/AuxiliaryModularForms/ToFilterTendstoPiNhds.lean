@@ -119,12 +119,12 @@ theorem zMembership_30 (cn : BasisAevalIdentityCondition) (c : MatrixIsOpenConve
   exact congrFun this b
 omit M0 M3Impl
 
-theorem adjoinIffSubmodule (cn : BasisAevalIdentityCondition) (ch : MonodromyFramework.BasisDifferentiableCondition) (totalDegreeIffEval : IsAlgClosedMvPolynomialCondition_2) (instValuationSubringMax : MvPolynomialAlgebraicNumbers_2) : PrimeOddCondition := by
+theorem adjoinIffSubmodule (cn : BasisAevalIdentityCondition) (ch : MonodromyFramework.BasisDifferentiableCondition) (argumentInProof_518 : IsAlgClosedMvPolynomialCondition_2) (instValuationSubringMax : MvPolynomialAlgebraicNumbers_2) : PrimeOddCondition := by
   intro D C M M0 M3Impl
   obtain ⟨c, -⟩ := ch D
   choose N inlInr_2 hN using fun t : Fin (C.r 3) × C.𝒯 3 × Fin (C.r M) => instValuationSubringMax _ _ (EEImpl C t.1 t.2.1.1 t.2.2)
     (fun b => MvPolynomial.X (.inr (1, b)) - MvPolynomial.X (.inr (0, b))) (threePosDvdRflMem M0 M3Impl) fun z hz => by
-      simpa only [map_sub, aeval_X] using inrNeZero M0 M3Impl ((totalDegreeIffEval _).2 _ (isClosedInProof_21 M0 M3Impl c t.2.1.2) (zMembership_30 M0 M3Impl cn c) hz)
+      simpa only [map_sub, aeval_X] using inrNeZero M0 M3Impl ((argumentInProof_518 _).2 _ (isClosedInProof_21 M0 M3Impl c t.2.1.2) (zMembership_30 M0 M3Impl cn c) hz)
   refine ⟨∏ t, N t, Finset.prod_pos fun t _ => inlInr_2 t, fun x m γ g O c₀ v nb n n' h => by_contra fun w => ?_⟩
   obtain ⟨c₁, k1Impl, k2Impl⟩ := finrankIdentityBound O ((b3Impl C).model.ne x m)
   obtain ⟨T, hT, k3⟩ : ∃ T ∈ C.𝒯 3, 1 ≤ O.valuation (∏ i ∈ T, C.θ 3 x i / C.θ 3 x c₁) := by

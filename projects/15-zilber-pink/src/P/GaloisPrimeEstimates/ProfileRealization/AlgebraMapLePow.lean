@@ -12,7 +12,7 @@ open ArithmeticProofFramework.ZerosVariant
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -27,16 +27,16 @@ theorem distLeCard_4 (w : PairMemDomUpperData L) {A : σ → ℕ → ℝ → ℝ
     (hV : ∀ α, Loc (V α)) {τ' : ℝ} (isSymmInProof_32 : 0 ≤ τ') (hτ₁ : τ' ≤ 1 / 4) (hE : w.SubmoduleCondition_2 P n τ' E V) :
     dist (Cone.lNeCard IsSymmSubCondition n A fun o α => E α o) (projFixedByStabilizer (fun o α => V α o) (Cone.lNeCard IsSymmSubCondition n A fun o α => E α o)) ≤
       4 * ϱ * Fintype.card σ * toFunToLex (2 * τ') (n * Real.log ((P : ℕ) : ℝ)) :=
-  distLeCard_3 IsSymmSubCondition hA hLamBound_3 hE.1 (Loc.productSubmodules hV) (f := fun α z => w.fractionRingAlgebraMap P n (z α)) isSymmInProof_32 hτ₁ fun α => hE.2 α
+  distLeCard_3 IsSymmSubCondition hA hLamBound_3 hE.1 (Loc.pi hV) (f := fun α z => w.fractionRingAlgebraMap P n (z α)) isSymmInProof_32 hτ₁ fun α => hE.2 α
 
 end Core
 
 theorem algebraMapLePow (w : PairMemDomUpperData L) {S G : ℝ} (hS : 100 ≤ S) (hc : w.algebraMapInProof ≤ S) (hG : 1 ≤ G)
-    (differentiableOnEqExp : Real.log G ≤ S) {N : ℕ} (hN : (N : ℝ) ≤ 2 * S ^ 20) :
+    (argumentInProof_397 : Real.log G ≤ S) {N : ℕ} (hN : (N : ℝ) ≤ 2 * S ^ 20) :
     400 * w.algebraMapInProof * (N : ℝ) * (S ^ 3 + 1) * Real.log (G ^ 2) ≤ S ^ 30 :=
   by
   have hS0 : 0 < S := by linarith
-  have hAlgebraMapNeZero : 0 ≤ Real.log G := Real.log_nonneg hG
+  have argumentInProof_405 : 0 ≤ Real.log G := Real.log_nonneg hG
   have hl : Real.log (G ^ 2) ≤ 2 * S := by rw [Real.log_pow]; push_cast; linarith
   have hl2Impl : 0 ≤ Real.log (G ^ 2) := by rw [Real.log_pow]; positivity
   have h3 : S ^ 3 + 1 ≤ 2 * S ^ 3 := by
@@ -54,4 +54,4 @@ theorem algebraMapLePow (w : PairMemDomUpperData L) {S G : ℝ} (hS : 100 ≤ S)
           _ ≤ S ^ 5 := by gcongr
     _ = S ^ 30 := by ring
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

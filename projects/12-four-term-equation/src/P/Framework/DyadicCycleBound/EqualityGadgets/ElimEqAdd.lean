@@ -9,9 +9,9 @@ open Finset hPowIdentity_7 Classical
 open Fintype (card)
 set_option linter.unusedSectionVars false
 noncomputable section
-variable {𝓦 : ZeroRelativeInequalityAtSubmodule} {V P S J E H G Λ : Type} [Fintype V] [Fintype S] [Fintype J] [Fintype E] [Fintype H] [Fintype G]
+variable {𝓦 : TensorClass} {V P S J E H G Λ : Type} [Fintype V] [Fintype S] [Fintype J] [Fintype E] [Fintype H] [Fintype G]
 
-lemma mvPolynomialEqZero_2 (t : Prop) (l : Λ) : 𝓦.RelativeInequalityAt Λ fun a => adjoinEqTop (t → a l = 0) := by
+lemma mvPolynomialEqZero_2 (t : Prop) (l : Λ) : 𝓦.Mem Λ fun a => adjoinEqTop (t → a l = 0) := by
   by_cases ht : t
   · simpa [ht] using 𝓦.supportEqAlgebraMap (𝓦.eq true false) fun b => cond b (some l) none
   · simpa [ht] using 𝓦.coeffEqSupport 1 (.inr rfl)
@@ -24,7 +24,7 @@ lemma cardInProof_23 (en : P → Bool → V) (T : S → Prop) (v : S → V) (l :
 lemma cardEqPos [AddCommGroup H] (g : G → H) {pos : ℕ → E → H} {mv : ℕ → E → Option G}
     (step : ∀ i e, pos (i + 1) e = pos i e + (mv i e).elim 0 g) (i : ℕ) :
     Wf 𝓦 ((4 * i + 3) * card E) (condInProof fun o => Equiv.addRight (g o))
-      (fun p => ∑ s : Fin i, eighthPowerGapRatio fun e => pos s e = p.1 ∧ mv s e = some p.2) (pos 0) (pos i) := by
+      (fun p => ∑ s : Fin i, countSatisfying fun e => pos s e = p.1 ∧ mv s e = some p.2) (pos 0) (pos i) := by
   induction i with
   | zero => exact (Wf.cardGt_3 (fun _ => none) fun _ => rfl).mono (by simp) (by simp)
   | succ i ih =>

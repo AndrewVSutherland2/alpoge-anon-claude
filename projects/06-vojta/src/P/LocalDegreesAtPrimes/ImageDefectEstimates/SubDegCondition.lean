@@ -15,14 +15,14 @@ def MatrixSubCondition : Prop :=
 def MatrixSubCondition_5 : Prop :=
   ∀ (A : SubmoduleMaskElimMaskData) {ι κ : Type} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] (t : Matrix κ ι ℤ)
     (Λ : A.M.Sub κ), A.B.toGaussianGeometry.IsStepGenerated Λ →
-    A.dg.deg (RedDisjointEmptyLeftTheory.evalDistinctEqComapSubmodule (intMatrixCast A.F t) Λ) ≤
+    A.dg.deg (RedDisjointEmptyLeftTheory.restrictedGraph (intMatrixCast A.F t) Λ) ≤
       A.dg.deg (Λ.comap (intMatrixCast A.F t)) + lamBinEntropy (Fintype.card ι + Fintype.card κ)
 
 def MatrixSubCondition_3 : Prop :=
   ∀ (A : SubmoduleMaskElimMaskData) {ι κ : Type} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] (t : Matrix κ ι ℤ)
     (Λ : A.M.Sub κ) (N : ℕ) (s : Finset Nat.Primes), A.B.toGaussianGeometry.IsStepGenerated Λ → 1 ≤ N → maxEntryNatAbs t ≤ N →
-    A.dg.deg Λ - A.dg.deg (((⊤ : A.M.Sub ι).directSum Λ).map (intMatrixCast A.F (RedDisjointEmptyLeftTheory.evalDistinctElim t))) +
-      ∑ ℓ ∈ s, Real.log ℓ * (A.B.relGrpOver ℓ (RedDisjointEmptyLeftTheory.evalDistinctElim t) ((⊤ : A.M.Sub ι).directSum Λ)).toReal -
+    A.dg.deg Λ - A.dg.deg (((⊤ : A.M.Sub ι).directSum Λ).map (intMatrixCast A.F (RedDisjointEmptyLeftTheory.graphMatrix t))) +
+      ∑ ℓ ∈ s, Real.log ℓ * (A.B.relGrpOver ℓ (RedDisjointEmptyLeftTheory.graphMatrix t) ((⊤ : A.M.Sub ι).directSum Λ)).toReal -
       (Fintype.card κ * Real.log N + 3 * lamBinEntropy (Fintype.card ι + 2 * Fintype.card κ)) ≤
       A.dg.deg (Λ.comap (intMatrixCast A.F t))
 
@@ -31,7 +31,7 @@ def DegLamCondition : Prop :=
 
 def PrimesLogCondition_2 : Prop :=
   ∀ (A : SubmoduleMaskElimMaskData) {k : ℕ} (E : A.B.SupportMonomialDataMatrixDegData k) (e : ℕ) (s : Finset Nat.Primes), 1 ≤ E.sumR → e ≤ 2 * E.sumR + 1 →
-    ∑ v, -A.D (E.z v) + ∑ P ∈ s, Real.log P * (A.B.relGrpOver P (RedDisjointEmptyLeftTheory.evalDistinctElim (RedDisjointEmptyLeftTheory.co E.existsIsUnitFactorial E.R e))
+    ∑ v, -A.D (E.z v) + ∑ P ∈ s, Real.log P * (A.B.relGrpOver P (RedDisjointEmptyLeftTheory.graphMatrix (RedDisjointEmptyLeftTheory.co E.existsIsUnitFactorial E.R e))
       ((⊤ : A.M.Sub (Fin e)).directSum (RedDisjointEmptyLeftTheory.lam E.z E.R))).toReal -
       90 * E.sumR ^ 2 * Real.log (2 * E.H * E.sumR) ≤ A.dg.deg (E.sections e)
 

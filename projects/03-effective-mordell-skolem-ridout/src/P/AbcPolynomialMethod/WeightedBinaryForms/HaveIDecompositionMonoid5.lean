@@ -27,7 +27,7 @@ theorem haveIDecompositionMonoid_4 (isWeightedHomogeneous_40 : PrimeMvPolynomial
       | exact inferInstance
       | (letI := UniqueFactorizationMonoid.toGCDMonoid (intermediateFieldFrame p); exact inferInstance)
       | (letI := UniqueFactorizationMonoid.toNormalizedGCDMonoid (intermediateFieldFrame p); exact inferInstance)
-  have hValueEqZero_18 : (b : intermediateFieldAlgebraicClosure p) ≠ 0 := by
+  have argumentInProof_421 : (b : intermediateFieldAlgebraicClosure p) ≠ 0 := by
     rw [Ne, CharP.cast_eq_zero_iff (intermediateFieldAlgebraicClosure p) p]
     intro hdvd
     have h1 := Nat.le_of_dvd hb hdvd
@@ -47,7 +47,7 @@ theorem haveIDecompositionMonoid_4 (isWeightedHomogeneous_40 : PrimeMvPolynomial
       pderiv_X_self, pderiv_X_of_ne (by decide : (1 : Fin 2) ≠ 0)]
     simp only [smul_zero, mul_zero, sub_zero, nsmul_eq_mul, smul_eq_mul, mul_one, map_mul, map_natCast]
     ring
-  have hc : (b : intermediateFieldAlgebraicClosure p) * ((x 1 : ℤ) : intermediateFieldAlgebraicClosure p) ^ a ≠ 0 := mul_ne_zero hValueEqZero_18 (pow_ne_zero _ hIsWeightedHomogeneous)
+  have hc : (b : intermediateFieldAlgebraicClosure p) * ((x 1 : ℤ) : intermediateFieldAlgebraicClosure p) ^ a ≠ 0 := mul_ne_zero argumentInProof_421 (pow_ne_zero _ hIsWeightedHomogeneous)
   have hX : ¬ (X 0 : intermediateFieldFrame p) ∣ castRingHomInProof p (mvPolynomialInProof_15 a b x) := by
     rintro ⟨e, he⟩
     have h := congrArg (eval (![0, 1] : Fin 2 → intermediateFieldAlgebraicClosure p)) he

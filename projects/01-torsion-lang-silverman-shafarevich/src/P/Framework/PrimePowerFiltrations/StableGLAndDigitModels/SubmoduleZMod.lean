@@ -27,11 +27,11 @@ private theorem succCondition_6 (ι : ℕ ↪ ℕ) {u : W.M.F} (hu : IsRenamingI
   · obtain ⟨i, hi⟩ := eventually_atTop.1 hφ.2
     have dep : DependsOn (kerFormValues ι i φ) (coordIndices p ι i : Set MixedAlphabetIndex) := fun _ _ e =>
       funext fun d => dependsOnRangeImage ι d.2.1 e
-    let B := FamElimInrDepNilData.cardLeMul (coordIndices p ι i)
+    let B := RenamedBlock.ofFinset (coordIndices p ι i)
     have on : B.subringInProof_3 (entropyFiltration W (kerFormValues ι i φ)) := (submoduleMatrix_3 ⟨_, dep⟩).on (dependsOnIffElimInr.1 dep)
-    have neg : B.existsCharZeroIsAlgClosed W = negCoordinateFiltration W (coordIndices p ι i) := one_smul _ _
+    have neg : B.smulNegCoordinateFiltration W = negCoordinateFiltration W (coordIndices p ι i) := one_smul _ _
     have topInProof_2 := (matrixCondition_5 B.topInProof ⟨B.topInProof_2.1, B.subringTop.1.monoSubsetUnionLeft⟩ ⟨B.topInProof_2.2, B.subringTop.2.monoSubsetUnionLeft⟩ (matrixCondition ⟨_, dep⟩)
-      (FamElimInrDepNilData.topInProof_3 on) 1).2
+      (RenamedBlock.topInProof_3 on) 1).2
     rw [one_smul] at topInProof_2
     rw [D.H_one ι φ i hi hφ.1, ← neg, matrixIdentity, topInProof_2.matrixEqZero_10 ((subringIsClosed B).1.box _ on _ B.subringTop.2).monoSubsetUnionLeft hu]
 

@@ -22,7 +22,7 @@ def elimZMod_2 (y : M.F) (i : OnePoint (ZMod p)) (t : OnePoint (ZMod p)) : M.F :
 def elimOnePoint_2 (r r' : ZMod p) (t : OnePoint (ZMod p)) : M.F :=
   t.elim (zModOnePoint_6 X OnePoint.infty r') fun s => zModOnePoint_6 X s (r + s * r')
 
-section OnePointZModCondition
+section Auxiliary
 omit [Infinite K] [CharP K p] [PerfectRing K p] [Algebra (ZMod p) K]
 theorem powIdentityInftyEq (i r) : radius (zModOnePoint_6 X i r) = radius (X.f 0) := by
   refine X.powIdentity_12 fun h => ?_
@@ -56,7 +56,7 @@ theorem distIdentity_147 (y y' : M.F) (i) : ∑ t, dist (elimZMod_2 X y i t) (el
     cases t with
     | infty => exact absurd rfl ht
     | coe t => exact dist_self _
-end OnePointZModCondition
+end Auxiliary
 
 theorem matrixIdentity_692 (g : eventuallyFixingGL p) : matrixInProof_54 (fun s => X.F (adjoinIdentity (g.1 (e p 0)) (g.1 (e p 1)) s)) = radius X.onePointInfty_3 := by
   rw [matrixIdentity_427, ← appMatrix (fun s => X.F (pointVector s)) (a.hom g) (a.rank_hom_app g Unit)]
@@ -94,17 +94,17 @@ theorem logHeightLeBound : radius (frobeniusLimitFp (fun i => (univInvFun_2 (eli
   set H := fun i => (univInvFun_2 (elimZMod_2 X (δ • c.z) i)).subInProof_12 j OnePoint.infty c
   have ht : (p + 1) * t = p := mul_div_cancel₀ _ (by positivity)
   have ht' : ((p : ℝ) + 1) * t = p := by exact_mod_cast ht
-  have topInProof : L2Filtration.IsOpposite (δ • c.z') (δ • c.z) := valueEqZero_12 ((boxMidIdentityEq _ _).trans c.topInProof) δ
+  have argumentInProof_516 : L2Filtration.IsOpposite (δ • c.z') (δ • c.z) := valueEqZero_12 ((boxMidIdentityEq _ _).trans c.topInProof) δ
   have comapBound (i) : L2Filtration.PairingsCancelOnSteps (δ • c.z') (δ • c.z) (H i) :=
-    (topInProof.sEqStep _).2 (IdealIndRenameBindData.stepCondition (IdealIndRenameBindData.symm ((c.topInProof.sEqStep _).1 (submonoidEnd.submonoidEndComapBound _ _ _ _))) δ)
-  have isOpenMemTarget (i) : dist (H i ⊞₂ t • δ • c.z') (arithmeticAllDegreesForm_2 X j c (pointVector i) ⊞₂ t • X.h 0) ≤ η + t * η := by
+    (argumentInProof_516.sEqStep _).2 (ConePairingsCancelAt.stepCondition (ConePairingsCancelAt.symm ((c.topInProof.sEqStep _).1 (submonoidEnd.submonoidEndComapBound _ _ _ _))) δ)
+  have argumentInProof_479 (i) : dist (H i ⊞₂ t • δ • c.z') (arithmeticAllDegreesForm_2 X j c (pointVector i) ⊞₂ t • X.h 0) ≤ η + t * η := by
     refine (distBound ..).trans (add_le_add (h.distBound_229 i) ?_)
     rw [RadialMetricAction.distIdentity]
     exact mul_le_mul_of_nonneg_left h.valuationIff_2 t.2
-  have keep := addIdentity_201 H topInProof comapBound t OnePoint.infty
+  have keep := addIdentity_201 H argumentInProof_516 comapBound t OnePoint.infty
   rw [ht] at keep
   rw [← keep, ← matrixInProof_54]
-  refine (matrixBound_36 _ _).trans (add_le_add le_rfl ((Finset.sum_le_sum fun i _ => isOpenMemTarget i).trans_eq ?_))
+  refine (matrixBound_36 _ _).trans (add_le_add le_rfl ((Finset.sum_le_sum fun i _ => argumentInProof_479 i).trans_eq ?_))
   rw [onePointEqAdd, mul_add, ← mul_assoc, ht']; ring
 theorem matrixBound_34 : matrixInProof_54 (fun s => arithmeticAllDegreesForm_2 X j c (pointVector s) ⊞₂ ((p : ℝ≥0) / (p + 1)) • X.h 0) ≤
     (p + 1) * radius X.onePointInfty_3 + p * radius (X.f 0) := by

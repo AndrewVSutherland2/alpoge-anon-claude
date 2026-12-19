@@ -25,15 +25,15 @@ theorem subNeNorm {n g : ℕ} {y : toLexInProof (Fin g) 8 → AlgebraicNumbers} 
     simp only [nsmul_eq_mul]
     push_cast
     exact ⟨fun h => by linarith, fun h => by linarith⟩
-  have isOpenMemTarget (b b' : toLexInProof (Fin g) 8) (t) : SpanBoundArithmeticActionCondition.up b' = SpanBoundArithmeticActionCondition.up b + 2 • t ↔ 4 • (mvPolynomialEqAeval b' - mvPolynomialEqAeval b) = weierstrassPIdentity t := by
+  have argumentInProof_479 (b b' : toLexInProof (Fin g) 8) (t) : SpanBoundArithmeticActionCondition.up b' = SpanBoundArithmeticActionCondition.up b + 2 • t ↔ 4 • (mvPolynomialEqAeval b' - mvPolynomialEqAeval b) = weierstrassPIdentity t := by
     simp only [Prod.ext_iff, funext_iff]
     exact and_congr (forall_congr' fun i => one _ _ _) (forall_congr' fun i => one _ _ _)
   refine ⟨fun h p _ ι lt b => ?_, fun h a b p _ ι lt => ?_⟩
   · obtain ⟨a, ha⟩ := Finite.exists_max fun a => ‖ι (y a)‖
     obtain ⟨_, ⟨c, ⟨t, q⟩, rfl⟩, z, le⟩ := h a b p ι lt
-    exact ⟨c, ⟨t, (isOpenMemTarget b c t).1 q⟩, z, fun a' => (ha a').trans le⟩
+    exact ⟨c, ⟨t, (argumentInProof_479 b c t).1 q⟩, z, fun a' => (ha a').trans le⟩
   · obtain ⟨c, ⟨t, q⟩, z, le⟩ := h p ι lt b
-    exact ⟨_, ⟨c, ⟨t, (isOpenMemTarget b c t).2 q⟩, rfl⟩, z, le a⟩
+    exact ⟨_, ⟨c, ⟨t, (argumentInProof_479 b c t).2 q⟩, rfl⟩, z, le a⟩
 
 theorem lowInfinitePlace : NumberFieldAlgebraicNumbersCondition_4 := by
   rintro K _ A e g F Ω k n y n₂ k₀ ⟨s, N, N₀, low, up⟩ ⟨κ, infinitePlaceInProof, hy⟩
@@ -52,21 +52,21 @@ theorem lowInfinitePlace : NumberFieldAlgebraicNumbersCondition_4 := by
   have point (c : toLexInProof (Fin g) 8) : existsEncArr (natDegreeEqEval c) = mvPolynomialEqAeval c := by ext <;> simp [mvPolynomialEqAeval, existsEncArr, natDegreeEqEval]
   have value (c) : κ * e (y c) = X.c * e (X.θ (natDegreeEqEval c)) := (congrFun hy c).symm.trans (point c ▸ X.minpolyIdentity.polynomialMvPolynomial (natDegreeEqEval c) :)
   have c₀ : X.c ≠ 0 := (algebraicNumbersNeZero X.minpolyIdentity 0).elim fun _ => left_ne_zero_of_mul
-  have isOpenMemTarget (c c' : toLexInProof (Fin g) 8) : 4 • (natDegreeEqEval c' - natDegreeEqEval c) ∈ ChartsAndUniformization.submoduleInProof_19 _ ↔ ∃ l, 4 • (mvPolynomialEqAeval c' - mvPolynomialEqAeval c) = weierstrassPIdentity l := by
+  have argumentInProof_479 (c c' : toLexInProof (Fin g) 8) : 4 • (natDegreeEqEval c' - natDegreeEqEval c) ∈ ChartsAndUniformization.submoduleInProof_19 _ ↔ ∃ l, 4 • (mvPolynomialEqAeval c' - mvPolynomialEqAeval c) = weierstrassPIdentity l := by
     rw [PadicAlgClRingAutTheory.submoduleIff_7, show existsEncArr (4 • (natDegreeEqEval c' - natDegreeEqEval c)) = 4 • (mvPolynomialEqAeval c' - mvPolynomialEqAeval c) by ext <;> simp [mvPolynomialEqAeval, existsEncArr, natDegreeEqEval]]
   refine ⟨fun h => ?_, fun h => ⟨F.dim_eq.le, fun w E lt γ ⟨E', f⟩ m R o => ?_⟩⟩
   · have key (p : ℕ) [Fact p.Prime] (ι : AlgebraicNumbers →+* PadicAlgCl p) (lt : n < p) :=
       (iffPrimeOut (ι := ι) b (by omega) (by decide) dvd_rfl).1 fun γ f m R o =>
         let E : RankMatrixCondition (PadicAlgClNormedFieldTheory.isPrimeIffEval (ι.comp (algebraMap K AlgebraicNumbers))) := ⟨p, ι, fun _ => Iff.rfl⟩
         h.2 _ ⟨p, ι, E.above⟩ lt γ ⟨⟨p, ι, E.above⟩, f⟩ m R fun d => o (Int.natCast_dvd_natCast.1 ((E.valuationIff_4 _).1 d))
-    exact ⟨fun p _ ι lt c => ((key p ι lt).2 c).imp fun c' q => ⟨(isOpenMemTarget c c').1 q.1, normDistinct ι c₀
+    exact ⟨fun p _ ι lt c => ((key p ι lt).2 c).imp fun c' q => ⟨(argumentInProof_479 c c').1 q.1, normDistinct ι c₀
       (fun a => (value a).symm) q.2⟩, fun w E γ R lt f => (key E.p E.e lt).1 γ f R⟩
   let D : RankMatrixCondition w := ⟨E'.p, E'.e, E'.above⟩
   have eq : E'.p = E.p := (Nat.prime_dvd_prime_iff_eq E'.prime.out E.prime.out).1 (Int.natCast_dvd_natCast.1
     ((D.valuationIff_4 _).1 ((RankMatrixCondition.valuationIff_4 ⟨E.p, E.e, E.above⟩ _).2 dvd_rfl)))
   replace lt : n < E'.p := lt.trans_eq eq.symm
   exact (iffPrimeOut (ι := E'.e) b (by omega) (by decide) dvd_rfl).2 ⟨fun γ f R => h.2 w E' γ R lt f, fun c =>
-    (h.1 _ E'.e lt c).imp fun c' q => ⟨(isOpenMemTarget c c').2 q.1, normDistinct _ infinitePlaceInProof value q.2⟩⟩ γ f m R
+    (h.1 _ E'.e lt c).imp fun c' q => ⟨(argumentInProof_479 c c').2 q.1, normDistinct _ infinitePlaceInProof value q.2⟩⟩ γ f m R
       fun d => o ((D.valuationIff_4 _).2 (Int.natCast_dvd_natCast.2 d))
 
 end ExplicitAbelianVarieties

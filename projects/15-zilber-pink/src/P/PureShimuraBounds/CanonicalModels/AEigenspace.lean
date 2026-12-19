@@ -90,8 +90,8 @@ theorem xEqY_8 (gp : InvariantKernel.IsHomogeneousAevalCondition) (N : subringIn
 
 theorem colIdentityComapIdentity : SubmoduleCompletionCondition_10 := fun colIdentity gp comapIdentity_2 oneIdentity_20 D M w r z z' Δ M₁ w₁ r₁ z₁ Δ₁ α y hy E E₁ N natDegreeBound dl primrecGtEncode => by
   classical
-  obtain ⟨-, M0, d3, finsuppStrictBound, -⟩ := E₁.pos
-  have morSubalgebraEndGt := addGt_162 finsuppStrictBound (subringInt E₁ M0 dvd_rfl) (subringInt E M0 natDegreeBound) dl
+  obtain ⟨-, M0, d3, argumentInProof_399, -⟩ := E₁.pos
+  have morSubalgebraEndGt := addGt_162 argumentInProof_399 (subringInt E₁ M0 dvd_rfl) (subringInt E M0 natDegreeBound) dl
   obtain ⟨nz, -, aevalEqCoeff_2⟩ := comapIdentity_2 D M₁ _ _ _ M0 d3 (by omega) morSubalgebraEndGt
   obtain ⟨β, hβ⟩ := (colIdentity D).1
   obtain ⟨cd, c⟩ := AlgebraicCoordinates.K.ex colIdentity hβ

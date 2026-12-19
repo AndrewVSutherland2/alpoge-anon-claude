@@ -4,8 +4,8 @@ noncomputable section
 
 open PowerSeries Finset
 
-namespace Arithmetic.MilnorWood.GenusImpl.PointedCurveCells.RingSeminormHineqTheory
-open Arithmetic.MilnorWood.GenusImpl.PointedCurveCells.SumIcoIcoCommCoeffZeroXMulTheory_2
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells.RingSeminormHineqTheory
+open Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells.SumIcoIcoCommCoeffZeroXMulTheory_2
 
 variable {R : Type} [CommRing R]
 
@@ -83,4 +83,4 @@ theorem supportHouseBound_36 {ν : RingSeminorm R} (hν : ν 1 ≤ 1) {a b K : �
           mul_le_mul ht hQ (supportHouseNonneg_3 hr0 _ _) hA
       _ ≤ δ := hineq
 
-end Arithmetic.MilnorWood.GenusImpl.PointedCurveCells.RingSeminormHineqTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells.RingSeminormHineqTheory

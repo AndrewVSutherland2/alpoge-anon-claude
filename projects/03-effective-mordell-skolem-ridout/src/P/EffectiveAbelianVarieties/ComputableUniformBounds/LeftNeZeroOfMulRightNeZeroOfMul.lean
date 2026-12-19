@@ -49,7 +49,7 @@ theorem addGt_20 (h : subringMvPolynomial Ω) (a : V ν) (i : ν) :
     have e : f l s = ex (ofRealIdentity a.1 ⬝ᵥ mapsToIdentity Ω a + 2 * a.1 i * s) *
         ex ((fun i => (l i : ℂ)) ⬝ᵥ (Ω *ᵥ (fun i => (l i : ℂ)) + 2 • (mapsToIdentity Ω a + Pi.single i s))) := by
       rw [hf, ← addEqMul]
-      simp only [szpiroConjectureEqRoot h.1 a fun i => l i, two_smul, dotProduct_add, dotProduct_single]
+      simp only [dotProduct_mulVec_shift_eq h.1 a fun i => l i, two_smul, dotProduct_add, dotProduct_single]
       congr 1
       ring
     have hs' := hB s (Metric.ball_subset_closedBall hs)

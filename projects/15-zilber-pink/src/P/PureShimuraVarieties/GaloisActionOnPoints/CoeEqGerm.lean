@@ -54,7 +54,7 @@ theorem mono {B : Type} [Nonempty B] [SimplyConnectedSpace S] [LocallyPathConnec
     (lc : ∀ x₀ ∈ S, ∃ g : B → A → Y, ∀ᶠ x in 𝓝[S] x₀, (∀ b, TwoFamGenSymData x (g b)) ∧ ∀ h, TwoFamGenSymData x h → ∃! b, g b =ᶠ[𝓝[S] x] h)
     {x₀ : A} (h₀ : x₀ ∈ S) {g₀ : A → Y} (a : TwoFamGenSymData x₀ g₀) : ∃ g, g₀ =ᶠ[𝓝[S] x₀] g ∧ ∀ x ∈ S, TwoFamGenSymData x g := by
   classical
-  have evalEqFderiv : IsCoveringMap fun e : Et S TwoFamGenSymData => e.1.1 := fun x => by
+  have argumentInProof_463 : IsCoveringMap fun e : Et S TwoFamGenSymData => e.1.1 := fun x => by
     obtain ⟨g, h⟩ := lc x x.2
     obtain ⟨V, h, o, m⟩ := eventually_nhds_iff.1 ((evalIdentity_16 x).1 h)
     let : TopologicalSpace B := ⊥
@@ -74,7 +74,7 @@ theorem mono {B : Type} [Nonempty B] [SimplyConnectedSpace S] [LocallyPathConnec
       obtain ⟨u, p, r⟩ := z.2
       obtain ⟨b, q, -⟩ := (h _ e).2 u p
       exact Set.mem_iUnion.2 ⟨b, e, (Germ.coe_eq.2 q).trans r⟩
-  obtain ⟨F, ⟨pairIdentity, f1⟩, -⟩ := evalEqFderiv.existsUnique_continuousMap_lifts (.id S) ⟨x₀, h₀⟩ (.mk ⟨x₀, h₀⟩ g₀ a) rfl
+  obtain ⟨F, ⟨pairIdentity, f1⟩, -⟩ := argumentInProof_463.existsUnique_continuousMap_lifts (.id S) ⟨x₀, h₀⟩ (.mk ⟨x₀, h₀⟩ g₀ a) rfl
   have f1 : ∀ x, (F x).1.1 = x := congrFun f1
   choose u u1 primrecGtUnpair using fun x => (F x).2
   have key : ∀ (x : S) (g : A → Y), ↑g = (F x).1.2 → g =ᶠ[𝓝[S] x.1] fun z => if h : z ∈ S then u ⟨z, h⟩ z else g₀ z := fun x g e =>

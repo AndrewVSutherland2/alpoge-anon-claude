@@ -6,8 +6,8 @@ noncomputable section
 namespace PureShimura.GaloisRepresentations.subgroupInProof_6
 open Matrix PureShimura.L PureShimura.E.IsRegularIsAdicCompleteCondition Module Filter NumberField
 open SubgroupZModCondition (MatrixSubmoduleArithmeticAction isAlgebraicIff MvPolynomialIsHomogeneousCondition_2 subringInProof)
-open E (snocLast canonicalHeights_3 CoreConditionGeneralPosition EqvSymCondition)
-open SpecialClosureComplexity hiding valuationSubringInProof GeneralPositionImpl InjInjectivePadicValNatData
+open E (snocLast canonicalHeights_3 CoreConditionGeneralPosition ChebotarevBound)
+open SpecialClosureComplexity hiding valuationSubringInProof BoundedStabilizers InjInjectivePadicValNatData
 open AdicIndexBounds (valuationSubringInProof subringInProof_5)
 open InvariantKernel (matrixInProof_8)
 open A (normIff normBoundInProof_3 adjugateMatrixIffNorm adjoinLeSubmodule normalizerIffMul iffAndCongrLeftMulVecMulVec submatrixIdentity_3 addLeMax_4)
@@ -23,7 +23,7 @@ theorem polynomialIdentity_2 (oneLtValuation : NumberFieldMvPolynomialCondition_
     (G : subgroupInProof_4 D y U t B) (matrixInProof_6 : CoreConditionGeneralPosition D (aevalIdentity_2 D U)) (F : MatrixOverCondition D U e) {p p'} {v : MatrixSubmoduleArithmeticAction p} {v' : MatrixSubmoduleArithmeticAction p'} {σ σ' : matrixInProof_61 k} {E E' x x' w w' divisorsInProof_3 δ₀ δ' B₁ B₂ z' f' d'}
     (s : v.σ = σ) (s' : v'.σ = σ') (h : SubAevalIdentityCondition C y U t v E x w 𝔱 δ₀) (h' : SubAevalIdentityCondition C y U t v' E' x' w' divisorsInProof_3 δ') (T : EvalPderivCondition D 𝔱 B₁ z f d)
     (T' : EvalPderivCondition D divisorsInProof_3 B₂ z' f' d') (caImpl : TwoNegPosLieSubalgebraData D.L e (etaleLam e 𝔱)) (ca' : TwoNegPosLieSubalgebraData D.L e (etaleLam e divisorsInProof_3)) (eeImpl : etaleLam e divisorsInProof_3 = etaleLam e (divisorsInProof_3 ⊓ aevalIdentity_2 D U)) {hEval_6 c₂ : ℕ}
-    (totalDegreeIffEval : D.MatrixSubmoduleCondition (aevalIdentity_2 D U) hEval_6) (ne : l ≠ p) (ne' : l ≠ p') (hDvd_3 : ¬ l ∣ hEval_6) (nd : ¬ l ∣ d) (natDegreeBound : l ^ (c₂ + 3) ∣ N) (cn : R.addSubgroupLam N σ' σ)
+    (argumentInProof_518 : D.MatrixSubmoduleCondition (aevalIdentity_2 D U) hEval_6) (ne : l ≠ p) (ne' : l ≠ p') (hDvd_3 : ¬ l ∣ hEval_6) (nd : ¬ l ∣ d) (natDegreeBound : l ^ (c₂ + 3) ∣ N) (cn : R.addSubgroupLam N σ' σ)
     (fixedFieldMemIcc : ∀ W, expAevalIdentity p w W → subalgebraInProof_9 c₂ (flipCondition l (aevalIdentity_2 D U)) ((flipCondition l 𝔱).map W.mulVecLin) (R.ϱ l σ)) (lv : subringInProof p (3 * N)) (natAbsInProof_2 : subringInProof p' (3 * N))
     {ν : valuationSubringInProof l} {τ : valuationSubringArithmeticAction} (supportEqUpdate : ν.commuteInProof τ) (arithmeticSchemeSetting : τ ∈ matrixInProof_61 K) (m₀ : MulVecLinMatrixCondition D.L e (etaleLam e 𝔱) (etaleLam e 𝔱) τ ω 1) :
     IsUnitSubmonoidCondition D.L e (matrixInProof_8 (isAlgebraicIff (w (3 * N)).1)) ∧ IsUnitSubmonoidCondition D.L e (matrixInProof_8 (isAlgebraicIff (w' (3 * N)).1))⁻¹ ∧ ∃ τ ∈ matrixInProof_61 K, ∃ g ∈ submonoidInProof_4 D.L e,
@@ -32,8 +32,8 @@ theorem polynomialIdentity_2 (oneLtValuation : NumberFieldMvPolynomialCondition_
   obtain ⟨-, -, cm, -⟩ := s3Impl e F
   have hOutIdentity : l ^ 2 ∣ 3 * N := ((pow_dvd_pow _ (by omega)).trans natDegreeBound).mul_left _
   obtain ⟨W, w1Impl, w2Impl, submoduleExpSym, -, hValuationEqMax⟩ := detLog prodEqZero st genIdentity R G matrixInProof_6 F s h ne ν.κ
-  obtain ⟨W', -, v2, v3, gLePow, isDedekindDomainHeightOneSpectrum⟩ := detLog prodEqZero st genIdentity R G matrixInProof_6 F s' h' ne' ν.κ
-  obtain ⟨π, hπ⟩ := inlGtInr s1.1.2.1 totalDegreeIffEval hDvd_3
+  obtain ⟨W', -, v2, v3, gLePow, argumentInProof_181⟩ := detLog prodEqZero st genIdentity R G matrixInProof_6 F s' h' ne' ν.κ
+  obtain ⟨π, hπ⟩ := inlGtInr s1.1.2.1 argumentInProof_518 hDvd_3
   have subtypeRange := lamGt w2Impl.1.1.1
   have cW : ∀ a, W *ᵥ W⁻¹ *ᵥ a = a ∧ W⁻¹ *ᵥ W *ᵥ a = a := fun a => by simp only [mulVec_mulVec, subtypeRange, one_mulVec, and_self]
   have hMulLeMulOfNonnegRightIdentity_12 := stabInProof_3 w2Impl.1.1.1 submoduleExpSym
@@ -75,7 +75,7 @@ theorem polynomialIdentity_2 (oneLtValuation : NumberFieldMvPolynomialCondition_
     rw [← matrixInProof_58 (κ := ν.κ), ← piEqSumUnivSumMemEq]
     exact integralBoundMembership_7 (hπ.2.2.2.2 _ (submoduleSubsetSpanMem_2 m) _ (submoduleSubsetSpanMem_2 i)))
   obtain ⟨x1, x2Impl⟩ := hValuationEqMax _ lv
-  obtain ⟨y1Impl, y2⟩ := isDedekindDomainHeightOneSpectrum _ natAbsInProof_2
+  obtain ⟨y1Impl, y2⟩ := argumentInProof_181 _ natAbsInProof_2
   rw [← GaloisRepresentations.B.canonicalHeightsEqMatrix ν.κ, ← GaloisRepresentations.B.canonicalHeightsEqMatrix ν.κ]
   refine ⟨x1.decreasingByInProof, coeUnitsInvUnits y1Impl.decreasingByInProof, τ, arithmeticSchemeSetting, _, mul_mem (mul_mem
     (y1Impl.withLpEqStar oneLtValuation v2 (norm_sub_rev W' _ ▸ y2 hOutIdentity)) (w2Impl.withLpEqStar oneLtValuation x1 (x2Impl hOutIdentity))) ((x1.mul gg).withLpEqStar oneLtValuation x1 (by

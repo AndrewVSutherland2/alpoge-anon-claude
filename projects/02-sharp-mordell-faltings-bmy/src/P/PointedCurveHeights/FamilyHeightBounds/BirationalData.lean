@@ -5,7 +5,7 @@ namespace Arithmetic.SmoothCurve.FamilyHeightBounds
 open MilnorWood Module MarkedCurves.ValuationSubringSubfieldDerivation
 
 theorem existsIsRelPrimePderiv : NumberFieldSubalgebraCondition_18 :=
-  have pull := DiscFormComparison.cellsHCring GenusImpl.NormalForms.framePre
+  have pull := DiscFormComparison.cellsHCring PointedCurveNormalForms.NormalForms.framePre
   filterInProof_2.convergentInProof_4 DiscFormComparison.projectiveVarietiesMap
     (filterInProof_2.convergentInProof_2 pull DiscFormComparison.localSubringOfPrime filterInProof_2.convergentInProof_3 filterInProof_2.clear)
     (filterInProof_2.convergentInProof_5 pull DiscFormComparison.subalgebraHopen DiscFormComparison.memBallZeroIffHs DiscFormComparison.arithmeticInProof_97 filterInProof_2.clear)

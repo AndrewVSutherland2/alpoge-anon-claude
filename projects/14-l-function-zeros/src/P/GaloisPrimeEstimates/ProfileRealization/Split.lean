@@ -21,7 +21,7 @@ public import P.ResidueConePoints.PrimewiseSpans.MulLePow
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -205,4 +205,4 @@ theorem PairMemDomUpperData.SrcCompatAevalIffTgtData.split {w : PairMemDomUpperD
     hf₀ (by linarith) hInfinitePlaceEqLog ?_
   exact TotalDegreeRegularCondition.EvalGtNcardCondition.mono ω hDepGtIdentity le_rfl fun P hP hg => hclImpl P hP hg
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

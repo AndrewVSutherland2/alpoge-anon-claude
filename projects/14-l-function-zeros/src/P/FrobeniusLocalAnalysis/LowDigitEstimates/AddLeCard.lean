@@ -6,7 +6,7 @@ public import P.Framework.PrimePowerFiltrations.EquivariantRules.LocLeAdd
 
 noncomputable section
 open scoped BigOperators
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.TEqSumEmptyTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.TEqSumEmptyTheory
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field
 
 variable {O : Type} [CommRing O] {D : Type} [Fintype D] [DecidableEq D]
@@ -64,4 +64,4 @@ theorem addLeCard_2 (b : Module.Basis D ℤ O) {q : ℕ} [NeZero q] {X : MixedSa
     _ = Fintype.card D * B / q := by
       rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_div_assoc]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.TEqSumEmptyTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.TEqSumEmptyTheory

@@ -133,9 +133,9 @@ theorem isRatBound (c : ℕ) : ∃ C' : ℕ, ∀ᶠ s : Sc in subIff_2, ∀ (y z
 private theorem bLeIsRat_4 (c : ℕ) : ∃ C' : ℕ, ∀ᶠ s : Sc in subIff_2, ∀ (u : ℕ → A.M.F) (N : ℕ) (R B : ℝ),
     (∀ i < N, IsRat d (u i) R B) → (N : ℝ) ≤ s.lam ^ c → R ≤ s.lam ^ c → B ≤ 2 * s.J ^ 2 →
     ∃ w, IsRat d w (N * (R + 1)) (N * (B + s.lam ^ C')) ∧
-      dist w (succBoxMem u N) ≤ N * s.tiImpl (2 * c + 1) ∧
+      dist w (partialBoxSum u N) ≤ N * s.tiImpl (2 * c + 1) ∧
       EvalGtNcardCondition (N * s.tiImpl (2 * c + 1)) fun p : submoduleInProof_12 C₀ s.J =>
-        dist (A.reduceFiltration p.1 w) (succBoxMem (fun i => A.reduceFiltration p.1 (u i)) N) ≤ N * s.tiImpl (2 * c + 1) := by
+        dist (A.reduceFiltration p.1 w) (partialBoxSum (fun i => A.reduceFiltration p.1 (u i)) N) ≤ N * s.tiImpl (2 * c + 1) := by
   obtain ⟨C', hC'⟩ := isRatBound hA h₀ (2 * c + 1)
   refine ⟨C', ?_⟩
   filter_upwards [hC', cLeLam 2, lamBound 4 c, lamBound 2 (c + C'), cBound 1] with s hs hl extInProof_18 hJ2 hJ1
@@ -144,9 +144,9 @@ private theorem bLeIsRat_4 (c : ℕ) : ∃ C' : ℕ, ∀ᶠ s : Sc in subIff_2, 
   have idealCondition : s.J ≤ s.J ^ 3 := le_self_pow₀ hJ1 (by norm_num)
   induction N with
   | zero =>
-    refine ⟨0, (by simpa using IsRat.aevalIff hA), (by simp [succBoxMem]),
+    refine ⟨0, (by simpa using IsRat.aevalIff hA), (by simp [partialBoxSum]),
       EvalGtNcardCondition.filterCondition (by simp) fun p => ?_⟩
-    simp only [succBoxMem, Nat.cast_zero, zero_mul]
+    simp only [partialBoxSum, Nat.cast_zero, zero_mul]
     exact ((resIdentity_2 p.1 0).2.trans (dist_self _)).le
   | succ n ih =>
     have hn' : (n : ℝ) + 1 ≤ s.lam ^ c := by exact_mod_cast hN
@@ -165,7 +165,7 @@ private theorem bLeIsRat_4 (c : ℕ) : ∃ C' : ℕ, ∀ᶠ s : Sc in subIff_2, 
       (by linarith [mul_le_mul_of_nonneg_right (show 2 ≤ s.J by linarith) (sq_nonneg s.J)])
     refine ⟨w', hw'.mono (by push_cast; linarith) (by push_cast; linarith), ?_,
       (hHwHu.depGt toSubmoduleInProof_3).mono (by push_cast; linarith) fun p hp => ?_⟩ <;>
-      simp only [succBoxMem] <;> push_cast
+      simp only [partialBoxSum] <;> push_cast
     · linarith [coeffLeCard hHwHu_2 mulIdentity_9]
     · linarith [coeffLeCard hp.1 hp.2]
 theorem bLeIsRat_3 (c : ℕ) : ∃ C' : ℕ, ∀ᶠ s : Sc in subIff_2, ∀ (u : ℕ → A.M.F) (N : ℕ) (R B : ℝ), 0 < N →

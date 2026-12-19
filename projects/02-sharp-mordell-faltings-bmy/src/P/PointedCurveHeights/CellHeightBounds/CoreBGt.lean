@@ -5,7 +5,7 @@ noncomputable section
 
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.CellHeightBounds
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds
 open Cone CoversAndRothBounds Arithmetic.Hyperbolic
 
 section Points
@@ -72,8 +72,8 @@ private lemma countableInProof_4 {K : Type} [Field K] [CharZero K] {R : Subalgeb
   rw [Algebra.adjoin_eq_range]
   exact Set.Countable.to_subtype (Set.countable_range (MvPolynomial.aeval Subtype.val))
 
-private lemma effectiveForm_12 {X : Type} [TopologicalSpace X] {n : ℕ} {U : SpaceMvPolynomialIsCoveringMapOnData X n} {β β' : X → ℝ} (h : U.EffectiveFormImpl β)
-    (hle : U.Le β β') : U.EffectiveFormImpl β' := by
+private lemma effectiveForm_12 {X : Type} [TopologicalSpace X] {n : ℕ} {U : SpaceMvPolynomialIsCoveringMapOnData X n} {β β' : X → ℝ} (h : U.IsEffective β)
+    (hle : U.Le β β') : U.IsEffective β' := by
   obtain ⟨k, hk, f, ⟨t2SpaceInProof_4, hzeroImpl, C, hC⟩, hf⟩ := h
   obtain ⟨B, hB⟩ := hle
   refine ⟨k, hk, f, ⟨t2SpaceInProof_4, hzeroImpl, max C 0 * Real.exp (k * B), fun x hx => ?_⟩, hf⟩
@@ -88,7 +88,7 @@ private lemma effectiveForm_12 {X : Type} [TopologicalSpace X] {n : ℕ} {U : Sp
     _ = max C 0 * Real.exp (k * B) * Real.exp (((k : ℝ) • β') x) := by rw [Real.exp_add, mul_assoc]
 
 private lemma isForm_2 {R R' : Type} [CommRing R] [CommRing R'] {g : ℕ} {C : MvPolynomialPolynomialConstBallData R g} {S : Finset ℕ}
-    (h : C.IsFormImpl S) (ρ : R →+* R') : (C.map ρ).IsFormImpl S := by
+    (h : C.IsNormalForm S) (ρ : R →+* R') : (C.map ρ).IsNormalForm S := by
   refine ⟨BaseChange.isAdmissibleInProof_2 ρ h.1, fun j w hw => ?_, BaseChange.singleIdentityMapOne ρ h.2.2.1, h.2.2.2⟩
   show ρ (C.c j w) = 0
   rw [h.2.1 j w hw, map_zero]
@@ -105,7 +105,7 @@ private lemma isUnitGenus {K : Type} [Field K] [CharZero K] (R : Subalgebra ℚ 
 private lemma isFormIdentity_2 (subfieldIff : DepCardCondition) {g : ℕ} {S₀ : Finset ℕ} {Q : System} {co : Fin Q.N → ℕ × ℤ}
     {cell : Fin Q.r → Finset ℕ} (hg : 0 < g) (hD : DenMinpolyCondition g S₀ Q co cell) {K : Type} [Field K] [CharZero K]
     (x : Fin Q.N → K) (hx : Q.IsPointInProof x) (R : Subalgebra ℚ K) (x' : Fin Q.N → R) (hx' : ∀ p, (x' p : K) = x p) :
-    ∃ C : MvPolynomialPolynomialConstBallData R g, C.IsFormImpl S₀ ∧ C.imLmEqReLm co = x' := by
+    ∃ C : MvPolynomialPolynomialConstBallData R g, C.IsNormalForm S₀ ∧ C.imLmEqReLm co = x' := by
   obtain ⟨C, hC, hValueNonneg_34⟩ := (hD.point K x).1 hx.1
   have hu : IsUnit (small g : R.toSubring) := by
     obtain ⟨⟨a, b, hab, hba⟩, ha⟩ := isUnitGenus R g
@@ -123,7 +123,7 @@ private lemma isFormIdentity_2 (subfieldIff : DepCardCondition) {g : ℕ} {S₀ 
 
 private lemma isIntegrallyClosedInProof_16 {g : ℕ} {S₀ : Finset ℕ} {Q : System} {co : Fin Q.N → ℕ × ℤ}
     {cell : Fin Q.r → Finset ℕ} (hD : DenMinpolyCondition g S₀ Q co cell) {R : Type} [CommRing R] {C : MvPolynomialPolynomialConstBallData R g}
-    (hC : C.IsFormImpl S₀) (hu : IsUnit (small g : R)) {L : Type} [Field L] [IsAlgClosed L] (ρ : R →+* L)
+    (hC : C.IsNormalForm S₀) (hu : IsUnit (small g : R)) {L : Type} [Field L] [IsAlgClosed L] (ρ : R →+* L)
     (hptImpl : Q.IsPointInProof (ρ ∘ C.imLmEqReLm co)) : IsIntegrallyClosed (C.map ρ).ring := by
   have hd := hD.discr R C Q.base hu hC.1 hC.2.2.1 (hC.2.2.2.trans hD.cells.1.symm)
   refine (hd L ρ).1 ?_
@@ -234,7 +234,7 @@ private lemma logBound_266 {g : ℕ} {S₀ : Finset ℕ} {Q : System} {co : Fin 
   exact Real.log_le_log (lt_of_lt_of_le hpos hle1) hle2
 
 theorem coreBGt : ArithmeticGeneratorsCondition_3 := by
-  intro subfieldIff bounded _ iooNeHasDerivAt _ coreBGt_3 zXConditionY existsSubalgebraDistCondition towerImpl valuationIdentityEqAlgebraMap_2 g S₀ Q co cell hg hD K L _ _ _ _ c x hx
+  intro subfieldIff bounded _ iooNeHasDerivAt _ coreBGt_3 zXConditionY argumentInProof_469 argumentInProof_163 valuationIdentityEqAlgebraMap_2 g S₀ Q co cell hg hD K L _ _ _ _ c x hx
     hgen hsplit hc
   have hQ : Q.ModelCondition := coreBGt_3 g S₀ Q co cell hg hD
   obtain ⟨R, x', len, w, succAboveInProof_3, hx', hLenHx, hOneBound_37⟩ := zXConditionY Q K L c x hQ hx hsplit hc
@@ -260,7 +260,7 @@ theorem coreBGt : ArithmeticGeneratorsCondition_3 := by
   have hsmooth : C.SmoothImpl := fun L _ _ ρ hρ => by
     have : CharZero L := charZero_of_injective_ringHom hρ
     exact isIntegrallyClosedInProof_16 hD hCf hu ρ (hSubfieldIffHx ▸ (hLenHx L ρ).1)
-  obtain ⟨h, listHeightLog, htow⟩ := towerImpl g R C hg hCf.1 hsmooth
+  obtain ⟨h, listHeightLog, htow⟩ := argumentInProof_163 g R C hg hCf.1 hsmooth
   obtain ⟨G, hG⟩ := succAboveInProof_3
   refine ⟨hm, hNeInProof, hdom, fun n ξ => ?_⟩
   have hξ : ∀ i, ∃ r s : MvPolynomial (Fin Q.N) ℚ,
@@ -275,7 +275,7 @@ theorem coreBGt : ArithmeticGeneratorsCondition_3 := by
   have hmodImpl : ∀ a : R, U.MvPolynomialEvalCondition_3 fun φ => restrictImpl hle φ a := fun a => by
     rw [hvalImpl]; exact hU.detIdentityZeroLeOne _ (hle a.2)
   have : Algebra.FiniteType ℚ R := (Subalgebra.fg_iff_finiteType R).1 ⟨G, hG⟩
-  have hCellIdentity_4 := existsSubalgebraDistCondition g S₀ Q co cell hg hD R C len (Q.existsLogCard c) n w (MvPolynomialAevalCondition R') U (restrictImpl hle) hCf hm
+  have hCellIdentity_4 := argumentInProof_469 g S₀ Q co cell hg hD R C len (Q.existsLogCard c) n w (MvPolynomialAevalCondition R') U (restrictImpl hle) hCf hm
     (hSubfieldIffHx ▸ hLenHx) hU.dimKer.1 hmodImpl
   have hwt : ∀ i, expBound (restrictImpl hle) (w i) = P.vEqAlgebraicIndependent i := fun i => funext fun φ => by
     simp only [expBound, FilterCondition_2.vEqAlgebraicIndependent, toNNRealIdentity_9]
@@ -298,7 +298,7 @@ theorem coreBGt : ArithmeticGeneratorsCondition_3 := by
     (Submodule.sub_mem _ (Submodule.subset_span (transcendentalAlgebraMap_9 0)) (Submodule.subset_span (transcendentalAlgebraMap_9 1)))
   have hLen_7 : U.ContinuousOnClosedBallCondition P.θ :=
     Submodule.sub_mem _ (Submodule.subset_span (transcendentalAlgebraMap_9 2)) (Submodule.subset_span (transcendentalAlgebraMap_9 3))
-  have hform : ∀ φ, (C.map (restrictImpl hle φ)).IsFormImpl S₀ ∧ IsIntegrallyClosed (C.map (restrictImpl hle φ)).ring :=
+  have hform : ∀ φ, (C.map (restrictImpl hle φ)).IsNormalForm S₀ ∧ IsIntegrallyClosed (C.map (restrictImpl hle φ)).ring :=
     fun φ => ⟨isForm_2 hCf _, isIntegrallyClosedInProof_16 hD hCf hu _ (hSubfieldIffHx ▸ (hLenHx ℂ (restrictImpl hle φ)).1)⟩
   have hcoefImpl : ∀ j v, U.MvPolynomialEvalCondition_3 fun φ => (C.map (restrictImpl hle φ)).c j v := fun j v => hmodImpl (C.c j v)
   refine ⟨⟨A, matrixZMod_46, hdetImpl⟩, ?_, ?_⟩
@@ -336,4 +336,4 @@ theorem coreBGt : ArithmeticGeneratorsCondition_3 := by
     push_cast
     linarith
 
-end Arithmetic.MilnorWood.GenusImpl.CellHeightBounds
+end Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds

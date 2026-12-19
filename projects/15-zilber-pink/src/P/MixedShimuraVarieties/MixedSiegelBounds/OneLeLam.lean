@@ -56,7 +56,7 @@ lemma oneLeLam_3 {α : Type} (T : Finset α) (Q : ℕ → α → Prop) (C B : �
   let j : α → ℕ := fun t => Nat.findGreatest (fun i => ¬ Q i t) I
   have le : ∀ t, j t ≤ I := fun t => Nat.findGreatest_le I
   refine ⟨j, fun t => ⟨le t, or_iff_not_imp_left.2 fun c => Nat.findGreatest_of_ne_zero (P := fun i => ¬ Q i t) rfl c⟩, ?_⟩
-  have constantZeroImpl : 0 < B := by linarith
+  have argumentInProof_141 : 0 < B := by linarith
   rw [← Finset.sum_fiberwise_of_maps_to (t := Finset.range (I + 1)) (g := j)
     (fun t _ => Finset.mem_range.2 (Nat.lt_succ_of_le (le t))), Finset.sum_range_succ, add_div, add_comm]
   have e : ∀ i, ∑ t ∈ T with j t = i, 1 / (B * 2 ^ j t) ^ 2 = (T.filter fun t => j t = i).card * (1 / (B * 2 ^ i) ^ 2) :=
@@ -68,7 +68,7 @@ lemma oneLeLam_3 {α : Type} (T : Finset α) (Q : ℕ → α → Prop) (C B : �
       refine ((Nat.cast_le.2 (Finset.card_filter_le _ _)).trans hT).trans_eq ?_
       rw [← pow_mul, mul_comm, pow_mul]; norm_num
     refine (mul_le_mul_of_nonneg_right c (by positivity)).trans ?_
-    rw [mul_one_div, mul_pow, div_le_div_iff₀ (by positivity) constantZeroImpl]
+    rw [mul_one_div, mul_pow, div_le_div_iff₀ (by positivity) argumentInProof_141]
     nlinarith [mul_le_mul_of_nonneg_left hB (show 0 ≤ B * (2 ^ I) ^ 2 by positivity)]
   · refine (Finset.sum_le_sum (g := fun i => 2 * C / B * (1 / 2) ^ i) fun i hi => ?_).trans ?_
     · rw [e]

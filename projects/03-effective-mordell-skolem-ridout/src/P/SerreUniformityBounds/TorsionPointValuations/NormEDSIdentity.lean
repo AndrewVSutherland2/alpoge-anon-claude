@@ -65,7 +65,7 @@ private lemma xRepConditionAffine_2 {W : WeierstrassCurve K} {x y : K}
   ·
     have hnPImpl : n • P = P := by
       rw [show n = n - 1 + 1 by ring, hsucc, hA, zero_add]
-    have hSubNeNegNeZero : w (n - 1) = 0 := valuationEqOne_22.1.mp hA
+    have argumentInProof_420 : w (n - 1) = 0 := valuationEqOne_22.1.mp hA
     have hn2 : n ≠ 2 := by
       rintro rfl
       have h1 : ((2 : ℤ) - 1) • P = P := by norm_num
@@ -85,12 +85,12 @@ private lemma xRepConditionAffine_2 {W : WeierstrassCurve K} {x y : K}
     have hwn : w n ≠ 0 := fun h0 => hP0 (hnPImpl ▸ cn.1.mpr h0)
     have s1 := normEDSInProof_3 (n - 1)
     rw [show n - 1 + 2 = n + 1 by ring, show n - 1 - 2 = n - 3 by ring,
-      show n - 1 + 1 = n by ring, show n - 1 - 1 = n - 2 by ring, hSubNeNegNeZero] at s1
+      show n - 1 + 1 = n by ring, show n - 1 - 1 = n - 2 by ring, argumentInProof_420] at s1
     have s2 := normEDSInProof_3 n
-    rw [hSubNeNegNeZero] at s2
+    rw [argumentInProof_420] at s2
     have k1Impl := cons (n - 2)
     rw [show n - 2 + 2 = n by ring, show n - 2 - 1 = n - 3 by ring,
-      show n - 2 - 2 = n - 4 by ring, show n - 2 + 1 = n - 1 by ring, hSubNeNegNeZero] at k1Impl
+      show n - 2 - 2 = n - 4 by ring, show n - 2 + 1 = n - 1 by ring, argumentInProof_420] at k1Impl
     have hw1Impl : w (n + 1) ≠ 0 := by
       intro h0
       rw [h0, zero_mul] at s1
@@ -116,7 +116,7 @@ private lemma xRepConditionAffine_2 {W : WeierstrassCurve K} {x y : K}
   ·
     have hwn : w n = 0 := cn.1.mp hB
     have hP1 : (n - 1) • P = -P := by rw [hpred, hB, zero_sub]
-    have hSubNeNegNeZero : w (n - 1) ≠ 0 := fun h0 => (neg_ne_zero.mpr hP0) (hP1 ▸ valuationEqOne_22.1.mpr h0)
+    have argumentInProof_420 : w (n - 1) ≠ 0 := fun h0 => (neg_ne_zero.mpr hP0) (hP1 ▸ valuationEqOne_22.1.mpr h0)
     have k := cons (n - 1)
     rw [show n - 1 + 2 = n + 1 by ring, show n - 1 - 1 = n - 2 by ring,
       show n - 1 - 2 = n - 3 by ring, show n - 1 + 1 = n by ring, hwn] at k
@@ -124,15 +124,15 @@ private lemma xRepConditionAffine_2 {W : WeierstrassCurve K} {x y : K}
       intro h0
       rw [h0] at k
       have : β ^ 2 * w (n - 1) ^ 3 = 0 := by linear_combination k
-      exact mul_ne_zero (pow_ne_zero 2 hβ) (pow_ne_zero 3 hSubNeNegNeZero) this
+      exact mul_ne_zero (pow_ne_zero 2 hβ) (pow_ne_zero 3 argumentInProof_420) this
     have hAddEqHsucc : (n + 1) • P = P := by rw [hsucc, hB, zero_add]
     refine ⟨⟨fun h0 => absurd (hAddEqHsucc ▸ h0) hP0, fun h0 => absurd h0 hw1Impl⟩, fun _ => ?_⟩
     rw [hAddEqHsucc, hxP, show n + 1 - 1 = n by ring, hwn]
     simp
   ·
     have hwn : w n ≠ 0 := fun h0 => hB (cn.1.mpr h0)
-    have hSubNeNegNeZero : w (n - 1) ≠ 0 := fun h0 => hA (valuationEqOne_22.1.mpr h0)
-    have xn1 := valuationEqOne_22.2 hSubNeNegNeZero
+    have argumentInProof_420 : w (n - 1) ≠ 0 := fun h0 => hA (valuationEqOne_22.1.mpr h0)
+    have xn1 := valuationEqOne_22.2 argumentInProof_420
     rw [show n - 1 + 1 = n by ring, show n - 1 - 1 = n - 2 by ring] at xn1
     by_cases hC : (n + 1) • P = 0
     · have hnPImpl : n • P = -P := by
@@ -143,7 +143,7 @@ private lemma xRepConditionAffine_2 {W : WeierstrassCurve K} {x y : K}
       have hw1Impl : w (n + 1) = 0 := by
         have h0 : w (n + 1) * w (n - 1) / w n ^ 2 = 0 := by linear_combination bddSigmaLe
         rcases div_eq_zero_iff.mp h0 with h0 | h0
-        · exact (mul_eq_zero.mp h0).resolve_right hSubNeNegNeZero
+        · exact (mul_eq_zero.mp h0).resolve_right argumentInProof_420
         · exact absurd (pow_eq_zero_iff two_ne_zero |>.mp h0) hwn
       exact ⟨⟨fun _ => hw1Impl, fun _ => hC⟩, fun h0 => absurd hw1Impl h0⟩
     · rcases hQ : n • P with _ | ⟨bddSigmaLe, dimForAllData, hn'⟩
@@ -185,7 +185,7 @@ private lemma xRepConditionAffine {W : WeierstrassCurve K} {x y : K}
     (hAddIdentity_9 : β = 2 * y + W.a₁ * x + W.a₃) (hβ : β ≠ 0)
     (hPowIdentity_66 : β ^ 2 = 4 * x ^ 3 + W.b₂ * x ^ 2 + 2 * W.b₄ * x + W.b₆)
     (hγ : γ = 3 * x ^ 4 + W.b₂ * x ^ 3 + 3 * W.b₄ * x ^ 2 + 3 * W.b₆ * x + W.b₈)
-    (finsuppStrictBound : w 0 = 0) (w1Impl : w 1 = 1) (w2Impl : w 2 = β) (submoduleExpSym : w 3 = γ) (normEDSInProof_2 : ∀ m, w (-m) = -w m)
+    (argumentInProof_399 : w 0 = 0) (w1Impl : w 1 = 1) (w2Impl : w 2 = β) (submoduleExpSym : w 3 = γ) (normEDSInProof_2 : ∀ m, w (-m) = -w m)
     (normEDSInProof_3 : ∀ m, w (m + 2) * w (m - 2) = β ^ 2 * w (m + 1) * w (m - 1) - γ * w m ^ 2)
     (cons : ∀ m, w (m + 2) * w (m - 1) ^ 2 + w (m - 2) * w (m + 1) ^ 2 =
       (6 * x ^ 2 + W.b₂ * x + W.b₄) * w (m + 1) * w m * w (m - 1) - β ^ 2 * w m ^ 3)
@@ -218,10 +218,10 @@ private lemma xRepConditionAffine {W : WeierstrassCurve K} {x y : K}
     induction k using Nat.strong_induction_on with
     | _ k ih =>
       match k, ih with
-      | 0, _ => exact ⟨by simp [finsuppStrictBound], fun h0 => absurd finsuppStrictBound h0⟩
+      | 0, _ => exact ⟨by simp [argumentInProof_399], fun h0 => absurd argumentInProof_399 h0⟩
       | 1, _ =>
         refine ⟨by simp [w1Impl, hP0], fun _ => ?_⟩
-        simp [hxP, finsuppStrictBound]
+        simp [hxP, argumentInProof_399]
       | 2, _ => exact subringIdentityPderivDivisibility
       | k + 3, ih =>
         have := xRepConditionAffine_2 h w β γ hβ hPowIdentity_66 w1Impl w2Impl submoduleExpSym normEDSInProof_3 cons ((k + 2 : ℕ) : ℤ)

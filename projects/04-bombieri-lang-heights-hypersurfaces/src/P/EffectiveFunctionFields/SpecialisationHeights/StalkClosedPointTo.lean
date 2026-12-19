@@ -59,16 +59,16 @@ private lemma boundedDegreeMvPolynomial {σ : Type} [DecidableEq σ] (i : σ) : 
   rw [support_X, Finset.sum_singleton, coeff_X]
   norm_num
 
-private lemma addBound_619 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b + 1 ≤ G b :=
+private lemma addBound_619 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b + 1 ≤ G b :=
   (Nat.le_self_pow (by omega) (b + 2)).trans' (by omega) |>.trans (hG.2 b)
 
-private lemma bLePow_7 {G : ℕ → ℕ} (hG : ValuationCondition G) : ∀ (k b : ℕ), b ≤ G^[k] b
+private lemma bLePow_7 {G : ℕ → ℕ} (hG : IsGrowthFunction G) : ∀ (k b : ℕ), b ≤ G^[k] b
   | 0, _ => le_rfl
   | k + 1, b => by
     rw [Function.iterate_succ_apply']
     exact (bLePow_7 hG k b).trans ((Nat.le_succ _).trans (addBound_619 hG _))
 
-private lemma powBoundInProof_940 {G : ℕ → ℕ} (hG : ValuationCondition G) {k m : ℕ} (h : k ≤ m) (b : ℕ) : G^[k] b ≤ G^[m] b := by
+private lemma powBoundInProof_940 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {k m : ℕ} (h : k ≤ m) (b : ℕ) : G^[k] b ≤ G^[m] b := by
   obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le h
   rw [Function.iterate_add_apply]
   exact (hG.1.iterate k) (bLePow_7 hG j b)
@@ -97,7 +97,7 @@ private lemma algOfSize_69 {G : ℕ → ℕ} (phiInProof_4 : SizeCalculus.AlgOfS
 
 variable {E : Type} [Field E] (z : FieldPointAbsoluteValueStrictData X.K E) {G : ℕ → ℕ} {e : ℕ}
 
-private lemma algOfSizeIndepNe (hG : ValuationCondition G) (phiInProof_4 : SizeCalculus.AlgOfSizeNatAbsCondition G) (hgen : X.FilterCondition z e) {g : ℕ} (hg : G g ≤ e)
+private lemma algOfSizeIndepNe (hG : IsGrowthFunction G) (phiInProof_4 : SizeCalculus.AlgOfSizeNatAbsCondition G) (hgen : X.FilterCondition z e) {g : ℕ} (hg : G g ≤ e)
     {x : X.K} (hx0 : x ≠ 0) (hx : AlgOfSize g X.τ x) : z.val x ≠ 0 ∧ z.val x⁻¹ = (z.val x)⁻¹ := by
   have hinv : AlgOfSize (G g) X.τ x⁻¹ := (phiInProof_4 X.indepInProof_4 g x x hx hx).2.2.2.1
   have hxA := hgen x (algOfSize (((Nat.le_succ g).trans (addBound_619 hG g)).trans hg) hx)
@@ -106,7 +106,7 @@ private lemma algOfSizeIndepNe (hG : ValuationCondition G) (phiInProof_4 : SizeC
     rw [← FieldPointAbsoluteValueStrictData.algebraMapInProof_2 z hxA hIABound, mul_inv_cancel₀ hx0, FieldPointAbsoluteValueStrictData.valuationEqOne]
   exact ⟨left_ne_zero_of_mul_eq_one hmul, eq_inv_of_mul_eq_one_right hmul⟩
 
-private lemma aevalNeZero_61 (hG : ValuationCondition G) (phiInProof_4 : SizeCalculus.AlgOfSizeNatAbsCondition G) (hR : SizeCalculus.AlgOfSizeQuotOfSizeCondition G) (hgen : X.FilterCondition z e)
+private lemma aevalNeZero_61 (hG : IsGrowthFunction G) (phiInProof_4 : SizeCalculus.AlgOfSizeNatAbsCondition G) (hR : SizeCalculus.AlgOfSizeQuotOfSizeCondition G) (hgen : X.FilterCondition z e)
     {g : ℕ} (hg : G (G g) ≤ e) {ι : Type} (w : ι → X.K) (hw : ∀ i, AlgOfSize g X.τ (w i))
     (p : MvPolynomial ι ℤ) (hp : Bounded g p) (hNeInProof : aeval w p ≠ 0) : z.val (aeval w p) ≠ 0 := by
   have hq : QuotOfSize g w (aeval w p) := ⟨p, 1, hp, boundedDegreeMvPolynomial_2 g, by simp, by simp⟩

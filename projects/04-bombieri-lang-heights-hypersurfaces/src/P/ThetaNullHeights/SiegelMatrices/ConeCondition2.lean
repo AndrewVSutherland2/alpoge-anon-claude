@@ -15,9 +15,9 @@ namespace Cone
 variable (𝒞 : Cone)
 
 def CardEqnCondition (s : ℕ) : Prop :=
-  ∃ (rangeEqTop : Finset (MvPolynomial (𝒞.θ ⊕ 𝒞.η) ℤ)) (q : 𝒞.η → Polynomial (MvPolynomial 𝒞.θ ℤ)),
-    Ideal.span (rangeEqTop : Set (MvPolynomial (𝒞.θ ⊕ 𝒞.η) ℤ)) = 𝒞.I ∧ rangeEqTop.card ≤ s ∧
-    (∀ G ∈ rangeEqTop, G.totalDegree ≤ s ∧ ∀ a, |G.coeff a| ≤ s) ∧
+  ∃ (argumentInProof_499 : Finset (MvPolynomial (𝒞.θ ⊕ 𝒞.η) ℤ)) (q : 𝒞.η → Polynomial (MvPolynomial 𝒞.θ ℤ)),
+    Ideal.span (argumentInProof_499 : Set (MvPolynomial (𝒞.θ ⊕ 𝒞.η) ℤ)) = 𝒞.I ∧ argumentInProof_499.card ≤ s ∧
+    (∀ G ∈ argumentInProof_499, G.totalDegree ≤ s ∧ ∀ a, |G.coeff a| ≤ s) ∧
     (∀ y, (q y).Monic ∧ (q y).eval₂ (rename Sum.inl).toRingHom (X (.inr y)) ∈ 𝒞.I ∧
       (q y).natDegree ≤ s ∧
       ∀ k, ((q y).coeff k).totalDegree ≤ s ∧ ∀ a, |((q y).coeff k).coeff a| ≤ s) ∧
@@ -67,7 +67,7 @@ theorem coneCondition_19 {M₀ : ℕ → ℕ} {s b : ℕ → ℕ → ℕ} {p₀ 
 
 
 def ConeCondition_4 (M₀ : ℕ → ℕ) : Prop :=
-  ∀ g : ℕ, 2 ≤ g → 0 < M₀ g ∧ ∀ M : ℕ, 0 < M → M₀ g ∣ M → MatrixSiegelCondition_82 g M
+  ∀ g : ℕ, 2 ≤ g → 0 < M₀ g ∧ ∀ M : ℕ, 0 < M → M₀ g ∣ M → FrameDetsDefinedOverExtension g M
 
 theorem coneInProof_42 {M₀ : ℕ → ℕ} (h : ConeCondition_4 M₀) : ArithmeticAbelianHeightsCondition_30 :=
   fun g hg => ⟨M₀ g, (h g hg).1, (h g hg).2⟩

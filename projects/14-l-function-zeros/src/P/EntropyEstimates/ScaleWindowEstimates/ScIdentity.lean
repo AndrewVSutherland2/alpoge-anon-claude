@@ -19,8 +19,8 @@ open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.Residue
 
 theorem scIdentity_5 (hH : NeZeroMeasurableConditionCondition) (c' : ℕ) : ∃ C c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition),
     padicAlgCl c sc g →
-    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl hMap : ℕ),
-      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl hMap →
+    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl argumentInProof_413 : ℕ),
+      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl argumentInProof_413 →
     ∀ qInProof : ℝ, 1 ≤ qInProof → Real.log qInProof ≤ Θ ^ 2 →
     ∃ (sc' : UltrafilterTendstoAtTopRepData) (g' : TendstoFinsetSumCondition) (k : Fin (m + 1) → ℕ),
       padicAlgCl c' sc' g' ∧ sc'.ω = sc.ω ∧ sc'.T = sc.T ∧ sc'.G = sc.G ∧ sc'.lo = sc.lo ∧ sc'.Y = sc.Y ∧
@@ -46,7 +46,7 @@ theorem scIdentity_5 (hH : NeZeroMeasurableConditionCondition) (c' : ℕ) : ∃ 
     omega
   generalize 1000 * (2 * (3 + cF + 5 * c') + 3) + 40 * ((c' + 22) * (cF + 1)) = c at hCBound_2 hcF hAddEqBy_142 ⊢
   have hSmallIdentity_6 : (c' + 20 + 1) * 20 ≤ c := by linarith only [hAddEqBy_142]
-  intro w sc g hE ε Θ r κ m N _ ϖ i₀ kl hMap hS qInProof hR1 integerInProof_27
+  intro w sc g hE ε Θ r κ m N _ ϖ i₀ kl argumentInProof_413 hS qInProof hR1 integerInProof_27
   obtain ⟨⟨⟨he, hArithmeticActionMemSubmodule⟩, -, expInProof_150, hPowBound_72, hlo, hΛ, hSubringMembershipIdentity, consValFinOne, hOneIdentity_12⟩, hbig, invAnti, hEnvIdentity⟩ := hE
   have hTBound_2 : 100 ≤ sc.T := sc.tEqLeSelfPowLe
   have hT0Impl : 0 < sc.T := lt_of_lt_of_le (by norm_num) hTBound_2
@@ -78,7 +78,7 @@ theorem scIdentity_5 (hH : NeZeroMeasurableConditionCondition) (c' : ℕ) : ∃ 
     have : 20 * Real.log (g.β * sc.T) ≤ ((c' : ℝ) + 22) * Real.log (g.β * sc.T) :=
       mul_le_mul_of_nonneg_right (by linarith only [(Nat.cast_nonneg c' : (0 : ℝ) ≤ c')]) hLogEqLogNonneg_15
     linarith only [this, hLogBound_37, hLogEqMulLeMulOfNonnegLeft]
-  have hi₀ : (i₀ : ℝ) ≤ g.K := by exact_mod_cast (Nat.le_add_right i₀ hMap).trans hS.hAddBound_4
+  have hi₀ : (i₀ : ℝ) ≤ g.K := by exact_mod_cast (Nat.le_add_right i₀ argumentInProof_413).trans hS.hAddBound_4
   have hValueNonneg_21 := g.hValuePos_2
   have hWithZeroIdentity : 1 ≤ Real.exp (i₀ * g.η) := Real.one_le_exp (by positivity)
   have hExpEqAddOneLeExp_2 : Real.exp (i₀ * g.η) ≤ sc.T :=

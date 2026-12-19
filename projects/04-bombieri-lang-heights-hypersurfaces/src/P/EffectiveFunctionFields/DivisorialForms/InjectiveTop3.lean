@@ -32,8 +32,8 @@ theorem powIdentity_1075 {L : Type} [Field L] (x a : L) (s : ℕ) :
   ring
 
 theorem sqrtLeExp {G G' : ℕ → ℕ} (hL : Lift G G') (s : ℕ) : G (2 * s + 2) ≤ G' s := by
-  have h1 : s + 1 ≤ G^[1] s := hL.1.addLeMax 1 s
-  have h2 : (s + 1) + (s + 1) ≤ G^[1 + 1] s := hL.1.add_memInProof h1 h1
+  have h1 : s + 1 ≤ G^[1] s := hL.1.add_le_iterate 1 s
+  have h2 : (s + 1) + (s + 1) ≤ G^[1 + 1] s := hL.1.add_le_iterate_succ h1 h1
   have h3 : 2 * s + 2 ≤ G^[1 + 1] s := by
     have : 2 * s + 2 = (s + 1) + (s + 1) := by ring
     rw [this]; exact h2

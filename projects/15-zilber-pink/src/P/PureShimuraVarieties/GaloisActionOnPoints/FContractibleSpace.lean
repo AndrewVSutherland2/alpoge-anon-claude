@@ -116,7 +116,7 @@ def lieInProof : Prop := ∀ (D : Dt) e, SubmoduleSpanCondition_4 D e → ∃ N�
     (∀ N N', 0 < N' → N ∣ N' → expSym N (u N) (u N')) ∧ ∀ N : ℕ, 0 < N → (∀ a, expSym N (u N * ad D.L ℤ a) (ad D.L ℤ (u N *ᵥ a) * u N) ∧
       ((∀ x ∈ D.X, ad D.L ℝ x *ᵥ isAdicCompleteIdeal (zeroLocusGt a) = 0) → ∀ i, (N : ℤ) ∣ (u N *ᵥ a - a) i)) ∧ (∃ v : FlipCondition D.n ℤ, expSym N (v * u N) 1) ∧
       ∀ γ ∈ D.subMembership 3, ∀ β : memPts D.n, 3 ∣ N → ν N (algebraMapIffMul γ) = algebraMapIffMul β → expSym N (u N * γ.1) (β.1 * u N)
-def CanonicalHeightsFConditionCondition : Prop := F.CanonicalHeightsImpl → F.C2Impl → TorCondition → FCondition → IsAlgebraicSubringCondition_2 → ratFuncAlgebraicClosure → MatrixAnalyticOnNhdCondition → SubringMatrixCondition_3 → ContractibleSpaceIsPreconnected → valuationSubringOver → idealInProof_17 → YPairCondition → lieInProof →
+def CanonicalHeightsFConditionCondition : Prop := F.MemCongruenceSubgroupIff → F.C2Impl → TorCondition → FCondition → IsAlgebraicSubringCondition_2 → ratFuncAlgebraicClosure → MatrixAnalyticOnNhdCondition → SubringMatrixCondition_3 → ContractibleSpaceIsPreconnected → valuationSubringOver → idealInProof_17 → YPairCondition → lieInProof →
   ∀ D : Dt, Nonempty D.BaseBaseIsAlgebraicYData
 
 end PureShimura.GaloisActionOnPoints

@@ -205,7 +205,7 @@ theorem coreIdentity_12 : ∃ c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUppe
     refine Finset.sup_le fun q _ => ?_
     rcases q with ⟨i, j⟩
     fin_cases v <;> fin_cases i <;> fin_cases j <;> simp [FamilyOperations.matrixInProof_13]
-  have differentiableOnEqExp : Real.log ((2 : ℕ) : ℝ) ≤ S := by
+  have argumentInProof_397 : Real.log ((2 : ℕ) : ℝ) ≤ S := by
     have h2 : Real.log 2 < 1 := by have := Real.log_two_lt_d9; linarith
     push_cast
     linarith
@@ -237,7 +237,7 @@ theorem coreIdentity_12 : ∃ c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUppe
     exact hE.hPowBound
   have hDepGtIdentity := ArtinLSeries.BoxShearEstimates.MeasureTheoryBigOperatorsTheory_2.resLeDist_2 w.bGt sc.ω hSBound_3 hSBound_5
     (fun v => FamilyOperations.matrixInProof_13 ((![0, 1, 2] : Fin 3 → ℤ) v)) (fun v => FamilyOperations.onePointNeZero _) (FamilyOperations.pairwiseNeOnePoint injectiveInProof_2) hH hcop
-    (by norm_num) differentiableOnEqExp mvPolynomialInProof_7 hlab hfin hρ hB hΛ
+    (by norm_num) argumentInProof_397 mvPolynomialInProof_7 hlab hfin hρ hB hΛ
   refine TotalDegreeRegularCondition.EvalGtNcardCondition.mono sc.ω hDepGtIdentity le_rfl ?_
   intro P _ hQ h7 y z' hy0 hz0Impl hz1Impl hz2
   set nd : Fin 3 → OnePoint (AlgebraicClosureZMod P) := fun v => ((((![0, 1, 2] : Fin 3 → ℤ) v : ℤ) : AlgebraicClosureZMod P) : OnePoint (AlgebraicClosureZMod P))

@@ -19,11 +19,11 @@ def mulEqPrime (z : M.F) (R : ℕ) : M.Sub (Fin (2 * R)) := piSubspace fun i : F
 namespace SaturatedFamily
 variable (𝔟 : SaturatedFamily M)
 def matrixLimUnder (g : Matrix (Fin 2) (Fin 2) K) (z : M.F) (R : ℕ) : ℝ :=
-  FiniteMassSubmoduleSystem.rank (M := M) (𝔟.supportMemIdeal g (2 * R) ⊓ mulEqPrime z R) - R * 𝔟.rank
+  FiniteMassSubmoduleSystem.rank (M := M) (𝔟.truncComap g (2 * R) ⊓ mulEqPrime z R) - R * 𝔟.rank
 def isIntegralToSubring (g : Matrix (Fin 2) (Fin 2) K) (z : M.F) : ℝ := limUnder atTop fun q : ℕ =>
-  (conePairing (subInProof_25 z q) (L2Filtration.ofLatticeElement (𝔟.supportMemIdeal g q)) - conePairing (subInProof_25 (0 : M.F) q) (L2Filtration.ofLatticeElement (𝔟.supportMemIdeal g q))) / q
+  (conePairing (subInProof_25 z q) (L2Filtration.ofLatticeElement (𝔟.truncComap g q)) - conePairing (subInProof_25 (0 : M.F) q) (L2Filtration.ofLatticeElement (𝔟.truncComap g q))) / q
 def oneLeValuation (g : Matrix (Fin 2) (Fin 2) K) (z : M.F) (R j : ℕ) : M.Sub Unit :=
-  (𝔟.supportMemIdeal g (2 * R + 1) ⊓ piSubspace fun i : Fin (2 * R + 1) =>
+  (𝔟.truncComap g (2 * R + 1) ⊓ piSubspace fun i : Fin (2 * R + 1) =>
     z.step (R - i + if (i : ℕ) < j then 1 else 0)).map (coordImpl K _ j) ⊔ z.step (R - j + 1)
 end SaturatedFamily
 
@@ -49,10 +49,10 @@ theorem stepGt {L : Type*} [CompleteRankLattice L] (f : SaturatedFamily M → L)
   · obtain ⟨a, h⟩ := c.low; exact ⟨a, by rw [h, ht]⟩
   · obtain ⟨a, h⟩ := c.high; exact ⟨a, by rw [h, hb]⟩
 theorem stepGt_2 (p : K × K) : IsL2Filtration fun a => (c.step a).fiber p :=
-  c.stepGt (·.fiber p) (fun _ _ h => SaturatedFamily.iSupMonoSubmoduleSystemLe h p) (SaturatedFamily.constEqS _ p) (SaturatedFamily.constEqS _ p)
+  c.stepGt (·.fiber p) (fun _ _ h => SaturatedFamily.fiber_mono h p) (SaturatedFamily.constEqS _ p) (SaturatedFamily.constEqS _ p)
 def fiber (p : K × K) : M.F := (c.stepGt_2 p).toL2Filtration
-theorem stepGt_21 (g : Matrix (Fin 2) (Fin 2) K) (hg : g.det ≠ 0) (q : ℕ) : IsL2Filtration fun a => (c.step a).supportMemIdeal g q :=
-  c.stepGt (·.supportMemIdeal g q) (fun _ _ h => SaturatedFamily.iSupMonoSubmoduleSystemLe_2 h g q) ((SaturatedFamily.constIdentity _ hg q).trans subEqTop)
+theorem stepGt_21 (g : Matrix (Fin 2) (Fin 2) K) (hg : g.det ≠ 0) (q : ℕ) : IsL2Filtration fun a => (c.step a).truncComap g q :=
+  c.stepGt (·.truncComap g q) (fun _ _ h => SaturatedFamily.truncComap_mono h g q) ((SaturatedFamily.constIdentity _ hg q).trans subEqTop)
     ((SaturatedFamily.constIdentity _ hg q).trans subEqBot_6)
 def supportMemIdeal (g : Matrix (Fin 2) (Fin 2) K) (hg : g.det ≠ 0) (q : ℕ) : L2Filtration (M.Sub (Fin q)) := (c.stepGt_21 g hg q).toL2Filtration
 def ringHomEqSupport : ℝ := ∫ a, (c.step a).degree

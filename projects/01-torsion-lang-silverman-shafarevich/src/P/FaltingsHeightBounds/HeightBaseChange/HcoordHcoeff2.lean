@@ -1,5 +1,5 @@
 module
-public import P.FaltingsHeightBounds.HeightBaseChange.ArithmeticAbelianHeightsCondition5
+public import P.FaltingsHeightBounds.HeightBaseChange.ThetaModelFiniteLocalLowerBound
 public import P.FaltingsHeightBounds.ThetaAffineCharts.ChartDomain
 public import P.FaltingsHeightBounds.TopFormNormBounds.IdealIdentityMvPolynomial
 public import P.FaltingsHeightBounds.HeightBaseChange.AlgebraMapToAlgebra
@@ -11,10 +11,10 @@ noncomputable section
 
 namespace Arithmetic.AbelianHeights
 
-theorem mulPosDvd_2 (hD : MatrixSiegelCondition_90) (hT : MatrixSiegelCondition_85)
-    (hG : MatrixSiegelCondition_91) (hJImpl : MatrixSiegelCondition_84) (hK : MatrixSiegelCondition_79)
-    (hO : MatrixSiegelCondition_78) (hAn : MatrixSiegelCondition) (overIndep_2 : MatrixSiegelCondition_31)
-    (reflInProof_13 : MatrixSiegelCondition_27) : MatrixSiegelCondition_30 := by
+theorem mulPosDvd_2 (hD : DerivThetaRatioIsPolynomial) (hT : ChartAlgebraTrdegLe)
+    (hG : LocalCoordsGenerateMaximalIdeal) (hJImpl : ChartJetsMatchAnalytic) (hK : AnalyticDivisibilityDescendsToChart)
+    (hO : RegularAtPointOfAnalyticDivisibility) (hAn : ThetaEntireInZ) (overIndep_2 : AlgebraicRelationOfComplexRelation)
+    (reflInProof_13 : ExistsThetaRatioJacobianNeZero) : RegularAtPointOfLocallyAnalytic := by
   refine hO hAn overIndep_2 fun g => ?_
   obtain ⟨M₁, hM₁, h₁⟩ := hG hD hT g
   obtain ⟨M₂, hM₂, h₂⟩ := reflInProof_13 g
@@ -24,10 +24,10 @@ theorem mulPosDvd_2 (hD : MatrixSiegelCondition_90) (hT : MatrixSiegelCondition_
     (hJImpl hAn g M τ hτ b z₀ I hI (h₁ M hM ((Dvd.intro M₂ rfl).trans hd) τ hτ b z₀ I hI))
 
 theorem hcoordHcoeff_5 (evenIffTwoDvd_2 : ArithmeticAbelianHeightsCondition_50)
-    (evenIffTwoDvd : ArithmeticAbelianHeightsCondition_40) (hL : MatrixSiegelCondition_134)
+    (evenIffTwoDvd : ArithmeticAbelianHeightsCondition_40) (hL : ThetaModelFiniteLocalLowerBound)
     (hAlg : ∀ g : ℕ, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ M : ℕ, ∀ hM : 0 < M, M₀ ∣ M →
-      MatrixSiegelCondition_14 g M hM) :
-    MatrixSiegelCondition_40 ∧ MatrixSiegelCondition_35 :=
+      BaseAlgClosedInThetaField g M hM) :
+    ThetaModelLocalHeightNeBot ∧ ThetaModelLocalHeightEventuallyNonneg :=
   ⟨evenIffTwoDvd_2 hL idealIdentityMvPolynomial algebraMapToAlgebra hcoordHcoeff hAlg,
     evenIffTwoDvd hL idealIdentityMvPolynomial algebraMapToAlgebra hcoordHcoeff hAlg⟩
 

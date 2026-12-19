@@ -229,10 +229,10 @@ private lemma mvPolynomialIdentity_345 {E Ω γ ι : Type} [Field E] [Field Ω] 
     cases k <;> simp
   let hYIdentity : MvPolynomial (U ⊕ T) E →+* FractionRing (MvPolynomial T E) :=
     (algebraMap _ _).comp ev.toRingHom
-  have hValueEqZero_20 : ∀ r, hYIdentity r = 0 ↔ ev r = 0 := fun r =>
+  have argumentInProof_422 : ∀ r, hYIdentity r = 0 ↔ ev r = 0 := fun r =>
     map_eq_zero_iff _ (IsFractionRing.injective (MvPolynomial T E) (FractionRing (MvPolynomial T E)))
   have hEvalSubringEqZero : IsUnit (hYIdentity a) := by
-    rw [isUnit_iff_ne_zero, Ne, hValueEqZero_20]
+    rw [isUnit_iff_ne_zero, Ne, argumentInProof_422]
     intro h
     apply hacx
     rw [← logHeightLeFinrank, h, map_zero]
@@ -251,7 +251,7 @@ private lemma mvPolynomialIdentity_345 {E Ω γ ι : Type} [Field E] [Field Ω] 
       rw [map_mul, hz, zero_mul, hχ] at h
       exact h.symm
     have h3 : aeval (Sum.elim (fun u : U => c u) fun t : T => x t) y = 0 := by
-      rw [← logHeightLeFinrank, (hValueEqZero_20 y).mp h2, map_zero]
+      rw [← logHeightLeFinrank, (argumentInProof_422 y).mp h2, map_zero]
     have h4 := congrArg (fun w => ψ (algebraMap (Localization.Away a) (Loc E W U T a) w)) h1
     simp only [map_mul, hAlgebraMapIdentity_18, h3, map_pow] at h4
     exact (mul_eq_zero.mp h4).resolve_right (pow_ne_zero _ hacx)
@@ -269,7 +269,7 @@ private lemma mvPolynomialIdentity_345 {E Ω γ ι : Type} [Field E] [Field Ω] 
     intro r
     rw [hΘ]
     change algebraMap (OverSpecOpensData E W) (Loc E W U T a) (mvPolynomialInProof_828 E W U T r) ∈ P ↔ _
-    rw [← hcomm, ← hValueEqZero_20, ← hχ r, ← RingHom.mem_ker, hXDistinct.over]
+    rw [← hcomm, ← argumentInProof_422, ← hχ r, ← RingHom.mem_ker, hXDistinct.over]
     rfl
   have hkerImpl : ∀ t, aeval W t = 0 → Θ t = 0 := by
     intro t ht
@@ -281,7 +281,7 @@ private lemma mvPolynomialIdentity_345 {E Ω γ ι : Type} [Field E] [Field Ω] 
     rw [hψ, finsuppSingle_54] at h
     exact h
   have hs : Θ (rename (Sum.map Subtype.val Subtype.val) a) ≠ 0 := by
-    rw [Ne, mvPolynomialInProof_1036, ← hValueEqZero_20]
+    rw [Ne, mvPolynomialInProof_1036, ← argumentInProof_422]
     exact hEvalSubringEqZero.ne_zero
   have hgen : ∀ y, ∃ t n, y * Θ (rename (Sum.map Subtype.val Subtype.val) a) ^ n = Θ t := by
     intro y

@@ -115,7 +115,7 @@ theorem ncardAsIdeal (v : HeightOneSpectrum (𝓞 F)) (j : ℕ) :
   obtain ⟨⟨Q, hQ, comapAlgebraMap_11⟩⟩ := (inferInstance : Nonempty (v.asIdeal.primesOver (𝓞 E)))
   haveI := hQ
   haveI := comapAlgebraMap_11
-  have h1 := ArtinLSeries.GalIsDedekindDomainTheory.AbsNormApplyCardQuotApplyTheory.cardIdentity_74 v j Q hQ comapAlgebraMap_11.over.symm
+  have h1 := ArtinLSeries.LogEulerProduct.AbsNormApplyCardQuotApplyTheory.cardIdentity_74 v j Q hQ comapAlgebraMap_11.over.symm
   have hIdealIdentity_16 :=
     Ideal.ncard_primesOver_mul_ramificationIdxIn_mul_inertiaDegIn v.asIdeal (𝓞 E) Gal(E/F)
   rw [IsGalois.card_aut_eq_finrank] at hIdealIdentity_16
@@ -181,7 +181,7 @@ theorem valuationSubringEqAsIdeal (v : HeightOneSpectrum (𝓞 F)) (j : ℕ) (hj
       rw [idealEqCard_3, idealEqCard_3, cardIdentity_178 v w.asIdeal]
     rw [hw', ← pow_mul]
     exact (Nat.pow_right_injective h2).eq_iff
-  have hFinrankIdentity_6 : A.Finite := ArtinLSeries.GalIsDedekindDomainTheory.AbsNormApplyCardQuotApplyTheory.heightOneSpectrumEqAsIdeal_3 (K := F) E v
+  have hFinrankIdentity_6 : A.Finite := ArtinLSeries.LogEulerProduct.AbsNormApplyCardQuotApplyTheory.heightOneSpectrumEqAsIdeal_3 (K := F) E v
   have hS : {valuationSubringInProof_3 : HeightOneSpectrum (𝓞 E) × ℕ |
       valuationSubringInProof_3.1.asIdeal.comap (algebraMap (𝓞 F) (𝓞 E)) = v.asIdeal ∧ 1 ≤ valuationSubringInProof_3.2 ∧
         Ideal.absNorm valuationSubringInProof_3.1.asIdeal ^ valuationSubringInProof_3.2 = Ideal.absNorm v.asIdeal ^ j} =
@@ -225,7 +225,7 @@ theorem galFinrank [IsGalois F E] (v : HeightOneSpectrum (𝓞 F)) (j : ℕ) (hj
   have hIdealIdentity_16 := Ideal.ncard_primesOver_mul_ramificationIdxIn_mul_inertiaDegIn v.asIdeal (𝓞 E) Gal(E/F)
   rw [IsGalois.card_aut_eq_finrank] at hIdealIdentity_16
   have hd0Impl : Module.finrank F E ≠ 0 := Module.finrank_pos.ne'
-  have hFinitePlaceIdentity_5 := ArtinLSeries.GalIsDedekindDomainTheory.AbsNormApplyCardQuotApplyTheory.asIdealIsMaximal (L := E) v j
+  have hFinitePlaceIdentity_5 := ArtinLSeries.LogEulerProduct.AbsNormApplyCardQuotApplyTheory.asIdealIsMaximal (L := E) v j
   have hnum : ∑ᶠ x ∈ idealGal (L := E) v j,
       (if x.2 = 1 then (Module.finrank F E : ℂ) else 0) =
       (({x ∈ idealGal (L := E) v j | x.2 = 1}.ncard : ℕ) : ℂ) * Module.finrank F E := by
@@ -243,12 +243,12 @@ theorem galFinrank [IsGalois F E] (v : HeightOneSpectrum (𝓞 F)) (j : ℕ) (hj
     have hg0 : (v.asIdeal.primesOver (𝓞 E)).ncard ≠ 0 := fun h => hd0Impl (by rw [← hIdealIdentity_16, h, zero_mul])
     have he0 : v.asIdeal.ramificationIdxIn (𝓞 E) ≠ 0 := fun h =>
       hd0Impl (by rw [← hIdealIdentity_16, h, zero_mul, mul_zero])
-    have rEqZero : v.asIdeal.inertiaDegIn (𝓞 E) ≠ 0 := fun h =>
+    have argumentInProof_438 : v.asIdeal.inertiaDegIn (𝓞 E) ≠ 0 := fun h =>
       hd0Impl (by rw [← hIdealIdentity_16, h, mul_zero, mul_zero])
     have ht0Impl : t ≠ 0 := by
       rintro rfl
       simp at hj
-    rw [Nat.mul_div_cancel_left t (Nat.pos_of_ne_zero rEqZero)]
+    rw [Nat.mul_div_cancel_left t (Nat.pos_of_ne_zero argumentInProof_438)]
     push_cast
     field_simp
   · simp

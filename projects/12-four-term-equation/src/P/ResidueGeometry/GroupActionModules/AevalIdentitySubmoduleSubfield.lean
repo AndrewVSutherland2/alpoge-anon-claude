@@ -70,7 +70,7 @@ theorem aevalIdentityIdentity_46 (B : subringInProof_5 p m) (a : ℕ) : B.map (c
     have hr : r = -v a := eq_neg_of_add_eq_zero_right (by simpa using h0)
     exact ⟨v, hvImpl, by rw [hSubmoduleSubfieldIdentity_6, hr, neg_smul, sub_eq_add_neg]⟩
 
-theorem finsuppSingle_8 (h : N ≤ hyp 1 a) (h' : N' ≤ aevalIdentity_2 (basisVec a)) (c : ℤ) : ConstantHAbcStatementCondition (Finsupp.single a c) (N ⊔ N') := by
+theorem finsuppSingle_8 (h : N ≤ hyp 1 a) (h' : N' ≤ aevalIdentity_2 (basisVec a)) (c : ℤ) : IsHomogeneous (Finsupp.single a c) (N ⊔ N') := by
   refine le_antisymm (sup_le ?_ ?_) (iSup_le fun _ => inf_le_left)
   · refine le_iSup_of_le 0 (le_inf le_sup_left fun v hvImpl => ?_)
     refine (Finsupp.mem_supported' _ _).2 fun l hl => ?_

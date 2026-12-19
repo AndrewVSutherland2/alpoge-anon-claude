@@ -123,7 +123,7 @@ theorem yMemSubmodule {n : ℕ} (y : MatrixMvPolynomialCondition n ℝ) : y ∈ 
   rw [pi_eq_sum_univ' y]
   exact sum_mem fun i _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨Pi.single i 1, trivial, funext fun j => by
     simp only [isAdicCompleteIdeal, Pi.single_apply]; split_ifs <;> simp⟩)
-theorem RelativeInequalityAt.surjectiveMvPolynomial {c x h} (a : RelativeInequalityAt P c x h) (u : IsUnit h) : Function.Surjective P.E.mulVec := fun z => by
+theorem PresentedInChart.surjectiveMvPolynomial {c x h} (a : PresentedInChart P c x h) (u : IsUnit h) : Function.Surjective P.E.mulVec := fun z => by
   obtain ⟨-, -, Q, ⟨d, -, α, ⟨-, -, β, -, -, e2, -⟩, -, -, e3Impl⟩, -, E₀, on, e4⟩ := a
   obtain ⟨z', hz⟩ : h⁻¹ *ᵥ z ∈ LinearMap.range E₀.mulVecLin := by
     rw [Submodule.eq_top_of_finrank_eq ((c.fr _ _ _ on).2.1.1.trans (Module.finrank_fin_fun ℂ).symm)]
@@ -132,7 +132,7 @@ theorem RelativeInequalityAt.surjectiveMvPolynomial {c x h} (a : RelativeInequal
   rw [← e3Impl, e4, mulVec_mulVec, Matrix.mul_assoc, show matrixInProof_3.idealEqFinrank α * matrixInProof_3.idealEqFinrank β = matrixInProof_3.idealEqFinrank (α * β) from
     (Matrix.map_mul (f := Rat.castHom ℂ)).symm, e2, matrixInProof_3.idealEqFinrank, Matrix.map_one _ Rat.cast_zero Rat.cast_one, Matrix.mul_one,
     ← mulVec_mulVec, show E₀ *ᵥ z' = _ from hz, mulVec_mulVec, mul_nonsing_inv _ ((isUnit_iff_isUnit_det _).1 u), one_mulVec]
-theorem intermediateFieldEqTop_4 (h : BsImpl P b γ) : GeneralPositionImpl D ⊤ 0 P.y ∧ MvPolynomialTotalDegreeCondition_22 ⊤ 0 ⊤ P := by
+theorem intermediateFieldEqTop_4 (h : BsImpl P b γ) : CentralInSubalgebraContainingCentralizer D ⊤ 0 P.y ∧ MvPolynomialTotalDegreeCondition_22 ⊤ 0 ⊤ P := by
   obtain ⟨-, ⟨h, -, u, -, -, c, x, a, -⟩, -⟩ := h
   obtain ⟨i, hy, -⟩ := a.2.1.1
   refine ⟨⟨⟨hy, fun _ _ _ _ => trivial, yMemSubmodule _⟩, trivial, fun z _ => by simp [ad, zeroLocusGt], fun _ _ h z _ => h z trivial,
@@ -228,21 +228,21 @@ theorem envRec_3 : CoreSubgroupConditionCondition := by
   rw [pow_one] at valuationSubringInProof_117
   have i0 : DetTopCondition D _ θ := ⟨hEMembership_2.2.1, (rightNeZeroOfMulDet hEMembership_2).2.1, fun z hz => (valuationSubringInProof_117.2 z).2 ((mt'.2 z).1 hz _ ht)⟩
   have hEqInProof_40 := sp.trans (Nat.add_le_add_right (Nat.sub_le_sub_right (finrankPos valuationSubringInProof_117.1) 1) _)
-  have totalDegreeIffEval := fun δ N' i => den _ x θ δ N N' mt' i0 i (rightNeZeroOfMulDet hEMembership_2) hEqInProof_40
+  have argumentInProof_518 := fun δ N' i => den _ x θ δ N N' mt' i0 i (rightNeZeroOfMulDet hEMembership_2) hEqInProof_40
   have prodEqZero := primeOut_2 (E := (ratFunc_6 * countablePolynomial * (a + 1) * p ^ (countablePolynomial * (B + 1) + 1)) ^ isAdicCompleteSpan + N + (N + 2) ^ continuousGtFderiv * p ^ (gam_2 * (countablePolynomial * matrixInProof_11)) +
       ((N + 2) ^ continuousGtFderiv + (gam_2 * (countablePolynomial * matrixInProof_11) + 1) * (f * matrixInProof_11)))
     ⟨by omega, dvd_mul_right _ _, Nat.Coprime.mul_left ((Nat.coprime_primes Nat.prime_three e.v.hp.1).2 (by omega))
       ((Nat.coprime_primes hr.out e.v.hp.1).2 (by omega))⟩ lieSubalgebraLieSpan lw (G.fderivIdentity (kMembership_2 bs.2.2.2.1)).1
-    (fun q => (existsSingleNormNonneg bs.2.2.2.1 q).2) e5 powBoundInProof_12 mt' ((hLamEqHa γ).1 ta) i0 (rightNeZeroOfMulDet hEMembership_2) (totalDegreeIffEval θ 1 i0).2.1 ⟨(totalDegreeIffEval θ 1 i0).1, hEqInProof_40⟩
-    (fun δ N' i => (totalDegreeIffEval δ N' i).2.2) d1 d2 (Nat.mul_pos psImpl.frob.1 hR) d3 mulLePow
+    (fun q => (existsSingleNormNonneg bs.2.2.2.1 q).2) e5 powBoundInProof_12 mt' ((hLamEqHa γ).1 ta) i0 (rightNeZeroOfMulDet hEMembership_2) (argumentInProof_518 θ 1 i0).2.1 ⟨(argumentInProof_518 θ 1 i0).1, hEqInProof_40⟩
+    (fun δ N' i => (argumentInProof_518 δ N' i).2.2) d1 d2 (Nat.mul_pos psImpl.frob.1 hR) d3 mulLePow
     (fun M l => ⟨(st M l).1.1, (st M l).2 _ (by omega)⟩) (by omega) (by omega) (by omega)
   have le : p ^ mvPolynomialBound ≤ p ^ (c1 + matrixInProof_11 + ratFunc_6 + c2 + c3Impl + ofNatCond + ofNatCond_2 + dvdRflAlg + dvdRflMk + htFinrankBound + countablePolynomial + mkHu + isAdicCompleteSpan + arithmeticConstantTuple_3 + mvPolynomialBound + r₀) :=
     Nat.pow_le_pow_right (by omega) (by omega)
   obtain ⟨k1Impl, k2Impl⟩ := cenImpl p e eg (by omega) _ b γ u _ _ x w _ θ δ bs mk lieSubalgebraLieSpan prodEqZero
-  refine ⟨_, _, x, w, _, θ, δ, prodEqZero, ?_, fun valuationSubringValuation => ?_, fun N g a b c d => (k2Impl N g a b c d).trans (Nat.cast_le.2 le)⟩
+  refine ⟨_, _, x, w, _, θ, δ, prodEqZero, ?_, fun argumentInProof_521 => ?_, fun N g a b c d => (k2Impl N g a b c d).trans (Nat.cast_le.2 le)⟩
   · rw [mul_comm gam_2]
     exact ((mul_dvd_mul_right psImpl.frob.2.2.1 matrixInProof_11).trans (mulDivisibility hR)).trans ((dvd_mul_right _ _).trans (mulDivisibility hT))
-  · obtain ⟨η, a, b, c, ⟨N, d, d'⟩, N', f, f'⟩ := k1Impl valuationSubringValuation
+  · obtain ⟨η, a, b, c, ⟨N, d, d'⟩, N', f, f'⟩ := k1Impl argumentInProof_521
     exact ⟨η, a, b, c, ⟨N, d.trans le, d'⟩, N', f.trans le, f'⟩
 
 end PureShimura.PadicFrobenius

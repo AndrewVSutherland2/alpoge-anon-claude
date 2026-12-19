@@ -6,8 +6,8 @@ noncomputable section
 
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms
-open Arithmetic.MilnorWood.GenusImpl HahnSeries
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms
+open Arithmetic.MilnorWood.PointedCurveNormalForms HahnSeries
 open SumIcoIcoCommCoeffZeroXMulTheory_3 MaxMulOfNonnegApplyNatCastLeOneTheory
 
 
@@ -140,4 +140,4 @@ theorem powerSeriesCoeff_6 : CharZeroAbsoluteValueCondition_8 := by
     exact powerSeriesLePow v H.support H.coeff (fun m => a * b - (m 0 * a + m 1 * b)) (fun m => m 0)
       (fun m => m 1) a b Y Z B hY0Impl hZ0 hrel hw hinj hB hSubmoduleDepMembership disjointSupport hvImpl (Nat.cast_ne_zero.mpr ha.ne') w
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms

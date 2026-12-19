@@ -49,7 +49,7 @@ theorem powIdentity_390 (hp : 5 ≤ p) {J : Matrix (Fin 2) (Fin 2) (ZMod p)} {a 
     have : a 0 * ((J 0 0 - c) * (J 1 1 - c) - J 0 1 * J 1 0) = 0 := by
       linear_combination (J 1 1 - c) * E1Impl - J 1 0 * E2
     exact (mul_eq_zero.1 this).resolve_left ha0
-  have BinaryPolynomialImpl : (J 0 0 + c) * (J 1 1 + c) - J 0 1 * J 1 0 = 0 := by
+  have argumentInProof_136 : (J 0 0 + c) * (J 1 1 + c) - J 0 1 * J 1 0 = 0 := by
     have : b 0 * ((J 0 0 + c) * (J 1 1 + c) - J 0 1 * J 1 0) = 0 := by
       linear_combination (J 1 1 + c) * E3 - J 1 0 * SubPairwiseCondition
     exact (mul_eq_zero.1 this).resolve_left hb0Impl
@@ -61,7 +61,7 @@ theorem powIdentity_390 (hp : 5 ≤ p) {J : Matrix (Fin 2) (Fin 2) (ZMod p)} {a 
       omega
     exact_mod_cast this
   have htrImpl : J 0 0 + J 1 1 = 0 := by
-    have : (2 * c) * (J 0 0 + J 1 1) = 0 := by linear_combination BinaryPolynomialImpl - colIdentityMemValuationSubring
+    have : (2 * c) * (J 0 0 + J 1 1) = 0 := by linear_combination argumentInProof_136 - colIdentityMemValuationSubring
     exact (mul_eq_zero.1 this).resolve_left (mul_ne_zero h2p hc)
   refine ⟨by linear_combination htrImpl, ?_⟩
   linear_combination colIdentityMemValuationSubring + c * htrImpl
@@ -106,11 +106,11 @@ theorem powIdentity_1121 (hp : 5 ≤ p) {J : Matrix (Fin 2) (Fin 2) (ZMod p)}
   simp only [zMod_21, Finset.mem_filter, Finset.mem_univ, true_and] at hg
   rcases hg with h | h
   · exfalso
-    have subNeZero := congrFun (congrFun h 1) 0
+    have argumentInProof_440 := congrFun (congrFun h 1) 0
     have mulIdentity_22 := congrFun (congrFun h 0) 0
-    simp only [mul_apply, Fin.sum_univ_two, h10Impl, zero_mul, mul_zero, zero_add, add_zero] at subNeZero mulIdentity_22
+    simp only [mul_apply, Fin.sum_univ_two, h10Impl, zero_mul, mul_zero, zero_add, add_zero] at argumentInProof_440 mulIdentity_22
     have hd : g.1 1 1 = g.1 0 0 := by
-      have : J 1 0 * (g.1 1 1 - g.1 0 0) = 0 := by linear_combination subNeZero
+      have : J 1 0 * (g.1 1 1 - g.1 0 0) = 0 := by linear_combination argumentInProof_440
       exact sub_eq_zero.1 ((mul_eq_zero.1 this).resolve_left hValueNeZero_34)
     have hb : g.1 0 1 = 0 := by
       have : J 1 0 * g.1 0 1 = 0 := by linear_combination mulIdentity_22
@@ -126,12 +126,12 @@ theorem powIdentity_1121 (hp : 5 ≤ p) {J : Matrix (Fin 2) (Fin 2) (ZMod p)}
       have hx' : g.1 0 0 = -1 := eq_neg_of_add_eq_zero_left hx
       ext i j
       fin_cases i <;> fin_cases j <;> simp [hx', hb, h10Impl, hd]
-  · have subNeZero := congrFun (congrFun h 1) 0
+  · have argumentInProof_440 := congrFun (congrFun h 1) 0
     have mulIdentity_22 := congrFun (congrFun h 0) 0
     simp only [Matrix.neg_apply, mul_apply, Fin.sum_univ_two, h10Impl, zero_mul, mul_zero, zero_add,
-      add_zero] at subNeZero mulIdentity_22
+      add_zero] at argumentInProof_440 mulIdentity_22
     have hd : g.1 1 1 = -g.1 0 0 := by
-      have : J 1 0 * (g.1 1 1 + g.1 0 0) = 0 := by linear_combination subNeZero
+      have : J 1 0 * (g.1 1 1 + g.1 0 0) = 0 := by linear_combination argumentInProof_440
       exact eq_neg_of_add_eq_zero_left ((mul_eq_zero.1 this).resolve_left hValueNeZero_34)
     refine ⟨hd, by linear_combination mulIdentity_22, ?_⟩
     rw [hd] at hdetImpl
@@ -222,12 +222,12 @@ theorem hEqOne (hp : 5 ≤ p) {J : Matrix (Fin 2) (Fin 2) (ZMod p)} {c : ZMod p}
     linear_combination -hdetImpl
   rcases hh with hh | hh
   · have mulIdentity_22 := congrFun (congrFun hh 0) 0
-    have subNeZero := congrFun (congrFun hh 1) 0
-    simp only [mul_apply, Fin.sum_univ_two] at mulIdentity_22 subNeZero
+    have argumentInProof_440 := congrFun (congrFun hh 1) 0
+    simp only [mul_apply, Fin.sum_univ_two] at mulIdentity_22 argumentInProof_440
     have h1 : h 0 1 * J 1 0 = J 0 1 * h 1 0 := by linear_combination mulIdentity_22
     have h3 : J 1 0 * (h 0 0 - h 1 1) = 2 * J 0 0 * h 1 0 := by
-      rw [htrImpl] at subNeZero
-      linear_combination -subNeZero
+      rw [htrImpl] at argumentInProof_440
+      linear_combination -argumentInProof_440
     have hz : 4 * c ^ 2 * h 1 0 ^ 2 = 0 := by
       linear_combination (-4 * h 1 0 ^ 2) * hC -
         (2 * J 0 0 * h 1 0 + J 1 0 * (h 0 0 - h 1 1)) * h3 - 4 * J 1 0 * h 1 0 * h1 +
@@ -259,10 +259,10 @@ theorem hEqOne (hp : 5 ≤ p) {J : Matrix (Fin 2) (Fin 2) (ZMod p)} {c : ZMod p}
     · simpa using hy
     · simpa using hz'
     · simpa [← hxw] using hx
-  · have subNeZero := congrFun (congrFun hh 1) 0
-    simp only [mul_apply, Fin.sum_univ_two, Matrix.neg_apply] at subNeZero
-    rw [htrImpl] at subNeZero
-    have hs : J 1 0 * (h 0 0 + h 1 1) = 0 := by linear_combination subNeZero
+  · have argumentInProof_440 := congrFun (congrFun hh 1) 0
+    simp only [mul_apply, Fin.sum_univ_two, Matrix.neg_apply] at argumentInProof_440
+    rw [htrImpl] at argumentInProof_440
+    have hs : J 1 0 * (h 0 0 + h 1 1) = 0 := by linear_combination argumentInProof_440
     have := (mul_eq_zero.1 hs).resolve_left hl
     rw [htwo] at this
     exact absurd this h2

@@ -180,7 +180,7 @@ theorem DetModularGroupCondition.existsMatrixZModDet_2 (hF : PrimeMatrixConditio
       agree := fun ψ hψ => (hT ψ hψ).2.2.2.2.2.2.2.2
       factorialIdentity := fun ψ hψ => by rw [H.hunitIsUnitEq hF hp ht hψ hEvalEqZero_2 0 0]
       shape := fun ψ hψ => ⟨G ψ, fun x => by
-        rw [hm ψ hψ, finsuppEqE, HasSumMvPowerSeriesCondition.isomorphicImpl (hT ψ hψ).1 (hG ψ hψ),
+        rw [hm ψ hψ, finsuppEqE, HasSumMvPowerSeriesCondition.unique (hT ψ hψ).1 (hG ψ hψ),
           mul_comm (G ψ)]⟩ }⟩
   ·
     intro g i
@@ -225,14 +225,14 @@ theorem DetModularGroupCondition.existsMatrixZModDet_2 (hF : PrimeMatrixConditio
           (!![1, 0; 0, s] * !![1, 0; 0, s⁻¹]) * ψ * (!![1, 0; 0, s] * !![1, 0; 0, s⁻¹]) := by
         simp only [D, D', Matrix.mul_assoc]
       rw [h, hd₂, Matrix.one_mul, Matrix.mul_one]
-    let mapDomainEqDegree : {ψ : matrixZMod_2 p // ψ.det = t} × Fin (K + 1) ≃
+    let argumentInProof_483 : {ψ : matrixZMod_2 p // ψ.det = t} × Fin (K + 1) ≃
         {ψ : matrixZMod_2 p // ψ.det = t} × Fin (K + 1) :=
       { toFun := fun x => (⟨D x.1.1, (hDetIdentity_14 _).trans x.1.2⟩, x.2)
         invFun := fun x => (⟨D' x.1.1, (hDetIdentity_13 _).trans x.1.2⟩, x.2)
         left_inv := fun x => Prod.ext (Subtype.ext (hQParamNeZero _)) rfl
         right_inv := fun x => Prod.ext (Subtype.ext (hDD' _)) rfl }
-    let u : Equiv.Perm (Fin r) := (e.trans mapDomainEqDegree).trans e.symm
-    have hu : ∀ i, e (u i) = mapDomainEqDegree (e i) := fun i => by simp [u]
+    let u : Equiv.Perm (Fin r) := (e.trans argumentInProof_483).trans e.symm
+    have hu : ∀ i, e (u i) = argumentInProof_483 (e i) := fun i => by simp [u]
     have hMulEqMulLeMulOfNonnegLeft_3 : ∀ i k, σ (β i k) = β (u i) k := by
       intro i k
       have hmapImpl := H.mvPowerSeriesIdentity_4 ht (e i).1.2 σ hs hσ (hT _ (e i).1.2).1
@@ -288,7 +288,7 @@ theorem DetModularGroupCondition.existsMatrixZModDet_2 (hF : PrimeMatrixConditio
   ·
     intro ψ s hψ hs
     obtain ⟨G₂, hG₂⟩ := H.mvPowerSeriesIdentity_5 hψ s hs
-    have hSLeSubmoduleCompletion : S ψ = mvPowerSeriesSubring c ψ m₀ * G ψ := HasSumMvPowerSeriesCondition.isomorphicImpl (hT ψ hψ).1 (hG ψ hψ)
+    have hSLeSubmoduleCompletion : S ψ = mvPowerSeriesSubring c ψ m₀ * G ψ := HasSumMvPowerSeriesCondition.unique (hT ψ hψ).1 (hG ψ hψ)
     refine ⟨subringInProof_48 p, G ψ * G₂, rfl, fun x => ?_⟩
     rw [hm ψ hψ, finsuppEqE, hSLeSubmoduleCompletion, hG₂]
     congr 2

@@ -119,8 +119,8 @@ theorem addCasesStarIdentity {s : Pt (g₁ + r₁)} {T : Pt (g + r)} {A : matrix
       rw [← inrEqNatAdd (g₁ := g₁), ← inrEqInl_8 (g₁ := g₁) (r₁ := r₁), singleInProof_37, singleInr]
       exact reindexIdentityReindexApplyEq (by rw [fromBlocksElim_2, h3, elimInProof_168])
 
-theorem fromRowsEq (h4 : DetMatrixCondition) {s : Pt (g₁ + r₁)} {T : Pt (g + r)} (hs : s ∈ detEqUniv g₁ r₁) (hT : T ∈ detEqUniv g r)
-    (hX : boundedDegreeMembership s T ∈ detEqUniv (g₁ + g) (r₁ + r)) : grImpl (boundedDegreeMembership s T) = rootMultiplicityEqD (grImpl s) (grImpl T) := by
+theorem fromRowsEq (h4 : DetMatrixCondition) {s : Pt (g₁ + r₁)} {T : Pt (g + r)} (hs : s ∈ upperLeftSiegelDomain g₁ r₁) (hT : T ∈ upperLeftSiegelDomain g r)
+    (hX : boundedDegreeMembership s T ∈ upperLeftSiegelDomain (g₁ + g) (r₁ + r)) : grImpl (boundedDegreeMembership s T) = rootMultiplicityEqD (grImpl s) (grImpl T) := by
   have hA : FromRowsStarCondition s (grImpl s) := ((h4 g₁ r₁ s hs).2.1 _).2 rfl
   have hB : FromRowsStarCondition T (grImpl T) := ((h4 g r T hT).2.1 _).2 rfl
   exact (((h4 (g₁ + g) (r₁ + r) (boundedDegreeMembership s T) hX).2.1 _).1 (addCasesStarIdentity hA hB)).symm

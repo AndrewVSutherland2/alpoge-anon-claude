@@ -8,7 +8,7 @@ attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlg
 namespace SiegelModularVarieties.SequenceOfBlowupsCondition
 
 private lemma mulNonneg_16 {u : ℂ} (hreImpl : |u.re| ≤ 1) (himImpl : 1 ≤ u.im) :
-    0 ≤ zilberPinkHeightsIdentity u ∧ zilberPinkHeightsIdentity u ≤ 5 * u.im := by
+    0 ≤ halfPlaneWeight u ∧ halfPlaneWeight u ≤ 5 * u.im := by
   have hpos : 0 < u.im := by linarith
   have hn : ‖u + I‖ ^ 2 = u.re ^ 2 + (u.im + 1) ^ 2 := by
     rw [Complex.sq_norm, Complex.normSq_apply]
@@ -18,7 +18,7 @@ private lemma mulNonneg_16 {u : ℂ} (hreImpl : |u.re| ≤ 1) (himImpl : 1 ≤ u
     have := abs_le.mp hreImpl
     nlinarith
   refine ⟨div_nonneg (sq_nonneg _) hpos.le, ?_⟩
-  rw [zilberPinkHeightsIdentity, div_le_iff₀ hpos, hn]
+  rw [halfPlaneWeight, div_le_iff₀ hpos, hn]
   nlinarith [mul_nonneg (sub_nonneg.2 himImpl) (by linarith : (0 : ℝ) ≤ 4 * u.im + 2)]
 
 private lemma submoduleEqV_7 (exactsSubmoduleIdentity : SubmoduleSubalgebraSubringCondition) {g : ℕ} {γ : submoduleAddSubmonoid g} {v : submoduleInProof_9 g}
@@ -85,26 +85,26 @@ theorem locInProof_24 : SubgroupMvPolynomialCondition_3 := by
   have hy3Impl : 1 ≤ u.im ^ 3 := one_le_pow₀ himImpl
   have hbound : ∀ i j, |castAddNatAdd (α u) i j| ≤ A * u.im ^ 3 := by
     intro i j
-    have hk3 : zilberPinkHeightsIdentity u ^ 3 ≤ (5 * u.im) ^ 3 := pow_le_pow_left₀ hk0Impl hMulEqMulLeMul 3
-    have h1 : mvPolynomialSubring_2 (X.pr (σ (f I)).1) * zilberPinkHeightsIdentity u ^ 3 ≤ |mvPolynomialSubring_2 (X.pr (σ (f I)).1)| * zilberPinkHeightsIdentity u ^ 3 :=
+    have hk3 : halfPlaneWeight u ^ 3 ≤ (5 * u.im) ^ 3 := pow_le_pow_left₀ hk0Impl hMulEqMulLeMul 3
+    have h1 : mvPolynomialSubring_2 (X.pr (σ (f I)).1) * halfPlaneWeight u ^ 3 ≤ |mvPolynomialSubring_2 (X.pr (σ (f I)).1)| * halfPlaneWeight u ^ 3 :=
       mul_le_mul_of_nonneg_right (le_abs_self _) (pow_nonneg hk0Impl 3)
-    have h2 : |mvPolynomialSubring_2 (X.pr (σ (f I)).1)| * zilberPinkHeightsIdentity u ^ 3 ≤ |mvPolynomialSubring_2 (X.pr (σ (f I)).1)| * (5 * u.im) ^ 3 :=
+    have h2 : |mvPolynomialSubring_2 (X.pr (σ (f I)).1)| * halfPlaneWeight u ^ 3 ≤ |mvPolynomialSubring_2 (X.pr (σ (f I)).1)| * (5 * u.im) ^ 3 :=
       mul_le_mul_of_nonneg_left hk3 (abs_nonneg _)
     have h3 : |mvPolynomialSubring_2 (X.pr (σ (f I)).1)| * u.im ^ 3 ≤
         (2 + ∑ τ ∈ hLoc_7.toFinset, |mvPolynomialSubring_2 (X.pr (τ (f I)).1)|) * u.im ^ 3 :=
       mul_le_mul_of_nonneg_right (by linarith) (pow_nonneg hy.le 3)
-    calc |castAddNatAdd (α u) i j| ≤ mvPolynomialSubring_2 (X.pr (σ (f I)).1) * zilberPinkHeightsIdentity u ^ 3 := hJImpl i j
+    calc |castAddNatAdd (α u) i j| ≤ mvPolynomialSubring_2 (X.pr (σ (f I)).1) * halfPlaneWeight u ^ 3 := hJImpl i j
       _ ≤ |mvPolynomialSubring_2 (X.pr (σ (f I)).1)| * (5 * u.im) ^ 3 := h1.trans h2
       _ ≤ A * u.im ^ 3 := by rw [hA]; nlinarith
   have hX2 : 2 ≤ A * u.im ^ 3 := by nlinarith
   have hHboundIdentity := hWittVectorIdentity_10 (α u) (hMapsToEqHS hu) _ hX2 hbound
-  have differentiableOnEqExp : Real.log (A * u.im ^ 3) = Real.log A + 3 * Real.log u.im := by
+  have argumentInProof_397 : Real.log (A * u.im ^ 3) = Real.log A + 3 * Real.log u.im := by
     rw [Real.log_mul (by linarith) (by positivity), Real.log_pow]
     push_cast
     ring
   have hLogEqBy_9 : 0 ≤ Real.log u.im := Real.log_nonneg himImpl
   rw [hAevalIdentity_17]
-  rw [differentiableOnEqExp] at hHboundIdentity
+  rw [argumentInProof_397] at hHboundIdentity
   nlinarith [mul_nonneg (mul_nonneg hHS_11 hLogLeAdd_3) hLogEqBy_9]
 
 end SiegelModularVarieties.SequenceOfBlowupsCondition

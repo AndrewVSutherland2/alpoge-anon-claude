@@ -49,7 +49,7 @@ theorem submoduleIdentity_212 (h : valuationSubringArithmeticAction D μ₀ γ�
   · exact (congrArg (Sum.elim s · ∈ G) (mulVec_zero _)).mpr (u.2 s m).1
   · exact (congrArg (Sum.elim (fun _ => 0) · ∈ G) (funext fun i => Rat.cast_injective (α := ℂ) (congrFun
       ((ofRealEqIdealIdentity s).symm.trans (h.aevalEqU (sMembership_4 (Submodule.subset_span ⟨s, m, rfl⟩)))) i))).mpr (u.2 s m).2
-variable (aut : SubfieldCountableCondition) (psImpl : ClosedFormsCondition) (p : μ₀ ∈ pts D)
+variable (aut : SubfieldCountableCondition) (psImpl : ClosedFormsCondition) (p : μ₀ ∈ periodPoints D)
 include aut p
 theorem autFromRows (u : submoduleInProof_49 D G) : SubmoduleMemPtsCondition D (ringHomBound D μ₀ a G) := fun s c x m => ⟨((aut _ D μ₀ p).2.1 x m.1).1 s (sMembership_4 c), by
   let j := (fromRows (0 : FlipCondition n ℂ) (1 : FlipCondition n ℂ)).mulVecLin
@@ -59,7 +59,7 @@ theorem autFromRows (u : submoduleInProof_49 D G) : SubmoduleMemPtsCondition D (
   refine add_mem m.2 ((Submodule.span_le (p := Submodule.comap (j ∘ₗ toLin' (ad D.L ℂ s) ∘ₗ LinearMap.funLeft ℂ ℂ Sum.inr)
     (OptimalSubvarieties.submoduleInProof_88 ℂ (G : Set (Fin n ⊕ Fin n → ℚ))))).2 ?_ m.2 :)
   rintro _ ⟨y, b, rfl⟩
-  refine ((Submodule.span_le (p := Submodule.comap (j ∘ₗ (mulVecBilin ℂ ℂ).flip (ofRealIdentity_3 ℂ (y ∘ .inr)) ∘ₗ matrixInProof_14 D.L ℂ)
+  refine ((Submodule.span_le (p := Submodule.comap (j ∘ₗ (mulVecBilin ℂ ℂ).flip (cast ℂ (y ∘ .inr)) ∘ₗ matrixInProof_14 D.L ℂ)
     (OptimalSubvarieties.submoduleInProof_88 ℂ (G : Set (Fin n ⊕ Fin n → ℚ))))).2 ?_ c :)
   rintro _ ⟨z, d, rfl⟩
   refine Submodule.subset_span ⟨_, u.1 _ (u.2 z d).2 y b, (((congrArg j (comapIdentityIdentity_18 z _)).trans (e _)).trans (funext fun o => ?_)).symm⟩
@@ -72,16 +72,16 @@ theorem submoduleIff_79 {S} : SubmoduleElimCondition_4 D μ₀ Γ a S ↔ ∃ G,
     exact and_congr_left fun e => e ▸ ⟨fun ⟨_, x, m, _⟩ => ⟨x, m⟩, fun ⟨x, m⟩ => ⟨x, x, m, eqvInProof_20 x⟩⟩)
 include psImpl
 theorem powLeAck (n1 : SiegelModularVarieties.F.submoduleMatrix) (n2Impl : SiegelModularVarieties.F.submoduleMatrix_16) (aLePow : SiegelModularVarieties.F.SubgroupClosedCondition) {a₁ : MatrixMvPolynomialCondition n ℂ}
-    (sp : ∀ Λ S, DimCondition D μ₀ Λ → SubmoduleElimCondition_4 D μ₀ Λ a₁ S → SiegelModularVarieties.F.Subvariety (hermitianDomain D μ₀) (forms D μ₀ Λ) S) {Γ₀ N} (a₀ : DimCondition D μ₀ Γ₀) (a : DimCondition D μ₀ Γ)
-    (n0 : SiegelModularVarieties.F.EmptyClosedUnionDimData (hermitianDomain D μ₀) (forms D μ₀ Γ₀)) (g0Impl : SubdomainZilberPink.DiffContDiffOnDifferentiableOnData.GeneralPositionImpl (hermitianDomain D μ₀) (forms D μ₀ Γ₀))
-    (o : SiegelModularVarieties.F.ClosedConditionCondition_2 (hermitianDomain D μ₀) (forms D μ₀ Γ₀) (SubmoduleElimCondition_4 D μ₀ Γ₀ a₁))
+    (sp : ∀ Λ S, Arithmetic D μ₀ Λ → SubmoduleElimCondition_4 D μ₀ Λ a₁ S → SiegelModularVarieties.F.Subvariety (hermitianDomain D μ₀) (forms D μ₀ Λ) S) {Γ₀ N} (a₀ : Arithmetic D μ₀ Γ₀) (a : Arithmetic D μ₀ Γ)
+    (n0 : SiegelModularVarieties.F.EmptyClosedUnionDimData (hermitianDomain D μ₀) (forms D μ₀ Γ₀)) (g0Impl : SubdomainZilberPink.DiffContDiffOnDifferentiableOnData.CountablyIrreducible (hermitianDomain D μ₀) (forms D μ₀ Γ₀))
+    (o : SiegelModularVarieties.F.OptFinite (hermitianDomain D μ₀) (forms D μ₀ Γ₀) (SubmoduleElimCondition_4 D μ₀ Γ₀ a₁))
     (d : IsGreatest (SiegelModularVarieties.F.chains (hermitianDomain D μ₀) (forms D μ₀ Γ₀) (hermitianDomain D μ₀)) N) :
     OptimalSubvarieties.ZilberPinkHolds (hermitianDomain D μ₀) (forms D μ₀ Γ) (SubmoduleElimCondition_4 D μ₀ Γ a₁) (Eqv D Γ) N := by
   obtain ⟨Λ, l, b, nm⟩ := (aut _ D μ₀ p).2.2 Γ Γ₀ a a₀
   have c := valuationIdentity_6 aut psImpl p a₀ b (l.trans inf_le_right) nm
   have c' := valuationIdentity_6 aut psImpl p a b (l.trans inf_le_left) nm
   have no := c.noeth n0.wf n0.bdd
-  have mv : ∀ {G}, DimCondition D μ₀ G → ∀ S, SubmoduleElimCondition_4 D μ₀ Λ a₁ S → ∀ γ ∈ (⊤ : Subgroup G), SubmoduleElimCondition_4 D μ₀ Λ a₁ (ac γ.1 '' S) := fun g S h γ _ => by
+  have mv : ∀ {G}, Arithmetic D μ₀ G → ∀ S, SubmoduleElimCondition_4 D μ₀ Λ a₁ S → ∀ γ ∈ (⊤ : Subgroup G), SubmoduleElimCondition_4 D μ₀ Λ a₁ (ac γ.1 '' S) := fun g S h γ _ => by
     obtain ⟨U, u, t, rfl⟩ := (submoduleIff_79 aut p).1 h
     obtain ⟨U', u', e⟩ := submoduleIdentity_212 (a := a₁) (g.1 _ γ⁻¹.2) u
     refine (submoduleIff_79 aut p).2 ⟨U', u', e ▸ t.image _, e ▸ Subset.antisymm ?_ ?_⟩
@@ -94,7 +94,7 @@ theorem powLeAck (n1 : SiegelModularVarieties.F.submoduleMatrix) (n2Impl : Siege
     exact ⟨fun ⟨U, u, t, e⟩ => ⟨_, ⟨U, u, t, rfl⟩, e.trans (subsetAntisymmWInclusionEq l).symm⟩, fun ⟨_, ⟨U, u, t, e⟩, e'⟩ => ⟨U, u, t, by
       rw [e', e, subsetAntisymmWInclusionEq l]⟩⟩
   have := countableSubmodule (n := n)
-  have s3Impl := SubdomainZilberPink.DiffContDiffOnDifferentiableOnData.natDegreeEqZeroLocus (c.gen n1 no g0Impl) ((countable_range fun U => OptimalSubvarieties.isGaloisLeFinrank (Eqv D Λ) (ringHomBound D μ₀ a₁ U)).mono
+  have s3Impl := SubdomainZilberPink.DiffContDiffOnDifferentiableOnData.natDegreeEqZeroLocus (c.gen n1 no g0Impl) ((countable_range fun U => OptimalSubvarieties.hull (Eqv D Λ) (ringHomBound D μ₀ a₁ U)).mono
       fun _ h => h.imp fun _ e => e.2.2.2.symm) (fun S => sp Λ S b) fun x u => by
     obtain ⟨U₀, u₀, m, lt⟩ := existsSubmodule_46 (a := a₁) u
     refine ⟨_, ⟨(submoduleIff_79 aut p).2 ⟨U₀, u₀, ⟨x, m⟩, rfl⟩, wSubsetInrBound m⟩, fun S ⟨h, v⟩ => ?_⟩
@@ -108,7 +108,7 @@ theorem powLeAck (n1 : SiegelModularVarieties.F.submoduleMatrix) (n2Impl : Siege
     (up (l.trans inf_le_left)) s3Impl
   have op := q5 (c.opt n1 no (mv a₀) (up (l.trans inf_le_right)) s3Impl o)
   have hl := fun W h => (((psImpl _ D μ₀ p Γ a).1 W).1 h).2
-  have k : ∀ {x Y}, SiegelModularVarieties.F.ClosedImpl (hermitianDomain D μ₀) (forms D μ₀ Γ) Y → x ∈ Y → OptimalSubvarieties.isGaloisLeFinrank (Eqv D Γ) {x} ⊆ Y := fun c h q ⟨t, y, e⟩ =>
+  have k : ∀ {x Y}, SiegelModularVarieties.F.ClosedImpl (hermitianDomain D μ₀) (forms D μ₀ Γ) Y → x ∈ Y → OptimalSubvarieties.hull (Eqv D Γ) {x} ⊆ Y := fun c h q ⟨t, y, e⟩ =>
     (hl _ c).le ⟨t, y ▸ h, e⟩
   rw [SubdomainZilberPink.DiffContDiffOnDifferentiableOnData.monotoneIdentity c.cl n1 no c.act c.arrGt (SubdomainZilberPink.DiffContDiffOnDifferentiableOnData.inrBoundSubsetX c.act subset_rfl), ← q3Impl] at d
   refine ⟨⟨fun x u => ⟨closedIffMvPolynomial.2 ⟨k ⟨∅, empty_subset _, by simp⟩ u, fun y v z => ?_⟩, ⟨_, x, rfl, comapAlgebraMap_2 (one_mem _) x⟩, fun Y Z y z h =>
@@ -120,26 +120,26 @@ end
 open Matrix PureShimura Set OptimalSubvarieties.JacobiForms
 open SubmoduleFinAttributeCandData hiding up
 open SiegelModularVarieties.F (isHomogeneousIdentity)
-theorem ringHomDFunLike (A : SubmoduleFrameSubalgebraEmbGraphData) (lv : F.CanonicalHeightsImpl) (pd : AdelicGaloisAction.divisorsImageImage) : EqvConditionCondition := by
-  rintro traceMemSpan l1 finsuppStrictBound emb autInProof aut psImpl grp valFderiv evalGt ta aevalLeMul submoduleEqAdjoin tendstoGtCoeff mod alg ⟨S, zp⟩ n D μ₀ Γ p a a₁ ha
+theorem ringHomDFunLike (A : SubmoduleFrameSubalgebraEmbGraphData) (lv : F.MemCongruenceSubgroupIff) (pd : AdelicGaloisAction.divisorsImageImage) : EqvConditionCondition := by
+  rintro traceMemSpan l1 argumentInProof_399 emb autInProof aut psImpl grp valFderiv argumentInProof_465 ta aevalLeMul submoduleEqAdjoin tendstoGtCoeff mod alg ⟨S, zp⟩ n D μ₀ Γ p a a₁ ha
   obtain ⟨n1, n2Impl, aLePow, kroneckerMapEqTrace, tr, mu⟩ : SiegelModularVarieties.F.submoduleMatrix ∧ SiegelModularVarieties.F.submoduleMatrix_16 ∧ SiegelModularVarieties.F.SubgroupClosedCondition ∧ SiegelModularVarieties.F.ModelClosedConditionCondition ∧ OptimalSubvarieties.BijOnClosedCondition ∧ OptimalSubvarieties.SubIsSymmCondition_2 :=
     ⟨A.G.f.submoduleMatrix_13, A.G.f.submoduleMatrix_71, A.G.f.conjInProof_32, A.G.f.coeffX_2, A.k.conjInProof_20, A.b.conjInProof_8⟩
   obtain ⟨g, r, B, 𝔲, ⟨e⟩⟩ := emb n D μ₀ p
-  obtain ⟨M, M0, h⟩ := subMembership (subMembership (subMembership (finsuppStrictBound g) (grp n D μ₀ p g r B 𝔲 e)) (subMembership (valFderiv g) (evalGt g)))
+  obtain ⟨M, M0, h⟩ := subMembership (subMembership (subMembership (argumentInProof_399 g) (grp n D μ₀ p g r B 𝔲 e)) (subMembership (valFderiv g) (argumentInProof_465 g)))
     (subMembership (subMembership (mod g) (subMembership (alg g) (zp g))) (mu g))
   have maxLeMaxRightMap := dvd_mul_right 3 M
-  obtain ⟨⟨⟨finsuppStrictBound, Γ₀, gp⟩, valFderiv, evalGt⟩, ⟨mod, alg, zp⟩, mu⟩ := h _ (mul_pos three_pos M0) (dvd_mul_left M 3)
+  obtain ⟨⟨⟨argumentInProof_399, Γ₀, gp⟩, valFderiv, argumentInProof_465⟩, ⟨mod, alg, zp⟩, mu⟩ := h _ (mul_pos three_pos M0) (dvd_mul_left M 3)
   obtain ⟨𝒟⟩ := mu r 𝔲 e.subIsSymm.1
   have bs := ((S.C B.D).base _ (mul_pos three_pos M0) maxLeMaxRightMap).1
-  have gen := (finsuppStrictBound r 𝔲 𝒟 maxLeMaxRightMap B _ _ _ bs).2
+  have gen := (argumentInProof_399 r 𝔲 𝒟 maxLeMaxRightMap B _ _ _ bs).2
   replace valFderiv := valFderiv r 𝔲 𝒟 maxLeMaxRightMap B _ _ _ bs n D μ₀ e Γ₀ p gp
-  replace evalGt := evalGt r 𝔲 𝒟 maxLeMaxRightMap B _ _ _ bs n D μ₀ e Γ₀ p gp
+  replace argumentInProof_465 := argumentInProof_465 r 𝔲 𝒟 maxLeMaxRightMap B _ _ _ bs n D μ₀ e Γ₀ p gp
   obtain ⟨⟨𝒯, minpolyIdentity⟩, par⟩ := mod r 𝔲 𝒟 maxLeMaxRightMap B _ _ _ bs
   replace alg := alg r 𝔲 𝒟 maxLeMaxRightMap B _ _ _ bs
   replace zp := zp r 𝔲 𝒟 maxLeMaxRightMap B
-  beta_reduce at valFderiv evalGt alg zp
-  generalize intermediateFieldIdentity 𝒟.θ ((S.C B.D).θ (3 * M)) = θ at gen valFderiv evalGt minpolyIdentity par alg zp
-  clear finsuppStrictBound mod mu bs h
+  beta_reduce at valFderiv argumentInProof_465 alg zp
+  generalize intermediateFieldIdentity 𝒟.θ ((S.C B.D).θ (3 * M)) = θ at gen valFderiv argumentInProof_465 minpolyIdentity par alg zp
+  clear argumentInProof_399 mod mu bs h
   obtain ⟨l1, l2Impl⟩ := l1 g r B
   replace l1 := l1 𝔲 e.subIsSymm.1
   obtain ⟨d1, d2, d3, -⟩ := autInProof n D μ₀ p g r B 𝔲 e
@@ -167,7 +167,7 @@ theorem ringHomDFunLike (A : SubmoduleFrameSubalgebraEmbGraphData) (lv : F.Canon
     have : DifferentiableExpSubmoduleDimData (3 * M) 𝔲 (e.σ a₁) (fixedFieldMemIcc (3 * M) (e.σ '' ringHomBound D μ₀ a₁ U)) :=
       ⟨E₂, e₂, 𝔥, G, pr, (v.image _).mono fun _ => xMembership, k1Impl, by rw [k2Impl]⟩
     rwa [uo _ (fun _ x => x.1) (topIdentity_2.1 _ this).1]
-  have totalDegreeIffEval : ∀ Z, DifferentiableExpSubmoduleDimData (3 * M) 𝔲 (e.σ a₁) Z → ∀ x ∈ hermitianDomain D μ₀, e.σ x ∈ Z → ∃ U, submoduleInProof_49 D U ∧ x ∈ ringHomBound D μ₀ a₁ U ∧ ∀ y ∈ ringHomBound D μ₀ a₁ U, e.σ y ∈ Z := by
+  have argumentInProof_518 : ∀ Z, DifferentiableExpSubmoduleDimData (3 * M) 𝔲 (e.σ a₁) Z → ∀ x ∈ hermitianDomain D μ₀, e.σ x ∈ Z → ∃ U, submoduleInProof_49 D U ∧ x ∈ ringHomBound D μ₀ a₁ U ∧ ∀ y ∈ ringHomBound D μ₀ a₁ U, e.σ y ∈ Z := by
     intro Z s x u v
     have c := computableGtSub (topIdentity_2.1 _ s).1
     obtain ⟨E', e', 𝔥, G, pderivCMul, -, k, rfl⟩ := s
@@ -181,14 +181,14 @@ theorem ringHomDFunLike (A : SubmoduleFrameSubalgebraEmbGraphData) (lv : F.Canon
     obtain ⟨_, -, -, mm, -⟩ := (traceMemSpan g r B).1 _ i' _ (subMembershipLePow lv _ maxLeMaxRightMap (inv_mem b'))
     have bkImpl : valuationStrictBound γ δ (valuationStrictBound γ⁻¹ δ⁻¹ (e.σ y)) = e.σ y := by simpa using subringEqNorm A i' δ⁻¹ (m y h.1)
     exact ⟨γ, b, δ, b', _, (w _ _ (mm _ (m y h.1)).1).2 (bkImpl.symm ▸ (f.le h).2), bkImpl.symm⟩
-  have evalEqSuccAbove : existsSurjectiveMapRingHom D μ₀ ⊤ = hermitianDomain D μ₀ := sep_eq_self_iff_mem_true.2 fun _ _ => PureShimura.L.submoduleIff_3.2 fun _ => trivial
+  have evalEqSuccAbove : domain D μ₀ ⊤ = hermitianDomain D μ₀ := sep_eq_self_iff_mem_true.2 fun _ _ => PureShimura.L.submoduleIff_3.2 fun _ => trivial
   have logBound_4 : ringHomBound D μ₀ a₁ ⊤ = hermitianDomain D μ₀ := sep_eq_self_iff_mem_true.2 fun _ _ => iffSubmodule_5.2 fun _ => trivial
   have hTMembership : submoduleInProof_49 D ⊤ := ⟨fun _ _ _ _ => trivial, fun _ _ => ⟨trivial, trivial⟩⟩
-  have m0 : μ₀ ∈ existsSurjectiveMapRingHom D μ₀ ⊤ := evalEqSuccAbove.ge (mem_connectedComponentIn p)
+  have m0 : μ₀ ∈ domain D μ₀ ⊤ := evalEqSuccAbove.ge (mem_connectedComponentIn p)
   have sY := logBound_4 ▸ sU ⊤ hTMembership ⟨_, logBound_4.ge ha⟩
   have mvPolynomialEqAeval_2 := fun Λ Z b h => submoduleEqAdjoin _ D μ₀ p Λ Z b ((tendstoGtCoeff _ D μ₀ p Λ a₁ ha).1 Z h)
-  have submoduleInProof_54 := fun {W} c => closedInProof_3 (topIdentity_2.1 _ sY).1 (evalGt W c)
-  have mu := fun {W} c {x} => mvPolynomialIffEven m (evalGt W c) (p := x)
+  have submoduleInProof_54 := fun {W} c => closedInProof_3 (topIdentity_2.1 _ sY).1 (argumentInProof_465 W c)
+  have mu := fun {W} c {x} => mvPolynomialIffEven m (argumentInProof_465 W c) (p := x)
   have isUnitDet : ∀ W, SiegelModularVarieties.F.ClosedImpl (hermitianDomain D μ₀) (forms D μ₀ Γ₀) W → {x ∈ hermitianDomain D μ₀ | e.σ x ∈ up (B.X r) θ e.σ W} = W := fun W c =>
     Set.ext fun x => ⟨fun h => (mu c h.1).1 h.2, fun h => ⟨computableGtSub c h, (mu c (computableGtSub c h)).2 h⟩⟩
   have := countableSubmodule (n := n)
@@ -211,7 +211,7 @@ theorem ringHomDFunLike (A : SubmoduleFrameSubalgebraEmbGraphData) (lv : F.Canon
       obtain ⟨_, ⟨U, ⟨u, t, l⟩, rfl⟩, q⟩ := gen _ ((fun U => up (B.X r) θ e.σ (ringHomBound D μ₀ a₁ U)) ''
         {U | submoduleInProof_49 D U ∧ (ringHomBound D μ₀ a₁ U).Nonempty ∧ ringHomBound D μ₀ a₁ U ⊆ Z}) (topIdentity_2.1 _ s) ((to_countable _).image _)
         (forall_mem_image.2 fun U u => (topIdentity_2.1 _ (sU U u.1 u.2.1)).1) fun T ⟨t, x, v, q⟩ => by
-          obtain ⟨U, u, i, k⟩ := totalDegreeIffEval _ s x (computableGtSub c v) ((mu c (computableGtSub c v)).2 v)
+          obtain ⟨U, u, i, k⟩ := argumentInProof_518 _ s x (computableGtSub c v) ((mu c (computableGtSub c v)).2 v)
           exact ⟨_, ⟨U, ⟨u, ⟨x, i⟩, fun y z => (mu c z.1).1 (k y z)⟩, rfl⟩, t, x, i, q⟩
       exact ⟨U, u.1, u.2, t.mono l, Subset.antisymm (fun x v => (q ((mu c (computableGtSub c v)).2 v)).2.imp fun y z =>
         ⟨z.1, (valuationLtOne_3 _ z.1.1 _ (computableGtSub c v)).1 z.2⟩) fun x ⟨y, z, w⟩ => (hl _ c).le ⟨y, l z, w⟩⟩⟩

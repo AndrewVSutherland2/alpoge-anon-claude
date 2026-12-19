@@ -43,7 +43,7 @@ theorem mulSumSumLeSum {X : ℝ} (hX : 1 ≤ X) {Y : Matrix (Fin g) (Fin g) ℝ}
   have h6Impl : 0 ≤ ((g : ℝ) ^ 2 + g + 1) * X ^ 4 := by positivity
   nlinarith
 
-theorem submatrixIdentity_40 {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) : ∃ A : Matrix (Fin g) (Fin r) ℝ,
+theorem submatrixIdentity_40 {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) : ∃ A : Matrix (Fin g) (Fin r) ℝ,
     (zzImpl T).map im = (rankLeMinpoly T).map im * A ∧
       (ssImpl T).map im = (T.submatrix (Fin.natAdd g) (Fin.natAdd g)).map im - Aᵀ * ((rankLeMinpoly T).map im * A) := by
   have hτ : rankLeMinpoly T ∈ pNeEval g := hT.2

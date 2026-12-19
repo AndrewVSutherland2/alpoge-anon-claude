@@ -16,6 +16,6 @@ open Arithmetic.BinaryForms Arithmetic.BinaryForms.MonicCondition
 
 theorem submoduleSubfieldZMod_3 (hT : NumberFieldLogCondition) (hBEImpl : NumberFieldFractionalIdealCondition) (hSR : NumberFieldInfinitePlaceCondition) : ArithmeticAllDegreesFormCondition_29 factorialInProof_48 :=
   fun B hB q n hq => hcomapEqHordBound finCasesMvPolynomial systemInProof_3 arithmeticAllDegreesForm_7 mapPowCoeffIdentity hcoefMvPolynomial rangeCoeffEval
-    (DataImpl.hcoefHleadHcoeffHnorm hBEImpl hSR) WittVectorWeights.arithmeticAlg hT B _ _ _ q n hq (factorialInProof_40 q) hB
+    (HouseEstimates.hcoefHleadHcoeffHnorm hBEImpl hSR) WittVectorWeights.arithmeticAlg hT B _ _ _ q n hq (factorialInProof_40 q) hB
 
 end Arithmetic.AllDegreesForm.BinaryForms

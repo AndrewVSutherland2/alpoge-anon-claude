@@ -338,13 +338,13 @@ theorem finsuppBound_4 {k : ℕ} {Q : ExplicitBoundsCarrier_2 K n (Fin s)}
     refine Finset.sum_congr rfl fun J _ => ?_
     rw [mul_left_comm, coeff_C_mul, mul_comm]
   · intro J hc
-    have hLogLeAbcStatement : (x.coeff 0 ^ p ^ (n - 1)) ^ (n * k) ∈ (mvPolynomialDep_8 p K s n).F 0 := by
+    have argumentInProof_292 : (x.coeff 0 ^ p ^ (n - 1)) ^ (n * k) ∈ (mvPolynomialDep_8 p K s n).F 0 := by
       have h0 : x.coeff 0 ∈ (mvPolynomialDep_8 p K s n).F 0 := by simpa using hxJ 0 (Nat.zero_le _)
       simpa using WittVectorDegrees.MulCompatibleAddSubgroups.pow _ (WittVectorDegrees.MulCompatibleAddSubgroups.pow _ h0 (p ^ (n - 1))) (n * k)
     have hELeJ := depMemFinsupp _ (monotoneMvPolynomial_2 (WittVectorDegrees.monotoneMvPolynomial _) _)
       algebraMapMembership_37 hSubIdentity_10 J
     have dependsOnInProof_18 := depMemFinsupp _ m1 algebraMapMembership_49 hOneBound_22 J
-    have hprodJ := (mvPolynomialDep_8 p K s n).mul hLogLeAbcStatement hELeJ
+    have hprodJ := (mvPolynomialDep_8 p K s n).mul argumentInProof_292 hELeJ
     have hDepIdentity_11 := (mvPolynomialDep_7 p K s n).mul
       (fMembership_39 ((x.coeff 0 ^ p ^ (n - 1)) ^ (n * k))) dependsOnInProof_18
     refine ⟨by linarith [finsuppBound_21 hDepIdentity_11 (mem_support_iff.2 hc)], ?_⟩

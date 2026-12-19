@@ -95,7 +95,7 @@ theorem isAlgebraicInProof_116 (b : AlgebraicNumbersImpl) : IsAlgebraic ℤ b :=
   have h : IsAlgebraic ℚ b := Algebra.IsAlgebraic.isAlgebraic b
   exact (IsFractionRing.isAlgebraic_iff ℤ ℚ AlgebraicNumbersImpl).2 h
 
-section tower
+section towerImpl
 variable {T : subgroupInProof} (m : T.AlgebraicNumbersMatrixIntermediate) (V : ValuationSubring ℂ)
 
 theorem topMemAevalIdentity_2 (p : ℕ) (hp : V.valuation (p : ℂ) < 1) : (p : m.A V ⊤) ∈ m.aevalIdentity_2 V ⊤ := by
@@ -215,6 +215,6 @@ theorem hgoodHaveI : SubfieldSubringCondition := by
   have h0 := bEqZero_6 p aevalIdentityIdeal submoduleInProof_41 yb hIsAlgebraicEqBy_7 linearIndependentInProof_55 (q a) ha
   exact Ideal.Quotient.eq_zero_iff_mem.1 h0
 
-end tower
+end towerImpl
 
 end PureShimura.IntegralExpansions

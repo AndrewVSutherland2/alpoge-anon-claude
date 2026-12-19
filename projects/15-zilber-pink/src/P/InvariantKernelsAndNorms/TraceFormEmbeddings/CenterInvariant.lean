@@ -6,7 +6,7 @@ import P.PureShimuraVarieties.RootsAndWeights.StarExpSeriesHasSumExp
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.FixedLocusForms.OperatorTraceMulCommTheory
-open Matrix Polynomial SubmoduleSystem InvariantKernel.A Topology
+open Matrix Polynomial TraceFormEmbeddings InvariantKernel.A Topology
 open W (aevalIff_2 matrixInProof_6 subgroupInProof_4 Pair)
 open NormedSpace (exp)
 variable {D : Dt} {m : ℕ} {ρ : Fin D.n → FlipCondition m ℚ} {ψ a : FlipCondition m ℚ} {z A B : FlipCondition m ℝ} {t : Fin 2 → FlipCondition D.n ℚ} {e : Fin 2 → FlipCondition m ℚ}
@@ -53,7 +53,7 @@ theorem rangeIdentity_2 (i) (v : MatrixMvPolynomialCondition D.n ℝ) : Commute 
   have := Commute.map (((p.inv i).2.2.2.2.2.2 ((1 + t i).col k)).1 (funext fun j => congrFun₂
     (by rw [mul_add, mul_one, (p.inv i).2.1, add_comm] : t i * (1 + t i) = 1 + t i) j k)) matrixInProof_82
   rwa [← matrixIdentity_81, matrixEqElimCard] at this
-theorem mulEqSubring (hy : y ∈ D.X) (fderivEqAdd : ∀ v ∈ D.pp y, (∀ i, aevalIff_2 (t i) v = -v) → v = 0) (x : MatrixMvPolynomialCondition D.n ℝ) : ∃ (w : Fin 2 → _) (k : _),
+theorem mulEqSubring (hy : y ∈ D.X) (argumentInProof_470 : ∀ v ∈ D.pp y, (∀ i, aevalIff_2 (t i) v = -v) → v = 0) (x : MatrixMvPolynomialCondition D.n ℝ) : ∃ (w : Fin 2 → _) (k : _),
     x = w 0 + w 1 + k ∧ (∀ i, Commute (elimCard_3 ρ (w i)) (matrixInProof_6 (e i))) ∧ Commute (elimCard_3 ρ k) (Jy ρ z y) := by
   have top : LinearMap.range (matrixInProof_6 (1 + t 0)).mulVecLin ⊔ LinearMap.range (matrixInProof_6 (1 + t 1)).mulVecLin ⊔
       LinearMap.range (1 + ad D.L ℝ y ^ 2).mulVecLin = ⊤ := by
@@ -61,15 +61,15 @@ theorem mulEqSubring (hy : y ∈ D.X) (fderivEqAdd : ∀ v ∈ D.pp y, (∀ i, a
     obtain ⟨φ, pairIdentity, f⟩ := Submodule.exists_le_ker_of_lt_top _ (lt_top_iff_ne_top.2 n)
     have d := L.detNeZero (R := ℝ) (L.yMemPts hy)
     obtain ⟨v, hvImpl⟩ := mulVec_surjective_iff_isUnit.2 ((isUnit_iff_isUnit_det _).2 d.isUnit) fun i => φ (Pi.single i 1)
-    have stepSub : ∀ x, φ x = x ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ v := fun x => by
+    have stepSub : ∀ x, φ x = x ⬝ᵥ killingMatrix D.L ℝ *ᵥ v := fun x => by
       conv_lhs => rw [pi_eq_sum_univ' x]
       simp [hvImpl, dotProduct]
-    have k : ∀ M : FlipCondition D.n ℝ, (∀ x, (M *ᵥ x) ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ v = x ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ M *ᵥ v) → (∀ x, φ ((1 + M) *ᵥ x) = 0) →
+    have k : ∀ M : FlipCondition D.n ℝ, (∀ x, (M *ᵥ x) ⬝ᵥ killingMatrix D.L ℝ *ᵥ v = x ⬝ᵥ killingMatrix D.L ℝ *ᵥ M *ᵥ v) → (∀ x, φ ((1 + M) *ᵥ x) = 0) →
         M *ᵥ v = -v := fun M s h => eq_neg_of_add_eq_zero_right (eq_zero_of_mulVec_eq_zero d (dotProduct_eq_zero _ fun x => by
       rw [dotProduct_comm, mulVec_add, dotProduct_add, ← s, ← add_dotProduct, ← stepSub, ← h x, add_mulVec, one_mulVec]))
     simp only [sup_le_iff] at f
     refine pairIdentity (LinearMap.ext fun x => ?_)
-    rw [stepSub, fderivEqAdd v ⟨-(ad D.L ℝ y *ᵥ v), ?_⟩ fun i => k (matrixInProof_6 (t i)) (fun x => ?_) fun x => ?_]
+    rw [stepSub, argumentInProof_470 v ⟨-(ad D.L ℝ y *ᵥ v), ?_⟩ fun i => k (matrixInProof_6 (t i)) (fun x => ?_) fun x => ?_]
     · simp
     · rw [mulVecLin_apply, mulVec_neg, mulVec_mulVec, ← sq, k _ (fun x => by
         rw [sq, ← mulVec_mulVec, L.vecMulTransposeDotProductMulVecEq, L.vecMulTransposeDotProductMulVecEq, neg_neg, mulVec_mulVec v]) fun x => f.2 ⟨x, rfl⟩, neg_neg]
@@ -105,7 +105,7 @@ theorem adjoinLeSubmodule (hy : y ∈ D.X) (u : g ∈ subgroupInProof_4 D) (v : 
   exact ⟨fun ⟨_, u, v⟩ => ⟨_, liftIdentity_2 (liftExp p x) u, by rw [map_mul]; exact mul_mem (k x c) v⟩, fun ⟨_, u, v⟩ => ⟨_, by
     simpa only [← mul_assoc, L.matrixMapNegEq, mul_eq_one_comm.1 (L.expEqOne_2 (ad D.L ℝ x)), one_mul] using liftIdentity_2 (liftExp p (-x)) u, by
     rw [map_mul]; exact mul_mem (k _ (by rw [castInProof_3, map_neg]; exact c.neg_right)) v⟩⟩
-theorem centerInvariant (hy : y ∈ D.X) (ty : ∀ i, aevalIff_2 (t i) y = y) (fderivEqAdd : ∀ v ∈ D.pp y, (∀ i, aevalIff_2 (t i) v = -v) → v = 0) {s : Finset ℂ}
+theorem centerInvariant (hy : y ∈ D.X) (ty : ∀ i, aevalIff_2 (t i) y = y) (argumentInProof_470 : ∀ v ∈ D.pp y, (∀ i, aevalIff_2 (t i) v = -v) → v = 0) {s : Finset ℂ}
     {P : ℂ → FlipCondition m ℂ} (s1 : ∑ l ∈ s, P l = 1) (hs : ∀ l ∈ s, diagonalFMembership (ofRealIdentity (matrixInProof_6 a)) l (P l) ∧ ∀ l' ∈ s, ∃ σ : ℂ →+* ℂ, σ l = l') {l₀ l : ℂ}
     (h₀ : l₀ ∈ s) (d : ∀ i, (ofRealIdentity (Jy ρ z y) * (P l₀ * ofRealIdentity (matrixInProof_6 (e i)))).trace ≠ (ofRealIdentity (Jy ρ z y) * (P l₀ * ofRealIdentity (matrixInProof_6 (e (i + 1))))).trace)
     (i) (h : l ∈ s) : ∃ ε : ℂ, ε * ε = -1 ∧ ∀ B ∈ Submonoid.closure (exp '' adjoinFiniteDimensional ρ z y), Commute B (ofRealIdentity (matrixInProof_6 a)) → ∃ v, v ≠ 0 ∧
@@ -140,7 +140,7 @@ theorem centerInvariant (hy : y ∈ D.X) (ty : ∀ i, aevalIff_2 (t i) y = y) (f
     (cp l h i _ ja (mulIdentity_28 i)) (by
       rw [← (valuationLtOne_3 l h i).eq, ← mul_assoc, ← mul_assoc, ← map_mul, ← map_mul, ← sq, show Jy ρ z y ^ 2 * _ = _ from (p.two i y hy (ty i)).1,
         map_neg, neg_mul]) (cp l h _ _ ja (mulIdentity_28 _)) fun B b => V (cp l₀ h₀ _ _ ja (mulIdentity_28 _)) (cp l₀ h₀ _ _ ja (mulIdentity_28 _)) (d i) (fun x => by
-      obtain ⟨w, c, rfl, u, v⟩ := mulEqSubring p hy fderivEqAdd x
+      obtain ⟨w, c, rfl, u, v⟩ := mulEqSubring p hy argumentInProof_470 x
       exact ⟨w (i + 1), c, w i, by fin_cases i <;> simp <;> abel, cp l₀ h₀ _ _ (commuteElimCard p _) (u _), v.map ofRealIdentity,
         cp l₀ h₀ _ _ (commuteElimCard p _) (u _)⟩) B (Submonoid.closure_mono (Set.image_mono (Set.sep_subset _ _)) b)
   refine ⟨ε, e1, fun B b c => (e2 B b).imp fun v ⟨v0, v1, v2, v3⟩ => ⟨v0, ?_, ?_, v2, ?_⟩⟩

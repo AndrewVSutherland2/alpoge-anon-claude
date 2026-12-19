@@ -9,7 +9,7 @@ open MeasureTheory Set Filter Topology Metric Polynomial
 open scoped LaurentSeries ENNReal ComplexOrder
 
 namespace Arithmetic.MilnorWood.FormsL2Norm
-open GenusImpl PointedCurveAlgebra
+open PointedCurveNormalForms PointedCurveAlgebra
 open Hyperbolic (Space detIdentity)
 
 section
@@ -183,13 +183,13 @@ structure DegreeMvPolynomialCondition : Prop where
   arithmeticCondition_11 : PointedCurveAlgebra.SubalgebraIsAdmissibleCondition
   submoduleField_2 : PointedCurveAlgebra.IsAlgClosedAlgebraMapCondition
   leadingInProof_3 : PointedCurveAlgebra.SubalgebraCoeffConditionCondition_3
-  genusInProof_2 : GenusImpl.CoeffConditionAlgEquivCondition
-  root : GenusImpl.SubmonoidMatrixSubmoduleIdealData
-  genusInProof : GenusImpl.IsAdmissibleCoeffCondition
-  normalForm : GenusImpl.MvPolynomialHouseExpHouseData
-  genusInProof_3 : GenusImpl.IsAdmissibleSmallCondition
-  countInProof_4 : CountImpl.TopologicalSpaceElimCondition
-  countInProof_2 : CountImpl.TopologicalSpaceContinuousOn_3
+  genusInProof_2 : PointedCurveNormalForms.CoeffConditionAlgEquivCondition
+  root : PointedCurveNormalForms.SubmonoidMatrixSubmoduleIdealData
+  genusInProof : PointedCurveNormalForms.IsAdmissibleCoeffCondition
+  normalForm : PointedCurveNormalForms.MvPolynomialHouseExpHouseData
+  genusInProof_3 : PointedCurveNormalForms.IsAdmissibleSmallCondition
+  countInProof_4 : L2RiemannRoch.TopologicalSpaceElimCondition
+  countInProof_2 : L2RiemannRoch.TopologicalSpaceContinuousOn_3
   hMap_25 : VolumePositivity.TrdegFinrankCondition
   dual : VolumePositivity.Dual
   iooNeHasDerivAt : TopologicalSpaceMeromorphicAt
@@ -267,8 +267,8 @@ theorem BirationalData.top (s : BirationalData) (l : ModelCondition) (e : Degree
   have birationalInProof_3 := s.birationalInProof_3 e
   have arithmeticCondition_50 := s.arithmeticCondition_50 e
   have dualInProof_7 := s.dualInProof_7 e arithmeticCondition_50
-  have rankLePow := s.rankLePow e
-  have tensorInProof_7 := s.tensorInProof_7 l e dualInProof_7 rankLePow
+  have argumentInProof_502 := s.rankLePow e
+  have tensorInProof_7 := s.tensorInProof_7 l e dualInProof_7 argumentInProof_502
   have evalIdentity_25 := s.evalIdentity_25 l e
   have birationalInProof_5 := s.birationalInProof_5 l e birationalInProof_3 dualInProof_7 tensorInProof_7 evalIdentity_25
   have tensorInProof_3 := s.tensorInProof_3 l e birationalInProof_3 dualInProof_7

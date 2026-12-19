@@ -126,10 +126,10 @@ theorem algebraMapMemPolynomial {k : Type*} [Field k] (a : k) : ∃ Φ : MulComp
     · rw [zpow_zero, mul_one, ← hsum]; field_simp
   · intro f; exact ⟨f, 1, by simp, by simp⟩
   · intro f hf
-    have rEqZero : (algebraMap k[X] (RatFunc k)) f ≠ 0 :=
+    have argumentInProof_438 : (algebraMap k[X] (RatFunc k)) f ≠ 0 :=
       (map_ne_zero_iff _ hinj).2 (fun h0 => hf (by rw [h0, Polynomial.eval_zero]))
-    exact ⟨rEqZero, ⟨f, 1, by simp, by simp⟩,
-      ⟨1, f, hf, by rw [zpow_zero, mul_one, inv_mul_cancel₀ rEqZero, map_one]⟩⟩
+    exact ⟨argumentInProof_438, ⟨f, 1, by simp, by simp⟩,
+      ⟨1, f, hf, by rw [zpow_zero, mul_one, inv_mul_cancel₀ argumentInProof_438, map_one]⟩⟩
   · rintro f M ⟨f1, g1, hg1, h⟩
     have hfg : f * g1 = (Polynomial.X - Polynomial.C a) ^ M * f1 := by
       apply hinj

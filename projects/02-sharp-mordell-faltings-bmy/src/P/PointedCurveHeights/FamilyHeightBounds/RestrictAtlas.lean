@@ -15,7 +15,7 @@ structure DualDualConditionExpansionData : Prop extends PowersChainRestrictData 
   restrictInProof_158 : NodalFamilyLemmas.DerivationConditionIdealCondition
   smoothEtaleChart_3 : NodalFamilyLemmas.SmoothEtaleChart
   restrictInProof_137 : NodalFamilyLemmas.DerivationConditionFiniteType
-  restrictInProof_161 : NumberFieldIsDedekindDomainCondition
+  restrictInProof_161 : NodeAndCuspDualising
   restrictInProof_170 : NodalFamilyLemmas.FiniteTypeQuasiFiniteCondition
   restrictInProof_9 : NodalFamilyLemmas.DerivationConditionCondition_6
   restrictInProof_162 : NodalFamilyLemmas.IsDomainIsDiscreteValuationRing_2
@@ -112,8 +112,8 @@ theorem locInProof_2 (s : NodalFamilyLemmas.BirationalData) (b : PowersChainRest
   have hEmbedIdentity_2 := s.restrictInProof_91 b hRestrict_39 hRestrict_8 embed'
   have hClearSIdentity := s.clearS b
   have hRestrict_26 := s.restrictInProof_28 b
-  have hLangConditionIdentity := s.langCondition_14 b hRestrict_26
-  have hRestrict := s.restrictInProof_63 b hRestrict_31 hRestrict_42 hRelationIdentity hEmbedIdentity_2 hClearSIdentity hLangConditionIdentity
+  have argumentInProof_291 := s.rootHeightLeParamHeight b hRestrict_26
+  have hRestrict := s.restrictInProof_63 b hRestrict_31 hRestrict_42 hRelationIdentity hEmbedIdentity_2 hClearSIdentity argumentInProof_291
   have hRestrict_29 := s.restrictInProof_76 b
   have hRestrict_24 := s.restrictInProof_90 b
   have hRestrict_12 := s.restrictInProof_56 b
@@ -168,7 +168,7 @@ theorem locInProof_2 (s : NodalFamilyLemmas.BirationalData) (b : PowersChainRest
   ⟨b, hRestrict_25, hTangentConditionIdentity_4, hTangentConditionIdentity_2, hRestrict_43, hRestrict_33, hRestrict_38, rank', cInProof, hRestrict_35,
     hRestrict_2, hRestrict_45, hRestrict_27, hRestrict_5, hRestrict_40, hRestrict_22, hRestrict_31, hRestrict_42,
     hRestrict_44, hRestrict_17, hRestrict_19, hRestrict_21, hRestrict_39, relation', hRelationIdentity, hRestrict_8,
-    embed', hEmbedIdentity_2, hClearSIdentity, hRestrict_26, hLangConditionIdentity, hRestrict, hRestrict_29, hRestrict_24, hRestrict_12, hRestrict_48,
+    embed', hEmbedIdentity_2, hClearSIdentity, hRestrict_26, argumentInProof_291, hRestrict, hRestrict_29, hRestrict_24, hRestrict_12, hRestrict_48,
     hRestrict_49, hRestrict_11, hRestrict_32, compare', hStalk, hRestrict_14, hStalk_2, hRestrict_23, hRestrict_6,
     hRestrict_28, hRestrict_41, product', hProductIdentity_3, restrict', hRestrict_9, hRestrict_3, hRestrict_47,
     hRestrict_10, hRestrict_4, mulGt_8, hCompareIdentity, hRestrict_46, hRestrict_18, hTangentConditionIdentity_3, hTangentConditionIdentity,

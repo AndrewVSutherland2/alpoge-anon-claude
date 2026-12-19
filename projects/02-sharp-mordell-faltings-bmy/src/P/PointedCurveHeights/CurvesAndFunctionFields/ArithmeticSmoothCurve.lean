@@ -122,9 +122,9 @@ theorem algebraMapEqX_7 (hC : ValuationSubringSurjectiveCondition) (hE : ModelMo
       have kInProof : Γ.ρ ⟨f⁻¹, hinv⟩ = 0 := (hcomp _).mpr (Γ.V.mem_nonunits_iff.mp hn)
       have h2 := hmem _ (hMulEqMulLeMulOfNonnegRight _ kInProof)
       rw [logHeightLeFinrank] at h2
-      have rEqZero : f ≠ 0 := fun h0 => hfVImpl (h0 ▸ Γ.V.zero_mem)
+      have argumentInProof_438 : f ≠ 0 := fun h0 => hfVImpl (h0 ▸ Γ.V.zero_mem)
       have hmul : i (AdjoinRoot.of _ f) * i (AdjoinRoot.of _ f⁻¹) = 1 := by
-        rw [← map_mul, ← map_mul, mul_inv_cancel₀ rEqZero, map_one, map_one]
+        rw [← map_mul, ← map_mul, mul_inv_cancel₀ argumentInProof_438, map_one, map_one]
       have hinv' : i (AdjoinRoot.of _ f⁻¹) = (i (AdjoinRoot.of _ f))⁻¹ :=
         eq_inv_of_mul_eq_one_right hmul
       rw [hinv', W.inv_mem_nonunits_iff] at h2

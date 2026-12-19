@@ -29,11 +29,11 @@ end
 theorem valuationLtOne {F L B σ Λ P Q T : Type} [Field F] [Field L] [Field B] [Algebra F L] [Algebra F B] [Fintype σ] [DecidableEq σ] [Fintype Λ] [Fintype Q] [Fintype T]
     {D : σ → Derivation F L L} {O : ValuationSubring L} (o : Over F O) {m c C : ℕ} (α : Λ ⊕ Fin (c * C + c) → B →ₐ[F] L) (ρ : P → B) (x : Q → L) (w₀ : T → B)
     (w : Λ ⊕ Fin (c * C + c) → T → L) (vAddRingChar : ∀ l a, w l a = α l (w₀ a)) {f : B} (hf : f ∈ Submodule.span F (range ρ) ^ C) (hw : ∀ a, f * w₀ a ∈ Submodule.span F (range ρ) ^ C)
-    {G : L} {h : O.ValueGroup} (g1 : RelativeInequalityAt D O m G (h ^ c)) (g2 : ∀ q, RelativeInequalityAt D O m (G * x q) (h ^ c)) (continuousLinearMapInProof : ∀ π : _ → P, RelativeInequalityAt D O m (G * ∏ l, α l (ρ (π l))) (h ^ c))
-    (hb : ∀ l, h ≤ ht (w l) O) : RelativeInequalityAt D O (C * m + m) (G ^ C * (∏ l, α l f) * G) (ht x O * ∏ l, ht (w (.inl l)) O)⁻¹ := by
+    {G : L} {h : O.ValueGroup} (g1 : BoundedByJacobianPow D O m G (h ^ c)) (g2 : ∀ q, BoundedByJacobianPow D O m (G * x q) (h ^ c)) (continuousLinearMapInProof : ∀ π : _ → P, BoundedByJacobianPow D O m (G * ∏ l, α l (ρ (π l))) (h ^ c))
+    (hb : ∀ l, h ≤ ht (w l) O) : BoundedByJacobianPow D O (C * m + m) (G ^ C * (∏ l, α l f) * G) (ht x O * ∏ l, ht (w (.inl l)) O)⁻¹ := by
   obtain ⟨u, hu, u0, euImpl⟩ := valuationDistinct x O
   choose v hvImpl v0 ev using fun l => valuationDistinct (w l) O
-  have h1 : RelativeInequalityAt D O m (G * u) (h ^ c) := by
+  have h1 : BoundedByJacobianPow D O m (G * u) (h ^ c) := by
     rcases hu with e | ⟨π, e⟩
     · rw [e, mul_one]; exact g1
     · rw [← e]; exact g2 π
@@ -42,7 +42,7 @@ theorem valuationLtOne {F L B σ Λ P Q T : Type} [Field F] [Field L] [Field B] 
     · exact ⟨f, hf, by rw [e, mul_one]⟩
     · exact ⟨_, hw a, by rw [map_mul, ← e, vAddRingChar]⟩
   choose f' hf' efImpl using h2
-  have h3 : RelativeInequalityAt D O (C * m) (G ^ C * ∏ l, α l (f' l)) ((h ^ c) ^ C) := powLeSubmodule (o := o) le_rfl C (detEqFromCols α ρ G (submoduleInProof_104 D m (h ^ c) F o) continuousLinearMapInProof C f' hf')
+  have h3 : BoundedByJacobianPow D O (C * m) (G ^ C * ∏ l, α l (f' l)) ((h ^ c) ^ C) := powLeSubmodule (o := o) le_rfl C (detEqFromCols α ρ G (submoduleInProof_104 D m (h ^ c) F o) continuousLinearMapInProof C f' hf')
   have h4 := (h3.mul h1).smul (g' := (u * ∏ l, v l)⁻¹) (γ' := (ht x O * ∏ l, ht (w (.inl l)) O)⁻¹) (by
     rw [map_inv₀, map_mul, map_prod, euImpl, Finset.prod_congr rfl fun l _ => ev l, Fintype.prod_sum_type, ← pow_mul, ← pow_add]
     refine comapIffValuation_5 ?_ (Finset.prod_ne_zero_iff.2 fun l _ => (valuePos_14 _ _).ne')
@@ -122,10 +122,10 @@ theorem rangeEqIdeal (hP : NumberFieldSubfieldCondition) (hD : IntermediateField
   have etaleLam : ∀ l, ∃ (θ : L) (χ : Polynomial (Φ F ψ ι)), adjoin (Φ F ψ ι) {θ} = ⊤ ∧ ∀ O, Over F O → (∀ a : T, algebraMap _ L (β l a) ∈ O) → Et O θ χ :=
     fun l => ⟨_, _, top l, fun O _ h => ⟨l2Impl l, expLeNorm l, (logLeMul l O).2 h⟩⟩
   refine ⟨hD F (Φ F ψ ι) L σ T _ z D x _ (fun l a => β (.inl l) a) _ isHomogeneousIdentity (isAlgebraicAdjoin_14 matrixInProof_30) submoduleSubfield_32 pos submonoidInProof (fun l => etaleLam (.inl l)) fun O o => ?_, submoduleSubfield_32⟩
-  have h0 : ∀ π : Equiv.Perm _, RelativeInequalityAt D O m (g • colIdentity ψ ι * (colIdentity ψ (ι ∘ π) / colIdentity ψ ι)) (ht (algebraMap Ω L ∘ b) O ^ c) := fun π => by
+  have h0 : ∀ π : Equiv.Perm _, BoundedByJacobianPow D O m (g • colIdentity ψ ι * (colIdentity ψ (ι ∘ π) / colIdentity ψ ι)) (ht (algebraMap Ω L ∘ b) O ^ c) := fun π => by
     rw [smul_mul_assoc, mul_div_cancel₀ _ b0Impl]
     exact hg π O o
-  have h1 : RelativeInequalityAt D O m (g • colIdentity ψ ι) (ht (algebraMap Ω L ∘ b) O ^ c) := by
+  have h1 : BoundedByJacobianPow D O m (g • colIdentity ψ ι) (ht (algebraMap Ω L ∘ b) O ^ c) := by
     have := hg 1 O o
     rwa [Equiv.Perm.coe_one, Function.comp_id] at this
   exact valuationLtOne o.2 α _ (algebraMap _ L ∘ x) _ (fun l => algebraMap _ L ∘ fun a : T => β l a) (fun l a => hβ l a) hf hw h1
@@ -175,14 +175,14 @@ theorem uniformBounds_63 : UniformBounds.SubfieldAddSubmonoidCondition := by
     have a3 : ∀ a : Ω, IsAlgebraic (Φ F ψ j) (RingHom.id B (algebraMap Ω B a)) := fun a => isAlgebraicInProof_32 (algebraMap Ω B) a1 a2 (tb.isAlgebraic_field.isAlgebraic a)
     have a4Impl : Algebra.IsAlgebraic (adjoin Ω (Φ F ψ j : Set B)) B := h₁ N h5 B j pj
     exact ⟨fun x => isAlgebraicInProof_32 (RingHom.id B) a3 (fun x hx => isAlgebraicInProof_2 hx) (a4Impl.isAlgebraic x)⟩
-  obtain ⟨M, M', hM, aevalEqZero⟩ := rangeEqIdeal hP hD hC (IntermediateFieldCharZeroCondition.top F permInProof_13) isHomogeneousIdentity.fg ge bi c hm b h4 j pj al
+  obtain ⟨M, M', hM, argumentInProof_447⟩ := rangeEqIdeal hP hD hC (IntermediateFieldCharZeroCondition.top F permInProof_13) isHomogeneousIdentity.fg ge bi c hm b h4 j pj al
   obtain ⟨g, g0Impl, hg⟩ := hb ((Fin M ⊕ Fin M') × Fin N)
   refine ⟨Fintype.card (((Fin M ⊕ Fin M') × Fin N) × Fin r), Fintype.card_pos_iff.2 ⟨((.inl ⟨0, hM⟩, ⟨0, by omega⟩), ⟨0, bi.1⟩)⟩, fun L _ _ _ _ ι₀ p₀ => ?_⟩
   obtain ⟨ι, permInProof_14⟩ : ∃ ι : ((Fin M ⊕ Fin M') × Fin N) × Fin r → R →ₐ[Ω] L, PadicAlgClCondition ι := ⟨_, iSupCompFieldRange p₀ (Fintype.equivFin _)⟩
   obtain ⟨fL, -, -, hEvalEqBy, -⟩ := hP.2 Ω R isHomogeneousIdentity.fg ge L _ ι permInProof_14
   have mvPolynomialEval_2 : IntermediateFieldCharZeroCondition AlgebraicClosureCarrier L := IntermediateFieldCharZeroCondition.trans permInProof_13 fL
   obtain ⟨D', hTopInProof_45, -⟩ := (hF F L (IntermediateFieldCharZeroCondition.top F mvPolynomialEval_2) _ (Z (fun i : ↥Aᶜ => t i) y ι) (isTranscendenceBasisElim isTranscendenceBasisInProof_33 (hEvalEqBy κ y isHomogeneousIdentity.tb))).1
-  obtain ⟨g1, g2⟩ := aevalEqZero L ι permInProof_14 _ _ D' g g0Impl hTopInProof_45 fun π O o => by
+  obtain ⟨g1, g2⟩ := argumentInProof_447 L ι permInProof_14 _ _ D' g g0Impl hTopInProof_45 fun π O o => by
     obtain ⟨-, -, -, hSubfieldIdentity_8, -⟩ := hP.2 Ω R isHomogeneousIdentity.fg ge L _ (ι ∘ π) (iSupCompFieldRange permInProof_14 π)
     obtain ⟨D₁, f₁, -⟩ := (hF AlgebraicClosureCarrier L mvPolynomialEval_2 _ (Z t y (ι ∘ π)) (isTranscendenceBasisElim tb (hSubfieldIdentity_8 κ y isHomogeneousIdentity.tb))).1
     let ε := (Function.Embedding.subtype (· ∈ Aᶜ)).sumMap (π.symm.toEmbedding.prodMap (Function.Embedding.refl κ))

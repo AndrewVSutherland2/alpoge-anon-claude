@@ -7,7 +7,7 @@ import P.ClassFieldTheory.ExplicitFormulaBounds.AnalyticOrderNatAtLePow
 import P.ClassFieldTheory.ExplicitFormulaBounds.SummableGtNorm
 import P.ClassFieldTheory.ExplicitFormulaBounds.DerivBound
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace Core
 namespace TendstoIioCondition
 
@@ -120,4 +120,4 @@ theorem hasSumGtAnalyticOrderNatAt (F : ℂ → ℂ) (hF : Differentiable ℂ F)
 
 end TendstoIioCondition
 end Core
-end DeductionImpl
+end ClassFieldTheory

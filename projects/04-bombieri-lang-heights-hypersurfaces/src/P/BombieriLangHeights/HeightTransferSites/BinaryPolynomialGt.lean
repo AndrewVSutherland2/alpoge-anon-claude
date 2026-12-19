@@ -82,7 +82,7 @@ theorem binaryPolynomialGt (h : DomIntegralIdentityFinFaceData) (atlas : CharZer
       ![q / γ ^ (m * s), arithmeticEqMvPolynomial A.D (P.w 4 ∘ T)]))
   have hw : ∀ i l, P.w i l ∈ R ∧ (P.w i l)⁻¹ ∈ R := fun i l => ht (.inl (i, l))
   obtain ⟨b₀, -⟩ := glue.1 ⊤ fun _ => trivial
-  have effectiveForm_2 : U.EffectiveFormImpl (target A P a U c m 1 0 k) := by
+  have effectiveForm_2 : U.IsEffective (target A P a U c m 1 0 k) := by
     refine ⟨s, s₀, ?_⟩
     have eq : (s : ℝ) • target A P a U c m 1 0 k = target A P a U c (m * s) s 0 (k * s) := by
       funext φ

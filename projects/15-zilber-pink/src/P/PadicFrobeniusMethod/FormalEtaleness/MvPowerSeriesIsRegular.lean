@@ -29,11 +29,11 @@ def MvPolynomialIsHomogeneousCondition (π : U.S →+* V.S) : Prop := π.comp U.
 def PadEtaleLamMvPolynomialMvPowerData.mvPowerSeries_2 : Set (U.S →+* W) := {z | z.comp U.j = RingHom.id W}
 def PadEtaleLamMvPolynomialMvPowerData.MvPolynomialIsHomogeneousCondition_2 (𝒪 : Set (U.S →+* W)) : Prop := ∀ f, (∀ z ∈ U.mvPowerSeries_2, z ∈ 𝒪 → (p : W) ∣ z f) → (p : U.S) ∣ f
 abbrev PadEtaleLamMvPolynomialMvPowerData.TrdegOverCondition : Prop := (idealValuationSubring p U.S).IsPrime
-def PadEtaleLamMvPolynomialMvPowerData.matrixInProof_7 (z : U.S →+* W) (θ : U.S →+* SubmoduleSystemMatrixCondition m W) : Prop :=
+def PadEtaleLamMvPolynomialMvPowerData.matrixInProof_7 (z : U.S →+* W) (θ : U.S →+* FinMvPowerSeries m W) : Prop :=
   θ.comp U.j = C ∧ constantCoeff.comp θ = z ∧ ∀ i, θ (U.t i) = C (z (U.t i)) + X i
 variable {U V}
 def submoduleInProof_12 (π : U.S →+* V.S) (z : U.S →+* W) (s : Set V.S) : Prop := ∃ (B Q : Type) (_ : CommRing B) (_ : CommRing Q) (θ : U.S →+* B)
-  (r : B →+* SubmoduleSystemMatrixCondition m W) (β : B →+* Q) (F : V.S →+* Q), U.matrixInProof_7 z (r.comp θ) ∧ IsSaturatedImpl p β ∧ IsRegular (p : Q) ∧ F.comp π = β.comp θ ∧
+  (r : B →+* FinMvPowerSeries m W) (β : B →+* Q) (F : V.S →+* Q), U.matrixInProof_7 z (r.comp θ) ∧ IsSaturatedImpl p β ∧ IsRegular (p : Q) ∧ F.comp π = β.comp θ ∧
     ∀ u ∈ s, F u ∈ β.range
 end
 def ValuationSubringPrimeCondition_7 (Q : ∀ (p : ℕ) {W : Type} [CommRing W] {m : ℕ}, PadEtaleLamMvPolynomialMvPowerData p W m → Prop) : Prop :=
@@ -58,7 +58,7 @@ def ProdSymCondition : Prop := ValuationSubringPrimeCondition_7 fun p W _ m U =>
     ∀ (T : Type) [CommRing T] (u : U.S →+* T), IsAdicComplete (idealValuationSubring p T) T → IsUnit (u h) → ∃! w : V.S →+* T, w.comp π = u) ∧
   ∃ (n : ℕ) (ε : Fin n → U.S), CompleteOrthogonalIdempotents ε ∧ ∀ i, (span {(p : U.S), 1 - ε i}).IsPrime
 def SubmoduleNonnegativeCondition : Prop := ValuationSubringPrimeCondition_7 fun p _ _ _ U => ∀ z ∈ U.mvPowerSeries_2, (∃! θ, U.matrixInProof_7 z θ) ∧ ∀ θ, U.matrixInProof_7 z θ → ∀ r h,
-  θ r ∈ span {(p : SubmoduleSystemMatrixCondition _ _), θ h} → ∃ s, IsUnit (z s) ∧ s * r ∈ span {(p : U.S), h}
+  θ r ∈ span {(p : FinMvPowerSeries _ _), θ h} → ∃ s, IsUnit (z s) ∧ s * r ∈ span {(p : U.S), h}
 def IsHausdorffCondition : Prop := ValuationSubringPrimeCondition_7 fun p _ _ m U => (∀ V π, MvPolynomialIsHomogeneousCondition U V π → EtaleIdealCondition p π) ∧ ∃ d : Fin m → KillKillData U.S,
   (∀ i, (∀ w, d i (U.j w) = 0) ∧ ∀ l, d i (U.t l) = if i = l then 1 else 0) ∧
   (∀ (T : Type) [CommRing T] (u : U.S →+* T) (δ : KillKillData T), IsHausdorff (idealValuationSubring p T) T → ∀ f, δ (u f) = ∑ i, u (d i f) * δ (u (U.t i))) ∧
@@ -70,7 +70,7 @@ def NontrivialIsSaturatedCondition : Prop := ValuationSubringPrimeCondition_7 fu
       ∃ Q' ≤ Q, Q'.IsPrime ∧ Q'.comap π = P
 def ValuationSubringMvPolynomial_2 : Prop := ValuationSubringPrimeCondition_7 fun p W _ m U => U.TrdegOverCondition → ∀ P : Polynomial U.S, P ≠ 0 → ∃ (h : U.S) (V : PadEtaleLamMvPolynomialMvPowerData p W m) (π : U.S →+* V.S) (y : V.S),
   ¬ (p : U.S) ∣ h ∧ MvPolynomialIsHomogeneousCondition U V π ∧ ∀ z ∈ U.mvPowerSeries_2, IsUnit (z h) → ∀ θ u, U.matrixInProof_7 z θ → P.eval₂ θ u = 0 →
-    ∃ θ' : V.S →+* SubmoduleSystemMatrixCondition m W, θ'.comp π = θ ∧ θ' y = u
+    ∃ θ' : V.S →+* FinMvPowerSeries m W, θ'.comp π = θ ∧ θ' y = u
 def IntermediateFieldIsAlgClosed : Prop := ValuationSubringPrimeCondition_7 fun p W _ _ U => ∀ V π u, MvPolynomialIsHomogeneousCondition U V π → U.TrdegOverCondition → Nontrivial V.S →
   ((∀ z ∈ V.mvPowerSeries_2, ∀ z' : V.S →+* W, z.comp π = z'.comp π → (p : W) ∣ z u - z' u) → ∀ z ∈ U.mvPowerSeries_2, submoduleInProof_12 π z {u} →
     ∃ s r, IsUnit (z s) ∧ (p : V.S) ∣ π s * u - π r) ∧
@@ -90,7 +90,7 @@ def IsAlgClosedLaurentSeriesCondition : Prop := ∀ (k K : Type) [Field k] [IsAl
     (∀ c, ρ (algebraMap _ K (psImpl k (.C c))) = psImpl k (.C c)) ∧
     ∀ u, ρ u ∈ (psImpl k).range ↔ ((algebraMap _ K).comp (psImpl k)).IsIntegralElem u
 def MatrixConditionNontrivialCondition : Prop := MatrixCondition_27 fun {p} e r _ => ∀ m (U V : PadEtaleLamMvPolynomialMvPowerData p e.W m) π, MvPolynomialIsHomogeneousCondition U V π → U.TrdegOverCondition → Nontrivial V.S → ∀ z ∈ U.mvPowerSeries_2,
-  ∃ (f : U.S →+* SubmoduleSystemMatrixCondition 1 e.W) (F : V.S →+* r.O), f.comp U.j = C ∧ constantCoeff.comp f = z ∧ F.comp π = r.ι.comp f
+  ∃ (f : U.S →+* FinMvPowerSeries 1 e.W) (F : V.S →+* r.O), f.comp U.j = C ∧ constantCoeff.comp f = z ∧ F.comp π = r.ι.comp f
 
 section
 variable (p : ℕ) {n l m : ℕ} (H : SingleSubmoduleSpanCoprimeData n l) (μ : Fin l → ℤ) {A R W : Type} [CommRing A] [CommRing R] [CommRing W] (σ : W →+* W)
@@ -128,7 +128,7 @@ def SmoothAdjoinCondition : Prop := CharZeroLieRingCondition fun p _ _ H _ Λ _ 
 def IsUnitSubringCondition : Prop := ValuationSubringLiftCondition_2 fun p _ _ _ H μ R _ _ _ σ a U => (∀ x : R →+* U.S, (∀ i, x (a.t i) = U.t i) → IsUnit (coeffEqSum H μ (a.G.map x)) →
     ∃ I : subringInProof_21 p H μ σ 0 a U, I.x = x) ∧ ∀ k (I : subringInProof_21 p H μ σ k a U), (∀ V π, MvPolynomialIsHomogeneousCondition U V π → ∃ I', I.SubalgebraAbsoluteValueCondition I' π) ∧
   ∀ (A : Type) [CommRing A] φ (z : U.S →+* A) G, IsRegularIsAdicCompleteCondition p A → Lift p φ → repEqZero p H a φ (z.comp I.x) G → (AddSubgroupMonoEqZeroOfNegEqZeroOf H μ G ↔ z.comp I.c.φ = φ.comp z)
-def GeneralPositionLangCondition : Prop := CharZeroLieRingCondition fun p n _ H μ _ _ => ∀ (A : Type) [CommRing A] (φ : A →+* A) (u : FlipCondition n A) (k : ℕ), IsRegularIsAdicCompleteCondition p A → Lift p φ →
+def EtaleSolvableFrobeniusTwist : Prop := CharZeroLieRingCondition fun p n _ H μ _ _ => ∀ (A : Type) [CommRing A] (φ : A →+* A) (u : FlipCondition n A) (k : ℕ), IsRegularIsAdicCompleteCondition p A → Lift p φ →
   DerivationSubmoduleDiagonalCondition H (ChevalleyGroups.evalGt ⊤ μ) u → SubalgebraSubringCondition H u → ∃ (B : Type) (_ : CommRing B) (i : A →+* B) (ψ : B →+* B) (h : FlipCondition n B), IsRegularIsAdicCompleteCondition p B ∧ EtaleIdealCondition p i ∧
     i.Finite ∧ (∀ P : Ideal A, P.IsPrime → (p : A) ∈ P → ∃ Q : Ideal B, Q.IsPrime ∧ Q.comap i = P) ∧ Lift p ψ ∧
     ψ.comp i = i.comp φ ∧ DerivationSubmoduleDiagonalCondition H (ChevalleyGroups.evalGt ⊤ μ) h ∧ affineHeightIdeal p k (h.map ψ * u.map i) h ∧ ∀ (T : Type) [CommRing T] χ (y : A →+* T) ε,
@@ -159,7 +159,7 @@ def SubmoduleCondition_11 : Prop := CharZeroCondition_3 fun {p} e _ => ∀ (O : 
     constInProof φ (derivationSubmodule p e.H e.μ O * ex e.H Z * u) Γ N = g * x.map j
 def MatrixPosDefCondition : Prop := MatrixCondition_27 fun {p} e r _ => ∀ m (R R' : Type) [CommRing R] [CommRing R'] (a : HasDerivAtCondition _ m R) (a' : HasDerivAtCondition _ m R') (U V : PadEtaleLamMvPolynomialMvPowerData p e.W m) N
   (I : subringInProof_21 p e.H e.μ e.toRingHomSubtype (4 * N + 1) a U) (I' : subringInProof_21 p e.H e.μ e.toRingHomSubtype (4 * N + 1) a V) π, ∀ x ∈ PeriodPairMatrixPrimData p e.H e.μ e.toRingHomSubtype N,
-  ∀ (y : R' →+* V.S) g G' (f : U.S →+* SubmoduleSystemMatrixCondition 1 e.W) (F : V.S →+* r.O), a.SubringLamCondition p e.H e.μ ⊤ → a'.SubringLamCondition p e.H e.μ ⊤ → I.SubalgebraAbsoluteValueCondition I' π →
+  ∀ (y : R' →+* V.S) g G' (f : U.S →+* FinMvPowerSeries 1 e.W) (F : V.S →+* r.O), a.SubringLamCondition p e.H e.μ ⊤ → a'.SubringLamCondition p e.H e.μ ⊤ → I.SubalgebraAbsoluteValueCondition I' π →
     IsUnitCondition e.H.L g → AddSubgroupMonoEqZeroOfNegEqZeroOf e.H e.μ g → (∀ d, MvPowerSeriesLiftCondition e.H I'.c a' d (RingHom.id _) y (g * x.map V.j)) → repEqZero p e.H a' I'.c.φ y G' →
     CommuteIsHomogeneousCondition I'.c.φ I'.c.G G' (g * x.map V.j) → f.comp U.j = C → F.comp π = r.ι.comp f → baseVarInProof r.ρ (F.comp y) →
     (∀ i, IsAlgebraic r.ι.range (F (y (a'.t i)))) → (∀ i j, IsAlgebraic r.ι.range (F (g i j))) →
@@ -168,7 +168,7 @@ def SubmonoidEvalConditionCondition : Prop := CharZeroCondition_3 fun {p} e _ =>
   (∀ g ∈ EvalCondition_2 e.H e.μ e.toRingHomSubtype, affineHeightIdeal p k g 1 ∨ g ∈ ChevalleyGroups.T e.H ⊤ → g ∈ S) → (∀ i, e.H.wt i ≠ 0 → e.H.wt i ⬝ᵥ e.μ = 0 → ∃ h ∈ S, ∃ π,
     subalgebraValuationSubring e.H π i ∧ (∀ ν (u : e.Wˣ), mvPolynomialInProof_23 e.H π i ν → e.toRingHomSubtype u = u → affineHeightIdeal p 1 (h * e.H.finrankEqSubmodule ν u) (e.H.finrankEqSubmodule ν u * h)) ∧ ∃ (x : e.W) (v : _),
       IsUnit (x ^ (2 * (p - 1)) - 1) ∧ (∃ j, IsUnit (v j)) ∧ π *ᵥ v = v ∧ ∀ j, (p : e.W) ∣ (h *ᵥ v - x • v) j) → ↑S = EvalCondition_2 e.H e.μ e.toRingHomSubtype
-def ConstantCoeffDerivationSubmodule : Prop := CharZeroLieRingCondition fun p _ _ H μ Λ _ => ∀ (W : Type) [CommRing W] (σ : W →+* W) m (c : HasDerivAtCondition _ m (SubmoduleSystemMatrixCondition m W)), IsRegularIsAdicCompleteCondition p W → c.SubringLamCondition p H μ Λ →
+def ConstantCoeffDerivationSubmodule : Prop := CharZeroLieRingCondition fun p _ _ H μ Λ _ => ∀ (W : Type) [CommRing W] (σ : W →+* W) m (c : HasDerivAtCondition _ m (FinMvPowerSeries m W)), IsRegularIsAdicCompleteCondition p W → c.SubringLamCondition p H μ Λ →
   (∀ i, c.t i = X i ∧ constantCoeff (c.φ (X i)) = 0 ∧ ∀ w, c.d i (C w) = 0) → c.φ.comp C = C.comp σ → c.G = derivationSubmodule p H μ _ →
   (∀ i, SubmoduleCondition H μ Λ (c.A i)) ∧ ∀ b, ∃! q, constantCoeff q = 1 ∧ c.φ q = q ^ p ∧ ∀ i, c.d i q = q * c.A i b
 

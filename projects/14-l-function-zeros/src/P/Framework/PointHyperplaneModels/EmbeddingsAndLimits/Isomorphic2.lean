@@ -18,7 +18,7 @@ theorem stepIff_3 {x : ∀ i, (M i).F} {y : M'.F} :
   rw [h a]
   exact iInf_congr fun b => iInf_congr fun _ => congrArg (U.hom.app Unit)
     (SubmoduleSystem.Sub.ext fun w => SubmoduleSystem.iffSubmoduleMemIInf_2.trans (hA b w).symm)
-theorem StepIciData.isomorphicImpl {x : ∀ i, (M i).F} {y y' : M'.F} (h : StepIciData U x y) (h' : StepIciData U x y') : y = y' :=
+theorem StepIciData.unique {x : ∀ i, (M i).F} {y y' : M'.F} (h : StepIciData U x y) (h' : StepIciData U x y') : y = y' :=
   L2Filtration.ext (funext fun a => (stepIff_3.1 h a).trans (stepIff_3.1 h' a).symm)
 theorem ofForallLamIdentity {x : ∀ i, (M i).F} {R : ℝ≥0} (h : ∀ i, (x i).LowStepFtopData R) : FilterDistCondition 𝒰 x :=
   L2Filtration.FilterDistCondition.lowInt R (.of_forall fun i => (h i).lamIdentity_2)
@@ -46,11 +46,11 @@ theorem FilterDistCondition.filterLeB (hC : ∀ i, (M i).mass ≤ C) {x : ∀ i,
   have h₂ : dist (x i) 0 ≤ dist (x i) ((x i).truncate A) + dist ((x i).truncate A) 0 := dist_triangle _ _ _
   exact h₂.trans (by unfold radius at h₁; linarith)
 private theorem aIdentity_73 (hC : ∀ i, (M i).mass ≤ C) {x : ∀ i, (M i).F} (hx : FilterDistCondition 𝒰 x) {y : M'.F}
-    (h : StepIciData U x y) : y = (U.subInProof_110 hC).mvPolynomialIffHyperfilter x :=
+    (h : StepIciData U x y) : y = (U.subInProof_110 hC).ultralimitFiltration x :=
   L2Filtration.ext (funext fun a => (stepIff_3.1 h a).trans ((U.subInProof_110 hC).stepEqIio hx a).symm)
 theorem FilterDistCondition.existsIntMeasurable (U : FiniteMassSubmoduleSystem.UltrafilterSubmoduleSystemProduct 𝒰 M M') (hC : ∀ i, (M i).mass ≤ C) {x : ∀ i, (M i).F} (hx : FilterDistCondition 𝒰 x) :
     ∃ y, StepIciData U x y :=
-  ⟨(U.subInProof_110 hC).mvPolynomialIffHyperfilter x, stepIff_3.2 fun a => (U.subInProof_110 hC).stepEqIio hx a⟩
+  ⟨(U.subInProof_110 hC).ultralimitFiltration x, stepIff_3.2 fun a => (U.subInProof_110 hC).stepEqIio hx a⟩
 theorem StepIciData.tendstoGtLim (hC : ∀ i, (M i).mass ≤ C) {x x' : ∀ i, (M i).F} (hx : FilterDistCondition 𝒰 x) (hx' : FilterDistCondition 𝒰 x')
     {y y' : M'.F} (h : StepIciData U x y) (h' : StepIciData U x' y') :
     Tendsto (fun i => conePairing (x i) (x' i)) 𝒰 (𝓝 (conePairing y y')) := by
@@ -96,7 +96,7 @@ private theorem stepIdentity_4 [Infinite K] {N : FiniteMassSubmoduleSystem.{0} K
     (a : ℝ) : (E.saturatedFiltration.fiber p).step a = (E.saturatedHullFamily (E.sectionCoeffCountAt a) (E.sectionCoeffCountAt a)).map (monomialRow p _) := by
   rw [SaturatedFiltration.fiber, IsL2Filtration.stepEqApp]
   exact E.isSaturatedIdentity _ hp
-section CMFieldPropertiesImpl
+section Auxiliary
 variable {k : ℕ} {D : ∀ i, Data (M i) k} {D' : Data M' k} (hg : ∀ i, (D i).g = D'.g) (hR : ∀ i, (D i).R = D'.R)
   (hz : ∀ v a, (U.idealInclusion fun i => ((D i).z v).step a) = (D'.z v).step a)
 theorem idealInclusionIdentity_28 {J : Type} [Fintype J] (A : J → ∀ i, (M i).Sub Unit) :
@@ -127,5 +127,5 @@ theorem idealInclusionEqStep [Infinite K] {p : K × K} (hp : p ≠ 0) (a : ℝ) 
   have h : ∀ i, ((D i).saturatedFiltration.fiber p).step a = ((D i).saturatedHullFamily (D'.sectionCoeffCountAt a) (D'.sectionCoeffCountAt a)).map (monomialRow p _) :=
     fun i => by rw [stepIdentity_4 _ hp, hidx]
   rw [funext h, U.idealInclusionIdentity_4, idealInclusionIdentity_27 hg hR hz, stepIdentity_4 _ hp]
-end CMFieldPropertiesImpl
+end Auxiliary
 end ArithmeticProofFramework.BinaryForms

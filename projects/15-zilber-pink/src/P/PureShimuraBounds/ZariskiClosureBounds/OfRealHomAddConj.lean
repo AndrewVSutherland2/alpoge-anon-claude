@@ -41,7 +41,7 @@ theorem powGt_16 {S : T.W → β → Prop} (k : EqvAddSubmonoidCondition T R S) 
   let ⟨_, u⟩ := accCard n n' l h
   k _ _ _ _ fun P Q p q => by simpa only [(u _).2] using e _ _ ((u P).1 p) ((u Q).1 q)
 end
-theorem starIdentity {R : ℕ} (b : ContainsSpecialLinearImpl R) {k : ℕ} (h : k ≤ 65536 := by omega) : k ≤ R := h.trans b
+theorem starIdentity {R : ℕ} (b : IsLarge R) {k : ℕ} (h : k ≤ 65536 := by omega) : k ≤ R := h.trans b
 theorem mNePolynomial (K : Type) [Field K] : MvPolynomialTotalDegreeCondition_3 K := fun α β _ _ _ b n n' => ⟨addSubmonoidGtA (starIdentity b), fun j => addSubmonoidGtA (K := K) (α := α × β) (starIdentity b) (Sum.inl j),
   fun j => addSubmonoidGtA (K := K) (α := α × β) (starIdentity b) (Sum.inr j),
   fun _ => coeffEqSupport, fun _ _ _ _ h k => mono (comp n n' (starIdentity b) h k) (powBoundUnfold b), fun _ _ _ c h => ⟨mono (mprInProof c h) (powBoundUnfold b),
@@ -51,7 +51,7 @@ theorem algebraMapIff_2 {K L : Type} [CommRing K] [CommRing L] (φ : K →+* L) 
   h.imp fun P k => ⟨k.1, k.2.1, k.2.2.1, (Polynomial.aeval_algHom_apply φ.toIntAlgHom z P).trans (by rw [k.2.2.2, map_zero])⟩
 theorem memLiftsLiftsIffCoeffLifts {K L : Type} [Field K] [CommRing L] [Nontrivial L] (φ : K →+* L) {R : ℕ} {z : K} (h : IsAlgebraicSubringCondition R (φ z)) : IsAlgebraicSubringCondition R z :=
   h.imp fun P k => ⟨k.1, k.2.1, k.2.2.1, (map_eq_zero φ).1 ((Polynomial.aeval_algHom_apply φ.toIntAlgHom z P).symm.trans k.2.2.2)⟩
-theorem polynomialMonomial {K : Type} [CommRing K] {R : ℕ} {z : K} (b : ContainsSpecialLinearImpl R) (c : ℕ) (l : c ≤ 16) (h : c * z ^ 4 = 1) : IsAlgebraicSubringCondition R z := by
+theorem polynomialMonomial {K : Type} [CommRing K] {R : ℕ} {z : K} (b : IsLarge R) (c : ℕ) (l : c ≤ 16) (h : c * z ^ 4 = 1) : IsAlgebraicSubringCondition R z := by
   have k : ∀ i, (Polynomial.monomial 4 (c : ℤ) - 1).coeff i = (if 4 = i then (c : ℤ) else 0) - if i = 0 then 1 else 0 := fun i => by
     rw [Polynomial.coeff_sub, Polynomial.coeff_monomial, Polynomial.coeff_one]
   have := starIdentity b (k := 20)
@@ -60,7 +60,7 @@ theorem polynomialMonomial {K : Type} [CommRing K] {R : ℕ} {z : K} (b : Contai
   rw [k, abs_le]
   split_ifs <;> omega
 section
-variable {α ι : Type} [LstSubgroupCondition ℝ α] {R : ℕ} (b : ContainsSpecialLinearImpl R)
+variable {α ι : Type} [LstSubgroupCondition ℝ α] {R : ℕ} (b : IsLarge R)
 include b
 theorem starRingEndSubringCard {z : ℂ} (h : IsAlgebraicSubringCondition R z) : MvPolynomialMatrixCondition ℝ (finrankEqSubmodule^[8] R) z := fun j => by
   have k : ∀ c : ℂ, 16 * c ^ 4 = 1 → IsAlgebraicSubringCondition (finrankEqSubmodule^[8] R) (z * c + starRingEnd ℂ (z * c)) := fun c u =>
@@ -72,7 +72,7 @@ theorem starRingEndSubringCard {z : ℂ} (h : IsAlgebraicSubringCondition R z) :
     rw [add_conj]; exact congrArg ofReal (show z.re = _ by simp; ring)
   · convert k (-I / 2) (by rw [div_pow, neg_pow, I_pow_four]; norm_num) using 1
     rw [add_conj]; exact congrArg ofReal (show z.im = _ by simp; ring)
-theorem effectiveShafarevichArithmetic {P : MvPolynomial (LstSubgroupCondition.ι ℝ α) ℂ} (h : matrixInProof_9 R P) : addSubmonoidInProof ℝ (finrankEqSubmodule^[8] R) fun a : α => eval (fun i => (LstSubgroupCondition.e (K := ℝ) a i : ℂ)) P := fun j => by
+theorem ofC {P : MvPolynomial (LstSubgroupCondition.ι ℝ α) ℂ} (h : matrixInProof_9 R P) : addSubmonoidInProof ℝ (finrankEqSubmodule^[8] R) fun a : α => eval (fun i => (LstSubgroupCondition.e (K := ℝ) a i : ℂ)) P := fun j => by
   classical
   refine ⟨∑ m ∈ P.support, monomial m (LstSubgroupCondition.e (K := ℝ) (P.coeff m) j), ⟨(totalDegree_finsetSum_le fun m u => (totalDegree_monomial_le _ _).trans
     ((le_totalDegree u).trans h.1)).trans (xLePow_2 _ _), fun m => ?_⟩, fun a => ?_⟩
@@ -100,7 +100,7 @@ theorem addSubmonoidGtProd_2 {t : Finset ι} {f : ι → α → ℂ} (c : t.card
     addSubmonoidInProof ℝ (finrankEqSubmodule^[28] R) fun a => ∏ i ∈ t, f i a := by
   choose! P p e using fun i m => toC b n (h i m)
   simpa only [map_prod, ← Function.iterate_add_apply, fun a => prod_congr rfl fun i m => e i m a] using
-    effectiveShafarevichArithmetic (b.trans ((xLePow_2 12 R).trans (xLePow_2 8 _))) (submoduleMemCard (n.trans (xLePow_2 12 R)) (c.trans (xLePow_2 12 R)) p)
+    ofC (b.trans ((xLePow_2 12 R).trans (xLePow_2 8 _))) (submoduleMemCard (n.trans (xLePow_2 12 R)) (c.trans (xLePow_2 12 R)) p)
 end
 class InrInlCondition (α : Type) [LstSubgroupCondition ℂ α] [LstSubgroupCondition ℝ α] : Prop where
   a : ∀ j b, ∃ j', ∀ x : α, LstSubgroupCondition.e (K := ℝ) (LstSubgroupCondition.e (K := ℂ) x j) b = LstSubgroupCondition.e (K := ℝ) x j'
@@ -114,14 +114,14 @@ instance [LstSubgroupCondition ℂ β] [LstSubgroupCondition ℝ β] [v : InrInl
 instance : InrInlCondition (σ → α) := ⟨fun j b => (u.a j.2 b).elim fun k e => ⟨(j.1, k), fun x => e (x j.1)⟩,
   fun k => let ⟨j, b, e⟩ := u.b k.2; ⟨(k.1, j), b, fun x => e (x k.1)⟩⟩
 instance : InrInlCondition (Matrix σ τ α) := inferInstanceAs (InrInlCondition (σ → τ → α))
-variable (b : ContainsSpecialLinearImpl R) (n' : contDiffAtEqFderiv ℂ α ≤ R) (n : contDiffAtEqFderiv ℝ α ≤ R)
+variable (b : IsLarge R) (n' : contDiffAtEqFderiv ℂ α ≤ R) (n : contDiffAtEqFderiv ℝ α ≤ R)
 include b n n'
 theorem addSubmonoidGt_3 {P : MvPolynomial (LstSubgroupCondition.ι ℂ α) ℂ} (h : matrixInProof_9 R P) : addSubmonoidInProof ℝ (finrankEqSubmodule^[48] R) fun a : α => ev a P := by
   choose Q q e using fun j => toC b n (f := fun a : α => LstSubgroupCondition.e (K := ℂ) a j) fun c => (u.a j c).elim fun k e =>
     ⟨X k, matrixMvPolynomial_2 (starIdentity b) k, fun a => (e a).trans (eval_X _).symm⟩
   have l := xLePow_2 12 R
   exact (congrArg _ (_root_.funext fun a => (congrArg (eval · P) (_root_.funext (e · a))).trans (eval₂Hom_bind₁ _ _ _ _).symm)).mpr
-    (effectiveShafarevichArithmetic (b.trans (l.trans (xLePow_2 28 _))) (matrixBind (n.trans l) (n'.trans l) ((starIdentity b).trans l) q (matrixInProof_46 h l)))
+    (ofC (b.trans (l.trans (xLePow_2 28 _))) (matrixBind (n.trans l) (n'.trans l) ((starIdentity b).trans l) q (matrixInProof_46 h l)))
 theorem fderivEqZero [LstSubgroupCondition ℂ β] [LstSubgroupCondition ℝ β] [v : InrInlCondition β] {f : α → β} (h : addSubmonoidInProof ℂ R f) : addSubmonoidInProof ℝ (finrankEqSubmodule^[48] R) f := fun k =>
   let ⟨j, c, e⟩ := v.b k; let ⟨_, p, q⟩ := h j
   (addSubmonoidGt_3 b n' n p c).imp fun _ r => ⟨r.1, fun a => ((e _).symm.trans (congrArg (LstSubgroupCondition.e (K := ℝ) · c) (q a))).trans (r.2 a)⟩
@@ -131,7 +131,7 @@ theorem elimCard_11 {S : α → Prop} (h : ElimCardValuationSubringCondition R S
       (rel (T := intermediateFieldInProof_9) (co (addSubmonoidGt_3 b n' n q) c) (co (addSubmonoidGt_3 b n' n p) c) _ _ _ _ e (congrArg (LstSubgroupCondition.e · c) r).ge))
   exact ⟨k e, k (singleSubalgebra e)⟩
 end
-theorem powGtS {α : Type} [LstSubgroupCondition ℂ α] {R : ℕ} (b : ContainsSpecialLinearImpl R) (n' : contDiffAtEqFderiv ℂ α ≤ R) {S : α → Prop} (h : ElimCardValuationSubringCondition R S) : IntermediateFieldValuationSubring (finrankEqSubmodule^[12] R) fun _ => S := fun O a O' a' e => h () a () a' fun P Q p q => by
+theorem powGtS {α : Type} [LstSubgroupCondition ℂ α] {R : ℕ} (b : IsLarge R) (n' : contDiffAtEqFderiv ℂ α ≤ R) {S : α → Prop} (h : ElimCardValuationSubringCondition R S) : IntermediateFieldValuationSubring (finrankEqSubmodule^[12] R) fun _ => S := fun O a O' a' e => h () a () a' fun P Q p q => by
   have l := xLePow_2 8 R
   have k : matrixInProof_9 (finrankEqSubmodule^[4] (finrankEqSubmodule^[8] R)) (∑ i, cond i P (C ((-1 : ℤ) : ℂ) * Q)) := matrixMonomial ((starIdentity b (k := 2)).trans l)
     fun | true, _ => matrixInProof_46 p l | false, _ => matrixInProof_99 n' (matrixMvPolynomial_4 (subringInProof_14 (by simpa using starIdentity b (k := 1)) (starIdentity b))) q (starIdentity b)

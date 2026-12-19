@@ -191,18 +191,18 @@ theorem polynomialMvPolynomial_13 : PrimeCharPCondition_26 := by
     rw [grpOver, aeval_X, ← FinsuppWeightTheory.aevalIdentityEqZero (p := p) (FinsuppWeightTheory.numberFieldEqOne h0 l)]
     rfl
   obtain ⟨h, hh, hsupp⟩ := FinsuppWeightTheory.supportIdentity_3 hEqInProof_34 (R := H) fun b hb => by
-    obtain ⟨a, ha, charZeroSubEqZero, rfl⟩ := hHs b hb
+    obtain ⟨a, ha, argumentInProof_395, rfl⟩ := hHs b hb
     refine FinsuppWeightTheory.neZeroLeLog (fun l l' hl => congrArg (fun w : elimInr (depInProof r (m + 1)) => w.1.1) hl)
       (fun w hw => ?_) fun l => ?_
     · have hw0 : w.1.2 ≠ 0 := fun h => hw ⟨w.1.1, Subtype.ext (Prod.ext rfl h.symm)⟩
       rw [tsub_apply, hlowImpl a ha w hw0, zero_tsub]
-    · rw [tsub_apply, ← charZeroSubEqZero]
+    · rw [tsub_apply, ← argumentInProof_395]
       simp only [depInProof, Nat.add_sub_cancel, depInProof_86, mapRange_apply]
       exact Nat.dvd_sub_mod _
   have hdegImpl : ∀ b ∈ H.support, asIdealEqP p 1 b = γ - asIdealEqP p 1 β := fun b hb => by
-    obtain ⟨a, ha, charZeroSubEqZero, rfl⟩ := hHs b hb
+    obtain ⟨a, ha, argumentInProof_395, rfl⟩ := hHs b hb
     have e : asIdealEqP p 1 a = asIdealEqP p 1 (a - β) + asIdealEqP p 1 β := by
-      conv_lhs => rw [← tsub_add_cancel_of_le (hValuationIdentity_6 charZeroSubEqZero)]
+      conv_lhs => rw [← tsub_add_cancel_of_le (hValuationIdentity_6 argumentInProof_395)]
       exact map_add _ _ _
     have := depIffSupport_2.1 hγ a ha
     linarith

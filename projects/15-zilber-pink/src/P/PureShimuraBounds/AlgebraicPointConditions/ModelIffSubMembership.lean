@@ -1,5 +1,5 @@
 import P.PureShimuraBounds.AlgebraicPointConditions.HImageDisjoint
-import P.MixedShimuraVarieties.DatumProducts.ProveClosedDistanceConstraints
+import P.MixedShimuraVarieties.DatumProducts.InvariantClosedIffProductFormClosed
 
 set_option autoImplicit false
 namespace PureShimuraBounds.U
@@ -18,7 +18,7 @@ theorem finrankEqSubmodule : submoduleBinaryPolynomial := fun D j => by
     exacts [Nat.cast_nonneg _, (s.2 a b d).trans r']
   · obtain ⟨P, p, q, t, u⟩ := a ((e.symm k.1).2, ())
     exact ⟨P, p, q.trans r, fun i => (t i).trans r', by rw [h.2.2]; exact u⟩
-theorem modelIffSubMembership (ch : N.EqvSymCondition) (cn : AutomorphicForms.BasisAevalIdentityCondition) (lv : F.CanonicalHeightsImpl) (base : SubringBaseCondition) (evalGt : CharZeroFamCondition_2) (dq : SiegelModularVarieties.GaloisOrbitLemmas.SubfieldCountableCondition_3) : ModelAlgebraicNumbersCondition :=
-  fun _ _ _ _ C h => MapBindKerTheory.modelIffSubMembership ch cn lv dvd_rfl base evalGt dq three_pos C h
+theorem modelIffSubMembership (ch : N.EqvSymCondition) (cn : AutomorphicForms.BasisAevalIdentityCondition) (lv : F.MemCongruenceSubgroupIff) (base : SubringBaseCondition) (argumentInProof_465 : CharZeroFamCondition_2) (dq : SiegelModularVarieties.GaloisOrbitLemmas.SubfieldCountableCondition_3) : ModelAlgebraicNumbersCondition :=
+  fun _ _ _ _ C h => MapBindKerTheory.modelIffSubMembership ch cn lv dvd_rfl base argumentInProof_465 dq three_pos C h
 
 end PureShimuraBounds.U

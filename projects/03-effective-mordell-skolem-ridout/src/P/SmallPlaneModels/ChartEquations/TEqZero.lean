@@ -76,13 +76,13 @@ theorem TranscendentalTranscendentalMonic.tEqZero_4 {x y : K} {G : k[X][Y]} {n :
       simp
     · rw [map_sub, map_mul, aevalAeval_C, aeval_C, hl]
       exact sub_eq_zero.2 hef
-  have hAlgebraMapNeZero : l = 0 := by
+  have argumentInProof_405 : l = 0 := by
     have := congrArg (fun p => (p.coeff (n - 1)).coeff 0) hz
     simp only [coeff_sub, coeff_C_mul, coeff_derivative, hu, coeffEqZero_68 t le_rfl,
       Nat.sub_add_cancel hpos] at this
     have hc : G.coeff n = 1 := hn ▸ h.monic.coeff_natDegree
     simpa [hc, Nat.cast_pred hpos, hpos.ne'] using this
-  have hu0 : u = 0 := by simpa [hAlgebraMapNeZero] using hz
+  have hu0 : u = 0 := by simpa [argumentInProof_405] using hz
   funext a
   rw [← coeffIdentity_285 t a, ← hu, hu0]
   simp

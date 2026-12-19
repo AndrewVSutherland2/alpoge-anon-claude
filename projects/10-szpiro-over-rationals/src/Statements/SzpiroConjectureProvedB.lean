@@ -68,11 +68,11 @@ theorem SzpiroConjectureProofB.szpiroConjectureEqRoot_7 : @SzpiroConjecture.Coro
     | (rw [SzpiroConjectureProofB.szpiroConjectureEqRoot]; rfl)
 
 theorem SzpiroConjectureProofB.statement_eq_proof_type : SzpiroConjecture.OverRationals =
-    (type_of% fun n W hΔ hW B hB => (@Arithmetic.SubTranscendentalCondition.IntermediateFieldAdjoinCondition_5.szpiroConjectureSharpOverRationals n W hΔ hW B hB).1) := by
+    (type_of% fun n W hΔ hW B hB => (@Arithmetic.EllipticCurveBounds.IntermediateFieldAdjoinCondition_5.szpiroConjectureSharpOverRationals n W hΔ hW B hB).1) := by
   unfold SzpiroConjecture.OverRationals
   first
     | (rw [SzpiroConjectureProofB.szpiroConjectureEqRoot_7, SzpiroConjectureProofB.szpiroConjectureEqRoot_6, SzpiroConjectureProofB.szpiroConjectureEqRoot_4, SzpiroConjectureProofB.szpiroConjectureEqRoot_3]; done)
     | (rw [SzpiroConjectureProofB.szpiroConjectureEqRoot_7, SzpiroConjectureProofB.szpiroConjectureEqRoot_6, SzpiroConjectureProofB.szpiroConjectureEqRoot_4, SzpiroConjectureProofB.szpiroConjectureEqRoot_3]; rfl)
 
 theorem SzpiroConjectureProofB.theoremProved : SzpiroConjecture.OverRationals :=
-  SzpiroConjectureProofB.statement_eq_proof_type.mpr fun n W hΔ hW B hB => (@Arithmetic.SubTranscendentalCondition.IntermediateFieldAdjoinCondition_5.szpiroConjectureSharpOverRationals n W hΔ hW B hB).1
+  SzpiroConjectureProofB.statement_eq_proof_type.mpr fun n W hΔ hW B hB => (@Arithmetic.EllipticCurveBounds.IntermediateFieldAdjoinCondition_5.szpiroConjectureSharpOverRationals n W hΔ hW B hB).1

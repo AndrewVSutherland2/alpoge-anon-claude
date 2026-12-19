@@ -1,6 +1,6 @@
 import P.EffectiveHeightBounds.SkolemAndPositivity.CEqCoeff
-import P.EffectiveHeightBounds.SkolemAndPositivity.ComputableCondition
-import P.EffectiveHeightBounds.SkolemAndPositivity.FactorialSkolemPeriod
+import P.EffectiveHeightBounds.SkolemAndPositivity.CountSixDominantFormWith
+import P.EffectiveHeightBounds.SkolemAndPositivity.ClassFormIntegralBound
 import P.EffectiveHeightBounds.SkolemAndPositivity.AlgebraMapLam
 import P.EffectiveHeightBounds.SkolemAndPositivity.HformFactorialPos
 import P.EffectiveHeightBounds.SkolemAndPositivity.HformIntCastIm
@@ -101,29 +101,29 @@ theorem finrankNeCoeff {k H : ℕ} {a : Fin k → ℤ} {u : ℕ → ℤ}
     {Q : Fin s → ℂ[X]} (hform : IsClassForm u (skolemPeriod k) r β Q) :
     ∃ (K : Type) (_ : Field K) (_ : NumberField K) (σ : K →+* ℂ) (D : K),
       Module.finrank ℚ K ≤ k.factorial ∧ D ≠ 0 ∧
-      IsIntegralCondition ((factorialSkolemPeriod k H : ℝ) + 1) D ∧
-      ∀ i, ∃ t : K, σ t = β i ∧ IsIntegralCondition ((factorialSkolemPeriod k H : ℝ) + 1) t ∧
-        ∀ n, ∃ y : K, IsIntegralCondition ((factorialSkolemPeriod k H : ℝ) + 1) y ∧
+      IsIntegralCondition ((classFormIntegralBound k H : ℝ) + 1) D ∧
+      ∀ i, ∃ t : K, σ t = β i ∧ IsIntegralCondition ((classFormIntegralBound k H : ℝ) + 1) t ∧
+        ∀ n, ∃ y : K, IsIntegralCondition ((classFormIntegralBound k H : ℝ) + 1) y ∧
           (Q i).coeff n = σ y / σ D := by
   obtain ⟨K, fractionRingMvPolynomial_13, iN, σ, -, hdegImpl, -, hAevalIdentity_7⟩ :=
-    skolemPeriodFactorialPos_2 k H a u hrec
+    exists_integral_classForm k H a u hrec
   obtain ⟨s', β', Q', D, hD0, hDb, hLogEqBy_3, hQb, hCoeffIdentity_5⟩ := hAevalIdentity_7 r hr
-  have hle : ((factorialSkolemPeriod k H : ℕ) : ℝ) ≤ (factorialSkolemPeriod k H : ℝ) + 1 := by
+  have hle : ((classFormIntegralBound k H : ℕ) : ℝ) ≤ (classFormIntegralBound k H : ℝ) + 1 := by
     linarith
-  refine ⟨K, fractionRingMvPolynomial_13, iN, σ, D, hdegImpl, hD0, arithmeticRoth_59 hle hDb, fun i => ?_⟩
+  refine ⟨K, fractionRingMvPolynomial_13, iN, σ, D, hdegImpl, hD0, isIntegralCondition_mono hle hDb, fun i => ?_⟩
   obtain ⟨i', hβ', hQ'⟩ := existsUnivImage natDegreeLeRfl hform hCoeffIdentity_5 i
   have hComputable_13 : σ (β' i') = β i := hβ'
   have hAevalDistinct_6 : C (σ D)⁻¹ * (Q' i').map σ = Q i := hQ'
-  refine ⟨β' i', hComputable_13, arithmeticRoth_59 hle (hLogEqBy_3 i'), fun n =>
-    ⟨(Q' i').coeff n, arithmeticRoth_59 hle (hQb i' n), ?_⟩⟩
+  refine ⟨β' i', hComputable_13, isIntegralCondition_mono hle (hLogEqBy_3 i'), fun n =>
+    ⟨(Q' i').coeff n, isIntegralCondition_mono hle (hQb i' n), ?_⟩⟩
   rw [← hAevalDistinct_6, coeff_C_mul, coeff_map, inv_mul_eq_div]
 
 theorem factorialGt_16 :
-    IsRecurrenceSkolemPeriodCondition_8 (fun k H => (factorialSkolemPeriod k H + 1) ^ (k.factorial + 1))
-      (fun k H => 2 * (factorialSkolemPeriod k H + 1) ^ (k.factorial + 1))
-      (fun k H => 2 * (factorialSkolemPeriod k H + 1) ^ (k.factorial + 1))
-      (fun k H => (5 * (factorialSkolemPeriod k H + 1)) ^ (2 * (k.factorial + 1)))
-      (fun k H => (3 * (factorialSkolemPeriod k H + 1)) ^ (k.factorial + 1)) := by
+    CountSixDominantFormWith (fun k H => (classFormIntegralBound k H + 1) ^ (k.factorial + 1))
+      (fun k H => 2 * (classFormIntegralBound k H + 1) ^ (k.factorial + 1))
+      (fun k H => 2 * (classFormIntegralBound k H + 1) ^ (k.factorial + 1))
+      (fun k H => (5 * (classFormIntegralBound k H + 1)) ^ (2 * (k.factorial + 1)))
+      (fun k H => (3 * (classFormIntegralBound k H + 1)) ^ (k.factorial + 1)) := by
   intro k H a' u hrec r hr s β Q hform hD hcrit hst hLdNonneg
   have hcan := hformHconj natDegreeLeRfl hformFactorialPos
   obtain ⟨-, hq, hclImpl⟩ := hcan k H a' u hrec r hr s β Q hform
@@ -134,10 +134,10 @@ theorem factorialGt_16 :
   obtain ⟨j', -, hEqInProof_72, hRealEqTrue, hb1, hA, hl1Impl, hlr, hsh⟩ :=
     cEqCoeff hform.1 hq hclImpl hi₀ starRingEndInProof_7 hj hMulLeAdd starRingEndInProof_8 he hD hcrit hst hLdNonneg
   obtain ⟨K, fractionRingMvPolynomial_13, iN, σ, D, hdegImpl, hD0, hDb, hdata⟩ := finrankNeCoeff hrec hr hform
-  set M : ℝ := (factorialSkolemPeriod k H : ℝ) + 1 with hMdefImpl
+  set M : ℝ := (classFormIntegralBound k H : ℝ) + 1 with hMdefImpl
   have hM : 1 ≤ M := by
     rw [hMdefImpl]
-    linarith [(Nat.cast_nonneg (factorialSkolemPeriod k H) : (0 : ℝ) ≤ _)]
+    linarith [(Nat.cast_nonneg (classFormIntegralBound k H) : (0 : ℝ) ≤ _)]
   have hM0Impl : 0 < M := by linarith
   obtain ⟨p, hp, hpb, hcp⟩ := hdata i₀
   obtain ⟨t, ht, htbImpl, hct⟩ := hdata j
@@ -312,25 +312,25 @@ theorem computableCondition_58 : ComputableCondition_109 := by
     fun hf hg => Primrec.nat_mul.to_comp.comp hf hg
   have pow : ∀ {f g : ℕ × ℕ → ℕ}, Computable f → Computable g → Computable fun p => f p ^ g p :=
     fun hf hg => primrecGtPow.to_comp.comp hf hg
-  have hM : Computable fun p : ℕ × ℕ => factorialSkolemPeriod p.1 p.2 + 1 :=
+  have hM : Computable fun p : ℕ × ℕ => classFormIntegralBound p.1 p.2 + 1 :=
     add computableInProof_29 (.const 1)
   have hF : Computable fun p : ℕ × ℕ => p.1.factorial + 1 :=
     add (primrecFactorial_4.to_comp.comp Computable.fst) (.const 1)
   have ha : Computable fun p : ℕ × ℕ =>
-      (factorialSkolemPeriod p.1 p.2 + 1) ^ (p.1.factorial + 1) := pow hM hF
+      (classFormIntegralBound p.1 p.2 + 1) ^ (p.1.factorial + 1) := pow hM hF
   have hb : Computable fun p : ℕ × ℕ =>
-      2 * (factorialSkolemPeriod p.1 p.2 + 1) ^ (p.1.factorial + 1) := mul (.const 2) ha
+      2 * (classFormIntegralBound p.1 p.2 + 1) ^ (p.1.factorial + 1) := mul (.const 2) ha
   have hg : Computable fun p : ℕ × ℕ =>
-      (5 * (factorialSkolemPeriod p.1 p.2 + 1)) ^ (2 * (p.1.factorial + 1)) :=
+      (5 * (classFormIntegralBound p.1 p.2 + 1)) ^ (2 * (p.1.factorial + 1)) :=
     pow (mul (.const 5) hM) (mul (.const 2) hF)
   have hκ : Computable fun p : ℕ × ℕ =>
-      (3 * (factorialSkolemPeriod p.1 p.2 + 1)) ^ (p.1.factorial + 1) :=
+      (3 * (classFormIntegralBound p.1 p.2 + 1)) ^ (p.1.factorial + 1) :=
     pow (mul (.const 3) hM) hF
-  exact ⟨fun k H => (factorialSkolemPeriod k H + 1) ^ (k.factorial + 1),
-    fun k H => 2 * (factorialSkolemPeriod k H + 1) ^ (k.factorial + 1),
-    fun k H => 2 * (factorialSkolemPeriod k H + 1) ^ (k.factorial + 1),
-    fun k H => (5 * (factorialSkolemPeriod k H + 1)) ^ (2 * (k.factorial + 1)),
-    fun k H => (3 * (factorialSkolemPeriod k H + 1)) ^ (k.factorial + 1), ha, hb, hb, hg, hκ,
+  exact ⟨fun k H => (classFormIntegralBound k H + 1) ^ (k.factorial + 1),
+    fun k H => 2 * (classFormIntegralBound k H + 1) ^ (k.factorial + 1),
+    fun k H => 2 * (classFormIntegralBound k H + 1) ^ (k.factorial + 1),
+    fun k H => (5 * (classFormIntegralBound k H + 1)) ^ (2 * (k.factorial + 1)),
+    fun k H => (3 * (classFormIntegralBound k H + 1)) ^ (k.factorial + 1), ha, hb, hb, hg, hκ,
     factorialGt_16⟩
 
 end Arithmetic.Roth.Positivity

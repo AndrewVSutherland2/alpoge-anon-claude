@@ -8,7 +8,7 @@ namespace Corollaries
 open AbcStatement IsDedekindDomain NumberField Real Module
 
 private theorem addBound_675 {κ c h L A l M : ℝ} (hκ₁ : 1 ≤ κ) (hκ : κ < 6 / 5) (hc : 0 ≤ c)
-    (hL : 1 ≤ L) (hM : 0 ≤ M) (hA0Impl : 0 ≤ A) (hA : A < 8) (hAlgebraMapNeZero : 0 ≤ l) (hl : l ≤ A)
+    (hL : 1 ≤ L) (hM : 0 ≤ M) (hA0Impl : 0 ≤ A) (hA : A < 8) (argumentInProof_405 : 0 ≤ l) (hl : l ≤ A)
     (hm : κ * (5 / 6 + 2 / M + 2 * ((1 - 5 * κ / 6) / 10 ^ 4)) ≤ 1 - 3 * (1 - 5 * κ / 6) / 5)
     (hb : h ≤ (κ * (l + L + (1 - 5 * κ / 6) / 10 ^ 4 + 2 * A) + c + A) /
       (1 - κ * (5 / 6 + 1 / M + (1 - 5 * κ / 6) / 10 ^ 4))) :
@@ -53,7 +53,7 @@ theorem addLeLog_7 {κ c h : ℝ} {p : ℕ} (hκ₁ : 1 ≤ κ) (hκ : κ < 6 / 
     (powLeMul_12 hκ₁ hκ) hb
 
 private theorem addBound_693 {κ c h₁ h₂ P Q₁ Q₂ L A l M : ℝ} (hκ₁ : 1 ≤ κ) (hκ : κ < 6 / 5)
-    (hc : 0 ≤ c) (hL : 1 ≤ L) (hA0Impl : 0 ≤ A) (hA : A < 8) (hAlgebraMapNeZero : 0 ≤ l) (hl : l ≤ A)
+    (hc : 0 ≤ c) (hL : 1 ≤ L) (hA0Impl : 0 ≤ A) (hA : A < 8) (argumentInProof_405 : 0 ≤ l) (hl : l ≤ A)
     (hh₁ : 0 ≤ h₁) (hh₂ : 0 ≤ h₂)
     (hm : κ * (5 / 6 + 2 / M + 2 * ((1 - 5 * κ / 6) / 10 ^ 4)) ≤ 1 - 3 * (1 - 5 * κ / 6) / 5)
     (hP : P ≤ (1 - 5 * κ / 6) / 10 ^ 4 * (h₁ + h₂ + 1))

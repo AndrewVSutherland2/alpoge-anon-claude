@@ -46,46 +46,46 @@ private theorem logNonneg_2 (F : Type) [Field F] [NumberField F] :
     exact_mod_cast this
   exact Real.log_nonneg h1
 
-private theorem bStrictBound_2 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b < G b :=
+private theorem bStrictBound_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b < G b :=
   calc b < b + 2 := by omega
     _ ≤ (b + 2) ^ (b + 2) := le_self_pow (by omega) (by omega)
     _ ≤ G b := hG.2 b
 
-private theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : ValuationCondition G) {i j b : ℕ} (hij : i ≤ j) :
+private theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j b : ℕ} (hij : i ≤ j) :
     G^[i] b ≤ G^[j] b :=
   Monotone.monotone_iterate_of_le_map hG.1 (bStrictBound_2 hG b).le hij
 
-private theorem bLePow {G : ℕ → ℕ} (hG : ValuationCondition G) {x i j b : ℕ} (hx : x ≤ G^[i] b)
+private theorem bLePow {G : ℕ → ℕ} (hG : IsGrowthFunction G) {x i j b : ℕ} (hx : x ≤ G^[i] b)
     (hij : i ≤ j) : x ≤ G^[j] b :=
   hx.trans (powBoundInProof_6 hG hij)
 
-private theorem addLeMax {G : ℕ → ℕ} (hG : ValuationCondition G) {x y i b : ℕ} (hx : x ≤ G^[i] b)
+private theorem addLeMax {G : ℕ → ℕ} (hG : IsGrowthFunction G) {x y i b : ℕ} (hx : x ≤ G^[i] b)
     (hy : y ≤ G^[i] b) : x + y ≤ G^[i + 1] b := by
   rw [Function.iterate_succ_apply']
   have h2 : (G^[i] b + 2) ^ 2 ≤ G (G^[i] b) :=
     (Nat.pow_le_pow_right (by omega) (by omega)).trans (hG.2 _)
   nlinarith
 
-private theorem mulLeMax_2 {G : ℕ → ℕ} (hG : ValuationCondition G) {x y i b : ℕ} (hx : x ≤ G^[i] b)
+private theorem mulLeMax_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {x y i b : ℕ} (hx : x ≤ G^[i] b)
     (hy : y ≤ G^[i] b) : x * y ≤ G^[i + 1] b := by
   rw [Function.iterate_succ_apply']
   have h2 : (G^[i] b + 2) ^ 2 ≤ G (G^[i] b) :=
     (Nat.pow_le_pow_right (by omega) (by omega)).trans (hG.2 _)
   nlinarith [Nat.mul_le_mul hx hy]
 
-private theorem powBoundInProof_131 {G : ℕ → ℕ} (hG : ValuationCondition G) {x i b : ℕ} (hx : x ≤ G^[i] b) :
+private theorem powBoundInProof_131 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {x i b : ℕ} (hx : x ≤ G^[i] b) :
     G x ≤ G^[i + 1] b := by
   rw [Function.iterate_succ_apply']
   exact hG.1 hx
 
-private theorem hspanFinrankBound_2 {G : ℕ → ℕ} (hG : ValuationCondition G) {g : ℕ} (hg : 2 ≤ g) :
+private theorem hspanFinrankBound_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {g : ℕ} (hg : 2 ≤ g) :
     hspanFinrank g ≤ G g := by
   have h4 : (g + 2) ^ 4 ≤ (g + 2) ^ (g + 2) := Nat.pow_le_pow_right (by omega) (by omega)
   have h : 12 * g ^ 3 ≤ (g + 2) ^ 4 := by
     nlinarith [Nat.mul_le_mul hg hg, sq_nonneg (g * g)]
   exact (h.trans h4).trans (hG.2 g)
 
-private theorem addLePow_68 {G : ℕ → ℕ} (hG : ValuationCondition G) {n b : ℕ} (hn : n ≤ G b) :
+private theorem addLePow_68 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {n b : ℕ} (hn : n ≤ G b) :
     G (n + G (G n)) + G (n + 2 * G n + G (G (n + 2 * G n))) ≤ G^[99] b := by
   have h1 : n ≤ G^[1] b := hn
   have h2 : G n ≤ G^[2] b := powBoundInProof_131 hG h1
@@ -101,7 +101,7 @@ private theorem addLePow_68 {G : ℕ → ℕ} (hG : ValuationCondition G) {n b :
   have h5' : G (n + G (G n)) ≤ G^[5] b := powBoundInProof_131 hG h4Impl
   exact bLePow hG (addLeMax hG (bLePow hG h5' (by norm_num)) h8Impl) (by norm_num)
 
-private theorem logBound_5 {G : ℕ → ℕ} (hG : ValuationCondition G) {n b d : ℕ} (hn : n ≤ G b) (hd : d ≤ b)
+private theorem logBound_5 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {n b d : ℕ} (hn : n ≤ G b) (hd : d ≤ b)
     (hb : 2 ≤ b) :
     2 + G (G n + d) + 2 * (G n * G (G (n + 2 * G n) + d)) + 2 * G (n + 2 * G n) ≤
       G^[99] b := by

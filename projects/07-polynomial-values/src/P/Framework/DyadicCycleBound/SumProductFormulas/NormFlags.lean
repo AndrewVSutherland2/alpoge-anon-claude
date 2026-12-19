@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.DyadicCycleBound.SumProductFormulas.CutOutInWeight
+public import P.Framework.DyadicCycleBound.SumProductFormulas.SplitRankLeTwoPow
 import P.Framework.DyadicCycleBound.SumProductFormulas.Submodule3
 import P.Framework.DyadicCycleBound.SumProductFormulas.InlEqSum
 
@@ -413,16 +413,16 @@ private lemma elimIffLab {Q U B : Type} [Fintype Q] [Fintype U] [Fintype B] {n �
     (∀ j, ∑ q, logLeFinrank (Sum.elim lab fun r => r.2.elim (fun c => some (n, c)) fun _ => none) (ω q) j ≤ σ) ↔
       (∀ j, ∑ q, logLeFinrank lab (fun r => ω q (.inl r)) j ≤ σ) ∧
         ∀ c, #{v : Q × U | ω v.1 (.inr (v.2, .inl c)) = 1} ≤ σ := by
-  have toLexIdentity q c : logLeFinrank lab (fun r => ω q (.inl r)) (n, c) = 0 :=
+  have argumentInProof_514 q c : logLeFinrank lab (fun r => ω q (.inl r)) (n, c) = 0 :=
     card_eq_zero.2 (filter_eq_empty_iff.2 fun r _ h => (hl r _ h.1).false)
   have new c : #{v : Q × U | ω v.1 (.inr (v.2, .inl c)) = 1} = ∑ q, #{u | ω q (.inr (u, .inl c)) = 1} := by
     simp only [card_filter, Fintype.sum_prod_type]
   simp only [elimEqLab, new]
   refine ⟨fun h => ⟨fun j => (sum_le_sum fun q _ => Nat.le_add_right ..).trans (h j), fun c => ?_⟩, fun h j => ?_⟩
-  · simpa [toLexIdentity] using h (n, c)
+  · simpa [argumentInProof_514] using h (n, c)
   · obtain ⟨a, c⟩ := j
     by_cases e : a = n
-    · simpa [e, toLexIdentity] using h.2 c
+    · simpa [e, argumentInProof_514] using h.2 c
     · simpa [e] using h.1 (a, c)
 theorem polynomialIdentity_2 (H : DepSubmoduleSubgroupEquivDepData p k f lab V) {A U B : Type} [Fintype A] [Fintype U] [Fintype B] {m u : ℕ} {t : AddMonoidAlgebraData}
     (hF : p.frameInProof.Flat p.i₀ (p.i₀ + k + 1) p.h) (M : (R → F) → X → A → submoduleInProof_3) (I : (R → F) → X → A → U → Prop)

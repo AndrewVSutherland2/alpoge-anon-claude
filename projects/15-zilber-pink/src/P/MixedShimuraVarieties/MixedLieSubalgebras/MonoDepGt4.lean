@@ -13,28 +13,28 @@ theorem monoDepGt_2 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (k
     PrimesPminLogPminData.mono (PrimesPminLogPminData.depGt (PrimesPminLogPminData.depGt (PrimesPminLogPminData.depGt (b.extInProof_13 g) (b.conjInProof_13 g)) (ju g)) (jt g))
     fun M M0 ⟨⟨⟨⟨c, 𝒯, hg⟩, ha⟩, ju⟩, jt⟩ r 𝔲 D g₁ r₁ V ε hV hε => by
   classical
-  have submoduleInProof_8 := b.extInProof_2 g r M c 𝒯 hg
+  have argumentInProof_510 := b.extInProof_2 g r M c 𝒯 hg
   have hs := (ha r 𝔲 D).1
   obtain ⟨c₁, _, hg₁⟩ := (b.extInProof_13 g₁).choose_spec.2 _ (b.extInProof_13 g₁).choose_spec.1 dvd_rfl
   have c0 := lt_min hg.red.1 hg₁.red.1
-  obtain ⟨Γ, hΓ⟩ := submoduleInProof_8.fin
+  obtain ⟨Γ, hΓ⟩ := argumentInProof_510.fin
   obtain ⟨⟨𝒮, s0, s1⟩, s2⟩ := b.conjInProof_11 g r M c 𝒯 hg 𝔲 D
   have := s0.fintype
   obtain ⟨N₀, auImpl⟩ := addIffSubmoduleSubmodule_2 G l D.symm g₁ r₁
   obtain ⟨B, hB⟩ : ∃ B, ∀ U (T : Pt (g₁ + g + (r₁ + r))), bMemV U T < B ∧ rNeDistBound U T < B := ⟨_ + _ + 1, fun U T =>
     ⟨Nat.lt_succ_of_le ((Submodule.finrank_le _).trans le_self_add), Nat.lt_succ_of_le ((Submodule.finrank_le _).trans le_add_self)⟩⟩
   have hEvalDistinctEqPull : ∀ γ : Γ.filter baseVarInProof, baseVarInProof γ.1 := fun γ => (Finset.mem_filter.1 γ.2).2
-  choose Z hZImpl using fun (γ : Γ.filter baseVarInProof) (Z : 𝒮) => subgroupMembership_5 G l submoduleInProof_8 Z.1 (hEvalDistinctEqPull γ)
+  choose Z hZImpl using fun (γ : Γ.filter baseVarInProof) (Z : 𝒮) => subgroupMembership_5 G l argumentInProof_510 Z.1 (hEvalDistinctEqPull γ)
   choose C hC using fun x : (Γ.filter baseVarInProof × 𝒮) × Fin B × Fin B => ballMembership_8 G l k b M0 hg (ha r 𝔲 D)
     (closedIdentity G b hg D (hEvalDistinctEqPull x.1.1) hV).1 (Z x.1.1 x.1.2) g₁ r₁ c0 hε x.2.1 x.2.2
   refine ⟨(∑ x, C x) * (1 + N₀ : ℕ) ^ ε, fun s hs' n N S submoduleMatrix h1 h2 h3 => ?_⟩
   obtain ⟨γ₁, r1, r2⟩ := (l.extInProof_8 g₁ r₁).2.2.2.2.2.2 _ (fun τ h => (hg₁.red.2 τ h).imp fun _ => hcMulLeMulOfNonnegRight c0 (min_le_right _ _)) s hs'
   rw [mul_assoc, ← Real.mul_rpow (Nat.cast_nonneg _) (Nat.cast_nonneg _), ← Nat.cast_mul] at h3
-  obtain ⟨x, S', t1, t2, t3Impl⟩ := logPos_2 C (fun x p => ∃ q ∈ detEqUniv g r, IdealIndRenameBindData (D.θ p) (D.θ q) ∧ arithmeticActionImpl x.1.1.1.1 q ∈ (Z x.1.1 x.1.2).idealMvPowerSeries ∧
+  obtain ⟨x, S', t1, t2, t3Impl⟩ := logPos_2 C (fun x p => ∃ q ∈ upperLeftSiegelDomain g r, IdealIndRenameBindData (D.θ p) (D.θ q) ∧ arithmeticActionImpl x.1.1.1.1 q ∈ (Z x.1.1 x.1.2).idealMvPowerSeries ∧
       MorGtSubmoduleCondition (min c c₁) (arithmeticActionImpl x.1.1.1.1 q) ∧ arithmeticActionImpl x.1.1.1.1 q ∈ arithmeticActionImpl x.1.1.1.1 '' V ∩ (Z x.1.1 x.1.2).Z ∧
-      D.zilberPinkConjectureEqToL (D.aevalIdentity_2 (arithmeticActionImpl x.1.1.1.1 q)) = n ∧ ∃ 𝔥, IntegralIdentityLogCondition 𝔥 (boundedDegreeMembership (arithmeticActionImpl γ₁.1 s) (arithmeticActionImpl x.1.1.1.1 q)) ∧ TotalDegreeCondition 𝔥 ((1 + N₀) * N) ∧
+      D.algDim (D.aevalIdentity_2 (arithmeticActionImpl x.1.1.1.1 q)) = n ∧ ∃ 𝔥, IntegralIdentityLogCondition 𝔥 (boundedDegreeMembership (arithmeticActionImpl γ₁.1 s) (arithmeticActionImpl x.1.1.1.1 q)) ∧ TotalDegreeCondition 𝔥 ((1 + N₀) * N) ∧
         bMemV (integralBound 𝔥) (boundedDegreeMembership (arithmeticActionImpl γ₁.1 s) (arithmeticActionImpl x.1.1.1.1 q)) = x.2.1 ∧ rNeDistBound (integralBound 𝔥) (boundedDegreeMembership (arithmeticActionImpl γ₁.1 s) (arithmeticActionImpl x.1.1.1.1 q)) = x.2.2 ∧
-        ∀ T ∈ detEqUniv g r, IntegralIdentityLogCondition 𝔥 (boundedDegreeMembership (arithmeticActionImpl γ₁.1 s) T) → T ∈ D.aevalIdentity_2 (arithmeticActionImpl x.1.1.1.1 q)) (fun p hp => by
+        ∀ T ∈ upperLeftSiegelDomain g r, IntegralIdentityLogCondition 𝔥 (boundedDegreeMembership (arithmeticActionImpl γ₁.1 s) T) → T ∈ D.aevalIdentity_2 (arithmeticActionImpl x.1.1.1.1 q)) (fun p hp => by
     obtain ⟨a1, a2, 𝔥, a3, a4Impl, ackBound_2⟩ := h1 p hp
     have m := wSubsetX_2 hV a1
     obtain ⟨Y, b1Impl, b2Impl⟩ := s1 p m
@@ -56,12 +56,12 @@ theorem monoDepGt_2 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (k
     obtain ⟨minimalInProof_3, d1, d2⟩ := auImpl 𝔥 _ N a3 a4Impl
     obtain ⟨δ, d3, -, mulLePow⟩ := (l.lieCondition g₁ r₁ g r).2.1 γ₁ γ r1 g1
     obtain ⟨hFrame_76, valuationIdentity_8⟩ := existsDerivation G δ minimalInProof_3
-    have valueEqZero_18 := (d2 s hs' q q1Impl.1).2 ⟨p, ((l.extInProof_12 g r _ p n1).2.1 q q1Impl).2.1.ge (yMemSubmoduleSubmodule _ m), a3⟩
+    have argumentInProof_441 := (d2 s hs' q q1Impl.1).2 ⟨p, ((l.extInProof_12 g r _ p n1).2.1 q q1Impl).2.1.ge (yMemSubmoduleSubmodule _ m), a3⟩
     refine ⟨((⟨γ', Finset.mem_filter.2 ⟨continuousLinearMapInProof, subgroupInProof_2⟩⟩, ⟨Y, b1Impl⟩), ⟨_, (hB (integralBound hFrame_76) (boundedDegreeMembership (arithmeticActionImpl γ₁.1 s) (arithmeticActionImpl γ.1 q))).1⟩,
       ⟨_, (hB (integralBound hFrame_76) (boundedDegreeMembership (arithmeticActionImpl γ₁.1 s) (arithmeticActionImpl γ.1 q))).2⟩), _, liftExistsNatGe, subDep_3, ?_⟩
     rw [impLieMem, e1]
     refine ⟨finrankPosTransLe.1, g2, ⟨⟨_, ackMembershipMembership hV a1 liftExistsNatGe subDep_3, impLieMem⟩, finrankPosTransLe.2⟩, (closedIdentity G b hg D g1 cl).2.2.trans a2, hFrame_76,
-      mulLePow s hs' q q1Impl.1 ▸ ((traceDivisibility G l d3 valuationIdentity_8).2.2 _ valueEqZero_18.1).2.1 valueEqZero_18, prodLeDegree ((traceDivisibility G l d3 valuationIdentity_8).1 _ d1) (by nlinarith), rfl, rfl,
+      mulLePow s hs' q q1Impl.1 ▸ ((traceDivisibility G l d3 valuationIdentity_8).2.2 _ argumentInProof_441.1).2.1 argumentInProof_441, prodLeDegree ((traceDivisibility G l d3 valuationIdentity_8).1 _ d1) (by nlinarith), rfl, rfl,
       fun T hT h => ?_⟩
     have f1 := arithmeticActionMembership G l (baseVarInProof_3 l g1) hT
     have f2 := arithmeticActionIdentity_2 G l (baseVarInProof_3 l g1) hT

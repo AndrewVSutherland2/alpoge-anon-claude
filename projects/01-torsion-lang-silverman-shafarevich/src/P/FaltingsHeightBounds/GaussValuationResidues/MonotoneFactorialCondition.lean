@@ -37,7 +37,7 @@ def factorialInProof_95 (R : ℕ → ℕ → ℕ) (C : ℕ → ℕ) (g n d : ℕ
   (4 * g + 1) * (D.factorial + BotLtDvdMulTheory.factorialInProof_70 D) + C (8 * g + n + R g n + D)
 
 def MonotoneFactorialCondition : Prop := BijectiveConditionDenseRange → AlgebraicNumbersSubfieldCondition → MatrixAlgebraMapCondition → NumberFieldAbelianVarietyCondition_4 → MatrixAddSubgroupCondition_4 → MatrixNumberFieldCondition_4 →
-  ∀ (M₁ R : ℕ → ℕ → ℕ) (C : ℕ → ℕ), Monotone C → (ThetaNullHeight.MatrixSiegelCondition_20 M₁ fun g n M d => C (g + n + M + d)) →
+  ∀ (M₁ R : ℕ → ℕ → ℕ) (C : ℕ → ℕ), Monotone C → (ThetaNullHeight.HalfDimBoundWith M₁ fun g n M d => C (g + n + M + d)) →
     (∀ g n, 0 < R g n ∧ 8 ∣ R g n ∧ M₁ (8 * g) n ∣ R g n) → IntermediateFieldNumberField R (factorialInProof_95 R C)
 
 end Arithmetic.AbelianHeights.Dual

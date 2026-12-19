@@ -220,10 +220,10 @@ theorem idealMembership_2 (b : Bd G) (A : Set 𝔸) (hA : ∀ g ∈ G, ∀ x ∈
       obtain ⟨n1, g', m', e1, e2⟩ := b g m
       have eyImpl : 1 + (l : ℚ_[l]) ^ k • (((l : ℚ_[l]) ^ k)⁻¹ • (g' * x - 1)) = g' * x := by
         rw [smul_inv_smul₀ (pow_ne_zero _ analyticAtInProof), add_sub_cancel]
-      obtain ⟨a', measureInProof_2, uniformPointsSucc⟩ := hN k hk (((l : ℚ_[l]) ^ k)⁻¹ • (g' * x - 1)) (by
+      obtain ⟨a', argumentInProof_487, uniformPointsSucc⟩ := hN k hk (((l : ℚ_[l]) ^ k)⁻¹ • (g' * x - 1)) (by
         rw [norm_smul, norm_inv, norm_pow, inv_mul_le_iff₀ (by positivity), mul_one, ← e2, ← mul_sub]
         exact (nlImpl (b _ m').1 _).trans (by rwa [norm_sub_rev])) (by rw [eyImpl]; exact hA _ m' _ hx)
-      refine ⟨_, G.mul_mem m measureInProof_2, ?_⟩
+      refine ⟨_, G.mul_mem m argumentInProof_487, ?_⟩
       have ex : g * (1 + (l : ℚ_[l]) ^ k • a') - x = g * ((l : ℚ_[l]) ^ k • (a' - ((l : ℚ_[l]) ^ k)⁻¹ • (g' * x - 1))) := by
         rw [smul_sub, smul_inv_smul₀ (pow_ne_zero _ analyticAtInProof), mul_sub, mul_sub, ← mul_assoc, e1, mul_add, one_mul]
         abel

@@ -13,10 +13,10 @@ open RadialMetricAction
 variable {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p} [W.IsDense] {n j : ℕ} (hj : j < n)
 include hj
 
-theorem high {lam η : ℝ} {T : TowerConstantsImpl W n lam η} {yh : (MixedSampleSpace → ZMod (p ^ n)) → W.M.F} (hy : Eqv yh)
+theorem high {lam η : ℝ} {T : DigitLevelRules W n lam η} {yh : (MixedSampleSpace → ZMod (p ^ n)) → W.M.F} (hy : Eqv yh)
     {c : ℝ≥0} (hc : lam ≤ c)
     {δ₁ δ₂ D ν : ℝ} (up : DistSubmoduleCondition δ₁ yh fun E => lam.toNNReal • entropyFiltration W E)
-    (mapsToIdentity : ∀ E E', IsUniformLocal (pairVariables E E') →
+    (argumentInProof_484 : ∀ E E', IsUniformLocal (pairVariables E E') →
       dist (c • T.G j E' ⊞₂ yh (isHomogeneousMemAlgebraMap E E' p)) (c • T.G j E' ⊞₂ yh E) ≤ δ₂)
     (hD : ∀ E E' : MixedSampleSpace → ZMod (p ^ n), IsUniformLocal E → IsUniformLocal E' →
       radius (lam.toNNReal • entropyFiltration W E ⊞₂ c • T.G j E') ≤ D)
@@ -62,13 +62,13 @@ theorem high {lam η : ℝ} {T : TowerConstantsImpl W n lam η} {yh : (MixedSamp
       (submoduleMatrix_33 eqvRefl.eqv hIndepIffIdentity_10 (submoduleInjective_2 _ _) c)
   have casesZero := (polynomialIffMatrixCondition hIndepIdentity_149 hLamEqLamSubmodule (submoduleMatrix_7 (submoduleMatrix_3 affineInProof.1) _)
     (submoduleMatrix_33 eqvRefl.eqv hIndepIffIdentity_10 (submoduleInjectiveSubmodule _) c)).2 realInProof_41
-  have existsNumberFieldFinrank : IsPolarToInvariants (projFixedByStabilizer E' (lam.toNNReal • entropyFiltration W (isHomogeneousMemAlgebraMap E' E'' p) ⊞₂ c • T.G j E'')) := by
+  have argumentInProof_468 : IsPolarToInvariants (projFixedByStabilizer E' (lam.toNNReal • entropyFiltration W (isHomogeneousMemAlgebraMap E' E'' p) ⊞₂ c • T.G j E'')) := by
     rw [line]; exact ((T.eqvReflInd j hj).isCentered _ eInProof).smul _
   have proj : ∀ A, IsUniformLocal A → Indep (pairVariables E' E'') A →
       dist (projFixedByStabilizer (pairVariables E' A) ((lam.toNNReal • entropyFiltration W (isHomogeneousMemAlgebraMap E' E'' p) ⊞₂ c • T.G j E'') ⊞₂ yh A))
         (lam.toNNReal • T.f j E' ⊞₂ yh A) ≤ √(2 * D * ν) := fun A powMemMem hi => by
     have := distLeMul_17 (D := D) (ν := ν) hi (submoduleInjective E' E'') (submoduleInjectiveSubmodule A) fx
-      (hy.aevalEqU powMemMem) casesZero existsNumberFieldFinrank
+      (hy.aevalEqU powMemMem) casesZero argumentInProof_468
       (hD _ _ affineInProof hIndepIffIdentity_10) (by rw [uIdentity_4 (hy.aevalEqU powMemMem)]; exact hν A powMemMem)
     rwa [line, uIdentity_4 (hy.aevalEqU powMemMem)] at this
   have part : IsDeterminedBy (pairVariables E' E) (pairVariables E' fun ω => E ω + E' ω) := fun ω ω' e => by
@@ -77,13 +77,13 @@ theorem high {lam η : ℝ} {T : TowerConstantsImpl W n lam η} {yh : (MixedSamp
   have d₁ := proj _ powMemMem iA.symm
   rw [projMonoEq (by traceDivisibilityY) part] at d₁
   have d₂ := proj E subInProof_14 i₂.symm
-  have hδ₂ := dist_nonneg.trans (mapsToIdentity E E'' (finTwoArrowEquivLinearIndependent subInProof_14 hIndepIffIdentity_10 hIndepIdentity_129.symm))
+  have hδ₂ := dist_nonneg.trans (argumentInProof_484 E E'' (finTwoArrowEquivLinearIndependent subInProof_14 hIndepIffIdentity_10 hIndepIdentity_129.symm))
   rw [boxMidIdentityEq (yh _), boxMidIdentityEq (yh E)]
   refine (dist_triangle4 _ _ _ _).trans ((add_le_add (add_le_add ((dist_comm _ _).trans_le d₁)
     ((distBound_12 (pairVariables E' E) _ _).trans (?_ : _ ≤ δ₁ + δ₂))) d₂).trans (by linarith))
   have hEIdentity_7 : isHomogeneousMemAlgebraMap (fun ω => E ω + E' ω) E'' p = fun ω => E ω + isHomogeneousMemAlgebraMap E' E'' p ω :=
     funext fun ω => by simp only [isHomogeneousMemAlgebraMap]; ring
-  have pAImpl := mapsToIdentity _ _ (finTwoArrowEquivLinearIndependent powMemMem hIndepIffIdentity_10 (indepInProof_2 iA (submoduleInjective_2 _ _)))
+  have pAImpl := argumentInProof_484 _ _ (finTwoArrowEquivLinearIndependent powMemMem hIndepIffIdentity_10 (indepInProof_2 iA (submoduleInjective_2 _ _)))
   rw [hEIdentity_7] at pAImpl
   have lieInProof_16 := up E (isHomogeneousMemAlgebraMap E' E'' p) (finTwoArrowEquivLinearIndependent subInProof_14 affineInProof (indepInProof_2 i₃ (submoduleInjective _ _)))
   rw [← R1Impl _ powMemMem submoduleValuationSubring, ← R2Impl E subInProof_14 toNNRealInProof]
@@ -92,7 +92,7 @@ theorem high {lam η : ℝ} {T : TowerConstantsImpl W n lam η} {yh : (MixedSamp
     (show _ ≤ δ₁ by rw [R1Impl _ hComapEqHB arithmeticConstantTuple, ← R2Impl _ hComapEqHB sBImpl]; exact (distBound_17 _ _ _).trans lieInProof_16)).trans
       (by linarith))
 
-variable {s : Sc} {C₀ : ℕ} (h : PowBoundAddBoundLamSqLeData s n C₀ p) {T : TowerConstantsImpl W n s.lam s.subringMembership} {q : ℕ} [NeZero q] {δ : ℝ}
+variable {s : Sc} {C₀ : ℕ} (h : PowBoundAddBoundLamSqLeData s n C₀ p) {T : DigitLevelRules W n s.lam s.subringMembership} {q : ℕ} [NeZero q] {δ : ℝ}
   {yo : (MixedSampleSpace → ZMod q) → W.M.F} (hS : submoduleInProof_7 T j δ yo) {ρ : ℝ≥0}
 include h hS
 
@@ -120,7 +120,7 @@ theorem low (realInProof_31 : (p : ℝ) ^ n / q ≤ s.J⁻¹ ^ 5) (hρ : 1 ≤ �
     indepInProof_3 (h.elimInProof h').1 (zInProof (submoduleInjective_2 _ _) (submoduleInjective _ _))
   have b₀ := base (indepInProof_2 iC (by traceDivisibilityY)) hIndepIdentity_7
   have b₁ := base (indepInProof_2 hShiftZMod_3 (by traceDivisibilityY)) algebraMapIdeal
-  have aevalEqZero := T.hLamGt j hj ρ hρ
+  have argumentInProof_447 := T.hLamGt j hj ρ hρ
   have ofRealIdentity_5 := T.hLtInProof_2 j hj
   have side : ∀ A' C', IsUniformLocal A' → IsUniformLocal C' → Indep A' C' → Indep (pairVariables A' C') (pairVariables W' B) →
       dist (shiftProj W s.lam.toNNReal (fun E' => ρ • T.q j E') A' ⊞₂ submoduleZMod_17 s.lam.toNNReal ρ yo B)
@@ -135,7 +135,7 @@ theorem low (realInProof_31 : (p : ℝ) ^ n / q ≤ s.J⁻¹ ^ 5) (hρ : 1 ≤ �
       (submoduleMatrix_75 _ ρ hS.eqv hEInProof_13) ((polynomialIffMatrixCondition hShift_10.symm ((ofRealIdentity_5.isCentered _ eInProof_7).smul ρ)
         (submoduleMatrix_33 ofRealIdentity_5.eqv eInProof_7 (submoduleInjectiveSubmodule _) ρ) (submoduleMatrix_33 eqvSubmodule hShift_8 (submoduleInjectiveSubmodule _) _)).2
           ((matrixCondition hShift_8.1).smul _))
-      (by have := (aevalEqZero A' hNegNeZeroIdentity).1; rwa [mvPolynomialInProof_5] at this) (hD _ _ eInProof_7 hShift_8)
+      (by have := (argumentInProof_447 A' hNegNeZeroIdentity).1; rwa [mvPolynomialInProof_5] at this) (hD _ _ eInProof_7 hShift_8)
       (by have := hν B hComapEqHB; rwa [submoduleZModIdentity_10 _ ρ hS.eqv hEInProof_13] at this)
     rw [dist_comm, mvPolynomialInProof_5, submoduleZModIdentity_10 _ ρ hS.eqv hEInProof_13]
     exact this
@@ -175,7 +175,7 @@ theorem low (realInProof_31 : (p : ℝ) ^ n / q ≤ s.J⁻¹ ^ 5) (hρ : 1 ≤ �
     (zMod_8 _ _ uS hShiftZMod_4 (indepInProof_2 hShiftZMod_3 (by traceDivisibilityY)).symm b₁)
     (zMod_8 A C₀ powMemMem submoduleInProof_74 (indepInProof_2 iC (by traceDivisibilityY)).symm b₀))
   rw [hF] at core
-  have finrankEqProd := isOpenMemTarget (by linarith [h.powBoundInProof_9]) h.logBound_27 ofRealIdentity_5.eqv (valuationIffComap.1 (T.diagonalLePow j hj)) hShiftZMod_4 mvPolynomialInProof_95
+  have finrankEqProd := dist_le_of_eventProbability_le (by linarith [h.powBoundInProof_9]) h.logBound_27 ofRealIdentity_5.eqv (valuationIffComap.1 (T.diagonalLePow j hj)) hShiftZMod_4 mvPolynomialInProof_95
     ((measureRealMonoSubmoduleLe (B := fun ω => lieLeNorm (mvPolynomialPolynomial_2 W' (lieLeNorm B)) ω ≠ lieLeNorm W' ω + lieLeNorm B ω) fun ω hNeInProof heq => hNeInProof (by
       have := congrArg (fun z : ℤ => (z : ZMod (p ^ n))) heq
       simp only [lieLeNorm, Int.cast_add, Int.cast_natCast, ZMod.natCast_zmod_val] at this
@@ -189,8 +189,8 @@ theorem low (realInProof_31 : (p : ℝ) ^ n / q ≤ s.J⁻¹ ^ 5) (hρ : 1 ≤ �
   have constantSizeCInProof : _ ≤ δ + 1 := ((dist_triangle _ _ _).trans (add_le_add
     ((distBound_18 _ _ (yo W')).trans finrankEqProd)
     (hS.totalDegreeIffEval W' hValuationEqValuationIff C₀ submoduleInProof_74 (indepInProof_2 iC (submoduleInjective _ _))))).trans (by linarith)
-  have g₁ := Real.le_sqrt_of_sq_le (aevalEqZero _ uS).2
-  have g₀ := Real.le_sqrt_of_sq_le (aevalEqZero A powMemMem).2
+  have g₁ := Real.le_sqrt_of_sq_le (argumentInProof_447 _ uS).2
+  have g₀ := Real.le_sqrt_of_sq_le (argumentInProof_447 A powMemMem).2
   rw [dist_comm] at g₁ d₀
   exact (dist_triangle4 _ _ _ _).trans ((add_le_add (add_le_add ((distBound_18 _ _ _).trans g₁)
     ((dist_triangle4 _ _ _ _).trans (add_le_add (add_le_add d₁
@@ -216,7 +216,7 @@ theorem distLeAdd_13 (hq : Real.log (Fintype.card (ZMod q)) ≤ s.J) {m : ℝ}
   refine mul_le_mul_of_nonneg_left ?_ ρ.coe_nonneg
   rw [show mvPolynomialPolynomial_2 (mvPolynomialPolynomial_2 X (lieLeNorm X')) (fun ω => -lieLeNorm E ω) =
     mvPolynomialPolynomial_2 X (fun ω => lieLeNorm X' ω - lieLeNorm E ω) from funext fun ω => by simp only [mvPolynomialPolynomial_2]; push_cast; ring]
-  have mapsToIdentity := hP.one X (fun ω => lieLeNorm X' ω - lieLeNorm (submoduleInProof_2 (p ^ n) (lieLeNorm X')) ω) eqvInProof_51
+  have argumentInProof_484 := hP.one X (fun ω => lieLeNorm X' ω - lieLeNorm (submoduleInProof_2 (p ^ n) (lieLeNorm X')) ω) eqvInProof_51
     (indepInProof_2 hi (by traceDivisibilityY)) fun ω => by
     have h₁ : (lieLeNorm (submoduleInProof_2 (p ^ n) (lieLeNorm X')) ω : ℝ) ≤ (p : ℝ) ^ n := by exact_mod_cast qBound_3 _ ω
     refine ⟨(pow_dvd_pow _ hj).trans ?_, ?_⟩
@@ -224,14 +224,14 @@ theorem distLeAdd_13 (hq : Real.log (Fintype.card (ZMod q)) ≤ s.J) {m : ℝ}
       simp [submoduleInProof_2]
     · rw [Int.cast_sub, abs_le]
       constructor <;> linarith [qBound_3 X' ω, neZeroSubmoduleLe (submoduleInProof_2 (p ^ n) (lieLeNorm X')) ω, neZeroSubmoduleLe X' ω]
-  have finrankEqProd := isOpenMemTarget (by linarith [h.powBoundInProof_9]) hq hS.eqv hS.up
+  have finrankEqProd := dist_le_of_eventProbability_le (by linarith [h.powBoundInProof_9]) hq hS.eqv hS.up
     (indepInProof_7 (V := (fun ω => lieLeNorm X' ω - lieLeNorm (submoduleInProof_2 (p ^ n) (lieLeNorm X')) ω)) eqvInProof_51 hi (by traceDivisibilityY)).1
     (indepInProof_7 (V := (fun ω => lieLeNorm X' ω - lieLeNorm E ω)) eqvInProof_51 hi (by traceDivisibilityY)).1
     ((measureRealMonoSubmoduleLe fun ω hNeInProof heq => hNeInProof (by simp only [mvPolynomialPolynomial_2, lieLeNorm, heq])).trans hat)
   have kw := h.mulLeOne_3 h.lamBound_17.2
   have := dist_triangle (yo X) (yo (mvPolynomialPolynomial_2 X (fun ω => lieLeNorm X' ω - lieLeNorm (submoduleInProof_2 (p ^ n) (lieLeNorm X')) ω)))
     (yo (mvPolynomialPolynomial_2 X (fun ω => lieLeNorm X' ω - lieLeNorm E ω)))
-  rw [dist_comm] at mapsToIdentity
+  rw [dist_comm] at argumentInProof_484
   linarith
 
 end ArithmeticProofFramework.ResidueGeometry.ENNRealIsDenseTheory

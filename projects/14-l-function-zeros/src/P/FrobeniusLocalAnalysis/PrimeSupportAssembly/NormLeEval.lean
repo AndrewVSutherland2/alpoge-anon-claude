@@ -14,8 +14,8 @@ open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ArithmeticProofFramework Arithmet
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem normLeEval : ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ x₀ : ℝ, ∀ (gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl c : ℕ) (B : ℝ)
-    (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl), x₀ ≤ subalgebraInProof.x →
+theorem normLeEval : ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ x₀ : ℝ, ∀ (gam_2 gamPrimitiveElementConstant_8 argumentInProof_152 c : ℕ) (B : ℝ)
+    (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152), x₀ ≤ subalgebraInProof.x →
     ∀ p : R.supp, (p.1.1.P : ℕ) = R.q₀ →
       (R.L' p).intermediateFieldAlgebraicClosure * (R.L' p).g.η + (⌈subalgebraInProof.x ^ (a + 3)⌉₊ : ℝ) * ((R.L' p).localResolutionData_2 + 2 * (R.L' p).g.η) ≤
         8 * subalgebraInProof.x ^ (-27 : ℝ) := by
@@ -34,7 +34,7 @@ theorem normLeEval : ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ x₀ : ℝ, �
     exact (le_abs_self _).trans hx
   obtain ⟨x₀, hx₀⟩ := Filter.eventually_atTop.mp logHeightLeFinrank
   refine ⟨x₀, ?_⟩
-  intro gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl c B subalgebraInProof R hx
+  intro gam_2 gamPrimitiveElementConstant_8 argumentInProof_152 c B subalgebraInProof R hx
   obtain ⟨hxe, hxl⟩ := hx₀ _ hx
   have hx3 : 3 ≤ subalgebraInProof.x := by linarith [Real.add_one_le_exp (2 : ℝ)]
   have hx1 : 1 ≤ subalgebraInProof.x := by linarith
@@ -124,7 +124,7 @@ theorem normLeEval : ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ x₀ : ℝ, �
     have := le_mul_of_one_le_left hValuePos_37.le (by linarith : (1 : ℝ) ≤ n1)
     linarith
   have hB : (⌈subalgebraInProof.x ^ (a + 3)⌉₊ : ℝ) * ((R.L' p).localResolutionData_2 + 2 * η) * subalgebraInProof.x ^ (27 : ℕ) ≤ 4 := by
-    have hAlgebraMapNeZero : 0 ≤ (R.L' p).localResolutionData_2 + 2 * η := by
+    have argumentInProof_405 : 0 ≤ (R.L' p).localResolutionData_2 + 2 * η := by
       rw [hMulNonnegIdentity_5]
       have := mul_nonneg (by linarith : (0 : ℝ) ≤ n1 - 1) hValuePos_37.le
       linarith

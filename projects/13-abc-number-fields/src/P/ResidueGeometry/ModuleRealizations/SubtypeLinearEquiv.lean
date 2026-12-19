@@ -120,7 +120,7 @@ theorem wittVectorIdentity (hL : PrimeSubfieldCondition_2) (O : WordSubmoduleSub
     simpa [wittVectorTeichmuller] using mvPolynomialZMod_3 a k
   have lim := O.word [(b, 1)] _ (by simpa using hb) hw
   have const : AtTopCondition_2 p (fun D => X.finrankEqSubmodule D (submoduleSubfieldSubfield D [(b, 1)])) (X.ζ (aevalIdentity_2 (basisVec 0 + b))) :=
-    ⟨0, .of_forall fun D => by dsimp only; rw [subfieldEqTor hb]; exact CondSuccCondition.reflImpl _ (zero_div _).ge⟩
+    ⟨0, .of_forall fun D => by dsimp only; rw [subfieldEqTor hb]; exact ShiftClose.reflImpl _ (zero_div _).ge⟩
   exact (hL p Ω _).2.1 _ _ lim const
 
 end PrimeSubfieldCondition_7
@@ -255,7 +255,7 @@ private theorem updateIdentity_15 (c s : WittVectorSubfieldCarrier p) (v : IsUni
   · simp [Finsupp.update_apply, h]
 
 private theorem evalDistinctBotLe {a : ℕ} (ha : a ≠ 0) {N : subringInProof_5 p m} (hN : N.FG) (h : N ≤ aevalIdentity_2 (basisVec 0)) :
-    (X.nlImpl a).DifferentiableOnIccCondition (X.ζ N) := by
+    (X.nlImpl a).PairingsCancelOnSteps (X.ζ N) := by
   have evalDistinct_2 := SpanSingletonEqRangeMapComapEqSelfTheory.finsuppSingle_8 (N := N) (N' := ⊥) (a := a)
     (h.trans (SpanSingletonEqRangeMapComapEqSelfTheory.aevalIdentityBound 1 (Ne.symm ha))) bot_le 1
   rw [sup_bot_eq] at evalDistinct_2
@@ -265,7 +265,7 @@ private theorem overTor {a : ℕ} (ha : a ≠ 0) (D : ℕ) (r : (PrimeFieldClosu
     (hy : X.Over {N | FinrankIdentityCondition 1 0 N} y) :
     X.Over {N | FinrankIdentityCondition 1 0 N} (subgroupSub ((X.nlImpl a).tor p D r) • y) := by
   refine SubfieldActSubgroupZModModulesData.Over.mvPolynomialIdentity ?_ hy
-  rw [MatrixZModCondition.torEqPow]
+  rw [OppositeFiltrationPair.torEqPow]
   refine SubfieldActSubgroupZModModulesData.SubfieldIsHomogeneousCondition.instMulIdentityCard ?_ ?_ _
   · rw [X.aevalIdentityIdentity_2]
     exact SubfieldActSubgroupZModModulesData.Over.zeta (SpanSingletonEqRangeMapComapEqSelfTheory.aevalIdentitySubmoduleSubfield ha).1
@@ -293,18 +293,18 @@ theorem limCancel : PrimeSubfieldCondition_13 := by
   have h0 : ((p : WittVectorSubfieldCarrier p) ^ (m + 1 - j) • v) 0 = 0 := by simp [hv0Impl]
   obtain ⟨c, hc⟩ := O.submoduleLeSum a t _ ha h0
   rw [updateIdentity_15] at hc
-  have tendstoGtEval : ∀ᶠ D in atTop, CondSuccCondition ((subgroupSub ((X.nlImpl a).tor p D (adjoinRoot D t)) • y ⊞₂ X.ζ
+  have tendstoGtEval : ∀ᶠ D in atTop, ShiftClose ((subgroupSub ((X.nlImpl a).tor p D (adjoinRoot D t)) • y ⊞₂ X.ζ
       (isHomogeneousMemAlgebraMap (basisVec 0) (m + 1 - j))) ⊞₂
       X.ζ (aevalIdentity_2 (basisVec 0))) (O.pt ((p : WittVectorSubfieldCarrier p) ^ (m + 1 - j) • v.update a
           (WittVector.teichmuller p (t : PrimeFieldClosure p) * v a)) ⊞₂
       X.ζ (aevalIdentity_2 (basisVec 0))) (|c| / (p : ℝ) ^ D) := hc.mono fun D hD => by
     rw [existsMatrixFull]
-    refine (hD.box (CondSuccCondition.reflImpl _ le_rfl)).mono ?_
+    refine (hD.box (ShiftClose.reflImpl _ le_rfl)).mono ?_
     rw [add_zero]
     exact div_le_div_of_nonneg_right (le_abs_self c) (pow_nonneg (Nat.cast_nonneg p) D)
   obtain ⟨D₀, hFactorialIdentity⟩ := eventually_atTop.1 tendstoGtEval
   have rangeBound_2 : ∃ c : ℝ, ∀ᶠ D in atTop, ∀ D' ≥ D,
-      CondSuccCondition (subgroupSub ((X.nlImpl a).tor p D (adjoinRoot D t)) • y)
+      ShiftClose (subgroupSub ((X.nlImpl a).tor p D (adjoinRoot D t)) • y)
       (subgroupSub ((X.nlImpl a).tor p D' (adjoinRoot D' t)) • y) (c / (p : ℝ) ^ D) := by
     refine ⟨2 * |c|, eventually_atTop.2 ⟨D₀, fun D hD D' hD' => ?_⟩⟩
     refine cancel p m Ω κ X _ _ (m + 1 - j) _ hk (overTor ha D _ hy) (overTor ha D' _ hy) ?_
@@ -318,8 +318,8 @@ theorem limCancel : PrimeSubfieldCondition_13 := by
   refine ⟨y', ⟨limCancel_2 p m Ω κ X _ _ y' (fun D => overTor ha D _ hy) hy', ?_⟩, hy'⟩
   obtain ⟨c', hc'⟩ := hy'
   refine (lim p Ω _).2.1 _ _ ⟨c', hc'.mono fun D hD => ?_⟩ ⟨|c|, tendstoGtEval⟩
-  simpa using (hD.box (CondSuccCondition.reflImpl (X.ζ (isHomogeneousMemAlgebraMap (basisVec 0) (m + 1 - j))) le_rfl)).box
-      (CondSuccCondition.reflImpl (X.ζ (aevalIdentity_2 (basisVec 0))) le_rfl)
+  simpa using (hD.box (ShiftClose.reflImpl (X.ζ (isHomogeneousMemAlgebraMap (basisVec 0) (m + 1 - j))) le_rfl)).box
+      (ShiftClose.reflImpl (X.ζ (aevalIdentity_2 (basisVec 0))) le_rfl)
 
 end Arithmetic.AllDegreesForm.ModFibreTransportBotData.IsAlgClosedCharZeroCondition
 
@@ -343,10 +343,10 @@ theorem aIdentity_56 {g : stableGLModPow p m} {i : ℕ} {a : VectorModPow p m} (
   rw [map_finsuppSum]
   conv_rhs => rw [← Finsupp.sum_single a]
   refine Finsupp.sum_congr fun l hl => ?_
-  have hAlgebraMapNeZero : l ≠ 0 := fun e => Finsupp.mem_support_iff.1 hl (e ▸ h0)
+  have argumentInProof_405 : l ≠ 0 := fun e => Finsupp.mem_support_iff.1 hl (e ▸ h0)
   have hli : l ≠ i := fun e => Finsupp.mem_support_iff.1 hl (e ▸ hi)
   have hs : Finsupp.single l (a l) = a l • basisVec (p := p) (j := m) l := by simp [basisVec]
-  rw [hs, map_smul, hg l, Equiv.swap_apply_of_ne_of_ne hAlgebraMapNeZero hli]
+  rw [hs, map_smul, hg l, Equiv.swap_apply_of_ne_of_ne argumentInProof_405 hli]
 
 theorem spanIdentityImageSingletonEq {g : stableGLModPow p m} {i : ℕ} {a : VectorModPow p m} (h0 : a 0 = 0) (hi : a i = 0) (hg : EquivSwapCondition g i)
     (j : ℕ) :
@@ -371,16 +371,16 @@ open ArithmeticProofFramework.ResidueGeometry (VectorModPow stableGLModPow basis
 
 variable {p m : ℕ}
 
-private lemma submoduleSubsetSpanMem_3 {k l : ℕ} (existsDenCast : k ≠ l) : (basisVec k : VectorModPow p m) ∈ hyp (1 : stableGLModPow p m) l :=
-  Submodule.subset_span ⟨k, Set.mem_compl_singleton_iff.2 existsDenCast, rfl⟩
+private lemma submoduleSubsetSpanMem_3 {k l : ℕ} (argumentInProof_398 : k ≠ l) : (basisVec k : VectorModPow p m) ∈ hyp (1 : stableGLModPow p m) l :=
+  Submodule.subset_span ⟨k, Set.mem_compl_singleton_iff.2 argumentInProof_398, rfl⟩
 
 private lemma valueEqZero_405 {l : ℕ} {x : VectorModPow p m} (hx : x ∈ hyp (1 : stableGLModPow p m) l) :
     x l = 0 := by
   have hle : hyp (1 : stableGLModPow p m) l ≤ LinearMap.ker (Finsupp.lapply l) := by
     refine Submodule.span_le.2 ?_
     rintro _ ⟨k, hk, rfl⟩
-    have existsDenCast : k ≠ l := Set.mem_compl_singleton_iff.1 hk
-    simp [ArithmeticProofFramework.ResidueGeometry.column, basisVec, existsDenCast]
+    have argumentInProof_398 : k ≠ l := Set.mem_compl_singleton_iff.1 hk
+    simp [ArithmeticProofFramework.ResidueGeometry.column, basisVec, argumentInProof_398]
   simpa using hle hx
 
 private lemma finsuppIdentity_47 {s : stableGLModPow p m} {i : ℕ} (hs : EquivSwapCondition s i) (k : ℕ)

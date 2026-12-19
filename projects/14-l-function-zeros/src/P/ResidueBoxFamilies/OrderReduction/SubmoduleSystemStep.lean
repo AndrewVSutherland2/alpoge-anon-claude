@@ -2,7 +2,7 @@ module
 
 public import P.ResidueBoxFamilies.OrderReduction.ElimBoundHRData
 public import P.Framework.GaussianModelRealization.PartitionPaths.EquivPerm
-public import P.Framework.SubmoduleSystems.MeasuredSystems.ComapSubmodule2
+public import P.Framework.SubmoduleSystems.MeasuredSystems.ActionCompHom
 public import P.Framework.PointHyperplaneModels.EmbeddingsAndLimits.MoveAct
 
 @[expose] public section

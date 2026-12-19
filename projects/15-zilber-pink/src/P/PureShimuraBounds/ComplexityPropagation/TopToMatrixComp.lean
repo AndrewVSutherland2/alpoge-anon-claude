@@ -70,13 +70,13 @@ theorem differentiableAtEqToP (D : Dt) {β : Matrix (Fin D.n) (Fin m) ℚ} {β' 
   have s1 : Top.U.subringInProof_5 D.L L β β' := ⟨b, fun x => by simp only [s, Matrix.mul_assoc, ← Matrix.mul_assoc β β', a, Matrix.one_mul, Matrix.mul_one],
     fun x => by rw [s, u, Matrix.mul_assoc _ β, a, Matrix.mul_one]⟩
   have s2 : Top.U.subringInProof_5 L D.L β' β := ⟨a, fun x => by rw [s, u], s1.varLocalHeight⟩
-  have e : matrixInProof_4 β *ᵥ matrixInProof_4 β' *ᵥ D.y₀ = D.y₀ := (s2.ofRealIdentity_3 ℝ).productSubmodules _
+  have e : matrixInProof_4 β *ᵥ matrixInProof_4 β' *ᵥ D.y₀ = D.y₀ := (s2.ofRealIdentity_3 ℝ).leftInverse_mulVec _
   have d := (finrankLeMinpoly b).2.antisymm (finrankLeMinpoly a).2
   have q := (s1.ofRealIdentity_3 ℝ).mvPolynomialEqAeval D.mem
   exact ⟨L, q, ⟨(finrankLeMinpoly b).1, d, Top.U.subringInProof_5.hom (D := ⟨m, L, _, q⟩) s2 e⟩, ⟨(finrankLeMinpoly a).1, d.symm, Top.U.subringInProof_5.hom (F := ⟨m, L, _, q⟩) s1 rfl⟩, e, s2, hc⟩
 theorem isAlgebraicIff {z : ℤ} {x : ℚ} (e : (z : ℚ) = x) (h : IsAlgebraicSubringCondition R x) : |z| ≤ R := rBound_9 (memLiftsLiftsIffCoeffLifts (Int.castRingHom ℚ) Int.cast_injective (e.symm ▸ h :))
 theorem prodGt (h : n ≤ R) : Fintype.card (Fin n) ≤ R := (Fintype.card_fin n).trans_le h
-variable (l : CardCondition_2 F) (b : ContainsSpecialLinearImpl R) (c : n ≤ R)
+variable (l : CardCondition_2 F) (b : IsLarge R) (c : n ≤ R)
 include l b c
 theorem co {J : MatrixMvPolynomialCondition n ℚ →ₗ[ℚ] τ → ℂ} (i : Function.Injective J) (h : ∀ a, submoduleInProof_32 R (J (Pi.single a 1))) {x} (s : submoduleInProof_32 R (J x)) : submoduleInProof_32 (F R) x := by
   have e : ∀ x : MatrixMvPolynomialCondition n ℚ, (of fun t a => J (Pi.single a 1) t) *ᵥ (fun a => (x a : ℂ)) = J x := fun x => funext fun t => by
@@ -88,7 +88,7 @@ theorem submoduleEqM {M : Matrix τ (Fin n) ℂ} (i : Function.Injective M.mulVe
   let ⟨_, p, q, _⟩ := ((l R _ τ M _ ⊤ b (prodGt c) h s).1 fun _ => ⟨trivial, fun _ => trivial⟩).2 x rfl
   i p ▸ q
 omit b c
-theorem submoduleInProof_287 {L : LieLattice n} (s : submoduleInProof_25 R L) {J} (p : J ∈ pts L) {w} (h : subringInProof_5 R (ad L ℂ w)) : submoduleInProof_32 (F R) w := by
+theorem submoduleInProof_287 {L : LieLattice n} (s : submoduleInProof_25 R L) {J} (p : J ∈ periodPoints L) {w} (h : subringInProof_5 R (ad L ℂ w)) : submoduleInProof_32 (F R) w := by
   have e : ∀ w (t : Fin n × Fin n), ((of fun (t : Fin n × Fin n) i => (L.c i t.1 t.2 : ℂ)) *ᵥ w) t = ad L ℂ w t.1 t.2 := fun w t => by
     simp [mulVec, dotProduct, ad, Matrix.sum_apply, mul_comm]
   exact submoduleEqM l s.1 s.2.1 (fun x y q => injectiveLieAlgebra p (Matrix.ext fun i j => (e x (i, j)).symm.trans ((congrFun q _).trans (e y (i, j)))))

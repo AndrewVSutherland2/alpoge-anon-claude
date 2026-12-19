@@ -46,19 +46,19 @@ theorem PartitionPath.valuationBoundNeAevalIff {I : Finset MixedAlphabetIndex} (
 namespace GaussianSeedModel
 variable (m : GaussianSeedModel MixedAlphabetIndex)
 
-abbrev uniformMordellCountSharpEqRoot (I : Finset MixedAlphabetIndex) (ι : Type) [Fintype ι] : Set (m.M.Sub ι) :=
+abbrev generatedByStepsOn (I : Finset MixedAlphabetIndex) (ι : Type) [Fintype ι] : Set (m.M.Sub ι) :=
   {S | SubmoduleSystem.GeneratedBy (stepSubspacesOn PartitionPath.IsNonnegativeFiltration m.F I) ι S}
 abbrev top (I : Finset MixedAlphabetIndex) : m.M.F := m.F (.F (coordinatePartition I))
 
 variable {I I' : Finset MixedAlphabetIndex} {x x' : PartitionPath MixedAlphabetIndex}
-theorem stepCondition_19 (hx : x.IsNonnegativeFiltration) (h : x.IsFiltrationOn I) : StepCondition_5 (m.uniformMordellCountSharpEqRoot I) (m.F x) :=
+theorem stepCondition_19 (hx : x.IsNonnegativeFiltration) (h : x.IsFiltrationOn I) : StepCondition_5 (m.generatedByStepsOn I) (m.F x) :=
   fun a => SubmoduleSystem.GeneratedBy.gen ⟨x, a, hx, h, rfl⟩
-theorem stepConditionTop (I : Finset MixedAlphabetIndex) : StepCondition_5 (m.uniformMordellCountSharpEqRoot I) (m.top I) :=
+theorem stepConditionTop (I : Finset MixedAlphabetIndex) : StepCondition_5 (m.generatedByStepsOn I) (m.top I) :=
   m.stepCondition_19 (PartitionPath.iteEqLeftEvalIff le_rfl) (PartitionPath.zeroLeOneMove le_rfl)
 theorem topEqZero_3 (I : Finset MixedAlphabetIndex) : (m.top I).firstMoment = 0 :=
   ((HasGaussianChainLaw.algebraMapMapRingHom m.mass leTopImpMap m.normal).2.1 _ (PartitionPath.iteEqLeftEvalIff le_rfl)).1
 theorem topEqZero_5 (hI : I.Nonempty) (a : ℝ) : (m.top I).rankMeasure {a} = 0 :=
-  m.rep.valueEqZero_257 leTopImpMap m.uniformMordellCountSharpIffRoot (PartitionPath.iteEqLeftEvalIff le_rfl) (PartitionPath.valuationBoundNeAevalIff hI) a
+  m.rep.valueEqZero_257 leTopImpMap m.gaussianFunctionalAxioms (PartitionPath.iteEqLeftEvalIff le_rfl) (PartitionPath.valuationBoundNeAevalIff hI) a
 theorem aevalIffEqTop (I : Finset MixedAlphabetIndex) (ϱ : ℝ≥0) : m.F (PartitionPath.zero.lift ϱ I) = ϱ • m.top I := by
   rw [m.liftEqValuationBound leTopImpMap.zero PartitionPath.aevalIff_6 ϱ,
     (HasGaussianChainLaw.algebraMapMapRingHom m.mass leTopImpMap m.normal).1, RadialMetricAction.boxEqTop]
@@ -125,7 +125,7 @@ theorem lLeLift {L : ℝ} (lim : Tendsto (fun ϱ => m.liftInProof_19 v y y' β I
         simpa only [liftIdentity_17 m v y'] using liftBound_10 m β hvImpl hd.symm hy' hy h₀ ch' ch hValueNonneg_57 h₂ hLamBound_3
 
 theorem liftMemIcc {L : ℝ} (lim : Tendsto (fun ϱ => m.liftInProof_19 v y y' β I I' ϱ ϱ) atTop (𝓝 L)) {ϱ : ℝ≥0}
-    (hLamBound_3 : realInProof_75 ≤ ϱ) {η : ℝ} (B : SubMassClosedStepsData (m.uniformMordellCountSharpEqRoot I) (m.uniformMordellCountSharpEqRoot I') (m.top I) (m.top I') ϱ η) :
+    (hLamBound_3 : realInProof_75 ≤ ϱ) {η : ℝ} (B : SubMassClosedStepsData (m.generatedByStepsOn I) (m.generatedByStepsOn I') (m.top I) (m.top I') ϱ η) :
     jd v (fun i => B.G (m.F ((y i).lift ϱ I)) ⊞₂ B.G' (m.F ((y' i).lift ϱ I'))) β ∈
       Set.Icc (L - 2 * (Fintype.card ρ * η)) (m.liftInProof_19 v y y' β I I' ϱ ϱ + 2 * (Fintype.card ρ * η)) := by
   have mulBoundInProof := fun i => m.stepCondition_19 (ch ϱ hLamBound_3 i) ((hy i).lift ϱ.2)
@@ -139,7 +139,7 @@ theorem liftMemIcc {L : ℝ} (lim : Tendsto (fun ϱ => m.liftInProof_19 v y y' �
       (m.topEqLift (hy i) ϱ.2 (ch ϱ hLamBound_3 i) τ) (m.topEqLift (hy' i) ϱ.2 (ch' ϱ hLamBound_3 i) σ))
 end System
 
-variable {m} {ϱ : ℝ≥0} {η : ℝ} (B : SubMassClosedStepsData (m.uniformMordellCountSharpEqRoot I) (m.uniformMordellCountSharpEqRoot I') (m.top I) (m.top I') ϱ η)
+variable {m} {ϱ : ℝ≥0} {η : ℝ} (B : SubMassClosedStepsData (m.generatedByStepsOn I) (m.generatedByStepsOn I') (m.top I) (m.top I') ϱ η)
 
 open Classical in
 def approx (x : PartitionPath MixedAlphabetIndex) : B.N.F :=
@@ -182,7 +182,7 @@ theorem distLeMul_35 (x : PartitionPath MixedAlphabetIndex) :
       linarith [B.small]
 
 theorem IsAdmissibleSubringCondition.tendstoGtApprox {J : ColumnFunctional MixedAlphabetIndex} (hJImpl : m.IsAdmissibleSubringCondition J) (hd : Disjoint I I')
-    (B : ∀ n : ℕ, SubMassClosedStepsData (m.uniformMordellCountSharpEqRoot I) (m.uniformMordellCountSharpEqRoot I') (m.top I) (m.top I') n (1 / (n + 1)))
+    (B : ∀ n : ℕ, SubMassClosedStepsData (m.generatedByStepsOn I) (m.generatedByStepsOn I') (m.top I) (m.top I') n (1 / (n + 1)))
     {ρ κ : Type} [Fintype ρ] [DecidableEq ρ] [Fintype κ] (s : FilteredColumnSystem MixedAlphabetIndex ρ κ)
     (hs : s.IsAdmissible fun x => x.IsFiltrationOn I ∨ x.IsFiltrationOn I') :
     Tendsto (fun n => integratedColumnRank (approx (B n)) s) atTop (𝓝 (J s)) := by

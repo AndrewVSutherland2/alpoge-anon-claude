@@ -14,14 +14,14 @@ open Metric
 
 theorem sigInProof_5 {ι : Type} [Fintype ι] {J : ι → Type} [∀ a, Fintype (J a)]
     (c : ∀ a, ℂ → J a → ℂ) (P : ∀ a, J a → Prop) (μ : ℕ) (κ ρ r η h : ℝ) (naturalInProof_46 ζ : ℂ)
-    (NumberFieldDifferentiableOnCondition : Finset ℂ) (isOpenMemTarget : ℂ → ℂ) (U : Set ℂ) (hρ : 0 < ρ) (hθ : 0 < aevalIdentity_4 μ κ)
+    (argumentInProof_495 : Finset ℂ) (argumentInProof_479 : ℂ → ℂ) (U : Set ℂ) (hρ : 0 < ρ) (hθ : 0 < aevalIdentity_4 μ κ)
     (hAevalIdentityBound : aevalIdentity_4 μ κ ≤ 1 / 16) (hr : 0 < r) (hr4 : r ≤ 1 / 4) (hη : 0 < η) (hh : 0 < h)
     (hBallMembership_12 : ∀ a α, P a α → ∀ z ∈ ball naturalInProof_46 (aevalIdentity_4 μ κ * ρ), DifferentiableOnBallCondition_3 μ κ ρ (fun z => c a z α) z)
     (hzeroImpl : ∀ a α, ¬ P a α → ∀ z ∈ ball naturalInProof_46 (3 * ρ), c a z α = 0)
     (sigInProof_9 : ∀ a, ∃ α, P a α)
-    (hZMemBall : ∀ a α z, P a α → z ∈ ball naturalInProof_46 (aevalIdentity_4 μ κ * ρ) → c a z α = 0 → z ∈ NumberFieldDifferentiableOnCondition)
-    (hNormBound_6 : ∀ u, ∀ z ∈ NumberFieldDifferentiableOnCondition, ‖u - isOpenMemTarget u‖ ≤ ‖u - z‖)
-    (hU : ∀ u ∈ U, u ∈ ball naturalInProof_46 (aevalIdentity_4 μ κ * ρ / 2) ∧ isOpenMemTarget u = ζ ∧ h ≤ ‖u - ζ‖ ∧
+    (hZMemBall : ∀ a α z, P a α → z ∈ ball naturalInProof_46 (aevalIdentity_4 μ κ * ρ) → c a z α = 0 → z ∈ argumentInProof_495)
+    (hNormBound_6 : ∀ u, ∀ z ∈ argumentInProof_495, ‖u - argumentInProof_479 u‖ ≤ ‖u - z‖)
+    (hU : ∀ u ∈ U, u ∈ ball naturalInProof_46 (aevalIdentity_4 μ κ * ρ / 2) ∧ argumentInProof_479 u = ζ ∧ h ≤ ‖u - ζ‖ ∧
       ‖u - ζ‖ < 2 * h ∧ ‖u - ζ‖ < aevalIdentity_4 μ κ * ρ / 2) :
     MvPolynomialSubmoduleSubgroupData c r η U (100 / sig μ ^ 2 * r⁻¹ ^ 2) := by
   have algebraMapInProof_146 := sigPosInProof μ

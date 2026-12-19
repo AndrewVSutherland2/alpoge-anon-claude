@@ -44,7 +44,7 @@ theorem houseKey : NumberFieldHouseCondition_4 := by
     intro s hs
     obtain ⟨h0, h0t⟩ := hrep s hs
     obtain ⟨hl, hle, ht, hlt⟩ := hP s hs
-    obtain ⟨hAlgebraMapNeZero, hle0, ht0Impl, hlt0⟩ := hP _ h0
+    obtain ⟨argumentInProof_405, hle0, ht0Impl, hlt0⟩ := hP _ h0
     refine ⟨ht, ?_, (P s).1 - (P (rep (P s).2)).1, ?_, ?_⟩
     · have h1 := hs.1
       have h2 := h0.1

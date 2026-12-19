@@ -72,7 +72,7 @@ theorem cartanMatrixIdentity (notBallCountable : PureShimura.E.SubfieldExplicitI
   obtain ⟨γ', g', rfl⟩ := mulEqE v' u'
   rw [subEqZeroMatrixEq_2 (α := α) (β := algebraMapIffMul γ' * β * algebraMapIffMul γ) (k := 2 * N) notBallCountable u' (by
     rw [t, ← Matrix.mul_assoc, ← t', castEqMatrix, castEqMatrix, Matrix.smul_mul, Matrix.mul_assoc, Matrix.mul_assoc, Matrix.mul_assoc])]
-  exact mulVecMulVecSubmoduleSystem (subMembershipAddIff g) (mulVecMulVecSubmoduleSystem h (sumMemMulMem_3 ⟨1, Nat.coprime_one_left p, subMembershipAddIff g'⟩) o) (sumMemMulMem_3 ⟨1, Nat.coprime_one_left p, subMembershipAddIff g⟩)
+  exact preservesIntegral_mul (subMembershipAddIff g) (preservesIntegral_mul h (sumMemMulMem_3 ⟨1, Nat.coprime_one_left p, subMembershipAddIff g'⟩) o) (sumMemMulMem_3 ⟨1, Nat.coprime_one_left p, subMembershipAddIff g⟩)
 variable (elimBound : SubringCountableCondition) {φ : a.R →+* a.R} (l : matrixInProof_3.Lift a φ) {x : a.R →+* e.W}
 include elimBound l
 theorem sumCongrDotProductSmulEq (K : submoduleInProof_18.submoduleSubmonoidEnd p e.H e.μ ⊤) (m : a ∈ e.𝒜 L) (f : matrixInProof_3.AddSubgroupMonoEqZeroOfNegEqZeroOf (e.Φ a φ)) (h : ∀ G, MatrixLiftCondition e a e.toRingHomSubtype x G → AddSubgroupMonoEqZeroOfNegEqZeroOf e.H e.μ G) :
@@ -119,7 +119,7 @@ theorem isHomogeneousEqMatrix (o : Prop) (c : d.Coprime p) (N : ℕ) : ∀ x β 
   | succ N ih =>
     intro x β E h u
     obtain ⟨γ, g, β₁, h₁, r, F, F', v, v', w⟩ : ∃ γ ∈ D.subMembership 3, ∃ β', (o → DenEqvCondition D D d β') ∧ e.δ * algebraMapIffMul γ * β = β' * e.δ ∧
-        matrixInProof_3.RelativeInequalityAt a a p φ (e.Φ a φ) (e.δ * algebraMapIffMul γ) x (algebraicIndependentEqZero β D.y₀) := by
+        matrixInProof_3.FrameTransitionAt a a p φ (e.Φ a φ) (e.δ * algebraMapIffMul γ) x (algebraicIndependentEqZero β D.y₀) := by
       by_cases n : o
       · obtain ⟨γ, g, β', k⟩ := e.matrixInProof_50.mvPolynomialDistinct_4 a m φ d β x E l f c (h n) u
         exact ⟨γ, g, β', fun _ => k.1, k.2⟩
@@ -186,7 +186,7 @@ theorem univIdentity_2 {ξ finiteIndexInProof Γ} (g : SubfieldCoprimeCondition 
   rw [← pow_add, ← two_mul, ← t, Matrix.mul_assoc, ← castEqMatrix] at this
   rw [← subEqZeroMatrixEq_2 notBallCountable v' this, ← mul_one α₁, a4Impl, ← mul_assoc, mul_assoc _ (e.δ ^ N), mulEqOne_3 (coprimeOneLeftSucc hδ.1 hδ.2 N).1, mul_one]
   simpa only [one_mul, mul_one] using mulApplyOfRealAdd (mulApplyOfRealAdd (mulApplyOfRealAdd (subMembershipAddIff g') u.1) (subMembershipAddIff g)) (a3 trivial)
-theorem continuousLinearMapInProof (elimBound : SubringCountableCondition) {φ'} (l' : matrixInProof_3.Lift a' φ') (f' : matrixInProof_3.AddSubgroupMonoEqZeroOfNegEqZeroOf (e.Φ a' φ')) {x : a.R →+* e.W} {x' : a'.R →+* e.W} {Γ : submoduleSystemCoprime e}
+theorem continuousLinearMapInProof (elimBound : SubringCountableCondition) {φ'} (l' : matrixInProof_3.Lift a' φ') (f' : matrixInProof_3.AddSubgroupMonoEqZeroOfNegEqZeroOf (e.Φ a' φ')) {x : a.R →+* e.W} {x' : a'.R →+* e.W} {Γ : WMatrix e}
     (t : ConstVarSaturationData e N a a' κ α (algebraicIndependentEqZero 1 D.y₀) (e.ι.comp x) (e.ι.comp x') (Γ.map e.ι)) (h : x.comp φ = e.toRingHomSubtype.comp x) (h' : x'.comp φ' = e.toRingHomSubtype.comp x')
     (c : CommuteIsHomogeneousCondition e.toRingHomSubtype ((e.Φ a φ).map x) ((e.Φ a' φ').map x') Γ) : ∃ j, 0 < j ∧ DenEqvCondition D D (p ^ j) (α * e.δ ^ j * α⁻¹) := by
   have c1 := Nat.coprime_one_left p
@@ -230,7 +230,7 @@ theorem matrixMembership (elimBound : SubringCountableCondition) (ty : PointsUni
   obtain ⟨ofNatCond, -, K⟩ := toE (toP (submoduleInProof_18.subfieldInProof_5 ty nat idealIdentity)) D 𝒞 g s
   refine ⟨c1 + c2 + c3Impl + ofNatCond, by omega, fun p _ e u l N α valuationLtOne => ?_⟩
   have c := Nat.coprime_one_left p
-  have one : SubmoduleSystem D p 1 := ⟨1, c, botLtIdentity⟩
+  have one : PIntegralAutomorphism D p 1 := ⟨1, c, botLtIdentity⟩
   replace K : submoduleInProof_18.submoduleSubmonoidEnd p e.H e.μ ⊤ := K p e u (by omega)
   obtain ⟨E₀, ⟨F, -, -, etaleLam, -⟩, rtImpl⟩ := rtImpl p e u (by omega)
   replace matrixEtaleLam := matrixEtaleLam p e u (by omega) 1 c

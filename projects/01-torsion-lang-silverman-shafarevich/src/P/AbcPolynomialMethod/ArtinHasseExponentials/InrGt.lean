@@ -1,7 +1,7 @@
 module
 public import P.AbcPolynomialMethod.ArtinHasseExponentials.DepExpand
 public import P.AbcPolynomialMethod.ArtinHasseExponentials.WittVectorFrobenius
-public import P.AbcPolynomialMethod.ArtinHasseExponentials.ComapSubmodule
+public import P.AbcPolynomialMethod.ArtinHasseExponentials.Comap
 
 @[expose] public section
 

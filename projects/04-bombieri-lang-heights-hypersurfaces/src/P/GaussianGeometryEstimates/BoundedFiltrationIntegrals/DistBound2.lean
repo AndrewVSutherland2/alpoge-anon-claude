@@ -54,7 +54,7 @@ theorem _root_.Arithmetic.ScaleRegime.distBound_23 (c : ℕ)
     Arithmetic.ScaleRegime.lamBound 1 (4 * c) (Arithmetic.ScaleRegime.xLeSubring (by norm_num)) (Arithmetic.ScaleRegime.mvPolynomialInProof_3 (by intro _ _; omega)),
     Arithmetic.ScaleRegime.antitoneStrictBound] with s hLogIdentity_9 ⟨ht, hl, hJImpl⟩ hJcImpl ⟨_, _, tiImpl, _⟩ L _ x a hx ha hσ
   clear hAddLeArithmetic
-  have hAlgebraMapNeZero : 0 < s.lam := by linarith
+  have argumentInProof_405 : 0 < s.lam := by linarith
   have hJ0Impl : 0 < s.J := by linarith
   rcases eq_or_lt_of_le (zero_le (a := a)) with rfl | pos
   · have root : 0 < 10 * √(Arithmetic.ScaleRegime.sumIffAeval s) := by positivity

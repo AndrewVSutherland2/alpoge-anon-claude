@@ -16,8 +16,8 @@ theorem sumIdentityLog {ι : Type} {s : Finset ι} {f : ι → S.Λ} (tendstoGtA
   IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg tendstoGtAtTop fun i _ => h i
 def MatrixSubmoduleCondition (p : ℕ) [Fact p.Prime] : Prop := ∀ z w : ℚ_[p], ‖z - 1‖ < 1 → z ≠ 1 → ‖w - 1‖ ≤ ‖z - 1‖ → ∀ ε : ℝ, 0 < ε →
   ∃ k : ℕ, ‖z ^ k - w‖ ≤ ε
-theorem den (logLeNatAbs : PrimeMatrixCondition_15) (h : 2 < p) : MatrixSubmoduleCondition p := fun z w a b c ε d =>
-  (logLeNatAbs p ⟨ℚ_[p], Unit, 1, 1, ∅⟩ Empty 1 z (inferInstanceAs (CompleteSpace ℚ_[p])) h (fun i => i.elim) a b).2 w ε c d
+theorem den (argumentInProof_481 : PrimeMatrixCondition_15) (h : 2 < p) : MatrixSubmoduleCondition p := fun z w a b c ε d =>
+  (argumentInProof_481 p ⟨ℚ_[p], Unit, 1, 1, ∅⟩ Empty 1 z (inferInstanceAs (CompleteSpace ℚ_[p])) h (fun i => i.elim) a b).2 w ε c d
 def subMemSubmodule (S : SubringGenEvalCanData p) (g : S.G) : ℚ_[p] := (S.χ g : ℤ_[p])
 theorem powIdentity_493 (k : ℕ) : subMemSubmodule S (γ ^ k) = subMemSubmodule S γ ^ k := by simp [subMemSubmodule]
 theorem ackMembershipIdentity_4 (g : S.G) : S.z g = subMemSubmodule S g - 1 := rfl
@@ -119,15 +119,15 @@ theorem aevalIdentity_16 (f : S.subgroupRingAut S.χ.ker x) {ε : ℝ} (e : 0 < 
     exact sum_congr rfl fun c _ => by rw [mul_sub, map_sub, map_mul _ α x, f _ c.out.2]]
   refine (t2 _).trans ((norm_mul_le _ _).trans ((mul_le_mul b3Impl ((dist_eq_norm x y).ge.trans d.le) (norm_nonneg _) valuationBound_7.le).trans_eq ?_))
   exact mul_div_cancel₀ _ valuationBound_7.ne'
-variable (totalDegreeIffEval : MatrixSubmoduleCondition p) (z1Impl : ‖S.z γ‖ < 1) (z0 : S.χ γ ≠ 1)
-include totalDegreeIffEval z1Impl z0
+variable (argumentInProof_518 : MatrixSubmoduleCondition p) (z1Impl : ‖S.z γ‖ < 1) (z0 : S.χ γ ≠ 1)
+include argumentInProof_518 z1Impl z0
 theorem aevalEqU (n : N ∈ S.𝒪 ∨ N = ⊤) (u : γ ∈ N) (f : S.subgroupRingAut (N ⊓ S.χ.ker) x) (h : S.a γ x = x) (v : g ∈ N) (l : ‖S.z g‖ ≤ ‖S.z γ‖) :
     S.a g x = x := sub_eq_zero.1 (norm_le_zero_iff.1 (le_of_forall_pos_le_add fun ε e => by
   obtain ⟨y, a, d⟩ := T.smImpl.1.exists_dist_lt x e
   obtain ⟨N₁, n₁, q⟩ := (T.smImpl.2 y a).2
   obtain ⟨N₂, n₂, le⟩ : ∃ N₂ ∈ S.𝒪, N₂ ≤ N₁ ⊓ N := n.elim ((T.inlEqMvPolynomial N₁ n₁).2.2.1 N) fun n => ⟨N₁, n₁, by simp [n]⟩
   obtain ⟨δ, d0, s⟩ := (T.inlEqMvPolynomial N₂ n₂).2.2.2
-  obtain ⟨k, hk⟩ := totalDegreeIffEval _ (subMemSubmodule S g) z1Impl (valueNeZero_91 z0) l δ d0
+  obtain ⟨k, hk⟩ := argumentInProof_518 _ (subMemSubmodule S g) z1Impl (valueNeZero_91 z0) l δ d0
   obtain ⟨g', m, e'⟩ := s (S.χ (g * (γ ^ k)⁻¹)) (by
     rw [← mul_one ‖_‖, ← PadicInt.norm_units (S.χ (γ ^ k)), ← norm_mul, sub_mul, ← Units.val_mul, ← map_mul, inv_mul_cancel_right,
       one_mul, norm_sub_rev]
@@ -167,7 +167,7 @@ theorem mulEqSubring (tendstoGtAtTop : 0 ≤ r) (h : x ∈ Bl ζ A r) :
   by_cases l : ‖S.z γ‖ < (p : ℝ) ^ (-j : ℤ)
   · refine ⟨_, m (j + 1) i, 0, zero_mem _, ?_, by simp⟩
     rw [map_mul, map_pow, f _ trivial, arithmeticActionImpl T (n := 1) (j := j + 1) ((Padic.norm_le_pow_iff_norm_lt_pow_add_one _ _).2 (by simpa [ackMembershipIdentity_4] using l)), pow_one]
-  obtain ⟨k, hk⟩ := totalDegreeIffEval (subMemSubmodule S γ) (1 + p ^ j : ℕ) z1Impl (valueNeZero_91 z0) (by simpa [ackMembershipIdentity_4] using l) _ (zpow_pos (valuationBound_7 (p := p)) (-(j + 1 : ℕ) : ℤ))
+  obtain ⟨k, hk⟩ := argumentInProof_518 (subMemSubmodule S γ) (1 + p ^ j : ℕ) z1Impl (valueNeZero_91 z0) (by simpa [ackMembershipIdentity_4] using l) _ (zpow_pos (valuationBound_7 (p := p)) (-(j + 1 : ℕ) : ℤ))
   have e1 : ζ (j + 1) ^ p ^ j = ζ 1 := add_comm 1 j ▸ residueIdentity T j 1
   have e0 : ζ 1 ^ p = 1 := (T.rtImpl.2.2 0).1.trans T.rtImpl.1
   have j0Impl : j ≠ 0 := fun e => l (by simpa [e] using z1Impl)
@@ -206,7 +206,7 @@ theorem mulEqSubring (tendstoGtAtTop : 0 ≤ r) (h : x ∈ Bl ζ A r) :
 theorem isOpenMemTarget (a : x ∈ A) (f : S.subgroupRingAut S.χ.ker x) (n : ‖S.a γ x - x‖ ≤ r) : ∃ y ∈ Bl ζ A (p * (p ^ 2 * r)), S.a γ (x - y) = x - y := by
   have tendstoGtAtTop := mul_nonneg (sq_nonneg (p : ℝ)) ((norm_nonneg _).trans n)
   have s := zIdentity_28 T (by positivity) (xMemPow T a f le_rfl)
-  obtain ⟨v, -, y, b, c, d⟩ := mulEqSubring T totalDegreeIffEval z1Impl z0 tendstoGtAtTop (xMemPow T (sub_mem ((T.smImpl.2 x a).1 γ) a)
+  obtain ⟨v, -, y, b, c, d⟩ := mulEqSubring T argumentInProof_518 z1Impl z0 tendstoGtAtTop (xMemPow T (sub_mem ((T.smImpl.2 x a).1 γ) a)
     (subringInProof_5.rangeIdentity_2 (sub_mem (zIdentity_28 T (by positivity) (s.2.2 γ)).1 s.1)) n)
   have e : S.a γ (x - y) - (x - y) = v := by rw [map_sub]; linear_combination d
   exact ⟨y, b, sub_eq_zero.1 (aevalIff T (sub_mem s.1 (zIdentity_28 T (mul_nonneg valuationBound_7.le tendstoGtAtTop) b).1) (by rw [e, c]))⟩
@@ -216,10 +216,10 @@ theorem maximalIdealIdentity_2 (f : S.subgroupRingAut S.χ.ker x) (h : S.a γ (S
   obtain ⟨x', a, f', d⟩ := aevalIdentity_16 T f (div_pos e (one_pos.trans_le q))
   have s := zIdentity_28 T (by positivity) (xMemPow T a f' le_rfl)
   have d1 := submatrixIdentity_3 ((T.iso γ _).trans_le d) d
-  obtain ⟨y, b, c⟩ := isOpenMemTarget T totalDegreeIffEval z1Impl z0 (sub_mem ((T.smImpl.2 x' a).1 γ) a) (subringInProof_5.rangeIdentity_2 (sub_mem (zIdentity_28 T (by positivity) (s.2.2 γ)).1 s.1))
+  obtain ⟨y, b, c⟩ := isOpenMemTarget T argumentInProof_518 z1Impl z0 (sub_mem ((T.smImpl.2 x' a).1 γ) a) (subringInProof_5.rangeIdentity_2 (sub_mem (zIdentity_28 T (by positivity) (s.2.2 γ)).1 s.1))
     (le_of_eq_of_le (congrArg norm (by simp only [map_sub] at h ⊢; linear_combination h)) (submatrixIdentity_3 d1 ((T.iso γ _).trans_le d1)))
   rw [← mul_assoc, mul_div_cancel₀ _ (one_pos.trans_le q).ne'] at b
-  obtain ⟨y₀, b0Impl, y', b1Impl, c0, c1⟩ := mulEqSubring T totalDegreeIffEval z1Impl z0 e.le b
+  obtain ⟨y₀, b0Impl, y', b1Impl, c0, c1⟩ := mulEqSubring T argumentInProof_518 z1Impl z0 e.le b
   have k : S.a γ (x' - y') - (x' - y') = S.a γ x' - x' - y + y₀ := by rw [map_sub]; linear_combination c1
   have := aevalIff T (γ := γ) (sub_mem s.1 (zIdentity_28 T (mul_nonneg valuationBound_7.le e.le) b1Impl).1) (by rw [k, map_add, c, c0])
   rw [zero_add, show S.a γ x - x = S.a γ (x - x') - (x - x') - (y₀ - y) by rw [map_sub]; linear_combination this - k]
@@ -232,7 +232,7 @@ theorem aevalIdentity_8 [CompleteSpace S.Λ] (f : S.subgroupRingAut S.χ.ker x) 
   have : ∀ n : ℕ, ∃ y ∈ A, S.subgroupRingAut S.χ.ker y ∧ ‖x - y‖ ≤ ‖x‖ * 2⁻¹ ^ n ∧ (n = 0 → y = 0) := fun n => n.casesOn
     ⟨0, zero_mem _, fun _ _ => map_zero _, by simp, fun _ => rfl⟩ fun n => (aevalIdentity_16 T f (o _)).imp fun _ h => ⟨h.1, h.2.1, h.2.2, nofun⟩
   choose u a f' d u0 using this
-  choose v _ y b c e using fun n => mulEqSubring T totalDegreeIffEval z1Impl z0 (mul_nonneg (sq_nonneg _) (o n).le) (xMemPow T (sub_mem (a (n + 1)) (a n))
+  choose v _ y b c e using fun n => mulEqSubring T argumentInProof_518 z1Impl z0 (mul_nonneg (sq_nonneg _) (o n).le) (xMemPow T (sub_mem (a (n + 1)) (a n))
     (fun g w => by rw [map_sub, f' _ g w, f' _ g w]) (le_of_eq_of_le (congrArg norm (by ring)) (submatrixIdentity_3 (d n) ((d (n + 1)).trans
       (mul_le_mul_of_nonneg_left (pow_le_pow_of_le_one (by norm_num) (by norm_num) n.le_succ) (norm_nonneg _))))))
   have b' := fun n => zIdentity_28 T (mul_nonneg valuationBound_7.le (mul_nonneg (sq_nonneg _) (o n).le)) (b n)

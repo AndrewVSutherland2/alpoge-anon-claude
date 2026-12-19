@@ -129,9 +129,9 @@ theorem existsDifferentiableOnExp (hγ : ∀ s t, G.d (γ s) (γ t) = |s - t|) {
     ext i; fin_cases i <;> simp [hQ.ne'] <;> field_simp <;> ring
   refine ⟨fun w => G.aMemIntermediateField (γ ((w 0 - w 1 / Q 1 * Q 0) / (1 - w 1 / Q 1))) q (w 1 / Q 1), ?_,
     fun s l h => ?_⟩
-  · rintro p ⟨hp0, hp1⟩ p' ⟨hConstantCoeffEqZero_3, hEvalIdentity_7⟩
+  · rintro p ⟨hp0, hp1⟩ p' ⟨argumentInProof_409, hEvalIdentity_7⟩
     dsimp only
-    rw [distIdentity_116 G hγ hQ.le hq _ _ (hl p hp0 hp1) (hl p' hConstantCoeffEqZero_3 hEvalIdentity_7), key p hp1, key p' hEvalIdentity_7]
+    rw [distIdentity_116 G hγ hQ.le hq _ _ (hl p hp0 hp1) (hl p' argumentInProof_409 hEvalIdentity_7), key p hp1, key p' hEvalIdentity_7]
   · have h1 : 1 - l ≠ 0 := by linarith
     have e1 : ((1 - l) • !₂[s, 0] + l • Q : EuclideanPlane) 1 / Q 1 = l := by simp [hQ.ne']
     dsimp only

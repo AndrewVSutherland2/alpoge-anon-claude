@@ -58,9 +58,9 @@ section ComputableFactorialCondition
 variable {A : SubmoduleMaskElimMaskData} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι]
 
 theorem affineHeightEqSum (K : RealDepData A n) {σ : Type} [Fintype σ] (z : σ → ℝ) (a : σ × Fin n → ℝ≥0) :
-    K.affineHeightImpl z a = ∑ p, (a p : ℝ) * ((((p.2 : ℕ) : ℝ) + 1) * K.S.κ * z p.1) := by
+    K.depthWeightedSum z a = ∑ p, (a p : ℝ) * ((((p.2 : ℕ) : ℝ) + 1) * K.S.κ * z p.1) := by
   rw [Fintype.sum_prod_type]
-  unfold RealDepData.affineHeightImpl Ultralimits.eNNRealLeMetric
+  unfold RealDepData.depthWeightedSum Ultralimits.eNNRealLeMetric
   refine Finset.sum_congr rfl fun α _ => ?_
   rw [Finset.sum_mul]
   refine Finset.sum_congr rfl fun j _ => ?_
@@ -72,7 +72,7 @@ theorem mulLeLam_5 {K : RealDepData A n} (hK : K.LamLowDepData) {m z : ℝ} (hm0
     (hz : z ≤ 5 / 2 * (K.J / (K.Q : ℝ) ^ 12)) :
     m * K.S.κ * z ≤ K.Q * (2 / 5 * K.lam ^ 2) * (5 / 2 * (K.J / (K.Q : ℝ) ^ 12)) := by
   have hκ := K.S.hValueNonneg_3
-  have hκ' : K.S.κ ≤ 2 / 5 * K.lam ^ 2 := hK.zilberPinkHeightsIdentity.2
+  have hκ' : K.S.κ ≤ 2 / 5 * K.lam ^ 2 := hK.kappa_bounds.2
   have h1 : m * K.S.κ ≤ K.Q * (2 / 5 * K.lam ^ 2) := mul_le_mul hm hκ' hκ hK.starPos.le
   exact mul_le_mul h1 hz hz0Impl (mul_nonneg hK.starPos.le (by positivity))
 
@@ -215,7 +215,7 @@ theorem depInjective : DepConditionHeightTransferCondition_4 := by
       mul_nonneg (mul_nonneg hK.starPos.le (by positivity)) (mul_nonneg (by norm_num)
         (div_nonneg hK.valuePos_3.le (hK.powStrictBound_2 12).le))
     have inlInr : (0 : ℝ) ≤ N := Nat.cast_nonneg N
-    have h1 : (N : ℝ) * K.affineHeightImpl (logHeightLeFinrank_2 K dep ∘ algebraMapIdentity K dep τ) (G.wt dep s t) =
+    have h1 : (N : ℝ) * K.depthWeightedSum (logHeightLeFinrank_2 K dep ∘ algebraMapIdentity K dep τ) (G.wt dep s t) =
         ∑ p : matrixInProof_2 dep × Fin n, (N : ℝ) * ((G.wt dep s t p : ℝ) *
             ((((p.2 : ℕ) : ℝ) + 1) * K.S.κ * logHeightLeFinrank_2 K dep (algebraMapIdentity K dep τ p.1))) := by
       rw [affineHeightEqSum, Finset.mul_sum]
@@ -296,7 +296,7 @@ theorem varArithmeticDep_3 : DepConditionCondition_5 := by
   have hR := liouvilleInProof K dep τ hK hS
   have hG := liouvilleInProof_4 K dep τ hK hS
   have L := liouvilleInProof_2 K hK R.F (K.mvPolynomialIffEval (matrixInProof_2 dep))
-  have evalEqZero_3 : K.S.FamImpl R.F ((10 : ℕ) * K.π) :=
+  have argumentInProof_464 : K.S.FamImpl R.F ((10 : ℕ) * K.π) :=
     ((liouvilleInProof_5 K hK).2 R.F (logHeightLeFinrank_2 K dep ∘ algebraMapIdentity K dep τ) R.depFilter hR.card.2.2).1
       (fun α => (hR.size (algebraMapIdentity K dep τ α)).2) 10 (by norm_num)
   have hΘ : K.subsemiringMvPolynomial R.F (K.mvPolynomialIffEval (matrixInProof_2 dep)) (polynomialMvPolynomial K dep τ ω) (R.Θ ω) (K.erImpl 60) 100 1 := R.depMatrix ω
@@ -313,9 +313,9 @@ theorem varArithmeticDep_3 : DepConditionCondition_5 := by
       _ ≤ K.Q ^ 59 := hK.powBoundInProof_13 (by norm_num)
   have q0 : 1 + 1 ≤ K.Q ^ 59 :=
     le_trans (by norm_num) (le_trans hK.hLe_4 (Nat.le_self_pow (by norm_num) _))
-  have hLiouvilleIdentity := liouvilleInProof_3 K hK R.F _ _ _ _ _ _ _ 100 10 _ _ evalEqZero_3 hΘ hxNImpl (by norm_num) (by norm_num) hLtOfLeOfLtIdentity_3
-  have derivationRatFunc_2 := liouvilleInProof_3 K hK R.F _ _ _ _ _ _ _ 10 10 _ _ evalEqZero_3 hx hx (by norm_num) (by norm_num) hMulEqZeroIdentity
-  have hTotalDegreeEqBy_2 := liouvilleInProof_3 K hK R.F _ _ _ _ _ _ _ 100 100 _ _ evalEqZero_3 hΘ hΘ (by norm_num) (by norm_num) q0
+  have hLiouvilleIdentity := liouvilleInProof_3 K hK R.F _ _ _ _ _ _ _ 100 10 _ _ argumentInProof_464 hΘ hxNImpl (by norm_num) (by norm_num) hLtOfLeOfLtIdentity_3
+  have derivationRatFunc_2 := liouvilleInProof_3 K hK R.F _ _ _ _ _ _ _ 10 10 _ _ argumentInProof_464 hx hx (by norm_num) (by norm_num) hMulEqZeroIdentity
+  have hTotalDegreeEqBy_2 := liouvilleInProof_3 K hK R.F _ _ _ _ _ _ _ 100 100 _ _ argumentInProof_464 hΘ hΘ (by norm_num) (by norm_num) q0
   have hOneDistinct_2 : ∀ β : FamElimInrDepNilData dep, (0 : ℝ≥0) ≤ 1 ∧ ω (G.FamElimInrDepNilData.submatrixIdentity β) ≤ 1 := fun β => by
     refine ⟨zero_le_one, ?_⟩
     rcases hω (G.FamElimInrDepNilData.submatrixIdentity β) with h | h <;> rw [h]
@@ -340,7 +340,7 @@ theorem varArithmeticDep_3 : DepConditionCondition_5 := by
     have := hK.powLeF (i := 0) (j := 14) (by norm_num)
     rw [pow_zero, mul_one] at this
     exact mul_le_mul_of_nonneg_right this hLamNonneg_2
-  have countableAlgebraicNumbers : 100 * K.lam ≤ (K.Q : ℝ) * K.lam := mul_le_mul_of_nonneg_right hQ hLamNonneg_2
+  have argumentInProof_456 : 100 * K.lam ≤ (K.Q : ℝ) * K.lam := mul_le_mul_of_nonneg_right hQ hLamNonneg_2
   have matrixInProof_52 : ((K.Q ^ 13 : ℕ) : ℝ) * K.erImpl 50 = K.erImpl 37 := by
     rw [Nat.cast_pow]; exact hK.powIdentity_4 rfl
   have hnx : radius x.shiftByNegFirstMoment ≤ K.Q * K.lam := by
@@ -359,7 +359,7 @@ theorem varArithmeticDep_3 : DepConditionCondition_5 := by
   rw [isIntegralInProof_183] at hdc
   have cN : (((K.Q ^ 13 : ℕ) : ℝ≥0) : ℝ) = (K.Q : ℝ) ^ 13 := by
     rw [NNReal.coe_natCast, Nat.cast_pow]
-  have differentiableOnEqExp : 0 < Real.log (q : ℕ) := Real.log_pos (by exact_mod_cast q.2.one_lt)
+  have argumentInProof_397 : 0 < Real.log (q : ℕ) := Real.log_pos (by exact_mod_cast q.2.one_lt)
   have hm1 : (1 : ℝ) ≤ m := by exact_mod_cast hg.pos
   have hu0 : 0 ≤ (m : ℝ) * Real.log (q : ℕ) := by positivity
   have hIntegrableIdentity : (m : ℝ) * Real.log (q : ℕ) ≤ K.L :=
@@ -384,7 +384,7 @@ theorem varArithmeticDep_3 : DepConditionCondition_5 := by
       refine ((A.natDegreeNeEval_2 q).integralIdentityIdentity _ _).1.trans_eq ?_
       rw [← negAddRevEq_2, dist_comm, RadialMetricAction.distIdentity_4, L2Filtration.eqOrNeFieldSimpEq, RadialMetricAction.valuationIdentity_3,
         NNReal.coe_natCast]
-    have h₁ := mul_le_mul_of_nonneg_left hd differentiableOnEqExp.le
+    have h₁ := mul_le_mul_of_nonneg_left hd argumentInProof_397.le
     have h₂ : (m : ℝ) * Real.log (q : ℕ) * radius (R.Θ ω).shiftByNegFirstMoment ≤ K.L * radius (R.Θ ω).shiftByNegFirstMoment :=
       mul_le_mul_of_nonneg_right hIntegrableIdentity (valueNonneg _)
     have h₃ := mul_le_mul_of_nonneg_left triImpl hL0Impl.le
@@ -405,7 +405,7 @@ theorem varArithmeticDep_3 : DepConditionCondition_5 := by
       my.2.1 mΘ.2.1 (pow_pos (by linarith [hK.hLe_4]) _)
     rw [NNReal.coe_natCast] at g2
     have hLogEqBy_32 : ((K.Q ^ 24 : ℕ) : ℝ) = (K.Q : ℝ) ^ 24 := Nat.cast_pow _ _
-    have hcol : A.B.scalarColumnImage q (((K.Q ^ 24 : ℕ) : ℝ≥0) • R.y₀) (R.Θ ω) ≤ 1 / (K.Q : ℝ) ^ 60 :=
+    have hcol : A.B.localBoxSumDefect q (((K.Q ^ 24 : ℕ) : ℝ≥0) • R.y₀) (R.Θ ω) ≤ 1 / (K.Q : ℝ) ^ 60 :=
       hclImpl.trans hK.tr.2
     have hm0 : (0 : ℝ) ≤ m := by linarith
     have hcd : 2 * A.B.matrixSupportMonomial q ((m : ℝ≥0) • R.Θ ω) ((m : ℝ≥0) • R.y₀) ≤
@@ -445,7 +445,7 @@ theorem varArithmeticDep_3 : DepConditionCondition_5 := by
     set cd := A.B.matrixSupportMonomial q ((m : ℝ≥0) • R.Θ ω) ((m : ℝ≥0) • R.y₀) with hCEqAdd
     have hSquarefreeIdentity_2 : Real.log (q : ℕ) * (radius v.shiftByNegFirstMoment * √(2 * cd)) ≤
         radius v.shiftByNegFirstMoment * (28 / 10 * (K.erImpl 11 * K.J)) := by
-      have h₁ := mul_le_mul_of_nonneg_left hsq (mul_nonneg differentiableOnEqExp.le hValuationLeOne)
+      have h₁ := mul_le_mul_of_nonneg_left hsq (mul_nonneg argumentInProof_397.le hValuationLeOne)
       have h₂ := mul_le_mul_of_nonneg_left hS2 hValuationLeOne
       calc Real.log (q : ℕ) * (radius v.shiftByNegFirstMoment * √(2 * cd))
           = Real.log (q : ℕ) * radius v.shiftByNegFirstMoment * √(2 * cd) := by ring
@@ -498,7 +498,7 @@ theorem varArithmeticDep_3 : DepConditionCondition_5 := by
       have h₃ : 0 ≤ K.erImpl 11 * K.J := by positivity
       linarith
     have hEImpl := mul_le_mul_of_nonneg_left hE hValuationLeOne
-    have subalgebraCoreCondition := mul_le_mul_of_nonneg_left g1 differentiableOnEqExp.le
+    have subalgebraCoreCondition := mul_le_mul_of_nonneg_left g1 argumentInProof_397.le
     have hIsIntegralEqBy_4 := mul_le_mul_of_nonneg_left hip hu0
     linarith
 

@@ -209,14 +209,14 @@ theorem existsIsLUB_2 [BoundedOrder L] (s : Set L) : ∃ b, IsLUB s b := by
   exact Set.forall_mem_range.2 fun t => Finset.sup_le fun a _ => hc a.2
 theorem existsIsGLB_2 [BoundedOrder L] (s : Set L) : ∃ b, IsGLB s b :=
   @existsIsLUB_2 Lᵒᵈ _ evalIdentity_3 _ s
-def isAlgClosedIsLocalRing (s : Set L) : Set L := {a | ∀ ε > 0, ∃ b ∈ s, rankDistance a b < ε}
-theorem sInclusion_2 (s : Set L) : s ⊆ isAlgClosedIsLocalRing s := fun a ha ε hε => ⟨a, ha, by rwa [valueEqZero_30]⟩
-theorem sInclusionAntisymmEq (s : Set L) : isAlgClosedIsLocalRing (isAlgClosedIsLocalRing s) = isAlgClosedIsLocalRing s := by
+def rankClosure (s : Set L) : Set L := {a | ∀ ε > 0, ∃ b ∈ s, rankDistance a b < ε}
+theorem sInclusion_2 (s : Set L) : s ⊆ rankClosure s := fun a ha ε hε => ⟨a, ha, by rwa [valueEqZero_30]⟩
+theorem sInclusionAntisymmEq (s : Set L) : rankClosure (rankClosure s) = rankClosure s := by
   refine (sInclusion_2 _).antisymm' fun a ha ε hε => ?_
   obtain ⟨b, hb, hab⟩ := ha _ (half_pos hε)
   obtain ⟨c, hc, hbc⟩ := hb _ (half_pos hε)
   exact ⟨c, hc, by linarith [relBound_4 a b c]⟩
-theorem supClosedInProof {s : Set L} (h : SupClosed s) : SupClosed (isAlgClosedIsLocalRing s) := by
+theorem supClosedInProof {s : Set L} (h : SupClosed s) : SupClosed (rankClosure s) := by
   intro a ha b hb ε hε
   obtain ⟨a', ha', h₁⟩ := ha _ (half_pos hε)
   obtain ⟨b', hb', h₂⟩ := hb _ (half_pos hε)
@@ -224,7 +224,7 @@ theorem supClosedInProof {s : Set L} (h : SupClosed s) : SupClosed (isAlgClosedI
   have h₃ := relIdentityAddLeAddLe_2 b b' a'
   rw [sup_comm b, sup_comm b'] at h₃
   linarith [relBound_4 (a ⊔ b) (a' ⊔ b) (a' ⊔ b'), relIdentityAddLeAddLe_2 a a' b]
-theorem infClosedInProof {s : Set L} (h : InfClosed s) : InfClosed (isAlgClosedIsLocalRing s) := by
+theorem infClosedInProof {s : Set L} (h : InfClosed s) : InfClosed (rankClosure s) := by
   intro a ha b hb ε hε
   obtain ⟨a', ha', h₁⟩ := ha _ (half_pos hε)
   obtain ⟨b', hb', h₂⟩ := hb _ (half_pos hε)

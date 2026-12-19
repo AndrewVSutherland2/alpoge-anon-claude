@@ -1,7 +1,7 @@
 module
 
-public import P.Framework.PointHyperplaneModels.ProjectiveLineConfigurations.FinitePlaceLeInfinitePlace
-public import P.Framework.PointHyperplaneModels.ProjectiveLineConfigurations.LogHeightLeFinrank
+public import P.Framework.PointHyperplaneModels.ProjectiveLineConfigurations.EventuallyLeRankE
+public import P.Framework.PointHyperplaneModels.ProjectiveLineConfigurations.EventuallyRankELe
 public import P.Framework.PointHyperplaneModels.ProjectiveLineConfigurations.OnePointStep
 public import P.Framework.PointHyperplaneModels.ProjectiveLineConfigurations.Submodule
 import P.Framework.PointHyperplaneModels.ProjectiveLineConfigurations.SumIdentity
@@ -20,9 +20,9 @@ theorem ComputableIrreducibleCondition.sumIdentity_158 (P : ComputableIrreducibl
   CoeffConditionEvalEvalCondition.sumIdentity_158 P P.onePointInfty_5
 theorem ComputableIrreducibleCondition.sumIdentity_128 (P : ComputableIrreducibleCondition p M) : ∑ j, (P.onePointOnePoint j).firstMoment + ∑ a, ∑ b, (P.onePointInfty_2 a b).firstMoment =
     (p + 1) * (P.c.z.firstMoment + ∑ j, ∑ a, (P.z j a).firstMoment) := CoeffConditionEvalEvalCondition.sumIdentity_128 P
-theorem ComputableIrreducibleCondition.countImpl (P : ComputableIrreducibleCondition p M) : ∑ j, radius (P.onePointOnePoint j) ^ 2 + ∑ a, ∑ b, radius (P.onePointInfty_2 a b) ^ 2 -
+theorem ComputableIrreducibleCondition.sum_radius_sq_sub_le (P : ComputableIrreducibleCondition p M) : ∑ j, radius (P.onePointOnePoint j) ^ 2 + ∑ a, ∑ b, radius (P.onePointInfty_2 a b) ^ 2 -
     p * (radius P.c.z ^ 2 + ∑ j, ∑ a, radius (P.z j a) ^ 2) ≤ radius P.AddSubmonoidIsFormCondition ^ 2 := by
-  obtain ⟨n, h₁, h₂⟩ := (P.finitePlaceLeInfinitePlace.and P.logHeightLeFinrank_3).exists
+  obtain ⟨n, h₁, h₂⟩ := (P.eventually_le_rank_E.and P.eventually_rank_E_le).exists
   have h := h₁.trans h₂
   have hc : (Fintype.card (OnePoint (ZMod p)) : ℝ) = p + 1 := by
     have : Fintype.card (OnePoint (ZMod p)) = Fintype.card (Option (ZMod p)) := Fintype.card_congr (Equiv.refl _)
@@ -42,5 +42,5 @@ theorem finsuppEqAdd (f : ℕ) (c : TopIntSmulSubData M) (z : OnePoint (ZMod p) 
     ∑ j, radius (submoduleInProof_34 p (onePoint_7 p K) (onePoint_12 z₀ z j)) ^ 2 + ∑ a, ∑ b, radius (submoduleInProof_34 p (onePoint_7 p K) (onePoint_13 z a b)) ^ 2 -
         p * (radius z₀ ^ 2 + ∑ j, ∑ a, radius (z j a) ^ 2) ≤
       radius (frobeniusLimit p (onePoint_7 p K) (onePoint_6 p fun j => (submoduleInProof_34 p (onePoint_7 p K) (onePoint_12 z₀ z j)).subInProof_12 f OnePoint.infty c) s ⊞₂
-        (p : ℝ≥0) • valuationBound_151) ^ 2 := CoeffConditionEvalEvalCondition.lhsLeRhs ComputableIrreducibleCondition.countImpl ComputableIrreducibleCondition.onePointInfty_5 f c z s
+        (p : ℝ≥0) • valuationBound_151) ^ 2 := CoeffConditionEvalEvalCondition.lhsLeRhs ComputableIrreducibleCondition.sum_radius_sq_sub_le ComputableIrreducibleCondition.onePointInfty_5 f c z s
 end ArithmeticProofFramework.ResidueGeometry

@@ -36,7 +36,7 @@ private theorem valuationLtOne_50 {Q : valuationSubringInProof k K} {a : K} (ha 
   exact absurd ha (not_lt.2 h1)
 
 private theorem oneIdentity_386 (Q : valuationSubringInProof k K) {n : ℕ} {f : ℕ → K} {t : K}
-    (hfnImpl : f n = 1) (hf : ∀ j ≤ n, Q.1 (f j) ≤ 1) (rEqZero : Q.1 (f 0) = 1)
+    (hfnImpl : f n = 1) (hf : ∀ j ≤ n, Q.1 (f j) ≤ 1) (argumentInProof_438 : Q.1 (f 0) = 1)
     (ht : ∑ j ∈ Finset.range (n + 1), f j * t ^ j = 0) : Q.1 t = 1 := by
   have hle : Q.1 t ≤ 1 := by
     refine le_of_not_gt fun hlt => ?_
@@ -74,7 +74,7 @@ private theorem oneIdentity_386 (Q : valuationSubringInProof k K) {n : ℕ} {f :
     rw [map_mul]
     exact (mul_le_of_le_one_left' (hf (j + 1) (by omega))).trans_lt
       ((valuationBound_52 hle (by omega)).trans_lt hlt)
-  rw [rEqZero] at h0
+  rw [argumentInProof_438] at h0
   exact lt_irrefl _ h0
 
 private theorem rangeEqZero_21 {n : ℕ} {f : ℕ → K} {a u W : K} (hu : u ≠ 0) (hW : W ≠ 0)

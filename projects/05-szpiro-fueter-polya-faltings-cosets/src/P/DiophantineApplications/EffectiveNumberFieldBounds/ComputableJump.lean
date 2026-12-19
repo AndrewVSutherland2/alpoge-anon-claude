@@ -89,7 +89,7 @@ namespace Corollaries.EffectiveNumberFieldBounds
 
 open NumberField Arithmetic.V.EffectiveForm
 
-private theorem gcongrLiftCondition {G : ℕ → ℕ} (hG : ValuationCondition G) : ValuationConditionCardCondition G 2 CorollariesCondition_461 :=
+private theorem gcongrLiftCondition {G : ℕ → ℕ} (hG : IsGrowthFunction G) : ValuationConditionCardCondition G 2 CorollariesCondition_461 :=
   liftPolynomialIdentity leadingCoeffHmonic equivFinCardBound_2 gcongrInProof_4
     liftCondition_111 liftCondition_138 liftCondition_177
     liftCondition_113 liftCondition_140 univBiUnion liftCondition_163 hG
@@ -168,13 +168,13 @@ theorem jumpGt_6 {A : ℕ → ℕ → ℕ → ℕ → ℕ} (h : CastRingHomSepar
     PolynomialNatDegreeCondition_5 (jumpInProof_5 fun e H _ n => A e H 1 n) :=
   jumpGt_5 (numberFieldDiscrFinrankSelfGt h)
 
-private theorem liftGtHGGAbsurdGt {G : ℕ → ℕ} (hG : ValuationCondition G) (hR : CastRingHomSeparableCondition_25 (iterate99Pow G 0)) :
+private theorem liftGtHGGAbsurdGt {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hR : CastRingHomSeparableCondition_25 (iterate99Pow G 0)) :
     ValuationConditionCardCondition G 4 fun G' => CorollariesCondition_103 G' ∧ MetricSphereCondition_2 G' :=
   liftGt_6 heightMulHeight_2 leadingCoeffHmonic natDegreeIrreducible
     leTransPowBound_3 hGGDistEqZero hGGAbsurd
     liftCondition_116 hG hR
 
-private theorem collinearCondition {A : ℕ → ℕ → ℕ → ℕ → ℕ} (h : CastRingHomSeparableCondition_4 A) {G : ℕ → ℕ} (hG : ValuationCondition G)
+private theorem collinearCondition {A : ℕ → ℕ → ℕ → ℕ → ℕ} (h : CastRingHomSeparableCondition_4 A) {G : ℕ → ℕ} (hG : IsGrowthFunction G)
     (hA : ∀ b, boxSumStep A b ≤ G b) : ValuationConditionCardCondition G 8 CollinearCondition :=
   liftLeRfl valueNonnegLog heightMulHeight_2 leadingCoeffHmonic
     biUnionLogIdeal equivFinCardBound_2 gcongrInProof_4 hcoeffFinrank

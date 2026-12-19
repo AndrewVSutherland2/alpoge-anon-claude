@@ -53,7 +53,7 @@ def expMin (G : ℕ → ℕ) (δ : ℝ) : ℕ :=
   ⌈Real.exp ((4 + 4 * G (minInProof_8 δ + 1)) / min δ (1 / 4))⌉₊ +
     ⌈((6 * G (G (minInProof_8 δ) + minInProof_8 δ) + 6 : ℕ) : ℝ) ^ (2 / δ)⌉₊
 
-def ValuationConditionExpMinCondition : Prop := ∀ G : ℕ → ℕ, ValuationCondition G → CorollariesCondition_4 G → MvPolynomialTotalDegreeCondition_16 G → MvPolynomialCardCondition_19 → EndConditionMvPolynomialCondition_2 →
+def ValuationConditionExpMinCondition : Prop := ∀ G : ℕ → ℕ, IsGrowthFunction G → CorollariesCondition_4 G → MvPolynomialTotalDegreeCondition_16 G → MvPolynomialCardCondition_19 → EndConditionMvPolynomialCondition_2 →
   EndConditionMvPolynomialCondition → MvPolynomialMvPolynomialCondition_9 → MvPolynomialRingKrullDimCondition → CardCondition_47 (expMin G)
 
 def LiftExpMinCondition : Prop := ∀ G G' : ℕ → ℕ, Lift G G' → ∀ n : ℕ, ⌈factorialInProof_91 (expMin G) (1 / (n + 1))⌉₊ ≤ G' n
@@ -63,10 +63,10 @@ def CardConditionCondition_33 : Prop := ∀ K K' : ℕ → ℕ, (∀ n, K n ≤ 
 def LiftCondition_240 : Prop := ∀ G G' : ℕ → ℕ, Lift G G' → CorollariesCondition_4 G → MvPolynomialTotalDegreeCondition_16 G → CardCondition_40 G'
 
 theorem liftCondition_178 (divisors : Pair.DivisorsCardCondition_2) (measurableSetLeVolume : IteratedPreimageCondition) (jumpGt : CardConditionFactorialCondition_3)
-    (relativeInequalityAt : FactorialCardConditionCondition) (count : MvPolynomialCardCondition_19) (vertical : EndConditionMvPolynomialCondition_2) (score : EndConditionMvPolynomialCondition)
-    (fieldEqCorollaries : MvPolynomialMvPolynomialCondition_9) (isIntegralEqMul : MvPolynomialRingKrullDimCondition) (mvPolynomialLeFinrank : ValuationConditionExpMinCondition) (le : LiftExpMinCondition)
-    (mono : CardConditionCondition_33) : LiftCondition_240 := fun G G' lift fibre aevalEqAlgebraMap =>
+    (argumentInProof_156 : FactorialCardConditionCondition) (count : MvPolynomialCardCondition_19) (vertical : EndConditionMvPolynomialCondition_2) (score : EndConditionMvPolynomialCondition)
+    (fieldEqCorollaries : MvPolynomialMvPolynomialCondition_9) (isIntegralEqMul : MvPolynomialRingKrullDimCondition) (argumentInProof_491 : ValuationConditionExpMinCondition) (le : LiftExpMinCondition)
+    (mono : CardConditionCondition_33) : LiftCondition_240 := fun G G' lift fibre argumentInProof_446 =>
   mono _ G' (le G G' lift) (cardConditionGtFactorial divisors measurableSetLeVolume (expMin G)
-    (mvPolynomialLeFinrank G lift.1 fibre aevalEqAlgebraMap count vertical score fieldEqCorollaries isIntegralEqMul) jumpGt relativeInequalityAt)
+    (argumentInProof_491 G lift.1 fibre argumentInProof_446 count vertical score fieldEqCorollaries isIntegralEqMul) jumpGt argumentInProof_156)
 
 end Arithmetic.IntegerPointCounting.OrderLinearOrderCondition

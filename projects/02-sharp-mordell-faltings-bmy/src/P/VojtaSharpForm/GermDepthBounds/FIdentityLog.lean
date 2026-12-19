@@ -7,7 +7,7 @@ open Arithmetic.WittVectorMethod.NumberFieldSide (MatrixDerivationCondition)
 open Fintype (card)
 
 private theorem powLeLog_37 (a β : ℕ) : 4 * (a ^ 2 + 1) ≤ logInProof_15 0 (arithmeticInProof_35 a β) := by
-  have differentiableOnEqExp : Nat.log 2 (arithmeticInProof_35 a β) = (a + 11) ^ 163 * (β + 1) := by
+  have argumentInProof_397 : Nat.log 2 (arithmeticInProof_35 a β) = (a + 11) ^ 163 * (β + 1) := by
     unfold arithmeticInProof_35
     exact Nat.log_pow (by norm_num) _
   have ha : a ≤ (a + 11) ^ 163 * (β + 1) :=
@@ -15,7 +15,7 @@ private theorem powLeLog_37 (a β : ℕ) : 4 * (a ^ 2 + 1) ≤ logInProof_15 0 (
       _ ≤ (a + 11) ^ 163 := Nat.le_self_pow (by norm_num) _
       _ ≤ (a + 11) ^ 163 * (β + 1) := Nat.le_mul_of_pos_right _ (by omega)
   unfold logInProof_15
-  rw [differentiableOnEqExp]
+  rw [argumentInProof_397]
   generalize (a + 11) ^ 163 * (β + 1) = n at ha ⊢
   have h1 : a + 1 ≤ 2 ^ a := Nat.lt_two_pow_self
   have h2 : 4 * (a ^ 2 + 1) ≤ 2 ^ (a + a + 2) := by

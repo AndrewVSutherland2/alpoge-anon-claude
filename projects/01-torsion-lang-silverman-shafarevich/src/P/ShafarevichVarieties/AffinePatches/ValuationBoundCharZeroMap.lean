@@ -75,11 +75,11 @@ theorem valuationBoundCharZeroMap : CramerGeneratesSolutionsGlobalData → CardF
       refine le_of_eq_of_le (congrArg _ ?_) (le_of_mul_le_mul_right primrecGtUnpair (zero_lt_iff.2 ((map_ne_zero _).2 d0)))
       change ρ₀ _ = _
       rw [map_mul, matrixZModIdentity, map_pow, iioInProof]
-    refine ⟨c, FderivFstVolumeMeasurePreservingTheory.sMemEval (e := e') (P₁.h β) (P₁.u β) ψ τ₁ _ (subringInProof_3 (gen hScIdentity)) (fun _ _ g => g.1) _ sj (fun φ w g finsuppStrictBound Q LatticeSubmoduleCondition => ?_) c hc⟩
+    refine ⟨c, FderivFstVolumeMeasurePreservingTheory.sMemEval (e := e') (P₁.h β) (P₁.u β) ψ τ₁ _ (subringInProof_3 (gen hScIdentity)) (fun _ _ g => g.1) _ sj (fun φ w g argumentInProof_399 Q LatticeSubmoduleCondition => ?_) c hc⟩
     obtain ⟨s, f, f1, f2⟩ := FderivFstVolumeMeasurePreservingTheory.evalDistinct_2 hh hgm Q
     have f3Impl : eval₂ (j : A →+* L) z f = 0 := (f2 L _ z h0).symm.trans (mul_eq_zero_of_left (congrArg Subtype.val LatticeSubmoduleCondition) _)
     have f4 := valuationBound_4 _ _ A E _ _ hScIdentity f inj smImpl ((hp.specIdentity.2 _ _ (f1.map _)).2 ((argInProof f).trans f3Impl)) ℂ φ w g
-    exact (mul_eq_zero.1 ((f2 ℂ φ w finsuppStrictBound).trans f4)).resolve_right (pow_ne_zero _ finsuppStrictBound)
+    exact (mul_eq_zero.1 ((f2 ℂ φ w argumentInProof_399).trans f4)).resolve_right (pow_ne_zero _ argumentInProof_399)
   choose c hc using one'
   obtain ⟨B, hB⟩ := FderivFstVolumeMeasurePreservingTheory.linearIndependentIdentity (X := (Fin p → ℂ) × (Fin r × Fin n → ℂ)) κ c
   refine ⟨B, fun U Φ V w β hU hV => le_of_eq_of_le ?_ (hB V β (fun b i s => P₁.natDegreeIdentity (Φ s.1 : A →+* ℂ) b (w i s) fun a => fderiv ℂ (w i) s (0, Pi.single a 1))

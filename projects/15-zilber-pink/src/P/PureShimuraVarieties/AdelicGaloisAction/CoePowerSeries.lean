@@ -189,10 +189,10 @@ theorem isIntegralToSubring (valuationEqMinpoly : PadicFrobenius.CoprimeSubalgeb
     exact ⟨a, k, ((rep D (S.C D) p).2.1 τ y y' a k).1.map PadicInt.Coe.ringHom.mapMatrix, toNNRealSubmodule τ v₀ y y' a m₀ k⟩,
     m0, (m1 Q hQ).1, (m1 Q hQ).2.1, (m1 Q hQ).2.2, fun u a => ballLtDim p u a (by omega)⟩
   have A := varAtlas valuationEqMinpoly e fun a ha x => ((padDom p u _ finrankEqSubmodule _ a.R a.t ⟨a.aevalMemSubmodule_2, a.tendstoGtCompletion⟩ (e.matrixInProof_50.phi _ a ha).1 a.etaleLam).1 x).imp fun _ => And.right
-  obtain ⟨b, hb, g, -, ι, φ, δ, n, inrLeValuation, natDegreeEqQ, hk, fx, primrecSucc⟩ := A.ord
+  obtain ⟨b, hb, g, -, ι, φ, δ, n, inrLeValuation, natDegreeEqQ, hk, fx, argumentInProof_497⟩ := A.ord
   obtain ⟨f, O, V, l, t, ar, finiteTypeEqSpec, mapMulMulNeZeroEq, hV⟩ := charZeroCharZeroOfInjectiveRingHom_2 p u
   obtain ⟨q, hq⟩ := A.aevalIdentity finrankEqSubmodule (fun a h => hK a ((le_sup_left : _ ≤ _ ⊔ ℚ⟮ζ⟯) h)) hb inrLeValuation aut padDom fn X natDegreeEqQ hk (n2Impl δ ⟨hk.2.2.elim fun β h =>
-    (rank_of_isUnit δ (IsUnit.of_mul_eq_one β h.2.2.1)).trans (Fintype.card_fin _), rfl, hk.2.1⟩ fx) primrecSucc uSInProof f
+    (rank_of_isUnit δ (IsUnit.of_mul_eq_one β h.2.2.1)).trans (Fintype.card_fin _), rfl, hk.2.1⟩ fx) argumentInProof_497 uSInProof f
   have := fun y θ => A.constantCoeffEqAlgebraMap finrankEqSubmodule valuationEqMinpoly adjoinEqIntermediateField padDom rep linearMapMulRight hS (fun γ h => n1 γ h Q hQ) X hb inrLeValuation.isTranscendenceBasisEqTrdeg ar l finiteTypeEqSpec mapMulMulNeZeroEq hV hq (y := y) (θ := θ)
   exact (this y' θ' i' v').trans (this y θ i v).symm
 

@@ -11,7 +11,7 @@ open scoped N.endInProof
 open NormedSpace (exp)
 variable {n : ℕ} {D : Dt} {x x' y u v : MatrixMvPolynomialCondition D.n ℝ} {P P' γ : memPts D.n} {T : ℝ}
 
-theorem isOpenMemTarget (hy : y ∈ D.X) (hu : u ∈ pts D.L) (d : 𝐐[D, y] (u - y) (u - y) < 2 / 3) : u ∈ D.X := by
+theorem isOpenMemTarget (hy : y ∈ D.X) (hu : u ∈ periodPoints D.L) (d : 𝐐[D, y] (u - y) (u - y) < 2 / 3) : u ∈ D.X := by
   have p := yMemPts hy
   have C := addBound_2 hy
   obtain ⟨Y, a, z, b, t, e⟩ := aevalIff_3 p hu
@@ -22,7 +22,7 @@ theorem isOpenMemTarget (hy : y ∈ D.X) (hu : u ∈ pts D.L) (d : 𝐐[D, y] (u
   have tendstoGtAtTop_2 : matrixInProof_21 D.L y *ᵥ z = z := t ▸ matrixEqY
   have submoduleInProof_36 : exp (-ad D.L ℝ Y) *ᵥ z = matrixGtEval D y u := by
     show _ = matrixInProof_21 D.L y *ᵥ u
-    rw [e, ← tendstoGtAtTop_2, mulVec_mulVec z (exp (ad D.L ℝ Y)), e1, ← mulVec_mulVec, sumIffAeval p, tendstoGtAtTop_2]
+    rw [e, ← tendstoGtAtTop_2, mulVec_mulVec z (exp (ad D.L ℝ Y)), e1, ← mulVec_mulVec, mulVec_mulVec_eq_self p, tendstoGtAtTop_2]
   have bu : exp (-ad D.L ℝ Y) *ᵥ u = z := by rw [e, mulVec_mulVec, mul_eq_one_comm.1 (expEqOne_2 _), one_mulVec]
   have psImpl := e2.posSemidef.dotProduct_mulVec_nonneg (u - z)
   rw [← mulVec_mulVec, mulVec_sub, bu, submoduleInProof_36] at psImpl
@@ -42,7 +42,7 @@ theorem isOpenMemTarget (hy : y ∈ D.X) (hu : u ∈ pts D.L) (d : 𝐐[D, y] (u
     generalize 𝐐[D, y] (y - z) (y - z) = ε at k4 ⊢
     simp only [map_sub, LinearMap.sub_apply, C.matrixIdentity_166, C.matrixIdentity_134 (matrixGtEval D y u) u, C.matrixIdentity_134 u z] at psImpl k3 k4
     linarith
-  refine statement_eq_proof_type p b t fun k => ?_
+  refine eq_of_ad_sq_eq_of_det_ne_zero p b t fun k => ?_
   obtain ⟨v, v0, k⟩ := exists_mulVec_eq_zero_iff.2 k
   rw [← subIdentity, add_mulVec, ofNat_mulVec, pow_two, ← mulVec_mulVec, add_comm, add_eq_zero_iff_eq_neg, ← neg_smul] at k
   have k6 := C.mvPowerSeriesDvdDiagonal (y - z) ⁅y - z, v⁆
@@ -72,7 +72,7 @@ theorem equivPerm_21 (m : x ∈ D.X) (m' : x' ∈ D.X) (h1 : ∀ i j k, (elimInP
   have H : MvPolynomialIsHomogeneousCondition D.L (idealIdentity ℝ (P' * P⁻¹)) := aevalInProof_4 fun u v => by
     rw [← (elimInProof_5 P).sum_repr u, ← (elimInProof_5 P).sum_repr v]
     simp only [sum_lie, lie_sum, smul_lie, lie_smul, mulVec_sum, mulVec_smul, k, idealIdentityEqElim]
-  refine ratLog H m (isOpenMemTarget m' (H.pts (idealIdentityIdentity _).1 (yMemPts m)) h3) fun p q => ?_
+  refine ratLog H m (isOpenMemTarget m' (H.mulVec_mem_periodPoints (idealIdentityIdentity _).1 (yMemPts m)) h3) fun p q => ?_
   rw [Units.val_mul, ← P.mul_inv, ← sub_mul, mul_apply]
   exact Finset.dvd_sum fun k _ => Dvd.dvd.mul_right (Int.ModEq.dvd (h2 p k).symm) _
 
@@ -124,7 +124,7 @@ theorem MatrixEncardCondition.ackMembership (s : MatrixEncardCondition D x P T) 
 theorem MatrixEncardCondition.mvPolynomialEqAeval (s : MatrixEncardCondition D x P T) (l : D.n ≤ n) (j : ℕ) (i : Fin D.n) : (T ^ j * (elimInProof_5 P).repr x i) ^ 2 ≤ T ^ (j + j + (n + eeImpl n)) :=
   (mul_pow _ _ 2).trans_le (forallFinTwoSignIdentityMap s.2.1 (powBoundInProof_67 s.2.1 (pow_nonneg (by linarith [s.2.1]) j) le_rfl)
     (s.isTranscendenceBasisEqTrdeg l ((negMulNegMulAssocLe (yMemPts s.1)).trans (powBoundInProof_40 l s.2.1)) i) (sq_nonneg _))
-theorem subgroupEquivEval (l : D.n ≤ n) (t : 2 ≤ T) {q : ℝ} (z : 0 ≤ q) (h : q ≤ T ^ 1) : D.n ^ 2 * q ≤ T ^ (n + n + 1) :=
+theorem sq_mul_le_pow (l : D.n ≤ n) (t : 2 ≤ T) {q : ℝ} (z : 0 ≤ q) (h : q ≤ T ^ 1) : D.n ^ 2 * q ≤ T ^ (n + n + 1) :=
   forallFinTwoSignIdentityMap t (powBoundInProof_67 t (Nat.cast_nonneg _) (powBoundInProof_40 l t)) h z
 
 def e2 (n : ℕ) : ℕ := (eeImpl n + 3 * n + 2 + 3) * (3 * (n * (n * n)))
@@ -152,7 +152,7 @@ theorem idealInclusion (l : D.n ≤ n) (t : 2 ≤ T) {A ι : Type} [Fintype ι] 
         (by norm_num))
     · rw [elimIdentity_37]
       exact k (.inl (2, i, i, i))
-    · have := subgroupEquivEval l t ((addBound_2 (s a').1).valueNonneg_12 _) ((s a').ackMembership i)
+    · have := sq_mul_le_pow l t ((addBound_2 (s a').1).valueNonneg_12 _) ((s a').ackMembership i)
       linarith [linearMapAddApply t this this, show (T ^ (n + 1)) ^ 2 = T ^ (n + n + 1 + 1) by ring]
 
 end PureShimura.InvariantKernel.U

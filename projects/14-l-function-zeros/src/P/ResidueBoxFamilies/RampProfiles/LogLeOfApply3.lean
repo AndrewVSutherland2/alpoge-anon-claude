@@ -4,7 +4,7 @@ public import P.ResidueBoxFamilies.RampProfiles.NeZeroMatrixSubringBoxData
 public import P.ResidueBoxFamilies.RampProfiles.ThinNEq
 public import P.ResidueBoxFamilies.RampProfiles.AddBoundThinThinData
 public import P.ResidueBoxFamilies.RampProfiles.Quantitative
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition
+public import P.ResidueBoxFamilies.RampProfiles.ExistsApproximant
 public import P.ResidueBoxFamilies.RampProfiles.OrderReductionHypotheses2
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.ExistsOneDivInvAnti
 public import P.ResidueBoxFamilies.RampProfiles.ExistsNeZeroMeasurableCondition
@@ -35,7 +35,7 @@ theorem logLeOfApply_3 (hH : NeZeroMeasurableConditionCondition) : ∃ naturalIn
   have hcF : cF + 11 ≤ c := le_trans (le_max_left _ _) hc
   have hLeTransIdentity_179 : 2500 ≤ c := le_trans (le_max_right _ _) hc
   intro Θ B x w sc h η β m r σ₀ _ g q q₁ k₀ D R o e U δ δ₁ subringInProof_5 neZeroSubring em hY
-  have hS := hY.isDedekindDomainNeIsIntegral
+  have hS := hY.scales
   have hSt := hY.step
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := by linarith [sc.tEqLeSelfPowLe]
   have hT0Impl : (0 : ℝ) < sc.T := by linarith [sc.tEqLeSelfPowLe]

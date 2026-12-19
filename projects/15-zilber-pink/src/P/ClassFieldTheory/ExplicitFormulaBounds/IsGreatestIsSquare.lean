@@ -1,7 +1,7 @@
 import Mathlib
 import P.ClassFieldTheory.KummerIndexBounds.NumberFieldCondition
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 open NumberField IsDedekindDomain Filter Topology
 
@@ -164,4 +164,4 @@ def NumberFieldMvPolynomialCondition_102 (C : ℝ) : Prop :=
 
 end
 
-end DeductionImpl
+end ClassFieldTheory

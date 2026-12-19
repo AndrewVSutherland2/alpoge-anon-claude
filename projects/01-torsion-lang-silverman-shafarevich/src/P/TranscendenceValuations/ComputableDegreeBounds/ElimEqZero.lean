@@ -26,7 +26,7 @@ theorem adjoinSubalgebra_2 [Algebra Ω R] (h : MvPolynomialAevalCondition Ω R) 
   exact mem_bot.2 (minpoly.mem_range_of_degree_eq_one Ω a (Polynomial.degree_eq_one_of_irreducible_of_root (minpoly.irreducible al.isIntegral) r))
 
 theorem vanishingIdealIff (pow : NumberFieldSubfieldCondition) (fpImpl : GeneralTypeIntermediateField) [CharZero k] [CharZero Ω] [Algebra k Ω] [Algebra Ω R]
-    (fromBlocksIdentity : ∀ (W : Type) [Field W] [Algebra k W], GeneralType k W → MvPolynomialAevalCondition k W → Algebra.IsAlgebraic k W) (a : MvPolynomialAevalCondition k Ω) (b : MvPolynomialAevalCondition Ω R) (g : GeneralType Ω R) : Algebra.IsAlgebraic Ω R := by
+    (argumentInProof_473 : ∀ (W : Type) [Field W] [Algebra k W], GeneralType k W → MvPolynomialAevalCondition k W → Algebra.IsAlgebraic k W) (a : MvPolynomialAevalCondition k Ω) (b : MvPolynomialAevalCondition Ω R) (g : GeneralType Ω R) : Algebra.IsAlgebraic Ω R := by
   let _ : Algebra k R := ((algebraMap Ω R).comp (algebraMap k Ω)).toAlgebra
   have : IsScalarTower k Ω R := .of_algebraMap_eq' rfl
   obtain ⟨n, h⟩ := fpImpl k Ω R (adjoinSubalgebra_2 b) g
@@ -34,15 +34,15 @@ theorem vanishingIdealIff (pow : NumberFieldSubfieldCondition) (fpImpl : General
   let _ : Algebra k L := ((algebraMap Ω L).comp (algebraMap k Ω)).toAlgebra
   have : IsScalarTower k Ω L := .of_algebraMap_eq' rfl
   obtain ⟨W, subalgebraEqTop, al⟩ := h (n + 1) n.le_succ L ι p
-  have w := fromBlocksIdentity W subalgebraEqTop (adjoinSubalgebra W.val (adjoinAlgebraMapInProof a ((pow.2 Ω R g.1 (adjoinSubalgebra_2 b) L _ ι p).2.2.1 b)))
+  have w := argumentInProof_473 W subalgebraEqTop (adjoinSubalgebra W.val (adjoinAlgebraMapInProof a ((pow.2 Ω R g.1 (adjoinSubalgebra_2 b) L _ ι p).2.2.1 b)))
   have := isAlgebraic_adjoin (K := Ω) (S := (W : Set L)) fun x m => (((w.1 ⟨x, m⟩).algHom W.val).tower_top Ω).isIntegral
   have := Algebra.IsAlgebraic.trans Ω (adjoin Ω (W : Set L)) L
   exact .of_injective (ι 0) (ι 0).injective
 
-theorem elimEqZero_2 (pow : UniformBounds.NumberFieldSubfieldCondition) (fpImpl : UniformBounds.GeneralTypeIntermediateField) (fromBlocksIdentity : UniformBounds.CharZeroGeneralTypeCondition) : UniformBounds.CharZeroIntermediateFieldCondition_40 := by
+theorem elimEqZero_2 (pow : UniformBounds.NumberFieldSubfieldCondition) (fpImpl : UniformBounds.GeneralTypeIntermediateField) (argumentInProof_473 : UniformBounds.CharZeroGeneralTypeCondition) : UniformBounds.CharZeroIntermediateFieldCondition_40 := by
   intro Ω R _ _ _ _ _ a b
   refine ⟨adjoinSubalgebra_2 b, fun C g => eq_bot_iff.2 fun x m => adjoinSubalgebra_2 b x (((vanishingIdealIff pow fpImpl (fun W _ i => ?_) a (adjoinSubalgebra C.val b) g).1 ⟨x, m⟩).algHom C.val)⟩
   have := charZero_of_injective_algebraMap (algebraMap ℚ W).injective
   obtain rfl := Subsingleton.elim i DivisionRing.toRatAlgebra
-  exact fromBlocksIdentity W
+  exact argumentInProof_473 W
 end UniformBounds.ToRatAlgebraDivisionRingTheory

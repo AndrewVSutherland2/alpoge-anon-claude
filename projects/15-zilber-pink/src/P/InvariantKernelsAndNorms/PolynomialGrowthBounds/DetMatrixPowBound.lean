@@ -33,12 +33,12 @@ theorem powBoundInProof_1944 (c₀ c₁ c₂ c₃ n m : ℕ) (h : c₀ + c₁ + 
     fun W w => mu (mu (co w) (evalIdentity_4 (mu (co w) (o W)))) (o W),
     fun W w => ad w le_rfl (ad w (mu le_rfl (ad w (ad w (co w) (mu (co w) (o W))) le_rfl)) (mu (co w) (o W)))⟩
   nlinarith [Nat.mul_le_mul (show c₁ ≤ m by omega) (show c₃ ≤ m by omega)]
-theorem detMatrixPowBound (cn : BasisAevalIdentityCondition) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (addBound_3 : F.LieSubmoduleCondition) (rangeLeStar : MvPolynomialTopCondition_63) (detMatrix : MatrixSubringCondition_2) (subringEqOne : MvPolynomialTopCondition_29) (existsCastSubmatrix : MvPolynomialTopCondition_74) : PureShimura.AevalIdentityDenseConditionCondition.MvPolynomialFamCondition := fun η hValuePos_3 D₀ y₀ t₀ C n => by
+theorem detMatrixPowBound (cn : BasisAevalIdentityCondition) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (addBound_3 : F.LieSubmoduleCondition) (rangeLeStar : MvPolynomialTopCondition_63) (detMatrix : MatrixSubringCondition_2) (subringEqOne : MvPolynomialTopCondition_29) (argumentInProof_466 : MvPolynomialTopCondition_74) : PureShimura.AevalIdentityDenseConditionCondition.MvPolynomialFamCondition := fun η hValuePos_3 D₀ y₀ t₀ C n => by
   classical
   obtain ⟨⟨c₀, _, -, h0⟩, c₂, h2⟩ := rangeLeStar D₀ y₀ t₀ C n, detMatrix D₀ C.existsMvPolynomialIdeal.1 n
-  obtain ⟨⟨c₃, _, -, h3⟩, c₁, _, -, h1⟩ := subringEqOne D₀ y₀ t₀ C n, existsCastSubmatrix η hValuePos_3 D₀ y₀ t₀ C n
+  obtain ⟨⟨c₃, _, -, h3⟩, c₁, _, -, h1⟩ := subringEqOne D₀ y₀ t₀ C n, argumentInProof_466 η hValuePos_3 D₀ y₀ t₀ C n
   obtain ⟨a₁, a₂, a₃, p0, p1, p2, p3Impl⟩ := powBoundInProof_1944 c₀ c₁ c₂ c₃ n _ rfl
-  have b₀ : PureShimuraBounds.SizeBounds.RelativeInequalityAt ((PureShimuraBounds.SizeBounds.ZcImpl D₀ y₀ t₀).depGt ((PureShimuraBounds.SizeBounds.subringInProof_5 n).depGt (PureShimuraBounds.SizeBounds.idealMvPolynomial_2 η)))
+  have b₀ : PureShimuraBounds.SizeBounds.SizeBoundAt ((PureShimuraBounds.SizeBounds.ZcImpl D₀ y₀ t₀).depGt ((PureShimuraBounds.SizeBounds.subringInProof_5 n).depGt (PureShimuraBounds.SizeBounds.idealMvPolynomial_2 η)))
     (PureShimuraBounds.SizeBounds.subringInProof_5 ((c₀ + c₁ + c₂ + c₃ + n + 9) * (c₀ + c₁ + c₂ + c₃ + n + 9))) (PureShimuraBounds.SizeBounds.mvPolynomialInProof_3 80) := inferInstance
   refine .intro (a₁ + c₁ + a₃ + 1) (b := ⟨fun R s => Nat.le_trans p0 (b₀.le R s)⟩)
     ⟨(), trivial, fun D ι X t s hn b E Γ Y B k β F L hB hValuePos_27 hF => ?_⟩
@@ -108,12 +108,12 @@ theorem detMatrixPowBound (cn : BasisAevalIdentityCondition) (addBound_2 : Monod
       · simp only [Pi.smul_apply, Pi.sub_apply, smul_eq_mul]; ring
   have hz := hzkImpl _ κ _ _ (Fintype.card κ) (by positivity) s1 ((Submodule.finrank_le _).trans_eq (Module.finrank_fintype_fun_eq_card ℂ))
   obtain ⟨_, d⟩ := finrankLeN L.1 fun j f => h2 D ι X Γ Y k j f s hn b L
-  have key := fun existsCastSubmatrix => finrankNeMul (E := EEImpl D Γ) (fun _ _ _ _ _ => by simp) mulMemAdd_6 (toPArithmeticAction D t B)
+  have key := fun argumentInProof_466 => finrankNeMul (E := EEImpl D Γ) (fun _ _ _ _ _ => by simp) mulMemAdd_6 (toPArithmeticAction D t B)
     (of fun p : matrixInProof_25 D t B => a p.1.1 p.1.2.1 p.1.2.2).mulVecLin (k := k) (Q := S ^ c₁) (fun j l g m z => by
       obtain ⟨g, a, rfl⟩ := gIdentity_5 L.1 m
       exact Subtype.ext (funext fun y => h3 D ι X t s hn b E Γ Y j B g L ((Nat.pow_le_pow_left (by omega) _).trans
         ((Nat.le_add_right _ _).trans (q1Impl.trans hB))) a (fun l y u v x => congrFun z ⟨(0, l, y), u, x.1.1, v⟩) y y.2))
-    existsCastSubmatrix fun u hu => by
+    argumentInProof_466 fun u hu => by
       obtain ⟨u, u1, rfl⟩ := gIdentity_5 L.1 hu
       choose! x hx using fun (p : Fin 2 × 𝓛) h => (prodEqMul p.1 p.2 h).1.2 u ⟨unfoldMatrixIff u1.1 _, fun γ g _ y m => arithmeticActionEqCastGt u1 g m.1⟩
       have e : ∀ i l, KInProof D B (t i) l → ∀ y ∈ subgroupRingAut D (matrixInProof_6 l), a i l y ⬝ᵥ (fun q => x q.1 q.2) = u y := fun i l h y m => by
@@ -153,7 +153,7 @@ theorem detMatrixPowBound (cn : BasisAevalIdentityCondition) (addBound_2 : Monod
     change τ * z y i = _
     rw [(powMemAddSubmonoid i ⟨y, x.1.1⟩).trans this]
     exact (Finset.mul_sum _ _ _).trans (Finset.sum_congr rfl fun q _ => by simp only [of_apply]; ring)
-  clear key hz s1 smImpl h0 h2 h3 p1 p2 p3Impl q1Impl hF rangeLeStar detMatrix subringEqOne existsCastSubmatrix addBound_3 addBound_2 l1 d hT T2Impl m1 hB
+  clear key hz s1 smImpl h0 h2 h3 p1 p2 p3Impl q1Impl hF rangeLeStar detMatrix subringEqOne argumentInProof_466 addBound_3 addBound_2 l1 d hT T2Impl m1 hB
   refine (h1 D ι X t s hn b E Γ Y B L k (fun i l y => a i l y ⬝ᵥ x) (hS ▸ q0 _ (by omega))
     (unfoldInProof_4 ⟨fun i l h y m => ⟨?_, fun δ d => ?_⟩, fun l y u v => ?_⟩ T1)).elim
     fun u ⟨w, v, u1, w1Impl, ⟨v1, y, y1Impl, y2⟩, primrecGtUnpair⟩ => ⟨mk u1, adjoinRootMembership u1, w, hS ▸ w1Impl, mk v1, adjoinRootMembership v1, fun z => y2 (congrArg (evalIdentity_24 ⟨y, y1Impl⟩) z), funext fun p =>

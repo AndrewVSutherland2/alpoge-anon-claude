@@ -41,14 +41,14 @@ theorem submonoidEndBound_17 {I : Type} [Fintype I] {e c : BinaryForms.TopIntSmu
     C.inlConditionGtPow h h₁ h₂ (f + i) (hτ _) ((g₁ k).trans s₁)
   obtain ⟨d, hUnionInterDistribRight_2⟩ := C.existsSupportMonomialInlCondition fun k =>
     (p ^ i : ℕ) * ⌊(p : ℝ) ^ f * C.a k⌋ + signType (p ^ i) (τ (C.m k)) (p ^ f * C.a k)
-  have isOpenMemTarget : RealValuedLattice.rankDistance (submonoidEnd_2.submonoidEndSub (f + i) (0 : K) d (submonoidEnd_2.gen (Frobenius.ofPerfectRing K p) f X hX))
+  have argumentInProof_479 : RealValuedLattice.rankDistance (submonoidEnd_2.submonoidEndSub (f + i) (0 : K) d (submonoidEnd_2.gen (Frobenius.ofPerfectRing K p) f X hX))
       (submonoidEnd_2.submonoidEndSub (f + i) (0 : K) c (submonoidEnd_2.gen (Frobenius.ofPerfectRing K p) f X hX)) ≤ 4 * val (C.E (C.finitePlaceEqFinrank Γ₀ δ₀)) := by
     rw [submonoidEndEqPull, submonoidEndEqPull]
     refine C.stepLeMul hUnionInterDistribRight_2 rep (fun k hk => ?_) _ (by rw [matrixEqOne_2]; exact one_ne_zero)
     rw [← C.addEqSignType hN (pos i) (hτ _) subInProof_11 hδ₀ hk]
     congr 1
     push_cast; ring
-  have comapBoundZeroLeOneLe : C.finrankIdentityLowRange C.m (C.subInProof_91 (fun k => ⌊(p : ℝ) ^ f * C.a k⌋) (ϱ * p ^ f) (X.supportMemIdeal (toZeroMatrix (0 : K)) _)) :=
+  have comapBoundZeroLeOneLe : C.finrankIdentityLowRange C.m (C.subInProof_91 (fun k => ⌊(p : ℝ) ^ f * C.a k⌋) (ϱ * p ^ f) (X.truncComap (toZeroMatrix (0 : K)) _)) :=
     SubalgebraEndIdemSupportIdentityData_3.hsSumIff fun m => submoduleSystemSub_11 X (by rw [C.mulEqInter_2, Set.inter_self])
       (fun q => iffSubEnd.2 (hXe _ (C.comapBound m) q)) _ _
   have core := C.subCardBound_2 (x := fun k => ⌊(p : ℝ) ^ f * C.a k⌋) comapBoundZeroLeOneLe
@@ -73,7 +73,7 @@ theorem submonoidEndBound_17 {I : Type} [Fintype I] {e c : BinaryForms.TopIntSmu
   rw [card] at core
   rw [coeffEqAeval.subInProof_27, subCardStep, subCardStep]
   have L : (0 : ℝ) ≤ 2 * (ϱ * p ^ f : ℕ) + 1 := by positivity
-  refine (RealValuedLattice.relBound_4 _ _ _).trans ((add_le_add core ((C.subBoundSubLe _ _ _).trans isOpenMemTarget)).trans ?_)
+  refine (RealValuedLattice.relBound_4 _ _ _).trans ((add_le_add core ((C.subBoundSubLe _ _ _).trans argumentInProof_479)).trans ?_)
   nlinarith [mul_le_mul_of_nonneg_left b₀ L, mul_le_mul_of_nonneg_left b₁ L]
 
 theorem submonoidEndBound_2 (ϱ f : ℕ) {X : SaturatedFamily M} (hX : X.HasFiniteDegree) {η : ℝ} (hη : 0 < η) :

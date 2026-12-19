@@ -56,9 +56,9 @@ structure ClosedImpl [Fact p.Prime] : Prop where
   add : ∀ γ γ' δ δ', R γ γ' → R δ δ' → R (γ.add δ) (γ'.add δ')
   smul : ∀ c γ γ', R γ γ' → R (γ.smul c) (γ'.smul c)
   neg : ∀ γ γ', R γ γ' → R γ' γ
-  pos : ∀ γ γ', R γ γ' → R (γ.logbPrime γ') (.const 0)
+  pos : ∀ γ γ', R γ γ' → R (γ.sub γ') (.const 0)
   one : R (.const 1) (.const 0)
-  star : ∀ l, 0 < l → R ((const l).logbPrimeSmul.add (const l).smulLogbPrime) (.const 0)
+  star : ∀ l, 0 < l → R ((const l).roundingExcess.add (const l).roundingDeficit) (.const 0)
 variable {R} [Fact p.Prime] (H : ClosedImpl R) {θ θ' : ℝ → ℝ}
 omit [Fact p.Prime] in
 theorem InlCondition.congr (h : InlCondition R θ) (e : ∀ μ ∈ Ico (1 : ℝ) p, θ' μ = θ μ) : InlCondition R θ' :=
@@ -78,7 +78,7 @@ theorem repIdentity (c : ℝ) (h : InlCondition R θ) : InlCondition R fun μ =>
   · exact (H.inlConditionGtMul (-c).toNNReal (H.repGt h)).congr fun μ _ => by simp [hc]
 theorem inlConditionGtMax_2 (h : InlCondition R θ) : InlCondition R fun μ => max (θ μ) 0 := by
   obtain ⟨γ, γ', r, e⟩ := h
-  exact ⟨_, _, H.pos _ _ r, fun μ hμ => by simp [BoundedWeight.logbPrime, BoundedWeight.const, NNReal.coe_sub_def, e μ hμ]⟩
+  exact ⟨_, _, H.pos _ _ r, fun μ hμ => by simp [BoundedWeight.sub, BoundedWeight.const, NNReal.coe_sub_def, e μ hμ]⟩
 theorem inlConditionGtMax (h : InlCondition R θ) (h' : InlCondition R θ') : InlCondition R fun μ => max (θ μ) (θ' μ) :=
   (H.repIdentity_2 (H.inlConditionGtMax_2 (H.repIdentity_2 h (H.repGt h'))) h').congr fun μ _ => by
     simp [← max_add_add_right]
@@ -90,7 +90,7 @@ theorem repEqC (c : ℝ) : InlCondition R fun _ => c :=
 theorem inlCondition_17 {l : ℝ} (hl : 0 < l) : InlCondition R (stepBoundOnePoint p l) := by
   refine ⟨_, _, H.star l.toNNReal (by simpa), fun μ hμ => ?_⟩
   have := hl.le.trans (tLeLogbPrime (p := p) hl (one_pos.trans_le hμ.1)).1
-  simp [BoundedWeight.add, BoundedWeight.logbPrimeSmul, BoundedWeight.smulLogbPrime, BoundedWeight.logbPrime, BoundedWeight.primeLogbPrime, BoundedWeight.smul, BoundedWeight.const, stepBoundOnePoint,
+  simp [BoundedWeight.add, BoundedWeight.roundingExcess, BoundedWeight.roundingDeficit, BoundedWeight.sub, BoundedWeight.roundUp, BoundedWeight.smul, BoundedWeight.const, stepBoundOnePoint,
     NNReal.coe_sub_def, hl.le, max_eq_left this]
   rw [← max_zero_add_max_neg_zero_eq_abs_self, add_comm]; congr 2 <;> ring
 end ClosedImpl

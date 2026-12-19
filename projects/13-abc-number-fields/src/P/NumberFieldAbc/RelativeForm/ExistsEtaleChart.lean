@@ -10,7 +10,7 @@ import Mathlib.NumberTheory.Primorial
 import P.NumberFieldAbc.RelativeForm.Matrix3
 import P.NumberFieldAbc.HasseDerivatives.Tower
 import P.NumberFieldAbc.DenominatorBounds.Dominates
-import P.NumberFieldAbc.RelativeForm.Height
+import P.NumberFieldAbc.RelativeForm.EtalePointTangentFrames
 import P.NumberFieldAbc.RelativeForm.MvPolynomial
 import P.NumberFieldAbc.RelativeForm.Transfer
 import P.NumberFieldAbc.RelativeForm.Tangent2
@@ -143,7 +143,7 @@ variable {σ : Type} [Fintype σ] [DecidableEq σ] {s r r' : ℕ} {𝓛 : IsAlgC
   {V : Matrix σ (σ ⊕ Fin r) F} {A : Matrix (Fin 𝓛.s) (σ ⊕ Fin r) F}
   {ν : Matrix (Fin r') (σ ⊕ Fin r) F}
 
-theorem exists_etaleChart (isIntegralInProof_181 : RelativeInequalityAt 𝓛 c₀ x V A) (w : AbsoluteValue F ℝ) (infinitePlaceInProof : EtaleCoordinates σ s 𝓛.s r)
+theorem exists_etaleChart (isIntegralInProof_181 : EtalePointTangentFrames 𝓛 c₀ x V A) (w : AbsoluteValue F ℝ) (infinitePlaceInProof : EtaleCoordinates σ s 𝓛.s r)
     (u : Bool × Bool → Fˣ) (D l' : ℕ)
     {W : ℕ} (setoidInProof : infinitePlaceInProof.ShiftCondition W) (hu : ∀ b, w (u (b, infinitePlaceInProof.real)) ≤ 1)
     (hw : if infinitePlaceInProof.real then w 2 = 2 else IsNonarchimedean w)
@@ -188,7 +188,7 @@ theorem exists_etaleChart (isIntegralInProof_181 : RelativeInequalityAt 𝓛 c�
     obtain ⟨ρ, ρ₁, ρ₂, hKind⟩ := hρ (ε.symm a)
     refine ⟨ρ, ρ₁, ρ₂, fun l => (congrArg (fun y => w (y - _)) ?_).trans_le (hKind l)⟩
     simp [Matrix.mul_apply, ← ε.sum_comp, Finset.sum_div, arithmeticRelativeForm, mul_div_assoc]
-  have idealMembership : (EtaleCoordinates.polyInProof_2 {infinitePlaceInProof with τ := τ} (s + r) : ℝ) * l' = if infinitePlaceInProof.kind =
+  have argumentInProof_477 : (EtaleCoordinates.polyInProof_2 {infinitePlaceInProof with τ := τ} (s + r) : ℝ) * l' = if infinitePlaceInProof.kind =
       1 then (l' : ℝ) else 0 := by
     simp [EtaleCoordinates.polyInProof_2]
   have a₁ := w.pos (Finset.prod_ne_zero_iff.2 fun l (_ : l ∈ Finset.univ) => x0 l)
@@ -204,7 +204,7 @@ theorem exists_etaleChart (isIntegralInProof_181 : RelativeInequalityAt 𝓛 c�
   simp only [map_mul, map_zpow₀, map_one, log_one] at h₂
   rw [log_mul (by positivity) a₇.ne', log_mul (by positivity) a₄.ne', log_zpow] at h₂
   change log (w ((∏ l, x l) ^ D * _ ^ l' / _ ^ l' * _ ^ (_ - (infinitePlaceInProof.valuationEqOne_2 D W : ℤ)) * _ ^ _)) + _ ≤ _
-  rw [← idealMembership, map_mul, map_mul, map_div₀, map_mul, map_pow, map_pow, map_pow, map_zpow₀, map_zpow₀,
+  rw [← argumentInProof_477, map_mul, map_mul, map_div₀, map_mul, map_pow, map_pow, map_pow, map_zpow₀, map_zpow₀,
     log_mul (by positivity) (by positivity), log_mul (by positivity) (by positivity),
         log_div (by positivity) (by positivity),
     log_mul (by positivity) (by positivity), log_pow, log_pow, log_pow, log_zpow, log_zpow]
@@ -341,7 +341,7 @@ theorem bGtHc : ArithmeticRelativeFormCondition_7 := by
   obtain ⟨-, -, rep⟩ := mulEqCard F c _ ϑ v sat pt
   rw [hz] at rep
   have existsNeZeroInjective := fun f i => elimIdentity_32 ((rep f).2.2 i) u (denNeZero_2 (rep f).1 isIntegralInProof_181.ne_zero i)
-  have mvPolynomialInProof_4 := fun f => elimIdentity_32 (rep f).2.1 u (pow_ne_zero _ ((rep f).1.2.2 _).ne_zero)
+  have argumentInProof_490 := fun f => elimIdentity_32 (rep f).2.1 u (pow_ne_zero _ ((rep f).1.2.2 _).ne_zero)
   have le : G g ≤ g₂ := by omega
   have valuationLePow : ∀ {ι : Type} {P : MvPolynomial ι ℤ}, Bounded (G g) P → Bounded g₂ P := fun h =>
     ⟨h.1.trans le, h.2.trans (Nat.pow_le_pow_right two_pos le)⟩
@@ -377,7 +377,7 @@ theorem bGtHc : ArithmeticRelativeFormCondition_7 := by
   · exact_mod_cast (by omega : 6 * K + 1 ≤ g₂)
   · exact (congrArg w (existsNeZeroInjective _ i)).trans_le (hf₀ w ▸ u₃ w i)
   · exact (congrArg w (existsNeZeroInjective _ i)).trans_le (hf₁ w ▸ u₄ w i)
-  · have e : ∀ f, 𝒩.classes.mvPolynomialInProof_4 v u f = _ := mvPolynomialInProof_4
+  · have e : ∀ f, 𝒩.classes.mvPolynomialInProof_4 v u f = _ := argumentInProof_490
     have h : Module.finrank ℚ F * J ≤ infinitePlaceMult_2 (𝒩.classes.mvPolynomialInProof_4 v u) f₀ f₁ := by
       simpa only [infinitePlaceMult_2, e, hf₀, hf₁] using u₅
     exact h.trans (le_mul_of_one_le_left ((mul_nonneg (Nat.cast_nonneg _) J0Impl).trans h)

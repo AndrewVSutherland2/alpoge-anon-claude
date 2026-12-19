@@ -2,10 +2,10 @@ module
 
 public import P.ResidueBoxFamilies.OrderReduction.BoxNatCastZmodVal
 public import P.ResidueBoxFamilies.OrderReduction.ElimBoundHRData
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.ProductSubmodules
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
 public import P.ResidueBoxFamilies.RationalPointProperty.RestrictGtCard
 public import P.ResidueBoxFamilies.RationalPointProperty.RestrictLog
-public import P.ResidueBoxFamilies.ProductApproximation.HUSqrtNonneg
+public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
 
 @[expose] public section
 
@@ -190,10 +190,10 @@ theorem dBound_3 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData} 
     have a2 := hcell X hX
     have he : ResidueFamilyEstimates.oneInProof sc 2 ≤ o₁ sc := unfoldRpowLeRpowOfExponentLeLe_2 coefficientNormInProof (by norm_num)
     have e3Impl := mul_le_mul_of_nonneg_right he (Real.sqrt_nonneg (Fintype.card σ : ℝ))
-    calc dist ((restrictImpl 1 q' s.y).Y X) ((FamImpl.productSubmodules fun α => (ζ' α).toFamImpl).Y X)
-        ≤ dist ((restrictImpl 1 q' s.y).Y X) ((restrictImpl 1 q' (FamImpl.productSubmodules fun α => (s.ζ α).toFamImpl)).Y X) +
-          dist ((restrictImpl 1 q' (FamImpl.productSubmodules fun α => (s.ζ α).toFamImpl)).Y X)
-            ((FamImpl.productSubmodules fun α => (ζ' α).toFamImpl).Y X) := dist_triangle _ _ _
+    calc dist ((restrictImpl 1 q' s.y).Y X) ((FamImpl.pi fun α => (ζ' α).toFamImpl).Y X)
+        ≤ dist ((restrictImpl 1 q' s.y).Y X) ((restrictImpl 1 q' (FamImpl.pi fun α => (s.ζ α).toFamImpl)).Y X) +
+          dist ((restrictImpl 1 q' (FamImpl.pi fun α => (s.ζ α).toFamImpl)).Y X)
+            ((FamImpl.pi fun α => (ζ' α).toFamImpl).Y X) := dist_triangle _ _ _
       _ ≤ (ε + o₁ sc) * √(Fintype.card σ) := by linarith
   · intro δ hab
     have hex : ∀ (Q : σ → ℕ) [∀ α, NeZero (Q α)], (∀ α, (q α : ℝ) * sc.T ^ 10 ≤ Q α) →
@@ -201,6 +201,6 @@ theorem dBound_3 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData} 
         ∀ α, Nonempty (w.AtTopMeasureCondition sc (Q α) (ofApply h η P α)) := fun Q _ _ negYInProof α =>
       (hS (P α) (hP α)).1 (Q α) (negYInProof α).1 (negYInProof α).2
     have := ResidueFamilyEstimates.restrictLog hT hcard hNormLeExp hqqImpl hLogLeU s.y hex hab
-    exact artinLSeriesAct le_rfl (by linarith [unfoldRpowLeRpowOfExponentLeLe_2 (sc := sc) coefficientNormInProof (k := 2) (by norm_num)]) this
+    exact productApprox_mono le_rfl (by linarith [unfoldRpowLeRpowOfExponentLeLe_2 (sc := sc) coefficientNormInProof (k := 2) (by norm_num)]) this
 
 end ArtinLSeries.BoxShearEstimates

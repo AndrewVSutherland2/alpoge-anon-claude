@@ -78,14 +78,14 @@ theorem subBound_15 (hK : Bornology.IsBounded K) (hNeInProof : K.Nonempty) {ε :
     ∃ S : Finset EuclideanPlane, S.Nonempty ∧ (S : Set EuclideanPlane) ⊆ K ∧ sinInProof K - ε ≤ sinInProof S := by
   obtain ⟨t, htKImpl, htf, hcov⟩ := Metric.finite_approx_of_totallyBounded
     (hK.isCompact_closure.totallyBounded.subset subset_closure) (ε / Real.pi) (by positivity)
-  have isOpenMemTarget : ∀ p ∈ K, ∃ q ∈ (htf.toFinset : Set EuclideanPlane), dist p q ≤ ε / Real.pi := fun p hp => by
+  have argumentInProof_479 : ∀ p ∈ K, ∃ q ∈ (htf.toFinset : Set EuclideanPlane), dist p q ≤ ε / Real.pi := fun p hp => by
     obtain ⟨q, hq, hpq⟩ := Set.mem_iUnion₂.1 (hcov hp)
     exact ⟨q, by simpa using hq, (Metric.mem_ball.1 hpq).le⟩
   obtain ⟨p, hp⟩ := hNeInProof
   refine ⟨htf.toFinset, ?_, by simpa using htKImpl, ?_⟩
-  · obtain ⟨q, hq, -⟩ := isOpenMemTarget p hp
+  · obtain ⟨q, hq, -⟩ := argumentInProof_479 p hp
     exact ⟨q, by simpa using hq⟩
-  · have := addBound_43 (Finset.finite_toSet _).isBounded (by positivity) isOpenMemTarget
+  · have := addBound_43 (Finset.finite_toSet _).isBounded (by positivity) argumentInProof_479
     have e : Real.pi * (ε / Real.pi) = ε := by field_simp
     linarith
 
@@ -283,7 +283,7 @@ theorem existsFlat_3 (F : Flat) (h : F.IsPositivelyHomogeneous) : ∃ G : Flat, 
     rw [distIdentity_35, dist_eq_norm, normEqPow]; congr 1; simp; ring
   have hs : ∀ (t : ℝ) (p : EuclideanPlane), r (t • p) = t • r p := fun t p => by
     ext i; fin_cases i <;> simp [r]
-  refine ⟨⟨F.toTensorValuation.comapSubmodule r, fun p q => by rw [TensorValuation.comapSubmoduleIdentity_4, F.d_eq_dist, hr]⟩, fun x t ht => ?_,
+  refine ⟨⟨F.toTensorValuation.comap r, fun p q => by rw [TensorValuation.comapIdentity_4, F.d_eq_dist, hr]⟩, fun x t ht => ?_,
     fun x => rfl⟩
   change F.val _ = t * F.val _
   simp only [Function.comp_def, hs]

@@ -65,7 +65,7 @@ theorem mvPolynomialEqAdjoin {ι p : Type} {f : ι → p → ℤ} {j : ι → �
   linarith
 theorem logLeFinrank {p q : Type} [Fintype p] [Fintype q] (Z : memPts D.n → Matrix p q ℤ) {ν e r : ℕ} (l : Fintype.card (p × q) ≤ ν) {g : FlipCondition D.n ℂ}
     (mulIdentity_28 : ∀ γ γ', Z γ = Z γ' → D.castGt (g * adjoinEqA D γ) = D.castGt (g * adjoinEqA D γ')) {A : ℝ} (A1 : 1 ≤ A) (h : ∀ u ∈ D.X, ∃ Λ ≤ A * (1 + ‖u‖) ^ r,
-      ∀ γ, ArithmeticActionCondition_2 D.L D.y₀ γ → 1 ≤ Λ * ‖D.castGt (g * adjoinEqA D γ) u‖ ^ 2 ∧ MvPolynomialCardCondition_2 ((Z γ).map (Int.castRingHom ℝ)) ((Λ * ‖D.castGt (g * adjoinEqA D γ) u‖ ^ 2) ^ e)) :
+      ∀ γ, IsAut D.L D.y₀ γ → 1 ≤ Λ * ‖D.castGt (g * adjoinEqA D γ) u‖ ^ 2 ∧ MvPolynomialCardCondition_2 ((Z γ).map (Int.castRingHom ℝ)) ((Λ * ‖D.castGt (g * adjoinEqA D γ) u‖ ^ 2) ^ e)) :
     B.NormedAddCommGroupNormedSpace_2 g (3 ^ ν * A ^ (e * ν + 1)) ((r + 2) * (e * ν + 1)) := fun u mu => by
   obtain ⟨Λ, k1Impl, h⟩ := h u mu
   have s1 : 1 ≤ 1 + ‖u‖ := le_add_of_nonneg_right (norm_nonneg _)
@@ -140,16 +140,16 @@ theorem powEqRange (withLpEqStar : FixedLocusForms.SubsemiringDepCoprimeConditio
   have expLeNorm : Fintype.card (Fin d × (Fin N → Fin D.n)) ≤ ν * ν := by
     rw [Fintype.card_prod, Fintype.card_fin]
     exact Nat.mul_le_mul w1Impl l2Impl
-  have pt : ∀ u ∈ D.X, ∀ (F : FlipCondition D.n ℝ) (Q : memPts D.n) L ℓ γ, ArithmeticActionCondition_2 D.L D.y₀ γ → (∀ j, 𝐐[D, u] (F *ᵥ Pi.single j 1) (F *ᵥ Pi.single j 1) = 1) →
+  have pt : ∀ u ∈ D.X, ∀ (F : FlipCondition D.n ℝ) (Q : memPts D.n) L ℓ γ, IsAut D.L D.y₀ γ → (∀ j, 𝐐[D, u] (F *ᵥ Pi.single j 1) (F *ᵥ Pi.single j 1) = 1) →
       MvPolynomialCardCondition_2 L ℓ → 0 ≤ ℓ → (W * matrixZMod (Fin N) γ.1).map (Int.castRingHom ℝ) * (matrixZMod (Fin N) F * L) =
         (W * matrixZMod (Fin N) γ.1).map (Int.castRingHom ℝ) * matrixZMod (Fin N) (idealIdentity ℝ Q) →
       T ≤ T ^ a * ℓ ^ 2 / cardEqT D u * ‖D.castGt (g * adjoinEqA D γ) u‖ ^ 2 ∧ MvPolynomialCardCondition_2 ((W * matrixZMod (Fin N) γ.1 * matrixZMod (Fin N) Q.1).map (Int.castRingHom ℝ))
         ((T ^ a * ℓ ^ 2 / cardEqT D u * ‖D.castGt (g * adjoinEqA D γ) u‖ ^ 2) ^ (e + 1)) := fun u mu F Q L ℓ γ ia hF hL analyticAtInProof eL => by
-    obtain ⟨σ, p, k, R, hValueNonneg_29, residueEqZero, rk, algebraMapIdentity_6, hR, e1, e2, e3Impl⟩ := grpOverEqSpan u mu γ ia
+    obtain ⟨σ, p, k, R, hValueNonneg_29, argumentInProof_503, rk, algebraMapIdentity_6, hR, e1, e2, e3Impl⟩ := grpOverEqSpan u mu γ ia
     replace eL := (Matrix.map_mul.trans (congrArg _ (aevalIdentity_31 _ Q.1))).trans eL.symm
     have cr : ∀ A : Matrix (Fin d) (Fin N → Fin D.n) ℤ, (A.map (Int.castRingHom ℝ)).map ofRealHom = A.map (Int.castRingHom ℂ) :=
       fun A => Matrix.ext fun _ _ => ofReal_intCast _
-    exact co D T x P N d _ l N2 l2Impl w1Impl d0 K w2Impl _ F p k L R ℓ σ _ _ u mu hF hL analyticAtInProof (valuePos_19 mu) hValueNonneg_29 residueEqZero rk algebraMapIdentity_6 hR (injectiveMatrixZMod (injectiveMatrixZMod submoduleInProof_20 γ) Q)
+    exact co D T x P N d _ l N2 l2Impl w1Impl d0 K w2Impl _ F p k L R ℓ σ _ _ u mu hF hL analyticAtInProof (valuePos_19 mu) hValueNonneg_29 argumentInProof_503 rk algebraMapIdentity_6 hR (injectiveMatrixZMod (injectiveMatrixZMod submoduleInProof_20 γ) Q)
       (by rw [eL, e1, Matrix.smul_mul, Matrix.mul_assoc _ _ L])
       (by rw [← cr, eL, Matrix.map_mul, cr, e2, Matrix.smul_mul, Matrix.mul_assoc _ _ L, Matrix.mul_assoc R, ← Matrix.map_mul]) e3Impl
   have mulIdentity_28 : ∀ γ γ' Q : memPts D.n, W * matrixZMod (Fin N) γ.1 * matrixZMod (Fin N) Q.1 = W * matrixZMod (Fin N) γ'.1 * matrixZMod (Fin N) Q.1 →

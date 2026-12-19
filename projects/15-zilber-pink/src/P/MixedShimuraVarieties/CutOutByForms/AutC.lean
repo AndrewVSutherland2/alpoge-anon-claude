@@ -32,14 +32,14 @@ theorem starIdentity (q : intermediateFieldInProof_8 Γ T j C C' S S' K K') (q' 
   · rintro _ ⟨γ, g, rfl⟩
     exact (m _).trans_eq (mulMemMulSmulMem g)
 end
-open PureShimura MixedShimura MixedShimura.AddDenDvdLcmSInterSubsetOfMemTheory MixedShimuraBounds.IsSaturatedImpl
+open PureShimura MixedShimura MixedShimura.AddDenDvdLcmSInterSubsetOfMemTheory MixedShimuraBounds.UnipotentReduction
 open SubdomainZilberPink.DiffContDiffOnDifferentiableOnData (wSubsetX dimIdentity_2 monotoneIdentity monotoneInclusion closedConditionIdentity)
 
-theorem sUnionIdentity (aut : MixedShimura.SubfieldCountableCondition) (sp : ClosedConditionFormsCondition) (supportEqUpdate : FormsEmbCondition) {n : ℕ} {D : Datum n} {μ₀} (p : μ₀ ∈ MixedShimura.pts D) {Λ Γ V} (l : Λ ≤ Γ)
-    (a : MixedShimura.DimCondition D μ₀ Λ) (b : MixedShimura.DimCondition D μ₀ Γ) (v : OptimalSubvarieties.Closed (MixedShimura.hermitianDomain D μ₀) (MixedShimura.forms D μ₀ Γ) V) :
+theorem sUnionIdentity (aut : MixedShimura.SubfieldCountableCondition) (sp : ClosedConditionFormsCondition) (supportEqUpdate : FormsEmbCondition) {n : ℕ} {D : Datum n} {μ₀} (p : μ₀ ∈ MixedShimura.periodPoints D) {Λ Γ V} (l : Λ ≤ Γ)
+    (a : MixedShimura.Arithmetic D μ₀ Λ) (b : MixedShimura.Arithmetic D μ₀ Γ) (v : OptimalSubvarieties.Closed (MixedShimura.hermitianDomain D μ₀) (MixedShimura.forms D μ₀ Γ) V) :
     OptimalSubvarieties.Closed (MixedShimura.hermitianDomain D μ₀) (MixedShimura.forms D μ₀ Λ) V ∧ ∀ W, OptimalWithin D μ₀ Γ V W → ∃ 𝒲, (∀ W₀ ∈ 𝒲, OptimalWithin D μ₀ Λ V W₀) ∧ W = Set.sUnion 𝒲 := by
   have c : SeparatingForms.EncArrTopEncData D μ₀ := ⟨(aut _ D μ₀ p).1, fun μ u => ((aut _ D μ₀ p).2.1 μ u).1, fun _ => RankTransposeToCTheory.existsFrame aut p, fun _ _ _ => RankTransposeToCTheory.detNeMul aut p⟩
-  have i : ∀ {Γ}, MixedShimura.DimCondition D μ₀ Γ → ∃ i, Index D μ₀ Γ i := fun ⟨x, T, f, t⟩ =>
+  have i : ∀ {Γ}, MixedShimura.Arithmetic D μ₀ Γ → ∃ i, Index D μ₀ Γ i := fun ⟨x, T, f, t⟩ =>
     ⟨_, x, f.toFinset, le_rfl, fun γ g => (t γ g).imp fun _ z => ⟨f.mem_toFinset.2 z.1, z.2⟩⟩
   obtain ⟨N, n1, n2Impl, toNNRealSubmodule⟩ := (aut _ D μ₀ p).2.2 Γ Λ b a
   obtain ⟨_, i0⟩ := i n2Impl
@@ -51,10 +51,10 @@ theorem sUnionIdentity (aut : MixedShimura.SubfieldCountableCondition) (sp : Clo
   exact starIdentity u q l v
 
 theorem opt (a : SubmoduleFrameSubalgebraEmbGraphData) (sumMemMap : SubMembershipIsFormCondition) (boundedDegreePolynomial : SubringBaseCondition) (l1 : LieMinpolyIdentityCondition) (emb : MinpolyIdentityFinrankCondition) (autInProof : IsAlgClosedDenCondition) (uniformBounds_19 : RangeAdjoinCondition) (aut : MixedShimura.SubfieldCountableCondition) (psImpl : ClosedFormsCondition) (grp : AddSubgroupMatrixCondition)
-    (valFderiv : AddSubgroupMatrixCondition_3) (evalGt : InfinitePlaceClosedCondition) (mvPolynomialEqAeval_2 : ClosedConditionFormsCondition) (mod : ModelSubmoduleSubmoduleCondition) (alg : MatrixOptCondition) (fderivGt : InfinitePlaceModelCondition) : IdealMvPolynomialCondition_18 := fun n D μ₀ p Λ' Γ V le a'' a' v => by
+    (valFderiv : AddSubgroupMatrixCondition_3) (argumentInProof_465 : InfinitePlaceClosedCondition) (mvPolynomialEqAeval_2 : ClosedConditionFormsCondition) (mod : ModelSubmoduleSubmoduleCondition) (alg : MatrixOptCondition) (fderivGt : InfinitePlaceModelCondition) : IdealMvPolynomialCondition_18 := fun n D μ₀ p Λ' Γ V le a'' a' v => by
   have c := SeparatingForms.ofRealIdentity uniformBounds_19 aut p
   have n1 := a.G.f.submoduleMatrix_13
-  obtain ⟨Γ₀, a₀, n₁, n₀, k, du⟩ := closedConditionEqDim a sumMemMap boundedDegreePolynomial l1 emb autInProof psImpl grp valFderiv evalGt mod alg fderivGt p
+  obtain ⟨Γ₀, a₀, n₁, n₀, k, du⟩ := closedConditionEqDim a sumMemMap boundedDegreePolynomial l1 emb autInProof psImpl grp valFderiv argumentInProof_465 mod alg fderivGt p
   obtain ⟨Λ, l, b, nm⟩ := (aut _ D μ₀ p).2.2 Γ Γ₀ a' a₀
   have c₁ := mvPolynomialInProof_2.valuationIdentity_6 aut psImpl p a₀ b (l.trans inf_le_right) nm
   have c₁' := mvPolynomialInProof_2.valuationIdentity_6 aut psImpl p a' b (l.trans inf_le_left) nm
@@ -76,7 +76,7 @@ theorem opt (a : SubmoduleFrameSubalgebraEmbGraphData) (sumMemMap : SubMembershi
       rw [evalEqSuccAbove, ((st (MixedShimura.hermitianDomain D μ₀)).1 ⟨∅, empty_subset _, by simp⟩).2]⟩
     (fun S s => ⟨isIntegralElemInProof_2 aut p s, mvPolynomialEqAeval_2 _ D μ₀ p Γ S a' s⟩)
     (fun S W s w l => w.2.1.elim fun μ m => mvPolynomialAut aut p a' s (mvPolynomialInProof_2.oneMemMatrix ((st W).1 w.1).2) m (wSubsetX w.1 m) l) v o
-  have h := sUnionIdentity aut mvPolynomialEqAeval_2 (embSubMembership a.b.conjInProof_8 boundedDegreePolynomial emb grp evalGt aut psImpl) (D := D.numberFieldEqOne) p le a'' a' ((st V).1 v).1
+  have h := sUnionIdentity aut mvPolynomialEqAeval_2 (embSubMembership a.b.conjInProof_8 boundedDegreePolynomial emb grp argumentInProof_465 aut psImpl) (D := D.numberFieldEqOne) p le a'' a' ((st V).1 v).1
   exact ⟨h.1, fun W o => h.2 W (op W o)⟩
 
 end MixedShimuraBounds.Q.SboSUnionTheory

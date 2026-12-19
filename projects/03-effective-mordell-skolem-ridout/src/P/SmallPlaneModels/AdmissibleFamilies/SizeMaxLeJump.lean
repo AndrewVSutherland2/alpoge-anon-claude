@@ -20,7 +20,7 @@ namespace PairHeightOneSpectrumRangeLaData
 variable {s : BasisBranchData} {d : ℕ} {la : s.σ.Γ → TendstoFinsetSumCondition s.σ.g d} {X : BaseRedAlgebraMapOnFunData s.σ.g d}
   {e : Fin (corollariesLogCotangent s.σ.g d) → X.K} {C : PairHeightOneSpectrumRangeLaData la X e} {J : ℝ} {G : ℕ → ℕ} {b : ℕ}
 
-private theorem sizeMaxLePow_8 {H : ℕ → ℕ} (hH : ValuationCondition H) {i : ℕ} {A : s.σ.Γ} {N : X.F[X][Y]} {u : X.K}
+private theorem sizeMaxLePow_8 {H : ℕ → ℕ} (hH : IsGrowthFunction H) {i : ℕ} {A : s.σ.Γ} {N : X.F[X][Y]} {u : X.K}
     (hE : (sizeMax X.F J).finsuppEqAdd.size (C.G A) ≤ H^[i] b) (hN : C.DegreeLtDegreeAevalAevalReduction A N u)
     (hu : C.PolyCondition J A (H^[i] b) u) : (sizeMax X.F J).finsuppEqAdd.size N ≤ H^[i + 60] b := by
   have hdegImpl : N.degree < (C.G A).natDegree := by
@@ -32,7 +32,7 @@ private theorem sizeMaxLePow_8 {H : ℕ → ℕ} (hH : ValuationCondition H) {i 
     exact hu
   exact TranscendentalTranscendentalMonic.sizeMaxLePow_3 hH (C.rangeInProof A).fieldIdentity_2 hE hdegImpl hu'
 
-variable (hG : ValuationCondition G) (hs : s.SizePolyCentreClassesData b) (h : C.ValuationFilterCondition_3 J b)
+variable (hG : IsGrowthFunction G) (hs : s.SizePolyCentreClassesData b) (h : C.ValuationFilterCondition_3 J b)
   {A B : s.σ.Γ} {P : ModelMvPolynomialDualIsHomogeneous X.F} (hP : C.NumDenNEqReductionData A B P)
 include hG hs h
 
@@ -67,7 +67,7 @@ theorem ValuationFilterCondition_3.sizeMaxLeJump_2 : (sizeMax X.F J).starRingEnd
   have hE : (sizeMax X.F J).finsuppEqAdd.size (C.G A) ≤ G^[3] b := hG.lamInProof_2 3 (h.kerEqIdeal A)
   have hd : (sizeMax X.F J).starRingEndEqPadicAlgCl.size (C.metricStrictBound A) ≤ G^[3 + 9] b := (sizeMax X.F J).sizeLePow_22 hG hpd hE
   have hk : s.reductionInProof ≤ G^[3 + 9] b := hG.up (hs.powBoundInProof_485 (i := 0) hG) (by norm_num)
-  exact hG.xLeEffectiveForm (n := 3 + 9 + 1) (by norm_num) ((sizeMax X.F J).starRingEndEqPadicAlgCl.derivIdealSheafIterate_pow_le hG hd hk)
+  exact hG.xLeEffectiveForm (n := 3 + 9 + 1) (by norm_num) ((sizeMax X.F J).starRingEndEqPadicAlgCl.size_pow_le_iterate_succ hG hd hk)
 
 theorem ValuationFilterCondition_3.sizeMaxLeJump_7 : (sizeMax X.F J).finsuppEqAdd.size P.hSizeLeN_2 ≤ jump^[2] G b := by
   have hH := hG.valuationConditionEffectiveForm 1
@@ -109,7 +109,7 @@ theorem ValuationFilterCondition_3.sizeMaxLeJump_5 : (sizeMax X.F J).starRingEnd
   have hk : s.reductionInProof ≤ (jump^[3] G)^[3 + 1] b :=
     hH.up (i := 1) (hG.xLeEffectiveForm_2 (k := 1)
       (hG.xLeEffectiveForm (n := 0 + 5) (by norm_num) (hs.powBoundInProof_485 (i := 0) hG)) (by norm_num)) (by norm_num)
-  exact hG.xLeEffectiveForm_3 (k := 3) (n := 3 + 1 + 1) (by norm_num) ((sizeMax X.F J).starRingEndEqPadicAlgCl.derivIdealSheafIterate_pow_le hH hm hk)
+  exact hG.xLeEffectiveForm_3 (k := 3) (n := 3 + 1 + 1) (by norm_num) ((sizeMax X.F J).starRingEndEqPadicAlgCl.size_pow_le_iterate_succ hH hm hk)
 
 end PairHeightOneSpectrumRangeLaData
 

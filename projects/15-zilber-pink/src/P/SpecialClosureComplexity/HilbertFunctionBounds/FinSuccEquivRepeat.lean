@@ -124,36 +124,36 @@ theorem submoduleEqTop (c : ℕ → ℕ) (n : ℕ) : ∃ C, ∀ e ≤ n, ∀ x, 
     (Finset.le_sup (f := c) (Finset.mem_range.2 (by omega)))⟩
 theorem contDiffAtEqFderiv_2 (d B : ℕ) {η : ℝ} (h : 0 ≤ η) : ∃ T : ℕ, d + η + B ≤ T ∧ T ≤ d + η + B + 1 ∧ d + B ≤ T := by
   refine ⟨d + ⌈η⌉₊ + B, ?_, ?_, by omega⟩ <;> push_cast <;> linarith [Nat.le_ceil η, Nat.ceil_lt_add_one h]
-theorem baseThreePos_2 (cn : AutomorphicForms.BasisAevalIdentityCondition) (lv : F.CanonicalHeightsImpl) (addBound_3 : F.LieSubmoduleCondition) (S : EvenAevalIdentityValuationData) : CanonicalHeightsSubringCondition_3 S := by
+theorem baseThreePos_2 (cn : AutomorphicForms.BasisAevalIdentityCondition) (lv : F.MemCongruenceSubgroupIff) (addBound_3 : F.LieSubmoduleCondition) (S : EvenAevalIdentityValuationData) : CanonicalHeightsSubringCondition_3 S := by
   intro oneLtValuation tendstoGtCoeff hk hz isHomogeneousIdentity D cr
   have b := ((S.C D).base 3 three_pos dvd_rfl).1
   obtain ⟨G, f2, f3Impl⟩ := isHomogeneousIdentity D
-  obtain ⟨w, -, ⟨-, finsuppStrictBound, subringInProof_505⟩, -⟩ := f2 3 _ _ _ b
+  obtain ⟨w, -, ⟨-, argumentInProof_399, subringInProof_505⟩, -⟩ := f2 3 _ _ _ b
   choose cc hc using fun e => sMemEval tendstoGtCoeff hz e (Fintype.card (Fin ((S.C D).r 3) ⊕ Fin ((S.C D).r 3))) (w + w) w
   obtain ⟨C, hC⟩ := submoduleEqTop cc D.n
   obtain ⟨c2, oneLtValuation⟩ := oneLtValuation D
   obtain ⟨c3Impl, hk⟩ := hk D cr
   obtain ⟨c, he⟩ := HFCondition.le (f := fun T => (T + 2 * (T + (T + (T + (T + 2) ^ C + 2) ^ c2) + 2) ^ c3Impl + 2) ^ C)
     (by repeat' first | exact .idImpl | exact .coeffEqSupport _ | apply HFCondition.add | apply HFCondition.mul | apply HFCondition.pow)
-  refine ⟨c, fun y k η V δ B B' N d i₀ i₁ q ikImpl ho o de hm totalDegreeIffEval dl le hq => ?_⟩
+  refine ⟨c, fun y k η V δ B B' N d i₀ i₁ q ikImpl ho o de hm argumentInProof_518 dl le hq => ?_⟩
   obtain ⟨I, oneLtValuation⟩ := oneLtValuation y k η V B' ikImpl ho o de
   replace hk := fun α N => hk y o.1 η α N ho.1 ⟨b.model.ne y o.1, ho.2.imp fun s a => ⟨a.1, fun i => (a.2 i).2⟩⟩
   have hValuePos_3 := ho.1
   obtain ⟨T, t1, t2, t3Impl⟩ := contDiffAtEqFderiv_2 (Module.finrank ℚ k) B hValuePos_3
   replace he := he T _ (by positivity) t2
   replace hC := hC _ (minpolyIdentityLeFinrank (U := V) (x := y))
-  have iso := idealIsGeneral hm totalDegreeIffEval
+  have iso := idealIsGeneral hm argumentInProof_518
   have aevalMemSubmodule := subsemiringDepIffMvPolynomial.1 iso
   have g1 : ∀ i, ((S.C D).θ 3 · i) ∈ finiteDimensionalAdjoin D (D.subMembership (3 * N ^ 2)) w := fun i =>
     ⟨(subringInProof_505 i).1, fun γ a => (subringInProof_505 i).2 γ (lo (dvd_mul_right _ _) a)⟩
-  have g2 := fun i => f3Impl δ _ _ w _ iso (lo (one_dvd _)) (lo (one_dvd _)) (fun γ => valuationIdentity_10 cn lv iso totalDegreeIffEval) (subringInProof_505 i)
+  have g2 := fun i => f3Impl δ _ _ w _ iso (lo (one_dvd _)) (lo (one_dvd _)) (fun γ => valuationIdentity_10 cn lv iso argumentInProof_518) (subringInProof_505 i)
   generalize (S.C D).θ 3 = θ at oneLtValuation hk g1 g2 ⊢
   obtain ⟨P, p1, p2, p3Impl, primrecGtPair⟩ := hc _ _ _ (finiteDimensionalAdjoin D (D.subMembership (3 * N ^ 2))) (D.submoduleSubmodule V y) {x ∈ D.submoduleSubmodule V y | ∃ α N', D.Hom D α ∧ MvPolynomialIsHomogeneousCondition_2 N' α ∧
       Real.log N' ≤ ((T + (T + 2) ^ C + 2) ^ c2 : ℕ) ∧ x = aevalIff_2 α y} (fun x => θ x ∘ I) _
     (fun x => Sum.elim (fun i => θ x i * (θ (aevalIff_2 δ x) i₁ / D.castGt (InvariantKernel.matrixInProof_8 δ) x ^ w)) fun i => θ x i₀ * (θ (aevalIff_2 δ x) i / D.castGt (InvariantKernel.matrixInProof_8 δ) x ^ w))
     (fun x => Sum.elim (SiegelModularVarieties.F.totalDegreeEqAeval θ i₀ x) (SiegelModularVarieties.F.totalDegreeEqAeval θ i₁ (aevalIff_2 δ x))) q T (2 * (T + (T + (T + (T + 2) ^ C + 2) ^ c2) + 2) ^ c3Impl) rfl (G _)
     ⟨⟨y, o.1, (sub_self y).symm ▸ zero_mem _⟩, fun _ _ f a g a' => (addBound_3 D V y o).2.2.2.2.2.2.2.1 f g a.1.1 a'.1.1⟩
-    (arithmeticInProof_99 dl dvd_rfl (by omega)) finsuppStrictBound (fun i => g1 _) (BallDifferentiableOnCondition.mul (G _) (g1 i₀) (g2 i₁) rfl)
+    (arithmeticInProof_99 dl dvd_rfl (by omega)) argumentInProof_399 (fun i => g1 _) (BallDifferentiableOnCondition.mul (G _) (g1 i₀) (g2 i₁) rfl)
     (Sum.forall.2 ⟨fun i => BallDifferentiableOnCondition.mul (G _) (g1 i) (g2 i₁) rfl, fun i => BallDifferentiableOnCondition.mul (G _) (g1 i₀) (g2 i) rfl⟩) (fun x n => by
       have n1 := left_ne_zero_of_mul n
       have n2Impl := (div_ne_zero_iff.1 (right_ne_zero_of_mul n)).1
@@ -170,14 +170,14 @@ theorem baseThreePos_2 (cn : AutomorphicForms.BasisAevalIdentityCondition) (lv :
       have n2Impl := (div_ne_zero_iff.1 (right_ne_zero_of_mul n)).1
       obtain ⟨-, s1, a0, a1⟩ := hk α N' u v
       obtain ⟨-, s2, b0Impl, b1Impl⟩ := hk (δ * α) (N * N') (subsemiringDepIffMvPolynomial.2 (mulIdentity_4 δ α ▸ AutomorphicForms.G.StarCastGtCondition.mul aevalMemSubmodule (subsemiringDepIffMvPolynomial.1 (idealIsGeneral u v)))).2.2 (by
-        obtain ⟨x0, x1, A, B, a, b⟩ := totalDegreeIffEval
+        obtain ⟨x0, x1, A, B, a, b⟩ := argumentInProof_518
         obtain ⟨y0Impl, y1Impl, A', B', a', b'⟩ := v
         have z : ∀ A B : FlipCondition D.n ℤ, SubgroupZModCondition.isAlgebraicIff (A * B) = SubgroupZModCondition.isAlgebraicIff A * SubgroupZModCondition.isAlgebraicIff B := fun _ _ => Matrix.map_mul (f := Int.castRingHom ℚ)
         exact ⟨Nat.mul_pos x0 y0Impl, det_mul δ α ▸ mul_ne_zero x1 y1Impl, A * A', B' * B,
           by rw [z, a, a', smul_mul_smul_comm, Nat.cast_mul],
           by rw [z, b, b', smul_mul_smul_comm, Matrix.mul_inv_rev, Nat.cast_mul, mul_comm]⟩)
       rw [show aevalIff_2 (δ * α) y = aevalIff_2 δ (aevalIff_2 α y) from (congrArg (· *ᵥ y) (mulIdentity_4 δ α)).trans (mulVec_mulVec _ _ _).symm, Nat.cast_mul,
-        Real.log_mul (Nat.cast_ne_zero.2 totalDegreeIffEval.1.ne') (Nat.cast_ne_zero.2 v.1.ne')] at b1Impl
+        Real.log_mul (Nat.cast_ne_zero.2 argumentInProof_518.1.ne') (Nat.cast_ne_zero.2 v.1.ne')] at b1Impl
       have k := fun i j => W.ConsInjectiveIffLinearIndependentTheory.mono (B' := (2 * (T + (T + (T + (T + 2) ^ C + 2) ^ c2) + 2) ^ c3Impl : ℕ)) (W.ConsInjectiveIffLinearIndependentTheory.mul (a1 i) (b1Impl j)) (by
         have := Real.log_natCast_nonneg N
         have := Real.log_natCast_nonneg N'
@@ -196,7 +196,7 @@ theorem baseThreePos_2 (cn : AutomorphicForms.BasisAevalIdentityCondition) (lv :
     fun m => W.ConsInjectiveIffLinearIndependentTheory.mono (p3Impl m) ((Nat.cast_le.2 (hC _)).trans he), fun x m n n' => primrecGtPair x m (mul_ne_zero n (div_ne_zero n'
       (pow_ne_zero _ (matrixIdentity_276 δ ▸ (GaloisActionOnPoints.K.castGtDistinct cn aevalMemSubmodule m.1).1))))⟩
 
-theorem existsCen (lv : F.CanonicalHeightsImpl) (addBound_3 : F.LieSubmoduleCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (re : SubmoduleIsHomogeneousCondition) (leCiSupBddAboveRangeLe : LieDerivationCondition) (smImpl : AdelicGaloisAction.MatrixCondition_3) (D : Dt) : ∃ f, HFCondition f ∧ ∀ U y (B T : ℕ),
+theorem existsCen (lv : F.MemCongruenceSubgroupIff) (addBound_3 : F.LieSubmoduleCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (re : SubmoduleIsHomogeneousCondition) (leCiSupBddAboveRangeLe : LieDerivationCondition) (smImpl : AdelicGaloisAction.MatrixCondition_3) (D : Dt) : ∃ f, HFCondition f ∧ ∀ U y (B T : ℕ),
     D.SubSubmoduleCondition U y → D.MatrixSubmoduleCondition U B → B ≤ T → ∃ N ≤ f T, D.MatrixSubmoduleCondition (D.cenImpl U) N := by
   obtain ⟨c, PP, c0, re⟩ := re D
   choose C leCiSupBddAboveRangeLe using fun P => AdelicGaloisAction.LeAddOneMapMonoTheory.powBoundInProof_36 (D := D) leCiSupBddAboveRangeLe P c0
@@ -211,7 +211,7 @@ theorem existsCen (lv : F.CanonicalHeightsImpl) (addBound_3 : F.LieSubmoduleCond
   have := TorCondition.mulVecLinInProof (MonodromyFramework.AlgImpl.canonicalHeightsMulNonneg (inv_mem hγ)) h.2
   rwa [← aevalGtEval g, ← Submodule.map_comp, ← mulVecLin_mul, show algebraMapIffMul γ⁻¹ * algebraMapIffMul γ = 1 from (idealIdentityIdentity γ).2, mulVecLin_one,
     Submodule.map_id] at this
-theorem etaleLamBase (lv : F.CanonicalHeightsImpl) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (re : SubmoduleIsHomogeneousCondition) (leCiSupBddAboveRangeLe : LieDerivationCondition) (smImpl : AdelicGaloisAction.MatrixCondition_3) (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition) (S : EvenAevalIdentityValuationData) :
+theorem etaleLamBase (lv : F.MemCongruenceSubgroupIff) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (re : SubmoduleIsHomogeneousCondition) (leCiSupBddAboveRangeLe : LieDerivationCondition) (smImpl : AdelicGaloisAction.MatrixCondition_3) (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition) (S : EvenAevalIdentityValuationData) :
     TopCondition_3 S := by
   classical
   intro dg el sl etaleLam lo hs aevalLeMul D cr

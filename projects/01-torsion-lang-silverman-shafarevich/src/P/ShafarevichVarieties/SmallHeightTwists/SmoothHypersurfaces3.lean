@@ -30,14 +30,14 @@ theorem SmoothHypersurfaces.smoothHypersurfaces_29 : SmoothHypersurfaces.SmoothH
   have hom' := hom.C_mul ((b : L) ^ d)
   refine ⟨b, ?_⟩
   generalize C ((b : L) ^ d) * F = F' at co subgroupZMod_6 it hom' ⊢
-  obtain ⟨l, finsuppStrictBound⟩ := e.ne L F' (Nat.cast_ne_zero.2 (by omega)) hom' subgroupZMod_6
+  obtain ⟨l, argumentInProof_399⟩ := e.ne L F' (Nat.cast_ne_zero.2 (by omega)) hom' subgroupZMod_6
   have idealInProof_6 : ∀ ψ, IsIntegral ℤ (val F' ψ) := fun ψ =>
     show eval₂ (Int.castRingHom L) (fun α => F'.coeff α) ψ ∈ integralClosure ℤ L from eval₂_mem (fun _ _ => intCast_mem _ _) it
   have zModMatrix := fun ι : L →+* ℂ => ((constantCoeffEqAdd n L F').2.2.2.2.2.1 ℂ ι).2.2.2.1
   have wbImpl : ∀ ι : L →+* ℂ, ‖ι (val F' (e.φ l))‖ ≤ c * M ^ c := fun ι => by
     rw [← zModMatrix ι]
     exact (h₁ l).le l₁ _ 0 M M1Impl (co ι) (by simp)
-  obtain ⟨D, D0Impl, ⟨z, existsEqNegOfNatSmul, hz⟩, hD⟩ := idealEqLog hr (idealInProof_6 _) finsuppStrictBound B1Impl wbImpl
+  obtain ⟨D, D0Impl, ⟨z, existsEqNegOfNatSmul, hz⟩, hD⟩ := idealEqLog hr (idealInProof_6 _) argumentInProof_399 B1Impl wbImpl
   refine ⟨D, b0Impl, D0Impl, ?_, it, fun O x hXMemValuationSubring ⟨i, hi⟩ => ?_, fun ι => ⟨fun α => (co ι α).trans (MBImpl.trans ((le_self_pow₀ B1Impl r.succ_ne_zero).trans (hPowEqLeMulOfOneLeLeft.trans T))),
     evalLeUniv (fun j => (hom'.map ι).pderiv) (by omega) (by positivity) fun x i x1 xiImpl => ?_⟩⟩
   · obtain ⟨ι⟩ : Nonempty (L →+* ℂ) := inferInstance

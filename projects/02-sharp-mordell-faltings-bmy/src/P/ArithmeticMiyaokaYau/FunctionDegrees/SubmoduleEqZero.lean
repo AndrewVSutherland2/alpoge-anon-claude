@@ -30,16 +30,16 @@ theorem submoduleIdentity_61 (fd : ArithmeticEffectiveFormCondition_4) (dl : Pur
     (tg.add (.const 1)) ?_ fun Γ' ρ f hf => dl.imp (pb.zero (hc.pull ρ) (hQ.pull ρ) hf)
       (pb.zero (hc.pull ρ) (hQ'.pull ρ) hf)) fun π x => ?_
   · intro π x h
-    obtain ⟨pairIdentity, hPairIdentitySingle, rEqZero⟩ := (fd ℂ (C π x).K).single (Q π x)
+    obtain ⟨pairIdentity, hPairIdentitySingle, argumentInProof_438⟩ := (fd ℂ (C π x).K).single (Q π x)
     have e : Q' π x = Q π x :=
-      (rEqZero _).1 (h pairIdentity (hPairIdentitySingle.trans (Nat.add_le_add_right (hg π x) 1)) ((rEqZero _).2 rfl))
+      (argumentInProof_438 _).1 (h pairIdentity (hPairIdentitySingle.trans (Nat.add_le_add_right (hg π x) 1)) ((argumentInProof_438 _).2 rfl))
     exact fun f hf => e ▸ hf
   · constructor
     · intro e f hf
       exact e ▸ hf
     · intro h
-      obtain ⟨pairIdentity, -, rEqZero⟩ := (fd ℂ (C π x).K).single (Q π x)
-      exact ((rEqZero _).1 (h pairIdentity ((rEqZero _).2 rfl))).symm
+      obtain ⟨pairIdentity, -, argumentInProof_438⟩ := (fd ℂ (C π x).K).single (Q π x)
+      exact ((argumentInProof_438 _).1 (h pairIdentity ((argumentInProof_438 _).2 rfl))).symm
 
 section
 variable {K : Type} [Field K] [Algebra ℂ K] [IrreducibleSubmoduleCondition ℂ K]

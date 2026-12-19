@@ -67,7 +67,7 @@ theorem constBound_3 {𝔟 : SaturatedFamily M} (h : 𝔟.HasFiniteDegree) (U : 
     rw [← Z.resEqConst]; exact Z.resBound_2 (SaturatedFamily.infLeRightInfEqLeftLe _ _)
   rw [← hrk, ← SaturatedFamily.tendstoNhdsUniqueEq _ hp]
   apply FiniteMassSubmoduleSystem.powLePowLeftSuccLeSuccLe
-  exact le_inf (SaturatedFamily.iSupMonoSubmoduleSystemLe h1 p) ((SaturatedFamily.iSupMonoSubmoduleSystemLe h2 p).trans (SaturatedFamily.constEqS _ p).le)
+  exact le_inf (SaturatedFamily.fiber_mono h1 p) ((SaturatedFamily.fiber_mono h2 p).trans (SaturatedFamily.constEqS _ p).le)
 
 theorem constMatrix {𝔟 : SaturatedFamily M} (h : 𝔟.HasFiniteDegree) {q : 𝔽 × 𝔽} (hq : q ≠ 0) {p : AlgebraicClosureZMod P × AlgebraicClosureZMod P}
     (hp : p ≠ 0) {y : M.F} {ε b₀ b₁ : ℝ} (hb₀ : ∀ b ≤ b₀, y.step b = ⊤) (hb₁ : ∀ b, b₁ ≤ b → y.step b = ⊥)

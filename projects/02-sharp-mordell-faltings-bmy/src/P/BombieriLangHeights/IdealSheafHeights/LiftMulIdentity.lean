@@ -1,5 +1,5 @@
 module
-public import P.BombieriLangHeights.ExplicitTowerBounds.DerivIdealSheafIteratePowLe
+public import P.BombieriLangHeights.ExplicitTowerBounds.IterateComparisonBounds
 public import P.BombieriLangHeights.IdealSheafHeights.IsIntegralDet
 public import P.BombieriLangHeights.IdealSheafHeights.IntermediateFieldGen
 public import P.BombieriLangHeights.IdealSheafHeights.DualHcard
@@ -9,7 +9,7 @@ public import P.BombieriLangHeights.IdealSheafHeights.DualHcard
 noncomputable section
 namespace Arithmetic.TowerFactorials
 open AbcStatement MvPolynomial Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.SchemeSetting Arithmetic.CompleteVarieties Arithmetic.DivisorialModels
-open Arithmetic.ExplicitHeights.LiftLangCondition Arithmetic.CompleteVarieties.IdealSheafHeights.LiftLiftConditionCondition
+open Arithmetic.ExplicitHeights.LiftFormValueInequality Arithmetic.CompleteVarieties.IdealSheafHeights.LiftLiftConditionCondition
 
 namespace ArithmeticCondition_261
 

@@ -10,8 +10,8 @@ public import P.Framework.GaussianModelRealization.PartitionPaths.IsUniformLocal
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.LeCoeToNNRealKerDefTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.LeCoeToNNRealKerDefTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : PairMemDomUpperData L} {c c₁ k : ℕ} {κ : Type} [Fintype κ]
   [DecidableEq κ] {adjoinMembership : κ → ℕ} [∀ α, NeZero (adjoinMembership α)] {powIdentityMembership : ℕ} [NeZero powIdentityMembership]
@@ -72,7 +72,7 @@ theorem logCardLeZMod (hX : IsUniformLocal fun o i => X i o) :
       ring
     rw [e, Nat.cast_mul, Real.log_mul (Nat.cast_ne_zero.mpr Fintype.card_ne_zero)
       (Nat.cast_ne_zero.mpr Fintype.card_ne_zero)]
-  have mvPolynomialInProof_4 : ∀ {Γ : κ × Fin D.N → Type} (Z : ∀ i, MixedSampleSpace → Γ i), MutuallyIndependent Z → (∀ i, Loc (Z i)) →
+  have argumentInProof_490 : ∀ {Γ : κ × Fin D.N → Type} (Z : ∀ i, MixedSampleSpace → Γ i), MutuallyIndependent Z → (∀ i, Loc (Z i)) →
       (∀ i, IsDeterminedBy (D.toNNRealInProof_11 X i) (Z i)) → ∀ (t : κ × Fin D.N → ℝ) (p : valuationSubringInProof L),
       ∑ i, t i * Real.log (Nat.card (D.TopGoodCutEqnData i.1)) ≤
         (w.surjectiveIffValuation p).b (entropyFiltration w.W fun o i => zMod_18 (adjoinMembership i.1) (D.v' i.1) (X i o))
@@ -105,7 +105,7 @@ theorem logCardLeZMod (hX : IsUniformLocal fun o i => X i o) :
       have ht : D.submoduleToNNReal X p = normLeBoundedContinuousFunction w.W (D.submoduleInProof_162 X p) fun i => (D.toNNRealInProof i.1 p).toNNReal := by
         simp only [AdjoinMembershipNeZeroScData.submoduleToNNReal, AdjoinMembershipNeZeroScData.toNNRealInProof, hPs, if_true]
       rw [ht]
-      exact mvPolynomialInProof_4 _ hZImpl hZImpl.1 hR _ p
+      exact argumentInProof_490 _ hZImpl hZImpl.1 hR _ p
     · have hP₂ : p ∈ D.P₂ := by
         rcases Finset.mem_union.mp hp with h | h
         · exact absurd h hPs
@@ -121,7 +121,7 @@ theorem logCardLeZMod (hX : IsUniformLocal fun o i => X i o) :
         rw [e, ZeroFreeHalfPlane.spanIdentitySmulApplyEq, ZeroFreeHalfPlane.yIdentity w.W hZImpl hZImpl.1]
         simp only [AdjoinMembershipNeZeroScData.submoduleToNNReal, hPs, if_false, AdjoinMembershipNeZeroScData.IsAlgebraicCoeffCondition]
       rw [ht]
-      exact mvPolynomialInProof_4 _ hZImpl hZImpl.1 hR _ p
+      exact argumentInProof_490 _ hZImpl hZImpl.1 hR _ p
   have hwt : ∀ p : valuationSubringInProof L, 0 ≤ w.logCard p := fun p => by
     unfold Ext.logCard
     exact div_nonneg (Real.log_nonneg (by exact_mod_cast p.1.P.2.one_lt.le)) (Nat.cast_nonneg _)
@@ -137,4 +137,4 @@ theorem logCardLeZMod (hX : IsUniformLocal fun o i => X i o) :
   rw [← mul_add]
   exact mul_le_mul_of_nonneg_left (pairInProof_27 p hp) (hwt p)
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.LeCoeToNNRealKerDefTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.LeCoeToNNRealKerDefTheory

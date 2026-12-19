@@ -42,7 +42,7 @@ theorem subalgebraInProof_5.castGt (E : RankMatrixCondition D M w z Δ) {γ : me
       fun y => ?_⟩
   show star (z y) ⬝ᵥ z (arithmeticAction γ y) / (star (z y) ⬝ᵥ z y) = _
   rw [e y y.2, dotProduct_smul, smul_eq_mul, mul_div_cancel_right₀ _ (n y)]
-theorem subalgebraInProof_5.valuationIdentity_6 (evalEqFderiv : SubringCharZeroCondition) (E : RankMatrixCondition D M w z Δ) (fs : ∀ j, D.subringInProof_4 M w (s · j)) {m : ℕ} (m0 : 0 < m) {G : MatrixMvPolynomialCondition D.n ℝ → ℂ}
+theorem subalgebraInProof_5.valuationIdentity_6 (argumentInProof_463 : SubringCharZeroCondition) (E : RankMatrixCondition D M w z Δ) (fs : ∀ j, D.subringInProof_4 M w (s · j)) {m : ℕ} (m0 : 0 < m) {G : MatrixMvPolynomialCondition D.n ℝ → ℂ}
     (subgroupInProof_16 : D.subringInProof_4 M (w * m) G) (hG : IsCompactSubMembershipCondition M z m G) (subInProof_6 : ∀ y ∈ D.X, pderivDivisibility D β s y = 0 → G y = 0)
     (H : MvPolynomial (Option (Fin (existsFderivContDiff D + 1))) ℂ)
     (hH : ∀ y ∈ D.X, ∀ l : ℂ, eval (fun o : Option _ => o.elim (l ^ m * G y) (l • s y)) H = 0) {C : ℝ} (C0 : 0 ≤ C)
@@ -54,7 +54,7 @@ theorem subalgebraInProof_5.valuationIdentity_6 (evalEqFderiv : SubringCharZeroC
     H.continuous_eval.comp (continuous_pi fun o => by cases o <;> simp only [Option.elim] <;> fun_prop)
   let g : D.subMembership M → D.X × ℂˣ → D.X × ℂˣ := fun γ p => (⟨arithmeticAction γ.1 p.1, AutomorphicForms.P.arithmeticActionMembership (MonodromyFramework.AlgImpl.canonicalHeightsMulNonneg γ.2) p.1.2⟩,
     p.2 * (Units.mk0 _ ((c.castGt E γ.2).1 _ p.1.2))⁻¹)
-  refine evalEqFderiv _ _ _ _ (Set.range g) ((Units.continuous_val.comp continuous_snd).smul
+  refine argumentInProof_463 _ _ _ _ (Set.range g) ((Units.continuous_val.comp continuous_snd).smul
     ((continuousOn_pi.2 fun j => c.mvPolynomialEqSubtype (fs j).1.1).restrict.comp continuous_fst))
     (isOpen_ne_fun hc0 continuous_const) ?_ ?_ fun b hb => ?_
   · have h1 : IsLocalHomeomorphOn (fun q : (Fin (existsFderivContDiff D) → ℂ) × ℂ => q.2 • s (mvPolynomialEqAeval D β q.1))

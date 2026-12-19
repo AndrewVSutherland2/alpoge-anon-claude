@@ -15,7 +15,7 @@ variable {g : ℕ}
 theorem mulPos_14 {n : Type*} [Fintype n] (f : (n → ℝ) → ℝ) (hf : Continuous f)
     (hsmulImpl : ∀ (t : ℝ) (x : n → ℝ), f (t • x) = t ^ 2 * f x) (hpos : ∀ x, x ≠ 0 → 0 < f x) :
     ∃ μ : ℝ, 0 < μ ∧ ∀ x, μ * (x ⬝ᵥ x) ≤ f x := by
-  have rEqZero : f 0 = 0 := by simpa using hsmulImpl 0 0
+  have argumentInProof_438 : f 0 = 0 := by simpa using hsmulImpl 0 0
   have hnn : ∀ x : n → ℝ, 0 ≤ x ⬝ᵥ x := fun x => Finset.sum_nonneg fun i _ => mul_self_nonneg (x i)
   set S : Set (n → ℝ) := {x | x ⬝ᵥ x = 1}
   have hSc : IsCompact S := by
@@ -47,13 +47,13 @@ theorem mulPos_14 {n : Type*} [Fintype n] (f : (n → ℝ) → ℝ) (hf : Contin
       simp at h
     refine ⟨f x₀, hpos x₀ hNeDistinct_6, fun x => ?_⟩
     by_cases hx : x = 0
-    · simp [hx, rEqZero]
+    · simp [hx, argumentInProof_438]
     · obtain ⟨hmem, heq⟩ := evalEqNatDegree x hx
       rw [heq, mul_comm]
       exact mul_le_mul_of_nonneg_left (isMinOn_iff.mp hminImpl _ hmem) (hnn x)
   · refine ⟨1, one_pos, fun x => ?_⟩
     by_cases hx : x = 0
-    · simp [hx, rEqZero]
+    · simp [hx, argumentInProof_438]
     · exact absurd ⟨_, (evalEqNatDegree x hx).1⟩ hNeInProof
 
 theorem oneIdentity_303 {γ : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℤ}

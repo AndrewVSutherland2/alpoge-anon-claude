@@ -16,7 +16,7 @@ open ArithmeticProofFramework.ZerosVariant
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : PairMemDomUpperData L) {sc : UltrafilterTendstoAtTopRepData} {β : L ≃ₐ[ℚ] L}
@@ -106,9 +106,9 @@ private theorem PairMemDomUpperData.addLeMatrix_5 {q hLogBound_2 : ℕ} [NeZero 
     (hstepImpl : ∀ {maxMatrix depGtSubring wz : w.W.M.F}, dist maxMatrix (lab_2.Y U₀) ≤ sc.e →
       dist wz (lab_2.Y U₀ ⊞₂ entropyFiltration w.W Z) ≤ 3 * sc.e → ∀ {P : Nat.Primes}, P ∈ sc.ω.S →
       (∀ E : MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), w.DigitsCondition P sc.n sc.τ E (w.submoduleInProof_5 β X) →
-        dist (w.polynomialIdentity P (J.Y X)) (w.derivationInProof.coneImpl P sc.n b E) ≤ sc.e) →
+        dist (w.polynomialIdentity P (J.Y X)) (w.derivationInProof.localDigitFiltration P sc.n b E) ≤ sc.e) →
       (∀ E : MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), w.DigitsCondition P sc.n sc.τ E (w.submoduleInProof_5 β U₀) →
-        dist (w.polynomialIdentity P (lab_2.Y U₀)) (w.derivationInProof.coneImpl P sc.n a E) ≤ sc.e) →
+        dist (w.polynomialIdentity P (lab_2.Y U₀)) (w.derivationInProof.localDigitFiltration P sc.n a E) ≤ sc.e) →
       dist (w.polynomialIdentity P wz) (w.polynomialIdentity P maxMatrix ⊞₂ w.polynomialIdentity P depGtSubring) ≤ sc.e →
       dist (w.polynomialIdentity P depGtSubring) (entropyFiltration (w.A.res P) Z) ≤ sc.e →
       dist (w.polynomialIdentity P (J.Y X)) (w.polynomialIdentity P (lab_2.Y U₀ ⊞₂ entropyFiltration w.W Z)) ^ 2 ≤
@@ -138,7 +138,7 @@ private theorem PairMemDomUpperData.addLeMatrix_5 {q hLogBound_2 : ℕ} [NeZero 
     rw [hgoalInProof, show (10 : ℝ) = √(10 ^ 2) by rw [Real.sqrt_sq (by norm_num)]]
     exact Real.sqrt_le_sqrt (by linarith)
   set φ := binEntropyBound (2 * τ₀ + 2 * sc.τ) sc.T with spaceInProof_40
-  have hConstantCoeffEqZero : 0 ≤ φ := Real.sqrt_nonneg _
+  have argumentInProof_407 : 0 ≤ φ := Real.sqrt_nonneg _
   have hSubmoduleIdentity_7 : φ ≤ 2 * hTMembership := by
     have hb := Real.binEntropy_le_log_two (p := 2 * τ₀ + 2 * sc.τ)
     have hl := Real.log_two_lt_d9
@@ -179,11 +179,11 @@ private theorem PairMemDomUpperData.addLeMatrix_5 {q hLogBound_2 : ℕ} [NeZero 
       mul_le_mul hAlgebraMapEqHundred (by linarith) (by linarith) (by linarith)
     nlinarith only [h1, hr]
   have hcSImpl : w.algebraMapInProof ≤ (sc.G / sc.e) ^ 2 := by nlinarith only [hAlgebraMapEqHundred, hr]
-  obtain ⟨depGtSubring, hyf, hdfImpl, hMatrixGtDistinct⟩ := ZeroFreeHalfPlane.Field.QuantitativeImpl.isRatLePrimes w hZImpl (σ := sc.G) (δ := sc.e) (by linarith) he
+  obtain ⟨depGtSubring, hyf, hdfImpl, hMatrixGtDistinct⟩ := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.isRatLePrimes w hZImpl (σ := sc.G) (δ := sc.e) (by linarith) he
     (by linarith) hHG
   obtain ⟨maxMatrix, hya, hda⟩ := lab_2.approx U₀ hUuImpl
   have hΛ : ((sc.G / sc.e) ^ 2) ^ 10 ≤ sc.ω.Λ := by rw [← pow_mul]; exact sc.hPowBound
-  obtain ⟨wz, hwz, distLab, hDepGtIdentity⟩ := ZeroFreeHalfPlane.Field.QuantitativeImpl.isRatLeDist w sc.ω hω (S := (sc.G / sc.e) ^ 2) (δ := sc.e) hmarkedImpl hcSImpl
+  obtain ⟨wz, hwz, distLab, hDepGtIdentity⟩ := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.isRatLeDist w sc.ω hω (S := (sc.G / sc.e) ^ 2) (δ := sc.e) hmarkedImpl hcSImpl
     hδ (by linarith) hGLePow hSubalgebraEndMembership hGLePow hAevalIdentity_27 hΛ hya hyf
   have hDistEqBy_11 : dist wz z ≤ 3 * sc.e := by
     have h := ZeroSmulMetricSpaceTheory.distBound maxMatrix depGtSubring (lab_2.Y U₀) (entropyFiltration w.W Z)
@@ -195,8 +195,8 @@ private theorem PairMemDomUpperData.addLeMatrix_5 {q hLogBound_2 : ℕ} [NeZero 
   set Q := radius x ^ 2 + radius z ^ 2 - 2 * rangeIoi sc.n b a + 2 * ρ with hcposInProof_4
   have hN := TotalDegreeRegularCondition.EvalGtNcardCondition.depGt sc.ω (TotalDegreeRegularCondition.EvalGtNcardCondition.depGt sc.ω (J.names X hX) (lab_2.names U₀ hUuImpl)) hDepGtIdentity
   have hstep' : ∀ P ∈ sc.ω.S, ((∀ E : MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), w.DigitsCondition P sc.n sc.τ E (w.submoduleInProof_5 β X) →
-      dist (w.polynomialIdentity P x) (w.derivationInProof.coneImpl P sc.n b E) ≤ sc.e) ∧ (∀ E : MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n),
-      w.DigitsCondition P sc.n sc.τ E (w.submoduleInProof_5 β U₀) → dist (w.polynomialIdentity P (lab_2.Y U₀)) (w.derivationInProof.coneImpl P sc.n a E) ≤ sc.e)) ∧
+      dist (w.polynomialIdentity P x) (w.derivationInProof.localDigitFiltration P sc.n b E) ≤ sc.e) ∧ (∀ E : MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n),
+      w.DigitsCondition P sc.n sc.τ E (w.submoduleInProof_5 β U₀) → dist (w.polynomialIdentity P (lab_2.Y U₀)) (w.derivationInProof.localDigitFiltration P sc.n a E) ≤ sc.e)) ∧
       (dist (w.polynomialIdentity P wz) (w.polynomialIdentity P maxMatrix ⊞₂ w.polynomialIdentity P depGtSubring) ≤ sc.e ∧
         dist maxMatrix depGtSubring ≤ dist (w.polynomialIdentity P maxMatrix) (w.polynomialIdentity P depGtSubring) + sc.e) →
       dist (w.polynomialIdentity P x) (w.polynomialIdentity P z) ^ 2 ≤ Q := fun P hP h =>
@@ -248,7 +248,7 @@ private theorem PairMemDomUpperData.addLeMatrix_5 {q hLogBound_2 : ℕ} [NeZero 
     linarith
   have hEBound : sc.e * hTMembership ≤ hTMembership / 100 := by nlinarith only [he1, hsTImpl]
   have he2Impl : sc.e ^ 2 ≤ sc.e * hTMembership := by nlinarith only [he, he1, hsTImpl]
-  have hAevalIffIdentity : sc.e * φ ≤ φ * hTMembership := by nlinarith only [he1, hsTImpl, hConstantCoeffEqZero]
+  have hAevalIffIdentity : sc.e * φ ≤ φ * hTMembership := by nlinarith only [he1, hsTImpl, argumentInProof_407]
   have hasCompactSupportInProof_6 : φ * hTMembership ≤ 2 * hTMembership ^ 2 := by nlinarith only [hSubmoduleIdentity_7, hsTImpl]
   have hSqrtEqOneLeSqrt_2 : hTMembership ≤ hTMembership ^ 2 / 10 := by nlinarith only [hsTImpl]
   have hPowLeX_3 : radius x ^ 2 ≤ 4 * hTMembership ^ 2 := by nlinarith only [hx2, hx0]
@@ -267,7 +267,7 @@ private theorem PairMemDomUpperData.addLeMatrix_5 {q hLogBound_2 : ℕ} [NeZero 
   have hgoal : 1000 * hTMembership * (sc.e + φ) = 1000 * (sc.e * hTMembership) + 1000 * (φ * hTMembership) := by ring
   rw [hgoal]
   have uniformBoundsDistinct : 0 ≤ sc.e * hTMembership := by positivity
-  have hMulEqMulNonneg_17 : 0 ≤ φ * hTMembership := mul_nonneg hConstantCoeffEqZero (by linarith)
+  have hMulEqMulNonneg_17 : 0 ≤ φ * hTMembership := mul_nonneg argumentInProof_407 (by linarith)
   linarith only [hcposInProof_4, hDistLeLam, hexpImpl, hAddEquivIdentity, hρ, he2Impl, hAevalIffIdentity, uniformBoundsDistinct, hMulEqMulNonneg_17]
 
 theorem PairMemDomUpperData.addLeMatrix_2 {q hLogBound_2 : ℕ} [NeZero q] [NeZero hLogBound_2] {b a : ℕ → ℝ → ℝ≥0} (J : w.AtTopMeasureCondition sc β q b)
@@ -279,4 +279,4 @@ theorem PairMemDomUpperData.addLeMatrix_2 {q hLogBound_2 : ℕ} [NeZero q] [NeZe
   exact w.addLeMatrix_5 J hc lab_2 hZU hX isSymmInProof_32 hAddDistinct @fun _ _ _ hda distLab _ hP h1 h2 h3 h4 =>
     w.distLeLab J lab_2 hZU hX ((AbsSubLeExpectEqSumDivCardTheory.valueNonneg_6 _).trans hAddDistinct) isSymmInProof_32 hAddDistinct hda distLab hP h1 h2 h3 h4
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

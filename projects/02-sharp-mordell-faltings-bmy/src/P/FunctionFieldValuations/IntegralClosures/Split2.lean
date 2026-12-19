@@ -191,13 +191,13 @@ theorem generateInProof_4 (h : SignIdentityContractData) : GenerateImpl := by
   | succ n ih =>
     obtain ⟨c, -, hD, hE⟩ := add p p n
     have e : c.D + (natDegreeBound K f)⁻ = (n + 2) • (natDegreeBound K f)⁻ := by rw [hD, sumInProof, natCast_zsmul, add_smul, two_smul]; abel
-    obtain ⟨b, hb, ha, submoduleInProof_8⟩ := polynomialIdentity_2 h hW ν c (fun V rangeIff_2 => by
+    obtain ⟨b, hb, ha, argumentInProof_510⟩ := polynomialIdentity_2 h hW ν c (fun V rangeIff_2 => by
       rw [hE, pE V rangeIff_2, map_add]
       exact le_add_of_le_of_nonneg (hd V rangeIff_2) (OfSubmoduleQuotientExpEqOneTheory.degreeNonneg (smul_nonneg (by simp) (negPart_nonneg _))))
       (by rw [e, ← succ_nsmul]; exact hn) valuationBound
     rw [e] at ha hb
     have memSupportIffCoeffSum : f ∈ pImpl (2 • (natDegreeBound K f)⁻) := withZeroExpLeExpLe (by rw [two_smul]; exact le_add_of_nonneg_right pos) (qMemIdealDep pairIdentity)
-    simpa using add_mem (ih (fun V rangeIff_2 => sub_mem (valuationBound V rangeIff_2) (mul_mem rangeIff_2.1 (submoduleInProof_8 V rangeIff_2))) ha)
-      (mul_mem (genMembership (x := f) (by exact ⟨memSupportIffCoeffSum, fun V rangeIff_2 => rangeIff_2.1⟩)) (ih submoduleInProof_8 hb))
+    simpa using add_mem (ih (fun V rangeIff_2 => sub_mem (valuationBound V rangeIff_2) (mul_mem rangeIff_2.1 (argumentInProof_510 V rangeIff_2))) ha)
+      (mul_mem (genMembership (x := f) (by exact ⟨memSupportIffCoeffSum, fun V rangeIff_2 => rangeIff_2.1⟩)) (ih argumentInProof_510 hb))
 
 end Arithmetic.FunctionFieldValuations

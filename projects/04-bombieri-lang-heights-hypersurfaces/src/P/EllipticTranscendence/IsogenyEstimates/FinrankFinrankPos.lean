@@ -1,5 +1,5 @@
 import Mathlib
-import P.EllipticTranscendence.IsogenyEstimates.AffineHeight
+import P.EllipticTranscendence.IsogenyEstimates.AbsoluteLogHeight
 import P.EllipticTranscendence.IsogenyEstimates.RatFuncDenom
 import P.EllipticTranscendence.IsogenyEstimates.TaylorExpansion
 import P.EllipticTranscendence.IsogenyEstimates.Frame
@@ -70,8 +70,8 @@ theorem nLePow_4 (n c κ k X d h : ℝ) (hn : 1 ≤ n) (hc : 1 ≤ c) (hκ : 1 �
   calc n ≤ 6 * c ^ 2 * P ^ 2 := h5
     _ ≤ _ := by rw [h6Impl]; exact mul_le_mul_of_nonneg_left h7 (by positivity)
 
-theorem affineHeightNonneg {F : Type*} [Field F] [CharZero F] (t : F) : 0 ≤ affineHeightImpl t := by
-  unfold affineHeightImpl NumberField.absLogHeight₁
+theorem affineHeightNonneg {F : Type*} [Field F] [CharZero F] (t : F) : 0 ≤ absoluteLogHeight t := by
+  unfold absoluteLogHeight NumberField.absLogHeight₁
   apply Real.log_nonneg
   unfold NumberField.absMulHeight₁
   split_ifs with h
@@ -122,7 +122,7 @@ theorem finrankFinrankPos_39 : IsogenyEstimates.F.FrameCondition_2 := by
     have hc2Impl : (1 : ℝ) ≤ 6 * c ^ 2 := by nlinarith
     have hpos : 0 ≤ (2 * κ * (k ^ e *     k ^ 2)) ^ (2 * κ) := by linarith
     nlinarith
-  · have listHeightLog : 0 ≤ affineHeightImpl W.j := affineHeightNonneg _
+  · have listHeightLog : 0 ≤ absoluteLogHeight W.j := affineHeightNonneg _
     exact nLePow_4 N c κ k (k ^ e) _ _ hN' hc hκ (by linarith) hX (by positivity) hdk listHeightLog h2 hie
 
 

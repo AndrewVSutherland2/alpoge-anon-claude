@@ -1,7 +1,7 @@
 import P.BombieriLangHeights.DivisorialModels.AbcStatementPair
 
 namespace Arithmetic.MilnorWood.Cone
-open AbcStatement NumberField Arithmetic.V Arithmetic.V.EffectiveForm TupleHeightInequality Arithmetic.ExplicitHeights.LiftLangCondition
+open AbcStatement NumberField Arithmetic.V Arithmetic.V.EffectiveForm TupleHeightInequality Arithmetic.ExplicitHeights.LiftFormValueInequality
 
 theorem sumTop : ArithmeticConditionCondition_79 := by
   intro G sum s n r X x h₀ hx top hτ hfam E _ _ z hz

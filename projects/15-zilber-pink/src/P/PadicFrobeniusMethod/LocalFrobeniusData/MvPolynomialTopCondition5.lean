@@ -16,14 +16,14 @@ namespace PureShimura.PadicEtaleCharts.subringInProof_3
 open Matrix PadicFrobenius PadicFrobenius.K PadicFrobenius.A PadicFrobenius.FrobeniusMatrices Dt
 open matrixInProof_3 (DenEqvCondition algebraicIndependentEqZero idealEqFinrank Over DisjointRenamingCondition isAlgebraicIff)
 variable {p d N M M' : ℕ} [Fact p.Prime] {D : Dt} {𝒞 : D.BaseBaseIsAlgebraicYData} {α α' β β' : FlipCondition D.n ℚ} {e : padicAlgCl D 𝒞 p} {E E' Z Z' : subringInProof_4 e}
-  {y : MatrixMvPolynomialCondition D.n ℝ} {b : MvPolynomialTotalDegreeCondition e (3 * M)} {b' : MvPolynomialTotalDegreeCondition e (3 * M')} {n n' : submoduleSystemCoprime e} {x : ℂ}
+  {y : MatrixMvPolynomialCondition D.n ℝ} {b : MvPolynomialTotalDegreeCondition e (3 * M)} {b' : MvPolynomialTotalDegreeCondition e (3 * M')} {n n' : WMatrix e} {x : ℂ}
 section
 variable (h3 : 3 < p) (up : matrixInProof_3.LieFinrankCondition e.𝒜)
 include h3 up
 end
-def MvPolynomialTopCondition_185 : Prop := SubgroupTopCondition (naturalInProof_36 := (PureShimuraBounds.Y.mvPolynomialInProof_3 11)) (Sₜ := PureShimuraBounds.Y.EncArrTopEncData.top) fun {D _ p _} e _ => (∀ N α y β β' α', TwoFamGenSymData e N α y → SubmoduleSystem D p β → SubmoduleSystem D p β' → α' * β = β' * α →
+def MvPolynomialTopCondition_185 : Prop := SubgroupTopCondition (naturalInProof_36 := (PureShimuraBounds.Y.mvPolynomialInProof_3 11)) (Sₜ := PureShimuraBounds.Y.EncArrTopEncData.top) fun {D _ p _} e _ => (∀ N α y β β' α', TwoFamGenSymData e N α y → PIntegralAutomorphism D p β → PIntegralAutomorphism D p β' → α' * β = β' * α →
     DenEqvCondition D D (p ^ (2 * N)) α' → matrixInProof_3.Eqv p 3 α' 1 → TwoFamGenSymData e N α' (algebraicIndependentEqZero β y)) ∧
-  ∀ N α β y, TwoFamGenSymData e N α (algebraicIndependentEqZero β y) → SubmoduleSystem D p β → ∃ β' α₀, SubmoduleSystem D p β' ∧ β' * α₀ = α * β ∧ TwoFamGenSymData e N α₀ y
+  ∀ N α β y, TwoFamGenSymData e N α (algebraicIndependentEqZero β y) → PIntegralAutomorphism D p β → ∃ β' α₀, PIntegralAutomorphism D p β' ∧ β' * α₀ = α * β ∧ TwoFamGenSymData e N α₀ y
 theorem coprimeOneLeftObta (existsSubalgebraIsAlgebraic : MvPolynomialTopCondition_85) (gp : MvPolynomialTopCondition_7) : MvPolynomialTopCondition_185 := PureShimura.PadicFrobenius.SubgroupTopCondition.up ( mvPolynomialDepGt existsSubalgebraIsAlgebraic <| mvPolynomialDepGt gp <| mvPolynomialTop fun D C p _ e _ h3 _ gp _ existsSubalgebraIsAlgebraic => by
   refine (fun h k => ⟨h, k h⟩ : _ → (_ → _) → _) (fun N α y β β' α' g k k' q h v => ?_) fun t N α β y g k => ?_
   · have c := Nat.coprime_one_left p
@@ -35,14 +35,14 @@ theorem coprimeOneLeftObta (existsSubalgebraIsAlgebraic : MvPolynomialTopConditi
   have h := (matrixMemExistsSingle_4 g).1
   have b := k.choose_spec.2
   obtain ⟨-, d, β', c, b', u⟩ := gp.2.2.1 _ (matrixMemSubgroupZMod (mulApplyOfRealAdd h b))
-  have k' : SubmoduleSystem D p β' := ⟨d, c, b'⟩
+  have k' : PIntegralAutomorphism D p β' := ⟨d, c, b'⟩
   rw [matrixIdentity_45 b', ← matrixIdentity_17] at u
-  have := t N α _ _ _ (β'⁻¹ * (α * β)) g (submoduleSystem_8 k) (submoduleSystem_8 k') (by rw [mul_assoc, mul_assoc, mulEqOne_3 b, mul_one])
+  have := t N α _ _ _ (β'⁻¹ * (α * β)) g (pIntegralAutomorphism_inv k) (pIntegralAutomorphism_inv k') (by rw [mul_assoc, mul_assoc, mulEqOne_3 b, mul_one])
     (existsCoprime e.w (mulApplyOfRealAdd (addIff b') (mulApplyOfRealAdd h b)) u (by
       rw [castEqMatrix, castEqMatrix, ← mul_smul_comm, ← smul_mul_assoc]
-      exact (submoduleSystemSubalgebra _ (submoduleSystem_8 k')).mul ((subalgebraInProof_98 _ h).mul (submoduleSystemSubalgebra _ k))) (by
+      exact (entries_mem_of_pIntegralAutomorphism _ (pIntegralAutomorphism_inv k')).mul ((subalgebraInProof_98 _ h).mul (entries_mem_of_pIntegralAutomorphism _ k))) (by
       rw [inv_eq_right_inv (ChevalleyGroups.Decompositions.mulEqOne_6 (mulEqOne_2 b') (ChevalleyGroups.Decompositions.mulEqOne_6 (mulEqOne_3 h) (mulEqOne_3 b))), castEqMatrix, castEqMatrix, ← smul_mul_assoc, ← mul_smul_comm]
-      exact ((submoduleSystemSubalgebra _ (submoduleSystem_8 k)).mul (subalgebraInProof_98 _ (addIff h))).mul (submoduleSystemSubalgebra _ k'))) (eqvInProof_5 three_pos (by rw [matrixIdentity_22]; exact u.2.1))
+      exact ((entries_mem_of_pIntegralAutomorphism _ (pIntegralAutomorphism_inv k)).mul (subalgebraInProof_98 _ (addIff h))).mul (entries_mem_of_pIntegralAutomorphism _ k'))) (eqvInProof_5 three_pos (by rw [matrixIdentity_22]; exact u.2.1))
   rw [← mulIdentity_6, mulEqOne_2 b, adjoinIff] at this
   exact ⟨β', _, k', by rw [← mul_assoc, mulEqOne_3 b', one_mul], this⟩)
 def MvPolynomialTopCondition_192 : Prop := SubgroupTopCondition (naturalInProof_36 := (PureShimuraBounds.Y.mvPolynomialInProof_3 25)) (Sₜ := PureShimuraBounds.Y.EncArrTopEncData.top) fun {D _ p _} e _ => ∀ N E₀, SubmoduleMatrixCondition e E₀ → ∀ n ∈ PeriodPairMatrixPrimData p e.H e.μ e.toRingHomSubtype N,
@@ -59,7 +59,7 @@ theorem matrixIntegrableGt (w : SubringCountableCondition) (mvPolynomialSubring 
   have t := (adjoinIff D.y₀).symm
   obtain ⟨a, m, -, -, ξ, φ, -, ⟨F', o⟩, -, l, fl⟩ := e.matrixInProof_50.can _ a₀ m₀ φ₀ mvPolynomialInProof_1018 _ F l₀ finiteIndexInProof_14 (e.matrixInProof_50.hs _ a₀ m₀ φ₀ 1 1 mvPolynomialInProof_1018 F l₀ c botLtIdentity (t ▸ finiteIndexInProof_14))
   have ok := ((matrixInProof_23 _ a m).2 φ l).1
-  obtain ⟨x₀, -, rfl, -⟩ := rtImpl.2 1 c a m 1 ξ F' submoduleSystem_7 (t ▸ o)
+  obtain ⟨x₀, -, rfl, -⟩ := rtImpl.2 1 c a m 1 ξ F' pIntegralAutomorphism_one (t ▸ o)
   obtain ⟨-, ⟨U, x, n1, n2Impl⟩, toNNRealSubmodule⟩ := nb 1 c a m
   obtain ⟨y, -⟩ := n2Impl e.W (.id _) x₀ finrankEqSubmodule.2 ⟨_, _, _, o, fun c _ => ⟨_, rfl, rfl⟩⟩
   obtain ⟨J, I, π, ⟨h1, h2, -, h4⟩, -, -⟩ := (toNNRealSubmodule U x n1).2.2 φ (4 * N + 1) l (mapDetIsRegularEq x ▸ (isUnitInProof_4 (singleEqAdd e.tosubmoduleInProof_7) a.aevalMemSubmodule_2 ok.wn fun i j h =>
@@ -75,10 +75,10 @@ theorem matrixIntegrableGt (w : SubringCountableCondition) (mvPolynomialSubring 
   obtain ⟨V₀, π₀, -, g1, g2, -⟩ := aevalIdentity_5 W mvPolynomialSubring finrankEqSubmodule.2 W.2.2.1.isPrime z₀
   have pl := fun U I => ((cn _ _ _ ok e.W rfl e.toRingHomSubtype U W hCardIdentity_7).2 (4 * N + 1) I).1
   obtain ⟨I₀, -, i1Impl, -⟩ := pl J I V₀ π₀ g1
-  obtain ⟨a', κ, V, π', x', g, ⟨m', hExistsSingleMembership_2, s1, s2, fa⟩, complexDimension⟩ := ge N 1 c a m V₀ φ I₀ l (by rw [i1Impl, h2]; exact (n1.pull h1).pull g1) g2 n hn
+  obtain ⟨a', κ, V, π', x', g, ⟨m', hExistsSingleMembership_2, s1, s2, fa⟩, argumentInProof_167⟩ := ge N 1 c a m V₀ φ I₀ l (by rw [i1Impl, h2]; exact (n1.pull h1).pull g1) g2 n hn
   obtain ⟨I₁, -, j1Impl, j2Impl, -⟩ := pl V₀ I₀ V π' s1
   rw [← j1Impl, ← j2Impl] at fa
-  obtain ⟨z, s, β, E, ε, hAddBoundIdentity, v, rfl, cp⟩ := pt (integrableGt _ E₀ rtImpl 1 c a m V φ I₁ l fa.nb.1 1 ⟨one_mem _, map_one e.toRingHomSubtype.mapMatrix⟩) (valuationIdentity_7 complexDimension)
+  obtain ⟨z, s, β, E, ε, hAddBoundIdentity, v, rfl, cp⟩ := pt (integrableGt _ E₀ rtImpl 1 c a m V φ I₁ l fa.nb.1 1 ⟨one_mem _, map_one e.toRingHomSubtype.mapMatrix⟩) (valuationIdentity_7 argumentInProof_167)
   obtain ⟨α, y, -, t⟩ := (isHomogeneousIdentity 1 c a m a' m' N κ V _ x' _ fa).2.2.2.2.1 _ (ringHomCompAssocEq s)
   obtain ⟨γ, -, t⟩ := existsSubMembership_2 (fun _ => existsSingleNormNonneg hExistsSingleMembership_2) t v
   obtain ⟨-, t2, E₁, E', v₁, v₂, q⟩ := id t
@@ -93,11 +93,11 @@ theorem matrixIntegrableGt (w : SubringCountableCondition) (mvPolynomialSubring 
   rw [r, castEqMatrix _ β, ← Matrix.mul_assoc E', ← Matrix.smul_mul, q, ← Matrix.mul_assoc, ← Matrix.mul_assoc (padicIntDistinct e n), ← mulIdentity_33, a2, mulIdentity_33 k,
     Matrix.mul_assoc (padicIntDistinct e k)]
   exact ((subalgebraInProof_85 u).symm.trans (subalgebraInProof_85 (s2.1.map z.mapMatrix))).mul _)
-theorem injectiveIdentity_17 (w : SubringCountableCondition) (existsCastSubmatrix : MvPolynomialTopCondition_103) (rtImpl : MvPolynomialTopCondition_22) (grImpl : MvPolynomialTopCondition_158) (up : MvPolynomialTopCondition_180) (tr : MvPolynomialTopCondition_185) (injectiveIdentity : MvPolynomialTopCondition_192) : MvPolynomialTopCondition_77 := PureShimura.PadicFrobenius.SubgroupTopCondition.up (
-  mvPolynomialDepGt (mvPolynomialToLoc existsCastSubmatrix) <| mvPolynomialDepGt rtImpl <| mvPolynomialDepGt grImpl <| mvPolynomialDepGt up <| mvPolynomialDepGt tr <| mvPolynomialDepGt injectiveIdentity <| mvPolynomialDepGt (mvPolynomialToLoc (mvPolynomialInstMax subalgebraAutSubmoduleMatrix)) <|
-    mvPolynomialTop fun D C p _ e _ h3 _ K _ injectiveIdentity _ tr _ up _ grImpl _ ⟨E₀, rtImpl⟩ _ existsCastSubmatrix N β hAddBoundIdentity => by
+theorem injectiveIdentity_17 (w : SubringCountableCondition) (argumentInProof_466 : MvPolynomialTopCondition_103) (rtImpl : MvPolynomialTopCondition_22) (grImpl : MvPolynomialTopCondition_158) (up : MvPolynomialTopCondition_180) (tr : MvPolynomialTopCondition_185) (injectiveIdentity : MvPolynomialTopCondition_192) : MvPolynomialTopCondition_77 := PureShimura.PadicFrobenius.SubgroupTopCondition.up (
+  mvPolynomialDepGt (mvPolynomialToLoc argumentInProof_466) <| mvPolynomialDepGt rtImpl <| mvPolynomialDepGt grImpl <| mvPolynomialDepGt up <| mvPolynomialDepGt tr <| mvPolynomialDepGt injectiveIdentity <| mvPolynomialDepGt (mvPolynomialToLoc (mvPolynomialInstMax subalgebraAutSubmoduleMatrix)) <|
+    mvPolynomialTop fun D C p _ e _ h3 _ K _ injectiveIdentity _ tr _ up _ grImpl _ ⟨E₀, rtImpl⟩ _ argumentInProof_466 N β hAddBoundIdentity => by
   obtain ⟨-, finrankEqSubmodule, -⟩ := w.2 p e.toLoc
-  obtain ⟨g1, s, sl, g2⟩ := existsCastSubmatrix N
+  obtain ⟨g1, s, sl, g2⟩ := argumentInProof_466 N
   choose! A A1 A2 using injectiveIdentity N E₀ rtImpl
   obtain ⟨F, t, ht, f, rfl⟩ := rtImpl.1
   obtain ⟨S, hS⟩ := f.sec
@@ -126,7 +126,7 @@ theorem injectiveIdentity_17 (w : SubringCountableCondition) (existsCastSubmatri
   have sj : Function.Surjective φ := Finite.surjective_of_injective fun n n' q => by
     have g := A1 n' (sl n'.2)
     obtain ⟨γ, m, z⟩ := ijImpl n (matrixMemExistsSingle_4 g).1 (grImpl N _ g).1 (matrixMemExistsSingle_4 g).2.2 (q ▸ hφ n')
-    exact Subtype.ext (siImpl _ n.2 _ n'.2 ((A2 n (sl n.2)).submoduleEqM h3 up (.subringLinearMap (submoduleSystem_13 m) (z ▸ A2 n' (sl n'.2)))))
+    exact Subtype.ext (siImpl _ n.2 _ n'.2 ((A2 n (sl n.2)).submoduleEqM h3 up (.subringLinearMap (pIntegralAutomorphism_of_mem_level m) (z ▸ A2 n' (sl n'.2)))))
   refine ⟨fun α ⟨d, β₁, β', τ, h, cd, hb, hb', y, oneMemPow, powBoundInProof, oneBound, mulBoundInProof_4, powBoundInProof_18⟩ k v => ?_, fun α α' g g' M c b m M' c' b' m' ξ finiteIndexInProof E E' k o o' u q => ?_⟩
   · obtain ⟨q, ν, r, hr, l, z⟩ := f.ty1 N τ ⟨h, oneMemPow, powBoundInProof, oneBound, mulBoundInProof_4⟩
     have hDelIdentity := coprimeOneLeftSucc f.del.1 f.del.2 N
@@ -134,19 +134,19 @@ theorem injectiveIdentity_17 (w : SubringCountableCondition) (existsCastSubmatri
       obtain ⟨r, rfl⟩ := gEqDiagonal hr.1
       exact commute_diagonal _ _⟩ .reflImpl
     obtain ⟨n, rfl⟩ := sj n
-    obtain ⟨γ, m, i⟩ := ijImpl n (mulApplyOfRealAdd powBoundInProof hDelIdentity.1) (mulVecMulVecSubmoduleSystem hDelIdentity.1 q hDelIdentity.2) (matrixIdentity_17 τ _ ▸ mulMemExistsSingle (matrixMemExistsSingle powBoundInProof oneMemPow.2.2.1) (N.rec
+    obtain ⟨γ, m, i⟩ := ijImpl n (mulApplyOfRealAdd powBoundInProof hDelIdentity.1) (preservesIntegral_mul hDelIdentity.1 q hDelIdentity.2) (matrixIdentity_17 τ _ ▸ mulMemExistsSingle (matrixMemExistsSingle powBoundInProof oneMemPow.2.2.1) (N.rec
       (by rw [pow_zero, matrixIdentity_22]; exact oneMemExistsSingle) fun N ih => by
         rw [pow_succ, matrixIdentity_17]; exact mulMemExistsSingle ih (matrixMemExistsSingle e.oneLtLog.mulEqPow_2.1.choose_spec e.oneLtLog.mulEqPow_2.2.2.1))) (by rwa [z, mulIdentity_33 _ F])
-    exact y ▸ tr.1 N _ _ β₁ _ α (A1 n (sl n.2)) ⟨d, cd, hb⟩ (submoduleSystem_4 ⟨d, cd, hb'⟩ (submoduleSystem_13 m)) (by rw [powBoundInProof_18, i, mul_assoc]) k v
+    exact y ▸ tr.1 N _ _ β₁ _ α (A1 n (sl n.2)) ⟨d, cd, hb⟩ (pIntegralAutomorphism_mul ⟨d, cd, hb'⟩ (pIntegralAutomorphism_of_mem_level m)) (by rw [powBoundInProof_18, i, mul_assoc]) k v
   have T : ∀ {α M} {b : MvPolynomialTotalDegreeCondition e (3 * M)} {ξ E}, TwoFamGenSymData e N α (matrixInProof_3.algebraicIndependentEqZero β D.y₀) → M.Coprime p → b ∈ e.𝒜 _ → b.subringInProof_3 ξ (matrixInProof_3.algebraicIndependentEqZero α (matrixInProof_3.algebraicIndependentEqZero β D.y₀)) E →
-      ∃ n ∈ s, ∃ β', SubmoduleSystem D p β' ∧ β' * A n = α * β ∧ subalgebraInProof_9 e.w.V (padicIntDistinct e n * (t * padicIntDistinct e F)) ((p : ℂ) ^ (2 * N) • (E * idealEqFinrank α * idealEqFinrank β)) :=
+      ∃ n ∈ s, ∃ β', PIntegralAutomorphism D p β' ∧ β' * A n = α * β ∧ subalgebraInProof_9 e.w.V (padicIntDistinct e n * (t * padicIntDistinct e F)) ((p : ℂ) ^ (2 * N) • (E * idealEqFinrank α * idealEqFinrank β)) :=
     fun {α M b ξ E} g c m o => by
       obtain ⟨β', α₀, k', r, g⟩ := tr.2 N α β _ g hAddBoundIdentity
       obtain ⟨n, a⟩ := B _ g
       obtain ⟨n, rfl⟩ := sj n
       obtain ⟨γ, l, rfl⟩ := ijImpl n (matrixMemExistsSingle_4 g).1 (grImpl N _ g).1 (matrixMemExistsSingle_4 g).2.2 a
       rw [← mul_assoc] at r
-      have k := submoduleSystem_4 k' (submoduleSystem_13 l)
+      have k := pIntegralAutomorphism_mul k' (pIntegralAutomorphism_of_mem_level l)
       exact ⟨n, n.2, _, k, r, (A2 n (sl n.2)).submoduleEqM h3 up ⟨_, k, M, c, b, m, ξ, E, by rwa [r, mulIdentity_6], by
         rw [r, castEqMatrix, Matrix.mul_assoc]; exact .reflImpl⟩⟩
   obtain ⟨n, a, β₁, k₁, r₁, s₁⟩ := T g c m o
@@ -157,9 +157,9 @@ theorem injectiveIdentity_17 (w : SubringCountableCondition) (existsCastSubmatri
   have z : β₂ * β₁⁻¹ = α' * α⁻¹ := by
     rw [← mul_one (β₂ * β₁⁻¹), ← ChevalleyGroups.Decompositions.mulEqOne_6 (mulEqOne_3 h) (mulEqOne_3 hAddBoundIdentity.choose_spec.2), ← r₁, ← mul_assoc, ← mul_assoc, ← mul_assoc, mul_assoc β₂,
       mulEqOne_2 k₁.choose_spec.2, mul_one, r₂, mul_assoc α', mulEqOne_3 hAddBoundIdentity.choose_spec.2, mul_one]
-  obtain ⟨d, cd, i⟩ := submoduleSystem_4 k₂ (submoduleSystem_8 k₁)
+  obtain ⟨d, cd, i⟩ := pIntegralAutomorphism_mul k₂ (pIntegralAutomorphism_inv k₁)
   obtain ⟨γ, l, y⟩ := ratLog i cd three_pos (c3Impl h3) (by rw [z, matrixIdentity_17, ← matrixIdentity_45 h]; exact mulMemExistsSingle (matrixMemExistsSingle_4 g').2.2 (existsSingleMembership h3 (matrixMemExistsSingle_4 g).2.2))
   exact ⟨γ, l, (by rw [← y, z, mul_assoc, mulEqOne_2 h, mul_one] : α' = algebraMapIffMul γ * α)⟩)
-theorem injectiveIdentityMatrix (w : SubringCountableCondition) (mvPolynomialSubring : ProdSymCondition) (matrixInProof_23 : MvPolynomialTopCondition_12) (gp : MvPolynomialTopCondition_7) (cn : MvPolynomialTopCondition_16) (existsCastSubmatrix : MvPolynomialTopCondition_103) (up : MvPolynomialTopCondition_180) (nb : MvPolynomialTopCondition_19) (rtImpl : MvPolynomialTopCondition_22) (integrableGt : MvPolynomialTopCondition_65) (isHomogeneousIdentity : MvPolynomialTopCondition_17)
-    (ge : MvPolynomialTopCondition_95) (existsSubalgebraIsAlgebraic : MvPolynomialTopCondition_85) (grImpl : MvPolynomialTopCondition_158) : MvPolynomialTopCondition_77 := injectiveIdentity_17 w existsCastSubmatrix rtImpl grImpl up (coprimeOneLeftObta existsSubalgebraIsAlgebraic gp) (matrixIntegrableGt w mvPolynomialSubring matrixInProof_23 cn nb integrableGt ge isHomogeneousIdentity (coprimeOneLeftObta existsSubalgebraIsAlgebraic gp))
+theorem injectiveIdentityMatrix (w : SubringCountableCondition) (mvPolynomialSubring : ProdSymCondition) (matrixInProof_23 : MvPolynomialTopCondition_12) (gp : MvPolynomialTopCondition_7) (cn : MvPolynomialTopCondition_16) (argumentInProof_466 : MvPolynomialTopCondition_103) (up : MvPolynomialTopCondition_180) (nb : MvPolynomialTopCondition_19) (rtImpl : MvPolynomialTopCondition_22) (integrableGt : MvPolynomialTopCondition_65) (isHomogeneousIdentity : MvPolynomialTopCondition_17)
+    (ge : MvPolynomialTopCondition_95) (existsSubalgebraIsAlgebraic : MvPolynomialTopCondition_85) (grImpl : MvPolynomialTopCondition_158) : MvPolynomialTopCondition_77 := injectiveIdentity_17 w argumentInProof_466 rtImpl grImpl up (coprimeOneLeftObta existsSubalgebraIsAlgebraic gp) (matrixIntegrableGt w mvPolynomialSubring matrixInProof_23 cn nb integrableGt ge isHomogeneousIdentity (coprimeOneLeftObta existsSubalgebraIsAlgebraic gp))
 end PureShimura.PadicEtaleCharts.subringInProof_3

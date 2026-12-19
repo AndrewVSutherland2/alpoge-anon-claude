@@ -60,10 +60,10 @@ private lemma isClopenValuationCondition (hC : PrimeDepCondition_2) (hE : NullCo
     exact ⟨β * (Q.R.K x.aevalIdentity_17 y.aevalIdentity_17)⁻¹, NullCondition.trans' hC (NullCondition.inv' hC hy) hβ⟩
 
 private lemma notClosedUniv (hW : ForAllDataGenCondition) (hF : IsDiagCardCondition) (Q : SchemeBranchSmoothCurveIntegralData k (d + 2)) (u : ValuationCondition k (d + 2)) (v : Fin k) :
-    ¬ClosedImpl (Q.ε u) .univ v := by
+    ¬HasTrivialCocyclePower (Q.ε u) .univ v := by
   intro hvImpl
   have hEdgesIdentity : IsDiagUnivCondition (Q.ε u) := (Q.edges u).1
-  have hallImpl : ∀ w, ClosedImpl (Q.ε u) .univ w := by
+  have hallImpl : ∀ w, HasTrivialCocyclePower (Q.ε u) .univ w := by
     intro w
     obtain ⟨m, hm⟩ := hEdgesIdentity.2 v w
     obtain ⟨n, hn, hn1⟩ := hvImpl
@@ -82,7 +82,7 @@ private lemma notClosedUniv (hW : ForAllDataGenCondition) (hF : IsDiagCardCondit
     have : Nonempty (Quot fun v w => subalgebraMatrixInl (Q.ε u) v (cardLeAdd (Finset.univ : Finset (Fin (d + 2)))) = w) :=
       ⟨Quot.mk _ ⟨0, Q.pos⟩⟩
     exact Nat.card_pos
-  have hk := Q.genusImpl
+  have hk := Q.sheets_le_branch_points
   simp only [Finset.card_univ, Fintype.card_fin] at h
   omega
 
@@ -181,7 +181,7 @@ private lemma isClopenIsClopenEq {G : Type} [Group G] (L : ℝ → ℝ → G) (F
 
 private lemma nullCondition_10 (hC : PrimeDepCondition_2) (hE : NullConditionAevalIdentityCondition) (Q : SchemeBranchSmoothCurveIntegralData k (d + 2)) (x : ℝ → ValuationCondition k (d + 2))
     (hx : Continuous x) (f : ℝ → MulAut (Order.DualNumberInProof (d + 2))) (hf : ArithmeticCondition_116 Q.R.K (fun θ => (x θ).aevalIdentity_17) f)
-    (rEqZero : f 0 = 1) (θ : ℝ) : NullCondition (f θ) (Q.ε (x 0)) (Q.ε (x θ)) := by
+    (argumentInProof_438 : f 0 = 1) (θ : ℝ) : NullCondition (f θ) (Q.ε (x 0)) (Q.ε (x θ)) := by
   have hs : IsClopen {θ | NullCondition (f θ) (Q.ε (x 0)) (Q.ε (x θ))} := isClopenInProof fun θ => by
     filter_upwards [hf θ, (hx.tendsto θ).eventually (nullConditionAll hE Q (x θ))] with θ' h1 h2
     show NullCondition (f θ') _ _ ↔ NullCondition (f θ) _ _
@@ -194,7 +194,7 @@ private lemma nullCondition_10 (hC : PrimeDepCondition_2) (hE : NullConditionAev
       exact NullCondition.trans' hC h h2
   have h0 : (0 : ℝ) ∈ {θ | NullCondition (f θ) (Q.ε (x 0)) (Q.ε (x θ))} := by
     show NullCondition (f 0) _ _
-    rw [rEqZero]
+    rw [argumentInProof_438]
     exact nullCondition_9 hC _
   have h := hs.eq_univ ⟨0, h0⟩
   have hθ : θ ∈ {θ | NullCondition (f θ) (Q.ε (x 0)) (Q.ε (x θ))} := by
@@ -227,14 +227,14 @@ theorem carryGroup : ArithmeticCondition_380 := by
       isDiag := P.isDiag
       matrixCastMulEq := P.matrixCastMulEq }, valuationCondition_11 Q u, ⟨1, nullCondition_9 hC _⟩, isPreconnectedInProof_13, ?_⟩
   intro x φ g hx hx0 hφ hg
-  obtain ⟨f, hf, rEqZero, hf2⟩ := hφ
+  obtain ⟨f, hf, argumentInProof_438, hf2⟩ := hφ
   obtain ⟨γ, naturalInProof_45, hCircleMapIdentity, vecMulVecInProof⟩ := hg
   have icc_27 : ∀ θ, x θ ∈ valuationCondition_11 Q u := by
     have h := (isPreconnectedInProof_13.preimage hx).eq_univ ⟨0, hx0⟩
     intro θ
     have : θ ∈ x ⁻¹' valuationCondition_11 Q u := h ▸ mem_univ θ
     exact this
-  have hcar := nullCondition_10 hC hE Q x hx f hf rEqZero
+  have hcar := nullCondition_10 hC hE Q x hx f hf argumentInProof_438
   have hPowEqMatrix := P.bGt (Q.ε (x 0)) hx0
   set E : ℝ → P.G := fun θ => P.κ (Q.ε (x 0)) (f θ) (Q.ε (x θ)) with polynomialAeval_29
   have hMulIdentity_198 : ∀ θ, ∀ᶠ θ' in 𝓝 θ, E θ' = valuationConditionAevalIdentity_2 Q u v P (x θ) (x θ') * E θ := by
@@ -250,7 +250,7 @@ theorem carryGroup : ArithmeticCondition_380 := by
     have e2 : (γ θ').1 = x θ' := hCircleMapIdentity θ'
     rwa [e1, e2] at h
   have hE0 : E 0 = 1 := by
-    simp only [E, rEqZero]
+    simp only [E, argumentInProof_438]
     exact (hPowEqMatrix.2.1 1 (nullCondition_9 hC _)).2 fun _ _ => rfl
   have hFE : ∀ θ, (γ θ).2 = E θ * (γ 0).2 := fun θ =>
     isClopenIsClopenEq (fun a b => valuationConditionAevalIdentity_2 Q u v P (x a) (x b)) (fun θ => (γ θ).2) (fun θ => E θ * (γ 0).2) hMulIdentity_83

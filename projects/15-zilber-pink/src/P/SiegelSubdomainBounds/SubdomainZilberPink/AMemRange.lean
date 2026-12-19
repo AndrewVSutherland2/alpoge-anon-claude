@@ -7,7 +7,7 @@ open SiegelModularVarieties hiding ClosedImpl ClosedCondition monotoneInProof_2 
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g : ℕ} {𝔥 : Lie g} {G : Type} [Group G] {a : G → Pt g → Pt g} {j : G → Pt g → ℂ} {w : ℕ}
 
-theorem subIff_2 (l1 : coefficientNormImpl) (d : BaseRedAlgebraMapOnFunData 𝔥 a j w) {τ : Pt g} (h : τ ∈ existsSurjectiveMapRingHom 𝔥) : IntegralIdentityLogCondition 𝔥 τ :=
+theorem subIff_2 (l1 : ComplexStructureFacts) (d : BaseRedAlgebraMapOnFunData 𝔥 a j w) {τ : Pt g} (h : τ ∈ existsSurjectiveMapRingHom 𝔥) : IntegralIdentityLogCondition 𝔥 τ :=
   ⟨h.1, d.sp, h.2.elim fun Y u => (((l1 g).1 τ h.1).2.2.2.2 Y).1 u.2 ▸ u.1⟩
 
 theorem isClosedIffTop {A : Type} {X W : Set A} {𝓕 : Set (A → ℂ)} :
@@ -29,7 +29,7 @@ theorem inrBoundEqS (d : BaseRedAlgebraMapOnFunData 𝔥 a j w) {Γ : Subgroup G
   ⟨fun e γ u τ v => e.subset ⟨γ, u, τ, v, rfl⟩, fun e => Subset.antisymm (fun _ ⟨γ, u, τ, v, x⟩ => x ▸ e γ u τ v)
     fun τ v => ⟨1, Γ.one_mem, τ, v, (d.mul τ (h v)).1.symm⟩⟩
 
-theorem aMemRange_2 (l1 : coefficientNormImpl) (dimInProof_5 : LieSubmoduleSubmoduleCondition_3) (k3 : F.subgroupInProof_7) : LieCondition_4 := by
+theorem aMemRange_2 (l1 : ComplexStructureFacts) (dimInProof_5 : LieSubmoduleSubmoduleCondition_3) (k3 : F.subgroupInProof_7) : LieCondition_4 := by
   intro algebraMapEqSingle differentiableOnIdentity_2 matrixMatrix_4 idealEqLog g 𝔥 G _ a j w G₀ M 𝒯 st Γ hΓ W
   classical
   have d := st.existsMvPolynomialIdeal

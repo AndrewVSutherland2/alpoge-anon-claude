@@ -52,7 +52,7 @@ end lattice
 section detNeZero_2
 variable {M : SubmoduleSystem.{0} ℚ} {ι σ : Type} [Fintype ι] [Fintype σ]
 
-theorem scalarColumnImageBound (v : σ → ℚ) (U : M.Sub Unit) : columnImage v U ≤ pow σ U := by
+theorem columnImageBound (v : σ → ℚ) (U : M.Sub Unit) : columnImage v U ≤ pow σ U := by
   have := arithmeticActionSumMemLe (M := M) (Matrix.of fun (i : σ) (_ : Unit) => v i) U
   rwa [nIdentity] at this
 
@@ -72,7 +72,7 @@ def isUnitGtElim (a : ι → C) (v : Matrix σ ι ℚ) : ρ.Sub σ := detNeZero_
 
 theorem sumRangeLe (a : ι → C) (v : Matrix σ ι ℚ) : pow σ (ρ.K k) ≤ isUnitGtElim ρ k a v := le_sup_right
 
-theorem scalarColumnImageBound_2 (a : ι → C) (v : Matrix σ ι ℚ) (i : ι) :
+theorem columnImageBound_2 (a : ι → C) (v : Matrix σ ι ℚ) (i : ι) :
     columnImage (fun m => v m i) (ρ.U (a i)) ≤ isUnitGtElim ρ k a v :=
   le_sup_of_le_left (le_sup (f := fun i => columnImage (fun m => v m i) ((ρ.U ∘ a) i)) (mem_univ i))
 
@@ -136,10 +136,10 @@ def supportLeCard (a : ι → Tag C) (v : Matrix σ ι ℚ) (a' : ι' → Tag C'
 theorem leSupRightLe_3 (a : ι → Tag C) (v : Matrix σ ι ℚ) (a' : ι' → Tag C') (v' : Matrix σ' ι' ℚ) :
     pow (σ × σ') (ρ.K k) ≤ supportLeCard ρ k a v a' v' := sumRangeLe ρ k _ _
 
-theorem scalarColumnImageBound_9 (a : ι → Tag C) (v : Matrix σ ι ℚ) (a' : ι' → Tag C') (v' : Matrix σ' ι' ℚ)
+theorem columnImageBound_9 (a : ι → Tag C) (v : Matrix σ ι ℚ) (a' : ι' → Tag C') (v' : Matrix σ' ι' ℚ)
     (i : ι) (j : ι') :
     columnImage (fun m : σ × σ' => v m.1 i * v' m.2 j) (ρ.U ((a i).mul (a' j))) ≤ supportLeCard ρ k a v a' v' :=
-  scalarColumnImageBound_2 ρ k (fun i : ι × ι' => (a i.1).mul (a' i.2)) (Matrix.kroneckerMap (· * ·) v v') (i, j)
+  columnImageBound_2 ρ k (fun i : ι × ι' => (a i.1).mul (a' i.2)) (Matrix.kroneckerMap (· * ·) v v') (i, j)
 
 theorem elimIdentity_22 (a : ι → Tag C) (b : κ → Tag C) (v : Matrix σ ι ℚ) (w : Matrix σ κ ℚ)
     (a' : ι' → Tag C') (v' : Matrix σ' ι' ℚ) :
@@ -147,12 +147,12 @@ theorem elimIdentity_22 (a : ι → Tag C) (b : κ → Tag C) (v : Matrix σ ι 
       supportLeCard ρ k (Sum.elim a b) (Matrix.fromCols v w) a' v' := by
   apply le_antisymm (sup_le ?_ ?_) (atomBound ρ k ((leSupRightLe_3 ρ k a v a' v').trans le_sup_left) ?_)
   · exact atomBound ρ k (leSupRightLe_3 ρ k _ (Matrix.fromCols v w) a' v') fun i =>
-      scalarColumnImageBound_9 ρ k (Sum.elim a b) (Matrix.fromCols v w) a' v' (.inl i.1) i.2
+      columnImageBound_9 ρ k (Sum.elim a b) (Matrix.fromCols v w) a' v' (.inl i.1) i.2
   · exact atomBound ρ k (leSupRightLe_3 ρ k _ (Matrix.fromCols v w) a' v') fun i =>
-      scalarColumnImageBound_9 ρ k (Sum.elim a b) (Matrix.fromCols v w) a' v' (.inr i.1) i.2
+      columnImageBound_9 ρ k (Sum.elim a b) (Matrix.fromCols v w) a' v' (.inr i.1) i.2
   rintro ⟨i | i, j⟩
-  · exact le_sup_of_le_left (scalarColumnImageBound_9 ρ k a v a' v' i j)
-  · exact le_sup_of_le_right (scalarColumnImageBound_9 ρ k b w a' v' i j)
+  · exact le_sup_of_le_left (columnImageBound_9 ρ k a v a' v' i j)
+  · exact le_sup_of_le_right (columnImageBound_9 ρ k b w a' v' i j)
 
 theorem elimIdentity_25 (a : ι → Tag C) (v : Matrix σ ι ℚ) (a' : ι' → Tag C') (b' : κ' → Tag C')
     (v' : Matrix σ' ι' ℚ) (w' : Matrix σ' κ' ℚ) :
@@ -160,12 +160,12 @@ theorem elimIdentity_25 (a : ι → Tag C) (v : Matrix σ ι ℚ) (a' : ι' → 
       supportLeCard ρ k a v (Sum.elim a' b') (Matrix.fromCols v' w') := by
   apply le_antisymm (sup_le ?_ ?_) (atomBound ρ k ((leSupRightLe_3 ρ k a v a' v').trans le_sup_left) ?_)
   · exact atomBound ρ k (leSupRightLe_3 ρ k a v _ (Matrix.fromCols v' w')) fun i =>
-      scalarColumnImageBound_9 ρ k a v (Sum.elim a' b') (Matrix.fromCols v' w') i.1 (.inl i.2)
+      columnImageBound_9 ρ k a v (Sum.elim a' b') (Matrix.fromCols v' w') i.1 (.inl i.2)
   · exact atomBound ρ k (leSupRightLe_3 ρ k a v _ (Matrix.fromCols v' w')) fun i =>
-      scalarColumnImageBound_9 ρ k a v (Sum.elim a' b') (Matrix.fromCols v' w') i.1 (.inr i.2)
+      columnImageBound_9 ρ k a v (Sum.elim a' b') (Matrix.fromCols v' w') i.1 (.inr i.2)
   rintro ⟨i, j | j⟩
-  · exact le_sup_of_le_left (scalarColumnImageBound_9 ρ k a v a' v' i j)
-  · exact le_sup_of_le_right (scalarColumnImageBound_9 ρ k a v b' w' i j)
+  · exact le_sup_of_le_left (columnImageBound_9 ρ k a v a' v' i j)
+  · exact le_sup_of_le_right (columnImageBound_9 ρ k a v b' w' i j)
 end supportLeCard
 
 theorem elimLeAdd {C R : Type} (r : CardMonoCondition C R) (k : Tag R) {c₀ : C} (hc : ∀ c, r.TagMatrixCondition c c₀)
@@ -180,12 +180,12 @@ theorem elimLeAdd {C R : Type} (r : CardMonoCondition C R) (k : Tag R) {c₀ : C
   have hl : ρ.low (fun _ : Unit => k) = ρ.K k := by simp [PreorderSubMonotoneTagData.low]
   have hX : isUnitGtElim ρ k (fun i => (⟨a i, 0⟩ : Tag C)) v ≤ isUnitGtElim ρ k (fun i => ⟨a i, c⟩) v :=
     atomBound ρ k (sumRangeLe ρ k _ _) fun i =>
-      (scalarColumnImageInclusion _ (ρ.monotoneInProof_7 (show (⟨a i, 0⟩ : Tag C) ≤ ⟨a i, c⟩ from ⟨rfl, h0⟩))).trans
-        (scalarColumnImageBound_2 ρ k (fun i => ⟨a i, c⟩) v i)
+      (columnImageInclusion _ (ρ.monotoneInProof_7 (show (⟨a i, 0⟩ : Tag C) ≤ ⟨a i, c⟩ from ⟨rfl, h0⟩))).trans
+        (columnImageBound_2 ρ k (fun i => ⟨a i, c⟩) v i)
   have hY : isUnitGtElim ρ k (fun i => (⟨a i, 0⟩ : Tag C)) v ≤ isUnitGtElim ρ k (fun _ : σ => ⟨c₀, 0⟩) 1 := by
     refine atomBound ρ k (sumRangeLe ρ k _ _) fun i => ?_
     rw [matrixIdentity_133]
-    exact (scalarColumnImageBound _ _).trans (spanBound_2 (hl ▸ ρ.lowBound_2 (hc (a i)) 0 (fun _ : Unit => k)))
+    exact (columnImageBound _ _).trans (spanBound_2 (hl ▸ ρ.lowBound_2 (hc (a i)) 0 (fun _ : Unit => k)))
   have h := eNNRealToRealMonoLe_2 (le_inf hX hY) (ne_top_of_le_ne_top (relDistinct_11 ρ k _ v)
     (ρ.M.relBound_3 inf_le_left _))
   rw [eNNRealToRealGt, elimIdentity_28] at h

@@ -91,25 +91,25 @@ section relationsInProof_3
 
 variable {G : ℕ → ℕ}
 
-theorem addBound_9 (hG : ValuationCondition G) (b : ℕ) : b ≤ G b :=
+theorem addBound_9 (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b :=
   (Nat.le_add_right b 2).trans ((Nat.le_self_pow (by omega) _).trans (hG.2 b))
 
-theorem powLeSize (hG : ValuationCondition G) {i j : ℕ} (h : i ≤ j) (b : ℕ) : G^[i] b ≤ G^[j] b := by
+theorem powLeSize (hG : IsGrowthFunction G) {i j : ℕ} (h : i ≤ j) (b : ℕ) : G^[i] b ≤ G^[j] b := by
   induction h with
   | refl => exact le_rfl
   | step _ ih => exact ih.trans (by rw [Function.iterate_succ_apply']; exact addBound_9 hG _)
 
-theorem monotoneGtPow (hG : ValuationCondition G) (i : ℕ) {b b' : ℕ} (h : b ≤ b') : G^[i] b ≤ G^[i] b' :=
+theorem monotoneGtPow (hG : IsGrowthFunction G) (i : ℕ) {b b' : ℕ} (h : b ≤ b') : G^[i] b ≤ G^[i] b' :=
   hG.1.iterate i h
 
-theorem cardLeAnalyticAt (hG : ValuationCondition G) (n : ℕ) : n + n * n + n * n * n ≤ G n := by
+theorem cardLeAnalyticAt (hG : IsGrowthFunction G) (n : ℕ) : n + n * n + n * n * n ≤ G n := by
   refine le_trans ?_ (hG.2 n)
   rcases Nat.eq_zero_or_pos n with rfl | hn
   · simp
   calc n + n * n + n * n * n ≤ (n + 2) ^ 3 := by ring_nf; nlinarith
     _ ≤ (n + 2) ^ (n + 2) := Nat.pow_le_pow_right (by omega) (by omega)
 
-theorem addLePow_236 (hG : ValuationCondition G) {n i : ℕ} (b : ℕ) (hn : n ≤ G^[i] b) :
+theorem addLePow_236 (hG : IsGrowthFunction G) {n i : ℕ} (b : ℕ) (hn : n ≤ G^[i] b) :
     n + n * n + n * n * n ≤ G^[i + 1] b := by
   rw [Function.iterate_succ_apply']
   exact le_trans (by gcongr) (cardLeAnalyticAt hG _)
@@ -219,7 +219,7 @@ theorem algOfSizeAeval (hR : SizeCalculus.AlgOfSizeQuotOfSizeCondition G) (E : F
     AlgOfSize (G N) E.y (aeval v P) :=
   (hR E N ι).1 v _ hvImpl ⟨P, 1, hP, boundedDegree (Nat.zero_le N) boundedDegreeMvPolynomial_2, by simp, by simp⟩
 
-theorem mvPolynomialEqBoundedDegree (hG : ValuationCondition G) (hSp : SizeCalculus.Span G) (hQ : SizeCalculus.Quot G) (E : FieldCharZeroCharZeroQuotData) {N : ℕ} {γ : Type}
+theorem mvPolynomialEqBoundedDegree (hG : IsGrowthFunction G) (hSp : SizeCalculus.Span G) (hQ : SizeCalculus.Quot G) (E : FieldCharZeroCharZeroQuotData) {N : ℕ} {γ : Type}
     [Fintype γ] (v : γ → E.K) {n : ℕ} (z : Fin n → E.K) (x : E.K) (hvImpl : E.FamImpl N v) (hz : E.FamImpl N z)
     (hx : AlgOfSize N E.y x) (hmem : x ∈ Submodule.span (gen v) (Set.range z)) :
     ∃ (a : Fin n → E.K) (p q : Fin n → MvPolynomial γ ℤ), x = ∑ k, a k * z k ∧ ∀ k, Bounded (G (G N)) (p k) ∧

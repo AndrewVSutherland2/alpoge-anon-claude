@@ -37,19 +37,19 @@ theorem stepConditionLeMul {w : ZeroFreeHalfPlane.PairMemDomUpperData} {R δ : �
 
 theorem logLeCoeffCondition {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Γ Φ : Type} [Fintype Γ] {m : ℕ} (v : SpecAlgebraicClosureCarrier) (T : Γ → Φ × Fin (m + 1) → ℤ)
     (c : ℝ≥0) {σ δ : ℝ} (hσ : 1 ≤ σ) (hδ : 0 < δ) (hδ₁ : δ ≤ 1)
-    (hH : ∀ X : MixedSampleSpace → Γ, IsUniformLocal X → ∀ i < m, H (fun o => artinLSeriesFilter_3 v i (T (X o))) ≤ σ ^ 2) :
+    (hH : ∀ X : MixedSampleSpace → Γ, IsUniformLocal X → ∀ i < m, H (fun o => truncatedShift v i (T (X o))) ≤ σ ^ 2) :
     FamilyOperations.CoeffCondition_3 (FamImpl.smul c (famInProof (w := w) m v T)) (c * (m * (20 * σ * (1 + Real.log (σ / δ))))) (c * (m * δ)) := by
   intro X hX
-  have hl : ∀ x ∈ ((Finset.range m).toList.map fun i => entropyFiltration w.A.toGaussianGeometry fun o => artinLSeriesFilter_3 v i (T (X o))),
+  have hl : ∀ x ∈ ((Finset.range m).toList.map fun i => entropyFiltration w.A.toGaussianGeometry fun o => truncatedShift v i (T (X o))),
       ∃ u : w.A.M.F, StepCondition u (20 * σ * (1 + Real.log (σ / δ))) ∧ dist u x ≤ δ := by
     intro x hx
     obtain ⟨i, hi, rfl⟩ := List.mem_map.mp hx
     have hi' : i < m := by simpa using hi
-    obtain ⟨y, hy, distInProof_13, -⟩ := isRatLePrimes w.bGt (Z := fun o => artinLSeriesFilter_3 v i (T (X o)))
-      (Loc.comp hX.1 (fun x => artinLSeriesFilter_3 v i (T x))) hσ hδ hδ₁ (hH X hX i hi')
+    obtain ⟨y, hy, distInProof_13, -⟩ := isRatLePrimes w.bGt (Z := fun o => truncatedShift v i (T (X o)))
+      (Loc.comp hX.1 (fun x => truncatedShift v i (T x))) hσ hδ hδ₁ (hH X hX i hi')
     exact ⟨y, hy.range, distInProof_13⟩
   obtain ⟨u, hu, hd⟩ := stepConditionLeMul _ hl
-  have hlen : (((Finset.range m).toList.map fun i => entropyFiltration w.A.toGaussianGeometry fun o => artinLSeriesFilter_3 v i (T (X o))).length : ℝ) = m := by
+  have hlen : (((Finset.range m).toList.map fun i => entropyFiltration w.A.toGaussianGeometry fun o => truncatedShift v i (T (X o))).length : ℝ) = m := by
     simp
   rw [hlen] at hu hd
   refine ⟨c • u, ?_, ?_⟩
@@ -69,8 +69,8 @@ theorem coeffConditionFam_2 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {κ m N 
       ((FloorNonnegCardIccTheory.logBound_91 hinj h1 hR X hX).trans hPowIdentity_13)
 
 theorem coeffConditionFam_3 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {c : ℕ} (hc : 1 ≤ c)
-    {ε Θ : ℝ} {r κ m N : ℕ} [NeZero N] {ϖ : ℝ≥0} {i₀ kl hMap : ℕ}
-    (hLogLeZ : PairFilterLogUpdateCommData 8 c sc g ε Θ r κ m N ϖ i₀ kl hMap)
+    {ε Θ : ℝ} {r κ m N : ℕ} [NeZero N] {ϖ : ℝ≥0} {i₀ kl argumentInProof_413 : ℕ}
+    (hLogLeZ : PairFilterLogUpdateCommData 8 c sc g ε Θ r κ m N ϖ i₀ kl argumentInProof_413)
     {𝓔 : Finset (matrixInProof_2 κ m → ℤ)} (hinj : Function.Injective (matrixInProof_47 𝓔 N))
     {qInProof : ℝ} (matrixInProof_955 : ∀ x α, |(matrixInProof_47 𝓔 N x α : ℝ)| ≤ qInProof) (hLogLePow_15 : Real.log qInProof ≤ Θ ^ 2)
     {R : ℕ} (hR1 : (ϖ : ℝ) * Θ ^ 8 ≤ R) (hϖ : 0 < (ϖ : ℝ))
@@ -110,10 +110,10 @@ theorem coeffConditionFam_3 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ul
       rw [Real.log_mul (by norm_num) (by linarith)]
       have : Real.log 3 ≤ 3 - 1 := Real.log_le_sub_one_of_pos (by norm_num)
       linarith
-    have hAlgebraMapNeZero : 0 ≤ Real.log (3 * maxInProof_122) := Real.log_nonneg (by linarith)
+    have argumentInProof_405 : 0 ≤ Real.log (3 * maxInProof_122) := Real.log_nonneg (by linarith)
     have e1 : (κ : ℝ) * (m + 1) ≤ Θ * (Θ + 1) := mul_le_mul hLe_51 (by linarith) (by positivity) (by positivity)
     have e2 : (κ : ℝ) * (m + 1) * Real.log (3 * maxInProof_122) ≤ Θ * (Θ + 1) * (Θ ^ 2 + 2) :=
-      mul_le_mul e1 realInProof_36 hAlgebraMapNeZero (by positivity)
+      mul_le_mul e1 realInProof_36 argumentInProof_405 (by positivity)
     have f1 : Θ * (Θ + 1) ≤ 2 * Θ ^ 2 := by nlinarith
     have f2 : Θ ^ 2 + 2 ≤ 2 * Θ ^ 2 := by nlinarith
     have e3Impl : Θ * (Θ + 1) * (Θ ^ 2 + 2) ≤ (2 * Θ ^ 2) * (2 * Θ ^ 2) := mul_le_mul f1 f2 (by positivity) (by positivity)

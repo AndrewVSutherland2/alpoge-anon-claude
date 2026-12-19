@@ -4,7 +4,7 @@ noncomputable section
 
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.CellHeightBounds.GenerateRelationTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds.GenerateRelationTheory
 open NormalForms
 
 theorem coeffCondition_76 {R : Type} [CommRing R] {Ψ : R⸨X⸩ ≃ₐ[R] R⸨X⸩} (hΨ : CoeffCondition_4 1 Ψ) {j : ℕ}
@@ -26,15 +26,15 @@ theorem coeffMemO_4 (cells : TopIntSmulSubData) {L : Type} [Field L] (O : Valuat
     (D' : MvPolynomialPolynomialConstBallData L g) (hg : 0 < g) (hs : IsUnit (small g : O)) (hD' : D'.IsAdmissibleImpl) (hN : D'.SubMatrixLowRelEqCases)
     (hdisc : ∀ p ∈ icc_3 g, O.valuation (D'.c p.1 p.2) < 1) (j : ℕ) (hj : j ∈ Set.Icc (2 * g) (4 * g + 1)) :
     ∀ n, (D'.f j).coeff n ∈ O := by
-  have fromBlocksIdentity := cells.rootIff.genusInProof L g D' hD'
+  have argumentInProof_473 := cells.rootIff.genusInProof L g D' hD'
   have hmem : ∀ i, D'.f i ∈ D'.ring := fun i => Algebra.subset_adjoin (Set.mem_range_self i)
-  have hchain : SubmoduleLenCondition g D'.ring D'.f := ⟨hN.1, fun i hi => ⟨hmem i, fromBlocksIdentity.2.1 i hi.1⟩⟩
+  have hchain : SubmoduleLenCondition g D'.ring D'.f := ⟨hN.1, fun i hi => ⟨hmem i, argumentInProof_473.2.1 i hi.1⟩⟩
   have hw : ∀ i ∈ Set.Icc (2 * g) (4 * g + 1),
       CoeffCondition_10 (O.toSubring : Set L) i ((4 * g + 2) ^ 2) (D'.f i) := by
     intro i hi w hValuationEqBy_2
     rcases Nat.eq_zero_or_pos w with rfl | hw0
     · simp only [Nat.cast_zero, zero_sub]
-      rw [(fromBlocksIdentity.2.1 i hi.1).1]
+      rw [(argumentInProof_473.2.1 i hi.1).1]
       exact O.toSubring.one_mem
     · have hp : ((i, (w : ℤ)) : ℕ × ℤ) ∈ icc_3 g :=
         Finset.mem_product.mpr ⟨Finset.mem_Icc.mpr hi, Finset.mem_Icc.mpr ⟨show (1 : ℤ) ≤ w by exact_mod_cast hw0,
@@ -66,11 +66,11 @@ theorem monicEqZero (cells : TopIntSmulSubData) {L : Type} [Field L] {g : ℕ} (
     (hD' : D'.IsAdmissibleImpl) (Ψ : L⸨X⸩ →ₐ[L] L⸨X⸩) (j : ℕ) (hj : 2 * g ≤ j) :
     ∃ F : MvPolynomial (Fin 2) L, MvPolynomialAevalCondition_4 j (j + 1) (D'.f j) (D'.f (j + 1)) F ∧
       MvPolynomialAevalCondition_4 j (j + 1) (Ψ (D'.f j)) (Ψ (D'.f (j + 1))) F := by
-  have fromBlocksIdentity := cells.rootIff.genusInProof L g D' hD'
+  have argumentInProof_473 := cells.rootIff.genusInProof L g D' hD'
   have hmem : ∀ i, D'.f i ∈ D'.ring := fun i => Algebra.subset_adjoin (Set.mem_range_self i)
   have hcop : j.Coprime (j + 1) := by simp
   obtain ⟨F, hF⟩ := (cells.rootIff.relation L j (j + 1) (D'.f j) (D'.f (j + 1)) (by omega) (by omega) hcop
-    (fromBlocksIdentity.2.1 j hj) (fromBlocksIdentity.2.1 (j + 1) (by omega))).2.2.2 g D' inferInstance hD' (hmem j) (hmem (j + 1))
+    (argumentInProof_473.2.1 j hj) (argumentInProof_473.2.1 (j + 1) (by omega))).2.2.2 g D' inferInstance hD' (hmem j) (hmem (j + 1))
   exact ⟨F, hF, mvPolynomialInProof_220 Ψ hF⟩
 
-end Arithmetic.MilnorWood.GenusImpl.CellHeightBounds.GenerateRelationTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds.GenerateRelationTheory

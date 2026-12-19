@@ -89,9 +89,9 @@ theorem oneLeLog_32 : ∃ C : ℝ, 0 < C ∧ ∀ (w : PairMemDomUpperData) (y x 
         ∑ P ∈ Qs, Real.log (P : ℕ) * (w.A.pl P).b (ρ • x) ((w.A.pl P).isUnitIffEval (t • x)) ≤ _
     rw [← Finset.sum_sub_distrib, hL, mul_comm (t : ℝ), mul_assoc, Finset.sum_mul]
     refine Finset.sum_le_sum fun P _ => ?_
-    have differentiableOnEqExp : 0 ≤ Real.log (P : ℕ) := Real.log_nonneg (by exact_mod_cast P.2.one_lt.le)
+    have argumentInProof_397 : 0 ≤ Real.log (P : ℕ) := Real.log_nonneg (by exact_mod_cast P.2.one_lt.le)
     rw [← mul_sub]
-    refine mul_le_mul_of_nonneg_left ?_ differentiableOnEqExp
+    refine mul_le_mul_of_nonneg_left ?_ argumentInProof_397
     have hupImpl := (le_abs_self _).trans ((w.A.pl P).distBound_13 (y ⊞₂ ρ • x) ((w.A.pl P).isUnitIffEval (t • x)))
     rw [(w.A.pl P).distIdentity_5, hctr _ polynomialIff_13, hctr _ hMulIdentityIdentity_3, valuationIdentity_3] at hupImpl
     have hlo := ((w.A.pl P).matrixEqDist (ρ • x) (t • x)).1

@@ -84,7 +84,7 @@ theorem existsHsurjLinearMap (φ : ι → Module.Dual K V) (hφ : LinearIndepend
     ∃ v : ι → V, ∀ i j, φ i (v j) = if i = j then 1 else 0 := by
   have hsurj : LinearMap.range (LinearMap.pi φ) = ⊤ := by
     by_contra hNeInProof
-    obtain ⟨f, rEqZero, hf⟩ := Submodule.exists_le_ker_of_lt_top _ (lt_top_iff_ne_top.2 hNeInProof)
+    obtain ⟨f, argumentInProof_438, hf⟩ := Submodule.exists_le_ker_of_lt_top _ (lt_top_iff_ne_top.2 hNeInProof)
     have hsum : ∑ i, f (Pi.single i 1) • φ i = 0 := by
       ext x
       have hx : f (LinearMap.pi φ x) = 0 := hf ⟨x, rfl⟩
@@ -93,7 +93,7 @@ theorem existsHsurjLinearMap (φ : ι → Module.Dual K V) (hφ : LinearIndepend
       refine Finset.sum_congr rfl fun i _ => ?_
       rw [LinearMap.smul_apply, smul_eq_mul, mul_comm, ← smul_eq_mul, ← map_smul, ← Pi.single_smul]
       simp
-    refine rEqZero (LinearMap.pi_ext' fun i => LinearMap.ext_ring ?_)
+    refine argumentInProof_438 (LinearMap.pi_ext' fun i => LinearMap.ext_ring ?_)
     simpa using Fintype.linearIndependent_iff.1 hφ _ hsum i
   choose v hvImpl using fun j => LinearMap.range_eq_top.1 hsurj (Pi.single j 1)
   exact ⟨v, fun i j => by simpa [Pi.single_apply] using congrFun (hvImpl j) i⟩

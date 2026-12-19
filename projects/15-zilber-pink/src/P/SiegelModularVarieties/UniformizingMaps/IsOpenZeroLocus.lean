@@ -393,7 +393,7 @@ theorem isAlgebraicInProof_11 : ElimConditionHcoordEachCondition_2 := by
     have q1Impl : ∀ z ∈ MvPolynomial.zeroLocus ℂ P, ∀ j, subInProof_4 (Q.P (.inl j)) (z ∘ i) (z j) = 0 := fun z hz j =>
       let ⟨_, _, k⟩ := hQ (.inl j)
       valueEqZero_223 k (hR j z hz)
-    obtain ⟨finsuppStrictBound, σ, b1Impl, b2Impl⟩ := f3Impl G m _ U Q _ i (by
+    obtain ⟨argumentInProof_399, σ, b1Impl, b2Impl⟩ := f3Impl G m _ U Q _ i (by
       simp only [MvPolynomial.zeroLocus, Set.setOf_forall]
       exact isClosed_iInter fun p => isClosed_iInter fun _ =>
         isClosed_eq (MvPolynomial.continuous_eval p) continuous_const) hZImpl.2.subset q1Impl fun w hw => by
@@ -401,19 +401,19 @@ theorem isAlgebraicInProof_11 : ElimConditionHcoordEachCondition_2 := by
         t1 q1Impl w hw
       exact ⟨z, MvPolynomial.zeroLocus_anti_mono (MvPolynomial.le_vanishingIdeal_zeroLocus P) z1Impl, z2Impl⟩
     have le : s.card ≤ Fintype.card (matrixInProof_34 G) := by
-      have d1 : HasFDerivAt (Prod.fst ∘ σ) (fderiv ℂ (Prod.fst ∘ σ) finsuppStrictBound) finsuppStrictBound :=
+      have d1 : HasFDerivAt (Prod.fst ∘ σ) (fderiv ℂ (Prod.fst ∘ σ) argumentInProof_399) argumentInProof_399 :=
         (analyticAt_fst.comp b1Impl).differentiableAt.hasFDerivAt
       have d2 := (AnalyticAt.pi fun a => analyticAt_pi_iff.1 (U.analyticAtGtPolynomial _ b2Impl.self_of_nhds.1.2.1) (i a)
         ).differentiableAt.hasFDerivAt
-      have d3 := (HasFDerivAt.comp (g := fun y a => U.x y (i a)) (f := Prod.fst ∘ σ) finsuppStrictBound d2 d1).unique
-        ((hasFDerivAt_id finsuppStrictBound).congr_of_eventuallyEq (b2Impl.mono fun w hw => hw.2.2))
-      have i1Impl : Function.Injective (fderiv ℂ (Prod.fst ∘ σ) finsuppStrictBound) := fun a b k => by
+      have d3 := (HasFDerivAt.comp (g := fun y a => U.x y (i a)) (f := Prod.fst ∘ σ) argumentInProof_399 d2 d1).unique
+        ((hasFDerivAt_id argumentInProof_399).congr_of_eventuallyEq (b2Impl.mono fun w hw => hw.2.2))
+      have i1Impl : Function.Injective (fderiv ℂ (Prod.fst ∘ σ) argumentInProof_399) := fun a b k => by
         have e1 := congrArg (fun L => L a) d3
         have e2 := congrArg (fun L => L b) d3
         simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply] at e1 e2
         rw [← e1, ← e2]
         exact congrArg _ k
-      simpa using LinearMap.finrank_le_finrank_of_injective (f := (fderiv ℂ (Prod.fst ∘ σ) finsuppStrictBound).toLinearMap) i1Impl
+      simpa using LinearMap.finrank_le_finrank_of_injective (f := (fderiv ℂ (Prod.fst ∘ σ) argumentInProof_399).toLinearMap) i1Impl
     obtain ⟨k⟩ : Nonempty (Fin (s.card + 1) ↪ Option (matrixInProof_34 G)) :=
       Function.Embedding.nonempty_of_card_le (by rw [Fintype.card_fin, Fintype.card_option]; omega)
     obtain ⟨T, powerSeries, hT⟩ := (f2 m _ P i hZImpl.1 t1 fun j => ⟨R j, intermediateFieldFrame j, hR j⟩).2
@@ -430,11 +430,11 @@ theorem isAlgebraicInProof_11 : ElimConditionHcoordEachCondition_2 := by
   refine ⟨part, fun v1 hv1 hi φ hφ hinv ht => ?_⟩
   choose R intermediateFieldFrame hR using part
   obtain ⟨Q, hQ⟩ := coreInProof_13 _ (m ⊕ Empty) (Sum.elim R Empty.elim) (by rintro (j | j); exacts [intermediateFieldFrame j, j.elim])
-  have bindEqAdd : ∀ p ∈ openPartialHomeomorphEqTarget U Q, SubMatrixRelEqCases U Q p.1 p.2 := fun p ⟨σ, _, a, b⟩ => a ▸ b.self_of_nhds
+  have argumentInProof_452 : ∀ p ∈ openPartialHomeomorphEqTarget U Q, IsSolutionAt U Q p.1 p.2 := fun p ⟨σ, _, a, b⟩ => a ▸ b.self_of_nhds
   obtain ⟨T, powerSeries, hT⟩ := valuationBoundImage G _ Empty Q.h _ U.Γ (c1 G m _ Empty U Q) (fun p => φ p.2.1)
-    (fun p hp => AnalyticAt.comp (g := φ) (f := fun p : inrIdentitySubmodule G (matrixInProof_34 G) Empty => p.2.1) (hφ _ (bindEqAdd p hp).2.1)
+    (fun p hp => AnalyticAt.comp (g := φ) (f := fun p : inrIdentitySubmodule G (matrixInProof_34 G) Empty => p.2.1) (hφ _ (argumentInProof_452 p hp).2.1)
       (analyticAt_fst.comp analyticAt_snd))
-    (fun γ hγ p hp => hinv γ hγ _ (bindEqAdd p hp).2.1) fun β hβ => ht _ (rtImpl G m _ Empty U Q _ β bindEqAdd hβ).1
+    (fun γ hγ p hp => hinv γ hγ _ (argumentInProof_452 p hp).2.1) fun β hβ => ht _ (rtImpl G m _ Empty U Q _ β argumentInProof_452 hβ).1
   refine ⟨Polynomial.C Q.h * T, mul_ne_zero (Polynomial.C_ne_zero.2 Q.ne) powerSeries,
     AnalyticOnNhd.eqOn_zero_of_preconnected_of_eventuallyEq_zero
       (f := fun v => subInProof_4 (Polynomial.C Q.h * T) (fun p => U.x v (f p)) (φ v))

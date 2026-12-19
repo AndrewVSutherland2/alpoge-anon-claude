@@ -38,7 +38,7 @@ theorem sumBound_21 {E : A.B.SupportMonomialDataMatrixDegData k} {q : A.F × A.F
     {ln δ : Fin k → ℝ} (hδ : ∀ v, 0 ≤ δ v) (h : ∀ v, t - δ v ≤ ln v) :
     t * radius (E.ringHomBound q).shiftByNegFirstMoment ^ 2 - 4 * k * R ^ 2 * ∑ v, δ v ≤ t * (radius (E.ringHomBound q) ^ 2 - E.sumR ^ 2) +
       (E.sumR + (E.ringHomBound q).firstMoment) * ∑ v, (E.R v - (E.z v).firstMoment) * ln v := by
-  have dEqAdd : (E.sumR : ℝ) = k * R := by simp [BinaryForms.Data.sumR, hR]
+  have argumentInProof_457 : (E.sumR : ℝ) = k * R := by simp [BinaryForms.Data.sumR, hR]
   have hlab : BinaryForms.IsIntegerStepWithin (E.ringHomBound q) E.sumR := E.stepIdentityUnusedVariablesEq hp ▸ E.onePointInfty hp.1
   have spanUniv_33 : (E.ringHomBound q).firstMoment = ∑ v, (E.z v).firstMoment := E.stepIdentityUnusedVariablesEq hp ▸ E.sumIdentity_3 hp.1
   have inner : t * (E.sumR - (E.ringHomBound q).firstMoment) - 2 * R * ∑ v, δ v ≤ ∑ v, (E.R v - (E.z v).firstMoment) * ln v := by
@@ -55,7 +55,7 @@ theorem sumBound_21 {E : A.B.SupportMonomialDataMatrixDegData k} {q : A.F × A.F
   have range := mul_le_mul_of_nonneg_right high
     (mul_nonneg R.cast_nonneg (Finset.sum_nonneg fun v (_ : v ∈ Finset.univ) => hδ v))
   rw [L2Filtration.powIdentity_3 (show totalRank (A.M.Sub Unit) = 1 from A.eNNRealLeMetric)]
-  rw [dEqAdd] at dualNumber_2 range ⊢
+  rw [argumentInProof_457] at dualNumber_2 range ⊢
   linarith
 
 theorem primesLePadicValInt (hN : Function.Injective N) (hH : ∀ v, |N v| ≤ H) {u : ℤ} (hu : ∀ v, u - N v ≠ 0) :

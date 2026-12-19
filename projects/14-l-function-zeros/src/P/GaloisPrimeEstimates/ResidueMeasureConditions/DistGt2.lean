@@ -10,14 +10,14 @@ public import P.GaloisPrimeEstimates.ResidueVariableSplitting.DistGt2
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : PairMemDomUpperData L) {sc : UltrafilterTendstoAtTopRepData}
 
 theorem PairMemDomUpperData.matrixNonneg_9 (P : Nat.Primes) {n : ℕ} {a : ℕ → ℝ → ℝ≥0} (ha : MeasurableCondition n a)
     {E : MixedSampleSpace → ZMod ((P : ℕ) ^ n)} (hE : IsUniformLocal E) {Γ : Type} {Z : MixedSampleSpace → Γ} (hZImpl : Loc Z) :
-    0 ≤ conePairing (w.derivationInProof.coneImpl P n a E) (entropyFiltration (w.A.res P) Z) := by
+    0 ≤ conePairing (w.derivationInProof.localDigitFiltration P n a E) (entropyFiltration (w.A.res P) Z) := by
   exact w.derivationInProof.matrixNonneg_9 P ha hE hZImpl
 
 theorem PairMemDomUpperData.AtTopMeasureCondition.existsSubmoduleZMod_4 {β : L ≃ₐ[ℚ] L} {q : ℕ} [NeZero q] {a : ℕ → ℝ → ℝ≥0} (J : w.AtTopMeasureCondition sc β q a)
@@ -61,7 +61,7 @@ theorem PairMemDomUpperData.AtTopMeasureCondition.distGt_2 {β : L ≃ₐ[ℚ] L
   obtain ⟨E, hE⟩ := J.existsSubmoduleZMod_4 w hX hP
   obtain ⟨c, h1, hpos⟩ : ∃ c : (w.A.res P).M.F,
       dist (w.polynomialIdentity P (J.Y X)) c ≤ sc.e ∧ 0 ≤ conePairing c (entropyFiltration (w.A.res P) Z) :=
-    ⟨w.derivationInProof.coneImpl P sc.n a E, hQ E hE, w.matrixNonneg_9 P J.of_applyInProof hE.valuationIdentity_2 hZImpl⟩
+    ⟨w.derivationInProof.localDigitFiltration P sc.n a E, hQ E hE, w.matrixNonneg_9 P J.of_applyInProof hE.valuationIdentity_2 hZImpl⟩
   rw [w.polynomialIdentityEqRes_2 hSp hZImpl]
   have hAddBound_16 : radius (entropyFiltration (w.A.res P) Z) ^ 2 = H Z := radius_sq_entropyFiltration_eq_entropy hZImpl
   have hr : radius (w.polynomialIdentity P (J.Y X)) = radius (J.Y X) := (w.polynomialIdentityIdentity_4 hSp (J.Y X)).2
@@ -80,4 +80,4 @@ theorem PairMemDomUpperData.AtTopMeasureCondition.distGt_2 {β : L ≃ₐ[ℚ] L
       ≤ dist (w.polynomialIdentity P (J.Y X)) c + dist c (entropyFiltration (w.A.res P) Z) := dist_triangle _ _ _
     _ ≤ sc.e + √((radius (J.Y X) + sc.e) ^ 2 + H Z) := add_le_add h1 hdc
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

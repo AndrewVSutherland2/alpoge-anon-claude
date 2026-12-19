@@ -18,19 +18,19 @@ theorem hMRed : GroundCoreConditionCondition_2 := by
     have le : ∀ {f}, M.v i f ≤ 1 → M'.v (π i) f ≤ 1 := fun h => hπ i ▸ h
     have wd : ∀ f, M.v i f ≤ 1 → M'.red (π i) (g (M.red i f)) = M'.red (π i) f := fun f hf =>
       (hW.polynomialIdentityIffCoeff (le (g1 _)) (le hf)).mpr (hπ i ▸ (hV.polynomialIdentityIffCoeff (g1 _) hf).mp (g2 _))
-    have coeffEqSupport : ∀ c, M'.red (π i) (g (algebraMap L _ c)) = algebraMap L _ c := fun c => by
+    have argumentInProof_455 : ∀ c, M'.red (π i) (g (algebraMap L _ c)) = algebraMap L _ c := fun c => by
       rw [← hV.polynomialIdentityEqAlgebraMap, wd _ ((hV.ext i _).le.trans (b.algebraMapLeOne_2 c)), hW.polynomialIdentityEqAlgebraMap]
     let ψ : S.K i →ₐ[L] S'.K (π i) :=
       { toFun := fun y => M'.red (π i) (g y)
-        map_one' := by simpa using coeffEqSupport 1
-        map_zero' := by simpa using coeffEqSupport 0
+        map_one' := by simpa using argumentInProof_455 1
+        map_zero' := by simpa using argumentInProof_455 0
         map_mul' := fun y y' => by
           rw [← hW.polynomialIdentityIdentity _ _ _ (le (g1 y)) (le (g1 y')), ← wd _ (hV.mulLeOne (g1 y) (g1 y')),
             hV.polynomialIdentityIdentity _ _ _ (g1 y) (g1 y'), g2, g2]
         map_add' := fun y y' => by
           rw [← hW.polynomialIdentityIdentity_2 _ _ _ (le (g1 y)) (le (g1 y')), ← wd _ (hV.addLeOne (g1 y) (g1 y')),
             hV.polynomialIdentityIdentity_2 _ _ _ (g1 y) (g1 y'), g2, g2]
-        commutes' := coeffEqSupport }
+        commutes' := argumentInProof_455 }
     refine ⟨.ofBijective ψ ⟨ψ.toRingHom.injective, fun y => ?_⟩, fun f hf => (wd f hf).symm⟩
     obtain ⟨f, hf, rfl⟩ := hW.hRedEqY _ y
     exact ⟨M.red i f, wd f (hπ i ▸ hf)⟩

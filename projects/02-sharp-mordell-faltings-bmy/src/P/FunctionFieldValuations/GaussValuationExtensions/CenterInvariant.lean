@@ -97,8 +97,8 @@ theorem imLmEqReLm (hf : Transcendental K f) (Λ : AbsoluteValueCastCondition W 
   push_neg at hc
   obtain ⟨i1Impl, Vleft, hV1, hi1⟩ := hc
   obtain ⟨t, t0, ht, V, hV, h1⟩ := centerInvariant h hW hf Λ ha ⟨i1Impl, fun e => hi1 (e ▸ Vleft.V.zero_mem)⟩
-  have rangeIdentity_4 : t ∉ W := fun mapDomainEqDegree => hi1 (by
-    have := Vleft.V.mul_mem _ _ (ht i1Impl Vleft hV1) ((algebraMapMembership Vleft t).2 mapDomainEqDegree)
+  have rangeIdentity_4 : t ∉ W := fun argumentInProof_483 => hi1 (by
+    have := Vleft.V.mul_mem _ _ (ht i1Impl Vleft hV1) ((algebraMapMembership Vleft t).2 argumentInProof_483)
     rwa [div_mul_cancel₀ _ ((_root_.map_ne_zero (algebraMap K L)).2 t0)] at this)
   have tendstoGtCoeff : W.valuation t⁻¹ < 1 := (valuationIffIsLocalRing W (inv_ne_zero t0)).2 (by rwa [inv_inv])
   have : ∑ i, a i / algebraMap K L t * Λ.b i = (∑ i, a i * Λ.b i) * algebraMap K L t⁻¹ := by

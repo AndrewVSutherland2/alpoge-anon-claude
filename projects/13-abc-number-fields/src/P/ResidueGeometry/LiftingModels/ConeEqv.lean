@@ -5,7 +5,7 @@ section
 open Filter Topology MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace Arithmetic.E.DenseGeometryEstimates.CutOutInWeightImpl
+namespace Arithmetic.E.DenseGeometryEstimates.WindowTentLift
 open ArithmeticProofFramework RadialMetricAction IsCompleteCAT0 ResidueGeometry ResidueGeometry.LevelLift
 variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} {j : ℕ} {η l η' l' : ℝ} {D : PrimeDigitModel W} {G : PrimePowerFiltrationRule W j}
 variable [K : MeasurableSetIndicatorIndicatorClass]
@@ -101,9 +101,9 @@ theorem subfieldInProof_3.lift (hΦ : subfieldInProof_3 O η' l' u Φ) (h' : Res
     rw [← eqv g _ u₀, ← (leSuccSubmoduleZMod h hG).eqv g _ u₀, matrixIdentity_11, hEqv_8,
       ← matrixIdentity_27 ind.symm (realInProof_41.isCentered _ u₁) (realInProof_41.eqv.aevalEqU u₁) f₀ ((leSuccSubmoduleZMod h hG).eqv.aevalEqU u₀), ← split]
     refine (distIdentity_9 h hG O.T (prodMapInProof.uMembership hΦ.isUnitComap) (submoduleZModMembership h hG O 1 0)).2.2.symm.trans ?_
-    have topInProof := O.Z.topInProof hψ (finsuppLapply_2 0) (d := reduceModP (basisVec 0 : VectorModPow p j)) (by simp [zModEqFinsupp])
+    have argumentInProof_516 := O.Z.topInProof hψ (finsuppLapply_2 0) (d := reduceModP (basisVec 0 : VectorModPow p j)) (by simp [zModEqFinsupp])
     change conePairing (O.embed Φ) (O.G' (basisVec 0)) = _
-    rw [hΦ.grImpl, zModSubmoduleZMod, matrixIdentity, RadialMetricAction.IdealIndRenameBindData.matrixBound topInProof
+    rw [hΦ.grImpl, zModSubmoduleZMod, matrixIdentity, RadialMetricAction.ConePairingsCancelAt.matrixBound argumentInProof_516
         (finsuppLapply_4 hψ (O.Z.succCondition.cone.smul _ _
             (succCondition_3 O h hG (zModNeZero_2 0) (zModNeZero_2 1)))
           (by simp [zModEqFinsupp])) (finsuppLapply_4 hψ comapBoundZeroLeOneLe (by simp [zModEqFinsupp])),
@@ -121,7 +121,7 @@ theorem subfieldInProof_3.lift (hΦ : subfieldInProof_3 O η' l' u Φ) (h' : Res
       ((submoduleMatrixIsClosed _).1.box _ (((submoduleMatrixIsClosed _).1.smul _ _ (submoduleMatrix_3 lamSubmodule.1)).mono (submoduleInjective_2 _ _)) _
         (hu.fix.mono (submoduleInjective _ _))) submoduleZMod_19.1
     have e := monoSubsetUnionRightEq τ plus (aevalIdentity_4 η' l')
-    rw [fixed, lamSubmoduleIdentity lamSubmodule i₂.symm hu.fix (vojtaConjectureEqArithmetic h' ▸ le_add_self), vojtaConjectureEqArithmetic h',
+    rw [fixed, lamSubmoduleIdentity lamSubmodule i₂.symm hu.fix (card_mul_eq_hiEndNNReal_add h' ▸ le_add_self), card_mul_eq_hiEndNNReal_add h',
         add_tsub_cancel_right,
       hΦ.cut (hΦ.aevalEqU h hG), split, ← hEqv_8, isometrySmulLipschitzWithEq, isometrySmulLipschitzWithEq, smul_comm, smul_comm τ, locIdentity τ lamSubmodule.1,
           eqv τ _ u₀,
@@ -134,7 +134,7 @@ theorem subfieldInProof_3.lift (hΦ : subfieldInProof_3 O η' l' u Φ) (h' : Res
     have sh := addIdentity_36 realInProof_41.eqv ((hG.matrixGtIndicatorBase h j.le_succ).2.2.1.smul (hiEndNNReal η' l')) u₃
         (eqvRefl.isCentered _ submoduleEqM) (eqv.aevalEqU submoduleEqM)
     obtain ⟨-, hIndepIffSubmoduleZMod, i₁⟩ := indepIff.1 (bijectiveIffHasInverse (submoduleZMod_19 (p := p) (j := j)))
-    have submoduleZMod_2 : IsFixedByStabilizer (submoduleZMod_9 p j 0 2) (hiEndNNReal η' l' • entropyFiltration W (submoduleZMod_6 p j 2)) :=
+    have argumentInProof_439 : IsFixedByStabilizer (submoduleZMod_9 p j 0 2) (hiEndNNReal η' l' • entropyFiltration W (submoduleZMod_6 p j 2)) :=
       ((submoduleMatrixIsClosed _).1.smul _ _ (submoduleMatrix_3 lamSubmodule.1)).mono (submoduleInjective_2 _ _)
     have algebraMapIdentity_5 : IsFixedByStabilizer (submoduleZMod_9 p j 0 2) (q (submoduleZMod_6 p j 0)) := (eqv.aevalEqU u₀).mono (submoduleInjective _ _)
     have hEqvIdentity : IsFixedByStabilizer (submoduleZMod_9 p j 0 2) (q fun ω => submoduleZMod_6 p j 0 ω + submoduleZMod_6 p j 2 ω) :=
@@ -143,9 +143,9 @@ theorem subfieldInProof_3.lift (hΦ : subfieldInProof_3 O η' l' u Φ) (h' : Res
         distIdentity_3 i₁ (y := y) (y' := y') (realInProof_41.isCentered _ u₁) (realInProof_41.eqv.aevalEqU u₁) hy hy'
     have base : (q fun ω => submoduleZMod_6 p j 0 ω + submoduleZMod_6 p j 2 ω) ⊞₂ hiEndNNReal η' l' • entropyFiltration W (submoduleZMod_6 p j 2) =
         q (submoduleZMod_6 p j 0) ⊞₂ hiEndNNReal η' l' • entropyFiltration W (submoduleZMod_6 p j 2) := by
-      rw [← dist_eq_zero, ← (cancel ((submoduleMatrixIsClosed _).1.box _ hEqvIdentity _ submoduleZMod_2)
-          ((submoduleMatrixIsClosed _).1.box _ algebraMapIdentity_5 _ submoduleZMod_2)).1,
-        (cancel hEqvIdentity submoduleZMod_2).2, (cancel algebraMapIdentity_5 submoduleZMod_2).2, ← e, dist_eq_zero, boxMidIdentityEq _ (q _), boxMidIdentityEq _ (q _)]
+      rw [← dist_eq_zero, ← (cancel ((submoduleMatrixIsClosed _).1.box _ hEqvIdentity _ argumentInProof_439)
+          ((submoduleMatrixIsClosed _).1.box _ algebraMapIdentity_5 _ argumentInProof_439)).1,
+        (cancel hEqvIdentity argumentInProof_439).2, (cancel algebraMapIdentity_5 argumentInProof_439).2, ← e, dist_eq_zero, boxMidIdentityEq _ (q _), boxMidIdentityEq _ (q _)]
       exact sh.symm
     intro E E' hE
     obtain ⟨g, hg⟩ := ResidueGeometry.LevelLift.algebraicNumbersEqConj hIndepIffSubmoduleZMod hE
@@ -160,18 +160,18 @@ theorem subfieldInProof_3.lift (hΦ : subfieldInProof_3 O η' l' u Φ) (h' : Res
     have e : O.embed Φ = hiEndNNReal η' l' • O.G' (basisVec 1) ⊞₂ O.embed q₀ := by
       rw [← O.T.huMatrixEq, split]
       exact (distIdentity_9 h hG O.T mG mvPolynomialInProof_5).2.1
-    obtain ⟨topInProof, comapBound⟩ := O.finrankIdentityEqZero h hG 1 1
-    have off : ∀ {y : W.M.F}, IsFixedByStabilizer (submoduleZMod_6 p j 0) y → (matrixZModSubgroupZMod evenEmbedding (1 : stableGLModPow p j) 1).subalgebraMvPolynomial W y := fun hy => by
+    obtain ⟨argumentInProof_516, comapBound⟩ := O.finrankIdentityEqZero h hG 1 1
+    have off : ∀ {y : W.M.F}, IsFixedByStabilizer (submoduleZMod_6 p j 0) y → (matrixZModSubgroupZMod evenEmbedding (1 : stableGLModPow p j) 1).InvSmulStepsMemDisjointStepClosure W y := fun hy => by
       rw [matrixZModSubgroupZMod, map_one]
       exact iffInvOneOneSmul.2 (((generalPositionSubmoduleZMod_2 0).renamingZIdentity hy).existsMvPolynomialAeval (by simp [iffInjectivePrime]))
-    have par := fun {y} hy => (evalIffSmul_2 (x := y) topInProof hy).stepCondition (hiEndNNReal η' l')
-    have k₀ := (evalIffSmul topInProof).smul (hiEndNNReal η' l') _ (comapBound _ (off ((leSuccSubmoduleZMod h hG).eqv.aevalEqU u₀))).1
+    have par := fun {y} hy => (evalIffSmul_2 (x := y) argumentInProof_516 hy).stepCondition (hiEndNNReal η' l')
+    have k₀ := (evalIffSmul argumentInProof_516).smul (hiEndNNReal η' l') _ (comapBound _ (off ((leSuccSubmoduleZMod h hG).eqv.aevalEqU u₀))).1
     have k₁ := (O.finrankIdentityEqZero_2 h hG hψ 1 1 (zModNeZero_2 (j := j) 0)).1
     have coverInProof_2 := fun a => O.Z.succCondition.cone.smul (hiEndNNReal η' l') _ (O.succCondition_2 h hG (zModNeZero_2 a))
     rw [hΦ.grImpl, zModSubmoduleZMod, boxIdentity, ← dFunLikeNeIffEq hψ (coverInProof_2 0) (coverInProof_2 1) (zModNeZero_2 0),
         boxMidIdentityEq _ (O.embed q₀)] at e
-    rw [hEqv_8, ← zModEqFinsupp (j := j), ← dist_eq_zero, ← RadialMetricAction.IdealIndRenameBindData.distBound (valueEqZero_12 topInProof (hiEndNNReal η' l'))
-      (par (comapBound _ (off f₀)).1) (par ((evalIffSmul topInProof).box _ k₀ _ k₁)), dist_eq_zero]
+    rw [hEqv_8, ← zModEqFinsupp (j := j), ← dist_eq_zero, ← RadialMetricAction.ConePairingsCancelAt.distBound (valueEqZero_12 argumentInProof_516 (hiEndNNReal η' l'))
+      (par (comapBound _ (off f₀)).1) (par ((evalIffSmul argumentInProof_516).box _ k₀ _ k₁)), dist_eq_zero]
     exact e.symm
   · obtain ⟨g, rfl⟩ := ResidueGeometry.LevelLift.algebraicNumbersEqConj u₀ hL
     have p₁ := spanRange_5 (D := D) (j := j + 1)
@@ -185,10 +185,10 @@ theorem subfieldInProof_3.lift (hΦ : subfieldInProof_3 O η' l' u Φ) (h' : Res
     have pr : ∀ {x y : W.M.F}, IsPolarToInvariants x → IsFixedByStabilizer (submoduleZMod_6 p j 1) x → IsPolarToInvariants (x ⊞₂ t • truncEntropySum W (j + 1) (submoduleZMod_6 p j 1)) →
         IsFixedByStabilizer (submoduleZMod_6 p j 0) y →
         projFixedByStabilizer (submoduleZMod_6 p j 0) ((x ⊞₂ y) ⊞₂ t • matrixSubmoduleZMod_2 W j) = y ⊞₂ t • truncEntropySum W (j + 1) (submoduleZMod_6 p j 0) :=
-                fun casesZero fx hPowIdentity_28 xEqZero => by
-      have closeInProof := (submoduleMatrixIsClosed _).1.box _ xEqZero _ x₀
+                fun casesZero fx hPowIdentity_28 argumentInProof_444 => by
+      have closeInProof := (submoduleMatrixIsClosed _).1.box _ argumentInProof_444 _ x₀
       rw [matrixSubmoduleZMod_2, boxMidIdentityEq (truncEntropySum W _ _), boxIdentity,
-        (distIdentity_2 ind.symm casesZero ((matrixConditionMatrix u₁).1.smul t) hPowIdentity_28 fx x₁ xEqZero x₀).2.2,
+        (distIdentity_2 ind.symm casesZero ((matrixConditionMatrix u₁).1.smul t) hPowIdentity_28 fx x₁ argumentInProof_444 x₀).2.2,
         projectionToBaseCongrMatrixEq ind.symm (fun _ _ e => e) hPowIdentity_28 ((submoduleMatrixIsClosed _).1.box _ fx _ x₁) closeInProof, projFixedByStabilizer,
         projEqX ((submoduleMatrixIsClosed _).1.projIdentitySmul (submoduleMatrixIsClosed _).2) closeInProof]
     have hPowLeG := ((O.liftInProof_2 h hG).smul h hG (hiEndNNReal η' l')).isAsymptotic_digitFiltration _ u₁
@@ -200,4 +200,4 @@ theorem subfieldInProof_3.lift (hΦ : subfieldInProof_3 O η' l' u Φ) (h' : Res
     exact ((lipschitzWithProj ((submoduleMatrixIsClosed (submoduleZMod_6 p j 0)).1.projIdentitySmul (submoduleMatrixIsClosed _).2)).dist_le_mul _ _).trans_eq
         (one_mul _)
 
-end Arithmetic.E.DenseGeometryEstimates.CutOutInWeightImpl
+end Arithmetic.E.DenseGeometryEstimates.WindowTentLift

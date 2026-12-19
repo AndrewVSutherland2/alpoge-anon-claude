@@ -36,7 +36,7 @@ theorem cardPos : (0 : ℝ) < Fintype.card h.D := by
   haveI : Nonempty h.D := h.b.index_nonempty
   exact_mod_cast Fintype.card_pos
 
-theorem directSumSubmodulesEqEquiv (S : h.W.M.Sub κ) (S' : h.W.M.Sub κ') :
+theorem directSumEqEquiv (S : h.W.M.Sub κ) (S' : h.W.M.Sub κ') :
     h.e (κ ⊕ κ') (S.directSum S') =
       ArithmeticGaussianGeometry.reindexSubspace (Equiv.sumProdDistrib κ κ' h.D).symm (ArithmeticGaussianGeometry.directSumSubspace (h.e κ S) (h.e κ' S')) := by
   have htsImpl : selImpl ℚ ⇑(Equiv.sumProdDistrib κ κ' h.D) * selImpl ℚ ⇑(Equiv.sumProdDistrib κ κ' h.D).symm = 1 := by
@@ -52,8 +52,8 @@ theorem directSumSubmodulesEqEquiv (S : h.W.M.Sub κ) (S' : h.W.M.Sub κ') :
       Prod.map Sum.inr id := by
     funext x; rfl
   show _ = SubmoduleSystem.Sub.map (reindexMatrix ℚ (Equiv.sumProdDistrib κ κ' h.D).symm) (SubmoduleSystem.Sub.directSum (h.e κ S) (h.e κ' S'))
-  rw [SubmoduleSystem.Sub.directSumSubmodulesEqComap S S', map_inf, h.matrixSub, h.matrixSub, selIdentity_4, selIdentity_4, SubmoduleSystem.Sub.directSumSubmodulesEqComap (h.e κ S),
-    matrixEqSel, Equiv.symm_symm, SubmoduleSystem.Sub.comapSubmoduleIdentity htsImpl hst, SubmoduleSystem.Sub.comapSubmoduleIdentity_3, SubmoduleSystem.Sub.comapEqV,
+  rw [SubmoduleSystem.Sub.directSumEqComap S S', map_inf, h.matrixSub, h.matrixSub, selIdentity_4, selIdentity_4, SubmoduleSystem.Sub.directSumEqComap (h.e κ S),
+    matrixEqSel, Equiv.symm_symm, SubmoduleSystem.Sub.comapIdentity htsImpl hst, SubmoduleSystem.Sub.comapIdentity_3, SubmoduleSystem.Sub.comapEqV,
     SubmoduleSystem.Sub.comapEqV, selIdentity, selIdentity, h1, h2]
 
 end EMapSumProdDistribTheory
@@ -71,7 +71,7 @@ theorem directSumSubmodulesEqAdd_2 (S : h.W.M.Sub κ) (S' : h.W.M.Sub κ') (hS :
   unfold onePoint
   have hW := h.submoduleSystemFinrank S hS
   have hW' := h.submoduleSystemFinrank S' hS'
-  rw [EMapSumProdDistribTheory.directSumSubmodulesEqEquiv, h.deg.reindex _ _ (SubmoduleSystem.GeneratedBy.directSumSubmodules hW hW'), h.deg.directSum _ _ hW hW', add_div]
+  rw [EMapSumProdDistribTheory.directSumEqEquiv, h.deg.reindex _ _ (SubmoduleSystem.GeneratedBy.directSumSubmodules hW hW'), h.deg.directSum _ _ hW hW', add_div]
 
 theorem matrixIdentity_135 (σ : κ ≃ κ') (S : h.W.M.Sub κ) (hS : h.W.IsStepGenerated S) :
     h.onePoint (S.map (reindexMatrix L σ)) = h.onePoint S := by

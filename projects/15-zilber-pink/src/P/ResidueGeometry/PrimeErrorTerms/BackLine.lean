@@ -30,7 +30,7 @@ theorem gamIdentity_4 {M : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} 
   refine ⟨Ω, ⟨⟨a.toAction, a.rank_hom_app⟩, isOfFinOrderInProof_8, h.pull φ (hφ Unit) e mass, fun g N hN => ?_, fun g l j hj => ?_⟩,
     φ, hφ, e⟩
   · rw [e₀ N hN, e₀ _ (hN.valuationStrictBound g)]; exact move g _
-  obtain ⟨o, topInProof, comapBound⟩ := zMod_10 l j hj
+  obtain ⟨o, argumentInProof_516, comapBound⟩ := zMod_10 l j hj
   have kl : FiniteMassSubmoduleSystem.SubAppCondition (φ.comp (a.hom g⁻¹)) := fun ι _ S => (hφ ι _).trans (a.rank_hom_app g⁻¹ ι S)
   have back : ∀ N, ModulesCondition N → FiniteMassSubmoduleSystem.mapFiltration _ (kl Unit) (isOfFinOrderInProof_8 N) = ζ (valuationStrictBound g⁻¹ N) := fun N hN => by
     rw [← e _ (hN.valuationStrictBound g⁻¹), e₀ N hN, e₀ _ (hN.valuationStrictBound g⁻¹), ← move g⁻¹ ⟨N, hN⟩]
@@ -38,7 +38,7 @@ theorem gamIdentity_4 {M : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} 
   have algebraMapInProof_147 : ∀ i, valuationStrictBound g⁻¹ (isHomogeneousMemAlgebraMap (ResidueGeometry.column g l) i) = isHomogeneousMemAlgebraMap (ResidueGeometry.column 1 l) i := fun i => by
     rw [spanIdentityImageSingletonEq, ← inv_mul_cancel g]; rfl
   have hg : ∀ i, ModulesCondition (isHomogeneousMemAlgebraMap (ResidueGeometry.column g l) i) := fun _ => submoduleSpanInProof_15 (Set.toFinite _)
-  refine ⟨M, _, kl, o, by rw [back _ (hg j), algebraMapInProof_147]; exact topInProof, fun N hN => ?_⟩
+  refine ⟨M, _, kl, o, by rw [back _ (hg j), algebraMapInProof_147]; exact argumentInProof_516, fun N hN => ?_⟩
   have hN' : ModulesCondition N := hN.elim (fun ⟨i, _, hi⟩ => hi ▸ hg i) FinrankIdentityCondition.inlInr_11
   rw [back _ (hg j), back _ hN', algebraMapInProof_147]
   refine comapBound _ (hN.imp (fun ⟨i, hi, e⟩ => ⟨i, hi, by rw [e, algebraMapInProof_147]⟩) fun h => ?_)

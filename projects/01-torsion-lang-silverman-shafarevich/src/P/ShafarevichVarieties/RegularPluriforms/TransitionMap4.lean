@@ -131,8 +131,8 @@ variable {N n d : ℕ}
 theorem rtImpl {x : ι → R} {l : ι} (h : x l = 1) : adjoin Ω {w | ∃ i j, w = x i / x j} = adjoin Ω (range x) :=
   le_antisymm (adjoin_le_iff.2 (by rintro _ ⟨i, j, rfl⟩; exact div_mem (subset_adjoin Ω _ ⟨i, rfl⟩) (subset_adjoin Ω _ ⟨j, rfl⟩)))
     (adjoin.mono _ _ _ (range_subset_iff.2 fun i => ⟨i, l, by rw [h, div_one]⟩))
-theorem valuationStrictBound (submoduleInProof_8 : IdealMoveCondition) {J : Ideal (AddSubmonoidSubmoduleCarrier N Ω)} {g : GL (Fin N) Ω} {x : Fin N → R} (h : IsFunctionField (move g J) x) : IsFunctionField J (g.val.map (algebraMap Ω R) *ᵥ x) := by
-  refine ⟨fun f m hf => ((submoduleInProof_8 N Ω J g).2.1 f).symm.trans ((h.1 _ _ (hf.aeval _ fun i => IsHomogeneous.sum _ _ _ fun j _ => isHomogeneous_C_mul_X _ _)).trans ?_),
+theorem valuationStrictBound (argumentInProof_510 : IdealMoveCondition) {J : Ideal (AddSubmonoidSubmoduleCarrier N Ω)} {g : GL (Fin N) Ω} {x : Fin N → R} (h : IsFunctionField (move g J) x) : IsFunctionField J (g.val.map (algebraMap Ω R) *ᵥ x) := by
+  refine ⟨fun f m hf => ((argumentInProof_510 N Ω J g).2.1 f).symm.trans ((h.1 _ _ (hf.aeval _ fun i => IsHomogeneous.sum _ _ _ fun j _ => isHomogeneous_C_mul_X _ _)).trans ?_),
     top_unique (h.2.ge.trans (adjoin_le_iff.2 ?_))⟩
   · rw [comp_aeval_apply]
     exact iff_of_eq (congrArg (aeval · f = 0) (funext fun i => by simp [mulVec, dotProduct]))
@@ -140,7 +140,7 @@ theorem valuationStrictBound (submoduleInProof_8 : IdealMoveCondition) {J : Idea
     have := totalDegreeEqAeval (adjoin Ω {w | ∃ i j, w = (g.val.map (algebraMap Ω R) *ᵥ x) i / (g.val.map (algebraMap Ω R) *ᵥ x) j}).toSubfield (M := (g⁻¹).val.map (algebraMap Ω R))
       (fun a b => IntermediateField.algebraMap_mem _ _) (fun a b => subset_adjoin Ω _ ⟨a, b, rfl⟩) i j
     rwa [mulVec_mulVec, ← Matrix.map_mul, Units.inv_mul, Matrix.map_one _ (map_zero _) (map_one _), one_mulVec] at this
-theorem generalTypeAdjoin [CharZero K] [CharZero Ω] (gb : SubringGenCondition) (fb : IdealAlgebraMapCondition) (valuationLtOne_3 : ValuationMvPolynomialCondition_2) (subringInProof_22 : InrBoundGenCondition) (existsCastSubmatrix : CharZeroIsHomogeneousCondition_2) {J : Ideal (AddSubmonoidSubmoduleCarrier N K)} (m : IdealMvPolynomialCutMoveData n d 0 0 J)
+theorem generalTypeAdjoin [CharZero K] [CharZero Ω] (gb : SubringGenCondition) (fb : IdealAlgebraMapCondition) (valuationLtOne_3 : ValuationMvPolynomialCondition_2) (subringInProof_22 : InrBoundGenCondition) (argumentInProof_466 : CharZeroIsHomogeneousCondition_2) {J : Ideal (AddSubmonoidSubmoduleCarrier N K)} (m : IdealMvPolynomialCutMoveData n d 0 0 J)
     (h : ∀ (R : Type) [Field R] [Algebra K R] (x : Fin N → R), IsFunctionField J x → GT.GeneralType K R) {y : Fin N → R} (y0Impl : y ≠ 0)
     (f : IsFunctionField (J.map (MvPolynomial.map (algebraMap K Ω))) y) : Algebra.trdeg Ω R = n ∧ GT.GeneralType Ω R := by
   obtain ⟨T, hTMembership, eT⟩ := (Submodule.fg_span_iff_fg_span_finset_subset _).1 (IsNoetherian.noetherian (Ideal.span {g | g ∈ J ∧ g.IsHomogeneous d}))
@@ -149,15 +149,15 @@ theorem generalTypeAdjoin [CharZero K] [CharZero Ω] (gb : SubringGenCondition) 
   obtain ⟨R₀, _, _, l, S, x, D, pt⟩ := valuationLtOne_3 N n d 0 0 K _ G hG m
   have aMemIntermediateField := subringInProof_22 N n d K R₀ _ G l S x D hG pt 0 0 m
   have integrableGt : BaseCondition_2 G x := ⟨pt.specIdentity, (rtImpl pt.one).trans pt.top⟩
-  obtain ⟨⟨R', _, _, j, li⟩, up⟩ := (existsCastSubmatrix N d K R₀ _ G x hG integrableGt).2.2.2 Ω (algebraMap K Ω)
+  obtain ⟨⟨R', _, _, j, li⟩, up⟩ := (argumentInProof_466 N d K R₀ _ G x hG integrableGt).2.2.2 Ω (algebraMap K Ω)
   rw [← (fb N K Ω _).2.1, ← ((gb N K _ G).2.2.2 Ω _).1] at f
-  obtain ⟨e⟩ := (existsCastSubmatrix N d Ω R' _ _ _ (fun j => (hG j).map _) (up R' j aMemIntermediateField li).1).2.2.1 R y ⟨⟨y0Impl, f.1⟩, f.2⟩
+  obtain ⟨e⟩ := (argumentInProof_466 N d Ω R' _ _ _ (fun j => (hG j).map _) (up R' j aMemIntermediateField li).1).2.2.1 R y ⟨⟨y0Impl, f.1⟩, f.2⟩
   have carrierInProof_22 : AlgebraMapIntermediateFieldCondition (algebraMap K Ω) (e.toAlgHom.toRingHom.comp j) := ⟨fun c => (congrArg e (li.1 c)).trans (e.commutes _), top_unique fun w _ => by
     rw [RingHom.coe_comp, range_comp]
     exact (adjoin_map Ω (range j) e.toAlgHom).le ⟨e.symm w, li.2.1.ge mem_top, e.apply_symm_apply w⟩, e.trdeg_eq.symm.trans li.2.2⟩
   exact ⟨carrierInProof_22.2.2.trans (by simpa using pt.frame.tb.cardinalMk_eq_trdeg.symm), (up R _ aMemIntermediateField carrierInProof_22).2.2.2 (h R₀ x ⟨pt.specIdentity.2, integrableGt.2⟩)⟩
 open IsDedekindDomain NumberField in
-theorem existsAdjoinRange [NumberField K] (submoduleInProof_8 : IdealMoveCondition) (matrixInProof_8 : IdealMoveCondition_2) (lw : W.ModelCondition) (sc : ∀ (P : AddSubmonoidSubmoduleCarrier N Ω) m, P.IsHomogeneous m → ∀ (c : R) x, aeval (c • x) P = c ^ m * aeval x P)
+theorem existsAdjoinRange [NumberField K] (argumentInProof_510 : IdealMoveCondition) (matrixInProof_8 : IdealMoveCondition_2) (lw : W.ModelCondition) (sc : ∀ (P : AddSubmonoidSubmoduleCarrier N Ω) m, P.IsHomogeneous m → ∀ (c : R) x, aeval (c • x) P = c ^ m * aeval x P)
     {S : Finset (HeightOneSpectrum (𝓞 K))} {I : Ideal (AddSubmonoidSubmoduleCarrier N K)} (valuationLtOne : IsSmoothIsSaturatedCondition n d S I) {v} (hvImpl : v ∉ S) {x : Fin N → R} (f : IsFunctionField (I.map (MvPolynomial.map (algebraMap K Ω))) x)
     {α : R ≃+* R} (h : ∀ c, α (algebraMap Ω R (algebraMap K Ω c)) = algebraMap Ω R (algebraMap K Ω c)) (k : ∀ i j, α (x i / x j) = x i / x j) :
     ∃ (J : Ideal (AddSubmonoidSubmoduleCarrier N K)) (z : Fin N → R) (l : Fin N), IdealMvPolynomialCutMoveData n d 0 0 J ∧ SmoothCase.IsSmooth n (J.comap (MvPolynomial.map (v.valuation K).valuationSubring.subtype)) ∧
@@ -166,8 +166,8 @@ theorem existsAdjoinRange [NumberField K] (submoduleInProof_8 : IdealMoveConditi
   obtain ⟨g, smImpl⟩ := valuationLtOne.2.2.2 v hvImpl
   have m := (matrixInProof_8 N n 0 0 K I g).2 d ⟨valuationLtOne.2.1, valuationLtOne.1.integral, 0, fun _ _ => 1, fun _ _ => by simpa using isHomogeneous_one _ _, fun k _ φ x a b =>
     (valuationLtOne.1.smooth k φ x a b).imp fun w c => ⟨1, c.1, c.2, one_ne_zero, by simp⟩⟩
-  rw [← (submoduleInProof_8 N K I g).1, ← mul_inv_cancel g, ← (submoduleInProof_8 N K I g).2.2.1, (submoduleInProof_8 N K _ g⁻¹).2.2.2.2.2.1] at f
-  replace f := valuationStrictBound submoduleInProof_8 f
+  rw [← (argumentInProof_510 N K I g).1, ← mul_inv_cancel g, ← (argumentInProof_510 N K I g).2.2.1, (argumentInProof_510 N K _ g⁻¹).2.2.2.2.2.1] at f
+  replace f := valuationStrictBound argumentInProof_510 f
   replace k := totalDegreeEqAeval (RingHom.eqLocusField (α : R →+* R) (RingHom.id R)) (M := (GeneralLinearGroup.map (algebraMap K Ω) g⁻¹).val.map (algebraMap Ω R)) (fun i j => h _) k
   generalize _ *ᵥ x = y at f k
   have l : Fin N := ⟨0, (Nat.succ_pos n).trans_le (((lw N n K I).2 valuationLtOne.1).2.2 inferInstance)⟩
@@ -175,7 +175,7 @@ theorem existsAdjoinRange [NumberField K] (submoduleInProof_8 : IdealMoveConditi
     obtain ⟨P, -, a, b⟩ := m.integral Ω (algebraMap K Ω)
     exact X_ne_zero l (b _ ((a _).2 fun _ => ⟨0, Ideal.mul_mem_left _ _ ((f.1 _ 1 (isHomogeneous_X _ l)).2 ((aeval_X _ _).trans z))⟩) (isHomogeneous_X _ l))
   have e : ∀ i, ((y l)⁻¹ • y) i = y i / y l := fun i => (div_eq_inv_mul _ _).symm
-  refine ⟨_, (y l)⁻¹ • y, l, m, smImpl, fun R _ _ x f => valuationLtOne.2.2.1 R _ (valuationStrictBound submoduleInProof_8 f), inv_mul_cancel₀ y0Impl, fun i => e i ▸ k i l, top_unique (f.2.ge.trans (adjoin_le_iff.2 ?_)),
+  refine ⟨_, (y l)⁻¹ • y, l, m, smImpl, fun R _ _ x f => valuationLtOne.2.2.1 R _ (valuationStrictBound argumentInProof_510 f), inv_mul_cancel₀ y0Impl, fun i => e i ▸ k i l, top_unique (f.2.ge.trans (adjoin_le_iff.2 ?_)),
     fun p r hp => (f.1 p r hp).trans (by rw [sc p r hp, mul_eq_zero, or_iff_right (pow_ne_zero _ (inv_ne_zero y0Impl))])⟩
   rintro _ ⟨i, j, rfl⟩
   rw [← div_div_div_cancel_right₀ y0Impl]

@@ -115,10 +115,10 @@ theorem hasDerivAtGtZMod {z : ℂ} (hz : 0 < z.im) (e : Fin 4) :
   rw [Derivative.normalizedDerivOfComplex, inv_mul_eq_iff_eq_mul₀ hπ] at r1 r2 addBound
   have d2 := (UpperHalfPlane.mdifferentiableAt_iff.1 (E2_mdifferentiable ⟨z, hz⟩)).hasDerivAt
   have mulLePow := (UpperHalfPlane.mdifferentiableAt_iff.1 (ModularFormClass.holo ModularForm.E₄ ⟨z, hz⟩)).hasDerivAt
-  have valueEqZero_18 := (UpperHalfPlane.mdifferentiableAt_iff.1 (ModularFormClass.holo ModularForm.E₆ ⟨z, hz⟩)).hasDerivAt
+  have argumentInProof_441 := (UpperHalfPlane.mdifferentiableAt_iff.1 (ModularFormClass.holo ModularForm.E₆ ⟨z, hz⟩)).hasDerivAt
   rw [r1] at d2
   rw [r2] at mulLePow
-  rw [addBound] at valueEqZero_18
+  rw [addBound] at argumentInProof_441
   fin_cases e
   · simpa [eisensteinSeriesUpperHalfPlane, zMod_7] using ((hasDerivAt_id' z).const_mul (2 * Real.pi * Complex.I)).div_const 12
   · refine d2.congr_deriv ?_
@@ -127,7 +127,7 @@ theorem hasDerivAtGtZMod {z : ℂ} (hz : 0 < z.im) (e : Fin 4) :
   · refine mulLePow.congr_deriv ?_
     simp [eisensteinSeriesUpperHalfPlane, zMod_7, UpperHalfPlane.ofComplex_apply_of_im_pos hz]
     ring
-  · refine valueEqZero_18.congr_deriv ?_
+  · refine argumentInProof_441.congr_deriv ?_
     simp [eisensteinSeriesUpperHalfPlane, zMod_7, UpperHalfPlane.ofComplex_apply_of_im_pos hz]
     ring
 

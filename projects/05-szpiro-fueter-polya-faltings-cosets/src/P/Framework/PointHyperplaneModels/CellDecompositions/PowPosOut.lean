@@ -20,12 +20,12 @@ theorem SubalgebraEndIdemSupportIdentityData_3.subCardBound_2 (F : SubalgebraEnd
       2 * (subCard (fun n => F.E {k | n ≤ (-x) k}) s (F.grImpl (-x) (F.grImpl w' Y)) -
         subCard (fun n => F.E {k | n ≤ (-x) k}) s (F.grImpl (-x) (F.grImpl w₀ Y)) +
         s.card * (4 * val (F.E B)) + s.card * (4 * val (F.E B₀))) := by
-  have isOpenMemTarget := SubalgebraEndIdemSupportIdentityData_3.mulBoundInProof_95 hY H
+  have argumentInProof_479 := SubalgebraEndIdemSupportIdentityData_3.mulBoundInProof_95 hY H
   have distLeMul_2 := SubalgebraEndIdemSupportIdentityData_3.mulBoundInProof_95 hY H₀
   have card : (0 : ℝ) ≤ s.card := s.card.cast_nonneg
-  have h₁ := (F.subBoundSubLe (-x) _ _).trans isOpenMemTarget
+  have h₁ := (F.subBoundSubLe (-x) _ _).trans argumentInProof_479
   have h₂ := F.subCardBound_3 (-x) w' (F.grImpl w Y) s hs
-  have h₃ := (subCardLeCard (fun n => F.E {k | n ≤ (-x) k}) s _ _).trans (mul_le_mul_of_nonneg_left isOpenMemTarget card)
+  have h₃ := (subCardLeCard (fun n => F.E {k | n ≤ (-x) k}) s _ _).trans (mul_le_mul_of_nonneg_left argumentInProof_479 card)
   have h₄ := (subCardLeCard (fun n => F.E {k | n ≤ (-x) k}) s _ _).trans (mul_le_mul_of_nonneg_left distLeMul_2 card)
   have h₅ := F.subCardBound w (F.grImpl w₀ Y) s fun n => {k | n ≤ (-x) k}
   rw [SubalgebraEndIdemSupportIdentityData_3.tBoundHzEq (F.tBoundComap x _) hc', F.subCardIdentity, F.subCardIdentity]
@@ -65,6 +65,6 @@ theorem submonoidEndEqPull (f i : ℕ) {X : SaturatedFamily M} (hX : X.HasFinite
 theorem SubalgebraEndIdemSupportIdentityData_3.submonoidEndIdentity_5 {F : SubalgebraEndIdemSupportIdentityData_3 M I} {x w : I → ℤ} {R : ℕ} (hx : ∀ k, |x k| ≤ R) (f i : ℕ) {X : SaturatedFamily M}
     (hX : X.HasFiniteDegree) (hw : ∀ k, 0 ≤ w k ∧ w k < (p ^ i : ℕ)) {c : BinaryForms.TopIntSmulSubData M}
     (hc : F.InlCondition c fun k => (p ^ i : ℕ) * x k + w k) : submonoidEnd_2.submonoidEndSub (f + i) (0 : K) c (submonoidEnd_2.gen (Frobenius.ofPerfectRing K p) f X hX) =
-      F.grImpl (-x) (F.grImpl w (F.subInProof_91 x R (X.supportMemIdeal (toZeroMatrix (0 : K)) _))) := by
+      F.grImpl (-x) (F.grImpl w (F.subInProof_91 x R (X.truncComap (toZeroMatrix (0 : K)) _))) := by
   rw [submonoidEndEqPull, SubalgebraEndIdemSupportIdentityData_3.pullIdentity_4 hx X (powPosOut_4 K p i) _ hw hc, onePointIterateMapZeroEq]
 end ArithmeticProofFramework.ResidueGeometry.OpensIsAffineOpenCondition

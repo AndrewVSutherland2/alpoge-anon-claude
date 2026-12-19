@@ -17,7 +17,7 @@ variable {K : Type} [Field K] {W : GaussianGeometry K} [W.IsDense] {σ : Type} [
 theorem spanIdentity_41 (h : MutuallyIndependent Z) (hx : ∀ α, IsPolarToInvariants (x α) ∧ IsFixedByStabilizer (Z α) (x α)) (hV : ∀ α, IsPolarToInvariants (V α) ∧ IsFixedByStabilizer (Z α) (V α))
     (hs : ∀ α, IsPolarToInvariants (x α ⊞₂ V α)) (t : ℝ≥0) :
     boxSum Finset.univ x ⊞₂ t • boxSum Finset.univ V = boxSum Finset.univ fun α => x α ⊞₂ t • V α := by
-  obtain ⟨Z', -, ind⟩ := isRatLeSqrt Unit (Loc.productSubmodules h.1)
+  obtain ⟨Z', -, ind⟩ := isRatLeSqrt Unit (Loc.pi h.1)
   rw [spanIdentity_3]
   refine (matrixConditionEqDist h ind.symm (fun α => (smulBoxIdentityGe (x α) (V α)).coneGen) ?_ (fun α => ⟨1, 0, by simp⟩)
     (fun α => ⟨0, t, by simp⟩) (submoduleMatrixIsClosed Z').1.zero (submoduleMatrixIsClosed Z').1.zero).2.2.2
@@ -28,9 +28,9 @@ theorem spanIdentity_41 (h : MutuallyIndependent Z) (hx : ∀ α, IsPolarToInvar
 
 theorem spanUniv_16 (h : MutuallyIndependent Z) (hx : ∀ α, IsPolarToInvariants (x α) ∧ IsFixedByStabilizer (Z α) (x α)) (hy : ∀ α, IsPolarToInvariants (y α) ∧ IsFixedByStabilizer (Z α) (y α))
     (hV : ∀ α, IsPolarToInvariants (V α) ∧ IsFixedByStabilizer (Z α) (V α)) (mvPolynomialBound_2 : ∀ α, IsPolarToInvariants (x α ⊞₂ V α)) (subIsSymm : ∀ α, IsPolarToInvariants (y α ⊞₂ V α))
-    (isOpenMemTarget : ∀ α, IsAsymptotic (V α) (x α) (y α)) : IsAsymptotic (boxSum Finset.univ V) (boxSum Finset.univ x) (boxSum Finset.univ y) := by
+    (argumentInProof_479 : ∀ α, IsAsymptotic (V α) (x α) (y α)) : IsAsymptotic (boxSum Finset.univ V) (boxSum Finset.univ x) (boxSum Finset.univ y) := by
   refine tendstoIff_3.2 (squeeze_zero (fun _ => dist_nonneg) (fun t => ?_)
-    (by simpa using tendsto_finsetSum Finset.univ fun α _ => tendstoIff_3.1 (isOpenMemTarget α)))
+    (by simpa using tendsto_finsetSum Finset.univ fun α _ => tendstoIff_3.1 (argumentInProof_479 α)))
   rw [spanIdentity_41 h hx hV mvPolynomialBound_2, spanIdentity_41 h hy hV subIsSymm]
   exact distBound_7 _ _ _
 
@@ -92,16 +92,16 @@ theorem spanUnivGtSpan {E : σ → MixedSampleSpace → ZMod (p ^ (n + 1))} (hE 
     choose b hb using fun a : σ × Fin (n + 1) => (hγ a.1 a.2).2
     obtain ⟨t, ht⟩ := Finite.exists_le b
     exact ⟨t, fun α i hi μ hμ => (hb (α, ⟨i, hi⟩) ⟨μ, hμ, rfl⟩).trans (ht _)⟩
-  have statement_eq_proof_type := submoduleZModGt_4 E hg
+  have argumentInProof_159 := submoduleZModGt_4 E hg
   refine leAntisymmTransEq_2 (t := Fintype.card σ * t) ?_
-  rw [zMod_8 hE (mapSumMapMulGt E hg) hγ, zMod_8 hE statement_eq_proof_type hγ]
+  rw [zMod_8 hE (mapSumMapMulGt E hg) hγ, zMod_8 hE argumentInProof_159 hγ]
   refine spanIdentity fun α _ => spanIdentity fun i hi => ?_
   have hi := Finset.mem_range.1 hi
   obtain ⟨κ, hκ⟩ := zModIdentity_55 hi (g α)
-  have ind : Indep (digitAt p i ∘ submoduleZMod_33 (g α) E) (zModQ i E) := (indepSubmoduleZMod (statement_eq_proof_type.valuationIdentity_2 hE) hi.le).symm.mono
-    (fun _ _ e => congrFun e ⟨(α, ⟨i, hi⟩), le_rfl⟩) fun ω ω' e => funext ((statement_eq_proof_type i hi.le ω ω').2 (congrFun e))
+  have ind : Indep (digitAt p i ∘ submoduleZMod_33 (g α) E) (zModQ i E) := (indepSubmoduleZMod (argumentInProof_159.valuationIdentity_2 hE) hi.le).symm.mono
+    (fun _ _ e => congrFun e ⟨(α, ⟨i, hi⟩), le_rfl⟩) fun ω ω' e => funext ((argumentInProof_159 i hi.le ω ω').2 (congrFun e))
   rw [← addIdentity_10 (D.eqv _ (hγ α i)) (D.succHG (hγ α i) (ht α i hi))
-    ((iffCardSubmoduleIndep.1 (zModGt (statement_eq_proof_type.valuationIdentity_2 hE))).1 (α, ⟨i, hi⟩)) ind κ, zModEqSubmoduleZMod _ _ hi]
+    ((iffCardSubmoduleIndep.1 (zModGt (argumentInProof_159.valuationIdentity_2 hE))).1 (α, ⟨i, hi⟩)) ind κ, zModEqSubmoduleZMod _ _ hi]
   exact congrArg (fun e => D.weightedFiltration (γ α i) e ⊞₂ _) (funext fun ω => hκ fun β => E β ω)
 
 theorem spanUnivGtAdd {E : σ → MixedSampleSpace → ZMod (p ^ (n + 1))} (hE : IsUniformLocal fun ω α => E α ω)

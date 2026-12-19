@@ -1,4 +1,4 @@
-import P.NumberFieldAbc.RelativeForm.Height
+import P.NumberFieldAbc.RelativeForm.EtalePointTangentFrames
 import P.NumberFieldAbc.RelativeForm.BoundedDegree
 import P.NumberFieldAbc.RelativeForm.IsIntegralIsIntegralEq
 import P.NumberFieldAbc.RelativeForm.MaxLeRange
@@ -9,7 +9,7 @@ open MvPolynomial Arithmetic.V Arithmetic.V.GrowthSteps Arithmetic.V.EffectiveFo
 open Arithmetic.V.EffectiveLogDerivatives.TopologicalSpaceENNRealCondition (subst)
 open AbcStatement (ht)
 
-namespace LangCondition_7
+namespace IsolatedZeroHeightOfRootHeight
 variable {k γ ι : Type} [Field k]
 
 theorem boundedDegree {σ : Type} {g g' : ℕ} {P : MvPolynomial σ ℤ} (hg : g ≤ g') (hP : Bounded g P) :
@@ -71,7 +71,7 @@ theorem bLePow {b : ℕ} {G : ℕ → ℕ} (hG : MonotoneCondition b G) (n m : �
   | zero => rfl
   | succ n ih => rw [Function.iterate_succ_apply']; exact ih.trans (nLeAdd hG _).1
 
-theorem heightLogHeight [NumberField k] {b : ℕ} {G : ℕ → ℕ} (hG : MonotoneCondition b G) (oneLeExpExp : LangImpl.NumberFieldPolynomialCondition G)
+theorem heightLogHeight [NumberField k] {b : ℕ} {G : ℕ → ℕ} (hG : MonotoneCondition b G) (oneLeExpExp : PairHeightBounds.NumberFieldPolynomialCondition G)
     (hparImpl : CharZeroMvPolynomialCondition_4 b G) {d g : ℕ} {𝓛 : IsAlgClosedCharZeroCondition_2 (Fin d) 0} {c : 𝓛.γ → k} {a : Fin d → k}
     (hd : d ≤ b)
     (hsize : 𝓛.CardNatAbsCondition g) (hst : LamAevalCondition 𝓛 c a) (hs : 𝓛.s = 0) (l : Fin d) :
@@ -113,10 +113,10 @@ theorem heightLogHeight [NumberField k] {b : ℕ} {G : ℕ → ℕ} (hG : Monoto
     (by rw [heval]; rw [hsub] at hPx; simpa [subst] using hPx)
   simpa [heightImpl] using hbound
 
-end LangCondition_7
+end IsolatedZeroHeightOfRootHeight
 
-open LangCondition_7 in
-theorem hstepHsize_2 : LangCondition_7 := by
+open IsolatedZeroHeightOfRootHeight in
+theorem hstepHsize_2 : IsolatedZeroHeightOfRootHeight := by
   intro b G G' hstepImpl oneLeExpExp hparImpl k _ _ d g 𝓛 c a hd hsize hst hs
   have hG := hstepImpl.1
   set N := G (G (G g))
@@ -157,7 +157,7 @@ theorem logBound_302 {K : Type} [Field K] [NumberField K] {ι : Type} (s : Finse
         mulHeight₁ (y i) ^ e) :
     ht x ≤ Real.log C + e * ∑ i ∈ s, ht (y i) := by
   have hw : (0 : ℝ) < finrank ℚ K := Nat.cast_pos.mpr finrank_pos
-  have differentiableOnEqExp : Real.log (mulHeight₁ x) ≤ totalWeight K * Real.log C + e * ∑ i ∈ s,
+  have argumentInProof_397 : Real.log (mulHeight₁ x) ≤ totalWeight K * Real.log C + e * ∑ i ∈ s,
       Real.log (mulHeight₁ (y i)) := by
     have hpos : ∀ i ∈ s, 0 < mulHeight₁ (y i) ^ e := fun i _ => pow_pos (mulHeight₁_pos _) e
     refine (Real.log_le_log (mulHeight₁_pos x) h).trans (le_of_eq ?_)
@@ -170,7 +170,7 @@ theorem logBound_302 {K : Type} [Field K] [NumberField K] {ι : Type} (s : Finse
     simp only [hFinrankIdentity, totalWeight_eq_finrank, ← Finset.sum_div]
     field_simp
   rw [key, hFinrankIdentity]
-  exact div_le_div_of_nonneg_right differentiableOnEqExp hw.le
+  exact div_le_div_of_nonneg_right argumentInProof_397 hw.le
 
 end NumberFieldLogHeightCondition_6
 

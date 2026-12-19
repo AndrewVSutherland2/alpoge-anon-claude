@@ -25,7 +25,7 @@ theorem maximalIdealIdentity_2 (pl : PluricanonicalDegree.NumberFieldPlaceCondit
   replace h1 : w 5 < 1 := h1
   have int (n : ℤ) : w n ≤ 1 := intCast_mem w.valuationSubring n
   refine ValuationSubring.eq_of_le_of_ne_top _ (fun q hq => ?_) fun h => ?_
-  · obtain ⟨⟨a, s, hs⟩, e⟩ := IsLocalization.surj isDedekindDomainHeightOneSpectrum.asIdeal.primeCompl (⟨q, hq⟩ : valuationSubringInProof_15)
+  · obtain ⟨⟨a, s, hs⟩, e⟩ := IsLocalization.surj primeFive.asIdeal.primeCompl (⟨q, hq⟩ : valuationSubringInProof_15)
     replace e : q * s = a := by simpa using congrArg valuationSubringInProof_15.subtype e
     obtain ⟨c, d, h⟩ : IsCoprime 5 s := (Int.prime_iff_natAbs_prime.mpr (by norm_num)).irreducible.coprime_iff_not_dvd.mpr
       (by simpa [Ideal.primeCompl, asIdealEqIdeal_4, Ideal.mem_span_singleton] using hs)
@@ -58,7 +58,7 @@ theorem done (g : ConeFintypeDecEqLabelData.DomIntegralIdentityFinFaceData) (der
   have h0 : ¬SchemeIsIntegralCondition_2 C (l.maximalIdeal.valuation ℚ).valuationSubring 0 := fun h => by
     obtain ⟨n, z, G, hG⟩ := ConeFintypeDecEqLabelData.isAlgebraicField g.schemeInProof ℚ C
     obtain ⟨K', _, _, _, _, j, P, prodEqZero, gen, -, -, rat⟩ :=
-      ConeFintypeDecEqLabelData.schemeTower g.schemeInProof g.schemeInProof_5 g.detIdentityLeM g.schemeInProof_3 g.schemeInProof_6 g.towerImpl ℚ C n z G hG
+      ConeFintypeDecEqLabelData.schemeTower g.schemeInProof g.schemeInProof_5 g.detIdentityLeM g.schemeInProof_3 g.schemeInProof_6 g.common_extension ℚ C n z G hG
     let ι : K →+* K' := j.comp e.symm.toRingEquiv.toRingHom
     have e2 : ι y ^ 2 = ι x ^ 8 - 5 * ι x ^ 6 - ι x ^ 2 + 5 := by
       rw [← map_pow, hd.2.2.1, valuationSubringEqPow]

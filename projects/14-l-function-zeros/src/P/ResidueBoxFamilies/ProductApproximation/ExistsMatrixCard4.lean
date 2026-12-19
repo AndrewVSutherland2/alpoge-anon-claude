@@ -1,6 +1,6 @@
 module
 
-public import P.ResidueBoxFamilies.ProductApproximation.ArtinLSeriesEqLog
+public import P.ResidueBoxFamilies.ProductApproximation.SumIntegralEqMulWt
 public import P.ResidueBoxFamilies.ProductApproximation.LogLeM
 public import P.ResidueBoxFamilies.ProductApproximation.FamZMod3
 public import P.ResidueBoxFamilies.ProductApproximation.Matrix2
@@ -8,7 +8,7 @@ public import P.ResidueBoxFamilies.ProductApproximation.FamZMod
 public import P.GaloisReductionEstimates.EquivariantFamilies.MvPolynomialGt
 public import P.ResidueBoxFamilies.ProductApproximation.CardLog
 public import P.BoxTileEstimates.TiledBoxFamilies.DistIdentity
-public import P.ResidueBoxFamilies.ProductApproximation.HUSqrtNonneg
+public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
 
 @[expose] public section
 
@@ -16,7 +16,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.SubringCondition_2
+namespace ArtinLSeries.ProductFamilyEstimates.SubringCondition_2
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates
 
@@ -34,7 +34,7 @@ theorem existsMatrixCard_5 (hH : NeZeroMeasurableConditionCondition) : ∃ natur
         C * h * Fintype.card σ * N * (sc.n ^ 2 + ε * sc.n * (e * Real.log 2) ^ 2))
       (Θ ^ 13 * Real.sqrt N) (Real.sqrt N * o + sc.T ^ (-(9 / 10 : ℝ))) (ε + 2 * η)) := by
   obtain ⟨cr, depGt_2⟩ := existsNeZeroFrame_2 hH
-  obtain ⟨hMatrixIdentity_241, hLeMaxIff_13, hmid⟩ := logArtinLSeries cr
+  obtain ⟨hMatrixIdentity_241, hLeMaxIff_13, hmid⟩ := parameterConditions_of_regime cr
   obtain ⟨hSubringConditionPowBound, hfr⟩ := matrixLog_9 cr
   obtain ⟨hPowBound_160, hLeMaxIff_8, hbig⟩ := zLeLog hH cr
   obtain ⟨hHcomap_2, hLeMaxIff_10, hcop⟩ := EnvRpowLeOneOfOneLeOfNonposTheory.mvPolynomialBound_14 hH
@@ -55,7 +55,7 @@ theorem existsMatrixCard_5 (hH : NeZeroMeasurableConditionCondition) : ∃ natur
   intro B x carrierInProof_13 Θ w sc h η σ _ _ _ P m e f D R o ε N hx hst hR0Impl hRBound_2 hD0 hDLeMul_2 hONonneg_2 hOLePow hm he hlo hε0 hSubMemPow hP
     hPostCarrier hf2 hN1 hN2 s
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := le_trans (by norm_num) sc.tEqLeSelfPowLe
-  have hh1Impl : (1 : ℝ) ≤ h := (one_le_pow₀ coefficientNormInProof).trans hst.isDedekindDomainNeIsIntegral.hPowLeH
+  have hh1Impl : (1 : ℝ) ≤ h := (one_le_pow₀ coefficientNormInProof).trans hst.scales.hPowLeH
   have hh : 0 < h := by linarith
   have hη : 0 < η := hst.hValuePos_2
   have existsCongr : η ≤ 1 / 50 := hst.step.arithmeticPos.trans (by norm_num)
@@ -127,7 +127,7 @@ theorem existsMatrixCard_5 (hH : NeZeroMeasurableConditionCondition) : ∃ natur
           (2 * cr + 1) * Real.log (G.β * sc.T)) =
       ∑ α, h * W α * ((e : ℝ) * Real.log 2 - Real.log ((2 ^ f α : ℕ) : ℝ) - (2 * cr + 1) * Real.log (h * sc.T)) := by
     refine Finset.sum_congr rfl fun α _ => ?_
-    have h1 : ArtinLSeries.rangeIoi_8 sc.n (ofApply h η P α) = h * W α := artinLSeriesEqLog hh hη hm (hP α)
+    have h1 : ArtinLSeries.rangeIoi_8 sc.n (ofApply h η P α) = h * W α := sum_integral_eq_mul_wt hh hη hm (hP α)
     rw [h1, hβ, hLogIdentity_3 e]
   obtain ⟨st', -⟩ := mvPolynomialInProof_2.mono (D' := N * (D - h * (∑ α, MatrixInProof.wt (P α) η m 0 (FilterExpCondition.logInProof_3 η) * ((e : ℝ) - f α)) *
       Real.log 2) + C * h * Fintype.card σ * N * (sc.n ^ 2 + ε * sc.n * (e * Real.log 2) ^ 2))
@@ -143,4 +143,4 @@ theorem existsMatrixCard_5 (hH : NeZeroMeasurableConditionCondition) : ∃ natur
     leMaxIff_3 leMaxIff le_rfl st
   exact ⟨st'⟩
 
-end ArtinLSeries.CutOutInWeightImpl.SubringCondition_2
+end ArtinLSeries.ProductFamilyEstimates.SubringCondition_2

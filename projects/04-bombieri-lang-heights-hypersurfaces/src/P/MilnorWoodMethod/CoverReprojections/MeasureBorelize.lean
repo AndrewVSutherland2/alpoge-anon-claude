@@ -21,9 +21,9 @@ end MeasurableSetMeasurableSetTheory
 
 open MeasurableSetMeasurableSetTheory in
 theorem measureBorelize : ArithmeticCondition_523 := by
-  intro sh measureInProof_2 _ n X _ U V J hU h g hg
+  intro sh argumentInProof_487 _ n X _ U V J hU h g hg
   borelize X
-  obtain ⟨N, hNo, hNBound_5, hN⟩ := spaceNeZero sh measureInProof_2 hU.1 h
+  obtain ⟨N, hNo, hNBound_5, hN⟩ := spaceNeZero sh argumentInProof_487 hU.1 h
   have hA : ∀ k, MeasurableSet (disjointed N k) := MeasurableSet.disjointed fun k => (hNo k).measurableSet
   have hVU : V.Ω ⊆ U.Ω := sepSubsetSubset h
   have hstrictImpl : ∀ k, disjointed N k ∩ U.Ω ⊆ V.Ω := fun k => by
@@ -45,10 +45,10 @@ theorem measureBorelize : ArithmeticCondition_523 := by
   calc V.eNNRealLeMetric g = V.eNNRealLeMetric fun x => ∑' k, (disjointed N k).indicator g x :=
         ordIdentity fun x hx => (disjointedIdentity g (hNBound_5 hx)).symm
     _ = ∑' k, V.eNNRealLeMetric ((disjointed N k).indicator g) :=
-        sumIdentity_245 measureInProof_2 h.1 fun k => measurableDomRestrict (hA k) (hg.mono inter_subset_right)
+        sumIdentity_245 argumentInProof_487 h.1 fun k => measurableDomRestrict (hA k) (hg.mono inter_subset_right)
     _ = U.eNNRealLeMetric fun x => ∑' k, (disjointed N k).indicator (fun x => ‖J x‖ₑ ^ 2 * g x) x := by
         rw [tsum_congr iteratedPreimage,
-          sumIdentity_245 measureInProof_2 hU.1 fun k => measurableDomRestrict (hA k) (hF.mono (hstrictImpl k))]
+          sumIdentity_245 argumentInProof_487 hU.1 fun k => measurableDomRestrict (hA k) (hF.mono (hstrictImpl k))]
     _ = _ := lintegralCongrAeFilterUpwardsEq (volumeEqZero_2 sh hU h) fun x hx =>
         disjointedIdentity _ (hNBound_5 (by_contra fun hV => hx.2 ⟨hx.1, hV⟩))
 

@@ -134,8 +134,8 @@ theorem leTransPowBound_3 : LiftCondition_42 := by
   have key : ∀ j, ∃ p : ℚ × ℚ, (NaiveHeightLE (G^[2] g ^ 8) p.1 ∧ NaiveHeightLE (G^[2] g ^ 19) p.2) ∧
       (p.1 : ℝ) = (w j).re ∧ (p.2 : ℝ) = (w j).im ^ 2 := by
     intro j
-    obtain ⟨q₀, hb₀, hq₀⟩ := ((hwS j).2.2.1).mono (hL.1.bLePow 2 g)
-    obtain ⟨q₁, hb₁, hq₁⟩ := ((hwS j).2.2.2).mono (hL.1.bLePow 2 g)
+    obtain ⟨q₀, hb₀, hq₀⟩ := ((hwS j).2.2.1).mono (hL.1.le_iterate 2 g)
+    obtain ⟨q₁, hb₁, hq₁⟩ := ((hwS j).2.2.2).mono (hL.1.le_iterate 2 g)
     rw [Complex.dist_eq, sub_zero] at hq₀
     rw [Complex.dist_eq] at hq₁
     exact ⟨corollariesInProof_358 q₀ q₁, twoMono hK hb₀ hb₁, powIdentity_1155 hq₀ hq₁⟩
@@ -215,11 +215,11 @@ theorem leTransPowBound_3 : LiftCondition_42 := by
   have hxb := isSquareInProof_4 _ f hsep hdegImpl hCoeffEqBy_37 x y (by rw [hy, sq])
   have hz : z = ((x : ℝ) : ℂ) := Complex.ext (by simp [hxre]) (by simp [hCongrDeriv])
   have hlev : G (G^[2] g ^ 2814) ≤ G^[5] g :=
-    hL.1.powBoundInProof_4 (hL.1.derivIdealSheafIterate_pow_le (hL.1.powLeSize (by norm_num) le_rfl)
+    hL.1.powBoundInProof_4 (hL.1.pow_le_iterate_succ (hL.1.iterate_mono (by norm_num) le_rfl)
       (le_trans (by norm_num) (hL.1.powBoundInProof_54 g)))
   have hInsert : 2 * G (G^[2] g ^ 2814) * 1 ≤ G^[6] g := by
     rw [mul_one]
-    exact hL.1.mulLeMax (hL.1.up (le_trans (by norm_num) (hL.1.powBoundInProof_7 g)) (by norm_num)) hlev
+    exact hL.1.mul_le_iterate_succ (hL.1.up (le_trans (by norm_num) (hL.1.powBoundInProof_7 g)) (by norm_num)) hlev
   refine ⟨⟨|x|, (absChoiceExacts hxb).mono (hL.le hlev (by norm_num)), ?_⟩,
     ⟨|x - 1|, (absChoiceExacts (hxb.intermediateFieldGt (⟨by norm_num, by norm_num⟩ : NaiveHeightLE 1 1))).mono
       (hL.le hInsert (by norm_num)), ?_⟩⟩

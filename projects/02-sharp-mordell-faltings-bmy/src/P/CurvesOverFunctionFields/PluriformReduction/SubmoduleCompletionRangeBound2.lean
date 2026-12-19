@@ -7,7 +7,7 @@ open Module
 open scoped Classical NNReal
 
 theorem submoduleCompletionRangeBound : FinrankConditionCutOutInWeight_2 := by
-  intro submoduleCompletion K existsCastSubmatrix fractionRingAlgebraMap aevalMemSubmodule L Ω F _ _ _ _ _ _ t ht X b S M hP s G T Z y hs hG hT hg hn hy
+  intro submoduleCompletion K argumentInProof_466 fractionRingAlgebraMap aevalMemSubmodule L Ω F _ _ _ _ _ _ t ht X b S M hP s G T Z y hs hG hT hg hn hy
   have cl := submoduleCompletion.aevalEqAlgebraMap
   have b0Impl : ∀ β ∈ S.rangeBound, M.grpOver s G β ≠ 0 := fun β hβ => by
     have : M.v β.1 ((s β.1)⁻¹ • G β) = 1 := by
@@ -51,7 +51,7 @@ theorem submoduleCompletionRangeBound : FinrankConditionCutOutInWeight_2 := by
   choose E E1Impl E2 E3 using ex
   obtain ⟨D, d1, d2, d3, mulLePow⟩ := aevalMemSubmodule L Ω F t ht X b S M hP s G E hs fun β hβ =>
     ⟨(hG β hβ).1, (hG β hβ).2, (E1Impl _ _ hβ).symm⟩
-  have e1 := existsCastSubmatrix L S 1 E (M.grpOver s G) T (one_mul 1) (fun β hβ => ⟨b0Impl β hβ, (E1Impl _ _ hβ).symm⟩) hT (fun i hi => by
+  have e1 := argumentInProof_466 L S 1 E (M.grpOver s G) T (one_mul 1) (fun β hβ => ⟨b0Impl β hβ, (E1Impl _ _ hβ).symm⟩) hT (fun i hi => by
     convert hg i hi
     rw [EqnLocallyOpensToBaseData.asIdealEqP, Finsupp.sum_of_support_subset _ (s := S.rangeBound.preimage (Sigma.mk i) sigma_mk_injective.injOn)
       (fun P h => Finset.mem_preimage.2 (by_contra fun c => Finsupp.mem_support_iff.1 h ((E2 i P c).1 (Or.inl hi))))

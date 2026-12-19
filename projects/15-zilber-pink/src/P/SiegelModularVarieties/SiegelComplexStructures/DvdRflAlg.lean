@@ -11,10 +11,10 @@ namespace colIdentityMemValuationSubring
 
 theorem ofNatCond (h2 : TendstoFilterCondition) (h12 : SymplecticGroupSubDepCondition) (fkImpl : IsCompactRelBoundCondition) (a2 : submoduleMatrix_4) (h4 : CoreConditionRingEquivCondition) (t0 : InlInrCondition_2) (alg : LieSubmoduleSubmoduleCondition_6) (c1 : MvPolynomialAlgebraicNumbers)
     (tr : F.FlipClosedCondition) : logHeightDistinct := by
-  intro g M ρ x' x u 𝔩 τ₀ B ⟨hM, mapDomainEqDegree⟩ mk hn hx' vanishingIdealEqIdeal hB
+  intro g M ρ x' x u 𝔩 τ₀ B ⟨hM, argumentInProof_483⟩ mk hn hx' vanishingIdealEqIdeal hB
   have hX := submoduleSubmoduleInclusion_5 𝔩 τ₀
   have hBs : B ⊆ pNeEval g := fun τ' h => let ⟨_, _, _, m, _⟩ := hB τ' h; m.src
-  obtain ⟨𝒯, l⟩ := mapDomainEqDegree M hM dvd_rfl
+  obtain ⟨𝒯, l⟩ := argumentInProof_483 M hM dvd_rfl
   have p0 : 0 < 2 * M ^ 2 := by positivity
   have intermediateFieldFrame := tr _ _ _ _ (tr _ _ _ _ (c1 g ρ x' x u M _ mk p0 dvd_rfl)).1
   have SubalgebraAddBoundMatrixIdentityData := (intermediateFieldFrame.2 _ ((alg g M 𝒯 l).1 𝔩 τ₀ hn).1.1).2.1
@@ -22,7 +22,7 @@ theorem ofNatCond (h2 : TendstoFilterCondition) (h12 : SymplecticGroupSubDepCond
       ∀ τ' ∈ B, ∃ τ ∈ Y, CoreConditionGeneralPosition ρ u n τ' τ := by
     intro n hn0Impl
     have hM' : 0 < M * n := Nat.mul_pos hM hn0Impl
-    obtain ⟨finiteSet, l'⟩ := mapDomainEqDegree (M * n) hM' (Dvd.intro n rfl)
+    obtain ⟨finiteSet, l'⟩ := argumentInProof_483 (M * n) hM' (Dvd.intro n rfl)
     have p1 : 0 < 2 * (M * n) ^ 2 := by positivity
     have co := c1 g ρ x' x u (M * n) _ mk p1 dvd_rfl
     have R1Impl := tr _ _ _ _ (tr _ _ _ _ co).1
@@ -67,14 +67,14 @@ theorem ofNatCond (h2 : TendstoFilterCondition) (h12 : SymplecticGroupSubDepCond
 
 theorem dvdRflAlg (h2 : TendstoFilterCondition) (h9Impl : LieSubmoduleSubmoduleCondition) (h10Impl : LieValuationPrimesCondition) (arrGt : IsOpenSubmoduleSubmoduleCondition) (a2 : submoduleMatrix_4) (h4 : CoreConditionRingEquivCondition) (alg : LieSubmoduleSubmoduleCondition_6) (c1 : MvPolynomialAlgebraicNumbers)
     (ofNatCond : logHeightDistinct) (ofNatCond_2 : matrixLeSubmodule) (tr : F.FlipClosedCondition) : evalNeEvalEval := by
-  intro g M ρ y' y u₀ 𝔩 τ₀ mapDomainEqDegree fpImpl mk ht
+  intro g M ρ y' y u₀ 𝔩 τ₀ argumentInProof_483 fpImpl mk ht
   have hX := submoduleSubmoduleInclusion_5 𝔩 τ₀
-  obtain ⟨𝒯, l⟩ := mapDomainEqDegree.2 M mapDomainEqDegree.1 dvd_rfl
-  have p0 : 0 < 2 * M ^ 2 := by have := mapDomainEqDegree.1; positivity
+  obtain ⟨𝒯, l⟩ := argumentInProof_483.2 M argumentInProof_483.1 dvd_rfl
+  have p0 : 0 < 2 * M ^ 2 := by have := argumentInProof_483.1; positivity
   have co := c1 g ρ y' y u₀ M _ mk p0 dvd_rfl
   have hZImpl := ((alg g M 𝒯 l).1 𝔩 τ₀ ht.1).1
   obtain ⟨TwoNegCondition, addCasesSym, -, submoduleInProof_90, -⟩ := (tr _ _ _ _ (tr _ _ _ _ co).1).2 _ hZImpl.1
-  obtain ⟨B, h, lieInProof_138, hBMemW, hh, ⟨w, hw, hw0⟩, evalEqFderiv, vanishingIdealEqIdeal, valuationPrimesMulVecLin, mono⟩ := fpImpl _ (submoduleInProof_90 hZImpl)
+  obtain ⟨B, h, lieInProof_138, hBMemW, hh, ⟨w, hw, hw0⟩, argumentInProof_463, vanishingIdealEqIdeal, valuationPrimesMulVecLin, mono⟩ := fpImpl _ (submoduleInProof_90 hZImpl)
   obtain ⟨f, hf, e⟩ := co.fwd h hh
   have st := (a2 g M 𝒯 l).2.2.2.2.2.1
   obtain ⟨_, ⟨γ, hγ, z, hz, rfl⟩, r⟩ := hw
@@ -91,12 +91,12 @@ theorem dvdRflAlg (h2 : TendstoFilterCondition) (h9Impl : LieSubmoduleSubmoduleC
   obtain ⟨O', hO', -, ⟨x, hx⟩, gen⟩ := arrGt g 𝔩 τ₀ O ht.1 hO ⟨z, (spanInProof_21 z (hX hz)).1 subringInProof_8, hz⟩
   have hg : GeneralPositionImpl (submoduleSubmodule 𝔩 τ₀) x := ⟨hx.2, gen x hx⟩
   obtain ⟨x'', r''⟩ := co.right x (hX hx.2)
-  obtain ⟨ε, hε, x', hx', rfl⟩ := evalEqFderiv x'' ((addCasesSym x x'' r'').1 (xInclusion h2 _ _ hx.2))
+  obtain ⟨ε, hε, x', hx', rfl⟩ := argumentInProof_463 x'' ((addCasesSym x x'' r'').1 (xInclusion h2 _ _ hx.2))
     fun h0 => (spanInProof_21 x (hX hx.2)).2 (hO' hx.1) ((e _ _ r'').1 h0)
   obtain ⟨u₁, m₁, c₁⟩ := r''
   have hBs : B ⊆ pNeEval g := hBMemW.trans (wInclusion_4 TwoNegCondition)
   have m := mulGt_71 h4 (hBs hx') ε (coreCondition_31 l hε) m₁
-  obtain ⟨δ, -, hδ, finrankBound_4⟩ := ofNatCond g M ρ x' x _ 𝔩 τ₀ B mapDomainEqDegree m ht.1 hx' (fun M' _ _ => vanishingIdealEqIdeal M') fun τ' hτ' => by
+  obtain ⟨δ, -, hδ, finrankBound_4⟩ := ofNatCond g M ρ x' x _ 𝔩 τ₀ B argumentInProof_483 m ht.1 hx' (fun M' _ _ => vanishingIdealEqIdeal M') fun τ' hτ' => by
     have : arithmeticActionImpl ε.1 τ' ∈ fixedFieldMemIcc (adjoinLeSubmodule g M) _ := ⟨ε, hε, τ', hBMemW hτ', rfl⟩
     rw [st _ TwoNegCondition] at this
     obtain ⟨τ, hτ, lamSubmodule, m₂, c₂⟩ := this
@@ -114,7 +114,7 @@ theorem dvdRflAlg (h2 : TendstoFilterCondition) (h9Impl : LieSubmoduleSubmoduleC
       fun hs => hw0 (hs ⟨_, ⟨γ, hγ, z, hz, rfl⟩, r⟩).2
     by_cases h0 : h τ = 0
     · exact Or.inr ⟨wInclusion_4 TwoNegCondition hτ, h0⟩
-    · exact Or.inl (lieSubset _ (valuationPrimesMulVecLin x' hx').2 (evalEqFderiv τ hτ h0))
+    · exact Or.inl (lieSubset _ (valuationPrimesMulVecLin x' hx').2 (argumentInProof_463 τ hτ h0))
 
 end colIdentityMemValuationSubring
 end SiegelModularVarieties

@@ -114,7 +114,7 @@ theorem stepIdentity_24 [W.IsDense] {E : MixedSampleSpace → Γ} {Z : MixedSamp
     (hy : IsFixedByStabilizer Z y) (a b : ℝ) :
     val ((entropyFiltration W E).step a ⊓ y.step b) = val ((entropyFiltration W E).step a) * val (y.step b) := by
   obtain ⟨B, hon, hoff⟩ := Indep.rangeIdentity h
-  have hSubmoduleMatrixIdentity_25 : StepIntegrableCondition W B.I (B.g⁻¹ • y) := IsFixedByStabilizer.existsMvPolynomialAeval hy hoff
+  have hSubmoduleMatrixIdentity_25 : StepsMemDisjointStepClosure W B.I (B.g⁻¹ • y) := IsFixedByStabilizer.existsMvPolynomialAeval hy hoff
   have hY : SamplePartition.IsSupportedOn (Setoid.ker (moveVar B.g⁻¹ E)) B.I := by
     unfold SamplePartition.IsSupportedOn
     rw [← SamplePartition.moveIff (B.g : Equiv.Perm MixedSampleSpace), ← setoidEqElimInr, ExportDependsOnTheory.zIdentity_4]
@@ -235,18 +235,18 @@ variable {Ω : Type} [MeasurableSpace Ω] {ν : Measure Ω} [IsFiniteMeasure ν]
   {Φ : L2Filtration.Flat (W.M.Sub Unit) ν}
 
 theorem integralEqZero (hγ : IsBoundedWeight p γ) (he : IsUniformLocal e) {Δ : Type} {Z : MixedSampleSpace → Δ} (hZImpl : Loc Z)
-    {y z : W.M.F} (xEqZero : IsFixedByStabilizer Z y) (subringInProof_8 : IsFixedByStabilizer Z z) (matrixIndicatorIdentity : conePairing (D.weightedFiltration γ e) y = 0)
+    {y z : W.M.F} (argumentInProof_444 : IsFixedByStabilizer Z y) (subringInProof_8 : IsFixedByStabilizer Z z) (matrixIndicatorIdentity : conePairing (D.weightedFiltration γ e) y = 0)
     (aevalMembership : conePairing (D.weightedFiltration γ e) z = 0) {f g h : Ω → ℝ} (submatrixInProof : Φ.Rep f (D.weightedFiltration γ e)) (ry : Φ.Rep g y)
     (algebraMapEqSingle : Φ.Rep h z) {F : ℝ × ℝ → ℝ} (hF : Measurable F)
     (int : Integrable (fun ω => f ω * F (g ω, h ω)) ν) : ∫ ω, f ω * F (g ω, h ω) ∂ν = 0 := by
-  have hfix := IsFixedByStabilizer.submoduleMatrixStep xEqZero subringInProof_8
+  have hfix := IsFixedByStabilizer.submoduleMatrixStep argumentInProof_444 subringInProof_8
   exact L2Filtration.Flat.integralEqZero submatrixInProof ry algebraMapEqSingle
     (fun a b => by rw [RadialMetricAction.matrixIdentity]; exact matrixNonneg_33 D hγ he hZImpl (hfix a b).1)
     (fun a b => by rw [RadialMetricAction.matrixIdentity]; exact matrixNonneg_33 D hγ he hZImpl (hfix a b).2)
-    (matrixEqZero_102 D hγ he hZImpl xEqZero matrixIndicatorIdentity) (matrixEqZero_102 D hγ he hZImpl subringInProof_8 aevalMembership) hF int
+    (matrixEqZero_102 D hγ he hZImpl argumentInProof_444 matrixIndicatorIdentity) (matrixEqZero_102 D hγ he hZImpl subringInProof_8 aevalMembership) hF int
 
 theorem indicatorIdentityIdentity_4 (hγ : IsBoundedWeight p γ) (he : IsUniformLocal e) {Δ : Type} {Z : MixedSampleSpace → Δ} (hZImpl : Loc Z)
-    {y z : W.M.F} (xEqZero : IsFixedByStabilizer Z y) (subringInProof_8 : IsFixedByStabilizer Z z) (matrixIndicatorIdentity : conePairing (D.weightedFiltration γ e) y = 0)
+    {y z : W.M.F} (argumentInProof_444 : IsFixedByStabilizer Z y) (subringInProof_8 : IsFixedByStabilizer Z z) (matrixIndicatorIdentity : conePairing (D.weightedFiltration γ e) y = 0)
     (aevalMembership : conePairing (D.weightedFiltration γ e) z = 0) {f g h : Ω → ℝ} (submatrixInProof : Φ.Rep f (D.weightedFiltration γ e)) (ry : Φ.Rep g y)
     (algebraMapEqSingle : Φ.Rep h z) (a : ℝ) :
     L2Filtration.univIci (D.weightedFiltration γ e ⊞₂ y) z a = L2Filtration.univIci (D.weightedFiltration γ e) z a + L2Filtration.univIci y z a := by
@@ -256,7 +256,7 @@ theorem indicatorIdentityIdentity_4 (hγ : IsBoundedWeight p γ) (he : IsUniform
       fun ω => f ω * (if a ≤ h ω then g ω else 0) := by
     funext ω; by_cases hω : a ≤ h ω <;> simp [hω]
   rw [← integral_indicator hA, hfunImpl]
-  exact D.integralEqZero hγ he hZImpl xEqZero subringInProof_8 matrixIndicatorIdentity aevalMembership submatrixInProof ry algebraMapEqSingle
+  exact D.integralEqZero hγ he hZImpl argumentInProof_444 subringInProof_8 matrixIndicatorIdentity aevalMembership submatrixInProof ry algebraMapEqSingle
     (F := fun q => if a ≤ q.2 then q.1 else 0)
     (Measurable.ite (measurableSet_le measurable_const measurable_snd) measurable_fst
       measurable_const) (hfunImpl ▸ ((Φ.memLp submatrixInProof).integrable_mul (Φ.memLp ry)).indicator hA)

@@ -91,7 +91,7 @@ theorem injectiveBound_4 (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ) 
     · exact coeffConditionGtMul_2 (fun i => J (inlInProof_15 e π i)) (ν v) hMulEqBy_152
     · exact coeffCondition_20 (J (e (.inr j))) (by linarith [hMulEqBy_152, hIndepGt, hT])
   have hA : (FamilyOperations.aevalEqAlgebraMap hν (s, 1) σ' R fun v => famBox e matrixMorGt (ν v)).Y X =
-      (FamilyOperations.aevalEqAlgebraMap hν (s, 1) σ' R fun v => FamImpl.productSubmodules (z v)).Y X' := famIdentity_14 e matrixMorGt hν (s, 1) σ' R X hX
+      (FamilyOperations.aevalEqAlgebraMap hν (s, 1) σ' R fun v => FamImpl.pi (z v)).Y X' := famIdentity_14 e matrixMorGt hν (s, 1) σ' R X hX
   have hB := FamilyOperations.famGt hν hs hk0Impl hSpaceMvPolynomial hCardLeR z hCoeffConditionFam X' hX'
   let F' : ∀ x, FamImpl w (inlBox e Q x) := fun x => match x with
     | .inl π => FamilyOperations.aevalEqAlgebraMap hν (s, 1) σ' R fun v => z v (.inl π)
@@ -108,15 +108,15 @@ theorem injectiveBound_4 (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ) 
     · have := FamilyOperations.addGt_10 hν hs hk0Impl hSpaceMvPolynomial (y := matrixMorGt (e (.inr j))) (hCoeffConditionFam ⟨0, hk0Impl⟩ (.inr j)) _
         (hUx (.inr j))
       exact this.trans (by linarith)
-  have hBC : dist ((FamImpl.productSubmodules fun x => FamilyOperations.aevalEqAlgebraMap hν (s, 1) σ' R' fun v => z v x).Y X') ((FamImpl.productSubmodules F').Y X') ≤
+  have hBC : dist ((FamImpl.pi fun x => FamilyOperations.aevalEqAlgebraMap hν (s, 1) σ' R' fun v => z v x).Y X') ((FamImpl.pi F').Y X') ≤
       Fintype.card (Pl ⊕ rInProof_4) * (4 * o + 22 / σ') := by
     refine (distBound_7 _ _ _).trans ?_
     calc ∑ x ∈ Finset.univ, dist ((FamilyOperations.aevalEqAlgebraMap hν (s, 1) σ' R' fun v => z v x).Y (fun o => X' o x))
           ((F' x).Y (fun o => X' o x)) ≤ ∑ _x ∈ (Finset.univ : Finset (Pl ⊕ rInProof_4)), (4 * o + 22 / σ') :=
           Finset.sum_le_sum fun x _ => hDistGt_3 x
       _ = _ := by rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
-  have hFamEqSum : radius ((FamImpl.productSubmodules F').Y X') ^ 2 = ∑ x, radius ((F' x).Y (fun o => X' o x)) ^ 2 := by
-    rw [show (FamImpl.productSubmodules F').Y X' = sumIdentity_5 (Finset.univ : Finset (Pl ⊕ rInProof_4)).toList
+  have hFamEqSum : radius ((FamImpl.pi F').Y X') ^ 2 = ∑ x, radius ((F' x).Y (fun o => X' o x)) ^ 2 := by
+    rw [show (FamImpl.pi F').Y X' = sumIdentity_5 (Finset.univ : Finset (Pl ⊕ rInProof_4)).toList
       (fun x => (F' x).Y (fun o => X' o x)) from rfl,
       sumIdentityEqSum hX' _ (fun x => (F' x).mean _ (hUx x)) (fun x => (F' x).fix _ (hUx x)) _
         (Finset.nodup_toList _), Finset.sum_map_toList]
@@ -126,7 +126,7 @@ theorem injectiveBound_4 (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ) 
               (fun o i => X o (inlInProof_15 e π i))) ^ 2 +
           ∑ i, radius ((J (e (Sum.inr i))).Y (fun o => X o (e (Sum.inr i)))) ^ 2 :=
     Fintype.sum_sum_type _
-  have hCeq : radius ((FamImpl.productSubmodules F').Y X') = √(∑ π, radius ((FamilyOperations.aevalEqAlgebraMap hν (s, 1) σ' R fun v =>
+  have hCeq : radius ((FamImpl.pi F').Y X') = √(∑ π, radius ((FamilyOperations.aevalEqAlgebraMap hν (s, 1) σ' R fun v =>
                  famBox emptyInProof (fun i => (J (inlInProof_15 e π i)).toNeZeroSubmoduleZModDigitsData.toFamImpl) (ν v)).Y
                  (fun o i => X o (inlInProof_15 e π i))) ^ 2 +
           ∑ i, radius ((J (e (Sum.inr i))).Y (fun o => X o (e (Sum.inr i)))) ^ 2) := by
@@ -134,14 +134,14 @@ theorem injectiveBound_4 (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ) 
     exact (Real.sqrt_sq dist_nonneg).symm
   have hAB := hB
   have htriImpl : radius ((FamilyOperations.aevalEqAlgebraMap hν (s, 1) σ' R fun v => famBox e matrixMorGt (ν v)).Y X) ≤
-      radius ((FamImpl.productSubmodules F').Y X') + dist ((FamilyOperations.aevalEqAlgebraMap hν (s, 1) σ' R fun v => FamImpl.productSubmodules (z v)).Y X')
-        ((FamImpl.productSubmodules fun x => FamilyOperations.aevalEqAlgebraMap hν (s, 1) σ' R' fun v => z v x).Y X') +
-      dist ((FamImpl.productSubmodules fun x => FamilyOperations.aevalEqAlgebraMap hν (s, 1) σ' R' fun v => z v x).Y X') ((FamImpl.productSubmodules F').Y X') := by
+      radius ((FamImpl.pi F').Y X') + dist ((FamilyOperations.aevalEqAlgebraMap hν (s, 1) σ' R fun v => FamImpl.pi (z v)).Y X')
+        ((FamImpl.pi fun x => FamilyOperations.aevalEqAlgebraMap hν (s, 1) σ' R' fun v => z v x).Y X') +
+      dist ((FamImpl.pi fun x => FamilyOperations.aevalEqAlgebraMap hν (s, 1) σ' R' fun v => z v x).Y X') ((FamImpl.pi F').Y X') := by
     rw [hA]
     show dist _ 0 ≤ dist _ 0 + _ + _
-    linarith [dist_triangle ((FamilyOperations.aevalEqAlgebraMap hν (s, 1) σ' R fun v => FamImpl.productSubmodules (z v)).Y X')
-      ((FamImpl.productSubmodules fun x => FamilyOperations.aevalEqAlgebraMap hν (s, 1) σ' R' fun v => z v x).Y X') 0,
-      dist_triangle ((FamImpl.productSubmodules fun x => FamilyOperations.aevalEqAlgebraMap hν (s, 1) σ' R' fun v => z v x).Y X') ((FamImpl.productSubmodules F').Y X') 0]
+    linarith [dist_triangle ((FamilyOperations.aevalEqAlgebraMap hν (s, 1) σ' R fun v => FamImpl.pi (z v)).Y X')
+      ((FamImpl.pi fun x => FamilyOperations.aevalEqAlgebraMap hν (s, 1) σ' R' fun v => z v x).Y X') 0,
+      dist_triangle ((FamImpl.pi fun x => FamilyOperations.aevalEqAlgebraMap hν (s, 1) σ' R' fun v => z v x).Y X') ((FamImpl.pi F').Y X') 0]
   have hT0Impl : 0 < sc.T := by linarith
   have hfin : 12 * sc.T * (sc.T ^ c)⁻¹ ≤ (sc.T ^ c₁)⁻¹ := powBoundInProof_673 sc.T hT hc
   have hPowBound_83 : (Fintype.card (Pl ⊕ rInProof_4) : ℝ) ≤ Fintype.card σ := by exact_mod_cast hCardIdentity_8
@@ -160,7 +160,7 @@ theorem injectiveBound_4 (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ) 
     rw [e3Impl]
     linarith
   calc radius ((FamilyOperations.aevalEqAlgebraMap hν (s, 1) σ' R fun v => famBox e matrixMorGt (ν v)).Y X)
-      ≤ radius ((FamImpl.productSubmodules F').Y X') + ((2 * o + 22 / σ') * Fintype.card (Pl ⊕ rInProof_4)) +
+      ≤ radius ((FamImpl.pi F').Y X') + ((2 * o + 22 / σ') * Fintype.card (Pl ⊕ rInProof_4)) +
           Fintype.card (Pl ⊕ rInProof_4) * (4 * o + 22 / σ') := by linarith [htriImpl, hAB, hBC]
     _ ≤ _ := by rw [hCeq]; linarith [hErrBound]
 

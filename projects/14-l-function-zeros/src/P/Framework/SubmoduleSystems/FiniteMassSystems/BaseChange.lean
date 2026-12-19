@@ -51,7 +51,7 @@ theorem FiniteMassSubmoduleSystem.existsBaseChange {K K' : Type} [Field K] [Fiel
   · intro ι κ _ _ t A
     simp [BasisTensorProductTheory.algebraMapIdentity_119, φ.app_map]
   · intro ι κ _ _ t C
-    simp [BasisTensorProductTheory.comapSubmoduleIdentity_39, φ.app_comap]
+    simp [BasisTensorProductTheory.comapIdentity_39, φ.app_comap]
   · intro F n _ _ b ι κ _ _ t A
     show (_ : ℝ) * (N.rel _ ⊥).toReal = _
     rw [BoundedLatticeHom.comp_apply, ← φ.app_map, ← SubmoduleSystem.Hom.appEqBot φ (ι := κ), hrel]
@@ -69,8 +69,8 @@ variable {K K' : Type} [Field K] [Field K'] [Algebra K K'] {M M' : FiniteMassSub
 
 theorem appIdentity_9 (A : M.Sub ι) (C : M.Sub κ) :
     B.app _ (A.directSum C) = (B.app ι A).directSum (B.app κ C) := by
-  rw [SubmoduleSystem.Sub.directSumSubmodulesEqComap, InfHomClass.map_inf, B.hAppIdentity, B.hAppIdentity, mulVecLinInProof_2, mulVecLinInProof_2,
-    ← SubmoduleSystem.Sub.directSumSubmodulesEqComap]
+  rw [SubmoduleSystem.Sub.directSumEqComap, InfHomClass.map_inf, B.hAppIdentity, B.hAppIdentity, mulVecLinInProof_2, mulVecLinInProof_2,
+    ← SubmoduleSystem.Sub.directSumEqComap]
 
 theorem appEqSub {J : Type} [Fintype J] (A : J → M.Sub ι) :
     B.app _ (SubmoduleSystem.Sub.pi A) = SubmoduleSystem.Sub.pi fun j => B.app ι (A j) := by
@@ -132,13 +132,13 @@ theorem appIdentity_46 (B' : BaseChange M' N') (ψ : M.toSubmoduleSystem.Hom M'.
   have hsup {ι : Type} [Fintype ι] {C C' D D'} : P ι C C' → P ι D D' → P ι (C ⊔ D) (C' ⊔ D') := by
     rintro ⟨κ₁, _, A₁, t₁, rfl, rfl⟩ ⟨κ₂, _, A₂, t₂, rfl, rfl⟩
     exact ⟨κ₁ ⊕ κ₂, inferInstance, A₁.directSum A₂, Matrix.fromCols t₁ t₂,
-      by rw [B.appIdentity_9, SubmoduleSystem.Sub.directSumSubmodulesIdentity],
-      by rw [ψ.appIdentity_9, B'.appIdentity_9, SubmoduleSystem.Sub.directSumSubmodulesIdentity]⟩
+      by rw [B.appIdentity_9, SubmoduleSystem.Sub.directSumIdentity],
+      by rw [ψ.appIdentity_9, B'.appIdentity_9, SubmoduleSystem.Sub.directSumIdentity]⟩
   have hmapImpl {ι κ' : Type} [Fintype ι] [Fintype κ'] (s : Matrix κ' ι K') {C C'} :
       P ι C C' → P κ' (C.map s) (C'.map s) := by
     rintro ⟨κ, _, A, t, rfl, rfl⟩
     exact ⟨κ, inferInstance, A, s * t, SubmoduleSystem.Sub.hIdentity _ _ _, SubmoduleSystem.Sub.hIdentity _ _ _⟩
-  have hdenseImpl (ι : Type) [Fintype ι] (C : N.Sub ι) : C ∈ RealValuedLattice.isAlgClosedIsLocalRing {D | ∃ D', P ι D D'} := by
+  have hdenseImpl (ι : Type) [Fintype ι] (C : N.Sub ι) : C ∈ RealValuedLattice.rankClosure {D | ∃ D', P ι D D'} := by
     intro ε hε
     obtain ⟨κ, _, A, t, hd⟩ := B.dense ι C ε hε
     exact ⟨(B.app κ A).map t, ⟨_, κ, inferInstance, A, t, rfl, rfl⟩, hd⟩
@@ -146,11 +146,11 @@ theorem appIdentity_46 (B' : BaseChange M' N') (ψ : M.toSubmoduleSystem.Hom M'.
     (fun ι _ => by simpa using honeImpl ι ⊤) hsup hmapImpl hdenseImpl
   have hSubEqApp (ι : Type) [Fintype ι] (A : M.Sub ι) : χ.app ι (B.app ι A) = B'.app ι (ψ.app ι A) :=
     hDerivationEqAlgebraMap_2 ι _ _ (honeImpl ι A)
-  refine ⟨χ, ⟨hχ, hSubEqApp⟩, fun χ' ⟨hχ', submoduleSystem_30⟩ => SubmoduleSystem.Hom.ext fun ι _ C => RealValuedLattice.aEqB_5 ?_⟩
+  refine ⟨χ, ⟨hχ, hSubEqApp⟩, fun χ' ⟨hχ', argumentInProof_392⟩ => SubmoduleSystem.Hom.ext fun ι _ C => RealValuedLattice.aEqB_5 ?_⟩
   refine le_antisymm (le_of_forall_pos_le_add fun ε hε => ?_) (RealValuedLattice.valueNonneg_8 _ _)
   obtain ⟨κ, _, A, t, hd⟩ := B.dense ι C (ε / 2) (half_pos hε)
   have h₁ := RealValuedLattice.relBound_4 (χ'.app ι C) (χ'.app ι ((B.app κ A).map t)) (χ.app ι C)
-  rw [hχ'.inrLeCard, χ'.app_map, submoduleSystem_30, ← hSubEqApp, ← χ.app_map, hχ.inrLeCard, RealValuedLattice.supCommInfCommEq _ C] at h₁
+  rw [hχ'.inrLeCard, χ'.app_map, argumentInProof_392, ← hSubEqApp, ← χ.app_map, hχ.inrLeCard, RealValuedLattice.supCommInfCommEq _ C] at h₁
   linarith
 
 theorem subEqApp {G : Type} [Group G] (a : ClosedAppSubAppData G M) :

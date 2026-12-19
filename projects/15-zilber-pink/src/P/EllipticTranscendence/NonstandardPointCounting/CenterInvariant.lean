@@ -250,8 +250,8 @@ theorem centerInvariant {Y : Type} [TopologicalSpace Y] (x : Y) (Z : Set Y) (d :
     exact Filter.not_eventually.1 he
 
 theorem containsSpecialLinearGt {α : Type} (T : ℕ → ℝ) (hT : Tendsto T filterInProof_5 atTop) (S : ArgCarrier α) (d : ℕ)
-    (Q : ℕ → α → Fin d → Prop) (hS : ContainsSpecialLinearImpl T S) (hQ : subringInProof_3 S (fun m x => ∃ i, Q m x i)) :
-    ∃ i : Fin d, ∃ S' : ArgCarrier α, ArgCondition_2 S' S ∧ ContainsSpecialLinearImpl T S' ∧ subringInProof_3 S' (fun m x => Q m x i) := by
+    (Q : ℕ → α → Fin d → Prop) (hS : PolynomiallyLarge T S) (hQ : subringInProof_3 S (fun m x => ∃ i, Q m x i)) :
+    ∃ i : Fin d, ∃ S' : ArgCarrier α, ArgCondition_2 S' S ∧ PolynomiallyLarge T S' ∧ subringInProof_3 S' (fun m x => Q m x i) := by
   classical
   obtain ⟨η, hη, hMulEqBy_31⟩ := hS
   let matrixSubmoduleZMod_3 : Fin d → ArgCarrier α := fun i m => (S m).filter (fun x => Q m x i)

@@ -9,7 +9,7 @@ open Matrix Complex SiegelModularVarieties Filter Topology
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g r : ℕ}
 
-theorem tendstoAtTop (l1 : coefficientNormImpl) (expLeNorm : SiegelModularVarieties.SubmoduleFinrankCondition) (addBound_3 : LieSubmoduleCondition) (addLePow_2 : GrpOverDetCondition) (powerSeriesCardLe : IsSymmMatrixCondition) (argumentInProof_5 : LieSubmoduleSubmoduleCondition_5) (dimInProof_3 : LieSubmoduleSubmoduleCondition) : powerSeries := by
+theorem tendstoAtTop (l1 : ComplexStructureFacts) (expLeNorm : SiegelModularVarieties.SubmoduleFinrankCondition) (addBound_3 : LieSubmoduleCondition) (addLePow_2 : GrpOverDetCondition) (powerSeriesCardLe : IsSymmMatrixCondition) (argumentInProof_5 : LieSubmoduleSubmoduleCondition_5) (dimInProof_3 : LieSubmoduleSubmoduleCondition) : powerSeries := by
   intro g 𝔫
   by_cases h : ∃ τ, SiegelModularVarieties.SubSubmoduleCondition 𝔫 τ
   swap
@@ -107,7 +107,7 @@ theorem existsPolyLie_2 (m1 : SubringSubalgebraCondition) (prodEqMul : CharZeroS
   rw [e]
   exact this
 
-theorem tIdentity_7 (l2Impl : TendstoFilterCondition) (modelInProof : DetMatrixCondition) (modelInProof_3 : SubDerivationCondition) {α : matrixSymplecticGroup (g + r) ℚ} (h : mapMatrixIdentity_2 α) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) :
+theorem tIdentity_7 (l2Impl : TendstoFilterCondition) (modelInProof : DetMatrixCondition) (modelInProof_3 : SubDerivationCondition) {α : matrixSymplecticGroup (g + r) ℚ} (h : mapMatrixIdentity_2 α) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) :
     castToBlocks α (castToBlocks α⁻¹ T) = T := by
   rw [← ((modelInProof g r T hT).2.2.2 _ (modelInProof_3 g r α h).1).2.2 α h, mul_nonsing_inv _ (isUnitDet_6 h), ((l2Impl _).2.2.1 T).1]
 theorem normalizerMembership (m1 : SubringSubalgebraCondition) {𝔥 : Lie g} {B : Submodule ℚ (subringInProof_9 g r ℚ)} {L : Sub r} (t : ConstVarSaturationData 𝔥 B L) (ε : Bool) :
@@ -126,9 +126,9 @@ theorem existsPolyLie (l2Impl : TendstoFilterCondition) (m1 : SubringSubalgebraC
   obtain ⟨f, pf, hf⟩ := existsPolyLie_2 m1 prodEqMul g r
   refine ⟨_, pf.comp ⟨e, fun _ => le_rfl⟩, fun 𝔩 T N hT hS hN => ?_⟩
   obtain ⟨q, v, s, 𝔨, q0, q1Impl, hs, hvImpl, hs', cjImpl, hw, hA, s0, s1, s2⟩ := he 𝔩 T N hT hN hS
-  have natDegreeEqEval := mulMembership_2 prodEqMul (one_mem _) ((q : ℚ)⁻¹ • aevalIdentity_14 ℚ v) ((hs.map (Int.cast : ℤ → ℚ)).smul (q : ℚ)⁻¹)
-  have hu := isUnitDet_6 natDegreeEqEval
-  obtain ⟨pq', dvdRflAlg, -, h6Impl⟩ := modelInProof_3 g r _ natDegreeEqEval
+  have argumentInProof_493 := mulMembership_2 prodEqMul (one_mem _) ((q : ℚ)⁻¹ • aevalIdentity_14 ℚ v) ((hs.map (Int.cast : ℤ → ℚ)).smul (q : ℚ)⁻¹)
+  have hu := isUnitDet_6 argumentInProof_493
+  obtain ⟨pq', dvdRflAlg, -, h6Impl⟩ := modelInProof_3 g r _ argumentInProof_493
   have n1 := (((modelInProof_3 g r _ pq').2.2.2 _ _ (derivationInProof_5 hu cjImpl)).2.2 T hT.1).1 hN
   obtain ⟨-, -, a3, -⟩ := lieInProof_5 g r _ n1.1
   obtain ⟨t1, t2, t3Impl, univPiFinset⟩ := a3 𝔨 n1.2.1 hw
@@ -141,7 +141,7 @@ theorem existsPolyLie (l2Impl : TendstoFilterCondition) (m1 : SubringSubalgebraC
   rw [e0, e1, e2, ← w1Impl] at w2Impl
   have b1Impl := (h6Impl _ _ c2).2.2 _ n1.1
   have b2Impl := ((h6Impl _ _ cjImpl).2.2 _ n1.1).2.2.1
-  rw [tIdentity_7 l2Impl modelInProof modelInProof_3 natDegreeEqEval hT.1] at b1Impl b2Impl
+  rw [tIdentity_7 l2Impl modelInProof modelInProof_3 argumentInProof_493 hT.1] at b1Impl b2Impl
   refine ⟨fun h => key true 𝔩 (t3Impl (hA h) ▸ cjImpl :), lieInProof_138, key false lieInProof_138 c2, (iffDerivationMatrix hu c2 cjImpl).1 t2, b1Impl.1 n2Impl,
     by rw [← b1Impl.2.2.1, w2Impl, b2Impl], fun 𝔲 h => (iffDerivationMatrix hu (dvdRflAlg 𝔲) c2).1 fun A hA => ?_⟩
   obtain ⟨S, -, rfl⟩ := ((m1 g r).2.2.1 𝔲 A).1 hA
@@ -174,8 +174,8 @@ theorem lieToSubmodule_2 (G X : ℕ) : {𝔨 : Lie G | SubmoduleSpanCondition �
   exact LieSubalgebra.toSubmodule_injective (le_antisymm (le_trans h (Submodule.span_le.2 fun A hA => (e.le hA).1))
     (le_trans h' (Submodule.span_le.2 fun A hA => (e.ge hA).1)))
 
-theorem isOpenMemTarget (l2Impl : TendstoFilterCondition) (m1 : SubringSubalgebraCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (γ : submoduleAddSubmonoid g) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) :
-    ∃ δ : submoduleAddSubmonoid (g + r), baseVarInProof δ ∧ ∀ᶠ T' in 𝓝[detEqUniv g r] T, ∀ c, MatrixIsSymmHermiteHermiteData c (arithmeticActionImpl γ.1 (rankLeMinpoly T')) → MorGtSubmoduleCondition c (arithmeticActionImpl δ.1 T') := by
+theorem isOpenMemTarget (l2Impl : TendstoFilterCondition) (m1 : SubringSubalgebraCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (γ : submoduleAddSubmonoid g) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) :
+    ∃ δ : submoduleAddSubmonoid (g + r), baseVarInProof δ ∧ ∀ᶠ T' in 𝓝[upperLeftSiegelDomain g r] T, ∀ c, MatrixIsSymmHermiteHermiteData c (arithmeticActionImpl γ.1 (rankLeMinpoly T')) → MorGtSubmoduleCondition c (arithmeticActionImpl δ.1 T') := by
   obtain ⟨a1, a2, -, comapIffValuation, cs, -⟩ := maxLeMaxRightMap g r
   obtain ⟨b, hb⟩ : ∃ b : subringInProof_9 g r ℤ, ∀ i j, |(toR (derivationInProof γ.1) * morGt T + matrixInProof_4 (aevalIdentity_14 ℚ b)) i j| ≤ 1 / 2 :=
     ⟨of fun i j => -_root_.round ((toR (derivationInProof γ.1) * morGt T) i j), fun i j => by
@@ -192,7 +192,7 @@ theorem isOpenMemTarget (l2Impl : TendstoFilterCondition) (m1 : SubringSubalgebr
       ((congrFun (congrFun (congrArg (placeValuationIdentity ℚ) e') i) j).trans (fromBlocksIdentity_4 ..))
     exact sub_left_injective h2 ▸ h1
   have ev : ∀ {m n : Type} [Finite m] [Finite n] (F : subringInProof_9 g r ℝ × Pt r → Matrix m n ℝ), Continuous F →
-      (∀ i j, |F (morGt T, ssImpl T) i j| ≤ 1 / 2) → ∀ᶠ T' in 𝓝[detEqUniv g r] T, ∀ i j, |F (morGt T', ssImpl T') i j| ≤ 1 :=
+      (∀ i j, |F (morGt T, ssImpl T) i j| ≤ 1 / 2) → ∀ᶠ T' in 𝓝[upperLeftSiegelDomain g r] T, ∀ i j, |F (morGt T', ssImpl T') i j| ≤ 1 :=
     fun F hF h => eventually_all.2 fun i => eventually_all.2 fun j =>
       (((hF.matrix_elem i j).abs.tendsto _).comp ((comapIffValuation T hT).prodMk (cs T hT))).eventually_le_const
         ((h i j).trans_lt (by norm_num))
@@ -229,11 +229,11 @@ theorem memSupportIffCoeffSum (l2Impl : TendstoFilterCondition) (valuationSubrin
   obtain ⟨c, G, c0, hG⟩ := (valuationSubringMembership g).2.2.2.1 K mulBoundInProof_4 oneBound
   obtain ⟨f, -, hf⟩ := existsPolyLie l2Impl m1 prodEqMul modelInProof modelInProof_3 lieInProof_5 ms g r c0
   choose δ hδ hLe_2 using fun γ => isOpenMemTarget l2Impl m1 prodEqMul maxLeMaxRightMap γ hT'
-  have tr : ∀ γ : submoduleAddSubmonoid (g + r), baseVarInProof γ → ∀ 𝔩, ∃ 𝔪, numberFieldHeight (derivationInProof γ.1) 𝔩 𝔪 ∧ (TotalDegreeCondition 𝔩 N → TotalDegreeCondition 𝔪 N) ∧ ∀ T ∈ detEqUniv g r,
+  have tr : ∀ γ : submoduleAddSubmonoid (g + r), baseVarInProof γ → ∀ 𝔩, ∃ 𝔪, numberFieldHeight (derivationInProof γ.1) 𝔩 𝔪 ∧ (TotalDegreeCondition 𝔩 N → TotalDegreeCondition 𝔪 N) ∧ ∀ T ∈ upperLeftSiegelDomain g r,
       (IntegralIdentityLogCondition 𝔩 T → IntegralIdentityLogCondition 𝔪 (arithmeticActionImpl γ.1 T)) ∧ arithmeticActionImpl γ.1 '' submoduleSubmodule 𝔩 T = submoduleSubmodule 𝔪 (arithmeticActionImpl γ.1 T) := fun γ h 𝔩 => by
-    have natDegreeEqEval := ((prodEqMul g r).2.2.1 γ h).1
-    obtain ⟨𝔪, c⟩ := existsExistsDerivationIsUnitNonsing (isUnitDet_6 natDegreeEqEval) 𝔩
-    obtain ⟨b1Impl, -, b2Impl⟩ := (modelInProof_3 g r _ natDegreeEqEval).2.2.2 _ _ c
+    have argumentInProof_493 := ((prodEqMul g r).2.2.1 γ h).1
+    obtain ⟨𝔪, c⟩ := existsExistsDerivationIsUnitNonsing (isUnitDet_6 argumentInProof_493) 𝔩
+    obtain ⟨b1Impl, -, b2Impl⟩ := (modelInProof_3 g r _ argumentInProof_493).2.2.2 _ _ c
     rw [← funext ((l2Impl _).1 γ.1)] at b2Impl
     exact ⟨𝔪, c, b1Impl γ rfl N, fun T hT => ⟨(b2Impl T hT).2.1, (b2Impl T hT).2.2.1⟩⟩
   have fin : (⋃ γ ∈ (G : Set (submoduleAddSubmonoid g)), ⋃ 𝔫 ∈ {𝔨 : Lie (g + r) | SubmoduleSpanCondition 𝔨.toSubmodule (f N)},

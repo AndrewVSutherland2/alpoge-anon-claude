@@ -1,5 +1,5 @@
 import P.ArithmeticHyperbolicity.HolomorphicPeakFunctions.Positivity
-import P.ArithmeticHyperbolicity.HolomorphicPeakFunctions.MeasurableSpaceMeasureCondition
+import P.ArithmeticHyperbolicity.HolomorphicPeakFunctions.Laplacian
 
 noncomputable section
 
@@ -97,7 +97,7 @@ structure MulActionShiftLeafData (G : Type) [Group G] [MulAction G Z] [MulAction
   shift : ∀ z b b' m, π z ∈ C.Ω → (∀ t, c t b' = c t b + m) → u z b' = u z b + m
   leaf : ∀ O τ, DerivationMatrixPosValuationData (C.pull π) O τ → ContDiffOn ℝ 2 (fun t => w (π (τ t))) O ∧
     ContDiffOn ℝ 1 (fun t => a (π (τ t))) O ∧ (∀ b, ContDiffOn ℝ 1 (fun t => u (τ t) b) O) ∧ ∀ t ∈ O,
-      μ (π (τ t)) = relativeInequalityAtDet (fun t => w (π (τ t))) t ∧ 2 * Real.pi * |fderivInProof_7 (fun t => a (π (τ t))) t| ≤ μ (π (τ t)) ∧
+      μ (π (τ t)) = laplacian (fun t => w (π (τ t))) t ∧ 2 * Real.pi * |fderivInProof_7 (fun t => a (π (τ t))) t| ≤ μ (π (τ t)) ∧
       ∀ b, ‖a (π (τ t)) + fderiv ℝ (fun t => u (τ t) b) t‖ ^ 2 ≤ μ (π (τ t))
 
 end existsSmall_3
@@ -194,7 +194,7 @@ def TopologicalSpaceMulActionCondition_8 : Prop := ∀ (X Z G T : Type) [Topolog
     ContinuousOn a C.Ω ∧ ContinuousOn μ C.Ω ∧ (∀ x ∈ C.Ω, 0 ≤ μ x) ∧
     ContDiffOn ℝ 2 (fun t => ∑ᶠ x ∈ C.detLogIff (mvPolynomialEqAeval t), w x) (aevalIdentity_13 C)ᶜ ∧
     ContDiffOn ℝ 1 (fun t => ∑ᶠ x ∈ C.detLogIff (mvPolynomialEqAeval t), a x) (aevalIdentity_13 C)ᶜ ∧ ∀ t ∉ aevalIdentity_13 C,
-      relativeInequalityAtDet (fun t => ∑ᶠ x ∈ C.detLogIff (mvPolynomialEqAeval t), w x) t = ∑ᶠ x ∈ C.detLogIff (mvPolynomialEqAeval t), μ x ∧
+      laplacian (fun t => ∑ᶠ x ∈ C.detLogIff (mvPolynomialEqAeval t), w x) t = ∑ᶠ x ∈ C.detLogIff (mvPolynomialEqAeval t), μ x ∧
       2 * Real.pi * |fderivInProof_7 (fun t => ∑ᶠ x ∈ C.detLogIff (mvPolynomialEqAeval t), a x) t| ≤ ∑ᶠ x ∈ C.detLogIff (mvPolynomialEqAeval t), μ x
 
 def TopologicalSpaceMulActionCondition_10 : Prop := ∀ (X Z G T : Type) [TopologicalSpace X] [TopologicalSpace Z] [Group G] [MulAction G Z]
@@ -218,7 +218,7 @@ def TopologicalSpaceMulActionCondition_5 : Prop := ∀ (X Z G T : Type) [Topolog
   C.MvPolynomialEvalCondition → MatrixSquareAlternatingBlockData G π C.Ω → MulActionShiftLeafData G C π c w μ a u → C.MvPolynomialEvalCondition_7 β e σ r₀ →
   (∀ i, ContinuousOnIccCondition_2 G π c (σ i) (m i)) → (∀ c, b = some c → c ∈ aevalIdentity_13 C) → ∀ᶠ r in 𝓝[>] (0 : ℝ),
     |jumpInProof_2 (fun t => ⇑(∑ᶠ x ∈ C.detLogIff (mvPolynomialEqAeval t), a x)) b r - ∑ i with β i = b, m i| ≤
-      C.asIdealEqP * jumpInProof_2 (fun t v => √(relativeInequalityAtDet (fun t => ∑ᶠ x ∈ C.detLogIff (mvPolynomialEqAeval t), w x) t) * ‖v‖) b r
+      C.asIdealEqP * jumpInProof_2 (fun t v => √(laplacian (fun t => ∑ᶠ x ∈ C.detLogIff (mvPolynomialEqAeval t), w x) t) * ‖v‖) b r
 
 def TopologicalSpaceMulActionCondition_14 : Prop := ∀ (X Z G T : Type) [TopologicalSpace X] [TopologicalSpace Z] [Group G] [MulAction G Z]
   [MulAction G T] [Nonempty T] (C : SpaceMvPolynomialIsCoveringMapOnData X 1) (π : Z → X) (c : T → T → ℝ) (s : Z → ℂ) (L : X → ℝ) (δ : ℝ)

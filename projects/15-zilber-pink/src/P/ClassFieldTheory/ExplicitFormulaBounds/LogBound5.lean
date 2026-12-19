@@ -3,7 +3,7 @@ import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.ExplicitFormulaBounds.IsGreatestIsSquare
 import P.ClassFieldTheory.ExplicitFormulaBounds.CardValuationSubringCondition
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace Core
 namespace ComputableCondition_5
 
@@ -92,4 +92,4 @@ theorem logBound_604 (x : ℝ) (hx : 2 ≤ x) :
 
 end ComputableCondition_5
 end Core
-end DeductionImpl
+end ClassFieldTheory

@@ -57,9 +57,9 @@ def DerivationFamCondition_4 : Prop := ∀ (E : FieldCharZeroCharZeroQuotData) (
 
 def DimConditionCondition_3 : Prop := ∀ G, IsAlgClosedValuationSubringCondition G → DimSizeCondition G
 def ValuationConditionCondition_53 : Prop := CharZeroDerivationCondition_2 → ∀ G, DimSizeCondition G → DerivationFamCondition_3 G
-def ValuationConditionCondition_41 : Prop := ∀ G, ValuationCondition G → SizeCalculus.ModelCondition G → DerivationCardCondition G^[4]
-def ValuationConditionCondition_42 : Prop := AbsoluteValueUpdateCondition → ∀ G, ValuationCondition G → SizeCalculus.ModelCondition G → CharZeroAlgebraicIndependent G → DerivationCardCondition G^[4] → DerivationFamCondition_2 G^[12] G
-def ValuationConditionCondition_45 : Prop := ∀ G, ValuationCondition G → SizeCalculus.ModelCondition G → CharZeroAlgebraicIndependent G → FamValuationSubringCondition G → DerivationFamCondition_3 G →
+def ValuationConditionCondition_41 : Prop := ∀ G, IsGrowthFunction G → SizeCalculus.ModelCondition G → DerivationCardCondition G^[4]
+def ValuationConditionCondition_42 : Prop := AbsoluteValueUpdateCondition → ∀ G, IsGrowthFunction G → SizeCalculus.ModelCondition G → CharZeroAlgebraicIndependent G → DerivationCardCondition G^[4] → DerivationFamCondition_2 G^[12] G
+def ValuationConditionCondition_45 : Prop := ∀ G, IsGrowthFunction G → SizeCalculus.ModelCondition G → CharZeroAlgebraicIndependent G → FamValuationSubringCondition G → DerivationFamCondition_3 G →
   DerivationCardCondition G^[4] → DerivationFamCondition_4 G^[12] G
 
 def LiftConditionCondition_26 : Prop := DimConditionCondition_3 → ValuationConditionCondition_53 → ValuationConditionCondition_41 → ValuationConditionCondition_42 → ValuationConditionCondition_45 → LiftCondition_90

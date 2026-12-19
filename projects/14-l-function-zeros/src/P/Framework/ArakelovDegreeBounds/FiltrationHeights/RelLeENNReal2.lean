@@ -74,7 +74,7 @@ theorem addLeS {S'' : T.toSubmoduleSystem.Sub ι} (hS : T.IsPure S) (hS' : T.IsP
   rw [inrBoundEqS hS, inrBoundEqS hS', inrBoundEqS (hS.degreeOfLeN hS')] at e
   linarith [hSLe hS'' (inrBoundBound_2 ((T.C ι).sup_mem hS.1 hS'.1) hS'' h)]
 
-theorem comapSubmoduleBound_3 (t : Matrix κ ι ℤ) {B : T.toSubmoduleSystem.Sub κ} (hS : T.IsPure S)
+theorem comapBound_3 (t : Matrix κ ι ℤ) {B : T.toSubmoduleSystem.Sub κ} (hS : T.IsPure S)
     (hK : T.IsPure (S ⊓ Sub.comap t ⊥))
     (hB : T.IsPure B) (h : S.map t ≤ B) : T.localRank S ≤ T.localRank (S ⊓ Sub.comap t ⊥) + T.localRank B := by
   have e := inrBoundIdentity_2 t hS.1 hS.2.1

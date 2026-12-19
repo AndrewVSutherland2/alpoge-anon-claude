@@ -8,7 +8,7 @@ namespace ProjectiveVarieties.Hodge.uniformPointsIffValuationSubring
 
 theorem t2SpaceEqSource {M Y ι : Type} [TopologicalSpace M] [T2Space M] [CompactSpace M] (π : Y → M) (V : ι → Set M)
     (σ : ι → M → Y) (hV : ∀ i, IsOpen (V i)) (hσ : ∀ i x, π (σ i x) = x)
-    (evalEqFderiv : ∀ y, ∃ i, π y ∈ V i ∧ σ i (π y) = y)
+    (argumentInProof_463 : ∀ y, ∃ i, π y ∈ V i ∧ σ i (π y) = y)
     (heq : ∀ i i' x, x ∈ V i → x ∈ V i' → σ i x = σ i' x → ∀ᶠ x' in 𝓝 x, σ i x' = σ i' x')
     (hNeInProof : ∀ i i' x, x ∈ V i → x ∈ V i' → σ i x ≠ σ i' x → ∀ᶠ x' in 𝓝 x, σ i x' ≠ σ i' x')
     (hfin : ∀ x, ∃ s : Set ι, s.Finite ∧ (∀ i ∈ s, x ∈ V i) ∧ ∀ y, ∃ i ∈ s, σ i (π y) = y) :
@@ -39,8 +39,8 @@ theorem t2SpaceEqSource {M Y ι : Type} [TopologicalSpace M] [T2Space M] [Compac
     · rw [hσ]; exact h3
   refine ⟨t, ⟨fun y y' hy => ?_⟩, ?_, fun i => ?_⟩
   · by_cases h : π y = π y'
-    · obtain ⟨i, hi, condInr⟩ := evalEqFderiv y
-      obtain ⟨i', hi', ei'⟩ := evalEqFderiv y'
+    · obtain ⟨i, hi, condInr⟩ := argumentInProof_463 y
+      obtain ⟨i', hi', ei'⟩ := argumentInProof_463 y'
       have hn : σ i (π y) ≠ σ i' (π y) := by rw [condInr, h, ei']; exact hy
       obtain ⟨W, hW, isOpenInProof_31, hWx⟩ := eventually_nhds_iff.1 (hNeInProof i i' (π y) hi (h ▸ hi') hn)
       refine ⟨_, _, (hs i).inter (isOpenInProof_31.preimage hπ), hs i', ⟨⟨hi, condInr⟩, hWx⟩, ⟨hi', ei'⟩, ?_⟩
@@ -113,11 +113,11 @@ theorem aevalIdentity_13 {M : Type} [TopologicalSpace M] [T2Space M] [CompactSpa
   have hσ : ∀ i i' x, σ i x = σ i' x ↔ i.1.2 x = i'.1.2 x := fun i i' x =>
     ⟨fun h => congrArg (fun y : Y => y.1.2) h, fun h => Subtype.ext (Prod.ext rfl h)⟩
   have hnz : ∀ (i : ι) x, i.1.2 x ≠ 0 := fun i x h => hΓ x (by rw [← i.2.2.1 x, h, zero_pow ha.ne'])
-  have evalEqFderiv : ∀ y : Y, ∃ i : ι, (y.1.1 ∈ i.1.1 ∧ σ i y.1.1 = y) ∧ Q y.1.1 i.1.2 := fun y => by
+  have argumentInProof_463 : ∀ y : Y, ∃ i : ι, (y.1.1 ∈ i.1.1 ∧ σ i y.1.1 = y) ∧ Q y.1.1 i.1.2 := fun y => by
     obtain ⟨V, s, h1, h2, h3, h4, h5, h6Impl⟩ := loc y.1.1 y.1.2 y.2
     exact ⟨⟨(V, s), h1, h4, h5⟩, ⟨h2, Subtype.ext (Prod.ext rfl h3)⟩, h6Impl⟩
   obtain ⟨t, h2, hc, he⟩ := t2SpaceEqSource (fun y : Y => y.1.1) (fun i : ι => i.1.1) σ (fun i => i.2.1) (fun _ _ => rfl)
-    (fun y => (evalEqFderiv y).imp fun _ h => h.1)
+    (fun y => (argumentInProof_463 y).imp fun _ h => h.1)
     (fun i i' x hx hx' h => by
       have h1 := valuationEqOne_52 ha (i.2.2.2 x hx) (i'.2.2.2 x hx') (mul_ne_zero (hj x).self_of_nhds (hnz i' x))
         (by rw [(hσ _ _ _).1 h]) (Eventually.of_forall fun x' => by rw [mul_pow, mul_pow, i.2.2.1, i'.2.2.1])
@@ -130,7 +130,7 @@ theorem aevalIdentity_13 {M : Type} [TopologicalSpace M] [T2Space M] [CompactSpa
       exact h3 (by simp [(hσ _ _ _).1 h4]))
     (fun x => by
       obtain ⟨ζ, hζ⟩ := IsAlgClosed.exists_pow_nat_eq (Γ x) ha
-      obtain ⟨i, ⟨hi, -⟩, -⟩ := evalEqFderiv ⟨(x, ζ), hζ⟩
+      obtain ⟨i, ⟨hi, -⟩, -⟩ := argumentInProof_463 ⟨(x, ζ), hζ⟩
       let F : {ω : ℂ | ω ^ a = 1} → ι := fun ω => ⟨(i.1.1, fun x' => ω.1 * i.1.2 x'), i.2.1,
         fun x' => by
           have hω : ω.1 ^ a = 1 := ω.2
@@ -152,7 +152,7 @@ theorem aevalIdentity_13 {M : Type} [TopologicalSpace M] [T2Space M] [CompactSpa
     fun y => ?_⟩
   · rintro y ⟨h1, h3⟩
     exact Subtype.ext (Prod.ext h1 h3)
-  · obtain ⟨i, hi, hQ⟩ := evalEqFderiv y
+  · obtain ⟨i, hi, hQ⟩ := argumentInProof_463 y
     obtain ⟨e, e1, e2, e3Impl⟩ := he i
     refine ⟨e, e1, by rw [e3Impl]; exact hi, fun x => by rw [e2], ?_⟩
     rw [e2]; exact hQ

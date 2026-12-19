@@ -79,7 +79,7 @@ theorem zModLePow_2 {q : σ → ℕ} [∀ α, NeZero (q α)] {X : (α : σ) → 
 theorem Cone.coneLeLog_2 (p n : ℕ) [Fact p.Prime] {A B : ℕ → ℝ → ℝ≥0} (hA : ∀ m μ, A m μ ≤ 1)
     (hB : ∀ m μ, B m μ ≤ 1) : Cone.finrankZMod p n A B ≤ n * Real.log p := by
   unfold Cone.finrankZMod
-  have differentiableOnEqExp : (logMeasure p).real Set.univ = Real.log p := by
+  have argumentInProof_397 : (logMeasure p).real Set.univ = Real.log p := by
     have h := ArithmeticProofFramework.ResidueGeometry.DisjointLeftFactTheory.measureEqVolume (p := p)
     have h1 : (logMeasure p) Set.univ = ((logMeasure p).map Real.log) Set.univ := by
       rw [Measure.map_apply Real.measurable_log MeasurableSet.univ, Set.preimage_univ]
@@ -110,7 +110,7 @@ theorem Cone.coneLeLog_2 (p n : ℕ) [Fact p.Prime] {A B : ℕ → ℝ → ℝ�
     by_cases hint : Integrable (fun μ => ((ZeroFreeHalfPlane.aevalEqRange p (A i) μ : ℝ) - ZeroFreeHalfPlane.aevalEqRange p (B i) μ) ^ 2) (logMeasure p)
     · calc ∫ μ, ((ZeroFreeHalfPlane.aevalEqRange p (A i) μ : ℝ) - ZeroFreeHalfPlane.aevalEqRange p (B i) μ) ^ 2 ∂logMeasure p ≤ ∫ _μ, (1 : ℝ) ∂logMeasure p :=
             integral_mono hint (integrable_const 1) hle
-        _ = Real.log p := by rw [integral_const, smul_eq_mul, mul_one, differentiableOnEqExp]
+        _ = Real.log p := by rw [integral_const, smul_eq_mul, mul_one, argumentInProof_397]
     · rw [integral_undef hint]
       exact Real.log_nonneg (by exact_mod_cast (Fact.out : p.Prime).one_lt.le)
   calc ∑ i ∈ Finset.range n, hasSumGtSum p (ZeroFreeHalfPlane.aevalEqRange p (A i)) (ZeroFreeHalfPlane.aevalEqRange p (B i)) ≤ ∑ _i ∈ Finset.range n, Real.log p :=
@@ -124,7 +124,7 @@ theorem PairMemDomUpperData.distEqCone_2 (w : PairMemDomUpperData) {P : Nat.Prim
   have mkRep : ∀ C : σ → ℕ → ℝ → ℝ≥0, w.lNeCard P n C E =
       (w.core P).evalEqZero_2 (Cone.lNeCard (w.sys P hP) n C fun o α => E α o) := fun C => by
     unfold PairMemDomUpperData.lNeCard Cone.lNeCard
-    simp only [PairMemDomUpperData.coneImpl, dif_pos hP]
+    simp only [PairMemDomUpperData.localDigitFiltration, dif_pos hP]
     exact (ArithmeticProofFramework.ResidueGeometry.DisjointLeftFactTheory.spanIdentity_16 _ _ _ _).symm
   rw [mkRep A, mkRep B, (w.core P).isometryInProof.dist_eq]
   exact Cone.distEqCone (w.sys P hP) hA hB hE

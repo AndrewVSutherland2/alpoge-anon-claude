@@ -1,4 +1,4 @@
-import P.LocalDegreesAtPrimes.LipschitzStepBounds.PostCarrier
+import P.LocalDegreesAtPrimes.LipschitzStepBounds.LocalPlaceFacts
 import P.Framework.BinaryFormFiltrations.SaturatedFamilies.IntegralFinsetSumMeasureBotUnique
 import P.Framework.ArakelovDegreeBounds.FiltrationHeights.StepBound
 
@@ -27,7 +27,7 @@ theorem submoduleHN_3 : idealMvPowerSeries_3 := by
   have toSubmoduleInProof_3 : StepLogCondition ((N : ℝ≥0) • w) 1 ((N * R : ℕ) : ℝ) := supportMonomialIff.2 (by simpa using hw.smul N)
   have mΘ : StepLogCondition Θ 1 ((N * R : ℕ) : ℝ) :=
     (supportMonomialIff.2 hΘ).lowNegLeNeg (by exact_mod_cast Nat.le_mul_of_pos_left R hN)
-  have hcol := d.scalarColumnImageBound_3 one_pos (submoduleInProof_37.smul _) hMvPolynomialIdentity_24 toSubmoduleInProof_3 mΘ q _ hvol
+  have hcol := d.localBoxSumDefectBound_3 one_pos (submoduleInProof_37.smul _) hMvPolynomialIdentity_24 toSubmoduleInProof_3 mΘ q _ hvol
   have h1 := ((A.pl q).matrixEqDist ((N : ℝ≥0) • w) (m • w)).1
   rw [L2Filtration.eqOrNeFieldSimpEq, L2Filtration.eqOrNeFieldSimpEq, matrixIdentity_9, matrixEqPow] at h1
   have h2 := (abs_le.1 ((A.pl q).distBound_13 ((N : ℝ≥0) • w ⊞₂ Θ) ((A.pl q).isUnitIffEval (m • w)))).2
@@ -43,7 +43,7 @@ theorem submoduleHN_3 : idealMvPowerSeries_3 := by
   unfold contDiffAtEqFderiv
   rw [h3, L2Filtration.eqOrNeFieldSimpEq, L2Filtration.eqOrNeFieldSimpEq, matrixIdentity_9]
   have hm : (0 : ℝ) ≤ m := m.2
-  have hb : (A.pl q).b Θ ((A.pl q).isUnitIffEval (m • w)) ≤ A.scalarColumnImage q ((N : ℝ≥0) • w) Θ
+  have hb : (A.pl q).b Θ ((A.pl q).isUnitIffEval (m • w)) ≤ A.localBoxSumDefect q ((N : ℝ≥0) • w) Θ
       + m * radius w.shiftByNegFirstMoment * radius ((N : ℝ≥0) • w ⊞₂ Θ).shiftByNegFirstMoment - N * m * radius w.shiftByNegFirstMoment ^ 2 := by
     nlinarith
   have hm2Impl := mul_le_mul_of_nonneg_left hMatrixIdentity_28 (mul_nonneg hm hm)

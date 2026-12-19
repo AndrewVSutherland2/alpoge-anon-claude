@@ -1,5 +1,5 @@
 module
-public import P.ResidueBoxFamilies.CoefficientNets.ArtinLSeries
+public import P.ResidueBoxFamilies.CoefficientNets.CoeffIndexAndShifts
 
 @[expose] public section
 
@@ -30,17 +30,17 @@ private theorem matrixMulVecSmulEq (v : SpecAlgebraicClosureCarrier) (c : ℤ) (
   | some s => exact Matrix.mulVec_smul (matrixInProof_53 m s) c Z
 
 theorem addIdentity_275 (v : SpecAlgebraicClosureCarrier) (i : ℕ) (x y : Φ × Fin (m + 1) → ℤ) :
-    artinLSeriesFilter_3 v i (x + y) = artinLSeriesFilter_3 v i x + artinLSeriesFilter_3 v i y := by
+    truncatedShift v i (x + y) = truncatedShift v i x + truncatedShift v i y := by
   funext p
   exact congrFun (addIdentity_811 v (fun l => x (p.1, l)) (fun l => y (p.1, l))) p.2
 
 theorem subIdentity_96 (v : SpecAlgebraicClosureCarrier) (i : ℕ) (x y : Φ × Fin (m + 1) → ℤ) :
-    artinLSeriesFilter_3 v i (x - y) = artinLSeriesFilter_3 v i x - artinLSeriesFilter_3 v i y := by
+    truncatedShift v i (x - y) = truncatedShift v i x - truncatedShift v i y := by
   funext p
   exact congrFun (subIdentity_280 v (fun l => x (p.1, l)) (fun l => y (p.1, l))) p.2
 
-theorem artinLSeriesEq_14 (v : SpecAlgebraicClosureCarrier) (i : ℕ) (c : ℤ) (x : Φ × Fin (m + 1) → ℤ) :
-    artinLSeriesFilter_3 v i (c • x) = c • artinLSeriesFilter_3 v i x := by
+theorem truncatedShift_smul (v : SpecAlgebraicClosureCarrier) (i : ℕ) (c : ℤ) (x : Φ × Fin (m + 1) → ℤ) :
+    truncatedShift v i (c • x) = c • truncatedShift v i x := by
   funext p
   exact congrFun (matrixMulVecSmulEq v c (fun l => x (p.1, l))) p.2
 
@@ -66,12 +66,12 @@ private theorem ltSuccOfLeGt (s : ℤ) (injRingHom : k ≤ m) (D : matrixInProof
   simp only [hg, hjk, ↓reduceDIte]
 
 theorem leTransLtSuccOfLe (s : ℤ) {i : ℕ} (hi : i ≤ k) (injRingHom : k ≤ m) {D D' : matrixInProof_2 κ k → ℤ}
-    (h : artinLSeriesFilter_3 (some s) i D = artinLSeriesFilter_3 (some s) i D') :
-    artinLSeriesFilter_3 (some s) i (matrixInProof_206 (m := m) k D) = artinLSeriesFilter_3 (some s) i (matrixInProof_206 (m := m) k D') := by
+    (h : truncatedShift (some s) i D = truncatedShift (some s) i D') :
+    truncatedShift (some s) i (matrixInProof_206 (m := m) k D) = truncatedShift (some s) i (matrixInProof_206 (m := m) k D') := by
   funext p
   have hl : ((p.2 : Fin (m + 1)) : ℕ) ≤ k := le_trans p.2.2 hi
   have e := congrFun h (p.1, ⟨⟨p.2, Nat.lt_succ_of_le hl⟩, p.2.2⟩)
-  simp only [artinLSeriesFilter_3] at e ⊢
+  simp only [truncatedShift] at e ⊢
   rw [ltSuccOfLeGt s injRingHom D p.1 p.2 hl, ltSuccOfLeGt s injRingHom D' p.1 p.2 hl]
   exact e
 
@@ -86,26 +86,26 @@ private theorem ltSuccOfLeValRevGt (D : matrixInProof_2 κ k → ℤ) (φ : Fin 
   · rfl
 
 theorem zeroApplyReduceDIte {i : ℕ} (hi : i + k < m) (D : matrixInProof_2 κ k → ℤ) :
-    artinLSeriesFilter_3 none i (matrixInProof_206 (m := m) k D) = 0 := by
+    truncatedShift none i (matrixInProof_206 (m := m) k D) = 0 := by
   funext p
   have hl := p.2.2
-  simp only [artinLSeriesFilter_3, Pi.zero_apply]
+  simp only [truncatedShift, Pi.zero_apply]
   have hk : ¬ m - ((p.2 : Fin (m + 1)) : ℕ) ≤ k := by omega
   rw [ltSuccOfLeValRevGt]
   simp only [hk, ↓reduceDIte]
 
 theorem reduceDIteSim {i : ℕ} (hi : m ≤ i + k) (injRingHom : k ≤ m) {D D' : matrixInProof_2 κ k → ℤ}
-    (h : artinLSeriesFilter_3 none (i + k - m) D = artinLSeriesFilter_3 none (i + k - m) D') :
-    artinLSeriesFilter_3 none i (matrixInProof_206 (m := m) k D) = artinLSeriesFilter_3 none i (matrixInProof_206 (m := m) k D') := by
+    (h : truncatedShift none (i + k - m) D = truncatedShift none (i + k - m) D') :
+    truncatedShift none i (matrixInProof_206 (m := m) k D) = truncatedShift none i (matrixInProof_206 (m := m) k D') := by
   funext p
   have hl := p.2.2
   have hlm := p.2.1.2
-  simp only [artinLSeriesFilter_3]
+  simp only [truncatedShift]
   rw [ltSuccOfLeValRevGt, ltSuccOfLeValRevGt]
   by_cases hk : m - ((p.2 : Fin (m + 1)) : ℕ) ≤ k
   · simp only [hk, ↓reduceDIte]
     have e := congrFun h (p.1, ⟨⟨(p.2 : ℕ) - (m - k), by omega⟩, by simp only; omega⟩)
-    simp only [artinLSeriesFilter_3, revAevalIdentity, Function.comp, Fin.rev] at e
+    simp only [truncatedShift, revAevalIdentity, Function.comp, Fin.rev] at e
     have hidx : k - ((p.2 : ℕ) - (m - k)) = m - (p.2 : ℕ) := by omega
     convert e using 3 <;> simp [hidx]
   · simp only [hk, ↓reduceDIte]

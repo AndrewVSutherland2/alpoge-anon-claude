@@ -18,7 +18,7 @@ open MeasureTheory
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.OneLeDivIffPiFinTwoEquivTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.OneLeDivIffPiFinTwoEquivTheory
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 theorem unfoldMeasureRealMonoLe_3 {A B : MixedSampleSpace → Prop} (h : ∀ o, A o → B o) : eventProbability A ≤ eventProbability B := by
@@ -52,9 +52,9 @@ theorem zModIdentity_146 (p n : ℕ) [NeZero p] (a y : ZMod (p ^ (n + 1))) (v : 
   rw [ZMod.cast_add hd, ZMod.cast_mul hd, ZMod.cast_intCast hd]
   ring
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.OneLeDivIffPiFinTwoEquivTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.OneLeDivIffPiFinTwoEquivTheory
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory RadialMetricAction ZeroFreeHalfPlane.Field
 
 namespace PairMemDomUpperData.IdealPrimesAlgebraMapAbsNormEqData
@@ -232,7 +232,7 @@ theorem coreIdeal (β : L ≃ₐ[ℚ] L) {N' : ℕ} [NeZero Y] [NeZero N'] {S : 
     push_cast at hIsProbabilityMeasureEqUnfold ⊢
     nlinarith [hIsProbabilityMeasureEqUnfold]
   have hτ' : 4 * PowLeNamesEtaSideData.rangeInProof_2 P n N' + 2 * eventProbability (fun o => submoduleSize (w.cardInProof_6 Y N') o ∉ TwoFamGenSymData) ≤ 1 := hAddEqLeTrans.trans hτ
-  obtain ⟨M⟩ := GeneralPositionImpl.submoduleSizeLog (w.core P).W' toNNRealInProof_27 φ hφ hcard ℓ hMap_8 dec hdec hℓ hDecIdentity (T.idealInProof P n (false, u)) isSymmInProof_32 submoduleZMod_124 hτ'
+  obtain ⟨M⟩ := ProjectiveLinePointBounds.submoduleSizeLog (w.core P).W' toNNRealInProof_27 φ hφ hcard ℓ hMap_8 dec hdec hℓ hDecIdentity (T.idealInProof P n (false, u)) isSymmInProof_32 submoduleZMod_124 hτ'
   have hf1 : (fun o => ℓ (submoduleSize (w.cardInProof_6 Y N') o)) = T.subringInProof β N' (false, u) := by
     funext o
     rw [contDiffAtInProof_19, frInProof_2]
@@ -262,4 +262,4 @@ theorem coreIdeal (β : L ≃ₐ[ℚ] L) {N' : ℕ} [NeZero Y] [NeZero N'] {S : 
 
 end PairMemDomUpperData.IdealPrimesAlgebraMapAbsNormEqData
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

@@ -32,9 +32,9 @@ public theorem hspanSubmodule_2 : LinearIndependentColCondition := by
   let w : L → Fin r → K := fun l i => v i l
   have hspanImpl : Submodule.span K (Set.range w) = ⊤ := by
     by_contra hNeInProof
-    obtain ⟨f, rEqZero, hkerImpl⟩ :=
+    obtain ⟨f, argumentInProof_438, hkerImpl⟩ :=
       (Submodule.span K (Set.range w)).exists_le_ker_of_lt_top (lt_top_iff_ne_top.mpr hNeInProof)
-    apply rEqZero
+    apply argumentInProof_438
     have hc : ∀ i, f (fun j => if i = j then 1 else 0) = 0 := by
       have hsum : ∑ i, f (fun j => if i = j then 1 else 0) • v i = 0 := by
         funext l

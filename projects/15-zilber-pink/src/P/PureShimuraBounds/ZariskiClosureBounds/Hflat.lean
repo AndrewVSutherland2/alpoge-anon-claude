@@ -98,14 +98,14 @@ theorem finrankBound {x : μ → MvPolynomial σ V} : map (IsLocalRing.residue V
   funext_iff.trans (forall_congr' fun i => MvPolynomial.ext_iff.trans (forall_congr' fun m => by
     simp [coeff_map, IsLocalRing.residue_eq_zero_iff, V.valuation_lt_one_iff, -IsLocalRing.mem_maximalIdeal]))
 variable (V M) in
-def SubMatrixRelEqCases (Q : (ν → MvPolynomial σ K) → Prop) : Prop :=
+def HasMaxIdealPreimage (Q : (ν → MvPolynomial σ K) → Prop) : Prop :=
   ∀ v, Q v → subringMvPolynomial_2 (V.valuation · < 1) (M *ᵥ v) → ∃ w, M *ᵥ w = M *ᵥ v ∧ subringMvPolynomial_2 (V.valuation · < 1) w
 theorem lift {R D : ℕ} (hM : ∀ i j, (M i j).totalDegree ≤ R ∧ ∀ m, (M i j).coeff m ∈ V)
     (he : ∀ N : Matrix μ ν (MvPolynomial σ (IsLocalRing.ResidueField V)), (∀ i j, (N i j).totalDegree ≤ R) → ∀ x, N *ᵥ x = 0 →
       x ∈ Submodule.span (MvPolynomial σ (IsLocalRing.ResidueField V)) {y | N *ᵥ y = 0 ∧ ∀ j, (y j).totalDegree ≤ D})
-    (smImpl : SubMatrixRelEqCases V M fun v => ∀ j, (v j).totalDegree ≤ D) : SubMatrixRelEqCases V M (subringMvPolynomial_2 (· ∈ V)) := fun v v1 v2 => by
+    (smImpl : HasMaxIdealPreimage V M fun v => ∀ j, (v j).totalDegree ≤ D) : HasMaxIdealPreimage V M (subringMvPolynomial_2 (· ∈ V)) := fun v v1 v2 => by
   have up := fun (P : MvPolynomial σ K) (h : ∀ m, P.coeff m ∈ V) => natDegreeEqQ V.subtype P fun m => ⟨⟨_, h m⟩, rfl⟩
-  have totalDegreeIffEval := fun P : MvPolynomial σ _ => natDegreeEqQ (IsLocalRing.residue V) P fun _ => IsLocalRing.residue_surjective _
+  have argumentInProof_518 := fun P : MvPolynomial σ _ => natDegreeEqQ (IsLocalRing.residue V) P fun _ => IsLocalRing.residue_surjective _
   choose N n1 n2Impl using fun i j => up _ (hM i j).2
   obtain rfl : (of N).map (map V.subtype) = M := Matrix.ext n1
   replace he := he ((of N).map (map (IsLocalRing.residue V))) fun i j => (matrixIdentity_110 _ _).trans ((n2Impl i j).trans (hM i j).1)
@@ -121,7 +121,7 @@ theorem lift {R D : ℕ} (hM : ∀ i j, (M i j).totalDegree ≤ R ∧ ∀ m, (M 
     generalize map (IsLocalRing.residue V) ∘ u = g at this
     induction this using Submodule.span_induction with
     | mem g h =>
-      choose t t1 t2 using fun j => totalDegreeIffEval (g j)
+      choose t t1 t2 using fun j => argumentInProof_518 (g j)
       obtain rfl : map (IsLocalRing.residue V) ∘ t = g := funext t1
       obtain ⟨w, w1Impl, w2Impl⟩ := smImpl (map V.subtype ∘ t) (fun j => (matrixIdentity_110 _ _).trans ((t2 j).trans (h.2 j))) 
         (by rw [mv]; exact finrankBound.1 ((mv _ t).symm.trans h.1))
@@ -136,7 +136,7 @@ theorem lift {R D : ℕ} (hM : ∀ i j, (M i j).totalDegree ≤ R ∧ ∀ m, (M 
       exact ⟨k + l, by rw [mulVec_add, p, q, add_zero], funext fun _ => map_add _ _ _⟩
     | smul c _ _ p =>
       obtain ⟨k, p, rfl⟩ := p
-      obtain ⟨c, rfl, -⟩ := totalDegreeIffEval c
+      obtain ⟨c, rfl, -⟩ := argumentInProof_518 c
       exact ⟨c • k, by rw [mulVec_smul, p, smul_zero], funext fun _ => map_mul _ _ _⟩
   exact ⟨map V.subtype ∘ (u - k), by rw [mv, mv, mulVec_sub, k1Impl, sub_zero], finrankBound.1 (by rw [constantCoeffEqAdd, k2Impl, sub_self])⟩
 theorem homogeneousComponentEqBind {P : MvPolynomial σ K} {R : ℕ} (h : P.IsHomogeneous R) (d : ℕ) (Q : MvPolynomial σ K) :
@@ -147,7 +147,7 @@ theorem homogeneousComponentEqBind {P : MvPolynomial σ K} {R : ℕ} (h : P.IsHo
     rw [homogeneousComponent_of_mem (h.mul this), homogeneousComponent_of_mem this]
     simp
   | add p q a b => rw [mul_add, map_add, map_add, a, b, mul_add]
-theorem hflatImpl {R d : ℕ} (hM : ∀ i j, (M i j).IsHomogeneous R) (l : SubMatrixRelEqCases V M (subringMvPolynomial_2 (· ∈ V))) {x : ν → MvPolynomial σ K}
+theorem hflatImpl {R d : ℕ} (hM : ∀ i j, (M i j).IsHomogeneous R) (l : HasMaxIdealPreimage V M (subringMvPolynomial_2 (· ∈ V))) {x : ν → MvPolynomial σ K}
     (hx : ∀ j, (x j).IsHomogeneous d) (i : subringMvPolynomial_2 (· ∈ V) (M *ᵥ x)) : ∃ y, M *ᵥ y = M *ᵥ x ∧ subringMvPolynomial_2 (· ∈ V) y := by
   obtain ⟨s, hs⟩ : ∃ s : Finset (σ →₀ ℕ), ∀ m, m ∈ s ↔ m.degree = d :=
     ⟨_, fun _ => ((Finsupp.finite_of_degree_le d).subset (t := {m | m.degree = d}) fun _ => le_of_eq).mem_toFinset⟩
@@ -190,7 +190,7 @@ theorem co {P : K → Prop} (z : P 0) {d : ℕ} {Q : MvPolynomial (Option σ) K}
   ext (_ | i)
   exacts [by rw [e] at b; omega, DFunLike.congr_fun e i]
 theorem primrecSuccEqZero_3 {R : ℕ} {P : K → Prop} (z : P 0) (hM : ∀ i j, (M i j).totalDegree ≤ R ∧ ∀ m, P ((M i j).coeff m))
-    (l : ∀ N : Matrix μ ν (MvPolynomial (Option σ) K), (∀ i j, (N i j).totalDegree ≤ R ∧ ∀ m, P ((N i j).coeff m)) → SubMatrixRelEqCases V N (subringMvPolynomial_2 (· ∈ V)))
+    (l : ∀ N : Matrix μ ν (MvPolynomial (Option σ) K), (∀ i j, (N i j).totalDegree ≤ R ∧ ∀ m, P ((N i j).coeff m)) → HasMaxIdealPreimage V N (subringMvPolynomial_2 (· ∈ V)))
     (x : ν → MvPolynomial σ K) (i : subringMvPolynomial_2 (· ∈ V) (M *ᵥ x)) : ∃ y, M *ᵥ y = M *ᵥ x ∧ subringMvPolynomial_2 (· ∈ V) y := by
   choose N n1 n2Impl using fun i j => hom (hM i j).1
   choose u u1 primrecGtUnpair using fun j => hom (Finset.le_sup (f := fun j => (x j).totalDegree) (Finset.mem_univ j))

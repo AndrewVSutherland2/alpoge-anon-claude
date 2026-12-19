@@ -21,9 +21,9 @@ def UniformUniformBoundsCondition_2 : Prop := IntermediateFieldGeneralType → U
 def UniformBoundsSubringCondition : Prop := FrameElimCondition_2 fun k K σ _ _ _ _ _ _ D => UniformBounds.NumberFieldHeightOneSpectrum k K → ∀ m > 0, UniformBounds.subringInProof k K m → ∀ w ≥ (Fintype.card σ + 2) * (m + 1) ^ 2, UniformBounds.AdjoinDerivationCondition k (UniformBounds.ratFuncSubmodule D w : Set K)
 def CutOutInWeightDominatesCondition : Prop := affineHeightIdeal fun σ C => IsAlgClosedCharZeroCondition_5 fun k _ => ∀ N ≤ σ, ∀ X : Set (Fin N → k), CutOutInWeight σ X → ValuationSubringFintyCondition σ X → DominatesImpl C X
 def UniformUniformBoundsCondition : Prop := CutOutInWeightDominatesCondition → UniformImpl → ComputableUniformlyCondition_3 → UniformlyEncardCondition_3 ∧ UniformlyEncardCondition_2
-def UniformBoundsGeneralPosition_3 : Prop := UniformBounds.GeneralPosition.BoundedDegreeImpl → CoeffCondition
+def UniformBoundsGeneralPosition_3 : Prop := UniformBounds.GeneralPosition.PluricanonicalBirational → CoeffCondition
 def UniformCmpCondition : Prop := UniformImpl → ComputableIccCondition
-theorem cardLePow_13 (u : UniformImpl) (cmp : IntermediateFieldGeneralType) (elimConditionIff_2 : UniformUniformBoundsCondition_2) (bne : CutOutInWeightDominatesCondition) (uniformPoints_10 : UniformUniformBoundsCondition) (uniformPoints_73 : UniformBoundsGeneralPosition_3) (b : UniformBounds.GeneralPosition.BoundedDegreeImpl) (valuationLtOne_6 : UniformCmpCondition) : CoeffConditionUniformPointsCondition :=
+theorem cardLePow_13 (u : UniformImpl) (cmp : IntermediateFieldGeneralType) (elimConditionIff_2 : UniformUniformBoundsCondition_2) (bne : CutOutInWeightDominatesCondition) (uniformPoints_10 : UniformUniformBoundsCondition) (uniformPoints_73 : UniformBoundsGeneralPosition_3) (b : UniformBounds.GeneralPosition.PluricanonicalBirational) (valuationLtOne_6 : UniformCmpCondition) : CoeffConditionUniformPointsCondition :=
   have l := uniformPoints_10 bne u (elimConditionIff_2 cmp u)
   ⟨l.1, l.2, uniformPoints_73 b, valuationLtOne_6 u⟩
 end UniformPoints

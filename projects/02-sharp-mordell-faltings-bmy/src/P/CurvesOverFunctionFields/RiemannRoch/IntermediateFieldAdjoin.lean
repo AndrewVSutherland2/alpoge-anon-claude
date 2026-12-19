@@ -50,9 +50,9 @@ private theorem fNeValuationIdentity_2 (hI : PlaceCondition_2) {E : EqnLocallyOp
     rw [finsuppIdentity_133 E hNeInProof]
     exact hf P
   subst hPQ
-  have rEqZero : f ≠ 0 := fun h0 => hP (Or.inl h0)
-  refine ⟨rEqZero, ?_⟩
-  have h1 := (P.valuationIdentityIff rEqZero).mp (hf P)
+  have argumentInProof_438 : f ≠ 0 := fun h0 => hP (Or.inl h0)
+  refine ⟨argumentInProof_438, ?_⟩
+  have h1 := (P.valuationIdentityIff argumentInProof_438).mp (hf P)
   have h2 : ¬ (-((E - Finsupp.single P 1 : EqnLocallyOpensToBaseData k F) P) ≤ P.valuationIdentity f) := fun h => hP (Or.inr h)
   rw [finsuppEqSub_2] at h2
   omega
@@ -68,17 +68,17 @@ private theorem isIntegralDistinct_3 (hN : PlaceGenusCondition_6) (hI : PlaceCon
   obtain ⟨q, hq, hqnImpl⟩ := fNotMemFinsupp hN hI (E - Finsupp.single Q₁ 1) Q₂ (hd Q₁)
   obtain ⟨q', hq', hqn'⟩ := fNotMemFinsupp hN hI (E - Finsupp.single Q₂ 1) Q₁ (hd Q₂)
   obtain ⟨hq0Impl, hq2Impl⟩ := fNeValuationIdentity_2 hI hq hqnImpl
-  obtain ⟨hConstantCoeffEqZero_2, hResDistinct⟩ := fNeValuationIdentity_2 hI hq' hqn'
+  obtain ⟨argumentInProof_408, hResDistinct⟩ := fNeValuationIdentity_2 hI hq' hqn'
   rw [finsuppIdentity_133 E (Ne.symm hNeInProof)] at hq2Impl
   rw [finsuppIdentity_133 E hNeInProof] at hResDistinct
   have hq1Impl := (Q₁.valuationIdentityIff hq0Impl).mp (((hI k F _ q).mp hq) Q₁)
-  have hExpEqBy_2 := (Q₂.valuationIdentityIff hConstantCoeffEqZero_2).mp (((hI k F _ q').mp hq') Q₂)
+  have hExpEqBy_2 := (Q₂.valuationIdentityIff argumentInProof_408).mp (((hI k F _ q').mp hq') Q₂)
   rw [finsuppEqSub_2] at hq1Impl hExpEqBy_2
   refine ⟨q, withZeroExpLeExpLe hI (finsuppLeE E Q₁) hq, q', withZeroExpLeExpLe hI (finsuppLeE E Q₂) hq',
-    hq0Impl, hConstantCoeffEqZero_2, ?_, ?_⟩
-  · rw [Q₁.valuationIdentityIdentity_2 hM hq0Impl hConstantCoeffEqZero_2]
+    hq0Impl, argumentInProof_408, ?_, ?_⟩
+  · rw [Q₁.valuationIdentityIdentity_2 hM hq0Impl argumentInProof_408]
     omega
-  · rw [Q₂.valuationIdentityIdentity_2 hM hq0Impl hConstantCoeffEqZero_2]
+  · rw [Q₂.valuationIdentityIdentity_2 hM hq0Impl argumentInProof_408]
     omega
 
 private theorem infinitePlaceInProof_37 (hdInProof : AlgebraMapFiniteDimensionalCondition) (hZImpl : PlaceValuationIdentityCondition_6) (hM : PlaceValuationIdentityCondition_2) (hA : PlaceCondition)
@@ -141,19 +141,19 @@ theorem intermediateFieldAdjoin_27 : PlaceConditionCondition_12 := by
   have hsep : ∀ Q₁ Q₂ : PlaceImpl k F, Q₁ ≠ Q₂ →
       ∃ f ∈ L, f ≠ 0 ∧ 1 ≤ Q₁.valuationIdentity f ∧ Q₂.valuationIdentity f ≤ -1 := by
     intro Q₁ Q₂ hNeInProof
-    obtain ⟨q, hq, q', hq', hq0Impl, hConstantCoeffEqZero_2, h1, h2⟩ := isIntegralDistinct_3 hN hI hM _ hdegImpl hNeInProof
-    exact ⟨q / q', IntermediateField.subset_adjoin _ _ ⟨q, hq, q', hq', hConstantCoeffEqZero_2, rfl⟩,
-      div_ne_zero hq0Impl hConstantCoeffEqZero_2, h1, h2⟩
+    obtain ⟨q, hq, q', hq', hq0Impl, argumentInProof_408, h1, h2⟩ := isIntegralDistinct_3 hN hI hM _ hdegImpl hNeInProof
+    exact ⟨q / q', IntermediateField.subset_adjoin _ _ ⟨q, hq, q', hq', argumentInProof_408, rfl⟩,
+      div_ne_zero hq0Impl argumentInProof_408, h1, h2⟩
   obtain ⟨Q₀⟩ := (inferInstance : Nonempty (PlaceImpl k F))
   obtain ⟨Q₁, hQ₁⟩ := Infinite.exists_notMem_finset ({Q₀} : Finset (PlaceImpl k F))
   have hbot : L ≠ ⊥ := by
     intro hb
-    obtain ⟨f, hFLNePolynomial, rEqZero, h1, -⟩ := hsep Q₁ Q₀ (by simpa using hQ₁)
+    obtain ⟨f, hFLNePolynomial, argumentInProof_438, h1, -⟩ := hsep Q₁ Q₀ (by simpa using hQ₁)
     rw [hb, IntermediateField.mem_bot] at hFLNePolynomial
     obtain ⟨c, rfl⟩ := hFLNePolynomial
     have hc : c ≠ 0 := by
       rintro rfl
-      exact rEqZero (map_zero _)
+      exact argumentInProof_438 (map_zero _)
     rw [hC k F Q₁ c hc] at h1
     omega
   by_contra htop
@@ -164,7 +164,7 @@ theorem intermediateFieldAdjoin_27 : PlaceConditionCondition_12 := by
   obtain ⟨Q, hQ⟩ := Infinite.exists_notMem_finset S
   obtain ⟨T, hT, hsum⟩ := hSR k L F (Q.finitePlaceEqFinrank L)
   have hLogLePow_11 : Q ∈ T := (hT Q).1 rfl
-  have isDedekindDomainHeightOneSpectrum_8 : Q.hasDerivAtEqEta L = 1 := hS Q hQ
+  have argumentInProof_385 : Q.hasDerivAtEqEta L = 1 := hS Q hQ
   have hrank : 2 ≤ Module.finrank L F := by
     have h1 : 0 < Module.finrank L F := Module.finrank_pos
     have h2 : Module.finrank L F ≠ 1 := fun h =>
@@ -174,16 +174,16 @@ theorem intermediateFieldAdjoin_27 : PlaceConditionCondition_12 := by
     by_contra h
     push Not at h
     have coefficientNormInProof : T = {Q} := Finset.eq_singleton_iff_unique_mem.mpr ⟨hLogLePow_11, h⟩
-    rw [coefficientNormInProof, Finset.sum_singleton, isDedekindDomainHeightOneSpectrum_8] at hsum
+    rw [coefficientNormInProof, Finset.sum_singleton, argumentInProof_385] at hsum
     omega
-  obtain ⟨f, hFLNePolynomial, rEqZero, h1, h2⟩ := hsep Q Q₂ hNeInProof.symm
-  have hValueEqZero_26 : (⟨f, hFLNePolynomial⟩ : L) ≠ 0 := fun h => rEqZero (congrArg Subtype.val h)
-  have r1 := hAintInProof k L F Q ⟨f, hFLNePolynomial⟩ hValueEqZero_26
-  have r2 := hAintInProof k L F Q₂ ⟨f, hFLNePolynomial⟩ hValueEqZero_26
+  obtain ⟨f, hFLNePolynomial, argumentInProof_438, h1, h2⟩ := hsep Q Q₂ hNeInProof.symm
+  have argumentInProof_425 : (⟨f, hFLNePolynomial⟩ : L) ≠ 0 := fun h => argumentInProof_438 (congrArg Subtype.val h)
+  have r1 := hAintInProof k L F Q ⟨f, hFLNePolynomial⟩ argumentInProof_425
+  have r2 := hAintInProof k L F Q₂ ⟨f, hFLNePolynomial⟩ argumentInProof_425
   rw [(hT Q₂).2 hLogLePow_18] at r2
   have hmapImpl : algebraMap L F ⟨f, hFLNePolynomial⟩ = f := rfl
   rw [hmapImpl] at r1 r2
-  rw [isDedekindDomainHeightOneSpectrum_8] at r1
+  rw [argumentInProof_385] at r1
   push_cast at r1
   have hr0 : (0 : ℤ) ≤ (Q₂.hasDerivAtEqEta L : ℤ) := Int.natCast_nonneg _
   nlinarith

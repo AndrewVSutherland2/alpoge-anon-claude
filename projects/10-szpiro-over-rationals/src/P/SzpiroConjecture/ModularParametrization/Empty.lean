@@ -171,9 +171,9 @@ theorem algebraMapEqPow_11 (W : WeierstrassCurve ℤ) (hΔ : W.Δ ≠ 0) {p : �
       map_eq_zero_iff g hg.1, map_Δ, eq_intCast, ZMod.intCast_zmod_eq_zero_iff_dvd]
   rw [localPolynomial]
   split_ifs with h1 h2 h3
-  · have hValueNeZero_15 : transLeExpLeExpLe.Δ ≠ 0 :=
+  · have argumentInProof_429 : transLeExpLeExpLe.Δ ≠ 0 :=
       ((hasGoodReduction_iff_isElliptic_reduction (R := R)).1 h1).isUnit.ne_zero
-    rw [cardIdentity_184 _ hValueNeZero_15, hN, hcard, htrImpl, corollariesInProof_16, ite_eq_right (mt hdvd.1 hValueNeZero_15),
+    rw [cardIdentity_184 _ argumentInProof_429, hN, hcard, htrImpl, corollariesInProof_16, ite_eq_right (mt hdvd.1 argumentInProof_429),
       one_mul, show ((p : ℕ) : ℤ) + 1 - ((Nat.card {z : ZMod p × ZMod p //
         (W.map (Int.castRingHom (ZMod p))).toAffine.Equation z.1 z.2} + 1 : ℕ) : ℤ) =
         p - Nat.card {z : ZMod p × ZMod p //

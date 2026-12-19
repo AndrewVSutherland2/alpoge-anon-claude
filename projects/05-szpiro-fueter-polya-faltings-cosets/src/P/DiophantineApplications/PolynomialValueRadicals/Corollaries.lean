@@ -65,14 +65,14 @@ private lemma aevalEqNatDegree_4 {p : ℚ[X]} (hp : p.Separable) :
 private lemma fDvdG {f G : ℚ[X]} (hf : f.Separable) (hG : G ≠ 0)
     (h : ∀ z : ℂ, aeval z f = 0 → aeval z G = 0) : f ∣ G := by
   rw [← map_dvd_map' (algebraMap ℚ ℂ)]
-  have rEqZero : f.map (algebraMap ℚ ℂ) ≠ 0 :=
+  have argumentInProof_438 : f.map (algebraMap ℚ ℂ) ≠ 0 :=
     (Polynomial.map_ne_zero_iff (algebraMap ℚ ℂ).injective).2 hf.ne_zero
   have hG0Impl : G.map (algebraMap ℚ ℂ) ≠ 0 :=
     (Polynomial.map_ne_zero_iff (algebraMap ℚ ℂ).injective).2 hG
-  refine (IsAlgClosed.splits _).dvd_of_roots_le_roots rEqZero ?_
+  refine (IsAlgClosed.splits _).dvd_of_roots_le_roots argumentInProof_438 ?_
   rw [Multiset.le_iff_subset (nodup_roots hf.map)]
   intro z hz
-  rw [mem_roots rEqZero, IsRoot, eval_map_algebraMap] at hz
+  rw [mem_roots argumentInProof_438, IsRoot, eval_map_algebraMap] at hz
   rw [mem_roots hG0Impl, IsRoot, eval_map_algebraMap]
   exact h z hz
 
@@ -130,14 +130,14 @@ theorem natDegreeEqDerivative {f : ℚ[X]} {e H : ℕ} (hf : f.Separable) (hirr 
       NatDegreeCoeffCondition_2 p (corollariesInProof_95 e) (corollariesInProof_100 e H) ∧ NatDegreeCoeffCondition_2 g (corollariesInProof_95 e) (corollariesInProof_100 e H) ∧
       NatDegreeCoeffCondition_2 G (corollariesInProof_95 e) (corollariesInProof_100 e H) := by
   classical
-  have rEqZero : f ≠ 0 := hf.ne_zero
+  have argumentInProof_438 : f ≠ 0 := hf.ne_zero
   have hfe : f.natDegree ≤ e := by
     obtain ⟨m, hm, -, hms⟩ := hs
     rw [← natDegree_C_mul (a := (m : ℚ)) (Nat.cast_pos.2 hm).ne']
     exact hms.1
   obtain ⟨p, hp⟩ := prod_multiset_X_sub_C_dvd f
   set f₁ : ℚ[X] := (f.roots.map fun a => X - C a).prod with hf₁
-  obtain ⟨c₀, hc₀, hqs⟩ := cNePolynomial_2 rEqZero hs (Dvd.intro_left f₁ hp.symm)
+  obtain ⟨c₀, hc₀, hqs⟩ := cNePolynomial_2 argumentInProof_438 hs (Dvd.intro_left f₁ hp.symm)
   set q : ℚ[X] := C c₀ * p with hq
   have hfq : f = f₁ * C c₀⁻¹ * q := by
     rw [hq, mul_assoc, ← mul_assoc (C c₀⁻¹), ← C_mul, inv_mul_cancel₀ hc₀, C_1, one_mul]
@@ -146,7 +146,7 @@ theorem natDegreeEqDerivative {f : ℚ[X]} {e H : ℕ} (hf : f.Separable) (hirr 
   have hEvalDistinct_19 : ∀ r : ℚ, eval r q ≠ 0 := by
     intro r hr
     have hrf : r ∈ f.roots := by
-      rw [mem_roots rEqZero, IsRoot, hfq, eval_mul, hr, mul_zero]
+      rw [mem_roots argumentInProof_438, IsRoot, hfq, eval_mul, hr, mul_zero]
     have h1 : X - C r ∣ f₁ * C c₀⁻¹ :=
       dvd_mul_of_dvd_left (Multiset.dvd_prod (Multiset.mem_map_of_mem _ hrf)) _
     have h3 : (X - C r) * (X - C r) ∣ f := hfq ▸ mul_dvd_mul h1 (dvd_iff_isRoot.2 hr)
@@ -174,11 +174,11 @@ theorem natDegreeEqDerivative {f : ℚ[X]} {e H : ℕ} (hf : f.Separable) (hirr 
       rw [← hr, ← eq_ratCast (algebraMap ℚ ℂ), aeval_algebraMap_apply_eq_algebraMap_eval] at hz'
       exact (algebraMap ℚ ℂ).injective (by simpa using hz')
   have hPolynomialIntegral : 1 ≤ q.natDegree := by omega
-  obtain ⟨χ, hValueEqZero_20, hχs, hPrimrec_17, hPrimrec_12⟩ := aevalEqZero_85 hPolynomialIntegral hqs
+  obtain ⟨χ, argumentInProof_422, hχs, hPrimrec_17, hPrimrec_12⟩ := aevalEqZero_85 hPolynomialIntegral hqs
   have hlinImpl : ∀ l : ℚ, ∃ c : ℚ, l ∈ f.roots → c ≠ 0 ∧ NatDegreeCoeffCondition_2 (C c * (X - C l)) e (corollariesInProof_176 e H) := by
     intro l
     by_cases hl : l ∈ f.roots
-    · obtain ⟨c, hc, hcs⟩ := cNePolynomial_2 rEqZero hs (dvd_iff_isRoot.2 (isRoot_of_mem_roots hl))
+    · obtain ⟨c, hc, hcs⟩ := cNePolynomial_2 argumentInProof_438 hs (dvd_iff_isRoot.2 (isRoot_of_mem_roots hl))
       exact ⟨c, fun _ => ⟨hc, hcs⟩⟩
     · exact ⟨1, fun h => absurd h hl⟩
   choose c hc using hlinImpl
@@ -211,9 +211,9 @@ theorem natDegreeEqDerivative {f : ℚ[X]} {e H : ℕ} (hf : f.Separable) (hirr 
     unfold corollariesInProof_191
     exact Nat.le_succ_of_le (le_of_eq (by ring))
   have ha0 : a ≠ 0 := by
-    refine mul_ne_zero (mul_ne_zero X_ne_zero (Multiset.prod_ne_zero fun h => ?_)) hValueEqZero_20
-    obtain ⟨l, hl, hAlgebraMapNeZero⟩ := Multiset.mem_map.1 h
-    have := (hAevalIffAlgebraMap l hl (algebraMap ℚ ℂ (eval l q) + 1)).1 (by rw [hAlgebraMapNeZero, map_zero])
+    refine mul_ne_zero (mul_ne_zero X_ne_zero (Multiset.prod_ne_zero fun h => ?_)) argumentInProof_422
+    obtain ⟨l, hl, argumentInProof_405⟩ := Multiset.mem_map.1 h
+    have := (hAevalIffAlgebraMap l hl (algebraMap ℚ ℂ (eval l q) + 1)).1 (by rw [argumentInProof_405, map_zero])
     norm_num at this
   obtain ⟨c₁, hc₁, hPolynomialConditionLeAddLeft⟩ := cNePolynomial_2 ha0 (hasImpl.polynomialCondition (Nat.le_add_left _ _)) (radical_dvd_self (a := a))
   set g₀ : ℚ[X] := C c₁ * radical a with hg₀

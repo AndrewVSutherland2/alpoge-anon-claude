@@ -78,24 +78,24 @@ theorem divLeOneCastNonneg_5 : CorollariesUpdateConditionCondition_16 := by
   have hL : (M : ℝ) ≤ X ^ (1 / ((a : ℝ) + 1)) :=
     mLePow_2 a (by positivity) hXLePow
   have hAbsPosIdentity : 0 < X ^ (1 / ((a : ℝ) + 1)) := Real.rpow_pos_of_pos hXPos _
-  obtain ⟨ValuationCondition, filterInProof_55⟩ : ∃ ValuationCondition : (Fin n → ℤ) → Prop, ValuationCondition = fun x =>
+  obtain ⟨argumentInProof_520, filterInProof_55⟩ : ∃ argumentInProof_520 : (Fin n → ℤ) → Prop, argumentInProof_520 = fun x =>
       ∀ p ∈ (range (z + 1)).filter Nat.Prime, ¬ (p : ℤ) ^ k ∣ MvPolynomial.eval x F :=
     ⟨_, rfl⟩
   classical
   have hDvdTrans : ∀ (x : Fin n → ℤ) (i : Fin n),
-      ValuationCondition (x + Pi.single i (Q : ℤ)) ↔ ValuationCondition x := by
+      argumentInProof_520 (x + Pi.single i (Q : ℤ)) ↔ argumentInProof_520 x := by
     intro x i
     subst filterInProof_55
     refine forall₂_congr fun p hp => not_congr ?_
     apply dvd_iff_dvd_of_dvd_sub
     refine dvd_trans ?_ (qDvdMvPolynomial F (Q : ℤ) x i)
     exact_mod_cast Finset.dvd_prod_of_mem (fun p => p ^ k) hp
-  have hG₀ : (#{x ∈ Icc (0 : Fin n → ℤ) (fun _ => (Q : ℤ) - 1) | ValuationCondition x} : ℝ) =
+  have hG₀ : (#{x ∈ Icc (0 : Fin n → ℤ) (fun _ => (Q : ℤ) - 1) | argumentInProof_520 x} : ℝ) =
       (Q : ℝ) ^ n * powerFreePartialProduct F k z := by
     subst filterInProof_55
     convert hclosedInProof_4 n F k z
   have hNatDegreeEqLeAntisymm : (0 : ℝ) < (Q : ℝ) ^ n := pow_pos (by exact_mod_cast hQPos) n
-  have shiftInProof_6 := hdescInProof_3 n ValuationCondition Q hQPos hDvdTrans lo hi (X ^ (1 / ((a : ℝ) + 1))) hAbsPosIdentity
+  have shiftInProof_6 := hdescInProof_3 n argumentInProof_520 Q hQPos hDvdTrans lo hi (X ^ (1 / ((a : ℝ) + 1))) hAbsPosIdentity
     fun i => (hENNRealEqBy i).2.2
   rw [hG₀, mul_div_assoc, mul_div_cancel_left₀ _ hNatDegreeEqLeAntisymm.ne'] at shiftInProof_6
   have hb : (0 : ℝ) < (b : ℝ) + 1 := by positivity
@@ -110,14 +110,14 @@ theorem divLeOneCastNonneg_5 : CorollariesUpdateConditionCondition_16 := by
   have hT := hLoHi X hAddEqBy_192.ge lo hi hENNRealEqBy
   have hD := existsMemOfMeasureNeZeroOfAe n F k z (1 / (3 * ((b : ℝ) + 1))) (1 / ((a : ℝ) + 1))
     ((sInfRange C n e H a (3 * b + 2) : ℕ) : ℝ) hk hValuePos_37 hOneBound_22 hLoHi
-  have pointInProof_17 : (mvPowerFreeCount F k lo hi : ℝ) ≤ #{x ∈ Icc lo hi | ValuationCondition x} := by
+  have pointInProof_17 : (mvPowerFreeCount F k lo hi : ℝ) ≤ #{x ∈ Icc lo hi | argumentInProof_520 x} := by
     unfold mvPowerFreeCount
     refine Nat.cast_le.2 (card_le_card fun x hx => ?_)
     simp only [mem_filter] at hx ⊢
     refine ⟨hx.1, ?_⟩
     subst filterInProof_55
     exact fun p hp => hx.2.2 p (mem_filter.1 hp).2
-  have encodeInProof_10 : (#{x ∈ Icc lo hi | ValuationCondition x} : ℝ) ≤
+  have encodeInProof_10 : (#{x ∈ Icc lo hi | argumentInProof_520 x} : ℝ) ≤
       (mvPowerFreeCount F k lo hi : ℝ) + iccFilter F z lo hi := by
     unfold mvPowerFreeCount iccFilter
     rw [← Nat.cast_add, Nat.cast_le]

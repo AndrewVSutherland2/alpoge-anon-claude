@@ -43,10 +43,10 @@ private theorem DepTauCardDepData.measurableConditionOfApply {g : TendstoFinsetS
 
 variable {g : TendstoFinsetSumCondition} {Lp : ℕ}
 
-theorem TowerConstantsImpl.measurableConditionTrunc (t : TowerConstantsImpl g Lp) {r n : ℕ} (hr : r ≤ n) : MeasurableCondition n (t.trunc r).of_applyInProof :=
+theorem AntitoneWindowProfile.measurableConditionTrunc (t : AntitoneWindowProfile g Lp) {r n : ℕ} (hr : r ≤ n) : MeasurableCondition n (t.trunc r).of_applyInProof :=
   (t.trunc r).measurableConditionOfApply fun i => (t.truncLeR r i).trans hr
 
-theorem TowerConstantsImpl.truncEqZero_2 (t : TowerConstantsImpl g Lp) : (t.trunc 0).of_applyInProof = 0 := by
+theorem AntitoneWindowProfile.truncEqZero_2 (t : AntitoneWindowProfile g Lp) : (t.trunc 0).of_applyInProof = 0 := by
   funext m μ
   unfold DepTauCardDepData.of_applyInProof
   refine Finset.sum_eq_zero fun i _ => ?_
@@ -63,7 +63,7 @@ theorem inlInrEqJ {r : ℕ} (hr : r < L.n) {j : ℕ} (hj : j ≤ L.n) : L.inlInr
   unfold dNotMemAdjoin
   split_ifs with h1 h2 h3 <;> simp [inlInr_16] <;> omega
 
-theorem truncIdentity_9 (t : TowerConstantsImpl g Lp) {r : ℕ} (hr : r < L.n) (j : ℕ) :
+theorem truncIdentity_9 (t : AntitoneWindowProfile g Lp) {r : ℕ} (hr : r < L.n) (j : ℕ) :
     L.truncInlInr t r (L.dNotMemAdjoin r hr j) = (t.trunc (L.n - j)).of_applyInProof := by
   unfold truncInlInr
   by_cases hj : j ≤ L.n
@@ -95,7 +95,7 @@ theorem castIdentity_6 {w : PairMemDomUpperData} {ω : TotalDegreeRegularConditi
   subst h
   rfl
 
-theorem spanGt_2 (w : PairMemDomUpperData) {sc : UltrafilterTendstoAtTopRepData} (t : TowerConstantsImpl g Lp) {r : ℕ} (hr : r < L.n) (hn : L.n ≤ sc.n)
+theorem spanGt_2 (w : PairMemDomUpperData) {sc : UltrafilterTendstoAtTopRepData} (t : AntitoneWindowProfile g Lp) {r : ℕ} (hr : r < L.n) (hn : L.n ≤ sc.n)
     {G₀ e₀ ε₀ : ℝ} {ι : Type} (s : Finset ι) (cd : ι → ℕ) (hcd : ∀ i ∈ s, cd i < L.n)
     (hinj : ∀ i ∈ s, ∀ j ∈ s, cd i = cd j → i = j) (hcov : ∀ j < L.n, ∃ i ∈ s, cd i = j)
     (q : ι → ℕ) [∀ i, NeZero (q i)]

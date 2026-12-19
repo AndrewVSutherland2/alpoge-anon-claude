@@ -121,7 +121,7 @@ theorem existsWithTopZMod (withTopInProof_5 : PrimeZModCondition)
     have habs := le_abs_self (vAdd w (d a (G⁻¹.mulVec (H.mulVec a))) : ℝ)
     simp only at hs
     linarith
-  obtain ⟨hc₄, hValueNeZero_19⟩ := jInvVAddNe hΔ hvImpl
+  obtain ⟨hc₄, argumentInProof_432⟩ := jInvVAddNe hΔ hvImpl
   have hLtInProof_10 : ∀ a, a ≠ 0 →
       G⁻¹.mulVec (H.mulVec a) = a ∨ G⁻¹.mulVec (H.mulVec a) = -a := by
     intro a ha
@@ -129,7 +129,7 @@ theorem existsWithTopZMod (withTopInProof_5 : PrimeZModCondition)
     simp only [algebraMapXRep] at heq
     have hBaseChangeEqAlgebraMap : algebraMap F L W.Δ ≠ 0 := (map_ne_zero _).2 hΔ
     have hcc : algebraMap F L W.c₄ * algebraMap F L W.c₆ ≠ 0 :=
-      mul_ne_zero ((map_ne_zero _).2 hc₄) ((map_ne_zero _).2 hValueNeZero_19)
+      mul_ne_zero ((map_ne_zero _).2 hc₄) ((map_ne_zero _).2 argumentInProof_432)
     have hx0 := add_right_cancel (mul_left_cancel₀ hcc ((div_left_inj' hBaseChangeEqAlgebraMap).1 heq))
     have hNeInProof : ∀ c, c ≠ 0 → P.e c ≠ 0 := fun c hc h0 =>
       hc (P.injectiveInProof_7 (h0.trans (map_zero P.e).symm))

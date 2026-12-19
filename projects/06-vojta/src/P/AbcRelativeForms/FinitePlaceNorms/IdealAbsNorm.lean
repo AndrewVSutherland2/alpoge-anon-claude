@@ -37,7 +37,7 @@ private theorem oneBound_52 {K : Type} [Field K] [NumberField K] (v : FinitePlac
 
 theorem idealAbsNorm_7 : ArithmeticVariantsCondition_19 := by
   intro hSB valuationAlgebraMap_6 k F _ _ _ _ _ d x₀ P w π u c e hd hx0 hx1 hIsLocalRingEqBy hπ lmulCharpoly_4 hc hint
-  obtain ⟨m, hm, hMvPolynomialEqZero_2⟩ := hIsLocalRingEqBy
+  obtain ⟨m, hm, argumentInProof_415⟩ := hIsLocalRingEqBy
   have hN1 : (1 : ℝ) < Ideal.absNorm w.maximalIdeal.asIdeal := by
     exact_mod_cast NumberField.HeightOneSpectrum.one_lt_absNorm w.maximalIdeal
   set N : ℝ := ((Ideal.absNorm w.maximalIdeal.asIdeal : ℕ) : ℝ)
@@ -46,19 +46,19 @@ theorem idealAbsNorm_7 : ArithmeticVariantsCondition_19 := by
   have hInfinitePlace_5 : ∀ z : k, 0 ≤ w z := fun z => w.1.nonneg z
   have hslImpl : P (valuationIdentity_5 x₀ u) * P (algebraMap k F π) = P (valuationIdentity_5 x₀ (π • u)) := by
     rw [valuationIdentityEqAlgebraMap_3, map_mul, mul_comm]
-  by_cases hValueNeZero : π = 0
-  · have h0 : P (algebraMap k F π) = 0 := by simp [hValueNeZero]
+  by_cases argumentInProof_428 : π = 0
+  · have h0 : P (algebraMap k F π) = 0 := by simp [argumentInProof_428]
     simp only [h0, mul_zero]
     have hb : 0 ≤ min (P x₀) (P (1 - x₀)) := le_min (hProdEqProdNonneg _) (hProdEqProdNonneg _)
     exact ⟨mul_nonneg (pow_nonneg (by positivity) _) hb, fun _ _ _ _ => ⟨hb, fun _ => zero_lt_one⟩⟩
   have hValuationDistinct_5 : w π = N⁻¹ := by
-    rw [(valuationAlgebraMap_6 k w).1 π hValueNeZero, hπ, zpow_neg_one]
+    rw [(valuationAlgebraMap_6 k w).1 π argumentInProof_428, hπ, zpow_neg_one]
   obtain ⟨γ, hγ⟩ := lmulCharpoly_4 π
   have hbound : ∀ f ∈ rangeCoeffSymbols (MvPolynomial.X : Fin d → MvPolynomial (Fin d) ℚ),
       P.1 (algebraMap k F (valuationIdentity_9 (lmulCharpoly k d x₀) (π • u) f)) ≤ 1 := by
     intro f hf
     change P _ ≤ 1
-    rw [valuationIdentityIdentity_22, hMvPolynomialEqZero_2]
+    rw [valuationIdentityIdentity_22, argumentInProof_415]
     refine pow_le_one₀ (hInfinitePlace_5 _) ?_
     by_cases ha : MvPolynomial.aeval (lmulCharpoly k d x₀) f = 0
     · simp [valuationIdentityEqZero_17 _ _ _ ha]
@@ -86,12 +86,12 @@ theorem idealAbsNorm_7 : ArithmeticVariantsCondition_19 := by
     Arithmetic.RelativeForm.applyIntCastLeOneMapNeg F P.1 q d.factorial hq (isNonarchimedeanInProof_6 P) realInProof_31
       (by rw [hq.dvd_factorial, not_le]; exact hDLtQ)
   have hFactorialIdentity_15 : w (d.factorial : k) = 1 := by
-    have h := hMvPolynomialEqZero_2 (d.factorial : k)
+    have h := argumentInProof_415 (d.factorial : k)
     rw [map_natCast, hFactorialIdentity_13] at h
     exact (pow_eq_one_iff_of_nonneg (hInfinitePlace_5 _) hm.ne').1 h.symm
   refine h2b (N ^ m) (π * c) (one_lt_pow₀ hN1 hm.ne') ?_ ?_ hx
   · change P _ ≤ 1
-    rw [hMvPolynomialEqZero_2, map_mul, hValuationDistinct_5]
+    rw [argumentInProof_415, map_mul, hValuationDistinct_5]
     refine pow_le_one₀ (mul_nonneg (inv_nonneg.2 inlInr.le) (hInfinitePlace_5 _)) ?_
     calc N⁻¹ * w c ≤ N⁻¹ * N := mul_le_mul_of_nonneg_left hc (inv_nonneg.2 inlInr.le)
       _ = 1 := inv_mul_cancel₀ inlInr.ne'
@@ -106,10 +106,10 @@ theorem idealAbsNorm_7 : ArithmeticVariantsCondition_19 := by
     omega
   refine ⟨order w (MvPolynomial.aeval (lmulCharpoly k d x₀) f), ?_, ?_⟩
   · change P _ = _
-    rw [hMvPolynomialEqZero_2, (valuationAlgebraMap_6 k w).1 _ ha, ← zpow_natCast, ← zpow_natCast, ← zpow_mul, ← zpow_mul, mul_comm]
+    rw [argumentInProof_415, (valuationAlgebraMap_6 k w).1 _ ha, ← zpow_natCast, ← zpow_natCast, ← zpow_mul, ← zpow_mul, mul_comm]
   · change P _ < 1
     have h := hint f hf ha
-    rw [valuationIdentityIdentity_22, hMvPolynomialEqZero_2, show π * valuationIdentity_9 (lmulCharpoly k d x₀) u f -
+    rw [valuationIdentityIdentity_22, argumentInProof_415, show π * valuationIdentity_9 (lmulCharpoly k d x₀) u f -
         π * c * (order w (MvPolynomial.aeval (lmulCharpoly k d x₀) f) : k) = π * (valuationIdentity_9 (lmulCharpoly k d x₀) u f -
         c * (order w ((d.factorial : k) ^ e * MvPolynomial.aeval (lmulCharpoly k d x₀) f) : k)) by rw [hordImpl]; ring,
       map_mul, hValuationDistinct_5]

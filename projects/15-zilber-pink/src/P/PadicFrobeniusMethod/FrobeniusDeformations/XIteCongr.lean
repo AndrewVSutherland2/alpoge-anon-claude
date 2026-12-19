@@ -8,10 +8,10 @@ open SubgroupZModCondition (SingleSubmoduleSpanCoprimeData)
 variable {n l p m : ℕ} {H : SingleSubmoduleSpanCoprimeData n l} {μ : Fin l → ℤ} {Λ : ChevalleyGroups.LtImpl l} {A R : Type} [CommRing A] [CommRing R] {a : HasDerivAtCondition n m R}
 
 variable (m A) in
-abbrev idealMvPowerSeries_5 : Ideal (SubmoduleSystemMatrixCondition m A) := Ideal.span (Set.range X)
-theorem coeffEqZero_105 (r : ℕ) (f : SubmoduleSystemMatrixCondition m A) : f ∈ idealMvPowerSeries_5 m A ^ r ↔ ∀ d : Fin m →₀ ℕ, ∑ i, d i < r → coeff d f = 0 := by
+abbrev idealMvPowerSeries_5 : Ideal (FinMvPowerSeries m A) := Ideal.span (Set.range X)
+theorem coeffEqZero_105 (r : ℕ) (f : FinMvPowerSeries m A) : f ∈ idealMvPowerSeries_5 m A ^ r ↔ ∀ d : Fin m →₀ ℕ, ∑ i, d i < r → coeff d f = 0 := by
   classical
-  have ofRealIdentity : ∀ i (g : SubmoduleSystemMatrixCondition m A) d, coeff d (X i * g) = if Finsupp.single i 1 ≤ d then coeff (d - Finsupp.single i 1) g else 0 :=
+  have ofRealIdentity : ∀ i (g : FinMvPowerSeries m A) d, coeff d (X i * g) = if Finsupp.single i 1 ≤ d then coeff (d - Finsupp.single i 1) g else 0 :=
     fun i g d => by rw [X_def, coeff_monomial_mul, one_mul]
   have dg : ∀ i (d : Fin m →₀ ℕ), ∑ j, (d + Finsupp.single i 1 : Fin m →₀ ℕ) j = ∑ j, d j + 1 := fun i d => by
     simp [Finset.sum_add_distrib, Finsupp.single_apply]
@@ -32,7 +32,7 @@ theorem coeffEqZero_105 (r : ℕ) (f : SubmoduleSystemMatrixCondition m A) : f �
         rw [tsub_add_cancel_of_le q] at this
         omega
       · rfl
-    obtain ⟨g, hg⟩ : ∃ g : Fin m → SubmoduleSystemMatrixCondition m A, ∀ i d, coeff d (g i) = if ∀ j < i, d j = 0 then coeff (d + Finsupp.single i 1) f else 0 :=
+    obtain ⟨g, hg⟩ : ∃ g : Fin m → FinMvPowerSeries m A, ∀ i d, coeff d (g i) = if ∀ j < i, d j = 0 then coeff (d + Finsupp.single i 1) f else 0 :=
       ⟨fun i d => _, fun _ _ => rfl⟩
     have e : f = ∑ i, X i * g i := MvPowerSeries.ext fun d => by
       have t : ∀ i, coeff d (X i * g i) = if d i ≠ 0 ∧ ∀ j < i, d j = 0 then coeff d f else 0 := fun i => by
@@ -50,11 +50,11 @@ theorem coeffEqZero_105 (r : ℕ) (f : SubmoduleSystemMatrixCondition m A) : f �
     rw [e]
     refine sum_mem fun i _ => Ideal.mul_mem_mul (Ideal.subset_span ⟨i, rfl⟩) ((ih _).2 fun d c => ?_)
     rw [hg, h _ (by rw [dg]; omega), ite_self]
-theorem constantCoeffIff_2 (f : SubmoduleSystemMatrixCondition m A) : f ∈ idealMvPowerSeries_5 m A ↔ constantCoeff f = 0 := by
+theorem constantCoeffIff_2 (f : FinMvPowerSeries m A) : f ∈ idealMvPowerSeries_5 m A ↔ constantCoeff f = 0 := by
   rw [← pow_one (idealMvPowerSeries_5 m A), coeffEqZero_105]
   refine ⟨fun h => h 0 (by simp), fun h d c => ?_⟩
   rwa [show d = 0 from Finsupp.ext fun i => Finset.sum_eq_zero_iff.1 (Nat.lt_one_iff.1 c) i (Finset.mem_univ i)]
-theorem addEquivOfBijective_4 (P : IsRegularIsAdicCompleteCondition p A) (r : ℕ) : IsRegularIsAdicCompleteCondition p (SubmoduleSystemMatrixCondition m A ⧸ idealMvPowerSeries_5 m A ^ r) := by
+theorem addEquivOfBijective_4 (P : IsRegularIsAdicCompleteCondition p A) (r : ℕ) : IsRegularIsAdicCompleteCondition p (FinMvPowerSeries m A ⧸ idealMvPowerSeries_5 m A ^ r) := by
   classical
   refine nsmulEqMulMapNsmul (ι := {d : Fin m →₀ ℕ // ∑ i, d i < r}) (AddEquiv.ofBijective (QuotientAddGroup.lift (idealMvPowerSeries_5 m A ^ r).toAddSubgroup
     (Pi.addMonoidHom fun d : {d : Fin m →₀ ℕ // ∑ i, d i < r} => (coeff d.1).toAddMonoidHom)
@@ -126,8 +126,8 @@ theorem move {φ : A →+* A} (P : IsRegularIsAdicCompleteCondition p A) (L' : L
   have e := mul_nonsing_inv_cancel_right Y₂ k₂ (analyticAtGtDet ((ty A _ _ x _ d t₂.1).2 _ t₂).1)
   obtain ⟨rfl, rfl⟩ := Prod.ext_iff.1 (u (x₂, Y₂) ⟨t₂.1, t₂, e.symm ▸ f.2.1⟩)
   exact Prod.ext rfl e.symm
-theorem famEqConstantCoeff (psImpl : PrimeLiftCondition) {m' : ℕ} {φ₀ : A →+* A} {φ : SubmoduleSystemMatrixCondition m' A →+* SubmoduleSystemMatrixCondition m' A} (w : LiftDerivationConditionCondition p φ₀ φ) {G : FlipCondition n (SubmoduleSystemMatrixCondition m' A)} (wn : submoduleInProof_38 p H μ Λ G)
-    {x : R →+* A} {k : FlipCondition n A} (f : FamImpl p H μ Λ a φ₀ (G.map constantCoeff) x k) : ∃! s : (R →+* SubmoduleSystemMatrixCondition m' A) × FlipCondition n (SubmoduleSystemMatrixCondition m' A),
+theorem famEqConstantCoeff (psImpl : PrimeLiftCondition) {m' : ℕ} {φ₀ : A →+* A} {φ : FinMvPowerSeries m' A →+* FinMvPowerSeries m' A} (w : LiftDerivationConditionCondition p φ₀ φ) {G : FlipCondition n (FinMvPowerSeries m' A)} (wn : submoduleInProof_38 p H μ Λ G)
+    {x : R →+* A} {k : FlipCondition n A} (f : FamImpl p H μ Λ a φ₀ (G.map constantCoeff) x k) : ∃! s : (R →+* FinMvPowerSeries m' A) × FlipCondition n (FinMvPowerSeries m' A),
       FamImpl p H μ Λ a φ G s.1 s.2 ∧ constantCoeff.comp s.1 = x ∧ s.2.map constantCoeff = k := by
   obtain ⟨-, l', P, -, -, c1, c2, -⟩ := psImpl p m' A φ₀ W.hp.1 w.1 w.2.1
   obtain ⟨-, fb, -⟩ := W.ch _ _ a o

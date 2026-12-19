@@ -104,11 +104,11 @@ theorem twoIdeal : IdealConditionEndConditionCondition := by
     omega
   refine ⟨one, two, ?_⟩
   intro φ hφ i hvImpl
-  have hConstantCoeffEqZero : φ ≠ 0 := by
+  have argumentInProof_407 : φ ≠ 0 := by
     rintro rfl
     rw [map_zero] at hvImpl
     exact ofFunInProof_14 i hvImpl.symm
-  rw [← (two φ hConstantCoeffEqZero i).2]
+  rw [← (two φ argumentInProof_407 i).2]
   refine finsum_nonneg fun P => ?_
   set β : S.endInProof := ⟨i, P⟩ with hβ
   have hO : φ / G β ∈ M.idealMvPowerSeries β := hφ β

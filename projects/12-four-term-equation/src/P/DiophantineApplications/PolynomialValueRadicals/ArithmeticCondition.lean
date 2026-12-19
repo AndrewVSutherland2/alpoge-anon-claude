@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.LevelSeven.Field
 
-open Classical MvPolynomial Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Arithmetic.LevelSeven.ExplicitInequalitiesImpl IntermediateField NumberField Height Module
+open Classical MvPolynomial Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Arithmetic.LevelSeven.ExplicitInequalitiesImpl IntermediateField NumberField Height Module
 open IsDedekindDomain TwoAdicEighthPowers
 
 namespace toAlgebraCount
@@ -61,7 +61,7 @@ theorem underEqLog (v : HeightOneSpectrum (𝓞 F)) (A : Finset (HeightOneSpectr
     ∑ w ∈ A with w.under (𝓞 F) = v, Real.log (Ideal.absNorm w.asIdeal) ≤
       finrank F M * Real.log (Ideal.absNorm v.asIdeal) := by
   classical
-  have differentiableOnEqExp : 0 ≤ Real.log (Ideal.absNorm v.asIdeal) := Real.log_natCast_nonneg _
+  have argumentInProof_397 : 0 ≤ Real.log (Ideal.absNorm v.asIdeal) := Real.log_natCast_nonneg _
   have htermImpl : ∀ w ∈ A.filter (fun w => w.under (𝓞 F) = v),
       Real.log (Ideal.absNorm w.asIdeal) =
         (w.asIdeal.inertiaDeg (𝓞 F) : ℝ) * Real.log (Ideal.absNorm v.asIdeal) := by
@@ -71,7 +71,7 @@ theorem underEqLog (v : HeightOneSpectrum (𝓞 F)) (A : Finset (HeightOneSpectr
     rw [← Ideal.absNorm_pow_inertiaDeg (w.under (𝓞 F)).asIdeal w.asIdeal, Nat.cast_pow,
       Real.log_pow]
   rw [Finset.sum_congr rfl htermImpl, ← Finset.sum_mul]
-  refine mul_le_mul_of_nonneg_right ?_ differentiableOnEqExp
+  refine mul_le_mul_of_nonneg_right ?_ argumentInProof_397
   have key := Ideal.sum_ramification_inertia_eq_finrank v.asIdeal (𝓞 M)
   have hrank : finrank (𝓞 F) (𝓞 M) = finrank F M :=
     (IsFractionRing.finrank_eq (𝓞 F) F (𝓞 M) M).symm

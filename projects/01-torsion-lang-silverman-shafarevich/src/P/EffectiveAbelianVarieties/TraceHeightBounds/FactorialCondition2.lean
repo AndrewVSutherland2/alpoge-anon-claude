@@ -94,8 +94,8 @@ theorem SpaceAnalyticOnNhdCondition.dimKer {d c D : ℕ} (hc : SpaceAnalyticOnNh
   exact ⟨L, ‹_›, o, le_add_left deg, rfl, rfl, o.existsRelInfinitePlace N₀ (.trans (by decide) h8Impl), fun η k =>
     (hc L o η deg trivial k).trans (mul_le_mul_of_nonneg_right (Nat.cast_le.2 le_self_add) k.valueNonneg_3)⟩
 
-theorem factorialCondition_14 : FactorialCondition_21 := fun algebraicIndependentIdentity g N _ g₀ hN h8Impl =>
-  ((fourMvPolynomial g N _ g₀ hN (.trans (by decide) h8Impl)).1 algebraicIndependentIdentity).elim fun _ hc =>
+theorem factorialCondition_14 : FactorialCondition_21 := fun argumentInProof_448 g N _ g₀ hN h8Impl =>
+  ((fourMvPolynomial g N _ g₀ hN (.trans (by decide) h8Impl)).1 argumentInProof_448).elim fun _ hc =>
     ⟨_, hc.dimKer (lt_of_lt_of_le (by unfold factorialInProof; positivity) hN).ne' h8Impl rfl⟩
 
 end ExplicitAbelianVarieties

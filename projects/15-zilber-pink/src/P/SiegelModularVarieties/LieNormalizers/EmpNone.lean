@@ -1,4 +1,4 @@
-import P.SiegelModularVarieties.LieNormalizers.StatementEqProofType
+import P.SiegelModularVarieties.LieNormalizers.IsEquivComapOfComapEq
 set_option autoImplicit false
 noncomputable section
 namespace OptimalSubvarieties.ThetaGaloisOrbits.subgroupInProof_6
@@ -74,7 +74,7 @@ theorem uniformPointsAevalIff (SubringSubtypeCondition : DomIntegralIdentityFinF
   obtain ⟨C, c, hC⟩ := hC g r M m lw
   obtain ⟨N₀, diag⟩ := nLeLieTCondition SubringSubtypeCondition l g r
   obtain ⟨c', 𝒯, valuationLtOne, -⟩ := lw.2.1 g (.inl rfl)
-  have submoduleInProof_8 := hM g r M c' 𝒯 valuationLtOne
+  have argumentInProof_510 := hM g r M c' 𝒯 valuationLtOne
   obtain ⟨n, hn⟩ : ∃ n, Fintype.card (toLexInProof g M × Finset (elimAddCases g r M) × elimAddCases g r M) = n := ⟨_, rfl⟩
   obtain ⟨q, hq⟩ : ∃ q, Fintype.card (elimAddCases g r M) = q := ⟨_, rfl⟩
   obtain ⟨e, he⟩ := (PbImpl.const (M + 1 + N₀)).add ((PbImpl.const (n + 1)).mul
@@ -85,7 +85,7 @@ theorem uniformPointsAevalIff (SubringSubtypeCondition : DomIntegralIdentityFinF
   obtain ⟨P, hP⟩ : ∃ P, 2 * a * (n * (m * (q + 6))) + 2 = P := ⟨_, rfl⟩
   simp only [hP] at top
   push_cast at top
-  have finsuppStrictBound : (0 : ℝ) ≤ (P : ℝ) ^ c := by positivity
+  have argumentInProof_399 : (0 : ℝ) ≤ (P : ℝ) ^ c := by positivity
   have w1Impl : (0 : ℝ) ≤ n * (P : ℝ) ^ c := by positivity
   have w2Impl : (0 : ℝ) ≤ M := Nat.cast_nonneg _
   have submoduleExpSym : (0 : ℝ) ≤ N₀ := Nat.cast_nonneg _
@@ -98,10 +98,10 @@ theorem uniformPointsAevalIff (SubringSubtypeCondition : DomIntegralIdentityFinF
     fun h => submoduleInProof_279 (by positivity) fun O ⟨_, p, q⟩ => q.elim (· h) fun ⟨χ, x, _, t⟩ =>
       p.2 ⟨χ, x, fun S hS => by rw [(Submodule.mem_bot ℚ).1 hS]; simp [idealSpan_2], t⟩
   by_cases eq : rtImpl (OptimalSubvarieties.co M T') = rtImpl (OptimalSubvarieties.co M T)
-  · obtain ⟨x, hx⟩ := (submoduleInProof_8.off T hy.1).2 none
-    obtain ⟨γ, g1, g2⟩ := submoduleInProof_8.sep T hy.1 T' hy'.1 (simpAllOneNeZero (fun z => hx (congrFun z _)) eq)
+  · obtain ⟨x, hx⟩ := (argumentInProof_510.off T hy.1).2 none
+    obtain ⟨γ, g1, g2⟩ := argumentInProof_510.sep T hy.1 T' hy'.1 (simpAllOneNeZero (fun z => hx (congrFun z _)) eq)
     exact ⟨.inr (g2 ▸ diag 𝔲 γ _ (baseVarInProof_2 l g1) (by linarith) T hy.1), .inl (emp ⟨γ, g1, T, yMemSubmoduleSubmodule _ hy.1, g2⟩)⟩
-  by_cases out : ∃ t, PostCarrier (M := M) 𝔲 (P ^ c) B T T' (.inl t)
+  by_cases out : ∃ t, ThetaCaseWitness (M := M) 𝔲 (P ^ c) B T T' (.inl t)
   · obtain ⟨t, o⟩ := out
     obtain ⟨nb, 𝔫, n1, -, n2Impl, toNNRealSubmodule, γ, g1, T₁, g2, continuousLinearMapInProof⟩ := postCarrier o (by linarith : (P : ℝ) ^ c ≤ A ^ (2 * e))
     refine ⟨.inr nb, or_iff_not_imp_left.2 fun h => ⟨𝔫, n1, toNNRealSubmodule, fun s => h (emp ?_), n2Impl⟩⟩
@@ -136,7 +136,7 @@ theorem uniformPointsAevalIff (SubringSubtypeCondition : DomIntegralIdentityFinF
     have z0 : u c₁ - u' c₁ ≠ 0 := sub_ne_zero.2 ne
     obtain ⟨ξ, yz, hOrd_3, hOrd_4, hOrd_9, hLogBound_4, hOrd_7, hOrd_5, -, hallImpl⟩ := hI k (u c₁ - u' c₁) ⟨_, hy.2.1⟩ (∏ x ∈ U, u x)⁻¹
       (∏ x ∈ U, u' x)⁻¹ u u' (fun x => (u x - u' x) / (u c₁ - u' c₁)) fun _ => 0
-    have hat : RelativeInequalityAt I c₀ T T' fun i => ξ i :=
+    have hat : EncodesThetaRatios I c₀ T T' fun i => ξ i :=
       ⟨hy.1, hy'.1, d, d', by simp only [hOrd_3], fun x => ⟨by simp only [hLogBound_4, euImpl], by simp only [hOrd_7, hHyIdentity]⟩⟩
     have his : Is I C P ξ (.inl (U, c₁)) := by
       refine ⟨tr, ?_, ?_, by rw [yz, hLogBound_4, hOrd_7], fun x => by rw [yz, hLogBound_4, hOrd_7, hOrd_5, mul_div_cancel₀ _ z0]⟩
@@ -192,7 +192,7 @@ theorem uniformPointsAevalIff (SubringSubtypeCondition : DomIntegralIdentityFinF
     · rintro (_ | i) -
       exacts [(wt k).2.1 M M0, cls i]
     · rcases ((O.valuation_le_one_iff _).2 (natCast_mem O M)).eq_or_lt with v | v
-      · obtain ⟨i, hi⟩ := existsHaveIExistsMax M0 hy hy' ((submoduleInProof_8.off T' hy'.1).2 none) eq v h.1 h.2.1 h.2.2
+      · obtain ⟨i, hi⟩ := existsHaveIExistsMax M0 hy hy' ((argumentInProof_510.off T' hy'.1).2 none) eq v h.1 h.2.1 h.2.2
         exact ⟨some i, Finset.mem_univ _, hi⟩
       · exact ⟨none, Finset.mem_univ _, v⟩
     · simp only [Fintype.sum_option, Option.elim, Finset.sum_const, Finset.card_univ, hn, nsmul_eq_mul]

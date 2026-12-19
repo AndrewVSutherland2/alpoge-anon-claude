@@ -1,6 +1,6 @@
 import P.AbcPolynomialMethod.VanishingRuleSystems.SubmoduleSpan
 import P.AbcPolynomialMethod.Specialization.GrpOverMemSubmoduleDep
-import P.AbcPolynomialMethod.AllDegreesAbcConstants.SigDiff
+import P.AbcPolynomialMethod.AllDegreesAbcConstants.DegreeZeroApprox
 import P.AbcPolynomialMethod.WittCoordinatePolynomials.Submodule
 
 section
@@ -92,16 +92,16 @@ private theorem isoLinIdentity_3 {y : Arithmetic.modularFormCard.LtImpl r} (h0 :
 
 variable (p K r m) in
 private def aevalIdentityArithmetic : Pt p (Fin 2) (idealMvPowerSeries K (arithmeticInProof_62 r m)) :=
-  ![aevalIdentity p (arithmeticInProof_62 r m) K Arithmetic.modularFormCard.LtImpl.coeffGt ^ r * aeval (aevalIdentity p (arithmeticInProof_62 r m) K)
+  ![aevalIdentity p (arithmeticInProof_62 r m) K Arithmetic.modularFormCard.LtImpl.aPowerBase ^ r * aeval (aevalIdentity p (arithmeticInProof_62 r m) K)
       (mvPolynomialArithmetic_2 r),
-    aevalIdentity p (arithmeticInProof_62 r m) K Arithmetic.modularFormCard.LtImpl.equivPerm_2 ^ r * aeval (aevalIdentity p (arithmeticInProof_62 r m) K) (mvPolynomialArithmetic_3
+    aevalIdentity p (arithmeticInProof_62 r m) K Arithmetic.modularFormCard.LtImpl.bPowerBase ^ r * aeval (aevalIdentity p (arithmeticInProof_62 r m) K) (mvPolynomialArithmetic_3
             r)]
 
 private theorem isoLinEqAdd (P : idealMvPowerSeries K (depInProof 2 (m + 1))) :
     isoLin p K r m (ev K (depInProof 2 (m + 1)) (arithmeticInProof_112 p K r m) P) =
       ev K (depInProof 2 (m + 1)) (aevalIdentityArithmetic p K r m + arithmeticInProof_112 p K r m) P := by
   have h1 : arithmeticInProof_112 p K r m = fun k => aeval (aevalIdentity p (arithmeticInProof_62 r m) K)
-      ((![X Arithmetic.modularFormCard.LtImpl.coeffGt ^ r * X Arithmetic.modularFormCard.LtImpl.aevalEqCoeff, X Arithmetic.modularFormCard.LtImpl.equivPerm_2 ^ r * X
+      ((![X Arithmetic.modularFormCard.LtImpl.aPowerBase ^ r * X Arithmetic.modularFormCard.LtImpl.aevalEqCoeff, X Arithmetic.modularFormCard.LtImpl.bPowerBase ^ r * X
           Arithmetic.modularFormCard.LtImpl.b0Impl] : Fin 2 → MvPolynomial (Arithmetic.modularFormCard.LtImpl r) ℤ) k) := by
     funext k
     fin_cases k <;> simp [arithmeticInProof_112]
@@ -123,8 +123,8 @@ private theorem depSubfield_7 (k : Fin 2) :
       {Arithmetic.modularFormCard.LtImpl.aevalEqCoeff, Arithmetic.modularFormCard.LtImpl.b0Impl} (0 : Pt p (Arithmetic.modularFormCard.LtImpl r) K) y (Nat.lt_succ_self
           m)
   fin_cases k
-  · exact (((h Arithmetic.modularFormCard.LtImpl.coeffGt).pow r).mul (h Arithmetic.modularFormCard.LtImpl.aevalEqCoeff)).of_eqImpl (by simp)
-  · exact (((h Arithmetic.modularFormCard.LtImpl.equivPerm_2).pow r).mul (h Arithmetic.modularFormCard.LtImpl.b0Impl)).of_eqImpl (by simp)
+  · exact (((h Arithmetic.modularFormCard.LtImpl.aPowerBase).pow r).mul (h Arithmetic.modularFormCard.LtImpl.aevalEqCoeff)).of_eqImpl (by simp)
+  · exact (((h Arithmetic.modularFormCard.LtImpl.bPowerBase).pow r).mul (h Arithmetic.modularFormCard.LtImpl.b0Impl)).of_eqImpl (by simp)
 
 private theorem aevalIdentityIdentity_122 (v : Fin 3) (j : Fin (r ^ 2 + 1)) :
     ∃ z : Pt p (Fin 3) (idealMvPowerSeries K (arithmeticInProof_62 r m)), z 1 = aevalIdentity p (arithmeticInProof_62 r m) K
@@ -135,11 +135,11 @@ private theorem aevalIdentityIdentity_122 (v : Fin 3) (j : Fin (r ^ 2 + 1)) :
     rw [Arithmetic.modularFormCard.finrankEqSubmodule, ← Finset.mul_prod_erase _ _ (Finset.mem_univ j), map_mul, map_pow, aeval_X]
     exact ⟨_, rfl⟩
   have singleIdentity : aeval w (mvPolynomialArithmetic_2 r) = aeval w (Arithmetic.modularFormCard.finrankEqSubmodule r 0) *
-      (aeval w (Arithmetic.modularFormCard.finrankEqSubmodule r 2) * w (Arithmetic.modularFormCard.LtImpl.q 1) + w Arithmetic.modularFormCard.LtImpl.equivPerm_2 ^ r * aeval w
+      (aeval w (Arithmetic.modularFormCard.finrankEqSubmodule r 2) * w (Arithmetic.modularFormCard.LtImpl.q 1) + w Arithmetic.modularFormCard.LtImpl.bPowerBase ^ r * aeval w
           (Arithmetic.modularFormCard.finrankEqSubmodule r 1) * w (Arithmetic.modularFormCard.LtImpl.q 2)) := by
     simp [mvPolynomialArithmetic_2]
   have evalIdentity : aeval w (mvPolynomialArithmetic_3 r) = aeval w (Arithmetic.modularFormCard.finrankEqSubmodule r 1) *
-      (aeval w (Arithmetic.modularFormCard.finrankEqSubmodule r 2) * w (Arithmetic.modularFormCard.LtImpl.q 0) - w Arithmetic.modularFormCard.LtImpl.coeffGt ^ r * aeval w
+      (aeval w (Arithmetic.modularFormCard.finrankEqSubmodule r 2) * w (Arithmetic.modularFormCard.LtImpl.q 0) - w Arithmetic.modularFormCard.LtImpl.aPowerBase ^ r * aeval w
           (Arithmetic.modularFormCard.finrankEqSubmodule r 0) * w (Arithmetic.modularFormCard.LtImpl.q 2)) := by
     simp [mvPolynomialArithmetic_3]
   have sig_eq : ∀ (e : ℕ) (x y z : WittVector p (idealMvPowerSeries K (arithmeticInProof_62 r m))),
@@ -149,23 +149,23 @@ private theorem aevalIdentityIdentity_122 (v : Fin 3) (j : Fin (r ^ 2 + 1)) :
     ⟨by funext k; fin_cases k <;> rfl, by funext k; fin_cases k <;> rfl,
       by funext k; fin_cases k <;> rfl⟩
   obtain rfl | rfl | rfl : v = 0 ∨ v = 1 ∨ v = 2 := by omega
-  · refine ⟨![w Arithmetic.modularFormCard.LtImpl.equivPerm_2 ^ r * aeval w (mvPolynomialArithmetic_3 r), w (Arithmetic.modularFormCard.LtImpl.u 0 j), c * w
-      Arithmetic.modularFormCard.LtImpl.coeffGt ^ r *
-      (aeval w (Arithmetic.modularFormCard.finrankEqSubmodule r 2) * w (Arithmetic.modularFormCard.LtImpl.q 1) + w Arithmetic.modularFormCard.LtImpl.equivPerm_2 ^ r * aeval w
+  · refine ⟨![w Arithmetic.modularFormCard.LtImpl.bPowerBase ^ r * aeval w (mvPolynomialArithmetic_3 r), w (Arithmetic.modularFormCard.LtImpl.u 0 j), c * w
+      Arithmetic.modularFormCard.LtImpl.aPowerBase ^ r *
+      (aeval w (Arithmetic.modularFormCard.finrankEqSubmodule r 2) * w (Arithmetic.modularFormCard.LtImpl.q 1) + w Arithmetic.modularFormCard.LtImpl.bPowerBase ^ r * aeval w
           (Arithmetic.modularFormCard.finrankEqSubmodule r 1) * w (Arithmetic.modularFormCard.LtImpl.q 2))], rfl, ?_⟩
     rw [(sig_eq _ _ _ _).1, aevalIdentityArithmetic, singleIdentity, hc]
     refine congrArg₂ Matrix.vecCons ?_ rfl
     ring
-  · refine ⟨![w Arithmetic.modularFormCard.LtImpl.coeffGt ^ r * aeval w (mvPolynomialArithmetic_2 r), w (Arithmetic.modularFormCard.LtImpl.u 1 j), c *
-      w Arithmetic.modularFormCard.LtImpl.equivPerm_2 ^ r *
-      (aeval w (Arithmetic.modularFormCard.finrankEqSubmodule r 2) * w (Arithmetic.modularFormCard.LtImpl.q 0) - w Arithmetic.modularFormCard.LtImpl.coeffGt ^ r * aeval w
+  · refine ⟨![w Arithmetic.modularFormCard.LtImpl.aPowerBase ^ r * aeval w (mvPolynomialArithmetic_2 r), w (Arithmetic.modularFormCard.LtImpl.u 1 j), c *
+      w Arithmetic.modularFormCard.LtImpl.bPowerBase ^ r *
+      (aeval w (Arithmetic.modularFormCard.finrankEqSubmodule r 2) * w (Arithmetic.modularFormCard.LtImpl.q 0) - w Arithmetic.modularFormCard.LtImpl.aPowerBase ^ r * aeval w
           (Arithmetic.modularFormCard.finrankEqSubmodule r 0) * w (Arithmetic.modularFormCard.LtImpl.q 2))], rfl, ?_⟩
     rw [(sig_eq _ _ _ _).2.1, aevalIdentityArithmetic, evalIdentity, hc]
     refine congrArg₂ Matrix.vecCons rfl (congrArg₂ Matrix.vecCons ?_ rfl)
     ring
-  · refine ⟨![w Arithmetic.modularFormCard.LtImpl.equivPerm_2 ^ r * aeval w (mvPolynomialArithmetic_3 r), w (Arithmetic.modularFormCard.LtImpl.u 2 j), c *
-      (w Arithmetic.modularFormCard.LtImpl.coeffGt ^ r * aeval w (Arithmetic.modularFormCard.finrankEqSubmodule r 0) * w (Arithmetic.modularFormCard.LtImpl.q 1) + w
-          Arithmetic.modularFormCard.LtImpl.equivPerm_2 ^ r * aeval w (Arithmetic.modularFormCard.finrankEqSubmodule r 1) *
+  · refine ⟨![w Arithmetic.modularFormCard.LtImpl.bPowerBase ^ r * aeval w (mvPolynomialArithmetic_3 r), w (Arithmetic.modularFormCard.LtImpl.u 2 j), c *
+      (w Arithmetic.modularFormCard.LtImpl.aPowerBase ^ r * aeval w (Arithmetic.modularFormCard.finrankEqSubmodule r 0) * w (Arithmetic.modularFormCard.LtImpl.q 1) + w
+          Arithmetic.modularFormCard.LtImpl.bPowerBase ^ r * aeval w (Arithmetic.modularFormCard.finrankEqSubmodule r 1) *
         w (Arithmetic.modularFormCard.LtImpl.q 0))], rfl, ?_⟩
     rw [(sig_eq _ _ _ _).2.2, aevalIdentityArithmetic, singleIdentity, evalIdentity, hc]
     refine congrArg₂ Matrix.vecCons ?_ rfl
@@ -203,7 +203,7 @@ theorem subfieldArithmetic (p : ℕ) [Fact p.Prime] (r s l m : ℕ)
     (hl : 2 * s + 1 ≤ l) (hp : r ^ 2 < p) (hP : P ∈ submoduleInProof_14 p (PrimeFieldClosure p) m (r ^ 2) l ((8 * (m + 1) ^ 2 : ℕ)
         : ℝ) s)
     (hE : ev (p := p) (PrimeFieldClosure p) (depInProof 2 (m + 1)) (arithmeticInProof_112 p (PrimeFieldClosure p) r m) P =
-      (arithmeticInProof_86 p _ r m Arithmetic.modularFormCard.LtImpl.coeffGt * arithmeticInProof_86 p _ r m Arithmetic.modularFormCard.LtImpl.equivPerm_2) ^ arithmeticSubmodule
+      (arithmeticInProof_86 p _ r m Arithmetic.modularFormCard.LtImpl.aPowerBase * arithmeticInProof_86 p _ r m Arithmetic.modularFormCard.LtImpl.bPowerBase) ^ arithmeticSubmodule
           r s l m * Pt) :
     ∀ a ∈ (isoLin p (PrimeFieldClosure p) r m Pt).support, ArithmeticSubmoduleCondition p r s l m a := by
   classical
@@ -213,14 +213,14 @@ theorem subfieldArithmetic (p : ℕ) [Fact p.Prime] (r s l m : ℕ)
     map_pow, map_mul, map_pow, map_pow, isoLinIdentity_3 (by simp) (by simp),
     isoLinIdentity_3 (by simp) (by simp), mul_pow, ← pow_mul, ← pow_mul,
     mul_assoc] at h1
-  have h2 := finsuppMemSupport_4 (elimInrArithmetic Arithmetic.modularFormCard.LtImpl.coeffGt)
+  have h2 := finsuppMemSupport_4 (elimInrArithmetic Arithmetic.modularFormCard.LtImpl.aPowerBase)
     (p ^ m * arithmeticSubmodule r s l m)
-    (finsuppMemSupport_4 (elimInrArithmetic Arithmetic.modularFormCard.LtImpl.equivPerm_2) (p ^ m * arithmeticSubmodule r s
+    (finsuppMemSupport_4 (elimInrArithmetic Arithmetic.modularFormCard.LtImpl.bPowerBase) (p ^ m * arithmeticSubmodule r s
         l m) ha)
   rw [← h1] at h2
-  refine .impArithmetic (y := Arithmetic.modularFormCard.LtImpl.equivPerm_2) (N := p ^ m * arithmeticSubmodule r s l m)
+  refine .impArithmetic (y := Arithmetic.modularFormCard.LtImpl.bPowerBase) (N := p ^ m * arithmeticSubmodule r s l m)
       (by simp) (by simp)
-    (.impArithmetic (y := Arithmetic.modularFormCard.LtImpl.coeffGt) (N := p ^ m * arithmeticSubmodule r s l m)
+    (.impArithmetic (y := Arithmetic.modularFormCard.LtImpl.aPowerBase) (N := p ^ m * arithmeticSubmodule r s l m)
         (by simp) (by simp) ?_)
   generalize Finsupp.single _ _ + (Finsupp.single _ _ + a) = a' at h2 ⊢
   obtain ⟨I, -, hI⟩ := Finset.mem_biUnion.1 (support_sum h2)

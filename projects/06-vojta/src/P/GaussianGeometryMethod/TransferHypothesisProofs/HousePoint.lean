@@ -37,19 +37,19 @@ theorem lamLow {A : SubmoduleMaskElimMaskData} {n : ℕ} {L : LiftData A n} (h :
       (L.U : ℝ) ^ i * (L.S.c₀ * (L.S.ratFuncSubmodule : ℝ) ^ 3) := fun {a i} a0 ha =>
     (mul_le_mul (mul_le_mul_of_nonneg_left sq c0) ha a0 (by positivity)).trans_eq (by ring)
   have xNeZeroIsHomogeneousXNotMem : 0 ≤ L.S.c₀ * (L.S.ratFuncSubmodule : ℝ) ^ 3 := by positivity
-  have logLeNatAbs : ∀ {a : ℝ}, 1 ≤ a → 0 ≤ Real.log a ∧ Real.log a ≤ a := fun ha =>
+  have argumentInProof_481 : ∀ {a : ℝ}, 1 ≤ a → 0 ≤ Real.log a ∧ Real.log a ≤ a := fun ha =>
     ⟨Real.log_nonneg ha, Real.log_le_self (zero_le_one.trans ha)⟩
   have hMulEqOneLeMulOfOneLeOfOneLe_3 : (1 : ℝ) ≤ m * L.ρ := by nlinarith
   have hJImpl : L.J ≤ L.h := by
     rw [LiftData.h, le_div_iff₀ (by positivity), mul_comm]
     exact mul_le_mul_of_nonneg_right (by nlinarith [pow_le_pow_right₀ U1Impl (show 3 ≤ 30 by norm_num)]) (by linarith)
   have top : L.top = (L.U : ℝ) ^ 4 * L.h := by rw [LiftData.top, LiftData.h]; field_simp
-  have valueNeZero_2 : 0 ≤ L.μ₁ := le_trans (by positivity) l₃
+  have argumentInProof_443 : 0 ≤ L.μ₁ := le_trans (by positivity) l₃
   obtain ⟨ε, hε⟩ : ∃ ε, ε = L.ε := ⟨_, rfl⟩
   have hAevalIdentity_11 : (L.S.lam : ℝ) = (L.U : ℝ) ^ 5 * ε := by rw [hε, LiftData.ε]; field_simp
   have hPowEqLeOfMulLeMulLeft : (L.U : ℝ) ^ 25 ≤ ε := le_of_mul_le_mul_left (by rw [← hAevalIdentity_11, ← pow_add]; exact lam) (pow_pos (by linarith) 5)
   have ε0 : 0 < ε := by linarith [one 25]
-  refine ⟨⟨hm ▸ coeffIffRange, ?_, ?_, by exact_mod_cast hLeTransIdentity_14⟩, ?_, ⟨by linarith, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_, valueNeZero_2⟩, ⟨hε ▸ ε0, ?_, ?_⟩, ?_⟩
+  refine ⟨⟨hm ▸ coeffIffRange, ?_, ?_, by exact_mod_cast hLeTransIdentity_14⟩, ?_, ⟨by linarith, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_, argumentInProof_443⟩, ⟨hε ▸ ε0, ?_, ?_⟩, ?_⟩
   · exact lt_of_le_of_lt (Nat.mul_le_mul_left 2 (hm ▸ mU (by norm_num))) pm
   · have e := Real.pow_div_factorial_le_exp L.U (by positivity) 10
     rw [← hm]
@@ -63,11 +63,11 @@ theorem lamLow {A : SubmoduleMaskElimMaskData} {n : ℕ} {L : LiftData A n} (h :
   · rw [top]
     nlinarith [finrankEqSubmodule (show 1 < 4 by norm_num)]
   · rw [← hm, logInProof_7]
-    have t₁ := term (a := m * Real.log (2 * m)) (i := 12) (mul_nonneg (by linarith) (logLeNatAbs (by linarith)).1) (by
+    have t₁ := term (a := m * Real.log (2 * m)) (i := 12) (mul_nonneg (by linarith) (argumentInProof_481 (by linarith)).1) (by
       refine le_trans ?_ (le_mul_of_one_le_right (by positivity) R1Impl)
       rw [show 12 = 6 + 6 from rfl, pow_add]
-      exact mul_le_mul (by linarith) ((logLeNatAbs (by linarith)).2.trans (by linarith)) (logLeNatAbs (by linarith)).1 (by positivity))
-    have t₂ := term (a := Real.log (2 * m * L.ρ)) (i := 12) (logLeNatAbs (by linarith)).1 ((logLeNatAbs (by linarith)).2.trans (by
+      exact mul_le_mul (by linarith) ((argumentInProof_481 (by linarith)).2.trans (by linarith)) (argumentInProof_481 (by linarith)).1 (by positivity))
+    have t₂ := term (a := Real.log (2 * m * L.ρ)) (i := 12) (argumentInProof_481 (by linarith)).1 ((argumentInProof_481 (by linarith)).2.trans (by
       rw [mul_assoc]
       exact mul_le_mul (by linarith [finrankEqSubmodule (show 0 < 12 by norm_num)]) hMulIdentity_17 (by positivity) (by positivity)))
     have t₃ := mul_le_mul_of_nonneg_right (finrankEqSubmodule (show 18 < 60 by norm_num)) xNeZeroIsHomogeneousXNotMem
@@ -78,7 +78,7 @@ theorem lamLow {A : SubmoduleMaskElimMaskData} {n : ℕ} {L : LiftData A n} (h :
       _ ≤ L.h := by linarith
   · rw [← hm, logInProof_6, eK]
     have one' : (1 : ℝ) ≤ 2 * m * (m * L.ρ) := one_le_mul_of_one_le_of_one_le (by linarith) hMulEqOneLeMulOfOneLeOfOneLe_3
-    have t := term (i := 60) (logLeNatAbs one').1 ((logLeNatAbs one').2.trans (mul_le_mul
+    have t := term (i := 60) (argumentInProof_481 one').1 ((argumentInProof_481 one').2.trans (mul_le_mul
       (by linarith [pow_le_pow_right₀ U1Impl (show 6 ≤ 60 by norm_num)]) hMulIdentity_17 (by positivity) (by positivity)))
     have hT : L.J ≤ L.top := hJImpl.trans (top ▸ le_mul_of_one_le_left (by linarith) (one 4))
     have := mul_le_mul_of_nonneg_right (show 2 + 8 * (L.U : ℝ) ^ 5 / 2 + 1 ≤ (L.U : ℝ) ^ 14 by
@@ -95,7 +95,7 @@ theorem lamLow {A : SubmoduleMaskElimMaskData} {n : ℕ} {L : LiftData A n} (h :
     linarith
   · rw [← hm]
     linarith [pow_le_pow_right₀ U1Impl (show 6 ≤ 36 by norm_num)]
-  · exact lt_of_le_of_lt (mul_le_mul_of_nonneg_right (by nlinarith) valueNeZero_2) l₄
+  · exact lt_of_le_of_lt (mul_le_mul_of_nonneg_right (by nlinarith) argumentInProof_443) l₄
   · rw [← hm]
     exact le_trans (Real.sqrt_le_sqrt (mul_le_mul_of_nonneg_right (by linarith) L.S.hValuePos_2.le)) tr
   · have s : √(2 * L.S.κ) ≤ L.S.lam := Real.sqrt_le_iff.2 ⟨valueNeZero_21.le, by nlinarith⟩
@@ -132,19 +132,19 @@ theorem lamLow {A : SubmoduleMaskElimMaskData} {n : ℕ} {L : LiftData A n} (h :
     exact ⟨valueNeZero_21, lo, by linarith, by linarith, by linarith⟩
 
 theorem housePoint : TypConditionCardConditionCondition := by
-  intro algebraMapGt house point move boxFrame finishInProof_8 mulMemOfReal finish A n L hN 𝒜 _ _ z z' w j u D c ok completionIdentity u0 hu lift Z hElimGt
+  intro argumentInProof_449 house point move boxFrame finishInProof_8 mulMemOfReal finish A n L hN 𝒜 _ _ z z' w j u D c ok completionIdentity u0 hu lift Z hElimGt
   have zero : (fun b => cond b (Sum.elim 0 w) (Sum.elim w 0) : Bool → 𝒜 ⊕ 𝒜 → A.idealMvPowerSeries) = finsuppEqAdd w 0 := by
     funext b l
     cases b <;> cases l <;> simp [finsuppEqAdd]
   rw [zero] at lift
   obtain ⟨y, ⟨fin, lab, hD⟩, rep⟩ := lift Z hElimGt
   obtain ⟨K, un⟩ : ∃ K, ElimLogCondition.FieldIdentitySubmatrixCondition L K := ⟨_, lamLow hN⟩
-  have M := algebraMapGt L.S
+  have M := argumentInProof_449 L.S
   have card : (Fintype.card (𝒜 ⊕ 𝒜) : ℝ) ≤ L.N := by exact_mod_cast ok.card
   have cUImpl : (c : ℝ) ≤ L.U := by exact_mod_cast ok.logLeFinrank
-  have hAlgebraMapNeZero_2 := hN.arithmeticOrder.1
+  have argumentInProof_406 := hN.arithmeticOrder.1
   have K0 : (0 : ℝ) ≤ K := Nat.cast_nonneg K
-  have evalEqZero_3 : L.S.FamImpl Z L.π := fun P hP => ((boxFrame Z _ L.x hElimGt).1 L.S ok.factorialBound P hP).imp fun E h => ⟨h.1, h.2.trans
+  have argumentInProof_464 : L.S.FamImpl Z L.π := fun P hP => ((boxFrame Z _ L.x hElimGt).1 L.S ok.factorialBound P hP).imp fun E h => ⟨h.1, h.2.trans
     ((mul_le_mul_of_nonneg_right (by linarith) (Real.exp_pos _).le).trans un.arithmeticOrder.1)⟩
   obtain ⟨N, aevalInProof_81⟩ : ∃ N : Fin (K + 2) → ℤ, ∀ v : Fin (K + 2), N v = -(((v : ℕ) : ℤ) + 1) := ⟨_, fun _ => rfl⟩
   have neg : ∀ v, N v < 0 := fun v => by rw [aevalInProof_81]; omega
@@ -152,7 +152,7 @@ theorem housePoint : TypConditionCardConditionCondition := by
     have := v.2
     rw [abs_of_neg (neg v), aevalInProof_81]
     omega
-  have atTopAlgebraMap : ∀ v, ∃ g : subgroupEquiv, subalgebraMvPolynomial (submoduleInProof_21 g Z) (eNNRealIdentity (fun x => x + shift (N v) x) Z) L.π := fun v => by
+  have argumentInProof_451 : ∀ v, ∃ g : mixedRenamingGroup, subalgebraMvPolynomial (submoduleInProof_21 g Z) (eNNRealIdentity (fun x => x + shift (N v) x) Z) L.π := fun v => by
     refine ((boxFrame Z _ L.x hElimGt).2 (Set.range Sum.inl) (shift (N v)) ?_ ?_ ?_).imp fun g h => le_trans h
       ((mul_le_mul_of_nonneg_right (by linarith) (Real.exp_pos _).le).trans un.arithmeticOrder.2)
     · rintro (α | α) x x' h
@@ -168,20 +168,20 @@ theorem housePoint : TypConditionCardConditionCondition := by
         rw [← Real.exp_add, Real.exp_le_exp, Sum.elim_inr]
         linarith [completionIdentity α]
       · simpa [shift] using (Real.exp_pos _).le
-  choose g off using atTopAlgebraMap
+  choose g off using argumentInProof_451
   have measurableSetLeVolume : ∀ v : Fin (K + 2), ∃ y', A.FamIsClosedIInterData L.ρ (ncardCard v * A.D y) y' ∧ dist y' (ncardCard v • y) ≤ 2 := fun v => by
     unfold ncardCard
     split_ifs
     · exact ⟨y, ⟨fin, lab, by simp⟩, by simp⟩
-    · obtain ⟨y', f, l, d, isOpenMemTarget⟩ := A.supportMonomialLeDist fin lab.existsComputableEffectiveCase 2⁻¹
-      refine ⟨y', ⟨f, l.mono (Nat.succ_le_of_lt (Nat.lt_of_le_of_lt (Nat.ceil_le.2 ?_) (Nat.sub_one_lt (n := L.ρ) ?_))), d⟩, isOpenMemTarget⟩
+    · obtain ⟨y', f, l, d, argumentInProof_479⟩ := A.supportMonomialLeDist fin lab.existsComputableEffectiveCase 2⁻¹
+      refine ⟨y', ⟨f, l.mono (Nat.succ_le_of_lt (Nat.lt_of_le_of_lt (Nat.ceil_le.2 ?_) (Nat.sub_one_lt (n := L.ρ) ?_))), d⟩, argumentInProof_479⟩
       · have : (4 : ℝ) ≤ L.ρ := by exact_mod_cast un.range.2.2.2
         rw [Nat.cast_sub (by have := un.range.2.2.2; omega)]
         push_cast
         linarith
       · have := un.range.2.2.2
         omega
-  choose p obj isOpenMemTarget using measurableSetLeVolume
+  choose p obj argumentInProof_479 using measurableSetLeVolume
   obtain ⟨C⟩ := L.S.bGt.aevalEqAlgebraMap.cardInProof_4 (K + 2) L.ρ (K + 2) N (fun v => g v • p v)
     (fun v v' h => Fin.ext (by rw [aevalInProof_81, aevalInProof_81] at h; omega)) le (by omega)
     fun v => ⟨(obj v).1.valuationStrictBound _, TransIsBigOCeilLtAddOneTheory.mapTopMapBot (obj v).2.1 _⟩
@@ -211,9 +211,9 @@ theorem housePoint : TypConditionCardConditionCondition := by
       rw [← SubmoduleMaskElimMaskData.resIdentity, show (ncardCard v • g v • y : A.M.F) = g v • ncardCard v • y from (A.toMassActSubmoduleSystemChainData.subgroupEquivNatAbsEq _ _ _).symm]
       refine ((SubmoduleMaskElimMaskData.distBound_3 P).dist_le_mul _ _).trans ?_
       rw [NNReal.coe_one, one_mul, _root_.dist_smul]
-      exact isOpenMemTarget v⟩
+      exact argumentInProof_479 v⟩
   have frames : ∀ P ∈ L.S.W, MatrixCondition_2 P (finsuppEqAdd w 0) → ∀ t, MatrixCondition_2 P (finsuppEqAdd w t) := fun P hP f t => by
-    obtain ⟨E, hE⟩ := evalEqZero_3 P hP
+    obtain ⟨E, hE⟩ := argumentInProof_464 P hP
     have := ((point L.S P _ E hP f hE.1).mvPolynomialDvdAeval (fun _ : Unit => false) (fun _ => true) (fun _ => t)
       ⟨fun _ _ _ => rfl, by simp⟩).1
     rwa [show matrixInProof_31 (fun _ : Unit => false) (fun _ => true) (fun _ => t) (finsuppEqAdd w 0) = finsuppEqAdd w t by
@@ -232,7 +232,7 @@ theorem housePoint : TypConditionCardConditionCondition := by
   have height : A.D (C.ringHomBound u) ≤ k * (D + L.κ₁ * Real.log u + (c + 1 : ℕ) * L.h) := by
     obtain ⟨P, hP, h, inj, unit, hx⟩ := M.cardInProof_4 good
       (lt_of_le_of_lt (mul_le_mul_of_nonneg_right (by push_cast; linarith) un.lamBinEntropy_2.2.2.2) un.lamBinEntropy_2.2.2.1)
-    obtain ⟨E, distInProof_12⟩ := evalEqZero_3 P hP
+    obtain ⟨E, distInProof_12⟩ := argumentInProof_464 P hP
     have hE : ZModCondition ((P.1 : ℕ) ^ n) Z E (90 * L.π) := ⟨distInProof_12.1, distInProof_12.2.trans (by linarith)⟩
     have hx := hx.trans un.placeForm.2.1
     have hm : ArithmeticProofFramework.totalRank (A.M.Sub Unit) = 1 := A.eNNRealLeMetric
@@ -242,12 +242,12 @@ theorem housePoint : TypConditionCardConditionCondition := by
       normLeEval.1 (normLeEval.2.trans (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity) ok.sum 2)
         (mul_nonneg (Nat.cast_nonneg _) L.S.hValueNonneg_3)))
     have hr := fun t => ((point L.S P _ E hP (frames P hP h.1 t) hE.1).metric (arithmeticAllDegreesForm_4 j) (arithmeticAllDegreesForm_4 j)).2
-    have existsMatrixFull : ∀ (a : subgroupEquiv) (x : A.M.F), radius (a • x) = radius x := fun a x =>
+    have existsMatrixFull : ∀ (a : mixedRenamingGroup) (x : A.M.F), radius (a • x) = radius x := fun a x =>
       (pow_left_inj₀ (valueNonneg _) (valueNonneg _) two_ne_zero).1 (by rw [← matrixEqPow, ← matrixEqPow]; exact A.toMassActSubmoduleSystemChainData.matrixIdentity_34 a x x)
     have tendstoGtAtTop := (half_pos valueNeZero_21).trans_le lo
     have low := powLeMul_13 hP hE.1 h.1 inj unit (onePointInfinite P hP h E hE).1 (onePointInfinite P hP h E hE).2 hx mulMemOfReal tendstoGtAtTop small
       (fun v => (SubmoduleMaskElimMaskData.resIdentity_3 P _).trans (existsMatrixFull _ y)) fun t => ⟨(hr t).1, (hr t).2.1⟩
-    have statement_eq_proof_type : radius (A.resInProof P (C.ringHomBound u)).shiftByNegFirstMoment = radius (C.ringHomBound u).shiftByNegFirstMoment := by
+    have argumentInProof_159 : radius (A.resInProof P (C.ringHomBound u)).shiftByNegFirstMoment = radius (C.ringHomBound u).shiftByNegFirstMoment := by
       rw [L2Filtration.shiftByNegFirstMoment, SubmoduleMaskElimMaskData.resIdentity_2, ← SubmoduleMaskElimMaskData.resIdentity_9, SubmoduleMaskElimMaskData.resIdentity_3, L2Filtration.shiftByNegFirstMoment]
     have up : radius (C.ringHomBound u).shiftByNegFirstMoment ≤ k * (valuationLtOne L.S (arithmeticAllDegreesForm_4 j) 0 + (c * L.ε + L.ε / 2)) := by
       have triImpl : radius (A.resInProof P (C.ringHomBound u)) ≤ _ + RadialMetricAction.radius (k • L.S.mvPolynomialEqAeval (finsuppEqAdd w u) (arithmeticAllDegreesForm_4 j) P E) :=
@@ -258,16 +258,16 @@ theorem housePoint : TypConditionCardConditionCondition := by
       refine (Finset.sum_le_sum (g := fun v : Fin (K + 2) => (ncardCard v : ℝ) * radius y + 2) fun v _ => ?_).trans_eq ?_
       · have triImpl : radius (p v) ≤ _ + RadialMetricAction.radius (ncardCard v • y) := dist_triangle (p v) (ncardCard v • y) 0
         rw [valuationIdentity_3] at triImpl
-        linarith [L2Filtration.rBound_2 hm (g v • p v), existsMatrixFull (g v) (p v), isOpenMemTarget v]
+        linarith [L2Filtration.rBound_2 hm (g v • p v), existsMatrixFull (g v) (p v), argumentInProof_479 v]
       · rw [Finset.sum_add_distrib, ← Finset.sum_mul, minEqQ]
         simp
         ring
-    rw [statement_eq_proof_type] at low
+    rw [argumentInProof_159] at low
     have mvPolynomialInProof := L.S.hValueNonneg_3
-    have mvPolynomialInProof_4 := mulBoundInProof_15 (S := ∑ v, radius (g v • p v).shiftByNegFirstMoment) (valueNonneg _) k.coe_nonneg (by linarith [un.placeForm.1]) valueNeZero_21 lo up
+    have argumentInProof_490 := mulBoundInProof_15 (S := ∑ v, radius (g v • p v).shiftByNegFirstMoment) (valueNonneg _) k.coe_nonneg (by linarith [un.placeForm.1]) valueNeZero_21 lo up
       (by linarith [mul_le_mul_of_nonneg_right sumBound_17 tendstoGtAtTop.le]) (by positivity) G₁ G₂
     have law := L.S.bGt.aevalEqAlgebraMap.mvPolynomialInProof_4 C u u0 neg
-    have := mul_le_mul_of_nonneg_left mvPolynomialInProof_4 (Real.log_natCast_nonneg u)
+    have := mul_le_mul_of_nonneg_left argumentInProof_490 (Real.log_natCast_nonneg u)
     have one := mul_le_mul_of_nonneg_right (show (1 : ℝ) ≤ 2 + K / 2 by linarith) un.height.1
     rw [algebraMapIdentity_6] at this ⊢
     push_cast at law ⊢
@@ -278,8 +278,8 @@ theorem housePoint : TypConditionCardConditionCondition := by
     (by rw [← NNReal.coe_pos, algebraMapIdentity_6]; positivity) (L.S.bGt.aevalEqAlgebraMap.height C u ne).1 height
     (M.mono good le_rfl fun P hP h => ⟨frames P hP h.1.1 u, fun E hE => by
       rw [SubReadSurjReadData.mvPolynomialEqAeval, (L.S.cont P hP).matrixNeZero.smul E _ k _ hE.1 (frames P hP h.1.1 u)]
-      exact placeForm P hP ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.trans un.placeForm.2.1⟩ E hE⟩) evalEqZero_3 hElimGt.1
-    (le_trans (show eventProbability (fun ω => ∃ α, Z α ω ≠ Z α ω) ≤ 0 by simp [ResidueGeometry.eventProbability]) hAlgebraMapNeZero_2.le)
+      exact placeForm P hP ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.trans un.placeForm.2.1⟩ E hE⟩) argumentInProof_464 hElimGt.1
+    (le_trans (show eventProbability (fun ω => ∃ α, Z α ω ≠ Z α ω) ≤ 0 by simp [ResidueGeometry.eventProbability]) argumentInProof_406.le)
     ⟨⟨fun _ _ => rfl, Function.surjective_id⟩, fun _ _ => rfl⟩ ok.card ok.sum
   refine ⟨y', obj', ?_⟩
   rwa [show c * L.ε + L.ε / 2 + L.ε / 2 = ((c + 1 : ℕ) : ℝ) * L.ε by push_cast; ring] at coeffEqAeval

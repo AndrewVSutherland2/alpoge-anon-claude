@@ -115,7 +115,7 @@ theorem measurableLtMul (hγ : IsBoundedWeight p γ) {δ : ℝ≥0} (hδ : 0 < �
 theorem realUniv (hγ : IsBoundedWeight p γ) : AevalIdentityCondition_3 B N s y γ := by
   set R := √(B.m.real Set.univ)
   set C : ℝ := (3 + Fintype.card (OnePoint (ZMod p))) * (N.card * p * R)
-  have isOpenMemTarget : ∀ δ : ℝ≥0, 0 < δ →
+  have argumentInProof_479 : ∀ δ : ℝ≥0, 0 < δ →
       dist (fibZMod p N (fun v => natDegreeNeEval B γ v ⊞₂ y v) s) (aevalIdentity_3 B N s γ ⊞₂ fibZMod p N y s) ≤ δ * C := fun δ hδ => by
     obtain ⟨κ, n, hκ, h⟩ := measurableLtMul hγ hδ
     obtain ⟨hγ', e⟩ := toNNRealGt_2 B N s hy hκ (fun j => j * δ) n
@@ -137,7 +137,7 @@ theorem realUniv (hγ : IsBoundedWeight p γ) : AevalIdentityCondition_3 B N s y
     ring
   have lim : Tendsto (fun δ : ℝ≥0 => (δ : ℝ) * C) (𝓝[>] 0) (𝓝 0) := by
     simpa using ((NNReal.continuous_coe.mul_const C).tendsto 0).mono_left nhdsWithin_le_nhds
-  exact dist_le_zero.1 (ge_of_tendsto lim (eventually_nhdsWithin_of_forall isOpenMemTarget))
+  exact dist_le_zero.1 (ge_of_tendsto lim (eventually_nhdsWithin_of_forall argumentInProof_479))
 
 omit hy in
 theorem aevalIdentityIdentity_14 (hγ : IsBoundedWeight p γ) : fibZMod p N (natDegreeNeEval B γ) s = aevalIdentity_3 B N s γ := by

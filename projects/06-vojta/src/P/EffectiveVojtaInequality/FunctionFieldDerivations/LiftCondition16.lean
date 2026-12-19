@@ -3,7 +3,7 @@ import P.EffectiveVojtaInequality.FunctionFieldDerivations.VojtaBound
 noncomputable section
 namespace Arithmetic.AllDegreesForm.UniformVojtaSteps.ExplicitInequalitiesImpl
 open AbcStatement NumberField Height MvPolynomial Module Arithmetic.V
-open Arithmetic.V.EffectiveForm (ValuationCondition Lift Bounded Exceptional TangentImpl matrixDet_3 NumberFieldQuotOfSizeCondition)
+open Arithmetic.V.EffectiveForm (IsGrowthFunction Lift Bounded Exceptional TangentImpl matrixDet_3 NumberFieldQuotOfSizeCondition)
 open Fintype (card)
 
 private def l1InProof {σ : Type} (P : MvPolynomial σ ℤ) : ℕ := ∑ a ∈ P.support, (P.coeff a).natAbs
@@ -61,18 +61,18 @@ private theorem boundedDegree_31 {σ : Type} {g : ℕ} {P Q : MvPolynomial σ �
       _ ≤ 2 ^ g + 2 ^ g := Nat.add_le_add hQ.2 hP.2
       _ = 2 ^ (g + 1) := by ring
 
-private theorem addBound_4 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b + 2 ≤ G b :=
+private theorem addBound_4 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b + 2 ≤ G b :=
   ((Nat.pow_one (b + 2)).symm.le.trans (Nat.pow_le_pow_right (by omega) (by omega))).trans (hG.2 b)
 
-private theorem cardBound_9 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : 2 * b ≤ G b := by
+private theorem cardBound_9 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : 2 * b ≤ G b := by
   have h : (b + 2) ^ 2 ≤ (b + 2) ^ (b + 2) := Nat.pow_le_pow_right (by omega) (by omega)
   have := hG.2 b
   nlinarith
 
-private theorem powLeSize {G : ℕ → ℕ} (hG : ValuationCondition G) {i j : ℕ} (h : i ≤ j) (b : ℕ) : G^[i] b ≤ G^[j] b :=
+private theorem powLeSize {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j : ℕ} (h : i ≤ j) (b : ℕ) : G^[i] b ≤ G^[j] b :=
   Monotone.monotone_iterate_of_le_map hG.1 (by have := addBound_4 hG b; omega) h
 
-private theorem cardLePow {G : ℕ → ℕ} (hG : ValuationCondition G) {g N : ℕ} (h : g ≤ N) :
+private theorem cardLePow {G : ℕ → ℕ} (hG : IsGrowthFunction G) {g N : ℕ} (h : g ≤ N) :
     (g + 1) * (1 + g * G g) + N ≤ G (G N) := by
   have hGLeM : G g ≤ G N := hG.1 h
   have hNM : N + 2 ≤ G N := addBound_4 hG N

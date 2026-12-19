@@ -24,11 +24,11 @@ theorem aevalEqEval_14 (v : τ → A) (a : matrixInProof_7 (N + 1) d → τ) (b 
   simp only [up, inrGtEqMatrix, map_sum, eval_monomial, map_mul, map_prod, map_pow, aeval_X]
   exact Finset.sum_congr rfl fun μ _ => by rw [Finsupp.prod_fintype _ _ fun _ => pow_zero _]; rfl
 theorem boundedDegree_13 (a : matrixInProof_7 (N + 1) d → τ) (b : Fin (N + 1) → τ) (h : N ≤ g) (h' : d ≤ g) : Bounded (T 5 g) (up a b) := by
-  refine boundedDegree_10 ((fromBlocksIdentity τ _ _ 0 0 0).2.2.2.2.2.2.2.2.2.2.2.2.1 _ _ fun μ _ => boundedDegree_11 (mvPolynomialBound_3 _) ((fromBlocksIdentity τ _ d 0 0 0).2.2.2.2.2.2.2.2.2.2.2.2.1 _ _ fun i _ =>
-    boundedDegree_10 ((fromBlocksIdentity τ τ 1 0 _ 0).2.2.2.2.2.2.2.1 (mvPolynomialBound_3 (b i)) _) ((mul_one _).trans_le (μ i.succ).is_le)).2).1 ?_
+  refine boundedDegree_10 ((boundedPolynomialClosure τ _ _ 0 0 0).2.2.2.2.2.2.2.2.2.2.2.2.1 _ _ fun μ _ => boundedDegree_11 (mvPolynomialBound_3 _) ((boundedPolynomialClosure τ _ d 0 0 0).2.2.2.2.2.2.2.2.2.2.2.2.1 _ _ fun i _ =>
+    boundedDegree_10 ((boundedPolynomialClosure τ τ 1 0 _ 0).2.2.2.2.2.2.2.1 (mvPolynomialBound_3 (b i)) _) ((mul_one _).trans_le (μ i.succ).is_le)).2).1 ?_
   have x : ∀ {j a}, a ≤ g → Le j (T 0 g) a := fun l => .subInProof_2 (l.trans (xBound_2 0 g))
-  refine cMFieldProperties 4 0 (.add (.add .ackBound (.mul (.lamInProof_2 (Finset.card_fin _).le (.add (x h) .ackBound)) (x h'))) (.lamInProof_2 ((Finset.card_filter_le _ _).trans_eq ?_)
-    (.pow (b := N + 2) (.add (x h') (b := 1) .ackBound) (.add (x h) .ackBound))))
+  refine le_T_of_tower_bound 4 0 (.add (.add .of_le_65536 (.mul (.lamInProof_2 (Finset.card_fin _).le (.add (x h) .of_le_65536)) (x h'))) (.lamInProof_2 ((Finset.card_filter_le _ _).trans_eq ?_)
+    (.pow (b := N + 2) (.add (x h') (b := 1) .of_le_65536) (.add (x h) .of_le_65536))))
   simp
 theorem isHomogeneousEqEval {v : τ → L} {v' : τ → F} (h : Specialises v v') {x : τ' → L} {x' : τ' → F} (q : ∀ i, ∃ p q : MvPolynomial τ ℤ,
     aeval v' q ≠ 0 ∧ aeval v q * x i = aeval v p ∧ aeval v' q * x' i = aeval v' p) : Specialises x x' := fun f e => by
@@ -113,11 +113,11 @@ theorem mvPolynomialEqZero {s q : ℕ} {c : Option (Fin q ⊕ Fin N) → L} {b :
 theorem logHeightLeFinrank_2 {s q : ℕ} {β : Fin s → L} {S : Fin q → Fin s} (f : B.FamImpl g (β ∘ S) β) (u : matrixInProof_7 (N + 1) d → Fin s) {μ : matrixInProof_7 (N + 1) d}
     (e : ∑ i, (μ i : ℕ) = d) (o : β (u μ) = 1) {w : Fin (N + 1) → L} (z : eval w (inrGtEqMatrix (β ∘ u)) = 0) (h : N ≤ g) (h' : d ≤ g) :
     AlgOfSize (T 11 g) (Sum.elim (β ∘ S) fun p : Fin N => w p.succ) (w 0) := by
-  refine exceptionalInProof_2 ?_ (cMFieldProperties 5 5 (C.monoLeSucc (a := T 5 g) (.add (j := 0) (.subInProof_2 le_rfl) .ackBound)))
+  refine exceptionalInProof_2 ?_ (le_T_of_tower_bound 5 5 (C.monoLeSucc (a := T 5 g) (.add (j := 0) (.subInProof_2 le_rfl) .of_le_65536)))
   choose H H0 CoeffWeightedHomogeneousComponent expSym_6 using f.2.2
   have c := f.2.1
   have t := xBound_2 5 g
-  have t' : 65536 ≤ T 5 g := containsSpecialLinear 5 g
+  have t' : 65536 ≤ T 5 g := isLarge_T 5 g
   have ub := boundedDegree_13 (τ := Option (Fin q ⊕ Fin N) ⊕ Fin s) (.inr ∘ u) (.inl ∘ submoduleInProof_59 q N) h h'
   generalize T 5 g = G at t t' ub
   let ρ : Fin s → Option (Fin q) → Option (Fin q ⊕ Fin N) ⊕ Fin s := fun l o => o.elim (.inr l) fun t => .inl (some (.inl t))
@@ -127,13 +127,13 @@ theorem logHeightLeFinrank_2 {s q : ℕ} {β : Fin s → L} {S : Fin q → Fin s
   obtain ⟨Y, y1Impl, y2, hRLeY⟩ : ∃ Y : Option (Option (Fin s)) → MvPolynomial (Option (Fin q ⊕ Fin N) ⊕ Fin s) ℤ, Y none = X (.inr (u μ)) - 1 ∧
       Y (some none) = up (.inr ∘ u) (.inl ∘ submoduleInProof_59 q N) ∧ ∀ l, Y (some (some l)) = rename (ρ l) (H l) :=
     existsElimAlgebraicIndependent _ _ _
-  obtain ⟨m, m0, submoduleInProof_8, toSubmoduleInProof_2⟩ := B.rel _ _ _ G G Y (by omega) (by
+  obtain ⟨m, m0, argumentInProof_510, toSubmoduleInProof_2⟩ := B.rel _ _ _ G G Y (by omega) (by
       rintro (_ | _ | l)
       exacts [y1Impl ▸ boundedDegree_10 (boundedDegree_17 (mvPolynomialBound_3 _) b1Impl) (by omega), y2 ▸ ub, hRLeY l ▸ boundedDegree_10 (boundedDegreeRename_3 (CoeffWeightedHomogeneousComponent l) _) t]) (by
       rintro Ω _ _ c ⟨b, r⟩ i
       have := mvPolynomialEqZero i (fun l => ⟨H l, H0 l, CoeffWeightedHomogeneousComponent l, by rw [← k, ← hRLeY]; exact r _⟩) u e ((aevalEqEval_14 (Sum.elim c b) (.inr ∘ u) (.inl ∘ submoduleInProof_59 q N)).symm.trans (y2 ▸ r _))
       simpa [y1Impl, this] using r none)
-  refine ⟨m, m0, submoduleInProof_8, toSubmoduleInProof_2 L _ ⟨β, ?_⟩⟩
+  refine ⟨m, m0, argumentInProof_510, toSubmoduleInProof_2 L _ ⟨β, ?_⟩⟩
   rintro (_ | _ | l)
   · simp [y1Impl, o]
   · rw [y2, aevalEqEval_14]

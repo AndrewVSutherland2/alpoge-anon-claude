@@ -13,9 +13,9 @@ variable {R R' j k n : ℕ} {a b : ℂ} {σ : Type}
 theorem aevalEqCoeff (h : IsAlgebraicSubringCondition R a) : IsAlgebraicSubringCondition (A j R) a := coeffGtLePow h (powIdentity_2 le_rfl)
 theorem auImpl (h : IsAlgebraicSubringCondition (A j R) a) (e : j ≤ k := by decide) : IsAlgebraicSubringCondition (A k R) a := coeffGtLePow h (monotoneIterateOfIdLeLtAckRightLe e)
 theorem inrGtEqMatrix {P : MvPolynomial σ ℂ} (h : matrixInProof_9 (A j R) P) (e : j ≤ k := by decide) : matrixInProof_9 (A k R) P := AckLeAckLtAckRightTheory.matrixInProof_46 h (monotoneIterateOfIdLeLtAckRightLe e)
-theorem intermediateFieldBound (B : ContainsSpecialLinearImpl (A j R)) (i : ℕ) (h : i ≤ 9999 := by omega) : (cardGt B).mvPolynomialInProof_3 i ≤ A (j + 1) R := (cardGtMvPolynomial B i h).trans_eq addEqAck.symm
+theorem intermediateFieldBound (B : IsLarge (A j R)) (i : ℕ) (h : i ≤ 9999 := by omega) : (cardGt B).mvPolynomialInProof_3 i ≤ A (j + 1) R := (cardGtMvPolynomial B i h).trans_eq addEqAck.symm
 section
-variable (B : ContainsSpecialLinearImpl R)
+variable (B : IsLarge R)
 include B
 theorem polynomialEqMatrix (p : IsAlgebraicSubringCondition (A j R) a) (q : IsAlgebraicSubringCondition (A j R) b) : IsAlgebraicSubringCondition (A (j + 1) R) (a * b) :=
   coeffGtLePow (AckLeAckLtAckRightTheory.subringCard_2 p q (coeffEqSupport B (by decide))) (((cardGt (factorialBound B (j := j))).mulEqDiagonal 0 4).trans (intermediateFieldBound _ 1))

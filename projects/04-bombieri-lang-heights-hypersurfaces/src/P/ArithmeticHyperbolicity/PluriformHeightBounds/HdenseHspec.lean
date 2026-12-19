@@ -22,23 +22,23 @@ theorem aevalEqZero_101 (hFI : CharZeroModelCondition_3) {k K : Type} [Field k] 
     [Algebra k F] [FiniteDimensional k F] :
     ∃ (H : MvPolynomial (Fin (Y.M + 1)) k) (d : ℕ), H.IsHomogeneous d ∧ aeval Y.x H ≠ 0 ∧
       ∀ y : Fin (Y.M + 1) → F, AdditiveToMulCondition Y y → aeval y H = 0 := by
-  obtain ⟨hp, ⟨hValueNeZero_18, g, hg, hLe_66⟩, -⟩ := id hf
+  obtain ⟨hp, ⟨argumentInProof_431, g, hg, hLe_66⟩, -⟩ := id hf
   let i₀ : Fin p := ⟨0, hp⟩
   let j : Fin (p + 1) := i₀.succ
-  have rEqZero : f 0 ≠ 0 := by
+  have argumentInProof_438 : f 0 ≠ 0 := by
     rintro h
-    apply hValueNeZero_18
+    apply argumentInProof_431
     simp [existsSubalgebraAlgebraicIndependent, h]
   have hT : (PiTensorProduct.tprod K fun _ => wedgeD k p τ : PluriForm k K p m) ≠ 0 := by
     rintro h
-    apply hValueNeZero_18
+    apply argumentInProof_431
     simp [existsSubalgebraAlgebraicIndependent, h]
   have hFEqMvPolynomial : f j = g i₀ * f 0 := by
     have h := hLe_66 i₀
     simp only [existsSubalgebraAlgebraicIndependent, smul_smul] at h
     exact smul_left_injective K hT h
   obtain ⟨e, q, c, hc, hq⟩ := mvPolynomialNeAeval_3 Y f
-  obtain ⟨G, valuationLtOne, hG, hEvalNeZero, hfin⟩ := hFI k K Y (countSize_4 Y) p m e τ f q c hk hf hc hq
+  obtain ⟨G, valuationLtOne, hG, argumentInProof_412, hfin⟩ := hFI k K Y (countSize_4 Y) p m e τ f q c hk hf hc hq
   have hS := hfin F ∅ (intermediateFieldInProof_41 k F)
   let T := (hS.image fun v => v i₀).toFinset
   refine ⟨G * q 0 * ∏ a ∈ T, mvPolynomialInProof_626 (minpoly k a) (q j) (q 0),
@@ -46,9 +46,9 @@ theorem aevalEqZero_101 (hFI : CharZeroModelCondition_3) {k K : Type} [Field k] 
   · exact (hG.mul (hq 0).1).mul (IsHomogeneous.prod _ _ _ fun a _ => mvPolynomialIsHomogeneous_30 _ (hq j).1 (hq 0).1)
   · have h0 : aeval Y.x (q 0) ≠ 0 := by
       rw [(hq 0).2]
-      exact mul_ne_zero hc rEqZero
+      exact mul_ne_zero hc argumentInProof_438
     simp only [map_mul, map_prod]
-    refine mul_ne_zero (mul_ne_zero hEvalNeZero h0) (Finset.prod_ne_zero_iff.mpr fun a _ => ?_)
+    refine mul_ne_zero (mul_ne_zero argumentInProof_412 h0) (Finset.prod_ne_zero_iff.mpr fun a _ => ?_)
     rw [aevalIdentity_380 Y.x _ _ _ h0]
     refine mul_ne_zero (pow_ne_zero _ h0) fun h => ?_
     have ha : IsIntegral k a := Algebra.IsIntegral.isIntegral a

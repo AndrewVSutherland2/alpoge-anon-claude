@@ -55,11 +55,11 @@ theorem xMembership_34 (h : ∀ t ∈ T p, B D.L t x = 0) : x ∈ T p := (coeffI
     ⟨eqOrNeExactsMem p j _ _ (submoduleMembership_5 i), fun k => by
       rw [evalInProof, (singleInProof_14 _ i).2, map_smul, evenRankSingleEq, h _ (coeffIffXIdentity p _ _ (coeffIffSubmoduleMembershipMem p j k)), map_zero, map_zero, LinearMap.zero_apply, zero_add]⟩
   exact ⟨σ c, by rw [evenRankSingleEq, ← e, mapMulMulVecEq]⟩
-theorem sumIdentity_313 (a : t ∈ T p) (j) : ∃ c : Fin (p.r j) → ℂ, ∀ v x, arithmeticRoth (p.P j) v x → B D.L t x = (∑ k, v k * c k) • x := by
+theorem sumIdentity_313 (a : t ∈ T p) (j) : ∃ c : Fin (p.r j) → ℂ, ∀ v x, MemRootSpace (p.P j) v x → B D.L t x = (∑ k, v k * c k) • x := by
   choose c e using (coeffIff p).1 a j
   exact ⟨_, fun v x h => h.tor (fun i => (e (.refl ℂ) i).symm) fun i => ⟨c (cjImpl.trans (.refl ℂ)) i, by
     rw [show (p.P j).f i = _ from (triImpl _).SubringMonoCondition i (.refl ℂ), map_smul, ← e, smul_comm]⟩⟩
-theorem detPos_2 {a b : ℂ} (h : B D.L t x = a • x) (h' : B D.L t y = b • y) (d : a + b ≠ 0) : x ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ y = 0 := by
+theorem detPos_2 {a b : ℂ} (h : B D.L t x = a • x) (h' : B D.L t y = b • y) (d : a + b ≠ 0) : x ⬝ᵥ killingMatrix D.L ℂ *ᵥ y = 0 := by
   have := vecMulTransposeDotProductMulVecEq (L := D.L) t x y
   rw [← fderivIdentityEvalEq, ← fderivIdentityEvalEq, h, h', smul_dotProduct, mulVec_smul, dotProduct_smul, eq_neg_iff_add_eq_zero, ← add_smul] at this
   exact (smul_eq_zero.1 this).resolve_left d
@@ -79,11 +79,11 @@ theorem mvPolynomialInProof_380 (s : SubalgebraInsertCondition V) (a : x ∈ V) 
 theorem memSupMapAdd : SubalgebraInsertCondition (logLeSubmodule x ⊔ injectiveNeSubmatrix x) := fun σ w a => by
   obtain ⟨u, b, c, d, rfl⟩ := mem_sup.1 a
   rw [map_add]
-  exact add_mem_sup (comapSubmodule_16 σ u b) (comapSubmodule_16 σ c d)
+  exact add_mem_sup (rangeLeStar_galoisStable σ u b) (rangeLeStar_galoisStable σ c d)
 section
-variable {v : Fin (p.r j) → ℤ} (h : arithmeticRoth (p.P j) v x)
+variable {v : Fin (p.r j) → ℤ} (h : MemRootSpace (p.P j) v x)
 include h
-theorem subInProof_6 : ∀ i, ∃ u, (u = v ∨ u = -v) ∧ arithmeticRoth (p.P j) u (univIdentity_2 x i) := Fin.forall_fin_two.2 ⟨⟨_, .inl rfl, h⟩, _, .inr rfl, h.cjImpl⟩
+theorem subInProof_6 : ∀ i, ∃ u, (u = v ∨ u = -v) ∧ MemRootSpace (p.P j) u (univIdentity_2 x i) := Fin.forall_fin_two.2 ⟨⟨_, .inl rfl, h⟩, _, .inr rfl, h.cjImpl⟩
 theorem idealIdentity (i) : univIdentity_2 x i ∈ W (p.P j) := (subInProof_6 h i).choose_spec.2.1
 theorem mapMulVecEq (i) : cartanMatrixIdentity x i ∈ W (p.P j) := submoduleMembership_11 h.1 h.cjImpl.1
 theorem degreeEqValuation (a : t ∈ T p) (σ i) : ∃ c : ℂ, B D.L t (S σ (univIdentity_2 x i)) = c • S σ (univIdentity_2 x i) :=
@@ -104,9 +104,9 @@ include v0
 theorem disjointCen : logLeSubmodule x ⊓ T p = ⊥ := eq_bot_iff.2 fun w a => mulEqZero D.mem (coeffIffXIdentity p cjImpl) (fun w b => mvPolynomialEqSum (valueEqZero_345 (comapIdentityMembership_3 p) b)) w a.2 fun t b => by
   obtain ⟨l, analyticAtInProof⟩ := valueNeZero_143 (p.P j) v0
   rw [← toBilin'_apply']
-  refine nMembership_9 ((toBilin' (isKillingDistinct D.L ℂ)).flip t) (N := ⊥) (fun σ i => ?_) a.1
+  refine nMembership_9 ((toBilin' (killingMatrix D.L ℂ)).flip t) (N := ⊥) (fun σ i => ?_) a.1
   obtain ⟨u, c, e⟩ := subInProof_6 h i
-  show toBilin' (isKillingDistinct D.L ℂ) (S σ (univIdentity_2 x i)) t = 0
+  show toBilin' (killingMatrix D.L ℂ) (S σ (univIdentity_2 x i)) t = 0
   rw [toBilin'_apply']
   refine detPos_2 (t := S σ (differentiableAtGtIntegral (p.P j) l)) (by rw [← mulVecDotProductEq_2, e.2, mapMulMulVecEq]) ((valueEqZero_345 (coeffIffXIdentity p σ _ (coeffIffSubmoduleMembershipMem p j l)) b).trans (zero_smul ℂ t).symm) ?_
   rcases c with rfl | rfl <;> simpa [neg_vecMul] using analyticAtInProof
@@ -114,7 +114,7 @@ variable (x0 : x ≠ 0)
 include x0
 theorem univIdentityMemSpan (σ) (a : A.valuationSubringInProof E σ (.refl ℂ)) (i) : S σ (univIdentity_2 x i) ∈ span ℂ (Set.range (univIdentity_2 x)) := by
   obtain ⟨q, R⟩ := cardEqNatDegree D.mem (eqOrNeExactsMem p j)
-  have matrixInProof_104 : ∀ u y, u = v ∨ u = -v → arithmeticRoth (p.P j) u y → y ∈ span ℂ (Set.range (univIdentity_2 x)) := by
+  have matrixInProof_104 : ∀ u y, u = v ∨ u = -v → MemRootSpace (p.P j) u y → y ∈ span ℂ (Set.range (univIdentity_2 x)) := by
     rintro _ y (rfl | rfl) a
     · obtain ⟨c, rfl⟩ := R.line _ _ _ v0 h x0 a
       exact smul_mem _ c (subset_span ⟨0, rfl⟩)
@@ -132,7 +132,7 @@ theorem addSubgroupInProof_5 : ∀ t ∈ logLeSubmodule x ⊔ injectiveNeSubmatr
     (neg_mem (memSupMapAddMem h w (traceEqMul_2 h e') u (mem_sup_left c)))
   rw [LinearMap.flip_apply, evenRankSingleEq, symmApplyApplyApplySymmApplyEq]
   by_cases c : A.valuationSubringInProof E (σ.trans ρ.symm) (.refl ℂ)
-  · exact comapSubmoduleSubmoduleMem ρ (germFilter (univIdentityMemSpan h v0 x0 _ c i) (subset_span ⟨k, rfl⟩))
+  · exact conj_mem_rangeLeStar_of_mem_span ρ (germFilter (univIdentityMemSpan h v0 x0 _ c i) (subset_span ⟨k, rfl⟩))
   · exact mvPolynomialEqSum ((congrArg (S ρ) ((triImpl _).mvPolynomialNeAeval (p.mulEqPow_2 j).1 c (idealIdentity h i) (idealIdentity h k))).trans (map_zero _))
 theorem mvPolynomialInProof : B D.L x (S cjImpl x) ≠ 0 := fun z => by
   obtain ⟨l, analyticAtInProof⟩ := valueNeZero_143 (p.P j) v0
@@ -142,22 +142,22 @@ theorem mvPolynomialInProof : B D.L x (S cjImpl x) ≠ 0 := fun z => by
     rw [e]
     exact smul_mem _ c (subset_span ⟨i, rfl⟩)
   rw [← toBilin'_apply']
-  refine nMembership_8 (toBilin' (isKillingDistinct D.L ℂ) x) (N := ⊥) (Fin.forall_fin_two.2 ⟨?_, ?_⟩) a <;> rw [mem_bot, toBilin'_apply']
+  refine nMembership_8 (toBilin' (killingMatrix D.L ℂ) x) (N := ⊥) (Fin.forall_fin_two.2 ⟨?_, ?_⟩) a <;> rw [mem_bot, toBilin'_apply']
   · exact detPos_2 (h.2 l) (h.2 l) (add_self_eq_zero.not.2 analyticAtInProof)
   · have := vecMulTransposeDotProductMulVecEq (L := D.L) x (differentiableAtGtIntegral (p.P j) l) (S cjImpl x)
     rw [← fderivIdentityEvalEq, ← fderivIdentityEvalEq, evalEqCoeff_2, h.2, z, mulVec_zero, dotProduct_zero, neg_dotProduct, neg_inj, smul_dotProduct] at this
     exact (smul_eq_zero.1 this).resolve_left analyticAtInProof
 theorem finrankDim_2 : finrank ℂ ↥(logLeSubmodule x ⊔ injectiveNeSubmatrix x) = 3 * finrank ℂ ↥((logLeSubmodule x ⊔ injectiveNeSubmatrix x) ⊓ T p) := by
   obtain ⟨q, R⟩ := cardEqNatDegree D.mem (eqOrNeExactsMem p j)
-  obtain ⟨d, zilberPinkConjectureEqToL⟩ := R.dim D.mem (p.mulEqPow_2 j).1 p.cm
+  obtain ⟨d, argumentInProof_167⟩ := R.dim D.mem (p.mulEqPow_2 j).1 p.cm
   obtain ⟨l, analyticAtInProof⟩ := valueNeZero_143 (p.P j) v0
-  have d2 := zilberPinkConjectureEqToL 2 (univIdentity_2 x) (LinearIndependent.pair_iff.2 fun a b e => by
+  have d2 := argumentInProof_167 2 (univIdentity_2 x) (LinearIndependent.pair_iff.2 fun a b e => by
     have := congrArg (B D.L (differentiableAtGtIntegral (p.P j) l)) e
     rw [map_add, map_smul, map_smul, h.2, h.cjImpl.2, map_zero, smul_comm a, smul_comm b, eq_neg_of_add_eq_zero_right e, smul_neg,
       ← neg_smul, ← add_smul, smul_smul, smul_eq_zero_iff_left x0, mul_eq_zero] at this
     obtain rfl := this.resolve_left (by simpa [neg_vecMul] using analyticAtInProof)
     exact ⟨rfl, Or.resolve_right (by simpa using e) (valueNeZero_22 (σ := cjImpl) x0)⟩) (idealIdentity h) (univIdentityMemSpan h v0 x0)
-  have d1 := zilberPinkConjectureEqToL 1 (cartanMatrixIdentity x) (linearIndependent_unique_iff.2 (mvPolynomialInProof h v0 x0)) (mapMulVecEq h) fun σ a _ => by
+  have d1 := argumentInProof_167 1 (cartanMatrixIdentity x) (linearIndependent_unique_iff.2 (mvPolynomialInProof h v0 x0)) (mapMulVecEq h) fun σ a _ => by
     rw [cartanMatrixIdentity, mulVecDotProductEq_2]; exact germFilter (univIdentityMemSpan h v0 x0 σ a 0) (univIdentityMemSpan h v0 x0 σ a 1)
   have := finrank_sup_add_finrank_inf_eq (logLeSubmodule x) (injectiveNeSubmatrix x)
   rw [eq_bot_iff.2 ((inf_le_inf_left _ (traceEqMul_2 h)).trans (disjointCen h v0).le), finrank_bot, d1, d2] at this
@@ -205,7 +205,7 @@ theorem uEqZero_15 {q u} (R : MemLineSpanInclData (p.P j) q) (z : B D.L (S σ.sy
     rw [aMembership]
     exact Commute.isNilpotent_mul_left (ext_iff_mulVec.2 fun w => by rw [← mulVec_mulVec, ← mulVec_mulVec]; exact R.mvPolynomialNeAeval _ w) n0
   have w1Impl : ad D.L ℝ D.y₀ *ᵥ w = 0 := injectiveComapIdentity (by rw [comapIdentityIdentity_3, hw, evenRankSingleEq, z, map_zero]; exact funext fun _ => rfl)
-  have w2Impl : w ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ w = 0 := ofReal_eq_zero.1 (by
+  have w2Impl : w ⬝ᵥ killingMatrix D.L ℝ *ᵥ w = 0 := ofReal_eq_zero.1 (by
     rw [comapIdentityIdentity_13, hw, mulVecDotProductEq_14, traceIdentity, (isNilpotent_trace_of_isNilpotent ((Commute.refl _).isNilpotent_mul_left n1)).eq_zero, map_zero])
   obtain rfl := AdelicGaloisAction.hMulEqZero_9.zEqZero_4 (mem_connectedComponentIn D.mem) w1Impl w2Impl.ge
   rw [show q *ᵥ A.idealEqFinrank u = 0 from by_contra fun z => valueNeZero_22 z (hw.symm.trans (funext fun _ => rfl)), sub_zero] at z1Impl
@@ -213,7 +213,7 @@ theorem uEqZero_15 {q u} (R : MemLineSpanInclData (p.P j) q) (z : B D.L (S σ.sy
   obtain rfl | e := eq_or_ne j i
   · rw [evenRankSingleEq, mapRatCastMatrixEq, z1Impl _ (submoduleMembership_5 c), map_zero]
   · exact fderivEqZero p e (integralBoundIff.2 a) (toFunFinsupp p i ρ c)
-theorem rNeDistBound (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (al : p.ForAllDataInProof) {v} (v0 : v ≠ 0) (rtImpl : SubmonoidMatrixSubmoduleIdealData (p.A j) v) (h : arithmeticRoth (p.P j) v x) (x0 : x ≠ 0)
+theorem rNeDistBound (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (al : p.ForAllDataInProof) {v} (v0 : v ≠ 0) (rtImpl : SubmonoidMatrixSubmoduleIdealData (p.A j) v) (h : MemRootSpace (p.P j) v x) (x0 : x ≠ 0)
     (m0 : v ⬝ᵥ (p.P j).μ σ ≠ 0) : ∃ U, ValuationPrimesFinrankCondition D.y₀ (aevalIff_2 (T p)) U ∧ S σ x ∈ integralBound U := by
   have e1 := integralBoundEqV a2 (memSupMapAdd (x := x))
   have mvPolynomialBound_2 : S σ x ∈ integralBound (aevalIff_2 (logLeSubmodule x ⊔ injectiveNeSubmatrix x)) := e1.ge (mem_sup_left (submoduleSubsetSpanMem_5 σ ⟨0, rfl⟩))

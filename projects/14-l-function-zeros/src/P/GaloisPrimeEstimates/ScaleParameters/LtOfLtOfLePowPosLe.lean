@@ -21,8 +21,8 @@ theorem unfoldMeasureRealMonoLe {A B : MixedSampleSpace → Prop} (h : ∀ ω, A
 theorem PairMemDomUpperData.coneIdentity_20 {n : ℕ} {a : ℕ → ℝ → ℝ≥0} (ha : MeasurableCondition n a) (ha1Impl : ∀ m μ, a m μ ≤ 1)
     (P : Nat.Primes) {Δ : Type} {V : MixedSampleSpace → Δ} (hV : Loc V) {E : MixedSampleSpace → ZMod ((P : ℕ) ^ n)} (hE : IsUniformLocal E)
     (hi : Indep E V) (κ : Δ → ZMod ((P : ℕ) ^ n)) :
-    w.coneImpl P n a (fun ω => E ω + κ (V ω)) ⊞₂ entropyFiltration (w.A.res P) V = w.coneImpl P n a E ⊞₂ entropyFiltration (w.A.res P) V := by
-  unfold PairMemDomUpperData.coneImpl
+    w.localDigitFiltration P n a (fun ω => E ω + κ (V ω)) ⊞₂ entropyFiltration (w.A.res P) V = w.localDigitFiltration P n a E ⊞₂ entropyFiltration (w.A.res P) V := by
+  unfold PairMemDomUpperData.localDigitFiltration
   split_ifs with h7
   · rw [← (w.core P).rangeStepEq hV, ← (w.core P).coneIdentityMatrixEq, ← (w.core P).coneIdentityMatrixEq]
     congr 1

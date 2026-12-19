@@ -113,10 +113,10 @@ theorem evalEqPolynomial_2 [CharP A p] (g : Polynomial (WittVector p A)) {n : �
 
 theorem leInductionBase [CharP A p] (g : Polynomial (WittVector p A)) {n : ℕ} (hn : 0 < n) {θ : WittVector p A}
     (h0 : rowInProof n (g.eval θ) 0) (hu : IsUnit (((Polynomial.derivative g).eval θ).coeff 0)) {k l : ℕ}
-    (existsDenCast : k ≤ l) : rowInProof (n + k) (isHomogeneousEqMatrix g n θ l) (isHomogeneousEqMatrix g n θ k) := by
-  induction l, existsDenCast using Nat.le_induction with
+    (argumentInProof_398 : k ≤ l) : rowInProof (n + k) (isHomogeneousEqMatrix g n θ l) (isHomogeneousEqMatrix g n θ k) := by
+  induction l, argumentInProof_398 using Nat.le_induction with
   | base => exact fun _ _ => rfl
-  | succ l existsDenCast ih =>
+  | succ l argumentInProof_398 ih =>
     have s := (evalPolynomialIdentity g (j := n + l) (by omega) (evalEqPolynomial_2 g hn h0 hu l).1
       ((evalEqPolynomial_2 g hn h0 hu l).2.2 ▸ hu)).2
     exact fun i hi => (s i (by omega)).trans (ih i hi)

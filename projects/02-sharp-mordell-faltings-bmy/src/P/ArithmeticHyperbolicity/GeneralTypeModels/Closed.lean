@@ -1,5 +1,5 @@
 import P.ArithmeticHyperbolicity.GeneralTypeModels.ModelIndependentRatiosCondition
-import P.ArithmeticHyperbolicity.GeneralTypeModels.IsOpenContDiffOnCondition
+import P.ArithmeticHyperbolicity.GeneralTypeModels.ExactTopFormOnCompactAtlas
 import P.ArithmeticHyperbolicity.GeneralTypeModels.PrimeSpectrumOneLeMul
 
 noncomputable section
@@ -109,7 +109,7 @@ def AddSubmonoidTotalDegreeCondition (X : Model L K) (c : Fin t → K) (y : Fin 
     (∀ l, z l ∈ X.localRingImpl b q ∧ ∀ w ∈ X.localRingImpl b q, D l w ∈ X.localRingImpl b q) ∧ srcStrictBound D c y ∈ X.localRingImpl b q ∧
       ∀ l, consInProof_2 D c y (z l) * ∏ i ∈ Finset.univ.erase l, z i ∈ X.localRingImpl b q
 
-def BoundedDegreeImpl : Prop := ∀ (K : Type) [Field K] [Algebra ℂ K] (p t : ℕ) (c : Fin t → K) (y : Fin t → Fin p → K),
+def ExistsSmoothModelFormRegular : Prop := ∀ (K : Type) [Field K] [Algebra ℂ K] (p t : ℕ) (c : Fin t → K) (y : Fin t → Fin p → K),
   (∀ p', p = p' + 1 → DerivationModelCondition_2 p') → Nonempty (Model ℂ K) → HasTrdeg ℂ K (p + 1) → ValuationSubringAlgebraMapCondition_2 (natDegreeIdentity ℂ c y) →
     ∃ X : Model ℂ K, SmoothChartCondition X ∧ AddSubmonoidTotalDegreeCondition X c y
 

@@ -111,11 +111,11 @@ theorem relHclosed (hA : CharZeroIdealCondition_9) (hB : SubmoduleCardCondition_
     rw [← pderivEqRename, hc v hvImpl, sub_self]
   have hinj : ∀ v ∈ S, Ψ v = 0 → v = 0 := by
     intro v hvImpl h0
-    have hValueNeZero : pderivInProof_4 φ v π = 0 := congr_fun h0 none
+    have argumentInProof_428 : pderivInProof_4 φ v π = 0 := congr_fun h0 none
     have ht0Impl : ∀ j, v (t j) = 0 := fun j => congr_fun h0 (some j)
     have hq0Impl : ∀ a ∈ q, pderivInProof_4 φ v a = 0 := fun a ha => by
       obtain ⟨c', hc'⟩ := aevalIdentityBound_7 a ha
-      rw [hc' v hvImpl, hValueNeZero, mul_zero]
+      rw [hc' v hvImpl, argumentInProof_428, mul_zero]
     have hAevalIdentity_4 : ∀ g, pderivInProof_4 φ v (rename t g) = 0 := fun g => by
       rw [pderivEqRename]; simp [ht0Impl]
     funext k

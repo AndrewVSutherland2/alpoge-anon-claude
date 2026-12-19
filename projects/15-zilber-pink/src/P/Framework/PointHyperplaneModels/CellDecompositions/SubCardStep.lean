@@ -43,7 +43,7 @@ theorem submonoidEndBound_17 {I : Type} [Fintype I] {e c : BinaryForms.TopIntSmu
   let w : I → ℤ := fun k => signType (p ^ i) (τ (C.m k)) ((p : ℝ) ^ f * C.a k)
   let w' : I → ℤ := fun k => signType (p ^ i') 0 ((p : ℝ) ^ f * C.a k)
   have hx : ∀ k, |x k| ≤ (ϱ * p ^ f : ℕ) := C.powBoundInProof_187 (p := p) f
-  have hY : C.finrankIdentityLowRange C.m (C.subInProof_91 x (ϱ * p ^ f) (X.supportMemIdeal (toZeroMatrix (0 : K)) _)) :=
+  have hY : C.finrankIdentityLowRange C.m (C.subInProof_91 x (ϱ * p ^ f) (X.truncComap (toZeroMatrix (0 : K)) _)) :=
     SubalgebraEndIdemSupportIdentityData_3.hsSumIff fun n => submoduleSystemSub_11 X (by rw [SubalgebraEndIdemSupportIdentityData_3.mulEqInter_2, Set.inter_self])
       (fun q => iffSubEnd.2 (hXe _ (C.comapBound n) q)) _ _
   have r' := C.inlConditionGtSignType h h₁ h₂ f i' g'
@@ -54,11 +54,11 @@ theorem submonoidEndBound_17 {I : Type} [Fintype I] {e c : BinaryForms.TopIntSmu
   have e₂ := SubalgebraEndIdemSupportIdentityData_3.submonoidEndIdentity_5 p (w := w) hx f i hX (fun k => signTypeNonneg (hp i) (hτ _).1 _) hc₂
   have hcrImpl := C.inlConditionGt (f := fun m k => ⌊(p : ℝ) ^ (f + i) * C.a k + τ m⌋) hc fun k =>
       C.inlConditionGtPow h h₁ h₂ (f + i) (hτ _) ((g₁ k).trans s₁)
-  have isOpenMemTarget := C.stepLeMul hc₂ hcrImpl (fun k hk =>
+  have argumentInProof_479 := C.stepLeMul hc₂ hcrImpl (fun k hk =>
       (C.addEqSignType hN (hp i) (hτ _) ((powInclusion p f i₀).trans g₀) hδ₀ hk).symm.trans
         (by congr 1; rw [cast]; ring)) (X.pull (powPosOut_4 K p i)) (γ := toZeroMatrix (0 : K))
     (by simp [matrixEqOne_2])
-  simp only [← submonoidEndEqPull p f i hX, e₂] at isOpenMemTarget
+  simp only [← submonoidEndEqPull p f i hX, e₂] at argumentInProof_479
   have hSupportMonomialIdentity_16 : ∀ n : ℤ, (supportMonomial_3 p h f 0 ϱ).z'.step n = C.E {k | n ≤ (-x) k} := fun n => by
     simpa [x, le_neg (a := n)] using (C.inlConditionGtPow h h₁ h₂ f (θ := 0) ⟨le_rfl, one_pos⟩
       ((powInclusion p f i').trans g')).stepIdentity_8 (-n)
@@ -77,7 +77,7 @@ theorem submonoidEndBound_17 {I : Type} [Fintype I] {e c : BinaryForms.TopIntSmu
   simp only [subCardStep, hSupportMonomialIdentity_16]
   rw [r'.subInProof_27, e', e₀]
   refine (RealValuedLattice.relBound_4 _ _ _).trans
-    ((add_le_add core ((C.subBoundSubLe _ _ _).trans isOpenMemTarget)).trans ?_)
+    ((add_le_add core ((C.subBoundSubLe _ _ _).trans argumentInProof_479)).trans ?_)
   nlinarith [(by positivity : (0 : ℝ) ≤ (ϱ * p ^ f : ℕ))]
 
 theorem submonoidEndBound_2 (ϱ f : ℕ) {X : SaturatedFamily M} (hX : X.HasFiniteDegree) {η : ℝ} (hη : 0 < η) :

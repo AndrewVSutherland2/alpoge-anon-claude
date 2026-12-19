@@ -25,12 +25,12 @@ theorem den [Algebra F L] [Fintype ι] (ρ : P → L) (h1 : (1 : L) ∈ range ρ
       obtain ⟨C, a⟩ := a
       obtain ⟨C', b⟩ := b
       exact ⟨C + C', (pow_add (Submodule.span F (range ρ)) C C').symm ▸ Submodule.mul_mem_mul a b⟩
-  have totalDegreeIffEval : ∀ i, ∃ s ∈ Algebra.adjoin F (range ρ), s ≠ 0 ∧ s * w i ∈ Algebra.adjoin F (range ρ) := fun i => by
+  have argumentInProof_518 : ∀ i, ∃ s ∈ Algebra.adjoin F (range ρ), s ≠ 0 ∧ s * w i ∈ Algebra.adjoin F (range ρ) := fun i => by
     obtain ⟨r, hr, s, hs, e⟩ := mem_adjoin_iff_div.1 (hw i)
     by_cases z : s = 0
     · exact ⟨1, one_mem _, one_ne_zero, by rw [e, z, div_zero, mul_zero]; exact zero_mem _⟩
     · exact ⟨s, hs, z, by rw [e, mul_div_cancel₀ _ z]; exact hr⟩
-  choose s hs s0 equivPerm using totalDegreeIffEval
+  choose s hs s0 equivPerm using argumentInProof_518
   obtain ⟨C₀, h₀⟩ := ev _ (prod_mem fun i (_ : i ∈ Finset.univ) => hs i)
   have e2 : ∀ i, ∃ C, (∏ j, s j) * w i ∈ Submodule.span F (range ρ) ^ C := fun i => ev _ (by
     rw [← Finset.prod_erase_mul _ _ (Finset.mem_univ i), mul_assoc]

@@ -1,4 +1,4 @@
-import P.AbcPolynomialMethod.BinaryFormValueBounds.LogCondition
+import P.AbcPolynomialMethod.BinaryFormValueBounds.AuxParamE
 
 section
 
@@ -6,7 +6,7 @@ noncomputable section
 namespace ExplicitBounds.RothTheorem
 open Arithmetic Arithmetic.Roth MvPolynomial
 
-theorem lamNonneg_10 {n d k K h e t₀ : ℕ} {κ logInProof_23 ly J lam s : ℝ} (hG : ArithmeticRothCondition_8 n d k K
+theorem lamNonneg_10 {n d k K h e t₀ : ℕ} {κ logInProof_23 ly J lam s : ℝ} (hG : FormBoundParams n d k K
     h e t₀ κ) (hlH : 0 < logInProof_23)
     (hLogBound_51 : logInProof_23 ≤ ly) (hJImpl : J = 4 * ((d : ℝ) + 2) * logInProof_23) (hlam : lam = logInProof_23 / J) (hs : s = 1 / ((K : ℝ) +
         e)) :
@@ -36,7 +36,7 @@ theorem lamNonneg_10 {n d k K h e t₀ : ℕ} {κ logInProof_23 ly J lam s : ℝ
   rw [h4]
   linarith
 
-theorem lamNonneg_8 {n d k K h e t₀ : ℕ} {κ logInProof_23 lx ly J lam s : ℝ} (hG : ArithmeticRothCondition_8 n d k
+theorem lamNonneg_8 {n d k K h e t₀ : ℕ} {κ logInProof_23 lx ly J lam s : ℝ} (hG : FormBoundParams n d k
     K h e t₀ κ) (hlH : 0 < logInProof_23)
     (hLogLeLx : logInProof_23 ≤ lx) (hLogBound_51 : logInProof_23 ≤ ly) (hJImpl : J = 4 * ((d : ℝ) + 2) * logInProof_23) (hlam : lam = logInProof_23 / J)
     (hs : s = 1 / ((K : ℝ) + e)) :

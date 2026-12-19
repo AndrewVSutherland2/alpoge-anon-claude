@@ -4,7 +4,7 @@ import P.EffectiveAbelianVarieties.HermiteReduction.DiagPosIsSymmDiagonal
 
 namespace Arithmetic.AbelianHeights
 
-theorem coneCondition_6 (hC : Arithmetic.WittVectorMethod.Core.CardCondition_11) : MatrixSiegelCondition_4 :=
+theorem coneCondition_6 (hC : Arithmetic.WittVectorMethod.Core.CardCondition_11) : ThetaNullHeightBound :=
   ltOrGeIntervalCases_2 actFactorHboundUnfold aIdentity_102
     (coneCondition_13 hC coneCondition_14) diagPosIsSymmDiagonal
 

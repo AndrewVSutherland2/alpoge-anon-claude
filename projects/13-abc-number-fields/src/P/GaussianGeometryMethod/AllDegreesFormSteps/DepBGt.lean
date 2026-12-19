@@ -105,7 +105,7 @@ theorem depVar : DepConditionCondition_15 := by
     obtain ⟨β, hβ⟩ := hw.2
     have hq4 := sumBound_64 (fun l => (hS.hDepPos l).2) K.S.κ K.S.hValueNonneg_3 s t β hβ
     rw [hvdef, Real.coe_toNNReal _ (sq_nonneg _), transvectionInProof_6]
-    obtain ⟨k1Impl, -⟩ := hK.zilberPinkHeightsIdentity
+    obtain ⟨k1Impl, -⟩ := hK.kappa_bounds
     linarith
   have hv0Impl : (0 : ℝ) < v := lt_of_lt_of_le (by positivity) hvImpl
   have hValuationEqZeroLtIff_3 : 0 < v := by exact_mod_cast hv0Impl
@@ -218,14 +218,14 @@ private theorem powBoundInProof_309 {A : SubmoduleMaskElimMaskData} {n : ℕ} {K
 
 theorem varArithmeticDep_9 : DepConditionCondition_19 := by
   intro finishInProof A n ι _ _ K dep τ a hK _ T T' U U' ϱ realInProof_38 c c' hT
-  have algebraMapGt := finishInProof K.S
+  have argumentInProof_449 := finishInProof K.S
   obtain ⟨hTMembership_2, natDegreeLeIffCoeffEqZeroCoeffEq, addMembership⟩ := hT
   have hD := hK.valuePos_12
   have hμ := hK.valueNonneg_10
   refine ⟨fun hLamBound_3 hc => ?_, fun hT' hcc => ?_⟩
   · have hc' : (c : ℝ) ≤ c' := by exact_mod_cast hc
     exact ⟨hTMembership_2, natDegreeLeIffCoeffEqZeroCoeffEq.trans (mul_le_mul_of_nonneg_right hc' hD.le),
-      algebraMapGt.mono addMembership (mul_le_mul_of_nonneg_right hc' hμ) fun P _ hP E hE => (hP E hE).trans hLamBound_3⟩
+      argumentInProof_449.mono addMembership (mul_le_mul_of_nonneg_right hc' hμ) fun P _ hP E hE => (hP E hE).trans hLamBound_3⟩
   obtain ⟨hHTInProof_2, hHTInProof_3, hHTInProof⟩ := hT'
   obtain ⟨hsum, hsup, hinf, bsup, hBsupBGt⟩ := K.S.bGt.box.sup T T' hTMembership_2 hHTInProof_2
   have hε : (0 : ℝ) < 1 / (K.Q : ℝ) ^ 60 := by
@@ -237,10 +237,10 @@ theorem varArithmeticDep_9 : DepConditionCondition_19 := by
       ((c + c' + 1 : ℕ) : ℝ) * K.μ := by
     push_cast
     linarith
-  have hAndIdentity_2 := algebraMapGt.and (algebraMapGt.and addMembership hHTInProof) (algebraMapGt.hMulGt bsup hsum hε)
-  have hAndIdentity := algebraMapGt.and (algebraMapGt.and addMembership hHTInProof) (algebraMapGt.hMulGt hBsupBGt hsum hε)
-  refine ⟨⟨SubmoduleMaskElimMaskData.submoduleSystemSup hTMembership_2 hHTInProof_2, ?_, algebraMapGt.mono hAndIdentity_2 count fun P _ hP E hE => ?_⟩,
-    ⟨SubmoduleMaskElimMaskData.submoduleSystemInf hTMembership_2 hHTInProof_2, ?_, algebraMapGt.mono hAndIdentity count fun P _ hP E hE => ?_⟩⟩
+  have hAndIdentity_2 := argumentInProof_449.and (argumentInProof_449.and addMembership hHTInProof) (argumentInProof_449.hMulGt bsup hsum hε)
+  have hAndIdentity := argumentInProof_449.and (argumentInProof_449.and addMembership hHTInProof) (argumentInProof_449.hMulGt hBsupBGt hsum hε)
+  refine ⟨⟨SubmoduleMaskElimMaskData.submoduleSystemSup hTMembership_2 hHTInProof_2, ?_, argumentInProof_449.mono hAndIdentity_2 count fun P _ hP E hE => ?_⟩,
+    ⟨SubmoduleMaskElimMaskData.submoduleSystemInf hTMembership_2 hHTInProof_2, ?_, argumentInProof_449.mono hAndIdentity count fun P _ hP E hE => ?_⟩⟩
   · push_cast
     linarith
   · linarith [addBound_39 (A.polynomialIdentity P T) (A.polynomialIdentity P T') (U P E) (U' P E),
@@ -272,7 +272,7 @@ variable {A : SubmoduleMaskElimMaskData} {n : ℕ} {ι : Type} [Fintype ι] [Dec
   {dep : ι → ℕ} {τ : ι → ℝ≥0}
 
 private theorem depGe (hR : ArithmeticCondition_7) (hF : DepMatrixDepCondition) {a : DepPrimesMatrixDepData K dep τ} (hK : K.LamLowDepData)
-    (V : a.DepSubMembershipFinDepData) {g : subgroupEquiv} {z : ι → K.C → ℤ} {s t : FamElimInrDepNilData dep → ℝ≥0} (hst : ∀ β, s β ≤ 1 ∧ t β ≤ 1)
+    (V : a.DepSubMembershipFinDepData) {g : mixedRenamingGroup} {z : ι → K.C → ℤ} {s t : FamElimInrDepNilData dep → ℝ≥0} (hst : ∀ β, s β ≤ 1 ∧ t β ≤ 1)
     (hoff : subalgebraMvPolynomial (submoduleInProof_21 g a.F) (eNNRealIdentity (matrixDep_3 K dep z) a.F) K.π) :
     K.subsemiringMvPolynomial a.F (matrixDep_4 K dep z) (((1 : ℕ) : ℝ≥0) • G.wt dep s t) (g • V.x s t) ((1 : ℕ) * K.erImpl 52)
       90 1 := by
@@ -287,7 +287,7 @@ private theorem depGe (hR : ArithmeticCondition_7) (hF : DepMatrixDepCondition) 
   simpa using h₂
 
 private theorem stepSpecialisesElim (hS : DepCondition_7) {a : DepPrimesMatrixDepData K dep τ} (hK : K.LamLowDepData)
-    (depInProof_133 : DepTauCardDepData K dep τ) (V : a.DepSubMembershipFinDepData) {g : subgroupEquiv} {z : ι → K.C → ℤ} {s t : FamElimInrDepNilData dep → ℝ≥0} (l : ℤ)
+    (depInProof_133 : DepTauCardDepData K dep τ) (V : a.DepSubMembershipFinDepData) {g : mixedRenamingGroup} {z : ι → K.C → ℤ} {s t : FamElimInrDepNilData dep → ℝ≥0} (l : ℤ)
     (hw : DepCondition_2 s t)
     (h : K.subsemiringMvPolynomial a.F (matrixDep_4 K dep z) (((1 : ℕ) : ℝ≥0) • G.wt dep s t) (g • V.x s t)
       ((1 : ℕ) * K.erImpl 52) 90 1) :
@@ -299,7 +299,7 @@ private theorem stepSpecialisesElim (hS : DepCondition_7) {a : DepPrimesMatrixDe
 
 theorem depSubgroupEquiv : DepConditionCondition_21 := by
   intro hR hF hP hS hO A n ι _ _ K dep τ a hK depInProof_133 V
-  have existsMatrixFull : ∀ (g : subgroupEquiv) z s t (l : ℤ), DepCondition_2 s t →
+  have existsMatrixFull : ∀ (g : mixedRenamingGroup) z s t (l : ℤ), DepCondition_2 s t →
       subalgebraMvPolynomial (submoduleInProof_21 g a.F) (eNNRealIdentity (matrixDep_3 K dep z) a.F) K.π →
       a.submoduleInProof_47 (A.cardPos_2 g ((V.x s t).step l)) (specialisesElim K z s t l) (1 / (K.Q : ℝ) ^ 32) 3 ∧
       (s ≤ t → a.submoduleInProof_47 (A.cardPos_2 g ((V.x s t).step l)) (specialisesElim K 0 s t l) (1 / (K.Q : ℝ) ^ 32) 3) := by

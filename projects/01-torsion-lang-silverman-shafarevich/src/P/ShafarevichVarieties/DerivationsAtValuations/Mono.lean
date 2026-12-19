@@ -27,11 +27,11 @@ theorem den {ι : Type} [Fintype ι] {y : ι → L} {n : ℕ} (c : Fintype.card 
     have q := (b2Impl i).nsmul e
     rwa [nsmul_eq_mul, ← mul_assoc, ← Nat.cast_mul, mul_comm e, ← he] at q
 
-theorem aevalIdentity_201 (submoduleInProof_8 : AevalCondition_4) {s N : ℕ} (h : GL (Fin N) L) (w : Matrix (Fin N) (Fin N) L) (F : LieSubmoduleSubmoduleCondition_2 s N L) :
+theorem aevalIdentity_201 (argumentInProof_510 : AevalCondition_4) {s N : ℕ} (h : GL (Fin N) L) (w : Matrix (Fin N) (Fin N) L) (F : LieSubmoduleSubmoduleCondition_2 s N L) :
     aevalInProof ((h⁻¹).val * w) (aevalInProof h.val F) = aevalInProof w F := by
-  rw [(submoduleInProof_8 s N L F).2.1, ← Matrix.mul_assoc, Units.mul_inv, Matrix.one_mul]
+  rw [(argumentInProof_510 s N L F).2.1, ← Matrix.mul_assoc, Units.mul_inv, Matrix.one_mul]
 
-theorem sMemEval (submoduleInProof_8 : AevalCondition_4) (sh : SmoothHypersurfaces.NumberFieldExpCondition) (de : SmoothHypersurfaces.PrimeCharPCondition) (existsCastSubmatrix : CharZeroAevalCondition) (fl : ValuationSubringSubgroupCondition) (sf : ValuationSubringPerfectField) (cardIdentityEqZero : NumberFieldFinrankCondition_108)
+theorem sMemEval (argumentInProof_510 : AevalCondition_4) (sh : SmoothHypersurfaces.NumberFieldExpCondition) (de : SmoothHypersurfaces.PrimeCharPCondition) (argumentInProof_466 : CharZeroAevalCondition) (fl : ValuationSubringSubgroupCondition) (sf : ValuationSubringPerfectField) (cardIdentityEqZero : NumberFieldFinrankCondition_108)
     (ta : lamInProof) (sl : AddSubmonoidCoeffCondition) {a : ℕ} (ha : 0 < a) (b s N n d r : ℕ) : ∃ c₂ c₃ c₄ diagonalInProof_6 : ℕ, ∀ (K L : Type) [Field K] [NumberField K]
       [Field L] [NumberField L] [Algebra K L] [IsGalois ℚ L] (M : ℕ) (H : ℝ) (F : LieSubmoduleSubmoduleCondition_2 s N K) (h : GL (Fin N) L), finrank ℚ L ≤ r →
       0 < M → 1 ≤ H → ArithmeticActionMvPolynomial n d a b F → (∀ O : ValuationSubring K, O.valuation (M : K) = 1 → SubgroupConditionComapCondition n d a b O F) →
@@ -45,8 +45,8 @@ theorem sMemEval (submoduleInProof_8 : AevalCondition_4) (sh : SmoothHypersurfac
   refine ⟨c₂, c₃, c₄, diagonalInProof_6, ?_⟩
   intro K L _ _ _ _ _ _ M H F h hr hM hH hF hG hT
   have hH0 : (0 : ℝ) ≤ H := by linarith
-  have hF' : ArithmeticActionMvPolynomial n d a b (map (algebraMap K L) F) := ((existsCastSubmatrix s N n d a b K F).2 L _).2 hF
-  have hF0 : ArithmeticActionMvPolynomial n d a b (aevalInProof h.val (map (algebraMap K L) F)) := (((existsCastSubmatrix s N n d a b L _).1 hF').1 h).1
+  have hF' : ArithmeticActionMvPolynomial n d a b (map (algebraMap K L) F) := ((argumentInProof_466 s N n d a b K F).2 L _).2 hF
+  have hF0 : ArithmeticActionMvPolynomial n d a b (aevalInProof h.val (map (algebraMap K L) F)) := (((argumentInProof_466 s N n d a b L _).1 hF').1 h).1
   have z : ∀ p : (L ≃ₐ[K] L) × Fin N × Fin N, CardNatAbsCondition (c₃ * H ^ c₃) (((h⁻¹).val * h.val.map p.1) p.2.1 p.2.2) := by
     rintro ⟨σ, i, j⟩
     let f : L →+* L := (σ : L →+* L)
@@ -58,7 +58,7 @@ theorem sMemEval (submoduleInProof_8 : AevalCondition_4) (sh : SmoothHypersurfac
     let u : GL (Fin N) L := h⁻¹ * Matrix.GeneralLinearGroup.map f h
     have euImpl : u.val = (h⁻¹).val * h.val.map f := rfl
     have e1 : aevalInProof u.val (aevalInProof h.val (map (algebraMap K L) F)) = map f (aevalInProof h.val (map (algebraMap K L) F)) := by
-      rw [euImpl, aevalIdentity_201 submoduleInProof_8, ((submoduleInProof_8 s N L _).2.2.2.2.2.1 L f).1, e0]
+      rw [euImpl, aevalIdentity_201 argumentInProof_510, ((argumentInProof_510 s N L _).2.2.2.2.2.1 L f).1, e0]
     exact h3 L _ u H hr hH hF0.valueEqZero_17 hF0.trans (fun α => ⟨size (hT α) hH, by
       rw [e1, coeff_map]
       exact size (conj (hT α) f) hH⟩) i j
@@ -78,7 +78,7 @@ theorem sMemEval (submoduleInProof_8 : AevalCondition_4) (sh : SmoothHypersurfac
       (hG _ (comapEqOne_2 O _ _ (by rw [map_natCast]; exact v1)))).2.2 L O rfl)
       (by rw [Units.val_one, C_1, one_mul]; exact hW O v2)).2 rfl)
   refine ⟨γ, fun α => ((sh K _).2.2 L _).2.1 ?_⟩
-  rw [← coeff_map, ((submoduleInProof_8 s N K F).2.2.2.2.2.1 L (algebraMap K L)).1, ← aevalIdentity_201 submoduleInProof_8 h]
+  rw [← coeff_map, ((argumentInProof_510 s N K F).2.2.2.2.2.1 L (algebraMap K L)).1, ← aevalIdentity_201 argumentInProof_510 h]
   refine (h2 L _ _ hF0.valueEqZero_17 (hH.trans (le_add_of_nonneg_right (by positivity)))).1 _
     (fun α => mono (hT α) (le_add_of_nonneg_right (by positivity))) (fun i j => mono (hγ i j) ?_) α
   have h7 := mul_le_mul t1 realInProof_52 (Nat.cast_nonneg D) (by positivity)
@@ -91,13 +91,13 @@ end NsmulGeneralLinearGroupTheory
 
 theorem submoduleHFConditionMap : InrGtFlowData → SmoothHypersurfaces.CharZeroValuationSubringCondition → SmoothHypersurfaces.NumberFieldExpCondition → SmoothHypersurfaces.PrimeCharPCondition → SmoothHypersurfaces.NumberFieldFinrankCondition_60 → CharZeroAevalCondition → ValuationSubringSubgroupCondition → ValuationSubringPerfectField → CharZeroValuationSubringCondition_16 →
     NumberFieldFinrankCondition_108 → lamInProof → AddSubmonoidCoeffCondition → ∀ a b, 0 < a → NumberFieldFinrankCondition_208 a b → NumberFieldFinrankCondition_6 a b := by
-  intro k _ sh de submoduleInProof_71 existsCastSubmatrix fl sf fg cardIdentityEqZero ta sl a b ha ge s N n d r
-  have submoduleInProof_8 := k.aevalInProof
+  intro k _ sh de submoduleInProof_71 argumentInProof_466 fl sf fg cardIdentityEqZero ta sl a b ha ge s N n d r
+  have argumentInProof_510 := k.aevalInProof
   obtain ⟨q, q0, hq⟩ := fg s N d
   obtain ⟨c₀, h0⟩ := ge s N n d r
   obtain ⟨c₁, h1⟩ := submoduleInProof_71 c₀
   obtain ⟨c₆, h6Impl⟩ := sl.2 s N d
-  obtain ⟨c₂, c₃, c₄, diagonalInProof_6, h3⟩ := NsmulGeneralLinearGroupTheory.sMemEval submoduleInProof_8 sh de existsCastSubmatrix fl sf cardIdentityEqZero ta sl ha b s N n d c₁
+  obtain ⟨c₂, c₃, c₄, diagonalInProof_6, h3⟩ := NsmulGeneralLinearGroupTheory.sMemEval argumentInProof_510 sh de argumentInProof_466 fl sf cardIdentityEqZero ta sl ha b s N n d c₁
   have powerSeriesCoeff_14 : HFCondition fun X => (c₆ : ℝ) * ((c₀ : ℝ) * ((q : ℝ) * X) ^ c₀) ^ c₆ :=
     (HFCondition.const c₆).mul (((HFCondition.const c₀).mul (((HFCondition.const q).mul HFCondition.idImpl).pow c₀)).pow c₆)
   have p3Impl := (HFCondition.const c₃).mul (powerSeriesCoeff_14.pow c₃)
@@ -124,12 +124,12 @@ theorem submoduleHFConditionMap : InrGtFlowData → SmoothHypersurfaces.CharZero
     exact_mod_cast this
   have hH : (1 : ℝ) ≤ c₀ * ((q : ℝ) * ((M : ℝ) * |(discr K : ℝ)|)) ^ c₀ :=
     one_le_mul_of_one_le_of_one_le hc0 (one_le_pow₀ (one_le_mul_of_one_le_of_one_le (by exact_mod_cast q0) hX))
-  have hF' : SupportElimInrCondition d (map (algebraMap K L') F) := ((submoduleInProof_8 s N K F).2.2.2.2.2.1 L' _).2.2.2.2 d hF.valueEqZero_17
+  have hF' : SupportElimInrCondition d (map (algebraMap K L') F) := ((argumentInProof_510 s N K F).2.2.2.2.2.1 L' _).2.2.2.2 d hF.valueEqZero_17
   let g' : GL (Fin N) L' := Matrix.GeneralLinearGroup.map (algebraMap L L') g
   have e1 : aevalInProof g'.val (map (algebraMap K L') F) = map (algebraMap L L') (aevalInProof g.val (map (algebraMap K L) F)) := by
-    rw [((submoduleInProof_8 s N L _).2.2.2.2.2.1 L' _).1, map_map, eK]
+    rw [((argumentInProof_510 s N L _).2.2.2.2.2.1 L' _).1, map_map, eK]
     rfl
-  obtain ⟨t, ht, hBB, hT⟩ := (h6Impl L' (aevalInProof g'.val (map (algebraMap K L') F)) _ (((submoduleInProof_8 s N L' _).2.2.2.1 d hF').1 _) hH).2 hF.pos (by
+  obtain ⟨t, ht, hBB, hT⟩ := (h6Impl L' (aevalInProof g'.val (map (algebraMap K L') F)) _ (((argumentInProof_510 s N L' _).2.2.2.1 d hF').1 _) hH).2 hF.pos (by
     intro α
     rw [e1, coeff_map]
     exact ((sh L _).2.2 L' _).1.2 (hS α))
@@ -137,7 +137,7 @@ theorem submoduleHFConditionMap : InrGtFlowData → SmoothHypersurfaces.CharZero
   let h : GL (Fin N) L' := ⟨(t : L') • g'.val, (t : L')⁻¹ • (g'⁻¹).val, by
     rw [Matrix.smul_mul, Matrix.mul_smul, smul_smul, mul_inv_cancel₀ hb', one_smul, Units.mul_inv], by
     rw [Matrix.smul_mul, Matrix.mul_smul, smul_smul, inv_mul_cancel₀ hb', one_smul, Units.inv_mul]⟩
-  rw [← ((submoduleInProof_8 s N L' _).2.2.2.1 d hF').2.1] at hT
+  rw [← ((argumentInProof_510 s N L' _).2.2.2.1 d hF').2.1] at hT
   obtain ⟨γ, hγ⟩ := h3 K L' M _ F h hL' hM (le_trans (by exact_mod_cast ht) hBB) hF hG hT
   exact ⟨γ, fun α => NsmulGeneralLinearGroupTheory.mono (hγ α) (hc _ hX).2⟩
 

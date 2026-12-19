@@ -184,12 +184,12 @@ theorem finitePlaceBound (ω : LogForms ρ) {F : Type} [Field F] [NumberField F]
       if P w then Real.log (Ideal.absNorm w.maximalIdeal.asIdeal) else 0).Finite :=
     hFinitePlaceEqBy_3.subset fun w hw => hbig (by
       by_contra h
-      refine hw (if_neg fun hMvPolynomialEqZero_2 => h (hP w hMvPolynomialEqZero_2)))
+      refine hw (if_neg fun argumentInProof_415 => h (hP w argumentInProof_415)))
   rw [logStrictBound_6]
   refine finsum_le_finsum hSupportGt_3 hSupportGt_5 fun w => ?_
-  by_cases hMvPolynomialEqZero_2 : P w
-  · rw [if_pos hMvPolynomialEqZero_2, if_pos (hP w hMvPolynomialEqZero_2)]
-  · rw [if_neg hMvPolynomialEqZero_2]
+  by_cases argumentInProof_415 : P w
+  · rw [if_pos argumentInProof_415, if_pos (hP w argumentInProof_415)]
+  · rw [if_neg argumentInProof_415]
     split_ifs
     · exact hLogBound_38 w
     · exact le_rfl

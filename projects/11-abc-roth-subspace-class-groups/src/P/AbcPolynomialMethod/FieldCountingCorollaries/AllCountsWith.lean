@@ -1,4 +1,4 @@
-import P.AbcPolynomialMethod.FieldCountingCorollaries.SzpiroCount
+import P.AbcPolynomialMethod.FieldCountingCorollaries.FieldCountsAndClassGroupTorsion
 
 section
 

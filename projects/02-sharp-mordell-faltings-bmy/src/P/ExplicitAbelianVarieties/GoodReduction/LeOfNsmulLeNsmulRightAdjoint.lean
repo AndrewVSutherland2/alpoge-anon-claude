@@ -112,10 +112,10 @@ theorem AdjointSymSquareLeOfNsmulLeNsmulData.powDistinct (p : AdjointSymSquareLe
   have : IsLocalRing A.toSubring := inferInstanceAs (IsLocalRing A)
   have r₀ : r ≠ 0 := by omega
   choose l hl using b.generatesEqP hW hr
-  obtain ⟨logLeNatAbs, two, pow⟩ := hasStrictFDerivAtIdentity A
+  obtain ⟨argumentInProof_481, two, pow⟩ := hasStrictFDerivAtIdentity A
   obtain ⟨f, hf⟩ :
     ∃ f : FinInProof (Fin h) → _, ∀ {z ν}, GeneratesInProof A.toSubring (intermediateFieldInProof_18 W κ (r ^ 2) z) ν →
-      logLeNatAbs ν = f z :=
+      argumentInProof_481 ν = f z :=
         ⟨_, fun {z ν} k => le_antisymm ((two _ k.1 _ (hl z).1).2.2 (k.presheafMemLocalRing (hl z).2.1))
         ((two _ (hl z).1 _ k.1).2.2 (k.2.1 _))⟩
   have le {x y z ξ η ν} (a : GeneratesInProof A.toSubring (intermediateFieldInProof_18 W κ (r ^ 2) x) ξ)

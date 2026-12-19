@@ -42,21 +42,21 @@ end closedSubMembership
 theorem closedSubMembership : ArithmeticConditionCondition_42 := by
   intro k L Ω F _ _ _ _ _ _ t ht C Φ
   have := ht.closed
-  choose subMembership hlev using C.cont
+  choose argumentInProof_508 hlev using C.cont
   refine ⟨?_, ?_⟩
   ·
-    let inlInr_2 : IntermediateField L⟮t⟯ Ω := ⨆ u : Φ, (subMembership u.1).1
-    have h0 : FiniteDimensional L⟮t⟯ inlInr_2 := closedSubMembership.finiteDimensionalIntermediateField_8 fun u : Φ => subMembership u.1
+    let inlInr_2 : IntermediateField L⟮t⟯ Ω := ⨆ u : Φ, (argumentInProof_508 u.1).1
+    have h0 : FiniteDimensional L⟮t⟯ inlInr_2 := closedSubMembership.finiteDimensionalIntermediateField_8 fun u : Φ => argumentInProof_508 u.1
     have := C.N.2
     let N' : GenElimCondition L t := ⟨C.N.1 ⊔ inlInr_2, IntermediateField.finiteDimensional_sup _ _⟩
     have hle : C.N.1 ≤ N'.1 := le_sup_left
     refine ⟨⟨N', C.X, C.ρ.comp (closedSubMembership.mulIdentity_44 hle), fun γ c => C.heightConjectureIffRoot _ c, fun γ => C.fix _,
-      fun f => ⟨subMembership f, fun γ hγ => hlev f _ hγ⟩⟩, rfl, hle, fun γ u hu => ?_⟩
+      fun f => ⟨argumentInProof_508 f, fun γ hγ => hlev f _ hγ⟩⟩, rfl, hle, fun γ u hu => ?_⟩
     show C.ρ (closedSubMembership.mulIdentity_44 hle γ) u = u
     refine hlev u _ fun a ha => ?_
     rw [closedSubMembership.mulIdentityIdentity_5]
     refine closedSubMembership.aIdentity_129 γ ?_
-    exact le_sup_right (a := C.N.1) ((le_iSup (fun u : Φ => (subMembership u.1).1) ⟨u, hu⟩) ha)
+    exact le_sup_right (a := C.N.1) ((le_iSup (fun u : Φ => (argumentInProof_508 u.1).1) ⟨u, hu⟩) ha)
   · intro b w z hw
     have hnc : ∀ c : Ω, z ≠ algebraMap Ω F c := by
       intro c hc
@@ -76,10 +76,10 @@ theorem closedSubMembership : ArithmeticConditionCondition_42 := by
     choose sep hsep using hs
     let S : Finset F :=
       insert z (Finset.univ.image fun p : Fin (n + 1) × Fin (n + 1) => sep p.1 p.2)
-    refine ⟨⟨⨆ f : S, (subMembership f.1).1, closedSubMembership.finiteDimensionalIntermediateField_8 fun f : S => subMembership f.1⟩,
+    refine ⟨⟨⨆ f : S, (argumentInProof_508 f.1).1, closedSubMembership.finiteDimensionalIntermediateField_8 fun f : S => argumentInProof_508 f.1⟩,
       fun γ hγ algebraMapInProof_147 => ?_⟩
     have hfix : ∀ f ∈ S, C.ρ γ f = f := fun f hf =>
-      hlev f γ fun a ha => hγ a ((le_iSup (fun f : S => (subMembership f.1).1) ⟨f, hf⟩) ha)
+      hlev f γ fun a ha => hγ a ((le_iSup (fun f : S => (argumentInProof_508 f.1).1) ⟨f, hf⟩) ha)
     let w' : Valuation F ℝ≥0 := w.comap (C.ρ γ : F →+* F)
     have hg : ContinuousOnPtsCondition b.1 w' z := by
       intro c

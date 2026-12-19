@@ -15,8 +15,8 @@ open ArithmeticProofFramework.ZerosVariant
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.CoeffCondition
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.CoeffCondition
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -51,7 +51,7 @@ theorem existsNeZeroLeRfl_7 (cH c₂ cF : ℕ) : ∃ c₀ : ℕ, ∀ c : ℕ, c�
             ∀ τ', y τ' = 0 ∨ (IsPolarToInvariants (y τ') ∧ w.IsHomogeneousSubalgebraCondition (y τ') (sc₂.T ^ cH) (g.β * sc₂.T ^ cH) sc₁.e) := by
   obtain ⟨c₀, hc₀⟩ := CardEqNatCardHundredTheory.cardBound_108 (L := L) cH c₂ cF
   refine ⟨c₀, fun c hc w sc g σ κ _ _ iA tA S q _ J Θ _ _ _ X V Ps s h sc₂ hI sc₁ h₁ hT₁ hτ₁ he₁ hee liftInProof_38 hG₂
-    differentiableOnEqExp matrixInProof_954 hNeInProof => ?_⟩
+    argumentInProof_397 matrixInProof_954 hNeInProof => ?_⟩
   haveI := hNeInProof
   have hq : ∀ α, (Fintype.card w.D : ℝ) * Real.log (q α) ≤ sc.T := fun α => (J α 1).hCardBound
   obtain ⟨prodMulDistribHprod, hCardBound_12, hcard, hdT⟩ := hc₀ c hc w sc g σ κ iA tA S q Θ X V Ps s h hq sc₂ hI
@@ -108,7 +108,7 @@ theorem existsNeZeroLeRfl_7 (cH c₂ cF : ℕ) : ∃ c₀ : ℕ, ∀ c : ℕ, c�
     · rw [hn₂]; exact (J γ τ').of_applyInProof
     · rw [hn₂]; exact ValLastIfFalseTheory.measurableCondition_28 σ iA tA S h.depth sc.nBound x τ'
   obtain ⟨Λ, nonnegativeLeMax, hzeroImpl⟩ := PairMemDomUpperData.FamImpl.partEqZero w (sc := sc₂) (sc' := sc₁) inrInProof_2 ha0 matrixMorGt hω (hT₁ ▸ hc)
-    (hω₁.trans hω₂.symm) (hn₁.trans hn₂.symm) hτ₁ (hCoeffMemExpBound_2.trans hPowBound_84.symm) hT₁.ge hst hε he differentiableOnEqExp hN hG hPrimrecSuccIdentity
+    (hω₁.trans hω₂.symm) (hn₁.trans hn₂.symm) hτ₁ (hCoeffMemExpBound_2.trans hPowBound_84.symm) hT₁.ge hst hε he argumentInProof_397 hN hG hPrimrecSuccIdentity
     (by rw [hT₁]; exact ho)
   refine ⟨Λ, fun α X' => ?_, fun p α => hzeroImpl _ fun τ' => ?_, fun x X' hX' => ?_⟩
   · refine (nonnegativeLeMax (Sum.inl α) X').trans ?_
@@ -127,4 +127,4 @@ theorem existsNeZeroLeRfl_7 (cH c₂ cF : ℕ) : ∃ c₀ : ℕ, ∀ c : ℕ, c�
     · left
       simp only [dif_neg hm]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.CoeffCondition
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.CoeffCondition

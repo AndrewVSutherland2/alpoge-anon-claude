@@ -5,7 +5,7 @@ noncomputable section
 
 namespace Arithmetic.EffectiveFormImpl.LamMvPolynomialCondition
 
-open Module FunctionFieldCurves IntermediateField DynamicalSetting Parshin Parshin.DataImpl Parshin.UnivFilterCondition MvPolynomial
+open Module FunctionFieldCurves IntermediateField DynamicalSetting Parshin Parshin.BranchFrames Parshin.UnivFilterCondition MvPolynomial
 open scoped Classical
 
 section
@@ -122,14 +122,14 @@ theorem totalDegreeEqZero (minAnalyticAt : roleInProof) (wl : SubCondition_3) (c
 
 end
 
-theorem existsElim_3 (li : Lift) (totalDegreeIffEval : SubalgebraValuationSubringCondition) (arrGt : PushAckBoundCondition) (ta : TangentImpl) {S : DepTauCardDepData} {n n' : ℕ} {K : Type} [Field K]
+theorem existsElim_3 (li : Lift) (argumentInProof_518 : SubalgebraValuationSubringCondition) (arrGt : PushAckBoundCondition) (ta : TangentImpl) {S : DepTauCardDepData} {n n' : ℕ} {K : Type} [Field K]
     [Algebra AlgebraicClosureCarrier K] [IrreducibleSubmoduleCondition AlgebraicClosureCarrier K] {p : Fin n' → MvPolynomial (Fin S.s) ℤ} {c : LeadInlCarrier S n → AlgebraicClosureCarrier} {t : CardZModCondition S → AlgebraicClosureCarrier}
     {z : Fin 2 → K} (hz : adjoin AlgebraicClosureCarrier (Set.range z) = ⊤) (ht : LinearIndependentAevalCondition p (pts c) (inrInl_28 c)) (h : subringInProof_3 c t z) :
     ∃ σ : AlgebraicClosureCarrier →+* ℂ, ValuationSubmonoidCondition p (σ ∘ Sum.elim c t) := by
   obtain ⟨hm, X, e, hf, f, Q, o, rfl⟩ := h
   obtain ⟨σ, C, j, X', sp, h1, h2, hl, hs, h3, -⟩ := li K z X hz
   obtain ⟨h4, h5⟩ := h3 n _ hm
-  have h6Impl := totalDegreeIffEval Unit _ AlgebraicClosureCarrier K ℂ _ _ _ hl X (fun _ => X') _ (.of_forall fun _ => h2) hs _ _ _ _ _ z _ _ e hf
+  have h6Impl := argumentInProof_518 Unit _ AlgebraicClosureCarrier K ℂ _ _ _ hl X (fun _ => X') _ (.of_forall fun _ => h2) hs _ _ _ _ _ z _ _ e hf
   have h7 := arrGt Unit _ AlgebraicClosureCarrier K ℂ _ _ _ hl X (fun _ => X') _ (.of_forall fun _ => h2) hs S _ rfl o
   have h8Impl := (ta AlgebraicClosureCarrier _ _ _ p (pts c) (inrInl_28 c)).2 Unit ℂ _ _ hl.const
   obtain ⟨_, h6Impl, ⟨h7, hMulLeMulOfNonnegLeftIdentity⟩, h8Impl⟩ := (h6Impl.and (h7.and h8Impl)).exists

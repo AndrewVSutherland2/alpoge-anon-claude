@@ -4,7 +4,7 @@ public import P.ResidueBoxFamilies.ProductApproximation.PowLeNames
 
 @[expose] public section
 
-namespace ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.RpowNegRpowPosOfPosTheory
+namespace ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.RpowNegRpowPosOfPosTheory
 
 theorem powBoundInProof_378 {Θ T a : ℝ} {c K : ℕ} (hΘ : 1 ≤ Θ) (hc : Θ ^ c ≤ T) (ha : 0 ≤ a)
     (hK : (K : ℝ) ≤ a * c) : Θ ^ K ≤ T ^ a := by
@@ -60,4 +60,4 @@ theorem oneLeLog_7 {Θ : ℝ} (hΘ : 2 ≤ Θ) :
   calc Real.sqrt ((⌈Θ ^ 450⌉₊ : ℕ) : ℝ) ≤ Real.sqrt ((Θ ^ 226) ^ 2) := Real.sqrt_le_sqrt (hc.trans hPowEqBy_503)
     _ = Θ ^ 226 := Real.sqrt_sq (by positivity)
 
-end ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.RpowNegRpowPosOfPosTheory
+end ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.RpowNegRpowPosOfPosTheory

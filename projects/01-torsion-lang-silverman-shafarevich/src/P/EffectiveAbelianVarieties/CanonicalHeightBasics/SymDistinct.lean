@@ -54,7 +54,7 @@ theorem mulIffEval [Fintype ι] (L : matrixInProof_18 ι) (y : ι → Q) : symDi
   refine Fintype.sum_equiv (Fin.appendEquiv (α := ι) 2 2) _ _ fun u => ?_
   rw [Equiv.symm_apply_apply, appendEquivInProof_2]
 
-theorem sMemEval (canonicalHeights_6 : FactorialAckCondition) (hk : YPairCondition) (logLeNatAbs : LogCondition_5) (spanBound : ValuationSubringVolumeCondition) (fderivGt : SubringMonomialIsOfFinAdCondition) {T : Type} [Fintype ι] [AddCommGroup T]
+theorem sMemEval (canonicalHeights_6 : FactorialAckCondition) (hk : YPairCondition) (argumentInProof_481 : LogCondition_5) (spanBound : ValuationSubringVolumeCondition) (fderivGt : SubringMonomialIsOfFinAdCondition) {T : Type} [Fintype ι] [AddCommGroup T]
     {R β : ℕ} (x : T → ι → Q) (L : matrixInProof_18 ι) (G : Matrix (Fin β → ι) (Fin β → ι) Q)
     (hR : Fintype.card ι + β + 5 ≤ R) (isUnitComap : MatrixAckData x L) (cut : ∀ y ≠ 0, G *ᵥ optionEquivLeftEqZero β y = 0 ↔ ∃ a, IdealIndRenameBindData y (x a)) :
     arithmeticAbelianHeights_3 (ht ∘ x) ∧ ∀ a, ht (x a) ≤ subringMonomial (ht ∘ x) a + mapDomainEqDegree 3 R * (ht (co L G) + 1) := by
@@ -84,7 +84,7 @@ theorem sMemEval (canonicalHeights_6 : FactorialAckCondition) (hk : YPairConditi
   have hcoImpl : co (symDistinct L) G ≠ 0 := fun h => one_ne_zero (congrFun h none)
   have hlowImpl : ∀ a, (4 : ℕ) * ht (x a) ≤ Real.log (mapDomainEqDegree 2 R : ℕ) + (mapDomainEqDegree 2 R : ℕ) * ht (co (symDistinct L) G) +
       ht (symDistinct L *ᵥ optionEquivLeftEqZero 4 (x a)) := fun a =>
-    logLeNatAbs _ _ _ (x a) (co (symDistinct L) G) (symDistinct L *ᵥ optionEquivLeftEqZero 4 (x a)) Δ 4 (mapDomainEqDegree 2 R) (mapDomainEqDegree 2 R) hΔ hcoImpl
+    argumentInProof_481 _ _ _ (x a) (co (symDistinct L) G) (symDistinct L *ᵥ optionEquivLeftEqZero 4 (x a)) Δ 4 (mapDomainEqDegree 2 R) (mapDomainEqDegree 2 R) hΔ hcoImpl
       (by rw [mulIffEval]; exact hFinsuppDistinct_2 a a) (lt_of_lt_of_le (by omega) ht2Impl) fun v =>
         (hvImpl v).2 (x a) (isUnitComap.ne a) ((cut (x a) (isUnitComap.ne a)).2 ⟨a, 1, one_ne_zero, (one_smul _ _).symm⟩)
   have hupImpl : ∀ a b, ht (castGtNeSec L (x a) (x b)) ≤ ht (co L G) + (2 * ht (x a) + 2 * ht (x b)) + 4 * (R : ℝ) := by
@@ -111,7 +111,7 @@ theorem sMemEval (canonicalHeights_6 : FactorialAckCondition) (hk : YPairConditi
   have hInfinitePlace_4 : (R : ℝ) + 65536 ≤ t := by exact_mod_cast ht2Impl
   have hHmonoIdentity_9 : 10 * (t : ℝ) ≤ t3Impl := by exact_mod_cast addBound_7
   have hR0Impl : (0 : ℝ) ≤ R := Nat.cast_nonneg R
-  have differentiableOnEqExp := Real.log_le_self (Nat.cast_nonneg (α := ℝ) t)
+  have argumentInProof_397 := Real.log_le_self (Nat.cast_nonneg (α := ℝ) t)
   have htF : (t : ℝ) * ht (co (symDistinct L) G) ≤ t * ht (co L G) := mul_le_mul_of_nonneg_left hF (Nat.cast_nonneg t)
   have hBB : ht (co L G) ≤ (t : ℝ) * ht (co L G) := le_mul_of_one_le_left hH (by linarith)
   have hAddIdentity_333 : 10 * (t : ℝ) * (ht (co L G) + 1) ≤ t3Impl * (ht (co L G) + 1) :=
@@ -162,6 +162,6 @@ theorem sMemEval (canonicalHeights_6 : FactorialAckCondition) (hk : YPairConditi
 
 end CanonicalHeights.P.AppendEquivProdUnivAddTheory
 
-theorem CanonicalHeights.P.canonicalHeights_12 (canonicalHeights_6 : CanonicalHeights.FactorialAckCondition) (hk : CanonicalHeights.YPairCondition) (logLeNatAbs : CanonicalHeights.LogCondition_5) (spanBound : CanonicalHeights.ValuationSubringVolumeCondition) (fderivGt : CanonicalHeights.SubringMonomialIsOfFinAdCondition) : CanonicalHeights.SubringMonomialFinrankCondition := by
+theorem CanonicalHeights.P.canonicalHeights_12 (canonicalHeights_6 : CanonicalHeights.FactorialAckCondition) (hk : CanonicalHeights.YPairCondition) (argumentInProof_481 : CanonicalHeights.LogCondition_5) (spanBound : CanonicalHeights.ValuationSubringVolumeCondition) (fderivGt : CanonicalHeights.SubringMonomialIsOfFinAdCondition) : CanonicalHeights.SubringMonomialFinrankCondition := by
   intro ι T D _ _ _ k R β x ξ τ m L G e
-  exact CanonicalHeights.P.AppendEquivProdUnivAddTheory.sMemEval canonicalHeights_6 hk logLeNatAbs spanBound fderivGt x L G m.le.1 e.expIdentity e.cut
+  exact CanonicalHeights.P.AppendEquivProdUnivAddTheory.sMemEval canonicalHeights_6 hk argumentInProof_481 spanBound fderivGt x L G m.le.1 e.expIdentity e.cut

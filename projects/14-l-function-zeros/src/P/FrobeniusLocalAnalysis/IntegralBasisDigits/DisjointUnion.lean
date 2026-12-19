@@ -14,13 +14,13 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMet
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-def neZeroSubmodule {w : QuantitativeImpl.PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {c : ℕ} {B : ℝ} (ℛ : QuantitativeNeZeroSubmoduleDepthData w sc c B) (g : TendstoFinsetSumCondition) :
+def neZeroSubmodule {w : GaloisPrimeEstimates.PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {c : ℕ} {B : ℝ} (ℛ : QuantitativeNeZeroSubmoduleDepthData w sc c B) (g : TendstoFinsetSumCondition) :
     Set (w.W.M.F × w.W.M.F) :=
   {y | ∃ (m q : ℕ) (_ : NeZero q) (a a' : MeasurableBddAboveCarrier L) (X : MixedSampleSpace → expIdentity w.D q), 1 ≤ m ∧ m ≤ sc.n ∧
     MeasurableBddAboveCarrier.subringInProof_3 g m a ∧ MeasurableBddAboveCarrier.subringInProof_3 g m a' ∧ IntegralIdentityLogCondition w sc m q ∧ IsUniformLocal X ∧ y = (ℛ.fractionRingAlgebraMap a q X, ℛ.fractionRingAlgebraMap a' q X)}
 
 structure LocalResolutionData (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] where
-  w : QuantitativeImpl.PairMemDomUpperData L
+  w : GaloisPrimeEstimates.PairMemDomUpperData L
   sc : UltrafilterTendstoAtTopRepData
   B : ℝ
   matrixInProof_11 : ℕ

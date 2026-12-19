@@ -244,10 +244,10 @@ theorem circleAverageLeN (formHeightImpl : SpaceContinuousOnCondition) (C : Cone
   · exact (continuousOn_finsetSum _ fun j _ => hcont j).circleIntegrable zero_le_one
   · rw [abs_one] at hz
     have hz1Impl : ‖z‖ = 1 := by simpa using hz
-    have hValueEqZero_22 := hXC z (hSphereMembership_2 hz)
+    have argumentInProof_423 := hXC z (hSphereMembership_2 hz)
     calc ∑ j, C.natDegreeIdentity δ φ (X z) (z • b z j) = ∑ j, C.natDegreeIdentity δ φ (X z) (b z j) := by
           refine Finset.sum_congr rfl fun j _ => ?_
-          rw [(hH (X z) hValueEqZero_22).2, (hH (X z) hValueEqZero_22).2, distBoundIdentity, hz1Impl, one_pow, one_mul]
+          rw [(hH (X z) argumentInProof_423).2, (hH (X z) argumentInProof_423).2, distBoundIdentity, hz1Impl, one_pow, one_mul]
       _ ≤ n := hs z hz
 
 theorem ballLogBound (formHeightImpl : SpaceContinuousOnCondition) (fderivInProof_19 : DepLamAllDepData) (closedBallInProof_4 : ClosedBallContDiffAtCondition) (C : ConeSpaceToConeEqnData N n)
@@ -257,7 +257,7 @@ theorem ballLogBound (formHeightImpl : SpaceContinuousOnCondition) (fderivInProo
   unfold ConeSpaceToConeEqnData.ballLog
   refine setIntegral_mono_on (integrableOnGtLog_6 formHeightImpl closedBallInProof_4 C 0 hφ hX hXC)
     (integrableOnGtLog_6 formHeightImpl closedBallInProof_4 C δ hφ hX hXC) measurableSet_ball fun z hz => ?_
-  have differentiableOnEqExp : Real.log ‖z‖ ≤ 0 := Real.log_nonpos (norm_nonneg _) (le_of_lt (by simpa using hz))
+  have argumentInProof_397 : Real.log ‖z‖ ≤ 0 := Real.log_nonpos (norm_nonneg _) (le_of_lt (by simpa using hz))
   have hw : 0 ≤ 2 / Real.pi * (-Real.log ‖z‖) := mul_nonneg (by positivity) (by linarith)
   have hy := hXC z (ball_subset_closedBall hz)
   have hq : 0 ≤ distBound_4 (Matrix.of (C.algebraicIndependentIdentity (X z))) (deriv X z) :=

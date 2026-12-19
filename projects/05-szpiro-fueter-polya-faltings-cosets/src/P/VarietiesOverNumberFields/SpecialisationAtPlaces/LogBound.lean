@@ -4,7 +4,7 @@ public import P.VarietiesOverNumberFields.SpecialisationAtPlaces.LiftCondition
 @[expose] public section
 
 noncomputable section
-namespace Arithmetic.CompleteVarieties.LiftLangCondition_3
+namespace Arithmetic.CompleteVarieties.PlaceMinorLogJacobianBound
 open AbcStatement NumberField Height Module Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives Arithmetic.V.EffectiveLogDerivatives.HeightTransferImpl Arithmetic.V.SchemeSetting Variety
 
 private theorem boundIdentity (hL : NumberFieldPlaceCondition) {F : Type} [Field F] [NumberField F] (w : Place F) (M : ℕ+) (k : ℕ) :
@@ -46,7 +46,7 @@ private theorem logBound_621 (hL : NumberFieldPlaceCondition) {F : Type} [Field 
   have hprodImpl : Real.log (∏ i, w.norm (u i)) = ∑ i, Real.log (w.norm (u i)) :=
     Real.log_prod fun i _ => (hnz _ (hu i)).ne'
   have hInfinitePlaceIdentity_4 : 0 < ∏ i, w.norm (u i) := Finset.prod_pos fun i _ => hnz _ (hu i)
-  have differentiableOnEqExp : 0 ≤ Real.log (w.bound N) + Real.log (w.norm b) + Real.log (w.norm j) := by
+  have argumentInProof_397 : 0 ≤ Real.log (w.bound N) + Real.log (w.norm b) + Real.log (w.norm j) := by
     rw [← Real.log_mul hN.ne' hb.ne', ← Real.log_mul (mul_pos hN hb).ne' hj.ne', mul_assoc, ← (h1 w b j).1]
     exact Real.log_nonneg hbj
   rw [Real.log_div hj.ne' hInfinitePlaceIdentity_4.ne', hprodImpl, logIdentity_6 hL]
@@ -113,4 +113,4 @@ theorem logBound_8 (hL : NumberFieldPlaceCondition) {F : Type} [Field F] [Number
       · simp only [hPlaceIdentity_3, Real.log_one, Finset.sum_const_zero, hc, hM1, mul_zero, add_zero, le_refl]
     · exact hempty (hclImpl.trans ((h2 _ M M).2.2.2 hM1))
 
-end Arithmetic.CompleteVarieties.LiftLangCondition_3
+end Arithmetic.CompleteVarieties.PlaceMinorLogJacobianBound

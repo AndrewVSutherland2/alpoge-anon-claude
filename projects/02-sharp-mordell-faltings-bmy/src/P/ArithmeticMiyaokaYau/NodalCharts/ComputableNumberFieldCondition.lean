@@ -11,7 +11,7 @@ structure PosMatrixSubData {F : Type} [Field F] [NumberField F] (C : SmoothCurve
     (1 + ε) * ∑ᶠ l, dimInProof C l * Real.log (Ideal.absNorm l.asIdeal) + A
   maximalIdealIdentity : transcendentalEqFinrank C 2 - transcendentalEqFinrank C 1 ≤ (2 * g - 2 + ε) * Real.log |(discr F : ℝ)| +
     ∑ᶠ (l) (_ : rangeBound C l ≠ 0), (sInfInsert C l + ε) * Real.log (Ideal.absNorm l.asIdeal) + A
-  szpiroConjectureSharpOverField : NumberFieldSmoothCurveCondition_16 C ((4 * g + 2 + ε) * (Real.log |(discr F : ℝ)| +
+  node_count_le : NumberFieldSmoothCurveCondition_16 C ((4 * g + 2 + ε) * (Real.log |(discr F : ℝ)| +
     ∑ᶠ (l) (_ : rangeBound C l ≠ 0), Real.log (Ideal.absNorm l.asIdeal)) + A)
   bothValuationIdentity : NumberFieldSmoothCurveCondition_16 C ((4 * g + 2 + ε) * Real.log |(discr F : ℝ)| +
     ∑ᶠ (l) (_ : rangeBound C l ≠ 0), ((2 * g + 1) / (g - 1) * sInfInsert C l + ε) * Real.log (Ideal.absNorm l.asIdeal) + A)

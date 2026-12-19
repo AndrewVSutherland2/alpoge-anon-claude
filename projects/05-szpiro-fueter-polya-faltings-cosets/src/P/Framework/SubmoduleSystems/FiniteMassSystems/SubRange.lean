@@ -63,32 +63,32 @@ theorem appTag {P : SubmoduleSystem.{u} R} (φ : P.Hom M.toSubmoduleSystem) (ψ 
     (h a (Matrix.of fun r i => k r ((), i))).symm
 
 theorem subRange (hgen : ∀ (ι : Type) [Fintype ι],
-      RealValuedLattice.isAlgClosedIsLocalRing (L := M.Sub ι) {A | GeneratedBy (Set.range U) ι A} = Set.univ) :
+      RealValuedLattice.rankClosure (L := M.Sub ι) {A | GeneratedBy (Set.range U) ι A} = Set.univ) :
     ∃ χ : M.toSubmoduleSystem.Hom N.toSubmoduleSystem, (∀ j, χ.app Unit (U j) = V j) ∧ SubAppCondition χ := by
   obtain ⟨P, φ, ψ, pair⟩ := algebraMapEqMatrixDependent M.toSubmoduleSystem N.toSubmoduleSystem
   choose W hφ hψ using fun j => pair (U j) (V j)
-  have uniformMordellCountSharpEqRoot := botInfGt (Set.range W)
-  have word : ∀ ι [Fintype ι] A, GeneratedBy (Set.range W) ι (uniformMordellCountSharpEqRoot.mvPolynomialIdentity_12.app ι A) := fun ι _ A =>
-    uniformMordellCountSharpEqRoot.rangeIdentity_16.le ⟨A, rfl⟩
-  have dense : Hom.OverValuationCondition_2 (N := M.toMeasuredSubmoduleSystem) (φ.comp uniformMordellCountSharpEqRoot.mvPolynomialIdentity_12) := fun ι _ B ε hε => by
+  have argumentInProof_166 := botInfGt (Set.range W)
+  have word : ∀ ι [Fintype ι] A, GeneratedBy (Set.range W) ι (argumentInProof_166.mvPolynomialIdentity_12.app ι A) := fun ι _ A =>
+    argumentInProof_166.rangeIdentity_16.le ⟨A, rfl⟩
+  have dense : Hom.OverValuationCondition_2 (N := M.toMeasuredSubmoduleSystem) (φ.comp argumentInProof_166.mvPolynomialIdentity_12) := fun ι _ B ε hε => by
     obtain ⟨δ, hδ, hMvPolynomialEqMul⟩ : ∃ δ : ℝ, 0 < δ ∧ ENNReal.ofReal δ < ε := by
       obtain ⟨δ, -, h₁, h₂⟩ := ENNReal.lt_iff_exists_real_btwn.1 hε
       exact ⟨δ, ENNReal.ofReal_pos.1 h₁, h₂⟩
     obtain ⟨A, hA, d⟩ := (hgen ι).ge (Set.mem_univ B) δ hδ
     obtain ⟨A', hA', rfl⟩ := φ.powIdentity_17 (𝒱 := Set.range W) (by rintro _ ⟨j, rfl⟩; exact ⟨_, ⟨j, rfl⟩, hφ j⟩) hA
-    obtain ⟨A'', rfl⟩ := uniformMordellCountSharpEqRoot.rangeIdentity_16.ge hA'
+    obtain ⟨A'', rfl⟩ := argumentInProof_166.rangeIdentity_16.ge hA'
     refine ⟨A'', lt_trans ?_ hMvPolynomialEqMul⟩
     rw [relEqENNReal_2, relEqENNReal_2, ← ENNReal.ofReal_add (RealValuedLattice.relNonneg ..) (RealValuedLattice.relNonneg ..),
       ENNReal.ofReal_lt_ofReal_iff hδ, ← RealValuedLattice.relIdentity_2, RealValuedLattice.supCommInfCommEq]
     exact d
-  have statement_eq_proof_type : ∀ ι [Fintype ι] A B, N.rel ((ψ.comp uniformMordellCountSharpEqRoot.mvPolynomialIdentity_12).app ι A) ((ψ.comp uniformMordellCountSharpEqRoot.mvPolynomialIdentity_12).app ι B) =
-      (1 : NNReal) * M.rel ((φ.comp uniformMordellCountSharpEqRoot.mvPolynomialIdentity_12).app ι A) ((φ.comp uniformMordellCountSharpEqRoot.mvPolynomialIdentity_12).app ι B) := fun ι _ A B => by
+  have argumentInProof_159 : ∀ ι [Fintype ι] A B, N.rel ((ψ.comp argumentInProof_166.mvPolynomialIdentity_12).app ι A) ((ψ.comp argumentInProof_166.mvPolynomialIdentity_12).app ι B) =
+      (1 : NNReal) * M.rel ((φ.comp argumentInProof_166.mvPolynomialIdentity_12).app ι A) ((φ.comp argumentInProof_166.mvPolynomialIdentity_12).app ι B) := fun ι _ A B => by
     rw [ENNReal.coe_one, one_mul, relEqENNReal_2, relEqENNReal_2, RealValuedLattice.rel, RealValuedLattice.rel, ← Hom.appIdentity,
       ← Hom.appIdentity]
     simp only [subCardEq, Hom.appIdentity_10, appTag hU hV h φ ψ hφ hψ (word ι _)]
-  obtain ⟨χ, ⟨ext, rel⟩, -⟩ := Hom.OverValuationCondition_2.castSuccEqLast (N := M.toCompleteMeasuredSubmoduleSystem) (P := N.toCompleteMeasuredSubmoduleSystem) dense (ψ.comp uniformMordellCountSharpEqRoot.mvPolynomialIdentity_12) 1 statement_eq_proof_type
+  obtain ⟨χ, ⟨ext, rel⟩, -⟩ := Hom.OverValuationCondition_2.castSuccEqLast (N := M.toCompleteMeasuredSubmoduleSystem) (P := N.toCompleteMeasuredSubmoduleSystem) dense (ψ.comp argumentInProof_166.mvPolynomialIdentity_12) 1 argumentInProof_159
   refine ⟨χ, fun j => ?_, coneSub fun ι _ A B => by rw [rel, ENNReal.coe_one, one_mul]⟩
-  obtain ⟨A, hA⟩ := uniformMordellCountSharpEqRoot.rangeIdentity_16.ge (GeneratedBy.gen ⟨j, rfl⟩)
+  obtain ⟨A, hA⟩ := argumentInProof_166.rangeIdentity_16.ge (GeneratedBy.gen ⟨j, rfl⟩)
   have := ext Unit A
   rwa [Hom.appIdentity_10, Hom.appIdentity_10, hA, hφ, hψ] at this
 end Tagged

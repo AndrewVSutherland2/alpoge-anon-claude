@@ -231,7 +231,7 @@ theorem inlGtElim (κ : EtaleCoordinates σ s s' r) (z : PrimeSubfieldCondition 
       have h₃ := hE (.inr (some j))
       have p₀ := (hκ.2.2 (j.natAdd s).castSucc).ne_zero
       have p₁ := (hκ.2.2 (j.natAdd s).succ).ne_zero
-      have idealMembership : κ.polyInProof_2 (s + j) = 0 ∨ C κ.i₀ = 0 := by
+      have argumentInProof_477 : κ.polyInProof_2 (s + j) = 0 ∨ C κ.i₀ = 0 := by
         rw [EtaleCoordinates.polyInProof_2]
         split_ifs with h
         · have := c₃ _ h.2
@@ -250,7 +250,7 @@ theorem inlGtElim (κ : EtaleCoordinates σ s s' r) (z : PrimeSubfieldCondition 
       by_cases hk : κ.kind = 1
       · rw [if_pos hk] at he
         subst he
-        by_cases hl : l = κ.i₀ <;> rcases idealMembership with h | h <;>
+        by_cases hl : l = κ.i₀ <;> rcases argumentInProof_477 with h | h <;>
           simp only [hk, hl, h, true_and, if_true, if_false, not_false_eq_true, zpow_zero] <;>
               field_simp <;> ring
       · rw [if_neg hk] at he

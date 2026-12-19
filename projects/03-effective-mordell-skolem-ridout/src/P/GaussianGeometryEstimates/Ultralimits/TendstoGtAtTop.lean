@@ -48,14 +48,14 @@ theorem InlCondition.tendstoGtLam_23 {x : S.X} {y} (h : S.InlCondition y x.1) :
 theorem InlCondition.tendstoGtDist_5 {x z : S.X} {y y'} (h : S.InlCondition y x.1) (h' : S.InlCondition y' z.1) :
     Tendsto (fun i => dist (y i) (y' i) / S.lam i) (R.U : Filter ℕ) (𝓝 (dist x z)) := InlCondition.tendstoGtDist h h'
 
-theorem inlConditionEqSupportMonomial_2 {a : ℝ≥0} {x : S.X} (hx : x ∈ S.isBoundedAtImInftyGtModularForm a) {c : ℕ} (hc : a ≤ c) :
+theorem inlConditionEqSupportMonomial_2 {a : ℝ≥0} {x : S.X} (hx : x ∈ S.integerStepWithin a) {c : ℕ} (hc : a ≤ c) :
     ∃ y, S.InlCondition y x.1 ∧ S.ht y = S.D x ∧ ∀ i, BinaryForms.IsIntegerStepWithin (y i) (c * S.lam i) := by
   obtain ⟨y, hy, ht, int⟩ := S.inlConditionEqSupportMonomial (a := c) (x := x) (lamInProof_5.mono hx hc)
   refine ⟨y, hy, ht, fun i => ?_⟩
   have := int i
   rwa [NNReal.coe_natCast, ← Nat.cast_mul, Nat.ceil_natCast] at this
 
-theorem mulMembership_8 (a : ℝ≥0) (x : S.X) : S.inlConditionLeDist a x ∈ S.isBoundedAtImInftyGtModularForm (2 * a) := S.filterMemLam a x.1 x.2
+theorem mulMembership_8 (a : ℝ≥0) (x : S.X) : S.inlConditionLeDist a x ∈ S.integerStepWithin (2 * a) := S.filterMemLam a x.1 x.2
 
 namespace MetricSpaceBotGtMulActionRepData.ModelCondition
 variable {v : S.MetricSpaceBotGtMulActionRepData} (h : v.ModelCondition)

@@ -1,5 +1,5 @@
 import P.InvariantKernelsAndNorms.FundamentalDomains.IsFundamentalDomainSetAverageEq
-import P.InvariantKernelsAndNorms.FundamentalDomains.ProveClosedDistanceConstraints
+import P.InvariantKernelsAndNorms.FundamentalDomains.ExistsRepExtensionOfDenseRange
 
 set_option autoImplicit false
 noncomputable section
@@ -37,12 +37,12 @@ theorem rep : PrimrecSubringCondition := by
     exact ⟨fun a b => ⨍ x in F (J a b), a.1 x * b.1 x ∂ν, fun a b j u w => (le_total j (J a b)).elim
       (fun l => countableSubgroupEq (analyticAtGtPolynomial l) (fd _) (fd _) (t _) (ms a b) (hSubmonoidIdentity_3 u w)) fun l =>
         (countableSubgroupEq (analyticAtGtPolynomial l) (fd _) (fd _) (t _) (ms a b) (hSubmonoidIdentity_3 (h1 a b) (h2 a b))).symm⟩
-  have fderivEqAdd : ∀ {i j} {α : 𝒢} {f}, (∀ γ ∈ Λ i, α⁻¹ * γ * α ∈ Λ j) → submonoidInProof_6 (Λ j) f → submonoidInProof_6 (Λ i) fun x => f (α⁻¹ * x) := fun {_ _ α _} h i γ g x => by
+  have argumentInProof_470 : ∀ {i j} {α : 𝒢} {f}, (∀ γ ∈ Λ i, α⁻¹ * γ * α ∈ Λ j) → submonoidInProof_6 (Λ j) f → submonoidInProof_6 (Λ i) fun x => f (α⁻¹ * x) := fun {_ _ α _} h i γ g x => by
     simpa [mul_assoc] using i _ (h γ g) (α⁻¹ * x)
   let ρ : Δ →* A →ₗ[ℝ] A :=
     { toFun := fun α =>
         { toFun := fun a => ⟨a.1.compContinuous ⟨fun x => α.1⁻¹ * x, continuous_const_mul _⟩,
-            a.2.elim fun j i => ((hΛ j).2 α α.2).imp fun _ h => fderivEqAdd h i⟩
+            a.2.elim fun j i => ((hΛ j).2 α α.2).imp fun _ h => argumentInProof_470 h i⟩
           map_add' := fun _ _ => rfl
           map_smul' := fun _ _ => rfl }
       map_one' := by ext; simp
@@ -52,7 +52,7 @@ theorem rep : PrimrecSubringCondition := by
   have nn : ∀ a b : A, (∀ x, 0 ≤ a.1 x * b.1 x) → 0 ≤ B a b := fun a b h => (cm a b b).elim fun j i => by
     rw [hB a b j i.1 i.2.1, setAverage_eq]
     exact smul_nonneg (inv_nonneg.2 measureReal_nonneg) (integral_nonneg h)
-  obtain ⟨R, ι, totalDegreeIffEval, hι, hπ⟩ : ∃ (R : InlCondition Δ) (ι : A →ₗ[ℝ] R.H), DenseRange ι ∧ (∀ a b, ⟪ι a, ι b⟫ = B a b) ∧
+  obtain ⟨R, ι, argumentInProof_518, hι, hπ⟩ : ∃ (R : InlCondition Δ) (ι : A →ₗ[ℝ] R.H), DenseRange ι ∧ (∀ a b, ⟪ι a, ι b⟫ = B a b) ∧
       ∀ g a, R.π g (ι a) = ι (ρ g a) := by
     refine denseRangeIdentity B (fun a b => ?_) (fun a => nn a a fun _ => mul_self_nonneg _) (fun a b d => ?_) (fun a b r => ?_) ρ fun α a b => ?_
     · obtain ⟨j, u, w, -⟩ := cm a b b
@@ -68,7 +68,7 @@ theorem rep : PrimrecSubringCondition := by
       exact congrArg _ (integral_congr_ae (.of_forall fun x => mul_assoc _ _ _))
     · obtain ⟨j, u, w, -⟩ := cm a b b
       obtain ⟨i, h⟩ := (hΛ j).2 α α.2
-      rw [hB a b j u w, hB _ _ i (fderivEqAdd h u) (fderivEqAdd h w)]
+      rw [hB a b j u w, hB _ _ i (argumentInProof_470 h u) (argumentInProof_470 h w)]
       exact affineHeightLeAdd h (fd j) (fd i) (t i) (ms a b) (hSubmonoidIdentity_3 u w)
   have fix : ∀ (a : A) (α : Δ), (∀ x, a.1 (α.1⁻¹ * x) = a.1 x) → R.π α (ι a) = ι a := fun a α h =>
     (hπ α a).trans (congrArg ι (Subtype.ext (BoundedContinuousFunction.ext h)))
@@ -96,7 +96,7 @@ theorem rep : PrimrecSubringCondition := by
   have cls : ∀ v j, R.submoduleMatrix_2 {α | α.1 ∈ Λ j} v → ∀ φ ψ : R.H → ℝ, Continuous φ → Continuous ψ →
       (∀ a : A, submonoidInProof_6 (Λ j) a.1 → φ (ι a) = ψ (ι a)) → φ v = ψ v := fun v j f φ ψ c1 c2 h => by
     refine (isClosed_eq c1 c2).closure_subset (Metric.mem_closure_iff.2 fun ε p => ?_)
-    obtain ⟨a, d⟩ := totalDegreeIffEval.exists_dist_lt v p
+    obtain ⟨a, d⟩ := argumentInProof_518.exists_dist_lt v p
     obtain ⟨i, u⟩ := a.2
     obtain ⟨Q, _, r, q0, w⟩ := avImpl (mt (Subgroup.relIndex_eq_zero_of_le_right (analyticAtInProof j)) (hΛ i).1)
     refine ⟨_, h ((Fintype.card Q : ℝ)⁻¹ • ∑ q, ρ ⟨r q, le (analyticAtInProof j (r q).2)⟩ a) fun γ g x => congrArg (_ * ·)
@@ -105,7 +105,7 @@ theorem rep : PrimrecSubringCondition := by
     rw [map_smul, map_sum, Finset.smul_sum]
     refine (convex_ball v ε).sum_mem (fun _ _ => by positivity) (by simp [q0.ne']) fun q _ => Metric.mem_ball'.2 ?_
     rwa [← hπ, ← f ⟨r q, le (analyticAtInProof j (r q).2)⟩ (r q).2, LinearIsometryEquiv.dist_map]
-  refine ⟨R, fun g => ι (k 0 g), ι e, totalDegreeIffEval.mono ?_, fun α _ => fix e α fun _ => rfl, ?_, fun g => ⟨fun α m => fix _ α (k2Impl 0 g _ (inv_mem m)),
+  refine ⟨R, fun g => ι (k 0 g), ι e, argumentInProof_518.mono ?_, fun α _ => fix e α fun _ => rfl, ?_, fun g => ⟨fun α m => fix _ α (k2Impl 0 g _ (inv_mem m)),
     ?_, fun h => ?_, fun g' => ⟨fun α h => ?_, fun v j f d => ?_⟩⟩⟩
   · rintro _ ⟨a, rfl⟩
     exact a.2.imp fun j i α m => fix a α (i _ (inv_mem m))
@@ -128,15 +128,15 @@ theorem rep : PrimrecSubringCondition := by
     obtain ⟨l, a⟩ := ex _ _ (left_ne_zero_of_mul z)
     obtain ⟨l', b⟩ := ex _ _ (right_ne_zero_of_mul z)
     exact ⟨_, inv_mem l.2, _, l'.2, _, a, by simpa [mul_assoc] using b⟩
-  have mapDomainEqDegree : ∀ (α : Δ) i g, (∀ γ ∈ Λ i, α.1⁻¹ * γ * α ∈ Λ j) → ⟪R.π α v, ι (k i (α * g))⟫ * ν.real (F i) = ⟪v, ι (k j g)⟫ * ν.real (F j) :=
+  have argumentInProof_483 : ∀ (α : Δ) i g, (∀ γ ∈ Λ i, α.1⁻¹ * γ * α ∈ Λ j) → ⟪R.π α v, ι (k i (α * g))⟫ * ν.real (F i) = ⟪v, ι (k j g)⟫ * ν.real (F j) :=
     fun α i g h => cls v j f (fun w => ⟪R.π α w, _⟫ * _) (fun w => ⟪w, _⟫ * _) (by fun_prop) (by fun_prop) fun a u => by
-      simp only [hπ, hK i _ (ρ α a) (fderivEqAdd h u), hK j g a u, hρ, mul_assoc, inv_mul_cancel_left]
+      simp only [hπ, hK i _ (ρ α a) (argumentInProof_470 h u), hK j g a u, hρ, mul_assoc, inv_mul_cancel_left]
   have co : ∀ g, ⟪v, ι (k j g)⟫ * ν.real (F j) = ⟪v, ι (k j 1)⟫ * ν.real (F j) := fun g =>
     (isClosed_eq ((continuous_const.inner (matrixInProof_23 j)).mul continuous_const) continuous_const).closure_subset_iff.2 (by
       rintro _ ⟨α, m, rfl⟩
       obtain ⟨i, h⟩ := (hΛ j).2 α α.2
-      have a := mapDomainEqDegree α (max i j) 1 fun γ g => h γ (analyticAtGtPolynomial (le_max_left i j) g)
-      have b := mapDomainEqDegree 1 (max i j) α fun γ g => by simpa using analyticAtGtPolynomial (le_max_right i j) g
+      have a := argumentInProof_483 α (max i j) 1 fun γ g => h γ (analyticAtGtPolynomial (le_max_left i j) g)
+      have b := argumentInProof_483 1 (max i j) α fun γ g => by simpa using analyticAtGtPolynomial (le_max_right i j) g
       rw [show R.π α v = v from m, mul_one] at a
       exact b.symm.trans (by simpa using a)) (d g)
   obtain ⟨Q, _, r, q0, w⟩ := avImpl (hΛ j).1

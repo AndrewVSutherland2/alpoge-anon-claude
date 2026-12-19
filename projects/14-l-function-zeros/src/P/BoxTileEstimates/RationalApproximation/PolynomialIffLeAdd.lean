@@ -12,7 +12,7 @@ public import P.ResidueGeometry.TowerStepDistances.AevalIdentity
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.FullImpl
+namespace ArtinLSeries.CoreApproximation
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter
 
 variable {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {σ : Type} [Fintype σ] [DecidableEq σ] {q : σ → ℕ} [∀ α, NeZero (q α)]
@@ -60,4 +60,4 @@ theorem polynomialIffLeAdd_2 (hT : ResidueFamilyEstimates.TendstoNhdsCondition s
   rw [dist_comm] at hd
   linarith
 
-end ArtinLSeries.FullImpl
+end ArtinLSeries.CoreApproximation

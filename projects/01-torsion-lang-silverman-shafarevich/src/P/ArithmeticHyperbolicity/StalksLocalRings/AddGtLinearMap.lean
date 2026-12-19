@@ -138,7 +138,7 @@ theorem valuationEqOne_197 {b₁ : Fin (Y₀.M + 1)} {b : Fin (Y.M + 1)}
   have hY0Impl : ∀ i, Y₀.x i / Y₀.x b₁ ∈ O := fun i => hch _ (hb (chartMembership Y₀ b₁ i))
   obtain ⟨l', hl'⟩ := hoff b₁ (Y₀.x_ne b₁) hY0Impl
   have hz : ∀ i, z i ∈ O := fun i => hWMemO _ (hloc.1 i).1
-  have hValueNeZero : ∏ i, z i ^ a i ≠ 0 :=
+  have argumentInProof_428 : ∏ i, z i ^ a i ≠ 0 :=
     Finset.prod_ne_zero_iff.2 fun i _ => pow_ne_zero _ (hloc.1 i).2.1
   have hquot : aeval Y₀.x (g l') / Y₀.x b₁ ^ d / ∏ i, z i ^ a i ∈ O := hWMemO _ (hloc.2.2.2.2 l')
   have hsplit : ∏ i, z i ^ a i =
@@ -151,7 +151,7 @@ theorem valuationEqOne_197 {b₁ : Fin (Y₀.M + 1)} {b : Fin (Y.M + 1)}
     rw [hsplit, map_mul]
     exact mul_le_of_le_one_right' ((O.valuation_le_one_iff _).2 hrestImpl)
   have h2 : O.valuation (aeval Y₀.x (g l') / Y₀.x b₁ ^ d) ≤ O.valuation (∏ i, z i ^ a i) := by
-    rw [← div_mul_cancel₀ (aeval Y₀.x (g l') / Y₀.x b₁ ^ d) hValueNeZero, map_mul]
+    rw [← div_mul_cancel₀ (aeval Y₀.x (g l') / Y₀.x b₁ ^ d) argumentInProof_428, map_mul]
     exact mul_le_of_le_one_left' ((O.valuation_le_one_iff _).2 hquot)
   exact le_antisymm ((O.valuation_le_one_iff _).2 (hz m)) (hl'.trans (h2.trans h1))
 

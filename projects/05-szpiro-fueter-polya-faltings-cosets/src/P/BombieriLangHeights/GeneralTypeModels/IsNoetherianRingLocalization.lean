@@ -99,7 +99,7 @@ private theorem residueFieldEqZero_3 {h : MvPolynomial (Fin N) k}
   · rw [residueFieldIdentity_7, hx, hy, add_zero]
 
 private theorem residueFieldMemSubmodule (ha : Algebra.adjoin k (Set.range a) = ⊤)
-    {f : MvPolynomial (Fin N) k} (rEqZero : mvPolynomialResidueField a m f = 0)
+    {f : MvPolynomial (Fin N) k} (argumentInProof_438 : mvPolynomialResidueField a m f = 0)
     (h2 : algebraMap A (Localization.AtPrime m) (aeval a f) ∈
       maximalIdeal (Localization.AtPrime m) ^ 2) :
     residueFieldInProof_7 a m f ∈ Submodule.span m.ResidueField
@@ -123,7 +123,7 @@ private theorem residueFieldMemSubmodule (ha : Algebra.adjoin k (Set.range a) = 
   have hmem : residueFieldInProof_7 a m (f * S - h) ∈ Submodule.span m.ResidueField
       (residueFieldInProof_7 a m '' (RingHom.ker (aeval a : MvPolynomial (Fin N) k →ₐ[k] A) : Set _)) :=
     Submodule.subset_span ⟨_, hI, rfl⟩
-  rw [residueFieldIdentity_6, residueFieldIdentity_4, residueFieldEqZero_3 a m hh, rEqZero, zero_smul,
+  rw [residueFieldIdentity_6, residueFieldIdentity_4, residueFieldEqZero_3 a m hh, argumentInProof_438, zero_smul,
     zero_add, sub_zero] at hmem
   have hS : mvPolynomialResidueField a m S ≠ 0 := fun e ↦ hs ((aevalIff_73 a m).mp e)
   exact (Submodule.smul_mem_iff _ hS).mp hmem
@@ -176,13 +176,13 @@ private theorem nLeFinrank_2 (ha : Algebra.adjoin k (Set.range a) = ⊤)
   generalize hr : Module.finrank m.ResidueField E = r at hdim
   let b : Module.Basis (Fin r) m.ResidueField E :=
     (Module.finBasis m.ResidueField E).reindex (finCongr hr)
-  choose f rEqZero hf using fun i ↦ residueFieldIdentity_3 a m ha (b i : Fin N → m.ResidueField)
+  choose f argumentInProof_438 hf using fun i ↦ residueFieldIdentity_3 a m ha (b i : Fin N → m.ResidueField)
   have hmax : ∀ g : MvPolynomial (Fin N) k, mvPolynomialResidueField a m g = 0 →
       algebraMap A (Localization.AtPrime m) (aeval a g) ∈ maximalIdeal (Localization.AtPrime m) :=
     fun g hg ↦ (IsLocalization.AtPrime.to_map_mem_maximal_iff (Localization.AtPrime m) m _).mpr
       ((aevalIff_73 a m).mp hg)
   let w : _ → CotangentSpace (Localization.AtPrime m) := fun i ↦
-    (maximalIdeal (Localization.AtPrime m)).toCotangent ⟨_, hmax (f i) (rEqZero i)⟩
+    (maximalIdeal (Localization.AtPrime m)).toCotangent ⟨_, hmax (f i) (argumentInProof_438 i)⟩
   have hinj : Function.Injective (Fintype.linearCombination m.ResidueField w) := by
     rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
     intro c hc
@@ -191,11 +191,11 @@ private theorem nLeFinrank_2 (ha : Algebra.adjoin k (Set.range a) = ⊤)
     obtain ⟨g, hg⟩ : ∃ g, g = ∑ i, C i * f i := ⟨_, rfl⟩
     have hg0 : mvPolynomialResidueField a m g = 0 := by
       rw [hg, map_sum]
-      exact Finset.sum_eq_zero fun i _ ↦ by rw [map_mul, rEqZero, mul_zero]
+      exact Finset.sum_eq_zero fun i _ ↦ by rw [map_mul, argumentInProof_438, mul_zero]
     have hw : (maximalIdeal (Localization.AtPrime m)).toCotangent ⟨_, hmax g hg0⟩ =
         ∑ i, c i • w i := by
       have : (⟨_, hmax g hg0⟩ : maximalIdeal (Localization.AtPrime m)) =
-          ∑ i, algebraMap A (Localization.AtPrime m) (aeval a (C i)) • ⟨_, hmax (f i) (rEqZero i)⟩ := by
+          ∑ i, algebraMap A (Localization.AtPrime m) (aeval a (C i)) • ⟨_, hmax (f i) (argumentInProof_438 i)⟩ := by
         ext
         simp [hg, map_sum, map_mul]
       rw [this, map_sum]
@@ -210,7 +210,7 @@ private theorem nLeFinrank_2 (ha : Algebra.adjoin k (Set.range a) = ⊤)
       rw [hg, residueFieldIdentity, Submodule.coe_sum]
       refine Finset.sum_congr rfl fun i _ ↦ ?_
       rw [Submodule.coe_smul, ← hf i, ← hC i]
-      exact residueFieldIdentity_8 a m (rEqZero i) (C i)
+      exact residueFieldIdentity_8 a m (argumentInProof_438 i) (C i)
     have h0 : (∑ i, c i • b i : E) = 0 := by
       have hValuationIff_2 : ((∑ i, c i • b i : E) : Fin N → m.ResidueField) ∈ D := by
         rw [← hsum, ← hD]

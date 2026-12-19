@@ -30,7 +30,7 @@ theorem irreducibleAppLE : IntegralPointsCondition_3 := by
   let := (f.appLE V U h).hom.toAlgebra
   let a1 : Algebra O Γ(𝒳, U) := (existsMatrixTrace f U).toAlgebra
   let a2 : Algebra O Γ(Spec (.of O), V) := (existsMatrixTrace (𝟙 _) V).toAlgebra
-  have mapDomainEqDegree : @IsScalarTower O Γ(Spec (.of O), V) Γ(𝒳, U) a2.toSMul _ a1.toSMul :=
+  have argumentInProof_483 : @IsScalarTower O Γ(Spec (.of O), V) Γ(𝒳, U) a2.toSMul _ a1.toSMul :=
     IsScalarTower.of_algebraMap_eq fun a => by
       have e1 : V ≤ (𝟙 (Spec (.of O)) : _ ⟶ _) ⁻¹ᵁ ⊤ := le_top
       have e2 : U ≤ f ⁻¹ᵁ ⊤ := le_top
@@ -44,7 +44,7 @@ theorem irreducibleAppLE : IntegralPointsCondition_3 := by
       infer_instance
     exact (HasRingHomProperty.Spec_iff (P := @Etale)).mp this
   let q := hU.primeIdealOf ⟨y, hy⟩
-  obtain ⟨hq, hJImpl⟩ := @hI O Γ(Spec (.of O), V) Γ(𝒳, U) _ _ _ _ a2 a1 _ mapDomainEqDegree etaleLam δ q.asIdeal q.isPrime hN (π ^ m)
+  obtain ⟨hq, hJImpl⟩ := @hI O Γ(Spec (.of O), V) Γ(𝒳, U) _ _ _ _ a2 a1 _ argumentInProof_483 etaleLam δ q.asIdeal q.isPrime hN (π ^ m)
     (pow_ne_zero m hπ.ne_zero) ((hR O 𝒳 f U hU ⟨y, hy⟩ _ (specEqFromSpec f U hU).symm).mp hn)
   have hJq : Ideal.span (Set.range δ) ≤ q.asIdeal := Ideal.span_le.mpr (by rintro _ ⟨x, rfl⟩; exact hq x)
   have hm : algebraMap O Γ(𝒳, U) (π ^ m) ∈ q.asIdeal := by

@@ -6,13 +6,13 @@ namespace ProjectiveVarieties
 open MvPolynomial SmoothHypersurfaces
 
 theorem smoothHypersurfaces_39 : SmoothHypersurfaces.MvPolynomialIsHomogeneousCondition_3 → IdealInrBoundCondition → SubringGenCondition → IdealAlgebraMapCondition → IdealMoveCondition → IdealMoveCondition_2 → GenMoveCondition → SubmoduleSpanCondition_33 := by
-  intro constantCoeffEqAdd mulBoundInProof gb fb mv matrixInProof_8 smImpl N n d a b K J _ _ G ⟨evalEqZero_3, aevalEqSpan, lin, top⟩
+  intro constantCoeffEqAdd mulBoundInProof gb fb mv matrixInProof_8 smImpl N n d a b K J _ _ G ⟨argumentInProof_464, aevalEqSpan, lin, top⟩
   refine ⟨fun L _ φ => ?_, fun G' g e => ?_⟩
   · let _ := φ.toAlgebra
     obtain ⟨e1, -, -, e4⟩ := (gb N K J G).2.2.2 L φ
     have e2 : inrBound (gen (toAffinePoint φ G)) = (inrBound (gen G)).map (map (algebraMap K L)) := (congrArg inrBound e1).trans (fb N K L (gen G)).2.1
     have f3Impl := (fb N K L (inrBound (gen G))).2.2
-    refine ⟨e4 n d a b evalEqZero_3, ?_, ?_, ?_⟩
+    refine ⟨e4 n d a b argumentInProof_464, ?_, ?_, ?_⟩
     · rw [e1]
       exact ((mulBoundInProof N K (gen G)).2.2.2.2.2.2 L φ).2.2.2.1 aevalEqSpan
     · rw [e2]
@@ -27,11 +27,11 @@ theorem smoothHypersurfaces_39 : SmoothHypersurfaces.MvPolynomialIsHomogeneousCo
         ((congrArg (fun S : Submodule K (AddSubmonoidSubmoduleCarrier N K) => Submodule.span (AddSubmonoidSubmoduleCarrier N K) (S : Set (AddSubmonoidSubmoduleCarrier N K))) e).trans (Submodule.span_span_of_tower K (AddSubmonoidSubmoduleCarrier N K) _))
     have h : ∀ j, (G' j).IsHomogeneous d := fun j => by
       have l : Submodule.span K (Set.range fun j => subst g.val (G j)) ≤ homogeneousSubmodule (Fin N) K d :=
-        Submodule.span_le.2 (Set.range_subset_iff.2 fun j => (constantCoeffEqAdd N K (G j)).2.2.1 g.val d (evalEqZero_3.1 j))
+        Submodule.span_le.2 (Set.range_subset_iff.2 fun j => (constantCoeffEqAdd N K (G j)).2.2.1 g.val d (argumentInProof_464.1 j))
       exact l (e.le (Submodule.subset_span ⟨j, rfl⟩))
-    obtain ⟨e₀, γ, c⟩ := evalEqZero_3.2.2
+    obtain ⟨e₀, γ, c⟩ := argumentInProof_464.2.2
     obtain ⟨e', γ', c', -⟩ := (matrixInProof_8 N n a b K (gen G) g).1 e₀ γ c
-    refine ⟨⟨h, (smImpl N _ K J J G G' g e1).2 evalEqZero_3.2.1, e', γ', ?_⟩, ?_, ?_, ?_⟩
+    refine ⟨⟨h, (smImpl N _ K J J G G' g e1).2 argumentInProof_464.2.1, e', γ', ?_⟩, ?_, ?_, ?_⟩
     · rw [e1]
       exact c'
     · rw [e1]

@@ -73,31 +73,31 @@ theorem specialisesIdentity {K L : Type} [Field K] [CharZero K] [Field L] [CharZ
   obtain ⟨ψ, hψ, -⟩ := IsDomainFiniteTypeCondition_2.castSuccEqLast (R := S0) (S := S1) (F := K) (L := L) Subtype.val_injective χ 1
     one_ne_zero (fun s => ⟨0, by rw [pow_zero, one_smul]; exact hIntegrableIdentity_2 s⟩) hAevalEqRingHom (by rw [map_one]; exact one_ne_zero)
   have hSubalgebraEqRingHom_2 : ∀ s : S0, ψ (Subalgebra.inclusion hByIdentity_113 s) = hAevalEqRingHom s := fun s => RingHom.congr_fun hψ s
-  let rangeEqTop : Fin r ⊕ ι → S1 := fun j => ⟨Sum.elim y w j, Algebra.subset_adjoin ⟨j, rfl⟩⟩
-  let v : ι → L := fun i => ψ (rangeEqTop (Sum.inr i))
-  have hgy : ∀ k, ψ (rangeEqTop (Sum.inl k)) = y' k := fun k => by
-    have : rangeEqTop (Sum.inl k) = Subalgebra.inclusion hByIdentity_113 (f (X (some k))) := Subtype.ext (by simp [rangeEqTop, f, castAddEqEval])
+  let argumentInProof_499 : Fin r ⊕ ι → S1 := fun j => ⟨Sum.elim y w j, Algebra.subset_adjoin ⟨j, rfl⟩⟩
+  let v : ι → L := fun i => ψ (argumentInProof_499 (Sum.inr i))
+  have hgy : ∀ k, ψ (argumentInProof_499 (Sum.inl k)) = y' k := fun k => by
+    have : argumentInProof_499 (Sum.inl k) = Subalgebra.inclusion hByIdentity_113 (f (X (some k))) := Subtype.ext (by simp [argumentInProof_499, f, castAddEqEval])
     rw [this, hSubalgebraEqRingHom_2, hOneIdentity_22]
     simp [hYIdentity]
   have hgu : ψ ⟨u, hSubalgebraIdentity_29⟩ = α := by
     have : (⟨u, hSubalgebraIdentity_29⟩ : S1) = Subalgebra.inclusion hByIdentity_113 (f (X none)) := Subtype.ext (by simp [f, castAddEqEval])
     rw [this, hSubalgebraEqRingHom_2, hOneIdentity_22]
     simp [hYIdentity]
-  have hcomp : ψ ∘ rangeEqTop = Sum.elim y' v := by
+  have hcomp : ψ ∘ argumentInProof_499 = Sum.elim y' v := by
     funext j
     cases j with
     | inl k => exact hgy k
     | inr i => rfl
   refine ⟨v, fun F hF => ?_, ?_⟩
-  · have h1 : ((aeval rangeEqTop F : S1) : K) = 0 := by
+  · have h1 : ((aeval argumentInProof_499 F : S1) : K) = 0 := by
       rw [← hF]
-      exact mvPolynomialIdentity_7 S1.val.toRingHom rangeEqTop F
-    have h0 : aeval rangeEqTop F = 0 := Subtype.ext h1
-    calc aeval (Sum.elim y' v) F = aeval (ψ ∘ rangeEqTop) F := by rw [hcomp]
-      _ = ψ (aeval rangeEqTop F) := (mvPolynomialIdentity_7 ψ rangeEqTop F).symm
+      exact mvPolynomialIdentity_7 S1.val.toRingHom argumentInProof_499 F
+    have h0 : aeval argumentInProof_499 F = 0 := Subtype.ext h1
+    calc aeval (Sum.elim y' v) F = aeval (ψ ∘ argumentInProof_499) F := by rw [hcomp]
+      _ = ψ (aeval argumentInProof_499 F) := (mvPolynomialIdentity_7 ψ argumentInProof_499 F).symm
       _ = 0 := by rw [h0, map_zero]
-  · have hsum : (∑ i, (t i : S1) * rangeEqTop (Sum.inr i)) = ⟨u, hSubalgebraIdentity_29⟩ := Subtype.ext (by simp [rangeEqTop, u])
-    calc ∑ i, (t i : L) * v i = ψ (∑ i, (t i : S1) * rangeEqTop (Sum.inr i)) := by simp [v, map_sum]
+  · have hsum : (∑ i, (t i : S1) * argumentInProof_499 (Sum.inr i)) = ⟨u, hSubalgebraIdentity_29⟩ := Subtype.ext (by simp [argumentInProof_499, u])
+    calc ∑ i, (t i : L) * v i = ψ (∑ i, (t i : S1) * argumentInProof_499 (Sum.inr i)) := by simp [v, map_sum]
       _ = α := by rw [hsum, hgu]
 
 end Corollaries.LogCotangent.ValuationConditionCondition_4

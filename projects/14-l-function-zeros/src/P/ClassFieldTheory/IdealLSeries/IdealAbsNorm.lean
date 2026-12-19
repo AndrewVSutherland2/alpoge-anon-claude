@@ -3,7 +3,7 @@ import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.KummerIndexBounds.NumberFieldCondition
 import P.ClassFieldTheory.IdealLSeries.MvPolynomial
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace IicPrimeCardCondition
 
 open NumberField IsDedekindDomain
@@ -35,4 +35,4 @@ def idealAbsNorm_5 (σ : Gal(L/K)) (n : ℕ) : ℕ :=
 end
 
 end IicPrimeCardCondition
-end DeductionImpl
+end ClassFieldTheory

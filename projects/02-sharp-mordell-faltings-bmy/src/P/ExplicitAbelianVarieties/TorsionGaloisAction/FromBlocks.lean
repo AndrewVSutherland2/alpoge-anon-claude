@@ -212,7 +212,7 @@ private theorem existsGlueMorphismsIsReducedOfIsOpen {W Z S T : Scheme.{0}} [Alg
     (w : ∀ i, ρ i ≫ p = C.f i ≫ q) {ξ : T ⟶ W} [IsDominant ξ] {y : T ⟶ Z} (ζ : ∀ i, T ⟶ C.X i)
     (z1Impl : ∀ i, ζ i ≫ C.f i = ξ) (z2Impl : ∀ i, ζ i ≫ ρ i = y) :
     ∃ G : W ⟶ Z, G ≫ p = q ∧ ∀ i, C.f i ≫ G = ρ i := by
-  have existsCastSubmatrix := C.ι_glueMorphisms ρ fun P P' => by
+  have argumentInProof_466 := C.ι_glueMorphisms ρ fun P P' => by
     have := isReduced_of_isOpenImmersion (pullback.fst (C.f P) (C.f P') ≫ C.f P)
     have e := (z1Impl P).trans (z1Impl P').symm
     have : IsDominant (pullback.lift _ _ e ≫ pullback.fst (C.f P) (C.f P') ≫ C.f P) := by
@@ -222,7 +222,7 @@ private theorem existsGlueMorphismsIsReducedOfIsOpen {W Z S T : Scheme.{0}} [Alg
     refine ext_of_isDominant_of_isSeparated p ?_ (pullback.lift _ _ e) ?_
     · rw [Category.assoc, Category.assoc, w, w, pullback.condition_assoc]
     · rw [pullback.lift_fst_assoc, pullback.lift_snd_assoc, z2Impl, z2Impl]
-  exact ⟨_, C.hom_ext _ _ fun P => by rw [reassoc_of% existsCastSubmatrix P, w], existsCastSubmatrix⟩
+  exact ⟨_, C.hom_ext _ _ fun P => by rw [reassoc_of% argumentInProof_466 P, w], argumentInProof_466⟩
 
 def overSpec_14 {T : Scheme.{0}} (t : T ⟶ Spec (.of algebraicClosureInProof)) (P : AlgebraMapCarrier A) :
     Over.mk (t ≫ specInProof_4 (algebraMap K algebraicClosureInProof)) ⟶ A.X :=

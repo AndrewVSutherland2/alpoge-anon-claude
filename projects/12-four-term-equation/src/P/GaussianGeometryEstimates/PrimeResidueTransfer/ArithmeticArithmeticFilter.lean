@@ -27,7 +27,7 @@ theorem arithmeticFilter_2 : HeightTransferSubmoduleCondition :=
     filterInProof.FamImpl.unfoldFam_2
     filterInProof.FamImpl.unfoldFam_3
     filterInProof.FamImpl.unfoldFam
-    filterInProof.HeightTransferImpl.transferInProof_3
+    filterInProof.ReductionTransfer.transferInProof_3
     filterInProof.SubmodulePrimesCondition_2.hEHu
     filterInProof.EqSelfIffTrueSqrtEqZeroTheory.gramKeyUnfold
     filterInProof.EqSelfIffTrueSqrtEqZeroTheory.keyUnfold_2

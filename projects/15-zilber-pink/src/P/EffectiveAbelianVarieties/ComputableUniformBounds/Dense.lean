@@ -93,7 +93,7 @@ theorem evalIdentity_59 {ι : Type} [Fintype ι] [Fintype κ] {f : κ → ι} {b
   have hf : ∀ o, f o ≠ b := fun o h => hb ⟨o, h⟩
   simpa [Fintype.sum_option, Pi.single_apply, hf] using c
 
-theorem evalIdentity_32 (mvPolynomialDistinct : NumberFieldValuationIdentity) (dense : MatrixMvPolynomialCondition_6) {L : Type} [Field L] [NumberField L]
+theorem evalIdentity_32 (argumentInProof_488 : NumberFieldValuationIdentity) (dense : MatrixMvPolynomialCondition_6) {L : Type} [Field L] [NumberField L]
     (z : MatrixRootIntermediateFieldData g M L) (hN : Even N) (M₀ : M ≠ 0) (hM : N * (denseInProof g N).factorial ∣ M)
     (e : Option (Option (Fin g)) → toLexInProof (Fin g) N) (free : ∀ (Q : MvPolynomial (Option (Fin g)) ℂ) n,
       Q.IsHomogeneous n → (∀ a, eval ((valuationIdentity_4 N z.Ω a ∘ e) ∘ some) Q = 0) → Q = 0) :
@@ -102,7 +102,7 @@ theorem evalIdentity_32 (mvPolynomialDistinct : NumberFieldValuationIdentity) (d
       (∃ a, eval (valuationIdentity_4 N z.Ω a ∘ e) (pderiv none (∑ m, C (z.i (v m)) * ∏ j, X (m j) : MvPolynomial _ ℂ)) ≠ 0) ∧
       (∃ m, v m = 1) ∧ logHeight v ≤ ((g + 2) ^ denseInProof g N * ((g + 2) ^ denseInProof g N +
         denseInProof g N) : ℕ) * (logHeight z.y + finrank ℚ L) := by
-  choose x hx hh using mvPolynomialDistinct g N M L z M₀ (dvd_of_mul_right_dvd hM)
+  choose x hx hh using argumentInProof_488 g N M L z M₀ (dvd_of_mul_right_dvd hM)
   have h0 := logHeight_nonneg z.y
   obtain ⟨Q, LatticeSubmoduleCondition, hQ, hvImpl⟩ := isHomogeneousIffClosure z.pNeEval hN (left_ne_zero_of_mul (ne_zero_of_dvd_ne_zero M₀ hM)) e
   obtain ⟨R, hR, hw, hs⟩ := evalNeZero_9 (ofFiniteSecGt z.pNeEval hN e) none free _ Q LatticeSubmoduleCondition hQ hvImpl
@@ -120,13 +120,13 @@ theorem evalIdentity_32 (mvPolynomialDistinct : NumberFieldValuationIdentity) (d
 
 end ModelTranscendentalCondition
 
-theorem leAddLeftFree (kernel : MvPolynomialMatrixCondition_2) (mvPolynomialDistinct : NumberFieldValuationIdentity) (dense : MatrixMvPolynomialCondition_6) :
+theorem leAddLeftFree (kernel : MvPolynomialMatrixCondition_2) (argumentInProof_488 : NumberFieldValuationIdentity) (dense : MatrixMvPolynomialCondition_6) :
     EvalMvPolynomialCondition denseInProof_4 := by
   intro g N M L _ _ z hN hI M₀ hM
   have hd : denseInProof g N ≤ denseInProof_4 g N := Nat.le_add_left _ _
   obtain ⟨f, free⟩ := qEqZero (p := valuationIdentity_4 N z.Ω) (fieldIdentity N z.Ω) (ofFiniteSecGt z.pNeEval hN id)
     (fun n Q => kernel g N n z.Ω Q z.pNeEval) fun a => Function.ne_iff.1 (hI _ z.pNeEval a)
-  choose ρ realInProof_37 impCastHomEq hPowEqOne_3 hLeTransIdentity_14 using fun b : toLexInProof (Fin g) N => evalIdentity_32 mvPolynomialDistinct dense z hN M₀
+  choose ρ realInProof_37 impCastHomEq hPowEqOne_3 hLeTransIdentity_14 using fun b : toLexInProof (Fin g) N => evalIdentity_32 argumentInProof_488 dense z hN M₀
     ((mul_dvd_mul_left N (Nat.factorial_dvd_factorial hd)).trans hM) (fun o => o.elim b f) free
   refine ⟨f, _, ρ, hd, free, ?_, fun b hb => ?_⟩
   · refine ((logHeightBound_9 ρ hPowEqOne_3).trans (Finset.sum_le_sum fun b _ => hLeTransIdentity_14 b)).trans ?_

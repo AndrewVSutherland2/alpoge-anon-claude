@@ -43,8 +43,8 @@ private theorem insertIdentity_5 (hi : i ∈ t) (hsupp : ∀ m, (column g m).sup
   have hPowLeQ_3 : IsUniformLocal (evenForm (basisVec a : VectorModPow p j)) := by simpa [column] using submoduleZModFinrankIdentity_3 (1 : stableGLModPow p j) a
   have logHeightInProof_10 : entropyFiltration W (evenForm (basisVec a : VectorModPow p j)) = entropyFiltration W (submoduleSize {coordIndex (p ^ (j + 1)) (evenEmbedding a)}) := by
     have e := topEqFinrankIdentity_2 (W := W) evenEmbedding (1 : stableGLModPow p j) a
-    rwa [show matrixZModSubgroupZMod evenEmbedding (1 : stableGLModPow p j) a = FamElimInrDepNilData.cardLeMul {coordIndex (p ^ (j + 1)) (evenEmbedding a)} by
-      unfold matrixZModSubgroupZMod FamElimInrDepNilData.cardLeMul; rw [map_one], topEqSubmoduleSize_2, eq_comm] at e
+    rwa [show matrixZModSubgroupZMod evenEmbedding (1 : stableGLModPow p j) a = RenamedBlock.ofFinset {coordIndex (p ^ (j + 1)) (evenEmbedding a)} by
+      unfold matrixZModSubgroupZMod RenamedBlock.ofFinset; rw [map_one], topEqSubmoduleSize_2, eq_comm] at e
   have hdis : Disjoint (imageInjective (p ^ (j + 1)) evenEmbedding t) {coordIndex (p ^ (j + 1)) (evenEmbedding a)} := by
     rw [Finset.disjoint_singleton_right, imageInjective, Finset.mem_image]
     rintro ⟨m, hm, e⟩
@@ -149,14 +149,14 @@ theorem matrixEqZero_35 : ∀ᶠ d in atTop, conePairing (coordBoxSum G d) (hype
   have hGenEqValuationLeOneIff : L2Filtration.PairingsCancelOnSteps (Vf G d) (hyperplaneCorrection D η l (1 : stableGLModPow p j) d) (coordBoxSum G d) := by
     rw [← onePointEqRangeRenaming h hG]; exact hvImpl.2.2.2.1 ⊥ d bot_le le_rfl
   have hp := hvImpl.1.iffStepAddComm.1 hGenEqValuationLeOneIff
-  unfold RadialMetricAction.IdealIndRenameBindData at hp
+  unfold RadialMetricAction.ConePairingsCancelAt at hp
   show conePairing (coordBoxSum G d) (subspaceFiltration G _ d ⊞₂ hyperplaneCorrection D η l (1 : stableGLModPow p j) d) = 0
   rw [hvImpl.1.symm.matrixBound (hvImpl.2.2.2.1 _ d inf_le_right le_rfl).symm hGenEqValuationLeOneIff.symm, ← hp, Vf, ← onePointEqRangeRenaming h hG,
     (matrixEqFinrank h hG bot_le inf_le_right).1, (matrixEqFinrank h hG bot_le le_rfl).1, bot_inf_eq, bot_inf_eq]
 
 omit hφ in
 theorem finsuppSingleEqSubmoduleZMod (i : ℕ) : hyperplaneFiltration D η l G (Finsupp.lapply i) =
-    G.up (j + 1) (evenForm (basisVec i)) ⊞₂ (offWindowHighDigits D η l j (evenForm (basisVec i)) ⊞₂ (matrixZModSubgroupZMod evenEmbedding (1 : stableGLModPow p j) i).existsCharZeroIsAlgClosed W) := by
+    G.up (j + 1) (evenForm (basisVec i)) ⊞₂ (offWindowHighDigits D η l j (evenForm (basisVec i)) ⊞₂ (matrixZModSubgroupZMod evenEmbedding (1 : stableGLModPow p j) i).smulNegCoordinateFiltration W) := by
   have hφ : IsNonzeroFinitelySupported p (Finsupp.lapply i : FpDual p) :=
     ⟨fun e => by simpa using LinearMap.congr_fun e (Finsupp.single i 1),
       eventually_atTop.2 ⟨i + 1, fun n hn => by simp [e, show n ≠ i by omega]⟩⟩
@@ -170,8 +170,8 @@ theorem finsuppSingleEqSubmoduleZMod (i : ℕ) : hyperplaneFiltration D η l G (
   have hU : IsUniformLocal (evenForm (basisVec i : VectorModPow p j)) := by simpa [column] using submoduleZModFinrankIdentity_3 (1 : stableGLModPow p j) i
   have hDepPos_3 : DependsOn (evenForm (basisVec i : VectorModPow p j)) (imageInjective (p ^ (j + 1)) evenEmbedding {i} : Set MixedAlphabetIndex) :=
     dependsOnImageInjective evenEmbedding Finsupp.support_single_subset
-  rw [show (matrixZModSubgroupZMod evenEmbedding (1 : stableGLModPow p j) i).existsCharZeroIsAlgClosed W = negCoordinateFiltration W (imageInjective (p ^ (j + 1)) evenEmbedding {i}) by
-      rw [FamElimInrDepNilData.existsCharZeroIsAlgClosed, matrixZModSubgroupZMod, map_one, one_smul, imageInjective, Finset.image_singleton],
+  rw [show (matrixZModSubgroupZMod evenEmbedding (1 : stableGLModPow p j) i).smulNegCoordinateFiltration W = negCoordinateFiltration W (imageInjective (p ^ (j + 1)) evenEmbedding {i}) by
+      rw [RenamedBlock.smulNegCoordinateFiltration, matrixZModSubgroupZMod, map_one, one_smul, imageInjective, Finset.image_singleton],
     elimSubmoduleSizeEq ((hG.matrixGtIndicatorBase h j.le_succ).1.eqv.aevalEqU hU |>.renamingZIdentity hDepPos_3)
       ((detMemS h hG hU).2.renamingZIdentity hDepPos_3),
     spanSubmoduleZMod_2, spanIdentity_8, spanIdentity_8, addIdentity_53 G (not_not.2 rfl), hfr]

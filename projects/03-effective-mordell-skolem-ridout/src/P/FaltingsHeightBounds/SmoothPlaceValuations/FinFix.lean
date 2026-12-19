@@ -39,12 +39,12 @@ public theorem finFix : FilterConditionFreeRingCondition_2 := by
   have cc := closed Φ a b c p e w hw f (expInProof_15 ▸ c₁) (wbImpl ▸ zeroLocusGt)
   have free : LeadInlCarrier s w c b := by
     by_contra no
-    obtain ⟨Ω, _, _, w₀, l, l', hEvalIdentity_84, e₁, e₂, evalIdentity, isOpenMemTarget, y, hy⟩ :=
+    obtain ⟨Ω, _, _, w₀, l, l', hEvalIdentity_84, e₁, e₂, evalIdentity, argumentInProof_479, y, hy⟩ :=
       hW F Φ a b c s w g p weak f (expInProof_15 ▸ chartImpl hη) (chartImpl (norm _ cc)) no
     have al : ∀ (k : Φ →ₐ[AlgebraicClosureCarrier] Ω) (d : F →ₐ[AlgebraicClosureCarrier] Φ), filterInProof_3 w₀ k = w → filterInProof_3 w₀ (k.comp d) = filterInProof_3 w d :=
       fun k d h => h ▸ rfl
     have small := hS F G s g Ω w₀ (l.comp c) (l'.comp c) z hEvalIdentity_84 ((al _ _ e₂).trans (al _ _ e₁).symm)
-      (al _ c e₁ ▸ chartImpl (norm _ cc)) (chartImpl (norm z zeroLocusGt)) (fun y h => isOpenMemTarget y (e₁ ▸ h)) fun Ψ _ _ a' b' c' p' e' u hu f' ha hb =>
+      (al _ c e₁ ▸ chartImpl (norm _ cc)) (chartImpl (norm z zeroLocusGt)) (fun y h => argumentInProof_479 y (e₁ ▸ h)) fun Ψ _ _ a' b' c' p' e' u hu f' ha hb =>
         have caImpl : filterInProof_3 u a' ∈ 𝒞 := by rwa [ha, al _ c e₁]
         ⟨(swap Ψ a' b' c' p' e' u hu f' caImpl hb).2, chartImpl (norm _ (closed Ψ a' b' c' p' e' u hu f' caImpl (hb ▸ zeroLocusGt)))⟩
     rw [← G.map_pt, ← G.map_pt, e, map_add, map_add, G.map_pt, G.map_pt, G.map_pt, G.map_pt, evalIdentity,

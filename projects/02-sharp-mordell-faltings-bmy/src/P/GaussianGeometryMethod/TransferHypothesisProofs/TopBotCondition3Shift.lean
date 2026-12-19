@@ -133,7 +133,7 @@ theorem topBot_8 : TypConditionCondition_4 := by
     refine le_trans ?_ hByIdentity_110
     rw [Fintype.card_sum]
     gcongr
-  have key : ∀ N : ℤ, ∃ g : subgroupEquiv, |(N : ℝ)| ≤ Real.exp Y → ∃ φ, subalgebraMvPolynomial (submoduleInProof_21 g Z) (eNNRealIdentity φ Z) L.π ∧
+  have key : ∀ N : ℤ, ∃ g : mixedRenamingGroup, |(N : ℝ)| ≤ Real.exp Y → ∃ φ, subalgebraMvPolynomial (submoduleInProof_21 g Z) (eNNRealIdentity φ Z) L.π ∧
       TopBotCondition φ (inlInr_4 w w')
         (matrixInProof_31 (Sum.inl ∘ top) (Sum.inr ∘ bot) (fun _ => (N : A.idealMvPowerSeries)) (inlInr_4 w w')) := by
     intro N

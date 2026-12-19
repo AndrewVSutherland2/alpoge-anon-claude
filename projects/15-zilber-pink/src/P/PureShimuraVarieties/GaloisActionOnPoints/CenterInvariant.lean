@@ -27,19 +27,19 @@ theorem centerInvariant (hc : Lie.PtsBijOnCondition) (coe : Lie.TailGtPolynomial
     (hP : MemTriSubalgebraGtAtTopData b x h) : ∃ (g : FlipCondition D.n ℂ) (N d : ℕ) (W : Matrix (Fin d) (Fin N → Fin D.n) ℤ) (g₁ : FlipCondition D.n ℝ), d ≠ 0 ∧
       Function.Injective (W.map (Int.castRingHom ℂ)).vecMul ∧ (∀ z, D.natDegreeNeEval_2 D.y₀ * g * D.e2 (b.subringExt z) = D.natDegreeNeEval_2 D.y₀ * g) ∧
       (∀ γ γ' : memPts D.n, W * matrixZMod (Fin N) γ.1 = W * matrixZMod (Fin N) γ'.1 → D.castGt (g * adjoinEqA D γ) = D.castGt (g * adjoinEqA D γ')) ∧
-      ∀ y ∈ D.X, ∀ γ, ArithmeticActionCondition_2 D.L D.y₀ γ → ∃ (σ : ℝ) (p k q : FlipCondition D.n ℝ) (R : Matrix (Fin d) (Fin d) ℂ), 0 < σ ∧ StarCastGtCondition D p ∧
+      ∀ y ∈ D.X, ∀ γ, IsAut D.L D.y₀ γ → ∃ (σ : ℝ) (p k q : FlipCondition D.n ℝ) (R : Matrix (Fin d) (Fin d) ℂ), 0 < σ ∧ StarCastGtCondition D p ∧
         StarCastGtCondition D k ∧ StarCastGtCondition D q ∧ k *ᵥ D.y₀ = D.y₀ ∧ q *ᵥ D.y₀ = y ∧ R.det ^ 2 = 1 ∧
         (W * matrixZMod (Fin N) γ.1).map (Int.castRingHom ℝ) = σ • (W.map (Int.castRingHom ℝ) * matrixZMod (Fin N) (g₁ * p * q⁻¹)) ∧
         (W * matrixZMod (Fin N) γ.1).map (Int.castRingHom ℂ) =
           (σ : ℂ) • (R * (W.map (Int.castRingHom ℝ) * matrixZMod (Fin N) (g₁ * k * q⁻¹)).map ofRealHom) ∧
         ‖D.castGt (g * adjoinEqA D γ) y‖ ^ 2 * cardEqT D (p *ᵥ D.y₀) = σ ^ 2 * cardEqT D y := by
   have ho : D.y₀ ∈ D.X := mem_connectedComponentIn D.mem
-  have hx : x ∈ pts D.L := connectedComponentIn_subset _ _ hP.mem.1
+  have hx : x ∈ periodPoints D.L := connectedComponentIn_subset _ _ hP.mem.1
   have t : ConstVarSaturationData D.L x h := ⟨hx, by
     obtain ⟨v, rfl⟩ := hP.mem.2
     rw [mulVecLin_apply, mulVec_mulVec, matrixIdentity_213 hx.1, neg_mulVec], hP.triImpl, hP.subalgebraGt⟩
   have hX := (coe D x hP.mem.1).1
-  have hexpImpl : ∀ x ∈ pts D.L, ∀ y ∈ hermitianDomain D.L x, ∃ Y, matrixInProof_21 D.L x *ᵥ Y = -Y ∧ y = exp (ad D.L ℝ Y) *ᵥ x := fun x hx y hy => by
+  have hexpImpl : ∀ x ∈ periodPoints D.L, ∀ y ∈ hermitianDomain D.L x, ∃ Y, matrixInProof_21 D.L x *ᵥ Y = -Y ∧ y = exp (ad D.L ℝ Y) *ᵥ x := fun x hx y hy => by
     obtain ⟨Y, h1, -, h2⟩ := (hc _ D.L x hx).2.2.2.2.2.1 y hy
     have h3 : (1 + ad D.L ℝ x ^ 2) *ᵥ Y = 0 := h1
     rw [add_mulVec, one_mulVec] at h3
@@ -49,8 +49,8 @@ theorem centerInvariant (hc : Lie.PtsBijOnCondition) (coe : Lie.TailGtPolynomial
   obtain ⟨g₀, g₁, tendstoGtAtTop, r1, hPermIdentity, e0⟩ : ∃ g₀ g₁, StarCastGtCondition D g₀ ∧ StarCastGtCondition D g₁ ∧ g₀ * g₁ = 1 ∧ g₀ *ᵥ x = D.y₀ := by
     obtain ⟨Y, -, h1⟩ := hexpImpl x hx _ (hX ▸ ho)
     exact ⟨_, _, expMembership_2 D Y, expMembership_2 D (-Y), by rw [matrixMapNegEq, expEqOne_2], h1.symm⟩
-  have subNeZero := mul_eq_one_comm.1 hPermIdentity
-  have e1 : g₁ *ᵥ D.y₀ = x := by rw [← e0, mulVec_mulVec, subNeZero, one_mulVec]
+  have argumentInProof_440 := mul_eq_one_comm.1 hPermIdentity
+  have e1 : g₁ *ᵥ D.y₀ = x := by rw [← e0, mulVec_mulVec, argumentInProof_440, one_mulVec]
   obtain ⟨η, toNNRealSubmodule, n1, hNonnegativeEqMatrixSubfield, tNotMem⟩ := spanBoundLeK aut D t
   have eeImpl := mulEqOne_11 D toNNRealSubmodule
   have ee' := mul_eq_one_comm.1 eeImpl
@@ -63,7 +63,7 @@ theorem centerInvariant (hc : Lie.PtsBijOnCondition) (coe : Lie.TailGtPolynomial
   have hE : D.natDegreeNeEval_2 D.y₀ * D.natDegreeNeEval_2 D.y₀ = D.natDegreeNeEval_2 D.y₀ := mulEqW I_sq (mulIdentity_443 (comapIdentityIdentity D.mem) I_sq).2
   obtain ⟨N, A, B, hBA, hAB, hdetImpl⟩ := mulEqDet_3 _ hE
   obtain ⟨G, hG⟩ : ∃ G : FlipCondition D.n ℂ, G = g₀.map ofRealHom * D.e2 (-η) := ⟨_, rfl⟩
-  have hDLeG : D.e2 η * g₁.map ofRealHom * G = 1 := by rw [hG, mul_assoc, ← mul_assoc _ _ (D.e2 _), continuousAtGtOfReal subNeZero, one_mul, eeImpl]
+  have hDLeG : D.e2 η * g₁.map ofRealHom * G = 1 := by rw [hG, mul_assoc, ← mul_assoc _ _ (D.e2 _), continuousAtGtOfReal argumentInProof_440, one_mul, eeImpl]
   have errInProof_16 : G * inlGtInr I (ad D.L ℂ T) = D.natDegreeNeEval_2 D.y₀ * G := by
     rw [hG, mulIdentity_712 ((ofRealHomInProof tendstoGtAtTop.1.2).mul (hp.fderivIdentity eeImpl)), ← mulVec_mulVec, hT, mulVec_mulVec (comapIdentity x), ee', one_mulVec,
       show g₀.map ofRealHom *ᵥ comapIdentity x = _ from (comapIdentityEqOfReal _ _).symm, e0]
@@ -131,7 +131,7 @@ theorem centerInvariant (hc : Lie.PtsBijOnCondition) (coe : Lie.TailGtPolynomial
         exact Finset.sum_eq_zero fun j _ => by
           rw [map_smul, LinearMap.smul_apply, Matrix.mul_smul, ← (hN j).1, extInProof_6, smul_zero]
       rw [polynomialMvPolynomial_6, LinearMap.mk₂_apply, Matrix.mul_add, Matrix.mul_smul, Matrix.mul_smul, Matrix.mul_one] at h1
-      exact ⟨-2⁻¹ * (u ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ z), by linear_combination (norm := module) (2⁻¹ : ℝ) • h1⟩
+      exact ⟨-2⁻¹ * (u ⬝ᵥ killingMatrix D.L ℝ *ᵥ z), by linear_combination (norm := module) (2⁻¹ : ℝ) • h1⟩
     | zero => exact ⟨0, by rw [valueEqZero, map_zero, Matrix.mul_zero, zero_smul]⟩
     | add u v _ _ h1 h2 =>
       obtain ⟨⟨c, h1⟩, c', h2⟩ := And.intro h1 h2
@@ -201,15 +201,15 @@ theorem centerInvariant (hc : Lie.PtsBijOnCondition) (coe : Lie.TailGtPolynomial
   obtain ⟨k, rk, hk, eγ⟩ : ∃ k, StarCastGtCondition D k ∧ k *ᵥ D.y₀ = D.y₀ ∧ γ.1.map (Int.castRingHom ℝ) * q = z * (e * (g₁ * k)) :=
     ⟨_, StarCastGtCondition.mul tendstoGtAtTop (StarCastGtCondition.mul ((cone D).2.1 _ hOfRealHom_2).1 (StarCastGtCondition.mul hCastRingHomEqCone aevalIff_2)), by
       rw [← mulVec_mulVec, ← mulVec_mulVec, ← mulVec_mulVec, hq, ofRealInv, mulVec_mulVec x, nonsing_inv_mul _ hOfRealHom_2.1.1,
-        one_mulVec, e0], by rw [← mul_assoc g₁, subNeZero, one_mul, ← mul_assoc z, mul_nonsing_inv_cancel_left _ _ hOfRealHom_2.1.1]⟩
-  have residueEqZero := StarCastGtCondition.mul tendstoGtAtTop (StarCastGtCondition.mul re (StarCastGtCondition.mul r1 rk))
+        one_mulVec, e0], by rw [← mul_assoc g₁, argumentInProof_440, one_mul, ← mul_assoc z, mul_nonsing_inv_cancel_left _ _ hOfRealHom_2.1.1]⟩
+  have argumentInProof_503 := StarCastGtCondition.mul tendstoGtAtTop (StarCastGtCondition.mul re (StarCastGtCondition.mul r1 rk))
   have h1 : (W * matrixZMod (Fin N) γ.1).map (Int.castRingHom ℝ) = σ • (submoduleInProof_53 * matrixZMod (Fin N) e * matrixZMod (Fin N) (g₁ * k * q⁻¹)) := by
     rw [Matrix.map_mul, aevalIdentity_31, ← mul_nonsing_inv_cancel_right q (γ.1.map _) aevalIff_2.1.1, eγ, mul_assoc, mul_assoc e, matrixZModIdentity_3,
       matrixZModIdentity_3, ← Matrix.mul_assoc, ← hWr, hz, Matrix.smul_mul, Matrix.mul_assoc submoduleInProof_53]
   have smImpl : ∀ {p q : Type} (M : Matrix p q ℝ), (σ • M).map ofRealHom = (σ : ℂ) • M.map ofRealHom :=
     fun M => Matrix.ext fun _ _ => ofReal_mul _ _
-  refine ⟨σ, _, k, q, R, hσ, residueEqZero, rk, aevalIff_2, hk, hq, hR2Impl, ?_, ?_, ?_⟩
-  · rw [h1, ← mul_assoc g₁, subNeZero, one_mul, mul_assoc e, matrixZModIdentity_3 e, Matrix.mul_assoc]
+  refine ⟨σ, _, k, q, R, hσ, argumentInProof_503, rk, aevalIff_2, hk, hq, hR2Impl, ?_, ?_, ?_⟩
+  · rw [h1, ← mul_assoc g₁, argumentInProof_440, one_mul, mul_assoc e, matrixZModIdentity_3 e, Matrix.mul_assoc]
   · rw [← hcrImpl, h1, smImpl, Matrix.map_mul, Matrix.map_mul, Matrix.map_mul, hcrImpl, aevalIdentity_31 _ e, hR, Matrix.mul_assoc R]
   have h2 : D.castGt (G * (z.map ofRealHom * (e * (g₁ * k)).map ofRealHom)) D.y₀ =
       σ * D.castGt ((g₀ * (e * (g₁ * k))).map ofRealHom) D.y₀ := by
@@ -228,7 +228,7 @@ theorem centerInvariant (hc : Lie.PtsBijOnCondition) (coe : Lie.TailGtPolynomial
     simp only [mul_one, mul_assoc, h5]
     rw [← mul_assoc (D.e2 _), ← c2, mul_assoc, ← mul_assoc (D.e2 _), n1]
   obtain ⟨h3, h4⟩ := StarCastGtCondition.idealEqLog cone aevalIff_2
-  have h5 := (StarCastGtCondition.idealEqLog cone residueEqZero).1
+  have h5 := (StarCastGtCondition.idealEqLog cone argumentInProof_503).1
   have h6Impl := congrArg norm (h4 (G * adjoinEqA D γ))
   rw [hq] at h3 h6Impl
   rw [mul_assoc, show adjoinEqA D γ = _ from (hcrImpl γ.1).symm, ← Matrix.map_mul, eγ, Matrix.map_mul, h2, norm_mul, norm_mul,

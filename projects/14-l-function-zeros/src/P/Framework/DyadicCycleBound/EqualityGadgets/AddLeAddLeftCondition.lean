@@ -1,5 +1,5 @@
 module
-public import P.Framework.DyadicCycleBound.EqualityGadgets.UniformBounds
+public import P.Framework.DyadicCycleBound.EqualityGadgets.OneHotIndex
 
 @[expose] public section
 
@@ -16,7 +16,7 @@ namespace UnusedVariablesUnusedSectionVarsTheory
 
 section powLePowIffRightOneLtTwo
 variable {z : ℕ} [hz : Fact (2 ≤ z)] {Γ : RealDepData (Fin z) z} {R N ι H G Λ : Type} [Fintype ι] [Fintype H] [Fintype G]
-  {c c' L β ld : ℕ} {𝓦 : ZeroRelativeInequalityAtSubmodule}
+  {c c' L β ld : ℕ} {𝓦 : TensorClass}
 
 lemma monoConditionGtSum {ν : (R → F) → N} (h : MonoCondition Γ c ν) (r : ι → R) (f : ι → N → F → ℕ) (hι : subringInProof_5 z c' ι)
     (hf : ∀ j n t, f j n t ≤ L) : MonoCondition Γ (2 * c + 2 * (c' + L) + 410) fun ω => ∑ j, f j (ν ω) (ω (r j)) := by
@@ -32,11 +32,11 @@ lemma monoConditionGtSum {ν : (R → F) → N} (h : MonoCondition Γ c ν) (r :
     _ = z ^ (c' + L + 1) := by ring
     _ ≤ _ := Nat.pow_le_pow_right hz1Impl (by omega)
 
-lemma subringCard_4 : subringInProof_5 z (card H + 4) (UniformBoundsImpl z H) := by
+lemma subringCard_4 : subringInProof_5 z (card H + 4) (OneHotIndex z H) := by
   have z2Impl := hz.out
   have h1 : card H ≤ z ^ card H := (Nat.lt_pow_self (by omega)).le
-  show card (UniformBoundsImpl z H) ≤ _
-  simp only [UniformBoundsImpl, Fintype.card_prod, Fintype.card_sum, Fintype.card_fin, Fintype.card_bool, Fintype.card_unit]
+  show card (OneHotIndex z H) ≤ _
+  simp only [OneHotIndex, Fintype.card_prod, Fintype.card_sum, Fintype.card_fin, Fintype.card_bool, Fintype.card_unit]
   calc z * card H * (2 + 1) ≤ z * z ^ card H * (z * z) := by gcongr; nlinarith
     _ ≤ z ^ (card H + 4) := by
       rw [show card H + 4 = 1 + card H + 2 + 1 by ring, pow_add, pow_add, pow_add, pow_one, pow_two]
@@ -53,20 +53,20 @@ private lemma subringCard_7 : subringInProof_5 z (2 * card H + card (H × G) + 1
     _ = z ^ (card (H × G) + 1) := by ring
     _ ≤ _ := Nat.pow_le_pow_right (by omega) (by omega)
 
-private lemma subringCard_5 : subringInProof_5 z (2 * card H + card (H × G) + 10) (UniformBoundsImpl z H ⊕ Option (Fin z × H)) := by
+private lemma subringCard_5 : subringInProof_5 z (2 * card H + card (H × G) + 10) (OneHotIndex z H ⊕ Option (Fin z × H)) := by
   have z2Impl := hz.out
-  have hX : card (UniformBoundsImpl z H) ≤ z ^ (card H + 4) := subringCard_4
-  have hY : card (Fin z × H) ≤ card (UniformBoundsImpl z H) := by
-    simp only [UniformBoundsImpl, Fintype.card_prod, Fintype.card_sum, Fintype.card_bool, Fintype.card_unit]; omega
+  have hX : card (OneHotIndex z H) ≤ z ^ (card H + 4) := subringCard_4
+  have hY : card (Fin z × H) ≤ card (OneHotIndex z H) := by
+    simp only [OneHotIndex, Fintype.card_prod, Fintype.card_sum, Fintype.card_bool, Fintype.card_unit]; omega
   have h1 : 1 ≤ z ^ (card H + 4) := Nat.one_le_pow _ _ (by omega)
-  show card (UniformBoundsImpl z H ⊕ Option (Fin z × H)) ≤ _
+  show card (OneHotIndex z H ⊕ Option (Fin z × H)) ≤ _
   rw [Fintype.card_sum, Fintype.card_option]
-  calc card (UniformBoundsImpl z H) + (card (Fin z × H) + 1) ≤ z ^ 2 * z ^ (card H + 4) := by
+  calc card (OneHotIndex z H) + (card (Fin z × H) + 1) ≤ z ^ 2 * z ^ (card H + 4) := by
         nlinarith [Nat.pow_le_pow_left z2Impl 2]
     _ = z ^ (card H + 6) := by ring
     _ ≤ _ := Nat.pow_le_pow_right (by omega) (by omega)
 
-variable {r : (R → F) → ℕ} (hr : MonoCondition Γ c r) (prodEvalIdentity : UniformBoundsImpl z H → R)
+variable {r : (R → F) → ℕ} (hr : MonoCondition Γ c r) (prodEvalIdentity : OneHotIndex z H → R)
 include hr
 
 lemma monoConditionGtSum_2 : MonoCondition Γ (2 * c + 2 * (card H + 4 + (ld + 1 + 2 * β * card H)) + 410)
@@ -76,8 +76,8 @@ lemma monoConditionGtSum_2 : MonoCondition Γ (2 * c + 2 * (card H + 4 + (ld + 1
   split_ifs
   exacts [elimCardLeAdd .., Nat.zero_le _]
 
-lemma monoConditionGt_2 (i : UniformBoundsImpl z H) : MonoCondition Γ (2 * c + 2 * (card H + 4 + (ld + 1 + 2 * β * card H)) + 410)
-    fun ω => existsMvPolynomialAeval (cardInl β ld (r ω) fun i => ω (prodEvalIdentity i)) i := by
+lemma monoConditionGt_2 (i : OneHotIndex z H) : MonoCondition Γ (2 * c + 2 * (card H + 4 + (ld + 1 + 2 * β * card H)) + 410)
+    fun ω => offset (cardInl β ld (r ω) fun i => ω (prodEvalIdentity i)) i := by
   refine monoConditionGtSum hr prodEvalIdentity (fun j n t => if Fintype.equivFin _ j < Fintype.equivFin _ i then
     if j.1.1 < n ∧ t = 1 then elimCard_5 (card H) β ld (elimEncodeBound j.2) else 0 else 0) subringCard_4 fun j n t => ?_
   split_ifs
@@ -92,11 +92,11 @@ lemma monoConditionGt_5 (i : Option (Fin z × H)) : MonoCondition Γ (2 * c + 2 
     · omega
     · simp only [supportLeLog]; congr 2; ext; simp
   | some j =>
-    exact ((hr.evalEqZero (MonoCondition.productSubmodules fun t : Bool ⊕ Unit => MonoCondition.subInProof_8 (Γ := Γ) (prodEvalIdentity (j, t)))).map
+    exact ((hr.evalEqZero (MonoCondition.pi fun t : Bool ⊕ Unit => MonoCondition.subInProof_8 (Γ := Γ) (prodEvalIdentity (j, t)))).map
       fun p => j.1 < p.1 ∧ ¬ EncodeBoundActCondition p.2).mono (by simp; omega)
 
 lemma monoConditionGt_3 (fl : G → Equiv.Perm H) (A : H → LogHeightCondition 𝓦.W H G β ld) (isUnitComap : H → Fin z × H → Bool × Fin β → Λ)
-    (v : H) (i : UniformBoundsImpl z H ⊕ Option (Fin z × H)) : MonoCondition Γ (3 * c + 2 * (card H + (ld + 1 + 2 * β * card H)) + 2000)
+    (v : H) (i : OneHotIndex z H ⊕ Option (Fin z × H)) : MonoCondition Γ (3 * c + 2 * (card H + (ld + 1 + 2 * β * card H)) + 2000)
     fun ω => submoduleInProof_276 fl A isUnitComap (r ω) (fun i => ω (prodEvalIdentity i)) v i := by
   cases i with
   | inl i =>
@@ -115,7 +115,7 @@ variable {R U X' H : Type} [Fintype R] [Fintype U] [Fintype X'] [Fintype H] {lab
 abbrev elimLab (lab : R → Option (ℕ × Bool)) (U : Type) (i : ℕ) : R ⊕ U × (Bool ⊕ Unit) → Option (ℕ × Bool) :=
   Sum.elim lab fun r => r.2.elim (fun c => some (i, c)) fun _ => none
 
-lemma inrBound_5 {ω} (h : ValuationCondition σ (elimLab lab U i) ω) (c : Bool) : subgroupEquivEval (fun u : U => ω (.inr (u, .inl c)) = 1) ≤ σ := by
+lemma inrBound_5 {ω} (h : ValuationCondition σ (elimLab lab U i) ω) (c : Bool) : countSatisfying (fun u : U => ω (.inr (u, .inl c)) = 1) ≤ σ := by
   refine le_trans ?_ (h (i, c))
   refine Finset.card_le_card_of_injOn (fun u => .inr (u, .inl c)) (fun u hu => ?_) fun u _ v _ e => ?_
   · simp only [Finset.coe_filter, Set.mem_ofPred_eq, Finset.mem_univ, true_and] at hu ⊢
@@ -123,8 +123,8 @@ lemma inrBound_5 {ω} (h : ValuationCondition σ (elimLab lab U i) ω) (c : Bool
   · simpa using e
 
 lemma uniformBoundsLeMul {ω} (h : ValuationCondition σ (elimLab lab (X' × Fin z × H) i) ω) (r : X' → ℕ) :
-    ∑ o, inlInProof_11 (r o) (fun i : UniformBoundsImpl z H => ω (.inr ((o, i.1), i.2))) ≤ 2 * σ := by
-  calc ∑ o, inlInProof_11 (r o) (fun i : UniformBoundsImpl z H => ω (.inr ((o, i.1), i.2)))
+    ∑ o, inlInProof_11 (r o) (fun i : OneHotIndex z H => ω (.inr ((o, i.1), i.2))) ≤ 2 * σ := by
+  calc ∑ o, inlInProof_11 (r o) (fun i : OneHotIndex z H => ω (.inr ((o, i.1), i.2)))
       ≤ ∑ o, ∑ j : Fin z × H, ∑ c : Bool, (if ω (.inr ((o, j), .inl c)) = 1 then 1 else 0) := by
         gcongr with o
         rw [inlInProof_11, sumIdentity_17, Fintype.sum_prod_type]
@@ -139,16 +139,16 @@ lemma uniformBoundsLeMul {ω} (h : ValuationCondition σ (elimLab lab (X' × Fin
     _ = 2 * σ := by simp
 
 lemma uniformBoundsLeCard {β ld : ℕ} {ω} (h : ValuationCondition σ (elimLab lab (X' × Fin z × H) i) ω) (r : X' → ℕ) (hr : ∀ o, r o ≤ z) :
-    ∑ o, (∑ j, cardInl β ld (r o) (fun i : UniformBoundsImpl z H => ω (.inr ((o, i.1), i.2))) j) ^ 2 ≤
+    ∑ o, (∑ j, cardInl β ld (r o) (fun i : OneHotIndex z H => ω (.inr ((o, i.1), i.2))) j) ^ 2 ≤
       2 * ∑ o, (r o * card H * (ld + 1)) ^ 2 + 8 * card H * (2 * β * card H) ^ 2 * (z * σ) := by
-  set hvImpl := fun o => inlInProof_11 (r o) (fun i : UniformBoundsImpl z H => ω (.inr ((o, i.1), i.2)))
-  have key : ∀ o, (∑ j, cardInl β ld (r o) (fun i : UniformBoundsImpl z H => ω (.inr ((o, i.1), i.2))) j) ^ 2 ≤
+  set hvImpl := fun o => inlInProof_11 (r o) (fun i : OneHotIndex z H => ω (.inr ((o, i.1), i.2)))
+  have key : ∀ o, (∑ j, cardInl β ld (r o) (fun i : OneHotIndex z H => ω (.inr ((o, i.1), i.2))) j) ^ 2 ≤
       2 * (r o * card H * (ld + 1)) ^ 2 + 2 * (2 * β * card H) ^ 2 * (2 * z * card H) * hvImpl o := by
     intro o
-    have h1 := cardInlLeCard (β := β) (ld := ld) (r := r o) fun i : UniformBoundsImpl z H => ω (.inr ((o, i.1), i.2))
+    have h1 := cardInlLeCard (β := β) (ld := ld) (r := r o) fun i : OneHotIndex z H => ω (.inr ((o, i.1), i.2))
     have h2 : hvImpl o ≤ 2 * z * card H :=
       (inlLeCard _).trans (by have := hr o; nlinarith)
-    set S := ∑ j, cardInl β ld (r o) (fun i : UniformBoundsImpl z H => ω (.inr ((o, i.1), i.2))) j
+    set S := ∑ j, cardInl β ld (r o) (fun i : OneHotIndex z H => ω (.inr ((o, i.1), i.2))) j
     set a := r o * card H * (ld + 1)
     set B := 2 * β * card H
     have h3 : (B * hvImpl o) ^ 2 ≤ B ^ 2 * (2 * z * card H) * hvImpl o := by
@@ -177,7 +177,7 @@ theorem sumBound_38 (fl : G → Equiv.Perm H) (β ld c : ℕ) : ∃ c', c ≤ c'
     [Fintype X'] [Fintype R] [Fintype Λ] (ε : X' × H ≃ X) (lab : R → Option (ℕ × Bool))
     (V : (R → F) → (𝒜.submoduleInProof_23 → 𝒜.W) → submoduleInProof_3) (q : (R → F) → (X → Λ → 𝒜.W) → Prop) (r : X' → (R → F) → ℕ)
     (isUnitComap : H → Fin 𝒜.z × H → Bool × Fin β → Λ) (N N' : ℕ), 𝒜.SubringLamCondition → 𝒜.k < 𝒜.km →
-    RelativeInequalityAtEquivCondition 𝒜.𝓕 𝒜.p (𝒜.P.i₀ + 𝒜.k) fl β ld → DepSubmoduleSubgroupEquivDepData 𝒜.P 𝒜.k 𝒜.f lab V → (∀ o, MonoCondition 𝒜.Γ c (r o)) →
+    HasShiftGadgets 𝒜.𝓕 𝒜.p (𝒜.P.i₀ + 𝒜.k) fl β ld → DepSubmoduleSubgroupEquivDepData 𝒜.P 𝒜.k 𝒜.f lab V → (∀ o, MonoCondition 𝒜.Γ c (r o)) →
     (∀ o κ, c' * r o κ ≤ 𝒜.z) → card R ≤ 𝒜.nb → card X * 𝒜.Γ.logHeightLeFinrank_2 c' ≤ 𝒜.nb →
     (∀ κ, ValuationCondition 𝒜.σ₁ lab κ → ∑ o, (r o κ + 1) ≤ N') →
     mvPolynomialInProof_2 𝒜 c N (ValuationCondition 𝒜.σ₁ lab) V (fun κ a => adjoinEqTop (q κ a ∧ ∀ o, AddLeAddLeftCondition isUnitComap (r o κ) fun v => a (ε (o, v)))) →
@@ -219,7 +219,7 @@ theorem sumBound_38 (fl : G → Equiv.Perm H) (β ld c : ℕ) : ∃ c', c ≤ c'
       ConstVarSaturationData 𝒜.P.frameInProof.D (𝒜.P.i₀ + 𝒜.k) 𝒜.p ((u.2.1 : ℕ) < r u.1 κ → ∀ v t, a (ε (u.1, v)) (isUnitComap v u.2 (true, t)) =
         a (ε (u.1, v + u.2.2)) (isUnitComap (v + u.2.2) u.2 (false, t)))
       (fun s => if (u.2.1 : ℕ) < r u.1 κ then
-        submoduleInProof_231 (𝓦 := 𝒜.relativeInequalityAt_3) fl (A u.2.2) (fun v t => a (ε (u.1, v)) (isUnitComap v u.2 t)) s else adjoinEqTop (s = none)) := by
+        submoduleInProof_231 (𝓦 := 𝒜.tensorClass) fl (A u.2.2) (fun v t => a (ε (u.1, v)) (isUnitComap v u.2 t)) s else adjoinEqTop (s = none)) := by
     intro κ a u
     by_cases hact : (u.2.1 : ℕ) < r u.1 κ
     · simp only [hact, ite_true, true_imp_iff]
@@ -234,65 +234,65 @@ theorem sumBound_38 (fl : G → Equiv.Perm H) (β ld c : ℕ) : ∃ c', c ≤ c'
       _ ≤ _ := Nat.mul_le_mul_left _ hzcImpl
   obtain ⟨V', hMvPolynomialPolynomialIdentity, hPrimesGt⟩ := mvPolynomialInProof_2.polynomialIdentity_2 (U := X' × Fin 𝒜.z × H) (B := Unit) hok hk argInProof_14 q _ _
     (fun κ a u b => encodeBound_2 ((u.2.1 : ℕ) < r u.1 κ)
-      (submoduleInProof_231 (𝓦 := 𝒜.relativeInequalityAt_3) fl (A u.2.2) (fun v t => a (ε (u.1, v)) (isUnitComap v u.2 t))) b)
+      (submoduleInProof_231 (𝓦 := 𝒜.tensorClass) fl (A u.2.2) (fun v t => a (ε (u.1, v)) (isUnitComap v u.2 t))) b)
     hg (fun κ a u s => by convert inlEqEncodeBound _ _ s) (fun κ a u b h0 h1 => encodeBoundEqZero _ _ h0 h1) h1
     (le_trans (Nat.mul_le_mul_left _ (powBoundLe (by omega))) h2) h3 hst'
   have : Nonempty H := ⟨0⟩
   have hCardEqBy_10 : mvPolynomialInProof_2 (𝒜.next 1) c N (ValuationCondition 𝒜.σ₁ (elimLab lab (X' × Fin 𝒜.z × H) (𝒜.P.i₀ + 𝒜.k))) V'
       fun ω (a : X → Λ → 𝒜.W) => adjoinEqTop (q (fun i => ω (.inl i)) a) * ∏ _u : Unit, ∏ o : X',
         (fun x : H → Λ → 𝒜.W => ∏ j : Fin 𝒜.z × H, encodeBound_2 ((j.1 : ℕ) < r o fun i => ω (.inl i))
-          (submoduleInProof_231 (𝓦 := (𝒜.next 1).relativeInequalityAt_3) fl (A j.2) fun v t => x v (isUnitComap v j t)) fun t => ω (.inr ((o, j), t)))
+          (submoduleInProof_231 (𝓦 := (𝒜.next 1).tensorClass) fl (A j.2) fun v t => x v (isUnitComap v j t)) fun t => ω (.inr ((o, j), t)))
           fun v => a (ε (o, v)) :=
     hPrimesGt.congr fun ω a => by
       rw [Fintype.prod_unique, Fintype.prod_prod_type]
       rfl
-  have hA' : ∀ q s v, (𝒜.next 1).relativeInequalityAt_3.RelativeInequalityAt _ (A q s v) := isIntegralInProof_181
+  have hA' : ∀ q s v, (𝒜.next 1).tensorClass.Mem _ (A q s v) := isIntegralInProof_181
   have hOffDiag : ∀ o (ω : R ⊕ (X' × Fin 𝒜.z × H) × (Bool ⊕ Unit) → F),
-      ∑ i, cardInl β ld (r o fun i => ω (.inl i)) (fun i : UniformBoundsImpl 𝒜.z H => ω (.inr ((o, i.1), i.2))) i ≤
+      ∑ i, cardInl β ld (r o fun i => ω (.inl i)) (fun i : OneHotIndex 𝒜.z H => ω (.inr ((o, i.1), i.2))) i ≤
         c' * r o fun i => ω (.inl i) :=
     fun o ω => (cardInlLeCard_2 _).trans (Nat.mul_le_mul_right _ (by omega))
   have oneMemPow : ∀ (_ : Unit) o v (s : (H × G) × Fin 𝒜.z), MonoCondition 𝒜.Γ c₁ fun ω : R ⊕ (X' × Fin 𝒜.z × H) × (Bool ⊕ Unit) → F =>
       (∃ b, condInProof fl s.1 b = v) ∧ (s.2 : ℕ) <
-        ∑ i, cardInl β ld (r o fun i => ω (.inl i)) (fun i : UniformBoundsImpl 𝒜.z H => ω (.inr ((o, i.1), i.2))) i := by
+        ∑ i, cardInl β ld (r o fun i => ω (.inl i)) (fun i : OneHotIndex 𝒜.z H => ω (.inr ((o, i.1), i.2))) i := by
     intro _ o v s
     refine ((monoConditionGtSum_2 (β := β) (ld := ld) ((labHN o).comp Sum.inl)
-      (fun i : UniformBoundsImpl 𝒜.z H => Sum.inr ((o, i.1), i.2))).map fun n => (∃ b, condInProof fl s.1 b = v) ∧ (s.2 : ℕ) < n).mono ?_
+      (fun i : OneHotIndex 𝒜.z H => Sum.inr ((o, i.1), i.2))).map fun n => (∃ b, condInProof fl s.1 b = v) ∧ (s.2 : ℕ) < n).mono ?_
     omega
-  have powBoundInProof : ∀ (_ : Unit) o v (i : UniformBoundsImpl 𝒜.z H ⊕ Option (Fin 𝒜.z × H)),
+  have powBoundInProof : ∀ (_ : Unit) o v (i : OneHotIndex 𝒜.z H ⊕ Option (Fin 𝒜.z × H)),
       MonoCondition 𝒜.Γ c₁ fun ω : R ⊕ (X' × Fin 𝒜.z × H) × (Bool ⊕ Unit) → F =>
-        submoduleInProof_276 (𝓦 := (𝒜.next 1).relativeInequalityAt_3) fl A isUnitComap (r o fun i => ω (.inl i)) (fun i : UniformBoundsImpl 𝒜.z H => ω (.inr ((o, i.1), i.2))) v i := by
+        submoduleInProof_276 (𝓦 := (𝒜.next 1).tensorClass) fl A isUnitComap (r o fun i => ω (.inl i)) (fun i : OneHotIndex 𝒜.z H => ω (.inr ((o, i.1), i.2))) v i := by
     intro _ o v i
-    refine (monoConditionGt_3 (𝓦 := (𝒜.next 1).relativeInequalityAt_3) (β := β) (ld := ld) ((labHN o).comp Sum.inl) (fun i : UniformBoundsImpl 𝒜.z H => Sum.inr ((o, i.1), i.2)) fl A isUnitComap v i).mono ?_
+    refine (monoConditionGt_3 (𝓦 := (𝒜.next 1).tensorClass) (β := β) (ld := ld) ((labHN o).comp Sum.inl) (fun i : OneHotIndex 𝒜.z H => Sum.inr ((o, i.1), i.2)) fl A isUnitComap v i).mono ?_
     omega
   have evalEvalInProof_15 : ∀ (_ : Unit) o (ω : R ⊕ (X' × Fin 𝒜.z × H) × (Bool ⊕ Unit) → F),
-      RelativeInequalityAtElimCondition (𝓦 := (𝒜.next 1).relativeInequalityAt_3) (card H * (card H * card G * (card H * (ld + 1 + 4 * β * card H)) + 4 * card H + 1) *
+      SumProductWithCopies (𝓦 := (𝒜.next 1).tensorClass) (card H * (card H * card G * (card H * (ld + 1 + 4 * β * card H)) + 4 * card H + 1) *
                ((r o fun i => ω (.inl i)) + 1)) (condInProof fl)
-        (fun _ => ∑ i, cardInl β ld (r o fun i => ω (.inl i)) (fun i : UniformBoundsImpl 𝒜.z H => ω (.inr ((o, i.1), i.2))) i)
+        (fun _ => ∑ i, cardInl β ld (r o fun i => ω (.inl i)) (fun i : OneHotIndex 𝒜.z H => ω (.inr ((o, i.1), i.2))) i)
         (fun x : H → Λ → 𝒜.W => ∏ j : Fin 𝒜.z × H, encodeBound_2 ((j.1 : ℕ) < r o fun i => ω (.inl i))
-          (submoduleInProof_231 (𝓦 := (𝒜.next 1).relativeInequalityAt_3) fl (A j.2) fun v t => x v (isUnitComap v j t)) fun t => ω (.inr ((o, j), t)))
+          (submoduleInProof_231 (𝓦 := (𝒜.next 1).tensorClass) fl (A j.2) fun v t => x v (isUnitComap v j t)) fun t => ω (.inr ((o, j), t)))
         (id : (H × G) × Fin 𝒜.z → _)
         (fun v (s : (H × G) × Fin 𝒜.z) => (∃ b, condInProof fl s.1 b = v) ∧ (s.2 : ℕ) <
-          ∑ i, cardInl β ld (r o fun i => ω (.inl i)) (fun i : UniformBoundsImpl 𝒜.z H => ω (.inr ((o, i.1), i.2))) i)
-        (submoduleInProof_276 (𝓦 := (𝒜.next 1).relativeInequalityAt_3) fl A isUnitComap (r o fun i => ω (.inl i))
-          fun i : UniformBoundsImpl 𝒜.z H => ω (.inr ((o, i.1), i.2))) :=
-    fun _ o ω => cardInlGt (𝓦 := (𝒜.next 1).relativeInequalityAt_3) (r := r o fun i => ω (.inl i)) fl A hA' isUnitComap
-      (fun i : UniformBoundsImpl 𝒜.z H => ω (.inr ((o, i.1), i.2))) ((hOffDiag o ω).trans (hDistLeE o _))
+          ∑ i, cardInl β ld (r o fun i => ω (.inl i)) (fun i : OneHotIndex 𝒜.z H => ω (.inr ((o, i.1), i.2))) i)
+        (submoduleInProof_276 (𝓦 := (𝒜.next 1).tensorClass) fl A isUnitComap (r o fun i => ω (.inl i))
+          fun i : OneHotIndex 𝒜.z H => ω (.inr ((o, i.1), i.2))) :=
+    fun _ o ω => cardInlGt (𝓦 := (𝒜.next 1).tensorClass) (r := r o fun i => ω (.inl i)) fl A hA' isUnitComap
+      (fun i : OneHotIndex 𝒜.z H => ω (.inr ((o, i.1), i.2))) ((hOffDiag o ω).trans (hDistLeE o _))
   have hU : subringInProof_5 𝒜.z (2 * card H + card (H × G) + 10) ((H × G) × Fin 𝒜.z) := subringCard_7
-  have hC : subringInProof_5 𝒜.z (2 * card H + card (H × G) + 10) (UniformBoundsImpl 𝒜.z H ⊕ Option (Fin 𝒜.z × H)) := subringCard_5
+  have hC : subringInProof_5 𝒜.z (2 * card H + card (H × G) + 10) (OneHotIndex 𝒜.z H ⊕ Option (Fin 𝒜.z × H)) := subringCard_5
   have hrw := mvPolynomialInProof_2.opMvPolynomial (𝒜 := 𝒜.next 1) (Q := Unit) (valuationSubringInProof_14 := X') (FinrankCondition := H) (P := H × G) (en := condInProof fl)
-    (U := (H × G) × Fin 𝒜.z) (C' := UniformBoundsImpl 𝒜.z H ⊕ Option (Fin 𝒜.z × H)) (c₁ := c₁)
+    (U := (H × G) × Fin 𝒜.z) (C' := OneHotIndex 𝒜.z H ⊕ Option (Fin 𝒜.z × H)) (c₁ := c₁)
     (c₂ := 2 * card H + card (H × G) + 10)
     (N' := card H * (card H * card G * (card H * (ld + 1 + 4 * β * card H)) + 4 * card H + 1) * N')
     hU hC (fun _ v o => ε (o, v)) (fun _ v o o' e => by simpa using ε.injective e) id
     (m := fun _ o ω => card H * (card H * card G * (card H * (ld + 1 + 4 * β * card H)) + 4 * card H + 1) *
       ((r o fun i => ω (.inl i)) + 1))
-    (ld := fun _ o ω _ => ∑ i, cardInl β ld (r o fun i => ω (.inl i)) (fun i : UniformBoundsImpl 𝒜.z H => ω (.inr ((o, i.1), i.2))) i)
+    (ld := fun _ o ω _ => ∑ i, cardInl β ld (r o fun i => ω (.inl i)) (fun i : OneHotIndex 𝒜.z H => ω (.inr ((o, i.1), i.2))) i)
     (g := fun _ o ω (x : H → Λ → 𝒜.W) => ∏ j : Fin 𝒜.z × H, encodeBound_2 ((j.1 : ℕ) < r o fun i => ω (.inl i))
-          (submoduleInProof_231 (𝓦 := (𝒜.next 1).relativeInequalityAt_3) fl (A j.2) fun v t => x v (isUnitComap v j t)) fun t => ω (.inr ((o, j), t)))
+          (submoduleInProof_231 (𝓦 := (𝒜.next 1).tensorClass) fl (A j.2) fun v t => x v (isUnitComap v j t)) fun t => ω (.inr ((o, j), t)))
     (lv := fun _ o ω v (s : (H × G) × Fin 𝒜.z) => (∃ b, condInProof fl s.1 b = v) ∧ (s.2 : ℕ) <
-          ∑ i, cardInl β ld (r o fun i => ω (.inl i)) (fun i : UniformBoundsImpl 𝒜.z H => ω (.inr ((o, i.1), i.2))) i)
-    (op' := fun _ o ω => submoduleInProof_276 (𝓦 := (𝒜.next 1).relativeInequalityAt_3) fl A isUnitComap (r o fun i => ω (.inl i))
-          fun i : UniformBoundsImpl 𝒜.z H => ω (.inr ((o, i.1), i.2)))
+          ∑ i, cardInl β ld (r o fun i => ω (.inl i)) (fun i : OneHotIndex 𝒜.z H => ω (.inr ((o, i.1), i.2))) i)
+    (op' := fun _ o ω => submoduleInProof_276 (𝓦 := (𝒜.next 1).tensorClass) fl A isUnitComap (r o fun i => ω (.inl i))
+          fun i : OneHotIndex 𝒜.z H => ω (.inr ((o, i.1), i.2)))
     (SubmoduleParSubalgebraMatrixBindData := fun ω (a : X → Λ → 𝒜.W) => adjoinEqTop (q (fun i => ω (.inl i)) a))
     (V := V') (c := c) (N := N) (TwoFamGenSymData := ValuationCondition 𝒜.σ₁ (elimLab lab (X' × Fin 𝒜.z × H) (𝒜.P.i₀ + 𝒜.k)))
     oneMemPow powBoundInProof evalEvalInProof_15 (fun ω hω => by
@@ -302,13 +302,13 @@ theorem sumBound_38 (fl : G → Equiv.Perm H) (β ld c : ℕ) : ∃ c', c ≤ c'
     rw [← hc', hn₁, hL]; omega
   refine ⟨R ⊕ (X' × Fin 𝒜.z × H) × (Bool ⊕ Unit), Λ ⊕ (Unit × H) × ((H × G) × Fin 𝒜.z), inferInstance,
     inferInstance, elimLab lab (X' × Fin 𝒜.z × H) (𝒜.P.i₀ + 𝒜.k), V', Sum.inl, Sum.inl,
-    fun o ω => ∑ i, cardInl β ld (r o fun i => ω (.inl i)) (fun i : UniformBoundsImpl 𝒜.z H => ω (.inr ((o, i.1), i.2))) i,
+    fun o ω => ∑ i, cardInl β ld (r o fun i => ω (.inl i)) (fun i : OneHotIndex 𝒜.z H => ω (.inr ((o, i.1), i.2))) i,
     fun v s => .inr (((), v), s), ?_, hMvPolynomialPolynomialIdentity, fun ω hω => ValuationCondition.fromColsGt hω, fun o => ?_, fun o ω => hOffDiag o ω,
     fun ω hω => ?_, ?_⟩
   · simp only [Fintype.card_sum, Fintype.card_prod, Fintype.card_fin, Fintype.card_bool, Fintype.card_unit, hX]
     apply le_of_eq; ring
   · refine (monoConditionGtSum_2 (β := β) (ld := ld) ((labHN o).comp Sum.inl)
-      (fun i : UniformBoundsImpl 𝒜.z H => Sum.inr ((o, i.1), i.2))).mono ?_
+      (fun i : OneHotIndex 𝒜.z H => Sum.inr ((o, i.1), i.2))).mono ?_
     omega
   · refine (uniformBoundsLeCard (β := β) (ld := ld) hω (fun o => r o fun i => ω (.inl i))
       fun o => le_trans (Nat.le_mul_of_pos_left _ (by omega)) (hDistLeE o _)).trans ?_

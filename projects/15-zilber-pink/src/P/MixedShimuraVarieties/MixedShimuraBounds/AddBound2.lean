@@ -1,6 +1,6 @@
 import P.MixedShimuraVarieties.MixedShimuraBounds.SubmoduleCompletionExplicitCondition
 import P.MixedShimuraVarieties.MixedShimuraData.SubgroupZModSpanIdentityDerivation
-import P.PureShimuraVarieties.HermitianSymmetricDomains.ScalarColumnImage
+import P.PureShimuraVarieties.HermitianSymmetricDomains.MulVecMemOfMulVecSingleMem
 import P.PureShimuraVarieties.SiegelSets.SeminormedAddGroupFrequently
 import P.PureShimuraBounds.ComplexityPropagation.TocAnd
 import P.PureShimuraBounds.CanonicalModels.ArithmeticAction
@@ -66,7 +66,7 @@ theorem mvPolynomialEqAeval (differentiableOnGtEval : SiegelSetBounds.Intermedia
   have hh (i j) : mulIdentity (monoMvPolynomial g sd.1) (v i j).natAbs 0 := .mulIdentityNatAbs (hvImpl i j)
   have : logDet intermediateFieldInProof_9 (monoMvPolynomial g sd.1) (fun _ (p : MatrixMvPolynomialCondition D.n ℝ × Unit) => p.1 ∈ D.X) 3 :=
     ((logDet.subringLinearMap (s := monoMvPolynomial g sd.1) (differentiableOnGtEval D R (F R) sd le_rfl).2.1).comp _ (fun p : _ × Unit => p.1) _).up (by decide)
-  obtain ⟨y', ⟨m, e⟩, b⟩ := (SiegelSetBounds.ncardBound ((monoMvPolynomial g sd.1).factorialBoundIdentity 9) (subgroupEquivEval (monoMvPolynomial g sd.1) _ 9)
+  obtain ⟨y', ⟨m, e⟩, b⟩ := (SiegelSetBounds.ncardBound ((monoMvPolynomial g sd.1).factorialBoundIdentity 9) (le_seq_of_le (monoMvPolynomial g sd.1) _ 9)
     (S := fun x => x ∈ D.X ∧ v.map (Int.cast : ℤ → ℝ) *ᵥ x = (n : ℝ) • x) (mvPolynomialValuationSubring (monoMvPolynomial g sd.1) 9) ⟨a.1, p3Impl p (submoduleSpanInduction a) a.2.2⟩).1
   exact ⟨y', ⟨m, a.2.1, ((submoduleInProof_2 U).smul_mem_iff (valuationBound_7 p).ne').1 (e ▸ valuationEqOne_3 p y')⟩, fun i => AckLeAckLtAckRightTheory.subringMono (b i)
     ((powBoundInProof_5 g (n := 1) (by decide) _).trans ((monoMvPolynomial g sd.1).succImpl 9).ge)⟩
@@ -95,7 +95,7 @@ theorem sMemEval (constantCoeffEqAdd : MatrixRankCondition) (nm : ExplicitInequa
   rw [← w, show 29 = 9 + 20 from rfl, Function.iterate_add_apply]
   exact evalDistinct g nm (dimBound_3 sh (u (by decide))) (dimBound_3 sd (u (Nat.zero_le _))) (fun i j => AckLeAckLtAckRightTheory.subringMono (q i j) (u (by decide)))
     (K.integralBound (monoMvPolynomial g sd.1) 20) m
-theorem subMembershipAddBound (lv : PureShimura.F.CanonicalHeightsImpl) (addBound_3 : PureShimura.F.LieSubmoduleCondition) (mulVecLinArithmeticAction : PureShimura.F.SymplecticGroupSubDepCondition) (constantCoeffEqAdd : MatrixRankCondition) (nm : ExplicitInequalitiesImpl F S) (re : PureShimuraBounds.SubmoduleIsHomogeneousCondition F) (sub : ComplexityBounds.MatrixSubmoduleCondition_4 F) (differentiableOnGtEval : SiegelSetBounds.IntermediateFieldCountableCondition F) :
+theorem subMembershipAddBound (lv : PureShimura.F.MemCongruenceSubgroupIff) (addBound_3 : PureShimura.F.LieSubmoduleCondition) (mulVecLinArithmeticAction : PureShimura.F.SymplecticGroupSubDepCondition) (constantCoeffEqAdd : MatrixRankCondition) (nm : ExplicitInequalitiesImpl F S) (re : PureShimuraBounds.SubmoduleIsHomogeneousCondition F) (sub : ComplexityBounds.MatrixSubmoduleCondition_4 F) (differentiableOnGtEval : SiegelSetBounds.IntermediateFieldCountableCondition F) :
     PolynomialValuationCondition F^[33] S := fun D R sd U y a ⟨n, hn, d⟩ => by
   have u {i j} (l : i ≤ j) : F^[i] R ≤ F^[j] R := (monoMvPolynomial g sd.1).up l
   obtain ⟨γ, hγ, q⟩ := (re D R sd).1 y a.1
@@ -106,7 +106,7 @@ theorem subMembershipAddBound (lv : PureShimura.F.CanonicalHeightsImpl) (addBoun
   have : mulIdentity (monoMvPolynomial g sd.1) (F (F R)) 2 := ⟨le_rfl⟩
   have k := sMemEval g constantCoeffEqAdd nm sub differentiableOnGtEval (dimBound_3 sd (u (Nat.zero_le 4))) (y := arithmeticAction γ y) ⟨o.1, o.2.1, (submoduleIdentity_3 _).ge ⟨y, a.2.2,
     congrFun (TorCondition.matrixEqArithmeticAction γ) y⟩⟩ p (hn.trans (u (Nat.zero_le 4))) fun i j =>
-      ((re D _ (dimBound_3 sd (u (Nat.zero_le 1)))).2.1 _ _ n v q o p i j).trans (by exact_mod_cast subgroupEquivEval (monoMvPolynomial g sd.1) (F (F R) * n ^ 2) 4)
+      ((re D _ (dimBound_3 sd (u (Nat.zero_le 1)))).2.1 _ _ n v q o p i j).trans (by exact_mod_cast le_seq_of_le (monoMvPolynomial g sd.1) (F (F R) * n ^ 2) 4)
   rw [← Function.iterate_add_apply, ← w] at k
   suffices i : ∀ z, (∃ x ∈ arithmeticAction γ '' D.submoduleSubmodule U y, IdealIndRenameBindData ((S.C D).θ 3 x) z) ↔ ∃ x ∈ PureShimura.fixedFieldMemIcc (D.subMembership 3) (D.submoduleSubmodule U y), IdealIndRenameBindData ((S.C D).θ 3 x) z from
     fun _ _ _ _ e h => (i _).1 (k _ _ _ _ e ((i _).2 h))

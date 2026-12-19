@@ -298,7 +298,7 @@ theorem normLeFactorial_6 (ℓ d0 : ℕ) (hd0Impl : 1 ≤ d0) (A : Matrix (Fin �
 theorem filterLinearIndepOn : UnlikelyIntersections.GL.SubmoduleFilterCondition_3 := by
   intro n ℓ T hT ε d0 hd0Impl hint C hC
   classical
-  choose valuationSubringValuation hzf using hint
+  choose argumentInProof_521 hzf using hint
   have logHeightLeFinrank : ∀ᶠ m in filterInProof_5, ∃ I : Finset (Fin n), LinearIndepOn ℚ (ε m) (I : Set (Fin n)) ∧
       ∀ i, ε m i ∈ Submodule.span ℚ (ε m '' (I : Set (Fin n))) :=
     Eventually.of_forall fun m => linearIndepOnMemSubmodule (ε m)
@@ -349,12 +349,12 @@ theorem filterLinearIndepOn : UnlikelyIntersections.GL.SubmoduleFilterCondition_
       simp only [Matrix.of_apply]
       refine (hCm (SubDegCondition k) l).trans ?_
       exact mul_le_mul_of_nonneg_right (le_max_left C 1) (by linarith)
-    have hz : ∀ k l, (d0 : ℚ) * Matrix.of (fun k l => ε m (SubDegCondition k) l) k l = valuationSubringValuation m (SubDegCondition k) l := by
+    have hz : ∀ k l, (d0 : ℚ) * Matrix.of (fun k l => ε m (SubDegCondition k) l) k l = argumentInProof_521 m (SubDegCondition k) l := by
       intro k l
       simp only [Matrix.of_apply]
       exact hzf m (SubDegCondition k) l
     have h := normLeFactorial_6 I.card d0 hd0Impl (Matrix.of fun k l => ε m (SubDegCondition k) l) (hli m hm.1)
-      (fun k l => valuationSubringValuation m (SubDegCondition k) l) hz (max C 1 * T m) hBd hb E
+      (fun k l => argumentInProof_521 m (SubDegCondition k) l) hz (max C 1 * T m) hBd hb E
     simp only [Matrix.of_apply] at h
     refine h.trans ?_
     have hn := norm_nonneg (fun k => ∑ l, ((ε m (SubDegCondition k) l : ℚ) : ℂ) * E l)
@@ -459,15 +459,15 @@ theorem existsCongr_3 : UnlikelyIntersections.GL.SubmoduleFilterCondition_2 := b
     (⌊(φ i m x - dEqSingle i m).re / s m⌋, ⌊(φ i m x - dEqSingle i m).im / s m⌋)
   let box : ℕ → Finset (Fin k → ℤ × ℤ) := fun m =>
     Fintype.piFinset fun _ => Finset.Icc (-PrimrecConstCondition m) (PrimrecConstCondition m) ×ˢ Finset.Icc (-PrimrecConstCondition m) (PrimrecConstCondition m)
-  let evalEqFderiv : ℕ → Finset (Finset α) := fun m =>
+  let argumentInProof_463 : ℕ → Finset (Finset α) := fun m =>
     (box m).image fun v => (S m).filter fun x => cell m x = v
   have hK : ∀ᶠ m in filterInProof_5, ((4 * Cb + 5) ^ 2) ^ k ≤ T m ^ η' :=
     ((tendsto_rpow_atTop existsCongr).comp hT.1).eventually_ge_atTop _
-  have hcov : ∀ᶠ m in filterInProof_5, ((evalEqFderiv m).card : ℝ) ≤ T m ^ (η / 2) ∧
-      ∀ x ∈ S m, ∃ B ∈ evalEqFderiv m, x ∈ B := by
+  have hcov : ∀ᶠ m in filterInProof_5, ((argumentInProof_463 m).card : ℝ) ≤ T m ^ (η / 2) ∧
+      ∀ x ∈ S m, ∃ B ∈ argumentInProof_463 m, x ∈ B := by
     filter_upwards [hcent, hK] with m hm hExpBound_11
     refine ⟨?_, fun x hx => ?_⟩
-    · have h1 : ((evalEqFderiv m).card : ℝ) ≤ ((box m).card : ℝ) := by exact_mod_cast Finset.card_image_le
+    · have h1 : ((argumentInProof_463 m).card : ℝ) ≤ ((box m).card : ℝ) := by exact_mod_cast Finset.card_image_le
       have hR0Impl : 0 ≤ Cb * T m ^ η' / s m := by
         have := hu1 m
         have := hs m
@@ -495,7 +495,7 @@ theorem existsCongr_3 : UnlikelyIntersections.GL.SubmoduleFilterCondition_2 := b
       have h3 : ((2 * (PrimrecConstCondition m : ℝ) + 1) ^ 2) ^ k ≤ (((4 * Cb + 5) * (T m ^ η') ^ 2) ^ 2) ^ k := by
         gcongr
       rw [hLe_52, hpowImpl]
-      calc ((evalEqFderiv m).card : ℝ) ≤ (((4 * Cb + 5) * (T m ^ η') ^ 2) ^ 2) ^ k := by
+      calc ((argumentInProof_463 m).card : ℝ) ≤ (((4 * Cb + 5) * (T m ^ η') ^ 2) ^ 2) ^ k := by
             rw [← h2] at h3
             exact h1.trans h3
         _ = ((4 * Cb + 5) ^ 2) ^ k * (T m ^ η') ^ (4 * k) := by
@@ -518,7 +518,7 @@ theorem existsCongr_3 : UnlikelyIntersections.GL.SubmoduleFilterCondition_2 := b
         rw [abs_div, abs_of_pos (hs m)]
         exact div_le_div_of_nonneg_right ((Complex.abs_im_le_norm _).trans hb) (hs m).le
       exact ⟨iccMembership_12 hreImpl, iccMembership_12 himImpl⟩
-  obtain ⟨S', hsub, hbig, hB⟩ := hpc α T hT.1 S η hη hMulEqBy_31 evalEqFderiv hcov
+  obtain ⟨S', hsub, hbig, hB⟩ := hpc α T hT.1 S η hη hMulEqBy_31 argumentInProof_463 hcov
   have hNeInProof : Nonempty α := by
     obtain ⟨m, hm⟩ := hMulEqBy_31.exists
     have : 0 < T m ^ η := Real.rpow_pos_of_pos (by linarith [coefficientNormInProof m]) η

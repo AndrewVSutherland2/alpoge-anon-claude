@@ -91,9 +91,9 @@ theorem powDivisibility_107 {p : ℕ} [Fact p.Prime] (hp2 : p ≠ 2)
     (by convert hj0 using 1; ring))
   have g0Impl := zeroLocusGt _ (pDvdA_4 hP (a := v0 * v0 * q' + (v0 * subfieldInProof_4 + v0 * subfieldInProof_4)) (b := subalgebraSubfield_2)
     (by convert integerInProof_33 using 1; ring))
-  have existsCastSubmatrix := zeroLocusGt _ (pDvdA_4 hP (a := polynomialMvPolynomial_3 * v0 * q' + (polynomialMvPolynomial_3 * subfieldInProof_4 + v0 * dualNumber)) (b := subalgebraSubfield)
+  have argumentInProof_466 := zeroLocusGt _ (pDvdA_4 hP (a := polynomialMvPolynomial_3 * v0 * q' + (polynomialMvPolynomial_3 * subfieldInProof_4 + v0 * dualNumber)) (b := subalgebraSubfield)
     (by convert integerInProof_23 using 1; ring))
-  push_cast at pairIdentity fj g0Impl existsCastSubmatrix
+  push_cast at pairIdentity fj g0Impl argumentInProof_466
   have a0 : 2 * (subalgebraInProof_4 : ZMod p) + u0 * q' = 0 := by
     have h7 : (u0 : ZMod p) * (2 * subalgebraInProof_4 + u0 * q') = 0 := by linear_combination pairIdentity
     exact (mul_eq_zero.mp h7).resolve_left hu0
@@ -104,15 +104,15 @@ theorem powDivisibility_107 {p : ℕ} [Fact p.Prime] (hp2 : p ≠ 2)
   have b0Impl : 2 * (subfieldInProof_4 : ZMod p) + v0 * q' = 0 := by
     have h7 : (v0 : ZMod p) * (2 * subfieldInProof_4 + v0 * q') = 0 := by linear_combination g0Impl
     exact (mul_eq_zero.mp h7).resolve_left hv0Impl
-  have fromBlocksIdentity : 2 * (dualNumber : ZMod p) + polynomialMvPolynomial_3 * q' = 0 := by
+  have argumentInProof_473 : 2 * (dualNumber : ZMod p) + polynomialMvPolynomial_3 * q' = 0 := by
     have h7 : (v0 : ZMod p) * (2 * dualNumber + polynomialMvPolynomial_3 * q') = 0 := by
-      linear_combination 2 * existsCastSubmatrix - (polynomialMvPolynomial_3 : ZMod p) * b0Impl
+      linear_combination 2 * argumentInProof_466 - (polynomialMvPolynomial_3 : ZMod p) * b0Impl
     exact (mul_eq_zero.mp h7).resolve_left hv0Impl
   have hG : (p : ℤ) ∣ generalPositionGt * polynomialMvPolynomial_3 * q' + (generalPositionGt * dualNumber + polynomialMvPolynomial_3 * zMod_273) := by
     rw [← CharP.intCast_eq_zero_iff (ZMod p) p]
     push_cast
     have h7 : (2 : ZMod p) * (generalPositionGt * polynomialMvPolynomial_3 * q' + (generalPositionGt * dualNumber + polynomialMvPolynomial_3 * zMod_273)) = 0 := by
-      linear_combination (generalPositionGt : ZMod p) * fromBlocksIdentity + (polynomialMvPolynomial_3 : ZMod p) * evalFderiv
+      linear_combination (generalPositionGt : ZMod p) * argumentInProof_473 + (polynomialMvPolynomial_3 : ZMod p) * evalFderiv
     exact (mul_eq_zero.mp h7).resolve_left h2
   obtain ⟨t, ht⟩ := hG
   exact ⟨t + C, by linear_combination (p : ℤ) * ht⟩
@@ -133,11 +133,11 @@ theorem haveIPrime_3 : ZModPrimeCondition := by
     exact_mod_cast h1
   obtain ⟨j0Impl, hj0⟩ : ∃ j, u j ≠ 0 := by
     by_contra h; push_neg at h; exact hu (funext h)
-  obtain ⟨analyticAtInProof, hAlgebraMapNeZero⟩ : ∃ l, u' l ≠ 0 := by
+  obtain ⟨analyticAtInProof, argumentInProof_405⟩ : ∃ l, u' l ≠ 0 := by
     by_contra h; push_neg at h; exact hu' (funext h)
   have comapIffValuation : ∀ a : ZMod p, ((((a.val : ℕ) : ℤ)) : ZMod p) = a := fun a => by simp
   have hu0 : ((((u j0Impl).val : ℤ)) : ZMod p) ≠ 0 := by rw [comapIffValuation]; exact hj0
-  have hv0Impl : ((((u' analyticAtInProof).val : ℤ)) : ZMod p) ≠ 0 := by rw [comapIffValuation]; exact hAlgebraMapNeZero
+  have hv0Impl : ((((u' analyticAtInProof).val : ℤ)) : ZMod p) ≠ 0 := by rw [comapIffValuation]; exact argumentInProof_405
   intro j l
   have h00Impl := existsNeZeroInjective B B hB j0Impl j0Impl
   rw [hc j0Impl, addEqPow_42 κ hκ] at h00Impl

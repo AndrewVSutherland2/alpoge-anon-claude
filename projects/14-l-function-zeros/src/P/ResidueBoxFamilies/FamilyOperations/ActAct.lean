@@ -10,7 +10,7 @@ public import P.Framework.GaussianModelRealization.PartitionPaths.IsUniformLocal
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.FullImpl
+namespace ArtinLSeries.CoreApproximation
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0
 
 variable {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Γ Δ : Type} [Fintype Γ] [Fintype Δ]
@@ -23,8 +23,8 @@ private theorem submoduleMatrix_91 {Θ Λ : Type} {Y : MixedSampleSpace → Θ} 
   exact h _ _ (congrFun hr ω)
 
 theorem actInProof_19 (act : Γ → Δ → Γ) (ξ : FamImpl w Γ) (y : FamImpl w Δ) {κ : ℕ} (hκ : 1 ≤ κ) {δ : ℝ}
-    (h : Le (fun (a : Fin κ → Γ) (d : Fin κ → Δ) k => act (a k) (d k)) (FamImpl.productSubmodules fun _ : Fin κ => ξ)
-      (FamImpl.productSubmodules fun _ : Fin κ => y) δ) :
+    (h : Le (fun (a : Fin κ → Γ) (d : Fin κ → Δ) k => act (a k) (d k)) (FamImpl.pi fun _ : Fin κ => ξ)
+      (FamImpl.pi fun _ : Fin κ => y) δ) :
     Le act ξ y (δ / √κ) := by
   classical
   have mvPolynomialInProof : Fin κ := ⟨0, hκ⟩
@@ -121,4 +121,4 @@ theorem actInProof_19 (act : Γ → Δ → Γ) (ξ : FamImpl w Γ) (y : FamImpl 
   rw [le_div_iff₀ hs0]
   exact hmainImpl
 
-end ArtinLSeries.FullImpl
+end ArtinLSeries.CoreApproximation

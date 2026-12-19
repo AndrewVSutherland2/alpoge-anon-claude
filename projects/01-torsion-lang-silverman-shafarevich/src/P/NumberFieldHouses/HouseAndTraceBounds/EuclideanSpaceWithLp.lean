@@ -58,13 +58,13 @@ private lemma yEqZero_15 (hD : MatrixMulVecCondition_2) (hR : MatrixCondition_28
     rw [← h]
     exact Finset.sum_congr rfl fun j _ => by ring
   obtain ⟨c, hc⟩ := hR d N M _ hYIdentity_2
-  have hValueNeZero_17 := H ξ c fun j => by
+  have argumentInProof_430 := H ξ c fun j => by
     rw [← hc j, sub_sub_cancel]
     exact ((Real.norm_eq_abs _).symm.le.trans (PiLp.norm_apply_le y j)).trans finsuppSingle_53.le
   have hyb : ∀ i, ⟪y, WithLp.toLp 2 (fun j => (b i j : ℝ))⟫_ℝ = 0 := by
     intro i
     rw [withLpEqSum, hξ (b i) (hbMImpl i)]
-    have h := hValueNeZero_17 (b i) (hbMImpl i)
+    have h := argumentInProof_430 (b i) (hbMImpl i)
     simp only [dotProduct] at h
     exact_mod_cast h
   obtain ⟨s, hs⟩ := (mem_span_range_iff_exists_fun ℝ).1 hy

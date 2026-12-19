@@ -156,14 +156,14 @@ theorem hCoeffInProof_2 : CorollariesCondition_172 := by
     have addBound_7 : (t : ℝ) ≤ 3 * l := by exact_mod_cast htle
     have hclImpl : (c : ℝ) * l ≤ (C₁ * log (2 * M)) * (C₂ * log (2 * M)) :=
       mul_le_mul hcCImpl hContDiffAtIdentity (Nat.cast_nonneg _) (by positivity)
-    have differentiableOnEqExp := logLePow_14 hM1 hδ
+    have argumentInProof_397 := logLePow_14 hM1 hδ
     rw [hMultiplicityEqBy]
     calc (c : ℝ) * t ≤ c * (3 * l) := mul_le_mul_of_nonneg_left addBound_7 (Nat.cast_nonneg _)
       _ = 3 * (c * l) := by ring
       _ ≤ 3 * ((C₁ * log (2 * M)) * (C₂ * log (2 * M))) := by linarith
       _ = 3 * C₁ * C₂ * log (2 * M) ^ 2 := by ring
       _ ≤ 3 * C₁ * C₂ * (16 * 2 ^ (δ / 2) / δ ^ 2 * (M : ℝ) ^ (δ / 2)) :=
-          mul_le_mul_of_nonneg_left differentiableOnEqExp (by positivity)
+          mul_le_mul_of_nonneg_left argumentInProof_397 (by positivity)
   have hBaseMembership : ‖G 1‖ ≤ C₃ * (M : ℝ) ^ (θ + δ / 4) := by
     have := hValuePos_31 M f a G θ hM hf hE.2.1 hR hG hθ
     rwa [iteratedDeriv_zero] at this

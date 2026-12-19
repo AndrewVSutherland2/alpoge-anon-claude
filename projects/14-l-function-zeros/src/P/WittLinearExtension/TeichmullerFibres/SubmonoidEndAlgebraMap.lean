@@ -14,7 +14,7 @@ noncomputable section
 namespace ArtinLSeries.ProjectiveLineCones.FibIsDenseTheory.SmulInftyEqSelfIffMapNoneTheory
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction ArithmeticProofFramework.BinaryForms Matrix ArtinLSeries.ProjectiveLineCones
 
-section Curves
+section CurvesImpl
 variable {K : Type} [Field K] [Infinite K] {Λ : Frobenius K} {M : FiniteMassSubmoduleSystem.{0} K} [DecidableEq K]
 
 theorem submonoidEndIdentity_31 (γ : GL (Fin 2) K) (z : M.F) : (submonoidEnd.coeffEqSupport Λ z).algebraMapInProof_7 γ = submonoidEnd.coeffEqSupport Λ z := by
@@ -39,7 +39,7 @@ theorem algebraMapIdentity_34 (γ : GL (Fin 2) K) (ξ : submonoidEnd Λ M) (s : 
     submonoidEnd.isIntegralToSubring s z (ξ.algebraMapInProof_7 γ) = submonoidEnd.isIntegralToSubring (γ • s) z ξ :=
   (submonoidEnd.matrixIdentity_137 ξ ξ s z γ).2.2
 
-end Curves
+end CurvesImpl
 
 variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} [W.IsDense] {D : PrimeDigitModel W} (S : PrimePowerFiltrationSystem D) {n r : ℕ}
 

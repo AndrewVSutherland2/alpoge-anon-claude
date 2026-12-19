@@ -238,10 +238,10 @@ private theorem measureEqENNReal_2 {p : ℕ} [Fact p.Prime] : (logMeasure p).rea
   have h1 : (logMeasure p).real Set.univ = ((logMeasure p).map Real.log).real Set.univ := by
     rw [MeasureTheory.measureReal_def, MeasureTheory.measureReal_def,
       MeasureTheory.Measure.map_apply Real.measurable_log MeasurableSet.univ, Set.preimage_univ]
-  have differentiableOnEqExp : 0 ≤ Real.log p := Real.log_nonneg (by exact_mod_cast (Fact.out : p.Prime).one_lt.le)
+  have argumentInProof_397 : 0 ≤ Real.log p := Real.log_nonneg (by exact_mod_cast (Fact.out : p.Prime).one_lt.le)
   rw [h1, DisjointLeftFactTheory.measureEqVolume, MeasureTheory.measureReal_def,
     MeasureTheory.Measure.restrict_apply MeasurableSet.univ, Set.univ_inter, Real.volume_Ico, zero_add, sub_zero,
-    ENNReal.toReal_ofReal differentiableOnEqExp]
+    ENNReal.toReal_ofReal argumentInProof_397]
 
 theorem coneLeLog {p n : ℕ} [Fact p.Prime] {f g : ℕ → ℝ → ℝ≥0} {C : ℝ}
     (h : ∀ m μ, |(f m μ : ℝ) - g m μ| ≤ C) :

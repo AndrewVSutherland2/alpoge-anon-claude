@@ -77,8 +77,8 @@ theorem measureInProof_7 {U V W : Submodule ℝ H} (hU : IsClosed (U : Set H)) (
     have univPiFinset : (1 - 2 * ε) * (‖A u‖ ^ 2 + ‖B u‖ ^ 2 + ‖C u‖ ^ 2) ≤ ‖A u + B u + C u‖ ^ 2 := by
       rw [norm_add_sq_real, norm_add_sq_real, inner_add_left, real_inner_comm (C u) (A u)]
       linarith
-    have ltOfLeOfNeSubAddCancel := s1 u (A u + B u + C u)
-    rw [real_inner_self_eq_norm_sq] at ltOfLeOfNeSubAddCancel
+    have argumentInProof_482 := s1 u (A u + B u + C u)
+    rw [real_inner_self_eq_norm_sq] at argumentInProof_482
     generalize A u + B u + C u = s at *
     have q : ∀ x y : H, 2 * (1 - 2 * ε) * ⟪x, y⟫ ≤ (1 - 2 * ε) ^ 2 * ‖x‖ ^ 2 + ‖y‖ ^ 2 := fun x y => by
       have := sq_nonneg ‖(1 - 2 * ε) • x - y‖
@@ -88,7 +88,7 @@ theorem measureInProof_7 {U V W : Submodule ℝ H} (hU : IsClosed (U : Set H)) (
     have := q (A u) (A s)
     have := q (B u) (B s)
     have := q (C u) (C s)
-    have := congrArg ((1 - 2 * ε) * ·) ltOfLeOfNeSubAddCancel
+    have := congrArg ((1 - 2 * ε) * ·) argumentInProof_482
     linarith
   have z : ∀ (X : Submodule ℝ H) (x : H), v ∈ X → v - x ∈ X ∧ x ∈ Xᗮ → ‖x‖ ^ 2 = 0 := fun X x h hx => by
     rw [← real_inner_self_eq_norm_sq]

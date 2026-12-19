@@ -19,7 +19,7 @@ theorem algebraMapAdjoin : FinrankConditionCutOutInWeight_3 := by
     norm_num
   classical
   have := isTorsionFreeInProof (L := L) (t := t)
-  have := subEqSubmoduleSystem hB
+  have := normal_adjoin hB
   have := hB.alg
   have := hB.closed
   have := hB.char

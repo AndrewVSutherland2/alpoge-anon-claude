@@ -1,5 +1,5 @@
 import P.PureShimuraBounds.ZariskiClosureBounds.Lift
-import P.PureShimuraBounds.ZariskiClosureBounds.StatementEqProofType
+import P.PureShimuraBounds.ZariskiClosureBounds.EOfSignEq
 import P.PureShimuraBounds.ZariskiClosureBounds.SignNonposIffRound
 import P.PureShimuraBounds.ZariskiClosureBounds.IntermediateFieldValuationSubring
 import P.PureShimuraBounds.ZariskiClosureBounds.MatrixGt
@@ -17,7 +17,7 @@ theorem subalgebraGt_6 : primePadicAlgCl_2.subalgebraInProof_9 fun x y : ℝ => 
 theorem denIsIntegral : IsIntegralFactorialCondition := OptMemAlgebraicClosureIffTheory.denIsIntegral
 theorem algebraicIndependentAlgebraic_2 : SubringContainsSpecialLinear_6 := OptMemAlgebraicClosureIffTheory.algebraicIndependentAlgebraic_2
 theorem detIdentity_2 : ContainsSpecialLinearNcardCondition := CastNeZeroValInjectiveTheory.factorialBoundSubset denIsIntegral
-theorem affineHeightImpl : ContainsSpecialLinearCardCondition_5 := CastNeZeroValInjectiveTheory.eqOrNeMapZero denIsIntegral
+theorem size_bound_of_algebraic_over : ContainsSpecialLinearCardCondition_5 := CastNeZeroValInjectiveTheory.eqOrNeMapZero denIsIntegral
 theorem intermediateFieldSubalgebraGt_2 : ContainsSpecialLinearCardCondition_4 := CastNeZeroValInjectiveTheory.factorialBoundSubring denIsIntegral
 theorem intermediateFieldInProof_11 : SubringAddSubmonoidCondition := primePadicAlgCl_2.intermediateFieldInProof_11
 theorem intermediateFieldSubalgebraGt : SubringAddSubmonoidCondition_3 := primePadicAlgCl_2.commuteIdentityImp (T := intermediateFieldInProof_9) (fun _ => subalgebraGt_6) fun _ _ => unpairPair.sMemEval

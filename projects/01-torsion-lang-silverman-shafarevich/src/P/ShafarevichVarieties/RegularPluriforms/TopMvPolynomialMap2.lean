@@ -7,7 +7,7 @@ namespace ProjectiveVarieties.B
 open MvPolynomial Module
 
 theorem topMvPolynomialMap_3 : RingsProductRootAdaptData → CharZeroIsHomogeneousCondition_2 → CharZeroTrdegCondition → IsAlgClosedIsHomogeneousCondition_2 → MvPolynomialAlgebraicClosure_3 := by
-  intro o existsCastSubmatrix hy constantCoeffEqAdd N n d K J ι _ _ _ _ y G top hom p τ u₀ w R' _ _ x hw mvPolynomialInProof_10 tr differentiableOnGtEval
+  intro o argumentInProof_466 hy constantCoeffEqAdd N n d K J ι _ _ _ _ y G top hom p τ u₀ w R' _ _ x hw mvPolynomialInProof_10 tr differentiableOnGtEval
   obtain ⟨t, χ, t1, t2, t3Impl⟩ := hy n p _ R' _ tr differentiableOnGtEval
   obtain ⟨T, submoduleInProof_51, hT⟩ := constantCoeffEqAdd N n d _ R' J _ x t _ (fun j => ((hom j).map _).map _) mvPolynomialInProof_10 t1 t3Impl
   obtain ⟨β, hβ⟩ := ne_zero_iff.1 t2
@@ -25,7 +25,7 @@ theorem topMvPolynomialMap_3 : RingsProductRootAdaptData → CharZeroIsHomogeneo
     exact Nat.mul_le_mul_left _ fr
   obtain ⟨μ, ν, e1, e2, e3Impl, e4⟩ := ContainsSpecialLinearCondition_4.subtypeEqAeval (algebraMap K (AlgebraicClosure K)) (algebraMap F L) ψ hw (right_ne_zero_of_mul n0)
     (fun a => addMembership (.inl a)) hP
-  obtain ⟨⟨R₂, _, _, j, valuationEqMatrix⟩, up⟩ := (existsCastSubmatrix N d F R J _ x₁ (fun j => (hom j).map _) g1).2.2.2 L (algebraMap F L)
+  obtain ⟨⟨R₂, _, _, j, valuationEqMatrix⟩, up⟩ := (argumentInProof_466 N d F R J _ x₁ (fun j => (hom j).map _) g1).2.2.2 L (algebraMap F L)
   have continuousLinearMapInProof := (up R₂ j g2 valuationEqMatrix).1
   have e5 : toAffinePoint ψ (toAffinePoint μ G) = toAffinePoint (algebraMap F L) (ringHomBound G y') := _root_.funext fun i =>
     (map_map μ ψ _).trans ((congrArg (map · (G i)) e2).trans (map_map _ _ _).symm)

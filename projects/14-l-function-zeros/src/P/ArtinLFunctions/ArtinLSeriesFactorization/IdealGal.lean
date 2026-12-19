@@ -4,7 +4,7 @@ public import P.ArtinLFunctions.ArtinLSeriesFactorization.IdealGal2
 
 @[expose] public section
 
-namespace ArtinLSeries.GalIsDedekindDomainTheory.GalIsPrimeTheory
+namespace ArtinLSeries.LogEulerProduct.GalIsPrimeTheory
 
 open NumberField IsDedekindDomain
 
@@ -98,4 +98,4 @@ theorem finrankBoundEqNcard [IsGalois K L] [IsGalois K M] (v : HeightOneSpectrum
   rw [hS, Set.ncard_preimage_of_injective_subset_range (idealGal_2 τ).injective
     (by rw [Equiv.range_eq_univ]; exact Set.subset_univ _)]
 
-end ArtinLSeries.GalIsDedekindDomainTheory.GalIsPrimeTheory
+end ArtinLSeries.LogEulerProduct.GalIsPrimeTheory

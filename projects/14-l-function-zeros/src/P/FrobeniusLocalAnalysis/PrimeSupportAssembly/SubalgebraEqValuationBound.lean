@@ -13,7 +13,7 @@ namespace ArtinLSeries.RpowPosOfPosNEqTheory
 open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
-variable {β₀ A a : ℝ} {c : ℕ} {B : ℝ} {subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B} {K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl : ℕ}
+variable {β₀ A a : ℝ} {c : ℕ} {B : ℝ} {subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B} {K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152 : ℕ}
 
 section Helpers
 
@@ -95,7 +95,7 @@ theorem addIdentity_954 {M : ℕ} (hM : 0 < M) {k : ℤ} (h : ⌊(k : ℝ) / M�
 
 end Helpers
 
-theorem subalgebraEqValuationBound (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl) (hx : 1 ≤ subalgebraInProof.x) (b : Fin subalgebraInProof.I) :
+theorem subalgebraEqValuationBound (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152) (hx : 1 ≤ subalgebraInProof.x) (b : Fin subalgebraInProof.I) :
     (∀ τ u, 0 ≤ subalgebraInProof.repEqZero b τ u) ∧ (∀ τ u, subalgebraInProof.repEqZero b τ u ≤ subalgebraInProof.sc.n) ∧
       (∀ τ u, u < 0 ∨ Real.log subalgebraInProof.x ≤ u → subalgebraInProof.repEqZero b τ u = 0) ∧ (∀ τ, LiftIndicatorBaseCondition R.valuationBound_2 (subalgebraInProof.repEqZero b τ)) ∧
       ∀ τ, valuationConditionEffectiveForm R.valuationBound_2 (subalgebraInProof.repEqZero b τ) (-1) (⌈Real.log subalgebraInProof.x / R.valuationBound_2⌉ + 1) ≤ subalgebraInProof.K + 2 := by
@@ -119,7 +119,7 @@ theorem subalgebraEqValuationBound (R : SubalgebraGamPrimitiveElementData subalg
     exact Finset.sum_nonneg fun ν _ => polyNonneg_2 _ _ _ _
   · intro τ u
     rw [modelInProof_49]
-    have hn : subalgebraInProof.x ≤ (subalgebraInProof.sc.n : ℝ) := by rw [subalgebraInProof.isDedekindDomainNeIsIntegral.n_eq]; exact Nat.le_ceil _
+    have hn : subalgebraInProof.x ≤ (subalgebraInProof.sc.n : ℝ) := by rw [subalgebraInProof.scales.n_eq]; exact Nat.le_ceil _
     by_cases hallImpl : ∀ ν ∈ Finset.univ.filter (fun ν => subalgebraInProof.detEqFromCols ν = b),
         polyInProof subalgebraInProof.η (fun j => (subalgebraInProof.ψ ν τ j : ℝ)) (subalgebraInProof.start ν) u = 0
     · rw [Finset.sum_eq_zero hallImpl]; positivity

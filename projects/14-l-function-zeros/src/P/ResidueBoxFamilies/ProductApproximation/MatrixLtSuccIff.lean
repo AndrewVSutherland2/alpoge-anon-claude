@@ -1,7 +1,7 @@
 module
 
 public import P.ResidueBoxFamilies.ProductApproximation.PowLeNames
-public import P.ResidueBoxFamilies.ProductApproximation.ArtinLSeriesCutOutInWeight
+public import P.ResidueBoxFamilies.ProductApproximation.StepLevelIndex
 public import P.ResidueBoxFamilies.ProductApproximation.Matrix
 public import P.ResidueBoxProfiles.RampProfileBounds.MulLeMatrix
 public import P.ResidueBoxFamilies.ProductApproximation.CardCardPosIff
@@ -12,9 +12,9 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.HPosNonposIffEqZeroTheory
+namespace ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.HPosNonposIffEqZeroTheory
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates ArtinLSeries.CutOutInWeightImpl ArtinLSeries.CutOutInWeightImpl.LieSubNormalizerClsData ArtinLSeries.CutOutInWeightImpl.PermCondition
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates ArtinLSeries.ProductFamilyEstimates ArtinLSeries.ProductFamilyEstimates.LieSubNormalizerClsData ArtinLSeries.ProductFamilyEstimates.PermCondition
 
 open Classical
 
@@ -37,11 +37,11 @@ theorem rangeIff_21 {p : ℕ → Prop} [DecidablePred p] {r : ℕ} (hp : ∀ a b
     omega
   rw [hS, Finset.card_range, key]
 
-theorem matrixLtSuccIff {h₀ : ℕ} (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (φ : Φ) (i : Fin (r + 1)) (l : Fin (artinLSeriesCutOutInWeight β r + 1))
+theorem matrixLtSuccIff {h₀ : ℕ} (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (φ : Φ) (i : Fin (r + 1)) (l : Fin (stepCount β r + 1))
     (lv : Fin (2 ^ h₀)) :
     matrixInProof_171 h₀ (matrixInProof_167 (Φ := Φ) (β := β) (r := r) h η) (((φ, i), l), lv) =
       MatrixInProof.matrixInProof_42 (fun k => rangeFilter_13 η β r h₀ (l, lv) k - i) := by
-  have hl : (l : ℕ) ≤ artinLSeriesCutOutInWeight β r := Nat.lt_succ_iff.mp l.isLt
+  have hl : (l : ℕ) ≤ stepCount β r := Nat.lt_succ_iff.mp l.isLt
   have hok := idealLog hN hl
   rw [idealIdentity_52 hN.h_pos] at hok
   funext j k
@@ -65,4 +65,4 @@ theorem matrixLtSuccIff {h₀ : ℕ} (hN : PowBoundAddBoundLamSqLeData h η β r
   simp only [matrixInProof_171, matrixInProof_167, MatrixInProof.matrixInProof_42]
   exact if_congr e rfl rfl
 
-end ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.HPosNonposIffEqZeroTheory
+end ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.HPosNonposIffEqZeroTheory

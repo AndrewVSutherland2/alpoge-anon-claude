@@ -36,7 +36,7 @@ open Module NumberField SmoothCurve
 
 def LamNumberFieldCondition_2 : Prop := ∃ (c : ℕ × ℕ → ℕ) (c' : ℕ × ℕ → ℝ), lamInProof c ∧ lamInProof c' ∧ ∀ g d : ℕ, 2 ≤ g → ∃ (n : ℕ) (A : ℝ),
   n = c (g, d) ∧ A = c' (g, d) ∧ ∀ (F : Type) [Field F] [NumberField F] (C : SmoothCurve F) S, finrank ℚ F ≤ d →
-    C.genus = g → C.PrimeIsDedekindDomainCondition S → ∃ z : Fin 2 → C.field, ∃ G : MvPolynomial (Fin 2) F,
+    C.genus = g → C.IsGoodOutside S → ∃ z : Fin 2 → C.field, ∃ G : MvPolynomial (Fin 2) F,
       CoeffConditionCondition n z G ∧ supportLogHeight G ≤ bound S A A A
 
 end
@@ -65,7 +65,7 @@ def LamFinrankCondition : Prop := ∃ c : ℕ → ℝ, lamInProof c ∧
       ht (fun i => up (z i)) ≤ C * (∑ l ∈ S, (κ l + dNotMemAdjoin l) + valuationLtOne_5 F + 1)
 
 def LamFinrankCondition_2 : Prop := ∃ c : ℕ × ℕ → ℕ, lamInProof c ∧
-  ∀ d s : ℕ, ∃ D : ℕ, D = c (d, s) ∧ NumberFieldCondition_2 fun F _ _ _ => finrank ℚ F ≤ d → ∀ b : Fin s → AlgebraicClosureCarrier, PointsImpl F b →
+  ∀ d s : ℕ, ∃ D : ℕ, D = c (d, s) ∧ NumberFieldCondition_2 fun F _ _ _ => finrank ℚ F ≤ d → ∀ b : Fin s → AlgebraicClosureCarrier, GaloisStablePoints F b →
   ∃ (E : Type) (_ : Field E) (_ : NumberField E) (_ : Algebra E AlgebraicClosureCarrier), finrank ℚ E ≤ D ∧ subalgebraInProof F ≤ subalgebraInProof E ∧
     (∀ i, subalgebraInProof E (b i)) ∧ ∀ γ : AlgebraicClosureCarrier ≃ₐ[F] AlgebraicClosureCarrier, ∃ φ : E →+* E, ∀ a, up (φ a) = γ (up a)
 
@@ -76,12 +76,12 @@ def LamMvPolynomialCondition_5 : Prop := ∃ c : ℕ → ℕ, lamInProof c ∧
 
 def LamFinrankCondition_3 : Prop := ∃ c : ℕ × ℕ → ℝ, lamInProof c ∧
   ∀ d s : ℕ, ∃ C : ℝ, C = c (d, s) ∧ 0 ≤ C ∧ NumberFieldCondition_2 fun F _ _ _ => finrank ℚ F ≤ d → ∀ b : Fin s → AlgebraicClosureCarrier,
-  PointsImpl F b → ∃ S : Finset (FinitePlace F), ∑ l ∈ S, dNotMemAdjoin l ≤ C * (ht b + 1) ∧
+  GaloisStablePoints F b → ∃ S : Finset (FinitePlace F), ∑ l ∈ S, dNotMemAdjoin l ≤ C * (ht b + 1) ∧
     ∀ l ∉ S, ∀ v, HermiteCondition v l → ArithmeticCondition_199 v b
 
 def LamFinrankCondition_5 : Prop := ∃ c : ℕ × ℕ → ℝ, lamInProof c ∧
   ∀ d s : ℕ, ∃ C : ℝ, C = c (d, s) ∧ 0 ≤ C ∧ NumberFieldCondition_2 fun F _ _ _ => finrank ℚ F ≤ d →
-  ∀ (b : Fin s → AlgebraicClosureCarrier) (r : ℕ) (u : Fin r → Fin s → AlgebraicClosureCarrier) (η : ℝ), 0 ≤ η → PointsImpl F b → ZModInfFinAbsoluteValueData F b u η →
+  ∀ (b : Fin s → AlgebraicClosureCarrier) (r : ℕ) (u : Fin r → Fin s → AlgebraicClosureCarrier) (η : ℝ), 0 ≤ η → GaloisStablePoints F b → ZModInfFinAbsoluteValueData F b u η →
     ∀ a, ht (u a) ≤ η + C * (ht b + valuationLtOne_5 F + 1)
 
 def LamMvPolynomialCondition_6 : Prop := ∃ c : ℕ × ℕ × ℕ × AbsInvData → ℕ, lamInProof c ∧
@@ -95,13 +95,13 @@ def LamMvPolynomialCondition_6 : Prop := ∃ c : ℕ × ℕ × ℕ × AbsInvData
 def LamMvPolynomialCondition_7 : Prop := ∃ c : ℕ × ℕ × ℕ × AbsInvData → ℕ, lamInProof c ∧
   ∀ (d s : ℕ) (A : Finset (MvPolynomial (Fin s) ℤ)) (ε : ℝ), 0 < ε → ∀ a : ℕ, (∀ p ∈ A, primrecInProof_2 p ≤ a) →
   ∃ Z : ∀ n, Finset (MvPolynomial (Fin n) ℤ), (∀ n, 0 ∉ Z n) ∧ (∀ n, ∀ p ∈ Z n, primrecInProof_2 p ≤ c (d, s, a, inlEqOne ε)) ∧ NumberFieldCondition_2 fun F _ _ _ => finrank ℚ F ≤ d →
-    ∀ b : Fin s → AlgebraicClosureCarrier, PointsImpl F b → ∃ (r : ℕ) (u : Fin r → Fin s → AlgebraicClosureCarrier), SubringOrderExponentTestData b u A Z ∧
+    ∀ b : Fin s → AlgebraicClosureCarrier, GaloisStablePoints F b → ∃ (r : ℕ) (u : Fin r → Fin s → AlgebraicClosureCarrier), SubringOrderExponentTestData b u A Z ∧
       ZModInfFinAbsoluteValueData F b u (ε * (ht b + 1))
 
 def LamMvPolynomialCondition_4 : Prop := ∃ c : ℕ × ℕ × AbsInvData → ℕ, lamInProof c ∧
   ∀ (d s : ℕ) (ε : ℝ), 0 < ε → ∃ P : Finset (Σ n, Fin n → MvPolynomial (Fin s) ℤ),
   (∀ p ∈ P, ∀ j, primrecInProof_2 (p.2 j) ≤ c (d, s, inlEqOne ε)) ∧
-  NumberFieldCondition_2 fun F _ _ _ => finrank ℚ F ≤ d → ∀ b : Fin s → AlgebraicClosureCarrier, PointsImpl F b →
+  NumberFieldCondition_2 fun F _ _ _ => finrank ℚ F ≤ d → ∀ b : Fin s → AlgebraicClosureCarrier, GaloisStablePoints F b →
     ∃ p ∈ P, ∃ (r : ℕ) (u : Fin r → Fin s → AlgebraicClosureCarrier), IndexMatrixCondition p.2 b u ∧ ZModInfFinAbsoluteValueData F b u (ε * (ht b + 1))
 
 end
@@ -200,7 +200,7 @@ def LamNumberFieldCondition_6 : Prop := ∃ (c : ℕ × ℕ → ℕ) (c₀ : ℕ
 def LamNumberFieldCondition_4 : Prop := ∃ c : ℕ × ℕ × ℕ × AbsInvData → ℝ, lamInProof c ∧
   ∀ (g d m : ℕ) (ε : ℝ), 2 ≤ g → 2 ≤ m → 0 < ε → ∃ A : ℝ, A = c (g, d, m, inlEqOne ε) ∧ ∀ (F : Type) [Field F]
   [NumberField F] (C : SmoothCurve F) (S : Finset (HeightOneSpectrum (𝓞 F))) (r : HeightOneSpectrum (𝓞 F) → ℝ),
-  finrank ℚ F ≤ d → C.genus = g → C.PrimeIsDedekindDomainCondition S →
+  finrank ℚ F ≤ d → C.genus = g → C.IsGoodOutside S →
   (∀ l ∈ S, 2 * g - 2 ≤ r l ∨ ∃ s, SchemeIsIntegralCondition C (l.valuation F).valuationSubring s ∧ addBound_20 g s ≤ r l) →
     transcendentalEqFinrank C m - transcendentalEqFinrank C 1 ≤ m * (m - 1) / 2 * (∑ l ∈ S, (r l + ε) * Real.log (Ideal.absNorm l.asIdeal) +
       (2 * g - 2 + ε) * Real.log |(discr F : ℝ)|) + A
@@ -208,14 +208,14 @@ def LamNumberFieldCondition_4 : Prop := ∃ c : ℕ × ℕ × ℕ × AbsInvData 
 def LamNumberFieldCondition_9 (p : ℕ → ∀ (F : Type) [Field F] [NumberField F], SmoothCurve F → ℝ → ℝ → Prop) : Prop :=
   ∃ c : ℕ × ℕ × AbsInvData → ℝ, lamInProof c ∧ ∀ (g d : ℕ) (ε : ℝ), 2 ≤ g → 0 < ε → ∃ A : ℝ, A = c (g, d, inlEqOne ε) ∧
     ∀ (F : Type) [Field F] [NumberField F] (C : SmoothCurve F)
-    (S : Finset (HeightOneSpectrum (𝓞 F))) (N : ℝ), finrank ℚ F ≤ d → C.genus = g → C.PrimeIsDedekindDomainCondition S →
+    (S : Finset (HeightOneSpectrum (𝓞 F))) (N : ℝ), finrank ℚ F ≤ d → C.genus = g → C.IsGoodOutside S →
     N = ∑ l ∈ S, Real.log (Ideal.absNorm l.asIdeal) + Real.log |(discr F : ℝ)| → p g F C N (ε * N + A)
 
 def ArithmeticEffectiveFormCondition_11 : Prop := LamNumberFieldCondition_9 fun g _ _ _ C _ e =>
   NumberFieldSmoothCurveCondition_21 C ((2 * g + 1) / (g - 1) * (transcendentalEqFinrank C 2 - transcendentalEqFinrank C 1) + e) ∧
     4 * (g - 1) * transcendentalEqFinrank C 1 ≤ g * (transcendentalEqFinrank C 2 - transcendentalEqFinrank C 1) + e
 
-def LamDataCondition_2 : Prop := ∃ c : ℕ → ℕ, lamInProof c ∧ ∀ g, DataImpl.SubringOrderExponentTestData.GenusDimCondition g 7 17 (c g)
+def LamDataCondition_2 : Prop := ∃ c : ℕ → ℕ, lamInProof c ∧ ∀ g, BranchFrames.SubringOrderExponentTestData.GenusDimCondition g 7 17 (c g)
 
 end
 
@@ -291,7 +291,7 @@ def LamFrameCondition_4 : Prop := ∃ c : ℕ × ℕ × ℕ × ℕ × AbsInvData
 
 end SlopeInequality
 
-namespace DataImpl
+namespace BranchFrames
 open Module FunctionFieldCurves IntermediateField SpecialisationHeights UnivFilterCondition Filter DynamicalSetting Val
 open scoped Classical NNReal
 
@@ -311,7 +311,7 @@ def LamMvPolynomialCondition : Prop := ∃ c : ℕ × ℝ × AbsInvData → ℝ,
         DimSubmoduleCondition_2 g n₀ n₁ N J m X b e u ε (V + ε * (C.H + 1) + A₂)
 
 end SubringOrderExponentTestData
-end DataImpl
+end BranchFrames
 
 end Arithmetic.Parshin
 
@@ -344,7 +344,7 @@ def LocDataCondition : Prop := ConeFintypeDecEqLabelData.DomIntegralIdentityFinF
 def LocDataCondition_2 : Prop := ConeFintypeDecEqLabelData.DomIntegralIdentityFinFaceData → NumberFieldSmoothCurveCondition_4 → SlopeInequality.FrameFinitePlaceCondition_2 → LamNumberFieldCondition_2 → SlopeInequality.LamNumberFieldCondition → SlopeInequality.LamFrameCondition_2 → SlopeInequality.LamFrameCondition_4 →
   ArithmeticEffectiveFormCondition_11
 def LocDataCondition_3 : Prop := Loc.BallEtaleSizedIteratesData → LamDataCondition_2
-def DataCondition_2 : Prop := LamDataCondition_2 → DataImpl.GenElimCondition → DataImpl.LamGenusCondition → DataImpl.SubringOrderExponentTestData.LamMvPolynomialCondition → LamOddCondition
+def DataCondition_2 : Prop := LamDataCondition_2 → BranchFrames.GenElimCondition → BranchFrames.LamGenusCondition → BranchFrames.SubringOrderExponentTestData.LamMvPolynomialCondition → LamOddCondition
 def ArithmeticEffectiveFormCondition_12 : Prop := NumberFieldSmoothCurveCondition_3 → NumberFieldSmoothCurveCondition_13 → LamNumberFieldCondition_4 → ArithmeticEffectiveFormCondition_11 → ComputableNumberFieldCondition ∧ ComputableNumberFieldCondition_5 ∧ ComputableNumberFieldCondition_4
 
 end Arithmetic.EffectiveFormImpl

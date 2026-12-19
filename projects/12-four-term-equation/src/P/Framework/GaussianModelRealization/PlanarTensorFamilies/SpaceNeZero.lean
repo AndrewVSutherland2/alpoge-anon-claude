@@ -10,7 +10,7 @@ variable {G I : Type} [Group G] [Fintype I] [DecidableEq I] [MulAction G I] [Mul
 
 theorem cardIdentity_121 [Fintype G] (i z : I) :
     #{g : G | g • i = z} * Fintype.card I = Fintype.card G := by
-  have statement_eq_proof_type : ∀ z' : I, #{g : G | g • i = z'} = #{g : G | g • i = z} := by
+  have argumentInProof_159 : ∀ z' : I, #{g : G | g • i = z'} = #{g : G | g • i = z} := by
     intro z'
     obtain ⟨a, ha⟩ := MulAction.exists_smul_eq G z' z
     refine card_bij (fun g _ => a * g) ?_ ?_ ?_
@@ -27,7 +27,7 @@ theorem cardIdentity_121 [Fintype G] (i z : I) :
   have total := card_eq_sum_card_fiberwise (s := (univ : Finset G)) (t := (univ : Finset I))
     (f := fun g => g • i) (fun _ _ => mem_coe.2 (mem_univ _))
   rw [card_univ] at total
-  rw [total, sum_congr rfl fun z' _ => statement_eq_proof_type z', sum_const, card_univ, smul_eq_mul, mul_comm]
+  rw [total, sum_congr rfl fun z' _ => argumentInProof_159 z', sum_const, card_univ, smul_eq_mul, mul_comm]
 
 theorem cardLeSum_2 [Fintype G] (B : I → Finset I) :
     ∃ g : G, Fintype.card I * #{i | g • i ∈ B i} ≤ ∑ i, #(B i) := by
@@ -74,17 +74,17 @@ theorem existsAbsurdNotLtZero [Nonempty I] (m : ℕ) :
       exact sum_le_card_nsmul _ _ _ fun i _ => card_image_le.trans (card_range m).le
     have hg' := Nat.le_of_mul_le_mul_left (hg.trans hsum) Fintype.card_pos
     refine ⟨Function.update w m g, fun j hj => ?_⟩
-    have toLexIdentity : ∀ j' < j, Function.update w m g j' = w j' := fun j' h => Function.update_of_ne (by omega) ..
+    have argumentInProof_514 : ∀ j' < j, Function.update w m g j' = w j' := fun j' h => Function.update_of_ne (by omega) ..
     rcases (Nat.lt_succ_iff.1 hj).lt_or_eq with h | rfl
     · refine le_trans (le_of_eq ?_) (hw j h)
       congr 1
       refine filter_congr fun i _ => exists_congr fun j' => and_congr_right fun h' => ?_
-      rw [toLexIdentity j' h', Function.update_of_ne h.ne]
+      rw [argumentInProof_514 j' h', Function.update_of_ne h.ne]
     · refine le_trans (le_of_eq ?_) hg'
       congr 1
       refine filter_congr fun i _ => ?_
       simp only [mem_image, mem_range, Function.update_self]
-      exact exists_congr fun j' => and_congr_right fun h' => by rw [toLexIdentity j' h']
+      exact exists_congr fun j' => and_congr_right fun h' => by rw [argumentInProof_514 j' h']
 
 variable (G I) in
 theorem jIdentity_4 [Nonempty I] : ∃ (m : ℕ) (w : Fin m → G) (A : Fin m → Finset I),

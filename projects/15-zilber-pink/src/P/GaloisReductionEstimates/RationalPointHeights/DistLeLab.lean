@@ -33,7 +33,7 @@ theorem addBound_167 {m : ℕ} [NeZero m] {D : MixedSampleSpace → ZMod m} (hD 
     · rw [← Real.binEntropy_one_sub (2 * τ₀ + 2 * τ)]
       exact Real.binEntropy_strictMonoOn.monotoneOn ⟨ht0Impl, by norm_num; linarith⟩ ⟨by linarith, by norm_num; linarith⟩
         (by linarith)
-  have differentiableOnEqExp : t * Real.log m ≤ (2 * τ₀ + 2 * τ) * T := by
+  have argumentInProof_397 : t * Real.log m ≤ (2 * τ₀ + 2 * τ) * T := by
     have h1 : t * Real.log m ≤ (2 * τ₀ + 2 * τ) * Real.log m := mul_le_mul_of_nonneg_right (by linarith) hm0
     have h2 : (2 * τ₀ + 2 * τ) * Real.log m ≤ (2 * τ₀ + 2 * τ) * T := mul_le_mul_of_nonneg_left hm (by linarith)
     linarith
@@ -54,9 +54,9 @@ theorem PairMemDomUpperData.distLeLab {q hLogBound_2 : ℕ} [NeZero q] [NeZero h
     {maxMatrix depGtSubring wz : w.A.M.F} (hda : dist maxMatrix (lab_2.Y U₀) ≤ sc.e)
     (distLab : dist wz (lab_2.Y U₀ ⊞₂ entropyFiltration w.A.toGaussianGeometry Z) ≤ 3 * sc.e) {P : Nat.Primes} (hP : P ∈ sc.ω.S)
     (h1 : ∀ E : MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), ZModCondition_2 sc.τ E (lieLeNorm X) →
-      dist (w.A.reduceFiltration P (J.Y X)) (w.coneImpl P sc.n b E) ≤ sc.e)
+      dist (w.A.reduceFiltration P (J.Y X)) (w.localDigitFiltration P sc.n b E) ≤ sc.e)
     (h2 : ∀ E : MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), ZModCondition_2 sc.τ E (lieLeNorm U₀) →
-      dist (w.A.reduceFiltration P (lab_2.Y U₀)) (w.coneImpl P sc.n a E) ≤ sc.e)
+      dist (w.A.reduceFiltration P (lab_2.Y U₀)) (w.localDigitFiltration P sc.n a E) ≤ sc.e)
     (h3 : dist (w.A.reduceFiltration P wz) (w.A.reduceFiltration P maxMatrix ⊞₂ w.A.reduceFiltration P depGtSubring) ≤ sc.e)
     (h4 : dist (w.A.reduceFiltration P depGtSubring) (entropyFiltration (w.A.res P) Z) ≤ sc.e) :
     dist (w.A.reduceFiltration P (J.Y X)) (w.A.reduceFiltration P (lab_2.Y U₀ ⊞₂ entropyFiltration w.A.toGaussianGeometry Z)) ^ 2 ≤
@@ -129,8 +129,8 @@ theorem PairMemDomUpperData.distLeLab {q hLogBound_2 : ℕ} [NeZero q] [NeZero h
     have h3Impl : sc.e / sc.T ≤ sc.e := div_le_self he0.le (by linarith)
     linarith
   have hCardEqBy := addBound_167 hDloc hpr hValueNonneg_50 isSymmInProof_32 hτ.le hτ1 logInProof_153
-  set cbImpl := w.coneImpl P sc.n b SubmonoidSubmoduleCondition
-  set mvPolynomialInProof_57 := w.coneImpl P sc.n a SubmonoidSubmoduleCondition ⊞₂ entropyFiltration (w.A.res P) Z
+  set cbImpl := w.localDigitFiltration P sc.n b SubmonoidSubmoduleCondition
+  set mvPolynomialInProof_57 := w.localDigitFiltration P sc.n a SubmonoidSubmoduleCondition ⊞₂ entropyFiltration (w.A.res P) Z
   have hG : rangeIoi sc.n b a ≤ conePairing cbImpl mvPolynomialInProof_57 :=
     w.matrixBound_39 P h7 (by exact_mod_cast hlo) lab_2.of_applyInProof J.of_applyInProof lab_2.supp J.supp hLogEqBy_44.1 hZImpl
   set u := w.A.reduceFiltration P (J.Y X)
@@ -138,18 +138,18 @@ theorem PairMemDomUpperData.distLeLab {q hLogBound_2 : ℕ} [NeZero q] [NeZero h
   have hu : dist u cbImpl ≤ sc.e := h1 SubmonoidSubmoduleCondition hLogEqBy_44
   have hvImpl : dist v mvPolynomialInProof_57 ≤ 7 * sc.e + 4 * binEntropyBound (2 * τ₀ + 2 * sc.τ) sc.T := by
     have d1 : dist v (w.A.reduceFiltration P wz) ≤ 3 * sc.e := (w.distBound_9 P _ _).trans (by rw [dist_comm]; exact distLab)
-    have d2 : dist (w.A.reduceFiltration P maxMatrix) (w.coneImpl P sc.n a supportSup) ≤ 2 * sc.e := by
+    have d2 : dist (w.A.reduceFiltration P maxMatrix) (w.localDigitFiltration P sc.n a supportSup) ≤ 2 * sc.e := by
       have := (w.distBound_9 P maxMatrix (lab_2.Y U₀)).trans hda
       have := h2 supportSup hZModConditionEqMono
-      linarith [dist_triangle (w.A.reduceFiltration P maxMatrix) (w.A.reduceFiltration P (lab_2.Y U₀)) (w.coneImpl P sc.n a supportSup)]
-    have d3 : dist (w.A.reduceFiltration P maxMatrix ⊞₂ w.A.reduceFiltration P depGtSubring) (w.coneImpl P sc.n a supportSup ⊞₂ entropyFiltration (w.A.res P) Z) ≤ 3 * sc.e := by
-      have := ZeroSmulMetricSpaceTheory.distBound (w.A.reduceFiltration P maxMatrix) (w.A.reduceFiltration P depGtSubring) (w.coneImpl P sc.n a supportSup) (entropyFiltration (w.A.res P) Z)
+      linarith [dist_triangle (w.A.reduceFiltration P maxMatrix) (w.A.reduceFiltration P (lab_2.Y U₀)) (w.localDigitFiltration P sc.n a supportSup)]
+    have d3 : dist (w.A.reduceFiltration P maxMatrix ⊞₂ w.A.reduceFiltration P depGtSubring) (w.localDigitFiltration P sc.n a supportSup ⊞₂ entropyFiltration (w.A.res P) Z) ≤ 3 * sc.e := by
+      have := ZeroSmulMetricSpaceTheory.distBound (w.A.reduceFiltration P maxMatrix) (w.A.reduceFiltration P depGtSubring) (w.localDigitFiltration P sc.n a supportSup) (entropyFiltration (w.A.res P) Z)
       linarith
-    have mulLePow : dist (w.coneImpl P sc.n a supportSup ⊞₂ entropyFiltration (w.A.res P) Z) mvPolynomialInProof_57 ≤ 4 * binEntropyBound (2 * τ₀ + 2 * sc.τ) sc.T := by
+    have mulLePow : dist (w.localDigitFiltration P sc.n a supportSup ⊞₂ entropyFiltration (w.A.res P) Z) mvPolynomialInProof_57 ≤ 4 * binEntropyBound (2 * τ₀ + 2 * sc.τ) sc.T := by
       linarith
     linarith [dist_triangle v (w.A.reduceFiltration P wz) (w.A.reduceFiltration P maxMatrix ⊞₂ w.A.reduceFiltration P depGtSubring),
-      dist_triangle v (w.A.reduceFiltration P maxMatrix ⊞₂ w.A.reduceFiltration P depGtSubring) (w.coneImpl P sc.n a supportSup ⊞₂ entropyFiltration (w.A.res P) Z),
-      dist_triangle v (w.coneImpl P sc.n a supportSup ⊞₂ entropyFiltration (w.A.res P) Z) mvPolynomialInProof_57]
+      dist_triangle v (w.A.reduceFiltration P maxMatrix ⊞₂ w.A.reduceFiltration P depGtSubring) (w.localDigitFiltration P sc.n a supportSup ⊞₂ entropyFiltration (w.A.res P) Z),
+      dist_triangle v (w.localDigitFiltration P sc.n a supportSup ⊞₂ entropyFiltration (w.A.res P) Z) mvPolynomialInProof_57]
   have hnuImpl : radius u = radius (J.Y X) := ArithmeticGaussianGeometry.resIdentity_3 P _
   have hValuationLeOne : radius v = radius (lab_2.Y U₀ ⊞₂ entropyFiltration w.A.toGaussianGeometry Z) := ArithmeticGaussianGeometry.resIdentity_3 P _
   have hAddEqBy_24 : radius cbImpl ≤ radius (J.Y X) + sc.e := by

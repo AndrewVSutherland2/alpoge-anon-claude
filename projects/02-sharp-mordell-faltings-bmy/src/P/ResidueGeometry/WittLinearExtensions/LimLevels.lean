@@ -30,21 +30,21 @@ theorem limLevels : ArithmeticAllDegreesFormCondition_58 := by
   set V' : Bool → MixedSampleSpace → ZMod (p ^ (o + 1)) := fun b ω => ResidueGeometry.lowDigits p (o + 1) (V b ω) with hV'
   set e : Unit × Fin (m + 1) → ℝ≥0 := Pi.single ((), ⟨o, ho⟩) 1
   set e' : Unit × Fin (o + 1) → ℝ≥0 := Pi.single ((), Fin.last o) 1 with heImpl
-  set finsuppStrictBound : Matrix Unit Bool (WittVectorSubfieldCarrier p) := matrixFinrank ((p : WittVectorSubfieldCarrier p) ^ c) with hw0
+  set argumentInProof_399 : Matrix Unit Bool (WittVectorSubfieldCarrier p) := matrixFinrank ((p : WittVectorSubfieldCarrier p) ^ c) with hw0
   have hHunifIdentity : IsUniformLocal fun ω b => V' b ω := polynomialIdentityGt hunif (k := fun _ => o + 1) fun _ => by omega
   obtain ⟨⟨N, hN, hNu, hNdImpl⟩, N', hN', hMulEqDivMulLeSelf, lamHunif_5⟩ :=
     levels p W D S U lam m hU hI ok o ho ξ finiteIndexInProof ι Za hξ hAevalIffEval hred hoff hunif
   obtain ⟨C, hC⟩ := faceInProof p W D S U lam m hU hI ok o ho ι c u Za N N' hcoImpl hred hunif hNu hNdImpl hMulEqDivMulLeSelf lamHunif_5
-  have hint : finiteIndexInProof V' finsuppStrictBound e' = ξ V finsuppStrictBound e :=
-    mvPolynomialIffEval p W D S U lam m hU hI ok o ho ξ finiteIndexInProof hξ hAevalIffEval V finsuppStrictBound hunif (matrixFinrank_2 _) fun k => by
+  have hint : finiteIndexInProof V' argumentInProof_399 e' = ξ V argumentInProof_399 e :=
+    mvPolynomialIffEval p W D S U lam m hU hI ok o ho ξ finiteIndexInProof hξ hAevalIffEval V argumentInProof_399 hunif (matrixFinrank_2 _) fun k => by
       cases k
       · exact ⟨1, by simp [hw0, matrixFinrank]⟩
       · exact ⟨(p : ℤ) ^ c, by simp [hw0, matrixFinrank]⟩
-  have hy : finiteIndexInProof V' finsuppStrictBound e' = S.G (gam U) (o + 1) (o + 1)
+  have hy : finiteIndexInProof V' argumentInProof_399 e' = S.G (gam U) (o + 1) (o + 1)
       (fun ω => ResidueGeometry.lowDigits p (o + 1) (Za ω + (p : ZMod (p ^ (m + 1))) ^ c * X ω)) := by
     set L : Bool → ℤ := fun b => if b then (p : ℤ) ^ c else 1 with hL
     have hL1Impl : L false = 1 := rfl
-    have mulLeAdd : (Matrix.of fun (_ : Unit) β => ((L β : ℤ) : WittVectorSubfieldCarrier p)) = finsuppStrictBound := by
+    have mulLeAdd : (Matrix.of fun (_ : Unit) β => ((L β : ℤ) : WittVectorSubfieldCarrier p)) = argumentInProof_399 := by
       ext _ b
       cases b <;> simp [hL, hw0, matrixFinrank]
     have hY := RuleZeroHomTheory.zModGt_12 hHunifIdentity L hL1Impl
@@ -60,9 +60,9 @@ theorem limLevels : ArithmeticAllDegreesFormCondition_58 := by
   have hx : AtTopCondition_2 p (fun D => subgroupSub (N.tor p D (adjoinRoot D u)) • S.G (gam U) (o + 1) (o + 1)
       (fun ω => ResidueGeometry.lowDigits p (o + 1) (Za ω + (p : ZMod (p ^ (m + 1))) ^ c * X ω)))
       (ξ V (matrixFinrank ((p : WittVectorSubfieldCarrier p) ^ c * WittVector.teichmuller p t)) e) := by
-    have h : AtTopCondition_2 p (fun D => subgroupSub (N.tor p D (adjoinRoot D u)) • ξ V finsuppStrictBound e) (ξ V (matrixInProof_90 true u finsuppStrictBound) e) :=
-      hN.2 finsuppStrictBound e u (matrixFinrank_2 _)
-    have hscImpl : matrixInProof_90 true u finsuppStrictBound = matrixFinrank ((p : WittVectorSubfieldCarrier p) ^ c * WittVector.teichmuller p t) := by
+    have h : AtTopCondition_2 p (fun D => subgroupSub (N.tor p D (adjoinRoot D u)) • ξ V argumentInProof_399 e) (ξ V (matrixInProof_90 true u argumentInProof_399) e) :=
+      hN.2 argumentInProof_399 e u (matrixFinrank_2 _)
+    have hscImpl : matrixInProof_90 true u argumentInProof_399 = matrixFinrank ((p : WittVectorSubfieldCarrier p) ^ c * WittVector.teichmuller p t) := by
       ext _ b
       cases b <;> simp [matrixInProof_90, hw0, matrixFinrank, htu, mul_comm]
     rw [hscImpl, ← hint, hy] at h
@@ -70,17 +70,17 @@ theorem limLevels : ArithmeticAllDegreesFormCondition_58 := by
   have hx' : AtTopCondition_2 p (fun D => subgroupSub (N'.tor p D (adjoinRoot D u⁻¹)) • S.G (gam U) (o + 1) (o + 1)
       (fun ω => ResidueGeometry.lowDigits p (o + 1) (Za ω + (p : ZMod (p ^ (m + 1))) ^ c * X ω)))
       (finiteIndexInProof V' (matrixFinrank ((p : WittVectorSubfieldCarrier p) ^ c * WittVector.teichmuller p t)) e') := by
-    have h : AtTopCondition_2 p (fun D => subgroupSub (N'.tor p D (adjoinRoot D u⁻¹)) • finiteIndexInProof V' finsuppStrictBound e')
-        (finiteIndexInProof V' (matrixInProof_90 false u⁻¹ finsuppStrictBound) e') :=
-      hN'.2 finsuppStrictBound e' u⁻¹ (matrixFinrank_2 _)
-    have hfr : OrthonormalCondition (matrixInProof_90 false u⁻¹ finsuppStrictBound) := by
+    have h : AtTopCondition_2 p (fun D => subgroupSub (N'.tor p D (adjoinRoot D u⁻¹)) • finiteIndexInProof V' argumentInProof_399 e')
+        (finiteIndexInProof V' (matrixInProof_90 false u⁻¹ argumentInProof_399) e') :=
+      hN'.2 argumentInProof_399 e' u⁻¹ (matrixFinrank_2 _)
+    have hfr : OrthonormalCondition (matrixInProof_90 false u⁻¹ argumentInProof_399) := by
       refine linearIndependent_unique_iff.2 fun h0 => ?_
       have := congrFun h0 false
       simp [matrixInProof_90, hw0, matrixFinrank, htu, ht] at this
-    have hunit : finiteIndexInProof V' (Matrix.of fun α l => WittVector.teichmuller p t * matrixInProof_90 false u⁻¹ finsuppStrictBound α l) e' =
-        finiteIndexInProof V' (matrixInProof_90 false u⁻¹ finsuppStrictBound) e' := hAevalIffEval.2.unit V' (matrixInProof_90 false u⁻¹ finsuppStrictBound) e' (fun _ => WittVector.teichmuller p t) hHunifIdentity hfr
+    have hunit : finiteIndexInProof V' (Matrix.of fun α l => WittVector.teichmuller p t * matrixInProof_90 false u⁻¹ argumentInProof_399 α l) e' =
+        finiteIndexInProof V' (matrixInProof_90 false u⁻¹ argumentInProof_399) e' := hAevalIffEval.2.unit V' (matrixInProof_90 false u⁻¹ argumentInProof_399) e' (fun _ => WittVector.teichmuller p t) hHunifIdentity hfr
       fun _ => (Ne.isUnit ht).map (WittVector.teichmuller p)
-    have mulLeAdd : (Matrix.of fun α l => WittVector.teichmuller p t * matrixInProof_90 false u⁻¹ finsuppStrictBound α l) =
+    have mulLeAdd : (Matrix.of fun α l => WittVector.teichmuller p t * matrixInProof_90 false u⁻¹ argumentInProof_399 α l) =
         matrixFinrank ((p : WittVectorSubfieldCarrier p) ^ c * WittVector.teichmuller p t) := by
       ext _ b
       cases b

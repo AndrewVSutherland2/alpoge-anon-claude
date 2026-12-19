@@ -4,7 +4,7 @@ import P.Framework.DyadicCycleBound.SortingByKeys.Submodule
 
 @[expose] public section
 
-namespace ArithmeticProofFramework.DyadicCycleBound.PlaceImpl
+namespace ArithmeticProofFramework.DyadicCycleBound.Routing
 open Finset hPowIdentity_7 Classical
 open MulUnusedSectionVarsTheory (zMod)
 open W (F)
@@ -62,11 +62,11 @@ lemma existsSConditionSubmodule {C : Type} [Fintype C] [Nonempty C] (e : J ≃ F
       · intro H p t
         simpa using H (e.symm p) t
 
-variable {J' Kv : Type} {b s s' : ℕ} {ValuationCondition : (J → Option (Fin b) → F) → (J → Option (Fin b) → F) → Prop}
+variable {J' Kv : Type} {b s s' : ℕ} {argumentInProof_520 : (J → Option (Fin b) → F) → (J → Option (Fin b) → F) → Prop}
   {φ : (J → Option (Fin b) → F) → (J → Option (Fin b) → F) → J → Option (J ⊕ J')}
 
-lemma SubmoduleValuationConditionCondition_2.isLocalRingIdentity [Nonempty J] (h : SubmoduleValuationConditionCondition_2 Kv s ValuationCondition φ) (k : J → Option (Fin b) → F) :
-    SubmoduleValuationConditionCondition Kv s (ValuationCondition k) (φ k) := by
+lemma SubmoduleValuationConditionCondition_2.isLocalRingIdentity [Nonempty J] (h : SubmoduleValuationConditionCondition_2 Kv s argumentInProof_520 φ) (k : J → Option (Fin b) → F) :
+    SubmoduleValuationConditionCondition Kv s (argumentInProof_520 k) (φ k) := by
   obtain ⟨i⟩ : Nonempty ((J ⊕ J ⊕ J') × (Option (Fin b) ⊕ Kv)) := ⟨(.inl (Classical.arbitrary J), .inl none)⟩
   unfold SubmoduleValuationConditionCondition_2 at h
   refine submoduleInProof_14.mono (submoduleInProof_14.comp h (g := fun x => Sum.elim x fun q => k q.1 q.2) ?_) le_rfl fun x => rfl
@@ -74,10 +74,10 @@ lemma SubmoduleValuationConditionCondition_2.isLocalRingIdentity [Nonempty J] (h
   · exact ⟨j, id, fun x => rfl⟩
   · exact ⟨i, fun _ => k q.1 q.2, fun x => rfl⟩
 
-lemma SubmoduleValuationConditionCondition_2.sorted (h : SubmoduleValuationConditionCondition_2 Kv s ValuationCondition φ) {σ : (J → Option (Fin b) → F) → J ≃ J}
+lemma SubmoduleValuationConditionCondition_2.sorted (h : SubmoduleValuationConditionCondition_2 Kv s argumentInProof_520 φ) {σ : (J → Option (Fin b) → F) → J ≃ J}
     (h' : submoduleInProof_14 s' fun x : Bool × J × Option (Fin b) → F =>
       adjoinEqTop (∀ s t, x (true, s, t) = x (false, σ (fun a t => x (false, a, t)) s, t))) :
-    SubmoduleValuationConditionCondition Kv (card J * (b + 1) + (s' + s)) (fun c => ValuationCondition (fun s => c (σ c s)) c) fun c => φ (fun s => c (σ c s)) c := by
+    SubmoduleValuationConditionCondition Kv (card J * (b + 1) + (s' + s)) (fun c => argumentInProof_520 (fun s => c (σ c s)) c) fun c => φ (fun s => c (σ c s)) c := by
   classical
   unfold SubmoduleValuationConditionCondition_2 at h
   unfold SubmoduleValuationConditionCondition
@@ -101,4 +101,4 @@ lemma SubmoduleValuationConditionCondition_2.sorted (h : SubmoduleValuationCondi
     exact ⟨fun _ _ => rfl, H2⟩
 
 end
-end ArithmeticProofFramework.DyadicCycleBound.PlaceImpl
+end ArithmeticProofFramework.DyadicCycleBound.Routing

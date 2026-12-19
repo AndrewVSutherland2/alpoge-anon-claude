@@ -117,7 +117,7 @@ theorem mvPolynomialInProof_732 [Fintype γ] [Fintype Φ] [Fintype B] {g : ℕ} 
   mvPolynomialInProof_968 (hM.2.2.2.1 f)
 
 theorem boundedDegreeMvPolynomial_96 [Fintype γ] [Fintype Φ] [Fintype B] {g : ℕ} {𝓜 : ModelInProof γ s Φ B}
-    (hM : CardBoundedDegreeCondition g 𝓜) {κ : FrameTopSideSideData Φ B s} (hκ : NatAbsCondition g κ) (a b : ℕ) (i : TowerConstantsImpl Φ s) :
+    (hM : CardBoundedDegreeCondition g 𝓜) {κ : FrameTopSideSideData Φ B s} (hκ : NatAbsCondition g κ) (a b : ℕ) (i : FrameCoordIndex Φ s) :
     NatDegreeBoundedDegreeCondition (a * g + (b + 1) + (b + 2 + 2 * g) + 3 * g) (towerConstantsPolynomial 𝓜 a b κ i) := by
   rcases i with (_ | f) | (_ | i) | i
   · exact boundedDegreeToNat hM.2.1 _ (boundedDegree_7 (by omega) (mvPolynomialInProof_732 hM _)) (by omega)
@@ -162,7 +162,7 @@ theorem valuationIdentity_114 [Fintype γ] [Fintype Φ] [Fintype B] {g : ℕ} {�
     fun f i => boundedDegree_7 (by nlinarith) (boundedDegreeMvPolynomial_96 hM (hκ f) _ _ i),
     fun f => boundedDegree_7 (by nlinarith) (mvPolynomialFrame_3 hM (κ f) hl hD _ _)⟩
 
-theorem powLePowRightMulLeMulRightLe {G : ℕ → ℕ} (hG : ValuationCondition G) {g a b : ℕ} (ha : a ≤ g + 2) (hb : b ≤ g * (g * g + g)) :
+theorem powLePowRightMulLeMulRightLe {G : ℕ → ℕ} (hG : IsGrowthFunction G) {g a b : ℕ} (ha : a ≤ g + 2) (hb : b ≤ g * (g * g + g)) :
     isUnitPowIff g a b ≤ G (G g) := by
   have h1 : (g + 2) ^ 2 ≤ G g := (Nat.pow_le_pow_right (by omega) (by omega)).trans (hG.2 g)
   have h2 := hG.2 (G g)
@@ -213,7 +213,7 @@ theorem valuationIdentity_33 : LiftPrimeCondition_3 := by
     have hvImpl : ∀ f, derivationInProof_2 c' (x ∘ Sum.inl) 𝓜.dl * v f = evalDerivation c' (x ∘ Sum.inl) Θ (𝓜.el f) := fun f => by
       rw [← hU]; exact U.mul_inv_cancel_left _
     have hW' : evalDerivation c' (x ∘ Sum.inl) Θ 𝓜.W = 0 := by rw [← mvPolynomialEqInl]; exact hW
-    have hZ' : Z = (κ f).towerImpl 𝓜 v u := funext fun i => hValuationEqOne.mul_left_cancel ((hZImpl i).trans
+    have hZ' : Z = (κ f).evalPoint 𝓜 v u := funext fun i => hValuationEqOne.mul_left_cancel ((hZImpl i).trans
       (derivationIdentity_17 𝓜 hvImpl u hx (κ f) (by omega) (natAbsBound_6 κ f) i))
     have hβ' : β = (κ f).mvPolynomialInProof_4 𝓜 l D v u := hValuationEqOne.mul_left_cancel (hβ.trans
       (derivationIdentity_15 𝓜 hvImpl u hx (κ f) (by omega) (leAddLeftSingleLeSumLe κ f)))

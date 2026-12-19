@@ -13,11 +13,11 @@ def H (n m : ℕ) : Prop := CharZeroCondition_5 fun k K _ _ _ => ∀ [Algebra Al
 theorem step2Impl (sub : GeneralTypeIsAlgebraicCondition) (elimEqMonomial : IntermediateFieldInrInlCondition) (tow : BoxConditionLamCondition) [CharZero k] [IsScalarTower k F K] [Algebra AlgebraicClosureCarrier k] (q : IntermediateFieldCharZeroCondition AlgebraicClosureCarrier k) {z : σ → K} (f : subringInProof_4 z D)
     (matrixValuationSubring : NumberFieldHeightOneSpectrum k K) (gt : GeneralType k K) (g : NumberFieldHeightOneSpectrum F K) {d μ m : ℕ} (m0 : 0 < m) (h : H d m) (e : Algebra.trdeg F K = d) (B : submoduleInProof_39 F D μ) :
     subringInProof k K (2 * μ + 2) ∨ submoduleInProof_19 F D d ((2 * μ + 2) * m * d + 1) := by
-  obtain ⟨w, finsuppStrictBound, N, inlInr_2, hNMembership_2, B⟩ := B
+  obtain ⟨w, argumentInProof_399, N, inlInr_2, hNMembership_2, B⟩ := B
   letI : Algebra AlgebraicClosureCarrier F := ((algebraMap k F).comp (algebraMap AlgebraicClosureCarrier k)).toAlgebra
   haveI : IsScalarTower AlgebraicClosureCarrier k F := .of_algebraMap_eq fun _ => rfl
   have := zeroLocusGt k F
-  have T := tow k F K q f.fg matrixValuationSubring σ z D (2 * μ + 1) w f finsuppStrictBound (boxInclusion (((elimEqMonomial k F K _ N).2 B).1 (2 * μ + 1) _ (by nlinarith)) (powLeMul_14 _ _))
+  have T := tow k F K q f.fg matrixValuationSubring σ z D (2 * μ + 1) w f argumentInProof_399 (boxInclusion (((elimEqMonomial k F K _ N).2 B).1 (2 * μ + 1) _ (by nlinarith)) (powLeMul_14 _ _))
   rcases d.eq_zero_or_pos with rfl | d0
   · refine .inl (T.1 fun x => ?_)
     have : Algebra.IsAlgebraic F K := trdeg_eq_zero_iff.1 (by simpa using e)
@@ -43,8 +43,8 @@ theorem lLeSubring (sub : GeneralTypeIsAlgebraicCondition) (box : TrdegSubmodule
   | succ s ih =>
     obtain ⟨C, hC⟩ := ih
     obtain ⟨a, ha⟩ : ∃ a, a = 1 + 2 * c := ⟨_, rfl⟩
-    refine ⟨2 * a + 2 + C * ((2 * a + 2) * m * n + 1 + a), fun k F K σ _ _ _ _ _ _ _ _ _ _ _ z D q f matrixValuationSubring gt g d morSubalgebraEndGt totalDegreeIffEval e μ valueNeZero_2 B L => ?_⟩
-    obtain ⟨E, AevalCondition_6, ⟨d', ddImpl, e'⟩, B'⟩ := hc k F K σ z D f gt g d μ totalDegreeIffEval e B L
+    refine ⟨2 * a + 2 + C * ((2 * a + 2) * m * n + 1 + a), fun k F K σ _ _ _ _ _ _ _ _ _ _ _ z D q f matrixValuationSubring gt g d morSubalgebraEndGt argumentInProof_518 e μ argumentInProof_443 B L => ?_⟩
+    obtain ⟨E, AevalCondition_6, ⟨d', ddImpl, e'⟩, B'⟩ := hc k F K σ z D f gt g d μ argumentInProof_518 e B L
     haveI : IsScalarTower k E K := .of_algebraMap_eq fun _ => rfl
     replace B' : submoduleInProof_39 E D (a * μ) := B'.mono (by subst ha; nlinarith)
     have p : 2 * (a * μ) + 2 ≤ (2 * a + 2) * μ := by nlinarith
@@ -53,7 +53,7 @@ theorem lLeSubring (sub : GeneralTypeIsAlgebraicCondition) (box : TrdegSubmodule
     · obtain ⟨l, analyticAtInProof, t, r⟩ := hC k E K σ z D q f matrixValuationSubring gt AevalCondition_6 d' (by omega) (by omega) e' (((2 * a + 2) * m * n + 1 + a) * μ) (by positivity)
         (B'.mono (Nat.mul_le_mul_right _ (Nat.le_add_left _ _))) (r.mono (by
           have : d' ≤ n := by omega
-          have y : 1 ≤ μ + a * μ := lt_of_lt_of_le valueNeZero_2 (Nat.le_add_right _ _)
+          have y : 1 ≤ μ + a * μ := lt_of_lt_of_le argumentInProof_443 (Nat.le_add_right _ _)
           exact (Nat.add_le_add (Nat.mul_le_mul (Nat.mul_le_mul_right m p) this) y).trans_eq (by ring)))
       exact ⟨l, analyticAtInProof, t.trans (by rw [← mul_assoc]; exact Nat.mul_le_mul_right _ (Nat.le_add_left _ _)), r⟩
 theorem uniformBounds_97 : UniformBounds.GeneralPositionBoundedDegree_4 := fun vEqZero sub box elimEqMonomial uniformBounds_3 tow aevalDistinct_2 maxIdentity n => by
@@ -73,7 +73,7 @@ theorem uniformBounds_97 : UniformBounds.GeneralPositionBoundedDegree_4 := fun v
     obtain ⟨D, f, -⟩ := (vEqZero k K fg _ z tb).1
     obtain ⟨i, i0, ne, ge⟩ := (uniformBounds_3 k K fg _ z D f 0).2.2.2.2.2 gt
     exact ⟨i, i0, (uniformBounds_3 k K fg _ z D f i).2.2.2.1.2 ⟨ne, ⟨fun x => isAlgebraic_algebraMap (⟨x, Eq.ge ge IntermediateField.mem_top⟩ : adjoin k _)⟩⟩⟩
-  obtain ⟨l, ⟨analyticAtInProof, lv⟩, aevalEqZero⟩ : ∃ l, (0 < l ∧ subringInProof k K l) ∧ ∀ l', 0 < l' ∧ subringInProof k K l' → l ≤ l' := by
+  obtain ⟨l, ⟨analyticAtInProof, lv⟩, argumentInProof_447⟩ : ∃ l, (0 < l ∧ subringInProof k K l) ∧ ∀ l', 0 < l' ∧ subringInProof k K l' → l ≤ l' := by
     classical exact ⟨_, Nat.find_spec ex, fun _ => Nat.find_min' ex⟩
   obtain ⟨σ, _, _, z, D, f, u, u0, hu⟩ := id lv
   have hc : card σ = n := by
@@ -104,7 +104,7 @@ theorem uniformBounds_97 : UniformBounds.GeneralPositionBoundedDegree_4 := fun v
           _ = _ := by rw [← ht', ← _root_.pow_succ], by
         rw [finrankLeMinpoly, span_eq, ← pow_mul, mul_comm (n + 1) n, pow_mul]
         exact (Nat.pow_lt_pow_left (Nat.lt_succ_self _) n.succ_ne_zero).trans_le p⟩
-    have := (aevalEqZero l' ⟨p0, p2⟩).trans p1
+    have := (argumentInProof_447 l' ⟨p0, p2⟩).trans p1
     exact subringInProof_158 uniformBounds_3 lv ((Nat.dvd_factorial analyticAtInProof (by nlinarith)).mul_left _) pos
   · refine subringInProof_158 uniformBounds_3 (h₁ k K _ ?_ e g p gt) (dvd_mul_right _ _) pos
     rw [Fin.range_cons, ε.surjective.range_comp, ← union_singleton, ← adjoin_adjoin_left, top]

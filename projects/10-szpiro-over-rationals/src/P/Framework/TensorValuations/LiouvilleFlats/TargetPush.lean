@@ -11,7 +11,7 @@ namespace ArithmeticProofFramework
 
 open GridTensorNetworks
 
-noncomputable def euclideanSpaceSingle_2 (l : weierstrassCurveSubmodule) : EuclideanPlane := EuclideanSpace.single l.1 (if l.2 then 1 else -1)
+noncomputable def euclideanSpaceSingle_2 (l : CellLeg) : EuclideanPlane := EuclideanSpace.single l.1 (if l.2 then 1 else -1)
 
 namespace IntegralPushTheory
 
@@ -21,7 +21,7 @@ def distBound_126 (m : ℕ) (e b : Bool) : TendstoFinsetSumCondition m := distBo
 
 def wittVector_3 (m : ℕ) (A : Type) [DecidableEq A] : (TendstoFinsetSumCondition m → Bool → A) → ℚ := logIdentity (distBound_126 m) fun _ => A
 
-def srcStrictBound (m : ℕ) (A B : Type) [DecidableEq A] [DecidableEq B] : (TendstoFinsetSumCondition m → (mvPolynomialMatrix (2 * m) → A) × (Bool → B)) → ℚ :=
+def srcStrictBound (m : ℕ) (A B : Type) [DecidableEq A] [DecidableEq B] : (TendstoFinsetSumCondition m → (BoundaryEdge (2 * m) → A) × (Bool → B)) → ℚ :=
   tensorKroneckerProduct (push elimCenterInvariant (evalIdentity_9 (2 * m) A)) (wittVector_3 m B)
 
 section
@@ -34,10 +34,10 @@ theorem polynomialEqLog_2 [Nonempty A] (F : TensorValuation (TendstoFinsetSumCon
   simp only [Bool.not_false, Bool.not_true, Bool.bne_false, bne_self_eq_false, Bool.bne_true]
   ring
 
-theorem logLePolynomial [Nonempty A] {g : ℕ} (F : TensorValuation P) (y : mvPolynomialMatrix g → P) :
+theorem logLePolynomial [Nonempty A] {g : ℕ} (F : TensorValuation P) (y : BoundaryEdge g → P) :
     ∑ e : Fin 2 × Fin g, F.d (y (e.1, false, e.2)) (y (e.1, true, e.2)) * Real.log (Fintype.card A) ≤
       F.val (labelledTensor (evalIdentity_9 g A) y) := by
-  rw [← F.logIdentity (fun (e : Fin 2 × Fin g) b => ((e.1, b, e.2) : mvPolynomialMatrix g)) (fun _ => A) y]
+  rw [← F.logIdentity (fun (e : Fin 2 × Fin g) b => ((e.1, b, e.2) : BoundaryEdge g)) (fun _ => A) y]
   refine F.finrankBound (IsRationalTensorRestriction.sub' (fun e z => z (e.1, e.2.2)) fun z => ?_) y
   simp only [logIdentity, evalIdentity_9, Prod.forall]
   exact if_congr (forall₂_congr fun _ _ => eq_comm) rfl rfl
@@ -57,22 +57,22 @@ theorem distEqMul_9 (hm : 0 < m) (a b : Bool) :
   rw [this]
   cases a <;> cases b <;> simp [withLpToLp, distBound_6, Real.dist_eq, mul_div_assoc, div_self hm'] <;> norm_num
 
-theorem logLeComapSubmodule [Nonempty A] [Nonempty B] (hm : 0 < m) (F : Flat) :
+theorem logLeComap [Nonempty A] [Nonempty B] (hm : 0 < m) (F : Flat) :
     8 * m * Real.log (Fintype.card A) + 8 * √2 * Real.log (Fintype.card B) ≤
-      (F.comapSubmodule withLpToLp).val (labelledTensor (srcStrictBound m A B) id) := by
+      (F.comap withLpToLp).val (labelledTensor (srcStrictBound m A B) id) := by
   have h1 : evalIdentity_9 (2 * m) A ≠ 0 := fun h => by
     simpa [evalIdentity_9] using congrFun h fun _ => Classical.arbitrary A
   have h2 : wittVector_3 m B ≠ 0 := fun h => by
     simpa [wittVector_3, logIdentity] using congrFun h fun _ _ => Classical.arbitrary B
   rw [srcStrictBound, TensorValuation.mul _ _ _ _ (pushNeZero h1 _) h2, polynomialEqLog_2, TensorValuation.push']
   refine add_le_add (le_trans (le_of_eq ?_) (logLePolynomial _ _)) (le_of_eq ?_)
-  · simp only [TensorValuation.comapSubmoduleIdentity_4, F.d_eq_dist, Function.comp, id, distIdentity_106 hm]
+  · simp only [TensorValuation.comapIdentity_4, F.d_eq_dist, Function.comp, id, distIdentity_106 hm]
     simp
     ring
   · have h3 := distEqMul_9 hm true true
     have h4 := distEqMul_9 hm true false
     simp only [Bool.not_true, Bool.not_false] at h3 h4
-    simp only [distBound_61, TensorValuation.comapSubmoduleIdentity_4, F.d_eq_dist, h3, h4]
+    simp only [distBound_61, TensorValuation.comapIdentity_4, F.d_eq_dist, h3, h4]
     ring
 
 end
@@ -80,36 +80,36 @@ end
 section
 variable {Q : Type} [Fintype Q]
 
-theorem coeffEqMvPolynomial [Nonempty Q] (D : (weierstrassCurveSubmodule → Q) → ℚ) : ∃ D' : (weierstrassCurveSubmodule → Q) → ℚ, Integral D' ∧ D' ≠ 0 ∧
-    ∀ (P : Type) (F : TensorValuation P) (y : weierstrassCurveSubmodule → P), F.val (labelledTensor D' y) = F.val (labelledTensor D y) := by
+theorem coeffEqMvPolynomial [Nonempty Q] (D : (CellLeg → Q) → ℚ) : ∃ D' : (CellLeg → Q) → ℚ, Integral D' ∧ D' ≠ 0 ∧
+    ∀ (P : Type) (F : TensorValuation P) (y : CellLeg → P), F.val (labelledTensor D' y) = F.val (labelledTensor D y) := by
   by_cases hD : D = 0
   · refine ⟨fun _ => 1, fun _ => ⟨1, by simp⟩, fun h => by simpa using congrFun h fun _ => Classical.arbitrary Q,
       fun P F y => ?_⟩
     rw [hD, F.zero]
     refine le_antisymm ?_ (F.valueNonneg_3 _)
-    have h := F.finrankBound (S := fun _ : weierstrassCurveSubmodule → Q => 1) (T := equalityTensor (A := Unit) univ)
+    have h := F.finrankBound (S := fun _ : CellLeg → Q => 1) (T := equalityTensor (A := Unit) univ)
       (IsRationalTensorRestriction.sub' (fun _ _ => ()) fun _ => by simp [equalityTensor]) y
     simpa [F.mvPolynomialIdentity] using h
   · obtain ⟨q, hq, hint⟩ := cNeNatAbs D
     have hq' : (q : ℚ) ≠ 0 := by positivity
     exact ⟨_, hint, smul_ne_zero hq' hD, fun P F y => F.smul hq' D y⟩
 
-def framePre (m : ℕ) (D : (weierstrassCurveSubmodule → Q) → ℚ) : (TendstoFinsetSumCondition m → Σ _ : LamDenseIsDenseLamData (2 * m), weierstrassCurveSubmodule → Q) → ℚ :=
-  sumMemSubmodule (X := fun (_ : LamDenseIsDenseLamData (2 * m)) (_ : TendstoFinsetSumCondition m) => weierstrassCurveSubmodule → Q) fun α => push (target α) D
+def framePre (m : ℕ) (D : (CellLeg → Q) → ℚ) : (TendstoFinsetSumCondition m → Σ _ : GridCell (2 * m), CellLeg → Q) → ℚ :=
+  sumMemSubmodule (X := fun (_ : GridCell (2 * m)) (_ : TendstoFinsetSumCondition m) => CellLeg → Q) fun α => push (target α) D
 
-theorem integralFramePre {D : (weierstrassCurveSubmodule → Q) → ℚ} (h : Integral D) : Integral (framePre m D) :=
+theorem integralFramePre {D : (CellLeg → Q) → ℚ} (h : Integral D) : Integral (framePre m D) :=
   Integral.sumMemSubmodule fun _ => h.push _
 
-theorem framePreNeZero (hm : 0 < m) {D : (weierstrassCurveSubmodule → Q) → ℚ} (h : D ≠ 0) : framePre m D ≠ 0 :=
+theorem framePreNeZero (hm : 0 < m) {D : (CellLeg → Q) → ℚ} (h : D ≠ 0) : framePre m D ≠ 0 :=
   (MaxCondition.subInProof_44 _ fun _ => ⟨0, by omega⟩).finrankBound.lamNeZero (pushNeZero h _)
 
-theorem polynomialBound_13 (F : TensorValuation (TendstoFinsetSumCondition m)) (D : (weierstrassCurveSubmodule → Q) → ℚ) (α : LamDenseIsDenseLamData (2 * m)) :
+theorem polynomialBound_13 (F : TensorValuation (TendstoFinsetSumCondition m)) (D : (CellLeg → Q) → ℚ) (α : GridCell (2 * m)) :
     F.val (labelledTensor D (target α)) ≤ F.val (labelledTensor (framePre m D) id) := by
   refine le_trans (le_of_eq ?_) (F.isEmptyOrNonemptyFinrankBoundLe _ id α)
   rw [F.push']
   rfl
 
-theorem targetEqWithLp (hm : 0 < m) (α : LamDenseIsDenseLamData (2 * m)) (l : weierstrassCurveSubmodule) :
+theorem targetEqWithLp (hm : 0 < m) (α : GridCell (2 * m)) (l : CellLeg) :
     withLpToLp (target α l) = euclideanSpaceSingle_2 l + WithLp.toLp 2 fun i => (α i : ℝ) / m - 1 := by
   have hm' : (m : ℝ) ≠ 0 := by positivity
   ext i
@@ -151,30 +151,30 @@ theorem evalIffInvNonneg (F : TensorValuation (TendstoFinsetSumCondition m)) {s 
   · exact h (p, q) (mem_filter.2 ⟨mem_univ _, hp, hpq⟩)
 
 theorem valuationIdentity_23 (hm : 0 < m) : ∃ c : ℝ, ∀ F : Flat,
-    (∀ (Q : Type) [Fintype Q] (D : (weierstrassCurveSubmodule → Q) → ℚ),
-      (F.comapSubmodule withLpToLp).val (labelledTensor (framePre m D) id) ≤ F.val (labelledTensor D euclideanSpaceSingle_2) + c) ∧
-    ∀ u : ℝ, 0 ≤ u → (F.comapSubmodule withLpToLp).val (labelledTensor (expLen (liouvilleInProof_71 m) distInProof_3 u) id) ≤ u + c := by
+    (∀ (Q : Type) [Fintype Q] (D : (CellLeg → Q) → ℚ),
+      (F.comap withLpToLp).val (labelledTensor (framePre m D) id) ≤ F.val (labelledTensor D euclideanSpaceSingle_2) + c) ∧
+    ∀ u : ℝ, 0 ≤ u → (F.comap withLpToLp).val (labelledTensor (expLen (liouvilleInProof_71 m) distInProof_3 u) id) ≤ u + c := by
   set G : ℝ := ∑ v : TendstoFinsetSumCondition m, dist (withLpToLp (0 : TendstoFinsetSumCondition m)) (withLpToLp v)
   set L : ℝ := ∑ e : TendstoFinsetSumCondition m × TendstoFinsetSumCondition m, distInProof_3 e
   have hG : 0 ≤ G := sum_nonneg fun _ _ => dist_nonneg
   have hL : 0 ≤ L := sum_nonneg fun _ _ => dist_nonneg
-  have h1 : 0 ≤ Real.log (Fintype.card (LamDenseIsDenseLamData (2 * m))) := Real.log_natCast_nonneg _
+  have h1 : 0 ≤ Real.log (Fintype.card (GridCell (2 * m))) := Real.log_natCast_nonneg _
   have h2 : 0 ≤ Real.log #(liouvilleInProof_71 m) := Real.log_natCast_nonneg _
-  refine ⟨G * Real.log (Fintype.card (LamDenseIsDenseLamData (2 * m))) + (L + G * Real.log #(liouvilleInProof_71 m)), fun F => ?_⟩
-  have hg : (F.comapSubmodule withLpToLp).g (id : TendstoFinsetSumCondition m → TendstoFinsetSumCondition m) ≤ G := by
-    simpa [F.d_eq_dist] using (F.comapSubmodule withLpToLp).sumBound_31 (id : TendstoFinsetSumCondition m → TendstoFinsetSumCondition m) 0
+  refine ⟨G * Real.log (Fintype.card (GridCell (2 * m))) + (L + G * Real.log #(liouvilleInProof_71 m)), fun F => ?_⟩
+  have hg : (F.comap withLpToLp).g (id : TendstoFinsetSumCondition m → TendstoFinsetSumCondition m) ≤ G := by
+    simpa [F.d_eq_dist] using (F.comap withLpToLp).sumBound_31 (id : TendstoFinsetSumCondition m → TendstoFinsetSumCondition m) 0
   refine ⟨fun Q _ D => ?_, fun u hu => ?_⟩
-  · refine ((F.comapSubmodule withLpToLp).logBound_24 _ id (F.valueNonneg_3 (labelledTensor D euclideanSpaceSingle_2)) fun α => le_of_eq ?_).trans ?_
-    · rw [TensorValuation.push', TensorValuation.comapSubmoduleIdentity_14,
+  · refine ((F.comap withLpToLp).logBound_24 _ id (F.valueNonneg_3 (labelledTensor D euclideanSpaceSingle_2)) fun α => le_of_eq ?_).trans ?_
+    · rw [TensorValuation.push', TensorValuation.comapIdentity_14,
         ← F.evalIdentity_10 (labelledTensor D euclideanSpaceSingle_2) (WithLp.toLp 2 fun i => (α i : ℝ) / m - 1)]
       congr 2
       exact funext fun l => targetEqWithLp hm α l
     · have := mul_le_mul_of_nonneg_right hg h1
       have := mul_nonneg hG h2
       linarith
-  · refine ((F.comapSubmodule withLpToLp).polynomialExpLen hu hL fun e he => ⟨distPos hm e he, ?_, ?_⟩).trans ?_
+  · refine ((F.comap withLpToLp).polynomialExpLen hu hL fun e he => ⟨distPos hm e he, ?_, ?_⟩).trans ?_
     · exact single_le_sum (f := distInProof_3) (fun _ _ => dist_nonneg) (mem_univ e)
-    · rw [TensorValuation.comapSubmoduleIdentity_4, F.d_eq_dist]
+    · rw [TensorValuation.comapIdentity_4, F.d_eq_dist]
       rfl
     · have := mul_le_mul_of_nonneg_right hg h2
       have := mul_nonneg hG h1

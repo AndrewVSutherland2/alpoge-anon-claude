@@ -93,7 +93,7 @@ theorem mem_intersectionComponents_pullbackOverField_iff (T : MarkedIdealWithBou
   rw [support_intersectionIdeal_pullbackOverField T Y k' q g J] at h1
   exact h1
 
-theorem IsIrreducibleComponentOf.isClosedImpl {Y : Scheme.{u}} {C S : Set ↥Y} (h : IsIrreducibleComponentOf C S)
+theorem IsIrreducibleComponentOf.isClosed {Y : Scheme.{u}} {C S : Set ↥Y} (h : IsIrreducibleComponentOf C S)
     (hS : IsClosed S) : IsClosed C := by
   have h' : IsIrreducible C ∧ C ⊆ S ∧
       ∀ C' : Set ↥Y, IsIrreducible C' → C ⊆ C' → C' ⊆ S → C' = C := h

@@ -30,7 +30,7 @@ def MvPolynomialSubtypeCondition (f : F[X]) (w : FinitePlace F) : Prop := ∃ (a
 
 end
 
-def PointsImpl : Prop := ∀ (d r : ℕ), ∀ ε > (0 : ℝ), ∃ B : ℝ, ∀ (F : Type) [Field F] [NumberField F], finrank ℚ F ≤ r →
+def DiffHeightBound : Prop := ∀ (d r : ℕ), ∀ ε > (0 : ℝ), ∃ B : ℝ, ∀ (F : Type) [Field F] [NumberField F], finrank ℚ F ≤ r →
   ∀ y : Fin d → F, Function.Injective y →
     diffHeight y ≤ (1 + ε) * (primeSum (finitePlace y) + Real.log |(NumberField.discr F : ℝ)|) + B
 

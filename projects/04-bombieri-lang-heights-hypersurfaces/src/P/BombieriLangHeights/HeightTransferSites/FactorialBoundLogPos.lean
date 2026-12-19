@@ -18,20 +18,20 @@ theorem Site.ComputableNumberFieldCondition.powNeZero_10 {X : Site M} {a b : ℕ
   refine fun t => ⟨s, q ^ t, hs, pow_ne_zero t hq, fun i => ?_⟩
   convert ((h i).pow t).elimSumSumType s using 1 <;> ring
 
-theorem logPos_6 {G : ℕ → ℕ} (hG : ValuationCondition G) (g : ℕ) : ∃ t, 0 < t ∧ t * g + t + g + 4 ≤ G^[6] g ∧
+theorem logPos_6 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (g : ℕ) : ∃ t, 0 < t ∧ t * g + t + g + 4 ≤ G^[6] g ∧
     2 * g + 1 ≤ G^[6] g ∧ (t : ℝ) * (1 / (g + 1)) = 2 * (g + 3) := by
   have two : g + 2 ≤ G^[1] g := hG.addBound_4 g
-  have four : g + 4 ≤ G^[2] g := le_trans (by omega) (hG.add_memInProof two two)
-  have h : 2 * (g + 1) * (g + 3) ≤ G^[3] g := hG.mulLeMax (le_trans (by omega) (hG.add_memInProof two two)) (by omega)
-  have h' := hG.add_memInProof (hG.add_memInProof (hG.mulLeMax h (hG.bLePow 3 g)) (hG.up h (by norm_num))) (hG.up four (by norm_num))
-  refine ⟨2 * (g + 1) * (g + 3), by positivity, h', hG.up (le_trans (by omega) (hG.add_memInProof two two)) (by norm_num), ?_⟩
+  have four : g + 4 ≤ G^[2] g := le_trans (by omega) (hG.add_le_iterate_succ two two)
+  have h : 2 * (g + 1) * (g + 3) ≤ G^[3] g := hG.mul_le_iterate_succ (le_trans (by omega) (hG.add_le_iterate_succ two two)) (by omega)
+  have h' := hG.add_le_iterate_succ (hG.add_le_iterate_succ (hG.mul_le_iterate_succ h (hG.le_iterate 3 g)) (hG.up h (by norm_num))) (hG.up four (by norm_num))
+  refine ⟨2 * (g + 1) * (g + 3), by positivity, h', hG.up (le_trans (by omega) (hG.add_le_iterate_succ two two)) (by norm_num), ?_⟩
   push_cast
   field_simp
 
 variable {G G' : ℕ → ℕ}
 
-theorem liftIff (hL : Lift G G') (g d : ℕ) : G (G^[6] g + d) ≤ G' (g + d) := hL.le (hL.1.powBoundInProof_4 (hL.1.add_memInProof
-  (hL.1.powLeSize le_rfl (Nat.le_add_right _ _)) ((Nat.le_add_left _ _).trans (hL.1.bLePow 6 _)))) (by norm_num)
+theorem liftIff (hL : Lift G G') (g d : ℕ) : G (G^[6] g + d) ≤ G' (g + d) := hL.le (hL.1.powBoundInProof_4 (hL.1.add_le_iterate_succ
+  (hL.1.iterate_mono le_rfl (Nat.le_add_right _ _)) ((Nat.le_add_left _ _).trans (hL.1.le_iterate 6 _)))) (by norm_num)
 
 theorem logPosSec (adj : TopologicalSpaceSpaceCondition_2) (hL : Lift G G') (impArithmeticGt : MvPolynomialDataCondition_7 G) : MvPolynomialDataCondition_13 G' := by
   intro g M r N a b B e p X hd hX hab ne powNeZero_10 F _ _ y hy

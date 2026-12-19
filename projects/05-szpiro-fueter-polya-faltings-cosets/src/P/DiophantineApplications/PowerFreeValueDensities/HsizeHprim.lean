@@ -304,7 +304,7 @@ theorem hsizeHprim : CorollariesUpdateConditionCondition_7 := by
     have hMvPolynomialIdentity_80 : ((MvPolynomial.finSuccEquiv ℤ n F₁).map (MvPolynomial.eval y)).leadingCoeff =
         MvPolynomial.eval y (MvPolynomial.finSuccEquiv ℤ n F₁).leadingCoeff :=
       leadingCoeff_map_of_leadingCoeff_ne_zero _ hlc
-    have rEqZero : (MvPolynomial.finSuccEquiv ℤ n F₁).map (MvPolynomial.eval y) ≠ 0 := by
+    have argumentInProof_438 : (MvPolynomial.finSuccEquiv ℤ n F₁).map (MvPolynomial.eval y) ≠ 0 := by
       intro h
       rw [h, leadingCoeff_zero] at hMvPolynomialIdentity_80
       exact hlc hMvPolynomialIdentity_80.symm
@@ -362,7 +362,7 @@ theorem hsizeHprim : CorollariesUpdateConditionCondition_7 := by
       (by have := hNormLeT _ hSubZsmulIdentity; linarith)
       ((MvPolynomial.finSuccEquiv ℤ n F₁).map (MvPolynomial.eval y))
       (U.map (MvPolynomial.eval y)) (V.map (MvPolynomial.eval y)) (MvPolynomial.eval y D)
-      (lo 0 - 1) DifferentiableAtInlIdentityCondition rEqZero hdegImpl hcoeff hidImpl (by push_cast; linarith)
+      (lo 0 - 1) DifferentiableAtInlIdentityCondition argumentInProof_438 hdegImpl hcoeff hidImpl (by push_cast; linarith)
       (by rw [coeffCondition_100]; push_cast; linarith) hpowImpl
     rw [realInProof_35] at key
     rw [hPInProof_3]

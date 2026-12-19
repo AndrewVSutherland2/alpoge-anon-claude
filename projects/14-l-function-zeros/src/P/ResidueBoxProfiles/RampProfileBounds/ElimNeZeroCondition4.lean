@@ -8,7 +8,7 @@ public import P.ResidueBoxProfiles.RampProfileBounds.HrUnfold
 public import P.ResidueBoxProfiles.RampProfileBounds.SumEqCard
 public import P.ResidueBoxProfiles.SqrtDistanceBounds.SqrtBound
 public import P.RationalPointApproximation.FamilyOperations.DistLeAdd3
-public import P.BoxTileEstimates.TiledBoxFamilies.SubmoduleZMod2
+public import P.BoxTileEstimates.TiledBoxFamilies.ProfilesInterlace
 import P.Framework.PointHyperplaneModels.EmbeddingsAndLimits.Setoid
 import P.Framework.GaussianModelRealization.PartitionPaths.IsUniformLocalComp
 import P.GaloisPrimeEstimates.ResidueVariableSplitting.SubmoduleElimZMod
@@ -20,7 +20,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.EnvToNNRealPosTheory
+namespace ArtinLSeries.ProductFamilyEstimates.EnvToNNRealPosTheory
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones
 
@@ -28,18 +28,18 @@ def ElimNeZeroCondition_12 : Prop :=
   ∃ c : ℕ, ∃ C : ℝ, 0 ≤ C ∧ ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {h η β : ℝ} {r : ℕ} {Φ : Type} [Fintype Φ] [DecidableEq Φ] {k₀ : ℤ}
     {Θ z lo U envInProof US zc : ℝ} {FixMemMvPolynomialSymplecticGroup Q q₁ elimInProof_9 : ℕ} [NeZero FixMemMvPolynomialSymplecticGroup] [NeZero Q] [NeZero q₁] [NeZero elimInProof_9] {R₀ : ℕ},
     PowBoundAddBoundLamSqLeData h η β r k₀ → ParWidthFactorialBoundTestData c Θ w sc h η β r Φ k₀ z lo U envInProof US zc 0 0 0 0 0 → 1 ≤ (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) →
-    4 ^ artinLSeriesCutOutInWeight β r * (artinLSeriesCutOutInWeight β r + 1) * sc.T ^ 10 * Q ≤ FixMemMvPolynomialSymplecticGroup → 4 ^ artinLSeriesCutOutInWeight β r * (artinLSeriesCutOutInWeight β r + 1) * sc.T ^ 10 * elimInProof_9 ≤ q₁ →
+    4 ^ stepCount β r * (stepCount β r + 1) * sc.T ^ 10 * Q ≤ FixMemMvPolynomialSymplecticGroup → 4 ^ stepCount β r * (stepCount β r + 1) * sc.T ^ 10 * elimInProof_9 ≤ q₁ →
     sc.T ^ C * elimInProof_9 ≤ Q → 10 * sc.Y ^ sc.n * sc.T ^ 2 ≤ sc.τ * Q → envInProof ≤ Real.log FixMemMvPolynomialSymplecticGroup →
     Real.log FixMemMvPolynomialSymplecticGroup + Real.log h + 40 * Real.log sc.T ≤ US → Real.log FixMemMvPolynomialSymplecticGroup ≤ US → 2 * Real.log FixMemMvPolynomialSymplecticGroup ≤ sc.T ^ (1 / 1000 : ℝ) →
     zc ≤ Real.log q₁ → zc ≤ Real.log elimInProof_9 → envInProof ≤ Real.log Q → Real.log q₁ ≤ z →
-    artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r * sc.G ^ 2 + 2 ≤ R₀ → (R₀ : ℝ) ≤ sc.G ^ 4 →
+    centerScale h * interpDenominator β r * sc.G ^ 2 + 2 ≤ R₀ → (R₀ : ℝ) ≤ sc.G ^ 4 →
     ∀ J : ∀ x : SubringOrderExponentTestData Φ β r, w.AtTopMeasureCondition sc FixMemMvPolynomialSymplecticGroup ((matrixInProof_93 (β := β) h η k₀ x).of_applyInProof h η),
       ∀ ζ : ∀ x : SubringOrderExponentTestData Φ β r, NeZeroFamZModCellData w sc q₁ ((matrixInProof_93 (β := β) h η k₀ x).of_applyInProof h η), (∀ x, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ x)) →
         ∀ (B' : MixedSampleSpace → BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => Q) (Z : MixedSampleSpace → BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => elimInProof_9),
           IsUniformLocal (fun o => (B' o, Z o)) →
-            dist ((famBox_3 h Q R₀ (FamImpl.productSubmodules fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y (fun o => zMod_2 (B' o) (Z o)) ⊞₂
+            dist ((famBox_3 h Q R₀ (FamImpl.pi fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y (fun o => zMod_2 (B' o) (Z o)) ⊞₂
                 entropyFiltration w.A.toGaussianGeometry B')
-              ((famBox_3 h elimInProof_9 R₀ (FamImpl.productSubmodules fun x => (ζ x).toFamImpl)).Y Z ⊞₂ entropyFiltration w.A.toGaussianGeometry B') ≤
+              ((famBox_3 h elimInProof_9 R₀ (FamImpl.pi fun x => (ζ x).toFamImpl)).Y Z ⊞₂ entropyFiltration w.A.toGaussianGeometry B') ≤
               C * ResidueFamilyEstimates.oneInProof sc 8 * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r))
 
 theorem hCMaxMaxElim : ElimNeZeroCondition_12 := by
@@ -69,9 +69,9 @@ theorem hCMaxMaxElim : ElimNeZeroCondition_12 := by
     rw [show (1 : ℝ) = Real.sqrt 1 from Real.sqrt_one.symm]
     exact Real.sqrt_le_sqrt hM1
   have hErrBound : ∀ k, 0 ≤ ResidueFamilyEstimates.oneInProof sc k := fun k => EnvBoxTheory.EnvBoxTheory_2.valueNonneg_13 sc k
-  have h₀ : ∀ v : Fin 3, dist ((setoidInProof (some (onePointZMod_3 v)) Q (FamImpl.productSubmodules fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y
+  have h₀ : ∀ v : Fin 3, dist ((setoidInProof (some (onePointZMod_3 v)) Q (FamImpl.pi fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y
         (fun o => zMod_2 (B' o) (Z o)) ⊞₂ entropyFiltration w.A.toGaussianGeometry B')
-      ((setoidInProof (some (onePointZMod_3 v)) elimInProof_9 (FamImpl.productSubmodules fun x => (ζ x).toFamImpl)).Y Z ⊞₂ entropyFiltration w.A.toGaussianGeometry B') ≤
+      ((setoidInProof (some (onePointZMod_3 v)) elimInProof_9 (FamImpl.pi fun x => (ζ x).toFamImpl)).Y Z ⊞₂ entropyFiltration w.A.toGaussianGeometry B') ≤
       |C₁| * ResidueFamilyEstimates.oneInProof sc 6 * Real.sqrt M := fun v =>
     (hL hN hR1 hOneLeMul_3 hq₁ (hElimEqHC C₁ hLeMaxLeftIdentity_31) hτ hlAImpl elimInProof_187 hLogEqLogBound_3 hzco logInProof_156 hNormStrictBound J ζ hζ v B' Z hBZ).trans
       (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_abs_self _) (hErrBound 6)) (Real.sqrt_nonneg _))
@@ -88,23 +88,23 @@ theorem hCMaxMaxElim : ElimNeZeroCondition_12 := by
     have a1 := hE.maxBound
     exact le_trans (le_self_pow₀ coefficientNormInProof (by omega)) a1
   have listHeightLog : 0 < h := lt_of_lt_of_le hT0Impl intermediateFieldInProof_131
-  have algebraMapInProof_148 : (1 : ℝ) ≤ artinLSeriesCutOutInWeight_2 β r := by
+  have algebraMapInProof_148 : (1 : ℝ) ≤ interpDenominator β r := by
     have := hN.hOneLeR
-    have : 1 ≤ artinLSeriesCutOutInWeight_2 β r := by unfold artinLSeriesCutOutInWeight_2; omega
+    have : 1 ≤ interpDenominator β r := by unfold interpDenominator; omega
     exact_mod_cast this
-  have hMulEqMulNonneg_3 : 0 < artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r := by
-    unfold artinLSeriesCutOutInWeight_3
+  have hMulEqMulNonneg_3 : 0 < centerScale h * interpDenominator β r := by
+    unfold centerScale
     positivity
-  set t : ℝ≥0 := Real.toNNReal (artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r) with adicAbvAddLeMax_2
+  set t : ℝ≥0 := Real.toNNReal (centerScale h * interpDenominator β r) with adicAbvAddLeMax_2
   have ht : 0 < t := Real.toNNReal_pos.mpr hMulEqMulNonneg_3
-  have normAddLe : (t : ℝ) = artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r := Real.coe_toNNReal _ hMulEqMulNonneg_3.le
+  have normAddLe : (t : ℝ) = centerScale h * interpDenominator β r := Real.coe_toNNReal _ hMulEqMulNonneg_3.le
   have htT : sc.T ≤ (t : ℝ) := by
     rw [normAddLe]
-    unfold artinLSeriesCutOutInWeight_3
+    unfold centerScale
     nlinarith only [algebraMapInProof_148, listHeightLog, intermediateFieldInProof_131]
   have hc := ResidueFamilyEstimates.distLeAdd_23 (k := 3) (by norm_num) injectiveInProof_13 gcdCondition ht
-    (fun i => setoidInProof (some (onePointZMod_3 i)) Q (FamImpl.productSubmodules fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl))
-    (fun i => setoidInProof (some (onePointZMod_3 i)) elimInProof_9 (FamImpl.productSubmodules fun x => (ζ x).toFamImpl))
+    (fun i => setoidInProof (some (onePointZMod_3 i)) Q (FamImpl.pi fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl))
+    (fun i => setoidInProof (some (onePointZMod_3 i)) elimInProof_9 (FamImpl.pi fun x => (ζ x).toFamImpl))
     (fun p => zMod_2 p.1 p.2) BoxTileEstimates.boxGtZMod
     (mul_nonneg (mul_nonneg (abs_nonneg _) (hErrBound 6)) (Real.sqrt_nonneg _))
     (mul_nonneg (by norm_num : (0 : ℝ) ≤ 4) (hErrBound 5)) (fun i => (hIR i).1) (fun i => (hIR i).2) hBZ h₀ h₁
@@ -125,10 +125,10 @@ theorem hCMaxMaxElim : ElimNeZeroCondition_12 := by
     exact Real.rpow_le_rpow_of_exponent_le coefficientNormInProof (by norm_num)
   have ht1Impl : 1 / (t : ℝ) ≤ ResidueFamilyEstimates.oneInProof sc 6 := (one_div_le_one_div_of_le hT0Impl htT).trans subgroupInProof_18
   have hZModEqBy_2 : IsUniformLocal B' := (indepIff.1 hBZ).1
-  have hf : (1 : ℝ) ≤ 4 ^ artinLSeriesCutOutInWeight β r * (artinLSeriesCutOutInWeight β r + 1) * sc.T ^ 10 := by
-    have a := one_le_pow₀ (show (1 : ℝ) ≤ 4 by norm_num) (n := artinLSeriesCutOutInWeight β r)
-    have b : (1 : ℝ) ≤ artinLSeriesCutOutInWeight β r + 1 := by
-      have := (Nat.cast_nonneg (artinLSeriesCutOutInWeight β r) : (0 : ℝ) ≤ artinLSeriesCutOutInWeight β r)
+  have hf : (1 : ℝ) ≤ 4 ^ stepCount β r * (stepCount β r + 1) * sc.T ^ 10 := by
+    have a := one_le_pow₀ (show (1 : ℝ) ≤ 4 by norm_num) (n := stepCount β r)
+    have b : (1 : ℝ) ≤ stepCount β r + 1 := by
+      have := (Nat.cast_nonneg (stepCount β r) : (0 : ℝ) ≤ stepCount β r)
       linarith only [this]
     exact one_le_mul_of_one_le_of_one_le (one_le_mul_of_one_le_of_one_le a b) (one_le_pow₀ coefficientNormInProof)
   have hAevalGtElim : (0 : ℝ) < Q := Nat.cast_pos.mpr (NeZero.pos Q)
@@ -194,4 +194,4 @@ theorem hCMaxMaxElim : ElimNeZeroCondition_12 := by
   refine hc.trans ?_
   linarith only [i0, he1, hNNRealEqBy, hCoefficientNormIdentity_3, hCoefficientNormIdentity_12, ht1Impl, addBound_23, hzeroZMOD]
 
-end ArtinLSeries.CutOutInWeightImpl.EnvToNNRealPosTheory
+end ArtinLSeries.ProductFamilyEstimates.EnvToNNRealPosTheory

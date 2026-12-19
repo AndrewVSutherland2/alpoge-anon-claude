@@ -5,7 +5,7 @@ noncomputable section
 open MvPolynomial Arithmetic.V.EffectiveForm
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.PointedCurveCells.NthLtOfLtCountAndIffRightIffImpTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells.NthLtOfLtCountAndIffRightIffImpTheory
 open NormalForms
 open HahnSeries (single)
 
@@ -167,4 +167,4 @@ theorem matrixNthLePow (hbdImpl : SmoothHypersurfacesEffectiveForm) (oneLeExpExp
   rw [← e]
   exact hdetImpl
 
-end Arithmetic.MilnorWood.GenusImpl.PointedCurveCells.NthLtOfLtCountAndIffRightIffImpTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells.NthLtOfLtCountAndIffRightIffImpTheory

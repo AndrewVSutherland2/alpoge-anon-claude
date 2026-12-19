@@ -4,7 +4,7 @@ public import P.ResidueBoxFamilies.ProductApproximation.PowBound
 public import P.ResidueBoxFamilies.ProductApproximation.ULeLog
 public import P.ResidueBoxFamilies.ProductApproximation.ExistsMatrixNeZero
 public import P.ResidueBoxFamilies.ProductApproximation.LogLeM
-public import P.ResidueBoxFamilies.ProductApproximation.HUSqrtNonneg
+public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
 
 @[expose] public section
 
@@ -12,7 +12,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.SubringCondition_2
+namespace ArtinLSeries.ProductFamilyEstimates.SubringCondition_2
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates
 
@@ -30,8 +30,8 @@ theorem existsMatrixCard_4 (hH : NeZeroMeasurableConditionCondition) : ∃ natur
   obtain ⟨cm, MvPolynomialIsHomogeneousCondition⟩ := BoxShearEstimates.existsMatrixNeZero
   obtain ⟨hScIdentity_24, C₁, addSubgroupLam, -, Hn⟩ := mvPolynomialNonneg_2 hH
   obtain ⟨hPowBound_159, C₂, HsImpl⟩ := uLeLog hH
-  obtain ⟨hArtinLSeriesLog, rangeInProof_4⟩ := powBoundInProof_55 (cm + 200)
-  refine ⟨max hScIdentity_24 (max hPowBound_159 hArtinLSeriesLog), max C₁ (max C₂ (cm + 200)), 1, le_rfl, fun ce hce => ?_⟩
+  obtain ⟨argumentInProof_273, rangeInProof_4⟩ := powBoundInProof_55 (cm + 200)
+  refine ⟨max hScIdentity_24 (max hPowBound_159 argumentInProof_273), max C₁ (max C₂ (cm + 200)), 1, le_rfl, fun ce hce => ?_⟩
   obtain ⟨c₁, realInProof_146⟩ := Hn ce (le_trans (le_max_left _ _) hce)
   obtain ⟨c₂, hLeTransLeMaxLeft⟩ := HsImpl ce (le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) hce)
   obtain ⟨c₃, hRangeLeTrans⟩ := rangeInProof_4 ce (le_trans (le_trans (le_max_right _ _) (le_max_right _ _)) hce)
@@ -191,4 +191,4 @@ theorem existsMatrixCard_4 (hH : NeZeroMeasurableConditionCondition) : ∃ natur
   obtain ⟨s'', -⟩ := mvPolynomialInProof_2.mono hD' hR' ho' hε' s'
   exact ⟨s''⟩
 
-end ArtinLSeries.CutOutInWeightImpl.SubringCondition_2
+end ArtinLSeries.ProductFamilyEstimates.SubringCondition_2

@@ -48,7 +48,7 @@ theorem yIdentity_6 (lim : PrimeSubfieldCondition_2) {M : FiniteMassSubmoduleSys
     (h : AtTopCondition_2 p (fun _ => x) y) :
     x = y :=
   (lim p M fun _ => x).2.1 x y ⟨0, Eventually.of_forall
-      fun _ => by simpa using CondSuccCondition.reflImpl x le_rfl⟩ h
+      fun _ => by simpa using ShiftClose.reflImpl x le_rfl⟩ h
 
 end Arithmetic.AllDegreesForm.ModFibreTransportBotData.InnerProductAndFibreBounds.SubmoduleZModCondition_23
 
@@ -62,8 +62,8 @@ theorem limRule_4 : SubmoduleZModCondition_23 := by
       (submoduleZModGt_10 hZImpl hαγ)
   set X := b.X ()
   have hX : SubmoduleSubfieldSubfieldCondition_2 X := fixedFieldMemIcc p _ _ _ X hp
-  have cardLeMinpoly : ((X.finsuppEqAdd 0).map (b.logLeNatAbs ())).up = isHomogeneousInProof (b.logLeNatAbs ()) (X.ζ (aevalIdentity_2 (basisVec 0))) := by
-    simp [MatrixZModCondition.map, SubfieldActSubgroupZModModulesData.algebraMapEqFinrank, PrimePowerModules.isHomogeneousMemAlgebraMap]
+  have argumentInProof_453 : ((X.finsuppEqAdd 0).map (b.logLeNatAbs ())).up = isHomogeneousInProof (b.logLeNatAbs ()) (X.ζ (aevalIdentity_2 (basisVec 0))) := by
+    simp [OppositeFiltrationPair.map, SubfieldActSubgroupZModModulesData.algebraMapEqFinrank, PrimePowerModules.isHomogeneousMemAlgebraMap]
   have fibre : ∀ t : PrimeFieldClosure p, isHomogeneousInProof (b.logLeNatAbs ()) (ValNegFgSpanSingletonTheory.wfDvdMonoidComap X 0 1 (t : OnePoint (PrimeFieldClosure p))) =
       ξ Z (matrixInProof_163 α γ (WittVector.teichmuller p t) 1) (arithmeticAllDegreesForm_8 α γ j) := by
     intro t
@@ -76,14 +76,14 @@ theorem limRule_4 : SubmoduleZModCondition_23 := by
         refine yIdentity_6 lim ⟨c₂, hc₂.mono fun D hD => ?_⟩
         have := hD 0 (by rw [WittVector.teichmuller_zero]; exact Function.iterate_fixed
                            (map_zero _) _)
-        rwa [oneIdentity_35, map_one, one_smul, cardLeMinpoly] at this
+        rwa [oneIdentity_35, map_one, one_smul, argumentInProof_453] at this
       rw [subfieldEqAevalIdentity, isHomogeneousInProof, FiniteMassSubmoduleSystem.coneIdentity, ← isHomogeneousInProof, ← isHomogeneousInProof, h0]
     · obtain ⟨c₁, hc₁⟩ := wittVectorGt_4 X hp hX (Units.mk0 t ht)
       refine (yIdentity_6 lim ⟨c₂ + c₁, (hc₂.and hc₁).mono fun D ⟨h₂, h₁⟩ => ?_⟩).symm
-      have e₂ := (h₂ _ (wittVectorIdentity_92 (D + j) t)).symm.box (CondSuccCondition.reflImpl (isHomogeneousInProof (b.logLeNatAbs ())
+      have e₂ := (h₂ _ (wittVectorIdentity_92 (D + j) t)).symm.box (ShiftClose.reflImpl (isHomogeneousInProof (b.logLeNatAbs ())
         ((b.X ()).ζ (aevalIdentity_2 ((p : ZMod (p ^ ((j : ℕ) + 1))) • basisVec 1)))) le_rfl)
       have e₁ := (isHomogeneousIff (b.logLeNatAbs ())).2 h₁
-      rw [isHomogeneousInProof, FiniteMassSubmoduleSystem.coneIdentity, ← isHomogeneousInProof, ← isHomogeneousInProof, isHomogeneousIdentity_4, ← cardLeMinpoly] at e₁
+      rw [isHomogeneousInProof, FiniteMassSubmoduleSystem.coneIdentity, ← isHomogeneousInProof, ← isHomogeneousInProof, isHomogeneousIdentity_4, ← argumentInProof_453] at e₁
       refine (e₂.trans e₁).mono (le_of_eq ?_)
       ring
   have submoduleEqZero_3 : matrixInProof_163 α γ (WittVector.teichmuller p (0 : PrimeFieldClosure p)) (1 : Matrix A A (WittVectorSubfieldCarrier p)) = 1 := by
@@ -98,14 +98,14 @@ theorem limRule_4 : SubmoduleZModCondition_23 := by
     (FiniteMassSubmoduleSystem.matrixIdentity_43 _ _ x y).symm
   obtain ⟨g₁, g₂, g₃⟩ := matrixIdentity_266 (j := j) fr hZImpl hαγ
   have hsum : conePairing (X.nlImpl 0).up (ValNegFgSpanSingletonTheory.wfDvdMonoidComap X 0 1 ((0 : PrimeFieldClosure p) : OnePoint (PrimeFieldClosure p))) +
-      conePairing (X.nlImpl 0).totalDegreeIffEval (ValNegFgSpanSingletonTheory.wfDvdMonoidComap X 0 1 ∞) ≤ κ := by
-    have topInProof : conePairing (ValNegFgSpanSingletonTheory.wfDvdMonoidComap X 0 1 ∞) (X.nlImpl 0).up + conePairing (ValNegFgSpanSingletonTheory.wfDvdMonoidComap X 0 1 ∞)
-        (X.nlImpl 0).totalDegreeIffEval ≤ 0 := by
-      have := matrixBound (ValNegFgSpanSingletonTheory.wfDvdMonoidComap X 0 1 ∞) (X.nlImpl 0).up (X.nlImpl 0).totalDegreeIffEval
-      rwa [(X.nlImpl 0).topInProof, matrixEqZero] at this
-    rw [matrixIdentity (X.nlImpl 0).totalDegreeIffEval, hMatrixIdentity_32, SubfieldActSubgroupZModModulesData.aevalIdentityIdentity_2, isHomogeneousEqSingle b fr hZImpl, coeffEqEval, g₁]
+      conePairing (X.nlImpl 0).down (ValNegFgSpanSingletonTheory.wfDvdMonoidComap X 0 1 ∞) ≤ κ := by
+    have argumentInProof_516 : conePairing (ValNegFgSpanSingletonTheory.wfDvdMonoidComap X 0 1 ∞) (X.nlImpl 0).up + conePairing (ValNegFgSpanSingletonTheory.wfDvdMonoidComap X 0 1 ∞)
+        (X.nlImpl 0).down ≤ 0 := by
+      have := matrixBound (ValNegFgSpanSingletonTheory.wfDvdMonoidComap X 0 1 ∞) (X.nlImpl 0).up (X.nlImpl 0).down
+      rwa [(X.nlImpl 0).isOpposite, matrixEqZero] at this
+    rw [matrixIdentity (X.nlImpl 0).down, hMatrixIdentity_32, SubfieldActSubgroupZModModulesData.aevalIdentityIdentity_2, isHomogeneousEqSingle b fr hZImpl, coeffEqEval, g₁]
     rw [matrixIdentity, hMatrixIdentity_32 (X.nlImpl 0).up, SubfieldActSubgroupZModModulesData.aevalIdentityIdentity_2, isHomogeneousEqSingle b fr hZImpl, aevalIdentityIdentity_35, isHomogeneousIdentity_6 b fr hZImpl,
-        g₂] at topInProof
+        g₂] at argumentInProof_516
     rw [aevalIdentityIdentity_35]
     linarith
   have hgen : ∃ a c : PrimeFieldClosure p, a ≠ c ∧ a ≠ 0 ∧ a ≠ 1 ∧ c ≠ 0 ∧ c ≠ 1 ∧
@@ -350,7 +350,7 @@ theorem matrixInProof_297 {A : Type} (t : WittVectorSubfieldCarrier p) {w : Matr
       (w α l).coeff 0 + if α = false then t.coeff 0 * (w true l).coeff 0 else 0 := by
     intro α l
     cases α <;> simp [matrixInProof_190, matrixInProof_83, WittVector.add_coeff_zero, WittVector.mul_coeff_zero]
-  have bindEqAdd := hw (fun α => if α then g true + g false * t.coeff 0 else g false) (by
+  have argumentInProof_452 := hw (fun α => if α then g true + g false * t.coeff 0 else g false) (by
     rw [Fintype.sum_bool] at hg ⊢
     funext l
     have hl := congrFun hg l
@@ -358,8 +358,8 @@ theorem matrixInProof_297 {A : Type} (t : WittVectorSubfieldCarrier p) {w : Matr
     simp only [Bool.true_eq_false, Bool.false_eq_true, ↓reduceIte, add_zero] at hl ⊢
     linear_combination hl)
   intro α
-  have h0 := bindEqAdd false
-  have h1 := bindEqAdd true
+  have h0 := argumentInProof_452 false
+  have h1 := argumentInProof_452 true
   cases α
   · simpa using h0
   · simp only [↓reduceIte] at h1
@@ -431,7 +431,7 @@ theorem gramHwEq {W : ResidueGeometry.ResidueGaussianGeometry p} {n : ℕ} {ζ :
 
 theorem distEqMul_4 {X : Type*} [MetricSpace X] [RadialMetricAction X] {c : ℝ≥0} (hc : c ≤ 1) (x : X) :
     dist (c • x) x = (1 - c) * radius x := by
-  have h := RadialMetricAction.dist_smul_smul_eq_abs_sub c 1 x
+  have h := RadialMetricAction.dist_smul_smul_eq_abs_sub_mul c 1 x
   rw [one_smul] at h
   rw [h, RadialMetricAction.radius, NNReal.coe_one, abs_of_nonpos (by simpa using hc)]
   ring

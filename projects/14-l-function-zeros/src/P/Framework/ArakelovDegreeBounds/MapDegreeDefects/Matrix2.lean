@@ -185,7 +185,7 @@ theorem evalDistinctEqSub (S : A.M.Sub ι) (S' : A.M.Sub μ) :
     rationalImage (matrixInProof_605 ι κ μ) (directSumSubspace S S') = directSumSubspace S (directSumSubspace (⊥ : A.M.Sub κ) S') := by
   apply sIdentity_6
   intro x
-  simp only [specIffTop, directSumSubmodulesIffInl, subIff_3, arithmeticActionEqElim_4]
+  simp only [specIffTop, directSumIffInl, subIff_3, arithmeticActionEqElim_4]
   constructor
   · rintro ⟨z, ⟨h1, h2⟩, rfl⟩
     exact ⟨h1, rfl, h2⟩
@@ -208,7 +208,7 @@ theorem evalDistinctIdentity_5 [DecidableEq μ] (g : Matrix κ ι ℤ) (S : A.M.
     rationalImage (Matrix.fromBlocks g 0 0 1) (directSumSubspace S S') = directSumSubspace (rationalImage g S) S' := by
   apply sIdentity_6
   intro x
-  simp only [specIffTop, directSumSubmodulesIffInl, arithmeticActionEqElim_2]
+  simp only [specIffTop, directSumIffInl, arithmeticActionEqElim_2]
   constructor
   · rintro ⟨z, ⟨h1, h2⟩, rfl⟩
     exact ⟨⟨_, h1, rfl⟩, h2⟩
@@ -233,7 +233,7 @@ theorem equivIdentity_6 (S : A.M.Sub ι) (T : A.M.Sub κ) (S' : A.M.Sub μ) :
     reindexSubspace (Equiv.sumAssoc ι κ μ).symm (directSumSubspace S (directSumSubspace T S')) = directSumSubspace (directSumSubspace S T) S' := by
   apply sIdentity_6
   intro x
-  simp only [specIffTop, directSumSubmodulesIffInl, arithmeticActionIdentity_15]
+  simp only [specIffTop, directSumIffInl, arithmeticActionIdentity_15]
   constructor
   · rintro ⟨z, ⟨h1, h2, h3⟩, rfl⟩
     exact ⟨⟨h1, h2⟩, h3⟩
@@ -247,7 +247,7 @@ theorem logEqLogUniv (g : Matrix κ ι ℤ) :
   simp [logRowSupportCost, inlInr_15, Fintype.sum_sum_type, Finset.card_filter]
   congr!
 
-theorem evalDistinctElim {g : Matrix κ ι ℤ} (hg : Function.Injective g.mulVec) {S : A.M.Sub ι} {S' : A.M.Sub μ}
+theorem of_rationalImage {g : Matrix κ ι ℤ} (hg : Function.Injective g.mulVec) {S : A.M.Sub ι} {S' : A.M.Sub μ}
     {a : ι → ℝ} {b : κ → ℝ} {a' : μ → ℝ} (hab : ∀ k i, g k i ≠ 0 → Real.log |(g k i : ℝ)| ≤ a i - b k) {X y}
     (h : A.SubNilIsEmptyNilCases (κ ⊕ μ) (directSumSubspace (rationalImage g S) S') (Sum.elim b a') 0 X y) :
     ∃ X' y', X + A.globalImageDefectENNReal g S ≤ X' ∧ y - logRowSupportCost g ≤ y' ∧

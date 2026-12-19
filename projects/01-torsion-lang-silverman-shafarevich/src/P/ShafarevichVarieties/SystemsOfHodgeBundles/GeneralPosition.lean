@@ -86,12 +86,12 @@ structure AddSubmonoidMatrixCommCommuteData (n r : ℕ) (O : Set B) (θ : B → 
     (∀ᶠ t in 𝓝 s, DetIdentityCondition (θ s (t - s)) (A t) (Y t) (C * ‖t - s‖ ^ 3)) ∧
     (∀ v i j, AnalyticAtCondition_2 (fun t => ((Y t)ᴴ * θ t v * A t) i j) s) ∧ ∀ Ω ∈ 𝓗 s, AnalyticAtCondition_2 (fun t => (Y t)ᴴ *ᵥ Ω t) s
 
-inductive GeneralPositionImpl {r : ℕ} (θ : B → B →ₗ[ℂ] Matrix (Fin r) (Fin r) ℂ) (𝓗 : B → Set (B → Fin r → ℂ)) (s : B) :
+inductive ThetaGenerated {r : ℕ} (θ : B → B →ₗ[ℂ] Matrix (Fin r) (Fin r) ℂ) (𝓗 : B → Set (B → Fin r → ℂ)) (s : B) :
     (B → Fin r → ℂ) → Prop
-  | base (Ω) : Ω ∈ 𝓗 s → GeneralPositionImpl θ 𝓗 s Ω
-  | field (x) (v : B) : GeneralPositionImpl θ 𝓗 s x → GeneralPositionImpl θ 𝓗 s fun t => θ t v *ᵥ x t
-  | add (x y) : GeneralPositionImpl θ 𝓗 s x → GeneralPositionImpl θ 𝓗 s y → GeneralPositionImpl θ 𝓗 s (x + y)
-  | smul (x) (f : B → ℂ) : AnalyticAtCondition_2 f s → GeneralPositionImpl θ 𝓗 s x → GeneralPositionImpl θ 𝓗 s fun t => f t • x t
+  | base (Ω) : Ω ∈ 𝓗 s → ThetaGenerated θ 𝓗 s Ω
+  | field (x) (v : B) : ThetaGenerated θ 𝓗 s x → ThetaGenerated θ 𝓗 s fun t => θ t v *ᵥ x t
+  | add (x y) : ThetaGenerated θ 𝓗 s x → ThetaGenerated θ 𝓗 s y → ThetaGenerated θ 𝓗 s (x + y)
+  | smul (x) (f : B → ℂ) : AnalyticAtCondition_2 f s → ThetaGenerated θ 𝓗 s x → ThetaGenerated θ 𝓗 s fun t => f t • x t
 
 end Period
 
@@ -131,7 +131,7 @@ def ProjectiveVarietiesCondition_56 (p : ∀ (B : Type) [NormedAddCommGroup B] [
 
 abbrev ev {r : ℕ} (x : Fin r → ℂ) : EuclideanSpace ℂ (Fin r) := WithLp.toLp 2 x
 
-def GeneralPositionContinuousAtCondition : Prop := ProjectiveVarietiesCondition_56 fun _ _ _ _ n r O θ 𝓗 => AddSubmonoidMatrixCommCommuteData n r O θ (fun s => {x | GeneralPositionImpl θ 𝓗 s x}) ∧ ∀ s ∈ O,
+def GeneralPositionContinuousAtCondition : Prop := ProjectiveVarietiesCondition_56 fun _ _ _ _ n r O θ 𝓗 => AddSubmonoidMatrixCommCommuteData n r O θ (fun s => {x | ThetaGenerated θ 𝓗 s x}) ∧ ∀ s ∈ O,
   (∀ v w, ContinuousAt (fun t => ⟪inlIdentity (θ t v), inlIdentity (θ t w)⟫_ℂ) s) ∧
     ∀ x ∈ 𝓗 s, ∀ y ∈ 𝓗 s, ContinuousAt (fun t => ⟪ev (x t), ev (y t)⟫_ℂ) s
 

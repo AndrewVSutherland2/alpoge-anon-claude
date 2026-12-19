@@ -8,7 +8,7 @@ open scoped Classical
 
 variable {L Ω F : Type} [Field L] [Field Ω] [Field F] [Algebra Ω F]
 
-def placeInlInr_3 (S : FintFieldAlgRedData L) (E : Finset S.endInProof) (C : E → CutOutInWeightImpl L Ω F) :
+def placeInlInr_3 (S : FintFieldAlgRedData L) (E : Finset S.endInProof) (C : E → RationalComponent L Ω F) :
     (Σ i, PlaceImpl L (S.inlInr_54 C i)) → Σ i, PlaceImpl L (S.inlInr_54 C i)
   | ⟨.inl i, P⟩ =>
     if h : (⟨i, P⟩ : S.endInProof) ∈ E then S.placeInlInr C ⟨⟨i, P⟩, h⟩ none
@@ -20,7 +20,7 @@ def placeInlInr_3 (S : FintFieldAlgRedData L) (E : Finset S.endInProof) (C : E �
     else ⟨.inr e, P⟩
 
 section
-variable (S : FintFieldAlgRedData L) (E : Finset S.endInProof) (C : E → CutOutInWeightImpl L Ω F)
+variable (S : FintFieldAlgRedData L) (E : Finset S.endInProof) (C : E → RationalComponent L Ω F)
 
 theorem topIdentity_77 (β : S.endInProof) : placeInlInr_3 S E C (S.toLexIdentity C β) =
     if h : β ∈ E then S.placeInlInr C ⟨β, h⟩ none

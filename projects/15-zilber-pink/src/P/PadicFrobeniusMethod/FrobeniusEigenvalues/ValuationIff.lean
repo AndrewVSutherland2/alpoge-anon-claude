@@ -58,9 +58,9 @@ theorem tEqDiagonal_2 {H : SingleSubmoduleSpanCoprimeData n l} {t : FlipConditio
       rw [← diagonal_mul_diagonal, map_mul]; exact mul_mem (a τ) (a' τ), fun i => ⟨(b i).1.mul (b' i).1, by
       rw [mul_mul_mul_comm, map_mul, (b i).2, (b' i).2, one_mul]⟩⟩
 
-theorem mulEqLog_4 {N : ℕ} (inlInr_2 : 0 < N) {α : ℂ} (a1 : α ≠ 1) (i : IsIntegral ℤ (N * α)) {P : ℚ[X]} (colIdentityMemValuationSubring : P.Monic) (BinaryPolynomialImpl : aeval α P = 0)
+theorem mulEqLog_4 {N : ℕ} (inlInr_2 : 0 < N) {α : ℂ} (a1 : α ≠ 1) (i : IsIntegral ℤ (N * α)) {P : ℚ[X]} (colIdentityMemValuationSubring : P.Monic) (argumentInProof_136 : aeval α P = 0)
     (nm : ∀ τ : ℂ ≃+* ℂ, ‖τ α‖ = 1) : ∃ b ∈ e.w.V, b * (α - 1) = p ^ Nat.log p ((2 * N) ^ (4 * P.natDegree + 1)) := by
-  have al : IsIntegral ℚ α := ⟨P, colIdentityMemValuationSubring, BinaryPolynomialImpl⟩
+  have al : IsIntegral ℚ α := ⟨P, colIdentityMemValuationSubring, argumentInProof_136⟩
   haveI := IntermediateField.adjoin.finiteDimensional al
   obtain ⟨d, d0, d1, -, d2, -⟩ := (show mvPowerSeries_3 ℚ⟮α⟯ (2 * N) (α - 1) from ⟨sub_mem
     (IntermediateField.mem_adjoin_simple_self ℚ α) (one_mem _), by
@@ -69,7 +69,7 @@ theorem mulEqLog_4 {N : ℕ} (inlInr_2 : 0 < N) {α : ℂ} (a1 : α ≠ 1) (i : 
     refine (norm_sub_le _ _).trans ?_
     rw [nm, norm_one]
     exact_mod_cast (show 1 + 1 ≤ 2 * N by omega)⟩).fderivIdentity (by positivity)
-  have dg := natDegree_le_natDegree (minpoly.min ℚ α colIdentityMemValuationSubring BinaryPolynomialImpl)
+  have dg := natDegree_le_natDegree (minpoly.min ℚ α colIdentityMemValuationSubring argumentInProof_136)
   rw [IntermediateField.adjoin.finrank al] at d1
   obtain ⟨j, d, c, rfl⟩ := Nat.exists_eq_pow_mul_and_not_dvd d0.ne' p e.v.hp.1.ne_one
   have d3 := Nat.pos_of_mul_pos_left d0
@@ -118,7 +118,7 @@ theorem valuationIff_2 (lb : ChevalleyGroups.IsAlgClosedLamCondition) (auImpl : 
         simpa [isAlgebraicIff] using this)) (aeval_self_charpoly _) i
     rwa [charpoly_map, eval_map] at this⟩
   have finsuppAntidiagIffDegree := minpoly.monic (Matrix.isIntegral δ)
-  have aevalEqZero : ChevalleyGroups.G e.H Λ (⊤ : Subring ℂ) ≤ ChevalleyGroups.G e.H ⊤ ⊤ := by
+  have argumentInProof_447 : ChevalleyGroups.G e.H Λ (⊤ : Subring ℂ) ≤ ChevalleyGroups.G e.H ⊤ ⊤ := by
     refine sup_le le_sup_left (Submonoid.closure_le.2 ?_)
     rintro _ ⟨i, a, -, b⟩
     exact Submonoid.mem_sup_right (Submonoid.subset_closure ⟨i, a, trivial, b⟩)
@@ -132,7 +132,7 @@ theorem valuationIff_2 (lb : ChevalleyGroups.IsAlgClosedLamCondition) (auImpl : 
       have := mulEqLog_4 e.toLoc inlInr_2 n1 (maxInProof i) δ.charpoly_monic (hRLeY _ (aeval_self_charpoly δ) i) fun τ => nm _ (finsuppAntidiagIffDegree.mem_rootSet.2
         ((aeval_algHom_apply τ.toRingHom.toRatAlgHom _ _).trans (by rw [hRLeY _ (minpoly.aeval ℚ δ), map_zero])))
       rwa [charpoly_natDegree_eq_dim, Fintype.card_fin] at this)
-    _ (aevalEqZero r1) (e.C j)
+    _ (argumentInProof_447 r1) (e.C j)
     (subalgebraMembership two_ne_zero.isUnit e.K.subtype (fun _ h => h) hj) (by rw [hη, y0Impl])
   obtain ⟨d, d₀, rfl, v1, v2⟩ := tEqDiagonal_2 e.toLoc u1
   have z : ∀ i, d i * d₀ i ≠ 0 := fun i => e.v.ν.ne_zero_iff.1 ((v2 i).2.trans_ne one_ne_zero)

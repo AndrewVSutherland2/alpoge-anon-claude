@@ -71,9 +71,9 @@ theorem PairFilterLogUpdateCommData.submoduleLePow {E E₂ : MixedSampleSpace �
     simp only [not_or, not_not, submoduleInProof_2] at e e' ⊢
     simp [isHomogeneousMemAlgebraMap, e.1, e.2, e']
 theorem PairFilterLogUpdateCommData.submoduleZModLoc {E : MixedSampleSpace → ZMod m} {v : ℕ} (hE : FilterPrimesPrimesCondition s E (lieLeNorm (submoduleZMod_4 B v))) : FilterPrimesPrimesCondition s (moveVar (B.g v)⁻¹ E) (lieLeNorm B.X) := by
-  have := hE.locInProof ((indepIff.1 (h.submoduleZMod_18 B v)).1.1.rootSharpMordellConjecture (shareInProof _)) (B.g v)⁻¹
+  have := hE.locInProof ((indepIff.1 (h.submoduleZMod_18 B v)).1.1.of_isDeterminedBy (shareInProof _)) (B.g v)⁻¹
   rwa [show moveVar (B.g v)⁻¹ (lieLeNorm (submoduleZMod_4 B v)) = lieLeNorm (moveVar (B.g v)⁻¹ (submoduleZMod_4 B v)) from rfl, zIdentity_8] at this
-theorem PairFilterLogUpdateCommData.locInProof_22 : Loc (lieLeNorm B.Y) := (B.valuationIdentity_2 h.two h.vIdentity_2).1.rootSharpMordellConjecture (by traceDivisibilityY)
+theorem PairFilterLogUpdateCommData.locInProof_22 : Loc (lieLeNorm B.Y) := (B.valuationIdentity_2 h.two h.vIdentity_2).1.of_isDeterminedBy (by traceDivisibilityY)
 theorem PairFilterLogUpdateCommData.locBox {E : MixedSampleSpace → ZMod m} (hE : FilterPrimesPrimesCondition s E (lieLeNorm B.Y)) (v : ℕ) : FilterPrimesPrimesCondition s (moveVar (B.g v)⁻¹ E) (lieLeNorm B.Y) := by
   have := hE.locInProof (h.locInProof_22 B) (B.g v)⁻¹
   rwa [show moveVar (B.g v)⁻¹ (lieLeNorm B.Y) = lieLeNorm (moveVar (B.g v)⁻¹ B.Y) from rfl,
@@ -86,7 +86,7 @@ theorem powBoundInProof_59 {s : Sc} {m : ℕ} [NeZero m] {E E' : MixedSampleSpac
   two_mul (s.J⁻¹ ^ 4) ▸ addBound_5 h.2 h'.2 fun _ e e' => not_not.2 ((not_not.1 e).trans (not_not.1 e').symm)
 theorem locInProof_7 {s : Sc} {m : ℕ} [NeZero m] {E : MixedSampleSpace → ZMod m} {V : MixedSampleSpace → ℤ} (h : FilterPrimesPrimesCondition s E V) {Δ : Type}
     {Z : MixedSampleSpace → Δ} (hZImpl : Loc Z) (hV : IsDeterminedBy V Z) {g : mixedRenamingGroup} (hg : moveVar g Z = Z) : FilterPrimesPrimesCondition s (moveVar g E) V :=
-  vIdentity hg hV ▸ h.locInProof (hZImpl.rootSharpMordellConjecture hV) g
+  vIdentity hg hV ▸ h.locInProof (hZImpl.of_isDeterminedBy hV) g
 
 theorem arithmeticSubIff_9 {C₀ : ℕ} (h₀ : 10 ≤ C₀) : ∀ᶠ s : Sc in subIff_2, ∀ p : submoduleInProof_12 C₀ s.J, 7 ≤ (p.1 : ℕ) := by
   filter_upwards [cBound 7] with s hJImpl p
@@ -96,7 +96,7 @@ theorem arithmeticSubIff_10 (n C₀ : ℕ) : ∀ᶠ s : Sc in subIff_2, ∀ p : 
   filter_upwards [lamBound_2, nLeLam 1, evalEqDep (n * (C₀ + 1)), aevalIdentity_9 1 2, cLeLam 80, cBound 2] with
     s ⟨ht, htlImpl, hLamEqDivEqMulInv⟩ binEntropyBound hn hl h80 hJImpl p
   have hJ0Impl : 0 < s.J := by linarith
-  have hAlgebraMapNeZero : 0 < s.lam := by linarith
+  have argumentInProof_405 : 0 < s.lam := by linarith
   have hp0 : (0 : ℝ) < (p.1 : ℕ) := by exact_mod_cast p.1.2.pos
   have hMatrixZModMemAevalIdentity : Real.log (p.1 : ℕ) ≤ (C₀ + 1) * s.t :=
     calc Real.log (p.1 : ℕ) ≤ Real.log (s.J ^ (C₀ + 1)) :=
@@ -110,16 +110,16 @@ theorem arithmeticSubIff_10 (n C₀ : ℕ) : ∀ᶠ s : Sc in subIff_2, ∀ p : 
   have share : 2 * s.J⁻¹ ^ 4 ≤ s.J⁻¹ ^ 3 := by
     rw [pow_succ, mul_left_comm]
     exact mul_le_of_le_one_right (by positivity) (by linarith)
-  refine ⟨hAlgebraMapNeZero.le, by unfold Sc.subringMembership; positivity, ?_, ⟨?_, ?_⟩, Real.sqrt_le_iff.2 ⟨by linarith, existsNeZeroInjective⟩⟩
+  refine ⟨argumentInProof_405.le, by unfold Sc.subringMembership; positivity, ?_, ⟨?_, ?_⟩, Real.sqrt_le_iff.2 ⟨by linarith, existsNeZeroInjective⟩⟩
   · exact pow_le_one₀ (inv_nonneg.2 (by linarith [show Real.log s.J = s.t from rfl]))
       (inv_le_one_of_one_le₀ (by linarith [show Real.log s.J = s.t from rfl]))
   · exact share.trans ((pow_le_of_le_one (by positivity) (by linarith) (by norm_num)).trans inv)
   · have := binEntropyBound _ _ (by positivity) share (existsNeZeroInjective.trans (by linarith))
-    rw [Sc.tiImpl, pow_one, pow_one, ← le_div_iff₀' hAlgebraMapNeZero] at this
+    rw [Sc.tiImpl, pow_one, pow_one, ← le_div_iff₀' argumentInProof_405] at this
     calc _ ≤ 4 * (s.lam⁻¹ / s.lam) := by gcongr
       _ ≤ (20 * s.lam)⁻¹ := by field_simp; linarith
 theorem mulLeLam_2 (n : ℕ) {C₀ : ℕ} (h₀ : 10 ≤ C₀) : ∀ᶠ s : Sc in subIff_2, ∀ (p : submoduleInProof_12 C₀ s.J) (k k' : ℕ), 1 ≤ k → k < k' →
-    PairFilterLogUpdateCommData s ((p.1 : ℕ) ^ n) (s.logHeightLeFinrank_2 n C₀ k') (s.logHeightLeFinrank_2 n C₀ k) := by
+    PairFilterLogUpdateCommData s ((p.1 : ℕ) ^ n) (s.powAddTwo n C₀ k') (s.powAddTwo n C₀ k) := by
   filter_upwards [arithmeticSubIff n (C₀ := C₀) (by omega), mulLePow_2 n (C₀ := C₀) (by omega), cBound 18] with
     s mulEqCard ⟨_, _, base⟩ hJImpl p k k' hk hk'
   have hJ1 : 1 ≤ s.J := by linarith
@@ -131,12 +131,12 @@ theorem mulLeLam_2 (n : ℕ) {C₀ : ℕ} (h₀ : 10 ≤ C₀) : ∀ᶠ s : Sc i
           exacts [one_le_pow₀ (by linarith [one_le_pow₀ hJ1 (n := C₀)]), by norm_num]
       _ ≤ _ := base
   have one : (1 : ℝ) ≤ s.algebraMapIdentity n C₀ := le_trans (by linarith [one_le_pow₀ hJ1 (n := 5)]) low
-  have powBoundInProof_65 : ∀ i, 1 ≤ i → s.algebraMapIdentity n C₀ ≤ s.logHeightLeFinrank_2 n C₀ i := fun i hi =>
+  have powBoundInProof_65 : ∀ i, 1 ≤ i → s.algebraMapIdentity n C₀ ≤ s.powAddTwo n C₀ i := fun i hi =>
     (Nat.le_self_pow (by omega) _).trans (Nat.le_add_right _ _)
   refine ⟨s.leAddLeftLamIdentityLe _ _ _, s.leAddLeftLamIdentityLe _ _ _, fun X hX => (mulEqCard _ X (powBoundInProof_65 k' (by omega)) hX).2 p,
     fun Y hY => (mulEqCard _ Y (powBoundInProof_65 k hk) hY).2 p, ?_, ?_⟩
-  · have pos : (0 : ℝ) < s.logHeightLeFinrank_2 n C₀ k' := by exact_mod_cast NeZero.pos _
-    rw [inv_pow, div_le_iff₀ pos, ← div_eq_inv_mul, le_div_iff₀ (by positivity), Sc.logHeightLeFinrank_2, Sc.logHeightLeFinrank_2]
+  · have pos : (0 : ℝ) < s.powAddTwo n C₀ k' := by exact_mod_cast NeZero.pos _
+    rw [inv_pow, div_le_iff₀ pos, ← div_eq_inv_mul, le_div_iff₀ (by positivity), Sc.powAddTwo, Sc.powAddTwo]
     push_cast
     have pow : (1 : ℝ) ≤ s.algebraMapIdentity n C₀ ^ k := one_le_pow₀ one
     calc _ ≤ 6 * (3 * (s.algebraMapIdentity n C₀ : ℝ) ^ k)   * s.J ^ 5 := by gcongr; linarith

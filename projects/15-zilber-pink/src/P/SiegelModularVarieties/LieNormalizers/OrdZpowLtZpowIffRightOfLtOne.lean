@@ -1,4 +1,4 @@
-import P.SiegelModularVarieties.LieNormalizers.StatementEqProofType
+import P.SiegelModularVarieties.LieNormalizers.IsEquivComapOfComapEq
 set_option autoImplicit false
 noncomputable section
 namespace OptimalSubvarieties.ThetaGaloisOrbits.subgroupInProof_6
@@ -44,8 +44,8 @@ theorem addGt_55 (M0 : 0 < M) {T : Pt (g + r)} {k : snocLast} [NumberField k] {y
     have := v (none, c₁)
     rw [e, ZeroMemClass.coe_zero, map_zero] at this
     exact div_ne_zero ((map_ne_zero _).2 (off c₁ q1Impl)) d0.ne' this.symm
-  obtain ⟨π, hAlgebraMapNeZero_2, isUnitInProof_122, hToVal, ord⟩ := valuationIdentity_111 (k := k) pp vp
-  have g0Impl : 0 < O.valuation (π : ℂ) := zero_lt_iff.2 ((map_ne_zero _).2 fun e => hAlgebraMapNeZero_2 (Subtype.ext e))
+  obtain ⟨π, argumentInProof_406, isUnitInProof_122, hToVal, ord⟩ := valuationIdentity_111 (k := k) pp vp
+  have g0Impl : 0 < O.valuation (π : ℂ) := zero_lt_iff.2 ((map_ne_zero _).2 fun e => argumentInProof_406 (Subtype.ext e))
   have : ∀ x : elimAddCases g r M, ∃ b : ℤ, -(A : ℤ) < b ∧ b < A ∧ (x.1 = none → 0 ≤ b) ∧ (y (x, none, c₀) ≠ 0 →
       O.valuation (y (x, none, c₀) : ℂ) = O.valuation (π : ℂ) ^ b ∧ (x.1 = none → SiegelModularVarieties.GaloisOrbitLemmas.MvPolynomialSubringCondition b₀ x.2 → 0 < b)) := fun x => by
     by_cases x0 : y (x, none, c₀) = 0
@@ -82,7 +82,7 @@ theorem addGt_55 (M0 : 0 < M) {T : Pt (g + r)} {k : snocLast} [NumberField k] {y
   choose a ha using this
   have analyticAtGtPolynomial : ∀ c, ((a (none, c) : ℕ) : ℤ) = b (none, c) := fun c => by rw [ha, n0]; simp
   have a1 : (a (none, c₁) : ℕ) = β := by have := analyticAtGtPolynomial c₁; omega
-  refine ⟨c₀, c₁, a, valuationInProof_88, z0, hValuePos_27.trans_eq a1.symm, ⟨b₀, fun c cl => or_iff_not_imp_left.2 fun h => ?_⟩, fun x _ => ?_, π, hAlgebraMapNeZero_2, isUnitInProof_122, hToVal,
+  refine ⟨c₀, c₁, a, valuationInProof_88, z0, hValuePos_27.trans_eq a1.symm, ⟨b₀, fun c cl => or_iff_not_imp_left.2 fun h => ?_⟩, fun x _ => ?_, π, argumentInProof_406, isUnitInProof_122, hToVal,
     fun x h => ?_⟩
   · have := (b4Impl _ h).2 rfl cl
     have := analyticAtGtPolynomial c
@@ -106,7 +106,7 @@ theorem mPosValuePos (SubringSubtypeCondition : DomIntegralIdentityFinFaceData) 
   obtain ⟨C, c, hC⟩ := hC g r M m lw
   obtain ⟨normedFieldEqNorm, n0, n1⟩ := valuePos_100 r
   obtain ⟨c', 𝒯, valuationLtOne, hT⟩ := lw.2.1 g (.inl rfl)
-  have submoduleInProof_8 := hM g r M c' 𝒯 valuationLtOne
+  have argumentInProof_510 := hM g r M c' 𝒯 valuationLtOne
   obtain ⟨q₀, hq₀⟩ : ∃ q, Fintype.card (toLexInProof g M) = q := ⟨_, rfl⟩
   obtain ⟨q, hq⟩ : ∃ q, Fintype.card (elimAddCases g r M) = q := ⟨_, rfl⟩
   have pAImpl := (PbImpl.const 2).mul PbImpl.idImpl
@@ -119,18 +119,18 @@ theorem mPosValuePos (SubringSubtypeCondition : DomIntegralIdentityFinFaceData) 
   refine ⟨2 * e, fun A A2 T k _ y hy => or_iff_not_imp_right.2 fun nd => ?_⟩
   obtain ⟨a, a2, a1, top⟩ := powBoundInProof_337 A2
   replace top := top e _ (he a a2)
-  obtain ⟨⟨U₀, u1, primrecGtUnpair⟩, wittVector⟩ := submoduleInProof_8.off T hy.1
-  have evalEqFderiv := fun O p => addGt_55 (A := 2 * a) (O := O) (p := p) M0 hy ((hT _).1 u1) (Finset.prod_ne_zero_iff.1 primrecGtUnpair) n0
+  obtain ⟨⟨U₀, u1, primrecGtUnpair⟩, wittVector⟩ := argumentInProof_510.off T hy.1
+  have argumentInProof_463 := fun O p => addGt_55 (A := 2 * a) (O := O) (p := p) M0 hy ((hT _).1 u1) (Finset.prod_ne_zero_iff.1 primrecGtUnpair) n0
     (fun o => (n1 o).2) C (by omega)
   beta_reduce at top
-  generalize 2 * a + (C + 1) * (2 * a) * (2 * a) * r = E at top evalEqFderiv
-  generalize (C + 1) * (2 * a) = N₀ at top evalEqFderiv
+  generalize 2 * a + (C + 1) * (2 * a) * (2 * a) * r = E at top argumentInProof_463
+  generalize (C + 1) * (2 * a) = N₀ at top argumentInProof_463
   obtain ⟨n, hn⟩ : ∃ n, q₀ * (q₀ * E ^ q) = n := ⟨_, rfl⟩
   obtain ⟨W, hW⟩ : ∃ W, (2 * E + 1) * (1 + N₀ * r) = W := ⟨_, rfl⟩
   obtain ⟨P, hP⟩ : ∃ P, 2 * a * (n * (m * W)) + E + 2 = P := ⟨_, rfl⟩
   rw [hn, hW, hP] at top
   push_cast at top
-  have finsuppStrictBound : (0 : ℝ) ≤ (P : ℝ) ^ c := by positivity
+  have argumentInProof_399 : (0 : ℝ) ≤ (P : ℝ) ^ c := by positivity
   have w1Impl : (0 : ℝ) ≤ n * (P : ℝ) ^ c := by positivity
   have w2Impl : (0 : ℝ) ≤ M := Nat.cast_nonneg _
   obtain ⟨B, hC⟩ := hC P (by omega)
@@ -153,7 +153,7 @@ theorem mPosValuePos (SubringSubtypeCondition : DomIntegralIdentityFinFaceData) 
       (Submodule.subset_span ⟨1, Submodule.subset_span isSymm_one, Matrix.map_one _ Rat.cast_zero Rat.cast_one⟩)
     have sh := distBoundEqMul l b1Impl M submoduleSpanInduction_2 hy.1 hS
     have w₁ := (((l.extInProof_3 g r).2.2 T hy.1).2.2.2.2.2 _ submoduleSpanInduction_2).2.2.2.ge ⟨_, hS, rfl⟩
-    generalize T + distBound_6 g _ = T₁ at sh w₁
+    generalize T + lowerRightBlock g _ = T₁ at sh w₁
     replace sh : ∀ x, OptimalSubvarieties.co M T₁ x = OptimalSubvarieties.co M T x * z ^ (N₀ * normedFieldEqNorm x.1) := fun x => by
       have e : mvPolynomialGt 1 x.1 = normedFieldEqNorm x.1 := by
         have := congrArg (Rat.cast : ℚ → ℂ) (n1 x.1).1
@@ -184,7 +184,7 @@ theorem mPosValuePos (SubringSubtypeCondition : DomIntegralIdentityFinFaceData) 
         rw [← add_mul, ← hW]; exact Nat.mul_le_mul_right _ (by have := isBigOInProof x; have := isBigOInProof (none, c₁); omega))
     obtain ⟨ξ, yz, hOrd_3, -, -, hLogBound_4, hOrd_7, hOrd_5, hOrd_8, hallImpl⟩ := hI k z ⟨_, hy.2.1⟩ 0 0 u u
       (fun x => u x ^ o (none, c₁) / z ^ o x) fun x => (u x ^ o (none, c₁) / z ^ o x)⁻¹
-    have hat : RelativeInequalityAt I c₀ T₁ T₁ fun i => ξ i := ⟨w₁.1, w₁.1, d₁ ▸ d, d₁ ▸ d, by simp only [hOrd_3],
+    have hat : EncodesThetaRatios I c₀ T₁ T₁ fun i => ξ i := ⟨w₁.1, w₁.1, d₁ ▸ d, d₁ ▸ d, by simp only [hOrd_3],
       fun x => ⟨by simp only [hLogBound_4, euImpl], by simp only [hOrd_7, euImpl]⟩⟩
     have his : Is I C P ξ (.inr (Finset.univ.filter fun x => u x = 0, o, c₁)) := by
       refine ⟨by simpa [valuationEqOne_12] using z0, starIdentitySubEqAddNeg, fun x => (isBigOInProof x).trans (by omega), by rw [yz, hLogBound_4, valuationEqOne_12], fun x => by rw [hLogBound_4, hOrd_7],
@@ -201,9 +201,9 @@ theorem mPosValuePos (SubringSubtypeCondition : DomIntegralIdentityFinFaceData) 
       fun o => nd (arithmeticActionLieIdentity SubringSubtypeCondition l hy.1 w₁ o (by linarith))) ?_ (add_le_add_left (div_le_div_of_nonneg_right
         (hH m W ξ (hallImpl (CoeffWeightedHomogeneousComponent H · W) (valuationEqOne_12 ▸ rootsInProof_2 _) (b0Impl.aDistinct (SiegelModularVarieties.GaloisOrbitLemmas.CardBallCondition.heightEqZero hMulEqLeTrans (Subtype.ext z1Impl)) _) b0Impl b0Impl rootsInProof_2 rootsInProof_2 hSpanLeGrpOver
           fun x => (hSpanLeGrpOver x).fderivIdentity)) (Nat.cast_nonneg _)) _)
-    rintro O ⟨valuationInProof_88, -, -, -, -, π, hAlgebraMapNeZero_2, isUnitInProof_122, valuationBound, ord⟩
+    rintro O ⟨valuationInProof_88, -, -, -, -, π, argumentInProof_406, isUnitInProof_122, valuationBound, ord⟩
     simp only [hz, hu, ne_eq, ← u0] at ord
-    have g0Impl : O.valuation (π : ℂ) ≠ 0 := (map_ne_zero _).2 fun e => hAlgebraMapNeZero_2 (Subtype.ext e)
+    have g0Impl : O.valuation (π : ℂ) ≠ 0 := (map_ne_zero _).2 fun e => argumentInProof_406 (Subtype.ext e)
     have aevalMembership : O.valuation (z : ℂ) = O.valuation (π : ℂ) ^ o (none, c₁) := valuationEqOne_12 ▸ ord _ (valuationEqOne_12 ▸ z0)
     have mem : ∀ x, (u x : ℂ) ∈ O := fun x => by
       by_cases e : u x = 0
@@ -225,9 +225,9 @@ theorem mPosValuePos (SubringSubtypeCondition : DomIntegralIdentityFinFaceData) 
     · rcases un x with e | e
       · rw [e, _root_.inv_zero]; exact zero_mem O
       · rw [← O.valuation_le_one_iff, IntermediateField.coe_inv, map_inv₀, e, _root_.inv_one]
-    have s := statement_eq_proof_type e
+    have s := isEquiv_comap_of_comap_eq e
     obtain ⟨N, s', k1Impl, k2Impl, k3, k4⟩ := h2 g r M lw c₀ T₁ k _ (subInProof_28 r) p j (o (none, c₁)) O' z π p₁ (d₁ ▸ d) submoduleSpanInduction_2 pp (by omega)
-      (by rw [map_mul, valuationEqOne_49 e valuationInProof_88, vp, one_mul]) π.2 (fun e => hAlgebraMapNeZero_2 (Subtype.ext e)) ((s.lt_one_iff_lt_one (x := π)).1 isUnitInProof_122)
+      (by rw [map_mul, valuationEqOne_49 e valuationInProof_88, vp, one_mul]) π.2 (fun e => argumentInProof_406 (Subtype.ext e)) ((s.lt_one_iff_lt_one (x := π)).1 isUnitInProof_122)
       (fun x hx h => (s ⟨x, hx⟩ π).1 (valuationBound ⟨x, hx⟩ ((s.lt_one_iff_lt_one (x := ⟨x, hx⟩)).2 h)))
       (by simpa using (s.eq_iff (r := z) (s := π ^ o (none, c₁))).1 (by simpa using aevalMembership))
       fun h => by have := Nat.le_of_dvd starIdentitySubEqAddNeg h; have := isBigOInProof (none, c₁); omega
@@ -247,7 +247,7 @@ theorem mPosValuePos (SubringSubtypeCondition : DomIntegralIdentityFinFaceData) 
     Fintype.card_fin, hq, smul_smul, smul_smul, mul_assoc q₀, hn, nsmul_eq_mul] at f2
   refine prodLeProdPowLePowLeftLe (submoduleInProof_114 wt ((wt k).2.1 M M0) (submoduleInProof_114 wt f1 f2 fun _ _ h => h) fun O ⟨p, pp, vp⟩ h => ?_) (fun _ h => h) ?_
   · refine ((O.valuation_le_one_iff _).2 (natCast_mem O M)).lt_or_eq.imp_right fun v => or_iff_not_imp_left.2 fun hn => ?_
-    exact evalEqFderiv O p pp vp v h fun i y0Impl π isUnitInProof_122 => not_le.1 fun le => hn ⟨i, y0Impl, π, isUnitInProof_122, le⟩
+    exact argumentInProof_463 O p pp vp v h fun i y0Impl π isUnitInProof_122 => not_le.1 fun le => hn ⟨i, y0Impl, π, isUnitInProof_122, le⟩
   · have := addBound_191 (n := n) (w := m * W) (P := P) h00Impl A2 a1 (by omega)
     have := Real.log_le_self w2Impl
     have : ht y / (2 * a : ℕ) ≤ ht y / A / 2 := by

@@ -9,9 +9,9 @@ import P.Framework.PrimePowerFiltrations.EquivariantRules.DisjointBound
 noncomputable section
 open scoped BigOperators
 
-namespace ArtinLSeries.LocalImpl.ZeroEmodSubEmodTheory.Quot
+namespace ArtinLSeries.ResidueTowers.ZeroEmodSubEmodTheory.Quot
 
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field ArtinLSeries.LocalImpl.ZeroEmodSubEmodTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field ArtinLSeries.ResidueTowers.ZeroEmodSubEmodTheory
 
 namespace SupportMonomialCondition
 
@@ -166,4 +166,4 @@ theorem cardBound_109 (j : ℕ) (hj : j < S.r) :
         rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
         ring
 
-end ArtinLSeries.LocalImpl.ZeroEmodSubEmodTheory.Quot
+end ArtinLSeries.ResidueTowers.ZeroEmodSubEmodTheory.Quot

@@ -20,6 +20,6 @@ def AlgebraMapCondition_2 (sc : UltrafilterTendstoAtTopRepData) {σ : Type} [Fin
   ∀ (Q : σ → ℕ) [∀ α, NeZero (Q α)], (∀ α, (q α : ℝ) * sc.T ^ 10 ≤ Q α) →
     (∀ α, lo ≤ Real.log (Q α) ∧ Real.log (Q α) ≤ U) →
     ∀ J : ∀ α, w.AtTopMeasureCondition sc (Q α) (p α),
-      Le zMod_2 (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) y (δ * Real.sqrt (Fintype.card σ))
+      Le zMod_2 (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) y (δ * Real.sqrt (Fintype.card σ))
 
 end ArtinLSeries.ResidueFamilyEstimates

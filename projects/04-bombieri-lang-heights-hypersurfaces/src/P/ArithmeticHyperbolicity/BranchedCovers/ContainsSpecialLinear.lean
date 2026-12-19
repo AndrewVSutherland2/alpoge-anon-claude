@@ -1,4 +1,4 @@
-import P.ArithmeticHyperbolicity.BranchedCovers.Algebraic
+import P.ArithmeticHyperbolicity.BranchedCovers.BranchedCoverInputs
 
 noncomputable section
 
@@ -85,7 +85,7 @@ private theorem mvPolynomialEqAlgebraMap {d : ℕ} (y : Fin (d + 2) → K) (S : 
     · rw [mul_comm t s, mul_assoc]
       exact Subalgebra.mul_mem _ hs (htS c hc)
 
-theorem containsSpecialLinear_3 : ContainsSpecialLinearImpl := by
+theorem containsSpecialLinear_3 : BoundedByCoordinatePowers := by
   intro k K _ _ _ d r y x h1 halg
   classical
   set L := IntermediateField.adjoin k (range y)

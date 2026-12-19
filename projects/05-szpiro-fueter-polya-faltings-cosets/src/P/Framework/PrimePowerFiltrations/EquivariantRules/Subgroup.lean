@@ -26,7 +26,7 @@ theorem projEqU (h : SmulBoxSpanDisjointUnionRightData 𝒦) (hc : IsClosed 𝒦
     (e' : radius u ^ 2 ≤ conePairing z u) : proj 𝒦 z = u := by
   have short := projBound h hc e
   rw [projEqX (h.projIdentitySmul hc) hu] at short
-  have isOpenMemTarget := (projIdentity h hc z).2.2.2.2 u hu
+  have argumentInProof_479 := (projIdentity h hc z).2.2.2.2 u hu
   have sq := pow_le_pow_left₀ (valueNonneg _) short 2
   exact (dist_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 (le_antisymm (by linarith) (sq_nonneg _)))).symm
 
@@ -80,13 +80,13 @@ end Hull
 
 variable {K : Type} [Field K] {W : GaussianGeometry K} [W.IsDense] {Γ Δ : Type} {I I' : Finset MixedAlphabetIndex}
 
-theorem distIdentity_112 {x y y' : W.M.F} (hN : IsPolarToInvariants x) (hx : RenamingDisjointCondition I x) (hy : StepIntegrableCondition W I y)
-    (hy' : StepIntegrableCondition W I y') : dist (x ⊞₂ y) (x ⊞₂ y') = dist y y' := by
-  have one : ∀ v : W.M.F, (FamElimInrDepNilData.cardLeMul I).g⁻¹ • v = v := fun v => by rw [FamElimInrDepNilData.cardLeMul, inv_one, one_smul]
-  exact (distIdentity_21 (B := FamElimInrDepNilData.cardLeMul I) hN ((one x).symm ▸ hx :) ((one y).symm ▸ hy :) ((one y').symm ▸ hy' :)).1
+theorem distIdentity_112 {x y y' : W.M.F} (hN : IsPolarToInvariants x) (hx : RenamingDisjointCondition I x) (hy : StepsMemDisjointStepClosure W I y)
+    (hy' : StepsMemDisjointStepClosure W I y') : dist (x ⊞₂ y) (x ⊞₂ y') = dist y y' := by
+  have one : ∀ v : W.M.F, (RenamedBlock.ofFinset I).g⁻¹ • v = v := fun v => by rw [RenamedBlock.ofFinset, inv_one, one_smul]
+  exact (distIdentity_21 (B := RenamedBlock.ofFinset I) hN ((one x).symm ▸ hx :) ((one y).symm ▸ hy :) ((one y').symm ▸ hy' :)).1
 
-theorem matrixBound_166 {x y : W.M.F} (hN : IsPolarToInvariants x) (hx : RenamingDisjointCondition I x) (hy : StepIntegrableCondition W I y) (u : W.M.F) :
-    IsClosedConvexNonempty {w | StepIntegrableCondition W I w ∧ conePairing (x ⊞₂ y) u ≤ conePairing (x ⊞₂ w) u} := by
+theorem matrixBound_166 {x y : W.M.F} (hN : IsPolarToInvariants x) (hx : RenamingDisjointCondition I x) (hy : StepsMemDisjointStepClosure W I y) (u : W.M.F) :
+    IsClosedConvexNonempty {w | StepsMemDisjointStepClosure W I w ∧ conePairing (x ⊞₂ y) u ≤ conePairing (x ⊞₂ w) u} := by
   obtain ⟨cone, closed⟩ := isClosedInProof_5 (W := W) I
   have cont : Continuous fun w : W.M.F => conePairing (x ⊞₂ w) u :=
     continuousGtMatrix.comp ((continuousGt.comp (continuous_const.prodMk continuous_id)).prodMk continuous_const)

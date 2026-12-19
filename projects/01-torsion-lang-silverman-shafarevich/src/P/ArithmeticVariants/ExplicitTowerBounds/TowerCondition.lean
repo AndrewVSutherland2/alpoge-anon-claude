@@ -17,7 +17,7 @@ import P.ArithmeticVariants.ExplicitTowerBounds.HcalcTopNonneg
 import P.ArithmeticVariants.ExplicitTowerBounds.HcountHstep
 import P.ArithmeticVariants.ExplicitTowerBounds.UnfoldLeSelfPow
 
-namespace Arithmetic.PointsImpl
+namespace Arithmetic.ExplicitTowerBounds
 
 theorem towerCondition : TowerCondition :=
   rankFrames
@@ -28,4 +28,4 @@ theorem towerCondition_8 : TowerCondition_7 :=
   towerCondition_3
     ⟨hcardHv, bGtQuot, gluePointsHqHpq, hcalcTopNonneg, hcountHstep, unfoldLeSelfPow⟩ towerCondition
 
-end Arithmetic.PointsImpl
+end Arithmetic.ExplicitTowerBounds

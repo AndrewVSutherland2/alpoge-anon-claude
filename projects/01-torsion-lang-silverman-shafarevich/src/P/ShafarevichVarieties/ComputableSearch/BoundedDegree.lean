@@ -104,7 +104,7 @@ def MvPolynomialEvalCondition_21 : Prop := ∀ p : ℕ, ∃ C : ℝ, ∀ (v : (F
 def MvPolynomialIsPreconnectedCondition : Prop := ∀ (p : ℕ) (w₀ : Fin p → ℂ) (r : ℝ) (Δ : MvPolynomial (Fin p) ℂ),
   IsPreconnected {w ∈ Metric.ball w₀ r | eval w Δ ≠ 0}
 
-def BoundedDegreeImpl : Prop := SubalgebraDerivationCondition_5 fun k E _ _ _ _ p _ A₀ τ _ _ y => ∀ c : ℕ, ∃ κ : ℕ, ∀ (Δ : MvPolynomial (Fin p) k)
+def UniformBoundOfDerivGrowth : Prop := SubalgebraDerivationCondition_5 fun k E _ _ _ _ p _ A₀ τ _ _ y => ∀ c : ℕ, ∃ κ : ℕ, ∀ (Δ : MvPolynomial (Fin p) k)
   (A : Subalgebra k E) (h : A₀ ≤ A) (δ : Fin p → Derivation k A A) (σ : DepTauCardDepData) (J J' : Type) [Fintype J] [Fintype J']
   u u' θ ϑ ν (G : J → AddSubmonoidSubmoduleCarrier σ.N A) (G' : J' → AddSubmonoidSubmoduleCarrier σ.N' A) (P : GenData σ A) (B₀ : ℝ), Δ ≠ 0 →
   A = Algebra.adjoin k (insert (aeval (fun i => (τ i : E)) Δ)⁻¹ (A₀ : Set E)) →

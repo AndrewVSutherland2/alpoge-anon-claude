@@ -53,7 +53,7 @@ private def inlInr_68 {N q d t : ℕ} (B : Fin q → Matrix (Fin N) (Fin N) (�
   | .inr (.inr (.inr (.inr (.inr (.inl x))))) => y' x
   | .inr (.inr (.inr (.inr (.inr (.inr (.inl g)))))) => A g
   | .inr (.inr (.inr (.inr (.inr (.inr (.inr k)))))) =>
-    ![θ, (∑ ρ, ε ρ) ^ kappa13 N q d t * θ, (∑ ρ, ε ρ) ^ kappa13 N q d t * θ * ∏ g, mvPolynomialEqDet g ^ arithmeticRoth_7 N q t g,
+    ![θ, (∑ ρ, ε ρ) ^ kappa13 N q d t * θ, (∑ ρ, ε ρ) ^ kappa13 N q d t * θ * ∏ g, mvPolynomialEqDet g ^ indexExponent N q t g,
       a, cc, gg, s₀, t₀] k
 
 private theorem evalEqSubgroup_2 {N q d r₁ : ℕ} (z : InrCarrierCarrier N q d r₁ → 𝓞 F) (j : Fin N) :
@@ -69,7 +69,7 @@ private theorem evalEqZero_92 {N q d t : ℕ} (B : Fin q → Matrix (Fin N) (Fin
     (y' : InrCarrier_2 N q (kappa5 N t) × Fin N × Fin (N - 1) → 𝓞 F) (A : InrCarrier_2 N q (kappa5 N t) → 𝓞 F)
     (a cc gg s₀ t₀ : 𝓞 F) (M M₀ : ℤ) (jjImpl : ℕ) (j₁ j₂ : Fin N)
     (hy' : ∀ g i b, (M : 𝓞 F) ^ kappa5 N t * ∑ j, B g.1 i j * y b j = mvPolynomialEqDet g ^ (g.2 i : ℕ) * y' (g, i, b))
-    (hA : ∑ g, A g * ∏ g' ∈ Finset.univ.erase g, mvPolynomialEqDet g' ^ arithmeticRoth_7 N q t g' = (M : 𝓞 F) ^ kappa15 N q t)
+    (hA : ∑ g, A g * ∏ g' ∈ Finset.univ.erase g, mvPolynomialEqDet g' ^ indexExponent N q t g' = (M : 𝓞 F) ^ kappa15 N q t)
     (h₁ : (M₀ : 𝓞 F) * subgroupInProof_22 y j₁ = gg * a) (h₂ : (M₀ : 𝓞 F) * (subgroupInProof_22 y j₂ + (jjImpl : 𝓞 F) * subgroupInProof_22 y j₁) = gg * cc)
     (hb : s₀ * a + t₀ * cc = (M₀ : 𝓞 F)) (x : InrCarrierCarrier_2 N q d (kappa5 N t)) :
     eval (inlInr_68 B finiteIndexInProof_15 y ε θ mvPolynomialEqDet y' A a cc gg s₀ t₀) (mvPolynomialInProof_40 N q d t (𝓞 F) B finiteIndexInProof_15 M M₀ jjImpl j₁ j₂ x) = 0 := by
@@ -129,11 +129,11 @@ private theorem addBound_447 {N q d t : ℕ} (hN : 1 ≤ N) : 8 * d * N + 8 ≤ 
   nlinarith [Nat.zero_le (kappa11 N q d t * kappa13 N q d t),
     Nat.zero_le (kappa15 N q t * kappa20 N q t * (8 * d * N + 8))]
 
-private theorem unfoldSumLeSumLe {N q t : ℕ} (g : InrCarrier_2 N q (kappa5 N t)) : arithmeticRoth_7 N q t g ≤ kappa15 N q t := by
+private theorem unfoldSumLeSumLe {N q t : ℕ} (g : InrCarrier_2 N q (kappa5 N t)) : indexExponent N q t g ≤ kappa15 N q t := by
   have hs : ∑ i, (g.2 i : ℕ) ≤ N * kappa5 N t :=
     calc ∑ i, (g.2 i : ℕ) ≤ ∑ _i : Fin N, kappa5 N t := Finset.sum_le_sum fun i _ => Nat.lt_succ_iff.1 (g.2 i).2
       _ = N * kappa5 N t := by simp
-  unfold arithmeticRoth_7 kappa15
+  unfold indexExponent kappa15
   calc kappa9 N q t * ((∑ i, (g.2 i : ℕ)) - 1) - kappa8 N q ≤ kappa9 N q t * ((∑ i, (g.2 i : ℕ)) - 1) := Nat.sub_le _ _
     _ ≤ kappa9 N q t * (N * kappa5 N t) := Nat.mul_le_mul_left _ (le_trans (Nat.sub_le _ _) hs)
     _ = kappa9 N q t * N * kappa5 N t := by ring
@@ -274,10 +274,10 @@ variable {F : Type} [Field F] [NumberField F]
 private theorem prodLeMul {N q d t : ℕ} (hN : 1 ≤ N) {J : ℝ} (hJImpl : 0 ≤ J) {ψ : 𝓞 F} {mvPolynomialEqDet : InrCarrier_2 N q (kappa5 N t) → 𝓞 F}
     (hψ : modularFormCard.varLocalHeight ψ ≤ ((2 * kappa11 N q d t + 1 / (2 * kappa13 N q d t)) * kappa13 N q d t + 2 * kappa11 N q d t) * J)
     (hu : ∀ g, modularFormCard.varLocalHeight (mvPolynomialEqDet g) ≤ (8 * d * N + 8) * J) :
-    modularFormCard.varLocalHeight (ψ * ∏ g, mvPolynomialEqDet g ^ arithmeticRoth_7 N q t g) ≤ (kappa21 N q d t : ℝ) * J := by
-  have hsum : ∑ g, modularFormCard.varLocalHeight (mvPolynomialEqDet g ^ arithmeticRoth_7 N q t g) ≤
+    modularFormCard.varLocalHeight (ψ * ∏ g, mvPolynomialEqDet g ^ indexExponent N q t g) ≤ (kappa21 N q d t : ℝ) * J := by
+  have hsum : ∑ g, modularFormCard.varLocalHeight (mvPolynomialEqDet g ^ indexExponent N q t g) ≤
       (kappa20 N q t : ℝ) * kappa15 N q t * ((8 * d * N + 8) * J) := by
-    calc ∑ g, modularFormCard.varLocalHeight (mvPolynomialEqDet g ^ arithmeticRoth_7 N q t g)
+    calc ∑ g, modularFormCard.varLocalHeight (mvPolynomialEqDet g ^ indexExponent N q t g)
         ≤ ∑ _g : InrCarrier_2 N q (kappa5 N t), (kappa15 N q t : ℝ) * ((8 * d * N + 8) * J) :=
           Finset.sum_le_sum fun g _ => (powLeMul _ _).trans (mul_le_mul (by exact_mod_cast unfoldSumLeSumLe g)
             (hu g) (valueNonneg_7 _) (Nat.cast_nonneg _))
@@ -297,7 +297,7 @@ private theorem prodLeMul {N q d t : ℕ} (hN : 1 ≤ N) {J : ℝ} (hJImpl : 0 �
     have hMatrixNonneg : (0 : ℝ) ≤ kappa11 N q d t * kappa13 N q d t := mul_nonneg hA0Impl he0
     have inlInr : (0 : ℝ) ≤ N := Nat.cast_nonneg _
     nlinarith
-  calc modularFormCard.varLocalHeight (ψ * ∏ g, mvPolynomialEqDet g ^ arithmeticRoth_7 N q t g)
+  calc modularFormCard.varLocalHeight (ψ * ∏ g, mvPolynomialEqDet g ^ indexExponent N q t g)
       ≤ ((2 * kappa11 N q d t + 1 / (2 * kappa13 N q d t)) * kappa13 N q d t + 2 * kappa11 N q d t) * J +
         (kappa20 N q t : ℝ) * kappa15 N q t * ((8 * d * N + 8) * J) := hle
     _ = (((2 * kappa11 N q d t + 1 / (2 * kappa13 N q d t)) * kappa13 N q d t + 2 * kappa11 N q d t : ℝ) +
@@ -361,7 +361,7 @@ private theorem inlInrLeRangeNum {N q d t u : ℕ} (hN : 2 ≤ N) (hd1Impl : 1 �
 private theorem detLeCard_3 {q N : ℕ} (B : Fin q → Matrix (Fin N) (Fin N) (𝓞 F)) (f : Fin q) :
     modularFormCard.varLocalHeight (B f).det ≤ (N : ℝ) * N + N * Real.log (maxHouse B) := by
   have hH0 : 0 < maxHouse B := lt_of_lt_of_le one_pos (oneLeMaxHouse B)
-  have differentiableOnEqExp : 0 ≤ Real.log (maxHouse B) := Real.log_nonneg (oneLeMaxHouse B)
+  have argumentInProof_397 : 0 ≤ Real.log (maxHouse B) := Real.log_nonneg (oneLeMaxHouse B)
   refine logBound_21 _ (by positivity) ?_
   have h := houseLeCard (B f) (fun i j => houseLeMaxHouse_2 B f i j)
   rw [Fintype.card_fin] at h
@@ -372,7 +372,7 @@ private theorem detLeCard_3 {q N : ℕ} (B : Fin q → Matrix (Fin N) (Fin N) (�
 end Field
 
 theorem countablePolynomialHNsubH : CountablePolynomialCondition := by
-  intro spanBoundSubmodule cN countablePolynomial haveILimUnder onePointData sigmaInProof_5 countablePolynomialHNsubH_4 countablePolynomialHNsubH_3 hNsubH N q d t u hN F _ _ hd B hdetImpl T infinitePlaceInProof_42 submoduleZMod_2 y hli c a J hc1 hc2Impl
+  intro spanBoundSubmodule cN countablePolynomial haveILimUnder onePointData sigmaInProof_5 countablePolynomialHNsubH_4 countablePolynomialHNsubH_3 hNsubH N q d t u hN F _ _ hd B hdetImpl T infinitePlaceInProof_42 argumentInProof_439 y hli c a J hc1 hc2Impl
     mulLeAdd hT2Impl hLogBound_63 hordImpl hinf hfin hvol hJImpl ξ hξ hGt_13 hOrderEmbOfFin_3
   have hd1Impl : 1 ≤ d := hd ▸ Module.finrank_pos
   have hdisc : 0 ≤ Real.log |(discr F : ℝ)| :=
@@ -393,7 +393,7 @@ theorem countablePolynomialHNsubH : CountablePolynomialCondition := by
   have hJ0Impl : 0 ≤ J := by linarith
   obtain ⟨num, ε, θ, hI⟩ := haveILimUnder N q d t u hN F hd B hdetImpl infinitePlaceInProof_42 y hli c J hc1 hc2Impl hinf (hcF _ (by omega))
   obtain ⟨mvPolynomialEqDet, y', A, M, hF⟩ :=
-    onePointData N q d t u hN F hd B hdetImpl T submoduleZMod_2 y hli a J mulLeAdd hT2Impl hLogBound_63 hordImpl hfin hI.hAddBound_8 (hcF _ (by omega))
+    onePointData N q d t u hN F hd B hdetImpl T argumentInProof_439 y hli a J mulLeAdd hT2Impl hLogBound_63 hordImpl hfin hI.hAddBound_8 (hcF _ (by omega))
   obtain ⟨j₁, j₂, jjImpl, M₀, a', cc, gg, s₀, t₀, h', hP⟩ :=
     sigmaInProof_5 N q d t u hN F hd B y hli J hI.hAddBound_8 (hcF _ (by omega)) ξ hξ hGt_13 hOrderEmbOfFin_3
   have hN' : (2 : ℝ) ≤ N := by exact_mod_cast hN
@@ -448,21 +448,21 @@ theorem countablePolynomialHNsubH : CountablePolynomialCondition := by
     cases j with
     | zero =>
       have hz : inlInr_68 B (matrixWittVector num infinitePlaceInProof_42) y ε θ mvPolynomialEqDet y' A a' cc gg s₀ t₀ (comapIdentity_9 0) =
-          (∑ ρ, ε ρ) ^ kappa13 N q d t * θ * ∏ g, mvPolynomialEqDet g ^ arithmeticRoth_7 N q t g := rfl
+          (∑ ρ, ε ρ) ^ kappa13 N q d t * θ * ∏ g, mvPolynomialEqDet g ^ indexExponent N q t g := rfl
       rw [hz]
-      have hφ : modularFormCard.varLocalHeight ((∑ ρ, ε ρ) ^ kappa13 N q d t * θ * ∏ g, mvPolynomialEqDet g ^ arithmeticRoth_7 N q t g) ≤ (kappa21 N q d t : ℝ) * J :=
+      have hφ : modularFormCard.varLocalHeight ((∑ ρ, ε ρ) ^ kappa13 N q d t * θ * ∏ g, mvPolynomialEqDet g ^ indexExponent N q t g) ≤ (kappa21 N q d t : ℝ) * J :=
         hsize (InrCarrierCarrier.existsMatrixTrace)
       have finsuppSingle_54 : Algebra.norm ℤ ((∑ ρ, ε ρ) ^ kappa13 N q d t * θ) ≠ 0 := Algebra.norm_ne_zero_iff.2 hI.valueNeZero_46
       have hu0 : ∀ g, Algebra.norm ℤ (mvPolynomialEqDet g) ≠ 0 := fun g => Algebra.norm_ne_zero_iff.2 (hF.valueNeZero_17 g)
-      have hnorm : (Algebra.norm ℤ ((∑ ρ, ε ρ) ^ kappa13 N q d t * θ * ∏ g, mvPolynomialEqDet g ^ arithmeticRoth_7 N q t g) : ℝ) =
+      have hnorm : (Algebra.norm ℤ ((∑ ρ, ε ρ) ^ kappa13 N q d t * θ * ∏ g, mvPolynomialEqDet g ^ indexExponent N q t g) : ℝ) =
           (Algebra.norm ℤ ((∑ ρ, ε ρ) ^ kappa13 N q d t * θ) : ℝ) *
-            ∏ g, ((Algebra.norm ℤ (mvPolynomialEqDet g) : ℤ) : ℝ) ^ arithmeticRoth_7 N q t g := by
+            ∏ g, ((Algebra.norm ℤ (mvPolynomialEqDet g) : ℤ) : ℝ) ^ indexExponent N q t g := by
         simp only [map_mul, map_prod, map_pow]
         push_cast
         ring
       have hsum : Real.log |(Algebra.norm ℤ ((∑ ρ, ε ρ) ^ kappa13 N q d t * θ) : ℝ)| +
-          ∑ g, (arithmeticRoth_7 N q t g : ℝ) * Real.log |(Algebra.norm ℤ (mvPolynomialEqDet g) : ℝ)| ≤
-          intLogHeight (Algebra.norm ℤ ((∑ ρ, ε ρ) ^ kappa13 N q d t * θ * ∏ g, mvPolynomialEqDet g ^ arithmeticRoth_7 N q t g)) := by
+          ∑ g, (indexExponent N q t g : ℝ) * Real.log |(Algebra.norm ℤ (mvPolynomialEqDet g) : ℝ)| ≤
+          intLogHeight (Algebra.norm ℤ ((∑ ρ, ε ρ) ^ kappa13 N q d t * θ * ∏ g, mvPolynomialEqDet g ^ indexExponent N q t g)) := by
         refine le_trans (le_of_eq ?_) (logBound_61 _)
         rw [hnorm]
         simp only [Real.log_abs]
@@ -471,8 +471,8 @@ theorem countablePolynomialHNsubH : CountablePolynomialCondition := by
           Real.log_prod (fun g _ => pow_ne_zero _ (by exact_mod_cast hu0 g))]
         simp only [Real.log_pow]
       refine ⟨?_, countablePolynomialHNsubH_4 N q d t u _ _ _ _ _ J hN hd1Impl (by linarith) hvol hI.realInProof_23 hF.mvPolynomialInProof_4 hsum⟩
-      calc intLogHeight (Algebra.norm ℤ ((∑ ρ, ε ρ) ^ kappa13 N q d t * θ * ∏ g, mvPolynomialEqDet g ^ arithmeticRoth_7 N q t g))
-          ≤ d * modularFormCard.varLocalHeight ((∑ ρ, ε ρ) ^ kappa13 N q d t * θ * ∏ g, mvPolynomialEqDet g ^ arithmeticRoth_7 N q t g) := (hNsubH d F hd _).1
+      calc intLogHeight (Algebra.norm ℤ ((∑ ρ, ε ρ) ^ kappa13 N q d t * θ * ∏ g, mvPolynomialEqDet g ^ indexExponent N q t g))
+          ≤ d * modularFormCard.varLocalHeight ((∑ ρ, ε ρ) ^ kappa13 N q d t * θ * ∏ g, mvPolynomialEqDet g ^ indexExponent N q t g) := (hNsubH d F hd _).1
         _ ≤ d * ((kappa21 N q d t : ℝ) * J) := mul_le_mul_of_nonneg_left hφ (Nat.cast_nonneg _)
         _ = ((d * kappa21 N q d t : ℕ) : ℝ) * J := by push_cast; ring
         _ ≤ _ := hValueEqZero_15 _ hDistBound_9

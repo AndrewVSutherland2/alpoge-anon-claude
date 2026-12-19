@@ -99,7 +99,7 @@ open LiftConditionLiftCondition_2
 
 theorem valuationConditionJump : CorollariesCurvesCondition_17 := by
   intro hBaseChangeIdentity_3 finsuppSingle_53 hframesInProof hred hSpanGtWithLp _ G G' hJImpl hrep F K _ _ _ _ P₀ t₀ y₀ g H hK hP₀ hdegImpl hH
-  have hG : ValuationCondition G := hJImpl.1
+  have hG : IsGrowthFunction G := hJImpl.1
   have lamTop : jump G g ≤ G' g := by simpa using hJImpl.2 g
   obtain ⟨-, -, -, hmono, -, -, -, -, hpowImpl, -, -⟩ := hframesInProof G hG
   have h3 : G^[3] g ≤ jump G g :=

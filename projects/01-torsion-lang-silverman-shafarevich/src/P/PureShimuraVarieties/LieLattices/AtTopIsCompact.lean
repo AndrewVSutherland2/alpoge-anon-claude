@@ -7,7 +7,7 @@ noncomputable section
 namespace PureShimura.AutomorphicForms
 open Matrix Complex Filter Topology Metric
 open SiegelModularVarieties (IdealIndRenameBindData ex)
-open SiegelModularVarieties.SequenceOfBlowupsCondition (HsInProof zilberPinkHeightsIdentity AnalyticOnNhdMatrixCondition matrixInProof_35 PolynomialMvPolynomialCondition_2)
+open SiegelModularVarieties.SequenceOfBlowupsCondition (HsInProof halfPlaneWeight AnalyticOnNhdMatrixCondition matrixInProof_35 PolynomialMvPolynomialCondition_2)
 
 section
 variable (D : Dt)
@@ -34,12 +34,12 @@ def BasisAevalIdentityCondition : Prop := ∀ D : Dt,
   (∀ g, N.IsUnitCondition D g → ∀ x ∈ D.X, ∀ y, N.ComapIdentitySubmoduleCondition D g x y → D.castGt g x ≠ 0 ∧ (∀ g', D.castGt (g' * g) x = D.castGt g' y * D.castGt g x) ∧
     cardEqT D y * ‖D.castGt g x‖ ^ 2 = ‖D.castGt (kroneckerMapEqTrace D x * (g.map star)⁻¹ * g) x‖) ∧
   (∀ g, StarCastGtCondition D g → StarCastGtCondition D g⁻¹ ∧ ∀ y ∈ D.X, N.ComapIdentitySubmoduleCondition D (g.map ofReal) y (g *ᵥ y)) ∧
-  (∀ γ, ArithmeticActionCondition_2 D.L D.y₀ γ → StarCastGtCondition D (γ.1.map (Int.cast : ℤ → ℝ))) ∧
+  (∀ γ, IsAut D.L D.y₀ γ → StarCastGtCondition D (γ.1.map (Int.cast : ℤ → ℝ))) ∧
   (∀ x ∈ D.X, ∀ y ∈ D.X, x ≠ y → cardEqT D x * cardEqT D y < ‖D.castGt (kroneckerMapEqTrace D x) y‖ ^ 2) ∧
   ∃ (C : ℝ) (c : ℕ), (∀ y ∈ D.X, 0 < cardEqT D y ∧ cardEqT D y ≤ 1 ∧ ‖y‖ * cardEqT D y ≤ C ∧ 1 ≤ C * (1 + ‖y‖) ^ c * cardEqT D y ∧
     ‖D.co D.y₀ y‖ ≤ C) ∧ ∀ g, StarCastGtCondition D g → ∀ i j, |g i j| ≤ C * (1 + ‖g *ᵥ D.y₀‖) ∧ |g⁻¹ i j| ≤ C * (1 + ‖g *ᵥ D.y₀‖)
 def MapsToAnalyticOnNhdCondition : Prop := ∀ (D : Dt) (β : ℂ → MatrixMvPolynomialCondition D.n ℝ), Set.MapsTo β HsInProof D.X →
-  AnalyticOnNhd ℂ (fun u => D.co D.y₀ (β u)) HsInProof → ∃ (C : ℝ) (c : ℕ), ∀ u ∈ HsInProof, ‖β u‖ ≤ C * zilberPinkHeightsIdentity u ^ c
+  AnalyticOnNhd ℂ (fun u => D.co D.y₀ (β u)) HsInProof → ∃ (C : ℝ) (c : ℕ), ∀ u ∈ HsInProof, ‖β u‖ ≤ C * halfPlaneWeight u ^ c
 def UltrafilterFilterCondition_2 : Prop := ∀ (D : Dt) P (c : ℝ) U y₁ (𝒰 : Ultrafilter (MatrixMvPolynomialCondition D.n ℝ)), 0 < c → D.SubSubmoduleCondition U y₁ →
   (∀ᶠ y in (𝒰 : Filter _), y ∈ D.submoduleSubmodule U y₁ ∧ D.KillingFormToSubmoduleCondition P c y) → ∃ (a b : D.IsCompactIndLinearIndependentYData) (x₀ h : MatrixMvPolynomialCondition D.n ℝ), MemTriSubalgebraGtAtTopData b x₀ h ∧
     (∀ j, zeroLocusGt (a.N j) ∈ U ∧ ad D.L ℝ h *ᵥ isAdicCompleteIdeal (zeroLocusGt (a.N j)) = isAdicCompleteIdeal (zeroLocusGt (a.N j))) ∧ a.K ⊆ D.submoduleSubmodule U y₁ ∧ x₀ ∈ a.K ∧
@@ -66,14 +66,14 @@ def CastGtCardCondition : Prop := ∀ (D : Dt) (ι : Type) (g : ι → FlipCondi
       ∑' i : {i // i ∉ s}, ‖f i y / D.castGt (g i) y ^ k‖ ≤ ε
 def SubringExtCastGtCondition : Prop := ∀ (D : Dt) (b : D.IsCompactIndLinearIndependentYData) x₀ h, MemTriSubalgebraGtAtTopData b x₀ h → ∃ (g : FlipCondition D.n ℂ) (C : ℝ) (c : ℕ),
   (∀ z, D.natDegreeNeEval_2 D.y₀ * g * D.e2 (b.subringExt z) = D.natDegreeNeEval_2 D.y₀ * g) ∧ ∀ y ∈ D.X,
-    (∀ γ, ArithmeticActionCondition_2 D.L D.y₀ γ → 1 ≤ C * (1 + ‖y‖) ^ c * ‖D.castGt (g * adjoinEqA D γ) y‖) ∧ ∀ T : ℝ, 1 ≤ T → ∀ s : Finset (D.X → ℂ),
-      (∀ φ ∈ s, ∃ γ, ArithmeticActionCondition_2 D.L D.y₀ γ ∧ (φ = fun x => D.castGt (g * adjoinEqA D γ) x.1) ∧ ‖D.castGt (g * adjoinEqA D γ) y‖ ≤ T) →
+    (∀ γ, IsAut D.L D.y₀ γ → 1 ≤ C * (1 + ‖y‖) ^ c * ‖D.castGt (g * adjoinEqA D γ) y‖) ∧ ∀ T : ℝ, 1 ≤ T → ∀ s : Finset (D.X → ℂ),
+      (∀ φ ∈ s, ∃ γ, IsAut D.L D.y₀ γ ∧ (φ = fun x => D.castGt (g * adjoinEqA D γ) x.1) ∧ ‖D.castGt (g * adjoinEqA D γ) y‖ ≤ T) →
         (s.card : ℝ) ≤ C * ((1 + ‖y‖) * T) ^ c
 def SubmoduleSubmoduleSubringCondition : Prop := ∀ (D : Dt) (M : ℕ) P (c : ℝ) U y₁, 0 < M → 0 < c → D.SubSubmoduleCondition U y₁ → ∃ 𝒞 : Set D.IsCompactIndLinearIndependentYData, 𝒞.Finite ∧
   (∀ y ∈ D.submoduleSubmodule U y₁, D.KillingFormToSubmoduleCondition P c y → ∃ a ∈ 𝒞, y ∈ a.set) ∧
   ∀ a ∈ 𝒞, a.K ⊆ D.submoduleSubmodule U y₁ ∧ (∀ j, zeroLocusGt (a.N j) ∈ U) ∧ ∃ k f, 0 < k ∧ D.subringInProof_4 M k f ∧ SubmoduleCondition a k f
 def SubalgebraCastGtCondition : Prop := ∀ D : Dt, (∃ 𝓜 : Subalgebra ℂ (MatrixMvPolynomialCondition D.n ℝ → ℂ), ∀ f, f ∈ 𝓜 ↔ f ∈ D.castGtDet) ∧ (∀ g, D.castGt g ∈ D.castGtDet) ∧
-  ∀ γ k f, ArithmeticActionCondition_2 D.L D.y₀ γ → (f ∈ D.castGtDet → idealInProof D γ k f ∈ D.castGtDet) ∧ (∀ M, D.subringInProof_4 M k f → D.subringInProof_4 M k (idealInProof D γ k f)) ∧
+  ∀ γ k f, IsAut D.L D.y₀ γ → (f ∈ D.castGtDet → idealInProof D γ k f ∈ D.castGtDet) ∧ (∀ M, D.subringInProof_4 M k f → D.subringInProof_4 M k (idealInProof D γ k f)) ∧
     (Bd D k f → Bd D k (idealInProof D γ k f))
 def IsCompactIsOpenCondition : Prop := ∀ (D : Dt) (M : ℕ) (a : D.IsCompactIndLinearIndependentYData) K, 0 < M → IsCompact K → K ⊆ D.X → ∃ η > 0, ∃ O, IsOpen O ∧
   D.co D.y₀ '' K ⊆ O ∧ (∀ x ∈ D.X, D.co D.y₀ x ∈ O → ∀ z, (∀ j, -η < (z j).im) → ∃ y, D.subringInProof_7 (a.subringExt z) x y) ∧

@@ -1,7 +1,7 @@
 module
 
 public import P.BinaryFormInterpolation.NodeTaylorMatrices.SubmoduleSystemIdentity
-public import P.BinaryFormInterpolation.NodeTaylorMatrices.DegBound
+public import P.BinaryFormInterpolation.NodeTaylorMatrices.DirectSumBound3
 public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.AddBound
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.IntegralFinsetSumMeasureBotUnique
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.DirectedE
@@ -9,7 +9,7 @@ public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.Matrix2
 public import P.Framework.SubmoduleSystems.LatticeSystemsAndDegrees.RelBound
 public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.SubBound
 public import P.GaloisGaussianGeometry.BaseGeometryExistence.HdiagDiagonal
-public import P.Framework.GaussianModels.StepRankIntegrals.MatrixEqInl
+public import P.Framework.GaussianModels.StepRankIntegrals.ColumnImageBound5
 public import P.Framework.SubmoduleSystems.LatticeSystemsAndDegrees.FromRowsFromCols
 
 @[expose] public section
@@ -98,13 +98,13 @@ theorem degBoundInProof_15 (d : ArakelovDegree A) (hk : 1 ≤ k) (E : Arithmetic
     fun p => (E.fin p.1).2 _
   have hSEqRange : A.IsStepGenerated (ArithmeticGaussianGeometry.directSumSubspace (subInProof_20 E s n (2 * ∑ v, s v + 1)) Z) :=
     ArithmeticGaussianGeometry.submoduleSystemDirectSumSubmodules (submoduleSystemFin_2 E s n _) (ArithmeticGaussianGeometry.submoduleSystem hPointIdentity)
-  have hSubmoduleSystemEqBy : A.IsStepGenerated (SubmoduleSystem.Sub.pow (Fin (2 * ∑ v, s v + 1) ⊕ (Σ v, Fin (s v))) (W (n + 2))) := by
+  have argumentInProof_370 : A.IsStepGenerated (SubmoduleSystem.Sub.pow (Fin (2 * ∑ v, s v + 1) ⊕ (Σ v, Fin (s v))) (W (n + 2))) := by
     rw [← BinaryForms.ValCastSuccValSuccTheory.univSub]
     exact ArithmeticGaussianGeometry.submoduleSystem fun _ => hW.word _
   have hle : SubmoduleSystem.Sub.pow (Fin (2 * ∑ v, s v + 1) ⊕ (Σ v, Fin (s v))) (W (n + 2)) ≤
       ArithmeticGaussianGeometry.directSumSubspace (subInProof_20 E s n (2 * ∑ v, s v + 1)) Z := by
-    rw [SubmoduleSystem.Sub.directSumSubmodulesIdentity_2]
-    refine SubmoduleSystem.Sub.directSumSubmodulesBound (le_iInf fun v => submoduleSystemBound_19 E v _ _ fun i => ?_) ?_
+    rw [SubmoduleSystem.Sub.directSumIdentity_2]
+    refine SubmoduleSystem.Sub.directSumBound (le_iInf fun v => submoduleSystemBound_19 E v _ _ fun i => ?_) ?_
     · have h1 : W (n + 2) ≤ W (n + 1) := hW.anti (by omega)
       have h2 := hW.le v n
       have h3 : (E.z v).step ((n : ℝ) * s v) ≤ (E.z v).step (((n * s v : ℤ) : ℝ) - (i : ℕ)) :=
@@ -121,7 +121,7 @@ theorem degBoundInProof_15 (d : ArakelovDegree A) (hk : 1 ≤ k) (E : Arithmetic
     push_cast
     exact hN
   have hN1 : 1 ≤ (2 * E.H) ^ (3 * ∑ v, s v) := Nat.one_le_pow _ _ (by omega)
-  have hrel := degBoundInProof_6 d hSEqRange hSubmoduleSystemEqBy hle subalgebraInProof_8 hinj hN1 hN'
+  have hrel := degBoundInProof_6 d hSEqRange argumentInProof_370 hle subalgebraInProof_8 hinj hN1 hN'
   rw [monicInProof_33] at hrel
   have hcard : Fintype.card (Fin (2 * ∑ v, s v + 1) ⊕ (Σ v, Fin (s v))) = 2 * ∑ v, s v + 1 + ∑ v, s v := by
     simp [Fintype.card_sum, Fintype.card_sigma]
@@ -146,7 +146,7 @@ theorem degBoundInProof_15 (d : ArakelovDegree A) (hk : 1 ≤ k) (E : Arithmetic
     rw [d.directSum _ _ (submoduleSystemFin_2 E s n _) (ArithmeticGaussianGeometry.submoduleSystem hPointIdentity), d.degIdentity_3 hPointIdentity]
   have hLogEqMulZero : FiniteMassSubmoduleSystem.rank (ArithmeticGaussianGeometry.directSumSubspace (subInProof_20 E s n (2 * ∑ v, s v + 1)) Z) ≤
       ((2 * ∑ v, s v + 1 + ∑ v, s v : ℕ) : ℝ) * FiniteMassSubmoduleSystem.rank (W (n - 3)) := supportMonomialLeSum hk E hW n
-  have hSubmoduleSystemIdentity : FiniteMassSubmoduleSystem.rank (SubmoduleSystem.Sub.pow (Fin (2 * ∑ v, s v + 1) ⊕ (Σ v, Fin (s v))) (W (n + 2))) =
+  have argumentInProof_373 : FiniteMassSubmoduleSystem.rank (SubmoduleSystem.Sub.pow (Fin (2 * ∑ v, s v + 1) ⊕ (Σ v, Fin (s v))) (W (n + 2))) =
       ((2 * ∑ v, s v + 1 + ∑ v, s v : ℕ) : ℝ) * FiniteMassSubmoduleSystem.rank (W (n + 2)) := by
     rw [FiniteMassSubmoduleSystem.subEqCard_2, hcard]
   have hLogBound_38 : Real.log (((2 * E.H) ^ (3 * ∑ v, s v) : ℕ) : ℝ) = (3 * ∑ v, s v : ℕ) * Real.log (2 * E.H) := by
@@ -171,7 +171,7 @@ theorem degBoundInProof_15 (d : ArakelovDegree A) (hk : 1 ≤ k) (E : Arithmetic
       FiniteMassSubmoduleSystem.rank (SubmoduleSystem.Sub.pow (Fin (2 * ∑ v, s v + 1) ⊕ (Σ v, Fin (s v))) (W (n + 2)))) *
         Real.log (((2 * E.H) ^ (3 * ∑ v, s v) : ℕ) : ℝ) ≤
       12 * ((∑ v, s v : ℕ) : ℝ) ^ 2 * Real.log (2 * E.H) * (FiniteMassSubmoduleSystem.rank (W (n - 3)) - FiniteMassSubmoduleSystem.rank (W (n + 2))) := by
-    rw [hLogBound_38, hSubmoduleSystemIdentity]
+    rw [hLogBound_38, argumentInProof_373]
     have hsg : (1 : ℝ) ≤ (∑ v, s v : ℕ) := by exact_mod_cast hOneLeSqrtIdentity
     have hl : FiniteMassSubmoduleSystem.rank (ArithmeticGaussianGeometry.directSumSubspace (subInProof_20 E s n (2 * ∑ v, s v + 1)) Z) -
         ((2 * ∑ v, s v + 1 + ∑ v, s v : ℕ) : ℝ) * FiniteMassSubmoduleSystem.rank (W (n + 2)) ≤

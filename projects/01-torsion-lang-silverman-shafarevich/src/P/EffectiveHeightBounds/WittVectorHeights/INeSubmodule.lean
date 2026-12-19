@@ -107,7 +107,7 @@ theorem logIdentity_90 {ι : Type*} [Fintype ι] {y : ι → 𝓞 L} (hy : y ≠
   have h₁ := NumberField.absNorm_mul_finprod_finitePlace_eq_one hy
   have inlInr : ((Ideal.absNorm (Ideal.span (Set.range y)) : ℕ) : ℝ) ≠ 0 := left_ne_zero_of_mul_eq_one h₁
   have hF0 := right_ne_zero_of_mul_eq_one h₁
-  have differentiableOnEqExp : Real.log (Ideal.absNorm (Ideal.span (Set.range y))) +
+  have argumentInProof_397 : Real.log (Ideal.absNorm (Ideal.span (Set.range y))) +
       Real.log (∏ᶠ v : FinitePlace L, ⨆ i, v (y i)) = 0 := by
     rw [← Real.log_mul inlInr hF0, h₁, Real.log_one]
   have hpos : ∀ v : InfinitePlace L, 0 < ⨆ i, v (y i : L) := fun v => by

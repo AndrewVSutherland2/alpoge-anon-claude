@@ -118,12 +118,12 @@ lemma valuationIdentity_144 {m : ℕ} (z : Fin m → K)
     (hz : ∀ P : MvPolynomial (Fin m) ℚ, P ≠ 0 → O.valuation (aeval z P) = 1)
     (π₀ : K) (h0 : π₀ ≠ 0) (h1 : O.valuation π₀ < 1) (l : K)
     (hl : l ∈ IntermediateField.adjoin ℚ (Set.range (fun o : Option (Fin m) => o.elim π₀ z)))
-    (hAlgebraMapNeZero : l ≠ 0) : ∃ k : ℤ, O.valuation l = O.valuation π₀ ^ k := by
+    (argumentInProof_405 : l ≠ 0) : ∃ k : ℤ, O.valuation l = O.valuation π₀ ^ k := by
   obtain ⟨r, hr, s, hs, rfl⟩ := IntermediateField.mem_adjoin_iff_div.1 hl
   rw [Algebra.adjoin_range_eq_range_aeval] at hr hs
   obtain ⟨P, rfl⟩ := hr
   obtain ⟨R, rfl⟩ := hs
-  obtain ⟨hP, hR⟩ := div_ne_zero_iff.1 hAlgebraMapNeZero
+  obtain ⟨hP, hR⟩ := div_ne_zero_iff.1 argumentInProof_405
   obtain ⟨a, ha⟩ := valuationIdentity_161 O z hz π₀ h0 h1 P (by rintro rfl; exact hP (map_zero _))
   obtain ⟨b, hb⟩ := valuationIdentity_161 O z hz π₀ h0 h1 R (by rintro rfl; exact hR (map_zero _))
   refine ⟨(a : ℤ) - b, ?_⟩
@@ -200,8 +200,8 @@ theorem finitePlaceMaximalIdeal : NumberFieldFinitePlaceCondition_2 := by
   have hex : ∃ k : ℕ, ∃ x : X.K, x ≠ 0 ∧ O.valuation x < 1 ∧
       O.valuation x ^ N = O.valuation π₀ ^ (k : ℤ) :=
     ⟨N, π₀, h0, h1, by rw [zpow_natCast]⟩
-  obtain ⟨π, hValueNeZero, primrecSuccPolynomial, hFindSpec⟩ := Nat.find_spec hex
-  refine ⟨π, hValueNeZero, primrecSuccPolynomial, fun y hy => ?_⟩
+  obtain ⟨π, argumentInProof_428, primrecSuccPolynomial, hFindSpec⟩ := Nat.find_spec hex
+  refine ⟨π, argumentInProof_428, primrecSuccPolynomial, fun y hy => ?_⟩
   by_cases hy0 : y = 0
   · rw [hy0, zero_div]
     exact O.zero_mem

@@ -23,9 +23,9 @@ theorem heightLogHeight {κ : Type} [Fintype κ] {w : κ → k} {c : κ} (e : w 
 theorem existsMvPolynomialMonic (f3Impl : ThetaFunctions.hscalarImpl) {D : Dt} {C : D.BaseBaseIsAlgebraicYData} {y : MatrixMvPolynomialCondition D.n ℝ} (h : C.subalgebraInProof k y) {c₁ : Fin (C.r 3)} (n : C.θ 3 y c₁ ≠ 0) {η : ℝ}
     (hValuePos_3 : 0 ≤ η) (b : sInfAlg (totalDegreeEqAeval (C.θ 3) c₁ y) * finrank ℚ k ≤ η) : C.DerivationMvPolynomialCondition k y η := by
   obtain ⟨w, hw⟩ : ∃ w : Fin (C.r 3) → k, totalDegreeEqAeval (C.θ 3) c₁ y = fun i => (w i : ℂ) := ⟨fun i => ⟨_, h.2.2.2 i c₁⟩, rfl⟩
-  have finsuppStrictBound : w ≠ 0 := fun z => div_ne_zero n n ((congrFun hw c₁).trans (by rw [z]; rfl))
-  obtain ⟨s, s0, hs⟩ := f3Impl k _ w finsuppStrictBound
-  rw [hw, finrankEqHeight h0 finsuppStrictBound] at b
+  have argumentInProof_399 : w ≠ 0 := fun z => div_ne_zero n n ((congrFun hw c₁).trans (by rw [z]; rfl))
+  obtain ⟨s, s0, hs⟩ := f3Impl k _ w argumentInProof_399
+  rw [hw, finrankEqHeight h0 argumentInProof_399] at b
   refine ⟨hValuePos_3, s / C.θ 3 y c₁, div_ne_zero (fun z => s0 (Subtype.ext z)) n, fun i => ?_⟩
   have e : s / C.θ 3 y c₁ * C.θ 3 y i = algebraMap k ℂ (s * w i) := by
     rw [map_mul, div_mul_eq_mul_div, mul_div_assoc]

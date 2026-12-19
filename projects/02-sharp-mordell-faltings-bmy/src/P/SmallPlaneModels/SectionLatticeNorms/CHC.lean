@@ -19,7 +19,7 @@ def NumberFieldFinrankCondition_281 (m d c : ℕ) : Prop :=
         SubmoduleInfinitePlaceLamNormLeData N M u lam N₀ C ∧ 1 ≤ C ∧
         (N₀ : ℝ) ≤ c * ((discr K).natAbs : ℝ) ^ c ∧ C ≤ c * ((discr K).natAbs : ℝ) ^ c
 
-theorem NumberFieldFinrankCondition_281.succImpl {G : ℕ → ℕ} (hG : ValuationCondition G) {m d c : ℕ} (hm : m ≤ c) (hd : d ≤ c)
+theorem NumberFieldFinrankCondition_281.succImpl {G : ℕ → ℕ} (hG : IsGrowthFunction G) {m d c : ℕ} (hm : m ≤ c) (hd : d ≤ c)
     (h : NumberFieldFinrankCondition_281 m d c) : NumberFieldFinrankCondition_281 (m + 1) d (G^[18] c) := by
   have hdc := hd
   have hmcImpl := hm
@@ -32,15 +32,15 @@ theorem NumberFieldFinrankCondition_281.succImpl {G : ℕ → ℕ} (hG : Valuati
   have hD := discrBound_3 K
   set D : ℝ := ((discr K).natAbs : ℝ) with denInProof_12
   have hnt : Nontrivial E := Module.nontrivial_of_finrank_pos (by rw [hE]; omega)
-  obtain ⟨f, hfM, rEqZero, lam, hlam, hfleImpl, hminImpl⟩ := 
+  obtain ⟨f, hfM, argumentInProof_438, lam, hlam, hfleImpl, hminImpl⟩ := 
     hspanFinBasis biUnionRepr K E N M hFG hspanImpl hnt
-  obtain ⟨I, I₁, hHnorm_3, hI₁, hnorm, hint⟩ := fractionalIdealMultipliers biUnionRepr K E M f hFG hfM rEqZero
+  obtain ⟨I, I₁, hHnorm_3, hI₁, hnorm, hint⟩ := fractionalIdealMultipliers biUnionRepr K E M f hFG hfM argumentInProof_438
   obtain ⟨hCInProof_12, hbal_2⟩ := 
-    lamDiscr infinitePlaceToNNReal K E N M f lam I I₁ rEqZero hlam hHnorm_3 hnorm hfleImpl hminImpl
+    lamDiscr infinitePlaceToNNReal K E N M f lam I I₁ argumentInProof_438 hlam hHnorm_3 hnorm hfleImpl hminImpl
   obtain ⟨N', hq1Impl, hq2Impl⟩ := submoduleSpanYBound K E N f
   have hEImpl : finrank K (E ⧸ Submodule.span K {f}) = m := by
     have h1 := Submodule.finrank_quotient_add_finrank (Submodule.span K {f})
-    rw [finrank_span_singleton rEqZero, hE] at h1
+    rw [finrank_span_singleton argumentInProof_438, hE] at h1
     omega
   have hIsMaxOrderIndexSetEqHbest : (submoduleSpanInProof_6 M f).FG := hFG.map _
   have hspan' :
@@ -56,7 +56,7 @@ theorem NumberFieldFinrankCondition_281.succImpl {G : ℕ → ℕ} (hG : Valuati
   rw [hd] at hProjectiveVarietiesBound
   have hcard : Fintype.card ι = m := by
     rw [← hEImpl, Module.finrank_eq_card_basis b']
-  obtain ⟨b, hb0Impl, hHbHlift, hbMImpl, hNormIdentity_11⟩ := hbHlift K E N M f κ N' b' schemeInProof_21 hfM rEqZero hq2Impl hHint_4
+  obtain ⟨b, hb0Impl, hHbHlift, hbMImpl, hNormIdentity_11⟩ := hbHlift K E N M f κ N' b' schemeInProof_21 hfM argumentInProof_438 hq2Impl hHint_4
   set Q : ℕ := ⌈8 * κ⌉₊ ^ d with hQ
   have hlowImpl : ∀ a, lam ≤ 8 * Q * C' * mvPolynomialInProof_1020 a := by
     intro a

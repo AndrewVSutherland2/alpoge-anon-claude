@@ -9,10 +9,10 @@ open AbcStatement NumberField Height MvPolynomial Module
 
 namespace LiftCondition_52
 
-theorem mulLePow_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b ≤ G b :=
+theorem mulLePow_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b :=
   ((Nat.le_add_right b 2).trans (Nat.le_self_pow (by omega) (b + 2))).trans (hG.2 b)
 
-theorem mulBoundInProof_502 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : 3 * b ≤ G b := by
+theorem mulBoundInProof_502 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : 3 * b ≤ G b := by
   have h1 : 3 * b ≤ (b + 2) ^ 2 := by nlinarith
   have h2 : (b + 2) ^ 2 ≤ (b + 2) ^ (b + 2) := Nat.pow_le_pow_right (by omega) (by omega)
   exact h1.trans (h2.trans (hG.2 b))

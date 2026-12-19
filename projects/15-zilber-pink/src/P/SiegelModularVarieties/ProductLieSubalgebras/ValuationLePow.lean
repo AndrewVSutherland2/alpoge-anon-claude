@@ -45,11 +45,11 @@ theorem frameInProof.aevalIffToSubmodule (F : frameInProof) {𝔮 : Lie (g + r)}
     obtain ⟨_, x⟩ := aevalIff_7.1 (a.2.1 A h)
     exact (F.coeffMembershipIdentity_6 x).choose_spec.choose_spec.1, (matrixIffSubmoduleMatrix (U := (idealValuationSubring 𝔮 a.2.1).toSubmodule)).1 (submoduleMatrixIff.2 fun l =>
       ⟨_, algebraMapIff_5.1 a.2.2 l, by rw [← F.coeffMembershipEqMatrix a.1]; rfl⟩)⟩
-theorem frameInProof.powIdentity_568 (F : frameInProof) {𝒯 : Set (Bool → Pt (g + r))} (h : ∀ T ∈ 𝒯, ∀ j, T j ∈ detEqUniv g r) {b} (hb : ∀ j, b j ∈ detEqUniv g r)
+theorem frameInProof.powIdentity_568 (F : frameInProof) {𝒯 : Set (Bool → Pt (g + r))} (h : ∀ T ∈ 𝒯, ∀ j, T j ∈ upperLeftSiegelDomain g r) {b} (hb : ∀ j, b j ∈ upperLeftSiegelDomain g r)
     (cl : b ∈ closure 𝒯) {𝔮 : Lie ((g + g) + (r + r))} (p : ∀ A ∈ 𝔮, LowLieCondition A) (ad : ∀ T ∈ 𝒯, OptimalSubvarieties.IntegralIdentityLogCondition 𝔮 (powIdentity_2 T)) : OptimalSubvarieties.IntegralIdentityLogCondition 𝔮 (powIdentity_2 b) := by
   have c1 : Continuous (mvPolynomialIdentity_20 : (Bool → matrixSymplecticGroup (g + r) ℂ) → _) :=
     ((continuous_apply false).matrix_fromBlocks continuous_const continuous_const (continuous_apply true)).matrix_reindex _ _
-  have co : ContinuousOn (fun (T : Bool → Pt (g + r)) j => grImpl (T j)) {τ | ∀ j, τ j ∈ detEqUniv g r} := continuousOn_pi.2 fun j =>
+  have co : ContinuousOn (fun (T : Bool → Pt (g + r)) j => grImpl (T j)) {τ | ∀ j, τ j ∈ upperLeftSiegelDomain g r} := continuousOn_pi.2 fun j =>
     F.continuousAtInProof_2.comp (continuous_apply j).continuousOn fun _ h => h j
   refine ⟨(F.fromRowsEq hb).1, p, (F.fromRowsEq hb).2 ▸ (OptimalSubvarieties.integralBound 𝔮).closed_of_finiteDimensional.closure_subset_iff.2 ?_
     (((c1.comp_continuousOn co b hb).mono h).mem_closure_image cl)⟩
@@ -59,7 +59,7 @@ theorem frameInProof.powIdentity_568 (F : frameInProof) {𝒯 : Set (Bool → Pt
 
 theorem subMemIntegralBound_2 (F : frameInProof) (addBound_3 : LieSubmoduleCondition) (dimInProof_2 : LieValuationPrimesCondition) {c : ℝ} {N X X₁ X₃ : ℕ} (h1 : LieIntegralBoundCondition_3 g r c N X) (h2 : LieValuationPrimesCondition_4 g c X X₁)
     (h3 : SubmoduleSpanCondition_55 (idealMvPowerSeries_2 (g + r) × idealMvPowerSeries_2 (g + r)) (Fintype.card (idealMvPowerSeries_2 g × idealMvPowerSeries_2 g) * (X₁ * X) + X₁ * X) X₃) {a β : Pt (g + r)}
-    (ha : a ∈ detEqUniv g r) (matrixInProof_6 : MorGtSubmoduleCondition c β) (ad : OptimalSubvarieties.IntegralIdentityLogCondition (closedBallMembership ⊥ a) β) (sz : TotalDegreeCondition (closedBallMembership ⊥ a) N) : ∃ 𝔠 : Lie (g + r), 𝔠 ≤ lieInProof_2 ⊥ a ∧
+    (ha : a ∈ upperLeftSiegelDomain g r) (matrixInProof_6 : MorGtSubmoduleCondition c β) (ad : OptimalSubvarieties.IntegralIdentityLogCondition (closedBallMembership ⊥ a) β) (sz : TotalDegreeCondition (closedBallMembership ⊥ a) N) : ∃ 𝔠 : Lie (g + r), 𝔠 ≤ lieInProof_2 ⊥ a ∧
       closedBallMembership ⊥ a ≤ 𝔠.normalizer ∧ (∀ T, OptimalSubvarieties.IntegralIdentityLogCondition (closedBallMembership ⊥ a) T → grImpl T - grImpl β ∈ OptimalSubvarieties.integralBound 𝔠) ∧
       SubmoduleSpanCondition 𝔠.toSubmodule (Fintype.card (idealMvPowerSeries_2 (g + r) × idealMvPowerSeries_2 (g + r)) * (X₃ * X)) := by
   obtain ⟨h, hb, e⟩ := h1 _ β matrixInProof_6 ad sz
@@ -173,7 +173,7 @@ theorem uLeCard {n : Type} [Fintype n] [DecidableEq n] {S W : Submodule ℚ (Mat
     refine Submodule.subset_span ⟨primrecGtUnpair _ a _ b, A * B - B * A, fun p q => (abs_sub _ _).trans ((add_le_add
       (sumLeCard_3 (fun t => a' p t) fun t => b' t q) (sumLeCard_3 (fun t => b' p t) fun t => a' t q)).trans (by exact_mod_cast this)), ?_⟩
     ext p q; simp [Matrix.mul_apply]
-  have finsuppStrictBound : W ≤ Z 0 := hW.trans (by
+  have argumentInProof_399 : W ≤ Z 0 := hW.trans (by
     rw [hZImpl, hβ, pow_zero, one_mul]
     refine Submodule.span_mono ?_
     rintro _ ⟨a, b⟩
@@ -190,7 +190,7 @@ theorem uLeCard {n : Type} [Fintype n] [DecidableEq n] {S W : Submodule ℚ (Mat
     omega
   refine ⟨U, u1, primrecGtUnpair, wittVector, ?_⟩
   rw [SubmoduleSpanCondition, ← hβ, ← hZImpl]
-  exact (wittVector (Z j) (finsuppStrictBound.trans (mono j.zero_le)) fun y hy u hu => j2Impl (st j y hy u hu)).trans (mono j1Impl)
+  exact (wittVector (Z j) (argumentInProof_399.trans (mono j.zero_le)) fun y hy u hu => j2Impl (st j y hy u hu)).trans (mono j1Impl)
 
 def valuationLePow (G X X₃ : ℕ) : ℕ := (2 * Fintype.card (idealMvPowerSeries_2 G) * (2 * (X₃ * X)) + 1) ^ Fintype.card (idealMvPowerSeries_2 G) ^ 2 * (2 * (X₃ * X))
 section
@@ -198,17 +198,17 @@ variable (F : frameInProof) (addBound_3 : LieSubmoduleCondition) (dimInProof_2 :
   (h1 : LieIntegralBoundCondition_3 (g + g) (r + r) c Y X) (h2 : LieValuationPrimesCondition_4 (g + g) c X X₁) (h3 : SubmoduleSpanCondition_55 (idealMvPowerSeries_2 ((g + g) + (r + r)) × idealMvPowerSeries_2 ((g + g) + (r + r)))
     (Fintype.card (idealMvPowerSeries_2 (g + g) × idealMvPowerSeries_2 (g + g)) * (X₁ * X) + X₁ * X) X₃)
 include F addBound_3 dimInProof_2 h1 h2 h3
-theorem powIdentityBound {b : Pt (g + r)} (matrixInProof_6 : MorGtSubmoduleCondition c b) {a : Bool → Pt (g + r)} (ha : ∀ j, a j ∈ detEqUniv g r) (sz : TotalDegreeCondition (closedBallMembership ⊥ (powIdentity_2 a)) Y)
+theorem powIdentityBound {b : Pt (g + r)} (matrixInProof_6 : MorGtSubmoduleCondition c b) {a : Bool → Pt (g + r)} (ha : ∀ j, a j ∈ upperLeftSiegelDomain g r) (sz : TotalDegreeCondition (closedBallMembership ⊥ (powIdentity_2 a)) Y)
     (ad : OptimalSubvarieties.IntegralIdentityLogCondition (closedBallMembership ⊥ (powIdentity_2 a)) (powIdentity_2 fun _ => b)) {𝔞 : Lie (g + r)} (sumLeMul : OptimalSubvarieties.SubSubmoduleCondition 𝔞 (a true))
     (x1 : grImpl (a true) - grImpl (a false) ∈ OptimalSubvarieties.integralBound 𝔞) : ∃ 𝔫, SubringAlgebraMapCondition (closedBallMembership ⊥ (powIdentity_2 a)) 1 𝔫 ∧ SubmoduleSpanCondition 𝔫.toSubmodule
       (valuationLePow (g + r) X (Fintype.card (idealMvPowerSeries_2 ((g + g) + (r + r)) × idealMvPowerSeries_2 ((g + g) + (r + r))) * X₃)) ∧ 𝔫 ≤ 𝔞 := by
-  have measureInProof_2 := F.fromRowsEq ha
-  obtain ⟨𝔠, c1, c2, c3Impl, ofNatCond⟩ := subMemIntegralBound_2 F addBound_3 dimInProof_2 h1 h2 h3 measureInProof_2.1 (((F.hCardBound_3 g r g r).1 b b).2.1 c matrixInProof_6 matrixInProof_6) ad sz
+  have argumentInProof_487 := F.fromRowsEq ha
+  obtain ⟨𝔠, c1, c2, c3Impl, ofNatCond⟩ := subMemIntegralBound_2 F addBound_3 dimInProof_2 h1 h2 h3 argumentInProof_487.1 (((F.hCardBound_3 g r g r).1 b b).2.1 c matrixInProof_6 matrixInProof_6) ad sz
   rw [← mul_assoc] at ofNatCond
   generalize Fintype.card (idealMvPowerSeries_2 ((g + g) + (r + r)) × idealMvPowerSeries_2 ((g + g) + (r + r))) * X₃ = Z at ofNatCond ⊢
-  have cf : 𝔠 ≤ ringHomBound 1 𝔞 := c1.trans (sup_le (F.subDepLeU measureInProof_2.1 (measureInProof_2.2 ▸ integralBoundIff_7.2 ⟨integralBoundLeLinearMap ((F.subDepIff sumLeMul.1 sumLeMul.2.1).1 sumLeMul)
+  have cf : 𝔠 ≤ ringHomBound 1 𝔞 := c1.trans (sup_le (F.subDepLeU argumentInProof_487.1 (argumentInProof_487.2 ▸ integralBoundIff_7.2 ⟨integralBoundLeLinearMap ((F.subDepIff sumLeMul.1 sumLeMul.2.1).1 sumLeMul)
     (F.subDep_2 sumLeMul.1).2.2, by rwa [xIdentity_13]⟩)) (botBound _))
-  have mulIdentity_5 : ∀ A ∈ 𝔠, ∃ t, ConeCondition t A := fun A h => aevalIff_7.1 ((F.lieInProof_15 measureInProof_2.1 subInProof_68).2.1 A (c1 h))
+  have mulIdentity_5 : ∀ A ∈ 𝔠, ∃ t, ConeCondition t A := fun A h => aevalIff_7.1 ((F.lieInProof_15 argumentInProof_487.1 subInProof_68).2.1 A (c1 h))
   have sp : ∀ (φ : matrixSymplecticGroup ((g + g) + (r + r)) ℚ →ₗ[ℚ] matrixSymplecticGroup (g + r) ℚ) (V : Submodule ℚ _), 𝔠.toSubmodule.map φ ≤ V →
       (∀ B : matrixSymplecticGroup _ ℤ, (∀ i j, |B i j| ≤ (Z * X : ℕ)) → ∃ B' : matrixSymplecticGroup _ ℤ, (∀ i j, |B' i j| ≤ (2 * (Z * X) : ℕ)) ∧ derivationInProof B' = φ (derivationInProof B)) →
       𝔠.toSubmodule.map φ ≤ Submodule.span ℚ {A ∈ V | ∃ B : matrixSymplecticGroup _ ℤ, (∀ i j, |B i j| ≤ (2 * (Z * X) : ℕ)) ∧
@@ -246,14 +246,14 @@ theorem powIdentityBound {b : Pt (g + r)} (matrixInProof_6 : MorGtSubmoduleCondi
       · exact (cf h).2.2.1) u hu.1, ((mulIdentity_5 A h).choose_spec.constantCoeffEqAdd s).colIdentity hu.2⟩
   refine ⟨lieInProof_8 (· ∈ U) (zero_mem _) (fun _ _ => add_mem) (fun t _ => U.smul_mem t) fun x y p q => hToSubmoduleEqLow p y q,
     ⟨fun A h => (MatrixSubfieldCondition_3 h).2, fun T h k => ?_⟩, u4, fun A h => (MatrixSubfieldCondition_3 h).1⟩
-  have submoduleInProof_8 := F.fromRowsEq (T := fun _ => b) fun _ => matrixInProof_6.1
+  have argumentInProof_510 := F.fromRowsEq (T := fun _ => b) fun _ => matrixInProof_6.1
   have d : ∀ l : ℂ →ₗ[ℚ] ℚ, ∃ A ∈ 𝔠, ∀ s, constantCoeffEqAdd s s A = (grImpl (T s)).map l - (grImpl b).map l := fun l =>
     ⟨_, algebraMapIff_5.1 (c3Impl _ k) l, fun s => by
-      rw [(F.fromRowsEq h).2, submoduleInProof_8.2, subIdentity_76, mulIdentityEq _ (map_zero l), mulIdentityEq _ (map_zero l), subIdentity_42, mulIdentitySubmatrixApplyEq, mulIdentitySubmatrixApplyEq, if_pos rfl, if_pos rfl]⟩
+      rw [(F.fromRowsEq h).2, argumentInProof_510.2, subIdentity_76, mulIdentityEq _ (map_zero l), mulIdentityEq _ (map_zero l), subIdentity_42, mulIdentitySubmatrixApplyEq, mulIdentitySubmatrixApplyEq, if_pos rfl, if_pos rfl]⟩
   refine ⟨algebraMapIff_5.2 fun l => normalizerIffMul_2.2 ?_, algebraMapIff_5.2 fun l => ?_⟩
   · obtain ⟨A, x, e⟩ := d l
     have j := normalizerIffMul_2.1 (c2 (algebraMapIff_5.1 ad.2.2 l))
-    rw [submoduleInProof_8.2, mulIdentityEq _ (map_zero l)] at j
+    rw [argumentInProof_510.2, mulIdentityEq _ (map_zero l)] at j
     generalize (grImpl b).map l = y at e j
     have finValuation : ∀ s, ∀ A, constantCoeffEqAdd s s (mvPolynomialIdentity_20 (fun _ => y) * A - A * mvPolynomialIdentity_20 fun _ => y) = y * constantCoeffEqAdd s s A - constantCoeffEqAdd s s A * y := fun s A => by
       rw [subIdentity_42, mulIdentity_202, mulIdentity_330]
@@ -273,8 +273,8 @@ theorem powIdentityBound {b : Pt (g + r)} (matrixInProof_6 : MorGtSubmoduleCondi
     have : constantCoeffEqAdd true true A - constantCoeffEqAdd false false A ∈ U := u1 ⟨A, x, rfl⟩
     rwa [e, e, sub_sub_sub_cancel_right, ← subIdentity_76, ← xIdentity_13 (grImpl (T false))] at this
 include red
-theorem powIdentityBound_2 {κ : submoduleAddSubmonoid (g + r)} (hκ : baseVarInProof κ) {b : Pt (g + r)} (hb : b ∈ detEqUniv g r) {a : Bool → Pt (g + r)}
-    (ha : ∀ j, a j ∈ detEqUniv g r) (sz : TotalDegreeCondition (closedBallMembership ⊥ (powIdentity_2 a)) Y) (ad : OptimalSubvarieties.IntegralIdentityLogCondition (closedBallMembership ⊥ (powIdentity_2 a)) (powIdentity_2 fun j => cond j (arithmeticActionImpl κ.1 b) b))
+theorem powIdentityBound_2 {κ : submoduleAddSubmonoid (g + r)} (hκ : baseVarInProof κ) {b : Pt (g + r)} (hb : b ∈ upperLeftSiegelDomain g r) {a : Bool → Pt (g + r)}
+    (ha : ∀ j, a j ∈ upperLeftSiegelDomain g r) (sz : TotalDegreeCondition (closedBallMembership ⊥ (powIdentity_2 a)) Y) (ad : OptimalSubvarieties.IntegralIdentityLogCondition (closedBallMembership ⊥ (powIdentity_2 a)) (powIdentity_2 fun j => cond j (arithmeticActionImpl κ.1 b) b))
     {𝔞 : Lie (g + r)} (sumLeMul : OptimalSubvarieties.SubSubmoduleCondition 𝔞 (a true)) (x1 : grImpl (a true) - castMatrixMatrix ℂ κ (grImpl (a false)) ∈ OptimalSubvarieties.integralBound 𝔞) :
     ∃ 𝔫, SubringAlgebraMapCondition (closedBallMembership ⊥ (powIdentity_2 a)) κ 𝔫 ∧ TotalDegreeCondition 𝔫
       (valuationLePow (g + r) X (Fintype.card (idealMvPowerSeries_2 ((g + g) + (r + r)) × idealMvPowerSeries_2 ((g + g) + (r + r))) * X₃)) ∧ 𝔫 ≤ 𝔞 := by
@@ -285,7 +285,7 @@ theorem powIdentityBound_2 {κ : submoduleAddSubmonoid (g + r)} (hκ : baseVarIn
   have logBound_4 := F.algebraicIndependentEqZero d1 q
   rw [mulLePow a ha] at logBound_4
   obtain ⟨hHaSingleIdentity, caImpl⟩ := existsDerivation γ 𝔞
-  have differentiableOnGtEval : ∀ T : Bool → Pt (g + r), (∀ j, T j ∈ detEqUniv g r) → grImpl (arithmeticActionImpl γ.1 (T true)) - grImpl (arithmeticActionImpl (γ * κ).1 (T false)) =
+  have differentiableOnGtEval : ∀ T : Bool → Pt (g + r), (∀ j, T j ∈ upperLeftSiegelDomain g r) → grImpl (arithmeticActionImpl γ.1 (T true)) - grImpl (arithmeticActionImpl (γ * κ).1 (T false)) =
       castMatrixMatrix ℂ γ (grImpl (T true) - castMatrixMatrix ℂ κ (grImpl (T false))) := fun T h => by
     rw [(F.arithmeticActionIdentity_24 (h true) hγ).2, (F.arithmeticActionIdentity_24 (h false) (baseVarInProof_5 hγ hκ)).2, subIdentity_25, ← mulIdentity_111]
   obtain ⟨hAckBound_7, ⟨p0, algebraMapIffMul⟩, s, le⟩ := powIdentityBound F addBound_3 dimInProof_2 h1 h2 h3 matrixInProof_6 (a := valuationStrictBound (fun j => cond j γ (γ * κ)) a)
@@ -313,10 +313,10 @@ theorem powIdentityBound_2 {κ : submoduleAddSubmonoid (g + r)} (hκ : baseVarIn
   replace this : OptimalSubvarieties.SubSubmoduleCondition 𝔫 (T true) := F.arithmeticActionEqX (h true) hγ ▸ this
   exact integralBoundLeLinearMap ((F.subDepIff this.1 this.2.1).1 this) (F.subDep_2 this.1).2.2
 theorem cardArithmeticAction (M : ℕ) (G : Type) [Group G] (ρ : Bool → G →* submoduleAddSubmonoid (g + r)) π 𝒯 (𝔲 : Sub r) b (κ : submoduleAddSubmonoid (g + r)) (N : ℕ) t
-    (D : MemBaseVarCoeffMembershipData ρ π 𝒯) (u : IsSymmSubCondition 𝔲) (hκ : baseVarInProof κ) (hb : b ∈ detEqUniv g r) (cl : (fun j => cond j (arithmeticActionImpl κ.1 b) b) ∈ closure 𝒯) a
+    (D : MemBaseVarCoeffMembershipData ρ π 𝒯) (u : IsSymmSubCondition 𝔲) (hκ : baseVarInProof κ) (hb : b ∈ upperLeftSiegelDomain g r) (cl : (fun j => cond j (arithmeticActionImpl κ.1 b) b) ∈ closure 𝒯) a
     (ha : a ∈ 𝒯) (s1 : TotalDegreeCondition (closedBallMembership ⊥ (powIdentity_2 a)) N) (s2 : TotalDegreeCondition (closedBallMembership ⊥ (powIdentity_2 a)) Y) (ad : ∀ T ∈ 𝒯, OptimalSubvarieties.IntegralIdentityLogCondition (closedBallMembership ⊥ (powIdentity_2 a)) (powIdentity_2 T)) s (hs : s ∈ 𝒯)
     (cjImpl : ∀ γ, SiegelModularVarieties.numberFieldHeight (derivationInProof (ρ true γ * κ * (ρ false γ)⁻¹).1) (closedBallMembership 𝔲 (s false)) (closedBallMembership 𝔲 (s true))) (α : Bool → submoduleAddSubmonoid (g + r))
-    (hα : ∀ j, baseVarInProof (α j)) (st : (α true)⁻¹ * κ * α false ∈ subgroupInProof_5 g r M) : PostCarrier (M := M) 𝔲 N
+    (hα : ∀ j, baseVarInProof (α j)) (st : (α true)⁻¹ * κ * α false ∈ subgroupInProof_5 g r M) : ThetaCaseWitness (M := M) 𝔲 N
       (valuationLePow (g + r) X (Fintype.card (idealMvPowerSeries_2 ((g + g) + (r + r)) × idealMvPowerSeries_2 ((g + g) + (r + r))) * X₃))
       (arithmeticActionImpl (α false)⁻¹.1 (s false)) (arithmeticActionImpl (α true)⁻¹.1 (s true)) (.inl t) := by
   have m := D.mem s hs
@@ -326,7 +326,7 @@ theorem cardArithmeticAction (M : ℕ) (G : Type) [Group G] (ρ : Bool → G →
   have x1 := subMemIntegralBound F D u hκ hb cl hs cjImpl ha
   have sumLeMul := existsTop_2 F D u hs a ha
   generalize lieInProof_12 (ρ true) (closedBallMembership 𝔲 (s true)) = 𝔞 at le x1 sumLeMul
-  have zilberPinkConjectureEqToL : ∀ T : Bool → Pt (g + r), (∀ j, T j ∈ detEqUniv g r) → OptimalSubvarieties.IntegralIdentityLogCondition (closedBallMembership ⊥ (powIdentity_2 a)) (powIdentity_2 T) →
+  have argumentInProof_167 : ∀ T : Bool → Pt (g + r), (∀ j, T j ∈ upperLeftSiegelDomain g r) → OptimalSubvarieties.IntegralIdentityLogCondition (closedBallMembership ⊥ (powIdentity_2 a)) (powIdentity_2 T) →
       grImpl (T true) ∈ OptimalSubvarieties.integralBound 𝔞.normalizer ∧ grImpl (T true) - castMatrixMatrix ℂ κ (grImpl (T false)) ∈ OptimalSubvarieties.integralBound 𝔞 := fun T h k => by
     have := F.mvPolynomialEqAdjoin (F.fromRowsEq (D.mem a ha)).1 k (𝔣 := ringHomBound κ 𝔞) (by
       rw [(F.fromRowsEq (D.mem a ha)).2]
@@ -337,9 +337,9 @@ theorem cardArithmeticAction (M : ℕ) (G : Type) [Group G] (ρ : Bool → G →
     (by rintro (_ | _); exacts [hb, (F.arithmeticActionIdentity_24 hb hκ).1]) cl (ad a ha).2.1 ad) sumLeMul x1
   have hα' := fun j => baseVarInProof_3 (hα j)
   refine ⟨F.lieTCondition_2 hα' m ⟨_, N, le_rfl, ad s hs, s1, fun T₀ h₀ T₂ h₂ k => F.submoduleSubmoduleInclusion_3 (m true) u ⟨h₂, ?_⟩⟩, ?_⟩
-  · have k1Impl := (zilberPinkConjectureEqToL (fun j => cond j T₂ T₀) (by rintro (_ | _); exacts [h₀.1, h₂]) k).2
+  · have k1Impl := (argumentInProof_167 (fun j => cond j T₂ T₀) (by rintro (_ | _); exacts [h₀.1, h₂]) k).2
     have k2Impl := (integralBoundIff_5 ((F.modelInProof_3 g r _ (F.natDegreeEqEval hκ)).2.1 𝔲) _).1 h₀.2
-    convert add_mem (integralBoundLeLinearMap le (sub_mem k1Impl (zilberPinkConjectureEqToL s m (ad s hs)).2))
+    convert add_mem (integralBoundLeLinearMap le (sub_mem k1Impl (argumentInProof_167 s m (ad s hs)).2))
       (integralBoundLeLinearMap ((le_sup_right : detNeAlgebraMap g 𝔲 ≤ lieInProof_2 𝔲 _).trans (F.lieLeL (m true) u)) k2Impl) using 1
     simp only [subIdentity_25, cond_true, cond_false]; abel
   · obtain ⟨𝔫, c⟩ := existsDerivation (α true)⁻¹ cardInProof_149

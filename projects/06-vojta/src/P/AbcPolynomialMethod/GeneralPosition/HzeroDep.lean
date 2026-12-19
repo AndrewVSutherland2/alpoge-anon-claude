@@ -4,7 +4,7 @@ import P.AbcPolynomialMethod.GeneralPosition.DepDepIdentity
 open Filter MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepFrobeniusTheory
+namespace Arithmetic.AllDegreesForm.VariableDepthComparison.DepFrobeniusTheory
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits ArithmeticProofFramework.PrimePowerModules ArithmeticProofFramework.PrimePowerModules.WittCellGeometry Arithmetic.AllDegreesForm
 open ArithmeticProofFramework.ResidueGeometry (ResidueGaussianGeometry)
 
@@ -56,12 +56,12 @@ theorem hzeroDep : ArithmeticAllDegreesFormCondition_80 := by
   refine ⟨?_, fun x x' hx hx' hw => ?_⟩
   · obtain ⟨d, D, m, h, -⟩ := hzeroDep_2 dep p W n ζ ξ (σ ^ 2) l E P ok hCutEqMin ∅ hp2 hdn hC hU
     let S := G.depInProof_50 d ok hCutEqMin h
-    have isOpenMemTarget := (abs_le.1 S.analyticAtLeCard).1
+    have argumentInProof_479 := (abs_le.1 S.analyticAtLeCard).1
     have small : 10 * b * P.ε ≤ 1 / 2 := by rw [hEmptyCarrierSubring]; nlinarith
     have pos : 0 ≤ P.r * volume.real (coeffCondition (WittCoordinatePolynomials.elimInr dep) P.N) := hvImpl.le.trans integralIdentity
     rw [base d D m h]
     change -(10 * b * P.ε * (P.r * volume.real (coeffCondition _ P.N))) ≤
-      S.X.analyticAtInProof S.P - P.r * volume.real (coeffCondition _ P.N) at isOpenMemTarget
+      S.X.analyticAtInProof S.P - P.r * volume.real (coeffCondition _ P.N) at argumentInProof_479
     nlinarith
   · obtain ⟨d, D, m, h, algebraMapInProof_147⟩ := hzeroDep_2 dep p W n ζ ξ (σ ^ 2) l E P ok hCutEqMin (atomSup_2 y x ∪ atomSup_2 y x') hp2 hdn
       hC hU
@@ -80,14 +80,14 @@ theorem hzeroDep : ArithmeticAllDegreesFormCondition_80 := by
     simp only [subInProof_57, evalSubmoduleSubfield, submoduleInProof_6.evalIdentity_8]
     rw [hPosIdentity_4, base d D m h]
     refine key.trans (mul_le_mul_of_nonneg_right ?_ S.analyticAtPos.le)
-    change Arithmetic.E.ConstantFamily.maxInProof_15 (Arithmetic.E.ConstantFamily.subgroupEquivEval dep) * _ * P.ε ≤ 1 / (k : ℝ)
+    change Arithmetic.E.ConstantFamily.maxInProof_15 (Arithmetic.E.ConstantFamily.coordIndexCount dep) * _ * P.ε ≤ 1 / (k : ℝ)
     rw [hEmptyCarrierSubring]
     have hw' : ((subalgebraMvPolynomial_2 x : ℝ) + subalgebraMvPolynomial_2 x') ≤ k := by exact_mod_cast hw
     have hw0 : (0 : ℝ) ≤ (subalgebraMvPolynomial_2 x : ℝ) + subalgebraMvPolynomial_2 x' := by positivity
-    rcases le_or_gt 0 (Arithmetic.E.ConstantFamily.maxInProof_15 (Arithmetic.E.ConstantFamily.subgroupEquivEval dep)) with hC0Impl | hC0Impl
+    rcases le_or_gt 0 (Arithmetic.E.ConstantFamily.maxInProof_15 (Arithmetic.E.ConstantFamily.coordIndexCount dep)) with hC0Impl | hC0Impl
     · exact (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hw' hC0Impl) hε.le).trans hFinrankEqBy_2
-    · have : Arithmetic.E.ConstantFamily.maxInProof_15 (Arithmetic.E.ConstantFamily.subgroupEquivEval dep) * ((subalgebraMvPolynomial_2 x : ℝ) + subalgebraMvPolynomial_2 x') * ε ≤ 0 :=
+    · have : Arithmetic.E.ConstantFamily.maxInProof_15 (Arithmetic.E.ConstantFamily.coordIndexCount dep) * ((subalgebraMvPolynomial_2 x : ℝ) + subalgebraMvPolynomial_2 x') * ε ≤ 0 :=
         mul_nonpos_of_nonpos_of_nonneg (mul_nonpos_of_nonpos_of_nonneg hC0Impl.le hw0) hε.le
       exact this.trans (by positivity)
 
-end Arithmetic.AllDegreesForm.CMFieldPropertiesImpl.DepFrobeniusTheory
+end Arithmetic.AllDegreesForm.VariableDepthComparison.DepFrobeniusTheory

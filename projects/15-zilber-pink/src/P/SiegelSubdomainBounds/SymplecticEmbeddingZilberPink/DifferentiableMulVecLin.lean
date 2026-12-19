@@ -1,6 +1,6 @@
 import P.PureShimuraVarieties.LieLattices.SubmoduleMatrixBinaryPolynomial
-import P.SiegelSubdomainBounds.SymplecticEmbeddingZilberPink.ProductSubmodules
-import P.SiegelSubdomainBounds.SymplecticEmbeddingZilberPink.ProductSubmodules2
+import P.SiegelSubdomainBounds.SymplecticEmbeddingZilberPink.Pi
+import P.SiegelSubdomainBounds.SymplecticEmbeddingZilberPink.AnalyticAt
 import P.SiegelSubdomainBounds.SymplecticEmbeddingZilberPink.Chart
 
 set_option autoImplicit false
@@ -13,7 +13,7 @@ open SymplecticEmbeddingZilberPink.RankConjTransposeMulSelfMatrixConjTheory (deg
 open SymplecticEmbeddingZilberPink.ToCConjOfRealTheory (subringInProof_2 valuationEqOne_4 aEqB_2 vEqZero_13)
 variable {D : Dt} {y : MatrixMvPolynomialCondition D.n ℝ} {ξ : MatrixMvPolynomialCondition D.n ℂ}
 
-theorem mvPolynomialEqAeval (h : y ∈ D.X) : y ∈ pts D.L := connectedComponentIn_subset _ _ h
+theorem mvPolynomialEqAeval (h : y ∈ D.X) : y ∈ periodPoints D.L := connectedComponentIn_subset _ _ h
 theorem algebraMapIdentity (D : Dt) : D.y₀ ∈ D.X := mem_connectedComponentIn D.mem
 theorem comapIdentityEqOfRealHom_2 (y : MatrixMvPolynomialCondition D.n ℝ) : matrixInProof_8 (ad D.L ℝ y) = D.ofRealIdentity_2 y := castEqToC y
 theorem mulIdentity_99 (y : MatrixMvPolynomialCondition D.n ℝ) : D.natDegreeNeEval_2 y = degreeOfEqMinpoly (D.ofRealIdentity_2 y) := by
@@ -22,8 +22,8 @@ theorem mulIdentity_99 (y : MatrixMvPolynomialCondition D.n ℝ) : D.natDegreeNe
 theorem comapIdentityIdentity_63 (y b : MatrixMvPolynomialCondition D.n ℝ) : D.ofRealIdentity_2 y *ᵥ comapIdentity b = comapIdentity (ad D.L ℝ y *ᵥ b) := funext fun i => by
   rw [← comapIdentityEqOfRealHom_2]
   simp [comapIdentity, mulVec, dotProduct]
-theorem mulIdentity_347 {k : ℕ} (hk : k = complexDimension D.L y) (h : y ∈ pts D.L) {B : Matrix (Fin D.n) (Fin k) ℂ} (e : matrixInProof_8 (ad D.L ℝ y) * B = I • B)
-    (r : B.rank = k) : D.natDegreeNeEval_2 y = B * ((Bᴴ * isKillingDistinct D.L ℂ * B)⁻¹ * (Bᴴ * isKillingDistinct D.L ℂ)) := by
+theorem mulIdentity_347 {k : ℕ} (hk : k = complexDimension D.L y) (h : y ∈ periodPoints D.L) {B : Matrix (Fin D.n) (Fin k) ℂ} (e : matrixInProof_8 (ad D.L ℝ y) * B = I • B)
+    (r : B.rank = k) : D.natDegreeNeEval_2 y = B * ((Bᴴ * killingMatrix D.L ℂ * B)⁻¹ * (Bᴴ * killingMatrix D.L ℂ)) := by
   subst hk
   rw [mulIdentity_99, ← comapIdentityEqOfRealHom_2]
   exact addSubgroupPos (B := B) ⟨mem_connectedComponentIn h, e, r⟩
@@ -40,10 +40,10 @@ theorem lieIdentity_10 {b : MatrixMvPolynomialCondition D.n ℝ} (h : b ∈ Lie.
   match_scalars
   · linear_combination I_mul_I
   · ring
-theorem vecMulVecMulEqNegOfAddEqZeroRightEq (x v : MatrixMvPolynomialCondition D.n ℂ) : v ᵥ* isKillingDistinct D.L ℂ ᵥ* ad D.L ℂ x = -((ad D.L ℂ x *ᵥ v) ᵥ* isKillingDistinct D.L ℂ) := by
+theorem vecMulVecMulEqNegOfAddEqZeroRightEq (x v : MatrixMvPolynomialCondition D.n ℂ) : v ᵥ* killingMatrix D.L ℂ ᵥ* ad D.L ℂ x = -((ad D.L ℂ x *ᵥ v) ᵥ* killingMatrix D.L ℂ) := by
   rw [vecMul_vecMul, eq_neg_of_add_eq_zero_right (addEqZero x), vecMul_neg, ← vecMul_vecMul, vecMul_transpose]
-theorem mulEqStar (ξ : MatrixMvPolynomialCondition D.n ℂ) : (D.e2 ξ)ᴴ * isKillingDistinct D.L ℂ = isKillingDistinct D.L ℂ * D.e2 (-star ξ) := by
-  have a : (ad D.L ℂ ξ)ᴴ * isKillingDistinct D.L ℂ = isKillingDistinct D.L ℂ * ad D.L ℂ (-star ξ) := by
+theorem mulEqStar (ξ : MatrixMvPolynomialCondition D.n ℂ) : (D.e2 ξ)ᴴ * killingMatrix D.L ℂ = killingMatrix D.L ℂ * D.e2 (-star ξ) := by
+  have a : (ad D.L ℂ ξ)ᴴ * killingMatrix D.L ℂ = killingMatrix D.L ℂ * ad D.L ℂ (-star ξ) := by
     rw [show (ad D.L ℂ ξ)ᴴ = -(ad D.L ℂ (-star ξ))ᵀ from Matrix.ext fun i j => by simp [ad, Matrix.sum_apply], neg_mul]
     exact neg_eq_of_add_eq_zero_right (addEqZero _)
   simp only [Dt.e2, sq, conjTranspose_add, conjTranspose_one, conjTranspose_smul, conjTranspose_mul, add_mul, mul_add,
@@ -57,7 +57,7 @@ theorem analyticAtGt_2 (ξ : MatrixMvPolynomialCondition D.n ℂ) : subringInPro
   unfold Dt.e2
   simpa only [← sq] using ((subringInProof_2.const 1).add a).add (subringInProof_2.smul 2⁻¹ (a.mul a))
 theorem toNNRealIdentity {k : Type} {B : Matrix (Fin D.n) k ℂ} (w : D.ofRealIdentity_2 y *ᵥ ξ = -I • ξ) (e : D.ofRealIdentity_2 y * B = I • B) :
-    D.natDegreeNeEval_2 y * (D.e2 ξ * B) = B ∧ comapIdentity y ᵥ* isKillingDistinct D.L ℂ ᵥ* (D.e2 ξ * B) = -I • ξ ᵥ* isKillingDistinct D.L ℂ ᵥ* B := by
+    D.natDegreeNeEval_2 y * (D.e2 ξ * B) = B ∧ comapIdentity y ᵥ* killingMatrix D.L ℂ ᵥ* (D.e2 ξ * B) = -I • ξ ᵥ* killingMatrix D.L ℂ ᵥ* B := by
   have c : D.ofRealIdentity_2 y * ad D.L ℂ ξ = ad D.L ℂ ξ * D.ofRealIdentity_2 y + -I • ad D.L ℂ ξ := by
     rw [← sub_eq_iff_eq_add', Dt.ofRealIdentity_2, ← mulIdentity_3, ← Dt.ofRealIdentity_2, w, matrixIdentity_13, map_smul, matrixIdentity_13]
   have c1 : D.ofRealIdentity_2 y * (ad D.L ℂ ξ * B) = 0 := by
@@ -65,10 +65,10 @@ theorem toNNRealIdentity {k : Type} {B : Matrix (Fin D.n) k ℂ} (w : D.ofRealId
     module
   have c2 : D.ofRealIdentity_2 y * (ad D.L ℂ ξ * (ad D.L ℂ ξ * B)) = -I • (ad D.L ℂ ξ * (ad D.L ℂ ξ * B)) := by
     rw [← Matrix.mul_assoc, c, Matrix.add_mul, Matrix.mul_assoc, c1, Matrix.mul_zero, zero_add, Matrix.smul_mul]
-  have r : comapIdentity y ᵥ* isKillingDistinct D.L ℂ ᵥ* D.ofRealIdentity_2 y = 0 := by
+  have r : comapIdentity y ᵥ* killingMatrix D.L ℂ ᵥ* D.ofRealIdentity_2 y = 0 := by
     rw [Dt.ofRealIdentity_2, vecMulVecMulEqNegOfAddEqZeroRightEq, show ad D.L ℂ (comapIdentity y) *ᵥ comapIdentity y = 0 from funext fun i =>
       CharZero.eq_neg_self_iff.1 (congrFun (mulVecDotProductEq (comapIdentity y) (comapIdentity y)) i), zero_vecMul, neg_zero]
-  have z : ∀ (Z : Matrix (Fin D.n) k ℂ) (s : ℂ), s ≠ 0 → D.ofRealIdentity_2 y * Z = s • Z → comapIdentity y ᵥ* isKillingDistinct D.L ℂ ᵥ* Z = 0 :=
+  have z : ∀ (Z : Matrix (Fin D.n) k ℂ) (s : ℂ), s ≠ 0 → D.ofRealIdentity_2 y * Z = s • Z → comapIdentity y ᵥ* killingMatrix D.L ℂ ᵥ* Z = 0 :=
     fun Z s s0 h => (smul_eq_zero_iff_right s0).1 (by rw [← vecMul_smul, ← h, ← vecMul_vecMul, r, zero_vecMul])
   simp only [Dt.e2, sq, Matrix.add_mul, Matrix.one_mul, Matrix.smul_mul, Matrix.mul_assoc]
   constructor
@@ -88,14 +88,14 @@ theorem existsIdealSpan : LieContinuousOnCondition := fun hc co D => by
     exact (hB _).2 ⟨v, rfl⟩
   have pairIdentity : IsFrame D.L D.y₀ D.y₀ B := ⟨algebraMapIdentity D, (congrArg (· * B) (comapIdentityEqOfRealHom_2 _)).trans e0, le_antisymm (rank_le_width B)
     (le_trans (by rw [cbImpl, rank_one, Fintype.card_fin]) (rank_mul_le_right C₀ B))⟩
-  have g0Impl : (Bᴴ * isKillingDistinct D.L ℂ * B).det ≠ 0 := SymplecticEmbeddingZilberPink.RankConjTransposeMulSelfMatrixConjTheory.cardEqT pairIdentity
+  have g0Impl : (Bᴴ * killingMatrix D.L ℂ * B).det ≠ 0 := SymplecticEmbeddingZilberPink.RankConjTransposeMulSelfMatrixConjTheory.cardEqT pairIdentity
   have s0 := mulIdentity_347 rfl D.mem (B := B) pairIdentity.2.1 pairIdentity.2.2
-  have i0 := mul_nonsing_inv_cancel_left _ (Bᴴ * isKillingDistinct D.L ℂ) g0Impl.isUnit
+  have i0 := mul_nonsing_inv_cancel_left _ (Bᴴ * killingMatrix D.L ℂ) g0Impl.isUnit
   have i1Impl := nonsing_inv_mul _ g0Impl.isUnit
-  have s1 : D.natDegreeNeEval_2 D.y₀ = B * ((Bᴴ * isKillingDistinct D.L ℂ * B)⁻¹ * Bᴴ) * isKillingDistinct D.L ℂ := by simp only [s0, Matrix.mul_assoc]
+  have s1 : D.natDegreeNeEval_2 D.y₀ = B * ((Bᴴ * killingMatrix D.L ℂ * B)⁻¹ * Bᴴ) * killingMatrix D.L ℂ := by simp only [s0, Matrix.mul_assoc]
   rw [← Matrix.mul_assoc] at i1Impl
-  generalize (Bᴴ * isKillingDistinct D.L ℂ * B)⁻¹ * (Bᴴ * isKillingDistinct D.L ℂ) = C at s0 i0 i1Impl
-  generalize (Bᴴ * isKillingDistinct D.L ℂ * B)⁻¹ * Bᴴ = H at s1
+  generalize (Bᴴ * killingMatrix D.L ℂ * B)⁻¹ * (Bᴴ * killingMatrix D.L ℂ) = C at s0 i0 i1Impl
+  generalize (Bᴴ * killingMatrix D.L ℂ * B)⁻¹ * Bᴴ = H at s1
   have ringHomEqMatrix : ∀ y, starIdentity_3 D B y = D.e2 (D.co D.y₀ y) * B := fun _ => rfl
   have castGt : ∀ (g : FlipCondition D.n ℂ) y, (C * (g * starIdentity_3 D B y)).det = D.castGt g y := fun g y => by
     have := det_one_add_mul_comm B ((C * (g * starIdentity_3 D B y) - 1) * C)
@@ -104,11 +104,11 @@ theorem existsIdealSpan : LieContinuousOnCondition := fun hc co D => by
     simp only [Matrix.mul_sub, Matrix.sub_mul, Matrix.one_mul, Matrix.mul_assoc]
     congr 1
     abel
-  refine ⟨B, fun F => I • comapIdentity D.y₀ ᵥ* isKillingDistinct D.L ℂ ᵥ* (of F * (C * of F)⁻¹ * H), fun F => (C * of F).det, _,
+  refine ⟨B, fun F => I • comapIdentity D.y₀ ᵥ* killingMatrix D.L ℂ ᵥ* (of F * (C * of F)⁻¹ * H), fun F => (C * of F).det, _,
     norm_pos_iff.2 g0Impl, fun F => ?_, ⟨C, fun _ => rfl⟩, fun y hy => ?_⟩
   · have a := (subringInProof_2.const C).mul (subringInProof_2.idImpl F)
     exact ⟨a.det, fun d => AnalyticAt.pi fun i => analyticAt_const.mul (Finset.analyticAt_fun_sum Finset.univ fun k _ =>
-      (analyticAt_const (v := (comapIdentity D.y₀ ᵥ* isKillingDistinct D.L ℂ) k)).mul ((((subringInProof_2.idImpl F).mul (a.fderivIdentity d)).mul (subringInProof_2.const H)) k i))⟩
+      (analyticAt_const (v := (comapIdentity D.y₀ ᵥ* killingMatrix D.L ℂ) k)).mul ((((subringInProof_2.idImpl F).mul (a.fderivIdentity d)).mul (subringInProof_2.const H)) k i))⟩
   obtain ⟨b, hb, rfl⟩ := (hc _ D.L _ D.mem).1.surjOn hy
   have c1 := ((co D _ (algebraMapIdentity D)).2.2 b hb).1
   have w := lieIdentity_10 hb.1
@@ -123,16 +123,16 @@ theorem existsIdealSpan : LieContinuousOnCondition := fun hc co D => by
     simp only [s0, ← Matrix.mul_assoc C, i1Impl, Matrix.one_mul] at this
     rw [ringHomEqMatrix, ← Matrix.mul_assoc]
     exact this
-  have g1 : ((starIdentity_3 D B y)ᴴ * isKillingDistinct D.L ℂ * starIdentity_3 D B y).det ≠ 0 := SymplecticEmbeddingZilberPink.RankConjTransposeMulSelfMatrixConjTheory.cardEqT f1
+  have g1 : ((starIdentity_3 D B y)ᴴ * killingMatrix D.L ℂ * starIdentity_3 D B y).det ≠ 0 := SymplecticEmbeddingZilberPink.RankConjTransposeMulSelfMatrixConjTheory.cardEqT f1
   have s2 := mulIdentity_347 (addEqSub hc hy) (mvPolynomialEqAeval hy) (B := starIdentity_3 D B y) f1.2.1 f1.2.2
   have k : ∀ F : Matrix (Fin D.n) (Fin (complexDimension D.L D.y₀)) ℂ, D.natDegreeNeEval_2 y * F = starIdentity_3 D B y * (C * (D.natDegreeNeEval_2 y * F)) := fun F => by
     obtain ⟨Z, z⟩ : ∃ Z, D.natDegreeNeEval_2 y * F = starIdentity_3 D B y * Z := ⟨_, (congrArg (· * F) s2).trans (Matrix.mul_assoc _ _ _)⟩
     rw [z, ← Matrix.mul_assoc C, c2, Matrix.one_mul]
-  have g2 : ((starIdentity_3 D B y)ᴴ * isKillingDistinct D.L ℂ * starIdentity_3 D B y).det = (Bᴴ * isKillingDistinct D.L ℂ * B).det * D.castGt (D.e2 (-star (D.co D.y₀ y))) y := by
+  have g2 : ((starIdentity_3 D B y)ᴴ * killingMatrix D.L ℂ * starIdentity_3 D B y).det = (Bᴴ * killingMatrix D.L ℂ * B).det * D.castGt (D.e2 (-star (D.co D.y₀ y))) y := by
     rw [← castGt, ← det_mul, ← Matrix.mul_assoc _ C, i0, ← Matrix.mul_assoc, Matrix.mul_assoc Bᴴ, ← mulEqStar, ← Matrix.mul_assoc,
       ← conjTranspose_mul]
     rfl
-  have continuousLinearMapInProof : ((starIdentity_3 D B y)ᴴ * isKillingDistinct D.L ℂ * starIdentity_3 D B y).det * (C * (D.natDegreeNeEval_2 y * B)).det = star (Bᴴ * isKillingDistinct D.L ℂ * B).det := by
+  have continuousLinearMapInProof : ((starIdentity_3 D B y)ᴴ * killingMatrix D.L ℂ * starIdentity_3 D B y).det * (C * (D.natDegreeNeEval_2 y * B)).det = star (Bᴴ * killingMatrix D.L ℂ * B).det := by
     rw [← det_mul, Matrix.mul_assoc, ← k, ← Matrix.mul_assoc, mulIdentity_99, ← comapIdentityEqOfRealHom_2, mulIdentity_182 (B := starIdentity_3 D B y) (equivPerm_3 y) f1.2.1,
       ← det_conjTranspose,
       ← Matrix.mul_one (Bᴴ * _ * B), ← c2, ← Matrix.mul_assoc, i0]
@@ -151,7 +151,7 @@ theorem existsIdealSpan : LieContinuousOnCondition := fun hc co D => by
   refine ⟨?_, _, d, k1Impl, rfl⟩
   have k2Impl : of F * (C * of F)⁻¹ = D.e2 (D.co D.y₀ y) * B := (congrArg (· * _) k1Impl).trans
     (mul_nonsing_inv_cancel_right _ _ d.isUnit)
-  have k3 : D.co D.y₀ y ᵥ* isKillingDistinct D.L ℂ ᵥ* D.ofRealIdentity_2 D.y₀ = I • D.co D.y₀ y ᵥ* isKillingDistinct D.L ℂ := by
+  have k3 : D.co D.y₀ y ᵥ* killingMatrix D.L ℂ ᵥ* D.ofRealIdentity_2 D.y₀ = I • D.co D.y₀ y ᵥ* killingMatrix D.L ℂ := by
     rw [Dt.ofRealIdentity_2, vecMulVecMulEqNegOfAddEqZeroRightEq, ← Dt.ofRealIdentity_2, w, smul_vecMul, neg_smul, neg_neg]
   refine vecMul_injective_of_isUnit ((isUnit_iff_isUnit_det _).2 (detNeZero (R := ℂ) D.mem).isUnit) ?_
   simp only [k2Impl]
@@ -161,7 +161,7 @@ theorem existsIdealSpan : LieContinuousOnCondition := fun hc co D => by
   match_scalars
   linear_combination -I_mul_I
 
-theorem iffLinearMapRange (h : y ∈ pts D.L) : (ξ ∈ LinearMap.range (D.pm y).mulVecLin ↔ D.ofRealIdentity_2 y *ᵥ ξ = -I • ξ) ∧
+theorem iffLinearMapRange (h : y ∈ periodPoints D.L) : (ξ ∈ LinearMap.range (D.pm y).mulVecLin ↔ D.ofRealIdentity_2 y *ᵥ ξ = -I • ξ) ∧
     (D.ofRealIdentity_2 y *ᵥ ξ = -I • ξ → D.pm y *ᵥ ξ = ξ) := by
   have a : D.ofRealIdentity_2 y *ᵥ ξ = -I • ξ → D.pm y *ᵥ ξ = ξ := fun w => by
     simp only [Dt.pm, sq, smul_mulVec, sub_mulVec, ← mulVec_mulVec, w, mulVec_smul]
@@ -188,7 +188,7 @@ theorem lieIdentity_9 (w : D.ofRealIdentity_2 y *ᵥ ξ = -I • ξ) : (fun i =>
   rw [Lie.xiImpl, Lie.colIdentity, a]
   exact Complex.ext (by simp [comapIdentity]) (by simp [comapIdentity])
 theorem lieEqB_2 (y b : MatrixMvPolynomialCondition D.n ℝ) : (fun i => (Lie.xiImpl D.L y b i).re) = b := funext fun i => by simp [Lie.xiImpl, comapIdentity]
-theorem lieMatrix (h : y ∈ pts D.L) {b : MatrixMvPolynomialCondition D.n ℝ} (hb : b ∈ Lie.pp D.L y) :
+theorem lieMatrix (h : y ∈ periodPoints D.L) {b : MatrixMvPolynomialCondition D.n ℝ} (hb : b ∈ Lie.pp D.L y) :
     (Lie.matrixInProof_17 D.L y * (1 - ad D.L ℝ b ^ 2)).IsHermitian := by
   have e : ad D.L ℝ y *ᵥ ad D.L ℝ y *ᵥ b = -b := by
     have : (1 + ad D.L ℝ y ^ 2) *ᵥ b = 0 := hb
@@ -213,7 +213,7 @@ theorem lieMatrix (h : y ∈ pts D.L) {b : MatrixMvPolynomialCondition D.n ℝ} 
       show (3 : ℝ) • _ = (3 : ℝ) • _
       linear_combination (norm := module) z1Impl + z1Impl - z0)
     have z2Impl : N + A * A * N + N * (A * A) = 0 := by linear_combination (norm := noncomm_ring) z + z - c2
-    linear_combination (norm := noncomm_ring) ofNatCond * (1 + (A ^ 2 + A ^ 2)) - isKillingDistinct D.L ℝ * (z2Impl + z2Impl)
+    linear_combination (norm := noncomm_ring) ofNatCond * (1 + (A ^ 2 + A ^ 2)) - killingMatrix D.L ℝ * (z2Impl + z2Impl)
   refine (conjTranspose_eq_transpose_of_trivial _).trans ?_
   rw [mul_sub, mul_one, sq, ← mul_assoc, t, transpose_sub, transpose_mul, transpose_mul, transpose_transpose, q,
     mul_assoc]
@@ -289,7 +289,7 @@ theorem differentiableMulVecLin : BaseConditionMinpolyIdentity_2 := fun fr ch D 
       fun y hy => (f2 _ (a.2.le ⟨y, hy, rfl⟩)).trans (congrArg φ (k y hy).1.symm)⟩
     obtain ⟨u, u0, -, u1⟩ := (k y hy).2
     exact (AnalyticAt.comp (f := fun ξ i j => (idealIdentity ℂ γ * (D.e2 ξ * of B)) i j) ((analyticAtGtPolynomial _).2 (u1.trans_ne u0))
-      ((subringInProof_2.const _).mul ((analyticAtGt_2 _).mul (subringInProof_2.const _))).productSubmodules).differentiableAt.differentiableWithinAt
+      ((subringInProof_2.const _).mul ((analyticAtGt_2 _).mul (subringInProof_2.const _))).analyticAt).differentiableAt.differentiableWithinAt
   · choose φ f1 f3Impl using f1
     refine ⟨fun ξ => ∑' i, φ i (D.pm D.y₀ *ᵥ ξ), fun ξ u => ?_, fun y hy => tsum_congr fun i =>
       (f3Impl i y hy).trans (congrArg _ (fx _ ⟨y, hy, rfl⟩).symm)⟩

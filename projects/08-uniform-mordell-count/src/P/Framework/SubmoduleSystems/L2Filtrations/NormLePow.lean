@@ -58,7 +58,7 @@ theorem subLeMax_5 {A δ : ℝ} (hA : 0 ≤ A) (hδ : 0 < δ) (s : ℝ) : |s - n
 
 theorem tendstoGtAtTop_82 {μ : Measure ℝ} [IsFiniteMeasure μ] (hμ : MemLp (fun s : ℝ => s) 2 μ) :
     Tendsto (fun n : ℕ => ∫ s, (s - normLePow n (1 / (n + 1)) s) ^ 2 ∂μ) atTop (𝓝 0) := by
-  have isOpenMemTarget : ∀ (n : ℕ) s, |s - normLePow n (1 / (n + 1)) s| ≤ 1 / (n + 1) + max (|s| - n) 0 := fun n s =>
+  have argumentInProof_479 : ∀ (n : ℕ) s, |s - normLePow n (1 / (n + 1)) s| ≤ 1 / (n + 1) + max (|s| - n) 0 := fun n s =>
     subLeMax_5 n.cast_nonneg Nat.one_div_pos_of_nat s
   have habs : MemLp (fun s : ℝ => |s|) 2 μ := hμ.abs
   have bound : MemLp (fun s : ℝ => 1 + |s|) 2 μ := (memLp_const (1 : ℝ)).add habs
@@ -66,13 +66,13 @@ theorem tendstoGtAtTop_82 {μ : Measure ℝ} [IsFiniteMeasure μ] (hμ : MemLp (
     (measurable_id'.fun_sub (measurableInProof_27 n (1 / (n + 1)))).pow_const 2
   have dom : ∀ (n : ℕ) s, ‖(s - normLePow n (1 / (n + 1)) s) ^ 2‖ ≤ (1 + |s|) ^ 2 := fun n s => by
     rw [Real.norm_eq_abs, abs_pow]
-    refine pow_le_pow_left₀ (abs_nonneg _) ((isOpenMemTarget n s).trans (add_le_add ?_ ?_)) 2
+    refine pow_le_pow_left₀ (abs_nonneg _) ((argumentInProof_479 n s).trans (add_le_add ?_ ?_)) 2
     · exact div_le_one_of_le₀ (le_add_of_nonneg_left n.cast_nonneg) (by positivity)
     · exact max_le (sub_le_self _ n.cast_nonneg) (abs_nonneg s)
   have point : ∀ s, Tendsto (fun n : ℕ => s - normLePow n (1 / (n + 1)) s) atTop (𝓝 0) := fun s => by
     refine squeeze_zero_norm' (a := fun n : ℕ => 1 / ((n : ℝ) + 1)) ?_ tendsto_one_div_add_atTop_nhds_zero_nat
     filter_upwards [tendsto_natCast_atTop_atTop.eventually_ge_atTop |s|] with n hn
-    have := isOpenMemTarget n s
+    have := argumentInProof_479 n s
     rwa [max_eq_right (sub_nonpos.2 hn), add_zero] at this
   have lim := tendsto_integral_of_dominated_convergence _ (fun n => (measurableGtENNReal n).aestronglyMeasurable)
     bound.integrable_sq (fun n => .of_forall (dom n)) (.of_forall fun s => (point s).pow 2)

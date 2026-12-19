@@ -7,9 +7,9 @@ namespace PureShimuraBounds.Z
 open PureShimura PureShimura.Z PureShimura.H Matrix
 open Module (finrank)
 open Height (logHeight₁)
-def ContainsSpecialLinearCardCondition_42 : Prop := ∀ (ι : Type) [Fintype ι] (x : ι → ℂ) (f : ℕ → ℕ) (s : ℕ), ContainsSpecialLinearImpl s → (∀ n, SiegelOptimalBounds.iteratedTower 3 n ≤ f n) →
+def ContainsSpecialLinearCardCondition_42 : Prop := ∀ (ι : Type) [Fintype ι] (x : ι → ℂ) (f : ℕ → ℕ) (s : ℕ), IsLarge s → (∀ n, SiegelOptimalBounds.iteratedTower 3 n ≤ f n) →
   ∃ i ≤ 2 ^ Fintype.card ι, ∃ I p, MixedSiegelBounds.H.AlgebraicNumbersMatrixIntermediate x ∅ ∅ (SiegelOptimalBounds.iteratedTower 1 (f^[i] s)) (f^[i + 1] s) I p
-def SubringValuationConditionCondition : Prop := ∀ (k : snocLast) [NumberField k] (s R : ℕ) (w : Fin s → k) (z : k), ContainsSpecialLinearImpl R → s ≤ R → rowInProof R w z →
+def SubringValuationConditionCondition : Prop := ∀ (k : snocLast) [NumberField k] (s R : ℕ) (w : Fin s → k) (z : k), IsLarge R → s ≤ R → rowInProof R w z →
   logHeight₁ z ≤ A 1 R * (∑ a, logHeight₁ (w a) + finrank ℚ k)
 def SubMembershipSubalgebraCondition : Prop := MixedSiegelBounds.H.MvPolynomialContainsSpecialLinear_2 (SiegelOptimalBounds.iteratedTower 20) → SubringValuationConditionCondition → IndepCondition_2 → ProofCondition → NumberFieldSubmoduleCondition_6 → MvPolynomialCardCondition_35 → SubringPderivGtCondition → CharZeroDerivationCondition_26 → IdealIdentityAlgebraicNumbers
 section

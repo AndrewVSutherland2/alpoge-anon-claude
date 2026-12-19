@@ -48,7 +48,7 @@ private theorem cardInProof_71
     powIff_5.2 ((ht j).equivOfCardEqSumEquiv (by simp only [Fintype.card_fin, Fintype.card_fun]; ring))
   rw [show (C + C' + (l * Fintype.card P + 3)) * n
     = (C + (l * Fintype.card P + 3)) * n + C' * n by ring]
-  refine MvPolynomialHouseExpHouseData.accInProof (ValuationCondition := SignTypeCondition en fun _ => l * n) (fun t s ht => ?_)
+  refine MvPolynomialHouseExpHouseData.accInProof (argumentInProof_520 := SignTypeCondition en fun _ => l * n) (fun t s ht => ?_)
     (valuationConditionAcc (b := l * n * Fintype.card P + n)
       (powIff_5.2 edgeInProof_2) (by positivity) t
       hgood

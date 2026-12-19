@@ -90,7 +90,7 @@ theorem StarIdentityConstantCoeffCondition.cenImpl (S : k → Set (ι → k)) (s
       (∀ i, Pᵀ i ∈ S (d i)) ∧ (∀ μ, ∀ v ∈ S μ, ω *ᵥ v = μ • v) ∧ ∀ x, ω * matrixInProof_158 c k x = matrixInProof_158 c k x * ω := by
   obtain ⟨P, P', e, m⟩ := linearIndependentMemSubmodule sp
   choose d m using fun i => Set.mem_iUnion.1 (m i)
-  obtain ⟨ω, f⟩ : ∃ ω, ∀ i, ω *ᵥ Pᵀ i = d i • Pᵀ i := ⟨P * diagonal d * P', (scalarColumnImageEqToReal _ _ _).1 (by rw [mul_assoc, mul_eq_one_comm.1 e, mul_one])⟩
+  obtain ⟨ω, f⟩ : ∃ ω, ∀ i, ω *ᵥ Pᵀ i = d i • Pᵀ i := ⟨P * diagonal d * P', (mul_eq_mul_diagonal_iff _ _ _).1 (by rw [mul_assoc, mul_eq_one_comm.1 e, mul_one])⟩
   have a : ∀ l, matrixInProof_158 c k (Pᵀ l) * ω = d l • matrixInProof_158 c k (Pᵀ l) := fun l => aEqB_38 e fun i => by
     rw [← mulVec_mulVec, f, mulVec_smul, smul_mulVec]
     exact (eq_or_ne (d l) (d i)).elim (fun p => by rw [p]) fun p => by rw [cm _ _ p _ (m l) _ (m i), smul_zero, smul_zero]
@@ -122,12 +122,12 @@ theorem StarIdentityConstantCoeffCondition.hminImpl [Algebra K k] [IsAlgClosed k
   let Z : LieSubalgebra K (nonUnitalNonAssocRingLeftDistrib h K) := U'.normalizer ⊓ ⟨LinearMap.ker (matrixInProof_158 c K a).mulVecLin, fun {x y} p q =>
     (h.arithmeticEqMvPolynomial a x y).trans (by rw [show matrixInProof_158 c K a *ᵥ x = 0 from p, show matrixInProof_158 c K a *ᵥ y = 0 from q, matrixIdentity_243, map_zero, mulVec_zero, add_zero]; exact zero_mulVec _)⟩
   have posOfNeZero : a ∈ Z := ⟨(mem_normalizer_iff U' a).2 st, h.fderivIdentity_5 a⟩
-  obtain ⟨x, subringInProof_101, aevalEqZero⟩ : ∃ x ∈ Z, ∀ y ∈ Z, finrank K (engel K x) ≤ finrank K (engel K y) :=
+  obtain ⟨x, subringInProof_101, argumentInProof_447⟩ : ∃ x ∈ Z, ∀ y ∈ Z, finrank K (engel K x) ≤ finrank K (engel K y) :=
     ⟨_, Function.argminOn_mem (fun x : nonUnitalNonAssocRingLeftDistrib h K => finrank K (engel K x)) Z ⟨a, posOfNeZero⟩, fun y p =>
       Function.argminOn_le (fun x : nonUnitalNonAssocRingLeftDistrib h K => finrank K (engel K x)) _ p⟩
   have xU := (mem_normalizer_iff U' x).1 subringInProof_101.1
   have xa : matrixInProof_158 c K x *ᵥ a = 0 := h.equivPerm subringInProof_101.2
-  have en := engelBound Z subringInProof_101 aevalEqZero
+  have en := engelBound Z subringInProof_101 argumentInProof_447
   have placeInProof_3 : ∀ v ∈ engel K x, matrixInProof_158 c K a *ᵥ v = 0 := fun v p =>
     (h.engelIffMatrix.1 (en a posOfNeZero (h.engelIffMatrix.2 ⟨1, by rwa [pow_one]⟩) p)).elim fun _ => s.cardEqLinearMap
   let E : LieSubmodule K ↥(Z ⊓ engel K x) (nonUnitalNonAssocRingLeftDistrib h K) := ⟨(engel K x).toSubmodule, fun {u _} p => (engel K x).lie_mem u.2.2 p⟩
@@ -173,7 +173,7 @@ theorem StarIdentityConstantCoeffCondition.hspImpl [Algebra K k] [IsAlgClosed k]
   have g0Impl : ω.map φ * P = _ := g 0
   have g1 : (matrixInProof_158 c K a).map φ * P = _ := g 1
   generalize d 0 = μ, d 1 = α at g0Impl g1
-  choose p hp using fun i => oneLtLog (μ i) (α i) _ (inlNeZero e i) ((scalarColumnImageEqToReal _ _ _).1 g0Impl i)
+  choose p hp using fun i => oneLtLog (μ i) (α i) _ (inlNeZero e i) ((mul_eq_mul_diagonal_iff _ _ _).1 g0Impl i)
     (eval_map_algebraMap f (α i) ▸ (aevalIffEval_3 e g1).1 (by rw [← aevalIdentity_47, z, Matrix.map_zero _ (map_zero _)]) i)
   have it := Algebra.IsIntegral.isIntegral (R := K) (A := k)
   obtain ⟨l, hl⟩ := lam fun i => p i %ₘ minpoly K (μ i)
@@ -183,15 +183,15 @@ theorem StarIdentityConstantCoeffCondition.hspImpl [Algebra K k] [IsAlgClosed k]
   obtain ⟨y, hy⟩ := h.matrixMembership e (d := fun i => (n i : k)) fun i a' b' q => by
     have e1 : μ a' = μ b' := by simpa using existsNeZeroInjective e g0Impl (u := 1) (v := 0) (by simp [valuationBound_23]) q
     have e2 : μ a' = μ i := by
-      simpa using existsNeZeroInjective e g0Impl (u := 0) (v := μ i) (by rw [← h.depIdentity_8 valuationBound_23, (scalarColumnImageEqToReal _ _ _).1 g0Impl, matrixIdentity_243, map_smul]; simp [matrixIdentity_243]) q
+      simpa using existsNeZeroInjective e g0Impl (u := 0) (v := μ i) (by rw [← h.depIdentity_8 valuationBound_23, (mul_eq_mul_diagonal_iff _ _ _).1 g0Impl, matrixIdentity_243, map_smul]; simp [matrixIdentity_243]) q
     have e3Impl := existsNeZeroInjective e g1 (u := 1) (v := α i) (by
-      rw [one_smul, ← sub_eq_iff_eq_add', algebraMapIdentity_2, ← h.colIdentity, ← algebraMapIdentity_2, (scalarColumnImageEqToReal _ _ _).1 g1, matrixIdentity_243, map_smul]; rfl) q
+      rw [one_smul, ← sub_eq_iff_eq_add', algebraMapIdentity_2, ← h.colIdentity, ← algebraMapIdentity_2, (mul_eq_mul_diagonal_iff _ _ _).1 g1, matrixIdentity_243, map_smul]; rfl) q
     rw [hn, hn, hn, ← Rat.cast_add, ← smul_add, ← l.map_add, ← e1, ← e2, ← add_modByMonic,
       minpolyIdentity (it _) (q := p i + p b') (by rw [map_add, hp, e3Impl, one_mul, add_comm, ← hp, ← hp, ← e1, ← e2])]
   have t : ∀ τ : k ≃ₐ[K] k, τ ∘ y = y := fun τ => sub_eq_zero.1 (h.inj _ (by
     let ψ : k →+* k := τ
     have u : ∀ {M : Matrix ι ι k} {d} (_ : M * P = P * diagonal d) i, M.map ψ *ᵥ (P.map ψ)ᵀ i = ψ (d i) • (P.map ψ)ᵀ i := fun r i =>
-      (mapMatrixIdentity_7 ψ _ (Pᵀ i)).symm.trans (by rw [(scalarColumnImageEqToReal _ _ _).1 r]; ext; simp)
+      (mapMatrixIdentity_7 ψ _ (Pᵀ i)).symm.trans (by rw [(mul_eq_mul_diagonal_iff _ _ _).1 r]; ext; simp)
     have w : ∀ M : Matrix ι ι K, (M.map φ).map ψ = M.map φ := fun M => Matrix.ext fun _ _ => τ.commutes _
     rw [matrixIdentity_243, map_sub, sub_eq_zero]
     refine aEqB_38 (P := P.map ψ) (P' := P'.map ψ) (by rw [← Matrix.map_mul, e]; simp) fun i =>

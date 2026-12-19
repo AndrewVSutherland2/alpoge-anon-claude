@@ -77,7 +77,7 @@ theorem distLePow_42 (E : LocalResolutionData L) {μ : Type} [Fintype μ] [Decid
   refine (ArtinLSeries.LamDenseIsDenseLamData.SqrtDivSelfStripTheory.distBound_38 E.S _ _).trans ?_
   refine (ZeroFreeHalfPlane.distBound_136 _ _ _).trans ?_
   have hXY : IsUniformLocal (pairVariables (V (some k)) (V none)) :=
-    ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.PiSplitAtProdAssocTheory.equivPiSplitAt V hV hNeInProof
+    ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.PiSplitAtProdAssocTheory.equivPiSplitAt V hV hNeInProof
   have hX' : IsUniformLocal (E.coeffIdentity (V (some k)) (V none)) :=
     (hXY.addGt (fun y j => (((y j).val : ℕ) : ZMod (q (some k))))).computableGt
   have ht := AndTruePowDvdPowTheory.lamMatrix E (elimSym_2 (some k))

@@ -27,10 +27,10 @@ theorem countSize_5 (Y : Model k K) {F : Type} [Field F] [Algebra k F] (T : Fins
 
 theorem mulGt_24 (Y : Model k K) {F : Type} [Field F] [Algebra k F] {y : Fin (Y.M + 1) → F}
     (hy : AdditiveToMulCondition Y y) {c : F} (hc : c ≠ 0) : AdditiveToMulCondition Y fun i => c * y i := by
-  refine ⟨fun h => hy.1 (funext fun i => ?_), fun G e hG hEvalNeZero => ?_⟩
+  refine ⟨fun h => hy.1 (funext fun i => ?_), fun G e hG argumentInProof_412 => ?_⟩
   · have := congrFun h i
     simpa [hc] using this
-  · rw [aevalEqAlgebraMap_3 hG, hy.2 G e hG hEvalNeZero, mul_zero]
+  · rw [aevalEqAlgebraMap_3 hG, hy.2 G e hG argumentInProof_412, mul_zero]
 
 theorem cardIdentity_59 {V : ProjVariety k} (Y : Model k V.functionFieldInProof)
     (ι : Fin (Y.M + 1) → Fin (V.M + 1))
@@ -54,11 +54,11 @@ theorem aevalIdentity_256 (hFI : CharZeroModelCondition_3) [CharZero k] (hk : (�
         {r : Fin (Y.M + 1) → F | r 0 = 1 ∧ AdditiveToMulCondition Y r ∧ aeval r G ≠ 0 ∧ Δ.ValuationSubringValuationCondition_4 T r}.Finite := by
   classical
   obtain ⟨s, hs⟩ := htrImpl
-  obtain ⟨hValueNeZero_18, g, hg, hLe_66⟩ := hind
+  obtain ⟨argumentInProof_431, g, hg, hLe_66⟩ := hind
   obtain ⟨f₀, hf₀⟩ := existsSubmoduleMemSpanSingleton_3 hs m (ω 0)
   have hHcpos_2 : f₀ ≠ 0 := by
     rintro rfl
-    exact hValueNeZero_18 (hf₀.trans (valueEqZero_275 _ _))
+    exact argumentInProof_431 (hf₀.trans (valueEqZero_275 _ _))
   let f : Fin (n + 1) → K := Fin.cons f₀ fun i => g i * f₀
   have hpowImpl : ∀ i, ω i = existsSubalgebraAlgebraicIndependent k m s (f i) := by
     intro i
@@ -70,7 +70,7 @@ theorem aevalIdentity_256 (hFI : CharZeroModelCondition_3) [CharZero k] (hk : (�
     refine ⟨hn, ?_, fun i O hO => (hpowImpl i) ▸ hreg i O hO⟩
     have h : (fun i => existsSubalgebraAlgebraicIndependent k m s (f i)) = ω := funext fun i => (hpowImpl i).symm
     rw [h]
-    exact ⟨hValueNeZero_18, g, hg, hLe_66⟩
+    exact ⟨argumentInProof_431, g, hg, hLe_66⟩
   obtain ⟨Q, P, hQ, hP⟩ := mvPolynomialEqAlgebraMap Y f
   have hNatDegreeLeN : ∀ i, (P i).totalDegree ≤ Finset.univ.sup fun i => (P i).totalDegree :=
     fun i => Finset.le_sup (f := fun i => (P i).totalDegree) (Finset.mem_univ i)
@@ -78,7 +78,7 @@ theorem aevalIdentity_256 (hFI : CharZeroModelCondition_3) [CharZero k] (hk : (�
   have hq : ∀ i, (q i).IsHomogeneous (Finset.univ.sup fun i => (P i).totalDegree) ∧
       aeval Y.x (q i) = aeval Y.x Q * f i := fun i =>
     ⟨coeffInProof_59 i, by rw [hqv i _ Y.x Y.x_zero, ← hP i, mul_comm]⟩
-  obtain ⟨G, subgroupNormSq, hCoeffEqBy, hEvalNeZero, hfin⟩ := hFI k K Y Δ n m _ s f q (aeval Y.x Q) hk hSLeUniv hQ hq
+  obtain ⟨G, subgroupNormSq, hCoeffEqBy, argumentInProof_412, hfin⟩ := hFI k K Y Δ n m _ s f q (aeval Y.x Q) hk hSLeUniv hQ hq
   have hP0 : aeval Y.x (P 0) ≠ 0 := by
     rw [← hP 0]
     exact mul_ne_zero hHcpos_2 hQ
@@ -127,7 +127,7 @@ theorem aevalIdentity_256 (hFI : CharZeroModelCondition_3) [CharZero k] (hk : (�
     rw [hi'0InProof j K Y.x hP0, hgx]
     exact mul_ne_zero (pow_ne_zero _ hP0) (relInProof_24 j)
   obtain ⟨hformRec_2, etaleInProof_14, hHformRecAevalIdentity⟩ := aevalIdentity_339 W le_rfl
-  refine ⟨G * hformRec_2, _, hCoeffEqBy.mul etaleInProof_14, by rw [map_mul, hHformRecAevalIdentity _ Y.x Y.x_zero]; exact mul_ne_zero hEvalNeZero hWx,
+  refine ⟨G * hformRec_2, _, hCoeffEqBy.mul etaleInProof_14, by rw [map_mul, hHformRecAevalIdentity _ Y.x Y.x_zero]; exact mul_ne_zero argumentInProof_412 hWx,
     fun F _ _ T hF => ?_⟩
   let Poly : Fin (Y.M + 1) → (Fin n → F) → Polynomial F := fun j v =>
     (R j).map (aeval v : MvPolynomial (Fin n) k →ₐ[k] F).toRingHom
@@ -160,9 +160,9 @@ theorem aevalIdentity_119 (hFI : CharZeroModelCondition_3) [CharZero k] (hk : (�
       ∀ (F : Type) [Field F] [Algebra k F], (⊤ : IntermediateField k F).FG →
         {r : Fin (Y.M + 1) → F | r 0 = 1 ∧ AdditiveToMulCondition Y r ∧ aeval r G ≠ 0}.Finite := by
   obtain ⟨htrImpl, m, ω, hind, hreg⟩ := hgt
-  obtain ⟨G, e, hG, hEvalNeZero, hfin⟩ := aevalIdentity_256 hFI hk Y (countSize_4 Y) hn htrImpl ω hind
+  obtain ⟨G, e, hG, argumentInProof_412, hfin⟩ := aevalIdentity_256 hFI hk Y (countSize_4 Y) hn htrImpl ω hind
     fun i O hO => countSize_3 Y O (hreg i O hO)
-  exact ⟨G, e, hG, hEvalNeZero, fun F _ _ hF => (hfin F ∅ hF).subset
+  exact ⟨G, e, hG, argumentInProof_412, fun F _ _ hF => (hfin F ∅ hF).subset
     fun r hr => ⟨hr.1, hr.2.1, hr.2.2, countSize_5 Y ∅ r⟩⟩
 
 end Arithmetic.BombieriLang.XZeroSpanTprodEqTopTheory
@@ -176,12 +176,12 @@ theorem hsurjCoord : ArithmeticCondition_417 := by
   intro hFI k _ _ V n hn hk hgt
   obtain ⟨Y, ι, hx, hι, hsurj⟩ := flatLeCard V
   have hc0 : V.coordImpl (ι 0) ≠ 0 := (coordIffIdeal V _).not.2 (hι 0)
-  obtain ⟨G, e, hG, hEvalNeZero, hfin⟩ := aevalIdentity_119 hFI hk Y hn hgt
+  obtain ⟨G, e, hG, argumentInProof_412, hfin⟩ := aevalIdentity_119 hFI hk Y hn hgt
   have hGX : (G * X 0).IsHomogeneous (e + 1) := hG.mul (isHomogeneous_X _ _)
   refine ⟨rename ι (G * X 0), e + 1, hGX.rename_isHomogeneous, fun hmem => ?_, fun F _ _ hF => ?_⟩
   · have h := (aevalIffRename V Y ι hx hc0 hGX).2 hmem
     rw [map_mul, aeval_X, Y.x_zero, mul_one] at h
-    exact hEvalNeZero h
+    exact argumentInProof_412 h
   let φ : Projectivization F (Fin (V.M + 1) → F) → Fin (Y.M + 1) → F :=
     fun x j => (x.rep (ι 0))⁻¹ * x.rep (ι j)
   have hNeInProof : ∀ x : Projectivization F (Fin (V.M + 1) → F),

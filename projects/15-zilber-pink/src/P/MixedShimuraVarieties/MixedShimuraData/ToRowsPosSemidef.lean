@@ -31,13 +31,13 @@ theorem subalgebraGt_4 : SubalgebraEndIdemSupportIdentityData fun _ => {μ : sub
     rw [matrixInProof_4, Matrix.map_add _ Rat.cast_add, Matrix.add_mul, trace_add]; exact add_nonneg (h.2 Y p) (h'.2 Y p)⟩⟩
 theorem univGt_2 : SubalgebraEndIdemSupportIdentityData fun _ => (Set.univ : Set (subalgebraInProof_3 r ℚ)) := ⟨trivial, fun _ _ _ _ _ _ => trivial⟩
 
-theorem addIdentity_11 (b1Impl : B1Impl) {T : Pt (g + r)} (h : T ∈ detEqUniv g r) (x : elimAddCases g r M) :
+theorem addIdentity_11 (b1Impl : B1Impl) {T : Pt (g + r)} (h : T ∈ upperLeftSiegelDomain g r) (x : elimAddCases g r M) :
     co M T x = ringHomBound M (rankLeMinpoly T) (morGt T *ᵥ fun j => inlIdentity x.1 j) x.2 * charPIsLocalRing (evalGtIdentity x.1) (ssImpl T) := by
   rw [inlIdentityIdentity_5]; exact (((b1Impl g r).1 T h).2.2.2 M x).1
-theorem spanBoundIdentity (b1Impl : B1Impl) {T : Pt (g + r)} (h : T ∈ detEqUniv g r) (x : toLexInProof g M) : co M T (none, x) = spanBound M (rankLeMinpoly T) x :=
+theorem spanBoundIdentity (b1Impl : B1Impl) {T : Pt (g + r)} (h : T ∈ upperLeftSiegelDomain g r) (x : toLexInProof g M) : co M T (none, x) = spanBound M (rankLeMinpoly T) x :=
   (((b1Impl g r).1 T h).2.2.2 M (none, x)).2
-theorem LstSubgroupCondition.morGtIdentity_12 (H : LstSubgroupCondition) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) {S : Pt r} (hS : S.IsSymm) :
-    morGt (T + distBound_6 g S) = morGt T := by
+theorem LstSubgroupCondition.morGtIdentity_12 (H : LstSubgroupCondition) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) {S : Pt r} (hS : S.IsSymm) :
+    morGt (T + lowerRightBlock g S) = morGt T := by
   obtain ⟨τ, hτ, v, s, hs, rfl⟩ := H.rep hT
   rw [← H.addIdentity_49 hτ v hs, H.morGtEqV hτ v hs, H.morGtEqV hτ v (hs.add hS)]
 theorem spanBoundBound (G : ValuationCondition g M c 𝒯) : ∃ δ : ℝ, 0 < δ ∧ ∀ τ : Pt g, MatrixIsSymmHermiteHermiteData c τ → δ ≤ ‖spanBound M τ‖ :=
@@ -46,7 +46,7 @@ theorem spanBoundBound (G : ValuationCondition g M c 𝒯) : ∃ δ : ℝ, 0 < �
 
 theorem cBound_13 (H : LstSubgroupCondition) (G : ValuationCondition g M c 𝒯) {C : ℝ} (p : 0 ≤ C) (h : ∀ γ, baseVarInProof γ → ∀ T, MorGtSubmoduleCondition c T →
     ‖f (arithmeticActionImpl γ.1 T)‖ ^ 2 ≤ ‖(den γ.1 T).det‖ ^ k * (C * ‖charPIsLocalRing μ (ssImpl T)‖) ^ 2) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ T ∈ detEqUniv g r, ‖f T‖ ≤ C * ‖spanBound M (rankLeMinpoly T)‖ ^ k * ‖charPIsLocalRing μ (ssImpl T)‖ := by
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ T ∈ upperLeftSiegelDomain g r, ‖f T‖ ≤ C * ‖spanBound M (rankLeMinpoly T)‖ ^ k * ‖charPIsLocalRing μ (ssImpl T)‖ := by
   obtain ⟨δ, d0, hd⟩ := spanBoundBound G
   refine ⟨C / δ ^ k, by positivity, fun T t => ?_⟩
   obtain ⟨γ, a, b⟩ := (H.maxLeMaxRightMap g r).2.2.2.2.2.2 c G.red.2 T t
@@ -63,13 +63,13 @@ theorem cBound_13 (H : LstSubgroupCondition) (G : ValuationCondition g M c 𝒯)
   rw [div_mul_eq_mul_div, le_div_iff₀ (by positivity), mul_comm _ (C ^ 2), mul_assoc]
   gcongr
 
-theorem valuationSubringGt (H : LstSubgroupCondition) (b1Impl : B1Impl) (G : ValuationCondition g M c 𝒯) (submoduleInProof_8 : OffMonoBaseVarTData g r M 𝒯) (x : elimAddCases g r M) :
+theorem valuationSubringGt (H : LstSubgroupCondition) (b1Impl : B1Impl) (G : ValuationCondition g M c 𝒯) (argumentInProof_510 : OffMonoBaseVarTData g r M 𝒯) (x : elimAddCases g r M) :
     valuationSubringInProof_5 M 1 (evalGtIdentity x.1) fun T => co M T x := by
   refine ⟨fun T t => (((b1Impl g r).1 _ t).2.2.1 _).differentiableAt.differentiableWithinAt, fun T t S s => ?_, ?_⟩
   · obtain ⟨a, b, d, -⟩ := H.arithmeticActionIdentity_3 t s
     rw [addIdentity_11 b1Impl a, addIdentity_11 b1Impl t, b, d, H.morGtIdentity_12 t s, addEqMul_19]; ring
   · obtain ⟨C, c0, hC⟩ := G.low
-    obtain ⟨e, e0, finsuppAntidiagIffDegree⟩ := submoduleInProof_8.mono
+    obtain ⟨e, e0, finsuppAntidiagIffDegree⟩ := argumentInProof_510.mono
     refine cBound_13 H G c0.le fun γ a T t => ?_
     obtain ⟨π, ζ, z, -, h⟩ := finsuppAntidiagIffDegree γ a
     obtain ⟨s, s1, s2⟩ := h T t.1
@@ -168,9 +168,9 @@ theorem matrixBound_106 (c : ℝ) {v : subringInProof_9 g r ℝ} (h : ∀ i j, |
 theorem valuationSubringInProof_44 (H : LstSubgroupCondition) (G : ValuationCondition g M c 𝒯) {Γ : Subgroup (submoduleAddSubmonoid (g + r))} (hΓ : BaseVarCondition Γ)
     (h : SubgroupMatrixDifferentiableOnFrom Γ k μ f) : valuationSubringInProof_5 M (2 * k) μ f := by
   obtain ⟨N, inlInr_2, hN⟩ := hΓ.2
-  obtain ⟨G₀, subgroupInProof_16, residueEqZero⟩ := submoduleZModEqAlg (g := g) (r := r) N inlInr_2 baseVarInProof
+  obtain ⟨G₀, subgroupInProof_16, argumentInProof_503⟩ := submoduleZModEqAlg (g := g) (r := r) N inlInr_2 baseVarInProof
   have c0 := G.red.1
-  have : ∀ γ : submoduleAddSubmonoid (g + r), ∃ C : ℝ, baseVarInProof γ → ∀ T ∈ detEqUniv g r,
+  have : ∀ γ : submoduleAddSubmonoid (g + r), ∃ C : ℝ, baseVarInProof γ → ∀ T ∈ upperLeftSiegelDomain g r,
       (T.map im - (c ^ 2 / 2) • (1 : Matrix (Fin (g + r)) (Fin (g + r)) ℝ)).PosSemidef →
         ‖f (arithmeticActionImpl γ.1 T)‖ ≤ C * ‖(den γ.1 T).det‖ ^ k := fun γ => by
     by_cases a : baseVarInProof γ
@@ -181,7 +181,7 @@ theorem valuationSubringInProof_44 (H : LstSubgroupCondition) (G : ValuationCond
   obtain ⟨E, subalgebraInProof_4, hE⟩ : ∃ E : ℝ, 0 ≤ E ∧ ∀ v : subringInProof_9 g r ℝ, (∀ i j, |v i j| ≤ 1) → ‖charPIsLocalRing μ (-matrixInProof_43 c v)‖ ≤ E :=
     ⟨_, (Real.exp_pos _).le, fun v a => normLeExp_14 μ _ (matrixBound_106 c a)⟩
   refine ⟨h.holo, h.index, cBound_13 H G (mul_nonneg (abs_nonneg B) subalgebraInProof_4) fun γ a T t => ?_⟩
-  obtain ⟨γ', x, y, -, z⟩ := residueEqZero γ a
+  obtain ⟨γ', x, y, -, z⟩ := argumentInProof_503 γ a
   have ε := baseVarInProof.mul a (baseVarInProof.fderivIdentity y)
   obtain ⟨η, rfl⟩ : ∃ η, γ = η * γ' := ⟨_, (inv_mul_cancel_right _ _).symm⟩
   rw [mul_inv_cancel_right] at z ε
@@ -205,10 +205,10 @@ theorem valuationSubringInProof_44 (H : LstSubgroupCondition) (G : ValuationCond
   refine (mul_le_mul_of_nonneg_left (mul_le_mul (mul_le_mul_of_nonneg_left (hE v bv) (norm_nonneg _)) b (norm_nonneg _)
     (mul_nonneg (norm_nonneg _) subalgebraInProof_4)) (pow_nonneg (norm_nonneg _) k)).trans_eq (by ring)
 
-theorem closedIdentity_2 (b1Impl : B1Impl) (subringInProof_18 : ValuationConditionDifferentiableOn) (G : ValuationCondition g M c 𝒯) (submoduleInProof_8 : OffMonoBaseVarTData g r M 𝒯) (h : f ∈ submoduleInProof_61 g M k Q)
-    (hom : ∀ T ∈ detEqUniv g r, ∀ T' ∈ detEqUniv g r, ∀ s : ℂ, co M T' = s • co M T → f T' = s ^ k * f T) :
-    F.ClosedImpl (detEqUniv g r) (F.isHomogeneousIdentity (co M)) {T ∈ detEqUniv g r | f T = 0} := by
-  obtain ⟨D, grImpl⟩ := submoduleInProof_8.matrixEqFinitePlace
+theorem closedIdentity_2 (b1Impl : B1Impl) (subringInProof_18 : ValuationConditionDifferentiableOn) (G : ValuationCondition g M c 𝒯) (argumentInProof_510 : OffMonoBaseVarTData g r M 𝒯) (h : f ∈ submoduleInProof_61 g M k Q)
+    (hom : ∀ T ∈ upperLeftSiegelDomain g r, ∀ T' ∈ upperLeftSiegelDomain g r, ∀ s : ℂ, co M T' = s • co M T → f T' = s ^ k * f T) :
+    F.ClosedImpl (upperLeftSiegelDomain g r) (F.isHomogeneousIdentity (co M)) {T ∈ upperLeftSiegelDomain g r | f T = 0} := by
+  obtain ⟨D, grImpl⟩ := argumentInProof_510.matrixEqFinitePlace
   obtain ⟨u, w, -, rfl⟩ := valuationSubringEqSupport h
   choose C C0 hC using fun μ => (w μ).valuationLePow
   choose N hN using fun μ : subalgebraInProof_3 r ℚ => exists_nat_ge (2 * Real.pi * (∑ i, ∑ j, |(μ i j : ℝ)|) * D)
@@ -230,13 +230,13 @@ theorem closedIdentity_2 (b1Impl : B1Impl) (subringInProof_18 : ValuationConditi
     gcongr
 
 theorem wt (H : LstSubgroupCondition) (st : SubgroupOverCondition) (l : MatrixZModCondition g M 𝒯) {θ : Pt (g + r) → elimAddCases g r M → ℂ}
-    (h0 : ∀ T ∈ detEqUniv g r, ∀ x, θ T (none, x) = spanBound M (rankLeMinpoly T) x) : ∃ e, 0 < e ∧ ∀ γ, baseVarInProof γ →
-      (∀ T ∈ detEqUniv g r, IdealIndRenameBindData (θ T) (θ (arithmeticActionImpl γ.1 T))) → ∀ T ∈ detEqUniv g r, ∀ s, θ (arithmeticActionImpl γ.1 T) = s • θ T →
+    (h0 : ∀ T ∈ upperLeftSiegelDomain g r, ∀ x, θ T (none, x) = spanBound M (rankLeMinpoly T) x) : ∃ e, 0 < e ∧ ∀ γ, baseVarInProof γ →
+      (∀ T ∈ upperLeftSiegelDomain g r, IdealIndRenameBindData (θ T) (θ (arithmeticActionImpl γ.1 T))) → ∀ T ∈ upperLeftSiegelDomain g r, ∀ s, θ (arithmeticActionImpl γ.1 T) = s • θ T →
         s ^ (2 * e) = (den γ.1 T).det ^ e := by
   obtain ⟨e, e0, -, h⟩ := st g M 𝒯 l
   refine ⟨e, e0, fun γ a p T t s hs => ?_⟩
   obtain ⟨γ₀, b, c, d⟩ := H.mulEqSubring a
-  have k : ∀ T ∈ detEqUniv g r, ∀ s : ℂ, θ (arithmeticActionImpl γ.1 T) = s • θ T → spanBound M (arithmeticActionImpl γ₀.1 (rankLeMinpoly T)) = s • spanBound M (rankLeMinpoly T) :=
+  have k : ∀ T ∈ upperLeftSiegelDomain g r, ∀ s : ℂ, θ (arithmeticActionImpl γ.1 T) = s • θ T → spanBound M (arithmeticActionImpl γ₀.1 (rankLeMinpoly T)) = s • spanBound M (rankLeMinpoly T) :=
     fun T t s hs => funext fun x => by rw [← H.actIdentity_3 d t, ← h0 _ (H.aevalMemO a t), hs, Pi.smul_apply, h0 T t]; rfl
   have m : γ₀ ∈ adjoinLeSubmodule g M := ((H.a2 g M 𝒯 l).1 γ₀).2 fun τ hτ => by
     obtain ⟨s, x, y⟩ := p _ (H.zModIff hτ 0 isSymm_zero)

@@ -33,7 +33,7 @@ theorem unfoldInProof_3 {τ K : Type} [Field K] {g g' : ℕ} {y : τ → K} {S :
     FormsNcardCondition g' y S :=
   ⟨h.1.trans hg, fun x hx => algOfSize (h.2 x hx) hg⟩
 
-theorem arithmeticLangCondition {τ K F : Type} [Field K] [Field F] {e e' : ℕ} {y : τ → K} {z : PointImpl K F}
+theorem algOfSizeCondition_anti {τ K F : Type} [Field K] [Field F] {e e' : ℕ} {y : τ → K} {z : PointImpl K F}
     (h : AlgOfSizeCondition e y z) (he : e' ≤ e) : AlgOfSizeCondition e' y z :=
   fun f hf => h f (algOfSize hf he)
 
@@ -59,7 +59,7 @@ theorem arithmeticInProof_80 {N N' : ℕ} {J : ℝ} (h : X.CharZeroCondition N J
 theorem sizeDim {g g' e e' : ℕ} {J : ℝ} (h : X.IntermediateFieldValMaskMaskData g e J) (hg : g ≤ g') (he : e' ≤ e) :
     X.IntermediateFieldValMaskMaskData g' e' J :=
   ⟨sizeBound_2 X h.1 hg, mulLeMulOfNonnegRight_2 X h.2.1 hg (jNonneg X h.2.2.1), arithmeticInProof_80 X h.2.2.1 he,
-    arithmeticLangCondition h.2.2.2 he⟩
+    algOfSizeCondition_anti h.2.2.2 he⟩
 
 theorem unfoldInProof_2 {g g' : ℕ} {Φ : Finset X.K} (h : X.CharZeroCondition_2 g Φ) (hg : g ≤ g') : X.CharZeroCondition_2 g' Φ :=
   ⟨unfoldInProof_3 h.1 hg, h.2⟩
@@ -85,10 +85,10 @@ theorem logBound_226 {E : Finset Nat.Primes} {Φ : Finset X.K} {r : ℕ} {v : Fi
   obtain ⟨e, he, hb⟩ := h
   exact ⟨e, he, fun w f hf ha a => (hb w f hf ha a).trans (logBound_43 hΛ w)⟩
 
-theorem valuationConditionHk (mono : EtaleCoordinatesValuationCondition) {G G' : ℕ → ℕ} (values : DerivationValuationCondition G) (hG : ValuationCondition G) {g g₁ k : ℕ}
+theorem valuationConditionHk (mono : EtaleCoordinatesValuationCondition) {G G' : ℕ → ℕ} (values : DerivationValuationCondition G) (hG : IsGrowthFunction G) {g g₁ k : ℕ}
     {J : ℝ} (hg₁ : g ≤ g₁) (hk : g₁ ≤ G^[k] g) (hG' : ∀ b ≥ g, G^[k + 1 + 3] b ≤ G' b) (h : X.DisjointSubgroupEquivCondition G' g J) :
     X.IntermediateFieldValMaskMaskData g₁ (G g₁) J := by
-  have hle : g₁ ≤ G g₁ := (ValuationCondition.valuationStrictBound_2 hG g₁).le
+  have hle : g₁ ≤ G g₁ := (IsGrowthFunction.lt_apply hG g₁).le
   have hk' : G g₁ ≤ G^[k + 1] g := by
     rw [Function.iterate_succ_apply']; exact hG.1 hk
   have hd := mono G G' X g (G g₁) (k + 1) J hG (hg₁.trans hle) hk' hG' h

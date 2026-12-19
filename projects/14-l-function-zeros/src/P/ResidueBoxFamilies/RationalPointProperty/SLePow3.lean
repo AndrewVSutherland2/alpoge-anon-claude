@@ -3,14 +3,14 @@ public import P.ResidueBoxFamilies.RationalPointProperty.Matrix2
 public import P.ResidueBoxFamilies.RationalPointProperty.Matrix
 public import P.ResidueBoxFamilies.RationalPointProperty.SubringIdentityIdentity
 public import P.ResidueBoxFamilies.OrderReduction.ElimBoundHRData
-public import P.ResidueBoxFamilies.RationalPointProperty.ZModGtRestrict
+public import P.ResidueBoxFamilies.RationalPointProperty.DistLeAddComap
 public import P.ResidueBoxFamilies.RationalPointProperty.FamZMod
 public import P.ResidueBoxFamilies.RationalPointProperty.MinGt
 public import P.ResidueBoxFamilies.RationalPointProperty.NeZeroLeLog
 public import P.ResidueBoxFamilies.RationalPointProperty.ZModRpowNonneg
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.NeZeroCard
-public import P.ResidueBoxFamilies.ProductApproximation.HUSqrtNonneg
-public import P.ResidueBoxFamilies.RampProfiles.LogLeArtinLSeries
+public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
+public import P.ResidueBoxFamilies.RampProfiles.WindowParameterBounds
 
 @[expose] public section
 
@@ -23,19 +23,19 @@ namespace ArtinLSeries.Base.BaseBoxTheory.MinLeMinRightTsubLeTsubRightTheory
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ResidueFamilyEstimates ArtinLSeries.RampProfiles ArtinLSeries.Filter ArtinLSeries.Base
 
 theorem matrixGt_89 {P : MatrixInProof} {m : ℕ} {k₀ k₁ : ℤ} (hP : P.SubringLamCondition m k₀ k₁) (f : ℝ≥0 → ℝ≥0) (hf : Monotone f)
-    (rEqZero : f 0 = 0) (hf1 : ∀ z, z ≤ 1 → f z ≤ 1) : MatrixInProof.SubringLamCondition (fun j k => f (P j k)) m k₀ k₁ := by
+    (argumentInProof_438 : f 0 = 0) (hf1 : ∀ z, z ≤ 1 → f z ≤ 1) : MatrixInProof.SubringLamCondition (fun j k => f (P j k)) m k₀ k₁ := by
   obtain ⟨hanti, hle, hzeroImpl, hsupp⟩ := hP
   refine ⟨fun k i j hij => hf (hanti k hij), fun j k => hf1 _ (hle j k),
-    fun j k hj => by simp only [hzeroImpl j k hj, rEqZero], fun j k hNeInProof => hsupp j k ?_⟩
+    fun j k hj => by simp only [hzeroImpl j k hj, argumentInProof_438], fun j k hNeInProof => hsupp j k ?_⟩
   intro h0
   apply hNeInProof
-  simp only [h0, rEqZero]
+  simp only [h0, argumentInProof_438]
 
-theorem matrixEqOfApply_8 (P : MatrixInProof) (f : ℝ≥0 → ℝ≥0) (rEqZero : f 0 = 0) (h η : ℝ) :
+theorem matrixEqOfApply_8 (P : MatrixInProof) (f : ℝ≥0 → ℝ≥0) (argumentInProof_438 : f 0 = 0) (h η : ℝ) :
     MatrixInProof.of_applyInProof (fun j k => f (P j k)) h η = fun j μ => f (P.of_applyInProof h η j μ) := by
   funext j μ
   unfold MatrixInProof.of_applyInProof
-  split_ifs <;> simp [rEqZero]
+  split_ifs <;> simp [argumentInProof_438]
 
 theorem logLeS_6 {S : ℝ} (hS : (10 : ℝ) ^ 20 ≤ S) : 1000000 * Real.log S ≤ S := by
   have hS0 : 0 < S := lt_of_lt_of_le (by positivity) hS
@@ -44,7 +44,7 @@ theorem logLeS_6 {S : ℝ} (hS : (10 : ℝ) ^ 20 ≤ S) : 1000000 * Real.log S �
   have hLeTransIdentity_27 : (10000000000 : ℝ) ≤ Real.sqrt S := by
     have := Real.sqrt_le_sqrt hS
     rwa [show ((10 : ℝ) ^ 20) = (10000000000 : ℝ) ^ 2 by norm_num, Real.sqrt_sq (by norm_num)] at this
-  have differentiableOnEqExp : Real.log S = 2 * Real.log (Real.sqrt S) := by
+  have argumentInProof_397 : Real.log S = 2 * Real.log (Real.sqrt S) := by
     rw [Real.log_sqrt hS0.le]; ring
   have hl := Real.log_le_sub_one_of_pos (lt_of_lt_of_le (by norm_num) hLeTransIdentity_27)
   have hm : (10000000000 : ℝ) * Real.sqrt S ≤ Real.sqrt S * Real.sqrt S :=
@@ -179,8 +179,8 @@ open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.Residue
 set_option maxHeartbeats 800000 in
 open MinLeMinRightTsubLeTsubRightTheory in
 theorem sLePow_7 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) : ∃ naturalInProof_34 : ℕ, ∀ ce : ℕ, naturalInProof_34 ≤ ce → ∃ C₀ c₀ : ℕ, ∀ C c : ℕ, C₀ ≤ C → c₀ ≤ c →
-    ∀ (B x : ℝ) (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (h η ε Θ : ℝ) (m κ kl hMap N R : ℕ) [NeZero N],
-    InjectiveMulVecCondition ce C c B x sc h η ε Θ m κ kl hMap N R →
+    ∀ (B x : ℝ) (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (h η ε Θ : ℝ) (m κ kl argumentInProof_413 N R : ℕ) [NeZero N],
+    InjectiveMulVecCondition ce C c B x sc h η ε Θ m κ kl argumentInProof_413 N R →
     ∀ (W : ℕ) [NeZero W], (W : ℝ) * sc.T ^ 10 ≤ N → (16 / ε) ^ m * sc.T ^ c ≤ W →
     ∀ (y : FamImpl w (BoxShearEstimates.Box fun _ : matrixInProof_2 κ m => N)) (R' D o U δ e₁ S Λ e : ℝ),
       1 ≤ R' → R' ≤ sc.T ^ (1 / 2 : ℝ) → 0 ≤ D → D ≤ h * sc.T → 0 ≤ o → 0 ≤ δ → 0 ≤ e₁ → 0 ≤ e →
@@ -188,15 +188,15 @@ theorem sLePow_7 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) : �
       sc.T ^ (1 / 1000 : ℝ) / 20 ≤ U → U ≤ 9 / 20 * sc.T ^ (1 / 1000 : ℝ) →
       RationalPointInProof y R' D o → distLeAdd y S Λ e →
       AlgebraMapCondition_2 sc (fun α : matrixInProof_2 κ m => (matrixInProof_230 η m α.2).of_applyInProof h η) y (3 * sc.n * Real.log sc.Y) U δ →
-      (∀ ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc W ((matrixInProof_223 kl hMap m α.2).of_applyInProof h η), (∀ α, NeZeroSubmoduleZModData (ζ α)) →
-        Le zMod_2 y (FamImpl.productSubmodules fun α => (ζ α).toFamImpl) e₁) →
+      (∀ ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc W ((matrixInProof_223 kl argumentInProof_413 m α.2).of_applyInProof h η), (∀ α, NeZeroSubmoduleZModData (ζ α)) →
+        Le zMod_2 y (FamImpl.pi fun α => (ζ α).toFamImpl) e₁) →
       AlgebraMapCondition_2 sc (fun α : matrixInProof_2 κ m => (matrixInProof_128 η m α.2).of_applyInProof h η) (FamImpl.smul 5 (famZMod_2 (1 / 5) (fun _ : matrixInProof_2 κ m => W) y)) (3 * sc.n * Real.log sc.Y)
         (U - 10 * Real.log sc.T) (5 * δ + oneInProof sc 9) := by
-  obtain ⟨mvPolynomialBound, hC⟩ := ArtinLSeries.RampProfiles.PowLeNamesTheory.MinLeMinRightTsubLeTsubRightTheory.logLeArtinLSeries_2 hH
+  obtain ⟨mvPolynomialBound, hC⟩ := ArtinLSeries.RampProfiles.PowLeNamesTheory.MinLeMinRightTsubLeTsubRightTheory.exists_measureFamily_and_goodCell hH
   refine ⟨mvPolynomialBound, fun ce hce => ?_⟩
   obtain ⟨c₁, hc₁⟩ := hC ce hce
   refine ⟨0, c₁ + 10000, fun C c _ hc => ?_⟩
-  intro B x w sc h η ε Θ m κ kl hMap N R _ H W _ hWDvdN hIdxEqLeDef_2 y R' D o U δ e₁ S Λ e _ _ _ _ _ _ _ _ _ _ _ extInProof hU2Impl
+  intro B x w sc h η ε Θ m κ kl argumentInProof_413 N R _ H W _ hWDvdN hIdxEqLeDef_2 y R' D o U δ e₁ S Λ e _ _ _ _ _ _ _ _ _ _ _ extInProof argumentInProof_197
     _ _ hAlgebraMapIffValuation _
   have hTBound_2 : (100 : ℝ) ≤ sc.T := sc.tEqLeSelfPowLe
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := by linarith
@@ -264,9 +264,9 @@ theorem sLePow_7 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) : �
     obtain ⟨PrImpl, primeInProof_32⟩ :=
       Finset.nonempty_of_sum_ne_zero (s := sc.ω.S) (f := sc.ω.w) (by rw [sc.ω.expLeAdd]; norm_num)
     exact ((sc.existsComputableEffectiveCase PrImpl primeInProof_32).1).trans (sc.existsComputableEffectiveCase PrImpl primeInProof_32).2
-  have hh1Impl : 1 ≤ h := le_trans (one_le_pow₀ coefficientNormInProof) H.isDedekindDomainNeIsIntegral.hPowLeH
+  have hh1Impl : 1 ≤ h := le_trans (one_le_pow₀ coefficientNormInProof) H.scales.hPowLeH
   have hMulEqOneLeMulOfOneLeOfOneLe : 1 ≤ h * sc.T := one_le_mul_of_one_le_of_one_le hh1Impl coefficientNormInProof
-  have hLogEqLeMulOfOneLeLeft : (h * sc.T) ^ c ≤ sc.Y := le_trans H.isDedekindDomainNeIsIntegral.mulBoundInProof_2 hLtOfMulLtMulLeft
+  have hLogEqLeMulOfOneLeLeft : (h * sc.T) ^ c ≤ sc.Y := le_trans H.scales.mulBoundInProof_2 hLtOfMulLtMulLeft
   have hHahnSeriesIdentity : 1 ≤ sc.Y := le_trans (one_le_pow₀ hMulEqOneLeMulOfOneLeOfOneLe) hLogEqLeMulOfOneLeLeft
   have hY0Impl : 0 < sc.Y := by linarith
   have hLLeY : 0 ≤ Real.log sc.Y := Real.log_nonneg hHahnSeriesIdentity
@@ -284,13 +284,13 @@ theorem sLePow_7 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) : �
       (∀ j μ, gg j μ = f ((matrixInProof_230 η m α.2).of_applyInProof h η j μ)) →
       ∀ (Q : ℕ) [NeZero Q], 3 * sc.n * Real.log sc.Y ≤ Real.log Q → Real.log Q ≤ sc.T →
       Nonempty (w.AtTopMeasureCondition sc Q gg) := by
-    intro f hf rEqZero hf1 gg α hg Q _ hQ logInProof_156
+    intro f hf argumentInProof_438 hf1 gg α hg Q _ hQ logInProof_156
     have hgeImpl : gg = fun j μ => f ((matrixInProof_230 η m α.2).of_applyInProof h η j μ) :=
       funext fun j => funext fun μ => hg j μ
     subst hgeImpl
     have key := (hc₁ c (by omega) B x w sc h η m (fun j k => f (matrixInProof_230 η m α.2 j k))
-      H.isDedekindDomainNeIsIntegral hη existsCongr hSubBound_2 hmn (matrixGt_89 (forAllData_2 α) f hf rEqZero hf1)).1 Q (hbig Q hQ) logInProof_156
-    rwa [matrixEqOfApply_8 _ _ rEqZero] at key
+      H.scales hη existsCongr hSubBound_2 hmn (matrixGt_89 (forAllData_2 α) f hf argumentInProof_438 hf1)).1 Q (hbig Q hQ) logInProof_156
+    rwa [matrixEqOfApply_8 _ _ argumentInProof_438] at key
   have hex : ∀ (Q : matrixInProof_2 κ m → ℕ) [∀ α, NeZero (Q α)], (∀ α, (N : ℝ) * sc.T ^ 10 ≤ Q α) →
       (∀ α, 3 * sc.n * Real.log sc.Y ≤ Real.log (Q α) ∧ Real.log (Q α) ≤ U + 30 * Real.log sc.T) →
       ∀ α, Nonempty (w.AtTopMeasureCondition sc (Q α) ((matrixInProof_230 η m α.2).of_applyInProof h η)) ∧
@@ -326,7 +326,7 @@ theorem sLePow_7 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) : �
     have h5 : (5 : ℝ) ≤ 16 / ε := by
       rw [le_div_iff₀ hε0]; linarith [H.cardDepLe]
     have key := (hc₁ c (by omega) B x w sc h η m (fun j k => matrixInProof_230 η m α.2 j k - 1 / 5)
-      H.isDedekindDomainNeIsIntegral hη existsCongr hSubBound_2 hmn (matrixGt_89 (forAllData_2 α) (fun z => z - 1 / 5) (fun _ _ hzzImpl => tsub_le_tsub_right hzzImpl _)
+      H.scales hη existsCongr hSubBound_2 hmn (matrixGt_89 (forAllData_2 α) (fun z => z - 1 / 5) (fun _ _ hzzImpl => tsub_le_tsub_right hzzImpl _)
         (zero_tsub _) (fun z hz => tsub_le_self.trans hz))).2 W ?_ ?_
     · rwa [matrixEqOfApply_8 _ (fun z => z - 1 / 5) (zero_tsub _)] at key
     · exact le_trans (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by norm_num) h5 m) (by positivity)) hIdxEqLeDef_2
@@ -359,7 +359,7 @@ theorem sLePow_7 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) : �
     funext α
     exact ofApplyIdentity_19 h m α.2
   rw [hfunImpl]
-  refine BoxShearEstimates.artinLSeriesAct le_rfl ?_ hEqOnSubscheme
+  refine BoxShearEstimates.productApprox_mono le_rfl ?_ hEqOnSubscheme
   have hb := addBound_569 coefficientNormInProof (by linarith : (21 : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ))
   have h4 : 0 ≤ ResidueFamilyEstimates.oneInProof sc 4 := by unfold ResidueFamilyEstimates.oneInProof; exact Real.rpow_nonneg hT0Impl.le _
   have h1 : 0 ≤ ResidueFamilyEstimates.oneInProof sc 1 := by unfold ResidueFamilyEstimates.oneInProof; exact Real.rpow_nonneg hT0Impl.le _

@@ -5,7 +5,7 @@ public import P.Framework.DyadicCycleBound.MatchingTransfer.SideIdle
 
 @[expose] public section
 
-namespace ArithmeticProofFramework.DyadicCycleBound.HeightTransferImpl
+namespace ArithmeticProofFramework.DyadicCycleBound.MatchingTransfer
 open Finset hPowIdentity_7 Classical
 open MulUnusedSectionVarsTheory (zMod)
 open W (F)
@@ -91,7 +91,7 @@ lemma submoduleCard_11 (hA : ∀ b, submoduleInProof_14 s (A b)) (hk : card J �
 
 lemma addLeCard_8 (hA : ∀ b y, CoeffSupportCondition i (i + 1) (A b y) ∧ idealEqLog D (A b y) ≤ 2 ^ (2 * s)) (z) :
     CoeffSupportCondition i (i + 1) (E.IsOpenIsConnectedCondition g M A z) ∧ idealEqLog D (E.IsOpenIsConnectedCondition g M A z) ≤ 2 ^ (card J * (card (submoduleInProof_66 (Bool ⊕ R) k w L) + 4 * s)) :=
-  ⟨(SignTypeExactsCondition.adjoinEqTop _).maxWronskianRatio.mul (.inlMemInr fun _ _ => (addLeCard_5 _ _ _ A hA ..).1),
+  ⟨(SignTypeExactsCondition.adjoinEqTop _).epImpl.mul (.inlMemInr fun _ _ => (addLeCard_5 _ _ _ A hA ..).1),
     mulBoundInProof_38.trans (prodLeCard_2 fun _ => (addLeCard_5 _ _ _ A hA ..).2)⟩
 
 lemma elimEqEquivRefl (c z) (G : ((J × ((Bool × Bool) ⊕ S)) × ((Bool ⊕ T) ⊕ Fin w) → F) → submoduleInProof_3) :
@@ -149,7 +149,7 @@ theorem elimNeInl : ∃ ρ : J × Bool × Bool → F, ∀ z y, E.IsOpenIsConnect
   exact (equivReflEqInr E y r.1 r.2.1 r.2.2 _).trans (hρ _ _ H' ..)
 
 theorem cutOutInWeightGtInl_2 (hValuePos_30 : 0 ≤ γ) (α : J × ((Bool × Bool) ⊕ S) → F) :
-    CutOutInWeightImpl (fun r : J × L => decide (c (r.1, .inl false) = 1))
+    SplitRankLeTwoPow (fun r : J × L => decide (c (r.1, .inl false) = 1))
       (wt (comapIdentity g M E.e₄ E.e₅ c (finrankIdentity_2 g M c n) · none) * (card L + 3 * w) - wt α * w / 4 +
         γ * wt fun r : J × Bool × Bool => α (r.1, .inl r.2))
       fun z => ∑ y, adjoinEqTop (∀ j, y (j, .inl (.inl true)) = α j) * (E.IsOpenIsConnectedCondition g M A (Sum.elim (Sum.elim c z) y) * PrImpl y) := by
@@ -169,4 +169,4 @@ theorem cutOutInWeightGtInl_2 (hValuePos_30 : 0 ≤ γ) (α : J × ((Bool × Boo
   · simp only [elimEqEquivRefl, (E.equivRefl J).surjective.forall, equivReflEqInl, MatrixSubmoduleSrcData.sMemEval]
 
 end
-end ArithmeticProofFramework.DyadicCycleBound.HeightTransferImpl
+end ArithmeticProofFramework.DyadicCycleBound.MatchingTransfer

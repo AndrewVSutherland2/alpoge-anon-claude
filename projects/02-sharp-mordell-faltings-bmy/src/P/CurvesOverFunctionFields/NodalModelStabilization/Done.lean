@@ -39,7 +39,7 @@ import P.CurvesOverFunctionFields.NodalModelStabilization.MemFilterPre
 
 namespace Arithmetic.FunctionFieldCurves.SkelParTheory
 
-theorem done : GroundImpl → ValuationSubringOverCondition_2 → SpaceContinuousOnCondition →
+theorem done : ReductionFoundations → ValuationSubringOverCondition_2 → SpaceContinuousOnCondition →
     SkelGaussSumVertexParData ∧ TopIdentityCondition ∧ (MvPolynomialIsPreconnectedCondition → GenusConditionEtaleCoordinates_2 → GenusConditionEtaleCoordinates) :=
   valDual charZeroAlgebraRat hMRed hMLinearMap haBasisValuationCondition coreCondition_15 uniformCondition groundCondition meanZeroLe groundCondition_3 groundCondition_2 groundCondition_9
     groundCondition_8 groundCondition_5 smulZeroMapZero topRangeBound groundCondition_14 newGenus hcMean groundCondition_16 groundCondition_17 groundCondition_15

@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.GaussianModels.StepRankIntegrals.MatrixEqInl
+public import P.Framework.GaussianModels.StepRankIntegrals.ColumnImageBound5
 public import P.Framework.GaussianModels.StepRankIntegrals.StepGt
 
 @[expose] public section
@@ -73,7 +73,7 @@ theorem stepBoundInProof_20 (hvImpl : GaussianRealCondition v) (y : κ → M.F) 
   · rw [L2Filtration.stepBoundInProof hs, mul_div_cancel_left₀ _ hs'.ne']
     simpa only [add_sub_cancel_right] using (stepIffSubmoduleSystem hvImpl (y := y) (β := β) (b := a + β i)).1 le_rfl i
   · rw [L2Filtration.stepBoundInProof ht]
-    refine le_trans (SubmoduleSystem.Sub.scalarColumnImageInclusion _ ((y i).anti ?_)) ((stepIffSubmoduleSystem hvImpl).1 le_rfl i)
+    refine le_trans (SubmoduleSystem.Sub.columnImageInclusion _ ((y i).anti ?_)) ((stepIffSubmoduleSystem hvImpl).1 le_rfl i)
     have e : c = s * (a + β i) + t * (a + β' i) := by linear_combination -ha - a * hst
     rw [sub_le_iff_le_add, div_le_iff₀ ht']
     linarith [Set.mem_Iio.1 hc']

@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.GaussianModels.StepRankIntegrals.SubLeCard
+public import P.Framework.GaussianModels.StepRankIntegrals.ColumnImageBound10
 public import P.Framework.GaussianModels.StepRankIntegrals.IntegralCongrAeOfForallEq
 import P.Framework.BinaryFormFiltrations.LocalConditionsAtPoints.SqEqSqValueNonnegLe
 
@@ -67,8 +67,8 @@ theorem stepLeIoo (hvImpl : GaussianRealCondition v) (hξ : 0 ≤ ξ) (b : ℝ) 
   have nonneg : ∀ j, 0 ≤ (Ioo (ϱ * g j - ξ) (ϱ * g j + ξ)).indicator
       (fun _ => Fintype.card κ * cardBound z (g j) (2 * ξ / ϱ)) b := fun j =>
     indicator_nonneg (fun _ _ => mul_nonneg (Nat.cast_nonneg _) (cardBoundNonneg z _ (by positivity))) b
-  by_cases isOpenMemTarget : ∃ j, b ∈ Ioo (ϱ * g j - ξ) (ϱ * g j + ξ)
-  · obtain ⟨j, hj⟩ := isOpenMemTarget
+  by_cases argumentInProof_479 : ∃ j, b ∈ Ioo (ϱ * g j - ξ) (ϱ * g j + ξ)
+  · obtain ⟨j, hj⟩ := argumentInProof_479
     refine le_trans ?_ (Finset.single_le_sum (fun j _ => nonneg j) (Finset.mem_univ j))
     rw [indicator_of_mem hj]
     refine subLeCard_2 hvImpl C (fun i => le_trans ?_ (stepBoundInProof_46 (hy i) b))
@@ -83,7 +83,7 @@ theorem stepLeIoo (hvImpl : GaussianRealCondition v) (hξ : 0 ≤ ξ) (b : ℝ) 
       linarith [hj.1]
     · rcases hg k with e | e | e <;> rw [e]
       exacts [.inr le_top, .inl bot_le, (le_total _ _).imp (z.anti ·) (z.anti ·)]
-  · rw [leAntisymmImageGt hvImpl C fun j => stepBoundInProof_57 C hg hy hLamBound_3 j fun hj => isOpenMemTarget ⟨j, hj⟩, sub_self]
+  · rw [leAntisymmImageGt hvImpl C fun j => stepBoundInProof_57 C hg hy hLamBound_3 j fun hj => argumentInProof_479 ⟨j, hj⟩, sub_self]
     exact Finset.sum_nonneg fun j _ => nonneg j
 
 theorem stepConditionLeCard (hm : M.mass = 1) (hvImpl : GaussianRealCondition v) (hξ : 0 ≤ ξ) :

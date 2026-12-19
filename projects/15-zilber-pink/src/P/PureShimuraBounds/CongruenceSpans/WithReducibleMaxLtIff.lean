@@ -13,7 +13,7 @@ include g
 theorem submoduleCompletion.auxTerm (R : ℕ) : R ≤ F R := (ValInvImpTheory.powIdentity_2 le_rfl).trans (g.le R)
 theorem submoduleCompletion.iterateAttributeLe {j : ℕ} (h : j ≤ 9 := by decide) : A j R ≤ F R := (ValInvImpTheory.monotoneIterateOfIdLeLtAckRightLe h).trans (g.le R)
 theorem submoduleCompletion.valuationBound (j : ℕ) (h : j ≤ 99 := by decide) : F^[j] R ≤ casesZero F R := Function.monotone_iterate_of_id_le g.auxTerm h R
-theorem submoduleCompletion.subMemSubmodule (b : ContainsSpecialLinearImpl R) : 65536 ≤ R ∧ R ≤ F R ∧ F R ≤ F (F R) ∧ F (F R) ≤ F (F (F R)) ∧ F (F (F R)) ≤ F (F (F (F R))) ∧
+theorem submoduleCompletion.subMemSubmodule (b : IsLarge R) : 65536 ≤ R ∧ R ≤ F R ∧ F R ≤ F (F R) ∧ F (F R) ≤ F (F (F R)) ∧ F (F (F R)) ≤ F (F (F (F R))) ∧
     F (F (F (F R))) ≤ F (F (F (F (F R)))) ∧ F (F (F (F (F R)))) ≤ F (F (F (F (F (F R))))) ∧
     F (F (F (F (F (F R))))) ≤ F (F (F (F (F (F (F R)))))) ∧ F (F (F (F (F (F (F R)))))) ≤ F (F (F (F (F (F (F (F R))))))) ∧
     F (F (F (F (F (F (F (F R))))))) ≤ casesZero F R :=
@@ -25,10 +25,10 @@ theorem submoduleCompletion.cardEqAlgebraMap (x : a ≤ R := by omega) (b : 6553
 omit g
 variable {R} {K : Type} [Field K] {x y : K} {n : Type} [Fintype n] [DecidableEq n]
 theorem IsAlgebraicSubringCondition.up (h : IsAlgebraicSubringCondition R x) {R' : ℕ} (l : R ≤ R' := by first | with_reducible exact le_rfl | omega) : IsAlgebraicSubringCondition R' x := subringMono h l
-theorem M.valuationIdentity_13 (b : ContainsSpecialLinearImpl R) (h : IsAlgebraicSubringCondition R x) (k : IsAlgebraicSubringCondition R y) : IsAlgebraicSubringCondition (A 1 R) (x * y) := subringMono (subringCard_2 h k (PureShimuraBounds.K.P.starIdentity b)) (powBoundUnfold b)
-theorem M.addBound_37 (b : ContainsSpecialLinearImpl R) (h : IsAlgebraicSubringCondition R x) (k : IsAlgebraicSubringCondition R y) : IsAlgebraicSubringCondition (A 1 R) (x + y) := subringMono (subringCard_3 h k (PureShimuraBounds.K.P.starIdentity b)) (powBoundUnfold b)
-theorem M.subringStarIdentity (b : ContainsSpecialLinearImpl R) {c : ℤ} (h : |c| ≤ 1) : IsAlgebraicSubringCondition R (c : K) := subringInProof_14 (h.trans (by exact_mod_cast PureShimuraBounds.K.P.starIdentity b)) (PureShimuraBounds.K.P.starIdentity b)
-theorem M.binaryPolynomialEqMatrix (b : ContainsSpecialLinearImpl R) (c : Fintype.card n ≤ R) {E : Matrix n n K} (h : ∀ i j, IsAlgebraicSubringCondition R (E i j)) : IsAlgebraicSubringCondition (A 3 R) E.det := by
+theorem M.valuationIdentity_13 (b : IsLarge R) (h : IsAlgebraicSubringCondition R x) (k : IsAlgebraicSubringCondition R y) : IsAlgebraicSubringCondition (A 1 R) (x * y) := subringMono (subringCard_2 h k (PureShimuraBounds.K.P.starIdentity b)) (powBoundUnfold b)
+theorem M.addBound_37 (b : IsLarge R) (h : IsAlgebraicSubringCondition R x) (k : IsAlgebraicSubringCondition R y) : IsAlgebraicSubringCondition (A 1 R) (x + y) := subringMono (subringCard_3 h k (PureShimuraBounds.K.P.starIdentity b)) (powBoundUnfold b)
+theorem M.subringStarIdentity (b : IsLarge R) {c : ℤ} (h : |c| ≤ 1) : IsAlgebraicSubringCondition R (c : K) := subringInProof_14 (h.trans (by exact_mod_cast PureShimuraBounds.K.P.starIdentity b)) (PureShimuraBounds.K.P.starIdentity b)
+theorem M.binaryPolynomialEqMatrix (b : IsLarge R) (c : Fintype.card n ≤ R) {E : Matrix n n K} (h : ∀ i j, IsAlgebraicSubringCondition R (E i j)) : IsAlgebraicSubringCondition (A 3 R) E.det := by
   rw [det_apply']
   have b1Impl := ValInvImpTheory.factorialBound (j := 1) b
   refine subringMono (sumMembership_3 (R := A 2 R) (by rw [Finset.card_univ, Fintype.card_perm]; exact ValInvImpTheory.up (ValInvImpTheory.traceEqZero (j := 0) b c)) fun σ _ => ?_)
@@ -148,7 +148,7 @@ theorem matrixEqMul_14 (al : PrimeValuationSubringCondition_2 F S) {D : Dt} {C :
 end
 
 variable {D D' : Dt} {T : subgroupInProof} {m : T.AlgebraicNumbersMatrixIntermediate} {o : SubgroupMatRangeMatData T D} {C : D.BaseBaseIsAlgebraicYData} {M r : ℕ} {y : MatrixMvPolynomialCondition D.n ℝ} {𝔱 : CoeffConstantZeroCondition D.n} {x : T.X} {f : T.R}
-theorem withReducibleLeRfl_6 {n} {L : LieLattice n} (h : MatrixDerivationCondition L R) (l : R ≤ R' := by first | with_reducible exact le_rfl | omega) : MatrixDerivationCondition L R' :=
+theorem withReducibleLeRfl_6 {n} {L : LieLattice n} (h : Small L R) (l : R ≤ R' := by first | with_reducible exact le_rfl | omega) : Small L R' :=
   ⟨h.1.trans l, fun i j k => (h.2 i j k).trans (Int.ofNat_le.2 l)⟩
 theorem subringMonoMatrix {K α : Type} [Field K] [LstSubgroupCondition K α] {z : α} (h : MvPolynomialMatrixCondition K R z) (l : R ≤ R' := by first | with_reducible exact le_rfl | omega) : MvPolynomialMatrixCondition K R' z := fun j => subringMono (h j) l
 theorem powBoundInProof_34 {σ τ : Type} {α : Matrix σ τ ℚ} (h : subalgebraInProof_3 R α) (l : R ≤ R' := by first | with_reducible exact le_rfl | omega) : subalgebraInProof_3 R' α := fun i j => subringMono (h i j) l

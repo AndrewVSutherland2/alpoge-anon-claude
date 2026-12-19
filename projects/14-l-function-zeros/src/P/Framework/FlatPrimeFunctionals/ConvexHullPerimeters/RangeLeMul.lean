@@ -162,13 +162,13 @@ theorem rangeLeMul_5 [Nonempty V'] {k : V' → EuclideanPlane} {δ s : ℝ} (hk 
     (h0 : 0 ≤ θ)
     (h1 : θ ≤ s) (h2 : θ ≤ π / 2) : valueEqZero_7 (Set.range k) θ ≤ δ * s := by
   refine rangeLeC fun i => ?_
-  obtain ⟨hValueNeZero_38, hi⟩ := hk i
+  obtain ⟨argumentInProof_434, hi⟩ := hk i
   have hc : 0 ≤ cos θ := cos_nonneg_of_mem_Icc ⟨by linarith [pi_pos], h2⟩
   have hs : 0 ≤ sin θ := sin_nonneg_of_nonneg_of_le_pi h0 (by linarith [pi_pos])
   have h1Impl : |k i 1| ≤ δ := (Real.norm_eq_abs _ ▸ PiLp.norm_apply_le (k i) 1).trans hi
   have hδ : 0 ≤ δ := (abs_nonneg _).trans h1Impl
   rw [cosSin]
-  nlinarith [mul_le_mul_of_nonneg_right hValueNeZero_38 hc, mul_le_mul_of_nonneg_right (le_abs_self (k i 1)) hs,
+  nlinarith [mul_le_mul_of_nonneg_right argumentInProof_434 hc, mul_le_mul_of_nonneg_right (le_abs_self (k i 1)) hs,
     mul_le_mul_of_nonneg_right h1Impl hs, mul_le_mul_of_nonneg_left ((sin_le h0).trans h1) hδ]
 
 end ArithmeticProofFramework.FlatRealization.SinCosTheory

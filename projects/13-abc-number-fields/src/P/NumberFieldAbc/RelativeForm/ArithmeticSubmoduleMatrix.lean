@@ -1,4 +1,4 @@
-import P.NumberFieldAbc.RelativeForm.Height
+import P.NumberFieldAbc.RelativeForm.EtalePointTangentFrames
 
 noncomputable section
 namespace Arithmetic.RelativeForm
@@ -278,7 +278,7 @@ theorem finitePlaceIffMaximalIdeal (w : FinitePlace L) (v : FinitePlace K) :
     ext1
     exact h
 
-theorem bijOnEqIsDedekindDomain (v : FinitePlace K) :
+theorem bijOn_maximalIdeal_primesOver (v : FinitePlace K) :
     Set.BijOn (fun w : FinitePlace L => w.maximalIdeal.asIdeal) {w | finitePlace_3 K w = v}
       (IsDedekindDomain.primesOverFinset v.maximalIdeal.asIdeal (𝓞 L) : Set (Ideal (𝓞 L))) := by
   have hp0 : v.maximalIdeal.asIdeal ≠ ⊥ := v.maximalIdeal.ne_bot
@@ -299,8 +299,8 @@ theorem bijOnEqIsDedekindDomain (v : FinitePlace K) :
 theorem finitePlaceIdentity_3 (v : FinitePlace K) :
     {w : FinitePlace L | finitePlace_3 K w = v}.Finite :=
   Set.Finite.of_finite_image ((Finset.finite_toSet _).subset
-      (bijOnEqIsDedekindDomain v).mapsTo.image_subset)
-    (bijOnEqIsDedekindDomain v).injOn
+      (bijOn_maximalIdeal_primesOver v).mapsTo.image_subset)
+    (bijOn_maximalIdeal_primesOver v).injOn
 
 theorem sumMembership_43 (v : FinitePlace K) :
     ∑ w ∈ (finitePlaceIdentity_3 (L := L) v).toFinset, arithmeticSubmoduleMatrix_6 K w = finrank K L := by
@@ -314,7 +314,7 @@ theorem sumMembership_43 (v : FinitePlace K) :
   rw [← finsum_mem_eq_finite_toFinset_sum,
     finsum_mem_eq_of_bijOn (f := arithmeticSubmoduleMatrix_6 K)
         (g := fun P : Ideal (𝓞 L) => P.ramificationIdx (𝓞 K) * P.inertiaDeg (𝓞 K)) _
-      (bijOnEqIsDedekindDomain v) (fun _ _ => rfl), finsum_mem_coe_finset, hsum]
+      (bijOn_maximalIdeal_primesOver v) (fun _ _ => rfl), finsum_mem_coe_finset, hsum]
 
 omit [NumberField K] [NumberField L] in
 theorem comapIffLiesOver (w : InfinitePlace L) (v : InfinitePlace K) :
@@ -339,7 +339,7 @@ theorem infinitePlaceEqFinrank_10 (v : InfinitePlace K) :
     rw [InfinitePlace.union_ramifiedPlacesOver_unramifiedPlacesOver]
     ext w
     exact comapIffLiesOver w v
-  have isDedekindDomainHeightOneSpectrum_8 : ∀ w ∈ InfinitePlace.ramifiedPlacesOver L v, (w.mult : ℝ) = 2 := by
+  have argumentInProof_385 : ∀ w ∈ InfinitePlace.ramifiedPlacesOver L v, (w.mult : ℝ) = 2 := by
     intro w hw
     rw [InfinitePlace.IsComplex.mult_eq_two (InfinitePlace.isRamified_iff.1 hw.2).1]
     norm_num
@@ -350,7 +350,7 @@ theorem infinitePlaceEqFinrank_10 (v : InfinitePlace K) :
   have key := InfinitePlace.unramifedPlacesOver_ncard_add_eq_finrank L v
   change ∑ᶠ w ∈ {w : InfinitePlace L | w.comap (algebraMap K L) = v}, (w.mult : ℝ) = _
   rw [hs, finsum_mem_union (InfinitePlace.disjoint_ramifiedPlacesOver_unramifiedPlacesOver L v)
-      (Set.toFinite _) (Set.toFinite _), finsum_mem_congr rfl isDedekindDomainHeightOneSpectrum_8, finsum_mem_congr rfl hunr,
+      (Set.toFinite _) (Set.toFinite _), finsum_mem_congr rfl argumentInProof_385, finsum_mem_congr rfl hunr,
     sumEqNcard_2, sumEqNcard_2]
   rcases v.isReal_or_isComplex with hvImpl | hvImpl
   · have hk : (finrank K L : ℝ) = (InfinitePlace.unramifiedPlacesOver L v).ncard +

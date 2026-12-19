@@ -5,15 +5,15 @@ set_option autoImplicit false
 noncomputable section
 namespace MixedSiegelBounds.P
 open SiegelModularVarieties OptimalSubvarieties Matrix Complex MvPolynomial
-open SiegelOptimalBounds (ContainsSpecialLinearImpl E iteratedTower Le)
+open SiegelOptimalBounds (IsLarge E iteratedTower Le)
 open OptimalSubvarieties.ThetaGaloisOrbits (snocLast ht rtImpl sInfAlg submoduleField)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 attribute [local irreducible] SiegelOptimalBounds.E
 variable {g r M R : ℕ}
 
-theorem evalIdentity_39 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) {𝔲 : Sub r} (D : distLeAdd g r M 𝔲) {p : Pt (g + r)} (hp : p ∈ detEqUniv g r) {n N : ℕ}
+theorem evalIdentity_39 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) {𝔲 : Sub r} (D : distLeAdd g r M 𝔲) {p : Pt (g + r)} (hp : p ∈ upperLeftSiegelDomain g r) {n N : ℕ}
     (h : D.EncArrTopEncData (D.aevalIdentity_2 p) n) (hn : n ≤ N) : ∃ 𝔥, OptimalSubvarieties.IntegralIdentityLogCondition 𝔥 (boundedDegreeMembership (0 : Pt (0 + 0)) p) ∧ TotalDegreeCondition 𝔥 N ∧
-      ∀ T ∈ detEqUniv g r, OptimalSubvarieties.IntegralIdentityLogCondition 𝔥 (boundedDegreeMembership (0 : Pt (0 + 0)) T) → T ∈ D.aevalIdentity_2 p := by
+      ∀ T ∈ upperLeftSiegelDomain g r, OptimalSubvarieties.IntegralIdentityLogCondition 𝔥 (boundedDegreeMembership (0 : Pt (0 + 0)) T) → T ∈ D.aevalIdentity_2 p := by
   have key : ∀ g' r' (hg : g = g') (hr : r = r') (β : Pt (g + r) → Pt (g' + r')), (∀ T i j,
       β T (i.cast (by rw [hg, hr])) (j.cast (by rw [hg, hr])) = T i j) → ∀ 𝔥 : Lie (g + r), ∃ lieInProof_140 : Lie (g' + r'),
         (∀ T, OptimalSubvarieties.IntegralIdentityLogCondition lieInProof_140 (β T) ↔ OptimalSubvarieties.IntegralIdentityLogCondition 𝔥 T) ∧ ∀ N, TotalDegreeCondition 𝔥 N → TotalDegreeCondition lieInProof_140 N := by
@@ -32,8 +32,8 @@ theorem evalIdentity_39 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame
   obtain ⟨T', c3Impl, rfl⟩ := phiInProof_2.ge (phiInProof.submoduleSubmoduleIff.2 ((c1 _).1 h))
   exact ackBound_3.ge ⟨γ, b1Impl, T', a4Impl.matrixIdentity_28 (a4Impl.submoduleSubmoduleIff.1 b2Impl) ▸ c3Impl, rfl⟩
 
-theorem dimBound_3 (l : submoduleFrame) {𝔲 : Sub r} {D : distLeAdd g r M 𝔲} (al : D.AlgImpl) {p : Pt (g + r)} (hp : p ∈ detEqUniv g r) :
-    D.zilberPinkConjectureEqToL (D.aevalIdentity_2 p) < (g + r) ^ 2 + 1 := by
+theorem dimBound_3 (l : submoduleFrame) {𝔲 : Sub r} {D : distLeAdd g r M 𝔲} (al : D.AlgImpl) {p : Pt (g + r)} (hp : p ∈ upperLeftSiegelDomain g r) :
+    D.algDim (D.aevalIdentity_2 p) < (g + r) ^ 2 + 1 := by
   obtain ⟨𝔭, a, b⟩ := (l.extInProof_3 g r).2.1
   have c := minpolyIdentityBound (show lieInProof_2 𝔲 p ≤ 𝔭 from fun A h =>
     (a A).2 ((((l.extInProof_3 g r).2.2 p hp).2.2.2.2.2 𝔲 D.symm).1.2.1 A h)) p
@@ -80,7 +80,7 @@ theorem isoMatrixCons (H : filterInProof_5) : ModelSpecCondition_6 := by
   have hMemOfMemNhdsWithinIdentity := factorialBound.mono hRBoundIdentity
   have primrecGtUnpair : (2 : ℝ) ≤ U := by exact_mod_cast le_trans (by norm_num) hMemOfMemNhdsWithinIdentity
   have mU : ((2 * M ^ 2 : ℕ) : ℝ) ≤ U :=
-    Nat.cast_le.2 (spanUniv_9 (SiegelOptimalBounds.up (SiegelOptimalBounds.integralBoundEqMin factorialBound (Le.mono (j := 3) (Le.mul Le.ackBound (Le.pow (Le.subInProof_2 CoreConditionGeneralPosition) Le.ackBound))))))
+    Nat.cast_le.2 (spanUniv_9 (SiegelOptimalBounds.up (SiegelOptimalBounds.integralBoundEqMin factorialBound (Le.mono (j := 3) (Le.mul Le.of_le_65536 (Le.pow (Le.subInProof_2 CoreConditionGeneralPosition) Le.of_le_65536))))))
   obtain ⟨Y, hY⟩ : ∃ Y : ℝ, Y = (n * (d * (2 * M ^ 2)) : ℕ) + t + 2 := ⟨_, rfl⟩
   rw [← hY] at hb
   have d0 : (0 : ℝ) ≤ d := Nat.cast_nonneg d
@@ -93,7 +93,7 @@ theorem isoMatrixCons (H : filterInProof_5) : ModelSpecCondition_6 := by
     rw [hY, Nat.cast_mul, Nat.cast_mul]
     nlinarith [mul_le_mul_of_nonneg_left mU (mul_nonneg (by linarith : (0 : ℝ) ≤ n) d0),
       mul_le_mul_of_nonneg_right b1Impl (show 0 ≤ t + 2 by linarith)]
-  have ofRealIdentity : ∀ (σ : ℂ ≃+* ℂ), ∀ p' ∈ detEqUniv g r, (rtImpl (D.θ p') = fun i => σ (rtImpl (D.θ p) i)) →
+  have ofRealIdentity : ∀ (σ : ℂ ≃+* ℂ), ∀ p' ∈ upperLeftSiegelDomain g r, (rtImpl (D.θ p') = fun i => σ (rtImpl (D.θ p) i)) →
       ∃ N : ℕ, (N : ℝ) ≤ Y ^ (E 1 U * U) ∧ D.EncArrTopEncData (D.aevalIdentity_2 p') N := fun σ p' m e => by
     have w := finrankEqSubmodule hMemOfMemNhdsWithinIdentity hMap_6 (by linarith) (le_mul_of_one_le_left (by linarith) (by linarith))
       (show E (600 * ((g + r) ^ 2 + 1)) R ≤ U from (SiegelOptimalBounds.rBound 45 _).trans_eq hU.symm)
@@ -111,8 +111,8 @@ theorem isoMatrixCons (H : filterInProof_5) : ModelSpecCondition_6 := by
     generalize (U * Y) ^ U = W at w1Impl ⊢
     have w2Impl : W ≤ U * W := le_mul_of_one_le_left (by linarith) (by linarith)
     nlinarith [mul_le_mul_of_nonneg_right primrecGtUnpair (show 0 ≤ U * W by linarith)]
-  have ch : ∀ ξ ∈ ThetaGaloisOrbits.numberFieldHeight k (rtImpl (D.θ p)), ∃ p', rtImpl (D.θ p') = ξ ∧ D.zilberPinkConjectureEqToL (D.aevalIdentity_2 p') = D.zilberPinkConjectureEqToL (D.aevalIdentity_2 p) ∧
-      p' ∈ ZModTailDistSigData (detEqUniv g r) D.θ 𝒢 a ∧ ¬ D.ClosedConditionDimCondition (ZModTailDistSigData (detEqUniv g r) D.θ 𝒢 a) p' ∧
+  have ch : ∀ ξ ∈ ThetaGaloisOrbits.numberFieldHeight k (rtImpl (D.θ p)), ∃ p', rtImpl (D.θ p') = ξ ∧ D.algDim (D.aevalIdentity_2 p') = D.algDim (D.aevalIdentity_2 p) ∧
+      p' ∈ ZModTailDistSigData (upperLeftSiegelDomain g r) D.θ 𝒢 a ∧ ¬ D.ClosedConditionDimCondition (ZModTailDistSigData (upperLeftSiegelDomain g r) D.θ 𝒢 a) p' ∧
       ∃ N : ℕ, (N : ℝ) ≤ Y ^ (E 1 U * U) ∧ D.EncArrTopEncData (D.aevalIdentity_2 p') N := by
     rintro _ ⟨σ, x, rfl⟩
     have s2 : σ (mvPolynomialInProof_7 M) = mvPolynomialInProof_7 M := x _ (k2Impl (.inr ()))
@@ -122,13 +122,13 @@ theorem isoMatrixCons (H : filterInProof_5) : ModelSpecCondition_6 := by
   choose! f f1 f2 f3Impl f4 f5 using ch
   have c0 : 0 < E 1 U * U := Nat.mul_pos (lt_of_lt_of_le (by norm_num) (hMemOfMemNhdsWithinIdentity.E 1)) (lt_of_lt_of_le (by norm_num) hMemOfMemNhdsWithinIdentity)
   have c1 : 2 * (E 1 U * U) ≤ E 2 U :=
-    SiegelOptimalBounds.polynomialIdentity_2 hMemOfMemNhdsWithinIdentity (Le.mono (j := 2) (Le.mul Le.ackBound (Le.mul (Le.subInProof_2 le_rfl) (Le.subInProof_2 (SiegelOptimalBounds.rBound 1 U)))))
+    SiegelOptimalBounds.polynomialIdentity_2 hMemOfMemNhdsWithinIdentity (Le.mono (j := 2) (Le.mul Le.of_le_65536 (Le.mul (Le.subInProof_2 le_rfl) (Le.subInProof_2 (SiegelOptimalBounds.rBound 1 U)))))
   have y0Impl : 1 ≤ Y ^ (E 1 U * U) := one_le_pow₀ (by linarith)
   have key : (n : ℝ) ≤ E 30 (E 2 U) * (⌊Y ^ (E 1 U * U)⌋₊ : ℝ) ^ (1 / ((2 * (E 1 U * U) : ℕ) : ℝ)) := by
     by_contra hc
     obtain ⟨q, m, j⟩ := cutHsPolynomialIdentity g M subringInProof_214 r 𝔲 D _ (leTransSubmodule mulEqCard (SiegelOptimalBounds.cardLeMinpoly 2 hRBoundIdentity)) 0 0 _ _ (Nat.zero_le _) (Nat.zero_le _) (by omega) c1
       (mvPolynomialCastRingHom_2 _ _ h𝒢 (SiegelOptimalBounds.cardLeMinpoly 2 hRBoundIdentity) (a := a) (K := ⊤) fun _ => trivial) 0 ⟨isSymm_zero, Subsingleton.elim (α := Pt 0) _ _,
-        (congrArg PosDef (Subsingleton.elim (α := Matrix (Fin 0) (Fin 0) ℝ) _ 1)).mpr PosDef.one⟩ (D.zilberPinkConjectureEqToL (D.aevalIdentity_2 p))
+        (congrArg PosDef (Subsingleton.elim (α := Matrix (Fin 0) (Fin 0) ℝ) _ 1)).mpr PosDef.one⟩ (D.algDim (D.aevalIdentity_2 p))
       ⌊Y ^ (E 1 U * U)⌋₊ (fin.toFinset.image f) (Nat.le_floor (by rwa [Nat.cast_one])) (fun q m => by
         obtain ⟨ξ, x, rfl⟩ := Finset.mem_image.1 m
         replace x := fin.mem_toFinset.1 x
@@ -143,13 +143,13 @@ theorem isoMatrixCons (H : filterInProof_5) : ModelSpecCondition_6 := by
         exact lt_of_not_ge hc)
     obtain ⟨ξ, x, rfl⟩ := Finset.mem_image.1 m
     exact f4 ξ (fin.mem_toFinset.1 x) j
-  have bindEqAdd := solve c0 hNeZeroIffDistinct (Nat.cast_nonneg _) (Nat.cast_nonneg _) (by linarith) (Nat.floor_le (by linarith)) key hMap_26
+  have argumentInProof_452 := solve c0 hNeZeroIffDistinct (Nat.cast_nonneg _) (Nat.cast_nonneg _) (by linarith) (Nat.floor_le (by linarith)) key hMap_26
   obtain ⟨N, b1Impl, b2Impl⟩ := ofRealIdentity (RingEquiv.refl ℂ) p hp.1 rfl
   have hSolve := hMemOfMemNhdsWithinIdentity.E 33
   have c2 : ((E 30 (E 2 U) : ℕ) : ℝ) * U ≤ E 33 U := by
     rw [SiegelOptimalBounds.addIdentity_3]
     exact_mod_cast SiegelOptimalBounds.polynomialIdentity_2 hMemOfMemNhdsWithinIdentity (Le.mono (j := 1) (Le.mul (Le.subInProof_2 le_rfl) (Le.subInProof_2 (SiegelOptimalBounds.rBound 32 U))))
-  have c3Impl : Y ≤ (E 33 U * (d + t + 2)) ^ 2 := (hMap_26.trans (mul_le_mul_of_nonneg_right bindEqAdd (by positivity))).trans
+  have c3Impl : Y ≤ (E 33 U * (d + t + 2)) ^ 2 := (hMap_26.trans (mul_le_mul_of_nonneg_right argumentInProof_452 (by positivity))).trans
     (le_trans (le_of_eq (by ring)) (pow_le_pow_left₀ (by positivity)
       (mul_le_mul_of_nonneg_right c2 (show 0 ≤ d + t + 2 by linarith)) 2))
   refine ⟨N, (xLePow_19 hSolve logLeSubmodule ?_).trans (pow_le_pow_right₀ (by linarith) ?_), b2Impl⟩

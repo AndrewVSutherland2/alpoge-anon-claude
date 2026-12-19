@@ -41,7 +41,7 @@ theorem mvPolynomialEqAdjoin (o : Over K V) (M : Submodule V (Fin n → R)) : Co
   have i : a⁻¹ ∈ V := (V.valuation_le_one_iff _).1 (by rw [map_inv₀, e, inv_one])
   ⟨i, (funext fun k => (D k).leibniz_inv a : natDegreeBound D a⁻¹ = (-(⟨a⁻¹, i⟩ : V) ^ 2) • natDegreeBound D a) ▸ M.smul_mem _ p.2⟩⟩
 
-theorem idealMemAdjoin {m : ℕ} {g : R} (h : ∀ O : ValuationSubring R, Over K O → UniformBounds.RelativeInequalityAt D O m g 1) : GT.Regular D m g := fun O _ o => by
+theorem idealMemAdjoin {m : ℕ} {g : R} (h : ∀ O : ValuationSubring R, Over K O → UniformBounds.BoundedByJacobianPow D O m g 1) : GT.Regular D m g := fun O _ o => by
   obtain ⟨u, a, b⟩ := h O o
   rw [one_mul, ← map_pow] at b
   obtain ⟨c, e⟩ := (O.valuation_le_iff _ _).1 b
@@ -65,9 +65,9 @@ theorem sMemEval (instNoIndexOfNat : ValuationSubringOverCondition_2) {x y : Fin
   refine ⟨N * N, ψ, ⟨z, D, a, f.tb, Matrix.ext fun i j => (f.dual i j).trans Matrix.one_apply.symm, a0,
     finProdFinEquiv.surjective.forall.2 fun q => (hψ q.1 q.2).symm ▸ coeffIffRange q.1 q.2, fun O o => ?_⟩, fun O o => ?_⟩
   all_goals
-    obtain ⟨B, e, zilberPinkConjectureEqToL, ⟨l, analyticAtInProof, m⟩, lw⟩ := instNoIndexOfNat N K R x O x0 o
-    obtain ⟨submoduleInProof_8, le⟩ := lw l analyticAtInProof
-    simp only [hr] at m submoduleInProof_8 le
+    obtain ⟨B, e, argumentInProof_167, ⟨l, analyticAtInProof, m⟩, lw⟩ := instNoIndexOfNat N K R x O x0 o
+    obtain ⟨argumentInProof_510, le⟩ := lw l analyticAtInProof
+    simp only [hr] at m argumentInProof_510 le
   · refine ⟨finProdFinEquiv (l, l), fun u hu => ?_⟩
     have : Nonempty (Fin N) := ⟨l⟩
     obtain ⟨S, valuationBound⟩ := Finite.exists_max fun S : Fin n → Fin N => O.valuation (Matrix.of fun i j => D i (y (S j) / y l)).det
@@ -78,11 +78,11 @@ theorem sMemEval (instNoIndexOfNat : ValuationSubringOverCondition_2) {x y : Fin
   · obtain ⟨B', e', autInProof, -, lw'⟩ := instNoIndexOfNat _ K R ψ O (fun z => p0 l₀ l₀ (congrFun z _)) o
     obtain ⟨mb', le'⟩ := lw' _ (p0 l l)
     rw [← e, ← e']
-    refine congrArg _ (le_antisymm (le B' autInProof fun j => ?_) (le' B zilberPinkConjectureEqToL (finProdFinEquiv.surjective.forall.2 fun q => ?_)))
+    refine congrArg _ (le_antisymm (le B' autInProof fun j => ?_) (le' B argumentInProof_167 (finProdFinEquiv.surjective.forall.2 fun q => ?_)))
     · have := mb' (finProdFinEquiv.surjective.forall.2 fun q => (rtImpl q.1 q.2 l).symm ▸ mul_mem (pow_mem (m _) _) (m _))
         (finProdFinEquiv (l, j))
       rwa [rtImpl, div_self (y0Impl l), one_pow, one_mul] at this
-    · exact (rtImpl q.1 q.2 l).symm ▸ mul_mem (pow_mem (submoduleInProof_8 m _) _) (submoduleInProof_8 m _)
+    · exact (rtImpl q.1 q.2 l).symm ▸ mul_mem (pow_mem (argumentInProof_510 m _) _) (argumentInProof_510 m _)
 
 end LwMbTheory
 

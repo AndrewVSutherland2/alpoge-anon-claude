@@ -102,9 +102,9 @@ theorem aevalIdentity_145 : ∃ s ∈ T, ∀ i, ∃ p : K[X], R.π i = aeval (ad
         exact e (congrArg some (R.inj i j fun s m => sub_eq_zero.1 (by_contra fun z => c ⟨s, m, z⟩))))
   have j : Set.InjOn (β · s) (Finset.univ : Finset (Option (Fin R.m))) := fun x _ y _ e => by_contra fun n => h ⟨(x, y), n⟩ (sub_eq_zero.2 e)
   refine ⟨s, m, fun i => ⟨Lagrange.interpolate Finset.univ (β · s) fun o => if o = some i then 1 else 0, aEqB_51 R (fun y p => ?_) fun k => ?_⟩⟩
-  · rw [arithmeticActionImpl (μ := β none s) (((R.mulEqDiagonal_2 s m).1 y p).trans (zero_smul K y).symm), Lagrange.eval_interpolate_at_node _ j (Finset.mem_univ _),
+  · rw [aeval_mulVec_of_mulVec_eq_smul (μ := β none s) (((R.mulEqDiagonal_2 s m).1 y p).trans (zero_smul K y).symm), Lagrange.eval_interpolate_at_node _ j (Finset.mem_univ _),
       (R.continuousLinearMapProj i).2.2.2 y p, if_neg (by simp), zero_smul]
-  · rw [arithmeticActionImpl (μ := β (some k) s) ((R.mulEqDiagonal_2 s m).2 k).1, Lagrange.eval_interpolate_at_node _ j (Finset.mem_univ _)]
+  · rw [aeval_mulVec_of_mulVec_eq_smul (μ := β (some k) s) ((R.mulEqDiagonal_2 s m).2 k).1, Lagrange.eval_interpolate_at_node _ j (Finset.mem_univ _)]
     by_cases e : k = i
     · rw [e, if_pos rfl, one_smul, (R.continuousLinearMapProj i).2.1]
     · rw [if_neg (by simpa using e), zero_smul, (R.continuousLinearMapProj k).2.2.1 i (Ne.symm e)]
@@ -139,9 +139,9 @@ theorem powIdentity_190 (ν : Fin R.m → ℤ) {u : K} (u0 : u ≠ 0) : ∃ t �
       have := Finset.le_sup (f := fun j => (ν ⬝ᵥ (R.A · j)).natAbs) (Finset.mem_univ j)
       constructor <;> omega) (r j))) u0
   exact ⟨t, a, fun s c => by rw [b 0 s (p s c), zpow_zero, one_smul], fun j => b _ _ (r j)⟩
-theorem mulIdentity_401 {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ pts L) (i : Fin R.m) : ∃ ε ∈ cenImpl L K, ε *ᵥ R.z i = R.z i ∧ ε *ᵥ R.z (R.valuationSubringInProof_2 i) = R.z (R.valuationSubringInProof_2 i) ∧
+theorem mulIdentity_401 {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ periodPoints L) (i : Fin R.m) : ∃ ε ∈ cenImpl L K, ε *ᵥ R.z i = R.z i ∧ ε *ᵥ R.z (R.valuationSubringInProof_2 i) = R.z (R.valuationSubringInProof_2 i) ∧
     ∀ ω ∈ cenImpl L K, ∀ t : K, ω *ᵥ R.z i = t • R.z i → ε * ω = t • ε := by
-  obtain ⟨ε, ⟨c, e⟩, aevalEqZero⟩ := exists_minimalFor_of_wellFoundedLT (fun ω => ω ∈ cenImpl L K ∧ ω *ᵥ R.z i = R.z i)
+  obtain ⟨ε, ⟨c, e⟩, argumentInProof_447⟩ := exists_minimalFor_of_wellFoundedLT (fun ω => ω ∈ cenImpl L K ∧ ω *ᵥ R.z i = R.z i)
     (fun ω => {j | ω *ᵥ R.z j ≠ 0}) ⟨1, fun x => Commute.one_left _, one_mulVec _⟩
   have χ {ω} (h : ω ∈ cenImpl L K) (j) := (mulIdentity_511 R (fun s _ => h s) j).2
   refine ⟨ε, c, e, ?_, fun ω h t ht => ?_⟩
@@ -156,7 +156,7 @@ theorem mulIdentity_401 {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ 
     obtain ⟨u, hu⟩ := χ h j
     rw [w t j u hu]
     refine smul_eq_zero.2 ((em (t - u = 0)).imp (fun n => by rw [sub_eq_zero.1 n, sub_self]) fun n => by_contra fun m => ?_)
-    refine aevalEqZero (j := (t - u)⁻¹ • (ε * ω - u • ε)) ⟨fun x => Commute.smul_left (z u x) _, ?_⟩ (fun k p q => p ?_) m ?_
+    refine argumentInProof_447 (j := (t - u)⁻¹ • (ε * ω - u • ε)) ⟨fun x => Commute.smul_left (z u x) _, ?_⟩ (fun k p q => p ?_) m ?_
     · rw [smul_mulVec, w u i t ht, e, smul_smul, inv_mul_cancel₀ n, one_smul]
     · obtain ⟨s, hs⟩ := χ h k
       rw [smul_mulVec, w u k s hs, q, smul_zero, smul_zero]

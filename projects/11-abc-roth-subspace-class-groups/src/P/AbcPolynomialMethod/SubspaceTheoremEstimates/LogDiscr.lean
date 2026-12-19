@@ -108,12 +108,12 @@ theorem subgroupLeCard (B : Fin q → Matrix (Fin N) (Fin N) R) (finiteIndexInPr
 
 end
 
-theorem unfoldSumLeSumLe (N q t : ℕ) (g : InrCarrier_2 N q (kappa5 N t)) : arithmeticRoth_7 N q t g ≤ kappa15 N q t := by
+theorem unfoldSumLeSumLe (N q t : ℕ) (g : InrCarrier_2 N q (kappa5 N t)) : indexExponent N q t g ≤ kappa15 N q t := by
   have hs : ∑ i, (g.2 i : ℕ) ≤ N * kappa5 N t :=
     calc ∑ i, (g.2 i : ℕ) ≤ ∑ _i : Fin N, kappa5 N t :=
           Finset.sum_le_sum fun i _ => Nat.lt_succ_iff.1 (g.2 i).isLt
       _ = N * kappa5 N t := by rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul]
-  unfold arithmeticRoth_7 kappa15
+  unfold indexExponent kappa15
   calc kappa9 N q t * (∑ i, (g.2 i : ℕ) - 1) - kappa8 N q ≤ kappa9 N q t * (∑ i, (g.2 i : ℕ) -
          1) := Nat.sub_le _ _
     _ ≤ kappa9 N q t * (N * kappa5 N t) := Nat.mul_le_mul_left _ (by omega)
@@ -165,10 +165,10 @@ theorem cardCondition_7 : CardCondition_23 := by
   · rw [hL]; omega
   · rw [hR]; omega
   · rcases j with _ | j
-    · simp only [arithmeticRoth_6]; omega
+    · simp only [monomialExponents]; omega
     · have hj' : kappa18 N q d t u (j + 1) ≤ kappa18 N q d t u d := monotoneInProof_41 N q d t u (by omega)
-      have : arithmeticRoth_6 N q d t u (j + 1) ≤ kappa19 N q d t u (d + 1) := by
-        simp only [arithmeticRoth_6, kappa19, Nat.add_sub_cancel, show j + 2 - 1 = j + 1 by omega]; omega
+      have : monomialExponents N q d t u (j + 1) ≤ kappa19 N q d t u (d + 1) := by
+        simp only [monomialExponents, kappa19, Nat.add_sub_cancel, show j + 2 - 1 = j + 1 by omega]; omega
       omega
   · intro R _ B finiteIndexInProof_15 M M₀ jjImpl j₁ j₂ x
     refine (subgroupLeCard B finiteIndexInProof_15 M M₀ jjImpl j₁ j₂ _ _ _ _ (unfoldSumLeSumLe N q t) x).trans

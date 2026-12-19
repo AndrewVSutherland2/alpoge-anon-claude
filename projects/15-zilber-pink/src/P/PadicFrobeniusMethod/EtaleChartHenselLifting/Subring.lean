@@ -72,7 +72,7 @@ theorem withLpEqStar (κ : X.submoduleSubmonoidEnd e) (e1 : ProdSymCondition) (i
     (Ideal.Quotient.lift _ ((residue _).comp z) fun _ v => (residue_eq_zero_iff _).2 (κ.maximalIdealEqIdeal.ge (prodEqMul v))) (valuationEqOne_8.2 _ (residue _))).2 F f.kerLift
 omit ha
 
-theorem subgroupEquivEval (elimBound : SubringCountableCondition) (el : IdealIsAdicCompleteCondition) (toAffinePoint : PrimeMatrixCondition) (eps : EtaleIsNoetherianRingCondition) (e1 : ProdSymCondition) (e2 : SubmoduleNonnegativeCondition) (e3Impl : IsHausdorffCondition) (inc : SubalgebraForAllDataCondition_2) (subringEqRingHom : IsUnitSubringCondition) (valuationSubringInProof_39 : SubringDerivationSubmoduleCondition) : mulIdentityEqMatrix :=
+theorem etaleChart_constants_and_lifts (elimBound : SubringCountableCondition) (el : IdealIsAdicCompleteCondition) (toAffinePoint : PrimeMatrixCondition) (eps : EtaleIsNoetherianRingCondition) (e1 : ProdSymCondition) (e2 : SubmoduleNonnegativeCondition) (e3Impl : IsHausdorffCondition) (inc : SubalgebraForAllDataCondition_2) (subringEqRingHom : IsUnitSubringCondition) (valuationSubringInProof_39 : SubringDerivationSubmoduleCondition) : mulIdentityEqMatrix :=
   ((subfieldInProof_5 elimBound).depGt ((X.laurentPolynomial inc).depGt ((X.laurentPolynomial subringEqRingHom).depGt (X.laurentPolynomial valuationSubringInProof_39)))).mono fun {D _ p _} e ⟨κ, ⟨_, inc⟩, ⟨_, subringEqRingHom⟩, _, valuationSubringInProof_39⟩ M countableMvPolynomial a ha => by
   classical
   have w := valuationSubringInProof_3 elimBound e.toLoc

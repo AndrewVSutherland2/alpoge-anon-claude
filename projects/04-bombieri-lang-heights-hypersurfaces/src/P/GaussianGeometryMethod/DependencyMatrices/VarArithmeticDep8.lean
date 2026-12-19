@@ -67,7 +67,7 @@ theorem varArithmeticDep_2 : HeightTransferDepConditionCondition := by
     rw [mul_one]
     exact Nat.pow_le_pow_right (by have := hN.hLe_4; omega) (by norm_num)
   have argumentInProof_3 := primesCard K.S finrankBound_7.toFinset K.S.lamBinEntropy_2
-    (fun ω P => A.scalarColumnImage P (((K.Q ^ 24 : ℕ) : ℝ≥0) • R.y₀) (R.Θ ω) ≤ K.S.η)
+    (fun ω P => A.localBoxSumDefect P (((K.Q ^ 24 : ℕ) : ℝ≥0) • R.y₀) (R.Θ ω) ≤ K.S.η)
     fun ω _ => primesCondition_2 K.S _ _ _ _
       (transfer K.S _ _ hy₀ (matrixIdentity_5.low 1 _ (R.depMatrix ω).1 (hN.oneLePow 60))) le_rfl fun P _ h => h.1
   have hLevelIdentity := filterPrimes_3 K.S M (K.Q * K.J) hM (by simpa [Int.cast_abs] using hMb)

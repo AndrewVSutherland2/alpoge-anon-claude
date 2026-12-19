@@ -12,15 +12,15 @@ open ArithmeticProofFramework.ZerosVariant
 open scoped NNReal BigOperators NumberField
 noncomputable section
 namespace ZeroFreeHalfPlane.Field.BasisPrimesNeZeroData
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field.QuantitativeImpl
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {g : TendstoFinsetSumCondition} {n R : ℕ} {τ₀ τ₁ : L ≃ₐ[ℚ] L} {ϑ : ℝ}
 
-theorem _root_.ZeroFreeHalfPlane.Field.QuantitativeImpl.MvPolynomialReflMoveIntegerCases.measurableConditionOfApply_3 (C : MvPolynomialReflMoveIntegerCases g n R τ₀ τ₁ ϑ) (r : ℕ) (τ' : L ≃ₐ[ℚ] L) :
+theorem _root_.ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.MvPolynomialReflMoveIntegerCases.measurableConditionOfApply_3 (C : MvPolynomialReflMoveIntegerCases g n R τ₀ τ₁ ϑ) (r : ℕ) (τ' : L ≃ₐ[ℚ] L) :
     MeasurableCondition n (C.S r τ').of_applyInProof :=
   (C.S r τ').measurableConditionOfApply fun i => C.valuationLeOne_2 r τ' i
 
-theorem _root_.ZeroFreeHalfPlane.Field.QuantitativeImpl.MvPolynomialReflMoveIntegerCases.ofApplyEqZero_2 (C : MvPolynomialReflMoveIntegerCases g n R τ₀ τ₁ ϑ) (τ' : L ≃ₐ[ℚ] L) :
+theorem _root_.ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.MvPolynomialReflMoveIntegerCases.ofApplyEqZero_2 (C : MvPolynomialReflMoveIntegerCases g n R τ₀ τ₁ ϑ) (τ' : L ≃ₐ[ℚ] L) :
     (C.S 0 τ').of_applyInProof = 0 := by
   funext m μ
   unfold DepTauCardDepData.of_applyInProof
@@ -71,13 +71,13 @@ theorem unpairPairValuationIdentity {k : ℕ} (hk : k < G.n) : IsUniformLocal (G
 
 end NameSpanChartKindData
 
-theorem castIdentity_6 {w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L} {ω : TotalDegreeRegularCondition} {β : L ≃ₐ[ℚ] L} {q : ℕ} [NeZero q] {m : ℕ}
+theorem castIdentity_6 {w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L} {ω : TotalDegreeRegularCondition} {β : L ≃ₐ[ℚ] L} {q : ℕ} [NeZero q] {m : ℕ}
     {a a' : ℕ → ℝ → ℝ≥0} {R' B e τ ε : ℝ} (h : a = a') (J : w.NeZeroSubmoduleZModDigitsData ω β q m a R' B e τ ε) :
     (cast (congrArg (fun a'' => w.NeZeroSubmoduleZModDigitsData ω β q m a'' R' B e τ ε) h) J).Y = J.Y := by
   subst h
   rfl
 
-theorem spanGt_2 (w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L) {sc : UltrafilterTendstoAtTopRepData} (G : BasisPrimesNeZeroData (w.linearIndependentMemSubmodule 1) w.algebraMapInProof) (C : MvPolynomialReflMoveIntegerCases g sc.n G.n τ₀ τ₁ ϑ)
+theorem spanGt_2 (w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L) {sc : UltrafilterTendstoAtTopRepData} (G : BasisPrimesNeZeroData (w.linearIndependentMemSubmodule 1) w.algebraMapInProof) (C : MvPolynomialReflMoveIntegerCases g sc.n G.n τ₀ τ₁ ϑ)
     {r : ℕ} (hr : r < G.n) (hn : G.n ≤ sc.n + 1)
     {G₀ e₀ ε₀ : ℝ} {ι : Type} (s : Finset ι) (cd : ι → ℕ) (lb : ι → L ≃ₐ[ℚ] L) (hcd : ∀ i ∈ s, cd i < G.n)
     (hinj : ∀ i ∈ s, ∀ j ∈ s, cd i = cd j → lb i = lb j → i = j)

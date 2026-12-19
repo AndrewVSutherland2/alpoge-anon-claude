@@ -10,7 +10,7 @@ public import P.IntegralSubmoduleSystems.IntegralModelReduction.RelGrpOver
 noncomputable section
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -27,7 +27,7 @@ end PairMemDomUpperData
 
 structure NeZeroAlgebraicNumbersNoneData (w : PairMemDomUpperData L) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition) (c : ℕ) (σ₀ σ₁ : Type) [Fintype σ₀] [DecidableEq σ₀]
     [Fintype σ₁] [DecidableEq σ₁] (carrierInProof_13 carrierInProof_14 : Type) [Fintype carrierInProof_13] [DecidableEq carrierInProof_13] [Fintype carrierInProof_14] [DecidableEq carrierInProof_14]
-    (N : ℕ) [NeZero N] (AlgebraicNumbersImpl : σ₀ ⊕ σ₁ → ℕ) [∀ γ, NeZero (AlgebraicNumbersImpl γ)] where
+    (N : ℕ) [NeZero N] (argumentInProof_130 : σ₀ ⊕ σ₁ → ℕ) [∀ γ, NeZero (argumentInProof_130 γ)] where
   j : σ₁
   τ : L ≃ₐ[ℚ] L
   card : (Fintype.card w.D : ℝ) * Fintype.card (Option (σ₀ ⊕ σ₁)) ≤ sc.T
@@ -49,20 +49,20 @@ structure NeZeroAlgebraicNumbersNoneData (w : PairMemDomUpperData L) (sc : Ultra
   hCardLeExp : (Fintype.card carrierInProof_13 : ℝ) ≤ Real.exp sc.T
   hCardLeExp_2 : (Fintype.card carrierInProof_14 : ℝ) ≤ Real.exp sc.T
   valuationIdentity_2 : IsUniformLocal fun o => (X o, T₀ o, T₁ o)
-  U : ∀ γ, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ)
+  U : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)
   noneInProof : ∀ γ, IsUniformLocal (U γ)
   inlInProof_10 : ∀ a, IsDeterminedBy (U (.inl a)) T₀
   inrInProof_3 : ∀ b, IsDeterminedBy (U (.inr b)) T₁
-  hPowLeAlgebraicNumbers : ∀ γ, sc.Y ^ sc.n * (g.β * sc.T) ^ c ≤ AlgebraicNumbersImpl γ ∧ (Fintype.card w.D : ℝ) * Real.log (AlgebraicNumbersImpl γ) ≤ sc.T
+  hPowLeAlgebraicNumbers : ∀ γ, sc.Y ^ sc.n * (g.β * sc.T) ^ c ≤ argumentInProof_130 γ ∧ (Fintype.card w.D : ℝ) * Real.log (argumentInProof_130 γ) ≤ sc.T
   submoduleZMod_29 : ∀ P ∈ sc.ω.S, ∃ E : (σ₀ ⊕ σ₁) × (L ≃ₐ[ℚ] L) → MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n),
     w.ScCondition P sc.n (sc.τ / 4) E (fun γ => w.submoduleInProof_5 1 (U γ))
-  hAlgebraicNumbersLeCard : (AlgebraicNumbersImpl (.inr j) : ℝ) * sc.T ^ c ≤ N ∧ (Fintype.card w.D : ℝ) * Real.log N ≤ sc.T
+  hAlgebraicNumbersLeCard : (argumentInProof_130 (.inr j) : ℝ) * sc.T ^ c ≤ N ∧ (Fintype.card w.D : ℝ) * Real.log N ≤ sc.T
 
 namespace NeZeroAlgebraicNumbersNoneData
 variable {w : PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {c : ℕ} {σ₀ σ₁ : Type} [Fintype σ₀] [DecidableEq σ₀]
   [Fintype σ₁] [DecidableEq σ₁] {carrierInProof_13 carrierInProof_14 : Type} [Fintype carrierInProof_13] [DecidableEq carrierInProof_13] [Fintype carrierInProof_14] [DecidableEq carrierInProof_14]
-  {N : ℕ} [NeZero N] {AlgebraicNumbersImpl : σ₀ ⊕ σ₁ → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)]
-  (divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c σ₀ σ₁ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl)
+  {N : ℕ} [NeZero N] {argumentInProof_130 : σ₀ ⊕ σ₁ → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)]
+  (divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c σ₀ σ₁ carrierInProof_13 carrierInProof_14 N argumentInProof_130)
 
 def V : Option (σ₀ ⊕ σ₁) → MixedSampleSpace → 𝓞 L := fun α => α.elim (w.submoduleInProof_5 1 divisorsImage.X) fun γ => w.submoduleInProof_5 1 (divisorsImage.U γ)
 
@@ -77,7 +77,7 @@ def PrimesCardCondition_3 (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] 
   ∃ c : ℕ, ∀ (w : PairMemDomUpperData L) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition), w.RpowNonnegCondition c sc g →
     ∀ (σ₀ σ₁ : Type) [Fintype σ₀] [DecidableEq σ₀] [Fintype σ₁] [DecidableEq σ₁]
       (carrierInProof_13 carrierInProof_14 : Type) [Fintype carrierInProof_13] [DecidableEq carrierInProof_13] [Fintype carrierInProof_14] [DecidableEq carrierInProof_14]
-      (N : ℕ) [NeZero N] (AlgebraicNumbersImpl : σ₀ ⊕ σ₁ → ℕ) [∀ γ, NeZero (AlgebraicNumbersImpl γ)] (divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c σ₀ σ₁ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl)
+      (N : ℕ) [NeZero N] (argumentInProof_130 : σ₀ ⊕ σ₁ → ℕ) [∀ γ, NeZero (argumentInProof_130 γ)] (divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c σ₀ σ₁ carrierInProof_13 carrierInProof_14 N argumentInProof_130)
       (p : valuationSubringInProof L), ((p.1.P : ℕ) : ℝ) ≤ sc.T →
     ∀ (lo hi : ℝ), g.β ≤ lo → lo ≤ hi → hi ≤ g.β * sc.T ^ 2 → hi / lo ≤ (p.1.P : ℕ) * (1 - 1 / sc.T) →
       divisorsImage.AddMonoidAlgebraCondition lo hi →
@@ -91,4 +91,4 @@ def PrimesCardCondition_3 (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] 
       w.SubmoduleZModCondition sc divisorsImage.a (fun α => α.elim V₀' fun γ => w.submoduleInProof_5 1 (divisorsImage.U γ)) x' →
       dist ((w.surjectiveIffValuation p).isUnitIffEval (divisorsImage.matrixInProof_19.toNNReal • x)) ((w.surjectiveIffValuation p).isUnitIffEval (divisorsImage.matrixInProof_19.toNNReal • x')) ≤ g.β / sc.T
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

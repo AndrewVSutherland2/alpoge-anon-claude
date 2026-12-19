@@ -15,7 +15,7 @@ def IsOpenAnalyticOnNhdCondition : Prop := ∀ a ∈ S, ∀ b ∈ S, R (colIdent
 def subgroupInProof (y : MatrixMvPolynomialCondition n ℝ) : Prop := ∀ σ : ℂ ≃+* ℂ, ∃ X, X * X = -1 ∧ ∀ b ∈ S, X * R b - R b * X = (2 * I) • R (colIdentity L (σ ∘ (-I • comapIdentity y)) b)
 variable {L R S}
 attribute [local instance 100] LieRing.ofAssociativeRing in
-theorem coreIffValuation {r J E} {A : Matrix (Fin r) (Fin r) ℤ} (P : Lie.IntermediateFieldMatrixSubmoduleData L J E A ⊤) (hJImpl : J ∈ pts L) (cm : FiniteDimensionalStarCondition E) (z : J ≠ 0) (h : IsOpenAnalyticOnNhdCondition L R (integralBound ⊤))
+theorem coreIffValuation {r J E} {A : Matrix (Fin r) (Fin r) ℤ} (P : Lie.IntermediateFieldMatrixSubmoduleData L J E A ⊤) (hJImpl : J ∈ periodPoints L) (cm : FiniteDimensionalStarCondition E) (z : J ≠ 0) (h : IsOpenAnalyticOnNhdCondition L R (integralBound ⊤))
     (d : R ≠ 0) (t : subgroupInProof L R (integralBound ⊤) J) : Ab A (Set.range P.μ) := by
   have lie : ∀ x y, ⁅R x, R y⁆ = R (ad L ℂ x *ᵥ y) := fun x y => (h x (Top.U.integralBoundEqTop x) y (Top.U.integralBoundEqTop y)).symm
   obtain ⟨σ, i₀, n0⟩ : ∃ (σ : ℂ ≃+* ℂ) (i : _), R (σ ∘ P.e i) ≠ 0 := by
@@ -30,7 +30,7 @@ theorem coreIffValuation {r J E} {A : Matrix (Fin r) (Fin r) ℤ} (P : Lie.Inter
       (by simp only [w, zero_lie])))).ge (Set.mem_univ i)
   obtain ⟨l, analyticAtInProof, v, v0, q⟩ := pderivGt.wt (V := ι → ℂ) P.aevalIff_3.1.two ne i₀ fun q =>
     n0 (ext_of_mulVec_single fun i => (LinearMap.congr_fun q _).trans (zero_mulVec _).symm)
-  have mapDomainEqDegree : ∀ τ, Lie.KeepKeepData A l (P.μ τ) := fun τ => by
+  have argumentInProof_483 : ∀ τ, Lie.KeepKeepData A l (P.μ τ) := fun τ => by
     obtain ⟨x, sq, e⟩ := t (τ.symm.trans σ)
     have axImpl : ∀ (y : MatrixMvPolynomialCondition n ℂ) (m : ℤ), ad L ℂ (comapIdentity J) *ᵥ τ ∘ y = (I * m) • τ ∘ y → ⁅x, R (σ ∘ y)⁆ = (m * (2 * I)) • R (σ ∘ y) :=
       fun y m u => (e _ (Top.U.integralBoundEqTop _)).trans (by
@@ -45,7 +45,7 @@ theorem coreIffValuation {r J E} {A : Matrix (Fin r) (Fin r) ℤ} (P : Lie.Inter
       | s m i _ ih => exact ih.s pderivGt P.aevalIff_3.1.two ne a i
     exact fun m m' o o' => (k m o).starIdentity (fun w => (mulVec_mulVec _ _ _).trans (by rw [sq, neg_mulVec, one_mulVec])) (k m' o')
   obtain ⟨τ, u⟩ := Top.U.valueNeZero_34 P hJImpl z
-  exact ⟨l, ⟨analyticAtInProof, conNeIff P.aevalIff_3.1 u (mapDomainEqDegree τ)⟩, Set.forall_mem_range.2 mapDomainEqDegree⟩
+  exact ⟨l, ⟨analyticAtInProof, conNeIff P.aevalIff_3.1 u (argumentInProof_483 τ)⟩, Set.forall_mem_range.2 argumentInProof_483⟩
 theorem matrixNeMul (minpolyIdentity : Lie.CharZeroCardCondition) {𝔰 : Type} [LieRing 𝔰] [LieAlgebra ℂ 𝔰] [FiniteDimensional ℂ 𝔰] [LieAlgebra.IsSimple ℂ 𝔰]
     {H : LieSubalgebra ℂ 𝔰} {r : ℕ} (b : LieAlgebra.Basis (Fin r) H) {𝓥} (a : Ab b.A 𝓥) : ∃ (s : Finset (Fin r → ℤ))
     (ρ : 𝔰 →ₗ[ℂ] Matrix s s ℂ), ρ ≠ 0 ∧ (∀ x y, ρ ⁅x, y⁆ = ρ x * ρ y - ρ y * ρ x) ∧ ∀ x : H, ∀ μ ∈ 𝓥, CanonicalHeightsSubMembership b x μ →

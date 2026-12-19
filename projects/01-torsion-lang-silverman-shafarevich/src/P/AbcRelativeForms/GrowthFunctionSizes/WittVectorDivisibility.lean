@@ -1,5 +1,5 @@
 import P.AbcRelativeForms.GrowthFunctionSizes.ArithmeticCondition
-import P.EffectiveVojtaInequality.DegreeOneCharPStep.DerivIdealSheafIteratePowLe
+import P.EffectiveVojtaInequality.DegreeOneCharPStep.IterateAndPolynomialSizeBounds
 import P.EffectiveVojtaInequality.DegreeOneTransfer.Arithmetic
 import P.EffectiveVojtaInequality.DegreeOneTransfer.HeightOneSpectrumEqFilter
 

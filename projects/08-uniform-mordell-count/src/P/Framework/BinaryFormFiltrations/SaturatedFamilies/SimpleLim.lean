@@ -99,9 +99,9 @@ theorem subLeSubLeftLe (f : ℕ) (c : SaturatedFiltration M) : submonoidEnd_5 Λ
 theorem tendstoBound_9 (h : ξ.MatrixSubmonoidEndCondition) : ∃ (f : ℕ → ℕ) (c : ℕ → SaturatedFiltration M) (low : ℕ → ℝ),
     Tendsto (fun n => (c n).submonoidEnd_3 Λ (f n)) atTop (𝓝 ξ) ∧ Tendsto low atTop (𝓝 (TotalDegreeTopCondition N z ξ)) ∧
       ∀ n, low n ≤ submonoidEnd_5 Λ N z (f n) (c n) := by
-  choose f _ c isOpenMemTarget torsionPoints using fun n : ℕ => ξ.distLeAdd_15 h (Nat.one_div_pos_of_nat (n := n)) 0
+  choose f _ c argumentInProof_479 torsionPoints using fun n : ℕ => ξ.distLeAdd_15 h (Nat.one_div_pos_of_nat (n := n)) 0
   have lim : Tendsto (fun n => (c n).submonoidEnd_3 Λ (f n)) atTop (𝓝 ξ) := tendsto_iff_dist_tendsto_zero.2
-    (squeeze_zero (fun _ => dist_nonneg) (fun n => dist_comm ξ _ ▸ isOpenMemTarget n) tendsto_one_div_add_atTop_nhds_zero_nat)
+    (squeeze_zero (fun _ => dist_nonneg) (fun n => dist_comm ξ _ ▸ argumentInProof_479 n) tendsto_one_div_add_atTop_nhds_zero_nat)
   refine ⟨f, c, _, lim, ?_, fun n => sub_le_sub_left (torsionPoints n) _⟩
   simpa only [add_zero, Function.comp_apply, TotalDegreeTopCondition] using (((continuousGtSum N z).tendsto ξ).comp lim).sub
     (tendsto_one_div_add_atTop_nhds_zero_nat.const_add ξ.ringHomEqSupport)

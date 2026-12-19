@@ -82,8 +82,8 @@ theorem mulIdentityNatAbs (natDegreeBound : SubalgebraIsTranscendenceBasis) (uni
     exact sub k F R _ i gt (IntermediateFieldAllSubringXData.intermediateFieldEqTop_2 submoduleInProof_73) ⟨fun a => isAlgebraic_algebraMap (⟨a, (submoduleInProof_73.ge.trans (adjoin.mono _ _ _ (range_subset_iff.2 hi))) mem_top⟩ : adjoin F (range i))⟩
   obtain ⟨Z, hZImpl⟩ := IntermediateFieldAllSubringXData.linearIndependentMemSubmodule η top
   have := Fintype.ofFinite Z
-  obtain ⟨A, a, specInProof, measureInProof_2, a0, ia, hA⟩ := IntermediateFieldAllSubringXData.valuationLtOne_4 η p h0 (not_forall.1 eq)
-  obtain ⟨valuationSubringRatFunc_4, t₀, i, d₁, submoduleSubfield_3, va⟩ := natDegreeBound k F (IntermediateFieldAllSubringXData.intermediateFieldEqTop_2 top) Z _ A a hZImpl specInProof measureInProof_2 a0 ia
+  obtain ⟨A, a, specInProof, argumentInProof_487, a0, ia, hA⟩ := IntermediateFieldAllSubringXData.valuationLtOne_4 η p h0 (not_forall.1 eq)
+  obtain ⟨valuationSubringRatFunc_4, t₀, i, d₁, submoduleSubfield_3, va⟩ := natDegreeBound k F (IntermediateFieldAllSubringXData.intermediateFieldEqTop_2 top) Z _ A a hZImpl specInProof argumentInProof_487 a0 ia
   obtain ⟨t, d₀, un⟩ : ∃ t, IsTranscendenceBasisValuation k valuationSubringRatFunc_4 t i ∧ IooCarrierCondition valuationSubringRatFunc_4 (t i) := by
     obtain ⟨-, -, ⟨ϖ, u⟩, up, -⟩ := uniformBounds k F (IntermediateFieldAllSubringXData.intermediateFieldEqTop_2 top) Z valuationSubringRatFunc_4 t₀ i d₁
     exact ⟨_, up ϖ u, by rwa [Function.update_self]⟩

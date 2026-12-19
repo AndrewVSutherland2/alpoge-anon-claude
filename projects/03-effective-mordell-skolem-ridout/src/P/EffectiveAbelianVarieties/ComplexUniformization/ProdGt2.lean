@@ -1,7 +1,7 @@
 import P.EffectiveAbelianVarieties.ComplexUniformization.DepCondition
 import P.EffectiveAbelianVarieties.ComplexUniformization.ModelConditionCongr
 import P.EffectiveAbelianVarieties.ComplexUniformization.NontrivialTensorProduct
-import P.EffectiveAbelianVarieties.ComplexUniformization.RelativeInequalityAt
+import P.EffectiveAbelianVarieties.ComplexUniformization.HasHomogeneousCoords
 
 namespace ChartsAndUniformization
 

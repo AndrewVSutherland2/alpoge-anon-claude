@@ -85,7 +85,7 @@ theorem placeIffFinrankBound {g' : FunctionFieldHeights.EncPrimrecCondition k 2}
   refine ⟨fun ⟨x, s, t⟩ => ⟨_, o.valuationLtOne_4 s, by rw [h, ← one_smul k (_^[r] x)]; exact (matrixIff_39 one_ne_zero r x).2 t⟩,
     fun ⟨x', s, t⟩ => ?_⟩
   obtain ⟨x, hx⟩ := v.aevalEqMvPolynomial P'.valueNeZero_94
-  obtain ⟨c, rfl⟩ := (o.valuationLtOne_4 hx).isomorphicImpl s
+  obtain ⟨c, rfl⟩ := (o.valuationLtOne_4 hx).exists_eq_smul s
   exact ⟨x, hx, (matrixIff_39 (left_ne_zero_of_smul s.1) r x).1 (h x ▸ t)⟩
 end
 
@@ -93,7 +93,7 @@ variable {K : Type} [Field K] [NumberField K] {δ : ℕ} (f : MvPolynomialIsHomo
 omit [NumberField K] in
 theorem preIdentity {a : K} (a0 : a ≠ 0) {p : Fin 3 → K} (h : f.submoduleInProof_22 p) : f.submoduleInProof_22 (a • p) := by
   obtain ⟨m, n, c, lt, e⟩ := h
-  have s := powIdentity_381 (F := f.arithmeticActionImpl) fun (c : K) x => _root_.funext fun i => mvPolynomialIdentity_14 (f.hom i) c x
+  have s := powIdentity_381 (F := f.evalVec) fun (c : K) x => _root_.funext fun i => mvPolynomialIdentity_14 (f.hom i) c x
   exact ⟨m, n, c * a ^ δ ^ n * (a ^ δ ^ m)⁻¹, lt, by
     rw [s, s, e, mul_smul, inv_smul_smul₀ (pow_ne_zero _ a0), smul_smul, mul_comm]⟩
 omit [NumberField K] in
@@ -156,8 +156,8 @@ theorem matrixPos {D M : ℕ} (S : Finset (valuationSubringInProof K)) (hG : ¬ 
     have := Finset.card_nsmul_le_sum Finset.univ (fun i => (C i).e) 1 fun i _ => (C i).valuePos
     rw [Finset.card_fin, smul_eq_mul, mul_one] at this
     omega
-  obtain ⟨X, hX⟩ : ∃ X : ∀ i, Finset (PlaceImpl (subfieldInProof K) (C i).Φ), ∀ i v, v ∈ X i ↔ ∃ p ∈ Z, RelativeInequalityAt (C i) v p :=
-    ⟨fun i => ((z1Impl.biUnion fun p _ => placeInProof_7 (C i) (up p.rep)).subset (t := {v | ∃ p ∈ Z, RelativeInequalityAt (C i) v p})
+  obtain ⟨X, hX⟩ : ∃ X : ∀ i, Finset (PlaceImpl (subfieldInProof K) (C i).Φ), ∀ i v, v ∈ X i ↔ ∃ p ∈ Z, ReducesToAtInvariantPlace (C i) v p :=
+    ⟨fun i => ((z1Impl.biUnion fun p _ => placeInProof_7 (C i) (up p.rep)).subset (t := {v | ∃ p ∈ Z, ReducesToAtInvariantPlace (C i) v p})
       fun v ⟨p, a, b⟩ => Set.mem_biUnion a b.2).toFinset, fun i v => Set.Finite.mem_toFinset _⟩
   have differentiableOnGtEval : ∀ i, δ * D * D < (X i).card → logDet (C i) := fun i h σ => by
     obtain ⟨τ, a, b⟩ := hom (C i) ((algebraMap _ (C i).Φ).comp (σ : subfieldInProof K →+* subfieldInProof K)) (C i).y (by
@@ -196,16 +196,16 @@ theorem matrixPos {D M : ℕ} (S : Finset (valuationSubringInProof K)) (hG : ¬ 
   obtain ⟨i, k2Impl⟩ := Fintype.exists_lt_card_fiber_of_mul_lt_card c (n := M + (D ^ 2 + 1)) (by
     rw [Fintype.card_fin, Fintype.card_coe]
     exact lt_of_le_of_lt (Nat.mul_le_mul_right _ matrixZModEqProd) hc)
-  have k3 := Finset.card_filter_add_card_filter_not (s := Finset.univ.filter (c · = i)) fun p => ∃ w, RelativeInequalityAt (C i) w p.1
-  have k4 := cardLePow_31 (C i) ((Finset.univ.filter (c · = i)).filter fun p => ¬ ∃ w, RelativeInequalityAt (C i) w p.1)
+  have k3 := Finset.card_filter_add_card_filter_not (s := Finset.univ.filter (c · = i)) fun p => ∃ w, ReducesToAtInvariantPlace (C i) w p.1
+  have k4 := cardLePow_31 (C i) ((Finset.univ.filter (c · = i)).filter fun p => ¬ ∃ w, ReducesToAtInvariantPlace (C i) w p.1)
     (fun p => up p.1.rep) (fun p q a e => Subtype.ext (injectiveInProof_26 _ _ a e)) fun p hp => by
       obtain ⟨a, b⟩ := Finset.mem_filter.1 hp
       obtain rfl := (Finset.mem_filter.1 a).2
       by_contra e
       exact b ⟨v p, submoduleMatrix_37 (hvImpl p) fun w hw => by_contra fun n => e ⟨w, v p, n, hw, hvImpl p⟩, hvImpl p⟩
   have k5 := Nat.pow_le_pow_left (eD i) 2
-  have k6 := Finset.card_le_card_of_forall_subsingleton (fun (p : S) w => RelativeInequalityAt (C i) w p.1)
-    (s := (Finset.univ.filter (c · = i)).filter fun p => ∃ w, RelativeInequalityAt (C i) w p.1) (t := X i)
+  have k6 := Finset.card_le_card_of_forall_subsingleton (fun (p : S) w => ReducesToAtInvariantPlace (C i) w p.1)
+    (s := (Finset.univ.filter (c · = i)).filter fun p => ∃ w, ReducesToAtInvariantPlace (C i) w p.1) (t := X i)
     (fun p hp => (Finset.mem_filter.1 hp).2.imp fun w s => ⟨(hX i w).2 ⟨_, z2Impl _ p.2, s⟩, s⟩)
     fun w _ p a q b => Subtype.ext (a.2.eq b.2)
   exact ⟨i, show M < (X i).card by omega⟩

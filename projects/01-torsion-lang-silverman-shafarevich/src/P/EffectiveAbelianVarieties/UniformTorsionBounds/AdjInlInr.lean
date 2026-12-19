@@ -21,14 +21,14 @@ theorem _root_.TorsionPoints.P.adjInlInr : MatrixAddSubgroupCondition_2 := by
   obtain ⟨c₂, b2Impl, hc₂, h₁⟩ := cardFactorial_6 ι c hc R factorialBoundIdentity l hR
   have hc₃ : 0 < min c c₂ := lt_min hc hc₂
   have b3Impl : (min c c₂ ^ 2)⁻¹ ≤ E 2 R := xLeAdd (k := 1) factorialBoundIdentity
-    (AbsOfNonnegLeRflCondition.rootInvPow (AbsOfNonnegLeRflCondition.polynomialInProof (minLeR (xBound_4 1 hR) b2Impl) (by positivity)) Le.ackBound)
+    (AbsOfNonnegLeRflCondition.rootInvPow (AbsOfNonnegLeRflCondition.polynomialInProof (minLeR (xBound_4 1 hR) b2Impl) (by positivity)) Le.of_le_65536)
   have sq := sq1Impl factorialBoundIdentity l
   obtain ⟨_, -, -, h₂⟩ := cardFactorial_6 (ι × ι) _ (by positivity) _ (factorialBoundIdentity.E 2) (up sq) b3Impl
   obtain ⟨C, pointSubmoduleLePow, h₅⟩ := hcCardFactorial (ι × ι) _ (by positivity) _ (factorialBoundIdentity.E 2) (up sq) b3Impl
   rw [addIdentity_3] at pointSubmoduleLePow
   obtain ⟨F, hF, phiInProof⟩ : ∃ F : ℕ, C ≤ F ∧ (card (ι × ι) + 1) * (F * (card (ι × ι) + 1)) + 2 ≤ E 12 R :=
-    ⟨_, pointSubmoduleLePow, up (polynomialIdentity_2 (k := 7) factorialBoundIdentity (Le.add (Le.mul (Le.add (Le.subInProof_2 (up sq)) Le.ackBound)
-      (Le.mul (Le.subInProof_2 le_rfl) (Le.add (Le.subInProof_2 (up sq)) Le.ackBound))) Le.ackBound))⟩
+    ⟨_, pointSubmoduleLePow, up (polynomialIdentity_2 (k := 7) factorialBoundIdentity (Le.add (Le.mul (Le.add (Le.subInProof_2 (up sq)) Le.of_le_65536)
+      (Le.mul (Le.subInProof_2 le_rfl) (Le.add (Le.subInProof_2 (up sq)) Le.of_le_65536))) Le.of_le_65536))⟩
   obtain ⟨pd, hW'⟩ := h₁ _ _ hW
   have hK := ((kroneckerMapInProof ι ι _ Q _ hc₃ ((kroneckerMapInProof ι ι c Q _ hc hW).1 _ hc₃ (min_le_left _ _))).2 Q⁻¹ _
     ((kroneckerMapInProof ι ι c₂ Q⁻¹ _ hc₂ hW').1 _ hc₃ (min_le_right _ _))).1
@@ -38,7 +38,7 @@ theorem _root_.TorsionPoints.P.adjInlInr : MatrixAddSubgroupCondition_2 := by
   obtain ⟨v, hvImpl⟩ : ∃ v : Matrix (ι × ι) (ι × ι) ℤ, ∀ q p, v q p = y p q.1 q.2 := ⟨of fun q p => _, fun _ _ => rfl⟩
   have key : ∀ a ∈ U, (fun q : ι × ι => (a q.1 q.2 : ℝ)) ᵥ* (kroneckerMap (· * ·) Q Q⁻¹ * matrixInProof_33 v) =
       (N : ℝ) • (fun q : ι × ι => (a q.1 q.2 : ℝ)) ᵥ* kroneckerMap (· * ·) Q Q⁻¹ := fun a m => by
-    obtain ⟨k, b, mvPolynomialInProof, submoduleInProof_8, e⟩ := adj a m
+    obtain ⟨k, b, mvPolynomialInProof, argumentInProof_510, e⟩ := adj a m
     have e' : adjoinEqA ℝ b = k • (Q⁻¹ * ((adjoinEqA ℝ a)ᵀ * Q)) := by
       rw [← Matrix.mul_smul, ← e, nonsing_inv_mul_cancel_left _ _ pd.det_pos.ne'.isUnit]
     have f : ∀ q, k * ((fun q : ι × ι => (a q.1 q.2 : ℝ)) ᵥ* kroneckerMap (· * ·) Q Q⁻¹) q = b q.2 q.1 := fun q => by
@@ -49,7 +49,7 @@ theorem _root_.TorsionPoints.P.adjInlInr : MatrixAddSubgroupCondition_2 := by
     rw [← vecMul_vecMul]
     generalize _ ᵥ* kroneckerMap (· * ·) Q Q⁻¹ = x at f
     ext p
-    have := tr p b submoduleInProof_8
+    have := tr p b argumentInProof_510
     rw [sub_mul, trace_sub, sub_eq_zero, Matrix.smul_mul, trace_smul, trace_single_mul, one_smul, nsmul_eq_mul] at this
     refine mul_left_cancel₀ (Nat.cast_pos.2 mvPolynomialInProof).ne' ?_
     rw [Pi.smul_apply, smul_eq_mul, mul_left_comm, f, ← Int.cast_natCast N, ← Int.cast_mul, this]

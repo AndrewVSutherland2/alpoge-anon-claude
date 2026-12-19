@@ -137,8 +137,8 @@ theorem existsLamOrderReductionHypotheses : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPl
   haveI : Fact (P : ℕ).Prime := ⟨P.2⟩
   haveI := (w.core P).dense
   have hcone : ∀ (b : ℕ → ℝ → ℝ≥0) (E : MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n)),
-      w.coneImpl P sc.n b E = (w.core P).evalEqZero_2 (spanRange (w.sys P h7) sc.n b E) := fun b E => by
-    simp only [PairMemDomUpperData.coneImpl, dif_pos h7]
+      w.localDigitFiltration P sc.n b E = (w.core P).evalEqZero_2 (spanRange (w.sys P h7) sc.n b E) := fun b E => by
+    simp only [PairMemDomUpperData.localDigitFiltration, dif_pos h7]
   have hInjectiveIdentity_21 : Function.Injective fun v => ((ν v : ℤ) : ZMod (P : ℕ)) := by
     intro v v' hvv
     apply hInjectiveEqAlgebraMap
@@ -168,7 +168,7 @@ theorem existsLamOrderReductionHypotheses : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPl
     funext ω
     simp [natDegreeNeEval, Fin.sum_univ_two]
     ring
-  have hU2Impl : IsUniformLocal E₂ := hU.snd
+  have argumentInProof_197 : IsUniformLocal E₂ := hU.snd
   have hzvImpl : ∀ v, z (((ν v : ℤ) : AlgebraicClosureZMod P) : OnePoint (AlgebraicClosureZMod P)) =
       (w.core P).evalEqZero_2 (Cone.labSpanRange (w.sys P h7) sc.n (t • ofApply h η (matrixInProof_118 A f) (e.up π))
         (t • ofApply h η (matrixInProof_118 A f) (e.lo π)) E₁ E₂ (((ν v : ℤ) : ZMod (P : ℕ)) : OnePoint (ZMod (P : ℕ)))) := by
@@ -187,7 +187,7 @@ theorem existsLamOrderReductionHypotheses : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPl
         ((wi : ZMod (P : ℕ)) + ((a : ℕ) : ZMod (P : ℕ))⁻¹) : AlgebraicClosure (ZMod (P : ℕ))) :
           OnePoint (AlgebraicClosure (ZMod (P : ℕ)))) := by
     simp [map_add, map_inv₀, map_intCast, map_natCast]
-  have hcs := Cone.cardIdentity_9 (w.sys P h7) w.fueterPolyaConjectureStatement (measurableCondition_2 hsa t) (measurableCondition_2 hslImpl t)
+  have hcs := Cone.cardIdentity_9 (w.sys P h7) w.window_spec (measurableCondition_2 hsa t) (measurableCondition_2 hslImpl t)
     (fun i μ _ => hMatrixBound_18 i μ) (by rw [hNcard]; exact hk3) (fun m' μ _ => by rw [hNcard]; exact hMatrixBound m' μ) hU
     (AbsSubLeExpectEqSumDivCardTheory.indepGt hU.1) (y := fun _ => (0 : (w.core P).W'.M.F)) (fun _ _ => submoduleMatrix_12 _)
     (((wi : ZMod (P : ℕ)) + ((a : ℕ) : ZMod (P : ℕ))⁻¹ : ZMod (P : ℕ)) : OnePoint (ZMod (P : ℕ)))
@@ -199,12 +199,12 @@ theorem existsLamOrderReductionHypotheses : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPl
     have hk0Impl : (k : ℝ≥0) ≠ 0 := by exact_mod_cast (show k ≠ 0 by omega)
     field_simp
   rw [zeroLeCardDistinct, zModEqSpanRange_2 (w.sys P h7) hbSImpl triMapIntCastEq (fun i μ _ => hConeBoundMeasurableCondition i μ) hU wi a hAsIdealIffValuation, RadialMetricAction.boxIdentity,
-    ← Cone.matrixMatrixMembershipMem (w.sys P h7) hbSImpl _ presheafInProof_2, ← Cone.matrixMatrixMembershipMem (w.sys P h7) triMapIntCastEq _ hU2Impl, hcone, hcone, ← Core.coneIdentityMatrixEq,
+    ← Cone.matrixMatrixMembershipMem (w.sys P h7) hbSImpl _ presheafInProof_2, ← Cone.matrixMatrixMembershipMem (w.sys P h7) triMapIntCastEq _ argumentInProof_197, hcone, hcone, ← Core.coneIdentityMatrixEq,
     (w.core P).isometryInProof.dist_eq]
   refine (distBound _ _ _ _).trans (le_trans (add_le_add ?_ ?_) hfin)
   · exact distLeSqrt_11 (w.sys P h7) (measurableCondition_2 hbSImpl _) hX presheafInProof_2 listHeightLog (by linarith) (by linarith)
       (fun i μ => (ofApplyMatrix_3 hH π i μ).1) (fun i μ hNeInProof => (ofApplyMatrix_3 hH π i μ).2 hNeInProof)
-  · exact distLeSqrt_11 (w.sys P h7) (measurableCondition_2 triMapIntCastEq _) hY hU2Impl listHeightLog (by linarith) (by linarith)
+  · exact distLeSqrt_11 (w.sys P h7) (measurableCondition_2 triMapIntCastEq _) hY argumentInProof_197 listHeightLog (by linarith) (by linarith)
       (fun i μ => (ofApplyMatrix hH π i μ).1) (fun i μ hNeInProof => (ofApplyMatrix hH π i μ).2 hNeInProof)
 
 end ArtinLSeries.BoxShearEstimates.HNcardCoeUnitOfCoprimeTheory

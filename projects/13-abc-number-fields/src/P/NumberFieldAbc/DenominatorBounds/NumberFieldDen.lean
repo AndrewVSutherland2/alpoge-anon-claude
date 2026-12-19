@@ -4,7 +4,7 @@ noncomputable section
 namespace Arithmetic.RelativeForm.BirationalData
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial NumberField Module Arithmetic.V Arithmetic.WittVectorMethod.RationalPointInProof modularFormCard
 open Arithmetic.V.DegreeOneTransfer (specialize SubmoduleDenCondition MvPolynomialIsHomogeneousCondition_5 finrankFinrankPos)
-open Arithmetic.V.EffectiveForm (Bounded ValuationCondition)
+open Arithmetic.V.EffectiveForm (Bounded IsGrowthFunction)
 open Arithmetic.V.EffectiveForm.ModelProximityRelations (MvPolynomialBoundedDegreeCondition_2)
 open Arithmetic.V.EffectiveForm.ModelProximityRelations.FiniteOfDegreeEqTotalDegreeTheory (DegreeCarrier)
 open Arithmetic.Variants.DegreeOneTransferLemmas.BirationalData (monMonomial mvPolynomialInductionOn denKey)
@@ -96,8 +96,8 @@ theorem numberFieldDen (bGt : NumberFieldLogFinrankCondition) (cancel : NumberFi
       (r₀ * J) cc (by positivity) hcc hNeInProof hsum)
   obtain ⟨C, hCLeSetoidSmul, hC⟩ := short μ
   have hcs0 : (0 : ℝ) ≤ cs := Nat.cast_nonneg _
-  have hAevalEqScaleRootsAevalEqZero : 0 ≤ cfInProof_2 F := by linarith
-  have hMulEqMulLeMulOfNonnegRight_7 : C * cfInProof_2 F ≤ cs * cfInProof_2 F := mul_le_mul_of_nonneg_right hCLeSetoidSmul hAevalEqScaleRootsAevalEqZero
+  have argumentInProof_402 : 0 ≤ cfInProof_2 F := by linarith
+  have hMulEqMulLeMulOfNonnegRight_7 : C * cfInProof_2 F ≤ cs * cfInProof_2 F := mul_le_mul_of_nonneg_right hCLeSetoidSmul argumentInProof_402
   have hMulEqBy_26 : (cs : ℝ) * ρ ≤ r₀ / 2 := by
     have h1 := mul_le_mul_of_nonneg_left cardInProof_139 hRels_6.le
     have h2 : r₀ * (ρ * (2 * g * ((cs : ℝ) + 1))) = 2 * ((cs : ℝ) * ρ) + 2 * ρ := by
@@ -113,7 +113,7 @@ theorem numberFieldDen (bGt : NumberFieldLogFinrankCondition) (cancel : NumberFi
   set hBoxGtQ : ℝ := r₀ * J + κ * k * J + cs * cfInProof_2 F with hInrMvPolynomial
   have hByIdentity_44 : 0 ≤ hBoxGtQ := by
     have : (0 : ℝ) ≤ κ * k * J := by positivity
-    have : 0 ≤ (cs : ℝ) * cfInProof_2 F := mul_nonneg hcs0 hAevalEqScaleRootsAevalEqZero
+    have : 0 ≤ (cs : ℝ) * cfInProof_2 F := mul_nonneg hcs0 argumentInProof_402
     linarith
   set w : ℕ := ⌈Real.exp hBoxGtQ⌉₊ with starInProof_8
   have hWithZeroIdentity : 1 ≤ Real.exp hBoxGtQ := Real.one_le_exp hByIdentity_44
@@ -244,7 +244,7 @@ theorem numberFieldDen (bGt : NumberFieldLogFinrankCondition) (cancel : NumberFi
   set smImpl : ℝ := (Real.log w - r₀ * J + cs * cfInProof_2 F) / J with logInProof_183
   have hsm0 : 0 ≤ smImpl := by
     have h1 : (0 : ℝ) ≤ κ * k * J := by positivity
-    have h2 : 0 ≤ (cs : ℝ) * cfInProof_2 F := mul_nonneg hcs0 hAevalEqScaleRootsAevalEqZero
+    have h2 : 0 ≤ (cs : ℝ) * cfInProof_2 F := mul_nonneg hcs0 argumentInProof_402
     exact div_nonneg (by linarith only [hLogEqLogExp_2, hInrMvPolynomial, h1, h2]) hJ0Impl.le
   have hsmW : smImpl ≤ W := by
     rw [logInProof_183, div_le_iff₀ hJ0Impl]

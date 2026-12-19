@@ -17,7 +17,7 @@ namespace PairHeightOneSpectrumRangeLaData
 
 variable {s : BasisBranchData} {d : ℕ} {la : s.σ.Γ → TendstoFinsetSumCondition s.σ.g d} {X : BaseRedAlgebraMapOnFunData s.σ.g d}
   {e : Fin (corollariesLogCotangent s.σ.g d) → X.K} {C : PairHeightOneSpectrumRangeLaData la X e} {J : ℝ} {G : ℕ → ℕ} {b : ℕ}
-  (hG : ValuationCondition G) (hs : s.SizePolyCentreClassesData b) (h : C.ValuationFilterCondition_3 J b)
+  (hG : IsGrowthFunction G) (hs : s.SizePolyCentreClassesData b) (h : C.ValuationFilterCondition_3 J b)
 include hG hs h
 
 omit hs h in
@@ -55,7 +55,7 @@ private theorem monoLamModel (c : s.σ.Γ) (η : s.ArithmeticCarrierCarrier) : C
   · exact SizeMaxSizeCondition.pow hG (monoLam_5 hG h c c') (hG.up (hs.model.powBoundInProof_39 hG (i := 0)) (by omega))
   · have hr : ∀ q, (sizeMax X.F J).size (RootParFinrankBoundJacData.arithmeticInProof_24 C.a q) ≤ G^[2] b := fun q => by
       unfold RootParFinrankBoundJacData.arithmeticInProof_24
-      exact (sizeMaxBound _ _).trans (hG.add_memInProof ((sizeMax X.F J).coordLeWithZero hG (i := 0) (h.value _) (h.value _))
+      exact (sizeMaxBound _ _).trans (hG.add_le_iterate_succ ((sizeMax X.F J).coordLeWithZero hG (i := 0) (h.value _) (h.value _))
         ((sizeMax X.F J).coordLeWithZero hG (i := 0) (h.value _) (h.value _)))
     have hp := (sizeMax X.F J).sizeLePow_18 hG (hG.up (hG.cardLePow_4 (i := 0) hs.branch.values) (by omega)) hr v
     exact (SizeMaxSizeCondition.aeval hG (i := 7) (monoLam_4 hG h c (.inr v)) hp).mono (hG.up le_rfl (by omega))

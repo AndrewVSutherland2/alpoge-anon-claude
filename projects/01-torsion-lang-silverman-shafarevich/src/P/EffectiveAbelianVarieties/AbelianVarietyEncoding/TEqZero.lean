@@ -46,7 +46,7 @@ theorem AddSubgroupDifferentiableData.existsExistsEtaleChartZeroSmul (h : AddSub
   have afImpl : AnalyticOnNhd ℂ f Set.univ :=
     ThetaCharacteristics.K.analyticOnNhdInProof isOpen_univ h.differentiable.differentiableOn
   have depInProof_5 : AnalyticAt ℂ (fun z => p (Φ z)) 0 := ap.comp (analyticAtInProof_2 0 trivial)
-  have isOpenMemTarget : ∀ᶠ z in 𝓝 0, Φ z ≠ 0 ∧ Φ z = q (Φ z) • f (p (Φ z)) :=
+  have argumentInProof_479 : ∀ᶠ z in 𝓝 0, Φ z ≠ 0 ∧ Φ z = q (Φ z) • f (p (Φ z)) :=
     (hΦ.continuous.continuousAt.eventually_ne ne).and
       ((hΦ.continuous.continuousAt.eventually hx).mono fun z hz => hz (cone z))
   have two : Tendsto (fun z : Fin g → ℂ => 2 • z) (𝓝 0) (𝓝 0) :=
@@ -55,7 +55,7 @@ theorem AddSubgroupDifferentiableData.existsExistsEtaleChartZeroSmul (h : AddSub
   have small : Tendsto (fun z => p (Φ (2 • z)) - 2 • p (Φ z)) (𝓝 0) (𝓝 0) := by
     simpa using (evalIff_6.comp two).sub (two.comp evalIff_6)
   have lin := metricEventuallyNhdsIffBallEq depInProof_5.differentiableAt.hasFDerivAt p₀ (by
-    filter_upwards [isOpenMemTarget, two.eventually isOpenMemTarget, small.eventually (AddSubgroupDifferentiableData.vEqZero_4 h)] with z z₁ z₂ z₃
+    filter_upwards [argumentInProof_479, two.eventually argumentInProof_479, small.eventually (AddSubgroupDifferentiableData.vEqZero_4 h)] with z z₁ z₂ z₃
     obtain ⟨c', e'⟩ := double z _ _ (fun o => z₁.1 (by rw [z₁.2, o, zero_smul])) z₁.2
     have q₀ : q (Φ (2 • z)) ≠ 0 := fun o => z₂.1 (by rw [z₂.2, o, zero_smul])
     exact sub_eq_zero.1 (z₃ ((h.fibre _ _).1 ⟨(q (Φ (2 • z)))⁻¹ * c', by
@@ -68,7 +68,7 @@ theorem AddSubgroupDifferentiableData.existsExistsEtaleChartZeroSmul (h : AddSub
     (g := fun z => Φ z j • f (T z)) (z₀ := 0)
     (fun z _ => (analyticAt_pi_iff.1 (tMembership z trivial) j).smul (analyticAtInProof_2 z trivial))
     (fun z _ => (analyticAt_pi_iff.1 (analyticAtInProof_2 z trivial) j).smul (tMembership z trivial)) (by
-      filter_upwards [isOpenMemTarget, lin] with z z₁ z₂
+      filter_upwards [argumentInProof_479, lin] with z z₁ z₂
       have := z₁.2
       rw [z₂] at this
       generalize q (Φ z) = a at this

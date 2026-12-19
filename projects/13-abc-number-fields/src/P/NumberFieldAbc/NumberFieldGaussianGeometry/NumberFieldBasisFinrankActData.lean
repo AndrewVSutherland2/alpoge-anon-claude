@@ -1,4 +1,4 @@
-import P.AbcPolynomialMethod.AllDegreesAbc.ScalarColumnImage
+import P.AbcPolynomialMethod.AllDegreesAbc.LocalBoxSumDefect
 
 open scoped NNReal ENNReal BigOperators
 noncomputable section
@@ -65,7 +65,7 @@ def BasisConditionNumberFieldCondition : Prop := BasisCondition →
     ∀ (A : GaussianGeometry ℚ) (𝔽 : Type) [Field 𝔽] [NumberField 𝔽]
   (ω : Basis (Fin (finrank ℚ 𝔽)) ℤ (𝓞 𝔽)), Nonempty (NumberFieldBasisFinrankActData A 𝔽 ω)
 
-section BirationalData
+section Auxiliary
 variable {A : ArithmeticGaussianGeometry} {𝔽 : Type} [Field 𝔽] [NumberField 𝔽] {ω : Basis (Fin (finrank ℚ 𝔽)) ℤ (𝓞 𝔽)}
   (E : NumberFieldBasisFinrankActData A.toGaussianGeometry 𝔽 ω)
 
@@ -103,7 +103,7 @@ def NumberFieldBasisFinrankActData.PrimesMatrixCondition_9 : Prop :=
       (S : E.B.M.Sub ι),
     ∑ τ ∈ s, (A.res P).M.rel (E.polynomialIdentity ⟨P, τ⟩ (S.map (intMatrixCast 𝔽 t))) ((E.polynomialIdentity ⟨P, τ⟩ S).map (intMatrixCast _ t)) ≤
       A.localImageDefectENNReal P (matrixInProof_109 (Fin (finrank ℚ 𝔽)) t) (E.st.e ι S)
-end BirationalData
+end Auxiliary
 
 def NumberFieldBasisCondition_5 (Q : ∀ {A : ArithmeticGaussianGeometry} {𝔽 : Type} [Field 𝔽] [NumberField 𝔽]
     {ω : Basis (Fin (finrank ℚ 𝔽)) ℤ (𝓞 𝔽)},

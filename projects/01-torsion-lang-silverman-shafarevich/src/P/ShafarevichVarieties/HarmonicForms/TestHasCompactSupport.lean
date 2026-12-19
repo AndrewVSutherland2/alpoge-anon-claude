@@ -39,7 +39,7 @@ theorem submoduleEqTop {m : E n → ℝ} (c : Continuous m) (s : HasCompactSuppo
   simp only [Real.rpow_two]
 
 variable [FiniteDimensional ℝ F]
-theorem zilberPinkConjectureEqToL (avImpl : NormedAddCommGroupNormedSpace_20) (hκ : ContDiffTsupportCondition κ) (e0 : 0 < ε) (h : IsCompactContDiffCondition K f) : IsCompactContDiffCondition (cthickening ε K) (normedAddCommGroupNormedSpace κ ε f) ∧
+theorem mollify_supported_and_fderiv_eq (avImpl : NormedAddCommGroupNormedSpace_20) (hκ : ContDiffTsupportCondition κ) (e0 : 0 < ε) (h : IsCompactContDiffCondition K f) : IsCompactContDiffCondition (cthickening ε K) (normedAddCommGroupNormedSpace κ ε f) ∧
     ∀ y X, fderiv ℝ (normedAddCommGroupNormedSpace κ ε f) y X = ε⁻¹ • ∫ z, fderiv ℝ κ z X • f (y - ε • z) := by
   obtain ⟨a, b⟩ := (avImpl n F F (E n) volume (fun z => ε • z) K f (by fun_prop) h).2 (fun z => κ z • ContinuousLinearMap.id ℝ F) ε
     (integrableGt (addBound_2 hκ.test) (integralBound hκ.test) continuous_const) (.of_forall fun z hz => by
@@ -65,7 +65,7 @@ theorem zilberPinkConjectureEqToL (avImpl : NormedAddCommGroupNormedSpace_20) (h
 theorem totalDegreeIffEval (avImpl : NormedAddCommGroupNormedSpace_20) (hκ : ContDiffTsupportCondition κ) (e0 : 0 < ε) (h : IsCompactContDiffCondition K f) (y : E n) :
     ‖fderiv ℝ (normedAddCommGroupNormedSpace κ ε f) y‖ ≤ ∫ z, (ε⁻¹ * ‖fderiv ℝ κ z‖) * ‖f (y - ε • z)‖ := by
   refine ContinuousLinearMap.opNorm_le_bound _ (integral_nonneg fun z => by positivity) fun X => ?_
-  rw [(zilberPinkConjectureEqToL avImpl hκ e0 h).2, ← integral_smul, ← integral_mul_const]
+  rw [(mollify_supported_and_fderiv_eq avImpl hκ e0 h).2, ← integral_smul, ← integral_mul_const]
   refine norm_integral_le_of_norm_le ((integrableGtNorm (continuous_const.mul (continuousFderiv_2 hκ.test).norm) (evalEqOne hκ.test).mul_left h ε y).mul_const _)
     (.of_forall fun z => ?_)
   rw [norm_smul, norm_smul, Real.norm_of_nonneg (inv_pos.2 e0).le]
@@ -80,9 +80,9 @@ theorem comapIffValuation_2 (avImpl : NormedAddCommGroupNormedSpace_20) (hκ : C
   have tb : IsCompactContDiffCondition K fun z => b z (f z) := ⟨h.1, hb.2.1.clm_apply h.2.1, fun y hy => by
     show b y (f y) = 0
     rw [h.2.2 y hy, map_zero]⟩
-  obtain ⟨t1, d1⟩ := zilberPinkConjectureEqToL avImpl hκ e0 h
-  obtain ⟨t2, d2⟩ := zilberPinkConjectureEqToL avImpl hκ e0 tb
-  have constantZeroImpl : 0 ≤ B := (norm_nonneg _).trans (hB 0)
+  obtain ⟨t1, d1⟩ := mollify_supported_and_fderiv_eq avImpl hκ e0 h
+  obtain ⟨t2, d2⟩ := mollify_supported_and_fderiv_eq avImpl hκ e0 tb
+  have argumentInProof_141 : 0 ≤ B := (norm_nonneg _).trans (hB 0)
   refine ⟨(hb.2.1.clm_apply t1.2.1).sub t2.2.1, fun y => ContinuousLinearMap.opNorm_le_bound _
     (integral_nonneg fun z => by have := hκ.nonneg z; positivity) fun X => ?_⟩
   have d : HasFDerivAt (fun y => b y (normedAddCommGroupNormedSpace κ ε f y) - normedAddCommGroupNormedSpace κ ε (fun z => b z (f z)) y) _ y :=
@@ -150,7 +150,7 @@ theorem keyContinuousMap : NormedAddCommGroupNormedSpace_20 → ContDiffAtCondit
         show ContinuousLinearMap.restrictScalarsL ℂ V V ℝ ℝ (b y) = 0
         rw [hb.2.2 y hy, map_zero]⟩
     obtain ⟨B, hB⟩ := (continuousFderiv_2 tb).bounded_above_of_compact_support ((integralBound tb).fderiv ℝ)
-    have constantZeroImpl : 0 ≤ B := (norm_nonneg _).trans (hB 0)
+    have argumentInProof_141 : 0 ≤ B := (norm_nonneg _).trans (hB 0)
     exact ⟨_, fun ε e0 K f h => key (m := fun z => B * (κ z + ‖fderiv ℝ κ z‖ * ‖z‖))
       (continuous_const.mul ((addBound_2 hκ.test).add ((continuousFderiv_2 hκ.test).norm.mul continuous_norm))) ((integralBound hκ.test).add (evalEqOne hκ.test).mul_right).mul_left
       (fun z => by have := hκ.nonneg z; positivity) ε K f _ h (comapIffValuation_2 avImpl hκ e0 h tb hB).1 (comapIffValuation_2 avImpl hκ e0 h tb hB).2⟩
@@ -161,7 +161,7 @@ theorem keyContinuousMap : NormedAddCommGroupNormedSpace_20 → ContDiffAtCondit
     obtain ⟨C₂, h2⟩ := submoduleEqTop (F := V) c s p e0
     refine ⟨max (∫ z, A * (ε⁻¹ * ‖fderiv ℝ κ z‖)) (max C₁ C₂), fun K f h => ?_⟩
     have analyticAtInProof : 0 ≤ l2Impl f := Real.sqrt_nonneg _
-    exact ⟨(key c s p ε K f _ h (zilberPinkConjectureEqToL avImpl hκ e0 h).1.2.1 (totalDegreeIffEval avImpl hκ e0 h)).trans (mul_le_mul_of_nonneg_right (le_max_left _ _) analyticAtInProof), fun y =>
+    exact ⟨(key c s p ε K f _ h (mollify_supported_and_fderiv_eq avImpl hκ e0 h).1.2.1 (totalDegreeIffEval avImpl hκ e0 h)).trans (mul_le_mul_of_nonneg_right (le_max_left _ _) analyticAtInProof), fun y =>
       ⟨((matrixIdentity_5 hκ h y).trans (h1 K f h y)).trans (mul_le_mul_of_nonneg_right (le_max_of_le_right (le_max_left _ _)) analyticAtInProof),
         ((totalDegreeIffEval avImpl hκ e0 h y).trans (h2 K f h y)).trans (mul_le_mul_of_nonneg_right (le_max_of_le_right (le_max_right _ _)) analyticAtInProof)⟩⟩
 end ProjectiveVarieties.Hodge

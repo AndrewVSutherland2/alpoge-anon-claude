@@ -62,12 +62,12 @@ theorem equivPerm_3 {Q A : FlipCondition n ℝ} (h : Q.PosDef) (s : Aᵀ * Q = -
 
 theorem normLeN (aevalIdentity_3 : PolynomialInjOnCondition) : NumberFieldSubfieldCondition_2 := by
   intro D y h a (H : ad D.L ℝ y *ᵥ isAdicCompleteIdeal a = 0)
-  have p : y ∈ pts D.L := connectedComponentIn_subset _ _ h
+  have p : y ∈ periodPoints D.L := connectedComponentIn_subset _ _ h
   obtain ⟨A, hA⟩ : ∃ A, ad D.L ℚ a = A := ⟨_, rfl⟩
   have hr : ad D.L ℝ (isAdicCompleteIdeal a) = matrixInProof_4 A := hA ▸ matrixIdentity_12 a
-  have coeffEqSupport : ∀ B : FlipCondition D.n ℚ, (matrixInProof_4 B).map Complex.ofReal = B.map (Rat.cast : ℚ → ℂ) := fun B =>
+  have argumentInProof_455 : ∀ B : FlipCondition D.n ℚ, (matrixInProof_4 B).map Complex.ofReal = B.map (Rat.cast : ℚ → ℂ) := fun B =>
     Matrix.ext fun i j => Complex.ofReal_ratCast _
-  have hc : ad D.L ℂ (comapIdentity (isAdicCompleteIdeal a)) = A.map (Rat.cast : ℚ → ℂ) := by rw [comapIdentityEqOfRealHom, hr, coeffEqSupport]
+  have hc : ad D.L ℂ (comapIdentity (isAdicCompleteIdeal a)) = A.map (Rat.cast : ℚ → ℂ) := by rw [comapIdentityEqOfRealHom, hr, argumentInProof_455]
   have pairIdentity : X * A.charpoly ≠ 0 := mul_ne_zero X_ne_zero A.charpoly_monic.ne_zero
   obtain ⟨P, p1, p2⟩ := aevalIdentity_3 _ pairIdentity
   have tendstoGtAtTop : (0 : ℂ) ∈ (X * A.charpoly).rootSet ℂ := (mem_rootSet_of_ne pairIdentity).2 (by rw [map_mul, aeval_X, zero_mul])
@@ -84,11 +84,11 @@ theorem normLeN (aevalIdentity_3 : PolynomialInjOnCondition) : NumberFieldSubfie
     rw [H, valueEqZero] at c
     rw [hr] at c k
     simp only [matrixInProof_17, matrixInProof_21, two_smul]
-    linear_combination (norm := noncomm_ring) 2 * (isKillingDistinct D.L ℝ * (c * ad D.L ℝ y + ad D.L ℝ y * c)) -
+    linear_combination (norm := noncomm_ring) 2 * (killingMatrix D.L ℝ * (c * ad D.L ℝ y + ad D.L ℝ y * c)) -
       k * (1 + 2 * ad D.L ℝ y ^ 2)) fun μ v k => by
     obtain rfl | z := eq_or_ne v 0
     · rw [mulVec_zero, mulVec_zero]
-    · exact e μ (rtImpl μ v (coeffEqSupport A ▸ k) z) v (coeffEqSupport A ▸ k)
+    · exact e μ (rtImpl μ v (argumentInProof_455 A ▸ k) z) v (argumentInProof_455 A ▸ k)
   have hm : MvPolynomialIsHomogeneousCondition D.L ((aeval A P).map (Rat.cast : ℚ → ℂ)) := fun z => ex _ _ fun μ m x e => by
     rw [← mulVec_mulVec, ← mulVec_mulVec, mulVecDotProductEq z, mulVecDotProductEq (_ *ᵥ z), mulVec_neg, mulVec_mulVec, mulVec_mulVec z]
     refine congrArg (fun M => -(M *ᵥ z)) (ex _ _ fun ν m' w e' => ?_)
@@ -133,8 +133,8 @@ theorem normLeN (aevalIdentity_3 : PolynomialInjOnCondition) : NumberFieldSubfie
   refine ⟨aeval A P, Q, ⟨(rank_of_isUnit _ u).trans (Fintype.card_fin _), rfl, mapMatrixInProof (Rat.castHom ℂ) hm, fun x m => ?_⟩,
     fx, q1Impl, hA.trans q2Impl⟩
   exact (connectedComponentIn_eq h).ge ((isPreconnected_connectedComponentIn.image (matrixInProof_4 (aeval A P) *ᵥ ·)
-    (continuous_const.matrix_mulVec continuous_id).continuousOn).subset_connectedComponentIn (F := pts D.L) ⟨y, h, fx⟩
-    (Set.image_subset_iff.2 fun z b => MvPolynomialIsHomogeneousCondition.pts (mapMatrixInProof Complex.ofRealHom ((coeffEqSupport _).symm ▸ hm :)) (g' := matrixInProof_4 g)
+    (continuous_const.matrix_mulVec continuous_id).continuousOn).subset_connectedComponentIn (F := periodPoints D.L) ⟨y, h, fx⟩
+    (Set.image_subset_iff.2 fun z b => MvPolynomialIsHomogeneousCondition.mulVec_mem_periodPoints (mapMatrixInProof Complex.ofRealHom ((argumentInProof_455 _).symm ▸ hm :)) (g' := matrixInProof_4 g)
       (by rw [← mulIdentity_4, hg, matrixEqOne]) (connectedComponentIn_subset _ _ b)) ⟨x, m, rfl⟩)
 
 end PureShimura.AdelicGaloisAction.ExistsEvalEqIffExistsEqMulSelfTheory

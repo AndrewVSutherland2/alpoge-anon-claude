@@ -54,15 +54,15 @@ theorem instMaxInProof : EtaleNhdsCondition := by
   let x' : Localization.Away f →+* ℂ := IsLocalization.Away.lift f (Ne.isUnit (show x f ≠ 0 from pairIdentity))
   have e1 : x'.comp (algebraMap R _) = x := IsLocalization.Away.lift_comp _ _
   have e2 : x'.comp (algebraMap S _) = ε 0 := by rw [IsScalarTower.algebraMap_eq S R, ← RingHom.comp_assoc, e1]; exact e
-  obtain ⟨w, finsuppStrictBound, hw⟩ := pNeNatDegree ε h P.f (x' P.x) (by rw [← ev e2, P.hasMap.1, map_zero])
+  obtain ⟨w, argumentInProof_399, hw⟩ := pNeNatDegree ε h P.f (x' P.x) (by rw [← ev e2, P.hasMap.1, map_zero])
     (by rw [← ev e2]; exact (P.hasMap.isUnit_derivative_f.map x').ne_zero)
   have g0Impl : ∀ᶠ z in 𝓝 (0 : ℂ), P.g.eval₂ (ε z) (w z) ≠ 0 :=
     (differentiableOnGtEval ε h.self_of_nhds hw.self_of_nhds.2 P.g).continuousAt.eventually_ne (by
-      rw [finsuppStrictBound, ← ev e2]; exact (P.hasMap.2.map x').ne_zero)
+      rw [argumentInProof_399, ← ev e2]; exact (P.hasMap.2.map x').ne_zero)
   have : ∀ z, ∃ y : Localization.Away f →+* ℂ, (z = 0 → y = x') ∧ (P.f.eval₂ (ε z) (w z) = 0 → P.g.eval₂ (ε z) (w z) ≠ 0 →
       y.comp (algebraMap S _) = ε z ∧ y P.x = w z) := fun z => by
     by_cases c : z = 0
-    · exact ⟨x', fun _ => rfl, fun _ _ => c ▸ ⟨e2, finsuppStrictBound.symm⟩⟩
+    · exact ⟨x', fun _ => rfl, fun _ _ => c ▸ ⟨e2, argumentInProof_399.symm⟩⟩
     by_cases u : P.f.eval₂ (ε z) (w z) = 0 ∧ P.g.eval₂ (ε z) (w z) ≠ 0
     · exact (lift P _ _ u.1 u.2).imp fun y v => ⟨fun a => absurd a c, fun _ _ => v⟩
     · exact ⟨x', fun _ => rfl, fun a b => absurd ⟨a, b⟩ u⟩

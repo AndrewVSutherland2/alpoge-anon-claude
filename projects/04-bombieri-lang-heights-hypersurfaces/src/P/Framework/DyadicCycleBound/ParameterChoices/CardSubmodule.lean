@@ -23,7 +23,7 @@ theorem cardSubmodule_5 (T k : ℕ) (Q J submoduleSubmonoidEnd Kv : Type) [Finty
       (submoduleInProof_87 (T := T) (Q := Q) (J := J) (submoduleSubmonoidEnd := submoduleSubmonoidEnd) (Kv := Kv))
       (submoduleInProof_148 (Q := Q) (J := J) (submoduleSubmonoidEnd := Unit ⊕ submoduleSubmonoidEnd) (Kv := Kv ⊕ Bool × Fin (k + 1))) := by
   obtain ⟨A, _, L, r, h1, h2, h3, h4⟩ := elimIdentity_21 (J := J) (submoduleSubmonoidEnd := submoduleSubmonoidEnd) (Kv := Kv) hJImpl
-  have H : SubmoduleCardCondition_10 _ _ PrImpl DeductionImpl := ⟨A, _, L, fun x i => x (r i), h1, h2, h3, fun _ => .existsArithmeticAbelianHeights _, h4⟩
+  have H : SubmoduleCardCondition_10 _ _ PrImpl functionalDependenceIndicator := ⟨A, _, L, fun x i => x (r i), h1, h2, h3, fun _ => .existsArithmeticAbelianHeights _, h4⟩
   rw [mul_assoc, mul_assoc]
   exact (H.inlMemInr Q).prodGt_18 T
 
@@ -55,7 +55,7 @@ private lemma powBoundInProof_657 {G β L n d b τ₁ τ₂ : ℕ} (EvalEvalCond
   exact ⟨by linarith, by linarith⟩
 
 theorem cardSubmodule_6 {T G β L B n d b τ₁ τ₂ : ℕ} (Q J submoduleSubmonoidEnd Kv : Type) [Fintype Q] [Fintype J] [Fintype submoduleSubmonoidEnd] [Fintype Kv]
-    (EvalEvalCondition : 0 < G) (hValuePos_27 : 0 < β) (constantZeroImpl : 0 < B) (hJImpl : card J ≤ G * B * β) (hvImpl : card submoduleSubmonoidEnd + card Kv + 1 ≤ L * d)
+    (EvalEvalCondition : 0 < G) (hValuePos_27 : 0 < β) (argumentInProof_141 : 0 < B) (hJImpl : card J ≤ G * B * β) (hvImpl : card submoduleSubmonoidEnd + card Kv + 1 ≤ L * d)
     (hb : L * d + card submoduleSubmonoidEnd + card Kv + 1 ≤ b) (hn : B + L * 2 ^ d ≤ n) (h1 : n * β ≤ 2 ^ τ₁) (h2 : G * n ≤ 2 ^ τ₂) :
     SubmoduleCardCondition_4 (10 ^ 8 * (L + 1) * card Q * (G * n * β) * (b + τ₁ + τ₂)) 0
       (10 * L * card Q * (G * n * β) * (b + τ₁ + τ₂)) (submoduleInProof_148 (T := T) (Q := Q) (J := J) (submoduleSubmonoidEnd := submoduleSubmonoidEnd) (Kv := Kv))
@@ -63,7 +63,7 @@ theorem cardSubmodule_6 {T G β L B n d b τ₁ τ₂ : ℕ} (Q J submoduleSubmo
         (submoduleInProof_87 (Q := Q × Fin L) (J := Fin (2 * (G * n))) (submoduleSubmonoidEnd := Fin τ₂) (Kv := Fin (β * b)))) := by
   obtain ⟨G, rfl⟩ := Nat.exists_eq_add_one.2 EvalEvalCondition
   obtain ⟨β, rfl⟩ := Nat.exists_eq_add_one.2 hValuePos_27
-  obtain ⟨B, rfl⟩ := Nat.exists_eq_add_one.2 constantZeroImpl
+  obtain ⟨B, rfl⟩ := Nat.exists_eq_add_one.2 argumentInProof_141
   have H := (deductionInProof (J := J) (submoduleSubmonoidEnd := submoduleSubmonoidEnd) (Kv := Kv) (toLexInProof_3 b d h1) (toLexInProof_3 ((β + 1) * b) d h2) hJImpl (by omega)
     (by omega) hn).inlMemInr Q
   have H' := H.target (g' := evalEqZero (existsCardValuationCondition Q (existsCardValuationCondition (Fin L) (existsCardValuationCondition (Fin (G + 1)) PrImpl))) (existsCardValuationCondition Q (existsCardValuationCondition (Fin L) PrImpl)))

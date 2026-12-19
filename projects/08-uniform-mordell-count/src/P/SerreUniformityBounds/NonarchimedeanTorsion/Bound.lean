@@ -56,7 +56,7 @@ import P.SerreUniformityBounds.NonarchimedeanTorsion.PrimeOut2
 import P.SerreUniformityBounds.LaurentSeriesIsogenies.NeZeroIco
 import P.SerreUniformityBounds.IsogenySeriesCoefficients.InlInr
 import P.SerreUniformityBounds.NonarchimedeanTorsion.FractionRingSubring
-import P.SerreUniformityBounds.NonarchimedeanTorsion.LangCondition
+import P.SerreUniformityBounds.NonarchimedeanTorsion.HtRootLe
 import P.SerreUniformityBounds.NonarchimedeanTorsion.PrimeFiniteDimensional
 import P.SerreUniformityBounds.NonarchimedeanTorsion.HeightOneSpectrumValuation
 import P.SerreUniformityBounds.NonarchimedeanTorsion.PrimeCastNeZero
@@ -74,7 +74,7 @@ import P.SerreUniformityBounds.TorsionPointValuations.AbsoluteValueHfdef
 import P.SerreUniformityBounds.NonarchimedeanTorsion.HcardHunit
 import P.SerreUniformityBounds.NonarchimedeanTorsion.Corollaries3
 
-namespace Arithmetic.SubTranscendentalCondition.GroundNumberFieldCondition_7
+namespace Arithmetic.EllipticCurveBounds.GroundNumberFieldCondition_7
 
 open AbcStatement Corollaries Corollaries.WeierstrassCurveBaseChangeTheory Arithmetic.Variants.ModularFormHeights
 
@@ -102,11 +102,11 @@ theorem polynomialInProof_85 : NumberFieldWeierstrassCurveCondition_34 :=
     addEquivOfBijective (isAlgClosedExistsPowNatEq_3 hevenLatticeHdescHbasis) valuationValuation_8
     valuationValuation_7 hevenLattice_2 hahnSeriesSingle_3 hasSubstOfConstantCoeffZero)
 
-theorem polynomialLangCondition : NumberFieldWeierstrassCurveCondition_38 :=
+theorem jInv_valuation_sum_le : NumberFieldWeierstrassCurveCondition_38 :=
   hNoetherianHadmissible hevenLattice_4 polynomialZpowAdd hzeroInr
     mvPolynomialPolynomial_13 polynomialInProof_85 corollariesInProof_204 huCastNeZero
     inrInl_41 hcoefCard impHcast subalgebraCast_4 hcoefHmult
-    hNoetherianOneLt langCondition_4 hAHB_3 hcoeffAlgebraMap_2
+    hNoetherianOneLt ht_root_le hAHB_3 hcoeffAlgebraMap_2
 
 theorem zModMapOne_3 : NumberFieldWeierstrassCurveCondition_27 :=
   primeInProof_20 zMod_82 mapOne corollariesInProof_68 modularGroupExistsSmulMemFd
@@ -135,7 +135,7 @@ theorem zModMapOne_2 : NumberFieldWeierstrassCurveCondition_51 :=
 
 theorem subgroupCenter_4 : NumberFieldWeierstrassCurveCondition_26 :=
   logBoundJInv hevenLatticeHdescHbasis existsPrimeOrderOfDvdCardOut
-    subgroupCenter polynomialLangCondition valuationValuation_4 inlInr_77 zModMapOne_3
+    subgroupCenter jInv_valuation_sum_le valuationValuation_4 inlInr_77 zModMapOne_3
     zModMapOne_2 arithmeticInProof_76.1 corollariesInProof_359
 
 theorem boundInProof_6 : NumberFieldWeierstrassCurveCondition_4 bound :=
@@ -144,4 +144,4 @@ theorem boundInProof_6 : NumberFieldWeierstrassCurveCondition_4 bound :=
 theorem boundInProof_5 : WeierstrassCurvePrimeCondition_3 (bound 1 1) :=
   (boundInProof_4 hmainHdisc subgroupCenter_4 evenZModArithmeticVariants subgroupCenter_2).2
 
-end Arithmetic.SubTranscendentalCondition.GroundNumberFieldCondition_7
+end Arithmetic.EllipticCurveBounds.GroundNumberFieldCondition_7

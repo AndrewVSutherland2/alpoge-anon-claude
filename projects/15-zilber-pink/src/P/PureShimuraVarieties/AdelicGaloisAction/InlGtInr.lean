@@ -1,5 +1,5 @@
 import P.PureShimuraVarieties.LieLattices.LieTop
-import P.PureShimuraVarieties.HermitianSymmetricDomains.ScalarColumnImage
+import P.PureShimuraVarieties.HermitianSymmetricDomains.MulVecMemOfMulVecSingleMem
 import P.PureShimuraVarieties.ShimuraDatumOperations.MkMulMkFromBlocksApply
 
 set_option autoImplicit false
@@ -8,7 +8,7 @@ namespace PureShimura.Top.MemGraphIffEqAddNegOfAddEqTheory
 open Matrix PureShimura.L PureShimura.Dt PureShimura.RelAevalAllRelData PureShimura.AdelicGaloisAction PureShimura.AdelicGaloisAction.FiniteDimensionalMatrixCondition
 open Polynomial (C eval_add eval_mul eval_pow eval_C eval_X eval_ofNat)
 
-theorem powBoundInProof_1787 (fractionRingAlgebraMap : SubmoduleIsHomogeneousCondition) (leCiSupBddAboveRangeLe : LieDerivationCondition) (lv : F.CanonicalHeightsImpl) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (E : Dt) (N₀ : ℕ) : ∃ k : ℕ, ∀ y (A B G H : CoeffConstantZeroCondition E.n) X,
+theorem powBoundInProof_1787 (fractionRingAlgebraMap : SubmoduleIsHomogeneousCondition) (leCiSupBddAboveRangeLe : LieDerivationCondition) (lv : F.MemCongruenceSubgroupIff) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (E : Dt) (N₀ : ℕ) : ∃ k : ℕ, ∀ y (A B G H : CoeffConstantZeroCondition E.n) X,
     (∀ U ∈ [A, B, G, H], E.SubSubmoduleCondition U y ∧ ∃ N ≤ X + N₀, E.MatrixSubmoduleCondition U N) → E.SubSubmoduleCondition ((A ⊔ B ⊔ G) ⊓ H) y →
       ∃ N ≤ (X + 2) ^ k, E.MatrixSubmoduleCondition ((A ⊔ B ⊔ G) ⊓ H) N := by
   obtain ⟨c, PP, hc, R⟩ := fractionRingAlgebraMap E
@@ -27,8 +27,8 @@ theorem powBoundInProof_1787 (fractionRingAlgebraMap : SubmoduleIsHomogeneousCon
     (mulVec_mulVec x _ _).trans ((congrArg (· *ᵥ x) (idealIdentityIdentity (R := ℚ) γ).2).trans (one_mulVec x))
   have s' := ((ha _ _ (submoduleEqTop (submoduleEqTop (s A (by simp)) (s B (by simp))) (s G (by simp)))).2 _ (s H (by simp))).1
   rw [← Submodule.map_sup, ← Submodule.map_sup, ← Submodule.map_inf _ (Function.LeftInverse.injective lieLeNorm)] at s'
-  obtain ⟨N, nb, totalDegreeIffEval⟩ := (ha _ _ s').1 _ (TorCondition.algebraicIndependentEqZero lv mulVecLinArithmeticAction g o).1
-  have := TorCondition.mulVecLinInProof (((lv E 3).1 γ⁻¹).1 (inv_mem hγ)).1 totalDegreeIffEval
+  obtain ⟨N, nb, argumentInProof_518⟩ := (ha _ _ s').1 _ (TorCondition.algebraicIndependentEqZero lv mulVecLinArithmeticAction g o).1
+  have := TorCondition.mulVecLinInProof (((lv E 3).1 γ⁻¹).1 (inv_mem hγ)).1 argumentInProof_518
   rw [← Submodule.map_comp, show (algebraMapIffMul γ⁻¹).mulVecLin ∘ₗ (algebraMapIffMul γ).mulVecLin = LinearMap.id from LinearMap.ext lieLeNorm,
     Submodule.map_id] at this
   exact ⟨N, nb.trans (hk _), this⟩
@@ -55,8 +55,8 @@ theorem sumProd_3 (h : D.SubSubmoduleCondition U y) (h' : D'.SubSubmoduleConditi
     fun _ a φ => ⟨(subDepIff.1 h).2.2 _ a.1 φ, (subDepIff.1 h').2.2 _ a.2 φ⟩
 theorem elimBoundIdentity_9 (a : MatrixMvPolynomialCondition D.n ℤ) (a' : MatrixMvPolynomialCondition D'.n ℤ) : zeroLocusGt (elimBound_2 a a') = elimBound_2 (zeroLocusGt a) (zeroLocusGt a') := elimBoundIdentity_5 a a' Int.cast
 theorem elimBoundEqAdd_2 (a b : MatrixMvPolynomialCondition D.n ℤ) (a' b' : MatrixMvPolynomialCondition D'.n ℤ) (x x') :
-    ((N : ℚ) • zeroLocusGt (elimBound_2 a a') - zeroLocusGt (elimBound_2 b b')) ⬝ᵥ isKillingDistinct (lieInProof_7 D.L D'.L) ℚ *ᵥ elimBound_2 x x' =
-      ((N : ℚ) • zeroLocusGt a - zeroLocusGt b) ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ x + ((N : ℚ) • zeroLocusGt a' - zeroLocusGt b') ⬝ᵥ isKillingDistinct D'.L ℚ *ᵥ x' := by
+    ((N : ℚ) • zeroLocusGt (elimBound_2 a a') - zeroLocusGt (elimBound_2 b b')) ⬝ᵥ killingMatrix (lieInProof_7 D.L D'.L) ℚ *ᵥ elimBound_2 x x' =
+      ((N : ℚ) • zeroLocusGt a - zeroLocusGt b) ⬝ᵥ killingMatrix D.L ℚ *ᵥ x + ((N : ℚ) • zeroLocusGt a' - zeroLocusGt b') ⬝ᵥ killingMatrix D'.L ℚ *ᵥ x' := by
   simp only [elimBoundIdentity_9, lieIdentity_7, elimBoundIdentity_3, sub_dotProduct, smul_dotProduct, elimBoundEqAdd, smul_eq_mul]
   ring
 theorem zeroLocusSubsetClosure (h : (sumInProof D D').MatrixSubmoduleCondition (inlGtInr (U.prod V)) N) : D.MatrixSubmoduleCondition U N := ⟨h.1, fun a => by
@@ -77,7 +77,7 @@ theorem yMemSubmodule_13 (h : ∀ x ∈ U, ad D.L ℝ y *ᵥ isAdicCompleteIdeal
   rw [mulVecDotProductEq, ← matrixIdentityMapNegEq, h x hx, neg_eq_zero]
   exact funext fun _ => φ.map_zero
 
-theorem leRflSubMembership (fractionRingAlgebraMap : SubmoduleIsHomogeneousCondition) (leCiSupBddAboveRangeLe : LieDerivationCondition) (lv : F.CanonicalHeightsImpl) (addBound_3 : F.LieSubmoduleCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) : MatrixSubgroupCondition := fun D D' α z natDegreeEqQ => by
+theorem leRflSubMembership (fractionRingAlgebraMap : SubmoduleIsHomogeneousCondition) (leCiSupBddAboveRangeLe : LieDerivationCondition) (lv : F.MemCongruenceSubgroupIff) (addBound_3 : F.LieSubmoduleCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) : MatrixSubgroupCondition := fun D D' α z natDegreeEqQ => by
   have colIdentity : ∀ x v, α *ᵥ ad D.L ℚ x *ᵥ v = ad D'.L ℚ (α *ᵥ x) *ᵥ α *ᵥ v := fun x v => by
     rw [mulVec_mulVec, natDegreeEqQ.lie, mulVec_mulVec]
   have sqrtInProof_5 : ∀ φ : ℝ →ₗ[ℚ] ℚ, φ ∘ z ∈ D'.subDep z := toRMemSubmodule.1 (submoduleIff_9.2 fun _ => And.right)
@@ -142,11 +142,11 @@ theorem leRflSubMembership (fractionRingAlgebraMap : SubmoduleIsHomogeneousCondi
         ⟨rfl, neg_mem ht⟩
   have o := sumProd_3 (submoduleSpanInduction hColIdentityIdentity) (TorCondition.submoduleMemBot a1.1)
   rw [← e] at o
-  obtain ⟨N, nb, totalDegreeIffEval⟩ := hk _ _ _ _ _ N' (List.forall_mem_cons.2 ⟨⟨n1, submoduleMatrix, by omega, d1⟩, List.forall_mem_cons.2
+  obtain ⟨N, nb, argumentInProof_518⟩ := hk _ _ _ _ _ N' (List.forall_mem_cons.2 ⟨⟨n1, submoduleMatrix, by omega, d1⟩, List.forall_mem_cons.2
     ⟨⟨sumProd_3 (TorCondition.submoduleMemBot h) (submoduleSpanInduction a1), N', by omega, sumProd d⟩, List.forall_mem_cons.2 ⟨⟨n2Impl, N2, by omega, d2⟩,
       List.forall_mem_singleton.2 ⟨toNNRealSubmodule, onePoint_2, by omega, d3⟩⟩⟩⟩) o
-  rw [e] at totalDegreeIffEval
-  refine ⟨N, ⟨U, hColIdentityIdentity, fun x hx x' hx' => ?_, zeroLocusSubsetClosure totalDegreeIffEval⟩, nb⟩
+  rw [e] at argumentInProof_518
+  refine ⟨N, ⟨U, hColIdentityIdentity, fun x hx x' hx' => ?_, zeroLocusSubsetClosure argumentInProof_518⟩, nb⟩
   obtain ⟨u, a, u', a', e⟩ := key x hx x' hx'
   have l' : D'.subDep (matrixInProof_4 α *ᵥ y + z) ≤ (D.subDep y).map α.mulVecLin ⊔ T := sInf_le ⟨fun p hp q hq => by
       obtain ⟨_, ⟨m, hm, rfl⟩, t, ht, rfl⟩ := Submodule.mem_sup.1 hp

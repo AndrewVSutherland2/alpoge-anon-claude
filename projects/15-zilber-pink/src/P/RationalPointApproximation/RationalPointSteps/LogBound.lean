@@ -11,7 +11,7 @@ open ArithmeticProofFramework.ZerosVariant
 
 noncomputable section
 open scoped NNReal NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework RadialMetricAction ResidueGeometry ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -84,8 +84,8 @@ theorem logBound_78 (w : PairMemDomUpperData L) {k : ℕ} (hk : 1 ≤ k) (E : w.
   simp only [hsum] at key
   refine key.trans ?_
   have hL : 0 ≤ Real.log (24 * k * ρ) := Real.log_nonneg (by nlinarith)
-  have differentiableOnEqExp : Real.log (24 * ((k : ℝ) * ρ)) = Real.log (24 * k * ρ) := by ring_nf
-  rw [differentiableOnEqExp]
+  have argumentInProof_397 : Real.log (24 * ((k : ℝ) * ρ)) = Real.log (24 * k * ρ) := by ring_nf
+  rw [argumentInProof_397]
   have hmainImpl : ((c + 1 : ℕ) + 2 : ℝ) * ((k : ℝ) * ρ) ≤ (k : ℝ) * (R + 4 * ρ) := by
     push_cast
     nlinarith
@@ -97,4 +97,4 @@ theorem logBound_78 (w : PairMemDomUpperData L) {k : ℕ} (hk : 1 ≤ k) (E : w.
       _ = w.algebraMapInProof * k * (R + 4 * ρ) * Real.log (24 * k * ρ) := by ring
   linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

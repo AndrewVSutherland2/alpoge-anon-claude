@@ -78,9 +78,9 @@ theorem finRangeInProof {C : ℝ} (hC : 777 ≤ C) : d.SupportMonomialDataCondit
     rw [one_mul]; exact_mod_cast (show a ≤ c by omega)
   have hz0Impl : BinaryForms.IsIntegerStepWithin (E.z 0) R₀ := by simpa [hrange] using E.int 0
   have sectionsInProof_2 := FromColsCardSumTheory.oneLeLog_4 d (hfin 0) hz0Impl hca
-  have differentiableOnEqExp : Real.log |((((c : ℚ) / a : ℚ)) : ℝ)| = Real.log ((c : ℝ) / a) := by
+  have argumentInProof_397 : Real.log |((((c : ℚ) / a : ℚ)) : ℝ)| = Real.log ((c : ℝ) / a) := by
     push_cast; rw [abs_of_pos (div_pos (by linarith) (by linarith))]
-  rw [differentiableOnEqExp] at sectionsInProof_2
+  rw [argumentInProof_397] at sectionsInProof_2
   have hb := h.finitePlaceEqFinrank d sectionsInProof_2
   have hab' := h.aevalEqZero_3 d (logLogNonneg_2 d (le_refl 200))
   have hg := RedDisjointEmptyLeftTheory.logBound_59 h.aevalIdentity_8 d ν (show 2 * h.aevalIdentity_8.sumR ≤ 2 * E.sumR by rw [hHrows, hCardLeR]; omega)

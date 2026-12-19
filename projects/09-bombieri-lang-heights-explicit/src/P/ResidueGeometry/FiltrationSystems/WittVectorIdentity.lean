@@ -40,7 +40,7 @@ private theorem submoduleZModIdentity_22 {g : stableGLModPow p m} {d : ℕ} {j :
   have toPair : IsDeterminedBy (submoduleZMod_58 ι (wittVector_3 g j)) (pairVariables Z₁ (lowDigits p (j l) ∘ isHomogeneousIdentity ι (ResidueGeometry.column g l))) := fun ω ω' e =>
     fn ω ω' (funext fun k => (eq_or_ne k l).elim (fun h => h ▸ congrArg Prod.snd e)
       fun h => congrFun (congrArg Prod.fst e) ⟨k, h⟩)
-  have bombieriLangHeightsAbcStatement : IsDeterminedBy (pairVariables Z₁ (lowDigits p (j l) ∘ isHomogeneousIdentity ι (ResidueGeometry.column g l))) (submoduleZMod_58 ι (wittVector_3 g j)) := fun ω ω' e =>
+  have argumentInProof_137 : IsDeterminedBy (pairVariables Z₁ (lowDigits p (j l) ∘ isHomogeneousIdentity ι (ResidueGeometry.column g l))) (submoduleZMod_58 ι (wittVector_3 g j)) := fun ω ω' e =>
     Prod.ext (funext fun k => congrFun (submoduleIntermediateField ω ω' e) k.1) (congrFun (submoduleIntermediateField ω ω' e) l)
   have ind : Indep Z₁ (isHomogeneousIdentity ι (ResidueGeometry.column g l)) :=
     (indepElimInr g l).mono (fun _ _ e => funext fun k => congrArg (lowDigits p (j k.1)) (congrFun e k)) fun _ _ e => e
@@ -48,7 +48,7 @@ private theorem submoduleZModIdentity_22 {g : stableGLModPow p m} {d : ℕ} {j :
     (submoduleMatrixIsClosed Z₁).1.spanInProof fun k hk => (S.submoduleMatrixPolynomialIdentity hγ (hj k) (valuationIdentity_2 k)).mono
       fun _ _ e => congrFun e ⟨k, Finset.ne_of_mem_erase hk⟩
   rw [(S.spanIdentity_113 hγ hj' l).1, Function.update_self,
-    spanIdentity fun k hk => by rw [Function.update_of_ne (Finset.ne_of_mem_erase hk)], projMonoEq toPair bombieriLangHeightsAbcStatement,
+    spanIdentity fun k hk => by rw [Function.update_of_ne (Finset.ne_of_mem_erase hk)], projMonoEq toPair argumentInProof_137,
     distBoundUIdentityEq (Z := lowDigits p (j l) ∘ isHomogeneousIdentity ι (ResidueGeometry.column g l)) ind (fun _ _ e => congrArg (lowDigits p (j l)) e) topInProof_2 fix
       ((S.eqvReflSubmoduleMatrix hγ hl').eqv.aevalEqU (valuationIdentity_2 l)),
     S.polynomialIdentityIdentity_13 hγ hl' (valuationIdentity_2 l), split]
@@ -71,8 +71,8 @@ private theorem matrixEqMeasurePrime_4 (h : N'.FG) (le : N ≤ N') :
 
 theorem submoduleZModEqWittVector (h : N'.FG) (le : N ≤ N') : projFixedByStabilizer (submoduleZMod_58 ι N) (S.wittVector_4 γ ι N') = S.wittVector_4 γ ι N := by
   obtain ⟨-, fix, norm⟩ := S.matrixConditionEqBot (ι := ι) hγ (leLowIff h le)
-  obtain ⟨mem, self, -, -, isOpenMemTarget⟩ := projIdentity (submoduleMatrixIsClosed (submoduleZMod_58 ι N)).1 (submoduleMatrixIsClosed _).2 (S.wittVector_4 γ ι N')
-  have close := isOpenMemTarget _ fix
+  obtain ⟨mem, self, -, -, argumentInProof_479⟩ := projIdentity (submoduleMatrixIsClosed (submoduleZMod_58 ι N)).1 (submoduleMatrixIsClosed _).2 (S.wittVector_4 γ ι N')
+  have close := argumentInProof_479 _ fix
   have up := S.matrixBound_167 hγ h le mem
   have dist_eq := integrableOnEqIoi (S.wittVector_4 γ ι N) (projFixedByStabilizer (submoduleZMod_58 ι N) (S.wittVector_4 γ ι N'))
   rw [matrixIdentity, S.matrixEqMeasurePrime_4 hγ h le, ← norm] at close

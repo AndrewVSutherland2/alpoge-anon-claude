@@ -340,7 +340,7 @@ theorem absoluteValueHfdef : NumberFieldWeierstrassCurveCondition_20 := by
   have isUnitInProof_123 := ofNatLeOne hf (f := f) 2
   have hLtOfLeOfNeIdentity := ofNatLeOne hf (f := f) 3
   have hplImpl := nBound_5 hf (f := f) p
-  have memComplSingletonIff := AbsoluteValue.nonneg f (2 : L)
+  have argumentInProof_436 := AbsoluteValue.nonneg f (2 : L)
   have hPowBound_74 := AbsoluteValue.nonneg f (3 : L)
   have hp0 := AbsoluteValue.nonneg f (p : L)
   have h2 : f 2 = 1 := by nlinarith [mul_le_mul hLtOfLeOfNeIdentity hplImpl hp0 zero_le_one]

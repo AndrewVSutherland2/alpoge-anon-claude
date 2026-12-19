@@ -8,7 +8,7 @@ namespace Arithmetic.PolynomialAbcCorollaries.ExplicitInequalitiesImpl
 theorem logLogLeSelf : ExpLogCondition_3 := by
   intro d H A n
   have hH : Real.log (H : ℝ) ≤ (H : ℝ) := Real.log_le_self (Nat.cast_nonneg H)
-  have differentiableOnEqExp : 0 ≤ Real.log (H : ℝ) := Real.log_natCast_nonneg H
+  have argumentInProof_397 : 0 ≤ Real.log (H : ℝ) := Real.log_natCast_nonneg H
   have hA : (0 : ℝ) ≤ (A : ℝ) := Nat.cast_nonneg A
   have hd : (0 : ℝ) ≤ (d : ℝ) := Nat.cast_nonneg d
   have hn : 0 ≤ 1 / ((n : ℝ) + 1) := by positivity

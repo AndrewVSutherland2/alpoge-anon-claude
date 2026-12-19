@@ -147,9 +147,9 @@ open MvPolynomial in
 theorem expSymConstantZero : SubmoduleMatrixCoreCondition := by
   classical
   rintro s e m J t hJImpl ⟨H, H0, hd, hc, expSym_6⟩
-  have constantZeroImpl : 0 ≤ J / ((m * (e + 1) ^ s : ℕ) + 1) := by positivity
+  have argumentInProof_141 : 0 ≤ J / ((m * (e + 1) ^ s : ℕ) + 1) := by positivity
   obtain ⟨N, x, inlInr_2, hx, -, hl, -⟩ := CosSinDistCondition.mvPolynomialNumUniv H.support (fun a => H.coeff a) _
-    (fun a => by simpa [AbcStatement.ht] using hc a) constantZeroImpl
+    (fun a => by simpa [AbcStatement.ht] using hc a) argumentInProof_141
   let P : MvPolynomial (Fin s) ℤ := ∑ a : H.support, monomial a.1 (x a)
   have hP : P.map (Int.castRingHom ℚ) = C (N : ℚ) * H := by
     conv_rhs => rw [H.as_sum, Finset.mul_sum, ← Finset.sum_coe_sort]
@@ -168,7 +168,7 @@ theorem expSymConstantZero : SubmoduleMatrixCoreCondition := by
         rw [Fintype.card_coe, ← supp]
         exact Nat.cast_le.2 (SharpInequalityReduction.FinrankBoundMonotoneCondition.supportLeTotalDegree derivationSubmodule)
       rw [show P.coeff a = x ⟨a, ha⟩ from Int.cast_injective ((co a).trans (hx ⟨a, ha⟩).symm)]
-      refine (mul_le_mul_of_nonneg_left ((hl _).trans (mul_le_mul_of_nonneg_right card constantZeroImpl))
+      refine (mul_le_mul_of_nonneg_left ((hl _).trans (mul_le_mul_of_nonneg_right card argumentInProof_141))
           m.cast_nonneg).trans ?_
       rw [← mul_assoc, ← Nat.cast_mul, ← mul_div_assoc, div_le_iff₀ (by positivity)]
       linarith

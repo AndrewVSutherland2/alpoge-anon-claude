@@ -80,7 +80,7 @@ theorem maxLePow_33 {y B σ K Γ Cb CsImpl InrInlCondition d e l w : ℝ} (hy : 
   obtain ⟨C₁, hC₁⟩ : ∃ c, c = Cb * (1 + CsImpl) := ⟨_, rfl⟩
   rw [← hC₁]
   have hTransLeIdentity : 0 ≤ C₁ := hC₁ ▸ mul_nonneg sizesInProof_6 (by linarith)
-  have hAlgebraMapNeZero : 0 < l := hl ▸ div_pos hB (pow_pos hy0 25)
+  have argumentInProof_405 : 0 < l := hl ▸ div_pos hB (pow_pos hy0 25)
   have hlB : l * y ^ 25 = B := by rw [hl]; field_simp
   have hBy : y ^ 16 ≤ B := by
     have h1 : (y ^ 16) ^ 2 ≤ B ^ 2 := by
@@ -94,7 +94,7 @@ theorem maxLePow_33 {y B σ K Γ Cb CsImpl InrInlCondition d e l w : ℝ} (hy : 
     rw [hw]
     exact mul_nonneg sizesInProof_6 (add_nonneg
       (div_nonneg (mul_nonneg hΓ (pow_pos hy0 49).le) (mul_pos hσ (pow_pos hB 2)).le)
-      (div_nonneg (mul_nonneg hAlgebraMapNeZero.le hσ.le) hB.le))
+      (div_nonneg (mul_nonneg argumentInProof_405.le hσ.le) hB.le))
   have a1 : Γ * y ^ 49 / (σ * B ^ 2) ≤ y ^ 24 / B := by
     rw [div_le_div_iff₀ (mul_pos hσ (pow_pos hB 2)) hB]
     calc Γ * y ^ 49 * B = (Γ * y ^ 32) * (y ^ 17 * B) := by ring
@@ -131,7 +131,7 @@ theorem maxLePow_33 {y B σ K Γ Cb CsImpl InrInlCondition d e l w : ℝ} (hy : 
   have hPowEqU : w ≤ C₁ * y ^ 16 :=
     derivationInProof_133.trans ((mul_le_mul_of_nonneg_left hPowEqPowLePowRight_74 hTransLeIdentity).trans (mul_le_mul_of_nonneg_left hAlgebraMapEqMapPow hTransLeIdentity))
   have valuationInProof_86 : l * w ≤ C₁ * y ^ 16 := by
-    calc l * w ≤ l * (C₁ * h) := mul_le_mul_of_nonneg_left derivationInProof_133 hAlgebraMapNeZero.le
+    calc l * w ≤ l * (C₁ * h) := mul_le_mul_of_nonneg_left derivationInProof_133 argumentInProof_405.le
       _ = C₁ * (l * h) := by ring
       _ ≤ C₁ * 1 := mul_le_mul_of_nonneg_left hlh hTransLeIdentity
       _ ≤ C₁ * y ^ 16 := mul_le_mul_of_nonneg_left hPowEqOneLePow_77 hTransLeIdentity

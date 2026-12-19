@@ -107,8 +107,8 @@ private theorem iteratedDerivLeB (hconv : CuspFormIteratedDerivCondition)
   rcases hB with ⟨hfe, rfl⟩ | ⟨hnz, n, rfl⟩
   · exact hconv r M f a G hM hf ha hG hfe
   · have hM0Impl : (0 : ℝ) < M := by exact_mod_cast hM
-    have differentiableOnEqExp : 0 ≤ log (M : ℝ) := log_nonneg (by exact_mod_cast hM)
-    have h := valuationInProof_86 r n G (log M) differentiableOnEqExp hG.1 hnz (normBoundInProof_18 a G h1 ha hG)
+    have argumentInProof_397 : 0 ≤ log (M : ℝ) := log_nonneg (by exact_mod_cast hM)
+    have h := valuationInProof_86 r n G (log M) argumentInProof_397 hG.1 hnz (normBoundInProof_18 a G h1 ha hG)
       (hBornologyLeLog M f a G hM hf ha hG)
     have he : exp (log (M : ℝ) / ((n  : ℝ) + 1)) = (M : ℝ) ^ (1 / ((n : ℝ) + 1)) := by
       rw [rpow_def_of_pos hM0Impl, mul_one_div]

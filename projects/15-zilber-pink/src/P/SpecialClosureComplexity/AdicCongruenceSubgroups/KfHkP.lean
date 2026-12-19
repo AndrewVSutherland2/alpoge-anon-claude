@@ -38,7 +38,7 @@ theorem mulIdentity_1500 (L : LieLattice n) {R : Type} [Field R] {T : FlipCondit
     _ = -(T *ᵥ (-(ad L R x *ᵥ y))) := by rw [PureShimura.L.mulVecDotProductEq y x]
     _ = (T * ad L R x) *ᵥ y := by rw [Matrix.mulVec_neg, neg_neg, Matrix.mulVec_mulVec]
 
-theorem mulIdentity_1261 {L : LieLattice n} {J₀ : MatrixMvPolynomialCondition n ℝ} (h : J₀ ∈ pts L) {R : Type} [Field R] [CharZero R]
+theorem mulIdentity_1261 {L : LieLattice n} {J₀ : MatrixMvPolynomialCondition n ℝ} (h : J₀ ∈ periodPoints L) {R : Type} [Field R] [CharZero R]
     {T S : FlipCondition n R} (hT : T ∈ cenImpl L R) (hS : S ∈ cenImpl L R) : T * S = S * T := by
   have hT' : ∀ y, T * ad L R y = ad L R y * T := hT
   have hS' : ∀ y, S * ad L R y = ad L R y * S := hS
@@ -119,7 +119,7 @@ theorem MatrixCenKfData.eeImpl (h : MatrixCenKfData L L₁ J J' ε) : ε * ε = 
     _ = J' * (J * ε) := Matrix.mul_assoc _ _ _
     _ = ε := by rw [h.b, h.a]
 
-theorem MatrixCenKfData.e' (h : MatrixCenKfData L L₁ J J' ε) {y₁ : MatrixMvPolynomialCondition n₁ ℝ} (hL₁ : y₁ ∈ pts L₁) {ω : FlipCondition n₁ ℂ} (hω : ω ∈ cenImpl L₁ ℂ) {z : ℂ}
+theorem MatrixCenKfData.e' (h : MatrixCenKfData L L₁ J J' ε) {y₁ : MatrixMvPolynomialCondition n₁ ℝ} (hL₁ : y₁ ∈ periodPoints L₁) {ω : FlipCondition n₁ ℂ} (hω : ω ∈ cenImpl L₁ ℂ) {z : ℂ}
     (hz : ω * J = z • J) : J' * ω = z • J' := by
   calc J' * ω = (J' * (J * J')) * ω := by rw [h.mulIdentity_888]
     _ = J' * (ω * (J * J')) := by rw [Matrix.mul_assoc, mulIdentity_1261 hL₁ h.d hω]
@@ -281,7 +281,7 @@ include hε
 
 theorem ratMulIdentityGt (k : FlipCondition D.n ℂ) (hk : ∀ T ∈ cenImpl D.L ℂ, k * T = T * k) : b.ext ℂ k = flipCondition_11 b fun _ => k := by
   have hs : ∑ σ ∈ b.s, (b.J * b.J').map σ = 1 := b.rat.2.2.2.2.2
-  have mapsToIdentity : ∀ σ ∈ b.s, (b.J * b.J').map σ * b.ext ℂ k = b.J.map σ * k * b.J'.map σ := by
+  have argumentInProof_484 : ∀ σ ∈ b.s, (b.J * b.J').map σ * b.ext ℂ k = b.J.map σ * k * b.J'.map σ := by
     intro σ _
     have h := (kfInProof b hε).mapDomainEqDegree σ
     have hP : (b.J * b.J').map σ = b.J.map σ * b.J'.map σ := mulIdentity_1015 _ _ _
@@ -299,7 +299,7 @@ theorem ratMulIdentityGt (k : FlipCondition D.n ℂ) (hk : ∀ T ∈ cenImpl D.L
     rw [Finset.sum_congr rfl fun i _ => term i, ← Matrix.mul_sum, ← Matrix.mul_sum, sumEqOne_15, Matrix.mul_one,
       ← Matrix.mul_assoc, hK]
   calc b.ext ℂ k = (∑ σ ∈ b.s, (b.J * b.J').map σ) * b.ext ℂ k := by rw [hs, Matrix.one_mul]
-    _ = flipCondition_11 b (fun _ => k) := by rw [Matrix.sum_mul]; exact Finset.sum_congr rfl mapsToIdentity
+    _ = flipCondition_11 b (fun _ => k) := by rw [Matrix.sum_mul]; exact Finset.sum_congr rfl argumentInProof_484
 
 variable (kf : (ℂ ≃+* ℂ) → FlipCondition D.n ℂ)
 
@@ -491,7 +491,7 @@ theorem mulIdentity_1288 (hH : ∀ a, k * ad L₁ ℂ a = ad L₁ ℂ (k *ᵥ a)
         rw [key, hBMemRoots, t3Impl, univPiFinset, add_zero, zero_add]
     _ = (ad L ℂ b' + (1 - ε) * ad L ℂ a) * (J' * k * J + (1 - ε)) := by rw [add_mul, mul_add, mul_add]
 
-theorem mulIdentity_1141 {y₀ : MatrixMvPolynomialCondition n ℝ} (hL : y₀ ∈ pts L) {y₁ : MatrixMvPolynomialCondition n₁ ℝ} (hL₁ : y₁ ∈ pts L₁) {T : FlipCondition n ℂ} (hT : T ∈ cenImpl L ℂ) :
+theorem mulIdentity_1141 {y₀ : MatrixMvPolynomialCondition n ℝ} (hL : y₀ ∈ periodPoints L) {y₁ : MatrixMvPolynomialCondition n₁ ℝ} (hL₁ : y₁ ∈ periodPoints L₁) {T : FlipCondition n ℂ} (hT : T ∈ cenImpl L ℂ) :
     ∃ z : ℂ, T * ε = z • ε := by
   have hPowEqBy_172 : T * ε = ε * T := mulIdentity_1261 hL hT h.g
   have hT' : ∀ x, T * ad L ℂ x = ad L ℂ x * T := hT
@@ -523,7 +523,7 @@ theorem mulIdentity_1141 {y₀ : MatrixMvPolynomialCondition n ℝ} (hL : y₀ �
       _ = T * ε := by rw [h.a, ← hPowEqBy_172, mul_assoc, h.eeImpl]
   rw [← e2, hz, Matrix.mul_smul, h.a]
 
-theorem mulIdentity_937 {y₀ : MatrixMvPolynomialCondition n ℝ} (hL : y₀ ∈ pts L) {y₁ : MatrixMvPolynomialCondition n₁ ℝ} (hL₁ : y₁ ∈ pts L₁) {T : FlipCondition n ℂ} (hT : T ∈ cenImpl L ℂ) :
+theorem mulIdentity_937 {y₀ : MatrixMvPolynomialCondition n ℝ} (hL : y₀ ∈ periodPoints L) {y₁ : MatrixMvPolynomialCondition n₁ ℝ} (hL₁ : y₁ ∈ periodPoints L₁) {T : FlipCondition n ℂ} (hT : T ∈ cenImpl L ℂ) :
     T * flipCondition_10 J J' ε k = flipCondition_10 J J' ε k * T := by
   obtain ⟨z, hz⟩ := mulIdentity_1141 h hL hL₁ hT
   have hPowEqBy_172 : T * ε = ε * T := mulIdentity_1261 hL hT h.g

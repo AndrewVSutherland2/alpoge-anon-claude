@@ -30,7 +30,7 @@ theorem selGrp_11 (grp : MvPolynomialTopCondition_7) (withLpEqStar : MvPolynomia
   replace withLpEqStar := fun a h => lieEvalIdentity ((withLpEqStar p e eg (by omega)).2 a h).1 q
   have p3Impl : 3 < p := by omega
   have hBsInProof := bs.2.2.2.1
-  have u : (isKillingDistinct D.L ℚ).det ≠ 0 := L.detNeZero D.mem
+  have u : (killingMatrix D.L ℚ).det ≠ 0 := L.detNeZero D.mem
   obtain ⟨s, z, h, j1Impl, j2Impl, nlImpl, e1, k1Impl, k2Impl, hValuationSubringGtPowerSeries, hPowerSeriesGt, -⟩ := xEqZero_19 u (withLpEqStar γ hBsInProof.1)
   obtain ⟨τ, hOneBound_28, bsInProof, hFderivIdentityIdentity⟩ := tau q h j1Impl
   obtain ⟨i1Impl, hPara⟩ := K.mulEqSubgroupZMod p3Impl (sub hOneBound_28)
@@ -67,7 +67,7 @@ theorem selGrp_11 (grp : MvPolynomialTopCondition_7) (withLpEqStar : MvPolynomia
       map_one, Matrix.mul_one, Matrix.mul_assoc, injectiveNeSubmatrix, add_sub_cancel]
   obtain ⟨r, tendstoGtAtTop, hr⟩ := expBound_84 nlImpl
   obtain ⟨m, hm⟩ := small q.1.1 r
-  have totalDegreeIffEval : ∀ j k : ℕ, IsUnitMvPolynomialCondition (q.1.1 ^ m) (τ ^ j * γ ^ k * τ⁻¹ ^ j) := fun j k => by
+  have argumentInProof_518 : ∀ j k : ℕ, IsUnitMvPolynomialCondition (q.1.1 ^ m) (τ ^ j * γ ^ k * τ⁻¹ ^ j) := fun j k => by
     have e2 : τ ^ j * γ ^ k * τ⁻¹ ^ j * (τ ^ j * γ⁻¹ ^ k * τ⁻¹ ^ j) = 1 :=
       (map_mul (cjImpl (i2Impl j) (mul_eq_one_comm.1 (i2Impl j))) _ _).symm.trans (by rw [i3Impl, map_one])
     refine ofMulEqOneInvEqRightInv (pow_pos q.1.2.pos m) e2 fun q' => ?_
@@ -92,7 +92,7 @@ theorem selGrp_11 (grp : MvPolynomialTopCondition_7) (withLpEqStar : MvPolynomia
   obtain ⟨B, logPos_2⟩ := logPos_2 p e eg (by omega) (q.1.1 ^ m) 3 1
   obtain ⟨i, -, j, -, ne, κ, realInProof_50, hOneBound_26, hNormEqBy, -⟩ := logPos_2 γ 1 ℕ (Finset.range (B + 1)) (fun _ => P) (fun j => τ⁻¹ ^ j)
     ⟨three_pos, dvd_rfl, K.c3Impl p3Impl⟩ (by simp) (K.kMemSubgroupZMod K.powZeroTransLeMem) fun i _ => ⟨(rat p e eg (by omega) P b γ bs).1,
-      by rw [pIdentity_4]; exact ((red p e eg (by omega)).1 P bs.subalgebraSubring).1, powMemSubgroupZMod hPara i, fun k => by rw [inv_eq_left_inv (i2Impl i)]; exact totalDegreeIffEval i k,
+      by rw [pIdentity_4]; exact ((red p e eg (by omega)).1 P bs.subalgebraSubring).1, powMemSubgroupZMod hPara i, fun k => by rw [inv_eq_left_inv (i2Impl i)]; exact argumentInProof_518 i k,
       by rw [inv_eq_left_inv (i2Impl i), Matrix.mul_one, i2Impl]; exact onePosOfMulEqOne p3Impl K.oneMemExistsSingle⟩
   have f := congrArg (fun x => ‖evalIdentity_26 q (τ ^ i) *ᵥ x‖) (submoduleMatrix_37 u (withLpEqStar _ (sub hOneBound_26)) (hPowerSeriesGt _ (Commute.map hNormEqBy (evalIdentity_26 q))))
   simp only [inv_eq_left_inv (i2Impl j)] at f
@@ -114,7 +114,7 @@ theorem selPara_2 (para : MvPolynomialTopCondition_151) (depGtSubring : MvPolyno
   obtain ⟨dvdRflAlg, -, logPos_2⟩ := logPos_2 D C g selImpl
   obtain ⟨dvdRflMk, -, depGtSubring⟩ := depGtSubring D C g selImpl
   refine ⟨c0 + c1 + c2 + c3Impl + ofNatCond + ofNatCond_2 + dvdRflAlg + dvdRflMk + 3, by omega, fun p _ e eg hc P b γ bs => ?_⟩
-  obtain ⟨gp, sub, totalDegreeIffEval, -⟩ := grp p e eg (by omega)
+  obtain ⟨gp, sub, argumentInProof_518, -⟩ := grp p e eg (by omega)
   have gi := gp _ (.inl (.inr rfl))
   obtain ⟨-, r2, -⟩ := red p e eg (by omega)
   obtain ⟨n1, n2Impl⟩ := natIdealIdentity p e eg (by omega)
@@ -151,7 +151,7 @@ theorem selPara_2 (para : MvPolynomialTopCondition_151) (depGtSubring : MvPolyno
   have subringInProof_8 : ∀ i, TopIsAlgebraicCondition (Q i) γ := fun i => by
     obtain ⟨_, _, _, _, -, -, -, y', u, u', E, m, l, q⟩ := isAdicCompleteIdeal i
     exact ⟨hBsInProof.1, y', u, u', E, m, l, ((r2 _ _).2 (((r2 _ _).2 ((r2 _ _).2 (fx i).1).1).2.1 _ (.inr ((r2 _ _).1 q)))).1⟩
-  obtain ⟨M, hM⟩ := (totalDegreeIffEval η (sub s.1)).1
+  obtain ⟨M, hM⟩ := (argumentInProof_518 η (sub s.1)).1
   obtain ⟨i, -, i', -, ne, κ, -, realInProof_50, hPowEqMulLeMulLeft, hMulEqLeMulOfPosRight, hPowIdentity_188⟩ := logPos_2 p e eg (by omega) 3 M γ η ℕ (Finset.range ((3 * M * p) ^ dvdRflAlg + 1)) Q
     (fun _ => 1) ⟨three_pos, dvd_rfl, K.c3Impl p3Impl⟩ (by simp) (sub s.1) fun i _ => ⟨subringInProof_8 i, ((r2 _ _).2 ((st i).1.fieldIdentity (Q i).E)).1,
       sub gi.1, by rw [inv_one, Matrix.one_mul, Matrix.mul_one]; exact onePosOfMulEqOne p3Impl hBsInProof,

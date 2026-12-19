@@ -35,17 +35,17 @@ theorem isRelPrimePull : PullCondition_5 := fun isRelPrimeBind evalIff_7 κ _ _ 
     rw [congrFun hH i]
     exact (pow_dvd_pow_of_dvd (Finset.dvd_prod_of_mem (fun i => (f.pow i).pull E) (Finset.mem_range.2 i.2)) _).trans
       (pow_dvd_pow _ (Nat.pow_le_pow_right f.d_pos (Nat.sub_le _ _)))
-  obtain ⟨m, A, B, hA, hB, constantZeroImpl, valuationSubringInProof_7, sumLeMul⟩ := isHomogeneousNeFinrankIdentity smImpl hh H0 H1 H2 hG fun A n h => hT A (f.d ^ 3 * n) 4 (by rwa [pow_mul])
+  obtain ⟨m, A, B, hA, hB, argumentInProof_141, valuationSubringInProof_7, sumLeMul⟩ := isHomogeneousNeFinrankIdentity smImpl hh H0 H1 H2 hG fun A n h => hT A (f.d ^ 3 * n) 4 (by rwa [pow_mul])
   have inj := IsFractionRing.injective (addSubmonoidInProof κ 2) (frameInProof κ)
   have submoduleInProof_36 : Transcendental κ (finrankIdentity A B) := fun h => by
     obtain ⟨a, z⟩ := algebraMapEqA_4 h
     refine sumLeMul a (inj ?_)
     rw [map_mul]
-    exact ((eq_div_iff ((map_ne_zero_iff _ inj).2 constantZeroImpl)).1 ((IsScalarTower.algebraMap_apply κ (addSubmonoidInProof κ 2) (frameInProof κ) a).symm.trans z)).symm
+    exact ((eq_div_iff ((map_ne_zero_iff _ inj).2 argumentInProof_141)).1 ((IsScalarTower.algebraMap_apply κ (addSubmonoidInProof κ 2) (frameInProof κ) a).symm.trans z)).symm
   have eRImpl : intermediateFieldFrame κ ≤ adjoin κ (totalDegreeEqAeval fun i : Fin (2 + 1) => algebraMap (addSubmonoidInProof κ 2) (frameInProof κ) (X i)) :=
     adjoin.mono κ _ _ fun a ⟨i, h⟩ => ⟨i.1, i.2, h.symm⟩
   exact addSubmonoidAeval (AlgebraicClosure (frameInProof κ)) isRelPrimeBind evalIff_7 d2 hA hB submoduleInProof_36 (sectionValueIdentity_2 (IsScalarTower.toAlgHom κ (frameInProof κ) (AlgebraicClosure (frameInProof κ)))
-    (isAlgebraicInProof_57 smImpl.lt smImpl.proveClosedDistanceConstraints (fun a m => notAlgebraicIndependent_3 _ a fun i => eRImpl (m i)) valuationSubringInProof_7 (smImpl.pull _ _ valuationSubringInProof_7) submoduleInProof_36))
+    (isAlgebraicInProof_57 smImpl.lt smImpl.mem_of_isAlgebraic (fun a m => notAlgebraicIndependent_3 _ a fun i => eRImpl (m i)) valuationSubringInProof_7 (smImpl.pull _ _ valuationSubringInProof_7) submoduleInProof_36))
 
 theorem dPos_2 : PullCondition_3 := memResolveRight analyticAtInr
 

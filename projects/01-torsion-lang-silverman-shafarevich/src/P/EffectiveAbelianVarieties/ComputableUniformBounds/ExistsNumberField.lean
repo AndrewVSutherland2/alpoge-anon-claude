@@ -48,15 +48,15 @@ private theorem expLtMatrix {g N : ℕ} {Ω : Matrix (Fin g) (Fin g) ℂ} (h : s
   obtain ⟨w, hw⟩ : ∃ w, φ s w ≠ 0 := by
     by_contra! z
     exact one_ne_zero (free 1 0 fun a => by obtain ⟨c, -, k⟩ := e a; simp [k, z]).1
-  have isOpenMemTarget := (d s).continuous.continuousAt.eventually_ne hw
+  have argumentInProof_479 := (d s).continuous.continuousAt.eventually_ne hw
   rcases ((analyticAtGtPolynomial t w trivial).fun_div (analyticAtGtPolynomial s w trivial) hw).eventually_constant_or_nhds_le_map_nhds with k | k
   · have := (analyticAtGtPolynomial t).eq_of_eventuallyEq ((analyticOnNhd_const (v := φ t w / φ s w)).mul (analyticAtGtPolynomial s))
-      ((isOpenMemTarget.and k).mono fun z q => (div_eq_iff q.1).1 q.2)
+      ((argumentInProof_479.and k).mono fun z q => (div_eq_iff q.1).1 q.2)
     refine absurd (free (φ t w / φ s w) 1 fun a => ?_).2 one_ne_zero
     obtain ⟨c, -, q⟩ := e a
     simp only [q, Pi.smul_apply, smul_eq_mul, congrFun this (mapsToIdentity Ω a)]
     ring
-  · refine ⟨_, k (isOpenMemTarget.mono fun z q => ⟨P.symm z, ?_⟩)⟩
+  · refine ⟨_, k (argumentInProof_479.mono fun z q => ⟨P.symm z, ?_⟩)⟩
     obtain ⟨c, c₀, r⟩ := e (P.symm z)
     rw [← hP, P.apply_symm_apply] at r
     simp [r, c₀, q, mul_div_mul_left]
@@ -80,13 +80,13 @@ theorem existsNumberField_9 {N : ℕ} (N₀ : N ≠ 0) (hN : 8 ∣ N) :
       fun a => by simp [k a]
     exact ⟨by simpa using congrArg (eval (Pi.single none 1)) this,
       by simpa using congrArg (eval (Pi.single (some 0) 1)) this⟩
-  obtain ⟨u, hu, isOpenMemTarget⟩ := denseIsAlgebraic.inter_nhds_nonempty (eventually_mem_nhds_iff.2 hr)
+  obtain ⟨u, hu, argumentInProof_479⟩ := denseIsAlgebraic.inter_nhds_nonempty (eventually_mem_nhds_iff.2 hr)
   obtain ⟨F, _, _, i, -, -, v, -, -, hvImpl⟩ := finiteDimensionalMembership z.i z.i (x := fun _ : Unit => u) fun _ => hu
   have inj : Function.Injective fun m : ℕ => v () + (m : F)⁻¹ := fun m n e =>
     Nat.cast_injective (inv_injective (add_left_cancel e))
   have lim : Tendsto (fun m : ℕ => i (v () + (m : F)⁻¹)) cofinite (𝓝 u) := by
     simpa [hvImpl, Nat.cofinite_eq_atTop] using (tendsto_inv_atTop_nhds_zero_nat (𝕜 := ℂ)).const_add u
-  obtain ⟨m, ⟨a, a₀, ha⟩, out, high⟩ := ((lim.eventually isOpenMemTarget).and (((i.injective.comp inj).tendsto_cofinite.eventually
+  obtain ⟨m, ⟨a, a₀, ha⟩, out, high⟩ := ((lim.eventually argumentInProof_479).and (((i.injective.comp inj).tendsto_cofinite.eventually
     (Set.finite_iUnion fin).compl_mem_cofinite).and (inj.tendsto_cofinite.eventually (Northcott.finite_le
       (h := logHeight₁) ((logHeight y / finrank ℚ L + 5) * finrank ℚ F)).compl_mem_cofinite))).exists
   have out' : valuationIdentity_4 N z.Ω a (f (some 0)) / valuationIdentity_4 N z.Ω a (f none) ∉ ⋃ b, S b := by rwa [ha]

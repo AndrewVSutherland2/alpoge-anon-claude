@@ -32,7 +32,7 @@ private theorem valueEqZero_28 {A : MixedSampleSpace → Prop} (h : ∀ ω, ¬A 
 
 theorem locMono {V : MixedSampleSpace → Θ} {Z : MixedSampleSpace → Γ} {W : MixedSampleSpace → Δ} (h : Indep W V) (hZImpl : IsDeterminedBy Z V) :
     ConditionallyIndependent V (pairVariables Z W) Z := by
-  have hLocIdentity_53 : Loc Z := h.2.1.rootSharpMordellConjecture hZImpl
+  have hLocIdentity_53 : Loc Z := h.2.1.of_isDeterminedBy hZImpl
   refine ⟨h.2.1, hLocIdentity_53.evalEqZero h.1, hLocIdentity_53, fun c ⟨z, w⟩ e => ?_⟩
   by_cases hz : z = e
   · subst hz

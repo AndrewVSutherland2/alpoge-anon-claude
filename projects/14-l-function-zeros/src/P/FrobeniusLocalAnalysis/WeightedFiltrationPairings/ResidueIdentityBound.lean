@@ -15,7 +15,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMet
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem residueIdentityBound (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem residueIdentityBound (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ F : E.NeZeroSubmoduleExpIdentityMLeNData, (F.M : ℝ) ≤ E.Z ^ κ → ∀ j : Fin F.M,
       E.S.b F.mLeN (E.mLeN_2 (E.ℛ.fractionRingAlgebraMap F.residueIdentity F.q F.X)) - E.g.β * (E.Z ^ k)⁻¹ ≤
         E.S.b (E.ℛ.fractionRingAlgebraMap F.y F.q (supportEqAlgebraMap F j)) (E.mLeN_2 (E.ℛ.fractionRingAlgebraMap F.residueIdentity F.q (supportEqAlgebraMap F j))) := by
@@ -27,7 +27,7 @@ theorem residueIdentityBound (hH : QuantitativeImpl.NeZeroMeasurableConditionCon
   have hX : IsUniformLocal F.X := ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory.submoduleSubmoduleHA (E' := fun ω k => F.elimInProof_4 k ω) F.valuationIdentity_2
   have hy : lamInProof E.w E.sc E.matrixInProof_11 E.B F.m F.y :=
     ⟨F.hOneLeM, F.m_le_n, E.g, E.logBound, E.hMulLeB, IsGaloisNeZeroTheory_2.subringIdealInclusion (E := E) fun τ j' => by
-      unfold artinLSeriesLocalResolutionData
+      unfold singleAt
       split_ifs
       exacts [F.valuationLeOne_2.trans F.r_le, Nat.zero_le _]⟩
   have hz : lamInProof E.w E.sc E.matrixInProof_11 E.B F.m F.residueIdentity :=
@@ -46,7 +46,7 @@ theorem residueIdentityBound (hH : QuantitativeImpl.NeZeroMeasurableConditionCon
     intro u
     unfold LocalResolutionData.mLeN_2
     rw [← smul_comm g E.A u]
-    exact LamDenseIsDenseLamData.artinLSeriesEq (S := E.S) g _
+    exact LamDenseIsDenseLamData.realizeCentered_equivariant (S := E.S) g _
   rw [eyImpl, ez, hptImpl, LamDenseIsDenseLamData.sumCongrEq (S := E.S)]
   have hZImpl : (0 : ℝ) ≤ E.Z ^ k := pow_nonneg (le_trans (by norm_num) E.hZBound) k
   have hβ : 0 ≤ E.g.β * (E.Z ^ k)⁻¹ := mul_nonneg E.g.hValuePos.le (inv_nonneg.mpr hZImpl)

@@ -182,7 +182,7 @@ theorem logBound_20 {s r E T β : ℕ} (d : ℕ) (h : (s * s + s + 1) * E ≤ T)
     β ≤ β ^ 3 ∧ 2 * β * T ≤ 2 * β ^ 3 ∧ 4 * T ^ 4 * (d + 1) + 1 ≤ β * (d + 1) := by
   have t3Impl : s * s + s + 1 ≤ T := by nlinarith
   have univPiFinset : T ≤ T ^ 4 := Nat.le_self_pow four_ne_zero T
-  have ltOfLeOfNeSubAddCancel : T ^ 2 ≤ T ^ 4 := Nat.pow_le_pow_right (by omega) (by norm_num)
+  have argumentInProof_482 : T ^ 2 ≤ T ^ 4 := Nat.pow_le_pow_right (by omega) (by norm_num)
   have b2Impl : β ^ 2 ≤ β ^ 3 := Nat.pow_le_pow_right (by omega) (by norm_num)
   have powBoundInProof_10 := Nat.mul_le_mul_left d (Nat.pow_le_pow_right (show 0 < T by omega) (show 3 ≤ 4 by norm_num))
   exact ⟨by nlinarith, t3Impl, univPiFinset, by nlinarith [Nat.mul_le_mul_right T (show s * s ≤ T by omega)],

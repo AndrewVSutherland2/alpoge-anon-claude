@@ -11,7 +11,7 @@ open NumberField MvPolynomial Module
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PlaneCurves
-open GenusImpl NatCastSumXMulPderivTheory FinsumSetCoeEqFinsumMemOneLeZpowTheory FinprodDefFinsumMemEqZeroOfForallTheory
+open PointedCurveNormalForms NatCastSumXMulPderivTheory FinsumSetCoeEqFinsumMemOneLeZpowTheory FinprodDefFinsumMemEqZeroOfForallTheory
 
 
 
@@ -31,7 +31,7 @@ theorem fIdentityMeasureTor : CellDataCondition_3 := by
     rintro rfl
     have := hs F (RingHom.id F) ![1, 0, 0] (by simp) (by simp)
     exact one_ne_zero (congrFun this 0)
-  set equivFinInProof : G.support → F := fun m => G.coeff m with constantHImpl
+  set equivFinInProof : G.support → F := fun m => G.coeff m with argumentInProof_140
   have hFInProof_3 : 0 ≤ Height.logHeight equivFinInProof := Height.logHeight_nonneg _
   have hLdNonneg : 0 ≤ Real.log |(NumberField.discr F : ℝ)| :=
     Real.log_nonneg (by exact_mod_cast Int.one_le_abs (NumberField.discr_ne_zero F))
@@ -120,11 +120,11 @@ theorem fIdentityMeasureTor : CellDataCondition_3 := by
   have hAevalEqAlgebraMap_9 : ∀ t : E, valueImpl Δ (C t * etaleCoordinates_4) = t ^ N * φ (valueImpl Δ G) := fun t => by
     rw [valueIdentity_26 hΔ, etaleCoordinates_20, valueEqAlgebraMap]
   set lx : AbsoluteValue E ℝ → ℝ := fun f => Real.log (⨆ i, f (algebraMapInl_3 i)) with hLogLeLx
-  set logLeNatAbs : AbsoluteValue E ℝ → ℝ := fun f => Real.log (⨆ m, f (inlInProof_2 m)) with hlg
+  set argumentInProof_481 : AbsoluteValue E ℝ → ℝ := fun f => Real.log (⨆ m, f (inlInProof_2 m)) with hlg
   set logDiscr : AbsoluteValue E ℝ → ℝ := fun f => Real.log (f (φ (valueImpl Δ G))) with hOneLeLogDiscr
   set lR : AbsoluteValue E ℝ → ℝ := fun f => Real.log (f (φ ackBound_4)) with logInProof_159
-  set b : AbsoluteValue E ℝ → ℝ := fun f => N * logLeNatAbs f - logDiscr f with hb
-  have hAevalEqZero : ∀ f : AbsoluteValue E ℝ, 0 < ⨆ i, f (algebraMapInl_3 i) := fun f => by
+  set b : AbsoluteValue E ℝ → ℝ := fun f => N * argumentInProof_481 f - logDiscr f with hb
+  have argumentInProof_403 : ∀ f : AbsoluteValue E ℝ, 0 < ⨆ i, f (algebraMapInl_3 i) := fun f => by
     obtain ⟨j, hj⟩ := Function.ne_iff.mp hxE
     exact lt_of_lt_of_le (f.pos hj) (le_ciSup (f := fun i => f (algebraMapInl_3 i)) (Set.finite_range _).bddAbove j)
   have hcomapInProof_2 : ((δ - 3 : ℕ) : ℝ) = (δ : ℝ) - 3 := by rw [Nat.cast_sub hδ]; norm_num
@@ -138,7 +138,7 @@ theorem fIdentityMeasureTor : CellDataCondition_3 := by
       (Set.finite_range _).bddAbove ⟨m₀, hm₀⟩)
 
   set C₁ : ℝ := (10 ^ 4 * δ) ^ 2 * 2 ^ (3 * δ) ^ 7 with hC₁
-  have hinf : ∀ v : InfinitePlace E, ((δ : ℝ) - 3) * lx v.1 + Real.log (v (μ v)) + lR v.1 + logLeNatAbs v.1 ≤
+  have hinf : ∀ v : InfinitePlace E, ((δ : ℝ) - 3) * lx v.1 + Real.log (v (μ v)) + lR v.1 + argumentInProof_481 v.1 ≤
       b v.1 / 2 + Real.log C₁ / 2 ∧ -b v.1 ≤ Real.log (2 ^ (3 * δ) ^ 5) := by
     intro v
     obtain ⟨ι, hι⟩ := hμ v
@@ -167,16 +167,16 @@ theorem fIdentityMeasureTor : CellDataCondition_3 := by
     have hsup : (⨆ m, v.1 (inlInProof_2 m)) = v (etaleCoordinates_4.coeff mv) := by
       rw [hSupportMembership_5 v.1 mv hSupportEqBy_25 fun m => by rw [← hEtaleCoordinatesEqCoeff, ← hEtaleCoordinatesEqCoeff]; exact hCoeffBoundEtaleCoordinates m, hEtaleCoordinatesEqCoeff]
       rfl
-    have hlg : logLeNatAbs v.1 = -Real.log (v (etaleCoordinates_4.coeff mv)⁻¹) := by
+    have hlg : argumentInProof_481 v.1 = -Real.log (v (etaleCoordinates_4.coeff mv)⁻¹) := by
       rw [map_inv₀, Real.log_inv, neg_neg]
       exact congrArg Real.log hsup
-    have hlb := logIdentity_6 (δ - 3) N (hAevalEqZero v.1) hP hA hV hbdImpl.2
+    have hlb := logIdentity_6 (δ - 3) N (argumentInProof_403 v.1) hP hA hV hbdImpl.2
     have hLogEqBy_78 := Real.log_le_log (by positivity) hbdImpl.1
     rw [Real.log_mul (by positivity) hV.ne', Real.log_pow] at hLogEqBy_78
     rw [hcomapInProof_2] at hlb
     have e1 : lx v.1 = Real.log (⨆ i, v.1 (algebraMapInl_3 i)) := rfl
     have e2 : logDiscr v.1 = Real.log (v (φ (valueImpl Δ G))) := rfl
-    have e3Impl : b v.1 = N * logLeNatAbs v.1 - logDiscr v.1 := rfl
+    have e3Impl : b v.1 = N * argumentInProof_481 v.1 - logDiscr v.1 := rfl
     have e5 : Real.log C₁ = Real.log ((10 ^ 4 * (δ : ℝ)) ^ 2 * 2 ^ (3 * δ) ^ 7) := rfl
     have e6 : b v.1 = -(N * Real.log (v (etaleCoordinates_4.coeff mv)⁻¹)) - logDiscr v.1 := by rw [e3Impl, hlg]; ring
     rw [e1, e6, e5, hlg, e2]
@@ -187,7 +187,7 @@ theorem fIdentityMeasureTor : CellDataCondition_3 := by
     obtain ⟨w, -, hw⟩ := this
     exact ⟨w, w, rfl, hw⟩
   have htrImpl := (gIdentity_8.2.2.1 F E).2.2
-  set q : FinitePlace E → ℝ := fun v => ((δ : ℝ) - 3) * lx v.1 + Real.log (v (ν v)) + lR v.1 + logLeNatAbs v.1 with hq
+  set q : FinitePlace E → ℝ := fun v => ((δ : ℝ) - 3) * lx v.1 + Real.log (v (ν v)) + lR v.1 + argumentInProof_481 v.1 with hq
   set bindEqAlgebraMap : FinitePlace E → ℝ := fun v => b v.1 with hbF
   have hFinitePlace_2 : ∀ w v, v ∈ CoversAndRothBounds.aevalEqZero_3 E {w} → bindEqAlgebraMap v = -Real.log (v (φ (D w))) ∧
       q v ≤ -Real.log (v (φ (D w))) / 2 ∧
@@ -206,7 +206,7 @@ theorem fIdentityMeasureTor : CellDataCondition_3 := by
       rwa [inv_mul_le_one₀ hpos] at h1
     have hsup : (⨆ m, v.1 (inlInProof_2 m)) = v (φ (G.coeff (mF w.1))) := hSupportMembership_5 v.1 (mF w.1) (isHomogeneousGt w.1) hvle
     have hA : 0 < v (φ (a w.1)) := by rw [map_inv₀, map_inv₀]; exact inv_pos.mpr hpos
-    have hlg : logLeNatAbs v.1 = -Real.log (v (φ (a w.1))) := by
+    have hlg : argumentInProof_481 v.1 = -Real.log (v (φ (a w.1))) := by
       rw [map_inv₀, map_inv₀, Real.log_inv, neg_neg]
       exact congrArg Real.log hsup
     have realInProof_32 : ν v ≠ 0 := hι.1
@@ -224,14 +224,14 @@ theorem fIdentityMeasureTor : CellDataCondition_3 := by
       rw [hDv, Real.log_mul (by positivity) hV.ne', Real.log_pow]
     have h1 := hbdImpl.1
     rw [show v (algebraMap F E (valueImpl Δ (C (a w.1) * G))) = v (φ (a w.1)) ^ N * v (φ (valueImpl Δ G)) from hDv] at h1
-    have hlb := logIdentity_6 (C := 1) (δ - 3) N (hAevalEqZero v.1) hP hA hV h1
+    have hlb := logIdentity_6 (C := 1) (δ - 3) N (argumentInProof_403 v.1) hP hA hV h1
     rw [hcomapInProof_2, Real.log_one] at hlb
     have e1 : lx v.1 = Real.log (⨆ i, v.1 (algebraMapInl_3 i)) := rfl
     have e2 : logDiscr v.1 = Real.log (v (φ (valueImpl Δ G))) := rfl
-    have e3Impl : bindEqAlgebraMap v = N * logLeNatAbs v.1 - logDiscr v.1 := rfl
-    have e4 : q v = ((δ : ℝ) - 3) * lx v.1 + Real.log (v (ν v)) + lR v.1 + logLeNatAbs v.1 := rfl
+    have e3Impl : bindEqAlgebraMap v = N * argumentInProof_481 v.1 - logDiscr v.1 := rfl
+    have e4 : q v = ((δ : ℝ) - 3) * lx v.1 + Real.log (v (ν v)) + lR v.1 + argumentInProof_481 v.1 := rfl
     refine ⟨by rw [e3Impl, hLogIdentity_288, hlg, e2]; ring, by rw [e4, hLogIdentity_288, e1, hlg]; linarith, fun hs2Impl => ?_⟩
-    have hLogNonposIdentity := logNonpos (δ - 3) (hAevalEqZero v.1) hP hA (hbdImpl.2 hs2Impl)
+    have hLogNonposIdentity := logNonpos (δ - 3) (argumentInProof_403 v.1) hP hA (hbdImpl.2 hs2Impl)
     rw [hcomapInProof_2] at hLogNonposIdentity
     rw [e4, e1, hlg]
     linarith
@@ -239,7 +239,7 @@ theorem fIdentityMeasureTor : CellDataCondition_3 := by
   have hEqInProof_46 : φ ackBound_4 ≠ 0 := (map_ne_zero φ).mpr kInProof
   have hTotalDegreeLeE : φ (valueImpl Δ G) ≠ 0 := (map_ne_zero φ).mpr hAlgebraMapIdentity_24
   have hsx : (Function.support fun v : FinitePlace E => lx v.1).Finite := supportGtLog_5 algebraMapInl_3 hxE
-  have hsg : (Function.support fun v : FinitePlace E => logLeNatAbs v.1).Finite := supportGtLog_5 inlInProof_2 hgEImpl
+  have hsg : (Function.support fun v : FinitePlace E => argumentInProof_481 v.1).Finite := supportGtLog_5 inlInProof_2 hgEImpl
   have zMod_271 : (Function.support fun v : FinitePlace E => Real.log (v (ν v))).Finite :=
     hSupportEqBy_4.subset fun v hvImpl h1 => hvImpl (by show Real.log (v (ν v)) = 0; rw [show v (ν v) = 1 from h1, Real.log_one])
   have hSMemR : (Function.support fun v : FinitePlace E => lR v.1).Finite :=
@@ -250,21 +250,21 @@ theorem fIdentityMeasureTor : CellDataCondition_3 := by
       hvImpl (by change Real.log (v (φ (valueImpl Δ G))) = 0; rw [show v (φ (valueImpl Δ G)) = 1 from h1, Real.log_one])
   have hSupportIdentity_10 : (Function.support fun v : FinitePlace E => ((δ : ℝ) - 3) * lx v.1).Finite :=
     hsx.subset (Function.support_mul_subset_right _ _)
-  have hsg' : (Function.support fun v : FinitePlace E => (N : ℝ) * logLeNatAbs v.1).Finite :=
+  have hsg' : (Function.support fun v : FinitePlace E => (N : ℝ) * argumentInProof_481 v.1).Finite :=
     hsg.subset (Function.support_mul_subset_right _ _)
   have hUnionIdentity := (hSupportIdentity_10.union zMod_271).subset (Function.support_add _ _)
   have hUnionIdentity_14 := (hUnionIdentity.union hSMemR).subset (Function.support_add _ _)
   have hsq : (Function.support q).Finite := (hUnionIdentity_14.union hsg).subset (Function.support_add _ _)
   have hsbImpl : (Function.support bindEqAlgebraMap).Finite := (hsg'.union boundedDegree_140).subset (Function.support_sub _ _)
   have hIdealIdentity_2 : ∑ᶠ v, q v = ((δ : ℝ) - 3) * ∑ᶠ v : FinitePlace E, lx v.1 + ∑ᶠ v : FinitePlace E, Real.log (v (ν v)) +
-      ∑ᶠ v : FinitePlace E, lR v.1 + ∑ᶠ v : FinitePlace E, logLeNatAbs v.1 := by
+      ∑ᶠ v : FinitePlace E, lR v.1 + ∑ᶠ v : FinitePlace E, argumentInProof_481 v.1 := by
     rw [mul_finsum, ← finsum_add_distrib hSupportIdentity_10 zMod_271, ← finsum_add_distrib hUnionIdentity hSMemR, ← finsum_add_distrib hUnionIdentity_14 hsg]
-  have modelInProof_49 : ∑ᶠ v, bindEqAlgebraMap v = N * ∑ᶠ v : FinitePlace E, logLeNatAbs v.1 - ∑ᶠ v : FinitePlace E, logDiscr v.1 := by
+  have modelInProof_49 : ∑ᶠ v, bindEqAlgebraMap v = N * ∑ᶠ v : FinitePlace E, argumentInProof_481 v.1 - ∑ᶠ v : FinitePlace E, logDiscr v.1 := by
     rw [mul_finsum, ← finsum_sub_distrib hsg' boundedDegree_140]
   have hacc := finrankLeSum gIdentity_8 q bindEqAlgebraMap hsq hsbImpl D hD hDle hS2 (fun w v hvImpl => (hFinitePlace_2 w v hvImpl).1)
     (fun w v hvImpl => (hFinitePlace_2 w v hvImpl).2.1) (fun w v hvImpl => (hFinitePlace_2 w v hvImpl).2.2) ε hε0
   set toLexInProof := ∑ v : InfinitePlace E, (v.mult : ℝ) * lx v.1
-  set subringInProof_21 := ∑ v : InfinitePlace E, (v.mult : ℝ) * logLeNatAbs v.1
+  set subringInProof_21 := ∑ v : InfinitePlace E, (v.mult : ℝ) * argumentInProof_481 v.1
   set LiftSubringCondition := ∑ v : InfinitePlace E, (v.mult : ℝ) * logDiscr v.1
   set IR := ∑ v : InfinitePlace E, (v.mult : ℝ) * lR v.1
   set infinitePlaceMult_15 := ∑ v : InfinitePlace E, (v.mult : ℝ) * Real.log (v (μ v))
@@ -284,7 +284,7 @@ theorem fIdentityMeasureTor : CellDataCondition_3 := by
     refine Finset.sum_le_sum fun v _ => ?_
     nlinarith [(hinf v).1, (Nat.cast_nonneg v.mult : (0 : ℝ) ≤ v.mult)]
   have hhx : Height.logHeight algebraMapInl_3 = toLexInProof + ∑ᶠ v : FinitePlace E, lx v.1 := heightEqInfinitePlace algebraMapInl_3 hxE
-  have hMulEqOne_3 : Height.logHeight inlInProof_2 = subringInProof_21 + ∑ᶠ v : FinitePlace E, logLeNatAbs v.1 := heightEqInfinitePlace inlInProof_2 hgEImpl
+  have hMulEqOne_3 : Height.logHeight inlInProof_2 = subringInProof_21 + ∑ᶠ v : FinitePlace E, argumentInProof_481 v.1 := heightEqInfinitePlace inlInProof_2 hgEImpl
   have hValueEqZero_17 : IR + ∑ᶠ v : FinitePlace E, lR v.1 = 0 := infinitePlaceEqZero_2 (φ ackBound_4) hEqInProof_46
   have hpD : LiftSubringCondition + ∑ᶠ v : FinitePlace E, logDiscr v.1 = 0 := infinitePlaceEqZero_2 (φ (valueImpl Δ G)) hTotalDegreeLeE
   have hex : Height.logHeight algebraMapInl_3 = finrank F E * Height.logHeight x := fIdentity F E (Fin 3) x
@@ -318,12 +318,12 @@ theorem fIdentityMeasureTor : CellDataCondition_3 := by
     (1 + ε) * (natStarIdentityGt * Real.log (small g) + ld) + B with hZImpl
   have key : finrankInProof_39 * (((δ : ℝ) - 3) * Height.logHeight x + Height.logHeight equivFinInProof) ≤ finrankInProof_39 * Z := by
     have colIdentityMemValuationSubring := mul_le_mul_of_nonneg_left hExpEqBy_21 (by positivity : (0 : ℝ) ≤ 1 / 2 + ε)
-    have BinaryPolynomialImpl := mul_le_mul_of_nonneg_left hpS (by positivity : (0 : ℝ) ≤ finrankInProof_39 * (1 + ε))
+    have argumentInProof_136 := mul_le_mul_of_nonneg_left hpS (by positivity : (0 : ℝ) ≤ finrankInProof_39 * (1 + ε))
     have subIff := mul_le_mul_of_nonneg_left hLogEqSmall (by positivity : (0 : ℝ) ≤ finrankInProof_39 * (1 + ε))
     rw [hex, equivFinInProof_5, hMulIdentity_366] at hY
     rw [hMulIdentity_366] at colIdentityMemValuationSubring
     rw [hZImpl]
-    ring_nf at hY colIdentityMemValuationSubring BinaryPolynomialImpl subIff ⊢
+    ring_nf at hY colIdentityMemValuationSubring argumentInProof_136 subIff ⊢
     linarith
   have h1 : ((δ : ℝ) - 3) * Height.logHeight x + Height.logHeight equivFinInProof ≤ Z := le_of_mul_le_mul_left key hFinrankPosIdentity_2
 

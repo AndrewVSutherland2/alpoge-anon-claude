@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.ScalarColumnImage
+public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.LocalBoxSumDefect
 public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.MvPolynomialLog
 public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.LogDegCondition
 public import P.GaloisGaussianGeometry.MassAdditivity.EEqMass

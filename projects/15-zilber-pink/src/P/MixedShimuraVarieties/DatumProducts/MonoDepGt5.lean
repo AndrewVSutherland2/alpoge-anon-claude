@@ -10,7 +10,7 @@ open SiegelModularVarieties.F (isHomogeneousIdentity totalDegreeEqAeval)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g r M : ℕ} (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (f : MvPolynomialSubringCondition_2) {𝒯 : Finset (Finset (toLexInProof g M))} (b : OffMonoBaseVarTData g r M 𝒯) {𝔩 : Lie (g + r)} {T : Pt (g + r)}
 include l f in
-theorem _root_.ModSpecTheory.evalEqFderiv {infinitePlaceInProof : ℕ} (lb : ModSpecTheory.FrameCondition infinitePlaceInProof) (g : ℕ) : MixedSiegelBounds.SubringSubCondition_4 infinitePlaceInProof g fun M => ∀ r (𝔩 : Lie (g + r)) T, SubSubmoduleCondition 𝔩 T → ∃ s, ∀ z ∈ detEqUniv g r,
+theorem _root_.ModSpecTheory.evalEqFderiv {infinitePlaceInProof : ℕ} (lb : ModSpecTheory.FrameCondition infinitePlaceInProof) (g : ℕ) : MixedSiegelBounds.SubringSubCondition_4 infinitePlaceInProof g fun M => ∀ r (𝔩 : Lie (g + r)) T, SubSubmoduleCondition 𝔩 T → ∃ s, ∀ z ∈ upperLeftSiegelDomain g r,
     (∀ f ∈ isHomogeneousIdentity (co M), (∀ y ∈ submoduleSubmodule 𝔩 T, f y = 0) → f z = 0) → ∃ δ : submoduleAddSubmonoid (g + r), (SubSubmoduleCondition 𝔩 (arithmeticActionImpl δ.1 s) ∧ minpolyIdentity 𝔩 (arithmeticActionImpl δ.1 s) = minpolyIdentity 𝔩 T) ∧
       ∃ γ ∈ subgroupInProof_5 g r M, arithmeticActionImpl γ.1 z ∈ submoduleSubmodule 𝔩 (arithmeticActionImpl δ.1 s) := MixedSiegelBounds.SubringSubCondition_4.mono (lb.pair g) fun M _ pr r 𝔩 T n => by
   obtain ⟨𝔭, p, q⟩ := (l.extInProof_3 g r).2.1
@@ -44,7 +44,7 @@ theorem _root_.ModSpecTheory.monoDepGt_4 {infinitePlaceInProof : ℕ} (lb : ModS
   have b := a.b.extInProof_2 g r M c 𝒯 hg
   obtain ⟨⟨finiteSet, finsuppAntidiagIffDegree⟩, -⟩ := a.b.conjInProof_5 g r M c 𝒯 hg
   obtain ⟨s, comapIffValuation⟩ := comapIffValuation r 𝔩 T n
-  have hW : submoduleSubmodule 𝔩 T ⊆ detEqUniv g r := fun _ h => h.1
+  have hW : submoduleSubmodule 𝔩 T ⊆ upperLeftSiegelDomain g r := fun _ h => h.1
   have : Countable (submoduleAddSubmonoid (g + r)) := have : Countable (matrixSymplecticGroup (g + r) ℤ) := inferInstanceAs (Countable (_ → _ → ℤ)); Subtype.countable
   obtain ⟨K, toXInProof, r1⟩ := finrankBound_2 a.G a.k finsuppAntidiagIffDegree hW (m := minpolyIdentity 𝔩 T) (fun δ : {δ : submoduleAddSubmonoid (g + r) // SubSubmoduleCondition 𝔩 (arithmeticActionImpl δ.1 s) ∧ minpolyIdentity 𝔩 (arithmeticActionImpl δ.1 s) = minpolyIdentity 𝔩 T} =>
     submoduleSubmodule 𝔩 (arithmeticActionImpl δ.1.1 s)) (fun δ => let ⟨D, Φ, _, h⟩ := a.l.conjInProof_9 g r 𝔩 _ δ.2.1; ⟨_, δ.2.2.le, D, Φ, h.op.2.2.2.2.ge, prodLeNorm a.b h⟩)
@@ -56,7 +56,7 @@ theorem _root_.ModSpecTheory.monoDepGt_4 {infinitePlaceInProof : ℕ} (lb : ModS
     obtain ⟨γ, u, y, hy, rfl⟩ := (K1 hq).2
     have p := ((b.mem γ).1 u).2 y hy.1
     exact ⟨y, hy, MixedShimura.NumberFieldLogHeightCondition_2.invNeZeroDivEqInvMul (MixedShimura.NumberFieldLogHeightCondition_2.parNeZero p q0) h0 ((funext fun i => (C.invNeZeroDivEqInvMul_2 p c i).symm).trans e)⟩) K toXInProof r1
-  refine (congrArg (F.ClosedImpl (detEqUniv g r) (isHomogeneousIdentity (co M))) (Set.Subset.antisymm (fun x m => ?_) ?_)).mp v.1
+  refine (congrArg (F.ClosedImpl (upperLeftSiegelDomain g r) (isHomogeneousIdentity (co M))) (Set.Subset.antisymm (fun x m => ?_) ?_)).mp v.1
   · obtain ⟨y, hy, p⟩ := f x m
     obtain ⟨γ, u, e⟩ := b.sep y hy.1 x m.1 p
     exact ⟨γ, u, y, hy, e⟩

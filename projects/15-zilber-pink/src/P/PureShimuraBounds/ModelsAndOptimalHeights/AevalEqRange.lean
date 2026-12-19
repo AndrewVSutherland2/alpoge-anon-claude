@@ -10,34 +10,34 @@ noncomputable section
 namespace PureShimuraBounds.SepSmulRightInjectiveTheory.VanishingIdealEvalRenameTheory
 open PureShimura PureShimura.Dt MvPolynomial PureShimuraBounds.AlgebraicNumbersMatrixIntermediate
 open NeIffEvalMvPolynomialTheory (addSubgroupLam)
-open K (mulIdentity logDet sAImpl aMembership_2 subgroupEquivEval)
+open K (mulIdentity logDet sAImpl aMembership_2 le_seq_of_le)
 
-theorem canonicalHeightsMvPolynomial_3 (lv : PureShimura.F.CanonicalHeightsImpl) (fr : mvPolynomialInProof_2.SubringAddSubgroupCondition) (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition) (psImpl : mvPolynomialInProof_2.SubMembershipClosedCondition) (colLeSpan : K.ContainsSpecialLinearCardCondition) (fl : K.ContainsSpecialLinearNcardCondition) (denIsIntegral : K.IsIntegralFactorialCondition) : ContainsSpecialLinearSubMembership := fun b B => by
+theorem canonicalHeightsMvPolynomial_3 (lv : PureShimura.F.MemCongruenceSubgroupIff) (fr : mvPolynomialInProof_2.SubringAddSubgroupCondition) (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition) (psImpl : mvPolynomialInProof_2.SubMembershipClosedCondition) (colLeSpan : K.ContainsSpecialLinearCardCondition) (fl : K.ContainsSpecialLinearNcardCondition) (denIsIntegral : K.IsIntegralFactorialCondition) : ContainsSpecialLinearSubMembership := fun b B => by
   obtain ⟨-, -, ζ, a1, -, -, a3, -⟩ := fl _ {z | IsAlgebraicSubringCondition ((sAImpl B).mvPolynomialInProof_3 14) z} ((sAImpl B).factorialBoundIdentity 14) fun _ h => h
   refine ⟨ζ, fun D Γ le w ι _ Z r e mvPolynomialInProof l ⟨isHomogeneousIdentity, sep, ⟨S, s1, s2⟩, supportEqUpdate⟩ reg => ?_⟩
-  have finrankIdentity_2 := fun G : MvPolynomial (Fin r) ℂ => finrankIdentity_2 (c := (sAImpl B).mvPolynomialInProof_3 15) (G := G) denIsIntegral a3 (subgroupEquivEval (sAImpl B) _ 20) (subgroupEquivEval (sAImpl B) _ 20)
+  have finrankIdentity_2 := fun G : MvPolynomial (Fin r) ℂ => finrankIdentity_2 (c := (sAImpl B).mvPolynomialInProof_3 15) (G := G) denIsIntegral a3 (le_seq_of_le (sAImpl B) _ 20) (le_seq_of_le (sAImpl B) _ 20)
   have : mulIdentity (sAImpl B) (Fintype.card ι) 0 := ⟨((Fintype.card_congr e).symm.trans (Fintype.card_fin r)).trans_le (le_of_add_le_right l)⟩
   have d' : ElimCardValuationSubringCondition ((sAImpl B).mvPolynomialInProof_3 5) fun p : Unit × (ι → ℂ) => p.2 ∈ addSubgroupLam D.X Z :=
     (((logDet.subringLinearMap (s := sAImpl B) supportEqUpdate).comp (Unit × (ι → ℂ)) (·.2) _).up (by decide)).h
   have I : vanishingIdeal ℂ (addSubgroupLam D.X Z) = Ideal.span {f ∈ vanishingIdeal ℂ (addSubgroupLam D.X Z) | matrixInProof_9 ((sAImpl B).mvPolynomialInProof_3 14) f} :=
-    ((colLeSpan Unit ι _ _ () ((sAImpl B).factorialBoundIdentity 5) (subgroupEquivEval (sAImpl B) _ 5) (subgroupEquivEval (sAImpl B) _ 5) d').2 _ (Set.mem_insert _ _)).2 fun j => j.elim
-  obtain ⟨d, d0, derivationRatFunc_2, up, totalDegreeIffEval⟩ := mvPolynomialInProof_2.AlgebraicNumbersMatrixIntermediate.subfieldIff lv fr ho le
-  choose θ f1 f2 using fun s => totalDegreeIffEval _ _ (isHomogeneousIdentity (e s)).1 (isHomogeneousIdentity (e s)).2.1 (isHomogeneousIdentity (e s)).2.2
+    ((colLeSpan Unit ι _ _ () ((sAImpl B).factorialBoundIdentity 5) (le_seq_of_le (sAImpl B) _ 5) (le_seq_of_le (sAImpl B) _ 5) d').2 _ (Set.mem_insert _ _)).2 fun j => j.elim
+  obtain ⟨d, d0, derivationRatFunc_2, up, argumentInProof_518⟩ := mvPolynomialInProof_2.AlgebraicNumbersMatrixIntermediate.subfieldIff lv fr ho le
+  choose θ f1 f2 using fun s => argumentInProof_518 _ _ (isHomogeneousIdentity (e s)).1 (isHomogeneousIdentity (e s)).2.1 (isHomogeneousIdentity (e s)).2.2
   have res : ∀ y (t : ℂ), (t • Z y ∘ e) ∘ e.symm = t • Z y := fun y t => funext fun i => congrArg (t * Z y ·) (e.apply_symm_apply i)
-  have finsuppStrictBound := fun y F h => pow_ne_zero w (d0 y F h)
+  have argumentInProof_399 := fun y F h => pow_ne_zero w (d0 y F h)
   have f3Impl : ∀ y F, IsFrame D.L D.y₀ y F → (θ · F) = (d F ^ w)⁻¹ • Z y ∘ e := fun y F h =>
     funext fun s => (f2 s y F h).trans (div_eq_inv_mul _ _)
   have cn : ∀ W x, x ∈ cone D.L D.y₀ θ W ↔ ∃ y ∈ W, y ∈ D.X ∧ ∃ t : ℂ, t ≠ 0 ∧ x = t • Z y ∘ e := fun W x =>
-    ⟨fun ⟨y, a, F, h, s, s0, e⟩ => ⟨y, a, h.1, _, mul_ne_zero s0 (inv_ne_zero (finsuppStrictBound y F h)), by rw [mul_smul, ← f3Impl y F h]; exact e⟩,
-      fun ⟨y, a, u, t, t0, e⟩ => (derivationRatFunc_2 y u).elim fun F h => ⟨y, a, F, h, _, mul_ne_zero t0 (finsuppStrictBound y F h), funext fun s => by
-        rw [e, f2 s y F h, mul_assoc, mul_div_cancel₀ _ (finsuppStrictBound y F h)]; rfl⟩⟩
+    ⟨fun ⟨y, a, F, h, s, s0, e⟩ => ⟨y, a, h.1, _, mul_ne_zero s0 (inv_ne_zero (argumentInProof_399 y F h)), by rw [mul_smul, ← f3Impl y F h]; exact e⟩,
+      fun ⟨y, a, u, t, t0, e⟩ => (derivationRatFunc_2 y u).elim fun F h => ⟨y, a, F, h, _, mul_ne_zero t0 (argumentInProof_399 y F h), funext fun s => by
+        rw [e, f2 s y F h, mul_assoc, mul_div_cancel₀ _ (argumentInProof_399 y F h)]; rfl⟩⟩
   have nz : ∀ y ∈ D.X, ∀ t : ℂ, t ≠ 0 → ∃ p ∈ S, (t • Z y ∘ e) (e.symm p) ≠ 0 := fun y u t t0 => (s1 y u).imp fun p h =>
     ⟨h.1, (congrFun (res y t) p).trans_ne (mul_ne_zero t0 h.2)⟩
   choose H h1 h2 using fun s => finrankIdentity_2 (X s) (AckLeAckLtAckRightTheory.matrixMvPolynomial_2 (PureShimuraBounds.K.P.starIdentity ((sAImpl B).factorialBoundIdentity 14)) s)
-  have fromBlocksIdentity := AckLeAckLtAckRightTheory.rBound_3 20 b
-  refine ⟨θ, ⟨(le_of_add_le_right l).trans fromBlocksIdentity, ⟨w, mvPolynomialInProof, (le_of_add_le_left l).trans fromBlocksIdentity, f1, fun j f hf x hx => ?_⟩, fun h => ?_,
+  have argumentInProof_473 := AckLeAckLtAckRightTheory.rBound_3 20 b
+  refine ⟨θ, ⟨(le_of_add_le_right l).trans argumentInProof_473, ⟨w, mvPolynomialInProof, (le_of_add_le_left l).trans argumentInProof_473, f1, fun j f hf x hx => ?_⟩, fun h => ?_,
     fun J a J' a' h => ?_, algebraMapEqZero_3 (AckLeAckLtAckRightTheory.subringMono a1 ((sAImpl B).up (i := 15) (j := 20))),
-    {H | TotalDegreeCondition (A 20 b) H ∧ ∀ y ∈ D.X, ∀ t : ℂ, t ≠ 0 → aeval (fun o => o.elim ζ (t • Z y ∘ e)) H = 0}, (H ∘ e.symm) '' S, ?_,
+    {H | SizeAtMost (A 20 b) H ∧ ∀ y ∈ D.X, ∀ t : ℂ, t ≠ 0 → aeval (fun o => o.elim ζ (t • Z y ∘ e)) H = 0}, (H ∘ e.symm) '' S, ?_,
     Set.ext fun x => (cn _ x).trans ⟨?_, ?_⟩⟩, fun y u => Set.ext fun x => (cn _ x).trans
       ⟨fun ⟨y, a, _, k⟩ => ⟨y, a, k⟩, fun ⟨y, a, k⟩ => ⟨y, a, a.symm ▸ u, k⟩⟩⟩
   · obtain ⟨y, -, u, t, t0, rfl⟩ := (cn _ _).1 hx
@@ -46,7 +46,7 @@ theorem canonicalHeightsMvPolynomial_3 (lv : PureShimura.F.CanonicalHeightsImpl)
     refine ⟨i, rename e.symm P, rename e.symm Q, p.rename_isHomogeneous, q.rename_isHomogeneous, ?_, fun J F hF => ?_⟩
     · rw [eval_rename, res, OptimalSubvarieties.mvPolynomialIdentity_2 q]
       exact mul_ne_zero (pow_ne_zero _ t0) n
-    have v := finsuppStrictBound J F hF
+    have v := argumentInProof_399 J F hF
     rw [f3Impl J F hF, eval_rename, eval_rename, res, OptimalSubvarieties.mvPolynomialIdentity_2 p, OptimalSubvarieties.mvPolynomialIdentity_2 q, ← h J hF.1, ← c J F hF, pow_mul, pow_add, inv_pow _ j]
     generalize d F ^ w = z at v ⊢
     field_simp

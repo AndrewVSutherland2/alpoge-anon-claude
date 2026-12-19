@@ -87,7 +87,7 @@ structure BirationalData : Prop where
   birationalInProof_10 : ArithmeticHyperbolicCondition_23
   birationalInProof_29 : SubmonoidConditionCondition_3
   birationalInProof_27 : ArithmeticHyperbolicCondition_16
-  algebraicIndependentGtIdeal : AbcRelativeFixedDegreeCondition
+  algebraicIndependentGtIdeal : DominatedElementsOfGrowthDomination
   birationalInProof_67 : ArithmeticHyperbolicCondition_30
   integralFilter_3 : SmoothModelBirationalCondition_2
   integralFilter : SmoothModelBirationalCondition

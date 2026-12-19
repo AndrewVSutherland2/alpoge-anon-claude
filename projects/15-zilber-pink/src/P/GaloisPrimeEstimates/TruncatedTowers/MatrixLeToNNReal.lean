@@ -14,7 +14,7 @@ open ArithmeticProofFramework.ZerosVariant
 
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -56,7 +56,7 @@ theorem matrixBound_93 (w : PairMemDomUpperData L) (p : valuationSubringInProof 
       (w.surjectiveIffValuation p).b (entropyFiltration w.W (moveVar γ V)) ((w.surjectiveIffValuation p).isUnitIffEval (β • (γ • pXImpl))) := by
     have e2 : w.W.actFiltration γ (entropyFiltration w.W V) = entropyFiltration w.W (moveVar γ V) := by rw [← GaussianGeometry.arithmeticActionLeftMulMatrix]; exact locIdentity γ hV
     have e3Impl : (w.aevalEqValuationSubring p).shiftBoundSubtype γ ((w.surjectiveIffValuation p).isUnitIffEval (β • pXImpl)) = (w.surjectiveIffValuation p).isUnitIffEval (β • (γ • pXImpl)) := by
-      rw [← w.toSubmoduleMaskElimMaskData.artinLSeriesEq p γ, w.W.subgroupEquivNatAbsEq, ← GaussianGeometry.arithmeticActionLeftMulMatrix]
+      rw [← w.toSubmoduleMaskElimMaskData.realizeCentered_equivariant p γ, w.W.subgroupEquivNatAbsEq, ← GaussianGeometry.arithmeticActionLeftMulMatrix]
     rw [← w.toSubmoduleMaskElimMaskData.sumCongrEq p γ (entropyFiltration w.W V), e2, e3Impl]
   have cardGt : (w.surjectiveIffValuation p).b (entropyFiltration w.W (moveVar γ V)) ((w.surjectiveIffValuation p).isUnitIffEval (β • (γ • pXImpl))) ≤
       (w.surjectiveIffValuation p).b (entropyFiltration w.W (moveVar γ V)) ((w.surjectiveIffValuation p).isUnitIffEval (β • pXImpl)) + √T * hIntegralBoundIdentity := by
@@ -84,10 +84,10 @@ theorem matrixBound_93 (w : PairMemDomUpperData L) (p : valuationSubringInProof 
   have hB : 0 ≤ hMulBound_35 := le_trans dist_nonneg hbig
   linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 namespace ZeroFreeHalfPlane.Field.BasisPrimesNeZeroData
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field.QuantitativeImpl
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {D : Type} [Fintype D] [DecidableEq D]
   {b : Module.Basis D ℤ (𝓞 L)} {c : ℝ}
@@ -103,7 +103,7 @@ theorem submoduleGtUnpairPair (G : BasisPrimesNeZeroData b c) (hn0Impl : 0 < G.n
   | zero => simp [submoduleInProof_125, hZImpl]
   | succ j ih => simp only [submoduleInProof_125, hX (G.n - (j + 1)) (by omega), ih]
 
-theorem matrixLeToNNReal (w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition) (p₀ : valuationSubringInProof L) {τ₀ τ₁ : L ≃ₐ[ℚ] L} {ϑ : ℝ}
+theorem matrixLeToNNReal (w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition) (p₀ : valuationSubringInProof L) {τ₀ τ₁ : L ≃ₐ[ℚ] L} {ϑ : ℝ}
     (G : BasisPrimesNeZeroData (w.linearIndependentMemSubmodule 1) w.algebraMapInProof) (C : MvPolynomialReflMoveIntegerCases g sc.n G.n τ₀ τ₁ ϑ) {G₀ e₀ ε₀ : ℝ}
     (submoduleSubmoduleZMod : ∀ r k (τ' : L ≃ₐ[ℚ] L), w.NeZeroSubmoduleZModDigitsData sc.ω τ' (G.submoduleInProof_18 k) sc.n (C.S r τ').of_applyInProof G₀ G₀ e₀ sc.τ ε₀)
     (Jm : ∀ r k (τ' : L ≃ₐ[ℚ] L), w.NeZeroSubmoduleZModDigitsData sc.ω τ' (G.M k) sc.n (C.S r τ').of_applyInProof G₀ G₀ e₀ sc.τ ε₀)
@@ -132,7 +132,7 @@ theorem matrixLeToNNReal (w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDo
         ((w.surjectiveIffValuation p₀).isUnitIffEval (g.β.toNNReal • G.toAffinePoint_7 w (fun r τ' => (C.S r τ').of_applyInProof) submoduleSubmoduleZMod)) := by
   intro j hj
   have hβ : ((g.β.toNNReal : ℝ≥0) : ℝ) = g.β := Real.coe_toNNReal _ g.hValuePos.le
-  have hloc : Loc (G.factorialBound 0) := Loc.rootSharpMordellConjecture G.valuationIdentity_2.1 (G.submoduleGtUnpairPair hn0Impl (G.n - 0))
+  have hloc : Loc (G.factorialBound 0) := Loc.of_isDeterminedBy G.valuationIdentity_2.1 (G.submoduleGtUnpairPair hn0Impl (G.n - 0))
   have hV : Loc (fun o => expIdentity_2 (w.linearIndependentMemSubmodule 1) N₀ (G.factorialBound 0 o)) := hloc.comp (expIdentity_2 (w.linearIndependentMemSubmodule 1) N₀)
   have hLogBound_63 : Real.log 2 + Real.log (Fintype.card (expIdentity w.D N₀)) ≤ sc.T := by
     have hc : Fintype.card (expIdentity w.D N₀) = N₀ ^ Fintype.card w.D := by
@@ -186,7 +186,7 @@ theorem matrixLeToNNReal (w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDo
     have := mul_le_mul_of_nonneg_left hmainImpl g.hValuePos.le
     rw [mul_sub] at this
     linarith
-  have key := ZeroFreeHalfPlane.Field.QuantitativeImpl.matrixBound_93 w p₀ hV (locInProof_69 j hj) (gc j)
+  have key := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.matrixBound_93 w p₀ hV (locInProof_69 j hj) (gc j)
     (G.spanUniv_24 w (fun r τ' => (C.S r τ').of_applyInProof) Jm ⊞₂ G.spanRange_17 w (fun r τ' => (C.S r τ').of_applyInProof) Jm)
     (G.toAffinePoint_7 w (fun r τ' => (C.S r τ').of_applyInProof) submoduleSubmoduleZMod)
     (boxSum Finset.univ fun τ' => (Jm G.n 0 τ').Y fun o => expIdentity_2 (w.linearIndependentMemSubmodule 1) (G.M 0) (G.factorialBound 0 o))

@@ -1,4 +1,4 @@
-import P.ExplicitAbelianVarieties.ThetaConstants.Siegel
+import P.ExplicitAbelianVarieties.ThetaConstants.ThetaWithCharacteristics
 
 namespace ExplicitAbelianVarieties
 

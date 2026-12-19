@@ -4,7 +4,7 @@ public import P.ResidueBoxFamilies.ProductApproximation.PowLeNames
 public import P.ResidueBoxFamilies.ProductApproximation.ULeLog
 public import P.ResidueBoxFamilies.ProductApproximation.PowBound
 public import P.ResidueBoxFamilies.UniformVariables.ActGt
-public import P.ResidueBoxFamilies.ProductApproximation.HUSqrtNonneg
+public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
 
 @[expose] public section
 
@@ -13,7 +13,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.HeInvRpowTheory
+namespace ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.HeInvRpowTheory
 
 theorem logIdentity_30 (k : ℕ) : Real.log ((2 ^ k : ℕ) : ℝ) = k * Real.log 2 := by
   push_cast
@@ -77,9 +77,9 @@ theorem unfoldRpowLeRpowOfExponentLeLe_4 {sc : ZeroFreeHalfPlane.UltrafilterTend
   rw [neg_le_neg_iff]
   exact pow_le_pow_of_le_one (by norm_num) (by norm_num) hk
 
-end ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.HeInvRpowTheory
+end ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.HeInvRpowTheory
 
-namespace ArtinLSeries.CutOutInWeightImpl.SubringCondition_2
+namespace ArtinLSeries.ProductFamilyEstimates.SubringCondition_2
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates
 set_option maxHeartbeats 800000 in
@@ -97,10 +97,10 @@ theorem existsMatrixFam (hH : NeZeroMeasurableConditionCondition) : ∃ naturalI
     3 * sc.n * Real.log sc.Y ≤ e * Real.log 2 → ex + 2 * sc.n ≤ e → e₂ + 2 * sc.n ≤ e →
     e₃ + 4 * sc.n ≤ ex → e₃ + 4 * sc.n ≤ e₂ → m * Real.log (8 * Real.exp (-(k₀ * η))) + sc.n ≤ e₃ * Real.log 2 →
     (∀ J : ∀ α, w.AtTopMeasureCondition sc (2 ^ e) (ofApply h η K α),
-      CondSuccCondition u (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (ε * Real.sqrt (Fintype.card σ))) →
+      CondSuccCondition u (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (ε * Real.sqrt (Fintype.card σ))) →
     RationalPointInProof u R D o → ResidueFamilyEstimates.AlgebraMapCondition_2 sc (ofApply h η K) u (3 * sc.n * Real.log sc.Y) U δ →
     (∀ ζ : ∀ α, NeZeroFamZModCellData w sc (2 ^ e₂) (ofApply h η P' α), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
-      Le zMod_2 u (FamImpl.productSubmodules fun α => (ζ α).toFamImpl) (δ₁ * Real.sqrt (Fintype.card σ))) →
+      Le zMod_2 u (FamImpl.pi fun α => (ζ α).toFamImpl) (δ₁ * Real.sqrt (Fintype.card σ))) →
     distLeAdd u (sc.T ^ (1 / 1000 : ℝ)) 2 (sc.T)⁻¹ →
     Nonempty (MatrixMvPolynomialElimPowLeData w sc h η σ θ K P e ex e₃ (D + h) (Θ ^ 3) (o + sc.T ^ (-(9 / 10 : ℝ))) (ε + η)
       (sc.T ^ (1 / 1000 : ℝ)) 22 (sc.T)⁻¹ (3 * sc.n * Real.log sc.Y) (U - Θ) (2 * δ + η) (2 * δ₁ + η)) := by
@@ -265,7 +265,7 @@ theorem existsMatrixFam (hH : NeZeroMeasurableConditionCondition) : ∃ naturalI
     (z := (e : ℝ) * Real.log 2 + 1) (σ := σ) (K := K) (P' := P') (P := P)
     (q := fun _ => 2 ^ e) (qx := fun _ => 2 ^ ex) (q₁ := fun _ => 2 ^ e₂) (q₁' := fun _ => 2 ^ (e₃ + 2 * sc.n))
     (q₃ := fun _ => 2 ^ e₃) (Q := fun _ => 2 ^ e * ⌈sc.T⌉₊ ^ 10) (R := R) (D := D) (o := o) (ε := ε) (δ := δ)
-    (δ₁ := δ₁) (S := sc.T ^ (1 / 1000 : ℝ)) (Λ := 2) (e₀ := (sc.T)⁻¹) (SubmoduleSystemMatrixCondition := h * sc.T ^ 2) (S₁ := sc.T)
+    (δ₁ := δ₁) (S := sc.T ^ (1 / 1000 : ℝ)) (Λ := 2) (e₀ := (sc.T)⁻¹) (argumentInProof_192 := h * sc.T ^ 2) (S₁ := sc.T)
     (realInProof_39 := (sc.T)⁻¹) (s := Θ) θ u hByIdentity he'' hLogIdentity_152 hK hP' hP hOneLeExp hIsNonarchimedeanBound hKP hHP_8 hPowEqLeTrans_20 hAddEqValuation_2 hAddEqValuation_5 hLogIdentity_242 hLogIdentity_381 hLogIdentity_222 hLogIdentity_391
     hPowIdentity_669 hPowIdentity_457 hAddEqAddComm_3 hAddEqAddComm_6 hPowIdentity_593 hAddEqValuation_4 hLogIdentity_295 valuationAlgebraMap_5 hLogIdentity_279 logHeightLeNum hAlgebraMapIffValuation hupImpl hmodImpl hAddEqAddComm_2 f32 hCardLeR hOneStrictBound_2 hPowBound_3 hLogEqBy_276 (hR.trans hPowBound_3)
     (hrange.trans hPowEqPowLePowLeft_32) hPowEqBy_564
@@ -274,7 +274,7 @@ theorem existsMatrixFam (hH : NeZeroMeasurableConditionCondition) : ∃ naturalI
       rw [Real.log_mul listHeightLog.ne' (by positivity), Real.log_pow]
       push_cast
       linarith
-    have hAlgebraMapNeZero : 0 ≤ Real.log (h * sc.T ^ 2) := Real.log_nonneg (one_le_mul_of_one_le_of_one_le hh1Impl (one_le_pow₀ coefficientNormInProof))
+    have argumentInProof_405 : 0 ≤ Real.log (h * sc.T ^ 2) := Real.log_nonneg (one_le_mul_of_one_le_of_one_le hh1Impl (one_le_pow₀ coefficientNormInProof))
     have h8Impl : sc.T ^ 8 ≤ h := (pow_le_pow_right₀ coefficientNormInProof (by omega)).trans intermediateFieldInProof_131
     have h7 : 40 * sc.T ^ 7 ≤ sc.T ^ 8 := by
       have := mul_le_mul_of_nonneg_right (show (40 : ℝ) ≤ sc.T by linarith) (pow_pos hT0Impl 7).le
@@ -290,9 +290,9 @@ theorem existsMatrixFam (hH : NeZeroMeasurableConditionCondition) : ∃ naturalI
     rw [h1]
     linarith [mul_le_mul_of_nonneg_right h2 hInvPosIdentity,
       mul_le_mul_of_nonneg_right (show 20 + 4 * (θ : ℝ) ≤ Θ by linarith) hInvPosIdentity]
-  have hPowIdentity_72 : ε + ResidueFamilyEstimates.artinLSeries_4 sc ≤ ε + η := by
+  have hPowIdentity_72 : ε + ResidueFamilyEstimates.tRpowNegInv27 sc ≤ ε + η := by
     have := HeInvRpowTheory.unfoldRpowLeRpowOfExponentLeLe_4 (sc := sc) (k := 3) (by norm_num)
-    unfold ResidueFamilyEstimates.artinLSeries_4
+    unfold ResidueFamilyEstimates.tRpowNegInv27
     linarith
   obtain ⟨st', hy'⟩ := mvPolynomialInProof_2.mono isHomogeneousTotalDegree_4 hrange hIsOpenIdentity hPowIdentity_72 st
   have hr0 : 0 ≤ Real.sqrt (Fintype.card σ : ℝ) := Real.sqrt_nonneg _
@@ -301,7 +301,7 @@ theorem existsMatrixFam (hH : NeZeroMeasurableConditionCondition) : ∃ naturalI
     exact Real.sqrt_le_sqrt hN1
   refine ⟨⟨st', ?_, ?_, ?_⟩⟩
   · rw [hy', hy]
-    exact FamilyOperations.comapSubmodule_4 _ (FamilyOperations.hXValueNonneg (ResidueFamilyEstimates.famZMod_14 hIsNonarchimedeanBound hmodImpl hAddEqAddComm_2 f32) (by norm_num) le_rfl)
+    exact FamilyOperations.distLeAdd_comap _ (FamilyOperations.hXValueNonneg (ResidueFamilyEstimates.famZMod_14 hIsNonarchimedeanBound hmodImpl hAddEqAddComm_2 f32) (by norm_num) le_rfl)
   · intro naturalInProof_43 _ realInProof_53 hLogEqMulLeMulOfNonnegLeft J
     rw [hy']
     refine FamilyOperations.actInProof (hLeadDistinct naturalInProof_43 realInProof_53 (fun i => ⟨(hLogEqMulLeMulOfNonnegLeft i).1, (hLogEqMulLeMulOfNonnegLeft i).2.trans (by linarith)⟩) J) ?_
@@ -339,4 +339,4 @@ theorem existsMatrixFam (hH : NeZeroMeasurableConditionCondition) : ∃ naturalI
       mul_le_mul_of_nonneg_left hr1 hE0, mul_le_mul_of_nonneg_left hr1 hInvPosIdentity,
       mul_le_mul_of_nonneg_right (show 55 * (sc.T)⁻¹ + 8 * ResidueFamilyEstimates.oneInProof sc 9 ≤ η by linarith) hr0]
 
-end ArtinLSeries.CutOutInWeightImpl.SubringCondition_2
+end ArtinLSeries.ProductFamilyEstimates.SubringCondition_2

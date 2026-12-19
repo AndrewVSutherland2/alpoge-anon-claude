@@ -1,5 +1,5 @@
 module
-public import P.AbcPolynomialMethod.BinaryFormValueBounds.LogCondition
+public import P.AbcPolynomialMethod.BinaryFormValueBounds.AuxParamE
 
 @[expose] public section
 

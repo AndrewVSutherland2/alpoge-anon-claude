@@ -2,7 +2,7 @@ module
 
 public import P.GaussianGeometryEstimates.Ultralimits.FinBound
 public import P.GaussianGeometryEstimates.Ultralimits.Isomorphic
-import P.Framework.ArakelovDegreeBounds.FiltrationHeights.MeasureLeScalarColumnImage
+import P.Framework.ArakelovDegreeBounds.FiltrationHeights.LocalBoxSumDefectBound
 import P.Framework.GaussianModels.StepRankIntegrals.TendstoGtAtTop
 import P.GaussianGeometryEstimates.Ultralimits.LamIdentity
 import P.Framework.PointHyperplaneModels.EmbeddingsAndLimits.IsClosed

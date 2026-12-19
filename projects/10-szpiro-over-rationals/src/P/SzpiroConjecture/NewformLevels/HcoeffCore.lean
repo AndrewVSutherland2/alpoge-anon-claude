@@ -18,7 +18,7 @@ private theorem logLePow_89 (n : ℕ) {x : ℝ} (hx : 1 ≤ x) :
     have : (0 : ℝ) ≤ n := Nat.cast_nonneg n
     linarith
   have hMulMemLattice : 0 < 2 * x := by linarith
-  have differentiableOnEqExp : 0 ≤ log (2 * x) := Real.log_nonneg (by linarith)
+  have argumentInProof_397 : 0 ≤ log (2 * x) := Real.log_nonneg (by linarith)
   have h := Real.log_le_rpow_div hMulMemLattice.le (half_pos hε)
   have hsq : ((2 * x) ^ (ε / 2)) ^ 2 = 2 ^ ε * x ^ ε := by
     rw [sq, ← Real.rpow_add hMulMemLattice, add_halves, Real.mul_rpow (by norm_num) (by linarith)]
@@ -29,7 +29,7 @@ private theorem logLePow_89 (n : ℕ) {x : ℝ} (hx : 1 ≤ x) :
     field_simp
     ring
   have hXBound_4 : 0 ≤ x ^ ε := by positivity
-  calc log (2 * x) ^ 2 ≤ ((2 * x) ^ (ε / 2) / (ε / 2)) ^ 2 := pow_le_pow_left₀ differentiableOnEqExp h 2
+  calc log (2 * x) ^ 2 ≤ ((2 * x) ^ (ε / 2) / (ε / 2)) ^ 2 := pow_le_pow_left₀ argumentInProof_397 h 2
     _ = 2 ^ ε * (2 / ε) ^ 2 * x ^ ε := by
       rw [div_pow, hsq]
       field_simp

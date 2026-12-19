@@ -8,8 +8,8 @@ open NumberField
 
 theorem listsSoundGood : GroundNumberFieldCondition_10 := by
   intro K _ A
-  obtain ⟨uniformMordellCountSharpEqRoot, lists⟩ := soundGood
-  obtain ⟨⟨⟨n, β, T, table⟩, divisors⟩, dimKer⟩ := uniformMordellCountSharpEqRoot.1 K
+  obtain ⟨argumentInProof_166, lists⟩ := soundGood
+  obtain ⟨⟨⟨n, β, T, table⟩, divisors⟩, dimKer⟩ := argumentInProof_166.1 K
   obtain ⟨δ, δ₀, hδ⟩ := divisors (dimKer A).2.2.1.toFinset
   have good : A.AlgebraicNumbersFixedClassesPadic A.dimension δ :=
     ⟨le_rfl, fun w hw => by_contra fun h => hw ((hδ w).1 (by simpa using h))⟩

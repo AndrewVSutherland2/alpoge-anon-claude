@@ -99,7 +99,7 @@ theorem subringLeO (a : MetricBallCondition u e O) (h : SubmoduleMatrixCondition
   exacts [(a.int _).2 (k f), (a.int _).2 (.of_pow (pp j) (coeffNeZero_8 h j ▸ k _)), (a.int _).2 (.of_pow (pp j) (z ▸ isIntegral_one))])
 theorem isIntegralInProof_64 {R R' : Subring ℂ} (l : R ≤ R') {x : ℂ} (i : IsIntegral R x) : IsIntegral R' x :=
   i.map_of_comp_eq (Subring.inclusion l) (RingHom.id ℂ) rfl
-theorem subEqSubmoduleSystem (finrankIdentity_2 : IsDomainIsDiscreteValuationRing_3) (fr : RangeGenCondition) (h2 : 2 < p) (a : MetricBallCondition u e O) (h : SubmoduleMatrixCondition u e t) (j : ℕ) {ζ x : ℂ} (z : ζ ^ p ^ j = 1) (o : x ∈ O)
+theorem mem_closure_of_mem_fieldClosure (finrankIdentity_2 : IsDomainIsDiscreteValuationRing_3) (fr : RangeGenCondition) (h2 : 2 < p) (a : MetricBallCondition u e O) (h : SubmoduleMatrixCondition u e t) (j : ℕ) {ζ x : ℂ} (z : ζ ^ p ^ j = 1) (o : x ∈ O)
     (m : x ∈ Subfield.closure (e.range ∪ {t j, ζ} : Set ℂ)) : x ∈ subringInProof_71 e (t j) ζ := by
   obtain ⟨O', _, _, _, e', i, r⟩ := finrankIdentity_2 p u e t O h2 a h j ζ z
   have := (fr O' e' ∅ i nofun).1
@@ -153,7 +153,7 @@ theorem idealEqLog : CompleteSpaceCondition := fun finrankIdentity_2 fr p _ u e 
   obtain ⟨f, f1, -, f2⟩ := Polynomial.lifts_and_degree_eq_and_monic (f := O.subtype) ((Polynomial.lifts_iff_coeff_lifts _).2 fun n => by
     obtain ⟨⟨c, ⟨M, c0⟩, c2⟩, y⟩ := (Polynomial.lifts_iff_coeff_lifts _).1 k n
     obtain ⟨j, c3Impl⟩ := (q c).1 (by rw [show c = _ from y, Polynomial.coeff_map]; exact Subtype.prop _)
-    have c1 := subEqSubmoduleSystem finrankIdentity_2 fr h2 a h j (one_pow _) c0 (mul_mem (pow_mem (natCast_mem _ p) M) c3Impl)
+    have c1 := mem_closure_of_mem_fieldClosure finrankIdentity_2 fr h2 a h j (one_pow _) c0 (mul_mem (pow_mem (natCast_mem _ p) M) c3Impl)
     refine ⟨⟨c, subringLeO a h j (one_pow _) ?_⟩, y⟩
     clear y c0
     induction M with

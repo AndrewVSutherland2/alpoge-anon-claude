@@ -21,11 +21,11 @@ def T : ℕ → ℝ
   | 0 => min (minInProof_5 al primrecGtUnpair_2) (ω 0 + 1 - polynomialMvPolynomial e)
   | i + 1 => max 0 (min (min (T i) (ω (i + 1) + 1 - polynomialMvPolynomial e)) (T i + ω i + ω (i + 1) - 2 * e))
 
-def zilberPinkHeightsIdentity (i : ℕ) : ℝ := if al - primrecGtUnpair_2 < T e al primrecGtUnpair_2 ω i then T e al primrecGtUnpair_2 ω i else min (T e al primrecGtUnpair_2 ω i) primrecGtUnpair_2
+def cappedT (i : ℕ) : ℝ := if al - primrecGtUnpair_2 < T e al primrecGtUnpair_2 ω i then T e al primrecGtUnpair_2 ω i else min (T e al primrecGtUnpair_2 ω i) primrecGtUnpair_2
 
-def rankLeMinpoly (i : ℕ) : ℝ := T e al primrecGtUnpair_2 ω i - zilberPinkHeightsIdentity e al primrecGtUnpair_2 ω i
+def rankLeMinpoly (i : ℕ) : ℝ := T e al primrecGtUnpair_2 ω i - cappedT e al primrecGtUnpair_2 ω i
 
-def q (i : ℕ) : ℝ := zilberPinkHeightsIdentity e al primrecGtUnpair_2 ω i + ∑ l ∈ Finset.Ioo i n, (T e al primrecGtUnpair_2 ω l + zilberPinkHeightsIdentity e al primrecGtUnpair_2 ω l)
+def q (i : ℕ) : ℝ := cappedT e al primrecGtUnpair_2 ω i + ∑ l ∈ Finset.Ioo i n, (T e al primrecGtUnpair_2 ω l + cappedT e al primrecGtUnpair_2 ω l)
 
 def p (i : ℕ) : ℝ := q e al primrecGtUnpair_2 ω n i + rankLeMinpoly e al primrecGtUnpair_2 ω i
 
@@ -45,9 +45,9 @@ def mvPolynomialBound_3 (i : ℕ) : ℝ := MaxLeMaxAntitoneTheory.toNNRealInProo
 
 def toNNRealInProof_4 (i : ℕ) : ℝ := MaxLeMaxAntitoneTheory.toNNRealInProof_3 e ω i
 
-def minInProof (i : ℕ) : ℝ := p e al primrecGtUnpair_2 ω n i + mvPolynomialBound_3 e al primrecGtUnpair_2 ω i + zilberPinkHeightsIdentity e al primrecGtUnpair_2 ω i
+def minInProof (i : ℕ) : ℝ := p e al primrecGtUnpair_2 ω n i + mvPolynomialBound_3 e al primrecGtUnpair_2 ω i + cappedT e al primrecGtUnpair_2 ω i
 
-def toNNRealInProof_9 (i : ℕ) : ℝ := q e al primrecGtUnpair_2 ω n i + toNNRealInProof_4 e ω i - zilberPinkHeightsIdentity e al primrecGtUnpair_2 ω i
+def toNNRealInProof_9 (i : ℕ) : ℝ := q e al primrecGtUnpair_2 ω n i + toNNRealInProof_4 e ω i - cappedT e al primrecGtUnpair_2 ω i
 
 def d (i : ℕ) : ℝ := minInProof e al primrecGtUnpair_2 ω n i - toNNRealInProof_9 e al primrecGtUnpair_2 ω n i
 

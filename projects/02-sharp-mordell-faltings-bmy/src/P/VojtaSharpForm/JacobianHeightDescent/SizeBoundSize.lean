@@ -14,10 +14,10 @@ namespace MvPolynomialCardCondition_40
 theorem natAbsLeExp_4 {c : ℤ} {m : ℕ} {J : ℝ} (hm : 0 < m) (h : (m : ℝ) * Arithmetic.intLogHeight c ≤ J) :
     c.natAbs ≤ ⌈Real.exp (J / m)⌉₊ := by
   have hm' : (0 : ℝ) < m := by exact_mod_cast hm
-  have differentiableOnEqExp : Real.log (max 1 |(c : ℝ)|) ≤ J / m := by
+  have argumentInProof_397 : Real.log (max 1 |(c : ℝ)|) ≤ J / m := by
     rw [le_div_iff₀ hm', mul_comm]; exact h
   have hpos : (0 : ℝ) < max 1 |(c : ℝ)| := lt_of_lt_of_le one_pos (le_max_left _ _)
-  have hexpImpl : max 1 |(c : ℝ)| ≤ Real.exp (J / m) := (Real.log_le_iff_le_exp hpos).1 differentiableOnEqExp
+  have hexpImpl : max 1 |(c : ℝ)| ≤ Real.exp (J / m) := (Real.log_le_iff_le_exp hpos).1 argumentInProof_397
   have habs : ((c.natAbs : ℕ) : ℝ) ≤ Real.exp (J / m) := by
     rw [Nat.cast_natAbs, Int.cast_abs]; exact (le_max_right _ _).trans hexpImpl
   exact_mod_cast habs.trans (Nat.le_ceil _)

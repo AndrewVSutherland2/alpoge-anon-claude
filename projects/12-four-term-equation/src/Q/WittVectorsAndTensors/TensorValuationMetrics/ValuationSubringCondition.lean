@@ -81,11 +81,11 @@ lemma idealInclusionIdentity_9 (n m l k : ℕ) : #(idealInclusion n m l) ^ k ≤
     simpa [mul_assoc] using this
   refine mem_filter.2 ⟨degreeIff e.le, e, ?_⟩
   rw [← finProdFinEquiv.sum_comp, Fintype.sum_prod_type_right]; simp [(h _).2]
-lemma rankLePow : ∃ c : ℝ, 0 < c ∧ (∀ n m l, (#(idealInclusion n m l) : ℝ) ≤ 2 ^ (c * √m)) ∧
+lemma exists_sharp_card_le_two_rpow_sqrt : ∃ c : ℝ, 0 < c ∧ (∀ n m l, (#(idealInclusion n m l) : ℝ) ≤ 2 ^ (c * √m)) ∧
     (∀ n j, (#(asIdealLeFinrank n j) : ℝ) ≤ (j + 1) ^ 4 * 2 ^ (c * √(2 * j))) ∧
     ∀ c' < c, 0 < c' → ∃ m : ℕ, 0 < m ∧ ∀ k : ℕ, ∃ n l, 2 ^ (c' * √m * k) ≤ (#(idealInclusion n (k * k * m) l) : ℝ) := by
   let f : ℕ × ℕ × ℕ → ℝ := fun p => Real.logb 2 #(idealInclusion p.1 p.2.1 p.2.2) / √p.2.1
-  have logLeNatAbs : ∀ (N : ℕ) (r : ℝ), 0 ≤ r → (Real.logb 2 N ≤ r ↔ (N:ℝ) ≤ 2 ^ r) := fun N r tendstoGtAtTop => by
+  have argumentInProof_481 : ∀ (N : ℕ) (r : ℝ), 0 ≤ r → (Real.logb 2 N ≤ r ↔ (N:ℝ) ≤ 2 ^ r) := fun N r tendstoGtAtTop => by
     rcases N with _ | N
     · simp [tendstoGtAtTop]; positivity
     · exact Real.logb_le_iff_le_rpow one_lt_two (by positivity)
@@ -93,7 +93,7 @@ lemma rankLePow : ∃ c : ℝ, 0 < c ∧ (∀ n m l, (#(idealInclusion n m l) : 
     rintro _ ⟨⟨n, m, l⟩, rfl⟩
     rcases m.eq_zero_or_pos with rfl | m0
     · simp [f]
-    refine div_le_of_le_mul₀ (by positivity) (by positivity) ((logLeNatAbs _ _ (by positivity)).2
+    refine div_le_of_le_mul₀ (by positivity) (by positivity) ((argumentInProof_481 _ _ (by positivity)).2
       ((idealInclusionLePow_2 n m l _ m.sqrt.succ_pos m.lt_succ_sqrt.le).trans ?_))
     rw [← Real.rpow_natCast]; gcongr; · norm_num
     have := Real.nat_sqrt_le_real_sqrt (a := m)
@@ -106,7 +106,7 @@ lemma rankLePow : ∃ c : ℝ, 0 < c ∧ (∀ n m l, (#(idealInclusion n m l) : 
   have up : ∀ n m l, (#(idealInclusion n m l) : ℝ) ≤ 2 ^ (iSup f * √m) := fun n m l => by
     rcases m.eq_zero_or_pos with rfl | m0
     · simpa using (show #(idealInclusion n 0 l) ≤ _ from card_filter_le ..).trans (by simp [powBoundCastInjective] : #(powBoundCastInjective (n := n) 0) ≤ 1)
-    exact (logLeNatAbs _ _ (by positivity)).1 ((div_le_iff₀ (by positivity)).1 (le_ciSup valuationLePow (n, m, l)))
+    exact (argumentInProof_481 _ _ (by positivity)).1 ((div_le_iff₀ (by positivity)).1 (le_ciSup valuationLePow (n, m, l)))
   refine ⟨_, c0, up, fun n j => ?_, fun c' h c1 => ?_⟩
   · have lw : ∀ S : Fin n → ℕ, ∑ r, S r ≤ wt S := fun S => sum_le_sum fun r _ => by nlinarith
     refine (Nat.cast_le.2 ((card_le_card (t := ({p ∈ (range (j + 1) ×ˢ range (j + 1)) ×ˢ range (j + 1) ×ˢ range (j + 1) |
@@ -128,7 +128,7 @@ lemma rankLePow : ∃ c : ℝ, 0 < c ∧ (∀ n m l, (#(idealInclusion n m l) : 
   have m0 : 0 < m := m.eq_zero_or_pos.resolve_left (by rintro rfl; simp [f] at h; linarith)
   refine ⟨m, m0, fun k => ⟨_, _, le_trans ?_ (Nat.cast_le.2 (idealInclusionIdentity_9 n m l k))⟩⟩
   rw [Real.rpow_mul_natCast two_pos.le, Nat.cast_pow]; gcongr
-  exact le_of_not_ge fun e => h.not_ge (div_le_of_le_mul₀ (by positivity) c1.le ((logLeNatAbs _ _ (by positivity)).2 e))
+  exact le_of_not_ge fun e => h.not_ge (div_le_of_le_mul₀ (by positivity) c1.le ((argumentInProof_481 _ _ (by positivity)).2 e))
 
 variable {K V X Y ι : Type} [Field K] [Fintype V] [DecidableEq V] [Inhabited V] {φ : DerivationConstLinOrdCases K V → ℝ} [Fintype X]
   [Fintype Y] [Fintype ι]
@@ -148,7 +148,7 @@ def ValuationSubringCondition {Y : Type} (d : Y → Y → ℝ) (x y θ : ℝ) (a
     + x ^ 2 + y ^ 2 + θ ^ 2 * (d p p' ^ 2 + d q q' ^ 2) / 2
 set_option maxHeartbeats 600000 in
 lemma leOfMulLeMulLeftLeOfTendsto (h : submoduleAddSubmonoid φ) (x y : ℕ) {θ : ℝ} (valueNeZero_6 : 0 < θ) (a b c e p p' q q') : ValuationSubringCondition (d φ) x y θ a b c e p p' q q' := by
-  obtain ⟨κ, padicAlgCl_21, g1, g2, continuousLinearMapInProof⟩ := rankLePow
+  obtain ⟨κ, padicAlgCl_21, g1, g2, continuousLinearMapInProof⟩ := exists_sharp_card_le_two_rpow_sqrt
   refine le_of_mul_le_mul_left (le_of_tendsto (x := 𝓝[<] κ) ((tendsto_id.mul_const _).mono_left nhdsWithin_le_nhds)
     (mem_of_superset (Ioo_mem_nhdsLT padicAlgCl_21) fun κ' k => ?_)) padicAlgCl_21
   obtain ⟨m, m0, continuousLinearMapInProof⟩ := continuousLinearMapInProof κ' k.2 k.1
@@ -229,7 +229,7 @@ variable {N : ℝ × ℝ → ℝ} (n : M.matrixInProof_2 (Spec K) N)
 include n
 theorem evalEqSum_2 (u v) : N (u + v) ^ 2 + N (u - v) ^ 2 = 2 * N u ^ 2 + 2 * N v ^ 2 := by
   have I := specInProof_7 K
-  have n0 : ∀ u, 0 ≤ N u := fun u => by simpa using I.pairedWronskianRatio n.1 u 0
+  have n0 : ∀ u, 0 ≤ N u := fun u => by simpa using I.nonnegativeInProof n.1 u 0
   have two : ∀ u, N (u + u) = 2 * N u := fun u => by rw [← two_smul ℝ, n.2.1 _ two_pos.le]
   have smImpl : ∀ s δ (k : ℕ), 0 < k → ∃ z, k * (N (z + δ) + N (z - δ) + 2 * N s) ≤ k * (2 * N (z + s)) + 6 * N δ :=
     fun s δ k mvPolynomialInProof => by

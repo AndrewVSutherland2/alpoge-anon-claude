@@ -11,7 +11,7 @@ noncomputable section
 namespace ArithmeticProofFramework.Ultralimits.PrimesMassTheory
 
 theorem powLeMatrix_10 {X : Type*} [MetricSpace X] [RadialMetricAction X] [IsCompleteCAT0 X] {h u z : X} {k : ℕ} (hk : 0 < k) {r e δ : ℝ}
-    (hh : RadialMetricAction.radius h ≤ k * r) (hz : RadialMetricAction.radius z = r) (matrixInProof : k * r ^ 2 - e ≤ RadialMetricAction.conePairing h z) (isOpenMemTarget : dist u h ≤ δ) :
+    (hh : RadialMetricAction.radius h ≤ k * r) (hz : RadialMetricAction.radius z = r) (matrixInProof : k * r ^ 2 - e ≤ RadialMetricAction.conePairing h z) (argumentInProof_479 : dist u h ≤ δ) :
     k * r ^ 2 - e - δ * r ≤ RadialMetricAction.conePairing u z ∧ dist ((k : ℝ≥0)⁻¹ • u) z ≤ δ / k + √(2 * e / k) := by
   have hr : 0 ≤ r := hz ▸ RadialMetricAction.valueNonneg z
   have hk' : (0 : ℝ) < k := by exact_mod_cast hk

@@ -5,7 +5,7 @@ noncomputable section
 open scoped LaurentSeries
 open HahnSeries (single)
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms.CoeffSingleZeroMulIsPWOSupportTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.CoeffSingleZeroMulIsPWOSupportTheory
 
 variable {R : Type} [CommRing R]
 
@@ -170,4 +170,4 @@ theorem coeffEqSingle (Φ : R⸨X⸩ ≃ₐ[R] R⸨X⸩) (hΦ : CoeffCondition_4
     HahnSeries.coeff_single_zero_mul, (hmono k).2]
   ring
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms.CoeffSingleZeroMulIsPWOSupportTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.CoeffSingleZeroMulIsPWOSupportTheory

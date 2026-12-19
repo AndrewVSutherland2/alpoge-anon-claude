@@ -6,13 +6,13 @@ noncomputable section
 open scoped LaurentSeries
 open IsLocalRing
 
-namespace Arithmetic.MilnorWood.GenusImpl.CellHeightBounds.CoeffSingleSameCMulEqSmulTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds.CoeffSingleSameCMulEqSmulTheory
 open NormalForms
 
 variable {L : Type} [Field L] (O : ValuationSubring L) {g : ℕ} (D : MvPolynomialPolynomialConstBallData O g) (Y : ℕ → L⸨X⸩)
   (F : ℕ → MvPolynomial (Fin 2) L)
 
-theorem coeffMemO_2 (cells : TopIntSmulSubData) (algebraicIndependentIdentity : valuationInProof) (hg : 0 < g) (hD : D.IsAdmissibleImpl)
+theorem coeffMemO_2 (cells : TopIntSmulSubData) (argumentInProof_448 : valuationInProof) (hg : 0 < g) (hD : D.IsAdmissibleImpl)
     (hY : ∀ j ∈ Set.Icc (2 * g) (4 * g + 1), Y j ∈ (D.map O.subtype).ring ∧ CoeffCondition_2 j (Y j))
     (hF : ∀ j ∈ Set.Icc (2 * g) (4 * g),
       MvPolynomialAevalCondition_4 j (j + 1) (Y j) (Y (j + 1)) (F j) ∧ (∀ m, (F j).coeff m ∈ O) ∧
@@ -21,7 +21,7 @@ theorem coeffMemO_2 (cells : TopIntSmulSubData) (algebraicIndependentIdentity : 
     ∀ j ∈ Set.Icc (2 * g) (4 * g + 1), ∀ n, (Y j).coeff n ∈ O := by
   classical
   set A := (D.map O.subtype).ring with hA
-  obtain ⟨V, red, hG1Impl, hG⟩ := algebraicIndependentIdentity L (FractionRing A) O g D hD
+  obtain ⟨V, red, hG1Impl, hG⟩ := argumentInProof_448 L (FractionRing A) O g D hD
   set ι : A →+* FractionRing A := algebraMap A (FractionRing A) with hι
   have hmapImpl : ∀ y ∈ D.ring, y.map O.subtype ∈ A := fun y hy =>
     ((cells.rootIff.genusInProof O g D hD).2.2.2.2.2.1 L O.subtype).2.2.2.1 y hy
@@ -163,4 +163,4 @@ theorem coeffMemO_2 (cells : TopIntSmulSubData) (algebraicIndependentIdentity : 
   have := (hG (submoduleZMod_130 j)).1.mp hinImpl n
   rwa [hMulEqTrace j ⟨hjaImpl, hjb⟩] at this
 
-end Arithmetic.MilnorWood.GenusImpl.CellHeightBounds.CoeffSingleSameCMulEqSmulTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds.CoeffSingleSameCMulEqSmulTheory

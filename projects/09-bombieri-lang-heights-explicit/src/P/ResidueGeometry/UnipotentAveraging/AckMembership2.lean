@@ -33,13 +33,13 @@ theorem _root_.Arithmetic.AbsoluteValueCastCondition.famZMod_3 {j a c : ℕ} (h 
     Arithmetic.AbsoluteValueCastCondition.coordBound n h₀] with s h elimSym_2 𝒮
   obtain ⟨G, hG, lift⟩ := h 𝒮 _ (elimSym_2 (ex n j) 0 (oneBound_19 n j)) (qBound _)
   obtain ⟨I, hI⟩ := existsImpSubsetRfl hG.fin
-  obtain ⟨l, hl⟩ := iNotMem (s.logHeightLeFinrank_2 n C₀ (ex n j + 1)) (insert (coordIndex (s.logHeightLeFinrank_2 n C₀ (ex n j)) 0) I)
+  obtain ⟨l, hl⟩ := iNotMem (s.powAddTwo n C₀ (ex n j + 1)) (insert (coordIndex (s.powAddTwo n C₀ (ex n j)) 0) I)
   rw [Finset.mem_insert, not_or] at hl
   obtain ⟨B, hX, hY⟩ := jStrictBound (s.leAddLeftLamIdentityLe n C₀ _) (s.leAddLeftLamIdentityLe n C₀ _) hl.1
   exact ⟨B, G, hG, by rwa [Box.Y, hY], I, hI, hX ▸ hl.2⟩
 theorem _root_.Arithmetic.AbsoluteValueCastCondition.subIffFam
     [Arithmetic.AbsoluteValueCastCondition.Bd (n : ℝ)] : ∀ᶠ s : Sc in Arithmetic.AbsoluteValueCastCondition.subIff_2, ∀ (𝒮 : FamImpl A n C₀ s), ∀ j ≤ n, ∀ (k l : ℕ) (ε : ℝ) (G : A.M.F), 1 ≤ k →
-    ε < 1 → RedAlgebraMapMapAlgebraMapOnFunData 𝒮 ε ε G (fun p => (𝒮 p).T.G j) (lieLeNorm (coordVar (s.logHeightLeFinrank_2 n C₀ k) l)) → radius G ≤ 2 := by
+    ε < 1 → RedAlgebraMapMapAlgebraMapOnFunData 𝒮 ε ε G (fun p => (𝒮 p).T.G j) (lieLeNorm (coordVar (s.powAddTwo n C₀ k) l)) → radius G ≤ 2 := by
   filter_upwards [Arithmetic.AbsoluteValueCastCondition.arithmeticSubIff_4 n h₀,
     Arithmetic.AbsoluteValueCastCondition.oneBound_15 n,
     Arithmetic.AbsoluteValueCastCondition.valuePos_13 h₀] with s hat hG hP 𝒮 j hj k l ε G hk hε lift
@@ -56,7 +56,7 @@ theorem _root_.Arithmetic.AbsoluteValueCastCondition.submoduleMatrixLeLam_2 (k c
     ∃ w, IsRat d w (s.lam ^ k) (s.lam ^ C') ∧ dist w (projFixedByStabilizer B.X w) ≤ s.tiImpl 2 ∧
       radius w ≤ 3 * radius z + s.lam * s.t / 5 + 20 ∧ EvalGtNcardCondition (s.tiImpl 1) fun p =>
         let e := 3 * dist (A.reduceFiltration p.1 z) ((𝒮 p).evalEqZero_2 (valueNonpos p)) + 20
-        let u := countableAlgebraicNumbers (toNNRealSubmodule_3 s.subringMembership s.lam) B (valueNonpos p)
+        let u := boxTranslateCombination (toNNRealSubmodule_3 s.subringMembership s.lam) B (valueNonpos p)
         dist (B.g 6 • A.reduceFiltration p.1 w) ((𝒮 p).evalEqZero_2 (projFixedByStabilizer B.submoduleZMod_5 u)) ≤ e ∧ radius (polynomialIff u) ≤ e ∧ radius (polynomialIff (projFixedByStabilizer B.submoduleZMod_5 u)) ≤ e) := by
   obtain ⟨C₁, hArithmetic_2, hQ⟩ := Arithmetic.AbsoluteValueCastCondition.submoduleMatrixLeLam (n := n) hA h₀ k (Arithmetic.AbsoluteValueCastCondition.mvPolynomialInProof_3 (by intro _ _; omega))
   refine ⟨c + C₁ + 1, by omega, ?_⟩
@@ -66,10 +66,10 @@ theorem _root_.Arithmetic.AbsoluteValueCastCondition.submoduleMatrixLeLam_2 (k c
   clear hAddLeArithmetic hAddLeArithmetic_3 hArithmetic_2
   unfold MatrixDerivationCondition at sq sq'
   have ht := hs.valuePos_5
-  obtain ⟨w, hw, isOpenMemTarget, sqrtLog_7, red⟩ := hQ 𝒮 B z R _ valueNonpos hq hq' (by linarith [sq_nonneg s.t]) hz
+  obtain ⟨w, hw, argumentInProof_479, sqrtLog_7, red⟩ := hQ 𝒮 B z R _ valueNonpos hq hq' (by linarith [sq_nonneg s.t]) hz
     (by linarith [hs.oneLeLam k]) (by linarith) fix
-  refine ⟨w, hw.mono ?_ ?_, isOpenMemTarget.trans (hs.powLePowOfLeOneInvPosLe_2 hk), sqrtLog_7.trans ?_, red.mono (hs.powLePowOfLeOneInvPosLe_2 (by omega)) fun _ h => h⟩
-  · linarith [hs.lamBound_10, hs.derivIdealSheafIterate_pow_le hk, hs.oneLeLam k]
+  refine ⟨w, hw.mono ?_ ?_, argumentInProof_479.trans (hs.powLePowOfLeOneInvPosLe_2 hk), sqrtLog_7.trans ?_, red.mono (hs.powLePowOfLeOneInvPosLe_2 (by omega)) fun _ h => h⟩
+  · linarith [hs.lamBound_10, hs.lam_pow_le_lam_pow hk, hs.oneLeLam k]
   · linarith [hs.lamBound_7 (show c < c + C₁ + 1 by omega), hs.lamBound_7 (show C₁ < c + C₁ + 1 by omega),
       hs.oneLeLam (c + C₁ + 1)]
   · have : √(Real.log q + Real.log q') ≤ s.t / 10 := Real.sqrt_le_iff.2 ⟨by positivity, by nlinarith⟩
@@ -108,7 +108,7 @@ theorem _root_.Arithmetic.AbsoluteValueCastCondition.ackMembership (a' : ℕ)
   have hOneBoundIdentity_2 := sqrtLog_7 𝒮 j hj.le _ _ _ G (oneBound_19 n j) (by linarith [hs.mulLeOne_2 (show 0 < a₁ + a' + 2 by omega)])
     hG.lift
   rw [valuationIdentity_3, hs.lamIdentity] at hCoordSmall
-  choose valueNonpos fix isOpenMemTarget sh using fun p => hloc p (𝒮 p).W (𝒮 p).T j hj B
+  choose valueNonpos fix argumentInProof_479 sh using fun p => hloc p (𝒮 p).W (𝒮 p).T j hj B
   obtain ⟨y, hy, hDistBound_3, hCardIdentity_43, hValueNonposSmall⟩ := hQ 𝒮 B z _ valueNonpos hq (s.leAddLeftLamIdentityLe n C₀ _) (small _ (sumLeCard n j))
     (small _ ((Nat.le_succ _).trans (sumLeCard n j)))
     (hz.mono le_rfl (hs.lamBound_8 (by omega) (by omega)))
@@ -118,7 +118,7 @@ theorem _root_.Arithmetic.AbsoluteValueCastCondition.ackMembership (a' : ℕ)
   obtain ⟨⟨hp₁, hp₂⟩, hp₃, hp₄, -⟩ := hp
   obtain ⟨E, hE⟩ := hat _ B.naturalInProof_2 (oneBound_19 n j) p
   have hz₀ : dist (A.reduceFiltration p.1 z) ((𝒮 p).evalEqZero_2 (valueNonpos p)) ≤ 4 * (ε * s.lam) := by
-    have h₁ := isOpenMemTarget p E hE
+    have h₁ := argumentInProof_479 p E hE
     rw [← (𝒮 p).distIdentity_8, boxMidIdentityEq, LamDenseIsDenseLamData.coneIdentityMatrixEq, LamDenseIsDenseLamData.isometryDistEqEq, LamDenseIsDenseLamData.isometryDistEqEq,
       LamDenseIsDenseLamData.rangeStepEq _ (coordInProof_3 hq _).1, dist_comm] at h₁
     have h₂ := distBound (A.reduceFiltration p.1 (s.lamIdentity • G)) (s.lamIdentity • entropyFiltration (A.res p.1) B.X) (s.lamIdentity • (𝒮 p).evalEqZero_2 ((𝒮 p).T.G j E))

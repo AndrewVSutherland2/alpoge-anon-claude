@@ -1,6 +1,6 @@
 module
 public import P.EllipticGaloisImages.WithoutComplexMultiplication.LogBound
-public import P.EllipticGaloisImages.TorsionQExpansions.StatementEqProofType
+public import P.EllipticGaloisImages.TorsionQExpansions.MatrixPowSixAndEqIffOfSameTau
 
 @[expose] public section
 
@@ -104,7 +104,7 @@ theorem sMemEval (hW : NumberFieldHeightOneSpectrum_7) (hE : Ext) (hS : Submodul
   · have : (finrank ℚ K : ℝ) ≤ 60 * d := by exact_mod_cast hK
     nlinarith
 
-theorem consInductionMemSingleton (hW : NumberFieldHeightOneSpectrum_7) (hE : Ext) (hS : SubmoduleLiftCondition) (hC : ClosedConditionDimCondition_2) (hT : GenusBoxCondition) (hM : AlgebraMapCondition_3) (hD : Dual) (hP : ArithmeticCardConditionCarrier)
+theorem consInductionMemSingleton (hW : NumberFieldHeightOneSpectrum_7) (hE : Ext) (hS : SubmoduleLiftCondition) (hC : ClosedConditionDimCondition_2) (hT : ImageDichotomy) (hM : AlgebraMapCondition_3) (hD : Dual) (hP : ArithmeticCardConditionCarrier)
     (hA : PrimeNumberFieldCondition_2) (hI : mvPolynomialMatrix) : GaloisImages.PrimeDepDepData := fun A E H F _ _ W _ cm p hp => by
   have := Fact.mk hp
   have d1 : 1 ≤ finrank ℚ F := finrank_pos

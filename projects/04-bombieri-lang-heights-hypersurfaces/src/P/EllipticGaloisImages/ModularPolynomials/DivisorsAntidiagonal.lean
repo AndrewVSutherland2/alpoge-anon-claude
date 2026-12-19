@@ -350,7 +350,7 @@ theorem sumLeArithmeticFunction {m : ℕ} (hm : 0 < m) {τ : ℍ} (hτ : τ ∈ 
   have hσ2 : ∑ ad ∈ m.divisorsAntidiagonal, (ad.2 : ℝ) = ∑ i ∈ m.divisors, (i : ℝ) :=
     Nat.sum_divisorsAntidiagonal' (f := fun _ b ↦ (b : ℝ))
   have algebraMapInProof_146 : (0 : ℝ) ≤ ArithmeticFunction.sigma 1 m := by positivity
-  have differentiableOnEqExp : Real.log (2 * m) = Real.log 2 + Real.log m :=
+  have argumentInProof_397 : Real.log (2 * m) = Real.log 2 + Real.log m :=
     Real.log_mul (by norm_num) (by positivity)
   have hlm : 0 ≤ Real.log m := Real.log_nonneg hMultiplicityEqBy
   have hl2Impl : (1 : ℝ) / 2 ≤ Real.log 2 := by
@@ -365,7 +365,7 @@ theorem sumLeArithmeticFunction {m : ℕ} (hm : 0 < m) {τ : ℍ} (hτ : τ ∈ 
         rw [hσ1, hσ2, hσ]
         ring
     _ ≤ 10 ^ 4 * ArithmeticFunction.sigma 1 m * Real.log (2 * m) := by
-        rw [differentiableOnEqExp]
+        rw [argumentInProof_397]
         nlinarith [mul_nonneg algebraMapInProof_146 hlm]
 
 end UpperHalfPlaneMatrixGroupsTheory_2

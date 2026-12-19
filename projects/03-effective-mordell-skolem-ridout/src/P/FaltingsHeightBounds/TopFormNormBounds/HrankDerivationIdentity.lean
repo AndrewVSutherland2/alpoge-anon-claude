@@ -243,14 +243,14 @@ private lemma valuationEqPow_3 [NumberField L'] (w' : HeightOneSpectrum (𝓞 L'
     (hπ : w'.valuation L' π = WithZero.exp (-1 : ℤ)) {c : L'} (hc : c ≠ 0) :
     ∃ (k : ℤ) (e : L'), w'.valuation L' e = 1 ∧ c = π ^ k * e := by
   have hvImpl : w'.valuation L' c ≠ 0 := (w'.valuation L').ne_zero_iff.mpr hc
-  have hValueNeZero : π ≠ 0 := by
+  have argumentInProof_428 : π ≠ 0 := by
     rintro rfl; rw [map_zero] at hπ; exact WithZero.exp_ne_zero hπ.symm
   set k := -WithZero.log (w'.valuation L' c)
   refine ⟨k, (π ^ k)⁻¹ * c, ?_, ?_⟩
   · have hpowImpl : WithZero.exp (-1 : ℤ) ^ k = WithZero.exp (WithZero.log (w'.valuation L' c)) := by
       rw [← WithZero.exp_zsmul]; congr 1; simp [k]
     rw [map_mul, map_inv₀, map_zpow₀, hπ, hpowImpl, WithZero.exp_log hvImpl, inv_mul_cancel₀ hvImpl]
-  · rw [← mul_assoc, mul_inv_cancel₀ (zpow_ne_zero _ hValueNeZero), one_mul]
+  · rw [← mul_assoc, mul_inv_cancel₀ (zpow_ne_zero _ argumentInProof_428), one_mul]
 
 private lemma algebraMapIdentity_226 [NumberField L'] {n : ℕ} (u : Fin n → K')
     (w' : HeightOneSpectrum (𝓞 L')) (q : L') (O : ValuationSubring K')
@@ -289,11 +289,11 @@ private lemma algebraMapIdentity_226 [NumberField L'] {n : ℕ} (u : Fin n → K
     · rw [map_mul, MvPolynomial.aeval_C, map_mul, map_zpow₀, mul_assoc]
   obtain ⟨k, U, hU, hU', coneInProof_46⟩ := key p hp0
   obtain ⟨k', V, hV, hV', hCardEqCardLeUniv⟩ := key s hs0
-  have hValueNeZero : algebraMap L' K' π ≠ 0 := by
+  have argumentInProof_428 : algebraMap L' K' π ≠ 0 := by
     rw [map_ne_zero]; rintro rfl; rw [map_zero] at hπ; exact WithZero.exp_ne_zero hπ.symm
   have hV0 : V ≠ 0 := by rintro rfl; rw [mul_zero] at hCardEqCardLeUniv; exact hsuImpl hCardEqCardLeUniv
   refine ⟨k - k', U * V⁻¹, mul_mem hU hV', by rw [mul_inv, inv_inv]; exact mul_mem hU' hV, ?_⟩
-  rw [hy', coneInProof_46, hCardEqCardLeUniv, zpow_sub₀ hValueNeZero]
+  rw [hy', coneInProof_46, hCardEqCardLeUniv, zpow_sub₀ argumentInProof_428]
   field_simp
 
 private lemma isDiscreteValuationRingComap [NumberField L'] {n : ℕ} (u : Fin n → K')
@@ -426,12 +426,12 @@ private lemma padicValNatMemO [NumberField L'] (h : CharZeroPrimeCondition)
     (hrank : ∀ x ∈ O, x⁻¹ ∉ O → ∃ k : ℕ, x ^ k * (algebraMap L' K' q)⁻¹ ∈ O)
     (D : Derivation L' K' K') (hD : ∀ k, D (u k) ∈ ({0, 1} : Set K')) (x : K') (hx : x ≠ 0) :
     (l : K') ^ (if δ < l then 0 else 2 * padicValNat l δ.factorial + 2) * (x⁻¹ * D x) ∈ O := by
-  have hAlgebraMapNeZero : (l : L') ≠ 0 := Nat.cast_ne_zero.mpr hl.ne_zero
+  have argumentInProof_405 : (l : L') ≠ 0 := Nat.cast_ne_zero.mpr hl.ne_zero
   have hValuationEqBy_7 : (l : K') ∈ O := by
     rw [← map_natCast (algebraMap L' K'), hOL]; exact valuationInProof_86.le
   have hl' : (l : K')⁻¹ ∉ O := by
     rw [← map_natCast (algebraMap L' K'), ← map_inv₀, hOL, map_inv₀, not_le]
-    exact one_lt_inv_iff₀.mpr ⟨(w'.valuation L').pos_iff.mpr hAlgebraMapNeZero, valuationInProof_86⟩
+    exact one_lt_inv_iff₀.mpr ⟨(w'.valuation L').pos_iff.mpr argumentInProof_405, valuationInProof_86⟩
   exact h L' K' δ l hl _ O
     (isDiscreteValuationRingComap u w' q O hu hO hOL hq hqw hrank) hfin hδ hValuationEqBy_7 hl' D
     (fun y hy => intermediateFieldMembership u D hD hy)

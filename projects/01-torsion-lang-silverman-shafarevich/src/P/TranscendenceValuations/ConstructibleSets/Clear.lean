@@ -8,11 +8,11 @@ theorem isOpenMemTarget {R : Type} [CommRing R] {C : Set (PrimeSpectrum R)} (h :
     ∃ r ∉ q.asIdeal, ∀ m : PrimeSpectrum R, q ≤ m → r ∉ m.asIdeal → (m ∈ C ↔ q ∈ C) := by
   induction h using IsConstructible.empty_union_induction with
   | open_retrocompact U hU _ =>
-    have totalDegreeIffEval : ∀ m, q ≤ m → m ∈ U → q ∈ U := fun m le hm => ((PrimeSpectrum.le_iff_specializes q m).1 le).mem_open hU hm
+    have argumentInProof_518 : ∀ m, q ≤ m → m ∈ U → q ∈ U := fun m le hm => ((PrimeSpectrum.le_iff_specializes q m).1 le).mem_open hU hm
     by_cases c : q ∈ U
     · obtain ⟨_, ⟨r, rfl⟩, hr, sub⟩ := PrimeSpectrum.isTopologicalBasis_basic_opens.exists_subset_of_mem_open c hU
       exact ⟨r, hr, fun m _ hm => iff_of_true (sub hm) c⟩
-    · exact ⟨1, (Ideal.ne_top_iff_one _).1 q.2.ne_top, fun m le _ => iff_of_false (fun hm => c (totalDegreeIffEval m le hm)) c⟩
+    · exact ⟨1, (Ideal.ne_top_iff_one _).1 q.2.ne_top, fun m le _ => iff_of_false (fun hm => c (argumentInProof_518 m le hm)) c⟩
   | union s _ t _ hs ht =>
     obtain ⟨r, tendstoGtAtTop, hs⟩ := hs
     obtain ⟨r', submoduleSubsetSpan, ht⟩ := ht

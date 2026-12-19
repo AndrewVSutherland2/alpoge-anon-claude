@@ -41,11 +41,11 @@ private lemma powBoundInProof_614 {G G' : ℕ → ℕ} (hL : Lift G G') (g : ℕ
     2 * (6 * (G^[4] g + 1)) * G^[4] g ≤ G' g := by
   have hG := hL.1
   have h₆ : 6 ≤ G^[4] g := hG.up (le_trans (by norm_num) (hG.powBoundInProof_7 g)) (by norm_num)
-  have h₁ : G^[4] g + 1 ≤ G^[5] g := hG.add_memInProof le_rfl (by omega)
-  have h₂ : 6 * (G^[4] g + 1) ≤ G^[6] g := hG.mulLeMax (hG.up h₆ (by norm_num)) h₁
+  have h₁ : G^[4] g + 1 ≤ G^[5] g := hG.add_le_iterate_succ le_rfl (by omega)
+  have h₂ : 6 * (G^[4] g + 1) ≤ G^[6] g := hG.mul_le_iterate_succ (hG.up h₆ (by norm_num)) h₁
   have h₃ : 2 * (6 * (G^[4] g + 1)) ≤ G^[7] g :=
-    hG.mulLeMax (hG.up (show 2 ≤ G^[4] g by omega) (by norm_num)) h₂
-  exact hL.le (hG.mulLeMax h₃ (hG.up le_rfl (by norm_num))) (by norm_num)
+    hG.mul_le_iterate_succ (hG.up (show 2 ≤ G^[4] g by omega) (by norm_num)) h₂
+  exact hL.le (hG.mul_le_iterate_succ h₃ (hG.up le_rfl (by norm_num))) (by norm_num)
 
 theorem mvPolynomialOpensCondition : LiftCondition_173 := by
   classical
@@ -56,12 +56,12 @@ theorem mvPolynomialOpensCondition : LiftCondition_173 := by
   obtain ⟨hEqInProof_35, hBBound_6⟩ := originInProof g F d f β i hf hβ hi
   have hPb : OpensCondition (G (G g)) P := hDiv (G g) F T P (hNe F d f β i hd) hEqInProof_35 hSubringGtMvPolynomial ⟨Q, hPQ⟩
   have hQb : OpensCondition (G (G (G g))) Q :=
-    evenIffTwoDvd (G (G g)) F P Q hSubringGtMvPolynomial.ne_zero hPb (hPQ ▸ hEqInProof_35.mono (hG.bLePow 1 (G g)))
+    evenIffTwoDvd (G (G g)) F P Q hSubringGtMvPolynomial.ne_zero hPb (hPQ ▸ hEqInProof_35.mono (hG.le_iterate 1 (G g)))
   obtain ⟨u₁, w₁, hu₁, hw₁, hb₁⟩ :=
-    hDerivativeIdentity_7 (G (G (G g))) F P Q (hPb.mono (hG.bLePow 1 _)) hQb hcop
+    hDerivativeIdentity_7 (G (G (G g))) F P Q (hPb.mono (hG.le_iterate 1 _)) hQb hcop
   obtain ⟨lamSubmodule, w₂, hu₂, hw₂, hb₂⟩ := hDerivativeIdentity_7 (G g) F T B hEqInProof_35 hBBound_6 (isCoprimeMvPolynomial f β i)
   set K := G^[4] g with hK
-  have hle (j : ℕ) (hj : j ≤ 4) : G^[j] g ≤ K := hG.powLeSize hj le_rfl
+  have hle (j : ℕ) (hj : j ≤ 4) : G^[j] g ≤ K := hG.iterate_mono hj le_rfl
   let p : Fin 6 → F[X] := ![Q, B, u₁, w₁, lamSubmodule, w₂]
   have hp : ∀ j, OpensCondition K (p j) := by
     intro j

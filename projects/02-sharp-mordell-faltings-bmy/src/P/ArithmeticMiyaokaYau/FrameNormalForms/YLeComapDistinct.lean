@@ -7,7 +7,7 @@ noncomputable section
 
 namespace Arithmetic.Parshin.SlopeInequality.MatrixAddRightEmbeddingData
 
-open Module FunctionFieldCurves SpecialisationHeights UnivFilterCondition DataImpl DynamicalSetting Filter
+open Module FunctionFieldCurves SpecialisationHeights UnivFilterCondition BranchFrames DynamicalSetting Filter
 
 variable {g s M N : ℕ}
 
@@ -32,7 +32,7 @@ theorem MatrixInProof.logGtComapDistinct (mapMulMulNeZeroEq : SpecialisationHeig
 
 section Base
 
-variable (k : SchemeBranchSmoothCurveIntegralData) (branchInProof_27 : GenusConditionMatrixCondition) (mapMulMulNeZeroEq : SpecialisationHeights.ModelCondition) (sp : UnivFilterCondition.ModelCondition) (re : RegularImpl) (evalIdentity_4 : PointsImpl) (ixImpl : CardCarrier)
+variable (k : SchemeBranchSmoothCurveIntegralData) (branchInProof_27 : GenusConditionMatrixCondition) (mapMulMulNeZeroEq : SpecialisationHeights.ModelCondition) (sp : UnivFilterCondition.ModelCondition) (re : RegularImpl) (evalIdentity_4 : EvalAtPlaces) (ixImpl : CardCarrier)
   {L Ω F : Type} [Field L] [Field Ω] [Field F] [Algebra L Ω] [Algebra Ω F] [IrreducibleSubmoduleCondition Ω F] {t : Ω} (hB : ElimInrCondition L t)
   {D : FramePlaceDimDimData Ω F g s M} (h : D.InjOnSubmoduleCondition N)
 include k branchInProof_27 mapMulMulNeZeroEq sp re evalIdentity_4 ixImpl hB h
@@ -126,7 +126,7 @@ theorem aMemIntermediateField (no : GenusConditionCondition) (existsAnalyticAtMu
 
 end Base
 
-theorem yLeComapDistinct (cl : CardInjectiveSupportMonomialPrimes) (re : RegularImpl) (evalIdentity_4 : PointsImpl) (toPArithmeticAction : TruncCarrier) (inrLeValuation : AbsoluteValuePlaceCondition) (sp : UnivFilterCondition.ModelCondition) (valuationSubringInProof_3 : FrameGenusCondition)
+theorem yLeComapDistinct (cl : CardInjectiveSupportMonomialPrimes) (re : RegularImpl) (evalIdentity_4 : EvalAtPlaces) (toPArithmeticAction : TruncCarrier) (inrLeValuation : AbsoluteValuePlaceCondition) (sp : UnivFilterCondition.ModelCondition) (valuationSubringInProof_3 : FrameGenusCondition)
     {K : Type} [Field K] [Algebra AlgebraicClosureCarrier K] [IrreducibleSubmoduleCondition AlgebraicClosureCarrier K] {D : FramePlaceDimDimData AlgebraicClosureCarrier K g s M} (h : D.InjOnSubmoduleCondition N)
     (v : AbsoluteValue AlgebraicClosureCarrier ℝ) (hvImpl : IsNonarchimedean v) {y : ℝ} (hy : ValFrameCondition g v D.X D.b N y) : y ≤ D.matrixEqAeval.comapDistinct v := by
   have pt {w r : ℕ} (h0 : 0 < w) (h1 : w ≤ 32) {f : Fin r → K} (hf : BijectiveOfRealCondition D.X w f) (x : AtTopCondition_4 r M) : ∃ c,

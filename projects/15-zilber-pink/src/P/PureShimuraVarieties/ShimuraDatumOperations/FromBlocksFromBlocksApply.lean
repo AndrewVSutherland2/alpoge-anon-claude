@@ -166,37 +166,37 @@ def matrixZModEqEval (b : Fin B.DsImpl.n → SiegelModularVarieties.matrixSymple
 theorem subgroupZModEqFromBlocks (b : Fin B.DsImpl.n → SiegelModularVarieties.matrixSymplecticGroup g ℤ) (F : Type) [CommRing F] (x x') :
     matrixZModEqEval b F (AdelicGaloisAction.degreeOfEqMinpoly B.e x x') = fromBlocks (fromBlocks (AdelicGaloisAction.arithmeticActionSubring.rangeInclusion F b x) 0 0 (ad B.D.L F x')) 0 0 0 := by
   rw [matrixZModEqEval, Fintype.linearCombination_apply, ← B.e.sum_comp, AdelicGaloisAction.arithmeticActionSubring.rangeInclusionCast, ad]
-  ext ((i | i) | i) ((k | k) | k) <;> simp [Matrix.sum_apply, AdelicGaloisAction.SubmoduleSystem.inlIdentity_8, AdelicGaloisAction.SubmoduleSystem.inrIdentity_3]
+  ext ((i | i) | i) ((k | k) | k) <;> simp [Matrix.sum_apply, AdelicGaloisAction.ShimuraDatumOperations.inlIdentity_8, AdelicGaloisAction.ShimuraDatumOperations.inrIdentity_3]
 
 theorem fromBlocksMembership (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonicalHeightsAddBoundGraphData) (j : Jb) {L M : ℕ} (G : AddSubmonoidAevalCondition B r L M) {d e : Type} [Fintype d] [Fintype e] {h : MvPolynomial d ℂ}
-    {S : Set (inrIdentitySubmodule G.aMemIntermediateField d e)} {Γ} {𝔥 : Submodule ℂ (MonodromyFramework.matrixSymplecticGroup G.aMemIntermediateField ℂ)} (evalEqFderiv : MvPolynomialSubgroupMemZeroLocusData h S Γ) (cn : IsConnected S) (lie : SubmoduleSubmonoidMatrixCondition_5 𝔥)
-    (matrixEqExp : ∀ γ ∈ Γ, NotInPrimeSubalgebraCondition 𝔥 (castMatrixMatrix ℂ γ)) (detEqFromCols : ∀ b ∈ 𝔥, ∃ b₁ b₂, b = fromBlocks b₁ 0 0 b₂) :
+    {S : Set (inrIdentitySubmodule G.aMemIntermediateField d e)} {Γ} {𝔥 : Submodule ℂ (MonodromyFramework.matrixSymplecticGroup G.aMemIntermediateField ℂ)} (argumentInProof_463 : MvPolynomialSubgroupMemZeroLocusData h S Γ) (cn : IsConnected S) (lie : SubmoduleSubmonoidMatrixCondition_5 𝔥)
+    (matrixEqExp : ∀ γ ∈ Γ, NotInPrimeSubalgebraCondition 𝔥 (castMatrixMatrix ℂ γ)) (argumentInProof_458 : ∀ b ∈ 𝔥, ∃ b₁ b₂, b = fromBlocks b₁ 0 0 b₂) :
     ∃ U : CoeffConstantZeroCondition B.E.n, (∀ p ∈ S, B.E.SubSubmoduleCondition U (B.filterInProof_4 (G.mvPolynomialEqAeval p.2.1)) ∧ ∀ q ∈ S, B.filterInProof_4 (G.mvPolynomialEqAeval q.2.1) ∈ B.E.submoduleSubmodule U (B.filterInProof_4 (G.mvPolynomialEqAeval p.2.1))) ∧
       ∀ k : CoeffConstantZeroCondition B.D.n, B.D.aevalEqPolynomial k = k → (∀ a ∈ k, AdelicGaloisAction.degreeOfEqMinpoly B.e 0 a ∈ U) → ∀ z ∈ submoduleInProof_2 k, fromBlocks 0 0 0 (ad B.D.L ℂ (comapIdentity z)) ∈ 𝔥 := by
   obtain ⟨R, r1, r2, addBound⟩ := fromBlocksEqCardIdentity a x j G
   obtain ⟨b, -, minpolyIdentity⟩ := AdelicGaloisAction.arithmeticActionSubring.rangeInclusionIdentity B.singleIdentity_6
-  have nonnegativeStarIdentity : ∀ p ∈ S, p.2.1 ∈ G.aMemIntermediateField.X := fun p hp => (evalEqFderiv.mem p hp).2 1 (one_mem _)
+  have nonnegativeStarIdentity : ∀ p ∈ S, p.2.1 ∈ G.aMemIntermediateField.X := fun p hp => (argumentInProof_463.mem p hp).2 1 (one_mem _)
   have eK : ∀ p ∈ S, matrixZModEqEval b ℝ (B.filterInProof_4 (G.mvPolynomialEqAeval p.2.1)) = (2 : ℝ)⁻¹ • R.K p.2.1 := fun p hp => by
     rw [r2, SubmoduleFinAttributeCandData.filterInProof_4, subgroupZModEqFromBlocks, minpolyIdentity.ofRealIdentity (OptimalSubvarieties.rankLeMinpoly (G.mvPolynomialEqAeval p.2.1).1) (nonnegativeStarIdentity p hp).1.2]
     simp only [fromBlocks_smul, smul_zero, inv_smul_smul₀ (two_ne_zero' ℝ)]
   obtain ⟨U, u1, primrecGtUnpair⟩ := sMemEval B.E Γ R.ρ (matrixZModEqEval b ℚ) (matrixZModEqEval b ℝ) (B := (fun p => B.filterInProof_4 (G.mvPolynomialEqAeval p.2.1)) '' S) (fun y y' e => by
-      obtain ⟨y₁, y₂, rfl⟩ := AdelicGaloisAction.SubmoduleSystem.uIdentity_2 B.e y
-      obtain ⟨famZMod_33, y₂', rfl⟩ := AdelicGaloisAction.SubmoduleSystem.uIdentity_2 B.e y'
+      obtain ⟨y₁, y₂, rfl⟩ := AdelicGaloisAction.ShimuraDatumOperations.uIdentity_2 B.e y
+      obtain ⟨famZMod_33, y₂', rfl⟩ := AdelicGaloisAction.ShimuraDatumOperations.uIdentity_2 B.e y'
       simp only [subgroupZModEqFromBlocks, fromBlocks_inj] at e
       rw [minpolyIdentity.injectiveRangeInclusion e.1.1, injectiveLieAlgebra B.D.mem e.1.2.2.2]) (fun y y' => by
-      obtain ⟨y₁, y₂, rfl⟩ := AdelicGaloisAction.SubmoduleSystem.uIdentity_2 B.e y
-      obtain ⟨famZMod_33, y₂', rfl⟩ := AdelicGaloisAction.SubmoduleSystem.uIdentity_2 B.e y'
-      simp only [B.prodIdentity_2.1, AdelicGaloisAction.SubmoduleSystem.surjectiveMulVecEq, subgroupZModEqFromBlocks, fromBlocksIdentity_2, minpolyIdentity.colIdentity, mulIdentity_3, sub_eq_add_neg, fromBlocks_neg, fromBlocks_add, neg_zero,
+      obtain ⟨y₁, y₂, rfl⟩ := AdelicGaloisAction.ShimuraDatumOperations.uIdentity_2 B.e y
+      obtain ⟨famZMod_33, y₂', rfl⟩ := AdelicGaloisAction.ShimuraDatumOperations.uIdentity_2 B.e y'
+      simp only [B.prodIdentity_2.1, AdelicGaloisAction.ShimuraDatumOperations.surjectiveMulVecEq, subgroupZModEqFromBlocks, fromBlocksIdentity_2, minpolyIdentity.colIdentity, mulIdentity_3, sub_eq_add_neg, fromBlocks_neg, fromBlocks_add, neg_zero,
         add_zero, mul_zero])
     (fun f y => by
       have : ∀ (t : ℝ) (n : ℤ), f (t * n) = f t * n := fun t n => by rw [mul_comm, ← zsmul_eq_mul, map_zsmul, zsmul_eq_mul, mul_comm]
       rw [matrixZModEqEval, matrixZModEqEval, Fintype.linearCombination_apply, Fintype.linearCombination_apply, map_sum]
       exact Finset.sum_congr rfl fun i _ => Matrix.ext fun l m => this _ _)
     (by rintro _ ⟨p, hp, rfl⟩; exact (B.prodIdentity_2.2.1 _ _).2 ⟨minpolyIdentity.bij.1 (nonnegativeStarIdentity p hp).1.2, (G.c.bij.1 _ (nonnegativeStarIdentity p hp).2).1⟩)
-    (fun γ hγ => Set.forall_mem_image.2 fun p hp => ⟨_, ⟨_, evalEqFderiv.intermediateFieldAlgebraicNumbers γ hγ p hp, rfl⟩, by
-      rw [eK _ (evalEqFderiv.intermediateFieldAlgebraicNumbers γ hγ p hp), eK p hp, mul_smul_comm, smul_mul_assoc, ← addBound γ _ (nonnegativeStarIdentity p hp)]
+    (fun γ hγ => Set.forall_mem_image.2 fun p hp => ⟨_, ⟨_, argumentInProof_463.intermediateFieldAlgebraicNumbers γ hγ p hp, rfl⟩, by
+      rw [eK _ (argumentInProof_463.intermediateFieldAlgebraicNumbers γ hγ p hp), eK p hp, mul_smul_comm, smul_mul_assoc, ← addBound γ _ (nonnegativeStarIdentity p hp)]
       rfl⟩) (Set.forall_mem_image.2 fun p hp => Set.forall_mem_image.2 fun q hq => by
-      obtain ⟨s, t, b1Impl, b2Impl⟩ := MonodromyFramework.keyHconn MonodromyFramework.inlInrSubmoduleMatrix_3 MonodromyFramework.inlInrSubmoduleMatrix_2 (MonodromyFramework.centerInvariant MonodromyFramework.inlInrSubmoduleMatrix_3 MonodromyFramework.submoduleMatrix_74 MonodromyFramework.fillInProof MonodromyFramework.hconnLocSubmoduleMatrix_2 MonodromyFramework.hconnLocSubmoduleMatrix) _ d e h S Γ evalEqFderiv cn _ R p hp q hq
+      obtain ⟨s, t, b1Impl, b2Impl⟩ := MonodromyFramework.keyHconn MonodromyFramework.inlInrSubmoduleMatrix_3 MonodromyFramework.inlInrSubmoduleMatrix_2 (MonodromyFramework.centerInvariant MonodromyFramework.inlInrSubmoduleMatrix_3 MonodromyFramework.submoduleMatrix_74 MonodromyFramework.fillInProof MonodromyFramework.hconnLocSubmoduleMatrix_2 MonodromyFramework.hconnLocSubmoduleMatrix) _ d e h S Γ argumentInProof_463 cn _ R p hp q hq
       refine ⟨s, fun i => 2⁻¹ * t i, b1Impl, fun b => ?_⟩
       simp only [eK p hp, eK q hq, ← smul_sub, smul_mul_assoc, mul_smul_comm, b2Impl, Finset.smul_sum, smul_smul])
   refine ⟨U, fun p hp => ⟨(u1 _ ⟨p, hp, rfl⟩).1, fun q hq => (u1 _ ⟨p, hp, rfl⟩).2 ⟨q, hq, rfl⟩⟩, fun k pf hk => ?_⟩
@@ -248,7 +248,7 @@ theorem fromBlocksMembership (a : SubmoduleFrameSubalgebraEmbGraphData) (x : Lie
       obtain ⟨y, hy, y', hy', rfl⟩ := hy
       rw [mulIdentity_3, map_sub, map_mul, map_mul]
       refine step y hy 4 0 _ (fun _ _ _ => rfl) fun t ht => ?_
-      obtain ⟨t₁, t₂, rfl⟩ := detEqFromCols t ht
+      obtain ⟨t₁, t₂, rfl⟩ := argumentInProof_458 t ht
       have := out _ (neg_mem (differentialEqAevalAeval pf (low 𝔥) (fun y hy s b ⟨b₁, h1, h2⟩ => step y hy s b₁ b h1 fun t ht => lie t ht _ h2) 4 y' hy' 0 t₂
         ⟨t₁, fun i k e => by have := eNNRealLeMul i; omega, ht⟩))
       rwa [fromBlocksIdentity_2, fromBlocksIdentity_2, sub_eq_add_neg, fromBlocks_neg, fromBlocks_add, mul_zero, zero_mul, add_neg_cancel, add_neg_cancel,

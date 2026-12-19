@@ -7,7 +7,7 @@ namespace Arithmetic.FunctionFieldCurves.Height
 open Module LieDerivativeTraces LtAddOneIffSmulDivAssocTheory
 open scoped NNReal Classical
 
-theorem hsizePowBound : AbcRelativeFixedDegreeCondition_2 := by
+theorem hsizePowBound : VolumeDropAtPointOfSteps := by
   intro hC hA hB hAnalyticAtLeMax hL L Ω F _ _ _ _ _ _ t ht hg C x h hh E hE
   obtain ⟨μ, hμ, mvPolynomialInProof_1025, rfl⟩ := hh
   have hM := hA.mean L Ω t ht
@@ -58,7 +58,7 @@ theorem hsizePowBound : AbcRelativeFixedDegreeCondition_2 := by
     · exact zpow_ne_zero _ (hμ0 b) h1
   obtain ⟨φ, hφ⟩ : ∃ φ : FieldPointAbsoluteValueStrictData L t → ℝ≥0, φ = fun b => C.ν m b (u r) * (μ b ^ 3) ^ j * (b.1 a)⁻¹ :=
     ⟨_, rfl⟩
-  have hConstantCoeffEqZero : ∀ b, φ b ≠ 0 := fun b => by
+  have argumentInProof_407 : ∀ b, φ b ≠ 0 := fun b => by
     rw [hφ]
     exact mul_ne_zero (mul_ne_zero (realInProof_32 b) (pow_ne_zero _ (pow_ne_zero _ (hμ0 b)))) (inv_ne_zero (hba b))
   have hProduct_2 : (fun b => logLeNatAbs (φ b)) =
@@ -118,7 +118,7 @@ theorem hsizePowBound : AbcRelativeFixedDegreeCondition_2 := by
   have hex : ∃ v ∈ C.X.R (m + 3 * j) (-E), l v ≠ 0 := by
     obtain ⟨v, hvImpl, hv'⟩ := prodGtNeZero hC hAnalyticAtLeMax C.X x (m + 3 * j) E (hdegImpl _ (by omega))
     exact ⟨v, hvImpl, by rw [hlq]; exact hv'⟩
-  have key := ((hL L Ω t ht F (C.ν (m + 3 * j)) _ l φ hAddIdentity_273 hex hConstantCoeffEqZero).2 subalgebraInProof_272).2 hwit
+  have key := ((hL L Ω t ht F (C.ν (m + 3 * j)) _ l φ hAddIdentity_273 hex argumentInProof_407).2 subalgebraInProof_272).2 hwit
   have hkerImpl : C.X.R (m + 3 * j) (-E) ⊓ LinearMap.ker l = C.X.R (m + 3 * j) (-(E + Finsupp.single x 1)) := by
     ext q
     rw [Submodule.mem_inf, LinearMap.mem_ker, hlq, finsuppIffProdGt hC hAnalyticAtLeMax]

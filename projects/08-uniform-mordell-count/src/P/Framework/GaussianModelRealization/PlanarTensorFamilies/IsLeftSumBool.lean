@@ -9,9 +9,9 @@ noncomputable section
 namespace ArithmeticProofFramework.FlatRealization.BlankFlatTheory
 open Flat (Vleft)
 
-def aevalMembership (L : Type) [DecidableEq L] : Finset (weierstrassCurveSubmodule L) := {.o, .z}
+def aevalMembership (L : Type) [DecidableEq L] : Finset (ExtendedLeg L) := {.o, .z}
 
-theorem aevalMembershipMembership {L : Type} [DecidableEq L] : weierstrassCurveSubmodule.o ∈ aevalMembership L := by simp [aevalMembership]
+theorem aevalMembershipMembership {L : Type} [DecidableEq L] : ExtendedLeg.o ∈ aevalMembership L := by simp [aevalMembership]
 
 theorem PostCarrier_2.hLeVleft (H : PostCarrier_2) {h : ℝ} (hh : 0 ≤ h) (s : ℝ) : h ≤ Vleft fun v : aevalMembership H.L => H.surjectiveIffValuation h s v :=
   (distEqT hh).ge.trans (distLeVleft (fun v : aevalMembership H.L => H.surjectiveIffValuation h s v) ⟨.o, aevalMembershipMembership⟩ ⟨.z, by simp [aevalMembership]⟩)
@@ -35,22 +35,22 @@ open Classical in
 
 theorem addBound_166 (A : subringInProof_5 H K) (α : A.O → ℕ) (β : A.Z → ℕ) (e : ℕ) (he : ∀ a b k x, A.T a b k x ≠ 0 → e ≤ α a + β b)
     (hG : 0 < G) : (A.aevalEqRange fun a b => α a + β b = e).ex F h s G ≤ A.ex F h s G := by
-  let g : ∀ v, (A.recZMod h s).X v → ℕ := weierstrassCurveSubmodule.rec α β (fun _ => 0) fun _ _ => 0
+  let g : ∀ v, (A.recZMod h s).X v → ℕ := ExtendedLeg.rec α β (fun _ => 0) fun _ _ => 0
   have hg : ∀ x : ∀ v, (A.recZMod h s).X v, ∑ v, g v (x v) = α (x .o) + β (x .z) := fun x => by
-    rw [weierstrassCurveSubmodule.sum_eq]
+    rw [ExtendedLeg.sum_eq]
     simp [g]
   have := (sumIdentity_103 (A.recZMod h s) g e fun x hx => hg x ▸ he _ _ _ _ hx).sumLeCard F hG
   simp only [hg] at this
   convert this using 1
-  refine congrArg (fun T => ((A.recZMod h s).evalIffShift T).ex F G) (funext fun x => ?_)
+  refine congrArg (fun T => ((A.recZMod h s).withTensor T).ex F G) (funext fun x => ?_)
   exact ite_congr rfl (fun _ => rfl) fun _ => rfl
 
 def lab (A B : subringInProof_5 H K) (h s : ℝ) : ∀ v, ((A ⊞ B).recZMod h s).X v → Bool :=
-  weierstrassCurveSubmodule.rec Sum.isLeft Sum.isLeft (fun _ => true) fun _ _ => true
+  ExtendedLeg.rec Sum.isLeft Sum.isLeft (fun _ => true) fun _ _ => true
 
 theorem recZModAevalMembership (A B : subringInProof_5 H K) (h s : ℝ) : ((A ⊞ B).recZMod h s).ExpMulCondition_2 (aevalMembership H.L) (lab A B h s) := by
   intro x hx
-  obtain ⟨a, b, k, x, rfl⟩ := weierstrassCurveSubmodule.pointsNeMvPolynomial x
+  obtain ⟨a, b, k, x, rfl⟩ := ExtendedLeg.pointsNeMvPolynomial x
   have hab : a.isLeft = b.isLeft := by
     rcases a with a | a <;> rcases b with b | b <;> first | rfl | exact absurd rfl hx
   intro u hu v hvImpl
@@ -94,13 +94,13 @@ theorem addBound_182 (A B : subringInProof_5 H K) (hG : 0 < G) (hV : Vleft (H.su
     funext x
     rw [Fintype.sum_bool]
     cases hx : (x .o).isLeft <;> simp [T, hx]
-  have := kroneckerMapTraceEnd.hasSumGtFactorial F ((A ⊞ B).recZMod h s) T hG hV
+  have := WeightedLabelledTensor.hasSumGtFactorial F ((A ⊞ B).recZMod h s) T hG hV
   rw [hT, Fintype.sum_bool] at this
   exact this.trans (add_le_add ((isLeftIdentity_4 A B).sumLeCard F hG) ((isLeftIdentity_3 A B).sumLeCard F hG))
 
 theorem addBound_160 (A B : subringInProof_5 H K) (hG : 0 < G) (hh : G ≤ h) :
     A.ex F h s G + B.ex F h s G ≤ (A ⊞ B).ex F h s G := by
-  have := kroneckerMapTraceEnd.sumBound_33 F ((A ⊞ B).recZMod h s) (aevalMembership H.L) (lab A B h s) (recZModAevalMembership A B h s) aevalMembershipMembership hG
+  have := WeightedLabelledTensor.sumBound_33 F ((A ⊞ B).recZMod h s) (aevalMembership H.L) (lab A B h s) (recZModAevalMembership A B h s) aevalMembershipMembership hG
     (hh.trans (H.hLeVleft (hG.le.trans hh) s))
   rw [Fintype.sum_bool] at this
   exact (add_le_add ((isLeftIdentity_6 A B).sumLeCard F hG) ((isLeftIdentity_5 A B).sumLeCard F hG)).trans this

@@ -8,11 +8,11 @@ open ValuationHeightToolkit (totalDegreeEqAeval)
 variable {κ : Type} [Field κ]
 
 variable {Ω : Type} [Field Ω] [Algebra κ Ω]
-theorem isAlgebraicInProof_57 {O R : IntermediateField κ Ω} (lt : O < R) (proveClosedDistanceConstraints : ∀ a ∈ R, IsAlgebraic O a → a ∈ O)
+theorem isAlgebraicInProof_57 {O R : IntermediateField κ Ω} (lt : O < R) (argumentInProof_154 : ∀ a ∈ R, IsAlgebraic O a → a ∈ O)
     (polynomialMvPolynomial : ∀ a : Fin 3 → Ω, (∀ i, a i ∈ R) → ¬ AlgebraicIndependent κ a) {u w : Ω} (hu : u ∈ O) (hw : w ∈ O)
     (submoduleInProof_36 : Transcendental κ u) : IsAlgebraic κ⟮u⟯ w := by
   by_contra t1
-  refine lt.not_ge fun a ha => proveClosedDistanceConstraints a ha (by_contra fun t2 => ?_)
+  refine lt.not_ge fun a ha => argumentInProof_154 a ha (by_contra fun t2 => ?_)
   have i1Impl : AlgebraicIndependent κ fun o : Option Unit => o.elim w fun _ => u :=
     AlgebraicIndependent.option_iff.2 ⟨algebraicIndependent_unique_type_iff.2 submoduleInProof_36,
       fun h => t1 (IntermediateField.isAlgebraic_adjoin_iff.2 (by rwa [Set.range_const] at h))⟩

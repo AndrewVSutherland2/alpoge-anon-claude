@@ -16,7 +16,7 @@ variable {X : Type} [MetricSpace X] [MulAction mixedRenamingGroup X] [IsIsometri
   {Γ G : Type} [Fintype Γ] [AddCommGroup G] [Fintype G]
 
 theorem distLeMul_105 {I J : Finset MixedAlphabetIndex} (hIJ : Disjoint I J) {T : MixedSampleSpace → Γ}
-    (hT : (FamElimInrDepNilData.cardLeMul I).Is T) {A : MixedSampleSpace → G} (hA : IsUniformLocal A) (dependsOnInProof_17 : DependsOn A (J : Set MixedAlphabetIndex))
+    (hT : (RenamedBlock.ofFinset I).Is T) {A : MixedSampleSpace → G} (hA : IsUniformLocal A) (dependsOnInProof_17 : DependsOn A (J : Set MixedAlphabetIndex))
     {ι : Γ → G} (hι : Function.Injective ι) {ς : mixedRenamingGroup} (renamingInProof_10 : Renaming ς.1 (I ∪ J)) (hLocEqT : moveVar ς T = T)
     (hLocEqAdd_2 : moveVar ς A = fun ω => A ω + ι (T ω)) {u : X} (hu : RenamingDisjointCondition I u) {δ : ℝ} (hδ : dist (ς • u) u ≤ δ)
     {g : mixedRenamingGroup} (hg : moveVar g T = T) : dist (g • u) u ≤ 4 * δ := by
@@ -39,7 +39,7 @@ theorem distLeMul_105 {I J : Finset MixedAlphabetIndex} (hIJ : Disjoint I J) {T 
   exact key
 
 theorem submoduleMatrix_160 {I J : Finset MixedAlphabetIndex} (hIJ : Disjoint I J) {T : MixedSampleSpace → Γ}
-    (hT : (FamElimInrDepNilData.cardLeMul I).Is T) {A : MixedSampleSpace → G} (hA : IsUniformLocal A) (dependsOnInProof_17 : DependsOn A (J : Set MixedAlphabetIndex))
+    (hT : (RenamedBlock.ofFinset I).Is T) {A : MixedSampleSpace → G} (hA : IsUniformLocal A) (dependsOnInProof_17 : DependsOn A (J : Set MixedAlphabetIndex))
     {ι : Γ → G} (hι : Function.Injective ι) {ς : mixedRenamingGroup} (renamingInProof_10 : Renaming ς.1 (I ∪ J)) (hLocEqT : moveVar ς T = T)
     (hLocEqAdd_2 : moveVar ς A = fun ω => A ω + ι (T ω)) {u : X} (hu : RenamingDisjointCondition I u) (h : ς • u = u) : IsFixedByStabilizer T u := by
   intro g hg
@@ -48,13 +48,13 @@ theorem submoduleMatrix_160 {I J : Finset MixedAlphabetIndex} (hIJ : Disjoint I 
 
 end IntermediateFieldAlgebraicCondition_2
 
-section CondSuccCondition
+section Auxiliary
 
 variable {X : Type} [MetricSpace X] [RadialMetricAction X] [IsCompleteCAT0 X] [MulAction mixedRenamingGroup X] [IsIsometricSMul mixedRenamingGroup X]
   [SMulCommClass mixedRenamingGroup ℝ≥0 X] {Γ G : Type} [Fintype Γ] [AddCommGroup G] [Fintype G]
 
 theorem distLeMul_66 {I J : Finset MixedAlphabetIndex} (hIJ : Disjoint I J) {T : MixedSampleSpace → Γ}
-    (hT : (FamElimInrDepNilData.cardLeMul I).Is T) {A : MixedSampleSpace → G} (hA : IsUniformLocal A) (dependsOnInProof_17 : DependsOn A (J : Set MixedAlphabetIndex))
+    (hT : (RenamedBlock.ofFinset I).Is T) {A : MixedSampleSpace → G} (hA : IsUniformLocal A) (dependsOnInProof_17 : DependsOn A (J : Set MixedAlphabetIndex))
     {ι : Γ → G} (hι : Function.Injective ι) {ς : mixedRenamingGroup} (renamingInProof_10 : Renaming ς.1 (I ∪ J)) (hLocEqT : moveVar ς T = T)
     (hLocEqAdd_2 : moveVar ς A = fun ω => A ω + ι (T ω)) {u : X} (hu : RenamingDisjointCondition I u) {δ : ℝ} (hδ : dist (ς • u) u ≤ δ) :
     dist u (projFixedByStabilizer T u) ≤ 4 * δ := by
@@ -83,6 +83,6 @@ theorem distLeMul_66 {I J : Finset MixedAlphabetIndex} (hIJ : Disjoint I J) {T :
     _ = dist p u := dist_comm _ _
     _ ≤ 4 * δ := hpu
 
-end CondSuccCondition
+end Auxiliary
 
 end ArtinLSeries.FamilyOperations

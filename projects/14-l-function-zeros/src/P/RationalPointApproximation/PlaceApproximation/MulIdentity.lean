@@ -8,7 +8,7 @@ noncomputable section
 
 namespace ArtinLSeries.PlaceApproximation
 
-open ArithmeticProofFramework ArithmeticProofFramework.RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field ArtinLSeries.PlaceApproximation.ClosedImpl
+open ArithmeticProofFramework ArithmeticProofFramework.RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field ArtinLSeries.PlaceApproximation.UnitLatticeChange
 open scoped NNReal NumberField
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {h : SubmoduleMaskElimMaskData L} {p : valuationSubringInProof L}
@@ -44,7 +44,7 @@ theorem MvPolynomialSmallAevalIsLeftData.mulIdentity_555 {IntegralIdentityLogCon
       refine ⟨⟨s.logDetEqMax ++ [z], ?_, ?_, ?_⟩, ?_, ?_, ?_, ?_⟩
       · intro w hw
         rcases List.mem_append.1 hw with hw | hw
-        · exact s.comapSubmodule_5 w hw
+        · exact s.firstMoment_eq_zero w hw
         · rw [List.mem_singleton.1 hw]
           exact hc
       · intro w hw

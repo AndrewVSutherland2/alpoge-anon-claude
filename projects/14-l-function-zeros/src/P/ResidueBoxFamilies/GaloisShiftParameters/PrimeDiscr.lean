@@ -1,19 +1,19 @@
 module
 
-public import P.ResidueBoxFamilies.GaloisShiftParameters.ArtinLSeries5
+public import P.ResidueBoxFamilies.GaloisShiftParameters.FrobeniusCorrelationBound
 public import P.ResidueBoxFamilies.GaloisShiftParameters.TendstoLogAtTopOneLeRpow
 public import P.ResidueBoxFamilies.GaloisShiftParameters.ToNat
-public import P.ResidueBoxFamilies.GaloisShiftParameters.ArtinLSeries3
+public import P.ResidueBoxFamilies.GaloisShiftParameters.FiniteFieldAffineSums
 
 @[expose] public section
 
 noncomputable section
 
 namespace ArtinLSeries
-open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field.QuantitativeImpl Filter
+open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field.GaloisPrimeEstimates Filter
 variable (L : Type) [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem primeDiscr_3 (hw : ZeroFreeHalfPlane.Field.QuantitativeImpl.AlgebraMapCondition_11 L) (hh : ZeroFreeHalfPlane.Field.QuantitativeImpl.NeZeroMeasurableConditionCondition L) (hc : QuantitativeCondition_3 L)
+theorem primeDiscr_3 (hw : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.AlgebraMapCondition_11 L) (hh : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) (hc : QuantitativeCondition_3 L)
     (hl : QuantitativeLogCondition L) : PowerSeriesCondition (ZeroFreeHalfPlane.frobeniusWeight L) := by
   classical
   intro β filterInProof_54 hAddBound_15
@@ -105,7 +105,7 @@ theorem primeDiscr_3 (hw : ZeroFreeHalfPlane.Field.QuantitativeImpl.AlgebraMapCo
       rw [galoisField_2]
       exact_mod_cast hm2Impl
     linarith
-  obtain ⟨hAevalEqZero, conjInProof_2, hcnt, hcTImpl, hsq⟩ := hcountImpl NF hPowEqLeCeil_18 hPowEqBy_257
+  obtain ⟨argumentInProof_403, conjInProof_2, hcnt, hcTImpl, hsq⟩ := hcountImpl NF hPowEqLeCeil_18 hPowEqBy_257
   have listHeightLog : 0 < h := by linarith
   let g : TendstoFinsetSumCondition := ⟨h, η, K, listHeightLog, hValueNonneg_21, hLe_62⟩
   set q : ℕ := ⌈Real.exp (x ^ 2)⌉₊ with rangePolynomial_2
@@ -183,7 +183,7 @@ theorem primeDiscr_3 (hw : ZeroFreeHalfPlane.Field.QuantitativeImpl.AlgebraMapCo
   have hok : SubTranscendentalCondition.SubalgebraBoundGSuppLogPosStartData D naturalInProof_56 K₀ η β :=
     ⟨hValueNonneg_21, hgleImpl, hByIdentity_781, hByIdentity_535, hByIdentity_563, by linarith, hLogIdentity_3, by linarith⟩
   let φ : (L ≃ₐ[ℚ] L) → ℕ → ℕ → ℕ → ℝ := fun τ b n j =>
-    if hAlgOfSize n then SubTranscendentalCondition.cardInProof_34 (fun n => Fin (D.CutOutInWeightContainsSpecial n)) (SubTranscendentalCondition.artinLSeries_18 D naturalInProof_56) D.ρ τ b n j
+    if hAlgOfSize n then SubTranscendentalCondition.cardInProof_34 (fun n => Fin (D.CutOutInWeightContainsSpecial n)) (SubTranscendentalCondition.revCoeff D naturalInProof_56) D.ρ τ b n j
     else 0
   have hT0Impl : powerSeries ≤ Real.log x := by
     have := Real.log_le_log (Real.exp_pos powerSeries) hExpEqLeTrans_3; rwa [Real.log_exp] at this
@@ -212,7 +212,7 @@ theorem primeDiscr_3 (hw : ZeroFreeHalfPlane.Field.QuantitativeImpl.AlgebraMapCo
         exact hn2
     have hsum : ∑ k ∈ Finset.range (⌊β / η⌋₊ + 1), φ τ b n k =
         ∑ k ∈ Finset.range (⌊β / η⌋₊ + 1),
-          SubTranscendentalCondition.cardInProof_34 (fun n => Fin (D.CutOutInWeightContainsSpecial n)) (SubTranscendentalCondition.artinLSeries_18 D naturalInProof_56) D.ρ τ b n k :=
+          SubTranscendentalCondition.cardInProof_34 (fun n => Fin (D.CutOutInWeightContainsSpecial n)) (SubTranscendentalCondition.revCoeff D naturalInProof_56) D.ρ τ b n k :=
       Finset.sum_congr rfl fun k _ => if_pos hn
     have hJImpl : naturalInProof_56 ≤ ⌊β / η⌋₊ + 1 := by
       have h1 : (naturalInProof_56 : ℝ) ≤ β / η := by
@@ -251,7 +251,7 @@ theorem primeDiscr_3 (hw : ZeroFreeHalfPlane.Field.QuantitativeImpl.AlgebraMapCo
           ← Real.rpow_def_of_pos hx0] at h2
         exact h2
     have hcs : belowHsupp η φ lab num start = belowHsupp η
-        (SubTranscendentalCondition.cardInProof_34 (fun n => Fin (D.CutOutInWeightContainsSpecial n)) (SubTranscendentalCondition.artinLSeries_18 D naturalInProof_56) D.ρ) lab num start := by
+        (SubTranscendentalCondition.cardInProof_34 (fun n => Fin (D.CutOutInWeightContainsSpecial n)) (SubTranscendentalCondition.revCoeff D naturalInProof_56) D.ρ) lab num start := by
       funext τ u
       unfold belowHsupp
       refine Finset.sum_congr rfl fun i _ => ?_
@@ -294,7 +294,7 @@ theorem primeDiscr_3 (hw : ZeroFreeHalfPlane.Field.QuantitativeImpl.AlgebraMapCo
         exact_mod_cast hq.2
       · rw [hD, hEvalGtInl]
         exact_mod_cast hLogLePow_13
-    have hArtinLSeriesIdentity_11 : ((naturalInProof_56 : ℕ) : ℤ) = artinLSeries_8 β₁ η := by
+    have argumentInProof_250 : ((naturalInProof_56 : ℕ) : ℤ) = windowSteps β₁ η := by
       rw [toNatInProof_19, SubTranscendentalCondition.toNatInProof_7]
       exact Int.toNat_of_nonneg (Int.ceil_nonneg (div_nonneg hGaloisField.le hValueNonneg_21.le))
     have naturalInProof_71 : ∀ n : ℕ, x ^ ε ≤ n → (n : ℝ) ≤ x ^ (0.9 : ℝ) → ∀ h' : ℝ,
@@ -317,7 +317,7 @@ theorem primeDiscr_3 (hw : ZeroFreeHalfPlane.Field.QuantitativeImpl.AlgebraMapCo
         (SubTranscendentalCondition.coefficientNormPowLePowRight_2 L (le_of_max_le_left hPowEqPowLePowRight_16) hx1.le hs') τ q hq1Impl hq2Impl J
       rw [hCoeffConditionFam_2 n hn] at xleInProof_2
       refine SubTranscendentalCondition.finMean L xleInProof_2 le_rfl ?_ le_rfl
-      rw [hArtinLSeriesIdentity_11]
+      rw [argumentInProof_250]
       have hExpEqMulPos : 0 ≤ h' := le_trans (pow_nonneg (by linarith [sc.tEqLeSelfPowLe]) _) hs'.hPowLeH
       have hLeTransIdentity_3 : (1 : ℝ) ≤ n := (Real.one_le_rpow hx1.le hε.le).trans hn1
       have hLogLeAdd_2 : 0 ≤ Real.log n := Real.log_nonneg hLeTransIdentity_3
@@ -348,9 +348,9 @@ theorem primeDiscr_3 (hw : ZeroFreeHalfPlane.Field.QuantitativeImpl.AlgebraMapCo
           _ = Real.log x * (h * x) := by ring
       have h2 : (1 : ℝ) ≤ x ^ ε := Real.one_le_rpow hx1.le hε.le
       linarith [hsq]
-    exact SubTranscendentalCondition.artinLSeries_49 L w sc g q D hx1 rfl rfl expInProof_150 hok listHeightLog hε hδ hCc hLeMaxRightIdentity_35 hsetImpl hNNRealMeasurableCondition naturalInProof_71
-      (fun ν β' _ _ _ _ detEqFromCols h1 h2 h3 st nm ψ h4 h5 h6Impl h7 h8Impl D' J hJImpl => by
-        refine (carrierInProof_34 ν β' detEqFromCols h1 h2 h3 st nm ψ h4 h5 h6Impl h7 h8Impl D' J hJImpl).trans ?_
+    exact SubTranscendentalCondition.iicRexp_belowHsupp_le L w sc g q D hx1 rfl rfl expInProof_150 hok listHeightLog hε hδ hCc hLeMaxRightIdentity_35 hsetImpl hNNRealMeasurableCondition naturalInProof_71
+      (fun ν β' _ _ _ _ argumentInProof_458 h1 h2 h3 st nm ψ h4 h5 h6Impl h7 h8Impl D' J hJImpl => by
+        refine (carrierInProof_34 ν β' argumentInProof_458 h1 h2 h3 st nm ψ h4 h5 h6Impl h7 h8Impl D' J hJImpl).trans ?_
         have h9Impl : 0 ≤ ∑ n, (nm n : ℝ) ^ 2 * Real.exp (-((st n : ℝ) * η)) :=
           Finset.sum_nonneg fun _ _ => by positivity
         have h10Impl := mul_le_mul_of_nonneg_right (le_max_left hGaloisField_3 0) h9Impl
@@ -358,7 +358,7 @@ theorem primeDiscr_3 (hw : ZeroFreeHalfPlane.Field.QuantitativeImpl.AlgebraMapCo
       (fun n => ⟨(hP n).1, by rw [hUnivEqBy]; exact hPowEqBy_406 n⟩)
       (fun n => by show 2 ^ m / CutOutInWeightContainsSpecial n = _; rw [hUnivEqBy])
       (fun n => (hP n).2.1.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (Nat.cast_nonneg _)))
-      hgleImpl depInProof_135 filterInProof_54 le_rfl hAevalEqZero (by rw [hUnivEqBy]; exact conjInProof_2) (by rw [hUnivEqBy]; exact hcnt)
+      hgleImpl depInProof_135 filterInProof_54 le_rfl argumentInProof_403 (by rw [hUnivEqBy]; exact conjInProof_2) (by rw [hUnivEqBy]; exact hcnt)
       (by rw [hUnivEqBy, isPreconnectedInProof_12]; exact hcTImpl)
       (by have h1 := (hP 0).2.2.1; have h0 : (1 : ℝ) ≤ CutOutInWeightContainsSpecial 0 := (by exact_mod_cast (hP 0).1)
           push_cast at h1; linarith [(Nat.cast_nonneg (Bc 0) : (0 : ℝ) ≤ _)])

@@ -8,7 +8,7 @@ open MvPolynomial NumberField IsLocalRing Arithmetic.V.EffectiveForm
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.MarkedCurves
-open Cone GenusImpl
+open Cone PointedCurveNormalForms
 
 abbrev CellData.IsSmoothIsSaturatedCondition {R : Type} [CommRing R] {g n : ℕ} (M : CellData R g n) : Prop := M.IsAlgClosedCondition fun _ : Unit => 1
 
@@ -25,7 +25,7 @@ def CharZeroIntermediateFieldCondition_2 : Prop := ∀ (R : Type) [CommRing R] (
     (∀ l ≤ 4 * g + 1, valueImpl p (Φ (C₀.f l)) = valueImpl p' (Φ (C₀.f l))) → ∀ j ≤ 4 * g + 1, p j = p' j
 
 def IsAdmissibleSubsemiringDepCondition : Prop := ∀ (R : Type) [CommRing R] (g n : ℕ) (M : CellData R g n), 0 < g → M.IsAdmissibleImpl → M.subsemiringDep M 1 AlgEquiv.refl ∧
-  (∀ μ : Rˣ, ∃ M' Φ, M'.IsAdmissibleImpl ∧ M.OrderTacticData μ M' ∧ M.subsemiringDep M' μ Φ ∧ ∀ S, M.IsFormImpl S → M'.IsFormImpl S) ∧
+  (∀ μ : Rˣ, ∃ M' Φ, M'.IsAdmissibleImpl ∧ M.OrderTacticData μ M' ∧ M.subsemiringDep M' μ Φ ∧ ∀ S, M.IsNormalForm S → M'.IsNormalForm S) ∧
   (∀ μ M' M'', M.OrderTacticData μ M' → M.OrderTacticData μ M'' → M' = M'') ∧
   (∀ D μ Φ, D.IsAdmissibleImpl → M.subsemiringDep D μ Φ → D.subsemiringDep M μ⁻¹ Φ.symm ∧ (M.IsSmoothIsSaturatedCondition → D.IsSmoothIsSaturatedCondition) ∧ (M.notInPrime → D.notInPrime) ∧
     ∀ D' ν Ψ, D'.IsAdmissibleImpl → D.subsemiringDep D' ν Ψ → M.subsemiringDep D' (μ * ν) (Φ.trans Ψ)) ∧
@@ -42,11 +42,11 @@ def IsDomainIsDiscreteValuationRing_6 : Prop := ∀ (O K ι : Type) [CommRing O]
 
 def MvPolynomialBoundedDegreeCondition_25 : Prop := InjectiveRangeCondition_7 fun g {N} S co => ∃ E : Fin (powLeAck_2 g) → MvPolynomial (Fin N ⊕ Fin (4 * g + 2)) ℤ,
   (∀ i, Bounded (powLeAck_2 g) (E i)) ∧ ∀ (L : Type) [Field L] [CharZero L] (C : MvPolynomialPolynomialConstBallData L g) (v : Fin (4 * g + 2) → L),
-    C.IsFormImpl S → ((∀ i, aeval (Sum.elim (C.imLmEqReLm co) v) (E i) = 0) ↔ ∃ p, IsPointInProof C p ∧ ∀ j, p j.1 = v j)
+    C.IsNormalForm S → ((∀ i, aeval (Sum.elim (C.imLmEqReLm co) v) (E i) = 0) ↔ ∃ p, IsPointInProof C p ∧ ∀ j, p j.1 = v j)
 
-def HeightTransferImpl : Prop := InjectiveRangeCondition_7 fun g {N} S co => ∃ (e : ℕ) (T : ℕ → ℕ → MvPolynomial (Fin N ⊕ Fin (2 * g)) ℤ),
+def UniversalCoeffPolynomials : Prop := InjectiveRangeCondition_7 fun g {N} S co => ∃ (e : ℕ) (T : ℕ → ℕ → MvPolynomial (Fin N ⊕ Fin (2 * g)) ℤ),
   small g ^ e ≤ 2 ^ powLeAck_2 g ∧ (∀ l j, Bounded (powLeAck_2 g) (T l j)) ∧ ∀ (L R : Type) [Field L] [CharZero L] [CommRing R]
-    (ρ : L →+* R) (C : MvPolynomialPolynomialConstBallData L g) (b : Fin (2 * g) → R) (Φ : R⸨X⸩ ≃ₐ[R] R⸨X⸩), C.IsFormImpl S → CoeffCondition_4 1 Φ →
+    (ρ : L →+* R) (C : MvPolynomialPolynomialConstBallData L g) (b : Fin (2 * g) → R) (Φ : R⸨X⸩ ≃ₐ[R] R⸨X⸩), C.IsNormalForm S → CoeffCondition_4 1 Φ →
     Φ ((C.map ρ).instMulIdentityCard b) = HahnSeries.single (-(2 * g : ℕ) : ℤ) 1 → ∀ l ≤ 4 * g + 1, ∀ j,
       aeval (Sum.elim (ρ ∘ C.imLmEqReLm co) b) (T l j) = small g ^ e * (Φ ((C.map ρ).f l)).coeff (-(j : ℤ))
 
@@ -58,7 +58,7 @@ def CardCarrierCardConditionCondition (P : ∀ (g n : ℕ) {N : ℕ}, Finset ℕ
 
 def MvPolynomialBoundedDegreeCondition_24 : Prop := CardCarrierCardConditionCondition fun g n {N} S co => ∃ E : Fin (arithmeticGeneratorsCondition g n) → MvPolynomial (Fin N) ℤ,
   (∀ i, Bounded (arithmeticGeneratorsCondition g n) (E i)) ∧ ∀ (L : Type) [Field L] [CharZero L] (x : Fin N → L),
-    (∀ i, aeval x (E i) = 0) ↔ ∃ M : CellData L g n, M.IsFormImpl S ∧ M.evalIdentity_2 ∘ co = x
+    (∀ i, aeval x (E i) = 0) ↔ ∃ M : CellData L g n, M.IsNormalForm S ∧ M.evalIdentity_2 ∘ co = x
 
 def MvPolynomialBoundedDegreeCondition_23 : Prop := CardCarrierCardConditionCondition fun g n {N} S co => ∃ δ : Fin (arithmeticGeneratorsCondition g n) → MvPolynomial (Fin N) ℤ,
   (∀ l, Bounded (arithmeticGeneratorsCondition g n) (δ l)) ∧ ∀ (R : Type) [CommRing R] (D : CellData R g n), IsUnit (small g : R) → D.IsAdmissibleImpl →
@@ -66,16 +66,16 @@ def MvPolynomialBoundedDegreeCondition_23 : Prop := CardCarrierCardConditionCond
 
 def CardConditionMvPolynomialCondition : Prop := CardCarrierCardConditionCondition fun g n {N} S₀ co => ∀ S, CardCondition_8 g S →
   ∃ P : Fin (arithmeticGeneratorsCondition g n) → MvPolynomial (Fin N ⊕ Fin N ⊕ Fin (2 * g + 3)) ℤ, (∀ i, Bounded (arithmeticGeneratorsCondition g n) (P i)) ∧
-    ∀ (L R : Type) [Field L] [CharZero L] [CommRing R] (ρ : L →+* R) (M : CellData L g n), M.IsFormImpl S₀ →
+    ∀ (L R : Type) [Field L] [CharZero L] [CommRing R] (ρ : L →+* R) (M : CellData L g n), M.IsNormalForm S₀ →
       ∀ (z : Fin N → R) (b : Fin (2 * g) → R),
         ((∃ D, (M.map ρ).SmoothMatrixMembershipCondition S b D ∧ D.evalIdentity_2 ∘ co = z) ↔
           ∃ u : Fin 3 → R, ∀ i, aeval (Sum.elim (ρ ∘ M.evalIdentity_2 ∘ co) (Sum.elim z (Fin.append b u))) (P i) = 0) ∧
         {u : Fin 3 → R | ∀ i, aeval (Sum.elim (ρ ∘ M.evalIdentity_2 ∘ co) (Sum.elim z (Fin.append b u))) (P i) = 0}.Subsingleton
 
 def MatrixAddRightEmbeddingData : Prop := ∀ g n S₀ Q co cell, 0 < g → DenMinpolyCondition g n S₀ Q co cell → ∀ (L : Type) [Field L] [CharZero L],
-  (∀ M : CellData L g n, M.IsFormImpl S₀ → (Q.IsPointInProof (M.evalIdentity_2 ∘ co) ↔ M.IsSmoothIsSaturatedCondition) ∧
+  (∀ M : CellData L g n, M.IsNormalForm S₀ → (Q.IsPointInProof (M.evalIdentity_2 ∘ co) ↔ M.IsSmoothIsSaturatedCondition) ∧
     (∀ S : Subring L, IsUnit (small g : S) → (∀ p, M.evalIdentity_2 (co p) ∈ S) →
-      ∃ M₀ : CellData S g n, M₀.IsFormImpl S₀ ∧ M₀.map S.subtype = M) ∧
+      ∃ M₀ : CellData S g n, M₀.IsNormalForm S₀ ∧ M₀.map S.subtype = M) ∧
     (Q.LowOrbitRangeActionData (M.evalIdentity_2 ∘ co) → ∃ (r : ℕ) (M' : Fin r → CellData L g n), M.CellDataCondition M')) ∧
   (∀ M M' : CellData L g n, M.IsAdmissibleImpl → M'.IsAdmissibleImpl → M.SubMatrixLowRelEqCases → M'.SubMatrixLowRelEqCases → M.cardLeDistBound = M'.cardLeDistBound →
     M.evalIdentity_2 ∘ co = M'.evalIdentity_2 ∘ co → M = M') ∧
@@ -90,10 +90,10 @@ def GrpOverCondition_2 {F : Type} [Field F] [NumberField F] {g n : ℕ} (M : Cel
     M.subsemiringDep (D.map O.subtype) μ Ψ
 
 def CellNumberFieldCondition_2 : Prop := ∀ g n S₀ Q co cell, 0 < g → DenMinpolyCondition g n S₀ Q co cell → ∀ (F : Type) [Field F] [NumberField F]
-  (M : CellData F g n) (S : Set (FinitePlace F)), M.IsFormImpl S₀ → (∀ w ∉ S, GrpOverCondition_2 M w) → Q.AlgebraicNumbersFixedClassesPadic (M.evalIdentity_2 ∘ co) S
+  (M : CellData F g n) (S : Set (FinitePlace F)), M.IsNormalForm S₀ → (∀ w ∉ S, GrpOverCondition_2 M w) → Q.AlgebraicNumbersFixedClassesPadic (M.evalIdentity_2 ∘ co) S
 
 def NumberFieldSubalgebraCondition_19 : Prop := ∀ (F : Type) [Field F] [NumberField F] (g n : ℕ) (A : Subalgebra F F⸨X⸩) (χ : Fin n → A →ₐ[F] F),
-  0 < g → IsPointedCurve g A → Function.Injective χ → ∃ M : CellData F g n, M.IsFormImpl M.cardLeDistBound ∧ M.IsSmoothIsSaturatedCondition ∧
+  0 < g → IsPointedCurve g A → Function.Injective χ → ∃ M : CellData F g n, M.IsNormalForm M.cardLeDistBound ∧ M.IsSmoothIsSaturatedCondition ∧
     (∀ w : FinitePlace F, MarkedReduction g χ w.1 → GrpOverCondition_2 M w) ∧
     ∀ (E : Type) [Field E] [Algebra F E] (D : CellData E g n) Ψ (μ : E) (v : AbsoluteValue E ℝ), D.IsAdmissibleImpl →
       (M.map (algebraMap F E)).subsemiringDep D 1 Ψ → μ ≠ 0 → (∀ j ∈ Set.Icc (2 * g) (4 * g),
@@ -102,7 +102,7 @@ def NumberFieldSubalgebraCondition_19 : Prop := ∀ (F : Type) [Field F] [Number
 structure DegreeMvPolynomialCondition : Prop where
   bGt : ModelCondition
   iooNeHasDerivAt : TopologicalSpaceMeromorphicAt
-  sumsImpl : CoversAndRothBounds.NumberFieldFinitePlaceCondition
+  finitePlace_basics : CoversAndRothBounds.NumberFieldFinitePlaceCondition
   cells : NormalForms.TopIntSmulSubData
   differentiableOnIdentity_2 : IsCompactIndLinearIndependentYData
   norm : SurjectiveAevalCondition
@@ -113,7 +113,7 @@ structure DegreeMvPolynomialCondition : Prop where
   discr : MvPolynomialBoundedDegreeCondition_19
   form : MvPolynomialBoundedDegreeCondition_21
   maximal : AlgHomFilterCondition
-  scale : GenusImpl.ScaleAlgebraMapCondition
+  scale : PointedCurveNormalForms.ScaleAlgebraMapCondition
   formallyUnramifiedLocalization : RingAutAlgebraicNumbersCondition
   bounded : TopologicalSpaceTowerConstants_8
 

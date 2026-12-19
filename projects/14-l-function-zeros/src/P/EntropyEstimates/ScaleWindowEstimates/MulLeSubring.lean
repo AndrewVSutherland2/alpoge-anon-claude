@@ -126,7 +126,7 @@ theorem mulLeSubring_7 : ∃ C₀ : ℕ, ∀ C : ℕ, C₀ ≤ C → ∀ (ε : �
     rw [h]
     have h2 : M * (e * ν) ≤ M * 1 := mul_le_mul_of_nonneg_left hHprod (by linarith)
     linarith
-  have ltOfLeOfNeSubAddCancel : K ^ 2 * e ^ 2 ≤ 25 * (M ^ 4 * x) := by
+  have argumentInProof_482 : K ^ 2 * e ^ 2 ≤ 25 * (M ^ 4 * x) := by
     have h : K ^ 2 * e ^ 2 = 25 * (M ^ 2 * e ^ 2) := by rw [hK]; ring
     rw [h]
     have he2Impl : e ^ 2 ≤ 1 := by

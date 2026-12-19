@@ -65,11 +65,11 @@ theorem mulIdentity_301 {V : PadEtaleLamMvPolynomialMvPowerData p W m} (ρ : V.S
     (g * x.map V.j * ε.map π).map ρ = g.map ρ * x.map (ρ.comp V.j) * ε.map (ρ.comp π) := by
   rw [Matrix.map_mul, Matrix.map_mul]; rfl
 theorem isSaturatedMvPowerSeries {f : A →+* B} (s : IsSaturatedImpl p f) : IsSaturatedImpl p (MvPowerSeries.map (σ := Fin m) f) := fun a ⟨b, h⟩ => by
-  have k : ∀ (A : Type) [CommRing A] (b : PadicFrobenius.SubmoduleSystemMatrixCondition m A) d, MvPowerSeries.coeff d ((p : PadicFrobenius.SubmoduleSystemMatrixCondition m A) * b) = (p : A) * MvPowerSeries.coeff d b :=
+  have k : ∀ (A : Type) [CommRing A] (b : PadicFrobenius.FinMvPowerSeries m A) d, MvPowerSeries.coeff d ((p : PadicFrobenius.FinMvPowerSeries m A) * b) = (p : A) * MvPowerSeries.coeff d b :=
     fun A _ b d => by rw [← nsmul_eq_mul, map_nsmul, nsmul_eq_mul]
   choose c hc using fun d => s (MvPowerSeries.coeff d a) ⟨_, (congrArg (MvPowerSeries.coeff d) h).trans (k B b d)⟩
   exact ⟨c, MvPowerSeries.ext fun d => (hc d).trans (k A c d).symm⟩
-theorem constantCoeffDivisibility_2 (s : PadicFrobenius.SubmoduleSystemMatrixCondition 1 A) : (X 0 : PadicFrobenius.SubmoduleSystemMatrixCondition 1 A) ∣ s - C (constantCoeff s) := MvPowerSeries.X_dvd_iff.2 fun d h => by
+theorem constantCoeffDivisibility_2 (s : PadicFrobenius.FinMvPowerSeries 1 A) : (X 0 : PadicFrobenius.FinMvPowerSeries 1 A) ∣ s - C (constantCoeff s) := MvPowerSeries.X_dvd_iff.2 fun d h => by
   obtain rfl : d = 0 := Finsupp.ext fun i => Subsingleton.elim 0 i ▸ h
   simp
 
@@ -78,8 +78,8 @@ theorem ringHomInProof_2 {j : e.W →+* O} {φ} (h : ExpExpSymCondition e j φ) 
 def MatrixAnalyticOnNhdCondition : Prop := SubgroupTopCondition_2 fun {D _ p _} e _ => SubmonoidEndCondition e fun {M} a O _ j φ => ∀ N x G, ∀ a₁ ∈ e.𝒜 M, ∀ a₂ ∈ e.𝒜 M, ∀ κ₁ ∈ existsSingle D p 3, ∀ κ₂ ∈ existsSingle D p 3,
   ∀ x₁ x₂ Γ (g : FlipCondition e.s.N O), MatrixLiftCondition e a φ x G → IsUnit (coeffEqSum e.H e.μ G) → IsUnit g → matrixPowerSeries e N a a₁ κ₁ j x x₁ Γ →
     matrixPowerSeries e N a a₂ κ₂ j x x₂ (g * Γ) → matrixPowerSeries e 0 a₁ a₂ (κ₂ * κ₁⁻¹) j x₁ x₂ g
-theorem aevalIdentity (w : SubringCountableCondition) (zMod_11 : NontrivialIsSaturatedCondition) (mvPolynomialSubring : IsHausdorffCondition) (toAffinePoint : PrimeMatrixCondition) (unitsEqMul : coneInProof_6) (psImpl : InjectiveCondition) (pr : IsMaximalCondition) (tj : RingHomIsUnitCondition) (st : NormedAddCommGroupNormedSpace_12) (mapDomainEqDegree : submoduleInProof_47) : MatrixAnalyticOnNhdCondition :=
-  submoduleAbsLeGt unitsEqMul <| submoduleAbsLeGt psImpl <| submoduleAbsLeGt pr <| submoduleAbsLeGt tj <| submoduleAbsLeGt st <| submoduleAbsLeGt mapDomainEqDegree <| langSilvermanConjectureCanonical fun D 𝒞 p _ e _ h3 _ mapDomainEqDegree _ st _ tj _ pr _ psImpl _ unitsEqMul M countableMvPolynomial a m O _ j φ o N x G
+theorem aevalIdentity (w : SubringCountableCondition) (zMod_11 : NontrivialIsSaturatedCondition) (mvPolynomialSubring : IsHausdorffCondition) (toAffinePoint : PrimeMatrixCondition) (unitsEqMul : coneInProof_6) (psImpl : InjectiveCondition) (pr : IsMaximalCondition) (tj : RingHomIsUnitCondition) (st : NormedAddCommGroupNormedSpace_12) (argumentInProof_483 : submoduleInProof_47) : MatrixAnalyticOnNhdCondition :=
+  submoduleAbsLeGt unitsEqMul <| submoduleAbsLeGt psImpl <| submoduleAbsLeGt pr <| submoduleAbsLeGt tj <| submoduleAbsLeGt st <| submoduleAbsLeGt argumentInProof_483 <| largePrimes_of_forall_gt_three fun D 𝒞 p _ e _ h3 _ argumentInProof_483 _ st _ tj _ pr _ psImpl _ unitsEqMul M countableMvPolynomial a m O _ j φ o N x G
     a₁ m₁ a₂ m₂ κ₁ k₁ κ₂ k₂ x₁ x₂ Γ g F h inlInrSubmodule P₁ P₂ => by
   have k := valuationSubringInProof_3 w e.toLoc
   obtain ⟨J, φ₀, I, T, _, ψ, i, z, l, nb, u, e1, e2⟩ := tj M countableMvPolynomial a m O j φ x G (4 * N + 1) (ringHomInProof_2 o)
@@ -105,7 +105,7 @@ theorem aevalIdentity (w : SubringCountableCondition) (zMod_11 : NontrivialIsSat
       (c3Impl.trans ((Matrix.map_mul (f := i₂.comp (i₁.comp i))).trans (congrArg _ ((congrArg (Matrix.map · i₂) b3Impl).symm.trans
         ((congrArg (fun f : _ →+* T₂ => Matrix.map _ f) s1).symm.trans (congrArg (Matrix.map · v) d1)))))))
   rw [d2.trans (ofNatCond_2.trans (congrArg _ d1.symm)), ← RingHom.comp_assoc, addBound] at F₂
-  have := ((psImpl _ 0 a₁ m₁ a₂ m₂ _ _ _ _ _ _).2 (mapDomainEqDegree M countableMvPolynomial a m a₁ m₁ a₂ m₂ N κ₁ k₁ κ₂ k₂ Y _ _ _ _ c ofNatCond F₁ F₂)).1 T₂ v
+  have := ((psImpl _ 0 a₁ m₁ a₂ m₂ _ _ _ _ _ _).2 (argumentInProof_483 M countableMvPolynomial a m a₁ m₁ a₂ m₂ N κ₁ k₁ κ₂ k₂ Y _ _ _ _ c ofNatCond F₁ F₂)).1 T₂ v
   rw [dvdRflAlg, ← r2.jjImpl, ← h₂.jjImpl, c1, ← RingHom.comp_assoc y₁, s1, RingHom.comp_assoc y₁, b2Impl, ← RingHom.comp_assoc y₂, c2,
     RingHom.comp_assoc J.j, RingHom.comp_assoc J.j, ← e2] at this
   exact ((psImpl _ 0 a₁ m₁ a₂ m₂ _ O j x₁ x₂ g).1 T₂ _).2.2 ((ringHomInProof_2 o).inrBound ((u.comp u₁).comp lamSubmodule)) lamSubmodule.1.1 this
@@ -117,8 +117,8 @@ def ExistsSinglePowerSeriesCondition : Prop := SubgroupTopCondition_2 fun {D _ p
       (Γ.map PowerSeries.constantCoeff) → matrixPowerSeries e N a a' κ (PowerSeries.C.comp j) x x' Γ
 theorem toEToP (w : SubringCountableCondition) (el : IdealIsAdicCompleteCondition) (mvPolynomialSubring : IsHausdorffCondition) (sr : PrimeLiftCondition) (matrixMulVec : DerivationConditionMCondition) (distIdentity_6 : IsAlgClosedCharZeroCondition_4) (matrixInProof_23 : MatrixLiftCondition_2) (unitsEqMul : coneInProof_6) (psImpl : InjectiveCondition) (pr : IsMaximalCondition) (tj : RingHomIsUnitCondition) (st : NormedAddCommGroupNormedSpace_12)
     (isHomogeneousIdentity : SubgroupEquivMatrixCondition) : ExistsSinglePowerSeriesCondition := submoduleAbsLeGt (toE (toP matrixMulVec)) <| submoduleAbsLeGt (toE (toP distIdentity_6)) <| submoduleAbsLeGt matrixInProof_23 <| submoduleAbsLeGt unitsEqMul <| submoduleAbsLeGt psImpl <| submoduleAbsLeGt pr <| submoduleAbsLeGt tj <| submoduleAbsLeGt st <| submoduleAbsLeGt isHomogeneousIdentity <|
-  langSilvermanConjectureCanonical fun D 𝒞 p _ e _ h3 _ isHomogeneousIdentity _ st _ tj _ pr _ psImpl _ unitsEqMul _ matrixInProof_23 _ distIdentity_6 _ matrixMulVec M countableMvPolynomial a m O _ j φ o N a' m' κ k φ' x x' G G' Γ p1 p2 ⟨isLocalizationAway_4, la, f1⟩
-    ⟨abcAndLogarithmicRadicalBound_7, lb, f2⟩ h cm singleMembership P => by
+  largePrimes_of_forall_gt_three fun D 𝒞 p _ e _ h3 _ isHomogeneousIdentity _ st _ tj _ pr _ psImpl _ unitsEqMul _ matrixInProof_23 _ distIdentity_6 _ matrixMulVec M countableMvPolynomial a m O _ j φ o N a' m' κ k φ' x x' G G' Γ p1 p2 ⟨isLocalizationAway_4, la, f1⟩
+    ⟨argumentInProof_201, lb, f2⟩ h cm singleMembership P => by
   have c0 : PowerSeries.constantCoeff.comp φ' = φ.comp PowerSeries.constantCoeff := RingHom.ext fun s => by
     rw [s.eq_X_mul_shift_add_const]; simp [p1, p2, mvPolynomialIsHomogeneous.ne_zero]
   obtain ⟨J, φ₀, I, T₀, _, matrixInProof_953, i₀, z, l, nb, u₀, e1, e2⟩ := tj M countableMvPolynomial a m O j φ _ _ (4 * N + 1) (ringHomInProof_2 o)
@@ -130,7 +130,7 @@ theorem toEToP (w : SubringCountableCondition) (el : IdealIsAdicCompleteConditio
   have u' := u₀.comp u
   obtain ⟨⟨χ, finrankEqSubmodule, -⟩, -, pa, -, -, c1, c2, -⟩ := sr p 1 T ψ mvPolynomialIsHomogeneous u.1 u.2.2.1
   let ϑ := (MvPowerSeries.renameEquiv O finOneEquiv.symm).toRingEquiv
-  let τ : PowerSeries O →+* PadicFrobenius.SubmoduleSystemMatrixCondition 1 T := (MvPowerSeries.map (i.comp i₀)).comp ϑ.toRingHom
+  let τ : PowerSeries O →+* PadicFrobenius.FinMvPowerSeries 1 T := (MvPowerSeries.map (i.comp i₀)).comp ϑ.toRingHom
   have t1 : ∀ c, τ (.C c) = C (i (i₀ c)) := fun c => (congrArg (MvPowerSeries.map (i.comp i₀))
     (MvPowerSeries.rename_C finOneEquiv.symm c)).trans (MvPowerSeries.map_C (i.comp i₀) c)
   have t2 : τ .X = X 0 := (congrArg (MvPowerSeries.map (i.comp i₀)) (MvPowerSeries.rename_X finOneEquiv.symm ())).trans
@@ -146,8 +146,8 @@ theorem toEToP (w : SubringCountableCondition) (el : IdealIsAdicCompleteConditio
         (congrArg C (DFunLike.congr_fun u'.2.2.2.1 c).symm)), fun r => (congrArg (τ.comp φ') (b r)).trans ((congrArg τ p1).trans (by rw [map_pow, t2]))⟩
       ⟨RingHom.ext fun c => (congrArg (χ.comp τ) (a c)).trans ((congrArg χ (t1 c)).trans (finrankEqSubmodule.2.2.2 _)),
         fun r => (congrArg (χ.comp τ) (b r)).trans ((congrArg χ t2).trans (finrankEqSubmodule.2.2.1 0))⟩)
-  have pm : (p : PadicFrobenius.SubmoduleSystemMatrixCondition 1 T) ∈ Ideal.span (insert (p : PadicFrobenius.SubmoduleSystemMatrixCondition 1 T) (Set.range X)) := Ideal.subset_span (Set.mem_insert _ _)
-  have x0 : ∀ r, τ (x r) - C (v (π (I.x r))) ∈ Ideal.span (insert (p : PadicFrobenius.SubmoduleSystemMatrixCondition 1 T) (Set.range X)) := fun r => by
+  have pm : (p : PadicFrobenius.FinMvPowerSeries 1 T) ∈ Ideal.span (insert (p : PadicFrobenius.FinMvPowerSeries 1 T) (Set.range X)) := Ideal.subset_span (Set.mem_insert _ _)
+  have x0 : ∀ r, τ (x r) - C (v (π (I.x r))) ∈ Ideal.span (insert (p : PadicFrobenius.FinMvPowerSeries 1 T) (Set.range X)) := fun r => by
     rw [show v (π (I.x r)) = constantCoeff (τ (x r)) from (DFunLike.congr_fun b1Impl _).trans
       ((congrArg i (DFunLike.congr_fun e1 r).symm).trans (t3Impl _).symm)]
     exact Ideal.mem_of_dvd _ (constantCoeffDivisibility_2 _) (Ideal.subset_span (Or.inr ⟨0, rfl⟩))
@@ -158,7 +158,7 @@ theorem toEToP (w : SubringCountableCondition) (el : IdealIsAdicCompleteConditio
   have s3Impl : s.comp V.j = C.comp (v.comp V.j) := RingHom.ext fun c => by simpa using DFunLike.congr_fun s2 (.C c)
   have s4Impl : ∀ r, s (V.t r) = τ (x (a.t r)) := fun r => by simpa using DFunLike.congr_fun s2 (.X r)
   have cardGt : s.comp (π.comp I.x) = τ.comp x := submoduleEqM el mvPolynomialIsHomogeneous ⟨a.aevalMemSubmodule_2, a.tendstoGtCompletion⟩ (valuationMembership a) c2 pm
-    (fun r => sub_sub_sub_cancel_right _ _ (C (v (π (I.x r))) : PadicFrobenius.SubmoduleSystemMatrixCondition 1 T) ▸ sub_mem (s1 _) (x0 r))
+    (fun r => sub_sub_sub_cancel_right _ _ (C (v (π (I.x r))) : PadicFrobenius.FinMvPowerSeries 1 T) ▸ sub_mem (s1 _) (x0 r))
     (mvPolynomialIdentity_129 fun r => (congrArg s (F.nb.1.1 r)).trans (s4Impl r))
   have synthInstanceCheckSynthOrder : constantCoeff.comp s = v := submoduleEqM el mvPolynomialIsHomogeneous V.pad V.etaleLam u.1.2 (Ideal.mem_span_singleton_self _) (fun r => by
       simpa using (Ideal.span_le (I := (idealValuationSubring p T).comap constantCoeff)).2 (by
@@ -176,7 +176,7 @@ theorem toEToP (w : SubringCountableCondition) (el : IdealIsAdicCompleteConditio
         smul_mul_assoc, one_mul, mul_smul_comm, mul_nonsing_inv _ (isUnitDet a1.1), Matrix.map_smul' _ _ _ (map_mul _),
         Matrix.map_one _ (map_zero _) (map_one _), map_pow, map_pow, map_natCast, map_natCast])
     (Bool.rec ⟨kerRange singleMembership τ, matrixMulVec _ _ _ ((matrixInProof_23 _ a m).2 _ la).1 T _ _ _ _ 1 ψ χ _ _ _ _ _ ok finrankEqSubmodule (ringHomCompAssoc f1 univPiFinset) (ringHomCompAssoc f2 univPiFinset) (matrixMapMul cm univPiFinset)⟩
-      ⟨kerRange f4 s, fun d _ => cardGt ▸ valuationSubringToIsHausdorff w mvPolynomialSubring F.fl pa s isLocalizationAway_4 abcAndLogarithmicRadicalBound_7 d⟩)
+      ⟨kerRange f4 s, fun d _ => cardGt ▸ valuationSubringToIsHausdorff w mvPolynomialSubring F.fl pa s isLocalizationAway_4 argumentInProof_201 d⟩)
     ((congrArg (RingHom.comp · y) synthInstanceCheckSynthOrder).trans (b2Impl.trans (RingHom.ext fun r => (t3Impl _).symm)))
     ((congrArg (fun f : _ →+* T => Matrix.map _ f) synthInstanceCheckSynthOrder).trans (b3Impl.trans (Matrix.ext fun r t => (t3Impl _).symm)))
   have := ((psImpl _ N a m a' m' κ _ _ _ _ _).2 f3Impl).1 _ s

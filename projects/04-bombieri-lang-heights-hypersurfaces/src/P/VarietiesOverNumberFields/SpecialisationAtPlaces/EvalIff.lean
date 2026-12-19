@@ -4,7 +4,7 @@ public import P.VarietiesOverNumberFields.SpecialisationAtPlaces.LiftCondition
 @[expose] public section
 
 noncomputable section
-namespace Arithmetic.CompleteVarieties.LangCondition_2
+namespace Arithmetic.CompleteVarieties.PlaceNonvanishingBound
 open AbcStatement NumberField Module Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives Arithmetic.V.EffectiveLogDerivatives.HeightTransferImpl Arithmetic.V.UltrafilterLogDerivatives
 
 variable {F : Type} [Field F] [NumberField F]
@@ -109,4 +109,4 @@ theorem oneLeBound_5 (w : Place F) {N M : ℕ} (hN : 0 < N) (hNM : N ≤ M) (x :
           mul_le_mul_of_nonneg_left (hdivImpl.trans h) (inv_nonneg.mpr hp.le)
       _ ≤ _ := mul_le_mul_of_nonneg_right (le_max_right _ _) hx0
 
-end Arithmetic.CompleteVarieties.LangCondition_2
+end Arithmetic.CompleteVarieties.PlaceNonvanishingBound

@@ -65,7 +65,7 @@ def mvPolynomialInProof_290 {n : ℕ} (j : ContinuousDifferentiableCondition n) 
 
 def SequenceOfBlowupsSubmoduleCondition_5 : Prop :=
   (∀ (D : CardSubMembershipCondition) (T : ℕ → ℝ) (N : ℕ → Fin D.n → ℕ) (S : SequenceOfBlowups_2 D.n 0) (g : ZetaCarrier_2 D.n),
-    submoduleInProof_26 T → SubringCondition_2 D T N S g → ContainsSpecialLinearImpl T S → False) → UnlikelyIntersections.SubgroupMvPolynomialCondition_8
+    submoduleInProof_26 T → SubringCondition_2 D T N S g → PolynomiallyLarge T S → False) → UnlikelyIntersections.SubgroupMvPolynomialCondition_8
 
 def powerSeries (D : CardSubMembershipCondition) : Finset (Fin D.n) := Finset.univ.filter (fun i => D.a i = i ∧ i ∉ D.subgroupEquiv_3)
 
@@ -74,8 +74,8 @@ def PeriodPairLatticeCondition_8 : Prop :=
 
 def CardMvPolynomialCondition_5 : Prop :=
   TendstoFilterCondition_5 → ∀ (D : CardSubMembershipCondition) (T : ℕ → ℝ) (N : ℕ → Fin D.n → ℕ) (S : SequenceOfBlowups_2 D.n 0) (g : ZetaCarrier_2 D.n),
-    submoduleInProof_26 T → SubringCondition_2 D T N S g → ContainsSpecialLinearImpl T S →
-    ∃ (S' : SequenceOfBlowups_2 D.n 0) (Ti : Finset (Fin D.n)), ArgCondition_2 S' S ∧ ContainsSpecialLinearImpl T S' ∧ Ti ⊆ powerSeries D ∧
+    submoduleInProof_26 T → SubringCondition_2 D T N S g → PolynomiallyLarge T S →
+    ∃ (S' : SequenceOfBlowups_2 D.n 0) (Ti : Finset (Fin D.n)), ArgCondition_2 S' S ∧ PolynomiallyLarge T S' ∧ Ti ⊆ powerSeries D ∧
       subringInProof_3 S' (fun m x => ∀ i ∈ powerSeries D, (3 * T m ^ 2 < (x.1 i).im ↔ i ∈ Ti))
 
 def PeriodPairIsAlgebraicCondition : Prop :=
@@ -88,9 +88,9 @@ def PeriodPairIsAlgebraicCondition : Prop :=
 
 def SequenceOfBlowupsSubmoduleCondition_4 : Prop :=
   TendstoFilterCondition_5 → TendstoFilterCondition_11 → PeriodPairLatticeCondition_8 → ∀ (D : CardSubMembershipCondition) (T : ℕ → ℝ) (N : ℕ → Fin D.n → ℕ) (S : SequenceOfBlowups_2 D.n 0)
-    (g : ZetaCarrier_2 D.n) (I : Finset (Fin D.n)), submoduleInProof_26 T → SubringCondition_2 D T N S g → ContainsSpecialLinearImpl T S →
+    (g : ZetaCarrier_2 D.n) (I : Finset (Fin D.n)), submoduleInProof_26 T → SubringCondition_2 D T N S g → PolynomiallyLarge T S →
     subringInProof_3 S (fun m x => ∀ i ∈ I, g m x i 1 0 = 0 ∧ g m x i 0 0 * g m x i 1 1 = (N m i : ℤ)) →
-    ∃ (S' : SequenceOfBlowups_2 D.n 0) (aaImpl ddImpl : ℕ → Fin D.n → ℤ), ArgCondition_2 S' S ∧ ContainsSpecialLinearImpl T S' ∧
+    ∃ (S' : SequenceOfBlowups_2 D.n 0) (aaImpl ddImpl : ℕ → Fin D.n → ℤ), ArgCondition_2 S' S ∧ PolynomiallyLarge T S' ∧
       subringInProof_3 S' (fun m x => ∀ i ∈ I, g m x i 0 0 = aaImpl m i ∧ g m x i 1 1 = ddImpl m i)
 
 def DisjointSubgroupEquivCondition (D : CardSubMembershipCondition) (T : ℕ → ℝ) (S : SequenceOfBlowups_2 D.n 0) (g : ZetaCarrier_2 D.n) (I : Finset (Fin D.n))
@@ -142,19 +142,19 @@ def Loc {n : ℕ} (T : ℕ → ℝ) (S : SequenceOfBlowups_2 n 0) : Submodule �
     exact mul_le_mul_of_nonneg_left (hc x hx) (abs_nonneg _)
 
 def SequenceOfBlowupsContainsSpecial {n : ℕ} (T : ℕ → ℝ) (S : SequenceOfBlowups_2 n 0) : Prop :=
-  ∀ S' : SequenceOfBlowups_2 n 0, ArgCondition_2 S' S → ContainsSpecialLinearImpl T S' → Loc T S' = Loc T S
+  ∀ S' : SequenceOfBlowups_2 n 0, ArgCondition_2 S' S → PolynomiallyLarge T S' → Loc T S' = Loc T S
 
 def SequenceOfBlowupsContainsSpecial_2 : Prop :=
-  ∀ (n : ℕ) (T : ℕ → ℝ) (S : SequenceOfBlowups_2 n 0), ContainsSpecialLinearImpl T S → ∃ S' : SequenceOfBlowups_2 n 0, ArgCondition_2 S' S ∧ ContainsSpecialLinearImpl T S' ∧ SequenceOfBlowupsContainsSpecial T S'
+  ∀ (n : ℕ) (T : ℕ → ℝ) (S : SequenceOfBlowups_2 n 0), PolynomiallyLarge T S → ∃ S' : SequenceOfBlowups_2 n 0, ArgCondition_2 S' S ∧ PolynomiallyLarge T S' ∧ SequenceOfBlowupsContainsSpecial T S'
 
 theorem sHs {n : ℕ} {T : ℕ → ℝ} {S S' : SequenceOfBlowups_2 n 0} (h : SequenceOfBlowupsContainsSpecial T S) (hs : ArgCondition_2 S' S)
-    (hb : ContainsSpecialLinearImpl T S') : SequenceOfBlowupsContainsSpecial T S' :=
+    (hb : PolynomiallyLarge T S') : SequenceOfBlowupsContainsSpecial T S' :=
   fun S'' hs' hb' => (h S'' (fun m => (hs' m).trans (hs m)) hb').trans (h S' hs hb).symm
 
 def SequenceOfBlowupsSubmoduleCondition_3 : Prop :=
   TendstoFilterCondition_5 → ∀ (D : CardSubMembershipCondition) (T : ℕ → ℝ) (N : ℕ → Fin D.n → ℕ) (S : SequenceOfBlowups_2 D.n 0) (g : ZetaCarrier_2 D.n),
-    submoduleInProof_26 T → SubringCondition_2 D T N S g → ContainsSpecialLinearImpl T S → SequenceOfBlowupsContainsSpecial T S →
-    ∃ S' : SequenceOfBlowups_2 D.n 0, ArgCondition_2 S' S ∧ ContainsSpecialLinearImpl T S' ∧ ∀ j : Fin D.n,
+    submoduleInProof_26 T → SubringCondition_2 D T N S g → PolynomiallyLarge T S → SequenceOfBlowupsContainsSpecial T S →
+    ∃ S' : SequenceOfBlowups_2 D.n 0, ArgCondition_2 S' S ∧ PolynomiallyLarge T S' ∧ ∀ j : Fin D.n,
       (Pi.single j (1 : ℚ) : Fin D.n → ℚ) ∉ Loc T S → subringInProof_3 S' (fun m x => submoduleInProof_23 T m < (x.1 j).im)
 
 def SubgroupDetCondition_2 (D : CardSubMembershipCondition) (G : Fin D.n → Matrix (Fin 2) (Fin 2) ℂ) (z : Fin D.n → ℂ) : Prop :=
@@ -214,18 +214,18 @@ structure ModelEmbZetaZetaData.Spec {D : CardSubMembershipCondition} (frameInPro
 def MvPolynomialIdealCondition : Prop :=
   TendstoFilterCondition_5 → TendstoFilterCondition_11 → ∀ (D : CardSubMembershipCondition) (T : ℕ → ℝ) (N : ℕ → Fin D.n → ℕ) (S : SequenceOfBlowups_2 D.n 0) (g : ZetaCarrier_2 D.n)
     (I : Finset (Fin D.n)) (aaImpl ddImpl : ℕ → Fin D.n → ℤ),
-    submoduleInProof_26 T → SubringCondition_2 D T N S g → ContainsSpecialLinearImpl T S → DisjointSubgroupEquivCondition D T S g I aaImpl ddImpl →
+    submoduleInProof_26 T → SubringCondition_2 D T N S g → PolynomiallyLarge T S → DisjointSubgroupEquivCondition D T S g I aaImpl ddImpl →
     (∀ j : Fin D.n, (Pi.single j (1 : ℚ) : Fin D.n → ℚ) ∉ Loc T S →
       subringInProof_3 S (fun m x => submoduleInProof_23 T m < (x.1 j).im)) →
     ∀ (Pm : ContinuousDifferentiableCondition D.n → ℕ → MvPolynomial (ContinuousDifferentiableCondition D.n) ℂ) (δ : ℕ), (∀ e m, (Pm e m).totalDegree ≤ δ) →
     (∀ e, subringInProof_3 S (fun m x => MvPolynomial.eval (toCInProof (g m x)) (Pm e m) = 0)) →
-    ∃ (S' : SequenceOfBlowups_2 D.n 0) (frameInProof : ModelEmbZetaZetaData D), ArgCondition_2 S' S ∧ ContainsSpecialLinearImpl T S' ∧ frameInProof.Spec T N S' g (Loc T S) Pm
+    ∃ (S' : SequenceOfBlowups_2 D.n 0) (frameInProof : ModelEmbZetaZetaData D), ArgCondition_2 S' S ∧ PolynomiallyLarge T S' ∧ frameInProof.Spec T N S' g (Loc T S) Pm
 
 def SubmoduleFilterCondition_2 : Prop :=
   TendstoFilterCondition_5 → TendstoFilterCondition_11 → ∀ (α : Type) (T : ℕ → ℝ), submoduleInProof_26 T → ∀ (S : ArgCarrier α) (k : ℕ)
     (φ : Fin k → ℕ → α → ℂ),
     (∀ i, ∀ η : ℝ, 0 < η → ∃ C : ℝ, ∀ᶠ m in filterInProof_5, ∃ c : ℂ, ∀ x ∈ S m, ‖φ i m x - c‖ ≤ C * T m ^ η) →
-    ContainsSpecialLinearImpl T S → ∃ (S' : ArgCarrier α) (x0 : ℕ → α) (η' : ℝ), ArgCondition_2 S' S ∧ ContainsSpecialLinearImpl T S' ∧ 0 < η' ∧
+    PolynomiallyLarge T S → ∃ (S' : ArgCarrier α) (x0 : ℕ → α) (η' : ℝ), ArgCondition_2 S' S ∧ PolynomiallyLarge T S' ∧ 0 < η' ∧
       (∀ᶠ m in filterInProof_5, x0 m ∈ S' m) ∧ ∀ i, subringInProof_3 S' (fun m x => ‖φ i m x - φ i m (x0 m)‖ ≤ T m ^ (-η'))
 
 def SubmoduleSequenceOfBlowupsCondition : Prop :=
@@ -263,10 +263,10 @@ def ModelSequenceOfBlowupsCondition_6 : Prop :=
   ∀ (D : CardSubMembershipCondition) (T : ℕ → ℝ) (N : ℕ → Fin D.n → ℕ) (S : SequenceOfBlowups_2 D.n 0) (g : ZetaCarrier_2 D.n)
     (Λ : Submodule ℚ (Fin D.n → ℚ)) (Pm : ContinuousDifferentiableCondition D.n → ℕ → MvPolynomial (ContinuousDifferentiableCondition D.n) ℂ) (frameInProof : ModelEmbZetaZetaData D),
     submoduleInProof_26 T → frameInProof.Spec T N S g Λ Pm →
-    (ContainsSpecialLinearImpl T S → ContainsSpecialLinearImpl T (frameInProof.toRingHomInProof S)) ∧
+    (PolynomiallyLarge T S → PolynomiallyLarge T (frameInProof.toRingHomInProof S)) ∧
     (∀ (k : ℕ) (finiteIndexInProof_26 : Fin k → ContinuousDifferentiableCondition D.n), subringInProof_3 (frameInProof.toRingHomInProof S) (AnalyticAtCondition_4 T (frameInProof.eg ∘ finiteIndexInProof_26))) ∧
-    ∀ S' : SequenceOfBlowups_2 frameInProof.PrimrecPredEncCondition frameInProof.ℓ, ArgCondition_2 S' (frameInProof.toRingHomInProof S) → ContainsSpecialLinearImpl T S' →
-      ArgCondition_2 (frameInProof.pull S S') S ∧ ContainsSpecialLinearImpl T (frameInProof.pull S S')
+    ∀ S' : SequenceOfBlowups_2 frameInProof.PrimrecPredEncCondition frameInProof.ℓ, ArgCondition_2 S' (frameInProof.toRingHomInProof S) → PolynomiallyLarge T S' →
+      ArgCondition_2 (frameInProof.pull S S') S ∧ PolynomiallyLarge T (frameInProof.pull S S')
 
 def ModelSequenceOfBlowupsCondition_5 : Prop :=
   ∀ (D : CardSubMembershipCondition) (T : ℕ → ℝ) (N : ℕ → Fin D.n → ℕ) (S : SequenceOfBlowups_2 D.n 0) (g : ZetaCarrier_2 D.n)
@@ -380,7 +380,7 @@ def SubgroupModelCondition_3 : Prop :=
     (Λ : Submodule ℚ (Fin D.n → ℚ)) (Pm : ContinuousDifferentiableCondition D.n → ℕ → MvPolynomial (ContinuousDifferentiableCondition D.n) ℂ) (frameInProof : ModelEmbZetaZetaData D)
     (k : ℕ) (finiteIndexInProof_26 : Fin k → ContinuousDifferentiableCondition D.n),
     submoduleInProof_26 T → SubringCondition_2 D T N S g → frameInProof.Spec T N S g Λ Pm → FilterVarsCondition S g Pm (Finset.univ.image finiteIndexInProof_26) →
-    ∀ S' : SequenceOfBlowups_2 frameInProof.PrimrecPredEncCondition frameInProof.ℓ, ArgCondition_2 S' (frameInProof.toRingHomInProof S) → ContainsSpecialLinearImpl T S' →
+    ∀ S' : SequenceOfBlowups_2 frameInProof.PrimrecPredEncCondition frameInProof.ℓ, ArgCondition_2 S' (frameInProof.toRingHomInProof S) → PolynomiallyLarge T S' →
       subringInProof_3 S' (AnalyticAtDerivCondition_2 frameInProof.f frameInProof.h (frameInProof.eg ∘ finiteIndexInProof_26)) → False
 
 def SubgroupModelCondition_2 : Prop :=
@@ -389,16 +389,16 @@ def SubgroupModelCondition_2 : Prop :=
     (Pm : ContinuousDifferentiableCondition D.n → ℕ → MvPolynomial (ContinuousDifferentiableCondition D.n) ℂ) (frameInProof : ModelEmbZetaZetaData D) (k : ℕ) (finiteIndexInProof_26 : Fin k → ContinuousDifferentiableCondition D.n)
     (δ : ℕ), 1 ≤ k → Function.Injective finiteIndexInProof_26 → submoduleInProof_26 T → SubringCondition_2 D T N S g → frameInProof.Spec T N S g Λ Pm →
     FilterVarsCondition S g Pm (Finset.univ.image finiteIndexInProof_26) → 1 ≤ δ → (∀ e m, (Pm e m).totalDegree ≤ δ) →
-    ∀ S' : SequenceOfBlowups_2 frameInProof.PrimrecPredEncCondition frameInProof.ℓ, ArgCondition_2 S' (frameInProof.toRingHomInProof S) → ContainsSpecialLinearImpl T S' →
+    ∀ S' : SequenceOfBlowups_2 frameInProof.PrimrecPredEncCondition frameInProof.ℓ, ArgCondition_2 S' (frameInProof.toRingHomInProof S) → PolynomiallyLarge T S' →
       subringInProof_3 S' (AnalyticAtCondition_5 frameInProof.f frameInProof.h (frameInProof.eg ∘ finiteIndexInProof_26)) →
-      ∃ (S'' : SequenceOfBlowups_2 D.n 0) (g' : ZetaCarrier_2 D.n), ArgCondition_2 S'' (frameInProof.pull S S') ∧ ContainsSpecialLinearImpl T S'' ∧
+      ∃ (S'' : SequenceOfBlowups_2 D.n 0) (g' : ZetaCarrier_2 D.n), ArgCondition_2 S'' (frameInProof.pull S S') ∧ PolynomiallyLarge T S'' ∧
         SubringCondition_2 D T N S'' g' ∧ FilterCondition_10 S'' g'
 
 def ModelSequenceOfBlowupsCondition_4 : Prop :=
   TendstoFilterCondition_5 → ∀ (D : CardSubMembershipCondition) (T : ℕ → ℝ) (N : ℕ → Fin D.n → ℕ) (S : SequenceOfBlowups_2 D.n 0) (g : ZetaCarrier_2 D.n)
-    (k : ℕ) (J0Impl : Finset (ContinuousDifferentiableCondition D.n)), submoduleInProof_26 T → SubringCondition_2 D T N S g → ContainsSpecialLinearImpl T S → CardCondition_29 S g k →
+    (k : ℕ) (J0Impl : Finset (ContinuousDifferentiableCondition D.n)), submoduleInProof_26 T → SubringCondition_2 D T N S g → PolynomiallyLarge T S → CardCondition_29 S g k →
     J0Impl.card = k →
-    ∃ S' : SequenceOfBlowups_2 D.n 0, ArgCondition_2 S' S ∧ ContainsSpecialLinearImpl T S' ∧ (ZetaCondition S' g J0Impl ∨
+    ∃ S' : SequenceOfBlowups_2 D.n 0, ArgCondition_2 S' S ∧ PolynomiallyLarge T S' ∧ (ZetaCondition S' g J0Impl ∨
       ∃ (Pm : ContinuousDifferentiableCondition D.n → ℕ → MvPolynomial (ContinuousDifferentiableCondition D.n) ℂ) (δ : ℕ), 1 ≤ δ ∧
         (∀ e m, (Pm e m).totalDegree ≤ δ) ∧
         (∀ e, subringInProof_3 S' (fun m x => MvPolynomial.eval (toCInProof (g m x)) (Pm e m) = 0)) ∧
@@ -406,8 +406,8 @@ def ModelSequenceOfBlowupsCondition_4 : Prop :=
 
 def SequenceOfBlowupsSubmoduleCondition_2 : Prop :=
   ∀ (D : CardSubMembershipCondition) (T : ℕ → ℝ) (N : ℕ → Fin D.n → ℕ) (S : SequenceOfBlowups_2 D.n 0) (g : ZetaCarrier_2 D.n) (k : ℕ)
-    (J0Impl : Finset (ContinuousDifferentiableCondition D.n)), submoduleInProof_26 T → SubringCondition_2 D T N S g → ContainsSpecialLinearImpl T S → CardCondition_29 S g k → J0Impl.card = k →
-    ∃ S' : SequenceOfBlowups_2 D.n 0, ArgCondition_2 S' S ∧ ContainsSpecialLinearImpl T S' ∧ 1 ≤ k ∧
+    (J0Impl : Finset (ContinuousDifferentiableCondition D.n)), submoduleInProof_26 T → SubringCondition_2 D T N S g → PolynomiallyLarge T S → CardCondition_29 S g k → J0Impl.card = k →
+    ∃ S' : SequenceOfBlowups_2 D.n 0, ArgCondition_2 S' S ∧ PolynomiallyLarge T S' ∧ 1 ≤ k ∧
       (ZetaCondition S' g J0Impl ∨ ∃ g' : ZetaCarrier_2 D.n, SubringCondition_2 D T N S' g' ∧ FilterCondition_10 S' g')
 
 def SubgroupModelCondition_4 : Prop :=
@@ -447,15 +447,15 @@ theorem leRflCardEqOne : SequenceOfBlowupsFilterCondition := by
 
 def ModelSequenceOfBlowupsCondition : Prop :=
   SequenceOfBlowupsSubmoduleCondition_2 → ∀ (D : CardSubMembershipCondition) (T : ℕ → ℝ) (N : ℕ → Fin D.n → ℕ) (S : SequenceOfBlowups_2 D.n 0) (g : ZetaCarrier_2 D.n),
-    submoduleInProof_26 T → SubringCondition_2 D T N S g → ContainsSpecialLinearImpl T S → False
+    submoduleInProof_26 T → SubringCondition_2 D T N S g → PolynomiallyLarge T S → False
 
 def MvPowerSeriesCondition : Prop :=
   UnlikelyIntersections.F.TendstoFilterCondition_2 → MvPolynomialVarsCondition_5 → TendstoFilterCondition_5 → TendstoFilterCondition_11 → SequenceOfBlowupsSubmoduleCondition_5 → PeriodPairLatticeCondition_8 → CardMvPolynomialCondition_5 → PeriodPairIsAlgebraicCondition → SequenceOfBlowupsSubmoduleCondition_4 → SequenceOfBlowupsContainsSpecial_2 → SequenceOfBlowupsSubmoduleCondition_3 → MvPolynomialIdealCondition →
     ModelSequenceOfBlowupsCondition_6 → ModelSequenceOfBlowupsCondition_5 → subgroupInProof_6 → SubgroupModelCondition_3 → SubgroupModelCondition_2 → ModelSequenceOfBlowupsCondition_4 → ModelSequenceOfBlowupsCondition_3 → ModelSequenceOfBlowupsCondition_7 → SubgroupModelCondition_4 → ModelSequenceOfBlowupsCondition → UnlikelyIntersections.SubgroupMvPolynomialCondition_8
 
 theorem decayLogSubgroup_2 : UnlikelyIntersections.GL.MvPowerSeriesCondition := by
-  intro mapDomainEqDegree decayLog pf pc st decayLogSubgroup_3 decayLogSubgroup_5 decayLogSubgroup_4 decayLogSubgroup_6 n1 toNNRealSubmodule continuousLinearMapInProof zetaInProof_11 zetaInProof_9 subgroupInProof_2 zetaInProof_7 zetaInProof_12 zetaInProof_6 zetaInProof_8 zetaInProof_10 li logLeMul
-  exact st (logLeMul (li mapDomainEqDegree decayLog pf pc decayLogSubgroup_3 decayLogSubgroup_5 decayLogSubgroup_4 decayLogSubgroup_6 n1 toNNRealSubmodule continuousLinearMapInProof zetaInProof_11 zetaInProof_9 subgroupInProof_2 zetaInProof_7 zetaInProof_12 zetaInProof_6 zetaInProof_8 zetaInProof_10))
+  intro argumentInProof_483 decayLog pf pc st decayLogSubgroup_3 decayLogSubgroup_5 decayLogSubgroup_4 decayLogSubgroup_6 n1 toNNRealSubmodule continuousLinearMapInProof zetaInProof_11 zetaInProof_9 subgroupInProof_2 zetaInProof_7 zetaInProof_12 zetaInProof_6 zetaInProof_8 zetaInProof_10 li logLeMul
+  exact st (logLeMul (li argumentInProof_483 decayLog pf pc decayLogSubgroup_3 decayLogSubgroup_5 decayLogSubgroup_4 decayLogSubgroup_6 n1 toNNRealSubmodule continuousLinearMapInProof zetaInProof_11 zetaInProof_9 subgroupInProof_2 zetaInProof_7 zetaInProof_12 zetaInProof_6 zetaInProof_8 zetaInProof_10))
 
 end
 

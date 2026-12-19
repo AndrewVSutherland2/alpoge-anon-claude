@@ -5,7 +5,7 @@ public import Mathlib
 
 open scoped BigOperators
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FunSplitAtCardSubtypeEqTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FunSplitAtCardSubtypeEqTheory
 
 theorem rangeSumSubDistrib (f : ℤ → ℝ) {C : ℝ} (hf : ∀ x, |f x| ≤ C) (n : ℕ) (a : ℤ) :
     |∑ k ∈ Finset.range n, f (k + a) - ∑ k ∈ Finset.range n, f (k + (a + 1))| ≤ 2 * C := by
@@ -129,4 +129,4 @@ theorem cardKey_2 {D : Type} [Fintype D] [DecidableEq D] (H' : ℕ) (g : (D → 
   rw [Finset.univ_sum_single] at this
   exact this
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FunSplitAtCardSubtypeEqTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FunSplitAtCardSubtypeEqTheory

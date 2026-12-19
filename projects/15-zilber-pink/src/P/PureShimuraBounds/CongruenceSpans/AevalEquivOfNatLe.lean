@@ -5,7 +5,7 @@ import P.PureShimuraBounds.ModelsAndOptimalHeights.ValuationLtOne
 import P.PureShimuraBounds.SpreadingOutSubrings.PriorityUp
 import P.PureShimuraBounds.ZariskiClosureBounds.Small
 import P.PureShimuraBounds.ZariskiClosureBounds.NatEmbeddingCardinal
-import P.IntegralShimuraModels.MaximalSpecialFiniteness.ProveClosedDistanceConstraints
+import P.IntegralShimuraModels.MaximalSpecialFiniteness.MemClosureUnionIffMemAdjoin
 
 set_option autoImplicit false
 set_option synthInstance.maxSize 4096
@@ -15,13 +15,13 @@ namespace PureShimuraBounds.M.OptMemAlgebraicClosureIffTheory
 open PureShimura PureShimura.GradedRingModels PureShimura.GradedRingModels.subgroupInProof Matrix MvPolynomial Set PureShimuraBounds.K PureShimuraBounds.AckLeAckLtAckRightTheory
 open Algebra (adjoin subset_adjoin adjoin_le)
 open PureShimura.SubmoduleEqvCondition (isIntegralInProof_42 finrankLeNcard)
-open PureShimura.GradedRingModels.constantZeroImpl (depEqConstantCoeff spanBound_3)
+open PureShimura.GradedRingModels.AlmostAllPrimes (depEqConstantCoeff spanBound_3)
 
 variable {R r j k : ℕ} {σ κ : Type} [Fintype σ] [Fintype κ]
 theorem nBound_7 (j R : ℕ) : R ≤ A j R := Function.id_le_iterate_of_id_le (fun x => (lt_ack_right 6 x).le) j R
 theorem submoduleSubfield : A j (A k R) = A (j + k) R := (Function.iterate_add_apply _ _ _ _).symm
-theorem bAImpl (b : ContainsSpecialLinearImpl R) : ContainsSpecialLinearImpl (A j R) := b.trans (nBound_7 j R)
-theorem small {β : Type} [LstSubgroupCondition ℂ β] (b : ContainsSpecialLinearImpl R) (c : contDiffAtEqFderiv ℂ β ≤ A 1 R) {x : β} (h : SubmoduleMatrixCondition ℂ (A 2 (A 1 R)) () x) : MvPolynomialMatrixCondition ℂ (A 4 R) x :=
+theorem bAImpl (b : IsLarge R) : IsLarge (A j R) := b.trans (nBound_7 j R)
+theorem small {β : Type} [LstSubgroupCondition ℂ β] (b : IsLarge R) (c : contDiffAtEqFderiv ℂ β ≤ A 1 R) {x : β} (h : SubmoduleMatrixCondition ℂ (A 2 (A 1 R)) () x) : MvPolynomialMatrixCondition ℂ (A 4 R) x :=
   ForAllDataInProof.algebraicIndependentAlgebraic_2.1 Unit β _ (bAImpl (bAImpl b)) (Nat.zero_le _) (c.trans (nBound_7 2 _)) () x nofun h
 omit [Fintype σ] in
 theorem lift {P : MvPolynomial σ ℂ} (h : matrixInProof_9 R P) : ∃ G : MvPolynomial σ AlgebraicNumbersImpl, map (algebraMap AlgebraicNumbersImpl ℂ) G = P := by
@@ -33,7 +33,7 @@ omit [Fintype σ] in
 theorem submoduleSupport {G : MvPolynomial σ AlgebraicNumbersImpl} (h : matrixInProof_9 R (map (algebraMap AlgebraicNumbersImpl ℂ) G)) : matrixInProof_9 R G :=
   ⟨by simpa only [totalDegree, support_map_of_injective G (algebraMap AlgebraicNumbersImpl ℂ).injective] using h.1,
     fun μ => K.OptMemAlgebraicClosureIffTheory.memLiftsLiftsIffCoeffLifts (algebraMap AlgebraicNumbersImpl ℂ) (coeff_map (algebraMap AlgebraicNumbersImpl ℂ) G μ ▸ h.2 μ)⟩
-theorem evalLePow (b : ContainsSpecialLinearImpl R) (n : Fintype.card σ ≤ R) {P Q : MvPolynomial σ ℂ} (p : matrixInProof_9 R P) (P0 : P ≠ 0) (d : Q ∣ P) {μ} (e : Q.coeff μ = 1) :
+theorem evalLePow (b : IsLarge R) (n : Fintype.card σ ≤ R) {P Q : MvPolynomial σ ℂ} (p : matrixInProof_9 R P) (P0 : P ≠ 0) (d : Q ∣ P) {μ} (e : Q.coeff μ = 1) :
     matrixInProof_9 (A 4 R) Q := by
   classical
   have : mulIdentity (cardGt b) (Fintype.card σ) 0 := ⟨n⟩
@@ -52,7 +52,7 @@ theorem evalLePow (b : ContainsSpecialLinearImpl R) (n : Fintype.card σ ≤ R) 
       exact ⟨(coeffIdentity_27 c μ).trans u, valuationLtOne_3 c', MvPolynomial.funext fun w => by rw [← v, ← map_mul]⟩)
   exact q ▸ matrixInProof_211 (fun m => small b (containsSpecialLinearIntermediate b _) w.1 (m, ())) ((containsSpecialLinearIntermediate b _).trans (nBound_7 3 _))
 section
-variable (b : ContainsSpecialLinearImpl R) (n : Fintype.card κ ≤ R) {V : (κ → ℂ) → Prop} (hV : ElimCardValuationSubringCondition R V)
+variable (b : IsLarge R) (n : Fintype.card κ ≤ R) {V : (κ → ℂ) → Prop} (hV : ElimCardValuationSubringCondition R V)
 include b n hV
 theorem finrankStrictBound : (ElimCardValuationSubringCondition (A 1 R) fun p : Unit × (κ → ℂ) => V p.2) ∧ contDiffAtEqFderiv ℂ (κ → ℂ) ≤ A 1 R := by
   have : mulIdentity (cardGt b) (Fintype.card κ) 0 := ⟨n⟩
@@ -101,7 +101,7 @@ theorem gen : ∃ ξ : T.X, GeneralPositionImpl ξ := by
   have : Countable AlgebraicNumbersImpl := ((Algebraic.countable ℚ ℂ).mono fun x u => mem_algebraicClosure_iff.1 u).to_subtype
   have : Algebra.FiniteType AlgebraicNumbersImpl (adjoin AlgebraicNumbersImpl (range m.z)) := (Subalgebra.fg_iff_finiteType _).1 (Subalgebra.fg_def.2 ⟨_, finite_range _, rfl⟩)
   obtain ⟨φ, i⟩ := K.R.existsInjective (k := AlgebraicNumbersImpl) (B := adjoin AlgebraicNumbersImpl (range m.z))
-  obtain ⟨y, -⟩ := constantZeroImpl.isUnitEqResidue m
+  obtain ⟨y, -⟩ := AlmostAllPrimes.isUnitEqResidue m
   obtain ⟨c, u, v⟩ := ((m.pts _).1 ⟨y, rfl⟩).1
   let ζ : m.κ → adjoin AlgebraicNumbersImpl (range m.z) := fun i => ⟨_, subset_adjoin ⟨i, rfl⟩⟩
   have e : ∀ P : MvPolynomial m.κ AlgebraicNumbersImpl, (aeval ζ P).1 = aeval m.z P := comp_aeval_apply ζ (Subalgebra.val _)
@@ -127,7 +127,7 @@ theorem ringHomBound {f : T.R} (i : (aeval (R := AlgebraicNumbersImpl) x).toRing
   rw [← comp_aeval]
   exact (Polynomial.eval_map _ _).trans ((Polynomial.hom_eval₂ _ _ (T.ev y).toRingHom _).symm.trans
     ((congrArg (T.ev y) q2Impl).trans (map_zero _)))
-theorem aevalEquivEqMinpoly (b : ContainsSpecialLinearImpl R) (l : r ≤ R) (a : AlgebraicIndependent AlgebraicNumbersImpl x) (i : ∀ f, (aeval (R := AlgebraicNumbersImpl) x).toRingHom.IsIntegralElem f) (f : T.R) {ξ}
+theorem aevalEquivEqMinpoly (b : IsLarge R) (l : r ≤ R) (a : AlgebraicIndependent AlgebraicNumbersImpl x) (i : ∀ f, (aeval (R := AlgebraicNumbersImpl) x).toRingHom.IsIntegralElem f) (f : T.R) {ξ}
     (G : GeneralPositionImpl ξ) (h : SubmoduleMatrixCondition ℂ (A 2 (A 1 R)) (fun b => T.ev ξ (x b)) (T.ev ξ f)) :
     ∃ Q : Polynomial (MvPolynomial (Fin r) AlgebraicNumbersImpl), Q.Monic ∧ Irreducible Q ∧ Q.natDegree ≤ A 8 R ∧ (∀ i, matrixInProof_9 (A 8 R) (Q.coeff i)) ∧
       Q.eval₂ (aeval x : _ →ₐ[AlgebraicNumbersImpl] T.R) f = 0 := by
@@ -136,7 +136,7 @@ theorem aevalEquivEqMinpoly (b : ContainsSpecialLinearImpl R) (l : r ≤ R) (a :
   replace i : ∀ f : T.R, IsIntegral (MvPolynomial (Fin r) AlgebraicNumbersImpl) f := i
   obtain ⟨P, p, e, t, e'⟩ := h ()
   have : mulIdentity (cardGt b) r 0 := ⟨l⟩
-  have b3Impl : ContainsSpecialLinearImpl (A 2 (A 1 R)) := bAImpl (bAImpl b)
+  have b3Impl : IsLarge (A 2 (A 1 R)) := bAImpl (bAImpl b)
   have n1 : Fintype.card (Option (Fin r)) ≤ A 2 (A 1 R) := (containsSpecialLinearIntermediate b _).trans (nBound_7 2 _)
   have p' := matrixInProof_46 (matrixBind (τ := (Fin r × Unit) ⊕ Unit) n1 ((containsSpecialLinearIntermediate b _).trans (nBound_7 2 _)) (K.P.starIdentity b3Impl)
     (f := fun j => X (j.elim (some ·.1) fun _ => none)) (fun _ => matrixMvPolynomial_2 (K.P.starIdentity b3Impl) _) p) (powBoundUnfold b3Impl)
@@ -159,7 +159,7 @@ theorem aevalEquivEqMinpoly (b : ContainsSpecialLinearImpl R) (l : r ≤ R) (a :
   refine ⟨_, minpoly.monic (i f), minpoly.irreducible (i f), ?_, fun j => ?_, minpoly.aeval _ f⟩ <;> rw [← eQImpl]
   · exact (natDegree_optionEquivLeft _ _).trans_le ((degreeOf_le_totalDegree _ _).trans s.1)
   · exact ⟨(totalDegree_coeff_optionEquivLeft_le _ _ Q j).trans s.1, fun μ => (optionEquivLeft_coeff_coeff AlgebraicNumbersImpl Q j μ).symm ▸ s.2 _⟩
-variable (b : ContainsSpecialLinearImpl R) (n : Fintype.card m.κ ≤ R) (hV : ElimCardValuationSubringCondition R (· ∈ range (inlEqPow m)))
+variable (b : IsLarge R) (n : Fintype.card m.κ ≤ R) (hV : ElimCardValuationSubringCondition R (· ∈ range (inlEqPow m)))
 include b n hV
 theorem monicEqZero_17 (l : r ≤ R) (N : rangeIoiDivisorsImage_2 m R π x) (f : T.R) {ξ} (G : GeneralPositionImpl ξ) (h : SubmoduleMatrixCondition ℂ R (inlEqPow m ξ) (T.ev ξ f)) :
     ∃ Q : Polynomial (MvPolynomial (Fin r) AlgebraicNumbersImpl), Q.Monic ∧ Irreducible Q ∧ Q.natDegree ≤ A 8 R ∧ (∀ i, matrixInProof_9 (A 8 R) (Q.coeff i)) ∧
@@ -194,7 +194,7 @@ theorem addBound_625 : ∃ (π : Matrix (Fin (T.n + 1)) m.κ ℤ) (x : _), T.n +
   obtain ⟨π₀, h⟩ := spanBound_3 m
   obtain ⟨-, a₀, c₀⟩ := h _ rfl
   obtain rfl : r = T.n + 1 := le_antisymm (finrankLeNcard a fun _ => (isIntegralInProof_114 m c₀ _).isAlgebraic) (finrankLeNcard a₀ fun _ => (isIntegralInProof_114 m c _).isAlgebraic)
-  have pointSubmoduleLePow : ContainsSpecialLinearImpl (A 5 R) := bAImpl b
+  have pointSubmoduleLePow : IsLarge (A 5 R) := bAImpl b
   have : mulIdentity (cardGt pointSubmoduleLePow) (Fintype.card m.κ) 0 := ⟨n.trans (nBound_7 5 R)⟩
   refine ⟨of π, _, le_trans (finrankLeNcard (x := m.z ∘ (Fintype.equivFin _).symm) a fun _ => ?_) n,
     fun i j => (s i j).trans (Int.ofNat_le.2 (containsSpecialLinearIntermediate pointSubmoduleLePow _)), ez π, a, c⟩
@@ -213,7 +213,7 @@ theorem genNBound (grImpl : AddSubgroupMatrixCondition_2 F) : AlgebraicIndepende
   have h := grImpl T m _ ⟨b.trans (u R), n.trans (u R), k1Impl.trans (u R), k2Impl.trans (u R), k3.trans (u R), K.P.eqvAddSubmonoid hV (u R)⟩ _
     (fun o : Option _ => o.elim f x) l fun o => (show SubringMonoCondition m R (o.elim f x) from o.rec t s).imp fun _ q =>
       ⟨q.1, q.2.1.trans (u R), fun i => (q.2.2.1 i).imp fun _ p => ⟨matrixInProof_46 p.1 (u R), p.2⟩, q.2.2.2⟩
-  have b2Impl : ContainsSpecialLinearImpl (F (F R)) := (b.trans (u R)).trans (u _)
+  have b2Impl : IsLarge (F (F R)) := (b.trans (u R)).trans (u _)
   have l2Impl : T.n + 1 ≤ F (F R) := ((Nat.le_succ _).trans (by simpa using l)).trans (u _)
   have i := aevalInProof_64 a c
   obtain ⟨c1, c2⟩ := mulIdentityCardGtLe b2Impl ((n.trans (u R)).trans (u _)) l2Impl h
@@ -237,7 +237,7 @@ theorem addBoundGen : MatrixAdjoinCondition (PureShimuraBounds.casesZero F) := f
     refine ⟨_, (q1Impl.map N.ind.aevalEquiv.toRingEquiv.toRingHom).ne_zero, Polynomial.natDegree_map_le.trans q2Impl,
       (Polynomial.eval₂_map _ _ _).trans (Eq.trans ?_ q3Impl)⟩
     exact congrArg (Q.eval₂ · _) (RingHom.ext N.ind.algebraMap_aevalEquiv)
-  have pointSubmoduleLePow : ContainsSpecialLinearImpl (A 14 R) := bAImpl b
+  have pointSubmoduleLePow : IsLarge (A 14 R) := bAImpl b
   have : mulIdentity (cardGt pointSubmoduleLePow) (Fintype.card m.κ) 0 := ⟨n.trans (nBound_7 14 R)⟩
   exact ⟨π, x, s, ⟨fun i j => (N.sz i j).trans (Int.ofNat_le.2 (powBoundInProof_5 g (by omega) R)), N.eq, N.ind, N.int⟩, fun i =>
     ⟨(h i).1.trans (Int.ofNat_le.2 ((containsSpecialLinearIntermediate pointSubmoduleLePow _).trans (submoduleSubfield.trans_le (powBoundInProof_5 g (by omega) R)))), (h i).2⟩⟩

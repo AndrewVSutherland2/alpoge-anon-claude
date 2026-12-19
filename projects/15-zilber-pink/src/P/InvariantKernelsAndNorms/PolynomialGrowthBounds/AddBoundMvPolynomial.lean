@@ -64,7 +64,7 @@ theorem matrixIdentity_256 {A : matrixSymplecticGroup g ℤ} (h : SubringIsHomog
 theorem addBoundMvPolynomial (w : MemPtsSubMembershipCondition) (mvPolynomialInProof_15 : ContainsSpecialLinearCardCondition_4) (polynomialMvPolynomial : SubsemiringDepMatrixCondition) : MatrixSubsemiringDepCondition := fun q' n g q => by
   obtain ⟨c₁, polynomialMvPolynomial⟩ := polynomialMvPolynomial n
   obtain ⟨c₂, addBound_2⟩ := U.isMaximalIffAlgebraMap w mvPolynomialInProof_15 n
-  refine ⟨n * 2 + 1 + (2 * c₁ + 2) * c₂ + ⌈q'⌉₊, fun D l r τ B totalDegreeIffEval s d C l' H φ z f i _ dl S ⟨o, starIdentitySubEqAddNeg, oneMemPow, polynomialDerivative_8⟩ k => ?_⟩
+  refine ⟨n * 2 + 1 + (2 * c₁ + 2) * c₂ + ⌈q'⌉₊, fun D l r τ B argumentInProof_518 s d C l' H φ z f i _ dl S ⟨o, starIdentitySubEqAddNeg, oneMemPow, polynomialDerivative_8⟩ k => ?_⟩
   have h := monoDepGt_3 S k
   have fx : ∀ y ∈ H.X, matrixInProof_4 φ *ᵥ y + z ∈ subgroupRingAut D (matrixInProof_6 l') := fun y m => S.evalDistinct.subset ⟨y, m, rfl⟩
   obtain ⟨⟨f1, f2⟩, f3Impl, f4⟩ := toSubringInProof_5 S f, toSubringInProof_5 S subset_rfl
@@ -72,15 +72,15 @@ theorem addBoundMvPolynomial (w : MemPtsSubMembershipCondition) (mvPolynomialInP
   choose R hR using fun i a b => ((e2 i a b).trans (Finset.dvd_prod_of_mem e (Finset.mem_univ i)))
   have subalgebraInProof_4 : 0 < ∏ i, e i := Finset.prod_pos fun i _ => e0 i
   have E1Impl : ∏ i, e i ≤ (B + 2) ^ n := (Finset.prod_le_pow_card _ _ (B + 2) fun i _ => (e1 i).trans (by omega)).trans
-    (Nat.pow_le_pow_right (by omega) (by simpa using totalDegreeIffEval))
+    (Nat.pow_le_pow_right (by omega) (by simpa using argumentInProof_518))
   generalize ∏ i, e i = E at hR subalgebraInProof_4 E1Impl
   replace hR : ∀ i a b, (E : ℚ) * r i a b = (R i a b * (r i a b).num : ℤ) := fun i a b => by
     rw [hR i a b]; push_cast; rw [mul_right_comm, Rat.den_mul_eq_num, mul_comm]
   have finrankEqSubmodule : ∀ {a b}, a ≤ b → (B + 2) ^ a ≤ (B + 2) ^ b := Nat.pow_le_pow_right (by omega)
   have b1Impl : B ≤ (B + 2) ^ 1 := by simp
   obtain ⟨ζ, Z, z1Impl, z2Impl, powMemAddSubmonoid⟩ := C.cenImpl
-  obtain ⟨y, y1Impl, y2, -⟩ := polynomialMvPolynomial D B totalDegreeIffEval s d B l' _ i dl (fx _ mvPolynomialEqSum)
-  obtain ⟨v, a, a1, a2⟩ := addBound_2 D B totalDegreeIffEval s d ((B + B + 2) ^ c₁ + B) ![l, l'] y (by positivity) (Fin.forall_fin_two.2
+  obtain ⟨y, y1Impl, y2, -⟩ := polynomialMvPolynomial D B argumentInProof_518 s d B l' _ i dl (fx _ mvPolynomialEqSum)
+  obtain ⟨v, a, a1, a2⟩ := addBound_2 D B argumentInProof_518 s d ((B + B + 2) ^ c₁ + B) ![l, l'] y (by positivity) (Fin.forall_fin_two.2
     ⟨⟨C.inv.1, Bc.impDenIdentity C.inv.2.2.1 le_add_self, (f y1Impl).2⟩, i, Bc.impDenIdentity dl le_add_self, y1Impl.2⟩) (Bc.mulLeMulOfNonnegRightCastLe y2 le_self_add)
   simp only [Fin.forall_fin_two, cons_val_zero, cons_val_one] at a1 a2
   let ρ : MatrixMvPolynomialCondition D.n ℝ →ₗ[ℝ] matrixSymplecticGroup g ℝ := Fintype.linearCombination ℝ fun k => toR (r k)

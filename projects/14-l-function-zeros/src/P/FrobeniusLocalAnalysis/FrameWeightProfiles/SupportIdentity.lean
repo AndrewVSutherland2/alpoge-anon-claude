@@ -17,30 +17,30 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMet
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem supportIdentity (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ infinitePlaceInProof k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
-    ∀ {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] (detEqFromCols : κ → ι) (m q q' : ℕ)
+theorem supportIdentity (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ infinitePlaceInProof k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+    ∀ {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] (argumentInProof_458 : κ → ι) (m q q' : ℕ)
       [NeZero q] [NeZero q'] (X : κ → MixedSampleSpace → expIdentity E.w.D q) (Xb : ι → MixedSampleSpace → expIdentity E.w.D q'),
-      E.CardInfinitePlaceCondition infinitePlaceInProof detEqFromCols m q q' X Xb →
+      E.CardInfinitePlaceCondition infinitePlaceInProof argumentInProof_458 m q q' X Xb →
     ∀ (r : ℕ) (Θ : ι → MeasurableBddAboveCarrier L) (s : ℝ), (∀ b, MeasurableBddAboveCarrier.subringInProof_3 E.g m (Θ b)) → (∀ b, E.NeZeroSubmoduleCondition m r (E.Z ^ k')⁻¹ (Θ b)) →
       E.NumberFieldCloseLogHeightSetupData m r q → E.NumberFieldCloseLogHeightSetupData m r q' → (r : ℝ) ≤ E.Z ^ 3 → s ≤ E.A → E.g.β ≤ s →
     ∀ (a : MeasurableBddAboveCarrier L) (k₁ : κ), E.MatrixPosCardBitsData m a q →
-      conePairing (E.S.polynomialIdentity (E.ℛ.fractionRingAlgebraMap (Θ (detEqFromCols k₁)) q (X k₁))) (E.S.polynomialIdentity (boxSum (Finset.univ.filter fun b => b ≠ detEqFromCols k₁) (fun b => E.ℛ.fractionRingAlgebraMap (Θ b) q' (Xb b)) ⊞₂
-               (s / E.A).toNNReal • E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb)) -
-               conePairing (E.ℛ.fractionRingAlgebraMap (Θ (detEqFromCols k₁)) q (X k₁)) (boxSum (Finset.univ.filter fun b => b ≠ detEqFromCols k₁) (fun b => E.ℛ.fractionRingAlgebraMap (Θ b) q' (Xb b)) ⊞₂
-               (s / E.A).toNNReal • E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb) ≤ (E.Z ^ k)⁻¹ ∧
-      -(E.Z ^ k)⁻¹ ≤ conePairing (E.ℛ.fractionRingAlgebraMap a q (X k₁)) (boxSum (Finset.univ.filter fun b => b ≠ detEqFromCols k₁) (fun b => E.ℛ.fractionRingAlgebraMap (Θ b) q' (Xb b)) ⊞₂
-          (s / E.A).toNNReal • E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb) := by
+      conePairing (E.S.polynomialIdentity (E.ℛ.fractionRingAlgebraMap (Θ (argumentInProof_458 k₁)) q (X k₁))) (E.S.polynomialIdentity (boxSum (Finset.univ.filter fun b => b ≠ argumentInProof_458 k₁) (fun b => E.ℛ.fractionRingAlgebraMap (Θ b) q' (Xb b)) ⊞₂
+               (s / E.A).toNNReal • E.shiftedEntropyFiltration argumentInProof_458 X Xb)) -
+               conePairing (E.ℛ.fractionRingAlgebraMap (Θ (argumentInProof_458 k₁)) q (X k₁)) (boxSum (Finset.univ.filter fun b => b ≠ argumentInProof_458 k₁) (fun b => E.ℛ.fractionRingAlgebraMap (Θ b) q' (Xb b)) ⊞₂
+               (s / E.A).toNNReal • E.shiftedEntropyFiltration argumentInProof_458 X Xb) ≤ (E.Z ^ k)⁻¹ ∧
+      -(E.Z ^ k)⁻¹ ≤ conePairing (E.ℛ.fractionRingAlgebraMap a q (X k₁)) (boxSum (Finset.univ.filter fun b => b ≠ argumentInProof_458 k₁) (fun b => E.ℛ.fractionRingAlgebraMap (Θ b) q' (Xb b)) ⊞₂
+          (s / E.A).toNNReal • E.shiftedEntropyFiltration argumentInProof_458 X Xb) := by
   intro infinitePlaceInProof k
   obtain ⟨k', cr, hr⟩ := IsGaloisREqTheory.infinitePlaceLocalResolutionData_2 (L := L) infinitePlaceInProof (k + 1)
   obtain ⟨cl, hl⟩ := IsGaloisREqTheory.matrixBound_101 (L := L) infinitePlaceInProof
   refine ⟨k', max cr cl + k + 10, ?_⟩
-  intro E hE ι κ _ _ _ _ detEqFromCols m q q' _ _ X Xb hF r Θ s hdiscInProof_2 hInsertNotMem hSqImpl hcardHf hr3Impl hsA hSStrictBound a k₁ elimSym_2
+  intro E hE ι κ _ _ _ _ argumentInProof_458 m q q' _ _ X Xb hF r Θ s hdiscInProof_2 hInsertNotMem hSqImpl hcardHf hr3Impl hsA hSStrictBound a k₁ elimSym_2
   have hcrImpl : cr ≤ max cr cl + k + 10 := by omega
   have hclImpl : cl ≤ max cr cl + k + 10 := by omega
-  have hToNNReal : E.MatrixPosCardBitsData m (Θ (detEqFromCols k₁)) q := ⟨elimSym_2.1, elimSym_2.2.1, elimSym_2.2.2.1, hdiscInProof_2 _, elimSym_2.2.2.2.2⟩
-  have h1 := hr E (hE.mono hcrImpl) detEqFromCols m q q' X Xb hF r Θ s hdiscInProof_2 hInsertNotMem hSqImpl hcardHf hr3Impl hsA hSStrictBound k₁
-  have h2 := hl E (hE.mono hclImpl) detEqFromCols m q q' X Xb hF Θ s hdiscInProof_2 hsA hSStrictBound (Θ (detEqFromCols k₁)) k₁ hToNNReal
-  have h3 := hl E (hE.mono hclImpl) detEqFromCols m q q' X Xb hF Θ s hdiscInProof_2 hsA hSStrictBound a k₁ elimSym_2
+  have hToNNReal : E.MatrixPosCardBitsData m (Θ (argumentInProof_458 k₁)) q := ⟨elimSym_2.1, elimSym_2.2.1, elimSym_2.2.2.1, hdiscInProof_2 _, elimSym_2.2.2.2.2⟩
+  have h1 := hr E (hE.mono hcrImpl) argumentInProof_458 m q q' X Xb hF r Θ s hdiscInProof_2 hInsertNotMem hSqImpl hcardHf hr3Impl hsA hSStrictBound k₁
+  have h2 := hl E (hE.mono hclImpl) argumentInProof_458 m q q' X Xb hF Θ s hdiscInProof_2 hsA hSStrictBound (Θ (argumentInProof_458 k₁)) k₁ hToNNReal
+  have h3 := hl E (hE.mono hclImpl) argumentInProof_458 m q q' X Xb hF Θ s hdiscInProof_2 hsA hSStrictBound a k₁ elimSym_2
   have hZ1 : (1 : ℝ) ≤ E.Z := le_trans (by norm_num) E.hZBound
   have hZ0 : (0 : ℝ) < E.Z := lt_of_lt_of_le one_pos hZ1
   have coefficientNormInProof : (1 : ℝ) ≤ E.sc.T := le_trans (by norm_num) E.sc.tEqLeSelfPowLe

@@ -1,7 +1,7 @@
 import P.ArithmeticVariants.ExplicitTowerBounds.SubmoduleMatrixCoreCondition
 
 noncomputable section
-namespace Arithmetic.Variants.PointsImpl.HeightTransferCondition_3
+namespace Arithmetic.Variants.GrowthSteps.HeightTransferCondition_3
 open MvPolynomial NumberField Module Arithmetic.V Arithmetic.V.GrowthSteps Arithmetic.AllDegreesForm
 open AbcStatement (ht)
 open Fintype (card)
@@ -215,4 +215,4 @@ theorem bGtMerge : SubmoduleMatrixCoreCondition_2 := by
     obtain ⟨hf, hi⟩ := hP.2 I v hI hvImpl l
     exact ⟨hf, fun w hw => (hi w hw).trans (expBound_192 hdegImpl h1 he)⟩
 
-end Arithmetic.Variants.PointsImpl.HeightTransferCondition_3
+end Arithmetic.Variants.GrowthSteps.HeightTransferCondition_3

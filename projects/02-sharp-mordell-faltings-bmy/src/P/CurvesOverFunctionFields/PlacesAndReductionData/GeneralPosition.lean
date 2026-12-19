@@ -18,7 +18,7 @@ def SourceContDiffAtCondition (v : Valuation M ℝ≥0) : Prop := ∀ c, c ≠ 0
 
 def ValuationMvPolynomialCondition (φ : Valuation M ℝ≥0 → ℝ) : Set M := {f | ∀ v, SourceContDiffAtCondition F v → (v f : ℝ) ≤ Real.exp (φ v)}
 
-def EffectiveFormImpl : Set (Valuation M ℝ≥0 → ℝ) := {φ | ∃ f, f ≠ 0 ∧ f ∈ ValuationMvPolynomialCondition F φ}
+def effectiveDivisors : Set (Valuation M ℝ≥0 → ℝ) := {φ | ∃ f, f ≠ 0 ∧ f ∈ ValuationMvPolynomialCondition F φ}
 
 def SrcCompatAevalIffTgtData (S : Set M) (d : ℕ) : Prop := ∃ f : Fin d → M, (∀ i, f i ∈ S) ∧ LinearIndependent F f
 
@@ -32,7 +32,7 @@ structure snocLast {σ : Type} (x : σ → M) : Prop where
   free : AlgebraicIndependent F x
   fin : FiniteDimensional (adjoin F (Set.range x)) M
 
-structure GeneralPositionImpl {σ : Type} (x : σ → M) : Prop where
+structure IsPureTranscendenceBasis {σ : Type} (x : σ → M) : Prop where
   free : AlgebraicIndependent F x
   top : adjoin F (Set.range x) = ⊤
 

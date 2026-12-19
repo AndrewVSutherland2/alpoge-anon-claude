@@ -84,7 +84,7 @@ theorem evalEqAlgebraMap (k : ModelClosedConditionCondition) (sp : PosDefSubmodu
     · have := mulIdentity_3 (L := D.L) y (cardIdentity_2 (A k))
       rw [powMemAddSubmonoid, valueEqZero] at this
       rw [← cardIdentityIdentity, PureShimura.L.matrixInProof_17, matrixInProof_21]
-      linear_combination (norm := ((try simp only [mul_add, add_mul, mul_sub, sub_mul, smul_mul_assoc, mul_smul_comm, mul_assoc, mul_one, one_mul, mul_neg, neg_mul, mul_zero, zero_mul, pow_succ, pow_zero]); module)) (2 : ℝ) • (isKillingDistinct D.L ℝ * (this * ad D.L ℝ y + ad D.L ℝ y * this)) -
+      linear_combination (norm := ((try simp only [mul_add, add_mul, mul_sub, sub_mul, smul_mul_assoc, mul_smul_comm, mul_assoc, mul_one, one_mul, mul_neg, neg_mul, mul_zero, zero_mul, pow_succ, pow_zero]); module)) (2 : ℝ) • (killingMatrix D.L ℝ * (this * ad D.L ℝ y + ad D.L ℝ y * this)) -
         mulIdentity_13 (L := D.L) (cardIdentity_2 (A k)) * (1 + (2 : ℝ) • ad D.L ℝ y ^ 2)
   · have : _ = _ := (w2Impl A a).1
     rw [SiegelModularVarieties.matrixInProof_17]

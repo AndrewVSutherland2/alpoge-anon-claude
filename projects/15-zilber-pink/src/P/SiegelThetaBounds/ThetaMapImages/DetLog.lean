@@ -22,7 +22,7 @@ theorem detLog : PureShimuraBounds.IdealMvPolynomialCondition_6.MeasureNNRealCon
   have h3 : matrixMvPolynomial_41.card ≤ B := hΨ ▸ (@Finset.card_insert_le _ _ (_) _).trans (by omega)
   have cr : Fintype.card (Fin (C.r 3)) ≤ B := by rw [Fintype.card_fin]; omega
   obtain ⟨q, hq, eq⟩ := PureShimuraBounds.IdealMvPolynomialCondition_6.evalEqZero_28 hB (T := t) (a := fun c => N * b (some c)) cr fun c => h2 _ (hb _).1
-  obtain ⟨W, ofNatCond, dvdRflAlg, rootsInProof_2, v0, v1, v2, v3, gLePow, isDedekindDomainHeightOneSpectrum, v6, hCardEqCardFin⟩ := ackBound hB (N := N) (M := M) (n := n) (by omega) (by omega) (by omega)
+  obtain ⟨W, ofNatCond, dvdRflAlg, rootsInProof_2, v0, v1, v2, v3, gLePow, argumentInProof_181, v6, hCardEqCardFin⟩ := ackBound hB (N := N) (M := M) (n := n) (by omega) (by omega) (by omega)
   generalize E 1 B = c1 at hq v1
   have x1 := (PureShimuraBounds.IdealMvPolynomialCondition_6.valuationSubringInProof.const (X := W) e).mul .idImpl
   have x2Impl := x1.mul .idImpl
@@ -33,7 +33,7 @@ theorem detLog : PureShimuraBounds.IdealMvPolynomialCondition_6.MeasureNNRealCon
   have h4 := ((((PureShimuraBounds.IdealMvPolynomialCondition_6.valuationSubringInProof.const (X := W) (N * M)).add (PureShimuraBounds.IdealMvPolynomialCondition_6.valuationSubringInProof.idImpl.pow B)).add (x1.add (x2Impl.mul x2Impl))).add
     ((powBoundInProof_2.mul powBoundInProof_2).mul (((z1Impl.mul z1Impl).mul (z1Impl.mul z1Impl)).add ((z1Impl.add (PureShimuraBounds.IdealMvPolynomialCondition_6.valuationSubringInProof.const (X := W) 1)).mul z1Impl)))).ex rootsInProof_2
   rw [gLePow] at h4
-  generalize E 9 B = mkHu at isDedekindDomainHeightOneSpectrum hCardEqCardFin
+  generalize E 9 B = mkHu at argumentInProof_181 hCardEqCardFin
   refine fun a m I s s' x k _ y U N₀ P v 𝒬 w tow hI ht' loc countablePolynomial z0 ad pr r1 r2 addBound hQ =>
     ⟨fun p h => ?_, fun l Y Λ lp Pl hMap_6 => ?_⟩
   · obtain ⟨a, b, c, -, π, i, i0, -, d, -, f⟩ := hQ p h

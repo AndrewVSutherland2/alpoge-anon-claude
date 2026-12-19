@@ -17,9 +17,9 @@ private lemma powBoundInProof_1677 {G G' : ℕ → ℕ} (h : Lift G G') (g : ℕ
   have h4 : 4 ≤ G^[2] g := le_trans (by norm_num) (hG.powBoundInProof_7 g)
   have hb : G g ≤ G^[2] g := hG.up (i := 1) le_rfl (by norm_num)
   have hsq : (G g + 1) ^ 2 ≤ G^[4] g :=
-    hG.derivIdealSheafIterate_pow_le (hG.add_memInProof hb h1) (hG.up h2 (by norm_num))
-  have hlinImpl : 1 + 4 * G g ≤ G^[4] g := hG.add_memInProof (hG.up h1 (by norm_num)) (hG.mulLeMax h4 hb)
-  exact h.le (hG.add_memInProof (hG.mulLeMax hsq hlinImpl) (hG.up h1 (by norm_num))) (by norm_num)
+    hG.pow_le_iterate_succ (hG.add_le_iterate_succ hb h1) (hG.up h2 (by norm_num))
+  have hlinImpl : 1 + 4 * G g ≤ G^[4] g := hG.add_le_iterate_succ (hG.up h1 (by norm_num)) (hG.mul_le_iterate_succ h4 hb)
+  exact h.le (hG.add_le_iterate_succ (hG.mul_le_iterate_succ hsq hlinImpl) (hG.up h1 (by norm_num))) (by norm_num)
 
 theorem liftCondition_91 : LiftCondition_143 := by
   intro G G' hGG' independentInProof_2 hId g F _ _ d f hd hf x

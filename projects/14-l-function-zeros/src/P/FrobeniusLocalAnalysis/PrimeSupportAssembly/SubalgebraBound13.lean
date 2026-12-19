@@ -19,16 +19,16 @@ namespace IsGaloisScTheory
 
 set_option maxHeartbeats 800000 in
 theorem subalgebraBound_14 :
-    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 primitiveElementConstantImpl c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
-    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl), x₀ ≤ subalgebraInProof.x →
-    0 < inrGt R ∧ inrGt R ≤ 1 / 4 ∧ inrGt R ≤ weierstrassCurve_3 R ∧ (subalgebraInProof.x * (1 + Real.exp (R.Z ^ primitiveElementConstantImpl)))⁻¹ ≤ weierstrassCurve_3 R ∧ weierstrassCurve_3 R ≤ 1 ∧
+    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 argumentInProof_152 c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
+    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152), x₀ ≤ subalgebraInProof.x →
+    0 < inrGt R ∧ inrGt R ≤ 1 / 4 ∧ inrGt R ≤ weierstrassCurve_3 R ∧ (subalgebraInProof.x * (1 + Real.exp (R.Z ^ argumentInProof_152)))⁻¹ ≤ weierstrassCurve_3 R ∧ weierstrassCurve_3 R ≤ 1 ∧
     1 ≤ R.Z ∧ 1 ≤ R.Z ^ 2 ∧ subalgebraInProof.w.algebraMapInProof * (R.Z + R.Z ^ 2 + 1) ≤ R.Z ^ 20 ∧
     2 * subalgebraInProof.w.algebraMapInProof * (R.Z + R.Z ^ 2 + 1) * Real.log (2 * (R.Z + R.Z ^ 2 + 1) / inrGt R) ≤ 3 / 4 * (subalgebraInProof.I * subalgebraInProof.h) ∧
     4 * (subalgebraInProof.w.algebraMapInProof + 1) * (2 * subalgebraInProof.x ^ (-12 : ℝ) * Real.sqrt (subalgebraInProof.x * subalgebraInProof.I) + subalgebraInProof.x ^ (-12 : ℝ) + 5 * inrGt R) ≤
       subalgebraInProof.x ^ (-11 : ℝ) * Real.sqrt (subalgebraInProof.x * subalgebraInProof.I) * Real.log subalgebraInProof.x ∧
     1 ≤ (subalgebraInProof.x ^ 10).toNNReal ∧ ((subalgebraInProof.x ^ 10).toNNReal : ℝ) ≤ R.Z := by
   intro β₀ A a K₀ Q cH
-  refine ⟨0, fun gamPrimitiveElementConstant_8 _ gam_2 primitiveElementConstantImpl c B => ⟨64, fun subalgebraInProof R hx => ?_⟩⟩
+  refine ⟨0, fun gamPrimitiveElementConstant_8 _ gam_2 argumentInProof_152 c B => ⟨64, fun subalgebraInProof R hx => ?_⟩⟩
   have hx1 : (1 : ℝ) ≤ subalgebraInProof.x := by linarith
   have hx0 : (0 : ℝ) < subalgebraInProof.x := by linarith
   have ha := R.hANonneg
@@ -42,7 +42,7 @@ theorem subalgebraBound_14 :
     exact div_nonneg (Real.log_natCast_nonneg _) (Nat.cast_nonneg _)
   have hFinrankEqLeAbsSelf := R.logHeightLeBound
   set θ := ArtinLSeries.aevalIdentity_4 R.valuationSubringSubalgebra R.supp with hθ
-  set E := Real.exp (R.Z ^ primitiveElementConstantImpl) with hE
+  set E := Real.exp (R.Z ^ argumentInProof_152) with hE
   have hE1 : 1 ≤ E := Real.one_le_exp (by positivity)
   have hxa : subalgebraInProof.x ^ (4 * (a + 30)) ≤ R.Z := by
     have hq : (1 : ℝ) ≤ (R.q₀ : ℝ) ^ (10 * Fintype.card (L ≃ₐ[ℚ] L)) :=
@@ -63,7 +63,7 @@ theorem subalgebraBound_14 :
     · linarith
     · exact (le_self_pow₀ h.le (by norm_num)).trans h10Impl
   have hAlgebraMapLeZ : subalgebraInProof.w.algebraMapInProof ≤ R.Z := hSubalgebraEqBy_24 _ hZ1 R.algebraMapLeS
-  have hAlgebraMapLeLog : subalgebraInProof.w.algebraMapInProof ≤ Real.log subalgebraInProof.x := hSubalgebraEqBy_24 _ hLogIdentity_8 subalgebraInProof.isDedekindDomainNeIsIntegral.algebraMapLeS
+  have hAlgebraMapLeLog : subalgebraInProof.w.algebraMapInProof ≤ Real.log subalgebraInProof.x := hSubalgebraEqBy_24 _ hLogIdentity_8 subalgebraInProof.scales.algebraMapLeS
   have hD : 0 < subalgebraInProof.x * (1 + θ) := mul_pos hx0 (by linarith)
   have hD1 : 1 ≤ subalgebraInProof.x * (1 + θ) := one_le_mul_of_one_le_of_one_le hx1 (by linarith)
   have distInProof_16 : weierstrassCurve_3 R = (subalgebraInProof.x * (1 + θ))⁻¹ := rfl
@@ -135,31 +135,31 @@ theorem subalgebraBound_14 :
       calc 2 * S * (subalgebraInProof.x ^ 14 * (subalgebraInProof.x * (1 + θ))) ≤ 2 * (3 * R.Z ^ 2) * (R.Z ^ 14 * (R.Z * (2 * E))) :=
             mul_le_mul (by linarith) h3 h4 (by positivity)
         _ = 12 * R.Z ^ 17 * E := by ring
-    have hLogEqBy_9 : Real.log y ≤ 12 * R.Z ^ 17 + R.Z ^ primitiveElementConstantImpl := by
+    have hLogEqBy_9 : Real.log y ≤ 12 * R.Z ^ 17 + R.Z ^ argumentInProof_152 := by
       have hy0 : 0 < y := by linarith
       have hP : 0 < 12 * R.Z ^ 17 := by positivity
       calc Real.log y ≤ Real.log (12 * R.Z ^ 17 * E) := Real.log_le_log hy0 (toExtInProof_19.trans hM)
-        _ = Real.log (12 * R.Z ^ 17) + R.Z ^ primitiveElementConstantImpl := by
+        _ = Real.log (12 * R.Z ^ 17) + R.Z ^ argumentInProof_152 := by
             rw [Real.log_mul hP.ne' (Real.exp_pos _).ne', Real.log_exp]
-        _ ≤ 12 * R.Z ^ 17 + R.Z ^ primitiveElementConstantImpl := by
+        _ ≤ 12 * R.Z ^ 17 + R.Z ^ argumentInProof_152 := by
             linarith [Real.log_le_sub_one_of_pos hP]
-    have hW : Real.log y ≤ 13 * R.Z ^ (primitiveElementConstantImpl + 17) := by
-      have h1 : R.Z ^ 17 ≤ R.Z ^ (primitiveElementConstantImpl + 17) := pow_le_pow_right₀ hZ1 (by omega)
-      have h2 : R.Z ^ primitiveElementConstantImpl ≤ R.Z ^ (primitiveElementConstantImpl + 17) := pow_le_pow_right₀ hZ1 (by omega)
+    have hW : Real.log y ≤ 13 * R.Z ^ (argumentInProof_152 + 17) := by
+      have h1 : R.Z ^ 17 ≤ R.Z ^ (argumentInProof_152 + 17) := pow_le_pow_right₀ hZ1 (by omega)
+      have h2 : R.Z ^ argumentInProof_152 ≤ R.Z ^ (argumentInProof_152 + 17) := pow_le_pow_right₀ hZ1 (by omega)
       linarith
-    have hP0 : 0 < R.Z ^ (primitiveElementConstantImpl + 20) := by positivity
+    have hP0 : 0 < R.Z ^ (argumentInProof_152 + 20) := by positivity
     have hPowEqLeSelfPow_34 : 104 ≤ R.Z ^ 2 := by rw [sq]; nlinarith only [hZBound_4]
-    have hh : R.Z ^ (10 * (gam_2 + primitiveElementConstantImpl) + 100) ≤ subalgebraInProof.h := R.hGamLeSubalgebra
-    have hpowImpl : R.Z ^ (primitiveElementConstantImpl + 22) ≤ R.Z ^ (10 * (gam_2 + primitiveElementConstantImpl) + 100) := pow_le_pow_right₀ hZ1 (by omega)
+    have hh : R.Z ^ (10 * (gam_2 + argumentInProof_152) + 100) ≤ subalgebraInProof.h := R.hGamLeSubalgebra
+    have hpowImpl : R.Z ^ (argumentInProof_152 + 22) ≤ R.Z ^ (10 * (gam_2 + argumentInProof_152) + 100) := pow_le_pow_right₀ hZ1 (by omega)
     have listHeightLog : 0 ≤ subalgebraInProof.h := le_trans (by positivity) hh
     have toBlocksInProof_2 : 0 ≤ S * Real.log y := mul_nonneg hS0 hLogEqLogNonneg_88
     calc 2 * subalgebraInProof.w.algebraMapInProof * S * Real.log y = 2 * subalgebraInProof.w.algebraMapInProof * (S * Real.log y) := by ring
       _ ≤ 2 * R.Z * (S * Real.log y) := by nlinarith only [hAlgebraMapLeZ, toBlocksInProof_2]
-      _ ≤ 2 * R.Z * (3 * R.Z ^ 2 * (13 * R.Z ^ (primitiveElementConstantImpl + 17))) :=
+      _ ≤ 2 * R.Z * (3 * R.Z ^ 2 * (13 * R.Z ^ (argumentInProof_152 + 17))) :=
           mul_le_mul_of_nonneg_left (mul_le_mul frameInProof_2 hW hLogEqLogNonneg_88 (by positivity)) (by           linarith)
-      _ = 78 * R.Z ^ (primitiveElementConstantImpl + 20) := by ring
-      _ ≤ 3 / 4 * (R.Z ^ (primitiveElementConstantImpl + 20) * R.Z ^ 2) := by nlinarith only [hP0, hPowEqLeSelfPow_34]
-      _ = 3 / 4 * R.Z ^ (primitiveElementConstantImpl + 22) := by ring
+      _ = 78 * R.Z ^ (argumentInProof_152 + 20) := by ring
+      _ ≤ 3 / 4 * (R.Z ^ (argumentInProof_152 + 20) * R.Z ^ 2) := by nlinarith only [hP0, hPowEqLeSelfPow_34]
+      _ = 3 / 4 * R.Z ^ (argumentInProof_152 + 22) := by ring
       _ ≤ 3 / 4 * subalgebraInProof.h := by linarith
       _ ≤ 3 / 4 * (subalgebraInProof.I * subalgebraInProof.h) := by nlinarith only [hI1, listHeightLog]
   ·

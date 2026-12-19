@@ -202,7 +202,7 @@ lemma star (φ : L →ₐ[F] M) : ∃ S : (∀ j, Submodule k (K j)) → Submodu
     exact (mul_le_mul' ih le_rfl).trans (h _ _)
 end hyperfilterNeMul
 
-lemma uniformMordellCountSharpEqRoot {k K ι : Type} [Field k] [Field K] [Algebra k K] (θ : K) (x : ι → K) (n : ℕ) (V : Submodule k K) :
+lemma span_singleton_mul_span_pow_le_iff {k K ι : Type} [Field k] [Field K] [Algebra k K] (θ : K) (x : ι → K) (n : ℕ) (V : Submodule k K) :
     Submodule.span k {θ} * Submodule.span k (range x) ^ n ≤ V ↔ ∀ w : Fin n → ι, θ * ∏ i, x (w i) ∈ V := by
   rw [Submodule.span_pow, Submodule.span_mul_span, Submodule.span_le]
   refine ⟨fun h w => h ⟨θ, rfl, _, Set.mem_pow_iff_prod.2 ⟨_, fun i => ⟨w i, rfl⟩, rfl⟩, rfl⟩, fun h => ?_⟩
@@ -314,7 +314,7 @@ lemma transitionMapImpl (hC : GeneralTypeCardCondition_2) (hK : SubringIsAlgebra
     | some a => exact hd a _ _ (hX _))
   have h3 : ∀ w : Fin (N + e * (Fintype.card σ + 1) + 1) → Fin n, ∀ᶠ j in U, Θ j * ∏ i, X (w i) j ∈
       (submoduleInProof_53 k (D j ·) fun a => X a j) ^ e * (aevalIdentity_2 k fun a => X a j) ^ N := fun w => by
-    obtain ⟨f, h4, h5⟩ := (hS _ _).1 ((uniformMordellCountSharpEqRoot θ x _ _).1 (hM.cert.trans ((mul_le_mul' ((pow_le_pow_left' hwr e).trans (h2 _ e))
+    obtain ⟨f, h4, h5⟩ := (hS _ _).1 ((span_singleton_mul_span_pow_le_iff θ x _ _).1 (hM.cert.trans ((mul_le_mul' ((pow_le_pow_left' hwr e).trans (h2 _ e))
       ((pow_le_pow_left' hspImpl N).trans (h2 _ N))).trans (h1 _ _))) w)
     filter_upwards [(hπ f (Θ * ∏ i, X (w i))).1 (by simp only [h4, map_mul, map_prod, hΘ, hX])] with j hj
     rw [Pi.mul_apply, Finset.prod_apply] at hj
@@ -333,7 +333,7 @@ lemma transitionMapImpl (hC : GeneralTypeCardCondition_2) (hK : SubringIsAlgebra
   have h10Impl : adjoin k (range fun a => X a j) = ⊤ := top_le_iff.1 ((hz j).ge.trans (adjoin_le_iff.2 (range_subset_iff.2 h6Impl)))
   have h11Impl : ∀ a, Θ j * X a j ∈ ratFuncSubmodule (D j) e := fun a' => by
     have h := (hC k (K j) (hD j).fg σ _ _ (hD j) n (fun a => X a j) (Θ j) e N ⟨insert_subset ⟨a, h7⟩
-      (range_subset_iff.2 fun i => ⟨b i, h8Impl i⟩), h10Impl, h9Impl, hM.pos, (uniformMordellCountSharpEqRoot _ _ _ _).2 h5⟩).2 1 0 (by simp) (Θ j * X a' j) (by
+      (range_subset_iff.2 fun i => ⟨b i, h8Impl i⟩), h10Impl, h9Impl, hM.pos, (span_singleton_mul_span_pow_le_iff _ _ _ _).2 h5⟩).2 1 0 (by simp) (Θ j * X a' j) (by
         simp only [submoduleAddSubmonoid, pow_one, pow_zero, mul_one, zero_mul, Nat.sub_zero]
         exact Submodule.mul_mem_mul (Submodule.mem_span_singleton_self _) (Submodule.subset_span ⟨a', rfl⟩))
     rw [mul_one, add_zero] at h
@@ -348,7 +348,7 @@ lemma existsSubring_19 [IsAlgClosed k] (hR : MatrixIsHomogeneousCondition) (hS :
     (hP : ∀ j, ∃ P ≠ (0 : MvPolynomial _ k), P.totalDegree ≤ e ∧ aeval (z j) P = 0) (hg : ∀ j, GeneralType k (K j)) :
     ∃ m > 0, ∀ᶠ j in U, subringInProof k (K j) m := by
   choose P P0 addSubgroupInProof_6 MatrixRootCondition using hP
-  choose Q LatticeSubmoduleCondition hMulIdentity_41 subringInProof_60 mvPowerSeries_6 using fun j => qDvdA (z j) (tb j).1 (P j) (P0 j) (MatrixRootCondition j)
+  choose Q LatticeSubmoduleCondition hMulIdentity_41 subringInProof_60 argumentInProof_492 using fun j => qDvdA (z j) (tb j).1 (P j) (P0 j) (MatrixRootCondition j)
   obtain ⟨s, hs⟩ : ∃ s : Finset (Option σ →₀ ℕ), ∀ j, (Q j).support ⊆ s := ⟨(Finsupp.finite_of_degree_le e).toFinset,
     fun j α h => (Finite.mem_toFinset _).2 ((le_totalDegree h).trans ((hMulIdentity_41 j).trans (addSubgroupInProof_6 j)))⟩
   obtain ⟨T, hT⟩ := aevalIdentity (k := k) s
@@ -368,7 +368,7 @@ lemma existsSubring_19 [IsAlgClosed k] (hR : MatrixIsHomogeneousCondition) (hS :
   have gt : GeneralType (adjoin k (range c)) (adjoin (adjoin k (range c)) (range ξ)) :=
     h2 (fun α => (Q j).coeff α) (K j) (z j) (fun h => h4 ((aeval_algebraMap_apply _ _ _).trans
       ((congrArg _ h).trans (map_zero _)))) h3 (fun x h A hA' => by
-        obtain ⟨B, rfl⟩ := mvPowerSeries_6 j A hA'
+        obtain ⟨B, rfl⟩ := argumentInProof_492 j A hA'
         exact Ideal.mul_mem_right _ _ (((hT k x).2 _ (hs j)).symm.trans (h h1)))
       (hS k k _ (K j) ⟨(RingHom.id (K j)).codRestrict _ fun a => (hz j).ge mem_top, fun _ => rfl⟩ (hg j)
         (intermediateFieldInProof_34 _ (fg_adjoin_of_finite (finite_range _))) (isAlgebraicAdjoin_5 _ (eq_top_iff.2 fun a _ => subset_adjoin k _ ⟨a.1, rfl⟩)))

@@ -188,9 +188,9 @@ theorem SubmoduleMatrixFrameData.filterInProof_4 (o : SubmoduleMatrixFrameData) 
   have depInProof_132 := o.submoduleFrameSubalgebra_4 G h0 h1 h2 h3 h4 h5 h6Impl h7 h8Impl h9Impl h10Impl h11Impl h12 h13 depCondition_6 depInProof_131 expInProof_148
   have memComplSingletonIff_4 := o.submoduleFrame_16 G h0 h1 h2 h3 h4 h5 h6Impl h7 h8Impl h9Impl h10Impl h11Impl h12 h13 depCondition_6 depInProof_131 expInProof_148 depInProof_132
   have memComplSingletonIff_6 := o.submoduleFrame_20 G h0 h1 h2 h3 h4 h5 h6Impl h7 h8Impl h9Impl h10Impl h11Impl h12 h13 depCondition_6 depInProof_131 expInProof_148 depInProof_132 memComplSingletonIff_4
-  have memComplSingletonIff := o.submoduleFrame_29 G h0 h1 h2 h3 h4 h5 h6Impl h7 h8Impl h9Impl h10Impl h11Impl h12 h13 depCondition_6 depInProof_131 expInProof_148 depInProof_132 memComplSingletonIff_4 memComplSingletonIff_6
-  have h21 := o.submoduleFrame_19 G h0 h1 h2 h3 h4 h5 h6Impl h7 h8Impl h9Impl h10Impl h11Impl h12 h13 depCondition_6 depInProof_131 expInProof_148 depInProof_132 memComplSingletonIff_4 memComplSingletonIff_6 memComplSingletonIff
-  ⟨h0, h1, h2, h3, h4, h5, h6Impl, h7, h8Impl, h9Impl, h10Impl, h11Impl, h12, h13, depCondition_6, depInProof_131, expInProof_148, depInProof_132, memComplSingletonIff_4, memComplSingletonIff_6, memComplSingletonIff, h21⟩
+  have argumentInProof_436 := o.submoduleFrame_29 G h0 h1 h2 h3 h4 h5 h6Impl h7 h8Impl h9Impl h10Impl h11Impl h12 h13 depCondition_6 depInProof_131 expInProof_148 depInProof_132 memComplSingletonIff_4 memComplSingletonIff_6
+  have h21 := o.submoduleFrame_19 G h0 h1 h2 h3 h4 h5 h6Impl h7 h8Impl h9Impl h10Impl h11Impl h12 h13 depCondition_6 depInProof_131 expInProof_148 depInProof_132 memComplSingletonIff_4 memComplSingletonIff_6 argumentInProof_436
+  ⟨h0, h1, h2, h3, h4, h5, h6Impl, h7, h8Impl, h9Impl, h10Impl, h11Impl, h12, h13, depCondition_6, depInProof_131, expInProof_148, depInProof_132, memComplSingletonIff_4, memComplSingletonIff_6, argumentInProof_436, h21⟩
 theorem SubmoduleMatrixFrameData.fkImpl (o : SubmoduleMatrixFrameData) (G : DomIntegralIdentityFinFaceData) : ConjData :=
   have h0 := o.hMap_269 G 
   have h1 := o.hMap_257 G h0
@@ -222,8 +222,8 @@ theorem SubmoduleMatrixFrameData.starIdentity_3 (o : SubmoduleMatrixFrameData) (
   have depInProof_132 := o.submoduleFrameTUCondition_7 G (o.filterInProof_4 G) (o.fkImpl G) h0 h1 h2 h3 h4 h5 h6Impl h7 h8Impl h9Impl h10Impl h11Impl h12 h13 depCondition_6 depInProof_131 expInProof_148
   have memComplSingletonIff_4 := o.submoduleFrameTUCondition_2 G (o.filterInProof_4 G) (o.fkImpl G) h0 h1 h2 h3 h4 h5 h6Impl h7 h8Impl h9Impl h10Impl h11Impl h12 h13 depCondition_6 depInProof_131 expInProof_148 depInProof_132
   have memComplSingletonIff_6 := o.submoduleFrameTUCondition_5 G (o.filterInProof_4 G) (o.fkImpl G) h0 h1 h2 h3 h4 h5 h6Impl h7 h8Impl h9Impl h10Impl h11Impl h12 h13 depCondition_6 depInProof_131 expInProof_148 depInProof_132 memComplSingletonIff_4
-  have memComplSingletonIff := o.submoduleFrameTUCondition_6 G (o.filterInProof_4 G) (o.fkImpl G) h0 h1 h2 h3 h4 h5 h6Impl h7 h8Impl h9Impl h10Impl h11Impl h12 h13 depCondition_6 depInProof_131 expInProof_148 depInProof_132 memComplSingletonIff_4 memComplSingletonIff_6
-  ⟨h0, h1, h2, h3, h4, h5, h6Impl, h7, h8Impl, h9Impl, h10Impl, h11Impl, h12, h13, depCondition_6, depInProof_131, expInProof_148, depInProof_132, memComplSingletonIff_4, memComplSingletonIff_6, memComplSingletonIff⟩
+  have argumentInProof_436 := o.submoduleFrameTUCondition_6 G (o.filterInProof_4 G) (o.fkImpl G) h0 h1 h2 h3 h4 h5 h6Impl h7 h8Impl h9Impl h10Impl h11Impl h12 h13 depCondition_6 depInProof_131 expInProof_148 depInProof_132 memComplSingletonIff_4 memComplSingletonIff_6
+  ⟨h0, h1, h2, h3, h4, h5, h6Impl, h7, h8Impl, h9Impl, h10Impl, h11Impl, h12, h13, depCondition_6, depInProof_131, expInProof_148, depInProof_132, memComplSingletonIff_4, memComplSingletonIff_6, argumentInProof_436⟩
 theorem SubmoduleMatrixFrameData.maxFactorial (o : SubmoduleMatrixFrameData) (G : DomIntegralIdentityFinFaceData) : subalgebraInProof_13 :=
   have h0 := o.submoduleFrame_11 G (o.filterInProof_4 G) (o.fkImpl G) (o.starIdentity_3 G)
   have h1 := o.submoduleFrame_12 G (o.filterInProof_4 G) (o.fkImpl G) (o.starIdentity_3 G) h0

@@ -7,7 +7,7 @@ open MvPolynomial ProjectiveVarieties.ExistsComapEqOfMemMinimalPrimesOfTheory in
 theorem ProjectiveVarieties.distIdentityMinpolyIdentityMap : CramerGeneratesSolutionsGlobalData → UniformBoundsValuationIffUniformData → CoeffFrameCondition → ValuationFilterCondition_2 → UniformBoundsIsPointCondition → IsPointUniformBoundsCondition := by
   intro o u distIdentity_6 toAddEquivInProof up s N n d a b p E _ _ τ δ₀ F a0 b0Impl _ aMemIntermediateField minpolyIdentity R _ _ l S x D pt idealIdentity r ψ aevalDistinct_2
   haveI : CharZero E := charZero_of_injective_algebraMap (algebraMap AlgebraicNumbersImpl E).injective
-  obtain ⟨s₁, mapDomainEqDegree⟩ := toAddEquivInProof E R r ψ idealIdentity aevalDistinct_2
+  obtain ⟨s₁, argumentInProof_483⟩ := toAddEquivInProof E R r ψ idealIdentity aevalDistinct_2
   refine ⟨s₁ + 4, fun L _ _ _ _ ι finrankEqSubmodule w => by_contra fun h => ?_⟩
   haveI : CharZero L := charZero_of_injective_algebraMap (algebraMap AlgebraicNumbersImpl L).injective
   letI : Algebra AlgebraicNumbersImpl R := ((algebraMap E R).comp (algebraMap AlgebraicNumbersImpl E)).toAlgebra
@@ -20,7 +20,7 @@ theorem ProjectiveVarieties.distIdentityMinpolyIdentityMap : CramerGeneratesSolu
   obtain ⟨Ω, _, _, j, hj, t⟩ := vEqAlgebraicIndependent (K := UniformBounds.Φ AlgebraicNumbersImpl ψ ι) h
   haveI : CharZero Ω := charZero_of_injective_algebraMap (algebraMap L Ω).injective
   obtain ⟨g, g0Impl, hg⟩ := algebraMapLeMul (algebraMap L Ω) j M0
-  obtain ⟨R', _, _, i', j', li, valuationEqMatrix⟩ := mapDomainEqDegree L Ω _ ι (algebraMap L Ω) j g (by
+  obtain ⟨R', _, _, i', j', li, valuationEqMatrix⟩ := argumentInProof_483 L Ω _ ι (algebraMap L Ω) j g (by
     rw [Fintype.card_prod, Fintype.card_fin, Fintype.card_fin]
     exact (Nat.le_add_right _ 4).trans (Nat.le_mul_of_pos_right _ tendstoGtAtTop)) finrankEqSubmodule g0Impl fun z => by
       obtain ⟨c, ν, m, q⟩ := hM z

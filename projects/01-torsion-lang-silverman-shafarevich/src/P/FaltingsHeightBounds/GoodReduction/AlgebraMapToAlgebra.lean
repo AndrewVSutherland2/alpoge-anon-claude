@@ -146,7 +146,7 @@ public theorem letIHaveI_2 : NumberFieldHeightOneSpectrum_57 := by
   classical
   obtain ⟨π, hπ'⟩ := w.valuation_exists_uniformizer' L
   have hπ : w.valuation L (algebraMap (𝓞 L) L π) = WithZero.exp (-1) := hπ'
-  have hValueNeZero : (algebraMap (𝓞 L) L π) ≠ 0 := fun h => by
+  have argumentInProof_428 : (algebraMap (𝓞 L) L π) ≠ 0 := fun h => by
     rw [h, map_zero] at hπ
     exact WithZero.zero_ne_coe hπ
   have hwO : ∀ c ∈ w.asIdeal, algebraMap (𝓞 L) O c ∈ Ideal.span {algebraMap (𝓞 L) O π} := by
@@ -169,7 +169,7 @@ public theorem letIHaveI_2 : NumberFieldHeightOneSpectrum_57 := by
     rw [Ideal.mem_span_singleton']
     refine ⟨⟨_, hq⟩, Subtype.ext ?_⟩
     simp only [Subalgebra.coe_mul, Subalgebra.coe_algebraMap, IsScalarTower.algebraMap_apply (𝓞 L) L K]
-    rw [map_div₀, div_mul_cancel₀ _ ((map_ne_zero _).mpr hValueNeZero)]
+    rw [map_div₀, div_mul_cancel₀ _ ((map_ne_zero _).mpr argumentInProof_428)]
   have hspanImpl : Ideal.span {algebraMap (𝓞 L) O π} ≠ ⊤ := by
     rw [Ne, Ideal.span_singleton_eq_top]
     intro hu

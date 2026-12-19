@@ -114,7 +114,7 @@ theorem pderivEqAeval_4 (c : γ → F) (P : MvPolynomial (γ ⊕ σ) ℤ) (l : �
 
 end EvaluationFoldrAppendTheory
 
-section MeasureProdCondition
+section Auxiliary
 
 variable {σ : Type} (S : MvPolynomialSmallAevalIsLeftData σ) (ν : Type)
 
@@ -147,7 +147,7 @@ theorem boundedDegreeMvPolynomial_67 {g : ℕ} {ρ : ν → MvPolynomial (σ ⊕
 
 theorem disjSumMvPolynomial_2 [Fintype σ] [DecidableEq σ] [Fintype ν] [DecidableEq ν] {F : Type} [Field F]
     {ρ : ν → MvPolynomial (σ ⊕ ν) ℤ} {c : S.γ → F} {x : σ ⊕ ν → F} {v : σ → σ ⊕ ν → F}
-    (hx : TangentImpl ρ x v) (hS : S.RelativeInequalityAt c (x ∘ Sum.inl)) :
+    (hx : TangentImpl ρ x v) (hS : S.IsEtalePoint c (x ∘ Sum.inl)) :
     AevalPderivCondition (disjSumInProof_3 S ν) (mvPolynomialInProof_766 S ρ) (Sum.elim c x) := by
   refine ⟨?_, fun u hu hlinImpl => ?_⟩
   · rintro (j | s | n) hi
@@ -177,18 +177,18 @@ theorem disjSumMvPolynomial_2 [Fintype σ] [DecidableEq σ] [Fintype ν] [Decida
   rcases i with j | s | n
   exacts [h1 j, h2 s, h3 n]
 
-end MeasureProdCondition
+end Auxiliary
 
 section Bounds
 
 variable {G G' : ℕ → ℕ}
 
-theorem mulBoundInProof_407 (hG : ValuationCondition G) (b : ℕ) : 5 * b ≤ G b := by
+theorem mulBoundInProof_407 (hG : IsGrowthFunction G) (b : ℕ) : 5 * b ≤ G b := by
   refine le_trans ?_ (hG.2 b)
   calc 5 * b ≤ (b + 2) ^ 2 := by nlinarith [Nat.le_mul_self b]
     _ ≤ (b + 2) ^ (b + 2) := Nat.pow_le_pow_right (by omega) (by omega)
 
-theorem powBoundInProof_6 (hG : ValuationCondition G) {m n : ℕ} (h : m ≤ n) (b : ℕ) : G^[m] b ≤ G^[n] b := by
+theorem powBoundInProof_6 (hG : IsGrowthFunction G) {m n : ℕ} (h : m ≤ n) (b : ℕ) : G^[m] b ≤ G^[n] b := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le h
   rw [add_comm, Function.iterate_add_apply]
   exact Function.id_le_iterate_of_id_le (fun b => (by omega : b ≤ 5 * b).trans (mulBoundInProof_407 hG b)) k _

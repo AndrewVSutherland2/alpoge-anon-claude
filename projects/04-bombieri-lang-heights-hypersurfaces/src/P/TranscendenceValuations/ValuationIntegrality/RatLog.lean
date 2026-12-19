@@ -7,12 +7,12 @@ noncomputable section
 namespace UniformPoints.ComputableAdjoinTheory
 open IntermediateField GT Set UniformBounds UniformBounds.AdjoinMapTopUniqueTheory
 open DynamicalSetting (AlgebraicClosureCarrier)
-theorem subringInProof_209 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (totalDegreeIffEval : UniformBounds.SubringContainsSpecialLinear_2) (uniformBounds_7 : UniformBounds.SubringSpanCondition) (uniformBounds_3 : UniformBounds.SubringIsAlgebraicCondition) {k K : Type} [Field k] [Field K] [Algebra k K] [CharZero k] [Algebra AlgebraicClosureCarrier k] {n m : ℕ} (h : UniformPoints.MvPolynomialIsHomogeneousCondition n m)
+theorem subringInProof_209 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (argumentInProof_518 : UniformBounds.SubringContainsSpecialLinear_2) (uniformBounds_7 : UniformBounds.SubringSpanCondition) (uniformBounds_3 : UniformBounds.SubringIsAlgebraicCondition) {k K : Type} [Field k] [Field K] [Algebra k K] [CharZero k] [Algebra AlgebraicClosureCarrier k] {n m : ℕ} (h : UniformPoints.MvPolynomialIsHomogeneousCondition n m)
     (aMemIntermediateField : NumberFieldHeightOneSpectrum k K) (t : Algebra.trdeg k K = n) (gt : GeneralType k K) : subringInProof k K m := by
   obtain ⟨k₁, K₁, fr, f₁, f₂, hCardIdentity_189⟩ := EssFiniteTypeIffFgTopIffTheory.cardIdentity AlgebraicClosureCarrier gt.1 aMemIntermediateField
   have := zeroLocusGt AlgebraicClosureCarrier k₁
-  exact UniformPoints.AdjoinLeIffRestrictTotalDegreeTheory.subringInProof_318 vEqZero uniformBounds_7 uniformBounds_3 K₁.val hCardIdentity_189 fr (h k₁ K₁ f₁ hCardIdentity_189 (fr.2.symm.trans t) (totalDegreeIffEval k₁ k K K₁ K₁.val f₂ fr gt))
-theorem ratLog (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (sub : UniformBounds.GeneralTypeIsAlgebraicCondition) (totalDegreeIffEval : UniformBounds.SubringContainsSpecialLinear_2) (evalEqSum : UniformBounds.MatrixLogAddSubgroupCondition) (uniformBounds_7 : UniformBounds.SubringSpanCondition) (uniformBounds_3 : UniformBounds.SubringIsAlgebraicCondition) : UniformPoints.SubringCondition_7 := by
+  exact UniformPoints.AdjoinLeIffRestrictTotalDegreeTheory.subringInProof_318 vEqZero uniformBounds_7 uniformBounds_3 K₁.val hCardIdentity_189 fr (h k₁ K₁ f₁ hCardIdentity_189 (fr.2.symm.trans t) (argumentInProof_518 k₁ k K K₁ K₁.val f₂ fr gt))
+theorem ratLog (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (sub : UniformBounds.GeneralTypeIsAlgebraicCondition) (argumentInProof_518 : UniformBounds.SubringContainsSpecialLinear_2) (evalEqSum : UniformBounds.MatrixLogAddSubgroupCondition) (uniformBounds_7 : UniformBounds.SubringSpanCondition) (uniformBounds_3 : UniformBounds.SubringIsAlgebraicCondition) : UniformPoints.SubringCondition_7 := by
   rintro ⟨f, cf, hf⟩
   obtain ⟨c, cc, hc⟩ := lLeSubring (H := UniformPoints.MvPolynomialIsHomogeneousCondition) (fun d m j j0Impl h k K _ _ _ _ _ fg aMemIntermediateField t gt => by
     have l := h k K fg aMemIntermediateField t gt
@@ -27,6 +27,6 @@ theorem ratLog (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (sub : Uni
       ⟨(IsAlgClosed.lift : AlgebraicClosureCarrier →ₐ[ℚ] AlgebraicClosure k).toRingHom.toAlgebra⟩⟩
   have := zeroLocusGt k F
   obtain ⟨L, _, _, _, _, j, fr⟩ := evalEqSum.2 k K gt.1 F
-  exact UniformPoints.AdjoinLeIffRestrictTotalDegreeTheory.subringInProof_203 vEqZero uniformBounds_7 uniformBounds_3 j gt.1 aMemIntermediateField fr (subringInProof_209 vEqZero totalDegreeIffEval uniformBounds_7 uniformBounds_3 ((hc n).2 d (Nat.cast_le.1 (t.ge.trans le))) (evalEqSum.1 k F L K j gt.1 aMemIntermediateField fr).1 (fr.2.trans t)
+  exact UniformPoints.AdjoinLeIffRestrictTotalDegreeTheory.subringInProof_203 vEqZero uniformBounds_7 uniformBounds_3 j gt.1 aMemIntermediateField fr (subringInProof_209 vEqZero argumentInProof_518 uniformBounds_7 uniformBounds_3 ((hc n).2 d (Nat.cast_le.1 (t.ge.trans le))) (evalEqSum.1 k F L K j gt.1 aMemIntermediateField fr).1 (fr.2.trans t)
     (sub k F L K j gt (InjectiveOfLinearIndependentIsTheory.intermediateFieldInProof_20 j fr.1 gt.1) (InjectiveOfLinearIndependentIsTheory.isAlgebraicAdjoin_5 _ fr.1)))
 end UniformPoints.ComputableAdjoinTheory

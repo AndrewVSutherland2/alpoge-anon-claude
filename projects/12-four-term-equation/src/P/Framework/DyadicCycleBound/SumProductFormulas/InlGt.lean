@@ -91,28 +91,28 @@ lemma equivFinIdentity_6 [Fintype Y] [Zero Y] (hS : distBound_5 S ≤ card J') (
     obtain ⟨j', e⟩ := equivFinEqN ((cardLtCardEquivFinLt a).trans_le hS)
     exact ⟨j', canonicalHeightsIff.2 ⟨a, e.symm⟩, fun i q => iEqJ_8 ((canonicalHeightsIff.1 q).2.symm.trans e.symm)⟩
 
-def submoduleInProof_46 (recInl : (P ⊕ W₀ → F) → submoduleInProof_3) (a : F) (p : P → F) (w : W₀ → F) : submoduleInProof_3 :=
+def zeroIndicatorOrRec (recInl : (P ⊕ W₀ → F) → submoduleInProof_3) (a : F) (p : P → F) (w : W₀ → F) : submoduleInProof_3 :=
   if a = 1 then adjoinEqTop (w = 0) else recInl (Sum.elim p w)
-def lastPairSeventhPowerSum (recInl : (P ⊕ W₀ → F) → submoduleInProof_3) (a : F) (p : P → F) (w : W₀ → F) : submoduleInProof_3 :=
+def recOrZeroIndicator (recInl : (P ⊕ W₀ → F) → submoduleInProof_3) (a : F) (p : P → F) (w : W₀ → F) : submoduleInProof_3 :=
   if a = 1 then recInl (Sum.elim p w) else adjoinEqTop (p = 0 ∧ w = 0)
 
 variable [Fintype P] [Fintype W₀] [Fintype W₁] [Fintype submoduleSubmonoidEnd]
 
 lemma submoduleEqElim_4 (recInl : (P ⊕ W₀ → F) → submoduleInProof_3) {E : (W₀ → F) → submoduleInProof_3} (h : E 0 = 1) (s : Prop) [Decidable s]
     (p : P → F) :
-    ∑ w, submoduleInProof_46 recInl (adjoinEqTop s) p w * E w = if s then 1 else ∑ w, recInl (Sum.elim p w) * E w := by
-  by_cases a : s <;> simp [submoduleInProof_46, a, h]
+    ∑ w, zeroIndicatorOrRec recInl (adjoinEqTop s) p w * E w = if s then 1 else ∑ w, recInl (Sum.elim p w) * E w := by
+  by_cases a : s <;> simp [zeroIndicatorOrRec, a, h]
 lemma submoduleEqElim_2 (recInl : (P ⊕ W₀ → F) → submoduleInProof_3) {E : (W₀ → F) → submoduleInProof_3} (h : E 0 = 1) (s : Prop) [Decidable s]
     (p : P → F) :
-    ∑ w, lastPairSeventhPowerSum recInl (adjoinEqTop s) p w * E w = if s then ∑ w, recInl (Sum.elim p w) * E w else adjoinEqTop (p = 0) := by
+    ∑ w, recOrZeroIndicator recInl (adjoinEqTop s) p w * E w = if s then ∑ w, recInl (Sum.elim p w) * E w else adjoinEqTop (p = 0) := by
   by_cases a : s
-  · simp [lastPairSeventhPowerSum, a]
-  · by_cases b : p = 0 <;> simp [lastPairSeventhPowerSum, a, b, h]
+  · simp [recOrZeroIndicator, a]
+  · by_cases b : p = 0 <;> simp [recOrZeroIndicator, a, b, h]
 
 def inlGt (cd : ℕ → submoduleSubmonoidEnd → F) (R₀ : (P ⊕ W₀ → F) → submoduleInProof_3) (R₁ : (P ⊕ W₁ → F) → submoduleInProof_3) (S : J → Prop) (p : J → P → F)
     (c : J → Bool ⊕ submoduleSubmonoidEnd → F) (c' : J' → Bool ⊕ submoduleSubmonoidEnd → F) (y : J' → P → F) (w : J → W₀ → F) (w' : J' → W₁ → F) : submoduleInProof_3 :=
-  adjoinEqTop (ElimCondInlCondition cd c c') * ((∏ j, adjoinEqTop (c j (.inl true) = 1 ↔ S j) * submoduleInProof_46 R₀ (c j (.inl true)) (p j) (w j)) *
-    ∏ j', lastPairSeventhPowerSum R₁ (c' j' (.inl true)) (y j') (w' j'))
+  adjoinEqTop (ElimCondInlCondition cd c c') * ((∏ j, adjoinEqTop (c j (.inl true) = 1 ↔ S j) * zeroIndicatorOrRec R₀ (c j (.inl true)) (p j) (w j)) *
+    ∏ j', recOrZeroIndicator R₁ (c' j' (.inl true)) (y j') (w' j'))
 
 theorem inlGtEqElim (hS : distBound_5 S ≤ card J') (hcd : ∀ a < card J', ∀ b < card J', cd a = cd b → a = b)
     (R₀ : (P ⊕ W₀ → F) → submoduleInProof_3) (R₁ : (P ⊕ W₁ → F) → submoduleInProof_3) {E₀ : (W₀ → F) → submoduleInProof_3} {E₁ : (W₁ → F) → submoduleInProof_3} (h₀ : E₀ 0 = 1)
@@ -123,14 +123,14 @@ theorem inlGtEqElim (hS : distBound_5 S ≤ card J') (hcd : ∀ a < card J', ∀
   have split : ∀ c (c' : J' → Bool ⊕ submoduleSubmonoidEnd → F) y w w', inlGt cd R₀ R₁ S p c c' y w w' *
       (adjoinEqTop (ElimInlCondition_2 c c' (fun j => elimExtend (p j)) fun j => elimExtend (y j)) * ((∏ j, E₀ (w j)) * ∏ j, E₁ (w' j))) =
       adjoinEqTop (c = elimCond_4 cd S) * (adjoinEqTop (c' = elimCond_3 cd S) * (adjoinEqTop (ElimInlCondition_2 c c' (fun j => elimExtend (p j)) fun j => elimExtend (y j)) *
-        ((∏ j, submoduleInProof_46 R₀ (c j (.inl true)) (p j) (w j) * E₀ (w j)) *
-          ∏ j, lastPairSeventhPowerSum R₁ (c' j (.inl true)) (y j) (w' j) * E₁ (w' j)))) := fun c c' y w w' => by
+        ((∏ j, zeroIndicatorOrRec R₀ (c j (.inl true)) (p j) (w j) * E₀ (w j)) *
+          ∏ j, recOrZeroIndicator R₁ (c' j (.inl true)) (y j) (w' j) * E₁ (w' j)))) := fun c c' y w w' => by
     rw [← mul_assoc (adjoinEqTop (c = _)), mulIdentity_11, ← propextExactsEq (inlIffElimCond c c'), ← mulIdentity_11]
     simp only [inlGt, prod_mul_distrib, prodIdentity]
     ring
   simp only [split, ← mul_sum, ← sum_mul, sumIdentity_4]
-  rw [sumIdentity_8 fun j w => submoduleInProof_46 R₀ (elimCond_4 cd S j (.inl true)) (p j) w * E₀ w]
-  simp only [fun y : J' → P → F => sumIdentity_8 fun j w => lastPairSeventhPowerSum R₁ (elimCond_3 cd S j (.inl true)) (y j) w * E₁ w]
+  rw [sumIdentity_8 fun j w => zeroIndicatorOrRec R₀ (elimCond_4 cd S j (.inl true)) (p j) w * E₀ w]
+  simp only [fun y : J' → P → F => sumIdentity_8 fun j w => recOrZeroIndicator R₁ (elimCond_3 cd S j (.inl true)) (y j) w * E₁ w]
   simp only [iffElimCondEquivFin hS hcd, hp.eq_iff, elimCond_4, elimCond_3, Sum.elim_inl, cond, submoduleEqElim_4 _ h₀, submoduleEqElim_2 _ h₁,
     mul_left_comm (adjoinEqTop _), ← mul_sum]
   rw [equivFinIdentity_6 hS p fun v => ∑ w, R₁ (Sum.elim v w) * E₁ w, ← prod_mul_distrib]

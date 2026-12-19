@@ -99,9 +99,9 @@ theorem mulIdentity_10 {R L : Type} [CommRing R] [IsDomain R] [UniqueFactorizati
       rw [this, map_zero, map_zero]
       exact pow_pos t0 _
   refine ⟨π, pp, fun a w hw => ?_⟩
-  by_cases finsuppStrictBound : w = 0
-  · exact finsuppStrictBound ▸ dvd_zero _
-  obtain ⟨n, d, q, rfl⟩ := WfDvdMonoid.max_power_factor finsuppStrictBound pp.irreducible
+  by_cases argumentInProof_399 : w = 0
+  · exact argumentInProof_399 ▸ dvd_zero _
+  obtain ⟨n, d, q, rfl⟩ := WfDvdMonoid.max_power_factor argumentInProof_399 pp.irreducible
   refine (pow_dvd_pow _ (le_of_not_gt fun l => ?_)).mul_right _
   have := (V.valuation_le_one_iff _).2 (v3 _ hw)
   change v _ ≤ 1 at this

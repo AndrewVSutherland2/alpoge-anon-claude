@@ -301,7 +301,7 @@ theorem totalDegreeMax : DependentCondition_3 := by
     fun m => hT p hp₁ (ResidueGeometry.PrimeFieldClosure p) (Q.coeff m) (fun S _ _ x hx hΔ =>
       aevalEqZero_24 p V A hvan k Q B (fun m hm => (hQ m hm).1) hEqImpl m S x hx hΔ)
   choose c' hTotalDegreeEqBy_4 matInProof_19 using hm
-  set Δ' := map (Int.castRingHom (ResidueGeometry.PrimeFieldClosure p)) V.Δ with hValueNeZero_15
+  set Δ' := map (Int.castRingHom (ResidueGeometry.PrimeFieldClosure p)) V.Δ with argumentInProof_429
   have key : ∀ m, V.subfieldInProof_11 p * mvPolynomialInProof_201 (ResidueGeometry.PrimeFieldClosure p) (Q.coeff m) =
       ∑ i, mvPolynomialInProof_201 (ResidueGeometry.PrimeFieldClosure p) (Δ' ^ (p - T₀) * c' m i) * (V.evalEqZero_4 p i).coeff 0 := by
     intro m

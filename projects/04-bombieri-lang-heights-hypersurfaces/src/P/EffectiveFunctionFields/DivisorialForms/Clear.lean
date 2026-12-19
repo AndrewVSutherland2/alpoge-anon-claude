@@ -233,7 +233,7 @@ theorem rootArithmetic_5 : ArithmeticVariantsCondition_8 := by
   have hValuationEqBy_15 : O.valuation (aeval X.τ q') < 1 := by
     rw [_root_.Arithmetic.MilnorWood.TupleHeightInequality.rootArithmetic_5.aevalMvPolynomial_12] at polynomialAeval_26
     exact hE.lt_one_iff_lt_one.1 polynomialAeval_26
-  obtain ⟨hdivImpl, differentiableOnEqExp⟩ := (hPL d X O).1 q' hq' hcont hValuationEqBy_15
+  obtain ⟨hdivImpl, argumentInProof_397⟩ := (hPL d X O).1 q' hq' hcont hValuationEqBy_15
     (fun c hc => hE.eq_one_iff_eq_one.1 (hAevalIdentity_89 c hc))
   obtain ⟨u, hu, hLe⟩ := hf O hdivImpl
   have hfv : v f ≤ v (eNNReal_2 X.D u) ^ m := by
@@ -249,7 +249,7 @@ theorem rootArithmetic_5 : ArithmeticVariantsCondition_8 := by
     have mvPolynomialEval_43 : v (aeval X.τ H) ≤ v (aeval X.τ q') := by
       rw [hAevalIdentity_37, hr, map_mul, map_mul]
       exact mul_le_of_le_one_right' (hAevalIdentity_105 r)
-    have hL : v (aeval X.τ q' * eNNReal_2 X.D u) ≤ 1 := (hmem _).1 (differentiableOnEqExp u)
+    have hL : v (aeval X.τ q' * eNNReal_2 X.D u) ≤ 1 := (hmem _).1 (argumentInProof_397 u)
     calc v (aeval X.τ H ^ m * f) = v (aeval X.τ H) ^ m * v f := by rw [map_mul, map_pow]
       _ ≤ v (aeval X.τ q') ^ m * v (eNNReal_2 X.D u) ^ m :=
           mul_le_mul' (pow_le_pow_left' mvPolynomialEval_43 m) hfv

@@ -43,7 +43,7 @@ theorem idealIsPrime_3 : (idealInProof_4 N).IsPrime := by
 theorem aevalEqZero_7 (N : ℕ) : ∃ (A : Type) (_ : CommRing A) (_ : Algebra ℂ A) (R : elimCard A N) (π : subalgebraInProof_69 N →ₐ[ℂ] A), IsDomain A ∧ R.Loc ∧
     (∀ f g, π f = π g ↔ ∀ᶠ v in 𝓝 0, f.1 v = g.1 v) ∧ (∀ f, R.ev (π f) = f.1 0 ∧ ∀ a, R.d a (π f) = π (ddImpl a f)) ∧
     ∀ T, ∃ ψ, R.Sub ψ T ∧ ∀ f, ψ (π f) = π (constantCoeffEqAdd T f) := by
-  obtain ⟨A, _, _, π, zilberPinkConjectureEqToL, injectiveIdentity, eq, li⟩ : ∃ (A : Type) (_ : CommRing A) (_ : Algebra ℂ A) (π : subalgebraInProof_69 N →ₐ[ℂ] A), IsDomain A ∧
+  obtain ⟨A, _, _, π, argumentInProof_167, injectiveIdentity, eq, li⟩ : ∃ (A : Type) (_ : CommRing A) (_ : Algebra ℂ A) (π : subalgebraInProof_69 N →ₐ[ℂ] A), IsDomain A ∧
       Function.Surjective π ∧ (∀ f g, π f = π g ↔ ∀ᶠ v in 𝓝 0, f.1 v = g.1 v) ∧ ∀ (B : Type) [CommRing B] [Algebra ℂ B]
         (φ : subalgebraInProof_69 N →ₐ[ℂ] B), (∀ f, (∀ᶠ v in 𝓝 0, f.1 v = 0) → φ f = 0) → ∃ ψ : A →ₐ[ℂ] B, ∀ f, ψ (π f) = φ f :=
     ⟨subalgebraInProof_69 N ⧸ idealInProof_4 N, _, _, Ideal.Quotient.mkₐ ℂ _, (Ideal.Quotient.isDomain_iff_prime _).2 idealIsPrime_3, Ideal.Quotient.mk_surjective,
@@ -63,7 +63,7 @@ theorem aevalEqZero_7 (N : ℕ) : ∃ (A : Type) (_ : CommRing A) (_ : Algebra �
       rw [← map_mul, hd, hd, hd, ← map_mul, ← map_mul, ← map_add]
       exact (eq _ _).2 (((subalgebraInProof_69.differentiableOnGtEval f).and (subalgebraInProof_69.differentiableOnGtEval g)).mono fun v e => congrArg (· (Pi.single a 1)) (fderiv_mul e.1 e.2))
   choose d hd using k
-  refine ⟨A, _, _, ⟨d, ε⟩, π, zilberPinkConjectureEqToL, injectiveIdentity.forall.2 fun f h => ?_, eq, fun f => ⟨hε f, fun a => hd a f⟩, fun T => ?_⟩
+  refine ⟨A, _, _, ⟨d, ε⟩, π, argumentInProof_167, injectiveIdentity.forall.2 fun f h => ?_, eq, fun f => ⟨hε f, fun a => hd a f⟩, fun T => ?_⟩
   · have n : f.1 0 ≠ 0 := (hε f).symm.trans_ne h
     refine isUnit_iff_exists_inv.2 ⟨π ⟨_, (subalgebraInProof_69.analyticAtGtPolynomial f).inv n⟩, ?_⟩
     rw [← map_mul, ← map_one π]

@@ -33,13 +33,13 @@ private theorem aevalIdentity_726 {M : Type} [Field M] [Algebra S.k M] (x : Fin 
 theorem bindElim_2 {n m : ℤ} {Φ Ψ : Set (AevalIdentityCondition_3 S)} (hΦ : AlgHomCondition S n Φ) (hΨ : AlgHomCondition S m Ψ) :
     AlgHomCondition S (n - m) (bindElim S Φ Ψ) := by
   intro M _ _ p x hx
-  obtain ⟨⟨φ, hφ, hConstantCoeffEqZero⟩, castAddCard_2⟩ := hΦ M p x hx
+  obtain ⟨⟨φ, hφ, argumentInProof_407⟩, castAddCard_2⟩ := hΦ M p x hx
   obtain ⟨⟨ψ, hψ, finsuppSingle_54⟩, hPowEqBy_98⟩ := hΨ M p x hx
   refine ⟨?_, ?_⟩
-  · obtain ⟨j, l, hjl⟩ := S.G.complete M _ _ _ _ (castAddCard_2 φ hφ hConstantCoeffEqZero) (hPowEqBy_98 ψ hψ finsuppSingle_54)
+  · obtain ⟨j, l, hjl⟩ := S.G.complete M _ _ _ _ (castAddCard_2 φ hφ argumentInProof_407) (hPowEqBy_98 ψ hψ finsuppSingle_54)
     refine ⟨_, ⟨φ, hφ, ψ, hψ, j, l, rfl⟩, ?_⟩
     simp only [map_mul, aevalIdentity_726]
-    exact mul_ne_zero (mul_ne_zero hConstantCoeffEqZero finsuppSingle_54) hjl
+    exact mul_ne_zero (mul_ne_zero argumentInProof_407 finsuppSingle_54) hjl
   · rintro _ ⟨φ', hφ', ψ', hψ', j, l, rfl⟩ h0
     simp only [map_mul, aevalIdentity_726] at h0
     have h1 := S.G.sound M _ _ _ _ (castAddCard_2 φ' hφ' (left_ne_zero_of_mul (left_ne_zero_of_mul h0)))
@@ -95,7 +95,7 @@ theorem pointHomogeneous_2 {A : Set (S.G.Point S.E)} {P : S.G.Point K} (hA : S.M
   intro q e hq hvan
   obtain ⟨Φ, hΦ⟩ := existsBindElimSubSelf S n
   obtain ⟨o, ξ, ho, hξ⟩ := Point.existsPointSmul S.homogeneous P
-  obtain ⟨⟨φ, hφ, hConstantCoeffEqZero⟩, hHomogeneous_23⟩ := hΦ K P ξ hξ
+  obtain ⟨⟨φ, hφ, argumentInProof_407⟩, hHomogeneous_23⟩ := hΦ K P ξ hξ
   set Q : MvPolynomial (Fin (S.r + 1)) S.E :=
     map (algebraMap S.k S.E) φ.2 * bind₁ (fun l => map (algebraMap S.k S.E) (φ.1 l)) q with hQ
   have hValGt : ∀ {M : Type} [Field M] [Algebra S.k M] [Algebra S.E M] [IsScalarTower S.k S.E M]
@@ -108,8 +108,8 @@ theorem pointHomogeneous_2 {A : Set (S.G.Point S.E)} {P : S.G.Point K} (hA : S.M
     · rw [hg, zero_mul]
     · have hnp := (hΦ S.E p x hx).2 φ hφ hg
       rw [(aevalIff_19 S (Point.repInProof _) hnp hq).1 (hvan _ ⟨p, hp, rfl⟩), mul_zero]
-  rw [hValGt, mul_eq_zero, or_iff_right hConstantCoeffEqZero] at h0
-  exact (aevalIff_19 S (Point.repInProof _) (hHomogeneous_23 φ hφ hConstantCoeffEqZero) hq).2 h0
+  rw [hValGt, mul_eq_zero, or_iff_right argumentInProof_407] at h0
+  exact (aevalIff_19 S (Point.repInProof _) (hHomogeneous_23 φ hφ argumentInProof_407) hq).2 h0
 
 private theorem existsAddSubgroupPoint_2 {L : Type} [Field L] [Algebra S.k L] [Algebra S.E L]
     [IsScalarTower S.k S.E L] {P : S.G.Point K} {p : S.G.Point L} (h : P.Specialises S.E p) :

@@ -69,7 +69,7 @@ end FilterMapMemFilterMapTheory
 open MvPolynomial V.SchemeSetting SearchHeights Encodable FilterMapMemFilterMapTheory
 open scoped Classical
 
-theorem matrixDimHx : TopConditionRothConditionCondition := by
+theorem matrixDimHx : NonsolutionCellOfCompactness := by
   intro hGGIndepHspanHsize tendstoGtCoeff existsValuationSubringAlgebraMap E x hx
   obtain ⟨N, hN⟩ : ∃ N, ¬∃ x', ∀ i ≤ N, ArithmeticSearchHeightsCondition (matrixDim_2 E x i) x' := by
     by_contra hc

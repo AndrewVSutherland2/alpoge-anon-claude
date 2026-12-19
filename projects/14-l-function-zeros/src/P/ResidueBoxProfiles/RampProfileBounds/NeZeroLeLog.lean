@@ -7,7 +7,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.BoxNeZeroTheory
+namespace ArtinLSeries.ProductFamilyEstimates.BoxNeZeroTheory
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArtinLSeries.FamilyOperations
 
@@ -117,9 +117,9 @@ theorem neZeroLeLog_2 {c : ℕ} (hc : 4000 ≤ c) {Θ : ℝ} {w : ZeroFreeHalfPl
     {Φ : Type} [Fintype Φ] [DecidableEq Φ] {k₀ : ℤ} {z lo U envInProof US zc δ δ₁ o e Λ : ℝ}
     (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (hR : ParWidthFactorialBoundTestData c Θ w sc h η β r Φ k₀ z lo U envInProof US zc δ δ₁ o e Λ)
     {q M : ℕ} (hq : Real.log q ≤ z) (hz : 1 ≤ z) (hM1 : 1 ≤ M)
-    (hM : Real.log M ≤ U - 20 * Real.log sc.T - 2 * artinLSeriesCutOutInWeight β r) :
+    (hM : Real.log M ≤ U - 20 * Real.log sc.T - 2 * stepCount β r) :
     ∃ Q₀ FixMemMvPolynomialSymplecticGroup : ℕ, 0 < Q₀ ∧ 0 < FixMemMvPolynomialSymplecticGroup ∧ (M : ℝ) * sc.T ^ 4 ≤ Q₀ ∧ 10 * sc.Y ^ sc.n * sc.T ≤ sc.τ * Q₀ ∧
-      4 ^ artinLSeriesCutOutInWeight β r * (artinLSeriesCutOutInWeight β r + 1) * sc.T ^ 10 * (Q₀ : ℝ) ≤ FixMemMvPolynomialSymplecticGroup ∧ (q : ℝ) * sc.T ^ 10 ≤ FixMemMvPolynomialSymplecticGroup ∧
+      4 ^ stepCount β r * (stepCount β r + 1) * sc.T ^ 10 * (Q₀ : ℝ) ≤ FixMemMvPolynomialSymplecticGroup ∧ (q : ℝ) * sc.T ^ 10 ≤ FixMemMvPolynomialSymplecticGroup ∧
       Real.log FixMemMvPolynomialSymplecticGroup ≤ U := by
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := by linarith [sc.tEqLeSelfPowLe]
   have hPowEqLeTrans_10 : (10 : ℝ) ≤ sc.T ^ (1 / 4000 : ℝ) := by
@@ -150,4 +150,4 @@ theorem neZeroLeLog_2 {c : ℕ} (hc : 4000 ≤ c) {Θ : ℝ} {w : ZeroFreeHalfPl
   exact elimPos_7 sc.tEqLeSelfPowLe hPowEqLeTrans_10 hST (le_trans hR.realInProof_8 hSBound_6) hFrameIdentity_4 hSBound_6 hR.logBound_63 hh hU hz
     (Nat.cast_nonneg _) hq (by exact_mod_cast hM1) hM hR.env.hLe_13 hR.env.hLogBound_7 sc.nBound
 
-end ArtinLSeries.CutOutInWeightImpl.BoxNeZeroTheory
+end ArtinLSeries.ProductFamilyEstimates.BoxNeZeroTheory

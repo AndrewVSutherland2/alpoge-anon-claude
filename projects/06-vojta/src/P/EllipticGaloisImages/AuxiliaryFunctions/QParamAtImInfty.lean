@@ -126,7 +126,7 @@ theorem ContinuousOnClosedBallCondition.lIdentity_11 {N M g : ℍ → ℂ} {L : 
       ((valuationAlgebraMap_5 _ z (hγ' z)).mono fun w hw => hf _ w hw)
   have hfi : ∀ (δ : SL(2, ℤ)) z, g (γ (δ • z) • δ • z) = g (γ z • z) := fun δ z => by
     rw [hf (γ (δ • z) * δ) z (by simpa [mul_smul] using hγ' (δ • z)), mul_smul]
-  have rEqZero : ∀ z, g (γ z • z) ≠ 0 := fun z => hg.ne_zero _ (hγ' z)
+  have argumentInProof_438 : ∀ z, g (γ z • z) ≠ 0 := fun z => hg.ne_zero _ (hγ' z)
   obtain ⟨k, hk⟩ := hg.tendsto
   have hk' : Tendsto (fun z : ℍ => g (γ z • z) * qParam p z ^ k) atImInfty (𝓝 L) := by
     refine hk.congr' ((atImInfty_mem _).2 ⟨1, fun z hz => ?_⟩)
@@ -134,11 +134,11 @@ theorem ContinuousOnClosedBallCondition.lIdentity_11 {N M g : ℍ → ℂ} {L : 
     rw [hf 1 z (by rw [one_smul]; linarith), one_smul]
   rw [← one_smul SL(2, ℤ) τ, ← hf 1 τ (by rwa [one_smul])]
   obtain ⟨n, rfl | rfl⟩ := k.eq_nat_or_neg
-  · refine inv_injective (lIdentity_29 (p := p) (n := n) (hfd.inv rEqZero)
-      (fun δ z => by simp only [Pi.inv_apply, hfi]) (fun z => inv_ne_zero (rEqZero z))
+  · refine inv_injective (lIdentity_29 (p := p) (n := n) (hfd.inv argumentInProof_438)
+      (fun δ z => by simp only [Pi.inv_apply, hfi]) (fun z => inv_ne_zero (argumentInProof_438 z))
       (hk'.inv₀ hg.hLNeZero) (fun z => ?_) τ)
     simp [mul_comm, qParam_ne_zero]
-  · refine lIdentity_29 (p := p) (n := n) hfd hfi rEqZero hk' (fun z => ?_) τ
+  · refine lIdentity_29 (p := p) (n := n) hfd hfi argumentInProof_438 hk' (fun z => ?_) τ
     simp [qParam_ne_zero]
 
 private noncomputable def zModStdAddChar_7 (x : ℕ × ZMod p × ℕ) (z₁ z₂ : ℂ) : ℂ :=
@@ -234,7 +234,7 @@ private theorem normBoundInProof_30 {C K s₁ s₂ ρ₁ ρ₂ : ℝ} (hC : 0 �
           (pow_le_of_le_one hNormNonnegIdentity_3 hSizeLePow_2 (by omega)) (by positivity) hNormNonnegIdentity_2
       _ ≤ 1 / 2 := hρ
   refine ⟨finsuppSingle_53, ?_⟩
-  have differentiableOnEqExp : ‖Complex.log (1 - zModStdAddChar_7 (i, b, j) z₁ z₂)‖ ≤
+  have argumentInProof_397 : ‖Complex.log (1 - zModStdAddChar_7 (i, b, j) z₁ z₂)‖ ≤
       3 / 2 * (‖qParam p z₁‖ ^ (i + 1) * ‖qParam p z₂‖ ^ (j + 1)) := by
     have h := Complex.norm_log_one_add_half_le_self (z := -zModStdAddChar_7 (i, b, j) z₁ z₂)
       (by rwa [norm_neg])
@@ -261,7 +261,7 @@ private theorem normBoundInProof_30 {C K s₁ s₂ ρ₁ ρ₂ : ℝ} (hC : 0 �
           ‖Complex.log (1 - zModStdAddChar_7 (i, b, j) z₁ z₂)‖ := norm_mul _ _
     _ ≤ C * (exp (K * s₁) ^ (i + 1) * exp (K * s₂) ^ (j + 1)) *
           (3 / 2 * (‖qParam p z₁‖ ^ (i + 1) * ‖qParam p z₂‖ ^ (j + 1))) :=
-        mul_le_mul hcoefImpl differentiableOnEqExp (norm_nonneg _) (by positivity)
+        mul_le_mul hcoefImpl argumentInProof_397 (norm_nonneg _) (by positivity)
     _ = 3 / 2 * C * ((exp (K * s₁) * ‖qParam p z₁‖) ^ (i + 1) *
           (1 * (exp (K * s₂) * ‖qParam p z₂‖) ^ (j + 1))) := by ring
     _ ≤ 3 / 2 * C * (ρ₁ ^ (i + 1) * (1 * ρ₂ ^ (j + 1))) := by gcongr
@@ -356,12 +356,12 @@ theorem modularFormGt_4 (k : Fin 2) (ψ : matrixZMod_2 p) {N : ℕ} (hN : p ∣ 
         ring
   obtain ⟨l, hl⟩ := hD
   obtain ⟨N, rfl⟩ := hN
-  have hValueNeZero_18 : ω ≠ 0 := by
+  have argumentInProof_431 : ω ≠ 0 := by
     rintro rfl
     simp [hp0.ne'] at hω
   rw [he]
   simpa [pow_mul, hω, div_eq_mul_inv] using
-    ((modularFormGt_5 b ha hd hValueNeZero_18 hl).mul hΔ.fderivIdentity).pow (p * N)
+    ((modularFormGt_5 b ha hd argumentInProof_431 hl).mul hΔ.fderivIdentity).pow (p * N)
 
 theorem detEqExp (H : DetModularGroupCondition t N₀ m₀ c F) :
     ∃ Y : ℝ, ∀ σ : ℍ, Y < σ.im → ∀ ψ : matrixZMod_2 p, ψ.det = t →

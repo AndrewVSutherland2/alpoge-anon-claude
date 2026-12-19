@@ -5,7 +5,7 @@ public import P.ResidueBoxFamilies.ProductApproximation.ULeLog
 public import P.ResidueBoxFamilies.ProductApproximation.LogLeM
 public import P.ResidueBoxFamilies.OrderReduction.SqrtMulIdentity
 public import P.ResidueBoxFamilies.RationalPointProperty.SubmoduleLeAdd
-public import P.ResidueBoxFamilies.ProductApproximation.HUSqrtNonneg
+public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
 public import P.ResidueBoxProfiles.SqrtDistanceBounds.AddLeMatrix
 
 @[expose] public section
@@ -14,7 +14,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.SubringCondition_2
+namespace ArtinLSeries.ProductFamilyEstimates.SubringCondition_2
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates
 
@@ -73,21 +73,21 @@ theorem existsMatrixE (hH : NeZeroMeasurableConditionCondition) : ∃ naturalInP
     0 ≤ δ → δ ≤ 1 → 0 ≤ δ₁ → δ₁ ≤ 1 → (∀ α, (P α).SubringLamCondition m 0 (FilterExpCondition.logInProof_3 η)) →
     RationalPointInProof v R D o → ResidueFamilyEstimates.AlgebraMapCondition_2 sc (ofApply h η P) v (3 * sc.n * Real.log sc.Y) U δ →
     (∀ ζ : ∀ α, NeZeroFamZModCellData w sc (2 ^ e₃) (ofApply h η P α), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
-      Le zMod_2 v (FamImpl.productSubmodules fun α => (ζ α).toFamImpl) (δ₁ * Real.sqrt (Fintype.card σ))) →
+      Le zMod_2 v (FamImpl.pi fun α => (ζ α).toFamImpl) (δ₁ * Real.sqrt (Fintype.card σ))) →
     0 ≤ Λ → Λ ≤ Θ → 0 ≤ e₀ → e₀ ≤ sc.T ^ (-(1 / 2 : ℝ)) → distLeAdd v (sc.T ^ (1 / 1000 : ℝ)) Λ e₀ →
     e₃ + sc.n ≤ e → e'' + sc.n ≤ e₃ → 5 * sc.n ≤ e'' →
     Nonempty (mvPolynomialInProof_2 w sc h η P (fun _ : σ => 2 ^ e'') (D + h) (Θ ^ 3) (o + sc.T ^ (-(9 / 10 : ℝ)))
       (Real.sqrt (30 * sc.n * (δ + δ₁ + η)))) := by
   obtain ⟨hScIdentity_24, C₁, hsup⟩ := uLeLog hH
   obtain ⟨hPowBound_159, C₂, -, -, transvectionInProof_6⟩ := logLeM_3 hH
-  obtain ⟨subalgebraMatrixOfReal, hend⟩ := CutOutInWeightImpl.mulIdentityLePow_2
-  obtain ⟨hArtinLSeriesLog, hfacts⟩ := powBoundInProof_55 (max subalgebraMatrixOfReal 8)
-  refine ⟨max hScIdentity_24 (max hPowBound_159 hArtinLSeriesLog), max (max subalgebraMatrixOfReal 8) (max C₁ C₂), 1, le_rfl, fun ce hce => ?_⟩
+  obtain ⟨subalgebraMatrixOfReal, hend⟩ := ProductFamilyEstimates.mulIdentityLePow_2
+  obtain ⟨argumentInProof_273, hfacts⟩ := powBoundInProof_55 (max subalgebraMatrixOfReal 8)
+  refine ⟨max hScIdentity_24 (max hPowBound_159 argumentInProof_273), max (max subalgebraMatrixOfReal 8) (max C₁ C₂), 1, le_rfl, fun ce hce => ?_⟩
   obtain ⟨c₁, hs1⟩ := hsup ce (le_trans (le_max_left _ _) hce)
   obtain ⟨c₂, hs2Impl⟩ := transvectionInProof_6 ce (le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) hce)
   obtain ⟨c₃, hEquivIdentity⟩ := hfacts ce (le_trans (le_trans (le_max_right _ _) (le_max_right _ _)) hce)
   refine ⟨max (max c₁ c₂) (max c₃ 10), ?_⟩
-  intro B x carrierInProof_13 Θ w sc h η σ _ _ _ P m e e₃ e'' U R D o δ δ₁ Λ e₀ v hx hS extInProof hU2Impl hR0Impl hRBound_2 hD0 isHomogeneousTotalDegree_4 hONonneg_2 hOLePow
+  intro B x carrierInProof_13 Θ w sc h η σ _ _ _ P m e e₃ e'' U R D o δ δ₁ Λ e₀ v hx hS extInProof argumentInProof_197 hR0Impl hRBound_2 hD0 isHomogeneousTotalDegree_4 hONonneg_2 hOLePow
     hmn hLogIdentity_85 hValueNonneg hδ1 hValueNonneg_65 hMulEqBy_4 hP logHeightLeNum hAlgebraMapIffValuation hupImpl hValueNonneg_23 heInProof_2 hValueNonneg_51 hPowBound_116 hmodImpl hExpIdentity_2 he'' hMulEqBy_100
   have hS1 : MetricSpaceCountablePolynomialDep ce c₁ C₁ B x carrierInProof_13 Θ sc h η (Fintype.card σ) := hS.mono hx (by simp) (by simp) le_rfl
   have hS2 : MetricSpaceCountablePolynomialDep ce c₂ C₂ B x carrierInProof_13 Θ sc h η (Fintype.card σ) := hS.mono hx (by simp) (by simp) le_rfl
@@ -142,7 +142,7 @@ theorem existsMatrixE (hH : NeZeroMeasurableConditionCondition) : ∃ naturalInP
   have hPowEqHmono_11 : t ≤ t ^ 100 := by simpa using hmono 1 100 (by norm_num)
   have htT : t ^ 100 ≤ sc.T := by rw [tendstoFilter_6]; exact hmono 100 100000 (by norm_num)
   have hPowEqLeTrans_73 : Θ ≤ sc.T := by linarith
-  rw [hA] at extInProof hU2Impl
+  rw [hA] at extInProof argumentInProof_197
   have hPowEqBy_393 : sc.T ^ 4 ≤ (2 : ℝ) ^ sc.n := by
     rw [← Real.log_le_log_iff (by positivity) (by positivity), Real.log_pow, Real.log_pow]
     have := Real.log_two_gt_d9
@@ -178,7 +178,7 @@ theorem existsMatrixE (hH : NeZeroMeasurableConditionCondition) : ∃ naturalInP
     push_cast; rw [Real.log_pow]
     exact mul_le_mul_of_nonneg_right (by exact_mod_cast hMulEqBy_100) (Real.log_nonneg (by norm_num))
   have hLogEqLogNonneg_6 : 0 < Real.log 2 := Real.log_pos (by norm_num)
-  have existsDenCast : 12 * Θ ≤ (⌈12 * Θ / Real.log 2⌉₊ : ℝ) * Real.log 2 := by
+  have argumentInProof_398 : 12 * Θ ≤ (⌈12 * Θ / Real.log 2⌉₊ : ℝ) * Real.log 2 := by
     have := Nat.le_ceil (12 * Θ / Real.log 2); rwa [div_le_iff₀ hLogEqLogNonneg_6] at this
   have hku : (⌈12 * Θ / Real.log 2⌉₊ : ℝ) * Real.log 2 ≤ 12 * Θ + 1 := by
     have := mul_lt_mul_of_pos_right (Nat.ceil_lt_add_one (by positivity : 0 ≤ 12 * Θ / Real.log 2)) hLogEqLogNonneg_6
@@ -228,7 +228,7 @@ theorem existsMatrixE (hH : NeZeroMeasurableConditionCondition) : ∃ naturalInP
   have hLogEqBy_234 : 0 ≤ Real.log (s / sc.T⁻¹) := by
     rw [div_inv_eq_mul]; exact Real.log_nonneg (one_le_mul_of_one_le_of_one_le hs1 coefficientNormInProof)
   have hLogEqBy_41 : R + 20 * s * (1 + Real.log (s / sc.T⁻¹)) + 2 ≤ Θ ^ 3 := by
-    have memComplSingletonIff : s * (1 + Real.log (s / sc.T⁻¹)) ≤ (2 * Θ) * (1 + 2 * Θ) :=
+    have argumentInProof_436 : s * (1 + Real.log (s / sc.T⁻¹)) ≤ (2 * Θ) * (1 + 2 * Θ) :=
       mul_le_mul hSupportEqMemCoe (by linarith) (by linarith) (by positivity)
     linarith [mul_le_mul_of_nonneg_left hLe_50 (sq_nonneg Θ), mul_le_mul_of_nonneg_left hLe_50 hFrameIdentity_4.le]
   have hPowEqPowLePowLeft_32 : Θ ^ 3 ≤ sc.T := (pow_le_pow_left₀ hFrameIdentity_4.le hPowIdentity_42 3).trans (hHmonoIdentity_9.trans htT)
@@ -290,10 +290,10 @@ theorem existsMatrixE (hH : NeZeroMeasurableConditionCondition) : ∃ naturalInP
   have hCardEqBy_46 : e₀ + Λ * toFunToLex ((Fintype.card σ : ℝ) * (sc.T ^ 4)⁻¹) (sc.T ^ (1 / 1000 : ℝ)) ≤ η := by
     have : (2 * Θ)⁻¹ + (2 * Θ)⁻¹ = Θ⁻¹ := by field_simp <;> ring
     linarith
-  have hCeNonneg : 0 ≤ ResidueFamilyEstimates.artinLSeries_4 sc := by unfold ResidueFamilyEstimates.artinLSeries_4 ResidueFamilyEstimates.oneInProof; positivity
-  have hce : ResidueFamilyEstimates.artinLSeries_4 sc ≤ η := by
-    have pointsInProof_15 : ResidueFamilyEstimates.artinLSeries_4 sc ≤ ResidueFamilyEstimates.oneInProof sc 9 := by
-      unfold ResidueFamilyEstimates.artinLSeries_4 ResidueFamilyEstimates.oneInProof; exact Real.rpow_le_rpow_of_exponent_le coefficientNormInProof (by norm_num)
+  have hCeNonneg : 0 ≤ ResidueFamilyEstimates.tRpowNegInv27 sc := by unfold ResidueFamilyEstimates.tRpowNegInv27 ResidueFamilyEstimates.oneInProof; positivity
+  have hce : ResidueFamilyEstimates.tRpowNegInv27 sc ≤ η := by
+    have pointsInProof_15 : ResidueFamilyEstimates.tRpowNegInv27 sc ≤ ResidueFamilyEstimates.oneInProof sc 9 := by
+      unfold ResidueFamilyEstimates.tRpowNegInv27 ResidueFamilyEstimates.oneInProof; exact Real.rpow_le_rpow_of_exponent_le coefficientNormInProof (by norm_num)
     have : ResidueFamilyEstimates.oneInProof sc 9 ≤ Θ ^ (max subalgebraMatrixOfReal 8) * ResidueFamilyEstimates.oneInProof sc 9 :=
       le_mul_of_one_le_left (by unfold ResidueFamilyEstimates.oneInProof; positivity) (one_le_pow₀ (by linarith))
     linarith
@@ -303,7 +303,7 @@ theorem existsMatrixE (hH : NeZeroMeasurableConditionCondition) : ∃ naturalInP
     calc _ ≤ ∑ _α : σ, (sc.n : ℝ) := Finset.sum_le_sum (fun α _ => hByIdentity_143 α)
       _ = _ := by simp
   obtain ⟨st, -, -⟩ := hend (q := fun _ : σ => 2 ^ e) (q₂ := fun _ : σ => 2 ^ e₃) (q'' := fun _ : σ => 2 ^ e'')
-    (Q := fun _ : σ => 2 ^ ⌈12 * Θ / Real.log 2⌉₊) (S := sc.T ^ (1 / 1000 : ℝ)) (SubmoduleSystemMatrixCondition := h * sc.T ^ 2)
+    (Q := fun _ : σ => 2 ^ ⌈12 * Θ / Real.log 2⌉₊) (S := sc.T ^ (1 / 1000 : ℝ)) (argumentInProof_192 := h * sc.T ^ 2)
     (S₁ := sc.T) (realInProof_39 := sc.T⁻¹) (mulIdentity := Real.sqrt sc.n) (s := s) (δ' := δ₁) (Λ := Λ) (e₀ := e₀)
     v hByIdentity hMulLeJ hLeTransIdentity_33 hP cardInProof_130 hSqrtEqSqrtOne hMulIdentityLePow hSqrtIdentity_31 hSuppLogBound hLogLeU hEIdentity_4 hLeTransIdentity_60 hzcImpl hqQ hQ logHeightLeNum hAlgebraMapIffValuation hnorm hupImpl hmodImpl hAddLeFoldl
     hs1 hsTImpl hSideEqMulNonneg_2 hX hDS
@@ -332,4 +332,4 @@ theorem existsMatrixE (hH : NeZeroMeasurableConditionCondition) : ∃ naturalInP
   obtain ⟨s', -⟩ := mvPolynomialInProof_2.mono hSubmoduleIdentity_43 hLogEqBy_41 hSupportEqBy_7 hSqrtCard_3 st
   exact ⟨s'⟩
 
-end ArtinLSeries.CutOutInWeightImpl.SubringCondition_2
+end ArtinLSeries.ProductFamilyEstimates.SubringCondition_2

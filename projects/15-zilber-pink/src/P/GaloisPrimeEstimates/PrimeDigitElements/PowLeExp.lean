@@ -28,7 +28,7 @@ open ArithmeticProofFramework.ZerosVariant
 
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -66,7 +66,7 @@ theorem powLeExp_7 (hH : NeZeroMeasurableConditionCondition L) (c₁ : ℕ) : �
   obtain ⟨ddImpl, hdd⟩ : ∃ ddImpl, ddImpl = aH + a + 200 := ⟨_, rfl⟩
   obtain ⟨c, hc⟩ : ∃ c, c = 1000 * (ddImpl + aH + 2 * a + Cc + 10) + 120 * (c₁ + aH) + 80 := ⟨_, rfl⟩
   refine ⟨c, ?_⟩
-  intro w sc g hR p₀ hsplit hq₀ R τ₀ τ₁ idealAbsNorm_16 hR0Impl HasDerivAtCondition N₀ u hN₀ hcop hu prodMulDistribHprod differentiableOnEqExp
+  intro w sc g hR p₀ hsplit hq₀ R τ₀ τ₁ idealAbsNorm_16 hR0Impl HasDerivAtCondition N₀ u hN₀ hcop hu prodMulDistribHprod argumentInProof_397
   obtain ⟨⟨⟨he, hArithmeticActionMemSubmodule⟩, hK, expInProof_150, hPowBound_72, hlo, hΛ, hScInProof_29, consValFinOne, hOneIdentity_12⟩, -, hPowIdentity_68, hAlgebraMapEqLogBound⟩ := hR
   have hTBound_2 : 100 ≤ sc.T := sc.tEqLeSelfPowLe
   have coefficientNormInProof : 1 ≤ sc.T := by linarith
@@ -184,7 +184,7 @@ theorem powLeExp_7 (hH : NeZeroMeasurableConditionCondition L) (c₁ : ℕ) : �
       exact_mod_cast this
     have h4 := Real.log_le_log hq0Impl h3
     have h5 : 0 ≤ (Fintype.card w.D : ℝ) := by positivity
-    exact (mul_le_mul_of_nonneg_left h4 h5).trans differentiableOnEqExp
+    exact (mul_le_mul_of_nonneg_left h4 h5).trans argumentInProof_397
   have hPowEqPowBound_4 : g.β * sc.T ^ a ≤ (g.β * sc.T) ^ a := PowLePowRightLeSelfPowTheory.powBoundInProof_25 hAddBound_15 hT0Impl.le (by omega)
   have hPowEqOneLeMulOfOneLeOfOneLe_2 : 1 ≤ g.β * sc.T ^ a := one_le_mul_of_one_le_of_one_le hAddBound_15 (coefficientNormInProof.trans hEqInProof_37)
   obtain ⟨hPowIdentity_103, hPowEqBy_82, hPowEqBy_63, hPowEqBy_86, hAlgebraMapEqMvPolynomial⟩ := PowLePowRightLeSelfPowTheory.tLePow (a := a) (cH := cH) (aH := aH) (c := c)
@@ -299,7 +299,7 @@ theorem powLeExp_7 (hH : NeZeroMeasurableConditionCondition L) (c₁ : ℕ) : �
         show ((G.n : ℝ) + 2) * (Fintype.card w.D : ℝ) * Real.log ((G.S * G.u * G.B₀ * G.MatrixTraceCondition : ℕ) : ℝ) ≤
           sc.T ^ 20
         exact PowLePowRightLeSelfPowTheory.logLePow_41 G hTBound_2 (by rw [hSubBound_3]; exact hRT) (by positivity) hMulIdentity_157
-          (by exact_mod_cast hByIdentity_40) differentiableOnEqExp
+          (by exact_mod_cast hByIdentity_40) argumentInProof_397
       hValuePos_8 := by positivity
       share := by rw [hSubBound_3]; exact mulMembershipEqMorGt_2
       hCardBound_6 := by rw [hSubBound_3]; exact hSubringIdentity_71
@@ -374,4 +374,4 @@ theorem powLeExp_7 (hH : NeZeroMeasurableConditionCondition L) (c₁ : ℕ) : �
     rw [matrixIdentity]
     exact PairMemDomUpperData.AtTopMeasureCondition.mulLeMatrix w (Classical.choice (hJImpl (G.M k) τ' r (hMk k).1 (hMk k).2)) hcLT hX hZImpl hH
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

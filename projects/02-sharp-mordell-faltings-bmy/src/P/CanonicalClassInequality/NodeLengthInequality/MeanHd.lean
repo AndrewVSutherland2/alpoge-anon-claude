@@ -88,7 +88,7 @@ open scoped NNReal Classical Matrix
 
 theorem meanHd : RulesConditionUniformCondition_3 := by
   intro k prodEqZero aMemB L Ω F _ _ _ _ _ _ t hB hg ρ r E η ξ hE n d hd
-  have aevalEqZero := k.meanInProof hB
+  have argumentInProof_447 := k.meanInProof hB
   have hC := k.aevalEqAlgebraMap
   obtain ⟨-, hd'⟩ := aMemB L Ω F t hB hg ρ r E η ξ hE
   obtain ⟨⟨hs0, -⟩, ⟨hg0, -⟩, -⟩ := hd' n d hd
@@ -119,15 +119,15 @@ theorem meanHd : RulesConditionUniformCondition_3 := by
       rw [hSupEqPow, hSupEqInjectiveIdentity, h1, h2, pow_succ]
   obtain ⟨A1, hA1⟩ := valuationSubringLeSup prodEqZero.cardBound MvPolynomialIdealCondition H3Impl fun V hV => (hfull V hV).ge
   obtain ⟨A2, hA2⟩ := valuationSubringLeSup prodEqZero.cardBound H3Impl MvPolynomialIdealCondition fun V hV => (hfull V hV).le
-  have a1 := oneNeZeroMem aevalEqZero {t}
-  have a2 := oneNeZeroMem aevalEqZero (Finset.univ.image E.κ)
-  have a3 := oneNeZeroMem aevalEqZero ((Finset.univ ×ˢ Finset.univ).image fun p : Fin r × Fin ρ => E.Ξ p.1 p.2)
-  have a4Impl := oneNeZeroMem aevalEqZero (d.image ExplicitConstantsFormCarrier.c)
-  have ackBound_2 := oneNeZeroMem aevalEqZero ((mvPolynomialSubring d ×ˢ Finset.univ).image fun p : (Fin ρ → Ω) × Fin ρ => p.1 p.2)
-  have ackBound_3 := oneNeZeroMem aevalEqZero ((Finset.univ ×ˢ mvPolynomialSubring d).image fun p : Fin ρ × (Fin ρ → Ω) => f p.1 p.2)
-  have a7 := oneNeZeroMem aevalEqZero (A1 ∪ A2)
-  refine hNNInProof (aevalEqZero.both _ _ a1 (aevalEqZero.both _ _ a2 (aevalEqZero.both _ _ a3 (aevalEqZero.both _ _ a4Impl (aevalEqZero.both _ _ ackBound_2
-    (aevalEqZero.both _ _ ackBound_3 a7)))))) fun b ⟨h1, h2, h3, h4, h5, h6Impl, h7⟩ => ?_
+  have a1 := oneNeZeroMem argumentInProof_447 {t}
+  have a2 := oneNeZeroMem argumentInProof_447 (Finset.univ.image E.κ)
+  have a3 := oneNeZeroMem argumentInProof_447 ((Finset.univ ×ˢ Finset.univ).image fun p : Fin r × Fin ρ => E.Ξ p.1 p.2)
+  have a4Impl := oneNeZeroMem argumentInProof_447 (d.image ExplicitConstantsFormCarrier.c)
+  have ackBound_2 := oneNeZeroMem argumentInProof_447 ((mvPolynomialSubring d ×ˢ Finset.univ).image fun p : (Fin ρ → Ω) × Fin ρ => p.1 p.2)
+  have ackBound_3 := oneNeZeroMem argumentInProof_447 ((Finset.univ ×ˢ mvPolynomialSubring d).image fun p : Fin ρ × (Fin ρ → Ω) => f p.1 p.2)
+  have a7 := oneNeZeroMem argumentInProof_447 (A1 ∪ A2)
+  refine hNNInProof (argumentInProof_447.both _ _ a1 (argumentInProof_447.both _ _ a2 (argumentInProof_447.both _ _ a3 (argumentInProof_447.both _ _ a4Impl (argumentInProof_447.both _ _ ackBound_2
+    (argumentInProof_447.both _ _ ackBound_3 a7)))))) fun b ⟨h1, h2, h3, h4, h5, h6Impl, h7⟩ => ?_
   have ht : b.1 t ≤ 1 := (h1 t (Finset.mem_singleton_self t)).1
   have hκ : ∀ j, b.1 (E.κ j) ≤ 1 := fun j => (h2 _ (Finset.mem_image_of_mem _ (Finset.mem_univ j))).1
   have powerSeriesCoeff_13 : ∀ a j, b.1 (E.Ξ a j) ≤ 1 := fun a j =>

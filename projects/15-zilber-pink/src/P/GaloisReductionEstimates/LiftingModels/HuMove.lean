@@ -13,7 +13,7 @@ open ArithmeticProofFramework.ZerosVariant
 
 noncomputable section
 open scoped NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {h : SubmoduleMaskElimMaskData L}
@@ -40,7 +40,7 @@ theorem QuantitativeCondition.smul {u : h.W.M.F} (hu : QuantitativeCondition h u
 theorem setoidKer_2 {Γ : Type} {Z : MixedSampleSpace → Γ} (hZImpl : Loc Z) : QuantitativeCondition h (entropyFiltration h.W Z) := by
   exact ⟨_, setoidKer hZImpl, rfl⟩
 
-theorem renamingConditionSubmodule (B : FamElimInrDepNilData) : QuantitativeCondition h (B.existsCharZeroIsAlgClosed h.W) := by
+theorem renamingConditionSubmodule (B : RenamedBlock) : QuantitativeCondition h (B.smulNegCoordinateFiltration h.W) := by
   have hg : IsRenaming B.g.1 := B.g.2
   exact ⟨(PartitionPath.negativeStep ⊤ B.I).move B.g.1, (submoduleCondition B.I).move hg, (h.W.moveIdentity B.g (submoduleCondition B.I)).symm⟩
 
@@ -55,4 +55,4 @@ theorem QuantitativeCondition.distIdentity_36 (hI : ValuationSubringDistConditio
     dist ((h.surjectiveIffValuation p).isUnitIffEval (t • u)) ((h.surjectiveIffValuation p).isUnitIffEval (t • u')) = t * dist u u' := by
   rw [(hu.smul t).topEqAlg hI p (hu'.smul t), RadialMetricAction.distIdentity]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

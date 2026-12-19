@@ -31,12 +31,12 @@ theorem filterUpwardsLamBound_2 (h : S.InlCondition y x.1) : FilterLamCondition 
 theorem filterIdentity_2 (h : S.IntegralIdentityLogCondition y) (ht : FilterLamCondition S y) : ∃ x : S.X, S.InlCondition y x.1 := by
   obtain ⟨x, rep⟩ : ∃ x, S.InlCondition y x := by
     obtain ⟨c, hc⟩ := ht 1 one_pos
-    refine IntegralIdentityLogCondition.idealBound_2 h ⟨1 + c, hc.mono fun i ⟨v, hvImpl, isOpenMemTarget⟩ => ?_⟩
+    refine IntegralIdentityLogCondition.idealBound_2 h ⟨1 + c, hc.mono fun i ⟨v, hvImpl, argumentInProof_479⟩ => ?_⟩
     have short := hvImpl.filterLeB (by positivity) (TransIsBigOCeilLtAddOneTheory.matrixIdentity_7 S.A).le
-    exact (dist_triangle (y i) v 0).trans ((add_le_add isOpenMemTarget short).trans_eq (add_mul _ _ _).symm)
+    exact (dist_triangle (y i) v 0).trans ((add_le_add argumentInProof_479 short).trans_eq (add_mul _ _ _).symm)
   refine ⟨⟨x, rep.powDvdIdeal fun ε hε => ?_⟩, rep⟩
   obtain ⟨c, hc⟩ := ht (ε / 2) (half_pos hε)
-  exact ⟨c, hc.mono fun i ⟨v, hvImpl, isOpenMemTarget⟩ => (distBound_41 hvImpl _).trans (by linarith)⟩
+  exact ⟨c, hc.mono fun i ⟨v, hvImpl, argumentInProof_479⟩ => (distBound_41 hvImpl _).trans (by linarith)⟩
 
 theorem xIdentity_120 (h : S.InlCondition y x.1) (h' : S.InlCondition y x'.1) : x = x' := by
   obtain ⟨-, _, e⟩ := h
@@ -45,14 +45,14 @@ theorem xIdentity_120 (h : S.InlCondition y x.1) (h' : S.InlCondition y x'.1) : 
 
 theorem tendstoGtDist_8 (h : S.InlCondition y x.1) (h' : S.InlCondition y' x'.1) (t : ℝ≥0) :
     Tendsto (fun i => dist (y i).shiftByNegFirstMoment (t • (y' i).shiftByNegFirstMoment) / S.lam i) (R.U : Filter ℕ) (𝓝 (dist x (t • x'))) := by
-  obtain ⟨w, rep, -, isOpenMemTarget, -⟩ := h'.smul t
+  obtain ⟨w, rep, -, argumentInProof_479, -⟩ := h'.smul t
   have err := (h.tendstoGtLam.2.2.add (h'.tendstoGtLam.2.2.const_mul (t : ℝ))).add
     (TransIsBigOCeilLtAddOneTheory.tendstoGtLam_5 S (f := fun _ => 2) (c := 2) (.of_forall fun _ => by simp))
   simp only [mul_zero, add_zero] at err
   refine (h.tendstoGtDist rep).congr_dist (squeeze_zero (fun _ => dist_nonneg) (fun i => ?_) err)
   rw [Real.dist_eq, ← sub_div, abs_div, Nat.abs_cast, ← mul_div_assoc, ← add_div, ← add_div]
   refine div_le_div_of_nonneg_right ((dist_dist_dist_le _ _ _ _).trans ?_) (Nat.cast_nonneg _)
-  linarith [dist_triangle (w i) (t • y' i) (t • (y' i).shiftByNegFirstMoment), isOpenMemTarget i, RadialMetricAction.distIdentity t (y' i) (y' i).shiftByNegFirstMoment]
+  linarith [dist_triangle (w i) (t • y' i) (t • (y' i).shiftByNegFirstMoment), argumentInProof_479 i, RadialMetricAction.distIdentity t (y' i) (y' i).shiftByNegFirstMoment]
 
 variable {a : ℕ → ℤ} {k : ℕ → ℕ} {c : ℝ≥0}
 

@@ -93,7 +93,7 @@ theorem toFEqSupportMonomial_3 (E : h.SupportMonomialDataMatrixExtData k) (b : �
 
 theorem submoduleSystemBound_7 (z : Fin k → h.W.M.F) (b : ℕ) (q : Fin k → L[X]) :
     SubmoduleSystem.Sub.map (detEqFromCols fun v => BinaryForms.polyMulMatrix (q v) (2 * b) (2 * b)) (subInProof_38 h z b) ≤ subInProof_38 h z b := by
-  rw [SubmoduleSystem.Sub.comapSubmoduleIff, SubmoduleSystem.Sub.iffIffConst]
+  rw [SubmoduleSystem.Sub.comapIff, SubmoduleSystem.Sub.iffIffConst]
   intro x hx
   rw [SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction]
   unfold subInProof_38 at hx ⊢
@@ -146,7 +146,7 @@ theorem toFNeZero (E : h.SupportMonomialDataMatrixExtData k) (b : ℕ) :
 theorem submoduleSystemEqX {ι : Type} [Fintype ι] [DecidableEq ι] {t : Matrix ι ι L} (ht : t.det ≠ 0)
     {X : h.W.M.Sub ι} (hX : SubmoduleSystem.Sub.map t X ≤ X) : SubmoduleSystem.Sub.map t X = X := by
   refine BinaryForms.ComapEqTruncTheory.aEqB_9 hX ?_
-  rw [BinaryForms.ComapEqTruncTheory.subInfBotEq (BinaryForms.ComapEqTruncTheory.comapSubmoduleEqBot_2 ht)]
+  rw [BinaryForms.ComapEqTruncTheory.subInfBotEq (BinaryForms.ComapEqTruncTheory.comapEqBot_2 ht)]
 
 theorem algebraMapNeZero_12 (E : h.SupportMonomialDataMatrixExtData k) (h₀ : E.subalgebraMvPolynomial (0, 1)) :
     algebraMap (𝓞 L) L ((coeffMembershipIdentity E).coeff 0) ≠ 0 := by

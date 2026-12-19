@@ -30,19 +30,19 @@ theorem isUnitInProof_86 {V : ValuationSubring ℂ} {p : ℕ} (hp : p.Prime) (v 
   exact isUnit_of_mul_isUnit_right ((IsLocalRing.isUnit_or_isUnit_of_add_one e).resolve_left fun u =>
     v.ne (by simpa using (V.valuation_eq_one_iff _).1 (isUnit_of_mul_isUnit_right u)))
 section
-variable [r : mulIdentity c R 0] (smImpl : MatrixDerivationCondition s.L R)
+variable [r : mulIdentity c R 0] (smImpl : Small s.L R)
 include r smImpl
 theorem boundRangeBound_2 : mulIdentity c s.N 0 := ⟨smImpl.1.trans r.le⟩
 theorem mulIdentityNatAbs_2 (i j k) : mulIdentity c (s.L.c i j k).natAbs 0 := ⟨(Int.ofNat_le.1 ((Int.natCast_natAbs _).trans_le (smImpl.2 i j k))).trans r.le⟩
 variable [mulIdentity c (Fintype.card τ) 8] [mulIdentity c m 0]
 theorem subringDet {g : FlipCondition s.N U} (h : ∀ i j, subringInProof c υ (g i j) 9) :
-    (∀ i j, subringInProof c υ (MulSemiringActionCarrier J g i j) 15) ∧ subringInProof c υ (PureShimura.isKillingDistinct s.L U).det 20 ∧ subringInProof c υ (detIdealIdentity m J g) 25 := by
+    (∀ i j, subringInProof c υ (MulSemiringActionCarrier J g i j) 15) ∧ subringInProof c υ (PureShimura.killingMatrix s.L U).det 20 ∧ subringInProof c υ (detIdealIdentity m J g) 25 := by
   have := boundRangeBound_2 (c := c) smImpl
   have := mulIdentityNatAbs_2 (c := c) smImpl
   have a (i j : Fin s.N) : subringInProof c υ (MulSemiringActionCarrier J g i j) 15 := by rw [MulSemiringActionCarrier, of_apply]; exact .subringLinearMap 15
-  have b (i j : Fin s.N) : subringInProof c υ (PureShimura.isKillingDistinct s.L U i j) 15 := by
-    rw [show PureShimura.isKillingDistinct s.L U i j = ∑ p : Fin s.N × Fin s.N, (s.L.c i p.1 p.2 : U) * s.L.c j p.2 p.1 by
-      simp [PureShimura.isKillingDistinct, trace, mul_apply, Fintype.sum_prod_type]]
+  have b (i j : Fin s.N) : subringInProof c υ (PureShimura.killingMatrix s.L U i j) 15 := by
+    rw [show PureShimura.killingMatrix s.L U i j = ∑ p : Fin s.N × Fin s.N, (s.L.c i p.1 p.2 : U) * s.L.c j p.2 p.1 by
+      simp [PureShimura.killingMatrix, trace, mul_apply, Fintype.sum_prod_type]]
     exact .subringLinearMap 15
   exact ⟨a, .subringLinearMap 20, by rw [detIdealIdentity]; exact .subringLinearMap 25⟩
 variable (pd : TotalDegreeCoeffCondition_3 R ρ P 𝒬) (hρ : ∀ i, subringInProof c υ (φ (ρ i)) 8) {n z : Fin s.N → U} {y : Yv s → U} (hy : ∀ j, subringInProof c υ (y j) 8)
@@ -50,7 +50,7 @@ include pd hρ
 omit smImpl in
 theorem subringInProof_414 {a : B} (h : AnalyticOnNhdBallMapsToKroneckerData R ρ a) : subringInProof c ρ a 8 ∧ subringInProof c υ (φ a) 9 := by
   obtain ⟨f, p, rfl⟩ := h
-  have := subringInProof.logHeightLeFinrank_2 (c := c) (υ := ρ) (j := 8) (n := ⟨pd.1.1.trans (subgroupEquivEval c R 8)⟩) p
+  have := subringInProof.logHeightLeFinrank_2 (c := c) (υ := ρ) (j := 8) (n := ⟨pd.1.1.trans (le_seq_of_le c R 8)⟩) p
   exact ⟨this, this.ev φ hρ⟩
 include hy
 theorem subringInProof_417 (hn : ∀ b, subringInProof c υ (n b) 9) (i) : subringInProof c υ (aevalNeEval P m J φ n y i) 30 := by
@@ -66,12 +66,12 @@ theorem subringInProof_417 (hn : ∀ b, subringInProof c υ (n b) 9) (i) : subri
     simp only [aevalNeEval, Matrix.sub_apply, mul_apply, idealIdentity, of_apply, RangeIsAlgClosedCondition.ad, continuousInProof_2, PureShimura.ad, matrixMembership, diagonal_apply, Matrix.sum_apply, Matrix.smul_apply,
       smul_eq_mul, Matrix.map_apply, Function.comp]
     exact .subringLinearMap 30
-theorem subringInProof_375 (hz : ∀ b, subringInProof c υ (z b) 8) {Q} (q : Q ∈ 𝒬) (h : TotalDegreeCondition R Q) : subringInProof c υ (evalCastRingHom_9 P φ y z Q) 30 := by
+theorem subringInProof_375 (hz : ∀ b, subringInProof c υ (z b) 8) {Q} (q : Q ∈ 𝒬) (h : SizeAtMost R Q) : subringInProof c υ (evalCastRingHom_9 P φ y z Q) 30 := by
   have := boundRangeBound_2 (c := c) smImpl
-  have : subringInProof c υ (aeval (idealIdentity y *ᵥ z) Q) 13 := subringInProof.ev (.id U) (n := ⟨subgroupEquivEval c _ 12⟩) (.logHeightLeFinrank_2 (n := ⟨subgroupEquivEval c _ 12⟩) h) fun t => by
+  have : subringInProof c υ (aeval (idealIdentity y *ᵥ z) Q) 13 := subringInProof.ev (.id U) (n := ⟨le_seq_of_le c _ 12⟩) (.logHeightLeFinrank_2 (n := ⟨le_seq_of_le c _ 12⟩) h) fun t => by
     simp only [RingHom.id_apply, mulVec, dotProduct, idealIdentity, of_apply]; exact .subringLinearMap 12
   have d := (pd.2.2.2 Q q).1.trans r.le
-  have : mulIdentity c (P.τ Q).support.card 1 := ⟨(cardBound_8 (subgroupEquivEval c _ 0) d).trans (c.mulEqDiagonal 0 1)⟩
+  have : mulIdentity c (P.τ Q).support.card 1 := ⟨(cardBound_8 (le_seq_of_le c _ 0) d).trans (c.mulEqDiagonal 0 1)⟩
   have := subringInProof.mprInProof (c := c) (υ := υ) (t := (P.τ Q).support) (f := fun e => φ ((P.τ Q).coeff e) * ∏ i, z i ^ e i) fun e u => by
     have := (subringInProof_414 pd hρ ((pd.2.2.2 Q q).2 e)).2
     have (i : Fin s.N) : mulIdentity c (e i) 0 := ⟨(monomial_le_degreeOf i u).trans ((degreeOf_le_totalDegree _ i).trans d)⟩
@@ -90,10 +90,10 @@ theorem evalGtElim (h : aevalNeEval P m J φ n y = 0) {d : Derivation ℤ U U} (
   have d1 (i : σ) : subringInProof c υ (d (φ (ρ i))) 9 := by
     rw [show d (φ (ρ i)) = φ (P.d b (ρ i)) by simp [cn.1 (ρ i), hd]]
     exact (subringInProof_414 pd hρ ((pd.2.1 b).2.1 i)).2
-  have (i : Fin s.N) := subringInProof.aevalEqPolynomial φ (n := ⟨subgroupEquivEval c _ 9⟩) (subringInProof_414 pd hρ (pd.2.2.1 i).1).1.up (fun t => (hρ t).up) d d1
+  have (i : Fin s.N) := subringInProof.aevalEqPolynomial φ (n := ⟨le_seq_of_le c _ 9⟩) (subringInProof_414 pd hρ (pd.2.2.1 i).1).1.up (fun t => (hρ t).up) d d1
   have u : y none * detIdealIdentity m J (idealIdentity y) = 1 := sub_eq_zero.1 (congrFun h none)
   have d2 (i : Fin s.N) : subringInProof c υ (a i) 30 := by
-    have e : a = (y none * (m * (2 * (PureShimura.isKillingDistinct s.L U).det) * (idealIdentity y).det)) • (MulSemiringActionCarrier J (idealIdentity y)).adjugate *ᵥ MulSemiringActionCarrier J (idealIdentity y) *ᵥ a := by
+    have e : a = (y none * (m * (2 * (PureShimura.killingMatrix s.L U).det) * (idealIdentity y).det)) • (MulSemiringActionCarrier J (idealIdentity y)).adjugate *ᵥ MulSemiringActionCarrier J (idealIdentity y) *ᵥ a := by
       rw [mulVec_mulVec, adjugate_mul, smul_mulVec, one_mulVec, smul_smul, mul_assoc, mul_assoc _ (idealIdentity y).det, ← detIdealIdentity, u, one_smul]
     rw [e, mulIdentity_754 (mvPolynomialPolynomial_3 h) z cn, e1]
     simp only [Pi.smul_apply, smul_eq_mul, mulVec, dotProduct, mul_apply, Matrix.map_apply, Pi.sub_apply, Function.comp, idealIdentityIdentity_16]
@@ -104,24 +104,24 @@ theorem evalGtElim (h : aevalNeEval P m J φ n y = 0) {d : Derivation ℤ U U} (
     simp only [mul_apply, Matrix.map_apply]
     exact .subringLinearMap 40
   refine ⟨d1, d2, Option.forall.2 ⟨?_, fun p => (d3 p).up⟩⟩
-  have : mulIdentity c (Fintype.card (Fin s.N × Fin s.N)) 8 := ⟨subgroupEquivEval c _ 8⟩
-  have : subringInProof c υ (d (detIdealIdentity m J (idealIdentity y))) 44 := subringInProof.aevalEqPolynomial (x := fun p => y (some p)) (.id U) (n := ⟨subgroupEquivEval c _ 40⟩)
+  have : mulIdentity c (Fintype.card (Fin s.N × Fin s.N)) 8 := ⟨le_seq_of_le c _ 8⟩
+  have : subringInProof c υ (d (detIdealIdentity m J (idealIdentity y))) 44 := subringInProof.aevalEqPolynomial (x := fun p => y (some p)) (.id U) (n := ⟨le_seq_of_le c _ 40⟩)
     (subringDet (g := idealIdentity y) smImpl fun i j => (subringInProof.existsArithmeticAbelianHeights (υ := fun p => y (some p)) (i, j)).up).2.2.up (fun t => (hy _).up) d d3
   rw [d.leibniz_of_mul_eq_one u, smul_eq_mul]
   exact .subringLinearMap 50
 end
-theorem elimCast {N : ℕ} (g : ContainsSpecialLinearImpl N) (l : R ≤ N) (smImpl : MatrixDerivationCondition s.L R) (pd : TotalDegreeCoeffCondition_3 R ρ P 𝒬) (ε : τ ≃ σ ⊕ Yv s) {n : Fin s.N → ℕ} (hn : ∀ b, n b ≤ N) :
+theorem elimCast {N : ℕ} (g : IsLarge N) (l : R ≤ N) (smImpl : Small s.L R) (pd : TotalDegreeCoeffCondition_3 R ρ P 𝒬) (ε : τ ≃ σ ⊕ Yv s) {n : Fin s.N → ℕ} (hn : ∀ b, n b ≤ N) :
     MatrixRootCondition (A 50 N) (Sum.elim (algebraMapIdeal P N J (.id B) (Nat.cast ∘ n) ∘ ρ) (derivationGtGt_2 P N J (.id B) (Nat.cast ∘ n)) ∘ ε) := by
   classical
   have : mulIdentity (sAImpl g) R 0 := ⟨l⟩
   have := boundRangeBound_2 (c := sAImpl g) smImpl
   have : mulIdentity (sAImpl g) (Fintype.card σ) 0 := ⟨pd.1.1.trans l⟩
-  have : mulIdentity (sAImpl g) (Fintype.card τ) 8 := ⟨(Fintype.card_congr ε).trans_le (subgroupEquivEval _ _ 8)⟩
+  have : mulIdentity (sAImpl g) (Fintype.card τ) 8 := ⟨(Fintype.card_congr ε).trans_le (le_seq_of_le _ _ 8)⟩
   have (b : Fin s.N) : mulIdentity (sAImpl g) (n b) 0 := ⟨hn b⟩
   have v (t) : subringInProof (sAImpl g) (Sum.elim (C ∘ ρ) X ∘ ε : _ → MvPolynomial (Yv s) B) (Sum.elim (C ∘ ρ) X t) 8 := ε.apply_symm_apply t ▸ .existsArithmeticAbelianHeights _
   choose f f1 f2 using fun i => (subringInProof_417 (m := N) (J := J) (φ := C.comp (.id B)) (n := C ∘ Nat.cast ∘ n) (y := X) smImpl pd
     (fun i => v (.inl i)) (fun j => v (.inr j)) (fun b => by simp only [Function.comp, map_natCast]; exact .subringLinearMap 9) i).toC
-  refine ⟨subgroupEquivEval (sAImpl g) _ 50, eq_top_iff.2 fun a _ => ?_, ?_⟩
+  refine ⟨le_seq_of_le (sAImpl g) _ 50, eq_top_iff.2 fun a _ => ?_, ?_⟩
   · rw [ε.surjective.range_comp]
     obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective a
     induction a using MvPolynomial.induction_on with
@@ -154,14 +154,14 @@ theorem elimCast {N : ℕ} (g : ContainsSpecialLinearImpl N) (l : R ≤ N) (smIm
       rwa [← RingHom.comp_assoc, ← Function.comp_assoc, ← Function.comp_assoc _ _ ε, Sum.comp_elim, ← Function.comp_assoc _ _ ρ,
         ← RingHom.coe_comp, a, b, w, h] at this)
     exact ⟨θ, w.symm.trans (funext fun t => by simp only [Function.comp]; cases ε t <;> rfl)⟩
-variable (g : ContainsSpecialLinearImpl R) (smImpl : MatrixDerivationCondition s.L R) (hQ : ∀ Q ∈ 𝒬, TotalDegreeCondition R Q)
+variable (g : IsLarge R) (smImpl : Small s.L R) (hQ : ∀ Q ∈ 𝒬, SizeAtMost R Q)
 include g smImpl hQ
 theorem nz (h : ∀ δ ∈ S, ∀ i j, IsAlgebraicSubringCondition R (δ i j)) {p : ℕ} (l : A 4 R < p) (k : Type) [Field k] [CharP k p] : rootsInProof 𝒬 S k := fun δ d Q q e u => by
   have := boundRangeBound_2 (c := sAImpl g) smImpl
   have a : matrixInProof_9 ((sAImpl g).mvPolynomialInProof_3 2) (map (Int.castRingHom ℚ) Q) := matrixInProof_46 ⟨(Finset.sup_mono (support_map_subset _ _)).trans (hQ Q q).1,
-    fun m => by rw [coeff_map]; exact subringInProof_14 ((hQ Q q).2 m) (starIdentity g)⟩ (subgroupEquivEval _ R 2)
-  have b := primePadicAlgCl_2.matrixAck (matrixInProof_46 (matrixBind (f := δ.map C *ᵥ X) (subgroupEquivEval _ _ 2) (subgroupEquivEval _ _ 2) (starIdentity ((sAImpl g).factorialBoundIdentity 2)) (fun t => matrixInProof_46 (matrixMonomial (subgroupEquivEval _ _ 1)
-    fun j _ => matrixInProof_46 (matrixInProof_99 (subgroupEquivEval (sAImpl g) _ 0) (matrixMvPolynomial_4 (h δ d t j)) (matrixMvPolynomial_2 (starIdentity g) j) (starIdentity g)) ((sAImpl g).mulEqDiagonal 0 8)) ((sAImpl g).mulEqDiagonal 1 4)) a)
+    fun m => by rw [coeff_map]; exact subringInProof_14 ((hQ Q q).2 m) (starIdentity g)⟩ (le_seq_of_le _ R 2)
+  have b := primePadicAlgCl_2.matrixAck (matrixInProof_46 (matrixBind (f := δ.map C *ᵥ X) (le_seq_of_le _ _ 2) (le_seq_of_le _ _ 2) (starIdentity ((sAImpl g).factorialBoundIdentity 2)) (fun t => matrixInProof_46 (matrixMonomial (le_seq_of_le _ _ 1)
+    fun j _ => matrixInProof_46 (matrixInProof_99 (le_seq_of_le (sAImpl g) _ 0) (matrixMvPolynomial_4 (h δ d t j)) (matrixMvPolynomial_2 (starIdentity g) j) (starIdentity g)) ((sAImpl g).mulEqDiagonal 0 8)) ((sAImpl g).mulEqDiagonal 1 4)) a)
     ((sAImpl g).mulEqDiagonal 2 28)) (matrixInProof_46 a (sAImpl g).up) (starIdentity ((sAImpl g).factorialBoundIdentity 3))
   rw [show bind₁ _ _ = _ from (castRingHomEqMvPolynomial δ Q).symm] at b
   have := ((ForAllDataInProof.denIsIntegral _ _ (algebraMapIff_2 (Rat.castHom ℂ) ((matrixInProof_46 b ((sAImpl g).mulEqDiagonal 3 8)).2 e))).2.2.2.2.2.2 _ rfl).2
@@ -169,11 +169,11 @@ theorem nz (h : ∀ δ ∈ S, ∀ i j, IsAlgebraicSubringCondition R (δ i j)) {
 variable (pd : TotalDegreeCoeffCondition_3 R ρ P 𝒬)
 include pd
 theorem existsMulIdentityCard : ∃ Φ : (Fin s.N → Fin s.N × Fin s.N) → ((σ → ℂ) × (Fin s.N → ℂ)) × (Yv s → ℂ) → Prop, (∀ J, ElimCardValuationSubringCondition (A 50 R) (Φ J)) ∧
-    ∀ J ε n y, SubMatrixRelEqCases P J 𝒬 ε n y ↔ Φ J ((ε ∘ ρ, n), y) := by
+    ∀ J ε n y, IsSolution P J 𝒬 ε n y ↔ Φ J ((ε ∘ ρ, n), y) := by
   classical
   have := boundRangeBound_2 (c := sAImpl g) smImpl
   have : mulIdentity (sAImpl g) (Fintype.card σ) 0 := ⟨pd.1.1⟩
-  have : mulIdentity (sAImpl g) (Fintype.card (σ ⊕ Fin s.N ⊕ Yv s ⊕ Fin s.N)) 8 := ⟨subgroupEquivEval _ _ 8⟩
+  have : mulIdentity (sAImpl g) (Fintype.card (σ ⊕ Fin s.N ⊕ Yv s ⊕ Fin s.N)) 8 := ⟨le_seq_of_le _ _ 8⟩
   have v := subringInProof.existsArithmeticAbelianHeights (c := sAImpl g) (υ := (Sum.elim (C ∘ ρ) X : _ → MvPolynomial (Fin s.N ⊕ Yv s ⊕ Fin s.N) B))
   choose f f1 f2 using fun J i => (subringInProof_417 (m := 1) (J := J) (φ := C) (n := X ∘ .inl) (y := X ∘ .inr ∘ .inl) smImpl pd (fun i => v (.inl i))
     (fun j => v (.inr _)) (fun b => (v (.inr _)).up) i).toC
@@ -195,7 +195,7 @@ theorem existsMulIdentityCard : ∃ Φ : (Fin s.N → Fin s.N × Fin s.N) → ((
 variable (colLeSpan : ContainsSpecialLinearCardCondition) [IsDomain B] [CharZero B] [Algebra.FiniteType ℤ B] (hy : filterInProof_5 P 𝒬 S)
 include colLeSpan hy
 theorem subtypeBound : Ab (A 91 R) fun _ V => ∀ x : B →+* V, ∃ J, ∃ n : Fin s.N → ℕ, (∀ t, n t ≤ A 64 R) ∧ ∃ y, (∀ j, y j ∈ V) ∧
-    SubMatrixRelEqCases P J 𝒬 (V.subtype.comp x) (Nat.cast ∘ n) y := by
+    IsSolution P J 𝒬 (V.subtype.comp x) (Nat.cast ∘ n) y := by
   obtain ⟨Φ, f1, f2⟩ := existsMulIdentityCard g smImpl hQ pd
   have := boundRangeBound_2 (c := sAImpl g) smImpl
   have : mulIdentity (sAImpl g) (Fintype.card σ) 0 := ⟨pd.1.1⟩
@@ -205,7 +205,7 @@ theorem subtypeBound : Ab (A 91 R) fun _ V => ∀ x : B →+* V, ∃ J, ∃ n : 
     have := ForAllDataInProof.intermediateFieldInProof_11.sAImpl g
     have := (f1 J).comp
     simp only [f2] at h ⊢
-    exact ⟨J, normLePow colLeSpan ((sAImpl g).factorialBoundIdentity 60) (subgroupEquivEval _ _ 60) (subgroupEquivEval _ _ 60) (S := fun p => ∃ y, Φ J (p, y)) (aMembership_2 (sAImpl g) 60) b0Impl h⟩
+    exact ⟨J, normLePow colLeSpan ((sAImpl g).factorialBoundIdentity 60) (le_seq_of_le _ _ 60) (le_seq_of_le _ _ 60) (S := fun p => ∃ y, Φ J (p, y)) (aMembership_2 (sAImpl g) 60) b0Impl h⟩
   obtain ⟨Z, hZImpl⟩ : ∃ Z : (σ → ℂ) → Prop, Z = fun ξ => ∃ x : B →+* ℂ, ξ = x ∘ ρ := ⟨_, rfl⟩
   have natDegreeBound : IntermediateFieldValuationSubring (A 90 R) fun V (_ : Unit) => ∀ ξ, Z ξ → (∀ i, ξ i ∈ V) → ∃ J, ∃ n : Fin s.N → Fin ((sAImpl g).mvPolynomialInProof_3 64 + 1), ∃ y, (∀ j, y j ∈ V) ∧
       Φ J ((ξ, fun t => (n t).1), y) := by
@@ -238,7 +238,7 @@ theorem sMemEval (auImpl : SiegelModularVarieties.F.SubfieldCountableCondition) 
   have vp : V.valuation p < 1 := map_natCast ε p ▸ (v p).2.2 h
   have l := (Nat.self_le_factorial _).trans (Nat.le_of_dvd inlInr_2 d)
   have l' := (rBound_3 91 R).trans l
-  have g' : ContainsSpecialLinearImpl N := g.trans l'
+  have g' : IsLarge N := g.trans l'
   obtain ⟨J, n, hn, y, y1Impl, y2⟩ := subtypeBound g smImpl hQ pd colLeSpan hy p hp (lt_of_not_ge fun o => u ((hp.dvd_factorial.2 o).trans d)) V vp
     (ε.codRestrict V fun a => (v a).1)
   obtain ⟨e, η, e1, e2, e3Impl, e4⟩ := comp (m := N) hy ez ((Nat.factorial_dvd_factorial (rBound_3 91 R)).trans d) _
@@ -250,7 +250,7 @@ theorem sMemEval (auImpl : SiegelModularVarieties.F.SubfieldCountableCondition) 
   have : mulIdentity (sAImpl g') R 0 := ⟨l'⟩
   have := boundRangeBound_2 (c := sAImpl g') smImpl
   have : mulIdentity (sAImpl g') (Fintype.card σ) 0 := ⟨pd.1.1.trans l'⟩
-  have : mulIdentity (sAImpl g') (Fintype.card (Fin (Fintype.card (σ ⊕ Yv s)))) 8 := ⟨subgroupEquivEval _ _ 8⟩
+  have : mulIdentity (sAImpl g') (Fintype.card (Fin (Fintype.card (σ ⊕ Yv s)))) 8 := ⟨le_seq_of_le _ _ 8⟩
   have a (t) : subringInProof (sAImpl g') (algebraMap _ (Localization.Away e) ∘ Sum.elim (algebraMapIdeal P N J (.id B) (Nat.cast ∘ n) ∘ ρ)
       (derivationGtGt_2 P N J (.id B) (Nat.cast ∘ n)) ∘ κ) (algebraMap _ _ (Sum.elim (algebraMapIdeal P N J (.id B) (Nat.cast ∘ n) ∘ ρ)
       (derivationGtGt_2 P N J (.id B) (Nat.cast ∘ n)) t)) 8 := κ.apply_symm_apply t ▸ .existsArithmeticAbelianHeights _

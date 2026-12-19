@@ -15,7 +15,7 @@ variable {k : Type} [Field k] {r : ℕ} {ι : Type} {ρ : ι → MvPolynomial (F
 theorem mvPolynomialIdentity_10 (hρ : Homogeneous ρ) (hΛ : ∀ b, ω.Λ b = ∅ ↔ T.CommGroupTopologicalSpaceOpenData b) (P : T.Pt L) :
     ∃ (P' : ω.Point L) (x : Fin (r + 1) → L), P'.SrcCompatAevalIffTgtData x ∧ T.SrcCompatAevalIffTgtData P x := by
   obtain ⟨j, x, hx⟩ := T.cover P
-  have h1 := T.relativeInequalityAtIff hx
+  have h1 := T.eq_one_and_aeval_eq_zero hx
   obtain ⟨P', hP'⟩ := LogForms.Point.existsPoint (ω := ω) hρ h1.2 ⟨j, (hΛ j).mpr (T.rangeInProof hx), by simp [h1.1]⟩
   exact ⟨P', x, hP', LiftPairCondition.oneNeZeroInProof_3 T hx⟩
 
@@ -40,7 +40,7 @@ theorem bijectiveInProof_8 (hρ : Homogeneous ρ) (hΛ : ∀ b, ω.Λ b = ∅ �
   · have hrep := LogForms.Point.repInProof P'
     obtain ⟨j, hj, hj'⟩ := P'.2.2
     have hvImpl := hrep.smul (inv_ne_zero hj')
-    obtain ⟨P, hP⟩ := T.existsRelativeInequalityAt ((hΛ j).mp hj) (by simp [hj']) (hvImpl.aevalIffEval hρ)
+    obtain ⟨P, hP⟩ := T.exists_hasChartCoords ((hΛ j).mp hj) (by simp [hj']) (hvImpl.aevalIffEval hρ)
     exact ⟨P, LogForms.Point.SrcCompatAevalIffTgtData.ext ((iffPointConst T hρ hΛ P _).mpr (LiftPairCondition.oneNeZeroInProof_3 T hP)) hvImpl⟩
 
 def toAffinePoint_23 (hρ : Homogeneous ρ) (hΛ : ∀ b, ω.Λ b = ∅ ↔ T.CommGroupTopologicalSpaceOpenData b) : T.Pt L ≃ ω.Point L :=
@@ -64,8 +64,8 @@ theorem mvPolynomialCast_2 : CorollariesLogCotangentCondition_31 := by
   have hEImpl : ∀ (L : Type) [Field L] [Algebra k L] (P : ω.Point L) x, P.SrcCompatAevalIffTgtData x → T.SrcCompatAevalIffTgtData ((E L).symm P) x :=
     fun L _ _ P x h => (hE L _ x).mp (by rwa [Equiv.apply_symm_apply])
   have hat : ∀ (L : Type) [Field L] [Algebra k L] (P : T.Pt L) (b : Fin (r + 1)) x, T.SrcCompatAevalIffTgtData P x → ω.AevalCondition b x →
-      T.RelativeInequalityAt P b x := fun L _ _ P b x h hb => by
-    simpa [hb.2.1] using MvPolynomialLawCondition.relativeInequalityAt_4 T h ((hValueNonneg_27 b).mp hb.1) (by simp [hb.2.1])
+      T.HasChartCoords P b x := fun L _ _ P b x h hb => by
+    simpa [hb.2.1] using MvPolynomialLawCondition.hasChartCoords_inv_smul T h ((hValueNonneg_27 b).mp hb.1) (by simp [hb.2.1])
   let grp : ∀ (L : Type) [Field L] [Algebra k L], AddCommGroup (ω.Point L) := fun L _ _ => (E L).symm.addCommGroup
   have hsub : ∀ (L : Type) [Field L] [Algebra k L] (P Q : ω.Point L),
       (grp L).sub P Q = E L ((E L).symm P - (E L).symm Q) := fun _ _ _ _ _ => rfl
@@ -81,7 +81,7 @@ theorem mvPolynomialCast_2 : CorollariesLogCotangentCondition_31 := by
         exact LiftPairCondition.aevalIdentity_88 T h0 ht groupInProof_3 (hat L _ o₁ x (hEImpl L P x hP) h₁) (hat L _ o₂ y (hEImpl L Q y hQ) h₂)
           (hat L _ curInProof z ((hE L _ z).mp hz) h₃) _ D }
   refine ⟨G, fun L _ _ b x hx D hD l => ?_, fun L _ _ b x hx a D D' => ?_, fun L _ _ => ?_⟩
-  · obtain ⟨P, hP⟩ := T.existsRelativeInequalityAt ((hValueNonneg_27 b).mp hx.1) hx.2.1 hx.2.2
+  · obtain ⟨P, hP⟩ := T.exists_hasChartCoords ((hValueNonneg_27 b).mp hx.1) hx.2.1 hx.2.2
     refine LiftPairCondition.dEqZero T h0 groupInProof_3 hP D (fun a => ?_) l
     simpa [hc] using hD (a.cast h.symm)
   · simp only [hc]

@@ -12,9 +12,9 @@ theorem existsLam_3 {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGeometry.Res
     (card : Λ.card * ResidueGeometry.windowMass η ≤ 2) {lam : ℝ≥0} (hl : ∀ l ∈ Λ, ResidueGeometry.hiEnd η l ≤ lam) :
     ∃ (ζ' : BotStepLinesCases W n) (ξ : SubmoduleZModCarrier W n),
       PrimeNeZeroLamSideData η Λ lam ζ' (tendstoGtElimDistinct 𝒥) ∧ ModFibreTransportBotData ζ' ξ (zetaInProof η Λ) lam := by
-  obtain ⟨ζ', ξ, lamInProof_3, cont, isOpenMemTarget⟩ := h ne sub lam hl
+  obtain ⟨ζ', ξ, lamInProof_3, cont, argumentInProof_479⟩ := h ne sub lam hl
   refine ⟨ζ', ξ, ⟨lamInProof_3, cont.exact, fun E a hE =>
-    le_of_sq_le_sq ((isOpenMemTarget E a hE).trans ?_) (by positivity)⟩, cont⟩
+    le_of_sq_le_sq ((argumentInProof_479 E a hE).trans ?_) (by positivity)⟩, cont⟩
   calc _ ≤ n * (∑ q, (a q : ℝ)) ^ 2 * ((η * lam) ^ 2 * 2) := by gcongr
     _ = _ := by
       rw [mul_pow, mul_pow, mul_pow, mul_pow, Real.sq_sqrt (by positivity)]
@@ -51,7 +51,7 @@ theorem primesRes_2 {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n :
   have hAddBound_17 : 2 * t ^ b ≤ J ^ 10 := by
     nlinarith [pow_le_pow_right₀ (by linarith : 1 ≤ J) (by norm_num : 2 ≤ 10)]
   let StepCondition (P : Nat.Primes) : Prop := J ^ 10 ≤ (P : ℕ) ∧ (P : ℕ) ≤ 2 * J ^ 10
-  choose ζ' ξ hComapSubmoduleIdentity_2 hcont using fun (P : Nat.Primes) (h : StepCondition P) =>
+  choose ζ' ξ argumentInProof_281 hcont using fun (P : Nat.Primes) (h : StepCondition P) =>
     existsLam_3 (hKN P h.1 h.2).2 hη.le (nonemptyIffNeEmptyEmpty h0 h1 hη existsCongr hL small)
       (lowIooSubsetIooSubset h0 h1 hη existsCongr hlowImpl (hAddBound_17.trans h.1)) (cardBound_21 h0 h1 hη existsCongr)
       (lam := leCeilPrimes b t) fun l hl => (hmem l hl).2.trans Arithmetic.E.LeFloorIffPrimesTheory.logBound_17
@@ -64,7 +64,7 @@ theorem primesRes_2 {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n :
   · rw [subringMembership, inv_pow, div_inv_eq_mul]
   · funext σ _
     exact dite_eq_left ⟨h, h'⟩
-  · refine (hComapSubmoduleIdentity_2 P ⟨h, h'⟩).congr ?_ ?_ <;> funext σ _ <;> exact dite_eq_left ⟨h, h'⟩
+  · refine (argumentInProof_281 P ⟨h, h'⟩).congr ?_ ?_ <;> funext σ _ <;> exact dite_eq_left ⟨h, h'⟩
   · refine (hcont P ⟨h, h'⟩).congr ?_ ?_
     · funext σ _
       exact dite_eq_left ⟨h, h'⟩

@@ -217,7 +217,7 @@ theorem boundedDegreeMvPolynomial_16 (N k : ℕ) : Bounded (N + 2 ^ N) (MvPolyno
     exact Nat.choose_le_two_pow N k
   omega
 
-theorem algOfSizeMinpoly {G : ℕ → ℕ} (logHeightInProof_12 : SizeCalculus.ModelCondition G) (hG : ValuationCondition G) {g n : ℕ} {τ : Fin n → K}
+theorem algOfSizeMinpoly {G : ℕ → ℕ} (logHeightInProof_12 : SizeCalculus.ModelCondition G) (hG : IsGrowthFunction G) {g n : ℕ} {τ : Fin n → K}
     (hτ : AlgebraicIndependent ℚ τ) {θ : K} {W : Polynomial (MvPolynomial (Fin n) ℤ)}
     (hW : MonicSubalgebraMetricCondition τ θ W) (hsizeInProof_2 : NatDegreeBoundedDegreeCondition (G g) W) (j : ℕ) :
     AlgOfSize (G^[4] g) τ ((minpoly (IntermediateField.adjoin ℚ (Set.range τ)) θ).coeff j : K) := by
@@ -226,7 +226,7 @@ theorem algOfSizeMinpoly {G : ℕ → ℕ} (logHeightInProof_12 : SizeCalculus.M
   obtain ⟨φ, hφ⟩ := algebraMapEqAeval_27 τ
   have hN : (minpoly (IntermediateField.adjoin ℚ (Set.range τ)) θ).natDegree ≤ G g :=
       hdegImpl.trans hsizeInProof_2.1
-  have h1 : 1 ≤ G^[4] g := by have := hG.addLeMax 4 g; omega
+  have h1 : 1 ≤ G^[4] g := by have := hG.add_le_iterate 4 g; omega
   by_cases hj : (minpoly (IntermediateField.adjoin ℚ (Set.range τ)) θ).natDegree < j
   · rw [Polynomial.coeff_eq_zero_of_natDegree_lt hj]; simpa using algOfSize_2 (τ := τ) h1
   rw [not_lt] at hj
@@ -267,8 +267,8 @@ theorem algOfSizeMinpoly {G : ℕ → ℕ} (logHeightInProof_12 : SizeCalculus.M
   have hb1 : 2 * G g + 1 ≤ G^[3] g := by
     have h2g : 2 ≤ G^[1] g := by
       have := hG.addBound_4 g; simp only [Function.iterate_one]; omega
-    have h2 : 2 * G g ≤ G^[2] g := hG.mulLeMax (i := 1) h2g le_rfl
-    exact hG.add_memInProof h2 (by have := hG.addLeMax 2 g; omega)
+    have h2 : 2 * G g ≤ G^[2] g := hG.mul_le_iterate_succ (i := 1) h2g le_rfl
+    exact hG.add_le_iterate_succ h2 (by have := hG.add_le_iterate 2 g; omega)
   have hrs : ∀ i, AlgOfSize (G^[3] g) (ι ∘ τ) (r i) := fun i => by
     refine ⟨(optionEquivLeft ℤ (Fin n)).symm W, ?_, ?_, ?_⟩
     · intro h; apply hW.1.ne_zero
@@ -285,7 +285,7 @@ theorem algOfSizeMinpoly {G : ℕ → ℕ} (logHeightInProof_12 : SizeCalculus.M
   have hbe : (P.map f).roots.toList.length + 2 ^ (P.map f).roots.toList.length ≤ G^[3] g := by
     rw [hlen]
     have h2 : 2 ^ N ≤ G^[2] g := hG.powLeExp (i := 1) hN
-    exact hG.add_memInProof (hG.up (i := 1) hN (by norm_num)) h2
+    exact hG.add_le_iterate_succ (hG.up (i := 1) hN (by norm_num)) h2
   have hq := (logHeightInProof_12.2.1 E' (G^[3] g) (Fin (P.map f).roots.toList.length)).1 r (ι (P.coeff j : K))
       hrs
     ⟨C ((-1) ^ (N - j)) * MvPolynomial.esymm (Fin (P.map f).roots.toList.length) ℤ (N - j), 1, ?_,
@@ -535,7 +535,7 @@ theorem aevalEqTrace {n : ℕ} {τ : Fin n → K} (hτ : AlgebraicIndependent �
   rw [hf, map_smul, smul_eq_mul, IntermediateField.coe_mul, ← hP, mul_comm] at this
   exact this
 
-theorem algOfSizeEqTrace {G : ℕ → ℕ} (logHeightInProof_12 : SizeCalculus.ModelCondition G) (hG : ValuationCondition G) {g n : ℕ} {τ : Fin n → K}
+theorem algOfSizeEqTrace {G : ℕ → ℕ} (logHeightInProof_12 : SizeCalculus.ModelCondition G) (hG : IsGrowthFunction G) {g n : ℕ} {τ : Fin n → K}
     (hτ : AlgebraicIndependent ℚ τ) {θ : K} {W : Polynomial (MvPolynomial (Fin n) ℤ)}
     (hW : MonicSubalgebraMetricCondition τ θ W) (hsizeInProof_2 : NatDegreeBoundedDegreeCondition (G g) W) (hθ : AlgOfSize (G g) τ θ) :
     ∃ k ≤ G g, ∃ δ : Fin k → K, (∀ i, AlgOfSize (G^[6] g) τ (δ i)) ∧ ∀ x, x = ∑ i : Fin k,
@@ -553,14 +553,14 @@ theorem algOfSizeEqTrace {G : ℕ → ℕ} (logHeightInProof_12 : SizeCalculus.M
   let w : Option (Fin (N + 1)) → K := fun o =>
     o.elim θ fun j => algebraMap (IntermediateField.adjoin ℚ (Set.range τ)) K (P.coeff j)
   have realInProof_35 : 4 * N + 1 ≤ G^[4] g := by
-    have a1 : N + N ≤ G^[2] g := hG.add_memInProof (i := 1) hN hN
-    have a2 : (N + N) + (N + N) ≤ G^[3] g := hG.add_memInProof a1 a1
-    have a0 : 1 ≤ G^[3] g := by have := hG.addLeMax 3 g; omega
-    have a3 : (N + N) + (N + N) + 1 ≤ G^[4] g := hG.add_memInProof a2 a0
+    have a1 : N + N ≤ G^[2] g := hG.add_le_iterate_succ (i := 1) hN hN
+    have a2 : (N + N) + (N + N) ≤ G^[3] g := hG.add_le_iterate_succ a1 a1
+    have a0 : 1 ≤ G^[3] g := by have := hG.add_le_iterate 3 g; omega
+    have a3 : (N + N) + (N + N) + 1 ≤ G^[4] g := hG.add_le_iterate_succ a2 a0
     omega
   have hw : ∀ o, AlgOfSize (G^[4] g) τ (w o) := by
     rintro (_ | j)
-    · exact algOfSize (hG.powLeSize (i := 1) (by norm_num) le_rfl) hθ
+    · exact algOfSize (hG.iterate_mono (i := 1) (by norm_num) le_rfl) hθ
     · exact algOfSizeMinpoly logHeightInProof_12 hG hτ hW hsizeInProof_2 j
   let EB : FieldCharZeroCharZeroQuotData := { K := K, τ := Fin n, y := τ, indep := hτ }
   have hInrMembership : aeval w (∑ j : Fin N, C ((j : ℤ) + 1) * X (some ⟨j + 1, by omega⟩) *
@@ -584,7 +584,7 @@ theorem algOfSizeEqTrace {G : ℕ → ℕ} (logHeightInProof_12 : SizeCalculus.M
     ⟨∑ m : Fin (N - i), X (some ⟨i + 1 + m, by omega⟩) * X none ^ (m : ℕ),
       ∑ j : Fin N, C ((j : ℤ) + 1) * X (some ⟨j + 1, by omega⟩) * X none ^ (j : ℕ), ?_, ?_, ?_, ?_⟩
   · rw [← Function.iterate_succ_apply' G 4 g] at hq
-    exact algOfSize (hG.powLeSize (by norm_num) le_rfl) hq
+    exact algOfSize (hG.iterate_mono (by norm_num) le_rfl) hq
   · have := (boundedDegreeMembership_11 (g := N) (Finset.univ : Finset (Fin (N - i)))
       (fun m : Fin (N - i) => (X (some ⟨i + 1 + m, by omega⟩) * X none ^ (m : ℕ) :
         MvPolynomial (Option (Fin (N + 1))) ℤ))
@@ -640,25 +640,25 @@ theorem genBasis : LiftCondition_175 := by
   let e : Fin k × (Fin X.n → Fin (E + 1)) → X.K := fun p => (∏ l, X.τ l ^ ((p.2 l : ℕ))) * δ p.1
   let eqv := Fintype.equivFin (Fin k × (Fin X.n → Fin (E + 1)))
   have hk1Impl : k ≤ G^[1] g := hk
-  have hn : X.n ≤ G^[1] g := hspImpl.2.1.trans (hG.bLePow 1 g)
+  have hn : X.n ≤ G^[1] g := hspImpl.2.1.trans (hG.le_iterate 1 g)
   have hE2Impl : E ≤ G^[3] g := by
-    have h1 : k * G g ≤ G^[2] g := hG.mulLeMax (i := 1) hk1Impl le_rfl
-    have h2 : g ≤ G^[2] g := hG.bLePow 2 g
-    exact hG.add_memInProof h2 h1
+    have h1 : k * G g ≤ G^[2] g := hG.mul_le_iterate_succ (i := 1) hk1Impl le_rfl
+    have h2 : g ≤ G^[2] g := hG.le_iterate 2 g
+    exact hG.add_le_iterate_succ h2 h1
   refine ⟨Fintype.card (Fin k × (Fin X.n → Fin (E + 1))), e ∘ eqv.symm, ⟨?_, ?_⟩, ?_⟩
   · simp only [Fintype.card_prod, Fintype.card_fin, Fintype.card_fun]
-    have h1 : E + 1 ≤ G^[4] g := hG.add_memInProof hE2Impl (by have := hG.addLeMax 3 g; omega)
-    have h2 : (E + 1) ^ X.n ≤ G^[5] g := hG.derivIdealSheafIterate_pow_le h1 (hG.up hn (by norm_num))
-    have h3 : k * (E + 1) ^ X.n ≤ G^[6] g := hG.mulLeMax (hG.up hk1Impl (by norm_num)) h2
+    have h1 : E + 1 ≤ G^[4] g := hG.add_le_iterate_succ hE2Impl (by have := hG.add_le_iterate 3 g; omega)
+    have h2 : (E + 1) ^ X.n ≤ G^[5] g := hG.pow_le_iterate_succ h1 (hG.up hn (by norm_num))
+    have h3 : k * (E + 1) ^ X.n ≤ G^[6] g := hG.mul_le_iterate_succ (hG.up hk1Impl (by norm_num)) h2
     exact hL.le h3 (by norm_num)
   · intro p
     have hb : 1 + X.n * E ≤ G^[6] g := by
-      have h1 : X.n * E ≤ G^[4] g := hG.mulLeMax (hG.up hn (by norm_num)) hE2Impl
-      have h2 : 1 + X.n * E ≤ G^[5] g := hG.add_memInProof (by have := hG.addLeMax 4 g; omega) h1
+      have h1 : X.n * E ≤ G^[4] g := hG.mul_le_iterate_succ (hG.up hn (by norm_num)) hE2Impl
+      have h2 : 1 + X.n * E ≤ G^[5] g := hG.add_le_iterate_succ (by have := hG.add_le_iterate 4 g; omega) h1
       exact hG.up h2 (by norm_num)
     exact genBasis.algOfSize (hL.le (i :=
         7) (Function.iterate_succ_apply' G 6 g).ge (by norm_num))
-      (genBasis.algOfSize_78 logHeightInProof_12 X.basis.1 hb (by have := hG.addLeMax 6 g; omega)
+      (genBasis.algOfSize_78 logHeightInProof_12 X.basis.1 hb (by have := hG.add_le_iterate 6 g; omega)
           (hδ _) _)
   · intro x hx valuationWithZero_4
     have hxl := fun l => genBasis.isIntegralUpdate polynomialInProof_117 X hx g valuationWithZero_4 l

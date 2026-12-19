@@ -6,7 +6,7 @@ namespace Arithmetic.MilnorWood.SharpnessExamples
 
 open NumberField Module Polynomial MeasureTheory Height IntermediateField Filter
 open scoped LaurentSeries ENNReal Real
-open Arithmetic.MilnorWood.Field Arithmetic.MilnorWood.GenusImpl
+open Arithmetic.MilnorWood.Field Arithmetic.MilnorWood.PointedCurveNormalForms
 
 namespace GcdCondition_3
 
@@ -180,7 +180,7 @@ lemma aevalInProof_58 (e : IndependentGeneratorDimensionData) (loc : WittVectorC
   let _ : Algebra K ℚ⸨X⸩ := j.toRingHom.toAlgebra
   have : IsScalarTower ℚ K ℚ⸨X⸩ := ⟨fun r k m => by
     change j (r • k) * m = r • (j k * m)
-    rw [GenusImpl.algebraMapIdentity_7, Algebra.smul_def, map_mul, j.commutes, mul_assoc]⟩
+    rw [PointedCurveNormalForms.algebraMapIdentity_7, Algebra.smul_def, map_mul, j.commutes, mul_assoc]⟩
   have hj : ∀ z, algebraMap K ℚ⸨X⸩ z = j z := fun z => rfl
   let D : Derivation ℚ K ℚ⸨X⸩ := D0Impl.compAlgebraMap K
   have hD : ∀ f, D f = LaurentSeries.derivative ℚ (j f) := fun f => hD0 (j f)

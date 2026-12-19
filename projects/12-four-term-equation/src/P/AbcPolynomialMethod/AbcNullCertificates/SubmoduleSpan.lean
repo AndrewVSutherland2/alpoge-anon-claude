@@ -178,7 +178,7 @@ theorem grpOverEqAevalIdentity {r m : ℕ} (l : LtImpl r) : grpOver p (arithmeti
 variable (K) in
 def mvPolynomialInProof_760 (r : ℕ) : Fin 2 → MvPolynomial (LtImpl r) K := ![X LtImpl.a, X LtImpl.c - X LtImpl.a]
 variable (K) in
-def mvPolynomialInProof_902 (r : ℕ) : Fin 2 → MvPolynomial (LtImpl r) K := ![X LtImpl.coeffGt ^ r * X LtImpl.aevalEqCoeff, X LtImpl.eighthPowerDifference ^ r * X LtImpl.b0Impl]
+def mvPolynomialInProof_902 (r : ℕ) : Fin 2 → MvPolynomial (LtImpl r) K := ![X LtImpl.aPowerBase ^ r * X LtImpl.aevalEqCoeff, X LtImpl.bPowerBase ^ r * X LtImpl.b0Impl]
 
 theorem grpOverIdentity_37 {r m : ℕ} (h : MvPolynomial (Fin 2) K) :
     ev K (depInProof 2 (m + 1)) (aevalIdentityCoeffGt p K r m) (grpOver p (depInProof 2 (m + 1)) K h) = grpOver p (arithmeticInProof_2 r m) K (aeval (mvPolynomialInProof_902 K r) h) := by
@@ -253,47 +253,47 @@ variable {p : ℕ} [Fact p.Prime] {K : Type} [Field K] {r m : ℕ}
 
 theorem qMemSubmoduleDep_18 {Q : idealMvPowerSeries K (arithmeticInProof_2 r m)} (ω : LtImpl r → ℝ) (hω : ∀ x, 0 ≤ ω x) {A B : ℝ}
     (h1 : Q ∈ submoduleDep p (arithmeticInProof_2 r m) K (valuationLtOne_2 {LtImpl.aevalEqCoeff}) A) (h2 : Q ∈ submoduleDep p (arithmeticInProof_2 r m) K (valuationLtOne_2 {LtImpl.b0Impl}) A)
-    (h3 : Q ∈ submoduleDep p (arithmeticInProof_2 r m) K (valuationLtOne_2 {LtImpl.coeffGt}) B) (h4 : Q ∈ submoduleDep p (arithmeticInProof_2 r m) K (valuationLtOne_2 {LtImpl.eighthPowerDifference}) B)
-    (h5 : Q ∈ submoduleDep p (arithmeticInProof_2 r m) K (valuationLtOne_2 ({LtImpl.aevalEqCoeff, LtImpl.b0Impl, LtImpl.coeffGt, LtImpl.eighthPowerDifference}ᶜ)) 0) :
-    Q ∈ submoduleDep p (arithmeticInProof_2 r m) K ω (ω LtImpl.aevalEqCoeff * A + ω LtImpl.b0Impl * A + ω LtImpl.coeffGt * B + ω LtImpl.eighthPowerDifference * B) := by
+    (h3 : Q ∈ submoduleDep p (arithmeticInProof_2 r m) K (valuationLtOne_2 {LtImpl.aPowerBase}) B) (h4 : Q ∈ submoduleDep p (arithmeticInProof_2 r m) K (valuationLtOne_2 {LtImpl.bPowerBase}) B)
+    (h5 : Q ∈ submoduleDep p (arithmeticInProof_2 r m) K (valuationLtOne_2 ({LtImpl.aevalEqCoeff, LtImpl.b0Impl, LtImpl.aPowerBase, LtImpl.bPowerBase}ᶜ)) 0) :
+    Q ∈ submoduleDep p (arithmeticInProof_2 r m) K ω (ω LtImpl.aevalEqCoeff * A + ω LtImpl.b0Impl * A + ω LtImpl.aPowerBase * B + ω LtImpl.bPowerBase * B) := by
   classical
   have hS : 0 ≤ ∑ y, ω y := Finset.sum_nonneg fun y _ => hω y
-  have hle : ∀ x, ω x ≤ ω LtImpl.aevalEqCoeff * valuationLtOne_2 {LtImpl.aevalEqCoeff} x + ω LtImpl.b0Impl * valuationLtOne_2 {LtImpl.b0Impl} x + ω LtImpl.coeffGt * valuationLtOne_2 {LtImpl.coeffGt} x +
-      ω LtImpl.eighthPowerDifference * valuationLtOne_2 {LtImpl.eighthPowerDifference} x + (∑ y, ω y) * valuationLtOne_2 ({LtImpl.aevalEqCoeff, LtImpl.b0Impl, LtImpl.coeffGt, LtImpl.eighthPowerDifference}ᶜ) x := by
+  have hle : ∀ x, ω x ≤ ω LtImpl.aevalEqCoeff * valuationLtOne_2 {LtImpl.aevalEqCoeff} x + ω LtImpl.b0Impl * valuationLtOne_2 {LtImpl.b0Impl} x + ω LtImpl.aPowerBase * valuationLtOne_2 {LtImpl.aPowerBase} x +
+      ω LtImpl.bPowerBase * valuationLtOne_2 {LtImpl.bPowerBase} x + (∑ y, ω y) * valuationLtOne_2 ({LtImpl.aevalEqCoeff, LtImpl.b0Impl, LtImpl.aPowerBase, LtImpl.bPowerBase}ᶜ) x := by
     intro x
     have n1 := mul_nonneg (hω LtImpl.aevalEqCoeff) (SigDepTheory.valueNonneg_21 {LtImpl.aevalEqCoeff} x)
     have n2Impl := mul_nonneg (hω LtImpl.b0Impl) (SigDepTheory.valueNonneg_21 {LtImpl.b0Impl} x)
-    have toNNRealSubmodule := mul_nonneg (hω LtImpl.coeffGt) (SigDepTheory.valueNonneg_21 {LtImpl.coeffGt} x)
-    have powBoundInProof_3 := mul_nonneg (hω LtImpl.eighthPowerDifference) (SigDepTheory.valueNonneg_21 {LtImpl.eighthPowerDifference} x)
-    have addLePow := mul_nonneg hS (SigDepTheory.valueNonneg_21 ({LtImpl.aevalEqCoeff, LtImpl.b0Impl, LtImpl.coeffGt, LtImpl.eighthPowerDifference}ᶜ) x)
-    by_cases hx : x ∈ ({LtImpl.aevalEqCoeff, LtImpl.b0Impl, LtImpl.coeffGt, LtImpl.eighthPowerDifference} : Finset (LtImpl r))
+    have toNNRealSubmodule := mul_nonneg (hω LtImpl.aPowerBase) (SigDepTheory.valueNonneg_21 {LtImpl.aPowerBase} x)
+    have powBoundInProof_3 := mul_nonneg (hω LtImpl.bPowerBase) (SigDepTheory.valueNonneg_21 {LtImpl.bPowerBase} x)
+    have addLePow := mul_nonneg hS (SigDepTheory.valueNonneg_21 ({LtImpl.aevalEqCoeff, LtImpl.b0Impl, LtImpl.aPowerBase, LtImpl.bPowerBase}ᶜ) x)
+    by_cases hx : x ∈ ({LtImpl.aevalEqCoeff, LtImpl.b0Impl, LtImpl.aPowerBase, LtImpl.bPowerBase} : Finset (LtImpl r))
     · simp only [Finset.mem_insert, Finset.mem_singleton] at hx
       rcases hx with rfl | rfl | rfl | rfl
       · have : valuationLtOne_2 {LtImpl.aevalEqCoeff} (LtImpl.aevalEqCoeff : LtImpl r) = 1 := by simp [valuationLtOne_2]
         rw [this] at n1 ⊢; linarith
       · have : valuationLtOne_2 {LtImpl.b0Impl} (LtImpl.b0Impl : LtImpl r) = 1 := by simp [valuationLtOne_2]
         rw [this] at n2Impl ⊢; linarith
-      · have : valuationLtOne_2 {LtImpl.coeffGt} (LtImpl.coeffGt : LtImpl r) = 1 := by simp [valuationLtOne_2]
+      · have : valuationLtOne_2 {LtImpl.aPowerBase} (LtImpl.aPowerBase : LtImpl r) = 1 := by simp [valuationLtOne_2]
         rw [this] at toNNRealSubmodule ⊢; linarith
-      · have : valuationLtOne_2 {LtImpl.eighthPowerDifference} (LtImpl.eighthPowerDifference : LtImpl r) = 1 := by simp [valuationLtOne_2]
+      · have : valuationLtOne_2 {LtImpl.bPowerBase} (LtImpl.bPowerBase : LtImpl r) = 1 := by simp [valuationLtOne_2]
         rw [this] at powBoundInProof_3 ⊢; linarith
-    · have : valuationLtOne_2 ({LtImpl.aevalEqCoeff, LtImpl.b0Impl, LtImpl.coeffGt, LtImpl.eighthPowerDifference}ᶜ) x = 1 := by
-        show (if x ∈ ({LtImpl.aevalEqCoeff, LtImpl.b0Impl, LtImpl.coeffGt, LtImpl.eighthPowerDifference}ᶜ : Finset (LtImpl r)) then (1 : ℝ) else 0) = 1
+    · have : valuationLtOne_2 ({LtImpl.aevalEqCoeff, LtImpl.b0Impl, LtImpl.aPowerBase, LtImpl.bPowerBase}ᶜ) x = 1 := by
+        show (if x ∈ ({LtImpl.aevalEqCoeff, LtImpl.b0Impl, LtImpl.aPowerBase, LtImpl.bPowerBase}ᶜ : Finset (LtImpl r)) then (1 : ℝ) else 0) = 1
         exact if_pos (Finset.mem_compl.2 hx)
       rw [this] at addLePow ⊢
       have := Finset.single_le_sum (fun y _ => hω y) (Finset.mem_univ x)
       linarith
   refine depIffSupport.2 fun a ha => ?_
-  have e : asIdealEqP p (fun x => ω LtImpl.aevalEqCoeff * valuationLtOne_2 {LtImpl.aevalEqCoeff} x + ω LtImpl.b0Impl * valuationLtOne_2 {LtImpl.b0Impl} x + ω LtImpl.coeffGt * valuationLtOne_2 {LtImpl.coeffGt} x +
-      ω LtImpl.eighthPowerDifference * valuationLtOne_2 {LtImpl.eighthPowerDifference} x + (∑ y, ω y) * valuationLtOne_2 ({LtImpl.aevalEqCoeff, LtImpl.b0Impl, LtImpl.coeffGt, LtImpl.eighthPowerDifference}ᶜ) x) a =
-      ω LtImpl.aevalEqCoeff * asIdealEqP p (valuationLtOne_2 {LtImpl.aevalEqCoeff}) a + ω LtImpl.b0Impl * asIdealEqP p (valuationLtOne_2 {LtImpl.b0Impl}) a + ω LtImpl.coeffGt * asIdealEqP p (valuationLtOne_2 {LtImpl.coeffGt}) a +
-      ω LtImpl.eighthPowerDifference * asIdealEqP p (valuationLtOne_2 {LtImpl.eighthPowerDifference}) a + (∑ y, ω y) * asIdealEqP p (valuationLtOne_2 ({LtImpl.aevalEqCoeff, LtImpl.b0Impl, LtImpl.coeffGt, LtImpl.eighthPowerDifference}ᶜ)) a := by
+  have e : asIdealEqP p (fun x => ω LtImpl.aevalEqCoeff * valuationLtOne_2 {LtImpl.aevalEqCoeff} x + ω LtImpl.b0Impl * valuationLtOne_2 {LtImpl.b0Impl} x + ω LtImpl.aPowerBase * valuationLtOne_2 {LtImpl.aPowerBase} x +
+      ω LtImpl.bPowerBase * valuationLtOne_2 {LtImpl.bPowerBase} x + (∑ y, ω y) * valuationLtOne_2 ({LtImpl.aevalEqCoeff, LtImpl.b0Impl, LtImpl.aPowerBase, LtImpl.bPowerBase}ᶜ) x) a =
+      ω LtImpl.aevalEqCoeff * asIdealEqP p (valuationLtOne_2 {LtImpl.aevalEqCoeff}) a + ω LtImpl.b0Impl * asIdealEqP p (valuationLtOne_2 {LtImpl.b0Impl}) a + ω LtImpl.aPowerBase * asIdealEqP p (valuationLtOne_2 {LtImpl.aPowerBase}) a +
+      ω LtImpl.bPowerBase * asIdealEqP p (valuationLtOne_2 {LtImpl.bPowerBase}) a + (∑ y, ω y) * asIdealEqP p (valuationLtOne_2 ({LtImpl.aevalEqCoeff, LtImpl.b0Impl, LtImpl.aPowerBase, LtImpl.bPowerBase}ᶜ)) a := by
     simp only [supportIdentity_5, Finset.mul_sum, ← Finset.sum_add_distrib]
     exact Finset.sum_congr rfl fun v _ => by ring
   have k1Impl := mul_le_mul_of_nonneg_left (depIffSupport.1 h1 a ha) (hω LtImpl.aevalEqCoeff)
   have k2Impl := mul_le_mul_of_nonneg_left (depIffSupport.1 h2 a ha) (hω LtImpl.b0Impl)
-  have k3 := mul_le_mul_of_nonneg_left (depIffSupport.1 h3 a ha) (hω LtImpl.coeffGt)
-  have k4 := mul_le_mul_of_nonneg_left (depIffSupport.1 h4 a ha) (hω LtImpl.eighthPowerDifference)
+  have k3 := mul_le_mul_of_nonneg_left (depIffSupport.1 h3 a ha) (hω LtImpl.aPowerBase)
+  have k4 := mul_le_mul_of_nonneg_left (depIffSupport.1 h4 a ha) (hω LtImpl.bPowerBase)
   have k5 := mul_le_mul_of_nonneg_left (depIffSupport.1 h5 a ha) hS
   have := supportIdentitySumLeSumLe (p := p) hle a
   rw [e] at this
@@ -315,7 +315,7 @@ theorem submoduleLeSubmoduleUniv {r : ℕ} (s l m : ℕ) (hr : 2 ≤ r) :
 
 def submoduleCoeffGt (r s l m : ℕ) (τ : LtImpl r → ℝ) : ℝ :=
   τ LtImpl.aevalEqCoeff * ((submoduleInProof_26 m * (l + s) : ℕ) : ℝ) + τ LtImpl.b0Impl * ((submoduleInProof_26 m * (l + s) : ℕ) : ℝ) +
-    τ LtImpl.coeffGt * ((submoduleInProof_26 m * (l + 2 * s * r) : ℕ) : ℝ) + τ LtImpl.eighthPowerDifference * ((submoduleInProof_26 m * (l + 2 * s * r) : ℕ) : ℝ)
+    τ LtImpl.aPowerBase * ((submoduleInProof_26 m * (l + 2 * s * r) : ℕ) : ℝ) + τ LtImpl.bPowerBase * ((submoduleInProof_26 m * (l + 2 * s * r) : ℕ) : ℝ)
 
 def submoduleSpanInProof_7 (p : ℕ) [Fact p.Prime] (r s l m k : ℕ) (τ : LtImpl r → ℝ) : Set (idealMvPowerSeries (ArithmeticProofFramework.ResidueGeometry.PrimeFieldClosure p) (arithmeticInProof_2 r m)) :=
   {Q | Q ∈ (Submodule.span (ArithmeticProofFramework.ResidueGeometry.PrimeFieldClosure p) {grpOver_2 p _ r m LtImpl.maxLeRange ^ (submoduleInProof_26 m * (l - (2 * s + 1)))} ⊔
@@ -332,8 +332,8 @@ theorem univInProof_27 (r m : ℕ) (j : Fin 2) :
       (aevalIdentity p (arithmeticInProof_2 r m) (ArithmeticProofFramework.ResidueGeometry.PrimeFieldClosure p) y) := fun y =>
     (depMembership_3 (n := m + 1) Finset.univ y m).of_eqImpl (by simp)
   fin_cases j
-  · exact (((hu LtImpl.coeffGt).pow r).mul (hu LtImpl.aevalEqCoeff)).of_eqImpl (by push_cast; ring)
-  · exact (((hu LtImpl.eighthPowerDifference).pow r).mul (hu LtImpl.b0Impl)).of_eqImpl (by push_cast; ring)
+  · exact (((hu LtImpl.aPowerBase).pow r).mul (hu LtImpl.aevalEqCoeff)).of_eqImpl (by push_cast; ring)
+  · exact (((hu LtImpl.bPowerBase).pow r).mul (hu LtImpl.b0Impl)).of_eqImpl (by push_cast; ring)
 
 theorem subfieldMemSubmodule_6 (depInProof_134 : PrimeSubfieldCondition_19) (depInProof_136 : PrimeSubfieldCondition_24) {r s l m k : ℕ} (hr : 2 ≤ r) (hl : 2 * s + 1 ≤ l) (hp : r ^ 2 < p)
     (hk : submoduleUniv_3 r s l m ≤ k) (τ : LtImpl r → ℝ) (hτ : ∀ x, 0 ≤ τ x) (δ : ℕ) {x : idealMvPowerSeries (ArithmeticProofFramework.ResidueGeometry.PrimeFieldClosure p) (depInProof 2 (m + 1))}
@@ -363,13 +363,13 @@ theorem subfieldMemSubmodule_6 (depInProof_134 : PrimeSubfieldCondition_19) (dep
     have hX : ∀ y : LtImpl r, grpOver_2 p _ r m y ∈ submoduleDep p (arithmeticInProof_2 r m) (ArithmeticProofFramework.ResidueGeometry.PrimeFieldClosure p) 1 1 := fun y => by
       show grpOver p (arithmeticInProof_2 r m) _ (X y) ∈ _
       simpa using grpOverMemSubmoduleDep_7 (p := p) (dep := arithmeticInProof_2 r m) (fun _ => Nat.le_add_left 1 m) (isHomogeneous_X (ArithmeticProofFramework.ResidueGeometry.PrimeFieldClosure p) y)
-    have hab : grpOver_2 p _ r m LtImpl.coeffGt * grpOver_2 p _ r m LtImpl.eighthPowerDifference ∈ submoduleDep p (arithmeticInProof_2 r m) (ArithmeticProofFramework.ResidueGeometry.PrimeFieldClosure p) 1 (1 + 1) :=
-      mulMemDep (hX LtImpl.coeffGt) (hX LtImpl.eighthPowerDifference)
+    have hab : grpOver_2 p _ r m LtImpl.aPowerBase * grpOver_2 p _ r m LtImpl.bPowerBase ∈ submoduleDep p (arithmeticInProof_2 r m) (ArithmeticProofFramework.ResidueGeometry.PrimeFieldClosure p) 1 (1 + 1) :=
+      mulMemDep (hX LtImpl.aPowerBase) (hX LtImpl.bPowerBase)
     have hCoeffBound_2 := SigDepTheory.depMemSubmoduleDep (p := p) (dep := arithmeticInProof_2 r m) (K := ArithmeticProofFramework.ResidueGeometry.PrimeFieldClosure p) (m := m)
       (fun _ => le_rfl) (c := r + 1) (z := aevalIdentityCoeffGt p _ r m) (univInProof_27 r m) hA
-    rw [show (grpOver_2 p _ r m LtImpl.coeffGt * grpOver_2 p _ r m LtImpl.eighthPowerDifference) ^ submoduleUniv_2 r s l m * Pt *
+    rw [show (grpOver_2 p _ r m LtImpl.aPowerBase * grpOver_2 p _ r m LtImpl.bPowerBase) ^ submoduleUniv_2 r s l m * Pt *
         ev (ArithmeticProofFramework.ResidueGeometry.PrimeFieldClosure p) (depInProof 2 (m + 1)) (aevalIdentityCoeffGt p _ r m) A =
-        Pt * ((grpOver_2 p _ r m LtImpl.coeffGt * grpOver_2 p _ r m LtImpl.eighthPowerDifference) ^ submoduleUniv_2 r s l m *
+        Pt * ((grpOver_2 p _ r m LtImpl.aPowerBase * grpOver_2 p _ r m LtImpl.bPowerBase) ^ submoduleUniv_2 r s l m *
           ev (ArithmeticProofFramework.ResidueGeometry.PrimeFieldClosure p) (depInProof 2 (m + 1)) (aevalIdentityCoeffGt p _ r m) A) by ring]
     refine Submodule.mul_mem_mul (Submodule.subset_span hEvalGtElim) (qMemDep (mulMemDep (powMemDep hab _) hCoeffBound_2) ?_)
     push_cast; linarith

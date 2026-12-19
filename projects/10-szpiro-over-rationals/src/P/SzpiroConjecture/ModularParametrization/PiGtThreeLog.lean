@@ -223,7 +223,7 @@ private lemma eNNRealBound_36 {t : ℝ} (ht : 0 < t) :
   have hL : ∑' a, g a ≤ ENNReal.ofReal (log (1 + 6 / t)) := by
     have h := eNNRealBound_41 (u := t / 6) (by positivity)
     rwa [show 1 / (t / 6) = 6 / t by field_simp] at h
-  have differentiableOnEqExp : 0 ≤ log (1 + 6 / t) := Real.log_nonneg (by linarith [show 0 < 6 / t by positivity])
+  have argumentInProof_397 : 0 ≤ log (1 + 6 / t) := Real.log_nonneg (by linarith [show 0 < 6 / t by positivity])
   calc ∑' n : ℕ, ENNReal.ofReal ((n.divisors.card : ℝ) ^ 2 * exp (-(t * n)))
       ≤ ∑' n : ℕ, ∑' p : ℕ × ℕ × ℕ,
           (if n ≠ 0 ∧ (p.1 + 1) * (p.2.1 + 1) * (p.2.2 + 1) ∣ n then
@@ -241,7 +241,7 @@ private lemma eNNRealBound_36 {t : ℝ} (ht : 0 < t) :
           (ENNReal.ofReal (log (1 + 6 / t)) * ENNReal.ofReal (log (1 + 6 / t)))) := by
         gcongr
     _ = ENNReal.ofReal (log (1 + 6 / t) ^ 3 / t) := by
-        rw [← ENNReal.ofReal_mul differentiableOnEqExp, ← ENNReal.ofReal_mul differentiableOnEqExp,
+        rw [← ENNReal.ofReal_mul argumentInProof_397, ← ENNReal.ofReal_mul argumentInProof_397,
           ← ENNReal.ofReal_mul (by positivity)]
         congr 1
         ring

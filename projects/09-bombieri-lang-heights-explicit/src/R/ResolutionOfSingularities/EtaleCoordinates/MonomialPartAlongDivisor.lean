@@ -142,7 +142,7 @@ theorem coe_orderAlongComponent_eq_orderAt_genericPoint [IsLocallyNoetherian X] 
 def componentPowerIdeal (I D : X.IdealSheafData) (C : Set X) : X.IdealSheafData :=
   letI : Decidable (IsIrreducibleComponentOfSupport D C) := Classical.propDecidable _
   if h : IsIrreducibleComponentOfSupport D C then
-    Scheme.IdealSheafData.vanishingIdeal (⟨C, h.isClosedImpl⟩ : TopologicalSpace.Closeds ↥X) ^
+    Scheme.IdealSheafData.vanishingIdeal (⟨C, h.isClosed⟩ : TopologicalSpace.Closeds ↥X) ^
       orderAlongComponent I h.isIrreducible
   else ⊤
 
@@ -154,7 +154,7 @@ theorem componentPowerIdeal_of_not_isIrreducibleComponentOfSupport (I D : X.Idea
 theorem componentPowerIdeal_of_isIrreducibleComponentOfSupport (I D : X.IdealSheafData) {C : Set X}
     (h : IsIrreducibleComponentOfSupport D C) :
     componentPowerIdeal I D C =
-      Scheme.IdealSheafData.vanishingIdeal (⟨C, h.isClosedImpl⟩ : TopologicalSpace.Closeds ↥X) ^
+      Scheme.IdealSheafData.vanishingIdeal (⟨C, h.isClosed⟩ : TopologicalSpace.Closeds ↥X) ^
         orderAlongComponent I h.isIrreducible := by
   unfold componentPowerIdeal
   exact dif_pos h
@@ -163,10 +163,10 @@ theorem stalkIdeal_componentPowerIdeal_of_not_mem (I D : X.IdealSheafData) (C : 
     (hx : x ∉ C) : stalkIdeal (componentPowerIdeal I D C) x = ⊤ := by
   by_cases hC : IsIrreducibleComponentOfSupport D C
   · have htop : stalkIdeal (Scheme.IdealSheafData.vanishingIdeal
-        (⟨C, hC.isClosedImpl⟩ : TopologicalSpace.Closeds ↥X)) x = ⊤ := by
+        (⟨C, hC.isClosed⟩ : TopologicalSpace.Closeds ↥X)) x = ⊤ := by
       by_contra h
       have hmem : x ∈ ((Scheme.IdealSheafData.vanishingIdeal
-          (⟨C, hC.isClosedImpl⟩ : TopologicalSpace.Closeds ↥X)).support : Set ↥X) :=
+          (⟨C, hC.isClosed⟩ : TopologicalSpace.Closeds ↥X)).support : Set ↥X) :=
         (mem_support_iff_stalkIdeal_ne_top _ x).mpr h
       rw [Scheme.IdealSheafData.coe_support_vanishingIdeal] at hmem
       exact hx hmem
@@ -391,7 +391,7 @@ private theorem ideal_componentPowerIdeal_eq_top_of_disjoint (I D : X.IdealSheaf
     (componentPowerIdeal I D C).ideal W = ⊤ := by
   by_cases hC : IsIrreducibleComponentOfSupport D C
   · rw [componentPowerIdeal_of_isIrreducibleComponentOfSupport I D hC, idealSheafData_ideal_pow,
-      ideal_vanishingIdeal_eq_top_of_disjoint C hC.isClosedImpl W h, ← Ideal.one_eq_top, one_pow]
+      ideal_vanishingIdeal_eq_top_of_disjoint C hC.isClosed W h, ← Ideal.one_eq_top, one_pow]
   · rw [componentPowerIdeal_of_not_isIrreducibleComponentOfSupport I D hC]
     exact idealSheafDataEqTop W
 
@@ -468,7 +468,7 @@ private theorem exists_nhds_ideal_monomialPartAlongDivisor_eq_span [TopologicalS
     have hclosed : IsClosed (⋃ C ∈ (supportComponentsFinset D : Set (Set X)), C) := by
       refine Set.Finite.isClosed_biUnion (supportComponentsFinset D).finite_toSet ?_
       intro C hC
-      exact ((hmemiff C).mp (Finset.mem_coe.mp hC)).isClosedImpl
+      exact ((hmemiff C).mp (Finset.mem_coe.mp hC)).isClosed
     refine ⟨⟨(⋃ C ∈ (supportComponentsFinset D : Set (Set X)), C)ᶜ, hclosed.isOpen_compl⟩, ?_, ?_⟩
     · intro hmem
       rw [Set.mem_iUnion₂] at hmem
@@ -1081,7 +1081,7 @@ private theorem exists_nhds_ideal_monomialPartAlongDivisor_eq_pow [TopologicalSp
     have hclosed : IsClosed (⋃ C ∈ (supportComponentsFinset D : Set (Set X)), C) := by
       refine Set.Finite.isClosed_biUnion (supportComponentsFinset D).finite_toSet ?_
       intro C hC
-      exact ((hmemiff C).mp (Finset.mem_coe.mp hC)).isClosedImpl
+      exact ((hmemiff C).mp (Finset.mem_coe.mp hC)).isClosed
     refine ⟨⟨(⋃ C ∈ (supportComponentsFinset D : Set (Set X)), C)ᶜ, hclosed.isOpen_compl⟩,
       ?_, 0, ?_⟩
     · intro hmem

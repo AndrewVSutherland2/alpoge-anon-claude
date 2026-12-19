@@ -71,7 +71,7 @@ theorem ackMembershipBound (b : κ → R) (a : ι → C) (m : Matrix κ ι ℚ) 
         push_cast
         exact sum_le_sum fun k _ => sum_le_sum fun i _ => matrixLeAckMembership r b a k i _
 
-section ultralimit
+section Auxiliary
 variable {S : Type} (𝒰 : Ultrafilter S) (r : S → PreorderMatrixColTagData C R)
   (h : ∀ b a, ∃ B : ℝ, ∀ᶠ σ in (𝒰 : Filter S), (r σ).ackMembership b a ≤ B)
 include h
@@ -101,6 +101,6 @@ theorem existsTendstoFilter : ∃ r' : PreorderMatrixColTagData C R, ∀ {ι κ 
   · exact tendsto_nhds_unique (lim ..)
       (((lim ..).add (lim ..)).congr fun σ => ((r σ).block b b' a a' t t' w).1.symm)
   · exact le_of_tendsto_of_tendsto' ((lim ..).add (lim ..)) (lim ..) fun σ => ((r σ).block b b' a a' t t' w).2
-end ultralimit
+end Auxiliary
 
 end ArithmeticProofFramework.FlatRealization.InfMonoPreorderTheory

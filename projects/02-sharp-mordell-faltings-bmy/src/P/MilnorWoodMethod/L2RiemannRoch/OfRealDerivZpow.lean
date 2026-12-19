@@ -2,7 +2,7 @@ import P.MilnorWoodMethod.L2RiemannRoch.SaturationPointCount
 
 noncomputable section
 
-namespace Arithmetic.MilnorWood.CountImpl
+namespace Arithmetic.MilnorWood.L2RiemannRoch
 
 open MeasureTheory Metric Set Filter Topology
 open scoped ENNReal NNReal
@@ -51,14 +51,14 @@ lemma eNNRealIff_2 {δ : ℝ} (hδ : 0 < δ) (y : ℝ) :
     · rw [indicator_of_notMem hs, hfdefImpl, indicator_of_notMem (mt (hmem s).1 hs),
         ENNReal.ofReal_zero]
   have hfm : Measurable f := (measurable_id.pow_const y).indicator measurableSet_Ioo
-  have rEqZero : ∀ t, 0 ≤ f t := fun t => by
+  have argumentInProof_438 : ∀ t, 0 ≤ f t := fun t => by
     rw [hfdefImpl]; exact indicator_nonneg (fun t ht => Real.rpow_nonneg ht.1.le _) t
   have h1 : ∫⁻ s in isPullbackSpec δ, ENNReal.ofReal (‖s‖ ^ y) = ∫⁻ s : ℂ, ENNReal.ofReal (f ‖s‖) := by
     rw [← lintegral_indicator (measurableSetInProof_30 δ)]
     exact lintegral_congr fun s => (hf s).symm
   rw [h1, lt_top_iff_ne_top, lintegral_ofReal_ne_top_iff_integrable
     (f := fun s : ℂ => f ‖s‖) (hfm.comp measurable_norm).aestronglyMeasurable
-    (Eventually.of_forall fun s => rEqZero _),
+    (Eventually.of_forall fun s => argumentInProof_438 _),
     integrable_fun_norm_addHaar volume, Complex.finrank_real_complex]
   have h2 : (fun t : ℝ => t ^ (2 - 1) • f t) = (Ioo 0 δ).indicator fun t => t ^ (y + 1) := by
     funext t
@@ -162,12 +162,12 @@ lemma SubringMapsCondition.mul {δ y y' : ℝ} {w w' : ℂ → ℝ} (h : Subring
   have hRpowPosOfPosIdentity_3 := Real.rpow_pos_of_pos hs0 y'
   have a1 := h s hs
   have a2 := h' s hs
-  have finsuppStrictBound : 0 ≤ w s := (by positivity : (0 : ℝ) ≤ c * ‖s‖ ^ y).trans a1.1
+  have argumentInProof_399 : 0 ≤ w s := (by positivity : (0 : ℝ) ≤ c * ‖s‖ ^ y).trans a1.1
   have hNormIdentity_3 : 0 ≤ w' s := (by positivity : (0 : ℝ) ≤ c' * ‖s‖ ^ y').trans a2.1
   rw [Real.rpow_add hs0]
   constructor
   · calc c * c' * (‖s‖ ^ y * ‖s‖ ^ y') = (c * ‖s‖ ^ y) * (c' * ‖s‖ ^ y') := by ring
-      _ ≤ w s * w' s := mul_le_mul a1.1 a2.1 (by positivity) finsuppStrictBound
+      _ ≤ w s * w' s := mul_le_mul a1.1 a2.1 (by positivity) argumentInProof_399
   · calc w s * w' s ≤ (C * ‖s‖ ^ y) * (C' * ‖s‖ ^ y') := mul_le_mul a1.2 a2.2 hNormIdentity_3 (by positivity)
       _ = C * C' * (‖s‖ ^ y * ‖s‖ ^ y') := by ring
 
@@ -501,4 +501,4 @@ theorem hcontFderivIdentity : ModelConditionCondition_51 := by
     simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, SpaceMvPolynomialIsCoveringMapOnData.α, detIdentity, Fin.sum_univ_one,
       ((shrinkInProof i).2.2.2 s hs).2]
 
-end Arithmetic.MilnorWood.CountImpl
+end Arithmetic.MilnorWood.L2RiemannRoch

@@ -8,7 +8,7 @@ public import P.BombieriLangHeights.DivisorialModels.LogNonneg
 
 noncomputable section
 namespace Arithmetic.DivisorialModels
-open MvPolynomial Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.CompleteVarieties Arithmetic.ExplicitHeights.LiftLangCondition
+open MvPolynomial Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.CompleteVarieties Arithmetic.ExplicitHeights.LiftFormValueInequality
 
 namespace LiftCondition_39
 
@@ -122,25 +122,25 @@ theorem algOfSize_32 (hL : SizeCalculus.ModelCondition G) {z : Fin n → K} (hz 
   | none => exact hy
   | some j => exact algOfSize hB (algOfSize_16 z j)
 
-theorem algOfSize_37 (hG : ValuationCondition G) (hL : SizeCalculus.ModelCondition G) {z : Fin n → K} (hz : AlgebraicIndependent ℚ z) (i : Fin n)
+theorem algOfSize_37 (hG : IsGrowthFunction G) (hL : SizeCalculus.ModelCondition G) {z : Fin n → K} (hz : AlgebraicIndependent ℚ z) (i : Fin n)
     {b : ℕ} {x : K} (hx : AlgOfSize b z x) : AlgOfSize (G^[3] b) z (x / z i) := by
   obtain ⟨-, -, -, -, hysImpl, -⟩ := hL.1 (indepInProof_4 z hz) b x x hx hx
   obtain ⟨-, -, -, hinv, -⟩ := hL.1 (indepInProof_4 z hz) (G b) (z i) (z i) (hysImpl i) (hysImpl i)
-  have hb : b ≤ G (G b) := (hG.valuationStrictBound_2 b).le.trans (hG.1 (hG.valuationStrictBound_2 b).le)
+  have hb : b ≤ G (G b) := (hG.lt_apply b).le.trans (hG.1 (hG.lt_apply b).le)
   obtain ⟨-, hmul, -⟩ := hL.1 (indepInProof_4 z hz) (G (G b)) x (z i)⁻¹ (algOfSize hb hx) hinv
   rw [div_eq_mul_inv]
   exact hmul
 
-theorem algOfSize_33 (hG : ValuationCondition G) (hL : SizeCalculus.ModelCondition G) {z : Fin n → K} (hz : AlgebraicIndependent ℚ z)
+theorem algOfSize_33 (hG : IsGrowthFunction G) (hL : SizeCalculus.ModelCondition G) {z : Fin n → K} (hz : AlgebraicIndependent ℚ z)
     (i : Fin n) {b : ℕ} {x : K} (hx : AlgOfSize b z x) : AlgOfSize (G^[3] b) z (z i / x) := by
   obtain ⟨-, -, -, hinv, hysImpl, -⟩ := hL.1 (indepInProof_4 z hz) b x x hx hx
   obtain ⟨-, hmul, -⟩ := hL.1 (indepInProof_4 z hz) (G b) (z i) x⁻¹ (hysImpl i) hinv
   rw [div_eq_mul_inv]
-  exact algOfSize (hG.1 (hG.valuationStrictBound_2 (G b)).le) hmul
+  exact algOfSize (hG.1 (hG.lt_apply (G b)).le) hmul
 
 variable {O : ValuationSubring K} {z : Fin n → K} {D : Fin n → Derivation ℚ K K} {i : Fin n}
 
-theorem oMembership_16 (hG : ValuationCondition G) (hL : SizeCalculus.ModelCondition G) (hz : AlgebraicIndependent ℚ z) (hD : ArithmeticCondition_11 D z) {b : ℕ}
+theorem oMembership_16 (hG : IsGrowthFunction G) (hL : SizeCalculus.ModelCondition G) (hz : AlgebraicIndependent ℚ z) (hD : ArithmeticCondition_11 D z) {b : ℕ}
     (hstar : ∀ x ∈ O, AlgOfSize (G^[3] b) z x → ∀ j, D j x ∈ O) {x : K} (hxv : O.valuation x < 1)
     (hx : AlgOfSize b z x) : x / z i ∈ O := by
   by_contra hq
@@ -159,11 +159,11 @@ theorem oMembership_16 (hG : ValuationCondition G) (hL : SizeCalculus.ModelCondi
   rw [hxz, hD i i, if_pos rfl] at h1
   have hlt : O.valuation (x * D i (z i / x) + z i / x * D i x) < 1 :=
     Valuation.map_add_lt _ (valuationLtOne_34 hxv (hstar _ hu (algOfSize_33 hG hL hz i hx) i))
-      (valuationLtOne_34 hu1 (hstar x hxO (algOfSize (hG.bLePow 3 b) hx) i))
+      (valuationLtOne_34 hu1 (hstar x hxO (algOfSize (hG.le_iterate 3 b) hx) i))
   rw [← h1, map_one] at hlt
   exact lt_irrefl _ hlt
 
-theorem algebraicIndependentHsplit (hG : ValuationCondition G) (hL : SizeCalculus.ModelCondition G) (modMonomialInProof : CharZeroValuationSubringCondition_8) (hz : AlgebraicIndependent ℚ z)
+theorem algebraicIndependentHsplit (hG : IsGrowthFunction G) (hL : SizeCalculus.ModelCondition G) (modMonomialInProof : CharZeroValuationSubringCondition_8) (hz : AlgebraicIndependent ℚ z)
     (hD : ArithmeticCondition_11 D z) (hc : ArithmeticCondition_2 O z) (hi : O.valuation (z i) < 1) {h : ℕ}
     (hstar : ∀ x ∈ O, AlgOfSize (G^[3] (G (h * h + h + 2))) z x → ∀ j, D j x ∈ O) : ValuationMvPolynomialCondition_3 h O z i := by
   refine ⟨hc, hi, fun c hbc hdvd => ?_⟩
@@ -207,34 +207,34 @@ end LiftCondition_39
 open LiftCondition_39 in
 theorem hspanHstar : LiftCondition_39 := by
   intro realInProof_89 modMonomialInProof hLinearIndependentGt hOrdNonneg wittVector_117 hAD isTranscendenceBasisInProof_37 hTotalDegreeEqBy G G' liftInProof_39 hL leMaxRight g K _ _ O n z D i hspanImpl hD hc hi hstar
-  have hG : ValuationCondition G := liftInProof_39.1
+  have hG : IsGrowthFunction G := liftInProof_39.1
   have hz : AlgebraicIndependent ℚ z := hspanImpl.1
   have hzi : z i ≠ 0 := hz.ne_zero i
-  have coeffEqSupport : ∀ {c m : ℕ}, c ≤ 1000 → 2 ≤ m → c ≤ G^[m] g := fun hc hm =>
+  have argumentInProof_455 : ∀ {c m : ℕ}, c ≤ 1000 → 2 ≤ m → c ≤ G^[m] g := fun hc hm =>
     hG.up (hc.trans (hG.powBoundInProof_7 g)) hm
-  have computableGtPow_5 : ∀ {m m' : ℕ}, m ≤ m' → G^[m] g ≤ G^[m'] g := fun hm => hG.powLeSize hm le_rfl
+  have computableGtPow_5 : ∀ {m m' : ℕ}, m ≤ m' → G^[m] g ≤ G^[m'] g := fun hm => hG.iterate_mono hm le_rfl
   have star : ∀ m ≤ 99, ∀ x ∈ O, AlgOfSize (G^[m] g) z x → ∀ j, D j x ∈ O :=
     fun m hm x hx hs => hstar x hx (algOfSize (liftInProof_39.le le_rfl hm) hs)
   obtain ⟨y, W, hgen, hW, hy⟩ := leMaxRight g K n z hspanImpl
   have hModMonomial := fun k => hTotalDegreeEqBy K n (G g) k z D i y W hD hgen hW
   have hG2Impl : 2 ≤ G g := (hG.addBound_4 g).trans' (by omega)
-  have h4 : 4 * G g ≤ G^[5] g := hG.mulLeMax (coeffEqSupport (by norm_num) (by norm_num)) (computableGtPow_5 (m := 1) (m' := 4) (by norm_num))
+  have h4 : 4 * G g ≤ G^[5] g := hG.mul_le_iterate_succ (argumentInProof_455 (by norm_num) (by norm_num)) (computableGtPow_5 (m := 1) (m' := 4) (by norm_num))
   have hN : G (4 * G g) ≤ G^[6] g := hG.powBoundInProof_4 h4
   have hde : AlgOfSize (G (4 * G g)) z (subalgebraMetric z y W.derivative) :=
     algOfSize_32 hL hz (by omega) (algOfSize (by omega) hy) (hModMonomial 0).2
   have hderImpl : ∀ k ≤ G (4 * G g) + 1, AlgOfSize (G^[11] g) z ((D i)^[k] y) := by
     intro k hk
-    have h2 : G (4 * G g) + 2 ≤ G^[7] g := hG.add_memInProof hN (coeffEqSupport (by norm_num) (by norm_num))
-    have ha : G g + (k + 1) ≤ G^[8] g := hG.add_memInProof (computableGtPow_5 (m := 1) (m' := 7) (by norm_num)) (by omega)
-    have ha3Impl : (G g + k + 1) ^ 3 ≤ G^[9] g := hG.derivIdealSheafIterate_pow_le (by omega) (coeffEqSupport (by norm_num) (by norm_num))
-    have hB : 30 * (G g + k + 1) ^ 3 ≤ G^[10] g := hG.mulLeMax (coeffEqSupport (by norm_num) (by norm_num)) ha3Impl
+    have h2 : G (4 * G g) + 2 ≤ G^[7] g := hG.add_le_iterate_succ hN (argumentInProof_455 (by norm_num) (by norm_num))
+    have ha : G g + (k + 1) ≤ G^[8] g := hG.add_le_iterate_succ (computableGtPow_5 (m := 1) (m' := 7) (by norm_num)) (by omega)
+    have ha3Impl : (G g + k + 1) ^ 3 ≤ G^[9] g := hG.pow_le_iterate_succ (by omega) (argumentInProof_455 (by norm_num) (by norm_num))
+    have hB : 30 * (G g + k + 1) ^ 3 ≤ G^[10] g := hG.mul_le_iterate_succ (argumentInProof_455 (by norm_num) (by norm_num)) ha3Impl
     have hle : G g + k + 1 ≤ (G g + k + 1) ^ 3 := Nat.le_self_pow (by norm_num) _
     exact algOfSize (hG.powBoundInProof_4 hB)
       (algOfSize_32 hL hz (by omega) (algOfSize (by omega) hy) (hModMonomial k).1)
   have hlev : G^[3] (G (G^[11] g * G^[11] g + G^[11] g + 2)) ≤ G^[17] g := by
-    have h1 : G^[11] g * G^[11] g ≤ G^[12] g := hG.mulLeMax le_rfl le_rfl
-    have h2 : G^[11] g + 2 ≤ G^[12] g := hG.add_memInProof le_rfl (coeffEqSupport (by norm_num) (by norm_num))
-    have h3 : G^[11] g * G^[11] g + (G^[11] g + 2) ≤ G^[13] g := hG.add_memInProof h1 h2
+    have h1 : G^[11] g * G^[11] g ≤ G^[12] g := hG.mul_le_iterate_succ le_rfl le_rfl
+    have h2 : G^[11] g + 2 ≤ G^[12] g := hG.add_le_iterate_succ le_rfl (argumentInProof_455 (by norm_num) (by norm_num))
+    have h3 : G^[11] g * G^[11] g + (G^[11] g + 2) ≤ G^[13] g := hG.add_le_iterate_succ h1 h2
     have h5 : G^[11] g * G^[11] g + G^[11] g + 2 ≤ G^[13] g := by omega
     exact hG.powBoundInProof_32 3 (hG.powBoundInProof_4 h5)
   have hPowIdentity_354 : ValuationMvPolynomialCondition_3 (G^[11] g) O z i :=
@@ -259,7 +259,7 @@ theorem hspanHstar : LiftCondition_39 := by
   refine ⟨O', hAD K O' n z i hzi hHunit_2,
     isTranscendenceBasisInProof_37 K O' n (G (4 * G g)) z D i y W ((realInProof_89 K n z).1 g hspanImpl) hD hHunit_2 hgen hquot
       (fun k hk => step _ (hPowEqBy_158 k hk) (hderImpl k hk)),
-    fun x hx => ⟨fun hxO => step x hxO (algOfSize (hG.bLePow 11 g) hx), fun hxv => ?_⟩⟩
+    fun x hx => ⟨fun hxO => step x hxO (algOfSize (hG.le_iterate 11 g) hx), fun hxv => ?_⟩⟩
   have hq : x / z i ∈ O := oMembership_16 hG hL hz hD (fun x hx hs => star 3 (by norm_num) x hx hs) hxv hx
   have hq' : x / z i ∈ O' := step _ hq (algOfSize (computableGtPow_5 (by norm_num)) (algOfSize_37 hG hL hz i hx))
   have hxz : x = z i * (x / z i) := by field_simp

@@ -196,7 +196,7 @@ theorem actOutMatrix_2 : HeightOneSpectrumAsIdealCondition := fun ι J Kv _ _ σ
     have := congrArg normedFieldEqNorm h; rw [hTransLeIdentity_5 (hl j)] at this; simp [sumIdentity] at this
   have colIdentityMemValuationSubring := submoduleGtAddBound (ι := ι ⊕ ((Fin (card J + 1) × Fin (σ + 1)) ⊕ Fin n)) (w := σ + 1)
     (fun j => (ha j).supportEqAlgebraMap Sum.inl) fun t k => CompCondition.existsArithmeticAbelianHeights (Sum.inr (Sum.inl (t, k)))
-  have BinaryPolynomialImpl := submoduleGt fun i : Fin n => submoduleSubmoduleGt_5.submoduleGt_7 (σ + 1)
+  have argumentInProof_136 := submoduleGt fun i : Fin n => submoduleSubmoduleGt_5.submoduleGt_7 (σ + 1)
     (ι := ι ⊕ ((Fin (card J + 1) × Fin (σ + 1)) ⊕ Fin n)) (fun k => CompCondition.const (valuationLeOne (σ + 1) i k))
     (fun k => CompCondition.existsArithmeticAbelianHeights (Sum.inr (Sum.inl (Fin.last _, k)))) (CompCondition.const 0)
     (CompCondition.existsArithmeticAbelianHeights (Sum.inr (Sum.inr i)))
@@ -204,7 +204,7 @@ theorem actOutMatrix_2 : HeightOneSpectrumAsIdealCondition := fun ι J Kv _ _ σ
     submoduleGt_2 (ι := ι ⊕ ((Fin (card J + 1) × Fin (σ + 1)) ⊕ Fin n))
     (CompCondition.existsArithmeticAbelianHeights (Sum.inr (Sum.inr p.1))) ((ho p.1 p.2).supportEqAlgebraMap Sum.inl) (CompCondition.existsArithmeticAbelianHeights (Sum.inr (Sum.inr p.1)))
     fun f o _ => f ≠ 1 → o = 0
-  refine submoduleInProof_27 ((((colIdentityMemValuationSubring.depGt BinaryPolynomialImpl).depGt subIff).depGt
+  refine submoduleInProof_27 ((((colIdentityMemValuationSubring.depGt argumentInProof_136).depGt subIff).depGt
     (tagNofun _ (J ⊕ Fin n) (Fin (σ + 1) ⊕ Fin (σ + 1)) Kv σ
       (fun y => Sum.elim (fun j => Sum.elim (fun k => y (Sum.inr (Sum.inl ((e j).castSucc, k))))
         (if act (fun i => y (Sum.inl i)) j = 1 then 0 else valuationLeOne (σ + 1) (e j + 1)))

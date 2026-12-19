@@ -56,7 +56,7 @@ private theorem coneLePow (isLtInProof_6 : MGeLogTopLeData κ ω g L m h k Y ℓ
       (hi := max (2 * ((m : ℝ) ^ 2 * wd)) (g.β * Real.exp (iA α * g.η))) (C := (iA α : ℝ) + 1)
       g.hValuePos hst.1 ?_ ?_ ?_
     · intro d
-      unfold TowerConstantsImpl.rangeCardBound
+      unfold AntitoneWindowProfile.rangeCardBound
       refine Finset.measurable_sum _ fun i _ => ?_
       split_ifs
       · exact measurable_one.indicator measurableSet_Ioc
@@ -68,7 +68,7 @@ private theorem coneLePow (isLtInProof_6 : MGeLogTopLeData κ ω g L m h k Y ℓ
           exact_mod_cast this
         have : (0 : ℝ) ≤ iA α := Nat.cast_nonneg _
         linarith
-      · unfold TowerConstantsImpl.rangeCardBound
+      · unfold AntitoneWindowProfile.rangeCardBound
         push_cast
         calc (∑ i ∈ Finset.range (iA α), ((if d < t.cardBound_2 i then (g.tendstoGtElimDistinct i).indicator 1 μ else 0 : ℝ≥0) : ℝ))
             ≤ ∑ i ∈ Finset.range (iA α), (1 : ℝ) := by
@@ -86,7 +86,7 @@ private theorem coneLePow (isLtInProof_6 : MGeLogTopLeData κ ω g L m h k Y ℓ
           hNeInProof (logExpEqZero isLtInProof_6 hT hE α a d hμ)
         push Not at hb
         exact ⟨hb.1.le, le_max_of_le_left hb.2⟩
-      · unfold TowerConstantsImpl.rangeCardBound at hNeInProof
+      · unfold AntitoneWindowProfile.rangeCardBound at hNeInProof
         obtain ⟨i, hi, hne'⟩ := Finset.exists_ne_zero_of_sum_ne_zero hNeInProof
         have hi' : i < iA α := Finset.mem_range.mp hi
         split_ifs at hne' with hd

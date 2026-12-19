@@ -1,5 +1,5 @@
 import Mathlib
-import P.SpecialClosureComplexity.AdicGaloisRepresentations.ArtinLSeries
+import P.SpecialClosureComplexity.AdicGaloisRepresentations.GaloisRepresentationSteps
 import P.SpecialClosureComplexity.AdicGaloisRepresentations.SubmoduleSpan
 import P.SpecialClosureComplexity.AdicGaloisRepresentations.ValuationSubring
 
@@ -9,8 +9,8 @@ namespace PureShimura.GaloisRepresentations
 open Matrix NumberField Module
 open L (MvPolynomialIsHomogeneousCondition)
 open SubgroupZModCondition (MatrixSubmoduleArithmeticAction isAlgebraicIff MvPolynomialIsHomogeneousCondition_2 subringInProof MatrixTranslateIsSymmPhaseCases)
-open E (snocLast PushLamCondition canonicalHeights_3 CoreConditionGeneralPosition EqvSymCondition)
-open SpecialClosureComplexity hiding valuationSubringInProof GeneralPositionImpl InjInjectivePadicValNatData
+open E (snocLast PushLamCondition canonicalHeights_3 CoreConditionGeneralPosition ChebotarevBound)
+open SpecialClosureComplexity hiding valuationSubringInProof BoundedStabilizers InjInjectivePadicValNatData
 open AdicIndexBounds (Val matrixInProof_25 valuationSubringInProof subringInProof_5 matrixInProof_9 MemLineSpanInclData)
 
 section
@@ -325,7 +325,7 @@ lemma padicIntNeZero {n c : ℕ}
     show (Z P Q : ℚ_[l]) * ((l : ℚ_[l]) ^ K * a P Q) = _
     ring
   have hValueNonneg_38 : (l : ℚ_[l]) ^ K ≠ 0 := pow_ne_zero _ (by exact_mod_cast (Fact.out : l.Prime).ne_zero)
-  have hValueNeZero_17 : ∀ Z, ξ Z ≠ 0 ↔ φ (fullCondition_26 W (Z.map (i.comp PadicInt.Coe.ringHom))) ≠ 0 := by
+  have argumentInProof_430 : ∀ Z, ξ Z ≠ 0 ↔ φ (fullCondition_26 W (Z.map (i.comp PadicInt.Coe.ringHom))) ≠ 0 := by
     intro Z
     constructor
     · intro h h'
@@ -338,9 +338,9 @@ lemma padicIntNeZero {n c : ℕ}
       rw [h'] at this
       simp only [PadicInt.coe_zero] at this
       exact (mul_eq_zero.mp this.symm).resolve_left hValueNonneg_38
-  obtain ⟨g₁, hg₁, N, M, h1, h2, h3, h4, h5, h6Impl⟩ := hc G ϱ ξ G₂ s hG₂ ⟨g, hg, (hValueNeZero_17 _).2 hφ⟩
+  obtain ⟨g₁, hg₁, N, M, h1, h2, h3, h4, h5, h6Impl⟩ := hc G ϱ ξ G₂ s hG₂ ⟨g, hg, (argumentInProof_430 _).2 hφ⟩
   refine ⟨g₁, hg₁, N, M, h1, h2, h3, h4, h5, fun g' hg' hΨ => ?_⟩
-  exact (hValueNeZero_17 _).1 (h6Impl g' hg') (by rw [hΨ, map_zero])
+  exact (argumentInProof_430 _).1 (h6Impl g' hg') (by rw [hΨ, map_zero])
 
 end
 

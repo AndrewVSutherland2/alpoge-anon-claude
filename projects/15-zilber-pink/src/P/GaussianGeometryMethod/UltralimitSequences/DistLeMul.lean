@@ -15,7 +15,7 @@ namespace ConeActMulActionDepthData
 open UltrafilterFilterAtTopUniformOnData MeasureRealNonnegMeasureRealMonoTheory L2
 variable {R : UltrafilterFilterAtTopUniformOnData} (W : ConeActMulActionDepthData R)
 
-private theorem exists_etaleChart {σ : Type} [Fintype σ] {Z : σ → submoduleProjectiveVarieties} (h : FamImpl R Z) {m : ℕ}
+private theorem exists_etaleChart {σ : Type} [Fintype σ] {Z : σ → IntVariableSeq} (h : FamImpl R Z) {m : ℕ}
     (a : σ × Fin R.n → ℝ≥0)
     (b : Fin m → σ × Fin R.n → ℝ≥0) :
     ∃ (Γ : Option (Fin m) → Option (Fin m) → ℝ) (c : CombAddIdentityMatrixCombData W.X _ Γ),
@@ -29,9 +29,9 @@ private theorem exists_etaleChart {σ : Type} [Fintype σ] {Z : σ → submodule
   rintro _ ⟨w, rfl⟩
   exact ⟨_, (congrFun hc _).symm.trans (hc' w).symm⟩
 theorem distLeE_2 {𝔭 : valuationSubringInProof} (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) (x x' : W.X) (e N : ℝ)
-    (h : ∀ m : ℕ, ∃ (σ : Type) (_ : Fintype σ) (Z Z' : σ → submoduleProjectiveVarieties) (a a' : σ × Fin R.n → ℝ≥0)
-      (b b' : Fin m → σ × Fin R.n → ℝ≥0), FamImpl R Z ∧ FamImpl R Z' ∧ W.ScalarColumnImageDepCondition 𝔭 (Set.range (W.K Z)) ∧
-      W.ScalarColumnImageDepCondition 𝔭 (Set.range (W.K Z')) ∧ W.K Z a = x ∧ W.K Z' a' = x' ∧
+    (h : ∀ m : ℕ, ∃ (σ : Type) (_ : Fintype σ) (Z Z' : σ → IntVariableSeq) (a a' : σ × Fin R.n → ℝ≥0)
+      (b b' : Fin m → σ × Fin R.n → ℝ≥0), FamImpl R Z ∧ FamImpl R Z' ∧ W.IsClean 𝔭 (Set.range (W.K Z)) ∧
+      W.IsClean 𝔭 (Set.range (W.K Z')) ∧ W.K Z a = x ∧ W.K Z' a' = x' ∧
       (∀ l, W.K Z (b l) = W.K Z' (b' l)) ∧
       (∀ l, idealEqLog (W.K Z (b l)) ≤ N) ∧ Pairwise (fun l l' => matrixInProof (W.K Z (b l)) (W.K Z (b l')) = 0) ∧
       ∀ l, dist (W.ν 𝔭 (W.K Z (a + b l))) (W.ν 𝔭 (W.K Z' (a' + b' l))) ≤ e) :
@@ -45,7 +45,7 @@ theorem distLeE_2 {𝔭 : valuationSubringInProof} (hWeightedHomogeneousComponen
   simpa only [W.addIdentity_24 hZImpl, W.addIdentity_24 hZ', hb l] using hd l
 private def ofDiscreteInProof (n r : ℕ) (p : Fin 2 × Fin n) : ℝ≥0 := wt n (![r, 0] p.1) p.2
 
-private theorem distLeMul_34 {X Y : submoduleProjectiveVarieties} {x y} (h : R.LocMeasureCondition_2 ![X, Y] ![x, y]) (r : ℕ) :
+private theorem distLeMul_34 {X Y : IntVariableSeq} {x y} (h : R.LocMeasureCondition_2 ![X, Y] ![x, y]) (r : ℕ) :
     dist (W.K ![X, Y] (ofDiscreteInProof R.n r)) (W.ζ r X) ≤ R.n * √W.z2Impl := by
   have hF := FamImpl.famInProof_2 h
   have := W.hValuePos_7
@@ -86,7 +86,7 @@ private theorem sqrtBoundElim {𝔭 : valuationSubringInProof} {𝔖 r z} (hr : 
       funext j; unfold zModGtSub; split_ifs <;> simp_all [elimInProof_56, elimInProof_66, ofDiscreteInProof] <;> congr 1 <;> omega)
     k k.lt_succ_self
   simpa [zModGtSub] using key.1
-private theorem elimEqMin_2 {r m : ℕ} {Z : Fin 2 ⊕ Fin m × Fin r → submoduleProjectiveVarieties} (h : FamImpl R Z) (l l' : Fin m) :
+private theorem elimEqMin_2 {r m : ℕ} {Z : Fin 2 ⊕ Fin m × Fin r → IntVariableSeq} (h : FamImpl R Z) (l l' : Fin m) :
     matrixInProof (W.K Z (elimInProof_66 R.n r l)) (W.K Z (elimInProof_66 R.n r l')) =
       if l = l' then ∑ k : Fin r, ∑ j : Fin R.n, ∑ j' : Fin R.n,
       (wt R.n (r - k) j : ℝ) * wt R.n (r - k) j' * ((min (j : ℕ) j' + 1) * W.κ) else 0 := by
@@ -98,23 +98,23 @@ private theorem elimEqMin_2 {r m : ℕ} {Z : Fin 2 ⊕ Fin m × Fin r → submod
   · subst hll
     simp
   · simp [hll]
-private theorem elimEqInl_2 {r m : ℕ} {Z : Fin 2 ⊕ Fin m × Fin r → submoduleProjectiveVarieties} (h : FamImpl R Z) :
+private theorem elimEqInl_2 {r m : ℕ} {Z : Fin 2 ⊕ Fin m × Fin r → IntVariableSeq} (h : FamImpl R Z) :
     W.K Z (elimInProof_56 R.n r m) = W.K (Z ∘ .inl) (ofDiscreteInProof R.n r) := by
   refine (W.locLamGt Z Function.Embedding.inl _ h.1 h.2 ?_).trans rfl
   rintro ⟨α | q, j⟩ hp
   · exact absurd ⟨α, rfl⟩ hp
   · rfl
 private theorem finInfIdentity {𝔭 : valuationSubringInProof} (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) {𝔖} (hc : W.RangeValuationSubringCondition 𝔭 𝔖) {r z} (hr : 0 < r)
-    (hl : W.DepLamCondition 𝔭 𝔖 r z) {Z Y : submoduleProjectiveVarieties} (h : R.LocMeasureCondition_2 ![Z, Y] ![z 0, z r]) :
+    (hl : W.DepLamCondition 𝔭 𝔖 r z) {Z Y : IntVariableSeq} (h : R.LocMeasureCondition_2 ![Z, Y] ![z 0, z r]) :
     R.LocMeasureCondition_2 ![Z + (𝔭.finInf ^ r) • Y, Y] ![z 0, z r] ∧
     W.ν 𝔭 (W.K ![Z, Y] (ofDiscreteInProof R.n r)) = W.ν 𝔭 (W.K ![Z + (𝔭.finInf ^ r) • Y, Y] (ofDiscreteInProof R.n r)) := by
-  have hsh {m} (V : Fin m × Fin r → submoduleProjectiveVarieties) :
+  have hsh {m} (V : Fin m × Fin r → IntVariableSeq) :
       MeasureRealNonnegMeasureRealMonoTheory.mvPolynomialDvdAeval (.inl 0) (.inl 1) (𝔭.finInf ^ r) (Sum.elim ![Z, Y] V) =
         Sum.elim ![Z + (𝔭.finInf ^ r) • Y, Y] V := by
     ext (α | q) : 1
     · fin_cases α <;> simp [MeasureRealNonnegMeasureRealMonoTheory.mvPolynomialDvdAeval]
     · simp [MeasureRealNonnegMeasureRealMonoTheory.mvPolynomialDvdAeval]
-  have build m : ∃ V : Fin (m + 1) × Fin r → submoduleProjectiveVarieties, R.LocMeasureCondition_2 (Sum.elim ![Z, Y] V) (sqrtBound z r _) ∧
+  have build m : ∃ V : Fin (m + 1) × Fin r → IntVariableSeq, R.LocMeasureCondition_2 (Sum.elim ![Z, Y] V) (sqrtBound z r _) ∧
       R.LocMeasureCondition_2 (Sum.elim ![Z + (𝔭.finInf ^ r) • Y, Y] V) (sqrtBound z r (m + 1)) := by
     obtain ⟨V, -, -, hV⟩ := elimGt_3 h.1 (w := fun q : Fin (m + 1) × Fin r => z q.2)
       fun q => (hl.1 q.2 q.2.2.le).2
@@ -135,16 +135,16 @@ private theorem finInfIdentity {𝔭 : valuationSubringInProof} (hWeightedHomoge
     fun l => ?_⟩
   rw [← hsh V, (W.sqrtBoundElim hr hl l.castSucc _ hV).2, dist_self]
 theorem distLeMul_54 {𝔭 : valuationSubringInProof} (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) {𝔖} (hc : W.RangeValuationSubringCondition 𝔭 𝔖) {r z} (hr : 0 < r)
-    (hl : W.DepLamCondition 𝔭 𝔖 r z) {Z Y : submoduleProjectiveVarieties} (h : R.LocMeasureCondition_2 ![Z, Y] ![z 0, z r]) :
+    (hl : W.DepLamCondition 𝔭 𝔖 r z) {Z Y : IntVariableSeq} (h : R.LocMeasureCondition_2 ![Z, Y] ![z 0, z r]) :
     dist (W.ν 𝔭 (W.ζ r Z)) (W.ν 𝔭 (W.ζ r (Z + (𝔭.finInf ^ r) • Y))) ≤ 2 * R.n * √W.z2Impl := by
   obtain ⟨h', he⟩ := W.finInfIdentity hWeightedHomogeneousComponent hc hr hl h
   have := add_le_add ((W.hDistBound 𝔭 _ _ hWeightedHomogeneousComponent).trans ((dist_comm _ _).trans_le (W.distLeMul_34 h r)))
     ((W.hDistBound 𝔭 _ _ hWeightedHomogeneousComponent).trans (W.distLeMul_34 h' r))
   rw [← he] at this
   exact (dist_triangle _ _ _).trans (this.trans_eq (by ring))
-private theorem yGt {Z Y : submoduleProjectiveVarieties} (hZImpl : ∀ i, Loc (Z i)) (hY : ∀ i, Loc (Y i))
+private theorem yGt {Z Y : IntVariableSeq} (hZImpl : ∀ i, Loc (Z i)) (hY : ∀ i, Loc (Y i))
     (hi : R.FilterRealCondition fun i =>
-      fderivEqAdd (productUniformMeasure.map fun ω => (Z i ω, Y i ω)) ((productUniformMeasure.map (Z i)).prod (productUniformMeasure.map (Y i)))) :
+      tvDist (productUniformMeasure.map fun ω => (Z i ω, Y i ω)) ((productUniformMeasure.map (Z i)).prod (productUniformMeasure.map (Y i)))) :
     R.ProdRealCondition Z fun _ : Unit => Y := by
   refine FilterRealCondition.mono hi (fun _ => valueNonneg_27 _ _) fun i => ?_
   have := ciSupLeMapMeasureRealApplyLe (productUniformMeasure.map fun ω => (Z i ω, Y i ω)) ((productUniformMeasure.map (Z i)).prod (productUniformMeasure.map (Y i)))
@@ -153,15 +153,15 @@ private theorem yGt {Z Y : submoduleProjectiveVarieties} (hZImpl : ∀ i, Loc (Z
       ((measurableInProof (hZImpl i)).prodMk (measurableInProof (hY i))),
     ← Measure.map_prod_map _ _ measurable_id Measurable.of_discrete, Measure.map_id,
     Measure.map_map Measurable.of_discrete (measurableInProof (hY i))] at this
-private theorem optionFinCases {X Y : submoduleProjectiveVarieties} {x y} (hX : R.MeasureUniformOnCondition X x) (hY : R.MeasureUniformOnCondition Y y)
+private theorem optionFinCases {X Y : IntVariableSeq} {x y} (hX : R.MeasureUniformOnCondition X x) (hY : R.MeasureUniformOnCondition Y y)
     (h : R.ProdRealCondition Y fun _ : Unit => X) : R.LocMeasureCondition_2 ![X, Y] ![x, y] := by
   have c := LocMeasureCondition_2.option (V := fun _ : Unit => X) hX hY h
   let e : Fin 2 ↪ Option Unit :=
     ⟨![some (), none], fun a b hab => by fin_cases a <;> fin_cases b <;> simp_all⟩
   convert c.comp e using 1 <;> funext α <;> fin_cases α <;> rfl
 theorem distLeMul_29 {𝔭 : valuationSubringInProof} (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) {𝔖} (hc : W.RangeValuationSubringCondition 𝔭 𝔖) {r z} (hl : W.DepLamCondition 𝔭 𝔖 r z)
-    {Z Y : submoduleProjectiveVarieties} (hZImpl : R.MeasureUniformOnCondition Z (z 0)) (hY : ∀ i, Loc (Y i))
-    (hi : R.FilterRealCondition fun i => fderivEqAdd (productUniformMeasure.map fun ω => (Z i ω, Y i ω)) ((productUniformMeasure.map (Z i)).prod (productUniformMeasure.map (Y i))))
+    {Z Y : IntVariableSeq} (hZImpl : R.MeasureUniformOnCondition Z (z 0)) (hY : ∀ i, Loc (Y i))
+    (hi : R.FilterRealCondition fun i => tvDist (productUniformMeasure.map fun ω => (Z i ω, Y i ω)) ((productUniformMeasure.map (Z i)).prod (productUniformMeasure.map (Y i))))
     (hb : R.BelowInProof Y fun i => Real.exp (z r i) / R.J i) :
     dist (W.ν 𝔭 (W.ζ r Z)) (W.ν 𝔭 (W.ζ r (Z + (𝔭.finInf ^ r) • Y))) ≤ 4 * R.n * √W.z2Impl := by
   have hLogEqLogLeSubOneOfPos_2 i : Loc (Z i) := hZImpl.1 () i

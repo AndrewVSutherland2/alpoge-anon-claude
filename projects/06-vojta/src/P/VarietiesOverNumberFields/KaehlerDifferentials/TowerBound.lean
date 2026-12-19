@@ -58,8 +58,8 @@ theorem logBound_5 {g a κ r : ℕ} (ha : a ≤ g) (hκ : κ ≤ g) :
     mulLeTower (h := 6) hay mvPowerSeries_4 (by omega) (by omega)
   have t3Impl := addLeTower (h := 7) mvPowerSeries_4 t2 (z := y + 3) (by omega) (by omega)
   have univPiFinset := addLeTower (h := 7) t1 t3Impl (z := y + 4) (by omega) (by omega)
-  have ltOfLeOfNeSubAddCancel := addLeTower (h := 7) univPiFinset hS (z := y + 5) (by omega) (by omega)
-  exact ltOfLeOfNeSubAddCancel.trans (towerBoundInProof 8 hY)
+  have argumentInProof_482 := addLeTower (h := 7) univPiFinset hS (z := y + 5) (by omega) (by omega)
+  exact argumentInProof_482.trans (towerBoundInProof 8 hY)
 
 theorem towerLeAck_3 {g κ r : ℕ} (hκ : κ ≤ g) :
     towerInProof_3 (4 * (g + 1) ^ 2 + κ * r) ≤ towerInProof_8 (g + r) :=

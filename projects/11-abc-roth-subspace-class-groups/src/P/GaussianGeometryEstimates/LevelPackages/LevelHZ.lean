@@ -72,7 +72,7 @@ private theorem famInProof_5 {S : RootAckPrimesLogSizesData d n} {Z : σ → sub
 
 private theorem elimInProof_147 {S : RootAckPrimesLogSizesData d n} {Z : σ → submoduleInProof_63} {p m : ℝ} (hZImpl :
     SubalgebraDifferentiableOnCondition.AddSubmonoidIsOpenIsOpenAnalyticOn S Z p m)
-    (hL : ∀ α, Loc (Z α)) (g : subgroupEquiv) : SubalgebraDifferentiableOnCondition.AddSubmonoidIsOpenIsOpenAnalyticOn S (submoduleInProof_91 g Z) p m := by
+    (hL : ∀ α, Loc (Z α)) (g : mixedRenamingGroup) : SubalgebraDifferentiableOnCondition.AddSubmonoidIsOpenIsOpenAnalyticOn S (submoduleInProof_91 g Z) p m := by
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hZInProof, -⟩ := submoduleConditionLocMeasure
   obtain ⟨B, hB, hW⟩ := hZImpl
   exact ⟨B, hB, fun P hP logHeightInProof_8 => (hW P hP logHeightInProof_8).elim fun E hE => ⟨_, hZInProof _ Z E p hE hL g⟩⟩
@@ -101,7 +101,7 @@ theorem LevelCondition.mono (h : K.AddBoundPowBoundLevelLamLevelData) {Z : σ �
     (mul_le_mul_of_nonneg_right (by exact_mod_cast hc) h.valueNonneg_10)⟩
 
 theorem LevelCondition.smul (h : K.AddBoundPowBoundLevelLamLevelData) {Z : σ → submoduleInProof_63} {a : σ × Fin n → ℝ≥0} {y : A.M.F}
-    {e : ℝ} {i c : ℕ} (g : subgroupEquiv) (hZImpl : ∀ α, Loc (Z α)) (hy : K.LevelCondition Z a y e i c) :
+    {e : ℝ} {i c : ℕ} (g : mixedRenamingGroup) (hZImpl : ∀ α, Loc (Z α)) (hy : K.LevelCondition Z a y e i c) :
     K.LevelCondition (submoduleInProof_91 g Z) a (g • y) e i c :=
   ⟨hy.1.smul h g, levelInProof_14 _ _ _ _ _ _ _ g hy.2 (levelInProof_17 K.level a).1 hZImpl⟩
 
@@ -164,7 +164,7 @@ theorem LevelCondition.levelInProof (h : K.AddBoundPowBoundLevelLamLevelData) {Z
     (levelInProof_17 K.level a).1 ⟨∅, by simp, fun _ _ _ => ⟨fun x => ⟨x, rfl⟩, fun _ => rfl⟩⟩
   rwa [add_zero] at hs
 
-theorem levelInProof_3 (h : K.AddBoundPowBoundLevelLamLevelData) {Z Z' : σ → submoduleInProof_63} {z : σ → ℝ} (g : subgroupEquiv)
+theorem levelInProof_3 (h : K.AddBoundPowBoundLevelLamLevelData) {Z Z' : σ → submoduleInProof_63} {z : σ → ℝ} (g : mixedRenamingGroup)
     (hZImpl : LocMeasureCondition_4 Z z 0) (hz : ∀ α, K.realInProof_15 ≤ z α) (hcard : Fintype.card σ ≤ K.Q ^ 15) :
     SubalgebraDifferentiableOnCondition.AddSubmonoidIsOpenIsOpenAnalyticOn K.level Z K.π 0 ∧ SubalgebraDifferentiableOnCondition.AddSubmonoidIsOpenIsOpenAnalyticOn K.level Z (10 * K.π) 0 ∧
       (ExplicitBoundsCondition (submoduleInProof_91 g Z) Z' K.π → SubalgebraDifferentiableOnCondition.AddSubmonoidIsOpenIsOpenAnalyticOn K.level Z' (10 * K.π) 0) := by

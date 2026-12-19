@@ -18,7 +18,7 @@ private theorem normLeCircleAverage {f : ℂ → ℂ} {ρ p : ℝ} (hρ : 0 < ρ
   · rw [h0, norm_zero, Real.zero_rpow hp.ne']
     exact circleAverage_nonneg_of_nonneg fun x _ ↦ Real.rpow_nonneg (norm_nonneg _) _
   have hf' : AnalyticOnNhd ℂ f (closedBall 0 |ρ|) := by rwa [abs_of_pos hρ]
-  have differentiableOnEqExp : Real.log ‖f 0‖ ≤ circleAverage (fun z ↦ Real.log ‖f z‖) 0 ρ := by
+  have argumentInProof_397 : Real.log ‖f 0‖ ≤ circleAverage (fun z ↦ Real.log ‖f z‖) 0 ρ := by
     rw [hf'.circleAverage_log_norm hρ.ne' h0]
     refine le_add_of_nonneg_left (finsum_nonneg fun u ↦ ?_)
     by_cases hu : u ∈ closedBall (0 : ℂ) |ρ|
@@ -65,7 +65,7 @@ private theorem normLeCircleAverage {f : ℂ → ℂ} {ρ p : ℝ} (hρ : 0 < ρ
           circleAverage_fun_smul (a := p) (f := fun z ↦ Real.log (m z)) (c := 0) (R := ρ)
       rw [ha, e]
       refine mul_le_mul_of_nonneg_left ?_ hp.le
-      calc Real.log ‖f 0‖ ≤ circleAverage (fun z ↦ Real.log ‖f z‖) 0 ρ := differentiableOnEqExp
+      calc Real.log ‖f 0‖ ≤ circleAverage (fun z ↦ Real.log ‖f z‖) 0 ρ := argumentInProof_397
         _ = circleAverage g 0 ρ := circleAverage_congr_codiscreteWithin hfg hρ.ne'
         _ ≤ _ := circleAverage_mono hCircleIntegrableEqCongrCodiscrete hI2 fun z _ ↦ hgm z
     have powIdentity_9 : CircleIntegrable (fun z ↦ p * Real.log (m z)) 0 ρ :=

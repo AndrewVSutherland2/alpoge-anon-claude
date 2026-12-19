@@ -1,13 +1,13 @@
 import Mathlib
 import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
-import P.ClassFieldTheory.ArtinReciprocity.QuotientCarrierEqIsDedekindDomain
-import P.ClassFieldTheory.ArtinReciprocity.IsDedekindDomainHeightOneSpectrum
+import P.ClassFieldTheory.ArtinReciprocity.FinsumCharVonMangoldtEq
+import P.ClassFieldTheory.ArtinReciprocity.RelNormPrimes
 import P.ClassFieldTheory.ArtinReciprocity.HasSumGtIdeal
 import P.ClassFieldTheory.IdealLSeries.LSeriesLeFinrank
 import P.ClassFieldTheory.ArtinReciprocity.SumEqCard
 import P.ClassFieldTheory.ArtinReciprocity.QuotientCarrier
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -23,7 +23,7 @@ private lemma lSeriesSummableLog_5 {L : Type} [Field L] [NumberField L]
     LSeriesSummable (fun n ↦ c.heightOneSpectrumIcc n / (Real.log n : ℂ)) s := by
   have h := NumberFieldToFunIdealModulusData.lSeriesSummable c hs
   unfold LSeriesSummable at *
-  have hAlgebraMapNeZero : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  have argumentInProof_405 : 0 < Real.log 2 := Real.log_pos (by norm_num)
   refine Summable.of_norm_bounded
     (g := fun n ↦ ‖LSeries.term c.heightOneSpectrumIcc s n‖ / Real.log 2)
     ((summable_norm_iff.mpr h).div_const _) ?_
@@ -35,18 +35,18 @@ private lemma lSeriesSummableLog_5 {L : Type} [Field L] [NumberField L]
   · have hn : (2:ℝ) ≤ ((n + 2 : ℕ) : ℝ) := by push_cast; linarith
     have hl : Real.log 2 ≤ Real.log ((n + 2 : ℕ) : ℝ) := Real.log_le_log (by norm_num) hn
     rw [LSeries.term_def, LSeries.term_def, if_neg (by omega), if_neg (by omega), div_right_comm,
-      norm_div, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (lt_of_lt_of_le hAlgebraMapNeZero hl)]
-    exact div_le_div_of_nonneg_left (norm_nonneg _) hAlgebraMapNeZero hl
+      norm_div, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (lt_of_lt_of_le argumentInProof_405 hl)]
+    exact div_le_div_of_nonneg_left (norm_nonneg _) argumentInProof_405 hl
 
 open scoped Classical in
 private lemma cardLeLog_5 (hm : m ≠ ⊥) [Finite (QuotientCarrier K M m)]
     [Fintype (QuotientCarrier K M m →* ℂˣ)] (n : ℕ) :
     (Nat.card (QuotientCarrier K M m) : ℝ) *
-        ({v ∈ isDedekindDomainHeightOneSpectrum_4 K M m | Ideal.absNorm v.asIdeal = n}.ncard : ℝ) ≤
+        ({v ∈ trivialClassPrimes K M m | Ideal.absNorm v.asIdeal = n}.ncard : ℝ) ≤
       (∑ χ : QuotientCarrier K M m →* ℂˣ, (toFunArithmeticFunction hm χ).heightOneSpectrumIcc n / (Real.log n : ℂ)).re := by
   set h : ℝ := (Nat.card (QuotientCarrier K M m) : ℝ) with hh
   have h0 : 0 ≤ h := Nat.cast_nonneg _
-  rw [← Finset.sum_div, ← finsum_eq_sum_of_fintype, quotientCarrierEqIsDedekindDomain hm n]
+  rw [← Finset.sum_div, ← finsum_eq_sum_of_fintype, finsum_char_vonMangoldt_eq hm n]
   set G : IsDedekindDomain.HeightOneSpectrum (𝓞 K) → ℝ := fun v ↦
     ∑ k ∈ Finset.Icc 1 n, if Ideal.absNorm v.asIdeal ^ k = n ∧ IsCoprime v.asIdeal m ∧
         IdealIsCoprimeCondition K M m (v.asIdeal ^ k) ⊤ then h * Real.log (Ideal.absNorm v.asIdeal) else 0
@@ -70,16 +70,16 @@ private lemma cardLeLog_5 (hm : m ≠ ⊥) [Finite (QuotientCarrier K M m)]
   have hne1 : ∀ v : IsDedekindDomain.HeightOneSpectrum (𝓞 K), Ideal.absNorm v.asIdeal ≠ 1 :=
     fun v ↦ by rw [Ne, Ideal.absNorm_eq_one_iff]; exact v.isPrime.ne_top
   rcases lt_or_ge n 2 with hn | hn
-  · have hsetImpl : {v ∈ isDedekindDomainHeightOneSpectrum_4 K M m | Ideal.absNorm v.asIdeal = n} = ∅ := by
+  · have hsetImpl : {v ∈ trivialClassPrimes K M m | Ideal.absNorm v.asIdeal = n} = ∅ := by
       ext v
       simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, not_and]
       intro _ hvImpl
       have := hne0 v
       have := hne1 v
       omega
-    have differentiableOnEqExp : Real.log (n : ℝ) = 0 := by
+    have argumentInProof_397 : Real.log (n : ℝ) = 0 := by
       interval_cases n <;> simp
-    rw [hsetImpl, Set.ncard_empty, differentiableOnEqExp]
+    rw [hsetImpl, Set.ncard_empty, argumentInProof_397]
     simp
   have hfin : {v : IsDedekindDomain.HeightOneSpectrum (𝓞 K) |
       Ideal.absNorm v.asIdeal ≤ n}.Finite :=
@@ -101,8 +101,8 @@ private lemma cardLeLog_5 (hm : m ≠ ⊥) [Finite (QuotientCarrier K M m)]
   have hLogEqLogPos : 0 < Real.log (n : ℝ) := Real.log_pos (by exact_mod_cast hn)
   rw [finsum_eq_sum_of_support_subset _ hsupp, ← Complex.ofReal_sum, ← Complex.ofReal_div,
     Complex.ofReal_re, le_div_iff₀ hLogEqLogPos]
-  set P := T.filter (fun v ↦ v ∈ isDedekindDomainHeightOneSpectrum_4 K M m ∧ Ideal.absNorm v.asIdeal = n) with hP
-  have hIdealIdentity_59 : {v ∈ isDedekindDomainHeightOneSpectrum_4 K M m | Ideal.absNorm v.asIdeal = n} = (P : Set _) := by
+  set P := T.filter (fun v ↦ v ∈ trivialClassPrimes K M m ∧ Ideal.absNorm v.asIdeal = n) with hP
+  have hIdealIdentity_59 : {v ∈ trivialClassPrimes K M m | Ideal.absNorm v.asIdeal = n} = (P : Set _) := by
     ext v
     simp only [hP, hT, Set.mem_ofPred_eq, Finset.coe_filter, Set.Finite.mem_toFinset]
     constructor
@@ -130,26 +130,26 @@ private lemma cardLeLog_5 (hm : m ≠ ⊥) [Finite (QuotientCarrier K M m)]
         Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _) fun v _ _ ↦ hPosLogIdentity_2 v
 
 theorem cardLeLog_4 (hm : m ≠ ⊥) [Finite (QuotientCarrier K M m)] (s : ℝ) (hs : 1 < s) :
-    (Nat.card (QuotientCarrier K M m) : ℝ) * (isDedekindDomainHeightOneSpectrum_4 K M m).primeIdealZetaSum s ≤
+    (Nat.card (QuotientCarrier K M m) : ℝ) * (trivialClassPrimes K M m).primeIdealZetaSum s ≤
       ∑ᶠ χ : QuotientCarrier K M m →* ℂˣ, Real.log ‖(toFunArithmeticFunction hm χ).lSeriesCoeff s‖ := by
   have := isCancelMulQuotientCarrier K M m
   have : Finite (QuotientCarrier K M m →* ℂˣ) := dualNumberPerm
   let := Fintype.ofFinite (QuotientCarrier K M m →* ℂˣ)
   have hs' : 1 < (s : ℂ).re := by simpa using hs
-  have differentiableOnEqExp : ∀ χ : QuotientCarrier K M m →* ℂˣ, Real.log ‖(toFunArithmeticFunction hm χ).lSeriesCoeff s‖ =
+  have argumentInProof_397 : ∀ χ : QuotientCarrier K M m →* ℂˣ, Real.log ‖(toFunArithmeticFunction hm χ).lSeriesCoeff s‖ =
       (LSeries (fun n ↦ (toFunArithmeticFunction hm χ).heightOneSpectrumIcc n / (Real.log n : ℂ)) s).re := by
     intro χ
     rw [NumberFieldToFunIdealModulusData.expIdentity_44 _ hs', Complex.norm_exp, Real.log_exp]
   have hSummableOfRealIdentity : ∀ χ ∈ (Finset.univ : Finset (QuotientCarrier K M m →* ℂˣ)),
       LSeriesSummable (fun n ↦ (toFunArithmeticFunction hm χ).heightOneSpectrumIcc n / (Real.log n : ℂ)) s :=
     fun χ _ ↦ lSeriesSummableLog_5 _ hs'
-  rw [finsum_congr differentiableOnEqExp, finsum_eq_sum_of_fintype, ← Complex.re_sum, ← LSeries_sum hSummableOfRealIdentity]
+  rw [finsum_congr argumentInProof_397, finsum_eq_sum_of_fintype, ← Complex.re_sum, ← LSeries_sum hSummableOfRealIdentity]
   have hsum := LSeriesSummable.sum hSummableOfRealIdentity
   unfold LSeries
-  rw [Complex.re_tsum hsum, ← (hasSumGtIdeal (isDedekindDomainHeightOneSpectrum_4 K M m) hs).tsum_eq,
+  rw [Complex.re_tsum hsum, ← (hasSumGtIdeal (trivialClassPrimes K M m) hs).tsum_eq,
     ← tsum_mul_left]
   refine Summable.tsum_le_tsum (fun n ↦ ?_)
-    ((hasSumGtIdeal (isDedekindDomainHeightOneSpectrum_4 K M m) hs).summable.mul_left _)
+    ((hasSumGtIdeal (trivialClassPrimes K M m) hs).summable.mul_left _)
     (Complex.reCLM.summable hsum)
   rcases Nat.eq_zero_or_pos n with rfl | hn
   · simp [LSeries.term_def, Real.zero_rpow (by linarith : -s ≠ 0)]
@@ -164,4 +164,4 @@ end AlgebraMapCondition_5
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

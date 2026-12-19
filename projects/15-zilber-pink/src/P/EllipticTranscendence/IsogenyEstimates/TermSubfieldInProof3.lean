@@ -1,5 +1,5 @@
 import Mathlib
-import P.EllipticTranscendence.IsogenyEstimates.AffineHeight
+import P.EllipticTranscendence.IsogenyEstimates.AbsoluteLogHeight
 import P.EllipticTranscendence.IsogenyEstimates.RatFuncDenom
 import P.EllipticTranscendence.IsogenyEstimates.Frame
 import P.EllipticTranscendence.IsogenyEstimates.SubmoduleCharZeroCondition
@@ -56,12 +56,12 @@ theorem powIdentity_342 (fr : Frame W) :
   have r1 := powEqZero_69 fr 1
   have r2 := powEqZero_69 fr 2
   have h10Impl := subNeZero_3 fr
-  have memComplSingletonIff := subNeZero_11 fr
+  have argumentInProof_436 := subNeZero_11 fr
   have h21 := subNeZero_17 fr
   have hAlgebraMapAlgebraicClosure : 4 * (fr.e 1 ^ 2 + fr.e 1 * fr.e 0 + fr.e 0 ^ 2) + φ W.b₂ * (fr.e 1 + fr.e 0) +
       2 * φ W.b₄ = 0 := mul_left_cancel₀ h10Impl (by linear_combination r1 - tendstoGtAtTop)
   have hAlgebraMapAlgebraicClosure_2 : 4 * (fr.e 2 ^ 2 + fr.e 2 * fr.e 0 + fr.e 0 ^ 2) + φ W.b₂ * (fr.e 2 + fr.e 0) +
-      2 * φ W.b₄ = 0 := mul_left_cancel₀ memComplSingletonIff (by linear_combination r2 - tendstoGtAtTop)
+      2 * φ W.b₄ = 0 := mul_left_cancel₀ argumentInProof_436 (by linear_combination r2 - tendstoGtAtTop)
   have q : 4 * (fr.e 0 + fr.e 1 + fr.e 2) + φ W.b₂ = 0 :=
     mul_left_cancel₀ h21 (by linear_combination hAlgebraMapAlgebraicClosure_2 - hAlgebraMapAlgebraicClosure)
   have hb2 : φ W.b₂ = φ W.a₁ ^ 2 + 4 * φ W.a₂ := by
@@ -272,7 +272,7 @@ theorem powIdentity_662 (l : subfieldInProof) : (weierstrassCurveSubmodule l).Δ
     WeierstrassCurve.b₆, WeierstrassCurve.b₈]
   ring
 
-theorem powIdentity_835 (a s l : subfieldInProof) (hs : s ≠ 0) (hAlgebraMapNeZero : l ≠ 0) (hl1Impl : l - 1 ≠ 0) :
+theorem powIdentity_835 (a s l : subfieldInProof) (hs : s ≠ 0) (argumentInProof_405 : l ≠ 0) (hl1Impl : l - 1 ≠ 0) :
     (16 * ((a + (a + s ^ 2) + (a + l * s ^ 2)) ^ 2 -
         3 * (a * (a + s ^ 2) + a * (a + l * s ^ 2) + (a + s ^ 2) * (a + l * s ^ 2)))) ^ 3 /
       (16 * ((a + s ^ 2 - a) * (a + l * s ^ 2 - a) * (a + l * s ^ 2 - (a + s ^ 2))) ^ 2) =
@@ -282,9 +282,9 @@ theorem powIdentity_835 (a s l : subfieldInProof) (hs : s ≠ 0) (hAlgebraMapNeZ
   have h1 : (16 : subfieldInProof) * ((a + s ^ 2 - a) * (a + l * s ^ 2 - a) * (a + l * s ^ 2 - (a + s ^ 2))) ^ 2 ≠ 0 := by
     rw [e]
     exact mul_ne_zero (by norm_num) (pow_ne_zero 2 (mul_ne_zero (mul_ne_zero (pow_ne_zero 2 hs)
-      (mul_ne_zero hAlgebraMapNeZero (pow_ne_zero 2 hs))) (mul_ne_zero hl1Impl (pow_ne_zero 2 hs))))
+      (mul_ne_zero argumentInProof_405 (pow_ne_zero 2 hs))) (mul_ne_zero hl1Impl (pow_ne_zero 2 hs))))
   have h2 : (16 : subfieldInProof) * l ^ 2 * (l - 1) ^ 2 ≠ 0 :=
-    mul_ne_zero (mul_ne_zero (by norm_num) (pow_ne_zero 2 hAlgebraMapNeZero)) (pow_ne_zero 2 hl1Impl)
+    mul_ne_zero (mul_ne_zero (by norm_num) (pow_ne_zero 2 argumentInProof_405)) (pow_ne_zero 2 hl1Impl)
   rw [div_eq_div_iff h1 h2]
   ring
 

@@ -1,7 +1,7 @@
 import P.NumberFieldHouses.BinaryFormHouses.NumberFieldMvPolynomialCondition
 
 noncomputable section
-namespace Arithmetic.AllDegreesForm.BinaryForms.DataImpl
+namespace Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates
 open NumberField Module Arithmetic.AllDegreesForm
 
 private lemma expStrictBound_8 : (6 : ℝ) < Real.exp 2 := by
@@ -63,4 +63,4 @@ theorem finrankBoundValueNonneg : NumberFieldLogCondition_3 := by
       _ ≤ (1 + Real.log (finrank ℚ F)) * (2 + Real.log ((q : ℝ) + 1)) := by
         nlinarith [logStrictBound_4, mul_nonneg hLogEqBy hlq]
 
-end Arithmetic.AllDegreesForm.BinaryForms.DataImpl
+end Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates

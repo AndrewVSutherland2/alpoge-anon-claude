@@ -10,7 +10,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.IsAlgebraicCondition
+namespace ArtinLSeries.ProductFamilyEstimates.IsAlgebraicCondition
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations
 
@@ -40,7 +40,7 @@ private theorem zModEqX_5 {m n : ℕ} [NeZero m] (h : m = n) (x : ZMod m) :
   simp
 
 omit [∀ α, NeZero (q α)] [∀ i, NeZero (q' i)] in
-private theorem artinLSeriesEqInl (i : σ₁) (l : Fin N) :
+private theorem modulus_inl (i : σ₁) (l : Fin N) :
     isClosedLe N (univFilter_16 σ₁ σ₀) q (elimInl_5 q q') (Sum.inl i, l) = q (Sum.inl i) := by
   simp [isClosedLe, univFilter_16]
 
@@ -58,12 +58,12 @@ private def zModInl_4 :
       ∀ k : (σ₁ ⊕ σ₀) × Fin N, ZMod (isClosedLe N (univFilter_16 σ₁ σ₀) q (elimInl_5 q q') k) where
   toFun := zModUnivFilter N q q'
   invFun := zModInl_6 N q q'
-  left_inv p := Prod.ext (funext fun k => zModEqX_5 (artinLSeriesEqInl N q q' k.1 k.2).symm (p.1 k))
+  left_inv p := Prod.ext (funext fun k => zModEqX_5 (modulus_inl N q q' k.1 k.2).symm (p.1 k))
     (funext fun k => zModEqX_5 (univFilterIdentity_8 N q q' k.1 k.2).symm (p.2 k))
   right_inv b := by
     funext k
     rcases k with ⟨i | i, l⟩
-    · exact zModEqX_5 (artinLSeriesEqInl N q q' i l) (b (Sum.inl i, l))
+    · exact zModEqX_5 (modulus_inl N q q' i l) (b (Sum.inl i, l))
     · exact zModEqX_5 (univFilterIdentity_8 N q q' i l) (b (Sum.inr i, l))
 
 theorem submoduleCondition_20 : SubmoduleCondition_3 (zModUnivFilter N q q') :=
@@ -72,7 +72,7 @@ theorem submoduleCondition_20 : SubmoduleCondition_3 (zModUnivFilter N q q') :=
 def famZMod_12 {w : PairMemDomUpperData} (submoduleInProof_35 : σ₁ ⊕ σ₀ → ℕ) [∀ α, NeZero (submoduleInProof_35 α)]
     (y : FamImpl w (∀ k : (σ₁ ⊕ σ₀) × Fin N, ZMod (q k.1))) (ρ : ℝ≥0) :
     FamImpl w (∀ k : σ₁ × Fin N, ZMod (q (Sum.inl k.1))) :=
-  push (comapSubmodule (zModUnivFilter N q q') (submoduleCondition_20 N q q')
+  push (comap (zModUnivFilter N q q') (submoduleCondition_20 N q q')
     (famZMod_13 N (univFilter_16 σ₁ σ₀) q (elimInl_5 q q') submoduleInProof_35 y ρ))
 
 variable {N}
@@ -85,4 +85,4 @@ def zMod_65 {Q : σ₁ × Fin N → ℕ} {P : (σ₁ ⊕ σ₀) × Fin N → ℕ
     ∀ k, ZMod (Q k) :=
   fun k => B k + ((X (Sum.inl k.1, k.2)).val : ZMod (Q k))
 
-end ArtinLSeries.CutOutInWeightImpl.IsAlgebraicCondition
+end ArtinLSeries.ProductFamilyEstimates.IsAlgebraicCondition

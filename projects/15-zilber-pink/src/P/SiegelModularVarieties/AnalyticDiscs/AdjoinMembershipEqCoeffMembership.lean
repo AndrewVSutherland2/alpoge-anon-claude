@@ -8,7 +8,7 @@ open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra subm
 open MvPolynomial (eval)
 open SiegelModularVarieties.InrInlCondition
 open SiegelModularVarieties.SequenceOfBlowupsCondition (PderivGtCondition)
-open OptimalSubvarieties.ThetaGaloisOrbits.ExpLieCondition (tLeNatAbs LamTwoExpToSubmoduleData ArtinLSeriesCarrier_2)
+open OptimalSubvarieties.ThetaGaloisOrbits.ExpLieCondition (tLeNatAbs LamTwoExpToSubmoduleData ExistsBoundedNormalizerPoint)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g r : ℕ}
 
@@ -38,7 +38,7 @@ theorem powIdentity_852 {R : Type} [Zero R] {m n : ℕ} {P : R → Prop} {A B : 
   simp only [powIdentity_2, submatrix_apply]
   rcases finSumFinEquiv.symm a with a | a <;> rcases finSumFinEquiv.symm b with b | b
   exacts [hA a b, h0, h0, hB a b]
-theorem existsLamBaseVar (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (modelInProof : DetMatrixCondition) (g r : ℕ) : ∃ c : ℕ, ∀ T ∈ detEqUniv g r, ∀ (lam B : ℝ)
+theorem existsLamBaseVar (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (modelInProof : DetMatrixCondition) (g r : ℕ) : ∃ c : ℕ, ∀ T ∈ upperLeftSiegelDomain g r, ∀ (lam B : ℝ)
     (γ : submoduleAddSubmonoid (g + r)), baseVarInProof γ → 2 ≤ B → |lam + 1| ≤ B → up lam T ∈ pNeEval (g + r) → Bd B (grImpl (arithmeticActionImpl γ.1 T)) →
     Bd (B ^ c) (ofRealIdentity (arithmeticActionImpl γ.1 (up (lam + 1) T))) := by
   obtain ⟨c, H⟩ := existsLam_2 l1 maxLeMaxRightMap modelInProof g r
@@ -78,7 +78,7 @@ section
 variable {d e : Type} [Fintype d] [Fintype e] {c₀ : ℕ} {X : ℝ} {h : MvPolynomial d ℤ} {S : Set (inrIdentitySubmodule (subgroupEquiv g r) d e)}
   {Γ : Subgroup (submoduleAddSubmonoid (subgroupEquiv g r))} {ρ : Bool → Γ →* submoduleAddSubmonoid (g + r)} (comapIffValuation : submonoidEnd_2 c₀ X h S Γ ρ)
 include comapIffValuation
-theorem exactsBaseVarMem (hCardBound_3 : LieCondition) {p} (hp : p ∈ S) (j : Bool) : tj j p.2.1 ∈ detEqUniv g r := by
+theorem exactsBaseVarMem (hCardBound_3 : LieCondition) {p} (hp : p ∈ S) (j : Bool) : tj j p.2.1 ∈ upperLeftSiegelDomain g r := by
   have := ((hCardBound_3 g r g r).1 _ _).1.1 ((comapIffValuation.detEqFromCols p hp).2 ▸ (comapIffValuation.detEqFromCols p hp).1)
   cases j
   exacts [this.1, this.2]

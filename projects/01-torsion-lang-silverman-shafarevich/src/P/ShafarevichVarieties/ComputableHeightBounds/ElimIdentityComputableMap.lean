@@ -6,7 +6,7 @@ open MvPolynomial
 namespace ProjectiveVarieties.E
 
 theorem elimIdentityComputableMap : CramerGeneratesSolutionsGlobalData → SizedSizedTransferSearchData → ValuationSubringCondition_9 → ValuationSubringIdealCondition_4 → CoeffFinrankCondition_3 → AevalCoeffCondition_2 := by
-  rintro o elimIdentity_3 existsNumberFieldFinrank qs ⟨G, cG, hc⟩
+  rintro o elimIdentity_3 argumentInProof_468 qs ⟨G, cG, hc⟩
   refine ⟨fun σ => G σ + (σ + 1) * (σ + 1) + 2, ((elimIdentity_3.searchInProof _ _).2 ((elimIdentity_3.searchInProof _ _).2 cG ((elimIdentity_3.searchInProof _ _).2 Computable.succ Computable.succ).2.1).1 (Computable.const 2)).1, ?_⟩
   intro σ s N n d a b K _ _ F hσ a0 hF b0Impl M g H H1 fa hH
   obtain ⟨hF', e⟩ := ((o.globalInProof s N n d a b K F).1 hF).1 g
@@ -26,7 +26,7 @@ theorem elimIdentityComputableMap : CramerGeneratesSolutionsGlobalData → Sized
   replace fa := fa O hO
   have minpolyIdentity := ((o.sat N O _).2.2.2.2.2.2 K O.subtype).2.2.2.2 n d a b fa.2
   rw [(o.closure N K K O O (RingHom.id _) _ fun _ => rfl).1, colLeSpan, (o.sat N K _).2.1] at minpolyIdentity
-  obtain ⟨t, ht⟩ := qs N n d a b K O D (colLeSpan d F) g b0Impl (natCast_mem O D) minpolyIdentity (existsNumberFieldFinrank s N n d a b K O F fa) (e ▸ finrankEqProd O)
+  obtain ⟨t, ht⟩ := qs N n d a b K O D (colLeSpan d F) g b0Impl (natCast_mem O D) minpolyIdentity (argumentInProof_468 s N n d a b K O F fa) (e ▸ finrankEqProd O)
   have e0 := mul_ne_zero s.succ_ne_zero hF.pos.ne'
   have h1 := (o.aevalInProof s N K F).2.2.2.2.2.2.2.2.1 O.toSubring ((t : K) • g.val) fa.1.1 (fun i j => (ht i j).1) α
   rw [((o.aevalInProof s N K F).2.2.2.1 d hF.valueEqZero_17).2.1, coeff_C_mul] at h1

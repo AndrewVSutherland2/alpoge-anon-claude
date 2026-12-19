@@ -3,7 +3,7 @@ import P.DiophantineApplications.TwoAdicOcticApproximation.TermT2
 
 noncomputable section
 namespace Arithmetic.TwoAdicEighthPowers
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs
 
 theorem haveIComapIdentity_3 : ProConditionAvoidsCentersCondition_2 := by
   rintro - K F _ _ _ _ _ _ D a la h2 hR ⟨u, c, hu, u0, u1, c1, hAddEqBy⟩ ⟨d1, d2⟩
@@ -12,13 +12,13 @@ theorem haveIComapIdentity_3 : ProConditionAvoidsCentersCondition_2 := by
   have mvPolynomialInProof_10 := C.mvPolynomialInProof_10
   have existsIsUnitFactorial := C.existsIsUnitFactorial
   obtain ⟨m, cm, hm⟩ := (addSubgroupLam.contDiffAtEqFderiv_2 2 : addSubgroupLam (2 : subringInProof_32 K (a 1))).pNeNatDegree four_pos
-  have nm : mvPolynomialInProof_3 (1 / 4) = pairedWronskianRatio m := (pow_left_inj₀ (mPos_2 _).le (isOfFinOrderLeSpan _) four_ne_zero).1 (by
+  have nm : twoPowNeg (1 / 4) = subringNorm m := (pow_left_inj₀ (mPos_2 _).le (isOfFinOrderLeSpan _) four_ne_zero).1 (by
     rw [mvPolynomialEqPow_2 _ 4 1 (by norm_num), ← primrecSuccNonneg_2, hm, C.n2Impl, pow_one])
   obtain ⟨k, algebraMapIdentity_6, mulIdentity_16⟩ := cm.val
   rw [nm, mulIdentity_16, siImpl, ← hz] at d1
   rw [nm, mulIdentity_16, indepConditionFlow, ← hx] at d2
-  replace d1 : pairedWronskianRatio (C.z - 1) ≤ pairedWronskianRatio m := d1.isUnitIffEval.trans mulIdentity_16.ge
-  replace d2 : pairedWronskianRatio (C.x - sumIffAeval K (a 1)) ≤ pairedWronskianRatio m := d2.isUnitIffEval.trans mulIdentity_16.ge
+  replace d1 : subringNorm (C.z - 1) ≤ subringNorm m := d1.isUnitIffEval.trans mulIdentity_16.ge
+  replace d2 : subringNorm (C.x - sumIffAeval K (a 1)) ≤ subringNorm m := d2.isUnitIffEval.trans mulIdentity_16.ge
   obtain ⟨s, hs, -, valuationLtIsAlgebraic⟩ := cm.mulIdentity_10 d1
   obtain ⟨r, hr, -, grImpl⟩ := cm.mulIdentity_10 d2
   replace valuationLtIsAlgebraic := valuationLtIsAlgebraic 1 (by gg)

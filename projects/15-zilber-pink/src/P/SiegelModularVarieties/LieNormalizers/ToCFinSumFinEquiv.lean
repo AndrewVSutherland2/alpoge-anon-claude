@@ -173,9 +173,9 @@ theorem modelFieldIdentity (modelInProof : DetMatrixCondition) (sizeInProof : Li
       rw [subringEqFromBlocks_2, subringEqFromBlocks_2]
       ext (i | i) (j | j) <;> obtain ⟨i | i, rfl⟩ := finSumFinEquiv.surjective i <;>
         obtain ⟨j | j, rfl⟩ := finSumFinEquiv.surjective j <;> simp [toC, matrixInProof_12, matrixInProof_4]
-    have e2 : ev T (analyticAtIdentity 0 0 0 (matrixInProof_12 (matrixInProof_4 S))) = distBound_6 g (matrixInProof_12 (matrixInProof_4 S)) := by
+    have e2 : ev T (analyticAtIdentity 0 0 0 (matrixInProof_12 (matrixInProof_4 S))) = lowerRightBlock g (matrixInProof_12 (matrixInProof_4 S)) := by
       show matrixInProof_36 T * (_ : matrixSymplecticGroup (g + r) ℂ) * matrixInProof_37 T = _
-      simp [subringEqFromBlocks_2, matrixInProof_36, matrixInProof_37, distBound_6, fromCols_mul_fromBlocks, fromCols_mul_fromRows]
+      simp [subringEqFromBlocks_2, matrixInProof_36, matrixInProof_37, lowerRightBlock, fromCols_mul_fromBlocks, fromCols_mul_fromRows]
     have e3Impl := Submodule.smul_mem _ (4 : ℂ)⁻¹ (stepMembershipMem h ha)
     rw [hp, e, ← e2, ← hp, (modelInProof g r T h.1).2.2.1] at e3Impl
     simp only [degreeOfEqMinpoly, mul_sub, sub_mul, smul_mul_assoc, mul_smul_comm, mulIdentity_1454] at e3Impl

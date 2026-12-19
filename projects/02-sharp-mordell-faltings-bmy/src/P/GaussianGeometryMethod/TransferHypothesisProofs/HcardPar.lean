@@ -99,7 +99,7 @@ theorem hcardPar_2 : ArithmeticAllDegreesFormCondition_36 := by
       flat := ⟨Ω.le.2, Ω.le.2.trans hP.par.size.2.2.2.1⟩
       powBoundInProof_9 := realInProof_60 60 (by norm_num)
       powBoundInProof_15 := ?_
-      zilberPinkHeightsIdentity := ?_
+      kappa_bounds := ?_
       tr := ?_
       lamBinEntropy := ?_
       low := ?_
@@ -118,7 +118,7 @@ theorem hcardPar_2 : ArithmeticAllDegreesFormCondition_36 := by
   ·
     change (S.lam : ℝ) ^ 2 / 3 ≤ S.κ ∧ S.κ ≤ 2 / 5 * (S.lam : ℝ) ^ 2
     rw [hκ, hlam]
-    obtain ⟨k1Impl, k2Impl, -, k4⟩ := hP.num.zilberPinkHeightsIdentity
+    obtain ⟨k1Impl, k2Impl, -, k4⟩ := hP.num.kappa_bounds
     exact ⟨k1Impl.trans k2Impl, k4⟩
   ·
     change S.algebraicIndependentEqZero ≤ 1 / (Q : ℝ) ^ 60 ∧ S.η ≤ 1 / (Q : ℝ) ^ 60
@@ -159,7 +159,7 @@ theorem hcardPar_2 : ArithmeticAllDegreesFormCondition_36 := by
       calc 24 * (Q : ℝ) ^ 20 ≤ Q * (Q : ℝ) ^ 20 := by gcongr; linarith
         _ = (Q : ℝ) ^ 21 := by ring
         _ ≤ J := realInProof_60 21 (by norm_num)
-    have memComplSingletonIff : (Q : ℝ) ^ 20 ≤ v ^ 2 :=
+    have argumentInProof_436 : (Q : ℝ) ^ 20 ≤ v ^ 2 :=
       (hqt 20 (by norm_num)).trans hPowIdentity_313
     refine ⟨hHcard, ?_, ?_⟩
     · calc (Q : ℝ) ^ 20 * S.lamBinEntropy_2 ≤ (Q : ℝ) ^ 20 * (24 * J ^ 5) := by gcongr

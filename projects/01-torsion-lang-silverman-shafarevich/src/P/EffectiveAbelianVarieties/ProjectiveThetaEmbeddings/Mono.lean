@@ -45,8 +45,8 @@ theorem mono {K : Ground} [NumberField K] {A : AbelianVariety K} {ω : TopFormMo
 end CanonicalHeights.P.ValuationSubmonoidCondition
 
 open Module NumberField CanonicalHeights.P.ValuationSubmonoidCondition in
-theorem CanonicalHeights.P.rel (canonicalHeights_40 : CanonicalHeights.ElimInrDimCondition) (canonicalHeights_42 : CanonicalHeights.GroundNumberFieldCondition_17) (canonicalHeights_17 : CanonicalHeights.LogFinrankCondition) (evalEqFderiv : CanonicalHeights.SubringCharZeroCondition) (canonicalHeights_29 : CanonicalHeights.DimGeneratesCondition) (supportLeLog : CanonicalHeights.DimGeneratesCondition_2) (canonicalHeights_30 : CanonicalHeights.DimTopFormModelCondition) (can : CanonicalHeights.HeightCanonCondition)
-    (reg : CanonicalHeights.IsOfFinAddOrderLinearIndependent) (canonicalHeights_32 : CanonicalHeights.GroundAbelianVarietyCondition_3) (canonicalHeights_6 : CanonicalHeights.FactorialAckCondition) (canonicalHeights_23 : CanonicalHeights.AckCondition_3) (he : CanonicalHeights.supportMonomial_2) (hk : CanonicalHeights.YPairCondition) (pts : CanonicalHeights.FamIsAlgClosedCondition) (derivationEqTop : CanonicalHeights.AlgebraicNumbersIsAlgebraicCondition)
+theorem CanonicalHeights.P.rel (canonicalHeights_40 : CanonicalHeights.ElimInrDimCondition) (canonicalHeights_42 : CanonicalHeights.GroundNumberFieldCondition_17) (canonicalHeights_17 : CanonicalHeights.LogFinrankCondition) (argumentInProof_463 : CanonicalHeights.SubringCharZeroCondition) (canonicalHeights_29 : CanonicalHeights.DimGeneratesCondition) (supportLeLog : CanonicalHeights.DimGeneratesCondition_2) (canonicalHeights_30 : CanonicalHeights.DimTopFormModelCondition) (can : CanonicalHeights.HeightCanonCondition)
+    (reg : CanonicalHeights.IsOfFinAddOrderLinearIndependent) (canonicalHeights_32 : CanonicalHeights.GroundAbelianVarietyCondition_3) (canonicalHeights_6 : CanonicalHeights.FactorialAckCondition) (canonicalHeights_23 : CanonicalHeights.AckCondition_3) (he : CanonicalHeights.supportMonomial_2) (hk : CanonicalHeights.YPairCondition) (argumentInProof_498 : CanonicalHeights.FamIsAlgClosedCondition) (derivationEqTop : CanonicalHeights.AlgebraicNumbersIsAlgebraicCondition)
     (fd : ExplicitAbelianVarieties.RelativeFormImpl.ValuationIdentityCondition_2) : CanonicalHeights.MvPolynomialCardCondition := by
   intro completionIdentity_16 completionIdentity K _ A m c g0Impl
   obtain ⟨s, z, z1Impl, z2Impl, powMemAddSubmonoid⟩ := canonicalHeights_40 K A m c
@@ -59,8 +59,8 @@ theorem CanonicalHeights.P.rel (canonicalHeights_40 : CanonicalHeights.ElimInrDi
   obtain ⟨n, n0, ln, law, aevalNeEval⟩ := @canonicalHeights_17 s.e.toAlgebra _ _ s.k _ z z2Impl M0.ne' dvd_rfl f free
   have rep := z.addSubgroupInProof_4
   rw [z1Impl] at free dep law aevalNeEval rep
-  obtain ⟨comapIffValuation⟩ := evalEqFderiv K A m c s f n n0 free dep law aevalNeEval
-  obtain ⟨-, T, _, x, τ, ρ, pt⟩ := pts _ s.e s.W s.κ s.ε s.θ s.minpolyIdentity
+  obtain ⟨comapIffValuation⟩ := argumentInProof_463 K A m c s f n n0 free dep law aevalNeEval
+  obtain ⟨-, T, _, x, τ, ρ, pt⟩ := argumentInProof_498 _ s.e s.W s.κ s.ε s.θ s.minpolyIdentity
   obtain ⟨Z, y1Impl, y2, hRLeY, maxInProof, ofRealInv, hAddEqCastAdd, hMulEqCastMul, hPowEqPowMul_4, hAevalIdentityEqMinpolyIdentity_2⟩ := contDiffAtEqFderiv_2 canonicalHeights_6.1 canonicalHeights_6.2.1 canonicalHeights_6.2.2.1 canonicalHeights_6.2.2.2.2.1 gp d0 s.fd.2
     (derivationEqTop K A m c s T x τ ρ pt g0Impl).le.1 (notInPrime.ackBound_6 A.dim) ((canonicalHeights_23 A.dim).1 gp).2.1 ((canonicalHeights_23 A.dim).2 _ d0)
   have last : ∀ t : ℝ, GeneratesInProof {P | c.canonInProof P ≤ t} → Poly.Over A (((2 * finrank ℚ K) ^ ack 32 A.dim : ℕ) * t) := fun t G => by
@@ -78,12 +78,12 @@ theorem CanonicalHeights.P.rel (canonicalHeights_40 : CanonicalHeights.ElimInrDi
           ((Finset.dvd_prod_of_mem (fun w : IsDedekindDomain.HeightOneSpectrum (𝓞 K) => Ideal.absNorm w.asIdeal) q).mul_left _))
           (Ideal.absNorm_mem _))
         have nd : ∀ n : ℕ, (n : 𝓞 K) ∉ w.asIdeal → ¬ p ∣ n := fun n a d => a ((h1 _).2 (by simpa using (v3 n).1 d))
-        have totalDegreeIffEval : ∀ n : ℕ, ¬ p ∣ n → (n : 𝓞 K) ∉ w.asIdeal := fun n a q => by
+        have argumentInProof_518 : ∀ n : ℕ, ¬ p ∣ n → (n : 𝓞 K) ∉ w.asIdeal := fun n a q => by
           have q1Impl : ‖e n‖ < 1 := by simpa using (h1 _).1 q
           rw [← v2, (v3 n).2 a] at q1Impl
           exact lt_irrefl _ q1Impl
         exact powMemAddSubmonoid (overSpec le_rfl (AlgEquiv.ofRingEquiv (f := γ.toRingEquiv) hγ)) p hp.out (fun q => nd _ hw (q.mul_right _))
-          (fun n P a b => g1 w hAsIdealIdentity γ hγ ⟨p, hp, e, h1, h2⟩ n P (totalDegreeIffEval n a) b) fun n ζ a b =>
+          (fun n P a b => g1 w hAsIdealIdentity γ hγ ⟨p, hp, e, h1, h2⟩ n P (argumentInProof_518 n a) b) fun n ζ a b =>
             castZeroMapZeroEq v v1 ((v3 n).2 a) (η := γ ζ) b (by rw [← map_pow, b, map_one]) fun q => by
               rw [v2] at q ⊢
               exact h2 ζ q

@@ -15,7 +15,7 @@ theorem encodableEncodeBoundedDegree {n : ℕ} {K : intermediateFieldInProof_5} 
     (int : IsIntegral ℤ (encodableEncode β δ)) (E b : ℕ) :
     (∀ x ∈ explicitConstantsForm_9 T E δ b, ∃ A : OverSpecGrpData K, AlgebraicNumbersFixedClassesPadic b (encodableEncode β δ) A ∧
       XIdentityGetCondition (x.subInProof_8 β) A) ∧
-      (BoundedDegreeImpl (b + n) (factorialNatAbs T δ b) (towerConstFactorial (b + n) (factorialNatAbs T δ b) E) →
+      (AbelianSearchBounds (b + n) (factorialNatAbs T δ b) (towerConstFactorial (b + n) (factorialNatAbs T δ b) E) →
         ∀ A : OverSpecGrpData K, AlgebraicNumbersFixedClassesPadic b (encodableEncode β δ) A → ∃ x ∈ explicitConstantsForm_9 T E δ b,
           XIdentityGetCondition (x.subInProof_8 β) A) := by
   unfold explicitConstantsForm_9

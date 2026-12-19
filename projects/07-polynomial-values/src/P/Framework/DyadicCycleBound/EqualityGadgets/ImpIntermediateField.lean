@@ -27,7 +27,7 @@ theorem impIntermediateField (h : PermCondition_2) (x : ℕ) : ∃ n₀ β K : �
   obtain ⟨B, hG, hB⟩ := existsValuationConditionSpec (I := fun y : Fin 4 → Fin (2 ^ n) => y 0 = y 2 ∧ y 1 = y 3)
     (H C C' n hC h1 (by omega)) (add_mul ..).le
   have h3 : b₀ + 11 ≤ n / (6 * (x + 1)) := (Nat.le_div_iff_mul_le (by omega)).2 (by rw [mul_comm]; omega)
-  refine mvPowerSeries_6.specHC hG hB hC hC' (b := n / (6 * (x + 1))) (by omega) (Nat.mul_div_le ..) ?_ rfl
+  refine MaskGadgets.specHC hG hB hC hC' (b := n / (6 * (x + 1))) (by omega) (Nat.mul_div_le ..) ?_ rfl
   have h4 := hb (n / (6 * (x + 1))) (by omega)
   have h5 := Nat.lt_mul_div_succ n (show 0 < 6 * (x + 1) by omega)
   generalize n / (6 * (x + 1)) = b at *

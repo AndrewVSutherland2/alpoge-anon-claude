@@ -237,7 +237,7 @@ def arithmeticAbelianHeights_14 (g a b : ℕ) (a₀ : 𝒞.θ) (c : Bool) (P : �
 
 end depthInProof_25
 
-section BirationalData
+section Auxiliary
 
 variable {𝒞 : Cone} {d₀ d' : ℕ}
 
@@ -297,7 +297,7 @@ def ConePrimeCondition_7 : Prop :=
       (∀ σ, ∃ f, ev (ResidueGeometry.PrimeFieldClosure p) _ (frameEval true x (ρ σ)) (P f) ≠ 0) →
       ev (ResidueGeometry.PrimeFieldClosure p) _ x R ≠ 0
 
-end BirationalData
+end Auxiliary
 
 section Splitting
 

@@ -1,5 +1,5 @@
 import P.LocalDegreesAtPrimes.ImageDefectSums.PrimesStepCondition
-import P.Framework.ArakelovDegreeBounds.FiltrationHeights.PowLeAdd
+import P.Framework.ArakelovDegreeBounds.FiltrationHeights.GraphMatrix
 import P.Framework.ArakelovDegreeBounds.FiltrationHeights.TruncTerm
 
 open scoped NNReal BigOperators

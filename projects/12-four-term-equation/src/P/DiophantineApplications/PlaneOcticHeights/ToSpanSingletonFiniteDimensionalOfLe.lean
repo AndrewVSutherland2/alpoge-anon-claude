@@ -1,17 +1,17 @@
 import P.DiophantineApplications.PlaneOcticHeights.LogHeightBound
-import P.DiophantineApplications.PlaneOcticHeights.ArithmeticCondition
+import P.DiophantineApplications.PlaneOcticHeights.NondegeneratePowerSumHeightBound
 
 namespace Arithmetic.PlaneOctic
 open Corollaries
 
-theorem algebraMapIff : UnivGcdCondition := SubIffFamCondition.boxConditionLeAck
+theorem algebraMapIff : FourTermHeightAlternative := FourTermHeightBounds.isExceptionalEighthPowers_or_logHeight_le_ack
 
-theorem dualNumber_3 : NormedAddCommGroupInnerProduct := fun _ _ _ N h7 h8Impl c x p => SubIffFamCondition.logHeightBound_59 N h7 h8Impl c x p
+theorem dualNumber_3 : NondegeneratePowerSumHeightBound := fun _ _ _ N h7 h8Impl c x p => FourTermHeightBounds.logHeightBound_59 N h7 h8Impl c x p
 
-theorem low : SubmoduleCondition := fun k L _ _ _ _ _ h g => SubIffFamCondition.corollariesCurvesArithmeticHstep k L h g (FourTermFunctionFields.EdivSelfZmultiplesEqClosureTheory.pointsInProof_6 h)
+theorem low : SubmoduleCondition := fun k L _ _ _ _ _ h g => FourTermHeightBounds.corollariesCurvesArithmeticHstep k L h g (FourTermFunctionFields.EdivSelfZmultiplesEqClosureTheory.pointsInProof_6 h)
 
 theorem idealIdentity_8 : PadicValuationGraphs.CharZeroTrdegCondition :=
-  SubIffFamCondition.natDegreeNatDegreeXPowSubC (Curves.corollariesCurves_3 Curves.corollariesCurves Curves.hspanLinearMap (Curves.linearMapToSpanSingleton Curves.hspanLinearMap)).1
+  FourTermHeightBounds.natDegreeNatDegreeXPowSubC (Curves.corollariesCurves_3 Curves.corollariesCurves Curves.hspanLinearMap (Curves.linearMapToSpanSingleton Curves.hspanLinearMap)).1
 
 theorem curvesCorollariesCurves : CharZeroFiniteDimensionalCondition_11 := by
   intro k L _ _ _ _ h

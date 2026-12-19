@@ -1,7 +1,7 @@
 module
 
 public import P.MetricUltralimits.UltraproductsAndIdempotents.SubalgebraSubalgebraEnd
-public import P.AbcPolynomialMethod.WittGroupRepresentations.AffineHeight
+public import P.AbcPolynomialMethod.WittGroupRepresentations.WittMonomialWeightsAndLifts
 
 @[expose] public section
 
@@ -13,7 +13,7 @@ open FiniteMassSubmoduleSystem SubmoduleSystem
 
 abbrev intermediateFieldAlgebraicClosure (p : ℕ) [Fact p.Prime] : Type := AlgebraicClosure (ZMod p)
 
-section CoeffCondition
+section Auxiliary
 variable {B : Type} [Fintype B]
 abbrev subringInProof (B : Type) : Type := B → ℝ × ℝ
 def existsCastSubmatrix (j : B → ℕ) (κ : ℝ) : Measure (subringInProof B) := Measure.pi fun β =>
@@ -60,7 +60,7 @@ end IdealIndRenameBindData
 
 def CoeffEvalCondition (τ : B → ℝ) (c N : ℝ) : Set (B → ℝ) := {x | (∀ β, 0 ≤ x β) ∧ ∑ β, x β < N ∧ ∑ β, τ β * x β ≤ c}
 def coeffCondition (B : Type) [Fintype B] (N : ℝ) : Set (B → ℝ) := CoeffEvalCondition 0 0 N
-end CoeffCondition
+end Auxiliary
 
 section Geometry
 variable {B : Type} [Fintype B] [DecidableEq B] (p : ℕ) [Fact p.Prime]
@@ -88,7 +88,7 @@ abbrev idealSpan {A : Type} [Ring A] [Algebra (intermediateFieldAlgebraicClosure
 
 namespace MatrixMvPolynomialMatrixZeroLocus
 variable {Ω : FiniteMassSubmoduleSystem.{0} (intermediateFieldAlgebraicClosure p)} {κ : ℝ} (X : MatrixMvPolynomialMatrixZeroLocus p Ω j κ)
-def e : Set (subringInProof B) → Ω.toSubmoduleSystem.subalgebraEnd := (submoduleSystemLeS X.C).choose
+def e : Set (subringInProof B) → Ω.toSubmoduleSystem.subalgebraEnd := (exists_cellEndomorphisms X.C).choose
 def maxIdentity (D : ℕ) (k : B → ℤ) : Set (subringInProof B) := {ω | ∀ β, ⌊(ω β).1 * (p : ℝ) ^ D⌋ = k β}
 def M (P : IdealIndRenameBindData) : Ω.Sub Unit := X.C.cell P.subringInProof_28
 def idealMvPowerSeries (P : IdealIndRenameBindData) : Ω.Sub Unit := X.C.cell P.subringInProof_50

@@ -103,12 +103,12 @@ private theorem CardMonomialCondition.normLeEval {k B D : ℕ} {p : MvPolynomial
     fun m => ?_⟩
   · rw [Finsupp.sum_fintype _ _ (fun _ => rfl), Fin.sum_univ_two]
     exact hd i
-  · have differentiableOnEqExp : Real.log 2 ≤ 1 := Real.log_two_lt_d9.le.trans (by norm_num)
+  · have argumentInProof_397 : Real.log 2 ≤ 1 := Real.log_two_lt_d9.le.trans (by norm_num)
     rw [coeff_sum]
     simp only [coeff_monomial]
     refine (sumLeCard_2 _ _).trans ?_
     calc ∑ i, (ht (if d i = m then c i else 0) + Real.log 2) ≤ ∑ _i : ι, ((B : ℝ) + 1) := by
-          refine Finset.sum_le_sum fun i _ => add_le_add ?_ differentiableOnEqExp
+          refine Finset.sum_le_sum fun i _ => add_le_add ?_ argumentInProof_397
           split_ifs
           exacts [hc i, by simp]
       _ ≤ k * ((B : ℝ) + 1) := by
@@ -172,15 +172,15 @@ theorem liftCondition_163 : LiftCondition_101 := by
   have h := hG.1
   have c1 : 1 ≤ G^[2] g := le_trans (by norm_num) (h.powBoundInProof_7 g)
   have c2 : 2 ≤ G^[2] g := le_trans (by norm_num) (h.powBoundInProof_7 g)
-  have hg : g ≤ G^[2] g := h.bLePow 2 g
-  have hK : (g + 1) ^ 2 ≤ G^[4] g := h.derivIdealSheafIterate_pow_le (h.add_memInProof hg c1) (h.up c2 (by norm_num))
-  have hGenusEqG : ((g + 1) ^ 2) ^ g ≤ G^[5] g := h.derivIdealSheafIterate_pow_le hK (h.up hg (by norm_num))
+  have hg : g ≤ G^[2] g := h.le_iterate 2 g
+  have hK : (g + 1) ^ 2 ≤ G^[4] g := h.pow_le_iterate_succ (h.add_le_iterate_succ hg c1) (h.up c2 (by norm_num))
+  have hGenusEqG : ((g + 1) ^ 2) ^ g ≤ G^[5] g := h.pow_le_iterate_succ hK (h.up hg (by norm_num))
   have hA : (g + 1) ^ 2 * (((g + 1) ^ 2) ^ g * ((g + 1) ^ 2) ^ g) ≤ G^[7] g :=
-    h.mulLeMax (h.up hK (by norm_num)) (h.mulLeMax hGenusEqG hGenusEqG)
-  have hgg : g * g + g * g ≤ G^[4] g := h.add_memInProof (h.mulLeMax hg hg) (h.mulLeMax hg hg)
+    h.mul_le_iterate_succ (h.up hK (by norm_num)) (h.mul_le_iterate_succ hGenusEqG hGenusEqG)
+  have hgg : g * g + g * g ≤ G^[4] g := h.add_le_iterate_succ (h.mul_le_iterate_succ hg hg) (h.mul_le_iterate_succ hg hg)
   have hB : g + (g * g + g * g) + 1 ≤ G^[6] g :=
-    h.add_memInProof (h.add_memInProof (h.up hg (by norm_num)) hgg) (h.up c1 (by norm_num))
-  have hX := hG.le (h.mulLeMax hA (h.up hB (by norm_num))) (by norm_num : 8 ≤ 99)
+    h.add_le_iterate_succ (h.add_le_iterate_succ (h.up hg (by norm_num)) hgg) (h.up c1 (by norm_num))
+  have hX := hG.le (h.mul_le_iterate_succ hA (h.up hB (by norm_num))) (by norm_num : 8 ≤ 99)
   have hToRealEqENNReal : 0 < (g + 1) ^ 2 * (((g + 1) ^ 2) ^ g * ((g + 1) ^ 2) ^ g) := by positivity
   refine ⟨hsum.1.trans (le_trans ?_ hX), fun m => (hsum.2 m).trans ?_⟩
   · exact le_trans (by omega) (Nat.le_mul_of_pos_left _ hToRealEqENNReal)

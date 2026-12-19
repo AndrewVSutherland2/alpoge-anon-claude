@@ -1,5 +1,5 @@
 module
-public import P.ResidueBoxFamilies.GaloisShiftParameters.ArtinLSeries2
+public import P.ResidueBoxFamilies.GaloisShiftParameters.ModulusExponentRaising
 public import P.ResidueBoxFamilies.OrderReduction.ElimBoundHRData
 
 @[expose] public section
@@ -129,7 +129,7 @@ theorem sqrtBound_70 {x A ε o T Φ F c c' w oneMemPow : ℝ} (castInProof_2 a :
   have decayLog := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right castAddCard hSymIdentity_3) (Real.sqrt_nonneg Φ)
   linarith
 
-theorem artinLSeries_56 {H T : ℝ} {ω : ZeroFreeHalfPlane.TotalDegreeRegularCondition} (hT : 10 ^ 12 ≤ T) (hH : T ^ 3 ≤ H) (hΛ : (H * T) ^ 280 ≤ ω.Λ) :
+theorem elimBoundHRData_of_le {H T : ℝ} {ω : ZeroFreeHalfPlane.TotalDegreeRegularCondition} (hT : 10 ^ 12 ≤ T) (hH : T ^ 3 ≤ H) (hΛ : (H * T) ^ 280 ≤ ω.Λ) :
     ArtinLSeries.FamilyOperations.ElimBoundHRData ((H * T) ^ 2) T (1 / T) := by
   have coefficientNormInProof : (1 : ℝ) ≤ T := le_trans (by norm_num) hT
   have hT0Impl : (0 : ℝ) < T := by linarith

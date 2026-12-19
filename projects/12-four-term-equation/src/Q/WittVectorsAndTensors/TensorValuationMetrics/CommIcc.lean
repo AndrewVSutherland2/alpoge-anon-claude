@@ -24,17 +24,17 @@ lemma inrBound (h : Spec K Z D) : ∃ (Y : Type) (E : Y → Y → ℝ) (i : Z �
   refine ⟨Y, E, i, m, hZImpl, hi, m1, fun x v r hr r' hr' => le_antisymm (prodEqMul x v r hr r' hr') ?_⟩
   have a1 := (m1 x v r hr).1; have a2 := (m1 x v r' hr').1
   rw [hi] at a1 a2
-  rw [← abs_of_nonneg (I.pairedWronskianRatio h x v), ← abs_mul, abs_le]
+  rw [← abs_of_nonneg (I.nonnegativeInProof h x v), ← abs_mul, abs_le]
   constructor <;> linarith [I.triImpl hZImpl (i x) (m x v r) (m x v r'), I.triImpl hZImpl (i x) (m x v r') (m x v r),
     I.comm hZImpl (m x v r) (m x v r')]
 
 lemma cat (h : Spec K Z D) {x v r c} (hr : r ∈ Set.Icc (0:ℝ) 1) (e : M.IsPrimeTrdegCondition D x v r c) (z) :
     D c z ^ 2 ≤ (1 - r) * D x z ^ 2 + r * D v z ^ 2 - r * (1 - r) * D x v ^ 2 := by
   have I := specInProof_7 K
-  rcases (I.pairedWronskianRatio h x v).eq_or_lt with analyticAtInProof | analyticAtInProof
+  rcases (I.nonnegativeInProof h x v).eq_or_lt with analyticAtInProof | analyticAtInProof
   · rw [M.IsPrimeTrdegCondition, ← analyticAtInProof, mul_zero, mul_zero] at e
-    have a := pow_le_pow_left₀ (I.pairedWronskianRatio h ..) ((I.triImpl h c x z).trans_eq (by rw [I.comm h c, e.1, zero_add])) 2
-    have b := pow_le_pow_left₀ (I.pairedWronskianRatio h ..) ((I.triImpl h c v z).trans_eq (by rw [e.2, zero_add])) 2
+    have a := pow_le_pow_left₀ (I.nonnegativeInProof h ..) ((I.triImpl h c x z).trans_eq (by rw [I.comm h c, e.1, zero_add])) 2
+    have b := pow_le_pow_left₀ (I.nonnegativeInProof h ..) ((I.triImpl h c v z).trans_eq (by rw [e.2, zero_add])) 2
     rw [← analyticAtInProof]; nlinarith [hr.1, hr.2]
   obtain ⟨Y, E, i, m, hY, hi, m1, prodEqMul⟩ := inrBound h
   have eq : ∀ s ∈ Set.Icc (0:ℝ) 1, ∀ c, M.IsPrimeTrdegCondition D x v s c → E (m x v s) (i z) = D c z := fun s hs c e => by

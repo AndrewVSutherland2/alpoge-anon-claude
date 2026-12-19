@@ -39,7 +39,7 @@ lemma hasLineDerivAtGtConj (χ : (Fin n → ℂ) → ℝ) (b h : (Fin n → ℂ)
     simp only [D, zero_smul, add_zero, Pi.mul_apply, hs]
     ring
 
-lemma siegelGtAeval {s : Set (Fin n → ℂ)} {w : Fin n → ℂ} (u : Fin n → ℂ) (hs : s ∈ 𝓝 w) :
+lemma eventually_add_smul_mem {s : Set (Fin n → ℂ)} {w : Fin n → ℂ} (u : Fin n → ℂ) (hs : s ∈ 𝓝 w) :
     ∀ᶠ t in 𝓝 (0 : ℝ), w + t • u ∈ s := by
   have hc : Continuous (fun t : ℝ => w + t • u) := by fun_prop
   have := hc.tendsto 0
@@ -48,7 +48,7 @@ lemma siegelGtAeval {s : Set (Fin n → ℂ)} {w : Fin n → ℂ} (u : Fin n →
 
 lemma hasLineDerivAtGtConj_2 (l : Fin n) (U C : Set (Fin n → ℂ)) (χ : (Fin n → ℂ) → ℝ)
     (b h : (Fin n → ℂ) → ℂ) (u : Fin n → ℂ) (hu : ∀ i, i ≠ l → u i = 0) (hU : IsOpen U)
-    (hC : IsCompact C) (hCUImpl : C ⊆ U) (hχ : ContDiffOn ℝ 1 χ U) (hValueEqZero_20 : ∀ w ∈ U \ C, χ w = 0)
+    (hC : IsCompact C) (hCUImpl : C ⊆ U) (hχ : ContDiffOn ℝ 1 χ U) (argumentInProof_422 : ∀ w ∈ U \ C, χ w = 0)
     (hb : ContDiffOn ℂ 1 b U) (hh : ContDiffOn ℂ 1 h U) (w : Fin n → ℂ) :
     HasLineDerivAt ℝ (U.indicator fun w => (χ w : ℂ) * b w * conj (h w) / elimInr_4 l w)
       (U.indicator (fun w => D χ b h u w / elimInr_4 l w) w) w u := by
@@ -62,20 +62,20 @@ lemma hasLineDerivAtGtConj_2 (l : Fin n) (U C : Set (Fin n → ℂ)) (χ : (Fin 
       ((hh.differentiableOn one_ne_zero).differentiableAt hn)
     unfold HasLineDerivAt at hG
     refine (hG.div_const (elimInr_4 l w)).congr_of_eventuallyEq ?_
-    filter_upwards [siegelGtAeval u hn] with t ht
+    filter_upwards [eventually_add_smul_mem u hn] with t ht
     rw [indicator_of_mem ht, elimInrIdentity_15 l w u hu]
   · rw [indicator_of_notMem hw]
     have hwCImpl : w ∉ C := fun h => hw (hCUImpl h)
     refine (hasDerivAt_const (0 : ℝ) (0 : ℂ)).congr_of_eventuallyEq ?_
-    filter_upwards [siegelGtAeval u (hC.isClosed.isOpen_compl.mem_nhds hwCImpl)] with t ht
+    filter_upwards [eventually_add_smul_mem u (hC.isClosed.isOpen_compl.mem_nhds hwCImpl)] with t ht
     by_cases htU : w + t • u ∈ U
-    · rw [indicator_of_mem htU, hValueEqZero_20 _ ⟨htU, ht⟩]
+    · rw [indicator_of_mem htU, argumentInProof_422 _ ⟨htU, ht⟩]
       simp
     · rw [indicator_of_notMem htU]
 
 lemma continuousOnEqZero (U C : Set (Fin n → ℂ)) (χ : (Fin n → ℂ) → ℝ) (b h : (Fin n → ℂ) → ℂ)
     (u : Fin n → ℂ) (hU : IsOpen U) (hC : IsCompact C) (hχ : ContDiffOn ℝ 1 χ U)
-    (hValueEqZero_20 : ∀ w ∈ U \ C, χ w = 0) (hb : ContDiffOn ℂ 1 b U) (hh : ContDiffOn ℂ 1 h U) :
+    (argumentInProof_422 : ∀ w ∈ U \ C, χ w = 0) (hb : ContDiffOn ℂ 1 b U) (hh : ContDiffOn ℂ 1 h U) :
     ContinuousOn (D χ b h u) U ∧ ∀ w ∈ U \ C, D χ b h u w = 0 := by
   constructor
   · have h1 := (hχ.continuousOn_fderiv_of_isOpen hU le_rfl).clm_apply
@@ -92,9 +92,9 @@ lemma continuousOnEqZero (U C : Set (Fin n → ℂ)) (χ : (Fin n → ℂ) → �
   · intro w hw
     have hloc : χ =ᶠ[𝓝 w] fun _ => (0 : ℝ) := by
       filter_upwards [(hU.inter hC.isClosed.isOpen_compl).mem_nhds hw] with x hx
-      exact hValueEqZero_20 x hx
+      exact argumentInProof_422 x hx
     have hd : fderiv ℝ χ w = 0 := by rw [hloc.fderiv_eq]; simp
-    simp [D, hd, hValueEqZero_20 w hw]
+    simp [D, hd, argumentInProof_422 w hw]
 
 lemma integralEqZero_9 (f f' : (Fin n → ℂ) → ℂ) (u : Fin n → ℂ) (hf : Integrable f)
     (hf' : Integrable f') (hd : ∀ x, HasLineDerivAt ℝ f (f' x) x u) : ∫ x, f' x = 0 := by
@@ -107,7 +107,7 @@ lemma integralEqZero_9 (f f' : (Fin n → ℂ) → ℂ) (u : Fin n → ℂ) (hf 
 end continuousOnIntegrable
 
 theorem continuousOnIntegrable : IsCMConditionSchemeSettingCondition := by
-  intro qParamInProof_5 n U C χ b h l hU hC hCUImpl hχ hValueEqZero_20 hb hh
+  intro qParamInProof_5 n U C χ b h l hU hC hCUImpl hχ argumentInProof_422 hb hh
   have hint : ∀ g : (Fin n → ℂ) → ℂ, ContinuousOn g U → (∀ w ∈ U \ C, g w = 0) →
       MeasureTheory.Integrable (U.indicator fun w => g w / elimInr_4 l w) := fun g hg hg0 =>
     (MeasureTheory.integrable_indicator_iff hU.measurableSet).2 (qParamInProof_5 n U C g l hU hC hCUImpl hg hg0)
@@ -119,22 +119,22 @@ theorem continuousOnIntegrable : IsCMConditionSchemeSettingCondition := by
       have h6Impl := hh.continuousOn
       fun_prop
     · intro w hw
-      simp [hValueEqZero_20 w hw]
+      simp [argumentInProof_422 w hw]
   have key : ∀ u : Fin n → ℂ, (∀ i, i ≠ l → u i = 0) →
       ∫ w, U.indicator (fun w => continuousOnIntegrable.D χ b h u w / elimInr_4 l w) w = 0 := by
     intro u hu
-    obtain ⟨hc, h0⟩ := continuousOnIntegrable.continuousOnEqZero U C χ b h u hU hC hχ hValueEqZero_20 hb hh
+    obtain ⟨hc, h0⟩ := continuousOnIntegrable.continuousOnEqZero U C χ b h u hU hC hχ argumentInProof_422 hb hh
     exact continuousOnIntegrable.integralEqZero_9 _ _ u hF (hint _ hc h0)
-      (continuousOnIntegrable.hasLineDerivAtGtConj_2 l U C χ b h u hu hU hC hCUImpl hχ hValueEqZero_20 hb hh)
+      (continuousOnIntegrable.hasLineDerivAtGtConj_2 l U C χ b h u hu hU hC hCUImpl hχ argumentInProof_422 hb hh)
   set e : Fin n → ℂ := Pi.single l 1 with he
   have he0 : ∀ i, i ≠ l → e i = 0 := fun i hi => by simp [he, hi]
   have hMulEqMulNonneg_34 : ∀ i, i ≠ l → (Complex.I • e) i = 0 := fun i hi => by simp [he, hi]
   have SubDegCondition := key e he0
   have countInProof := key (Complex.I • e) hMulEqMulNonneg_34
-  have hi1 := hint _ (continuousOnIntegrable.continuousOnEqZero U C χ b h e hU hC hχ hValueEqZero_20 hb hh).1
-    (continuousOnIntegrable.continuousOnEqZero U C χ b h e hU hC hχ hValueEqZero_20 hb hh).2
-  have hi2Impl := hint _ (continuousOnIntegrable.continuousOnEqZero U C χ b h (Complex.I • e) hU hC hχ hValueEqZero_20 hb hh).1
-    (continuousOnIntegrable.continuousOnEqZero U C χ b h (Complex.I • e) hU hC hχ hValueEqZero_20 hb hh).2
+  have hi1 := hint _ (continuousOnIntegrable.continuousOnEqZero U C χ b h e hU hC hχ argumentInProof_422 hb hh).1
+    (continuousOnIntegrable.continuousOnEqZero U C χ b h e hU hC hχ argumentInProof_422 hb hh).2
+  have hi2Impl := hint _ (continuousOnIntegrable.continuousOnEqZero U C χ b h (Complex.I • e) hU hC hχ argumentInProof_422 hb hh).1
+    (continuousOnIntegrable.continuousOnEqZero U C χ b h (Complex.I • e) hU hC hχ argumentInProof_422 hb hh).2
   rw [← MeasureTheory.integral_indicator hU.measurableSet]
   have hptImpl : ∀ w, U.indicator (fun w => ((χ w : ℂ) * fderiv ℂ b w e + endInProof_2 χ w e * b w) *
       starRingEnd ℂ (h w) / elimInr_4 l w) w =

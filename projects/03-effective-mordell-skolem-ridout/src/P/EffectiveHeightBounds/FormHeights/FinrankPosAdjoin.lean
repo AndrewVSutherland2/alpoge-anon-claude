@@ -31,18 +31,18 @@ private theorem discrIntegralBasis {ι : Type} [Fintype ι] [DecidableEq ι]
     (b : Basis ι ℚ F) (hb : ∀ i, IsIntegral ℤ (b i)) :
     |(discr F : ℚ)| ≤ |Algebra.discr ℚ b| := by
   let e := (integralBasis F).indexEquiv b
-  let constantZeroImpl := (integralBasis F).reindex e
+  let argumentInProof_141 := (integralBasis F).reindex e
   let Q : Matrix ι ι ℤ := fun i j =>
     (RingOfIntegers.basis F).repr (⟨b j, hb j⟩ : 𝓞 F) (e.symm i)
-  have hP : constantZeroImpl.toMatrix b = Q.map (algebraMap ℤ ℚ) := by
+  have hP : argumentInProof_141.toMatrix b = Q.map (algebraMap ℤ ℚ) := by
     ext i j
     rw [Basis.toMatrix_apply, Basis.repr_reindex_apply, Matrix.map_apply]
     exact integralBasis_repr_apply (K := F) ⟨b j, hb j⟩ (e.symm i)
-  have h1 := Algebra.discr_of_matrix_vecMul (A := ℚ) (⇑constantZeroImpl) (constantZeroImpl.toMatrix b)
-  rw [constantZeroImpl.toMatrix_map_vecMul b] at h1
-  have h2 : Algebra.discr ℚ constantZeroImpl = (discr F : ℚ) := by
+  have h1 := Algebra.discr_of_matrix_vecMul (A := ℚ) (⇑argumentInProof_141) (argumentInProof_141.toMatrix b)
+  rw [argumentInProof_141.toMatrix_map_vecMul b] at h1
+  have h2 : Algebra.discr ℚ argumentInProof_141 = (discr F : ℚ) := by
     rw [coe_discr, Basis.coe_reindex, Algebra.discr_reindex]
-  have hdetImpl : (constantZeroImpl.toMatrix b).det = (Q.det : ℚ) := by
+  have hdetImpl : (argumentInProof_141.toMatrix b).det = (Q.det : ℚ) := by
     rw [hP, ← RingHom.mapMatrix_apply, ← RingHom.map_det]
     rfl
   have hQ : Q.det ≠ 0 := by
@@ -453,7 +453,7 @@ theorem finrankPosAdjoin : ComputableCondition_8 arithmeticAbelianHeights_16 := 
     push_cast at h4
     exact h4.trans h2
   have hH0 : 0 < H := zero_lt_one.trans_le hH
-  have differentiableOnEqExp : Real.log |(discr F : ℝ)| ≤
+  have argumentInProof_397 : Real.log |(discr F : ℝ)| ≤
       2 * (Real.log ((m + 1).factorial : ℝ) + ((m + 1 : ℝ) * m) * Real.log H) := by
     calc Real.log |(discr F : ℝ)|
         ≤ Real.log ((((m + 1).factorial : ℝ) * (H ^ m) ^ (m + 1)) ^ 2) := Real.log_le_log hD h3

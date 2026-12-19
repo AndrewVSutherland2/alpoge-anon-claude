@@ -11,7 +11,7 @@ open scoped Polynomial.Bivariate
 
 namespace Arithmetic.CurveReduction
 
-variable {R : Type} [CommRing R] {ν : ProjectiveVarietiesCondition_2 R} {G : ℕ → ℕ} (hG : ValuationCondition G) {i b : ℕ} {σ : DepTauCardDepData}
+variable {R : Type} [CommRing R] {ν : ProjectiveVarietiesCondition_2 R} {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b : ℕ} {σ : DepTauCardDepData}
 include hG
 
 namespace DepTauCardDepData.SizePolyCentreClassesData
@@ -27,12 +27,12 @@ theorem sizeLePow_9 (c : σ.Γ) (t : σ.mvPowerSeries_2) : ν.finsuppEqAdd.size 
   hG.up (ν.sizeLePow_43 hG (h.powBoundInProof_933 hG t) fun _ => hG.up (hx _) (by omega)) (by omega)
 
 theorem sizeLePow_37 (c : σ.Γ) : ν.finsuppEqAdd.size (DepTauCardDepData.arithmeticGtUnit x c) ≤ G^[i + 10] b :=
-  hG.up (ν.sizeLePow_43 hG (hG.add_memInProof (h.powBoundInProof_39 hG) (hG.subalgebraBound (i := i + 1) (by norm_num)))
+  hG.up (ν.sizeLePow_43 hG (hG.add_le_iterate_succ (h.powBoundInProof_39 hG) (hG.subalgebraBound (i := i + 1) (by norm_num)))
     fun _ => hG.up (hx _) (by omega)) (by omega)
 
 theorem sizeLePow_34 (k : Fin 2) (j : Fin 3) (k' : Fin 2) :
     ν.finsuppEqAdd.size (DepTauCardDepData.arithmeticGtCover x k j k') ≤ G^[i + 10] b :=
-  hG.up (ν.sizeLePow_43 hG (hG.succLeCastSucc (hG.mulLeMax (hG.subalgebraBound (i := i + 1) (by norm_num)) (h.powBoundInProof_39 hG)))
+  hG.up (ν.sizeLePow_43 hG (hG.succLeCastSucc (hG.mul_le_iterate_succ (hG.subalgebraBound (i := i + 1) (by norm_num)) (h.powBoundInProof_39 hG)))
     fun _ => hG.up (hx _) (by omega)) (by omega)
 
 end Point
@@ -63,7 +63,7 @@ theorem DPosEtaTopIrredData.SizePolyCentreClassesData.sizeLePow_26 {β : DPosEta
     exact hG.up h.degree (by omega)
   have hs := ν.starRingEndEqPadicAlgCl.infinitePlaceLeLogHeight hG hd fun j _ =>
     ν.sizeLePow_6 hG (hG.up (i := i) (j.isLt.le.trans h.degree) le_rfl) (hy (.coeff j))
-  have hp := ν.starRingEndEqPadicAlgCl.derivIdealSheafIterate_pow_le hG (ν.sizeLePow_4 hG (i := i)) (hG.up h.degree (by omega))
+  have hp := ν.starRingEndEqPadicAlgCl.size_pow_le_iterate_succ hG (ν.sizeLePow_4 hG (i := i)) (hG.up h.degree (by omega))
   exact hG.up (ν.starRingEndEqPadicAlgCl.add_memInProof hG hp (hG.up hs (by omega))) (by omega)
 
 end Arithmetic.CurveReduction

@@ -264,7 +264,7 @@ private theorem existsMatrixSymplecticGroup (g N : ℕ) (hN : 2 ≤ N) :
   set Dc := γ.toBlocks₂₂.map (Int.cast : ℤ → ℂ) with hDrestrict
   set d₁ : Fin g → ℂ := fun i => (((γ.toBlocks₂₁ * γ.toBlocks₂₂ᵀ) i i : ℤ) : ℂ) / 2 with hd₁
   set d₂ : Fin g → ℂ := fun i => (((γ.toBlocks₁₁ * γ.toBlocks₁₂ᵀ) i i : ℤ) : ℂ) / 2 with hd₂
-  obtain ⟨hTs, hAlgebraMapEqBy_10, absoluteValueInProof_13, hPMemSubmoduleDep, hPQ, hNsImpl⟩ := siegelEqMatrix hact hγ hτ
+  obtain ⟨hTs, hAlgebraMapEqBy_10, absoluteValueInProof_13, hPMemSubmoduleDep, hPQ, hNsImpl⟩ := siegel_action_and_invTranspose_eq hact hγ hτ
   obtain ⟨s, hs0, hs⟩ := expIdentity_34 hact haNe
     lamBoundAlgebraMap hγ hτ
   simp only [matrixInProof_244, ← hasCompactSupportInProof_5, ← hBc, ← hCc, ← hDrestrict, ← hd₁, ← hd₂] at absoluteValueInProof_13 hPMemSubmoduleDep hPQ hNsImpl hs hAlgebraMapEqBy_10
@@ -378,7 +378,7 @@ private lemma continuousInProof_50 : Continuous (arithmeticAbelianHeights_19 (g 
   unfold arithmeticAbelianHeights_19
   split_ifs <;> fun_prop
 
-private theorem siegelGt_2 (M : ℕ) (c : CharZeroDerivationRankGermData g M) :
+private theorem continuousOn_theta (M : ℕ) (c : CharZeroDerivationRankGermData g M) :
     ContinuousOn (fun x : Matrix (Fin g) (Fin g) ℂ × (Fin g → ℂ) => expInProof_2 M x.1 x.2 c)
       {x | SiegelImpl x.1} := by
   intro x₀ hx₀
@@ -427,7 +427,7 @@ private lemma continuousAtInProof {γ : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin 
     continuous_fst.matrix_mul continuous_snd
   exact hm.continuousAt.comp (hn.continuousAt.prodMk (continuousAtGt_8 hγ isSymmInProof_32))
 
-private theorem continuousOnSiegel {M : ℕ} (hM : 0 < M)
+private theorem continuousOn_transformationFactor {M : ℕ} (hM : 0 < M)
     {γ : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℤ} (hγ : γ ∈ symplecticGroup (Fin g) ℤ)
     {ε : CharZeroDerivationRankGermData g M → ℂ} (hε : ∀ c, ε c ≠ 0) {S : Matrix (Fin g) (Fin g) ℂ → ℂ}
     (hS : ∀ τ, SiegelImpl τ → ∀ z c,
@@ -439,7 +439,7 @@ private theorem continuousOnSiegel {M : ℕ} (hM : 0 < M)
   have hAddEqAddSubCancel : SiegelImpl τ₀ := isSymmInProof_32
   let c₀ : CharZeroDerivationRankGermData g M := (fun _ => ⟨0, hM⟩, fun _ => ⟨0, hM⟩)
   obtain ⟨z₀, hz₀⟩ := lamBoundAlgebraMap g M τ₀ hAddEqAddSubCancel c₀
-  have hθ := siegelGt_2 M c₀
+  have hθ := continuousOn_theta M c₀
   have hP := continuousAtGt_7 hγ hAddEqAddSubCancel
   have hden : ContinuousWithinAt (fun τ => expInProof_2 M τ z₀ c₀) {τ | SiegelImpl τ} τ₀ :=
     ContinuousWithinAt.comp
@@ -492,7 +492,7 @@ theorem hcongMatrix_2 : MatrixSymplecticGroupCondition_16 := by
     intro τ h
     simp only [S, h, ↓reduceDIte]
     exact (hτ τ h).choose_spec
-  have hSc := continuousOnSiegel hM hγ hε0 (fun τ h => (hS τ h).2)
+  have hSc := continuousOn_transformationFactor hM hγ hε0 (fun τ h => (hS τ h).2)
   have hq : Continuous fun p : Matrix (Fin g) (Fin g) ℂ × (Fin g → ℂ) =>
       exp (Real.pi * I * (p.2 ⬝ᵥ ((γ.toBlocks₂₁.map (Int.cast : ℤ → ℂ))ᵀ * p.1) *ᵥ p.2)) :=
     Complex.continuous_exp.comp (continuous_const.mul (continuous_snd.dotProduct

@@ -7,28 +7,28 @@ open Matrix Complex Set Filter Topology SymplecticEmbeddingZilberPink.B Symplect
 open PureShimura.AutomorphicForms (adjoinEqA Bd cardEqT)
 variable {D : Dt} {Γ : Subgroup (memPts D.n)}
 
-theorem subfieldIff (lv : F.CanonicalHeightsImpl) (fr : SubringAddSubgroupCondition) (ho : CastGtContinuousOnCondition) (le : Γ ≤ D.subMembership 1) : ∃ d : FrameMatrix D.L D.y₀ → ℂ,
+theorem subfieldIff (lv : F.MemCongruenceSubgroupIff) (fr : SubringAddSubgroupCondition) (ho : CastGtContinuousOnCondition) (le : Γ ≤ D.subMembership 1) : ∃ d : FrameMatrix D.L D.y₀ → ℂ,
     (∀ y F, IsFrame D.L D.y₀ y F → d F ≠ 0) ∧ (∀ y ∈ D.X, ∃ F, IsFrame D.L D.y₀ y F) ∧
     (∀ f k, IsForm D.L D.y₀ Γ k f → ∃ φ, (D.OpensDifferentiableAtToMulData φ ∧ matrixInProof_18 D Γ k φ ∧ Bd D k φ) ∧ ∀ y F, IsFrame D.L D.y₀ y F → f F * d F ^ k = φ y) ∧
     ∀ φ k, D.OpensDifferentiableAtToMulData φ → matrixInProof_18 D Γ k φ → Bd D k φ → ∃ f, IsForm D.L D.y₀ Γ k f ∧ ∀ y F, IsFrame D.L D.y₀ y F → f F = φ y / d F ^ k := by
   obtain ⟨B, T, d, c, c0, analyticAtGtPolynomial, ⟨E, e⟩, h⟩ := fr D
-  have zilberPinkConjectureEqToL : ∀ (F : Matrix (Fin D.n) (Fin (PureShimura.complexDimension D.L D.y₀)) ℂ) (u : FlipCondition (PureShimura.complexDimension D.L D.y₀) ℂ), d (F * u :) = d F * u.det := fun F u =>
+  have argumentInProof_167 : ∀ (F : Matrix (Fin D.n) (Fin (PureShimura.complexDimension D.L D.y₀)) ℂ) (u : FlipCondition (PureShimura.complexDimension D.L D.y₀) ℂ), d (F * u :) = d F * u.det := fun F u =>
     (e _).trans (((congrArg det (Matrix.mul_assoc E F u).symm).trans (det_mul _ _)).trans (congrArg (· * _) (e F).symm))
   refine ⟨d, fun y F b => ((h y b.1).2.2.2.2.2 F b).2.elim fun _ w => w.2.2.trans_ne w.1, fun y u => ⟨_, (h y u).1⟩,
     fun f k a => ?_, ?_⟩
   · obtain ⟨C, hC⟩ := a.bdd
     refine ⟨fun y => f (starIdentity_3 D B y), ⟨⟨_, a.holo.differentiableOn.comp (f := fun ξ i j => (D.e2 ξ * of B) i j) (fun ξ _ =>
-      ((analyticAtGt_2 ξ).mul (SymplecticEmbeddingZilberPink.ToCConjOfRealTheory.subringInProof_2.const _)).productSubmodules.differentiableAt.differentiableWithinAt)
+      ((analyticAtGt_2 ξ).mul (SymplecticEmbeddingZilberPink.ToCConjOfRealTheory.subringInProof_2.const _)).analyticAt.differentiableAt.differentiableWithinAt)
       (forall_mem_image.2 fun y u => ⟨y, (h y u).1⟩), fun _ _ => rfl⟩, fun γ v y u => ?_, C / c ^ k, fun y u => ?_⟩,
       fun y F b => ?_⟩
     · have u' := arithmeticActionMembership lv (le v) u
-      obtain ⟨w, finsuppStrictBound, w1Impl, w2Impl⟩ := ((h _ u').2.2.2.2.2 _ (ofRealIdentity_11 (subgroupEquiv_2 lv (le v)) (h y u).1)).2
-      exact (a.wt _ _ (h _ u').1 w finsuppStrictBound).symm.trans ((mul_comm _ _).trans (congrArg₂ (· ^ k * ·)
+      obtain ⟨w, argumentInProof_399, w1Impl, w2Impl⟩ := ((h _ u').2.2.2.2.2 _ (ofRealIdentity_11 (subgroupEquiv_2 lv (le v)) (h y u).1)).2
+      exact (a.wt _ _ (h _ u').1 w argumentInProof_399).symm.trans ((mul_comm _ _).trans (congrArg₂ (· ^ k * ·)
         (w2Impl.symm.trans ((h y u).2.2.2.2.1 _)) ((congrArg f w1Impl.symm).trans (a.inv γ v y _ (h y u).1))))
     · rw [le_div_iff₀ (by positivity), mul_assoc, ← mul_pow, mul_comm _ c, ← (h y u).2.2.2.1]
       exact hC y _ (h y u).1
-    · obtain ⟨w, finsuppStrictBound, w1Impl, w2Impl⟩ := ((h y b.1).2.2.2.2.2 F b).2
-      exact (congrArg₂ (· * · ^ k) (congrArg f w1Impl) w2Impl).trans (a.wt _ _ (h y b.1).1 w finsuppStrictBound)
+    · obtain ⟨w, argumentInProof_399, w1Impl, w2Impl⟩ := ((h y b.1).2.2.2.2.2 F b).2
+      exact (congrArg₂ (· * · ^ k) (congrArg f w1Impl) w2Impl).trans (a.wt _ _ (h y b.1).1 w argumentInProof_399)
   rintro f k a l ⟨C, hC⟩
   obtain ⟨φ, p1, p2⟩ := ((ho D).2.1 f a).2.1
   have v : ∀ y F, IsFrame D.L D.y₀ y F → φ (T F) = f y ∧ d F ≠ 0 := fun y F b =>
@@ -37,22 +37,22 @@ theorem subfieldIff (lv : F.CanonicalHeightsImpl) (fr : SubringAddSubgroupCondit
   refine ⟨fun F => φ (T F) / d F ^ k, ⟨fun F ⟨y, b⟩ => (((p1 _ ⟨y, b.1, ((h y b.1).2.2.2.2.2 F b).1.symm⟩).comp
     ((analyticAtGtPolynomial F).2 (v y F b).2)).div ((analyticAtGtPolynomial F).1.pow k) (pow_ne_zero _ (v y F b).2)).analyticWithinAt, fun y F b u u0 => ?_,
     fun γ t y F b => ?_, C * c ^ k, fun y F b => ?_⟩, fun y F b => congrArg (· / _) (v y F b).1⟩
-  · rw [(v y _ (consSpace b u0)).1, (v y F b).1, zilberPinkConjectureEqToL, mul_pow, ← div_div, div_mul_cancel₀ _ (pow_ne_zero _ u0)]
+  · rw [(v y _ (consSpace b u0)).1, (v y F b).1, argumentInProof_167, mul_pow, ← div_div, div_mul_cancel₀ _ (pow_ne_zero _ u0)]
     rfl
   · obtain ⟨w, -, w1Impl, w2Impl⟩ := ((h y b.1).2.2.2.2.2 F b).2
     obtain ⟨a1, a2⟩ := v _ _ (ofRealIdentity_11 (subgroupEquiv_2 lv (le t)) b)
     have a3 : d (idealIdentity ℂ γ * of F :) = D.castGt (adjoinEqA D γ) y * d F :=
       (congrArg d ((congrArg (idealIdentity ℂ γ * ·) w1Impl).trans (Matrix.mul_assoc _ _ w).symm)).trans
-        ((zilberPinkConjectureEqToL _ w).trans (congrArg₂ (· * ·) ((h y b.1).2.2.2.2.1 _) w2Impl.symm))
+        ((argumentInProof_167 _ w).trans (congrArg₂ (· * ·) ((h y b.1).2.2.2.2.1 _) w2Impl.symm))
     rw [a3] at a2
     rw [a1, a3, (v y F b).1, l γ t y b.1, mul_pow, mul_div_mul_left _ _ (pow_ne_zero _ (left_ne_zero_of_mul a2))]
-  · obtain ⟨w, finsuppStrictBound, w1Impl, w2Impl⟩ := ((h y b.1).2.2.2.2.2 F b).2
-    have := norm_pos_iff.2 finsuppStrictBound
-    have g : ‖((of F)ᴴ * isKillingDistinct D.L ℂ * of F).det‖ = ‖w.det‖ ^ 2 * (c * AutomorphicForms.cardEqT D y) :=
-      (congrArg (fun G : Matrix (Fin D.n) (Fin (PureShimura.complexDimension D.L D.y₀)) ℂ => ‖(Gᴴ * isKillingDistinct D.L ℂ * G).det‖) w1Impl).trans
+  · obtain ⟨w, argumentInProof_399, w1Impl, w2Impl⟩ := ((h y b.1).2.2.2.2.2 F b).2
+    have := norm_pos_iff.2 argumentInProof_399
+    have g : ‖((of F)ᴴ * killingMatrix D.L ℂ * of F).det‖ = ‖w.det‖ ^ 2 * (c * AutomorphicForms.cardEqT D y) :=
+      (congrArg (fun G : Matrix (Fin D.n) (Fin (PureShimura.complexDimension D.L D.y₀)) ℂ => ‖(Gᴴ * killingMatrix D.L ℂ * G).det‖) w1Impl).trans
         ((SymplecticEmbeddingZilberPink.ToROfAssociativeAlgebraTheory.cardEqT (starIdentity_3 D B y) w).trans (congrArg (‖w.det‖ ^ 2 * ·) (h y b.1).2.2.2.1))
     have e2 : (‖w.det‖ ^ 2) ^ k = (‖w.det‖ ^ k) ^ 2 := pow_right_comm _ _ _
-    show ‖φ (T F) / d F ^ k‖ ^ 2 * ‖((of F)ᴴ * isKillingDistinct D.L ℂ * of F).det‖ ^ k ≤ _
+    show ‖φ (T F) / d F ^ k‖ ^ 2 * ‖((of F)ᴴ * killingMatrix D.L ℂ * of F).det‖ ^ k ≤ _
     rw [(v y F b).1, g, w2Impl, norm_div, norm_pow]
     refine le_of_eq_of_le ?_ (mul_le_mul_of_nonneg_right (hC y b.1) (by positivity))
     rw [mul_pow, mul_pow, div_pow, e2, ← mul_assoc, div_mul_cancel₀ _ (by positivity)]
@@ -122,9 +122,9 @@ theorem prodLeC (ch : BasisDifferentiableCondition) (M0 : 0 < M) (b : D.Base M �
   rw [e1, norm_mul, norm_mul, norm_pow, div_mul_eq_mul_div, le_div_iff₀ (pow_pos δ0 _)]
   refine le_of_eq_of_le ?_ ((mul_le_mul s2 bsInProof (norm_nonneg _) (by positivity)).trans
     (le_of_eq_of_le ?_ (mul_le_mul_of_nonneg_left (hZImpl τ mvPowerSeriesConstantCoeff_5) (by positivity)))) <;> rw [mul_pow] <;> ring
-theorem differentiableOnIdentity_2 (lv : F.CanonicalHeightsImpl) (ch : BasisDifferentiableCondition) (nu : PrimrecPrimrecRelCondition_2) (M0 : 0 < M) (b : D.Base M θ 𝒯) {T} (v : T ∈ 𝒯) {f h : MatrixMvPolynomialCondition D.n ℝ → ℂ}
+theorem differentiableOnIdentity_2 (lv : F.MemCongruenceSubgroupIff) (ch : BasisDifferentiableCondition) (nu : PrimrecPrimrecRelCondition_2) (M0 : 0 < M) (b : D.Base M θ 𝒯) {T} (v : T ∈ 𝒯) {f h : MatrixMvPolynomialCondition D.n ℝ → ℂ}
     (hh : h ∈ subringInProof_22 D.X ℂ) {w : ℕ} (l : matrixInProof_18 D (D.subMembership M) w f) (e : ∀ y, f y = (∏ i ∈ T, θ y i) * h y) : Bd D w f := by
-  obtain ⟨𝒞, singleMembership, evalEqFderiv, H⟩ := b.low
+  obtain ⟨𝒞, singleMembership, argumentInProof_463, H⟩ := b.low
   obtain ⟨C, hC⟩ := ((eventually_all_finite (l := atTop) (p := fun (c : D.IsCompactIndLinearIndependentYData) (C : ℝ) => ∀ y ∈ c.set, ‖f y‖ ≤ C) singleMembership).2 fun c u => by
     obtain ⟨Θ, a, a4Impl⟩ := H c u
     obtain ⟨C, hC⟩ := prodLeC ch M0 b v hh a a4Impl
@@ -132,7 +132,7 @@ theorem differentiableOnIdentity_2 (lv : F.CanonicalHeightsImpl) (ch : BasisDiff
   have K := (nu D).2 (D.subMembership M) fun _ u => subMembershipMembership lv (subgroupEquiv_2 lv u)
   obtain ⟨G, n, n0, hG⟩ := K.dec
   refine ⟨(C * max 1 G ^ w) ^ 2, fun y u => ?_⟩
-  obtain ⟨γ, g, c, hc, m⟩ := evalEqFderiv y u
+  obtain ⟨γ, g, c, hc, m⟩ := argumentInProof_463 y u
   have u' := arithmeticActionMembership lv g u
   have k : √(cardEqT D (arithmeticAction γ y)) ≤ max 1 G := (le_total _ 1).elim le_max_of_le_left fun z => le_max_of_le_right
     (((le_self_pow₀ z n0.ne').trans (le_mul_of_one_le_right (by positivity) (K.pos _ u').2)).trans (hG _ u'))

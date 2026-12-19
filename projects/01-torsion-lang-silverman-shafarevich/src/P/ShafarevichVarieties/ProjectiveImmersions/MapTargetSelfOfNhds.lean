@@ -62,11 +62,11 @@ theorem detLog (analyticAtGtPolynomial : NormedAddCommGroupNormedSpace_13) (fl :
       smul_right_injective (E n) (by norm_num : (1 / 2 : ℝ) ≠ 0) (DFunLike.congr_fun (k.1.2.symm.trans k.2.2) u))
   have ap := h.2.self_of_nhds.1.1
   obtain ⟨W, hW⟩ : ∃ W : E n → E N, W = Y + fun z => fderiv ℂ p z (H z) := ⟨_, rfl⟩
-  have artinLSeriesCutOutInWeight_3 : AnalyticAt ℂ W (c m) := hW ▸ L.2.2.1.add (eNNRealIdentity ap aH)
+  have argumentInProof_172 : AnalyticAt ℂ W (c m) := hW ▸ L.2.2.1.add (eNNRealIdentity ap aH)
   have eW : ∀ y, W y = Y y + fderiv ℂ p y (H y) := congrFun hW
   have logInProof_5 : ∀ y, H y = -evalEqZero_12 p Y y - chartAtEtaleCoordinates w c y := congrFun hH
   have hAnalyticAtIdentity_7 : AnalyticAt ℂ ((fun z => matrixInProof (p z) (W z) / matrixInProof (p z) (p z)) + f ∘ c.symm) (c m) := analyticAtGtPolynomial n _ _ _ (by
-    filter_upwards [h.2, artinLSeriesCutOutInWeight_3.eventually_analyticAt, c.open_target.mem_nhds (c.map_source h.1), pr.metric c p m hc h] with y i a o g
+    filter_upwards [h.2, argumentInProof_172.eventually_analyticAt, c.open_target.mem_nhds (c.map_source h.1), pr.metric c p m hc h] with y i a o g
     obtain ⟨-, s, q⟩ := hw _ (c.map_target o)
     rw [c.right_inv o] at s q
     refine differentiableAtInProof_13 (isHomogeneousEqEval i.1.1 a (evalIffFilter i.1)) (s.differentiableAt (by simp)) fun l => (smul_eq_zero_iff_right (by norm_num : (1 / 2 : ℂ) ≠ 0)).1 ((smul_add _ _ _).trans ?_)
@@ -75,7 +75,7 @@ theorem detLog (analyticAtGtPolynomial : NormedAddCommGroupNormedSpace_13) (fl :
     refine Finset.sum_eq_zero fun j _ => ?_
     simp only [one_smul, Pi.add_apply, Pi.sub_apply, Pi.neg_apply]
     ring)
-  refine ⟨_, (hAnalyticAtIdentity_7.smul ap).sub artinLSeriesCutOutInWeight_3, ?_⟩
+  refine ⟨_, (hAnalyticAtIdentity_7.smul ap).sub argumentInProof_172, ?_⟩
   filter_upwards [h.2, L.2.2.2] with y i k
   obtain ⟨a, ha⟩ : ∃ a, a = matrixInProof (p y) (W y) / matrixInProof (p y) (p y) + f (c.symm y) := ⟨_, rfl⟩
   refine (congrArg (fun a : ℂ => T G ξ w f c p y (a • p y - W y)) ha).mp ⟨fun j => ?_, ?_, ?_⟩
@@ -100,11 +100,11 @@ theorem S.submoduleEqM (fl : PosDefMatrixCondition) (pt : TopologicalSpaceAddSub
 end hMap_28
 open hMap_28 in
 theorem coneSmulNeZeroMap : NormedAddCommGroupNormedSpace_13 → PosDefMatrixCondition → TopologicalSpaceAddSubmonoid → AddSubmonoidProjectiveVarieties → AddSubmonoidIsOpenCondition → fractionRingSubalgebraOpens_2 := by
-  intro analyticAtGtPolynomial fl pt ge gc n N k d a b J _ U G Z ε evalEqZero_3 continuousLinearMapProj t ht ξ μ w f lieLeNorm hw
+  intro analyticAtGtPolynomial fl pt ge gc n N k d a b J _ U G Z ε argumentInProof_464 continuousLinearMapProj t ht ξ μ w f lieLeNorm hw
   have pr := continuousLinearMapProj t ht
   have cs : ∀ x ∈ coneImpl (G t), ∀ a : ℂ, a ≠ 0 → a • x ∈ coneImpl (G t) := fun x h a n => ⟨smul_ne_zero n h.1, fun j => (hom (pr.form j) a x).trans (mul_eq_zero_of_right _ (h.2 j))⟩
   have key : ∀ x ∈ coneImpl (G t), ∃ F : E N → E N, (∀ i, AnalyticAt ℂ (F · i) x) ∧ ∀ᶠ z in 𝓝 x, z ∈ coneImpl (G t) → S (G t) ξ (ε t) w f z (F z) := fun x hx => by
-    obtain ⟨Ω, D, O, l, L, P, g, algebraMapInProof_198, evalAtomInProof, -, lx⟩ := ge n N k d a b J U G evalEqZero_3 t ht x hx
+    obtain ⟨Ω, D, O, l, L, P, g, algebraMapInProof_198, evalAtomInProof, -, lx⟩ := ge n N k d a b J U G argumentInProof_464 t ht x hx
     have subfieldInProof_10 := (g.gEqInl t evalAtomInProof x ⟨hx, algebraMapInProof_198⟩ lx).1
     obtain ⟨A, -, φ, -, q⟩ := gc n N k d J G Ω D O l L P g ⟨_, subfieldInProof_10⟩
     obtain ⟨c, rfl, -, r⟩ := q t evalAtomInProof pr.form _ _ pr.lines

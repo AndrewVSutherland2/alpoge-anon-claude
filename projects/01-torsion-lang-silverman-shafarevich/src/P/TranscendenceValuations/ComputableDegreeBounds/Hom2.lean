@@ -21,7 +21,7 @@ theorem hom {W : Type} [Field W] [Algebra k W] [Algebra k Ω] [Algebra Ω R] [Al
   exact ⟨⟨φ.toRingHom.comp f, fun c => (congrArg φ (e c)).trans (φ.commutes _)⟩⟩
 
 theorem vanishingIdealIff (pow : NumberFieldSubfieldCondition) (fpImpl : GeneralTypeIntermediateField) [CharZero k] [CharZero Ω] [Algebra k Ω] [Algebra Ω R]
-    (fromBlocksIdentity : ∀ (W : Type) [Field W] [Algebra k W], GeneralType k W → (∀ S : Finset W, Nonempty (Algebra.adjoin k (S : Set W) →ₐ[k] Ω)) → Algebra.IsAlgebraic k W)
+    (argumentInProof_473 : ∀ (W : Type) [Field W] [Algebra k W], GeneralType k W → (∀ S : Finset W, Nonempty (Algebra.adjoin k (S : Set W) →ₐ[k] Ω)) → Algebra.IsAlgebraic k W)
     (b : MvPolynomialAevalCondition Ω R) (g : GeneralType Ω R) : Algebra.IsAlgebraic Ω R := by
   let _ : Algebra k R := ((algebraMap Ω R).comp (algebraMap k Ω)).toAlgebra
   have : IsScalarTower k Ω R := .of_algebraMap_eq' rfl
@@ -30,7 +30,7 @@ theorem vanishingIdealIff (pow : NumberFieldSubfieldCondition) (fpImpl : General
   let _ : Algebra k L := ((algebraMap Ω L).comp (algebraMap k Ω)).toAlgebra
   have : IsScalarTower k Ω L := .of_algebraMap_eq' rfl
   obtain ⟨W, subalgebraEqTop, al⟩ := h (n + 1) n.le_succ L ι p
-  have w := fromBlocksIdentity W subalgebraEqTop (hom W.val ((pow.2 Ω R g.1 (adjoinSubalgebra_2 b) L _ ι p).2.2.1 b))
+  have w := argumentInProof_473 W subalgebraEqTop (hom W.val ((pow.2 Ω R g.1 (adjoinSubalgebra_2 b) L _ ι p).2.2.1 b))
   have := isAlgebraic_adjoin (K := Ω) (S := (W : Set L)) fun x m => (((w.1 ⟨x, m⟩).algHom W.val).tower_top Ω).isIntegral
   have := Algebra.IsAlgebraic.trans Ω (adjoin Ω (W : Set L)) L
   exact .of_injective (ι 0) (ι 0).injective

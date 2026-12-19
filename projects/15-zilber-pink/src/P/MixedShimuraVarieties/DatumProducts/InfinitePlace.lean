@@ -15,10 +15,10 @@ theorem _root_.ModSpecTheory.infinitePlaceInProof_16 {infinitePlaceInProof : ℕ
   classical
   intro g
   refine fun M ⟨hM, hd⟩ h3 r B κ _ θ 𝒯 hB z c₀ ⟨⟨hPowApply_4, m₁⟩, hPowApply_2, m₂, t₁, ht₁, ne⟩ h0 => ?_
-  obtain ⟨L, -, -, 𝒞, -, evalEqFderiv⟩ := atlas g M ⟨hM, hd⟩ r c₀.1
+  obtain ⟨L, -, -, 𝒞, -, argumentInProof_463⟩ := atlas g M ⟨hM, hd⟩ r c₀.1
   have hz : (0 : ℂ) ∈ ball (0 : ℂ) 1 := mem_ball_self one_pos
   have subIsSymm : ∀ t ∈ ball (0 : ℂ) 1, sym (isTranscendenceBasisEqTrdeg (z t).1) = (z t).1 := fun t ht => SiegelModularVarieties.SequenceOfBlowupsCondition.symIdentity_2 (m₁ t ht).1
-  obtain ⟨Y, -, hY⟩ := evalEqFderiv (isTranscendenceBasisEqTrdeg (z 0).1) ((congrArg (· ∈ OptimalSubvarieties.detEqUniv g r) (subIsSymm 0 hz)).mpr (m₁ 0 hz))
+  obtain ⟨Y, -, hY⟩ := argumentInProof_463 (isTranscendenceBasisEqTrdeg (z 0).1) ((congrArg (· ∈ OptimalSubvarieties.upperLeftSiegelDomain g r) (subIsSymm 0 hz)).mpr (m₁ 0 hz))
     ((subIsSymm 0 hz).symm ▸ left_ne_zero_of_mul (h0 0 hz))
   obtain ⟨G, U, v₁, C, e₁, -, -, -, hU, f₂, f₁, hG⟩ := fullGam g r L M M B _ Y κ θ 𝒯 c₀.2 hM h3 hB _ ⟨m₁ 0 hz, m₂ 0 hz⟩ hY
     (right_ne_zero_of_mul (h0 0 hz))

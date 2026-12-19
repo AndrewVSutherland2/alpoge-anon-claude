@@ -17,14 +17,14 @@ theorem rangeCoeffMap : InrGtFlowData → SmoothHypersurfaces.NormedAddCommGroup
   obtain ⟨G, hG⟩ := transitionMapImpl (LieSubmoduleSubmoduleCondition_5.localizationAwayMap A' eA) F₀ fun α => mem _ (hA _ (Or.inl ⟨α, rfl⟩))
   have cG : ∀ α, F₀.coeff α = ((G.coeff α : LieSubmoduleSubmoduleCondition_5.localizationAwayMap A' eA) : E) := fun α => by rw [← hG, coeff_map]; rfl
   have cF : ∀ α, F₀.coeff α = ((F.coeff α : A) : E) := fun α => by rw [← logHeightInProof_9, coeff_map]; rfl
-  have evalEqZero_3 := hT _ (LieSubmoduleSubmoduleCondition_5.localizationAwayMap A' eA).val.toRingHom (valueEqZero_11 d G) Subtype.val_injective (fun t ht => ⟨⟨t, mem _ (hA _ (Or.inr ht))⟩, rfl⟩)
+  have argumentInProof_464 := hT _ (LieSubmoduleSubmoduleCondition_5.localizationAwayMap A' eA).val.toRingHom (valueEqZero_11 d G) Subtype.val_injective (fun t ht => ⟨⟨t, mem _ (hA _ (Or.inr ht))⟩, rfl⟩)
     (_root_.funext fun β => MvPolynomial.ext _ _ fun α => by rw [toAffinePoint, coeff_map, algebraMapIdentity_3, algebraMapIdentity_3, cG]; rfl)
   obtain ⟨q, y, y0Impl, hy⟩ := rangeEqTop A' fg
   let _ := (Subalgebra.inclusion (LieSubmoduleSubmoduleCondition_5.le A' eA)).toRingHom.toAlgebra
   have : IsScalarTower k A' (LieSubmoduleSubmoduleCondition_5.localizationAwayMap A' eA) := IsScalarTower.of_algebraMap_eq fun _ => rfl
   have := LieSubmoduleSubmoduleCondition_5.detLog A' eA e0
   choose m B hB using fun j => lb s N n d a b c θ k A' (LieSubmoduleSubmoduleCondition_5.localizationAwayMap A' eA) _ y ⟨e, eA⟩ ⟨_, (hD j).2⟩ (finrankBound A' (D j) (hD j).1)
-    (finrankBound _ (D j) (LieSubmoduleSubmoduleCondition_5.intermediateFieldAlgebraicNumbers A' eA e0 _ (hD j).1 (hD j).2)) G hθ hy (Subtype.ext (mul_div_cancel₀ (D j e) e0).symm) (fun _ => rfl) evalEqZero_3
+    (finrankBound _ (D j) (LieSubmoduleSubmoduleCondition_5.intermediateFieldAlgebraicNumbers A' eA e0 _ (hD j).1 (hD j).2)) G hθ hy (Subtype.ext (mul_div_cancel₀ (D j e) e0).symm) (fun _ => rfl) argumentInProof_464
   refine ⟨q + 1, fun i => Subalgebra.inclusion le (y i ^ ((∑ j, m j) * p)), p.factorial * (∑ j, |B j|) ^ (2 * p),
     fun i => (y i ^ ((∑ j, m j) * p)).2, fun φ => ?_⟩
   have le' := LieSubmoduleSubmoduleCondition_5.oneLeFinrank A' eA le e0 hi

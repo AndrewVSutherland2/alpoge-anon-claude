@@ -48,11 +48,11 @@ theorem cramerEqTop {P : Type} [Nonempty P] (w : P → τ → F)
     Submodule.span F (Set.range fun X : τ → P => fun s =>
       cramer (Matrix.of fun s t => w (X t) s) (fun j => if s = j then 1 else 0) t₀) = ⊤ := by
   by_contra hNeInProof
-  obtain ⟨f, rEqZero, hle⟩ := Submodule.exists_le_ker_of_lt_top _ (lt_top_iff_ne_top.2 hNeInProof)
+  obtain ⟨f, argumentInProof_438, hle⟩ := Submodule.exists_le_ker_of_lt_top _ (lt_top_iff_ne_top.2 hNeInProof)
   let u : τ → F := fun s => f (fun j => if s = j then 1 else 0)
   have hu : u ≠ 0 := by
     intro hu0
-    apply rEqZero
+    apply argumentInProof_438
     refine LinearMap.ext fun x => ?_
     rw [LinearMap.pi_apply_eq_sum_univ f x, LinearMap.zero_apply]
     refine Finset.sum_eq_zero fun s _ => ?_

@@ -3,7 +3,7 @@ import P.PureShimuraVarieties.SymplecticEmbeddings.Rules
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.SymplecticEmbeddings.CastNeOneIsOpenSphereTheory
-open Matrix BinaryPolynomialImpl Topology
+open Matrix MatrixLieAlgebras Topology
 open SiegelModularVarieties (matrixSymplecticGroup Pt idealMvPowerSeries_2)
 
 theorem mapDomainEqDegree {R : Type} [Monoid R] {φ ψ a b c : R} (h : φ * a = b * φ) (k : ψ * b = c * ψ) : ψ * φ * a = c * (ψ * φ) := by
@@ -100,10 +100,10 @@ theorem equivPerm_5 (algebraMapEqSingle : SubfieldSubringCondition_2) (existsMvP
     have h₁ := hχ c₁
     replace h := (Fintype.equivFin _).injective (Fin.castAdd_injective _ _ h)
     rw [Quotient.sound (s := S) ⟨Units.map (matrixInProof_10 ℚ_[l]).toMonoidHom φ, subalgebraMatrix_8 k⟩] at h₁ h
-    obtain ⟨a, measureInProof_2, k', e₁, k₁, k₂⟩ := hf _ _ _ _ (dNotMemAdjoin u z G.pos (hχ c₂)) (dNotMemAdjoin u z G.pos h₁) h.symm
+    obtain ⟨a, argumentInProof_487, k', e₁, k₁, k₂⟩ := hf _ _ _ _ (dNotMemAdjoin u z G.pos (hχ c₂)) (dNotMemAdjoin u z G.pos h₁) h.symm
     refine ⟨c₂.V l * (⟨_, k', e₁, mul_eq_one_comm.1 e₁⟩ * (c₁.V l)⁻¹), ?_, mul_mem (c₂.int l).1.1 (mul_mem (G.supportLeLog l valueEqZero_22 k₁) (c₁.int l).1.2),
       mul_mem (mul_mem (c₁.int l).1.1 (G.supportLeLog l valueEqZero_22 k₂)) (c₂.int l).1.2⟩
-    convert subalgebraInProof_34 (subalgebraInProof_34 (subalgebraInProof_49 h₁) (hχ c₂)) (up ((subalgebraMatrixIff (c₁ := c₂) u z G.pos).1 measureInProof_2)) using 1
+    convert subalgebraInProof_34 (subalgebraInProof_34 (subalgebraInProof_49 h₁) (hχ c₂)) (up ((subalgebraMatrixIff (c₁ := c₂) u z G.pos).1 argumentInProof_487)) using 1
     simp only [Units.val_mul, mul_assoc, Units.mul_inv_cancel_left, Units.mul_inv, mul_one]
   have valuationBound := (subalgebraMatrixIff u z G.pos).2 (totalDegreeIffEval (subalgebraInProof_34 (subalgebraMatrix_8 pr.1) (subalgebraInProof_49 a)))
   obtain ⟨s, t, e₂, h⟩ : ∃ s t : ℕ, r = l ^ s * t ∧ (s = 1 ∨ ¬ l ∣ r) := (em (l ∣ r)).elim (fun ⟨t, e⟩ => ⟨1, t, by rw [e, pow_one], .inl rfl⟩)

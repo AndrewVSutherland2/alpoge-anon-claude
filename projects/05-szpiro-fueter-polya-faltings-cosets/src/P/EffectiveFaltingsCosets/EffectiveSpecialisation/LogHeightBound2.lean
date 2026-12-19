@@ -65,7 +65,7 @@ theorem logHeightBound_39 {ι F : Type} [Fintype ι] [DecidableEq ι] [Field F]
     push_cast
     ring
   have hm : ((r : ℝ) + 1) ≤ m := by exact_mod_cast hr
-  have differentiableOnEqExp : Real.log 2 ≤ 1 := by
+  have argumentInProof_397 : Real.log 2 ≤ 1 := by
     linarith [Real.log_le_sub_one_of_pos (show (0 : ℝ) < 2 by norm_num)]
   have hLogNonneg : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)
   have h1 : 4 * ((r : ℝ) + 1) * S ≤ 4 * m * S := by gcongr

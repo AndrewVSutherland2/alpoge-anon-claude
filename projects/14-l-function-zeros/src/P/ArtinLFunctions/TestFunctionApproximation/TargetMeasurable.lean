@@ -17,11 +17,11 @@ variable {G : Type*} [Group G] [Fintype G]
 theorem targetMeasurable {γ : ℝ} {ψ : G → ℂ} (hψ : ∀ τ, ‖ψ τ‖ ≤ 1) {u0 T Δ β : ℝ} {R : ℕ} (τ : G)
     (hu0 : 1 ≤ u0) (hValueNonneg_26 : 0 < Δ) (hLe_59 : Δ ≤ 1 / 4) (hβ : 0 < β) (hRT : (R : ℝ) * Δ ≤ T)
     (hTR : T ≤ ((R : ℝ) + 2) * Δ) (hM1 : 1 ≤ logInProof_27 u0 T)
-    (h : ℕ → ℝ → ℝ) (c subMembership : ℕ → ℝ) (hc0 : ∀ r : ℕ, 0 ≤ c r)
-    (measurableInProof_44 : ∀ r : ℕ, Measurable (h r)) (listHeightLog : ∀ r u, 0 ≤ h r u ∧ h r u ≤ subMembership r)
+    (h : ℕ → ℝ → ℝ) (c argumentInProof_508 : ℕ → ℝ) (hc0 : ∀ r : ℕ, 0 ≤ c r)
+    (measurableInProof_44 : ∀ r : ℕ, Measurable (h r)) (listHeightLog : ∀ r u, 0 ≤ h r u ∧ h r u ≤ argumentInProof_508 r)
     (hhs : ∀ (r : ℕ) (u : ℝ), u ∉ Set.Ico ((r : ℝ) * Δ) ((r : ℝ) * Δ + Δ) → h r u = 0)
-    (hhv : ∀ r : ℕ, eVariationOn (h r) Set.univ ≤ ENNReal.ofReal (4 * subMembership r))
-    (hSubMembershipLeIntegral : ∀ r : ℕ, subMembership r * Δ / 8 ≤ ∫ u in (r : ℝ) * Δ..(r : ℝ) * Δ + Δ, h r u)
+    (hhv : ∀ r : ℕ, eVariationOn (h r) Set.univ ≤ ENNReal.ofReal (4 * argumentInProof_508 r))
+    (hSubMembershipLeIntegral : ∀ r : ℕ, argumentInProof_508 r * Δ / 8 ≤ ∫ u in (r : ℝ) * Δ..(r : ℝ) * Δ + Δ, h r u)
     (naturalInProof_81 : ∀ r : ℕ, ∫ u in (r : ℝ) * Δ..(r : ℝ) * Δ + Δ,
       |h r u - (∫ v in (r : ℝ) * Δ..(r : ℝ) * Δ + Δ, h r v) / Δ| ≤
         64 * β / Δ * ∫ v in (r : ℝ) * Δ..(r : ℝ) * Δ + Δ, h r v)
@@ -79,14 +79,14 @@ theorem targetMeasurable {γ : ℝ} {ψ : G → ℂ} (hψ : ∀ τ, ‖ψ τ‖ 
     refine le_trans ?_ htMImpl
     exact intervalIntegral.integral_mono_interval le_rfl (by positivity) hRT
       (Filter.Eventually.of_forall fun u => (htbImpl u).1) (indicatorInProof_20 _ _)
-  have hclImpl : ∀ r : ℕ, r < R → c r * subMembership r ≤ 16 * (u0 / (u0 + r * Δ)) := by
+  have hclImpl : ∀ r : ℕ, r < R → c r * argumentInProof_508 r ≤ 16 * (u0 / (u0 + r * Δ)) := by
     intro r hr
     have h1 := mul_le_mul_of_nonneg_left (hSubMembershipLeIntegral r) (hc0 r)
     rw [hc r hr] at h1
     have h2 := hWleImpl r
-    have h3 : c r * subMembership r * Δ ≤ 16 * (u0 / (u0 + r * Δ)) * Δ := by nlinarith
+    have h3 : c r * argumentInProof_508 r * Δ ≤ 16 * (u0 / (u0 + r * Δ)) * Δ := by nlinarith
     exact le_of_mul_le_mul_right h3 hValueNonneg_26
-  have hcl' : ∀ r : ℕ, r < R → c r * subMembership r * Δ ≤
+  have hcl' : ∀ r : ℕ, r < R → c r * argumentInProof_508 r * Δ ≤
       8 * ∫ u in (r : ℝ) * Δ..((r : ℝ) + 1) * Δ, target γ ψ u0 T τ u := by
     intro r hr
     have h1 := mul_le_mul_of_nonneg_left (hSubMembershipLeIntegral r) (hc0 r)
@@ -143,7 +143,7 @@ theorem targetMeasurable {γ : ℝ} {ψ : G → ℂ} (hψ : ∀ τ, ‖ψ τ‖ 
             ∫ u in (r : ℝ) * Δ..((r : ℝ) + 1) * Δ, target γ ψ u0 T τ u) := by
           refine Finset.sum_le_sum fun r hrR => ?_
           refine (eVariationOnLeENNReal_3 _ _ _).trans ?_
-          refine le_trans (b := ENNReal.ofReal |c r| * ENNReal.ofReal (4 * subMembership r)) (by
+          refine le_trans (b := ENNReal.ofReal |c r| * ENNReal.ofReal (4 * argumentInProof_508 r)) (by
             gcongr
             exact (eVariationOn.mono _ (Set.subset_univ _)).trans (hhv r)) ?_
           rw [← ENNReal.ofReal_mul (abs_nonneg _), abs_of_nonneg (hc0 r)]

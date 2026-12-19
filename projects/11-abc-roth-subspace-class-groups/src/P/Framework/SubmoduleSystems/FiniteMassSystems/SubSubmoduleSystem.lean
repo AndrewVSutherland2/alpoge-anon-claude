@@ -46,7 +46,7 @@ theorem submoduleSystemGtRel_3 (M : MeasuredSubmoduleSystem.{u} R) (A B : M.toSu
   hRelIdentity S T := by rw [subtypeSubmoduleIdentityEq_2, M.rel_inf]
   rel_add h h' := M.rel_add (iffSubmoduleIffSub.2 h) (iffSubmoduleIffSub.2 h')
   rel_map t S T := by
-    rw [subtypeSubmoduleIdentityEq_3, matrixIdentity_187, comapSubmoduleIdentity_22, sup_assoc, sup_eq_right.2 (subIdentityBotLeLe T), M.rel_map]
+    rw [subtypeSubmoduleIdentityEq_3, matrixIdentity_187, comapIdentity_22, sup_assoc, sup_eq_right.2 (subIdentityBotLeLe T), M.rel_map]
     refine M.relIdentity_3 ?_
     rw [inf_comm (Sub.comap _ _), ← inf_assoc, inf_eq_left.2 (leTopSubIdentityLe S)]
 
@@ -96,9 +96,9 @@ theorem mapSupMatrixEq (A B : (SubmoduleSystem.productSubmodules N).Sub ι) (j :
   congrFun ((subSubmoduleSystem_2 N ι).symm.map_sup A B) j
 theorem convLhsMatrixEq (t : Matrix κ ι R) (A : (SubmoduleSystem.productSubmodules N).Sub ι) (j : J) : subInProof_52 (A.map t) j = (subInProof_52 A j).map t := by
   conv_lhs => rw [← aIdentity_11 A, ← subTheoreGt, sIdentity_10]
-theorem comapSubmoduleIdentity_63 (t : Matrix κ ι R) (A : (SubmoduleSystem.productSubmodules N).Sub κ) (j : J) :
+theorem comapIdentity_63 (t : Matrix κ ι R) (A : (SubmoduleSystem.productSubmodules N).Sub κ) (j : J) :
     subInProof_52 (A.comap t) j = (subInProof_52 A j).comap t := by
-  conv_lhs => rw [← aIdentity_11 A, ← comapSubmoduleIdentity_9, sIdentity_10]
+  conv_lhs => rw [← aIdentity_11 A, ← comapIdentity_9, sIdentity_10]
 end Comp
 
 variable [Fintype J]
@@ -109,7 +109,7 @@ theorem submoduleSystemGtRel (M : J → FiniteMassSubmoduleSystem.{u} R) : Submo
   rel_add h h' := by
     rw [← Finset.sum_add_distrib]
     exact Finset.sum_congr rfl fun j _ => (M j).rel_add (monotoneSubmoduleSystemLe h j) (monotoneSubmoduleSystemLe h' j)
-  rel_map t A B := by simp only [mapSupMatrixEq, convLhsMatrixEq, comapSubmoduleIdentity_63, MeasuredSubmoduleSystem.rel_map]
+  rel_map t A B := by simp only [mapSupMatrixEq, convLhsMatrixEq, comapIdentity_63, MeasuredSubmoduleSystem.rel_map]
 
 private theorem neTopOfLeNeTopISupMonoNe {f : ℕ → J → ℝ≥0∞} (h : (⨆ n, ∑ j, f n j) ≠ ∞) (j : J) : (⨆ n, f n j) ≠ ∞ :=
   ne_top_of_le_ne_top h (iSup_mono fun _ => Finset.single_le_sum (fun _ _ => zero_le) (Finset.mem_univ j))

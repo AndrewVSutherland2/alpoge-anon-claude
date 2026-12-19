@@ -46,13 +46,13 @@ theorem heightBound_11 : ∃ c : ℝ, ∀ {k : ℕ} (E : h.SupportMonomialDataMa
     have hjR : (j : ℝ) + 1 ≤ 2 * (E.sumR : ℝ) := by exact_mod_cast hj'
     have hj0 : (0 : ℝ) ≤ j := Nat.cast_nonneg _
     have hpos : 0 < 2 * ((j : ℝ) + 1) := by positivity
-    have differentiableOnEqExp : Real.log (2 * ((j : ℝ) + 1)) ≤ 2 * X := by
+    have argumentInProof_397 : Real.log (2 * ((j : ℝ) + 1)) ≤ 2 * X := by
       calc Real.log (2 * ((j : ℝ) + 1)) ≤ Real.log ((2 * E.H * (E.sumR + 1)) ^ 2) :=
             Real.log_le_log hpos (by nlinarith)
         _ = 2 * X := by rw [Real.log_pow, hX]; push_cast; ring
-    have hAlgebraMapNeZero : 0 ≤ Real.log (2 * ((j : ℝ) + 1)) := Real.log_nonneg (by linarith)
+    have argumentInProof_405 : 0 ≤ Real.log (2 * ((j : ℝ) + 1)) := Real.log_nonneg (by linarith)
     have hm : c₁ * ((j : ℝ) + 1) * Real.log (2 * ((j : ℝ) + 1)) ≤ c₁ * (2 * (E.sumR : ℝ)) * (2 * X) := by
-      have hmm := mul_le_mul hjR differentiableOnEqExp hAlgebraMapNeZero (by positivity)
+      have hmm := mul_le_mul hjR argumentInProof_397 argumentInProof_405 (by positivity)
       calc c₁ * ((j : ℝ) + 1) * Real.log (2 * ((j : ℝ) + 1))
           = c₁ * (((j : ℝ) + 1) * Real.log (2 * ((j : ℝ) + 1))) := by ring
         _ ≤ c₁ * ((2 * (E.sumR : ℝ)) * (2 * X)) := mul_le_mul_of_nonneg_left hmm hc₁

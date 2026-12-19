@@ -49,7 +49,7 @@ end TaylorExpansionEffectiveForm
 
 open TaylorExpansionEffectiveForm in
 theorem lenDen : TaylorExpansionEffectiveForm := by
-  intro hL relativeFormAvoidsCenters γ ι ζ φ μ κ _ _ _ _ _ _ 𝒜 n k len g evalEqZero_3 den cof num ρ' hn hP hg hsize hb hLamBound_4 p _
+  intro hL relativeFormAvoidsCenters γ ι ζ φ μ κ _ _ _ _ _ _ 𝒜 n k len g argumentInProof_464 den cof num ρ' hn hP hg hsize hb hLamBound_4 p _
     c' c hc hchain τ s s' hτ k' hk' S _ _ x E hE hnum 𝒪 𝓡
   have : CharP S p := charP_of_injective_algebraMap (algebraMap (PrimeFieldClosure p) S).injective p
   obtain ⟨t, wittVector_116, u, hX, hWittVectorGt, hu, ht, hCof, hus, hDs, hSStrictBound, -, hSubfieldMembership⟩ :=
@@ -99,7 +99,7 @@ theorem lenDen : TaylorExpansionEffectiveForm := by
   refine ⟨𝒞, h0, fun a ha => ⟨(hstepImpl a ha).1.trans (hO.trans (hmono ?_)), fun q hq => ?_⟩, ?_⟩
   · exact_mod_cast (Nat.le_add_right _ _).trans hA
   · obtain ⟨P, R, hPMemSubmoduleDep, coneInProof_46, aevalCoeff_5, hqPImpl, hPR⟩ := pMemSubmoduleDep_4 relativeFormAvoidsCenters 𝒜 n k g den cof num hn hP hg
-      hb p c' c hc τ s s' hτ k' hKBound_7 S x E hE hnum t wittVector_116 hX hWittVectorGt hDs hSubfieldMembership (evalEqZero_3 a) q
+      hb p c' c hc τ s s' hτ k' hKBound_7 S x E hE hnum t wittVector_116 hX hWittVectorGt hDs hSubfieldMembership (argumentInProof_464 a) q
       ((𝒞 a ⊔ subfieldDerivation) * subfieldElim_3) fun f => (hstepImpl a ha).2 f hq
     exact ⟨P, R, hPMemSubmoduleDep, coneInProof_46, aevalCoeff_5, sup_le_sup_left (hprev _) _ hqPImpl, hprev _ hPR⟩
   · refine ((key _).trans (mul_le_mul' le_rfl (hmono ?_))) hlast

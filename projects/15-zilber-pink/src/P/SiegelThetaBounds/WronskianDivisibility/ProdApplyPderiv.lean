@@ -99,11 +99,11 @@ theorem sMemEval {𝓜 : Subalgebra ℂ (A → ℂ)}
     obtain ⟨t, -, ht⟩ := tr x x' r
     rw [ht, v i x hx, map_zero]
   let b : n → A → ℂ := fun i x' => eval (fun o => s i * (F' ∘ e i) o x') (map (σ : ℂ →+* ℂ) (pderiv none (P i)))
-  have submoduleInProof_8 : ∀ i, b i ∈ 𝓜 := fun i => evalMemCard (fun o => (smImpl _ i o).2) _
-  refine ⟨∏ i, b i, prod_mem fun i _ => submoduleInProof_8 i, (Finset.prod_induction b (fun f => f ∈ 𝓜 ∧ ∃ x ∈ X, f x ≠ 0)
+  have argumentInProof_510 : ∀ i, b i ∈ 𝓜 := fun i => evalMemCard (fun o => (smImpl _ i o).2) _
+  refine ⟨∏ i, b i, prod_mem fun i _ => argumentInProof_510 i, (Finset.prod_induction b (fun f => f ∈ 𝓜 ∧ ∃ x ∈ X, f x ≠ 0)
     (fun f g ⟨a, x, hx, a'⟩ ⟨c, z, hz, c'⟩ => ⟨mul_mem a c, by_contra fun q => (ir f a g c fun w hw => by_contra fun k =>
       q ⟨w, hw, k⟩).elim (fun k => a' (k x hx)) fun k => c' (k z hz)⟩) ⟨one_mem _, y, hy, one_ne_zero⟩
-        fun i _ => ⟨submoduleInProof_8 i, ne i⟩).2, fun x hx x' hx' r => ?_⟩
+        fun i _ => ⟨argumentInProof_510 i, ne i⟩).2, fun x hx x' hx' r => ?_⟩
   obtain ⟨t, -, ht⟩ := tr x x' r
   let a : n → Option n → ℂ := fun i o => eval (fun o => σ.symm (s i * t) * (F ∘ e i) o x) (pderiv o (P i))
   have d1 := detIdentity_26 (R := fun i => jt ((F ∘ I) i) x) (S := fun i => jt ((F ∘ J) i) x) (a := a) fun i =>
@@ -202,7 +202,7 @@ theorem disjointCen (ch : N.EqvSymCondition) (addBound_3 : F.LieSubmoduleConditi
     ⟨x, (C.wf _ _ _ _ a).2.1, (e M M0 x x').2 ⟨v, a, b⟩⟩
   have w1Impl : ∀ I, D.subringInProof_4 M ((c.N + 1) * w + 1) (pderivDivisibility c (F ∘ I)) := fun I => wo D c M w _ fun i => (isHomogeneousIdentity _).1
   have w2Impl : ∀ I, pderivDivisibility c (F' ∘ I) ∈ 𝓜 := fun I => (constructionInProof _).2 (wo D c M w _ fun i => (isHomogeneousIdentity _).2).1
-  obtain ⟨b, submoduleInProof_8, ⟨x₀, hx₀, b0Impl⟩, hb⟩ := sMemEval ir (jt c) (fun G P g v x hx s => differentialEqAevalAeval c (fun o => (analyticAtGtPolynomial _).1 ((constructionInProof _).1 (g o)).1) v hx s)
+  obtain ⟨b, argumentInProof_510, ⟨x₀, hx₀, b0Impl⟩, hb⟩ := sMemEval ir (jt c) (fun G P g v x hx s => differentialEqAevalAeval c (fun o => (analyticAtGtPolynomial _).1 ((constructionInProof _).1 (g o)).1) v hx s)
     σ (C.CoreConditionGeneralPosition σ u M) (fun x hx => let ⟨x', v, a, b⟩ := (hA x hx).1; ⟨x', (C.wf _ _ _ _ a).2.1, v, a, b⟩) r2
     (fun i => ⟨(constructionInProof _).2 (isHomogeneousIdentity i).1.1, (constructionInProof _).2 (isHomogeneousIdentity i).2.1⟩) p
     (fun e => rel sl detMatrix M0 M3Impl (AutomorphicForms.IntermediateFieldAdjoinCondition.minpolyIdentityIdentity_3 ch addBound_3 c) fun o => (isHomogeneousIdentity _).1) (pderivDivisibility c) (fun _ _ => rfl) I J ((constructionInProof _).2 (w1Impl J).1) hy h0
@@ -221,7 +221,7 @@ theorem disjointCen (ch : N.EqvSymCondition) (addBound_3 : F.LieSubmoduleConditi
         ((map_ne_zero σ).2 (pow_ne_zero _ z)), fun I => ?_⟩
       rw [mul_assoc, ← map_mul, show pderivDivisibility c (F ∘ J) x ^ k * pderivDivisibility c (F ∘ I) x = _ from q2Impl I x hx, aevalIdentity_11,
         ← RelAevalAllRelData.mvPolynomialIdentity_2 ((q1Impl I).map _), ← ht]
-  have z := (ir b submoduleInProof_8 _ (sub_mem (mul_mem (matrixSumApply I) (w2Impl J)) (mul_mem (matrixSumApply J) (w2Impl I))) fun x' hx' => by
+  have z := (ir b argumentInProof_510 _ (sub_mem (mul_mem (matrixSumApply I) (w2Impl J)) (mul_mem (matrixSumApply J) (w2Impl I))) fun x' hx' => by
     obtain ⟨x, hx, r⟩ := r2 x' hx'
     obtain ⟨t, -, ht⟩ := finrankEqLinearMap x hx x' r
     simp only [Pi.sub_apply, Pi.mul_apply, ht]

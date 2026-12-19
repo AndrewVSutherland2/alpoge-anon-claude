@@ -291,7 +291,7 @@ theorem valuationPowerSeries (alg : Arithmetic.V.SpaceAnalyticAtCondition.CharZe
   have hKaehlerDifferentialIdentity : DifferentiableAtMatrixCondition τ = τ := by rw [hD, PowerSeries.derivative_X, map_one, mul_one]
   obtain ⟨finiteSet_2, powerSeriesCoeff_13, himp⟩ := alg M O (fun q => by rw [← map_ratCast (algebraMap E M)]; exact hE q)
     (E⟮τ⟯.restrictScalars ℚ) (ιM g) halg
-  have differentiableOnEqExp : Arithmetic.V.SpaceAnalyticAtCondition.ValuationStrictCondition O False DifferentiableAtMatrixCondition (ιM g) := himp False DifferentiableAtMatrixCondition fun z hz =>
+  have argumentInProof_397 : Arithmetic.V.SpaceAnalyticAtCondition.ValuationStrictCondition O False DifferentiableAtMatrixCondition (ιM g) := himp False DifferentiableAtMatrixCondition fun z hz =>
     ⟨(O.valuation_le_one_iff _).2 (arithmeticMem_2 hE hσ inlInProof_57 DifferentiableAtMatrixCondition hD0 hKaehlerDifferentialIdentity ((mem_restrictScalars ℚ).1 (powerSeriesCoeff_13 z hz))),
       False.elim⟩
   by_cases hg0 : ιM g = 0
@@ -300,7 +300,7 @@ theorem valuationPowerSeries (alg : Arithmetic.V.SpaceAnalyticAtCondition.CharZe
   have hd : ιM (PowerSeries.derivative (R := E) g) = τ⁻¹ * (DifferentiableAtMatrixCondition (ιM g) / ιM g * ιM g) := by
     rw [div_mul_cancel₀ _ hg0, hD, ← mul_assoc, inv_mul_cancel₀ inlInProof_57, one_mul]
   rw [hd, map_mul, map_mul]
-  have h1 := differentiableOnEqExp.1
+  have h1 := argumentInProof_397.1
   have h2 := (O.valuation_le_one_iff _).2 hg
   calc _ ≤ O.valuation τ⁻¹ * (1 * 1) := by gcongr
     _ < 1 := by simpa using hσ

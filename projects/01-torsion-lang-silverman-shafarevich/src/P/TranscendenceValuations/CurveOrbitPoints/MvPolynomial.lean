@@ -54,7 +54,7 @@ theorem valueEqZero_1182 {κ : Type} [Field κ] [Algebra k κ] {n : ℕ} (T : Su
     have := hQ fun p => c₀ p.1 p.2
     rw [e, map_zero, show (Matrix.of fun a i => c₀ a i) = c₀ from rfl, sub_add_cancel, Matrix.det_one] at this
     exact zero_ne_one this)
-  obtain ⟨φ, h1, h2⟩ := C.subEqSubmoduleSystem_2 (algebraMap k κ) _ hd
+  obtain ⟨φ, h1, h2⟩ := C.exists_dual_eq_one_of_ne_zero (algebraMap k κ) _ hd
   refine ⟨∑ d ∈ Q.support, monomial d (φ (Q.coeff d)), ne_zero_iff.2 ⟨d, by simp [coeff_sum, coeff_monomial, hd, h2]⟩,
     fun c hc η hη h0 => Matrix.eq_zero_of_mulVec_eq_zero (M := 1 - Λ * c₀ + Λ * Matrix.of fun a i => algebraMap k κ (c (a, i)))
       (fun e => hc ?_) ?_⟩

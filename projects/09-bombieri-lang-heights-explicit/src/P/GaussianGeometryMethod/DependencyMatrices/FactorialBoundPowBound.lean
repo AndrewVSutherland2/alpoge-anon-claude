@@ -95,7 +95,7 @@ theorem factorialBoundPowBound : SubmoduleConditionArithmetic_4 := by
       addBound_6 := hP.addBound_6
       powBoundInProof_9 := ?_
       powBoundInProof_15 := ?_
-      zilberPinkHeightsIdentity := ?_
+      kappa_bounds := ?_
       eXImpl := ?_
       tr := ?_
       lamBinEntropy := ?_
@@ -116,7 +116,7 @@ theorem factorialBoundPowBound : SubmoduleConditionArithmetic_4 := by
       _ ≤ t := ht
       _ ≤ t ^ 20 := le_self_pow₀ ht1Impl (by norm_num)
       _ ≤ S.lam := hlam
-  · obtain ⟨k1Impl, k2Impl, -, k4⟩ := hP.num.zilberPinkHeightsIdentity
+  · obtain ⟨k1Impl, k2Impl, -, k4⟩ := hP.num.kappa_bounds
     exact ⟨k1Impl, k2Impl, k4⟩
   ·
     show 0 ≤ S.eXImpl ∧ S.eXImpl * (Q : ℝ) ^ 2 ≤ (S.lam : ℝ) / (Q : ℝ) ^ 60
@@ -197,7 +197,7 @@ theorem factorialBoundPowBound : SubmoduleConditionArithmetic_4 := by
         _ ≤ J * J ^ 3 := by gcongr; linarith
         _ = J ^ 4 := by ring
     · rw [hη, hPowEqFieldSimp_3]
-      have memComplSingletonIff : (Q : ℝ) ^ 20 ≤ J ^ 2 :=
+      have argumentInProof_436 : (Q : ℝ) ^ 20 ≤ J ^ 2 :=
         ((pow_le_pow_right₀ hq1Impl (by norm_num)).trans realInProof_60).trans (le_self_pow₀ hJ1 (by norm_num))
       calc (Q : ℝ) ^ 20 * J ^ 2 ≤ J ^ 2 * J ^ 2 := by gcongr
         _ = J ^ 4 := by ring

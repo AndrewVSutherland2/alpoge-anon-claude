@@ -110,18 +110,18 @@ theorem expIdentity_65 (h : MatrixEndKerQuotientAddGroupData Ω j φ) (hσ : ∀
     ((φ ⟨σ, explicitBoundsMem hσ⟩).toAddMonoidHom.comp
       (j.comp (AddMonoidHom.snd _ _))).eqLocus
       (j.comp (P.symm.toLinearEquiv.toLinearMap.toAddMonoidHom.comp (AddMonoidHom.fst _ _)))
-  have aevalEqZero {z a} : (z, a) ∈ G ↔ φ ⟨σ, explicitBoundsMem hσ⟩ (j a) = j (P.symm z) :=
+  have argumentInProof_447 {z a} : (z, a) ∈ G ↔ φ ⟨σ, explicitBoundsMem hσ⟩ (j a) = j (P.symm z) :=
     Iff.rfl
   have cg : MatrixRingAutAddSubgroupQuotientData Ω σ Λ j.ker G := ⟨h.sg, lt, h.ker,
     fun z => (memImp h hσ (P.symm z)).2.imp fun _ k => k.2,
-    fun a => (memImp h hσ a).1.elim fun a' k => ⟨P a', aevalEqZero.2 (by
+    fun a => (memImp h hσ a).1.elim fun a' k => ⟨P a', argumentInProof_447.2 (by
       rw [P.symm_apply_apply, k.2])⟩,
     fun z => by
-      rw [aevalEqZero, map_zero, map_zero]
+      rw [argumentInProof_447, map_zero, map_zero]
       exact ⟨fun k => ⟨_, k.symm, P.apply_symm_apply z⟩, by
         rintro ⟨l, hl, rfl⟩
         exact (hl.symm.trans (congrArg j (P.symm_apply_apply l).symm))⟩,
-    fun a => by rw [aevalEqZero, map_zero, map_zero, map_eq_zero_iff _ (injectiveInProof_77 _)]; rfl,
+    fun a => by rw [argumentInProof_447, map_zero, map_zero, map_eq_zero_iff _ (injectiveInProof_77 _)]; rfl,
     fun x => (h.differentiableAtGtTop ⟨σ, explicitBoundsMem hσ⟩ x).imp fun q k => k.mono fun z k =>
       ⟨k.1, fun a c =>
       k.2 a _ c (hP ▸ P.apply_symm_apply z)⟩⟩

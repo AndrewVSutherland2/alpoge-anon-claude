@@ -14,7 +14,7 @@ theorem wedgeDInProof_2 {L K : Type} [Field L] [Field K] [Algebra L K] {X : Mode
     {n p m : ℕ} {τ : Fin p → K} {f : Fin (p + 1) → K} (h : IndependentRatiosPrimeSpectrum Δ n m τ f) :
     IndependentRatiosPrimeSpectrum_2 Δ n m (wedgeD L p τ) f := h
 
-theorem univIsOpen : UnivRelativeInequalityAtCondition (n := 0) (J := Unit) (fun _ => Set.univ) (fun _ _ => Set.univ) (fun _ _ => id)
+theorem univIsOpen : ExactTopFormOnCompactAtlas (n := 0) (J := Unit) (fun _ => Set.univ) (fun _ _ => Set.univ) (fun _ _ => id)
     (fun _ _ _ => 1) (fun _ _ => 0) fun _ _ _ => 0 where
   isOpen _ _ := ⟨isOpen_univ, isOpen_univ, le_rfl⟩
   transition _ _ _ _ := ⟨trivial, rfl, differentiableAt_id⟩

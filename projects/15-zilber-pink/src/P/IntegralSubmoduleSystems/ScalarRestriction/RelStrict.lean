@@ -25,7 +25,7 @@ theorem relInProof_8 (f : ℕ) : SubmoduleSystemRelSubRelMapData_2 (submoduleSys
   rel_add hCB hBA := by
     rw [relInProof_9, relInProof_9, relInProof_9, T.rel_add ((iffSubmoduleMapLeMapIffOfInjective ω T).mpr hCB) ((iffSubmoduleMapLeMapIffOfInjective ω T).mpr hBA), ENNReal.add_div]
   rel_map t A B := by
-    rw [relInProof_9, relInProof_9, subtypeSubmoduleEq_2, subtypeEqInProof_2, comapSubmoduleIdentity_48, subInProof_33, subInProof_70, T.rel_map]
+    rw [relInProof_9, relInProof_9, subtypeSubmoduleEq_2, subtypeEqInProof_2, comapIdentity_48, subInProof_33, subInProof_70, T.rel_map]
 
 def relInProof_18 (f : ℕ) : MeasuredSubmoduleSystem ℤ := MeasuredSubmoduleSystem.subringLinearMap (submoduleSystem_14 ω T) (relInProof_9 ω T f) (relInProof_8 ω T f)
 

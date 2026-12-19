@@ -21,18 +21,18 @@ theorem mvPolynomialTop_25 (w : MvPolynomialTopCondition_8) (z : MatrixSubringCo
   obtain ⟨c, w⟩ := mvPolynomialTop_6 w n
   obtain ⟨c1, z1Impl⟩ := matrixSubring_6 z n 4
   obtain ⟨c2, z2Impl⟩ := matrixSubring_6 z n (4 + c1)
-  refine ⟨c * c2, fun D X l s d B α x constantZeroImpl h k => ?_⟩
+  refine ⟨c * c2, fun D X l s d B α x argumentInProof_141 h k => ?_⟩
   obtain ⟨c0, w⟩ := w D X l s d
   obtain ⟨P, S⟩ := w B x k
   have x0 : (0 : ℝ) ≤ X := X.cast_nonneg
-  have b1Impl : (1 : ℝ) ≤ B := Nat.one_le_cast.2 constantZeroImpl
+  have b1Impl : (1 : ℝ) ≤ B := Nat.one_le_cast.2 argumentInProof_141
   have tb : (B : ℝ) ≤ ((X + B + 2) ^ c) ^ 1 := by
     linarith [pow_one ((X + B + 2 : ℝ) ^ c), le_self_pow₀ (show (1 : ℝ) ≤ X + B + 2 by linarith) c0.ne']
   rw [pow_mul]
   generalize (X + B + 2 : ℝ) ^ c = T at S tb ⊢
   have t := S.2.1
   have C := addBound_2 S.1
-  choose q q0 q1Impl totalDegreeIffEval using fun i => (h i).2.1
+  choose q q0 q1Impl argumentInProof_518 using fun i => (h i).2.1
   let A : Fin 2 → MatrixMvPolynomialCondition D.n ℝ →ₗ[ℝ] MatrixMvPolynomialCondition D.n ℝ := fun i => (q i : ℝ) • ((matrixInProof_6 (α i)).mulVecLin - LinearMap.id)
   have fx : ∀ i u, A i u = 0 ↔ matrixInProof_6 (α i) *ᵥ u = u := fun i u => by
     show (q i : ℝ) • (matrixInProof_6 (α i) *ᵥ u - u) = 0 ↔ _
@@ -42,7 +42,7 @@ theorem mvPolynomialTop_25 (w : MvPolynomialTopCondition_8) (z : MatrixSubringCo
     have := idealIdentityMulVecMulVecEq (subringMatrix_3 (h i).1).1 x (elimInProof_5 P j) (elimInProof_5 P j)
     have a := linearMapAddApply t (S.ackMembership j) (S.ackMembership j)
     rw [show matrixInProof_6 (α i) *ᵥ x = x from (h i).2.2] at this
-    exact ⟨smul_sub (q i : ℝ) _ (elimInProof_5 P j) ▸ sub_mem (matrixMemLaurentSeries (totalDegreeIffEval i) (elimMemLaurentSeries j)) (laurentSeriesMembership_2 ⟨q i, rfl⟩ (elimMemLaurentSeries j)), (matrixIdentity_39 _ _).trans_le
+    exact ⟨smul_sub (q i : ℝ) _ (elimInProof_5 P j) ▸ sub_mem (matrixMemLaurentSeries (argumentInProof_518 i) (elimMemLaurentSeries j)) (laurentSeriesMembership_2 ⟨q i, rfl⟩ (elimMemLaurentSeries j)), (matrixIdentity_39 _ _).trans_le
       ((forallFinTwoSignIdentityMap t (powBoundInProof_67 t (q i).cast_nonneg ((Nat.cast_le.2 (q1Impl i)).trans tb)) ((C.matrixGt_4 _ _).trans
         (by linarith [linearMapAddApply t a a] : _ ≤ T ^ (1 + 1 + 1))) (C.valueNonneg_12 _)).trans (idealBound t (by omega)))⟩
   obtain ⟨v, v1, v2, -⟩ := z1Impl D x P T _ A l S sz

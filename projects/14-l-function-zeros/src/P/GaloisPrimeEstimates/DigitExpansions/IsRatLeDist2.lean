@@ -152,13 +152,13 @@ theorem isRatLeDist_3 (hA : d.NumberFieldAlgebraMapCondition 2000) (ω : TotalDe
   have hValueNonneg_79 : 0 ≤ R' := hz.range.sizeLePow hm
   have hB0 : 0 ≤ B := (d.valueNonneg_4 hy.fin).trans hy.ht
   have hB0' : 0 ≤ B' := (d.valueNonneg_4 hz.fin).trans hz.ht
-  obtain ⟨algebraMapInProof_148, realInProof_79, differentiableOnEqExp⟩ := maxBound_7 hS hδ hδ₁ hR0Impl hValueNonneg_79 hR hR'
+  obtain ⟨algebraMapInProof_148, realInProof_79, argumentInProof_397⟩ := maxBound_7 hS hδ hδ₁ hR0Impl hValueNonneg_79 hR hR'
   have hd0Impl : 0 < δ / 40 := by positivity
-  obtain ⟨y', xEqZero, my, algebraMapIdentity_8, valueEqZero_14, eyImpl, ly, uy⟩ := addLeDist hA hy hd0Impl
+  obtain ⟨y', argumentInProof_444, my, algebraMapIdentity_8, valueEqZero_14, eyImpl, ly, uy⟩ := addLeDist hA hy hd0Impl
   obtain ⟨z', subringInProof_8, idealMvPolynomial, SizedSubringUnivDescPochhammerClass, totalDegreeEqElim, ez, mvPolynomialInProof_15, valuationEqOne_12⟩ := addLeDist hA hz hd0Impl
   have hMultiplicityEqBy := le_max_left R R'
   have hLeMaxRightIdentity_5 := le_max_right R R'
-  generalize hMaxSqrtEqMax : max R R' + 2 * (δ / 40) = ρ at algebraMapInProof_148 realInProof_79 differentiableOnEqExp
+  generalize hMaxSqrtEqMax : max R R' + 2 * (δ / 40) = ρ at algebraMapInProof_148 realInProof_79 argumentInProof_397
   have hTopLeIffIdentity_2 : StepLogCondition y' (δ / 40) ρ := ⟨my.1, top_le_iff.1 (my.2.1.symm.trans_le (y'.anti (by linarith))),
     fun a ha => my.2.2 a (by linarith)⟩
   have hTopLeIffIdentity : StepLogCondition z' (δ / 40) ρ := ⟨idealMvPolynomial.1, top_le_iff.1 (idealMvPolynomial.2.1.symm.trans_le (z'.anti (by linarith))),
@@ -167,21 +167,21 @@ theorem isRatLeDist_3 (hA : d.NumberFieldAlgebraMapCondition 2000) (ω : TotalDe
   have hzr : StepCondition z' (R' + 2 * (δ / 40)) := ⟨idealMvPolynomial.2.1, idealMvPolynomial.2.2⟩
   have hNormBound_5 : δ / 40 ≤ ρ := by linarith
   have hDominantModulusEqLtOfLeOfNe : 0 < ρ := lt_of_lt_of_le hd0Impl hNormBound_5
-  have prodMulDistribHprod := hA.box y' z' (δ / 40) ρ hd0Impl hNormBound_5 xEqZero subringInProof_8 hTopLeIffIdentity_2 hTopLeIffIdentity
-  have hsum := d.summableGtLog_2 hd0Impl xEqZero subringInProof_8 hTopLeIffIdentity_2 hTopLeIffIdentity
-  have hULtSubalgebra : ∀ P : Nat.Primes, 0 ≤ A.scalarColumnImage P y' z' := fun P => ArithmeticGaussianGeometry.scalarColumnImageNonneg P y' z'
+  have prodMulDistribHprod := hA.box y' z' (δ / 40) ρ hd0Impl hNormBound_5 argumentInProof_444 subringInProof_8 hTopLeIffIdentity_2 hTopLeIffIdentity
+  have hsum := d.summableGtLog_2 hd0Impl argumentInProof_444 subringInProof_8 hTopLeIffIdentity_2 hTopLeIffIdentity
+  have hULtSubalgebra : ∀ P : Nat.Primes, 0 ≤ A.localBoxSumDefect P y' z' := fun P => ArithmeticGaussianGeometry.localBoxSumDefectNonneg P y' z'
   have hLogLeS : ∀ P : Nat.Primes, 0 ≤ Real.log P := fun P =>
     Real.log_nonneg (by exact_mod_cast P.2.one_lt.le)
-  have hPrimesIdentity_6 : 0 ≤ ∑' ℓ : Nat.Primes, Real.log ℓ * A.scalarColumnImage ℓ y' z' :=
+  have hPrimesIdentity_6 : 0 ≤ ∑' ℓ : Nat.Primes, Real.log ℓ * A.localBoxSumDefect ℓ y' z' :=
     tsum_nonneg fun ℓ => mul_nonneg (hLogLeS ℓ) (hULtSubalgebra ℓ)
-  have hD0 := d.valueNonneg_4 (xEqZero.box subringInProof_8)
-  have key : d.D (y' ⊞₂ z') + ∑' ℓ : Nat.Primes, Real.log ℓ * A.scalarColumnImage ℓ y' z' ≤
+  have hD0 := d.valueNonneg_4 (argumentInProof_444.box subringInProof_8)
+  have key : d.D (y' ⊞₂ z') + ∑' ℓ : Nat.Primes, Real.log ℓ * A.localBoxSumDefect ℓ y' z' ≤
       B + B' + 2000 * ρ * Real.log (2 * ρ / (δ / 40)) := by
     unfold ArakelovDegree.primesLog at prodMulDistribHprod; linarith
   have hLogBound_40 : 0 ≤ Real.log S := Real.log_nonneg (by linarith)
   have hL0Impl : 0 ≤ Real.log (2 * ρ / (δ / 40)) := Real.log_nonneg (by rw [le_div_iff₀ hd0Impl]; linarith)
   have hLogIdentity_66 : ρ * Real.log (2 * ρ / (δ / 40)) ≤ (R + R' + 1) * (3 * Real.log S) :=
-    (mul_le_mul_of_nonneg_left differentiableOnEqExp hDominantModulusEqLtOfLeOfNe.le).trans (mul_le_mul_of_nonneg_right algebraMapInProof_148 (by positivity))
+    (mul_le_mul_of_nonneg_left argumentInProof_397 hDominantModulusEqLtOfLeOfNe.le).trans (mul_le_mul_of_nonneg_right algebraMapInProof_148 (by positivity))
   have spanUniv_33 : (y ⊞₂ z).firstMoment = 0 := by rw [L2Filtration.addIdentity, hy.mean, hz.mean]; ring
   have hbbImpl : dist (y' ⊞₂ z') (y ⊞₂ z) ≤ 4 * (δ / 40) := by
     have := RadialMetricAction.distBound y' z' y z; linarith
@@ -192,7 +192,7 @@ theorem isRatLeDist_3 (hA : d.NumberFieldAlgebraMapCondition 2000) (ω : TotalDe
   have forAllDataDetIdentity : z' ≤ L2Filtration.const (R' + 2 * (δ / 40)) := xLeConst hzr
   have hConstIdentity : L2Filtration.const (-(R' + 2 * (δ / 40))) ≤ z' := constLeX hzr
   have hctr : (y' ⊞₂ z').shiftByNegFirstMoment = (y' ⊞₂ z').shift (-(y' ⊞₂ z').firstMoment) := rfl
-  have charZeroSubEqZero := abs_le.1 hFinrankIdentity_15
+  have argumentInProof_395 := abs_le.1 hFinrankIdentity_15
   have hlo : y.shift (-(R' + δ)) ≤ (y' ⊞₂ z').shiftByNegFirstMoment := by
     rw [hctr]; intro a
     have h1 : y'.shift (-(R' + 2 * (δ / 40))) ≤ y' ⊞₂ z' := by
@@ -216,7 +216,7 @@ theorem isRatLeDist_3 (hA : d.NumberFieldAlgebraMapCondition 2000) (ω : TotalDe
       _ ≤ y.step (a + (y' ⊞₂ z').firstMoment - (R' + 2 * (δ / 40))) := e2
       _ ≤ y.step (a - (R' + δ)) := y.anti (by linarith)
   refine ⟨(y' ⊞₂ z').shiftByNegFirstMoment, ?_, by linarith, fun a => ⟨?_, ?_⟩, ?_⟩
-  · refine (IsRat.isMaximalIffAlgebraMap hA (xEqZero.box subringInProof_8) (hyr.box hzr)).mono ?_ ?_
+  · refine (IsRat.isMaximalIffAlgebraMap hA (argumentInProof_444.box subringInProof_8) (hyr.box hzr)).mono ?_ ?_
     · linarith
     · nlinarith
   · have h := hlo a
@@ -226,19 +226,19 @@ theorem isRatLeDist_3 (hA : d.NumberFieldAlgebraMapCondition 2000) (ω : TotalDe
     simp only [L2Filtration.natAbsEqStep] at h
     exact h
   have hCoefficientNormEqMulPos : 0 < δ ^ 2 / (32 * ρ) := by positivity
-  have hFinitePlaceEqLog : ∑ P ∈ ω.S, A.scalarColumnImage P y' z' * Real.log P ≤ B + B' + 2000 * ρ * Real.log (2 * ρ / (δ / 40)) := by
-    have hs : Summable fun P : Nat.Primes => A.scalarColumnImage P y' z' * Real.log P :=
+  have hFinitePlaceEqLog : ∑ P ∈ ω.S, A.localBoxSumDefect P y' z' * Real.log P ≤ B + B' + 2000 * ρ * Real.log (2 * ρ / (δ / 40)) := by
+    have hs : Summable fun P : Nat.Primes => A.localBoxSumDefect P y' z' * Real.log P :=
       hsum.congr fun P => mul_comm _ _
-    calc ∑ P ∈ ω.S, A.scalarColumnImage P y' z' * Real.log P ≤ ∑' P : Nat.Primes, A.scalarColumnImage P y' z' * Real.log P :=
+    calc ∑ P ∈ ω.S, A.localBoxSumDefect P y' z' * Real.log P ≤ ∑' P : Nat.Primes, A.localBoxSumDefect P y' z' * Real.log P :=
           hs.sum_le_tsum ω.S fun P _ => mul_nonneg (hULtSubalgebra P) (hLogLeS P)
-      _ = ∑' ℓ : Nat.Primes, Real.log ℓ * A.scalarColumnImage ℓ y' z' := tsum_congr fun P => mul_comm _ _
+      _ = ∑' ℓ : Nat.Primes, Real.log ℓ * A.localBoxSumDefect ℓ y' z' := tsum_congr fun P => mul_comm _ _
       _ ≤ _ := by linarith
-  have hmkImpl := ω.mulGt (fun P => A.scalarColumnImage P y' z') hULtSubalgebra hCoefficientNormEqMulPos hFinitePlaceEqLog
-  have hε := powBoundInProof_605 hS hδ hDominantModulusEqLtOfLeOfNe realInProof_79 hB0 hB0' hB hB' hL0Impl differentiableOnEqExp hΛ
+  have hmkImpl := ω.mulGt (fun P => A.localBoxSumDefect P y' z') hULtSubalgebra hCoefficientNormEqMulPos hFinitePlaceEqLog
+  have hε := powBoundInProof_605 hS hδ hDominantModulusEqLtOfLeOfNe realInProof_79 hB0 hB0' hB hB' hL0Impl argumentInProof_397 hΛ
   refine TotalDegreeRegularCondition.EvalGtNcardCondition.mono ω hmkImpl hε fun P _ hP => ?_
-  have hP' : A.scalarColumnImage P y' z' < δ ^ 2 / (32 * ρ) := hP
-  have hb := d.distLeScalarColumnImage hd0Impl xEqZero subringInProof_8 hTopLeIffIdentity_2 hTopLeIffIdentity P
-  have hfK : 8 * ρ * A.scalarColumnImage P y' z' < δ ^ 2 / 4 := by
+  have hP' : A.localBoxSumDefect P y' z' < δ ^ 2 / (32 * ρ) := hP
+  have hb := d.distLeLocalBoxSumDefect hd0Impl argumentInProof_444 subringInProof_8 hTopLeIffIdentity_2 hTopLeIffIdentity P
+  have hfK : 8 * ρ * A.localBoxSumDefect P y' z' < δ ^ 2 / 4 := by
     have h1 := mul_lt_mul_of_pos_left hP' (by positivity : (0 : ℝ) < 8 * ρ)
     have h2 : 8 * ρ * (δ ^ 2 / (32 * ρ)) = δ ^ 2 / 4 := by field_simp; ring
     linarith

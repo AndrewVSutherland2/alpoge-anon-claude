@@ -50,7 +50,7 @@ end flatInProof_16
 
 section Frame
 variable {s t : OnePoint (ZMod p)} {γ γ' : ℝ → ℝ≥0} (hγ : IsBoundedWeight p γ) (hγ' : IsBoundedWeight p γ')
-theorem existsFinDual (h : s ≠ t) : ∃ 𝒦 : Set M.F, SmulBoxMatrixInfixlData 𝒦 ∧ ∀ γ, IsBoundedWeight p γ → natDegreeNeEval B γ s ∈ 𝒦 ∧ natDegreeNeEval B γ t ∈ 𝒦 := by
+theorem existsFinDual (h : s ≠ t) : ∃ 𝒦 : Set M.F, IsPairingAdditiveCone 𝒦 ∧ ∀ γ, IsBoundedWeight p γ → natDegreeNeEval B γ s ∈ 𝒦 ∧ natDegreeNeEval B γ t ∈ 𝒦 := by
   obtain ⟨φ, fin, dual⟩ := ringHomEqLamSubmodule _ (linearIndependentZMod_5 h)
   obtain ⟨𝒦, flat, mem, -⟩ := B.flatIdentity _ φ fin dual
   exact ⟨𝒦, flat, fun γ hγ => ⟨(mem γ 0 hγ).1, (mem γ 1 hγ).1⟩⟩
@@ -93,8 +93,8 @@ theorem topExacts (σ : ℝ → OnePoint (ZMod p)) : CommuteMvPolynomialConditio
     · refine forall₂_and.1 ?_
       rintro _ (⟨a', ha', rfl⟩ | ⟨b', t', hb', -, rfl⟩)
       · rw [(setoidMembershipSetoidEq B ha ne).1, (setoidMembershipSetoidEq B ha ne).2]
-        exact ⟨IdealIndRenameBindData.box (zeroNeOneSub B ha') (setoidInProof_7 B ha' ha _).2.1 (setoidInProof_7 B ha' ha _).2.1,
-          IdealIndRenameBindData.box (zeroNeOneSub B ha') (setoidInProof_7 B ha' ha _).2.2 (setoidInProof_7 B ha' ha _).2.2⟩
+        exact ⟨ConePairingsCancelAt.box (zeroNeOneSub B ha') (setoidInProof_7 B ha' ha _).2.1 (setoidInProof_7 B ha' ha _).2.1,
+          ConePairingsCancelAt.box (zeroNeOneSub B ha') (setoidInProof_7 B ha' ha _).2.2 (setoidInProof_7 B ha' ha _).2.2⟩
       · have o := B.topInProof hb' (linearMapZeroApply _) (valueNeZero_72 (tDistinct t'))
         have k := matrixNonposMatrixIdentity o (zeroNeOneSub B ha) (((zeroNeOneSub B ha).sEqStep _).2 (setoidInProof_7 B ha hb' t').2.1)
           (((zeroNeOneSub B ha).sEqStep _).2 (setoidInProof_7 B ha hb' (onePointZMod_15 t')).2.2)
@@ -103,12 +103,12 @@ theorem topExacts (σ : ℝ → OnePoint (ZMod p)) : CommuteMvPolynomialConditio
       rintro _ (⟨a', ha', rfl⟩ | ⟨b', t', hb', hσ', rfl⟩)
       · exact ⟨(setoidInProof_7 B ha' hb t).2.1, (setoidInProof_7 B ha' hb _).2.2⟩
       rcases eq_or_ne t t' with rfl | h
-      · simp [IdealIndRenameBindData, matrixEqIntegral_4 B hb hb', matrixEqIntegral_6 B hb hb', matrixEqIntegral_5 B hb hb', matrixIdentity (hyp B b _) (natDegreeNeEval B b' t),
+      · simp [ConePairingsCancelAt, matrixEqIntegral_4 B hb hb', matrixEqIntegral_6 B hb hb', matrixEqIntegral_5 B hb hb', matrixIdentity (hyp B b _) (natDegreeNeEval B b' t),
           matrixEqIntegral_6 B hb' hb, (tDistinct t).symm, mul_comm]
       · have h0 : ∀ μ, b μ * b' μ = 0 := fun μ => by_contra fun e =>
           h ((hσ μ (left_ne_zero_of_mul e)).symm.trans (hσ' μ (right_ne_zero_of_mul e)))
         have h0Impl : ∀ μ, b' μ * b μ = 0 := fun μ => mul_comm (b μ) _ ▸ h0 μ
-        simp [IdealIndRenameBindData, matrixIdentity_327 B hb hb' h0, matrixIdentity (hyp B b _) (natDegreeNeEval B b' t'), matrixIdentity_327 B hb' hb h0Impl]
+        simp [ConePairingsCancelAt, matrixIdentity_327 B hb hb' h0, matrixIdentity (hyp B b _) (natDegreeNeEval B b' t'), matrixIdentity_327 B hb' hb h0Impl]
 theorem exactsInProof_2 {B : WeightedProjectiveModel p M} {y : M.F} (h : B.SuccCondition y) (σ) : AtTopCondition_3 (onePointZMod_30 B σ) y := by
   rintro _ (⟨a, ha, rfl⟩ | ⟨b, t, hb, -, rfl⟩)
   exacts [(matrixIdentityBox ha h).setoidInProof_7 ha, (matrixIdentityBox hb h).topSetoid hb (tDistinct t)]
@@ -180,7 +180,7 @@ theorem fieldEqIntegral : radius (field B a b) ^ 2 = ∫ μ, onePointZMod_23 (a 
   have mem := fun t (_ : t ∈ Finset.univ) => h.addMemLifts B t
   have VVImpl : conePairing (V B a) (V B a) = 2 * ∫ μ, (a μ * a μ : ℝ) ∂B.m := by
     have pair := (setoidMembershipSetoidEq B h.base (tDistinct OnePoint.infty)).1
-    have add := IdealIndRenameBindData.matrixIdentity_15 (zeroNeOneSub B h.base) (setoidInProof_7 B h.base h.base (onePointZMod_15 OnePoint.infty)).2.1
+    have add := ConePairingsCancelAt.matrixIdentity_15 (zeroNeOneSub B h.base) (setoidInProof_7 B h.base h.base (onePointZMod_15 OnePoint.infty)).2.1
       (setoidInProof_7 B h.base h.base OnePoint.infty).2.1
     rw [← pair, matrixIdentity _ (natDegreeNeEval B a _), matrixIdentity _ (natDegreeNeEval B a _), integralIdentity_24 B h.base h.base,
       integralIdentity_24 B h.base h.base] at add

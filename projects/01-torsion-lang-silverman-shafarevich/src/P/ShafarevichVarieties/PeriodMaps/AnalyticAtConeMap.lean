@@ -14,8 +14,8 @@ theorem analyticAtConeMap : DepConditionSourceData → ProjectiveVarietiesAnalyt
   intro o pa σ J J' _ _ D hD p U G G' P hc s O Φ A c₀ c φ Q hO hm q hq
   have evalAtomInProof : ∀ q ∈ A, q.2 ∈ O := fun q hq => (hm.sub hq).2
   have aQ : ∀ q ∈ A, AnalyticAt ℂ Q (φ q, q.2) := fun q hq => (hm.eq ⟨q.2, evalAtomInProof q hq⟩ q.1 hq).2.2.2.1
-  have countableAlgebraicNumbers : Q (φ q, q.2) ∈ coneImpl (G' q.2) := (hm.eq ⟨q.2, evalAtomInProof q hq⟩ q.1 hq).2.2.2.2.1.self_of_nhds
-  obtain ⟨β, hβ⟩ := ((hc.patch q.2 (hO (evalAtomInProof q hq))).pts ℂ (RingHom.id ℂ) _ ((o.sourceInProof_3 _ _ (G' q.2) _).1.2 countableAlgebraicNumbers)).1
+  have argumentInProof_456 : Q (φ q, q.2) ∈ coneImpl (G' q.2) := (hm.eq ⟨q.2, evalAtomInProof q hq⟩ q.1 hq).2.2.2.2.1.self_of_nhds
+  obtain ⟨β, hβ⟩ := ((hc.patch q.2 (hO (evalAtomInProof q hq))).pts ℂ (RingHom.id ℂ) _ ((o.sourceInProof_3 _ _ (G' q.2) _).1.2 argumentInProof_456)).1
   have subalgebraInProof_272 : ∀ q ∈ A, ContDiffAt ℝ ∞ (fun q : E (σ.r * σ.n) × E p => (φ q, q.2)) q := fun q hq =>
     (hm.smooth.contDiffAt (hm.isOpen.mem_nhds hq)).prodMk contDiffAt_snd
   have depInProof_5 : ∀ q ∈ A, AnalyticAt ℂ (fun z : E (σ.r * σ.n) × E p => (Q z, z.2)) (φ q, q.2) := fun q hq =>
@@ -28,12 +28,12 @@ theorem analyticAtConeMap : DepConditionSourceData → ProjectiveVarietiesAnalyt
       (subalgebraInProof_272 q hq).continuousAt).continuousWithinAt
   let W : E (σ.r * σ.n) × E p → Fin σ.r × Fin σ.n → E σ.N' := fun z a => fderiv ℂ Q z (Pi.single (finProdFinEquiv a) 1, 0)
   let H : E (σ.r * σ.n) × E p → ℂ := fun z => (P z.2).natDegreeIdentity (RingHom.id ℂ) β (Q z) (W z)
-  have artinLSeriesCutOutInWeight_3 : ∀ q ∈ A, AnalyticAt ℂ W (φ q, q.2) := fun q hq => AnalyticAt.pi fun a =>
+  have argumentInProof_172 : ∀ q ∈ A, AnalyticAt ℂ W (φ q, q.2) := fun q hq => AnalyticAt.pi fun a =>
     ((ContinuousLinearMap.apply ℂ (E σ.N') ((Pi.single (finProdFinEquiv a) 1, 0) : E (σ.r * σ.n) × E p)).analyticAt _).comp
       (aQ q hq).fderiv
   have aH : ∀ q ∈ A, eval (Q (φ q, q.2)) ((P q.2).h β) ≠ 0 → AnalyticAt ℂ H (φ q, q.2) := fun q hq h0 =>
     AnalyticAt.comp (f := fun z : E (σ.r * σ.n) × E p => ((Q z, z.2), W z)) (x := (φ q, q.2))
-      (((pa σ J J' p U G G' P hc q.2 (hO (evalAtomInProof q hq)) (Q (φ q, q.2)) β).2.2 h0).2 (W (φ q, q.2))) ((depInProof_5 q hq).prod (artinLSeriesCutOutInWeight_3 q hq))
+      (((pa σ J J' p U G G' P hc q.2 (hO (evalAtomInProof q hq)) (Q (φ q, q.2)) β).2.2 h0).2 (W (φ q, q.2))) ((depInProof_5 q hq).prod (argumentInProof_172 q hq))
   refine ⟨A ∩ (fun q : E (σ.r * σ.n) × E p => eval (Q (φ q, q.2)) ((P q.2).h β)) ⁻¹' {0}ᶜ,
     ch.isOpen_inter_preimage hm.isOpen isOpen_compl_singleton, ⟨hq, hβ⟩, Set.inter_subset_left,
     fun q => H (φ q, q.2), fun q hq => ?_, fun q hq => ?_, fun t y hy => ?_⟩

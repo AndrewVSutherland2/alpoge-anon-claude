@@ -2,7 +2,7 @@ import Mathlib
 import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.LSeriesContinuation.AevalIdentity
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace LSeriesContinuation
 
@@ -160,4 +160,4 @@ theorem normBoundInProof_64 {F : ℂ → ℂ} (hF : Differentiable ℂ F) {a b C
 
 end LSeriesContinuation
 
-end DeductionImpl
+end ClassFieldTheory

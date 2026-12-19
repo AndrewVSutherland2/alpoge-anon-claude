@@ -43,10 +43,10 @@ theorem cardLeMatrix_9 (hBallMembership : PeriodPairLatticeCondition_6) (p : ℕ
   set K := ⌊(Y + 2) / |σ.im|⌋₊ with hK
   set z := ω / 2 + u * ω / p + elimCexp Λ a with hz
   set E := Real.exp (2 * π * (2 * K + 1) * (|u.im| + K * |σ.im|)) with hBallIdentity_2
-  have hAlgebraMapNeZero : 0 < l := by linarith
+  have argumentInProof_405 : 0 < l := by linarith
   have algebraMapInProof_146 : 0 < |σ.im| := lt_of_lt_of_le (by positivity) hσ
   have h1 : Λ.ω₁ ≠ 0 := by simpa using Λ.indep.ne_zero 0
-  have hValueNeZero_18 : ω ≠ 0 := by
+  have argumentInProof_431 : ω ≠ 0 := by
     rcases hEqInProof_68 with ⟨rfl, _⟩ | ⟨rfl, _⟩
     · exact h1
     · simpa using Λ.indep.ne_zero 1
@@ -57,7 +57,7 @@ theorem cardLeMatrix_9 (hBallMembership : PeriodPairLatticeCondition_6) (p : ℕ
   have hp1 : (1 : ℝ) ≤ p := by
     obtain ⟨r, rfl⟩ := hp; push_cast; linarith [(Nat.cast_nonneg r : (0 : ℝ) ≤ r)]
   have hn1 : 0 < ‖Λ.ω₁‖ := norm_pos_iff.mpr h1
-  have hSubringBound_4 : 0 < ‖ω‖ := norm_pos_iff.mpr hValueNeZero_18
+  have hSubringBound_4 : 0 < ‖ω‖ := norm_pos_iff.mpr argumentInProof_431
   set A := (p / ‖Λ.ω₁‖) ^ 2 with hAEqAdd
   have hA0Impl : 0 ≤ A := by positivity
   have hA : (p / ‖ω‖) ^ 2 ≤ A := by
@@ -78,10 +78,10 @@ theorem cardLeMatrix_9 (hBallMembership : PeriodPairLatticeCondition_6) (p : ℕ
   have hE : ‖iccSin_2 σ K u ^ 2‖ ≤ E := iccSinLeExp_2 σ u K
   have hE0 : 0 < E := Real.exp_pos _
   have hY : 0 ≤ Y + 2 := by
-    have : 1 / l ≤ 1 := by rw [div_le_one hAlgebraMapNeZero]; linarith
+    have : 1 / l ≤ 1 := by rw [div_le_one argumentInProof_405]; linarith
     linarith [abs_nonneg u.im]
   have hltInProof : 1 / l + 1 / (4 * l) ≤ 1 := by
-    rw [div_add_div _ _ hAlgebraMapNeZero.ne' (by positivity), div_le_one (by positivity)]; nlinarith
+    rw [div_add_div _ _ argumentInProof_405.ne' (by positivity), div_le_one (by positivity)]; nlinarith
   rw [norm_mul]
   by_cases valuationAlgebraMap_5 : ∃ j k : ℤ, ‖u - (j - 1 / 2 + k * σ)‖ < 1 / (4 * l)
   · obtain ⟨j₀, k₀, h₀⟩ := valuationAlgebraMap_5
@@ -149,7 +149,7 @@ theorem cardLeMatrix_9 (hBallMembership : PeriodPairLatticeCondition_6) (p : ℕ
 theorem expBound_214 (l Y s c : ℝ) (K : ℕ) (hl : 10 ≤ l) (hLLeY : l ≤ Y) (hs0 : 0 ≤ s)
     (hs : s ≤ Y + 1 + 1 / l) (hc : 1 / (2 * l) ≤ c) (hKc : K * c ≤ Y + 2) :
     325 * l ^ 2 * Real.exp (2 * π * (2 * K + 1) * (s + K * c)) ≤ Real.exp (150 * l * Y ^ 2) := by
-  have hAlgebraMapNeZero : 0 < l := by linarith
+  have argumentInProof_405 : 0 < l := by linarith
   have hc0 : 0 < c := lt_of_lt_of_le (by positivity) hc
   have hK : (K : ℝ) ≤ 2 * l * (Y + 2) := by
     have h2 : (K : ℝ) * (1 / (2 * l)) ≤ Y + 2 :=
@@ -158,10 +158,10 @@ theorem expBound_214 (l Y s c : ℝ) (K : ℕ) (hl : 10 ≤ l) (hLLeY : l ≤ Y)
     linarith
   have hpos : 0 < 325 * l ^ 2 := by positivity
   rw [← Real.exp_log hpos, ← Real.exp_add, Real.exp_le_exp]
-  have differentiableOnEqExp : Real.log (325 * l ^ 2) ≤ 325 * l ^ 2 := by
+  have argumentInProof_397 : Real.log (325 * l ^ 2) ≤ 325 * l ^ 2 := by
     have := Real.log_le_sub_one_of_pos hpos; linarith
   have hilImpl : 1 / l ≤ 1 / 10 := by
-    rw [div_le_div_iff₀ hAlgebraMapNeZero (by norm_num)]; linarith
+    rw [div_le_div_iff₀ argumentInProof_405 (by norm_num)]; linarith
   have h1 : 2 * (K : ℝ) + 1 ≤ 4 * l * (Y + 2) + 1 := by linarith
   have h2 : s + K * c ≤ 2 * Y + 31 / 10 := by linarith
   have h3 : (2 * (K : ℝ) + 1) * (s + K * c) ≤ (4 * l * (Y + 2) + 1) * (2 * Y + 31 / 10) :=
@@ -172,7 +172,7 @@ theorem expBound_214 (l Y s c : ℝ) (K : ℕ) (hl : 10 ≤ l) (hLLeY : l ≤ Y)
     exact mul_le_mul h4 h3 (by positivity) (by norm_num)
   have hY : 10 ≤ Y := by linarith
   have e1 : l ^ 2 ≤ l * Y := by nlinarith
-  have e2 : 10 * (l * Y) ≤ l * Y ^ 2 := by nlinarith [mul_nonneg hAlgebraMapNeZero.le (by linarith : (0 : ℝ) ≤ Y - 10)]
+  have e2 : 10 * (l * Y) ≤ l * Y ^ 2 := by nlinarith [mul_nonneg argumentInProof_405.le (by linarith : (0 : ℝ) ≤ Y - 10)]
   have e3Impl : 10 * l ≤ l * Y := by nlinarith
   have e4 : 10 * Y ≤ l * Y := by nlinarith
   have e5 : 100 ≤ l * Y := by nlinarith
@@ -180,7 +180,7 @@ theorem expBound_214 (l Y s c : ℝ) (K : ℕ) (hl : 10 ≤ l) (hLLeY : l ≤ Y)
 
 theorem powBoundInProof_1251 (l Y : ℝ) (K : ℕ) (hl : 10 ≤ l) (hLLeY : l ≤ Y) (hK : (K : ℝ) ≤ 2 * l * (Y + 2)) :
     (8 * l) ^ (-(12 * l * Y)) ≤ (1 / (8 * l)) ^ (2 * (2 * K + 1)) := by
-  have hAlgebraMapNeZero : 0 < l := by linarith
+  have argumentInProof_405 : 0 < l := by linarith
   rw [show (1 / (8 * l)) ^ (2 * (2 * K + 1)) = (8 * l) ^ (-((2 * (2 * K + 1) : ℕ) : ℝ)) by
     rw [Real.rpow_neg (by positivity), Real.rpow_natCast, one_div, inv_pow]]
   apply Real.rpow_le_rpow_of_exponent_le (by linarith)
@@ -200,7 +200,7 @@ theorem inlInr_84 : CorollariesCondition_195 := by
     · exact ⟨_, Or.inl ⟨h, rfl⟩⟩
     · exact ⟨_, Or.inr ⟨h, rfl⟩⟩
   have hl1Impl : 1 ≤ l := by linarith
-  have hAlgebraMapNeZero : 0 < l := by linarith
+  have argumentInProof_405 : 0 < l := by linarith
   have hσ : 1 / (2 * l) ≤ |σ.im| := by
     rcases hEqInProof_68 with ⟨_, rfl⟩ | ⟨_, rfl⟩
     · exact (mulBoundInProof_253 Λ l hred hl1Impl hτ).1
@@ -215,13 +215,13 @@ theorem inlInr_84 : CorollariesCondition_195 := by
       (mul_le_mul_of_nonneg_left hσ (Nat.cast_nonneg K)).trans hAddEqBy_54
     rw [mul_one_div, div_le_iff₀ (by positivity)] at h2
     linarith
-  have hValueNeZero_18 : ω ≠ 0 := by
+  have argumentInProof_431 : ω ≠ 0 := by
     rcases hEqInProof_68 with ⟨rfl, _⟩ | ⟨rfl, _⟩
     · simpa using Λ.indep.ne_zero 0
     · simpa using Λ.indep.ne_zero 1
   have hp0 : (p : ℂ) ≠ 0 := by
     obtain ⟨r, rfl⟩ := hp; norm_cast
-  have hc : ω / p ≠ 0 := div_ne_zero hValueNeZero_18 hp0
+  have hc : ω / p ≠ 0 := div_ne_zero argumentInProof_431 hp0
   have hzeq : ∀ (a : Fin 2 → ZMod p) (t : ℂ),
       ω / 2 + t * ω / p + elimCexp Λ a = ω / p * t + (ω / 2 + elimCexp Λ a) :=
     fun a t => by ring

@@ -15,22 +15,22 @@ theorem toRingHomToAlgebra_3 : ArithmeticValuationCondition := by
   have isUnitInProof_122 : π 1 = 1 := by simpa using LinearMap.congr_fun hπ 1
   let Ψ := Algebra.TensorProduct.productMap (IsScalarTower.toAlgHom k Q.Φ Q.G) Q.j
   let up := Q.i.toLinearMap.rTensor F
-  let totalDegreeIffEval := (π.restrictScalars k).rTensor F
-  have h1 : ∀ a, Ψ (up a) = Q.ι a ∧ ∀ c : Q.Φ, totalDegreeIffEval (c • up a) = π c • a := fun a => by
+  let argumentInProof_518 := (π.restrictScalars k).rTensor F
+  have h1 : ∀ a, Ψ (up a) = Q.ι a ∧ ∀ c : Q.Φ, argumentInProof_518 (c • up a) = π c • a := fun a => by
     induction a using TensorProduct.induction_on with
     | zero => simp
     | add a a' h h' => simp only [map_add, smul_add, h, h', implies_true, and_self]
     | tmul u q =>
       refine ⟨by simp [Ψ, up, FrameDerivationCondition_2.ι], fun c => ?_⟩
       have : π (c * Q.i u) = π c * u := by rw [mul_comm, mul_comm (π c)]; exact π.map_smul u c
-      simp [totalDegreeIffEval, up, smul_tmul', this]
+      simp [argumentInProof_518, up, smul_tmul', this]
   have h2 : ∀ (c : Q.Φ) t, Ψ (c • t) = c • Ψ t := fun c t => by
     induction t using TensorProduct.induction_on with
     | zero => simp
     | add a a' h h' => simp only [map_add, smul_add, h, h']
     | tmul u q => rw [smul_tmul']; simp [Ψ, Algebra.smul_def, mul_assoc]
   obtain ⟨t, t1, t2⟩ := Submodule.span_induction
-    (p := fun y _ => ∃ t, Ψ t = y ∧ ∀ c : Q.Φ, totalDegreeIffEval (c • t) ∈ Submodule.span F A)
+    (p := fun y _ => ∃ t, Ψ t = y ∧ ∀ c : Q.Φ, argumentInProof_518 (c • t) ∈ Submodule.span F A)
     (by
       rintro _ ⟨a, ha, rfl⟩
       exact ⟨up a, (h1 a).1, fun c => (h1 a).2 c ▸ Submodule.smul_mem _ _ (Submodule.subset_span ha)⟩)

@@ -20,7 +20,7 @@ import P.Framework.PointHyperplaneModels.EmbeddingsAndLimits.Setoid
 import P.Framework.GaussianModelRealization.GaussianModels.GaussianGeometry
 import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.MatrixIdentity
 import P.Framework.PointHyperplaneModels.ModelAxioms.DistLeMeasure
-public import P.GaloisReductionEstimates.RationalBoxSums.ComapSubmodule
+public import P.GaloisReductionEstimates.RationalBoxSums.Comap
 
 @[expose] public section
 
@@ -291,11 +291,11 @@ theorem hXEqvEq (y : FamImpl w Γ) (X X' : MixedSampleSpace → Γ) (hX : IsUnif
   exact ((pow_left_inj₀ dist_nonneg dist_nonneg two_ne_zero).1 hip).symm
 
 open Classical in
-def submoduleInProof_46 (y : FamImpl w Γ) : ℝ := if h : ∃ X : MixedSampleSpace → Γ, IsUniformLocal X then radius (y.Y h.choose) else 0
+def uniformRadius (y : FamImpl w Γ) : ℝ := if h : ∃ X : MixedSampleSpace → Γ, IsUniformLocal X then radius (y.Y h.choose) else 0
 
-theorem submoduleIdentity_5 (y : FamImpl w Γ) (X : MixedSampleSpace → Γ) (hX : IsUniformLocal X) : submoduleInProof_46 y = radius (y.Y X) := by
+theorem submoduleIdentity_5 (y : FamImpl w Γ) (X : MixedSampleSpace → Γ) (hX : IsUniformLocal X) : uniformRadius y = radius (y.Y X) := by
   have hex : ∃ X : MixedSampleSpace → Γ, IsUniformLocal X := ⟨X, hX⟩
-  rw [submoduleInProof_46, dif_pos hex]
+  rw [uniformRadius, dif_pos hex]
   exact hXEqvEq y _ _ hex.choose_spec hX
 
 end Laws

@@ -4,7 +4,7 @@ public import P.VarietiesOverNumberFields.SpecialisationAtPlaces.LiftCondition
 @[expose] public section
 
 noncomputable section
-namespace Arithmetic.CompleteVarieties.LangErrCondition
+namespace Arithmetic.CompleteVarieties.HeightLePlaceSum
 open NumberField Module Height
 
 theorem logHeightLePlace (hl : NumberFieldPlaceCondition) {F : Type} [Field F] [NumberField F] {n q m : ℕ}
@@ -81,4 +81,4 @@ theorem logHeightLePlace (hl : NumberFieldPlaceCondition) {F : Type} [Field F] [
     linarith
   · linarith
 
-end Arithmetic.CompleteVarieties.LangErrCondition
+end Arithmetic.CompleteVarieties.HeightLePlaceSum

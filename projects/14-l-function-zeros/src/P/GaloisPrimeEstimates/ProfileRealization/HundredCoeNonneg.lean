@@ -11,7 +11,7 @@ public import P.GaloisPrimeEstimates.TowerConstants.CoeNonnegPrimes
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -68,7 +68,7 @@ private theorem powBoundInProof_25 {S C : ℝ} (hS : 100 ≤ S) {k m : ℕ} (inj
 private theorem logBound_129 {ω : TotalDegreeRegularCondition} {S G : ℝ} (hreg : ZeroFreeHalfPlane.UltrafilterFilterAtTopUniformOnData ω S G) :
     100 ≤ G ∧ 1 / G ≤ S⁻¹ ^ 9 ∧ S⁻¹ ^ 9 ≤ 1 ∧ S ^ 3 ≤ G ∧ S⁻¹ ^ 9 ≤ S⁻¹ ^ 2 ∧ G ^ 10 ≤ ω.Λ ∧
       G ^ 70 ≤ ω.Λ ∧ 0 ≤ Real.log G ∧ Real.log G ≤ S := by
-  obtain ⟨hS, hSLeSubmoduleCompletion, differentiableOnEqExp, hΛ⟩ := hreg
+  obtain ⟨hS, hSLeSubmoduleCompletion, argumentInProof_397, hΛ⟩ := hreg
   have hS1 : (1 : ℝ) ≤ S := by linarith
   have hSPos : (0 : ℝ) < S := by linarith
   have hpowImpl : ∀ k : ℕ, k ≤ 50 → S ^ k ≤ G := fun k hk => (pow_le_pow_right₀ hS1 hk).trans hSLeSubmoduleCompletion
@@ -81,7 +81,7 @@ private theorem logBound_129 {ω : TotalDegreeRegularCondition} {S G : ℝ} (hre
   have hDivPosIdentity : 0 ≤ S⁻¹ := inv_nonneg.2 hSPos.le
   refine ⟨hG, ?_, pow_le_one₀ hDivPosIdentity hinv, hpowImpl 3 (by norm_num), pow_le_pow_of_le_one hDivPosIdentity hinv (by norm_num),
     (pow_le_pow_right₀ hG1Impl (by norm_num)).trans hΛ, (pow_le_pow_right₀ hG1Impl (by norm_num)).trans hΛ,
-    Real.log_nonneg hG1Impl, differentiableOnEqExp⟩
+    Real.log_nonneg hG1Impl, argumentInProof_397⟩
   rw [inv_pow, ← one_div]
   exact one_div_le_one_div_of_le (pow_pos hSPos 9) (hpowImpl 9 (by norm_num))
 
@@ -117,8 +117,8 @@ theorem PairMemDomUpperData.FamilyCondition.add {w : PairMemDomUpperData L} {ω 
   have hcSImpl : w.algebraMapInProof ≤ S := algebraMapLeS_2 hreg
   have hc0 : (0 : ℝ) ≤ w.algebraMapInProof := by linarith [w.algebraMapInProof_5.hundred]
   have hSLeSubmoduleCompletion : S ≤ G := (le_self_pow₀ (by linarith) (by norm_num)).trans hPowEqPowLePowRight_5
-  obtain ⟨y, f, hy, rEqZero, hfe, hf⟩ := h
-  obtain ⟨y', f', hy', hValueEqZero_26, hFormallyEtaleEqHfe, hf'⟩ := h'
+  obtain ⟨y, f, hy, argumentInProof_438, hfe, hf⟩ := h
+  obtain ⟨y', f', hy', argumentInProof_425, hFormallyEtaleEqHfe, hf'⟩ := h'
   obtain ⟨z, hz, -, hzmImpl⟩ := isRatLeDist w ω hreg.2.1 hG (hcSImpl.trans hSLeSubmoduleCompletion) hPowEqInvMulCancel hδ1 hPowEqPowLePowRight_5 hPowEqPowLePowRight_5 hB hB' hMatrix hy hy'
   classical
   have hEx : ∀ P ∈ ω.S, ∃ E : σ → MixedSampleSpace → ZMod ((P : ℕ) ^ n), w.SubmoduleCondition_2 P n (rankLeMinpoly S) E V :=
@@ -151,7 +151,7 @@ theorem PairMemDomUpperData.FamilyCondition.add {w : PairMemDomUpperData L} {ω 
     simp only [mul_add, Finset.sum_add_distrib]
     linarith
   obtain ⟨u, g, hu, hg0, hAlgebraMapEqNotLt, hg⟩ := w.oneDivLeOneDivOfLeSqrtLog hreg hab hz hR E
-    (fun P hP => submoduleCondition_15 (valueNonneg_29 hS0) (hE P hP)) (fun P => add_nonneg (rEqZero P) (hValueEqZero_26 P))
+    (fun P hP => submoduleCondition_15 (valueNonneg_29 hS0) (hE P hP)) (fun P => add_nonneg (argumentInProof_438 P) (argumentInProof_425 P))
     (by linarith) hgeImpl aevalInProof_80
   refine ⟨u, g, hu.mono le_rfl ?_, hg0, hAlgebraMapEqNotLt, hg⟩
   have hPowBound_74 := powBoundInProof_25 (C := 30) hS (k := 5) (m := 30) (by norm_num) (by norm_num)
@@ -169,7 +169,7 @@ theorem PairMemDomUpperData.FamilyCondition.smul {w : PairMemDomUpperData L} {ω
     w.FamilyCondition ω S n (c • a) V (c * B) (c * e + 1 / S) := by
   have hS : 100 ≤ S := hreg.1.1
   have hS0 : (0 : ℝ) ≤ S := by linarith
-  obtain ⟨y, f, hy, rEqZero, hfe, hf⟩ := h
+  obtain ⟨y, f, hy, argumentInProof_438, hfe, hf⟩ := h
   classical
   have hEx : ∀ P ∈ ω.S, ∃ E : σ → MixedSampleSpace → ZMod ((P : ℕ) ^ n), w.SubmoduleCondition_2 P n (rankLeMinpoly S) E V :=
     fun P hP => (hca.2.2 P hP).2.2.2
@@ -200,15 +200,15 @@ theorem PairMemDomUpperData.FamilyCondition.smul {w : PairMemDomUpperData L} {ω
     rw [this]
     exact mul_le_mul_of_nonneg_left hfe (NNReal.coe_nonneg c)
   exact w.oneDivLeOneDivOfLeSqrtLog hreg hca (hy.smul c) hR E (fun P hP => submoduleCondition_15 (valueNonneg_29 hS0) (hE P hP))
-    (fun P => mul_nonneg (NNReal.coe_nonneg c) (rEqZero P)) (by linarith) hgeImpl aevalInProof_80
+    (fun P => mul_nonneg (NNReal.coe_nonneg c) (argumentInProof_438 P)) (by linarith) hgeImpl aevalInProof_80
 
 theorem PairMemDomUpperData.FamilyCondition.smulMono_2 {w : PairMemDomUpperData L} {ω : TotalDegreeRegularCondition} {S : ℝ} (hS : 0 ≤ S) (hω : w.subalgebraInProof ω) {n : ℕ}
     {a : Nat.Primes → σ → ℕ → ℝ → ℝ≥0} (ha : ∀ P ∈ ω.S, ∀ α, MeasurableCondition n (a P α)) {V : σ → MixedSampleSpace → 𝓞 L} {c : ℝ≥0}
     (hc : c ≤ 1) {B e : ℝ} (h : w.FamilyCondition ω S n a V B e) :
     w.FamilyCondition ω S n (c • a) V (c * B) (c * e) := by
-  obtain ⟨y, f, hy, rEqZero, hfe, hf⟩ := h
+  obtain ⟨y, f, hy, argumentInProof_438, hfe, hf⟩ := h
   have hc1 : (c : ℝ) ≤ 1 := by exact_mod_cast hc
-  refine ⟨c • y, fun P => c * f P, (hy.smul c).mono ?_ le_rfl, fun P => mul_nonneg (NNReal.coe_nonneg c) (rEqZero P),
+  refine ⟨c • y, fun P => c * f P, (hy.smul c).mono ?_ le_rfl, fun P => mul_nonneg (NNReal.coe_nonneg c) (argumentInProof_438 P),
     ?_, fun P hP E hE => ?_⟩
   · have := mul_le_mul_of_nonneg_right hc1 (pow_nonneg hS 3)
     linarith
@@ -235,7 +235,7 @@ theorem PairMemDomUpperData.FamilyCondition.mprInProof {w : PairMemDomUpperData 
   have hSLeSubmoduleCompletion : S ≤ G := (le_self_pow₀ (by linarith) (by norm_num)).trans hPowEqPowLePowRight_5
   classical
   simp only [PairMemDomUpperData.FamilyCondition, PairMemDomUpperData.PrimesIsRatCondition] at h
-  choose! y f hy rEqZero hfe hf using h
+  choose! y f hy argumentInProof_438 hfe hf using h
   obtain ⟨z, hz, -, hzmImpl⟩ := isRatLeDist_2 w ω hreg.2.1 hG (hcSImpl.trans hSLeSubmoduleCompletion) hPowEqInvMulCancel hδ1 s (hs.trans hSLeSubmoduleCompletion)
     (R := fun _ => S ^ 3) hy (fun _ _ => hPowEqPowLePowRight_5) hB hLogBound_117
   have hEx : ∀ P ∈ ω.S, ∃ E : σ → MixedSampleSpace → ZMod ((P : ℕ) ^ n), w.SubmoduleCondition_2 P n (rankLeMinpoly S) E V :=
@@ -278,7 +278,7 @@ theorem PairMemDomUpperData.FamilyCondition.mprInProof {w : PairMemDomUpperData 
     rw [Finset.sum_const, nsmul_eq_mul, mul_one] at this
     linarith
   obtain ⟨u, g, hu, hg0, hAlgebraMapEqNotLt, hg⟩ := w.oneDivLeOneDivOfLeSqrtLog hreg hsum hz hR E
-    (fun P hP => submoduleCondition_15 (valueNonneg_29 hS0) (hE P hP)) (fun P => Finset.sum_nonneg fun i hi => rEqZero i hi P)
+    (fun P hP => submoduleCondition_15 (valueNonneg_29 hS0) (hE P hP)) (fun P => Finset.sum_nonneg fun i hi => argumentInProof_438 i hi P)
     uniformPoints hgeImpl aevalInProof_80
   refine ⟨u, g, hu.mono le_rfl ?_, hg0, hAlgebraMapEqNotLt, hg⟩
   have hPowBound_74 := powBoundInProof_25 (C := 400) hS (k := 7) (m := 30) (by norm_num) (by norm_num)
@@ -299,4 +299,4 @@ theorem PairMemDomUpperData.FamilyCondition.mprInProof {w : PairMemDomUpperData 
   have hring : 200 * S * (S * (2 * S ^ 4)) * S = 400 * S ^ 7 := by ring
   linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

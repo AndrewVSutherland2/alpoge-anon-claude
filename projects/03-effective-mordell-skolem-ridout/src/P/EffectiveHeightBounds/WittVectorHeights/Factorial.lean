@@ -35,11 +35,11 @@ private lemma mvPolynomialEqZero_96 {ι : Type} (M : ℕ) (hM : 1 ≤ M) (T : Fi
     refine ⟨fun m => ?_, fun m j hj hm => ?_⟩
     · rw [key]
       split_ifs with h
-      · have charZeroSubEqZero : m a ≠ 0 := by
+      · have argumentInProof_395 : m a ≠ 0 := by
           have := h a
           simp only [Finsupp.single_eq_same] at this
           omega
-        rw [hs m a haTImpl charZeroSubEqZero, zero_sub]
+        rw [hs m a haTImpl argumentInProof_395, zero_sub]
         push_cast
         rw [abs_neg]
         exact hb _
@@ -278,7 +278,7 @@ private lemma factorialBound_46 {N k g D₀ : ℕ}
 
 theorem factorialInProof_157 : CardNumberFieldCondition_6 factorialInProof_120 := by
   classical
-  intro N d g ι _ hDLeN hCoeffLeN hkN L _ _ hL ω S hValueNeZero_18 hint hprim
+  intro N d g ι _ hDLeN hCoeffLeN hkN L _ _ hL ω S argumentInProof_431 hint hprim
   set D₀ : ℕ := factorialInProof_160 N with hFactorialIdentity
   set k : ℕ := Fintype.card ι with hk
   have starRingEndInProof_7 : (k + 1) * ((g + 1) * (d ^ d).factorial) ≤ D₀ :=
@@ -318,7 +318,7 @@ theorem factorialInProof_157 : CardNumberFieldCondition_6 factorialInProof_120 :
   have hInProof : ∀ f, algebraMap (𝓞 L) L (ω' f) = ω f := fun _ => rfl
   rcases S.eq_empty_or_nonempty with rfl | hS
   ·
-    obtain ⟨f₀, hf₀⟩ := Function.ne_iff.mp hValueNeZero_18
+    obtain ⟨f₀, hf₀⟩ := Function.ne_iff.mp argumentInProof_431
     have hf₀' : ω f₀ ≠ 0 := by simpa using hf₀
     let A : ι → L := Pi.single f₀ (ω f₀ ^ g)⁻¹
     refine ⟨A, ?_, by simp, fun f => ?_⟩

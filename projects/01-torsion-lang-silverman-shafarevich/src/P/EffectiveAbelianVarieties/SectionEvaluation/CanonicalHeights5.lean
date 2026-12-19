@@ -35,10 +35,10 @@ theorem detIdentity_2 [NumberField K] (hε : ∀ t, e (ε t) = ex t) (d : AllDat
   have modelInProof_4 : ε (1 / 8) ∈ K₂ := by
     rw [show (1 / 8 : ℚ) = n * (1 / (8 * n)) by field_simp, finrankEqSubmodule hε]
     exact pow_mem (le₂ hζ) n
-  have aevalEqZero : ε (1 / n) ∈ K₂ := by
+  have argumentInProof_447 : ε (1 / n) ∈ K₂ := by
     rw [show (1 / n : ℚ) = (8 : ℕ) * (1 / (8 * n)) by push_cast; field_simp, finrankEqSubmodule hε]
     exact pow_mem (le₂ hζ) 8
-  exact ⟨K₂, i, le₁.trans le₂, logSubmatrixDet.trans (Nat.mul_le_mul_left _ logInProof_16), fun γ => ⟨(hSpecMapEqCover (AlgebraicNumberSetting.finrankBound le₂ γ)).1 γ.2, γ.2 _ modelInProof_4⟩, aevalEqZero,
+  exact ⟨K₂, i, le₁.trans le₂, logSubmatrixDet.trans (Nat.mul_le_mul_left _ logInProof_16), fun γ => ⟨(hSpecMapEqCover (AlgebraicNumberSetting.finrankBound le₂ γ)).1 γ.2, γ.2 _ modelInProof_4⟩, argumentInProof_447,
     fun γ a b => (hSpecMapEqCover ⟨γ.1, hSpecMapEqCover_2 γ (b _ one)⟩).2 a⟩
 
 theorem subMembership {X : _root_.ThetaConstants.Ab M e ε (Fin g)} {π : ZmultiplesCarrier (Fin g) →+ AllData.MatrixMvPolynomialMatrixZeroLocus A} {W : Matrix (Fin h) (Fin h) ℂ}
@@ -47,7 +47,7 @@ theorem subMembership {X : _root_.ThetaConstants.Ab M e ε (Fin g)} {π : Zmulti
     ∃ (k' : snocLast) (_ : NumberField k') (le' : k ≤ k'), finrank ℚ k' ≤ (N ^ (2 * h)).factorial * finrank ℚ k ∧
       (∀ (γ : DualCondition k') a a', N • a ∈ ChartsAndUniformization.submoduleInProof_19 _ → (∀ i, AlgebraicNumberSetting.finrankBound (le.trans le') γ • π (φ i a) = π (φ i a')) → a' - a ∈ ChartsAndUniformization.submoduleInProof_19 _) ∧
       ∀ (γ : DualCondition k) (p : ℕ), p.Prime → ¬ p ∣ N → (∀ (n : ℕ) (P : AllData.MatrixMvPolynomialMatrixZeroLocus A), ¬ p ∣ n → n • P = 0 → AlgebraicNumberSetting.finrankBound le γ • P = P) → ∀ y ∈ k', γ.1 y = y := by
-  obtain ⟨w, hw⟩ := FactorialMulFactorialDvdFactorialTheory.arithmeticActionImpl ((DistribMulAction.toAddMonoidEnd (DualCondition K) (Fin 8 → AllData.MatrixMvPolynomialMatrixZeroLocus A)).comp (AlgebraicNumberSetting.finrankBound le))
+  obtain ⟨w, hw⟩ := FactorialMulFactorialDvdFactorialTheory.exists_action_quotient_of_lifts ((DistribMulAction.toAddMonoidEnd (DualCondition K) (Fin 8 → AllData.MatrixMvPolynomialMatrixZeroLocus A)).comp (AlgebraicNumberSetting.finrankBound le))
     (AddMonoidHom.mk' (fun a i => π (φ i a)) fun a b => funext fun i => by rw [map_add, map_add]; rfl) (ChartsAndUniformization.submoduleInProof_19 _)
     (fun a o => z.low a fun i => congrFun o i) fun γ a => (H γ a).imp fun a' q => ⟨funext q.1, q.2⟩
   have fin := E3.nsmulAddMonoidHomInProof ChartsAndUniformization.finInf A (mul_ne_zero z.iso.ne inlInr_2)

@@ -32,10 +32,10 @@ theorem mvPolynomialDistinct_3 [Fintype σ] (h : ∀ o, D.OpensDifferentiableAtT
       fun i => (c.derivIdentityEventuallyEqEq (g := fun _ => 0) z m i).trans (by simp [pderivEqTotalDegree])))
 theorem evalNeZero_24 {u : MatrixMvPolynomialCondition D.n ℝ → Option (Fin (existsFderivContDiff D + 1)) → ℂ} {P} (h : ∀ o, D.OpensDifferentiableAtToMulData (u · o)) (p : P.IsHomogeneous d) (n : P ≠ 0)
     (z : ∀ x ∈ D.X, eval (u x) P = 0) (l : ∀ j < d, ∀ Q, Q.IsHomogeneous j → (∀ x ∈ D.X, eval (u x) Q = 0) → Q = 0) (m : y ∈ D.X)
-    (finsuppStrictBound : W.pderivDivisibility D β (fun x i => u x (some i)) y ≠ 0) : ∃ x ∈ D.X, eval (u x) (pderiv none P) ≠ 0 := by
+    (argumentInProof_399 : W.pderivDivisibility D β (fun x i => u x (some i)) y ≠ 0) : ∃ x ∈ D.X, eval (u x) (pderiv none P) ≠ 0 := by
   by_contra! b
   refine n (rangeIdentity_7 p (z y m) fun d0 o => l _ (Nat.sub_one_lt d0.ne') _ p.pderiv (o.rec b fun i => ?_))
   refine (c.vanishingIdealEqIdeal_2 (analyticOnNhdGtEval (RingHom.id ℂ) h _) (c.pderivDivisibility_3 fun i => h (some i)) fun x q => detEqZero_2 (ρ := fun i => row β (u · (some i)) x)
-    (a := fun i => eval (u x) (pderiv (some i) P)) ?_ i).resolve_right fun t => finsuppStrictBound (t y m)
+    (a := fun i => eval (u x) (pderiv (some i) P)) ?_ i).resolve_right fun t => argumentInProof_399 (t y m)
   simpa only [Fintype.sum_option, b x q, zero_smul, zero_add] using mvPolynomialDistinct_3 c h p z q
 end PureShimuraBounds.CanonicalModels.IsHomogeneousMaxSizeTheory

@@ -51,15 +51,15 @@ open DivSelfLeOneIsEquivValuationTheory
 theorem distIdentityMapPow (_h : BoundedDegreeValuationSubringData) : LaurentExpansions.DerivationValuationSubringCondition_4 := by
   intro K L _ _ _ _ _ _ Φ d S x τ a b hτ ⟨t0, i₀, j₀, hi, hj, e⟩ aevalMemSubmodule normLeC
   obtain ⟨μ, μ1, hμ⟩ := distIdentity_20 x aevalMemSubmodule hi
-  obtain ⟨ν, hNeInProof_2, hν⟩ := distIdentity_20 x normLeC hj
+  obtain ⟨ν, argumentInProof_195, hν⟩ := distIdentity_20 x normLeC hj
   have d0 : d ≠ 0 := fun c => t0 (by simp [c])
-  have hValuePos_28 : ν ≠ 0 := fun c => by simp [c] at hNeInProof_2
+  have hValuePos_28 : ν ≠ 0 := fun c => by simp [c] at argumentInProof_195
   rw [← map_pow, ← map_mul] at e
   have e' := x.1.isEquiv_valuation_valuationSubring.eq_iff.2 e
   have one : x.1 (d τ ^ Φ.k * μ / ν) = 1 := by
     have : x.1 (d τ ^ Φ.k * μ / ν) * x.1 (ν * S.B j₀) = 1 := by
       rw [← map_mul, ← mul_assoc, div_mul_cancel₀ _ hValuePos_28, mul_right_comm, map_mul, ← e', ← map_mul, mul_comm, μ1]
-    rwa [hNeInProof_2, mul_one] at this
+    rwa [argumentInProof_195, mul_one] at this
   refine ⟨x.ev (d τ ^ Φ.k * μ / ν), fun c => ((x.valuationIff_7 one.le).1 c).ne one, ?_⟩
   rintro u β hu ⟨i, a0, mulEqCard⟩
   refine ⟨i, fun j => ⟨_, (mulEqCard j).2, ?_⟩⟩

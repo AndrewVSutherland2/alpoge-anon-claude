@@ -55,13 +55,13 @@ theorem int (h : A ⊆ c.source) (hA : MeasurableSet A) (k : ContinuousOn ρ c.t
   simp only [ENNReal.toReal_ofReal (p y (s q)).le, Complex.real_smul]
 
 theorem integralIdentity [CompactSpace M] (S : OpenPartialHomeomorph M E → Prop) (ρ : OpenPartialHomeomorph M E → E → ℝ)
-    (pos : ∀ c, S c → ∀ y ∈ c.target, 0 < ρ c y) (evalEqFderiv : ∀ x, ∃ c, S c ∧ x ∈ c.source ∧ ContinuousAt (ρ c) (c x))
+    (pos : ∀ c, S c → ∀ y ∈ c.target, 0 < ρ c y) (argumentInProof_463 : ∀ x, ∃ c, S c ∧ x ∈ c.source ∧ ContinuousAt (ρ c) (c x))
     (t : ∀ c c', S c → S c' → ∀ x ∈ c.source ∩ c'.source, ContDiffAt ℝ 1 (c' ∘ c.symm) (c x) ∧
       ρ c (c x) = |(fderiv ℝ (c' ∘ c.symm) (c x)).det| * ρ c' (c' x)) :
     ∃ μ : Measure M, IsFiniteMeasure μ ∧ μ.IsOpenPosMeasure ∧ ∀ c, S c → ∀ F : M → ℂ, Continuous F → ∀ A ⊆ c.source,
       MeasurableSet A → ∫ x in A, F x ∂μ = ∫ y in c '' A, ρ c y * F (c.symm y) ∂m := by
   have addBound_2 : ∀ c, S c → ContinuousOn (ρ c) c.target := fun c s y p => by
-    obtain ⟨c', s', q, k⟩ := evalEqFderiv (c.symm y)
+    obtain ⟨c', s', q, k⟩ := argumentInProof_463 (c.symm y)
     have d := (t c c' s s' _ ⟨c.map_target p, q⟩).1
     rw [c.right_inv p] at d
     refine (((ContinuousLinearMap.continuous_det.continuousAt.comp (d.continuousAt_fderiv one_ne_zero)).abs.mul
@@ -73,7 +73,7 @@ theorem integralIdentity [CompactSpace M] (S : OpenPartialHomeomorph M E → Pro
   obtain ⟨μ, hμ⟩ : ∃ μ : Measure M, ∀ c, S c → ∀ A ⊆ c.source, MeasurableSet A → μ A = isUnitIffEval m c (ρ c) A := by
     cases isEmpty_or_nonempty M
     · exact ⟨0, fun c _ A _ _ => by rw [A.eq_empty_of_isEmpty, measure_empty, measure_empty]⟩
-    choose C s q _ using evalEqFderiv
+    choose C s q _ using argumentInProof_463
     obtain ⟨f, hf⟩ := isCompact_univ.isLindelof.indexed_countable_subcover (fun x => (C x).source) (fun x => (C x).open_source)
       fun x _ => mem_iUnion.2 ⟨x, q x⟩
     have b := MeasurableSet.disjointed fun n => (C (f n)).open_source.measurableSet
@@ -90,7 +90,7 @@ theorem integralIdentity [CompactSpace M] (S : OpenPartialHomeomorph M E → Pro
       (t _ c (s _) u x ⟨w p, h p.1⟩).imp_left fun d => d.differentiableAt one_ne_zero
   have : IsLocallyFiniteMeasure μ := by
     refine ⟨fun x => ?_⟩
-    obtain ⟨c, s, q, -⟩ := evalEqFderiv x
+    obtain ⟨c, s, q, -⟩ := argumentInProof_463 x
     obtain ⟨K, k, a, b⟩ := exists_compact_subset c.open_target (c.map_source q)
     have o := c.isOpen_inter_preimage (isOpen_interior (s := K))
     refine ⟨_, o.mem_nhds ⟨q, a⟩, ?_⟩
@@ -98,7 +98,7 @@ theorem integralIdentity [CompactSpace M] (S : OpenPartialHomeomorph M E → Pro
     exact (lintegral_mono_set (image_subset_iff.2 (inter_subset_right.trans (preimage_mono interior_subset)))).trans_lt
       (((addBound_2 c s).mono b).integrableOn_compact k).setLIntegral_lt_top
   refine ⟨μ, inferInstance, ⟨fun U o ⟨x, p⟩ z => ?_⟩, fun c s F hF A h hA => ?_⟩
-  · obtain ⟨c, s, q, -⟩ := evalEqFderiv x
+  · obtain ⟨c, s, q, -⟩ := argumentInProof_463 x
     have o' := c.open_source.inter o
     have i := c.isOpen_image_source_inter o
     have u : c '' (c.source ∩ U) ⊆ c.target := (c.mapsTo.mono_left inter_subset_left).image_subset

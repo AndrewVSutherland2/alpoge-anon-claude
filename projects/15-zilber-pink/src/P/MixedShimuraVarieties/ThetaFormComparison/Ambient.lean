@@ -1,7 +1,7 @@
 import P.MixedShimuraVarieties.ThetaFormComparison.IocLeB
 import P.MixedShimuraVarieties.MixedShimuraBounds.AddLeAddRightNonnegOfMulNonnegLeft
 import P.MixedShimuraVarieties.AlgebraicSpecialization.MaxFactorial
-import P.MixedShimuraVarieties.DatumProducts.ValuationRelativeInequalityAt
+import P.MixedShimuraVarieties.DatumProducts.EventuallyThetaModel
 import P.MixedShimuraVarieties.MixedShimuraBounds.Ambient
 import P.MixedShimuraVarieties.ThetaFormComparison.MvPolynomialPowBound
 import P.MixedShimuraVarieties.ThetaFormComparison.EvalEqFderiv
@@ -26,7 +26,7 @@ theorem aevalIdentityElim : SubringBaseCondition_2 := LieSubmoduleSubmoduleCondi
 theorem vEqZero : SymplecticEmbeddingZilberPink.MatrixIsHomogeneousCondition := SymplecticEmbeddingZilberPink.ToCConjOfRealTheory.vEqZero MidExtTheory.pts MidExtTheory.gEqInl
 theorem idealEqLog : commuteInProof.PtsTailGtCondition := commuteInProof.idealEqLog submoduleFrameSubalgebra lieCanonicalHeights (subgroupEquivUniformBounds ⟨⟩)
 theorem computableGt : commuteInProof.SubringSpanBoundCondition_2 := commuteInProof.computableGt submoduleFrameSubalgebra coefficientNormSubgroupRel PureShimura.InvariantKernel.T.cardPermSubgroup
-theorem inlLeExp : commuteInProof.DynamicalSettingImpl := commuteInProof.inlLeExp submoduleFrameSubalgebra lieCanonicalHeights (subgroupEquivUniformBounds ⟨⟩) (coreCondition_20 ⟨⟩) (coreCondition_22 ⟨⟩) idealEqLog
+theorem inlLeExp : commuteInProof.FormZerosInThetaHypersurface := commuteInProof.inlLeExp submoduleFrameSubalgebra lieCanonicalHeights (subgroupEquivUniformBounds ⟨⟩) (coreCondition_20 ⟨⟩) (coreCondition_22 ⟨⟩) idealEqLog
 theorem commuteReflMulIdentity (sep : commuteInProof.PolynomialNatDegreeCondition) : SubgroupPtsCondition_3 := by
   have li := PureShimuraBounds.B.TopHidingTheory.natDegreeNeEval
   have comapIffValuation := PureShimuraBounds.B.convexOnIcc li
@@ -34,12 +34,12 @@ theorem commuteReflMulIdentity (sep : commuteInProof.PolynomialNatDegreeConditio
   have mulIdentity_28 := PureShimura.InvariantKernel.R.evalEqAlgebraMap PureShimuraBounds.B.J.subringSubringLie PureShimura.InvariantKernel.factorialHspan
   have starIdentity_2 := PureShimuraBounds.B.LinearCombinationApplySingleCastTheory.aevalIdentity_106 (SiegelZilberPink.coefficientNormInProof_6 ⟨⟩) (SiegelZilberPink.schemeSettingCoefficientNorm ⟨⟩) (SiegelZilberPink.allDataHselfUnfold ⟨⟩) (SiegelZilberPink.hselfUnfoldAllData ⟨⟩) (SiegelZilberPink.hselfUnfold_2 ⟨⟩) (SiegelZilberPink.mvPolynomialInProof_62 ⟨⟩) (SiegelZilberPink.mvPolynomialHcMin_3 ⟨⟩) MidExtTheory.pts MidExtTheory.gEqInl li
     (PureShimuraBounds.B.LinearCombinationApplySingleCastTheory.den (SiegelZilberPink.coefficientNormInProof_6 ⟨⟩) (SiegelZilberPink.hselfUnfoldAllData ⟨⟩) (SiegelZilberPink.mvPolynomialInProof_62 ⟨⟩) (SiegelModularVarieties.MumfordTateBounds.leRfl_6 (SiegelZilberPink.hselfUnfold_2 ⟨⟩) SiegelModularVarieties.coefficientNormSubmodule)) SiegelModularVarieties.coefficientNormSubmodule
-  have evalEqFderiv : frameInProof 6 1 SubringCharZeroCondition := fun _ g _ => E.evalEqFderiv submoduleFrameSubalgebra g
+  have argumentInProof_463 : frameInProof 6 1 SubringCharZeroCondition := fun _ g _ => E.evalEqFderiv submoduleFrameSubalgebra g
   have prodLePow : frameInProof 6 1 MatrixMorGtCondition := fun F g _ => ArithmeticActionDenCondition.equivFinCardBound submoduleFrameSubalgebra lieCanonicalHeights MidExtTheory.pts detEqFromCols coefficientNormSubgroupRel subgroupRelFderivIdentity_2.good denIsIntegral comapIffValuation (PureShimuraBounds.B.TransLeTransEqTheory.colLeSpan SiegelModularVarieties.cardFactorial_3 SiegelModularVarieties.hcCardFactorial)
     PureShimura.InvariantKernel.T.cardPermSubgroup starIdentity_2 F g
   have g := PureShimuraBounds.J.submoduleCompletion_7 (m := 6) le_rfl
   have g2 := PureShimuraBounds.J.submoduleCompletion_4 g 2
-  obtain ⟨a, b, c⟩ := analyticAtGtPolynomial supIdentity (analyticAtGtPolynomial (up evalEqFderiv 6 2) (up prodLePow 6 2)) _ g le_rfl
+  obtain ⟨a, b, c⟩ := analyticAtGtPolynomial supIdentity (analyticAtGtPolynomial (up argumentInProof_463 6 2) (up prodLePow 6 2)) _ g le_rfl
   exact satBalPairIdentityMap inrBound _ g2 (fun R r => (PureShimuraBounds.J.fin (by decide) (by decide) R r).trans (ack_mono_left R (by decide))) a b c
     (commuteInProof.canonicalHeights_10 submoduleFrameSubalgebra lieCanonicalHeights (subgroupEquivUniformBounds ⟨⟩) idealEqLog coefficientNormSubgroupRel li comapIffValuation sp mulIdentity_28 PureShimura.InvariantKernel.T.cardPermSubgroup _ g2)
     (commuteInProof.FunLeftInjectiveOfSurjectiveExistsTheory.secSep submoduleFrameSubalgebra lieCanonicalHeights SiegelOptimalBounds.rangeIdentity_2 (ambientCoreCondition ⟨⟩) (coreCondition_7 ⟨⟩) aevalIdentityElim (OptimalSubvarieties.matrixInProof_45.SubmoduleCondition.valGt submoduleFrameSubalgebra.G submoduleFrameSubalgebra.l submoduleFrameSubalgebra.k submoduleFrameSubalgebra.b coefficientNormSubgroupRel pairIdentity_2.alg valueEqZero_24.pair) (finrankIdentityIdealIdentity logLeFinrank) vEqZero

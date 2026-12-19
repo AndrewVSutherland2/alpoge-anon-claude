@@ -318,8 +318,8 @@ theorem neron (hA : MatrixElimCondition) (hB : ValuationSubringValuationConditio
     have h := hq x hx
     simp only [map_mul, aeval_rename] at h
     exact h
-  obtain ⟨mvPolynomialInProof_1055, hW⟩ : ∃ arithmeticRoth : MvPolynomial ι ℤ, ∀ {S : Type} [CommRing S] (x : ι → S), Specialises w x →
-      aeval (x ∘ Λ.point) (𝒞.W f₀) * aeval x arithmeticRoth = 1 :=
+  obtain ⟨mvPolynomialInProof_1055, hW⟩ : ∃ argumentInProof_131 : MvPolynomial ι ℤ, ∀ {S : Type} [CommRing S] (x : ι → S), Specialises w x →
+      aeval (x ∘ Λ.point) (𝒞.W f₀) * aeval x argumentInProof_131 = 1 :=
     ⟨rename Λ.point (𝓗.U α * 𝓗.D Λ.frame) * q, by
       intro S _ x hx; simp only [map_mul, aeval_rename]; linear_combination hq' x hx⟩
   obtain ⟨hMvPolynomialSpecialises, hD⟩ : ∃ Dv : MvPolynomial ι ℤ, ∀ {S : Type} [CommRing S] (x : ι → S), Specialises w x →

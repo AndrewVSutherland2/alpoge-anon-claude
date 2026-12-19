@@ -6,7 +6,7 @@ namespace Arithmetic.MilnorWood.SharpnessExamples
 
 open NumberField Module Polynomial MeasureTheory Height IntermediateField Filter
 open scoped LaurentSeries ENNReal Real
-open Arithmetic.MilnorWood.Field Arithmetic.MilnorWood.GenusImpl
+open Arithmetic.MilnorWood.Field Arithmetic.MilnorWood.PointedCurveNormalForms
 
 
 namespace charZeroRingHom_3
@@ -47,7 +47,7 @@ def Val (χ : regularOff j →+* ℂ) (f : K) (w : ℂ) : Prop :=
 
 variable {j} {χ : regularOff j →+* ℂ} {σ : k →+* ℂ}
 
-lemma Val.isomorphicImpl {f : K} {w w' : ℂ} (h : Val j χ f w) (h' : Val j χ f w') : w = w' := by
+lemma Val.unique {f : K} {w w' : ℂ} (h : Val j χ f w) (h' : Val j χ f w') : w = w' := by
   obtain ⟨c, hc, hcf, hc0, hw⟩ := h
   obtain ⟨c', hc', hAddIdentity_91, hCoeffEqPosOfNeZero, hw'⟩ := h'
   have e1 := eMembershipIdentity_3 j hcf hc'
@@ -138,7 +138,7 @@ lemma Val.wNeZero_2 (hχ : χ.comp (algebraMap k (regularOff j)) = σ) {f : K} {
     (h : Val j χ f w) (h' : Val j χ f⁻¹ v) : w ≠ 0 := by
   have := h.mul h'
   rw [mul_inv_cancel₀ hf] at this
-  have e := this.isomorphicImpl (Val.ackMembership hχ)
+  have e := this.unique (Val.ackMembership hχ)
   intro hw; rw [hw, zero_mul] at e; exact zero_ne_one e
 
 lemma Val.starRingEndEqPadicAlgCl (hχ : χ.comp (algebraMap k (regularOff j)) = σ) {x : K} {z : ℂ} (hx : Val j χ x z)
@@ -212,7 +212,7 @@ lemma existsSubalgebraAlgebraMap {σ : k →+* ℂ} (hφ : ValuationSubringAlgeb
   classical
   refine ⟨(P.map σ).roots.toFinset, fun χ hχ hT => ?_⟩
   have hAevalEqMulMem : ValuationSubringAlgebraMapCondition j (aeval φ P) := hcc ▸ mulMem j hc hc'
-  have e1 := (Val.valEMembership (χ := χ) hAevalEqMulMem).isomorphicImpl (Val.starRingEndEqPadicAlgCl hχ (Val.valEMembership hφ) P)
+  have e1 := (Val.valEMembership (χ := χ) hAevalEqMulMem).unique (Val.starRingEndEqPadicAlgCl hχ (Val.valEMembership hφ) P)
   have e2 : χ (eMembership_3 j c hc) * χ (eMembership_3 j c' hc') = χ (eMembership_3 j (aeval φ P) hAevalEqMulMem) := by
     rw [← map_mul, ← eMembershipIdentity_3]; exact congrArg χ (eMembershipIdentity_2 j hcc _ _)
   have hNeInProof : χ (eMembership_3 j (aeval φ P) hAevalEqMulMem) ≠ 0 := by
@@ -530,7 +530,7 @@ lemma existsToAlgebraOut (hφ : ValuationSubringAlgebraMapCondition j φ) {n : �
     have h := Val.mprInProof hχ Finset.univ (fun l => aeval φ (P l) * gen l) _
       (fun l _ => (Val.starRingEndEqPadicAlgCl hχ (Val.valEMembership hφ) (P l)).mul (hvImpl l))
     rw [← hPf] at h
-    exact (Val.valEMembership hf).isomorphicImpl h
+    exact (Val.valEMembership hf).unique h
   show χ₁ (eMembership_3 j f hf) = χ₂ (eMembership_3 j f hf)
   rw [key χ₁ h₁ hv₁, key χ₂ h₂ hv₂, hT]
 
@@ -580,7 +580,7 @@ lemma evalLeRoots (x y φ c f α : K) (hφ : ValuationSubringAlgebraMapCondition
           ((derivationRatFunc_2 Φ).map (mapRingHom σ)).evalEval z.1 T‖ₑ ^ 2 := by
   classical
   let ι := {χ : regularOff j →+* ℂ // χ.comp (algebraMap k (regularOff j)) = σ ∧ χ (eMembership_3 j φ hφ) = T}
-  choose valuationSubringValuation hz using fun χ : ι => mvPolynomialInProof_10 χ.1 χ.2.1 χ.2.2
+  choose argumentInProof_521 hz using fun χ : ι => mvPolynomialInProof_10 χ.1 χ.2.1 χ.2.2
   choose wyImpl hwy using fun χ : ι => gy χ.1 χ.2.1 χ.2.2
   choose evalEvalInProof_19 evalEvalInProof_20 using fun χ : ι => valuationCondition_101 χ.1 χ.2.1 χ.2.2
   choose hTMembership_2 hwTImpl using fun χ : ι => dualNumberModel χ.1 χ.2.1 χ.2.2
@@ -591,23 +591,23 @@ lemma evalLeRoots (x y φ c f α : K) (hφ : ValuationSubringAlgebraMapCondition
   choose hToOverEqSpecIdentity_2 hwB using fun (χ : ι) l => gBImpl l χ.1 χ.2.1 χ.2.2
   have hSubmoduleIdentity_7 : ∀ χ : ι, Val j χ.1 φ T := fun χ => by
     have := Val.valEMembership (χ := χ.1) hφ; rwa [χ.2.2] at this
-  have hHahnSeriesIdentity_6 : ∀ χ : ι, (Φ.map (mapRingHom σ)).evalEval (valuationSubringValuation χ) T = 0 := fun χ => by
+  have hHahnSeriesIdentity_6 : ∀ χ : ι, (Φ.map (mapRingHom σ)).evalEval (argumentInProof_521 χ) T = 0 := fun χ => by
     have h := Val.valEval χ.2.1 (hz χ) (hSubmoduleIdentity_7 χ) Φ
     rw [show Φ.eval₂ (aeval x).toRingHom φ = 0 from hΦ] at h
-    exact h.isomorphicImpl (Val.aevalIff χ.2.1)
-  have submoduleMatrix_216 : ∀ χ : ι, (derivative (Φ.map (mapRingHom σ))).evalEval (valuationSubringValuation χ) T ≠ 0 := fun χ => by
+    exact h.unique (Val.aevalIff χ.2.1)
+  have submoduleMatrix_216 : ∀ χ : ι, (derivative (Φ.map (mapRingHom σ))).evalEval (argumentInProof_521 χ) T ≠ 0 := fun χ => by
     rw [derivative_map]
     exact Val.wNeZero_2 χ.2.1 hT0Impl (Val.valEval χ.2.1 (hz χ) (hSubmoduleIdentity_7 χ) _) (hwTImpl χ)
-  have hEvalEqPolynomial : ∀ χ : ι, ((derivationRatFunc_2 Φ).map (mapRingHom σ)).evalEval (valuationSubringValuation χ) T ≠ 0 := fun χ =>
+  have hEvalEqPolynomial : ∀ χ : ι, ((derivationRatFunc_2 Φ).map (mapRingHom σ)).evalEval (argumentInProof_521 χ) T ≠ 0 := fun χ =>
     Val.wNeZero_2 χ.2.1 evalEvalInProof_16 (Val.valEval χ.2.1 (hz χ) (hSubmoduleIdentity_7 χ) _) (belowIdentity_2 χ)
   have hw0 : ∀ χ : ι, wyImpl χ ≠ 0 := fun χ => Val.wNeZero_2 χ.2.1 hy0 (hwy χ) (evalEvalInProof_20 χ)
-  have hwG : ∀ χ : ι, wyImpl χ ^ 2 = (G.map σ).eval (valuationSubringValuation χ) := fun χ => by
+  have hwG : ∀ χ : ι, wyImpl χ ^ 2 = (G.map σ).eval (argumentInProof_521 χ) := fun χ => by
     have h := (hwy χ).pow χ.2.1 2
     rw [hPowEqAeval] at h
-    exact h.isomorphicImpl (Val.starRingEndEqPadicAlgCl χ.2.1 (hz χ) G)
-  have hvf : ∀ χ : ι, Val j χ.1 f ((p.map σ).eval (valuationSubringValuation χ) / wyImpl χ *
-      (-((derivative (Φ.map (mapRingHom σ))).evalEval (valuationSubringValuation χ) T) /
-        ((derivationRatFunc_2 Φ).map (mapRingHom σ)).evalEval (valuationSubringValuation χ) T)) := fun χ => by
+    exact h.unique (Val.starRingEndEqPadicAlgCl χ.2.1 (hz χ) G)
+  have hvf : ∀ χ : ι, Val j χ.1 f ((p.map σ).eval (argumentInProof_521 χ) / wyImpl χ *
+      (-((derivative (Φ.map (mapRingHom σ))).evalEval (argumentInProof_521 χ) T) /
+        ((derivationRatFunc_2 Φ).map (mapRingHom σ)).evalEval (argumentInProof_521 χ) T)) := fun χ => by
     have h1 := Val.valEval χ.2.1 (hz χ) (hSubmoduleIdentity_7 χ) (derivative Φ)
     have h2 := Val.valEval χ.2.1 (hz χ) (hSubmoduleIdentity_7 χ) (derivationRatFunc_2 Φ)
     have h3 := (Val.starRingEndEqPadicAlgCl χ.2.1 (hz χ) p).mul ((hwy χ).fderivIdentity hy0 (hw0 χ))
@@ -615,22 +615,22 @@ lemma evalLeRoots (x y φ c f α : K) (hφ : ValuationSubringAlgebraMapCondition
     rw [hf, derivative_map, div_eq_mul_inv, div_eq_mul_inv _ (optionEquivLeftEqAeval_2 x φ (derivationRatFunc_2 Φ)), div_eq_mul_inv,
       div_eq_mul_inv (-_)]
     exact h3.mul h4
-  have infinitePlaceInProof_41 : ∀ χ : ι, χ.1 (eMembership_3 j (c * f) hcf) / χ.1 (eMembership_3 j c hc) = (p.map σ).eval (valuationSubringValuation χ) / wyImpl χ *
-      (-((derivative (Φ.map (mapRingHom σ))).evalEval (valuationSubringValuation χ) T) /
-        ((derivationRatFunc_2 Φ).map (mapRingHom σ)).evalEval (valuationSubringValuation χ) T) := fun χ => by
+  have infinitePlaceInProof_41 : ∀ χ : ι, χ.1 (eMembership_3 j (c * f) hcf) / χ.1 (eMembership_3 j c hc) = (p.map σ).eval (argumentInProof_521 χ) / wyImpl χ *
+      (-((derivative (Φ.map (mapRingHom σ))).evalEval (argumentInProof_521 χ) T) /
+        ((derivationRatFunc_2 Φ).map (mapRingHom σ)).evalEval (argumentInProof_521 χ) T) := fun χ => by
     have hc1 := Val.wNeZero_2 χ.2.1 hc0 (Val.valEMembership hc) (hwc χ)
-    have e := (Val.valEMembership (χ := χ.1) hcf).isomorphicImpl ((Val.valEMembership hc).mul (hvf χ))
+    have e := (Val.valEMembership (χ := χ.1) hcf).unique ((Val.valEMembership hc).mul (hvf χ))
     rw [e]; field_simp
   let S := {z | (Φ.map (mapRingHom σ)).evalEval z T = 0 ∧
     (derivative (Φ.map (mapRingHom σ))).evalEval z T ≠ 0 ∧ ((derivationRatFunc_2 Φ).map (mapRingHom σ)).evalEval z
         T ≠ 0}
   let MatrixRootCondition : ℂ → ℂ[X] := fun z => (genInProof_30.map (mapRingHom σ)).map (evalRingHom z)
-  have hPz : ∀ χ : ι, MatrixRootCondition (valuationSubringValuation χ) ≠ 0 := fun χ => by
+  have hPz : ∀ χ : ι, MatrixRootCondition (argumentInProof_521 χ) ≠ 0 := fun χ => by
     intro h0
     have h := congrArg (fun P : ℂ[X] => P.coeff i0) h0
     simp only [MatrixRootCondition, coeff_map, coeff_zero, coe_evalRingHom, coe_mapRingHom] at h
     exact Val.wNeZero_2 χ.2.1 hi0Impl (Val.starRingEndEqPadicAlgCl χ.2.1 (hz χ) _) (hwq χ) h
-  refine countImpl (ι := ι) (S := S) _ _ (fun χ => ⟨valuationSubringValuation χ, hHahnSeriesIdentity_6 χ, submoduleMatrix_216 χ, hEvalEqPolynomial χ⟩) rα
+  refine countImpl (ι := ι) (S := S) _ _ (fun χ => ⟨argumentInProof_521 χ, hHahnSeriesIdentity_6 χ, submoduleMatrix_216 χ, hEvalEqPolynomial χ⟩) rα
     (fun z => if MatrixRootCondition z.1 ≠ 0 then MatrixRootCondition z.1 else 1) D0Impl (fun z => ?_) (fun χ => ?_) (fun χ χ' h1 h2 =>
         ?_)
     (fun χ => ?_)
@@ -640,18 +640,18 @@ lemma evalLeRoots (x y φ c f α : K) (hφ : ValuationSubringAlgebraMapCondition
   · simp only [if_pos (hPz χ)]
     have h := Val.valEval χ.2.1 (hz χ) (hEvalEqZero_3 χ) genInProof_30
     rw [show genInProof_30.eval₂ (aeval x).toRingHom α = 0 from hValueEqZero_29] at h
-    have := h.isomorphicImpl (Val.aevalIff χ.2.1)
-    show ((genInProof_30.map (mapRingHom σ)).map (evalRingHom (valuationSubringValuation χ))).eval (rα χ) = 0
+    have := h.unique (Val.aevalIff χ.2.1)
+    show ((genInProof_30.map (mapRingHom σ)).map (evalRingHom (argumentInProof_521 χ))).eval (rα χ) = 0
     rw [← polynomialIdentity_18]
     exact this
-  · have hz' : valuationSubringValuation χ = valuationSubringValuation χ' := congrArg Subtype.val h1
-    have hvImpl : ∀ (ξ : ι), valuationSubringValuation ξ = valuationSubringValuation χ → rα ξ = rα χ → ∀ l, Val j ξ.1 (gen l)
-        (((finiteIndexInProof_54 l).map (mapRingHom σ)).evalEval (valuationSubringValuation χ) (rα χ) / ((KerIsOfFinAddOrderRangeKerData l).map σ).eval (valuationSubringValuation χ)) := by
+  · have hz' : argumentInProof_521 χ = argumentInProof_521 χ' := congrArg Subtype.val h1
+    have hvImpl : ∀ (ξ : ι), argumentInProof_521 ξ = argumentInProof_521 χ → rα ξ = rα χ → ∀ l, Val j ξ.1 (gen l)
+        (((finiteIndexInProof_54 l).map (mapRingHom σ)).evalEval (argumentInProof_521 χ) (rα χ) / ((KerIsOfFinAddOrderRangeKerData l).map σ).eval (argumentInProof_521 χ)) := by
       intro ξ e1 e2 l
       have hb := Val.wNeZero_2 ξ.2.1 (hB0 l) (Val.starRingEndEqPadicAlgCl ξ.2.1 (hz ξ) (KerIsOfFinAddOrderRangeKerData l)) (hwB ξ l)
       have h := (Val.valEMembership (χ := ξ.1) (evalEvalInProof_15 l)).mul (Val.starRingEndEqPadicAlgCl ξ.2.1 (hz ξ) (KerIsOfFinAddOrderRangeKerData l))
       rw [hrep l] at h
-      have e := h.isomorphicImpl (Val.valEval ξ.2.1 (hz ξ) (hEvalEqZero_3 ξ) (finiteIndexInProof_54 l))
+      have e := h.unique (Val.valEval ξ.2.1 (hz ξ) (hEvalEqZero_3 ξ) (finiteIndexInProof_54 l))
       rw [← e1, ← e2, ← e]
       field_simp
       exact Val.valEMembership (evalEvalInProof_15 l)

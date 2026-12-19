@@ -46,7 +46,7 @@ variable {M : SubmoduleSystem.{u} R} {𝒲 : ∀ (ι : Type) [Fintype ι], Set (
 include c
 private theorem top (ι : Type) [Fintype ι] : ⊤ ∈ 𝒲 ι := by
   simpa using c.comap (0 : Matrix ι ι R) _ (c.bot ι)
-private theorem productSubmodules {ι J : Type} [Fintype ι] [Fintype J] {A : J → M.Sub ι} (h : ∀ j, A j ∈ 𝒲 ι) :
+private theorem pi {ι J : Type} [Fintype ι] [Fintype J] {A : J → M.Sub ι} (h : ∀ j, A j ∈ 𝒲 ι) :
     SubmoduleSystem.Sub.pi A ∈ 𝒲 (ι × J) := by
   rw [SubmoduleSystem.Sub.subEqUniv]
   exact Finset.inf_induction (c.top _) c.inf fun j _ => c.comap _ _ (h j)
@@ -61,14 +61,14 @@ private theorem iffAndCongrSwap {S : M.Sub ι} {T : M.Sub κ} {x : ι × κ → 
   rw [arithmeticActionIdentity_10 Prod.swap _ (fun k => by simp) fun k i h => ite_eq_right fun e => h (by simp [e])]
   exact submoduleSystemIff
 open Classical in
-theorem comapSubmoduleIdentity_47 (S : M.Sub ι) (T : M.Sub κ) :
+theorem comapIdentity_47 (S : M.Sub ι) (T : M.Sub κ) :
     T.rectProd S = (S.rectProd T).comap fun (p : ι × κ) (q : κ × ι) => if p = q.swap then 1 else 0 :=
   aEqB fun x => by
     refine Iff.trans ?_ submoduleSystemIffArithmeticAction.symm
     rw [arithmeticActionIdentity_10 Prod.swap _ (fun k => by simp) fun k i h => ite_eq_right fun e => h (by simp [e])]
     exact iffAndCongrSwap.trans (and_comm.trans (iffAndCongrSwap (x := fun k => x k.swap)).symm)
 open Classical in
-theorem singleIdentityEqComapSubmodule (S : M.Sub ι) (U : M.Sub Unit) :
+theorem singleIdentityEqComap (S : M.Sub ι) (U : M.Sub Unit) :
     S.rectProd U = (S ⊓ U.pow ι).comap fun (i : ι) (p : ι × Unit) => if i = p.1 then 1 else 0 :=
   aEqB fun x => by
     refine Iff.trans ?_ submoduleSystemIffArithmeticAction.symm
@@ -84,7 +84,7 @@ end SubmoduleSystem.Sub
 
 namespace FiniteMassSubmoduleSystem
 variable {M : FiniteMassSubmoduleSystem.{u} R} {ι κ : Type} [Fintype ι] [Fintype κ]
-private theorem comapSubmoduleSel (e : κ ≃ ι) (t : Matrix κ ι R) (h₁ : ∀ k, t k (e k) = 1)
+private theorem comapSel (e : κ ≃ ι) (t : Matrix κ ι R) (h₁ : ∀ k, t k (e k) = 1)
     (h₀ : ∀ k i, i ≠ e k → t k i = 0) (X : M.Sub κ) : rank (M := M) (X.comap t) = rank X := by
   have gEqInl : (X.comap t).map t = X := SubmoduleSystem.Sub.aEqB fun y => by
     simp only [SubmoduleSystem.Sub.specIffTop, SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, arithmeticActionIdentity_10 e t h₁ h₀]
@@ -96,13 +96,13 @@ private theorem comapSubmoduleSel (e : κ ≃ ι) (t : Matrix κ ι R) (h₁ : �
   rw [rank_eq_rank_map_add_rank_inf_ker t, gEqInl, ker, rank_bot, add_zero]
 open Classical in
 private theorem singleIdentity_32 (S : M.Sub ι) (T : M.Sub κ) : rank (M := M) (T.rectProd S) = rank (M := M) (S.rectProd T) := by
-  rw [SubmoduleSystem.Sub.comapSubmoduleIdentity_47]
-  exact comapSubmoduleSel (Equiv.prodComm ι κ) _ (fun k => by simp) (fun k i h => ite_eq_right fun e => h (by simp [e])) _
+  rw [SubmoduleSystem.Sub.comapIdentity_47]
+  exact comapSel (Equiv.prodComm ι κ) _ (fun k => by simp) (fun k i h => ite_eq_right fun e => h (by simp [e])) _
 open Classical in
 private theorem singleIdentitySubmoduleSystem (S : M.Sub ι) (U : M.Sub Unit) :
     rank (M := M) (S.rectProd U) = rank (M := M) (S ⊓ U.pow ι) := by
-  rw [SubmoduleSystem.Sub.singleIdentityEqComapSubmodule]
-  exact comapSubmoduleSel (Equiv.prodPUnit ι).symm _ (fun k => by simp)
+  rw [SubmoduleSystem.Sub.singleIdentityEqComap]
+  exact comapSel (Equiv.prodPUnit ι).symm _ (fun k => by simp)
     (fun k i h => ite_eq_right fun e => h (by simp [e])) _
 
 end FiniteMassSubmoduleSystem
@@ -125,7 +125,7 @@ theorem submoduleSystemIdentity_22 (v : Matrix ι κ R) {V : κ → M.Sub Unit} 
     (hU : U ∈ matrixSub_16 Unit) : SubmoduleSystem.Sub.isUnitGtElim v (fun i => V i ⊓ U) = SubmoduleSystem.Sub.isUnitGtElim v V ⊓ U.pow ι := by
   rw [SubmoduleSystem.Sub.subIdentity_17, SubmoduleSystem.Sub.subIdentity_17, SubmoduleSystem.Sub.productSubmodulesIdentity_5]
   generalize (fun j (p : Unit × κ) => v j p.2 : Matrix ι (Unit × κ) R) = t
-  have hS := c.productSubmodules hV
+  have hS := c.pi hV
   refine aEqB_4 (le_inf (SubmoduleSystem.Sub.monoIdentity t inf_le_left)
     ((SubmoduleSystem.Sub.monoIdentity t inf_le_right).trans (SubmoduleSystem.Sub.arithmeticActionSumMemLe t U))) ?_
   have h₁ := rank_eq_rank_map_add_rank_inf_ker (M := M) t (SubmoduleSystem.Sub.pi V ⊓ U.pow _)

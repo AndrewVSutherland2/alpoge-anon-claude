@@ -58,7 +58,7 @@ theorem transcendentalInProof_59 {E L : Type} [Field E] [Field L] [Algebra E L]
   have : Algebra.IsAlgebraic E L := Algebra.IsAlgebraic.trans E E⟮a⟯ L
   exact (Algebra.transcendental_iff_not_isAlgebraic.mp hL) this
 
-theorem transcendentalInProof_21 : AvoidsCentersLangConditionCondition_3 := by
+theorem transcendentalInProof_21 : UltraproductFieldGenerators := by
   intro _ finrankInProof_27 toSInProof hEvenInProof_4 hdInProof arithmeticAllDegreesForm 𝒰 E L _ _ _ K Ω _ _ _ _ e ℓ he hℓ hc A B _ _ _ u w N n t ρ z G
     onePointZMod_41 hD hk
   classical

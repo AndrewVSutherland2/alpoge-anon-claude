@@ -4,9 +4,9 @@ public import P.FrobeniusLocalAnalysis.FrameWeightProfiles.LogToNNReal
 public import P.GaloisPrimeEstimates.ResidueMeasureConditions.AlgebraMapLogCondition
 public import P.GaloisReductionEstimates.LocalResidueTowers.AddIdentity
 public import P.FrobeniusLocalAnalysis.IteratedBoxSums.LocalResolutionDataBound3
-public import P.FrobeniusLocalAnalysis.IteratedBoxSums.LocalResolutionDataBound2
+public import P.FrobeniusLocalAnalysis.IteratedBoxSums.RangeDistBoundMono
 public import P.GaloisReductionEstimates.LocalResidueTowers.LocalResolutionDataLeUnivErase2
-public import P.GaloisReductionEstimates.LocalResidueTowers.LocalResolutionDataLeIco
+public import P.GaloisReductionEstimates.LocalResidueTowers.RangeDistBoundMono
 
 @[expose] public section
 
@@ -18,7 +18,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMet
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem stepBoundInProof_2 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem stepBoundInProof_2 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ (m m' r q : ℕ) [NeZero q] (σ α : ℕ → ℝ) (τ : L ≃ₐ[ℚ] L) (i : ℕ) (v : PrimesResLargeErrData L) (X : MixedSampleSpace → expIdentity E.w.D q),
       1 ≤ m → m ≤ m' → r ≤ m' → (m' : ℝ) ≤ E.Z → m' ≤ E.sc.n → i < E.intermediateFieldAlgebraicClosure →
       Antitone σ → (∀ j, σ j ≤ E.g.β * E.Z) → (∀ j, r ≤ j → σ j = 0) →

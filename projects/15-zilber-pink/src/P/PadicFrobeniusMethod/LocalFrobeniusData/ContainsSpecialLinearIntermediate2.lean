@@ -28,13 +28,13 @@ structure IntermediateFieldLiftCoprimeData {K : IntermediateField ℚ ℂ} {N : 
   hs : ∀ M, ∀ a ∈ 𝒜 M, ∀ φ d α x E, Lift a φ → Nat.Coprime d p → DenEqvCondition D D d α → a.subringInProof_3 x (algebraicIndependentEqZero α c) E →
     IsUnit (x (Matrix.of fun i j : {i // s.w i = 2} => Φ a φ i.1 j.1).det)
   mvPolynomialDistinct_4 : ∀ a ∈ 𝒜 3, ∀ φ d β x E, Lift a φ → AddSubgroupMonoEqZeroOfNegEqZeroOf (Φ a φ) → Nat.Coprime d p → DenEqvCondition D D d β → a.subringInProof_3 x (algebraicIndependentEqZero β c) E →
-    ∃ γ ∈ D.subMembership 3, ∃ β', DenEqvCondition D D d β' ∧ δ * isAlgebraicIff γ.1 * β = β' * δ ∧ RelativeInequalityAt a a p φ (Φ a φ) (δ * isAlgebraicIff γ.1) x (algebraicIndependentEqZero β c)
+    ∃ γ ∈ D.subMembership 3, ∃ β', DenEqvCondition D D d β' ∧ δ * isAlgebraicIff γ.1 * β = β' * δ ∧ FrameTransitionAt a a p φ (Φ a φ) (δ * isAlgebraicIff γ.1) x (algebraicIndependentEqZero β c)
   inr : NonunitsCondition v C s H 𝒜 Φ
   sg : subringMvPolynomial v C s 𝒜
   subringCondition_16 : SubringCondition_34 v C s 𝒜
   tg : GeneralPositionCountCondition 𝒜
   idealEqP : CoprimeSubringCondition 𝒜
-def ContainsSpecialLinearIntermediate_3 (S : EvenAevalIdentityValuationData) : Prop := ∀ D c 𝔱, ContainsSpecialLinearImpl D c 𝔱 → ∀ m : ℕ, 0 < m → ∃ (s : DepTauCardDepData) (l : ℕ) (H : SubgroupZModCondition.SingleSubmoduleSpanCoprimeData s.N l) (μ : Fin l → ℤ)
+def ContainsSpecialLinearIntermediate_3 (S : EvenAevalIdentityValuationData) : Prop := ∀ D c 𝔱, IsAdaptedMaximalAbelian D c 𝔱 → ∀ m : ℕ, 0 < m → ∃ (s : DepTauCardDepData) (l : ℕ) (H : SubgroupZModCondition.SingleSubmoduleSpanCoprimeData s.N l) (μ : Fin l → ℤ)
   (r N₀ : ℕ) (K : IntermediateField ℚ ℂ) (𝒢 : Set (DomIsDomainIsUnitSubringData (S.C D) s K N₀)), s.L = H.L ∧ ChevalleyGroups.Std H ∧
   (∀ i, H.wt i ⬝ᵥ μ + 1 = (s.w i : ℕ)) ∧ r.Prime ∧ ¬ r ∣ 3 * m ∧ 0 < N₀ ∧ 3 * m * r ∣ N₀ ∧ placeMax (S.C D) s 𝒢 ∧
   ∀ (p : ℕ) [Fact p.Prime], ¬ p ∣ N₀ → ∀ v : valuationSubringInProof p, (∀ M ∈ ActValidCondition D.n p, ValuationSubringIdealCondition v (S.C D) M 0) ∧

@@ -6,7 +6,7 @@ open Set Filter Topology Metric Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PointedCurveAlgebra
-open GenusImpl
+open PointedCurveNormalForms
 
 theorem injectiveAeval_10 {T : ℂ⸨X⸩} (hT : CoeffCondition_2 1 T) :
     Function.Injective (aeval T : ℂ[X] →ₐ[ℂ] ℂ⸨X⸩) := by
@@ -31,9 +31,9 @@ theorem ofSurjectiveMkQ (A : Submodule ℂ ℂ[X]) {p : ℂ[X]} (hp : p ≠ 0) (
       ring
     exact this ▸ h _
 
-theorem existsCoeffCondition_4 (existsCastSubmatrix : IsAdmissibleSubalgebraCondition) {B : Subalgebra ℂ ℂ⸨X⸩} (hB : OrderEncardCondition B 0) :
+theorem existsCoeffCondition_4 (argumentInProof_466 : IsAdmissibleSubalgebraCondition) {B : Subalgebra ℂ ℂ⸨X⸩} (hB : OrderEncardCondition B 0) :
     ∃ Ψ : ℂ[X] ≃ₐ[ℂ] B, CoeffCondition_2 1 (Ψ X).1 := by
-  obtain ⟨T, hT, rfl⟩ := (existsCastSubmatrix.2 B 0 hB).2.1 rfl
+  obtain ⟨T, hT, rfl⟩ := (argumentInProof_466.2 B 0 hB).2.1 rfl
   let T' : Algebra.adjoin ℂ {T} := ⟨T, Algebra.self_mem_adjoin_singleton ℂ T⟩
   have hb : Function.Bijective (aeval T' : ℂ[X] →ₐ[ℂ] Algebra.adjoin ℂ {T}) := by
     refine ⟨fun q q' h => injectiveAeval_10 hT ?_, fun y => ?_⟩
@@ -42,11 +42,11 @@ theorem existsCoeffCondition_4 (existsCastSubmatrix : IsAdmissibleSubalgebraCond
       exact ⟨q, Subtype.ext ((polynomialIdentity_6 T' q).trans hq)⟩
   exact ⟨AlgEquiv.ofBijective _ hb, by rwa [AlgEquiv.ofBijective_apply, aeval_X]⟩
 
-theorem coeffConditionGePow (existsCastSubmatrix : IsAdmissibleSubalgebraCondition) (optionEquivLeftEqPolynomial : SubalgebraRankCondition) {g : ℕ} {A B : Subalgebra ℂ ℂ⸨X⸩} (hA : OrderEncardCondition A g)
+theorem coeffConditionGePow (argumentInProof_466 : IsAdmissibleSubalgebraCondition) (optionEquivLeftEqPolynomial : SubalgebraRankCondition) {g : ℕ} {A B : Subalgebra ℂ ℂ⸨X⸩} (hA : OrderEncardCondition A g)
     (hB : OrderEncardCondition B 0) (i : A ≤ B) {y₀ : A} (hy₀ : y₀ ≠ 0) (h₀ : ∀ y ∈ B, y₀.1 * y ∈ A)
     (hs : {x : B →ₐ[ℂ] ℂ | x.comp (Subalgebra.inclusion i) ∈ arithmeticInProof_45 A B}.Subsingleton) :
     ∃ T : ℂ⸨X⸩, CoeffCondition_2 1 T ∧ ∀ j ≥ 2 * g, T ^ j ∈ A := by
-  obtain ⟨Ψ, hT⟩ := existsCoeffCondition_4 existsCastSubmatrix hB
+  obtain ⟨Ψ, hT⟩ := existsCoeffCondition_4 argumentInProof_466 hB
   let A₁ : Subalgebra ℂ ℂ[X] := (A.comap B.val).comap (Ψ : ℂ[X] →ₐ[ℂ] B)
   have hA₁ : ∀ q, q ∈ A₁ ↔ (Ψ q).1 ∈ A := fun _ => Iff.rfl
   have hmul : ∀ y : A, (∀ z ∈ B, y.1 * z ∈ A) → ∀ z, Ψ.symm (Subalgebra.inclusion i y) * z ∈ A₁ := fun y hy z => by
@@ -59,9 +59,9 @@ theorem coeffConditionGePow (existsCastSubmatrix : IsAdmissibleSubalgebraConditi
     (Submodule.Quotient.equiv _ _ Ψ.toLinearEquiv
       (Submodule.map_comap_eq_of_surjective Ψ.surjective (Subalgebra.toSubmodule (A.comap B.val)))).rank_eq
   have hg : Module.rank ℂ (ℂ[X] ⧸ Subalgebra.toSubmodule A₁) = g := by
-    have h := ((existsCastSubmatrix.2 B 0 hB).2.2.1 A i _ (hrank.symm.trans (Module.finrank_eq_rank ℂ _).symm)).1
+    have h := ((argumentInProof_466.2 B 0 hB).2.2.1 A i _ (hrank.symm.trans (Module.finrank_eq_rank ℂ _).symm)).1
     rw [zero_add] at h
-    rw [hA.isomorphicImpl h, Module.finrank_eq_rank]
+    rw [hA.unique h, Module.finrank_eq_rank]
   have hx : ∀ t : ℂ, (∀ y : ℂ[X], (∀ z, y * z ∈ A₁) → y.eval t = 0) →
       ((aeval t).comp (Ψ.symm : B →ₐ[ℂ] ℂ[X])).comp (Subalgebra.inclusion i) ∈ arithmeticInProof_45 A B := fun t ht y hy => by
     simpa using ht _ (hmul y hy)

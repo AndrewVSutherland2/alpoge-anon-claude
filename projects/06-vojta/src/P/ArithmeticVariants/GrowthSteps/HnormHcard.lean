@@ -2,7 +2,7 @@ import P.ArithmeticVariants.GrowthSteps.ArithmeticVariantsCondition3
 import P.ArithmeticVariants.GrowthSteps.Specialise
 
 noncomputable section
-namespace Arithmetic.Variants.PointsImpl.HeightTransferCondition_2
+namespace Arithmetic.Variants.GrowthSteps.HeightTransferCondition_2
 open MvPolynomial NumberField AbcStatement Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.GrowthSteps Arithmetic.V.GrowthSteps.InverseInverseMulCancelRightTheory
 open Arithmetic.Variants.Toolkit.ParameterDependence.MvPolynomialCharZeroCondition_2
 open Fintype (card)
@@ -55,4 +55,4 @@ theorem hnormHcard_2 : ArithmeticVariantsCondition_44 := by
   · right
     exact (submoduleMembership_25 𝒮 hreg _).2 ⟨J, (elimEqSubmatrix 𝒮 c z t ϑ J).symm.trans_ne hNeInProof⟩
 
-end Arithmetic.Variants.PointsImpl.HeightTransferCondition_2
+end Arithmetic.Variants.GrowthSteps.HeightTransferCondition_2

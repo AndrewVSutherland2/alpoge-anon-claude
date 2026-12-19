@@ -129,7 +129,7 @@ theorem fullAddIdentity : HeightTransferCondition_52 := by
   by_cases h2 : ∃ g, V.ArithmeticOrderCarrier Ω f β g ∧ V.AevalNormCondition g (co X.x (π g.1).1 ((π g.1).2 - (π g.1).1))⁻¹
   · obtain ⟨g, hg1, hg2⟩ := h2
     refine ⟨(π g.1).1, fun γ hγ => ?_⟩
-    have existsCastSubmatrix := arithmeticInProof_117 (arithmeticInProof_67 hγ) hg1
+    have argumentInProof_466 := arithmeticInProof_117 (arithmeticInProof_67 hγ) hg1
     have p1 := pos _ (hπ γ.1)
     by_cases h3 : V.AevalNormCondition γ (co X.x (π γ.1).1 ((π γ.1).2 - (π γ.1).1))⁻¹
     · rcases le_or_gt (b ((π g.1).1 - (π γ.1).1)) (b ((π γ.1).2 - (π γ.1).1)) with h | h
@@ -141,11 +141,11 @@ theorem fullAddIdentity : HeightTransferCondition_52 := by
         rw [← k.qEqIdeal γ _ _ h4, h5]
       · have h0 := zero_le.trans_lt h
         have h4 : V.v γ.1 (X.x - algebraMap Ω F (π γ.1).1) < b ((π g.1).1 - (π γ.1).1) := by simpa [sz] using h
-        have h5 := subStrictBound_12 hC hb hV (hx _) (((tr _ (hπ g.1) g).1 γ (arithmeticInProof_67 existsCastSubmatrix)).1 hg2) h4
-        have h6Impl := ((tr _ (pair _ (mem _) _ (mem _) h0) γ).1 g existsCastSubmatrix).2 _ (by simp) (divLtOneZeroLe hV h4)
+        have h5 := subStrictBound_12 hC hb hV (hx _) (((tr _ (hπ g.1) g).1 γ (arithmeticInProof_67 argumentInProof_466)).1 hg2) h4
+        have h6Impl := ((tr _ (pair _ (mem _) _ (mem _) h0) γ).1 g argumentInProof_466).2 _ (by simp) (divLtOneZeroLe hV h4)
         exact absurd ((elimIdentity_7 hC hb hV h0 h6Impl _).1 (divLtOneZeroLe hV (by simpa [sz] using h5))) (lt_irrefl _)
     · obtain ⟨e, he, hvImpl⟩ := mvPolynomialNeZero_4 γ h3
-      have h4 := ((tr _ (hπ γ.1) γ).1 g existsCastSubmatrix).2 e he hvImpl
+      have h4 := ((tr _ (hπ γ.1) γ).1 g argumentInProof_466).2 e he hvImpl
       have h5 := h4.1
       rw [algebraMapIdentity_434 hV, div_le_one₀ p1, sz, max_le_iff] at h5
       have h6Impl : b ((π g.1).1 - e) < b ((π γ.1).2 - (π γ.1).1) := by

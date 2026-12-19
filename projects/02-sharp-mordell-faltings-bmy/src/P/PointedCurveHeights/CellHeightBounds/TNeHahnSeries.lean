@@ -4,7 +4,7 @@ noncomputable section
 
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.CellHeightBounds.OrderCOrderMulTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds.OrderCOrderMulTheory
 
 theorem orderIdentity_12 {k : Type} [Field k] {x : k⸨X⸩} (hx : x ≠ 0) (n : ℕ) : (x ^ n).order = n * x.order := by
   induction n with
@@ -50,4 +50,4 @@ theorem tNeHahnSeries {k : Type} [Field k] {g : ℕ} (hg : 0 < g) (B : Subalgebr
       · subst hn; simp [HahnSeries.C_apply]
     exact sub_eq_zero.mp hdiff
 
-end Arithmetic.MilnorWood.GenusImpl.CellHeightBounds.OrderCOrderMulTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds.OrderCOrderMulTheory

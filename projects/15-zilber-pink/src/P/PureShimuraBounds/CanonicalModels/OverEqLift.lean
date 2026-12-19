@@ -1,5 +1,5 @@
 import P.PureShimuraBounds.CanonicalModels.OfNatLeSecondCountableTopology
-import P.PureShimuraBounds.CanonicalModels.StatementEqProofType
+import P.PureShimuraBounds.CanonicalModels.JOfSameSigmaAndPoints
 
 set_option autoImplicit false
 noncomputable section
@@ -12,19 +12,19 @@ theorem zIdentity_18 (σ : ℂ ≃+* ℂ) {S : Set ℂ} (h : ∀ z ∈ S, σ z =
   | add x y _ _ a b => rw [map_add, a, b]
   | inv x _ a => rw [map_inv₀, a]
   | mul x y _ _ a b => rw [map_mul, a, b]
-theorem isAlgebraicIff_2 {b : ℕ} (h : ContainsSpecialLinearImpl b) : ∃ ζ, IsAlgebraicSubringCondition (A 1 b) ζ ∧ IsAlgebraic ℚ ζ ∧ ∀ σ : ℂ ≃+* ℂ, σ ζ = ζ ↔ subgroupRingAut b σ := by
+theorem isAlgebraicIff_2 {b : ℕ} (h : IsLarge b) : ∃ ζ, IsAlgebraicSubringCondition (A 1 b) ζ ∧ IsAlgebraic ℚ ζ ∧ ∀ σ : ℂ ≃+* ℂ, σ ζ = ζ ↔ subgroupRingAut b σ := by
   obtain ⟨-, -, ζ, a, i, e, -⟩ := ForAllDataInProof.detIdentity_2 b {z | IsAlgebraicSubringCondition b z} h fun _ => id
   exact ⟨ζ, a, (i.tower_top (A := ℚ)).isAlgebraic, fun σ => ⟨fun s z m => zIdentity_18 σ (S := {ζ}) (fun x (q : x = ζ) => q ▸ s)
     (e.ge (IntermediateField.subset_adjoin _ _ m)), fun s => zIdentity_18 σ s (e.le (IntermediateField.mem_adjoin_simple_self _ _))⟩⟩
 theorem overEqLift (cn : AutomorphicForms.BasisAevalIdentityCondition) (ofRealIdentity : GaloisActionOnPoints.ToRCondition) (matrixIdentityEqToP : GaloisActionOnPoints.LamBijectiveCondition) (it : GaloisActionOnPoints.DifferentiableAnalyticOnNhdCondition) (mulBoundInProof : AutomorphicForms.SubalgebraCastGtCondition) (c2 : PureShimura.F.C2Impl) (un : GaloisActionOnPoints.MatrixIsNilpotentCondition) (ixImpl : mvPolynomialInProof_2.OneCardCondition)
     (addBound_3 : PureShimura.F.LieSubmoduleCondition) (dimInProof_2 : PureShimura.F.LieValuationPrimesCondition) (lieClosure : PureShimura.F.LieClosureCondition) (valuationLePow : GaloisActionOnPoints.ExistsPowMemOfRelIndexNeZeroNeOrEqTheory.AnalyticOnNhdMetricCondition) (epImpl : GaloisActionOnPoints.IsAlgebraicSubringCondition_2) (epsilonMulVecMulVec : GaloisActionOnPoints.OfRealCondition) (el : GaloisActionOnPoints.IsAlgebraicSubDepCondition) (fx : GaloisActionOnPoints.CharZeroIsAlgClosedCondition)
-    (mapDomainEqDegree : GaloisActionOnPoints.InjectiveSubringMonomialCondition) (natDegreeEqQ : GaloisActionOnPoints.ProConditionSubmoduleCondition) (boundedDegreePolynomial : GaloisActionOnPoints.ContractibleSpaceIsPreconnected) (existsCastSubmatrix : GaloisActionOnPoints.PlaceMaxPrimeCondition) (hk : GaloisActionOnPoints.SubgroupSubsemiringDepCondition) {F : ℕ → ℕ} (g : submoduleCompletion F) : HeightCanonCondition F := fun D R q K Y T => by
+    (argumentInProof_483 : GaloisActionOnPoints.InjectiveSubringMonomialCondition) (natDegreeEqQ : GaloisActionOnPoints.ProConditionSubmoduleCondition) (boundedDegreePolynomial : GaloisActionOnPoints.ContractibleSpaceIsPreconnected) (argumentInProof_466 : GaloisActionOnPoints.PlaceMaxPrimeCondition) (hk : GaloisActionOnPoints.SubgroupSubsemiringDepCondition) {F : ℕ → ℕ} (g : submoduleCompletion F) : HeightCanonCondition F := fun D R q K Y T => by
   obtain ⟨e, he, -⟩ := epImpl D
-  obtain ⟨N₀, n0, n1, mk⟩ := casesZero_3 addBound_3 valuationLePow epImpl epsilonMulVecMulVec el fx mapDomainEqDegree dimInProof_2 lieClosure (ofNatLeSubsemiringDep q.sd (succHG g R))
+  obtain ⟨N₀, n0, n1, mk⟩ := casesZero_3 addBound_3 valuationLePow epImpl epsilonMulVecMulVec el fx argumentInProof_483 dimInProof_2 lieClosure (ofNatLeSubsemiringDep q.sd (succHG g R))
     (q.gen R le_rfl 3 ⟨three_pos, dvd_rfl, le_trans (by norm_num) q.sd.1⟩) he
   have fr : ∀ M, F R ≤ F (max R (N₀ * M)) := fun M => g.mono (le_max_left _ _)
   choose ζ z1Impl z2Impl powMemAddSubmonoid using fun M => isAlgebraicIff_2 (b := F (max R (N₀ * M))) (q.sd.1.trans ((succHG g R).trans (fr M)))
-  obtain ⟨C, c1, c3Impl, ofNatCond, ofNatCond_2⟩ := GaloisActionOnPoints.IsPreconnectedConnectedComponentInTheory.ValMulIsPreconnectedConnectedTheory.cardEqOne_5 (K := K) (Y := Y) cn ofRealIdentity matrixIdentityEqToP it mulBoundInProof c2 un ixImpl addBound_3 valuationLePow epImpl epsilonMulVecMulVec el natDegreeEqQ boundedDegreePolynomial existsCastSubmatrix hk he n0 mk ζ
+  obtain ⟨C, c1, c3Impl, ofNatCond, ofNatCond_2⟩ := GaloisActionOnPoints.IsPreconnectedConnectedComponentInTheory.ValMulIsPreconnectedConnectedTheory.cardEqOne_5 (K := K) (Y := Y) cn ofRealIdentity matrixIdentityEqToP it mulBoundInProof c2 un ixImpl addBound_3 valuationLePow epImpl epsilonMulVecMulVec el natDegreeEqQ boundedDegreePolynomial argumentInProof_466 hk he n0 mk ζ
     fun M a b => ⟨z2Impl M, fun σ s => have f := (powMemAddSubmonoid M σ).1 s
       ⟨(powMemAddSubmonoid 3 σ).2 fun z m => f z (impOfNatLe m (g.mono (max_le_max_left _ (Nat.mul_le_mul_left _ (Nat.le_of_dvd a b))))),
         fun i j => f _ (impOfNatLe (P.algebraMapIff_2 Complex.ofRealHom (ofRealHomInProof_2 q.sd Complex.ofRealHom (GaloisActionOnPoints.EventuallyMemNhdsWithinIffEqOrNeTheory.ofRealIdentity_6 epsilonMulVecMulVec he) i j))

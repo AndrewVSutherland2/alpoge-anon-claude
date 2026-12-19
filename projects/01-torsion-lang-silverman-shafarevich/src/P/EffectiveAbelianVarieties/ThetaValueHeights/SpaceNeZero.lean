@@ -42,8 +42,8 @@ theorem spaceNeZero (hu : OpensSurjSurjectiveData (U := U) t u) (Z : MatrixLinea
     ∃ X : UniformlyEncardCondition (dim A) k (Pt A (e.comp (algebraMap K AlgebraicNumbers))) (submoduleMatrix_2 (e '' K)), X.Ω = Z.Ω ∧ X.map = Z.cover ∧
       ∀ σ P, (X.action σ P).xIdentity_2 = specMapImpl (σ.1 : ℂ →+* ℂ) ≫ P.xIdentity_2 := by
   obtain ⟨φ, ga, mor, -⟩ := actionIdentity (subringCover_2 hu Z)
-  have statement_eq_proof_type : GaloisIsCommMonObjOfIsProperOfTheory.submoduleMatrix_2 (e '' K) = AlgebraicNumberSetting.submoduleMatrix_2 (e '' K) := by ext; rfl
-  let f := (MulEquiv.subgroupCongr statement_eq_proof_type).toMonoidHom
+  have argumentInProof_159 : GaloisIsCommMonObjOfIsProperOfTheory.submoduleMatrix_2 (e '' K) = AlgebraicNumberSetting.submoduleMatrix_2 (e '' K) := by ext; rfl
+  let f := (MulEquiv.subgroupCongr argumentInProof_159).toMonoidHom
   let X : UniformlyEncardCondition (dim A) k (Pt A (e.comp (algebraMap K AlgebraicNumbers))) (GaloisIsCommMonObjOfIsProperOfTheory.submoduleMatrix_2 (e '' K)) :=
     { Ω := Z.Ω
       map := Z.cover

@@ -129,14 +129,14 @@ theorem evalIff {x : L} (hc : (isReducedCompleteOrthogonal W f).Finite) (hNeInPr
     ∃ t : K, t ≠ 0 ∧ (∀ V ∈ isReducedCompleteOrthogonal W f, x / algebraMap K L t ∈ V.V) ∧
       ∃ V ∈ isReducedCompleteOrthogonal W f, V.V.valuation (x / algebraMap K L t) = 1 := by
   choose a ha using valuationBound_9 (L := L) h hW
-  obtain ⟨valueEqZero_27, hV0, hmax⟩ := Set.exists_max_image (isReducedCompleteOrthogonal W f) (fun V => W.valuation (a V x)) hc hNeInProof
+  obtain ⟨argumentInProof_442, hV0, hmax⟩ := Set.exists_max_image (isReducedCompleteOrthogonal W f) (fun V => W.valuation (a V x)) hc hNeInProof
   have a0 : ∀ V, a V x ≠ 0 := fun V z => by
     have := ha V x; simp only [z, map_zero, Valuation.zero_iff] at this; exact hx this
-  refine ⟨a valueEqZero_27 x, a0 valueEqZero_27, fun V hV => ?_, valueEqZero_27, hV0, ?_⟩
+  refine ⟨a argumentInProof_442 x, a0 argumentInProof_442, fun V hV => ?_, argumentInProof_442, hV0, ?_⟩
   · rw [← V.V.valuation_le_one_iff, map_div₀, ha V x, ← map_div₀, ← map_div₀, V.V.valuation_le_one_iff,
-      algebraMapMembership, ← comapIffValuation_17 W (a0 valueEqZero_27)]
+      algebraMapMembership, ← comapIffValuation_17 W (a0 argumentInProof_442)]
     exact hmax V hV
-  · rw [map_div₀, ha valueEqZero_27 x, div_self ((Valuation.ne_zero_iff _).2 ((_root_.map_ne_zero _).2 (a0 valueEqZero_27)))]
+  · rw [map_div₀, ha argumentInProof_442 x, div_self ((Valuation.ne_zero_iff _).2 ((_root_.map_ne_zero _).2 (a0 argumentInProof_442)))]
 
 theorem traceEqAeval_3 (p : K[X]) (x : L) :
     (Algebra.trace K⟮f⟯ L (aeval f p * x) : L) = aeval f p * (Algebra.trace K⟮f⟯ L x : L) := by
@@ -157,10 +157,10 @@ theorem valuationLtOne_58 (hf : Transcendental K f) {x : L} (hx : ∀ V ∈ isRe
   by_cases x0 : x = 0
   · simp [x0]
   have cl := h.closure K L W hW f hf
-  obtain ⟨t, t0, ht, valueEqZero_27, hV0, h1⟩ := evalIff h hW cl.1 cl.2.1 x0
+  obtain ⟨t, t0, ht, argumentInProof_442, hV0, h1⟩ := evalIff h hW cl.1 cl.2.1 x0
   have tendstoGtCoeff : W.valuation t < 1 := by
-    rw [← valuationIff_14 valueEqZero_27]
-    have := hx valueEqZero_27 hV0
+    rw [← valuationIff_14 argumentInProof_442]
+    have := hx argumentInProof_442 hV0
     rwa [← mul_div_cancel₀ x ((_root_.map_ne_zero (algebraMap K L)).2 t0), Valuation.map_mul, h1, mul_one] at this
   have e : x = t • (x / algebraMap K L t) := by
     rw [Algebra.smul_def, mul_div_cancel₀ _ ((_root_.map_ne_zero (algebraMap K L)).2 t0)]

@@ -67,7 +67,7 @@ theorem tendstoGt_18 : Tendsto (relGrpOver_10 D v S) atTop (𝓝 (∑ i : Fin n,
     (D.grpOverPrimes_2.grpOver (S i) ⊔ columnImage (fun j => v j i) D.R.T.o))) := by
   refine tendsto_finsetSum _ fun i _ => ?_
   refine (ClosedSubmoduleSystem.tendstoGtRel_2 (D.grpOverPrimes_2.pure (S (i + 1))).1.1
-    ((D.R.T.C ρ).sup_mem (D.grpOverPrimes_2.pure (S i)).1.1 (scalarColumnImageMembership _ hSSIdentityMem))).congr fun φ => ?_
+    ((D.R.T.C ρ).sup_mem (D.grpOverPrimes_2.pure (S i)).1.1 (columnImageMembership _ hSSIdentityMem))).congr fun φ => ?_
   rw [ClosedSubmoduleSystem.subInProof, sup_comm]
   exact D.R.T.toMeasuredSubmoduleSystem.relIdentity_9 le_sup_right _
 
@@ -79,13 +79,13 @@ theorem relBound_58 (hValuePos_4 : 0 ≤ ϑ) (t : ℝ) :
   set Y : D.R.T.Sub ρ := Finset.univ.sup fun i : Fin n =>
     D.R.T.scale (ϑ * ((i : ℕ) + 1)) (columnImage (fun j => v j i) D.R.T.o) with hY
   have hYSubsetMulAction : Y ≤ D.R.T.o.pow ρ := Finset.sup_le fun i _ =>
-    (D.R.T.scale_le _ (by positivity) _ (scalarColumnImageMembership _ hSSIdentityMem)).trans (scalarColumnImageBound _ _)
+    (D.R.T.scale_le _ (by positivity) _ (columnImageMembership _ hSSIdentityMem)).trans (columnImageBound _ _)
   have e : (isUnitGtElim (linearIndependentEqInl x b v (Real.exp t) ϑ).v fun i => D.R.T.scale (-(linearIndependentEqInl x b v (Real.exp t) ϑ).β i)
       (D.R.U ((linearIndependentEqInl x b v (Real.exp t) ϑ).x i))) ⊓ D.R.T.o.pow ρ =
       Y ⊔ isUnitGtElim 1 fun j => D.R.subInProof_76 (x j) (b j) t := by
     simp only [linearIndependentEqInl, matrixEqInl, rootInProof, Sum.elim_inl, Sum.elim_inr, neg_neg, D.R.U_zero]
     have mvPolynomialInProof_12 : (isUnitGtElim v fun i : Fin n => D.R.T.scale (ϑ * ((i : ℕ) + 1)) D.R.T.o) = Y := by
-      simp only [hY, scalarColumnImageIdentity_2 _ _ hSSIdentityMem, isUnitGtElim]
+      simp only [hY, columnImageIdentity_2 _ _ hSSIdentityMem, isUnitGtElim]
     rw [mvPolynomialInProof_12, sup_comm, sup_inf_assoc_of_le _ hYSubsetMulAction, matrixIdentity_334]
     rfl
   have hTraceIdentity : Y ≤ low (D.grpOverPrimes_2.grpOver (S 0)) (fun i : Fin n => columnImage (fun j => v j i) D.R.T.o) ϑ :=
@@ -93,15 +93,15 @@ theorem relBound_58 (hValuePos_4 : 0 ≤ ϑ) (t : ℝ) :
   rw [e, D.R.T.toMeasuredSubmoduleSystem.relIdentity_9 hTraceIdentity]
   refine (relBound_22 _ _ _ _).trans (Finset.sum_le_sum fun j _ => ?_)
   refine le_trans (D.R.T.toMeasuredSubmoduleSystem.relBound _ ?_) (D.R.T.toMeasuredSubmoduleSystem.relBound_5 _ _ _)
-  rw [ClosedSubmoduleSystem.subInProof, SubmoduleSystem.Sub.subDirectSumSubmodules, nIdentity]
+  rw [ClosedSubmoduleSystem.subInProof, SubmoduleSystem.Sub.map_sup, nIdentity]
   refine sup_le_sup (le_sup_of_le_left ?_) ?_
   · rw [← D.hGrpOverIdentity_3 _ _ (hx j)]
     refine (grpOverBound_6 D.grpOverPrimes_2 _ _).trans (D.grpOverPrimes_2.grpOver.monotone ?_)
     rw [h.zero]
-    refine le_trans (le_of_eq ?_) (scalarColumnImageBound_2 (1 : Matrix ρ ρ ℚ) (fun j => (Z.F (x j)).step (b j)) j)
+    refine le_trans (le_of_eq ?_) (columnImageBound_2 (1 : Matrix ρ ρ ℚ) (fun j => (Z.F (x j)).step (b j)) j)
     exact congrArg (columnImage · _) (matrixIdentity_419 v j)
   · rw [ClosedSubmoduleSystem.univIdentitySupIdentityEq _ hSSIdentityMem]
-    exact scalarColumnImageBound _ _
+    exact columnImageBound _ _
 
 include hx h hValuePos_4 hℓ in
 theorem eNNRealBound_34 (t : ℝ) : relGrpOver_10 D v S ϑ ≤
@@ -112,13 +112,13 @@ theorem eNNRealBound_34 (t : ℝ) : relGrpOver_10 D v S ϑ ≤
   have hpure := fun k => (D.grpOverPrimes_2.pure (S k)).1
   have h₁ := relBound_41 (P := fun k => D.grpOverPrimes_2.grpOver (S k))
     (V := fun i : Fin n => columnImage (fun j => v j i) D.R.T.o) hpure
-    (fun i k hik hk => D.grpOverPrimes_2.grpOver.monotone (h.mono hik hk)) (fun i => scalarColumnImageMembership _ hSSIdentityMem) (fun i => ?_) hValuePos_4.le
+    (fun i k hik hk => D.grpOverPrimes_2.grpOver.monotone (h.mono hik hk)) (fun i => columnImageMembership _ hSSIdentityMem) (fun i => ?_) hValuePos_4.le
     (B := B ⊓ D.R.T.o.pow ρ) fun k hk => le_inf ?_ ?_
   · refine h₁.trans ((D.R.T.toMeasuredSubmoduleSystem.relBound_2 _ _ _).trans (add_le_add ?_ (relBound_58 hx h D hValuePos_4.le t)))
     exact (D.R.T.toMeasuredSubmoduleSystem.relBound_7 _ _ _).trans hrel.le
   · have ho : D.grpOverPrimes_2.grpOver (⊤ : Z.M.Sub Unit) = D.R.T.o := (D.grpOverPrimes_2.subIdentity_2 Z.rep.mass).trans (nIdentity _)
     rw [← ho]
-    exact (grpOverBound_6 D.grpOverPrimes_2 _ _).trans (D.grpOverPrimes_2.grpOver.monotone (h.scalarColumnImageLeAdd i))
+    exact (grpOverBound_6 D.grpOverPrimes_2 _ _).trans (D.grpOverPrimes_2.grpOver.monotone (h.columnImageLeAdd i))
   · have h₂ := hB (-(ϑ * k))
     rw [neg_neg] at h₂
     exact ((ClosedSubmoduleSystem.monotoneInProof _ (hpure k).1 (D.grpOverPrimes_2.pure _).1.1).2
@@ -160,15 +160,15 @@ theorem eNNRealBound_7 (D : ∀ ℓ : Nat.Primes, Z.LocalImpl ℓ) (P : Finset N
   · rintro (j | i)
     · exact (h.inlLeStep (valueNeZero_227 t) hValuePos_4 Z.rep.mass hEDistinct j).trans (h₁ j)
     · exact (h.inrLeAdd (valueNeZero_227 t) hValuePos_4 Z.rep.mass hEDistinct i).trans (le_add_of_nonneg_right hε.le)
-  · have differentiableOnEqExp : ∀ ℓ : Nat.Primes, 0 ≤ Real.log ℓ := fun ℓ => Real.log_natCast_nonneg _
+  · have argumentInProof_397 : ∀ ℓ : Nat.Primes, 0 ≤ Real.log ℓ := fun ℓ => Real.log_natCast_nonneg _
     have hJImpl : ∀ ℓ : Nat.Primes, 0 ≤ Z.J s - Z.Δ ℓ s := fun ℓ => sub_nonneg.2 (Z.model.primeDefectAxioms.le ℓ ℓ.2 s hs)
     rw [Finset.sum_map] at hle
     calc _ ≤ ∑ ℓ ∈ P, (ENNReal.ofReal (Real.log ℓ * (Z.J s - Z.Δ ℓ s)) +
           ENNReal.ofReal (Real.log ℓ) * relInProof_11 (D ℓ) x b (ϑ * (n + 1)) t) := Finset.sum_le_sum fun ℓ _ => by
-          rw [ENNReal.ofReal_mul (differentiableOnEqExp ℓ), ← mul_add]
+          rw [ENNReal.ofReal_mul (argumentInProof_397 ℓ), ← mul_add]
           exact mul_le_mul_right (eNNRealBound_34 hx h hValuePos_4 ℓ.2 (D ℓ) t) _
       _ ≤ ENNReal.ofReal (logWeightPlusEntropy s.v w + ε / 2) + ENNReal.ofReal (ε / 2) := by
-          rw [Finset.sum_add_distrib, ← ENNReal.ofReal_sum_of_nonneg fun ℓ _ => mul_nonneg (differentiableOnEqExp ℓ) (hJImpl ℓ)]
+          rw [Finset.sum_add_distrib, ← ENNReal.ofReal_sum_of_nonneg fun ℓ _ => mul_nonneg (argumentInProof_397 ℓ) (hJImpl ℓ)]
           exact add_le_add (ENNReal.ofReal_le_ofReal hle) h₂
       _ ≤ _ := by
           refine (add_le_add ENNReal.ofReal_add_le le_rfl).trans_eq ?_

@@ -374,11 +374,11 @@ theorem toNNRealComb (hK : 𝒥.SubmoduleZModCondition_2) (hη : 0 < η) (exists
     linear_combination (T.card * c ^ 2 * N⁻¹) * cn.1 +
       (T.card * c ^ 2 * (N * x ^ 2 * ((2 * j + 1) * w) - 2 * x * (y - x))) * hinv
   have colIdentityMemValuationSubring := mul_le_mul_of_nonneg_left e1 hcrImpl.le
-  have BinaryPolynomialImpl := mul_le_mul_of_nonneg_left hB' hcrImpl.le
+  have argumentInProof_136 := mul_le_mul_of_nonneg_left hB' hcrImpl.le
   have subIff := mul_le_mul_of_nonneg_left test hcrImpl.le
   have key : N * (T.card * (c * x * (c * x * ((2 * j + 1) * w) + F)) - c * ((1 + η) * (x ^ 2 * w)) -
       Q) ≤ N * (c * J) := by
-    linarith only [colIdentityMemValuationSubring, BinaryPolynomialImpl, subIff, hFinrankEqBy_3, e4, e5, eQImpl, e2]
+    linarith only [colIdentityMemValuationSubring, argumentInProof_136, subIff, hFinrankEqBy_3, e4, e5, eQImpl, e2]
   exact le_of_mul_le_mul_left key hNpos
 
 end ArithmeticProofFramework.Ultralimits.CombToNNRealTheory

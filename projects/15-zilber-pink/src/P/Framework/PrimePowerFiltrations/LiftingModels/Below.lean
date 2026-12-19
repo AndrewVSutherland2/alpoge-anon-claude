@@ -191,11 +191,11 @@ theorem spanGtFinsuppSingle :
   have toAffinePoint_10 : ∀ i k, i ≠ k → k < 2 → e p k ∈ LinearMap.ker (coordFunctional p i) ⊓ coordSubspace p 2 :=
     fun i k hik hk => ⟨by simp [LinearMap.mem_ker, finsuppLapplyIdentity_2, hik], finsuppSingleMemSupportedMem hk⟩
   have submoduleMatrix_6 := linearMapIdentity_4 inf_le_right (toAffinePoint_10 0 1 zero_ne_one w) (φ := coordFunctional p 1) (by simp [finsuppLapplyIdentity_2])
-  have finSuccEquivGtScalarColumnImage := spanEqBot_2 (φ := coordFunctional p 0) (u := e p 0) (v := e p 1) (by simp [finsuppLapplyIdentity_2])
+  have argumentInProof_177 := spanEqBot_2 (φ := coordFunctional p 0) (u := e p 0) (v := e p 1) (by simp [finsuppLapplyIdentity_2])
     (by simp [finsuppLapplyIdentity_2])
-  have rangeIdentity_3 := matrixEqZero_38 T h hG (m 0 z) (m 1 w) finSuccEquivGtScalarColumnImage
+  have argumentInProof_500 := matrixEqZero_38 T h hG (m 0 z) (m 1 w) argumentInProof_177
   refine ⟨?_, matrixConditionGtFinsuppSingle T h hG, fun c d hc => ?_, fun c φ hc hφ => ?_, valueEqZero_153 T h hG (m 0 z),
-    spanZMod T h hG (eventuallyGtAtTopMono 0) (by simp [finsuppLapplyIdentity_2]), rangeIdentity_3, ?_, ?_, ?_, ?_⟩
+    spanZMod T h hG (eventuallyGtAtTopMono 0) (by simp [finsuppLapplyIdentity_2]), argumentInProof_500, ?_, ?_, ?_, ?_⟩
   · rw [span_singleton_eq_bot.2 rfl, botEqZero_3 T h hG]
   · rw [span_singleton_smul_eq (isUnit_iff_ne_zero.2 hc)]
   · obtain ⟨d₀, hd⟩ := (Tag.tagAtTop (.inr ⟨φ, hφ⟩ : Tag p)).exists
@@ -213,7 +213,7 @@ theorem spanGtFinsuppSingle :
   · have hMaxEqLeAntisymm : span (ZMod p) {e p 0 + e p 1} ≤ coordSubspace p 2 :=
       (span_singleton_le_iff_mem _ _).2 (add_mem (finsuppSingleMemSupportedMem z) (finsuppSingleMemSupportedMem w))
     rw [hBSupLeEq T h hG hMaxEqLeAntisymm (m 1 w) (spanEqBot_2 (φ := coordFunctional p 0) (by simp [finsuppLapplyIdentity_2]) (by simp [finsuppLapplyIdentity_2])),
-      hBSupLeEq T h hG (m 0 z) (m 1 w) finSuccEquivGtScalarColumnImage, spanIdentity_32]
+      hBSupLeEq T h hG (m 0 z) (m 1 w) argumentInProof_177, spanIdentity_32]
   · have subringInProof_89 := (sup_comm _ _).trans (linearMapIdentity_4 inf_le_right (toAffinePoint_10 1 0 one_ne_zero z)
       (φ := coordFunctional p 0 + coordFunctional p 1) (by simp [finsuppLapplyIdentity_2]))
     have hLinearMapKer : LinearMap.ker (coordFunctional p 0 + coordFunctional p 1) ⊓ coordSubspace p 2 ⊓ (LinearMap.ker (coordFunctional p 1) ⊓ coordSubspace p 2)

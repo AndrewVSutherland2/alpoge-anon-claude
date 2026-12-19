@@ -330,12 +330,12 @@ private theorem DetModularGroupCondition.atImInftyEqQParam (H : DetModularGroupC
     (hψ : ψ.det = t) {A : ℕ} (hA : iccZModIcc 0 c ψ m₀ N₀ ≤ A) :
     ∃ Φ : ℍ → ℂ → ℂ, (∀ i, AnalyticAtMDiffCondition i Φ) ∧ ∀ τ₂ : ℍ, ∀ᶠ τ₁ : ℍ in atImInfty,
       Φ τ₂ (qParam p τ₁) = qParam p τ₁ ^ A * modularFormDiscriminant_3 c ψ m₀ N₀ τ₁ τ₂ := by
-  obtain ⟨h, t2SpaceInProof_4, -, differentiableOnEqExp⟩ := H.summableEqExp
+  obtain ⟨h, t2SpaceInProof_4, -, argumentInProof_397⟩ := H.summableEqExp
   obtain ⟨J, hJImpl, hJ0Impl, hJq⟩ := analyticAtEqQParam (p := p)
   obtain ⟨D, hD, hD0, hAdjoinMembership_3⟩ := analyticAtEqModularForm (p := p)
   obtain ⟨a, ha⟩ := Int.eq_ofNat_of_zero_le (sub_nonneg.mpr hA)
   have hp : p ≠ 0 := (Fact.out : p.Prime).ne_zero
-  have logHeightLeFinrank := fun τ₂ => atImInftyInProof (differentiableOnEqExp ψ hψ τ₂)
+  have logHeightLeFinrank := fun τ₂ => atImInftyInProof (argumentInProof_397 ψ hψ τ₂)
   have hs : MDiff fun w : ℍ => ((p : ℂ) ^ (if ψ 1 0 = 0 then 12 else 0) * modularFormDiscriminant_4 1 ψ w /
       ModularForm.discriminant w) ^ N₀ :=
     ((mdifferentiable_const.mul (mDiff_7 1 ψ)).div

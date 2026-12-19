@@ -69,7 +69,7 @@ def TopFormModelIntermediateField {L : Type} [Field L] [NumberField L] (hM : 0 <
       (fun c => ε c * expInProof M τ' (σ c)) = κ • (s ∘ y) ∧
       ∀ᵐ z, mvPolynomialCoeff hM m₀ s τ' σ ε z = κ ^ 2 * (2 * Real.pi * Complex.I) ^ g
 
-def MatrixSiegelCondition_86 (g M : ℕ) (hM : 0 < M) (N₁ : ℕ) : Prop :=
+def ExistsNormalizedThetaModelOverDegreeLeFourExtension (g M : ℕ) (hM : 0 < M) (N₁ : ℕ) : Prop :=
   ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ →
     ∀ (L : Type) [Field L] [NumberField L] (i : L →+* ℂ) (y : CharZeroDerivationRankGermData g M → L),
       ArithmeticAbelianHeightsCondition i (expInProof M τ) y → (∃ ζ : L, IsPrimitiveRoot ζ (M ^ 2)) →
@@ -80,11 +80,11 @@ def MatrixSiegelCondition_86 (g M : ℕ) (hM : 0 < M) (N₁ : ℕ) : Prop :=
             (ρ₁ : MvPolynomial (CharZeroDerivationRankGermData g M) L₁ →ₐ[L₁] F₁), RingHomKerCondition L₁ i₁ τ M F₁ ρ₁ →
             TopFormModelIntermediateField hM ρ₁ (algebraMap L L₁ ∘ y) N₁
 
-def MatrixSiegelCondition_60 (g M : ℕ) (b₀ : ℝ) : Prop :=
+def ThetaNullDetImLowerBound (g M : ℕ) (b₀ : ℝ) : Prop :=
   ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ →
     b₀ ≤ (⨆ c, ‖expInProof M τ c‖) ^ 4 * (τ.map Complex.im).det
 
-def MatrixSiegelCondition_10 (g M : ℕ) (hM : 0 < M) : Prop :=
+def ThetaFieldAeConstantInBase (g M : ℕ) (hM : 0 < M) : Prop :=
   ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ →
     ∀ (L : Type) [Field L] [NumberField L] (i : L →+* ℂ) (y : CharZeroDerivationRankGermData g M → L),
       ArithmeticAbelianHeightsCondition i (expInProof M τ) y → (∃ ζ : L, IsPrimitiveRoot ζ (M ^ 2)) →
@@ -96,14 +96,14 @@ def MatrixSiegelCondition_10 (g M : ℕ) (hM : 0 < M) : Prop :=
           ∀ k : intermediateFieldInProof_4 hM ρ, (∃ c : ℂ, ∀ᵐ z, mvPolynomialInProof_34 s τ' σ ε ρ (k : F) z = c) →
             k ∈ Set.range (algebraMap L (intermediateFieldInProof_4 hM ρ))
 
-def MatrixSiegelCondition_56 (g M : ℕ) (hM : 0 < M) (δ : ℕ) : Prop :=
+def ThetaFieldProjectionDegreeLe (g M : ℕ) (hM : 0 < M) (δ : ℕ) : Prop :=
   ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ →
     ∀ (L : Type) [Field L] [NumberField L] (i : L →+* ℂ) (y : CharZeroDerivationRankGermData g M → L),
       ArithmeticAbelianHeightsCondition i (expInProof M τ) y →
       ∀ (F : Type) [Field F] [Algebra L F] (ρ : MvPolynomial (CharZeroDerivationRankGermData g M) L →ₐ[L] F),
         RingHomKerCondition L i τ M F ρ → LKCondition hM ρ δ
 
-def MatrixSiegelCondition_33 (g M : ℕ) (hM : 0 < M) : Prop :=
+def ThetaRatioMapAeInjective (g M : ℕ) (hM : 0 < M) : Prop :=
   ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ →
     ∀ (L : Type) [Field L] [NumberField L] (i : L →+* ℂ) (y : CharZeroDerivationRankGermData g M → L),
       ArithmeticAbelianHeightsCondition i (expInProof M τ) y →
@@ -114,9 +114,9 @@ def MatrixSiegelCondition_33 (g M : ℕ) (hM : 0 < M) : Prop :=
 
 def ArithmeticAbelianHeightsCondition_22 : Prop :=
   ∀ g : ℕ, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ M : ℕ, ∀ hM : 0 < M, M₀ ∣ M →
-    ∃ (N₁ δ : ℕ) (b₀ : ℝ), 0 < N₁ ∧ 0 < b₀ ∧ MatrixSiegelCondition_86 g M hM N₁ ∧
-      MatrixSiegelCondition_60 g M b₀ ∧ MatrixSiegelCondition_10 g M hM ∧
-      MatrixSiegelCondition_56 g M hM δ ∧ MatrixSiegelCondition_33 g M hM
+    ∃ (N₁ δ : ℕ) (b₀ : ℝ), 0 < N₁ ∧ 0 < b₀ ∧ ExistsNormalizedThetaModelOverDegreeLeFourExtension g M hM N₁ ∧
+      ThetaNullDetImLowerBound g M b₀ ∧ ThetaFieldAeConstantInBase g M hM ∧
+      ThetaFieldProjectionDegreeLe g M hM δ ∧ ThetaRatioMapAeInjective g M hM
 
 def MvPolynomialMatrixCondition_5 : Prop :=
   ∀ (g M : ℕ) (L : Type) [Field L] (F : Type) [Field F] [Algebra L F]
@@ -227,7 +227,7 @@ def NumberFieldMvPolynomialCondition_88 : Prop :=
           Real.log (FinitePlace.mk w a) - 2 * Real.log (⨆ c, FinitePlace.mk w (y c)) +
             Real.log (FinitePlace.mk w ((N₁ * δ.factorial ^ (4 * g) : ℕ) : L)) ≤ t
 
-def MatrixSiegelCondition_119 : Prop :=
+def ThetaModelLocalLowerBoundsOfNormalized : Prop :=
   ∀ g : ℕ, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ M : ℕ, ∀ hM : 0 < M, M₀ ∣ M →
     ∃ (N : ℕ) (b : ℝ) (N₁ : ℕ), 0 < N ∧ 0 < b ∧
     ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ →

@@ -5,7 +5,7 @@ import P.NumberFieldHouses.EffectiveCurveHeights.ChartSupport
 import P.NumberFieldHouses.EffectiveCurveHeights.IrreducibleLift
 import P.NumberFieldHouses.EffectiveCurveHeights.JLeSubring
 import P.NumberFieldHouses.EffectiveCurveHeights.SupportCoeffLePow
-import P.NumberFieldHouses.EffectiveCurveHeights.AbcStatementIdentity
+import P.NumberFieldHouses.EffectiveCurveHeights.HtDivLeOrExistsChartRoot
 
 noncomputable section
 namespace Arithmetic.EffectiveCurveHeights
@@ -85,7 +85,7 @@ theorem powGt_11 : D.NumberFieldMvPolynomialCondition_58 (fun N => 100 * (N + 1)
     nlinarith
   · intro P _ hPG i k hi
     push_cast
-    rcases SmoothEtaleChart.abcStatementIdentity_4 hS.1 hu hvImpl hc hPG hi with h | ⟨s, t, hst, h⟩
+    rcases SmoothEtaleChart.ht_div_le_or_exists_chart_root hS.1 hu hvImpl hc hPG hi with h | ⟨s, t, hst, h⟩
     · left
       nlinarith
     · right

@@ -102,31 +102,31 @@ theorem renameEqLead (f : FrameTopSideSideData r) : rename (gEqInl f) f.lead = f
 
 theorem valuePos_73 (r : ℕ) (hr : 1 ≤ r) : 0 < existsSubalgebraAlgebraicIndependent r := by unfold existsSubalgebraAlgebraicIndependent; omega
 
-theorem expIff (r : ℕ) (hr : 1 ≤ r) : 50 * existsSubalgebraAlgebraicIndependent r * symbolInProof r ≤ numberFieldAbcStatement r := by
-  unfold numberFieldAbcStatement
+theorem expIff (r : ℕ) (hr : 1 ≤ r) : 50 * existsSubalgebraAlgebraicIndependent r * symbolInProof r ≤ complexityBound r := by
+  unfold complexityBound
   have h1 : 50 ≤ existsSubalgebraAlgebraicIndependent r * symbolInProof r := by
     unfold existsSubalgebraAlgebraicIndependent symbolInProof; nlinarith [Nat.one_le_pow 3 (r + 1) (by omega)]
   calc 50 * existsSubalgebraAlgebraicIndependent r * symbolInProof r = 50 * (existsSubalgebraAlgebraicIndependent r * symbolInProof r) := by ring
     _ ≤ (existsSubalgebraAlgebraicIndependent r * symbolInProof r + 1) ^ 2 := by nlinarith
     _ ≤ (existsSubalgebraAlgebraicIndependent r * symbolInProof r + 1) ^ 6 := Nat.pow_le_pow_right (by omega) (by norm_num)
 
-theorem addBound_105 (r : ℕ) (hr : 1 ≤ r) : existsSubalgebraAlgebraicIndependent r * symbolInProof r + 1 ≤ numberFieldAbcStatement r := by
-  unfold numberFieldAbcStatement; exact Nat.le_self_pow (by norm_num) _
+theorem addBound_105 (r : ℕ) (hr : 1 ≤ r) : existsSubalgebraAlgebraicIndependent r * symbolInProof r + 1 ≤ complexityBound r := by
+  unfold complexityBound; exact Nat.le_self_pow (by norm_num) _
 
-theorem topLePow (r : ℕ) (hr : 1 ≤ r) : 250000 * r + 1 ≤ numberFieldAbcStatement r := by
+theorem topLePow (r : ℕ) (hr : 1 ≤ r) : 250000 * r + 1 ≤ complexityBound r := by
   have := addBound_105 r hr
   have h8Impl : 8 ≤ symbolInProof r := by unfold symbolInProof; nlinarith [Nat.one_le_pow 3 (r + 1) (by omega)]
   unfold existsSubalgebraAlgebraicIndependent at this; nlinarith
 
-theorem coeffLeCard (r : ℕ) (hr : 1 ≤ r) : 3 * existsSubalgebraAlgebraicIndependent r * symbolInProof r + 12 ≤ numberFieldAbcStatement r := by
-  unfold numberFieldAbcStatement
+theorem coeffLeCard (r : ℕ) (hr : 1 ≤ r) : 3 * existsSubalgebraAlgebraicIndependent r * symbolInProof r + 12 ≤ complexityBound r := by
+  unfold complexityBound
   have h1 : 50 ≤ existsSubalgebraAlgebraicIndependent r * symbolInProof r := by
     unfold existsSubalgebraAlgebraicIndependent symbolInProof; nlinarith [Nat.one_le_pow 3 (r + 1) (by omega)]
   calc 3 * existsSubalgebraAlgebraicIndependent r * symbolInProof r + 12 = 3 * (existsSubalgebraAlgebraicIndependent r * symbolInProof r) + 12 := by ring
     _ ≤ (existsSubalgebraAlgebraicIndependent r * symbolInProof r + 1) ^ 2 := by nlinarith
     _ ≤ (existsSubalgebraAlgebraicIndependent r * symbolInProof r + 1) ^ 6 := Nat.pow_le_pow_right (by omega) (by norm_num)
 
-theorem addLeLog (r : ℕ) (hr : 1 ≤ r) (f : FrameTopSideSideData r) : f.e < numberFieldAbcStatement r := by
+theorem addLeLog (r : ℕ) (hr : 1 ≤ r) (f : FrameTopSideSideData r) : f.e < complexityBound r := by
   have hD : r ^ 2 ≤ existsSubalgebraAlgebraicIndependent r * symbolInProof r := by
     unfold existsSubalgebraAlgebraicIndependent symbolInProof; nlinarith [Nat.one_le_pow 3 (r + 1) (by omega)]
   have := addBound_105 r hr

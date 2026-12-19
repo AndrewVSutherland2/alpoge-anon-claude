@@ -4,7 +4,7 @@ noncomputable section
 
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms
 
 variable {E : Type} [Field E] {v : AbsoluteValue E ℝ} {g : ℕ} {C : MvPolynomialPolynomialConstBallData E g}
 
@@ -129,4 +129,4 @@ theorem arithmeticGenus_7 : ArithmeticGenusCondition_21 := by
           mul_le_mul h (pow_le_pow_left₀ (v.nonneg _) finsuppSingle_53 _) (by positivity) (by positivity)
       _ = 1 := inv_mul_cancel₀ (by positivity)
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms

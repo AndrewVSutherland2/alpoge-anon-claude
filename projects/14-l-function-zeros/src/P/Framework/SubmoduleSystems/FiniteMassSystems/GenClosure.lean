@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.SubmoduleSystems.FiniteMassSystems.ComapSubmodule2
+public import P.Framework.SubmoduleSystems.FiniteMassSystems.CompHom
 import P.Framework.SubmoduleSystems.FiniteMassSystems.SubRange
 
 @[expose] public section
@@ -61,7 +61,7 @@ theorem genEqUniv_2 : (M.gen 𝒰).genClosure ((M.genInProof_3 𝒰).app Unit �
   obtain ⟨B, hB, hd⟩ := rangeIdentity_31.subset ⟨A, rfl⟩ ε hε
   obtain ⟨B', hB', rfl⟩ := (M.genInProof_3 𝒰).powIdentity_17 genEqU hB
   exact ⟨B', hB', by rwa [← genInProof_4.inrLeCard]⟩
-theorem genClosure.nontrivialTensorProduct : RealValuedLattice.isAlgClosedIsLocalRing (M.genClosure 𝒰 ι) ⊆ M.genClosure 𝒰 ι := (RealValuedLattice.sInclusionAntisymmEq _).subset
+theorem genClosure.nontrivialTensorProduct : RealValuedLattice.rankClosure (M.genClosure 𝒰 ι) ⊆ M.genClosure 𝒰 ι := (RealValuedLattice.sInclusionAntisymmEq _).subset
 
 theorem genClosure.mono {𝒱 : Set (M.Sub Unit)} (h : 𝒰 ⊆ M.genClosure 𝒱 Unit) : M.genClosure 𝒰 ι ⊆ M.genClosure 𝒱 ι :=
   fun _ hA => genClosure.nontrivialTensorProduct fun ε hε =>

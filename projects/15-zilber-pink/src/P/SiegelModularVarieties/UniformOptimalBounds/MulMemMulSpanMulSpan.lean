@@ -102,12 +102,12 @@ theorem intermediateFieldGt {S S' : Set ℂ} {c r : ℕ} (h : EvalBallCondition 
   logHeightBound one_ne_zero (fun x hx => by rw [one_mul]; exact spanBound_6 hS n hx) (h n).1 (h n).2
 
 theorem detIdentity_6 {S : Set ℂ} {c r e : ℕ} (h : EvalBallCondition K S c r) {y : ℂ} {P : Polynomial ℂ} (P0 : P ≠ 0) (colIdentityMemValuationSubring : P.natDegree ≤ e)
-    (BinaryPolynomialImpl : P.eval y = 0) (subIff : ∀ k, P.coeff k ∈ span K (insert 1 S) ^ e) : EvalBallCondition K (insert y S) (c * (e + 1) ^ (r + 1)) r := by
+    (argumentInProof_136 : P.eval y = 0) (subIff : ∀ k, P.coeff k ∈ span K (insert 1 S) ^ e) : EvalBallCondition K (insert y S) (c * (e + 1) ^ (r + 1)) r := by
   intro n
   set A := span K (insert 1 S) with hA
   set Y := span K (Set.range fun i : Fin P.natDegree => y ^ (i : ℕ)) with hY
   have hy : ∀ i < P.natDegree, y ^ i ∈ Y := fun i hi => subset_span ⟨⟨i, hi⟩, rfl⟩
-  have d0 : 0 < P.natDegree := Polynomial.natDegree_pos_of_eval₂_root P0 (RingHom.id ℂ) BinaryPolynomialImpl fun _ h => h
+  have d0 : 0 < P.natDegree := Polynomial.natDegree_pos_of_eval₂_root P0 (RingHom.id ℂ) argumentInProof_136 fun _ h => h
   have ModelSpecCondition : ∀ k, P.coeff k ∈ A ^ (e + 1) := fun k => spanBound_2 S (Nat.le_succ e) (subIff k)
   have l1 : span K {P.leadingCoeff} * span K (insert 1 (insert y S)) * Y ≤ A ^ (e + 1) * Y := by
     rw [span_mul_span, hY, span_mul_span, span_le, ← hY]
@@ -118,8 +118,8 @@ theorem detIdentity_6 {S : Set ℂ} {c r e : ℕ} (h : EvalBallCondition K S c r
       rw [mul_assoc, ← pow_succ']
       rcases (Nat.succ_le_of_lt i.2).lt_or_eq with hi | hi
       · exact mul_mem_mul (ModelSpecCondition _) (hy _ hi)
-      · rw [Polynomial.eval_eq_sum_range, sum_range_succ, add_eq_zero_iff_neg_eq] at BinaryPolynomialImpl
-        rw [show (i : ℕ) + 1 = P.natDegree from hi, Polynomial.leadingCoeff, ← BinaryPolynomialImpl]
+      · rw [Polynomial.eval_eq_sum_range, sum_range_succ, add_eq_zero_iff_neg_eq] at argumentInProof_136
+        rw [show (i : ℕ) + 1 = P.natDegree from hi, Polynomial.leadingCoeff, ← argumentInProof_136]
         exact neg_mem (sum_mem fun k hk => mul_mem_mul (ModelSpecCondition _) (hy _ (Finset.mem_range.1 hk)))
     · exact mul_mem_mul (by rw [pow_succ]; exact mul_mem_mul (subIff _) (subset_span hz)) (hy _ i.2)
   have l2Impl := isHomogeneousEqMatrix l1 n
@@ -139,9 +139,9 @@ theorem vanishingIdealIff {S : Set ℂ} {c r e : ℕ} (h : EvalBallCondition K S
   induction T using Finset.induction_on with
   | empty => simpa using h
   | insert y T hy ih =>
-    obtain ⟨P, P0, colIdentityMemValuationSubring, BinaryPolynomialImpl, subIff⟩ := hT y (mem_insert_self _ _)
+    obtain ⟨P, P0, colIdentityMemValuationSubring, argumentInProof_136, subIff⟩ := hT y (mem_insert_self _ _)
     rw [coe_insert, Set.union_insert, card_insert_of_notMem hy, pow_succ _ T.card, ← mul_assoc]
-    exact detIdentity_6 (ih fun z hz => hT z (mem_insert_of_mem hz)) P0 colIdentityMemValuationSubring BinaryPolynomialImpl fun k => spanBound_6 Set.subset_union_left e (subIff k)
+    exact detIdentity_6 (ih fun z hz => hT z (mem_insert_of_mem hz)) P0 colIdentityMemValuationSubring argumentInProof_136 fun k => spanBound_6 Set.subset_union_left e (subIff k)
 
 theorem cardInProof_30 {S : Set ℂ} {c r e : ℕ} (h : EvalBallCondition K S c r) (T : Finset ℂ)
     (hT : ∀ y ∈ T, y ^ 4 ∈ span K (insert 1 S) ^ e * span K (T : Set ℂ)) :

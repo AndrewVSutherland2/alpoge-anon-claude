@@ -12,7 +12,7 @@ open scoped NNReal BigOperators NumberField
 noncomputable section
 
 namespace ArtinLSeries.GaloisConjugateShifts.SliceRevTheory.CardEqNatCardToNNRealLeIffLeCoeTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ArtinLSeries.GaloisConjugateShifts ArtinLSeries.GaloisConjugateShifts.MeasureTheoryBigOperatorsTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArtinLSeries.GaloisConjugateShifts ArtinLSeries.GaloisConjugateShifts.MeasureTheoryBigOperatorsTheory
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -56,7 +56,7 @@ theorem addLeS_4 {N k M r : ℕ} {S : ℝ}
     _ ≤ _ := by exact_mod_cast this
     _ ≤ S := hcard
 
-theorem artinLSeriesBound {r : ℕ} {h μ : ℝ} (hh : 0 < h) (h1 : h ≤ μ) (h2 : μ ≤ 1.4 * h) (i : Fin (r + 1)) :
+theorem tiltCoeff_le {r : ℕ} {h μ : ℝ} (hh : 0 < h) (h1 : h ≤ μ) (h2 : μ ≤ 1.4 * h) (i : Fin (r + 1)) :
     ((r : ℝ) / 2 + (1 - 2 * μ / (3 * h)) * ArtinLSeries.ProjectiveLineCones.matrixZMod r i).toNNReal ≤ (r : ℝ≥0) := by
   have hx1 : 2 * μ / (3 * h) ≤ 1 := by
     rw [div_le_one (by positivity)]; norm_num at h2; linarith
@@ -80,20 +80,20 @@ theorem addGt_109 (w : PairMemDomUpperData L) {ω : TotalDegreeRegularCondition}
     (hcard : (Fintype.card (((Fin N × Fin k × Fin M) × Fin (r + 1)) × (L ≃ₐ[ℚ] L)) : ℝ) ≤ S)
     {β₀ : ℝ} (hIcoInclusion : AddMonoidAlgebraCondition ω n k f β₀ h η) (hnPImpl : ∀ P ∈ ω.S, (n : ℝ) * Real.log ((P : ℕ) : ℝ) ≤ S) :
     MeasurableConditionCardCondition ω S n fun _ (ν : (Fin N × Fin k × Fin M) × Fin (r + 1) × w.D) =>
-      c₀ • artinLSeries (n := k) f h η r ν.1 ν.2.1 := by
+      c₀ • shiftedStepProfile (n := k) f h η r ν.1 ν.2.1 := by
   have hD : Fintype.card w.D = Fintype.card (L ≃ₐ[ℚ] L) := by
     rw [← Module.finrank_eq_card_basis w.b, Fintype.card_eq_nat_card (α := L ≃ₐ[ℚ] L),
       IsGalois.card_aut_eq_finrank]
   refine ⟨fun P _ => ⟨fun α => ?_, fun α m μ => ?_⟩, ?_, fun P hP => hnPImpl P hP⟩
   · exact measurableCondition_11 (measurableCondition_15 (measurableCondition_29 hIcoInclusion α.1) (measurableCondition_26 hIcoInclusion α.1.1) α.2.1) c₀
-  · have hvImpl : (c₀ • artinLSeries (n := k) f h η r α.1 α.2.1) m μ ≤ (r : ℝ≥0) + k := by
+  · have hvImpl : (c₀ • shiftedStepProfile (n := k) f h η r α.1 α.2.1) m μ ≤ (r : ℝ≥0) + k := by
       rw [Pi.smul_apply, Pi.smul_apply, smul_eq_mul]
       refine (mul_le_of_le_one_left zero_le hOneBound_55).trans ?_
-      simp only [artinLSeries, artinLSeries_2]
+      simp only [shiftedStepProfile, affineProfile]
       have hb := oneBound_315 f h η α.1 m μ
       have hs : ((r - (α.2.1 : ℕ) : ℕ) : ℝ≥0) ≤ r := by exact_mod_cast Nat.sub_le r _
       exact add_le_add ((mul_le_of_le_one_right zero_le hb).trans hs) (unfoldSumApply f h η α.1.1 m μ)
-    calc ((c₀ • artinLSeries (n := k) f h η r α.1 α.2.1) m μ : ℝ) ≤ (((r : ℝ≥0) + k : ℝ≥0) : ℝ) := by
+    calc ((c₀ • shiftedStepProfile (n := k) f h η r α.1 α.2.1) m μ : ℝ) ≤ (((r : ℝ≥0) + k : ℝ≥0) : ℝ) := by
           exact_mod_cast hvImpl
       _ = (r : ℝ) + k := by push_cast; ring
       _ ≤ S := addLeS_4 hcard α.1
@@ -107,22 +107,22 @@ theorem addGt_68 (hW : ZeroFreeHalfPlane.IooCondition) {ω : TotalDegreeRegularC
     (hcard : (Fintype.card (((Fin N × Fin k × Fin M) × Fin (r + 1)) × (L ≃ₐ[ℚ] L)) : ℝ) ≤ S)
     {β₀ : ℝ} (hIcoInclusion : AddMonoidAlgebraCondition ω n k f β₀ h η) (hnPImpl : ∀ P ∈ ω.S, (n : ℝ) * Real.log ((P : ℕ) : ℝ) ≤ S) :
     MeasurableConditionCardCondition ω S n fun _ (ν : ((Fin N × Fin k × Fin M) × Fin (r + 1)) × (L ≃ₐ[ℚ] L)) =>
-      c₀ • artinLSeries_7 (n := k) f h η r h ν.1.1 ν.1.2 := by
+      c₀ • tiltedStepProfile (n := k) f h η r h ν.1.1 ν.1.2 := by
   have hh : 0 < h := hIcoInclusion.1
   refine ⟨fun P hP => ⟨fun α => ?_, fun α m μ => ?_⟩, hcard, fun P hP => hnPImpl P hP⟩
   · exact measurableCondition_11 (measurableCondition_36 hh (measurableCondition_29 hIcoInclusion α.1.1) (measurableCondition_26 hIcoInclusion α.1.1.1)
       (fun j μ hNeInProof => mulNonneg_14 hW hIcoInclusion hP α.1.1 j μ hNeInProof) α.1.2) c₀
-  · have hvImpl : (c₀ • artinLSeries_7 (n := k) f h η r h α.1.1 α.1.2) m μ ≤ (r : ℝ≥0) + k := by
+  · have hvImpl : (c₀ • tiltedStepProfile (n := k) f h η r h α.1.1 α.1.2) m μ ≤ (r : ℝ≥0) + k := by
       rw [Pi.smul_apply, Pi.smul_apply, smul_eq_mul]
       refine (mul_le_of_le_one_left zero_le hOneBound_55).trans ?_
-      simp only [artinLSeries_7, matrixZModToNNReal]
+      simp only [tiltedStepProfile, matrixZModToNNReal]
       rw [add_comm (r : ℝ≥0)]
       refine add_le_add (unfoldSumApply f h η α.1.1.1 m μ) ?_
       rcases unfoldMatrixEq_2 f h η α.1.1 m μ with h0 | h1
       · rw [h0, mul_zero]; exact zero_le
       · obtain ⟨-, hμ1, coeffFinsupp_4⟩ := logPos_14 hW hIcoInclusion hP α.1.1 m μ (by rw [h1]; exact one_ne_zero)
-        rw [h1, mul_one]; exact artinLSeriesBound hh hμ1 coeffFinsupp_4 α.1.2
-    calc ((c₀ • artinLSeries_7 (n := k) f h η r h α.1.1 α.1.2) m μ : ℝ) ≤ (((r : ℝ≥0) + k : ℝ≥0) : ℝ) := by
+        rw [h1, mul_one]; exact tiltCoeff_le hh hμ1 coeffFinsupp_4 α.1.2
+    calc ((c₀ • tiltedStepProfile (n := k) f h η r h α.1.1 α.1.2) m μ : ℝ) ≤ (((r : ℝ≥0) + k : ℝ≥0) : ℝ) := by
           exact_mod_cast hvImpl
       _ = (r : ℝ) + k := by push_cast; ring
       _ ≤ S := addLeS_4 hcard α.1.1

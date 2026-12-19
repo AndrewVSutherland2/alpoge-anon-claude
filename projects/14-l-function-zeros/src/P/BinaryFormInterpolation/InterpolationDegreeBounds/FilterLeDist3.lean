@@ -1,6 +1,6 @@
 module
 
-public import P.BinaryFormInterpolation.InterpolationDegreeBounds.AbsAddLeGcongr
+public import P.BinaryFormInterpolation.InterpolationDegreeBounds.FloorToMultiple
 import P.Framework.BinaryFormFiltrations.SaturatedFamilies.LimUnderLeMatrix
 import P.Framework.BinaryFormFiltrations.SaturatedFamilies.MonotoneLeTopLe
 import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.MatrixIdentity
@@ -57,15 +57,15 @@ theorem distLeMul_96 (hM : M.mass = 1) (c : SaturatedFiltration M) {g : Matrix (
     dist ((t • c.supportMemIdeal g hg q).shift (intermediateFieldFrame : ℝ)) (xiImpl c g hg hκ b intermediateFieldFrame θ q) ≤ b * √(q : ℝ) := by
   rw [← addGtEqNatAbs t (intermediateFieldFrame : ℝ) (c.supportMemIdeal g hg q)]
   unfold xiImpl
-  have hd := L2Filtration.distEqIntegral (fun a => (t : ℝ) * a + intermediateFieldFrame) (artinLSeriesMatrix_2 κ b intermediateFieldFrame θ) (addGt_101 t intermediateFieldFrame)
+  have hd := L2Filtration.distEqIntegral (fun a => (t : ℝ) * a + intermediateFieldFrame) (floorToMultiple κ b intermediateFieldFrame θ) (addGt_101 t intermediateFieldFrame)
     (unfoldGcongr_2 hκ b intermediateFieldFrame θ) (c.supportMemIdeal g hg q)
   have hNormEqLtOfLeOfLt_2 : (0 : ℝ) < b := by exact_mod_cast hb
   have key := L2Filtration.IntegralMapAemeasurableTheory.dLeReal (μ := (c.supportMemIdeal g hg q).rankMeasure)
-    (f := fun a => (t : ℝ) * a + intermediateFieldFrame - artinLSeriesMatrix_2 κ b intermediateFieldFrame θ a) hNormEqLtOfLeOfLt_2.le hd
+    (f := fun a => (t : ℝ) * a + intermediateFieldFrame - floorToMultiple κ b intermediateFieldFrame θ a) hNormEqLtOfLeOfLt_2.le hd
     (MeasureTheory.ae_of_all _ fun a => ?_)
   · rw [L2Filtration.rankMeasure_univ, FiniteMassSubmoduleSystem.subEqCard_3, Fintype.card_fin, hM, mul_one] at key
     exact key
-  · simp only [artinLSeriesMatrix_2]
+  · simp only [floorToMultiple]
     set y : ℝ := a / κ + intermediateFieldFrame + θ with hy
     have h1 := Int.floor_le (y / b)
     have h2 := Int.lt_floor_add_one (y / b)

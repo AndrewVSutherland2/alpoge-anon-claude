@@ -218,7 +218,7 @@ theorem mulEqOne_66 {K : Type} [Field K] [CharZero K]
     rcases le_max_iff.mp hle' with h | h
     · exact ⟨v (d a), ⟨a, ha, hva, hMulVecEqZero.trans (hgt.trans_le h).le, rfl⟩, hgt.trans_le h⟩
     · exact ⟨v (d b), ⟨b, hb, hvb, hMulVecEqZero.trans (hgt.trans_le h).le, rfl⟩, hgt.trans_le h⟩
-  have differentiableOnEqExp : ∀ x : K, x ≠ 0 → v (d x / x) ≤ v (d q / q) := by
+  have argumentInProof_397 : ∀ x : K, x ≠ 0 → v (d x / x) ≤ v (d q / q) := by
     intro x hx
     obtain ⟨a, ha, b, hb, hva, hvb, hle⟩ := hbound x hx
     exact hle.trans (max_le le_rfl (max_le (hunits a ha hva).le (hunits b hb hvb).le))
@@ -229,7 +229,7 @@ theorem mulEqOne_66 {K : Type} [Field K] [CharZero K]
     · have hValuationDistinct_7 : v b ≠ 0 := (Valuation.ne_zero_iff v).mpr hb0Impl
       calc v (q * d b) = v q * v (d b / b) * v b := by
             rw [map_mul, map_div₀, mul_assoc, div_mul_cancel₀ _ hValuationDistinct_7]
-        _ ≤ v q * v (d q / q) * v b := mul_le_mul' (mul_le_mul' le_rfl (differentiableOnEqExp b hb0Impl)) le_rfl
+        _ ≤ v q * v (d q / q) * v b := mul_le_mul' (mul_le_mul' le_rfl (argumentInProof_397 b hb0Impl)) le_rfl
         _ = v b := by rw [hMStrictBound, one_mul]
         _ < 1 := hlt
     · calc v (q * d b) = v q * v (d b) := map_mul v _ _

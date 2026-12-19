@@ -1,4 +1,4 @@
-import P.SpecialClosureComplexity.AdicRootDecompositions.RelativeInequalityAt
+import P.SpecialClosureComplexity.AdicRootDecompositions.StabilizerIndexBound
 import P.SpecialClosureComplexity.HilbertFunctionBounds.TopCondition
 
 set_option autoImplicit false
@@ -67,7 +67,7 @@ structure Bc (D D₁ : Dt) (F : snocLast) (ε : FlipCondition D.n ℂ) (q : ℕ)
   O : Fin m → FlipCondition D₁.n ℤ
   X : Fin m → Matrix (Fin D.n) (Fin D₁.n) ℤ
   s : Finset (ℂ ≃+* ℂ)
-  toAffinePoint : IsStarProjectionCondition D₁ ∧ 0 < q ∧ PrimeMatrixCondition D D₁ (idealEqTop ℚ ι) 1 q ∧ (isKillingDistinct D₁.L ℤ).det ∣ q ∧ ∀ ω ∈ W.TrdegOverCondition_2 D, ∃ ω' ∈ W.TrdegOverCondition_2 D₁, idealEqTop ℚ ι * ω = ω' * idealEqTop ℚ ι
+  toAffinePoint : IsStarProjectionCondition D₁ ∧ 0 < q ∧ PrimeMatrixCondition D D₁ (idealEqTop ℚ ι) 1 q ∧ (killingMatrix D₁.L ℤ).det ∣ q ∧ ∀ ω ∈ W.TrdegOverCondition_2 D, ∃ ω' ∈ W.TrdegOverCondition_2 D₁, idealEqTop ℚ ι * ω = ω' * idealEqTop ℚ ι
   one : ∑ i, O i * ι * X i = 1 ∧ ∀ i, E.TrdegOverCondition_2 D₁ ⊤ (O i)
   jjImpl : J' * J = ε ∧ J * ε = J ∧ ε * J' = J' ∧ J * J' * idealEqTop ℂ ι = J ∧ J * J' ∈ cenImpl D₁.L ℂ ∧ (∀ ω ∈ cenImpl D₁.L ℂ, ∃ z : ℂ, ω * J = z • J) ∧
     ∀ a, ad D₁.L ℂ (J *ᵥ a) = J * ad D.L ℂ a * J'
@@ -143,7 +143,7 @@ structure periodPair_4 (s : EmbeddingDimAddSubgroupToOverData i c q) where
   r : PrImpl → ℝ
   evalEqSuccAbove : TotalDegreeValuationSubringCondition s.R (integralBound i.divisorsInProof_3) c i.e s.μ h x E F hw B
   pl : ∀ l ∈ 𝓛, ¬ l.1 ∣ i.p * i.p' ∧ 0 < a l ∧ l.1 ^ a l ∣ i.N ∧ 0 < r l ∧ r l * l.1 ^ (2 * a l - 2) < 1 ∧
-    r l ^ c ^ 3 * l.1 ^ a l ≤ 1 ∧ RelativeInequalityAt D.L (v l).toVal (integralBound i.𝔱) c i.e i.ψ h hw (r l)
+    r l ^ c ^ 3 * l.1 ^ a l ≤ 1 ∧ StabilizerIndexBound D.L (v l).toVal (integralBound i.𝔱) c i.e i.ψ h hw (r l)
 def periodPair_4.N {s : EmbeddingDimAddSubgroupToOverData i c q} (τ : periodPair_4 s) : ℕ := ∏ l ∈ τ.𝓛, l.1 ^ τ.a l
 structure SubalgebraSubgroupFactorizationData {s : EmbeddingDimAddSubgroupToOverData i c q} (τ : periodPair_4 s) (c₁ C C' q₁ : ℕ) where
   D₁ : Dt
@@ -163,7 +163,7 @@ def DerivationSubringCondition (P : ℕ → ∀ {D D' : Dt} {i : subalgebraInPro
   ∀ (i : subalgebraInProof D D') q (s : EmbeddingDimAddSubgroupToOverData i c q), P C s
 def SubalgebraFactorialCondition : Prop := DerivationSubringCondition fun C _ _ i _ q s => i.N ≤ q ^ C ∨ ∃ τ : periodPair_4 s, i.N ≤ (q * τ.N) ^ C
 def CharZeroIsAlgClosedCondition_3 : Prop := ∀ c₁, ∃ C, ∀ (D D' D₁ : Dt) (i : subalgebraInProof D D') c q q₁ (s : EmbeddingDimAddSubgroupToOverData i c q) (τ : periodPair_4 s) (b : Bc D D₁ i.F s.ε q₁) δ w δ₀,
-  q * (2 * c₁).factorial * (isKillingDistinct D₁.L ℤ).det.natAbs ∣ q₁ → D₁.n + c ≤ c₁ → b.mvPolynomialInProof_6 w s.w.1 → b.mvPolynomialInProof_6 δ δ₀ → LstSubgroupCondition D.L τ.h s.u δ₀ →
+  q * (2 * c₁).factorial * (killingMatrix D₁.L ℤ).det.natAbs ∣ q₁ → D₁.n + c ≤ c₁ → b.mvPolynomialInProof_6 w s.w.1 → b.mvPolynomialInProof_6 δ δ₀ → LstSubgroupCondition D.L τ.h s.u δ₀ →
   ∀ l ∈ τ.𝓛, ∀ β, C * q₁.factorization l ≤ β → (∀ ρ, (τ.v l).commuteInProof ρ → ValuationAlgebraMapCondition i.F ρ (.refl ℂ) → ValuationAlgebraMapCondition s.L ρ (.refl ℂ)) ∧
     ∃ (t₀ : _) (d : subInProof_13 D₁.L l c₁ (τ.a l) β τ.B (existsCastSubmatrix l δ) (existsCastSubmatrix l w) t₀), d.t₀ = t₀ ∧ b.SubmoduleParSubalgebraMatrixBindData (τ.v l) s.L i.e τ.h τ.x d.e₁ d.e d.h d.h' d.x
 def logBound_19 : Prop := ∀ c₁, ∃ C, ∀ (D D' D₁ : Dt) (i : subalgebraInProof D D') c q q₁ (s : EmbeddingDimAddSubgroupToOverData i c q) (τ : periodPair_4 s) (b : Bc D D₁ i.F s.ε q₁), q ∣ q₁ →

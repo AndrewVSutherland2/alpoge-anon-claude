@@ -25,14 +25,14 @@ theorem centreCharZero : ModelConditionCondition_42 := by
   · rintro ⟨p, m, τ, f, hp, hind, hTendstoEqBy⟩
     exact ⟨p, m, V.SchemeSetting.wedgeD L p τ, f, hp, hind, hTendstoEqBy⟩
   · rintro ⟨p, m, ω, f, hp, hind, hTendstoEqBy⟩
-    have differentiableOnEqExp : ∀ i (O : ValuationSubring K), (∀ a : L, algebraMap L K a ∈ O) →
+    have argumentInProof_397 : ∀ i (O : ValuationSubring K), (∀ a : L, algebraMap L K a ∈ O) →
         PiTensorProductTprodCondition O (aevalNeIdeal m ω (f i)) := by
       intro i O hO
       obtain ⟨b, q, hq, hsub⟩ := centre L K X O hO
       obtain ⟨z, ι, sumBound, hT⟩ := hTendstoEqBy i b q hq
       exact (implicitInProof_3 L K p m O _).2 X Δ hO
         (implicitInProof L K X Δ n p m b q z ι _ O hΔ.2.2.1 sumBound hT hsub)
-    obtain ⟨a, ha⟩ := smoothHypersurfacesExplicitBounds L K p m ω f ⟨X⟩ hind differentiableOnEqExp
+    obtain ⟨a, ha⟩ := smoothHypersurfacesExplicitBounds L K p m ω f ⟨X⟩ hind argumentInProof_397
     have key : ∀ i, aevalNeIdeal m ω (f i) = existsSubalgebraAlgebraicIndependent L m (fun j : Fin p => f j.succ / f 0) (f i * a ^ m) :=
       fun i => by rw [ha]; exact schemeSettingEqPow m a (f i) _
     have hfunImpl : (fun i => existsSubalgebraAlgebraicIndependent L m (fun j : Fin p => f j.succ / f 0) (f i * a ^ m)) =

@@ -3,11 +3,11 @@ import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.KummerIndexBounds.NumberFieldCondition
 import P.ClassFieldTheory.IdealLSeries.MvPolynomial
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
 
-namespace InfinitePlaceIsDedekindDomainTheory
+namespace DedekindZetaLogDeriv
 
 variable {K : Type*} [Field K] [NumberField K]
 
@@ -96,6 +96,6 @@ theorem logEqHeightOneSpectrum (I : Ideal (𝓞 K)) (hI : I ≠ ⊥) :
     rw [Nat.cast_pow]
     exact pow_ne_zero _ h0
 
-end InfinitePlaceIsDedekindDomainTheory
+end DedekindZetaLogDeriv
 
-end DeductionImpl
+end ClassFieldTheory

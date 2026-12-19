@@ -5,7 +5,7 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.BoxOneLeSqrtTheory
+namespace ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.BoxOneLeSqrtTheory
 
 theorem logBound_104 {T Θ : ℝ} (hΘ : 100 ≤ Θ) (hT : Θ ^ 6000 ≤ T) :
     Θ ≤ T ^ (1 / 1000 : ℝ) ∧ 4 * Θ + 1 + 10 * Real.log T ≤ T ^ (1 / 1000 : ℝ) ∧
@@ -96,4 +96,4 @@ theorem monicIffSum {T Θ b : ℝ} (hΘ : 100 ≤ Θ) (hT : Θ ^ 6000 ≤ T) (hb
   · linarith
   · linarith
 
-end ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.BoxOneLeSqrtTheory
+end ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.BoxOneLeSqrtTheory

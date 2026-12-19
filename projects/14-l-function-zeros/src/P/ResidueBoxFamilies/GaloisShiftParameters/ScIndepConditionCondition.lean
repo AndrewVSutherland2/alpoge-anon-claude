@@ -1,5 +1,5 @@
 module
-public import P.ResidueBoxFamilies.GaloisShiftParameters.ArtinLSeries2
+public import P.ResidueBoxFamilies.GaloisShiftParameters.ModulusExponentRaising
 public import P.ResidueBoxFamilies.GaloisShiftParameters.ToFunElim
 public import P.ResidueBoxFamilies.GaloisShiftParameters.SqrtBound
 public import P.GaloisReductionEstimates.PrimeDigitCones.ExistsMatrixNeZero
@@ -14,10 +14,10 @@ noncomputable section
 namespace ArtinLSeries.RpowLeRpowOfExponentLeRpowOneTheory.HcellSqrtTheory
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates ArtinLSeries.FilterExpCondition ArtinLSeries.RpowLeRpowOfExponentLeRpowOneTheory ArtinLSeries.RpowLeRpowOfExponentLeRpowOneTheory.CeilNonnegHxposTheory
 
-def ScIndepConditionCondition_2 : Prop := ∃ c₀ : ℕ, ∀ c₄ : ℕ, c₀ ≤ c₄ → ∀ (A a₄ : ℝ) (ce cS countableAlgebraicNumbers : ℕ), c₄ ≤ ce →
-    c₄ * (⌈A⌉₊ + ⌈a₄⌉₊ + ce + cS + 1) ≤ countableAlgebraicNumbers → ∀ B : ℝ, ∃ x₀ : ℝ, ∀ x : ℝ, x₀ ≤ x →
+def ScIndepConditionCondition_2 : Prop := ∃ c₀ : ℕ, ∀ c₄ : ℕ, c₀ ≤ c₄ → ∀ (A a₄ : ℝ) (ce cS argumentInProof_456 : ℕ), c₄ ≤ ce →
+    c₄ * (⌈A⌉₊ + ⌈a₄⌉₊ + ce + cS + 1) ≤ argumentInProof_456 → ∀ B : ℝ, ∃ x₀ : ℝ, ∀ x : ℝ, x₀ ≤ x →
     ∀ η : ℝ, 0 < η → η ≤ 1 / 100 → ∀ n : ℕ, 1 ≤ n → (n : ℝ) ≤ x ^ (0.95 : ℝ) →
-    ∀ (w : PairMemDomUpperData) (sc sc' : UltrafilterTendstoAtTopRepData) (h : ℝ) (k₀ : ℤ), IndepCondition countableAlgebraicNumbers B x sc h → 0 ≤ k₀ → |(k₀ : ℝ) * η| ≤ 1 →
+    ∀ (w : PairMemDomUpperData) (sc sc' : UltrafilterTendstoAtTopRepData) (h : ℝ) (k₀ : ℤ), IndepCondition argumentInProof_456 B x sc h → 0 ≤ k₀ → |(k₀ : ℝ) * η| ≤ 1 →
       sc'.n = n → sc'.T = sc.T → sc'.Y = sc.Y → sc'.e = (sc.T ^ ce)⁻¹ → ResidueFamilyEstimates.TendstoNhdsCondition sc' →
       AddBoundThinThinData ce c₄ B x sc' (h * Real.exp (-(k₀ * η))) → LogCondition_9 w sc' (h * Real.exp (-(k₀ * η))) η cS →
     ∀ (q : ℕ) [NeZero q], x ^ 2 ≤ Real.log q → Real.log q ≤ x ^ 3 →
@@ -27,9 +27,9 @@ def ScIndepConditionCondition_2 : Prop := ∃ c₀ : ℕ, ∀ c₄ : ℕ, c₀ �
       (q : ℝ) * sc.T ^ 10 ≤ 2 ^ EsImpl → (2 : ℝ) ^ EsImpl ≤ 2 * q * sc.T ^ 10 →
       0 ≤ E → E ≤ x ^ 6 → 0 ≤ ρ → ρ ≤ x ^ a₄ → 0 ≤ o → o ≤ sc.T ^ (-(1 / 2 : ℝ)) → 0 ≤ ε →
       ε ≤ x ^ (-(A + 1)) →
-      matrixMatrix_3 (h * Real.exp (-(k₀ * η))) η r (fun α : Fin N × Fin M' => g α.1) (artinLSeries_16 e₀ EsImpl) E + h ≤ D →
+      matrixMatrix_3 (h * Real.exp (-(k₀ * η))) η r (fun α : Fin N × Fin M' => g α.1) (initThenConst e₀ EsImpl) E + h ≤ D →
       x ^ (3 * a₄ + 10) ≤ R →
-      MvPolynomialMatrixCarrier_2 w sc' (h * Real.exp (-(k₀ * η))) η r (Λ := Fin N × Fin M') (fun α => g α.1) (artinLSeries_16 e₀ EsImpl) E ρ o ε →
+      MvPolynomialMatrixCarrier_2 w sc' (h * Real.exp (-(k₀ * η))) η r (Λ := Fin N × Fin M') (fun α => g α.1) (initThenConst e₀ EsImpl) E ρ o ε →
       ∃ D₁ R₁ o₁ ε₁ : ℝ, D₁ ≤ D ∧ R₁ ≤ R ∧ 0 ≤ ε₁ ∧
         o₁ + (ε₁ + (Fintype.card (Fin N × Fin (n - r) × Fin M') : ℝ) / Real.sqrt sc'.T) *
               Real.sqrt (Fintype.card (Fin N × Fin n × Fin M') : ℝ) +
@@ -42,12 +42,12 @@ set_option maxHeartbeats 800000 in
 theorem hdropDBound : ScIndepConditionCondition_2 := by
   obtain ⟨cd, hdrop⟩ := existsMatrixNeZero_2
   obtain ⟨cr, hres⟩ := dBound_3
-  refine ⟨cd + cr + 10000, fun c₄ hc₄ A a₄ ce cS countableAlgebraicNumbers hce hBoundedDegreeIdentity_3 B => ⟨100 * (|B| + cd + cr + 100), ?_⟩⟩
+  refine ⟨cd + cr + 10000, fun c₄ hc₄ A a₄ ce cS argumentInProof_456 hce hBoundedDegreeIdentity_3 B => ⟨100 * (|B| + cd + cr + 100), ?_⟩⟩
   intro x hx η hValueNonneg_21 hOneBound_22 n hn1 hnx w sc sc' h k₀ hsetImpl hk₀ hSideHM hn' hT' hY' heImpl hEnvIdentity scHn hsup q _ hq2Impl hq3
     r N M' g e₀ EsImpl cF E ρ o ε D R hr1 hr hN hM' he₀ hNM sizesInProof_7 hg differentiableOnEqExp hScInProof_30 hScInProof_32 hE0 hE1 kInProof algebraMapInProof_148 hONonneg_2 hPrimrecSuccIdentity hε0 hSubMemPow
     hD hR st
   rw [← hT'] at differentiableOnEqExp hScInProof_30 hScInProof_32 hPrimrecSuccIdentity
-  have hLogLePow_16 : x ^ countableAlgebraicNumbers ≤ sc'.T := by rw [hT']; exact hsetImpl.tEqLeSelfPowLe
+  have hLogLePow_16 : x ^ argumentInProof_456 ≤ sc'.T := by rw [hT']; exact hsetImpl.tEqLeSelfPowLe
   have hScEqLeTrans_2 : (10 : ℝ) ^ 12 ≤ sc'.T := le_trans (pow_le_pow_right₀ (by norm_num) (by norm_num)) hEnvIdentity.1
   have coefficientNormInProof : (1 : ℝ) ≤ sc'.T := le_trans (by norm_num) hScEqLeTrans_2
   have hT0Impl : (0 : ℝ) < sc'.T := lt_of_lt_of_le one_pos coefficientNormInProof
@@ -93,14 +93,14 @@ theorem hdropDBound : ScIndepConditionCondition_2 := by
     have := mul_le_mul_of_nonneg_right (show 30 * |B| ≤ x by linarith) hxpos.le
     linarith
   have hScEqLeTrans_3 : sc'.T ^ 14 ≤ H := le_trans (pow_le_pow_right₀ coefficientNormInProof (show 14 ≤ c₄ by omega)) hHT
-  have hCoeffMembership : 10000 * (⌈A⌉₊ + ⌈a₄⌉₊ + cS + 1) ≤ countableAlgebraicNumbers := le_trans (Nat.mul_le_mul (by omega) (by omega)) hBoundedDegreeIdentity_3
+  have hCoeffMembership : 10000 * (⌈A⌉₊ + ⌈a₄⌉₊ + cS + 1) ≤ argumentInProof_456 := le_trans (Nat.mul_le_mul (by omega) (by omega)) hBoundedDegreeIdentity_3
   have hu : x ^ (10 * (⌈A⌉₊ + ⌈a₄⌉₊ + cS + 1)) ≤ sc'.T ^ (1 / 1000 : ℝ) := by
     have := powBoundInProof_304 hx1 hT0Impl _ 1000 (by norm_num)
-      (le_trans (pow_le_pow_right₀ hx1 (show 10 * (⌈A⌉₊ + ⌈a₄⌉₊ + cS + 1) * 1000 ≤ countableAlgebraicNumbers by omega)) hLogLePow_16)
+      (le_trans (pow_le_pow_right₀ hx1 (show 10 * (⌈A⌉₊ + ⌈a₄⌉₊ + cS + 1) * 1000 ≤ argumentInProof_456 by omega)) hLogLePow_16)
     rwa [show ((1000 : ℕ) : ℝ)⁻¹ = 1 / 1000 by norm_num] at this
   have hw : x ^ (⌈A⌉₊ + ⌈a₄⌉₊ + 6) ≤ sc'.T ^ (1 / 243 : ℝ) := by
     have := powBoundInProof_304 hx1 hT0Impl _ 243 (by norm_num)
-      (le_trans (pow_le_pow_right₀ hx1 (show (⌈A⌉₊ + ⌈a₄⌉₊ + 6) * 243 ≤ countableAlgebraicNumbers by omega)) hLogLePow_16)
+      (le_trans (pow_le_pow_right₀ hx1 (show (⌈A⌉₊ + ⌈a₄⌉₊ + 6) * 243 ≤ argumentInProof_456 by omega)) hLogLePow_16)
     rwa [show ((243 : ℕ) : ℝ)⁻¹ = 1 / 243 by norm_num] at this
   have hPowEqOneLeRpow : (1 : ℝ) ≤ x ^ ⌈a₄⌉₊ := one_le_pow₀ hx1
   have hua : x ^ ⌈a₄⌉₊ * x ^ ⌈a₄⌉₊ * x ^ 9 ≤ sc'.T ^ (1 / 1000 : ℝ) := by
@@ -183,31 +183,31 @@ theorem hdropDBound : ScIndepConditionCondition_2 := by
   have hLogEqBy_222 : (cS : ℝ) * Real.log sc'.T ≤ x ^ 2 := by
     have : 0 ≤ (r : ℝ) * Real.log 5 := mul_nonneg (Nat.cast_nonneg _) hLBound
     linarith
-  have hlm : ∀ α : (Fin N × Fin M') × Fin (r + 1), Real.log (artinLSeries_13 r (artinLSeries_16 e₀ EsImpl) α) =
-      ((artinLSeries_16 e₀ EsImpl α.2 : ℕ) : ℝ) * Real.log 2 := by
+  have hlm : ∀ α : (Fin N × Fin M') × Fin (r + 1), Real.log (dyadicModulus r (initThenConst e₀ EsImpl) α) =
+      ((initThenConst e₀ EsImpl α.2 : ℕ) : ℝ) * Real.log 2 := by
     intro α
-    unfold artinLSeries_13
+    unfold dyadicModulus
     push_cast
     exact Real.log_pow _ _
-  have hSpanGtArtinLSeries := hstepImpl 2
+  have argumentInProof_364 := hstepImpl 2
   have hx12 := hstepImpl 1
   have hPowEqPowLePowRight_22 := hstepImpl 3
-  have hLogEqBy_328 : ∀ α : (Fin N × Fin M') × Fin (r + 1), Real.log (artinLSeries_13 r (artinLSeries_16 e₀ EsImpl) α) ≤ 2 * x ^ 3 := by
+  have hLogEqBy_328 : ∀ α : (Fin N × Fin M') × Fin (r + 1), Real.log (dyadicModulus r (initThenConst e₀ EsImpl) α) ≤ 2 * x ^ 3 := by
     intro α
     rw [hlm]
-    unfold artinLSeries_16
+    unfold initThenConst
     split_ifs
     · linarith [pow_nonneg hxpos.le 2]
     · linarith [pow_nonneg hxpos.le 2, pow_nonneg hxpos.le 3]
   have hLogEqBy_100 : ∀ α : (Fin N × Fin M') × Fin (r + 1),
-      (r : ℝ) * Real.log 5 + cS * Real.log sc'.T ≤ Real.log (artinLSeries_13 r (artinLSeries_16 e₀ EsImpl) α) := by
+      (r : ℝ) * Real.log 5 + cS * Real.log sc'.T ≤ Real.log (dyadicModulus r (initThenConst e₀ EsImpl) α) := by
     intro α
     rw [hlm]
-    unfold artinLSeries_16
+    unfold initThenConst
     split_ifs
     · exact hLogIdentity_375
     · linarith
-  have hqz : ∀ α : (Fin N × Fin M') × Fin (r + 1), Real.log (artinLSeries_13 r (artinLSeries_16 e₀ EsImpl) α) ≤ x ^ 4 :=
+  have hqz : ∀ α : (Fin N × Fin M') × Fin (r + 1), Real.log (dyadicModulus r (initThenConst e₀ EsImpl) α) ≤ x ^ 4 :=
     fun α => (hLogEqBy_328 α).trans (by linarith [pow_nonneg hxpos.le 3])
   have hz1Impl : (1 : ℝ) ≤ x ^ 4 := one_le_pow₀ hx1
   have hMaxEqMaxLe_5 : max (Real.log sc'.Y) 0 ≤ |B| * x := max_le (scHn.hLogBound_5.trans hordle) (by positivity)
@@ -257,7 +257,7 @@ theorem hdropDBound : ScIndepConditionCondition_2 := by
     le_trans (mul_le_mul_of_nonneg_right hCardEqBy_104 (by positivity)) hcz
   have hCardIdentity_172 : (Fintype.card (Fin N × Fin r × Fin M') : ℝ) * x ^ 4 ≤ sc'.T := hMvPolynomialIdentity_41.trans hScIdentity_23
   have hAddLeFoldl : ElimBoundHRData ((H * sc'.T) ^ 2) sc'.T (1 / sc'.T) :=
-    artinLSeries_56 hScEqLeTrans_2 (le_trans (pow_le_pow_right₀ coefficientNormInProof (show 3 ≤ c₄ by omega)) hHT)
+    elimBoundHRData_of_le hScEqLeTrans_2 (le_trans (pow_le_pow_right₀ coefficientNormInProof (show 3 ≤ c₄ by omega)) hHT)
       (le_trans (pow_le_pow_right₀ hScEqCoefficientNorm (show 280 ≤ c₄ by omega)) scHn.hPowBound)
   have hSqrtEqBy_4 : ρ * Real.sqrt (Fintype.card ((Fin N × Fin M') × Fin (r + 1))) ≤ sc'.T ^ (1 / 1000 : ℝ) := by
     have hs1 : (1 : ℝ) ≤ Fintype.card ((Fin N × Fin M') × Fin (r + 1)) := hCardEqBy_32.trans hCardEqBy_104
@@ -275,14 +275,14 @@ theorem hdropDBound : ScIndepConditionCondition_2 := by
     have : 1 / sc'.T ≤ 1 := (div_le_one hT0Impl).mpr coefficientNormInProof
     linarith
   have hH0 : (0 : ℝ) ≤ H := by linarith
-  have hBaseChangeIdentity_2 : ∀ s : ℕ, ((artinLSeries_16 e₀ EsImpl s : ℕ) : ℝ) * Real.log 2 ≤ 2 * x ^ 3 := by
+  have hBaseChangeIdentity_2 : ∀ s : ℕ, ((initThenConst e₀ EsImpl s : ℕ) : ℝ) * Real.log 2 ≤ 2 * x ^ 3 := by
     intro s
-    unfold artinLSeries_16
+    unfold initThenConst
     split_ifs
     · linarith [pow_nonneg hxpos.le 2]
     · linarith [pow_nonneg hxpos.le 2, pow_nonneg hxpos.le 3]
-  have hSubringIdentityNeValuation : matrixMatrix_3 H η r (fun α : Fin N × Fin M' => g α.1) (artinLSeries_16 e₀ EsImpl) E ≤ H * sc'.T := by
-    refine (matrixMatrixLeCard (Λ := Fin N × Fin M') hH0 hValueNonneg_21 hOneBound_22 (fun α : Fin N × Fin M' => g α.1) (fun ℓ k => hg ℓ.1 k) (artinLSeries_16 e₀ EsImpl) E (2 * x ^ 3) hBaseChangeIdentity_2).trans ?_
+  have hSubringIdentityNeValuation : matrixMatrix_3 H η r (fun α : Fin N × Fin M' => g α.1) (initThenConst e₀ EsImpl) E ≤ H * sc'.T := by
+    refine (matrixMatrixLeCard (Λ := Fin N × Fin M') hH0 hValueNonneg_21 hOneBound_22 (fun α : Fin N × Fin M' => g α.1) (fun ℓ k => hg ℓ.1 k) (initThenConst e₀ EsImpl) E (2 * x ^ 3) hBaseChangeIdentity_2).trans ?_
     refine mul_le_mul_of_nonneg_left ?_ hH0
     have hMulLeMulOfNonnegRightIdentity_48 := mul_le_mul_of_nonneg_right (hrn.trans hAddEqNEq) (pow_nonneg hxpos.le 3)
     have h6Impl : 3 * (r : ℝ) * (2 * x ^ 3) + E ≤ 7 * x ^ 6 := by
@@ -299,7 +299,7 @@ theorem hdropDBound : ScIndepConditionCondition_2 := by
     rw [le_div_iff₀ (by norm_num)]
     have := mul_le_mul_of_nonneg_left hScEqLeTrans_6 (by linarith : (0 : ℝ) ≤ H * sc'.T)
     linarith
-  have hDd : matrixMatrix_3 H η r (fun α : Fin N × Fin M' => g α.1) (artinLSeries_16 e₀ EsImpl) E ≤ (H * sc'.T) ^ 2 / 10 ^ 10 := by
+  have hDd : matrixMatrix_3 H η r (fun α : Fin N × Fin M' => g α.1) (initThenConst e₀ EsImpl) E ≤ (H * sc'.T) ^ 2 / 10 ^ 10 := by
     linarith
   have hLogEqBy_260 : Real.log ((H * sc'.T) ^ 2) ≤ x ^ 2 := by
     rw [Real.log_pow]
@@ -310,10 +310,10 @@ theorem hdropDBound : ScIndepConditionCondition_2 := by
     have := mul_le_mul_of_nonneg_left (hLogEqBy_260.trans hScEqPowNonneg) (by positivity : (0 : ℝ) ≤ sc'.T ^ 6)
     linarith
   have hScEqLeMulOfOneLeRight : sc'.T ^ 7 ≤ H * sc'.T := hScEqLeTrans_7.trans (le_mul_of_one_le_right hH0 coefficientNormInProof)
-  have hDr : matrixMatrix_3 H η r (fun α : Fin N × Fin M' => g α.1) (artinLSeries_16 e₀ EsImpl) E +
+  have hDr : matrixMatrix_3 H η r (fun α : Fin N × Fin M' => g α.1) (initThenConst e₀ EsImpl) E +
       sc'.T ^ 6 * Real.log ((H * sc'.T) ^ 2) ≤ (H * sc'.T) ^ 2 / 10 ^ 10 := by
     linarith
-  have hLogLeU : ∀ α : (Fin N × Fin M') × Fin (r + 1), Real.log (artinLSeries_13 r (artinLSeries_16 e₀ EsImpl) α) + 30 * Real.log sc'.T ≤
+  have hLogLeU : ∀ α : (Fin N × Fin M') × Fin (r + 1), Real.log (dyadicModulus r (initThenConst e₀ EsImpl) α) + 30 * Real.log sc'.T ≤
       sc'.T ^ (1 / 1000 : ℝ) / 2 := fun α => by
     have := hLogEqBy_328 α
     linarith [pow_nonneg hxpos.le 2, pow_nonneg hxpos.le 3]
@@ -342,7 +342,7 @@ theorem hdropDBound : ScIndepConditionCondition_2 := by
     hLogEqBy_100 hqz hz1Impl hcz hAddLeFoldl hInsertNotMem hCardIdentity_142 hDd hLogLeU hScInProof_23 hLogBound_56 hUuImpl hpos st
   have hLogIdentity_353 : (r : ℝ) * Real.log 5 + cS * Real.log sc'.T ≤ Real.log q := hLogIdentity_158.trans hq2Impl
   have hScBound_3 : ∀ a : Fin N × Fin r × Fin M', (q : ℝ) * sc'.T ^ 4 ≤
-      (artinLSeries_13 r (artinLSeries_16 e₀ EsImpl) (toFunElim_6 N r M' (Sum.inl a)) : ℝ) := by
+      (dyadicModulus r (initThenConst e₀ EsImpl) (toFunElim_6 N r M' (Sum.inl a)) : ℝ) := by
     intro a
     rw [inlEqPow_2]
     push_cast

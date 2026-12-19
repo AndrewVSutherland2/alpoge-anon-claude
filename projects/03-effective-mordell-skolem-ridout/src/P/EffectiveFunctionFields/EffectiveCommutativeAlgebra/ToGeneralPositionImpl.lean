@@ -7,7 +7,7 @@ noncomputable section
 namespace Arithmetic.EffectiveAlgebra.Order
 open MvPolynomial Arithmetic.V.EffectiveForm
 
-section SchemeSetting
+section Auxiliary
 variable (E : FieldCharZeroCharZeroQuotData)
 
 def toGeneralPositionImpl : (MvPolynomial E.τ ℚ) →ₐ[ℚ] gen E.y :=
@@ -165,6 +165,6 @@ theorem aevalIff_40 (hTR : MvPolynomialTraceCondition) {θ : E.K} (hθ : IsInteg
   · intro h v hvImpl i
     exact (hcondImpl _ i).mpr (h v hvImpl i)
 
-end SchemeSetting
+end Auxiliary
 
 end Arithmetic.EffectiveAlgebra.Order

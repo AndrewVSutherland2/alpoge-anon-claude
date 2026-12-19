@@ -30,7 +30,7 @@ theorem valuationSubringGtEval {s : Sc} {α : Type} [LstSubgroupCondition ℂ α
   have : mulIdentity s (contDiffAtEqFderiv ℂ α) i := ⟨u.c⟩
   exact (inferInstance : valuationSubringInProof ℂ s (fun a => ∑ μ, if ∑ i, (μ i : ℕ) = d then f a μ * ∏ i, x i ^ (μ i : ℕ) else 0) _).up.continuousAtGt fun a => aevalIff_30 _ _
 attribute [local instance] valuationSubringGtEval
-theorem countableInProof {β : Type} [LstSubgroupCondition ℂ β] (b : ContainsSpecialLinearImpl R) (c : contDiffAtEqFderiv ℂ β ≤ R) {S : β → Prop} (h : ElimCardValuationSubringCondition R fun p : Unit × β => S p.2) {x : β} (m : S x) :
+theorem countableInProof {β : Type} [LstSubgroupCondition ℂ β] (b : IsLarge R) (c : contDiffAtEqFderiv ℂ β ≤ R) {S : β → Prop} (h : ElimCardValuationSubringCondition R fun p : Unit × β => S p.2) {x : β} (m : S x) :
     (∃ x', S x' ∧ MvPolynomialMatrixCondition ℂ (A 3 R) x') ∧ ({x | S x}.Countable → MvPolynomialMatrixCondition ℂ (A 3 R) x) := by
   have u : ∀ R, contDiffAtEqFderiv ℂ Unit ≤ R := fun R => Fintype.card_empty.trans_le R.zero_le
   have k : ∀ x : β, SubmoduleMatrixCondition ℂ (A 2 R) () x → MvPolynomialMatrixCondition ℂ (A 3 R) x := fun x a =>
@@ -53,7 +53,7 @@ theorem submonoidInProof_10.algebraicIndependentEqZero {p} (s : submonoidInProof
         rw [Nat.sub_eq_of_eq_add' e]
         conv_lhs => rw [e]
         ring))).1 (by simpa using s.2.2 t)
-theorem submonoidInProof_10.elimBound {p} (s : submonoidInProof_10 δ h l x p) (b : ContainsSpecialLinearImpl R) (l1 : Fintype.card κ ≤ R) (l2Impl : N ≤ R) (expLeNorm : r ≤ R) (a : ∀ y, MvPolynomialMatrixCondition ℂ R (x y)) :
+theorem submonoidInProof_10.elimBound {p} (s : submonoidInProof_10 δ h l x p) (b : IsLarge R) (l1 : Fintype.card κ ≤ R) (l2Impl : N ≤ R) (expLeNorm : r ≤ R) (a : ∀ y, MvPolynomialMatrixCondition ℂ R (x y)) :
     ∃ p, submonoidInProof_10 δ h l x p ∧ MvPolynomialMatrixCondition ℂ (A 63 R) p := by
   have := primePadicAlgCl_2.intermediateFieldInProof_11.sAImpl b
   have : mulIdentity (sAImpl b) (Fintype.card κ) 0 := ⟨l1⟩
@@ -61,15 +61,15 @@ theorem submonoidInProof_10.elimBound {p} (s : submonoidInProof_10 δ h l x p) (
   have : mulIdentity (sAImpl b) r 0 := ⟨expLeNorm⟩
   have : ∀ t, mulIdentity (sAImpl b) (n t) 0 := fun t => ⟨(l t).trans l2Impl⟩
   have : ∀ y, CsImpl ℂ (sAImpl b) (x y) 0 := fun y => ⟨a y⟩
-  exact addIdentity_20 3 60 R ▸ (countableInProof ((sAImpl b).factorialBoundIdentity 60) (subgroupEquivEval (sAImpl b) _ 60) (by unfold submonoidInProof_10; exact aMembership_2 (sAImpl b) 60) s).1
-theorem pNeNatDegree {n : ℕ} {c : Fin n → (κ → Fin N) → ℂ} {x : κ → ℂ} {e : Fin n → ℕ} {τ : ℂ} (b : ContainsSpecialLinearImpl R) (l1 : Fintype.card κ ≤ R) (l2Impl : N ≤ R)
+  exact addIdentity_20 3 60 R ▸ (countableInProof ((sAImpl b).factorialBoundIdentity 60) (le_seq_of_le (sAImpl b) _ 60) (by unfold submonoidInProof_10; exact aMembership_2 (sAImpl b) 60) s).1
+theorem pNeNatDegree {n : ℕ} {c : Fin n → (κ → Fin N) → ℂ} {x : κ → ℂ} {e : Fin n → ℕ} {τ : ℂ} (b : IsLarge R) (l1 : Fintype.card κ ≤ R) (l2Impl : N ≤ R)
     (expLeNorm : n ≤ R) (a : MvPolynomialMatrixCondition ℂ R c) (a' : MvPolynomialMatrixCondition ℂ R x) (z : τ ^ n + ∑ i, eval x (mvPolynomialIsHomogeneous_2 (e i) (c i)) * τ ^ (i : ℕ) = 0) : IsAlgebraicSubringCondition (A 27 R) τ := by
   have : mulIdentity (sAImpl b) (Fintype.card κ) 0 := ⟨l1⟩
   have : mulIdentity (sAImpl b) N 0 := ⟨l2Impl⟩
   have : mulIdentity (sAImpl b) n 0 := ⟨expLeNorm⟩
   have : CsImpl ℂ (sAImpl b) c 0 := ⟨a⟩
   have : CsImpl ℂ (sAImpl b) x 0 := ⟨a'⟩
-  refine addIdentity_20 3 24 R ▸ (countableInProof (S := fun τ : ℂ => τ ^ n + ∑ i, eval x (mvPolynomialIsHomogeneous_2 (e i) (c i)) * τ ^ (i : ℕ) = 0) ((sAImpl b).factorialBoundIdentity 24) (subgroupEquivEval (sAImpl b) _ 24)
+  refine addIdentity_20 3 24 R ▸ (countableInProof (S := fun τ : ℂ => τ ^ n + ∑ i, eval x (mvPolynomialIsHomogeneous_2 (e i) (c i)) * τ ^ (i : ℕ) = 0) ((sAImpl b).factorialBoundIdentity 24) (le_seq_of_le (sAImpl b) _ 24)
     (aMembership_2 (sAImpl b) 24) z).2 (((Polynomial.finite_setOfPred_isRoot (Polynomial.monic_X_pow_add (Polynomial.degree_sum_fin_lt
       fun i => eval x (mvPolynomialIsHomogeneous_2 (e i) (c i)))).ne_zero).subset fun τ m => ?_).countable) ()
   simpa [Polynomial.eval_finset_sum] using m

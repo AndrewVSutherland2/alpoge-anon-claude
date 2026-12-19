@@ -1,6 +1,6 @@
 module
 
-public import P.GaloisPrimeEstimates.GaloisConjugateShifts.ArtinLSeries
+public import P.GaloisPrimeEstimates.GaloisConjugateShifts.ShiftedStepProfile
 public import P.ResidueConePoints.PrimewiseSpans.SrcCompatAevalIffTgtData
 public import P.ResidueConePoints.PrimewiseSpans.MeasurableConditionCardCondition
 public import P.GaloisPrimeEstimates.ScaleParameters.TowerConstants
@@ -21,7 +21,7 @@ noncomputable section
 
 namespace ArtinLSeries.GaloisConjugateShifts
 
-open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
+open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -195,7 +195,7 @@ theorem addGt_105 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterT
   simp only [one_smul] at hOrderOfEqP
   have hCardEqStep := TotalDegreeRegularCondition.inductionOnEmptyMem (ω := sc.ω) Finset.univ (fun _ => sc.e)
     (fun α P => ∀ E' : MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), ZModCondition_2 sc.τ E' (lieLeNorm (X α)) →
-      dist (w.A.reduceFiltration P ((J α).Y (X α))) (w.coneImpl P sc.n (a α) E') ≤ sc.e)
+      dist (w.A.reduceFiltration P ((J α).Y (X α))) (w.localDigitFiltration P sc.n (a α) E') ≤ sc.e)
     fun α _ => (J α).names (X α) (hHyx_2 α)
   simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul] at hCardEqStep
   have hRS : (c₀ : ℝ) * R ≤ S ^ 7 := by
@@ -227,18 +227,18 @@ theorem addGt_105 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterT
   have hHyx := ZeroFreeHalfPlane.evalAddMonoidHomZMod numInProof_6.1
   have hyx' : dist y (boxSum Finset.univ fun α => (J α).Y (X α)) ≤ ε * Real.sqrt (Fintype.card σ) := hyx
   have hsum : dist (boxSum Finset.univ fun α => w.A.reduceFiltration P ((J α).Y (X α)))
-      (boxSum Finset.univ fun α => w.coneImpl P sc.n (a α) (E P α)) ≤ Fintype.card σ * sc.e := by
+      (boxSum Finset.univ fun α => w.localDigitFiltration P sc.n (a α) (E P α)) ≤ Fintype.card σ * sc.e := by
     refine (distBound_7 _ _ _).trans ?_
-    calc ∑ α, dist (w.A.reduceFiltration P ((J α).Y (X α))) (w.coneImpl P sc.n (a α) (E P α)) ≤ ∑ _α : σ, sc.e :=
+    calc ∑ α, dist (w.A.reduceFiltration P ((J α).Y (X α))) (w.localDigitFiltration P sc.n (a α) (E P α)) ≤ ∑ _α : σ, sc.e :=
           Finset.sum_le_sum fun α _ => hn α (Finset.mem_univ _) (E P α) ⟨hHyx α, numInProof_6.2 α⟩
       _ = Fintype.card σ * sc.e := by rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
-  have hkeyImpl : dist (w.A.reduceFiltration P y) (boxSum Finset.univ fun α => w.coneImpl P sc.n (a α) (E P α)) ≤
+  have hkeyImpl : dist (w.A.reduceFiltration P y) (boxSum Finset.univ fun α => w.localDigitFiltration P sc.n (a α) (E P α)) ≤
       ε * Real.sqrt (Fintype.card σ) + (20 * Fintype.card σ * sc.e + sc.e) + Fintype.card σ * sc.e :=
     (dist_triangle4 _ (w.A.reduceFiltration P (boxSum Finset.univ fun α => (J α).Y (X α)))
       (boxSum Finset.univ fun α => w.A.reduceFiltration P ((J α).Y (X α))) _).trans
       (add_le_add (add_le_add ((ArithmeticProofFramework.ResidueGeometry.distBound_3 P y _).trans hyx') hm) hsum)
   have prodMulDistribHprod : w.lNeCard P sc.n (fun α => c₀ • a α) (E P) =
-      c₀ • boxSum Finset.univ fun α => w.coneImpl P sc.n (a α) (E P α) := by
+      c₀ • boxSum Finset.univ fun α => w.localDigitFiltration P sc.n (a α) (E P α) := by
     unfold ZeroFreeHalfPlane.PairMemDomUpperData.lNeCard
     rw [spanIdentity_65]
     congr 1
@@ -249,7 +249,7 @@ theorem addGt_105 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterT
   have hAevalGtElim : 0 ≤ 20 * (Fintype.card σ : ℝ) * sc.e + sc.e + Fintype.card σ * sc.e := by positivity
   have hCardBound_26 : (c₀ : ℝ) * (20 * Fintype.card σ * sc.e + sc.e + Fintype.card σ * sc.e) ≤
       20 * Fintype.card σ * sc.e + sc.e + Fintype.card σ * sc.e := mul_le_of_le_one_left hAevalGtElim hByIdentity_38
-  calc (c₀ : ℝ) * dist (w.A.reduceFiltration P y) (boxSum Finset.univ fun α => w.coneImpl P sc.n (a α) (E P α))
+  calc (c₀ : ℝ) * dist (w.A.reduceFiltration P y) (boxSum Finset.univ fun α => w.localDigitFiltration P sc.n (a α) (E P α))
       ≤ c₀ * (ε * Real.sqrt (Fintype.card σ) + (20 * Fintype.card σ * sc.e + sc.e + Fintype.card σ * sc.e)) := by
         refine mul_le_mul_of_nonneg_left ?_ hPowerSeriesDistinct_2
         linarith

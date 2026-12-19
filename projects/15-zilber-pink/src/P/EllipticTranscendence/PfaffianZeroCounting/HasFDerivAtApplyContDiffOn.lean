@@ -239,7 +239,7 @@ theorem logLeFinrank (j0Impl : J0Impl) (hJImpl : ContDiffOnCondition_2) {ν : Ty
       exacts [gi (e n, 2), gi (e n, 3), primrecGtUnpair (.gen (hgen _ q hq).1), primrecGtUnpair (.gen (hgen _ q hq).2)]
   · show ModularRelationBounds.iteratedTower 6 _ ≤ _
     rw [show ModularRelationBounds.iteratedTower 8 S = ModularRelationBounds.iteratedTower 6 (ModularRelationBounds.iteratedTower 1 (ModularRelationBounds.iteratedTower 1 S)) by rw [addIdentity_19, addIdentity_19]]
-    have hB : ContainsSpecialLinearImpl (ModularRelationBounds.iteratedTower 1 S) := by
+    have hB : IsLarge (ModularRelationBounds.iteratedTower 1 S) := by
       show 2 ^ 16 ≤ 2 ^ S
       exact Nat.pow_le_pow_right (by norm_num) hS
     refine succPowLePowRightLe 6 (up (k := 0) (c := 2) hB (by norm_num) ?_)

@@ -79,14 +79,14 @@ private theorem mulIdentity_343 (h : IsAdmissibleWindow p η l) (k : ℕ) {μ : 
   have hc : μ ∈ S := by by_contra hc; exact hz (Set.indicator_of_notMem hc _)
   have e : indicatorMeasurableSetLe_2 η l k μ = windowTent η l μ := Set.indicator_of_mem hc _
   have hw := hLaw (e ▸ hz)
-  have valueNeZero_2 : 0 < μ := existsToAlgebraIsIntegral.trans hw.1
+  have argumentInProof_443 : 0 < μ := existsToAlgebraIsIntegral.trans hw.1
   have hl : hiEnd η l ≤ 2 * lo η l := by simp only [hiEnd, lo]; nlinarith [h.eta_pos, h.eta_lt, h.expLeY]
   have le : (windowTent η l μ : ℝ) ≤ μ := by
     rw [windowTent, Real.coe_toNNReal']
-    exact max_le ((min_le_left _ _).trans (by linarith [hw.1])) valueNeZero_2.le
-  obtain ⟨on, off⟩ := mulIdentity_124 (k := k) valueNeZero_2 (e ▸ hc : 2 * μ ≤ k * (indicatorMeasurableSetLe_2 η l k μ : ℝ))
+    exact max_le ((min_le_left _ _).trans (by linarith [hw.1])) argumentInProof_443.le
+  obtain ⟨on, off⟩ := mulIdentity_124 (k := k) argumentInProof_443 (e ▸ hc : 2 * μ ≤ k * (indicatorMeasurableSetLe_2 η l k μ : ℝ))
   rw [indicatorBaseEqOne hw, NNReal.coe_one, mul_one, mul_one, on, off, e, sub_self, abs_zero,
-    sub_sub_cancel_left, abs_neg, sub_zero, abs_of_pos valueNeZero_2]
+    sub_sub_cancel_left, abs_neg, sub_zero, abs_of_pos argumentInProof_443]
   exact ⟨Or.inr ⟨hc, le⟩, by linarith [hw.2], hw.2.le, hw.2.le⟩
 
 variable [W.IsDense] {O : LiftingModel D η l G} (h : IsAdmissibleWindow p η l) (hG : IsGoodRule D η l j G)
@@ -128,20 +128,20 @@ theorem zeroGe_2 {G' : PrimePowerFiltrationRule W (j + 1)} (hG' : O.Lift 1 (wind
   have coneAckMembershipNe := mulIdentity_113 h hα hk eγ
   have hon := smulMeasurableRealToNNReal hq.isBoundedWeight C.card
   have hoff := indicatorMeasurableSetSingleton hq.isBoundedWeight
-  have aevalEqAlgebraMap := aevalIdentityEqCard (O := O) hq.isBoundedWeight g C (fun μ _ => (coneAckMembershipNe μ).1) s
+  have argumentInProof_446 := aevalIdentityEqCard (O := O) hq.isBoundedWeight g C (fun μ _ => (coneAckMembershipNe μ).1) s
   have existsLogAbsoluteValue := powIdentity_35 O.Z law h d₁ hoff 0 1 fun μ _ => by rw [(coneAckMembershipNe μ).2.2]; ring
   refine ⟨?_, ?_, ?_⟩
-  · rw [powEqCard h hG hq, powEqMatrixIdentity h hG hq, aevalEqAlgebraMap, powEqMatrix, O.Z.matrixEqZero_7 hon hoff ind, existsLogAbsoluteValue,
+  · rw [powEqCard h hG hq, powEqMatrixIdentity h hG hq, argumentInProof_446, powEqMatrix, O.Z.matrixEqZero_7 hon hoff ind, existsLogAbsoluteValue,
       powIdentity_35 O.Z law h d₀ hon (C.card * α * lo η l) (-1) fun μ _ => by
         rw [(coneAckMembershipNe μ).2.1]; ring,
       powIdentity_35 O.Z law h d₀ hq.isBoundedWeight (lo η l * α) 0 fun μ _ => by rw [eγ]; ring]
     ring
-  · rw [distIdentity_49 h hG hq, aevalEqAlgebraMap, ← boxEqTop (O.Z.F ((C.card : ℝ≥0) • γ) (matrixIdentity_10 g s)),
+  · rw [distIdentity_49 h hG hq, argumentInProof_446, ← boxEqTop (O.Z.F ((C.card : ℝ≥0) • γ) (matrixIdentity_10 g s)),
       ← valueEqZero_25 O.Z d₁, distIdentity_33 O.Z ind hon hoff (hq.isBoundedWeight.smul _) constMeasure, valueEqZero_25 O.Z d₁,
       ← radius, existsLogAbsoluteValue, distEqPow_2 O.Z law h d₀ hon (hq.isBoundedWeight.smul _) 0 (-1) fun μ _ => by
         simp [(coneAckMembershipNe μ).2.1, eγ]; ring]
     ring
-  have finsuppStrictBound : 0 ≤ windowMass η := by linarith [h.expBound_2.1, h.eta_pos]
+  have argumentInProof_399 : 0 ≤ windowMass η := by linarith [h.expBound_2.1, h.eta_pos]
   have k1Impl : (1 : ℝ) ≤ C.card * α := by linarith [Real.add_one_le_exp (windowMass η)]
   have mvPolynomialInProof : (0 : ℝ) < C.card := by nlinarith [(NNReal.coe_le_coe.2 hα : (α : ℝ) ≤ 1), α.2]
   have inv : (C.card : ℝ≥0)⁻¹ ≤ α := by
@@ -156,7 +156,7 @@ theorem zeroGe_2 {G' : PrimePowerFiltrationRule W (j + 1)} (hG' : O.Lift 1 (wind
   have T := starIdentity O h hG g
   rw [← (distIdentity_9 h hG O.T ((isClosedInProof_3 h hG g).1.smul _ _ mem) (AtTopMatrixCondition.uMembership mem')).1, O.T.huMatrixEq,
     ← LiftingModel.embed, ← LiftingModel.embed, grImpl, hClsIdentity, boxIdentity _ (aevalIdentity_3 O γ g C s), smul_smul,
-    inv_mul_cancel₀ toSubringInProof, aevalEqAlgebraMap, boxIdentity, ← O.Z.smulEq hon _ d₀, ← O.Z.smulEq hoff _ d₁,
+    inv_mul_cancel₀ toSubringInProof, argumentInProof_446, boxIdentity, ← O.Z.smulEq hon _ d₀, ← O.Z.smulEq hoff _ d₁,
     T.distBound (T.boxOnePoint (memInProof O h hG g (hon.smul _) d₀) (memInProof O h hG g (hoff.smul _) d₁))
       (T.boxOnePoint (memInProof O h hG g l₀.isBoundedWeight d₀) (memInProof O h hG g l₁.isBoundedWeight d₁))]
   have hCardEqDivNonneg : 0 ≤ η / C.card := div_nonneg h.eta_pos.le mvPolynomialInProof.le
@@ -175,7 +175,7 @@ theorem zeroGe_2 {G' : PrimePowerFiltrationRule W (j + 1)} (hG' : O.Lift 1 (wind
   rw [distIdentity_33 O.Z ind (hon.smul _) (hoff.smul _) l₀.isBoundedWeight l₁.isBoundedWeight]
   refine (add_le_add (pow_le_pow_left₀ dist_nonneg b₀ 2)
     (pow_le_pow_left₀ dist_nonneg b₁ 2)).trans_eq ?_
-  rw [div_pow, mul_pow, mul_pow, Real.sq_sqrt finsuppStrictBound, Real.sq_sqrt (by linarith)]
+  rw [div_pow, mul_pow, mul_pow, Real.sq_sqrt argumentInProof_399, Real.sq_sqrt (by linarith)]
   ring
 
 theorem distCard {q : PrimePowerFiltrationRule W (j + 1)} (hq : O.Lift (hiEndNNReal η l) (windowTent η l) q) (g : stableGLModPow p j)

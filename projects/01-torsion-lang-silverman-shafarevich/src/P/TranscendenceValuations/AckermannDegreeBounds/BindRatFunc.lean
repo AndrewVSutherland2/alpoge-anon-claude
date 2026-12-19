@@ -34,8 +34,8 @@ theorem subringIff_30 : colLeSpan AlgebraicClosureCarrier z ∈ affineHeightIdea
     exact AlgebraicIndependent.comp (AlgebraicIndependent.matroid_indep_iff.1 b) _ ε.symm.injective)⟩
 theorem top (h : affineHeightIdeal S x (r + 1) = ∅) (m : colLeSpan AlgebraicClosureCarrier z ∈ affineHeightIdeal S x r) : Top (V S x) z := ⟨(subringIff_30.1 m).1, fun _ _ _ _ z' o _ =>
   le_trans (Order.le_of_lt_add_one (not_le.1 fun k => h.le (subringIff_30.2 ⟨o, by exact_mod_cast k⟩))) (subringIff_30.1 m).2⟩
-theorem finrankEqSubmodule {c y : ℕ} (h : c ≤ Q.T 20 y) (h' : y ≤ 3 * x) : x ^ c ≤ T 6 x := cMFieldProperties 6 0 ((Le.subInProof_2 (xBound_2 _ _)).pow (.lamInProof_2 h
-  ((((Le.mul Le.ackBound (Le.subInProof_2 (xBound_2 _ _))).lamInProof_2 h').add Le.ackBound).pow ((Le.mul (a := 1024) (b := 1024) Le.ackBound Le.ackBound).lamInProof_2 (by norm_num)))))
+theorem finrankEqSubmodule {c y : ℕ} (h : c ≤ Q.T 20 y) (h' : y ≤ 3 * x) : x ^ c ≤ T 6 x := le_T_of_tower_bound 6 0 ((Le.subInProof_2 (xBound_2 _ _)).pow (.lamInProof_2 h
+  ((((Le.mul Le.of_le_65536 (Le.subInProof_2 (xBound_2 _ _))).lamInProof_2 h').add Le.of_le_65536).pow ((Le.mul (a := 1024) (b := 1024) Le.of_le_65536 Le.of_le_65536).lamInProof_2 (by norm_num)))))
 theorem logLeFinrank (l : M + 2 ≤ x) (h : affineHeightIdeal S x (r + 1) = ∅) : (affineHeightIdeal S x r).encard ≤ (T 6 x : ℕ) := by
   obtain ⟨c, b, g⟩ := ProjectiveDynamics.K.submoduleMatrix_10.mulGtImp (Fin (M + 1))
   obtain ⟨Ps, a, g, -⟩ := g x _ (by omega) (totalDegreeLeRename_2 (S := S))
@@ -135,7 +135,7 @@ theorem linearIndependentEqInl (cut : SubringContainsSpecialLinear) (two : 2 ≤
   obtain ⟨p, k, st, mvPolynomialInProof, k1Impl, valuationLtOne_3⟩ : ∃ p k, p ∈ affineHeightIdeal A (δ ^ (0 + k) * T 9 G) (r + 2) ∧ 0 < k ∧ k ≤ T 6 x ∧
       (Ideal.comap (bind₁ A.g))^[k] p = p := by
     obtain ⟨p, m⟩ := ne
-    replace m : ∀ i j, j + i ≤ T 6 x → _ := fun i j a => (it i j p (affineHeightIdeal.normLeSingle (cMFieldProperties 3 9 (((Le.subInProof_2 (by omega)).pow
+    replace m : ∀ i j, j + i ≤ T 6 x → _ := fun i j a => (it i j p (affineHeightIdeal.normLeSingle (le_T_of_tower_bound 3 9 (((Le.subInProof_2 (by omega)).pow
       (Le.subInProof_2 ((boxInProof a).trans submonoidInProof))).mul (Le.subInProof_2 le_rfl))) m)).1
     by_contra! c
     have q : ∀ a b : Fin (T 6 x + 1), (Ideal.comap (bind₁ A.g))^[a] p = (Ideal.comap (bind₁ A.g))^[b] p → a ≤ b := fun a b u =>
@@ -151,7 +151,7 @@ theorem linearIndependentEqInl (cut : SubringContainsSpecialLinear) (two : 2 ≤
   obtain ⟨g, g1, g2, continuousLinearMapInProof⟩ := isHomogeneousEqMatrix A k
   obtain ⟨L, _, _, z, rfl, -⟩ := ncardEqAlgebraMap p m.1
   have t := top h m
-  have derivationMvPolynomial : M + δ ^ k ≤ T 40 x := cMFieldProperties 3 6 ((Le.subInProof_2 (cardLeMinpoly 6)).add ((Le.subInProof_2 (cardLeMinpoly 6)).pow (Le.subInProof_2 k1Impl)))
+  have derivationMvPolynomial : M + δ ^ k ≤ T 40 x := le_T_of_tower_bound 3 6 ((Le.subInProof_2 (le_T_of_le 6)).add ((Le.subInProof_2 (le_T_of_le 6)).pow (Le.subInProof_2 k1Impl)))
   obtain ⟨u, hu⟩ := m.2.2
   obtain ⟨d, hd⟩ := Cardinal.lt_aleph0.1 (show Algebra.trdeg AlgebraicClosureCarrier (subringInProof_4 M AlgebraicClosureCarrier ⧸ colLeSpan AlgebraicClosureCarrier z) < _ from trdeg_lt_aleph0_of_finiteType)
   have d2 := AlgebraicIndependent.cardinalMk_le_trdeg (x := fun i => Ideal.Quotient.mkₐ AlgebraicClosureCarrier (colLeSpan AlgebraicClosureCarrier z) (X (u i)))
@@ -165,7 +165,7 @@ theorem linearIndependentEqInl (cut : SubringContainsSpecialLinear) (two : 2 ≤
   · obtain ⟨c, b, q⟩ := ProjectiveDynamics.K.submoduleMatrix_10.mulGtImp_2 (Fin (M + 1)) (Option (Fin (r + 2)))
     have r1 : r + 2 ≤ M + 1 := by simpa using Nat.cast_le.1 ((subringIff_30.1 m).2.trans (ProjectiveDynamics.K.cardBound_26 z))
     refine cut AlgebraicClosureCarrier L _ _ (T 6 x) (z ∘ u) z ⟨aEqZero_3.2 hu, by
-      rw [Fintype.card_fin, Fintype.card_fin]; exact cMFieldProperties 1 0 ((Le.subInProof_2 (cardLeMinpoly 0)).add (Le.subInProof_2 (cardLeMinpoly 0))), fun i => ?_⟩ AlgebraicClosureCarrier a
+      rw [Fintype.card_fin, Fintype.card_fin]; exact le_T_of_tower_bound 1 0 ((Le.subInProof_2 (le_T_of_le 0)).add (Le.subInProof_2 (le_T_of_le 0))), fun i => ?_⟩ AlgebraicClosureCarrier a
       fun P w y => v P w (y.trans (leRflLtPowSelf 40 le_rfl))
     obtain ⟨χ, c1, c2, c3Impl⟩ := q x _ L z (fun o => X (o.elim i u)) (by omega) totalDegreeLeRename_2 t (fun _ => by rw [totalDegree_X]; omega) fun w =>
       h.le ⟨m.1, m.2.1, (fun o => o.elim i u) ∘ _root_.finSuccEquiv (r + 2), aEqZero_3.1 (by
@@ -185,7 +185,7 @@ theorem linearIndependentEqInl (cut : SubringContainsSpecialLinear) (two : 2 ≤
   obtain ⟨ρ, r1, r2, addBound⟩ := totalDegreeEqAeval_2 (by omega) t
   obtain ⟨i, i1Impl, i2Impl⟩ : ∃ i ∈ Finset.range (ρ.totalDegree + 1), aeval z (homogeneousComponent i ρ) ≠ 0 :=
     Finset.exists_ne_zero_of_sum_ne_zero (by rwa [← map_sum, sum_homogeneousComponent])
-  refine (m.1.mem_or_mem (st.2.1 ⟨_, cMFieldProperties 1 0 ((Le.subInProof_2 (cardLeMinpoly 0 j1Impl)).add (Le.subInProof_2 (cardLeMinpoly 0 ((Finset.mem_range_succ_iff.1 i1Impl).trans
+  refine (m.1.mem_or_mem (st.2.1 ⟨_, le_T_of_tower_bound 1 0 ((Le.subInProof_2 (le_T_of_le 0 j1Impl)).add (Le.subInProof_2 (le_T_of_le 0 ((Finset.mem_range_succ_iff.1 i1Impl).trans
     ((boxInProof r1).trans hG))))), h2.mul (homogeneousComponent_isHomogeneous i ρ), fun a v v' => (map_mul _ _ _).trans
       (mul_eq_zero.2 (or_iff_not_imp_right.2 fun w => by_contra fun y => c ⟨a, ⟨(A.mem a v).1, fun P o => aevalEqZero_206 (addBound AlgebraicClosureCarrier a
         (fun _ ⟨_, _, _, s⟩ => s a v (v'.mono (x1.trans submonoidInProof))) (fun s => w ((coeffEqAeval_5 ρ i).symm.trans (by rw [s, Polynomial.coeff_zero]))) P o), (A.mem a v).2.1,
@@ -212,6 +212,6 @@ theorem polynomialIdentity (cut : SubringContainsSpecialLinear) : SubmoduleIsHom
     | succ i ih => exact fun r a => by rw [iterate_succ_apply']; exact step _ r (s2 _ _) (ih (r + 1) (by omega))
   have b := s2 M k₀
   have c : (monotoneAffineHeight G)^[M] k₀ ≤ (monotoneAffineHeight G)^[M + 2] k₀ := by rw [add_comm, iterate_add_apply]; exact s2 _ _
-  exact (mvPolynomialLeFinrank A (by omega) ((c.trans ((xBound_2 9 _).trans factorialBound)).trans n.le_succ) (this M 0 rfl)).not_ge ((unfoldContainsSpecialLinearLe (by omega) c).trans factorialBound)
+  exact (mvPolynomialLeFinrank A (by omega) ((c.trans ((xBound_2 9 _).trans factorialBound)).trans n.le_succ) (this M 0 rfl)).not_ge ((T_mono (by omega) c).trans factorialBound)
 
 end SmallPointsDescent.G

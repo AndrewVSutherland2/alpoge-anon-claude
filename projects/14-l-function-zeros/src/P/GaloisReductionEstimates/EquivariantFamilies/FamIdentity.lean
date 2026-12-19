@@ -1,6 +1,6 @@
 module
 
-public import P.GaloisReductionEstimates.EquivariantFamilies.ComapSubmodule
+public import P.GaloisReductionEstimates.EquivariantFamilies.Comap
 import P.Framework.PrimePowerFiltrations.EquivariantRules.MatrixCondition
 import P.Framework.GaussianModelRealization.PartitionPaths.IsUniformLocalComp
 import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.Matrix
@@ -19,7 +19,7 @@ variable {w : ZeroFreeHalfPlane.PairMemDomUpperData}
 
 theorem famIdentity {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] (e : ι ≃ κ)
     {Γ : ι → Type} [∀ i, Fintype (Γ i)] (F : ∀ i, FamImpl w (Γ i)) (X : MixedSampleSpace → ∀ i, Γ i) (hX : IsUniformLocal X) :
-    (FamImpl.productSubmodules fun k : κ => F (e.symm k)).Y (fun o => Equiv.piCongrLeft' Γ e (X o)) = (FamImpl.productSubmodules F).Y X := by
+    (FamImpl.pi fun k : κ => F (e.symm k)).Y (fun o => Equiv.piCongrLeft' Γ e (X o)) = (FamImpl.pi F).Y X := by
   classical
   show FamImpl.spanUniv_5 (fun k : κ => F (e.symm k)) (fun o => Equiv.piCongrLeft' Γ e (X o)) = FamImpl.spanUniv_5 F X
   unfold FamImpl.spanUniv_5

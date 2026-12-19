@@ -1,4 +1,4 @@
-import P.MixedShimuraVarieties.MixedShimuraData.RelativeInequalityAt
+import P.MixedShimuraVarieties.MixedShimuraData.ComplexStructureMatches
 import P.MixedShimuraVarieties.MixedShimuraData.MulSelfPosSumUnivSucc
 import P.MixedShimuraVarieties.MixedShimuraData.SubringCoefficientNormMap2
 import P.MixedShimuraVarieties.JacobiForms.ToCMulVecLin
@@ -10,9 +10,9 @@ noncomputable section
 namespace MixedShimura.SiegelModel
 open Matrix Complex PureShimura Set
 open SiegelModularVarieties (matrixSymplecticGroup Pt submoduleAddSubmonoid)
-open OptimalSubvarieties (detEqUniv)
+open OptimalSubvarieties (upperLeftSiegelDomain)
 
-theorem addMembership_40 (g r : ℕ) : I • (1 : Pt (g + r)) ∈ detEqUniv g r := by
+theorem addMembership_40 (g r : ℕ) : I • (1 : Pt (g + r)) ∈ upperLeftSiegelDomain g r := by
   refine ⟨isSymm_one.smul I, ?_⟩
   rw [show (I • (1 : Pt (g + r))).submatrix (Fin.castAdd r) (Fin.castAdd r) = I • (1 : Pt g) from
     Matrix.ext fun i j => by simp [one_apply, (Fin.castAdd_injective g r).eq_iff]]
@@ -20,8 +20,8 @@ theorem addMembership_40 (g r : ℕ) : I • (1 : Pt (g + r)) ∈ detEqUniv g r 
   rw [show (I • (1 : Pt g)).map im = 1 from Matrix.ext fun i j => by by_cases h : i = j <;> simp [one_apply, h]]
   exact PosDef.one
 
-theorem existsRelativeInequalityAt_3 (a : SubmoduleFrameSubalgebraEmbGraphData) {n g r : ℕ} {𝔲 : OptimalSubvarieties.Sub r} {D : Datum n} {ρ : MatrixMvPolynomialCondition n ℚ →ₗ[ℚ] matrixSymplecticGroup (g + r) ℚ} (p : PbImpl 𝔲 D ρ)
-    {T : Pt (g + r)} (h : T ∈ detEqUniv g r) : ∃ μ, RelativeInequalityAt ρ T μ := by
+theorem existsComplexStructureMatches_3 (a : SubmoduleFrameSubalgebraEmbGraphData) {n g r : ℕ} {𝔲 : OptimalSubvarieties.Sub r} {D : Datum n} {ρ : MatrixMvPolynomialCondition n ℚ →ₗ[ℚ] matrixSymplecticGroup (g + r) ℚ} (p : PbImpl 𝔲 D ρ)
+    {T : Pt (g + r)} (h : T ∈ upperLeftSiegelDomain g r) : ∃ μ, ComplexStructureMatches ρ T μ := by
   obtain ⟨𝔭, q, s⟩ := (a.l.extInProof_3 g r).2.1
   obtain ⟨x, e⟩ := (Submodule.span_le (p := LinearMap.range (finrankLeMinpoly ρ ℂ))).2 (by
     rintro _ ⟨A, m, rfl⟩
@@ -38,34 +38,34 @@ theorem subfieldIff (a : SubmoduleFrameSubalgebraEmbGraphData) (existsMvPolynomi
   obtain ⟨M₀, M0, go⟩ := a.b.extInProof_13 g
   refine ⟨M₀, M0, fun M m0 m1 r 𝔲 𝒟 => ?_⟩
   obtain ⟨c, 𝒯, go⟩ := go M m0 m1
-  have submoduleInProof_8 := a.b.extInProof_2 g r M c 𝒯 go
+  have argumentInProof_510 := a.b.extInProof_2 g r M c 𝒯 go
   obtain ⟨n, D, ρ, p⟩ := existsMvPolynomialIdeal g r 𝔲 𝒟.symm
-  choose! ε hε using fun T => existsRelativeInequalityAt_3 a p (T := T)
-  have u1 : ∀ {T μ}, RelativeInequalityAt ρ T μ → ε T = μ := fun h => (toAffinePoint n g r 𝔲 D ρ p ℂ).1
+  choose! ε hε using fun T => existsComplexStructureMatches_3 a p (T := T)
+  have u1 : ∀ {T μ}, ComplexStructureMatches ρ T μ → ε T = μ := fun h => (toAffinePoint n g r 𝔲 D ρ p ℂ).1
     (smul_right_injective _ (show 2 * I ≠ 0 by simp) ((hε _ h.1).2.symm.trans h.2))
-  have primrecGtUnpair : ∀ {T T' μ}, RelativeInequalityAt ρ T μ → RelativeInequalityAt ρ T' μ → T = T' := fun h h' =>
+  have primrecGtUnpair : ∀ {T T' μ}, ComplexStructureMatches ρ T μ → ComplexStructureMatches ρ T' μ → T = T' := fun h h' =>
     OptimalSubvarieties.ModelSequenceOfBlowupsCondition.injectiveLeCard (a.l.extInProof_9 g r _ h.1).1 (a.l.extInProof_9 g r _ h'.1).1 (h.2.trans h'.2.symm)
   have h₀ := hε _ (addMembership_40 g r)
   generalize ε (I • 1) = μ₀ at h₀
   obtain ⟨p0, p1⟩ := pt n g r 𝔲 D ρ _ _ p h₀
-  obtain ⟨Γ, ar, im⟩ := isIntegralDistinct n g r 𝔲 D ρ _ _ p h₀ (OptimalSubvarieties.subgroupInProof_5 g r M) (fun β h => ((submoduleInProof_8.mem β).1 h).1)
-    (submoduleInProof_8.fin.imp fun G h β b => (h β b).2)
+  obtain ⟨Γ, ar, im⟩ := isIntegralDistinct n g r 𝔲 D ρ _ _ p h₀ (OptimalSubvarieties.subgroupInProof_5 g r M) (fun β h => ((argumentInProof_510.mem β).1 h).1)
+    (argumentInProof_510.fin.imp fun G h β b => (h β b).2)
   replace c1 := c1 n g r 𝔲 D ρ _ _ p h₀ M c 𝒯 Γ go im
   replace c2 := c2 n g r 𝔲 D ρ _ _ p h₀ M c 𝒯 Γ go im 𝒟
   obtain ⟨e1, e2⟩ := aevalNeEval n g r 𝔲 D ρ _ _ p h₀ M c 𝒯 Γ go im
   replace psImpl := (psImpl n D μ₀ p0 Γ ar).1
-  have minpolyIdentity : ∀ T ∈ detEqUniv g r, ε T ∈ hermitianDomain D μ₀ := fun T h => (p1 _).2 ⟨T, hε T h⟩
-  have ijImpl : InjOn ε (detEqUniv g r) := fun T h T' h' e => primrecGtUnpair (hε T h) (e ▸ hε T' h')
-  have integrableGt : ∀ S ⊆ detEqUniv g r, ε '' S = {μ | ∃ T ∈ S, RelativeInequalityAt ρ T μ} := fun S s => Set.ext fun μ =>
+  have minpolyIdentity : ∀ T ∈ upperLeftSiegelDomain g r, ε T ∈ hermitianDomain D μ₀ := fun T h => (p1 _).2 ⟨T, hε T h⟩
+  have ijImpl : InjOn ε (upperLeftSiegelDomain g r) := fun T h T' h' e => primrecGtUnpair (hε T h) (e ▸ hε T' h')
+  have integrableGt : ∀ S ⊆ upperLeftSiegelDomain g r, ε '' S = {μ | ∃ T ∈ S, ComplexStructureMatches ρ T μ} := fun S s => Set.ext fun μ =>
     ⟨fun ⟨T, t, e⟩ => ⟨T, t, e ▸ hε T (s t)⟩, fun ⟨T, t, e⟩ => ⟨T, t, u1 e⟩⟩
-  have om : ∀ 𝔥 T, SiegelModularVarieties.fixedFieldMemIcc (OptimalSubvarieties.subgroupInProof_5 g r M) (OptimalSubvarieties.submoduleSubmodule 𝔥 T) ⊆ detEqUniv g r := by
+  have om : ∀ 𝔥 T, SiegelModularVarieties.fixedFieldMemIcc (OptimalSubvarieties.subgroupInProof_5 g r M) (OptimalSubvarieties.submoduleSubmodule 𝔥 T) ⊆ upperLeftSiegelDomain g r := by
     rintro 𝔥 T _ ⟨γ, b, T', t, rfl⟩
-    exact OptimalSubvarieties.arithmeticActionMembership a.G a.l ((submoduleInProof_8.mem γ).1 b).1 t.1
+    exact OptimalSubvarieties.arithmeticActionMembership a.G a.l ((argumentInProof_510.mem γ).1 b).1 t.1
   refine ⟨n, D, μ₀, Γ, ε, p0, ar, ⟨minpolyIdentity, ijImpl, fun μ m => ((p1 μ).1 m).imp fun T t => ⟨t.1, u1 t⟩⟩, (fr n g r 𝔲 D ρ _ _ p h₀).1,
     fun T h T' h' => (e1 T _ _ (hε T h)).trans ⟨fun ⟨T'', t, e⟩ => primrecGtUnpair e (hε T' h') ▸ t, fun t => ⟨T', t, hε T' h'⟩⟩,
     fun W w => ⟨?_, fun h => ?_⟩, ?_, fun S' s => ?_⟩
   · rintro ⟨𝒮, s, rfl⟩
-    refine (psImpl _).2 ⟨⟨{F ∈ castGtDet D μ₀ | ∃ f ∈ 𝒮, ∀ T μ, RelativeInequalityAt ρ T μ → F μ = f T}, fun F h => h.1, Set.ext fun μ => ⟨?_, fun h => ?_⟩⟩,
+    refine (psImpl _).2 ⟨⟨{F ∈ castGtDet D μ₀ | ∃ f ∈ 𝒮, ∀ T μ, ComplexStructureMatches ρ T μ → F μ = f T}, fun F h => h.1, Set.ext fun μ => ⟨?_, fun h => ?_⟩⟩,
       Subset.antisymm ?_ fun μ h => ⟨μ, h, eqvInProof_43 D Γ μ⟩⟩
     · rintro ⟨T, t, rfl⟩
       exact ⟨minpolyIdentity T t.1, fun F ⟨_, f, b, e⟩ => (e T _ (hε T t.1)).trans (t.2 f b)⟩
@@ -97,13 +97,13 @@ theorem forAllData_18 (d : MatrixMatrixCondition_3) (H : ZilberPink) : OptimalSu
   obtain ⟨M₀, M0, d⟩ := d g
   refine ⟨M₀, M0, fun M m0 m1 r 𝔲 𝒟 V v _ => ?_⟩
   obtain ⟨n, D, μ₀, Γ, ε, p, ar, b, -, -, c, s1, s2⟩ := d M m0 m1 r 𝔲 𝒟
-  have k : ∀ W ⊆ detEqUniv g r, W = detEqUniv g r ∩ ε ⁻¹' (ε '' W) := fun W w =>
+  have k : ∀ W ⊆ upperLeftSiegelDomain g r, W = upperLeftSiegelDomain g r ∩ ε ⁻¹' (ε '' W) := fun W w =>
     ((inter_comm _ _).trans (b.injOn.preimage_image_inter w)).symm
-  refine (C.subringCoefficientNormMap (𝓕 := 𝒟.isHomogeneousIdentity) (S := 𝒟.subMembershipSubalgebra) (R := fun p q => q ∈ detEqUniv g r ∧ Eqv D Γ (ε p) (ε q)) b.image_eq
+  refine (C.subringCoefficientNormMap (𝓕 := 𝒟.isHomogeneousIdentity) (S := 𝒟.subMembershipSubalgebra) (R := fun p q => q ∈ upperLeftSiegelDomain g r ∧ Eqv D Γ (ε p) (ε q)) b.image_eq
     (fun W w => (c _ inter_subset_left).2 ?_) (fun W w => ?_) (fun W => ⟨fun w => ⟨_, (s1 W w).2, k W (s1 W w).1⟩, ?_⟩)
     (fun _ _ _ => Iff.rfl) (H n D μ₀ Γ p ar)).2.1 V v
   · rwa [image_inter_preimage, b.image_eq, inter_eq_right.2 (w.elim fun T t => t.2.le.trans (sep_subset _ _))]
-  · have u : W ⊆ detEqUniv g r := w.elim fun T t => t.2.le.trans (sep_subset _ _)
+  · have u : W ⊆ upperLeftSiegelDomain g r := w.elim fun T t => t.2.le.trans (sep_subset _ _)
     exact ⟨_, (c W u).1 w, k W u⟩
   · rintro ⟨W', w, rfl⟩
     obtain ⟨S, u, rfl⟩ := s2 W' w

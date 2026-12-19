@@ -10,7 +10,7 @@ noncomputable section
 namespace Arithmetic.CurveFunctionFields
 open Module
 
-section Curves
+section CurvesImpl
 variable (F K : Type) [Field F] [Field K] [Algebra F K]
 
 structure IntermediateFieldTrdegClosedTrdeg : Prop where
@@ -30,6 +30,6 @@ def genusImpl : ℕ := finrank F (Submodule.span F {s : Ω[K⁄F] | ValuationSub
 def valuationSubringInProof_22 : Set (ValuationSubring K) :=
   {O | AlgebraMapCondition_8 F K O ∧ ∀ x ∈ O, ∃ c : F, O.valuation (x - algebraMap F K c) < 1}
 
-end Curves
+end CurvesImpl
 
 end Arithmetic.CurveFunctionFields

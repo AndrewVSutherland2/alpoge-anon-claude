@@ -29,7 +29,7 @@ theorem existsMonicEvalEval (h : ExpSymSubmoduleValuationSubringData) {x y y' : 
 end SingleNonnegMemSpanRangeIffExistsTheory
 open SingleNonnegMemSpanRangeIffExistsTheory
 
-theorem quantitativeGeneralPosition (h : ValuationSubringData_13) : LaurentExpansions.PointsImpl := by
+theorem quantitativeGeneralPosition (h : ValuationSubringData_13) : LaurentExpansions.PointsDescend := by
   intro K L _ _ _ _ _ _ F _ _ _ _ A ψ m x y τ R ap
   classical
   have ne : ∀ j, y j ≠ x := fun j e => ap.1 ⟨j, e⟩

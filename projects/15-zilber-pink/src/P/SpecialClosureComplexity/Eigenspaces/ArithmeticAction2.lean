@@ -122,7 +122,7 @@ theorem submoduleAddSubmonoid.inlEqOne (a : y ∈ submoduleInProof_3 A d χ) (e 
   have := submoduleIff_56.1 (addLeN.1 a d σ.ddImpl)
   show (χ d : K) • ε *ᵥ y = (χ d : K) • y
   rw [← mulVec_smul, ← this, mulVec_mulVec, ← σ.grImpl, ← σ.tosubmoduleInProof_19.polynomialEqCastHom σ.cenImpl, σ.fix])
-theorem submoduleAddSubmonoid.arithmeticActionImpl (χ) (a : ε *ᵥ x = x) (b : x ∈ submoduleInProof_3 A d 0) : (∀ y, A h *ᵥ y = 0 → A x *ᵥ y = 0) ∧
+theorem submoduleAddSubmonoid.exists_centralizer_on_weightSpace (χ) (a : ε *ᵥ x = x) (b : x ∈ submoduleInProof_3 A d 0) : (∀ y, A h *ᵥ y = 0 → A x *ᵥ y = 0) ∧
     ∃ φ ∈ subringMvPolynomial_2 A, (∀ y ∈ submoduleInProof_3 A d χ, A x *ᵥ y = φ *ᵥ y) ∧ ∀ y ∈ submoduleInProof_3 A d (-χ), A x *ᵥ y = -(φ *ᵥ y) := by
   refine Submodule.span_induction (p := fun x _ => (∀ y, A h *ᵥ y = 0 → A x *ᵥ y = 0) ∧
     ∃ φ ∈ subringMvPolynomial_2 A, (∀ y ∈ submoduleInProof_3 A d χ, A x *ᵥ y = φ *ᵥ y) ∧ ∀ y ∈ submoduleInProof_3 A d (-χ), A x *ᵥ y = -(φ *ᵥ y)) ?_ ⟨by simp, 0, zero_mem _, by simp⟩
@@ -165,7 +165,7 @@ theorem submoduleAddSubmonoid.pNeNatDegree (ex : InvariantKernel.CharZeroIsNilpo
   have eyImpl := σ.inlEqOne y1Impl (neg_ne_zero.2 f)
   have tendstoGtAtTop := l.colIdentity x y
   have r1 := l.alt y x
-  obtain ⟨p0, φ, p1, p2, p3Impl⟩ := σ.arithmeticActionImpl (· a) (x := A x *ᵥ y) (by rw [← castHomEqPolynomial σ.cenImpl, eyImpl]) (submoduleMembership_16 x1 y1Impl fun _ _ => add_neg_cancel _)
+  obtain ⟨p0, φ, p1, p2, p3Impl⟩ := σ.exists_centralizer_on_weightSpace (· a) (x := A x *ᵥ y) (by rw [← castHomEqPolynomial σ.cenImpl, eyImpl]) (submoduleMembership_16 x1 y1Impl fun _ _ => add_neg_cancel _)
   have tr := l.fderivIdentity x y
   generalize A x *ᵥ y = H at *
   have hx : A H *ᵥ x = (2 : K) • x := by rw [l.alt, y2, neg_neg]
@@ -180,7 +180,7 @@ theorem submoduleAddSubmonoid.pNeNatDegree (ex : InvariantKernel.CharZeroIsNilpo
   have derivationRatFunc_2 : ∀ c ∈ matrixInProof_16 A d, totalDegreeEqElim K c *ᵥ x = (c a : K) • x := fun c p => submoduleIff_56.1 (addLeN.1 x1 c p)
   have e3Impl : η a = 2 := Int.cast_injective (α := K) (smul_left_injective K x0 (((derivationRatFunc_2 η e1).symm.trans (e2 ▸ hx)).trans (by simp)))
   refine ⟨fun x' w1Impl => ?_, η, e1, e3Impl, ?_, ?_⟩
-  · obtain ⟨-, ψ, s1, -, s3Impl⟩ := σ.arithmeticActionImpl (· a) (x := A y *ᵥ x') (by rw [← castHomEqPolynomial σ.cenImpl, σ.inlEqOne w1Impl f]) (submoduleMembership_16 y1Impl w1Impl fun _ _ => neg_add_cancel _)
+  · obtain ⟨-, ψ, s1, -, s3Impl⟩ := σ.exists_centralizer_on_weightSpace (· a) (x := A y *ᵥ x') (by rw [← castHomEqPolynomial σ.cenImpl, σ.inlEqOne w1Impl f]) (submoduleMembership_16 y1Impl w1Impl fun _ _ => neg_add_cancel _)
     have w2Impl := add_mem w1Impl (Submodule.smul_mem _ (2 : K)⁻¹ (submoduleMembership_108 (fun c p => l.subringMembership_38 s1 p.1) x1))
     have lw := @low n K _ _ (A y) (A x) (-A H) ny (by rw [tendstoGtAtTop]; abel) (by rw [mul_neg, neg_mul]; linear_combination (norm := abel1) r2)
     have z := lw (w := x' + (2 : K)⁻¹ • ψ *ᵥ x) 0 1 one_pos (by

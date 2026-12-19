@@ -37,7 +37,7 @@ theorem posGenus (heightConjectureIffRoot_2 : NumberFieldPairCondition_8) (lines
     exact S.finite_toSet.subset fun l hl => by_contra fun no => hl (hS l no)
 
 theorem finEqFinrank {F : Type} [Field F] [NumberField F] {P : Pair F} (fin : P.supportLeLog.Finite) (a B : ℝ) :
-    P.PrimeIsDedekindDomainCondition fin.toFinset ∧ bound fin.toFinset a a B = finrank ℚ F * (a * P.conductor) + B := by
+    P.IsGoodOutside fin.toFinset ∧ bound fin.toFinset a a B = finrank ℚ F * (a * P.conductor) + B := by
   refine ⟨fun l hl => by_contra fun no => hl (fin.mem_toFinset.2 no), ?_⟩
   have : (finrank ℚ F : ℝ) ≠ 0 := by exact_mod_cast finrank_pos.ne'
   rw [bound, Pair.conductor, finsum_mem_eq_finite_toFinset_sum _ fin]
@@ -47,20 +47,20 @@ theorem reduceLogBound (fin : FiniteBad) (H : ∀ g n, 2 < 2 * g + n → Pointed
   rintro γ n d hn - hyp ε hε h ⟨Φ, ν, ν', s, r, k, c, reduceInProof, logBound_13, hk, presImpl, all⟩
   obtain ⟨B, hB⟩ := H γ (n - 1) (by omega) Φ ν ν' s r k reduceInProof logBound_13 hk presImpl d ε hε
   refine ⟨|B| + c, fun F _ _ deg P gen card => ?_⟩
-  obtain ⟨w, ⟨E, _, _, _, σ, t, i, a, b, h₁, h₂, h₃, h₄, rfl⟩, isOpenMemTarget⟩ := all F P gen card
+  obtain ⟨w, ⟨E, _, _, _, σ, t, i, a, b, h₁, h₂, h₃, h₄, rfl⟩, argumentInProof_479⟩ := all F P gen card
   obtain ⟨good, eq⟩ := finEqFinrank (fin F P) (1 + ε) B
   have le := hB F E P σ _ deg gen good t i a b h₁ h₂ h₃ h₄
   have one : (1 : ℝ) ≤ finrank ℚ F := by exact_mod_cast finrank_pos
   have pos : (0 : ℝ) < finrank ℚ E := by exact_mod_cast finrank_pos
-  have towerImpl : (finrank ℚ F : ℝ) * finrank F E = finrank ℚ E := by exact_mod_cast finrank_mul_finrank ℚ F E
+  have argumentInProof_163 : (finrank ℚ F : ℝ) * finrank F E = finrank ℚ E := by exact_mod_cast finrank_mul_finrank ℚ F E
   have hk' : (0 : ℝ) < k := by exact_mod_cast hk
   have : (logHeight a - logHeight b) / (k * finrank ℚ E) ≤ (1 + ε) * P.conductor + |B| := by
-    rw [div_le_iff₀ (by positivity), ← towerImpl]
+    rw [div_le_iff₀ (by positivity), ← argumentInProof_163]
     refine le.trans ?_
     rw [eq]
     have : B ≤ finrank ℚ F * |B| := (le_abs_self B).trans (le_mul_of_one_le_left (abs_nonneg B) one)
     calc _ ≤ k * finrank F E * (finrank ℚ F * ((1 + ε) * P.conductor) + finrank ℚ F * |B|) := by gcongr
       _ = _ := by ring
-  linarith [(abs_le.1 isOpenMemTarget).2]
+  linarith [(abs_le.1 argumentInProof_479).2]
 
 end Arithmetic.SmoothCurve

@@ -47,7 +47,7 @@ lemma CardBoxCondition.mono (H : CardBoxCondition frameInProof T h i p W N b) (e
 lemma CardBoxCondition.subInProof_9 (hN : N ≤ 2 ^ k) : CardBoxCondition frameInProof T h i ⟨0, 0, W * (1000 * N * (b + 1) * (k + 1) ^ 2), 0, 0⟩ W N b := by
   intro Q J submoduleSubmonoidEnd Kv _ _ _ _ hQ hJImpl hb
   have hp : SubmoduleValCondition (W * (1000 * N * (b + 1) * (k + 1) ^ 2)) fun x : Q × J × (submoduleSubmonoidEnd ⊕ Kv) → F =>
-      ∏ q, DeductionImpl fun p => x (q, p) := by
+      ∏ q, functionalDependenceIndicator fun p => x (q, p) := by
     let := Val.aevalEqZero_2
     refine submoduleInProof_27 (submoduleGtProd fun q => submoduleGt_5 (submoduleCard_8 (hJImpl.trans hN)) fun p => (q, p)) ?_
     gcongr
@@ -61,7 +61,7 @@ lemma CardBoxCondition.isPullbackSpec (H : CardBoxCondition frameInProof T h i p
   · gcongr; omega
   · simp; omega
 
-lemma frameInProof_60 {G β L B n d τ₁ τ₂ s a : ℕ} (EvalEvalCondition : 0 < G) (hValuePos_27 : 0 < β) (constantZeroImpl : 0 < B) (hN : N ≤ G * B * β)
+lemma frameInProof_60 {G β L B n d τ₁ τ₂ s a : ℕ} (EvalEvalCondition : 0 < G) (hValuePos_27 : 0 < β) (argumentInProof_141 : 0 < B) (hN : N ≤ G * B * β)
     (hvImpl : b' + 1 ≤ L * d) (hb : L * d + b' + 1 ≤ b) (hn : B + L * 2 ^ d ≤ n) (h1 : n * β ≤ 2 ^ τ₁)
     (h2 : G * n ≤ 2 ^ τ₂) (hs : 10 ^ 8 * (L + 1) * W * (G * n * β) * (b + τ₁ + τ₂) ≤ s)
     (ha : 10 * L * W * (G * n * β) * (b + τ₁ + τ₂) ≤ a)
@@ -69,7 +69,7 @@ lemma frameInProof_60 {G β L B n d τ₁ τ₂ s a : ℕ} (EvalEvalCondition : 
     (H' : HFCondition frameInProof T h (i + p.epImpl) q (W * L) (2 * (G * n)) τ₂ (β * b)) (hF : frameInProof.Flat i (i + (p.epImpl + q.epImpl)) h) :
     CardBoxCondition frameInProof T h i (p + q + ⟨0, a, s + a, 0, 0⟩) W N b' := by
   intro Q J submoduleSubmonoidEnd Kv _ _ _ _ hQ hJImpl ht
-  have R := cardSubmodule_6 (T := T) (b := b) Q J submoduleSubmonoidEnd Kv EvalEvalCondition hValuePos_27 constantZeroImpl (hJImpl.trans hN) (le_trans (by omega) hvImpl)
+  have R := cardSubmodule_6 (T := T) (b := b) Q J submoduleSubmonoidEnd Kv EvalEvalCondition hValuePos_27 argumentInProof_141 (hJImpl.trans hN) (le_trans (by omega) hvImpl)
     (le_trans (by omega) hb) hn h1 h2
   refine Box.use (R.mono (le_trans (by gcongr) hs) le_rfl (le_trans (by gcongr) ha)) (Box.both (H _ _ _ _ ?_ ?_ ?_ ?_)
     (H' _ _ _ _ ?_ ?_ ?_ ?_) (fun x => SignTypeExactsCondition.inlMemInr fun g => SignTypeExactsCondition.inlMemInr fun q => SignTypeExactsCondition.adjoinEqTop _)

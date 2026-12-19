@@ -93,9 +93,9 @@ theorem matrixLeCone (hU : IsOpen U) (hUI : U ⊆ windowRange p) (ok : SubringLa
   have hAbsNegIdentity : ξ Z 1 (evalEqZero_2 (m + 1) cm) = ZeroFreeHalfPlane.Cone.lNeCard S (m + 1) (gam_2 cm U) (fun ω α => Z α ω) := by
     rw [hbase, coneEqGam S hAntitoneConditionEqBy hU hUI hZImpl]
   have hmp := TrueImpliesFunextIffTheory.matrixEqCone_4 S
-    (fun l => MeasurableRealToNNRealCoeToNNRealTheory.measurableConditionArtinLSeries hAntitoneConditionIdentity hU hUI l) hZImpl hY
+    (fun l => MeasurableRealToNNRealCoeToNNRealTheory.measurableCondition_smul_gam hAntitoneConditionIdentity hU hUI l) hZImpl hY
   have hmm := TrueImpliesFunextIffTheory.matrixEqCone_4 S
-    (fun l => MeasurableRealToNNRealCoeToNNRealTheory.measurableConditionArtinLSeries hAntitoneConditionEqBy hU hUI l) hZImpl hY
+    (fun l => MeasurableRealToNNRealCoeToNNRealTheory.measurableCondition_smul_gam hAntitoneConditionEqBy hU hUI l) hZImpl hY
   have prodMulDistribHprod := matrixBound (entropyFiltration W (pairVariables (fun ω α => Z α ω) Y)) (ξ Z (matrixInProof_53 r x) (evalEqZero_2 (m + 1) c)) (ξ Z 1 (evalEqZero_2 (m + 1) cm))
   rw [hMatrixNonneg_4, hmp, hAbsNegIdentity, hmm] at prodMulDistribHprod
   have hENNRealGt : ∑ l, ZeroFreeHalfPlane.Cone.eNNRealLeMetric p (m + 1) (gam_2 cp U l) =

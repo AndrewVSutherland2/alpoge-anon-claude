@@ -27,7 +27,7 @@ theorem towerLeOne (𝓜 : ModelInProof γ s Φ B) (κ : FrameTopSideSideData Φ
     (hu : w (u κ.side : F) ≤ 1)
     (h₁ : ∀ i, w (v (𝓜.fr κ.frame i)) * w (u κ.side : F) ^ (-κ.e i) ≤ 1)
     (h₂ : ∀ i, w (u κ.side : F) ^ (κ.e i + κ.ε) ≤ w (v (𝓜.fr κ.frame i))) :
-    ∀ i, w (κ.towerImpl 𝓜 v u i) ≤ 1 := by
+    ∀ i, w (κ.evalPoint 𝓜 v u i) ≤ 1 := by
   have hNeInProof : ∀ g, v g ≠ 0 := fun g h => by simpa [h] using hvImpl g
   have hpos : ∀ g, 0 < w (v g) := fun g => w.pos_iff.2 (hNeInProof g)
   have hinv : ∀ g, w (v (𝓜.inv g)) = (w (v g))⁻¹ := fun g =>
@@ -40,15 +40,15 @@ theorem towerLeOne (𝓜 : ModelInProof γ s Φ B) (κ : FrameTopSideSideData Φ
     push_neg at hlt
     nlinarith [hpos κ.top]
   rintro ((_ | g) | (_ | i) | i)
-  · simp only [towerImpl, Sum.elim_inl, Option.elim, one_mul, hinv]
+  · simp only [evalPoint, Sum.elim_inl, Option.elim, one_mul, hinv]
     exact inv_le_one_of_one_le₀ hf1
-  · simp only [towerImpl, Sum.elim_inl, Option.elim, map_mul, hinv]
+  · simp only [evalPoint, Sum.elim_inl, Option.elim, map_mul, hinv]
     rw [← div_eq_mul_inv, div_le_one (hpos _)]
     exact hf g
-  · simpa only [towerImpl, Sum.elim_inr, Sum.elim_inl, Option.elim] using hu
-  · simp only [towerImpl, Sum.elim_inr, Sum.elim_inl, Option.elim, map_mul, Units.val_zpow_eq_zpow_val, map_zpow₀]
+  · simpa only [evalPoint, Sum.elim_inr, Sum.elim_inl, Option.elim] using hu
+  · simp only [evalPoint, Sum.elim_inr, Sum.elim_inl, Option.elim, map_mul, Units.val_zpow_eq_zpow_val, map_zpow₀]
     exact h₁ i
-  · simp only [towerImpl, Sum.elim_inr, map_mul, Units.val_zpow_eq_zpow_val, map_zpow₀, hinv]
+  · simp only [evalPoint, Sum.elim_inr, map_mul, Units.val_zpow_eq_zpow_val, map_zpow₀, hinv]
     rw [inv_mul_eq_div, div_le_one (hpos _)]
     exact h₂ i
 
@@ -75,7 +75,7 @@ theorem posIffEqInvOfMulEqOneRight : ModelAbsoluteValueCondition := by
     linarith
   have hρ : 0 < w (u j : F) := w.pos_iff.2 (Units.ne_zero _)
   have valueGroupInProof_2 : (∀ i, w (v (𝓜.fr β i)) = 1) → ∃ κ : FrameTopSideSideData Φ B s, κ.NatAbsMinCondition l c W A ∧
-      (∀ i, w (κ.towerImpl 𝓜 v u i) ≤ 1) ∧
+      (∀ i, w (κ.evalPoint 𝓜 v u i) ≤ 1) ∧
       Real.log (w (κ.mvPolynomialInProof_4 𝓜 l D v u)) = l * Real.log (w (v (𝓜.primrecGtUnpair_2 β))) + D * Real.log (w (v f)) := by
     intro hξ
     refine ⟨⟨β, f, j, 0, 0, 0⟩, ⟨fun i => by simp, Or.inl ⟨rfl, rfl, rfl⟩⟩,

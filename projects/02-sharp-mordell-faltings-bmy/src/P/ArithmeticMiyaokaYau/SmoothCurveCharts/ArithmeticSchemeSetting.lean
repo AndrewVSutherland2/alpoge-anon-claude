@@ -27,16 +27,16 @@ namespace Arithmetic.Parshin.SchemeSetting
 theorem algebraMapMemEval (k : SchemeBranchSmoothCurveIntegralData) : LatticeIndexCardCarrierCoordinate :=
   have int := fibreFlat k
   have oneLtCast := integralCondition k int
-  have evalEqFderiv := properCompactSpace k int
+  have argumentInProof_463 := properCompactSpace k int
   have hSec_4 := schemeClosedCondition k
   have sec := genMulMem k valuationSubringAtPrimeEqValuation hSec_4
-  have weierstrassPIdentity := isDiscreteValuationRingLinear k sec (arithmeticSchemeSetting_6 k) (adjoinSimpleGen k.appIdentity_4)
+  have argumentInProof_523 := isDiscreteValuationRingLinear k sec (arithmeticSchemeSetting_6 k) (adjoinSimpleGen k.appIdentity_4)
   have ind := submoduleSpanInProof_8 valuationSubringAtPrimeEqValuation
   have valuationBound_15 := submoduleSubsetSpan_6 k (transcendentalIsAlgebraic k.appIdentity_4) (lintegralCongrTsumCongr k.appIdentity_4)
-  have hIntIdentity_4 := integralCondition_2 k int oneLtCast evalEqFderiv sec
+  have hIntIdentity_4 := integralCondition_2 k int oneLtCast argumentInProof_463 sec
   ⟨k, transLe k valuationSubringAtPrimeEqValuation, hdHD valuationSubringAtPrimeEqValuation valuationBound_15 (hdHD_3 k),
-    hdHD_2 valuationSubringAtPrimeEqValuation weierstrassPIdentity (algebraMapPowNeZero k hSec_4 (algebraMapCodRestrict k.appIdentity_4 valuationSubringAtPrimeEqValuation) sec) ind valuationBound_15 valuePosStarIdentity (hdHD_3 k), hIntIdentity_4, weierstrassPIdentity, ind,
-    linearCombinationInj valuationSubringAtPrimeEqValuation ind, valuationBound_15, valuePosStarIdentity, presheafInProof k.appIdentity_4, schemeGenus k, integralCondition_6 k int oneLtCast evalEqFderiv sec weierstrassPIdentity hIntIdentity_4⟩
+    hdHD_2 valuationSubringAtPrimeEqValuation argumentInProof_523 (algebraMapPowNeZero k hSec_4 (algebraMapCodRestrict k.appIdentity_4 valuationSubringAtPrimeEqValuation) sec) ind valuationBound_15 valuePosStarIdentity (hdHD_3 k), hIntIdentity_4, argumentInProof_523, ind,
+    linearCombinationInj valuationSubringAtPrimeEqValuation ind, valuationBound_15, valuePosStarIdentity, presheafInProof k.appIdentity_4, schemeGenus k, integralCondition_6 k int oneLtCast argumentInProof_463 sec argumentInProof_523 hIntIdentity_4⟩
 
 theorem arithmeticSchemeSetting_8 (k : SchemeBranchSmoothCurveIntegralData) : SectionIdentities := (algebraMapMemEval k).arithmeticSchemeSetting_8
 

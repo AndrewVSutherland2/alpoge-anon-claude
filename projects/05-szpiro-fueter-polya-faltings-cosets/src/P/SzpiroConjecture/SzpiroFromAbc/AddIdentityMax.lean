@@ -140,8 +140,8 @@ theorem addIdentityMax : NaturalInequalityAtCondition_8 := by
     have h := hR _ hAevalEqInr
     rw [maxIdentity_24] at h
     nlinarith
-  · intro L hL ω hω hValueNeZero_18
-    have h := hP _ L hL ω hω hValueNeZero_18
+  · intro L hL ω hω argumentInProof_431
+    have h := hP _ L hL ω hω argumentInProof_431
     rw [maxIdentity_12] at h
     have := norm_nonneg ω
     nlinarith

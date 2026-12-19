@@ -6,9 +6,9 @@ set_option autoImplicit false
 
 open MvPolynomial SmoothHypersurfaces
 namespace ProjectiveVarieties
-open InjectiveOfMapAlgebraMapZeroExistTheory SkolemExistsIntegralMultiplesTheory
+open InjectiveOfMapAlgebraMapZeroExistTheory ValuationIntegralPoints
 
-theorem SkolemExistsIntegralMultiplesTheory.sMemEval (o : CramerGeneratesSolutionsGlobalData) {N n d a b : ℕ} {A K J : Type} [CommRing A] [IsDomain A] [Field K] [Algebra A K] [IsFractionRing A K] [Fintype J]
+theorem ValuationIntegralPoints.sMemEval (o : CramerGeneratesSolutionsGlobalData) {N n d a b : ℕ} {A K J : Type} [CommRing A] [IsDomain A] [Field K] [Algebra A K] [IsFractionRing A K] [Fintype J]
     (G : J → AddSubmonoidSubmoduleCarrier N A) (fa : IsHomogeneousGenCondition n d a b (toAffinePoint (algebraMap A K) G)) (sp : IndexMatrixCondition (gen (toAffinePoint (algebraMap A K) G))) : ∃ w ≠ (0 : A),
       ∀ (L : Type) [Field L] (φ : A →+* L) (O : ValuationSubring L) (z : L), φ w ≠ 0 → (∀ c, φ c ∈ O) → z ∈ O →
         CondSuccCondition n a b O (φ w * z) (inrBound (gen (toAffinePoint φ G))) := by
@@ -105,11 +105,11 @@ theorem finrankValuationSubringMap : CramerGeneratesSolutionsGlobalData → Numb
         exact hu L φ h2 h3
       have subringInProof_24 := g.nice
       rw [← evalEqSuccAbove o.valueEqZero_11 (algebraMap A₀ K) (fun i => π (X i)) x x0] at subringInProof_24
-      obtain ⟨w, finsuppStrictBound, hw⟩ := sMemEval o _ subringInProof_24.1 subringInProof_24.2.1
+      obtain ⟨w, argumentInProof_399, hw⟩ := sMemEval o _ subringInProof_24.1 subringInProof_24.2.1
       obtain ⟨P, rfl⟩ := injectiveIdentity w
       obtain ⟨c, hc⟩ := valuationLePow P
       obtain ⟨c', hc'⟩ := ackBound c r
-      refine ⟨_, c', ne P finsuppStrictBound, fun L _ _ y h1 h2 H hr hH _ h4 => ?_⟩
+      refine ⟨_, c', ne P argumentInProof_399, fun L _ _ y h1 h2 H hr hH _ h4 => ?_⟩
       rw [aeval_map_algebraMap] at h2
       obtain ⟨B, B1Impl, B2Impl, MatrixDetCondition⟩ := hc' H hH
       have hB : ∀ ι : L →+* ℂ, ‖ι (aeval y P)‖ ≤ B := fun ι => by

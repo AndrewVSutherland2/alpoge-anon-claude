@@ -43,16 +43,16 @@ theorem distLeAdd_22 {b : ℝ} (inj : Function.Injective fun v => (N v : ZMod P.
 theorem powLeMul_20 (mulMemOfReal : MetricSpaceDistCondition) {r ρ μ : ℝ} (tendstoGtAtTop : 0 < r) (he : 2 * e ≤ r)
     (hy : ∀ v, radius (y v) = ρ)
     (hz : ∀ v, radius (z v) = r) (hr : radius z' = r) (mean : z'.firstMoment = 0)
-    (aevalEqAlgebraMap : ∑ v, r * (r - dist (u v) (z v)) - μ ≤
+    (argumentInProof_446 : ∑ v, r * (r - dist (u v) (z v)) - μ ≤
         conePairing (evalIdentity_7 P.1 (fun v => onePointAlgebraicClosure (N v : ZMod P.1)) u (onePointSubfield_2 t)) z') :
     r * ((2 + K / 2) * ρ - 2 * (K + 2) - 4 * e - 1) - K * e ^ 2 - μ ≤ radius x.shiftByNegFirstMoment * r := by
   have hm : ArithmeticProofFramework.totalRank ((A.finrankBound P).M.Sub Unit) = 1 := (A.finrankBound P).mass
   have onePointInfinite := powLeDist_5 mulMemOfReal tendstoGtAtTop he hz hy hd hu
-  have isOpenMemTarget := matrixLeDist z' (evalIdentity_7 P.1 (fun v => onePointAlgebraicClosure (N v : ZMod P.1)) u (onePointSubfield_2 t)) x
+  have argumentInProof_479 := matrixLeDist z' (evalIdentity_7 P.1 (fun v => onePointAlgebraicClosure (N v : ZMod P.1)) u (onePointSubfield_2 t)) x
   have cs := (abs_le.1 (matrixLeMul x.shiftByNegFirstMoment z'.shiftByNegFirstMoment)).2
   have c₂ := mul_le_mul_of_nonneg_left ((L2Filtration.rBound_2 hm _).trans_eq hr) (valueNonneg x.shiftByNegFirstMoment)
   rw [L2Filtration.matrixIdentity_23 hm, mean, mul_zero, sub_zero, matrixIdentity] at cs
-  rw [hr, dist_comm, matrixIdentity] at isOpenMemTarget
+  rw [hr, dist_comm, matrixIdentity] at argumentInProof_479
   linarith [mul_le_mul_of_nonneg_left hx tendstoGtAtTop.le]
 end Pair
 
@@ -82,10 +82,10 @@ theorem isIrreducibleGt {y : A.M.F} {ρ : ℕ} (fin : A.RangeStepCondition y) (l
   unfold ncardCard
   split_ifs
   · exact ⟨y, ⟨fin, lab, by simp⟩, by simp⟩
-  · obtain ⟨y', f, l, d, isOpenMemTarget⟩ := A.supportMonomialLeDist fin lab.existsComputableEffectiveCase 2⁻¹
+  · obtain ⟨y', f, l, d, argumentInProof_479⟩ := A.supportMonomialLeDist fin lab.existsComputableEffectiveCase 2⁻¹
     refine ⟨y', ⟨f, l.mono (Nat.succ_le_of_lt
         (Nat.lt_of_le_of_lt (Nat.ceil_le.2 ?_) (Nat.sub_one_lt (n := ρ) (by omega)))),
-      d⟩, isOpenMemTarget⟩
+      d⟩, argumentInProof_479⟩
     have : (4 : ℝ) ≤ ρ := by exact_mod_cast hρ
     rw [Nat.cast_sub (by omega)]
     push_cast
@@ -226,7 +226,7 @@ private theorem cardMembershipGtSingle (hB : BaseLiftCondition) (hD : LiftSingle
     have hz2 : 2 ^ p * (10 * L.x) ≤ z / 2 := by rw [pow_succ] at hz; linarith
     have hm : ((LiftData.finInf z : ℕ) : ℝ) ≤ Real.exp (z / 2) :=
       Nat.floor_le (Real.exp_pos _).le
-    have differentiableOnEqExp : Real.log (LiftData.finInf z) ≤ z / 2 := by
+    have argumentInProof_397 : Real.log (LiftData.finInf z) ≤ z / 2 := by
       rcases Nat.eq_zero_or_pos (LiftData.finInf z) with h | h
       · rw [h, Nat.cast_zero, Real.log_zero]; linarith
       · calc Real.log (LiftData.finInf z) ≤ Real.log (Real.exp (z / 2)) :=
@@ -329,7 +329,7 @@ theorem mulIdentity_426 (N : ℕ) (y : A.M.F) : A.D ((N : ℝ≥0) • y) = N * 
   rw [L2Filtration.natAbsEqX] at e
   rw [e, NNReal.coe_natCast]
 
-theorem isometryDistEqEq_3 (g : subgroupEquiv) (y : A.M.F) : radius (A.toMassActSubmoduleSystemChainData.actFiltration g y).shiftByNegFirstMoment = radius y.shiftByNegFirstMoment := by
+theorem isometryDistEqEq_3 (g : mixedRenamingGroup) (y : A.M.F) : radius (A.toMassActSubmoduleSystemChainData.actFiltration g y).shiftByNegFirstMoment = radius y.shiftByNegFirstMoment := by
   have e : (A.toMassActSubmoduleSystemChainData.actFiltration g y).shiftByNegFirstMoment = A.toMassActSubmoduleSystemChainData.actFiltration g y.shiftByNegFirstMoment := by
     rw [L2Filtration.shiftByNegFirstMoment, A.toMassActSubmoduleSystemChainData.subgroupEquivMatrixEq]; rfl
   rw [e, RadialMetricAction.radius, RadialMetricAction.radius, ← (A.toMassActSubmoduleSystemChainData.isometryInProof_2 g).dist_eq y.shiftByNegFirstMoment 0,
@@ -346,26 +346,26 @@ private theorem divLeSelfValuePosLe_2 : K.S.lamBinEntropy ≤ K.D₀ :=
 
 private theorem hcMono {c : ℕ} {y : A.M.F} (hy : K.SubmoduleCondition_8 c y) (hc : c ≤ K.Q ^ 200) :
     K.S.SubmoduleCondition y := by
-  obtain ⟨xEqZero, hI, hD⟩ := hy
+  obtain ⟨argumentInProof_444, hI, hD⟩ := hy
   have hc' : (c : ℝ) ≤ (K.Q : ℝ) ^ 200 := by exact_mod_cast hc
   have realInProof_37 : (1 : ℝ) ≤ K.ρ := by exact_mod_cast h.matrixZModEqPow
-  refine ⟨xEqZero, hI.mono ((Nat.mul_le_mul_right _ hc).trans h.low.1), hD.trans ?_⟩
+  refine ⟨argumentInProof_444, hI.mono ((Nat.mul_le_mul_right _ hc).trans h.low.1), hD.trans ?_⟩
   calc (c : ℝ) * K.D₀ ≤ (K.Q : ℝ) ^ 200 * K.D₀ := mul_le_mul_of_nonneg_right hc' h.valuePos_12.le
     _ ≤ (K.Q : ℝ) ^ 200 * K.ρ * K.D₀ :=
         mul_le_mul_of_nonneg_right (le_mul_of_one_le_right (h.powStrictBound_2 200).le realInProof_37) h.valuePos_12.le
     _ ≤ K.S.TrdegOverCondition := h.low.2.1
 
 private theorem ackBoundCastNonneg {y : A.M.F} (hy : K.SubmoduleSubmoduleConditionCondition y) : K.S.SubmoduleCondition y := by
-  obtain ⟨xEqZero, hI, hD⟩ := hy
+  obtain ⟨argumentInProof_444, hI, hD⟩ := hy
   have ackBound_4 : (0 : ℝ) ≤ K.ρ := Nat.cast_nonneg _
   have q : K.Q ^ 10 ≤ K.Q ^ 200 := Nat.pow_le_pow_right (by have := h.hLe_4; omega) (by norm_num)
-  refine ⟨xEqZero, hI.mono ((Nat.mul_le_mul_right _ q).trans h.low.1), hD.trans ?_⟩
+  refine ⟨argumentInProof_444, hI.mono ((Nat.mul_le_mul_right _ q).trans h.low.1), hD.trans ?_⟩
   calc (K.Q : ℝ) ^ 10 * K.ρ * K.D₀ ≤ (K.Q : ℝ) ^ 200 * K.ρ * K.D₀ :=
         mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (h.relLe (by norm_num)) ackBound_4)
           h.valuePos_12.le
     _ ≤ K.S.TrdegOverCondition := h.low.2.1
 
-private theorem valuePosAckBound (transfer : HeightTransferImpl) : LowMidMonoBotData K := by
+private theorem valuePosAckBound (transfer : ReductionTransfer) : LowMidMonoBotData K := by
   have D0Impl := h.valuePos_12
   have ackBound_4 : (0 : ℝ) ≤ K.ρ := Nat.cast_nonneg _
   have realInProof_37 : (1 : ℝ) ≤ K.ρ := by exact_mod_cast h.matrixZModEqPow
@@ -374,56 +374,56 @@ private theorem valuePosAckBound (transfer : HeightTransferImpl) : LowMidMonoBot
     ?smul, ?cardGt_2, ?step, ?ind, ?zero⟩
   case mid =>
     intro c y hy hc
-    obtain ⟨xEqZero, hI, hD⟩ := hy
+    obtain ⟨argumentInProof_444, hI, hD⟩ := hy
     have hc' : (c : ℝ) ≤ (K.Q : ℝ) ^ 10 := by exact_mod_cast hc
-    refine ⟨xEqZero, hI.mono (Nat.mul_le_mul_right _ hc), hD.trans ?_⟩
+    refine ⟨argumentInProof_444, hI.mono (Nat.mul_le_mul_right _ hc), hD.trans ?_⟩
     calc (c : ℝ) * K.D₀ ≤ (K.Q : ℝ) ^ 10 * K.D₀ := mul_le_mul_of_nonneg_right hc' D0Impl.le
       _ ≤ (K.Q : ℝ) ^ 10 * K.ρ * K.D₀ :=
           mul_le_mul_of_nonneg_right (le_mul_of_one_le_right (h.powStrictBound_2 10).le realInProof_37) D0Impl.le
   case mono =>
     intro c c' y hy hcc
-    obtain ⟨xEqZero, hI, hD⟩ := hy
-    exact ⟨xEqZero, hI.mono (Nat.mul_le_mul_right _ hcc),
+    obtain ⟨argumentInProof_444, hI, hD⟩ := hy
+    exact ⟨argumentInProof_444, hI.mono (Nat.mul_le_mul_right _ hcc),
       hD.trans (mul_le_mul_of_nonneg_right (by exact_mod_cast hcc) D0Impl.le)⟩
   case mv =>
-    intro g y xEqZero
-    have hD : A.D (g • y) = A.D y := A.actNatAbsEq g xEqZero
+    intro g y argumentInProof_444
+    have hD : A.D (g • y) = A.D y := A.actNatAbsEq g argumentInProof_444
     refine ⟨hD, ArithmeticCondition_8.isometryDistEqEq_3 g y, fun c hy => ?_, fun hy => ?_, fun hy => ?_⟩
     · obtain ⟨-, hI, hDy⟩ := hy
-      exact ⟨xEqZero.valuationStrictBound g, TransIsBigOCeilLtAddOneTheory.mapTopMapBot hI g, hD ▸ hDy⟩
+      exact ⟨argumentInProof_444.valuationStrictBound g, TransIsBigOCeilLtAddOneTheory.mapTopMapBot hI g, hD ▸ hDy⟩
     · obtain ⟨-, hI, hDy⟩ := hy
-      exact ⟨xEqZero.valuationStrictBound g, TransIsBigOCeilLtAddOneTheory.mapTopMapBot hI g, hD ▸ hDy⟩
+      exact ⟨argumentInProof_444.valuationStrictBound g, TransIsBigOCeilLtAddOneTheory.mapTopMapBot hI g, hD ▸ hDy⟩
     · obtain ⟨-, hI, hDy⟩ := hy
-      exact ⟨xEqZero.valuationStrictBound g, TransIsBigOCeilLtAddOneTheory.mapTopMapBot hI g, hD ▸ hDy⟩
+      exact ⟨argumentInProof_444.valuationStrictBound g, TransIsBigOCeilLtAddOneTheory.mapTopMapBot hI g, hD ▸ hDy⟩
   case box =>
     intro c c' y y' hy hy' hcc
     have q : K.Q ^ 60 ≤ K.Q ^ 200 := Nat.pow_le_pow_right (by have := h.hLe_4; omega) (by norm_num)
     have hc : c ≤ K.Q ^ 200 := by omega
     have hc' : c' ≤ K.Q ^ 200 := by omega
     have hB := (transfer K.S y y' (h.hcMono hy hc) (h.hcMono hy' hc')).1
-    obtain ⟨xEqZero, hI, hD⟩ := hy
+    obtain ⟨argumentInProof_444, hI, hD⟩ := hy
     obtain ⟨closeInProof, hI', hD'⟩ := hy'
-    refine ⟨xEqZero.box closeInProof, (hI.box hI').mono ?_, ?_⟩
+    refine ⟨argumentInProof_444.box closeInProof, (hI.box hI').mono ?_, ?_⟩
     · rw [← add_mul]
       exact Nat.mul_le_mul_right _ (Nat.le_succ _)
     push_cast
     linarith
   case smul =>
     intro N c y hy
-    obtain ⟨xEqZero, hI, hD⟩ := hy
-    refine ⟨xEqZero.smul _, by rw [mul_assoc]; exact hI.smul N, ?_⟩
+    obtain ⟨argumentInProof_444, hI, hD⟩ := hy
+    refine ⟨argumentInProof_444.smul _, by rw [mul_assoc]; exact hI.smul N, ?_⟩
     rw [ArithmeticCondition_8.mulIdentity_426, Nat.cast_mul, mul_assoc]
     exact mul_le_mul_of_nonneg_left hD (Nat.cast_nonneg N)
   case cardGt_2 =>
     intro y hy
-    obtain ⟨xEqZero, hI, hD⟩ := hy
-    refine ⟨xEqZero.smul _, (hI.smul K.k).mono (by rw [one_mul]; exact h.nodes.2.1), ?_⟩
+    obtain ⟨argumentInProof_444, hI, hD⟩ := hy
+    refine ⟨argumentInProof_444.smul _, (hI.smul K.k).mono (by rw [one_mul]; exact h.nodes.2.1), ?_⟩
     rw [Nat.cast_one, one_mul, ArithmeticCondition_8.mulIdentity_426]
     exact (mul_le_mul_of_nonneg_left hD (Nat.cast_nonneg _)).trans h.nodes.2.2.1
   case step =>
     intro c y l hy
-    obtain ⟨xEqZero, hI, hD⟩ := hy
-    exact ⟨xEqZero.2 l, (K.S.bGt.box.step y _ l xEqZero hI).trans hD⟩
+    obtain ⟨argumentInProof_444, hI, hD⟩ := hy
+    exact ⟨argumentInProof_444.2 l, (K.S.bGt.box.step y _ l argumentInProof_444 hI).trans hD⟩
   case ind =>
     intro N T x hT hdegImpl hN hx
     have hOneLeLog := h.hcMono hx (h.oneLePow 200)

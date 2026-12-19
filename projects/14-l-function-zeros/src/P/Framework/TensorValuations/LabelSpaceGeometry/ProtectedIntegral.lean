@@ -159,7 +159,7 @@ theorem MemExpCondition.univValueNonneg (hT : Integral T) (h0 : T ≠ 0)
     · exact_mod_cast hl
   have hlm : (l : ℝ) * m + r ≤ 2 * l * m := by nlinarith
   have hLmNonneg : (0 : ℝ) ≤ l * m := by positivity
-  have detEqFromCols : ∀ θ, CardAccCondition θ (Real.exp (-(4 * m * C) * l))
+  have argumentInProof_458 : ∀ θ, CardAccCondition θ (Real.exp (-(4 * m * C) * l))
       (Real.exp (η / 3 * n) * Real.exp (η / 3 * n)) (Real.exp (expLeY T * n)) (tensorPower l (tensorPower m S))
       (tensorPower n T) := fun θ => by
     obtain ⟨J₁, hJ₁, hB⟩ := hA l (by rw [hnn]; nlinarith) θ
@@ -186,7 +186,7 @@ theorem MemExpCondition.univValueNonneg (hT : Integral T) (h0 : T ≠ 0)
       (pow_le_pow_right₀ (le_add_of_nonneg_left (Nat.cast_nonneg _)) hr.le)
   have hN : (c + 1) ^ m ≤ η / 3 * ((l * m + r : ℕ) : ℝ) :=
     ((div_le_iff₀ hProtected).1 hN2).trans_eq (by rw [hnn]; ring)
-  refine (cardAcc_2 detEqFromCols θ).mono ?_ ((mul_le_mul_of_nonneg_right (hcrImpl.trans
+  refine (cardAcc_2 argumentInProof_458 θ).mono ?_ ((mul_le_mul_of_nonneg_right (hcrImpl.trans
     (hN.trans (expBound_9 _))) (by positivity)).trans_eq ?_) le_rfl
   · refine (mul_le_mul_of_nonneg_right (hcrImpl.trans (hN1.trans (expBound_9 _)))
       (Real.exp_pos _).le).trans ?_

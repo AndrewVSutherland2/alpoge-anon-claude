@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 open CategoryTheory AlgebraicGeometry Additive in
 open Arithmetic.AbelianHeights.AbelianVariety (sectionValue) in
-theorem CanonicalHeights.P.equivFinInProof_2 (top : Arithmetic.AbelianHeights.MatrixSiegelCondition_4) (mem : Arithmetic.AbelianHeights.Dual.AllVarietiesOccurInFamilies) : CanonicalHeights.GroundNumberFieldCondition_28 := by
+theorem CanonicalHeights.P.equivFinInProof_2 (top : Arithmetic.AbelianHeights.ThetaNullHeightBound) (mem : Arithmetic.AbelianHeights.Dual.AllVarietiesOccurInFamilies) : CanonicalHeights.GroundNumberFieldCondition_28 := by
   intro K _ A
   refine ⟨?_, (mem K A).2.imp fun _ h => h.1⟩
   let X : GaloisIsCommMonObjOfIsProperOfTheory.OverSpecGrpGaloisData K := ⟨A.toOver, A.grp, A.proper, A.integral⟩

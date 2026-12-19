@@ -1,6 +1,6 @@
 import P.ExplicitAbelianVarieties.Polarizations.NumberFieldExpCondition3Mono
 import P.ExplicitAbelianVarieties.ThetaHeightBounds.AlgebraicNumbersDistIdentityTable
-import P.ExplicitAbelianVarieties.Polarizations.IsForm
+import P.ExplicitAbelianVarieties.Polarizations.IsNormalizedPeriodMatrix
 import P.ExplicitAbelianVarieties.GoodReduction.LocalRing
 import P.ExplicitAbelianVarieties.Polarizations.ExistsIsUnitDet
 import P.ExplicitAbelianVarieties.Polarizations.AdjointEmbed
@@ -30,7 +30,7 @@ theorem goodCovers {K : intermediateFieldInProof_5} [NumberField K] (A : OverSpe
     matrixNumberField (finrank ℚ K + topologicalKrullDimUnbotD A) (n + finrank ℚ K + (discr K).natAbs) K A _ _
     _ _
     le_self_add le_add_self ⟨by omega, le_add_self⟩ (fun w E l => good w E (by omega)) F.parameterExp
-  obtain ⟨j, mapsToIdentity, pr⟩ := existsMatrixOfReal fac.1
+  obtain ⟨j, argumentInProof_484, pr⟩ := existsMatrixOfReal fac.1
   obtain ⟨t, span⟩ := existsToAddSubgroupToIntSubmodule j (-J _ ℤ)
   replace span :=
     span.mono (le_self_add
@@ -39,9 +39,9 @@ theorem goodCovers {K : intermediateFieldInProof_5} [NumberField K] (A : OverSpe
   obtain ⟨I, -, i⟩ := funPropDual matrixRingAut
   obtain ⟨χ, hχ⟩ := (algebraMapAlgebraicNumbers K).1
   obtain ⟨d, d₀, dual⟩ : ∃ d, 0 < d ∧ MatrixTraceCondition_2 F.complex d := ⟨_, Nat.factorial_pos _,
-    MatrixAddSubgroupCondition.adjointNorm fac F.periodComplex F.kernel mapsToIdentity (MatrixSquareAlternatingBlockData.adjointNorm pr le_add_self span)⟩
+    MatrixAddSubgroupCondition.adjointNorm fac F.periodComplex F.kernel argumentInProof_484 (MatrixSquareAlternatingBlockData.adjointNorm pr le_add_self span)⟩
   obtain ⟨k, k₀, E, hE⟩ : ∃ k, 0 < k ∧ ∃ E, MatrixAlternatingPosDefComplexData F.complex E k := ⟨_, by positivity,
-    MatrixDetCondition_5.existsIsUnitDet (fac.altPos mapsToIdentity (Nat.factorial_ne_zero _)
+    MatrixDetCondition_5.existsIsUnitDet (fac.altPos argumentInProof_484 (Nat.factorial_ne_zero _)
       (f _ j _ _ le_add_self pr span)) (Nat.factorial_ne_zero _) F.periodComplex F.kernel⟩
   obtain ⟨E', hEImpl, inv⟩ :=
     i _ _ F.complex F.law χ E (d + k + Fintype.card (ComplexCarrier (topologicalKrullDimUnbotD A))) le_add_self

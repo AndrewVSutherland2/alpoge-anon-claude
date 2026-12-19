@@ -37,7 +37,7 @@ lemma elimIdentity_21 {k : ℕ} (hJImpl : card J ≤ 2 ^ k) : ∃ (A : Type) (_ 
     (r : J × ((Unit ⊕ submoduleSubmonoidEnd) ⊕ Kv ⊕ Bool × Fin (k + 1)) → _ ⊕ A),
     card A ≤ card J * (card Kv + 2 * k + 2) ∧
     submoduleInProof_14 (card J * (card Kv + 2 * k + 3)) L ∧ (∀ x, SignTypeExactsCondition (L x)) ∧ ∀ x : J × ((Bool ⊕ submoduleSubmonoidEnd) ⊕ Kv) → F,
-      PrImpl x = ∑ a, L (Sum.elim x a) * DeductionImpl fun i => Sum.elim x a (r i) := by
+      PrImpl x = ∑ a, L (Sum.elim x a) * functionalDependenceIndicator fun i => Sum.elim x a (r i) := by
   have hcvImpl : ∀ j, normedFieldEqNorm (valuationLeOne k (Fintype.equivFin J j)) = Fintype.equivFin J j :=
     fun j => kIdentity ((Fin.is_lt _).trans_le hJImpl)
   obtain ⟨e, he, he0⟩ : ∃ e : J → Fin (k + 1) → F, Function.Injective e ∧ ∀ j, e j 0 = 0 :=
@@ -91,7 +91,7 @@ lemma elimIdentity_21 {k : ℕ} (hJImpl : card J ≤ 2 ^ k) : ∃ (A : Type) (_ 
   have own : ∀ b, P b → ∀ j, a j = 1 → ∀ (β : Bool) t,
       (o j = 1 ↔ β) → b (j, .inr (β, t)) = e j t :=
     fun b hb j h β t hβ => ((hb.1 j).2 (β, t)).1 h hβ
-  have statement_eq_proof_type : ∀ b, P b → ∀ i j, M i j →
+  have argumentInProof_159 : ∀ b, P b → ∀ i j, M i j →
       o i = o j → i = j :=
     fun b hb i j m hr => he (funext fun t => by
       rw [← own b hb i m.1 (decide (o i = 1)) t (by simp), matrixInProof_8 b hb i j m,
@@ -114,7 +114,7 @@ lemma elimIdentity_21 {k : ℕ} (hJImpl : card J ≤ 2 ^ k) : ∃ (A : Type) (_ 
     · intro hb
       have other : ∀ i j, M i j →
           o i ≠ o j → j = μ i :=
-        fun i j m hr => statement_eq_proof_type b hb j (μ i) (mtr i j (μ i) m (hμ i m.1).1) (two _ _ _ hr (hμ i m.1).2)
+        fun i j m hr => argumentInProof_159 b hb j (μ i) (mtr i j (μ i) m (hμ i m.1).1) (two _ _ _ hr (hμ i m.1).2)
       refine ⟨funext fun ⟨j, w⟩ => ?_, fun i h => ⟨μ i, (hμ i h).1, (hμ i h).2, fun l m => ?_⟩,
         fun i j m v => ?_⟩
       · rcases w with v | ⟨β, t⟩
@@ -125,7 +125,7 @@ lemma elimIdentity_21 {k : ℕ} (hJImpl : card J ≤ 2 ^ k) : ∃ (A : Type) (_ 
             exact own b hb _ (hμ j h1).1.2.1 β t ((fl _ _ β (hμ j h1).2).2 h2)
           · exact ((hb.1 j).2 (β, t)).2 h1
       · by_cases hr : o i = o l
-        · exact .inl (statement_eq_proof_type b hb i l m hr).symm
+        · exact .inl (argumentInProof_159 b hb i l m hr).symm
         · exact .inr (other i l m hr)
       · have := matrixInProof_8 b hb i j m (.inl v)
         have m1 : a i = 1 := m.1
@@ -172,7 +172,7 @@ lemma elimIdentity_21 {k : ℕ} (hJImpl : card J ≤ 2 ^ k) : ∃ (A : Type) (_ 
         ¬(o i = 1 ↔ prodEvalIdentity.1) ∧ prodEvalIdentity.2 = 0 then 1 else 0,
         fun _ _ => rfl, fun _ _ _ => rfl⟩
     have cls : ∀ b, P b → ∀ j, M i j → j = i :=
-      fun b hb j m => (statement_eq_proof_type b hb i j m (hno j m)).symm
+      fun b hb j m => (argumentInProof_159 b hb i j m (hno j m)).symm
     have hP : ∀ b, P b → P (b + δ) := fun b hb =>
       ⟨fun j => ⟨fun v => by rw [Pi.add_apply, hInlIdentity_5, add_zero]; exact (hb.1 j).1 v,
         fun ⟨β, t⟩ => ⟨fun h1 h2 => by
@@ -216,9 +216,9 @@ lemma elimIdentity_21 {k : ℕ} (hJImpl : card J ≤ 2 ^ k) : ∃ (A : Type) (_ 
     · exact ⟨hTuple_2, by simp, rfl⟩
 lemma submoduleCard_8 {σ : ℕ} (h : card J ≤ 2 ^ σ) :
     submoduleInProof_14 (1000 * card J * (card submoduleSubmonoidEnd + card Kv + 1) * (σ + 1) ^ 2)
-      (DeductionImpl (J := J) (submoduleSubmonoidEnd := submoduleSubmonoidEnd) (Kv := Kv)) :=
+      (functionalDependenceIndicator (J := J) (submoduleSubmonoidEnd := submoduleSubmonoidEnd) (Kv := Kv)) :=
   submoduleInProof_40 (consMvPolynomial _ J submoduleSubmonoidEnd Kv σ (fun x j k => x (j, .inl k)) (fun x j k => x (j, .inr k)) h
-    (fun _ _ => CompCondition.existsArithmeticAbelianHeights _) fun _ _ => CompCondition.existsArithmeticAbelianHeights _) fun x => by simp only [DeductionImpl, funext_iff]
+    (fun _ _ => CompCondition.existsArithmeticAbelianHeights _) fun _ _ => CompCondition.existsArithmeticAbelianHeights _) fun x => by simp only [functionalDependenceIndicator, funext_iff]
 variable {N k τ v b : ℕ}
 lemma submoduleInProof_126 (hJImpl : card J ≤ N) (hN : N ≤ 2 ^ k) (hb : card submoduleSubmonoidEnd + card Kv + 2 * k + 4 ≤ b) :
     submoduleInProof_14 (1002 * (N * b * (k + 1) ^ 2)) (PrImpl (J := J) (submoduleSubmonoidEnd := submoduleSubmonoidEnd) (Kv := Kv)) := by

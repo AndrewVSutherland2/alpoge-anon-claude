@@ -4,7 +4,7 @@ public import P.ResidueBoxFamilies.UniformVariables.AlgebraMapCondition
 public import P.ResidueBoxFamilies.FamilyOperations.Restrict
 public import P.ResidueBoxFamilies.UniformVariables.ActGt
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.BinEntropyLogCondition
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.ZilberPinkHeightsIdentity
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.EntropyDistBound
 public import P.GaussianGeometryEstimates.BoundedFiltrationIntegrals.IsRat
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.MatrixCondition
 public import P.GaloisPrimeEstimates.ScaleParameters.SpanIdentity
@@ -68,8 +68,8 @@ private theorem zModGt_105 {τ : Type} [Fintype τ] [DecidableEq τ]
     {a : τ → ℕ → ℝ → ℝ≥0} {q₁ : τ → ℕ} [∀ i, NeZero (q₁ i)] {Q Q' : τ → ℕ} [∀ i, NeZero (Q i)] [∀ i, NeZero (Q' i)]
     (hQ : Q' = Q) (J' : ∀ i, w.AtTopMeasureCondition sc (Q' i) (a i)) (J : ∀ i, w.AtTopMeasureCondition sc (Q i) (a i))
     (hJImpl : ∀ i, HEq (J' i) (J i)) (y : FamImpl w (∀ i, ZMod (q₁ i))) {ε : ℝ}
-    (h : Le zMod_2 (FamImpl.productSubmodules fun i => (J' i).toNeZeroSubmoduleZModDigitsData.toFamImpl) y ε) :
-    Le zMod_2 (FamImpl.productSubmodules fun i => (J i).toNeZeroSubmoduleZModDigitsData.toFamImpl) y ε := by
+    (h : Le zMod_2 (FamImpl.pi fun i => (J' i).toNeZeroSubmoduleZModDigitsData.toFamImpl) y ε) :
+    Le zMod_2 (FamImpl.pi fun i => (J i).toNeZeroSubmoduleZModDigitsData.toFamImpl) y ε := by
   subst hQ
   have hJJ : J' = J := funext fun i => eq_of_heq (hJImpl i)
   subst hJJ
@@ -82,16 +82,16 @@ private theorem namesZModConditionLe {q : ℕ} [NeZero q] {a : ℕ → ℝ → �
   have hd := hP E (ZModCondition_2.mono hE (by linarith [sc.valuePos_2]))
   have h7 := sc.ω.naturalInProof P errInProof_14
   have hlo : sc.lo ≤ (P : ℝ) := (sc.existsComputableEffectiveCase P errInProof_14).1
-  have hc : radius (w.coneImpl P sc.n a E) ^ 2 = rangeIoi sc.n a a := by
-    rw [← matrixEqPow, w.matrixEqCone P h7 J.of_applyInProof J.of_applyInProof (ZModCondition_2.valuationIdentity_2 hE), coneIdentity_8 w.fueterPolyaConjectureStatement hlo J.supp J.supp]
+  have hc : radius (w.localDigitFiltration P sc.n a E) ^ 2 = rangeIoi sc.n a a := by
+    rw [← matrixEqPow, w.matrixEqCone P h7 J.of_applyInProof J.of_applyInProof (ZModCondition_2.valuationIdentity_2 hE), coneIdentity_8 w.window_spec hlo J.supp J.supp]
   have h0 : rangeIoi sc.n a a = 0 := by
     have : a = fun _ _ => 0 := funext fun m => funext fun μ => ha m μ
     subst this
     simp [rangeIoi]
-  have hc0 : radius (w.coneImpl P sc.n a E) = 0 := by
+  have hc0 : radius (w.localDigitFiltration P sc.n a E) = 0 := by
     rw [h0] at hc
     exact pow_eq_zero_iff (n := 2) (by norm_num) |>.1 hc
-  have hxc : |radius (J.Y X) - radius (w.coneImpl P sc.n a E)| ≤ sc.e := by
+  have hxc : |radius (J.Y X) - radius (w.localDigitFiltration P sc.n a E)| ≤ sc.e := by
     rw [← ArithmeticProofFramework.ArithmeticGaussianGeometry.resIdentity_3 P (J.Y X)]
     exact (abs_dist_sub_le _ _ 0).trans hd
   rw [hc0, sub_zero] at hxc
@@ -127,11 +127,11 @@ private theorem inrIdentity_52 (e : σ ≃ σ₁ ⊕ σ₀) (q : σ → ℕ) (X 
     (zModInl e q X).2 j = X (e.symm (Sum.inr j)) := rfl
 
 def famZMod_19 (e : σ ≃ σ₁ ⊕ σ₀) (y : FamImpl w (∀ i, ZMod (q (e.symm (Sum.inl i))))) : FamImpl w (∀ α, ZMod (q α)) :=
-  comapSubmodule (fun X => (zModInl e q X).1) (zModGt_64 e) y
+  comap (fun X => (zModInl e q X).1) (zModGt_64 e) y
 
 def famZMod_25 (e : σ ≃ σ₁ ⊕ σ₀) (y : FamImpl w (∀ α, ZMod (q α))) :
     FamImpl w (∀ i, ZMod (q (e.symm (Sum.inl i)))) :=
-  push (comapSubmodule (zModInl e q).symm (ResidueGeometry.uniqueApplySymmApply _) y)
+  push (comap (zModInl e q).symm (ResidueGeometry.uniqueApplySymmApply _) y)
 
 variable {p : σ → ℕ → ℝ → ℝ≥0} {lo U δ : ℝ}
 
@@ -266,9 +266,9 @@ theorem inlGt_9 (e : σ ≃ σ₁ ⊕ σ₀) (y : FamImpl w (∀ α, ZMod (q α)
     (d : (∀ i, ZMod (q (e.symm (Sum.inl i)))) × (∀ j, ZMod (q (e.symm (Sum.inr j))))) => zMod_2 a d.1)
     (fun d => bijectiveGt d.1) hfst h3
   have h5 := pushInProof_2 (hMap_290 := zMod_2) (fun _ _ => rfl) h4
-  have hn : CondSuccCondition (push (comapSubmodule (zModInl e Q).symm (FamilyOperations.uniqueApplySymmApply (zModInl e Q).symm)
-      (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)))
-      (FamImpl.productSubmodules fun i => (J (e.symm (Sum.inl i))).toNeZeroSubmoduleZModDigitsData.toFamImpl) 0 := by
+  have hn : CondSuccCondition (push (comap (zModInl e Q).symm (FamilyOperations.uniqueApplySymmApply (zModInl e Q).symm)
+      (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)))
+      (FamImpl.pi fun i => (J (e.symm (Sum.inl i))).toNeZeroSubmoduleZModDigitsData.toFamImpl) 0 := by
     intro X₁ hX₁
     obtain ⟨V, hV, hFilterIdentity⟩ := isRatLeSqrt (∀ j, ZMod (Q (e.symm (Sum.inr j)))) hX₁.1
     have hp : IsUniformLocal (pairVariables X₁ V) :=
@@ -284,17 +284,17 @@ theorem inlGt_9 (e : σ ≃ σ₁ ⊕ σ₀) (y : FamImpl w (∀ α, ZMod (q α)
     have hA0Impl : ∀ j, (fun o => A o (e.symm (Sum.inr j))) = fun o => V o j := fun j => funext fun o =>
       congrArg (fun z => z.2 j) ((zModInl e Q).apply_symm_apply (X₁ o, V o))
     simp only [hA1, hA0Impl] at hsplit
-    have hY : (comapSubmodule (zModInl e Q).symm (FamilyOperations.uniqueApplySymmApply (zModInl e Q).symm)
-        (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y (pairVariables X₁ V) =
+    have hY : (comap (zModInl e Q).symm (FamilyOperations.uniqueApplySymmApply (zModInl e Q).symm)
+        (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y (pairVariables X₁ V) =
         boxSum Finset.univ (fun α => (J α).Y (fun o => A o α)) := rfl
     rw [hY, hsplit]
     set P₁ := boxSum Finset.univ fun i => (J (e.symm (Sum.inl i))).Y fun o => X₁ o i with hP₁
     set P₀ := boxSum Finset.univ fun j => (J (e.symm (Sum.inr j))).Y fun o => V o j with hP₀
-    have hFamIdentity : P₁ = (FamImpl.productSubmodules fun i => (J (e.symm (Sum.inl i))).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y X₁ := rfl
-    have hEvalIdentity_21 : P₀ = (FamImpl.productSubmodules fun j => (J (e.symm (Sum.inr j))).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y V := rfl
-    have hAffineSpaceULift : IsFixedByStabilizer X₁ P₁ := hFamIdentity ▸ (FamImpl.productSubmodules fun i => (J (e.symm (Sum.inl i))).toNeZeroSubmoduleZModDigitsData.toFamImpl).fix X₁ hX₁
-    have hSubmoduleMatrixEqFam_3 : IsFixedByStabilizer V P₀ := hEvalIdentity_21 ▸ (FamImpl.productSubmodules fun j => (J (e.symm (Sum.inr j))).toNeZeroSubmoduleZModDigitsData.toFamImpl).fix V hV
-    have hFamIdentity_19 : P₀.firstMoment = 0 := hEvalIdentity_21 ▸ (FamImpl.productSubmodules fun j => (J (e.symm (Sum.inr j))).toNeZeroSubmoduleZModDigitsData.toFamImpl).mean V hV
+    have hFamIdentity : P₁ = (FamImpl.pi fun i => (J (e.symm (Sum.inl i))).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y X₁ := rfl
+    have hEvalIdentity_21 : P₀ = (FamImpl.pi fun j => (J (e.symm (Sum.inr j))).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y V := rfl
+    have hAffineSpaceULift : IsFixedByStabilizer X₁ P₁ := hFamIdentity ▸ (FamImpl.pi fun i => (J (e.symm (Sum.inl i))).toNeZeroSubmoduleZModDigitsData.toFamImpl).fix X₁ hX₁
+    have hSubmoduleMatrixEqFam_3 : IsFixedByStabilizer V P₀ := hEvalIdentity_21 ▸ (FamImpl.pi fun j => (J (e.symm (Sum.inr j))).toNeZeroSubmoduleZModDigitsData.toFamImpl).fix V hV
+    have hFamIdentity_19 : P₀.firstMoment = 0 := hEvalIdentity_21 ▸ (FamImpl.pi fun j => (J (e.symm (Sum.inr j))).toNeZeroSubmoduleZModDigitsData.toFamImpl).mean V hV
     rw [boxMidIdentityEq, projectionToBaseCongrMatrixEq hFilterIdentity (ExportDependsOnTheory.submoduleInjectiveSubmodule X₁) (matrixCondition_2 hFamIdentity_19) hSubmoduleMatrixEqFam_3 hAffineSpaceULift,
       ENNRealIsDenseTheory.uIdentity_4 hAffineSpaceULift, ← hFamIdentity, dist_self]
   have h6Impl := actInProof (actInProof_3 h5 hn) (le_of_eq (by ring : δ * √(Fintype.card σ) + 2 * 0 = δ * √(Fintype.card σ)))

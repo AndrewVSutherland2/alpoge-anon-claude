@@ -140,11 +140,11 @@ open SiegelOptimalBounds (E Le)
 theorem analyticAtGtSym_5 {g r : ℕ} (z : submoduleInProof_9 (g + r)) : AnalyticAt ℂ (fun z : submoduleInProof_9 (g + r) => isTranscendenceBasisEqTrdeg (rankLeMinpoly (sym z))) z :=
   analyticAt_pi_iff.2 fun _ => analyticAtGtSym analyticAt_id _ _
 
-theorem nMembership_4 {g r : ℕ} {T : Pt (g + r)} (h : T.IsSymm) : isTranscendenceBasisEqTrdeg (rankLeMinpoly T) ∈ submoduleInProof_11 g ↔ T ∈ detEqUniv g r := by
+theorem nMembership_4 {g r : ℕ} {T : Pt (g + r)} (h : T.IsSymm) : isTranscendenceBasisEqTrdeg (rankLeMinpoly T) ∈ submoduleInProof_11 g ↔ T ∈ upperLeftSiegelDomain g r := by
   rw [submoduleInProof_11, Set.mem_setOf_eq, symIdentity_2 (A := rankLeMinpoly T) (h.submatrix _)]
   exact (and_iff_right h).symm
 
-theorem analyticAtGtSym_2 (coe : TailGtPolynomialCondition) (expSymExp : SubmoduleExpSymCondition) {g r : ℕ} (M : ℕ) {z : submoduleInProof_9 (g + r)} (h : sym z ∈ detEqUniv g r) (k : elimAddCases g r M) :
+theorem analyticAtGtSym_2 (coe : TailGtPolynomialCondition) (expSymExp : SubmoduleExpSymCondition) {g r : ℕ} (M : ℕ) {z : submoduleInProof_9 (g + r)} (h : sym z ∈ upperLeftSiegelDomain g r) (k : elimAddCases g r M) :
     AnalyticAt ℂ (fun z => OptimalSubvarieties.co M (sym z) k) z := by
   have m : ∀ (n : ℕ) (e : Fin n → Fin (g + r)) (i : Fin n), AnalyticAt ℂ
       (fun z : submoduleInProof_9 (g + r) => ((sym z).submatrix e (Fin.natAdd g) *ᵥ valuationStrictBound k.1) i) z := fun n e i =>
@@ -165,13 +165,13 @@ theorem submonoidValuePos (casesOnInProof_4 : SubmoduleSubmoduleExtCondition) (p
     ((SiegelOptimalBounds.monotoneNatOfLeSuccXBoundLe (by norm_num) M).trans finiteTypeEqSpec.1) finiteTypeEqSpec.2
   obtain ⟨F, f1, f2⟩ := mvPolynomialEqZero_16 (Set.range f)
   obtain ⟨F', q1Impl, q2Impl⟩ := mvPolynomialEqZero_16 (Set.range Q)
-  have hAckBound : SiegelOptimalBounds.ContainsSpecialLinearImpl (E 8 R) := (lv.arithmeticAllDegreesForm_3.mono ((SiegelOptimalBounds.rBound 95 M).trans finiteTypeEqSpec.1)).E 8
+  have hAckBound : SiegelOptimalBounds.IsLarge (E 8 R) := (lv.arithmeticAllDegreesForm_3.mono ((SiegelOptimalBounds.rBound 95 M).trans finiteTypeEqSpec.1)).E 8
   have reindexFromBlocks : E 8 R ≤ E 9 R := SiegelOptimalBounds.monotoneNatOfLeSuccXBoundLe (by norm_num) R
   generalize E 8 R = b at c1 c2 dvdRflMk htFinrankBound hAckBound reindexFromBlocks
   generalize E 9 R = b' at hc reindexFromBlocks
   obtain ⟨X, x1, x2Impl, valuePos_6⟩ : ∃ X, δ + e + Fintype.card ι + b' ≤ X ∧ 2 * (δ * b) ≤ X ∧
       SiegelOptimalBounds.iteratedTower (Fintype.card ι + 14 + 11) X = SiegelOptimalBounds.iteratedTower (Fintype.card ι + 40) (δ + e + Fintype.card ι + b') :=
-    ⟨SiegelOptimalBounds.iteratedTower 15 _, SiegelOptimalBounds.xBound _ _, (Le.mul Le.ackBound (Le.mul (j := 13) (Le.subInProof_2 (by omega)) (Le.subInProof_2 (by omega))))
+    ⟨SiegelOptimalBounds.iteratedTower 15 _, SiegelOptimalBounds.xBound _ _, (Le.mul Le.of_le_65536 (Le.mul (j := 13) (Le.subInProof_2 (by omega)) (Le.subInProof_2 (by omega))))
       (hAckBound.mono (by omega)), SiegelOptimalBounds.addIdentity_19 _ _ _⟩
   have subIsSymm : ∀ t, sym (isTranscendenceBasisEqTrdeg (τ t)) = τ t := fun t => symIdentity_2 (ofNatCond_2 t).1.1
   choose k k3 k4 using fun n : F => show ∃ k ≤ δ, n.1.IsHomogeneous k by
@@ -213,7 +213,7 @@ theorem submonoidValuePos (casesOnInProof_4 : SubmoduleSubmoduleExtCondition) (p
   obtain ⟨q, hq, rfl⟩ := Finset.mem_image.1 a2
   have s0 : sym (ζ 0) = p := by rw [continuousLinearMapInProof, subIsSymm, ht p hp]
   obtain ⟨T, d', b1Impl, b2Impl, b3Impl, b4Impl, pointSubmoduleLePow, phiInProof, phiInProof_2⟩ := OptimalSubvarieties.subringConditionYPairCondition.mvPolynomialNeMetric (d₀ := v q) (p := p)
-    (Q := fun d T => T ∈ detEqUniv g r ∧ (∀ k, eval (OptimalSubvarieties.co M T) (f k) = 0) ∧ ∀ l, eval (Sum.elim d (padicIntIffValuation T)) (Q l) = 0)
+    (Q := fun d T => T ∈ upperLeftSiegelDomain g r ∧ (∀ k, eval (OptimalSubvarieties.co M T) (f k) = 0) ∧ ∀ l, eval (Sum.elim d (padicIntIffValuation T)) (Q l) = 0)
     ⟨d, fun s => sym (ζ s), g1, analyticAtGtSym g2, s0, by rw [subgroupInProof_2, ht q hq], fun h => decayLog (h.mono fun s e =>
       (vEqW (e.trans s0.symm)).trans continuousLinearMapInProof), (liftExistsNatGe.and (((analyticAtGtSym_5 _).comp g2).continuousAt.eventually_mem
         ((hValuationSubringGtPowerSeries g).1.mem_nhds ((nMembership_4 (symIdentity_13 _)).2 (s0 ▸ (hS p hp).1.1))))).mono fun s h =>

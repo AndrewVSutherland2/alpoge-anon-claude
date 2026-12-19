@@ -56,12 +56,12 @@ theorem mvPolynomialLtPow (hΓ : MvPolynomialCardCondition_11 Γ) {ι : Type} [F
   have hJ0Impl : (0 : ℝ) ≤ J := by linarith
   have hFinrankIdentity : ∀ y : F, (sizeMax F J).size y ≤ Γ^[i] b → ht y ≤ ((Γ^[i + 2] b : ℕ) : ℝ) * J := fun y hy => by
     rw [sizeMaxIffMax, max_eq_right hJImpl] at hy
-    exact hy.trans (mul_le_mul_of_nonneg_right (Nat.cast_le.2 (hG.powLeSize (by omega) le_rfl)) hJ0Impl)
+    exact hy.trans (mul_le_mul_of_nonneg_right (Nat.cast_le.2 (hG.iterate_mono (by omega) le_rfl)) hJ0Impl)
   have hs : Γ (Γ^[i + 2] b) = Γ^[i + 3] b := (Function.iterate_succ_apply' Γ (i + 2) b).symm
   have hpf : PrimeSubfieldCondition_8 I z β' (Γ^[i + 2] b) := by
     refine PrimeSubmoduleCondition_6.mvPolynomialIdeal_7 (Z := fun f => Ideal.Quotient.mk I '' Z f) ?_ ?_
     · intro p _ hp x₀
-      obtain ⟨Φ, mvPowerSeriesConstantCoeff_4, hΦ⟩ := idealSpan_48.mono (hG.powLeSize (by omega) le_rfl) p hp x₀
+      obtain ⟨Φ, mvPowerSeriesConstantCoeff_4, hΦ⟩ := idealSpan_48.mono (hG.iterate_mono (by omega) le_rfl) p hp x₀
       exact ⟨Φ, mvPowerSeriesConstantCoeff_4, fun f => by dsimp only; rw [hX (β' f) (β f) (hβ f).1 (hβ' f).symm]; exact hΦ f⟩
     · rintro f _ ⟨r, hr, rfl⟩
       obtain ⟨l, hl⟩ := (hZImpl f r hr).2.1
@@ -130,12 +130,12 @@ theorem insertRangeLt (hΓ : MvPolynomialCardCondition_11 Γ) {i b : ℕ} (hb : 
       have e : MvPolynomial.aeval (Subtype.val : L → F) (β₀ f) = β f := hHliftMvPolynomial f
       rw [e]
       exact ⟨hG.up (hSStrictBound f) (by omega), ⟨⟨β f, hMulMemLattice_3 f⟩, rfl⟩, hG.up (hβ f) (by omega), hβ₀ f⟩)
-    ((idealSpan_48 _ (Ideal.Quotient.mk _) ((idealQuotient_7 _ _).mono (hG.powLeSize (by omega) le_rfl))).mono
-      (hG.powLeSize (by omega) le_rfl))
+    ((idealSpan_48 _ (Ideal.Quotient.mk _) ((idealQuotient_7 _ _).mono (hG.iterate_mono (by omega) le_rfl))).mono
+      (hG.iterate_mono (by omega) le_rfl))
     u w (hD.trans hdivImpl) (fun l r hr => hw l _ (hmem _ r hr))
     fun v r hr => (hu v _ (hmem _ r hr)).trans (Real.exp_le_exp.2 hdivImpl)
   have e : (fun f => MvPolynomial.aeval (Subtype.val : L → F) (β₀ f)) = β := funext hHliftMvPolynomial
   rw [e] at key
-  exact key.trans_le (div_le_div_of_nonneg_left hJ0Impl (Nat.cast_pos.2 hb) (Nat.cast_le.2 (hG.bLePow _ b)))
+  exact key.trans_le (div_le_div_of_nonneg_left hJ0Impl (Nat.cast_pos.2 hb) (Nat.cast_le.2 (hG.le_iterate _ b)))
 
 end Arithmetic.CurveReduction

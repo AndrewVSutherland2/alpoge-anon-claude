@@ -6,8 +6,8 @@ set_option autoImplicit false
 noncomputable section
 namespace PureShimura.H.OfRealHomEqCoeDiagonalMulVecSingleTheory
 open Matrix PureShimura.L PureShimura.AdelicGaloisAction.CastAddHomCompLeftTheory PureShimuraBounds.H.G
-theorem mulIdentityDet (D : Dt) : mulIdentity_331 D (((isKillingDistinct D.L ℤ).det.natAbs + 3) * D.n) := fun U V y N sqrtInProof oLeToSubring le id pf totalDegreeIffEval => by
-  obtain ⟨v, idealSpan⟩ := AdelicGaloisAction.existsSingleMatrixIff totalDegreeIffEval
+theorem mulIdentityDet (D : Dt) : mulIdentity_331 D (((killingMatrix D.L ℤ).det.natAbs + 3) * D.n) := fun U V y N sqrtInProof oLeToSubring le id pf argumentInProof_518 => by
+  obtain ⟨v, idealSpan⟩ := AdelicGaloisAction.existsSingleMatrixIff argumentInProof_518
   obtain ⟨M, w, finrankEqSubmodule⟩ := existsCastEqZeroSubmoduleMembership oLeToSubring
   have M0 : (M : ℝ) ≠ 0 := (AdelicGaloisAction.LeAddOneMapMonoTheory.valuationBound_7 finrankEqSubmodule).ne'
   have E : diagonalFMembership D (submoduleInProof_2 U) N (cardIdentity_2 v) := ⟨AdelicGaloisAction.LeAddOneMapMonoTheory.valuationEqOne_3 idealSpan, fun a _ m => AdelicGaloisAction.LeAddOneMapMonoTheory.subInProof_7 idealSpan a m, wEqZero_2 sqrtInProof⟩
@@ -37,12 +37,12 @@ theorem mulIdentityDet (D : Dt) : mulIdentity_331 D (((isKillingDistinct D.L ℤ
     rw [mulVec_single_one, single_one_dotProduct] at k
     exact (SiegelModularVarieties.MapTraceTraceTheory.isIntegralAlgebraMap _ p _ c (rtImpl _)).imp fun _ e => e.trans k.symm
   choose g hg using gi
-  have mulLeCast : cardIdentity_2 (isKillingDistinct D.L ℤ) = isKillingDistinct D.L ℝ := rfl
-  obtain ⟨t1, t2, t3Impl, univPiFinset⟩ := sMemEval sqrtInProof oLeToSubring le id pf (T := cardIdentity_2 ((isKillingDistinct D.L ℤ).adjugate * of g)) (d := (isKillingDistinct D.L ℤ).det)
+  have mulLeCast : cardIdentity_2 (killingMatrix D.L ℤ) = killingMatrix D.L ℝ := rfl
+  obtain ⟨t1, t2, t3Impl, univPiFinset⟩ := sMemEval sqrtInProof oLeToSubring le id pf (T := cardIdentity_2 ((killingMatrix D.L ℤ).adjugate * of g)) (d := (killingMatrix D.L ℤ).det)
     (AdelicGaloisAction.LeAddOneMapMonoTheory.valuationBound_7 idealSpan).ne' (((Int.castRingHom ℝ).map_det _).trans_ne (detNeZero D.mem)) E P fun a b => by
       rw [mulVec_mulVec, ← mulLeCast, ← map_mul, ← mul_assoc, mul_adjugate, smul_mul_assoc, one_mul, map_zsmul,
         show cardIdentity_2 (of g) = G from Matrix.ext hg, smul_mulVec, dotProduct_smul, hG, zsmul_eq_mul]
-  generalize (isKillingDistinct D.L ℤ).adjugate * of g = T, (isKillingDistinct D.L ℤ).det = d at t1 t2 t3Impl univPiFinset ⊢
+  generalize (killingMatrix D.L ℤ).adjugate * of g = T, (killingMatrix D.L ℤ).det = d at t1 t2 t3Impl univPiFinset ⊢
   have b2Impl : (2 : ℝ) ≤ N + 2 := le_add_of_nonneg_left N.cast_nonneg
   obtain ⟨N', k, S, n0, n1, -, n2Impl⟩ := SiegelModularVarieties.MapTraceTraceTheory.cardEqMatrix T ((N + 2) ^ (d.natAbs + 2)) (one_le_pow₀ (one_le_two.trans b2Impl))
     fun z hz => by
@@ -64,7 +64,7 @@ theorem mulIdentityDet (D : Dt) : mulIdentity_331 D (((isKillingDistinct D.L ℤ
           ← Pi.single_smul, smul_eq_mul]
       · rw [← Int.cast_abs, ← Nat.cast_natAbs]
         exact (by exact_mod_cast Nat.lt_two_pow_self.le : _ ≤ (2 : ℝ) ^ d.natAbs).trans (by gcongr)
-  have ltOfLeOfNeSubAddCancel : ∀ k c, cardIdentity_2 T ^ k *ᵥ c = 0 → p *ᵥ c = 0 := fun k => by
+  have argumentInProof_482 : ∀ k c, cardIdentity_2 T ^ k *ᵥ c = 0 → p *ᵥ c = 0 := fun k => by
     induction k with
     | zero => exact fun c e => by rw [← one_mulVec c, ← pow_zero (cardIdentity_2 T), e, mulVec_zero]
     | succ k ih => exact fun c e => t2 c (by rw [← t1, ← mulVec_mulVec, ih _ (by rw [mulVec_mulVec, ← pow_succ, e])])
@@ -74,7 +74,7 @@ theorem mulIdentityDet (D : Dt) : mulIdentity_331 D (((isKillingDistinct D.L ℤ
   · rw [mulIdentity_7, map_mul, ← t1, mul_assoc, ← mulVec_mulVec]
     exact P.mem _
   · have e := P.killingFormEqZero (isAdicCompleteIdeal (zeroLocusGt (((N' : ℤ) • (1 : FlipCondition D.n ℤ) - T * S) *ᵥ a))) _ (submoduleMembership m)
-    rw [ltOfLeOfNeSubAddCancel k _ (by rw [mulIdentity_7, mulVec_mulVec, ← map_pow, ← map_mul, n2Impl, map_zero, zero_mulVec]), zero_dotProduct, one_mul,
+    rw [argumentInProof_482 k _ (by rw [mulIdentity_7, mulVec_mulVec, ← map_pow, ← map_mul, n2Impl, map_zero, zero_mulVec]), zero_dotProduct, one_mul,
       TorCondition.mulVecDotProductEq_3, sub_mulVec, smul_mulVec, one_mulVec] at e
     exact (congrArg (· ⬝ᵥ _) (funext fun i => by simp [zeroLocusGt])).trans (Rat.cast_eq_zero.1 e.symm)
 end PureShimura.H.OfRealHomEqCoeDiagonalMulVecSingleTheory

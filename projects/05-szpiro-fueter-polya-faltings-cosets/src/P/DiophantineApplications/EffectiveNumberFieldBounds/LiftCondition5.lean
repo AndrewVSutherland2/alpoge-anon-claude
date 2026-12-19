@@ -19,11 +19,11 @@ open scoped Classical in
 theorem liftCondition_93 : LiftCondition_131 := by
   intro G G' hL hprodImpl hcountImpl g F _ _ τ p hF hp hp0 hph z hsq
   have hG := hL.1
-  have hB : G (g + 4) ≤ G^[5] g := hG.powBoundInProof_4 (hG.addLeMax 4 g)
+  have hB : G (g + 4) ≤ G^[5] g := hG.powBoundInProof_4 (hG.add_le_iterate 4 g)
   have hgB : g + 4 ≤ G (g + 4) := (Nat.le_add_right _ 2).trans (hG.addBound_4 _)
   have expInProof_148 : 16 ≤ G^[5] g :=
     hG.up ((by norm_num : 16 ≤ 1000).trans (hG.powBoundInProof_7 g)) (by norm_num)
-  have hfinalImpl : 16 * G (g + 4) ≤ G' g := hL.le (hG.mulLeMax expInProof_148 hB) (by norm_num)
+  have hfinalImpl : 16 * G (g + 4) ≤ G' g := hL.le (hG.mul_le_iterate_succ expInProof_148 hB) (by norm_num)
   have hMulBound_24 : (g : ℝ) ≤ ((g + 4 : ℕ) : ℝ) := by exact_mod_cast Nat.le_add_right g 4
   have hLieIdentity := isFractionRingDivSurjective F τ
   have hτ : Function.Injective fun i => τ (p i) := τ.injective.comp hp
@@ -69,7 +69,7 @@ theorem liftCondition_93 : LiftCondition_131 := by
   have hMatrixIdentity_4 : ε * ht z ≤ 1 / 5 * ht z := mul_le_mul_of_nonneg_right hLtInProof_11 hh
   have integerInProof_17 : (g : ℝ) + 4 ≤ G (g + 4) := by exact_mod_cast hgB
   have hfin : (16 * G (g + 4) : ℝ) ≤ G' g := by exact_mod_cast hfinalImpl
-  have differentiableOnEqExp := Real.log_two_lt_d9
+  have argumentInProof_397 := Real.log_two_lt_d9
   push_cast at hEquivIdentity_3 hNatDegreeEqHcount hfin
   linarith
 

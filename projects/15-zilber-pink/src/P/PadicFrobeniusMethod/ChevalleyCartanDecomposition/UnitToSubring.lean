@@ -99,7 +99,7 @@ theorem _root_.PureShimuraBounds.subalgebraInProof_2.subgroupEquiv_2 : argInProo
   refine ⟨c, by beta_reduce; omega, by omega, ?_⟩
   clear hT
   refine And.right (a := True) ⟨trivial, fun _ => ⟨((Set.toFinite {w : {w | SubmoduleCenCondition H w} | ∃ (k : Type) (_ : Field k), IsUnit (c.factorial : k) ∧
-    ∃ g g' : FlipCondition n k, SubMatrixRelEqCases H w.1 g g'}).image fun w => D w c e3Impl).toFinset, ?_, fun R _ _ ok g => ?_⟩⟩
+    ∃ g g' : FlipCondition n k, NormalizedMonomialMatrix H w.1 g g'}).image fun w => D w c e3Impl).toFinset, ?_, fun R _ _ ok g => ?_⟩⟩
   · simp only [Set.Finite.mem_toFinset]
     rintro _ ⟨w, a, rfl⟩ i j f
     have z : (c.factorial : ℚ) ≠ 0 := by exact_mod_cast c.factorial_ne_zero
@@ -122,7 +122,7 @@ theorem _root_.PureShimuraBounds.subalgebraInProof_2.subgroupEquiv_2 : argInProo
   obtain ⟨w, w1Impl, s, s', s1, s2⟩ := (γ.map φ).subalgebraEndStep (δ.map φ) (h2 c e2 _ u) (mapMatrixInProof_6 φ h.2) (by rw [← map_mul, e, map_one])
   have t := hD ⟨w, w1Impl⟩ c e3Impl ⟨_, _, u, _, _, s1⟩ R r hr
   have k1Impl := γ.lift (Λ := ⊤) δ φ IsLocalRing.residue_surjective ((t.hm.fderivIdentity t.inv).mul h.2) (Decompositions.mulEqOne_6 (mul_eq_one_comm.1 t.inv) e)
-    (fun _ _ a => (a trivial).elim) (fun _ _ a => (a trivial).elim) (by rwa [map_mul, ← (SubMatrixRelEqCases.toPIdentity (δ.map φ) w1Impl.1 s1 (t.map φ)).2])
+    (fun _ _ a => (a trivial).elim) (fun _ _ a => (a trivial).elim) (by rwa [map_mul, ← (NormalizedMonomialMatrix.toPIdentity (δ.map φ) w1Impl.1 s1 (t.map φ)).2])
   refine ⟨_, ⟨⟨⟨w, w1Impl⟩, ⟨_, _, u, _, _, s1⟩, rfl⟩, _, k1Impl, by rw [← mul_assoc, t.inv, one_mul]⟩, ?_⟩
   rintro _ ⟨⟨⟨v, v1⟩, a, rfl⟩, k, b, rfl⟩
   obtain ⟨k', b1Impl, b2Impl, -⟩ := γ.mulEqOne b
@@ -150,7 +150,7 @@ theorem _root_.PureShimuraBounds.subalgebraInProof_2.rangeFilterEqMul : argInPro
     exact ⟨u, a, s, rangeFilter.N γ.toTwoFamGenSymData b, r⟩
   · obtain ⟨a1, _, a2, -⟩ := γ.gMemRangeFilter a
     obtain ⟨b1Impl, _, b2Impl, -⟩ := γ.gMemRangeFilter b
-    exact γ.statement_eq_proof_type (logBoundDiagonal γ.toTwoFamGenSymData a1) (by simpa only [map_zero] using a2.aevalIff_3 0) b1Impl b2Impl p q e
+    exact γ.eq_of_unipotent_mul_eq_mul_unipotent (logBoundDiagonal γ.toTwoFamGenSymData a1) (by simpa only [map_zero] using a2.aevalIff_3 0) b1Impl b2Impl p q e
   · obtain ⟨r, r1, r2⟩ := γ.submoduleZModEqAlg (Λ := Λ) (hc _ (by omega) _ ok.mvPolynomialIdentity).two
     refine ⟨Finset.univ.image r, Finset.card_image_le.trans (by simp only [Finset.card_univ, Fintype.card_fun, Fintype.card_fin]; omega),
       fun g hg => ?_, fun g hg => ?_⟩
@@ -215,7 +215,7 @@ open Matrix PureShimura.L
 open PureShimuraBounds.subalgebraInProof_2 (argInProof_2 subgroupInProof Sc subgroupBound existsSubgroupNatAbs existsSubgroupIsUnit existsSubgroupIsUnit_2 existsSubgroupIsUnit_3 existsIsUnitFactorial_6 submoduleMemPow)
 open SubgroupZModCondition (SingleSubmoduleSpanCoprimeData)
 open IsLocalRing
-theorem _root_.PureShimuraBounds.subalgebraInProof_2.existsSubgroupIsLocalRing {n l : ℕ} {H : SingleSubmoduleSpanCoprimeData n l} (σ : Std H) {R₀ : ℕ} (hR : PureShimuraBounds.ContainsSpecialLinearImpl R₀) (sz : Sc R₀ H.L) : ∃ c₀ ≤ 2 * subgroupInProof R₀ 3, ∀ c : ℕ, c₀ ≤ c → ∀ (R : Type) [CommRing R] [IsLocalRing R],
+theorem _root_.PureShimuraBounds.subalgebraInProof_2.existsSubgroupIsLocalRing {n l : ℕ} {H : SingleSubmoduleSpanCoprimeData n l} (σ : Std H) {R₀ : ℕ} (hR : PureShimuraBounds.IsLarge R₀) (sz : Sc R₀ H.L) : ∃ c₀ ≤ 2 * subgroupInProof R₀ 3, ∀ c : ℕ, c₀ ≤ c → ∀ (R : Type) [CommRing R] [IsLocalRing R],
     IsUnit (c.factorial : R) → StdIsUnitSepKaData H R ∧ ∀ Λ, SubringIsUnitCondition H R Λ := by
   obtain ⟨c1, _, h1⟩ := existsSubgroupIsUnit_2 σ sz (PureShimuraBounds.subalgebraInProof_2.rBound_8 hR)
   obtain ⟨c2, _ : c2 ≤ subgroupInProof R₀ 3, -, h2⟩ := PureShimuraBounds.subalgebraInProof_2.factorialBound n l H σ R₀ hR sz

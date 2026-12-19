@@ -18,7 +18,7 @@ theorem aevalIdentity_40 {g M : ℕ} (hM : M ≠ 0) (h₄ : 4 ∣ M) {Ω : Matri
     rw [mulIdentity_20 h.1]
     exact mul_ne_zero (Complex.exp_ne_zero _) (b c)⟩
 
-theorem rangeLePow_40 {G : ℕ → ℕ} (hG : ValuationCondition G) {g M k A N : ℕ} (hM : 0 < M) (hk : 0 < k)
+theorem rangeLePow_40 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {g M k A N : ℕ} (hM : 0 < M) (hk : 0 < k)
     (hN : 4 ^ g * (4 * k + 1) = N + 1) :
     systemInProof_2 (rangeInProof_24 (G (g + M + A)) N) ≤ G^[99] (g + M + k + A) := by
   have h4 : k + 1 ≤ 4 ^ k := Nat.lt_pow_self (by norm_num)

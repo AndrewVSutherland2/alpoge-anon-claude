@@ -25,17 +25,17 @@ theorem cardNonneg_7 (h0 : submoduleField) {κ : Type} [Fintype κ] {k : ThetaGa
     simp only [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, nsmul_eq_mul, ← Finset.mul_sum]
     ring
 
-theorem finrankLeArithmeticAction_2 (h0 : submoduleField) (h1 : PolynomialMonicCondition) {M : ℕ} {𝒯} (submoduleInProof_8 : OffMonoBaseVarTData g r M 𝒯) : ∃ a : ℕ, ∀ (T : Pt (g + r)) (k : ThetaGaloisOrbits.snocLast) [NumberField k]
-    y (γ : submoduleAddSubmonoid (g + r)) (X : ℕ), MvPolynomialAevalCondition M T k y → baseVarInProof γ → arithmeticActionImpl γ.1 T ∈ detEqUniv g r → Module.finrank ℚ k + ht y ≤ X →
+theorem finrankLeArithmeticAction_2 (h0 : submoduleField) (h1 : PolynomialMonicCondition) {M : ℕ} {𝒯} (argumentInProof_510 : OffMonoBaseVarTData g r M 𝒯) : ∃ a : ℕ, ∀ (T : Pt (g + r)) (k : ThetaGaloisOrbits.snocLast) [NumberField k]
+    y (γ : submoduleAddSubmonoid (g + r)) (X : ℕ), MvPolynomialAevalCondition M T k y → baseVarInProof γ → arithmeticActionImpl γ.1 T ∈ upperLeftSiegelDomain g r → Module.finrank ℚ k + ht y ≤ X →
       0 ≤ ht y ∧ ∃ k', FiniteDimensionalMvPolynomial M (arithmeticActionImpl γ.1 T) k' (a * X : ℕ) := by
-  obtain ⟨e, e0, finsuppAntidiagIffDegree⟩ := submoduleInProof_8.mono
+  obtain ⟨e, e0, finsuppAntidiagIffDegree⟩ := argumentInProof_510.mono
   refine ⟨e + 2 * Fintype.card (elimAddCases g r M × elimAddCases g r M), fun T k _ y γ X ⟨hT, aevalIdentity_14, hy⟩ hγ hT' hX => ?_⟩
   obtain ⟨π, ζ, z1Impl, -, finsuppAntidiagIffDegree⟩ := finsuppAntidiagIffDegree γ hγ
   obtain ⟨s, -, finsuppAntidiagIffDegree⟩ := finsuppAntidiagIffDegree T hT
   replace finsuppAntidiagIffDegree : ∀ i, ∃ j, co M (arithmeticActionImpl γ.1 T) i = s * ζ j * co M T j := fun i =>
     ⟨(i.1, (π i.1).symm i.2), by rw [← finsuppAntidiagIffDegree, Equiv.apply_symm_apply]⟩
   choose ρ finsuppAntidiagIffDegree using finsuppAntidiagIffDegree
-  obtain ⟨c, hc⟩ := (submoduleInProof_8.off _ hT').2 none
+  obtain ⟨c, hc⟩ := (argumentInProof_510.off _ hT').2 none
   have n1 := mul_ne_zero_iff.1 (finsuppAntidiagIffDegree _ ▸ hc)
   have ne : co M T ≠ 0 := Function.ne_iff.2 ⟨_, n1.2⟩
   have q : ∀ i j, co M (arithmeticActionImpl γ.1 T) i / co M (arithmeticActionImpl γ.1 T) j = ζ (ρ i) / ζ (ρ j) * rtImpl (co M T) (ρ i, ρ j) := fun i j => by
@@ -85,14 +85,14 @@ theorem submoduleSpanMono_3 {U : Submodule ℚ (matrixSymplecticGroup g ℚ)} {X
   fun _ hx => Submodule.span_mono (fun _ h => And.intro h.1 (h.2.imp fun _ h =>
     And.intro (fun i j => by exact_mod_cast (h.2 i j).trans le) h.1.symm)) (h hx)
 
-theorem symplecticGroupSymplecticDet_2 (x : Ext) {γ : submoduleAddSubmonoid (g + r)} (hγ : baseVarInProof γ) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) {N : ℕ}
+theorem symplecticGroupSymplecticDet_2 (x : Ext) {γ : submoduleAddSubmonoid (g + r)} (hγ : baseVarInProof γ) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) {N : ℕ}
     (h : SubmoduleSpanCondition (closedBallMembership ⊥ (arithmeticActionImpl γ.1 T)).toSubmodule N) : TotalDegreeCondition (closedBallMembership ⊥ T) N := by
   obtain ⟨f, -, -, ⟨-, prodEqMul, -, -, sizeInProof, modelInProof_3, -⟩, -⟩ := x
-  have natDegreeEqEval := ((prodEqMul g r).2.2.1 γ hγ).1
-  have u := SymplecticGroup.symplectic_det natDegreeEqEval.1
-  have c := normalizerInProof_2 sizeInProof modelInProof_3 natDegreeEqEval ((modelInProof_3 g r _ natDegreeEqEval).2.2.1 ⊥ T hT)
+  have argumentInProof_493 := ((prodEqMul g r).2.2.1 γ hγ).1
+  have u := SymplecticGroup.symplectic_det argumentInProof_493.1
+  have c := normalizerInProof_2 sizeInProof modelInProof_3 argumentInProof_493 ((modelInProof_3 g r _ argumentInProof_493).2.2.1 ⊥ T hT)
   rw [← (f.hL2 _).1] at c
-  refine ((modelInProof_3 g r _ (modelInProof_3 g r _ natDegreeEqEval).1).2.2.2 (closedBallMembership ⊥ (arithmeticActionImpl γ.1 T)) _ fun A => ?_).1 γ⁻¹ (inv_eq_left_inv (by
+  refine ((modelInProof_3 g r _ (modelInProof_3 g r _ argumentInProof_493).1).2.2.2 (closedBallMembership ⊥ (arithmeticActionImpl γ.1 T)) _ fun A => ?_).1 γ⁻¹ (inv_eq_left_inv (by
     rw [← MumfordTateBounds.T.mulIdentity_12, ← Submonoid.coe_mul, inv_mul_cancel]; exact MumfordTateBounds.T.oneIdentity_5)) N ⟨1, fun j => one_mulVec _,
       h.trans (Submodule.span_mono fun A h => And.intro h.1 (h.2.imp fun B h => And.intro h.1 ?_))⟩
   · refine Iff.trans ?_ (c _).symm

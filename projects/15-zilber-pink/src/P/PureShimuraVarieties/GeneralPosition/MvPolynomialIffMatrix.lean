@@ -43,7 +43,7 @@ theorem polynomialIdentity_2 (addBound_3 : F.LieSubmoduleCondition) (dimInProof_
   obtain ⟨matrixAddBoundGt, evalIdentity, -⟩ := (dimInProof_2 D b y).2 tb
   replace matrixAddBoundGt := matrixAddBoundGt x w
   have c : U ≤ D.cenImpl b := ((dimInProof_2 D U x).2 nInProof_4).2.1.ge.trans (cenBound addBound_3 matrixAddBoundGt.1 p hUBound)
-  have o : ∀ a ∈ b, ∀ z ∈ U, a ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ z = 0 := fun a ha z hz => by
+  have o : ∀ a ∈ b, ∀ z ∈ U, a ⬝ᵥ killingMatrix D.L ℚ *ᵥ z = 0 := fun a ha z hz => by
     have := ((oneLtLog D).2 x w.1).2.2 b evalIdentity _ (submoduleMembership ha) _ (submoduleMembership (c hz))
     rw [lamNeZero_2, TorCondition.mulVecDotProductEq_3] at this
     exact_mod_cast this
@@ -87,16 +87,16 @@ theorem fullEqSingle (re : SubmoduleIsHomogeneousCondition) (leCiSupBddAboveRang
   refine ⟨PP.card + (B * A ^ 2 + 4 + 1) * K, {y | ∃ P ∈ PP, D.KillingFormToSubmoduleCondition P c y}, re, fun y ⟨P, hP, hr⟩ U X tiImpl de => ?_⟩
   obtain ⟨v, hvImpl, idealSpan⟩ := leCiSupBddAboveRangeLe P U y X hr tiImpl.1 de
   obtain ⟨y₁, w, fullEqSingle⟩ := t1 D t U y X v pt tiImpl.1 ⟨de.1, idealSpan⟩
-  choose Q countableAlgebraicNumbers hQ using fun P' => t3Impl P P' y U X (B * (A * X ^ 2) ^ 2) hr tiImpl de
+  choose Q argumentInProof_456 hQ using fun P' => t3Impl P P' y U X (B * (A * X ^ 2) ^ 2) hr tiImpl de
   have tr := hB v (A * X ^ 2) fun p q => by
     exact_mod_cast (hvImpl p q).trans (mul_le_mul_of_nonneg_right (hA P hP) (by positivity))
-  refine ⟨y₁, w, _, fullEqSingle, PP.biUnion Q, (Finset.card_biUnion_le_card_mul _ _ _ fun P' h => (countableAlgebraicNumbers P').trans
+  refine ⟨y₁, w, _, fullEqSingle, PP.biUnion Q, (Finset.card_biUnion_le_card_mul _ _ _ fun P' h => (argumentInProof_456 P').trans
     (Nat.pow_le_pow_right (by omega) (hK P hP P' h))).trans (CountGeneralPositionCondition.finrankLeNcard le_rfl), fun σ u mk => ?_⟩
   obtain ⟨t', x, u', a1, a2, a3, a4Impl⟩ := t2 D _ σ y u U _ y₁ mk tiImpl w fullEqSingle
   obtain ⟨δ, hδ, P', hP', r'⟩ := re x a1.1
   exact ⟨_, Finset.mem_biUnion.2 ⟨P', hP', hQ P' t' x a1 δ hδ a3 (a4Impl ▸ tr) r'⟩, _, ((m0 D (linExpSym C) σ y₁ x u' a2).2.2.1 δ hδ).1⟩
 
-theorem cardBound_62 (lv : F.CanonicalHeightsImpl) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) {γ : memPts D.n} (hγ : γ ∈ D.subMembership 3) {X : ℝ} : mulIdentity D X y y' → mulIdentity D X (arithmeticAction γ y) y' := by
+theorem cardBound_62 (lv : F.MemCongruenceSubgroupIff) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) {γ : memPts D.n} (hγ : γ ∈ D.subMembership 3) {X : ℝ} : mulIdentity D X y y' → mulIdentity D X (arithmeticAction γ y) y' := by
   rintro ⟨U, N, tiImpl, le, de, hN, δ, hδ, w, hw, rfl⟩
   have auImpl := (((lv D 3).1 γ).1 hγ).1
   obtain ⟨-, im, -, cm, t⟩ := mulVecLinArithmeticAction D D _ U y ((lv D 3).2 γ auImpl) tiImpl.1

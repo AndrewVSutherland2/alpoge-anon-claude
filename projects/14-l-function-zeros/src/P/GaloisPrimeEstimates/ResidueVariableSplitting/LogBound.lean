@@ -10,7 +10,7 @@ public import P.GaloisPrimeEstimates.ResidueVariableSplitting.NormLeBoundedConti
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 namespace PairMemDomUpperData
@@ -30,4 +30,4 @@ theorem logBound_99 (p : valuationSubringInProof L) {Γ₁ : Type} {W₁ : Mixed
 
 end PairMemDomUpperData
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

@@ -217,7 +217,7 @@ public theorem imPosModularGroup : PrimeModularGroupCondition_3 := by
     rw [hlr, norm_div, norm_mul, norm_pow, Complex.norm_natCast]
     exact div_le_div₀ (by linarith) hLe_59 (mul_pos hP0 hModularFormIdentity_3)
       (mul_le_mul_of_nonneg_left hModularFormEqBy_2 hP0.le)
-  have differentiableOnEqExp : Real.log A - Real.log 2 - (12 * Real.log p + (Real.log 2 + Real.log B)) ≤
+  have argumentInProof_397 : Real.log A - Real.log 2 - (12 * Real.log p + (Real.log 2 + Real.log B)) ≤
       Real.log ‖matrixModularForm τ (![0, 1] : Fin 2 → ZMod p)‖ := by
     have h := Real.log_le_log (by positivity) hlowImpl
     rw [Real.log_div (div_pos hA0Impl two_pos).ne' (mul_pos hP0 (mul_pos two_pos hB0)).ne',
@@ -225,12 +225,12 @@ public theorem imPosModularGroup : PrimeModularGroupCondition_3 := by
       Real.log_mul two_ne_zero hB0.ne', Real.log_pow] at h
     push_cast at h
     exact h
-  rw [hA, hB, Real.log_exp, Real.log_exp] at differentiableOnEqExp
+  rw [hA, hB, Real.log_exp, Real.log_exp] at argumentInProof_397
   have hLogEqLogNonneg_2 : Real.log 2 ≤ Real.log p := Real.log_le_log (by norm_num) (by linarith)
   have hstepImpl : ((p : ℝ) - 1) * (Real.log (max 1 ‖1728 * c₄ ^ 3 / (c₄ ^ 3 - c₆ ^ 2)‖) - 10) ≤
       ((p : ℝ) - 1) * (2 * π * τ.im) :=
     mul_le_mul_of_nonneg_left (by linarith) (by linarith)
   have hLogIdentity_3 : 0 < Real.log 2 := Real.log_pos (by norm_num)
-  nlinarith [hstepImpl, differentiableOnEqExp, hLogEqLogNonneg_2]
+  nlinarith [hstepImpl, argumentInProof_397, hLogEqLogNonneg_2]
 
 end Corollaries

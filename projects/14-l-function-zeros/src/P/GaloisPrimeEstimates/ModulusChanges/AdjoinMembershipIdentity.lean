@@ -5,7 +5,7 @@ public import P.GaloisPrimeEstimates.ModulusChanges.ModModOfDvd
 
 noncomputable section
 open scoped BigOperators
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.ScHYTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ScHYTheory
 open ArithmeticProofFramework ResidueGeometry ZeroFreeHalfPlane.Field
 
 theorem adjoinMembershipIdentity {O : Type} [CommRing O] {D : Type} [Fintype D] {adjoinMembership v' q : ℕ} [NeZero adjoinMembership] [NeZero v']
@@ -25,4 +25,4 @@ theorem adjoinMembershipIdentity {O : Type} [CommRing O] {D : Type} [Fintype D] 
   rw [hn]
   ring
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.ScHYTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ScHYTheory

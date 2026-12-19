@@ -20,8 +20,8 @@ def ValuationSubringIsHomogeneous : Prop := ∀ (κ : Type) [Fintype κ] d (F : 
     ∀ x ∈ K, x ≠ 0 → |Real.log ‖(ev F)^[l] x‖ - d ^ l * grImpl F d x| ≤ c ∧ grImpl F d (ev F x) = d * grImpl F d x ∧ ∀ a : ℂ, a ≠ 0 → grImpl F d (a • x) = grImpl F d x + Real.log ‖a‖
 abbrev submoduleInProof_39 (r : ℕ) (κ : Type) (l : ℕ) := Fin (r + 1) → κ → Fin (2 ^ l ^ 2) × Fin (2 ^ l ^ 2)
 def CharPPerfectFieldCondition (P : ∀ (_ : NumberFieldFinrankCondition_4) {ι κ : Type} [Fintype ι] [Fintype κ], Ideal (valuationSubringInProof ι) → ℕ → ℕ → (ℕ → κ → valuationSubringInProof ι) → ((ι → ℂ) → ℝ) → Prop) : Prop :=
-  ∀ (A : NumberFieldFinrankCondition_4) (ι κ : Type) [Fintype ι] [Fintype κ] (p : Ideal (valuationSubringInProof ι)) r d (S : ℕ → κ → valuationSubringInProof ι) η g c, elimInr p r → subalgebraInProof_3 A p d S η g c → ContainsSpecialLinearImpl p (S 0) → P A p r d S η
-def ContainsSpecialLinearAevalIdentity_2 : Prop := CharPPerfectFieldCondition fun _ _ _ _ _ p r d S _ => (∀ j, ContainsSpecialLinearImpl p (S j) ∧ ∀ δ, CardSubmoduleCondition (aevalIdentity_2 p (S 0)) r δ → CardSubmoduleCondition (aevalIdentity_2 p (S j)) r (d ^ (j * r) * δ)) ∧
+  ∀ (A : NumberFieldFinrankCondition_4) (ι κ : Type) [Fintype ι] [Fintype κ] (p : Ideal (valuationSubringInProof ι)) r d (S : ℕ → κ → valuationSubringInProof ι) η g c, elimInr p r → subalgebraInProof_3 A p d S η g c → IsBigSystem p (S 0) → P A p r d S η
+def ContainsSpecialLinearAevalIdentity_2 : Prop := CharPPerfectFieldCondition fun _ _ _ _ _ p r d S _ => (∀ j, IsBigSystem p (S j) ∧ ∀ δ, CardSubmoduleCondition (aevalIdentity_2 p (S 0)) r δ → CardSubmoduleCondition (aevalIdentity_2 p (S j)) r (d ^ (j * r) * δ)) ∧
   ∀ B : CoeffConstantZeroCondition p, B.FG → ∃ u > 0, ∀ j, Sub (B ^ d ^ j) (aevalIdentity_2 p (S j) ^ u)
 def ValuationSubringMeasurableCondition : Prop := (∀ (ι : Type) [Fintype ι] u, ∃ (f : Fin 2 → valuationSubringInProof ι) (c : IsUnitCondition → Fin 2), Measurable c ∧ (∀ k, (f k).totalDegree ≤ 1) ∧
     ∀ (b : ℕ) (t : NNRat) τ, ExpExpSymCondition.at ⟨1, ![f (c τ)], ![b + 1], t⟩ τ = valuationStrictBound_2 u b t) ∧ (∀ S T, TendstoIioCondition S → TendstoIioCondition T → TendstoIioCondition (S ∪ T)) ∧ (∀ S T, S ⊆ T → TendstoIioCondition T → TendstoIioCondition S) ∧
@@ -32,7 +32,7 @@ def IdealValuationSubringCondition_11 : Prop := (∀ (ι κ κ' : Type) [Fintype
     (∀ x, ‖Γ x‖ = ∏ i, ‖γ i x‖) ∧ ((∀ i, LipschitzOnWith L (fun x => ‖γ i x‖⁻¹ • γ i x) D) → LipschitzOnWith (Fintype.card I * L) (fun x => ‖Γ x‖⁻¹ • Γ x) D)
 def MeasureGenCondition : Prop := CharPPerfectFieldCondition fun A ι κ _ _ p r d S η => ∀ δ (ν : Measure (Fin r → ℂ)) c, (gen p ⊓ comap η (𝓝 0)).NeBot → CardSubmoduleCondition (aevalIdentity_2 p (S 0)) r δ → mvPowerSeries ν c → ∃ b : ℝ, ∀ l (a : submoduleInProof_39 r κ l),
   ∃ (ζ : Fin (r + 1) → κ → ℂ) (m : PriorityBleLeOfBleEqTrueBleClass ι), let q := fun i => ∑ k, (8 * Fintype.card κ * (((a i k).1 : ℕ) + ((a i k).2 : ℕ) * Complex.I) + ζ i k) • S l k
-    (∀ i k, IsOfFinOrder (ζ i k)) ∧ ContainsSpecialLinearImpl p q ∧ (∃ n, aevalIdentity_2 p (S l) ^ (n + 1) ≤ aevalIdentity_2 p q * aevalIdentity_2 p (S l) ^ n) ∧ (∀ τ, IsProbabilityMeasureMeasurableSet (idealValuationSubring_3 τ p) (mapDomainEqDegree τ q) ν (d ^ (l * r) * δ) (m τ) ∧
+    (∀ i k, IsOfFinOrder (ζ i k)) ∧ IsBigSystem p q ∧ (∃ n, aevalIdentity_2 p (S l) ^ (n + 1) ≤ aevalIdentity_2 p q * aevalIdentity_2 p (S l) ^ n) ∧ (∀ τ, IsProbabilityMeasureMeasurableSet (idealValuationSubring_3 τ p) (mapDomainEqDegree τ q) ν (d ^ (l * r) * δ) (m τ) ∧
       ∀ g ∉ idealValuationSubring_3 τ p, m τ {z | eval z g = 0} = 0) ∧
       ∀ j ≤ l, SubmoduleGenCondition A p (S j) (b + b * l ^ 2 * d ^ j / d ^ l) m
 def valuationSubringInProof_5 {ι : Type} (m : ℕ → Measure (ι → ℂ)) (μ : Measure (ι → ℂ)) : Prop := ∀ φ : (ι → ℂ) →ᵇ ℝ, Tendsto (fun l => ∫ z, φ z ∂m l) atTop (𝓝 (∫ z, φ z ∂μ))
@@ -46,7 +46,7 @@ def MeasurableSpaceMeasureCondition_19 : Prop := ∀ (Ω ι : Type) [MeasurableS
   (∀ u b t, ∃ c : ℝ, ∀ l a, AEMeasurable (I l a u b t) P ∧ ∀ a', ∫ ω, |I l a u b t ω - I (l + 1) a' u b t ω| ∂P ≤ c * ε l) →
   (∀ u, ∃ c : ℝ, ∀ l a b, (∫ ω, I l a u b 1 ω ∂P) * Real.log (b + 1) ≤ c) → ∀ᵐ ω ∂P, ∃ μ, IsProbabilityMeasure μ ∧ valuationSubringInProof_5 (fun l => m l (a₀ l) ω) μ ∧
     ∀ G : ∀ l, Set (B l), (∀ᶠ l in atTop, Fintype.card (B l) ≤ 2 * (G l).ncard) → ∃ a : ∀ l, B l, (∀ᶠ l in atTop, a l ∈ G l) ∧ valuationSubringInProof_5 (fun l => m l (a l) ω) μ
-def ValuationSubringContainsSpecial_5 : Prop := ElimInrCondition_3 fun ι _ p _ => ∀ (A : NumberFieldFinrankCondition_4) (κ : Type) [Fintype κ] (s : κ → valuationSubringInProof ι) η (m : ℕ → PriorityBleLeOfBleEqTrueBleClass ι) (μ : PriorityBleLeOfBleEqTrueBleClass ι), ContainsSpecialLinearImpl p s → (∀ l, SubmoduleGenCondition A p s η (m l)) →
+def ValuationSubringContainsSpecial_5 : Prop := ElimInrCondition_3 fun ι _ p _ => ∀ (A : NumberFieldFinrankCondition_4) (κ : Type) [Fintype κ] (s : κ → valuationSubringInProof ι) η (m : ℕ → PriorityBleLeOfBleEqTrueBleClass ι) (μ : PriorityBleLeOfBleEqTrueBleClass ι), IsBigSystem p s → (∀ l, SubmoduleGenCondition A p s η (m l)) →
   (∀ᵐ τ ∂A.P, IsProbabilityMeasure (μ τ) ∧ valuationSubringInProof_5 (m · τ) (μ τ) ∧ ∀ g ∉ idealValuationSubring_3 τ p, m 0 τ {z | eval z g = 0} = 0) →
     SubmoduleGenCondition A p s η μ ∧ ∀ᵐ τ ∂A.P, ∀ g ∉ idealValuationSubring_3 τ p, μ τ {z | eval z g = 0} = 0
 def ValuationSubringMeasurableCondition_2 : Prop := CharPPerfectFieldCondition fun A ι _ _ _ p _ _ S η => ∀ c μ, (∀ j, SubmoduleGenCondition A p (S j) c μ) → ∀ (ψ : ExpExpSymCondition ι), ∀ δ > 0, ∃ (ρ : ℕ) (β : Fin ρ → valuationSubringInProof ι) (g : valuationSubringInProof ι), g ∉ p ∧ AlgebraicIndependentIntermediate β (idealMvPolynomial_9 p) ∧

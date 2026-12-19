@@ -4,7 +4,7 @@ public import P.FrobeniusLocalAnalysis.IntegralBasisDigits.DisjointUnion
 public import P.FrobeniusLocalAnalysis.IntegralBasisDigits.ExistsLocalResolutionDataNeZero
 public import P.FrobeniusLocalAnalysis.IntegralBasisDigits.ValuationPrimesBound
 public import P.FrobeniusLocalAnalysis.IntegralBasisDigits.DistLeSum
-public import P.FrobeniusLocalAnalysis.IntegralBasisDigits.ToExtLeMatrix
+public import P.FrobeniusLocalAnalysis.IntegralBasisDigits.DiagMemNeZeroSubmodule
 public import P.FrobeniusLocalAnalysis.IntegralBasisDigits.FinrankBoundBound
 
 @[expose] public section

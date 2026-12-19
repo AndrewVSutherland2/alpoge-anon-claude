@@ -7,7 +7,7 @@ open MvPolynomial Arithmetic.V.EffectiveForm
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.MarkedCurves.ProofTable
-open GenusImpl GenusImpl.PointedCurveCells.IterateZeroApplyMonotoneNatOfLeTheory
+open PointedCurveNormalForms PointedCurveNormalForms.PointedCurveCells.IterateZeroApplyMonotoneNatOfLeTheory
 
 section Sequence
 variable {A : Type} [CommRing A]
@@ -261,10 +261,10 @@ theorem hsurjMvPolynomial_2 : ArithmeticGeneratorsCondition_18 := by
   set F : ℕ → (MvPolynomial (Fin (4 * g + 2)) R)⸨X⸩ := fun j => (C.map MvPolynomial.C).f j with hArgIdentity
   obtain ⟨-, hy, -, -, -⟩ := hE.valuationLePow _ ν onePoint_30
   set s0 := ex^[20 * (9 * g + 3)] g with hs0
-  have rEqZero : ∀ j ≤ 8 * g + 2, Bd ν s0 (F j) := fun j hj =>
+  have argumentInProof_438 : ∀ j ≤ 8 * g + 2, Bd ν s0 (F j) := fun j hj =>
     (hy _ _ (hF j)).1 _ (monotoneGtPow_4 g (by omega))
   have hpc : ∀ i ≤ 8 * g + 2, ∀ j ≤ 8 * g + 2, ∀ l : ℕ, ν ((F i * F j).coeff (-(l : ℤ))) ≤ 2 ^ ex (ex s0) :=
-    fun i hi j hj l => (hy _ _ ((hy _ _ ((hy _ _ (rEqZero i hi)).2.2.2.2.1 _ (rEqZero j hj))).1 _
+    fun i hi j hj l => (hy _ _ ((hy _ _ ((hy _ _ (argumentInProof_438 i hi)).2.2.2.2.1 _ (argumentInProof_438 j hj))).1 _
       (addBound_78 s0))).2.2.2.2.2 _ (by omega)
   set v₀ : ℕ → MvPolynomial (Fin (4 * g + 2)) R := fun j => if h : j < 4 * g + 2 then X ⟨j, h⟩ else 0 with hv₀
   set p := coeffTerminationBy_2 g F v₀ with hp

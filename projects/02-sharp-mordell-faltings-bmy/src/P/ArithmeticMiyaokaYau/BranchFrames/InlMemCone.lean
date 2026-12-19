@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.EffectiveFormImpl.DefsLeOfLtSuccTheory
 
-open Module FunctionFieldCurves IntermediateField DynamicalSetting Parshin Parshin.DataImpl Parshin.UnivFilterCondition
+open Module FunctionFieldCurves IntermediateField DynamicalSetting Parshin Parshin.BranchFrames Parshin.UnivFilterCondition
 open scoped Classical
 
 variable {k K : Type} [Field k] [Field K] [Algebra k K]

@@ -186,12 +186,12 @@ theorem addSubmonoidInr {C : HasDerivAtCondition X} {α : ℕ} {ξ : X → X →
 theorem detLogStrictBound {C : HasDerivAtCondition X} {α e : ℕ} {ξ : X → X →L[ℝ] X} {g : X → ℝ} (hC : SmoothImpl C) (hg : addSubmonoidInProof C e g)
     (h : SmoothSmoothBijContDiffOnData (C.detLog g) α ξ) : SmoothSmoothBijContDiffOnData ⟨{x | x ∈ C.U ∧ 0 < g x}, (C.detLog g).G⟩ α ξ := by
   have sub : {x | x ∈ C.U ∧ 0 < g x} ⊆ (C.detLog g).U := fun x hx => ⟨hx.1, hx.2.ne'⟩
-  have totalDegreeIffEval : ∀ {d f}, addSubmonoidInProof (C.detLog g) d f → addSubmonoidInProof ⟨{x | x ∈ C.U ∧ 0 < g x}, (C.detLog g).G⟩ d f := fun hp =>
+  have argumentInProof_518 : ∀ {d f}, addSubmonoidInProof (C.detLog g) d f → addSubmonoidInProof ⟨{x | x ∈ C.U ∧ 0 < g x}, (C.detLog g).G⟩ d f := fun hp =>
     polynomialLePow (C := C.detLog g) (C' := ⟨{x | x ∈ C.U ∧ 0 < g x}, (C.detLog g).G⟩) sub (fun _ hf => hf) hp
   obtain ⟨ρ, h1, h2, h3⟩ := h.mvPolynomialIffAeval
   refine ⟨⟨(contDiffOnInProof_2 hC hg).continuousOn.isOpen_inter_preimage hC.1 (isOpen_Ioi (a := (0 : ℝ))),
     fun f hf => (h.smooth.2 f hf).mono sub⟩, fun x hx => h.bij x (sub hx),
-    fun f hf v => totalDegreeIffEval (h.frame f hf v), ⟨ρ, totalDegreeIffEval h1, fun x hx => h2 x (sub hx), fun R => ?_⟩,
+    fun f hf v => argumentInProof_518 (h.frame f hf v), ⟨ρ, argumentInProof_518 h1, fun x hx => h2 x (sub hx), fun R => ?_⟩,
     fun x hx => h.sep x (sub hx)⟩
   convert isCompactBound_4 (h3 R) (f := fun x => -g x) ((contDiffOnInProof_2 hC hg).continuousOn.neg.mono
     fun x hx => hx.1.1) 0 using 1

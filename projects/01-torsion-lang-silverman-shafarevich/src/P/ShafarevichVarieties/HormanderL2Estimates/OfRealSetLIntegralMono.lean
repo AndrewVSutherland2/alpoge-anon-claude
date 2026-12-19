@@ -33,12 +33,12 @@ theorem eNNRealLeB {A : Set (Fin n → ℂ)} {F : ℕ → (Fin n → ℂ) → �
     (ENNReal.tendsto_ofReal (l x hx)).liminf_eq.ge) ?_
   exact (lintegral_liminf_le' fun i => ((c i).aemeasurable hA).ennreal_ofReal).trans (liminf_le_of_frequently_le' h.frequently)
 
-theorem comapEqValuation (C : NNReal) {V V' : ENNReal} (hV : V ≠ ⊤) (hV' : V' ≠ ⊤) (valueEqZero_27 : 0 < V') {M κ b : ℝ} (padicAlgCl_21 : 0 < κ)
+theorem comapEqValuation (C : NNReal) {V V' : ENNReal} (hV : V ≠ ⊤) (hV' : V' ≠ ⊤) (argumentInProof_442 : 0 < V') {M κ b : ℝ} (padicAlgCl_21 : 0 < κ)
     (b0Impl : 0 < b) : ∃ l : ℕ, 1 ≤ l ∧
       C * (ENNReal.ofReal (M * exp (-(l * b))) * V) < ENNReal.ofReal (κ * exp (-(l * (b / 2)))) * V' := by
   lift V to NNReal using hV
   lift V' to NNReal using hV'
-  have v0 : (0 : ℝ) < V' := by exact_mod_cast valueEqZero_27
+  have v0 : (0 : ℝ) < V' := by exact_mod_cast argumentInProof_442
   obtain ⟨l, hl⟩ := exists_nat_gt (C * (M * V) / (κ * V' * (b / 2)))
   refine ⟨l + 1, by simp, ?_⟩
   rw [← ENNReal.ofReal_coe_nnreal, ← ENNReal.ofReal_coe_nnreal, ← ENNReal.ofReal_coe_nnreal,

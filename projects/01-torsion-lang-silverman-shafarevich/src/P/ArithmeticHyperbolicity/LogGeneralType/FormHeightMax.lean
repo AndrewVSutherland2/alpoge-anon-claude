@@ -26,12 +26,12 @@ theorem formHeightMax : ArithmeticHyperbolicCondition_12 := by
   obtain ⟨submoduleInProof_49, hExpIdentity_3⟩ := hA₀ Tn
   obtain ⟨ρ, hρ, filterEmb, hT₄⟩ := finInfLeD N n C.toCone (max Tn (3 * |submoduleInProof_49| + 2 * submoduleInProof_49 ^ 2 * (volume (ball (0 : ℂ) 1)).toReal))
   obtain ⟨hMulLeMulIdentity_3, hRepIdentity_3⟩ := formHeightInProof_21 N (max (max Tn (3 * |submoduleInProof_49| + 2 * submoduleInProof_49 ^ 2 * (volume (ball (0 : ℂ) 1)).toReal)) (N * Tn))
-  set artinLSeriesFilter := 3 * |submoduleInProof_49| + 2 * submoduleInProof_49 ^ 2 * (volume (ball (0 : ℂ) 1)).toReal with hTvImpl
-  set IntermediateFieldLeAntisymmIffClass := max (max Tn artinLSeriesFilter) (N * Tn) with hTe
+  set argumentInProof_135 := 3 * |submoduleInProof_49| + 2 * submoduleInProof_49 ^ 2 * (volume (ball (0 : ℂ) 1)).toReal with hTvImpl
+  set IntermediateFieldLeAntisymmIffClass := max (max Tn argumentInProof_135) (N * Tn) with hTe
   set sumEqSub := max (max IntermediateFieldLeAntisymmIffClass filterEmb) hMulLeMulIdentity_3 with hEvalGtInl
   have hLeTransIdentity_109 : Tn ≤ sumEqSub := le_trans (le_trans (le_max_left _ _) (le_max_left _ _))
     (le_trans (le_max_left _ _) (le_max_left _ _))
-  have hLeTransIdentity_163 : artinLSeriesFilter ≤ sumEqSub := le_trans (le_trans (le_max_right _ _) (le_max_left _ _))
+  have hLeTransIdentity_163 : argumentInProof_135 ≤ sumEqSub := le_trans (le_trans (le_max_right _ _) (le_max_left _ _))
     (le_trans (le_max_left _ _) (le_max_left _ _))
   have hLeTransIdentity_111 : filterEmb ≤ sumEqSub := le_trans (le_max_right _ _) (le_max_left _ _)
   have hLeMaxRightIdentity_24 : hMulLeMulIdentity_3 ≤ sumEqSub := le_max_right _ _

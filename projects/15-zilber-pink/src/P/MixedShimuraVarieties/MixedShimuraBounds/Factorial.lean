@@ -4,7 +4,7 @@ set_option autoImplicit false
 noncomputable section
 namespace MixedShimuraBounds
 open MixedShimura PureShimura MixedShimura.SubmoduleFinAttributeCandData
-open PureShimuraBounds (ContainsSpecialLinearImpl submoduleCompletion casesZero)
+open PureShimuraBounds (IsLarge submoduleCompletion casesZero)
 open SiegelOptimalBounds (E)
 attribute [local irreducible] SiegelOptimalBounds.E
 
@@ -18,7 +18,7 @@ theorem factorialInProof_77 (h0 : OptimalSubvarieties.ThetaGaloisOrbits.submodul
   have lF := fun x => (rStrictBound grImpl x).le
   obtain ⟨b, hb⟩ : ∃ b, b = Φ R := ⟨_, rfl⟩
   have realInProof_84 : R ≤ b := (lF R).trans hb.ge
-  have bbImpl : ContainsSpecialLinearImpl b := factorialBound.trans realInProof_84
+  have bbImpl : IsLarge b := factorialBound.trans realInProof_84
   have evalIdentity : E 1 b ≤ Φ b := ackBoundPowBound (m := 0) grImpl bbImpl le_rfl
   obtain ⟨c, hc⟩ : ∃ c, c = PureShimuraBounds.mvPolynomialPolynomial (casesZero Φ) (Φ b) := ⟨_, rfl⟩
   have toAffinePoint : Φ b ≤ c := (rStrictBound g2 _).le.trans hc.ge

@@ -8,7 +8,7 @@ noncomputable section
 
 open scoped NNReal NumberField
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.NeZeroAlgebraicNumbersResData.XEqTsubPosOfLtTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.NeZeroAlgebraicNumbersResData.XEqTsubPosOfLtTheory
 
 open ArithmeticProofFramework RadialMetricAction ZeroFreeHalfPlane.Field
 
@@ -36,4 +36,4 @@ theorem smulStep {L' : Type} [CompleteRankLattice L'] {x x' z : L2Filtration L'}
 theorem xLeSqrt {a B : ℝ} (ha : 0 ≤ a) (hB : 0 ≤ B) (h : a ^ 2 ≤ B ^ 2) : a ≤ B := by
   nlinarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.NeZeroAlgebraicNumbersResData.XEqTsubPosOfLtTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.NeZeroAlgebraicNumbersResData.XEqTsubPosOfLtTheory

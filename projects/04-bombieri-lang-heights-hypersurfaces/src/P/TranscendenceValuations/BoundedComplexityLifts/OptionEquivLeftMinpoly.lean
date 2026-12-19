@@ -6,7 +6,7 @@ set_option autoImplicit false
 open MvPolynomial IntermediateField ValuationHeightToolkit FunctionFieldHeights GrpLeadingCoeffNeZeroTheory EffectiveEliminationInputs.EffectiveForm
 open Module (finrank)
 open GrpAlgebraicClosureTheory (affineHeightEqLogHeight)
-open EffectiveElimination (Le cMFieldProperties cardLeMinpoly boxInProof addBound_16)
+open EffectiveElimination (Le le_T_of_tower_bound le_T_of_le boxInProof addBound_16)
 open EffectiveElimination.B.Z (boundedDegreeOptionEquivLeft_2 exceptionalInProof_2 optionEquivLeftEqAeval_5)
 open Fintype (card)
 open scoped Classical
@@ -46,12 +46,12 @@ theorem logLeFinrank [Fintype τ] (hw : ¬ Exceptional g w) (c : card τ ≤ g) 
   have c0 := EffectiveElimination.B.LtRootMultiplicityIffIsRootIterateTheory.isTranscendenceBasisEqTrdeg (Option τ) g
   have f := Set.finite_of_encard_le_coe c0
   rw [f.encard_eq_coe_toFinset_card, Nat.cast_le, Fintype.card_option] at c0
-  have t0 : g + (card τ + 1) ≤ EffectiveElimination.T 2 g := cMFieldProperties 2 0 ((Le.subInProof_2 (cardLeMinpoly 0 le_rfl)).add ((Le.subInProof_2 (cardLeMinpoly 0 c)).add Le.ackBound))
+  have t0 : g + (card τ + 1) ≤ EffectiveElimination.T 2 g := le_T_of_tower_bound 2 0 ((Le.subInProof_2 (le_T_of_le 0 le_rfl)).add ((Le.subInProof_2 (le_T_of_le 0 c)).add Le.of_le_65536))
   have t : EffectiveElimination.T 8 (g + (card τ + 1)) ≤ EffectiveElimination.T 11 g := boxInProof (addBound_16 t0)
   refine ⟨(f.toFinset.biUnion fun H => ((optionEquivLeft ℤ τ H).map
     (aeval w : MvPolynomial τ ℤ →ₐ[ℤ] AlgebraicClosureCarrier).toRingHom).roots.toFinset).filter (AlgOfSize g w),
     (Finset.card_filter_le _ _).trans ((Finset.card_biUnion_le_card_mul _ _ g fun H m => ?_).trans
-      (cMFieldProperties 1 11 ((Le.subInProof_2 (c0.trans t)).mul (Le.subInProof_2 (cardLeMinpoly 11 le_rfl))))),
+      (le_T_of_tower_bound 1 11 ((Le.subInProof_2 (c0.trans t)).mul (Le.subInProof_2 (le_T_of_le 11 le_rfl))))),
     fun a => ⟨fun h => (Finset.mem_filter.1 h).2, fun h => Finset.mem_filter.2 ⟨?_, h⟩⟩⟩
   · exact (Multiset.toFinset_card_le _).trans ((Polynomial.card_roots' _).trans
       (Polynomial.natDegree_map_le.trans (equivPerm_5 (f.mem_toFinset.1 m)).1))
@@ -80,15 +80,15 @@ theorem affineHeightBound_3 (F : IntermediateField ℚ AlgebraicClosureCarrier) 
     Polynomial.aeval_algHom_apply (algebraMap F AlgebraicClosureCarrier).toIntAlgHom
   obtain ⟨p, a0, a1, a2, a3⟩ := UniqueAlgEquivFinprodInductionTheory.pNeNatDegree_2 (K := F) (x := ⟨a, u⟩) r ((div_le_iff₀ d0).1 ((hq ⟨a, u⟩).symm.trans_le h))
   exact exceptionalInProof_2 (UniqueAlgEquivFinprodInductionTheory.matrixInProof_455 ⟨p, a0, a1, a2, (ev ⟨a, u⟩ p).trans (congrArg Subtype.val a3)⟩)
-    (cMFieldProperties 1 19 ((Le.subInProof_2 le_rfl).add Le.ackBound))
+    (le_T_of_tower_bound 1 19 ((Le.subInProof_2 le_rfl).add Le.of_le_65536))
 end ToFiniteDimensionalEncardEqCoeToTheory
 open ToFiniteDimensionalEncardEqCoeToTheory
 theorem isIntegralIsAlgebraic_2 : GroundNumberFieldCondition_14 := by
   have i : ∀ a : AlgebraicClosureCarrier, IsIntegral ℚ a := fun a => (Algebra.IsAlgebraic.isAlgebraic a).isIntegral
-  refine ⟨fun g a d h => (affineHeightBound_3 ℚ⟮a⟯ (adjoin.finiteDimensional (i a)) (cardLeMinpoly 12 ((adjoin.finrank (i a)).trans_le d))
+  refine ⟨fun g a d h => (affineHeightBound_3 ℚ⟮a⟯ (adjoin.finiteDimensional (i a)) (le_T_of_le 12 ((adjoin.finrank (i a)).trans_le d))
     (mem_adjoin_simple_self ℚ a) h).mono (leRflLeRfl (xBound_3 0 g)), fun Ω τ _ _ _ _ G M g hG hy => ?_⟩
-  obtain ⟨existsNumberFieldFinrank, r, -⟩ := (GrpLeadingCoeffNeZeroTheory.ackBound g).2.2.2.2.2.2
-  have fd : FiniteDimensional ℚ (intermediateFieldAlgebraicNumbers_2 g) := existsNumberFieldFinrank.to_finiteDimensional
+  obtain ⟨argumentInProof_468, r, -⟩ := (GrpLeadingCoeffNeZeroTheory.ackBound g).2.2.2.2.2.2
+  have fd : FiniteDimensional ℚ (intermediateFieldAlgebraicNumbers_2 g) := argumentInProof_468.to_finiteDimensional
   by_cases c : card τ ≤ g
   swap
   · exact ⟨⟨intermediateFieldAlgebraicNumbers_2 g, fd⟩, r.trans (leRflLeRfl (xBound_3 1 g)), fun a h => absurd h.1 c⟩
@@ -107,8 +107,8 @@ theorem isIntegralIsAlgebraic_2 : GroundNumberFieldCondition_14 := by
   have q : ∀ z ∈ s, ∃ q : Polynomial ℚ, q ≠ 0 ∧ q.natDegree ≤ EffectiveElimination.T 15 g * g ∧ Polynomial.aeval z q = 0 := fun z m =>
     ⟨minpoly ℚ z, minpoly.ne_zero (i z), (asIdealEqP (intermediateFieldAlgebraicNumbers_2 g) hw hy ((hs z).1 m)).trans (Nat.mul_le_mul_right _ r), minpoly.aeval ℚ z⟩
   have t : (EffectiveElimination.T 15 g * g) ^ s.card ≤ EffectiveElimination.T 18 g :=
-    cMFieldProperties 3 15 (((Le.subInProof_2 le_rfl).mul (Le.subInProof_2 (cardLeMinpoly 15 le_rfl))).pow (Le.subInProof_2 (boxInProof sc)))
-  have t2 : 2 * g + 2 ≤ EffectiveElimination.T 2 g := cMFieldProperties 2 0 ((Le.mul Le.ackBound (Le.subInProof_2 (cardLeMinpoly 0 le_rfl))).add Le.ackBound)
+    le_T_of_tower_bound 3 15 (((Le.subInProof_2 le_rfl).mul (Le.subInProof_2 (le_T_of_le 15 le_rfl))).pow (Le.subInProof_2 (boxInProof sc)))
+  have t2 : 2 * g + 2 ≤ EffectiveElimination.T 2 g := le_T_of_tower_bound 2 0 ((Le.mul Le.of_le_65536 (Le.subInProof_2 (le_T_of_le 0 le_rfl))).add Le.of_le_65536)
   have t3Impl : 2 * g + 2 ≤ U 1 g := t2.trans (leRflLeRfl (xBound_3 0 g))
   refine ⟨⟨adjoin ℚ (s : Set AlgebraicClosureCarrier), finiteDimensional_adjoin fun z _ => i z⟩,
     ((UniqueAlgEquivFinprodInductionTheory.uNeFinrank s q).trans t).trans (leRflLeRfl (xBound_3 1 g)), fun a h => ⟨subset_adjoin ℚ _ ((hs _).2 (key a h)), ?_⟩⟩

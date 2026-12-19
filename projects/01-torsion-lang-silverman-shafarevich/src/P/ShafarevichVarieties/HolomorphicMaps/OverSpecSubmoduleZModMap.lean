@@ -10,14 +10,14 @@ namespace ProjectiveVarieties.Hodge
 
 open hMap_20 in
 theorem overSpecSubmoduleZModMap : SubmoduleZModSourceData → IsOpenSourceCondition_3 := by
-  intro o n N k d a b J _ U G Z ε evalEqZero_3 pj s O Φ isOpenInProof_34 overSpec_2 hEvalIdentity_4 mv
+  intro o n N k d a b J _ U G Z ε argumentInProof_464 pj s O Φ isOpenInProof_34 overSpec_2 hEvalIdentity_4 mv
   have fl := o.xNeZeroIsHomogeneousXNotMem
   have pt := o.injectiveNeSubmatrix
   have co := o.NumberFieldValuationCondition_3
   have polynomialMvPolynomial_3 := o.submoduleZMod_5
   have cl := o.hMap_16
   have hs := hEvalIdentity_4 overSpec_2
-  have vr := polynomialMvPolynomial_3.2 n N k d a b J U G Z ε evalEqZero_3 pj
+  have vr := polynomialMvPolynomial_3.2 n N k d a b J U G Z ε argumentInProof_464 pj
   have uniformPointsSucc := fun D c₀ c φ P (m : AddSubmonoidEtaleCoordinatesIsOpen G O Z ε s Φ D c₀ c φ P) (t : O) v y (hy : (y, t.1) ∈ D) => existsMvPolynomialIdeal m t v hy ((vr t (hEvalIdentity_4 t.2) v).2 (c t) P _ (m.differentiableAtGtTop t) (m.eq t y hy).2.1
     (by rw [(m.eq t y hy).1]; exact (m.eq t y hy).2.2.2.1) (by rw [(m.eq t y hy).1]; exact (m.eq t y hy).2.2.2.2.1))
   have ex : ∀ t v, ∃ μ' : (Z t).M → E n →L[ℝ] E n, ∀ h : t ∈ O, (∀ c W p Y x, Dt (G t) (elimGt d G t v) (ε t) (comapIffValuation ε Φ ⟨t, h⟩ v) c W p Y x → AbsoluteValueCastCondition μ' c W x) ∧

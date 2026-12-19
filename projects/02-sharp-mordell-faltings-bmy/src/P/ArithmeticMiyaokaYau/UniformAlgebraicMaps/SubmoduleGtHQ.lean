@@ -14,8 +14,8 @@ theorem submoduleGtHQ : ArithmeticEffectiveFormCondition_13 := by
     fun hc matrixInProof_26 hQ hφ => submoduleGt_44 L dl fd kl pb hc matrixInProof_26 hQ hφ,
     fun hc mapMulMulNeZeroEq hφ => submoduleGtToNat L dl pl fd kl pb hc mapMulMulNeZeroEq hφ,
     fun hc hX hQ => submoduleEqZero_14 L dl fd kl pb hc hX hQ,
-    fun hc hX mapDomainEqDegree hφ => submoduleGt_50 L dl fd kl pb hc hX mapDomainEqDegree hφ,
-    fun hc hX mapDomainEqDegree hJImpl hφ => submoduleIdentity_127 L dl fd kl pb hc hX mapDomainEqDegree hJImpl hφ,
+    fun hc hX argumentInProof_483 hφ => submoduleGt_50 L dl fd kl pb hc hX argumentInProof_483 hφ,
+    fun hc hX argumentInProof_483 hJImpl hφ => submoduleIdentity_127 L dl fd kl pb hc hX argumentInProof_483 hJImpl hφ,
     fun hc tg => submoduleIdentity_147 L dl fd kl pb hc tg,
     fun hc hφ h0 hψ => placeGt L dl tendstoGtCoeff pl fd kl pb hc hφ h0 hψ⟩
 

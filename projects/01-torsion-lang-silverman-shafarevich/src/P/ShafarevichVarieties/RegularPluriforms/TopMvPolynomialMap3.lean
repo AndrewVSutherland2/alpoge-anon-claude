@@ -76,8 +76,8 @@ theorem topMvPolynomialMap_2 : IdealIdentitySummandData → MvPolynomialAlgebrai
     rw [coeff_map]
     exact left_ne_zero_of_mul_eq_one ((map_mul ψ _ ⟨v, addMembership (.inr none)⟩).symm.trans ((congrArg ψ (Subtype.ext hvImpl)).trans (map_one ψ)))⟩
   rw [map_map, e4.trans (MvPolynomialIdealCondition.aevalIdentity_5 _ _), ← map_map] at b2Impl b3Impl
-  have rangeIdentity_3 : BirationalCase.IsFunctionField (inrBound (gen (toAffinePoint (algebraMap F (AlgebraicClosure F)) (ringHomBound G y')))) (j ∘ x₁) := ⟨continuousLinearMapInProof.1.2, continuousLinearMapInProof.2⟩
-  rw [((o.gen N F _ (ringHomBound G y')).2.2.2 _ _).1, (o.field N F _ _).2.1] at rangeIdentity_3
-  exact ⟨fun z => b3Impl ((congrArg _ z).trans (map_zero _)), R₂, inferInstance, inferInstance, _, t', rangeIdentity_3, valuationEqMatrix.2.2.trans g0Impl, b1Impl, b2Impl⟩
+  have argumentInProof_500 : BirationalCase.IsFunctionField (inrBound (gen (toAffinePoint (algebraMap F (AlgebraicClosure F)) (ringHomBound G y')))) (j ∘ x₁) := ⟨continuousLinearMapInProof.1.2, continuousLinearMapInProof.2⟩
+  rw [((o.gen N F _ (ringHomBound G y')).2.2.2 _ _).1, (o.field N F _ _).2.1] at argumentInProof_500
+  exact ⟨fun z => b3Impl ((congrArg _ z).trans (map_zero _)), R₂, inferInstance, inferInstance, _, t', argumentInProof_500, valuationEqMatrix.2.2.trans g0Impl, b1Impl, b2Impl⟩
 
 end ProjectiveVarieties.D

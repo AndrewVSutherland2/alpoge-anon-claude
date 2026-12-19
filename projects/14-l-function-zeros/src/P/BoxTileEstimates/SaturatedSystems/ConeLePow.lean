@@ -1,6 +1,6 @@
 module
 public import P.BoxTileEstimates.SaturatedSystems.SysCore
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition2
+public import P.ResidueBoxFamilies.RampProfiles.ExistsCoefficientNetWithTransfer
 public import P.GaloisPrimeEstimates.ScaleParameters.LamCondition
 
 @[expose] public section
@@ -8,12 +8,12 @@ public import P.GaloisPrimeEstimates.ScaleParameters.LamCondition
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.FullImpl.RestrictLeSelfMeasurableConstTheory
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter ArtinLSeries.FullImpl
+namespace ArtinLSeries.CoreApproximation.RestrictLeSelfMeasurableConstTheory
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter ArtinLSeries.CoreApproximation
 
-theorem coneLePow_2 {p : ℕ} [Fact p.Prime] {n : ℕ} {ϖ : ℝ≥0} {f : ℝ → ℕ} (hf : IsSaturatedImpl.OfSupportFiniteCoeCondition p n ϖ f) {r m k : ℕ}
+theorem coneLePow_2 {p : ℕ} [Fact p.Prime] {n : ℕ} {ϖ : ℝ≥0} {f : ℝ → ℕ} (hf : ProfileConeEstimates.OfSupportFiniteCoeCondition p n ϖ f) {r m k : ℕ}
     (hmkImpl : m + k = r) :
-    coneInProof_3 p n (IsSaturatedImpl.polynomialInProof_3 r m k f) (IsSaturatedImpl.polynomialInProof_3 r m k f) ≤ ((r : ℝ) + 1) * n * (6 * r) ^ 2 := by
+    coneInProof_3 p n (ProfileConeEstimates.polynomialInProof_3 r m k f) (ProfileConeEstimates.polynomialInProof_3 r m k f) ≤ ((r : ℝ) + 1) * n * (6 * r) ^ 2 := by
   set s : Set ℝ := Set.Icc (3 * (ϖ : ℝ)) (4 * ϖ) with hs
   have hms : MeasurableSet s := measurableSet_Icc
   have hM : ArithmeticProofFramework.ResidueGeometry.logMeasure p s ≤ ENNReal.ofReal (1 / 3) := by
@@ -49,36 +49,36 @@ theorem coneLePow_2 {p : ℕ} [Fact p.Prime] {n : ℕ} {ϖ : ℝ≥0} {f : ℝ �
   have hRealEqTrue : (ArithmeticProofFramework.ResidueGeometry.logMeasure p s).toReal ≤ 1 :=
     ENNReal.toReal_le_of_le_ofReal (by norm_num) (hM.trans (ENNReal.ofReal_le_ofReal (by norm_num)))
   have hvalImpl : ∀ (i : Fin (m + 1)) (j : ℕ) (μ : ℝ),
-      ((ZeroFreeHalfPlane.aevalEqRange p (IsSaturatedImpl.polynomialInProof_3 r m k f i j) μ : ℝ≥0) : ℝ) * (ZeroFreeHalfPlane.aevalEqRange p (IsSaturatedImpl.polynomialInProof_3 r m k f i j) μ : ℝ≥0) ≤
+      ((ZeroFreeHalfPlane.aevalEqRange p (ProfileConeEstimates.polynomialInProof_3 r m k f i j) μ : ℝ≥0) : ℝ) * (ZeroFreeHalfPlane.aevalEqRange p (ProfileConeEstimates.polynomialInProof_3 r m k f i j) μ : ℝ≥0) ≤
         s.indicator (fun _ => (6 * (r : ℝ)) ^ 2) μ := by
     intro i j μ
-    have h1 : ZeroFreeHalfPlane.aevalEqRange p (IsSaturatedImpl.polynomialInProof_3 r m k f i j) μ ≤ IsSaturatedImpl.polynomialInProof_3 r m k f i j μ := Set.indicator_le_self _ _ μ
-    have h0 : (0 : ℝ) ≤ (ZeroFreeHalfPlane.aevalEqRange p (IsSaturatedImpl.polynomialInProof_3 r m k f i j) μ : ℝ≥0) := NNReal.coe_nonneg _
+    have h1 : ZeroFreeHalfPlane.aevalEqRange p (ProfileConeEstimates.polynomialInProof_3 r m k f i j) μ ≤ ProfileConeEstimates.polynomialInProof_3 r m k f i j μ := Set.indicator_le_self _ _ μ
+    have h0 : (0 : ℝ) ≤ (ZeroFreeHalfPlane.aevalEqRange p (ProfileConeEstimates.polynomialInProof_3 r m k f i j) μ : ℝ≥0) := NNReal.coe_nonneg _
     by_cases hμ : μ ∈ s
     · rw [Set.indicator_of_mem hμ]
-      have h2 : IsSaturatedImpl.polynomialInProof_3 r m k f i j μ ≤ ((6 * r : ℕ) : ℝ≥0) := by
-        simp only [IsSaturatedImpl.polynomialInProof_3]
+      have h2 : ProfileConeEstimates.polynomialInProof_3 r m k f i j μ ≤ ((6 * r : ℕ) : ℝ≥0) := by
+        simp only [ProfileConeEstimates.polynomialInProof_3]
         split_ifs
         · exact Nat.cast_le.mpr (by omega)
         · exact zero_le
-      have h3 : ((ZeroFreeHalfPlane.aevalEqRange p (IsSaturatedImpl.polynomialInProof_3 r m k f i j) μ : ℝ≥0) : ℝ) ≤ 6 * r := by
+      have h3 : ((ZeroFreeHalfPlane.aevalEqRange p (ProfileConeEstimates.polynomialInProof_3 r m k f i j) μ : ℝ≥0) : ℝ) ≤ 6 * r := by
         have h4 := h1.trans h2
         exact_mod_cast h4
       nlinarith
     · rw [Set.indicator_of_notMem hμ]
-      have h2 : IsSaturatedImpl.polynomialInProof_3 r m k f i j μ = 0 := by
-        simp only [IsSaturatedImpl.polynomialInProof_3]
+      have h2 : ProfileConeEstimates.polynomialInProof_3 r m k f i j μ = 0 := by
+        simp only [ProfileConeEstimates.polynomialInProof_3]
         rw [if_neg]
         intro hij
         exact hμ (by
           by_contra h
           have := hf.hValueEqZero_3 μ h
           omega)
-      have h5 : ZeroFreeHalfPlane.aevalEqRange p (IsSaturatedImpl.polynomialInProof_3 r m k f i j) μ = 0 := le_antisymm (h2 ▸ h1) zero_le
+      have h5 : ZeroFreeHalfPlane.aevalEqRange p (ProfileConeEstimates.polynomialInProof_3 r m k f i j) μ = 0 := le_antisymm (h2 ▸ h1) zero_le
       rw [h5]
       simp
   have hMeasurePrimeGtLab : ∀ (i : Fin (m + 1)) (j : ℕ),
-      ArithmeticProofFramework.PrimePowerModules.weightInner p (ZeroFreeHalfPlane.aevalEqRange p (IsSaturatedImpl.polynomialInProof_3 r m k f i j)) (ZeroFreeHalfPlane.aevalEqRange p (IsSaturatedImpl.polynomialInProof_3 r m k f i j)) ≤ (6 * (r : ℝ)) ^ 2 := by
+      ArithmeticProofFramework.PrimePowerModules.weightInner p (ZeroFreeHalfPlane.aevalEqRange p (ProfileConeEstimates.polynomialInProof_3 r m k f i j)) (ZeroFreeHalfPlane.aevalEqRange p (ProfileConeEstimates.polynomialInProof_3 r m k f i j)) ≤ (6 * (r : ℝ)) ^ 2 := by
     intro i j
     unfold ArithmeticProofFramework.PrimePowerModules.weightInner
     have hint : Integrable (s.indicator fun _ => (6 * (r : ℝ)) ^ 2) (ArithmeticProofFramework.ResidueGeometry.logMeasure p) :=
@@ -93,7 +93,7 @@ theorem coneLePow_2 {p : ℕ} [Fact p.Prime] {n : ℕ} {ϖ : ℝ≥0} {f : ℝ �
     calc (ArithmeticProofFramework.ResidueGeometry.logMeasure p).real s * (6 * (r : ℝ)) ^ 2 ≤ 1 * (6 * (r : ℝ)) ^ 2 :=
           mul_le_mul_of_nonneg_right hRealEqTrue hr
       _ = (6 * (r : ℝ)) ^ 2 := one_mul _
-  have hsum : coneInProof_3 p n (IsSaturatedImpl.polynomialInProof_3 r m k f) (IsSaturatedImpl.polynomialInProof_3 r m k f) ≤
+  have hsum : coneInProof_3 p n (ProfileConeEstimates.polynomialInProof_3 r m k f) (ProfileConeEstimates.polynomialInProof_3 r m k f) ≤
       ∑ _i : Fin (m + 1), ∑ _j ∈ Finset.range n, (6 * (r : ℝ)) ^ 2 := by
     unfold coneInProof_3 ZeroFreeHalfPlane.Cone.cardEqT
     exact Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ => hMeasurePrimeGtLab i j
@@ -104,4 +104,4 @@ theorem coneLePow_2 {p : ℕ} [Fact p.Prime] {n : ℕ} {ϖ : ℝ≥0} {f : ℝ �
   push_cast
   nlinarith [mul_le_mul_of_nonneg_right (by linarith : (m : ℝ) + 1 ≤ r + 1) hk0Impl]
 
-end ArtinLSeries.FullImpl.RestrictLeSelfMeasurableConstTheory
+end ArtinLSeries.CoreApproximation.RestrictLeSelfMeasurableConstTheory

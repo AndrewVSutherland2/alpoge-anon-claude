@@ -39,7 +39,7 @@ theorem logBound_414 {A B : ℝ} (hA : 0 < A) (hB : 0 < B) (hAB : 1 ≤ A + B) :
     linarith [Real.log_pos one_lt_two]
   · have hmax : (2 : ℝ)⁻¹ ≤ max A B :=
       le_max_iff.2 (by by_contra hc; rw [not_or, not_le, not_le] at hc; linarith [hc.1, hc.2])
-    have differentiableOnEqExp : Real.log (min A B) + Real.log (max A B) = Real.log A + Real.log B := by
+    have argumentInProof_397 : Real.log (min A B) + Real.log (max A B) = Real.log A + Real.log B := by
       rw [← Real.log_mul (lt_min hA hB).ne' (lt_max_of_lt_left hA).ne', min_mul_max,
         Real.log_mul hA.ne' hB.ne']
     have h2 : -Real.log 2 ≤ Real.log (max A B) := by
@@ -106,10 +106,10 @@ theorem mapNeZeroSubNeZero_2 : ArithmeticVariantsCondition_25 := by
     simpa [matrixInProof_164, hK, hm] using valuationIdentityLeMin hB h hC (ψ a') τ a
   rw [← RingHom.map_det] at hMapMatrixIdentity
   have hpos : 0 < ‖τ (matrixInProof_164 x₀ ψ (C * v)).det‖ := norm_pos_iff.2 hdet0
-  have differentiableOnEqExp := Real.log_le_log hpos hMapMatrixIdentity
+  have argumentInProof_397 := Real.log_le_log hpos hMapMatrixIdentity
   rw [Real.log_mul (by positivity) (Finset.prod_pos fun a' _ => hm0 a').ne',
     Real.log_mul (by positivity) (by positivity), Real.log_pow, hK, Real.log_pow,
-    Real.log_prod fun a' _ => (hm0 a').ne'] at differentiableOnEqExp
+    Real.log_prod fun a' _ => (hm0 a').ne'] at argumentInProof_397
   have algebraMapInProof_149 : ∑ a', maxInProof_10 (fun y => -Real.log ‖τ y‖) (ψ a' x₀) ≤ ∑ a', (-Real.log (m a') + Real.log 2) :=
     Finset.sum_le_sum fun a' _ => by
       have := logBound_188 τ ((map_ne_zero (ψ a')).2 h.2.1) (fun h1 => h.2.2.1 ((map_eq_one_iff _ (ψ a').injective).1 h1))

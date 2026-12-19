@@ -176,7 +176,7 @@ theorem existsHeightOneSpectrumVAdd (f : Frame W p L) (intermediateFieldAdjoin_5
     set V := v.natAbs with hV
     have hU₀ : 0 < U := Int.natAbs_pos.2 hu0
     have locInl : 0 < V := Int.natAbs_pos.2 hv0Impl.ne'
-    have hU2Impl : U ^ 2 ≤ p := by
+    have argumentInProof_197 : U ^ 2 ≤ p := by
       have : ((U ^ 2 : ℕ) : ℤ) ≤ p := by push_cast; rw [hU, Int.natAbs_sq]; exact hu2
       exact_mod_cast this
     have hV2 : V ^ 2 ≤ p := by
@@ -200,7 +200,7 @@ theorem existsHeightOneSpectrumVAdd (f : Frame W p L) (intermediateFieldAdjoin_5
       · rw [hu', ← hN, ← hV, show 6 * p * (U ^ 2 * N) * V ^ 2 = 6 * p * (N * (U * V)) * (U * V) by ring]
         exact (vAddIff_2 w (by positivity) (by positivity)).2 ⟨hw', hNeIdentity_5⟩
       · rw [hu', ← hN, ← hV]
-        have h₁ : U ^ 2 * N ≤ p * N := Nat.mul_le_mul_right _ hU2Impl
+        have h₁ : U ^ 2 * N ≤ p * N := Nat.mul_le_mul_right _ argumentInProof_197
         nlinarith
       · rw [hu', ← hN, ← hV]
         have hUp : U < p := by nlinarith

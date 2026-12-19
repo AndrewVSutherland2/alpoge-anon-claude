@@ -1,4 +1,4 @@
-import P.AbcPolynomialMethod.TowerConstants.AbcStatementTowerCondition
+import P.AbcPolynomialMethod.TowerConstants.LogRadicalCutoffLeTowerOfSteps
 import P.ResidueGeometry.PrimeErrorTerms.LogTpos2
 import P.ResidueGeometry.PrimeErrorTerms.HzErr2
 import P.ResidueGeometry.PrimeErrorTerms.LogPowBound2
@@ -13,7 +13,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits ArithmeticPro
 
 theorem containsSpecialLinearMax {n : ℕ} {J t : ℝ} (hT : 10 ^ 6 * ((maxInProof_2 2000 n : ℝ) + 1) ^ 3 ≤ t)
     (hJImpl : t ^ (maxInProof_5 n * 530) ≤ J)
-    (differentiableOnEqExp : Real.log J ≤ t) : ContainsSpecialLinearImpl n (maxInProof_5 n) (maxInProof_5 n * 530) 2000 J t := by
+    (argumentInProof_397 : Real.log J ≤ t) : IsAdmissibleScale n (maxInProof_5 n) (maxInProof_5 n * 530) 2000 J t := by
   have m0 : (0 : ℝ) ≤ maxInProof_2 2000 n := Nat.cast_nonneg _
   have m1 : (n : ℝ) ≤ maxInProof_2 2000 n := Nat.cast_le.2 (le_trans (le_max_left n 10) (le_max_left _ _))
   have prodEqMul : 2000 ≤ maxInProof_2 2000 n := le_max_right _ _
@@ -32,8 +32,8 @@ theorem containsSpecialLinearMax {n : ℕ} {J t : ℝ} (hT : 10 ^ 6 * ((maxInPro
           le_mul_of_one_le_right (Nat.cast_nonneg _) one
       _ = Real.log (t ^ (maxInProof_5 n * 530)) := (Real.log_pow _ _).symm
       _ ≤ Real.log J := Real.log_le_log (by positivity) hC
-      _ ≤ t := differentiableOnEqExp
-  exact ⟨differentiableOnEqExp, by linarith, by unfold maxInProof_5; omega, ⟨MvPolynomialTotalDegreeCondition, by linarith, by nlinarith⟩, hC,
+      _ ≤ t := argumentInProof_397
+  exact ⟨argumentInProof_397, by linarith, by unfold maxInProof_5; omega, ⟨MvPolynomialTotalDegreeCondition, by linarith, by nlinarith⟩, hC,
     finrankEqSubmodule _ (by unfold maxInProof_5; omega)⟩
 
 theorem logLeT_2 {n K : ℕ} {J t : ℝ} (hn : 0 < n)
@@ -58,7 +58,7 @@ theorem arithmeticCondition_10 : ArithmeticCondition_94 := by
     have : LeFloorIffPrimesTheory.subringMembership t ≤ (20 : ℝ)⁻¹ ^ 2 :=
         pow_le_pow_left₀ (by positivity) (inv_anti₀ (by norm_num) hTBound_5) 2
     linarith
-  obtain ⟨ζ, ζ', logInProof_11, comapSubmodule_3⟩ := primesRes (θ := 1 / 2) le_rfl (by norm_num)
+  obtain ⟨ζ, ζ', logInProof_11, argumentInProof_175⟩ := primesRes (θ := 1 / 2) le_rfl (by norm_num)
       (by linarith [hB.hBBound])
     (by linarith) small (finrankEqSubmodule _ (by unfold maxInProof_5; omega)) (by linarith [hB.powBoundInProof_9]) lifts
   obtain ⟨S, num, sizes, e, -⟩ := LeFloorIffPrimesTheory.PairMemDomUpperData.castNonnegLog
@@ -66,7 +66,7 @@ theorem arithmeticCondition_10 : ArithmeticCondition_94 := by
     (LeFloorIffPrimesTheory.PairMemDomUpperData.hzErr LeFloorIffPrimesTheory.PairMemDomUpperData.hzCastNonneg)
         (LeFloorIffPrimesTheory.PairMemDomUpperData.logPowBound Arithmetic.E.PairMemDomUpperData.partsDep)
     LeFloorIffPrimesTheory.PairMemDomUpperData.powBoundLog LeFloorIffPrimesTheory.PairMemDomUpperData.ZetaCarrier.logTpos
-    ⟨maxInProof_5 n, maxInProof_5 n * 530, 2000, J, t, hc, hB, ζ, ζ', logInProof_11, comapSubmodule_3⟩ 𝔖 h𝔖 card
+    ⟨maxInProof_5 n, maxInProof_5 n * 530, 2000, J, t, hc, hB, ζ, ζ', logInProof_11, argumentInProof_175⟩ 𝔖 h𝔖 card
   exact ⟨S, num, by rw [e]; exact hB, sizes⟩
 
 end Arithmetic.AbcPolynomialMethod
@@ -94,12 +94,12 @@ theorem maxUnfold : LogArithmeticCondition := by
     rw [e]
     exact pow_le_pow_left₀ (Real.exp_pos _).le (by linarith [Real.exp_one_lt_d9]) _
   have p1 : (1 : ℝ) ≤ 3 ^ (100 * n ^ 2) := one_le_pow₀ (by norm_num)
-  have constantZeroImpl : 0 < Q * 3 ^ (100 * n ^ 2) := by positivity
-  have J0Impl : 0 < J := (pow_pos constantZeroImpl _).trans_le hJImpl
+  have argumentInProof_141 : 0 < Q * 3 ^ (100 * n ^ 2) := by positivity
+  have J0Impl : 0 < J := (pow_pos argumentInProof_141 _).trans_le hJImpl
   obtain ⟨y, hy⟩ : ∃ y, Real.log J = K * y := ⟨Real.log J / K, by field_simp⟩
   have hB : Q * 3 ^ (100 * n ^ 2) ≤ Real.exp y := by
-    rw [← Real.exp_log constantZeroImpl, Real.exp_le_exp]
-    have := Real.log_le_log (pow_pos constantZeroImpl _) hJImpl
+    rw [← Real.exp_log argumentInProof_141, Real.exp_le_exp]
+    have := Real.log_le_log (pow_pos argumentInProof_141 _) hJImpl
     rw [Real.log_pow, hy] at this
     exact le_of_mul_le_mul_left this (by linarith)
   have hPowEqExpLeExp : 100 * (n : ℝ) ^ 2 ≤ y := Real.exp_le_exp.1 (three.trans (le_trans (by nlinarith) hB))
@@ -154,7 +154,7 @@ theorem powBoundInProof_203 (j : ℕ) : j ^ 2 * (j + 300) ≤ 2 ^ (15 + 3 * (j /
       nlinarith [Nat.zero_le q, Nat.zero_le (q ^ 2), Nat.zero_le (q ^ 3)]
   exact le_trans (Nat.mul_le_mul (Nat.pow_le_pow_left (by omega) 2) (by omega)) (key (j / 11))
 
-theorem sizeHeight : AbcStatementTowerCondition := by
+theorem sizeHeight : LogRadicalCutoffLeTowerOfSteps := by
   intro size height j hj
   have h6Impl : 6 ≤ RationalAbc.depthSize j := by unfold RationalAbc.depthSize; omega
   have hDepthEqPowLePowRight : 64 ≤ RationalAbc.depth j := (Nat.pow_le_pow_right (by norm_num) h6Impl : 2 ^ 6 ≤

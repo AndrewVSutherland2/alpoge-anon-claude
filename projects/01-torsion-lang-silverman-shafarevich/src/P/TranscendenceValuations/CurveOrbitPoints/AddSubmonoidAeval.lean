@@ -18,12 +18,12 @@ theorem addSubmonoidAeval (Ω : Type) [Field Ω] [Algebra κ Ω] [IsAlgClosed Ω
     IsFractionRing.injective (addSubmonoidInProof κ 2) (frameInProof κ) ((algebraMap (frameInProof κ) Ω).injective ((hx a).symm.trans (h.trans (hx b))))
   have valuationBound : ∀ P : addSubmonoidInProof κ 2, aeval x P ∈ adjoin κ (Set.range x) := fun P => algebra_adjoin_le_adjoin κ _ (by
     rw [Algebra.adjoin_range_eq_range_aeval]; exact ⟨P, rfl⟩)
-  have submoduleInProof_8 : ∀ b : frameInProof κ, algebraMap (frameInProof κ) Ω b ∈ adjoin κ (Set.range x) := fun b => by
+  have argumentInProof_510 : ∀ b : frameInProof κ, algebraMap (frameInProof κ) Ω b ∈ adjoin κ (Set.range x) := fun b => by
     obtain ⟨P, Q, -, rfl⟩ := IsFractionRing.div_surjective (A := addSubmonoidInProof κ 2) b
     rw [map_div₀, ← hx, ← hx]; exact div_mem (valuationBound P) (valuationBound Q)
   have alg : ∀ a : Ω, IsAlgebraic (adjoin κ (Set.range x)) a := fun a =>
     (Algebra.IsAlgebraic.isAlgebraic (R := frameInProof κ) a).ringHom_of_comp_eq
-      ((algebraMap (frameInProof κ) Ω).codRestrict (adjoin κ (Set.range x)) submoduleInProof_8) (RingHom.id Ω) (RingHom.injective _) (RingHom.ext fun _ => rfl)
+      ((algebraMap (frameInProof κ) Ω).codRestrict (adjoin κ (Set.range x)) argumentInProof_510) (RingHom.id Ω) (RingHom.injective _) (RingHom.ext fun _ => rfl)
   obtain ⟨φ, -, hφ⟩ := isRelPrimeBind.2 κ Ω f d2 x ind alg
   have eg : ∀ A B : addSubmonoidInProof κ 2, algebraMap (frameInProof κ) Ω (finrankIdentity A B) = aeval x A / aeval x B := fun A B => by
     rw [hx, hx]; exact map_div₀ _ _ _

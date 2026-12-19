@@ -29,8 +29,8 @@ theorem computableInProof_137 {G B : ℕ → ℕ} (hB : B = jump (jump G)) (h : 
   exact computableConst _ (computableConst _ h)
 
 theorem hVGood {G V V' F B : ℕ → ℕ} {k m : ℕ} (small : ∀ b, G b ≤ (ack 4)^[5] b) (hF : F = jump V) (hV : V = V')
-    (hV' : V' = jump^[7] G) (good : ValuationCondition V) (hB : B = fun g => ack m (g + 5)) (hm : m = 4 + (k + 8) + 1) :
-    ClosedConditionDimCondition k F B := by
+    (hV' : V' = jump^[7] G) (good : IsGrowthFunction V) (hB : B = fun g => ack m (g + 5)) (hm : m = 4 + (k + 8) + 1) :
+    JumpLift k F B := by
   subst hF hV hV' hm hB
   refine ⟨good.jumpImpl, fun b => ?_⟩
   rw [← Function.iterate_succ_apply' jump 7, ← Function.iterate_add_apply]
@@ -45,19 +45,19 @@ theorem vojtaBoundEqJump : vojtaBound = fun B s => jump^[7] (baseBound B s) := E
 theorem finrankBoundEqJump : finrankBound_6 = jump^[9] fun b => ack (4 * b + 21) (b + 5) := Eq.refl finrankBound_6
 
 theorem jumpArithmetic_3 {B : ℕ → ℕ} {k m : ℕ} (hB : B = fun g => ack m (g + 5)) (hm : m = 4 + (k + 8) + 1) :
-    ClosedConditionDimCondition k jumpArithmetic_2 B :=
+    JumpLift k jumpArithmetic_2 B :=
   hVGood baseBoundLeAck jumpArithmeticEqJump vojtaEffectiveEqVojtaBound (congrFun (congrFun vojtaBoundEqJump _) _) valuationConditionVojtaConst hB hm
 
-theorem valuationCondition_85 {V V' B : ℕ → ℕ} (hB : B = jump^[9] fun b => ack (4 * b + 21) (b + 5)) (good : ValuationCondition V)
-    (hV : V = V') (le : ∀ g, V' g ≤ ack 12 (g + 5)) : ValuationCondition B := by
+theorem valuationCondition_85 {V V' B : ℕ → ℕ} (hB : B = jump^[9] fun b => ack (4 * b + 21) (b + 5)) (good : IsGrowthFunction V)
+    (hV : V = V') (le : ∀ g, V' g ≤ ack 12 (g + 5)) : IsGrowthFunction B := by
   subst hV
-  have h : ValuationCondition fun b => ack (4 * b + 21) (b + 5) := ⟨fun _ _ h => ack_le_ack (by omega) (by omega), fun b =>
+  have h : IsGrowthFunction fun b => ack (4 * b + 21) (b + 5) := ⟨fun _ _ h => ack_le_ack (by omega) (by omega), fun b =>
     ((good.2 b).trans (le b)).trans (ack_le_ack (by omega) le_rfl)⟩
   generalize (fun b => ack (4 * b + 21) (b + 5)) = D at hB h
   subst hB
   exact h.valuationConditionEffectiveForm 9
 
-theorem jumpInProof_22 {G : ℕ → ℕ} (h : ValuationCondition G) : ClosedConditionDimCondition 1 G (jump G) := ⟨h, fun _ => by rw [Function.iterate_one]⟩
+theorem jumpInProof_22 {G : ℕ → ℕ} (h : IsGrowthFunction G) : JumpLift 1 G (jump G) := ⟨h, fun _ => by rw [Function.iterate_one]⟩
 
 theorem ackIdentity_5 : ackBound14 = fun g => ack 14 (g + 5) := Eq.refl ackBound14
 
@@ -70,12 +70,12 @@ theorem jumpIdentity_2 : jumpBaseBound = jump (jump finrankBound_6) := zIdentity
 theorem computableInProof_19 : Computable jumpBaseBound :=
   computableInProof_137 jumpIdentity_2 (computableFinrankBound computableConst)
 
-theorem ackInProof_6 : ClosedConditionDimCondition 1 jumpArithmetic_2 ackBound14 := jumpArithmetic_3 ackIdentity_5 (by norm_num)
+theorem ackInProof_6 : JumpLift 1 jumpArithmetic_2 ackBound14 := jumpArithmetic_3 ackIdentity_5 (by norm_num)
 
-theorem valuationConditionFinrankBound : ValuationCondition finrankBound_6 :=
+theorem valuationConditionFinrankBound : IsGrowthFunction finrankBound_6 :=
   valuationCondition_85 finrankBoundEqJump valuationConditionVojtaConst vojtaEffectiveEqVojtaBound vojtaBoundLeAck
 
-theorem jumpInProof_41 {G : ℕ → ℕ} (h : ValuationCondition G) (all : ArithmeticCondition_20 G) : CorollariesCondition_5 (jump G) :=
+theorem jumpInProof_41 {G : ℕ → ℕ} (h : IsGrowthFunction G) (all : ArithmeticCondition_20 G) : CorollariesCondition_5 (jump G) :=
   (aevalElimGt (jumpInProof_22 h)).2 all.1
 
 theorem jumpFinrankBound : CorollariesCondition_5 (jump finrankBound_6) := jumpInProof_41 valuationConditionFinrankBound jumpInProof_45.arithmeticFinrankBound
@@ -90,7 +90,7 @@ structure IntIntegralIntegralData (B : ℕ → ℕ) : Prop where
   integralInProof_7 : Integral.CastRingHomCoeffCondition B
   field : Integral.NumberFieldLogCondition_15 B
 
-theorem integralFibre {G B : ℕ → ℕ} (h : ClosedConditionDimCondition 1 G B) (fibre : CorollariesCondition_4 G) : IntIntegralIntegralData B := by
+theorem integralFibre {G B : ℕ → ℕ} (h : JumpLift 1 G B) (fibre : CorollariesCondition_4 G) : IntIntegralIntegralData B := by
   obtain ⟨a, b, c⟩ := (integralInProof_6 _ _ h).1 fibre
   refine ⟨a, b, c, Integral.hGFacts hGFinrank _ _ h.1 (fun n => ?_) fibre⟩
   have := h.2 n
@@ -110,7 +110,7 @@ theorem integralInProof_7 : Integral.CastRingHomCoeffCondition ackBound14 := ten
 
 theorem integralAck_2 : Integral.NumberFieldLogCondition_15 ackBound14 := tendstoGtCompletion_2.field
 
-theorem integralInProof_37 {G B : ℕ → ℕ} (hB : B = jump (jump G)) (h : ValuationCondition G) (fibre : CorollariesCondition_5 (jump G)) :
+theorem integralInProof_37 {G B : ℕ → ℕ} (hB : B = jump (jump G)) (h : IsGrowthFunction G) (fibre : CorollariesCondition_5 (jump G)) :
     Integral.NumberFieldIntegralPointsBound B := by
   subst hB
   exact (integralInProof_6 _ _ (jumpInProof_22 h.jumpImpl)).2.1 fibre

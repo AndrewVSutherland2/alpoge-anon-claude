@@ -56,21 +56,21 @@ theorem congruenceLiouville : DepConditionLiouvilleCondition_7 := by
   obtain ⟨L, hL⟩ := liouvilleInProof_24 T a V s m Q' y e hN hT hQ hQ' hy hslImpl (liouvilleInProof_23 a hN hsh V)
     (liouvilleInProof_27 a hN hsh V) (congruence a hK hsh V) (liouville a hN hsh V)
   refine ⟨L, ?_⟩
-  obtain ⟨hw, hsum, -⟩ := varArithmetic.uniformMordellCountSharpEqRoot T s m hT
-  let g : AtomRulesTheory.RelativeInequalityAt T → G.DepTightData T.dep (T.ι → ℤ) :=
+  obtain ⟨hw, hsum, -⟩ := varArithmetic.ruleTerms_spec T s m hT
+  let g : AtomRulesTheory.Atom T → G.DepTightData T.dep (T.ι → ℤ) :=
     G.DepTightData.map fun v : AtomRulesTheory.Pt T => polynomialMvPolynomial_4 a.q a.PrimrecConstCondition y e v.1
-  have hok : ∀ x ∈ (AtomRulesTheory.uniformMordellCountSharpEqRoot T s).map (fun x => x.map g), x.ForAllDataInProof a.SubringLamCondition := by
+  have hok : ∀ x ∈ (AtomRulesTheory.ruleTerms T s).map (fun x => x.map g), x.ForAllDataInProof a.SubringLamCondition := by
     intro x hx
     obtain ⟨x₀, hx₀, rfl⟩ := List.mem_map.1 hx
     exact submoduleInProof_6.ForAllDataInProof.accCard (q := fun i => a.SubringLamCondition (g i)) (fun i hi => (submoduleInProof_6.atomIff _ _).2 hi)
       ((hw x₀ hx₀).1.mono fun i hi => ⟨hadm i.y.1, ⟨hi.1, hi.2.1⟩⟩)
-  have heightLeFinrank : (((AtomRulesTheory.uniformMordellCountSharpEqRoot T s).map fun x => x.map g).map subalgebraMvPolynomial_2).sum ≤ K.Q := by
+  have heightLeFinrank : (((AtomRulesTheory.ruleTerms T s).map fun x => x.map g).map subalgebraMvPolynomial_2).sum ≤ K.Q := by
     rw [List.map_map]
-    have hf : (subalgebraMvPolynomial_2 ∘ fun x : submoduleInProof_6 (AtomRulesTheory.RelativeInequalityAt T) => x.map g) = subalgebraMvPolynomial_2 := funext fun x => atomSupEq g x
+    have hf : (subalgebraMvPolynomial_2 ∘ fun x : submoduleInProof_6 (AtomRulesTheory.Atom T) => x.map g) = subalgebraMvPolynomial_2 := funext fun x => atomSupEq g x
     rw [hf, hQ]
     exact hsum.trans (Nat.mul_le_mul_right _ (by norm_num))
   obtain ⟨P, hPW, realInProof_31, hPowBound_76, E', hEImpl, hred⟩ :=
-    reduction a hN hsh V ((AtomRulesTheory.uniformMordellCountSharpEqRoot T s).map fun x => x.map g) M hok heightLeFinrank hM hMatrixDistinct
+    reduction a hN hsh V ((AtomRulesTheory.ruleTerms T s).map fun x => x.map g) M hok heightLeFinrank hM hMatrixDistinct
   haveI : Fact (P : ℕ).Prime := ⟨P.2⟩
   haveI : NeZero (P : ℕ) := ⟨P.2.ne_zero⟩
   haveI : NeZero ((P : ℕ) ^ T.n) := ⟨pow_ne_zero _ P.2.ne_zero⟩

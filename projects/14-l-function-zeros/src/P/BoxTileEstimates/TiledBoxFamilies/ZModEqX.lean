@@ -188,8 +188,8 @@ theorem zModEqX (ST : LabNeZeroOfApplyScData w sc g S hi q J P s cS)
       w.distLeCard_6 ST.MatrixSuccCondition hs'₀ (fun α ω => submoduleZMod_49 (fun _ => ST.h) ST.D Yv W ω α)
         (fun α ω => submoduleZMod_43 ST V₀ H L ω α) (iffCardSubmoduleIndep.1 hSubmoduleZModEqBy).1 (iffCardSubmoduleIndep.1 hSubmoduleZModIdentity_6).1 hn1
         (fun α => (hPeriodicIdentity_3 α).trans hn3)
-    have hMatrixBound_11 : ∀ B : FamElimInrDepNilData, B.Is W → -(∑ α, s α * rangeIoi_2 sc.n (rangeFinDet g (S α) (hi α) (s α) P (s α) 1) +
-        Fintype.card σ * s₀ * (400 * ST.scInProof.e * sc.T ^ 2)) ≤ conePairing spanUnivSubmoduleZMod_2 (B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) :=
+    have hMatrixBound_11 : ∀ B : RenamedBlock, B.Is W → -(∑ α, s α * rangeIoi_2 sc.n (rangeFinDet g (S α) (hi α) (s α) P (s α) 1) +
+        Fintype.card σ * s₀ * (400 * ST.scInProof.e * sc.T ^ 2)) ≤ conePairing spanUnivSubmoduleZMod_2 (B.smulNegCoordinateFiltration w.A.toGaussianGeometry) :=
       fun B hB => cardLeMatrix_6 ST hσ hs hs₀ hq hz _ (iffCardSubmoduleIndep.1 hSubmoduleZModEqBy).1 W B hB
     have hLamBound_3 : radius ((toFunFinsupp ⊞₂ spanUnivSubmoduleZMod_2) ⊞₂ m Z) ≤ 10 * s₀ * √(Fintype.card σ * z) :=
       spanUnivLeCard_2 ST xInProof_13 hf hP hσ hs hs₀ realInProof_68 hq hz (fun α ω => U ω α) hByIdentity_149

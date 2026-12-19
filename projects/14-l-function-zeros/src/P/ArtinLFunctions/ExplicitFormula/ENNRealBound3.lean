@@ -66,8 +66,8 @@ theorem cexpLeLog_2 {u0 T : ℝ} (hu0 : 0 < u0) (hT : 0 ≤ T) (ξ : ℝ) :
     have h3 : ‖cexpInProof_9 u0 T ξ‖ ^ 2 * ξ ^ 2 ≤ 4 := by
       rw [← sq_abs ξ]
       nlinarith [mul_self_le_mul_self (mul_nonneg hn hpos.le) h2]
-    have hValueEqZero_25 : 1 ≤ ξ ^ 2 := by nlinarith [sq_abs ξ]
-    nlinarith [mul_nonneg (sq_nonneg ‖cexpInProof_9 u0 T ξ‖) (sub_nonneg.2 hValueEqZero_25),
+    have argumentInProof_424 : 1 ≤ ξ ^ 2 := by nlinarith [sq_abs ξ]
+    nlinarith [mul_nonneg (sq_nonneg ‖cexpInProof_9 u0 T ξ‖) (sub_nonneg.2 argumentInProof_424),
       sq_nonneg (logInProof_27 u0    T)]
 
 theorem cexpLePow {u0 T r ξ : ℝ} (hu0 : 0 < u0) (hT : 0 ≤ T) (hr : 0 < r) (hr1 : r ≤ 1)

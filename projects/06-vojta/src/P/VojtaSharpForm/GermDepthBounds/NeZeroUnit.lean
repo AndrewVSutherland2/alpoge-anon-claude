@@ -150,15 +150,15 @@ theorem isIntegralAdjoin_35 {K : Type} [Field K] [CharZero K] {μ : Type}
 
 theorem matrixIdentity_659 {F β ι μ κ : Type} [Field F] [Fintype β] [DecidableEq β] [Fintype κ]
     [DecidableEq κ] (singleInProof_6 : μ → F) (hMap_315 : ι → F) (Vf : Matrix β μ F) (matrixInProof_978 : Matrix β ι F)
-    (arithmeticRoth : Matrix κ ι F) (If : β → μ) (hMap_311 : κ → ι) (hu : (matrixInProof_80 singleInProof_6 Vf If).det ≠ 0) (C : β → F)
+    (argumentInProof_131 : Matrix κ ι F) (If : β → μ) (hMap_311 : κ → ι) (hu : (matrixInProof_80 singleInProof_6 Vf If).det ≠ 0) (C : β → F)
     (l : ι) :
-    ((-((fun k => (C ᵥ* matrixInProof_978) (hMap_311 k) / hMap_315 (hMap_311 k)) ᵥ* (matrixInProof_80 hMap_315 arithmeticRoth hMap_311)⁻¹)) ᵥ* arithmeticRoth + C ᵥ* matrixInProof_978) l /
+    ((-((fun k => (C ᵥ* matrixInProof_978) (hMap_311 k) / hMap_315 (hMap_311 k)) ᵥ* (matrixInProof_80 hMap_315 argumentInProof_131 hMap_311)⁻¹)) ᵥ* argumentInProof_131 + C ᵥ* matrixInProof_978) l /
         hMap_315 l =
       ∑ a, (C ᵥ* Vf) (If a) / singleInProof_6 (If a) * (((matrixInProof_80 singleInProof_6 Vf If)⁻¹ * matrixInProof_978) a l / hMap_315 l -
         ∑ k, ((matrixInProof_80 singleInProof_6 Vf If)⁻¹ * matrixInProof_978) a (hMap_311 k) / hMap_315 (hMap_311 k) *
-          (((matrixInProof_80 hMap_315 arithmeticRoth hMap_311)⁻¹ * arithmeticRoth) k l / hMap_315 l)) := by
+          (((matrixInProof_80 hMap_315 argumentInProof_131 hMap_311)⁻¹ * argumentInProof_131) k l / hMap_315 l)) := by
   set submoduleInProof_69 := matrixInProof_80 singleInProof_6 Vf If
-  set SubgroupEquivSubmoduleCondition := matrixInProof_80 hMap_315 arithmeticRoth hMap_311
+  set SubgroupEquivSubmoduleCondition := matrixInProof_80 hMap_315 argumentInProof_131 hMap_311
   set c : β → F := fun a => (C ᵥ* Vf) (If a) / singleInProof_6 (If a) with hCEqAdd
   have hc : C ᵥ* submoduleInProof_69 = c := by
     ext a

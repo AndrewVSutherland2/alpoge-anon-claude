@@ -1,5 +1,5 @@
 module
-public import P.BombieriLangHeights.ExplicitTowerBounds.DerivIdealSheafIteratePowLe
+public import P.BombieriLangHeights.ExplicitTowerBounds.IterateComparisonBounds
 public import P.EffectiveFunctionFields.DivisorialForms.BoundedDegree
 public import P.BombieriLangHeights.IdealSheafHeights.Adjoin
 
@@ -199,7 +199,7 @@ theorem hstepPowBound_2 : TowerFactorials.LiftCondition_70 := by
   obtain ⟨hIsIntegralEqAdjoinLeIntegral, integerInProof_27⟩ := hRD D fun j => hD (some j)
   have hAevalEqHmono : ∀ r : ℚ, IsIntegral R' (r : M) := fun r =>
     isIntegralInProof_3 (R := R') (x := (r : M)) (by rw [← eq_ratCast (algebraMap ℚ M) r]; exact R'.algebraMap_mem r)
-  have differentiableOnEqExp : ∀ b ∈ B, IsIntegral R' (D (τ - b) / (τ - b)) := by
+  have argumentInProof_397 : ∀ b ∈ B, IsIntegral R' (D (τ - b) / (τ - b)) := by
     intro b hb
     rw [subEqAdd_10 D hq (hNeInProof hb)]
     have hu := isIntegralInProof_3 (hTR _ (Or.inl ⟨b, hb, rfl⟩))
@@ -208,7 +208,7 @@ theorem hstepPowBound_2 : TowerFactorials.LiftCondition_70 := by
   have hValuationEqOne : ∀ b ∈ B, IsIntegral R' (D ((τ - α) / (τ - b))) := by
     intro b hb
     rw [mulIdentity_364 D (hNeInProof hb), hq, Rat.smul_def, mul_div_cancel_right₀ _ hα0]
-    exact (isIntegralInProof_3 (hTR _ (Or.inl ⟨b, hb, rfl⟩))).mul ((hAevalEqHmono q).sub (differentiableOnEqExp b hb))
+    exact (isIntegralInProof_3 (hTR _ (Or.inl ⟨b, hb, rfl⟩))).mul ((hAevalEqHmono q).sub (argumentInProof_397 b hb))
   have aevalEqEvalEval : ∀ p : MvPolynomial (Option γ) ℤ, Bounded g p → aeval c p ≠ 0 →
       IsIntegral R' (D (aeval c p) / aeval c p) := by
     intro p hp hp0
@@ -239,7 +239,7 @@ theorem hstepPowBound_2 : TowerFactorials.LiftCondition_70 := by
       (Multiset.sum_induction _ _ (fun _ _ => IsIntegral.add) isIntegral_zero ?_)
     intro x hx
     obtain ⟨β, hβ, rfl⟩ := Multiset.mem_map.1 hx
-    exact differentiableOnEqExp β (oneLeExpExp β hβ)
+    exact argumentInProof_397 β (oneLeExpExp β hβ)
   have hquot : ∀ s, QuotOfSize g c s → IsIntegral R' (D s / s) := by
     rintro s ⟨p, p', hp, hp', hHpDistinct, hs⟩
     by_cases hs0 : s = 0

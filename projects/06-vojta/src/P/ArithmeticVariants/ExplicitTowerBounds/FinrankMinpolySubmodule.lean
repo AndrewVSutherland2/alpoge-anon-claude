@@ -10,11 +10,11 @@ import P.ArithmeticVariants.ExplicitTowerBounds.TraceAlgebraMap
 import P.ArithmeticVariants.ExplicitTowerBounds.HspanAdjoin
 import P.ArithmeticVariants.ExplicitTowerBounds.BGtMerge
 
-namespace Arithmetic.PointsImpl
-open Arithmetic.Variants.PointsImpl.HeightTransferCondition_3
+namespace Arithmetic.ExplicitTowerBounds
+open Arithmetic.Variants.GrowthSteps.HeightTransferCondition_3
 
 theorem finrankMinpolySubmodule : HeightTransferCondition_3 := fun H =>
   bGtMerge (finrankLinearMap H finrankMinpoly) finrankMinpoly submoduleInProof_200 (hspanAdjoin hspanLinearMap)
     (traceAlgebraMap algebraMapInProof_48 submoduleZModAlgebraMap finitePlaceMaximalIdeal_2 embeddingToAlgebra)
 
-end Arithmetic.PointsImpl
+end Arithmetic.ExplicitTowerBounds

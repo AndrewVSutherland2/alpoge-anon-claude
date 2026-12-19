@@ -19,7 +19,7 @@ variable {g M : ℕ}
 def rangeInProof_13 (G : ℕ → ℕ) (s N supportLeLog : ℕ) : ℕ := N * supportLeLog * (G (2 * G (G (2 * G s ^ 2))))!
 
 set_option maxHeartbeats 400000 in
-theorem denMemNonZeroDivisors {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : ArithmeticAbelianHeightsCondition_8 G) {s : ℕ}
+theorem denMemNonZeroDivisors {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hT : ArithmeticAbelianHeightsCondition_8 G) {s : ℕ}
     (T : ConeConeFrameData g M) (hs : LevelCardFrameConeData T s) {N : ℕ} (hN : 0 < N) (hNsImpl : N ∣ (G s)!)
     {F : OpenFrameMemberRedData T.cone.subalgebraInProof_17 (SubalgebraOpensCarrier g) g} (hF : T.AddSubmonoidIsOpenIsOpenAnalyticOn N F)
     (hcoord : ∀ a, ∃ c, F.coord a = algebraMapSubalgebraOpens M c) (hcard : card F.carrierInProof_3 ≤ s) (i : F.Open)
@@ -31,15 +31,15 @@ theorem denMemNonZeroDivisors {G : ℕ → ℕ} (hG : ValuationCondition G) (hT 
     (1 : L) ⊗ₜ[localizationAwayMap (SubalgebraOpensCarrier g) (F.den i)] x ∈ nonZeroDivisors (L ⊗[localizationAwayMap (SubalgebraOpensCarrier g) (F.den i)] chartImpl (localizationAwayMap (SubalgebraOpensCarrier g) (F.den i)) F.coord c) := by
   obtain ⟨τ, _, y, hy, ι, _, w, π, hw, hπ, hkerImpl, hl⟩ :=
     mvPolynomialEqCoord hG hT T hs hN hNsImpl hF hcoord hcard i c
-  choose l hla hAlgebraMapNeZero using hl
+  choose l hla argumentInProof_405 using hl
   obtain rfl : π (X (l a)) = x := Subtype.ext ((hla a).trans hx.symm)
   have H : ∀ (k' : Type) [Field k'], ((G (2 * G (G (2 * G s ^ 2))))! : k') ≠ 0 →
       (1 : k') ⊗ₜ[ℤ] π (X (l a)) ∈ nonZeroDivisors (k' ⊗[ℤ] chartImpl (localizationAwayMap (SubalgebraOpensCarrier g) (F.den i)) F.coord c) :=
     fun k' _ hk' => nonZeroDivisorsMembership_3 hG hT.2.2.1 hT.2.1.2.2.2.2.2.2.1
-      (FieldCharZeroCharZeroQuotData.mk (SubalgebraOpensCarrier g) τ y hy) w hw π hπ hkerImpl (l a) (hAlgebraMapNeZero a) k' hk'
+      (FieldCharZeroCharZeroQuotData.mk (SubalgebraOpensCarrier g) τ y hy) w hw π hπ hkerImpl (l a) (argumentInProof_405 a) k' hk'
   exact nonZeroDivisorsMembership_4 H k L S hk hAlgebraMapIdentity_8
 
-theorem surjectiveEqCone_2 {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : ArithmeticAbelianHeightsCondition_8 G) {s : ℕ} (T : ConeConeFrameData g M)
+theorem surjectiveEqCone_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hT : ArithmeticAbelianHeightsCondition_8 G) {s : ℕ} (T : ConeConeFrameData g M)
     (hs : LevelCardFrameConeData T s) {N : ℕ} (hN : 0 < N) (hN₀ : T.N₀ ∣ N) (hNsImpl : N ∣ (G s)!)
     {F : OpenFrameMemberRedData T.cone.subalgebraInProof_17 (SubalgebraOpensCarrier g) g} (hF : T.AddSubmonoidIsOpenIsOpenAnalyticOn N F)
     (hcoord : ∀ a, ∃ c, F.coord a = algebraMapSubalgebraOpens M c) (hcard : card F.carrierInProof_3 ≤ s) :

@@ -30,7 +30,7 @@ theorem genIdentityBaseMap : RingsProductRootAdaptData → AddSubmonoidCondition
   simp only [insert_subset_iff, union_subset_iff, iUnion_subset_iff] at hy
   obtain ⟨y1Impl, y2, hRLeY, maxInProof⟩ := hy
   have submoduleSubfield_4 : range y ⊆ A₀ := r₀.gen ▸ Algebra.subset_adjoin
-  have evalEqZero_3 : ∀ A : Subalgebra AlgebraicNumbersImpl E, A₀ ≤ A → ∀ h, ∃ F₁ : J → AddSubmonoidSubmoduleCarrier N A, toAffinePoint (A.val : A →+* E) F₁ = G h ∧ IsHomogeneousGenCondition n d 0 0 F₁ := fun A l h => by
+  have argumentInProof_464 : ∀ A : Subalgebra AlgebraicNumbersImpl E, A₀ ≤ A → ∀ h, ∃ F₁ : J → AddSubmonoidSubmoduleCarrier N A, toAffinePoint (A.val : A →+* E) F₁ = G h ∧ IsHomogeneousGenCondition n d 0 0 F₁ := fun A l h => by
     choose F₁ e using fun j => lift A (G h j) fun x m => l (submoduleSubfield_4 (hRLeY h j m))
     exact ⟨F₁, funext e, sp h A _ _ Subtype.val_injective (fun x m => ⟨⟨x, l (submoduleSubfield_4 (y2 h m))⟩, rfl⟩) (funext e)⟩
   choose δ₀ hδ₀ using fun i => finrankBound A₀ (δ i) (r₀.keep i)
@@ -43,8 +43,8 @@ theorem genIdentityBaseMap : RingsProductRootAdaptData → AddSubmonoidCondition
   choose T₂ f₂ existsIsUnitFactorial_2 using fun h => existsIsUnitFactorial_2 AlgebraicNumbersImpl E L J n r m p κ τ δ y A₀ η D ω base r₀ arrGt N d N' d' q e q' l S (G h) (x h) (x h) G' (P h) (P h) z (pMemIdeal h) (polynomialInProof h) (polynomialInProof h)
   obtain ⟨T₃, f₃, pu⟩ := pu AlgebraicNumbersImpl E L J n r m p κ τ δ y A₀ η D ω base r₀ arrGt N d N' d' q e q' l S _ _ _ G' _ _ z (pMemIdeal none) (polynomialInProof none) (polynomialInProof none)
   obtain ⟨filterEmb, f₄, pm⟩ := pm AlgebraicNumbersImpl E L J n r m p κ τ δ y A₀ η D ω base r₀ arrGt N d N' d' q e q' l S _ _ _ G' _ _ z (pMemIdeal none) (polynomialInProof none) (polynomialInProof none)
-  obtain ⟨c, θ, ϑ, ν, chartAtIdentity, iter, statement_eq_proof_type⟩ := hvImpl ⟨N, n, d, N', d', r, q, e, l, S⟩ J (Fin q') rfl rfl rfl
-  refine ⟨N', d', r, q, e, q', u, u', l, S, c, θ, ϑ, ν, G', chartAtIdentity, (polynomialInProof none).evalEqZero_3, statement_eq_proof_type, fun T submoduleInProof_51 => ?_⟩
+  obtain ⟨c, θ, ϑ, ν, chartAtIdentity, iter, argumentInProof_159⟩ := hvImpl ⟨N, n, d, N', d', r, q, e, l, S⟩ J (Fin q') rfl rfl rfl
+  refine ⟨N', d', r, q, e, q', u, u', l, S, c, θ, ϑ, ν, G', chartAtIdentity, (polynomialInProof none).evalEqZero_3, argumentInProof_159, fun T submoduleInProof_51 => ?_⟩
   obtain ⟨Δ, A, hAevalGt, r₁, hT⟩ := (o.rings AlgebraicNumbersImpl E p τ δ ((T ∪ (((⋃ h, ⋃ h', T₁ h h') ∪ ⋃ h, T₂ h) ∪ (T₃ ∪ filterEmb))) ∪ (((⋃ j, range (G' j).coeff) ∪ ⋃ h, ⋃ β, range ((P h).h β).coeff) ∪
     ((⋃ h, ⋃ β, range ((P h).u β).coeff) ∪ ⋃ h, ⋃ β, ⋃ i, ⋃ j, range ((P h).ψ β i j).coeff))) base ((submoduleInProof_51.union (((finite_iUnion fun h => finite_iUnion (f₁ h)).union (finite_iUnion f₂)).union
       (f₃.union f₄))).union (((finite_iUnion fun _ => fin _).union (finite_iUnion fun _ => finite_iUnion fun _ => fin _)).union ((finite_iUnion fun _ => finite_iUnion fun _ => fin _).union
@@ -55,7 +55,7 @@ theorem genIdentityBaseMap : RingsProductRootAdaptData → AddSubmonoidCondition
     rw [r₁.gen, Fin.range_cons, r₀.gen, Algebra.adjoin_insert_adjoin]
   have h : A₀ ≤ A := fun w m => eA ▸ Algebra.subset_adjoin (.inr m)
   have fg : A.FG := Subalgebra.fg_def.2 ⟨_, finite_range _, r₁.gen.symm⟩
-  choose F₁ g₁ hIooCarrier_4 using evalEqZero_3 A h
+  choose F₁ g₁ hIooCarrier_4 using argumentInProof_464 A h
   choose δ₁ hδ₁ using fun i => finrankBound A (δ i) (r₁.keep i)
   choose G₁ hDLeG using fun j => lift A _ (c1 j)
   choose polynomialMvPolynomial_6 submoduleGt_4 using fun g β => lift A _ (c2 g β)
@@ -72,7 +72,7 @@ theorem genIdentityBaseMap : RingsProductRootAdaptData → AddSubmonoidCondition
     ⟨iter, hIooCarrier_4 g, (psImpl g g).1, (psImpl g g).2.1, existsIsUnitFactorial_2 g A τ₁ y₁ _ G₁ _ _ fg (t2 g) (fun _ => rfl) (fun _ => rfl) (g₁ g) hMulEqLam_2 (ePImpl g) (ePImpl g)⟩
   obtain ⟨B₁, ilImpl⟩ := ilImpl AlgebraicNumbersImpl E p (m + 1) A τ₁ δ δ₁ y₂ base r₁ hδ₁ N' d' r q e l S (Fin q') θ ϑ ν _ G₁ _ (injectiveIdentity none)
   obtain ⟨B, hB⟩ := valuationLePow Δ A h δ₁ _ _ _ u u' θ ϑ ν _ G₁ _ (B₁ * p) hAevalGt eA (fun U Φ sh => (o.hMap_31 AlgebraicNumbersImpl E p (m + 1) A τ₁ δ δ₁ y₂ base r₁ hδ₁ U Φ sh).1) (injectiveIdentity none)
-    (pu A τ₁ y₁ _ G₁ _ _ fg t3Impl (fun _ => rfl) (fun _ => rfl) (g₁ none) hMulEqLam_2 (ePImpl none) (ePImpl none) ⟨evalEqZero_3 A₀ le_rfl none, int⟩)
+    (pu A τ₁ y₁ _ G₁ _ _ fg t3Impl (fun _ => rfl) (fun _ => rfl) (g₁ none) hMulEqLam_2 (ePImpl none) (ePImpl none) ⟨argumentInProof_464 A₀ le_rfl none, int⟩)
     (pm A τ₁ y₁ _ G₁ _ _ fg univPiFinset (fun _ => rfl) (fun _ => rfl) (g₁ none) hMulEqLam_2 (ePImpl none) (ePImpl none)) fun φ R v R1Impl hR => by
       have le : ∀ w : A, (w : E) ∈ range y → ‖φ w‖ ≤ R := fun w ⟨i, e⟩ => (show y₁ i = w from Subtype.ext e) ▸ hR i
       have cf : ∀ j α, ((F₁ none j).coeff α : E) = (G none j).coeff α := fun j α => g₁ none ▸ (coeff_map (A.val : A →+* E) (F₁ none j) α).symm

@@ -11,7 +11,7 @@ import P.Framework.SubmoduleSystems.CAT0Geometry.TendstoLimUnderEqGe2
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.FullImpl.FoldrToListTheory
+namespace ArtinLSeries.CoreApproximation.FoldrToListTheory
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter ArtinLSeries.FamilyOperations
 
 variable {w : ZeroFreeHalfPlane.PairMemDomUpperData}
@@ -68,8 +68,8 @@ theorem foldrIdentity_15 {ι : Type} (l : List ι) (hl : l.Nodup) (f : ι → w.
 
 theorem famGt_3 {Φ : Type} [Fintype Φ] [DecidableEq Φ] {r : ℕ} {q : Φ × Fin (r + 1) → ℕ}
     [∀ α, NeZero (q α)] (F : ∀ α : Φ × Fin (r + 1), FamImpl w (ZMod (q α))) :
-    CondSuccCondition (FamImpl.productSubmodules F) (comapSubmodule (ShiftedCoefficientFamilies.boxInProof_5 q) (FamilyOperations.uniqueApplySymmApply (ShiftedCoefficientFamilies.boxInProof_5 q))
-      (FamImpl.productSubmodules fun φ => FamImpl.productSubmodules fun β : Unit × Fin (r + 1) => F (φ, β.2))) 0 := by
+    CondSuccCondition (FamImpl.pi F) (comap (ShiftedCoefficientFamilies.boxInProof_5 q) (FamilyOperations.uniqueApplySymmApply (ShiftedCoefficientFamilies.boxInProof_5 q))
+      (FamImpl.pi fun φ => FamImpl.pi fun β : Unit × Fin (r + 1) => F (φ, β.2))) 0 := by
   intro X hX
   refine (dist_eq_zero.2 ?_).le
   obtain ⟨hHyx_2, hI⟩ := (iffCardSubmoduleIndep (E := fun α o => X o α)).1 hX
@@ -118,4 +118,4 @@ theorem famGt_3 {Φ : Type} [Fintype Φ] [DecidableEq Φ] {r : ℕ} {q : Φ × F
   rw [hA]
   exact spanIdentity fun φ _ => hB φ
 
-end ArtinLSeries.FullImpl.FoldrToListTheory
+end ArtinLSeries.CoreApproximation.FoldrToListTheory

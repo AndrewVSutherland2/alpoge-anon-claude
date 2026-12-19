@@ -9,10 +9,10 @@ open Polynomial UniformBounds.VsExistsDerivativeMulEqAndIsTheory
 variable {k K : Type} [Field k] [Field K] [Algebra k K]
 theorem detLog (O : ValuationSubring K) (θ : K) (χ : k[X]) (R : Subring K) (m : χ.Monic) (e : aeval θ χ = 0)
     (c : ∀ n, algebraMap k K (χ.coeff n) ∈ O) (d : O.valuation (aeval θ (derivative χ)) = 1) (hR : ∀ a : k, algebraMap k K a ∈ O → algebraMap k K a ∈ R) (hIcoMembership : θ ∈ R)
-    (a : K) (measureInProof_2 : a ∈ IntermediateField.adjoin k {θ}) (ha : a ∈ O) : ∃ s ∈ R, O.valuation s = 1 ∧ s * a ∈ R := by
+    (a : K) (argumentInProof_487 : a ∈ IntermediateField.adjoin k {θ}) (ha : a ∈ O) : ∃ s ∈ R, O.valuation s = 1 ∧ s * a ∈ R := by
   obtain ⟨p, valuationLtOne_3, i, pi⟩ := monicEqAlgebraMap (k := k) O (a := a) (by
     have := IntermediateField.adjoin.finiteDimensional (K := k) (x := θ) ⟨χ, m, e⟩
-    exact IntermediateField.isAlgebraic_iff.1 (Algebra.IsAlgebraic.isAlgebraic (R := k) (⟨a, measureInProof_2⟩ : IntermediateField.adjoin k {θ})))
+    exact IntermediateField.isAlgebraic_iff.1 (Algebra.IsAlgebraic.isAlgebraic (R := k) (⟨a, argumentInProof_487⟩ : IntermediateField.adjoin k {θ})))
   have hc : ∀ x : k, algebraMap k K x ∈ O ↔ x ∈ O.comap (algebraMap k K) := fun _ => Iff.rfl
   generalize O.comap (algebraMap k K) = A at p valuationLtOne_3 pi hc
   have hA : ∀ x : A, algebraMap A K x ∈ O := fun x => (hc x).2 x.2
@@ -40,7 +40,7 @@ theorem detLog (O : ValuationSubring K) (θ : K) (χ : k[X]) (R : Subring K) (m 
     exact (O.valuation_le_one_iff _).2 (E _).1
   let ψ : k[X] →ₐ[A] K := (aeval θ : k[X] →ₐ[k] K).restrictScalars A
   have hMulEqMapMul_2 : a ∈ ψ.range := by
-    have : a ∈ (IntermediateField.adjoin k {θ}).toSubalgebra := measureInProof_2
+    have : a ∈ (IntermediateField.adjoin k {θ}).toSubalgebra := argumentInProof_487
     rw [IntermediateField.adjoin_simple_toSubalgebra_of_isAlgebraic ikImpl.isAlgebraic, Algebra.adjoin_singleton_eq_range_aeval] at this
     exact this
   let B : Subalgebra A K := integralClosure A K ⊓ ψ.range

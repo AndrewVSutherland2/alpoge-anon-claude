@@ -41,7 +41,7 @@ theorem stepEqTop_8 (x : L2Filtration L) : ⨆ n : ℕ, x.step (-n) = ⊤ := by
   exact iSup_le fun a =>
     (x.anti (neg_le.1 (Nat.le_ceil (-a)))).trans (le_iSup (fun n : ℕ => x.step (-n)) _)
 
-theorem stepMemSublattice {K : Sublattice L} (closed : RealValuedLattice.isAlgClosedIsLocalRing (K : Set L) ⊆ K) {x x' : L2Filtration L}
+theorem stepMemSublattice {K : Sublattice L} (closed : RealValuedLattice.rankClosure (K : Set L) ⊆ K) {x x' : L2Filtration L}
     (h : L2Filtration.IsOpposite x x') (hx : ∀ a, x.step a ∈ K) (hx' : ∀ a, x'.step a ∈ K)
     (comapBound : ∀ S ∈ K, L2Filtration.PairingsCancelAt x x' S) (a : ℝ) : x.step a ∈ sublatticeInProof K := by
   have hA : {t : ℝ | x.rankMeasure {t} ≠ 0}.Countable :=
@@ -160,7 +160,7 @@ theorem cellIff {J : Type} {x x' : J → L2Filtration L} (h : L2Filtration.TopCo
       C.cell {p | a ≤ -p j} = (x' j).step a) ∧
       ∀ S, (∀ j, L2Filtration.PairingsCancelAt (x j) (x' j) S) → C.MeasurableSetCellCondition S := by
   let K := sublatticeInProof_2 h
-  have closed : RealValuedLattice.isAlgClosedIsLocalRing (K : Set L) ⊆ K := fun S hS j =>
+  have closed : RealValuedLattice.rankClosure (K : Set L) ⊆ K := fun S hS j =>
     (h.topInProof j).supClosedInclusion.2.2.2.2 fun ε hε => by
       obtain ⟨T, hT, hd⟩ := hS ε hε
       exact ⟨T, hT j, hd⟩
@@ -174,7 +174,7 @@ theorem cellIff {J : Type} {x x' : J → L2Filtration L} (h : L2Filtration.TopCo
       (fun b i => (h.comapBound i j).1 b) fun S hS => (hS j).symm
   choose f hf hfc using fun j => submoduleEqDep C (x j) fun a => hcell _ (hstepImpl j a)
   have hπ : Measurable fun ω j => f j ω := measurable_pi_iff.2 hf
-  refine ⟨C.comapSubmodule _ hπ, fun j a => ⟨hfc j a, cellEqStep C (h.topInProof j)
+  refine ⟨C.map _ hπ, fun j a => ⟨hfc j a, cellEqStep C (h.topInProof j)
     (fun b => hcell _ (hstep' j b)) (hf j) (hfc j) a⟩, fun S hS E hE => edgeInProof_6 S hS _ (hπ hE)⟩
 
 end ArithmeticProofFramework.ValBotCellTheory

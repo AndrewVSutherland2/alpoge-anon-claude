@@ -434,8 +434,8 @@ theorem formHeightHspan : CardConditionCondition := by
   · have hAevalIffEval : ∀ ξ : Space C.P, ξ ⬝ᵥ comapEqOne (spaceInProof_7 C.toPair y) = 0 →
         detIdentity (fun j => ξ ⬝ᵥ ∑ i, c j i • spaceInProof_12 C.toPair y i) =
           distBound_4 (Matrix.of fun i j => MvPolynomial.eval (fun p => y p.1 * star (y p.2)) (hc i j))
-            fun i => ξ ⬝ᵥ spaceInProof_12 C.toPair y i := fun ξ hValueNeZero_17 => by
-      have := hξ ξ (hToPairIdentity y hyS ξ hValueNeZero_17)
+            fun i => ξ ⬝ᵥ spaceInProof_12 C.toPair y i := fun ξ argumentInProof_430 => by
+      have := hξ ξ (hToPairIdentity y hyS ξ argumentInProof_430)
       simp only [hcvImpl] at this
       exact this
     rw [hform y hy _ c hyS hIsHermitianEqMatrix hAevalIffEval]
@@ -443,8 +443,8 @@ theorem formHeightHspan : CardConditionCondition := by
   · have hAevalIffEval : ∀ ξ : Space C.P, ξ ⬝ᵥ comapEqOne (spaceInProof_7 C.toPair y) = 0 →
         detIdentity (fun j => ξ ⬝ᵥ ∑ i, c j i • spaceInProof_12 C.toPair y i) =
           distBound_4 (Matrix.of fun i j => MvPolynomial.eval (fun p => y p.1 * star (y p.2)) (hc i j))
-            fun i => ξ ⬝ᵥ spaceInProof_12 C.toPair y i := fun ξ hValueNeZero_17 => by
-      have := hξ ξ (hToPairIdentity y hyS ξ hValueNeZero_17)
+            fun i => ξ ⬝ᵥ spaceInProof_12 C.toPair y i := fun ξ argumentInProof_430 => by
+      have := hξ ξ (hToPairIdentity y hyS ξ argumentInProof_430)
       simp only [hcvImpl] at this
       exact this
     rw [hΓ y hyS _ c hIsHermitianEqMatrix hAevalIffEval]

@@ -8,7 +8,7 @@ import P.Framework.PointHyperplaneModels.EmbeddingsAndLimits.IsClosed
 import P.LocalDegreesAtPrimes.LipschitzStepBounds.RelGrpOver
 import P.GaussianGeometryEstimates.Ultralimits.RepFactorization
 import P.Framework.SubmoduleSystems.LatticeSystemsAndDegrees.SubHI
-import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.ScalarColumnImage
+import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.LocalBoxSumDefect
 import P.Framework.GaussianModels.StepRankIntegrals.GeometryPlace
 import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.RedBound
 import P.Framework.BinaryFormFiltrations.SaturatedFamilies.Frobenius

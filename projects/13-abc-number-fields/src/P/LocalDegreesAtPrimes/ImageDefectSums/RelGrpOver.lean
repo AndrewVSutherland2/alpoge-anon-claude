@@ -6,7 +6,7 @@ noncomputable section
 namespace Arithmetic.AllDegreesForm.GaussianGeometryEstimates.ConvIndexTheory
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricAction NumberField modularFormCard Arithmetic.AllDegreesForm Arithmetic.AllDegreesForm.GaussianGeometryMethod
 
-namespace PrimesScalarColumnImageCondition
+namespace PrimesLocalBoxSumDefectCondition
 variable {A : SubmoduleMaskElimMaskData} (ℓ : Nat.Primes) {y z : A.M.F} {δ R : ℝ}
 
 theorem comapMatrixEq (S S' : A.M.Sub Unit) : A.B.grpOver ℓ (S ⊓ S') = A.B.grpOver ℓ S ⊓ A.B.grpOver ℓ S' := by
@@ -37,7 +37,7 @@ theorem convEqIcc {r : ℕ} {Y Z : ℤ → A.M.Sub Unit} (i : ℤ) :
 def relGrpOver_9 (y z : A.M.F) (c : ℝ) : ℝ≥0∞ :=
   ⨅ s : Finset ℝ, (A.natDegreeNeEval_2 ℓ).T.rel (A.B.grpOver ℓ ((y ⊞₂ z).step c)) (s.sup fun a => A.B.grpOver ℓ (y.step a ⊓ z.step (c - a)))
 
-theorem scalarColumnImageEqToReal (y z : A.M.F) : A.B.scalarColumnImage ℓ y z = ∫ c, (relGrpOver_9 ℓ y z c).toReal := rfl
+theorem localBoxSumDefectEqToReal (y z : A.M.F) : A.B.localBoxSumDefect ℓ y z = ∫ c, (relGrpOver_9 ℓ y z c).toReal := rfl
 
 theorem convIdentity_2 (hδ : 0 < δ) (hy : StepLogCondition y δ R) (hz : StepLogCondition z δ R) (c : ℝ) : relGrpOver_9 ℓ y z c =
     (convInProof ⌊R / δ⌋₊ (fun j => y.step (j * δ)) (fun j => z.step (j * δ)) ⌈c / δ⌉).index ℓ := by
@@ -50,14 +50,14 @@ theorem convIdentity_2 (hδ : 0 < δ) (hy : StepLogCondition y δ R) (hz : StepL
     rw [hz.stepIdentity_27 hδ, comapMatrixEq]
     exact (NumberFieldFinrankCondition_10.subLeConv (monotoneSubCompAntitoneGt (hy.stepEqTop_3 hδ le_rfl).1) (monotoneSubCompAntitoneGt (hz.stepEqTop_3 hδ le_rfl).1).anti _ _).2 ℓ
 
-end PrimesScalarColumnImageCondition
+end PrimesLocalBoxSumDefectCondition
 
-open PrimesScalarColumnImageCondition in
-theorem hyLeRfl_2 : PrimesScalarColumnImageCondition := by
+open PrimesLocalBoxSumDefectCondition in
+theorem hyLeRfl_2 : PrimesLocalBoxSumDefectCondition := by
   intro A ℓ y z δ R hδ hy hz
   obtain ⟨hY, hy'⟩ := hy.stepEqTop_3 hδ le_rfl
   obtain ⟨hZImpl, hz'⟩ := hz.stepEqTop_3 hδ le_rfl
-  simp only [scalarColumnImageEqToReal, convIdentity_2 ℓ hδ hy hz]
+  simp only [localBoxSumDefectEqToReal, convIdentity_2 ℓ hδ hy hz]
   refine integralEqSum_2 hδ (fun i => ((convInProof _ _ _ i).index ℓ).toReal) _ fun i hi => ?_
   refine (congrArg _ ((A.natDegreeNeEval_2 ℓ).T.rel_eq_zero_of_le ?_)).trans ENNReal.toReal_zero
   rcases not_and_or.1 (mt Finset.mem_Ioc.2 hi) with h | h

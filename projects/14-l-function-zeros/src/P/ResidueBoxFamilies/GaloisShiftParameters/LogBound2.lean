@@ -82,7 +82,7 @@ theorem logBound_172 (c₂ CP ϑ : ℝ) (hValuePos_4 : 0 < ϑ) : ∃ x₀ : ℝ,
       _ ≤ max CP 0 * n * Real.log n :=
         mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_max_left _ _) hn0Impl) hLogEqLogNonneg_26
       _ ≤ max CP 0 * n * Real.log x := mul_le_mul_of_nonneg_left hln (mul_nonneg hM0Impl hn0Impl)
-  have existsDenCast : 2 * (4 * c₂ / Real.log 2) * Real.log n ≤ |2 * (4 * c₂ / Real.log 2)| * Real.log x :=
+  have argumentInProof_398 : 2 * (4 * c₂ / Real.log 2) * Real.log n ≤ |2 * (4 * c₂ / Real.log 2)| * Real.log x :=
     le_trans (mul_le_mul_of_nonneg_right (le_abs_self _) hLogEqLogNonneg_26) (mul_le_mul_of_nonneg_left hln hk0Impl)
   have hG' : (G : ℝ) + 1 ≤ |2 * (4 * c₂ / Real.log 2)| * Real.log x + 3 := by linarith
   have monicInProof_33 : ((G : ℝ) + 1) * m ≤ (|2 * (4 * c₂ / Real.log 2)| * Real.log x + 3) * n :=

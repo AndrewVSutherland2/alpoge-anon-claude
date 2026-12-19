@@ -178,7 +178,7 @@ theorem DepPrimesMatrixDepData.IterateClass.submoduleEqAevalDistinct {A : Arithm
       have hpos := ((hvImpl.mvPolynomialIffValuation r hr).1 f hf).1
       have h1 := V.logBound_177 h hs (aevalDistinct_3 a.q a.naturalInProof_13 y e r.z) f.ϖ (y r.z
           f.ϖ).natAbs
-        (f.g * s.N) (G.subgroupEquivEval T.dep {f.ϖ} * s.A - r.θ * s.N)
+        (f.g * s.N) (G.coordIndexCountOver T.dep {f.ϖ} * s.A - r.θ * s.N)
         (fun β => if G.FamElimInrDepNilData.submatrixIdentity β ∈ ({f.ϖ} : Finset T.ι) then 1 else 0) (hadm r.z) hDepPos_3
         (mul_pos hpos (pow_pos (by exact_mod_cast a.q.2.pos) _))
         (dvd_mul_of_dvd_left (Int.natAbs_dvd.2 dvd_rfl) _) hg0 hgQImpl
@@ -186,10 +186,10 @@ theorem DepPrimesMatrixDepData.IterateClass.submoduleEqAevalDistinct {A : Arithm
       have e1 : polynomialInProof (G.UltrafilterTendstoAtTopRepData.isOpenMemTarget T.dep s (0 : DepSmallCondition.ExplicitBoundsCarrier_8 T) {f.ϖ} (f.g +
           r.θ)) =
           ⟨0, fun β => if G.FamElimInrDepNilData.submatrixIdentity β ∈ ({f.ϖ} : Finset T.ι) then 1 else 0, 0,
-            G.subgroupEquivEval T.dep {f.ϖ} * s.A - r.θ * s.N - f.g * s.N⟩ := by
+            G.coordIndexCountOver T.dep {f.ϖ} * s.A - r.θ * s.N - f.g * s.N⟩ := by
         change (⟨aevalDistinct_3 a.q a.naturalInProof_13 y e T.o,
           fun β => if G.FamElimInrDepNilData.submatrixIdentity β ∈ ({f.ϖ} : Finset T.ι) then 1 else 0, 0,
-          G.subgroupEquivEval T.dep {f.ϖ} * s.A - (f.g + r.θ) * s.N⟩ : G.DepTightData T.dep (T.ι →
+          G.coordIndexCountOver T.dep {f.ϖ} * s.A - (f.g + r.θ) * s.N⟩ : G.DepTightData T.dep (T.ι →
               ℤ)) = _
         rw [hz]
         congr 1

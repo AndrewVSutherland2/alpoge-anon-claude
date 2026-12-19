@@ -35,7 +35,7 @@ theorem evalGt_3 (h0 : J0Impl) (a : ℝ) {z : ℂ} (h1 : 12 ≤ z.im) (h2 : |z.r
     have := pow_le_pow_left₀ (norm_nonneg _) pp 2
     rw [← pow_mul] at this
     exact this
-  have subNeZero : E ^ 10 ≤ E ^ 2 * n := by
+  have argumentInProof_440 : E ^ 10 ≤ E ^ 2 * n := by
     have k1Impl := mul_le_mul_of_nonneg_left SubPairwiseCondition (by positivity : (0 : ℝ) ≤ E ^ 6)
     have k2Impl := mul_le_mul_of_nonneg_left nlImpl (by positivity : (0 : ℝ) ≤ E ^ 2)
     have x1 : E ^ 10 = E ^ 6 * E ^ 4 := by ring
@@ -131,7 +131,7 @@ theorem mulLeMvPolynomial_3 (h0 : J0Impl) {z : ℂ} (h1 : 12 ≤ z.im) (e : ℂ)
     have := (Complex.abs_re_le_norm u).trans err
     linarith
 
-theorem condImpl (h0 : J0Impl) (a : ℝ) {z : ℂ} (h1 : 12 ≤ z.im) (h2 : |z.re - a| ≤ 1) :
+theorem norm_bounds_of_twelve_le_im (h0 : J0Impl) (a : ℝ) {z : ℂ} (h1 : 12 ≤ z.im) (h2 : |z.re - a| ≤ 1) :
     ‖(rangeInclusion z - continuousLinearMapInProof z * mvPolynomialInProof_7 z) * (univIdentity_2 z * univIdentity_2 z)‖ < 1 ∧ ‖(z - a) * modularFormEta z * (mvPolynomialInProof_7 z * mvPolynomialInProof_7 z)‖ ≤ 1 / 4 ∧
     ∀ e : ℂ, |(continuousLinearMapUnivIdentity * ePImpl z / 6 * e).im| +
       4 * (‖deriv (fun w => (w - a) * modularFormEta w * (mvPolynomialInProof_7 w * mvPolynomialInProof_7 w)) z‖ +

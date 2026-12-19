@@ -223,7 +223,7 @@ private lemma mulNePow (hvImpl : IsNonarchimedean v) (hW : Integral v W) {x₁ y
           _ = r ^ 3 * v (z₁ - z₂) := by ring
     exact le_of_mul_le_mul_right this hValuationEqOne_3
 
-private lemma tangentImpl (hvImpl : IsNonarchimedean v) (hW : Integral v W) {x y ℓ : K} {r : ℝ}
+private lemma tangent_intercept_bounds (hvImpl : IsNonarchimedean v) (hW : Integral v W) {x y ℓ : K} {r : ℝ}
     (h : W.toAffine.Equation x y) (hx : 1 < v x) (hr₁ : v (x / y) ≤ r)
     (hd : y ≠ W.toAffine.negY x y)
     (hℓ : ℓ * (y - W.toAffine.negY x y) = 3 * x ^ 2 + 2 * W.a₂ * x + W.a₄ - W.a₁ * y) :
@@ -460,7 +460,7 @@ private lemma addLePow_126 (hvImpl : IsNonarchimedean v) (hW : Integral v W) {r 
       have hℓ : ℓ * (y₁ - W.toAffine.negY x₁ y₁) =
           3 * x₁ ^ 2 + 2 * W.a₂ * x₁ + W.a₄ - W.a₁ * y₁ := by
         rw [← hHasDerivAtIdentity, div_mul_cancel₀ _ (sub_ne_zero.mpr hy)]
-      obtain ⟨a, b, c⟩ := tangentImpl hvImpl hW h₁.1 hx₁ hr₁ hy hℓ
+      obtain ⟨a, b, c⟩ := tangent_intercept_bounds hvImpl hW h₁.1 hx₁ hr₁ hy hℓ
       exact ⟨a, b, c, by ring⟩
     · rw [Affine.slope_of_X_ne hx] at hHasDerivAtIdentity
       have hℓ : ℓ * (x₁ - x₂) = y₁ - y₂ := by rw [← hHasDerivAtIdentity, div_mul_cancel₀ _ (sub_ne_zero.mpr hx)]

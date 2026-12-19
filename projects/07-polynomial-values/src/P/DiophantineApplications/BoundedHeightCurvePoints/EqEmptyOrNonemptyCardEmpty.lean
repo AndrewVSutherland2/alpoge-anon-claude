@@ -143,32 +143,32 @@ private theorem hfInProof_4 {k : Type} [Field k] {S : k → Prop} {d a b : ℕ} 
 private theorem powBoundInProof_45 (n : ℕ) : n ≤ (n + 2) ^ 4 :=
   (Nat.le_add_right n 2).trans (Nat.le_self_pow (by norm_num) _)
 
-private theorem powLeMax_18 {G : ℕ → ℕ} (hG : ValuationCondition G) (n : ℕ) : (n + 2) ^ 4 ≤ G ((n + 2) ^ 4) * (n + 1) :=
-  (hG.valuationStrictBound_2 _).le.trans (Nat.le_mul_of_pos_right _ (Nat.succ_pos n))
+private theorem powLeMax_18 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (n : ℕ) : (n + 2) ^ 4 ≤ G ((n + 2) ^ 4) * (n + 1) :=
+  (hG.lt_apply _).le.trans (Nat.le_mul_of_pos_right _ (Nat.succ_pos n))
 
-private theorem powLeFactorial_8 {G : ℕ → ℕ} (hG : ValuationCondition G) (n : ℕ) : G ((n + 2) ^ 4) ≤ factorialInProof_17 G n :=
-  hG.1 (((hG.valuationStrictBound_2 _).le.trans (Nat.le_mul_of_pos_right _ (Nat.succ_pos n))))
+private theorem powLeFactorial_8 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (n : ℕ) : G ((n + 2) ^ 4) ≤ factorialInProof_17 G n :=
+  hG.1 (((hG.lt_apply _).le.trans (Nat.le_mul_of_pos_right _ (Nat.succ_pos n))))
 
-private theorem addLeFactorial_10 {G : ℕ → ℕ} (hG : ValuationCondition G) (n : ℕ) : G (n + 1) ≤ factorialInProof_17 G n :=
+private theorem addLeFactorial_10 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (n : ℕ) : G (n + 1) ≤ factorialInProof_17 G n :=
   hG.1 ((show n + 1 ≤ (n + 2) ^ 4 from (by omega : n + 1 ≤ n + 2).trans (Nat.le_self_pow (by norm_num) _)).trans
     (powLeMax_18 hG n))
 
-private theorem cardLeAnalyticAt {G : ℕ → ℕ} (hG : ValuationCondition G) (n : ℕ) : 16 * n ^ 3 ≤ factorialInProof_17 G n := by
+private theorem cardLeAnalyticAt {G : ℕ → ℕ} (hG : IsGrowthFunction G) (n : ℕ) : 16 * n ^ 3 ≤ factorialInProof_17 G n := by
   have h0 : (16 * n ^ 3 : ℤ) ≤ ((n : ℤ) + 2) ^ 4 := by
     nlinarith [sq_nonneg ((n : ℤ) * ((n : ℤ) - 4)), sq_nonneg (n : ℤ), (Int.natCast_nonneg n)]
   have h1 : 16 * n ^ 3 ≤ (n + 2) ^ 4 := by exact_mod_cast h0
-  exact h1.trans ((powLeMax_18 hG n).trans (hG.valuationStrictBound_2 _).le)
+  exact h1.trans ((powLeMax_18 hG n).trans (hG.lt_apply _).le)
 
-private theorem factorialLePow_32 {G : ℕ → ℕ} (hG : ValuationCondition G) (n : ℕ) : factorialInProof_17 G n ≤ G^[6] n := by
-  have a1 : (n + 2) ^ 4 ≤ G^[2] n := hG.powBoundInProof_33 (i := 1) (by simpa using (hG.valuationStrictBound_2 n).le)
+private theorem factorialLePow_32 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (n : ℕ) : factorialInProof_17 G n ≤ G^[6] n := by
+  have a1 : (n + 2) ^ 4 ≤ G^[2] n := hG.powBoundInProof_33 (i := 1) (by simpa using (hG.lt_apply n).le)
     (by have := hG.addBound_4 n; simp only [Function.iterate_one]; omega)
   have a2 : G ((n + 2) ^ 4) ≤ G^[3] n := hG.powBoundInProof_4 a1
-  have a3 : n + 1 ≤ G^[3] n := by have := hG.addLeMax 3 n; omega
-  have a4Impl : G ((n + 2) ^ 4) * (n + 1) ≤ G^[4] n := hG.mulLeMax a2 a3
-  exact (hG.powBoundInProof_4 a4Impl).trans (hG.powLeSize (by norm_num) le_rfl)
+  have a3 : n + 1 ≤ G^[3] n := by have := hG.add_le_iterate 3 n; omega
+  have a4Impl : G ((n + 2) ^ 4) * (n + 1) ≤ G^[4] n := hG.mul_le_iterate_succ a2 a3
+  exact (hG.powBoundInProof_4 a4Impl).trans (hG.iterate_mono (by norm_num) le_rfl)
 
-private theorem factorialLePow_37 {G : ℕ → ℕ} (hG : ValuationCondition G) (n : ℕ) : n * factorialInProof_17 G n ≤ G^[7] n :=
-  hG.mulLeMax (hG.bLePow 6 n) (factorialLePow_32 hG n)
+private theorem factorialLePow_37 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (n : ℕ) : n * factorialInProof_17 G n ≤ G^[7] n :=
+  hG.mul_le_iterate_succ (hG.le_iterate 6 n) (factorialLePow_32 hG n)
 
 private theorem cardExpGt {n B : ℕ} {J : ℝ} {T : Finset (Fin 2 → ℤ)} (hJImpl : 0 ≤ J) (h : T.card ≤ B) :
     CardExpCondition_2 (fun _ => B) n J T := by
@@ -208,7 +208,7 @@ private theorem hTCard {G' : ℕ → ℕ} {n B : ℕ} {J : ℝ} {T T₀ : Finset
 private theorem algebraicClosureNatDegree {D : ∀ {k : Type} [Field k], (k → Prop) → ℕ → ℕ → Finset (Fin 2 → ℤ) → Prop}
     (mono : ∀ {k : Type} [Field k] {S : k → Prop} {d a b : ℕ} {T : Finset (Fin 2 → ℤ)}, a ≤ b → D S d a T →
       D S d b T)
-    {G : ℕ → ℕ} (hG : ValuationCondition G) (arithmeticEffectiveForm_3 : TendstoIdealMembershipCondition G D) (count : NumberFieldMonicCondition G D) {n : ℕ} {J : ℝ} (hJImpl : 1 ≤ J)
+    {G : ℕ → ℕ} (hG : IsGrowthFunction G) (arithmeticEffectiveForm_3 : TendstoIdealMembershipCondition G D) (count : NumberFieldMonicCondition G D) {n : ℕ} {J : ℝ} (hJImpl : 1 ≤ J)
     {Q : ℚ[X][X]} {T : Finset (Fin 2 → ℤ)} (hm : Q.Monic) (hi : Irreducible Q) (hd : DegreeLe Q n)
     (hz : CountConditionCondition Q J T) (hD : D (k := AlgebraicClosure ℚ) (fun _ => True) Q.natDegree ((n + 2) ^ 4) T) :
     (T.card : ℝ) ≤ factorialInProof_17 G n * exp (J / (n + 1)) := by
@@ -219,7 +219,7 @@ private theorem algebraicClosureNatDegree {D : ∀ {k : Type} [Field k], (k → 
   have h1Impl : (1 : ℝ) ≤ G ((n + 2) ^ 4) := by exact_mod_cast h1
   have hF' : G ((n + 2) ^ 4) ≤ G ((n + 2) ^ 4) * (n + 1) := Nat.le_mul_of_pos_right _ (Nat.succ_pos n)
   have h2aImpl : 2 * (n + 2) ^ 4 ≤ G ((n + 2) ^ 4) := by
-    have := hG.add_memInProof (i := 0) (b := (n + 2) ^ 4) (x := (n + 2) ^ 4) (y := (n + 2) ^ 4) le_rfl le_rfl
+    have := hG.add_le_iterate_succ (i := 0) (b := (n + 2) ^ 4) (x := (n + 2) ^ 4) (y := (n + 2) ^ 4) le_rfl le_rfl
     exact (by omega : 2 * (n + 2) ^ 4 = (n + 2) ^ 4 + (n + 2) ^ 4) ▸ this
   have h2 : 2 * (n + 2) ^ 4 ≤ G ((n + 2) ^ 4) * (n + 1) := h2aImpl.trans hF'
   have hJ1 : (1 : ℝ) ≤ G ((n + 2) ^ 4) * J := by nlinarith
@@ -234,7 +234,7 @@ private theorem algebraicClosureNatDegree {D : ∀ {k : Type} [Field k], (k → 
 
 private theorem factorialGt_15 (branch : MonicEvalEvalCondition) (rangeMemNonunits : LaurentSeriesMonicCondition) (orderInl : SquarefreeNatDegreeCondition)
     (fraction : MonicDegreeLeCondition) (evalEvalInProof_5 : GeneratorsConditionArithmetic) (evalEvalInProof_3 : OrderMonicCondition) (common : CharZeroMonicCondition)
-    {G : ℕ → ℕ} (hG : ValuationCondition G) (high : NumberFieldGenusCondition G) (liftInProof_13 : TendstoIdealMembershipCondition G EvalNatDegreeCondition)
+    {G : ℕ → ℕ} (hG : IsGrowthFunction G) (high : NumberFieldGenusCondition G) (liftInProof_13 : TendstoIdealMembershipCondition G EvalNatDegreeCondition)
     (arithmeticEffectiveForm_11 : TendstoIdealMembershipCondition G InjectiveCardCondition) (polynomial : MonicDegreeLeCondition_2 G) (univFilter_35 : NumberFieldMonicCondition G EvalNatDegreeCondition)
     (liftInProof_18 : NumberFieldMonicCondition G InjectiveCardCondition) {n : ℕ} {J : ℝ} (hJImpl : 1 ≤ J) {Q : ℚ[X][X]} {T : Finset (Fin 2 → ℤ)}
     (hm : Q.Monic) (hi : Irreducible Q) (hd : DegreeLe Q n) (hz : CountConditionCondition Q J T) :

@@ -70,13 +70,13 @@ theorem small {f : B → Matrix (Fin r) (Fin r) ℂ} {s : B} (h : ProjectiveVari
 theorem evalIdentity_2 {f : B → Matrix (Fin r) (Fin r) ℂ} {s : B} (h : AnalyticAtCondition_2 f s) (i j : Fin r) : AnalyticAtCondition_2 (fun t => f t i j) s :=
   h.mono fun t a => (LinearMap.toContinuousLinearMap (Matrix.entryLinearMap ℂ ℂ i j)).differentiableAt.comp t a
 theorem row : ProjectiveVarietiesCondition_7 → CStarAlgebraBijectiveCondition → NormedRingNormedAlgebraCondition_3 → MatrixBijectiveConditionCondition := by
-  intro pl existsNumberFieldFinrank traceEqZero B _ _ _ n r O N θ U U' h
+  intro pl argumentInProof_468 traceEqZero B _ _ _ n r O N θ U U' h
   have h' : BijectiveCondition ExpLogCondition_2 n O N θ U U' := ⟨h.isOpen, h.grImpl, h.wt, h.inv, h.flat, fun s hs => small (h.deriv s hs)⟩
   refine ⟨h.isOpen, fun t ht => specIdentity_2 traceEqZero h' ht, fun t ht l hl => ?_, fun t ht => ⟨N t, (h.grImpl t ht).1, (h.grImpl t ht).2, h.wt t ht⟩, fun s hs => ?_⟩
   · refine ((pl _ n (N t)).2.2.1 (h.grImpl t ht).1).2.2.2.2.2.2.2.2 _ (fun X m => ?_) (by rwa [List.length_map])
     obtain ⟨v, -, rfl⟩ := List.mem_map.1 m
     exact h.wt t ht v
-  · obtain ⟨C, X, Y, c0, x1, y1Impl, differentiableAtGtTop, ev⟩ := existsNumberFieldFinrank B (Matrix (Fin r) (Fin r) ℂ) n O N θ U U' h' s hs
+  · obtain ⟨C, X, Y, c0, x1, y1Impl, differentiableAtGtTop, ev⟩ := argumentInProof_468 B (Matrix (Fin r) (Fin r) ℂ) n O N θ U U' h' s hs
     refine ⟨C, X, Y, c0, x1, y1Impl, ev.mono fun t a => ⟨a.1, centerInvariant (S := star (θ s (t - s))) (by rw [star_star]) a.2.2.1,
       centerInvariant (T := star (θ s (t - s))) (by rw [star_star]; abel) a.2.2.2⟩, fun v => evalIdentity_2 (differentiableAtGtTop v), fun Ω m => ?_⟩
     have e : ∀ᶠ t in 𝓝 s, (Y t)ᴴ *ᵥ Ω t = (degreeOfEqMinpoly n 0 (N s) * U' s) *ᵥ (U t *ᵥ Ω t) := by

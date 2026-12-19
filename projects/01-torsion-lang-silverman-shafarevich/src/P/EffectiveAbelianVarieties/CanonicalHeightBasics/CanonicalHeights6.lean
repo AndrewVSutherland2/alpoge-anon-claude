@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 open CanonicalHeights.P.ExistsSubOneMemAndSmulLeOfFgOfLeTheory MvPolynomial in
 theorem CanonicalHeights.P.canonicalHeights_21 : CanonicalHeights.CanonicalHeightsCondition_3 := by
-  intro G I I' _ _ _ y z s ρ ne inj reg mapDomainEqDegree
+  intro G I I' _ _ _ y z s ρ ne inj reg argumentInProof_483
   have p1 : ∀ {J : Type} (c : CanonicalHeights.Q) (x : J → CanonicalHeights.Q), c ≠ 0 → CanonicalHeights.IdealIndRenameBindData (c • x) x := fun c x c0 => ⟨c, c0, rfl⟩
   have g : submoduleCompletion y z := fun b c η c0 hValuePos_3 m => by
     obtain ⟨a, ⟨d, d0, e⟩, c', -, e'⟩ := (reg _ (smul_ne_zero c0 (ne b).1) η hValuePos_3).1 fun P o => m P (by
@@ -14,7 +14,7 @@ theorem CanonicalHeights.P.canonicalHeights_21 : CanonicalHeights.CanonicalHeigh
     exact ⟨c', e'⟩
   have s0 : ∀ a, s ∘ z a ≠ 0 := fun a o => (ne a).2 (funext fun i => (map_eq_zero s).1 (congrFun o i))
   have two : ∀ S, CanonicalHeights.isAlgClosedIsLocalRing y S ⊆ CanonicalHeights.isAlgClosedIsLocalRing (fun a => CanonicalHeights.evalEqSum (z (ρ a)) (s ∘ z a)) S := fun S b m =>
-    (centerInvariant (b := b) (g.valuationStrictBound ρ mapDomainEqDegree) (g.mapDomainEqDegree s) (fun a => (ne _).2) s0 (ZcImpl.mapDomainEqDegree (coneImpl m) s (by
+    (centerInvariant (b := b) (g.valuationStrictBound ρ argumentInProof_483) (g.mapDomainEqDegree s) (fun a => (ne _).2) s0 (ZcImpl.mapDomainEqDegree (coneImpl m) s (by
       rintro _ ⟨a, o, c, c0, rfl⟩
       exact ⟨a, o, s c, (map_ne_zero s).2 c0, funext fun i => map_mul s _ _⟩))).2
   refine ⟨fun S => ⟨fun b m => (centerInvariant g g (fun a => (ne a).2) (fun a => (ne a).2) (coneImpl m)).1, two S⟩, fun h b => ?_⟩

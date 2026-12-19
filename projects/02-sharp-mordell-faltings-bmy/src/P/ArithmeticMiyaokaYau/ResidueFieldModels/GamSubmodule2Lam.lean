@@ -191,7 +191,7 @@ def lam {N : ℕ} (G : Fin N → K) (w : ℕ) : Submodule O (Fin N → O) where
     rw [heq]
     exact mulMemNonunits_3 W ((hW c).2 c.2) h1
 
-theorem powGt_107 (gam_3 : SubgroupSubalgebraCondition) {ν N w : ℕ} (hA : UnivRelativeInequalityAtCondition O d B θ ch ν)
+theorem powGt_107 (gam_3 : SubgroupSubalgebraCondition) {ν N w : ℕ} (hA : LogChartAtlasWithCount O d B θ ch ν)
     {G : Fin N → K} (hG : BijectiveOfRealCondition O d B θ w G) :
     ∃ G' : Fin N → K, BijectiveOfRealCondition O d B θ w G' ∧
       ∀ j : Fin N, ν ≤ j → AevalNormCondition O d B θ ch (fun i => G' j / θ i ^ w) := by

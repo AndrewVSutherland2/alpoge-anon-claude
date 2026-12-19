@@ -92,12 +92,12 @@ namespace IsIrreducibleComponentOfSupport
 
 variable {X : Scheme.{u}} {D : X.IdealSheafData} {C : Set X}
 
-theorem isClosedImpl (hC : IsIrreducibleComponentOfSupport D C) : IsClosed C :=
+theorem isClosed (hC : IsIrreducibleComponentOfSupport D C) : IsClosed C :=
   isClosed_of_maximal_irreducible_subset_support D hC.isIrreducible hC.subset_support hC.maximal
 
 theorem closure_genericPointImpl (hC : IsIrreducibleComponentOfSupport D C) :
     closure {hC.isIrreducible.genericPoint} = C :=
-  hC.isIrreducible.isGenericPoint_genericPoint hC.isClosedImpl
+  hC.isIrreducible.isGenericPoint_genericPoint hC.isClosed
 
 theorem genericPoint_mem (hC : IsIrreducibleComponentOfSupport D C) :
     hC.isIrreducible.genericPoint ∈ C := by
@@ -348,13 +348,13 @@ theorem exists_affineOpen_etaleChart_coordIdeal [TopologicalSpace.NoetherianSpac
       restrictIdeal D V = c.coordIdeal {j} ∧
       (∀ y : X, y ∈ V → y ∈ (D.support : Set X) → y ∈ C) ∧
       (Scheme.IdealSheafData.vanishingIdeal
-          (⟨C, hC.isClosedImpl⟩ : TopologicalSpace.Closeds ↥X)).ideal ⟨V, hV⟩ = D.ideal ⟨V, hV⟩ ∧
+          (⟨C, hC.isClosed⟩ : TopologicalSpace.Closeds ↥X)).ideal ⟨V, hV⟩ = D.ideal ⟨V, hV⟩ ∧
       (∀ W : X.affineOpens, (↑W : X.Opens) ≤ V →
         (Scheme.IdealSheafData.vanishingIdeal
-          (⟨C, hC.isClosedImpl⟩ : TopologicalSpace.Closeds ↥X)).ideal W = D.ideal W) ∧
+          (⟨C, hC.isClosed⟩ : TopologicalSpace.Closeds ↥X)).ideal W = D.ideal W) ∧
       (∀ y : X, y ∈ V →
         stalkIdeal (Scheme.IdealSheafData.vanishingIdeal
-          (⟨C, hC.isClosedImpl⟩ : TopologicalSpace.Closeds ↥X)) y = stalkIdeal D y) := by
+          (⟨C, hC.isClosed⟩ : TopologicalSpace.Closeds ↥X)) y = stalkIdeal D y) := by
   obtain ⟨U, hxU, n, c₀, hU⟩ := hloc x
   have hxs : x ∈ (D.support : Set X) := hC.subset_support hx
   have hDUex : ∃ j : Fin n, restrictIdeal D U = c₀.coordIdeal {j} := by
@@ -369,7 +369,7 @@ theorem exists_affineOpen_etaleChart_coordIdeal [TopologicalSpace.NoetherianSpac
     · refine Set.Finite.isClosed_biUnion
         ((finite_isIrreducibleComponentOfSupport D).subset Set.sdiff_subset) ?_
       intro C'' hC''
-      exact hC''.1.isClosedImpl
+      exact hC''.1.isClosed
     · intro hmem
       obtain ⟨C'', hCMemIUnion_2, hCMemIUnion_3⟩ := Set.mem_iUnion₂.mp hmem
       exact Set.disjoint_left.mp
@@ -390,12 +390,12 @@ theorem exists_affineOpen_etaleChart_coordIdeal [TopologicalSpace.NoetherianSpac
     fun y hy hysImpl => hBmem y hysImpl (hVBImpl y hy)
   have key : ∀ W : X.affineOpens, (W : X.Opens) ≤ (V : X.Opens) →
       (Scheme.IdealSheafData.vanishingIdeal
-        (⟨C, hC.isClosedImpl⟩ : Closeds ↥X)).ideal W = D.ideal W := by
+        (⟨C, hC.isClosed⟩ : Closeds ↥X)).ideal W = D.ideal W := by
     intro W hWV
     have hDW : restrictIdeal D (W : X.Opens)
         = ((c₀.restrictImpl hVU).restrictImpl hWV).coordIdeal {j} :=
       restrictIdeal_eq_restrict_coordIdeal_of_le hWV (c₀.restrictImpl hVU) D {j} hDV
-    exact vanishingIdeal_ideal_eq_of_restrictIdeal_eq_coordIdeal D hC.isClosedImpl hC.subset_support W.2
+    exact vanishingIdeal_ideal_eq_of_restrictIdeal_eq_coordIdeal D hC.isClosed hC.subset_support W.2
       ((c₀.restrictImpl hVU).restrictImpl hWV) {j} hDW
       (fun y hy hysImpl => hVC y (hWV hy) hysImpl)
   refine ⟨(V : X.Opens), V.2, hxV, n, c₀.restrictImpl hVU, j, hDV, hVC, key V le_rfl, ?_, ?_⟩
@@ -403,7 +403,7 @@ theorem exists_affineOpen_etaleChart_coordIdeal [TopologicalSpace.NoetherianSpac
     exact key W hWV
   · intro y hy
     rw [stalkIdeal_eq_map_germ
-        (Scheme.IdealSheafData.vanishingIdeal (⟨C, hC.isClosedImpl⟩ : Closeds ↥X)) y V hy,
+        (Scheme.IdealSheafData.vanishingIdeal (⟨C, hC.isClosed⟩ : Closeds ↥X)) y V hy,
       stalkIdeal_eq_map_germ D y V hy, key V le_rfl]
 
 theorem stalkIdeal_vanishingIdeal_eq [TopologicalSpace.NoetherianSpace ↥X]
@@ -412,7 +412,7 @@ theorem stalkIdeal_vanishingIdeal_eq [TopologicalSpace.NoetherianSpace ↥X]
       restrictIdeal D U = ⊤ ∨ ∃ j : Fin n, restrictIdeal D U = c.coordIdeal {j})
     (x : X) (hx : x ∈ C) :
     stalkIdeal (Scheme.IdealSheafData.vanishingIdeal
-      (⟨C, hC.isClosedImpl⟩ : TopologicalSpace.Closeds ↥X)) x = stalkIdeal D x := by
+      (⟨C, hC.isClosed⟩ : TopologicalSpace.Closeds ↥X)) x = stalkIdeal D x := by
   obtain ⟨V, hV, hxV, n, c, j, -, -, -, -, hstalk_2⟩ := hC.exists_affineOpen_etaleChart_coordIdeal p hloc x hx
   exact hstalk_2 x hxV
 

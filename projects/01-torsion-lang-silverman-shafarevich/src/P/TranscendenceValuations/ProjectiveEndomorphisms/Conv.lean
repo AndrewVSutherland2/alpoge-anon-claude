@@ -6,28 +6,28 @@ namespace UniformBoundedness.S
 open Filter
 variable {K : Type} [Field K] [NumberField K] {N e : ℕ} (f : DynamicalSmallPoints.ProjectiveEndomorphism K N e)
 
-theorem conv (e2 : 2 ≤ e) (x : Fin (N + 1) → K) : Tendsto (fun n => Height.logHeight (f.arithmeticActionImpl^[n] x) / (e : ℝ) ^ n) atTop (nhds (f.canon x)) := by
+theorem conv (e2 : 2 ≤ e) (x : Fin (N + 1) → K) : Tendsto (fun n => Height.logHeight (f.evalVec^[n] x) / (e : ℝ) ^ n) atTop (nhds (f.canon x)) := by
   obtain ⟨C, h⟩ := FunctionFieldHeights.logHeightLeC f.F e f.hom f.no_common_zero
   have e1 : (2 : ℝ) ≤ e := by exact_mod_cast e2
   refine (cauchySeq_of_le_geometric_two (C := 2 * C) fun n => ?_).tendsto_limUnder
-  rw [dist_comm, Real.dist_eq, Function.iterate_succ_apply', ← mul_div_mul_left (Height.logHeight (f.arithmeticActionImpl^[n] x)) _ (by linarith : (e : ℝ) ≠ 0),
+  rw [dist_comm, Real.dist_eq, Function.iterate_succ_apply', ← mul_div_mul_left (Height.logHeight (f.evalVec^[n] x)) _ (by linarith : (e : ℝ) ≠ 0),
     ← pow_succ', ← sub_div, abs_div, abs_of_pos (by positivity : (0 : ℝ) < e ^ (n + 1)), mul_div_cancel_left₀ _ two_ne_zero]
   exact div_le_div₀ ((abs_nonneg _).trans (h 0)) (h _) (by positivity) ((pow_le_pow_left₀ zero_le_two e1 n).trans
     (pow_le_pow_right₀ (by linarith) n.le_succ))
-theorem canonIdentity_2 (e2 : 2 ≤ e) (x : Fin (N + 1) → K) (m : ℕ) : f.canon (f.arithmeticActionImpl^[m] x) = e ^ m * f.canon x := by
+theorem canonIdentity_2 (e2 : 2 ≤ e) (x : Fin (N + 1) → K) (m : ℕ) : f.canon (f.evalVec^[m] x) = e ^ m * f.canon x := by
   refine tendsto_nhds_unique (conv f e2 _) ((((tendsto_add_atTop_iff_nat m).2 (conv f e2 x)).const_mul _).congr fun n => ?_)
   have : (e : ℝ) ≠ 0 := by positivity
   rw [Function.iterate_add_apply, pow_add]
   field_simp
 theorem canonIdentity (x : Fin (N + 1) → K) {c : K} (h : c ≠ 0) : f.canon (c • x) = f.canon x := by
-  have : ∀ n, f.arithmeticActionImpl^[n] (c • x) = c ^ e ^ n • f.arithmeticActionImpl^[n] x := fun n => by
+  have : ∀ n, f.evalVec^[n] (c • x) = c ^ e ^ n • f.evalVec^[n] x := fun n => by
     induction n with
     | zero => simp
     | succ n ih => rw [Function.iterate_succ_apply', ih, Function.iterate_succ_apply', pow_succ, pow_mul]; exact f.xIdentity_2.actIdentity _ _
   simp only [DynamicalSmallPoints.ProjectiveEndomorphism.canon, this, Height.logHeight_smul_eq_logHeight _ (pow_ne_zero _ h)]
 omit [NumberField K] in
-theorem arithmeticActionNeZero_2 {x : Fin (N + 1) → K} (h : x ≠ 0) (n : ℕ) : f.arithmeticActionImpl^[n] x ≠ 0 :=
-  n.rec h fun n a => Function.iterate_succ_apply' f.arithmeticActionImpl n x ▸ f.xIdentity_2.arithmeticActionNeZero a
+theorem arithmeticActionNeZero_2 {x : Fin (N + 1) → K} (h : x ≠ 0) (n : ℕ) : f.evalVec^[n] x ≠ 0 :=
+  n.rec h fun n a => Function.iterate_succ_apply' f.evalVec n x ▸ f.xIdentity_2.arithmeticActionNeZero a
 
 theorem canonOverSpec : OverCondition_4 := fun h N δ d d2 => (h N δ d d2).elim fun B h =>
   ⟨((B + 1) * δ ^ B)⁻¹, by positivity, fun K _ _ f k x x0 valuationIdentity_7 => not_lt.1 fun l => by

@@ -156,12 +156,12 @@ theorem mulBoundInProof_95 (hY : F.finrankIdentityLowRange h Y) (H : ∀ k ∉ B
   let S : I → Finset I := fun k => Finset.univ.filter fun l => h l = h k ∧ g l ≤ g k
   have mem : ∀ {k l}, l ∈ S k ↔ h l = h k ∧ g l ≤ g k := by simp [S]
   let f' : I → ℤ := fun k => (S k).sup' ⟨k, mem.2 ⟨rfl, le_rfl⟩⟩ f
-  have isOpenMemTarget : ∀ k ∉ B, f k = f' k := fun k hk =>
+  have argumentInProof_479 : ∀ k ∉ B, f k = f' k := fun k hk =>
     le_antisymm (Finset.le_sup' f (mem.2 ⟨rfl, le_rfl⟩))
     (Finset.sup'_le _ _ fun l hl => H k hk l (mem.1 hl).1 (mem.1 hl).2)
   rw [← tBoundHzEq_2 (F := F) (f := f') hY fun k l e e' => Finset.sup'_le _ _ fun m hm =>
     Finset.le_sup' f (mem.2 ⟨(mem.1 hm).1.trans e, (mem.1 hm).2.trans e'⟩)]
-  exact (F.subBoundSubLe g _ _).trans (F.mulBoundInProof_238 isOpenMemTarget Y)
+  exact (F.subBoundSubLe g _ _).trans (F.mulBoundInProof_238 argumentInProof_479 Y)
 end SubalgebraEndIdemSupportIdentityData_3
 def subCard (x : ℤ → M.Sub Unit) (s : Finset ℤ) (Z : M.Sub Unit) : ℝ := ∑ n ∈ s, val (Z ⊓ x n)
 theorem maxLeLog (x : ℤ → M.Sub Unit) (s : Finset ℤ) (Z : M.Sub Unit) :

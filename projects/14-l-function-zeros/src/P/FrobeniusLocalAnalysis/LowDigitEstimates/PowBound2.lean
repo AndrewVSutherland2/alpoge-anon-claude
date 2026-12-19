@@ -6,7 +6,7 @@ public import P.FrobeniusLocalAnalysis.LowDigitEstimates.ZModIdentity
 public import P.FrobeniusLocalAnalysis.LowDigitEstimates.Bound
 public import P.FrobeniusLocalAnalysis.LowDigitEstimates.IsEmptyElimSubmodule
 public import P.FrobeniusLocalAnalysis.LowDigitEstimates.LocalResolutionDataSwap
-public import P.FrobeniusLocalAnalysis.LowDigitEstimates.ScalarColumnImage
+public import P.FrobeniusLocalAnalysis.LowDigitEstimates.ColumnSegment
 
 @[expose] public section
 
@@ -18,7 +18,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMet
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem powBoundInProof_763 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem powBoundInProof_763 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ (m r₁ r₂ : ℕ) (F F' : ℕ → MvPolynomialSubringCondition L) (n Q : ℕ) [NeZero Q], UltrafilterTendstoTendstoCharZero E m r₁ r₂ F F' → (∃ e, Q = E.P ^ e) →
       E.NumberFieldCloseLogHeightSetupData m (r₁ + r₂) Q → E.NumberFieldCloseLogHeightSetupData m (r₁ + r₂) (Q * E.Υ ^ 2) → E.NumberFieldCloseLogHeightSetupData m (r₁ + r₂) (Q * E.Υ ^ 4) →
       IntegralIdentityLogCondition E.w E.sc m Q → IntegralIdentityLogCondition E.w E.sc m (Q * E.Υ ^ 2) → ((n + r₂ + 1 : ℕ) : ℝ) ≤ E.Z ^ κ →
@@ -110,7 +110,7 @@ theorem powBoundInProof_763 (hH : QuantitativeImpl.NeZeroMeasurableConditionCond
       linarith [le_csSup (hBd B distCone) hw]
     show sSup (Val A) - sSup (Val 0) ≤ sSup (Val B) - sSup (Val 0) + ε
     linarith
-  have hMultisetArtinLSeries : ∀ (t : ℕ × ℕ) (M : Multiset (ℕ × ℕ)), ArtinLSeries.NsmulSingletonConsAddTheory.SignIdentityWittVectorCondition r₁ r₂ (n + r₂ + 1) (t ::ₘ M) →
+  have argumentInProof_296 : ∀ (t : ℕ × ℕ) (M : Multiset (ℕ × ℕ)), ArtinLSeries.NsmulSingletonConsAddTheory.SignIdentityWittVectorCondition r₁ r₂ (n + r₂ + 1) (t ::ₘ M) →
       ArtinLSeries.NsmulSingletonConsAddTheory.SignIdentityWittVectorCondition r₁ r₂ (n + r₂ + 1) M := fun t M hF =>
     ⟨fun s hs => hF.1 s (Multiset.mem_cons_of_mem hs), by have := hF.2; rw [Multiset.card_cons] at this; omega⟩
   have haddImpl : ∀ M t, ArtinLSeries.NsmulSingletonConsAddTheory.SignIdentityWittVectorCondition r₁ r₂ (n + r₂ + 1) (t ::ₘ M) → φ M ≤ φ (t ::ₘ M) + 3 * (E.Z ^ k)⁻¹ := by
@@ -132,7 +132,7 @@ theorem powBoundInProof_763 (hH : QuantitativeImpl.NeZeroMeasurableConditionCond
   have hrem : ∀ M t, ArtinLSeries.NsmulSingletonConsAddTheory.SignIdentityWittVectorCondition r₁ r₂ (n + r₂ + 1) (t ::ₘ M) → (t.1 = 0 ∨ t.2 = 0) →
       φ (t ::ₘ M) ≤ φ M + 3 * (E.Z ^ k)⁻¹ := by
     intro M t hF h0
-    apply hcmp (t ::ₘ M) M (hMultisetArtinLSeries t M hF)
+    apply hcmp (t ::ₘ M) M (argumentInProof_296 t M hF)
     rintro v ⟨ν, _, _, tt, Y, hs, hY, rfl⟩
     obtain ⟨x, -, hx⟩ := Multiset.mem_sum.mp
       (show t ∈ ∑ z, ({tt z} : Multiset (ℕ × ℕ)) by rw [hs]; exact Multiset.mem_cons_self t M)
@@ -224,8 +224,8 @@ theorem powBoundInProof_763 (hH : QuantitativeImpl.NeZeroMeasurableConditionCond
     obtain ⟨Y₂, hPowBound_84, h3⟩ := hD E hWittVectorGt m r₁ r₂ F F' t₂ q₁ (fun _ => Q) Y₁ hAddIdentity_25 hSet hMemSum hSqrtEqSqrtLeSqrt_2 hCoeffMemExpBound_2
     refine ⟨_, ⟨ν, inferInstance, inferInstance, t₂, Y₂, hRangeEqInfinitePlace, hPowBound_84, rfl⟩, ?_⟩
     linarith
-  have hConstantCoeffEqZero : φ 0 = 0 := sub_self _
-  have hscImpl := ArtinLSeries.NsmulSingletonConsAddTheory.powBoundInProof_634 r₁ r₂ n (3 * (E.Z ^ k)⁻¹) (by positivity) φ hConstantCoeffEqZero haddImpl hrem hswap
+  have argumentInProof_407 : φ 0 = 0 := sub_self _
+  have hscImpl := ArtinLSeries.NsmulSingletonConsAddTheory.powBoundInProof_634 r₁ r₂ n (3 * (E.Z ^ k)⁻¹) (by positivity) φ argumentInProof_407 haddImpl hrem hswap
   have hRangeEqSumNonneg : (∑ _z : ι, ({(r₁, r₂)} : Multiset (ℕ × ℕ))) = n • {(r₁, r₂)} := by
     rw [Finset.sum_const, Finset.card_univ, hcard]
   have hFn : ArtinLSeries.NsmulSingletonConsAddTheory.SignIdentityWittVectorCondition r₁ r₂ (n + r₂ + 1) (n • {(r₁, r₂)}) := by

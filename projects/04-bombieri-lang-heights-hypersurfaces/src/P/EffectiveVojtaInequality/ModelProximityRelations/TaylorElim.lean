@@ -9,10 +9,10 @@ open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoo
 
 variable {G : ℕ → ℕ}
 
-private theorem yBound_2 (hG : ValuationCondition G) {x b : ℕ} (h : x ≤ (b + 2) ^ 2) : x ≤ G b :=
+private theorem yBound_2 (hG : IsGrowthFunction G) {x b : ℕ} (h : x ≤ (b + 2) ^ 2) : x ≤ G b :=
   h.trans <| (Nat.pow_le_pow_right (by omega) (by omega)).trans (hG.2 b)
 
-private theorem powBoundInProof_6 (hG : ValuationCondition G) {i j : ℕ} (hij : i ≤ j) (b : ℕ) :
+private theorem powBoundInProof_6 (hG : IsGrowthFunction G) {i j : ℕ} (hij : i ≤ j) (b : ℕ) :
     G^[i] b ≤ G^[j] b :=
   Function.monotone_iterate_of_id_le
     (fun x => show x ≤ G x from yBound_2 hG (by nlinarith)) hij b

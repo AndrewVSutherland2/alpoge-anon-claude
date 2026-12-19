@@ -96,12 +96,12 @@ private theorem logLeFinrank_31 {x : ℝ}
   have hle : max 1 x ≤ 2 ^ (finrank ℚ F + 2) * Real.sqrt |(discr F : ℝ)| := by
     rw [pow_add]
     exact max_le (by nlinarith) (by nlinarith)
-  have differentiableOnEqExp : Real.log (2 ^ (finrank ℚ F + 2) * Real.sqrt |(discr F : ℝ)|) =
+  have argumentInProof_397 : Real.log (2 ^ (finrank ℚ F + 2) * Real.sqrt |(discr F : ℝ)|) =
       (finrank ℚ F + 2) * Real.log 2 + Real.log |(discr F : ℝ)| / 2 := by
     rw [Real.log_mul (by positivity) (by positivity), Real.log_pow, Real.log_sqrt (abs_nonneg _)]
     push_cast
     ring
-  have h := (Real.log_le_log (by positivity) hle).trans_eq differentiableOnEqExp
+  have h := (Real.log_le_log (by positivity) hle).trans_eq argumentInProof_397
   have hLogIdentity_3 : Real.log 2 ≤ 1 := by linarith [Real.log_two_lt_d9]
   have hLogEqLogNonneg_3 : 0 ≤ Real.log |(discr F : ℝ)| := Real.log_nonneg hD
   have hd : (0 : ℝ) ≤ finrank ℚ F := Nat.cast_nonneg _

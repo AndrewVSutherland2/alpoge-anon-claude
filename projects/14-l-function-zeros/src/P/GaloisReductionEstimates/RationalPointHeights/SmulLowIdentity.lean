@@ -3,8 +3,8 @@ public import P.GaloisReductionEstimates.RationalPointHeights.BoundedDegreeMembe
 public import P.GaloisReductionEstimates.RationalPointHeights.ValuationSubringDistCondition
 public import P.GaloisReductionEstimates.RationalPointHeights.ModelCondition
 public import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.ProjectionToBaseCongr
-public import P.Framework.GaussianModelRealization.PartitionPaths.Coord
-public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.ScalarColumnImage
+public import P.Framework.GaussianModelRealization.PartitionPaths.RenamedBlock
+public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.LocalBoxSumDefect
 public import P.GaloisPrimeEstimates.ResidueVariableSplitting.NormLeBoundedContinuousFunction
 public import P.Framework.PointHyperplaneModels.EmbeddingsAndLimits.Setoid
 public import P.GaloisReductionEstimates.EquivariantFamilies.YIdentity
@@ -13,14 +13,14 @@ public import P.GaloisReductionEstimates.CoordinateRenamings.SubmoduleMatrixGt
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.MatrixCondition
 public import P.Framework.GaussianModelRealization.PartitionPaths.HIDependsOn
 public import P.Framework.GaussianModelRealization.PartitionPaths.Renaming
-public import P.Framework.GaussianModelRealization.PartitionPaths.ProductSubmodules
+public import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 public import P.Framework.SubmoduleSystems.CAT0Geometry.TendstoLimUnderEqGe2
 
 @[expose] public section
 
 noncomputable section
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.MetricSpaceCountablePolynomialDep
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.MetricSpaceCountablePolynomialDep
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (h : SubmoduleMaskElimMaskData L)
@@ -59,7 +59,7 @@ theorem spanIdentity_127 (hZImpl : MutuallyIndependent Z) {Θ : κ → Type} {A 
 theorem logLeMatrix_5 (hZImpl : MutuallyIndependent Z) (hL : ∀ k, Loc (Z k)) {Θ : κ → Type} [∀ k, Fintype (Θ k)]
     {A : ∀ k, MixedSampleSpace → Θ k} (hA : ∀ k, IsUniformLocal (A k)) (hAZ : ∀ k, IsDeterminedBy (A k) (Z k)) :
     ∑ k, (s k : ℝ) * Real.log (Fintype.card (Θ k)) ≤ conePairing (entropyFiltration h.W (fun o k => A k o)) (normLeBoundedContinuousFunction h.W Z s) := by
-  have locInProof_63 : ∀ k, Loc (A k) := fun k => (hL k).rootSharpMordellConjecture (hAZ k)
+  have locInProof_63 : ∀ k, Loc (A k) := fun k => (hL k).of_isDeterminedBy (hAZ k)
   rw [spanIdentity_127 h Z hZImpl locInProof_63 hAZ, show normLeBoundedContinuousFunction h.W Z s = boxSum Finset.univ (fun k => s k • entropyFiltration h.W (Z k)) from rfl]
   haveI : h.W.IsDense := h.toExt.isDense
   have key := (matrixConditionEqDist (W := h.W) hZImpl (ArithmeticProofFramework.ResidueGeometry.AbsSubLeExpectEqSumDivCardTheory.indepGt (locGt_2 hL))
@@ -77,7 +77,7 @@ theorem logBound_175 (hZImpl : MutuallyIndependent Z) (hL : ∀ k, Loc (Z k)) {�
     {A : ∀ k, MixedSampleSpace → Θ k} (hA : ∀ k, IsUniformLocal (A k)) (hAZ : ∀ k, IsDeterminedBy (A k) (Z k)) (p : valuationSubringInProof L) :
     ∑ k, (s k : ℝ) * Real.log (Fintype.card (Θ k)) ≤
       (h.surjectiveIffValuation p).b (entropyFiltration h.W (fun o k => A k o)) ((h.surjectiveIffValuation p).isUnitIffEval (normLeBoundedContinuousFunction h.W Z s)) := by
-  have locInProof_63 : ∀ k, Loc (A k) := fun k => (hL k).rootSharpMordellConjecture (hAZ k)
+  have locInProof_63 : ∀ k, Loc (A k) := fun k => (hL k).of_isDeterminedBy (hAZ k)
   have h1 := TendstoOrderLeOfForallPosLeAddTheory.matrixBound_25 h p (entropyFiltration h.W (fun o k => A k o)) (normLeBoundedContinuousFunction h.W Z s)
   have hm : (entropyFiltration h.W (fun o k => A k o)).firstMoment = 0 := (h.W.normIdentity (setoidKer (locGt_2 locInProof_63))).1
   rw [yIdentity_5 h hm, yIdentity_5 h (valueEqZero_733 h Z s hL)] at h1
@@ -143,4 +143,4 @@ theorem smulLowIdentity (hZImpl : MutuallyIndependent Z) (hL : ∀ k, Loc (Z k))
   rw [← matrixEqPow, matrixEqAdd h.W ⟨2, two_ne_zero, by norm_num⟩ hZImpl hL s s]
   exact Finset.sum_congr rfl fun k _ => by ring
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.MetricSpaceCountablePolynomialDep
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.MetricSpaceCountablePolynomialDep

@@ -94,8 +94,8 @@ theorem logIdealIdentity_4 (ε : ℕ → 𝓞 L) (hε : IdealSpanCondition_2 p.1
   rw [h.logIdealEqGrpOver_2 p logIdeal_4 hε hu, logIdeal_4.powMemMul_3 1 _ (ClosedSubmoduleSystem.hSSIdentityMem (T := logIdeal_4.T') (ι := κ)), logIdeal_4.carrierInProof_7,
     AbsNormNeZeroIffExistsPrimeAddTheory.relEqENNReal_25 h p logIdeal_4 ε hε hSubMemPow hε0 hu hu' hcard S,
     ENNReal.ofReal_mul (Nat.cast_nonneg f), ENNReal.ofReal_natCast] at hrel
-  have rEqZero : (f : ℝ≥0∞) ≠ 0 := by exact_mod_cast hf
-  have hY' := (ENNReal.mul_right_inj rEqZero (ENNReal.natCast_ne_top f)).1 hrel
+  have argumentInProof_438 : (f : ℝ≥0∞) ≠ 0 := by exact_mod_cast hf
+  have hY' := (ENNReal.mul_right_inj argumentInProof_438 (ENNReal.natCast_ne_top f)).1 hrel
   show (logIdeal_4.T'.rel (h.logIdealSub p logIdeal_4 S) (logIdeal_4.T'.scale 1 (logIdeal_4.T'.o.pow κ))).toReal = FiniteMassSubmoduleSystem.rank S
   rw [← hY', ENNReal.toReal_ofReal hlg]
 
@@ -110,11 +110,11 @@ theorem logIdealIdentity_6 (ε : ℕ → 𝓞 L) (hε : IdealSpanCondition_2 p.1
   classical
   apply (logIdeal_4.J κ).injective
   rw [logIdeal_4.sIdentityKeyEq_2, logIdeal_4.matrixSub_10, h.logIdealEqGrpOver_2 p logIdeal_4 hε hu, h.logIdealEqGrpOver_2 p logIdeal_4 hε hu, h.logIdealEqGrpOver_2 p logIdeal_4 hε hu,
-    map_inf, h.comapSubmoduleIdentity_30, h.A.realize_inf_comap]
+    map_inf, h.comapIdentity_30, h.A.realize_inf_comap]
   unfold subInProof_70
-  rw [SubmoduleSystem.Sub.comapSubmoduleIdentity_3]
+  rw [SubmoduleSystem.Sub.comapIdentity_3]
   have huc : u κ ≤ (u κ').comap (idealMemAdjoin h.ω t) :=
-    SubmoduleSystem.Sub.comapSubmoduleIff.1 (isPrimeLe _ _ (h.extInProof_29 _) hε hu t)
+    SubmoduleSystem.Sub.comapIff.1 (isPrimeLe _ _ (h.extInProof_29 _) hε hu t)
   exact le_antisymm
     (le_inf (le_inf (inf_le_left.trans inf_le_left) inf_le_right)
       (le_inf (inf_le_left.trans inf_le_right) (inf_le_right.trans huc)))
@@ -135,7 +135,7 @@ theorem logIdealIdentity_5 (ε : ℕ → 𝓞 L) (hε : IdealSpanCondition_2 p.1
   have hsplit : (S.directSum S' : h.W.M.Sub (κ ⊕ κ')) =
       ⊤ ⊓ S.comap (toF (selImpl (𝓞 L) (Sum.inl : κ → κ ⊕ κ'))) ⊓
         S'.comap (toF (selImpl (𝓞 L) (Sum.inr : κ' → κ ⊕ κ'))) := by
-    rw [top_inf_eq, SubmoduleSystem.Sub.directSumSubmodulesEqComap, toF, toF, mulVecLinInProof_2, mulVecLinInProof_2]
+    rw [top_inf_eq, SubmoduleSystem.Sub.directSumEqComap, toF, toF, mulVecLinInProof_2, mulVecLinInProof_2]
   have hc1 : logIdeal_4.iso (κ ⊕ κ') (((logIdeal_4.iso κ).symm (h.logIdealSub p logIdeal_4 S)).comap (selImpl (𝓞 L) (Sum.inl : κ → κ ⊕ κ'))) =
       (h.logIdealSub p logIdeal_4 S).comap (selImpl ℤ (Sum.inl : κ → κ ⊕ κ')) := by
     rw [← mulVecLinInProof_2 (Int.castRingHom (𝓞 L)), ← toidealMvPowerSeries, logIdeal_4.matrixSub_5, OrderIso.apply_symm_apply]
@@ -145,7 +145,7 @@ theorem logIdealIdentity_5 (ε : ℕ → 𝓞 L) (hε : IdealSpanCondition_2 p.1
   have hpo := ((h.logIdealIdentity_4 p logIdeal_4 ε hε hSubMemPow hε0 hu hu' hcard S).1.directSumSubmodules
     (h.logIdealIdentity_4 p logIdeal_4 ε hε hSubMemPow hε0 hu hu' hcard S').1).1
   rw [hsplit, h.logIdealIdentity_6 p logIdeal_4 ε hε hSubMemPow hε0 hu hu' hcard, h.logIdealIdentity_6 p logIdeal_4 ε hε hSubMemPow hε0 hu hu' hcard,
-    htop, hc1, hc2Impl, inf_assoc, ← SubmoduleSystem.Sub.directSumSubmodulesEqComap]
+    htop, hc1, hc2Impl, inf_assoc, ← SubmoduleSystem.Sub.directSumEqComap]
   exact inf_eq_right.2 hpo.2.1
 
 theorem logIdealBound_8 (ε : ℕ → 𝓞 L) (hε : IdealSpanCondition_2 p.1.P ε) (hSubMemPow : ∀ N : ℕ, ε N - 1 ∈ p.1.isPrimeIffEval ^ N)

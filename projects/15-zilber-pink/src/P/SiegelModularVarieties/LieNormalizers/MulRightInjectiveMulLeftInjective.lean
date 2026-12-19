@@ -153,8 +153,8 @@ theorem chartImpl (u1 : U1Impl) (primrecGtUnpair : U2Impl) {H : Pt G → matrixS
   have z : 0 ∈ S ⁻¹' metricStrictBound (Eᵀ * T * E) := (c0.trans S.map_zero.symm).subst (motive := (· ∈ metricStrictBound _)) ((addLePow_2 g _ h.2).1 _ h.2).1
   have a1 := existsDifferentiableOnMetric T (LinearMap.mulLeft ℂ (comapIffValuation_2 T * (E * Eᵀ) + (1 - E * Eᵀ)) ∘ₗ L)
   have a2 := existsDifferentiableOnMetric 1 (LinearMap.mulLeft ℂ (E * Eᵀ) ∘ₗ L)
-  obtain ⟨analyticAtGtPolynomial, zilberPinkConjectureEqToL⟩ := (u1 ℂ _ _).1 _ _ _ _ _ (a1 _).1 (((u1 ℂ _ _).2.2 _ _ (a2 _).1).2.2 fun w a => (P w a).1.ne_zero)
-  simp only [(a1 ∅).2] at zilberPinkConjectureEqToL
+  obtain ⟨analyticAtGtPolynomial, argumentInProof_167⟩ := (u1 ℂ _ _).1 _ _ _ _ _ (a1 _).1 (((u1 ℂ _ _).2.2 _ _ (a2 _).1).2.2 fun w a => (P w a).1.ne_zero)
+  simp only [(a1 ∅).2] at argumentInProof_167
   obtain ⟨Φ, hΦ⟩ : ∃ Φ : (Fin n → ℂ) → Pt G, Φ = fun w => (T + (comapIffValuation_2 T * (E * Eᵀ) + (1 - E * Eᵀ)) * L w) * (1 + E * Eᵀ * L w)⁻¹ :=
     ⟨_, rfl⟩
   replace analyticAtGtPolynomial : AnalyticOnNhdMatrixCondition ℂ Φ _ := hΦ ▸ analyticAtGtPolynomial
@@ -165,7 +165,7 @@ theorem chartImpl (u1 : U1Impl) (primrecGtUnpair : U2Impl) {H : Pt G → matrixS
   have d : ∀ w ∈ S ⁻¹' metricStrictBound (Eᵀ * T * E), ∀ y, of (fderiv ℂ (fun w i j => Φ w i j) w y) * (1 + E * Eᵀ * L w) =
       kkImpl E (Φ w) T * L y := fun w a y => by
     rw [fderivIdentity_3 fun i j => analyticAtGtPolynomial i j w a, hΦ]
-    refine (congrArg (· * _) (zilberPinkConjectureEqToL w a y)).trans ?_
+    refine (congrArg (· * _) (argumentInProof_167 w a y)).trans ?_
     rw [(primrecGtUnpair ℂ _ _ _ w y (a2 _).1 (P w a).1.ne_zero).1, (a2 ∅).2]
     have := nonsing_inv_mul _ (P w a).1
     simp only [LinearMap.comp_apply, LinearMap.mulLeft_apply, kkImpl]

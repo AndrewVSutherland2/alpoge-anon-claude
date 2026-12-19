@@ -12,10 +12,10 @@ open AlgebraicNumbersCondition
 theorem schemeSettingNonnegativeBound : SubmoduleInrInlCondition_2 := fun schemeSetting tm mvPolynomialSubring g M hM => by
   obtain ⟨Λ₁, Λ₂⟩ := mulMemOfReal hM
   have N := (nonnegativeBound_4 g).2
-  have hNonnegativeEqBy : (((M / 2 : ℕ) : ℝ))⁻¹ ≤ (nonnegativeInProof g : ℝ) ^ (-16 : ℤ) := by
+  have hNonnegativeEqBy : (((M / 2 : ℕ) : ℝ))⁻¹ ≤ (siegelSetConst g : ℝ) ^ (-16 : ℤ) := by
     rw [_root_.zpow_neg, zpow_ofNat]
     exact inv_anti₀ (by positivity) (by exact_mod_cast Λ₂)
-  have hNonnegativeEqZpowLeZpowRight : (nonnegativeInProof g : ℝ) ^ (-16 : ℤ) ≤ 1 / 2 := (zpow_le_zpow_right₀ (by linarith) (show -16 ≤ -1 by norm_num)).trans (by
+  have hNonnegativeEqZpowLeZpowRight : (siegelSetConst g : ℝ) ^ (-16 : ℤ) ≤ 1 / 2 := (zpow_le_zpow_right₀ (by linarith) (show -16 ≤ -1 by norm_num)).trans (by
     rw [_root_.zpow_neg_one, one_div]
     exact inv_anti₀ two_pos (by linarith))
   have ke : ∀ (i i' : Option (Fin g)) j, (0 : ℝ) ≤ (eeImpl i + eeImpl i') j ∧ ((eeImpl i + eeImpl i') j : ℝ) ≤ 2 := fun i i' j => by
@@ -40,7 +40,7 @@ theorem schemeSettingNonnegativeBound : SubmoduleInrInlCondition_2 := fun scheme
   obtain ⟨L, hL⟩ : ∃ L : (Fin g → ℤ) → submoduleInProof_9 g → ℂ, ∀ k v,
     ex ((fun j => (k j : ℂ)) ⬝ᵥ sym v *ᵥ (fun j => (k j : ℂ)) / 2) = L k v := ⟨_, fun _ _ => rfl⟩
   have hLNonneg : ∀ k v, L k v ≠ 0 := fun k v => hL k v ▸ ThetaGaloisAction.valueNeZero _
-  have e : ∀ i i' (l : List (Fin g)), l.length ≤ 2 → matrixInProof_24 (fun v => (nonnegativeInProof g : ℝ) ^ (-16 : ℤ) * (l.map fun j =>
+  have e : ∀ i i' (l : List (Fin g)), l.length ≤ 2 → matrixInProof_24 (fun v => (siegelSetConst g : ℝ) ^ (-16 : ℤ) * (l.map fun j =>
       (matrixInProof_43 v j j ^ 2)⁻¹).prod) fun v => intermediateFieldInProof M (eeImpl i + eeImpl i') 0 (fun u => (l.map fun j => u j - (eeImpl i + eeImpl i') j).prod) v /
         L (eeImpl i + eeImpl i') v - if l = [] then 1 else 0 := fun i i' l hl => by
     have a := mvPolynomialSubring g _ (fun j => (eeImpl i + eeImpl i') j) 0 l Λ₁ (fun j => abs_le.2 ⟨by linarith [ke i i' j], by
@@ -53,23 +53,23 @@ theorem schemeSettingNonnegativeBound : SubmoduleInrInlCondition_2 := fun scheme
       positivity)
   have e₀ := fun i i' => ((tm g _ 0 _ 0).2.2.1 (e i i' [] (by simp))).2.2.2 fun _ _ => (mul_one _).trans_le hNonnegativeEqZpowLeZpowRight
   simp only [if_true, add_sub_cancel, List.map_nil, List.prod_nil, mul_one] at e₀
-  have matrixIdentity_217 : ∀ i i', matrixInProof_24 (fun _ => 4 * (nonnegativeInProof g : ℝ) ^ (-16 : ℤ)) (logLeNatAbs M (eeImpl i + eeImpl i')) := fun i i' =>
+  have matrixIdentity_217 : ∀ i i', matrixInProof_24 (fun _ => 4 * (siegelSetConst g : ℝ) ^ (-16 : ℤ)) (logLeNatAbs M (eeImpl i + eeImpl i')) := fun i i' =>
     congr tm (mono tm (mul tm (e₀ i i').2 (const tm (2 * Real.pi * I)⁻¹)) fun v _ => by
       have : ‖(2 * Real.pi * I : ℂ)⁻¹‖ ≤ 1 := by
         rw [norm_inv]
         exact inv_le_one_of_one_le₀ (by simp [abs_of_pos Real.pi_pos]; linarith [Real.pi_gt_three])
-      have := mul_le_of_le_one_right (show 0 ≤ (nonnegativeInProof g : ℝ) ^ (-16 : ℤ) by positivity) this
+      have := mul_le_of_le_one_right (show 0 ≤ (siegelSetConst g : ℝ) ^ (-16 : ℤ) by positivity) this
       simp only [Pi.mul_apply, Pi.ofNat_apply]
       linarith) fun v _ => by rw [logLeNatAbs, hL, div_eq_mul_inv (log _)]; rfl
   have z : eeImpl (none : Option (Fin g)) = 0 := rfl
-  have ψ : ∀ p, matrixInProof_24 (fun _ => 16 * (nonnegativeInProof g : ℝ) ^ (-16 : ℤ)) fun v : submoduleInProof_9 g => maxLeRange M v p := fun p =>
+  have ψ : ∀ p, matrixInProof_24 (fun _ => 16 * (siegelSetConst g : ℝ) ^ (-16 : ℤ)) fun v : submoduleInProof_9 g => maxLeRange M v p := fun p =>
     congr tm (mono tm (add tm (add tm (add tm (matrixIdentity_217 (some p.1.1) (some p.1.2)) (existsCharZeroIsAlgClosed (matrixIdentity_217 (some p.1.1) none)))
       (existsCharZeroIsAlgClosed (matrixIdentity_217 (some p.1.2) none))) (matrixIdentity_217 none none)) fun _ _ => by linarith) fun v _ => by
         simp only [maxLeRange, z, add_zero, sub_eq_add_neg]
   have Ψ : PrimrecConstCondition (-15) 0 0 fun v : submoduleInProof_9 g => sym (maxLeRange M v) := .polynomialIdentity_2 tm (n := -16) N fun i j => by
     simp only [sym, of_apply, zpow_zero, mul_one]
     split_ifs <;> exact ψ _
-  have ψ' : ∀ p, matrixInProof_24 (fun _ => 1 / (nonnegativeInProof g : ℝ) ^ 4) fun v : submoduleInProof_9 g => maxLeRange M v p := fun p => by
+  have ψ' : ∀ p, matrixInProof_24 (fun _ => 1 / (siegelSetConst g : ℝ) ^ 4) fun v : submoduleInProof_9 g => maxLeRange M v p := fun p => by
     simpa [sym, p.2, zpow_ofNat] using (Ψ.le tm : PrimrecConstCondition (-4) 0 0 _) p.1.1 p.1.2
   have D : PrimrecConstCondition (-15) 0 (-1) fun v : submoduleInProof_9 g => intermediateFieldPowerSeries M v - 1 := .polynomialIdentity_2 tm (n := -16) (κ := 4) (by linarith) fun i j =>
     congr tm (mono tm (mul tm (e (some i) none [j] (by simp)) (e₀ (some i) none).1) fun v _ => by

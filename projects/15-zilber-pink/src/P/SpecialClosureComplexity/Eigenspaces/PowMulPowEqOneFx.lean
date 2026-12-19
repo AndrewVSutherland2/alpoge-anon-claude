@@ -53,7 +53,7 @@ theorem yIdentity_25 (𝒩 : Submodule ℚ_[l] (FlipCondition n ℚ_[l])) {t : �
     (ha : Tendsto a atTop (𝓝 X)) : X ∈ 𝒩 := 𝒩.closed_of_finiteDimensional.mem_of_tendsto ha (.of_forall fun i =>
   (𝒩.smul_mem_iff (h i).1).1 (add_sub_cancel_left 1 (t i • a i) ▸ (h i).2))
 
-theorem zEqZero_8 {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ pts L) {w : FlipCondition n ℚ_[l]} (a : MvPolynomialIsHomogeneousCondition L w) (d : ‖w - 1‖ ≤ ‖(l : ℚ_[l])‖ ^ 2) :
+theorem zEqZero_8 {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ periodPoints L) {w : FlipCondition n ℚ_[l]} (a : MvPolynomialIsHomogeneousCondition L w) (d : ‖w - 1‖ ≤ ‖(l : ℚ_[l])‖ ^ 2) :
     ∃ y, (∀ 𝒩 : Submodule ℚ_[l] (FlipCondition n ℚ_[l]), (∀ m : ℕ, w ^ m - 1 ∈ 𝒩) → ad L ℚ_[l] y ∈ 𝒩) ∧
       (∀ G : Submonoid (FlipCondition n ℚ_[l]), w ∈ G → Tn l G (ad L ℚ_[l] y)) ∧ (∀ z, ad L ℚ_[l] y *ᵥ z = 0 → w *ᵥ z = z) ∧
       ∀ s, MvPolynomialIsHomogeneousCondition L s → s *ᵥ y = y → w * s = s * w := by
@@ -193,9 +193,9 @@ theorem subMembershipStrictBound {M : ℕ} (M0 : 0 < M) (sp : ∀ x, π *ᵥ x =
     · rw [← sub_mul, ← mul_sub]
       exact ((finrankEqProd (b3Impl _ ⟨_, inv_mem m, rfl⟩).1 _).trans (nlImpl (b3Impl _ ⟨_, m, rfl⟩).1 _)).trans_lt d
   have padicIntDistinct : ∀ y, ad D.L ℚ_[l] y ∈ nonUnitalSubalgebra P P' → y - P *ᵥ y ∈ W := fun y li => (hW _).2 (powPosFilterUpwards _ (by
-    rw [subIdentity]; exact sub_mem li (r.linearIndependentAdjoin (r.pp y))) (r.hCIdentity_2 _ (r.arithmeticActionImpl li.1)))
+    rw [subIdentity]; exact sub_mem li (r.linearIndependentAdjoin (r.pp y))) (r.hCIdentity_2 _ (r.ad_sub_mulVec_mul_eq_zero li.1)))
   obtain ⟨o, oneMemPow, powBoundInProof⟩ := submoduleEqV (K := ℚ_[l]) D.mem
-  have z : ∀ b ∈ o (W ⊓ LinearMap.range P.mulVecLin), P *ᵥ b = 0 := fun b submoduleInProof_8 => by
+  have z : ∀ b ∈ o (W ⊓ LinearMap.range P.mulVecLin), P *ᵥ b = 0 := fun b argumentInProof_510 => by
     have k2Impl : ∀ y, ad D.L ℚ_[l] (P *ᵥ y) ∈ submoduleInProof_31 {P *ᵥ b} ⊥ := hEqInProof_40 _ fun γ m a x valuationBound => by
       obtain rfl : x = P *ᵥ b := valuationBound
       haveI : NeZero M := ⟨M0.ne'⟩
@@ -211,7 +211,7 @@ theorem subMembershipStrictBound {M : ℕ} (M0 : 0 < M) (sp : ∀ x, π *ᵥ x =
       have e2 := submoduleExpSym (P *ᵥ b) (by
         rw [← r.act' li.1 (r.pp b), mulVec_mulVec b, r.sub, ← mulVec_mulVec]
         exact yEqZero_7 u fun x => by
-          rw [← r.lamNeZero_2, ← neg_eq_zero, ← vecMulTransposeDotProductMulVecEq, mulVecDotProductEq, neg_dotProduct, (oneMemPow _ b).1 submoduleInProof_8 _ ⟨id x _ toSubmoduleInProof_3, r.lieSub _ ⟨_, rfl⟩ _ ⟨_, rfl⟩⟩,
+          rw [← r.lamNeZero_2, ← neg_eq_zero, ← vecMulTransposeDotProductMulVecEq, mulVecDotProductEq, neg_dotProduct, (oneMemPow _ b).1 argumentInProof_510 _ ⟨id x _ toSubmoduleInProof_3, r.lieSub _ ⟨_, rfl⟩ _ ⟨_, rfl⟩⟩,
             neg_zero])
       choose A hA using (((canonicalHeights D 3).1 γ).1 m).2
       have e3Impl : γ.1 - 1 = (3 : ℤ) • (of A : FlipCondition D.n ℤ) := Matrix.ext fun p q => hA p q
@@ -230,7 +230,7 @@ theorem subMembershipStrictBound {M : ℕ} (M0 : 0 < M) (sp : ∀ x, π *ᵥ x =
 
 theorem normEqPow_6 (mk : lieInProof D.n) {M : ℕ} (M0 : 0 < M) (c : M.Coprime l) {t : MatrixMvPolynomialCondition D.n ℚ} {x : MatrixMvPolynomialCondition D.n ℝ} (hx : x ∈ D.X)
     (oneLtValuation : ad D.L ℚ t * π = π * ad D.L ℚ t) (casesZero : ad D.L ℝ x * idealEqFinrank ℝ π = idealEqFinrank ℝ π * ad D.L ℝ x)
-    (matrixAddBoundGt : (ad D.L ℝ fun i => (t i : ℝ)) *ᵥ x = 0) (pd : (-(isKillingDistinct D.L ℝ * matrixInProof_21 D.L fun i => (t i : ℝ))).PosDef)
+    (matrixAddBoundGt : (ad D.L ℝ fun i => (t i : ℝ)) *ᵥ x = 0) (pd : (-(killingMatrix D.L ℝ * matrixInProof_21 D.L fun i => (t i : ℝ))).PosDef)
     {s s' : FlipCondition D.n ℚ_[l]} (i : s * s' = 1) (a : CharZeroDetCondition D.L (idealEqFinrank ℚ_[l] π) (idealEqFinrank ℚ_[l] π') s)
     (h : ∀ z, idealEqFinrank ℚ_[l] π *ᵥ z = z → (ad D.L ℚ_[l] fun i => (t i : ℚ_[l])) *ᵥ z = 0 → s *ᵥ z = z ∧
       ∀ z', idealEqFinrank ℚ_[l] π *ᵥ z' = z' → (ad D.L ℚ_[l] fun i => (t i : ℚ_[l])) *ᵥ z' = 0 → ad D.L ℚ_[l] z *ᵥ z' = 0) {ε : ℝ} (e : 0 < ε) :
@@ -243,8 +243,8 @@ theorem normEqPow_6 (mk : lieInProof D.n) {M : ℕ} (M0 : 0 < M) (c : M.Coprime 
   obtain ⟨c₂, P', c2, hElimIdentity_11⟩ := dDistinct π'
   have aevalIff_5 : ∀ (K : Type) [Field K] [CharZero K], (fun i => (T i : K)) = (d : K) • fun i => (t i : K) := fun K _ _ =>
     funext fun i => by simpa using congrArg (Rat.cast : ℚ → K) (hT i)
-  have hQBound_5 : ∀ (K : Type) [Field K] [CharZero K], adjoinEqA K (-(isKillingDistinct D.L ℤ * ((d * d) • 1 + (2 : ℤ) • ad D.L ℤ T ^ 2))) =
-      ((d : K) * d) • -(isKillingDistinct D.L K * matrixInProof_21 D.L fun i => (t i : K)) := fun K _ _ => by
+  have hQBound_5 : ∀ (K : Type) [Field K] [CharZero K], adjoinEqA K (-(killingMatrix D.L ℤ * ((d * d) • 1 + (2 : ℤ) • ad D.L ℤ T ^ 2))) =
+      ((d : K) * d) • -(killingMatrix D.L K * matrixInProof_21 D.L fun i => (t i : K)) := fun K _ _ => by
     have := algebraMapIdentity_2 (L := D.L) (Int.castRingHom K) T
     simp only [eq_intCast] at this
     rw [map_neg, map_mul, map_add, torsionPointsEq, torsionPointsEq, map_one, map_pow, mapMatrixIdentity_6, this, aevalIff_5, matrixMapSmulEq, matrixInProof_21, smul_pow]
@@ -256,14 +256,14 @@ theorem normEqPow_6 (mk : lieInProof D.n) {M : ℕ} (M0 : 0 < M) (c : M.Coprime 
     rw [mulVec_mulVec, ← charZeroGt, ← map_mul, oneLtValuation, map_mul, charZeroGt, ← mulVec_mulVec, hz, mulVec_zero]
   have fx : ∀ (K : Type) [Field K] [CharZero K] g z, CharZeroDetCondition D.L (idealEqFinrank K π) (idealEqFinrank K π') g → ad D.L K z * idealEqFinrank K π = idealEqFinrank K π * ad D.L K z →
       g *ᵥ idealEqFinrank K π *ᵥ z = idealEqFinrank K π *ᵥ z → g *ᵥ z = z := fun K _ _ g z a c f => by
-    have := a.aevalEqU ((r.map K).hCIdentity_2 _ ((r.map K).arithmeticActionImpl c))
+    have := a.aevalEqU ((r.map K).hCIdentity_2 _ ((r.map K).ad_sub_mulVec_mul_eq_zero c))
     rwa [mulVec_sub, f, sub_left_inj] at this
   have pderivGt := r.map ℚ_[l]
   have st := fx _ s (fun i => (t i : ℚ_[l])) a (by rw [← charZeroGt, ← map_mul, oneLtValuation, map_mul]) (h _ (pderivGt.pp _) (mvPolynomialIff _ _ (valueEqZero_5 _))).1
   have i' := mul_eq_one_comm.1 i
   have p2 : 0 < ‖(l : ℚ_[l])‖ ^ 2 := pow_pos tendstoGtAtTop 2
   obtain ⟨E, E', G, G', k, j, j0Impl, hBoundedDegreeIdentity_2, hProdMemIdentity, z1Impl, z2Impl, iooCarrier, mulIdentity_9⟩ := sumLeCard_18 (l := l) mk
-    (Q := -(isKillingDistinct D.L ℤ * ((d * d) • 1 + (2 : ℤ) • ad D.L ℤ T ^ 2)))
+    (Q := -(killingMatrix D.L ℤ * ((d * d) • 1 + (2 : ℤ) • ad D.L ℤ T ^ 2)))
     (by rw [hQBound_5]; exact pd.smul (mul_self_pos.2 (Int.cast_ne_zero.2 d0))) i' (by
       have e1 := MvPolynomialIsHomogeneousCondition.matrixInProof_21 (y := fun i => (t i : ℚ_[l])) a.1 i
       rw [st] at e1

@@ -8,7 +8,7 @@ public import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.WeightedProje
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.IsSaturatedImpl
+namespace ArtinLSeries.ProfileConeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones
 
 variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} {D : PrimeDigitModel W}
@@ -21,7 +21,7 @@ structure OfSupportFiniteCoeCondition (p n : ℕ) (ϖ : ℝ≥0) (f : ℝ → �
 
 def adjoinEqTop (f : ℝ → ℕ) : ℕ → ℝ → ℝ≥0 := fun j μ => if j < f μ then 1 else 0
 
-def artinLSeriesIsSaturated {m : ℕ} (c : Fin (m + 1) → ℕ) (f : ℝ → ℕ) : FinSignTypeAttributeData m := fun i => c i • adjoinEqTop f
+def scaledStepProfile {m : ℕ} (c : Fin (m + 1) → ℕ) (f : ℝ → ℕ) : FinSignTypeAttributeData m := fun i => c i • adjoinEqTop f
 
 def onePointZMod_3 (p : ℕ) : Finset (OnePoint (ZMod p)) := by
   classical
@@ -35,8 +35,8 @@ def onePointZMod_8 (S : PrimePowerFiltrationSystem D) (n : ℕ) {q : ℕ} (t₁ 
 
 def existsDetNatAbs (S : PrimePowerFiltrationSystem D) (n : ℕ) (ϖ : ℝ≥0) (m k : ℕ) (f : ℝ → ℕ) (Z : MixedSampleSpace → Fin (m + 1) → ZMod (p ^ n)) : W.M.F :=
   ϖ⁻¹ • fibZMod p (onePointZMod_3 p)
-    (onePointZMod_8 S n (ϖ • artinLSeriesIsSaturated (fun i => 3 * (m - i)) f) (ϖ • artinLSeriesIsSaturated (fun i => 3 * (m - i)) f)
-      (ϖ • artinLSeriesIsSaturated (fun i => 4 * (m - i + k)) f) Z) (SpecAlgebraicClosureCarrier.idealInclusion p (some 0))
+    (onePointZMod_8 S n (ϖ • scaledStepProfile (fun i => 3 * (m - i)) f) (ϖ • scaledStepProfile (fun i => 3 * (m - i)) f)
+      (ϖ • scaledStepProfile (fun i => 4 * (m - i + k)) f) Z) (SpecAlgebraicClosureCarrier.idealInclusion p (some 0))
 
 def polynomialInProof_3 (r m k : ℕ) (f : ℝ → ℕ) : FinSignTypeAttributeData m :=
   fun i j μ => if (i : ℕ) + j < f μ then ((5 * r - k + (m - i - j) : ℕ) : ℝ≥0) else 0
@@ -53,4 +53,4 @@ def rangeSup_3 (r k : ℕ) (f : ℝ → ℕ) : FinSignTypeAttributeData r :=
 def intermediateFieldGt (r k m : ℕ) {R : Type*} [CommRing R] (Z : Fin (r + 1) → R) : Fin (m + 1) → R :=
   fun l => if h : (l : ℕ) + k ≤ r then ((((l : ℕ) + k).choose k : ℕ) : R) * Z ⟨(l : ℕ) + k, by omega⟩ else 0
 
-end ArtinLSeries.IsSaturatedImpl
+end ArtinLSeries.ProfileConeEstimates

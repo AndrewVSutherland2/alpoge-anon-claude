@@ -2,11 +2,11 @@ module
 public import P.BoxTileEstimates.TiledBoxFamilies.NeZeroFamZModCellData
 public import P.GaloisPrimeEstimates.ScaleParameters.SpanIdentity
 public import P.ResidueBoxFamilies.FamilyOperations.Restrict
-public import P.BoxTileEstimates.TiledBoxFamilies.SubmoduleZMod2
+public import P.BoxTileEstimates.TiledBoxFamilies.ProfilesInterlace
 public import P.ResidueBoxFamilies.FamilyOperations.ActZMod
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.DistMeasureIdentity
 public import P.GaussianGeometryEstimates.BoundedFiltrationIntegrals.IsRat
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.ZilberPinkHeightsIdentity
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.EntropyDistBound
 public import P.Framework.PointHyperplaneModels.ModelAxioms.DistLeMeasure
 public import P.Framework.SubmoduleSystems.CAT0Geometry.BoxMatrixIdentityEq
 
@@ -17,7 +17,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.EnvBoxTheory
+namespace ArtinLSeries.ProductFamilyEstimates.EnvBoxTheory
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
 
@@ -82,7 +82,7 @@ theorem matrixSpanUniv {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultrafi
             rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, div_pow, one_pow]; ring
     exact (pow_le_pow_iff_left₀ dist_nonneg (by positivity) two_ne_zero).1 hs
   have hpz : IsFixedByStabilizer Z (boxSum Finset.univ b) ∧ (boxSum Finset.univ b).firstMoment = 0 :=
-    ⟨(FamImpl.productSubmodules fun _ : σ => ζ.toFamImpl).fix Z hZImpl, (FamImpl.productSubmodules fun _ : σ => ζ.toFamImpl).mean Z hZImpl⟩
+    ⟨(FamImpl.pi fun _ : σ => ζ.toFamImpl).fix Z hZImpl, (FamImpl.pi fun _ : σ => ζ.toFamImpl).mean Z hZImpl⟩
   have hEvalDistinct_8 : conePairing (boxSum Finset.univ b) F = 0 := by
     have h := LevelLift.matrixIdentity_27 hIndepIff_62.symm (matrixCondition_2 hpz.2) hpz.1 ((submoduleMatrixIsClosed B).1.zero) (submoduleMatrix_3 hB.1)
     rwa [boxEqTop, matrixEqZero_2] at h
@@ -103,4 +103,4 @@ theorem matrixSpanUniv {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultrafi
   rw [matrixIdentity]
   linarith
 
-end ArtinLSeries.CutOutInWeightImpl.EnvBoxTheory
+end ArtinLSeries.ProductFamilyEstimates.EnvBoxTheory

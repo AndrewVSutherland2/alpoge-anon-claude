@@ -203,7 +203,7 @@ theorem oneLeExp_2 {T β evalTaylor_3 τ P : ℝ} {ch cS q h : ℕ} (hT : 100 �
     have : 2 * T ^ 40 ≤ T ^ 40 * T ^ 2 := by nlinarith [one_le_pow₀ (n := 2) coefficientNormInProof]
     linarith
   have extInProof : (realInProof_82 : ℝ) ≤ Q / T ^ 40 := Nat.floor_le (by positivity)
-  have hU2Impl : Q / T ^ 40 < realInProof_82 + 1 := Nat.lt_floor_add_one _
+  have argumentInProof_197 : Q / T ^ 40 < realInProof_82 + 1 := Nat.lt_floor_add_one _
   have hPowLeQ_3 : (realInProof_82 : ℝ) * T ^ 40 ≤ Q := by rw [le_div_iff₀ hPowEqInvPow] at extInProof; linarith
   have hUbImpl : Q ≤ 2 * realInProof_82 * T ^ 40 := by
     have : Q / T ^ 40 ≤ 2 * realInProof_82 := by linarith

@@ -32,16 +32,16 @@ theorem flatMapLeSum {α β : Type} (g : α → List β) (c : β → ℕ) (b : �
 theorem rulesForAllData : ArithmeticCondition_146 := by
   intro hW hS hM hR hQ T s m h
   have hk : T.k ≤ m := h.k
-  have hMaxIdentityIdentity : ∀ r ∈ T.rules, (up T s true r.S).ForAllDataInProof (RelativeInequalityAt.SubringLamCondition T m) := fun r hr =>
+  have hMaxIdentityIdentity : ∀ r ∈ T.rules, (up T s true r.S).ForAllDataInProof (Atom.SubringLamCondition T m) := fun r hr =>
     (hM T s m h r.z r.T r.θ (h.wf.rule r hr).1).mono fun _ ha => ha.1
-  have hForAllDataIdentity_2 : ∀ r ∈ T.rules, (up T s false (r.K T.o)).ForAllDataInProof (RelativeInequalityAt.SubringLamCondition T m) := fun r hr =>
+  have hForAllDataIdentity_2 : ∀ r ∈ T.rules, (up T s false (r.K T.o)).ForAllDataInProof (Atom.SubringLamCondition T m) := fun r hr =>
     (hS T s m h _ (h.wf.rule r hr).2.1).mono fun _ ha => ha.1
-  have hForAllDataIdentity_3 : ∀ r ∈ T.rules, ∀ f ∈ r.pl, (up T s false f.P).ForAllDataInProof (RelativeInequalityAt.SubringLamCondition T m) := fun r hr f hf =>
+  have hForAllDataIdentity_3 : ∀ r ∈ T.rules, ∀ f ∈ r.pl, (up T s false f.P).ForAllDataInProof (Atom.SubringLamCondition T m) := fun r hr f hf =>
     (hS T s m h _ ((hR T h.wf r hr).2 f hf).1).mono fun _ ha => ha.1
   have hRules_2 : ∀ r ∈ T.rules, ∀ f ∈ r.pl,
-      (up T s true (.atom (.t r.z {f.ϖ} r.θ))).ForAllDataInProof (RelativeInequalityAt.SubringLamCondition T m) := fun r hr f hf =>
+      (up T s true (.atom (.t r.z {f.ϖ} r.θ))).ForAllDataInProof (Atom.SubringLamCondition T m) := fun r hr f hf =>
     (hM T s m h r.z {f.ϖ} r.θ ((hQ T h.wf T.k le_rfl r hr).2.2.2.2.2.2 f hf).2.2.2.2).mono fun _ ha => ha.1
-  have hallImpl : ∀ x ∈ uniformMordellCountSharpEqRoot T s, x.ForAllDataInProof (RelativeInequalityAt.SubringLamCondition T m) := by
+  have hallImpl : ∀ x ∈ ruleTerms T s, x.ForAllDataInProof (Atom.SubringLamCondition T m) := by
     intro x hx
     obtain ⟨r, hr, hx⟩ := List.mem_flatMap.1 hx
     rcases List.mem_cons.1 hx with rfl | hx
@@ -84,19 +84,19 @@ theorem rulesForAllData : ArithmeticCondition_146 := by
         subalgebraMvPolynomial_2 (up T s true r.S) + subalgebraMvPolynomial_2 (up T s false (r.K T.o)) := rfl
     rw [List.map_cons, List.map_cons, List.sum_cons, List.sum_cons, e0]
     linarith
-  have coeffInProof_52 : ((uniformMordellCountSharpEqRoot T s).map subalgebraMvPolynomial_2).sum ≤ 35 * m ^ 3 := by
+  have coeffInProof_52 : ((ruleTerms T s).map subalgebraMvPolynomial_2).sum ≤ 35 * m ^ 3 := by
     have h1 := flatMapLeSum _ subalgebraMvPolynomial_2 (fun r => c * (3 * subalgebraMvPolynomial_2 (r.K T.o))) T.rules hrule
     have h2 : (T.rules.map fun r => c * (3 * subalgebraMvPolynomial_2 (r.K T.o))).sum = c * 3 * (T.rules.map fun r => subalgebraMvPolynomial_2 (r.K T.o)).sum := by
       rw [← List.sum_map_mul_left]; simp [Nat.mul_assoc]
     have h3 := h.wf.size
-    calc ((uniformMordellCountSharpEqRoot T s).map subalgebraMvPolynomial_2).sum ≤ c * 3 * (T.rules.map fun r => subalgebraMvPolynomial_2 (r.K T.o)).sum := h2 ▸ h1
+    calc ((ruleTerms T s).map subalgebraMvPolynomial_2).sum ≤ c * 3 * (T.rules.map fun r => subalgebraMvPolynomial_2 (r.K T.o)).sum := h2 ▸ h1
       _ ≤ 7 * m ^ 2 * 3 * m := Nat.mul_le_mul_left _ (h3.trans hk)
       _ ≤ 35 * m ^ 3 := by ring_nf; omega
   refine ⟨fun x hx => ⟨hallImpl x hx, (sumBound_68 _ _ (List.mem_map_of_mem hx)).trans coeffInProof_52⟩, coeffInProof_52, ?_⟩
   intro r hr
   have mem : ∀ x, x ∈ (up T s true r.S :: (up T s true r.S ⊓ up T s false (r.K T.o)) :: r.pl.flatMap fun f =>
       [up T s true r.S ⊓ up T s false f.P, up T s true r.S ⊓ up T s true (.atom (.t r.z {f.ϖ} r.θ))]) →
-      x ∈ uniformMordellCountSharpEqRoot T s := fun x hx => List.mem_flatMap.2 ⟨r, hr, hx⟩
+      x ∈ ruleTerms T s := fun x hx => List.mem_flatMap.2 ⟨r, hr, hx⟩
   refine ⟨mem _ (List.mem_cons_self ..), mem _ (List.mem_cons_of_mem _ (List.mem_cons_self ..)), fun f hf => ⟨?_, ?_⟩⟩
   · exact mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_flatMap.2 ⟨f, hf, by simp⟩)))
   · exact mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_flatMap.2 ⟨f, hf, by simp⟩)))

@@ -4,7 +4,7 @@ import P.ClassFieldTheory.ArtinReciprocity.NumberFieldIsGaloisCondition
 import P.ClassFieldTheory.IdealLSeries.NotMemEmptyIffFalse
 import P.ClassFieldTheory.ArtinReciprocity.IffInfinitePlaceComap
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -54,8 +54,8 @@ private theorem prodPos_2 {α : Type} [DecidableEq α] (g : α → α) (f : α �
 theorem embeddingOfIsRealPos_4 (x : M) (hx : x ≠ 0) (v : {v : InfinitePlace K // v.IsReal})
     (hvImpl : v ∈ infinitePlaceIsReal_2 K M) : 0 < embedding_of_isReal v.2 (Algebra.norm K x) := by
   classical
-  obtain ⟨φ, τ, hφ, hτ⟩ := DeductionImpl.IicPrimeCardCondition.algebraMapEqEmbedding (L := M) v
-  have hτ1 : τ ≠ 1 := (DeductionImpl.ArtinReciprocity.NumberFieldFinrankCondition_12.iffInfinitePlaceComap v φ τ hφ hτ).1 hvImpl
+  obtain ⟨φ, τ, hφ, hτ⟩ := ClassFieldTheory.IicPrimeCardCondition.algebraMapEqEmbedding (L := M) v
+  have hτ1 : τ ≠ 1 := (ClassFieldTheory.ArtinReciprocity.NumberFieldFinrankCondition_12.iffInfinitePlaceComap v φ τ hφ hτ).1 hvImpl
   have hinv : ∀ σ : Gal(M/K), τ * (τ * σ) = σ := by
     intro σ
     ext y
@@ -80,4 +80,4 @@ end NormIndex
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

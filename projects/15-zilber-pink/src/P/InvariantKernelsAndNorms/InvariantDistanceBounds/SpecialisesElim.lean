@@ -5,7 +5,7 @@ noncomputable section
 namespace PureShimuraBounds.submoduleInProof_47
 open Matrix Complex Metric MeasureTheory PureShimura PureShimura.SupportMonomialCondition_2 Filter
 open W (subgroupInProof_4 subgroupRingAut submoduleResidueField idealEqLog)
-open InvariantKernel (instValuationSubringMax derivLogDeriv mvPolynomialInProof_22 FlipClosedCondition ModelClosedConditionCondition IsHomogeneousAevalCondition artinLSeriesFilter SubmoduleAlgCondition submoduleInProof_4 SubgroupCondition_3)
+open InvariantKernel (instValuationSubringMax derivLogDeriv mvPolynomialInProof_22 FlipClosedCondition ModelClosedConditionCondition IsHomogeneousAevalCondition TransverseInvolutions SubmoduleAlgCondition submoduleInProof_4 SubgroupCondition_3)
 open AutomorphicForms (cardEqT BasisAevalIdentityCondition StarCastGtCondition adjoinEqA)
 open AutomorphicForms.P (normLeC connectedComponentInEqCastGtEq)
 open FixedLocusForms.Std (subringMatrixIdentityEq SubgroupMemPtsMulActionEquivMapOf matrixInProof_34 powGt_32)
@@ -59,7 +59,7 @@ theorem ackBound {C B : ℝ} {e n k : ℕ} (h : 2 ^ 49 ≤ C) (he : e ≤ C) (hn
     rw [← Real.exp_nat_mul]
     exact exp_le_exp.2 (le_trans ((mul_le_mul_of_nonneg_right (by push_cast; linarith) (by positivity)).trans ((pow_succ' E 3).ge.trans
       (pow_le_pow_right₀ (by linarith) (by omega)))) b)) hk
-  have constantZeroImpl : 0 < B := by rw [hB]; positivity
+  have argumentInProof_141 : 0 < B := by rw [hB]; positivity
   have hExpEqLeTrans : B ≤ (E ^ 3).exp := le_trans (b := E ^ 2) (by linarith [mul_le_mul_of_nonneg_right (a 6 (by omega)) subalgebraInProof_4.le])
     (((pow_le_pow_right₀ (by linarith) (by omega)).trans b).trans e3Impl)
   have MvPolynomialCardCondition_5 := (xLeExp_2 E).trans e3Impl
@@ -68,18 +68,18 @@ theorem ackBound {C B : ℝ} {e n k : ℕ} (h : 2 ^ 49 ≤ C) (he : e ≤ C) (hn
   clear hExpEqBy_5 e3Impl hk b hB
   generalize (E ^ 3).exp = V, (4 * (n + 1) * C ^ 9) ^ (n ^ 2 + 1) = N at *
   have ContainsSpecialLinearCardCondition_9 : 4 ≤ V := by linarith
-  have valueEqZero_27 : 0 < V := by linarith
-  have mvPolynomialInProof : (0 : ℝ) < k := (pow_pos valueEqZero_27 _).trans_le kV
+  have argumentInProof_442 : 0 < V := by linarith
+  have mvPolynomialInProof : (0 : ℝ) < k := (pow_pos argumentInProof_442 _).trans_le kV
   obtain ⟨σ, s0, s1⟩ : ∃ σ > 0, V ^ 10 * σ = 1 * V ^ 2 := ⟨(V ^ 8)⁻¹, by positivity, by field_simp⟩
-  replace s1 : V ^ 8 * σ = 1 := mul_right_cancel₀ (pow_pos valueEqZero_27 2).ne' (by linarith)
+  replace s1 : V ^ 8 * σ = 1 := mul_right_cancel₀ (pow_pos argumentInProof_442 2).ne' (by linarith)
   obtain ⟨τ, t0, t1⟩ : ∃ τ > 0, (k : ℝ) * τ ^ 2 = 1 :=
     ⟨(√k)⁻¹, by positivity, by rw [inv_pow, Real.sq_sqrt mvPolynomialInProof.le, mul_inv_cancel₀ mvPolynomialInProof.ne']⟩
   have t2 : V ^ 17 * τ ≤ 1 := (abs_le_of_sq_le_sq' (by linarith [mul_le_mul_of_nonneg_right kV (sq_nonneg τ)]) zero_le_one).2
   have d1 : C ^ 8 * σ * B ≤ V * σ * V := by gcongr; exact a 8 (by omega)
   have d0 : 0 < C ^ 8 * σ * B := by positivity
   refine ⟨σ, _, τ, V, s0, rfl, ?_, t0, le_of_mul_le_mul_left (a := V ^ 16) ?_ (by positivity), hV, t1, ?_⟩
-  · linarith [mul_le_mul (a 9 (by omega)) d1 d0.le valueEqZero_27.le, finrankEqSubmodule ContainsSpecialLinearCardCondition_9 s0.le (show 3 < 8 by omega)]
-  · linarith [mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hExpEqLeTrans t0.le) (pow_pos valueEqZero_27 16).le, congrArg (· ^ 2) s1]
+  · linarith [mul_le_mul (a 9 (by omega)) d1 d0.le argumentInProof_442.le, finrankEqSubmodule ContainsSpecialLinearCardCondition_9 s0.le (show 3 < 8 by omega)]
+  · linarith [mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hExpEqLeTrans t0.le) (pow_pos argumentInProof_442 16).le, congrArg (· ^ 2) s1]
   refine le_trans (b := V * (2 * V * V * (V * σ * V)) + (V + V) * ((8 * V + 8 * V) * (2 * (V * (V * σ * V)))) * V) (by
     have := a 9 (by omega)
     gcongr <;> linarith) ?_
@@ -102,7 +102,7 @@ theorem matrixInProof_943 (cn : BasisAevalIdentityCondition) (tr : FlipClosedCon
   have finrankEqProd : ∀ (F F₁ : MatrixMvPolynomialCondition D.n ℝ → ℂ), ∀ x ∈ D.X, F x = F₁ x * j x ^ k → idealEqLog D k F x = idealEqLog (normLeC hy) k F₁ x := fun F F₁ x m e => by
     rw [idealEqLog, idealEqLog, e, ← (hValuationSubringGtPowerSeries x m).1, mul_pow, pow_right_comm, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (by positivity), norm_mul,
       norm_pow, mul_assoc]
-  have rangeIdentity_3 : ∀ a, ∀ x ∈ D.X, f a x = f a x * (j x)⁻¹ ^ k * j x ^ k := fun a x m => by
+  have argumentInProof_500 : ∀ a, ∀ x ∈ D.X, f a x = f a x * (j x)⁻¹ ^ k * j x ^ k := fun a x m => by
     rw [mul_assoc, ← mul_pow, inv_mul_cancel₀ (j0Impl x m), one_pow, mul_one]
   have hCastRingHomEqCone := fun γ m => ((gp D).2.2.1 _ (w.grp γ m).1).1
   have jjImpl : ∀ γ ∈ Γ, ∀ x ∈ D.X, D.castGt (adjoinEqA D γ) x * j x = j (arithmeticAction γ x) * (normLeC hy).castGt (adjoinEqA D γ) x := fun γ m =>
@@ -112,10 +112,10 @@ theorem matrixInProof_943 (cn : BasisAevalIdentityCondition) (tr : FlipClosedCon
     by rw [hDLeG, eXImpl]; exact w.grp, by rw [eCImpl]; exact w.fin, by
       rw [iooCarrier]
       refine fun γ a => ⟨(w.eqv γ a).1, (w.eqv γ a).2.1, fun x m => mul_right_cancel₀ (pow_ne_zero k (j0Impl (arithmeticAction γ.1 x)
-        ((hCastRingHomEqCone _ γ.2).2 x m.1))) ((rangeIdentity_3 _ _ ((hCastRingHomEqCone _ γ.2).2 x m.1)).symm.trans (((w.eqv γ a).2.2 x m).trans ?_))⟩
+        ((hCastRingHomEqCone _ γ.2).2 x m.1))) ((argumentInProof_500 _ _ ((hCastRingHomEqCone _ γ.2).2 x m.1)).symm.trans (((w.eqv γ a).2.2 x m).trans ?_))⟩
       rw [mul_right_comm, ← mul_pow, mul_comm _ (j _), show adjoinEqA (normLeC hy) γ.1 = adjoinEqA D γ.1 from rfl, ← jjImpl _ γ.2 x m.1, mul_pow, mul_assoc,
-        mul_comm (j x ^ k), ← rangeIdentity_3 a x m.1],
-    by rw [iooCarrier]; exact fun a => ⟨powGt_32 ((SpanBoundArithmeticActionCondition _).1 (w.valuationLePow a).1) j2Impl.1 k, fun x m => (finrankEqProd _ _ x m.1 (rangeIdentity_3 a x m.1)).ge.trans ((w.valuationLePow a).2 x m)⟩⟩
+        mul_comm (j x ^ k), ← argumentInProof_500 a x m.1],
+    by rw [iooCarrier]; exact fun a => ⟨powGt_32 ((SpanBoundArithmeticActionCondition _).1 (w.valuationLePow a).1) j2Impl.1 k, fun x m => (finrankEqProd _ _ x m.1 (argumentInProof_500 a x m.1)).ge.trans ((w.valuationLePow a).2 x m)⟩⟩
   rw [eXImpl] at primrecGtUnpair
   rw [iooCarrier, eCImpl] at wittVector
   refine ⟨fun x => u x * j x ^ k, (SpanBoundArithmeticActionCondition _).2 (powGt_32 u1 j1Impl.1 k), fun x m => ⟨(finrankEqProd _ _ x m rfl).trans_le (primrecGtUnpair x m).1, fun γ n => ?_⟩,
@@ -123,12 +123,12 @@ theorem matrixInProof_943 (cn : BasisAevalIdentityCondition) (tr : FlipClosedCon
   · beta_reduce
     rw [(primrecGtUnpair x m).2 γ n, mul_right_comm, ← mul_pow, mul_comm _ (j _), show adjoinEqA (normLeC hy) γ = adjoinEqA D γ from rfl, ← jjImpl γ n x m]
     ring
-  · simp only [Pi.sub_apply, sub_mul, ← rangeIdentity_3 a x m.1]
+  · simp only [Pi.sub_apply, sub_mul, ← argumentInProof_500 a x m.1]
 
 variable {e : ℕ} {d : Fin 2 → ℕ} {S : submoduleAddSubmonoid (submonoidInProof_9 gp D) D.X e d} {μ : MatrixMvPolynomialCondition D.n ℂ →L[ℂ] (Fin e → ℂ)} {τ : ℝ} (hy : S.y = y0Impl D)
   (hq : ∀ x z, S.q x z = √(derivLogDeriv D x z)) (t2 : k * τ ^ 2 = 1)
 include hy hq t2
-theorem bijectiveIdentity {ν : Seminorm ℝ (MatrixMvPolynomialCondition D.n ℝ)} (hν : ∀ v, ν v ^ 2 = instValuationSubringMax D D.y₀ v) (h : artinLSeriesFilter D t)
+theorem bijectiveIdentity {ν : Seminorm ℝ (MatrixMvPolynomialCondition D.n ℝ)} (hν : ∀ v, ν v ^ 2 = instValuationSubringMax D D.y₀ v) (h : TransverseInvolutions D t)
     (hN : ∀ r u, u ∈ S.N r ↔ ∀ v, ν ((u.1 - 1) *ᵥ v) ≤ r * ν v) (hΛ : ∀ i x, x ∈ S.Λ i ↔ x.1 ∈ subgroupRingAut D (t i))
     (hl : ∀ f, D.OpensDifferentiableAtToMulData f → S.DifferentiableAtInlIdentityCondition fun x => f x) {r : ℝ} (tendstoGtAtTop : 0 ≤ r) (r1 : 2 * r ≤ 1) (r2 : (4 * r) ^ 2 ≤ η) (c1 : (1 : ℝ) ≤ c)
     {Γ : Subgroup (memPts D.n)} {Ω} {ι : Type} [MulAction Γ ι] {s l} {f : ι → _} (w : SubgroupMemPtsMulActionEquivMapOf c η D D.y₀ t k Γ Ω s l f) :
@@ -182,7 +182,7 @@ theorem continuousLinearMapProj (cn : BasisAevalIdentityCondition) (addBound_2 :
   have : BorelSpace (submonoidInProof_9 gp D) := ⟨rfl⟩
   obtain ⟨ν, _, em, rfl⟩ := volumeMeasure (gp := gp) hν
   have c0 := S.coeffEqF
-  have constantZeroImpl := one_pos.trans_le B1Impl
+  have argumentInProof_141 := one_pos.trans_le B1Impl
   have y1Impl : S.y.1 = D.y₀ := congrArg _ hy
   clear hν
   rw [em.integrable_map_iff] at k1Impl
@@ -190,9 +190,9 @@ theorem continuousLinearMapProj (cn : BasisAevalIdentityCondition) (addBound_2 :
   rw [← y1Impl] at k1Impl k2Impl k3 k4
   obtain ⟨u, u1, primrecGtUnpair⟩ := J.proj (mulEqDiagonal cn topEquivFin J y1Impl) (measurableGtMvPolynomial em) (isAdicCompleteIdeal_2 hA) (bjImpl cn hq) (aevalIdentity_12 topEquivFin hA y1Impl) (k := k) (μ := ν)
     (Φ := fun g => Φ g.1) (measurableSet_Iio (a := B * τ)) (by positivity) t1
-    (fun s h _ => mul_lt_mul_of_pos_left h c0) (mul_pos constantZeroImpl t0) k1Impl k2Impl k3 (le_trans (setIntegral_mono_set k1Impl.integrableOn
+    (fun s h _ => mul_lt_mul_of_pos_left h c0) (mul_pos argumentInProof_141 t0) k1Impl k2Impl k3 (le_trans (setIntegral_mono_set k1Impl.integrableOn
       (Eventually.of_forall fun _ => Real.sqrt_nonneg _) (HasSubset.Subset.eventuallyLE fun g hg => le_of_not_gt fun o =>
-        hg ((hq _ _).trans_lt ((matrixInProof_58 t2 t0 constantZeroImpl).2 o)))) k4) (m.comp em.measurable) fun _ => b _
+        hg ((hq _ _).trans_lt ((matrixInProof_58 t2 t0 argumentInProof_141).2 o)))) k4) (m.comp em.measurable) fun _ => b _
   have ex := Subtype.val_injective.extend_apply u 0
   generalize Function.extend Subtype.val u 0 = U at ex
   refine ⟨U, (AutomorphicForms.P.pullIff ch).2 fun v hvImpl => ?_, by simp only [ex]; exact primrecGtUnpair⟩
@@ -208,7 +208,7 @@ theorem continuousLinearMapProj (cn : BasisAevalIdentityCondition) (addBound_2 :
     (mem_of_superset (ball_mem_nhds v tendstoGtAtTop) fun a ha => (congrArg U (hp a ha).symm).trans (ex _))).differentiableWithinAt
 
 omit hy hq t2
-theorem submoduleMembership_49 (cn : BasisAevalIdentityCondition) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (tr : FlipClosedCondition) (topEquivFin : ModelClosedConditionCondition) (gp : IsHomogeneousAevalCondition) (ha : SubmoduleAlgCondition) (ap : SubmoduleCardCondition_2) (hn : SubmoduleFiniteDimensionalCondition) (ke : FinrankSubringCondition) (h : artinLSeriesFilter D t)
+theorem submoduleMembership_49 (cn : BasisAevalIdentityCondition) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (tr : FlipClosedCondition) (topEquivFin : ModelClosedConditionCondition) (gp : IsHomogeneousAevalCondition) (ha : SubmoduleAlgCondition) (ap : SubmoduleCardCondition_2) (hn : SubmoduleFiniteDimensionalCondition) (ke : FinrankSubringCondition) (h : TransverseInvolutions D t)
     (notBallCountable : SubfieldExplicitInequalities R D.n) (am : matrixInProof_19 R (1 + t 0 + (1 + t 1))) (hη : 1 ≤ R * η) (hc : X 6 R ≤ c) : matrixInProof_34 c η D D.y₀ t :=
     fun k toSubringInProof Γ Ω ι _ s l f w => by
   obtain ⟨ν, hν, -⟩ := SupportMonomialDegCondition.traceBound (AutomorphicForms.P.mvPolynomialEqAeval (y0Impl D).2).2
@@ -239,8 +239,8 @@ theorem submoduleMembership_49 (cn : BasisAevalIdentityCondition) (addBound_2 : 
       rwa [mul_pow, Real.sq_sqrt (pow_nonneg (J.finsuppStrictBound x).1.le k)] at this
   clear hε hV a2 a3 a4Impl ackBound_2 s1 t1 hδ hk hc n1 Q
   obtain ⟨B, hB⟩ : ∃ B : ℂ, ‖B‖ = 2 * Real.exp S.c := ⟨(2 * Real.exp S.c : ℝ), Complex.norm_of_nonneg (by positivity)⟩
-  have constantZeroImpl : 0 < ‖B‖ := by linarith
-  have B1Impl := norm_pos_iff.1 constantZeroImpl
+  have argumentInProof_141 : 0 < ‖B‖ := by linarith
+  have B1Impl := norm_pos_iff.1 argumentInProof_141
   obtain ⟨Φ, m1, prodEqMul, sumLeIsNonarchimedean⟩ := existsMatrixTrace hy hq J l f k (δ * τ) B
   obtain ⟨u, ⟨u0, u1, ofRealInv_2⟩, primrecGtUnpair⟩ := P τ k1Impl t0 (B := S.c.exp) (by linarith) (by linarith [mul_pos c0 (mul_pos subalgebraInProof_4 t0)]) m1 prodEqMul
   refine ⟨fun y => u y * B, ⟨_, u1.mul_const B, fun y m => congrArg (· * B) (ofRealInv_2 y m)⟩, fun y m => ⟨?_, fun γ n => ?_⟩,
@@ -277,9 +277,9 @@ theorem submoduleMembership_49 (cn : BasisAevalIdentityCondition) (addBound_2 : 
     refine selEqSubmatrix ⟨_, a, x, q1Impl, q2Impl, rfl⟩ (pow_ne_zero k (J.evalIffFilter g' S.y)) ?_
     rintro _ ⟨a, x, q1Impl, q2Impl, rfl⟩
     obtain ⟨q4Impl, q5⟩ := q3Impl a x q1Impl q2Impl
-    refine ⟨by rw [norm_div, div_le_iff₀ constantZeroImpl]; linarith, ?_⟩
+    refine ⟨by rw [norm_div, div_le_iff₀ argumentInProof_141]; linarith, ?_⟩
     rw [div_mul_eq_mul_div, ← sub_div, norm_div]
-    exact div_le_div_of_nonneg_right q5 constantZeroImpl.le
+    exact div_le_div_of_nonneg_right q5 argumentInProof_141.le
   have b2Impl := ((p2 1 (by rw [one_smul, S.atTopElim]; positivity)).2 a S.y (by rwa [mul_one]) (by rw [S.atTopElim]; positivity)).2
   have b3Impl := (J.idealEqLog g (f a (g • S.y).1) k).symm.trans_le ((w.valuationLePow a).2 _ m)
   refine (J.idealEqLog g _ k).trans_le ?_
@@ -288,14 +288,14 @@ theorem submoduleMembership_49 (cn : BasisAevalIdentityCondition) (addBound_2 : 
   beta_reduce at b1Impl
   generalize φ 0 = P, mvPolynomialInProof_22 D g.1 S.y.1 ^ k = m, f a _ = F, u _ = U at b1Impl b2Impl b3Impl ⊢
   have b4Impl : ‖P / B‖ ≤ 1 := by
-    rw [norm_div, div_le_one constantZeroImpl]
+    rw [norm_div, div_le_one argumentInProof_141]
     linarith [norm_sub_norm_le P (F / m), norm_sub_rev P (F / m)]
   have phiInProof : S.c / S.c.exp ^ 2 ≤ 1 / 8 / ‖B‖ := by
     rw [hB, div_le_div_iff₀ (by positivity) (by positivity)]
     linarith [mul_le_mul_of_nonneg_right E1Impl subalgebraInProof_4.le]
   have pointSubmoduleLePow : ‖U / m - P / B‖ ≤ 5 / 12 / ‖B‖ := b1Impl.trans ((add_le_add le_rfl (mul_le_mul phiInProof
     (add_le_add le_rfl b4Impl) (by positivity) (by positivity))).trans (le_of_eq (by ring)))
-  rw [le_div_iff₀ constantZeroImpl, ← norm_mul, sub_mul, div_mul_cancel₀ _ B1Impl, div_mul_eq_mul_div] at pointSubmoduleLePow
+  rw [le_div_iff₀ argumentInProof_141, ← norm_mul, sub_mul, div_mul_cancel₀ _ B1Impl, div_mul_eq_mul_div] at pointSubmoduleLePow
   rw [sub_div]
   linarith [norm_sub_le_norm_sub_add_norm_sub (U * B / m) P (F / m), norm_sub_rev P (F / m)]
 theorem specialisesElim : TrdegGeneralTypeCondition_2 := fun cn addBound_2 tr topEquivFin gp ha ap hn ke D y t η R c notBallCountable i h am hη hc =>

@@ -30,7 +30,7 @@ theorem _root_.Arithmetic.AbsoluteValueCastCondition.arithmeticSubIff_10 (n C₀
     Arithmetic.AbsoluteValueCastCondition.cBound 2 (Arithmetic.AbsoluteValueCastCondition.xLeSubring (by norm_num))] with
     s ⟨ht, htlImpl, hLamEqDivEqMulInv⟩ binEntropyBound hn hl h80 hJImpl p
   have hJ0Impl : 0 < s.J := by linarith
-  have hAlgebraMapNeZero : 0 < s.lam := by linarith
+  have argumentInProof_405 : 0 < s.lam := by linarith
   have hp0 : (0 : ℝ) < (p.1 : ℕ) := by exact_mod_cast p.1.2.pos
   have hMatrixZModMemAevalIdentity : Real.log (p.1 : ℕ) ≤ (C₀ + 1) * s.t :=
     calc Real.log (p.1 : ℕ) ≤ Real.log (s.J ^ (C₀ + 1)) :=
@@ -44,17 +44,17 @@ theorem _root_.Arithmetic.AbsoluteValueCastCondition.arithmeticSubIff_10 (n C₀
   have share : 2 * s.J⁻¹ ^ 4 ≤ s.J⁻¹ ^ 3 := by
     rw [pow_succ, mul_left_comm]
     exact mul_le_of_le_one_right (by positivity) (by linarith)
-  refine ⟨hAlgebraMapNeZero.le, by unfold Sc.subringMembership; positivity, ?_, ⟨?_, ?_⟩, Real.sqrt_le_iff.2 ⟨by linarith, existsNeZeroInjective⟩⟩
+  refine ⟨argumentInProof_405.le, by unfold Sc.subringMembership; positivity, ?_, ⟨?_, ?_⟩, Real.sqrt_le_iff.2 ⟨by linarith, existsNeZeroInjective⟩⟩
   · exact pow_le_one₀ (inv_nonneg.2 (by linarith [show Real.log s.J = s.t from rfl]))
       (inv_le_one_of_one_le₀ (by linarith [show Real.log s.J = s.t from rfl]))
   · exact share.trans ((pow_le_of_le_one (by positivity) (by linarith) (by norm_num)).trans inv)
   · have := binEntropyBound _ _ (by positivity) share (existsNeZeroInjective.trans (by linarith))
-    rw [Sc.tiImpl, pow_one, pow_one, ← le_div_iff₀' hAlgebraMapNeZero] at this
+    rw [Sc.tiImpl, pow_one, pow_one, ← le_div_iff₀' argumentInProof_405] at this
     calc _ ≤ 4 * (s.lam⁻¹ / s.lam) := by gcongr
       _ ≤ (20 * s.lam)⁻¹ := by field_simp; linarith
 theorem _root_.Arithmetic.AbsoluteValueCastCondition.kLtPow (n : ℕ) {C₀ : ℕ} (h₀ : 10 ≤ C₀)
     [Arithmetic.AbsoluteValueCastCondition.Bd (n : ℝ)] : ∀ᶠ s : Sc in Arithmetic.AbsoluteValueCastCondition.subIff_2, ∀ (p : submoduleInProof_12 C₀ s.J) (k k' : ℕ), 1 ≤ k → k < k' →
-    PairFilterLogUpdateCommData s ((p.1 : ℕ) ^ n) (s.logHeightLeFinrank_2 n C₀ k') (s.logHeightLeFinrank_2 n C₀ k) := by
+    PairFilterLogUpdateCommData s ((p.1 : ℕ) ^ n) (s.powAddTwo n C₀ k') (s.powAddTwo n C₀ k) := by
   filter_upwards [Arithmetic.AbsoluteValueCastCondition.arithmeticSubIff n (C₀ := C₀) (by omega),
     Arithmetic.AbsoluteValueCastCondition.mulLePow_2 n (C₀ := C₀) (by omega),
     Arithmetic.AbsoluteValueCastCondition.cBound 18 (Arithmetic.AbsoluteValueCastCondition.xLeSubring (by norm_num))] with
@@ -68,12 +68,12 @@ theorem _root_.Arithmetic.AbsoluteValueCastCondition.kLtPow (n : ℕ) {C₀ : �
           exacts [one_le_pow₀ (by linarith [one_le_pow₀ hJ1 (n := C₀)]), by norm_num]
       _ ≤ _ := base
   have one : (1 : ℝ) ≤ s.algebraMapIdentity n C₀ := le_trans (by linarith [one_le_pow₀ hJ1 (n := 5)]) low
-  have powBoundInProof_65 : ∀ i, 1 ≤ i → s.algebraMapIdentity n C₀ ≤ s.logHeightLeFinrank_2 n C₀ i := fun i hi =>
+  have powBoundInProof_65 : ∀ i, 1 ≤ i → s.algebraMapIdentity n C₀ ≤ s.powAddTwo n C₀ i := fun i hi =>
     (Nat.le_self_pow (by omega) _).trans (Nat.le_add_right _ _)
   refine ⟨s.leAddLeftLamIdentityLe _ _ _, s.leAddLeftLamIdentityLe _ _ _, fun X hX => (mulEqCard _ X (powBoundInProof_65 k' (by omega)) hX).2 p,
     fun Y hY => (mulEqCard _ Y (powBoundInProof_65 k hk) hY).2 p, ?_, ?_⟩
-  · have pos : (0 : ℝ) < s.logHeightLeFinrank_2 n C₀ k' := by exact_mod_cast NeZero.pos _
-    rw [inv_pow, div_le_iff₀ pos, ← div_eq_inv_mul, le_div_iff₀ (by positivity), Sc.logHeightLeFinrank_2, Sc.logHeightLeFinrank_2]
+  · have pos : (0 : ℝ) < s.powAddTwo n C₀ k' := by exact_mod_cast NeZero.pos _
+    rw [inv_pow, div_le_iff₀ pos, ← div_eq_inv_mul, le_div_iff₀ (by positivity), Sc.powAddTwo, Sc.powAddTwo]
     push_cast
     have pow : (1 : ℝ) ≤ s.algebraMapIdentity n C₀ ^ k := one_le_pow₀ one
     calc _ ≤ 6 * (3 * (s.algebraMapIdentity n C₀ : ℝ) ^ k)   * s.J ^ 5 := by gcongr; linarith

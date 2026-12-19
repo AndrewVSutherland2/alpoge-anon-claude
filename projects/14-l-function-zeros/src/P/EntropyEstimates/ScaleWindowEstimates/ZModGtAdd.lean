@@ -57,16 +57,16 @@ theorem zModGt_52 {κ m N : ℕ} [NeZero N] (E : Finset (Fin κ → Fin (m + 1) 
 
 theorem zModGtAdd_4 {κ m N : ℕ} [NeZero N] (E : Finset (Fin κ → Fin (m + 1) → ℤ))
     (X : MixedSampleSpace → CoeffEvalCondition (matrixInProof_253 E) N) (hX : IsUniformLocal X) (v : Fin 3) (i : Fin m) :
-    H (fun o => artinLSeriesFilter_3 (mulEqZero v) (i : ℕ) (matrixInProof_47 (matrixInProof_253 E) N (X o))) =
+    H (fun o => truncatedShift (mulEqZero v) (i : ℕ) (matrixInProof_47 (matrixInProof_253 E) N (X o))) =
       ArithmeticProofFramework.ContinuousDifferentiableCondition.H (fun ω : E × (Fin κ → Fin (m + 1) → ZMod N) =>
         fun (k : Fin κ) (l : Fin ((i : ℕ) + 1)) =>
-          toSubmoduleAlg v (artinLSeriesFilter (N := N) ω.1.1 ω.2 k) (Fin.castLE (Nat.succ_le_succ i.2.le) l)) := by
+          toSubmoduleAlg v (residueEncoding (N := N) ω.1.1 ω.2 k) (Fin.castLE (Nat.succ_le_succ i.2.le) l)) := by
   have key : ∀ (ω : E × (Fin κ → Fin (m + 1) → ZMod N)) (p : Fin κ × {l : Fin (m + 1) // (l : ℕ) ≤ (i : ℕ)}),
-      artinLSeriesFilter_3 (mulEqZero v) (i : ℕ) (matrixInProof_47 (matrixInProof_253 E) N (zModMatrix_7 E ω)) p = toSubmoduleAlg v (artinLSeriesFilter (N := N) ω.1.1 ω.2 p.1) p.2.1 := by
+      truncatedShift (mulEqZero v) (i : ℕ) (matrixInProof_47 (matrixInProof_253 E) N (zModMatrix_7 E ω)) p = toSubmoduleAlg v (residueEncoding (N := N) ω.1.1 ω.2 p.1) p.2.1 := by
     intro ω p
-    simp only [artinLSeriesFilter_3, ← finCasesMatrixEq_3]
+    simp only [truncatedShift, ← finCasesMatrixEq_3]
     rfl
-  rw [unfoldSimpRwGt hX (fun g => artinLSeriesFilter_3 (mulEqZero v) (i : ℕ) (matrixInProof_47 (matrixInProof_253 E) N g)),
+  rw [unfoldSimpRwGt hX (fun g => truncatedShift (mulEqZero v) (i : ℕ) (matrixInProof_47 (matrixInProof_253 E) N g)),
     ← ArithmeticProofFramework.ContinuousDifferentiableCondition.unfoldCardCongrEq (zModMatrix_7 (N := N) E)]
   apply ArithmeticProofFramework.ContinuousDifferentiableCondition.leAntisymmUnfoldEq
   intro ω ω'

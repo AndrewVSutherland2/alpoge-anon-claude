@@ -56,7 +56,7 @@ include G k finsuppAntidiagIffDegree
 theorem finrankBound_2 (hW : W ⊆ X) {m : ℕ} {ι : Type} [Countable ι] (P : ι → Set A)
     (hP : ∀ i, ∃ n ≤ m, ∃ (Ω : Set (Fin n → ℂ)) (Φ : (Fin n → ℂ) → A), P i ⊆ Φ '' Ω ∧
       ∀ w ∈ Ω, ∀ c, AnalyticAt ℂ (fun w => θ (Φ w) c) w)
-    (evalEqFderiv : ∀ z ∈ adjoinEqA X θ W, ∃ i, ∃ z' ∈ P i, IdealIndRenameBindData (θ z') (θ z)) : ∃ K : Subfield ℂ, Countable K ∧ ∀ z ∈ W, finrankLeMinpoly K (θ z) ≤ m := by
+    (argumentInProof_463 : ∀ z ∈ adjoinEqA X θ W, ∃ i, ∃ z' ∈ P i, IdealIndRenameBindData (θ z') (θ z)) : ∃ K : Subfield ℂ, Countable K ∧ ∀ z ∈ W, finrankLeMinpoly K (θ z) ≤ m := by
   obtain ⟨s, T, hT, e⟩ := ((G.f.subgroupInProof_21 (κ → ℂ) κ .univ id).1 (adjoinEqA .univ id (θ '' W))
     ⟨{f ∈ isHomogeneousIdentity id | ∀ y ∈ θ '' W, f y = 0}, fun _ h => h.1, Set.ext fun _ => and_congr_right fun _ =>
       forall_congr' fun _ => and_imp.symm⟩).1
@@ -82,7 +82,7 @@ theorem finrankBound_2 (hW : W ⊆ X) {m : ℕ} {ι : Type} [Countable ι] (P : 
   obtain ⟨z', hz', p⟩ := finsuppAntidiagIffDegree.image (fun c => σ (θ z c)) (fun e => c0 (congrFun e c))
     ((finsuppAntidiagIffDegree.aevalIdentity_3 z (hW hz)).imp fun T h => ⟨h.1, by rw [← map_prod]; exact (map_ne_zero σ).2 h.2⟩)
     fun n Q q h => mem' n Q q fun y a => h y (hW a)
-  obtain ⟨i, y, hy, p'⟩ := evalEqFderiv z' ⟨hz', by
+  obtain ⟨i, y, hy, p'⟩ := argumentInProof_463 z' ⟨hz', by
     rintro _ ⟨n, Q, q, -, rfl⟩ h
     obtain ⟨s, s0, u⟩ := p
     have := mem' n Q q h

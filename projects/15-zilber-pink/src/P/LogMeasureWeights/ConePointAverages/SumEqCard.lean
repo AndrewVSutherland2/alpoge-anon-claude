@@ -142,7 +142,7 @@ theorem unfoldLeRflLe {U : Set ℝ} {m : ℕ} {ε : ℝ≥0} (hε : ε ≤ 1 - �
     gcongr
   · exact le_rfl
 
-theorem spanMembership {X σ : Type} [MetricSpace X] [RadialMetricAction X] [IsCompleteCAT0 X] {𝒦 : Set X} (h : SmulBoxMatrixInfixlData 𝒦)
+theorem spanMembership {X σ : Type} [MetricSpace X] [RadialMetricAction X] [IsCompleteCAT0 X] {𝒦 : Set X} (h : IsPairingAdditiveCone 𝒦)
     (s : Finset σ) (u : σ → X) (hu : ∀ i ∈ s, u i ∈ 𝒦) : boxSum s u ∈ 𝒦 := by
   unfold boxSum
   have key : ∀ l : List σ, (∀ i ∈ l, u i ∈ 𝒦) → (l.map u).foldr (· ⊞₂ ·) 0 ∈ 𝒦 := by
@@ -168,7 +168,7 @@ theorem matrixBound_11 {X σ : Type} [MetricSpace X] [RadialMetricAction X] [IsC
   exact key _
 
 theorem existsMeasurableCondition (hE : IsUniformLocal (pairVariables E₁ E₂)) (s : OnePoint (ZMod p)) :
-    ∃ ℒ : Set W.M.F, SmulBoxMatrixInfixlData ℒ ∧
+    ∃ ℒ : Set W.M.F, IsPairingAdditiveCone ℒ ∧
       ∀ a c : ℕ → ℝ → ℝ≥0, MeasurableCondition n a → MeasurableCondition n c → labSpanRange S n a c E₁ E₂ s ∈ ℒ := by
   obtain ⟨ℒ, coneInProof_45, hG, -⟩ := IncludeFinTwoArrowEquivTheory.iciBound S (zModInfty (p := p) hE s).1
   have hpf : ∀ a : ℕ → ℝ → ℝ≥0, MeasurableCondition n a → ∀ m, IsWindowRangeWeight p (ZeroFreeHalfPlane.aevalEqRange p (a m - a (m + 1))) := by

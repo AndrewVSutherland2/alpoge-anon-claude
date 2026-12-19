@@ -38,7 +38,7 @@ theorem integralInProof_8 (s : FilteredColumnSystem BinaryIndex ρ κ) (j : ℕ)
 theorem inlInrIdentity_3 {s : FilteredColumnSystem BinaryIndex ρ κ} {j n : ℕ} {τ} (h : moveCarrier s I E j n τ ≠ 0) :
     ∑ i, inlInr_17 τ i = n ∧ ∑ r, inlInr_15 τ r = n := by
   obtain ⟨r, i, -, ho⟩ := existsCMFieldProperties h
-  exact ⟨by rw [← ho.scalarColumnImage, sumEqN], by rw [← ho.row, sumEqN]⟩
+  exact ⟨by rw [← ho.column, sumEqN], by rw [← ho.row, sumEqN]⟩
 
 private def dimCondition (E : Finset ℝ) : ℝ := ∑ e ∈ E, |e|
 
@@ -49,9 +49,9 @@ private theorem eBound_2 {e : ℝ} (he : e ∈ E) : e ≤ dimCondition E :=
   (le_abs_self e).trans (single_le_sum (f := fun e => |e|) (fun e _ => abs_nonneg e) he)
 
 theorem flatBound (hE : ∀ e ∈ E, 0 < e) : ∃ K : ℝ, ∀ (j : ℕ) (L : ℝ), 0 ≤ L →
-    L ≤ Flat.Vleft (inlInr_8 E j L) ∧ Flat.Vleft (inlInr_8 E j L) ≤ L + K * derivMemW j := by
+    L ≤ Flat.Vleft (inlInr_8 E j L) ∧ Flat.Vleft (inlInr_8 E j L) ≤ L + K * dyadicScale j := by
   refine ⟨Real.pi * dimCondition E, fun j L hL => ?_⟩
-  have hw : 0 ≤ derivMemW j := Real.sqrt_nonneg _
+  have hw : 0 ≤ dyadicScale j := Real.sqrt_nonneg _
   have hδ := mul_nonneg (valueNonneg_288 E) hw
   have hOT : dist (0 : EuclideanPlane) !₂[0, L] = L := by
     simp [EuclideanSpace.dist_eq, Fin.sum_univ_two, Real.sqrt_sq hL]
@@ -74,8 +74,8 @@ theorem flatBound (hE : ∀ e ∈ E, 0 < e) : ∃ K : ℝ, ∀ (j : ℕ) (L : �
 section normLeEval
 variable {s : FilteredColumnSystem BinaryIndex ρ κ} {j n : ℕ} {τ : MoveCarrier E → κ ⊕ ρ → ℕ}
 
-private theorem subgroupEquivGt_2 (hs : s.IsAdmissible (LocalImpl I E)) (hn : 0 < n) (h : moveCarrier s I E j n τ ≠ 0) :
-    EquivPermRangeChainData (moveCarrier s I E j n τ) (fun e : E => e * derivMemW j) (dimCondition E * derivMemW j)
+private theorem subgroupEquivGt_2 (hs : s.IsAdmissible (IsStepFiltration I E)) (hn : 0 < n) (h : moveCarrier s I E j n τ ≠ 0) :
+    EquivPermRangeChainData (moveCarrier s I E j n τ) (fun e : E => e * dyadicScale j) (dimCondition E * dyadicScale j)
       (subgroupEquiv_14 (moveCarrier s I E j n τ)) (subgroupEquivEquiv _) := by
   obtain ⟨-, i, -, -⟩ := existsCMFieldProperties h
   exact subgroupEquivGt (fun c => (hs.1 c).2.1.mono) (valueNonneg_288 E)
@@ -87,36 +87,36 @@ private theorem logBound_413 (hn : 0 < n) (h : moveCarrier s I E j n τ ≠ 0) :
   linarith [logBound_179 hn h, mulLeLog_5 h]
 
 private def logCard_14 (ρ κ : Type) [Fintype ρ] [Fintype κ] (I : Finset BinaryIndex) (E : Finset ℝ) : ℝ :=
-  dimCondition E ^ 2 * (2 * (Real.log (Fintype.card (MatrixAckData I)) + Real.log (Fintype.card ρ) +
+  dimCondition E ^ 2 * (2 * (Real.log (Fintype.card (SymbolAssignment I)) + Real.log (Fintype.card ρ) +
     Real.log (Fintype.card κ)))
 
 private theorem logLeLogCard (hn : 0 < n) (h : moveCarrier s I E j n τ ≠ 0) (b : Bool) :
-    logInProof_26 (moveCarrier s I E j n τ) (.inl b) * (dimCondition E * derivMemW j) ^ 2 ≤ logCard_14 ρ κ I E * n := by
+    logInProof_26 (moveCarrier s I E j n τ) (.inl b) * (dimCondition E * dyadicScale j) ^ 2 ≤ logCard_14 ρ κ I E * n := by
   have h1 := Real.log_natCast_nonneg (Fintype.card ρ)
   have h2 := Real.log_natCast_nonneg (Fintype.card κ)
   have hn' : (0 : ℝ) ≤ n := n.cast_nonneg
   have hL : logInProof_26 (moveCarrier s I E j n τ) (.inl b) ≤
-      n * (submoduleRatFunc I j + (Real.log (Fintype.card ρ) + Real.log (Fintype.card κ))) := by
+      n * (logSampleCard I j + (Real.log (Fintype.card ρ) + Real.log (Fintype.card κ))) := by
     cases b
     · linarith [logBound_179 hn h, mul_nonneg hn' h1]
     · linarith [logBound_189 hn h, mul_nonneg hn' h2]
   have hc : 0 ≤ (n : ℝ) * dimCondition E ^ 2 := by positivity
   have h3 := mul_le_mul_of_nonneg_left (powLeLog_6 I j) hc
   have h4 := mul_le_mul_of_nonneg_left (powBoundInProof_307 j) (mul_nonneg hc (add_nonneg h1 h2))
-  have h5 := mul_le_mul_of_nonneg_right hL (sq_nonneg (dimCondition E * derivMemW j))
+  have h5 := mul_le_mul_of_nonneg_right hL (sq_nonneg (dimCondition E * dyadicScale j))
   unfold logCard_14
   linarith
 
-private theorem ioiLogLeInlInr (hs : s.IsAdmissible (LocalImpl I E)) (hn : 0 < n)
+private theorem ioiLogLeInlInr (hs : s.IsAdmissible (IsStepFiltration I E)) (hn : 0 < n)
     (h : moveCarrier s I E j n τ ≠ 0) :
-    ioiLog (moveCarrier s I E j n τ) (fun e : E => e * derivMemW j) ≤
+    ioiLog (moveCarrier s I E j n τ) (fun e : E => e * dyadicScale j) ≤
       ∑ c, inlInr_17 τ c * ioiLogUniv (s.x c) I j + dimCondition E * Real.log (Fintype.card κ) * n :=
   mulLeLog_4 (fun c => (hs.1 c).2.1) (valueNonneg_288 E) (fun _ he => eBound_2 he) hn h
 
-private theorem logDistinct_3 (hs : s.IsAdmissible (LocalImpl I E)) : ∃ K : ℝ, 0 ≤ K ∧
+private theorem logDistinct_3 (hs : s.IsAdmissible (IsStepFiltration I E)) : ∃ K : ℝ, 0 ≤ K ∧
     ∀ (j n : ℕ) (L D f : ℝ) τ, 2 ≤ L → 0 < n →
     0 ≤ D → moveCarrier s I E j n τ ≠ 0 →
-    n * L * (submoduleRatFunc I j + Real.log (Fintype.card ρ)) + ∑ i, inlInr_17 τ i * ioiLogUniv (s.x i) I j - D ≤ f →
+    n * L * (logSampleCard I j + Real.log (Fintype.card ρ)) + ∑ i, inlInr_17 τ i * ioiLogUniv (s.x i) I j - D ≤ f →
     SecNilIsNilpotentSecData (moveCarrier s I E j n τ) (inlInr_8 E j L) (f - 1)
       (logInProof_26 (moveCarrier s I E j n τ) (.inl true) - K * (D + n) / L) := by
   have hc := Real.log_natCast_nonneg (Fintype.card κ)
@@ -140,11 +140,11 @@ private theorem logDistinct_3 (hs : s.IsAdmissible (LocalImpl I E)) : ∃ K : �
 
 end normLeEval
 
-theorem polynomialDistinct {s : FilteredColumnSystem BinaryIndex ρ κ} (hs : s.IsAdmissible (LocalImpl I E)) :
+theorem polynomialDistinct {s : FilteredColumnSystem BinaryIndex ρ κ} (hs : s.IsAdmissible (IsStepFiltration I E)) :
     ∃ K : ℝ, ∀ (G : Flat) (j n : ℕ) (L : ℝ) τ,
     #I ≤ j → 1 ≤ L → 0 < n → moveCarrier s I E j n τ ≠ 0 →
     G.val (labelledTensor (moveCarrier s I E j n τ) (inlInr_8 E j L)) ≤
-      n * L * (submoduleRatFunc I j + ∑ r, Real.negMulLog (inlInr_15 τ r / n)) +
+      n * L * (logSampleCard I j + ∑ r, Real.negMulLog (inlInr_15 τ r / n)) +
         ∑ i, inlInr_17 τ i * ioiLogUniv (s.x i) I j + K * n := by
   refine ⟨Real.log (Fintype.card κ) + dimCondition E * Real.log (Fintype.card κ) +
     logCard_14 ρ κ I E / 4,
@@ -167,9 +167,9 @@ private theorem logLeAdd_23 (C : LiouvilleFlatCertificate) {E : Type} [Fintype E
     (fun x hx => mem_filter.2 ⟨mem_univ _, x, hx, rfl⟩) one_pos hj le_rfl hy intermediateFieldAdjoin_53
     (fun a => hh a _ fun _ hx => (mem_filter.1 hx).2) S hS
 
-theorem inlInrIdentity_2 (C : LiouvilleFlatCertificate) {s : FilteredColumnSystem BinaryIndex ρ κ} (hs : s.IsAdmissible (LocalImpl I E)) :
+theorem inlInrIdentity_2 (C : LiouvilleFlatCertificate) {s : FilteredColumnSystem BinaryIndex ρ κ} (hs : s.IsAdmissible (IsStepFiltration I E)) :
     ∃ K : ℝ, ∀ (j n : ℕ) (L D : ℝ) τ, #I ≤ j → 2 ≤ L → 0 < n → 0 ≤ D → moveCarrier s I E j n τ ≠ 0 →
-      n * L * (submoduleRatFunc I j + Real.log (Fintype.card ρ)) + ∑ i, inlInr_17 τ i * ioiLogUniv (s.x i) I j - D ≤
+      n * L * (logSampleCard I j + Real.log (Fintype.card ρ)) + ∑ i, inlInr_17 τ i * ioiLogUniv (s.x i) I j - D ≤
         C.F.val (labelledTensor (moveCarrier s I E j n τ) (inlInr_8 E j L)) →
       ∃ π : ρ → κ → ℕ, (∀ r i, s.v r i = 0 → π r i = 0) ∧ (∀ r, ∑ i, π r i = inlInr_15 τ r) ∧
         (∀ i, ∑ r, π r i = inlInr_17 τ i) ∧ ∀ S : Finset ℕ, (∀ ℓ ∈ S, ℓ.Prime) →
@@ -183,7 +183,7 @@ theorem inlInrIdentity_2 (C : LiouvilleFlatCertificate) {s : FilteredColumnSyste
   have mulLeAdd (r : ρ) : ∑ i, valuationLtOne_7 r₀ i₀ r i = inlInr_15 τ r :=
     (sumIdentity_81 r₀ i₀ r).trans (congrFun ho.row r)
   refine ⟨valuationLtOne_7 r₀ i₀, fun r i hvImpl => bDistinct.2 fun k hk hik => ho.ne k (hk ▸ hik ▸ hvImpl),
-    mulLeAdd, fun i => (sumIdentity_82 r₀ i₀ i).trans (congrFun ho.scalarColumnImage i), fun S hS => ?_⟩
+    mulLeAdd, fun i => (sumIdentity_82 r₀ i₀ i).trans (congrFun ho.column i), fun S hS => ?_⟩
   obtain ⟨_, hV⟩ := flatBound fun e he => (hs.1 (i₀ ⟨0, hn⟩)).2.2.1 e he
   have hL0Impl : (0 : ℝ) < L := by linarith
   have hDn := add_nonneg hD n.cast_nonneg

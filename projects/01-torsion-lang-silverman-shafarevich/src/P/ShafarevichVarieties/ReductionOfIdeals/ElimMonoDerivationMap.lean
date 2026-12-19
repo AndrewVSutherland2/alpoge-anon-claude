@@ -10,7 +10,7 @@ open MvPolynomial Filter SmoothHypersurfaces ProjectiveVarieties.EventuallyAndSu
 namespace ProjectiveVarieties.D
 
 theorem elimMonoDerivationMap : CramerGeneratesSolutionsGlobalData → ValuationSubringValuationCondition_2 → IsLocalRingValuationSubringCondition → primeAlgebraicNumbers → DerivationMatrixCondition_3 := by
-  intro toLexIdentity cp natDegreeEqQ hp K ι _ _ _ s p m x ψ τ f _ algebraicIndependentElim _ hF δ du
+  intro argumentInProof_514 cp natDegreeEqQ hp K ι _ _ _ s p m x ψ τ f _ algebraicIndependentElim _ hF δ du
   classical
   have elimMono : ∀ D : Fin p → Derivation ℚ K K, (∀ a b, D a (τ b) = if a = b then 1 else 0) → ∀ u ∈ adjoin ℚ (Set.range τ), ∀ a,
       D a u = δ a u ∧ δ a u ∈ adjoin ℚ (Set.range τ) := fun D d u h a => by
@@ -39,21 +39,21 @@ theorem elimMonoDerivationMap : CramerGeneratesSolutionsGlobalData → Valuation
       or_iff_not_imp_right.2 fun r => (map_div₀ _ _ _).trans_lt ((div_lt_one₀ v0).2 (hValuationSubringGtPowerSeries (not_forall.1 r) fun i => (z0 _).2 g))⟩
     rw [hJImpl, mul_div_cancel₀ _ j0Impl]
     exact hI m _ (hρ i)
-  have totalDegreeIffEval : ∀ (O : ValuationSubring K) u ξ a, ξ ≠ 0 → ξ ∈ O → f * ackMembership τ a / (J u * ξ) ^ m ∈ O → f * ackMembership τ a / J u ^ m ∈ O := fun O u ξ a n r h => by
+  have argumentInProof_518 : ∀ (O : ValuationSubring K) u ξ a, ξ ≠ 0 → ξ ∈ O → f * ackMembership τ a / (J u * ξ) ^ m ∈ O → f * ackMembership τ a / J u ^ m ∈ O := fun O u ξ a n r h => by
     have := mul_mem h (pow_mem r m)
     rwa [mul_pow, ← div_div, div_mul_cancel₀ _ (pow_ne_zero m n)] at this
   have lo : SubmoduleCondition τ f := DetPermuteInvLtOneTheory.vanishingIdealIff _ fun O o => by
     obtain ⟨u, ξ, a, b, c, -⟩ := fr O fun q => o _ (IntermediateField.algebraMap_mem _ q)
-    have := mul_mem (totalDegreeIffEval O u ξ 0 a b (c 0)) (pow_mem (o _ (scInProof_8 u)) m)
+    have := mul_mem (argumentInProof_518 O u ξ 0 a b (c 0)) (pow_mem (o _ (scInProof_8 u)) m)
     rwa [div_mul_cancel₀ _ (pow_ne_zero m (J0Impl u)), show ackMembership τ 0 = 1 from rfl, mul_one] at this
   obtain ⟨L, hL⟩ : ∃ L : Subfield K, ∀ y, y ∈ L ↔ SubmoduleCondition τ y := ⟨(algebraicClosure (adjoin ℚ (Set.range τ)) K).toSubfield, fun _ => mem_algebraicClosure_iff⟩
   have reprInProof : ∀ y ∈ adjoin ℚ (Set.range τ), y ∈ L := fun y h => (hL y).2 (isAlgebraic_algebraMap (⟨y, h⟩ : adjoin ℚ (Set.range τ)))
   have hPrimrecSuccEqZero_10 : ∀ a, ackMembership τ a ∈ L := Fin.cases (one_mem L) fun a => reprInProof _ (subset_adjoin ℚ _ ⟨a, rfl⟩)
   have continuousLinearMapProj_3 : ∀ u a, f * ackMembership τ a / J u ^ m ∈ L := fun u a => div_mem (mul_mem ((hL f).2 lo) (hPrimrecSuccEqZero_10 a)) (pow_mem (reprInProof _ (scInProof_8 u)) m)
-  obtain ⟨s₀, M, H, M0, c₀⟩ := valuationIdentity_6 toLexIdentity.smoothHypersurfaces_2 hp (fun u => Finset.univ.image fun a => (⟨_, continuousLinearMapProj_3 u a⟩ : L)) ∅ fun O o _ => by
+  obtain ⟨s₀, M, H, M0, c₀⟩ := valuationIdentity_6 argumentInProof_514.smoothHypersurfaces_2 hp (fun u => Finset.univ.image fun a => (⟨_, continuousLinearMapProj_3 u a⟩ : L)) ∅ fun O o _ => by
     obtain ⟨O', e⟩ := colIdentityMemValuationSubring.ext L.subtype O
     obtain ⟨u, ξ, a, b, c, -⟩ := fr O' fun q => L.subtype.toRatAlgHom.commutes q ▸ (e _).2 (o q)
-    exact ⟨u, Finset.coe_image.trans_le (Set.image_subset_iff.2 fun i _ => (e _).1 (totalDegreeIffEval O' u ξ i a b (c i)))⟩
+    exact ⟨u, Finset.coe_image.trans_le (Set.image_subset_iff.2 fun i _ => (e _).1 (argumentInProof_518 O' u ξ i a b (c i)))⟩
   obtain ⟨u₀, -⟩ := fr ⊤ fun _ => trivial
   have ce : ∀ O : ValuationSubring K, ∃ (A A' : Finset K) (n : ℕ) (u : _) (ξ : K), 0 < n ∧ ξ ≠ 0 ∧ ((∀ a ∈ A, a ∈ O) ∧ ∀ b ∈ A', O.valuation b < 1) ∧
       ∀ O' : ValuationSubring K, ((∀ a ∈ A, a ∈ O') ∧ ∀ b ∈ A', O'.valuation b < 1) → ¬ O'.valuation n < 1 → (∀ i, x i ∈ O') →
@@ -82,7 +82,7 @@ theorem elimMonoDerivationMap : CramerGeneratesSolutionsGlobalData → Valuation
   choose A A' n u ξ n0 hOneIdentity_16 c1 c2 using ce
   obtain ⟨s₁, c₁⟩ := cp K _ A A' fun O => ⟨O, c1 O⟩
   obtain ⟨S, S0, S1⟩ : ∃ S : Finset _, s₀ ⊆ S ∧ ∀ O ∈ s₁, u O ∈ S := ⟨s₀ ∪ s₁.image u, Finset.subset_union_left, fun O r => Finset.mem_union_right _ (Finset.mem_image_of_mem _ r)⟩
-  obtain ⟨T, t1, t2, t3Impl, univPiFinset, ltOfLeOfNeSubAddCancel⟩ : ∃ T : Finset K, (∀ y ∈ H, y.1 ∈ T) ∧ f ∈ T ∧ (∀ a, ackMembership τ a ∈ T) ∧ (∀ u ∈ S, J u ∈ T ∧ (∀ a, f * ackMembership τ a / J u ^ m ∈ T) ∧ ∀ i, u.1 i ∈ T) ∧
+  obtain ⟨T, t1, t2, t3Impl, univPiFinset, argumentInProof_482⟩ : ∃ T : Finset K, (∀ y ∈ H, y.1 ∈ T) ∧ f ∈ T ∧ (∀ a, ackMembership τ a ∈ T) ∧ (∀ u ∈ S, J u ∈ T ∧ (∀ a, f * ackMembership τ a / J u ^ m ∈ T) ∧ ∀ i, u.1 i ∈ T) ∧
       ∀ O ∈ s₁, ξ O ∈ T ∧ ∀ a, f * ackMembership τ a / (J (u O) * ξ O) ^ m ∈ T := Eventually.exists (f := atTop) (by
     simp only [eventually_and, eventually_all, eventually_all_finset, eventually_finset_mem_atTop, implies_true, and_self])
   have P0 : 0 < ∏ O ∈ s₁, n O := Finset.prod_pos fun O _ => n0 O
@@ -118,8 +118,8 @@ theorem elimMonoDerivationMap : CramerGeneratesSolutionsGlobalData → Valuation
       (congrArg v ((logHeightLeFinrank (n O₁)).trans (map_natCast φ _)).symm))) (fun i => (o' _ (aevalSubalgebraCoe i)).1.2 (hx i).2)
       ⟨l, fun z => ((o' _ (aevalMemAdjoin_3 B B.algebraMap_mem aevalSubalgebraCoe _)).2.1 z).ne (aevalIdentity_401 logHeightLeFinrank aevalSubalgebraCoe _ ▸ hψ)⟩
     have r' := S1 _ r
-    have b1Impl := dBImpl _ (ltOfLeOfNeSubAddCancel _ r).1 k1Impl
-    have b2Impl := fun a => dBImpl _ ((ltOfLeOfNeSubAddCancel _ r).2 a) (k2Impl a)
+    have b1Impl := dBImpl _ (argumentInProof_482 _ r).1 k1Impl
+    have b2Impl := fun a => dBImpl _ ((argumentInProof_482 _ r).2 a) (k2Impl a)
     obtain ⟨j, q⟩ := he _ r'
     rw [← q] at r' k2Impl k3 b2Impl
     rcases k3 with z | z
@@ -130,5 +130,5 @@ theorem elimMonoDerivationMap : CramerGeneratesSolutionsGlobalData → Valuation
       · have w := o' _ (hB _ ((univPiFinset _ r').2.2 i) (reprInProof _ ((e j).2.2 i)))
         exact le_antisymm (w.1.1 ((O.valuation_le_one_iff _).1 (z i).le)) (not_lt.1 fun t => (w.2.2 t).ne (z i))
       · rw [mul_one, ex a _ (JB _ r') (J0Impl _) (gBImpl _ r' a)]
-        exact mul_le_of_le_one_left (by positivity) ((o' _ (gBImpl _ r' a)).1.1 (totalDegreeIffEval O _ _ a (hOneIdentity_16 _) k1Impl (k2Impl a)))
+        exact mul_le_of_le_one_left (by positivity) ((o' _ (gBImpl _ r' a)).1.1 (argumentInProof_518 O _ _ a (hOneIdentity_16 _) k1Impl (k2Impl a)))
 end ProjectiveVarieties.D

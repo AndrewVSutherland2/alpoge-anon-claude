@@ -42,7 +42,7 @@ theorem ackBound {h h' hM L s σ δ U W Y lL continuousGtFderiv caImpl H X β : 
   generalize (Q * X : ℝ) ^ Q = T at g0Impl
   have submonoidInProof : 1 ≤ G := by linarith
   have y1Impl : Y ≤ W * G := (le_mul_of_one_le_left ContainsSpecialLinearPtsCondition naturalInProof_38).trans g2
-  have finsuppStrictBound : 0 ≤ W * G := ContainsSpecialLinearPtsCondition.trans y1Impl
+  have argumentInProof_399 : 0 ≤ W * G := ContainsSpecialLinearPtsCondition.trans y1Impl
   have sD : ∀ x, x ≤ D → s * x ≤ G := fun x u => (mul_le_mul_of_nonneg_left u s0).trans
     ((mul_le_mul_of_nonneg_right (hSBound_13.trans hMulBound_68) (by linarith)).trans ((sq D).symm.trans_le g1))
   have z0 : 0 ≤ U ^ 3 * G := by positivity

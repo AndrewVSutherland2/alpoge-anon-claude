@@ -4,7 +4,7 @@ public import P.Framework.DyadicCycleBound.SparseCompaction.AddGtCard
 
 @[expose] public section
 
-namespace ArithmeticProofFramework.DyadicCycleBound.PlaceImpl
+namespace ArithmeticProofFramework.DyadicCycleBound.Routing
 open Finset hPowIdentity_7 Classical
 open MulUnusedSectionVarsTheory (zMod)
 open W (F)
@@ -35,20 +35,20 @@ lemma cardGt_8 {I : Type} [Fintype I] {p : I → (zMod T → ι → F) → Prop}
 
 variable [Fintype J] [Fintype J']
 
-def SubmoduleValuationConditionCondition (Kv : Type) (s : ℕ) (ValuationCondition : (J → C → F) → Prop) (φ : (J → C → F) → J → Option P) : Prop :=
-  submoduleInProof_14 s fun x : (J ⊕ P) × (C ⊕ Kv) → F => adjoinEqTop (ValuationCondition (fun a t => x (.inl a, .inl t)) ∧
+def SubmoduleValuationConditionCondition (Kv : Type) (s : ℕ) (argumentInProof_520 : (J → C → F) → Prop) (φ : (J → C → F) → J → Option P) : Prop :=
+  submoduleInProof_14 s fun x : (J ⊕ P) × (C ⊕ Kv) → F => adjoinEqTop (argumentInProof_520 (fun a t => x (.inl a, .inl t)) ∧
     ∀ p r, x (.inr p, r) = valuationStrictBound (φ fun a t => x (.inl a, .inl t)) (fun a => x (.inl a, r)) p)
 
-def ValuationConditionInlCondition (Kv : Type) (s : ℕ) (ValuationCondition : (zMod T × J → C → F) → Prop)
+def ValuationConditionInlCondition (Kv : Type) (s : ℕ) (argumentInProof_520 : (zMod T × J → C → F) → Prop)
     (Ψ : (zMod T × J → C → F) → zMod T × J → Option (zMod T × P)) : Prop :=
-  subalgebraInProof_7 s fun x : zMod T → (J ⊕ P) × (C ⊕ Kv) → F => adjoinEqTop (ValuationCondition (fun o t => x o.1 (.inl o.2, .inl t)) ∧
+  subalgebraInProof_7 s fun x : zMod T → (J ⊕ P) × (C ⊕ Kv) → F => adjoinEqTop (argumentInProof_520 (fun o t => x o.1 (.inl o.2, .inl t)) ∧
     ∀ g p r, x g (.inr p, r) = valuationStrictBound (Ψ fun o t => x o.1 (.inl o.2, .inl t)) (fun o => x o.1 (.inl o.2, r)) (g, p))
 
-lemma ValuationConditionInlCondition.mono {ValuationCondition : (zMod T × J → C → F) → Prop} {Ψ : (zMod T × J → C → F) → zMod T × J → Option (zMod T × P)}
-    (h : ValuationConditionInlCondition Kv s ValuationCondition Ψ) (hs : s ≤ s') : ValuationConditionInlCondition Kv s' ValuationCondition Ψ := matrixInProof_12.mono h hs
+lemma ValuationConditionInlCondition.mono {argumentInProof_520 : (zMod T × J → C → F) → Prop} {Ψ : (zMod T × J → C → F) → zMod T × J → Option (zMod T × P)}
+    (h : ValuationConditionInlCondition Kv s argumentInProof_520 Ψ) (hs : s ≤ s') : ValuationConditionInlCondition Kv s' argumentInProof_520 Ψ := matrixInProof_12.mono h hs
 
-lemma SubmoduleValuationConditionCondition.addGtCard {ValuationCondition : (J → C → F) → Prop} {φ : (J → C → F) → J → Option P} (h : SubmoduleValuationConditionCondition Kv s ValuationCondition φ) (d : P → zMod T) :
-    ValuationConditionInlCondition Kv s (fun c => ∀ g, ValuationCondition fun a => c (g, a)) fun c => addGtCard d fun g => φ fun a => c (g, a) := by
+lemma SubmoduleValuationConditionCondition.addGtCard {argumentInProof_520 : (J → C → F) → Prop} {φ : (J → C → F) → J → Option P} (h : SubmoduleValuationConditionCondition Kv s argumentInProof_520 φ) (d : P → zMod T) :
+    ValuationConditionInlCondition Kv s (fun c => ∀ g, argumentInProof_520 fun a => c (g, a)) fun c => addGtCard d fun g => φ fun a => c (g, a) := by
   refine submoduleArg (prodGt_3 (submoduleGt_5 h fun y => (y.1.elim 0 d, y))) le_rfl fun x => ?_
   simp only [prodIdentity, Sum.elim_inl, Sum.elim_inr, Pi.zero_apply, add_zero, forall_and]
   refine propextExactsEq (and_congr_right' ⟨fun H g p r => by rw [H, addIdentity_222], fun H g p r => ?_⟩)
@@ -58,10 +58,10 @@ lemma SubmoduleValuationConditionCondition.addGtCard {ValuationCondition : (J �
 def rangeEqD {O G : Type} [Fintype O] (Ψ : O → Option (G × (J' ⊕ P))) (c : O → C → F) (o : G × J') (t : C) : F :=
   valuationStrictBound (mvPolynomialEqT Ψ) (c · t) o
 
-lemma ValuationConditionInlCondition.aevalIdentity_5 [Fintype C] [Fintype Kv] {ValuationCondition : (zMod T × J → C → F) → Prop} {zMod_275 : (zMod T × J' → C → F) → Prop}
+lemma ValuationConditionInlCondition.aevalIdentity_5 [Fintype C] [Fintype Kv] {argumentInProof_520 : (zMod T × J → C → F) → Prop} {zMod_275 : (zMod T × J' → C → F) → Prop}
     {Ψ : (zMod T × J → C → F) → zMod T × J → Option (zMod T × (J' ⊕ P))}
-    {toAffinePoint_50 : (zMod T × J' → C → F) → zMod T × J' → Option (zMod T × Q)} (h : ValuationConditionInlCondition Kv s ValuationCondition Ψ) (h' : ValuationConditionInlCondition Kv s' zMod_275 toAffinePoint_50) :
-    ValuationConditionInlCondition Kv (card J' * (card C + card Kv) + (s + s')) (fun c => ValuationCondition c ∧ zMod_275 (rangeEqD (Ψ c) c))
+    {toAffinePoint_50 : (zMod T × J' → C → F) → zMod T × J' → Option (zMod T × Q)} (h : ValuationConditionInlCondition Kv s argumentInProof_520 Ψ) (h' : ValuationConditionInlCondition Kv s' zMod_275 toAffinePoint_50) :
+    ValuationConditionInlCondition Kv (card J' * (card C + card Kv) + (s + s')) (fun c => argumentInProof_520 c ∧ zMod_275 (rangeEqD (Ψ c) c))
       fun c => aevalIdentity_5 (Ψ c) (toAffinePoint_50 (rangeEqD (Ψ c) c)) := by
   have h1 := argRelGt (f := fun (y : (J ⊕ Q ⊕ P) × (C ⊕ Kv) ⊕ J' × (C ⊕ Kv) → F) (i : (J ⊕ J' ⊕ P) × (C ⊕ Kv)) =>
     y (i.1.elim (fun a => .inl (.inl a, i.2)) (Sum.elim (fun a => .inr (a, i.2)) fun p => .inl (.inr (.inr p), i.2))))
@@ -81,4 +81,4 @@ lemma ValuationConditionInlCondition.aevalIdentity_5 [Fintype C] [Fintype Kv] {V
     exact ⟨⟨g1, fun g => ⟨fun _ _ => inlIdentity_35 .., (e g).2⟩⟩, g2, fun g => (e g).1⟩
 
 end
-end ArithmeticProofFramework.DyadicCycleBound.PlaceImpl
+end ArithmeticProofFramework.DyadicCycleBound.Routing

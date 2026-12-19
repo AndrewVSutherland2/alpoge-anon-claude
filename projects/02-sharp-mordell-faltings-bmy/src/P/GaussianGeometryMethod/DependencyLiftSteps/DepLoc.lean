@@ -20,7 +20,7 @@ theorem distBound_95 (m : ℕ) (y y' : A.M.F) :
   rw [L2Filtration.eqOrNeFieldSimpEq, L2Filtration.eqOrNeFieldSimpEq, RadialMetricAction.distIdentity, NNReal.coe_natCast]
   exact mul_le_mul_of_nonneg_left (L2Filtration.distBound_2 (A.natDegreeNeEval_2 q).totalRank_eq_one y y') (Nat.cast_nonneg m)
 
-theorem distBound_99 (g : subgroupEquiv) (m : ℕ) (y : A.M.F) :
+theorem distBound_99 (g : mixedRenamingGroup) (m : ℕ) (y : A.M.F) :
     dist (g • (A.natDegreeNeEval_2 q).isUnitIffEval ((m : ℝ≥0) • y)) ((A.natDegreeNeEval_2 q).isUnitIffEval ((m : ℝ≥0) • y)) ≤ m * dist (g • y) y := by
   have h : g • (A.natDegreeNeEval_2 q).isUnitIffEval ((m : ℝ≥0) • y) = (A.natDegreeNeEval_2 q).isUnitIffEval ((m : ℝ≥0) • (g • y)) :=
     (A.placeEq q g ((m : ℝ≥0) • y) y ((A.natDegreeNeEval_2 q).isUnitIffEval y)).1.symm.trans

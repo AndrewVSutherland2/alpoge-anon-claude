@@ -41,7 +41,7 @@ section Points
 
 variable {K F : Type} [Field K] [Algebra ℚ K] [Field F] [CharZero F] [AdmissibleAbsValues F] {n : ℕ}
 
-theorem logHeightIdentity_20 (f : Fin (n + 1) → K) (rEqZero : f 0 ≠ 0) (A : Subalgebra ℚ K) (hf : ∀ i, f i ∈ A)
+theorem logHeightIdentity_20 (f : Fin (n + 1) → K) (argumentInProof_438 : f 0 ≠ 0) (A : Subalgebra ℚ K) (hf : ∀ i, f i ∈ A)
     (hinv : (f 0)⁻¹ ∈ A) (φ : A →ₐ[ℚ] F) :
     φ ⟨f 0, hf 0⟩ ≠ 0 ∧ φ ⟨(f 0)⁻¹, hinv⟩ = (φ ⟨f 0, hf 0⟩)⁻¹ ∧
       logHeight (Fin.cons 1 (fun j => φ ⟨f j.succ, hf j.succ⟩ * (φ ⟨f 0, hf 0⟩)⁻¹) : Fin (n + 1) → F) =
@@ -49,7 +49,7 @@ theorem logHeightIdentity_20 (f : Fin (n + 1) → K) (rEqZero : f 0 ≠ 0) (A : 
   have h1 : φ ⟨f 0, hf 0⟩ * φ ⟨(f 0)⁻¹, hinv⟩ = 1 := by
     rw [← map_mul, ← map_one φ]
     congr 1
-    exact Subtype.ext (mul_inv_cancel₀ rEqZero)
+    exact Subtype.ext (mul_inv_cancel₀ argumentInProof_438)
   have hw0 : φ ⟨f 0, hf 0⟩ ≠ 0 := left_ne_zero_of_mul_eq_one h1
   refine ⟨hw0, eq_inv_of_mul_eq_one_right h1, ?_⟩
   have : (Fin.cons 1 (fun j => φ ⟨f j.succ, hf j.succ⟩ * (φ ⟨f 0, hf 0⟩)⁻¹) : Fin (n + 1) → F) =
@@ -60,7 +60,7 @@ theorem logHeightIdentity_20 (f : Fin (n + 1) → K) (rEqZero : f 0 ≠ 0) (A : 
     · simp [mul_comm]
   rw [this, logHeight_smul_eq_logHeight _ (inv_ne_zero hw0)]
 
-theorem subalgebraNonneg_3 {M : ℕ} (f : Fin (n + 1) → K) (rEqZero : f 0 ≠ 0) (x : Fin (M + 1) → K)
+theorem subalgebraNonneg_3 {M : ℕ} (f : Fin (n + 1) → K) (argumentInProof_438 : f 0 ≠ 0) (x : Fin (M + 1) → K)
     {L : Fin (M + 1) → ℕ} (Q : ∀ b, Fin (L b + 1) → MvPolynomial (Fin n) ℚ)
     (hQ : ∀ b, ∑ l, aeval (fun j => f j.succ / f 0) (Q b l) * x b ^ (l : ℕ) = 0)
     (hlead : ∀ b, aeval (fun j => f j.succ / f 0) (Q b (Fin.last (L b))) ≠ 0) :
@@ -71,7 +71,7 @@ theorem subalgebraNonneg_3 {M : ℕ} (f : Fin (n + 1) → K) (rEqZero : f 0 ≠ 
   refine ⟨∑ b, (e b : ℝ), ∑ b, (Multiset.card (AdmissibleAbsValues.archAbsVal (K := F)) *
     Real.log (L b + 1) + C b), Finset.sum_nonneg fun b _ => Nat.cast_nonneg _, ?_⟩
   intro A hx hf hinv hl φ
-  obtain ⟨hw0, hHineq, hcons⟩ := logHeightIdentity_20 f rEqZero A hf hinv φ
+  obtain ⟨hw0, hHineq, hcons⟩ := logHeightIdentity_20 f argumentInProof_438 A hf hinv φ
   set w : Fin (n + 1) → F := fun i => φ ⟨f i, hf i⟩ with hw
   set t : Fin n → K := fun j => f j.succ / f 0 with ht
   have htA : ∀ j, t j ∈ A := fun j => by
@@ -122,17 +122,17 @@ namespace AbcStatement
 open Arithmetic.V.LastSumUnivCastSuccTheory
 
 theorem succTranscendentalMap : PairCondition_2 → IsCMConditionCurvesCondition := by
-  intro hV P m f hn differentiableOnEqExp hind F _ _ B
+  intro hV P m f hn argumentInProof_397 hind F _ _ B
   classical
   set t : Fin P.n → P.K := fun j => f j.succ / f 0 with ht
-  have rEqZero : f 0 ≠ 0 := by
+  have argumentInProof_438 : f 0 ≠ 0 := by
     intro h0
     have h := hind.transcendental ⟨0, hn⟩
     simp only [t, h0, div_zero] at h
     exact absurd isAlgebraic_zero h
   have hDepPos_3 := fun y => mvPolynomialEqAeval_38 hind (notAlgebraicIndependent_2 P.aevalEqPolynomial (Fin.cons y t))
   choose L Q hQ hlead using fun b => hDepPos_3 (P.x b)
-  obtain ⟨E, C1, hE, hcomp⟩ := subalgebraNonneg_3 (F := F) f rEqZero P.x Q hQ hlead
+  obtain ⟨E, C1, hE, hcomp⟩ := subalgebraNonneg_3 (F := F) f argumentInProof_438 P.x Q hQ hlead
   have hDPos : (0 : ℝ) < Module.finrank ℚ F := by exact_mod_cast Module.finrank_pos
   set ε : ℝ := 1 / (2 * (E + 1)) with hε
   have hDivPosIdentity_2 : 0 < ε := by positivity
@@ -140,7 +140,7 @@ theorem succTranscendentalMap : PairCondition_2 → IsCMConditionCurvesCondition
     have e : ε * E = E / (2 * (E + 1)) := by rw [hε]; ring
     rw [e, div_le_iff₀ (by positivity)]
     linarith
-  obtain ⟨U, C, hU⟩ := hV P m 0 (P.n + 1) f differentiableOnEqExp (Module.finrank ℚ F) ε hDivPosIdentity_2
+  obtain ⟨U, C, hU⟩ := hV P m 0 (P.n + 1) f argumentInProof_397 (Module.finrank ℚ F) ε hDivPosIdentity_2
   set H0 : ℝ := 2 * ((Module.finrank ℚ F : ℝ) * (m * B) + ε * C1 +
     (Module.finrank ℚ F : ℝ) * (C * (1 + Real.log |(discr F : ℝ)|))) with hH0
   have hfin := Northcott.finite_le (h := (logHeight₁ : F → ℝ)) H0
@@ -174,7 +174,7 @@ theorem succTranscendentalMap : PairCondition_2 → IsCMConditionCurvesCondition
       fun i => φ ⟨P.x i, hxA i⟩ := rfl
   rw [e1, e2] at h1
   have h2 := hcomp A' hxA hfA hMulEqMatrix hlAImpl φ
-  obtain ⟨-, hHineq, hcons⟩ := logHeightIdentity_20 f rEqZero A' hfA hMulEqMatrix φ
+  obtain ⟨-, hHineq, hcons⟩ := logHeightIdentity_20 f argumentInProof_438 A' hfA hMulEqMatrix φ
   have h3 : logHeight₁ (φ ⟨t j0Impl, htA j0Impl⟩) ≤ logHeight (fun i => φ ⟨f i, hfA i⟩) := by
     have e : (⟨t j0Impl, htA j0Impl⟩ : A') = ⟨f j0Impl.succ, hfA _⟩ * ⟨(f 0)⁻¹, hMulEqMatrix⟩ := Subtype.ext (div_eq_mul_inv _ _)
     rw [e, map_mul, hHineq, ← hcons]

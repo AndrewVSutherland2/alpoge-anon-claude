@@ -61,7 +61,7 @@ private lemma expLeSqrt {r : ℕ} {s : ℝ} (hs : 0 < s) (t : Finset (Fin (r + 1
       ∏ l, (s * sd r 2 l * Real.sqrt (2 * Real.pi) + 1) := by
   have hinj : Set.InjOn (zMod_7 (r := r)) (t : Set _) := fun a _ b _ h => by
     rw [← zModEqA_2 a, h, zModEqA_2]
-  have h := sumLeSqrt (finrankIdentity r 2 le_rfl) (fun k l existsDenCast => finrankIdentityEqZero_3 r 2 le_rfl existsDenCast) finrankIdentityNeZero_2 hs
+  have h := sumLeSqrt (finrankIdentity r 2 le_rfl) (fun k l argumentInProof_398 => finrankIdentityEqZero_3 r 2 le_rfl argumentInProof_398) finrankIdentityNeZero_2 hs
     (t.image zMod_7)
   rw [Finset.sum_image hinj] at h
   simp only [finrankIdentityEqExp, finrankIdentityEqMul] at h
@@ -71,7 +71,7 @@ private lemma sqrtLeExp_4 {r : ℕ} {s : ℝ} (hs : 0 < s)
     (h1 : ∀ l : Fin (r + 1), 1 ≤ s * sd r 2 l * Real.sqrt (2 * Real.pi)) {δ : ℝ} (hδ : 0 < δ) :
     ∃ t : Finset (Fin (r + 1) → ℤ), ∏ l, (s * sd r 2 l * Real.sqrt (2 * Real.pi) - 1) ≤
       ∑ y ∈ t, Real.exp (-matrixInProof_56 r (fun l => (y l : ℝ)) / (2 * s ^ 2)) + δ := by
-  obtain ⟨t, ht⟩ := sqrtLeSum (finrankIdentity r 2 le_rfl) (fun k l existsDenCast => finrankIdentityEqZero_3 r 2 le_rfl existsDenCast)
+  obtain ⟨t, ht⟩ := sqrtLeSum (finrankIdentity r 2 le_rfl) (fun k l argumentInProof_398 => finrankIdentityEqZero_3 r 2 le_rfl argumentInProof_398)
     finrankIdentityNeZero_2 hs (fun l => by rw [finrankIdentityEqMul]; exact h1 l) hδ
   refine ⟨t.image zMod_7, ?_⟩
   have hinj : Set.InjOn (zMod_7 (r := r)) (t : Set _) := fun a _ b _ h => by

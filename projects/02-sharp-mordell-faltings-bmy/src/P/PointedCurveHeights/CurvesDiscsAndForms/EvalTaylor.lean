@@ -12,9 +12,9 @@ theorem addEqJump (n : ℕ) : nestedBound (n + 1) = jump (nestedBound n) := Func
 theorem pointHeightDiagonal : PointHeightDiagonal := by
   rw [PointHeightDiagonal, addEqJump 21, addEqJump 20]
   exact ⟨computableConst _ (computableConst _ Cone.computableGtAck), fun _ _ pos le =>
-    GenusImpl.jumpInProof_15 CoversAndRothBounds.univIdentity_4 GenusImpl.PointedCurveCells.existsMvPolynomialAeval_3 GenusImpl.factorialConditionMonicCondition.1 GenusImpl.formsImpl
-      GenusImpl.factorialConditionMonicCondition.2.1 Cone.valuationConditionGtAck (Cone.jumpGtAck_2 _ fun _ => le_rfl) pos le⟩
+    PointedCurveNormalForms.jumpInProof_15 CoversAndRothBounds.univIdentity_4 PointedCurveNormalForms.PointedCurveCells.existsMvPolynomialAeval_3 PointedCurveNormalForms.factorialConditionMonicCondition.1 PointedCurveNormalForms.formsImpl
+      PointedCurveNormalForms.factorialConditionMonicCondition.2.1 Cone.valuationConditionGtAck (Cone.jumpGtAck_2 _ fun _ => le_rfl) pos le⟩
 
-theorem evalTaylor : ArithmeticCondition_68 := GenusImpl.posExistsNatOneDivLt_2 CoversAndRothBounds.univIdentity_4 pointHeightDiagonal.2
+theorem evalTaylor : ArithmeticCondition_68 := PointedCurveNormalForms.posExistsNatOneDivLt_2 CoversAndRothBounds.univIdentity_4 pointHeightDiagonal.2
 
 end Arithmetic.MilnorWood

@@ -13,7 +13,7 @@ theorem analyticAtGtMvPolynomial_2 {κ E : Type} [NormedAddCommGroup E] [NormedS
   | C a => simp only [eval_C]; exact analyticAt_const
   | add p q a b => simp only [map_add]; exact a.add b
   | mul_X p i a => simp only [map_mul, eval_X]; exact a.mul (h i)
-theorem continuousOnGt_3 (b1Impl : B1Impl) (M : ℕ) (k : elimAddCases g r M) : ContinuousOn (fun T => co M T k) (detEqUniv g r) :=
+theorem continuousOnGt_3 (b1Impl : B1Impl) (M : ℕ) (k : elimAddCases g r M) : ContinuousOn (fun T => co M T k) (upperLeftSiegelDomain g r) :=
   fun T h => (((b1Impl g r).1 T h).2.2.1 _).continuousAt.continuousWithinAt
 theorem algebraicNumbers_5 (k3 : F.subgroupInProof_7) {A κ : Type} [Fintype κ] [TopologicalSpace A] {θ : A → κ → ℂ} {W : Set A}
     (hc : ∀ i, ContinuousOn (fun T => θ T i) W) (ne : ∀ T ∈ W, θ T ≠ 0)
@@ -46,7 +46,7 @@ theorem evalIdentity_114 {κ : Type} (P : MvPolynomial κ ℂ) (c₀ : κ) : ∃
 
 variable (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (k : ConjData) (b1Impl : B1Impl) {M : ℕ} {𝒯 : Finset (Finset (toLexInProof g M))}
 include l b1Impl in
-theorem existsDifferentiableOnMetric (submoduleInProof_8 : OffMonoBaseVarTData g r M 𝒯) {𝔥 : Lie (g + r)} {T : Pt (g + r)} (n : SubSubmoduleCondition 𝔥 T) {c₀ : elimAddCases g r M}
+theorem existsDifferentiableOnMetric (argumentInProof_510 : OffMonoBaseVarTData g r M 𝒯) {𝔥 : Lie (g + r)} {T : Pt (g + r)} (n : SubSubmoduleCondition 𝔥 T) {c₀ : elimAddCases g r M}
     (h0 : co M T c₀ ≠ 0) {m : ℕ} (e : minpolyIdentity 𝔥 T = m) : ∃ (Ψ : (Fin m → ℂ) → elimAddCases g r M → ℂ) (ρ : ℝ), 0 < ρ ∧
       Ψ 0 = F.totalDegreeEqAeval (co M) c₀ T ∧ DifferentiableOn ℂ Ψ (Metric.ball 0 ρ) ∧ Function.Injective (fderiv ℂ Ψ 0) ∧
       ∀ w ∈ Metric.ball (0 : Fin m → ℂ) ρ, Ψ w ∈ F.totalDegreeEqAeval (co M) c₀ '' {x ∈ submoduleSubmodule 𝔥 T | co M x c₀ ≠ 0} := by
@@ -80,7 +80,7 @@ theorem existsDifferentiableOnMetric (submoduleInProof_8 : OffMonoBaseVarTData g
         simpa using ((hasDerivAt_id (0 : ℂ)).smul_const Δ).const_add (Matrix.of.symm T)
       exact (a.hasFDerivAt.comp_hasDerivAt_of_eq 0 d1 (by simp only [Function.comp, zero_smul, e0]; rfl)).congr_deriv
         (a.hasFDerivAt.comp_hasDerivAt_of_eq 0 L' (by simp)).deriv.symm
-  refine submoduleInProof_8.imm T n.1 (Matrix.of Δ) (deriv (fun t : ℂ => co M (T + t • Matrix.of Δ) c₀) 0 / co M T c₀) ?_ fun i => ?_
+  refine argumentInProof_510.imm T n.1 (Matrix.of Δ) (deriv (fun t : ℂ => co M (T + t • Matrix.of Δ) c₀) 0 / co M T c₀) ?_ fun i => ?_
   · ext i j
     exact (hasDerivAt_pi.1 (hasDerivAt_pi.1 d1 j) i).unique
       ((hasDerivAt_pi.1 (hasDerivAt_pi.1 d1 i) j).congr_of_eventuallyEq (ev.mono fun t a => (mem _ a.1).1.1.apply i j))
@@ -90,10 +90,10 @@ theorem existsDifferentiableOnMetric (submoduleInProof_8 : OffMonoBaseVarTData g
     ring
 
 include G l k b1Impl in
-theorem aMemRange_2 (submoduleInProof_8 : MBImpl) (aevalLeMul : DifferentiableOnBallCondition_3) (commuteRefl : ValuationConditionLieCondition) : IsDomainHenselianLocalRingCondition := by
+theorem aMemRange_2 (argumentInProof_510 : MBImpl) (aevalLeMul : DifferentiableOnBallCondition_3) (commuteRefl : ValuationConditionLieCondition) : IsDomainHenselianLocalRingCondition := by
   intro g r M c 𝒯 hg 𝔥 T a
   classical
-  have b := submoduleInProof_8 g r M c 𝒯 hg
+  have b := argumentInProof_510 g r M c 𝒯 hg
   have r1 : ∀ x ∈ submoduleSubmodule 𝔥 T, finrankLeMinpoly F.AlgebraicNumbersImpl (co M x) ≤ minpolyIdentity 𝔥 T := fun x hx => by
     have hm := G.f.coeffX_7 g M 𝒯 hg.maxIdentity
     have hs := G.existsSubalgebraIsAlgebraic g M 𝒯 hg.maxIdentity hg.overSpec
@@ -117,7 +117,7 @@ theorem aMemRange_2 (submoduleInProof_8 : MBImpl) (aevalLeMul : DifferentiableOn
   obtain ⟨w₀, hw₀, gen⟩ := k.conjInProof_30 _ D (Set.range fun Q w => eval (co M (Φ w)) (map F.AlgebraicNumbersImpl.subtype Q)) op
     (comapIffValuation.isConnected ⟨0, z⟩) (Set.countable_range _) (by rintro _ ⟨Q, rfl⟩; exact analyticAtGtPolynomial _)
   have m₀ : Φ w₀ ∈ submoduleSubmodule 𝔥 T := im.le ⟨_, hw₀, rfl⟩
-  have sub : submoduleSubmodule 𝔥 T ⊆ F.detLog (detEqUniv g r) (co M) F.AlgebraicNumbersImpl (Φ w₀) := fun x hx => ⟨hx.1, by
+  have sub : submoduleSubmodule 𝔥 T ⊆ F.detLog (upperLeftSiegelDomain g r) (co M) F.AlgebraicNumbersImpl (Φ w₀) := fun x hx => ⟨hx.1, by
     rintro _ ⟨n, P, -, o, rfl⟩ e
     obtain ⟨Q, rfl⟩ := specIff.1 o
     obtain ⟨w, hw, rfl⟩ := im.ge hx
@@ -204,17 +204,17 @@ theorem aMemRange_2 (submoduleInProof_8 : MBImpl) (aevalLeMul : DifferentiableOn
   rw [Pi.smul_apply, smul_eq_mul, div_mul_comm, show co M y i / co M y c₀ = _ from congrFun e i, div_mul_cancel₀ _ hc]
 
 include G l in
-theorem aMembership_18 : ∃ (𝔭 : Lie (g + r)) (T : Pt (g + r)), IntegralIdentityLogCondition 𝔭 T ∧ submoduleSubmodule 𝔭 T = detEqUniv g r ∧ ∀ A, LowLieCondition A → A ∈ 𝔭 := by
+theorem aMembership_18 : ∃ (𝔭 : Lie (g + r)) (T : Pt (g + r)), IntegralIdentityLogCondition 𝔭 T ∧ submoduleSubmodule 𝔭 T = upperLeftSiegelDomain g r ∧ ∀ A, LowLieCondition A → A ∈ 𝔭 := by
   obtain ⟨𝔭, hp, h⟩ := (l.extInProof_3 g r).2.1
   obtain ⟨τ, hτ⟩ := (G.f.coefficientNormInProof_4 g).2.2.2
   have m := ((l.extInProof_8 g r).2.1 τ hτ 0 0 isSymm_zero).1
   exact ⟨𝔭, _, (h _ m).1, (h _ m).2.1, fun A => (hp A).2⟩
 
 include G l in
-theorem traceEndInlInjective (submoduleInProof_8 : MBImpl) (cl : IsDomainHenselianLocalRingCondition) : CharZeroCardCondition := by
+theorem traceEndInlInjective (argumentInProof_510 : MBImpl) (cl : IsDomainHenselianLocalRingCondition) : CharZeroCardCondition := by
   intro g r M c 𝒯 hg
   classical
-  have b := submoduleInProof_8 g r M c 𝒯 hg
+  have b := argumentInProof_510 g r M c 𝒯 hg
   obtain ⟨𝔭, T, a, e, -⟩ := aMembership_18 G l (g := g) (r := r)
   obtain ⟨-, -, d, im⟩ := cl g r M c 𝒯 hg 𝔭 T a
   rw [e] at d im

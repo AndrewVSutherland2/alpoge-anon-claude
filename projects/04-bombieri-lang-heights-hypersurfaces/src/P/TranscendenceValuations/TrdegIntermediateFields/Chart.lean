@@ -22,7 +22,7 @@ theorem chartImpl (varAtlas : UniformPoints.W.SubmoduleCondition_20) (isHomogene
   obtain ⟨c, -, hc⟩ := varAtlas
   obtain ⟨y, θ, tb, e⟩ := monicEqAlgebraMap isHomogeneousIdentity
   obtain ⟨s, s1, s2⟩ := ((eventually_ge_atTop (Fintype.card σ + Module.finrank (adjoin k (range y)) K + T.card)).and
-    ((eventually_all_finset (insert θ T)).2 fun τ _ => zilberPinkConjectureEqToL tb τ)).exists
+    ((eventually_all_finset (insert θ T)).2 fun τ _ => exists_mul_ht_le_ht_pow tb τ)).exists
   obtain ⟨Ξ, -, -, comapIffValuation⟩ := hc s _ k K y θ T ⟨by omega, tb, e, by omega, by omega, t0, s2⟩
   obtain ⟨A, β, g, -, m, c⟩ := comapIffValuation O o
   exact ⟨A, β, _, m, UniformPoints.IsAlgebraicAdjoinSimpleLeIffTheory.W.valuationEqOne_7 c (Fintype.equivFin σ)⟩
@@ -45,10 +45,10 @@ theorem ext (ht2Impl : UniformPoints.W.IsAlgebraicAdjoinCondition) (subgroupInPr
   · exact ⟨m O o (up pa.1), Algebra.subset_adjoin (.inr ((de i).2 w m))⟩
 end
 
-theorem uniformPoints_6 (varAtlas : UniformPoints.W.SubmoduleCondition_20) (ht2Impl : UniformPoints.W.IsAlgebraicAdjoinCondition) (subgroupInProof_5 : UniformPoints.W.AddSubgroupRowCondition) (symGt : UniformPoints.W.SubalgebraValuationCondition_3) (subringInProof_26 : UniformBounds.ValuationSubringOverCondition_4) (uniformPoints_11 : UniformPoints.OverEvalCondition_2) (uniformBounds_2 : UniformBounds.RelativeInequalityAtCardCondition) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (d2 : UniformBounds.UpdateSubringCondition) : UniformPoints.C.ValuationSubringOverCondition_3 := by
+theorem uniformPoints_6 (varAtlas : UniformPoints.W.SubmoduleCondition_20) (ht2Impl : UniformPoints.W.IsAlgebraicAdjoinCondition) (subgroupInProof_5 : UniformPoints.W.AddSubgroupRowCondition) (symGt : UniformPoints.W.SubalgebraValuationCondition_3) (subringInProof_26 : UniformBounds.ValuationSubringOverCondition_4) (uniformPoints_11 : UniformPoints.OverEvalCondition_2) (uniformBounds_2 : UniformBounds.BoundedByJacobianPowCardCondition) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (d2 : UniformBounds.UpdateSubringCondition) : UniformPoints.C.ValuationSubringOverCondition_3 := by
   intro F K _ _ _ _ fg σ _ _ z D isHomogeneousIdentity ι κ _ _ Θ b f m m0 hValueNeZero_37 H O o
-  refine or_iff_not_imp_left.2 fun existsNumberFieldFinrank => ?_
-  obtain ⟨_, ⟨j₁, rfl⟩, n1⟩ := not_subset.1 existsNumberFieldFinrank
+  refine or_iff_not_imp_left.2 fun argumentInProof_468 => ?_
+  obtain ⟨_, ⟨j₁, rfl⟩, n1⟩ := not_subset.1 argumentInProof_468
   have : Nonempty κ := ⟨j₁⟩
   obtain ⟨j, hj⟩ := Finite.exists_max fun j => O.valuation (f j)
   have v1 : 1 < O.valuation (f j) := (not_le.1 fun a => n1 ((O.valuation_le_one_iff _).1 a)).trans_le (hj j₁)

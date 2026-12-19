@@ -86,7 +86,7 @@ theorem submoduleInProof_436 (h : submoduleInProof_23 L g a) (p : MvPolynomialIs
   rw [powIdentity_30 i (mul_eq_one_comm.1 i), mul_smul_comm, smul_mul_assoc, mul_sub, sub_mul, mul_one, i]⟩
 theorem subEqCard_2 {k : ℕ} (z : 0 < k) (h : submoduleInProof_23 L (g ^ k) a) : submoduleInProof_23 L g a :=
   h.elim fun m h => ⟨k * m, Nat.mul_pos z h.1, by simpa only [← pow_mul, mul_assoc] using h.2⟩
-theorem finrankBoundIdentity {L₁ : LieLattice m} {J} (p : J ∈ pts L₁) {φ : PrimrecConstCondition n m ℚ_[l]} {ψ : PrimrecConstCondition m n ℚ_[l]} (i : ψ * φ = 1) {g₁ : FlipCondition m ℚ_[l]} (q : MvPolynomialIsHomogeneousCondition L₁ g₁) (e : g * φ = φ * g₁)
+theorem finrankBoundIdentity {L₁ : LieLattice m} {J} (p : J ∈ periodPoints L₁) {φ : PrimrecConstCondition n m ℚ_[l]} {ψ : PrimrecConstCondition m n ℚ_[l]} (i : ψ * φ = 1) {g₁ : FlipCondition m ℚ_[l]} (q : MvPolynomialIsHomogeneousCondition L₁ g₁) (e : g * φ = φ * g₁)
     (h : submoduleInProof_23 L g a) : ∃ a₁, submoduleInProof_23 L₁ g₁ a₁ ∧ ad L ℚ_[l] a * φ = φ * ad L₁ ℚ_[l] a₁ := by
   obtain ⟨k, z, h⟩ := h
   have e1 : ∀ (t : ℚ_[l]) j, t • (g ^ j - 1) * φ = φ * t • (g₁ ^ j - 1) := fun t j => by
@@ -204,10 +204,10 @@ theorem lieSubMembership (tendstoGtAtTop_2 : ExpSymSubgroupCondition) (h : g ∈
 theorem lieSubBound (tendstoGtAtTop_2 : ExpSymSubgroupCondition) : lieSub l C k y ≤ inlEqMvPolynomial D.L (lieSub l C k y) := lieSubLeV fun ω w g h a s => subDepIff.2 fun b m => by
   rw [show ad D.L _ (canonicalHeights_3 ω *ᵥ a) *ᵥ b = _ from mulVecMulVecPolynomialIdentityEq (mvPolynomialMemProdGt (mvPolynomialIff_2.2 w)) a b]
   exact subDepIff.1 (aMembership_29 s (lieSubMembership tendstoGtAtTop_2 h)) _ (canonicalHeightsMemLieSub w b m)
-theorem lieSubBound_2 (logLeNatAbs : EncArrCondition) (f : FiniteDimensional ℚ k') : lieSub l C k y ≤ lieSub l C k' y := lieSubLeV fun ω w g h a s => by
+theorem lieSubBound_2 (argumentInProof_481 : EncArrCondition) (f : FiniteDimensional ℚ k') : lieSub l C k y ≤ lieSub l C k' y := lieSubLeV fun ω w g h a s => by
   obtain ⟨m, z, h'⟩ := powPos_17 f h
-  obtain ⟨a', s'⟩ := (logLeNatAbs _ D.L l _ ⟨_, D.mem⟩ (adjugateMatrix_3 h')).1
-  obtain ⟨q, -, rfl⟩ := ((logLeNatAbs _ D.L l _ ⟨_, D.mem⟩ (adjugateMatrix_3 h)).2 a' (subEqCard_2 z s')).2.1 a s
+  obtain ⟨a', s'⟩ := (argumentInProof_481 _ D.L l _ ⟨_, D.mem⟩ (adjugateMatrix_3 h')).1
+  obtain ⟨q, -, rfl⟩ := ((argumentInProof_481 _ D.L l _ ⟨_, D.mem⟩ (adjugateMatrix_3 h)).2 a' (subEqCard_2 z s')).2.1 a s
   rw [mulVec_smul]
   exact Submodule.smul_mem _ _ (addMembership_11 w h' s')
 theorem normBoundInProof_37 {j : ℕ} (h : ∀ u, DualCondition C k y u → ∃ N, 0 < N ∧ l ^ j ∣ N ∧ expSym N (u N) 1) (m : g ∈ subfieldOneMem l C k y) (p q) :

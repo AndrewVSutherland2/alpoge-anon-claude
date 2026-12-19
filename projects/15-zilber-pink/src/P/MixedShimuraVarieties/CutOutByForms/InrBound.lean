@@ -4,15 +4,15 @@ import P.MixedShimuraVarieties.CutOutByForms.CenterInvariant
 
 set_option autoImplicit false
 noncomputable section
-namespace MixedShimuraBounds.IsSaturatedImpl
+namespace MixedShimuraBounds.UnipotentReduction
 open PureShimura MixedShimura Set
 open SubdomainZilberPink.DiffContDiffOnDifferentiableOnData (wSubsetX dimIdentity_2 monotoneIdentity monotoneInclusion closedConditionIdentity)
 
 theorem inrBound (a : SubmoduleFrameSubalgebraEmbGraphData) (sumMemMap : SubMembershipIsFormCondition) (boundedDegreePolynomial : SubringBaseCondition) (l1 : LieMinpolyIdentityCondition) (emb : MinpolyIdentityFinrankCondition) (autInProof : IsAlgClosedDenCondition) (uniformBounds_19 : RangeAdjoinCondition) (aut : MixedShimura.SubfieldCountableCondition) (psImpl : ClosedFormsCondition) (grp : AddSubgroupMatrixCondition)
-    (valFderiv : AddSubgroupMatrixCondition_3) (evalGt : InfinitePlaceClosedCondition) (mvPolynomialEqAeval_2 : ClosedConditionFormsCondition) (mod : ModelSubmoduleSubmoduleCondition) (alg : MatrixOptCondition) (fderivGt : InfinitePlaceModelCondition) : IsAlgClosedIntermediateField := fun n D μ₀ p Γ C a' h V v => by
+    (valFderiv : AddSubgroupMatrixCondition_3) (argumentInProof_465 : InfinitePlaceClosedCondition) (mvPolynomialEqAeval_2 : ClosedConditionFormsCondition) (mod : ModelSubmoduleSubmoduleCondition) (alg : MatrixOptCondition) (fderivGt : InfinitePlaceModelCondition) : IsAlgClosedIntermediateField := fun n D μ₀ p Γ C a' h V v => by
   have c := SeparatingForms.ofRealIdentity uniformBounds_19 aut p
   have n1 := a.G.f.submoduleMatrix_13
-  obtain ⟨Γ₀, a₀, n₁, n₀, k, du⟩ := closedConditionEqDim a sumMemMap boundedDegreePolynomial l1 emb autInProof psImpl grp valFderiv evalGt mod alg fderivGt p
+  obtain ⟨Γ₀, a₀, n₁, n₀, k, du⟩ := closedConditionEqDim a sumMemMap boundedDegreePolynomial l1 emb autInProof psImpl grp valFderiv argumentInProof_465 mod alg fderivGt p
   obtain ⟨Λ, l, b, nm⟩ := (aut _ D μ₀ p).2.2 Γ Γ₀ a' a₀
   have c₁ := mvPolynomialInProof_2.valuationIdentity_6 aut psImpl p a₀ b (l.trans inf_le_right) nm
   have c₁' := mvPolynomialInProof_2.valuationIdentity_6 aut psImpl p a' b (l.trans inf_le_left) nm
@@ -44,4 +44,4 @@ theorem inrBound (a : SubmoduleFrameSubalgebraEmbGraphData) (sumMemMap : SubMemb
   exact ⟨_, cutOutInWeight_4 c z1Impl, ⟨o.1, wInclusion_8 (o.2.1.trans elimInr_10) (mvPolynomialInProof_2.oneMemMatrix ((st W).1 o.1.1).2) z2Impl.1.2⟩,
     fun Y y l => z2Impl.2 ⟨valuationLeCard c a' y.1, y.2.trans zInclusion_3⟩ l⟩
 
-end MixedShimuraBounds.IsSaturatedImpl
+end MixedShimuraBounds.UnipotentReduction

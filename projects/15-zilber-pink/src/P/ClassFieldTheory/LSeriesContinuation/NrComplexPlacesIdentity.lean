@@ -3,7 +3,7 @@ import P.ClassFieldTheory.LSeriesContinuation.ExpConjIdentity
 import P.ClassFieldTheory.LSeriesContinuation.ExpIdentity
 import P.ClassFieldTheory.LSeriesContinuation.ExpIdentity2
 
-namespace DeductionImpl.LSeriesContinuation.AddSubmonoidIsFormCondition
+namespace ClassFieldTheory.LSeriesContinuation.AddSubmonoidIsFormCondition
 
 open NumberField NumberField.InfinitePlace NumberField.mixedEmbedding Complex MeasureTheory
 
@@ -124,4 +124,4 @@ theorem nrComplexPlacesIdentity (A : Finset {v : InfinitePlace K // v.IsReal})
   simp only [Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ, nrComplexPlaces]
   ring
 
-end DeductionImpl.LSeriesContinuation.AddSubmonoidIsFormCondition
+end ClassFieldTheory.LSeriesContinuation.AddSubmonoidIsFormCondition

@@ -1,7 +1,7 @@
 module
 public import P.ResidueGeometry.PrimeErrorTerms.Exact
 public import P.ResidueGeometry.PrimeErrorTerms.ResAtTop
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.TowerConstants
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.DigitLevelRules
 import P.ResidueGeometry.LiftingModels.PrimeLeIcc
 import P.ResidueGeometry.PrimeErrorTerms.ExistsAlgebraicClosureZMod
 import P.Framework.PrimePowerFiltrations.GoodRuleTowers.DropMaps
@@ -68,10 +68,10 @@ private theorem lamGamSubmodule [W.IsDense] {D : PrimeDigitModel W} (S : PrimePo
     LamSubmoduleCondition 𝒥 := by
   intro hNeInProof hI lam hl
   have ok := gamSubmodule h hNeInProof hI hl
-  obtain ⟨zilberPinkHeightsIdentity, subringMembership_3, isOpenMemTarget⟩ := measurePrimeIdentity_4 h hl
+  obtain ⟨argumentInProof_168, subringMembership_3, argumentInProof_479⟩ := measurePrimeIdentity_4 h hl
   have zeta := S.lamInProof_3 (n := n) ok.pf ok.le
   have exact := S.exact isOpenSubmodule (submoduleInclusion hI) ok n
-  rw [submoduleInProof_132, zilberPinkHeightsIdentity] at zeta exact
+  rw [submoduleInProof_132, argumentInProof_168] at zeta exact
   rw [subringMembership_3] at zeta
   refine ⟨_, zeta, exact, fun E a hE => ?_⟩
   have link : ∀ (l : Λ) (j : Fin n) E, IsUniformLocal E → 𝒥.comb (fun _ : Unit => E)
@@ -80,17 +80,17 @@ private theorem lamGamSubmodule [W.IsDense] {D : PrimeDigitModel W} (S : PrimePo
     exact (S.link η l (h.par l l.2) (hI l l.2) (L l) _ _ (PrimeCharPCondition_3.polynomialIdentity_4 j.2 hE)).symm
   have steps : IsWindowRangeWeight p (∑ l ∈ Λ, (lo η l).toNNReal • windowIndicator η l) := IsWindowRangeWeight.mprInProof fun l hl => (filterIndicatorBase (hI l hl)).smul _
   rw [S.toNNRealIdentity_5 hI 𝒥 link hE a]
-  exact (S.distLeSum ok.pf steps hE a).trans (mul_le_mul_of_nonneg_left isOpenMemTarget (by positivity))
+  exact (S.distLeSum ok.pf steps hE a).trans (mul_le_mul_of_nonneg_left argumentInProof_479 (by positivity))
 
 private theorem LamSubmoduleCondition.evalEqZero_2 (c : Core W) {𝒥 : ExpSymSubmoduleValuationSubringData c.W' n η Λ} (h : LamSubmoduleCondition 𝒥) {zetaInProof_4 : ExpSymSubmoduleValuationSubringData W n η Λ}
     (e : ∀ {σ : Type} [Fintype σ] (E : σ → MixedSampleSpace → ZMod (p ^ n)) a, zetaInProof_4.comb E a = c.evalEqZero_2 (𝒥.comb E a)) :
     LamSubmoduleCondition zetaInProof_4 := by
   intro hNeInProof hI lam hl
-  obtain ⟨ζ, zeta, exact, isOpenMemTarget⟩ := h hNeInProof hI lam hl
+  obtain ⟨ζ, zeta, exact, argumentInProof_479⟩ := h hNeInProof hI lam hl
   refine ⟨backInProof c ζ, smulGram c zeta, exact.evalEqZero_2 c, fun E a hE => ?_⟩
   have tendstoGtElimDistinct : Ultralimits.tendstoGtElimDistinct zetaInProof_4 E a = c.evalEqZero_2 (Ultralimits.tendstoGtElimDistinct 𝒥 E a) := e _ _
   rw [tendstoGtElimDistinct]
-  exact (congrArg (· ^ 2) (c.isometryInProof.dist_eq _ _)).trans_le (isOpenMemTarget E a hE)
+  exact (congrArg (· ^ 2) (c.isometryInProof.dist_eq _ _)).trans_le (argumentInProof_479 E a hE)
 
 open Classical in
 theorem combEqAdd_3 (W : ResidueGaussianGeometry p) (n : ℕ) (η : ℝ) (Λ : Finset ℝ) (h0 : 0 < η) (h4 : η < 1 / 4)

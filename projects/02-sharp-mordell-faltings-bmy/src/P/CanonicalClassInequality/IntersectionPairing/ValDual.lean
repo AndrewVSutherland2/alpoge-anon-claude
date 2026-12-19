@@ -18,7 +18,7 @@ theorem valDual
   have hInter_41 : PermEquivPermData := hfAckBound k
   have hInter_21 : ArithmeticInterCondition := hGRangeBound k l hInter_41
   have hInter_9 : SumAevalIffCondition := hsDerivationIdentity k l finInfLeD hInter_30 hInter_5 hInter_21
-  have hSupportHouseLeDegree : QuantitativeImpl := hsMean k finInfLeD arithmeticAbelianHeights_38 hInter_9
+  have hSupportHouseLeDegree : DivisorHeightBound := hsMean k finInfLeD arithmeticAbelianHeights_38 hInter_9
   have interInProof_4 : IdealBirationalCondition := mvPolynomialEval_19
   have dualInProof_83 : CharZeroIntermediateFieldCondition := derivationIdentityAtlas k l finInfLeD hInter_30
   have hCompInProof_13 : MatrixIsSymmHermiteHermiteData := infiniteInProof_3 k finInfLeD interInProof_4 dualInProof_83

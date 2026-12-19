@@ -7,7 +7,7 @@ set_option autoImplicit false
 noncomputable section
 namespace MixedSiegelBounds.K
 open MvPolynomial Finset SiegelModularVarieties SiegelModularVarieties.IntegralClosureBounds SubmoduleDimCondition.submoduleSubmodule_2
-open SiegelOptimalBounds (ContainsSpecialLinearImpl E)
+open SiegelOptimalBounds (IsLarge E)
 open OptimalSubvarieties (Ox)
 open SiegelModularVarieties.SequenceOfBlowupsCondition (matrixInProof_34)
 open DimFinrankCondition_2 (aevalLeMul)
@@ -55,7 +55,7 @@ theorem coeffEqSupport [Algebra ℂ L] [Fintype κ] {S : κ → ℂ} {R : ℕ} (
   rw [map_sub, aeval_X, aeval_C, sub_eq_zero] at this
   exact hc.symm.trans (congrArg _ this.symm)
 
-theorem aevalEqZero_47 (cut : SiegelOptimalBounds.Q.ContainsSpecialLinearCardCondition_19) [Fintype κ] (S : κ → ℂ) {R : ℕ} (hR : ContainsSpecialLinearImpl R) (hκ : Fintype.card κ ≤ R)
+theorem aevalEqZero_47 (cut : SiegelOptimalBounds.Q.ContainsSpecialLinearCardCondition_19) [Fintype κ] (S : κ → ℂ) {R : ℕ} (hR : IsLarge R) (hκ : Fintype.card κ ≤ R)
     (h : ∀ (L : Type) [Field L] [CharZero L] [Algebra ℂ L] (y : κ → L), intermediateFieldInProof R S y → aevalLeMul ℚ y ≤ aevalLeMul ℚ S) :
     ∃ 𝓔 : Finset (MvPolynomial κ ℤ), (∀ f ∈ 𝓔, submoduleInProof_10 f (E 5 (E 2 R)) (2 ^ E 5 (E 2 R)) ∧ aeval S f = 0) ∧
       ∀ x : κ → ℂ, (∀ f ∈ 𝓔, aeval x f = 0) → ∀ f : MvPolynomial κ ℤ, aeval S f = 0 → aeval x f = 0 := by

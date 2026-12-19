@@ -13,8 +13,8 @@ def SubgroupZModMemPtsCondition_2 : Prop := AdelicGaloisAction.UniformBoundsCond
 def CardConditionCondition_5 : Prop := ∀ g, SiegelModularVarieties.PrimesPminLogPminData fun M => 3 ∣ M → ∀ L M', 0 < L → M ∣ L → 0 < M' → M ∣ M' → ∀ r (B : SubmoduleFinAttributeCandData g) (κ κ' : Type) [Fintype κ] [Fintype κ']
   (θ : MatrixMvPolynomialCondition B.D.n ℝ → κ → ℂ) (θ' : MatrixMvPolynomialCondition B.D.n ℝ → κ' → ℂ) 𝒯 finiteSet, B.D.Base M θ 𝒯 → B.D.Base M' θ' finiteSet → ∀ W,
     SiegelModularVarieties.F.ClosedImpl (B.X r) (isHomogeneousIdentity (intermediateFieldIdentity (OptimalSubvarieties.co M) θ)) W ↔ SiegelModularVarieties.F.ClosedImpl (B.X r) (isHomogeneousIdentity (intermediateFieldIdentity (OptimalSubvarieties.co L) θ')) W ∧ fixedFieldMemIcc M W = W
-def ClosedFormsCondition_3 : Prop := ValuationSubringIsTranscendenc fun _ D μ₀ => ∀ Γ W, DimCondition D μ₀ Γ → (SiegelModularVarieties.F.ClosedImpl (hermitianDomain D μ₀) (forms D μ₀ Γ) W ↔
-  SiegelModularVarieties.F.ClosedImpl (hermitianDomain D μ₀) (forms D.numberFieldEqOne μ₀ Γ) W ∧ OptimalSubvarieties.isGaloisLeFinrank (Eqv D Γ) W = W)
+def ClosedFormsCondition_3 : Prop := ValuationSubringIsTranscendenc fun _ D μ₀ => ∀ Γ W, Arithmetic D μ₀ Γ → (SiegelModularVarieties.F.ClosedImpl (hermitianDomain D μ₀) (forms D μ₀ Γ) W ↔
+  SiegelModularVarieties.F.ClosedImpl (hermitianDomain D μ₀) (forms D.numberFieldEqOne μ₀ Γ) W ∧ OptimalSubvarieties.hull (Eqv D Γ) W = W)
 def SubMembershipValuationPrimes : Prop := ∀ (D : Dt) y, ∀ γ ∈ D.subMembership 3, (∀ (n : ℕ) (x : Fin n → FlipCondition D.n ℤ) V, D.valuationPrimes V y → MonodromyBounds.Stab (MonodromyBounds.Dd y y) (Set.range x) →
     (∀ a ∈ D.pp y, a ∈ submoduleInProof_2 V ↔ ∀ z : FlipCondition D.n ℝ, (∀ i, Commute (MonodromyBounds.spanInsert (x i)) z) → MonodromyBounds.Dd a a z = 0) →
     (∀ i, MonodromyBounds.spanInsert (γ.1 * x i * (γ⁻¹).1) ∈ MonodromyBounds.submoduleInProof_67 (Set.range x)) → V.map (algebraMapIffMul γ).mulVecLin = V) ∧

@@ -7,16 +7,16 @@ open SmoothHypersurfaces SmoothHypersurfaces.Hodge
 namespace ProjectiveVarieties.Hodge
 
 theorem strTopIdentityMap : ProjectiveVarietiesCondition_7 → GrpOverSubmoduleCondition → SubmoduleCompletionGrpOverCondition → SubmoduleCompletionGrpOverCondition_2 → CompletionFinrankCondition := by
-  intro inlEqX subringEqMatrix str bindEqAdd S _ _ P hP r b ⟨hb, sp⟩
+  intro inlEqX subringEqMatrix str argumentInProof_452 S _ _ P hP r b ⟨hb, sp⟩
   obtain ⟨isNonarchimedeanFactorial, e, e', -, -, -, heightLeExp, -, -, -, -, -, -, -, -, ad, -⟩ := subringEqMatrix S P hP.1
   obtain ⟨s1, s2⟩ := str S P hP
-  have topIdentity_2 := bindEqAdd S P hP
+  have topIdentity_2 := argumentInProof_452 S P hP
   have ddImpl : InrInlCondition_2 P.d P.d' := fun u v => by
     rw [e', LinearMap.add_apply, inner_add_right, ← isNonarchimedeanFactorial.kahlerInProof_2 u v, ← isNonarchimedeanFactorial.adj u v, ← inner_add_left]
     exact congrArg (⟪·, v⟫_ℂ) (LinearMap.congr_fun e u)
-  have submoduleInProof_8 : ∀ y ∈ P.vanishingIdealIff, ∀ i, y.completion (b i) ∈ Submodule.span ℂ (Set.range b) := fun y m i =>
+  have argumentInProof_510 : ∀ y ∈ P.vanishingIdealIff, ∀ i, y.completion (b i) ∈ Submodule.span ℂ (Set.range b) := fun y m i =>
     sp.ge (s2 y m _ (sp.le (Submodule.subset_span ⟨i, rfl⟩)))
-  have mu := fun y (m : y ∈ P.vanishingIdealIff) => (ad y m).elim fun y' h => SubmoduleSpanCondition_5.mul hb (y := y) (y' := y') h.2.symm (submoduleInProof_8 y m) (submoduleInProof_8 y' h.1) (matrixInProof_100 b) fun _ => rfl
+  have mu := fun y (m : y ∈ P.vanishingIdealIff) => (ad y m).elim fun y' h => SubmoduleSpanCondition_5.mul hb (y := y) (y' := y') h.2.symm (argumentInProof_510 y m) (argumentInProof_510 y' h.1) (matrixInProof_100 b) fun _ => rfl
   have m1 : matrixInProof_100 b 1 = 1 := Matrix.ext fun i j => (congrArg (⟪b i, ·⟫_ℂ) (SubmoduleSpanCondition_5.completionEqU_2 (b j))).trans (orthonormal_iff_ite.1 hb i j)
   have subsetAdjoinInlMem : P.N ∈ P.vanishingIdealIff := Algebra.subset_adjoin (Or.inl rfl)
   have matrixInProof_89 : P.L ∈ P.vanishingIdealIff := Algebra.subset_adjoin (Or.inr (Or.inl rfl))
@@ -31,8 +31,8 @@ theorem strTopIdentityMap : ProjectiveVarietiesCondition_7 → GrpOverSubmoduleC
     obtain ⟨s, h1, h2⟩ := (s1 k).1.1 (sp.le m)
     exact ⟨s, h1, ⟨h2 _ (by simp), h2 _ (by simp)⟩, h2 _ (by simp), h2 _ (by simp)⟩
   have mvPolynomialInProof_9 : ∀ X ∈ [(P.d, P.d'), (P.endInProof_2, P.endInProof_11), (P.grpOver, P.endInProof_8)], ∀ a ∈ (Submodule.span ℂ (Set.range b))ᗮ, NormedAddCommGroupInnerProductData.NegZeroBoxCondition X.2 a →
-      ∃ s : ℕ → S, Tendsto (fun j => ((X.1 (s j) : S) : Completion S)) atTop (𝓝 a) := fun X m a measureInProof_2 p => by
-    obtain ⟨u, -, s, -, h⟩ := topIdentity_2 a (sp ▸ measureInProof_2) X m p
+      ∃ s : ℕ → S, Tendsto (fun j => ((X.1 (s j) : S) : Completion S)) atTop (𝓝 a) := fun X m a argumentInProof_487 p => by
+    obtain ⟨u, -, s, -, h⟩ := topIdentity_2 a (sp ▸ argumentInProof_487) X m p
     exact ⟨s, h⟩
   refine ⟨?_, m1, mu, fun x x' h => Matrix.ext fun i j => (SubmoduleSpanCondition_5.completionIdentity_6 h (b i) (b j)).symm.trans (inner_conj_symm _ _).symm, ?_, ?_,
     ⟨?_, wt _ _ hP.1.sl.hL, wt _ _ hP.1.sl.hΛ, ?_⟩, fun u => ?_, fun x β => SubmoduleSpanCondition_5.bound hb _ _ (SubmoduleSpanCondition_5.completionLeNorm x) β, ?_, fun s z t => ⟨SubmoduleSpanCondition_5.completionEqZero ddImpl ?_, SubmoduleSpanCondition_5.completionEqZero ddImpl.symm z⟩⟩

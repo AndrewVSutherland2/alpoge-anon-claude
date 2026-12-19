@@ -17,19 +17,19 @@ private lemma algOfSize {τ K : Type} [CommRing K] {y : τ → K} {x : K} {g g' 
   obtain ⟨H, hH, hb, hz⟩ := hx
   exact ⟨H, hH, boundedDegree h hb, hz⟩
 
-private lemma mulLePow_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b ≤ G b :=
+private lemma mulLePow_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b :=
   ((Nat.le_add_right b 2).trans (Nat.le_self_pow (by omega) _)).trans (hG.2 b)
 
-private lemma powBoundInProof_6 {G : ℕ → ℕ} (hG : ValuationCondition G) {i j b b' : ℕ} (hij : i ≤ j)
+private lemma powBoundInProof_6 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j b b' : ℕ} (hij : i ≤ j)
     (hb : b ≤ b') : G^[i] b ≤ G^[j] b' :=
   (Function.monotone_iterate_of_id_le (mulLePow_3 hG) hij b).trans (hG.1.iterate j hb)
 
-private lemma powBoundInProof_321 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : (b + 1) * (b + 2) ≤ G b := by
+private lemma powBoundInProof_321 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : (b + 1) * (b + 2) ≤ G b := by
   refine le_trans ?_ (hG.2 b)
   calc (b + 1) * (b + 2) ≤ (b + 2) ^ 2 := by nlinarith
     _ ≤ (b + 2) ^ (b + 2) := Nat.pow_le_pow_right (by omega) (by omega)
 
-private lemma coeffInjective {G : ℕ → ℕ} (hG : ValuationCondition G) {a b d M : ℕ} (ha : a ≤ b * M) (hb : b ≤ M)
+private lemma coeffInjective {G : ℕ → ℕ} (hG : IsGrowthFunction G) {a b d M : ℕ} (ha : a ≤ b * M) (hb : b ≤ M)
     (hd : d ≤ M) : a + b + b + d + 2 ≤ G M := by
   have := powBoundInProof_321 hG M
   have : b * M ≤ M * M := Nat.mul_le_mul_right _ hb
@@ -151,7 +151,7 @@ private lemma logBound_52 {K F β : Type} [Field K] [Field F] [Finite β] (z : P
   · rw [hvalImpl]; exact mul_le_mul_of_nonneg_right hb (v.nonneg _)
   · rw [hvalImpl]; exact mul_le_mul_of_nonneg_right (hb' hna) (v.nonneg _)
 
-private lemma algOfSize_20 {G : ℕ → ℕ} (hG : ValuationCondition G) (hS : SizeCalculus.ModelCondition G) (ofSymmApply : DerivationSizedCondition G)
+private lemma algOfSize_20 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hS : SizeCalculus.ModelCondition G) (ofSymmApply : DerivationSizedCondition G)
     {g : ℕ} {X : FieldCharZeroCharZeroContractionData} {τ γ μ : Type} [Fintype τ] [Fintype γ] [Fintype μ] {y : τ → X.K}
     {c : γ → X.K} {w : μ → X.K} (hX : SizedImpl g X y c w) {m : ℕ} (j : Fin m → γ)
     (hbasis : IsTranscendenceBasis ℚ (Sum.elim (c ∘ j) X.T)) {x₀ : X.K} (hx₀ : AlgOfSize g y x₀)
@@ -214,19 +214,19 @@ theorem liftCondition_7 : LiftCondition_56 := by
       ⟨by rw [valuationEqOne]; exact one_ne_zero, fun _ _ _ _ a => isEmptyElim a⟩⟩
   obtain ⟨k, m, e, δ, ψ, j, hψ, hbasis, hδ, hcon⟩ := hGG X γ c hX.base K₀ hLowIdentity_8 ι n aevalEqPolynomial T₀ hT
   have hG := hL.1
-  set subMembership : ℕ → ℕ := fun i => G^[i] (2 * g)
-  have subMembershipIdentity_3 : ∀ i, G (subMembership i) = subMembership (i + 1) := fun i =>
+  set argumentInProof_508 : ℕ → ℕ := fun i => G^[i] (2 * g)
+  have subMembershipIdentity_3 : ∀ i, G (argumentInProof_508 i) = argumentInProof_508 (i + 1) := fun i =>
     (Function.iterate_succ_apply' G i _).symm
-  have supportedBound : ∀ {i i'}, i ≤ i' → subMembership i ≤ subMembership i' := fun h => powBoundInProof_6 hG h le_rfl
+  have supportedBound : ∀ {i i'}, i ≤ i' → argumentInProof_508 i ≤ argumentInProof_508 i' := fun h => powBoundInProof_6 hG h le_rfl
   have two_le : 2 * g ≤ G g := by
     refine le_trans ?_ (hG.2 g)
     calc 2 * g ≤ (g + 2) ^ 2 := by nlinarith
       _ ≤ (g + 2) ^ (g + 2) := Nat.pow_le_pow_right (by omega) (by omega)
-  have subMembershipEqZero : subMembership 0 = 2 * g := rfl
-  have pow_le : (g + 2) ^ (g + 2) ≤ subMembership 1 :=
+  have subMembershipEqZero : argumentInProof_508 0 = 2 * g := rfl
+  have pow_le : (g + 2) ^ (g + 2) ≤ argumentInProof_508 1 :=
     (hG.2 g).trans ((hG.1 (by omega : g ≤ 2 * g)).trans_eq (Function.iterate_one G ▸ rfl))
-  have subMembershipLePow : ∀ i ≤ 98, subMembership i ≤ G' g := fun i hi =>
-    calc subMembership i = G^[i] (2 * g) := rfl
+  have subMembershipLePow : ∀ i ≤ 98, argumentInProof_508 i ≤ G' g := fun i hi =>
+    calc argumentInProof_508 i = G^[i] (2 * g) := rfl
       _ ≤ G^[i] (G g) := hG.1.iterate i two_le
       _ = G^[i + 1] g := (Function.iterate_succ_apply G i g).symm
       _ ≤ G^[99] g := powBoundInProof_6 hG (by omega) le_rfl
@@ -234,23 +234,23 @@ theorem liftCondition_7 : LiftCondition_56 := by
   have hCardLeIdentity := hX.card_le
   have hs : X.s ≤ g := by omega
   have hng : n ≤ g := by omega
-  have hgl : ∀ i, g ≤ subMembership i := fun i => (show g ≤ subMembership 0 by omega).trans (supportedBound (Nat.zero_le i))
+  have hgl : ∀ i, g ≤ argumentInProof_508 i := fun i => (show g ≤ argumentInProof_508 0 by omega).trans (supportedBound (Nat.zero_le i))
   let E : FieldCharZeroCharZeroQuotData := { K := X.K, τ := τ, y := y, indep := hX.indep }
-  have hupImpl : ∀ {i i' : ℕ} {x : X.K}, i ≤ i' → AlgOfSize (subMembership i) y x → AlgOfSize (subMembership i') y x :=
+  have hupImpl : ∀ {i i' : ℕ} {x : X.K}, i ≤ i' → AlgOfSize (argumentInProof_508 i) y x → AlgOfSize (argumentInProof_508 i') y x :=
     fun h => algOfSize (supportedBound h)
-  have hg : ∀ i {x : X.K}, AlgOfSize g y x → AlgOfSize (subMembership i) y x := fun i =>
+  have hg : ∀ i {x : X.K}, AlgOfSize g y x → AlgOfSize (argumentInProof_508 i) y x := fun i =>
     algOfSize (hgl i)
-  have hmul : ∀ i {x x' : X.K}, AlgOfSize (subMembership i) y x → AlgOfSize (subMembership i) y x' →
-      AlgOfSize (subMembership (i + 1)) y (x * x') := fun i {x x'} hx hx' => by
-    rw [← subMembershipIdentity_3]; exact (hS.1 E (subMembership i) x x' hx hx').2.1
-  have hinv : ∀ i {x : X.K}, AlgOfSize (subMembership i) y x → AlgOfSize (subMembership (i + 1)) y x⁻¹ :=
-    fun i {x} hx => by rw [← subMembershipIdentity_3]; exact (hS.1 E (subMembership i) x x hx hx).2.2.2.1
-  have hdetImpl : ∀ i {ι : Type} [Fintype ι] [DecidableEq ι] (M : Matrix ι ι X.K), card ι ≤ subMembership i →
-      (∀ a b, AlgOfSize (subMembership i) y (M a b)) → AlgOfSize (subMembership (i + 1)) y M.det :=
-    fun i ι _ _ M hc hM => by rw [← subMembershipIdentity_3]; exact (hS.2.1 E (subMembership i) ι).2 M hc hM
+  have hmul : ∀ i {x x' : X.K}, AlgOfSize (argumentInProof_508 i) y x → AlgOfSize (argumentInProof_508 i) y x' →
+      AlgOfSize (argumentInProof_508 (i + 1)) y (x * x') := fun i {x x'} hx hx' => by
+    rw [← subMembershipIdentity_3]; exact (hS.1 E (argumentInProof_508 i) x x' hx hx').2.1
+  have hinv : ∀ i {x : X.K}, AlgOfSize (argumentInProof_508 i) y x → AlgOfSize (argumentInProof_508 (i + 1)) y x⁻¹ :=
+    fun i {x} hx => by rw [← subMembershipIdentity_3]; exact (hS.1 E (argumentInProof_508 i) x x hx hx).2.2.2.1
+  have hdetImpl : ∀ i {ι : Type} [Fintype ι] [DecidableEq ι] (M : Matrix ι ι X.K), card ι ≤ argumentInProof_508 i →
+      (∀ a b, AlgOfSize (argumentInProof_508 i) y (M a b)) → AlgOfSize (argumentInProof_508 (i + 1)) y M.det :=
+    fun i ι _ _ M hc hM => by rw [← subMembershipIdentity_3]; exact (hS.2.1 E (argumentInProof_508 i) ι).2 M hc hM
   have hdx : ∀ d : Derivation ℚ X.K X.K, (∀ b, d (c (j b)) = 0 ∨ d (c (j b)) = 1) →
       (∀ i, d (X.T i) = 0 ∨ d (X.T i) = 1) → ∀ x, AlgOfSize g y x →
-        AlgOfSize (subMembership 4) y (d x / x) := fun d hc argumentInProof x hx =>
+        AlgOfSize (argumentInProof_508 4) y (d x / x) := fun d hc argumentInProof x hx =>
     algOfSize_20 hG hS ofSymmApply hX j hbasis (hJImpl a₀).2 d hc argumentInProof hx
   have hallImpl : ∀ l : Fin k ⊕ Fin X.s,
       (∀ b, Sum.elim δ X.D l (c (j b)) = 0 ∨ Sum.elim δ X.D l (c (j b)) = 1) ∧
@@ -266,23 +266,23 @@ theorem liftCondition_7 : LiftCondition_56 := by
   let β := Fin X.s → Fin k ⊕ Fin X.s
   let singleMemSubmodule : B → β → X.K := fun a b => DerivationCharZeroTheory.matrixDet X.D (ξ a ∘ b)
   have hknImpl : card (Fin k ⊕ Fin X.s) = n := by simpa using Fintype.card_congr e
-  have hfull : ∀ a, AlgOfSize (subMembership 5) y (full a) := fun a =>
+  have hfull : ∀ a, AlgOfSize (argumentInProof_508 5) y (full a) := fun a =>
     hdetImpl 4 _ (by rw [hknImpl]; exact hng.trans (hgl 4))
       fun i l => hdx _ (hallImpl l).1 (hallImpl l).2 _ (hu a (e i))
-  have hAlgOfSizeIdentity_67 : ∀ a b, AlgOfSize (subMembership 5) y (singleMemSubmodule a b) := fun a b =>
+  have hAlgOfSizeIdentity_67 : ∀ a b, AlgOfSize (argumentInProof_508 5) y (singleMemSubmodule a b) := fun a b =>
     hdetImpl 4 _ (by simpa using hs.trans (hgl 4))
       fun i l => hdx _ (hallImpl (.inr l)).1 (hallImpl (.inr l)).2 _ (hu a (e (b i)))
   have hIndexNeSubgroup : ∀ a, ι (matrixDet_2 aevalEqPolynomial (u a)) ≠ 0 := fun a => (map_ne_zero ι).mpr (hJImpl a).1
   have hFullEqMatrixDet : ∀ a, full a = ψ * ι (matrixDet_2 aevalEqPolynomial (u a)) := fun a => by
     rw [matrixDetIdentity_8]; exact hcon (u a)
-  have hψs : AlgOfSize (subMembership 6) y ψ := by
+  have hψs : AlgOfSize (argumentInProof_508 6) y ψ := by
     have : ψ = full a₀ * (ι (matrixDet_2 aevalEqPolynomial (u a₀)))⁻¹ := by
       rw [hFullEqMatrixDet, mul_inv_cancel_right₀ (hIndexNeSubgroup a₀)]
     rw [this]
     exact hmul 5 (hfull a₀) (hinv 4 (hg 4 (hJImpl a₀).2))
-  have injectiveInProof_268 : AlgOfSize (subMembership 7) y ψ⁻¹ := hinv 6 hψs
-  have hquot : ∀ {x x' : X.K}, AlgOfSize (subMembership 5) y x → AlgOfSize (subMembership 5) y x' →
-      AlgOfSize (subMembership 7) y (x / x') := fun hx hx' => by
+  have injectiveInProof_268 : AlgOfSize (argumentInProof_508 7) y ψ⁻¹ := hinv 6 hψs
+  have hquot : ∀ {x x' : X.K}, AlgOfSize (argumentInProof_508 5) y x → AlgOfSize (argumentInProof_508 5) y x' →
+      AlgOfSize (argumentInProof_508 7) y (x / x') := fun hx hx' => by
     rw [div_eq_mul_inv]; exact hmul 6 (hupImpl (by norm_num) hx) (hinv 5 hx')
   have hβ : card β = n ^ X.s := by simp only [β, Fintype.card_fun, hknImpl, Fintype.card_fin]
   have hP : card (B × β) ≤ (g + 2) ^ (g + 2) := by
@@ -291,13 +291,13 @@ theorem liftCondition_7 : LiftCondition_56 := by
           Nat.mul_le_mul (by omega) (Nat.pow_le_pow_left (by omega) _)
       _ = (g + 2) ^ (X.s + 1) := by ring
       _ ≤ (g + 2) ^ (g + 2) := Nat.pow_le_pow_right (by omega) (by omega)
-  have naturalInProof_35 : card (B × β) ≤ subMembership 7 := hP.trans (pow_le.trans (supportedBound (by norm_num)))
-  have hCardEqCardLeOfSurjective : card β ≤ subMembership 7 := (Fintype.card_le_of_surjective Prod.snd
+  have naturalInProof_35 : card (B × β) ≤ argumentInProof_508 7 := hP.trans (pow_le.trans (supportedBound (by norm_num)))
+  have hCardEqCardLeOfSurjective : card β ≤ argumentInProof_508 7 := (Fintype.card_le_of_surjective Prod.snd
     fun b => ⟨(a₀, b), rfl⟩).trans naturalInProof_35
-  have hcF : E.FamImpl (subMembership 7) c := ⟨(by omega : card τ ≤ g).trans (hgl 7),
+  have hcF : E.FamImpl (argumentInProof_508 7) c := ⟨(by omega : card τ ≤ g).trans (hgl 7),
     (by omega : card γ ≤ g).trans (hgl 7), fun l => hg 7 (hX.size.1 l)⟩
   choose Sf hSfLeMul hAbsoluteValue_5 hSb using fun p : B × β =>
-    existsGenPoint hR E (subMembership 7) c (fun b => singleMemSubmodule p.1 b / singleMemSubmodule p.1 p.2) (full p.1 / singleMemSubmodule p.1 p.2)
+    existsGenPoint hR E (argumentInProof_508 7) c (fun b => singleMemSubmodule p.1 b / singleMemSubmodule p.1 p.2) (full p.1 / singleMemSubmodule p.1 p.2)
       (singleMemSubmodule p.1 p.2 ≠ 0) hcF ⟨(by omega : card τ ≤ g).trans (hgl 7), hCardEqCardLeOfSurjective,
         fun b => hquot (hAlgOfSizeIdentity_67 p.1 b) (hAlgOfSizeIdentity_67 p.1 p.2)⟩ (hquot (hfull p.1) (hAlgOfSizeIdentity_67 p.1 p.2))
       fun h => hX.base ▸ fullInProof_8 X.K X.κ X.fg k X.s δ X.D (fun a => (hδ a).1)
@@ -312,11 +312,11 @@ theorem liftCondition_7 : LiftCondition_56 := by
     simp only [𝒢, Finset.mem_union, Finset.mem_insert, Finset.mem_singleton]
     tauto
   refine ⟨ψ, univBiUnion_4, 𝒢, ⟨?_, ?_⟩, ?_, fun x hx => hByIdentity_666 x (.inl hx), ?_⟩
-  · have hCardEqBy_38 : univBiUnion_4.card ≤ card (B × β) * subMembership 8 := by
+  · have hCardEqBy_38 : univBiUnion_4.card ≤ card (B × β) * argumentInProof_508 8 := by
       refine Finset.card_biUnion_le.trans ?_
-      calc ∑ p, (Sf p).card ≤ ∑ _p : B × β, subMembership 8 :=
+      calc ∑ p, (Sf p).card ≤ ∑ _p : B × β, argumentInProof_508 8 :=
             Finset.sum_le_sum fun p _ => (subMembershipIdentity_3 7) ▸ (hSfLeMul p).1
-        _ = card (B × β) * subMembership 8 := by simp
+        _ = card (B × β) * argumentInProof_508 8 := by simp
     have e₁ : 𝒢.card ≤ (univBiUnion_4 ∪ i₁ ∪ i₂ ∪ i₃).card + ({ψ, ψ⁻¹} : Finset X.K).card :=
       Finset.card_union_le _ _
     have e₂ := Finset.card_union_le (univBiUnion_4 ∪ i₁ ∪ i₂) i₃
@@ -329,9 +329,9 @@ theorem liftCondition_7 : LiftCondition_56 := by
     have := coeffInjective hG hCardEqBy_38 (naturalInProof_35.trans (supportedBound (by norm_num)))
       ((by omega : card B ≤ g).trans (hgl 8))
     rw [subMembershipIdentity_3] at this
-    exact (by omega : 𝒢.card ≤ subMembership (8 + 1)).trans (subMembershipLePow 9 (by norm_num))
+    exact (by omega : 𝒢.card ≤ argumentInProof_508 (8 + 1)).trans (subMembershipLePow 9 (by norm_num))
   · intro x hx
-    have h8Impl : ∀ {x : X.K}, AlgOfSize (subMembership 8) y x → AlgOfSize (G' g) y x :=
+    have h8Impl : ∀ {x : X.K}, AlgOfSize (argumentInProof_508 8) y x → AlgOfSize (G' g) y x :=
       algOfSize (subMembershipLePow 8 (by norm_num))
     rcases Finset.mem_union.mp hx with hx | hx
     rotate_left
@@ -368,7 +368,7 @@ theorem liftCondition_7 : LiftCondition_56 := by
   have hNeInProof : full a ≠ 0 := by rw [hFullEqMatrixDet]; exact mul_ne_zero hψ (hIndexNeSubgroup a)
   obtain ⟨b₁, hb₁⟩ := hx'UInProof_2 X.K k X.s δ X.D (ξ a) hNeInProof
   have hfA : full a ∈ z.A := by rw [hFullEqMatrixDet]; exact z.A.mul_mem hpEq (locInProof_63 a)
-  obtain ⟨b₀, hv0Impl, hb, hb'⟩ := logBound_52 z v (G (subMembership 7)) r (full a) (singleMemSubmodule a) (hmAImpl a) hfA hb₁
+  obtain ⟨b₀, hv0Impl, hb, hb'⟩ := logBound_52 z v (G (argumentInProof_508 7)) r (full a) (singleMemSubmodule a) (hmAImpl a) hfA hb₁
     fun b₀ h0 hle => hSb (a, b₀) F z
       (fun x hx => hA (.inl (Finset.mem_biUnion.mpr ⟨(a, b₀), Finset.mem_univ _, hx⟩)))
       (fun b => by rw [div_eq_mul_inv]; exact z.A.mul_mem (hmAImpl a b).1 (hmAImpl a b₀).2)
@@ -377,7 +377,7 @@ theorem liftCondition_7 : LiftCondition_56 := by
   have hvalImpl : z.val ψ * z.val (ι (matrixDet_2 aevalEqPolynomial (u a))) = z.val (full a) := by
     rw [← algebraMapInProof_2 z hpEq (locInProof_63 a), hFullEqMatrixDet]
   have hlj : matrixDet_2 X.D (ι ∘ u a ∘ (e ∘ b₀)) = singleMemSubmodule a b₀ := matrixDetIdentity_8 _ _
-  have hMap_15 : (G (subMembership 7) : ℝ) ≤ G' g := by
+  have hMap_15 : (G (argumentInProof_508 7) : ℝ) ≤ G' g := by
     exact_mod_cast (subMembershipIdentity_3 7).trans_le (subMembershipLePow 8 (by norm_num))
   refine ⟨e ∘ b₀, by rw [hlj]; exact hv0Impl, ?_, fun hna => ?_⟩
   · rw [hlj, hvalImpl]

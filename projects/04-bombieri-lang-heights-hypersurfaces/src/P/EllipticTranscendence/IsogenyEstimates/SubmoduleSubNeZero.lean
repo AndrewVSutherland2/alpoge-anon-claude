@@ -15,12 +15,12 @@ open Polynomial
 noncomputable section
 
 theorem submoduleSubNeZero (h2b : IsogenyEstimates.V.SubmoduleCharZeroCondition_10) (h5 : IsogenyEstimates.V.ContainsSpecialLinearCardCondition_6) : IsogenyEstimates.V.SubmoduleCharZeroCondition_19 := by
-  intro submoduleInProof _ _ _ l hAlgebraMapNeZero hl1Impl C _ δ hδ
+  intro submoduleInProof _ _ _ l argumentInProof_405 hl1Impl C _ δ hδ
   have hLogEqLogNonneg_7 : l - 1 ≠ 0 := sub_ne_zero.mpr hl1Impl
   have hcard : 0 < Nat.card C := Nat.card_pos
   have hn : (IsogenyEstimates.valuationIdentity l C : submoduleInProof) ≠ 0 := Nat.cast_ne_zero.mpr hcard.ne'
   have hD2Impl : IsogenyEstimates.Q l C ^ 3 - IsogenyEstimates.R l C ^ 2 ≠ 0 := by
-    have h := h5 submoduleInProof l hAlgebraMapNeZero hl1Impl C
+    have h := h5 submoduleInProof l argumentInProof_405 hl1Impl C
     simpa [IsogenyEstimates.HasDerivAtCondition_2, IsogenyEstimates.charpolyCarrier_4, IsogenyEstimates.charpolyCarrier_3, IsogenyEstimates.elimGt] using h
   have extInProof_16 : IsogenyEstimates.R l C ^ 2 - IsogenyEstimates.Q l C ^ 3 ≠ 0 := by
     intro h; apply hD2Impl; linear_combination -h
@@ -40,7 +40,7 @@ theorem submoduleSubNeZero (h2b : IsogenyEstimates.V.SubmoduleCharZeroCondition_
   set F := algebraMap submoduleInProof[X] (RatFunc submoduleInProof) (IsogenyEstimates.f l) with hArgIdentity
   set hcoordEach := algebraMap submoduleInProof[X] (RatFunc submoduleInProof) (derivative (IsogenyEstimates.f l)) with hcoordEachAlgebraMap
   set X := IsogenyEstimates.V.ratFuncSubmodule_2 l C with hAlgebraMapEqEval
-  set submoduleRatFunc := IsogenyEstimates.submoduleRatFunc l C with ratFunc_100
+  set argumentInProof_511 := IsogenyEstimates.submoduleRatFunc l C with ratFunc_100
   set closedBallMembership : RatFunc submoduleInProof := ((IsogenyEstimates.valuationIdentity l C : ℕ) : RatFunc submoduleInProof) with ratFuncSubmodule_7
   have hRatFunc_8 : derivationRatFunc_2 x = 1 := ratFuncEqOne_3
   have hRatFunc_11 : existsFderivContDiff δ x = 0 := ratFuncEqZero_2 δ
@@ -59,10 +59,10 @@ theorem submoduleSubNeZero (h2b : IsogenyEstimates.V.SubmoduleCharZeroCondition_
     simpa using X_sub_C_ne_zero (1 : submoduleInProof)
   have hM : ∀ z, IsogenyEstimates.M l z = hcoordEach * z + 2 * F * derivationRatFunc_2 z := by
     intro z; rw [IsogenyEstimates.M, algebraMapSubmoduleEq]
-  have hV1 : X = x + ι (IsogenyEstimates.p l C) - (hcoordEach * submoduleRatFunc + 2 * F * derivationRatFunc_2 submoduleRatFunc) := by
+  have hV1 : X = x + ι (IsogenyEstimates.p l C) - (hcoordEach * argumentInProof_511 + 2 * F * derivationRatFunc_2 argumentInProof_511) := by
     rw [← hM]; exact IsogenyEstimates.V.submoduleToFinset_2 submoduleInProof l C
   have hV2 : F * derivationRatFunc_2 X ^ 2 = closedBallMembership * (X ^ 3 - 3 * ι (IsogenyEstimates.Q l C) * X + 2 * ι (IsogenyEstimates.R l C)) := by
-    have h := h2b submoduleInProof l hAlgebraMapNeZero hl1Impl C
+    have h := h2b submoduleInProof l argumentInProof_405 hl1Impl C
     rw [IsogenyEstimates.submoduleEqPolynomial l C hn, algebraMapSubmoduleEq] at h
     simp only [map_add, map_sub, map_mul, map_ofNat, aeval_X, aeval_C, aeval_X_pow] at h
     exact h
@@ -78,29 +78,29 @@ theorem submoduleSubNeZero (h2b : IsogenyEstimates.V.SubmoduleCharZeroCondition_
   have hX1 : derivationRatFunc_2 X ≠ 0 := by
     intro h0
     obtain ⟨c, hc⟩ := zEqAlgebraMap X h0
-    have lamInProof_80 : IsogenyEstimates.M l submoduleRatFunc = ι (IsogenyEstimates.p l C - c) + ι 1 * x := by
+    have lamInProof_80 : IsogenyEstimates.M l argumentInProof_511 = ι (IsogenyEstimates.p l C - c) + ι 1 * x := by
       rw [hM, map_sub, map_one]; linear_combination hV1 - hc
-    have := (IsogenyEstimates.V.submoduleMonic submoduleInProof l hAlgebraMapNeZero hl1Impl submoduleRatFunc _ _ lamInProof_80).2.2
+    have := (IsogenyEstimates.V.submoduleMonic submoduleInProof l argumentInProof_405 hl1Impl argumentInProof_511 _ _ lamInProof_80).2.2
     exact one_ne_zero this
   have heq' : existsFderivContDiff δ (ι (IsogenyEstimates.Q l C)) = 2 * ι (IsogenyEstimates.Q l C) * ι k1Impl - 2 * ι (IsogenyEstimates.R l C) * ι k2Impl := by
     rw [qIdentity, hLogIdentity_18]; simp only [map_sub, map_mul, map_ofNat]
   have hPowIdentity_355 : existsFderivContDiff δ (ι (IsogenyEstimates.R l C)) = 3 * ι (IsogenyEstimates.R l C) * ι k1Impl - 3 * ι (IsogenyEstimates.Q l C) ^ 2 * ι k2Impl := by
     rw [qIdentity, hValueEqZero_15]; simp only [map_sub, map_mul, map_ofNat, map_pow]
   have hs1 := step1Impl derivationRatFunc_2 (existsFderivContDiff δ) x (ι l) (ι (IsogenyEstimates.p l C)) (ι (IsogenyEstimates.Q l C)) (ι (IsogenyEstimates.R l C)) closedBallMembership
-    (ι (IsogenyEstimates.a l)) (ι k1Impl) (ι k2Impl) submoduleRatFunc X F hcoordEach ratFuncEqOne_3 (ratFuncEqZero_2 δ) (hdc _) hOneIdentity_13 (hdc _)
+    (ι (IsogenyEstimates.a l)) (ι k1Impl) (ι k2Impl) argumentInProof_511 X F hcoordEach ratFuncEqOne_3 (ratFuncEqZero_2 δ) (hdc _) hOneIdentity_13 (hdc _)
     heq' (hdc _) hPowIdentity_355 hdn residueEqZero_2 (hdc _) (hdc _) (hdc _)
     (specIdentity_2 δ) hF hF1Impl hV1 hV2 hX1 hF0 ha
   obtain ⟨z, ratFunc_83⟩ : ∃ z, z = (existsFderivContDiff δ X - (ι k2Impl * X ^ 2 + ι k1Impl * X - 2 * ι (IsogenyEstimates.Q l C) * ι k2Impl) +
-      2 * ι (IsogenyEstimates.a l) * x * (x - 1) * derivationRatFunc_2 X - ι k2Impl * F * submoduleRatFunc * derivationRatFunc_2 X) / (derivationRatFunc_2 X * F) := ⟨_, rfl⟩
+      2 * ι (IsogenyEstimates.a l) * x * (x - 1) * derivationRatFunc_2 X - ι k2Impl * F * argumentInProof_511 * derivationRatFunc_2 X) / (derivationRatFunc_2 X * F) := ⟨_, rfl⟩
   rw [← ratFunc_83] at hs1
   have cardInProof_128 : IsogenyEstimates.M l z = ι (k1Impl - k2Impl * IsogenyEstimates.p l C - 2 * IsogenyEstimates.a l * l) + ι (2 * IsogenyEstimates.a l - k2Impl) * x := by
     rw [hM, hs1]; simp only [map_sub, map_mul, map_ofNat]
-  obtain ⟨hz0Impl, hα, hβ⟩ := IsogenyEstimates.V.submoduleMonic submoduleInProof l hAlgebraMapNeZero hl1Impl z _ _ cardInProof_128
+  obtain ⟨hz0Impl, hα, hβ⟩ := IsogenyEstimates.V.submoduleMonic submoduleInProof l argumentInProof_405 hl1Impl z _ _ cardInProof_128
   have hk2Impl : k2Impl = 2 * IsogenyEstimates.a l := by linear_combination -hβ
   have hk1Impl : k1Impl = 2 * IsogenyEstimates.a l * (IsogenyEstimates.p l C + l) := by linear_combination hα + IsogenyEstimates.p l C * hk2Impl
   have hη : existsFderivContDiff δ X = (2 * ι (IsogenyEstimates.a l) * X ^ 2 + 2 * ι (IsogenyEstimates.a l) * (ι (IsogenyEstimates.p l C) + ι l) * X -
       2 * ι (IsogenyEstimates.Q l C) * (2 * ι (IsogenyEstimates.a l))) - 2 * ι (IsogenyEstimates.a l) * x * (x - 1) * derivationRatFunc_2 X +
-      2 * ι (IsogenyEstimates.a l) * F * submoduleRatFunc * derivationRatFunc_2 X := by
+      2 * ι (IsogenyEstimates.a l) * F * argumentInProof_511 * derivationRatFunc_2 X := by
     have hMapMulIdentity_2 : ι k2Impl = 2 * ι (IsogenyEstimates.a l) := by rw [hk2Impl, map_mul, map_ofNat]
     have hk1' : ι k1Impl = 2 * ι (IsogenyEstimates.a l) * (ι (IsogenyEstimates.p l C) + ι l) := by
       rw [hk1Impl, map_mul, map_mul, map_add, map_ofNat]
@@ -110,15 +110,15 @@ theorem submoduleSubNeZero (h2b : IsogenyEstimates.V.SubmoduleCharZeroCondition_
     · exact absurd h (mul_ne_zero hX1 hF0)
   have extInProof_17 := ofAddIdentity derivationRatFunc_2 (ι (IsogenyEstimates.Q l C)) (ι (IsogenyEstimates.R l C)) closedBallMembership X F hcoordEach
     (by rw [hArgIdentity, hcoordEachAlgebraMap, algebraMapIdentity_229]) (hdc _) (hdc _) hdn hV2 hX1
-  have hs2Impl := step2Impl derivationRatFunc_2 (existsFderivContDiff δ) x (ι l) (ι (IsogenyEstimates.p l C)) (ι (IsogenyEstimates.Q l C)) closedBallMembership (ι (IsogenyEstimates.a l)) submoduleRatFunc X F hcoordEach
+  have hs2Impl := step2Impl derivationRatFunc_2 (existsFderivContDiff δ) x (ι l) (ι (IsogenyEstimates.p l C)) (ι (IsogenyEstimates.Q l C)) closedBallMembership (ι (IsogenyEstimates.a l)) argumentInProof_511 X F hcoordEach
     ratFuncEqOne_3 (ratFuncEqZero_2 δ) (hdc _) hOneIdentity_13 hdn (hdc _) (hdc _) (specIdentity_2 δ) hF hF1Impl hV1 extInProof_17 hη hRatFunc_4 ha
   have hInlIdentity_3 := hs2Impl
   rw [← hM, qIdentity] at hInlIdentity_3
-  have hRatFunc_2 : IsogenyEstimates.M l (existsFderivContDiff δ submoduleRatFunc + ι (IsogenyEstimates.a l) * (derivationRatFunc_2 X / closedBallMembership + (X + 3 * x - 2 - ι (IsogenyEstimates.p l C)) * submoduleRatFunc +
-      2 * x * (x - 1) * derivationRatFunc_2 submoduleRatFunc - 1)) =
+  have hRatFunc_2 : IsogenyEstimates.M l (existsFderivContDiff δ argumentInProof_511 + ι (IsogenyEstimates.a l) * (derivationRatFunc_2 X / closedBallMembership + (X + 3 * x - 2 - ι (IsogenyEstimates.p l C)) * argumentInProof_511 +
+      2 * x * (x - 1) * derivationRatFunc_2 argumentInProof_511 - 1)) =
       ι (δ (IsogenyEstimates.p l C) - IsogenyEstimates.a l * (IsogenyEstimates.p l C ^ 2 + 2 * l * IsogenyEstimates.p l C + l - IsogenyEstimates.Q l C)) + ι 0 * x := by
     rw [hInlIdentity_3]; simp only [map_sub, map_mul, map_add, map_pow, map_ofNat, map_zero]
-  have hp := (IsogenyEstimates.V.submoduleMonic submoduleInProof l hAlgebraMapNeZero hl1Impl _ _ _ hRatFunc_2).2.1
+  have hp := (IsogenyEstimates.V.submoduleMonic submoduleInProof l argumentInProof_405 hl1Impl _ _ _ hRatFunc_2).2.1
   have integerInProof_21 : δ (IsogenyEstimates.p l C) = IsogenyEstimates.a l * (IsogenyEstimates.p l C ^ 2 + 2 * l * IsogenyEstimates.p l C + l - IsogenyEstimates.Q l C) := by
     linear_combination hp
   have hAddStrictBound_2 : δ (IsogenyEstimates.a l) = -(2 * IsogenyEstimates.a l ^ 2 * (2 * l - 1)) := by

@@ -123,8 +123,8 @@ theorem matrixEqExp (pc : AdelicGaloisAction.submoduleInProof_14) (hk : AdelicGa
   obtain ⟨R, r, f1⟩ : ∃ R ∈ subringInProof_33 D.n, β = V * α * U - N • R := ⟨_, nsmul_mem (add_mem (mul_mem s z1Impl) (mul_mem b1Impl t)) e,
     (elimCard_6 k1Impl k2Impl).trans (by simp only [smul_add, smul_mul_assoc, mul_smul_comm, smul_smul, sub_sub, mul_comm d, mul_assoc N])⟩
   have arithmeticActionDistBound := isUnitDet_4 (subsemiringDep_11 h)
-  obtain ⟨-, ⟨j, l, totalDegreeIffEval⟩, ev⟩ := h
-  obtain ⟨q0, -, d1, d2⟩ := detIff.1 totalDegreeIffEval
+  obtain ⟨-, ⟨j, l, argumentInProof_518⟩, ev⟩ := h
+  obtain ⟨q0, -, d1, d2⟩ := detIff.1 argumentInProof_518
   obtain ⟨m, Y, hY, ev⟩ := eqvIffResidueIdentity.1 ev
   refine ⟨i.2.2, ⟨j, l, detIff.2 ⟨q0, (isUnitDet_4 i).ne_zero, ?_, ?_⟩⟩, eqvIffResidueIdentity.2 ⟨m, _, add_mem (mul_mem (mul_mem powMemAddSubmonoid hY) z1Impl)
     (nsmul_mem (sub_mem (add_mem (nsmul_mem t (d * e)) (mul_mem w z1Impl)) r) (p ^ m)), ?_⟩⟩

@@ -26,11 +26,11 @@ private lemma isPrimitiveRootZMod_2 (p : ℕ) [Fact p.Prime] :
 
 private lemma valueEqZero_372 {Ω : Type} [Field Ω]
     (ν : AddValuation Ω (WithTop ℝ)) {p : ℕ} (hp : 0 < p) {ω : Ω} (hω : ω ^ p = 1) : ν ω = 0 := by
-  have hValueNeZero_18 : ω ≠ 0 := by
+  have argumentInProof_431 : ω ≠ 0 := by
     rintro rfl
     rw [zero_pow hp.ne'] at hω
     exact zero_ne_one hω
-  obtain ⟨c, hc⟩ := WithTop.ne_top_iff_exists.1 ((AddValuation.ne_top_iff ν).2 hValueNeZero_18)
+  obtain ⟨c, hc⟩ := WithTop.ne_top_iff_exists.1 ((AddValuation.ne_top_iff ν).2 argumentInProof_431)
   have h := congrArg ν hω
   rw [AddValuation.map_pow, AddValuation.map_one, ← hc, ← WithTop.coe_nsmul] at h
   have h' : (p : ℝ) * c = 0 := by
@@ -121,10 +121,10 @@ private lemma algebraMapIdentity_136 (hJImpl : PeriodPairCondition) {W : Weierst
     [Fact p.Prime] {ι : L →+* ℂ} {ζ : L} (P : NumberFieldMvPolynomialCondition F L W p ι ζ) :
     modularFormDiscriminant P.τ = ι (algebraMap F L (jInv W)) := by
   obtain ⟨Λ, hΛ, hτ, -⟩ := P.lattice
-  have hValueNeZero_15 : (W.map (ι.comp (algebraMap F L))).Δ ≠ 0 := by
+  have argumentInProof_429 : (W.map (ι.comp (algebraMap F L))).Δ ≠ 0 := by
     rw [WeierstrassCurve.map_Δ]
     exact (map_ne_zero _).2 hΔ
-  rw [jInvIdentity hJImpl _ hValueNeZero_15 Λ hΛ P.τ hτ]
+  rw [jInvIdentity hJImpl _ argumentInProof_429 Λ hΛ P.τ hτ]
   simp [jInv, WeierstrassCurve.map_c₄, WeierstrassCurve.map_Δ]
 
 end Torsion
@@ -194,7 +194,7 @@ theorem existsVAddJInv_2
       (by rw [hIsPrimitiveRootEqMapOfInjective, hκ, hg0]; exact isPrimitiveRootZMod_2 p) ι.injective
   have hω : IsPrimitiveRoot (algebraMap L Ω hAddValuation_19) p :=
     hIsPrimitiveRootIdentity_2.map_of_injective (algebraMap L Ω).injective
-  have hValueNeZero_18 : algebraMap L Ω hAddValuation_19 ≠ 0 := hω.ne_zero hpP.ne_zero
+  have argumentInProof_431 : algebraMap L Ω hAddValuation_19 ≠ 0 := hω.ne_zero hpP.ne_zero
   have hInjectiveGtZMod : ν (p : Ω) = 0 := valueEqZero_421 hwv hpP.ne_zero hValuationEqOne_2 ν hν
   have hDim : σ hAddValuation_19 = hAddValuation_19 := by
     have hle : w.valuation L hAddValuation_19 ≤ 1 := by
@@ -220,11 +220,11 @@ theorem existsVAddJInv_2
       · rw [mul_pow, ← map_pow, hCardEqLeAddRight, map_one, inv_pow, hω.pow_eq_one, inv_one, mul_one]
       · have e : algebraMap L Ω (σ hAddValuation_19) * (algebraMap L Ω hAddValuation_19)⁻¹ - 1 =
             algebraMap L Ω (σ hAddValuation_19 - hAddValuation_19) * (algebraMap L Ω hAddValuation_19)⁻¹ := by
-          rw [map_sub, sub_mul, mul_inv_cancel₀ hValueNeZero_18]
+          rw [map_sub, sub_mul, mul_inv_cancel₀ argumentInProof_431]
         rw [e, AddValuation.map_mul, AddValuation.map_inv,
           valueEqZero_372 ν hp0 hω.pow_eq_one, neg_zero, add_zero]
         exact hpos
-    rw [mul_inv_eq_one₀ hValueNeZero_18] at hη
+    rw [mul_inv_eq_one₀ argumentInProof_431] at hη
     exact hNeInProof ((algebraMap L Ω).injective hη)
   have hPowEqBy_21 : ∀ z, σ (κ z) = κ z := by
     rintro ⟨z, hz⟩
@@ -362,18 +362,18 @@ theorem existsVAddJInv_2
     obtain ⟨a', ha'⟩ : ∃ a', a' = matrixSubmoduleZMod *ᵥ (t' *ᵥ (G *ᵥ a)) := ⟨_, rfl⟩
     rw [← ha']
     have hHaIdentity : G *ᵥ a' = t' *ᵥ (G *ᵥ a) := by rw [ha', mulVec_mulVec, hZModIdentity_14, one_mulVec]
-    have hPolynomialEqZero_2 : G *ᵥ a = Ti *ᵥ (G *ᵥ a') := by rw [hHaIdentity, mulVec_mulVec, tendstoFilter_6, one_mulVec]
+    have argumentInProof_417 : G *ᵥ a = Ti *ᵥ (G *ᵥ a') := by rw [hHaIdentity, mulVec_mulVec, tendstoFilter_6, one_mulVec]
     have hSubtypeDistinct : a' ≠ 0 := by
       intro h0
       apply hGinj a ha
-      rw [hPolynomialEqZero_2, h0, mulVec_zero, mulVec_zero]
+      rw [argumentInProof_417, h0, mulVec_zero, mulVec_zero]
     obtain ⟨β, hCStrictBound, hβ⟩ := withTopInProof_5 0 p (G *ᵥ a) (hGinj a ha)
     obtain ⟨γ, -, hγ⟩ := withTopInProof_5 0 p (G *ᵥ a') (hGinj a' hSubtypeDistinct)
     have hPowEqMatrix : ∀ τ, (corollariesInProof_2 0 p : ℂ) * periodPair_2 0 p (G *ᵥ a') τ =
         (corollariesInProof_2 0 p : ℂ) * periodPair_2 0 p (G *ᵥ a) (ModularGroup.T ^ (i : ℤ) • τ) := by
       intro τ
       have h := withTopInProof_6 0 p (ModularGroup.T ^ (i : ℤ)) (G *ᵥ a') τ
-      rw [← hTi, ← hPolynomialEqZero_2] at h
+      rw [← hTi, ← argumentInProof_417] at h
       rw [h]
     have hβ' := zModGt_37 i hβ hγ hPowEqMatrix
     obtain ⟨β₀, hβ₀⟩ : ∃ β₀ : ℕ → subringInProof_6 p, β₀ = fun j => ⟨β j, hCStrictBound j⟩ := ⟨_, rfl⟩

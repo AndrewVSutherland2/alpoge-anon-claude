@@ -115,7 +115,7 @@ theorem lamSubmoduleZMod_2 (hW : ZeroFreeHalfPlane.IooCondition) (hUo : IsOpen U
     IsOpenIsDenseTheory.lamConeRev S hW hUo hUI hok (by rw [hℓ, hℓ]; exact h) ha haU v
 
 theorem lamInProof_43 (hW : ZeroFreeHalfPlane.IooCondition) (hUo : IsOpen U) (hUI : U ⊆ windowRange p) (hok : SubringLamCondition p (gam U) lam)
-    (hℓ : ∀ v, (ℓ v).idealInclusion p = v) {y : W.M.F} (hy : (FamElimInrDepNilData.cardLeMul (coordIndices (p ^ (0 + 1)) ι (r + 1))).subalgebraMvPolynomial W y) :
+    (hℓ : ∀ v, (ℓ v).idealInclusion p = v) {y : W.M.F} (hy : (RenamedBlock.ofFinset (coordIndices (p ^ (0 + 1)) ι (r + 1))).InvSmulStepsMemDisjointStepClosure W y) :
     OnePointInftyCondition (gamSubmoduleZMod S U lam ι r ℓ) y :=
   lamInProof_66 S hℓ fun u w h =>
     IsOpenIsDenseTheory.lamInProof_4 S hW hUo hUI hok (by rw [hℓ, hℓ]; exact h) hy

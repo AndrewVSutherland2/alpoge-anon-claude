@@ -3,7 +3,7 @@ import P.SiegelModularVarieties.AnalyticDiscs.MonotoneNatOfLeSuccAddRightComm
 
 set_option autoImplicit false
 namespace PureShimuraBounds.B
-open SiegelOptimalBounds (ContainsSpecialLinearImpl E Le)
+open SiegelOptimalBounds (IsLarge E Le)
 variable {B B' j k R : ℕ} {p q : ℚ}
 
 theorem matrixIffNatAbs : matrixInProof_38 B q ↔ ∃ (a : ℤ) (d : ℕ), a.natAbs ≤ B ∧ 0 < d ∧ d ≤ B ∧ q = a / d := by
@@ -43,8 +43,8 @@ def ProjectiveVarietiesCondition_4 {a b : Type} (j R : ℕ) (A : Matrix a b ℚ)
 namespace subgroupInProof_24
 theorem subInProof_2 (h : matrixInProof_38 B q) (l : B ≤ R) : subgroupInProof_24 j R q := ⟨B, h, .subInProof_2 l⟩
 theorem mono (h : subgroupInProof_24 j R q) (l : j ≤ k := by omega) : subgroupInProof_24 k R q := h.imp fun _ a => ⟨a.1, a.2.mono l⟩
-theorem matrixAckMembership (b : ContainsSpecialLinearImpl R) (h : subgroupInProof_24 j R q) : matrixInProof_38 (SiegelOptimalBounds.iteratedTower j R) q := h.elim fun _ a => logHeightBound_2 a.1 (a.2 b)
-theorem polynomialIdentity_2 (b : ContainsSpecialLinearImpl R) (h : subgroupInProof_24 j (E k R) q) (l : j ≤ 99 := by omega) : matrixInProof_38 (E (k + 1) R) q :=
+theorem matrixAckMembership (b : IsLarge R) (h : subgroupInProof_24 j R q) : matrixInProof_38 (SiegelOptimalBounds.iteratedTower j R) q := h.elim fun _ a => logHeightBound_2 a.1 (a.2 b)
+theorem polynomialIdentity_2 (b : IsLarge R) (h : subgroupInProof_24 j (E k R) q) (l : j ≤ 99 := by omega) : matrixInProof_38 (E (k + 1) R) q :=
   h.elim fun _ a => logHeightBound_2 a.1 (SiegelOptimalBounds.polynomialIdentity_2 b (a.2.mono l))
 theorem mul (h : subgroupInProof_24 j R p) (h' : subgroupInProof_24 j R q) : subgroupInProof_24 (j + 1) R (p * q) :=
   let ⟨_, a, b⟩ := h; let ⟨_, a', b'⟩ := h'; ⟨_, matrixInProof_264 a a', b.mul b'⟩
@@ -54,9 +54,9 @@ theorem existsCharZeroIsAlgClosed (h : subgroupInProof_24 j R q) : subgroupInPro
 theorem intermediateFieldGt (h : subgroupInProof_24 j R p) (h' : subgroupInProof_24 j R q) : subgroupInProof_24 (j + 2) R (p - q) := sub_eq_add_neg p q ▸ h.add h'.existsCharZeroIsAlgClosed
 theorem computableGt_2 (c : Prop) [Decidable c] (h : subgroupInProof_24 j R p) : subgroupInProof_24 j R (if c then p else 0) := by
   split_ifs
-  exacts [h, ⟨1, ⟨by simp, by simp⟩, .ackBound⟩]
-theorem ackMembership : subgroupInProof_24 j R 1 := ⟨1, ⟨by simp, by simp⟩, .ackBound⟩
-theorem mprInProof {ι : Type} [Fintype ι] {f : ι → ℚ} (b : ContainsSpecialLinearImpl R) (c : Le j R (Fintype.card ι)) (h : ∀ i, subgroupInProof_24 j R (f i)) :
+  exacts [h, ⟨1, ⟨by simp, by simp⟩, .of_le_65536⟩]
+theorem ackMembership : subgroupInProof_24 j R 1 := ⟨1, ⟨by simp, by simp⟩, .of_le_65536⟩
+theorem mprInProof {ι : Type} [Fintype ι] {f : ι → ℚ} (b : IsLarge R) (c : Le j R (Fintype.card ι)) (h : ∀ i, subgroupInProof_24 j R (f i)) :
     subgroupInProof_24 (j + 3) R (∑ i, f i) := ⟨_, elimEqAdd_3 _ fun i => (h i).matrixAckMembership b, (Le.add (fun _ => le_rfl) fun _ => le_rfl).pow (c.mono (by omega))⟩
 end subgroupInProof_24
 namespace ProjectiveVarietiesCondition_4
@@ -66,9 +66,9 @@ theorem add (h : ProjectiveVarietiesCondition_4 j R A) (h' : ProjectiveVarieties
 theorem intermediateFieldGt (h : ProjectiveVarietiesCondition_4 j R A) (h' : ProjectiveVarietiesCondition_4 j R A') : ProjectiveVarietiesCondition_4 (j + 2) R (A - A') := fun x y => (h x y).intermediateFieldGt (h' x y)
 theorem smul (h : subgroupInProof_24 j R q) (h' : ProjectiveVarietiesCondition_4 j R A) : ProjectiveVarietiesCondition_4 (j + 1) R (q • A) := fun x y => h.mul (h' x y)
 theorem ackMembership [DecidableEq a] : ProjectiveVarietiesCondition_4 j R (1 : Matrix a a ℚ) := fun _ _ => subgroupInProof_24.computableGt_2 _ subgroupInProof_24.ackMembership
-theorem mul [Fintype b] {C : Matrix b c ℚ} (g : ContainsSpecialLinearImpl R) (l : Fintype.card b ≤ R) (h : ProjectiveVarietiesCondition_4 j R A) (h' : ProjectiveVarietiesCondition_4 j R C) :
+theorem mul [Fintype b] {C : Matrix b c ℚ} (g : IsLarge R) (l : Fintype.card b ≤ R) (h : ProjectiveVarietiesCondition_4 j R A) (h' : ProjectiveVarietiesCondition_4 j R C) :
     ProjectiveVarietiesCondition_4 (j + 4) R (A * C) := fun x y => subgroupInProof_24.mprInProof g (.subInProof_2 l) fun i => (h x i).mul (h' i y)
-theorem mprInProof {ι : Type} [Fintype ι] {f : ι → Matrix a b ℚ} (g : ContainsSpecialLinearImpl R) (l : Fintype.card ι ≤ R) (h : ∀ i, ProjectiveVarietiesCondition_4 j R (f i)) :
+theorem mprInProof {ι : Type} [Fintype ι] {f : ι → Matrix a b ℚ} (g : IsLarge R) (l : Fintype.card ι ≤ R) (h : ∀ i, ProjectiveVarietiesCondition_4 j R (f i)) :
     ProjectiveVarietiesCondition_4 (j + 3) R (∑ i, f i) := fun x y => by rw [Matrix.sum_apply]; exact subgroupInProof_24.mprInProof g (.subInProof_2 l) fun i => h i x y
 end ProjectiveVarietiesCondition_4
 

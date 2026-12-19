@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.MordellLangCurves.MvPolynomial
+import P.TranscendenceValuations.MordellLangCurves.DynamicalMordellLang
 import P.TranscendenceValuations.CurvePlaces.Place
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3

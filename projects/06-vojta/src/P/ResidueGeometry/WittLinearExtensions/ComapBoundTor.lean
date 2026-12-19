@@ -30,21 +30,21 @@ private theorem subfieldToFun {p : ℕ} [Fact p.Prime] [NeZero p] {A σ : Type} 
   rw [mvPolynomialIffEval]
   exact hw.map' f ker
 
-private theorem torInProof_3 {p : ℕ} [Fact p.Prime] [NeZero p] (W : ResidueGaussianGeometry p) (h : subgroupEquiv) (N : MatrixZModCondition W.M) (D : ℕ)
-    (t : (PrimeFieldClosure p)ˣ) {x y : W.M.F} {c : ℝ} (hxy : CondSuccCondition (subgroupSub (N.tor p D t) • x) y c) :
-    CondSuccCondition (subgroupSub ((MatrixZModCondition.map (W.rank_act h) N).tor p D t) • (h • x)) (h • y) c := by
+private theorem torInProof_3 {p : ℕ} [Fact p.Prime] [NeZero p] (W : ResidueGaussianGeometry p) (h : mixedRenamingGroup) (N : OppositeFiltrationPair W.M) (D : ℕ)
+    (t : (PrimeFieldClosure p)ˣ) {x y : W.M.F} {c : ℝ} (hxy : ShiftClose (subgroupSub (N.tor p D t) • x) y c) :
+    ShiftClose (subgroupSub ((OppositeFiltrationPair.map (W.rank_act h) N).tor p D t) • (h • x)) (h • y) c := by
   have hk : FiniteMassSubmoduleSystem.SubAppCondition (W.act.hom h) := W.rank_act h
-  change CondSuccCondition (subgroupSub ((MatrixZModCondition.map hk N).tor p D t) • isHomogeneousInProof hk x) (isHomogeneousInProof hk y) c
-  rw [← MatrixZModCondition.unitsEqTor N hk, ← isHomogeneousEqSubgroupSub hk, isHomogeneousIff hk]
+  change ShiftClose (subgroupSub ((OppositeFiltrationPair.map hk N).tor p D t) • isHomogeneousInProof hk x) (isHomogeneousInProof hk y) c
+  rw [← OppositeFiltrationPair.unitsEqTor N hk, ← isHomogeneousEqSubgroupSub hk, isHomogeneousIff hk]
   exact hxy
 
 theorem comapBoundTor : PrimeNeZeroCondition_7 := by
   intro p _ _ W n ζ ξ A _ _ Z l N h _ hζ hξ ⟨comapBound, tor⟩
   refine ⟨fun a => ?_, fun w a t hw => ?_⟩
   · have hk : FiniteMassSubmoduleSystem.SubAppCondition (W.act.hom h) := W.rank_act h
-    show (MatrixZModCondition.map hk N).DifferentiableOnIccCondition (ζ (fun α => moveVar h (Z α)) a)
+    show (OppositeFiltrationPair.map hk N).PairingsCancelOnSteps (ζ (fun α => moveVar h (Z α)) a)
     rw [← hζ a]
-    exact FiniteMassSubmoduleSystem.coneInProof_4 _ (hk Unit) N.topInProof (comapBound a)
+    exact FiniteMassSubmoduleSystem.coneInProof_4 _ (hk Unit) N.isOpposite (comapBound a)
   · obtain ⟨c, hc⟩ := tor w a t hw
     refine ⟨c, hc.mono fun D hD => ?_⟩
     have existsMatrixFull := torInProof_3 W h N D (adjoinRoot D t) hD

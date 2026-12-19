@@ -1,7 +1,7 @@
 module
 
 public import P.Framework.TensorValuations.LabelSpaceGeometry.ProtectedIntegral
-public import P.Framework.TensorValuations.LabelSpaceGeometry.EvalLePow
+public import P.Framework.TensorValuations.LabelSpaceGeometry.ExistsExtensionLeWeightedSum
 import P.Framework.TensorValuations.LabelledTensors.SubNonemptyOfCardLe
 import P.Framework.TensorValuations.LabelSpaceGeometry.Count
 

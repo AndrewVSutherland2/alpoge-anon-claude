@@ -3,12 +3,12 @@ import P.EffectiveVojtaInequality.FunctionFieldDerivations.VojtaBound
 
 namespace Arithmetic.AllDegreesForm.UniformVojtaSteps.ExplicitInequalitiesImpl
 open Arithmetic.V
-open Arithmetic.V.EffectiveForm (ValuationCondition jump Lift ClosedConditionDimCondition ChainLiftValidData NumberFieldCardCondition_2 LiftCardConditionCondition_2 LiftCardConditionCondition_3)
+open Arithmetic.V.EffectiveForm (IsGrowthFunction jump Lift JumpLift HoldsAbove NumberFieldCardCondition_2 LiftCardConditionCondition_2 LiftCardConditionCondition_3)
 
-def CardConditionCondition_3 : Prop := ∀ G G', ClosedConditionDimCondition 3 G G' → HouseConditionCondition G → ModelIdealCondition_2 G'
-def ModelConditionCondition_6 : Prop := ∀ G G', ClosedConditionDimCondition 1 G G' → ChainLiftValidData G EffectiveForm.SizeCalculus.ModelCondition → ChainLiftValidData G ModelIdealCondition_2 → MvPolynomialCardCondition_22 G'
-def ModelConditionCondition_8 : Prop := ∀ G G', ClosedConditionDimCondition 2 G G' → NumberFieldCardCondition_2 G → MvPolynomialCardCondition_22 G → MvPolynomialCardCondition_25 G'
-def ModelConditionCondition_4 : Prop := ∀ G G', ClosedConditionDimCondition 1 G G' → ChainLiftValidData G EffectiveForm.SizeCalculus.ModelCondition → ChainLiftValidData G MvPolynomialCardCondition_25 → ArithmeticAllDegreesFormCondition_8 G'
+def CardConditionCondition_3 : Prop := ∀ G G', JumpLift 3 G G' → HouseConditionCondition G → ModelIdealCondition_2 G'
+def ModelConditionCondition_6 : Prop := ∀ G G', JumpLift 1 G G' → HoldsAbove G EffectiveForm.SizeCalculus.ModelCondition → HoldsAbove G ModelIdealCondition_2 → MvPolynomialCardCondition_22 G'
+def ModelConditionCondition_8 : Prop := ∀ G G', JumpLift 2 G G' → NumberFieldCardCondition_2 G → MvPolynomialCardCondition_22 G → MvPolynomialCardCondition_25 G'
+def ModelConditionCondition_4 : Prop := ∀ G G', JumpLift 1 G G' → HoldsAbove G EffectiveForm.SizeCalculus.ModelCondition → HoldsAbove G MvPolynomialCardCondition_25 → ArithmeticAllDegreesFormCondition_8 G'
 
 structure NumberFieldFinrankCondition_20 : Prop where
   logInProof : NumberFieldLogFinrankCondition
@@ -50,12 +50,12 @@ theorem jumpLift_2 (f : NumberFieldFinrankCondition_20) (hGGIndepHspanHsize : Wi
   have el := h₁.effectiveFormJump fun _ h => arithmeticEffectiveForm_2 clear _ _ h
   have he := h₂.liftInProof_3 0 fun _ h => height _ _ h
   have condInrFilterGt := h₂.liftInProof_3 0 fun _ h => numBoundInProof hGGIndepHspanHsize _ _ h
-  have measureInProof_2 := h₂.liftInProof_3 1 fun _ h => trueGt f.logInProof _ _ h (condInrFilterGt.at h₂ 1) (sp.at h₂ 1) (st.at h₂ 1)
+  have argumentInProof_487 := h₂.liftInProof_3 1 fun _ h => trueGt f.logInProof _ _ h (condInrFilterGt.at h₂ 1) (sp.at h₂ 1) (st.at h₂ 1)
   have toSubmoduleInProof_2 := h₂.liftInProof_3 0 fun _ h => merge f.idealInProof_30 f.isSchemeTheoreticallyDominantSpec f.place _ _ h
   have subIsSymm := h₂.liftInProof_3 0 fun _ h => matrixCard _ _ h
   have matrixInProof := h₂.liftInProof_3 0 fun _ h => input hGGIndepHspanHsize _ _ h (sp.at h₂ 0)
   have aevalMemSubmodule := h₂.liftInProof_3 2 fun _ h =>
-    sumNeClosedBall f.logInProof f.denominator _ _ h (measureInProof_2.at h₂ 2) (toSubmoduleInProof_2.at h₂ 2) (subIsSymm.at h₂ 2) (matrixInProof.at h₂ 2) (he.at h₂ 2)
+    sumNeClosedBall f.logInProof f.denominator _ _ h (argumentInProof_487.at h₂ 2) (toSubmoduleInProof_2.at h₂ 2) (subIsSymm.at h₂ 2) (matrixInProof.at h₂ 2) (he.at h₂ 2)
   have tr := h₂.liftInProof_3 0 fun _ h => trace _ _ h (rj.at h₂ 0)
   have boundedDegreePolynomial := h₂.liftInProof_3 0 fun _ h => base _ _ h
   have fd := h₂.liftInProof_3 1 fun _ h => descendsImpl specIdentity _ _ h (tr.at h₂ 1)
@@ -76,17 +76,17 @@ theorem liftHeight_2 (bGt : NumberFieldLogCondition) (logInProof : NumberFieldLo
     (matrixInProof_75 : MvPolynomialPolynomialRootClsData.MatrixDetCondition_12) (free : MvPolynomialPolynomialRootClsData.CharZeroIntermediateFieldCondition_8) (covers : MvPolynomialPolynomialRootClsData.MvPolynomialPolynomialCondition)
     (identities : MvPolynomialPolynomialRootClsData.ModelAevalConditionCondition) (compare : CharZeroCondition.NumberFieldAbsoluteValueCondition_2) (height : LiftCardConditionCondition_2)
     (tangent : LiftCardConditionCondition_3) (lift : CharZeroMvPolynomialCondition_5) (etale : MvPolynomialSpecialisesCondition) (intermediateFieldAdjoin_5 : DualConditionLiftCondition_5)
-    (basis : DualConditionLiftCondition_4) (point : LiftCondition_33) (mvPolynomialDistinct : LiftCondition_52) (deriv : LiftCondition_77)
+    (basis : DualConditionLiftCondition_4) (point : LiftCondition_33) (argumentInProof_488 : LiftCondition_52) (deriv : LiftCondition_77)
     (generator : LiftCondition_29) (exchange : LiftCondition_89) (tree : LiftCondition_74)
     (model : LiftCondition_61) (choice : LiftCondition_59) (root : LiftCondition_92) (contraction : LiftCondition_56)
     (gate : ExplicitInequalitiesImpl.LiftEffectiveFormCondition) (relation : ExplicitInequalitiesImpl.LiftEffectiveFormCondition_2) (step : ExplicitInequalitiesImpl.EffectiveFormLiftCondition_4) : ModelConditionCondition_6 := by
-  intro G G' hG (la : ChainLiftValidData G^[99 ^ 0] _) (lamBinEntropy : ChainLiftValidData G^[99 ^ 0] _)
+  intro G G' hG (la : HoldsAbove G^[99 ^ 0] _) (lamBinEntropy : HoldsAbove G^[99 ^ 0] _)
   have h₀ := hG.1
   have he := h₀.liftInProof_3 0 fun _ h => height _ _ h
   have ta := h₀.liftInProof_3 0 fun _ h => tangent _ _ h
   have singleMembership := h₀.liftInProof_3 0 fun _ h => intermediateFieldAdjoin_5 dual lift etale _ _ h (la.at h₀ 0)
   have evalIdentity_4 := h₀.liftInProof_3 0 fun _ h => point _ _ h (la.at h₀ 0)
-  have comapInProof_2 := h₀.liftInProof_3 1 fun _ h => mvPolynomialDistinct _ _ h (la.at h₀ 1) (he.at h₀ 1)
+  have comapInProof_2 := h₀.liftInProof_3 1 fun _ h => argumentInProof_488 _ _ h (la.at h₀ 1) (he.at h₀ 1)
   have de := h₀.liftInProof_3 0 fun _ h => deriv _ _ h (la.at h₀ 0)
   have ge := h₀.liftInProof_3 0 fun _ h => generator _ _ h (la.at h₀ 0)
   have ex := h₀.liftInProof_3 0 fun _ h => exchange _ _ h (la.at h₀ 0)
@@ -100,58 +100,58 @@ theorem liftHeight_2 (bGt : NumberFieldLogCondition) (logInProof : NumberFieldLo
   exact ((h₀.liftInProof_3 4 fun _ h => step bGt (basis dual ext) _ _ h (la.at h₀ 4) (ta.at h₀ 4) (singleMembership.at h₀ 4) (evalIdentity_4.at h₀ 4)
     (sr.at h₀ 4)).next h₀) _ hG.2
 
-theorem stepFinal (bGt : NumberFieldLogCondition) (normLeEval : EffectiveForm.ValuationConditionJumpCondition) (level : AbcStatementRelativeInequalityAt_2) (final : LiftConditionLiftCondition) :
+theorem stepFinal (bGt : NumberFieldLogCondition) (normLeEval : EffectiveForm.GrowthIterationLaws) (level : EliminationStepOfTrichotomy) (final : LiftConditionLiftCondition) :
     ModelConditionCondition_8 := fun G _ h next step =>
   final bGt _ _ ((normLeEval G h.1).2.2.2.2.2.2.2.2.2.2 1 _ h).2 (level bGt G _ ⟨h.1, fun _ => le_rfl⟩ next step)
 
 theorem liftHeight (bGt : NumberFieldLogCondition) (dual : DualCondition_2) (ext : DerivationCharZeroTheory.CharZeroIntermediateFieldCondition_3) (le : CharZeroCondition.NumberFieldInfinitePlaceCondition_2)
     (euler : valuationInProof.SystemOrderReductionHypotheses) (sum : PairForm.NumberFieldFinitePlaceCondition_3) (count : PairForm.PairNumberFieldCondition)
     (height : LiftCardConditionCondition_2) (tangent : LiftCardConditionCondition_3) (point : EffectiveForm.Field.LiftCondition_33)
-    (mvPolynomialDistinct : EffectiveForm.Field.LiftCondition_52) (maximalIdealEqLog : EffectiveForm.HeightBounds.LiftCondition_34)
+    (argumentInProof_488 : EffectiveForm.Field.LiftCondition_52) (maximalIdealEqLog : EffectiveForm.HeightBounds.LiftCondition_34)
     (mvPolynomialInProof_49 : EffectiveForm.HeightBounds.LiftCondition_46) (zero : EffectiveForm.HeightBounds.LiftCondition_44) (formsImpl : EffectiveForm.HeightBounds.LiftCondition_48)
     (normLeEval : EffectiveForm.HeightBounds.LiftDualConditionCondition_3) (frames : LiftCondition_13) (quot : LiftCondition_26) (normal : LiftCondition_23)
-    (algebraicIndependentIdentity : LiftCondition_27) (algebraMapIff : LiftCondition_22) (hypersurfaceImpl : LiftCondition_28) (field : LiftDualConditionCondition_2)
+    (argumentInProof_448 : LiftCondition_27) (argumentInProof_450 : LiftCondition_22) (hypersurfaceImpl : LiftCondition_28) (field : LiftDualConditionCondition_2)
     (expansionInProof_3 : LiftDualConditionCondition) (impArithmeticGt : DualConditionCondition) : ModelConditionCondition_4 := by
-  intro G G' hG (la : ChainLiftValidData G^[99 ^ 0] _) (normedFieldEqNorm : ChainLiftValidData G^[99 ^ 0] _)
+  intro G G' hG (la : HoldsAbove G^[99 ^ 0] _) (normedFieldEqNorm : HoldsAbove G^[99 ^ 0] _)
   have h₀ := hG.1
   have he := h₀.liftInProof_3 0 fun _ h => height _ _ h
   have ta := h₀.liftInProof_3 0 fun _ h => tangent _ _ h
   have evalIdentity_4 := h₀.liftInProof_3 0 fun _ h => point _ _ h (la.at h₀ 0)
-  have comapInProof_2 := h₀.liftInProof_3 1 fun _ h => mvPolynomialDistinct _ _ h (la.at h₀ 1) (he.at h₀ 1)
+  have comapInProof_2 := h₀.liftInProof_3 1 fun _ h => argumentInProof_488 _ _ h (la.at h₀ 1) (he.at h₀ 1)
   have fr := h₀.liftInProof_3 1 fun _ h => frames bGt le _ _ h (he.at h₀ 1) (ta.at h₀ 1) (normedFieldEqNorm.at h₀ 1)
   have matrixInProof_17 := h₀.liftInProof_3 2 fun _ h => quot bGt _ _ h (he.at h₀ 2) (fr.at h₀ 2)
   have pl := h₀.liftInProof_3 0 fun _ h => maximalIdealEqLog _ _ h
   have ho := h₀.liftInProof_3 0 fun _ h => mvPolynomialInProof_49 _ _ h
   have nb := h₀.liftInProof_3 3 fun _ h => normal bGt euler _ _ h (matrixInProof_17.at h₀ 3) (pl.at h₀ 3) (ho.at h₀ 3)
-  have ga := h₀.liftInProof_3 4 fun _ h => algebraicIndependentIdentity bGt _ _ h (nb.at h₀ 4)
-  have mapMulMulNeZeroEq := h₀.liftInProof_3 3 fun _ h => algebraMapIff bGt _ _ h (matrixInProof_17.at h₀ 3)
+  have ga := h₀.liftInProof_3 4 fun _ h => argumentInProof_448 bGt _ _ h (nb.at h₀ 4)
+  have mapMulMulNeZeroEq := h₀.liftInProof_3 3 fun _ h => argumentInProof_450 bGt _ _ h (matrixInProof_17.at h₀ 3)
   have nz := h₀.liftInProof_3 0 fun _ h => zero _ _ h (la.at h₀ 0)
   have baseSuppIdentity := h₀.liftInProof_3 1 fun _ h => formsImpl _ _ h (nz.at h₀ 1)
   have hy := h₀.liftInProof_3 5 fun _ h => hypersurfaceImpl bGt _ _ h (baseSuppIdentity.at h₀ 5) (ga.at h₀ 5)
-  have rangeIdentity_3 := h₀.liftInProof_3 2 fun _ h => field bGt _ _ h (la.at h₀ 2) (comapInProof_2.at h₀ 2) (fr.at h₀ 2)
+  have argumentInProof_500 := h₀.liftInProof_3 2 fun _ h => field bGt _ _ h (la.at h₀ 2) (comapInProof_2.at h₀ 2) (fr.at h₀ 2)
   have toAffinePoint := h₀.liftInProof_3 0 fun _ h => normLeEval _ _ h (la.at h₀ 0)
   have vandermondeEqProd := h₀.liftInProof_3 3 fun _ h =>
-    expansionInProof_3 bGt sum count _ _ h (la.at h₀ 3) (evalIdentity_4.at h₀ 3) (toAffinePoint.at h₀ 3) (rangeIdentity_3.at h₀ 3)
+    expansionInProof_3 bGt sum count _ _ h (la.at h₀ 3) (evalIdentity_4.at h₀ 3) (toAffinePoint.at h₀ 3) (argumentInProof_500.at h₀ 3)
   exact ⟨(fr.next h₀) _ hG.2, (ga.next h₀) _ hG.2, (mapMulMulNeZeroEq.next h₀) _ hG.2, (hy.next h₀) _ hG.2,
     impArithmeticGt dual ext _ ((vandermondeEqProd.next h₀) _ hG.2)⟩
 
-theorem vojtaBoundBlockSize (bGt : NumberFieldLogCondition) (normLeEval : EffectiveForm.ValuationConditionJumpCondition) (base : ValuationConditionBaseBoundCondition) (next : EffectiveForm.LiftCardConditionCondition)
-    (size : EffectiveForm.CardConditionCondition_4) (gate : CardConditionCondition_3) (step : ModelConditionCondition_6) (algebraicIndependentGtIdeal : ModelConditionCondition_8) (szpiroCount : ModelConditionCondition_4) {B : ℕ → ℕ}
+theorem vojtaBoundImpl_allDegreesForm (bGt : NumberFieldLogCondition) (normLeEval : EffectiveForm.GrowthIterationLaws) (base : ValuationConditionBaseBoundCondition) (next : EffectiveForm.LiftCardConditionCondition)
+    (size : EffectiveForm.CardConditionCondition_4) (gate : CardConditionCondition_3) (step : ModelConditionCondition_6) (algebraicIndependentGtIdeal : ModelConditionCondition_8) (argumentInProof_161 : ModelConditionCondition_4) {B : ℕ → ℕ}
     (maxInProof_9 : HouseConditionCondition B) : ArithmeticAllDegreesFormCondition_8 (vojtaBoundImpl B) := by
   obtain ⟨h₀, hc⟩ := base bGt B maxInProof_9
   unfold vojtaBoundImpl
   generalize baseBoundImpl B = G at h₀ hc
-  have up : ∀ i j, ClosedConditionDimCondition i G (jump^[i + j] G) := (normLeEval _ h₀).2.2.2.2.2.2.2.2.2.1
-  have good : ∀ i, ValuationCondition (jump^[i] G) := fun i => by
+  have up : ∀ i j, JumpLift i G (jump^[i + j] G) := (normLeEval _ h₀).2.2.2.2.2.2.2.2.2.1
+  have good : ∀ i, IsGrowthFunction (jump^[i] G) := fun i => by
     induction i with
     | zero => exact h₀
     | succ i ih => rw [Function.iterate_succ_apply']; exact (normLeEval _ ih).2.2.1
-  have mid : ∀ i j, ClosedConditionDimCondition j (jump^[i] G) (jump^[j + i] G) := fun i j =>
+  have mid : ∀ i j, JumpLift j (jump^[i] G) (jump^[j + i] G) := fun i j =>
     ⟨good i, fun b => by rw [Function.iterate_add_apply]⟩
   have hs : MvPolynomialCardCondition_22 (jump^[4] G) :=
     step _ _ (mid 3 1) (fun _ h => size _ _ ⟨h₀, h⟩) fun _ h => gate _ _ ⟨h₀, h⟩ hc
   have hn : NumberFieldCardCondition_2 (jump^[4] G) := next _ _ ((normLeEval _ h₀).2.2.2.2.2.2.2.2.2.2 0 _ (up 1 3)).1
-  exact szpiroCount _ _ (mid 6 1) (fun _ h => size _ _ ⟨h₀, fun b => ((up 3 3).2 b).trans (h b)⟩)
+  exact argumentInProof_161 _ _ (mid 6 1) (fun _ h => size _ _ ⟨h₀, fun b => ((up 3 3).2 b).trans (h b)⟩)
     fun _ h => algebraicIndependentGtIdeal _ _ ⟨good 4, fun b => ((mid 4 2).2 b).trans (h b)⟩ hn hs
 
 end Arithmetic.AllDegreesForm.UniformVojtaSteps.ExplicitInequalitiesImpl

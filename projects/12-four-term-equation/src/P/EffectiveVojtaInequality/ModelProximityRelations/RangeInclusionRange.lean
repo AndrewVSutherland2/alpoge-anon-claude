@@ -38,7 +38,7 @@ private theorem cardLePow_95 (Φ B : Type) [Fintype Φ] [Fintype B] (s g : ℕ)
           (Nat.mul_le_mul hs (Nat.mul_le_mul hg hg))))
     _ = (2 * g + 2) ^ (g + 5) := by ring
 
-private theorem powBoundInProof_1575 {G : ℕ → ℕ} (hG : ValuationCondition G) (g : ℕ) :
+private theorem powBoundInProof_1575 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (g : ℕ) :
     (2 * g + 2) ^ (g + 5) ≤ G (G g) := by
   have h1 : 4 * g + 4 ≤ G g :=
     calc 4 * g + 4 ≤ (g + 2) ^ 2 := by nlinarith

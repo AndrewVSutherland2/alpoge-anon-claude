@@ -40,7 +40,7 @@ theorem aevalIdentityIdentity_3 (g : stableGLModPow p m) (v : VectorModPow p m) 
   rw [valuationStrictBound, Submodule.map_span, Set.image_singleton]; rfl
 
 omit [Fact p.Prime] in
-theorem finsuppSingle_20 {a : ℕ} {v : VectorModPow p m} (hvImpl : v a = 0) : ConstantHAbcStatementCondition (Finsupp.single a 1) (aevalIdentity_2 v) := by
+theorem finsuppSingle_20 {a : ℕ} {v : VectorModPow p m} (hvImpl : v a = 0) : IsHomogeneous (Finsupp.single a 1) (aevalIdentity_2 v) := by
   have h : aevalIdentity_2 v ≤ subringInProof_44 p m (Finsupp.single a 1) 0 := by
     rw [Submodule.span_singleton_le_iff_mem, valueEqZero_110]
     intro l hl
@@ -78,14 +78,14 @@ theorem aevalIdentityGt_6 {a : ℕ} {v : ι → VectorModPow p m} (fin : (Set.ra
   rw [e]
   exact (X.subringConditionFinsupp (h i₀)).evalEqZero_3 _
 
-theorem torIdentity {N : MatrixZModCondition Ω} {y : Ω.F} (h : N.DifferentiableOnIccCondition y) (D : ℕ) (t : (PrimeFieldClosure p)ˣ) : subgroupSub (N.tor p D t) • y = y :=
-  subgroupSubEqX fun a => MatrixZModCondition.stabInProof (h a) _
+theorem torIdentity {N : OppositeFiltrationPair Ω} {y : Ω.F} (h : N.PairingsCancelOnSteps y) (D : ℕ) (t : (PrimeFieldClosure p)ˣ) : subgroupSub (N.tor p D t) • y = y :=
+  subgroupSubEqX fun a => OppositeFiltrationPair.stabInProof (h a) _
 
 theorem commutePowBound {g : stableGLModPow p m} {k : ℕ →₀ ℤ} (h : SubringSubmoduleSubfieldCondition g k k) (D : ℕ) (t : (PrimeFieldClosure p)ˣ) :
     Commute (X.a g) (subgroupSub ((X.powBoundInProof_16 k).tor p D t)) := by
   rw [commute_iff_eq, X.torEqSubfield, X.subfieldEqPowBound h]
 
-theorem polynomialIdentity_2 {a : ℕ} (ha : a ≠ 0) (t : ι → (PrimeFieldClosure p)ˣ) {s : ℕ → ι → (mvPolynomialMatrix Ω)ˣ} {v : ι → VectorModPow p m}
+theorem polynomialIdentity_2 {a : ℕ} (ha : a ≠ 0) (t : ι → (PrimeFieldClosure p)ˣ) {s : ℕ → ι → (systemEndAlgebra Ω)ˣ} {v : ι → VectorModPow p m}
     (fin : (Set.range v).Finite) (v0 : ∀ i, v i 0 = 0) (va : ∀ i, v i a = 0)
     (s0 : ∀ D i, (X.nlImpl 0).CommuteIsHomogeneousCondition (s D i).1) (mulBoundInProof : ∀ D i, (X.nlImpl a).CommuteIsHomogeneousCondition (s D i).1)
     (toNNRealInProof : ∀ D i, Commute (X.a (submoduleInProof_42 0 (basisVec a))) (subgroupSub (s D i))) :
@@ -95,7 +95,7 @@ theorem polynomialIdentity_2 {a : ℕ} (ha : a ≠ 0) (t : ι → (PrimeFieldClo
   have subfieldInProof_4 : AtTopOfForallCondition (X.nlImpl 0) p fun D i => subgroupSub (s D i) • X.ζ (aevalIdentity_2 (basisVec 0 + v i)) :=
     (aevalIdentityGt_6 X (v := fun i => basisVec 0 + v i)
       ((fin.image (basisVec 0 + ·)).subset (by rintro _ ⟨i, rfl⟩; exact ⟨_, ⟨i, rfl⟩, rfl⟩)) fun i => by simp [v0]).mvPolynomialIdentity s0
-  have adjugateMatrix : ∀ D i, (X.nlImpl a).DifferentiableOnIccCondition (subgroupSub (s D i) • X.ζ (aevalIdentity_2 (basisVec 0 + v i))) := fun D i =>
+  have adjugateMatrix : ∀ D i, (X.nlImpl a).PairingsCancelOnSteps (subgroupSub (s D i) • X.ζ (aevalIdentity_2 (basisVec 0 + v i))) := fun D i =>
     (mulBoundInProof D i).comapBound (X.powBoundInProof_24 (aevalIdentity_59 _) (finsuppSingle_20 (by simp [va, ha])))
   have powLeAck : (Set.range fun i => basisVec 0 + (basisVec a + v i)).Finite :=
     (fin.image fun w => basisVec 0 + (basisVec a + w)).subset (by rintro _ ⟨i, rfl⟩; exact ⟨_, ⟨i, rfl⟩, rfl⟩)
@@ -120,7 +120,7 @@ theorem polynomialIdentity_2 {a : ℕ} (ha : a ≠ 0) (t : ι → (PrimeFieldClo
 
 section Right
 open Classical in
-def mulEqIsOfFinOrder (𝔞 : List (ℕ × (ι → PrimeFieldClosure p))) (D : ℕ) (i : ι) : (mvPolynomialMatrix Ω)ˣ :=
+def mulEqIsOfFinOrder (𝔞 : List (ℕ × (ι → PrimeFieldClosure p))) (D : ℕ) (i : ι) : (systemEndAlgebra Ω)ˣ :=
   (𝔞.map fun l => if h : l.2 i = 0 then 1 else (X.nlImpl l.1).tor p D (Units.mk0 _ h)).prod
 open Classical in
 def inlIdentity (m : ℕ) (𝔞 : List (ℕ × (ι → PrimeFieldClosure p))) (i : ι) : VectorModPow p m := (𝔞.map fun l => if l.2 i = 0 then 0 else basisVec l.1).sum
@@ -152,7 +152,7 @@ theorem inlIdentityEqZMod {a : ℕ} (h : ∀ l ∈ 𝔞, l.1 ≠ a) (i : ι) : i
     · rwa [inlIdentityIdentity_8 hl]
     · rw [inlIdentityEqSubmoduleSubfield hl, Finsupp.add_apply, ih, Finsupp.single_eq_of_ne (h l List.mem_cons_self).symm, add_zero]
 
-theorem prodInductionMemMap {P : (mvPolynomialMatrix Ω)ˣ → Prop} (one : P 1) (mul : ∀ u u', P u → P u' → P (u * u')) {D : ℕ}
+theorem prodInductionMemMap {P : (systemEndAlgebra Ω)ˣ → Prop} (one : P 1) (mul : ∀ u u', P u → P u' → P (u * u')) {D : ℕ}
     (tor : ∀ l ∈ 𝔞, ∀ t, P ((X.nlImpl l.1).tor p D t)) (i : ι) : P (mulEqIsOfFinOrder X 𝔞 D i) := by
   refine List.prod_induction P mul one fun u hu => ?_
   obtain ⟨l, hl, rfl⟩ := List.mem_map.1 hu
@@ -160,7 +160,7 @@ theorem prodInductionMemMap {P : (mvPolynomialMatrix Ω)ˣ → Prop} (one : P 1)
   exacts [one, tor l hl _]
 
 theorem commuteOneRight (a D : ℕ) (i : ι) : (X.nlImpl a).CommuteIsHomogeneousCondition (mulEqIsOfFinOrder X 𝔞 D i).1 :=
-  prodInductionMemMap X (P := fun u => (X.nlImpl a).CommuteIsHomogeneousCondition u.1) (fun _ => Commute.one_right _) (fun _ _ => MatrixZModCondition.CommuteIsHomogeneousCondition.mul)
+  prodInductionMemMap X (P := fun u => (X.nlImpl a).CommuteIsHomogeneousCondition u.1) (fun _ => Commute.one_right _) (fun _ _ => OppositeFiltrationPair.CommuteIsHomogeneousCondition.mul)
     (fun _ _ _ => X.powBoundInProof_116 _ _ _) i
 
 theorem commuteSubmodule {a : ℕ} (h0 : ∀ l ∈ 𝔞, l.1 ≠ 0) (ha : ∀ l ∈ 𝔞, l.1 ≠ a) (D : ℕ) (i : ι) :

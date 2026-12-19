@@ -42,7 +42,7 @@ theorem adjoinEqTop (t : ℕ) : ∀ (D : Dt) (π : Fin r → MatrixMvPolynomialC
           fun _ s => (l s.2).imp (And.intro s.1) (And.intro s.1)⟩) c0
       fun ⟨Y, c, y1Impl, y2, hRLeY⟩ => H ⟨Y, c, y1Impl, y2, fun x u w k => (hRLeY x u w k).mono fun y s => ⟨s, degreeIff.2 ⟨u, s.1.1⟩,
         (elimBoundIff h x y).2 ⟨wSubsetX z.1 u, s.1.1⟩, (congrArg (matrixInProof_16 θ δ) (q x y)).mpr s.1.2⟩⟩
-    have finsuppStrictBound : ¬ W ⊆ ∅ := fun l => w.2.1.ne_empty (subset_empty_iff.1 l)
+    have argumentInProof_399 : ¬ W ⊆ ∅ := fun l => w.2.1.ne_empty (subset_empty_iff.1 l)
     obtain ⟨m, c, W', f1, f2, f3Impl, f4, f5⟩ := elimBoundMembership v B a h b w fb z fun x y u => (degreeIff.1 (l u).1).1
     have m0 : m ≠ 0 := fun o => k W' f1 f2 ⟨∅, c, a.n.empty, n0, fun x _ _ _ => (f5 o x).mono inter_subset_right⟩
     obtain ⟨Y, c', y1Impl, y2, hRLeY⟩ := ih E (fun l z => π l fun i => z (e (.inl i))) _ (fun l => (p l).comp (idealMemAdjoin v h).1) b W w
@@ -50,7 +50,7 @@ theorem adjoinEqTop (t : ℕ) : ∀ (D : Dt) (π : Fin r → MatrixMvPolynomialC
       eqEmptyOrNonemptyElim fun y u => ?_⟩
     obtain ⟨F, g1, g2, continuousLinearMapInProof, subgroupInProof_2⟩ := f4 x y ⟨u.2.1, (not_or.1 u.2.2).1⟩
     have s := specialisesElim v B a h b w (Z := Z) (V := {p ∈ D'.X | matrixInProof_16 θ δ (Fin.cons p fun l => π l x : Fin (r + 1) → _)})
-      (fun Y y1Impl y2 => by_contra fun hRLeY => k ∅ b.n.empty finsuppStrictBound ⟨Y, 0, y1Impl, hRLeY, fun x _ o _ =>
+      (fun Y y1Impl y2 => by_contra fun hRLeY => k ∅ b.n.empty argumentInProof_399 ⟨Y, 0, y1Impl, hRLeY, fun x _ o _ =>
       eqEmptyOrNonemptyElim fun y u => (o (y2 x y u.2.1)).elim⟩) g1 g2 continuousLinearMapInProof (fun s i => ⟨wSubsetX g1.1 i,
         (congrArg (matrixInProof_16 θ δ) (q x s)).mp (l (continuousLinearMapInProof s i)).2.2⟩) (by omega) (by omega) u.1.2
     have := hRLeY _ u.2.1 (not_or.1 u.2.2).2 (by omega)

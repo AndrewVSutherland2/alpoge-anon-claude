@@ -175,7 +175,7 @@ private theorem powBoundInProof_921 (m : ℕ) (v x : ℝ) {δ : ℝ} (hδ : 0 < 
     _ = _ := by ring
 
 theorem integralBound_17 [IsFiniteMeasure ν] {X V : Ω → ℝ} (hX : MeasureMeasurableIntIsFiniteData ν X) (hV : MeasureMeasurableIntIsFiniteData ν V) {c δ : ℝ}
-    (hc : 0 ≤ c) (hδ : 0 < δ) (m : ℕ) (comapSubmodule_5 : ∀ n, ∫ ω, X ω * V ω ^ n ∂ν = 0)
+    (hc : 0 ≤ c) (hδ : 0 < δ) (m : ℕ) (argumentInProof_176 : ∀ n, ∫ ω, X ω * V ω ^ n ∂ν = 0)
     (var : ∫ ω, X ω ^ 2 * V ω ^ (2 * m) ∂ν = c * ∫ ω, V ω ^ (2 * m) ∂ν) :
     ∫ ω, X ω * (V ω + X ω) ^ (2 * m + 1) ∂ν ≤ (2 * m + 1) * ((1 + δ) ^ (2 * m) * (c * ∫ ω, (V ω + X ω) ^ (2 * m) ∂ν) +
       (1 + δ⁻¹) ^ (2 * m) * ∫ ω, X ω ^ (2 * m + 2) ∂ν) := by
@@ -186,20 +186,20 @@ theorem integralBound_17 [IsFiniteMeasure ν] {X V : Ω → ℝ} (hX : MeasureMe
     have := integral_mono ((hV.pow (2 * m)).integrableInProof.add ((i₁ (2 * m - 1)).const_mul (2 * m)))
       ((hV.add hX).pow (2 * m)).integrableInProof fun ω => powBoundInProof_750 m (V ω) (X ω)
     simp only [Pi.add_apply] at this
-    rwa [integral_add (hV.pow (2 * m)).integrableInProof ((i₁ _).const_mul _), integral_const_mul, comapSubmodule_5, mul_zero,
+    rwa [integral_add (hV.pow (2 * m)).integrableInProof ((i₁ _).const_mul _), integral_const_mul, argumentInProof_176, mul_zero,
       add_zero] at this
   have i₄ : Integrable (fun ω => (2 * m + 1) * ((1 + δ) ^ (2 * m) * (X ω ^ 2 * V ω ^ (2 * m)) +
       (1 + δ⁻¹) ^ (2 * m) * X ω ^ (2 * m + 2))) ν := (i₂.add i₃).const_mul _
   have main := integral_mono (hX.mul ((hV.add hX).pow (2 * m + 1))).integrableInProof
     ((i₁ (2 * m + 1)).add i₄) fun ω => powBoundInProof_921 m (V ω) (X ω) hδ
   simp only [Pi.add_apply] at main
-  rw [integral_add (i₁ _) i₄, comapSubmodule_5, zero_add, integral_const_mul, integral_add i₂ i₃,
+  rw [integral_add (i₁ _) i₄, argumentInProof_176, zero_add, integral_const_mul, integral_add i₂ i₃,
     integral_const_mul, integral_const_mul, var] at main
   exact main.trans (by gcongr)
 
 theorem sumBound_39 [IsFiniteMeasure ν] {J : Type*} [Fintype J] {X : J → Ω → ℝ} (hX : ∀ j, MeasureMeasurableIntIsFiniteData ν (X j))
     {c : J → ℝ} (hc : ∀ j, 0 ≤ c j) {δ : ℝ} (hδ : 0 < δ) (m : ℕ)
-    (comapSubmodule_5 : ∀ j n, ∫ ω, X j ω * (∑ i, X i ω - X j ω) ^ n ∂ν = 0)
+    (argumentInProof_176 : ∀ j n, ∫ ω, X j ω * (∑ i, X i ω - X j ω) ^ n ∂ν = 0)
     (var : ∀ j, ∫ ω, X j ω ^ 2 * (∑ i, X i ω - X j ω) ^ (2 * m) ∂ν =
       c j * ∫ ω, (∑ i, X i ω - X j ω) ^ (2 * m) ∂ν) :
     ∫ ω, (∑ i, X i ω) ^ (2 * m + 2) ∂ν ≤ (2 * m + 1) * ((1 + δ) ^ (2 * m) *
@@ -211,7 +211,7 @@ theorem sumBound_39 [IsFiniteMeasure ν] {J : Type*} [Fintype J] {X : J → Ω �
   rw [split]
   simp only [Finset.sum_mul, Finset.mul_sum, ← Finset.sum_add_distrib]
   refine Finset.sum_le_sum fun j _ => ?_
-  simpa only [sub_add_cancel] using integralBound_17 (hX j) (hU.intermediateFieldGt (hX j)) (hc j) hδ m (comapSubmodule_5 j) (var j)
+  simpa only [sub_add_cancel] using integralBound_17 (hX j) (hU.intermediateFieldGt (hX j)) (hc j) hδ m (argumentInProof_176 j) (var j)
 end MeasureMeasurableIntIsFiniteData
 
 theorem realIdentity_4 {α : Type*} [MeasurableSpace α] (m : Measure α) [IsFiniteMeasure m] (q : Set α → ℝ)

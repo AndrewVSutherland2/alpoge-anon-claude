@@ -111,7 +111,7 @@ theorem stepLePow {L : OnePoint K → OneCoordFiltration M} (hL : OnePointTopPla
       ∀ s, dist (((p : ℝ≥0) ^ j)⁻¹ • S.isWeightedHomogeneousIffFilter (onePointEmbedding p s)) (L (onePointEmbedding p s)) ≤ 3 / 2 * √M.mass / p ^ j := by
   obtain ⟨S, intermediateFieldAlgebraicNumbers, f₀, f₁, f₂⟩ := stepEqOnePoint p hL ha j
   have pos : (0 : ℝ≥0) < p ^ j := pow_pos (Nat.cast_pos.2 (Fact.out : p.Prime).pos) j
-  have isOpenMemTarget : ∀ v ∈ (rangeBound p).map (onePointEmbedding (K := K) p),
+  have argumentInProof_479 : ∀ v ∈ (rangeBound p).map (onePointEmbedding (K := K) p),
       dist (((p : ℝ≥0) ^ j)⁻¹ • S.isWeightedHomogeneousIffFilter v) (L v) ≤ 1 / 2 * √M.mass / p ^ j := fun v hvImpl => by
     refine (distLeMul_57 pos fun a => ?_).trans_eq (by simp [FiniteMassSubmoduleSystem.matrixEqRange])
     simp only [rangeBound_61, Finset.mem_insert, Finset.mem_singleton] at hvImpl
@@ -122,7 +122,7 @@ theorem stepLePow {L : OnePoint K → OneCoordFiltration M} (hL : OnePointTopPla
     · rw [S.onePointIdentity_13, SubalgebraEndIdemSupportIdentityData_2.stepEqSub, f₂, Int.cast_neg, neg_div, neg_neg]
   refine ⟨S, intermediateFieldAlgebraicNumbers, fun s => ?_⟩
   rw [← rangeBoundEqPow, ← hL.placeInProof s, ← rangeBound_61 p]
-  refine (distBound_8 p _ _ _ _).trans ((Finset.sum_le_card_nsmul _ _ _ isOpenMemTarget).trans_eq ?_)
+  refine (distBound_8 p _ _ _ _).trans ((Finset.sum_le_card_nsmul _ _ _ argumentInProof_479).trans_eq ?_)
   rw [Finset.card_map, onePointIdentity, nsmul_eq_mul]
   push_cast
   ring

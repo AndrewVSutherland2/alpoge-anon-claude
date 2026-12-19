@@ -1,4 +1,4 @@
-import P.DiophantineApplications.CurveDerivativeSizes.DegreeBound
+import P.DiophantineApplications.CurveDerivativeSizes.UniformPointAndDistanceBounds
 import P.PointedCurveHeights.CurvesDiscsAndForms.CurveFunctionFieldsAndPlaces
 
 namespace Arithmetic.SmoothCurve
@@ -14,13 +14,13 @@ theorem FunctionFieldGenusAndPoints.fieldEqCorollaries (w : FunctionFieldGenusAn
   exact ⟨h, congrArg (fun N : Submodule F _ => finrank F N) formsImpl, ENat.card_congr e⟩
 
 theorem uniformPoints_111 (w : FunctionFieldGenusAndPoints) {G : ℕ → ℕ} (h : NumberFieldGenusCondition_2 G) : UniformPoints G := fun F _ _ C two => by
-  obtain ⟨aevalEqAlgebraMap, gen, card⟩ := w.fieldEqCorollaries C
+  obtain ⟨argumentInProof_446, gen, card⟩ := w.fieldEqCorollaries C
   rw [gen] at two ⊢
-  exact card ▸ h F _ aevalEqAlgebraMap two
+  exact card ▸ h F _ argumentInProof_446 two
 
 theorem twoMany (w : FunctionFieldGenusAndPoints) {G : ℕ → ℕ} (h : NumberFieldGenusCondition_4 G) : UniformModel G := fun F _ _ C two many => by
-  obtain ⟨aevalEqAlgebraMap, gen, card⟩ := w.fieldEqCorollaries C
+  obtain ⟨argumentInProof_446, gen, card⟩ := w.fieldEqCorollaries C
   rw [gen] at two many ⊢
-  exact h F _ aevalEqAlgebraMap two (card ▸ many)
+  exact h F _ argumentInProof_446 two (card ▸ many)
 
 end Arithmetic.SmoothCurve

@@ -162,7 +162,7 @@ variable {f t : ℝ} {β : ℝ≥0} (h : OnePointSignIdentityDistAbsData N (fun 
 include hy in
 omit [Infinite K] in
 private theorem distEqMul_8 {v} (hvImpl : v ∈ N) : dist (y v) (β • y v) = |1 - (β : ℝ)| * m := by
-  have := RadialMetricAction.dist_smul_smul_eq_abs_sub 1 β (y v)
+  have := RadialMetricAction.dist_smul_smul_eq_abs_sub_mul 1 β (y v)
   rw [one_smul, NNReal.coe_one] at this
   rw [this]
   exact congrArg (|1 - (β : ℝ)| * ·) (hy v hvImpl)

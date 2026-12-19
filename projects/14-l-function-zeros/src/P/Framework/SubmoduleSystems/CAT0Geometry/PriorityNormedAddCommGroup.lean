@@ -60,7 +60,7 @@ theorem lipschitzDistEqEq {Y : Type*} [MetricSpace Y] [IsCompleteCAT0 Y] {f : X 
 theorem isometrySmulClosureEq {G : Type*} [SMul G X] [IsIsometricSMul G X] (g : G) (x y : X) {t : ℝ}
     (ht : t ∈ Set.Icc (0:ℝ) 1) : g • geodesicPoint x y t = geodesicPoint (g • x) (g • y) t :=
   lipschitzDistEqEq (isometry_smul X g) x y ht
-theorem IsGeodesicallyConvex.existsCharZeroIsAlgClosed_2 {K : Set X} (h : IsGeodesicallyConvex K) : IsGeodesicallyConvex (closure K) :=
+theorem IsGeodesicallyConvex.closure {K : Set X} (h : IsGeodesicallyConvex K) : IsGeodesicallyConvex (closure K) :=
   MetricSpaceMidTheory.closureInProof_2 h
 theorem IsGeodesicallyConvex.memIInter {ι : Sort*} {K : ι → Set X} (h : ∀ i, IsGeodesicallyConvex (K i)) :
     IsGeodesicallyConvex (⋂ i, K i) := fun x hx y hy t ht =>

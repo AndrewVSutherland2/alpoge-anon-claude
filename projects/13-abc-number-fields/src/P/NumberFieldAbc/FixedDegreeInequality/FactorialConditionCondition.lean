@@ -13,13 +13,13 @@ open Fintype (card)
 section Hyp
 variable {F : Type} [Field F] [NumberField F] {s r : ℕ} {φ : Type}
 
-def FactorialRelativeInequalityAt (d : NumberFieldMatrixInfinitePlaceData F s r) (k θ g : ℕ) (𝓛 : IsAlgClosedCharZeroCondition_2 (Fin s) r) (c : 𝓛.γ → F)
+def FactorialEtalePointTangentFrames (d : NumberFieldMatrixInfinitePlaceData F s r) (k θ g : ℕ) (𝓛 : IsAlgClosedCharZeroCondition_2 (Fin s) r) (c : 𝓛.γ → F)
     (V : Matrix (Fin s) (Fin s ⊕ Fin r) F) (A : Matrix (Fin 𝓛.s) (Fin s ⊕ Fin r) F)
     (S : Finset (FinitePlace F)) : Prop :=
   0 < k ∧ 0 < s ∧ 0 < r ∧ s + r ≤ d.K ∧ d.D + 1 ≤ d.T ∧ d.T ≤ d.W ∧ (d.K + 1) ^ d.K ≤ d.W ∧
   r * d.T + 3 ≤ θ + d.y ∧
   20 * k * (d.K + 1) ^ 2 * (2 ^ s * (s + 2).factorial * (d.y + 12 * (d.K + 1))) ≤ d.T ∧
-  d.W ≤ g ∧ 𝓛.CardNatAbsCondition g ∧ RelativeInequalityAt 𝓛 c d.x V A ∧ (existsLogCard 0 2 g : ℝ) * (heightImpl c + cfInProof_2 F) ≤ d.J ∧
+  d.W ≤ g ∧ 𝓛.CardNatAbsCondition g ∧ EtalePointTangentFrames 𝓛 c d.x V A ∧ (existsLogCard 0 2 g : ℝ) * (heightImpl c + cfInProof_2 F) ≤ d.J ∧
   ∑ l, ht (d.x l) ≤ d.K * d.J ∧ ¬ MatrixVecMulCondition_2 d.x V (d.J / k) ∧
   (∀ a l, QuotOfSize ((g + 1) ^ 3) (Sum.elim c d.x) (V a l)) ∧
   InfinitePlaceShiftConditionCondition d.K d.D d.W d.x d.J d.u d.infinitePlaceInProof d.κ₁ S ∧
@@ -47,7 +47,7 @@ def NumberFieldFinitePlaceCondition_43 (P : ∀ (F : Type) [Field F] [NumberFiel
     NumberFieldMatrixInfinitePlaceData F s r → ℕ → ℕ → ℕ → ShapeOrderClsShapeData s r φ → Finset (FinitePlace F) → Prop) : Prop :=
   ∀ (F : Type) [Field F] [NumberField F] (s r : ℕ) (φ : Type) [Fintype φ] (d : NumberFieldMatrixInfinitePlaceData F s r)
     (k θ g : ℕ) (𝓛 : IsAlgClosedCharZeroCondition_2 (Fin s) r) (c : 𝓛.γ → F) V A (S : Finset (FinitePlace F))
-    (ch : ShapeOrderClsShapeData s r φ), FactorialRelativeInequalityAt d k θ g 𝓛 c V A S → ShapeClsCondition d g ch → P F s r φ d k θ g ch S
+    (ch : ShapeOrderClsShapeData s r φ), FactorialEtalePointTangentFrames d k θ g 𝓛 c V A S → ShapeClsCondition d g ch → P F s r φ d k θ g ch S
 
 def NumberFieldMatrixCondition_19 : Prop := ∀ (F : Type) [Field F] [NumberField F] (s r : ℕ) (d : NumberFieldMatrixInfinitePlaceData F s r)
   (V : Matrix (Fin s) (Fin s ⊕ Fin r) F), (∀ l, d.x l ≠ 0) →
@@ -71,7 +71,7 @@ def CardBoundCondition_2 : Prop := MonotoneConditionCondition → NumberFieldQuo
 
 def NumberFieldFinitePlaceCondition_12 : Prop := ∀ (F : Type) [Field F] [NumberField F] (s r : ℕ) (φ : Type) [Fintype φ]
   (d : NumberFieldMatrixInfinitePlaceData F s r) (k θ g : ℕ) (𝓛 : IsAlgClosedCharZeroCondition_2 (Fin s) r) (c : 𝓛.γ → F) V A
-  (S : Finset (FinitePlace F)) (ch : ShapeOrderClsShapeData s r φ), FactorialRelativeInequalityAt d k θ g 𝓛 c V A S →
+  (S : Finset (FinitePlace F)) (ch : ShapeOrderClsShapeData s r φ), FactorialEtalePointTangentFrames d k θ g 𝓛 c V A S →
   ShapeClsCondition d g ch → ∀ e i, evalEqZero_4 (fun i => subst c (𝓛.ρ i)) (d.finrankEqLogHeight ch e) i = 0
 
 def InfinitePlaceCardBoundCondition : Prop := AbsoluteValueMatrixCondition → MatrixLeadCondition → NumberFieldFinitePlaceCondition_43
@@ -117,11 +117,11 @@ namespace Arithmetic.FixedDegree
 open NumberField Arithmetic.V.GrowthSteps Arithmetic.RelativeForm
 open Arithmetic.One (AbsoluteValueMatrixCondition)
 
-theorem infinitePlaceHbalanced (hz : NumberFieldMatrixCondition_11) (hh : NumberFieldRelativeInequalityAt_2)
+theorem infinitePlaceHbalanced (hz : NumberFieldMatrixCondition_11) (hh : NumberFieldEtalePointTangentFrames_2)
     (hb : NumberFieldFactorialCondition) (hfc : NumberFieldMatrixCondition_19) (hn : CardBoundCondition) (hfi : CardBoundCondition_4)
     (hu : CardBoundCondition_3) (he : CardBoundCondition_2) (hrel : NumberFieldFinitePlaceCondition_12) (hinf : InfinitePlaceCardBoundCondition)
     (hfin : FinitePlaceCardBoundCondition) (heightOneSpectrum_6 : FinrankCondition_3) (hg : FinrankSizeCondition) (hm : SizeLogCondition)
-    (hx : NumberFieldInfinitePlaceCondition_9) (hend : FinrankCondition_4) (hMulEqZero_10 : NumberFieldInfinitePlaceCondition_7) : ArithmeticFixedDegreeCondition_6 := by
+    (hx : NumberFieldInfinitePlaceCondition_9) (hend : FinrankCondition_4) (argumentInProof_414 : NumberFieldInfinitePlaceCondition_7) : ArithmeticFixedDegreeCondition_6 := by
   intro hF hB hBD hQ hP hD hC F _ _ K k s r D W T θ y g 𝓛 c x V A J u infinitePlaceInProof κ₁ S ν L hk hs hK hbalanced
     hTSubsetIcc hKW hθ hT hTotalDegreeLeG hL isIntegralInProof_181 hJImpl hxJ hsvImpl hAevalIdentity_26 hUnivEqCardLeUniv hminImpl hPowBound_81
   obtain ⟨hKLeG, hsg, hJ0Impl⟩ := hb F K k s r W T y g 𝓛.γ c J hk hs hK hTSubsetIcc hKW hT hTotalDegreeLeG hJImpl
@@ -139,7 +139,7 @@ theorem infinitePlaceHbalanced (hz : NumberFieldMatrixCondition_11) (hh : Number
   let cls : DepTauCardDepData (Fin s ⊕ Fin r) → (Fin (s + 1) → (Fin (s + r) ≃ Fin s ⊕ Fin r)) → φ :=
     fun κ' τ' => if h : κ'.ShiftCondition W then (hsurj κ' h τ').choose else Classical.choice hNeInProof
   let ch : ShapeOrderClsShapeData s r φ := ⟨π, l₁, κ, τ, cls⟩
-  have hp : FactorialRelativeInequalityAt d k θ g 𝓛 c V A S :=
+  have hp : FactorialEtalePointTangentFrames d k θ g 𝓛 c V A S :=
     ⟨hk, hs, hr, hK, hbalanced, hTSubsetIcc, hKW, hθ, hT, hTotalDegreeLeG, hL, isIntegralInProof_181, hJImpl, hxJ, hsvImpl, hAevalIdentity_26, hUnivEqCardLeUniv, hminImpl, hPowBound_81,
       rfl⟩
   have hc : ShapeClsCondition d g ch := by
@@ -160,7 +160,7 @@ theorem infinitePlaceHbalanced (hz : NumberFieldMatrixCondition_11) (hh : Number
       hinf hP hD F s r φ d k θ g 𝓛 c V A S ch hp hc e,
       hfin hP hD F s r φ d k θ g 𝓛 c V A S ch hp hc e, fun j hj => ?_⟩⟩
   cases j with
-  | none => exact hend hMulEqZero_10 F s r φ d k θ g 𝓛 c V A S ch hp hc e
+  | none => exact hend argumentInProof_414 F s r φ d k θ g 𝓛 c V A S ch hp hc e
   | some j' => exact heightOneSpectrum_6 hP hD hg hm hx F s r φ d k θ g 𝓛 c V A S ch hp hc e j' (hj j' rfl)
 
 end Arithmetic.FixedDegree
@@ -187,14 +187,14 @@ end Arithmetic.FixedDegree
 
 namespace Arithmetic.FixedDegree
 
-theorem arithmeticFixedDegree_15 (hz : NumberFieldMatrixCondition_11) (hh : NumberFieldRelativeInequalityAt_2)
+theorem arithmeticFixedDegree_15 (hz : NumberFieldMatrixCondition_11) (hh : NumberFieldEtalePointTangentFrames_2)
     (hb : NumberFieldFactorialCondition) (hfc : NumberFieldMatrixCondition_19) (hn : CardBoundCondition) (hfi : CardBoundCondition_4)
     (hu : CardBoundCondition_3) (he : CardBoundCondition_2) (hrel : NumberFieldFinitePlaceCondition_12) (hinf : ArithmeticFixedDegreeCondition_22)
     (hfin : FinitePlaceCardBoundCondition)
     (heightOneSpectrum_6 : FinrankConditionCondition) (hg : ArithmeticFixedDegreeCondition_50) (hm : ArithmeticFixedDegreeCondition_26) (hx : NumberFieldInfinitePlaceCondition_9)
-    (hend : FinrankCondition_4) (hMulEqZero_10 : NumberFieldInfinitePlaceCondition_7) : ArithmeticFixedDegreeCondition_6 := fun hF =>
+    (hend : FinrankCondition_4) (argumentInProof_414 : NumberFieldInfinitePlaceCondition_7) : ArithmeticFixedDegreeCondition_6 := fun hF =>
   infinitePlaceHbalanced hz hh hb hfc hn hfi hu he hrel
-    (hinf hF) hfin (heightOneSpectrum_6 hF) (hg hF) (hm hF) hx hend hMulEqZero_10 hF
+    (hinf hF) hfin (heightOneSpectrum_6 hF) (hg hF) (hm hF) hx hend argumentInProof_414 hF
 
 end Arithmetic.FixedDegree
 

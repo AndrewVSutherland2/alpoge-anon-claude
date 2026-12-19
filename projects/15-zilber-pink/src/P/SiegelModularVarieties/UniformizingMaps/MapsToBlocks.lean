@@ -62,9 +62,9 @@ theorem top (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonicalHeightsA
   classical
   obtain ⟨R⟩ := MonodromyFramework.matrixElimDenSym _ _ _ _ U _ C _ _ β hP
   obtain ⟨X⟩ := MonodromyFramework.memSubmoduleHcoordEach _ _ _ _ U _ C _ _ β hP R
-  obtain ⟨u, hu, S, Γ, 𝔥, E, -, evalEqFderiv, cn, -, sec, hSecLie, lie, matrixEqExp, hE, logHeightLeFinrank⟩ := MonodromyFramework.elimConditionElimCondition _ _ _ _ U _ C _ _ β hP X
+  obtain ⟨u, hu, S, Γ, 𝔥, E, -, argumentInProof_463, cn, -, sec, hSecLie, lie, matrixEqExp, hE, logHeightLeFinrank⟩ := MonodromyFramework.elimConditionElimCondition _ _ _ _ U _ C _ _ β hP X
   obtain ⟨can, det, one, -⟩ := MonodromyFramework.inlInrSubmoduleMatrix _ _ _ _ U _ C _ _ β X
-  have finsuppStrictBound := X.constantCoeffEqAlgebraMap.maps hu
+  have argumentInProof_399 := X.constantCoeffEqAlgebraMap.maps hu
   choose! Z hZImpl using hG
   have off : ∀ i k, (∀ A A', fromBlocks A 0 0 A' i k = (0 : ℂ)) → ∀ w ∈ X.D, X.idealIdentity w i k = 0 := fun i k e =>
     (MonodromyFramework.submoduleMatrix_97 _).1 _ _ β u X.constantCoeffEqAlgebraMap.isOpenInProof X.constantCoeffEqAlgebraMap.conv.isPreconnected (X.measureInProof_7 i k) ⟨X.Q.P (.inr (i, k)), fun z => X.Q.ne
@@ -85,11 +85,11 @@ theorem top (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonicalHeightsA
     rfl
   obtain ⟨𝔨, rfl, k2Impl⟩ : ∃ 𝔨, 𝔥 = Submodule.map matrixInProof_484 𝔨 ∧ Submodule.span ℂ (Set.range fun i => subringIdentity c₁ i (β u)) = 𝔨.map (.fst ℂ _ _) :=
     ⟨Submodule.span ℂ (Set.range fun i => (subringIdentity c₁ i (β u), subringIdentity c₂ i (β u))), by
-      simp only [hSecLie, rangeLeStar _ finsuppStrictBound, Submodule.map_span, ← Set.range_comp]; exact ⟨rfl, rfl⟩⟩
+      simp only [hSecLie, rangeLeStar _ argumentInProof_399, Submodule.map_span, ← Set.range_comp]; exact ⟨rfl, rfl⟩⟩
   have k3 : ∀ b, matrixInProof_484 b ∈ 𝔨.map matrixInProof_484 → b.1 ∈ 𝔨.map (.fst ℂ _ _) := fun b ⟨b', h1, h2⟩ => ⟨b', h1, (fromBlocks_inj.1 h2).1⟩
   obtain ⟨S₁, Γ₁, 𝔩, 𝔫, -, mon, hMonInl, md₁⟩ := en g r _ _ Y.U _ Y.C ⟨fun i => X.Q.P (Sum.map .inl (Prod.map .inl .inl) i), X.Q.h, X.Q.ne,
     fun _ => X.Q.lc _, fun _ => X.Q.sep _⟩ X.D (β u) (fun w => X.s w ∘ .inl) (fun w => (X.idealIdentity w).toBlocks₁₁) 1 Y.mu Y.full
-    ⟨⟨X.constantCoeffEqAlgebraMap.isOpenInProof, X.constantCoeffEqAlgebraMap.conv, finsuppStrictBound⟩, ⟨fun w hw => (analyticAtInProof_9 _ _).comp (X.qDvdAeval w hw), fun i k => X.measureInProof_7 _ _⟩, fun w hw =>
+    ⟨⟨X.constantCoeffEqAlgebraMap.isOpenInProof, X.constantCoeffEqAlgebraMap.conv, argumentInProof_399⟩, ⟨fun w hw => (analyticAtInProof_9 _ _).comp (X.qDvdAeval w hw), fun i k => X.measureInProof_7 _ _⟩, fun w hw =>
       ⟨⟨(X.aevalNeEval w hw).1, (hU _ (C.sub (X.eventuallyAllMemMem w hw).1)).1, fun i => by
         have := (X.aevalNeEval w hw).2 (Sum.map .inl (Prod.map .inl .inl) i)
         rw [← (MonodromyFramework.powBoundInlInr_2 _ _ _ _ U _ C _ _ β hP X w hw).1] at this
@@ -104,11 +104,11 @@ theorem top (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonicalHeightsA
       rw [map_sub, show matrixInProof_484 (b * b') = matrixInProof_484 b * matrixInProof_484 b' from (fromBlocksIdentity_2 _ _ _ _).symm,
         show matrixInProof_484 (b' * b) = matrixInProof_484 b' * matrixInProof_484 b from (fromBlocksIdentity_2 _ _ _ _).symm]
       exact lie _ ⟨b, hb, rfl⟩ _ ⟨b', hb', rfl⟩) fun w hw i => k2Impl.ge (k3 _ (rangeLeStar w hw i ▸ (sec w hw).2 i))
-  obtain ⟨V, v1, v2⟩ := fromBlocksMembership a x j G evalEqFderiv cn lie matrixEqExp fun _ ⟨b, _, e⟩ => ⟨_, _, e.symm⟩
+  obtain ⟨V, v1, v2⟩ := fromBlocksMembership a x j G argumentInProof_463 cn lie matrixEqExp fun _ ⟨b, _, e⟩ => ⟨_, _, e.symm⟩
   have s1 : ∀ t ∈ X.Δ, (G.mvPolynomialEqAeval (α t)).1 ∈ (fun p => sym p.2.1) '' S₁ := fun t ht =>
     ⟨_, hMonInl _ (X.constantCoeffEqAlgebraMap.maps ht), congrArg (fun v => sym (v ∘ Sum.inl)) (X.valuationBound_9 t ht)⟩
   obtain ⟨n1, n2Impl, -⟩ := mon.inlEqMvPolynomial _ (s1 u hu)
-  obtain ⟨toNNRealSubmodule, powBoundInProof_3⟩ := v1 _ (sec _ finsuppStrictBound).1
+  obtain ⟨toNNRealSubmodule, powBoundInProof_3⟩ := v1 _ (sec _ argumentInProof_399).1
   simp only [X.valuationBound_9 u hu] at toNNRealSubmodule powBoundInProof_3 md₁
   let ι : MatrixMvPolynomialCondition B.D.n ℚ →ₗ[ℚ] MatrixMvPolynomialCondition B.E.n ℚ := LinearMap.funLeft ℚ ℚ B.e.symm ∘ₗ (LinearEquiv.sumArrowLequivProdArrow _ _ ℚ ℚ).symm.toLinearMap ∘ₗ .inr _ _ _
   obtain ⟨p1, p2⟩ := logLeMul g r B (𝔩, V) _ (V.comap ι) ⟨n1, toNNRealSubmodule⟩ fun _ => Iff.rfl
@@ -136,12 +136,12 @@ theorem top (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonicalHeightsA
 theorem infinitePlaceInProof_16 (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonicalHeightsAddBoundGraphData) (j : Jb) (atlas : OptimalSubvarieties.UniformizingMaps.SymCondition) (en : OptimalSubvarieties.UniformizingMaps.SubfieldAddSubmonoidCondition) (l1 : LieMinpolyIdentityCondition) (expLeNorm : IsOpenIsConnectedCondition_2) (logLeMul : SubgroupZModMinpolyIdentityCondition) (fullGam : BaseSubmonoidMatrixCondition) : BaseMetricCondition := by
   classical
   intro g
-  obtain ⟨M₀, hM0Impl, subMembership⟩ := atlas g
+  obtain ⟨M₀, hM0Impl, argumentInProof_508⟩ := atlas g
   refine ⟨M₀, hM0Impl, fun M hM hd h3 r B κ _ θ 𝒯 hB z c₀ ⟨⟨hPowApply_4, m₁⟩, hPowApply_2, m₂, t₁, ht₁, ne⟩ h0 => ?_⟩
-  obtain ⟨L, -, -, 𝒞, -, evalEqFderiv⟩ := subMembership M hM hd r c₀.1
+  obtain ⟨L, -, -, 𝒞, -, argumentInProof_463⟩ := argumentInProof_508 M hM hd r c₀.1
   have hz : (0 : ℂ) ∈ ball (0 : ℂ) 1 := mem_ball_self one_pos
   have subIsSymm : ∀ t ∈ ball (0 : ℂ) 1, sym (isTranscendenceBasisEqTrdeg (z t).1) = (z t).1 := fun t ht => SiegelModularVarieties.SequenceOfBlowupsCondition.symIdentity_2 (m₁ t ht).1
-  obtain ⟨Y, -, hY⟩ := evalEqFderiv (isTranscendenceBasisEqTrdeg (z 0).1) ((congrArg (· ∈ OptimalSubvarieties.detEqUniv g r) (subIsSymm 0 hz)).mpr (m₁ 0 hz))
+  obtain ⟨Y, -, hY⟩ := argumentInProof_463 (isTranscendenceBasisEqTrdeg (z 0).1) ((congrArg (· ∈ OptimalSubvarieties.upperLeftSiegelDomain g r) (subIsSymm 0 hz)).mpr (m₁ 0 hz))
     ((subIsSymm 0 hz).symm ▸ left_ne_zero_of_mul (h0 0 hz))
   obtain ⟨G, U, v₁, C, e₁, -, -, -, hU, f₂, f₁, hG⟩ := fullGam g r L M M B _ Y κ θ 𝒯 c₀.2 hM h3 hB _ ⟨m₁ 0 hz, m₂ 0 hz⟩ hY
     (right_ne_zero_of_mul (h0 0 hz))

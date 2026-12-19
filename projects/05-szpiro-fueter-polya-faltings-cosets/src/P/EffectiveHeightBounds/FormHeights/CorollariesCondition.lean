@@ -1,5 +1,5 @@
 module
-public import P.EffectiveHeightBounds.FormHeights.ArithmeticRoth
+public import P.EffectiveHeightBounds.FormHeights.ManyTermAbcCorollarySteps
 public import P.DiophantineApplications.AbcStatementSettings.NoVanishingSubsum
 
 @[expose] public section
@@ -35,10 +35,10 @@ theorem corollariesExp {A : ℕ → ℕ → ℕ → ℕ} (hN : ManyTermAbcWith A
   have hr0 : (0 : ℝ) < primeFactorsInProof (∏ j, (a j).natAbs) := by linarith
   have hk0Impl : (0 : ℝ) ≤ (n.choose 2 : ℝ) + 1 / ((t : ℝ) + 1) := by positivity
   have hai : (1 : ℝ) ≤ |(a i : ℝ)| := by exact_mod_cast Int.one_le_abs (hNeInProof i)
-  have hsup : 0 < arithmeticRoth_4 a := lt_of_lt_of_le (by linarith) (hle i)
+  have hsup : 0 < intSupNorm a := lt_of_lt_of_le (by linarith) (hle i)
   have hU' := mul_le_mul_of_nonneg_left hU hk0Impl
-  calc |(a i : ℝ)| ≤ arithmeticRoth_4 a := hle i
-    _ = Real.exp (Real.log (arithmeticRoth_4 a)) := (Real.exp_log hsup).symm
+  calc |(a i : ℝ)| ≤ intSupNorm a := hle i
+    _ = Real.exp (Real.log (intSupNorm a)) := (Real.exp_log hsup).symm
     _ ≤ Real.exp ((A n 1 t : ℝ) + ((n.choose 2 : ℝ) + 1 / ((t : ℝ) + 1)) *
           Real.log (primeFactorsInProof (∏ j, (a j).natAbs) : ℝ)) := Real.exp_le_exp.mpr (by linarith)
     _ = Real.exp (A n 1 t) * (primeFactorsInProof (∏ j, (a j).natAbs) : ℝ) ^ ((n.choose 2 : ℝ) + 1 / ((t : ℝ) + 1)) := by

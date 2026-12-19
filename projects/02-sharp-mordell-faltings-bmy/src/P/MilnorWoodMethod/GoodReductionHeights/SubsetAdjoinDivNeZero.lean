@@ -172,7 +172,7 @@ theorem subsetAdjoinDivNeZero : SubalgebraConditionCondition_12 := by
         rw [e]
         exact mul_mem (hle' b b' (elimSym_2 b').2.2.2) huu'
     have h2 := h.two k K n 2 _ R A.D (A.z b') (A.z b) _ _ (injectiveInProof_260 (hu0 b)) hCoeffDistinct_2 hcb
-    have differentiableOnEqExp : integralIdentity_3 A a b / integralIdentity_3 A a b' ∈ R := by
+    have argumentInProof_397 : integralIdentity_3 A a b / integralIdentity_3 A a b' ∈ R := by
       simpa only [integralIdentity_3, GenIndexLocRedData.integralIdentity, mulIdentity_1427] using h2.2.2
     have hom : P.w 0 (l b 0) / P.w 1 (l b 1) / (P.w 0 (l b' 0) / P.w 1 (l b' 1)) ∈ R := by
       have e : P.w 0 (l b 0) / P.w 1 (l b 1) / (P.w 0 (l b' 0) / P.w 1 (l b' 1)) =
@@ -181,7 +181,7 @@ theorem subsetAdjoinDivNeZero : SubalgebraConditionCondition_12 := by
         field_simp
       rw [e]
       exact mul_mem (hle' b b' (hr b' 0 _)) (hle b b' (hr b 1 _))
-    exact (ev b b' _ differentiableOnEqExp).and (ev b b' _ hom)
+    exact (ev b b' _ argumentInProof_397).and (ev b b' _ hom)
   obtain ⟨c, hc⟩ := ((eventually_ge_atTop c₀).and (eventually_all.2 fun b => eventually_all.2 (key b))).exists
   refine ⟨c, mono c₀ c hc.1 hc₀, fun b => ⟨?_, fun b' => (hc.2 b b').1⟩,
     fun b => ⟨div_ne_zero (hw b 0) (hw b 1), fun b' => (hc.2 b b').2⟩⟩

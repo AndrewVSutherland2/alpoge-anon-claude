@@ -25,18 +25,18 @@ theorem matrixBound_54 (hM : M.mass = 1) {ι : Type} [Fintype ι] (𝒢 : ι →
       conePairing Ψ.sig Ψ.fromBlocksIdentity - ε ≤ conePairing Φ.sig (a.smul (subgroupZMod_5 p 0 1) Ψ.fromBlocksIdentity) := by
   set X := 𝒢 i₀
   have hc : ∀ i, Compatible X (𝒢 i) := h i₀
-  obtain ⟨η, hη, finrankBound_7⟩ := existsSubalgebraEndSubmoduleSystem hM hc h hε Finset.univ hε
+  obtain ⟨η, hη, finrankBound_7⟩ := exists_laxHom_forall_mem_le hM hc h hε Finset.univ hε
   obtain ⟨j₁, hFibre, fibre⟩ := icoEqTop hM X hη
   obtain ⟨j₂, hSubringMembershipIdentity_4, hEvalIdentity_82⟩ := icoEqTop hM X.evalIdentity_3 hε
   set B := radius X.evalIdentity_3.onePointInfty_3 + ε + (p + 1) / 2 * radius (X.evalIdentity_3.f 0)
   have hB : 0 < B := add_pos_of_pos_of_nonneg (add_pos_of_nonneg_of_pos (valueNonneg _) hε)
     (mul_nonneg (by positivity) (valueNonneg _))
-  obtain ⟨ϱ, hLamBound_3, j, hj, j', hj', θ', hIcoMembership, isOpenMemTarget⟩ := icoGe_2 (p := p) hM (onePoint_7 p K) (onePoint_6 p X.pointFiltration) (topEqOrNe X)
+  obtain ⟨ϱ, hLamBound_3, j, hj, j', hj', θ', hIcoMembership, argumentInProof_479⟩ := icoGe_2 (p := p) hM (onePoint_7 p K) (onePoint_6 p X.pointFiltration) (topEqOrNe X)
     (eqOrNeElim X 1).symm (memMapZModMem fun s => by rw [leftInverseInvFunInjective]; exact (X.topConstSmul.setoidInProof_5 s).1)
     (div_pos hε hB) (max j₁ j₂) (max hFibre hSubringMembershipIdentity_4)
   obtain ⟨Φ₀, H₀, pos, -, intermediateFieldAlgebraicNumbers⟩ := fibre j' (le_of_max_le_left hj') ϱ (le_of_max_le_left hLamBound_3) 0 ⟨le_rfl, one_pos⟩
   obtain ⟨Ψ, hPosLeOfMaxLeRight, pos', -, -⟩ := hEvalIdentity_82 j (le_of_max_le_right hj) ϱ (le_of_max_le_right hLamBound_3) θ' hIcoMembership
-  rw [← onePointMatrixEq, ← topEqSetoid hM, ← subgroupZModEqSetoid hM, ← H₀, ← hPosLeOfMaxLeRight, ← ZModTailDistSigData.sig, ← ZModTailDistSigData.sig] at isOpenMemTarget
+  rw [← onePointMatrixEq, ← topEqSetoid hM, ← subgroupZModEqSetoid hM, ← H₀, ← hPosLeOfMaxLeRight, ← ZModTailDistSigData.sig, ← ZModTailDistSigData.sig] at argumentInProof_479
   obtain ⟨Φ, D, cut, small⟩ := finrankBound_7 Φ₀
   refine ⟨Φ, Ψ, subLeSubLeftMulLeMulOfNonnegRight_2 (cut.intermediateFieldAlgebraicNumbers 0 intermediateFieldAlgebraicNumbers) hε.le, fun i n hn => ?_, ?_⟩
   · have V := (cut.distLeMul_8 fun k => topStep (h i k)).trans (valueNonpos_12 pos (hc i))
@@ -52,7 +52,7 @@ theorem matrixBound_54 (hM : M.mass = 1) {ι : Type} [Fintype ι] (𝒢 : ι →
     have evalBoundInProof := matrixLeDist u ((supportMonomial_3 p X.antipodal j' 0 ϱ).valueNonnegPolynomialLe.mapFiltration (a.smul (subgroupZMod_5 p 0 1) Ψ.sig)) Φ₀.sig
     have err : radius u * dist ((supportMonomial_3 p X.antipodal j' 0 ϱ).valueNonnegPolynomialLe.mapFiltration (a.smul (subgroupZMod_5 p 0 1) Ψ.sig)) Φ₀.sig ≤ ε := by
       rw [dist_comm, coneIdentityActIdentityEq_2]
-      exact (mul_le_mul (addBound_205 Ψ) isOpenMemTarget dist_nonneg hB.le).trans_eq (mul_div_cancel₀ ε hB.ne')
+      exact (mul_le_mul (addBound_205 Ψ) argumentInProof_479 dist_nonneg hB.le).trans_eq (mul_div_cancel₀ ε hB.ne')
     rw [matrixIdentity u, matrixIdentity u] at evalBoundInProof
     rw [cut.sig hc (valueNonpos_12 pos X.topConstSmul), ← matrixIdentity_104 a (subgroupZMod_5 p 0 1)]
     linarith [cut.matrixNonpos comapBoundZeroLeOneLe Φ₀.sig]

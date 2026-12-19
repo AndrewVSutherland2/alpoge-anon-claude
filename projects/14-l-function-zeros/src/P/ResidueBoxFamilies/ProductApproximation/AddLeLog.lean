@@ -1,11 +1,11 @@
 module
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition
+public import P.ResidueBoxFamilies.RampProfiles.ExistsApproximant
 
 @[expose] public section
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.PermCondition.RpowNonnegRpowAddTheory
+namespace ArtinLSeries.ProductFamilyEstimates.PermCondition.RpowNonnegRpowAddTheory
 
 theorem addLeLog_21 {n eq₁ G : ℕ} {C₂ realInProof_101 X : ℝ} (hC₂ : 0 ≤ C₂) (hValueNonneg_48 : 0 ≤ realInProof_101) (hL : 700 ≤ Real.log n)
     (h1 : (C₂ + 4 + 2 * realInProof_101) * n * Real.log n ≤ eq₁ * Real.log 2) (hClosedBallMembership : 0 < X)
@@ -51,8 +51,8 @@ theorem addLeLog_21 {n eq₁ G : ℕ} {C₂ realInProof_101 X : ℝ} (hC₂ : 0 
     nlinarith
   · have : ((6 * n + (G + 1) * n + 2 * n : ℕ) : ℝ) ≤ ((eq₁ - 3 * (1200 * n) - 6 * n : ℕ) : ℝ) := by
       rw [hcast]; push_cast
-      have ltOfLeOfNeSubAddCancel : ((G : ℝ) + 1) * n ≤ (C₂ * Real.log n + 2) * n := mul_le_mul_of_nonneg_right hG hn0Impl
+      have argumentInProof_482 : ((G : ℝ) + 1) * n ≤ (C₂ * Real.log n + 2) * n := mul_le_mul_of_nonneg_right hG hn0Impl
       nlinarith
     exact_mod_cast this
 
-end ArtinLSeries.CutOutInWeightImpl.PermCondition.RpowNonnegRpowAddTheory
+end ArtinLSeries.ProductFamilyEstimates.PermCondition.RpowNonnegRpowAddTheory

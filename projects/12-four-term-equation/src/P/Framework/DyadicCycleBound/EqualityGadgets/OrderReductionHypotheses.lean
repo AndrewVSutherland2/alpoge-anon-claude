@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.DyadicCycleBound.EqualityGadgets.RelativeInequalityAt
+public import P.Framework.DyadicCycleBound.EqualityGadgets.LeveledTensorClass
 
 @[expose] public section
 
@@ -37,8 +37,8 @@ def SubmoduleElimCondition_3 {W : Type} [Fintype W] (D j : ℕ) (p : AddMonoidAl
     (∀ x, ConstVarSaturationData D j p (x 0 = x 2 ∧ x 1 = x 3) fun s =>
       s.elim (ψ (.inl false) x + ψ (.inl true) x) fun b => ψ (.inr b) x) ∧
     ∀ row s x, ψ s x = ∑ θ, ∏ side, A row s side (Sum.elim (fun p => x (condSide row side p.1) p.2) θ)
-def submoduleZModIdentity (𝓕 : ZeroRelativeInequalityAtSubmodule_2) (p : AddMonoidAlgebraData) (j : ℕ) : Prop :=
-  ∃ A : IsCompactIsOpenCondition 𝓕.W, SubmoduleElimCondition_3 𝓕.D j p A ∧ ∀ row s side, 𝓕.RelativeInequalityAt (j + 1) _ (A row s side)
+def submoduleZModIdentity (𝓕 : LeveledTensorClass) (p : AddMonoidAlgebraData) (j : ℕ) : Prop :=
+  ∃ A : IsCompactIsOpenCondition 𝓕.W, SubmoduleElimCondition_3 𝓕.D j p A ∧ ∀ row s side, 𝓕.Mem (j + 1) _ (A row s side)
 
 def elimCard_5 (h β ld : ℕ) (s : addMonoidAlgebra) : ℕ := s.elim (ld + 1) fun _ => 2 * β * h
 abbrev LogHeightCondition (W H G : Type) [Fintype H] (β ld : ℕ) :=
@@ -48,29 +48,29 @@ def ElimCardCardCondition {W H G : Type} [Fintype W] [Fintype H] [Fintype G] (D 
   ∀ x : H → Bool × Fin β → W, ConstVarSaturationData D j p (∀ v t, x v (true, t) = x (π v) (false, t)) fun s =>
     ∑ θ : H × G → Fin (elimCard_5 (card H) β ld s) → W, ∏ v, A s v (Sum.elim (x v) fun q =>
       θ (cond q.1.1 ((fl q.1.2)⁻¹ v) v, q.1.2) q.2)
-def RelativeInequalityAtEquivCondition (𝓕 : ZeroRelativeInequalityAtSubmodule_2) (p : AddMonoidAlgebraData) (j : ℕ) {H G : Type} [Fintype H] [Fintype G] [AddCommGroup H] (fl : G → Equiv.Perm H)
-    (β ld : ℕ) : Prop := ∀ q : H, ∃ A : LogHeightCondition 𝓕.W H G β ld, ElimCardCardCondition 𝓕.D j p fl (· + q) A ∧ ∀ s v, 𝓕.RelativeInequalityAt (j + 1) _ (A s v)
+def HasShiftGadgets (𝓕 : LeveledTensorClass) (p : AddMonoidAlgebraData) (j : ℕ) {H G : Type} [Fintype H] [Fintype G] [AddCommGroup H] (fl : G → Equiv.Perm H)
+    (β ld : ℕ) : Prop := ∀ q : H, ∃ A : LogHeightCondition 𝓕.W H G β ld, ElimCardCardCondition 𝓕.D j p fl (· + q) A ∧ ∀ s v, 𝓕.Mem (j + 1) _ (A s v)
 def condInProof {H G : Type} (fl : G → Equiv.Perm H) (p : H × G) (b : Bool) : H := cond b (fl p.2 p.1) p.1
 
 def submoduleResidueField {H G₁ : Type} [Fintype H] [Fintype G₁] [AddCommGroup H] (f₁ : G₁ → Equiv.Perm H) (d β ld lam : ℕ) : Prop :=
   ∃ c, ∀ (J : Type) [Fintype J] (a b : J → H), ∃ (r : ℕ) (n : H × G₁ → ℕ), r ≤ c * (card J + 1) ∧
     (∀ p, n p ≤ c * (card J + 1)) ∧ card G₁ * ∑ u, ∑ g, n (u, g) ^ 2 + d * (card H * (d * (r * card H * ld) ^ 2))
-      ≤ lam * (∑ u, eighthPowerGapRatio (a · = u) ^ 2 + ∑ u, eighthPowerGapRatio (b · = u) ^ 2) + c ∧
-    ∀ (𝓦 : ZeroRelativeInequalityAtSubmodule) (Λ : Type) (cl hContinuousEqContinuousOfFinite : J → Λ), ∃ g : (H → Λ ⊕ (Fin r × H) × Bool × Fin β → 𝓦.W) → submoduleInProof_3,
+      ≤ lam * (∑ u, countSatisfying (a · = u) ^ 2 + ∑ u, countSatisfying (b · = u) ^ 2) + c ∧
+    ∀ (𝓦 : TensorClass) (Λ : Type) (cl hContinuousEqContinuousOfFinite : J → Λ), ∃ g : (H → Λ ⊕ (Fin r × H) × Bool × Fin β → 𝓦.W) → submoduleInProof_3,
       subsemiringMvPolynomial (c * (card J + 1)) (condInProof f₁) n g ∧ ∀ x : H → Λ → 𝓦.W, adjoinEqTop (∀ j, x (a j) (cl j) = x (b j) (hContinuousEqContinuousOfFinite j)) =
         ∑ y : H → (Fin r × H) × Bool × Fin β → 𝓦.W, g (fun v => Sum.elim (x v) (y v)) *
           ∏ q : Fin r × H, adjoinEqTop (∀ v t, y v (q, true, t) = y (v + q.2) (q, false, t))
 def LamEquivCondition : Prop := ∀ C, ∃ lam, ∀ (k a d β ld : ℕ), k ≤ a * a → 0 < β → ld * d ≤ C * β →
   ∃ f₁ : Fin (2 * 4 ^ a) → Equiv.Perm (zMod k), submoduleResidueField f₁ d β ld lam
 
-def SubmoduleFinAttributeCandData.OrderReductionHypotheses (𝒜 : SubmoduleFinAttributeCandData) (hyp : ZeroRelativeInequalityAtSubmodule_2 → AddMonoidAlgebraData → ℕ → Prop) : Prop :=
+def SubmoduleFinAttributeCandData.OrderReductionHypotheses (𝒜 : SubmoduleFinAttributeCandData) (hyp : LeveledTensorClass → AddMonoidAlgebraData → ℕ → Prop) : Prop :=
   ∀ j, 𝒜.P.i₀ ≤ j → j < 𝒜.P.i₀ + 𝒜.km → hyp 𝒜.𝓕 𝒜.p j
-def SubgroupEquivSubmoduleCondition (hyp : ZeroRelativeInequalityAtSubmodule_2 → AddMonoidAlgebraData → ℕ → Prop) (D D' : Type) [Fintype D] [Fintype D'] (e : ℕ) (l w : ℝ) : Prop :=
+def SubgroupEquivSubmoduleCondition (hyp : LeveledTensorClass → AddMonoidAlgebraData → ℕ → Prop) (D D' : Type) [Fintype D] [Fintype D'] (e : ℕ) (l w : ℝ) : Prop :=
   ∀ c, ∃ c' f, ∀ (𝒜 : SubmoduleFinAttributeCandData) nR N K oneLeMulOfOneLeOfOneLe s (B : ℕ) (toExtInProof Φ : ℝ), 𝒜.SubringLamCondition → 𝒜.OrderReductionHypotheses hyp → 𝒜.k + e ≤ 𝒜.km →
     c' * (K + 1) < 𝒜.z → c' * oneLeMulOfOneLeOfOneLe < 2 ^ s → toExtInProof ≤ B → Φ ≤ B ^ 2 → nR + c' * B * 𝒜.z ≤ 𝒜.nb →
     c' * B * 𝒜.Γ.logHeightLeFinrank_2 c' ≤ 𝒜.nb → (c' * (𝒜.z * 𝒜.σ₁) : ℕ) ≤ toExtInProof → submoduleInProof_10 𝒜 c D nR N K oneLeMulOfOneLeOfOneLe (s + f) toExtInProof Φ →
     submoduleInProof_10 (𝒜.next e) c' D' (nR + c' * B * 𝒜.z) (N + c' * B) (c' * (K + 1)) (c' * oneLeMulOfOneLeOfOneLe) s (w * toExtInProof) (l * Φ + c' * toExtInProof ^ 2)
-def InjInjectivePadicValNatData (hyp : ZeroRelativeInequalityAtSubmodule_2 → AddMonoidAlgebraData → ℕ → Prop) (D : Type) [Fintype D] (C f e : ℕ) : Prop :=
+def InjInjectivePadicValNatData (hyp : LeveledTensorClass → AddMonoidAlgebraData → ℕ → Prop) (D : Type) [Fintype D] (C f e : ℕ) : Prop :=
   ∀ I (𝒜 : SubmoduleFinAttributeCandData) (nR N K oneLeMulOfOneLeOfOneLe s B : ℕ), 𝒜.SubringLamCondition → 𝒜.OrderReductionHypotheses hyp → 𝒜.k + e * I ≤ 𝒜.km → C ^ I * (K + 2) ≤ 𝒜.z →
     C ^ I * oneLeMulOfOneLeOfOneLe < 2 ^ s → nR + C * I * B * 𝒜.z ≤ 𝒜.nb → C ^ (I + 1) * B * (𝒜.Γ.S + 𝒜.z ^ C) ≤ 𝒜.nb →
     C * 2 ^ I * (𝒜.z * 𝒜.σ₁) ≤ B → submoduleInProof_10 𝒜 0 D nR N K oneLeMulOfOneLeOfOneLe (s + f * I) B (B ^ 2) →
@@ -80,7 +80,7 @@ def InjInjectivePadicValNatData (hyp : ZeroRelativeInequalityAtSubmodule_2 → A
 def EquivPermCondition_3 : Prop := ∀ C, ∃ n k₀, ∀ k ≥ k₀, ∀ (G : Type) [Fintype G] (fl : G → Equiv.Perm (zMod k))
   (β ld : ℕ), 0 < card G → card G ^ n ≤ 2 ^ k → 0 < β → (ld + 1) * card G ≤ C * β →
   ∃ (D : Type) (_ : Fintype D) (c f e : ℕ), 4 ≤ card D ∧
-    InjInjectivePadicValNatData (fun 𝓕 p j => submoduleZModIdentity 𝓕 p j ∧ RelativeInequalityAtEquivCondition 𝓕 p j fl β ld) D c f e
+    InjInjectivePadicValNatData (fun 𝓕 p j => submoduleZModIdentity 𝓕 p j ∧ HasShiftGadgets 𝓕 p j fl β ld) D c f e
 
 end
 end ArithmeticProofFramework.DyadicCycleBound.LevelReduction

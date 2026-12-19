@@ -2,7 +2,7 @@ import Mathlib
 import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.LSeriesContinuation.AevalIdentity
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace LSeriesContinuation
 
@@ -65,4 +65,4 @@ theorem toFunIdentity_8 (c : NumberFieldToFunIdealModulusData K)
 
 end LSeriesContinuation
 
-end DeductionImpl
+end ClassFieldTheory

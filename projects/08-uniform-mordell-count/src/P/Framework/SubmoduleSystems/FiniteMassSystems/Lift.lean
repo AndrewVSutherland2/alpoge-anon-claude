@@ -26,13 +26,13 @@ theorem lowBound_5 (t : Matrix κ ι ℤ) : (low T ι).map t ≤ low T κ := by
   rw [lowIdentity_13, lowIdentity_13]
   exact arithmeticActionSumMemLe t _
 theorem lowIdentity_3 : low T (ι ⊕ κ) = (low T ι).directSum (low T κ) := by
-  rw [lowIdentity_13, lowIdentity_13, lowIdentity_13, directSumSubmodulesIdentity_2]
+  rw [lowIdentity_13, lowIdentity_13, lowIdentity_13, directSumIdentity_2]
 theorem relDistinct_7 {S : T.Sub ι} (ho : S ≤ T.o.pow ι) : T.rel S (low T ι) ≠ ∞ :=
   ne_top_of_le_ne_top (T.fin _ (ClosedSubmoduleSystem.hSTendstoMem 1 (T.pow_mem ι))).2 (T.relBound_3 ho _)
 theorem monoIdentityLe (t : Matrix κ ι ℤ) {S : T.Sub ι} (ho : S ≤ T.o.pow ι) : S.map t ≤ T.o.pow κ :=
   (monoIdentity t ho).trans (arithmeticActionSumMemLe t _)
-theorem directSumSubmodulesBound_2 {S : T.Sub ι} {B : T.Sub κ} (ho : S ≤ T.o.pow ι) (ho' : B ≤ T.o.pow κ) :
-    S.directSum B ≤ T.o.pow (ι ⊕ κ) := (directSumSubmodulesBound ho ho').trans (directSumSubmodulesIdentity_2 _).ge
+theorem directSumBound_2 {S : T.Sub ι} {B : T.Sub κ} (ho : S ≤ T.o.pow ι) (ho' : B ≤ T.o.pow κ) :
+    S.directSum B ≤ T.o.pow (ι ⊕ κ) := (directSumBound ho ho').trans (directSumIdentity_2 _).ge
 theorem hSMem {S : T.Sub ι} (hS : S ∈ T.C ι) : T.subInProof 1 S ∈ T.C ι := (T.C ι).sup_mem hS lowMembership
 theorem matrixGt_10 {S : T.Sub ι} (ho : S ≤ T.o.pow ι) : T.subInProof 1 S ≤ T.o.pow ι := sup_le ho lowBound
 theorem sIdentity_30 {S : T.Sub ι} (h : low T ι ≤ S) : T.subInProof 1 S = S := sup_eq_left.2 h
@@ -75,8 +75,8 @@ theorem aboveIdentity_3 (X : l.M.Sub ι) (Y : l.M.Sub κ) :
     l.above (X.directSum Y : l.M.Sub (ι ⊕ κ)) = (l.above X).directSum (l.above Y) := by
   have cast : ∀ {α β : Type} (f : α → β), selImpl R f = intMatrixCast R (selImpl ℤ f) := fun f =>
     (mulVecLinInProof_2 (Int.castRingHom R) f).symm
-  rw [directSumSubmodulesEqComap, aboveIdentity_2, cast, cast, l.comap, l.comap, ← inf_inf_distrib_right, ← directSumSubmodulesEqComap,
-    inf_eq_left.2 (directSumSubmodulesBound_2 (l.aboveBound X) (l.aboveBound Y))]
+  rw [directSumEqComap, aboveIdentity_2, cast, cast, l.comap, l.comap, ← inf_inf_distrib_right, ← directSumEqComap,
+    inf_eq_left.2 (directSumBound_2 (l.aboveBound X) (l.aboveBound Y))]
 theorem eNNRealLeMetric : l.M.mass = 1 := by
   rw [FiniteMassSubmoduleSystem.mass, l.logLeNatAbs, subEqCastSucc, ClosedSubmoduleSystem.cardIdentity_5.2, Fintype.card_unit, Nat.cast_one]
 
@@ -125,7 +125,7 @@ theorem valuationIdentityIdentity_33 (t : Matrix κ ι ℤ) (X : (submoduleMembe
 theorem valuationIdentityIdentity_42 (t : Matrix κ ι ℤ) (X : (submoduleMembership_2 T).Sub κ) :
     valuationIdentity_6 (X.comap t : (submoduleMembership_2 T).Sub ι) = (valuationIdentity_6 X).comap t ⊓ T.o.pow ι :=
   (MapRelIffMapInfTheory.up ι).symm_apply_eq.2 <| (CompleteMeasuredSubmoduleSystem.liftIdentity_6 t X).trans <| by
-    rw [OrderIso.map_inf, MapRelIffMapInfTheory.comapSubmoduleIdentity_17, MapRelIffMapInfTheory.powLeAdd_3, valuationIdentityEqLift]
+    rw [OrderIso.map_inf, MapRelIffMapInfTheory.comapIdentity_17, MapRelIffMapInfTheory.powLeAdd_3, valuationIdentityEqLift]
 theorem relEqSubmoduleMembership (X Y : (submoduleMembership_2 T).Sub ι) : T.rel (valuationIdentity_6 X) (valuationIdentity_6 Y) = (submoduleMembership_2 T).rel X Y := by
   rw [← MapRelIffMapInfTheory.relIdentity_16 T.toMeasuredSubmoduleSystem, valuationIdentityEqLift, valuationIdentityEqLift]
   rfl
@@ -144,7 +144,7 @@ theorem submoduleMembershipValuation : SubBotInfAppData (M := (submoduleMembersh
     yMemS_2 ((valuationIdentityIdentity_42 t X).trans (inf_comm _ _)) (T.inf_comap_mem_C t _ ClosedSubmoduleSystem.hSSIdentityMem _ hX)
 
 theorem submoduleMembershipSub (ι : Type) [Fintype ι] :
-    RealValuedLattice.isAlgClosedIsLocalRing (L := (submoduleMembership_2 T).Sub ι) {X | valuationIdentity_6 X ∈ T.C ι} ⊆ {X | valuationIdentity_6 X ∈ T.C ι} := by
+    RealValuedLattice.rankClosure (L := (submoduleMembership_2 T).Sub ι) {X | valuationIdentity_6 X ∈ T.C ι} ⊆ {X | valuationIdentity_6 X ∈ T.C ι} := by
   intro X hX
   choose Y hY d using fun n : ℕ => hX (1 / (n + 1)) Nat.one_div_pos_of_nat
   refine T.L_le_C ι (T.closed (fun n => valuationIdentity_6 (Y n)) _ (fun n => ?_) ?_)

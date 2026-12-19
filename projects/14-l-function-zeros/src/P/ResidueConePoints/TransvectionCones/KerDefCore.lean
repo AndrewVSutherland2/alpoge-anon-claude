@@ -15,7 +15,7 @@ noncomputable section
 
 namespace ArtinLSeries.GaloisConjugateShifts.BijectiveChooseEqZeroOfLtTheory.FinRangeSuccFinOneEqZeroTheory
 
-open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
+open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -29,7 +29,7 @@ theorem bijectiveAevalIdentity_2 {R : Type*} [CommRing R] [Finite R] (r : ℕ) (
   have hs : Function.Surjective (ProjectiveLineCones.matrixInProof_53 r s).mulVec := Matrix.mulVec_surjective_iff_isUnit.2 hu
   exact ⟨Finite.injective_iff_surjective.2 hs, hs⟩
 
-theorem artinLSeriesIdentity_11 {K : Type} [Field K] (W : GaussianGeometry K) (B : Fin (0 + 1) → FamElimInrDepNilData) (ϱ : ℝ≥0)
+theorem finRangeReverse_zero {K : Type} [Field K] (W : GaussianGeometry K) (B : Fin (0 + 1) → RenamedBlock) (ϱ : ℝ≥0)
     (y : W.M.F) : ArtinLSeries.GaloisConjugateShifts.finRangeReverse W B ϱ y = ArtinLSeries.GaloisConjugateShifts.toExtLeMatrix W (B 0) ϱ y := by
   first | rfl | simp [ArtinLSeries.GaloisConjugateShifts.finRangeReverse, List.finRange_succ] | simp [ArtinLSeries.GaloisConjugateShifts.finRangeReverse]
 
@@ -44,10 +44,10 @@ def zMod_8 (κ : Type) (r : ℕ) (D γ : Type) : (κ × Fin (r + 1) → D → γ
 
 theorem distLePow_55 {w : PairMemDomUpperData L} {ω : TotalDegreeRegularCondition} {S G : ℝ} (hreg : w.UltrafilterFilterAtTopUniformOnData ω S G) {n r : ℕ} {κ : Type}
     [Fintype κ] [DecidableEq κ] {q₂ q₃ m : ℕ} [NeZero q₂] [NeZero q₃] [NeZero m] (hValueNonneg_42 : q₃ = q₂ * m)
-    (hcard : (Fintype.card (κ × Fin (r + 1) × w.D) : ℝ) ≤ S) (hbig : ContainsSpecialLinearImpl ω S n q₂)
+    (hcard : (Fintype.card (κ × Fin (r + 1) × w.D) : ℝ) ≤ S) (hbig : PrimePowersLe ω S n q₂)
     (finiteIndexInProof_34 : MatrixPosCardBitsData ω S n fun _ : κ × Fin (r + 1) × w.D => q₃) (v : ℤ)
     (Z : κ × Fin (r + 1) → MixedSampleSpace → expIdentity w.D q₂) (U : κ × Fin (r + 1) → MixedSampleSpace → expIdentity w.D m)
-    (hZU : IsUniformLocal (pairVariables (fun o ν => Z ν o) fun o ν => U ν o)) (evalFinrankIdentity : FamElimInrDepNilData) (topInProof_63 : evalFinrankIdentity.Is fun o ν => U ν o)
+    (hZU : IsUniformLocal (pairVariables (fun o ν => Z ν o) fun o ν => U ν o)) (evalFinrankIdentity : RenamedBlock) (topInProof_63 : evalFinrankIdentity.Is fun o ν => U ν o)
     (hoff : evalFinrankIdentity.LocSetoidCondition fun o ν => Z ν o) {P : Nat.Primes} (hP : P ∈ ω.S)
     (F₀ : κ × Fin (r + 1) → MixedSampleSpace → w.D → ZMod ((P : ℕ) ^ n))
     (Q : κ × Fin (r + 1) → MixedSampleSpace → w.D → Fin (q₂ / (P : ℕ) ^ n))
@@ -118,18 +118,18 @@ theorem distLePow_55 {w : PairMemDomUpperData L} {ω : TotalDegreeRegularConditi
       simp only [expIdentity, Fintype.card_prod, Fintype.card_fun, ZMod.card, Fintype.card_fin]
       ring
     rw [cardInProof_126, Nat.cast_pow, Real.log_pow]
-    have hAlgebraMapNeZero : 0 ≤ Real.log (q₃ : ℝ) := Real.log_nonneg (by exact_mod_cast NeZero.one_le)
+    have argumentInProof_405 : 0 ≤ Real.log (q₃ : ℝ) := Real.log_nonneg (by exact_mod_cast NeZero.one_le)
     by_cases hNeInProof : Nonempty (κ × Fin (r + 1) × w.D)
     · have hl : Real.log (q₃ : ℝ) ≤ S := (finiteIndexInProof_34 hNeInProof.some).1
       calc (Fintype.card (κ × Fin (r + 1) × w.D) : ℝ) * Real.log q₃ ≤ S * S :=
-            mul_le_mul hcard hl hAlgebraMapNeZero (by linarith)
+            mul_le_mul hcard hl argumentInProof_405 (by linarith)
         _ = S ^ 2 := by ring
     · rw [Fintype.card_eq_zero_iff.2 (not_nonempty_iff.1 hNeInProof)]
       simp only [Nat.cast_zero, zero_mul]
       positivity
   have hB' : ∀ l : Fin (0 + 1), evalFinrankIdentity.Is (pairVariables T fun o (x : {x : Fin (0 + 1) × κ // x.1 < l}) => X x o) := by
     intro l
-    unfold FamElimInrDepNilData.Is at topInProof_63 ⊢
+    unfold RenamedBlock.Is at topInProof_63 ⊢
     rw [← topInProof_63]
     refine Setoid.ext fun a b => ?_
     rw [Setoid.ker_def, Setoid.ker_def]
@@ -152,7 +152,7 @@ theorem distLePow_55 {w : PairMemDomUpperData L} {ω : TotalDegreeRegularConditi
   have polynomialPadicAlgCl_2 := distLePow_25 (w.derivationInProof.sys P h7) hS (hbig P hP) hcardImpl X hU' hHImpl (fun _ => evalFinrankIdentity) hB' hoff'
     submoduleZMod_133 Q' hIndepIffIdentity_2 (fun x j => hX (x.2, j.1) j.2) SubmoduleMatrixCondition A' (fun i => hA (e i)) ϱ realInProof_91 (fun i μ _ => hLamBound_3 (e i) μ)
     (fun _ => 1) φ' (fun _ _ _ _ _ _ _ _ => rfl)
-  rw [artinLSeriesIdentity_11] at polynomialPadicAlgCl_2
+  rw [finRangeReverse_zero] at polynomialPadicAlgCl_2
   simp only [Units.val_one, one_mul] at polynomialPadicAlgCl_2
   have mkRep : ∀ E : MixedSampleSpace → (Fin (0 + 1) × κ) × (Fin (r + 1) × w.D) → ZMod ((P : ℕ) ^ n),
       w.derivationInProof.lNeCard P n A' (fun i o => E o i) = (w.derivationInProof.core P).evalEqZero_2 (ZeroFreeHalfPlane.Cone.lNeCard (w.derivationInProof.sys P h7) n A' E) := by
@@ -160,7 +160,7 @@ theorem distLePow_55 {w : PairMemDomUpperData L} {ω : TotalDegreeRegularConditi
     simp only [ZeroFreeHalfPlane.PairMemDomUpperData.lNeCard, ZeroFreeHalfPlane.Cone.lNeCard, ZeroFreeHalfPlane.spanIdentity_10]
     congr 1
     funext i
-    simp only [ZeroFreeHalfPlane.PairMemDomUpperData.coneImpl, dif_pos h7]
+    simp only [ZeroFreeHalfPlane.PairMemDomUpperData.localDigitFiltration, dif_pos h7]
   have hAddGt_5 : IsUniformLocal fun o (ν : κ × Fin (r + 1) × w.D) =>
       ProjectiveLineCones.aevalIdentity_6 (v : ZMod ((P : ℕ) ^ n)) (fun l => F₀ (ν.1, l) o ν.2.2) ν.2.1 :=
     ExportDependsOnTheory.submoduleIndep hAevalEqDerivation.computableGt.computableGt etaleCoordinates_4

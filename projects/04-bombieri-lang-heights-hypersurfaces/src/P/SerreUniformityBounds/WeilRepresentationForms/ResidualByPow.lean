@@ -221,7 +221,7 @@ theorem evenZMod : CorollariesCondition_18 := by
   have hEvenEqBy : Even k := by
     rcases hT.2.2 with ⟨_, _, rfl⟩ | ⟨_, _, rfl⟩ <;> decide
   have h2 : ∀ a : Fin 2 → ZMod p, a + a = 0 → a = 0 := by
-    have memComplSingletonIff : (2 : ZMod p) ≠ 0 := by
+    have argumentInProof_436 : (2 : ZMod p) ≠ 0 := by
       intro h
       have h' : ((2 : ℕ) : ZMod p) = 0 := by exact_mod_cast h
       rw [ZMod.natCast_eq_zero_iff] at h'
@@ -230,7 +230,7 @@ theorem evenZMod : CorollariesCondition_18 := by
     intro a ha
     funext i
     have : (2 : ZMod p) * a i = 0 := by rw [two_mul]; exact congrFun ha i
-    exact (mul_eq_zero.1 this).resolve_left memComplSingletonIff
+    exact (mul_eq_zero.1 this).resolve_left argumentInProof_436
   obtain ⟨continuousLinearMapInProof, hg3, hc3⟩ := stdAddCharInProof_10 p 3 le_rfl
   obtain ⟨decayLog, stdAddCharInProof_11, complexInProof_9⟩ := stdAddCharInProof_10 p 5 (by norm_num)
   choose zMod_280 stdAddCharInProof_13 qExpansionInProof_2 using fun x => ArithmeticAbelianHeightsCondition_27.dualEqC argumentInProof_28 p n s k κ ρ hp hT hκ hρ x

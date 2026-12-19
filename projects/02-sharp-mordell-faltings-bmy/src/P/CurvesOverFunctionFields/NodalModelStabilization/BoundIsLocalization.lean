@@ -35,7 +35,7 @@ theorem boundIsLocalization : ArithmeticAbelianHeightsCondition_19 := by
       · rw [r1, e.genusImpl]
         exact hS i
       · exact ⟨(r2 β hβ).1.ge, fun _ => (R.indepFunGt β hβ).2.1⟩
-    have toLexIdentity : ∀ β ∈ S.rangeBound, (S'.d (e.up β).1 = 0 ↔ S'.d (S'.topInProof (e.up β)).1 ≠ 0) := by
+    have argumentInProof_514 : ∀ β ∈ S.rangeBound, (S'.d (e.up β).1 = 0 ↔ S'.d (S'.topInProof (e.up β)).1 ≠ 0) := by
       intro β hβ
       rw [e.fst, r1]
       by_cases h1 : β ∈ E
@@ -53,10 +53,10 @@ theorem boundIsLocalization : ArithmeticAbelianHeightsCondition_19 := by
     refine Iff.trans ?_ ⟨fun h => lt_of_le_of_ne (heightConjectureIffRoot _).1 (Ne.symm h), ne_of_gt⟩
     rcases R.all β'.1 with ⟨i, hi⟩ | ⟨β, hβ, hi⟩
     · obtain ⟨β, rfl⟩ := e.gEqInl β' i hi.symm
-      exact toLexIdentity β ((R.nodes β).mp hβ')
+      exact argumentInProof_514 β ((R.nodes β).mp hβ')
     · rcases ((r2 β hβ).2 β' hβ').mp hi.symm with rfl | rfl <;> rw [S'.hTopIdentity]
-      · exact iff_not_comm.mp (toLexIdentity β (hE β hβ).1)
-      · exact iff_not_comm.mp (toLexIdentity _ (S.topMemRangeBound.mpr (hE β hβ).1))
+      · exact iff_not_comm.mp (argumentInProof_514 β (hE β hβ).1)
+      · exact iff_not_comm.mp (argumentInProof_514 _ (S.topMemRangeBound.mpr (hE β hβ).1))
   obtain ⟨S, M, hM, hK⟩ := (hN L Ω F t hB hg C).1 b
   obtain ⟨S', M', h1, h2, h3⟩ := main _ S M rfl hM.pre
   refine ⟨S', M', K.fill L Ω F t hB C.X b S' M' h1, h2, fun γ hγ =>

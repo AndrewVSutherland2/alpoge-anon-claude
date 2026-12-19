@@ -145,7 +145,7 @@ theorem aMemIntermediateField [IsAlgClosed k] [Fintype ι] {F : ι → MvPolynom
   classical
   let Z : Ideal (MvPolynomial ι k) → Set (ι → k) := fun p => {x ∈ S | p ≤ valuationBound_4 {x}}
   have fin := Ideal.finite_minimalPrimes_of_isNoetherianRing _ (valuationBound_4 S)
-  have evalEqFderiv : ∀ x ∈ S, ∃ p ∈ (valuationBound_4 S).minimalPrimes, x ∈ Z p := fun x hx => by
+  have argumentInProof_463 : ∀ x ∈ S, ∃ p ∈ (valuationBound_4 S).minimalPrimes, x ∈ Z p := fun x hx => by
     have := valuationBoundIsPrime_2 x
     obtain ⟨p, a, b⟩ := Ideal.exists_minimalPrimes_le (valuationBoundBound_5 (Set.singleton_subset_iff.2 hx))
     exact ⟨p, a, hx, b⟩
@@ -156,7 +156,7 @@ theorem aMemIntermediateField [IsAlgClosed k] [Fintype ι] {F : ι → MvPolynom
     by_contra h
     choose! T hT using fun p (hp : p ∈ (valuationBound_4 S).minimalPrimes) => (by_contra fun a => h ⟨⟨p, hp, a⟩⟩ : IsAlgClosedMvPolynomialCondition_5 (Z p))
     refine inf ⟨_, fin.biUnion fun p hp => (hT p hp).1, fun x hx => ?_⟩
-    obtain ⟨p, hp, a⟩ := evalEqFderiv x hx
+    obtain ⟨p, hp, a⟩ := argumentInProof_463 x hx
     obtain ⟨y, b, c⟩ := (hT p hp).2 x a
     exact ⟨y, Set.mem_biUnion hp b, c⟩
   have casesZero : ∀ p : B, ∃ q : B, ∀ x ∈ Z p.1, matrixInProof_44 F x ∈ Z q.1 := fun p => by
@@ -189,7 +189,7 @@ theorem aMemIntermediateField [IsAlgClosed k] [Fintype ι] {F : ι → MvPolynom
   generalize s^[a] p₀ = p at e
   refine ⟨n, by omega, Z p.1, fun x h => h.1, ?_, fun x h => by have := it n p x h; rwa [← e] at this, p.2.2⟩
   obtain ⟨q, hq, h⟩ := (p.2.1.1.1.inf_le' (s := fin.toFinset) (f := fun q => valuationBound_4 (Z q))).1 (le_trans (fun P h => valuationBoundIffEval.2 fun x hx => by
-    obtain ⟨q, hq, a⟩ := evalEqFderiv x hx
+    obtain ⟨q, hq, a⟩ := argumentInProof_463 x hx
     exact valuationBoundIffEval.1 (Finset.inf_le (f := fun q => valuationBound_4 (Z q)) (fin.mem_toFinset.2 hq) h) x a) p.2.1.1.2)
   have : q = p.1 := le_antisymm ((le q).trans h) (p.2.1.2 (fin.mem_toFinset.1 hq).1 ((le q).trans h))
   subst this
@@ -548,7 +548,7 @@ theorem existsMvPolynomialIdeal [IsAlgClosed Q] [Algebra ℚ k] {M δ e : ℕ} (
       exact funext fun j => (congrArg (σ.rep · i) (w j)).trans (h3 j)))
     omega
   obtain ⟨m, m0, S', sub, pr, st', inf'⟩ := aMemIntermediateField hF (by omega) st s0 nd inf
-  obtain ⟨κ, padicAlgCl_21, zilberPinkConjectureEqToL⟩ := dim (fun x h => s0 x (sub h)) inf'
+  obtain ⟨κ, padicAlgCl_21, argumentInProof_167⟩ := dim (fun x h => s0 x (sub h)) inf'
   choose f hf efImpl using fun i => iteratedDerivEqPolynomial (A i).hom m
   obtain ⟨F', hF', co, evalEqZero_5⟩ := lm f hf
   have it : ∀ m x, ∀ᶠ i in σ.U, r ((matrixInProof_44 F)^[m] x) i = (matrixInProof_44 (A i).g)^[m] (r x i) := fun m => by
@@ -569,7 +569,7 @@ theorem existsMvPolynomialIdeal [IsAlgClosed Q] [Algebra ℚ k] {M δ e : ℕ} (
   have mp := bindMemValuationBound hF' st'
   have hXIdentity_14 : ∀ x, (∀ P ∈ valuationBound_4 S', eval x P = 0) → matrixInProof_44 F' x = 0 → x = 0 := fun x a h =>
     aEqZero_2 m x (fun P b => a P (valuationBoundBound_5 sub b)) (iooCarrier ▸ h)
-  refine ⟨δ ^ m, κ, f, F', valuationBound_4 S', two.trans (Nat.le_self_pow m0.ne' δ), hf, co, pr, homogeneousComponentMemValuation S', mp, hXIdentity_14, padicAlgCl_21, zilberPinkConjectureEqToL, ?_, ?_⟩
+  refine ⟨δ ^ m, κ, f, F', valuationBound_4 S', two.trans (Nat.le_self_pow m0.ne' δ), hf, co, pr, homogeneousComponentMemValuation S', mp, hXIdentity_14, padicAlgCl_21, argumentInProof_167, ?_, ?_⟩
   · rintro x ⟨x0, on, rtImpl, pre⟩
     refine ⟨fun a => x0 (hXIdentity_14 x on a), fun P b => (evalIdentity_47 F' x P).symm.trans (on _ (mp P b)), fun j => ?_,
       (Eventually.and pre (evalEqZero_5 x)).mono fun i a => ?_⟩

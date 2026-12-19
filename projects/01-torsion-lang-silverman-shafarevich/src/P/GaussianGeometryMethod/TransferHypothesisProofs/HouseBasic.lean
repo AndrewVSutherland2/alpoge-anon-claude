@@ -97,13 +97,13 @@ private theorem mulGt_69 (basic : BaseLiftCondition) (basicInProof_2 : MatrixCon
 
 private theorem mulGt_47 (basic : BaseLiftCondition) (basicInProof_2 : MatrixConditionCondition_2) (hU : L.FieldIdentitySubmatrixCondition)
     (hB : L.Base (3 * L.x)) (hN : 1 ≤ L.N) (m : ℕ) (hm : m ≤ n) (δ : A.idealMvPowerSeries) (hδ : δ ≠ 0)
-    (differentiableOnEqExp : normFinrank δ ≤ L.J) :
+    (argumentInProof_397 : normFinrank δ ≤ L.J) :
     L.CosSinDistCondition (fun _ : Unit => 3 * L.x) (fun _ _ : Unit => δ) (fun _ => m) 0 2 := by
   have h := mulGt_69 basic basicInProof_2 hU hB m hm
   have hx := completionIdentityPos hU
   have hdetImpl : (Matrix.of fun _ _ : Unit => δ).det = δ := by simp [Matrix.det_unique]
   have h2 := ((basicInProof_2 L hU _ _ _ 0 1).2 h).2.2.1 (Matrix.of fun _ _ => δ) (fun _ => hm)
-    (by rw [hdetImpl]; exact hδ) (by rw [hdetImpl]; exact differentiableOnEqExp)
+    (by rw [hdetImpl]; exact hδ) (by rw [hdetImpl]; exact argumentInProof_397)
     (fun _ _ _ => le_rfl) (fun _ => by linarith) (by simpa using hN)
   have he : (Matrix.of (fun _ _ : Unit => δ) * Matrix.of fun _ _ : Unit => (1 : A.idealMvPowerSeries)) =
       fun _ _ => δ := by
@@ -112,7 +112,7 @@ private theorem mulGt_47 (basic : BaseLiftCondition) (basicInProof_2 : MatrixCon
   rwa [he] at h2
 
 theorem houseBasic : CardConditionCondition_13 := by
-  intro house basic differentiableIdentity order atTopAlgebraMap mvPolynomialInProof_4 basicInProof_2 A n L hU hB 𝒜 σ _ _ _ _ z w o α δ Y D c hR
+  intro house basic differentiableIdentity order argumentInProof_451 argumentInProof_490 basicInProof_2 A n L hU hB 𝒜 σ _ _ _ _ z w o α δ Y D c hR
     hcard hsum hα hδ hlh hHahnSeriesIdentity hOneIdentity_12 hF hS
   obtain ⟨m, hm⟩ : ∃ m, m = o α - 1 := ⟨_, rfl⟩
   rw [← hm]
@@ -122,9 +122,9 @@ theorem houseBasic : CardConditionCondition_13 := by
   have hx := completionIdentityPos hU
   have hJImpl := oneLeLam_4 hU
   have hY0Impl : 0 ≤ Y := le_trans (mul_nonneg (by positivity) hx.le) hHahnSeriesIdentity
-  have differentiableOnEqExp : normFinrank δ ≤ L.J := (house δ δ).2.1.trans hlh
+  have argumentInProof_397 : normFinrank δ ≤ L.J := (house δ δ).2.1.trans hlh
   have hcnt := hR.logLeFinrank
-  have hW := mulGt_47 basic basicInProof_2 hU hB (by omega) m hmn δ hδ differentiableOnEqExp
+  have hW := mulGt_47 basic basicInProof_2 hU hB (by omega) m hmn δ hδ argumentInProof_397
   have hbig : ∀ l, L.x ≤ Sum.elim z (fun _ : Unit => 3 * L.x) l := by
     rintro (l | l)
     · exact hR.factorialBound l
@@ -148,7 +148,7 @@ theorem houseBasic : CardConditionCondition_13 := by
     (fun _ _ : Unit => δ) (fun _ => m) 0 2 hok hW
   have algebraMapInProof_147 : L.MatrixAlgCondition (Sum.elim z fun _ : Unit => 3 * L.x) (inlInr_4 w fun _ _ : Unit => δ)
       (fun _ : Unit => Sum.inl α) (fun _ => Sum.inr ()) Y := by
-    refine atTopAlgebraMap L hU z (fun _ : Unit => 3 * L.x) w (fun _ _ : Unit => δ) (fun _ : Unit => α)
+    refine argumentInProof_451 L hU z (fun _ : Unit => 3 * L.x) w (fun _ _ : Unit => δ) (fun _ : Unit => α)
       (fun _ : Unit => ()) Y (by simp only [Fintype.card_unit]; omega) ?_
     intro N hN b
     obtain ⟨F, hF1Impl, hMap_2⟩ := hF N hN
@@ -162,7 +162,7 @@ theorem houseBasic : CardConditionCondition_13 := by
   have hAddLeFoldl : L.ParWidthFactorialBoundTestData (Sum.elim z fun _ : Unit => 3 * L.x) (Sum.elim o fun _ : Unit => m) (D + 0)
       (c + 2 + 2 - 5) :=
     ⟨hCardEqFinrank, hbig, hLeTransIdentity_29, hInfinitePlaceEqFinrank, by rw [add_zero]; exact hR.ht, by omega⟩
-  have hg := mvPolynomialInProof_4 L hU (Sum.elim z fun _ : Unit => 3 * L.x) (inlInr_4 w fun _ _ : Unit => δ)
+  have hg := argumentInProof_490 L hU (Sum.elim z fun _ : Unit => 3 * L.x) (inlInr_4 w fun _ _ : Unit => δ)
     (Sum.elim o fun _ : Unit => m) (Sum.inl α) (Sum.inr ()) Y (D + 0) (c + 2 + 2) hAddLeFoldl hm1 algebraMapInProof_147
     hHahnSeriesIdentity hOneIdentity_12 hFinitePlaceEqLog
   have hrows : (inlInr_4 w fun _ _ : Unit => δ) =

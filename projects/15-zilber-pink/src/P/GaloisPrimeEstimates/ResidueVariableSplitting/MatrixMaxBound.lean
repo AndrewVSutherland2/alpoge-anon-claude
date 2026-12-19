@@ -54,8 +54,8 @@ theorem PairMemDomUpperData.AtTopMeasureCondition.matrixMaxBound {q : ℕ} [NeZe
     le_trans (le_abs_self _) (Real.abs_le_sqrt (by rw [hResEqCard_2]; exact logInProof_150))
   have hred := ArithmeticGaussianGeometry.matrixBound_4 P (J.Y X) (entropyFiltration w.A.toGaussianGeometry X)
   rw [resIdentity_4 P hX.1, matrixIdentity (w.A.reduceFiltration P (J.Y X))] at hred
-  have homogeneousComponentMemMove := matrixLeDist (entropyFiltration (w.A.res P) X) (w.A.reduceFiltration P (J.Y X)) (w.coneImpl P sc.n a E)
-  have hprodImpl : radius (entropyFiltration (w.A.res P) X) * dist (w.A.reduceFiltration P (J.Y X)) (w.coneImpl P sc.n a E) ≤ √sc.T * sc.e :=
+  have homogeneousComponentMemMove := matrixLeDist (entropyFiltration (w.A.res P) X) (w.A.reduceFiltration P (J.Y X)) (w.localDigitFiltration P sc.n a E)
+  have hprodImpl : radius (entropyFiltration (w.A.res P) X) * dist (w.A.reduceFiltration P (J.Y X)) (w.localDigitFiltration P sc.n a E) ≤ √sc.T * sc.e :=
     mul_le_mul hResIdentity_4 h1 dist_nonneg (by positivity)
   have hMatrixNonneg : (radius (J.Y X) + sc.e) * (4 * sc.e / sc.T) ≤ (2 * √sc.T + 1) * (sc.e / 25) :=
     mul_le_mul (by linarith) hMulEqBy_19 (by positivity) (by positivity)
@@ -68,7 +68,7 @@ theorem PairMemDomUpperData.AtTopMeasureCondition.matrixMaxBound {q : ℕ} [NeZe
   have hLogBound_50 : conePairing (J.Y X) (entropyFiltration w.A.toGaussianGeometry X) ≤ rangeIoi_2 sc.n a + 100 * sc.e * sc.T := by
     linarith only [hred, homogeneousComponentMemMove, hprodImpl, hAbsLeIdentity_5.2, hMatrixNonneg, hBernoulliEqBernoulli'EqZeroOfOdd, hVAddEqB, hMulEqMulNonneg_2]
   have hcone : ∀ P ∈ sc.ω.S, (∀ E : MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), ZModCondition_2 sc.τ E (lieLeNorm X) →
-      dist (w.A.reduceFiltration P (J.Y X)) (w.coneImpl P sc.n a E) ≤ sc.e) →
+      dist (w.A.reduceFiltration P (J.Y X)) (w.localDigitFiltration P sc.n a E) ≤ sc.e) →
       dist (w.A.reduceFiltration P (J.Y X)) (w.A.reduceFiltration P (entropyFiltration w.A.toGaussianGeometry X)) ≤ sc.e +
         √((radius (J.Y X) + sc.e) ^ 2 + Real.log q - 2 * rangeIoi_2 sc.n a +
           2 * ((radius (J.Y X) + sc.e) * (4 * sc.e / sc.T))) ∧
@@ -78,23 +78,23 @@ theorem PairMemDomUpperData.AtTopMeasureCondition.matrixMaxBound {q : ℕ} [NeZe
     obtain ⟨E, h1, hE⟩ := J.zModBound_3 w hX hP hQ
     rw [resIdentity_4 P hX.1]
     have hResEqCard : radius (entropyFiltration (w.A.res P) X) ^ 2 = Real.log q := by rw [radius_sq_entropyFiltration_eq_entropy hX.1, hH]
-    have hnc : radius (w.coneImpl P sc.n a E) ≤ radius (J.Y X) + sc.e := by
-      have htriImpl := dist_triangle (w.coneImpl P sc.n a E) (w.A.reduceFiltration P (J.Y X)) 0
-      have h1Impl : dist (w.coneImpl P sc.n a E) (w.A.reduceFiltration P (J.Y X)) ≤ sc.e := by rw [dist_comm]; exact h1
+    have hnc : radius (w.localDigitFiltration P sc.n a E) ≤ radius (J.Y X) + sc.e := by
+      have htriImpl := dist_triangle (w.localDigitFiltration P sc.n a E) (w.A.reduceFiltration P (J.Y X)) 0
+      have h1Impl : dist (w.localDigitFiltration P sc.n a E) (w.A.reduceFiltration P (J.Y X)) ≤ sc.e := by rw [dist_comm]; exact h1
       have hr : radius (w.A.reduceFiltration P (J.Y X)) = radius (J.Y X) := ArithmeticGaussianGeometry.resIdentity_3 P _
-      have hc0 : radius (w.coneImpl P sc.n a E) = dist (w.coneImpl P sc.n a E) 0 := rfl
+      have hc0 : radius (w.localDigitFiltration P sc.n a E) = dist (w.localDigitFiltration P sc.n a E) 0 := rfl
       have hr0 : radius (w.A.reduceFiltration P (J.Y X)) = dist (w.A.reduceFiltration P (J.Y X)) 0 := rfl
       linarith
-    have hc0 := valueNonneg (w.coneImpl P sc.n a E)
+    have hc0 := valueNonneg (w.localDigitFiltration P sc.n a E)
     have hAbsLeIdentity_5 := abs_le.mp hE
     rw [matrixIdentity] at hAbsLeIdentity_5
-    have hDistLeLam : dist (w.coneImpl P sc.n a E) (entropyFiltration (w.A.res P) X) ^ 2 ≤
+    have hDistLeLam : dist (w.localDigitFiltration P sc.n a E) (entropyFiltration (w.A.res P) X) ^ 2 ≤
         (radius (J.Y X) + sc.e) ^ 2 + Real.log q - 2 * rangeIoi_2 sc.n a +
           2 * ((radius (J.Y X) + sc.e) * (4 * sc.e / sc.T)) := by
       rw [integrableOnEqIoi, hResEqCard]; nlinarith
     refine ⟨?_, le_trans (sq_nonneg _) hDistLeLam⟩
     calc dist (w.A.reduceFiltration P (J.Y X)) (entropyFiltration (w.A.res P) X)
-        ≤ dist (w.A.reduceFiltration P (J.Y X)) (w.coneImpl P sc.n a E) + dist (w.coneImpl P sc.n a E) (entropyFiltration (w.A.res P) X) :=
+        ≤ dist (w.A.reduceFiltration P (J.Y X)) (w.localDigitFiltration P sc.n a E) + dist (w.localDigitFiltration P sc.n a E) (entropyFiltration (w.A.res P) X) :=
           dist_triangle _ _ _
       _ ≤ _ := add_le_add h1 (Real.le_sqrt_of_sq_le hDistLeLam)
   have hM := TotalDegreeRegularCondition.EvalGtNcardCondition.mono _ hN le_rfl fun P hP hQ => (hcone P hP hQ).1

@@ -186,7 +186,7 @@ private theorem linearIndependentGtValue (𝓗 : ConeFintypeDecEqLabelData 𝒞 
       simp only [map_sum, map_mul, map_pow, idealEqAeval_7]
       exact h
   · have hj : aeval x root ∈ s := (hmem _).mpr (hAevalIdentity_154 x hx.1)
-    have RelativeInequalityAtEquivCondition := (hP ⟨_, hj⟩).rank x hx rfl f E₀ hNeInProof ξ
+    have argumentInProof_185 := (hP ⟨_, hj⟩).rank x hx rfl f E₀ hNeInProof ξ
     have h1 : Polynomial.aeval (aeval x root) (Lagrange.basis s id ((⟨_, hj⟩ : s) : k)) = 1 := by
       rw [Polynomial.coe_aeval_eq_eval]; exact Lagrange.eval_basis_self (Set.injOn_id _) hj
     have hvImpl : ∀ j l, (labelConst_2 E P).valueImpl x ξ ⟨⟨_, hj⟩, l⟩ f (E₀ j) =
@@ -197,7 +197,7 @@ private theorem linearIndependentGtValue (𝓗 : ConeFintypeDecEqLabelData 𝒞 
     refine LinearIndependent.of_comp (LinearMap.funLeft k k
       (Sigma.mk (β := fun ω : s => (P ω).Label) ⟨_, hj⟩ :
         (P ⟨_, hj⟩).Label → (labelConst_2 E P).Label)) ?_
-    convert RelativeInequalityAtEquivCondition using 1
+    convert argumentInProof_185 using 1
     funext j l
     exact hvImpl j l
 

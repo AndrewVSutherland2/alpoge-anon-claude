@@ -8,7 +8,7 @@ import P.Framework.BinaryFormFiltrations.SaturatedFamilies.SatTendstoAtTopCiSup
 import P.Framework.BinaryFormFiltrations.SaturatedFamilies.SaturatedHull
 import P.Framework.BinaryFormFiltrations.SaturatedFamilies.ValueEqZero
 import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.RBound
-import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.ScalarColumnImage
+import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.LocalBoxSumDefect
 import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.InjectiveGtMatrix
 import P.ResidueGeometry.UnipotentAveraging.DistBound
 import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.ExactModel
@@ -37,7 +37,7 @@ theorem stepConditionLog {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A}
     (hap : Pairwise fun v v' => existsIsUnitFactorial v 0 0 * existsIsUnitFactorial v' 0 1 - existsIsUnitFactorial v 0 1 * existsIsUnitFactorial v' 0 0 ≠ 0) {Hn : ℕ}
     (hH : ∀ v, maxEntryNatAbs (existsIsUnitFactorial v) ≤ Hn) {p : ℤ × ℤ} (hp : IsCoprime p.1 p.2)
     (hoff : ∀ v, existsIsUnitFactorial v 0 0 * p.1 + existsIsUnitFactorial v 0 1 * p.2 ≠ 0)
-    (hHn : 1 ≤ Hn) (differentiableOnEqExp : Real.log Hn ≤ S) {isHomogeneousDvdCastRingHom : Fin k → A.M.F} {R : ℕ}
+    (hHn : 1 ≤ Hn) (argumentInProof_397 : Real.log Hn ≤ S) {isHomogeneousDvdCastRingHom : Fin k → A.M.F} {R : ℕ}
     (hint : ∀ v, BinaryForms.IsIntegerStepWithin (isHomogeneousDvdCastRingHom v) R) (hfin : ∀ v, A.IsFiniteStepGenerated (isHomogeneousDvdCastRingHom v)) (hρ : (k : ℝ) * R ≤ S)
     (hB : ∑ v, d.D (isHomogeneousDvdCastRingHom v) ≤ S) (hΛ : S ^ 20 ≤ ω.Λ) :
     A.IsFiniteStepGenerated ((supportMonomialData existsIsUnitFactorial hdetImpl hap isHomogeneousDvdCastRingHom R hint).ringHomBound (atTopElim p)) ∧
@@ -93,7 +93,7 @@ theorem stepConditionLog {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A}
           rw [Real.log_mul (by positivity) h0.ne', Real.log_mul (by norm_num) hH0.ne']
         have h3 : Real.log 2 < 1 := by have := Real.log_two_lt_d9; linarith
         have h4 : Real.log E.sumR ≤ E.sumR - 1 := Real.log_le_sub_one_of_pos h0
-        have h5 : Real.log (E.H : ℝ) ≤ S := differentiableOnEqExp
+        have h5 : Real.log (E.H : ℝ) ≤ S := argumentInProof_397
         linarith
     have hLogNonneg : 0 ≤ Real.log (2 * E.H * E.sumR) := by
       rcases eq_or_lt_of_le dirInProof_9 with h0 | h0
@@ -114,7 +114,7 @@ theorem stepConditionLog {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A}
       _ ≤ 2 * E.sumR * (S + 6000 * S ^ 3) := mul_le_mul_of_nonneg_left hinImpl (by positivity)
       _ ≤ 2 * S * (S + 6000 * S ^ 3) := by gcongr
   let f : Nat.Primes → ℝ := fun P => 16 * E.sumR * evalInProof_2 P / δ ^ 2
-  have rEqZero : ∀ P, 0 ≤ f P := fun P => by have := hEvalGoodReduction P; positivity
+  have argumentInProof_438 : ∀ P, 0 ≤ f P := fun P => by have := hEvalGoodReduction P; positivity
   have hSupportIdentity : ∑ P ∈ ω.S, f P * Real.log P ≤ 16 * E.sumR * X / δ ^ 2 := by
     calc ∑ P ∈ ω.S, f P * Real.log P = 16 * E.sumR / δ ^ 2 * ∑ P ∈ ω.S, evalInProof_2 P * Real.log P := by
           rw [Finset.mul_sum]
@@ -123,7 +123,7 @@ theorem stepConditionLog {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A}
           ring
       _ ≤ 16 * E.sumR / δ ^ 2 * X := mul_le_mul_of_nonneg_left (hEvalGoodReduction_3 ω.S) (by positivity)
       _ = 16 * E.sumR * X / δ ^ 2 := by ring
-  refine TotalDegreeRegularCondition.EvalGtNcardCondition.mono ω (TotalDegreeRegularCondition.mulGt ω f rEqZero (K := 1) one_pos hSupportIdentity)
+  refine TotalDegreeRegularCondition.EvalGtNcardCondition.mono ω (TotalDegreeRegularCondition.mulGt ω f argumentInProof_438 (K := 1) one_pos hSupportIdentity)
     (powBoundInProof_223 hS hδ dirInProof_9 hDist_2 hBallMembership_5 hΛ) ?_
   intro P _ hfP nd hinj hnd s hs hslImpl z
   have hCore : 4 * (E.sumR : ℝ) * evalInProof_2 P < (δ / 2) ^ 2 := by

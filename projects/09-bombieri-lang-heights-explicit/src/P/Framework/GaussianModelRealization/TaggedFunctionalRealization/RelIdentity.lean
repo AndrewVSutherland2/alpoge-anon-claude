@@ -30,7 +30,7 @@ variable {M : CompleteMeasuredSubmoduleSystem.{0} ℚ} {κ : Type} [Fintype κ] 
 private theorem continuousGt_21 (L : M.toSubmoduleSystem.Sub κ) :
     Continuous fun p : M.toSubmoduleSystem.Sub ι × M.toSubmoduleSystem.Sub ι => p.1.map t ⊔ L :=
   continuousGt_6 fun _ _ _ _ => le_add_right ((M.relLeENNReal _ _ _).trans (M.relBound_5 t _ _))
-private theorem continuousGtComapSubmodule : Continuous fun p : M.toSubmoduleSystem.Sub ι × M.toSubmoduleSystem.Sub κ => p.1 ⊓ p.2.comap t :=
+private theorem continuousGtComap : Continuous fun p : M.toSubmoduleSystem.Sub ι × M.toSubmoduleSystem.Sub κ => p.1 ⊓ p.2.comap t :=
   continuousGt_6 fun _ _ _ _ => (M.relBound_15 _ _ _ _).trans (add_le_add le_rfl (M.relBound_8 t _ _))
 end ops
 
@@ -50,7 +50,7 @@ private theorem xMemAlgebraicIndependent {A : ρ.Sub ι} {A' : ρ'.Sub ι} (h : 
       (continuousGt_21 t ((ρ'.low b₀).pow κ)) ih ih fun _ h _ _ => SubMatrixLowRelEqCases.map t h
   | @comap ι κ _ _ t _ _ _ _ _ _ hIhy ihBImpl =>
     exact closureMembership_6 (fun (A : ρ.Sub ι) (B : ρ.Sub κ) => A ⊓ B.comap t)
-      (fun (A : ρ'.Sub ι) (B : ρ'.Sub κ) => A ⊓ B.comap t) (continuousGtComapSubmodule t) (continuousGtComapSubmodule t)
+      (fun (A : ρ'.Sub ι) (B : ρ'.Sub κ) => A ⊓ B.comap t) (continuousGtComap t) (continuousGtComap t)
       hIhy ihBImpl fun _ h _ h' => SubMatrixLowRelEqCases.comapSubmodule t h h'
   | lim _ lim lim' ih =>
     exact isClosed_closure.mem_of_tendsto ((filterIff.2 lim).prodMk_nhds (filterIff.2 lim')) (.of_forall ih)

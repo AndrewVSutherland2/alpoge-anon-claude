@@ -96,7 +96,7 @@ theorem LstSubgroupCondition.proj (J : S.LstSubgroupCondition j w) (st : ∀ g, 
   have mu : ∀ (h g : G) x, j (h * g)⁻¹ (h • x) * j h x = j g⁻¹ x := fun h g x => by rw [← J.mul, mul_inv_rev, inv_mul_cancel_right]
   have evalEqOne : ∀ g, ‖j g⁻¹ S.y‖ = ‖j g S.y‖ := fun g => by rw [st, norm_star]
   have submoduleInProof_59 := Integrable.of_integral_ne_zero k2Impl.ne'
-  have finsuppStrictBound : ∀ g : G, 0 ≤ w (g • S.y) ^ k := fun g => pow_nonneg (J.finsuppStrictBound _).1.le k
+  have argumentInProof_399 : ∀ g : G, 0 ≤ w (g • S.y) ^ k := fun g => pow_nonneg (J.finsuppStrictBound _).1.le k
   generalize hW : ∫ g : G, w (g • S.y) ^ k ∂μ = W at k2Impl k3 k4
   have submoduleInProof_24 : (W : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 k2Impl.ne'
   have nW := Complex.norm_of_nonneg k2Impl.le
@@ -121,16 +121,16 @@ theorem LstSubgroupCondition.proj (J : S.LstSubgroupCondition j w) (st : ∀ g, 
       (mul_le_mul_of_nonneg_right (mul_le_mul (l S.y) (l (g • S.y)) n2Impl.le (n1.le.trans (l _))) (by positivity))) k)
     field_simp
   simp only [T h S.y, mul_assoc, mul_div_cancel_left₀ _ (pow_ne_zero k (J.evalIffFilter h S.y))]
-  have existsNumberFieldFinrank : ∀ g, ‖Φ (h * g) * (j g⁻¹ S.y)⁻¹ ^ k‖ ≤ √(w (g • S.y) ^ k) := fun g => by
+  have argumentInProof_468 : ∀ g, ‖Φ (h * g) * (j g⁻¹ S.y)⁻¹ ^ k‖ ≤ √(w (g • S.y) ^ k) := fun g => by
     rw [norm_mul, norm_pow, norm_inv, evalEqOne, sq]
     exact mul_le_of_le_one_left (by positivity) (b _)
   refine ⟨?_, fun i x => by simp only [T h x, i, mul_assoc], fun ψ δ p1 p2 => ?_⟩
   · rw [← div_eq_mul_inv, norm_div, nW, div_le_iff₀ k2Impl]
-    exact (norm_integral_le_of_norm_le k1Impl (Eventually.of_forall existsNumberFieldFinrank)).trans k3
+    exact (norm_integral_le_of_norm_le k1Impl (Eventually.of_forall argumentInProof_468)).trans k3
   have iterateAttributeLe : MeasurableSet {g : G | S.q S.y (g • S.y) ∈ I} := S.qc.measurable hI
   have f1 : Integrable (fun g => Φ (h * g) * (j g⁻¹ S.y)⁻¹ ^ k) μ :=
     k1Impl.mono' ((m.comp (measurable_const_mul h)).mul ((measurableGtMvPolynomial S.y).inv.pow_const k)).aestronglyMeasurable
-    (Eventually.of_forall existsNumberFieldFinrank)
+    (Eventually.of_forall argumentInProof_468)
   obtain ⟨a1, a2⟩ := eNNRealLeBall isAdicCompleteIdeal_2 submoduleInProof_59 aevalIdentity_12 (fun r e g => by
     have e' := inv_smul_eq_iff.2 e.symm
     have := J.finrankEqProd r⁻¹ S.y
@@ -139,15 +139,15 @@ theorem LstSubgroupCondition.proj (J : S.LstSubgroupCondition j w) (st : ∀ g, 
   have d0 : 0 ≤ δ := (norm_nonneg _).trans (p2 1 (by rwa [one_smul, S.atTopElim]))
   have a3 := (norm_integral_le_of_norm_le (f := fun g => Φ (h * g) * (j g⁻¹ S.y)⁻¹ ^ k - ψ (S.A (g • S.y)) * (w (g • S.y) ^ k : ℝ))
     (submoduleInProof_59.const_mul δ).restrict (ae_restrict_of_forall_mem iterateAttributeLe fun g hg => by
-      refine le_trans (le_of_eq ?_) (mul_le_mul_of_nonneg_right (p2 g hg) (finsuppStrictBound g))
+      refine le_trans (le_of_eq ?_) (mul_le_mul_of_nonneg_right (p2 g hg) (argumentInProof_399 g))
       have : (j g⁻¹ S.y)⁻¹ = j g S.y * w (g • S.y) := by
         have := J.evalIffFilter g S.y
         rw [st, matrixInProof_104, inv_pow, Complex.ofReal_inv, Complex.ofReal_pow, ← Complex.mul_conj', mul_inv, mul_inv_cancel_left₀ this]; rfl
-      rw [this, mul_pow, ← mul_assoc, ← Complex.ofReal_pow, ← sub_mul, norm_mul, Complex.norm_of_nonneg (finsuppStrictBound g)])).trans
-    (setIntegral_le_integral (submoduleInProof_59.const_mul δ) (Eventually.of_forall fun g => mul_nonneg d0 (finsuppStrictBound g)))
-  have a4Impl := (norm_integral_le_of_norm_le k1Impl.restrict (Eventually.of_forall existsNumberFieldFinrank)).trans k4
+      rw [this, mul_pow, ← mul_assoc, ← Complex.ofReal_pow, ← sub_mul, norm_mul, Complex.norm_of_nonneg (argumentInProof_399 g)])).trans
+    (setIntegral_le_integral (submoduleInProof_59.const_mul δ) (Eventually.of_forall fun g => mul_nonneg d0 (argumentInProof_399 g)))
+  have a4Impl := (norm_integral_le_of_norm_le k1Impl.restrict (Eventually.of_forall argumentInProof_468)).trans k4
   have ackBound_2 := (norm_integral_le_of_norm_le (f := fun g : G => w (g • S.y) ^ k) k1Impl.restrict (Eventually.of_forall fun g => by
-    rw [Real.norm_of_nonneg (finsuppStrictBound g)]
+    rw [Real.norm_of_nonneg (argumentInProof_399 g)]
     exact Real.le_sqrt_self_iff.2 (pow_le_one₀ (J.finsuppStrictBound _).1.le (J.finsuppStrictBound _).2.1))).trans k4
   have ackBound_3 := congrArg Complex.ofReal ((integral_add_compl iterateAttributeLe submoduleInProof_59).trans hW)
   rw [integral_sub f1.restrict a1, a2, integral_const_mul, hW] at a3

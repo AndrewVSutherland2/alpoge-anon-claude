@@ -4,7 +4,7 @@ public import P.Framework.DyadicCycleBound.SparseCompaction.InlElimInl
 
 @[expose] public section
 
-namespace ArithmeticProofFramework.DyadicCycleBound.PlaceImpl
+namespace ArithmeticProofFramework.DyadicCycleBound.Routing
 open Finset hPowIdentity_7 Classical
 open MulUnusedSectionVarsTheory (zMod)
 open W (F)
@@ -29,10 +29,10 @@ def SubalgebraCondition_6 (c : ℕ) : Prop := ∀ (J subalgebraInProof_15 Kv : T
         ∀ s v, x (.inr (.inr (true, s, v))) = existsMatrixFull (fun _ => 1) (μ fun p => x (.inl p))
           (fun a => x (.inr (.inr (false, a, v)))) (some s))
 
-def arithmeticActionImpl (γ : Fin b → F) (t : Option (Fin b)) : F := t.elim 1 γ
+def optionElimOne (γ : Fin b → F) (t : Option (Fin b)) : F := t.elim 1 γ
 
-lemma arithmeticActionIff_5 {r : Option (Fin b) → F} {γ : Fin b → F} : r = arithmeticActionImpl γ ↔ r none = 1 ∧ ∀ t, r (some t) = γ t := by
-  simp [funext_iff, Option.forall, arithmeticActionImpl]
+lemma arithmeticActionIff_5 {r : Option (Fin b) → F} {γ : Fin b → F} : r = optionElimOne γ ↔ r none = 1 ∧ ∀ t, r (some t) = γ t := by
+  simp [funext_iff, Option.forall, optionElimOne]
 
 def distBound_5 (p : J → Prop) : ℕ := #{a | p a}
 lemma distBoundIdentity_9 (p : J → Prop) [DecidablePred p] : #{a | p a} = distBound_5 p := by unfold distBound_5; congr
@@ -77,12 +77,12 @@ structure MatrixAlgCondition {J' : Type} (k c : J → Option (Fin b) → F) (φ 
   key : ∀ a s, φ a = some (.inl s) → c a = k s ∧ c a none = 1
 
 def DistBoundArithmeticActionCondition (B q : ℕ) (k c : J → Option (Fin b) → F) : Prop := (∀ a, c a none = 1 → normedFieldEqNorm (fun t => c a (some t)) < B) ∧
-  ∀ γ, normedFieldEqNorm γ < B → q * distBound_5 (c · = arithmeticActionImpl γ) ≤ q * distBound_5 (k · = arithmeticActionImpl γ) + card J
+  ∀ γ, normedFieldEqNorm γ < B → q * distBound_5 (c · = optionElimOne γ) ≤ q * distBound_5 (k · = optionElimOne γ) + card J
 
-def SubmoduleValuationConditionCondition_2 {J' : Type} (Kv : Type) (s : ℕ) (ValuationCondition : (J → Option (Fin b) → F) → (J → Option (Fin b) → F) → Prop)
+def SubmoduleValuationConditionCondition_2 {J' : Type} (Kv : Type) (s : ℕ) (argumentInProof_520 : (J → Option (Fin b) → F) → (J → Option (Fin b) → F) → Prop)
     (φ : (J → Option (Fin b) → F) → (J → Option (Fin b) → F) → J → Option (J ⊕ J')) : Prop :=
   submoduleInProof_14 s fun x : (J ⊕ J ⊕ J') × (Option (Fin b) ⊕ Kv) ⊕ J × Option (Fin b) → F =>
-    adjoinEqTop (ValuationCondition (fun a t => x (.inr (a, t))) (fun a t => x (.inl (.inl a, .inl t))) ∧ ∀ p r, x (.inl (.inr p, r)) =
+    adjoinEqTop (argumentInProof_520 (fun a t => x (.inr (a, t))) (fun a t => x (.inl (.inl a, .inl t))) ∧ ∀ p r, x (.inl (.inr p, r)) =
       valuationStrictBound (φ (fun a t => x (.inr (a, t))) fun a t => x (.inl (.inl a, .inl t))) (fun a => x (.inl (.inl a, r))) p)
 
 def equivEqCard {J' : Type} (μ : J → Option J) (l : J → F) (ν : J → J') (a : J) : Option (J ⊕ J') :=
@@ -104,16 +104,16 @@ end
 
 theorem dataAt {c₁ : ℕ} (hM : SubalgebraCondition_6 c₁) : ∃ c, ∀ (J Kv : Type) [Fintype J] [Fintype Kv] (b B q T w : ℕ), 0 < q →
     0 < B → q ≤ card J → card J ≤ 2 ^ T → card Kv + b + T + 1 ≤ w →
-    ∃ (J' : Type) (_ : Fintype J') (ValuationCondition : (J → Option (Fin b) → F) → (J → Option (Fin b) → F) → Prop)
+    ∃ (J' : Type) (_ : Fintype J') (argumentInProof_520 : (J → Option (Fin b) → F) → (J → Option (Fin b) → F) → Prop)
       (φ : (J → Option (Fin b) → F) → (J → Option (Fin b) → F) → J → Option (J ⊕ J')),
       q * card J' ≤ c * (Nat.log 2 q + 1) * B * card J ∧ card J' ≤ c * q * card J ∧
-      (∀ k c, DistBoundArithmeticActionCondition B q k c → ValuationCondition k c) ∧ (∀ k c, ValuationCondition k c → MatrixAlgCondition k c (φ k c)) ∧
-      SubmoduleValuationConditionCondition_2 Kv (c * q ^ 2 * card J * w) ValuationCondition φ := by
+      (∀ k c, DistBoundArithmeticActionCondition B q k c → argumentInProof_520 k c) ∧ (∀ k c, argumentInProof_520 k c → MatrixAlgCondition k c (φ k c)) ∧
+      SubmoduleValuationConditionCondition_2 Kv (c * q ^ 2 * card J * w) argumentInProof_520 φ := by
   obtain ⟨c₂, hC⟩ := isIntegralToSubring
   refine ⟨2 * c₁ + 20 * c₂ + 4, fun J Kv _ _ b B q T w hq hB realInProof_60 hJImpl hw => ?_⟩
   obtain ⟨μ, μ1, μ2, hAbsLeIdentity_4, hCond_2⟩ := hM J (Fin b) (Option (Fin b) ⊕ Kv) q hq
   obtain ⟨a, a1, a2, a3, a4Impl⟩ := expIdentityGt_3 hq hB realInProof_60
-  obtain ⟨J', _, ν, hNeInProof_2, hLeAddLeftIdentity, hPowIdentity_77⟩ := hC J (Option (Fin b) ⊕ Kv) _ a T a2 (a1.trans hJImpl)
+  obtain ⟨J', _, ν, argumentInProof_195, hLeAddLeftIdentity, hPowIdentity_77⟩ := hC J (Option (Fin b) ⊕ Kv) _ a T a2 (a1.trans hJImpl)
   have hl : Nat.log 2 q < q := Nat.log_lt_self 2 hq.ne'
   let μ' := fun (k c : J → Option (Fin b) → F) => μ fun p => cond p.1 (k p.2.1 p.2.2) (c p.2.1 p.2.2)
   let l := fun (k c : J → Option (Fin b) → F) (a : J) => (adjoinEqTop (c a none = 1 ∧ μ' k c a = none) : F)
@@ -128,17 +128,17 @@ theorem dataAt {c₁ : ℕ} (hM : SubalgebraCondition_6 c₁) : ∃ c, ∀ (J Kv
       _ ≤ c₂ * (2 * (Nat.log 2 q + 1)) * (3 * (B * card J)) := by gcongr; omega
       _ = 6 * c₂ * (Nat.log 2 q + 1) * B * card J := by ring
       _ ≤ _ := by gcongr; omega
-  · calc card J' ≤ c₂ * (2 * q) * card J := hNeInProof_2.trans (by gcongr; omega)
+  · calc card J' ≤ c₂ * (2 * q) * card J := argumentInProof_195.trans (by gcongr; omega)
       _ = 2 * c₂ * q * card J := by ring
       _ ≤ _ := by gcongr; omega
   · refine a4Impl _ (card_le_univ _) ?_
     rw [wt, distBoundIdentity_9]
     refine distBoundLeMul _ (fun a t => c a (some t)) (fun a e => h1 a (pIff.1 e).1) fun γ hγ => ?_
-    have e1 := Nat.mul_le_mul_left q (distBoundIdentity_28 c k (μ' k c) (fun a s e => (hkeyImpl _ _ _ _ e).1) (arithmeticActionImpl γ))
+    have e1 := Nat.mul_le_mul_left q (distBoundIdentity_28 c k (μ' k c) (fun a s e => (hkeyImpl _ _ _ _ e).1) (optionElimOne γ))
     have e2 := h2 γ hγ
     have e3Impl := hAbsLeIdentity_4 (fun p => cond p.1 (k p.2.1 p.2.2) (c p.2.1 p.2.2)) γ
     simp only [distBoundIdentity_9, Bool.cond_true, Bool.cond_false, ← and_assoc, ← arithmeticActionIff_5] at e3Impl
-    have e4 : (fun a => l k c a = 1 ∧ (fun t => c a (some t)) = γ) = fun a => c a = arithmeticActionImpl γ ∧ μ' k c a = none := by
+    have e4 : (fun a => l k c a = 1 ∧ (fun t => c a (some t)) = γ) = fun a => c a = optionElimOne γ ∧ μ' k c a = none := by
       ext a; simp only [l, pIff, arithmeticActionIff_5, funext_iff (g := γ)]; tauto
     rw [e4]
     simp only [μ', mul_add] at e1 ⊢
@@ -190,4 +190,4 @@ theorem dataAt {c₁ : ℕ} (hM : SubalgebraCondition_6 c₁) : ∃ c, ∀ (J Kv
     nlinarith [Nat.zero_le (c₂ * q ^ 2 * card J * w)]
 
 end
-end ArithmeticProofFramework.DyadicCycleBound.PlaceImpl
+end ArithmeticProofFramework.DyadicCycleBound.Routing

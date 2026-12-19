@@ -4,7 +4,7 @@ public import P.ArtinLFunctions.ArtinLSeriesFactorization.PrimeDiscr
 
 @[expose] public section
 
-namespace ArtinLSeries.GalIsDedekindDomainTheory.PadicAlgClCondition_2
+namespace ArtinLSeries.LogEulerProduct.PadicAlgClCondition_2
 
 open NumberField IsDedekindDomain
 
@@ -27,10 +27,10 @@ theorem intermediateFieldIdentity_26 (H : Subgroup Gal(M/ℚ)) : subgroupGal (fi
   exact ⟨fun h x => h ⟨x, x.2⟩, fun h x => h ⟨x, x.2⟩⟩
 
 theorem fixedFieldIdentity (H : Subgroup Gal(M/ℚ)) (ψ : H →* ℂˣ) :
-    artinLSeries_3 H ψ = subtypeToMonoidHom (subgroupGal (fixedField H) M) (galInProof_3 (fun g => (galFixedField H ψ g : ℂ))) := by
+    inducedLinearCharacter H ψ = subtypeToMonoidHom (subgroupGal (fixedField H) M) (galInProof_3 (fun g => (galFixedField H ψ g : ℂ))) := by
   have e := intermediateFieldIdentity_26 H
   funext g
-  unfold artinLSeries_3 subtypeToMonoidHom
+  unfold inducedLinearCharacter subtypeToMonoidHom
   have hc : Nat.card (subgroupGal (fixedField H) M) = Nat.card H := by rw [e]
   rw [hc]
   congr 1
@@ -44,4 +44,4 @@ theorem fixedFieldIdentity (H : Subgroup Gal(M/ℚ)) (ψ : H →* ℂˣ) :
   · have hm' : x⁻¹ * g * x ∉ subgroupGal (fixedField H) M := by rw [e]; exact hm
     rw [dif_neg hm, dif_neg hm']
 
-end ArtinLSeries.GalIsDedekindDomainTheory.PadicAlgClCondition_2
+end ArtinLSeries.LogEulerProduct.PadicAlgClCondition_2

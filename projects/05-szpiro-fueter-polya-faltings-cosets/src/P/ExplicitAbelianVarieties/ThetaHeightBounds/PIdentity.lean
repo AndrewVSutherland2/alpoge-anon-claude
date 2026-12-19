@@ -376,14 +376,14 @@ variable {K : intermediateFieldInProof_5} [NumberField K] {A : OverSpecGrpData K
 
 theorem AlgebraicNumbersChartOpensComplex.pIdentity_21 (F : AlgebraicNumbersChartOpensComplex A e g) {Ω} {y : FactorialCarrier (Fin g) 9 →
     AlgebraicClosureCarrier} (k₀ : k ≠ 0)
-    (cover : ValuationSubringRegularOnCondition F.exp.ker Ω k) (rep : IdealSpanCondition e y (intermediateFieldInProof_3 9 Ω)) (mvPolynomialDistinct : TableCondition A)
+    (cover : ValuationSubringRegularOnCondition F.exp.ker Ω k) (rep : IdealSpanCondition e y (intermediateFieldInProof_3 9 Ω)) (argumentInProof_488 : TableCondition A)
       {w : heightOneSpectrum_2 K}
     (t : ¬ AsIdealCondition w 3) : RangePointsCondition A w ↔ ∀ E : CharZeroIsAlgClosedCondition_7 w, ToLexCondition E.e y ∧
       ∀ s : explicitBoundsDimCondition K, ExplicitBoundsDimConditionCondition E.e 1 s.1 →
       ∀ P : AlgebraMapCarrier_2 A, 3 • P = 0 → s • P = P := by
   obtain ⟨s, N, N₀, low, up⟩ := cover
   obtain ⟨κ, infinitePlaceInProof, hy⟩ := rep
-  obtain ⟨_, Y, hY⟩ := mvPolynomialDistinct e g F
+  obtain ⟨_, Y, hY⟩ := argumentInProof_488 e g F
   obtain ⟨ε, hε⟩ := CompletionCondition.existsXIdentity e
   obtain ⟨P, hP⟩ := s.existsToFunMapAdd
   let j : FinInProof (Fin g) →+ IsAlgClosedValuationPrimesCondition.algebraMapAlgebraicClosure (IsAlgClosedValuationPrimesCondition.grpProper A) e :=

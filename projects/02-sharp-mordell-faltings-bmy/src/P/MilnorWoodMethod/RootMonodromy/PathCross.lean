@@ -164,10 +164,10 @@ private theorem allIdentity_4 (cross : FrameIccCondition) {k d : ℕ} (Q : Schem
     _ = Q.S.M u.1 a b h v := by rw [h3.2]
     _ = subalgebraMatrixInl (Q.ε u) v (cardLeAdd P) := (Q.edges u).2.2 a b h v hadm
 
-private theorem allEqGen (path : CarryLiftFlatNormalFormData) (finsuppEqAdd : TopBotFinrankBoundBotData) (cross : FrameIccCondition)
+private theorem allEqGen (path : CarryLiftFlatNormalFormData) (argumentInProof_472 : TopBotFinrankBoundBotData) (cross : FrameIccCondition)
     {k d : ℕ} (Q : SchemeBranchSmoothCurveIntegralData k (d + 2)) (u : ValuationCondition k (d + 2)) (i : Fin (d + 2)) :
     ∀ᶠ u' in 𝓝 u, ∀ v, subalgebraMatrixInl (Q.ε u') v (Q.R.K u.aevalIdentity_17 u'.aevalIdentity_17 (gen i)) = subalgebraMatrixInl (Q.ε u) v (gen i) := by
-  have hZImpl : {T : ℂ | ¬(u.1.F T).Separable}.Finite := ((finsuppEqAdd k (d + 2) Q.pos).2.2 u.1).2.1
+  have hZImpl : {T : ℂ | ¬(u.1.F T).Separable}.Finite := ((argumentInProof_472 k (d + 2) Q.pos).2.2 u.1).2.1
   have hyZ : ∀ j, ¬(u.1.F (Q.R.y u.aevalIdentity_17 j)).Separable := (Q.edges u).2.1
   have hinj : Function.Injective (Q.R.y u.aevalIdentity_17) := fun j j' e =>
     (Q.R.sorted u.aevalIdentity_17).injective (by simp only [e])
@@ -233,24 +233,24 @@ private theorem allEqGen (path : CarryLiftFlatNormalFormData) (finsuppEqAdd : To
   rw [hgen, map_mul, map_inv]
   exact mulIdentity_613 path.cardEqPos h0 h1 v
 
-private theorem nullConditionAll (path : CarryLiftFlatNormalFormData) (finsuppEqAdd : TopBotFinrankBoundBotData) (cross : FrameIccCondition)
+private theorem nullConditionAll (path : CarryLiftFlatNormalFormData) (argumentInProof_472 : TopBotFinrankBoundBotData) (cross : FrameIccCondition)
     {k d : ℕ} (Q : SchemeBranchSmoothCurveIntegralData k (d + 2)) (u : ValuationCondition k (d + 2)) :
     ∀ᶠ u' in 𝓝 u, NullCondition (Q.R.K u.aevalIdentity_17 u'.aevalIdentity_17) (Q.ε u) (Q.ε u') := by
   have hallImpl : ∀ᶠ u' in 𝓝 u, ∀ i v, subalgebraMatrixInl (Q.ε u') v (Q.R.K u.aevalIdentity_17 u'.aevalIdentity_17 (gen i)) =
-      subalgebraMatrixInl (Q.ε u) v (gen i) := eventually_all.2 fun i => allEqGen path finsuppEqAdd cross Q u i
+      subalgebraMatrixInl (Q.ε u) v (gen i) := eventually_all.2 fun i => allEqGen path argumentInProof_472 cross Q u i
   filter_upwards [hallImpl] with u' hu'
   refine path.lift d (Fin k) (Q.ε u) _ _ _ (Q.R.lift _ _) (Q.edges u).1.1 fun v i => ?_
   rw [hu' i v, ((path.cardEqPos d (Fin k) (Q.ε u) v).2.2.2.1 i).1]
 
 private theorem nullCondition_13 (carry : PrimeDepCondition_2) {k d : ℕ} (Q : SchemeBranchSmoothCurveIntegralData k (d + 2))
-    (isOpenMemTarget : ∀ u, ∀ᶠ u' in 𝓝 u, NullCondition (Q.R.K u.aevalIdentity_17 u'.aevalIdentity_17) (Q.ε u) (Q.ε u'))
+    (argumentInProof_479 : ∀ u, ∀ᶠ u' in 𝓝 u, NullCondition (Q.R.K u.aevalIdentity_17 u'.aevalIdentity_17) (Q.ε u) (Q.ε u'))
     (x : ℝ → ValuationCondition k (d + 2)) (φ : MulAut (Order.DualNumberInProof (d + 2))) (hx : Continuous x)
     (hφ : OpensDifferentiableAtToMulData Q.R.K (fun θ => (x θ).aevalIdentity_17) φ) : NullCondition φ (Q.ε (x 0)) (Q.ε (x (2 * Real.pi))) := by
-  obtain ⟨f, hf, rEqZero, hf2⟩ := hφ
+  obtain ⟨f, hf, argumentInProof_438, hf2⟩ := hφ
   have L := carry d (Fin k)
   have valuationIff_2 : ∀ θ, ∀ᶠ θ' in 𝓝 θ, f θ' = Q.R.K (x θ).aevalIdentity_17 (x θ').aevalIdentity_17 * f θ ∧
       NullCondition (Q.R.K (x θ).aevalIdentity_17 (x θ').aevalIdentity_17) (Q.ε (x θ)) (Q.ε (x θ')) := fun θ =>
-    (hf θ).and ((hx.tendsto θ).eventually (isOpenMemTarget (x θ)))
+    (hf θ).and ((hx.tendsto θ).eventually (argumentInProof_479 (x θ)))
   set A := {θ : ℝ | NullCondition (f θ) (Q.ε (x 0)) (Q.ε (x θ))} with hA
   have hopen : IsOpen A := isOpen_iff_mem_nhds.2 fun θ hθ => by
     filter_upwards [valuationIff_2 θ] with θ' ⟨h1, h2⟩
@@ -266,15 +266,15 @@ private theorem nullCondition_13 (carry : PrimeDepCondition_2) {k d : ℕ} (Q : 
     rwa [h1, inv_mul_cancel_left] at h4)
   have h0 : (0 : ℝ) ∈ A := by
     show NullCondition _ _ _
-    rw [rEqZero]
+    rw [argumentInProof_438]
     exact (L _).1
   have h2π : 2 * Real.pi ∈ A := (IsClopen.eq_univ ⟨hclosed, hopen⟩ ⟨0, h0⟩).symm ▸ mem_univ _
   rw [← hf2]
   exact h2π
 
 theorem pathCross : ArithmeticCondition_422 := by
-  intro path finsuppEqAdd cross k d Q
-  exact ⟨nullConditionAll path finsuppEqAdd cross Q,
-    nullCondition_13 path.carry Q (nullConditionAll path finsuppEqAdd cross Q)⟩
+  intro path argumentInProof_472 cross k d Q
+  exact ⟨nullConditionAll path argumentInProof_472 cross Q,
+    nullCondition_13 path.carry Q (nullConditionAll path argumentInProof_472 cross Q)⟩
 
 end Arithmetic.MilnorWood.RootMonodromy

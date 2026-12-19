@@ -99,10 +99,10 @@ theorem hyperbolicGtAck (h₁ : NumberFieldInfinitePlaceCondition_20) (h₂ : Nu
     {G : ℕ → ℕ} {B : ℕ → ℕ → ℕ} (fibre : CorollariesCondition_4 G) (count : NumberFieldFinrankCondition_99 B) :
     HyperbolicNumberFieldCondition_4 G ∧ HyperbolicNumberFieldCondition_5 G ∧ HyperbolicConditionNumberField_2 (corollariesInProof_497 G B) ∧ InjectiveIsSquareCondition_3 (corollariesInProof_440 G B) ∧
       IsSquareEncardCondition_3 (corollariesInProof_440 G B) := by
-  have mvPolynomialLeFinrank : HyperbolicNumberFieldCondition_4 G := h₄ config meet G fun k L _ _ =>
+  have argumentInProof_491 : HyperbolicNumberFieldCondition_4 G := h₄ config meet G fun k L _ _ =>
     h₃ h₁ h₂ _ _ _ fibre k _ (corollariesInProof_431 k) (by positivity) (le_of_eq (by unfold corollariesInProof_431; ring)) L trivial
-  have twist := (h₅ config G mvPolynomialLeFinrank).2 B count
-  exact ⟨mvPolynomialLeFinrank, (h₅ config G mvPolynomialLeFinrank).1, h₆ affine drop G B twist, h₇ affine G B twist, h₈ _ (h₇ affine G B twist)⟩
+  have twist := (h₅ config G argumentInProof_491).2 B count
+  exact ⟨argumentInProof_491, (h₅ config G argumentInProof_491).1, h₆ affine drop G B twist, h₇ affine G B twist, h₈ _ (h₇ affine G B twist)⟩
 
 theorem HyperbolicConditionNumberField_2.rangeExplicitConstantsForm {B : ℕ → ℕ → ℕ → ℕ → ℕ} (h : HyperbolicConditionNumberField_2 B) : NumberFieldPolynomialCondition_23 := by
   intro F _ _ n hn

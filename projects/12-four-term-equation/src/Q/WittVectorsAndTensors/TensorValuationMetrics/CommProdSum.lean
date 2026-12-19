@@ -48,7 +48,7 @@ lemma uniformPoints_8 {γ : ℝ → Z} {l : ℝ} (analyticAtInProof : 0 < l)
   have I := specInProof_7 K
   obtain ⟨N, n, n0, n1⟩ := M.LocMeasureCondition.flat I (L := fun s => l⁻¹ * D (γ s) z)
     ⟨Z, _, z, γ, I.scale h _ (inv_pos.2 analyticAtInProof), fun s a t b => by simp only [g s a t b]; field_simp, fun _ => rfl⟩
-  have nn : ∀ u, 0 ≤ N u := fun u => by simpa using I.pairedWronskianRatio n.1 u 0
+  have nn : ∀ u, 0 ≤ N u := fun u => by simpa using I.nonnegativeInProof n.1 u 0
   have := (evalEqSum_2 n (0, -1) (1, 0)).ge.trans (add_le_add
     (pow_le_pow_left₀ (nn _) (by simpa using n1 1 (by norm_num)) 2)
     (pow_le_pow_left₀ (nn _) (by simpa using n1 (-1) (by norm_num)) 2))
@@ -61,7 +61,7 @@ lemma powBoundInProof_300 (x y v u) : D x v ^ 2 + D y u ^ 2 ≤ D x y ^ 2 + D v 
       refine le_antisymm (prodEqMul x v r hr r' hr') ?_
       have a1 := (m1 x v r hr).1; have a2 := (m1 x v r' hr').1
       rw [hi] at a1 a2
-      rw [← abs_of_nonneg (I.pairedWronskianRatio h x v), ← abs_mul, abs_le]
+      rw [← abs_of_nonneg (I.nonnegativeInProof h x v), ← abs_mul, abs_le]
       constructor <;> linarith [I.triImpl hZImpl (i x) (m x v r) (m x v r'), I.triImpl hZImpl (i x) (m x v r') (m x v r),
         I.comm hZImpl (m x v r) (m x v r')]
   have k : ∀ z, 2 * E (m x v (1 / 2)) (i z) ^ 2 + D x v ^ 2 / 2 ≤ D x z ^ 2 + D v z ^ 2 := fun z => by
@@ -69,9 +69,9 @@ lemma powBoundInProof_300 (x y v u) : D x v ^ 2 + D y u ^ 2 ≤ D x y ^ 2 + D v 
       linarith [I.triImpl hZImpl (m x v 0) (i x) (i z), I.comm hZImpl (m x v 0) (i x), (m1 x v 0 (by simp)).1, hi x z]
     have a2 : E (m x v 1) (i z) ≤ D v z := by
       linarith [I.triImpl hZImpl (m x v 1) (i v) (i z), (m1 x v 1 (by simp)).2, hi v z]
-    have a1 := pow_le_pow_left₀ (I.pairedWronskianRatio hZImpl ..) a1 2; have a2 := pow_le_pow_left₀ (I.pairedWronskianRatio hZImpl ..) a2 2
-    rcases (I.pairedWronskianRatio h x v).eq_or_lt with analyticAtInProof | analyticAtInProof
-    · have b := fun r hr => pow_le_pow_left₀ (I.pairedWronskianRatio hZImpl ..) ((I.triImpl hZImpl (m x v (1 / 2)) (m x v r) (i z)).trans_eq
+    have a1 := pow_le_pow_left₀ (I.nonnegativeInProof hZImpl ..) a1 2; have a2 := pow_le_pow_left₀ (I.nonnegativeInProof hZImpl ..) a2 2
+    rcases (I.nonnegativeInProof h x v).eq_or_lt with analyticAtInProof | analyticAtInProof
+    · have b := fun r hr => pow_le_pow_left₀ (I.nonnegativeInProof hZImpl ..) ((I.triImpl hZImpl (m x v (1 / 2)) (m x v r) (i z)).trans_eq
         (by rw [hm _ (by norm_num) r hr, ← analyticAtInProof, mul_zero, zero_add])) 2
       rw [← analyticAtInProof]; linarith [b 0 (by simp), b 1 (by simp)]
     have b := fun (c σ : ℝ) (e : |σ| = 1 / 4) (H : ∀ s ∈ Set.Icc (-1:ℝ) 2, c + s * σ ∈ Set.Icc (0:ℝ) 1) =>
@@ -81,7 +81,7 @@ lemma powBoundInProof_300 (x y v u) : D x v ^ 2 + D y u ^ 2 ≤ D x y ^ 2 + D v 
     have b2Impl := b (1 / 2) (1 / 4) (by norm_num) fun s a => ⟨by linarith [a.1], by linarith [a.2]⟩
     have b3Impl := b (3 / 4) (-(1 / 4)) (by norm_num) fun s a => ⟨by linarith [a.2], by linarith [a.1]⟩
     norm_num at b1Impl b2Impl b3Impl ⊢; linarith
-  have := pow_le_pow_left₀ (I.pairedWronskianRatio hZImpl ..) (I.triImpl hZImpl (i y) (m x v (1 / 2)) (i u)) 2
+  have := pow_le_pow_left₀ (I.nonnegativeInProof hZImpl ..) (I.triImpl hZImpl (i y) (m x v (1 / 2)) (i u)) 2
   rw [hi, I.comm hZImpl (i y)] at this
   linarith [k y, k u, sq_nonneg (E (m x v (1 / 2)) (i y) - E (m x v (1 / 2)) (i u))]
 omit h

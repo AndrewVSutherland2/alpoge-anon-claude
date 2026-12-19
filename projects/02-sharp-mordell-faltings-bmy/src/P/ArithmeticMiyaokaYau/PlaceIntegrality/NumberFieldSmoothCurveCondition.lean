@@ -11,7 +11,7 @@ open scoped Classical
 
 def NumberFieldSmoothCurveCondition_29 : Prop := ∀ g d : ℕ, 2 ≤ g → ∃ B : ℝ, ∀ (m : ℕ) (ε : ℝ), 2 ≤ m → 0 < ε → ∃ A A' : ℝ, ∀ (F : Type) [Field F]
   [NumberField F] (C : SmoothCurve F) (S : Finset (HeightOneSpectrum (𝓞 F))) (r : HeightOneSpectrum (𝓞 F) → ℝ),
-  finrank ℚ F ≤ d → C.genus = g → C.PrimeIsDedekindDomainCondition S →
+  finrank ℚ F ≤ d → C.genus = g → C.IsGoodOutside S →
   (∀ l ∈ S, 2 * g - 2 ≤ r l ∨ ∃ s, SchemeIsIntegralCondition C (l.valuation F).valuationSubring s ∧ addBound_20 g s ≤ r l) → ∃ V : ℝ,
     V ≤ B * (∑ l ∈ S, Real.log (Ideal.absNorm l.asIdeal) + Real.log |(discr F : ℝ)|) + A' ∧ (∀ h ∈ normLeEval C 1, V ≤ h) ∧
     V + (m * (m - 1) / 2 * (∑ l ∈ S, (r l + 2 * ε) * Real.log (Ideal.absNorm l.asIdeal) +
@@ -27,7 +27,7 @@ theorem maximalIdealEqLog {F : Type} [Field F] [NumberField F] (S : Finset (Heig
   exact Finset.sum_congr rfl fun l hl => by simp [dNotMemAdjoin, FinitePlace.maximalIdeal_mk, hl]
 
 theorem relBound_29 (pl : NumberFieldPlaceCondition) (encodeInProof_9 : Scheme.NumberFieldSmoothCurveCondition_5) (linkInProof_3 : FrameRationalPointCondition) (hTr : ArithmeticAbelianHeightsCondition_23) (baseInProof_25 : Base)
-    (locInProof_62 : FrameFinitePlaceCondition) (sumElimInProof_5 : EtaleCoordinatesCoordConstPrimesData) (linkInProof_4 : DepMatrixCondition) (hCr : DataImpl.FrameCondition_5)
+    (locInProof_62 : FrameFinitePlaceCondition) (sumElimInProof_5 : EtaleCoordinatesCoordConstPrimesData) (linkInProof_4 : DepMatrixCondition) (hCr : BranchFrames.FrameCondition_5)
     (hSP : ∀ g, 2 ≤ g → SmoothCurve.NumberFieldSmoothCurveCondition g) (distCone : NumberFieldFinrankCondition_100) : NumberFieldSmoothCurveCondition_29 := by
   intro g d hg
   obtain ⟨n, hSingleIdentity_18, hspImpl⟩ := hSP g hg d
@@ -85,7 +85,7 @@ theorem relBound_29 (pl : NumberFieldPlaceCondition) (encodeInProof_9 : Scheme.N
   · have c1 := mul_le_mul_of_nonneg_left (hcrImpl K Y s b V rankOneInProof.branch (by
       have := rankOneInProof.le
       have := Nat.mul_le_mul (show s ≤ N₀ by omega) (show asIdealEqP Y ≤ N₀ by omega)
-      rw [DataImpl.AtTopMeasureCondition]
+      rw [BranchFrames.AtTopMeasureCondition]
       nlinarith) hHg_2) hHcoordEachIdentity.le
     have c2 := mul_le_mul_of_nonneg_left hb hHcoordEachIdentity.le
     have c3Impl := mul_le_mul_of_nonneg_left hQ (abs_nonneg A₀)

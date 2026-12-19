@@ -11,8 +11,8 @@ import P.ResidueConePoints.ProfileSpans.ValuePos
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.IsSaturatedImpl.MeasurableFromNatMeasurableCoeTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.IsSaturatedImpl
+namespace ArtinLSeries.ProfileConeEstimates.MeasurableFromNatMeasurableCoeTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.ProfileConeEstimates
 
 variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} [W.IsDense] {D : PrimeDigitModel W} (S : PrimePowerFiltrationSystem D) {n : ℕ}
 
@@ -124,4 +124,4 @@ theorem coneIdentity_31 (hf : OfSupportFiniteCoeCondition p n ϖ f) : coneInProo
   push_cast
   ring
 
-end ArtinLSeries.IsSaturatedImpl.MeasurableFromNatMeasurableCoeTheory
+end ArtinLSeries.ProfileConeEstimates.MeasurableFromNatMeasurableCoeTheory

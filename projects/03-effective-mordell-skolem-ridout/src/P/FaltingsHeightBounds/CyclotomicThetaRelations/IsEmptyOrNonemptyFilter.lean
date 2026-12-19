@@ -168,8 +168,8 @@ private theorem isOpenEqX [Fintype ι] {P : Ideal (MvPolynomial ι ℂ)}
     exact (((contDiffInProof_2 (𝒢.polynomialMvPolynomial_4 i)).contDiffAt).comp s pairInProof_27).div
       (evalGt_55 _).contDiffAt hs.2
   · intro s hs
-    obtain ⟨-, hConstantCoeffEqZero⟩ := hRs s hs
-    obtain ⟨x, hAddLeX, hxc, hxl⟩ := oneLeExpExp s (y s) hs.2 hConstantCoeffEqZero
+    obtain ⟨-, argumentInProof_407⟩ := hRs s hs
+    obtain ⟨x, hAddLeX, hxc, hxl⟩ := oneLeExpExp s (y s) hs.2 argumentInProof_407
     have := hEvalIdentity_79 x hAddLeX s hxc hxl hs.2
     rw [this]
     exact ⟨hAddLeX, hxc⟩
@@ -337,18 +337,18 @@ private theorem fderivEqZero_39 [Fintype ι] (U : Set (Fin d → ℂ))
       ¬ Function.Injective
         (fun u : Fin d → ℂ => fun j => ∑ i, a j i * fderiv ℂ ψ s u i)} = 0 := by
   classical
-  set bindEqAdd := univErase_17 ψ p i₀ with aevalElim_16
+  set argumentInProof_452 := univErase_17 ψ p i₀ with aevalElim_16
   let S : Set (Fin d → ι → ℂ) := {c | (fun k => c k i₀) ∈ U ∧ ψ (fun k => c k i₀) i₀ ≠ p i₀ ∧
     ∃ u : Fin d → ℂ, u ≠ 0 ∧
-      ∀ j, ∑ i, bindEqAdd c j i * fderiv ℂ ψ (fun k => c k i₀) u i = 0}
+      ∀ j, ∑ i, argumentInProof_452 c j i * fderiv ℂ ψ (fun k => c k i₀) u i = 0}
   have hsub : {a : Fin d → ι → ℂ | ∃ s ∈ U, ψ s i₀ ≠ p i₀ ∧
       (∀ j, ∑ i, a j i * ψ s i = ∑ i, a j i * p i) ∧
       ¬ Function.Injective
-        (fun u : Fin d → ℂ => fun j => ∑ i, a j i * fderiv ℂ ψ s u i)} ⊆ bindEqAdd '' S := by
+        (fun u : Fin d → ℂ => fun j => ∑ i, a j i * fderiv ℂ ψ s u i)} ⊆ argumentInProof_452 '' S := by
     rintro a ⟨s, hsU, hNeInProof, hSLeUniv, hinj⟩
     set c : Fin d → ι → ℂ := fun j i => if i = i₀ then s j else a j i with hc
     have hcol : (fun k => c k i₀) = s := by funext k; simp [hc]
-    have hca : bindEqAdd c = a := by
+    have hca : argumentInProof_452 c = a := by
       funext j i
       by_cases hi : i = i₀
       · subst hi
@@ -380,13 +380,13 @@ private theorem fderivEqZero_39 [Fintype ι] (U : Set (Fin d → ℂ))
   have : (volume : Measure (Fin d → ι → ℂ)).IsAddHaarMeasure :=
     Measure.pi.isAddHaarMeasure (fun _ => (volume : Measure (ι → ℂ)))
   refine addHaar_image_eq_zero_of_det_fderivWithin_eq_zero (μ := volume)
-    (f' := fun c => (fderiv ℂ bindEqAdd c).restrictScalars ℝ) (fun c hc => ?_) (fun c hc => ?_)
+    (f' := fun c => (fderiv ℂ argumentInProof_452 c).restrictScalars ℝ) (fun c hc => ?_) (fun c hc => ?_)
   · exact ((differentiableAtUnivErase (hψ _ hc.1) hc.2.1).hasFDerivAt.restrictScalars
       ℝ).hasFDerivWithinAt
   · obtain ⟨hcU, hNeInProof, u, hu, hkerImpl⟩ := hc
     have hzeroImpl := fderivEqZero_30 (hψ _ hcU) hNeInProof hkerImpl
     by_contra hdetImpl
-    have hunit : IsUnit ((fderiv ℂ bindEqAdd c).restrictScalars ℝ : (Fin d → ι → ℂ) →ₗ[ℝ]
+    have hunit : IsUnit ((fderiv ℂ argumentInProof_452 c).restrictScalars ℝ : (Fin d → ι → ℂ) →ₗ[ℝ]
         (Fin d → ι → ℂ)) := by
       rw [LinearMap.isUnit_iff_isUnit_det]
       exact isUnit_iff_ne_zero.2 hdetImpl

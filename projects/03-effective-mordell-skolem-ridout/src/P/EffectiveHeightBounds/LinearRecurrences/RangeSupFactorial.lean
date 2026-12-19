@@ -5,7 +5,7 @@ namespace Arithmetic.Roth.Positivity
 
 open Arithmetic.Roth.Subspace
 
-def factorialInProof_144 (k B : ℕ) : ℕ := arithmeticRoth_25 k.factorial (B + 1)
+def factorialInProof_144 (k B : ℕ) : ℕ := modulusGapDenom k.factorial (B + 1)
 
 def rangeSup_9 (A : ℕ → ℕ → ℕ → ℕ → ℕ) (k B : ℕ) : ℕ :=
   (Finset.range (k + 1)).sup fun n => (Finset.range (k.factorial + 1)).sup fun d =>
@@ -72,7 +72,7 @@ private theorem computableGtRange_22 {N : α → ℕ} {F : α → ℕ → ℕ} (
 
 private theorem computableGtFactorial_24 {k B : α → ℕ} (hk : Computable k) (hB : Computable B) :
     Computable fun a => factorialInProof_144 (k a) (B a) := by
-  unfold factorialInProof_144 arithmeticRoth_25
+  unfold factorialInProof_144 modulusGapDenom
   exact computableGtMul_6 (.const 2) (computableGtPow_11 (.const 3)
     (computableGtMul_6 (computableGtFactorial_21 hk) (computableGtAdd_6
       (computableGtMul_6 (.const 4) (computableGtAdd_6 hB (.const 1))) (.const 1))))

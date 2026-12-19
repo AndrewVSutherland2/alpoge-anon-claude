@@ -17,15 +17,15 @@ section
 variable {R j k : ℕ} {f g : ℕ → ℕ}
 theorem aGt_5 {a : ℕ} (h : a ≤ A j R) : LtPowSelfContainsSpecialLinear (A j R) fun _ => a := fun q =>
   h.trans (Nat.lt_pow_self (by omega)).le
-theorem qGt_3 (B : ContainsSpecialLinearImpl R) : LtPowSelfContainsSpecialLinear (A j R) fun q => q := fun q =>
+theorem qGt_3 (B : IsLarge R) : LtPowSelfContainsSpecialLinear (A j R) fun q => q := fun q =>
   (Nat.le_add_right q 2).trans (Nat.le_self_pow (by have := ValInvImpTheory.coeffEqSupport (j := j) B (show 1 ≤ 65536 by norm_num); omega) _)
 theorem powLePowRightContainsSpecialLinear (h : LtPowSelfContainsSpecialLinear (A j R) f) (e : j ≤ k) : LtPowSelfContainsSpecialLinear (A k R) f := fun q =>
   (h q).trans (Nat.pow_le_pow_right (by omega) (ValInvImpTheory.monotoneIterateOfIdLeLtAckRightLe e))
-theorem addGtMul_8 (B : ContainsSpecialLinearImpl R) (h : LtPowSelfContainsSpecialLinear (A j R) f) (h' : LtPowSelfContainsSpecialLinear (A j R) g) : LtPowSelfContainsSpecialLinear (A (j + 1) R) fun q => f q * g q := fun q =>
+theorem addGtMul_8 (B : IsLarge R) (h : LtPowSelfContainsSpecialLinear (A j R) f) (h' : LtPowSelfContainsSpecialLinear (A j R) g) : LtPowSelfContainsSpecialLinear (A (j + 1) R) fun q => f q * g q := fun q =>
   (Nat.mul_le_mul (h q) (h' q)).trans ((pow_add _ _ _).symm.trans_le (Nat.pow_le_pow_right (by omega) (ValInvImpTheory.ad B le_rfl le_rfl)))
-theorem addGtPow_4 (B : ContainsSpecialLinearImpl R) (h : LtPowSelfContainsSpecialLinear (A j R) f) (m : ℕ) (hm : m ≤ A j R) : LtPowSelfContainsSpecialLinear (A (j + 1) R) fun q => f q ^ m := fun q =>
+theorem addGtPow_4 (B : IsLarge R) (h : LtPowSelfContainsSpecialLinear (A j R) f) (m : ℕ) (hm : m ≤ A j R) : LtPowSelfContainsSpecialLinear (A (j + 1) R) fun q => f q ^ m := fun q =>
   (Nat.pow_le_pow_left (h q) m).trans ((pow_mul _ _ _).symm.trans_le (Nat.pow_le_pow_right (by omega) (ValInvImpTheory.evalGtIdentity B le_rfl hm)))
-theorem addGt_151 (B : ContainsSpecialLinearImpl R) (h : LtPowSelfContainsSpecialLinear (A j R) f) (h' : LtPowSelfContainsSpecialLinear (A j R) g) : LtPowSelfContainsSpecialLinear (A (j + 1) R) fun q => f q + g q := fun q =>
+theorem addGt_151 (B : IsLarge R) (h : LtPowSelfContainsSpecialLinear (A j R) f) (h' : LtPowSelfContainsSpecialLinear (A j R) g) : LtPowSelfContainsSpecialLinear (A (j + 1) R) fun q => f q + g q := fun q =>
   (Nat.add_le_add (h q) (h' q)).trans ((by rw [pow_succ', ← two_mul]; exact Nat.mul_le_mul_right _ (by omega) :
     (q + 2) ^ A j R + (q + 2) ^ A j R ≤ (q + 2) ^ (A j R + 1)).trans
       (Nat.pow_le_pow_right (by omega) (ValInvImpTheory.ad B le_rfl (ValInvImpTheory.coeffEqSupport B (by norm_num)))))
@@ -57,11 +57,11 @@ theorem evalEqNatDegree_2 {j : ℕ} {p : Polynomial (MvPolynomial κ S)} (h : Is
   ring
 end
 
-theorem submoduleInProof_453 (ch : PureShimura.N.EqvSymCondition) (addBound_3 : PureShimura.F.LieSubmoduleCondition) (zilberPinkConjectureEqToL : PureShimura.F.SubringLinearIndependentCondition) (subringInProof_501 : PureShimura.AutomorphicForms.SubalgebraCastGtCondition) (cn : PureShimura.AutomorphicForms.BasisAevalIdentityCondition)
+theorem submoduleInProof_453 (ch : PureShimura.N.EqvSymCondition) (addBound_3 : PureShimura.F.LieSubmoduleCondition) (argumentInProof_167 : PureShimura.F.SubringLinearIndependentCondition) (subringInProof_501 : PureShimura.AutomorphicForms.SubalgebraCastGtCondition) (cn : PureShimura.AutomorphicForms.BasisAevalIdentityCondition)
     (cos : PureShimura.HeckeWronskians.KernelIsMarkovKernelCondition) (sym : PureShimura.HeckeWronskians.SubmoduleMvPolynomialCondition_2) (boundedDegreeRename_2 : PureShimura.HeckeWronskians.MeasurableCondition_2) (padicAlgCl_2 : PureShimuraBounds.submoduleInProof_11.SubalgebraIsDomainCondition) (rel : PureShimuraBounds.submoduleInProof_11.MvPolynomialCardCondition) (mvPolynomialPolynomial_7 : PureShimuraBounds.submoduleInProof_11.MatrixConditionIsDomainCondition)
     (evalEqDerivative_2 : PureShimuraBounds.submoduleInProof_11.FiniteDimensionalMatrixCondition) : PureShimuraBounds.submoduleInProof_11.PlaceGenusCondition := fun D C c k wt R ζ z y α hJImpl supportEqUpdate => by
   classical
-  have B : ContainsSpecialLinearImpl R := hJImpl.sd.1.1
+  have B : IsLarge R := hJImpl.sd.1.1
   have hn : D.n ≤ A 0 R := hJImpl.sd.1.2.1.1
   have hr : c.N + k + C.r 3 ≤ R := hJImpl.sd.2.2.2
   obtain ⟨Ω, _, _, submoduleInProof_30, τ, e, K, c₀, t, dom, loc, e0, ⟨mulLeCast, hc₀⟩, tendstoGtAtTop_2, tt, ⟨I, hI⟩, sz⟩ := padicAlgCl_2 D C c k wt R ζ z y α hJImpl
@@ -79,7 +79,7 @@ theorem submoduleInProof_453 (ch : PureShimura.N.EqvSymCondition) (addBound_3 : 
   generalize bbImpl C c k = β at sz boundedDegreeRename_2 ⊢
   have isHomogeneousIdentity : ∀ i, D.subringInProof_4 3 (k * 1) (polynomialMvPolynomial C i) := fun i => (wt.2 1 _).2 ⟨.X i, isHomogeneous_X _ i, fun x _ => (eval_X (f := C.θ 3 x) i).symm⟩
   let ev : MatrixMvPolynomialCondition D.n ℝ → subalgebraInProof_6 D →+* ℂ := fun x => (Pi.evalRingHom (fun _ => ℂ) x).comp (subalgebraInProof_6 D).val.toRingHom
-  have fderivEqAdd : ∀ {κ : Type} (u : κ → Fin (C.r 3)) x, (ev x).comp (aeval (t ∘ u) : MvPolynomial κ ℂ →ₐ[ℂ] _).toRingHom =
+  have argumentInProof_470 : ∀ {κ : Type} (u : κ → Fin (C.r 3)) x, (ev x).comp (aeval (t ∘ u) : MvPolynomial κ ℂ →ₐ[ℂ] _).toRingHom =
       eval fun o => C.θ 3 x (u o) := fun u x => ringHom_ext (fun a => (congrArg (ev x) (aeval_C _ a)).trans (eval_C a).symm)
     fun o => (congrArg (ev x) (aeval_X _ o)).trans ((congrFun (tt _) x).trans (eval_X (f := fun o => C.θ 3 x (u o)) o).symm)
   have hC : ∀ {κ : Type} (u : κ → Fin (C.r 3)), ((aeval fun o => e * τ (t (u o))).toRingHom.comp MvPolynomial.C : ℂ →+* Ω) =
@@ -90,14 +90,14 @@ theorem submoduleInProof_453 (ch : PureShimura.N.EqvSymCondition) (addBound_3 : 
     ⟨x, m, s' * s, mul_ne_zero powNeZero_40 s0, by rw [hp, smul_smul]⟩
   obtain ⟨c₁, hc₁, ord⟩ := mvPolynomialPolynomial_7 Ω _ submoduleInProof_30 dom loc _ (fun i => e * τ (t i)) I (A 21 R) (ValInvImpTheory.factorialBound B)
       (ValInvImpTheory.powIdentity_2 (by simp only [Fintype.card_fin]; omega)) hI fun a => by
-    obtain ⟨P, p0, v⟩ := AdelicGaloisAction.EvalZeroDenseComplSingletonTheory.rel subringInProof_501 zilberPinkConjectureEqToL three_pos dvd_rfl (AutomorphicForms.IntermediateFieldAdjoinCondition.minpolyIdentityIdentity_3 ch addBound_3 c)
+    obtain ⟨P, p0, v⟩ := AdelicGaloisAction.EvalZeroDenseComplSingletonTheory.rel subringInProof_501 argumentInProof_167 three_pos dvd_rfl (AutomorphicForms.IntermediateFieldAdjoinCondition.minpolyIdentityIdentity_3 ch addBound_3 c)
       (G := fun o => polynomialMvPolynomial C (o.elim a I)) fun o => isHomogeneousIdentity _
     obtain ⟨e', heImpl, Q, q0, h, w⟩ := rel (Fin (C.r 3)) (Option (Fin (c.N + 1))) (MatrixSubmoduleMvPolynomialCondition D (C.θ 3)) (Option.elim · a I) (A 1 R)
       (ValInvImpTheory.factorialBound B) (le_trans (by simp only [Fintype.card_fin, Fintype.card_option]; omega)
         (ValInvImpTheory.ad (j := 0) B (le_refl R) (ValInvImpTheory.coeffEqSupport B (show 2 ≤ 65536 by norm_num))))
       (submoduleInProof_668 (ValInvImpTheory.powIdentity_2 (j := 1) le_rfl) supportEqUpdate) cone ⟨P, p0, by rintro _ ⟨x, m, s, -, rfl⟩; exact v x m s⟩
     exact ⟨e', heImpl.trans_eq ValInvImpTheory.addIdentity_4, Q, q0, h, (powIdentity_806 _ _ (hC (Option.elim · a I)) (hX _) h).trans (mul_eq_zero_of_right _ ((tendstoGtAtTop_2 _).2 fun x m =>
-      (DFunLike.congr_fun (fderivEqAdd (Option.elim · a I) x) Q).trans (w _ ⟨x, m, 1, one_ne_zero, (one_smul ℂ _).symm⟩)))⟩
+      (DFunLike.congr_fun (argumentInProof_470 (Option.elim · a I) x) Q).trans (w _ ⟨x, m, 1, one_ne_zero, (one_smul ℂ _).symm⟩)))⟩
   obtain ⟨c₂, hc₂, evalEqDerivative_2⟩ := evalEqDerivative_2 (A 250 R) K (C.r 3) (ValInvImpTheory.factorialBound B) mulLeCast (ValInvImpTheory.powIdentity_2 (by omega))
   have hMaxEqLeTrans_3 : c₁ ≤ A 51 R := hc₁.trans_eq ValInvImpTheory.addIdentity_4
   have hMaxEqLeTrans_4 : c₂ ≤ A 280 R := hc₂.trans_eq ValInvImpTheory.addIdentity_4
@@ -137,7 +137,7 @@ theorem submoduleInProof_453 (ch : PureShimura.N.EqvSymCondition) (addBound_3 : 
     (fun f => e ^ j * τ (b _ f.1.2.1 f.2)) j _ (c₁ * (j * (c₂ * d) * d)) _ p ((sz q _ q0).imp fun _ h => ⟨h.1, h.2.1, fun a m => h.2.2 a
       (m.imp_right fun ⟨f, w⟩ => ⟨⟨_, _, _, f.1.2.1.1, f.1.2.2, rfl⟩, w⟩)⟩) p1 (p2.trans_le s0) p3Impl fun f =>
     (evalEqNatDegree_2 _ _ (hC id) (hX id) p3Impl _).trans (mul_eq_zero_of_right _ ((Polynomial.hom_eval₂ p _ τ.toRingHom _).symm.trans
-      ((tendstoGtAtTop_2 _).2 fun x m => (Polynomial.hom_eval₂ p _ (ev x) _).trans ((congrArg (p.eval₂ · _) (fderivEqAdd id x)).trans
+      ((tendstoGtAtTop_2 _).2 fun x m => (Polynomial.hom_eval₂ p _ (ev x) _).trans ((congrArg (p.eval₂ · _) (argumentInProof_470 id x)).trans
         ((primrecGtPair ⟨x, m⟩ _).trans (Finset.prod_eq_zero ((idealMvPowerSeries_4 _).2 ⟨_, f.1.2.1, f.2, rfl⟩) (sub_self _)))))))
   refine ⟨n, p', n0, ⟨s1.1, s1.2.1.trans num, fun i => (s1.2.2 i).mono num (pow_le_pow_right₀ one_le_two num)⟩,
     s3Impl, fun g h fx a x₀ m₀ => by_contra fun ne => ?_⟩
@@ -151,7 +151,7 @@ theorem submoduleInProof_453 (ch : PureShimura.N.EqvSymCondition) (addBound_3 : 
       fun f => Finset.mem_erase.trans (and_congr_right' (Finset.mem_image.trans ⟨fun ⟨u, m, e⟩ =>
         let ⟨α, h, a, k⟩ := (idealMvPowerSeries_4 u).1 m; ⟨α, h, a, e.symm.trans (k ▸ funext fun x => (iooCarrier _ _).symm)⟩,
         fun ⟨α, h, a, e⟩ => ⟨_, (idealMvPowerSeries_4 _).2 ⟨α, h, a, rfl⟩, (e.trans (funext fun x => iooCarrier _ _)).symm⟩⟩))⟩
-  obtain ⟨P, -, BinaryPolynomialImpl, subIff, ModelSpecCondition⟩ := sym D 3 k (j * p'.natDegree) _ _ S' wt fun f m => by
+  obtain ⟨P, -, argumentInProof_136, subIff, ModelSpecCondition⟩ := sym D 3 k (j * p'.natDegree) _ _ S' wt fun f m => by
     obtain ⟨pairIdentity, α, h, a, rfl⟩ := (hCardGtCard f).1 m
     refine ⟨_, (F _).2, rfl, fun γ g => ?_⟩
     have J : ∀ x ∈ D.X, D.castGt (AutomorphicForms.adjoinEqA D γ) x ≠ 0 := fun x m => (AutomorphicForms.P.valuationSubringValuation cn (AdelicGaloisAction.MvPolynomialBallCondition.subgroupEquiv_2 g) m).1
@@ -168,9 +168,9 @@ theorem submoduleInProof_453 (ch : PureShimura.N.EqvSymCondition) (addBound_3 : 
   have mapMulMulNeZeroEq : ∀ f f' : subalgebraInProof_6 D, (∀ x ∈ D.X, f.1 x = f'.1 x) → τ f = τ f' := fun f f' h =>
     sub_eq_zero.1 ((map_sub τ _ _).symm.trans ((tendstoGtAtTop_2 _).2 fun x m => sub_eq_zero.2 (h x m)))
   have E : aeval (fun i => e * τ (t i)) (P.coeff 0) = ∏ f ∈ S', e ^ (j * p'.natDegree) * -τ (G f) := by
-    rw [Finset.prod_mul_distrib, Finset.prod_const, ← pow_mul, ← BinaryPolynomialImpl]
+    rw [Finset.prod_mul_distrib, Finset.prod_const, ← pow_mul, ← argumentInProof_136]
     refine (powIdentity_806 _ _ (hC id) (hX id) (subIff 0)).trans (congrArg _ ((mapMulMulNeZeroEq _ (∏ f ∈ S', -G f) fun x m => ?_).trans (by simp)))
-    refine (DFunLike.congr_fun (fderivEqAdd id x) _).trans ((Polynomial.eval₂_at_zero _).symm.trans ((ModelSpecCondition ⟨x, m⟩ 0).trans
+    refine (DFunLike.congr_fun (argumentInProof_470 id x) _).trans ((Polynomial.eval₂_at_zero _).symm.trans ((ModelSpecCondition ⟨x, m⟩ 0).trans
       (.trans (Finset.prod_congr rfl fun f a => ?_) (map_prod (ev x) _ _).symm)))
     exact (zero_sub _).trans (congrArg _ (congrFun (hG f a) _))
   have fl : submoduleInProof_30.Flat _ (p'.eval₂ (eval₂Hom (Int.castRingHom Ω) fun o => e * τ (t o)) (n * (e ^ j * τ (b g h a)))) := s4Impl (⟨g, h, fx⟩, a)
@@ -182,7 +182,7 @@ theorem submoduleInProof_453 (ch : PureShimura.N.EqvSymCondition) (addBound_3 : 
   obtain ⟨f, f1, f2⟩ := Finset.prod_eq_zero_iff.1 (E.symm.trans (ord _ _ (subIff 0) fun w l => by
     rw [E, ← Finset.mul_prod_erase _ _ m, mul_neg, neg_mul_comm]
     exact DvdOfMulRightDvdExistsConsOfLengthTheory.flatInProof_2 fl _ w (l.trans (Nat.mul_le_mul_left _ (Nat.mul_le_mul (Nat.mul_le_mul_left _ s2)
-      (BinaryPolynomialImpl.trans_le (cardGt.trans s0)))))))
+      (argumentInProof_136.trans_le (cardGt.trans s0)))))))
   exact ((hCardGtCard f).1 f1).1 ((hG f f1).trans (funext fun x => (tendstoGtAtTop_2 _).1 (neg_eq_zero.1
     ((mul_eq_zero.1 f2).resolve_left (pow_ne_zero _ e0))) x x.2))
 

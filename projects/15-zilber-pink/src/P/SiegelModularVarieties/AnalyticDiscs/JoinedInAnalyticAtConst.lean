@@ -3,7 +3,7 @@ set_option autoImplicit false
 noncomputable section
 namespace SiegelModularVarieties.GaloisOrbitLemmas
 open Matrix Complex Filter Topology Metric
-open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof zilberPinkHeightsIdentity SubMatrixLowRelEqCases)
+open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof halfPlaneWeight SubMatrixLowRelEqCases)
 open MvPolynomial (eval)
 
 theorem keyInj : MvPolynomialSubgroupCondition_16 := by
@@ -88,10 +88,10 @@ theorem huBall : UniformBoundsCondition_3 := by
 theorem evalIsCoveringMapRestrictPreimage : subgroupInProof_24 := by
   intro d Φ _ _ h S hc
   set U : Set (d → ℂ) := {w | eval w h ≠ 0} with hU
-  have evalEqFderiv := hc.2.isCoveringMap_restrictPreimage
+  have argumentInProof_463 := hc.2.isCoveringMap_restrictPreimage
   set p : S → d → ℂ := fun p => p.1.1 with hp
   refine ⟨fun f q hf hq => ?_, fun H a c hH h1 hac ha hcc => ?_⟩
-  · obtain ⟨Γ, hΓ, h0⟩ := evalEqFderiv.exists_path_lifts ⟨fun t => ⟨f t, hf t⟩, by fun_prop⟩ ⟨⟨(f 0, q), hq⟩, hf 0⟩ rfl
+  · obtain ⟨Γ, hΓ, h0⟩ := argumentInProof_463.exists_path_lifts ⟨fun t => ⟨f t, hf t⟩, by fun_prop⟩ ⟨⟨(f 0, q), hq⟩, hf 0⟩ rfl
     refine ⟨⟨fun t => (Γ t).1.1.2, by fun_prop⟩, by simp [h0], fun t => ?_⟩
     have : (Γ t).1.1.1 = f t := congrArg Subtype.val (congrFun hΓ t)
     rw [← this]
@@ -100,15 +100,15 @@ theorem evalIsCoveringMapRestrictPreimage : subgroupInProof_24 := by
     let a' : C(smulSmulIMulIEq, p ⁻¹' U) := ⟨fun s => ⟨⟨(H (s, 0), a s), ha s⟩, hH _⟩, by fun_prop⟩
     let c' : smulSmulIMulIEq → p ⁻¹' U := fun t => ⟨⟨(H (0, t), c t), hcc t⟩, hH _⟩
     have hc' : Continuous c' := by fun_prop
-    let L := evalEqFderiv.liftHomotopy H' a' (fun _ => rfl)
-    have hL : ∀ x, U.restrictPreimage p (L x) = H' x := congrFun (evalEqFderiv.liftHomotopy_lifts H' a' fun _ => rfl)
-    have hL0Impl : ∀ s, L (0, s) = a' s := evalEqFderiv.liftHomotopy_zero H' a' fun _ => rfl
+    let L := argumentInProof_463.liftHomotopy H' a' (fun _ => rfl)
+    have hL : ∀ x, U.restrictPreimage p (L x) = H' x := congrFun (argumentInProof_463.liftHomotopy_lifts H' a' fun _ => rfl)
+    have hL0Impl : ∀ s, L (0, s) = a' s := argumentInProof_463.liftHomotopy_zero H' a' fun _ => rfl
     have e1 : (fun t => L (t, 0)) = c' := by
-      refine evalEqFderiv.eq_of_comp_eq (by fun_prop) hc' (funext fun t => hL (t, 0)) 0 ?_
+      refine argumentInProof_463.eq_of_comp_eq (by fun_prop) hc' (funext fun t => hL (t, 0)) 0 ?_
       rw [hL0Impl]
       exact Subtype.ext (Subtype.ext (Prod.ext rfl hac))
     have e2 : L (1, 1) = L (1, 0) := by
-      refine evalEqFderiv.const_of_comp (g := fun s => L (1, s)) (by fun_prop) (fun s s' => ?_) 1 0
+      refine argumentInProof_463.const_of_comp (g := fun s => L (1, s)) (by fun_prop) (fun s s' => ?_) 1 0
       rw [hL, hL]
       exact Subtype.ext ((h1 s).trans (h1 s').symm)
     refine ⟨⟨fun t => (L (t, 1)).1.1.2, by fun_prop⟩, ?_, ?_, fun t => ?_⟩
@@ -140,13 +140,13 @@ theorem pushEvalGt : SubgroupMvPolynomialCondition_2 := by
       (Continuous.mul (by fun_prop) hContinuousEqContinuousSnd)) continuous_const)) continuous_const (by fun_prop)
     (fun s t => by have := (hr1 _ (hn t)).2 s s.2; simpa only [evalGt, Set.mem_setOf_eq] using this)
     (fun s => by simp [hr0]) (by simp) (fun s => by simpa [hr0] using hq) (fun t => by simpa using (hγ t).2)
-  obtain ⟨c2, memComplSingletonIff, h21, memComplSingletonIff_2⟩ := hl2Impl hl hc (fun s t => b + r (γ t).1 • ((1 - (s : ℝ)) • o + (s : ℝ) • o'))
+  obtain ⟨c2, argumentInProof_436, h21, memComplSingletonIff_2⟩ := hl2Impl hl hc (fun s t => b + r (γ t).1 • ((1 - (s : ℝ)) • o + (s : ℝ) • o'))
     (fun _ => q) c1 (continuous_const.add (Continuous.smul hContinuousEqContinuousSnd (by fun_prop))) continuous_const c1.2
     (fun s t => by have := intermediateFieldAdjoin_53 s s.2 _ (hr1 _ (hn t)).1; simpa only [evalGt, Set.mem_setOf_eq] using this)
     (fun s => by simp [hr0]) (by simpa using h10Impl.symm) (fun s => by simpa [hr0] using hq)
     (fun t => by simpa using h12 t)
   refine ⟨⟨⟨fun t => (r (γ t).1, c2 t), hrc.prodMk c2.2⟩, ?_, ?_⟩, fun t => ⟨(hr1 _ (hn t)).1, ?_⟩⟩
-  · simpa [hr0] using memComplSingletonIff
+  · simpa [hr0] using argumentInProof_436
   · simpa [hr0] using h21.trans h11Impl
   · simpa using memComplSingletonIff_2 t
 
@@ -186,13 +186,13 @@ theorem hrankRank : SubgroupMvPolynomialCondition_5 := by
   filter_upwards [ball_mem_nhds w hε] with x hx
   have hs : ∀ s : smulSmulIMulIEq, (1 - (s : ℝ)) • w + (s : ℝ) • x ∈ ball w ε := fun s =>
     convex_ball w ε (mem_ball_self hε) hx (sub_nonneg.2 s.2.2) s.2.1 (by ring)
-  obtain ⟨c2, memComplSingletonIff, h21, memComplSingletonIff_2⟩ := (hl d Φ h S hc).2
+  obtain ⟨c2, argumentInProof_436, h21, memComplSingletonIff_2⟩ := (hl d Φ h S hc).2
     ⟨fun z => b + c z.2 • ((1 - (z.1 : ℝ)) • w + (z.1 : ℝ) • x - b), by fun_prop⟩
     ⟨fun s => σ ((1 - (s : ℝ)) • w + (s : ℝ) • x), hσ.comp_continuous (by fun_prop) fun s => (hball _ (hs s)).2⟩
     c1 (fun z => (hball _ (hs z.1)).1 z.2 trivial) (fun s => by simp) (by simpa using h10Impl.symm)
     (fun s => by simpa using hS _ (hball _ (hs s)).2) (fun t => by simpa using h12 t)
   refine ⟨⟨⟨fun t => (c t, c2 t), by fun_prop⟩, ?_, ?_⟩, fun t => ⟨trivial, ?_⟩⟩
-  · simpa using memComplSingletonIff
+  · simpa using argumentInProof_436
   · simpa using h21
   · simpa using memComplSingletonIff_2 t
 

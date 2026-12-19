@@ -173,7 +173,7 @@ theorem BirationalData.bGt (s : BirationalData) (k : DualDualConditionExpansionD
   have rem := s.sliceInProof_3 k
   have logDetEqMax := s.abelianSetting k rem
   have sh := s.hMap_31 logDetEqMax
-  have measureInProof_2 := s.remInProof sh
+  have argumentInProof_487 := s.remInProof sh
   have co := s.dualInProof_16 sh
   have li := s.liouville k logDetEqMax rem
   have matrixInProof_6 := s.liouvilleCondition sh li
@@ -187,9 +187,9 @@ theorem BirationalData.bGt (s : BirationalData) (k : DualDualConditionExpansionD
   have ch := s.arithmeticCondition_119 k logDetEqMax sh co finsuppAntidiagIffDegree
   have re := s.sliceInProof_4 k sh finsuppAntidiagIffDegree al (s.derivationIntermediateField k sh s.completionIdentity)
   have en := s.arithmeticCondition_132 s.remInProof_2
-  have el := s.sliceInProof_2 sh (s.arithmeticCondition_110 sh measureInProof_2) (s.arithmeticCondition_64 sh)
-  exact ⟨k, sh, measureInProof_2, co, sl, s.heightInProof_5 sl, rem, finsuppAntidiagIffDegree, be, finrankEqSubmodule, s.sliceInProof sh measureInProof_2 finsuppAntidiagIffDegree be finrankEqSubmodule mulIdentity_28,
-    s.genusInProof_2 sh measureInProof_2 co rem ch (s.arithmeticCondition_79 sh measureInProof_2 ch), re, s.spanBound_3 sh finsuppAntidiagIffDegree al re, en, el,
+  have el := s.sliceInProof_2 sh (s.arithmeticCondition_110 sh argumentInProof_487) (s.arithmeticCondition_64 sh)
+  exact ⟨k, sh, argumentInProof_487, co, sl, s.heightInProof_5 sl, rem, finsuppAntidiagIffDegree, be, finrankEqSubmodule, s.sliceInProof sh argumentInProof_487 finsuppAntidiagIffDegree be finrankEqSubmodule mulIdentity_28,
+    s.genusInProof_2 sh argumentInProof_487 co rem ch (s.arithmeticCondition_79 sh argumentInProof_487 ch), re, s.spanBound_3 sh finsuppAntidiagIffDegree al re, en, el,
     s.arithmeticCondition_77 sh co finsuppAntidiagIffDegree en el, mulIdentity_28⟩
 
 end Arithmetic.MilnorWood.BranchedCoverAnalysis

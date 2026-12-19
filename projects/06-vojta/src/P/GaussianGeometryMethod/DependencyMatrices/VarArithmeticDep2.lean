@@ -93,7 +93,7 @@ theorem varArithmeticDep : DepConditionCondition_3 := by
   have hR := injectiveAlgebraMap_26 K dep τ hN hS
   have depInProof_133 := modMonomialInProof K dep τ hN hS
   refine ⟨fun l => hg.mulLeRangeInclusion hN hS hR l, ?_⟩
-  have hex : ∀ z : ι → ℤ, ∃ g : subgroupEquiv, ExpLogCondition K q (fun l => m * rangeInclusion K τ l) z →
+  have hex : ∀ z : ι → ℤ, ∃ g : mixedRenamingGroup, ExpLogCondition K q (fun l => m * rangeInclusion K τ l) z →
       subalgebraMvPolynomial (submoduleInProof_21 g R.Z) (eNNRealIdentity (depInProof_11 K dep τ z) R.Z) K.π := by
     intro z
     by_cases hz : ExpLogCondition K q (fun l => m * rangeInclusion K τ l) z

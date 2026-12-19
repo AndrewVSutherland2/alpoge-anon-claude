@@ -23,7 +23,7 @@ open Arithmetic.AbelianHeights.Neron
 theorem properLocalRing : BirationalData where
   heightConjectureIffRoot_3 := neron_6
   proper := valuativeCriterionExistence
-  localRingImpl := neronSmoothSmooth
+  localRing_formallySmooth := neronSmoothSmooth
   maximalIdealEqLog := placeSubalgebraHaveIFree
   ackGt := localRingToSubring
   up := hindepHspan

@@ -50,7 +50,7 @@ theorem EvalElimCondition_2.e2 : EvalElimCondition_2 ν (a + a) fun x => D.e2 (v
   exact this
 end
 
-def MatrixSubmoduleCondition_2 : Prop := ∀ (D : Dt) (a : D.IsCompactIndLinearIndependentYData), ∃ C : ℝ, ∀ y ∈ D.X, ∀ γ, ArithmeticActionCondition_2 D.L D.y₀ γ → arithmeticAction γ y ∈ a.set →
+def MatrixSubmoduleCondition_2 : Prop := ∀ (D : Dt) (a : D.IsCompactIndLinearIndependentYData), ∃ C : ℝ, ∀ y ∈ D.X, ∀ γ, IsAut D.L D.y₀ γ → arithmeticAction γ y ∈ a.set →
   ‖arithmeticAction γ y‖ ≤ C * (1 + ‖y‖)
 theorem idealLeValuationBound {g g' : ℝ} {j : ℂ} (a : 0 < g) (b : g ≤ 1) (c : g' ≤ 1) (e : g' * ‖j‖ ^ 2 = g) : g ≤ ‖j‖ :=
   abs_le_of_sq_le_sq' (by nlinarith [sq_nonneg ‖j‖]) (norm_nonneg j) |>.2

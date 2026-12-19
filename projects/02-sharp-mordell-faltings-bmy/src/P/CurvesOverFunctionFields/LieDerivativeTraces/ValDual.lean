@@ -5,7 +5,7 @@ namespace Arithmetic.FunctionFieldCurves.Height
 open LieDerivativeTraces
 
 theorem valDual (t1 : EndConditionCondition_5) (t2 : EndConditionCondition_4) (t3Impl : EndConditionCondition_3) (univPiFinset : RedConditionCondition) (h1 : ArithmeticConditionCondition_50) (h2 : ArithmeticConditionMatrixCondition)
-    (h3 : ArithmeticConditionMatrixCondition_2) (h4 : ArithmeticCondition_123) (h5 : MatrixConditionCondition_17) (h6Impl : MatrixConditionCondition_16) (h7 : MatrixCondition_44) (h8Impl : AbcRelativeFixedDegreeCondition_2)
+    (h3 : ArithmeticConditionMatrixCondition_2) (h4 : ArithmeticCondition_123) (h5 : MatrixConditionCondition_17) (h6Impl : MatrixConditionCondition_16) (h7 : MatrixCondition_44) (h8Impl : VolumeDropAtPointOfSteps)
     (h9Impl : MatrixSchemeConditionCondition) (h10Impl : MatrixBaseCondition) (h11Impl : SchemeConditionMatrixCondition) (h12 : SchemeCondition) (h13 : ArithmeticCondition_41) (depCondition_6 : MatrixPositivityCondition_2)
     (depInProof_131 : MatrixPositivityCondition) (expInProof_148 : LiftPositivityCondition) (c : CardInjectiveSupportMonomialPrimes) (a : NormValuationMeanVData) (m : SkelGaussSumVertexParData) (f : SubgroupCoreConditionCondition)
     (b : GenusConditionSubmoduleCondition) (s : GenusConditionEtaleCoordinates) (u : GenusConditionDeltaCondition) : PositivityImpl :=

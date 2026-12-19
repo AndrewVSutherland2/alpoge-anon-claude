@@ -61,7 +61,7 @@ theorem RootAckScaleLargeScaleData.scaleRootAck {A : ArithmeticGaussianGeometry}
       pow_le_pow_right₀ (by linarith) (by omega)
     have : J ^ 2 ≤ J ^ 10 := pow_le_pow_right₀ (by linarith [hJImpl.hJBound]) (by norm_num)
     nlinarith [hJImpl.hPowLeJ_3, hJImpl.hJBound]
-  choose ζ' comapSubmodule_3 using fun (P : Nat.Primes) (h : J ^ 10 ≤ (P : ℕ) ∧ (P : ℕ) ≤ 2 * J ^ 10) =>
+  choose ζ' argumentInProof_175 using fun (P : Nat.Primes) (h : J ^ 10 ≤ (P : ℕ) ∧ (P : ℕ) ≤ 2 * J ^ 10) =>
     existsLam (measurableSetInProof_35 P h.1 h.2).2 hη.le (nonemptyIffNeEmptyEmpty le_rfl hθ hη existsCongr hpos hSubringMembershipEqBy)
       (lowIooSubsetIooSubset le_rfl hθ hη existsCongr low (high.trans h.1)) (cardBound_21 le_rfl hθ hη existsCongr)
       (lam := leCeilPrimes b J) fun l hl => (mem l hl).2.trans logBound_17
@@ -76,7 +76,7 @@ theorem RootAckScaleLargeScaleData.scaleRootAck {A : ArithmeticGaussianGeometry}
     · funext σ _
       exact dite_eq_left (c := _ ∧ _) ⟨h, h'⟩
   refine ⟨⟨b, C, c₀, J, hd, hJImpl, ζ, ξ, logInProof_11, fun P h h' => ?_⟩, rfl, rfl, rfl, rfl⟩
-  exact (comapSubmodule_3 P ⟨h, h'⟩).congr (by funext σ _; exact dite_eq_left (c := _ ∧ _) ⟨h, h'⟩)
+  exact (argumentInProof_175 P ⟨h, h'⟩).congr (by funext σ _; exact dite_eq_left (c := _ ∧ _) ⟨h, h'⟩)
     (by funext σ _; exact dite_eq_left (c := _ ∧ _) ⟨h, h'⟩)
 
 end ExplicitBounds

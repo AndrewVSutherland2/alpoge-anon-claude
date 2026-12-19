@@ -5,19 +5,19 @@ open scoped NNReal BigOperators
 noncomputable section
 namespace Arithmetic.AllDegreesForm.ModFibreTransportBotData.FramesImpl
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricAction Arithmetic.AllDegreesForm
-open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases CondSuccCondition isHomogeneousInProof)
+open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases ShiftClose isHomogeneousInProof)
 
 private theorem xEqY_2 (lim : PrimeSubfieldCondition_2) {p : ℕ} [Fact p.Prime] {M : FiniteMassSubmoduleSystem.{0} (ResidueGeometry.PrimeFieldClosure p)} {x y : M.F}
-    (C : ℝ) (h : ∀ ε > 0, CondSuccCondition x y (C * ε)) : x = y := by
+    (C : ℝ) (h : ∀ ε > 0, ShiftClose x y (C * ε)) : x = y := by
   have hp : (0 : ℝ) < (p : ℝ) := by exact_mod_cast (Fact.out : p.Prime).pos
-  refine (lim p M fun _ => x).2.1 x y ⟨0, .of_forall fun D => CondSuccCondition.reflImpl x (by simp)⟩ ⟨C, .of_forall fun D => ?_⟩
+  refine (lim p M fun _ => x).2.1 x y ⟨0, .of_forall fun D => ShiftClose.reflImpl x (by simp)⟩ ⟨C, .of_forall fun D => ?_⟩
   have e := h (1 / (p : ℝ) ^ D) (by positivity)
   rwa [mul_one_div] at e
 
-private theorem subfieldGe {p : ℕ} [Fact p.Prime] {M : FiniteMassSubmoduleSystem.{0} (ResidueGeometry.PrimeFieldClosure p)} {x y : M.F} {c : ℝ} (t : ℝ≥0) (h : CondSuccCondition x y c) : CondSuccCondition (t • x) (t • y) (t * c) := by
+private theorem subfieldGe {p : ℕ} [Fact p.Prime] {M : FiniteMassSubmoduleSystem.{0} (ResidueGeometry.PrimeFieldClosure p)} {x y : M.F} {c : ℝ} (t : ℝ≥0) (h : ShiftClose x y c) : ShiftClose (t • x) (t • y) (t * c) := by
   rcases eq_or_ne t 0 with rfl | ht
   · rw [RadialMetricAction.valueEqZero_3, RadialMetricAction.valueEqZero_3]
-    exact CondSuccCondition.reflImpl _ (by simp)
+    exact ShiftClose.reflImpl _ (by simp)
   have tpos : (0 : ℝ) < t := by positivity
   refine ⟨fun a => ?_, fun a => ?_⟩ <;> rw [L2Filtration.stepBoundInProof ht, L2Filtration.stepBoundInProof ht]
   · convert h.1 (a / t) using 2
@@ -40,10 +40,10 @@ theorem limRule_2 : ArithmeticAllDegreesFormCondition_11 := by
   obtain ⟨κ₁, l, z⟩ := ex.zeta
   classical
   refine ⟨fun {A σ} _ _ _ Z w a b hZImpl hw => ?_, fun {A σ} _ _ _ Z w t a hZImpl hw => ?_⟩
-  · obtain ⟨E, hE, isOpenMemTarget⟩ := tr (I := Fin 3) (τ := fun _ => σ) Z w (fun _ => 1) ![a, b, a + b] hZImpl hw
+  · obtain ⟨E, hE, argumentInProof_479⟩ := tr (I := Fin 3) (τ := fun _ => σ) Z w (fun _ => 1) ![a, b, a + b] hZImpl hw
       fun _ => matrixInProof_136
     refine xEqY_2 lim 3 fun ε hε => ?_
-    obtain ⟨Φ, Ψ, hΦ, hΨ, -, hN⟩ := isOpenMemTarget ε hε
+    obtain ⟨Φ, Ψ, hΦ, hΨ, -, hN⟩ := argumentInProof_479 ε hε
     have n0 := hN 0
     have n1 := hN 1
     have n2Impl := hN 2
@@ -52,10 +52,10 @@ theorem limRule_2 : ArithmeticAllDegreesFormCondition_11 := by
     rw [isHomogeneousInProof, FiniteMassSubmoduleSystem.coneIdentity] at n2Impl
     have := n2Impl.symm.trans (n0.box n1)
     exact this.mono (by linarith)
-  · obtain ⟨E, hE, isOpenMemTarget⟩ := tr (I := Fin 2) (τ := fun _ => σ) Z w (fun _ => 1) ![a, t • a] hZImpl hw
+  · obtain ⟨E, hE, argumentInProof_479⟩ := tr (I := Fin 2) (τ := fun _ => σ) Z w (fun _ => 1) ![a, t • a] hZImpl hw
       fun _ => matrixInProof_136
     refine xEqY_2 lim (1 + t) fun ε hε => ?_
-    obtain ⟨Φ, Ψ, hΦ, hΨ, -, hN⟩ := isOpenMemTarget ε hε
+    obtain ⟨Φ, Ψ, hΦ, hΨ, -, hN⟩ := argumentInProof_479 ε hε
     have n0 := hN 0
     have n1 := hN 1
     simp only [Matrix.one_mul, Matrix.cons_val_zero, Matrix.cons_val_one, rule.base E _ hE,

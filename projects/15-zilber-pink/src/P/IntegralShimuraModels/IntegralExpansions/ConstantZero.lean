@@ -97,7 +97,7 @@ theorem matrixInProof_301 (i : m.κ) (k : ℕ) : T.matrixInProof_16 k (m.z i ^ k
 theorem wMemSubmodule (h : A ≤ H) (a : f ∈ T.aevalEqU H) : f ∈ T.aevalEqU A := fun g k => a g (h k)
 theorem fMemBot : f ∈ T.aevalEqU ⊥ := fun g k => by rw [Subgroup.mem_bot.1 k, map_one]; rfl
 theorem submoduleMembership_18 : f ∈ m.B V ⊥ ↔ IsIntegral (m.A V ⊤) f := m.valuationBound_12.trans (and_iff_right fMemBot)
-theorem constantZeroImpl (h : f ∈ m.B V A) : f ∈ m.B V ⊥ := submoduleMembership_18.2 (m.valuationBound_12.1 h).2
+theorem mem_B_bot_of_mem_B (h : f ∈ m.B V A) : f ∈ m.B V ⊥ := submoduleMembership_18.2 (m.valuationBound_12.1 h).2
 theorem mvPowerSeries_11 (a : γ ∈ m.Γ) (h : f ∈ m.B V A) : T.ρ γ f ∈ m.B V ⊥ := submoduleMembership_18.2 (m.isIntegralInProof_41 a (m.valuationBound_12.1 h).2)
 theorem wMembership_2 (u : m.valuationInProof V w) (h : f ∈ m.B V A) : T.ι f ∈ w := u.int (m.valuationBound_12.1 h).2
 theorem grw (u : m.valuationInProof V w) (i : f ∈ m.B V A) (h : w.valuation (T.ι f) < 1) (k : ℕ) : w.valuation (T.ι (co f k)) < 1 := by

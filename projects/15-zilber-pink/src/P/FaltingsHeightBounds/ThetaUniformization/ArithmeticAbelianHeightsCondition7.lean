@@ -15,7 +15,7 @@ def expInProof_135 (N : ℕ) (Ω : Matrix (Fin g) (Fin g) ℂ) (r : Fin g → �
   ∑' ℓ : Fin g → ℤ, let x : Fin g → ℂ := fun j => ((r j + N * ℓ j : ℤ) : ℂ)
     exp (Real.pi * I / N * (x ⬝ᵥ Ω *ᵥ x))
 
-def MatrixSiegelCondition_150 : Prop :=
+def ThetaConstCombinationInjective : Prop :=
   ∀ (g M : ℕ), 0 < M → 8 ∣ M → ∀ Ω : Matrix (Fin g) (Fin g) ℂ, SiegelImpl Ω →
     ∀ (e : ℕ) (α : Fin g → Fin (M ^ 2)) (u : (Fin g → Fin (e + 2)) → ℂ),
       (∀ b : Fin g → Fin ((e + 1) * M ^ 2), ∑ k, u k *
@@ -24,6 +24,6 @@ def MatrixSiegelCondition_150 : Prop :=
       u = 0
 
 def ArithmeticAbelianHeightsCondition_272 : Prop :=
-  MatrixSiegelCondition_150 → MatrixSiegelCondition_168
+  ThetaConstCombinationInjective → ThetaProductCoeffsSurjective
 
 end Arithmetic.AbelianHeights

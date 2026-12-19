@@ -164,12 +164,12 @@ private lemma baseChangeLeTwoCubic (hCoeffInProof_10 : WeierstrassCurveIsGloball
   have hT : cardTorsion (W.baseChange ℚ) ≤ N₀ := nBound_4 _ e N₀ (hN₀ A B hdisc)
   have mvPowerSeriesPderiv := (hC₂ W hΔ hminImpl).1
   have hR := hValuePos_31 W hΔ hminImpl P hP
-  have differentiableOnEqExp := oneLeLog_15 W hΔ
+  have argumentInProof_397 := oneLeLog_15 W hΔ
   have hM1 : (1 : ℝ) ≤ M := by exact_mod_cast hM
   have hN1 : (1 : ℝ) ≤ corollariesInProof_3 W := by exact_mod_cast Nat.pos_of_dvd_of_pos hdvd hM
   have hNpos : (0 : ℝ) < corollariesInProof_3 W := by linarith
   have hR' : c₃ ≤ canonicalHeightsPoly (W.baseChange ℚ) P := by
-    have h1 : (1 : ℝ) ≤ log (maxInProof_4 (W.map (Int.castRingHom ℂ))) ^ k := one_le_pow₀ differentiableOnEqExp
+    have h1 : (1 : ℝ) ≤ log (maxInProof_4 (W.map (Int.castRingHom ℂ))) ^ k := one_le_pow₀ argumentInProof_397
     nlinarith
   have hValuationEqBy_18 : c₂ ≤ (corollariesInProof_3 W : ℝ) ^ (1 / 2 + δ) * twoCubicInProof (W.map (Int.castRingHom ℝ)) := by
     have hsplit : (corollariesInProof_3 W : ℝ) ^ (1 / 2 + δ) * (corollariesInProof_3 W : ℝ) ^ (-(1 / 2 + δ / 2)) =
@@ -307,14 +307,14 @@ private lemma padicValNatLePadicValRat (hCoeffInProof_10 : WeierstrassCurveIsGlo
       hContDiffAtIdentity.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) hX.le)
     have hclImpl : (c : ℝ) * l ≤ (max C₁ 0 * log (2 * M)) * (max C₂ 0 * log (2 * M)) :=
       mul_le_mul hMaxIdentity_31 hMaxIdentity_58 (Nat.cast_nonneg _) (mul_nonneg hMaxEqLeMaxRight_12 hX.le)
-    have differentiableOnEqExp := logLePow_14 hM1 hδ
+    have argumentInProof_397 := logLePow_14 hM1 hδ
     rw [hMultiplicityEqBy]
     calc (c : ℝ) * t ≤ c * (3 * l) := mul_le_mul_of_nonneg_left addBound_7 (Nat.cast_nonneg _)
       _ = 3 * (c * l) := by ring
       _ ≤ 3 * ((max C₁ 0 * log (2 * M)) * (max C₂ 0 * log (2 * M))) := by linarith
       _ = 3 * max C₁ 0 * max C₂ 0 * log (2 * M) ^ 2 := by ring
       _ ≤ 3 * max C₁ 0 * max C₂ 0 * (16 * 2 ^ (δ / 2) / δ ^ 2 * (M : ℝ) ^ (δ / 2)) :=
-          mul_le_mul_of_nonneg_left differentiableOnEqExp (by positivity)
+          mul_le_mul_of_nonneg_left argumentInProof_397 (by positivity)
   have hBaseMembership : ‖G 1‖ ≤ max C₃ 0 * (M : ℝ) ^ (θ + δ / 4) := by
     have := hValuePos_31 M f a G θ hM hf hE.2.1 hR hG hθ
     rw [iteratedDeriv_zero] at this

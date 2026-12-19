@@ -107,21 +107,21 @@ theorem sumBound_76 {α : Type} (l : List α) (a a' g mvPolynomialGt_4 sqrtInPro
 def hyperfilterCofiniteEqAtTop (J : ℕ → ℝ) (hJImpl : Tendsto J atTop atTop) (n : ℕ) : UltrafilterFilterAtTopUniformOnData :=
   ⟨hyperfilter ℕ, by rw [← Nat.cofinite_eq_atTop]; exact hyperfilter_le_cofinite, J, hJImpl, n⟩
 
-def uniformOnInProof_2 {V ι : Type} (y : ℕ → V → ι → ℤ) : V → ι → uniformOnInProof := fun v l i => y i v l
+def uniformOnInProof_2 {V ι : Type} (y : ℕ → V → ι → ℤ) : V → ι → IntSeq := fun v l i => y i v l
 
 theorem tendstoBound_28 {R : UltrafilterFilterAtTopUniformOnData} {z : ℕ → ℝ} {b c : ℝ}
     (h : ∀ᶠ i in (R.U : Filter ℕ), b * R.J i ≤ z i ∧ z i ≤ c * R.J i) (hb : 0 ≤ b) :
-    Tendsto (fun i => z i / R.J i) (R.U : Filter ℕ) (𝓝 (R.logHeightLeFinrank_2 z)) ∧ b ≤ R.logHeightLeFinrank_2 z ∧ R.logHeightLeFinrank_2 z ≤ c := by
+    Tendsto (fun i => z i / R.J i) (R.U : Filter ℕ) (𝓝 (R.scaledUltralimit z)) ∧ b ≤ R.scaledUltralimit z ∧ R.scaledUltralimit z ≤ c := by
   have hb' : ∀ᶠ i in (R.U : Filter ℕ), b ≤ z i / R.J i ∧ z i / R.J i ≤ c := by
     filter_upwards [h, (UltrafilterFilterAtTopUniformOnData.tendstoFilter (R := R)).eventually_gt_atTop 0] with i hi hJImpl
     exact ⟨(le_div_iff₀ hJImpl).2 hi.1, (div_le_iff₀ hJImpl).2 hi.2⟩
-  have ht : Tendsto (fun i => z i / R.J i) (R.U : Filter ℕ) (𝓝 (R.logHeightLeFinrank_2 z)) :=
+  have ht : Tendsto (fun i => z i / R.J i) (R.U : Filter ℕ) (𝓝 (R.scaledUltralimit z)) :=
     UltrafilterFilterAtTopUniformOnData.tendstoFilter_2 (C := c) (hb'.mono fun i hi => (abs_of_nonneg (hb.trans hi.1)).trans_le hi.2)
   exact ⟨ht, ge_of_tendsto ht (hb'.mono fun _ hi => hi.1), le_of_tendsto ht (hb'.mono fun _ hi => hi.2)⟩
 
 theorem valueEqZero_1116 {R : UltrafilterFilterAtTopUniformOnData} {z : ℕ → ℝ} (h0 : ∀ i, 0 ≤ z i) (h : ∀ i : ℕ, (i : ℝ) * z i ≤ R.J i)
-    (hJImpl : ∀ i : ℕ, (i : ℝ) ≤ R.J i) : R.logHeightLeFinrank_2 z = 0 := by
-  unfold UltrafilterFilterAtTopUniformOnData.logHeightLeFinrank_2
+    (hJImpl : ∀ i : ℕ, (i : ℝ) ≤ R.J i) : R.scaledUltralimit z = 0 := by
+  unfold UltrafilterFilterAtTopUniformOnData.scaledUltralimit
   refine UltrafilterFilterAtTopUniformOnData.limsupENNRealIdentity ?_
   have extInProof : ∀ᶠ i in (R.U : Filter ℕ), 1 ≤ i := (eventually_ge_atTop 1).filter_mono R.hU
   refine squeeze_zero' ?_ ?_ (tendsto_one_div_atTop_nhds_zero_nat.mono_left R.hU)
@@ -136,7 +136,7 @@ theorem valueEqZero_1116 {R : UltrafilterFilterAtTopUniformOnData} {z : ℕ → 
 theorem expBound_31 (x : ℤ) : |(x : ℝ)| ≤ Real.exp (intLogHeight x) := by
   rw [intLogHeight, Real.exp_log (lt_of_lt_of_le one_pos (le_max_left _ _))]; exact le_max_right _ _
 
-theorem eventuallyOfForall_3 {R : UltrafilterFilterAtTopUniformOnData} (u : uniformOnInProof) (C : ℝ) (h : ∀ i, intLogHeight (u i) ≤ C * R.J i) : R.FilterExpCondition_2 u :=
+theorem eventuallyOfForall_3 {R : UltrafilterFilterAtTopUniformOnData} (u : IntSeq) (C : ℝ) (h : ∀ i, intLogHeight (u i) ≤ C * R.J i) : R.FilterExpCondition_2 u :=
   ⟨C, Eventually.of_forall fun i => by
     have := (expBound_31 (u i)).trans (Real.exp_le_exp.2 (h i))
     simpa [Int.cast_abs] using this⟩
@@ -265,7 +265,7 @@ theorem tendstoLeValuationSubring {r : SubmoduleAtomRulesData T.ι T.V} (hr : r 
       1 / (T.k : ℝ) ≤ (valuationSubringInProof.fin (toNatInProof_3 (uniformOnInProof_2 y) r.z f.ϖ)).depth (hyperfilterCofiniteEqAtTop J hJImpl T.n) ∧
       (valuationSubringInProof.fin (toNatInProof_3 (uniformOnInProof_2 y) r.z f.ϖ)).depth (hyperfilterCofiniteEqAtTop J hJImpl T.n) ≤ (T.τ f.ϖ - 1 / T.k) / 2 := by
   have hk0Impl : (0 : ℝ) < T.k := by exact_mod_cast hT.card.2.2
-  have e : (valuationSubringInProof.fin (toNatInProof_3 (uniformOnInProof_2 y) r.z f.ϖ)).depth (hyperfilterCofiniteEqAtTop J hJImpl T.n) = (hyperfilterCofiniteEqAtTop J hJImpl T.n).logHeightLeFinrank_2 fun i => intLogHeight (y i r.z f.ϖ) := by
+  have e : (valuationSubringInProof.fin (toNatInProof_3 (uniformOnInProof_2 y) r.z f.ϖ)).depth (hyperfilterCofiniteEqAtTop J hJImpl T.n) = (hyperfilterCofiniteEqAtTop J hJImpl T.n).scaledUltralimit fun i => intLogHeight (y i r.z f.ϖ) := by
     unfold valuationSubringInProof.depth
     congr 1
     funext i

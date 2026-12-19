@@ -64,7 +64,7 @@ theorem hsHcard : TowerConstantsFinrankCondition_2 := by
   have hBK := left_ne_zero_of_mul (div_ne_zero_iff.mp hU).1
   have haK := right_ne_zero_of_mul (div_ne_zero_iff.mp hU).1
   have hAK := left_ne_zero_of_mul hW
-  have hValueEqZero_18 := right_ne_zero_of_mul hW
+  have argumentInProof_421 := right_ne_zero_of_mul hW
   have hs0 : s ≠ 0 := by
     rintro rfl
     apply haK

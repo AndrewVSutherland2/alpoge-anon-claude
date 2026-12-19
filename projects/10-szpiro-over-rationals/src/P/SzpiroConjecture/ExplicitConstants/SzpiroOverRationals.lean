@@ -2,7 +2,7 @@ import P.SzpiroConjecture.TamagawaNumbers.HcoverHsing2
 import P.SzpiroConjecture.MinimalDiscriminants.Corollaries
 import P.SzpiroConjecture.ExplicitConstants.IntegerConstant
 
-namespace Arithmetic.SubTranscendentalCondition.IntermediateFieldAdjoinCondition_5
+namespace Arithmetic.EllipticCurveBounds.IntermediateFieldAdjoinCondition_5
 
 open AbcStatement Corollaries Corollaries.ConductorCount  Real
 
@@ -24,4 +24,4 @@ theorem szpiroConjectureSharpOverRationals (n : ℕ) (W : WeierstrassCurve ℤ) 
     exact one_div_lt_one_div_of_lt (by norm_num) (by linarith)
   · exact_mod_cast (Nat.one_le_two_pow : 1 ≤ 2 ^ tower 2 (12 * (n + 5) + 90))
 
-end Arithmetic.SubTranscendentalCondition.IntermediateFieldAdjoinCondition_5
+end Arithmetic.EllipticCurveBounds.IntermediateFieldAdjoinCondition_5

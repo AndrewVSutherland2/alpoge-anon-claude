@@ -3,7 +3,7 @@ import P.DiophantineApplications.DirectionalValuations.BaseSubalgebraTermK
 
 noncomputable section
 namespace Arithmetic.PadicValuationGraphs
-open Arithmetic.FourTermSeventhPowers Classical
+open Arithmetic.ValuationComplexes Classical
 namespace baseSubalgebra
 
 section CharZeroIsAlgClosedCondition_9
@@ -63,7 +63,7 @@ theorem existsMvPolynomialTop (x : Q.V) (h : ∃ g ∈ Q.G, ‖x.1.2‖ < ‖g�
 
 theorem addBound_34 (base : Set F) (T : A.I × K → Set F) (T' : K → Set F) (hT : ∀ a, T (j, a) ⊆ T' a)
     (hq : ∀ a, ∀ g ∈ base, ∀ h ∈ base, h / g ∈ T' a)
-    (hZImpl : ∀ a, subalgebraInProof (A.c j) a → (∃ g ∈ base, primrecSucc ((A.H j).u a g) ≠ 0) → a ∈ Q.Z)
+    (hZImpl : ∀ a, subalgebraInProof (A.c j) a → (∃ g ∈ base, ord ((A.H j).u a g) ≠ 0) → a ∈ Q.Z)
     (hL : ∀ a ∈ Q.Z, ∀ σ w' ρ w, SubmoduleMvPolynomialCondition (A.c j) a σ false → NumberFieldCloseLogHeightSetupData A j a σ false w' → SubmoduleMvPolynomialCondition (A.c j) a ρ true →
       NumberFieldCloseLogHeightSetupData A j a ρ true w → Q.IdealSpanCardCondition ρ σ → SrcSubMembershipConstSrcData (T' a) w w')
     (hE : ∀ a ∈ Q.Z, ∀ σ w', SubmoduleMvPolynomialCondition (A.c j) a σ false → NumberFieldCloseLogHeightSetupData A j a σ false w' → subalgebraInProof (A.c j) a →
@@ -123,7 +123,7 @@ theorem addBound_34 (base : Set F) (T : A.I × K → Set F) (T' : K → Set F) (
     toFunInvFun := fun x b => if b then (hubImpl Q x).top else (hubImpl Q x).totalDegreeIffEval 0
     height := fun x => (Q.G.filter fun g => ‖g‖ < ‖x.1.2‖).card
     side := ?_
-    hNeInProof_4 := ?_
+    port_side := ?_
     subCard := ?_
     full := ?_
     marks := ?_ }⟩
@@ -242,7 +242,7 @@ theorem baseInProof_13 (A : GenIndexLocRedData l D) (base : Set F) (T : A.I × K
   have hZImpl := (subalgebraDistinct_4 A j base hb).insert 0
   obtain ⟨G, g1, g2, continuousLinearMapInProof, subgroupInProof_2⟩ := normIdentity_44 (A.c j) (A.H j).thin _
     ((hZImpl.biUnion fun a _ => hR a).union (hZImpl.image2 (· - ·) hZImpl))
-  have ok : ∀ z ∈ insert 0 {a | subalgebraInProof (A.c j) a ∧ ∃ g ∈ base, primrecSucc ((A.H j).u a g) ≠ 0}, subalgebraInProof (A.c j) z ∨ z = 0 :=
+  have ok : ∀ z ∈ insert 0 {a | subalgebraInProof (A.c j) a ∧ ∃ g ∈ base, ord ((A.H j).u a g) ≠ 0}, subalgebraInProof (A.c j) z ∨ z = 0 :=
     fun z hz => hz.elim Or.inr fun h => Or.inl h.1
   refine addBound_34 ⟨_, G, hZImpl, Set.mem_insert _ _, ok, g1, g2, continuousLinearMapInProof, fun z hz z' hz' hNeInProof => subgroupInProof_2 _
     (Or.inr (Set.mem_image2_of_mem hz hz')) (sub_ne_zero.2 hNeInProof) ((triImpl z 0 z').trans_lt (max_lt

@@ -40,7 +40,7 @@ private lemma dotProductMulVecMulVecTransposeEq_6 {g : ℕ} (A : Matrix (Fin g) 
     (hA : Aᵀ = A) (v w : Fin g → ℂ) : v ⬝ᵥ A *ᵥ w = w ⬝ᵥ A *ᵥ v := by
   rw [dotProduct_mulVec, ← mulVec_transpose, hA, dotProduct_comm]
 
-theorem unfoldExp : MatrixSiegelCondition_81 := by
+theorem unfoldExp : ThetaTranslationFormula := by
   intro g τ _ B hB α β
   unfold expInProof_26
   rw [← tsum_mul_left]

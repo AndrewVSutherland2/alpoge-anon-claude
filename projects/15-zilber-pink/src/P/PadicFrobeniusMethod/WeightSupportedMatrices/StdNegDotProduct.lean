@@ -45,7 +45,7 @@ theorem toNatStrongInductionOn {p : (Fin l → ℤ) → Prop} (h : ∀ v, ElimIn
     (hvImpl : ElimInrCondition_2 H ρ Λ v) : p v := by
   induction e : (v ⬝ᵥ ρ).toNat using Nat.strong_induction_on generalizing v with
   | _ k ih => exact h v hvImpl fun w a b => ih _ (by have := a.2.2; omega) a rfl
-theorem coneImpl (h : ∀ a, ToSubmoduleSubgroupCondition H ρ Λ a → a ⬝ᵥ ν ≤ 0) (hvImpl : ElimInrCondition_2 H ρ Λ v) : v ⬝ᵥ ν ≤ 0 :=
+theorem dotProduct_nonpos_of_indecomposable (h : ∀ a, ToSubmoduleSubgroupCondition H ρ Λ a → a ⬝ᵥ ν ≤ 0) (hvImpl : ElimInrCondition_2 H ρ Λ v) : v ⬝ᵥ ν ≤ 0 :=
   toNatStrongInductionOn (p := fun v => v ⬝ᵥ ν ≤ 0) (fun v a ih => by_contra fun e => e (h v ⟨a, by
     rintro b c d f rfl
     have := d.2.2; have := f.2.2; have := ih b d; have := ih c f
@@ -118,7 +118,7 @@ theorem Std.algebraMapIdentity_4 (hvImpl : ElimInrCondition_2 H ρ Λ v) : ∃ i
   obtain ⟨b, rfl⟩ := hvImpl.1
   obtain ⟨_, _, μ, d⟩ := σ.existsTop_2 hvImpl.evalIffFilter
   by_contra! e
-  refine absurd (d.two ▸ coneImpl (ν := μ) ?_ hvImpl) (by norm_num)
+  refine absurd (d.two ▸ dotProduct_nonpos_of_indecomposable (ν := μ) ?_ hvImpl) (by norm_num)
   rintro a h
   obtain ⟨i, rfl⟩ := h.1.1
   obtain ⟨j, m, ν, c⟩ := σ.existsTop_2 h.1.evalIffFilter

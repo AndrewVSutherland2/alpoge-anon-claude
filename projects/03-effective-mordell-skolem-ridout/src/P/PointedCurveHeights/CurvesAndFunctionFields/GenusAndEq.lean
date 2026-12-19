@@ -44,7 +44,7 @@ theorem genusAndEq : MatrixConditionCMFieldProperties := by
     obtain ⟨t, ht⟩ := ht
     obtain ⟨x, hx⟩ :=
       (cardCondition_61 F C).2.1 (j.comp (e : C.field →ₐ[F] K)) ⟨e.symm t, by simpa using ht⟩
-    have hgood : C.PrimeIsDedekindDomainCondition (S.image NumberField.FinitePlace.maximalIdeal) := by
+    have hgood : C.IsGoodOutside (S.image NumberField.FinitePlace.maximalIdeal) := by
       intro l hl
       have hw : NumberField.FinitePlace.mk l ∉ S := fun h =>
         hl (Finset.mem_image.2 ⟨_, h, NumberField.FinitePlace.maximalIdeal_mk l⟩)

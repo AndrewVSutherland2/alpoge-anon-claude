@@ -288,16 +288,16 @@ theorem arithmeticEffectiveForm_3 : ∀ (G G' : ℕ → ℕ), Arithmetic.V.Effec
   have hcard : Fintype.card (PlaceCarrier d n) ≤ 3 * ((n + 1) * (n + 1)) + 7 := by
     simp only [Fintype.card_sum, Fintype.card_prod, Fintype.card_fin, Fintype.card_unit]
     nlinarith
-  obtain ⟨F, submoduleZMod_2, hLamEqLamSubmodule, u, hF, hu, hFinrankIdentity⟩ := zero _ _ (PlaceCarrier d n) _ hcard (by positivity) hAevalIdentity_14 ⟨u₀, minimalPeriodInProof⟩
+  obtain ⟨F, argumentInProof_439, hLamEqLamSubmodule, u, hF, hu, hFinrankIdentity⟩ := zero _ _ (PlaceCarrier d n) _ hcard (by positivity) hAevalIdentity_14 ⟨u₀, minimalPeriodInProof⟩
   have hPolynomialDvdG : G (3 * ((n + 1) * (n + 1)) + 7) * (13 * (n + 1)) ≤ G' n := by
     have g := hG.1
-    have h1 : n + 1 ≤ G^[2] n := g.up (g.addLeMax 1 n) (by norm_num)
+    have h1 : n + 1 ≤ G^[2] n := g.up (g.add_le_iterate 1 n) (by norm_num)
     have hk : ∀ c ≤ 1000, c ≤ G^[2] n := fun c hc => hc.trans (g.powBoundInProof_7 n)
-    have hsq : (n + 1) * (n + 1) ≤ G^[3] n := g.mulLeMax h1 h1
-    have h3 : 3 * ((n + 1) * (n + 1)) ≤ G^[4] n := g.mulLeMax (g.up (hk 3 (by norm_num)) (by norm_num)) hsq
-    have hg : 3 * ((n + 1) * (n + 1)) + 7 ≤ G^[5] n := g.add_memInProof h3 (g.up (hk 7 (by norm_num)) (by norm_num))
-    have hc : 13 * (n + 1) ≤ G^[6] n := g.up (g.mulLeMax (hk 13 (by norm_num)) h1) (by norm_num)
-    exact hG.le (g.mulLeMax (g.powBoundInProof_4 hg) hc) (by norm_num)
+    have hsq : (n + 1) * (n + 1) ≤ G^[3] n := g.mul_le_iterate_succ h1 h1
+    have h3 : 3 * ((n + 1) * (n + 1)) ≤ G^[4] n := g.mul_le_iterate_succ (g.up (hk 3 (by norm_num)) (by norm_num)) hsq
+    have hg : 3 * ((n + 1) * (n + 1)) + 7 ≤ G^[5] n := g.add_le_iterate_succ h3 (g.up (hk 7 (by norm_num)) (by norm_num))
+    have hc : 13 * (n + 1) ≤ G^[6] n := g.up (g.mul_le_iterate_succ (hk 13 (by norm_num)) h1) (by norm_num)
+    exact hG.le (g.mul_le_iterate_succ (g.powBoundInProof_4 hg) hc) (by norm_num)
   have hGLeJ : (G (3 * ((n + 1) * (n + 1)) + 7) : ℝ) * (1 + 12 * ((n : ℝ) + 1) * J) ≤ G' n * J := by
     have hcast : (G (3 * ((n + 1) * (n + 1)) + 7) : ℝ) * (13 * ((n : ℝ) + 1)) ≤ G' n := by exact_mod_cast hPolynomialDvdG
     have hn : (0 : ℝ) ≤ n := Nat.cast_nonneg n
@@ -306,7 +306,7 @@ theorem arithmeticEffectiveForm_3 : ∀ (G G' : ℕ → ℕ), Arithmetic.V.Effec
           mul_le_mul_of_nonneg_left (by nlinarith) (Nat.cast_nonneg _)
       _ = (G (3 * ((n + 1) * (n + 1)) + 7) : ℝ) * (13 * ((n : ℝ) + 1)) * J := by ring
       _ ≤ G' n * J := mul_le_mul_of_nonneg_right hcast (by linarith)
-  refine ⟨F, submoduleZMod_2, hLamEqLamSubmodule, ⟨hF.1.trans (le_trans (Nat.le_mul_of_pos_right _ (by omega)) hPolynomialDvdG), hF.2.trans hGLeJ⟩,
+  refine ⟨F, argumentInProof_439, hLamEqLamSubmodule, ⟨hF.1.trans (le_trans (Nat.le_mul_of_pos_right _ (by omega)) hPolynomialDvdG), hF.2.trans hGLeJ⟩,
     inlInr_86 _ hdn hE u hu ?_ fun s => (hFinrankIdentity s).trans hGLeJ⟩
   rw [logHeight₁_zero]
   exact mul_nonneg (Nat.cast_nonneg _) (by linarith)

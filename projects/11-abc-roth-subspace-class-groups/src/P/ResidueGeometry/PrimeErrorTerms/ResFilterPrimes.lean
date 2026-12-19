@@ -25,7 +25,7 @@ theorem zetaEqMul {ζ : BotStepLinesCases W n} {κ κ₁ : ℝ} {l : ℝ≥0} (h
   exact Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => by ring
 
 theorem addGt_67 {ζ ζ' : BotStepLinesCases W n} {κ κ' e δ r : ℝ} {α γ : σ} (hNeInProof : α ≠ γ) {a : σ × Fin n → ℝ≥0} {k : ℕ}
-    (isOpenMemTarget : ∀ E : σ → MixedSampleSpace → ZMod (p ^ n), (IsUniformLocal fun ω α => E α ω) → dist (ζ' E a) (ζ E a) ≤ δ)
+    (argumentInProof_479 : ∀ E : σ → MixedSampleSpace → ZMod (p ^ n), (IsUniformLocal fun ω α => E α ω) → dist (ζ' E a) (ζ E a) ≤ δ)
     (size : ∀ E : σ → MixedSampleSpace → ZMod (p ^ n), (IsUniformLocal fun ω α => E α ω) → radius (ζ E a) ≤ r)
     (h : ArithmeticCondition_5 ζ κ α γ a k e) :
     ArithmeticCondition_5 ζ' κ' α γ a k (e + (Ultralimits.eNNRealLeMetric n 1 (fun j => a (α, j)) - Ultralimits.eNNRealLeMetric n 1 fun j => a (γ, j)) * (κ - κ') +
@@ -36,13 +36,13 @@ theorem addGt_67 {ζ ζ' : BotStepLinesCases W n} {κ κ' e δ r : ℝ} {α γ :
     simpa only [one_mul] using CombToNNRealTheory.updateGt hE hNeInProof isUnit_one (N v)
   have test := CombToNNRealTheory.updateGt hE hNeInProof hβ χ
   have inj : Function.Injective fun v => onePointAlgebraicClosure (zMod_32 (N v)) := CombToNNRealTheory.injectiveGtZMod.comp hN
-  have hδ : 0 ≤ δ := dist_nonneg.trans (isOpenMemTarget E hE)
+  have hδ : 0 ≤ δ := dist_nonneg.trans (argumentInProof_479 E hE)
   have hr : 0 ≤ r := (valueNonneg _).trans (size E hE)
   have logGt_2 : ∀ E : σ → MixedSampleSpace → ZMod (p ^ n), (IsUniformLocal fun ω α => E α ω) → radius (ζ' E a) ≤ radius (ζ E a) + δ :=
-    fun E hE => (dist_triangle _ (ζ E a) _).trans (by linarith [isOpenMemTarget E hE, show dist (ζ E a) 0 = radius (ζ E a) from rfl])
+    fun E hE => (dist_triangle _ (ζ E a) _).trans (by linarith [argumentInProof_479 E hE, show dist (ζ E a) 0 = radius (ζ E a) from rfl])
   obtain ⟨evalBoundInProof, bound⟩ := distBound_22 W.mass p inj (fun v => ζ (Function.update E α fun ω => E α ω + N v * E γ ω) a)
     (fun v => ζ' (Function.update E α fun ω => E α ω + N v * E γ ω) a) (onePointAlgebraicClosure s)
-  have hEvalBoundIdentity := evalBoundInProof.trans (Finset.sum_le_card_nsmul _ _ δ fun v _ => (dist_comm _ _).trans_le (isOpenMemTarget _ (label v)))
+  have hEvalBoundIdentity := evalBoundInProof.trans (Finset.sum_le_card_nsmul _ _ δ fun v _ => (dist_comm _ _).trans_le (argumentInProof_479 _ (label v)))
   have bound' := bound.trans (Finset.sum_le_card_nsmul _ _ r fun v _ => size _ (label v))
   rw [Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at hEvalBoundIdentity bound'
   set h := evalIdentity_7 p (fun v => onePointAlgebraicClosure (zMod_32 (N v))) (fun v => ζ (Function.update E α fun ω => E α ω + N v * E γ ω) a) (onePointAlgebraicClosure s)
@@ -50,7 +50,7 @@ theorem addGt_67 {ζ ζ' : BotStepLinesCases W n} {κ κ' e δ r : ℝ} {α γ :
   set w := ζ (Function.update E α fun ω => β * E α ω + χ * E γ ω) a
   set w' := ζ' (Function.update E α fun ω => β * E α ω + χ * E γ ω) a
   have first : conePairing h w - conePairing h w' ≤ k * r * δ := (matrixLeDist h w w').trans
-    (mul_le_mul bound' (dist_comm w w' ▸ isOpenMemTarget _ test) dist_nonneg (by positivity))
+    (mul_le_mul bound' (dist_comm w w' ▸ argumentInProof_479 _ test) dist_nonneg (by positivity))
   have second : conePairing w' h - conePairing w' h' ≤ (r + δ) * (k * δ) := (matrixLeDist w' h h').trans
     (mul_le_mul ((logGt_2 _ test).trans (by linarith [size _ test])) hEvalBoundIdentity dist_nonneg (by positivity))
   have square : radius (ζ' E a) ^ 2 ≤ radius (ζ E a) ^ 2 + δ * (2 * r + δ) := by
@@ -81,7 +81,7 @@ theorem lamBound_41 {σ : Type} [Fintype σ] [DecidableEq σ] (a : σ × Fin R.n
 variable {S}
 
 theorem filterPrimesLam {mvPolynomialIff : ℕ → ℝ} (lim : Tendsto (fun i => mvPolynomialIff i / (S.lam i : ℝ) ^ 2) (R.U : Filter ℕ) (𝓝 S.κ))
-    (isOpenMemTarget : resFilterPrimes S ζ) {σ : Type} [Fintype σ] [DecidableEq σ] {α γ : σ} {a : σ × Fin R.n → ℝ≥0} (k : ℕ) {ε : ℝ}
+    (argumentInProof_479 : resFilterPrimes S ζ) {σ : Type} [Fintype σ] [DecidableEq σ] {α γ : σ} {a : σ × Fin R.n → ℝ≥0} (k : ℕ) {ε : ℝ}
     (hNeInProof : α ≠ γ) (ha : SubMembershipCondition (fun j => a (α, j)) fun j => a (γ, j)) (hε : 0 < ε) :
     ∀ᶠ p in R.filterPrimes, ArithmeticCondition_5 (ζ p) (mvPolynomialIff p.1) α γ a k (ε * (S.lam p.1 : ℝ) ^ 2) := by
   obtain ⟨c, size⟩ := lamBound_41 S a
@@ -94,28 +94,28 @@ theorem filterPrimesLam {mvPolynomialIff : ℕ → ℝ} (lim : Tendsto (fun i =>
   obtain ⟨x, small, hx⟩ := ((cont.eventually_le_const analyticAtEqEval).and self_mem_nhdsWithin).exists
   have logInProof := ((S.hTendstoGtLam.sub lim).const_mul m).comp R.tendstoFilterPrimes
   rw [sub_self, mul_zero] at logInProof
-  filter_upwards [S.rangeInProof_3 α γ a k _ hNeInProof ha analyticAtEqEval, isOpenMemTarget x hx, size, logInProof.eventually_le_const analyticAtEqEval, IsBigOReflAsymptoticsTheory.lamStrictBound (S := S)]
-    with p toLexIdentity isOpenMemTarget size logInProof pos E N β χ s hE hN hβ hs
-  refine le_trans (sub_le_sub_left ?_ _) (addGt_67 hNeInProof (fun E => isOpenMemTarget E a) size toLexIdentity E N β χ s hE hN hβ hs)
+  filter_upwards [S.rangeInProof_3 α γ a k _ hNeInProof ha analyticAtEqEval, argumentInProof_479 x hx, size, logInProof.eventually_le_const analyticAtEqEval, IsBigOReflAsymptoticsTheory.lamStrictBound (S := S)]
+    with p toLexIdentity argumentInProof_479 size logInProof pos E N β χ s hE hN hβ hs
+  refine le_trans (sub_le_sub_left ?_ _) (addGt_67 hNeInProof (fun E => argumentInProof_479 E a) size toLexIdentity E N β χ s hE hN hβ hs)
   rw [Function.comp_apply, ← sub_div, ← mul_div_assoc, div_le_iff₀ (by positivity)] at logInProof
   nlinarith [mul_le_mul_of_nonneg_right small (sq_nonneg (S.lam p.1 : ℝ))]
 
-theorem distEqFilterPrimes_2 (isOpenMemTarget : resFilterPrimes S ζ) {E : ∀ p : ℕ × Nat.Primes, Unit → MixedSampleSpace → ZMod ((p.2 : ℕ) ^ R.n)}
+theorem distEqFilterPrimes_2 (argumentInProof_479 : resFilterPrimes S ζ) {E : ∀ p : ℕ × Nat.Primes, Unit → MixedSampleSpace → ZMod ((p.2 : ℕ) ^ R.n)}
     (hE : ∀ᶠ p in R.filterPrimes, IsUniformLocal fun ω α => E p α ω) (j : Fin R.n) :
     (fun p => dist (ζ p (E p) (Pi.single ((), j) 1)) (S.ζ p (E p) (Pi.single ((), j) 1))) =o[R.filterPrimes]
       fun p => (S.lam p.1 : ℝ) := by
   refine .of_bound fun ε hε => ?_
-  filter_upwards [isOpenMemTarget ε hε, hE] with p isOpenMemTarget hE
+  filter_upwards [argumentInProof_479 ε hε, hE] with p argumentInProof_479 hE
   rw [Real.norm_of_nonneg dist_nonneg, Real.norm_natCast]
-  refine (isOpenMemTarget (E p) _ hE).trans_eq ?_
+  refine (argumentInProof_479 (E p) _ hE).trans_eq ?_
   rw [← NNReal.coe_sum, Finset.sum_pi_single']
   simp
 
-theorem distEqFilterPrimes (isOpenMemTarget : resFilterPrimes S ζ) {E : ∀ p : ℕ × Nat.Primes, Unit → MixedSampleSpace → ZMod ((p.2 : ℕ) ^ R.n)}
+theorem distEqFilterPrimes (argumentInProof_479 : resFilterPrimes S ζ) {E : ∀ p : ℕ × Nat.Primes, Unit → MixedSampleSpace → ZMod ((p.2 : ℕ) ^ R.n)}
     (hE : ∀ᶠ p in R.filterPrimes, IsUniformLocal fun ω α => E p α ω) {j : Fin R.n} {w : ∀ p : ℕ × Nat.Primes, (S.A.res p.2).M.F}
     (red : (fun p => dist (w p) (S.ζ p (E p) (Pi.single ((), j) 1))) =o[R.filterPrimes] fun p => (S.lam p.1 : ℝ)) :
     (fun p => dist (w p) (ζ p (E p) (Pi.single ((), j) 1))) =o[R.filterPrimes] fun p => (S.lam p.1 : ℝ) :=
   IsBigO.trans_isLittleO (.of_bound' (.of_forall fun _ => (Real.norm_of_nonneg dist_nonneg).trans_le
-    ((dist_triangle_right _ _ _).trans (le_abs_self _)))) (red.add (distEqFilterPrimes_2 isOpenMemTarget hE j))
+    ((dist_triangle_right _ _ _).trans (le_abs_self _)))) (red.add (distEqFilterPrimes_2 argumentInProof_479 hE j))
 
 end ArithmeticProofFramework.PrimePowerModules.SideWindowsTheory

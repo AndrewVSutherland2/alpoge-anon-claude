@@ -17,7 +17,7 @@ variable [FiniteDimensional ℝ X]
 variable [Fintype ι] [Nonempty ι] {C : HasDerivAtCondition X} {M K : ℕ} {ξ : X → X →L[ℝ] X} {l : X → μ → ℝ} {B : Set (μ → ℝ)} {ψ : ι → X → ℝ}
 
 theorem avImpl [DecidableEq padicAlgCl_21] (hB : IsOpen B) (hd : finrank ℝ X = finrank ℝ (padicAlgCl_21 ⊕ μ → ℝ)) {g : (μ → ℝ) → padicAlgCl_21 → ℝ}
-    (hg : Continuous g) (S : Finset padicAlgCl_21) {b : ℕ → ℕ} (submoduleInProof_8 : Monotone b) (hC : SmoothSmoothBijContDiffOnData C M ξ) (hb : NormedAddCommGroupNormedSpace_4 C b)
+    (hg : Continuous g) (S : Finset padicAlgCl_21) {b : ℕ → ℕ} (argumentInProof_510 : Monotone b) (hC : SmoothSmoothBijContDiffOnData C M ξ) (hb : NormedAddCommGroupNormedSpace_4 C b)
     (h : ComplIsComplStepRevData C M ξ l B ψ K) (h2 : 2 ≤ M) (hM : finrank ℝ X ≤ M) {H : X → padicAlgCl_21 → ℝ} (hH : ∀ i, addSubmonoidInProof C M fun x => H x i)
     (s : padicAlgCl_21 → ℝ) :
     N * volume {n | n ∈ B ∧ Sum.elim (S.piecewise (g n) s) n ∈ IsClosedIsOpenCondition C.U (fun x => Sum.elim (H x) (l x)) N} ≤
@@ -83,10 +83,10 @@ theorem avImpl [DecidableEq padicAlgCl_21] (hB : IsOpen B) (hd : finrank ℝ X =
       (Eventually.of_forall fun n => eventually_imp_distrib_left.2 fun hn => by
         simpa only [Sum.update_elim_inl] using updateMembership_2 hL hSmoothIdentity p2 (.inl a) hn.2)))
   refine le_trans (mul_le_mul_right (measure_mono_ae (r2.mono fun n u hn => ?_)) _)
-    ((ih (b := fun M' => b (M' + finrank ℝ X * (M + M) + 3)) (fun _ _ u => submoduleInProof_8 (by omega)) hN (detLogGtAdd hC.smooth j1Impl hb)
+    ((ih (b := fun M' => b (M' + finrank ℝ X * (M + M) + 3)) (fun _ _ u => argumentInProof_510 (by omega)) hN (detLogGtAdd hC.smooth j1Impl hb)
       ⟨cl, ⟨m, fun x hx => m1 x hx.1, fun e φ => (addSubmonoidDetLog J (prodEqMul e φ)).mono le⟩, fun j => (addSubmonoidDetLog J (h.mNePolynomial j)).mono le,
         fun x hx => h.valuationLePow x hx.1⟩ (h2.trans le) (hM.trans le) hHImpl (update s a R)).trans
-      (Nat.cast_le.2 (Nat.mul_le_mul_left _ (submoduleInProof_8 ?_))))
+      (Nat.cast_le.2 (Nat.mul_le_mul_left _ (argumentInProof_510 ?_))))
   · have := u hn r1
     refine ⟨hn.1, ?_⟩
     rwa [Sum.update_elim_inl, Finset.piecewise_insert, update_idem, Finset.update_piecewise_of_notMem _ _ _ ha] at this

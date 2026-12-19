@@ -15,15 +15,15 @@ theorem existsValFrame : ∃ l, 1 ≤ l ∧ ∀ [Val] {frameInProof : Frame} {T 
     [Fintype J], card Q ≤ W → card J ≤ 2 ^ j * 64 * N → N ≤ 2 ^ k → 2 ^ (T / 2 + 1 + j) ≤ W → W ≤ 2 ^ T → 2 * j ≤ T →
     T ≤ N * w → τ + 1 ≤ w → k + 6 ≤ w → j + τ ≤ τ' → 64 * l ^ 2 * (j + 1) ^ 5 * W ≤ l * (j + 1) * 2 ^ j * 64 * W' →
     HFCondition frameInProof T h i p W' (l * (j + 1) * 2 ^ j * 64 * N) τ' w →
-    ∃ ValuationCondition : (zMod T × Q × J → F) → Prop, (∀ S, wt S ≤ 64 * N * W * 2 ^ T → ValuationCondition S) ∧
+    ∃ argumentInProof_520 : (zMod T × Q × J → F) → Prop, (∀ S, wt S ≤ 64 * N * W * 2 ^ T → argumentInProof_520 S) ∧
       Box frameInProof h i (p + ⟨0, l * 8 ^ j * 64 * (W * N) * (2 * w),
           l * 8 ^ j * 64 * (W * N) * (3 * w) + l * 8 ^ j * 64 * (W * N) * (2 * w), 0, 0⟩)
         fun y : zMod T → Q × J × ((Bool ⊕ Fin τ) ⊕ Fin w) → F =>
-          adjoinEqTop (ValuationCondition fun r => y r.1 (r.2.1, r.2.2, .inl (.inl true))) * submoduleInProof_87 y := by
+          adjoinEqTop (argumentInProof_520 fun r => y r.1 (r.2.1, r.2.2, .inl (.inl true))) * submoduleInProof_87 y := by
   obtain ⟨c, hc⟩ := existsCardValuationCondition_2
   refine ⟨c + 1, Nat.le_add_left 1 c, ?_⟩
   intro _ frameInProof T h i W W' N j k τ τ' w p Q J _ _ hQ hJImpl hN hTSubsetIcc hWT hjT hadmImpl hInrEqLog complexInProof_8 hGermIdentity hW' logHeightInProof_8
-  obtain ⟨Q', J', _, _, ValuationCondition, hJ', hQ', filterInProof_55, hR⟩ := hc T W (64 * N) j (k + 6) Q J (Fin τ) (Fin w) hQ
+  obtain ⟨Q', J', _, _, argumentInProof_520, hJ', hQ', filterInProof_55, hR⟩ := hc T W (64 * N) j (k + 6) Q J (Fin τ) (Fin w) hQ
     (by simpa only [mul_assoc] using hJImpl) (by rw [pow_add]; norm_num; omega) hTSubsetIcc hWT hjT
     (by simp only [Fintype.card_fin]; nlinarith)
   have hQW : card Q' ≤ W' := by
@@ -56,7 +56,7 @@ theorem existsValFrame : ∃ l, 1 ≤ l ∧ ∀ [Val] {frameInProof : Frame} {T 
         _ ≤ (8 ^ j * 64 * (W * N)) * ((c + 1) * (2 * w)) :=
           Nat.mul_le_mul_left _ (Nat.mul_le_mul (by omega) (by omega))
         _ = (c + 1) * 8 ^ j * 64 * (W * N) * (2 * w) := by ring)
-  exact ⟨ValuationCondition, filterInProof_55, Box.use hR' (logHeightInProof_8 Q' J' (Fin j ⊕ Fin τ) (Fin w) hQW hJEqVolume (by simp; omega) (by simp))⟩
+  exact ⟨argumentInProof_520, filterInProof_55, Box.use hR' (logHeightInProof_8 Q' J' (Fin j ⊕ Fin τ) (Fin w) hQW hJEqVolume (by simp; omega) (by simp))⟩
 
 end
 end ArithmeticProofFramework.DyadicCycleBound.MatrixTranslateIsSymmPhaseCases

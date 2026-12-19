@@ -15,7 +15,7 @@ private theorem aNeZero {k F : Type} [Field k] [Field F] [Algebra k F] [Irreduci
   exact h P.valuationEqWithZero
 
 theorem algebraMapList : ValuationConditionCondition_37 := by
-  intro cl hI hP hL hR hK hE hIn artinLSeries_19 hPl haveILimUnder L Ω F _ _ _ _ _ b hb _ X B ⟨π₀, h₀⟩ hasDerivAtEqEta
+  intro cl hI hP hL hR hK hE hIn argumentInProof_171 hPl haveILimUnder L Ω F _ _ _ _ _ b hb _ X B ⟨π₀, h₀⟩ hasDerivAtEqEta
   obtain ⟨p, hp⟩ := hE L Ω b hb B
   have hx : ∀ c, X.x ≠ algebraMap Ω F c := fun c h => by
     have := X.hD
@@ -31,7 +31,7 @@ theorem algebraMapList : ValuationConditionCondition_37 := by
     exact hx _ h
   have g₀ := (hIn L Ω F b hb X.x B p _ hp π₀ h₀ ((hv₀ _).2 ⟨0, rfl⟩)).2
   obtain ⟨n, v, inj, hvImpl⟩ := list _ ((hI L Ω F b hb _ _).2 g₀).2.2.1
-  choose π hπ hg using fun i => artinLSeries_19 L Ω F b hb X.x B p (v i) hp hx ((hvImpl _).2 ⟨i, rfl⟩)
+  choose π hπ hg using fun i => argumentInProof_171 L Ω F b hb X.x B p (v i) hp hx ((hvImpl _).2 ⟨i, rfl⟩)
   obtain ⟨S, V, e, hV, he⟩ := hR L Ω F b hb _ v (fun i => metricStrictBound X.x (π i).1 (π i).2) inj hg
   have full : GroundBasisCondition b V.v (∑ π ∈ B.offDiag, algebraMapInProof_19 X.x p π) := fun w => (hvImpl w).trans
     ⟨fun ⟨i, hi⟩ => ⟨e.symm i, by rw [(he _).1, e.apply_symm_apply, hi]⟩, fun ⟨i, hi⟩ => ⟨e i, (he i).1 ▸ hi⟩⟩
@@ -39,7 +39,7 @@ theorem algebraMapList : ValuationConditionCondition_37 := by
     (he i).1 ▸ (hIn L Ω F b hb X.x B p _ hp _ (hπ _) (hg (e i))).1
   refine ⟨S, V, _, hV, ⟨full, hasDerivAtEqEta, fun i => ⟨_, hπ _, (he i).2⟩, ⟨p, hp, fun ρ hρ => ⟨fun y hy =>
     (hPl L Ω F b hb X.x B p y hp hx).1 hy ρ hρ, fun i => int i ρ hρ⟩⟩, fun y => (hPl L Ω F b hb X.x B p y hp hx).2,
-    fun β hβ => ?_⟩, fun w => (full w).symm.trans ⟨artinLSeries_19 L Ω F b hb X.x B p w hp hx, fun ⟨ρ, hρ, h⟩ =>
+    fun β hβ => ?_⟩, fun w => (full w).symm.trans ⟨argumentInProof_171 L Ω F b hb X.x B p w hp hx, fun ⟨ρ, hρ, h⟩ =>
       (hIn L Ω F b hb X.x B p w hp ρ hρ h).2⟩⟩
   rw [ValuationRedRedData.CoeffEvalCondition, (hV.polynomialIdentityEqIsLocalRing _ _ (int β.1)).1]
   exact β.2.sumMembership cl.addValuationWithTop _ _ _ (haveILimUnder L Ω F b S V hb hV X.x B p β hp _ (hπ _) (he _).2 hβ)

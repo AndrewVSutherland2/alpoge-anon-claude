@@ -1,6 +1,6 @@
 module
-public import P.ResidueBoxFamilies.GaloisShiftParameters.ArtinLSeries2
-public import P.ResidueBoxFamilies.ProductApproximation.HUSqrtNonneg
+public import P.ResidueBoxFamilies.GaloisShiftParameters.ModulusExponentRaising
+public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
 public import P.ResidueBoxFamilies.GaloisShiftParameters.LogBound2
 public import P.ResidueBoxFamilies.GaloisShiftParameters.PowLeLog
 
@@ -13,11 +13,11 @@ namespace ArtinLSeries.RpowLeRpowOfExponentLeRpowOneTheory
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates ArtinLSeries.FilterExpCondition
 
 set_option maxHeartbeats 800000 in
-theorem maxLog_3 : ∀ (C₃ c₂ : ℝ) (cG cS : ℕ), ArtinLSeriesCondition_14 (max C₃ 0) c₂ cG →
-    ∀ (CP ϑ A' ofRealIdentity_2 h₀ : ℝ) (countableAlgebraicNumbers : ℕ), 0 < ϑ → 12 ≤ ofRealIdentity_2 → 2 * A' + 60 ≤ h₀ →
-    1000 * (⌈A'⌉₊ + ⌈ofRealIdentity_2⌉₊ + cG + cS + 20) ≤ countableAlgebraicNumbers → ∀ B : ℝ, ∃ x₀ : ℝ, ∀ x : ℝ, x₀ ≤ x →
+theorem maxLog_3 : ∀ (C₃ c₂ : ℝ) (cG cS : ℕ), RefinementStepWith (max C₃ 0) c₂ cG →
+    ∀ (CP ϑ A' ofRealIdentity_2 h₀ : ℝ) (argumentInProof_456 : ℕ), 0 < ϑ → 12 ≤ ofRealIdentity_2 → 2 * A' + 60 ≤ h₀ →
+    1000 * (⌈A'⌉₊ + ⌈ofRealIdentity_2⌉₊ + cG + cS + 20) ≤ argumentInProof_456 → ∀ B : ℝ, ∃ x₀ : ℝ, ∀ x : ℝ, x₀ ≤ x →
     ∀ η : ℝ, 0 < η → η ≤ x ^ (-h₀) → ∀ n : ℕ, x ^ ϑ ≤ n → (n : ℝ) ≤ x ^ (0.95 : ℝ) →
-    ∀ (w : PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (h : ℝ), sc.n = n → x ^ countableAlgebraicNumbers ≤ sc.T → 0 < Real.log sc.Y →
+    ∀ (w : PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (h : ℝ), sc.n = n → x ^ argumentInProof_456 ≤ sc.T → 0 < Real.log sc.Y →
       Real.log sc.T ≤ Real.log sc.Y → Real.log sc.Y ≤ B * Real.log x → LogCondition_9 w sc h η cS →
     ∀ (m : ℕ) (Λ : Type) [Fintype Λ] [DecidableEq Λ] [Nonempty Λ] (f : Λ → ℤ → ℕ) (G e₀ side : ℕ),
       m ≤ n → AddMonoidAlgebraCondition η f → (∀ ℓ k, f ℓ k ≤ m) → (Fintype.card Λ : ℝ) ≤ x ^ ofRealIdentity_2 →
@@ -26,18 +26,18 @@ theorem maxLog_3 : ∀ (C₃ c₂ : ℝ) (cG cS : ℕ), ArtinLSeriesCondition_14
       (m + 1) * Real.log 5 + ((cG + cS : ℕ) : ℝ) * Real.log sc.T ≤ ((e₀ : ℝ) - 1) * Real.log 2 →
       (n : ℝ) * Real.log x ^ 3 / Real.log 2 ≤ side → (side : ℝ) ≤ 2 * n * Real.log x ^ 3 / Real.log 2 →
       padicAlgCl cG ((n : ℝ) ^ 4) sc h η (Fintype.card Λ * (m + 1)) →
-      ArtinLSeriesCondition_4 w sc h η m f (fun s => e₀ + (G + 1) * s) (CP * n ^ 2 * Real.log n) n (sc.T ^ (-(3 / 4 : ℝ)))
+      ExistsApproximant w sc h η m f (fun s => e₀ + (G + 1) * s) (CP * n ^ 2 * Real.log n) n (sc.T ^ (-(3 / 4 : ℝ)))
         ((n : ℝ) ^ (-(4 * c₂))) (3 * sc.n * Real.log sc.Y) (sc.T ^ (1 / 1000 : ℝ) / 3) (x ^ (-(A' + 1))) →
       ∃ E ρ o ε U δ : ℝ, 0 ≤ E ∧ E ≤ max CP 0 * n ^ 2 * Real.log n + 1 ∧ E ≤ (n : ℝ) ^ 3 ∧ ρ ≤ x ^ ofRealIdentity_2 ∧
         sc.T ^ (1 / 1000 : ℝ) / 4 ≤ U ∧ ε ≤ (n : ℝ) ^ (-C₃) ∧ o ≤ sc.T ^ (-(7 / 10 : ℝ)) ∧ δ ≤ x ^ (-A') ∧
-        ArtinLSeriesCondition_4 w sc h η m f (fun s => if s = 0 then e₀ else side) E ρ o ε (3 * sc.n * Real.log sc.Y) U δ := by
-  intro C₃ c₂ cG cS hG CP ϑ A' ofRealIdentity_2 h₀ countableAlgebraicNumbers hValuePos_4 matrixIdentity_56 hh₀ hBoundedDegreeIdentity_3 B
-  obtain ⟨x₁, hx₁⟩ := MaxLeIffLogRpowTheory.powLeLog_15 CP ϑ ofRealIdentity_2 A' h₀ B cG cS countableAlgebraicNumbers hValuePos_4 matrixIdentity_56 hh₀ hBoundedDegreeIdentity_3
+        ExistsApproximant w sc h η m f (fun s => if s = 0 then e₀ else side) E ρ o ε (3 * sc.n * Real.log sc.Y) U δ := by
+  intro C₃ c₂ cG cS hG CP ϑ A' ofRealIdentity_2 h₀ argumentInProof_456 hValuePos_4 matrixIdentity_56 hh₀ hBoundedDegreeIdentity_3 B
+  obtain ⟨x₁, hx₁⟩ := MaxLeIffLogRpowTheory.powLeLog_15 CP ϑ ofRealIdentity_2 A' h₀ B cG cS argumentInProof_456 hValuePos_4 matrixIdentity_56 hh₀ hBoundedDegreeIdentity_3
   obtain ⟨x₂, hx₂⟩ := RpowInvRpowIsLittleOPowLogIdAtTopTheory.logBound_172 c₂ CP ϑ hValuePos_4
   refine ⟨max x₁ x₂, ?_⟩
   intro x hx η hη hPowBound_101 n hxn hnx w sc h hn hT hY0Impl hTY hSubmoduleDepMembership hSup m Λ _ _ _ f G e₀ side hmn hW hfm hcard hG1Impl hG2Impl he₀
     hz hs1 hs2Impl hMaxEqBy_2 psumInProof
-  obtain ⟨hx1, hLogLeLx, hn1, hSqrtIdentity_3, h9Impl, hb, hc, hB, hcs, hT0Impl, h5, ho, he, extInProof, hU2Impl, hNormLeExp, hUT, hM, hρ, hIsOpenIdentity, hδ⟩ :=
+  obtain ⟨hx1, hLogLeLx, hn1, hSqrtIdentity_3, h9Impl, hb, hc, hB, hcs, hT0Impl, h5, ho, he, extInProof, argumentInProof_197, hNormLeExp, hUT, hM, hρ, hIsOpenIdentity, hδ⟩ :=
     hx₁ x (le_trans (le_max_left _ _) hx) n hxn hnx sc.T hT
   have hmodImpl := hx₂ x (le_trans (le_max_right _ _) hx) n hxn hnx m G e₀ hmn hG2Impl he₀
   have hn0Impl : (0 : ℝ) ≤ n := by linarith
@@ -185,7 +185,7 @@ theorem maxLog_3 : ∀ (C₃ c₂ : ℝ) (cG cS : ℕ), ArtinLSeriesCondition_14
   have key := hG ((n : ℝ) ^ 4) h9Impl w sc h η m Λ f (fun s => e₀ + (G + 1) * s) (fun s => if s = 0 then e₀ else side)
     G E₁ n (sc.T ^ (-(3 / 4 : ℝ))) ((n : ℝ) ^ (-(4 * c₂))) (3 * sc.n * Real.log sc.Y) (sc.T ^ (1 / 1000 : ℝ) / 3)
     (x ^ (-(A' + 1))) ((m : ℝ) * Real.log 5 + cS * Real.log sc.T) a1 hW hfm a4Impl ackBound_2 ackBound_3 a7 ackBound_5 valuationBoundContainsSpecialLe hMulLeMulOfNonnegLeftIdentity_4 hMulNonnegIdentity_34 hPowIdentity_21 hAlgebraicIndepOn hPowEqRpowNonneg_11
-    ho hLogEqBy_121 hLogBound_89 hLogEqBy_132 hLogEqBy_63 extInProof hPowEqRpowNonneg_5 hU2Impl hLogIdentity_139 hLogEqBy_70 hLogInProof hMaxEqBy_2 hCardEqBy_70 S₁
+    ho hLogEqBy_121 hLogBound_89 hLogEqBy_132 hLogEqBy_63 extInProof hPowEqRpowNonneg_5 argumentInProof_197 hLogIdentity_139 hLogEqBy_70 hLogInProof hMaxEqBy_2 hCardEqBy_70 S₁
   obtain ⟨S', hS'⟩ := key
   refine ⟨E₁ + 1 / (n : ℝ) ^ 4, ((n : ℝ) ^ 4) ^ 3, 2 * sc.T ^ (-(3 / 4 : ℝ)) + sc.T⁻¹, ((n : ℝ) ^ 4) ^ (-(max C₃ 0)),
     sc.T ^ (1 / 1000 : ℝ) / 3 - ((n : ℝ) ^ 4) ^ 3,

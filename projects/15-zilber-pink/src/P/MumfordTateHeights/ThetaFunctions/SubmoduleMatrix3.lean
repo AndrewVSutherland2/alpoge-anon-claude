@@ -37,10 +37,10 @@ theorem submoduleMatrix_56 : submoduleMatrix_10 → BallDifferentiableOnConditio
   have hanti : Antitone V := antitone_nat_of_succ_le (submoduleBound_95 r f L ω)
   have hNeInProof : ∀ n, V n ≠ ⊥ := by
     intro n h
-    obtain ⟨ξ, hValueNeZero_17, hPowEqOne_5⟩ := hξ n
+    obtain ⟨ξ, argumentInProof_430, hPowEqOne_5⟩ := hξ n
     have hmem : ξ ∈ V n := hPowEqOne_5
     rw [h, Submodule.mem_bot] at hmem
-    exact hValueNeZero_17 hmem
+    exact argumentInProof_430 hmem
   obtain ⟨n₀, hn₀⟩ : ∃ n₀, ∀ n, Module.finrank ℂ (V n₀) ≤ Module.finrank ℂ (V n) := by
     obtain ⟨n₀, h⟩ := Nat.sInf_mem (Set.range_nonempty fun n => Module.finrank ℂ (V n))
     refine ⟨n₀, fun n => ?_⟩
@@ -52,9 +52,9 @@ theorem submoduleMatrix_56 : submoduleMatrix_10 → BallDifferentiableOnConditio
     have hmax : V (max n n₀) = V n₀ :=
       Submodule.eq_of_le_of_finrank_le (hanti (le_max_right n n₀)) (hn₀ _)
     exact hmax ▸ hanti (le_max_left n n₀)
-  obtain ⟨ξ, hIsIrreducibleOfMemIntersection, hValueNeZero_17⟩ := Submodule.exists_mem_ne_zero_of_ne_bot (hNeInProof n₀)
+  obtain ⟨ξ, hIsIrreducibleOfMemIntersection, argumentInProof_430⟩ := Submodule.exists_mem_ne_zero_of_ne_bot (hNeInProof n₀)
   obtain ⟨W', hW', hzeroImpl⟩ := hMap_10 ι E J (fun p => ∑ i, ξ i * f i p) L N ω hN hL
     ((hA1 ι E J).2.2 r ξ f hf) (fun n j a ha => hallImpl n hIsIrreducibleOfMemIntersection j a ha)
-  exact ⟨ξ, hValueNeZero_17, fun x hx => hzeroImpl x (hW.2 hW' hx)⟩
+  exact ⟨ξ, argumentInProof_430, fun x hx => hzeroImpl x (hW.2 hW' hx)⟩
 
 end ThetaFunctions

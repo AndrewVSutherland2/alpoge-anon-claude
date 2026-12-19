@@ -1,4 +1,4 @@
-import P.LocalDegreesAtPrimes.LipschitzStepBounds.PostCarrier
+import P.LocalDegreesAtPrimes.LipschitzStepBounds.LocalPlaceFacts
 
 open scoped NNReal
 open Filter Topology

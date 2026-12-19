@@ -136,7 +136,7 @@ theorem logDetIdentity {q q' : ℕ} [NeZero q] [NeZero q'] (B : Box q q') (hq : 
   have hMatrixEqMul_2 : conePairing y G ≤ κ * radius G := by
     linarith [matrixLeDist G y (projFixedByStabilizer B.X y), matrixIdentity G y, matrixIdentity G (projFixedByStabilizer B.X y),
       mul_le_mul_of_nonneg_left distInProof_15 (valueNonneg G)]
-  have finsuppLeN : radius (y ⊞₂ ϱ • G) ≤ radius y + ϱ * radius G := (spanLeCard y _).trans_eq (by rw [valuationIdentity_3])
+  have finsuppLeN : radius (y ⊞₂ ϱ • G) ≤ radius y + ϱ * radius G := (radius_box_le_add y _).trans_eq (by rw [valuationIdentity_3])
   have powBoundInProof_46 := pow_le_pow_left₀ (valueNonneg _)
     (show radius z₀ ≤ radius (y ⊞₂ ϱ • G) + κ by linarith [distBound_15 z₀ (y ⊞₂ ϱ • G)]) 2
   have genBound_6 : (ϱ : ℝ) * radius g ≤ ϱ * radius G := mul_le_mul_of_nonneg_left (projBound ratFunc_6.1 ratFunc_6.2 G) realInProof_75
@@ -259,7 +259,7 @@ theorem lamBound_26 (a' : ℕ) : ∃ a : ℕ, ∀ c : ℕ, ∃ C' : ℕ, ∀ᶠ 
   filter_upwards [label, proj, injectiveLeErr h₀, arithmeticSubIff_12 n h₀ a', injectiveBound hA h₀, distLeMul_33 hA h₀
       (a' + 1) c
     (by omega), mulLeLam_2 h₀, evalEqDep 40, aevalIdentity_9 200 1, lamBound 1 (C₁ + C₂ + 42), cBound 4, mulBoundInProof_7 6 a',
-    oneLeLam_2 (a' + 1), powBoundInProof_19 40 0 a', antitoneStrictBound] with s label proj nodes loc prodEqCard isOpenMemTarget sizes ht
+    oneLeLam_2 (a' + 1), powBoundInProof_19 40 0 a', antitoneStrictBound] with s label proj nodes loc prodEqCard argumentInProof_479 sizes ht
         hl hJImpl primInProof_2 hti one hE
     ⟨e₀, anti, i₀, antiInProof_2⟩ 𝒮 j hj B G y R D ε hG hy hR hD hε hny
   rw [pow_one] at hl
@@ -358,7 +358,7 @@ theorem lamBound_26 (a' : ℕ) : ∃ a : ℕ, ∀ c : ℕ, ∃ C' : ℕ, ∀ᶠ 
   · linarith [hz.ht, finrankEqSubmodule (show C₂ ≤ C₁ + C₂ + 42 by omega), pow_succ s.lam (C₁ + C₂ + 42),
       mul_le_mul_of_nonneg_left (show 3 ≤ s.lam by linarith) (pow_nonneg l₀.le (C₁ + C₂ + 42))]
   · refine ((EvalGtNcardCondition.depGt ⟨b, hb, sh⟩ hwP).depGt (good.depGt fib)).mono (by linarith [e₀ a']) fun p hp => ?_
-    obtain ⟨⟨⟨coeffIffRange, existsUnivIdentityConvLhs, isOpenMemTarget⟩, hw'⟩, ⟨hHw_2, hHw, nz⟩, hHw_3⟩ := hp
+    obtain ⟨⟨⟨coeffIffRange, existsUnivIdentityConvLhs, argumentInProof_479⟩, hw'⟩, ⟨hHw_2, hHw, nz⟩, hHw_3⟩ := hp
     have toPArithmeticAction : locInProof_3 B.X (projFixedByStabilizer B.X (u p)) B.X = projFixedByStabilizer B.X (u p) := by
       unfold locInProof_3
       split_ifs with h
@@ -369,13 +369,13 @@ theorem lamBound_26 (a' : ℕ) : ∃ a : ℕ, ∀ c : ℕ, ∃ C' : ℕ, ∀ᶠ 
     have d₂ := hHw_3 hHw 0 fun v h => nz v (by rw [← h, Nat.cast_zero])
     simp only [Nat.cast_zero] at d₂
     have := (dist_triangle4 _ _ _ _).trans (add_le_add_three ((distBound_3 p.1 (ξ 0).shiftByNegFirstMoment (ξ 0)).trans
-      ((distIdentity_7 _).trans_le m₀)) d₂ (isOpenMemTarget σ hHw))
+      ((distIdentity_7 _).trans_le m₀)) d₂ (argumentInProof_479 σ hHw))
     linarith [Real.sqrt_le_one.mpr hHw_2, mul_le_mul_of_nonneg_right hSubringMembershipIdentity_4 (e₀ (a' + 1)).le,
       mul_le_mul_of_nonneg_left hAddIdentity_237 l₀.le]
   ·
     have realInProof_41 := (hG.rat.range.filterLeB A.mass).1
     have contDiffAtIdentity := logDetIdentity B (s.leAddLeftLamIdentityLe _ _ _) (s.leAddLeftLamIdentityLe _ _ _) hy.rat.mean hG.rat.mean hy.hDistBound_3
-      (isOpenMemTarget 𝒮 j hj B G hG) hG.off (hz.isOpenMemTarget.trans (by rw [idealInProof_2, idealInProof_2]; linarith [sq_nonneg x])) hpos
+      (argumentInProof_479 𝒮 j hj B G hG) hG.off (hz.isOpenMemTarget.trans (by rw [idealInProof_2, idealInProof_2]; linarith [sq_nonneg x])) hpos
       (by rw [spanUniv_33, idealInProof_2]; exact hz.mean.trans (by rw [idealInProof_2]; linarith [sq_nonneg x]))
           (by rw [idealInProof_2]; linarith) le_rfl
     have hMetricIdentity_4 : radius w ≤ radius (projFixedByStabilizer B.X (ξ 0)) + 3 * s.tiImpl 16 := by

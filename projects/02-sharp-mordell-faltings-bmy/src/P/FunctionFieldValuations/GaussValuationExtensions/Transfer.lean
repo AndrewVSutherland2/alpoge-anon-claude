@@ -32,11 +32,11 @@ theorem sumEqSubmodule (h : ContractContractData) (hW : ∀ q : ℚ, (q : K) ∈
     refine ofNatCond _ mem ?_
     have hu := c.unit b hb1
     have toPNeZero : b.1.polynomialIdentity (c.t (b.detLog f)) ≠ 0 := b.1.polynomialIdentityIffValuation_2.2 hu
-    have wittVector_6 : b.2.1 (b.1.polynomialIdentity (c.t (b.detLog f))) = WithZero.exp (c.E b.1 b.2) := by
+    have argumentInProof_524 : b.2.1 (b.1.polynomialIdentity (c.t (b.detLog f))) = WithZero.exp (c.E b.1 b.2) := by
       rw [b.2.subtypeIdentity toPNeZero, c.closed b hb1]
     have r : b.1.polynomialIdentity (x / c.t (b.detLog f)) = b.1.polynomialIdentity x / b.1.polynomialIdentity (c.t (b.detLog f)) := b.1.redIdentity_3 (valuationBound _ hb1) hu
     have v1 : b.2.1 (b.1.polynomialIdentity (x / c.t (b.detLog f))) = 1 := by
-      rw [r, map_div₀, ex, wittVector_6, div_self WithZero.exp_ne_zero]
+      rw [r, map_div₀, ex, argumentInProof_524, div_self WithZero.exp_ne_zero]
     have normIff_3 : ¬ b.ring.valuation (x / c.t (b.detLog f)) < 1 := fun l => by
       have := ((hB _).2.2.1 l).2
       rw [v1] at this

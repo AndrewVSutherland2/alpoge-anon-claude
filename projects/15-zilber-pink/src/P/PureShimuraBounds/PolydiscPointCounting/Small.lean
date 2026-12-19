@@ -12,7 +12,7 @@ def mvPolynomialPolynomial_3 (z : V a) : ℝ := ∑ j, ((z j).im + 1)
 def MoreCondition (R : ℕ) (z : V a) : ℝ := Real.exp (2 * π * R * ∑ j, (z j).im)
 theorem valuePos_243 : 0 < MoreCondition R z := Real.exp_pos _
 theorem valueNonneg_421 (c : z ∈ U a) : 0 ≤ mvPolynomialPolynomial_3 z := sum_nonneg fun j _ => by linarith [c j]
-theorem expLeMul_7 (b : ContainsSpecialLinearImpl R) (h : a ≤ R) {X : ℕ} (x : 3 ^ (8 * R ^ 2) ≤ X) (c : z ∈ U a) :
+theorem expLeMul_7 (b : IsLarge R) (h : a ≤ R) {X : ℕ} (x : 3 ^ (8 * R ^ 2) ≤ X) (c : z ∈ U a) :
     Real.exp (R * mvPolynomialPolynomial_3 z) * Real.exp (2 * mvPolynomialPolynomial_3 z) * Real.exp (2 * mvPolynomialPolynomial_3 z) ≤ X * MoreCondition R z := by
   have r : (65536 : ℝ) ≤ R := by exact_mod_cast b
   have r' : (a : ℝ) ≤ R := by exact_mod_cast h
@@ -76,7 +76,7 @@ theorem logHeightBound (one : SubringPullCondition_2) (degreeEqPow : SubmoduleCa
   have mp : ∀ z ∈ U a, ∀ j, G' (z + Pi.single j 1) * Θ (z + Pi.single j 1) = G' z * Θ z := fun z c j => by
     rw [hp, ← Matrix.mul_assoc, ((M.mapsToIdentity z c).2 j).2]
   have f5 : ∀ {w : V a}, (∀ j, |(w j).re| ≤ 1) → ∀ j, |(w j).re| ≤ 5 := fun y j => (y j).trans (by norm_num)
-  have submoduleInProof_8 : ∀ z ∈ U a, Bd (X ^ 4 * MoreCondition R z) (G' z * Θ z) := fun z c => by
+  have argumentInProof_510 : ∀ z ∈ U a, Bd (X ^ 4 * MoreCondition R z) (G' z * Θ z) := fun z c => by
     obtain ⟨w, u, e, y, t⟩ := polynomialIdentity (H := fun z => G' z * Θ z) mp c
     rw [← show G' w * Θ w = G' z * Θ z from t, show MoreCondition R z = MoreCondition R w by simp only [MoreCondition, e]]
     refine (Bd.mul (c := R * Real.exp (R * mvPolynomialPolynomial_3 w)) (fun k i => (M.grImpl w u y i k).2) (tb w u (f5 y) w fun _ => rfl) hn (by positivity) (by positivity)).mono ?_
@@ -101,13 +101,13 @@ theorem logHeightBound (one : SubringPullCondition_2) (degreeEqPow : SubmoduleCa
       refine le_of_mul_le_mul_right ?_ (valuePos_243 (R := R) (z := z))
       rw [norm_mul, mul_right_comm]
       nth_rw 1 [← prodIdentity_154]
-      rw [← norm_mul, prodEqOne_5, norm_one, one_mul]; exact submoduleInProof_8 z c t k, fun j => by simp only [singleIdentity_158, mp z c]⟩
+      rw [← norm_mul, prodEqOne_5, norm_one, one_mul]; exact argumentInProof_510 z c t k, fun j => by simp only [singleIdentity_158, mp z c]⟩
   obtain ⟨B, hB, Bp⟩ : ∃ B : V a → matrixDim q n, (∀ z t k, B z t k = MvPolynomial.eval (eeImpl z) (P t k) * ∏ j, (eeImpl z j)⁻¹ ^ R) ∧
       ∀ z j, B (z + Pi.single j 1) = B z := ⟨fun z => .of fun t k => MvPolynomial.eval (eeImpl z) (P t k) * ∏ j, (eeImpl z j)⁻¹ ^ R, fun _ _ _ => rfl, fun z j => by simp only [singleIdentity_158]⟩
   have pB : ∀ t k, valuationSubringInProof (a * L * R + a * (R * R)) (U a) f (B · t k) := fun t k =>
     ((valuationSubringInProof.aevalEqEval (derivationSubmodule t k) fun j => (co j).2.1).mul ((valuationSubringInProof.inlMemInr univ fun j _ => (co j).2.2.pow R).mono (by simp))).congr fun z _ => hB z t k
   have ga := fun i k => (M.analyticAtGtPolynomial i k).1
-  have genIdentity : ∀ k, GeneralPositionImpl f G (a * L * R + a * (R * R)) fun i z => (G z * B z) i k := fun k => ⟨_, fun t => pB t k, fun _ _ _ => Matrix.mul_apply⟩
+  have genIdentity : ∀ k, IsPolynomialCombination f G (a * L * R + a * (R * R)) fun i z => (G z * B z) i k := fun k => ⟨_, fun t => pB t k, fun _ _ _ => Matrix.mul_apply⟩
   have wp : ∀ j, ∀ z ∈ U a, G (z + Pi.single j 1) * B (z + Pi.single j 1) - Θ (z + Pi.single j 1) = T j * (G z * B z - Θ z) := fun j z c => by
     rw [Bp, hp, ((M.mapsToIdentity z c).2 j).1, Matrix.mul_assoc, Matrix.mul_sub]
   have i0 : ∀ k i, IsAlgebraicInlIdentityCondition (2 * R) ∅ (X ^ 7 * ((9 * (L + 1)) ^ a * X ^ 4 / 2 ^ L)) fun z => (G z * B z) i k - Θ z i k := fun k i => by

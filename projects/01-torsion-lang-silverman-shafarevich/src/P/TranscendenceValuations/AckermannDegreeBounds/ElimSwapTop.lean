@@ -7,8 +7,8 @@ open MvPolynomial Module
 open FunctionFieldHeights (AlgebraicClosureCarrier)
 open ValuationHeightToolkit (colLeSpan Over valueGroupInProof)
 open ValuationHeightToolkit.D ValuationHeightToolkit.aLeCard Set
-variable {N : ℕ} {Ω : Type} [Field Ω] [Algebra AlgebraicClosureCarrier Ω] {ξ η : Fin N → Ω} {P P' : subalgebraInProof_9 N} {k k' : ℕ} {S : Set (BinaryPolynomialImpl N)}
-def mvPowerSeries_2 (ξ η : Fin N → Ω) (k : ℕ) (P : subalgebraInProof_9 N) : Prop := ∃ q : BinaryPolynomialImpl N, q.totalDegree ≤ k ∧ aeval (Sum.elim ξ η) q ≠ 0 ∧
+variable {N : ℕ} {Ω : Type} [Field Ω] [Algebra AlgebraicClosureCarrier Ω] {ξ η : Fin N → Ω} {P P' : subalgebraInProof_9 N} {k k' : ℕ} {S : Set (PairMvPolynomial N)}
+def mvPowerSeries_2 (ξ η : Fin N → Ω) (k : ℕ) (P : subalgebraInProof_9 N) : Prop := ∃ q : PairMvPolynomial N, q.totalDegree ≤ k ∧ aeval (Sum.elim ξ η) q ≠ 0 ∧
   ∀ a b, colLeSpan AlgebraicClosureCarrier (Sum.elim ξ η) ≤ colLeSpan AlgebraicClosureCarrier (Sum.elim a b) → eval (Sum.elim a b) q ≠ 0 → P a b
 theorem mvPowerSeries_2.mono (h : mvPowerSeries_2 ξ η k P) (m : ∀ a b, P a b → P' a b) (l : k ≤ k') : mvPowerSeries_2 ξ η k' P' :=
   h.imp fun _ h => ⟨h.1.trans l, h.2.1, fun a b i n => m a b (h.2.2 a b i n)⟩
@@ -19,7 +19,7 @@ theorem mvPowerSeries_2.depGt (h : mvPowerSeries_2 ξ η k P) (h' : mvPowerSerie
     fun x y i n => ?_⟩
   rw [map_mul] at n
   exact ⟨c x y i (left_ne_zero_of_mul n), c' x y i (right_ne_zero_of_mul n)⟩
-theorem aevalIdentity_798 (x y : Fin N → Ω) (q : BinaryPolynomialImpl N) : aeval (Sum.elim x y) (rename Sum.swap q) = aeval (Sum.elim y x) q := by
+theorem aevalIdentity_798 (x y : Fin N → Ω) (q : PairMvPolynomial N) : aeval (Sum.elim x y) (rename Sum.swap q) = aeval (Sum.elim y x) q := by
   rw [aeval_rename, Sum.elim_swap]
 theorem elimBound_20 {Ω' : Type} [Field Ω'] [Algebra AlgebraicClosureCarrier Ω'] {a b : Fin N → Ω'}
     (h : colLeSpan AlgebraicClosureCarrier (Sum.elim ξ η) ≤ colLeSpan AlgebraicClosureCarrier (Sum.elim a b)) : colLeSpan AlgebraicClosureCarrier (Sum.elim η ξ) ≤ colLeSpan AlgebraicClosureCarrier (Sum.elim b a) :=
@@ -48,10 +48,10 @@ theorem matrixCardIdentity.eq [IsAlgClosed Ω] (h : matrixCardIdentity S N) (i :
   (matroidClosureSubsetClosureOfSubset ((rangeInclusion ξ η).trans (rangeInclusion_7 i (pderivGt ξ η) (h Ω ξ η i o)))).antisymm
     (matroidClosureSubsetClosureOfSubset ((pderivGt ξ η).trans (rangeInclusion_7 j (rangeInclusion ξ η) (h Ω ξ η i o))))
 def degreeOfEqMinpoly (i j : Fin 4) : Fin N ⊕ Fin N → Fin 4 × Fin N := Sum.elim (Prod.mk i) (Prod.mk j)
-theorem aevalIdentity_869 (z : Fin 4 × Fin N → Ω) (i j) (q : BinaryPolynomialImpl N) :
+theorem aevalIdentity_869 (z : Fin 4 × Fin N → Ω) (i j) (q : PairMvPolynomial N) :
     aeval z (rename (degreeOfEqMinpoly i j) q) = aeval (Sum.elim (z ∘ Prod.mk i) (z ∘ Prod.mk j)) q := by
   rw [aeval_rename, degreeOfEqMinpoly, Sum.comp_elim]
-def mvPolynomialInProof_18 (S : Set (BinaryPolynomialImpl N)) : Set (MvPolynomial (Fin 4 × Fin N) AlgebraicClosureCarrier) :=
+def mvPolynomialInProof_18 (S : Set (PairMvPolynomial N)) : Set (MvPolynomial (Fin 4 × Fin N) AlgebraicClosureCarrier) :=
   rename (degreeOfEqMinpoly 0 1) '' S ∪ (rename (degreeOfEqMinpoly 2 1) '' S ∪ rename (degreeOfEqMinpoly 2 3) '' S)
 theorem subringIff_25 {z : Fin 4 × Fin N → Ω} : subringInProof_3 (mvPolynomialInProof_18 S) z ↔ subringInProof_3 S (Sum.elim (z ∘ Prod.mk 0) (z ∘ Prod.mk 1)) ∧
     subringInProof_3 S (Sum.elim (z ∘ Prod.mk 2) (z ∘ Prod.mk 1)) ∧ subringInProof_3 S (Sum.elim (z ∘ Prod.mk 2) (z ∘ Prod.mk 3)) := by
@@ -81,7 +81,7 @@ theorem finCasesExacts_5 {x y x' y' : Fin N → Ω} (a : AlgebraicIndependentInt
 theorem algebraicIndependentIffZeroMemLe {ι : Type} {z : ι → Ω} (h : AlgebraicIndependentIntermediate z) (a : ι → AlgebraicClosureCarrier) : colLeSpan AlgebraicClosureCarrier z ≤ colLeSpan AlgebraicClosureCarrier a := fun q hq => by
   rw [algebraicIndependent_iff.1 h q hq]; exact zero_mem _
 theorem qNeZero {ι : Type} {z : ι → Ω} {q : MvPolynomial ι AlgebraicClosureCarrier} (h : aeval z q ≠ 0) : q ≠ 0 := fun e => h (by simp [e])
-theorem existsValuationSubringSubring (int : MvPolynomialTopCondition_49) (N : ℕ) : ∃ c : ℕ, ∀ (T K k : ℕ) (S : Set (BinaryPolynomialImpl N)) (Ω : Type) [Field Ω] [Algebra AlgebraicClosureCarrier Ω] [IsAlgClosed Ω]
+theorem existsValuationSubringSubring (int : MvPolynomialTopCondition_49) (N : ℕ) : ∃ c : ℕ, ∀ (T K k : ℕ) (S : Set (PairMvPolynomial N)) (Ω : Type) [Field Ω] [Algebra AlgebraicClosureCarrier Ω] [IsAlgClosed Ω]
     (x y x' y' : Fin N → Ω) (A : (Fin N → AlgebraicClosureCarrier) → Prop) (P₁ P₂ P₃ : subalgebraInProof_9 N), 2 ≤ T → TotalDegreeTopCondition S T → K + K + K + k ≤ T → matrixCardIdentity S N →
     AlgebraicIndependentIntermediate x → AlgebraicIndependentIntermediate y → AlgebraicIndependentIntermediate x' → AlgebraicIndependentIntermediate y' → subringInProof_3 S (Sum.elim x y) → subringInProof_3 S (Sum.elim x' y) → subringInProof_3 S (Sum.elim x' y') → mvPowerSeries_2 x y K P₁ →
     mvPowerSeries_2 x' y K P₂ → mvPowerSeries_2 x' y' K P₃ → (∀ ρ : colIdentityMemValuationSubring N, ρ ≠ 0 → ρ.totalDegree ≤ T ^ c → ∃ a, A a ∧ eval a ρ ≠ 0) →
@@ -90,7 +90,7 @@ theorem existsValuationSubringSubring (int : MvPolynomialTopCondition_49) (N : �
       ⟨q₃, a3, b3Impl, c3Impl⟩ gen q a4Impl b4Impl => by
   have o : subringInProof_3 (mvPolynomialInProof_18 S) (finCasesExacts x y x' y') := subringIff_25.2 ⟨oneMemPow, powBoundInProof, oneBound⟩
   have i := finCasesExacts_5 i1Impl i2Impl i3Impl i4Impl
-  have aevalLeMul := fun s t (q : BinaryPolynomialImpl N) => totalDegree_rename_le (degreeOfEqMinpoly s t) q
+  have aevalLeMul := fun s t (q : PairMvPolynomial N) => totalDegree_rename_le (degreeOfEqMinpoly s t) q
   obtain ⟨ρ, r1, r2, addBound⟩ := int T _ Ω _ (Prod.mk 0)
     (rename (degreeOfEqMinpoly 0 1) q₁ * rename (degreeOfEqMinpoly 2 1) q₂ * rename (degreeOfEqMinpoly 2 3) q₃ * rename (degreeOfEqMinpoly 0 3) q) h (mvPolynomialInProof_498 d) (topMvPolynomial hvImpl i o) (rangeInclusion_4 hvImpl i o 0)
     (((totalDegree_mul _ _).trans (add_le_add ((totalDegree_mul _ _).trans (add_le_add ((totalDegree_mul _ _).trans
@@ -103,7 +103,7 @@ theorem existsValuationSubringSubring (int : MvPolynomialTopCondition_49) (N : �
   simp only [map_mul, aevalIdentity_869, mul_ne_zero_iff] at z2Impl
   have j := fun s t => P.elimBound_7 (ξ := finCasesExacts x y x' y' ∘ Prod.mk s) (η := finCasesExacts x y x' y' ∘ Prod.mk t) (fun _ => z1Impl _) fun _ => z1Impl _
   exact ⟨_, r ∘ y', ⟨ha, r ∘ y, r ∘ x', c1 _ _ (j 0 1) z2Impl.1.1.1, c2 _ _ (j 2 1) z2Impl.1.1.2, c3Impl _ _ (j 2 3) z2Impl.1.2⟩, j 0 3, z2Impl.2⟩
-theorem rangeGt_9 (cardDistinct : PlaceGenusCondition) (N : ℕ) : ∃ c : ℕ, ∀ (S : Set (BinaryPolynomialImpl N)) (f f' : ℕ → FunctionFieldHeights.EncPrimrecCondition AlgebraicClosureCarrier N) (L W i ρ : ℕ) (U h₀ : ℝ) (Ω : Type)
+theorem rangeGt_9 (cardDistinct : PlaceGenusCondition) (N : ℕ) : ∃ c : ℕ, ∀ (S : Set (PairMvPolynomial N)) (f f' : ℕ → FunctionFieldHeights.EncPrimrecCondition AlgebraicClosureCarrier N) (L W i ρ : ℕ) (U h₀ : ℝ) (Ω : Type)
     [Field Ω] [Algebra AlgebraicClosureCarrier Ω] (ξ η : Fin N → Ω), mvPowerSeries_3 f L W U → mvPowerSeries_3 f' L W U → (valuationBound_10 f' 0 i).d = (valuationBound_10 f 0 i).d → i ≤ L → 1 ≤ ρ →
     ρ * c ≤ i → 0 ≤ h₀ → TotalDegreeTopCondition S (W ^ ρ) → Top S (Sum.elim ξ η) → AlgebraicIndependentIntermediate ξ → range η ⊆ isAlgClosedIsLocalRing (range ξ) →
     BinaryPolynomialTotalDegreeCondition_2 ξ η (W ^ (2 * i * c)) (fun a b => SubringLamCondition f 0 i a ∧ SubringLamCondition f' 0 i b ∧ computableGt_8 (fixedFieldMemIcc f 0 a i) ≤ U ∧ ∀ l, affineHeightEqLogHeight (fixedFieldMemIcc f' 0 b i l) ≤ h₀) →

@@ -7,7 +7,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits E
 open ArithmeticProofFramework.PrimePowerModules (submoduleInProof_6 UltrafilterTendstoAtTopRepData)
 open ArithmeticProofFramework.PrimePowerModules.WittCellGeometry (subalgebraMvPolynomial_2 atomSupEq)
 
-section CMFieldPropertiesImpl
+section Auxiliary
 variable {ι V : Type} {e : ℝ}
 
 def arithmeticInProof_356 (e : ℝ) (r : SubmoduleAtomRulesData ι V) : SubmoduleAtomRulesData ι V :=
@@ -41,7 +41,7 @@ theorem forAllDataGtSubalgebra {k : ℕ} {A : Set V} (he : 0 ≤ e) (heImpl : e 
       exact ⟨⟨h₁, h₂, by nlinarith, by nlinarith⟩, trivial⟩
   | sup x y ih ih' => exact ⟨ih h.1 h'.1, ih' h.2 h'.2⟩
   | inf x y ih ih' => exact ⟨ih h.1 h'.1, ih' h.2 h'.2⟩
-end CMFieldPropertiesImpl
+end Auxiliary
 
 @[reducible] def rulesInProof_4 (e : ℝ) (T : FinDecDepRulesData) : FinDecDepRulesData := { T with rules := T.rules.map (arithmeticInProof_356 e) }
 
@@ -101,7 +101,7 @@ theorem maxIdentityGtLen {len : submoduleInProof_6 (IhCases T.ι T.V) → submod
   rw [← mul_assoc]
   exact mul_le_mul_of_nonneg_right (by nlinarith) h₄
 
-theorem cardLeSelfPow : AbcStatementRelativeInequalityAt_3 := by
+theorem cardLeSelfPow : RuleCriterionBudgetOfDepBound := by
   intro hD L hL T maxIdentity c E wf hτ hc hE sp J hJImpl M hM hMJ
   obtain ⟨s, sAImpl, hBGtDep, spanToList, sF, bGt⟩ := hD T.dep T.n c E wf.ne wf.dep hc hE
   have FrameCondition_2 : 4 ≤ logSqrtLog c T.n E := by

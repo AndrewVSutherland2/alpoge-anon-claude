@@ -37,8 +37,8 @@ theorem belowAlgebraMap : ArithmeticRelativeFormCondition_17 := by
   choose t ht hdegImpl using hSLeUniv
   have hfkImpl : (0 : ℝ) < finrank ℚ k := Nat.cast_pos.2 Module.finrank_pos
   have hFLNePolynomial : (0 : ℝ) < finrank ℚ L := Nat.cast_pos.2 Module.finrank_pos
-  have differentiableOnEqExp := supportGtLog_3 hM
-  obtain ⟨S, hS0, hLogIdentity_10⟩ := sumIdentity_316 below t ht (fun W => β W + Real.log (W M)) ((hβ.union differentiableOnEqExp).subset
+  have argumentInProof_397 := supportGtLog_3 hM
+  obtain ⟨S, hS0, hLogIdentity_10⟩ := sumIdentity_316 below t ht (fun W => β W + Real.log (W M)) ((hβ.union argumentInProof_397).subset
     (Function.support_add _ _))
   refine ⟨S, fun w => finrank ℚ k / finrank ℚ L * ∑ W ∈ t w, (β W + Real.log (W M)),
     fun w => finrank ℚ k / (finrank ℚ L * w.mult) * ∑ W : InfinitePlace L,
@@ -57,7 +57,7 @@ theorem belowAlgebraMap : ArithmeticRelativeFormCondition_17 := by
         ∑ W : InfinitePlace L, (W.mult : ℝ) * β' W + ∑ W : InfinitePlace L, (W.mult : ℝ) * Real.log (W M) := by
       simp only [mul_add, Finset.sum_add_distrib]
     have h0 := hLP L M hM
-    rw [hInfinitePlaceMult, ← Finset.mul_sum, hLogIdentity_10, finsum_add_distrib hβ differentiableOnEqExp, hsplit]
+    rw [hInfinitePlaceMult, ← Finset.mul_sum, hLogIdentity_10, finsum_add_distrib hβ argumentInProof_397, hsplit]
     calc (finrank ℚ k : ℝ) * G = finrank ℚ k / finrank ℚ L * (finrank ℚ L * G) := by field_simp
       _ ≤ finrank ℚ k / finrank ℚ L * (∑ᶠ W, β W + ∑ W : InfinitePlace L, (W.mult : ℝ) * β' W) :=
         mul_le_mul_of_nonneg_left hG (by positivity)

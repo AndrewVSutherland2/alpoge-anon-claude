@@ -11,7 +11,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.EnvBoxTheory.SqrtBoxTheory
+namespace ArtinLSeries.ProductFamilyEstimates.EnvBoxTheory.SqrtBoxTheory
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.ProjectiveLineCones
 
@@ -50,7 +50,7 @@ theorem haveIPrime_5 {Φ : Type} [Fintype Φ] [DecidableEq Φ] {r : ℕ} (P : Na
   have hN : ∀ φ, ∀ y ∈ K φ, IsPolarToInvariants y ∧ IsFixedByStabilizer (Z φ) y := by
     rintro φ y ⟨b, hb, rfl⟩
     exact ⟨matrixCondition_10 S hb (hZu φ) v, submoduleMatrix_22 S hb (hZu φ) v⟩
-  have hind : Indep (fun o φ => Z φ o) fun _ => () := AbsSubLeExpectEqSumDivCardTheory.indepGt (Loc.productSubmodules hAlgebraicIndependentGt.1)
+  have hind : Indep (fun o φ => Z φ o) fun _ => () := AbsSubLeExpectEqSumDivCardTheory.indepGt (Loc.pi hAlgebraicIndependentGt.1)
   have hSubmoduleMatrixIdentity_6 : IsFixedByStabilizer (fun _ : MixedSampleSpace => ()) (0 : (w.core P).W'.M.F) := fun g _ => valueEqZero_4 g
   obtain ⟨-, hd, -, -⟩ := matrixConditionEqDist (W := (w.core P).W') hAlgebraicIndependentGt hind hK hN
     (x := fun φ => coneRev S n (a φ) (Z φ) v) (x' := fun _ => 0)
@@ -75,4 +75,4 @@ theorem haveIPrime_5 {Φ : Type} [Fintype Φ] [DecidableEq Φ] {r : ℕ} (P : Na
   rw [← matrixEqPow]
   exact matrixIdentity_32 S (ha φ) (ha φ) (hZu φ) v
 
-end ArtinLSeries.CutOutInWeightImpl.EnvBoxTheory.SqrtBoxTheory
+end ArtinLSeries.ProductFamilyEstimates.EnvBoxTheory.SqrtBoxTheory

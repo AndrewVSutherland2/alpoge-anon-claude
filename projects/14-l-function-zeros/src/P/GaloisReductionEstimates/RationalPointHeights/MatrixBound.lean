@@ -15,8 +15,8 @@ open ArithmeticProofFramework RadialMetricAction IsCompleteCAT0 ResidueGeometry 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {h : SubmoduleMaskElimMaskData L} {c : ExtSpecSubgroupEquivToExtData h.toExt} {p : valuationSubringInProof L}
   (S : LamDenseIsDenseLamData h c p)
 
-theorem matrixBound_56 {u u' u'' α β β' : h.W.M.F} (hu : QuantitativeImpl.QuantitativeCondition h u) (hu' : QuantitativeImpl.QuantitativeCondition h u')
-    (hu'' : QuantitativeImpl.QuantitativeCondition h u'') (uInProof_3 : L2Filtration.IsOpposite u u') (uInProof_4 : L2Filtration.IsOpposite u u'') (hα : L2Filtration.PairingsCancelOnSteps u u' α)
+theorem matrixBound_56 {u u' u'' α β β' : h.W.M.F} (hu : GaloisPrimeEstimates.QuantitativeCondition h u) (hu' : GaloisPrimeEstimates.QuantitativeCondition h u')
+    (hu'' : GaloisPrimeEstimates.QuantitativeCondition h u'') (uInProof_3 : L2Filtration.IsOpposite u u') (uInProof_4 : L2Filtration.IsOpposite u u'') (hα : L2Filtration.PairingsCancelOnSteps u u' α)
     (hβ' : L2Filtration.PairingsCancelOnSteps u u' β') (hβ : L2Filtration.PairingsCancelOnSteps u u'' β) {o : ℝ} (hd : dist (β ⊞₂ u) (β' ⊞₂ u) ≤ o) :
     conePairing (S.polynomialIdentity α) (S.polynomialIdentity β) ≤ conePairing (S.polynomialIdentity α) (S.polynomialIdentity β') + radius α * o := by
   obtain ⟨-, -, hb⟩ := FtopDenseIffTheory.resEqMatrix S hu hu'' uInProof_4 hβ

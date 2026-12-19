@@ -313,7 +313,7 @@ lemma powBoundInProof_1932 [CharZero K] (hw : IsNonarchimedean w) {d : ℕ} (hd 
 
 end prodIoiSucc
 
-theorem discrHroots : RothConditionCondition := by
+theorem discrHroots : LocalDiscrBoundsOfDiscr := by
   intro discr K _ _ w f d α hw hd hf hroots
   obtain ⟨hdegImpl, hD⟩ := discr ℤ K f d α hf hroots
   have hHrootsIdentity := hroots

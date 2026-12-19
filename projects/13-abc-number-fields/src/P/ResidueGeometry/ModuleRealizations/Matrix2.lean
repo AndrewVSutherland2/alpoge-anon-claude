@@ -33,22 +33,22 @@ theorem limLevels : ArithmeticAllDegreesFormCondition_58 := by
   set V' : Bool → MixedSampleSpace → ZMod (p ^ (o + 1)) := fun b ω => ResidueGeometry.lowDigits p (o + 1) (V b ω) with hV'
   set e : Unit × Fin (m + 1) → ℝ≥0 := Pi.single ((), ⟨o, ho⟩) 1
   set e' : Unit × Fin (o + 1) → ℝ≥0 := Pi.single ((), Fin.last o) 1 with heImpl
-  set finsuppStrictBound : Matrix Unit Bool (WittVectorSubfieldCarrier p) := matrixFinrank ((p : WittVectorSubfieldCarrier p) ^ c) with hw0
+  set argumentInProof_399 : Matrix Unit Bool (WittVectorSubfieldCarrier p) := matrixFinrank ((p : WittVectorSubfieldCarrier p) ^ c) with hw0
   have hHunifIdentity : IsUniformLocal fun ω b => V' b ω := polynomialIdentityGt hunif (k := fun _ => o + 1) fun _ => by omega
   obtain ⟨⟨N, hN, hNu, hNdImpl⟩, N', hN', hMulEqDivMulLeSelf, lamHunif_5⟩ :=
     levels p W D S U lam m hU hI ok o ho ξ finiteIndexInProof ι Za hξ hAevalIffEval hred hoff hunif
   obtain ⟨C, hC⟩ := faceInProof p W D S U lam m hU hI ok o ho ι c u Za N N' hcoImpl hred hunif hNu hNdImpl
       hMulEqDivMulLeSelf lamHunif_5
-  have hint : finiteIndexInProof V' finsuppStrictBound e' = ξ V finsuppStrictBound e :=
-    mvPolynomialIffEval p W D S U lam m hU hI ok o ho ξ finiteIndexInProof hξ hAevalIffEval V finsuppStrictBound hunif (matrixFinrank_2 _) fun k => by
+  have hint : finiteIndexInProof V' argumentInProof_399 e' = ξ V argumentInProof_399 e :=
+    mvPolynomialIffEval p W D S U lam m hU hI ok o ho ξ finiteIndexInProof hξ hAevalIffEval V argumentInProof_399 hunif (matrixFinrank_2 _) fun k => by
       cases k
       · exact ⟨1, by simp [hw0, matrixFinrank]⟩
       · exact ⟨(p : ℤ) ^ c, by simp [hw0, matrixFinrank]⟩
-  have hy : finiteIndexInProof V' finsuppStrictBound e' = S.G (gam U) (o + 1) (o + 1)
+  have hy : finiteIndexInProof V' argumentInProof_399 e' = S.G (gam U) (o + 1) (o + 1)
       (fun ω => ResidueGeometry.lowDigits p (o + 1) (Za ω + (p : ZMod (p ^ (m + 1))) ^ c * X ω)) := by
     set L : Bool → ℤ := fun b => if b then (p : ℤ) ^ c else 1 with hL
     have hL1Impl : L false = 1 := rfl
-    have mulLeAdd : (Matrix.of fun (_ : Unit) β => ((L β : ℤ) : WittVectorSubfieldCarrier p)) = finsuppStrictBound := by
+    have mulLeAdd : (Matrix.of fun (_ : Unit) β => ((L β : ℤ) : WittVectorSubfieldCarrier p)) = argumentInProof_399 := by
       ext _ b
       cases b <;> simp [hL, hw0, matrixFinrank]
     have hY := RuleZeroHomTheory.zModGt_12 hHunifIdentity L hL1Impl
@@ -67,10 +67,10 @@ theorem limLevels : ArithmeticAllDegreesFormCondition_58 := by
   have hx : AtTopCondition_2 p (fun D => subgroupSub (N.tor p D (adjoinRoot D u)) • S.G (gam U) (o + 1) (o + 1)
       (fun ω => ResidueGeometry.lowDigits p (o + 1) (Za ω + (p : ZMod (p ^ (m + 1))) ^ c * X ω)))
       (ξ V (matrixFinrank ((p : WittVectorSubfieldCarrier p) ^ c * WittVector.teichmuller p t)) e) := by
-    have h : AtTopCondition_2 p (fun D => subgroupSub (N.tor p D (adjoinRoot D u)) • ξ V finsuppStrictBound e)
-        (ξ V (matrixInProof_90 true u finsuppStrictBound) e) :=
-      hN.2 finsuppStrictBound e u (matrixFinrank_2 _)
-    have hscImpl : matrixInProof_90 true u finsuppStrictBound = matrixFinrank ((p : WittVectorSubfieldCarrier p) ^ c * WittVector.teichmuller p t) := by
+    have h : AtTopCondition_2 p (fun D => subgroupSub (N.tor p D (adjoinRoot D u)) • ξ V argumentInProof_399 e)
+        (ξ V (matrixInProof_90 true u argumentInProof_399) e) :=
+      hN.2 argumentInProof_399 e u (matrixFinrank_2 _)
+    have hscImpl : matrixInProof_90 true u argumentInProof_399 = matrixFinrank ((p : WittVectorSubfieldCarrier p) ^ c * WittVector.teichmuller p t) := by
       ext _ b
       cases b <;> simp [matrixInProof_90, hw0, matrixFinrank, htu, mul_comm]
     rw [hscImpl, ← hint, hy] at h
@@ -79,19 +79,19 @@ theorem limLevels : ArithmeticAllDegreesFormCondition_58 := by
       (o + 1) (o + 1)
       (fun ω => ResidueGeometry.lowDigits p (o + 1) (Za ω + (p : ZMod (p ^ (m + 1))) ^ c * X ω)))
       (finiteIndexInProof V' (matrixFinrank ((p : WittVectorSubfieldCarrier p) ^ c * WittVector.teichmuller p t)) e') := by
-    have h : AtTopCondition_2 p (fun D => subgroupSub (N'.tor p D (adjoinRoot D u⁻¹)) • finiteIndexInProof V' finsuppStrictBound e')
-        (finiteIndexInProof V' (matrixInProof_90 false u⁻¹ finsuppStrictBound) e') :=
-      hN'.2 finsuppStrictBound e' u⁻¹ (matrixFinrank_2 _)
-    have hfr : OrthonormalCondition (matrixInProof_90 false u⁻¹ finsuppStrictBound) := by
+    have h : AtTopCondition_2 p (fun D => subgroupSub (N'.tor p D (adjoinRoot D u⁻¹)) • finiteIndexInProof V' argumentInProof_399 e')
+        (finiteIndexInProof V' (matrixInProof_90 false u⁻¹ argumentInProof_399) e') :=
+      hN'.2 argumentInProof_399 e' u⁻¹ (matrixFinrank_2 _)
+    have hfr : OrthonormalCondition (matrixInProof_90 false u⁻¹ argumentInProof_399) := by
       refine linearIndependent_unique_iff.2 fun h0 => ?_
       have := congrFun h0 false
       simp [matrixInProof_90, hw0, matrixFinrank, htu, ht] at this
     have hunit : finiteIndexInProof V' (Matrix.of fun α l =>
-        WittVector.teichmuller p t * matrixInProof_90 false u⁻¹ finsuppStrictBound α l) e' =
-        finiteIndexInProof V' (matrixInProof_90 false u⁻¹ finsuppStrictBound) e' := hAevalIffEval.2.unit V' (matrixInProof_90 false u⁻¹ finsuppStrictBound) e'
+        WittVector.teichmuller p t * matrixInProof_90 false u⁻¹ argumentInProof_399 α l) e' =
+        finiteIndexInProof V' (matrixInProof_90 false u⁻¹ argumentInProof_399) e' := hAevalIffEval.2.unit V' (matrixInProof_90 false u⁻¹ argumentInProof_399) e'
             (fun _ => WittVector.teichmuller p t) hHunifIdentity hfr
       fun _ => (Ne.isUnit ht).map (WittVector.teichmuller p)
-    have mulLeAdd : (Matrix.of fun α l => WittVector.teichmuller p t * matrixInProof_90 false u⁻¹ finsuppStrictBound α l) =
+    have mulLeAdd : (Matrix.of fun α l => WittVector.teichmuller p t * matrixInProof_90 false u⁻¹ argumentInProof_399 α l) =
         matrixFinrank ((p : WittVectorSubfieldCarrier p) ^ c * WittVector.teichmuller p t) := by
       ext _ b
       cases b
@@ -119,22 +119,22 @@ open ArithmeticProofFramework.ResidueGeometry (PrimeFieldClosure VectorModPow st
 def PrimeNeZeroCondition_66 : Prop :=
   ∀ (p : ℕ) [Fact p.Prime] [NeZero p] (W : ResidueGaussianGeometry p) (n : ℕ) (ζ : BotStepLinesCases W n)
       (ξ : SubmoduleZModCarrier W n) (κ : ℝ)
-    (Z X : MixedSampleSpace → ZMod (p ^ n)) (L : ZMod (p ^ n) → MatrixZModCondition W.M), BaseSubmoduleZModBotData ζ ξ κ → BaseSubmoduleZModRuleData ζ ξ →
+    (Z X : MixedSampleSpace → ZMod (p ^ n)) (L : ZMod (p ^ n) → OppositeFiltrationPair W.M), BaseSubmoduleZModBotData ζ ξ κ → BaseSubmoduleZModRuleData ζ ξ →
     IsUniformLocal (fun ω b => submoduleZMod_20 Z X 0 b ω) → (∀ z, MatrixSubfieldCondition ζ ξ (submoduleZMod_20 Z X z) false (L z)) →
     ZModTorCondition ξ (submoduleZMod_20 Z X 0) L
 
 def PrimeNeZeroCondition_64 : Prop :=
   ∀ (p : ℕ) [Fact p.Prime] [NeZero p] (W : ResidueGaussianGeometry p) (n : ℕ) (ζ : BotStepLinesCases W n) (ξ : SubmoduleZModCarrier W n)
-    (V : Bool → MixedSampleSpace → ZMod (p ^ n)) (L : ZMod (p ^ n) → MatrixZModCondition W.M), p ≠ 2 → BaseSubmoduleZModRuleData ζ ξ →
+    (V : Bool → MixedSampleSpace → ZMod (p ^ n)) (L : ZMod (p ^ n) → OppositeFiltrationPair W.M), p ≠ 2 → BaseSubmoduleZModRuleData ζ ξ →
     IsUniformLocal (fun ω b => V b ω) → ZModTorCondition ξ V L → ZModMatrixFinrankCondition ξ V L
 
 def PrimeNeZeroCondition_60 : Prop :=
   ∀ (p : ℕ) [Fact p.Prime] [NeZero p] (W : ResidueGaussianGeometry p) (m : ℕ) (ζ : BotStepLinesCases W (m + 1))
       (ξ : SubmoduleZModCarrier W (m + 1))
-    (V : Bool → MixedSampleSpace → ZMod (p ^ (m + 1))) (L : ZMod (p ^ (m + 1)) → MatrixZModCondition W.M), BaseSubmoduleZModRuleData ζ ξ →
+    (V : Bool → MixedSampleSpace → ZMod (p ^ (m + 1))) (L : ZMod (p ^ (m + 1)) → OppositeFiltrationPair W.M), BaseSubmoduleZModRuleData ζ ξ →
     IsUniformLocal (fun ω b => V b ω) → ZModMatrixFinrankCondition ξ V L → ∀ (z y : WittVectorSubfieldCarrier p) (a : Unit × Fin (m + 1) → ℝ≥0),
       ∃ c : ℝ, ∀ᶠ D in atTop, ∀ x : WittVectorSubfieldCarrier p, (WittVector.frobenius)^[D + m] x = z →
-        CondSuccCondition (subgroupSub (ofFnTorUnits L D x) • ξ V (matrixFinrank y) a) (ξ V (matrixFinrank (y + z)) a) (c / (p : ℝ) ^ D)
+        ShiftClose (subgroupSub (ofFnTorUnits L D x) • ξ V (matrixFinrank y) a) (ξ V (matrixFinrank (y + z)) a) (c / (p : ℝ) ^ D)
 
 def LamSubfieldCondition_2 : Prop := PrimeNeZeroCondition_3 fun {p} _ _ {W} _ S U lam o =>
   ∀ (ξ : SubmoduleZModCarrier W (o + 1)) (ι : ℕ ↪ ℕ) (Ω : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p))
@@ -180,10 +180,10 @@ theorem lamGt_19 (faceInProof : PrimeNeZeroCondition_66) (zMod_57 : PrimeNeZeroC
     PrimeNeZeroCondition_3 fun S U lam _ => GamLamCondition S U lam := by
   intro p _ _ W _ Dg S U lam _ hU hI ok o ξ ι Ω X φ hφ hξ e z
   have odd : p ≠ 2 := by have := S.seven_le; omega
-  obtain ⟨valuationIdentity_2, subMembership⟩ := levels p W Dg S U lam o hU hI ok ξ ι Ω X φ hφ hξ e
+  obtain ⟨valuationIdentity_2, argumentInProof_508⟩ := levels p W Dg S U lam o hU hI ok ξ ι Ω X φ hφ hξ e
   have T := faceInProof p W (o + 1) _ ξ _ (isHomogeneousIdentity ι (basisVec 0 : VectorModPow p o)) (isHomogeneousIdentity ι (basisVec 1 : VectorModPow p o))
       (fun y => (X.finsuppEqAdd y).map hφ)
-    hξ.2 hξ.1.1 valuationIdentity_2 subMembership
+    hξ.2 hξ.1.1 valuationIdentity_2 argumentInProof_508
   have subfieldInProof_2 := zMod_57 p W (o + 1) _ ξ _ _ odd hξ.1.1 valuationIdentity_2 T
   obtain ⟨c, hc⟩ := product p W o _ ξ _ _ hξ.1.1 valuationIdentity_2 subfieldInProof_2 z 0 (Pi.single ((), Fin.last o) 1)
   refine ⟨c, hc.mono fun M hM x hx => ?_⟩
@@ -337,7 +337,7 @@ theorem adjoinRootIdentity_3 (D : ℕ) : adjoinRoot D (-1 : (PrimeFieldClosure p
 
 variable {W : ResidueGaussianGeometry p} {n : ℕ}
 
-theorem torUnitsEqTor (L : ZMod (p ^ n) → MatrixZModCondition W.M) (D : ℕ) (w : ZMod (p ^ n)) (u : (PrimeFieldClosure p)ˣ) :
+theorem torUnitsEqTor (L : ZMod (p ^ n) → OppositeFiltrationPair W.M) (D : ℕ) (w : ZMod (p ^ n)) (u : (PrimeFieldClosure p)ˣ) :
     subgroupSub (torUnits L D w (subfieldInProof_7 D (u : PrimeFieldClosure p))) =
       subgroupSub ((L 0).tor p D (adjoinRoot D u⁻¹)) * subgroupSub ((L (w * 2⁻¹)).tor p D (adjoinRoot D (-1))) *
         subgroupSub ((L 0).tor p D (adjoinRoot D (-1))) * subgroupSub ((L 0).tor p D (adjoinRoot D u)) := by
@@ -361,7 +361,7 @@ theorem hruleOfForall : PrimeNeZeroCondition_64 := by
     beta_reduce
     simp only [root, torUnitsEqOne, map_one, one_smul, zero_div, WittVector.teichmuller_zero, zero_mul,
         add_zero]
-    exact CondSuccCondition.reflImpl _ le_rfl
+    exact ShiftClose.reflImpl _ le_rfl
   · set u := Units.mk0 t ht
     have step := hcFilterUpwardsGt (hcFilterUpwardsGt
         (hcFilterUpwardsGt (hT 0 u y a) (hT 0 (-1) _ a))

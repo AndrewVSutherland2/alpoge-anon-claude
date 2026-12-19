@@ -13,7 +13,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.HindepSubtypeUnivEquivTheory
+namespace ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.HindepSubtypeUnivEquivTheory
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates
 
@@ -34,8 +34,8 @@ theorem mvPolynomialGt_23 {sc : UltrafilterTendstoAtTopRepData} {h η : ℝ} {σ
     (Y : FamImpl w (∀ k : σ × Fin N, ZMod (isClosedLe N Finset.univ q q' k))) {R D o d ε' : ℝ}
     (hY : ∀ Z : MixedSampleSpace → ∀ k : σ × Fin N, ZMod (isClosedLe N Finset.univ q q' k), IsUniformLocal Z →
       dist (Y.Y Z)
-          (((FamImpl.box (FamImpl.productSubmodules fun k : {k : σ × Fin N // k.1 ∈ (Finset.univ : Finset σ)} => (ζ' k.1.1 k.2).toFamImpl)
-            (FamImpl.productSubmodules fun k : {k : σ × Fin N // k.1 ∉ (Finset.univ : Finset σ)} => (J k.1.1).toFamImpl)).comapSubmodule
+          (((FamImpl.box (FamImpl.pi fun k : {k : σ × Fin N // k.1 ∈ (Finset.univ : Finset σ)} => (ζ' k.1.1 k.2).toFamImpl)
+            (FamImpl.pi fun k : {k : σ × Fin N // k.1 ∉ (Finset.univ : Finset σ)} => (J k.1.1).toFamImpl)).comap
             (zModCarrier_2 N Finset.univ q q') (bijectiveGt_2 N Finset.univ q q')).Y Z) ≤ d ∧
         w.IsHomogeneousSubalgebraCondition (Y.Y Z) R D o)
     (hd : d ≤ ε' * Real.sqrt (Fintype.card (σ × Fin N))) :
@@ -45,7 +45,7 @@ theorem mvPolynomialGt_23 {sc : UltrafilterTendstoAtTopRepData} {h η : ℝ} {σ
     Equiv.piCongrRight fun k => Equiv.cast (congrArg ZMod (hbq k))
   have hu : ∀ X : MixedSampleSpace → (∀ k : σ × Fin N, ZMod (q' k.1)), IsUniformLocal X → IsUniformLocal fun o => e.symm (X o) :=
     fun X hX => ExportDependsOnTheory.submoduleIndep hX e.symm
-  refine ⟨⟨fun p => ζ' p.1 (Finset.mem_univ p.1), fun p => hζ p.1 (Finset.mem_univ p.1), Y.comapSubmodule e.symm hu,
+  refine ⟨⟨fun p => ζ' p.1 (Finset.mem_univ p.1), fun p => hζ p.1 (Finset.mem_univ p.1), Y.comap e.symm hu,
     fun X hX => (hY _ (hu X hX)).2, fun X hX => ?_⟩⟩
   set subringInProof_16 : MixedSampleSpace → ∀ k : σ × Fin N, ZMod (isClosedLe N Finset.univ q q' k) := fun o => e.symm (X o) with insertOnePoint
   have h1 := (hY subringInProof_16 (hu X hX)).1
@@ -60,27 +60,27 @@ theorem mvPolynomialGt_23 {sc : UltrafilterTendstoAtTopRepData} {h η : ℝ} {σ
       DvdDivOfMulDvdHindepTheory.equivIdentity_44 (hbq k.1) (X o k.1), ZMod.natCast_zmod_val]
   have hempty : IsEmpty {k : σ × Fin N // k.1 ∉ (Finset.univ : Finset σ)} :=
     ⟨fun k => k.2 (Finset.mem_univ _)⟩
-  have h0 : (FamImpl.productSubmodules fun k : {k : σ × Fin N // k.1 ∉ (Finset.univ : Finset σ)} => (J k.1.1).toFamImpl).Y Z₃ = 0 := by
+  have h0 : (FamImpl.pi fun k : {k : σ × Fin N // k.1 ∉ (Finset.univ : Finset σ)} => (J k.1.1).toFamImpl).Y Z₃ = 0 := by
     change boxSum Finset.univ _ = 0
     exact ArithmeticProofFramework.ResidueGeometry.spanEqZero_3 fun i _ => (IsEmpty.false i).elim
   obtain ⟨hcoord, hindep⟩ := iffCardSubmoduleIndep.1 hIndepIff_53
   obtain ⟨𝒦, spanInProof_19, hmem, -⟩ := matrixConditionMembership hindep (x := fun k => (ζ' k.1.1 k.2).toFamImpl.Y fun o => Z₂ o k)
     fun k => ⟨matrixCondition_4 w.A.prod ((ζ' k.1.1 k.2).toFamImpl.mean _ (hcoord k)), (ζ' k.1.1 k.2).toFamImpl.fix _ (hcoord k)⟩
-  have hpi : (FamImpl.productSubmodules fun k : {k : σ × Fin N // k.1 ∈ (Finset.univ : Finset σ)} => (ζ' k.1.1 k.2).toFamImpl).Y Z₂ =
-      (FamImpl.productSubmodules fun p : σ × Fin N => (ζ' p.1 (Finset.mem_univ p.1)).toFamImpl).Y X := by
+  have hpi : (FamImpl.pi fun k : {k : σ × Fin N // k.1 ∈ (Finset.univ : Finset σ)} => (ζ' k.1.1 k.2).toFamImpl).Y Z₂ =
+      (FamImpl.pi fun p : σ × Fin N => (ζ' p.1 (Finset.mem_univ p.1)).toFamImpl).Y X := by
     change boxSum Finset.univ _ = boxSum Finset.univ _
     rw [← Finset.map_univ_equiv (Equiv.subtypeUnivEquiv (fun k : σ × Fin N => Finset.mem_univ k.1)).symm,
       IndepIsDenseTheory.spanIdentity_7 spanInProof_19 _ fun k _ => hmem _]
     refine spanIdentity fun k _ => ?_
     simp only [weierstrassCurve_31]
     rfl
-  have hkeyImpl : ((FamImpl.box (FamImpl.productSubmodules fun k : {k : σ × Fin N // k.1 ∈ (Finset.univ : Finset σ)} => (ζ' k.1.1 k.2).toFamImpl)
-      (FamImpl.productSubmodules fun k : {k : σ × Fin N // k.1 ∉ (Finset.univ : Finset σ)} => (J k.1.1).toFamImpl)).comapSubmodule
+  have hkeyImpl : ((FamImpl.box (FamImpl.pi fun k : {k : σ × Fin N // k.1 ∈ (Finset.univ : Finset σ)} => (ζ' k.1.1 k.2).toFamImpl)
+      (FamImpl.pi fun k : {k : σ × Fin N // k.1 ∉ (Finset.univ : Finset σ)} => (J k.1.1).toFamImpl)).comap
       (zModCarrier_2 N Finset.univ q q') (bijectiveGt_2 N Finset.univ q q')).Y subringInProof_16 =
-      (FamImpl.productSubmodules fun p : σ × Fin N => (ζ' p.1 (Finset.mem_univ p.1)).toFamImpl).Y X := by
-    change (FamImpl.productSubmodules _).Y Z₂ ⊞₂ (FamImpl.productSubmodules _).Y Z₃ = _
+      (FamImpl.pi fun p : σ × Fin N => (ζ' p.1 (Finset.mem_univ p.1)).toFamImpl).Y X := by
+    change (FamImpl.pi _).Y Z₂ ⊞₂ (FamImpl.pi _).Y Z₃ = _
     rw [h0, boxEqTop, hpi]
   rw [hkeyImpl] at h1
   exact le_trans h1 hd
 
-end ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.HindepSubtypeUnivEquivTheory
+end ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.HindepSubtypeUnivEquivTheory

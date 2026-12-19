@@ -105,10 +105,10 @@ theorem submoduleSubfieldSubgroupZMod : PrimeSubgroupZModCondition_2 := by
   intro p _ m g v i hv0Impl _ algebraMapInProof_147 hvImpl
   refine ⟨valueEqZero_385 g v 0 fun l hl => ?_, dFunLikeCongrFun g hvImpl,
     valueEqZero_385 g v i, fun c => ?_⟩
-  · have hAlgebraMapNeZero : l ≠ 0 := by
+  · have argumentInProof_405 : l ≠ 0 := by
       rintro rfl
       exact hl hv0Impl
-    have hmem : basisVec l ∈ PrimePowerModules.hyp (1 : stableGLModPow p m) 0 := Submodule.subset_span ⟨l, hAlgebraMapNeZero, rfl⟩
+    have hmem : basisVec l ∈ PrimePowerModules.hyp (1 : stableGLModPow p m) 0 := Submodule.subset_span ⟨l, argumentInProof_405, rfl⟩
     refine valueEqZero_338 ?_
     rw [← algebraMapInProof_147]
     exact Submodule.mem_map_of_mem hmem

@@ -44,7 +44,7 @@ theorem matrixMemO_2 {l : ℕ} (hl : 0 < l) (k : ℤ) (O : ValuationSubring ℂ)
   (O.valuation_le_one_iff _).1 ((pow_eq_one_iff_of_nonneg zero_le' (n := 32 * l ^ 2) (by positivity)).1 (by
     rw [← map_pow, matrixEqM hl, map_one])).le
 
-theorem existsCharZeroSubmodule (subIsSymm : MatrixCoreConditionCondition) (tr : FlipClosedCondition) (r : ℕ) : ∃ E : ℕ, ∀ g M m (c₀ : toLexInProof g M), 4 ∣ M → 0 < M → ∀ T₁ ∈ detEqUniv g r,
+theorem existsCharZeroSubmodule (subIsSymm : MatrixCoreConditionCondition) (tr : FlipClosedCondition) (r : ℕ) : ∃ E : ℕ, ∀ g M m (c₀ : toLexInProof g M), 4 ∣ M → 0 < M → ∀ T₁ ∈ upperLeftSiegelDomain g r,
     OptimalSubvarieties.co M T₁ (none, c₀) ≠ 0 → ∀ (σ 𝕃 : Type) [Field 𝕃] [CharZero 𝕃] (T : σ → 𝕃) (ξ : Fin m → 𝕃) (j : 𝕃 →+* ℂ)
     (x : elimAddCases g r M → Fin m) (w : 𝕃) (N X D Y : ℕ), (∀ c, j (ξ (x c)) = F.totalDegreeEqAeval (OptimalSubvarieties.co M) (none, c₀) T₁ c) → 0 < N →
     N ≤ 2 ^ X → (∀ i, HsImpl T (N * ξ i) X (2 ^ X)) → w ≠ 0 → HsImpl T w 1 1 → 0 < D →
@@ -54,8 +54,8 @@ theorem existsCharZeroSubmodule (subIsSymm : MatrixCoreConditionCondition) (tr :
   obtain ⟨e, inrLeValuation⟩ := inrLeValuation subIsSymm tr
   obtain ⟨e', gb⟩ := addBound_74 subIsSymm tr
   refine ⟨(e + e') * (r ^ 2 + 1), ?_⟩
-  rintro g M m c₀ h4 hM T₁ hT n0 σ 𝕃 _ _ T ξ j x w N X D Y hx inlInr_2 hEqInProof_56 hξ finsuppStrictBound hw D0Impl ⟨U, hU, inv⟩ hY L a y hL ha hy
-  have mvPowerSeriesDegree : j w ≠ 0 := (map_ne_zero j).2 finsuppStrictBound
+  rintro g M m c₀ h4 hM T₁ hT n0 σ 𝕃 _ _ T ξ j x w N X D Y hx inlInr_2 hEqInProof_56 hξ argumentInProof_399 hw D0Impl ⟨U, hU, inv⟩ hY L a y hL ha hy
+  have mvPowerSeriesDegree : j w ≠ 0 := (map_ne_zero j).2 argumentInProof_399
   have ja : ∀ f : MvPolynomial (Fin m) ℤ, j (aeval ξ f) = mvPolynomialInProof_8 (fun i => j (ξ i)) f := fun f =>
     MvPolynomial.comp_aeval_apply ξ j.toIntAlgHom f
   have pos : ∀ (O : ValuationSubring ℂ) {z : ℂ}, z ≠ 0 → 0 < O.valuation z := fun O z h =>

@@ -15,7 +15,7 @@ theorem boundedDegreeMembership {s : Finset ι} {f : ι → MvPolynomial σ ℤ}
   | empty => exact ⟨by simp, by simp⟩
   | cons a s m ih =>
     rw [Finset.sum_cons, Finset.card_cons, ← add_assoc]
-    exact (EffectiveElimination.fromBlocksIdentity σ σ (e + s.card) (e + s.card) _ _).2.2.2.2.2.1 (boundedDegree_75 le_self_add (h a (by simp))) (ih fun b k => h b (by simp [k]))
+    exact (EffectiveElimination.boundedPolynomialClosure σ σ (e + s.card) (e + s.card) _ _).2.2.2.2.2.1 (boundedDegree_75 le_self_add (h a (by simp))) (ih fun b k => h b (by simp [k]))
 theorem valueEqZero_7 [Fintype σ] {Q : MvPolynomial σ AlgebraicNumbersImpl} (h : Q.totalDegree ≤ e) : Q.support.card ≤ (e + 1) ^ card σ :=
   (Finset.card_le_card_of_injOn (t := Fintype.piFinset fun _ => Finset.range (e + 1)) (fun m : σ →₀ ℕ => (m : σ → ℕ))
     (fun m k => Finset.mem_coe.2 <| Fintype.mem_piFinset.2 fun i =>

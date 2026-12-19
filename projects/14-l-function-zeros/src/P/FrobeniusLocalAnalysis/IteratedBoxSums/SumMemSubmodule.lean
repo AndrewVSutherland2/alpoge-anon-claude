@@ -3,7 +3,7 @@ module
 public import P.FrobeniusLocalAnalysis.IteratedBoxSums.ToNNRealUniv
 public import P.GaloisReductionEstimates.LocalResidueTowers.PolynomialIdentity
 public import P.FrobeniusLocalAnalysis.IteratedBoxSums.LogPos
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.GeneralPosition
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.IsUniformEncoding
 
 @[expose] public section
 
@@ -11,7 +11,7 @@ noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
 namespace ArtinLSeries.LocalResolutionData.REqIsGaloisTheory_2
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ArtinLSeries.LocalImpl.ZeroEmodSubEmodTheory ExportDependsOnTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ArtinLSeries.ResidueTowers.ZeroEmodSubEmodTheory ExportDependsOnTheory
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -109,7 +109,7 @@ theorem valuationIdentityIndepIffEq (F : E.LocalLogConditionRLeTopLeData) :
   have hLU : ∀ j : Fin F.S.r, Loc fun ω => F.X.U ω j := fun j => (hPullEqCover j).1
   have hLocEqBy_12 : ∀ j : ℕ, Loc (F.X.X' j) := by
     intro j
-    refine hU.1.rootSharpMordellConjecture ?_
+    refine hU.1.of_isDeterminedBy ?_
     intro ω ω' h
     simp only [pairVariables, Prod.mk.injEq] at h
     exact redDataEq_2 F.X h.1 h.2.1 h.2.2.1 j
@@ -124,7 +124,7 @@ theorem valuationIdentityIndepIffEq (F : E.LocalLogConditionRLeTopLeData) :
     IsFixedByStabilizer.mono (E.ℛ.fix (F.X.X 0) primeFactorsInProof_6 F.topBound_2.2.2.2.2 hClosedBallMembership) (IsGaloisBigOperatorsTheory_2.injEqInProof_2 F.X)
   have cardInProof_126 := Ext.isClosedMatrixCondition E.w.toExt
   have hMatrixConditionIdentity_3 : SmulBoxSpanDisjointUnionRightData {x : E.w.W.M.F | IsPolarToInvariants x} := ⟨by
-      have h0 := matrixCondition (W := E.w.W) (Loc.rootSharpMordellConjecture hPrimrecSuccEqZero_3.1 (Z' := fun _ : MixedSampleSpace => ()) (fun _ _ _ => rfl))
+      have h0 := matrixCondition (W := E.w.W) (Loc.of_isDeterminedBy hPrimrecSuccEqZero_3.1 (Z' := fun _ : MixedSampleSpace => ()) (fun _ _ _ => rfl))
       rwa [valueEqZero_20] at h0, fun c x hx => cardInProof_126.2.2 c x hx, fun x hx y hy => cardInProof_126.2.1 x y hx hy⟩
   have hLamIdentity_31 : ∀ j : Fin F.S.r, lamInProof E.w E.sc E.matrixInProof_11 E.B F.m' (F.e j) := fun j =>
     ⟨le_trans F.hOneLeM F.natAbsLeSubgroup, F.hLe_17, E.g, E.logBound, E.hMulLeB, REqIsGaloisTheory.REqIsGaloisTheory_3.subringInProof_47 F j⟩
@@ -153,7 +153,7 @@ theorem valuationIdentityIndepIffEq (F : E.LocalLogConditionRLeTopLeData) :
         exact ih
       have pairInProof_27 := valuationIdentityKeyGt F.X k
       obtain ⟨u', hu', ihInProof_2, hRingHomIdentity_3, hkN⟩ := ArtinLSeries.LamDenseIsDenseLamData.algebraMapMemCardIdentity (h := E.w.toSubmoduleMaskElimMaskData) pairInProof_27 (F.σ k).toNNReal
-      have hu : QuantitativeImpl.QuantitativeCondition E.w.toSubmoduleMaskElimMaskData ((F.σ k).toNNReal • entropyFiltration E.w.W fun ω => F.X.U ω k) :=
+      have hu : GaloisPrimeEstimates.QuantitativeCondition E.w.toSubmoduleMaskElimMaskData ((F.σ k).toNNReal • entropyFiltration E.w.W fun ω => F.X.U ω k) :=
         ⟨(PartitionPath.F (Setoid.ker fun ω => F.X.U ω k)).dilate (F.σ k).toNNReal,
           aevalIffImpMap.scale (setoidKer (hPullEqCover k).1)
             (lt_of_le_of_ne (F.σ k).toNNReal.2 (Ne.symm (by exact_mod_cast hσ))),
@@ -193,7 +193,7 @@ theorem valuationIdentityIndepIffEq (F : E.LocalLogConditionRLeTopLeData) :
 
 end FoldrNilNodupConsTheory
 
-theorem localResolutionDataBound_4 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem localResolutionDataBound_4 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ F : E.LocalLogConditionRLeTopLeData, E.NeZeroSubmoduleCondition F.m F.r (E.Z ^ k')⁻¹ (E.coneAckMembershipNe F.v) →
       E.S.b F.B (E.S.isUnitIffEval ((REqIsGaloisTheory_2.spanUniv_9 F ⊞₂ F.spanUniv_14) ⊞₂ REqIsGaloisTheory_2.spanUniv_18 F)) - E.g.β * (E.Z ^ k)⁻¹ ≤ E.S.b F.B (E.S.isUnitIffEval (REqIsGaloisTheory_2.spanUniv_9 F ⊞₂ F.spanUniv_14)) := by
   intro k

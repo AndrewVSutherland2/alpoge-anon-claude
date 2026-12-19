@@ -6,16 +6,16 @@ namespace ProjectiveVarieties.E
 open MvPolynomial SmoothHypersurfaces.EffectiveFormImpl
 open Filter hiding map
 
-theorem NormedAddCommGroupNormedSpace_6.aevalElim (submoduleInProof_8 : AevalCondition_4) {s N : ℕ} {F : LieSubmoduleSubmoduleCondition_2 s N ℂ} (g : GL (Fin N) ℂ) (t : ∀ Y, instMulActionInProof Y F = 0 → Y = 0) (D : Derivation ℚ ℂ ℂ)
+theorem NormedAddCommGroupNormedSpace_6.aevalElim (argumentInProof_510 : AevalCondition_4) {s N : ℕ} {F : LieSubmoduleSubmoduleCondition_2 s N ℂ} (g : GL (Fin N) ℂ) (t : ∀ Y, instMulActionInProof Y F = 0 → Y = 0) (D : Derivation ℚ ℂ ℂ)
     (a1 : ∀ α, D (F.coeff α) = 0) (a2 : ∀ α, D ((aevalInProof g.val F).coeff α) = 0) : g.val.map D = 0 := by
   have totalDegreeEqElim : ∀ {F : LieSubmoduleSubmoduleCondition_2 s N ℂ}, (∀ α, D (F.coeff α) = 0) → supportMonomial_4 D F = 0 := fun {F} a =>
-    MvPolynomial.ext _ _ fun α => (((submoduleInProof_8 s N ℂ F).2.2.2.2.2.2.2.2.2 ℚ D).1 α).trans (a α)
+    MvPolynomial.ext _ _ fun α => (((argumentInProof_510 s N ℂ F).2.2.2.2.2.2.2.2.2 ℚ D).1 α).trans (a α)
   have h2 := totalDegreeEqElim a2
   have z : ∀ w : Matrix (Fin N) (Fin N) ℂ, aevalInProof w (0 : LieSubmoduleSubmoduleCondition_2 s N ℂ) = 0 := fun w => map_zero _
-  rw [((submoduleInProof_8 s N ℂ F).2.2.2.2.2.2.2.2.2 ℚ D).2.2.2 g, totalDegreeEqElim a1, z, zero_add, (submoduleInProof_8 s N ℂ F).2.2.2.2.2.2.2.1, ← Matrix.mul_assoc, Units.mul_inv,
+  rw [((argumentInProof_510 s N ℂ F).2.2.2.2.2.2.2.2.2 ℚ D).2.2.2 g, totalDegreeEqElim a1, z, zero_add, (argumentInProof_510 s N ℂ F).2.2.2.2.2.2.2.1, ← Matrix.mul_assoc, Units.mul_inv,
     Matrix.one_mul] at h2
   have h3 := congrArg (aevalInProof (g⁻¹).val) h2
-  rw [(submoduleInProof_8 s N ℂ _).2.1, Units.mul_inv, (submoduleInProof_8 s N ℂ _).1, z] at h3
+  rw [(argumentInProof_510 s N ℂ _).2.1, Units.mul_inv, (argumentInProof_510 s N ℂ _).1, z] at h3
   rw [← Matrix.mul_one (g.val.map D), ← g.inv_mul, ← Matrix.mul_assoc, t _ h3, Matrix.zero_mul]
 
 theorem atTopImpMap : CramerGeneratesSolutionsGlobalData → SizedSizedTransferSearchData → SubMonotoneRelRelMapData DetInrGtCondition := fun o e D => by

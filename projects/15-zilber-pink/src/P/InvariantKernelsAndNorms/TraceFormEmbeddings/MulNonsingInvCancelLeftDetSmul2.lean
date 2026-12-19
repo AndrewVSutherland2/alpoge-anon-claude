@@ -31,7 +31,7 @@ theorem matrixEqPow_26 (addBound_3 : F.LieSubmoduleCondition) (sp : AdelicGalois
   · exact ⟨0, fun W D ι l _ b x => (h₀ (x.mvPolynomialNeAeval b s₀)).elim⟩
   obtain ⟨⟨hDelta, hDelta_2⟩, ⟨M, d₀⟩, ⟨R, z⟩, deltaInProof_3⟩ := PureShimuraBounds.W.OfNatLeRelIndexTheory.numMemSpan Y tt s₀
   obtain ⟨⟨c1, e1⟩, ⟨c2, e2⟩, ⟨c3Impl, h⟩, ofNatCond, w⟩ := deltaInProof_3 _ (.inl rfl) h₀, deltaInProof_3 _ (.inr rfl) Y.evalIdentity_12, yMemMatrix_2 h n, matrixSubring_11 w n
-  obtain ⟨i, localPriority, i1Impl, i2Impl⟩ : ∃ i : ℕ, PureShimuraBounds.SizeBounds.RelativeInequalityAt (PureShimuraBounds.SizeBounds.subringInProof_5 (max (max ⌈q⌉₊ ⌈q⁻¹⌉₊) (3 * c1 + 3 * c2 + 1 + M + (1 + 1 + (n + R))))) (PureShimuraBounds.SizeBounds.subringInProof_5 i) 0 ∧
+  obtain ⟨i, localPriority, i1Impl, i2Impl⟩ : ∃ i : ℕ, PureShimuraBounds.SizeBounds.SizeBoundAt (PureShimuraBounds.SizeBounds.subringInProof_5 (max (max ⌈q⌉₊ ⌈q⁻¹⌉₊) (3 * c1 + 3 * c2 + 1 + M + (1 + 1 + (n + R))))) (PureShimuraBounds.SizeBounds.subringInProof_5 i) 0 ∧
     (q ≤ i ∧ q⁻¹ ≤ i) ∧ 3 * c1 + 3 * c2 + 1 + M + (1 + 1 + (n + R)) ≤ i :=
     ⟨max (max ⌈q⌉₊ ⌈q⁻¹⌉₊) _, .differentiableOnGtEval le_rfl, ⟨Nat.ceil_le.1 (by omega), Nat.ceil_le.1 (by omega)⟩, le_max_right _ _⟩
   refine ⟨i * ((3 + (c3Impl + 1) * (ofNatCond + 1)) * (n * n + n + 1)), fun W D ι l o b xl => ?_⟩
@@ -70,12 +70,12 @@ theorem matrixEqPow_26 (addBound_3 : F.LieSubmoduleCondition) (sp : AdelicGalois
   obtain ⟨x, m, polynomialMvPolynomial⟩ := h W D l _ o Λ.i dl (MulNeZeroMapMulCondition.zModIff Λ memConnectedComponentInMemMem)
   obtain ⟨P, B⟩ := w D _ x (o.mono (Nat.le_self_pow c3Impl.succ_ne_zero W)) polynomialMvPolynomial
   obtain ⟨y, m', rfl⟩ := MulNeZeroMapMulCondition.surjectiveMulVec Λ m.1 m.2
-  obtain ⟨k, mvPolynomialInProof, totalDegreeIffEval⟩ := MulNeZeroMapMulCondition.totalDegreeIffEval Λ dp w2Impl m'
+  obtain ⟨k, mvPolynomialInProof, argumentInProof_518⟩ := MulNeZeroMapMulCondition.totalDegreeIffEval Λ dp w2Impl m'
   have w1Impl := Nat.le_self_pow (by omega : 3 + (c3Impl + 1) * (ofNatCond + 1) ≠ 0) W
   have hn : H.n ≤ n := (Λ.S.hom.2.1.ge.trans (rank_le_height _)).trans o.1
   have supportEqUpdate := (metricStrictBound hn (o.2.2.2.trans w1Impl) m' fun u _ => by
     rw [Nat.cast_pow, pow_add, pow_mul, ← Nat.cast_pow W (c3Impl + 1), ← smul_mem_iff _ mvPolynomialInProof, ← MulNeZeroMapMulCondition.residueIffSub Λ u]
-    exact span_mono (Set.image_subset_iff.2 fun v a => by exact totalDegreeIffEval _ v a) (apply_mem_span_image_of_mem_span (k • (matrixInProof_4 ψ).mulVecLin)
+    exact span_mono (Set.image_subset_iff.2 fun v a => by exact argumentInProof_518 _ v a) (apply_mem_span_image_of_mem_span (k • (matrixInProof_4 ψ).mulVecLin)
       (topLeSpan B (mem_top (x := matrixInProof_4 φ *ᵥ u))))).trans
     (Nat.cast_le.2 (powBoundInProof_305 (o.2.2.2.trans w1Impl) (Nat.le_succ _)))
   replace w1Impl := w1Impl.trans (Nat.le_self_pow (n * n + n).succ_ne_zero _)
@@ -85,7 +85,7 @@ theorem matrixEqPow_26 (addBound_3 : F.LieSubmoduleCondition) (sp : AdelicGalois
     toAffinePoint _ _ (impDenIdentity detMatrix w1Impl) supportEqUpdate⟩
 theorem mulNonsingInvCancelLeftDetSmul_2 (addBound_3 : F.LieSubmoduleCondition) (sp : AdelicGaloisAction.MvPolynomialSubgroupCondition) (w : MvPolynomialTopCondition_8) (z : MatrixSubringCondition) (cn : MvPolynomialTopCondition_30) (h : MvPolynomialTopCondition_13) : SubsemiringDepMatrixCondition_6 := fun D₀ t₀ H₀ φ₀ c₀ s₀ i₀ tt S n => by
   obtain ⟨q, q0, k⟩ := S.isKillingDistinct
-  have Y : MulNeZeroMapMulCondition D₀ H₀ t₀ φ₀ ((q • isKillingDistinct H₀.L ℚ)⁻¹ * (φ₀ᵀ * isKillingDistinct D₀.L ℚ)) c₀ q := ⟨S, i₀, q0, k, mul_nonsing_inv_cancel_left _ _ (by
+  have Y : MulNeZeroMapMulCondition D₀ H₀ t₀ φ₀ ((q • killingMatrix H₀.L ℚ)⁻¹ * (φ₀ᵀ * killingMatrix D₀.L ℚ)) c₀ q := ⟨S, i₀, q0, k, mul_nonsing_inv_cancel_left _ _ (by
     rw [det_smul]; exact (mul_ne_zero (pow_ne_zero _ q0.ne') (detNeZero H₀.mem)).isUnit)⟩
   have hDelta := (PureShimuraBounds.W.OfNatLeRelIndexTheory.numMemSpan Y tt s₀).1.1
   obtain ⟨⟨c1, a⟩, ⟨c2, b⟩, c3Impl, c⟩ := matrixEqPow_26 addBound_3 sp w h Y tt s₀ n, powIffMul_2 w h cn n, matrixSubring_5 w z n

@@ -1,6 +1,6 @@
 module
 public import P.ThetaNullHeights.PDerivationLifts.PrimeCharPCondition
-public import P.ThetaNullHeights.SiegelMatrices.ComapSubmodule
+public import P.ThetaNullHeights.SiegelMatrices.Comap
 
 @[expose] public section
 

@@ -20,7 +20,7 @@ theorem comapAlgebraMap_3 : ArithmeticCondition_39 := by
     simpa only [Finset.sum_mul, smul_mul_assoc, Finset.sum_apply, Pi.smul_apply, fun j => (a j).2] using
       (hM.toValuationAlgebraMapInjRedData.polynomialIdentityEqIsLocalRing Finset.univ _ fun j _ => (a j).1).symm
   have li : LinearIndependent L fun j i => M.red i (e j * s i) := Fintype.linearIndependent_iff.2 fun l hl j => by
-    refine (algebraMapInProof_17 (b := b) (l j)).isomorphicImpl ?_
+    refine (algebraMapInProof_17 (b := b) (l j)).unique ?_
     rw [CondSuccCondition, map_zero, sub_zero]
     refine ((sumBound_8 hon).2 (fun j => algebraMap L Ω (l j)) j).trans_lt ((Finset.sup_lt_iff (by simp)).2 fun i _ => ?_)
     exact (hM.polynomialIdentityEqZero i _ (comb l i).1).1 ((comb l i).2.trans (congrFun hl i))

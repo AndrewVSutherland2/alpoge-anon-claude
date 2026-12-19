@@ -4,7 +4,7 @@ section
 
 open scoped BigOperators
 noncomputable section
-namespace Arithmetic.E.ConstantHAbcStatementCondition
+namespace Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial
 
 section generic
@@ -165,7 +165,7 @@ theorem haveICharP_3 : MvPolynomialPrimeCondition_4 := by
     exact hx _
   exact submoduleDepEqPow (hx _) hT (hx _) hV hB a G
 
-end Arithmetic.E.ConstantHAbcStatementCondition
+end Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 
 end
 
@@ -175,7 +175,7 @@ section
 
 open scoped BigOperators
 noncomputable section
-namespace Arithmetic.E.ConstantHAbcStatementCondition
+namespace Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial
 
 section
@@ -409,7 +409,7 @@ theorem exa : PrimeSubmoduleCondition := by
   · exact submoduleDepIffSubmodule p K n k hn τ F E
   · exact supportMonomialEqG p K n k hn τ N hG
 
-end Arithmetic.E.ConstantHAbcStatementCondition
+end Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 
 end
 

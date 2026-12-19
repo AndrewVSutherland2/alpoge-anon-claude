@@ -5,7 +5,7 @@ public import P.GaloisPrimeEstimates.ParameterInequalities.ParWidthFactorialBoun
 @[expose] public section
 
 open scoped NNReal BigOperators
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -48,4 +48,4 @@ theorem GenusTailGtCondition.spanUniv_17 (w : PairMemDomUpperData L) {sc sc' : U
   rw [e]
   exact hP X hX
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

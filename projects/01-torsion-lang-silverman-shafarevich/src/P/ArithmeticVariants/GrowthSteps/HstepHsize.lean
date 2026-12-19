@@ -110,7 +110,7 @@ theorem totalDegreeIdentity_6 {γ ι S : Type} {s : ℕ} [CommRing S] (c : γ �
   rw [← key]
   ring
 
-theorem hstepHsize_4 (hJImpl : NumberFieldRelativeInequalityAt_3) (hS : NumberFieldRelativeInequalityAt_5) (hP : MvPolynomialCardCondition_29) : HeightTransferCondition_2 := by
+theorem hstepHsize_4 (hJImpl : NumberFieldEtalePointTangentFrames_3) (hS : NumberFieldEtalePointTangentFrames_5) (hP : MvPolynomialCardCondition_29) : HeightTransferCondition_2 := by
   intro injectiveAlgebraMap_25 a G G' hstepImpl diteEqLeftOfEqTrue numInProof_6 leMaxRight hInv σ _ _ r 𝓛 g x V A ρ ha hρ hsize isIntegralInProof_181 t
   let z₀ : Arithmetic.V.PointImpl ℚ ℚ := ⟨⊤, (⊤ : Subring ℚ).subtype⟩
   have hvalImpl : z₀.val ∘ 𝓛.c = 𝓛.c := funext fun k => by simp [Arithmetic.V.PointImpl.val, z₀]
@@ -252,7 +252,7 @@ theorem hstepHsize_4 (hJImpl : NumberFieldRelativeInequalityAt_3) (hS : NumberFi
       left
       have hiTImpl : i ∉ T := by
         rw [hT, Finset.mem_map]; rintro ⟨b, -, hb'⟩; exact hi ⟨b, hb'⟩
-      have rEqZero : aeval (Sum.elim (algebraMap ℚ K' ∘ c') x') (rename (Sum.map j id) (matrixCard 𝓛 i)) = 0 := by
+      have argumentInProof_438 : aeval (Sum.elim (algebraMap ℚ K' ∘ c') x') (rename (Sum.map j id) (matrixCard 𝓛 i)) = 0 := by
         rw [aeval_rename]
         have heq : Sum.elim (algebraMap ℚ K' ∘ c') x' ∘ Sum.map j id = Sum.elim (algebraMap ℚ K' ∘ 𝓛.c) x' := by
           funext l; rcases l with k | l
@@ -261,7 +261,7 @@ theorem hstepHsize_4 (hJImpl : NumberFieldRelativeInequalityAt_3) (hS : NumberFi
         rw [heq]; exact hzeroImpl i hiTImpl
       have hgen : evalDerivation (algebraMap ℚ K' ∘ c') (x' ∘ vEqAlgebraicIndependent 𝓛) sumSubtypeAddSumSubtype
           (domainGtForm B A₂ (rename (Sum.map j id) (matrixCard 𝓛 i))) = 0 := by
-        rw [mvPolynomialIdentity_73 _ _ _ _ _ _ hB0, hgenericImage, rEqZero, mul_zero]
+        rw [mvPolynomialIdentity_73 _ _ _ _ _ _ hB0, hgenericImage, argumentInProof_438, mul_zero]
       have h := algebraMapEqZero_22 c' hAlgebraicIndependentIdentity_2 hmonImpl hminImpl hPolynomialGtAlgebraMap hgen t' θ hAlgebraMapIdentity_22
       rw [totalDegreeIdentity_6 _ _ _ _ _ _ hBuImpl, hAlgebraMapGt] at h
       exact (hBuImpl.pow _).mul_right_eq_zero.1 h

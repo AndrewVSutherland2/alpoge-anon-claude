@@ -31,8 +31,8 @@ theorem mvPolynomialRec_2 [mulIdentity s n 0] {f g : Fin n → ℂ} (h : ∀ i, 
   isAlgClosedIsLocalRing r1 (fun u t => t - ∑ i, u.1 i * u.2 i) (recInProof_6 (recInProof_5 h) (recInProof_5 h')) (sub_self _) ⟨∑ i, f i * g i + 1, by simp⟩
 theorem filterUpwardsCastInv [mulIdentity s n 0] (a2 : ∀ x, A 2 x ≤ s.F x) {J Y : FlipCondition n ℂ} (h : ∀ i j, SubmoduleMatrixCondition ℂ (s.mvPolynomialInProof_3 k) z (J i j)) (e : J * Y = 1) (i j)
     (l : 9 ≤ k := by omega) : SubmoduleMatrixCondition ℂ (s.mvPolynomialInProof_3 (k + 2)) z (Y i j) :=
-  s.succImpl (k + 1) ▸ r1 _ (FlipCondition n ℂ) _ (s.factorialBoundIdentity _) (subgroupEquivEval s _ _) (subgroupEquivEval s _ _) z J _ (impAevalIff (fun p => h p.1 p.2.1 p.2.2) s.up) (impAevalIff (fun _ => ((ForAllDataInProof.intermediateFieldInProof_10
-    ((σ → ℂ) × FlipCondition n ℂ) (FlipCondition n ℂ) _ (s.factorialBoundIdentity k) (subgroupEquivEval s _ _) (subgroupEquivEval s _ _) (fun _ p => p.1.2 * p.2 = 1) (aMembership_2 s k) () (z, J) Y e).2 (Set.Subsingleton.countable
+  s.succImpl (k + 1) ▸ r1 _ (FlipCondition n ℂ) _ (s.factorialBoundIdentity _) (le_seq_of_le s _ _) (le_seq_of_le s _ _) z J _ (impAevalIff (fun p => h p.1 p.2.1 p.2.2) s.up) (impAevalIff (fun _ => ((ForAllDataInProof.intermediateFieldInProof_10
+    ((σ → ℂ) × FlipCondition n ℂ) (FlipCondition n ℂ) _ (s.factorialBoundIdentity k) (le_seq_of_le s _ _) (le_seq_of_le s _ _) (fun _ p => p.1.2 * p.2 = 1) (aMembership_2 s k) () (z, J) Y e).2 (Set.Subsingleton.countable
       fun _ p _ q => (inv_eq_right_inv p).symm.trans (inv_eq_right_inv q))).1 (i, j, ())) ((a2 _).trans_eq (s.succImpl k).symm))
 theorem mvPolynomialSubSelf [mulIdentity s n 0] (n0 : 0 < n) (h : SubmoduleMatrixCondition ℂ (s.mvPolynomialInProof_3 k) z (c ^ n)) (l : 9 ≤ k := by omega) : SubmoduleMatrixCondition ℂ (s.mvPolynomialInProof_3 (k + 1)) z c :=
   isAlgClosedIsLocalRing r1 (fun u t => t ^ n - u) h (sub_self _) ((eq_or_ne c 0).elim (fun e => ⟨1, by simp [e, n0.ne']⟩) fun e => ⟨0, by simp [e, n0.ne']⟩)

@@ -77,17 +77,17 @@ theorem hNNInProof {p q : FieldPointAbsoluteValueStrictData L t → Prop} (h : C
   let ⟨a, h0, ha⟩ := h
   ⟨a, h0, fun b hb => hpq b (ha b hb)⟩
 
-theorem inductionOnEmptyMem_2 (aevalEqZero : BothOffVData L t) {ι : Type} (s : Finset ι) {p : ι → FieldPointAbsoluteValueStrictData L t → Prop}
+theorem inductionOnEmptyMem_2 (argumentInProof_447 : BothOffVData L t) {ι : Type} (s : Finset ι) {p : ι → FieldPointAbsoluteValueStrictData L t → Prop}
     (h : ∀ i ∈ s, CharZeroIsHomogeneousCondition (p i)) : CharZeroIsHomogeneousCondition fun b => ∀ i ∈ s, p i b := by
   induction s using Finset.induction_on with
   | empty => exact ⟨1, one_ne_zero, by simp⟩
   | insert i s _ ih =>
-    exact hNNInProof (aevalEqZero.both _ _ (h i (by simp)) (ih fun j hj => h j (by simp [hj]))) fun b hb => by
+    exact hNNInProof (argumentInProof_447.both _ _ (h i (by simp)) (ih fun j hj => h j (by simp [hj]))) fun b hb => by
       simpa using hb
 
-theorem oneNeZeroMem (aevalEqZero : BothOffVData L t) (s : Finset Ω) :
+theorem oneNeZeroMem (argumentInProof_447 : BothOffVData L t) (s : Finset Ω) :
     CharZeroIsHomogeneousCondition fun b : FieldPointAbsoluteValueStrictData L t => ∀ a ∈ s, b.1 a ≤ 1 ∧ (a ≠ 0 → b.1 a = 1) :=
-  inductionOnEmptyMem_2 aevalEqZero s fun a _ => by
+  inductionOnEmptyMem_2 argumentInProof_447 s fun a _ => by
     by_cases h : a = 0
     · exact ⟨1, one_ne_zero, by simp [h]⟩
     · exact ⟨a, h, fun b hb => ⟨hb.le, fun _ => hb⟩⟩
@@ -104,7 +104,7 @@ def finitePlaceLeInfinitePlace {N N' : GenElimCondition L t} (h : N.1 ≤ N'.1) 
 
 theorem arithmeticEq {N N' : GenElimCondition L t} (h : N.1 ≤ N'.1) (γ : Ω ≃ₐ[N'.1] Ω) (a : Ω) : finitePlaceLeInfinitePlace h γ a = γ a := rfl
 
-theorem submoduleEqDep (aevalEqZero : BothOffVData L t) {ι : Type} (s : Finset ι) (N : ι → GenElimCondition L t) (N₀ : GenElimCondition L t)
+theorem submoduleEqDep (argumentInProof_447 : BothOffVData L t) {ι : Type} (s : Finset ι) (N : ι → GenElimCondition L t) (N₀ : GenElimCondition L t)
     (A : Finset Ω) : ∃ N' : GenElimCondition L t, N₀.1 ≤ N'.1 ∧ (∀ i ∈ s, (N i).1 ≤ N'.1) ∧ (∀ a ∈ A, a ∈ N'.1) ∧
       IsGalois L⟮t⟯ N'.1 := by
   have : ∃ N₁ : GenElimCondition L t, N₀.1 ≤ N₁.1 ∧ ∀ i ∈ s, (N i).1 ≤ N₁.1 := by
@@ -119,7 +119,7 @@ theorem submoduleEqDep (aevalEqZero : BothOffVData L t) {ι : Type} (s : Finset 
       · exact le_sup_right
       · exact (h1 j hj).trans le_sup_left
   obtain ⟨N₁, h0, h1⟩ := this
-  obtain ⟨N', h2, h3, h4⟩ := aevalEqZero.level N₁ A
+  obtain ⟨N', h2, h3, h4⟩ := argumentInProof_447.level N₁ A
   exact ⟨N', h0.trans h2, fun i hi => (h1 i hi).trans h2, h3, h4⟩
 
 def toFunMatrixZMod {ρ : ℕ} (κ : Fin ρ → Ω) : submoduleAddSubmonoid F ρ →ₗ[F] F × F where

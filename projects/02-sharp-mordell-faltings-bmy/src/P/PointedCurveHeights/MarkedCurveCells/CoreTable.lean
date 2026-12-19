@@ -8,24 +8,24 @@ open Cone
 
 variable {g n : ℕ}
 
-private lemma isUnitGenus (L : Type) [Field L] [CharZero L] (g : ℕ) : IsUnit (GenusImpl.small g : L) :=
+private lemma isUnitGenus (L : Type) [Field L] [CharZero L] (g : ℕ) : IsUnit (PointedCurveNormalForms.small g : L) :=
   IsUnit.mk0 _ (Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero _))
 
 private lemma isUnitGenus_3 {L : Type} [Field L] {O : ValuationSubring L}
-    (h : O.valuation (GenusImpl.small g : L) = 1) : IsUnit (GenusImpl.small g : O) :=
+    (h : O.valuation (PointedCurveNormalForms.small g : L) = 1) : IsUnit (PointedCurveNormalForms.small g : O) :=
   (O.valuation_eq_one_iff _).2 (by simpa using h)
 
 private lemma isUnitGenus_2 {L : Type} [Field L] [CharZero L] {O : ValuationSubring L}
-    (h : ∀ c : ℚ, (c : L) ∈ O) : IsUnit (GenusImpl.small g : O) := by
-  have hNeInProof : (GenusImpl.small g : L) ≠ 0 := (isUnitGenus L g).ne_zero
-  refine isUnit_iff_exists_inv.2 ⟨⟨(GenusImpl.small g : L)⁻¹, by simpa using h (GenusImpl.small g : ℚ)⁻¹⟩, Subtype.ext ?_⟩
+    (h : ∀ c : ℚ, (c : L) ∈ O) : IsUnit (PointedCurveNormalForms.small g : O) := by
+  have hNeInProof : (PointedCurveNormalForms.small g : L) ≠ 0 := (isUnitGenus L g).ne_zero
+  refine isUnit_iff_exists_inv.2 ⟨⟨(PointedCurveNormalForms.small g : L)⁻¹, by simpa using h (PointedCurveNormalForms.small g : ℚ)⁻¹⟩, Subtype.ext ?_⟩
   simp [hNeInProof]
 
-private lemma arithmeticGeneratorsConditionEq {R R' : Type} [CommRing R] [CommRing R'] (C : GenusImpl.MvPolynomialPolynomialConstBallData R g) (ρ : R →+* R') (j : ℕ) (w : ℤ) :
+private lemma arithmeticGeneratorsConditionEq {R R' : Type} [CommRing R] [CommRing R'] (C : PointedCurveNormalForms.MvPolynomialPolynomialConstBallData R g) (ρ : R →+* R') (j : ℕ) (w : ℤ) :
     (C.map ρ).c j w = ρ (C.c j w) :=
   rfl
 
-private lemma cIdentity_18 {R : Type} [CommRing R] {C C' : GenusImpl.MvPolynomialPolynomialConstBallData R g} (hg : C.cardLeDistBound = C'.cardLeDistBound)
+private lemma cIdentity_18 {R : Type} [CommRing R] {C C' : PointedCurveNormalForms.MvPolynomialPolynomialConstBallData R g} (hg : C.cardLeDistBound = C'.cardLeDistBound)
     (hc : ∀ j w, C.c j w = C'.c j w) : C = C' := by
   cases C
   cases C'
@@ -34,11 +34,11 @@ private lemma cIdentity_18 {R : Type} [CommRing R] {C C' : GenusImpl.MvPolynomia
   congr
   funext j
   ext n
-  simpa [GenusImpl.MvPolynomialPolynomialConstBallData.c] using hc j (n + j)
+  simpa [PointedCurveNormalForms.MvPolynomialPolynomialConstBallData.c] using hc j (n + j)
 
 private lemma cIdentity_57 {R R' : Type} [CommRing R] [CommRing R'] {ρ : R →+* R'}
-    (hρ : Function.Injective ρ) {C C' : GenusImpl.MvPolynomialPolynomialConstBallData R g} (h : C.map ρ = C'.map ρ) : C = C' := by
-  have hg : C.cardLeDistBound = C'.cardLeDistBound := by simpa [GenusImpl.MvPolynomialPolynomialConstBallData.map] using congrArg GenusImpl.MvPolynomialPolynomialConstBallData.cardLeDistBound h
+    (hρ : Function.Injective ρ) {C C' : PointedCurveNormalForms.MvPolynomialPolynomialConstBallData R g} (h : C.map ρ = C'.map ρ) : C = C' := by
+  have hg : C.cardLeDistBound = C'.cardLeDistBound := by simpa [PointedCurveNormalForms.MvPolynomialPolynomialConstBallData.map] using congrArg PointedCurveNormalForms.MvPolynomialPolynomialConstBallData.cardLeDistBound h
   exact cIdentity_18 hg fun j w => hρ (by rw [← arithmeticGeneratorsConditionEq, ← arithmeticGeneratorsConditionEq, h])
 
 private lemma injectiveRingHom {R R' : Type} [CommRing R] [CommRing R'] {ρ : R →+* R'} (hρ : Function.Injective ρ)
@@ -57,11 +57,11 @@ private lemma evalIdentityIdentity_4 {R R' : Type} [CommRing R] [CommRing R'] (M
     (M.map ρ).evalIdentity_2 p = ρ (M.evalIdentity_2 p) := by
   rcases p with ⟨j, w⟩ | ⟨i, k⟩ <;> rfl
 
-private lemma subsemiringDepAlgEquiv (cells : GenusImpl.NormalForms.TopIntSmulSubData) {R : Type} [CommRing R] (C : GenusImpl.MvPolynomialPolynomialConstBallData R g) :
+private lemma subsemiringDepAlgEquiv (cells : PointedCurveNormalForms.NormalForms.TopIntSmulSubData) {R : Type} [CommRing R] (C : PointedCurveNormalForms.MvPolynomialPolynomialConstBallData R g) :
     C.subsemiringDep C 1 AlgEquiv.refl :=
   ⟨(cells.rootIff.genusInProof_2 R).1, by rw [AlgEquiv.refl_toAlgHom, Subalgebra.map_id]⟩
 
-private lemma subsemiringDep_26 (cells : GenusImpl.NormalForms.TopIntSmulSubData) {R : Type} [CommRing R] {C D D' : GenusImpl.MvPolynomialPolynomialConstBallData R g}
+private lemma subsemiringDep_26 (cells : PointedCurveNormalForms.NormalForms.TopIntSmulSubData) {R : Type} [CommRing R] {C D D' : PointedCurveNormalForms.MvPolynomialPolynomialConstBallData R g}
     {Φ Ψ : R⸨X⸩ ≃ₐ[R] R⸨X⸩} (h : C.subsemiringDep D 1 Φ) (h' : C.subsemiringDep D' 1 Ψ) : D.subsemiringDep D' 1 (Φ.symm.trans Ψ) := by
   have hc := ((cells.rootIff.genusInProof_2 R).2 1).2 Φ h.1
   have hc' := ((cells.rootIff.genusInProof_2 R).2 1⁻¹).2 Φ.symm hc.1
@@ -75,30 +75,30 @@ private lemma oneGt_7 {R : Type} [CommRing R] {M : CellData R g n} (h : M.IsSmoo
     M.toMvPolynomialPolynomialConstBallData.IsAlgClosedCondition fun _ : Unit => 1 := fun L _ _ ρ =>
   ⟨fun _ => ((h L ρ).1 ⟨(), by simp⟩).1, fun _ => ⟨(), by simp⟩⟩
 
-private lemma hahnSeriesSingle (cells : GenusImpl.NormalForms.TopIntSmulSubData) (tableInProof : IsAdmissibleSubsemiringDepCondition) {L : Type} [Field L] [CharZero L]
-    {M : CellData L g n} {S : Finset ℕ} (hg : 0 < g) (hM : M.IsFormImpl S) : M.SmoothMatrixMembershipCondition S 0 M := by
+private lemma hahnSeriesSingle (cells : PointedCurveNormalForms.NormalForms.TopIntSmulSubData) (tableInProof : IsAdmissibleSubsemiringDepCondition) {L : Type} [Field L] [CharZero L]
+    {M : CellData L g n} {S : Finset ℕ} (hg : 0 < g) (hM : M.IsNormalForm S) : M.SmoothMatrixMembershipCondition S 0 M := by
   obtain ⟨⟨hV, hE, hN, hS⟩, hMV⟩ := hM
   have hfnImpl : M.instMulIdentityCard (0 : Fin (2 * g) → L) = HahnSeries.single (-(2 * g : ℕ) : ℤ) 1 := by
-    simp only [GenusImpl.MvPolynomialPolynomialConstBallData.instMulIdentityCard, Pi.zero_apply, zero_smul, Finset.sum_const_zero, add_zero]
+    simp only [PointedCurveNormalForms.MvPolynomialPolynomialConstBallData.instMulIdentityCard, Pi.zero_apply, zero_smul, Finset.sum_const_zero, add_zero]
     exact hN.1
   refine ⟨⟨⟨fun _ _ => rfl, hV, hS, AlgEquiv.refl, subsemiringDepAlgEquiv cells M.toMvPolynomialPolynomialConstBallData, hfnImpl⟩, hN,
     (cells.normalForm L g M.toMvPolynomialPolynomialConstBallData hg (isUnitGenus L g) hV hE).1⟩, hMV, AlgEquiv.refl,
     (tableInProof L g n M hg hMV).1, hfnImpl⟩
 
-private lemma iffNotNotCardEqZero (cells : GenusImpl.NormalForms.TopIntSmulSubData) (nestedInProof_4 : GenusImpl.ScaleAlgebraMapCondition) {L : Type} [Field L]
-    {D : GenusImpl.MvPolynomialPolynomialConstBallData L g} (hg : 0 < g) (hD : D.IsAdmissibleImpl) (hδ : D.IsAlgClosedCondition fun _ : Unit => 1) : ¬ D.notInPrime := fun hb =>
+private lemma iffNotNotCardEqZero (cells : PointedCurveNormalForms.NormalForms.TopIntSmulSubData) (nestedInProof_4 : PointedCurveNormalForms.ScaleAlgebraMapCondition) {L : Type} [Field L]
+    {D : PointedCurveNormalForms.MvPolynomialPolynomialConstBallData L g} (hg : 0 < g) (hD : D.IsAdmissibleImpl) (hδ : D.IsAlgClosedCondition fun _ : Unit => 1) : ¬ D.notInPrime := fun hb =>
   (nestedInProof_4 L g D D hg hD).2.2 hδ L (RingHom.id L) ((cells.constantInProof L g D hg hD).2.2.2 L (RingHom.id L) hb)
 
-private lemma valuationLtOne_75 (maximal : GenusImpl.AlgHomFilterCondition) (nestedInProof_4 : GenusImpl.ScaleAlgebraMapCondition) {L : Type} [Field L]
-    {O : ValuationSubring L} (hg : 0 < g) (hs : IsUnit (GenusImpl.small g : O)) {D₀ : GenusImpl.MvPolynomialPolynomialConstBallData O g}
-    {D' : GenusImpl.MvPolynomialPolynomialConstBallData L g} {Φ : L⸨X⸩ ≃ₐ[L] L⸨X⸩} (h₀ : D₀.IsAdmissibleImpl) (hδ : D₀.IsAlgClosedCondition fun _ : Unit => 1)
+private lemma valuationLtOne_75 (maximal : PointedCurveNormalForms.AlgHomFilterCondition) (nestedInProof_4 : PointedCurveNormalForms.ScaleAlgebraMapCondition) {L : Type} [Field L]
+    {O : ValuationSubring L} (hg : 0 < g) (hs : IsUnit (PointedCurveNormalForms.small g : O)) {D₀ : PointedCurveNormalForms.MvPolynomialPolynomialConstBallData O g}
+    {D' : PointedCurveNormalForms.MvPolynomialPolynomialConstBallData L g} {Φ : L⸨X⸩ ≃ₐ[L] L⸨X⸩} (h₀ : D₀.IsAdmissibleImpl) (hδ : D₀.IsAlgClosedCondition fun _ : Unit => 1)
     (hV : D'.IsAdmissibleImpl) (hN : D'.SubMatrixLowRelEqCases) (hiso : (D₀.map O.subtype).subsemiringDep D' 1 Φ) :
-    ∃ q ∈ GenusImpl.icc_3 g, ¬ O.valuation (D'.c q.1 q.2) < 1 := by
+    ∃ q ∈ PointedCurveNormalForms.icc_3 g, ¬ O.valuation (D'.c q.1 q.2) < 1 := by
   by_contra h
   push Not at h
   exact (nestedInProof_4 O g D₀ D₀ hg h₀).2.2 hδ _ (IsLocalRing.residue O) (maximal L O g D₀ D' Φ hg hs h₀ hV hN hiso h)
 
-private lemma hNCells (cells : GenusImpl.NormalForms.TopIntSmulSubData) {R : Type} [CommRing R] {M M' : CellData R g n} {μ : Rˣ}
+private lemma hNCells (cells : PointedCurveNormalForms.NormalForms.TopIntSmulSubData) {R : Type} [CommRing R] {M M' : CellData R g n} {μ : Rˣ}
     (hV : M.toMvPolynomialPolynomialConstBallData.IsAdmissibleImpl) (hN : M.SubMatrixLowRelEqCases) (h : M.OrderTacticData μ M') : M'.SubMatrixLowRelEqCases := by
   obtain ⟨C', -, -, hscImpl, -, -, -, hN', -⟩ := (cells.rootIff.genusInProof R g M.toMvPolynomialPolynomialConstBallData hV).2.2.2.2.1 μ
   have hC : M'.toMvPolynomialPolynomialConstBallData = C' := cIdentity_18 (h.1.trans hscImpl.1.symm) fun j w => by
@@ -114,7 +114,7 @@ private lemma expBoundLePow {p : CardCarrier n} (hp : p ∈ rangeIccInProof g n)
   have h2 : 4 * g + 2 ≤ (4 * g + 2) ^ 2 := Nat.le_self_pow (by norm_num) _
   rcases p with ⟨j, w⟩ | ⟨i, k⟩
   · rw [rangeIccInProof, Finset.inl_mem_disjSum] at hp
-    simp only [GenusImpl.rangeIccInProof, Finset.mem_product, Finset.mem_range, Finset.mem_Icc] at hp
+    simp only [PointedCurveNormalForms.rangeIccInProof, Finset.mem_product, Finset.mem_range, Finset.mem_Icc] at hp
     have h3 : (4 * (g : ℤ) + 2) ^ 2 = (((4 * g + 2) ^ 2 : ℕ) : ℤ) := by push_cast; ring
     rw [h3] at hp
     simp only [CardCarrier.expBound, Sum.elim_inl]
@@ -128,7 +128,7 @@ private lemma expBoundLePow {p : CardCarrier n} (hp : p ∈ rangeIccInProof g n)
 private lemma logPos_5 (hg : 0 < g) {p : CardCarrier n} (hp : p ∈ icc_3 g n) : 0 < p.expBound := by
   rcases p with ⟨j, w⟩ | ⟨i, k⟩
   · rw [icc_3, Finset.inl_mem_disjSum] at hp
-    simp only [GenusImpl.icc_3, Finset.mem_product, Finset.mem_Icc] at hp
+    simp only [PointedCurveNormalForms.icc_3, Finset.mem_product, Finset.mem_Icc] at hp
     simp only [CardCarrier.expBound, Sum.elim_inl]
     omega
   · rw [icc_3, Finset.inr_mem_disjSum] at hp
@@ -137,10 +137,10 @@ private lemma logPos_5 (hg : 0 < g) {p : CardCarrier n} (hp : p ∈ icc_3 g n) :
     omega
 
 private lemma existsIsAlgClosedSubring {S₀ : Finset ℕ} {Q : System} {co : Fin Q.N → CardCarrier n} {cell : Fin Q.r → Finset ℕ}
-    (hQ : DenMinpolyCondition g n S₀ Q co cell) {q : ℕ × ℤ} (hq : q ∈ GenusImpl.icc_3 g) : ∃ p ∈ Q.metricStrictBound, co p = Sum.inl q := by
+    (hQ : DenMinpolyCondition g n S₀ Q co cell) {q : ℕ × ℤ} (hq : q ∈ PointedCurveNormalForms.icc_3 g) : ∃ p ∈ Q.metricStrictBound, co p = Sum.inl q := by
   have hq' : (Sum.inl q : CardCarrier n) ∈ rangeIccInProof g n := by
     rw [rangeIccInProof, Finset.inl_mem_disjSum]
-    simp only [GenusImpl.icc_3, GenusImpl.rangeIccInProof, Finset.mem_product, Finset.mem_Icc, Finset.mem_range] at hq ⊢
+    simp only [PointedCurveNormalForms.icc_3, PointedCurveNormalForms.rangeIccInProof, Finset.mem_product, Finset.mem_Icc, Finset.mem_range] at hq ⊢
     omega
   have hr : (Sum.inl q : CardCarrier n) ∈ Set.range co := by
     rw [hQ.box.1]
@@ -163,7 +163,7 @@ theorem coreTable : ArithmeticGeneratorsCondition_28 := by
     · rw [hQ.addLtCard.1]
       exact Nat.factorial_pos _
     · rw [hwt] at hp ⊢
-      rw [hQ.addLtCard.1, GenusImpl.small, ← Int.natAbs_dvd]
+      rw [hQ.addLtCard.1, PointedCurveNormalForms.small, ← Int.natAbs_dvd]
       exact Int.natCast_dvd_natCast.mpr (Nat.dvd_factorial (Int.natAbs_pos.mpr hp) (expBoundLePow (hcell p)))
     · rw [hwt]
       exact logPos_5 hg ((hQ.box.2.2 p).1 hp)
@@ -184,10 +184,10 @@ theorem coreTable : ArithmeticGeneratorsCondition_28 := by
         · exact Or.inl (hM.1.2.1 _ _ h)
         · by_cases hj : j ∈ M.cardLeDistBound
           · left
-            simp [GenusImpl.MvPolynomialPolynomialConstBallData.c, hM.1.1.zero _ hj]
+            simp [PointedCurveNormalForms.MvPolynomialPolynomialConstBallData.c, hM.1.1.zero _ hj]
           · right
             refine ⟨h, ?_⟩
-            rw [GenusImpl.MvPolynomialPolynomialConstBallData.c, h, zero_sub]
+            rw [PointedCurveNormalForms.MvPolynomialPolynomialConstBallData.c, h, zero_sub]
             simpa using hM.1.1.mvPolynomialEqCoeff _ hj _ hj
       · have hk := hcell p
         rw [hcoImpl, rangeIccInProof, Finset.inr_mem_disjSum] at hk
@@ -213,7 +213,7 @@ theorem coreTable : ArithmeticGeneratorsCondition_28 := by
       have hcoImpl : M'.evalIdentity_2 ∘ co = Q.evalIff μ (M.evalIdentity_2 ∘ co) := by
         funext p
         simp only [Function.comp_apply, System.evalIff, hscImpl.2, hwt, Units.val_zpow_eq_zpow_val, Units.val_mk0]
-      have hIsFormEqHform_2 : M'.IsFormImpl S₀ := hform S₀ hM
+      have hIsFormEqHform_2 : M'.IsNormalForm S₀ := hform S₀ hM
       have hINeRange : M'.IsSmoothIsSaturatedCondition := (hframesInProof.2.2.2.1 M' _ Φ hIsAdmissibleIdentity_2 hiso).2.1 hgood
       refine ⟨hcoImpl ▸ ((table g n S₀ Q co cell hg hQ L).1 M' hIsFormEqHform_2).1.2 hINeRange, fun z hz => ?_⟩
       obtain ⟨b, D, hD, hz⟩ := (hQ.formsImpl L M hM z).1 hz
@@ -231,7 +231,7 @@ theorem coreTable : ArithmeticGeneratorsCondition_28 := by
     obtain ⟨M, hM, rfl⟩ := (hQ.point L x).1 hx.1
     obtain ⟨b, D, hD, hz2⟩ := (hQ.formsImpl L M hM z).1 hz
     rw [hQ.addLtCard.1] at hW
-    have hs : IsUnit (GenusImpl.small g : O) := isUnitGenus_3 hW
+    have hs : IsUnit (PointedCurveNormalForms.small g : O) := isUnitGenus_3 hW
     have hMem_2 : ∀ p, D.evalIdentity_2 (co p) ∈ O := fun p => by
       have h := hO p
       rw [← hz2] at h
@@ -288,7 +288,7 @@ theorem coreTable : ArithmeticGeneratorsCondition_28 := by
     obtain ⟨M, hM, rfl⟩ := (hQ.point L x).1 hx.1
     obtain ⟨b, D, hD, hz2⟩ := (hQ.formsImpl L M hM z).1 hz
     obtain ⟨b', D', hD', hLogEqBy_12⟩ := (hQ.formsImpl L M hM z').1 hz'
-    have hs : IsUnit (GenusImpl.small g : O) := isUnitGenus_2 hValuationIff_3
+    have hs : IsUnit (PointedCurveNormalForms.small g : O) := isUnitGenus_2 hValuationIff_3
     have hMem_2 : ∀ p, D.evalIdentity_2 (co p) ∈ O := fun p => by
       have h := hO p
       rw [← hz2] at h

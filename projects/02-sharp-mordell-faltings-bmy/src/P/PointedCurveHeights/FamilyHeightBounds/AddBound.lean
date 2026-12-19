@@ -5,7 +5,7 @@ noncomputable section
 namespace Arithmetic.SmoothCurve
 open MilnorWood Module NumberField Polynomial
 
-theorem degSum {G G' : ℕ → ℕ} (fin : FiniteBad) (uniformMordellCountSharpEqRoot : PerfectFieldPairCondition) (le : ∀ s, G' s ≤ G s)
+theorem degSum {G G' : ℕ → ℕ} (fin : FiniteBad) (argumentInProof_166 : PerfectFieldPairCondition) (le : ∀ s, G' s ≤ G s)
     (lines : ∀ s : ℕ, ∀ n ≤ s, LineHeightWith n s (1 + 1 / (s + 1)) (1 + 1 / (s + 1)) (G s))
     (baseIdealMembership : ∀ s g n : ℕ, 0 < g → g + n ≤ s → PairHeightAt g n s (1 / (s + 1)) (G' s)) : DiscMordell G := by
   intro s F _ _ P deg sum
@@ -17,7 +17,7 @@ theorem degSum {G G' : ℕ → ℕ} (fin : FiniteBad) (uniformMordellCountSharpE
   have good := (finEqFinrank (fin F P) 0 0).1
   refine ⟨fun E _ _ _ u f n α hu hf => ?_, fun j I pos hj hI => ?_⟩
   · have card : n = P.degree := by
-      rw [← (((uniformMordellCountSharpEqRoot F).1 P).2 u f hu).2, ← natDegree_map (algebraMap F E), hf, natDegree_finsetProd_X_sub_C_eq_card]
+      rw [← (((argumentInProof_166 F).1 P).2 u f hu).2, ← natDegree_map (algebraMap F E), hf, natDegree_finsetProd_X_sub_C_eq_card]
       simp
     have := (div_le_iff₀' (Nat.cast_pos.2 finrank_pos)).1
       ((lines s n (by omega) F E P u f α _ deg hu hf good).trans (key _ le_rfl))
@@ -30,8 +30,8 @@ theorem reducePres {G : ℕ → ℕ} (rangeIdentity_21 : WeilOfDiscs) (metricStr
   rintro γ n hn hyp h ⟨Φ, ν, ν', s, r, k, c, reduceInProof, -, hk, presImpl, all⟩
   obtain ⟨c', hc⟩ := rangeIdentity_21 γ (n - 1) (by omega) Φ ν ν' s r k reduceInProof hk presImpl
   refine ⟨c + c', fun d F _ _ deg le P gen card => ?_⟩
-  obtain ⟨w, hw, isOpenMemTarget⟩ := all F P gen card
-  linarith [(abs_le.1 isOpenMemTarget).2, hc F P w gen hw _ (metricStrictBound d F P deg (by omega))]
+  obtain ⟨w, hw, argumentInProof_479⟩ := all F P gen card
+  linarith [(abs_le.1 argumentInProof_479).2, hc F P w gen hw _ (metricStrictBound d F P deg (by omega))]
 
 theorem xLeJump {G : ℕ → ℕ} (h : ∀ b, b < G b) (b : ℕ) : G b ≤ V.EffectiveForm.jump G b := by
   have le (n b : ℕ) : b ≤ G^[n] b := Function.id_le_iterate_of_id_le (fun b => (h b).le) n b

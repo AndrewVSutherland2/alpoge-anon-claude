@@ -31,7 +31,7 @@ theorem computableRange {c : ℕ → ℕ} (hc : Computable c) :
     fun hf hg => Primrec.nat_mul.to_comp.comp hf hg
   have pow : ∀ {f g : ℕ × ℕ → ℕ}, Computable f → Computable g → Computable fun a => f a ^ g a :=
     fun hf hg => (Primrec₂.unpaired'.1 Nat.Primrec.pow).to_comp.comp hf hg
-  have coeffEqSupport : ∀ n : ℕ, Computable fun _ : ℕ × ℕ => n := fun n => Computable.const n
+  have argumentInProof_455 : ∀ n : ℕ, Computable fun _ : ℕ × ℕ => n := fun n => Computable.const n
   have hs : Computable fun n : ℕ => ∑ j ∈ Finset.range n, c j := by
     refine (Computable.nat_rec (f := id) (g := fun _ => 0)
       (h := fun _ (p : ℕ × ℕ) => p.2 + c p.1) Computable.id (Computable.const 0)
@@ -42,14 +42,14 @@ theorem computableRange {c : ℕ → ℕ} (hc : Computable c) :
     | succ n ih => simp [Finset.sum_range_succ, ← ih]
   have hk : Computable fun a : ℕ × ℕ => a.1 := Computable.fst
   have hH : Computable fun a : ℕ × ℕ => a.2 := Computable.snd
-  have hN := pow hH (add hk (coeffEqSupport 1))
-  have hR := add (mul (add hk (coeffEqSupport 1)) hN) (coeffEqSupport 1)
-  have hP := add (add (add (add (coeffEqSupport 1) (mul (coeffEqSupport 2) hR)) (mul (mul (coeffEqSupport 12) (pow hk (coeffEqSupport 12))) hR))
-    (mul (coeffEqSupport 2) hH)) (mul (coeffEqSupport 4) (mul (add hk (coeffEqSupport 1)) (add (add (mul (pow (coeffEqSupport 2) hk) hN)
-      (mul hk hR)) (coeffEqSupport 1))))
+  have hN := pow hH (add hk (argumentInProof_455 1))
+  have hR := add (mul (add hk (argumentInProof_455 1)) hN) (argumentInProof_455 1)
+  have hP := add (add (add (add (argumentInProof_455 1) (mul (argumentInProof_455 2) hR)) (mul (mul (argumentInProof_455 12) (pow hk (argumentInProof_455 12))) hR))
+    (mul (argumentInProof_455 2) hH)) (mul (argumentInProof_455 4) (mul (add hk (argumentInProof_455 1)) (add (add (mul (pow (argumentInProof_455 2) hk) hN)
+      (mul hk hR)) (argumentInProof_455 1))))
   have hS : Computable fun a : ℕ × ℕ => ∑ j ∈ Finset.range (a.1 ^ 2 + 1), c j :=
-    hs.comp (add (pow hk (coeffEqSupport 2)) (coeffEqSupport 1))
-  exact (add (mul (coeffEqSupport 3) (pow hk (coeffEqSupport 2))) (mul (coeffEqSupport 2) (add (mul (add hk (coeffEqSupport 1)) hH)
+    hs.comp (add (pow hk (argumentInProof_455 2)) (argumentInProof_455 1))
+  exact (add (mul (argumentInProof_455 3) (pow hk (argumentInProof_455 2))) (mul (argumentInProof_455 2) (add (mul (add hk (argumentInProof_455 1)) hH)
     (mul hk (mul hS hP))))).of_eq fun a => rfl
 
 
@@ -132,10 +132,10 @@ private theorem valuationCondition_21 {S : Finset (HeightOneSpectrum (𝓞 L))} 
   intro v hvImpl
   obtain ⟨t, ht⟩ := h v hvImpl
   obtain ⟨π, hπ⟩ := v.valuation_exists_uniformizer L
-  have hValueNeZero : π ≠ 0 := by
+  have argumentInProof_428 : π ≠ 0 := by
     rintro rfl
     exact absurd hπ.symm (by simp)
-  refine ⟨π ^ (-t), zpow_ne_zero _ hValueNeZero, ?_⟩
+  refine ⟨π ^ (-t), zpow_ne_zero _ argumentInProof_428, ?_⟩
   rw [map_div₀, map_pow, map_zpow₀, hπ, ht, ← exp_zsmul, ← exp_nsmul, div_eq_one_iff_eq
     (by simp)]
   congr 1
@@ -172,7 +172,7 @@ private theorem sumLeCard_2 {ι : Type} (s : Finset ι) (g : ι → L) :
     rw [Finset.sum_insert ha, Finset.sum_insert ha]
     linarith [addLeLog_2 (g a) (∑ i ∈ s, g i)]
 
-private theorem abcStatementLeLog {z : ℤ} {N : ℕ} (h : |z| ≤ N) : ht (z : L) ≤ N := by
+private theorem ht_intCast_le_of_abs_le {z : ℤ} {N : ℕ} (h : |z| ≤ N) : ht (z : L) ≤ N := by
   rw [natAbsBound]
   have h1 : max |(z : ℝ)| 1 ≤ max (N : ℝ) 1 :=
     max_le_max (by rw [← Int.cast_abs]; exact_mod_cast h) le_rfl
@@ -211,7 +211,7 @@ private theorem taylorLePow {g : ℤ[X]} {k N : ℕ} {R : ℝ} (hgk : g.natDegre
         exact mul_le_mul (by exact_mod_cast hch) (hCoeffLeN _) (abs_nonneg _) (by positivity)
     have h1 := mulLeAdd_2 ((hasseDeriv j p).coeff i) (e ^ i)
     rw [powEqMul_3, hc] at h1
-    have h2 := abcStatementLeLog (L := L) hb
+    have h2 := ht_intCast_le_of_abs_le (L := L) hb
     rw [Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat] at h2
     rw [hc]
     have h3 : (i : ℝ) * ht e ≤ k * R := mul_le_mul hik he (valueNonneg_2 e) (by positivity)
@@ -277,20 +277,20 @@ private theorem logLeRange_4 {c : ℕ → ℕ} (hc : MaxCondition_8 c) {k H : �
     Real.log (max |(x : ℝ)| 1) ≤
       (((∑ j ∈ Finset.range (k ^ 2 + 1), c j) * rootMultiplicityInProof k H : ℕ) : ℝ) := by
   classical
-  have rEqZero : f ≠ 0 := by rintro rfl; simp at hf
+  have argumentInProof_438 : f ≠ 0 := by rintro rfl; simp at hf
   obtain ⟨z₁, z₂, hz₁, hz₂, hNeInProof⟩ := (Set.one_lt_ncard_iff (rootSet_finite f ℂ)).1 hf
   rw [mem_rootSet] at hz₁ hz₂
-  have ha0 : f.leadingCoeff ≠ 0 := leadingCoeff_ne_zero.2 rEqZero
+  have ha0 : f.leadingCoeff ≠ 0 := leadingCoeff_ne_zero.2 argumentInProof_438
   have haHImpl : |f.leadingCoeff| ≤ (H : ℤ) := hH _
   have hn1 : 1 ≤ f.natDegree :=
-    natDegree_pos_of_aeval_root rEqZero hz₁.2 (fun t ht => by simpa using ht)
+    natDegree_pos_of_aeval_root argumentInProof_438 hz₁.2 (fun t ht => by simpa using ht)
   have hk1Impl : 1 ≤ k := hn1.trans hk
   obtain ⟨g, hg⟩ : ∃ g, g = integralNormalization f := ⟨_, rfl⟩
-  have hgm : g.Monic := hg ▸ monic_integralNormalization rEqZero
+  have hgm : g.Monic := hg ▸ monic_integralNormalization argumentInProof_438
   have hNatDegreeMapOfLeadingCoeffNeZero : g.natDegree = f.natDegree := hg ▸ natDegree_eq_of_degree_eq degree_integralNormalization
   obtain ⟨N, hN⟩ : ∃ N, N = H ^ (k + 1) := ⟨_, rfl⟩
   have hCoeffLeN : ∀ i, |g.coeff i| ≤ (N : ℤ) := fun i => by
-    rw [hg, hN]; exact integralNormalizationCoeff rEqZero hk hH i
+    rw [hg, hN]; exact integralNormalizationCoeff argumentInProof_438 hk hH i
   have hw : ∀ z : ℂ, aeval z f = 0 → aeval ((f.leadingCoeff : ℂ) * z) g = 0 := fun z hz => by
     rw [hg]; simpa using integralNormalization_aeval_eq_zero hz (fun t ht => by simpa using ht)
   have hAlgebraMapIdentity_230 : (g.map (algebraMap ℤ ℚ)).Monic := hgm.map _
@@ -303,7 +303,7 @@ private theorem logLeRange_4 {c : ℕ → ℕ} (hc : MaxCondition_8 c) {k H : �
       unfold rangeNatDegree_4
       refine (Finset.sum_le_sum (g := fun _ => (N : ℝ)) fun i _ => ?_).trans ?_
       · rw [coeff_map, eq_intCast]
-        exact abcStatementLeLog (hCoeffLeN i)
+        exact ht_intCast_le_of_abs_le (hCoeffLeN i)
       · rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul, hAlgebraMapEqNatDegree_2]
         have : ((f.natDegree + 1 : ℕ) : ℝ) ≤ k + 1 := by exact_mod_cast Nat.succ_le_succ hk
         exact mul_le_mul_of_nonneg_right this (N.cast_nonneg)
@@ -419,7 +419,7 @@ private theorem logLeRange_4 {c : ℕ → ℕ} (hc : MaxCondition_8 c) {k H : �
   have hValuationEqNotNot_2 : ∀ v ∉ S, v.valuation L T₂ = 1 := fun v hvImpl => not_not.1 fun h =>
     hvImpl (Finset.mem_union_right _ ((valuationIff_6 (hT0Impl ρ₂)).2 h))
   have hSEqRange : logIdeal_2 S ≤ 2 * H + 4 * ((k + 1) * (2 ^ k * N + k * R + 1)) := by
-    have h6Impl : ht a ≤ H := abcStatementLeLog haHImpl
+    have h6Impl : ht a ≤ H := ht_intCast_le_of_abs_le haHImpl
     linarith [logIdealBound (heightOneSpectrum a ∪ heightOneSpectrum T₁) (heightOneSpectrum T₂),
       logIdealBound (heightOneSpectrum a) (heightOneSpectrum T₁), logIdealLeMul a,
       logIdealLeMul T₁, logIdealLeMul T₂, intermediateFieldInProof_131 hRootMultiplicity, intermediateFieldInProof_131 hRootMultiplicity_3]
@@ -493,11 +493,11 @@ theorem rangeInProof_77 {c : ℕ → ℕ} (hc : MaxCondition_8 c) :
     k * ((∑ j ∈ Finset.range (k ^ 2 + 1), c j) * rootMultiplicityInProof k H))
   rcases lt_or_ge m (3 * k ^ 2) with hm | hm
   · omega
-  have differentiableOnEqExp := logLeRange_4 hc hk hH hf hm hy hxy
+  have argumentInProof_397 := logLeRange_4 hc hk hH hf hm hy hxy
   set W := (∑ j ∈ Finset.range (k ^ 2 + 1), c j) * rootMultiplicityInProof k H
-  have rEqZero : f ≠ 0 := by rintro rfl; simp at hf
+  have argumentInProof_438 : f ≠ 0 := by rintro rfl; simp at hf
   have expInProof_149 : (1 : ℝ) ≤ H := by
-    exact_mod_cast (Int.one_le_abs (leadingCoeff_ne_zero.2 rEqZero)).trans (hH _)
+    exact_mod_cast (Int.one_le_abs (leadingCoeff_ne_zero.2 argumentInProof_438)).trans (hH _)
   set X := max |(x : ℝ)| 1
   have hX1 : 1 ≤ X := le_max_right _ _
   have hfx : |((f.eval x : ℤ) : ℝ)| ≤ (k + 1) * H * X ^ k := by
@@ -531,7 +531,7 @@ theorem rangeInProof_77 {c : ℕ → ℕ} (hc : MaxCondition_8 c) :
     exact Real.log_le_log (by positivity) ((hMulLtN.trans hfx).trans_eq (by ring))
   have hl1Impl : Real.log ((k + 1) * H) ≤ (k + 1) * H :=
     (Real.log_le_sub_one_of_pos hpos).trans (by linarith)
-  have hl2Impl : (k : ℝ) * Real.log X ≤ k * W := mul_le_mul_of_nonneg_left differentiableOnEqExp (Nat.cast_nonneg _)
+  have hl2Impl : (k : ℝ) * Real.log X ≤ k * W := mul_le_mul_of_nonneg_left argumentInProof_397 (Nat.cast_nonneg _)
   have hExpBound_9 : (m : ℝ) * (1 / 2) ≤ m * Real.log 2 :=
     mul_le_mul_of_nonneg_left (by linarith [Real.log_two_gt_d9]) (Nat.cast_nonneg _)
   have : (m : ℝ) ≤ ((3 * k ^ 2 + 2 * ((k + 1) * H + k * W) : ℕ) : ℝ) := by

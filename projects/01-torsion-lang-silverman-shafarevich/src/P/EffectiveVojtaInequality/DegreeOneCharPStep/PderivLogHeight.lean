@@ -129,21 +129,21 @@ theorem isWeightedHomogeneousIffIs {ι : Type} (β : ι → Unit) (P : MvPolynom
     funext u
     exact (h hm).trans (by rw [Subsingleton.elim u ()])
 
-theorem powBoundInProof_49 {G : ℕ → ℕ} (hG : ValuationCondition G) (x : ℕ) : (x + 2) ^ 2 ≤ G x :=
+theorem powBoundInProof_49 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (x : ℕ) : (x + 2) ^ 2 ≤ G x :=
   (Nat.pow_le_pow_right (by omega) (by omega)).trans (hG.2 x)
 
-theorem bBound_4 {G : ℕ → ℕ} (hG : ValuationCondition G) (x : ℕ) : x ≤ G x :=
+theorem bBound_4 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (x : ℕ) : x ≤ G x :=
   le_trans (by nlinarith) (powBoundInProof_49 hG x)
 
-theorem powBoundInProof_422 {G : ℕ → ℕ} (hG : ValuationCondition G) (x : ℕ) : 2 ^ x ≤ G x :=
+theorem powBoundInProof_422 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (x : ℕ) : 2 ^ x ≤ G x :=
   (Nat.pow_le_pow_left (by omega) x).trans ((Nat.pow_le_pow_right (by omega) (by omega)).trans (hG.2 x))
 
-theorem powBoundInProof_132 {G : ℕ → ℕ} (hG : ValuationCondition G) {k m : ℕ} (h : k ≤ m) (b : ℕ) : G^[k] b ≤ G^[m] b := by
+theorem powBoundInProof_132 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {k m : ℕ} (h : k ≤ m) (b : ℕ) : G^[k] b ≤ G^[m] b := by
   obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le h
   rw [add_comm, Function.iterate_add_apply]
   exact Function.id_le_iterate_of_id_le (fun x => bBound_4 hG x) j _
 
-theorem logLePow_2 {G : ℕ → ℕ} (hG : ValuationCondition G) (g d : ℕ) :
+theorem logLePow_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (g d : ℕ) :
     2 * G (2 ^ g + d) + 2 * G (3 * g) * d ≤ G^[99] (g + d) := by
   set b := g + d with hb
   set y := G (G b) with hy
@@ -167,7 +167,7 @@ theorem logLePow_2 {G : ℕ → ℕ} (hG : ValuationCondition G) (g d : ℕ) :
     _ = G^[3] b := rfl
     _ ≤ G^[99] b := powBoundInProof_132 hG (by norm_num) b
 
-theorem powBoundInProof_362 {G : ℕ → ℕ} (hG : ValuationCondition G) {g n : ℕ} (hn : n + 1 ≤ g) :
+theorem powBoundInProof_362 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {g n : ℕ} (hn : n + 1 ≤ g) :
     G (2 ^ g) ≤ G^[99] g ∧ (G (2 ^ g) + 1) ^ (n + 1) ≤ 2 ^ G^[99] g := by
   set z := G (G g) with hz
   have hD : G (2 ^ g) ≤ z := hG.1 (powBoundInProof_422 hG g)

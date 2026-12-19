@@ -102,10 +102,10 @@ theorem algebraMapEqZero_2 (s : Set ℂ) (hs : s.Countable) : ∃ K : Subfield �
   exact (Algebraic.countable (Subfield.closure s) ℂ).mono fun x hx => mem_algebraicClosure_iff.1 hx
 
 theorem lamInProof_9 (fx : subgroupRingAut) : SubalgebraSubringCondition_5 := by
-  intro detEqFromCols gen _ int g j M M' e R V V' lv natAbsInProof_2 genInt hM hR hj hM' hm' hμ sV sV' hVV hd c
+  intro argumentInProof_458 gen _ int g j M M' e R V V' lv natAbsInProof_2 genInt hM hR hj hM' hm' hμ sV sV' hVV hd c
   classical
   obtain ⟨J, hJImpl⟩ := pEqZero fx lv sV
-  generalize zilberPinkConjectureEqToL M V = v at *
+  generalize algDim M V = v at *
   choose e' P p1 p2 p3Impl primrecGtPair using fun c => hd (Fin.cons c J)
   choose k k1Impl k2Impl using fun c => (p3Impl c).1
   have M0 : 0 < M := lv.1.1
@@ -176,10 +176,10 @@ theorem lamInProof_9 (fx : subgroupRingAut) : SubalgebraSubringCondition_5 := by
     fun h => LatticeSubmoduleCondition (map_injective _ (algebraMap ℚ ℂ).injective (h.trans (map_zero _).symm)),
     ⟨⟨_, le_rfl, MatrixIntermediateFieldCondition_4⟩, fun m => ⟨Q.coeff m, by rw [coeff_map]; rfl⟩⟩, ?_⟩
   · have b0Impl : ∀ l, Le l R R := fun _ => Le.subInProof_2 le_rfl
-    have n1 : ∀ l, Le l R 1 := fun _ => Le.ackBound
-    have n2Impl : ∀ l, Le l R 2 := fun _ => Le.ackBound
-    have toNNRealSubmodule : ∀ l, Le l R 3 := fun _ => Le.ackBound
-    have powBoundInProof_3 : ∀ l, Le l R 4 := fun _ => Le.ackBound
+    have n1 : ∀ l, Le l R 1 := fun _ => Le.of_le_65536
+    have n2Impl : ∀ l, Le l R 2 := fun _ => Le.of_le_65536
+    have toNNRealSubmodule : ∀ l, Le l R 3 := fun _ => Le.of_le_65536
+    have powBoundInProof_3 : ∀ l, Le l R 4 := fun _ => Le.of_le_65536
     have bv : Le 0 R v := Le.subInProof_2 (by omega)
     have colIdentity : Le 5 R (evalGtIdentity g M e + j * v) := ((Le.subInProof_2 hμ).add ((Le.subInProof_2 hj).mul bv)).mono
     have b1Impl : Le 2 R t₁ := (((b0Impl 0).mul (b0Impl 0)).add (n1 _)).lamInProof_2 (a1.trans (Nat.succ_le_succ (Nat.mul_le_mul hj hm)))
@@ -200,6 +200,6 @@ theorem lamInProof_9 (fx : subgroupRingAut) : SubalgebraSubringCondition_5 := by
     · show eval _ _ = 0
       rw [eval_rename, ← evalIff_71 MatrixIntermediateFieldCondition_4 (prod_ne_zero_iff.2 fun i (_ : i ∈ univ) => t0 i), eval_map, ← aeval_def, ← valuationSubringInProof_4]
       refine congrArg (fun x => aeval x Q) (funext fun l => ?_)
-      rw [Function.comp_apply, ((detEqFromCols g j).1 p fun i => sg _ (q1Impl i).1).2, prod_div_distrib]
+      rw [Function.comp_apply, ((argumentInProof_458 g j).1 p fun i => sg _ (q1Impl i).1).2, prod_div_distrib]
 
 end SiegelOptimalBounds.U.SubringContainsSpecialLinear_3

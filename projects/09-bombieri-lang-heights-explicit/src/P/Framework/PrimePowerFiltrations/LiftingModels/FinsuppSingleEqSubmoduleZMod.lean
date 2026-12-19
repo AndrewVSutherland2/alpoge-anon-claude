@@ -28,7 +28,7 @@ private theorem imageInjective_2 (hg : ∀ a, (column g a).support ⊆ {a, i}) (
     RenamingDisjointCondition (imageInjective (p ^ (j + 1)) evenEmbedding t) (spanSubmoduleZMod_2 D η l G g i t) :=
   have cone := (isClosedInProof (X := W.M.F) (imageInjective (p ^ (j + 1)) evenEmbedding t)).1
   cone.box _ (cone.box _ ((submoduleMatrixGtSubmoduleZMod h hG hg hi).1.renamingZIdentity (dependsOnSubmoduleSize _)) _
-    ((submoduleMatrixGtSubmoduleZMod h hG hg hi).2.renamingZIdentity (dependsOnSubmoduleSize _))) _ (oneSmulSubringEq (W := W) _ ▸ subringIff_3.1 (FamElimInrDepNilData.subringTop _).2)
+    ((submoduleMatrixGtSubmoduleZMod h hG hg hi).2.renamingZIdentity (dependsOnSubmoduleSize _))) _ (oneSmulSubringEq (W := W) _ ▸ subringIff_3.1 (RenamedBlock.subringTop _).2)
 private theorem insertIdentity_5 (hg : ∀ a, (column g a).support ⊆ {a, i}) (hi : i ∈ t) {a : ℕ} (ha : a ∉ t)
     (e : column g a = basisVec a) : spanSubmoduleZMod_2 D η l G g i (insert a t) = spanSubmoduleZMod_2 D η l G g i t := by
   obtain ⟨f₁, f₂⟩ := submoduleMatrixGtSubmoduleZMod h hG hg hi
@@ -87,8 +87,8 @@ theorem matrixConditionEqImage : IsPolarToInvariants (hyperplaneFiltration D η 
   obtain ⟨d, hd⟩ := eventually_atTop.1 hφ.2
   rw [finsuppSingleIdentity h hG hφ hd]
   refine ⟨?_, fun s hs => ?_⟩
-  · obtain ⟨topInProof, topInProof_2, on, comapBound, -⟩ := supportSubsetRange h hG (submoduleEqElim d)
-    simpa [hyperplaneFiltrationAt] using (matrixCondition_5 topInProof ⟨(matrixNonneg_2 h hG le_rfl).1, _, rangeImageOnePoint h hG le_rfl⟩ ⟨topInProof_2, _, on⟩
+  · obtain ⟨argumentInProof_516, topInProof_2, on, comapBound, -⟩ := supportSubsetRange h hG (submoduleEqElim d)
+    simpa [hyperplaneFiltrationAt] using (matrixCondition_5 argumentInProof_516 ⟨(matrixNonneg_2 h hG le_rfl).1, _, rangeImageOnePoint h hG le_rfl⟩ ⟨topInProof_2, _, on⟩
       (matrixNonneg_2 h hG inf_le_right).1 (comapBound (LinearMap.ker φ ⊓ coordSubspace p d) d inf_le_right le_rfl) 1).2
   · obtain ⟨g, i, t, hi, ht, -, supp, e⟩ := existsSubgroupZModFinsupp_2 h hG hφ
     rw [e d hd]
@@ -96,18 +96,18 @@ theorem matrixConditionEqImage : IsPolarToInvariants (hyperplaneFiltration D η 
 theorem matrixEqZero_35 : ∀ᶠ d in atTop, conePairing (coordBoxSum G d) (hyperplaneFiltration D η l G φ) = 0 := by
   obtain ⟨d₀, hd₀⟩ := eventually_atTop.1 hφ.2
   filter_upwards [eventually_ge_atTop d₀] with d hd
-  obtain ⟨topInProof, -, -, comapBound, -⟩ := supportSubsetRange h hG (submoduleEqElim d)
-  have par : ∀ BsImpl ≤ coordSubspace p d, RadialMetricAction.IdealIndRenameBindData (hyperplaneCorrection D η l 1 d) (Vf G d) (subspaceFiltration G BsImpl d) := fun BsImpl hB =>
-    RadialMetricAction.IdealIndRenameBindData.symm ((topInProof.sEqStep _).1 (comapBound BsImpl d hB le_rfl))
+  obtain ⟨argumentInProof_516, -, -, comapBound, -⟩ := supportSubsetRange h hG (submoduleEqElim d)
+  have par : ∀ BsImpl ≤ coordSubspace p d, RadialMetricAction.ConePairingsCancelAt (hyperplaneCorrection D η l 1 d) (Vf G d) (subspaceFiltration G BsImpl d) := fun BsImpl hB =>
+    RadialMetricAction.ConePairingsCancelAt.symm ((argumentInProof_516.sEqStep _).1 (comapBound BsImpl d hB le_rfl))
   have bot := par ⊥ bot_le
   rw [finsuppSingleIdentity h hG hφ fun i hi => hd₀ i (hd.trans hi), hyperplaneFiltrationAt, ← onePointEqRangeRenaming h hG,
-    RadialMetricAction.IdealIndRenameBindData.matrixBound ((boxMidIdentityEq _ _).trans topInProof) (par _ inf_le_right) bot, (matrixEqFinrank h hG bot_le inf_le_right).1]
-  rw [RadialMetricAction.IdealIndRenameBindData, Vf, (matrixEqFinrank h hG bot_le le_rfl).1] at bot
+    RadialMetricAction.ConePairingsCancelAt.matrixBound ((boxMidIdentityEq _ _).trans argumentInProof_516) (par _ inf_le_right) bot, (matrixEqFinrank h hG bot_le inf_le_right).1]
+  rw [RadialMetricAction.ConePairingsCancelAt, Vf, (matrixEqFinrank h hG bot_le le_rfl).1] at bot
   rw [bot_inf_eq] at bot ⊢
   linarith
 omit hφ in
 theorem finsuppSingleEqSubmoduleZMod (i : ℕ) : hyperplaneFiltration D η l G (Finsupp.lapply i) =
-    G.up (j + 1) (evenForm (basisVec i)) ⊞₂ (offWindowHighDigits D η l j (evenForm (basisVec i)) ⊞₂ (matrixZModSubgroupZMod evenEmbedding (1 : stableGLModPow p j) i).existsCharZeroIsAlgClosed W) := by
+    G.up (j + 1) (evenForm (basisVec i)) ⊞₂ (offWindowHighDigits D η l j (evenForm (basisVec i)) ⊞₂ (matrixZModSubgroupZMod evenEmbedding (1 : stableGLModPow p j) i).smulNegCoordinateFiltration W) := by
   have val : ∀ a, (Finsupp.lapply i : FpDual p) (Finsupp.single a 1) ≠ 0 ↔ a = i := fun a => by
     simp [Finsupp.single_apply]
   have signIdentity : ∀ a, i + 1 ≤ a → (Finsupp.lapply i : FpDual p) (Finsupp.single a 1) = 0 := fun a ha =>
@@ -119,7 +119,7 @@ theorem finsuppSingleEqSubmoduleZMod (i : ℕ) : hyperplaneFiltration D η l G (
   obtain rfl : t = {i'} := Finset.ext fun a => by rw [ht, val, Finset.mem_singleton]
   obtain ⟨f₁, f₂⟩ := submoduleMatrixGtSubmoduleZMod h hG supp hi
   rw [finsuppSingleIdentity h hG hφ signIdentity, e _ signIdentity, spanSubmoduleZMod_2, ← elimSubmoduleSizeEq (f₁.renamingZIdentity (dependsOnSubmoduleSize _)) (f₂.renamingZIdentity (dependsOnSubmoduleSize _)),
-    spanIdentity_8, spanIdentity_8, addIdentity_53 G (by simp), self, imageInjective, Finset.image_singleton, FamElimInrDepNilData.existsCharZeroIsAlgClosed, matrixZModSubgroupZMod, map_one,
+    spanIdentity_8, spanIdentity_8, addIdentity_53 G (by simp), self, imageInjective, Finset.image_singleton, RenamedBlock.smulNegCoordinateFiltration, matrixZModSubgroupZMod, map_one,
     one_smul]
   rfl
 

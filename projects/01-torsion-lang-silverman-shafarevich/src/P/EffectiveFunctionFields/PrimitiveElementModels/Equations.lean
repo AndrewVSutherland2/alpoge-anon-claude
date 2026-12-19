@@ -166,21 +166,21 @@ theorem boundedDegreeMatrixCard {κ : Type} {f : κ → MvPolynomial (Fin N) ℤ
     · simpa using hC (-1) (by simp [Nat.one_le_two_pow])
     · exact h0
 
-theorem powLeLog {G : ℕ → ℕ} (hG : ValuationCondition G) {g N m c : ℕ} (h : N + m + c ≤ g) :
+theorem powLeLog {G : ℕ → ℕ} (hG : IsGrowthFunction G) {g N m c : ℕ} (h : N + m + c ≤ g) :
     m + (G g + g + 1) ^ N + ((c + m) * (G g + 1) ^ N + 1) ≤ G^[7] g := by
   have h1 : G g ≤ G^[1] g := le_rfl
-  have hg1 : g ≤ G^[1] g := hG.bLePow 1 g
-  have h2 : G g + g ≤ G^[2] g := hG.add_memInProof h1 hg1
-  have h3 : G g + g + 1 ≤ G^[3] g := (hG.valuationStrictBound_2 _).trans_le (hG.powBoundInProof_4 h2)
-  have hN : N ≤ G^[3] g := (by omega : N ≤ g).trans (hG.bLePow 3 g)
-  have h4 : (G g + g + 1) ^ N ≤ G^[4] g := hG.derivIdealSheafIterate_pow_le h3 hN
+  have hg1 : g ≤ G^[1] g := hG.le_iterate 1 g
+  have h2 : G g + g ≤ G^[2] g := hG.add_le_iterate_succ h1 hg1
+  have h3 : G g + g + 1 ≤ G^[3] g := (hG.lt_apply _).trans_le (hG.powBoundInProof_4 h2)
+  have hN : N ≤ G^[3] g := (by omega : N ≤ g).trans (hG.le_iterate 3 g)
+  have h4 : (G g + g + 1) ^ N ≤ G^[4] g := hG.pow_le_iterate_succ h3 hN
   have h4Impl : (G g + 1) ^ N ≤ G^[4] g := (Nat.pow_le_pow_left (by omega) N).trans h4
-  have hc : c + m ≤ G^[4] g := (by omega : c + m ≤ g).trans (hG.bLePow 4 g)
-  have h5 : (c + m) * (G g + 1) ^ N ≤ G^[5] g := hG.mulLeMax hc h4Impl
-  have h6Impl : (c + m) * (G g + 1) ^ N + 1 ≤ G^[6] g := (hG.valuationStrictBound_2 _).trans_le (hG.powBoundInProof_4 h5)
+  have hc : c + m ≤ G^[4] g := (by omega : c + m ≤ g).trans (hG.le_iterate 4 g)
+  have h5 : (c + m) * (G g + 1) ^ N ≤ G^[5] g := hG.mul_le_iterate_succ hc h4Impl
+  have h6Impl : (c + m) * (G g + 1) ^ N + 1 ≤ G^[6] g := (hG.lt_apply _).trans_le (hG.powBoundInProof_4 h5)
   have h5' : m + (G g + g + 1) ^ N ≤ G^[6] g :=
-    hG.up (hG.add_memInProof ((by omega : m ≤ g).trans (hG.bLePow 4 g)) h4) (by norm_num)
-  exact hG.up (hG.add_memInProof h5' h6Impl) (by norm_num)
+    hG.up (hG.add_le_iterate_succ ((by omega : m ≤ g).trans (hG.le_iterate 4 g)) h4) (by norm_num)
+  exact hG.up (hG.add_le_iterate_succ h5' h6Impl) (by norm_num)
 
 public theorem linHcard : ValuationConditionMvPolynomial := by
   intro G hG lin g N m κ _ f b hcard hf ⟨r, hr0, hr⟩
@@ -239,7 +239,7 @@ public theorem linHcard : ValuationConditionMvPolynomial := by
     · simp only [Fintype.card_fin, Fintype.card_sum, Fintype.card_prod, Fintype.card_coe, cardIdentity_63,
         Fintype.card_unit]
       exact powLeLog hG hcard
-    · exact (hG.addBound_4 g).trans (hG.powLeSize (i := 1) (by norm_num) le_rfl)
+    · exact (hG.addBound_4 g).trans (hG.iterate_mono (i := 1) (by norm_num) le_rfl)
   obtain ⟨M', B, hB, hAB, hLinearMapIdentity_5⟩ := lin.1 (G^[7] g) (Fin m) _ _ (matrixCard F D (D + g)) finsuppSingle_53
   obtain ⟨z, hz⟩ := hLinearMapIdentity_5 ℚ trivial (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _)).isUnit v hkerImpl
   have hAevalGtElim : Q ≠ 0 := nonZeroDivisors.ne_zero hQ
@@ -251,7 +251,7 @@ public theorem linHcard : ValuationConditionMvPolynomial := by
     exact hAevalGtElim h.symm
   refine ⟨B (.inr ()) l, hl, boundedDegree_95 ?_ (hB.2 _ _), ?_⟩
   · rw [← Function.iterate_succ_apply' G 7 g]
-    exact hG.powLeSize (by norm_num) le_rfl
+    exact hG.iterate_mono (by norm_num) le_rfl
   set w : ((κ ⊕ Fin m) × piFinsetRange (Fin N) D) ⊕ Unit → MvPolynomial (Fin m) ℤ := fun q => B q l with hw
   have hMem_22 : ∀ e, (matrixCard F D (D + g) *ᵥ w) e = 0 := fun e => by
     have := congrFun (congrFun hAB e) l

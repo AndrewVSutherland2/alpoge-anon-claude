@@ -18,7 +18,7 @@ theorem projMemL {D L : Set X} (hC : IsClosedConvexNonempty (closure D)) (hL : I
   obtain ⟨hp, angle⟩ := projLeDist hC u
   set p := proj (closure D) u
   obtain ⟨y, hy, lim⟩ := mem_closure_iff_seq_limit.1 hp
-  choose y' hD hL' isOpenMemTarget using fun n => h (y n) (hy n)
+  choose y' hD hL' argumentInProof_479 using fun n => h (y n) (hy n)
   have small : Tendsto (fun n => √(dist u (y n) ^ 2 - dist u p ^ 2)) atTop (𝓝 0) := by
     have := (((tendsto_const_nhds (x := u)).dist lim).pow 2).sub_const (dist u p ^ 2) |>.sqrt
     simpa using this
@@ -27,7 +27,7 @@ theorem projMemL {D L : Set X} (hC : IsClosedConvexNonempty (closure D)) (hL : I
   intro n
   refine Real.le_sqrt_of_sq_le ?_
   have h₁ := angle _ (subset_closure (hD n))
-  have h₂ := pow_le_pow_left₀ dist_nonneg (isOpenMemTarget n) 2
+  have h₂ := pow_le_pow_left₀ dist_nonneg (argumentInProof_479 n) 2
   rw [dist_comm (y' n)]
   linarith
 end Space
@@ -44,7 +44,7 @@ theorem foldrMemK {K : Set X} (h0 : (0 : X) ∈ K) (hb : ∀ x ∈ K, ∀ y ∈ 
   | nil => exact h0
   | cons a l ih => exact hb _ (hl a (by simp)) _ (ih fun x hx => hl x (by simp [hx]))
 
-theorem foldrIdentity {K : Set X} (h : SmulBoxMatrixInfixlData K) {l l' : List X} (e : l.Perm l') (hl : ∀ x ∈ l, x ∈ K) :
+theorem foldrIdentity {K : Set X} (h : IsPairingAdditiveCone K) {l l' : List X} (e : l.Perm l') (hl : ∀ x ∈ l, x ∈ K) :
     l.foldr (· ⊞₂ ·) 0 = l'.foldr (· ⊞₂ ·) 0 := by
   induction e with
   | nil => rfl
@@ -94,7 +94,7 @@ private theorem OrderDualCondition.matrixBound_258 (h : OrderDualCondition x p) 
     by_cases hji : j = i
     · simpa [hji] using hp
     · simpa [hji] using hx j (by simpa [Nat.lt_succ_iff] using hj) hji
-  have isOpenMemTarget : dist β β' ≤ r / (N + 1) := by
+  have argumentInProof_479 : dist β β' ≤ r / (N + 1) := by
     refine (distBound_58 _ _ _ w₀ w₁ _).trans ?_
     rw [Finset.sum_eq_single i (fun j _ hji => by simp [hji]) (by simp; omega), Function.update_self, mul_comm,
       mul_one_div]
@@ -106,8 +106,8 @@ private theorem OrderDualCondition.matrixBound_258 (h : OrderDualCondition x p) 
     exact (le_of_sq_le_sq (by nlinarith [sq_nonneg (dist (x i) p)]) (valueNonneg _)).trans (hr i)
   have r₀ : 0 ≤ r := (valueNonneg _).trans valuationIdentity_7
   have h₁ := (projIdentity_6 hK hs (x i)).2 _ mem
-  have h₂ := (matrixLeDist (x i) β β').trans (mul_le_mul (hr i) isOpenMemTarget dist_nonneg r₀)
-  have h₃ := (matrixLeDist p β' β).trans (mul_le_mul valuationIdentity_7 (dist_comm β β' ▸ isOpenMemTarget) dist_nonneg r₀)
+  have h₂ := (matrixLeDist (x i) β β').trans (mul_le_mul (hr i) argumentInProof_479 dist_nonneg r₀)
+  have h₃ := (matrixLeDist p β' β).trans (mul_le_mul valuationIdentity_7 (dist_comm β β' ▸ argumentInProof_479) dist_nonneg r₀)
   rw [e] at h₁
   have : 2 * r ^ 2 / (N + 1) = r * (r / (N + 1)) + r * (r / (N + 1)) := by ring
   linarith

@@ -12,7 +12,7 @@ theorem submoduleFgSpanIffFgSpanFinset : TranscendentalSubmoduleCondition := fun
     (IsNoetherian.noetherian _)
   have l := ok.le
   have t2 := D.two
-  choose h d e using fun i => Arithmetic.PointsImpl.mvPolynomialEqD AlgebraicClosureCarrier (Fin (M + 1)) (Option (Fin (M + 1)) ⊕ s) k
+  choose h d e using fun i => Arithmetic.ExplicitTowerBounds.mvPolynomialEqD AlgebraicClosureCarrier (Fin (M + 1)) (Option (Fin (M + 1)) ⊕ s) k
     (Sum.elim (fun o => o.elim (X i - 1) D.F) Subtype.val) (by
       rintro ((_ | j) | P)
       · exact (totalDegree_sub _ _).trans (max_le ((totalDegree_X _).trans_le (by omega)) (totalDegree_one.trans_le k.zero_le))
@@ -29,10 +29,10 @@ theorem submoduleFgSpanIffFgSpanFinset : TranscendentalSubmoduleCondition := fun
   obtain ⟨L, _, _, _, x, hx⟩ := ValuationHeightToolkit.D.valuationIdentity_4 D.prime
   refine ⟨t, ?_, fun i j => if x i = 0 then 0 else ∑ m ∈ Finset.range (t + 1), X i ^ (t - m) * homogeneousComponent m (h i (.inl (some j))),
     fun i => ?_⟩
-  · have a := cardLeMinpoly (a := M) (x := k) 0
+  · have a := le_T_of_le (a := M) (x := k) 0
     have b := xBound_2 0 k
     rw [ht, Fintype.card_fin]
-    exact cMFieldProperties 5 0 ((((Le.subInProof_2 a).add Le.ackBound).add Le.ackBound).mul (((Le.subInProof_2 b).add Le.ackBound).pow (((Le.subInProof_2 a).add Le.ackBound).add Le.ackBound)))
+    exact le_T_of_tower_bound 5 0 ((((Le.subInProof_2 a).add Le.of_le_65536).add Le.of_le_65536).mul (((Le.subInProof_2 b).add Le.of_le_65536).pow (((Le.subInProof_2 a).add Le.of_le_65536).add Le.of_le_65536)))
   have hm : ∀ j, (∑ m ∈ Finset.range (t + 1), X i ^ (t - m) * homogeneousComponent m (h i (.inl (some j)))).IsHomogeneous t := fun j =>
     IsHomogeneous.sum _ _ _ fun m a => (Nat.sub_add_cancel (Finset.mem_range_succ_iff.1 a)).subst
       ((isHomogeneous_X_pow i _).mul (homogeneousComponent_isHomogeneous m _))

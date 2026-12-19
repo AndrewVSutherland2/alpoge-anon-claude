@@ -22,9 +22,9 @@ def SubgroupInrBoundCondition : Prop := ∀ (A G : Type) [Group G] (a : G → A 
     ∀ Z W, SiegelModularVarieties.F.ClosedImpl X 𝓕 Z → SubringMapsCondition X 𝓕 Z W →
       ∃ s : Set (G ⧸ Λ), SubringMapsCondition X 𝓕' (SiegelModularVarieties.F.inrBound a ⊤ (Z ∩ ⋂ q ∈ s, a q.out '' Z)) (SiegelModularVarieties.F.inrBound a ⊤ W)
 def SubmoduleMatrixBaseCondition_3 : Prop := SiegelModularVarieties.F.submoduleMatrix → SubgroupInrBoundCondition
-def BaseCutOutInWeightCondition : Prop := ∀ (D : Dt) Γ (κ : Type) [Fintype κ] (θ : MatrixMvPolynomialCondition D.n ℝ → κ → ℂ) 𝒯, DimCondition D.L D.y₀ Γ → D.Base 3 θ 𝒯 →
+def BaseCutOutInWeightCondition : Prop := ∀ (D : Dt) Γ (κ : Type) [Fintype κ] (θ : MatrixMvPolynomialCondition D.n ℝ → κ → ℂ) 𝒯, Arithmetic D.L D.y₀ Γ → D.Base 3 θ 𝒯 →
   ∀ (N : ℕ) (ι : Type) [Finite ι] (γ : ι → Γ) (s : Set ι), ∃ C, ∀ Z, CutOutInWeightImpl D.X θ N Z →
-    MvPolynomialEvalCondition_9 D.L D.y₀ Γ C (fixedFieldMemIcc Γ (Z ∩ ⋂ q ∈ s, arithmeticAction (γ q).1 '' Z))
+    CutOutInWeight D.L D.y₀ Γ C (fixedFieldMemIcc Γ (Z ∩ ⋂ q ∈ s, arithmeticAction (γ q).1 '' Z))
 def MaximalCondition : Prop := padicAlgCl → SubMembershipIsFormCondition → BaseCutOutInWeightCondition
 
 end PureShimura.ProjectiveEmbedding

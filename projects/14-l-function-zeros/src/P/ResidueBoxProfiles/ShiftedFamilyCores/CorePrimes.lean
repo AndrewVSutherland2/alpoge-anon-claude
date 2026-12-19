@@ -18,12 +18,12 @@ variable {w : ZeroFreeHalfPlane.PairMemDomUpperData}
 
 variable {Φ : Type} [Fintype Φ] [DecidableEq Φ] {r : ℕ} {Q : Φ × Fin (r + 1) → ℕ} [∀ α, NeZero (Q α)]
 
-def artinLSeriesMatrix (ρ₀ : ℝ≥0) (g : Φ × Fin (r + 1) → ℕ → ℝ → ℝ≥0) (φ : Φ) : FinSignTypeAttributeData r :=
+def weightedProfile (ρ₀ : ℝ≥0) (g : Φ × Fin (r + 1) → ℕ → ℝ → ℝ≥0) (φ : Φ) : FinSignTypeAttributeData r :=
   fun i => (((r - (i : ℕ) : ℕ) : ℝ≥0) + ρ₀) • g (φ, i)
 
 def famZMod_11 {sc : UltrafilterTendstoAtTopRepData} (ρ₀ : ℝ≥0) {g : Φ × Fin (r + 1) → ℕ → ℝ → ℝ≥0} (J : ∀ α, w.AtTopMeasureCondition sc (Q α) (g α)) :
     FamImpl w (∀ α, ZMod (Q α)) :=
-  FamImpl.productSubmodules fun α => FamImpl.smul (((r - (α.2 : ℕ) : ℕ) : ℝ≥0) + ρ₀) (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl
+  FamImpl.pi fun α => FamImpl.smul (((r - (α.2 : ℕ) : ℕ) : ℝ≥0) + ρ₀) (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl
 
 def coreInProof_24 (P : Nat.Primes) (n : ℕ) (a : Φ → FinSignTypeAttributeData r) (E : MixedSampleSpace → Φ × Fin (r + 1) → ZMod ((P : ℕ) ^ n))
     (v : SpecAlgebraicClosureCarrier) : (w.core P).W'.M.F :=

@@ -12,7 +12,7 @@ import P.ClassFieldTheory.ExplicitFormulaBounds.WIdentity
 import P.ClassFieldTheory.ExplicitFormulaBounds.FinrankBound
 import P.ClassFieldTheory.ExplicitFormulaBounds.LogBound3
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace VonMangoldtArithmeticFunctionTheory
 
 open NumberField IsDedekindDomain
@@ -20,7 +20,7 @@ open NumberField IsDedekindDomain
 private theorem idealBound_37 (F : Type) [Field F] [NumberField F]
     (S : Set (HeightOneSpectrum (𝓞 F))) (x : ℝ) :
     {v ∈ S | (Ideal.absNorm v.asIdeal : ℝ) ≤ x}.Finite := by
-  apply (InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumBound (K := F) ⌊x⌋₊).subset
+  apply (DedekindZetaLogDeriv.heightOneSpectrumBound (K := F) ⌊x⌋₊).subset
   intro v hvImpl
   exact Nat.le_floor hvImpl.2
 
@@ -46,9 +46,9 @@ private theorem hcEqDivIff_2 {C T n z U A c B1Impl B2Impl StarIdentityConstantCo
     _ ≤ (C * T + T / 2) / z := by gcongr
     _ = (C + 1 / 2) * (1 / z) * T := by field_simp
 
-private theorem addBound_465 {n B1Impl B2Impl oneLeMulOfOneLeOfOneLe_2 lE mvPolynomialBound_2 N T logLeNatAbs ℓ lx : ℝ} (hB1 : B1Impl ≤ oneLeMulOfOneLeOfOneLe_2 * mvPolynomialBound_2)
+private theorem addBound_465 {n B1Impl B2Impl oneLeMulOfOneLeOfOneLe_2 lE mvPolynomialBound_2 N T argumentInProof_481 ℓ lx : ℝ} (hB1 : B1Impl ≤ oneLeMulOfOneLeOfOneLe_2 * mvPolynomialBound_2)
     (hN : N = oneLeMulOfOneLeOfOneLe_2 * n) (hn : 0 ≤ n) (hsx : 31 ≤ mvPolynomialBound_2) (hNBound_4 : 0 ≤ N)
-    (hB2 : B2Impl * logLeNatAbs ≤ lE) (hdisc : n * lE ≤ ℓ) (hValueNonneg_130 : 0 ≤ B2Impl) (hlg : 0.69 < logLeNatAbs)
+    (hB2 : B2Impl * argumentInProof_481 ≤ lE) (hdisc : n * lE ≤ ℓ) (hValueNonneg_130 : 0 ≤ B2Impl) (hlg : 0.69 < argumentInProof_481)
     (hℓ : 0 ≤ ℓ) (hLogLeLx : 6.2 ≤ lx) (hT : T = mvPolynomialBound_2 * (ℓ + N * lx)) :
     n * B1Impl + n * B2Impl ≤ T / 2 := by
   have h1 : n * B1Impl ≤ mvPolynomialBound_2 * N := by rw [hN]; nlinarith
@@ -156,7 +156,7 @@ private theorem hwExp {C : ℝ} (hC : 3 / 2 ≤ C) (K L : Type) [Field K] [Numbe
   have hcd : 0 ≤ isConjNcard σ := by unfold isConjNcard; positivity
   have hN1 : (1 : ℝ) ≤ Module.finrank ℚ L :=
     Nat.one_le_cast.mpr (Module.finrank_pos (R := ℚ) (M := L))
-  have differentiableOnEqExp : 0 ≤ Real.log x := Real.log_nonneg (by linarith)
+  have argumentInProof_397 : 0 ≤ Real.log x := Real.log_nonneg (by linarith)
   have hsq : 0 ≤ √x := Real.sqrt_nonneg x
   have hℓ : 0 ≤ cfInProof_3 L := valueNonneg_94 L
   have hP := iicLeLog x hx (by linarith)
@@ -204,5 +204,5 @@ theorem leOrGtFinrankLog {C : ℝ} (hC : 3 / 2 ≤ C) (h : NumberFieldIsGaloisCo
   · exact hwExp hC K L σ x hx h1.le
 
 end VonMangoldtArithmeticFunctionTheory
-end DeductionImpl
+end ClassFieldTheory
 

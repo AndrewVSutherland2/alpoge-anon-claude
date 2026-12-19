@@ -49,7 +49,7 @@ theorem hunifValuationLeOneIff : NumberFieldAlgebraMapCondition_2 := by
   obtain ⟨hlm, hK⟩ := h
   have hl : ¬ p ∣ l := fun h' => hlm (dvd_mul_of_dvd_left h' m)
   have hm : ¬ p ∣ m := fun h' => hlm (dvd_mul_of_dvd_right h' l)
-  have hAlgebraMapNeZero : l ≠ 0 := by rintro rfl; exact hl (dvd_zero p)
+  have argumentInProof_405 : l ≠ 0 := by rintro rfl; exact hl (dvd_zero p)
   have key := natAbs_discr_eq_absNorm_differentIdeal_mul_natAbs_discr_pow K (𝓞 K) M (𝓞 M)
   have hpD : p ∣ Ideal.absNorm (differentIdeal (𝓞 K) (𝓞 M)) := by
     have h1 : p ∣ (discr M).natAbs := Int.natCast_dvd.mp hM
@@ -84,7 +84,7 @@ theorem hunifValuationLeOneIff : NumberFieldAlgebraMapCondition_2 := by
   have hy0 : y ≠ 0 := by
     rintro rfl
     apply uniformPoints_2
-    rw [map_zero, zero_pow hAlgebraMapNeZero]
+    rw [map_zero, zero_pow argumentInProof_405]
   set u : K := z / y ^ l with hudef
   have hu : w.valuation K u = 1 := by
     rw [hudef, map_div₀, map_pow, hy, div_self uniformPoints_2]
@@ -107,10 +107,10 @@ theorem hunifValuationLeOneIff : NumberFieldAlgebraMapCondition_2 := by
   have hx0 : x0 ^ l = algebraMap (𝓞 K) M c := by
     rw [algebraMapInProof_210, mul_pow, hθ, ← map_pow, ← map_mul, IsScalarTower.algebraMap_apply (𝓞 K) K M]
     congr 1
-    obtain ⟨k, rfl⟩ : ∃ k, l = k + 1 := ⟨l - 1, (Nat.sub_add_cancel (Nat.pos_of_ne_zero hAlgebraMapNeZero)).symm⟩
+    obtain ⟨k, rfl⟩ : ∃ k, l = k + 1 := ⟨l - 1, (Nat.sub_add_cancel (Nat.pos_of_ne_zero argumentInProof_405)).symm⟩
     rw [hCEqAdd, map_mul, map_pow, Nat.add_sub_cancel]
     exact powIdentity_574 k hnd
-  have hIsIntegralEqMonicXPowSubC : IsIntegral (𝓞 K) x0 := ⟨X ^ l - C c, monic_X_pow_sub_C c hAlgebraMapNeZero, by
+  have hIsIntegralEqMonicXPowSubC : IsIntegral (𝓞 K) x0 := ⟨X ^ l - C c, monic_X_pow_sub_C c argumentInProof_405, by
     rw [← aeval_def]
     simp [hx0]⟩
   let x : 𝓞 M := ⟨x0, isIntegral_trans x0 hIsIntegralEqMonicXPowSubC⟩
@@ -136,6 +136,6 @@ theorem hunifValuationLeOneIff : NumberFieldAlgebraMapCondition_2 := by
     change Algebra.adjoin K {x0} = ⊤
     rw [← h1, hIntermediateFieldEqTop_14, IntermediateField.top_toSubalgebra]
   have hmem := aeval_derivative_mem_differentIdeal (A := 𝓞 K) (K := K) (L := M) x hAdjoinEqTop_11
-  exact aevalNotMemP hAlgebraMapNeZero P x c hx hc (fun h1 => hl ((hIntValuationEqOneIffMemPrimeCompl l).mp h1)) (polynomialInProof_117 hmem)
+  exact aevalNotMemP argumentInProof_405 P x c hx hc (fun h1 => hl ((hIntValuationEqOneIffMemPrimeCompl l).mp h1)) (polynomialInProof_117 hmem)
 
 end ExplicitBounds.CycleTypeRingOfIntegersTheory.CycleTypeUnderTheory

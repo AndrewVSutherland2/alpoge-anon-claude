@@ -19,9 +19,9 @@ theorem ofInternal_toInternal {K : Type} [Field K] {N δ : ℕ}
 theorem toInternal_ofInternal {K : Type} [Field K] {N δ : ℕ}
     (f : DynamicalSmallPoints.ProjectiveEndomorphism K N δ) : toInternal (ofInternal f) = f := rfl
 
-theorem arithmeticActionImpl_agree {K : Type} [Field K] {N δ : ℕ}
+theorem evalVec_agree {K : Type} [Field K] {N δ : ℕ}
     (f : HeightGapFromSmallPoints.ProjectiveEndomorphism K N δ) :
-    f.arithmeticActionImpl = (toInternal f).arithmeticActionImpl := rfl
+    f.evalVec = (toInternal f).evalVec := rfl
 
 theorem IsPreperiodicPt_agree {K : Type} [Field K] {N δ : ℕ}
     (f : HeightGapFromSmallPoints.ProjectiveEndomorphism K N δ) : f.IsPreperiodicPt = (toInternal f).IsPreperiodicPt := rfl

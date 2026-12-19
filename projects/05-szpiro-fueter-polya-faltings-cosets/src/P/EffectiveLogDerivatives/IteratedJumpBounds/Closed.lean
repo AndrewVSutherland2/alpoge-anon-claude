@@ -9,26 +9,26 @@ open Arithmetic.V.EffectiveForm
 
 namespace ValuationConditionJumpCondition_2
 
-private theorem hGLe {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : G b ≤ lLeSubring G b := by
-  simpa [lLeSubring] using hG.jumpLeRoot 0 (4 * b + 8) b
+private theorem hGLe {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : G b ≤ lLeSubring G b := by
+  simpa [lLeSubring] using hG.jump_iterate_le_add 0 (4 * b + 8) b
 
-private theorem monotoneInProof_91 {G : ℕ → ℕ} (hG : ValuationCondition G) : Monotone (lLeSubring G) := by
+private theorem monotoneInProof_91 {G : ℕ → ℕ} (hG : IsGrowthFunction G) : Monotone (lLeSubring G) := by
   intro b b' hb
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hb
   calc jump^[4 * b + 8] G b ≤ jump^[4 * b + 8] G (b + k) := (hG.valuationConditionEffectiveForm _).1 hb
-    _ ≤ jump^[4 * b + 8 + 4 * k] G (b + k) := hG.jumpLeRoot _ _ _
+    _ ≤ jump^[4 * b + 8 + 4 * k] G (b + k) := hG.jump_iterate_le_add _ _ _
     _ = lLeSubring G (b + k) := by rw [lLeSubring, show 4 * b + 8 + 4 * k = 4 * (b + k) + 8 by ring]
 
-private theorem valuationCondition_89 {G : ℕ → ℕ} (hG : ValuationCondition G) : ValuationCondition (lLeSubring G) :=
+private theorem valuationCondition_89 {G : ℕ → ℕ} (hG : IsGrowthFunction G) : IsGrowthFunction (lLeSubring G) :=
   ⟨monotoneInProof_91 hG, fun b => (hG.2 b).trans (hGLe hG b)⟩
 
-private theorem jumpBound_6 {G : ℕ → ℕ} (hG : ValuationCondition G) {s b : ℕ} (hsbImpl : s ≤ b) :
+private theorem jumpBound_6 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {s b : ℕ} (hsbImpl : s ≤ b) :
     (jump^[4 * s + 4] G)^[3] b ≤ lLeSubring G b := by
   have hH := hG.valuationConditionEffectiveForm (4 * s + 4)
   calc (jump^[4 * s + 4] G)^[3] b ≤ jump (jump^[4 * s + 4] G) b :=
-        hH.powLeJump_2 (le_trans (by omega) (hH.addLeMax 99 b))
+        hH.powLeJump_2 (le_trans (by omega) (hH.add_le_iterate 99 b))
     _ = jump^[4 * s + 5] G b := by rw [← Function.iterate_succ_apply' jump]
-    _ ≤ jump^[4 * s + 5 + (4 * (b - s) + 3)] G b := hG.jumpLeRoot _ _ _
+    _ ≤ jump^[4 * s + 5 + (4 * (b - s) + 3)] G b := hG.jump_iterate_le_add _ _ _
     _ = lLeSubring G b := by rw [lLeSubring, show 4 * s + 5 + (4 * (b - s) + 3) = 4 * b + 8 by omega]
 
 end ValuationConditionJumpCondition_2

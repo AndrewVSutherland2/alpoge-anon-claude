@@ -61,6 +61,6 @@ theorem depGtMono_2 (W : MvPolynomialTopCondition_171) (twoPosMono : MvPolynomia
     (matrixIffEval_2 (dvdZeroMatrixIff r.ringHomDFunLike.1 s))
   have s' : matrixPowerSeries e N a a' κ ((r.A d).subtype.comp (i.comp MvPowerSeries.C)) ((r.A d).subtype.comp (i.comp f))
       ((r.A d).subtype.comp x') ((Y * (k'⁻¹ * Γ * k).map i).map (r.A d).subtype) := by rw [Matrix.map_mul]; exact s
-  exact ⟨x', Y, m₁, submoduleNilCons t₁, s', fun t ev h => ok.proveClosedDistanceConstraints M c a ha a' ha' N κ _ _ _
+  exact ⟨x', Y, m₁, submoduleNilCons t₁, s', fun t ev h => ok.exists_of_mem_zariskiClosure M c a ha a' ha' N κ _ _ _
     (polynomialEqMvPolynomial t ev h ▸ bindEqAlgebraMap_2 ev (mapZeroMapPow _ Subtype.val_injective (dvdZeroMatrixIff r.ringHomDFunLike.1 s')))⟩)
 end PureShimura.PadicFrobenius.FrobeniusMatrices

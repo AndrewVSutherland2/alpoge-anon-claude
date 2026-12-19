@@ -9,7 +9,7 @@ open ArithmeticProofFramework.ZerosVariant
 
 open scoped NNReal BigOperators
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 namespace PairMemDomUpperData
@@ -45,8 +45,8 @@ theorem NameSpanChartKindData.evalBoundInProof_4 {ω : TotalDegreeRegularConditi
   · intro P hP
     simp only [Finset.mem_filter] at hP ⊢
     refine ⟨hP.1, fun hQ => hP.2 fun E hE => ?_⟩
-    calc dist (w.polynomialIdentity P x') (w.derivationInProof.coneImpl P n a E)
-        ≤ dist (w.polynomialIdentity P x') (w.polynomialIdentity P x) + dist (w.polynomialIdentity P x) (w.derivationInProof.coneImpl P n a E) := dist_triangle _ _ _
+    calc dist (w.polynomialIdentity P x') (w.derivationInProof.localDigitFiltration P n a E)
+        ≤ dist (w.polynomialIdentity P x') (w.polynomialIdentity P x) + dist (w.polynomialIdentity P x) (w.derivationInProof.localDigitFiltration P n a E) := dist_triangle _ _ _
       _ ≤ r + e := by
         gcongr
         · exact (distBound_209 w P x' x).trans (by rw [dist_comm]; exact hx)
@@ -72,4 +72,4 @@ theorem NeZeroSubmoduleZModDigitsData.eqvRefl {ω : TotalDegreeRegularCondition}
 
 end PairMemDomUpperData
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

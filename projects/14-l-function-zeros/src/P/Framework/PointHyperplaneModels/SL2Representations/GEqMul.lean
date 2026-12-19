@@ -21,12 +21,12 @@ theorem wronskianLeMul {f g : k[X]} (hW : wronskian f g ≠ 0) :
   rcases hf.lt_or_eq with hlt | heq
   · have := natDegree_wronskian_lt_add hW
     omega
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     rintro rfl
     exact hW (wronskian_zero_left g)
   have hlc : f.coeff (maxNatDegree f g) ≠ 0 := by
     rw [← heq, coeff_natDegree]
-    exact leadingCoeff_ne_zero.mpr rEqZero
+    exact leadingCoeff_ne_zero.mpr argumentInProof_438
   obtain ⟨c, hc⟩ : ∃ c, c * f.coeff (maxNatDegree f g) = g.coeff (maxNatDegree f g) := ⟨_, div_mul_cancel₀ _ hlc⟩
   have hh : (g - C c * f).natDegree ≤ maxNatDegree f g - 1 := by
     rw [natDegree_le_iff_coeff_eq_zero]

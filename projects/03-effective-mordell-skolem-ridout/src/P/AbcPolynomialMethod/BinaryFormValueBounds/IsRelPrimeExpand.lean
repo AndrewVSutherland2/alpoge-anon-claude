@@ -34,10 +34,10 @@ def SquarefreeCondition (a b : ℕ) (Φ : MvPolynomial (Fin 2) ℤ) : Prop :=
 
 def lo : intermediateFieldFrame p →ₐ[intermediateFieldAlgebraicClosure p] idealMvPowerSeries (intermediateFieldAlgebraicClosure p) notAlgebraicIndependent := rename fun i => comapIffValuation i 0
 
-def arithmeticRoth (a b : ℕ) : idealMvPowerSeries (intermediateFieldAlgebraicClosure p) notAlgebraicIndependent :=
+def wittCrossTerm (a b : ℕ) : idealMvPowerSeries (intermediateFieldAlgebraicClosure p) notAlgebraicIndependent :=
   C (b : intermediateFieldAlgebraicClosure p) * X (comapIffValuation 1 0) ^ p * X (comapIffValuation 0 1) - C (a : intermediateFieldAlgebraicClosure p) * X (comapIffValuation 0 0) ^ p * X (comapIffValuation 1 1)
 
-def supIdentity (a b : ℕ) : submoduleBinaryPolynomial p →+* idealMvPowerSeries (intermediateFieldAlgebraicClosure p) notAlgebraicIndependent := Polynomial.eval₂RingHom (lo p).toRingHom (arithmeticRoth p a b)
+def supIdentity (a b : ℕ) : submoduleBinaryPolynomial p →+* idealMvPowerSeries (intermediateFieldAlgebraicClosure p) notAlgebraicIndependent := Polynomial.eval₂RingHom (lo p).toRingHom (wittCrossTerm p a b)
 
 def evalIdentity_38 (a b : ℕ) (x : Fin 2 → ℤ) (f : submoduleBinaryPolynomial p) : intermediateFieldAlgebraicClosure p := ev (intermediateFieldAlgebraicClosure p) notAlgebraicIndependent (wittVector_2 p (intermediateFieldAlgebraicClosure p) x) (supIdentity p a b f)
 

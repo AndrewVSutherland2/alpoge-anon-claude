@@ -1,6 +1,6 @@
 import P.MilnorWoodMethod.BranchedCoverFunctions.MvPolynomialEvalXGt
 import P.MilnorWoodMethod.BranchedCoverFunctions.MvPolynomialNeZero
-import P.MilnorWoodMethod.BranchedCoverFunctions.EvalDistinctEqComapSubmodule2
+import P.MilnorWoodMethod.BranchedCoverFunctions.RootCoverLocalSheets
 
 noncomputable section
 

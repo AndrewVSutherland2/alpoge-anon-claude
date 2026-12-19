@@ -48,8 +48,8 @@ theorem redEqSupportMonomial (π : Pair F) (U : ι → B.M.Sub Unit) :
   rw [equivIdentity_4, equivIdentity_4]
   refine le_antisymm (Finset.le_inf fun j hj => ?_) (univLeB _ _ (matrixEqOne_16 _ ι) fun j => ?_)
   · rw [← castRingHomTransposeEq]
-    exact comapSubmoduleIff_3.1 ((redBound_2 B π (matrixInProof_76 ℤ fun _ : Unit => j) _).trans
-      ((B.red π).monotone (comapSubmoduleIff_3.2 (castRingHomTransposeEq F _ ▸ Finset.inf_le hj))))
+    exact comapIff_3.1 ((redBound_2 B π (matrixInProof_76 ℤ fun _ : Unit => j) _).trans
+      ((B.red π).monotone (comapIff_3.2 (castRingHomTransposeEq F _ ▸ Finset.inf_le hj))))
   · rw [← transposeIdentity_2]
     exact (redBound_2 B π (matrixInProof_76 ℤ fun _ : Unit => j).transpose _).trans
       ((B.red π).monotone (transposeIdentity_2 F _ ▸ matrixLeUniv U j))
@@ -71,20 +71,20 @@ theorem subEqRes (π : A.PrImpl) (E' : BinaryForms.Data (A.A₀.res π.1).M k) (
     FiniteMassSubmoduleSystem.rank (E'.sections e) - FiniteMassSubmoduleSystem.rank (E.sections e) =
       ((A.A₀.res π.1).M.rel
         (A.B.red π (((⊤ : A.M.Sub (Fin e)).directSum (RedDisjointEmptyLeftTheory.lam E.z E.R)).map
-          (intMatrixCast A.F (RedDisjointEmptyLeftTheory.evalDistinctElim (RedDisjointEmptyLeftTheory.co E.existsIsUnitFactorial E.R e)))))
+          (intMatrixCast A.F (RedDisjointEmptyLeftTheory.graphMatrix (RedDisjointEmptyLeftTheory.co E.existsIsUnitFactorial E.R e)))))
         ((A.B.red π ((⊤ : A.M.Sub (Fin e)).directSum (RedDisjointEmptyLeftTheory.lam E.z E.R))).map
-          (intMatrixCast _ (RedDisjointEmptyLeftTheory.evalDistinctElim (RedDisjointEmptyLeftTheory.co E.existsIsUnitFactorial E.R e))))).toReal := by
+          (intMatrixCast _ (RedDisjointEmptyLeftTheory.graphMatrix (RedDisjointEmptyLeftTheory.co E.existsIsUnitFactorial E.R e))))).toReal := by
   have hΓ := RedDisjointEmptyLeftTheory.lamIdentity_7 E.toData E.cast E.one e
   have hLe_67 : E'.sections e = (A.B.red π (RedDisjointEmptyLeftTheory.lam E.z E.R)).comap (intMatrixCast _ (RedDisjointEmptyLeftTheory.co E.existsIsUnitFactorial E.R e)) := by
     rw [RedDisjointEmptyLeftTheory.lamIdentity_7 E' h.1 E.one, redEqLam, h.2.2, funext h.2.1]
   have g₁ := RedDisjointEmptyLeftTheory.selIdentityLeRfl (intMatrixCast A.F (RedDisjointEmptyLeftTheory.co E.existsIsUnitFactorial E.R e)) (RedDisjointEmptyLeftTheory.lam E.z E.R)
   have g₂ := RedDisjointEmptyLeftTheory.selIdentityLeRfl (intMatrixCast (AlgebraicClosureZMod π.1) (RedDisjointEmptyLeftTheory.co E.existsIsUnitFactorial E.R e))
     (A.B.red π (RedDisjointEmptyLeftTheory.lam E.z E.R))
-  unfold RedDisjointEmptyLeftTheory.evalDistinctEqComapSubmodule at g₁ g₂
+  unfold RedDisjointEmptyLeftTheory.restrictedGraph at g₁ g₂
   rw [← RedDisjointEmptyLeftTheory.oneApplyEq] at g₁ g₂
-  have below := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (intMatrixCast A.F (RedDisjointEmptyLeftTheory.evalDistinctElim (RedDisjointEmptyLeftTheory.co E.existsIsUnitFactorial E.R e)))
+  have below := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (intMatrixCast A.F (RedDisjointEmptyLeftTheory.graphMatrix (RedDisjointEmptyLeftTheory.co E.existsIsUnitFactorial E.R e)))
     ((⊤ : A.M.Sub (Fin e)).directSum (RedDisjointEmptyLeftTheory.lam E.z E.R))
-  have above := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (intMatrixCast (AlgebraicClosureZMod π.1) (RedDisjointEmptyLeftTheory.evalDistinctElim (RedDisjointEmptyLeftTheory.co E.existsIsUnitFactorial E.R e)))
+  have above := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (intMatrixCast (AlgebraicClosureZMod π.1) (RedDisjointEmptyLeftTheory.graphMatrix (RedDisjointEmptyLeftTheory.co E.existsIsUnitFactorial E.R e)))
     (A.B.red π ((⊤ : A.M.Sub (Fin e)).directSum (RedDisjointEmptyLeftTheory.lam E.z E.R)))
   have sum : A.B.red π ((⊤ : A.M.Sub (Fin e)).directSum (RedDisjointEmptyLeftTheory.lam E.z E.R)) =
       (⊤ : (A.A₀.res π.1).M.Sub (Fin e)).directSum (A.B.red π (RedDisjointEmptyLeftTheory.lam E.z E.R)) := by
@@ -102,12 +102,12 @@ theorem subNonnegTransGe : PrimesDataCondition := by
   intro A k E P s E' e h
   have powNeZero := fun τ (hτ : τ ∈ s) => subEqRes A E ⟨P, τ⟩ (E' τ) (h τ hτ) e
   refine ⟨fun τ hτ => sub_nonneg.1 ((powNeZero τ hτ).trans_ge ENNReal.toReal_nonneg), ?_⟩
-  have bound := A.B.polynomialIdentityBound P s (RedDisjointEmptyLeftTheory.evalDistinctElim (RedDisjointEmptyLeftTheory.co E.existsIsUnitFactorial E.R e))
+  have bound := A.B.polynomialIdentityBound P s (RedDisjointEmptyLeftTheory.graphMatrix (RedDisjointEmptyLeftTheory.co E.existsIsUnitFactorial E.R e))
     ((⊤ : A.M.Sub (Fin e)).directSum (RedDisjointEmptyLeftTheory.lam E.z E.R))
   rw [← NumberFieldPrimesPlaceDegData.relGrpOver] at bound
-  have fin : A.B.relGrpOver P (RedDisjointEmptyLeftTheory.evalDistinctElim (RedDisjointEmptyLeftTheory.co E.existsIsUnitFactorial E.R e))
+  have fin : A.B.relGrpOver P (RedDisjointEmptyLeftTheory.graphMatrix (RedDisjointEmptyLeftTheory.co E.existsIsUnitFactorial E.R e))
       ((⊤ : A.M.Sub (Fin e)).directSum (RedDisjointEmptyLeftTheory.lam E.z E.R)) ≠ ∞ := by
-    have sum := A.dg.summable (RedDisjointEmptyLeftTheory.evalDistinctElim (RedDisjointEmptyLeftTheory.co E.existsIsUnitFactorial E.R e)) _ (subDirectSumSubmodules_3 A E e)
+    have sum := A.dg.summable (RedDisjointEmptyLeftTheory.graphMatrix (RedDisjointEmptyLeftTheory.co E.existsIsUnitFactorial E.R e)) _ (subDirectSumSubmodules_3 A E e)
     have hP : ENNReal.ofReal (Real.log P) ≠ 0 :=
       (ENNReal.ofReal_pos.2 (Real.log_pos (by exact_mod_cast P.2.one_lt))).ne'
     intro htop

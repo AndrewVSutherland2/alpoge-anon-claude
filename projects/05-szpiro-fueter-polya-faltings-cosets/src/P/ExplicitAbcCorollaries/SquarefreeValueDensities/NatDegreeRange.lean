@@ -61,7 +61,7 @@ private theorem valueNonneg_276 (r : ℕ) (A : ℝ) (hr : 1 ≤ r) : 0 ≤ power
   rw [div_le_one (by positivity)]
   nlinarith
 
-theorem natDegreeRange_3 (hC : CardLogCondition_2) (hD : SubalgebraEndNatDegreeCondition) (hE : SubalgebraEndEvalCondition) (hH : CorollariesEvalCondition)
+theorem natDegreeRange_3 (hC : CardLogCondition_2) (hD : ProductOfShiftsNatDegreeEq) (hE : ProductOfShiftsEvalEq) (hH : CorollariesEvalCondition)
     (hR : PrimeAbcStatementCondition) : CastRingHomSeparableCondition_18 := by
   intro f A l₀ _ hr isWeightedHomogeneous_33 hCross_2
   obtain ⟨C₁, hC₁⟩ := hC f 3
@@ -101,7 +101,7 @@ theorem natDegreeRange_3 (hC : CardLogCondition_2) (hD : SubalgebraEndNatDegreeC
     intro a ha
     simp only [hS, Finset.mem_insert, Finset.mem_singleton] at ha
     rcases ha with rfl | rfl | rfl <;> rw [abs_le] <;> omega
-  set g := subalgebraEnd_4 f S with hg
+  set g := productOfShifts f S with hg
   have hNatDegreeMapOfLeadingCoeffNeZero : g.natDegree = 3 * r := by rw [hg, hD, hcard]
   have hB : ∀ i, Real.log (max 1 |(g.coeff i : ℝ)|) ≤ C₁ + 3 * r * Real.log (1 + t) := by
     intro i
@@ -154,18 +154,18 @@ theorem natDegreeRange_3 (hC : CardLogCondition_2) (hD : SubalgebraEndNatDegreeC
     unfold AbcStatement.naturalRadical
     exact Finset.prod_pos fun p hp => (Nat.prime_of_mem_primeFactors hp).pos
   have hpos : ∀ p : ℕ, p.Prime → (0 : ℝ) < p := fun p hp => by exact_mod_cast hp.pos
-  have hAbcStatementEqBy_4 : (AbcStatement.naturalRadical N.natAbs : ℝ) * ((p₀ : ℝ) * p₁ * p₂) ≤ |(N : ℝ)| := by
+  have argumentInProof_217 : (AbcStatement.naturalRadical N.natAbs : ℝ) * ((p₀ : ℝ) * p₁ * p₂) ≤ |(N : ℝ)| := by
     rw [← Int.cast_abs, ← Nat.cast_natAbs]
     exact_mod_cast hradImpl
   have hq₀ := hpos _ hp₀
   have hq₁ := hpos _ hp₁
   have hq₂ := hpos _ hp₂
-  have hAbcStatementIdentity_3 : (0 : ℝ) < AbcStatement.naturalRadical N.natAbs := by exact_mod_cast hLogEqLogNatCastNonneg_4
-  have logInProof_155 := Real.log_le_log (by positivity) hAbcStatementEqBy_4
+  have argumentInProof_223 : (0 : ℝ) < AbcStatement.naturalRadical N.natAbs := by exact_mod_cast hLogEqLogNatCastNonneg_4
+  have logInProof_155 := Real.log_le_log (by positivity) argumentInProof_217
   have hv0Impl : ((f.eval ((m : ℕ) : ℤ) : ℤ) : ℝ) ≠ 0 := Int.cast_ne_zero.mpr h0
   have hv1 : ((f.eval ((m + s : ℕ) : ℤ) : ℤ) : ℝ) ≠ 0 := Int.cast_ne_zero.mpr h1
   have hv2Impl : ((f.eval ((m + t : ℕ) : ℤ) : ℤ) : ℝ) ≠ 0 := Int.cast_ne_zero.mpr h2
-  rw [Real.log_mul hAbcStatementIdentity_3.ne' (by positivity), Real.log_mul (by positivity) hq₂.ne',
+  rw [Real.log_mul argumentInProof_223.ne' (by positivity), Real.log_mul (by positivity) hq₂.ne',
     Real.log_mul hq₀.ne' hq₁.ne', hN, Int.cast_mul, Int.cast_mul, abs_mul, abs_mul,
     Real.log_mul (by positivity) (by positivity), Real.log_mul (by positivity) (by positivity)] at logInProof_155
   have hlpImpl : ∀ (p k : ℕ), p.Prime → m ≤ k → k < p ^ 2 → Real.log m < 2 * Real.log p := by

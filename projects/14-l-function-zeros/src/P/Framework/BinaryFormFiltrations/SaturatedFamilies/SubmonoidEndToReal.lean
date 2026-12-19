@@ -81,13 +81,13 @@ private theorem exists_liftImpl (f n : ℕ) (𝔟 : SaturatedFamily M) (h : 𝔟
 
 theorem submonoidEndLeToReal (hx : x.ringHomEqSupport ≠ ∞) (hε : 0 < ε) : ∀ᶠ f in atTop, ∃ (𝔟 : SaturatedFamily M) (h : 𝔟.HasFiniteDegree),
     rankDistance (submonoidEnd_2.gen Λ f 𝔟 h) x ≤ ε ∧ 𝔟.degree / Λ.Q f ≤ x.ringHomEqSupport.toReal + ε := by
-  obtain ⟨f₀, -, 𝔟, ⟨h, isOpenMemTarget⟩, hd⟩ := submonoidEnd_2.genEqAeval x hx hε 0
+  obtain ⟨f₀, -, 𝔟, ⟨h, argumentInProof_479⟩, hd⟩ := submonoidEnd_2.genEqAeval x hx hε 0
   refine eventually_atTop.2 ⟨f₀, fun f hf => ?_⟩
   obtain ⟨n, rfl⟩ := Nat.exists_eq_add_of_le hf
   obtain ⟨𝔠, hc, e, d⟩ := exists_liftImpl f₀ n 𝔟 h
   refine ⟨𝔠, hc, ?_, d.le.trans hd⟩
   rw [e, supCommInfCommEq]
-  exact (submonoidEnd_2.iffSubBoundMonotone _ _ _).2 isOpenMemTarget
+  exact (submonoidEnd_2.iffSubBoundMonotone _ _ _).2 argumentInProof_479
 
 theorem submonoidEndLeAdd (hx : x.ringHomEqSupport ≠ ∞) (hε : 0 < ε) (hδ : 0 < δ) : ∀ᶠ f in atTop, ∃ (𝔟 : SaturatedFamily M) (h : 𝔟.HasFiniteDegree),
     rankDistance (submonoidEnd_2.gen Λ f 𝔟 h) x ≤ δ ∧ submonoidEndToReal N z x ≤ onePoint Λ N z f 𝔟 + ε := by
@@ -124,7 +124,7 @@ theorem addBound_420 (hx : x.ringHomEqSupport ≠ ∞) (hy : y.ringHomEqSupport 
   have i := submonoidEnd_2.genIdentity_2 f ha hb ▸ submonoidEndBound_20 (Λ := Λ) N z f (ha.degreeOfLeN hb)
   set a := submonoidEnd_2.gen Λ f 𝔞 ha
   set b := submonoidEnd_2.gen Λ f 𝔟 hb
-  have isOpenMemTarget := addBound_35 a x b y
+  have argumentInProof_479 := addBound_35 a x b y
   have := valueNonneg_8 (a ⊔ b) (x ⊔ y)
   have := valueNonneg_8 (a ⊓ b) (x ⊓ y)
   have := min_le_left δ₁ δ₂
@@ -137,12 +137,12 @@ theorem submonoidEndBound_13 {M' : FiniteMassSubmoduleSystem.{0} K} (d : FiniteM
     submonoidEndToReal N z x ≤ submonoidEndToReal N (fun v => d.mapFiltration (z v)) (submonoidEnd_2.valueNonnegPolynomialLe d x) := by
   refine le_of_forall_pos_le_add fun ε hε => ?_
   obtain ⟨δ, hδ, H⟩ := addBound_366 N (fun v => d.mapFiltration (z v)) (submonoidEnd_2.valueNonnegPolynomialLe d x) (half_pos hε)
-  obtain ⟨f, 𝔟, h, isOpenMemTarget, hd⟩ := (submonoidEndLeAdd N z hx (half_pos hε) hδ).exists
+  obtain ⟨f, 𝔟, h, argumentInProof_479, hd⟩ := (submonoidEndLeAdd N z hx (half_pos hε) hδ).exists
   have ddImpl := matrixIdentityDivLeDivOfNonnegLe Λ (N := N) d hz f h
   have le := submonoidEnd_2.genIdentity_15 d f h ▸
     submonoidEndBound_20 (Λ := Λ) N (fun v => d.mapFiltration (z v)) f (𝔟.tendstoIdentity_2 d h).1
   linarith [H _ (ne_top_of_le_ne_top (submonoidEndDistinct f 𝔟 h) (submonoidEnd_2.finGenLe d _))
-    ((submonoidEndBound_24 d _ _).trans isOpenMemTarget)]
+    ((submonoidEndBound_24 d _ _).trans argumentInProof_479)]
 end Bounded
 
 theorem submonoidEndIdentity (s : OnePoint K) (y : M.F) (x : submonoidEnd_2 Λ M) : submonoidEnd.isIntegralToSubring s y (L2Filtration.ofLatticeElement x) = submonoidEnd_2.isIntegralToSubring s y x :=

@@ -1,7 +1,7 @@
 module
 
 public import P.Framework.PointHyperplaneModels.EmbeddingsAndLimits.IsClosed
-public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.ComapSubmodule
+public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.Map
 
 @[expose] public section
 
@@ -29,7 +29,7 @@ variable (h : TopBotSupIInfSubtypeData 𝒟) (C : MeasurableSpaceMeasureFinCellD
        exact h.limInfMem fun n => (hE n).2.2⟩
 
 theorem measurableMeasurableSpace {g : Ω → ℝ} (hg : Measurable g) (up : ∀ a, C.cell {ω | a ≤ g ω} ∈ 𝒟)
-    (totalDegreeIffEval : ∀ a, C.cell {ω | a ≤ -g ω} ∈ 𝒟) : Measurable[h.measurableSpaceInProof_2 C] g := by
+    (argumentInProof_518 : ∀ a, C.cell {ω | a ≤ -g ω} ∈ 𝒟) : Measurable[h.measurableSpaceInProof_2 C] g := by
   refine @measurable_of_Ici ℝ Ω _ _ _ (h.measurableSpaceInProof_2 C) _ _ _ g fun a => ?_
   have hlt : {ω | a ≤ g ω}ᶜ = ⋃ n : ℕ, {ω | -(a - 1 / (n + 1)) ≤ -g ω} := by
     ext ω
@@ -45,16 +45,16 @@ theorem measurableMeasurableSpace {g : Ω → ℝ} (hg : Measurable g) (up : ∀
   refine ⟨measurableSet_le measurable_const hg, up a, ?_⟩
   rw [hlt, C.cellIdentity_2 (E := fun n : ℕ => {ω | -(a - 1 / (n + 1)) ≤ -g ω})
     fun n => measurableSet_le measurable_const hg.neg]
-  exact h.limSupMem fun n => totalDegreeIffEval _
+  exact h.limSupMem fun n => argumentInProof_518 _
 
 include h in
 theorem cellMembership {J : Type*} {g : Ω → J → ℝ} (hg : Measurable g)
-    (up : ∀ i a, C.cell {ω | a ≤ g ω i} ∈ 𝒟) (totalDegreeIffEval : ∀ i a, C.cell {ω | a ≤ -g ω i} ∈ 𝒟)
+    (up : ∀ i a, C.cell {ω | a ≤ g ω i} ∈ 𝒟) (argumentInProof_518 : ∀ i a, C.cell {ω | a ≤ -g ω i} ∈ 𝒟)
     {F : Set (J → ℝ)}
     (hF : MeasurableSet F) : C.cell (g ⁻¹' F) ∈ 𝒟 := by
   have hm : Measurable[h.measurableSpaceInProof_2 C] g :=
     (@measurable_pi_iff Ω J (fun _ => ℝ) (h.measurableSpaceInProof_2 C) _ g).2 fun i =>
-      h.measurableMeasurableSpace C (measurable_pi_iff.1 hg i) (up i) (totalDegreeIffEval i)
+      h.measurableMeasurableSpace C (measurable_pi_iff.1 hg i) (up i) (argumentInProof_518 i)
   obtain ⟨-, hc, -⟩ := hm hF
   exact hc
 end TopBotSupIInfSubtypeData

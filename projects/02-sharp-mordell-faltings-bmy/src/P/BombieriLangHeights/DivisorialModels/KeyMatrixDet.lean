@@ -7,7 +7,7 @@ public import P.EffectiveFunctionFields.DivisorialForms.IterateIterateSuccApply
 
 noncomputable section
 namespace Arithmetic.DivisorialModels
-open AbcStatement NumberField Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives Arithmetic.CompleteVarieties Arithmetic.ExplicitHeights.LiftLangCondition Real
+open AbcStatement NumberField Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives Arithmetic.CompleteVarieties Arithmetic.ExplicitHeights.LiftFormValueInequality Real
 
 namespace LiftCondition_47
 
@@ -46,7 +46,7 @@ theorem keyMatrixDet : LiftCondition_47 := by
   intro hP G G' hJImpl hR g L P T e s t b u _ hL hreg hu F _ _ z w hz hw ht hu1
   have hG := hJImpl.1
   have lamTop : ∀ j ≤ g, G^[j] g ≤ G' g := fun j hj =>
-    (hG.powLeJump_2 (hj.trans (hG.bLePow 99 g))).trans (by simpa using hJImpl.2 g)
+    (hG.powLeJump_2 (hj.trans (hG.le_iterate 99 g))).trans (by simpa using hJImpl.2 g)
   have key : ∀ j ≤ L, ∃ u', OrthonormalCondition (G^[j] g) P T u' ∧ (∀ l, w (z.val (u' l)) = 1) ∧
       (1 ≤ w (z.val b) * w (z.val (P.matrixDet u')) ^ e ∨
         exp (j * Place.logNorm (.inr w)) * w (z.val (P.matrixDet u)) ≤ w (z.val (P.matrixDet u'))) := by
@@ -57,12 +57,12 @@ theorem keyMatrixDet : LiftCondition_47 := by
       intro hj
       obtain ⟨v, hvImpl, hv1, aMemB⟩ := ih (by omega)
       have hOrderEqBy : j + 1 ≤ g := hj.trans hL
-      have hmono : G^[j] g ≤ G^[j + 1] g := hG.powLeSize (by omega) le_rfl
+      have hmono : G^[j] g ≤ G^[j + 1] g := hG.iterate_mono (by omega) le_rfl
       rcases aMemB with hstop | hValueNonneg_35
       · exact ⟨v, maximalIdealInProof_2 hmono hvImpl, hv1, Or.inl hstop⟩
       · have hGj : G (G^[j] g) = G^[j + 1] g := (Function.iterate_succ_apply' G j g).symm
         have hle : G (G^[j] g) ≤ G' g := hGj ▸ lamTop (j + 1) hOrderEqBy
-        have hgjImpl : g ≤ G^[j] g := hG.bLePow j g
+        have hgjImpl : g ≤ G^[j] g := hG.le_iterate j g
         obtain ⟨v', hv', hHv, submoduleInProof_281⟩ := hR (G^[j] g) 1 P T e s t b v rfl (by omega)
           (boundedDegree_81 hgjImpl hreg) hvImpl F z w (liftCondition_20 hle hz)
           (boundEqOne_3 hP _ hle hw) ht hv1

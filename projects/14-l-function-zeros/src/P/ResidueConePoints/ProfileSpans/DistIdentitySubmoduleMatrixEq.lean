@@ -72,7 +72,7 @@ theorem indicatorIdentity_19 (I : Set ℝ) :
   · by_cases hμ : μ ∈ I <;> simp [Set.indicator_apply, hμ]
   · simp
 
-theorem coneIdentity_47 {I : Set ℝ} {t : FinSignTypeAttributeData r} (ht : ArtinLSeriesCondition_9 Iᶜ t) :
+theorem coneIdentity_47 {I : Set ℝ} {t : FinSignTypeAttributeData r} (ht : SupportedIn Iᶜ t) :
     coneInProof_3 p n (fun _ => coneInProof_2 n 1) t = coneInProof_3 p n (fun _ => coneInProof_2 n (Iᶜ.indicator fun _ => 1)) t := by
   unfold coneInProof_3 cardEqT
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun m hm => ?_
@@ -163,7 +163,7 @@ variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} [W.IsDense] {D
   {Z : MixedSampleSpace → Fin (r + 1) → ZMod (p ^ n)}
 
 theorem matrixNonpos_11 (hW : ZeroFreeHalfPlane.IooCondition) (hn : 1 ≤ n) (hZImpl : IsUniformLocal Z) {I : Set ℝ}
-    (hI : MeasurableSet I) {t : FinSignTypeAttributeData r} (ht : MeasurableConditionCondition n t) (indicatorInProof_20 : ArtinLSeriesCondition_9 I t) (u : SpecAlgebraicClosureCarrier) {Y : W.M.F}
+    (hI : MeasurableSet I) {t : FinSignTypeAttributeData r} (ht : MeasurableConditionCondition n t) (indicatorInProof_20 : SupportedIn I t) (u : SpecAlgebraicClosureCarrier) {Y : W.M.F}
     (hY : BoxAPosCases (coneRev_4 S n Z Iᶜ) Y) :
     conePairing (coneRev S n t Z u) Y ≤ 0 := by
   choose B hB using fun i => (ht i).2.1
@@ -196,10 +196,10 @@ theorem matrixNonpos_11 (hW : ZeroFreeHalfPlane.IooCondition) (hn : 1 ≤ n) (hZ
 
 theorem spanEqConeRev (hW : ZeroFreeHalfPlane.IooCondition) (hn : 1 ≤ n) (hZImpl : IsUniformLocal Z) {κ : Type} (s : Finset κ)
     (I : κ → Set ℝ) (hI : ∀ k, MeasurableSet (I k)) (hdis : Set.PairwiseDisjoint (s : Set κ) I)
-    (t : κ → FinSignTypeAttributeData r) (ht : ∀ k, MeasurableConditionCondition n (t k)) (indicatorInProof_20 : ∀ k, ArtinLSeriesCondition_9 (I k) (t k)) (u : κ → SpecAlgebraicClosureCarrier) :
+    (t : κ → FinSignTypeAttributeData r) (ht : ∀ k, MeasurableConditionCondition n (t k)) (indicatorInProof_20 : ∀ k, SupportedIn (I k) (t k)) (u : κ → SpecAlgebraicClosureCarrier) :
     radius (boxSum s fun k => coneRev S n (t k) Z (u k)) ^ 2 = ∑ k ∈ s, radius (coneRev S n (t k) Z (u k)) ^ 2 := by
   classical
-  have injectiveWord : ∀ (l : List κ) (J : Set ℝ), l ≠ [] → (∀ k ∈ l, ArtinLSeriesCondition_9 J (t k)) →
+  have injectiveWord : ∀ (l : List κ) (J : Set ℝ), l ≠ [] → (∀ k ∈ l, SupportedIn J (t k)) →
       BoxAPosCases (coneRev_4 S n Z J) ((l.map fun k => coneRev S n (t k) Z (u k)).foldr (· ⊞₂ ·) 0) := by
     intro l J
     induction l with
@@ -227,7 +227,7 @@ theorem spanEqConeRev (hW : ZeroFreeHalfPlane.IooCondition) (hn : 1 ≤ n) (hZIm
         by_cases hNeInProof : l = []
         · subst hNeInProof
           simp
-        · have hon : ∀ j ∈ l, ArtinLSeriesCondition_9 (I k)ᶜ (t j) := by
+        · have hon : ∀ j ∈ l, SupportedIn (I k)ᶜ (t j) := by
             intro j hj i m μ hμ
             have hjk : j ≠ k := fun h => hToListEqSublist.1 (h ▸ hj)
             have hd : Disjoint (I j) (I k) :=

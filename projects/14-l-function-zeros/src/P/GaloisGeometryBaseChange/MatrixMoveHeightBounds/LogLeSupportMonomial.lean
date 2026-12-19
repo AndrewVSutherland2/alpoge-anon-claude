@@ -73,7 +73,7 @@ theorem multisetLeIffExistsAddLe {K : Type} [Field K] {M : FiniteMassSubmoduleSy
   | empty => simp
   | cons a w ih =>
     rw [Multiset.add_cons]
-    exact (ih (Multiset.le_add_right _ _)).trans (submoduleSystemSubLe_2 D (by omega) a)
+    exact (ih (Multiset.le_add_right _ _)).trans (comapSections_le_cons D (by omega) a)
 
 theorem supportMonomialIdentity_6 {h : SubmoduleMaskElimMaskData L} {k : ℕ} (E : h.SupportMonomialDataMatrixExtData k) (hg : ∀ v, E.existsIsUnitFactorial v = !![1, ((v : ℕ) : 𝓞 L); 0, 1])
     {Q : ℕ} (hQ : 1 ≤ Q) {e : ℕ} (he : e ≤ 2 * E.sumR + 1) {m : Multiset (Fin k)} (hm : m ≤ multisetInProof E.toData) :
@@ -122,7 +122,7 @@ theorem supportMonomialBound_4 {k : ℕ} (E : h.SupportMonomialDataMatrixExtData
     have hO : BinaryForms.linearMulMatrix (1 : 𝓞 L) (-(Q : 𝓞 L)) d = toidealMvPowerSeries (BinaryForms.linearMulMatrix (1 : ℤ) (-(Q : ℤ)) d) := by
       rw [supportMonomialIdentity_14]; simp
     rw [hX, ← polynomialIdentity_5, hO, ← Matrix.map_mul, hs0, Matrix.map_one _ (map_zero _) (map_one _), matrixEqOne_12]
-  · exact OrderHomClass.mono (h.e _) (submoduleSystemSubLe_2 E.toData (by omega) v)
+  · exact OrderHomClass.mono (h.e _) (comapSections_le_cons E.toData (by omega) v)
   · rw [evalDistinctEqToF, evalDistinctEqToF, toFEqSupportMonomial_2, supportMonomialIdentity_6 E hg hQ hd ((Multiset.le_cons_self m v).trans hm),
       supportMonomialIdentity_6 E hg hQ hd hm]
   · rw [hX, evalDistinctEqToF, toFEqSupportMonomial_4]
@@ -139,15 +139,15 @@ theorem supportMonomialBound_4 {k : ℕ} (E : h.SupportMonomialDataMatrixExtData
     congr 1
     have hByIdentity_288 : E.toData.subalgebraMvPolynomial (-(Q : L), -(1 : L)) := by
       simpa using supportMonomialData_9 E hg hQ (neg_ne_zero.2 one_ne_zero : (-1 : L) ≠ 0)
-    have hBc := comapSubmoduleIdentity_25 E.toData (α := (1 : L)) (β := -(Q : L)) hByIdentity_288 hcard
+    have hBc := comapIdentity_25 E.toData (α := (1 : L)) (β := -(Q : L)) hByIdentity_288 hcard
     rw [submoduleSystemSub_2 (by simp : ((Q : L), (1 : L)) ≠ 0) d]
     dsimp only
-    rw [← hBc, SubmoduleSystem.Sub.comapSubmoduleEqSub, inf_comm]
+    rw [← hBc, SubmoduleSystem.Sub.comapEqSub, inf_comm]
   · rw [evalDistinctEqToF, toFEqSupportMonomial_4]
     apply OrderHomClass.mono (h.e _)
     simp only [map_one, map_natCast]
-    rw [comapSubmoduleIdentity_46 E.toData (d + 1) v m d, h00Impl, h01Impl]
-    exact SubmoduleSystem.Sub.comapSubmoduleLeB _ _
+    rw [comapIdentity_46 E.toData (d + 1) v m d, h00Impl, h01Impl]
+    exact SubmoduleSystem.Sub.comapLeB _ _
   · rw [evalDistinctEqToF, toFEqSupportMonomial_4]
     apply OrderHomClass.mono (h.e _)
     simp only [map_zero, map_one]
@@ -172,7 +172,7 @@ theorem sumEqPrimes_2 {k : ℕ} (E : h.SupportMonomialDataMatrixExtData k) (hg :
   | cons v m ih =>
     obtain ⟨c, hc0, hcs, hτ⟩ := ih ((Multiset.le_cons_self m v).trans hm)
     have h01Impl := OrderHomClass.mono (h.e (Fin (d + 1)))
-      (submoduleSystemSubLe_2 E.toData (e := d + 1) (N := d + 1) (m := m) (by omega) v)
+      (comapSections_le_cons E.toData (e := d + 1) (N := d + 1) (m := m) (by omega) v)
     set Δ : ℝ := FiniteMassSubmoduleSystem.rank (h.e _ (subInProof_77 E.toData (d + 1) (v ::ₘ m) (d + 1))) -
       FiniteMassSubmoduleSystem.rank (h.e _ (subInProof_77 E.toData (d + 1) m (d + 1))) with hΔ
     have hValueNonneg_26 : 0 ≤ Δ := by rw [hΔ]; linarith [FiniteMassSubmoduleSystem.powLePowLeftSuccLeSuccLe h01Impl]
@@ -233,7 +233,7 @@ theorem logLeSupportMonomial {k : ℕ} (E : h.SupportMonomialDataMatrixExtData k
   have hu : ∀ v : Fin k, (Q : ℤ) + ((v : ℕ) : ℤ) ≠ 0 := fun v => by omega
   set s : Finset Nat.Primes := Finset.univ.biUnion fun v : Fin k =>
     (IsCoprimePadicValIntTheory.primesDivisibility (hu v)).toFinset with hs
-  have differentiableOnEqExp : ∀ ℓ : Nat.Primes, 0 ≤ Real.log ℓ := fun ℓ =>
+  have argumentInProof_397 : ∀ ℓ : Nat.Primes, 0 ≤ Real.log ℓ := fun ℓ =>
     Real.log_nonneg (by exact_mod_cast ℓ.2.one_lt.le)
   have h2 : ∀ v : Fin k, Real.log Q ≤ ∑ ℓ ∈ s, (padicValInt ℓ ((Q : ℤ) + ((v : ℕ) : ℤ)) : ℝ) * Real.log ℓ := by
     intro v
@@ -247,7 +247,7 @@ theorem logLeSupportMonomial {k : ℕ} (E : h.SupportMonomialDataMatrixExtData k
   have h3 : ∑ ℓ ∈ s, Real.log ℓ * h.A.localImageDefect ℓ (idealMemAdjoin h.ω (BinaryForms.monomialRow ((Q : 𝓞 L), (1 : 𝓞 L)) (d + 1)))
       (h.e _ (E.sections (d + 1))) ≤ h.A.globalImageDefect (idealMemAdjoin h.ω (BinaryForms.monomialRow ((Q : 𝓞 L), (1 : 𝓞 L)) (d + 1)))
       (h.e _ (E.sections (d + 1))) :=
-    Summable.sum_le_tsum s (fun ℓ _ => mul_nonneg (differentiableOnEqExp ℓ) (by rw [ArithmeticGaussianGeometry.toRealIdentity]; exact ENNReal.toReal_nonneg))
+    Summable.sum_le_tsum s (fun ℓ _ => mul_nonneg (argumentInProof_397 ℓ) (by rw [ArithmeticGaussianGeometry.toRealIdentity]; exact ENNReal.toReal_nonneg))
       (ArithmeticGaussianGeometry.summableGtLog hE)
   have hcard : (0 : ℝ) < Fintype.card h.D := by
     haveI : Nonempty h.D := h.ω.index_nonempty
@@ -263,7 +263,7 @@ theorem logLeSupportMonomial {k : ℕ} (E : h.SupportMonomialDataMatrixExtData k
         refine Finset.sum_congr rfl fun ℓ _ => Finset.sum_congr rfl fun v _ => by ring
     _ ≤ ∑ ℓ ∈ s, Real.log ℓ * h.A.localImageDefect ℓ (idealMemAdjoin h.ω (BinaryForms.monomialRow ((Q : 𝓞 L), (1 : 𝓞 L)) (d + 1)))
           (h.e _ (E.sections (d + 1))) :=
-        Finset.sum_le_sum fun ℓ _ => mul_le_mul_of_nonneg_left (h1 ℓ) (differentiableOnEqExp ℓ)
+        Finset.sum_le_sum fun ℓ _ => mul_le_mul_of_nonneg_left (h1 ℓ) (argumentInProof_397 ℓ)
     _ ≤ _ := h3
 
 end LeConsSelfAddConsTheory

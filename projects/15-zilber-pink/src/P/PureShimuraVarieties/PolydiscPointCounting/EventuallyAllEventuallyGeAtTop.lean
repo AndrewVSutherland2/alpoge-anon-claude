@@ -37,13 +37,13 @@ theorem mvPolynomialEqT (c : MonodromyFramework.MatrixIsOpenConvexIsConnectedDat
     (P * c.B = 1 ∧ c.B * P = D.pm D.y₀) ∧ ∀ i p, ‖P p i‖ ≤ u ∧ ‖c.B i p‖ ≤ u) (mvPolynomialValuationSubring (sAImpl h.1) 80)
     ((optionEquivLeftEqAeval_2 _ _).mono fun u v => ⟨G, k, v⟩) (ValInvImpTheory.addIdentity_4.trans_le l) (u := b)
 theorem mulEqNorm_3 (Y τ H : FlipCondition D.n ℂ) [CsImpl ℝ (sAImpl h.1) Y 30] [CsImpl ℝ (sAImpl h.1) τ 30] [CsImpl ℝ (sAImpl h.1) H 30] {e Ψ : FlipCondition D.n ℂ}
-    (m : e * e = e ∧ (∀ x, e * ad D.L ℂ x = ad D.L ℂ x * e) ∧ e * Y = 0 ∧ Ψ * ((isKillingDistinct D.L ℂ)⁻¹ * τ + e - H) = 1) :
-    ∃ e Ψ : FlipCondition D.n ℂ, e * e = e ∧ (∀ x, e * ad D.L ℂ x = ad D.L ℂ x * e) ∧ e * Y = 0 ∧ Ψ * ((isKillingDistinct D.L ℂ)⁻¹ * τ + e - H) = 1 ∧
+    (m : e * e = e ∧ (∀ x, e * ad D.L ℂ x = ad D.L ℂ x * e) ∧ e * Y = 0 ∧ Ψ * ((killingMatrix D.L ℂ)⁻¹ * τ + e - H) = 1) :
+    ∃ e Ψ : FlipCondition D.n ℂ, e * e = e ∧ (∀ x, e * ad D.L ℂ x = ad D.L ℂ x * e) ∧ e * Y = 0 ∧ Ψ * ((killingMatrix D.L ℂ)⁻¹ * τ + e - H) = 1 ∧
       ∀ i j, ‖e i j‖ ≤ b ∧ ‖Ψ i j‖ ≤ b := by
   have := SubringEqvCondition.sAImpl ForAllDataInProof.intermediateFieldSubalgebraGt h.1
   have : Dd (sAImpl h.1) D 0 := ⟨h⟩
   have u := (L.detNeZero (R := ℂ) D.mem).isUnit
-  obtain ⟨e, Ψ, Z, ⟨k, m⟩, n⟩ := SiegelSetBounds.asIdealIdentity_2 (ValInvImpTheory.factorialBound (j := 80) h.1) (S := fun u => ∃ e Ψ Z : FlipCondition D.n ℂ, (isKillingDistinct D.L ℂ * Z = τ ∧ e * e = e ∧
+  obtain ⟨e, Ψ, Z, ⟨k, m⟩, n⟩ := SiegelSetBounds.asIdealIdentity_2 (ValInvImpTheory.factorialBound (j := 80) h.1) (S := fun u => ∃ e Ψ Z : FlipCondition D.n ℂ, (killingMatrix D.L ℂ * Z = τ ∧ e * e = e ∧
     (∀ x, e * ad D.L ℂ x = ad D.L ℂ x * e) ∧ e * Y = 0 ∧ Ψ * (Z + e - H) = 1) ∧ ∀ i j, ‖e i j‖ ≤ u ∧ ‖Ψ i j‖ ≤ u) (mvPolynomialValuationSubring (sAImpl h.1) 80)
     ((optionEquivLeftEqAeval_2 _ _).mono fun _ v => ⟨e, Ψ, _, ⟨mul_nonsing_inv_cancel_left _ _ u, m⟩, v⟩) (ValInvImpTheory.addIdentity_4.trans_le l) (u := b)
   exact ⟨e, Ψ, m.1, m.2.1, m.2.2.1, by rw [← k, nonsing_inv_mul_cancel_left _ _ u]; exact m.2.2.2, n⟩

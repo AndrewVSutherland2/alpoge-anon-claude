@@ -2,7 +2,7 @@ module
 
 public import P.GaloisReductionEstimates.LocalResidueTowers.SubmoduleEqTop
 public import P.GaloisReductionEstimates.LocalResidueTowers.AevalIdentityLeAlgebraMap
-import P.Framework.PrimePowerFiltrations.EquivariantRules.GeneralPosition
+import P.Framework.PrimePowerFiltrations.EquivariantRules.IsUniformEncoding
 
 @[expose] public section
 
@@ -29,7 +29,7 @@ theorem monotoneInProof_16 {E : LocalResolutionData L} {m r : ℕ} {δ δ' : ℝ
   intro q q' _ _ X X' hs hs' hX hX' hp
   exact (h q q' X X' hs hs' hX hX' hp).trans hδ
 
-theorem localResolutionDataLeUnivErase (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem localResolutionDataLeUnivErase (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ F : E.LocalLogConditionRLeTopLeData, E.NeZeroSubmoduleCondition F.m F.r (E.Z ^ k')⁻¹ (E.coneAckMembershipNe F.v) →
       E.S.b (F.EffectiveFormInjectiveCondition ⊞₂ entropyFiltration E.w.W F.X.V) (E.S.isUnitIffEval F.univErase_2) - F.σ 0 * H F.X.V - E.g.β * (E.Z ^ k)⁻¹ ≤
         E.S.b F.EffectiveFormInjectiveCondition (E.S.isUnitIffEval F.univErase_2) := by

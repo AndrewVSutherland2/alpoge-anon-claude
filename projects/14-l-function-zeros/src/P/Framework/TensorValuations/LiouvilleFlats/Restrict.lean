@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.TensorValuations.LiouvilleFlats.CutAndInteriorCoordinatesLe
+public import P.Framework.TensorValuations.LiouvilleFlats.CellIndicatorLowerBound
 public import P.Framework.TensorValuations.LiouvilleFlats.EuclideanSpaceSingle
 import P.Framework.TensorValuations.LiouvilleFlats.HuvNeOfMemOfNotMem
 import P.Framework.TensorValuations.LiouvilleFlats.AccCard
@@ -21,38 +21,38 @@ def TensorValuation.AtTopExpCondition {P : Type} (F : TensorValuation P) (x : (�
     (∀ z, |θ * tensorPower l x z - D z - Z z| ≤ Real.exp (-c * l)) ∧ (∀ z, |(D z : ℝ)| ≤ Real.exp (H * l)) ∧
       F.val (labelledTensor D y) ≤ s * l
 
-private theorem cutAndInteriorCoordinates_4 (Q : Type) [DecidableEq Q] (l : ℕ) :
-    tensorPower l (cutAndInteriorCoordinates Q) = cutAndInteriorCoordinates (Fin l → Q) := by
+private theorem tensorPower_cellIndicator (Q : Type) [DecidableEq Q] (l : ℕ) :
+    tensorPower l (cellIndicator Q) = cellIndicator (Fin l → Q) := by
   funext z
-  simp only [tensorPower, cutAndInteriorCoordinates, funext_iff]
+  simp only [tensorPower, cellIndicator, funext_iff]
   rw [Finset.prod_ite_zero]
   simp [forall_comm]
 
-private theorem cutAndInteriorCoordinatesLeS (K ε : ℝ) (hε : 0 < ε) :
+private theorem cellIndicatorLeS (K ε : ℝ) (hε : 0 < ε) :
     ∃ q₀ : ℕ, ∀ (Q : Type) [Fintype Q] [DecidableEq Q], q₀ ≤ Fintype.card Q → ∀ F : Flat, F.MemUnivCondition →
     ∀ s : ℝ,
-      F.CondSuccCondition (cutAndInteriorCoordinates Q) euclideanSpaceSingle (1 / 2) (1 / (Fintype.card Q : ℝ) ^ 6) ((Fintype.card Q : ℝ) ^ K) s →
+      F.CondSuccCondition (cellIndicator Q) euclideanSpaceSingle (1 / 2) (1 / (Fintype.card Q : ℝ) ^ 6) ((Fintype.card Q : ℝ) ^ K) s →
       8 * ((4 - ε) * Real.log (Fintype.card Q)) ≤ s := by
-  obtain ⟨q₀, hq⟩ := cutAndInteriorCoordinatesLe K ε hε
+  obtain ⟨q₀, hq⟩ := cellIndicatorLe K ε hε
   refine ⟨q₀, fun Q _ _ hQ F hF s hN => ?_⟩
   obtain ⟨D, Z, extInProof_22, hD, hs⟩ := hN
-  obtain ⟨G, hG, monicInProof_33⟩ := F.existsFlatComapSubmodule (fun p => !₂[0, -3] + (8 : ℝ) • p) (c := 8) (by norm_num)
+  obtain ⟨G, hG, monicInProof_33⟩ := F.existsFlatComap (fun p => !₂[0, -3] + (8 : ℝ) • p) (c := 8) (by norm_num)
     fun p q => by simp [dist_smul₀]
   have h1 := hq Q hQ G (monicInProof_33 _ hF) D Z (fun z => by simpa [div_eq_inv_mul] using extInProof_22 z) hD
   have h2 : (fun p => !₂[0, -3] + (8 : ℝ) • p) ∘ euclideanSpaceSingle_2 = euclideanSpaceSingle := by
     funext l; ext i; simp [euclideanSpaceSingle, euclideanSpaceSingle_2, EuclideanSpace.single_apply]
   have h3 := hG (labelledTensor D euclideanSpaceSingle_2)
-  rw [TensorValuation.comapSubmoduleIdentity_14, h2] at h3
+  rw [TensorValuation.comapIdentity_14, h2] at h3
   linarith
 
-private theorem cutAndInteriorCoordinatesPos (F : Flat) (pos : Λ → EuclideanPlane) (e : weierstrassCurveSubmodule → Λ) {Q : Type} [Fintype Q]
+private theorem approx_cellIndicator_of_tensorPower (F : Flat) (pos : Λ → EuclideanPlane) (e : CellLeg → Λ) {Q : Type} [Fintype Q]
     [DecidableEq Q] [Nonempty Q] {x : (∀ v, X v) → ℚ} {b : (∀ v, Y v) → ℚ} (hb : Integral b)
     {B s H c η acc : ℝ} {l J : ℕ}
     (hX : ∑ v, Real.log (Fintype.card (X v)) ≤ B) (hY : ∑ v, Real.log (Fintype.card (Y v)) ≤ B)
     (hb' : ∀ z, |(b z : ℝ)| ≤ Real.exp B) (hη : 0 ≤ η) (hJImpl : (J : ℝ) ≤ Real.exp (η * l))
-    (h : SignTypeCardCondition (1 / 2) acc J (tensorPower l (push e (cutAndInteriorCoordinates Q))) (tensorPower l (tensorKroneckerProduct x b)))
+    (h : SignTypeCardCondition (1 / 2) acc J (tensorPower l (push e (cellIndicator Q))) (tensorPower l (tensorKroneckerProduct x b)))
     (ha : ∀ θ, F.CondSuccCondition (tensorPower l x) pos θ (Real.exp (-c * l)) (Real.exp (H * l)) (s * l)) :
-    F.CondSuccCondition (cutAndInteriorCoordinates (Fin l → Q)) (pos ∘ e) (1 / 2) (acc + Real.exp ((η + 3 * B - c) * l))
+    F.CondSuccCondition (cellIndicator (Fin l → Q)) (pos ∘ e) (1 / 2) (acc + Real.exp ((η + 3 * B - c) * l))
       (Real.exp ((η + 3 * B + H) * l)) ((s + F.val (labelledTensor b pos) + F.g pos * η) * l) := by
   have hJ' : Real.log J ≤ η * l := by
     rcases J.eq_zero_or_pos with rfl | hJ0Impl
@@ -64,15 +64,15 @@ private theorem cutAndInteriorCoordinatesPos (F : Flat) (pos : Λ → EuclideanP
           gcongr; exact IntegralAccTheory.expBound_50 hX hY l
       _ = _ := by rw [← Real.exp_nat_mul, ← Real.exp_add, ← Real.exp_add, ← Real.exp_add]; ring_nf
   have H1 := TensorValuation.CondSuccCondition.accCard_2 h fun θ => (ha θ).ofIsomorphicEquiv_2 hb hb'
-  have H2 := (H1.intermediateFieldGt (S := push e (cutAndInteriorCoordinates (Fin l → Q))) (fun _ w i k => w k i)
-    fun z => (congrFun (cutAndInteriorCoordinates_4 Q l) _).symm).fillPush e (fun _ _ => Classical.arbitrary Q)
+  have H2 := (H1.intermediateFieldGt (S := push e (cellIndicator (Fin l → Q))) (fun _ w i k => w k i)
+    fun z => (congrFun (tensorPower_cellIndicator Q l) _).symm).fillPush e (fun _ _ => Classical.arbitrary Q)
   refine H2.mono (add_le_add le_rfl ((key (-c)).trans_eq (by rw [← sub_eq_add_neg]))) (key H) ?_
   nlinarith [mul_le_mul_of_nonneg_left hJ' (F.valueNonneg_17 pos)]
 
-theorem Flat.subst (F : Flat) (hF : F.MemUnivCondition) (pos : Λ → EuclideanPlane) (e : weierstrassCurveSubmodule → Λ)
+theorem Flat.subst (F : Flat) (hF : F.MemUnivCondition) (pos : Λ → EuclideanPlane) (e : CellLeg → Λ)
     (he : ∀ l, pos (e l) = euclideanSpaceSingle l)
     {Q : Type} [Fintype Q] [DecidableEq Q] [Nontrivial Q] {x : (∀ v, X v) → ℚ} {b : (∀ v, Y v) → ℚ}
-    (hb : Integral b) (h : MemExpCondition MemConstMaxMaxData.memUniv (push e (cutAndInteriorCoordinates Q)) (tensorKroneckerProduct x b)) {B s H c : ℝ}
+    (hb : Integral b) (h : MemExpCondition MemConstMaxMaxData.memUniv (push e (cellIndicator Q)) (tensorKroneckerProduct x b)) {B s H c : ℝ}
     (hX : ∑ v, Real.log (Fintype.card (X v)) ≤ B) (hY : ∑ v, Real.log (Fintype.card (Y v)) ≤ B)
     (hb' : ∀ z, |(b z : ℝ)| ≤ Real.exp B) (hQ : Real.log (Fintype.card Q) ≤ B) (hc : 10 * B ≤ c)
     (ha : F.AtTopExpCondition x pos s H c) : 32 * Real.log (Fintype.card Q) ≤ s + F.val (labelledTensor b pos) := by
@@ -85,15 +85,15 @@ theorem Flat.subst (F : Flat) (hF : F.MemUnivCondition) (pos : Λ → EuclideanP
   have key : ∀ η : ℝ, 0 < η → η ≤ Real.log 2 / 2 →
       8 * ((4 - η) * u) ≤ s + F.val (labelledTensor b pos) + F.g pos * η := by
     intro η hη hLe_52
-    obtain ⟨q₀, hq₀⟩ := cutAndInteriorCoordinatesLeS ((η + 3 * B + H) / u) η hη
+    obtain ⟨q₀, hq₀⟩ := cellIndicatorLeS ((η + 3 * B + H) / u) η hη
     obtain ⟨n₀, -, hn₀⟩ := h η hη
     obtain ⟨l, hl, hLogEqLogNonneg, hlq, hln⟩ := (ha.and_eventually ((eventually_ge_atTop 2).and
       ((eventually_ge_atTop q₀).and
         (tendsto_natCast_atTop_atTop.eventually_ge_atTop (n₀ (7 * B + 1)))))).exists
     obtain ⟨J, hJImpl, hA⟩ := hn₀ (7 * B + 1) (by linarith) l hln (1 / 2)
-    have H1 := cutAndInteriorCoordinatesPos F pos e hb hX hY hb' hη.le hJImpl hA hl
+    have H1 := approx_cellIndicator_of_tensorPower F pos e hb hX hY hb' hη.le hJImpl hA hl
     rw [show pos ∘ e = euclideanSpaceSingle from funext he] at H1
-    have hAlgebraMapNeZero : (2 : ℝ) ≤ l := by exact_mod_cast hLogEqLogNonneg
+    have argumentInProof_405 : (2 : ℝ) ≤ l := by exact_mod_cast hLogEqLogNonneg
     have hc : (Fintype.card (Fin l → Q) : ℝ) = Real.exp (u * l) := by
       rw [Fintype.card_fun, Fintype.card_fin, Nat.cast_pow,
         ← Real.exp_log (by positivity : (0 : ℝ) < Fintype.card Q), hud,

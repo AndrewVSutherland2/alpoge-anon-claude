@@ -73,7 +73,7 @@ theorem exists_liftImpl (h : ContractData) (hW : ∀ q : ℚ, (q : K) ∈ W) (ν
     existsSectionsBasic h hW ν P n (fun V => (h2 V).le) hP fin.toFinset fun V a => (fin.mem_toFinset.1 a).1
   have e₀ : c.E V₀ = 0 := by simp [e]
   have e₁ : ∀ V ∈ isReducedCompleteOrthogonal W f, V ≠ V₀ → c.E V = n V • mvPolynomialEqAeval (P V) := fun V a b => by simp [e, a, b]
-  have fderivEqAdd : ∀ b : AnalyticOnNhdSubfieldCondition L W, b.1 ∈ isReducedCompleteOrthogonal W f → b.2.1 (b.1.polynomialIdentity (c.t (b.detLog f))) = WithZero.exp (c.E b.1 b.2) :=
+  have argumentInProof_470 : ∀ b : AnalyticOnNhdSubfieldCondition L W, b.1 ∈ isReducedCompleteOrthogonal W f → b.2.1 (b.1.polynomialIdentity (c.t (b.detLog f))) = WithZero.exp (c.E b.1 b.2) :=
     fun b a => by rw [c.closed b a]; exact b.2.subtypeIdentity (b.1.polynomialIdentityIffValuation_2.2 (c.unit b a))
   have e₂ : ∀ b : AnalyticOnNhdSubfieldCondition L W, b.1 ∈ isReducedCompleteOrthogonal W f → b.1 = V₀ ∨ b.2 ≠ P b.1 → c.E b.1 b.2 = 0 := fun ⟨V, p⟩ a o => by
     by_cases a' : V = V₀
@@ -81,7 +81,7 @@ theorem exists_liftImpl (h : ContractData) (hW : ∀ q : ℚ, (q : K) ∈ W) (ν
     · simp [e₁ V a a', (o.resolve_left a').symm]
   have node : ∀ b ∈ ν.N, b.2.ev ((if b.1 = V₀ then 0 else y b.1) / b.1.polynomialIdentity (c.t (b.detLog f))) = 0 := fun b a => by
     refine b.2.optionEquivLeftEqAeval ?_
-    rw [map_zero, sub_zero, map_div₀, fderivEqAdd b (ν.on b a), e₂ b (ν.on b a) (.inr fun q => hP b.1 (q ▸ a)),
+    rw [map_zero, sub_zero, map_div₀, argumentInProof_470 b (ν.on b a), e₂ b (ν.on b a) (.inr fun q => hP b.1 (q ▸ a)),
       WithZero.exp_zero, div_one]
     split_ifs
     · simp
@@ -105,7 +105,7 @@ theorem exists_liftImpl (h : ContractData) (hW : ∀ q : ℚ, (q : K) ∈ W) (ν
     rw [ex, ← WithZero.exp_zero, Ne, WithZero.exp_inj]; exact (h2 V).ne'
   by_cases mv : MatrixAlgCondition K U f
   · rw [(h.contractInProof K L W hW f ν.tr U hU).2.2.2.2.2.1 mv]; exact U.mem_or_inv_mem x
-  obtain ⟨b, submoduleInProof_8, l⟩ := (h.contractInProof_2 K L W hW f ν.tr U hU mv).1
+  obtain ⟨b, argumentInProof_510, l⟩ := (h.contractInProof_2 K L W hW f ν.tr U hU mv).1
   rw [← l]
   obtain ⟨t0, sec⟩ := (h.sections K L W hW f ν.tr).1 c
   obtain ⟨-, -, le, inv, -⟩ := h.contractInProof K L W hW f ν.tr _ (hb b).1
@@ -117,13 +117,13 @@ theorem exists_liftImpl (h : ContractData) (hW : ∀ q : ℚ, (q : K) ∈ W) (ν
       (w / c.t (b.detLog f))⁻¹ ∈ b.detLog f := fun w a a' q => by
     refine inv _ a' (((b.ring.valuation_le_one_iff _).2 (le a')).antisymm (not_lt.1 fun s => ?_))
     have := (((hb b).2 _).2.2.1 s).2
-    rw [b.1.redIdentity_3 a (c.unit b submoduleInProof_8), map_div₀, q, fderivEqAdd b submoduleInProof_8, div_self (by simp)] at this
+    rw [b.1.redIdentity_3 a (c.unit b argumentInProof_510), map_div₀, q, argumentInProof_470 b argumentInProof_510, div_self (by simp)] at this
     exact lt_irrefl _ this
   by_cases o : b.1 = V₀ ∨ b.2 ≠ P b.1
-  · have := mul_mem a₁ (unit 1 (one_mem _) a₂ (by rw [e₂ b submoduleInProof_8 o, b.1.redEqOne]; simp))
+  · have := mul_mem a₁ (unit 1 (one_mem _) a₂ (by rw [e₂ b argumentInProof_510 o, b.1.redEqOne]; simp))
     exact .inl (by simpa [t0] using this)
   · push Not at o
-    have := mul_mem a₂ (unit x (hx _ submoduleInProof_8).1 a₁ (by rw [(hx _ submoduleInProof_8).2, ite_eq_right o.1, e₁ _ submoduleInProof_8 o.1, o.2, ex]; simp))
+    have := mul_mem a₂ (unit x (hx _ argumentInProof_510).1 a₁ (by rw [(hx _ argumentInProof_510).2, ite_eq_right o.1, e₁ _ argumentInProof_510 o.1, o.2, ex]; simp))
     exact .inr (by simpa [t0, div_eq_mul_inv] using this)
 
 theorem toAddMonoidHomDistinct (h : ContractData) (hW : ∀ q : ℚ, (q : K) ∈ W) (ν : ValuationSubringTranscendentalPair W f Q) {V₀ V₁ : OrderEmbOfFinCondition L W}

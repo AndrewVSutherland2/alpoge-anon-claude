@@ -78,14 +78,14 @@ theorem aevalEqU {E : Matrix ι ι ℤ} {S : AddSubgroup (Matrix ι ι ℤ)} {su
   | zero => exact fun a m h => (h.not_ge (nn a m)).elim
   | succ n ih =>
     intro a m h
-    obtain ⟨b, submoduleInProof_8, r⟩ := ex a m
+    obtain ⟨b, argumentInProof_510, r⟩ := ex a m
     by_cases z : b = 0
     · simpa [z] using r
-    have p := pos b submoduleInProof_8 z
+    have p := pos b argumentInProof_510 z
     have q1Impl := inv _ _ _ _ r r
-    have q2Impl := nn _ (S.add_mem m (S.nsmul_mem submoduleInProof_8 2))
+    have q2Impl := nn _ (S.add_mem m (S.nsmul_mem argumentInProof_510 2))
     rw [addIdentity_1162, addIdentity_1099, addIdentity_1099] at q1Impl q2Impl
-    have q3Impl := inv _ _ _ _ r (ih b submoduleInProof_8 (by push_cast at *; omega))
+    have q3Impl := inv _ _ _ _ r (ih b argumentInProof_510 (by push_cast at *; omega))
     rw [addIdentity_1162] at q3Impl
     push_cast at q3Impl
     omega

@@ -6,7 +6,7 @@ public import P.GaloisGaussianGeometry.BaseGeometryExistence.Pair
 
 noncomputable section
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.ProdSubtypeEqProdFilterSubsetReflTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ProdSubtypeEqProdFilterSubsetReflTheory
 
 theorem xLeProd {α : Type*} [DecidableEq α] (f : α → ℝ) (B X : ℝ) (hB : 1 ≤ B)
     (hX : 1 ≤ X) (s : Finset α) (hf : ∀ a ∈ s, 0 ≤ f a ∧ f a ≤ B) (h : X ≤ ∏ a ∈ s, f a) :
@@ -28,9 +28,9 @@ theorem xLeProd {α : Type*} [DecidableEq α] (f : α → ℝ) (B X : ℝ) (hB :
       have hp : 0 ≤ ∏ b ∈ s, f b := Finset.prod_nonneg fun b hb => (hf' b hb).1
       nlinarith [ha0.1, ha0.2]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.ProdSubtypeEqProdFilterSubsetReflTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ProdSubtypeEqProdFilterSubsetReflTheory
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ZeroFreeHalfPlane.Field
 
 theorem logLePrimes_3 (L : Type) [Field L] [NumberField L] :
@@ -39,7 +39,7 @@ theorem logLePrimes_3 (L : Type) [Field L] [NumberField L] :
         X ≤ ((∏ Q ∈ Qs, (Q : ℕ) : ℕ) : ℝ) ∧ ((∏ Q ∈ Qs, (Q : ℕ) : ℕ) : ℝ) ≤ 4 * Z * X := by
   obtain ⟨a, ha⟩ := Filter.eventually_atTop.1 ZeroFreeHalfPlane.zLeChebyshev
   refine ⟨max a (max ((NumberField.discr L).natAbs : ℝ) 1), ?_⟩
-  intro Z X hZImpl hX differentiableOnEqExp
+  intro Z X hZImpl hX argumentInProof_397
   have hAlgebraMapEqBy : a ≤ Z := le_of_max_le_left hZImpl
   have hZIdentity : ((NumberField.discr L).natAbs : ℝ) ≤ Z :=
     (le_max_left _ _).trans ((le_max_right _ _).trans hZImpl)
@@ -81,4 +81,4 @@ theorem logLePrimes_3 (L : Type) [Field L] [NumberField L] :
   · push_cast
     exact h2
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

@@ -288,12 +288,12 @@ theorem valuationBound_15 : MixedSiegelBounds.H.ValuationSubringMvPolynomial_2 :
   rcases Nat.lt_or_ge a ρ with hlt | hgeImpl
   · left
     let a₀ : Fin ρ := ⟨a, hlt⟩
-    have hAevalEqZero : M *ᵥ (M⁻¹ *ᵥ Pi.single a₀ 1) = Pi.single a₀ 1 := by
+    have argumentInProof_403 : M *ᵥ (M⁻¹ *ᵥ Pi.single a₀ 1) = Pi.single a₀ 1 := by
       rw [mulVec_mulVec, mul_nonsing_inv _ hu, one_mulVec]
     refine ⟨M⁻¹ *ᵥ Pi.single a₀ 1, ?_, ?_, ?_⟩
     · intro h0
-      rw [h0, mulVec_zero] at hAevalEqZero
-      have h := congrFun hAevalEqZero a₀
+      rw [h0, mulVec_zero] at argumentInProof_403
+      have h := congrFun argumentInProof_403 a₀
       simp at h
     · intro b
       have hmem : Ω b ∈ span F (Set.range (Sum.elim Ω l ∘ I₁)) := by
@@ -306,7 +306,7 @@ theorem valuationBound_15 : MixedSiegelBounds.H.ValuationSubringMvPolynomial_2 :
           rfl
         rw [hj]
         show (M *ᵥ (M⁻¹ *ᵥ Pi.single a₀ 1)) (Fin.cast hc.symm (Fin.castAdd (ρ - a) j)) = 0
-        rw [hAevalEqZero]
+        rw [argumentInProof_403]
         apply Pi.single_eq_of_ne
         intro h
         have h' := congrArg Fin.val h
@@ -375,13 +375,13 @@ end OptimalSubvarieties.hNonsingInvMulIdentity
 end
 namespace MixedSiegelBounds.H
 open SiegelModularVarieties OptimalSubvarieties OptimalSubvarieties.ThetaGaloisOrbits OptimalSubvarieties.InrInlCondition
-open SiegelOptimalBounds (ContainsSpecialLinearImpl iteratedTower Le)
-theorem sqrtBound {g M R : ℕ} (hR : ContainsSpecialLinearImpl R) (hg : g ≤ R) (hM : M ≤ R) : 80 ≤ iteratedTower 3 R ∧ g ≤ iteratedTower 3 R ∧ 8 * M ^ 2 ≤ iteratedTower 3 R ∧
+open SiegelOptimalBounds (IsLarge iteratedTower Le)
+theorem sqrtBound {g M R : ℕ} (hR : IsLarge R) (hg : g ≤ R) (hM : M ≤ R) : 80 ≤ iteratedTower 3 R ∧ g ≤ iteratedTower 3 R ∧ 8 * M ^ 2 ≤ iteratedTower 3 R ∧
     Fintype.card (toLexInProof g M) ≤ iteratedTower 3 R ∧ Fintype.card (idealMvPowerSeries_2 g → Fin 2) ≤ iteratedTower 3 R ∧ 80 * iteratedTower 3 R ≤ iteratedTower 5 R :=
-  have a : 80 ≤ iteratedTower 3 R := le_trans (by norm_num) (hR.mapDomainEqDegree 3)
+  have a : 80 ≤ iteratedTower 3 R := le_trans (by norm_num) (hR.iteratedTower 3)
   have i : Le 1 R (Fintype.card (idealMvPowerSeries_2 g)) := (Le.subInProof_2 hg).cardInProof_13.cardInProof_14 (Le.subInProof_2 hg).cardInProof_13
-  ⟨a, hg.trans (SiegelOptimalBounds.xBound 3 R), (Le.mul Le.ackBound ((Le.subInProof_2 hM).pow Le.ackBound) : Le 3 R _) hR, i.cardInProof_12 (Le.subInProof_2 hM).cardInProof_13 hR,
-    i.cardInProof_12 (Le.cardInProof_13 Le.ackBound) hR, (Nat.mul_le_mul_right _ a).trans ((SiegelOptimalBounds.idealLeValuationBound (hR.mapDomainEqDegree 3)).trans (SiegelOptimalBounds.monotoneNatOfLeSuccAddBoundLe (a := 4) (by norm_num) R))⟩
+  ⟨a, hg.trans (SiegelOptimalBounds.xBound 3 R), (Le.mul Le.of_le_65536 ((Le.subInProof_2 hM).pow Le.of_le_65536) : Le 3 R _) hR, i.cardInProof_12 (Le.subInProof_2 hM).cardInProof_13 hR,
+    i.cardInProof_12 (Le.cardInProof_13 Le.of_le_65536) hR, (Nat.mul_le_mul_right _ a).trans ((SiegelOptimalBounds.mul_self_le_two_pow_of_isLarge (hR.iteratedTower 3)).trans (SiegelOptimalBounds.monotoneNatOfLeSuccAddBoundLe (a := 4) (by norm_num) R))⟩
 theorem ackBoundSqrtBound : ContainsSpecialLinearSpanBound := fun g M R h4 h hR hg hM Z c₀ => by
   obtain ⟨a1, a2, a3, a4Impl, ackBound_2, ackBound_3⟩ := sqrtBound hR hg hM
   choose D s a using matrixLogEqAeval h4 h (le_trans (by norm_num) a1) a2 a3 a4Impl ackBound_2 Z c₀

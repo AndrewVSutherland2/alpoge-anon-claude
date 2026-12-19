@@ -6,7 +6,7 @@ namespace ChartsAndUniformization
 open CategoryTheory AlgebraicGeometry Limits MvPolynomial AlgebraicNumberSetting AllData MonoidalCategory CartesianMonoidalCategory
 section
 variable {k Ω G ι : Type} [Field k] [Field Ω] {e : k →+* Ω} [AddCommGroup G] {x : G → ι → Ω}
-  {X : Over (Spec (.of k))} {c : OverSpecOpensData X ι} {θ : (spec e ⟶ X) ≃ G} (h₁ : ∀ P, c.RelativeInequalityAt P.left (x (θ P)))
+  {X : Over (Spec (.of k))} {c : OverSpecOpensData X ι} {θ : (spec e ⟶ X) ≃ G} (h₁ : ∀ P, c.HasHomogeneousCoords P.left (x (θ P)))
 include h₁
 
 omit [AddCommGroup G] in
@@ -42,8 +42,8 @@ theorem topLeSpec {T : Over (Spec (.of k))} (π : Fin 2 → (T ⟶ X))
       fun a => x (a.1 - a.2)) (P : spec e ⟶ T) :
     ∃ (V : T.left.Opens) (s : ι → Γ(T.left, V)), ⊤ ≤ P.left ⁻¹ᵁ V ∧
       ∀ Q : spec e ⟶ T, ⊤ ≤ Q.left ⁻¹ᵁ V →
-        c.RelativeInequalityAt (θ.symm (θ (Q ≫ π 0) - θ (Q ≫ π 1))).left fun i => ev Q.left V (s i) := by
-  have rangeMeasure : ∀ (Q : spec e ⟶ T) (j : Fin 2),
+        c.HasHomogeneousCoords (θ.symm (θ (Q ≫ π 0) - θ (Q ≫ π 1))).left fun i => ev Q.left V (s i) := by
+  have argumentInProof_501 : ∀ (Q : spec e ⟶ T) (j : Fin 2),
       ![θ (Q ≫ π 0), θ (Q ≫ π 1)] j = θ (Q ≫ π j) := fun Q j => by fin_cases j <;> rfl
   obtain ⟨p, d, p1, p2, p3Impl⟩ := ackMembershipLeCard (θ (P ≫ π 0), θ (P ≫ π 1))
   choose l l1 _ using fun j => h₁ (P ≫ π j)
@@ -58,16 +58,16 @@ theorem topLeSpec {T : Over (Spec (.of k))} (π : Fin 2 → (T ⟶ X))
   refine ⟨T.left.basicOpen (t i₀), fun i => Scheme.Hom.appLE (𝟙 T.left) V _ hle (t i),
     (basicOpenIffIsUnit_2 hP _).2 (Ne.isUnit fun z => hi₀ ?_), fun Q hQ => ?_⟩
   · obtain ⟨u, -, hu⟩ := ht P hP
-    simp only [rangeMeasure, hu, z, mul_zero, Pi.zero_apply]
+    simp only [argumentInProof_501, hu, z, mul_zero, Pi.zero_apply]
   · have hQ' : ⊤ ≤ Q.left ⁻¹ᵁ V := fun y hy => hle (hQ hy)
     obtain ⟨u, u0, hu⟩ := ht Q hQ'
     obtain ⟨w, hw⟩ := p3Impl (θ (Q ≫ π 0), θ (Q ≫ π 1))
-    simp only [rangeMeasure, hu] at hw
-    have finsuppStrictBound : w ≠ 0 := fun z => mul_ne_zero u0 ((basicOpenIffIsUnit_2 hQ' _).1 hQ).ne_zero (by
+    simp only [argumentInProof_501, hu] at hw
+    have argumentInProof_399 : w ≠ 0 := fun z => mul_ne_zero u0 ((basicOpenIffIsUnit_2 hQ' _).1 hQ).ne_zero (by
       simpa [z] using congrFun hw i₀)
     have a := h₁ (θ.symm (θ (Q ≫ π 0) - θ (Q ≫ π 1)))
     rw [Equiv.apply_symm_apply] at a
-    refine a.smul.2 ⟨Units.mk0 (w / u) (div_ne_zero finsuppStrictBound u0), funext fun i => ?_⟩
+    refine a.smul.2 ⟨Units.mk0 (w / u) (div_ne_zero argumentInProof_399 u0), funext fun i => ?_⟩
     rw [(appLEIdentity hQ (𝟙 _) hle _).2, Category.comp_id]
     have := congrFun hw i
     simp only [Pi.smul_apply, smul_eq_mul, Units.smul_mk0] at this ⊢

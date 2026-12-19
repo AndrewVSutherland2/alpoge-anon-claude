@@ -106,13 +106,13 @@ def PairArithmeticCondition_2 : Prop :=
           (k + 1 / (g + 1) : ℝ) * (logHeight y / finrank ℚ F) +
             G (g + finrank ℚ F) * (1 + Real.log |(discr F : ℝ)|)
 
-def _root_.Arithmetic.V.EffectiveForm.LangImpl.NumberFieldPolynomialCondition : Prop :=
+def _root_.Arithmetic.V.EffectiveForm.PairHeightBounds.NumberFieldPolynomialCondition : Prop :=
   ∀ (g : ℕ) (F τ : Type) [Field F] [NumberField F] [Fintype τ] (w : τ → F) (x : F)
     (R : Polynomial (MvPolynomial τ ℤ)), Arithmetic.V.EffectiveForm.NatDegreeBoundedDegreeCondition g R →
     (∃ k, aeval w (R.coeff k) ≠ 0) →
     R.eval₂ (aeval w).toRingHom x = 0 → ht x ≤ G g * (1 + ∑ l, ht (w l))
 
-def _root_.Arithmetic.V.EffectiveForm.LangImpl.PairAlgebraicIndependentCondition_2 : Prop :=
+def _root_.Arithmetic.V.EffectiveForm.PairHeightBounds.PairAlgebraicIndependentCondition_2 : Prop :=
   ∀ (g : ℕ) (P : Pair) (T : Fin P.n → Fin (P.M + 1)) (f : Fin (P.n + 1) → P.K),
     Arithmetic.V.EffectiveForm.AlgebraicIndependentAlgOfSize g P T → (AlgebraicIndependent ℚ fun i : Fin P.n => f i.succ / f 0) →
     (∀ i, Arithmetic.V.EffectiveForm.QuotOfSize g P.x (f i / f 0)) →
@@ -122,7 +122,7 @@ def _root_.Arithmetic.V.EffectiveForm.LangImpl.PairAlgebraicIndependentCondition
         Arithmetic.V.EffectiveForm.Exceptional (G g) (y ∘ T) ∨
           logHeight y ≤ G g * (finrank ℚ F + logHeight fun i => aeval y (p i))
 
-def _root_.Arithmetic.V.EffectiveForm.LangImpl.PairAlgebraicIndependentCondition_4 (e : ℕ → ℕ) (C : ℕ → ℕ → ℕ) : Prop :=
+def _root_.Arithmetic.V.EffectiveForm.PairHeightBounds.PairAlgebraicIndependentCondition_4 (e : ℕ → ℕ) (C : ℕ → ℕ → ℕ) : Prop :=
   ∀ (g : ℕ) (P : Pair) (T : Fin P.n → Fin (P.M + 1)) (m : ℕ) (f : Fin (P.n + 1) → P.K)
     (𝒞 : Arithmetic.V.PairForm.UniformlyEncardCondition P m 0 f), Arithmetic.V.EffectiveForm.AlgebraicIndependentAlgOfSize g P T → Arithmetic.V.EffectiveForm.DenBoundedDegreeCondition g 𝒞 →
     (AlgebraicIndependent ℚ fun i : Fin P.n => f i.succ / f 0) →
@@ -132,7 +132,7 @@ def _root_.Arithmetic.V.EffectiveForm.LangImpl.PairAlgebraicIndependentCondition
         logHeight y / finrank ℚ F ≤
           e g * P.heightOneSpectrumValuation y + C g (finrank ℚ F) * (1 + Real.log |(discr F : ℝ)|)
 
-def _root_.Arithmetic.V.EffectiveForm.LangImpl.PairAlgebraicIndependentCondition_5 (A e : ℕ → ℕ) : Prop :=
+def _root_.Arithmetic.V.EffectiveForm.PairHeightBounds.PairAlgebraicIndependentCondition_5 (A e : ℕ → ℕ) : Prop :=
   ∀ (g : ℕ) (P : Pair) (T : Fin P.n → Fin (P.M + 1)) (m : ℕ) (f : Fin (P.n + 1) → P.K)
     (𝒞 : Arithmetic.V.PairForm.UniformlyEncardCondition P m 0 f), Arithmetic.V.EffectiveForm.AlgebraicIndependentAlgOfSize g P T → Arithmetic.V.EffectiveForm.DenBoundedDegreeCondition g 𝒞 →
     (AlgebraicIndependent ℚ fun i : Fin P.n => f i.succ / f 0) →

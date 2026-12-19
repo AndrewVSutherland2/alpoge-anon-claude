@@ -42,7 +42,7 @@ variable (F : frameInProof) {T : Pt (g + r)} {𝔲 : Sub r}
 include F
 theorem continuousLinearMapProj (evalIdentity_55 : LieIntegralBoundCondition_2) (g r : ℕ) {c : ℝ} (hc : 0 < c) : ∃ e : ℕ, ∀ (a : Bool → Pt (g + r)) (N : ℕ), (∀ j, MorGtSubmoduleCondition c (a j)) →
     TotalDegreeCondition (closedBallMembership ⊥ (powIdentity_2 a)) N → ∃ 𝔮, TotalDegreeCondition 𝔮 ((N + 2) ^ e) ∧ OptimalSubvarieties.subDep (a true) ≤ 𝔮 ∧ 𝔮 ≤ closedBallMembership ⊥ (a true) ∧
-      ∀ T : Bool → Pt (g + r), (∀ j, T j ∈ detEqUniv g r) → OptimalSubvarieties.IntegralIdentityLogCondition (closedBallMembership ⊥ (powIdentity_2 a)) (powIdentity_2 T) → grImpl (T true) ∈ OptimalSubvarieties.integralBound (OptimalSubvarieties.subDep (a true)) := by
+      ∀ T : Bool → Pt (g + r), (∀ j, T j ∈ upperLeftSiegelDomain g r) → OptimalSubvarieties.IntegralIdentityLogCondition (closedBallMembership ⊥ (powIdentity_2 a)) (powIdentity_2 T) → grImpl (T true) ∈ OptimalSubvarieties.integralBound (OptimalSubvarieties.subDep (a true)) := by
   obtain ⟨e, evalIdentity_55⟩ := evalIdentity_55 (g + g) (r + r) c hc
   refine ⟨e, fun a N ha sz => ?_⟩
   obtain ⟨m, gb⟩ := F.fromRowsEq fun j => (ha j).1
@@ -89,7 +89,7 @@ theorem continuousLinearMapProj (evalIdentity_55 : LieIntegralBoundCondition_2) 
       (integralBoundLeLinearMap (le_sup_left.trans (F.lieLeL (ha true).1 subInProof_68)) this)
   · have := integralBoundMembership_11 (F.mvPolynomialEqAdjoin m k b1Impl)
     rwa [(F.fromRowsEq hT).2, mulIdentitySubmatrixApplyEq, if_pos rfl] at this
-theorem lieBound_2 (logLeMul : ModelSequenceOfBlowupsCondition) (h : T ∈ detEqUniv g r) (u : IsSymmSubCondition 𝔲) : lieInProof_2 𝔲 T ≤ lieInProof_7 r (SiegelModularVarieties.subDep (rankLeMinpoly T)) :=
+theorem lieBound_2 (logLeMul : ModelSequenceOfBlowupsCondition) (h : T ∈ upperLeftSiegelDomain g r) (u : IsSymmSubCondition 𝔲) : lieInProof_2 𝔲 T ≤ lieInProof_7 r (SiegelModularVarieties.subDep (rankLeMinpoly T)) :=
   sup_le (F.subDepLeU h (algebraMapIff_5.2 fun l => ⟨⟨_, (F.coneCondition h).matrixIdentity_5 l⟩, by
     change (coeffMembership (grImpl T)).map l ∈ _
     rw [F.coeffMembershipEqMatrix h]
@@ -97,7 +97,7 @@ theorem lieBound_2 (logLeMul : ModelSequenceOfBlowupsCondition) (h : T ∈ detEq
     ⟨aevalIff_7.1 ((F.lieInProof_15 h u).2.1 x ((le_sup_right : detNeAlgebraMap g 𝔲 ≤ lieInProof_2 𝔲 T) hx)), by
       obtain ⟨S, -, rfl⟩ := ((F.m1 g r).2.2.1 𝔲 x).1 hx
       rw [F.coeffMembershipEqB]; exact zero_mem _⟩
-theorem coeffMembershipMemSubDep (logLeMul : ModelSequenceOfBlowupsCondition) (h : T ∈ detEqUniv g r) (u : IsSymmSubCondition 𝔲) {A} (hA : A ∈ closedBallMembership 𝔲 T) : coeffMembership A ∈ (SiegelModularVarieties.subDep (rankLeMinpoly T)).normalizer := by
+theorem coeffMembershipMemSubDep (logLeMul : ModelSequenceOfBlowupsCondition) (h : T ∈ upperLeftSiegelDomain g r) (u : IsSymmSubCondition 𝔲) {A} (hA : A ∈ closedBallMembership 𝔲 T) : coeffMembership A ∈ (SiegelModularVarieties.subDep (rankLeMinpoly T)).normalizer := by
   obtain ⟨c, hc⟩ := aevalIff_7.1 (lieIff.1 hA).2
   refine idealEqLog logLeMul h.2 (xMemSubmodule_4 (integralBoundLeLinearMap (F.lieBound_2 logLeMul h u) (F.mulMemIntegralBound h u (toCMemIntegralBound_2 hA))) ?_)
   rw [coeffMembershipIdentity_3, coeffMembershipIdentity_4 hc.matrixInProof_23 (F.coneCondition h), coeffMembershipIdentity_4 (F.coneCondition h) hc.matrixInProof_23, F.coeffMembershipEqMatrix h, matrixIdentity_98, matrixIdentity_25, matrixIdentity_25, matrixIdentity_488]; rfl
@@ -106,17 +106,17 @@ theorem addIdentity_129 (t : ℚ) (a a' : matrixSymplecticGroup g ℚ) (v v' : O
   simpa only [mul_zero, add_zero] using ((F.m1 g r).1 ℚ 0 0 t a a' v v' S S').1
 theorem bIdentity_2 {c c' : ℚ} {a a' : matrixSymplecticGroup g ℚ} {v v' : OptimalSubvarieties.subringInProof_9 g r ℚ} {S S' : subalgebraInProof_3 r ℚ} (h : analyticAtIdentity c a v S = analyticAtIdentity c' a' v' S') :
     a = a' ∧ v = v' ∧ S = S' := (((F.m1 g r).1 ℚ c c' 0 a a' v v' S S').2.1.1 h).2
-theorem matrixMembership_18 (h : T ∈ detEqUniv g r) : ∃ w ∈ OptimalSubvarieties.subDep T, ConeCondition (-1) w ∧ coeffMembership w = 0 ∧ ∃ v, ∀ (b : OptimalSubvarieties.subringInProof_9 g r ℚ) S,
+theorem matrixMembership_18 (h : T ∈ upperLeftSiegelDomain g r) : ∃ w ∈ OptimalSubvarieties.subDep T, ConeCondition (-1) w ∧ coeffMembership w = 0 ∧ ∃ v, ∀ (b : OptimalSubvarieties.subringInProof_9 g r ℚ) S,
     analyticAtIdentity 0 0 b S * w - w * analyticAtIdentity 0 0 b S = analyticAtIdentity 0 0 b (bkImpl b v + (2 : ℚ) • S) := by
-  obtain ⟨w, finsuppStrictBound, w1Impl, w2Impl⟩ := F.expGt_5 h
+  obtain ⟨w, argumentInProof_399, w1Impl, w2Impl⟩ := F.expGt_5 h
   obtain ⟨v, S', -, -, e⟩ := F.coeffMembershipIdentity_6 w1Impl
-  refine ⟨w, finsuppStrictBound, w1Impl, w2Impl, v, fun b S => ?_⟩
+  refine ⟨w, argumentInProof_399, w1Impl, w2Impl, v, fun b S => ?_⟩
   rw [e, w2Impl, F.mulEqAdd_4 _ _ _ _ _ _ filterUpwardsEventuallyGeAtTopGt filterUpwardsEventuallyGeAtTopGt]
   simp
-theorem lieMembership (h : T ∈ detEqUniv g r) {b : OptimalSubvarieties.subringInProof_9 g r ℚ} {S} (k : analyticAtIdentity 0 0 b S ∈ closedBallMembership 𝔲 T) : ∃ S', analyticAtIdentity 0 0 b S' ∈ lieInProof_2 𝔲 T := by
-  obtain ⟨w, finsuppStrictBound, -, -, v, e⟩ := F.matrixMembership_18 h
-  exact ⟨_, e b S ▸ (lieIff.1 k).1 w ((le_sup_left : OptimalSubvarieties.subDep T ≤ lieInProof_2 𝔲 T) finsuppStrictBound)⟩
-theorem lieMembership_2 (h : T ∈ detEqUniv g r) {b : OptimalSubvarieties.subringInProof_9 g r ℚ} {S} (k : analyticAtIdentity 0 0 b S ∈ lieInProof_2 (subInProof_28 r) T) :
+theorem lieMembership (h : T ∈ upperLeftSiegelDomain g r) {b : OptimalSubvarieties.subringInProof_9 g r ℚ} {S} (k : analyticAtIdentity 0 0 b S ∈ closedBallMembership 𝔲 T) : ∃ S', analyticAtIdentity 0 0 b S' ∈ lieInProof_2 𝔲 T := by
+  obtain ⟨w, argumentInProof_399, -, -, v, e⟩ := F.matrixMembership_18 h
+  exact ⟨_, e b S ▸ (lieIff.1 k).1 w ((le_sup_left : OptimalSubvarieties.subDep T ≤ lieInProof_2 𝔲 T) argumentInProof_399)⟩
+theorem lieMembership_2 (h : T ∈ upperLeftSiegelDomain g r) {b : OptimalSubvarieties.subringInProof_9 g r ℚ} {S} (k : analyticAtIdentity 0 0 b S ∈ lieInProof_2 (subInProof_28 r) T) :
     analyticAtIdentity 0 0 b 0 ∈ lieInProof_2 (subInProof_28 r) T := by
   obtain ⟨c, hc⟩ := aevalIff_7.1 ((F.lieInProof_15 h submoduleSpanInduction_2).2.1 _ k)
   obtain ⟨v, S', -, s, e⟩ := F.coeffMembershipIdentity_6 hc
@@ -127,7 +127,7 @@ theorem lieMembership_2 (h : T ∈ detEqUniv g r) {b : OptimalSubvarieties.subri
 theorem g0Impl (b : OptimalSubvarieties.subringInProof_9 g r ℚ) {c : subalgebraInProof_3 r ℚ} (hc : c.IsSymm) : mapMatrixIdentity_2 (mulMembership 1 b c) ∧ IsUnit (mulMembership 1 b c).det ∧
     (∀ a v S, SubringIsHomogeneousOneData a → mulMembership 1 b c * analyticAtIdentity 0 a v S * (mulMembership 1 b c)⁻¹ =
       analyticAtIdentity 0 a (v - a * b) (S + bkImpl b v - (2 : ℚ)⁻¹ • bkImpl b (a * b))) ∧
-    ∀ T ∈ detEqUniv g r, castToBlocks (mulMembership 1 b c)⁻¹ T ∈ detEqUniv g r ∧ castToBlocks (mulMembership 1 b c) (castToBlocks (mulMembership 1 b c)⁻¹ T) = T ∧
+    ∀ T ∈ upperLeftSiegelDomain g r, castToBlocks (mulMembership 1 b c)⁻¹ T ∈ upperLeftSiegelDomain g r ∧ castToBlocks (mulMembership 1 b c) (castToBlocks (mulMembership 1 b c)⁻¹ T) = T ∧
       rankLeMinpoly (castToBlocks (mulMembership 1 b c)⁻¹ T) = rankLeMinpoly T ∧ morGt (castToBlocks (mulMembership 1 b c)⁻¹ T) = morGt T - matrixInProof_4 b := by
   obtain ⟨a1, -, a3⟩ := (F.prodEqMul g r).1 ℚ
   have p : mapMatrixIdentity_2 (mulMembership 1 b c) := (a1 _).2 ⟨1, one_mem _, b, c, hc, rfl⟩

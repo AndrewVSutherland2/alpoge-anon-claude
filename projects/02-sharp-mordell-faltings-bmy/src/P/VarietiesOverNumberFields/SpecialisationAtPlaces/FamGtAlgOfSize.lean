@@ -4,7 +4,7 @@ public import P.VarietiesOverNumberFields.SpecialisationAtPlaces.LiftCondition
 @[expose] public section
 
 noncomputable section
-namespace Arithmetic.CompleteVarieties.LangCondition_2
+namespace Arithmetic.CompleteVarieties.PlaceNonvanishingBound
 open AbcStatement NumberField Module Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives Arithmetic.V.EffectiveLogDerivatives.HeightTransferImpl
 
 private theorem boundedDegree {σ : Type} {g h : ℕ} {P : MvPolynomial σ ℤ} (hgh : g ≤ h) (hP : Bounded g P) :
@@ -20,14 +20,14 @@ theorem famInProof_5 (E : FieldCharZeroCharZeroQuotData) {ι : Type} [Fintype ι
     E.FamImpl h w :=
   ⟨hw.1.trans hgh, hw.2.1.trans hgh, fun l => algOfSize hgh (hw.2.2 l)⟩
 
-theorem arithmeticLangCondition {τ K F : Type} [Field K] [Field F] {y : τ → K} {z : PointImpl K F} {e e' : ℕ} (hee : e' ≤ e)
+theorem algOfSizeCondition_anti {τ K F : Type} [Field K] [Field F] {y : τ → K} {z : PointImpl K F} {e e' : ℕ} (hee : e' ≤ e)
     (hz : AlgOfSizeCondition e y z) : AlgOfSizeCondition e' y z :=
   fun f hf => hz f (algOfSize hee hf)
 
-private theorem mulLePow_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b ≤ G b :=
+private theorem mulLePow_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b :=
   ((Nat.le_add_right b 2).trans (Nat.le_self_pow (by omega) _)).trans (hG.2 b)
 
-theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : ValuationCondition G) {i j : ℕ} (hij : i ≤ j) (b : ℕ) : G^[i] b ≤ G^[j] b := by
+theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j : ℕ} (hij : i ≤ j) (b : ℕ) : G^[i] b ≤ G^[j] b := by
   refine monotone_nat_of_le_succ (f := fun n => G^[n] b) (fun n => ?_) hij
   rw [Function.iterate_succ_apply']
   exact mulLePow_3 hG _
@@ -40,7 +40,7 @@ private theorem algOfSize_2 {τ K : Type} [CommRing K] (y : τ → K) {n : ℕ} 
     exact hn
   · simp [MvPolynomial.support_X, MvPolynomial.coeff_X, Nat.one_le_two_pow]
 
-theorem famGtAlgOfSize {G : ℕ → ℕ} (hG : ValuationCondition G) (hL : SizeCalculus.AlgOfSizeNatAbsCondition G) (E : FieldCharZeroCharZeroQuotData) (g : ℕ) {α : Type}
+theorem famGtAlgOfSize {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hL : SizeCalculus.AlgOfSizeNatAbsCondition G) (E : FieldCharZeroCharZeroQuotData) (g : ℕ) {α : Type}
     [Fintype α] (a : α → E.K) (ha : E.FamImpl g a) (c : ℚ) (hc : c = g.factorial ∨ c = (g.factorial : ℚ)⁻¹) :
     E.FamImpl (G^[4] g) (fun i => a i * c) ∧ AlgOfSize (G^[4] g) E.y (c : E.K) := by
   have hle : ∀ n, g ≤ G^[n] g := fun n => powBoundInProof_6 hG (Nat.zero_le n) g
@@ -71,4 +71,4 @@ theorem famGtAlgOfSize {G : ℕ → ℕ} (hG : ValuationCondition G) (hL : SizeC
     exact ⟨⟨hcard.1, hcard.2, fun i => (hL E (G^[3] g) (a i) k⁻¹  (hai 3 i) hCurIdentity).2.1⟩,
       algOfSize (powBoundInProof_6 hG (i := 3) (j := 4)                       (by norm_num) g) hCurIdentity⟩
 
-end Arithmetic.CompleteVarieties.LangCondition_2
+end Arithmetic.CompleteVarieties.PlaceNonvanishingBound

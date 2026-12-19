@@ -1,4 +1,4 @@
-import P.InvariantKernelsAndNorms.SymplecticHeckeMatrices.PostCarrier
+import P.InvariantKernelsAndNorms.SymplecticHeckeMatrices.BoundedBlockIntertwiner
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.FixedLocusForms.CommuteTraceTheory
@@ -75,7 +75,7 @@ theorem existsMatrixDet (subIsSymm : ∀ m, ∃ c, numberFieldInProof m c) (m d 
         (e 0).rank = (e 1).rank → (e 0).rank ≤ (e 1 * e 0).rank + ringHomEqSupport a →
         ((u 0 = u 1 ∧ ∀ b ∈ Algebra.adjoin ℚ {a}, (R (b * (e 0 - e 1)) * j).trace = 0) ∨ (e 1 * e 0).rank < (e 0).rank ∧
           ∀ i v, R (e i) *ᵥ v = v → R (e (i + 1)) *ᵥ v = 0 → j *ᵥ v = u (i + 1) *ᵥ v) →
-        PostCarrier ((X + B + 2) ^ c) ψ (e 0) (e 1) (-J (Fin g) ℚ) j (U 0) (U 1) := by
+        BoundedBlockIntertwiner ((X + B + 2) ^ c) ψ (e 0) (e 1) (-J (Fin g) ℚ) j (U 0) (U 1) := by
   obtain ⟨c₁, s1⟩ := subIsSymm d
   obtain ⟨c₂, s2⟩ := subIsSymm m
   obtain ⟨t, ht⟩ : ∃ t : ℕ → ℕ, t = fun Y => (m.factorial + 4 * m) * (Y * Y) := ⟨_, rfl⟩
@@ -87,11 +87,11 @@ theorem existsMatrixDet (subIsSymm : ∀ m, ∃ c, numberFieldInProof m c) (m d 
   rintro c hc ψ a X u rfl hψ u0 mulBoundInProof ir subRightInProof commuteInProof_60 uniformPointsSucc ta hu ⟨Q₀, q0, q1Impl⟩
   have d0 : 0 < ringHomEqSupport a := ir.natDegree_pos
   have : NeZero (ringHomEqSupport a) := ⟨d0.ne'⟩
-  have zilberPinkConjectureEqToL : ringHomEqSupport a ≤ m := (natDegree_le_of_dvd (minpoly_dvd_charpoly a) a.charpoly_monic.ne_zero).trans_eq (by simp)
+  have argumentInProof_167 : ringHomEqSupport a ≤ m := (natDegree_le_of_dvd (minpoly_dvd_charpoly a) a.charpoly_monic.ne_zero).trans_eq (by simp)
   have pairIdentity := m.factorial_pos
   have tb : ∀ Y, X + 2 ≤ Y → m.factorial + 4 * m ≤ t Y ∧ Y * Y ≤ t Y ∧ m * (1 + X * X) ≤ t Y := fun Y h => ht ▸
     ⟨Nat.le_mul_of_pos_right _ (by nlinarith), Nat.le_mul_of_pos_left _ (by omega), Nat.mul_le_mul (by omega) (by nlinarith)⟩
-  have differentiableOnGtEval := Nat.factorial_le zilberPinkConjectureEqToL
+  have differentiableOnGtEval := Nat.factorial_le argumentInProof_167
   obtain ⟨C, modularFormDiscriminant_2, toSubringInProof⟩ := comp ir uniformPointsSucc
   obtain ⟨Y₀, y0Impl, -⟩ := mulIdentity_41 ir (mul_one 1) (Commute.one_right a) (v := 1) (fun z => one_ne_zero (congrFun z ⟨0, by omega⟩)) (one_mulVec _)
   have kroneckerMapEqTrace : R a * R (matrixInProof_383 a 1) = R (matrixInProof_383 a 1) * R C := by simpa using congrArg R (toSubringInProof 1)
@@ -108,7 +108,7 @@ theorem existsMatrixDet (subIsSymm : ∀ m, ∃ c, numberFieldInProof m c) (m d 
     rw [q, q, pull, pull, mulVec_mulVec x, ← kroneckerMapEqTrace, ← mulVec_mulVec]
     exact (q0.mvPowerSeriesDvdDiagonal q1Impl).2.mono q0 (by rw [neg_mul, trace_neg, ← mulMemAdd_3, traceIdentity_17]; exact_mod_cast ta) _
   have algebraMapIdentity_3 : ∀ T, m * (1 + X * X) ≤ T → -(R C * R C).trace ≤ T := fun T l => (neg_le_abs _).trans ((hG.singleEqProdIdentity (o.mul o X.cast_nonneg)).trans (by
-    rw [Fintype.card_fin]; exact_mod_cast (Nat.mul_le_mul_right _ zilberPinkConjectureEqToL).trans l))
+    rw [Fintype.card_fin]; exact_mod_cast (Nat.mul_le_mul_right _ argumentInProof_167).trans l))
   choose P hP using fun i => (Algebra.adjoin_singleton_eq_range_aeval ℝ (R a)).le (hu i).1
   have isUnitDet_3 : ∀ i, u i * R (matrixInProof_383 a 1) = R (matrixInProof_383 a 1) * aeval (R C) (P i) := fun i => hP i ▸ heightConjectureIffRoot kroneckerMapEqTrace _
   have hp : ∀ i, Commute (aeval (R C) (P i)) (R C) ∧ aeval (R C) (P i) * aeval (R C) (P i) = -1 := fun i => ⟨heightConjectureIffRoot rfl _, overEqLift (R1Impl y0Impl) (by
@@ -126,14 +126,14 @@ theorem existsMatrixDet (subIsSymm : ∀ m, ∃ c, numberFieldInProof m c) (m d 
   · exact (pMemZeroLocus modularFormDiscriminant_2 subIffAsIdeal hG b (algebraMapIdentity_3 _ t3Impl) (by omega) (by omega) (by omega) (hk _ (by omega)).2.1 (hp i) ((m1 _ (hp i)).mono (hk _ (by omega)).1) (prodEqMul _ (hp i))
       (maxLeMaxRightMap _ (hp i))).imp_right (.imp_right fun z A m => (z A m).imp_left (·.trans (by
         exact_mod_cast (pow_mul (X + 2) k 8).ge.trans (Nat.pow_le_pow_right (by omega) (by omega)))))
-  obtain ⟨univPiFinset, ltOfLeOfNeSubAddCancel, powBoundInProof_10⟩ := tb (X + B + 2) (by omega)
+  obtain ⟨univPiFinset, argumentInProof_482, powBoundInProof_10⟩ := tb (X + B + 2) (by omega)
   have k1Impl := (hk (X + B + 2) (by omega)).2.2.2
   have k2Impl := Nat.pow_le_pow_left (by omega : X + 2 ≤ X + B + 2) k
   have submoduleIffSubalgebra : t (X + B + 2) ≤ (t (X + B + 2) ^ 2 * 2) ^ m := le_trans (by nlinarith) (Nat.le_self_pow (by omega) _)
-  have t8 : X ≤ t (X + B + 2) := le_trans (by nlinarith) ltOfLeOfNeSubAddCancel
+  have t8 : X ≤ t (X + B + 2) := le_trans (by nlinarith) argumentInProof_482
   obtain ⟨φ, φ', a1, a2, a3, a4Impl, ackBound_2⟩ := sMemEval (W := (X + B + 2) ^ k) (T := t (X + B + 2)) subIffAsIdeal hG b hψ u0.isUnit
     ((isUnit_iff_isUnit_det _).1 ((isUnit_iff_isUnit_det _).2 (isUnit_det_J (Fin g) ℚ)).neg) (by omega) (P 0) (P 1) ((m1 _ (hp 0)).mono ((hk _ (by omega)).1.trans k2Impl))
-    ((m1 _ (hp 1)).mono ((hk _ (by omega)).1.trans k2Impl)) (by simp; omega) (le_trans (by nlinarith) ltOfLeOfNeSubAddCancel) (by omega) (by omega) (by omega) (by simp; omega) h sj (x 0) (x 1)
+    ((m1 _ (hp 1)).mono ((hk _ (by omega)).1.trans k2Impl)) (by simp; omega) (le_trans (by nlinarith) argumentInProof_482) (by omega) (by omega) (by omega) (by simp; omega) h sj (x 0) (x 1)
     (fun π y p0 p1 => by
       rw [Fintype.card_fin] at y
       obtain ⟨K, Y, s, z, z'⟩ := aevalNeIdeal s2 ir uniformPointsSucc hψ u0 mulBoundInProof (g2.trans (two_mul g).symm) toSubringInProof subIffAsIdeal (algebraMapIdentity_3 _ (powBoundInProof_10.trans submoduleIffSubalgebra)) (subRightInProof.mono (t8.trans submoduleIffSubalgebra))

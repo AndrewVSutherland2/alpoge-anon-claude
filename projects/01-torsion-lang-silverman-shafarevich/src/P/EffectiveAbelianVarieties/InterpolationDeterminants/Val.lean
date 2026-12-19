@@ -11,8 +11,8 @@ theorem CanonicalHeights.P.val (he : CanonicalHeights.supportMonomial_2) : Canon
   have hI : CanonicalHeights.P.RpowLtRpowOfExponentGtIsEquivOfLtTheory.MatrixSymCondition F := fun _ n _ h => CanonicalHeights.P.MatrixSubmoduleArithmeticAction.natAbsIsNonarchimedean n h
   have hL : CanonicalHeights.P.RpowLtRpowOfExponentGtIsEquivOfLtTheory.HsImpl F := fun _ _ h => ValuationHeightToolkit.supportEqInfinitePlace h
   refine ⟨fun p v h => ?_, fun z m z0 P v hvImpl => ?_⟩
-  · obtain ⟨a, π, hAlgebraMapNeZero_2, isUnitInProof_122, b⟩ := CanonicalHeights.P.RpowLtRpowOfExponentGtIsEquivOfLtTheory.val (algebraMap F CanonicalHeights.Q) hI hL hD h
-    exact ⟨fun z m => a ⟨z, m⟩, π, π.2, fun e => hAlgebraMapNeZero_2 (Subtype.ext e), isUnitInProof_122, fun z m z0 => b ⟨z, m⟩ fun e => z0 (congrArg Subtype.val e)⟩
+  · obtain ⟨a, π, argumentInProof_406, isUnitInProof_122, b⟩ := CanonicalHeights.P.RpowLtRpowOfExponentGtIsEquivOfLtTheory.val (algebraMap F CanonicalHeights.Q) hI hL hD h
+    exact ⟨fun z m => a ⟨z, m⟩, π, π.2, fun e => argumentInProof_406 (Subtype.ext e), isUnitInProof_122, fun z m z0 => b ⟨z, m⟩ fun e => z0 (congrArg Subtype.val e)⟩
   · have k := CanonicalHeights.P.RpowLtRpowOfExponentGtIsEquivOfLtTheory.logLeLogHeight (algebraMap F CanonicalHeights.Q) hI hL (z := ⟨z, m⟩) (fun e => z0 (congrArg Subtype.val e)) P v hvImpl
     have n0 : (0 : ℝ) < finrank ℚ F := by exact_mod_cast finrank_pos
     have e : ![1, z] = algebraMap F CanonicalHeights.Q ∘ ![1, ⟨z, m⟩] := funext (Fin.forall_fin_two.2 ⟨rfl, rfl⟩)

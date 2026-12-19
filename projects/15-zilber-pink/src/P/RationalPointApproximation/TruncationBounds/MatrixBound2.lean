@@ -5,7 +5,7 @@ public import P.GaloisReductionEstimates.FiltrationReduction.DistBound
 public import P.RationalPointApproximation.TruncationBounds.SupportMonomialEqRed
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.ValueEqZero
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.SqrtBound
-public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.RootSharpMordellConjecture
+public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.SaturatedFiltrationOfMonotone
 public import P.Framework.SubmoduleSystems.CAT0Geometry.FilterEqLim
 
 @[expose] public section
@@ -28,11 +28,11 @@ theorem matrixBound_50 {𝔟 : SaturatedFamily M} (h : 𝔟.HasFiniteDegree) {y 
   have hg : g.det = 1 := by simp [hgdef, Matrix.det_fin_two]
   have hgx : g.map ι = toZeroMatrix OnePoint.infty := by
     ext i j; fin_cases i <;> fin_cases j <;> simp [hgdef, toZeroMatrix]
-  have constantHImpl : toF g = toZeroMatrix (OnePoint.infty : OnePoint 𝔽) := by
+  have argumentInProof_140 : toF g = toZeroMatrix (OnePoint.infty : OnePoint 𝔽) := by
     ext i j; fin_cases i <;> fin_cases j <;> simp [hgdef, toZeroMatrix, toF]
   set q' := max q (2 * n) with hq'
   have hG := Z.toFLeMatrix_2 h hg hgx hy (q := q') (le_max_right _ _)
-  rw [constantHImpl] at hG
+  rw [argumentInProof_140] at hG
   classical
   have hB := Z.sqrtLeAdd h (insert OnePoint.infty V) q'
   rw [Finset.sum_insert hV] at hB

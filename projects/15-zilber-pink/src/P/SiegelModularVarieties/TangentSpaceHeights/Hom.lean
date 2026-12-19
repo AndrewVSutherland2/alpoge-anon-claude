@@ -1,10 +1,10 @@
-import P.SiegelModularVarieties.TangentSpaceHeights.ArtinLSeries
+import P.SiegelModularVarieties.TangentSpaceHeights.TangentArcHeightSteps
 
 set_option autoImplicit false
 noncomputable section
 namespace MixedSiegelBounds.ThetaHeightBounds
 open SiegelModularVarieties.IntegralClosureBounds MvPolynomial
-open SiegelOptimalBounds (ContainsSpecialLinearImpl iteratedTower Le)
+open SiegelOptimalBounds (IsLarge iteratedTower Le)
 variable {ι σ F : Type} [Fintype ι]
 
 theorem cardBound_8 {f : MvPolynomial ι ℤ} {D : ℕ} (h : f.totalDegree ≤ D) : f.support.card ≤ (D + 1) ^ Fintype.card ι := by
@@ -59,7 +59,7 @@ theorem finrankLeCard_3 {K L : Type} [Field K] [Field L] [Algebra K L] [Algebra.
 
 variable [Fintype σ] [Field F] [CharZero F] {Y Z : ℕ} {z : ι → F} {I : σ → ι} {P : ι → MvPolynomial (Option σ) ℤ}
 
-theorem aevalEqZero_8 [IsAlgClosed F] (h : HasDerivAtCondition Y Z z I P) (hY : ContainsSpecialLinearImpl Y) (m : Fintype.card ι ≤ Y) (hZImpl : iteratedTower 20 Y ≤ Z) :
+theorem aevalEqZero_8 [IsAlgClosed F] (h : HasDerivAtCondition Y Z z I P) (hY : IsLarge Y) (m : Fintype.card ι ≤ Y) (hZImpl : iteratedTower 20 Y ≤ Z) :
     ∃ (L : Type) (_ : Field L) (_ : CharZero L) (_ : IsAlgClosed L) (ζ : ι → L), IsTranscendenceBasis ℚ (ζ ∘ I) ∧
       (∀ f : MvPolynomial ι ℤ, aeval ζ f = 0 → aeval z f = 0) ∧ ∀ f, subringInProof_5 Y f → aeval z f = 0 → aeval ζ f = 0 := by
   classical
@@ -130,7 +130,7 @@ theorem aevalEqZero_8 [IsAlgClosed F] (h : HasDerivAtCondition Y Z z I P) (hY : 
   have castRingHomIdentity_4 : ∀ f, mvPolynomialInProof_8 T f ∈ IntermediateField.adjoin (submoduleMatrix_5 T) (a '' (Finset.univ : Finset ι)) := fun f =>
     IntermediateField.algebraMap_mem _ (⟨_, aevalMemAdjoin _ (intermediateFieldSubsetAdjoinMem T) f⟩ : submoduleMatrix_5 T)
   have b1Impl : Le 20 Y (Y ^ Fintype.card ι * ((Y * Y + Y) * Y)) := by with_reducible_and_instances repeat' first | exact .subInProof_2 le_rfl | exact .subInProof_2 ‹_› | apply Le.add | apply Le.mul | apply Le.pow | exact .lit (by omega)
-  have b2Impl : Le 20 Y (Y ^ Fintype.card ι * ((Y + 1) * Y + Y + (Y * Y + (Y + Y * Y)) * Y + 1)) := by with_reducible_and_instances repeat' first | exact .subInProof_2 le_rfl | exact .subInProof_2 ‹_› | apply Le.add | apply Le.mul | apply Le.pow | exact .mvPolynomialOfNat (by omega)
+  have b2Impl : Le 20 Y (Y ^ Fintype.card ι * ((Y + 1) * Y + Y + (Y * Y + (Y + Y * Y)) * Y + 1)) := by with_reducible_and_instances repeat' first | exact .subInProof_2 le_rfl | exact .subInProof_2 ‹_› | apply Le.add | apply Le.mul | apply Le.pow | exact .of_le_65536' (by omega)
   have := ForAllDataInProof.star _ L T hT F ev _ _ ((Y + 1) * Y + Y + (Y * Y + (Y + Y * Y)) * Y) (Y ^ Fintype.card ι) Z
     (indepInProof_5 h.ind logHeightLeFinrank) ((HsImpl.comp (submoduleCard_19 s) (powBoundInProof _) hb).mono le_rfl (by
       rw [Nat.cast_pow]; exact ((((Bd.contDiffAtEqFderiv_2 le_rfl).pow m).mul (Bd.evalEqSuccAbove Y)).mul ((Bd.evalEqSuccAbove _).pow le_rfl)).2))

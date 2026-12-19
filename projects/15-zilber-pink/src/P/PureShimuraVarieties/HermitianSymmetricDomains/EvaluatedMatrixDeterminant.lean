@@ -76,7 +76,7 @@ theorem proj (κ : Type) {n : ℂ} (n0 : n ≠ 0) : ∃ (l : ℂ → ℂ) (Λ : 
   rfl
 
 variable {D : Dt} {C : D.BaseBaseIsAlgebraicYData} (c : MatrixIsOpenConvexIsConnectedData D) {k k' M : ℕ} {α : FlipCondition D.n ℚ} {x y : MatrixMvPolynomialCondition D.n ℝ} {ζ z : ℂ}
-  (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (hc : Lie.PtsBijOnCondition) (ce : Lie.TailGtPolynomialCondition) (cn : BasisAevalIdentityCondition) (lv : PureShimura.F.CanonicalHeightsImpl) (addBound_3 : PureShimura.F.LieSubmoduleCondition) (lieClosure : PureShimura.F.LieClosureCondition) (mkHu : PureShimura.F.CardMvPolynomialCondition)
+  (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (hc : Lie.PtsBijOnCondition) (ce : Lie.TailGtPolynomialCondition) (cn : BasisAevalIdentityCondition) (lv : PureShimura.F.MemCongruenceSubgroupIff) (addBound_3 : PureShimura.F.LieSubmoduleCondition) (lieClosure : PureShimura.F.LieClosureCondition) (mkHu : PureShimura.F.CardMvPolynomialCondition)
   (wo : MonodromyFramework.SubringMatrixCondition) (wz : MinpolyIdentityPderivDivisibility) (disjointCen : SubringPderivDivisibilityCondition) (sl : SL) (pc : AdelicGaloisAction.submoduleInProof_14) (hk : AdelicGaloisAction.YPairCondition)
 include lieClosure
 include c addBound_3 in
@@ -171,11 +171,11 @@ theorem pderivDivisibilityGtInl (w : mvPolynomialInProof_2.submoduleInProof_3 D 
     (Sum.rec (motive := fun j => D.subringInProof_4 _ k (prodMemF C k α j)) f₀ (fun i => subringInProof_77 lv ((dvd_mul_right M₁ M₂).mul_right _) (f₁ i)) q.2),
     subringGtMul (subringInProof_77 lv rationalInProof_4 (subringGt w' _)) (Sum.rec (motive := fun j => D.subringInProof_4 _ k (prodMemF C k β j)) f₀
       (fun i => subringInProof_77 lv ((dvd_mul_left M₂ M₁).mul_right _) (f₂ i)) q.2)⟩) fun y y' r => by
-      have totalDegreeIffEval := ((AdelicGaloisAction.matrixEqZero_4 D (AdelicGaloisAction.linExpSym C) σ x x' u m).2.2.2 _ y y' p₃ d₃ r).1
-      obtain ⟨v, m₁, g₁⟩ := totalDegreeIffEval M rationalInProof_4
+      have argumentInProof_518 := ((AdelicGaloisAction.matrixEqZero_4 D (AdelicGaloisAction.linExpSym C) σ x x' u m).2.2.2 _ y y' p₃ d₃ r).1
+      obtain ⟨v, m₁, g₁⟩ := argumentInProof_518 M rationalInProof_4
       obtain ⟨s, r, q⟩ := aevalEqPolynomial_2 C c wz disjointCen p d w' e' ⟨v, m₁, expSym_2 g₁ g'⟩
       obtain ⟨s', s0, t, -⟩ := g.2.2 σ u α β M' (e _ (g.1.1.isAlgebraic.extendScalars Int.cast_injective)) a b p' U y y'
-        (totalDegreeIffEval M' ((dvd_mul_left _ _).mul_left _))
+        (argumentInProof_518 M' ((dvd_mul_left _ _).mul_left _))
       refine ⟨s * s', mul_ne_zero q.1 s0, funext fun j => ?_⟩
       have : prodMemF C k β j.2 y' = s' * σ (prodMemF C k α j.2 y) := Sum.rec (motive := fun j => prodMemF C k β j y' = s' * σ (prodMemF C k α j y))
         (fun j => (t j).1) (fun j => (t j).2) j.2

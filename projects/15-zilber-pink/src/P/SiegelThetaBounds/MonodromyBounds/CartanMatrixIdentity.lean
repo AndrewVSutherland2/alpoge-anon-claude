@@ -14,13 +14,13 @@ theorem cartanMatrixIdentity : CanonicalHeightsSubmonoidCondition := fun ch auIm
   have z := zzImpl h
   have b := ValInvImpTheory.factorialBound h.factorialBound (j := 6)
   have le : ∀ {P : ℕ → Prop} {c}, P c → c ≤ (sAImpl b).mvPolynomialInProof_3 99 → Le R 120 P := fun p q => ⟨_, q.trans (ValInvImpTheory.addIdentity_4.le.trans (ValInvImpTheory.monotoneIterateOfIdLeLtAckRightLe (by decide))), p⟩
-  have := z.nonnegativeInProof
+  have := z.n_le
   have := z.dt
   have : mulIdentity (sAImpl b) c₀ 0 := ⟨ValInvImpTheory.powIdentity_2 (j := 6) l⟩
-  obtain ⟨g, g1, g2⟩ := langSilvermanConjectureCanonical (grImpl (Fin D.n × Fin D.n) _ (ValInvImpTheory.factorialBound b (j := 1)) (subgroupEquivEval (sAImpl b) _ 1))
+  obtain ⟨g, g1, g2⟩ := exists_le_A_of_exists_le_E (grImpl (Fin D.n × Fin D.n) _ (ValInvImpTheory.factorialBound b (j := 1)) (le_seq_of_le (sAImpl b) _ 1))
   have : mulIdentity (sAImpl b) g 9 := ⟨g1.trans (ValInvImpTheory.addIdentity_4.le.trans (ValInvImpTheory.monotoneIterateOfIdLeLtAckRightLe (by decide)))⟩
   have : mulIdentity (sAImpl b) (Module.finrank ℝ (FlipCondition D.n ℝ) + 2 * (Fintype.card (Fin D.n) + 2)) 9 := ⟨by
-    rw [Module.finrank_matrix, Module.finrank_self]; exact subgroupEquivEval _ _ _⟩
+    rw [Module.finrank_matrix, Module.finrank_self]; exact le_seq_of_le _ _ _⟩
   obtain ⟨u, u1, primrecGtUnpair⟩ := z.us
   have : mulIdentity (sAImpl b) u 0 := ⟨u1⟩
   obtain ⟨e, _, e2⟩ := coefficientNormInProof_15 z
@@ -28,6 +28,6 @@ theorem cartanMatrixIdentity : CanonicalHeightsSubmonoidCondition := fun ch auIm
   obtain ⟨t, _, t2⟩ := idealIdentityCardMap z
   obtain ⟨n, _, n2Impl⟩ := coefficientNormInProof_11 (s := sAImpl b) lv (finrankCard D) g2
   obtain ⟨k, _, k2Impl⟩ := propGramCardMap (s := sAImpl b) (c₀ := c₀) addBound_3 algebraMapIdentity_3 e2 (zeroAddMulOne primrecGtUnpair) p2 (coefficientNormPolynomialCondition ch auImpl z) n2Impl
-  exact ⟨le e2 (subgroupEquivEval _ _ _), le (finrankCard D) (subgroupEquivEval _ _ _), le (posGramMap g2) (subgroupEquivEval _ _ _), le (genMulMembership_2 lv valuationEqOne_5 subIdentityEval (finrankCard D) t2) (subgroupEquivEval _ _ _),
-    le (haMem lv dimInProof_3 dimInProof_2 (OfRealHomEqCoeDiagonalMulVecSingleTheory.mulIdentityDet D)) (subgroupEquivEval _ _ _), le (zeroAddMulOne primrecGtUnpair) (subgroupEquivEval _ _ _), le k2Impl (subgroupEquivEval _ _ _)⟩
+  exact ⟨le e2 (le_seq_of_le _ _ _), le (finrankCard D) (le_seq_of_le _ _ _), le (posGramMap g2) (le_seq_of_le _ _ _), le (genMulMembership_2 lv valuationEqOne_5 subIdentityEval (finrankCard D) t2) (le_seq_of_le _ _ _),
+    le (haMem lv dimInProof_3 dimInProof_2 (OfRealHomEqCoeDiagonalMulVecSingleTheory.mulIdentityDet D)) (le_seq_of_le _ _ _), le (zeroAddMulOne primrecGtUnpair) (le_seq_of_le _ _ _), le k2Impl (le_seq_of_le _ _ _)⟩
 end PureShimuraBounds.H.G

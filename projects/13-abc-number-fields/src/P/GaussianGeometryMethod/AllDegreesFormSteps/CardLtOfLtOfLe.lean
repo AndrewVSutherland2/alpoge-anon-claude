@@ -64,15 +64,15 @@ theorem cardLtOfLtOfLe : DepConditionLiouvilleCondition_9 := by
           sumBound_81 _ _ fun r _ => oneBound_17 _
       _ ≤ T.k := h.wf.size
       _ ≤ m := h.k
-  have hWordsIdentity := (E.RuleSystemTransfer.varArithmetic.uniformMordellCountSharpEqRoot T s m h).2.1
-  set equivFinInProof_2 : List T.V := ((E.AtomRulesTheory.uniformMordellCountSharpEqRoot T s).flatMap fun x => (encodeBound x).map fun i => i.y.1) ++
+  have hWordsIdentity := (E.RuleSystemTransfer.varArithmetic.ruleTerms_spec T s m h).2.1
+  set equivFinInProof_2 : List T.V := ((E.AtomRulesTheory.ruleTerms T s).flatMap fun x => (encodeBound x).map fun i => i.y.1) ++
     T.rules.map fun r => r.z with hEquivFinIff
   have hlen : equivFinInProof_2.length ≤ K.Q := by
-    have h1 : ((E.AtomRulesTheory.uniformMordellCountSharpEqRoot T s).flatMap fun x => (encodeBound x).map fun i => i.y.1).length ≤
+    have h1 : ((E.AtomRulesTheory.ruleTerms T s).flatMap fun x => (encodeBound x).map fun i => i.y.1).length ≤
         35 * m ^ 3 := by
       rw [List.length_flatMap]
-      calc ((E.AtomRulesTheory.uniformMordellCountSharpEqRoot T s).map fun x => ((encodeBound x).map fun i => i.y.1).length).sum
-          = ((E.AtomRulesTheory.uniformMordellCountSharpEqRoot T s).map subalgebraMvPolynomial_2).sum := by
+      calc ((E.AtomRulesTheory.ruleTerms T s).map fun x => ((encodeBound x).map fun i => i.y.1).length).sum
+          = ((E.AtomRulesTheory.ruleTerms T s).map subalgebraMvPolynomial_2).sum := by
             congr 1
             exact List.map_congr_left fun x _ => by rw [List.length_map, encodeBoundIdentity_3]
         _ ≤ 35 * m ^ 3 := hWordsIdentity

@@ -9,7 +9,7 @@ set_option autoImplicit false
 noncomputable section
 namespace MixedSiegelBounds.P
 open SiegelModularVarieties OptimalSubvarieties Matrix Complex MvPolynomial
-open SiegelOptimalBounds (ContainsSpecialLinearImpl E iteratedTower Le)
+open SiegelOptimalBounds (IsLarge E iteratedTower Le)
 open OptimalSubvarieties.ThetaGaloisOrbits (snocLast ht rtImpl sInfAlg submoduleField)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 
@@ -95,9 +95,9 @@ theorem pNeNatDegree {n : ℕ} (hn : 0 < n) : matrixInProof_16 (fun _ : Unit => 
   have r : Polynomial.aeval z (Polynomial.X ^ n - Polynomial.C (1 : ℚ)) = 0 := by simp [h]
   have i : IsIntegral ℚ z := ⟨_, Polynomial.monic_X_pow_sub_C 1 hn.ne', r⟩
   have := IntermediateField.adjoin.finiteDimensional i
-  have existsNumberFieldFinrank : NumberField (IntermediateField.adjoin ℚ {z}) := NumberField.of_module_finite ℚ _
+  have argumentInProof_468 : NumberField (IntermediateField.adjoin ℚ {z}) := NumberField.of_module_finite ℚ _
   have m := IntermediateField.mem_adjoin_simple_self ℚ z
-  refine ⟨⟨_, existsNumberFieldFinrank, ?_, fun _ => m⟩, ?_⟩
+  refine ⟨⟨_, argumentInProof_468, ?_, fun _ => m⟩, ?_⟩
   · rw [IntermediateField.adjoin.finrank i]
     exact (Polynomial.natDegree_le_of_dvd (minpoly.dvd ℚ z r) (Polynomial.X_pow_sub_C_ne_zero hn 1)).trans_eq
       Polynomial.natDegree_X_pow_sub_C
@@ -176,7 +176,7 @@ theorem mvPolynomialCastRingHom_2 {A : Type} (X : Set A) (θ : A → κ → ℂ)
   · rintro (i | i)
     exacts [overMvPolynomial_2 (ha i), overMvPolynomial K i]
 
-theorem aevalIdentity_191 (p2 : IntegralClosureBounds.BinaryPolynomialImpl) {f : MvPolynomial (μ ⊕ κ) ℤ} {b : ℕ} (h : IntegralClosureBounds.submoduleInProof_10 f b (2 ^ b)) (c : κ) :
+theorem aevalIdentity_191 (p2 : IntegralClosureBounds.GrowthBoundOfCoeffBound) {f : MvPolynomial (μ ⊕ κ) ℤ} {b : ℕ} (h : IntegralClosureBounds.submoduleInProof_10 f b (2 ^ b)) (c : κ) :
     ∃ P : MvPolynomial (μ ⊕ κ) ℤ, IntegralClosureBounds.submoduleInProof_10 P (b + b) (((b + 1) * ((b + 1) ^ Fintype.card (μ ⊕ κ) * 2 ^ b) : ℕ) : ℝ) ∧
       P.IsWeightedHomogeneous (wt μ κ) b ∧
       ∀ (a : μ → ℂ) (y : κ → ℂ), y c = 1 → aeval (Sum.elim a y) P = aeval (Sum.elim a y) f := by
@@ -219,7 +219,7 @@ theorem submoduleMonomial {σ : Type} (α : σ →₀ ℕ) : IntegralClosureBoun
   exact Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _) fun i _ =>
     (norm_pow _ _).trans_le (pow_le_pow_left₀ (norm_nonneg _) (h2 i) _)
 
-theorem ackBound {U : ℕ} (hU : ContainsSpecialLinearImpl U) {X x : ℝ} (hX : 2 ≤ X) (h : x ≤ 2 * (U * (U * (U * X) ^ U + 1))) : x ≤ X ^ E 1 U := by
+theorem ackBound {U : ℕ} (hU : IsLarge U) {X x : ℝ} (hX : 2 ≤ X) (h : x ≤ 2 * (U * (U * (U * X) ^ U + 1))) : x ≤ X ^ E 1 U := by
   have u1 : (1 : ℝ) ≤ U := Nat.one_le_cast.2 (le_trans (by norm_num) hU)
   have x1 : 1 ≤ X := by linarith
   have a : (U : ℝ) ≤ X ^ U := (show (U : ℝ) ≤ 2 ^ U by exact_mod_cast Nat.lt_two_pow_self.le).trans
@@ -228,7 +228,7 @@ theorem ackBound {U : ℕ} (hU : ContainsSpecialLinearImpl U) {X x : ℝ} (hX : 
   calc x ≤ 2 * (U * (2 * (U * (U * X) ^ U))) := h.trans (by gcongr; linarith)
     _ ≤ X * (X ^ U * (X * (X ^ U * (X ^ U * X) ^ U))) := by gcongr
     _ = X ^ ((U + 1) * (U + 2)) := by ring
-    _ ≤ _ := pow_le_pow_right₀ x1 (SiegelOptimalBounds.integralBoundEqMin hU ((Le.mul (Le.add (Le.subInProof_2 le_rfl) Le.ackBound)
-        (Le.add (Le.subInProof_2 le_rfl) Le.ackBound) : Le 2 U _).mono))
+    _ ≤ _ := pow_le_pow_right₀ x1 (SiegelOptimalBounds.integralBoundEqMin hU ((Le.mul (Le.add (Le.subInProof_2 le_rfl) Le.of_le_65536)
+        (Le.add (Le.subInProof_2 le_rfl) Le.of_le_65536) : Le 2 U _).mono))
 
 end MixedSiegelBounds.P

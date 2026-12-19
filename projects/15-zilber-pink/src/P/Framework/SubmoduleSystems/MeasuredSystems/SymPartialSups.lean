@@ -41,7 +41,7 @@ theorem submoduleSystemGt_6 : SubmoduleSystemRelSubRelMapData_2 (SubmoduleSystem
   rel_add hCB hBA := aIdentity_143 𝒰 M <| ((tendstoLimUnder 𝒰 _).add (tendstoLimUnder 𝒰 _)).congr
     fun i => ((M i).rel_add (sizeLePow_5 M hCB i) (sizeLePow_5 M hBA i)).symm
   rel_map t A B := by
-    rw [← SubmoduleSystem.aIdentity_11 A, ← SubmoduleSystem.aIdentity_11 B, ← SubmoduleSystem.subTheoreGt, ← SubmoduleSystem.comapSubmoduleIdentity_9, ← SubmoduleSystem.mapSupSubEq]
+    rw [← SubmoduleSystem.aIdentity_11 A, ← SubmoduleSystem.aIdentity_11 B, ← SubmoduleSystem.subTheoreGt, ← SubmoduleSystem.comapIdentity_9, ← SubmoduleSystem.mapSupSubEq]
     simp only [limUnderFilter, SubmoduleSystem.sIdentity_10, Pi.sup_apply, MeasuredSubmoduleSystem.rel_map]
 
 abbrev pre : MeasuredSubmoduleSystem.{u} R :=

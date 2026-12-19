@@ -168,7 +168,7 @@ theorem evalIdentityTwo : PositivityCountCondition := fun p _ t N₀ m₀ c F A 
       agree := fun ψ hψ => (hT ψ hψ).2.2.2.2.2.2.2.2
       natAbsBound_2 := hA
       shape := fun ψ hψ => ⟨G ψ, fun x => by
-        rw [hm ψ hψ, finsuppEqE, HasSumMvPowerSeriesCondition.isomorphicImpl (hT ψ hψ).1 (hG ψ hψ),
+        rw [hm ψ hψ, finsuppEqE, HasSumMvPowerSeriesCondition.unique (hT ψ hψ).1 (hG ψ hψ),
           mul_comm (G ψ)]⟩ }⟩
   ·
     intro g i
@@ -197,14 +197,14 @@ theorem evalIdentityTwo : PositivityCountCondition := fun p _ t N₀ m₀ c F A 
       simp only [D, D', CardZModCondition.mulIdentity_395, CardZModCondition.mulIdentity_256, CardZModCondition.mulIdentity_425, hd₁, CardZModCondition.matrixZModIdentity_9, CardZModCondition.matrixZModIdentity_11]
     have hQParamNeZero : ∀ ψ, D' (D ψ) = ψ := fun ψ => by
       simp only [D, D', CardZModCondition.mulIdentity_395, CardZModCondition.mulIdentity_256, CardZModCondition.mulIdentity_425, hd₂, CardZModCondition.matrixZModIdentity_9, CardZModCondition.matrixZModIdentity_11]
-    let mapDomainEqDegree : {ψ : CardZModCondition p // ψ.subalgebraInProof t} × Fin (K + 1) ≃
+    let argumentInProof_483 : {ψ : CardZModCondition p // ψ.subalgebraInProof t} × Fin (K + 1) ≃
         {ψ : CardZModCondition p // ψ.subalgebraInProof t} × Fin (K + 1) :=
       { toFun := fun x => (⟨D x.1.1, hDetIdentity_14 x.1.2⟩, x.2)
         invFun := fun x => (⟨D' x.1.1, hDetIdentity_13 x.1.2⟩, x.2)
         left_inv := fun x => Prod.ext (Subtype.ext (hQParamNeZero _)) rfl
         right_inv := fun x => Prod.ext (Subtype.ext (hDD' _)) rfl }
-    let u : Equiv.Perm (Fin r) := (e.trans mapDomainEqDegree).trans e.symm
-    have hu : ∀ i, e (u i) = mapDomainEqDegree (e i) := fun i => by simp [u]
+    let u : Equiv.Perm (Fin r) := (e.trans argumentInProof_483).trans e.symm
+    have hu : ∀ i, e (u i) = argumentInProof_483 (e i) := fun i => by simp [u]
     have hMulEqMulLeMulOfNonnegLeft_3 : ∀ i k, σ (β i k) = β (u i) k := by
       intro i k
       have hmapImpl := H.mvPowerSeriesIdentity_4 ht (e i).1.2 σ hs hσ (hT _ (e i).1.2).1

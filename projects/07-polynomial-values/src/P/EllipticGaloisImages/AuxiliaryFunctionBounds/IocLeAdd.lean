@@ -65,7 +65,7 @@ private theorem rangeLeSub {l e : ℕ} (hl : 2 ≤ l) (he : 1 ≤ e) (K : ℕ) :
     have hExpIdentity_4 := geom_sum_Ico_le_of_lt_one (m := 1) (n := K + 1) hx0 hx1
     rw [Finset.sum_Ico_eq_sum_range, Nat.add_sub_cancel] at hExpIdentity_4
     have hNeInProof : (l : ℝ) - 1 ≠ 0 := by linarith
-    have hAlgebraMapNeZero : (l : ℝ) ≠ 0 := by linarith
+    have argumentInProof_405 : (l : ℝ) ≠ 0 := by linarith
     calc ∑ c ∈ Finset.range K, ((l : ℝ) ^ (c + 1))⁻¹
         = ∑ c ∈ Finset.range K, (l : ℝ)⁻¹ ^ (1 + c) := by
           refine Finset.sum_congr rfl fun c _ => ?_

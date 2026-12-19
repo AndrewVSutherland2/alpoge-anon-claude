@@ -16,7 +16,7 @@ open ArithmeticProofFramework.ZerosVariant
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 def CardBelowCondition (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] : Prop :=
@@ -66,12 +66,12 @@ def PrimesCardCondition (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] : 
       (X : MixedSampleSpace → expIdentity w.D N) (T₀ : MixedSampleSpace → carrierInProof_13) (T₁ : MixedSampleSpace → carrierInProof_14),
       (Fintype.card carrierInProof_13 : ℝ) ≤ Real.exp sc.T → (Fintype.card carrierInProof_14 : ℝ) ≤ Real.exp sc.T →
       IsUniformLocal (fun o => (X o, T₀ o, T₁ o)) →
-    ∀ (AlgebraicNumbersImpl : σ₀ ⊕ σ₁ → ℕ) [∀ γ, NeZero (AlgebraicNumbersImpl γ)] (U : ∀ γ, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ)),
+    ∀ (argumentInProof_130 : σ₀ ⊕ σ₁ → ℕ) [∀ γ, NeZero (argumentInProof_130 γ)] (U : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)),
       (∀ γ, IsUniformLocal (U γ)) → (∀ a, IsDeterminedBy (U (.inl a)) T₀) → (∀ b, IsDeterminedBy (U (.inr b)) T₁) →
-      (∀ γ, sc.Y ^ sc.n * (g.β * sc.T) ^ c ≤ AlgebraicNumbersImpl γ ∧ (Fintype.card w.D : ℝ) * Real.log (AlgebraicNumbersImpl γ) ≤ sc.T) →
+      (∀ γ, sc.Y ^ sc.n * (g.β * sc.T) ^ c ≤ argumentInProof_130 γ ∧ (Fintype.card w.D : ℝ) * Real.log (argumentInProof_130 γ) ≤ sc.T) →
       (∀ P ∈ sc.ω.S, ∃ E : (σ₀ ⊕ σ₁) × (L ≃ₐ[ℚ] L) → MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n),
         w.ScCondition P sc.n (sc.τ / 4) E (fun γ => w.submoduleInProof_5 1 (U γ))) →
-      (AlgebraicNumbersImpl (.inr j) : ℝ) * sc.T ^ c ≤ N → (Fintype.card w.D : ℝ) * Real.log N ≤ sc.T →
+      (argumentInProof_130 (.inr j) : ℝ) * sc.T ^ c ≤ N → (Fintype.card w.D : ℝ) * Real.log N ≤ sc.T →
     ∀ (u u' : 𝓞 L), p.1.ι (τ • u) = 0 → p.1.ι (τ • u') = 0 →
       Real.log (1 + NumberField.house (u : L)) ≤ sc.T → Real.log (1 + NumberField.house (u' : L)) ≤ sc.T →
     ∀ (V₀ V₀' : MixedSampleSpace → 𝓞 L), Loc V₀ → Loc V₀' →
@@ -110,4 +110,4 @@ def LamCondition_6 (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] : Prop 
   AlgebraMapCondition_11 L → NeZeroMeasurableConditionCondition L → AlgebraMapLogCondition L → CardBelowCondition L → PrimesCardCondition L → CardCondition_12 L →
     ∀ δ : ℝ, 0 < δ → δ < 1 / 2 → TruncatedWeightedPrimeSumBound (frobeniusWeight L) (identityFrobeniusPrimes L) δ
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

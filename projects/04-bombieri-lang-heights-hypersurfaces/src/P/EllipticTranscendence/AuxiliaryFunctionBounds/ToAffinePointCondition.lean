@@ -75,21 +75,21 @@ namespace IsogenyEstimates.TranscendenceMethod.SqLeSqSqNormTheory
 
 open IsogenyEstimates.TranscendenceMethod
 
-lemma toAffineNonsingular_8 (hU2Impl : U.U2Impl) {l : ℂ} (Λ : PeriodPairMatrixPrimData l) (z : ℂ) (hz : z ∉ Λ.L1.lattice) :
+lemma toAffineNonsingular_8 (argumentInProof_197 : U.U2Impl) {l : ℂ} (Λ : PeriodPairMatrixPrimData l) (z : ℂ) (hz : z ∉ Λ.L1.lattice) :
     (weierstrassCurveSubmodule l).toAffine.Nonsingular (U.periodPairWeierstrassP_2 Λ.L1 (arrIdentity l) z) (U.periodPairDerivWeierstrassP Λ.L1 z) := by
   have hNeInProof : U.toAffinePoint_17 Λ.L1 (arrIdentity l) (U.weierstrassCurve_5 Λ.L1 (arrIdentity l)) z ≠ 0 :=
-    fun h => hz (((hU2Impl Λ.L1 (arrIdentity l)).2.1 z).mp h)
+    fun h => hz (((argumentInProof_197 Λ.L1 (arrIdentity l)).2.1 z).mp h)
   rw [← U.weierstrassCurveIdentity Λ.L1 l Λ.sInfExp]
   unfold U.toAffinePoint_17 at hNeInProof
   split_ifs at hNeInProof with h
   · exact h.2
   · exact absurd rfl hNeInProof
 
-lemma inrNeZero_2 (hU2Impl : U.U2Impl) (weierstrassPInProof_18 : U.PeriodPairLatticeCondition_11) {l : ℂ} (Λ : PeriodPairMatrixPrimData l) : l ≠ 0 ∧ l ≠ 1 := by
+lemma inrNeZero_2 (argumentInProof_197 : U.U2Impl) (weierstrassPInProof_18 : U.PeriodPairLatticeCondition_11) {l : ℂ} (Λ : PeriodPairMatrixPrimData l) : l ≠ 0 ∧ l ≠ 1 := by
   constructor
   · intro hl
     obtain ⟨z, hz, hzvImpl⟩ := weierstrassPInProof_18 Λ.L1 (arrIdentity l / 3)
-    have h := toAffineNonsingular_8 hU2Impl Λ z hz
+    have h := toAffineNonsingular_8 argumentInProof_197 Λ z hz
     have hx : U.periodPairWeierstrassP_2 Λ.L1 (arrIdentity l) z = 0 := by simp [U.periodPairWeierstrassP_2, hzvImpl]
     rw [hx] at h
     subst hl
@@ -101,7 +101,7 @@ lemma inrNeZero_2 (hU2Impl : U.U2Impl) (weierstrassPInProof_18 : U.PeriodPairLat
     exact hy (pow_eq_zero_iff two_ne_zero |>.mp this)
   · intro hl
     obtain ⟨z, hz, hzvImpl⟩ := weierstrassPInProof_18 Λ.L1 (arrIdentity l / 3 + 1)
-    have h := toAffineNonsingular_8 hU2Impl Λ z hz
+    have h := toAffineNonsingular_8 argumentInProof_197 Λ z hz
     have hx : U.periodPairWeierstrassP_2 Λ.L1 (arrIdentity l) z = 1 := by simp [U.periodPairWeierstrassP_2, hzvImpl]
     rw [hx] at h
     subst hl
@@ -133,18 +133,18 @@ lemma normBoundInProof_249 (L : PeriodPair) (hL : MatrixIsSymmHermiteHermiteData
     rw [h2] at h1 ⊢
     linarith [norm_nonneg L.ω₁]
 
-lemma normLeMax_9 (hC3 : ToAffinePointCondition_5) (hU2Impl : U.U2Impl) (weierstrassPInProof_18 : U.PeriodPairLatticeCondition_11) {l : ℂ} (Λ : PeriodPairMatrixPrimData l) :
+lemma normLeMax_9 (hC3 : ToAffinePointCondition_5) (argumentInProof_197 : U.U2Impl) (weierstrassPInProof_18 : U.PeriodPairLatticeCondition_11) {l : ℂ} (Λ : PeriodPairMatrixPrimData l) :
     ‖Λ.L1.ω₁‖⁻¹ ^ 2 ≤ 21 * max 1 ‖l‖ := by
-  obtain ⟨hAlgebraMapNeZero, hl1Impl⟩ := inrNeZero_2 hU2Impl weierstrassPInProof_18 Λ
+  obtain ⟨argumentInProof_405, hl1Impl⟩ := inrNeZero_2 argumentInProof_197 weierstrassPInProof_18 Λ
   set L := Λ.L1 with hLdef
   set z : ℂ := L.ω₁ / ((10 : ℕ) : ℂ) with hz
   have hIntermediateFieldMembership : z ∉ L.lattice := latticeNotMem_2 L 10 (by norm_num)
   set P := U.toAffinePoint_17 L (arrIdentity l) (U.weierstrassCurve_5 L (arrIdentity l)) z with hP
-  have hkerImpl := (hU2Impl L (arrIdentity l)).2.1
+  have hkerImpl := (argumentInProof_197 L (arrIdentity l)).2.1
   have hP0 : P ≠ 0 := fun h => hIntermediateFieldMembership ((hkerImpl z).mp h)
   have h10Impl : (10 : ℕ) • P = 0 := by
     let φ : ℂ →+ (U.weierstrassCurve_5 L (arrIdentity l)).toAffine.Point :=
-      AddMonoidHom.mk' (U.toAffinePoint_17 L (arrIdentity l) (U.weierstrassCurve_5 L (arrIdentity l))) (hU2Impl L (arrIdentity l)).1
+      AddMonoidHom.mk' (U.toAffinePoint_17 L (arrIdentity l) (U.weierstrassCurve_5 L (arrIdentity l))) (argumentInProof_197 L (arrIdentity l)).1
     have e : (10 : ℕ) • P = φ ((10 : ℕ) • z) := by rw [map_nsmul]; rfl
     rw [e]
     have ez : (10 : ℕ) • z = L.ω₁ := by
@@ -159,7 +159,7 @@ lemma normLeMax_9 (hC3 : ToAffinePointCondition_5) (hU2Impl : U.U2Impl) (weierst
     · exact absurd rfl hCoeffNePowNeZero
   have hTDistinct : ∀ (T : (U.weierstrassCurve_5 L (arrIdentity l)).toAffine.Point) (n : ℕ), 0 < n → n • T = 0 → T ≠ 0 →
       ‖pointSubmodule T‖ ≤ 15 * (n : ℝ) ^ 2 * max 1 ‖l‖ := by
-    rw [U.weierstrassCurveIdentity L l Λ.sInfExp]; exact hC3 l hAlgebraMapNeZero hl1Impl
+    rw [U.weierstrassCurveIdentity L l Λ.sInfExp]; exact hC3 l argumentInProof_405 hl1Impl
   have hx := hTDistinct P 10 (by norm_num) h10Impl hP0
   rw [hxP] at hx
   have hZBound_6 : z = L.ω₁ / 10 := by rw [hz]; norm_num
@@ -171,7 +171,7 @@ lemma normLeMax_9 (hC3 : ToAffinePointCondition_5) (hU2Impl : U.U2Impl) (weierst
   rw [ha] at hA
   have hmax : max (1 / 10 : ℝ) ((1 / 10) ^ 2) = 1 / 10 := by norm_num
   rw [hmax] at hA
-  have hValueNeZero_18 : 0 < ‖L.ω₁‖ := norm_pos_iff.mpr (valueNeZero_87 L)
+  have argumentInProof_431 : 0 < ‖L.ω₁‖ := norm_pos_iff.mpr (valueNeZero_87 L)
   set q := ‖L.ω₁‖⁻¹ ^ 2 with hq
   have hinv : ‖1 / z ^ 2‖ = 100 * q := by
     rw [hZBound_6, hq, norm_div, norm_one, norm_pow, norm_div]
@@ -203,8 +203,8 @@ namespace IsogenyEstimates.TranscendenceMethod
 
 open IsogenyEstimates.TranscendenceMethod.SqLeSqSqNormTheory
 
-theorem SqLeSqSqNormTheory.maxCondition_17 (hC3 : ToAffinePointCondition_5) (hU2Impl : U.U2Impl) (weierstrassPInProof_18 : U.PeriodPairLatticeCondition_11) : IsogenyEstimates.TranscendenceMethod.A.MaxCondition_24 := fun _ Λ =>
-  ⟨normLeMax_9 hC3 hU2Impl weierstrassPInProof_18 Λ, normBoundInProof_167 Λ⟩
+theorem SqLeSqSqNormTheory.maxCondition_17 (hC3 : ToAffinePointCondition_5) (argumentInProof_197 : U.U2Impl) (weierstrassPInProof_18 : U.PeriodPairLatticeCondition_11) : IsogenyEstimates.TranscendenceMethod.A.MaxCondition_24 := fun _ Λ =>
+  ⟨normLeMax_9 hC3 argumentInProof_197 weierstrassPInProof_18 Λ, normBoundInProof_167 Λ⟩
 
 end IsogenyEstimates.TranscendenceMethod
 
@@ -246,7 +246,7 @@ namespace IsogenyEstimates.TranscendenceMethod
 
 open IsogenyEstimates.TranscendenceMethod.SqLeSqSqNormTheory
 
-theorem SqLeSqSqNormTheory.finrankFinrankPos_43 (hC3 : ToAffinePointCondition_5) (hU2Impl : U.U2Impl) (weierstrassPInProof_18 : U.PeriodPairLatticeCondition_11) : IsogenyEstimates.TranscendenceMethod.A.NumberFieldOrderReductionCondition_6 := by
+theorem SqLeSqSqNormTheory.finrankFinrankPos_43 (hC3 : ToAffinePointCondition_5) (argumentInProof_197 : U.U2Impl) (weierstrassPInProof_18 : U.PeriodPairLatticeCondition_11) : IsogenyEstimates.TranscendenceMethod.A.NumberFieldOrderReductionCondition_6 := by
   intro l Λ ℓ K1 _ _ ι l1 r H
   obtain ⟨hl, _, _, hd, hLe_16⟩ := H
   have hDPos : (0 : ℝ) < Module.finrank ℚ K1 := by exact_mod_cast Module.finrank_pos
@@ -255,25 +255,25 @@ theorem SqLeSqSqNormTheory.finrankFinrankPos_43 (hC3 : ToAffinePointCondition_5)
   have hlh := Height.zero_le_logHeight₁ l1
   have hN1 : (1 : ℝ) ≤ Λ.N := by exact_mod_cast valuePos_7 Λ
   have hLogLePow_17 : 0 ≤ Real.log (6 * (Λ.N : ℝ)) := Real.log_nonneg (by linarith)
-  have listHeightLog : canonicalHeights_2 l1 Λ.N = 3 * affineHeightImpl l1 + 26 * Real.log (6 * (Λ.N : ℝ)) := rfl
+  have listHeightLog : canonicalHeights_2 l1 Λ.N = 3 * absoluteLogHeight l1 + 26 * Real.log (6 * (Λ.N : ℝ)) := rfl
   have hℓ : (46000 : ℝ) ≤ ℓ := by exact_mod_cast hLe_16
   have hm : max 1 ‖l‖ ≤ Real.exp (ℓ / 3000) := by
     rw [← hl]
     refine (maxLeExp_3 ι l1).trans (Real.exp_le_exp.mpr ?_)
     rw [hb]
-    have hg0 : 0 ≤ affineHeightImpl l1 := by
+    have hg0 : 0 ≤ absoluteLogHeight l1 := by
       by_contra hc; push Not at hc; nlinarith
     nlinarith
   have hNle : (Λ.N : ℝ) ≤ Real.exp (ℓ / 26000) := by
     have h6Impl : Real.log (6 * (Λ.N : ℝ)) ≤ ℓ / 26000 := by
-      have hg0 : 0 ≤ affineHeightImpl l1 := by
+      have hg0 : 0 ≤ absoluteLogHeight l1 := by
         by_contra hc; push Not at hc; nlinarith
       nlinarith
     calc (Λ.N : ℝ) ≤ 6 * Λ.N := by linarith
       _ = Real.exp (Real.log (6 * (Λ.N : ℝ))) := (Real.exp_log (by linarith)).symm
       _ ≤ Real.exp (ℓ / 26000) := Real.exp_le_exp.mpr h6Impl
-  have hA := normLeMax_9 hC3 hU2Impl weierstrassPInProof_18 Λ
-  have hValueNeZero_18 : 0 < ‖Λ.L1.ω₁‖ := norm_pos_iff.mpr (valueNeZero_87 Λ.L1)
+  have hA := normLeMax_9 hC3 argumentInProof_197 weierstrassPInProof_18 Λ
+  have argumentInProof_431 : 0 < ‖Λ.L1.ω₁‖ := norm_pos_iff.mpr (valueNeZero_87 Λ.L1)
   have hNormEqNormPosIff_8 : 0 < ‖Λ.L2.ω₁‖ := norm_pos_iff.mpr (valueNeZero_87 Λ.L2)
   have h21 : (21 : ℝ) ≤ Real.exp (ℓ / 100) := by
     have := Real.add_one_le_exp (ℓ / 100); linarith
@@ -281,7 +281,7 @@ theorem SqLeSqSqNormTheory.finrankFinrankPos_43 (hC3 : ToAffinePointCondition_5)
     hA.trans (mul_le_mul h21 hm (by positivity) (by positivity))
   have hN := normBoundInProof_167 Λ
   have hinv : ‖Λ.L2.ω₁‖⁻¹ ≤ Λ.N * ‖Λ.L1.ω₁‖⁻¹ := by
-    rw [inv_le_iff_one_le_mul₀ hNormEqNormPosIff_8, mul_right_comm, ← div_eq_mul_inv, le_div_iff₀ hValueNeZero_18]
+    rw [inv_le_iff_one_le_mul₀ hNormEqNormPosIff_8, mul_right_comm, ← div_eq_mul_inv, le_div_iff₀ argumentInProof_431]
     linarith
   refine ⟨aLeExp_5 _ _ (by positivity) ?_, aLeExp_5 _ _ (by positivity) ?_⟩
   · refine hq1Impl.trans ?_
@@ -302,7 +302,7 @@ namespace IsogenyEstimates.TranscendenceMethod.SqLeSqSqNormTheory
 open IsogenyEstimates.TranscendenceMethod NumberField
 
 lemma latticeLeNorm_2 (L : PeriodPair) (z : ℂ) :
-    ∃ finsuppStrictBound ∈ L.lattice, ∀ w ∈ L.lattice, ‖z - finsuppStrictBound‖ ≤ ‖z - w‖ := by
+    ∃ argumentInProof_399 ∈ L.lattice, ∀ w ∈ L.lattice, ‖z - argumentInProof_399‖ ≤ ‖z - w‖ := by
   obtain ⟨y, hy, hd⟩ := L.isClosed_lattice.exists_infDist_eq_dist
     ⟨0, L.lattice.zero_mem⟩ z
   refine ⟨y, hy, fun w hw => ?_⟩
@@ -312,17 +312,17 @@ lemma latticeLeNorm_2 (L : PeriodPair) (z : ℂ) :
 lemma periodPairLeNorm (L : PeriodPair) (hL : MatrixIsSymmHermiteHermiteData L) (z : ℂ)
     (hR : ∀ w ∈ L.lattice, ‖L.ω₁‖ ≤ ‖z - w‖) :
     ‖PeriodPair.weierstrassP L z‖ ≤ (1 + 252 * ‖L.ω₂ / L.ω₁‖ ^ 2) * ‖L.ω₁‖⁻¹ ^ 2 := by
-  obtain ⟨finsuppStrictBound, hw0, hminImpl⟩ := latticeLeNorm_2 L z
-  have hValueNeZero_18 : 0 < ‖L.ω₁‖ := norm_pos_iff.mpr (valueNeZero_87 L)
-  set z' := z - finsuppStrictBound
+  obtain ⟨argumentInProof_399, hw0, hminImpl⟩ := latticeLeNorm_2 L z
+  have argumentInProof_431 : 0 < ‖L.ω₁‖ := norm_pos_iff.mpr (valueNeZero_87 L)
+  set z' := z - argumentInProof_399
   have hper : PeriodPair.weierstrassP L z = PeriodPair.weierstrassP L z' :=
-    (L.weierstrassP_sub_coe z ⟨finsuppStrictBound, hw0⟩).symm
-  have hSqrtIdentity_15 : ‖L.ω₁‖ ≤ ‖z'‖ := hR finsuppStrictBound hw0
-  have hz' : z' ≠ 0 := norm_pos_iff.mp (lt_of_lt_of_le hValueNeZero_18 hSqrtIdentity_15)
+    (L.weierstrassP_sub_coe z ⟨argumentInProof_399, hw0⟩).symm
+  have hSqrtIdentity_15 : ‖L.ω₁‖ ≤ ‖z'‖ := hR argumentInProof_399 hw0
+  have hz' : z' ≠ 0 := norm_pos_iff.mp (lt_of_lt_of_le argumentInProof_431 hSqrtIdentity_15)
   have hclImpl : ∀ w ∈ L.lattice, ‖z'‖ ≤ ‖z' - w‖ := by
     intro w hw
-    have := hminImpl (finsuppStrictBound + w) (L.lattice.add_mem hw0 hw)
-    rw [show z - (finsuppStrictBound + w) = z' - w by simp [z']; ring] at this
+    have := hminImpl (argumentInProof_399 + w) (L.lattice.add_mem hw0 hw)
+    rw [show z - (argumentInProof_399 + w) = z' - w by simp [z']; ring] at this
     exact this
   obtain ⟨_, ha, hwp⟩ := normPosIffLattice L hL z' hz' hclImpl
   have hT : 1 ≤ ‖L.ω₂ / L.ω₁‖ := hL.2.2
@@ -334,7 +334,7 @@ lemma periodPairLeNorm (L : PeriodPair) (hL : MatrixIsSymmHermiteHermiteData L) 
     · exact pow_le_pow_left₀ ha0 ha 2
   have hinv : ‖1 / z' ^ 2‖ ≤ ‖L.ω₁‖⁻¹ ^ 2 := by
     rw [norm_div, norm_one, norm_pow, one_div, ← inv_pow]
-    exact pow_le_pow_left₀ (by positivity) (inv_anti₀ hValueNeZero_18 hSqrtIdentity_15) 2
+    exact pow_le_pow_left₀ (by positivity) (inv_anti₀ argumentInProof_431 hSqrtIdentity_15) 2
   have hq : 0 ≤ ‖L.ω₁‖⁻¹ ^ 2 := by positivity
   have triImpl : ‖PeriodPair.weierstrassP L z'‖ ≤
       ‖PeriodPair.weierstrassP L z' - 1 / z' ^ 2‖ + ‖1 / z' ^ 2‖ := by
@@ -389,7 +389,7 @@ lemma periodPairLeNorm_2 (L : PeriodPair) (hL : MatrixIsSymmHermiteHermiteData L
   set M := 2 * ((1 + 252 * ‖L.ω₂ / L.ω₁‖ ^ 2) * ‖L.ω₁‖⁻¹ ^ 2)
   set φ : ℂ → ℂ := fun t =>
     PeriodPair.weierstrassP L (L.ω₂ / 2 + t * L.ω₁) - PeriodPair.weierstrassP L (L.ω₂ / 2)
-  have hValueNeZero_18 : 0 < ‖L.ω₁‖ := norm_pos_iff.mpr (valueNeZero_87 L)
+  have argumentInProof_431 : 0 < ‖L.ω₁‖ := norm_pos_iff.mpr (valueNeZero_87 L)
   have hy0 : 0 ≤ y := by linarith
   have hfarImpl : ∀ t : ℂ, |t.im| ≤ y / 4 → ∀ w ∈ L.lattice, ‖L.ω₁‖ ≤ ‖L.ω₂ / 2 + t * L.ω₁ - w‖ :=
     fun t ht w hw => le_trans (by nlinarith) (normBoundInProof_151 L t ht hy0 w hw)
@@ -625,21 +625,21 @@ namespace IsogenyEstimates.TranscendenceMethod
 
 open IsogenyEstimates.TranscendenceMethod.SqLeSqSqNormTheory NumberField
 
-theorem SqLeSqSqNormTheory.finrankFinrankPos_46 (hC3 : ToAffinePointCondition_5) (hU2Impl : U.U2Impl) (weierstrassPInProof_18 : U.PeriodPairLatticeCondition_11) (weierstrassPInProof_15 : U.PeriodPairLatticeCondition_13) : IsogenyEstimates.TranscendenceMethod.A.NumberFieldOrderReductionCondition_4 := by
+theorem SqLeSqSqNormTheory.finrankFinrankPos_46 (hC3 : ToAffinePointCondition_5) (argumentInProof_197 : U.U2Impl) (weierstrassPInProof_18 : U.PeriodPairLatticeCondition_11) (weierstrassPInProof_15 : U.PeriodPairLatticeCondition_13) : IsogenyEstimates.TranscendenceMethod.A.NumberFieldOrderReductionCondition_4 := by
   intro l Λ ℓ K1 _ _ ι l1 r H
-  have he := SqLeSqSqNormTheory.finrankFinrankPos_43 hC3 hU2Impl weierstrassPInProof_18 l Λ ℓ K1 ι l1 r H
+  have he := SqLeSqSqNormTheory.finrankFinrankPos_43 hC3 argumentInProof_197 weierstrassPInProof_18 l Λ ℓ K1 ι l1 r H
   obtain ⟨hl, hg, hh, hd, hLe_16⟩ := H
   have hDPos : (0 : ℝ) < Module.finrank ℚ K1 := by exact_mod_cast Module.finrank_pos
   have hb := IsogenyEstimates.G.heightEqFinrank_2 K1 l1
   have hlh := Height.zero_le_logHeight₁ l1
-  have hg0 : 0 ≤ affineHeightImpl l1 := by
+  have hg0 : 0 ≤ absoluteLogHeight l1 := by
     by_contra hc; push Not at hc; nlinarith
   have hN1 : (1 : ℝ) ≤ Λ.N := by exact_mod_cast valuePos_7 Λ
   have hLogLePow_17 : 1 ≤ Real.log (6 * (Λ.N : ℝ)) := by
     rw [Real.le_log_iff_exp_le (by linarith)]
     have := Real.exp_one_lt_d9
     linarith
-  have listHeightLog : canonicalHeights_2 l1 Λ.N = 3 * affineHeightImpl l1 + 26 * Real.log (6 * (Λ.N : ℝ)) := rfl
+  have listHeightLog : canonicalHeights_2 l1 Λ.N = 3 * absoluteLogHeight l1 + 26 * Real.log (6 * (Λ.N : ℝ)) := rfl
   have hℓ : (46000 : ℝ) ≤ ℓ := by exact_mod_cast hLe_16
   have hLogIdentity_3 : Real.log 2 ≤ 1 := by have := Real.log_two_lt_d9; linarith
   have hd1Impl : (Module.finrank ℚ K1 : ℝ) * Real.log 2 ≤ ℓ / 26000 := by
@@ -656,7 +656,7 @@ theorem SqLeSqSqNormTheory.finrankFinrankPos_46 (hC3 : ToAffinePointCondition_5)
     · rw [Λ.sInfExp]
       simp [Fin.prod_univ_three, f, hl, mul_assoc]
     · rw [hb]
-      have : (Module.finrank ℚ K1 : ℝ) * affineHeightImpl l1 ≤ (Module.finrank ℚ K1 : ℝ) * canonicalHeights_2 l1 Λ.N / 3 := by
+      have : (Module.finrank ℚ K1 : ℝ) * absoluteLogHeight l1 ≤ (Module.finrank ℚ K1 : ℝ) * canonicalHeights_2 l1 Λ.N / 3 := by
         rw [listHeightLog]; nlinarith
       nlinarith
   ·
@@ -675,7 +675,7 @@ theorem SqLeSqSqNormTheory.normBoundInlInr (hf : IsogenyEstimates.TranscendenceM
   have hN := normBoundInProof_167 Λ
   have inlInr : (0 : ℝ) ≤ Λ.N := Nat.cast_nonneg _
   have hNormEqNormPosIff_8 : 0 < ‖Λ.L2.ω₁‖ := norm_pos_iff.mpr (valueNeZero_87 Λ.L2)
-  have hValueNeZero_18 : 0 < ‖Λ.L1.ω₁‖ := norm_pos_iff.mpr (valueNeZero_87 Λ.L1)
+  have argumentInProof_431 : 0 < ‖Λ.L1.ω₁‖ := norm_pos_iff.mpr (valueNeZero_87 Λ.L1)
   have hA := (hiiInProof Λ.L2 Λ.yEqZero_3).1
   have hs : (1 / 2 : ℝ) ≤ Real.sqrt 3 / 2 := by
     have : (1 : ℝ) ≤ Real.sqrt 3 := by

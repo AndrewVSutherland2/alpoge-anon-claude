@@ -7,7 +7,7 @@ open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PlaneCurves.StepProofs.IsDomainIsIntegrallyClosedCondition_2.Mk'EqIffEqMulExistsDerivativeMulEqTheory
 
-open GenusImpl GenusImpl.NormalForms FinsuppWeightTheory
+open PointedCurveNormalForms PointedCurveNormalForms.NormalForms FinsuppWeightTheory
 
 variable {R : Type} [CommRing R]
 

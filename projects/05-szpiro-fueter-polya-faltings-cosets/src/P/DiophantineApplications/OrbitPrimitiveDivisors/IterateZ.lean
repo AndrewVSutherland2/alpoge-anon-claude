@@ -18,14 +18,14 @@ private theorem mvPolynomialInProof_725 (g : ℕ) (e : Fin 2) :
   rw [coeff_X]
   split_ifs <;> simp only [singleIdentity_7, valueEqZero_19] <;> positivity
 
-private theorem mvPolynomialSucc_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (hC : NumberFieldMvPolynomialCondition_49 G) {g d : ℕ}
+private theorem mvPolynomialSucc_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hC : NumberFieldMvPolynomialCondition_49 G) {g d : ℕ}
     {f : FormMvPolynomialHomogeneousFormData F d} (hf : FormCondition_2 g f) (j : ℕ) (e : Fin 2) :
     TotalDegreeCoeffCondition_2 (G^[j] (g + 1)) (f.mvPolynomialInProof_90 j e) := by
   induction j generalizing e with
   | zero => exact mvPolynomialInProof_725 g e
   | succ j ih =>
     rw [Function.iterate_succ_apply']
-    exact hC _ F _ _ ((hf.2 e).mono ((Nat.le_succ g).trans (hG.bLePow j _))) ih
+    exact hC _ F _ _ ((hf.2 e).mono ((Nat.le_succ g).trans (hG.le_iterate j _))) ih
 
 private theorem totalDegreeSubMaxLe_2 {s g : ℕ} {A B : MvPolynomial (Fin 2) F} {β : F}
     (hA : TotalDegreeCoeffCondition_2 s A) (hB : TotalDegreeCoeffCondition_2 s B) (hβ : ht β ≤ g) :
@@ -48,25 +48,25 @@ theorem iterateZ : CorollariesCondition_136 := by
   have hG := hJImpl.1
   have lamTop : G^[99] (G^[i] (g + 1)) ≤ G' g := by
     refine (hG.powLeEffectiveForm (x := fun j => G^[j] (g + 1)) ?_ ?_ fun j _ => ?_).trans (hJImpl.2 g)
-    · exact hi.trans (hG.bLePow 97 g)
-    · have := hG.addLeMax 99 g
+    · exact hi.trans (hG.le_iterate 97 g)
+    · have := hG.add_le_iterate 99 g
       simp only [Function.iterate_zero_apply]
       omega
     · simp only [Function.iterate_succ_apply']
-      exact hG.powLeSize (i := 1) (j := 99) (by norm_num) le_rfl
+      exact hG.iterate_mono (i := 1) (j := 99) (by norm_num) le_rfl
   have hsize : 2 * G^[i] (g + 1) + g + 1 ≤ G' g := by
     have h₁ : G^[i] (g + 1) + G^[i] (g + 1) ≤ G^[1] (G^[i] (g + 1)) :=
-      hG.add_memInProof (i := 0) le_rfl le_rfl
+      hG.add_le_iterate_succ (i := 0) le_rfl le_rfl
     have h₂ : G^[i] (g + 1) + G^[i] (g + 1) + G^[i] (g + 1) ≤ G^[2] (G^[i] (g + 1)) :=
-      hG.add_memInProof h₁ (hG.bLePow 1 _)
-    have h₃ := hG.bLePow i (g + 1)
-    have h₄ := hG.powLeSize (i := 2) (j := 99) (b := G^[i] (g + 1)) (by norm_num) le_rfl
+      hG.add_le_iterate_succ h₁ (hG.le_iterate 1 _)
+    have h₃ := hG.le_iterate i (g + 1)
+    have h₄ := hG.iterate_mono (i := 2) (j := 99) (b := G^[i] (g + 1)) (by norm_num) le_rfl
     omega
   have hA := mvPolynomialSucc_3 hG hC hf i
   refine ⟨(hD _ _ F _ (f.isHomogeneousInProof_16 β i)
     (totalDegreeSubMaxLe_2 (hA 0) (hA 1) hβ)).mono hsize,
     (hD _ _ F _ (mvPolynomialIsHomogeneous_8 f i 1) (hA 1)).mono ?_⟩
-  have := hG.bLePow 99 (G^[i] (g + 1))
+  have := hG.le_iterate 99 (G^[i] (g + 1))
   omega
 
 end Corollaries.EffectiveNumberFieldBounds

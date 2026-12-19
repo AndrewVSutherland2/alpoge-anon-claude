@@ -72,17 +72,17 @@ private theorem mvPolynomialEqAlgebraMap {ι κ K : Type} [Fintype κ] [Field K]
 
 theorem valuationConditionElim : LiftEtaleCoordinatesCondition_2 := by
   intro G G' hL hgateInProof arithmeticAllDegreesForm hPBound_6
-  have hG : ValuationCondition G := hL.1
+  have hG : IsGrowthFunction G := hL.1
   have arithmeticInProof_372 : MatrixMvPolynomialCondition_5 G := hgateInProof.2.2.1
   intro E g ι κ μ _ _ _ w v x hw hvImpl hx hκ ⟨a, ha⟩
   classical
   let v' : Option κ × μ → E.K := fun p => p.1.elim (x p.2) fun j => v (j, p.2)
-  have hDerivativeIdentity_2 : g < G g := hG.valuationStrictBound_2 g
+  have hDerivativeIdentity_2 : g < G g := hG.lt_apply g
   have hFamEqBy_7 : E.FamImpl (G g) v' := by
     refine ⟨hw.1.trans hDerivativeIdentity_2.le, ?_, ?_⟩
     · have h1 : card (κ × μ) ≤ g := hvImpl.2.1
       have h2 : card μ ≤ g := hx.2.1
-      have h3 : g + g ≤ G g := by simpa using hG.add_memInProof (i := 0) (b := g) le_rfl le_rfl
+      have h3 : g + g ≤ G g := by simpa using hG.add_le_iterate_succ (i := 0) (b := g) le_rfl le_rfl
       simp only [card_prod, card_option] at h1 ⊢
       nlinarith
     · rintro ⟨_ | j, s⟩
@@ -122,12 +122,12 @@ theorem valuationConditionElim : LiftEtaleCoordinatesCondition_2 := by
       have hm : m ≤ (G (G g)) := by omega
       nlinarith [Nat.mul_le_mul_right (G (G g)) hm]
     · rintro i (j | ⟨i', k⟩)
-      · exact boundedDegree (hA.2 i (some j)) (hG.valuationStrictBound_2 (G (G g))).le
+      · exact boundedDegree (hA.2 i (some j)) (hG.lt_apply (G (G g))).le
       · simp only [M, Matrix.of_apply, Sum.elim_inr]
         split_ifs
-        · exact boundedDegree (hf k).2 (hG.valuationStrictBound_2 (G (G g))).le
+        · exact boundedDegree (hf k).2 (hG.lt_apply (G (G g))).le
         · exact boundedDegreeMvPolynomial_3 _
-  have hb : ∀ i, Bounded (G (G (G g))) (b i) := fun i => boundedDegree (hA.2 i none) (hG.valuationStrictBound_2 (G (G g))).le
+  have hb : ∀ i, Bounded (G (G (G g))) (b i) := fun i => boundedDegree (hA.2 i none) (hG.lt_apply (G (G g))).le
   have hMvPolynomialIdentity_89 : ∃ y, M.map (mvPolynomialInProof_39 ℚ) *ᵥ y = mvPolynomialInProof_39 ℚ ∘ b := by
     refine ⟨Sum.elim (fun j => C (1 / (D : ℚ)) * mvPolynomialInProof_39 ℚ (P j))
       (fun p => -(C (1 / ((D : ℚ) * (((G (G g)) ! ^ e p.1 : ℕ) : ℚ))) * mvPolynomialInProof_39 ℚ (c p.1 p.2))), ?_⟩

@@ -86,7 +86,7 @@ theorem valuationIdentity_2 {ι : Type} [Fintype ι] {p : ι → ℕ → ℝ →
   exact ⟨_, A, Finset.prod_pos fun i _ => d0 i, fun i => he i ▸ m i _ _ (h i) _ _ (hA ⟨i, rfl⟩)⟩
 
 theorem mvPolynomialInProof_7 (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (addBound_3 : F.LieSubmoduleCondition) (iq : UnivAlgebraicNumbersCondition) : IsHomogeneousEvalCondition_5 := by
-  rintro D C r w z Δ ⟨y, hy, η, -, s, s0, hs⟩ em ⟨finsuppStrictBound, -, e, P, hP, P0, par⟩
+  rintro D C r w z Δ ⟨y, hy, η, -, s, s0, hs⟩ em ⟨argumentInProof_399, -, e, P, hP, P0, par⟩
   obtain ⟨k, wt⟩ := (b3Impl C).full
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_one.2 wt.1
   have nz : ∀ x ∈ D.X, ∃ i, z x i ≠ 0 := fun x q => (em.spanBoundLeK x q).elim fun a h =>

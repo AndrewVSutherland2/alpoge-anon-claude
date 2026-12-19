@@ -1,16 +1,16 @@
 module
-public import P.BombieriLangHeights.ExplicitHeights.LiftLangConditionConditionFrames
+public import P.BombieriLangHeights.ExplicitHeights.LogJacobianPlaceSumBoundFrames
 public import P.VojtaSharpForm.GermDepthBounds.SumLeInl
 
 @[expose] public section
 
 noncomputable section
-namespace Arithmetic.CompleteVarieties.LiftLangConditionCondition
+namespace Arithmetic.CompleteVarieties.LogJacobianPlaceSumBound
 open AbcStatement NumberField Height Module Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives Arithmetic.V.EffectiveLogDerivatives.HeightTransferImpl
 
 variable {G : ℕ → ℕ} {g : ℕ} {P : Pair} {T : Fin P.n → Fin (P.M + 1)}
 
-theorem sumLeFinrank (hPL : NumberFieldPlaceCondition) (hG : ValuationCondition G) (hS : SizeCalculus.ModelCondition G) (hC : CharZeroAlgebraicIndependent G)
+theorem sumLeFinrank (hPL : NumberFieldPlaceCondition) (hG : IsGrowthFunction G) (hS : SizeCalculus.ModelCondition G) (hC : CharZeroAlgebraicIndependent G)
     (hP : AlgebraicIndependentAlgOfSize g P T) (hD : HeightBounds.ArithmeticEffectiveFormCondition P T) {F : Type} [Field F] [NumberField F] (z : PointImpl P.K F)
     (hz : AlgOfSizeCondition (G^[7] (g + 1)) (P.x ∘ T) z) (R : ℝ)
     (hR : ∀ (a : InfinitePlace F → frames g P T) (b : FinitePlace F → frames g P T),
@@ -31,4 +31,4 @@ theorem sumLeFinrank (hPL : NumberFieldPlaceCondition) (hG : ValuationCondition 
   rw [hcast] at key
   linarith
 
-end Arithmetic.CompleteVarieties.LiftLangConditionCondition
+end Arithmetic.CompleteVarieties.LogJacobianPlaceSumBound

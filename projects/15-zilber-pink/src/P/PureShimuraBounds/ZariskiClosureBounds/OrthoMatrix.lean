@@ -3,7 +3,7 @@ import P.PureShimuraVarieties.SymplecticEmbeddings.EventuallyImpMatrix
 set_option autoImplicit false
 noncomputable section
 namespace PureShimuraBounds.SubgroupEquivSubCondition
-open PureShimura PureShimura.BinaryPolynomialImpl PureShimura.BinaryPolynomialImpl.W Matrix Module PureShimura.L
+open PureShimura PureShimura.MatrixLieAlgebras PureShimura.MatrixLieAlgebras.W Matrix Module PureShimura.L
 open PureShimura.Lie (Sub colIdentity)
 
 variable {n c₀ : ℕ} {L : LieLattice n} {K ι : Type} [Field K] [Fintype ι] [DecidableEq ι] {O : ValuationSubring K} {β c y : K} {U : subringInProof_5 n K}
@@ -38,12 +38,12 @@ def valuationBound (d : Loc L ι c₀ O β U) : Loc L ι c₀ O β U :=
            one_mem' := ⟨subgroupInProof_4.ackMembership, subgroupInProof_4.ackMembership⟩
            inv_mem' := fun p => ⟨p.2, p.1⟩ }
     grp := fun _ h => h.1 }
-theorem valuationBound_78 {d : Loc L ι c₀ O β U} (s : d.SubmoduleSpanCondition) : (valuationBound d).SubmoduleSpanCondition := fun Γ _ a b ⟨π, hAlgebraMapNeZero_2, e⟩ x p q =>
+theorem valuationBound_78 {d : Loc L ι c₀ O β U} (s : d.SubmoduleSpanCondition) : (valuationBound d).SubmoduleSpanCondition := fun Γ _ a b ⟨π, argumentInProof_406, e⟩ x p q =>
   have l : d.Γ ≤ (valuationBound d).Γ := fun γ m => ⟨d.grp γ m, d.grp _ (inv_mem m)⟩
   Submodule.span_mono (Set.image_mono inf_le_left) (s (Γ ⊓ d.Γ) inf_le_right
     ((Subgroup.inf_relIndex_right _ _).trans_ne fun z => a (Subgroup.relIndex_eq_zero_of_le_right l z))
     ((Subgroup.inf_relIndex_right _ _).trans_le ((Subgroup.relIndex_le_of_le_right l a).trans b))
-    ⟨π, hAlgebraMapNeZero_2, fun γ m u => ⟨e γ (l m) u, m⟩⟩ x p q)
+    ⟨π, argumentInProof_406, fun γ m u => ⟨e γ (l m) u, m⟩⟩ x p q)
 theorem subringIff_10 (d : Loc L ι c₀ O β U) : MatrixLocCondition (valuationBound d) ↔ MatrixMatrixCondition_12 O U (d.𝔰 ⊔ d.𝔢) d.ρ β := by
   have k : ∀ γ : (valuationBound d).Γ, matrixInProof_2 O U (d.𝔰 ⊔ d.𝔢) d.ρ γ.1.2.1 γ⁻¹.1.2.1 := fun γ => ⟨γ.1.2.mul_inv, _, _, γ.1.1.mul_inv, γ.2⟩
   have k' : ∀ h h', matrixInProof_2 O U (d.𝔰 ⊔ d.𝔢) d.ρ h h' → ∃ γ : (valuationBound d).Γ, γ.1.2.1 = h ∧ γ⁻¹.1.2.1 = h' := fun h h' ⟨e, g, g', e', p⟩ =>
@@ -70,13 +70,13 @@ def submoduleResidueField (Z 𝔢 𝔰 𝔱 : subringInProof_5 n K) (e : Fin n �
     (∀ x ∈ 𝔰, CommuteIsHomogeneousCondition L x 𝔱 → x ∈ 𝔱) ∧ ∀ s ∈ 𝔱 ⊔ Z, ∃ a : Fin n → K, ∑ i, a i • e i = ad L K s) ∧ (β ∈ O ∧ submonoidInProof_5 L O β 𝔢) ∧
   ((∀ x ∈ U, ∀ z ∈ U, ρ x = ρ z → x = z) ∧ ∀ x ∈ U, (∀ x' ∈ U, ρ (colIdentity L K x x') = ρ x * ρ x' - ρ x' * ρ x) ∧
     (subalgebraInProof O x → DiagonalMvPolynomialCondition O (β • ρ x)) ∧ ((∀ a ∈ U, DiagonalMvPolynomialCondition O (ρ a) → (ρ x * ρ a).trace ∈ O) → DiagonalMvPolynomialCondition O (β • ρ x))) ∧
-  MatrixMatrixCondition_12 O U (𝔰 ⊔ 𝔢) ρ β ∧ ∃ x ∈ U, (∀ a ∈ U, subalgebraInProof O a → x ⬝ᵥ isKillingDistinct L K *ᵥ a ∈ O) ∧ ∃ i, y = x i
+  MatrixMatrixCondition_12 O U (𝔰 ⊔ 𝔢) ρ β ∧ ∃ x ∈ U, (∀ a ∈ U, subalgebraInProof O a → x ⬝ᵥ killingMatrix L K *ᵥ a ∈ O) ∧ ∃ i, y = x i
 variable (L ι c₀ O) in
 def matrixPowerSeries (p : K × K) : Prop := ∃ (u z e s t : FlipCondition n K) (ε : Fin n → FlipCondition n K) (r : Fin n → Matrix ι ι K) (f : Fin n → MatrixMvPolynomialCondition n K),
   submoduleResidueField c₀ L O p.1 p.2 (kroneckerMapEqTrace u) (kroneckerMapEqTrace z) (kroneckerMapEqTrace e) (kroneckerMapEqTrace s) (kroneckerMapEqTrace t) ε (Fintype.linearCombination K r) f
 variable (L ι c₀ O) in
 def polynomialInProof_2 (p : K × K) : Prop := ∃ (U : subringInProof_5 n K) (d : Loc L ι c₀ O p.1 U), MatrixLocCondition (valuationBound d) ∧
-  ∃ x ∈ U, (∀ a ∈ U, subalgebraInProof O a → x ⬝ᵥ isKillingDistinct L K *ᵥ a ∈ O) ∧ ∃ i, p.2 = x i
+  ∃ x ∈ U, (∀ a ∈ U, subalgebraInProof O a → x ⬝ᵥ killingMatrix L K *ᵥ a ∈ O) ∧ ∃ i, p.2 = x i
 open Polynomial in
 theorem avImpl {A E : FlipCondition n K} {t : K} (h : A * E = t • E) (p : ℤ[X]) : aeval A p * E = aeval t p • E := by
   induction p using Polynomial.induction_on with

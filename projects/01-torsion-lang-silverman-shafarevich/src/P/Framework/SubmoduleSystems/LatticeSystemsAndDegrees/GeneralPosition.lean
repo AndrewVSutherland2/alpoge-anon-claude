@@ -212,7 +212,7 @@ theorem submoduleInProof_72.existsSub_6 {ι : Type} [Fintype ι] (w : submoduleI
     exact ⟨l, fun M U V => (FiniteMassSubmoduleSystem.subBound_7 ..).trans (h ..)⟩
   | comap t _ a =>
     obtain ⟨l, h⟩ := a
-    exact ⟨l, fun M U V => (FiniteMassSubmoduleSystem.comapSubmoduleBound ..).trans (h ..)⟩
+    exact ⟨l, fun M U V => (FiniteMassSubmoduleSystem.comapBound ..).trans (h ..)⟩
 theorem subEqSubmoduleSystem_3 {ρ κ : Type} [Fintype ρ] [Fintype κ] (v : Matrix ρ κ ℚ) :
     ∃ v' : Matrix ρ κ ℤ, ∀ (M : SubmoduleSystem.{u} ℚ) (U : κ → M.Sub Unit), SubmoduleSystem.Sub.isUnitGtElim v U = SubmoduleSystem.Sub.isUnitGtElim (intMatrixCast ℚ v') U := by
   refine ⟨v.num, fun M U => ?_⟩
@@ -242,7 +242,7 @@ theorem submoduleSystemMembership {ρ κ : Type} [Fintype ρ] [Fintype κ] {v : 
   rw [SubmoduleSystem.Sub.subIdentity_17]
   refine N.matrixIffMapMemMem (t := .of fun r p => v r p.2) ⟨.of fun p r => s p.2 r, fun r r' => ?_⟩ (comapMembership hU)
   simpa [Matrix.mul_apply, Fintype.sum_prod_type] using hs r r'
-def GeneralPositionImpl (U : A → N.toSubmoduleSystem.Sub Unit) : Prop :=
+def DenselyGenerates (U : A → N.toSubmoduleSystem.Sub Unit) : Prop :=
   (∀ a, U a ∈ N.L Unit) ∧ ∀ (ι : Type) [Fintype ι], ∀ S ∈ N.L ι, ∀ ε : ℝ≥0∞, 0 < ε →
     ∃ e : GenDirectSumSubmodulesMatrixSubCases R A ι, N.rel S (e.eval U) + N.rel (e.eval U) S < ε
 end LatticeSystem

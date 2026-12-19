@@ -2,7 +2,7 @@ import P.PureShimuraVarieties.SymplecticEmbeddings.Loc
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl
+namespace PureShimura.MatrixLieAlgebras
 
 def LieRingLieAlgebraCondition_3 : Prop := ∀ (𝔲 : Type) [LieRing 𝔲] [LieAlgebra ℂ 𝔲] [FiniteDimensional ℂ 𝔲] [LieAlgebra.IsKilling ℂ 𝔲]
   (𝔥 : LieSubalgebra ℂ 𝔲) 𝓜, SubmoduleCondition_10 𝔥 𝓜 → LieAlgebra.IsKilling ℂ 𝔥 ∧ (∀ t : 𝔲 →ₗ⁅ℂ⁆ 𝔲, (∀ x ∈ 𝔥, t x = x) → ∀ x, t x = x) ∧
@@ -16,4 +16,4 @@ def LieLieSubalgebraCondition : Prop := Lie.LieRingLieAlgebraCondition fun {𝔤
 def LieMatrixConditionCondition : Prop := LieAlgebraIsKillingCondition → LieRingLieAlgebraCondition_3 → Lie.MatrixCartanMatrixCondition → Lie.MatrixCondition_9 → Lie.CharZeroCardCondition → LieLieSubalgebraCondition
 def BinaryPolynomialCondition_2 : Prop := NumberFieldValuationSubringCondition → LieLieSubalgebraCondition → NumberFieldSubringCondition
 
-end PureShimura.BinaryPolynomialImpl
+end PureShimura.MatrixLieAlgebras

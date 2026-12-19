@@ -1,5 +1,5 @@
 import P.PadicFrobeniusMethod.FrobeniusLiftConnections.SubmoduleSubmonoidEnd
-import P.PadicFrobeniusMethod.FrobeniusDeformations.RelativeInequalityAt
+import P.PadicFrobeniusMethod.FrobeniusDeformations.LinksAtLevel
 import P.PadicFrobeniusMethod.WeightSupportedMatrices.StdSubmonoid
 
 set_option autoImplicit false
@@ -64,15 +64,15 @@ theorem ringHomMapDetGt {J : Ideal B} (τ : A →+* B) (h : distLeAdd (Ideal.spa
   obtain ⟨c, u⟩ := Ideal.mem_span_singleton'.1 (h f)
   rw [RingHom.comp_apply, RingHom.comp_apply, ← map_sub, ← u, map_mul]
   exact J.mul_mem_left _ e
-theorem comapIdentity (psImpl : PrimeLiftCondition) (hp : p.Prime) {ψ : SubmoduleSystemMatrixCondition m A →+* SubmoduleSystemMatrixCondition m A} (w : LiftDerivationConditionCondition p φ ψ) : φ.comp constantCoeff = constantCoeff.comp ψ :=
+theorem comapIdentity (psImpl : PrimeLiftCondition) (hp : p.Prime) {ψ : FinMvPowerSeries m A →+* FinMvPowerSeries m A} (w : LiftDerivationConditionCondition p φ ψ) : φ.comp constantCoeff = constantCoeff.comp ψ :=
   ((psImpl p m A φ hp w.1 w.2.1).2.2.2.2.1 A ⊥ inferInstance φ 0 fun _ => zero_mem _).unique ⟨rfl, fun i => by simp⟩
     ⟨RingHom.ext fun a => congrArg constantCoeff (w.2.2.2 a), fun i => by simp [w.2.2.1, hp.ne_zero]⟩
-theorem integralBound (psImpl : PrimeLiftCondition) (hp : p.Prime) {ψ : SubmoduleSystemMatrixCondition m A →+* SubmoduleSystemMatrixCondition m A} (w : LiftDerivationConditionCondition p φ ψ) :
+theorem integralBound (psImpl : PrimeLiftCondition) (hp : p.Prime) {ψ : FinMvPowerSeries m A →+* FinMvPowerSeries m A} (w : LiftDerivationConditionCondition p φ ψ) :
     ψ.comp (MvPowerSeries.map φ) = (MvPowerSeries.map φ).comp ψ :=
   have z := (psImpl p m A φ hp w.1 w.2.1).2.2.2.2
   (z.1 _ _ z.2.1 (C.comp (φ.comp φ)) (fun i => X i ^ p) fun i => Ideal.pow_mem_of_mem _ (Ideal.subset_span (Set.mem_range_self i)) _ hp.pos).unique
     ⟨RingHom.ext fun a => by simp [w.2.2.2], fun i => by simp [w.2.2.1]⟩ ⟨RingHom.ext fun a => by simp [w.2.2.2], fun i => by simp [w.2.2.1]⟩
-theorem isOpenMemTarget (psImpl : PrimeLiftCondition) (hp : p.Prime) (P : IsRegularIsAdicCompleteCondition p A) (l : Lift p φ) {J : Ideal B} {u v : SubmoduleSystemMatrixCondition m A →+* B} (c : u.comp C = v.comp C)
+theorem isOpenMemTarget (psImpl : PrimeLiftCondition) (hp : p.Prime) (P : IsRegularIsAdicCompleteCondition p A) (l : Lift p φ) {J : Ideal B} {u v : FinMvPowerSeries m A →+* B} (c : u.comp C = v.comp C)
     (hu : ∀ i, u (X i) ∈ J) (hvImpl : ∀ i, v (X i) ∈ J) : distLeAdd J u v := fun f => Ideal.Quotient.eq.1 (RingHom.congr_fun
   (((psImpl p m A φ hp P l).2.2.2.2.1 _ ⊥ inferInstance ((Ideal.Quotient.mk J).comp (v.comp C)) 0 fun _ => zero_mem _).unique
     (y₁ := (Ideal.Quotient.mk J).comp v) (y₂ := (Ideal.Quotient.mk J).comp u) ⟨rfl, fun i => Ideal.Quotient.eq_zero_iff_mem.2 (hvImpl i)⟩

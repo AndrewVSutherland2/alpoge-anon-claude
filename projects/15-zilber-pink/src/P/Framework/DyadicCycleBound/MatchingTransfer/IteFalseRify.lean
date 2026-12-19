@@ -18,7 +18,7 @@ variable {x w : ℕ} {γ : ℝ} {J submoduleSubmonoidEnd T : Type} [Fintype J] [
 
 abbrev cutOutInWeightElim (J submoduleSubmonoidEnd : Type) (x w : ℕ) := J × ((Bool ⊕ submoduleSubmonoidEnd) ⊕ addSubgroupInProof x w) ⊕ Bool × J × addSubgroupInProof x w
 def CutOutInWeightElimCondition : Prop := ∀ h a m,
-  CutOutInWeightImpl (Sum.elim (fun q : Bool × (addSubgroupInProof x w ⊕ submoduleInProof_7 x w) => q.2.elim (fun _ => false) fun r => !q.1 && r.1
+  SplitRankLeTwoPow (Sum.elim (fun q : Bool × (addSubgroupInProof x w ⊕ submoduleInProof_7 x w) => q.2.elim (fun _ => false) fun r => !q.1 && r.1
           == h)
           fun q : Bool × addSubgroupInProof x w => q.1 == h)
     (x * w - ∑ c : Fin (x + 2), (if m (h, c) = 1 then (c.1 * w : ℝ) else 0) + 2 * w)
@@ -28,7 +28,7 @@ def mvPolynomialInProof_4 (x w : ℕ) (α : J × inlInProof_16 (x + 1) → F) : 
   (x + 2) * w * wt (fun r : J × Bool × Bool => α (r.1, .inl r.2)) - wt α * w / 4
 def RangeRenamingCutOutInWeightCondition (γ : ℝ) : Prop := ∀ (κ : Fin (x + 2)) (c : J × (Bool ⊕ submoduleSubmonoidEnd) → F), rangeRenaming (fun j k => c (j, k))
     →
-  ∀ α : J × inlInProof_16 (x + 1) → F, CutOutInWeightImpl (fun r : J × addSubgroupInProof κ w => decide (c (r.1, .inl false) = 1))
+  ∀ α : J × inlInProof_16 (x + 1) → F, SplitRankLeTwoPow (fun r : J × addSubgroupInProof κ w => decide (c (r.1, .inl false) = 1))
     (wt (fun j => c (j, .inl true)) * (κ.1 * w / 2 + 2 * w) + γ + mvPolynomialInProof_4 x w α)
     fun z => ∑ y, adjoinEqTop (∀ j, y (j, .inl (.inl true)) = α j) * (IsOpenIsConnectedCondition κ (Sum.elim (Sum.elim c z) y) * PrImpl
         y)
@@ -40,9 +40,9 @@ def Core (m : J → intermediateFieldMatrix x → F) (α : intermediateFieldInPr
     ∏ κ, ∑ Y, adjoinEqTop (∀ j, Y (j, .inl (.inl true)) = α κ j) * (algebraicIndependentEqZero IsOpenIsConnectedCondition c m (fun j q => σ (j, q)) κ Y *
         PrImpl Y)
 
-lemma cutOutInWeightGt_5 {Λ : Type} (sd : Λ → Bool) (r : Bool × addSubgroupInProof x w → Λ) : CutOutInWeightImpl sd (x * w) fun z => submoduleInProof_94 fun q
+lemma cutOutInWeightGt_5 {Λ : Type} (sd : Λ → Bool) (r : Bool × addSubgroupInProof x w → Λ) : SplitRankLeTwoPow sd (x * w) fun z => submoduleInProof_94 fun q
     => z (r q) := by
-  refine ((CutOutInWeightImpl.inlMemInr fun k : addSubgroupInProof x w => CutOutInWeightImpl.cutOutInWeightGt (sd := sd) (r (false, k)) (r (true, k))).mono
+  refine ((SplitRankLeTwoPow.inlMemInr fun k : addSubgroupInProof x w => SplitRankLeTwoPow.cutOutInWeightGt (sd := sd) (r (false, k)) (r (true, k))).mono
       ?_).congr
     fun z => ?_
   · calc _ ≤ ∑ _k : addSubgroupInProof x w, (1 : ℝ) := sum_le_sum fun k _ => by split_ifs <;> norm_num
@@ -61,8 +61,8 @@ def submoduleInProof_408 (m : J → intermediateFieldMatrix x → F) (z : cutOut
 
 variable {A IsOpenIsConnectedCondition c} {π : J → J} {m : J → intermediateFieldMatrix x → F}
 lemma cutOutInWeightGtSubmodule_5 (h : Bool) {j : J} (a : c j (.inl true) ≠ 1) (z : m j = 0) :
-    CutOutInWeightImpl (topBound_3 c h) (ncardCard h (m j) w) fun y => ∑ θ, submoduleInProof_408 A c m y j θ := by
-  refine (((CutOutInWeightImpl.inlMemInr fun q : submoduleInProof_7 x w => CutOutInWeightImpl.detLog (sd := topBound_3 c h) (T := fun y => adjoinEqTop (y (.inr (j,
+    SplitRankLeTwoPow (topBound_3 c h) (ncardCard h (m j) w) fun y => ∑ θ, submoduleInProof_408 A c m y j θ := by
+  refine (((SplitRankLeTwoPow.inlMemInr fun q : submoduleInProof_7 x w => SplitRankLeTwoPow.detLog (sd := topBound_3 c h) (T := fun y => adjoinEqTop (y (.inr (j,
       q)) = 0))
       (topBound_3 c h (.inr (j, q))) fun y y' hy => by rw [hy _ rfl]).mul
     (cutOutInWeightGt_5 (topBound_3 c h) fun q => .inl (.inr (q.1, j, q.2)))).mono ?_).congr fun y => ?_
@@ -76,7 +76,7 @@ lemma cutOutInWeightGtSubmodule_5 (h : Bool) {j : J} (a : c j (.inl true) ≠ 1)
 lemma cutOutInWeightGtSubmodule (h0 : ElimActCondition A) (h2 : CutOutInWeightElimCondition A) (h : Bool) {j j' : J} (k : c j (.inl true) = 1 ∧ c j
     (.inl false) = 1 ∧
     c j' (.inl true) = 1 ∧ c j' (.inl false) ≠ 1) (e : m j = m j') :
-    CutOutInWeightImpl (topBound_3 c h) (ncardCard h (m j) w + ncardCard h (m j') w) fun y => ∑ θ, submoduleInProof_408 A c m y j θ * submoduleInProof_408 A
+    SplitRankLeTwoPow (topBound_3 c h) (ncardCard h (m j) w + ncardCard h (m j') w) fun y => ∑ θ, submoduleInProof_408 A c m y j θ * submoduleInProof_408 A
             c m y j' θ := by
   obtain ⟨k1Impl, k2Impl, k3, k4⟩ := k
   refine (((h2 h (fun r => m j (.inl r)) fun κ => m j (.inr κ)).supportEqAlgebraMap (flagInProof_2 := topBound_3 c h)
@@ -94,7 +94,7 @@ lemma cutOutInWeightGtSubmodule (h0 : ElimActCondition A) (h2 : CutOutInWeightEl
 
 lemma cutOutInWeightGtInl_3 (h3 : RangeRenamingCutOutInWeightCondition IsOpenIsConnectedCondition γ) (h : Bool) (κ : intermediateFieldInProof_6 x) (v : rangeRenaming fun j k => matrixInProof_23 c (fun j => m j (.inr
     κ)) (j, k))
-    (α : J × inlInProof_16 (x + 1) → F) : CutOutInWeightImpl (topBound_3 c h)
+    (α : J × inlInProof_16 (x + 1) → F) : SplitRankLeTwoPow (topBound_3 c h)
       (if κ.1 = h then wt (fun j => m j (.inr κ)) * (κ.2.1 * w / 2 + 2 * w) + γ + mvPolynomialInProof_4 x w α else 0)
       fun y => ∑ Y, adjoinEqTop (∀ j, Y (j, .inl (.inl true)) = α j) * (algebraicIndependentEqZero IsOpenIsConnectedCondition c m (fun j q => y (.inr (j,
           q))) κ Y * PrImpl Y) := by
@@ -103,7 +103,7 @@ lemma cutOutInWeightGtInl_3 (h3 : RangeRenamingCutOutInWeightCondition IsOpenIsC
     exact (h3 κ.2 (matrixInProof_23 c fun j => m j (.inr κ)) v α).supportEqAlgebraMap (flagInProof_2 := topBound_3 c h)
       (fun p => .inr (p.1, (κ.1, ⟨κ.2, p.2⟩))) fun p => by simp [topBound_3, matrixInProof_23, hκ]
   · rw [if_neg hκ]
-    exact CutOutInWeightImpl.detLog false fun y y' hy => by
+    exact SplitRankLeTwoPow.detLog false fun y y' hy => by
       simp only [algebraicIndependentEqZero, fun p : J × addSubgroupInProof κ.2 w => hy (.inr (p.1, κ.1, ⟨κ.2, p.2⟩)) (by simp [topBound_3, hκ])]
 
 lemma ncardCardLeCard (h : Bool) (z : ∀ j, wt (fun κ => m j (.inr (h, κ))) ≤ 1) :
@@ -127,11 +127,11 @@ lemma ncardCardLeCard (h : Bool) (z : ∀ j, wt (fun κ => m j (.inr (h, κ))) �
 lemma cutOutInWeightEqCard (h0 : ElimActCondition A) (h2 : CutOutInWeightElimCondition A) (h3 : RangeRenamingCutOutInWeightCondition IsOpenIsConnectedCondition γ) (v : rangeRenaming c) (z : ∀ j, ActInrCondition (c j (.inl
     true)) (m j))
     (e : ∀ j, m j = m (fderivIdentityInl c j)) (α : intermediateFieldInProof_6 x → J × inlInProof_16 (x + 1) → F) (h : Bool) :
-    CutOutInWeightImpl (Sum.elim (fun _ => false) fun q : Bool × J × addSubgroupInProof x w => q.1 == h)
+    SplitRankLeTwoPow (Sum.elim (fun _ => false) fun q : Bool × J × addSubgroupInProof x w => q.1 == h)
       (card J * (x * w) + 3 * card J * w + (x + 2) * γ + ∑ κ, mvPolynomialInProof_4 x w (α (h, κ))) (Core A IsOpenIsConnectedCondition c m
           α) := by
   have hvImpl := fderivIdentity_4 c v
-  have hP : ∀ j : {j // InlCondition c j}, CutOutInWeightImpl (topBound_3 c h)
+  have hP : ∀ j : {j // InlCondition c j}, SplitRankLeTwoPow (topBound_3 c h)
       (ncardCard h (m j) w + if fderivIdentityInl c j.1 = j.1 then 0 else ncardCard h (m (fderivIdentityInl c j)) w)
       fun y => ∑ θ, submoduleInProof_408 A c m y j θ * if fderivIdentityInl c j.1 = j.1 then 1 else submoduleInProof_408 A c m y (fderivIdentityInl c j) θ
           :=
@@ -140,9 +140,9 @@ lemma cutOutInWeightEqCard (h0 : ElimActCondition A) (h2 : CutOutInWeightElimCon
           hvImpl n))
     else by simpa only [if_neg n] using cutOutInWeightGtSubmodule h0 h2 h (inlIdentity_16 hvImpl n j.2) (e j)
   have ha := ncardCardLeCard (m := m) (w := w) h fun j => (z j).2.1 h
-  refine (CutOutInWeightImpl.mprInProof (sd := Sum.elim (fun _ => false) fun q : Bool × J × addSubgroupInProof x w => q.1 == h)
-    (fun q : J × submoduleInProof_7 x w => decide (c q.1 (.inl false) = 1) && q.2.1 == h) (((CutOutInWeightImpl.inlMemInr hP).mul
-      (CutOutInWeightImpl.inlMemInr fun κ => cutOutInWeightGtInl_3 h3 h κ ((iffRangeRenamingMatrix_2 (L := Unit) (b := fun j => m j (.inr κ)) hvImpl fun j =>
+  refine (SplitRankLeTwoPow.mprInProof (sd := Sum.elim (fun _ => false) fun q : Bool × J × addSubgroupInProof x w => q.1 == h)
+    (fun q : J × submoduleInProof_7 x w => decide (c q.1 (.inl false) = 1) && q.2.1 == h) (((SplitRankLeTwoPow.inlMemInr hP).mul
+      (SplitRankLeTwoPow.inlMemInr fun κ => cutOutInWeightGtInl_3 h3 h κ ((iffRangeRenamingMatrix_2 (L := Unit) (b := fun j => m j (.inr κ)) hvImpl fun j =>
         ⟨fun a => by rw [(z j).1 a]; rfl, congrFun (e j) (.inr κ)⟩).1) (α κ))).mono ?_)).congr
     fun y => sum_congr rfl fun σ _ =>
       congrArg₂ (· * ·) (cardEqAlgebraMap (inlConditionIff hvImpl) fun j => submoduleInProof_408 A c m (Sum.elim y σ) j) rfl

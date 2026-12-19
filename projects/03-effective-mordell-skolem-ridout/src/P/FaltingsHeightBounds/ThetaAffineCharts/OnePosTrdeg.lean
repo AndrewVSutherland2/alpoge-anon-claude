@@ -218,7 +218,7 @@ private lemma notAlgebraicIndependent_13 (hM : 0 < M) {τ : Matrix (Fin g) (Fin 
   rw [hvalImpl, aevalEqEval_61]
   simpa using (mul_eq_zero.mp hsum).resolve_left (pow_ne_zero _ z.2)
 
-theorem onePosTrdeg : MatrixSiegelCondition_85 := by
+theorem onePosTrdeg : ChartAlgebraTrdegLe := by
   intro g
   refine ⟨1, one_pos, fun M hM _ τ hτ b => ?_⟩
   rw [Algebra.trdeg]

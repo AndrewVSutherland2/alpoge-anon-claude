@@ -101,7 +101,7 @@ theorem depUnfold : DepConditionCondition_4 := by
     (K.S.bGt.twist.inv q g (R.mvPolynomialEqAeval q m)).2 y separableInProof_20.1
   have hT2Impl := (K.S.bGt.twist.evalBoundInProof q (g • R.mvPolynomialEqAeval q m) (R.mvPolynomialEqAeval q m) hIntegralIdentityIdentity_2 hvol).2.1 (g • y)
   rw [hZInProof.2.1, coefficientNormInProof] at hT2Impl
-  have differentiableOnEqExp : 0 ≤ Real.log (q : ℕ) := Real.log_nonneg (by exact_mod_cast q.2.one_lt.le)
+  have argumentInProof_397 : 0 ≤ Real.log (q : ℕ) := Real.log_nonneg (by exact_mod_cast q.2.one_lt.le)
   have hLogLeL : (m : ℝ) * Real.log (q : ℕ) ≤ K.L := hG.hi.trans (by linarith [hN.logDetEqMax.1])
   have hLe : K.L * (2 * (K.Q : ℝ) ^ 2 * K.lam) = 2 * K.erImpl 11 * K.J := by
     have h1 := RealDepData.LamLowDepData.mulEqAdd_2 (K := K) 0
@@ -114,7 +114,7 @@ theorem depUnfold : DepConditionCondition_4 := by
       2 * K.erImpl 11 * K.J * radius y.shiftByNegFirstMoment :=
     calc Real.log (q : ℕ) * (radius y.shiftByNegFirstMoment * dist (g • R.mvPolynomialEqAeval q m) (R.mvPolynomialEqAeval q m))
         ≤ Real.log (q : ℕ) * (radius y.shiftByNegFirstMoment * (m * (2 * (K.Q : ℝ) ^ 2 * K.lam))) :=
-          mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hdist hY) differentiableOnEqExp
+          mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hdist hY) argumentInProof_397
       _ = ((m : ℝ) * Real.log (q : ℕ)) * (2 * (K.Q : ℝ) ^ 2 * K.lam) * radius y.shiftByNegFirstMoment := by ring
       _ ≤ K.L * (2 * (K.Q : ℝ) ^ 2 * K.lam) * radius y.shiftByNegFirstMoment :=
           mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hLogLeL
@@ -281,27 +281,27 @@ theorem depOneLt : DepConditionCondition_7 := by
   have ratFuncEqTop := liouvilleInProof K dep τ h hs
   have subInProof_11 := liouvilleInProof_4 K dep τ h hs
   have hq : (1 : ℝ) ≤ ((q : ℕ) : ℝ) := by exact_mod_cast q.2.one_lt.le
-  have differentiableOnEqExp : 0 ≤ Real.log ((q : ℕ) : ℝ) := Real.log_nonneg hq
-  have hValueNonneg_25 : 0 ≤ (m : ℝ) * Real.log ((q : ℕ) : ℝ) := mul_nonneg (Nat.cast_nonneg _) differentiableOnEqExp
+  have argumentInProof_397 : 0 ≤ Real.log ((q : ℕ) : ℝ) := Real.log_nonneg hq
+  have hValueNonneg_25 : 0 ≤ (m : ℝ) * Real.log ((q : ℕ) : ℝ) := mul_nonneg (Nat.cast_nonneg _) argumentInProof_397
   have hLe_97 : (m : ℝ) * Real.log ((q : ℕ) : ℝ) ≤ K.L := hg.hi.trans (by linarith [h.logDetEqMax.1])
   obtain ⟨a, hDst_5, hDst_2, hDst_4, hDst_3⟩ :=
     liouvilleInProof_12 K dep τ h hs N s t ((m : ℝ) * Real.log ((q : ℕ) : ℝ)) hst hg.lo
   have hDepIdentity_9 : K.subsemiringMvPolynomial R.Z (K.mvPolynomialIffEval (toLexInProof K dep)) a y (N * K.erImpl 50) 10 (K.Q ^ 10) :=
     liouvilleInProof_26 K h (algebraMapIdentity K dep τ) R.Z a ((N : ℝ≥0) • G.wt dep s t) y _ _ _ R.hElimGt.1 ratFuncEqTop.injectiveInProof_2 ratFuncEqTop.kind.2
       hDst_5 hDst_2 hy
-  have evalEqZero_3 : K.S.FamImpl R.Z ((10 : ℕ) * K.π) :=
+  have argumentInProof_464 : K.S.FamImpl R.Z ((10 : ℕ) * K.π) :=
     ((liouvilleInProof_5 K h).2 R.Z (logHeightLeFinrank_2 K dep) R.hElimGt ratFuncEqTop.card.1).1 (fun α => (ratFuncEqTop.size α).2) 10 (by norm_num)
   have hc : K.Q ^ 10 + 1 ≤ K.Q ^ 59 := by
     have h1 := h.powBoundInProof_13 (i := 10) (j := 59) (by norm_num)
     have h2 := h.oneLePow 10
     omega
   have dst := (liouvilleInProof_3 K h R.Z (K.mvPolynomialIffEval (toLexInProof K dep)) a (aevalEqCoeff K dep τ) y R.y₀ (N * K.erImpl 50) (K.erImpl 60)
-    10 100 (K.Q ^ 10) 1 evalEqZero_3 hDepIdentity_9 R.depInProof_9 le_rfl (by norm_num) hc).2.1
+    10 100 (K.Q ^ 10) 1 argumentInProof_464 hDepIdentity_9 R.depInProof_9 le_rfl (by norm_num) hc).2.1
   have limUnderAtTop := ((A.natDegreeNeEval_2 q).matrixEqDist y ((m : ℝ≥0) • R.y₀)).1
   rw [L2Filtration.eqOrNeFieldSimpEq, RadialMetricAction.matrixIdentity_2, NNReal.coe_natCast] at limUnderAtTop
   have hb : Real.log ((q : ℕ) : ℝ) * ((m : ℝ) * conePairing y.shiftByNegFirstMoment R.y₀.shiftByNegFirstMoment) ≤
       Real.log ((q : ℕ) : ℝ) * (A.natDegreeNeEval_2 q).b y (R.mvPolynomialEqAeval q m) :=
-    mul_le_mul_of_nonneg_left limUnderAtTop differentiableOnEqExp
+    mul_le_mul_of_nonneg_left limUnderAtTop argumentInProof_397
   have hValuationIdentity_3 : 0 ≤ valuationLtOne K.S (aevalEqCoeff K dep τ) 0 := by unfold valuationLtOne; exact Real.sqrt_nonneg _
   have hValueNonneg_97 : 0 ≤ valuationLtOne K.S a 0 := by unfold valuationLtOne; exact Real.sqrt_nonneg _
   have hI : (m : ℝ) * Real.log ((q : ℕ) : ℝ) * (singleIdentityLeD K.S (fun x => (a x : ℝ))
@@ -330,9 +330,9 @@ open Arithmetic.G (FamElimInrDepNilData matrixInProof_2)
 
 private theorem locGt_3 {σ : Type} [Finite σ] (Z : σ → submoduleInProof_16) (hZImpl : ∀ α, Loc (Z α))
     (f : (σ → ℤ) → ℤ) : Loc fun ω => f fun α => Z α ω :=
-  (ResidueGeometry.Loc.productSubmodules hZImpl).comp f
+  (ResidueGeometry.Loc.pi hZImpl).comp f
 
-private theorem submoduleIdentity_100 {σ τ : Type} (g : subgroupEquiv) (φ : (σ → ℤ) → τ → ℤ) (Z : σ → submoduleInProof_16) :
+private theorem submoduleIdentity_100 {σ τ : Type} (g : mixedRenamingGroup) (φ : (σ → ℤ) → τ → ℤ) (Z : σ → submoduleInProof_16) :
     submoduleInProof_21 g (eNNRealIdentity φ Z) = eNNRealIdentity φ (submoduleInProof_21 g Z) :=
   rfl
 
@@ -384,7 +384,7 @@ theorem depHComp : DepConditionCondition_2 := by
             dist (R.mvPolynomialEqAeval q m) (continuousLinearMapProj_3 • R.mvPolynomialEqAeval q m) := dist_triangle4 _ _ _ _
         _ = 2 * dist (continuousLinearMapProj_3 • R.mvPolynomialEqAeval q m) (R.mvPolynomialEqAeval q m) + dist (subalgebraEqTop • R.mvPolynomialEqAeval q m) (R.mvPolynomialEqAeval q m) := by
             rw [_root_.dist_smul, dist_comm (R.mvPolynomialEqAeval q m)]; ring
-    have differentiableOnEqExp : 0 ≤ Real.log ((q : ℕ) : ℝ) := Real.log_nonneg (by exact_mod_cast q.2.one_lt.le)
+    have argumentInProof_397 : 0 ≤ Real.log ((q : ℕ) : ℝ) := Real.log_nonneg (by exact_mod_cast q.2.one_lt.le)
     have hLogBound_54 : (m : ℝ) * Real.log ((q : ℕ) : ℝ) ≤ K.L := hG.hi.trans (by linarith [hN.logDetEqMax.1])
     have hJImpl := hN.valuePos_3
     have e11 : K.L * ((K.Q : ℝ) ^ 2 * K.lam) = K.erImpl 11 * K.J := by
@@ -402,7 +402,7 @@ theorem depHComp : DepConditionCondition_2 := by
         (mul_nonneg (by norm_num) (hN.valuePos_4 60).le)
     calc Real.log ((q : ℕ) : ℝ) * dist ((continuousLinearMapProj_3⁻¹ * subalgebraEqTop * continuousLinearMapProj_3) • R.mvPolynomialEqAeval q m) (R.mvPolynomialEqAeval q m)
         ≤ Real.log ((q : ℕ) : ℝ) * (2 * (m * (2 * (K.Q : ℝ) ^ 2 * K.lam)) + m * (3 * K.erImpl 60)) :=
-          mul_le_mul_of_nonneg_left (hdist.trans (by linarith)) differentiableOnEqExp
+          mul_le_mul_of_nonneg_left (hdist.trans (by linarith)) argumentInProof_397
       _ = ((m : ℝ) * Real.log ((q : ℕ) : ℝ)) * (4 * ((K.Q : ℝ) ^ 2 * K.lam) + 3 * K.erImpl 60) := by
           ring
       _ ≤ K.L * (4 * ((K.Q : ℝ) ^ 2 * K.lam) + 3 * K.erImpl 60) := mul_le_mul_of_nonneg_right hLogBound_54 hB

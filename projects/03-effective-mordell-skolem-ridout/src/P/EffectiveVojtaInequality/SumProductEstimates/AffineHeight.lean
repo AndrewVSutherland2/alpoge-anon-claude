@@ -46,7 +46,7 @@ def valuationIdentity (q : HeightOneSpectrum (𝓞 K)) (x : K) : ℤ := -WithZer
 
 def normFinrank (q : HeightOneSpectrum (𝓞 K)) : ℝ := Real.log (Ideal.absNorm q.asIdeal)
 
-def affineHeightImpl (x : K) : ℝ := Height.logHeight₁ x / finrank ℚ K
+def absoluteLogHeight (x : K) : ℝ := Height.logHeight₁ x / finrank ℚ K
 
 def existsPresheafStalk (P : Finset (HeightOneSpectrum (𝓞 K))) (n : HeightOneSpectrum (𝓞 K) → ℤ) (x : K) :
     HeightOneSpectrum (𝓞 K) → Set K :=

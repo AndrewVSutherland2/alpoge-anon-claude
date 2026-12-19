@@ -70,7 +70,7 @@ def IsHomogeneousAdjoinCondition : Prop := ∀ e, ∃ c : ℕ, ∀ (A κ : Type)
 def SubmonoidEndIntermediateField : Prop := ∀ g, PrimesPminLogPminData fun M => ∀ q p b c₁, 0 < b → ArithmeticActionDenCondition g M b → FinrankConditionDimCondition fun c D B _ t => ∀ r τ 𝒥 Γ k,
   submonoidEnd_2 (g := g) D 1 r τ B q → intermediateFieldInProof D 1 τ p b 𝒥 → MatrixZModCondition D Γ B → ModelEmbZetaZetaData D τ M p b 𝒥 Γ B c₁ →
   (∀ i B' l, KInProof D B' (t i) l → MvPolynomialMemEvalIsPrimeData D τ M p b 𝒥 Γ (B + B') c₁ l k) → MvPolynomialMemEvalIsPrimeData D τ M p b 𝒥 Γ B c 1 k
-def ContainsSpecialLinearSubmonoidEnd : Prop := ∀ g, SiegelModularVarieties.PrimesPminLogPminData fun M => ∀ D₀ n q p b c₁, IsStarProjectionCondition D₀ → ContainsSpecialLinearImpl D₀ → 0 < b → 0 < p → ArithmeticActionDenCondition g M b → ∃ c : ℕ,
+def ContainsSpecialLinearSubmonoidEnd : Prop := ∀ g, SiegelModularVarieties.PrimesPminLogPminData fun M => ∀ D₀ n q p b c₁, IsStarProjectionCondition D₀ → HasNonscalarCommutant D₀ → 0 < b → 0 < p → ArithmeticActionDenCondition g M b → ∃ c : ℕ,
   ∀ D ι r τ B 𝒥 Γ d k, IsStarProjectionCondition D → D.n ≤ n → PrimeMatrixCondition D₀ D ι B B → submonoidEnd_2 (g := g) D 1 r τ B q → intermediateFieldInProof D 1 τ p b 𝒥 → MatrixZModCondition D Γ B → d ≤ B →
     SubmoduleLiftCondition D 1 τ (fun _ => Γ) D.X d → ModelEmbZetaZetaData D τ M p b 𝒥 Γ B c₁ → MvPolynomialMemEvalIsPrimeData D τ M p b 𝒥 Γ B c 1 k
 section
@@ -85,7 +85,7 @@ def NumberFieldGeneralPositionCondition : Prop := ∀ η > 0, FinrankConditionDi
     Span D D.X (mvPowerSeries_2 D Γ 1 k) z ∧ w ≤ (X + Y + k + 2) ^ c ∧ rootsInProof D Γ w v ∧ ∀ l y, KInProof D B (t 0) l → aevalIff_2 l y = y → submoduleAddSubmonoid D B y → v y ≠ 0 →
       CardCondition ((B + β + 2) ^ c) fun o : Option (Fin r) => o.elim (F 0 l y) (z y)
 def DetSubmonoidEndCondition : Prop := ∀ g, PrimesPminLogPminData fun M => ∀ n q p b c₁, ∃ c : ℕ, ∀ (D : Dt) l l' r r' τ τ' B B₀ 𝒥 zetaInProof_4 γ φ y, D.n ≤ n → IsStarProjectionCondition D →
-  |(isKillingDistinct D.L ℤ).det| ≤ (B : ℕ) → IsFrame D.L D.y₀ D.y₀ B₀ → submonoidEnd_2 (g := g) D l r τ B q → submonoidEnd_2 D l' r' τ' B q → γ ∈ D.subMembership 3 → aevalIff_2 l y = y →
+  |(killingMatrix D.L ℤ).det| ≤ (B : ℕ) → IsFrame D.L D.y₀ D.y₀ B₀ → submonoidEnd_2 (g := g) D l r τ B q → submonoidEnd_2 D l' r' τ' B q → γ ∈ D.subMembership 3 → aevalIff_2 l y = y →
   aevalIff_2 l' (arithmeticAction γ y) = arithmeticAction γ y → submoduleAddSubmonoid D B y → DetToRCondition B (τ y) (τ' (arithmeticAction γ y)) φ → 𝒥 y ≠ 0 → zetaInProof_4 (arithmeticAction γ y) ≠ 0 → (∀ T ≥ (B + 2) ^ c₁,
     BtImpl D τ B₀ p b 𝒥 y T ((T + 2) ^ c₁) ∧ BtImpl D τ' B₀ p b zetaInProof_4 (arithmeticAction γ y) T ((T + 2) ^ c₁)) →
   CardCondition ((B + 2) ^ c) (Sum.elim (fderivEqAdd D τ' M b zetaInProof_4 (arithmeticAction γ y)) (D.castGt (adjoinEqA D γ) y ^ p • fderivEqAdd D τ M b 𝒥 y))

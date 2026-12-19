@@ -15,8 +15,8 @@ namespace ArtinLSeries.SubalgebraGamPrimitiveElementData
 open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
-variable {β₀ A a : ℝ} {c : ℕ} {B : ℝ} {subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B} {K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl : ℕ}
-  (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl)
+variable {β₀ A a : ℝ} {c : ℕ} {B : ℝ} {subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B} {K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152 : ℕ}
+  (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152)
 
 theorem scBound_2 : (1 : ℝ) ≤ R.sc'.T := by
   rw [R.hScEqGam]
@@ -58,11 +58,11 @@ theorem submoduleZModLeCard {X : R.cardCharZero → MixedSampleSpace → expIden
   have h1 : IsUniformLocal (pairVariables (fun o k => X k o) (fun o b => Xb b o)) := h
   have hEvalAddMonoidHomIdentity : IsUniformLocal (fun o k => X k o) := ExportDependsOnTheory.submoduleSubmoduleHA h1
   have hs := ArtinLSeries.SumMapLeLogIffExpLeTheory.spanEqSum_2 subalgebraInProof.w hEvalAddMonoidHomIdentity (fun k => R.ℛ.fractionRingAlgebraMap (logInProof_24 subalgebraInProof.a₀ (R.S k)) subalgebraInProof.q (X k))
-    (fun k => R.ℛ.topInProof_2 (X k) (hT k) hA (R.artinLSeries_28 h k)) (fun k => R.ℛ.fix (X k) (hT k) hA (R.artinLSeries_28 h k))
+    (fun k => R.ℛ.topInProof_2 (X k) (hT k) hA (R.isUniformLocal_left h k)) (fun k => R.ℛ.fix (X k) (hT k) hA (R.isUniformLocal_left h k))
   rw [show R.submoduleZMod_17 X = boxSum Finset.univ (fun k => R.ℛ.fractionRingAlgebraMap (logInProof_24 subalgebraInProof.a₀ (R.S k)) subalgebraInProof.q (X k)) from rfl, hs]
   calc ∑ k, radius (R.ℛ.fractionRingAlgebraMap (logInProof_24 subalgebraInProof.a₀ (R.S k)) subalgebraInProof.q (X k)) ^ 2
       ≤ ∑ _k : R.cardCharZero, ((Fintype.card (L ≃ₐ[ℚ] L) : ℝ) * subalgebraInProof.mvPolynomialInProof_5 * Real.log R.sc'.T + 1) :=
-        Finset.sum_le_sum fun k _ => R.powLeCard_16 (hT k) hA (R.artinLSeries_28 h k)
+        Finset.sum_le_sum fun k _ => R.powLeCard_16 (hT k) hA (R.isUniformLocal_left h k)
     _ = _ := by rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
 
 theorem subalgebraLeCard_2 {X : R.cardCharZero → MixedSampleSpace → expIdentity subalgebraInProof.w.D subalgebraInProof.q} {Xb : Fin subalgebraInProof.I → MixedSampleSpace → expIdentity subalgebraInProof.w.D R.q'}

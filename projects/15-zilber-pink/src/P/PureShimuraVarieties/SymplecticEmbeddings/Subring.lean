@@ -4,7 +4,7 @@ import P.PureShimuraVarieties.SymplecticEmbeddings.TraceMulCommTrace
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.SymplecticEmbeddings.MvPolynomialTotalDegreeCondition_6
-open Matrix PureShimura.L BinaryPolynomialImpl
+open Matrix PureShimura.L MatrixLieAlgebras
 open scoped Kronecker
 variable {ι : Type} [Fintype ι] [DecidableEq ι] {D : Dt} {y : MatrixMvPolynomialCondition D.n ℝ} {U : CoeffConstantZeroCondition D.n} {Γ : Subring ℚ}
 
@@ -24,14 +24,14 @@ theorem subsemiringDepMemOfEqOfMemMem {K : Type} [Field K] {Γ : Subring K} {x :
 theorem singleInProof_15 (j k : ι) : (Pi.single j 1 : ι → ℚ) k ∈ Γ := by
   rw [Pi.single_apply]; split_ifs; exacts [one_mem _, zero_mem _]
 
-theorem inlGtInr {N : ℕ} (h : D.MatrixSubmoduleCondition U N) (u : (N : ℚ)⁻¹ ∈ Γ) : ∃ p ∈ Γ.matrix, diagonalFMembership U p (isKillingDistinct D.L ℚ)⁻¹ := by
+theorem inlGtInr {N : ℕ} (h : D.MatrixSubmoduleCondition U N) (u : (N : ℚ)⁻¹ ∈ Γ) : ∃ p ∈ Γ.matrix, diagonalFMembership U p (killingMatrix D.L ℚ)⁻¹ := by
   choose b p q using fun j => h.2 (Pi.single j 1)
   have n : (N : ℚ) ≠ 0 := Nat.cast_ne_zero.2 h.1.ne'
   let P : FlipCondition D.n ℚ := of fun i j => (N : ℚ)⁻¹ * b j i
   have e : ∀ z, P *ᵥ z = ∑ j, z j • (N : ℚ)⁻¹ • zeroLocusGt (b j) := fun z => funext fun i => by
     simp [P, mulVec, dotProduct, zeroLocusGt, mul_comm]
   have m : ∀ z, P *ᵥ z ∈ U := fun z => e z ▸ sum_mem fun j _ => U.smul_mem _ (U.smul_mem _ (p j))
-  have a : ∀ x ∈ U, ∀ z, x ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ P *ᵥ z = x ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ z := fun x hx z => by
+  have a : ∀ x ∈ U, ∀ z, x ⬝ᵥ killingMatrix D.L ℚ *ᵥ P *ᵥ z = x ⬝ᵥ killingMatrix D.L ℚ *ᵥ z := fun x hx z => by
     rw [traceIdentityTraceMulCommEq, traceIdentityTraceMulCommEq x, e, sum_dotProduct]
     refine Finset.sum_congr rfl fun j _ => ?_
     have := q j x hx
@@ -40,7 +40,7 @@ theorem inlGtInr {N : ℕ} (h : D.MatrixSubmoduleCondition U N) (u : (N : ℚ)�
     rw [smul_dotProduct, smul_dotProduct, ← this]; simp [n]
   refine ⟨P, fun i j => Γ.mul_mem u (intCast_mem Γ _), m, fun x hx => sub_eq_zero.1 (eq_zero_of_mulVec_eq_zero
     (detNeZero D.mem) (funext fun i => ?_)), a, mul_nonsing_inv _ (detNeZero D.mem).isUnit⟩
-  have : Pi.single i 1 ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ P *ᵥ x = Pi.single i 1 ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ x := by
+  have : Pi.single i 1 ⬝ᵥ killingMatrix D.L ℚ *ᵥ P *ᵥ x = Pi.single i 1 ⬝ᵥ killingMatrix D.L ℚ *ᵥ x := by
     rw [traceIdentityTraceMulCommEq, ← a _ (m x), traceIdentityTraceMulCommEq, a _ (m _), traceIdentityTraceMulCommEq, a _ hx, traceIdentityTraceMulCommEq]
   rw [single_dotProduct, single_dotProduct, one_mul, one_mul] at this
   rw [mulVec_sub, Pi.sub_apply, this, sub_self]; rfl
@@ -60,7 +60,7 @@ structure subsemiringMvPolynomial (y : MatrixMvPolynomialCondition D.n ℝ) (U :
   m : ∀ x ∈ U, (∀ j, x j ∈ Γ) → ρ x ∈ Γ.matrix
 
 theorem mulMemOfReal (fx : ∀ c : ℂ, (∀ σ : ℂ ≃+* ℂ, σ c = c) → ∃ q : ℚ, (q : ℂ) = c) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (t : D.valuationPrimes U y)
-    {N : ℕ} (h : D.MatrixSubmoduleCondition U N) (u : (N : ℚ)⁻¹ ∈ Γ) (k : (isKillingDistinct D.L ℚ)⁻¹ ∈ Γ.matrix)
+    {N : ℕ} (h : D.MatrixSubmoduleCondition U N) (u : (N : ℚ)⁻¹ ∈ Γ) (k : (killingMatrix D.L ℚ)⁻¹ ∈ Γ.matrix)
     (u' : ∀ a : ℕ, a ≤ mvPolynomialBound D.n (Fintype.card (ι × ι)) → (a : ℚ)⁻¹ ∈ Γ) {ρ₁ ρ₂ : MatrixMvPolynomialCondition D.n ℚ →ₗ[ℚ] Matrix ι ι ℚ}
     (r₁ : subsemiringMvPolynomial y U Γ ρ₁) (r₂ : subsemiringMvPolynomial y U Γ ρ₂) : ∃ π : Matrix ι ι ℚ →ₗ[ℚ] Matrix ι ι ℚ, ∀ T, (T ∈ Γ.matrix → π T ∈ Γ.matrix) ∧
       (∀ x ∈ U, π T * ρ₁ x = ρ₂ x * π T) ∧ ∀ ψ, (∀ x ∈ U, ψ * ρ₂ x = ρ₁ x * ψ) → (ψ * π T).trace = (ψ * T).trace := by
@@ -73,10 +73,10 @@ theorem mulMemOfReal (fx : ∀ c : ℂ, (∀ σ : ℂ ≃+* ℂ, σ c = c) → �
       map_add' := fun x z => by simp only [mvPolynomialIsHomogeneous_2, map_add, add_kronecker, kronecker_add, transpose_add]; abel
       map_smul' := fun c x => by
         simp only [mvPolynomialIsHomogeneous_2, map_smul, smul_kronecker, kronecker_smul, transpose_smul, smul_sub, RingHom.id_apply] }
-  have rangeMeasure : ∀ x, X x = mvPolynomialIsHomogeneous_2 (ρ₂ x) (ρ₁ x) := fun _ => rfl
+  have argumentInProof_501 : ∀ x, X x = mvPolynomialIsHomogeneous_2 (ρ₂ x) (ρ₁ x) := fun _ => rfl
   have ofRealMulVec : ∀ x, matrixInProof_30 X ℝ x = mvPolynomialIsHomogeneous_2 (matrixInProof_30 ρ₂ ℝ x) (matrixInProof_30 ρ₁ ℝ x) := fun x => by
     ext ⟨a, b⟩ ⟨c, d⟩
-    simp only [matrixInProof_30, Fintype.linearCombination_apply, Matrix.sum_apply, rangeMeasure, mvPolynomialIsHomogeneous_2, Matrix.smul_apply, map_apply,
+    simp only [matrixInProof_30, Fintype.linearCombination_apply, Matrix.sum_apply, argumentInProof_501, mvPolynomialIsHomogeneous_2, Matrix.smul_apply, map_apply,
       Matrix.sub_apply,
       kroneckerMap_apply, transpose_apply, one_apply, smul_eq_mul, Finset.sum_mul, Finset.mul_sum, ← Finset.sum_sub_distrib]
     refine Finset.sum_congr rfl fun j _ => ?_
@@ -89,7 +89,7 @@ theorem mulMemOfReal (fx : ∀ c : ℂ, (∀ σ : ℂ ≃+* ℂ, σ c = c) → �
       rw [mulVecDotProductEq, neg_eq_zero, subIdentity, sub_mulVec, sub_eq_zero] at this
       exact this.symm) p2 (fun x e z f => aEqB_151 fun T => by
       rw [sub_mulVec, ← mulVec_mulVec, ← mulVec_mulVec]
-      simp only [rangeMeasure, morGtIdentity_22, morGtIdentity_21, r₁.r x e z f, r₂.r x e z f]
+      simp only [argumentInProof_501, morGtIdentity_22, morGtIdentity_21, r₁.r x e z f, r₂.r x e z f]
       congr 1; noncomm_ring) (q2Impl.kronecker q1Impl.inv) (fun x e => aEqB_151 fun T => by
       have s : Q₁ᵀ = Q₁ := q1Impl.1
       have i : IsUnit Q₁.det := q1Impl.det_pos.ne'.isUnit
@@ -107,7 +107,7 @@ theorem mulMemOfReal (fx : ∀ c : ℂ, (∀ σ : ℂ ≃+* ℂ, σ c = c) → �
   · exact (mulVec_mulVec (morGt T) (X x) π).trans (by rw [hVNotMem x e, zero_mulVec]; rfl)
   · refine (morGtEqTrace_2 ψ _).symm.trans (((dotProduct_mulVec _ π (morGt T)).trans ?_).trans (morGtEqTrace_2 ψ T))
     rw [hDetBoundMulVecLin _ fun x f => by
-      rw [← mulVec_transpose, rangeMeasure, transposeSubKroneckerMapTransposeEq, morGtIdentity_22, ← transpose_mul, ← transpose_mul, e x f, sub_self]; rfl]
+      rw [← mulVec_transpose, argumentInProof_501, transposeSubKroneckerMapTransposeEq, morGtIdentity_22, ← transpose_mul, ← transpose_mul, e x f, sub_self]; rfl]
 
 theorem fieldIdentity {ρ : MatrixMvPolynomialCondition D.n ℚ →ₗ[ℚ] Matrix ι ι ℚ} {i : Matrix ι ι ℚ} (i1Impl : i * i = -1) (i2Impl : ∀ x ∈ U, i * ρ x = ρ x * i)
     (isIntegralInProof : i ∈ Γ.matrix) (u : ((2 : ℕ) : ℚ)⁻¹ ∈ Γ) {B : Subalgebra ℚ (Matrix ι ι ℚ)}

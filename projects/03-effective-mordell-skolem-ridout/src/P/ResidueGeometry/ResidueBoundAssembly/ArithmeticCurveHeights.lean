@@ -13,7 +13,7 @@ end Arithmetic.CurveHeights
 open scoped NNReal BigOperators
 noncomputable section
 namespace Arithmetic.ConstantTuple.RuleSystem
-open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial AbcPolynomialMethod Arithmetic.E Arithmetic.E.ConstantHAbcStatementCondition
+open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial AbcPolynomialMethod Arithmetic.E Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 
 variable [CardNatAbsCondition] {ι κ φ : Type} [Fintype ι] [Fintype κ] [Fintype φ] {n s k : ℕ} {e : ℝ}
 

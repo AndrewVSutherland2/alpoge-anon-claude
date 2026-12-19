@@ -51,8 +51,8 @@ lemma evalLeRoots (σ : E →+* ℂ) (d : Derivation E K K) (m : ℕ) (hm : 0 < 
     (fun i r r' h hP χ hχ => (hP χ hχ).trans h) s (fun i hi => normLeB_8 σ u _ (ha i hi))
   obtain ⟨B, hB⟩ := iocLeB (fun i r => ∀ χ : EmbeddingInProof K σ, ‖χ.1 u‖ ≤ 1 → ‖χ.1 (b i)‖ ≤ r)
     (fun i r r' h hP χ hχ => (hP χ hχ).trans h) s (fun i hi => normLeB_8 σ u _ (hb i hi))
-  have hConstantCoeffEqZero_3 : (0 : ℝ) < 2 / m := by positivity
-  have hp0 : (0 : ℝ) ≤ 2 / m := hConstantCoeffEqZero_3.le
+  have argumentInProof_409 : (0 : ℝ) < 2 / m := by positivity
+  have hp0 : (0 : ℝ) ≤ 2 / m := argumentInProof_409.le
   have hp2 : (2 / m : ℝ) ≤ 2 := by
     have : (1 : ℝ) ≤ m := by exact_mod_cast hm
     rw [div_le_iff₀ (by positivity)]; nlinarith
@@ -80,7 +80,7 @@ lemma evalLeRoots (σ : E →+* ℂ) (d : Derivation E K K) (m : ℕ) (hm : 0 < 
         ENNReal.rpow_le_rpow h1 hp0
     _ = ENNReal.ofReal B ^ (2 / m : ℝ) * (∑ i ∈ s, y i ^ m) ^ (2 / m : ℝ) := ENNReal.mul_rpow_of_nonneg _ _ hp0
     _ ≤ ENNReal.ofReal B ^ (2 / m : ℝ) * ((s.card + 1 : ℝ≥0∞) * ∑ i ∈ s, (y i ^ m) ^ (2 / m : ℝ)) := by
-        gcongr; exact sumLeCard_17 s _ _ hConstantCoeffEqZero_3 hp2
+        gcongr; exact sumLeCard_17 s _ _ argumentInProof_409 hp2
     _ = _ := by
         rw [Finset.sum_congr rfl h2]; ring
 

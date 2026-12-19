@@ -3,7 +3,7 @@ import P.PureShimuraVarieties.SymplecticEmbeddings.IMemRules
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.SymplecticEmbeddings.hMap_21
-open Matrix Complex BinaryPolynomialImpl PureShimura.L
+open Matrix Complex MatrixLieAlgebras PureShimura.L
 open SiegelModularVarieties (matrixSymplecticGroup Pt idealMvPowerSeries_2 ofRealIdentity matrixInProof_17 pNeEval)
 open Lie (colIdentity)
 

@@ -7,7 +7,7 @@ open MvPolynomial
 
 theorem finAlgebraicIndependentEmptyTypeMap : CramerGeneratesSolutionsGlobalData → CharZeroValuationSubringCondition_4 → CharZeroIdealCondition_5 := by
   intro o fb N n d a b K _ _ I 𝒯 a0 b0Impl finsuppAntidiagIffDegree ln fin grImpl
-  have existsCastSubmatrix := o.globalInProof
+  have argumentInProof_466 := o.globalInProof
   rcases o.stabInProof_4 N n d a b K I a0 finsuppAntidiagIffDegree ln with rfl | ⟨t, -, F, aMemIntermediateField, rfl⟩
   · refine ⟨0, 0, Fin.elim0, fun _ => 1, 1, ∅, algebraicIndependent_empty_type, fun z => one_ne_zero (congrFun z Fin.elim0), fun _ h => h.elim, fun f => ?_,
       fun O _ => ⟨0, Fin.elim0, Fin.elim0, fun i => i.elim0, fun _ i => i.elim0, fun i J => ?_⟩⟩
@@ -20,12 +20,12 @@ theorem finAlgebraicIndependentEmptyTypeMap : CramerGeneratesSolutionsGlobalData
       refine Fin.cases ?_ (fun i => i.elim0) i
       exact O.one_mem
   obtain ⟨q, q0, hq⟩ := o.stabInProof_7 t N d
-  have hAlgebraMapIdentity_38 := ((existsCastSubmatrix t N n d a b K F).2 _ (algebraMap K (AlgebraicClosure K))).2 aMemIntermediateField
+  have hAlgebraMapIdentity_38 := ((argumentInProof_466 t N n d a b K F).2 _ (algebraMap K (AlgebraicClosure K))).2 aMemIntermediateField
   obtain ⟨p, m, τ, π, h, h1, h2, h3, h4⟩ := fb t N n d a b K F 𝒯 a0 b0Impl aMemIntermediateField fin fun T hT O hO hTO => by
     obtain ⟨g₁, m₁⟩ := grImpl T hT O hO hTO
-    obtain ⟨r₁, i₁⟩ := ((existsCastSubmatrix t N n d a b K F).1 aMemIntermediateField).1 g₁
+    obtain ⟨r₁, i₁⟩ := ((argumentInProof_466 t N n d a b K F).1 aMemIntermediateField).1 g₁
     obtain ⟨u, pu⟩ := ((o.globalInProof_2 t N n d a b K O _ r₁.valueEqZero_17).1 r₁.ne).1
-    obtain ⟨r₂, i₂⟩ := ((existsCastSubmatrix t N n d a b K _).1 r₁).2.1 u
+    obtain ⟨r₂, i₂⟩ := ((argumentInProof_466 t N n d a b K _).1 r₁).2.1 u
     have v : O.valuation (q : K) = 1 := (SmoothHypersurfaces.MatrixNatCastNatAbsTheory.valuationIff_15 O _).2 ⟨Nat.cast_ne_zero.2 q0.ne', natCast_mem O q, by simpa using hO (q : ℚ)⁻¹⟩
     obtain ⟨ρ, hρ⟩ := IsAlgClosed.exists_pow_nat_eq (algebraMap K (AlgebraicClosure K) u) (Nat.mul_pos t.succ_pos aMemIntermediateField.pos)
     have ackBound_4 : ρ ≠ 0 := fun z => (_root_.map_ne_zero _).2 u.ne_zero (by rw [← hρ, z, zero_pow (Nat.mul_pos t.succ_pos aMemIntermediateField.pos).ne'])
@@ -42,7 +42,7 @@ theorem finAlgebraicIndependentEmptyTypeMap : CramerGeneratesSolutionsGlobalData
       _root_.funext fun β => MvPolynomial.ext _ _ fun α => by rw [hj, toAffinePoint, coeff_map, coeff_map, hj]
     have e₂ : (colLeSpan d F).map (map (algebraMap K (AlgebraicClosure K))) = colLeSpan d (map (algebraMap K (AlgebraicClosure K)) F) := by
       rw [colLeSpan, colLeSpan, e₁, ((o.gen N K _ (valueEqZero_11 d F)).2.2.2 _ _).1, (o.field N K _ _).2.1]
-    rw [e₂, ← (((existsCastSubmatrix t N n d a b _ _).1 hAlgebraMapIdentity_38).1 h).2]
+    rw [e₂, ← (((argumentInProof_466 t N n d a b _ _).1 hAlgebraMapIdentity_38).1 h).2]
     exact Iff.rfl
 
 end ProjectiveVarieties

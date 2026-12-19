@@ -25,7 +25,7 @@ theorem elimIdentity_9 {γ ι κ F : Type} [CommRing F] (c : γ → F) (f : ι �
     simp only [subst] at hp
     rcases k with k | k <;> simp [subst, hp]
 
-theorem inlUniv : NumberFieldRelativeInequalityAt_3 := by
+theorem inlUniv : NumberFieldEtalePointTangentFrames_3 := by
   intro σ _ _ r 𝓛 x V A isIntegralInProof_181
   classical
   have hT : ∀ i, Sum.inl (𝓛.e i) ∈ Finset.univ.map (vEqAlgebraicIndependent 𝓛) := fun i =>

@@ -49,8 +49,8 @@ def IsAlgClosedIntegralCondition : Prop := BGtPrimePrimeSetoidData fun k Ω R _ 
   (∃ j ∈ J, x j ≠ 0) → DerivationLogCondition Ω J x → EquivPermCondition_4 k Ω x (Integral k b J)
 def SubmodulePiecewiseCondition : Prop := BGtPrimePrimeSetoidData fun k Ω R _ _ _ _ _ _ => IntermediateFieldCharZeroCondition Ω R → ∀ (ι : Type) [Fintype ι] (x : ι → R) Q, SubmoduleCondition_10 Ω x Q → NumberFieldHeightOneSpectrum Ω R ∧ (EquivPermCondition_4 k Ω x Q → ∃ K : IntermediateField k R,
   K.FG ∧ LeadInlCarrier Ω K.val ∧ ∀ a ∈ K, ∃ G : Finset R, ∀ p : R → Ω, Pt Ω G p → Q (p ∘ x) → p a ∈ range (algebraMap k Ω))
-theorem isIntegralAdjoin_8 (ofRealMulVec : IsAlgClosedIntegralCondition) (coeffEqSupport : SubmodulePiecewiseCondition) : IntegralPointsImpl := fun k Ω R _ _ _ _ _ _ _ _ c f ι β _ _ J x b h l d => by
-  obtain ⟨g, H⟩ := coeffEqSupport k Ω R (let ⟨_, _, _, _, _, a, _⟩ := l; a.1) ι x _ d
+theorem isIntegralAdjoin_8 (ofRealMulVec : IsAlgClosedIntegralCondition) (argumentInProof_455 : SubmodulePiecewiseCondition) : IntegralPointsImpl := fun k Ω R _ _ _ _ _ _ _ _ c f ι β _ _ J x b h l d => by
+  obtain ⟨g, H⟩ := argumentInProof_455 k Ω R (let ⟨_, _, _, _, _, a, _⟩ := l; a.1) ι x _ d
   obtain ⟨K, a, e, q⟩ := H (ofRealMulVec k Ω R c f g ι β J x b h l)
   exact ⟨K, a, by simpa using e.1, e.2, q⟩
 end submoduleInProof_65

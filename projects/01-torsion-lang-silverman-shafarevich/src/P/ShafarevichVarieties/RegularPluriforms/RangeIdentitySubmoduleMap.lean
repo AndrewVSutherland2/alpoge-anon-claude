@@ -9,7 +9,7 @@ namespace ProjectiveVarieties.B
 open MvPolynomial hiding funext
 open SpanBoundArithmeticActionCondition UniformBoundedness.ReductionModP.J
 theorem rangeIdentitySubmoduleMap : RingsProductRootAdaptData → CharZeroDerivationCondition_7 → DerivationUniformBoundsCondition := by
-  intro o ib N n d K R _ _ _ _ O π I x hO ir m smImpl rangeIdentity_3 V y D ⟨hV, un, v3, gLePow⟩ isHomogeneousIdentity
+  intro o ib N n d K R _ _ _ _ O π I x hO ir m smImpl argumentInProof_500 V y D ⟨hV, un, v3, gLePow⟩ isHomogeneousIdentity
   obtain ⟨c, -, hc⟩ := o.modelCondition_2
   have fg : (Submodule.restrictScalars O (I.comap (map O.subtype)) ⊓ homogeneousSubmodule (Fin N) O (c (N + d))).FG := Submodule.FG.of_le (homogeneousSubmodule_fg _ _ _) inf_le_right
   obtain ⟨q, G, hG⟩ := Submodule.fg_iff_exists_fin_generating_family.1 fg
@@ -25,7 +25,7 @@ theorem rangeIdentitySubmoduleMap : RingsProductRootAdaptData → CharZeroDeriva
   obtain ⟨ψ, hψ, logHeightLeFinrank⟩ : ∃ ψ : O →+* R, (∀ t, ψ t = algebraMap K R t) ∧ ∀ f, aeval x (map O.subtype f) = eval₂ ψ x f :=
     ⟨(algebraMap K R).comp O.subtype, fun _ => rfl, fun f => eval₂_map _ _ _ f⟩
   have hd : ∀ j, (G j).IsHomogeneous (c (N + d)) := fun j => (g1 j).2
-  have mvPolynomialInProof_10 : ∀ j, eval₂ ψ x (G j) = 0 := fun j => (logHeightLeFinrank _).symm.trans ((rangeIdentity_3.1 _ _ ((hd j).map _)).1 (g1 j).1)
+  have mvPolynomialInProof_10 : ∀ j, eval₂ ψ x (G j) = 0 := fun j => (logHeightLeFinrank _).symm.trans ((argumentInProof_500.1 _ _ ((hd j).map _)).1 (g1 j).1)
   clear e hG fg rk on hc g1
   generalize c (N + d) = d' at hd
   simp only [logHeightLeFinrank] at v3 gLePow
@@ -34,7 +34,7 @@ theorem rangeIdentitySubmoduleMap : RingsProductRootAdaptData → CharZeroDeriva
   have can : IsHomogeneousEvalCondition n 0 0 0 (gen G) fun _ _ => 1 := ((o.sat N O _).2.2.2.2.2.1 n 0 0 0 _).1 ⟨fun _ _ => by simpa using isHomogeneous_one (Fin N) O, fun k _ φ z z0 h => by
     obtain ⟨w, a, b⟩ := smImpl.smooth k φ z z0 h
     exact ⟨w, 1, a, b, one_ne_zero, fun _ _ => by simp⟩⟩
-  have x0 : ∀ l, x l ≠ 0 := fun l z => toExtInProof l ((rangeIdentity_3.1 _ 1 (isHomogeneous_X K l)).2 ((aeval_X x l).trans z))
+  have x0 : ∀ l, x l ≠ 0 := fun l z => toExtInProof l ((argumentInProof_500.1 _ 1 (isHomogeneous_X K l)).2 ((aeval_X x l).trans z))
   have : Nonempty (Fin N) := ⟨⟨0, by omega⟩⟩
   have bddSigmaLe : x ≠ 0 := fun z => x0 (Classical.arbitrary _) (congrFun z _)
   obtain ⟨z, cardIdentityEqZero, logDetEqMax⟩ : ∃ z : Fin N → Fin N → R, (∀ l j, z l j = x j / x l) ∧ ∀ l, (x l)⁻¹ • x = z l := ⟨_, fun l j => (div_eq_inv_mul _ _).symm, fun _ => rfl⟩
@@ -98,7 +98,7 @@ theorem rangeIdentitySubmoduleMap : RingsProductRootAdaptData → CharZeroDeriva
     rw [← logDetEqMax] at e
     simp only [cardIdentityEqZero] at b ⊢
     exact (ib N n d' 0 M K O R _ Empty Unit ψ G Empty.elim _ Fin.elim0 (fun _ => x) _ g hd (fun _ => ((o.gen N O _ G).1 R ψ x).1.2 ⟨bddSigmaLe, mvPolynomialInProof_10⟩)
-      (fun t => by rw [hψ]; exact Subalgebra.algebraMap_mem _ _) (fun i => i.elim0) (top_le_iff.1 (rangeIdentity_3.2.ge.trans (IntermediateField.adjoin.mono _ _ _ fun w h => .inr ⟨(), h⟩))) hUniformBoundsEqBy
+      (fun t => by rw [hψ]; exact Subalgebra.algebraMap_mem _ _) (fun i => i.elim0) (top_le_iff.1 (argumentInProof_500.2.ge.trans (IntermediateField.adjoin.mono _ _ _ fun w h => .inr ⟨(), h⟩))) hUniformBoundsEqBy
       (IsHomogeneousXPowEmptyTheory.valuationLtOne (IsHomogeneousXPowEmptyTheory.inlEqOne n) valuationLtOne) W a (fun i => i.elim0) (fun _ => l) (fun _ => S) (fun _ => ι) (fun _ => κ) fun _ => ⟨r, x0 l, b, e⟩).trans_eq (congrArg (W.valuation · ^ M)
         (Matrix.det_submatrix_equiv_self (⟨Prod.snd, fun i => ((), i), fun _ => rfl, fun _ => rfl⟩ : Unit × Fin n ≃ Fin n) (Matrix.of fun a b => D a (x (S b) / x l))))
   by_cases i : (algebraMap K R π)⁻¹ ∈ U
@@ -115,12 +115,12 @@ theorem rangeIdentitySubmoduleMap : RingsProductRootAdaptData → CharZeroDeriva
   have submoduleMatrix_6 : inrBound (gen (toAffinePoint O.subtype G)) = I := by
     rw [hDLeG]
     exact le_antisymm (((o.sat N K _).2.2.1 I ((Ideal.map_mono (o.sat N O _).1).trans iffIdealMemSpanSingleton.le)).trans frameInProof_97.le) (iffIdealMemSpanSingleton.ge.trans ((o.sat N O _).2.2.2.2.2.2 K O.subtype).1)
-  have fr : IsFractionRing (Algebra.adjoin K (Set.range fun j => x j / x l)) R := EqOnAdjoinAddMemCancelRightTheory.mvPolynomialEqEval (top_le_iff.1 (rangeIdentity_3.2.ge.trans (IntermediateField.adjoin_le_iff.2 (by
+  have fr : IsFractionRing (Algebra.adjoin K (Set.range fun j => x j / x l)) R := EqOnAdjoinAddMemCancelRightTheory.mvPolynomialEqEval (top_le_iff.1 (argumentInProof_500.2.ge.trans (IntermediateField.adjoin_le_iff.2 (by
     rintro _ ⟨a, b, rfl⟩
     rw [← div_div_div_cancel_right₀ (x0 l)]
     exact div_mem (IntermediateField.subset_adjoin _ _ ⟨a, rfl⟩) (IntermediateField.subset_adjoin _ _ ⟨b, rfl⟩)))))
   have sBImpl : Algebra.Smooth K (Algebra.adjoin K (Set.range fun j => x j / x l)) := o.hMap_38 N _ d' K R _ (toAffinePoint O.subtype G) x l (fun j => (hd j).map _) ((bG _).2 sc)
-    ⟨bddSigmaLe, fun f k h => (SetLike.ext_iff.1 submoduleMatrix_6 f).trans (rangeIdentity_3.1 f k h)⟩ (x0 l)
+    ⟨bddSigmaLe, fun f k h => (SetLike.ext_iff.1 submoduleMatrix_6 f).trans (argumentInProof_500.1 f k h)⟩ (x0 l)
   have powBoundInProof_14 := o.hMap_40 K (Algebra.adjoin K (Set.range fun j => x j / x l))
   have onePoint_3 : ∀ j, z l j ∈ Algebra.adjoin K (Set.range fun j => x j / x l) := fun j => Algebra.subset_adjoin ⟨j, (cardIdentityEqZero l j).symm⟩
   have hEvalIdentity_12 : eval₂ ψ (z l) (adjugateEqPerm G ι κ) ∈ Algebra.adjoin K (Set.range fun j => x j / x l) := eval₂_mem (fun _ _ => by rw [hψ]; exact Subalgebra.algebraMap_mem _ _) onePoint_3

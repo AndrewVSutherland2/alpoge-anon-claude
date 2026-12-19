@@ -73,7 +73,7 @@ theorem hrowsMatrix : MatrixPrimeCondition_2 := by
     rw [matrixEqMul_60, hm₀, zero_mul, sub_zero]
     exact hc a₀ l
   · intro a ha l
-    obtain ⟨hca, charZeroSubEqZero⟩ := hm a ha
+    obtain ⟨hca, argumentInProof_395⟩ := hm a ha
     have key : ((Matrix.of fun a j => C a j - m a * C a₀ j) * V) a l / x l =
         ((C * V) a l / x l - c a * padicValRat q (x l)) +
           (-m a) * ((C * V) a₀ l / x l - c a₀ * padicValRat q (x l)) := by

@@ -147,7 +147,7 @@ private lemma isAdmissibleEqRange (hC : ConeIsCompactCondition) {y W : Space N} 
   obtain ⟨χ, hEvalSubringEqZero, matrixInProof_954, hValue_4⟩ := hCLeHi V hV
   obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun ℂ).1 (hValueEqBy _ hV W hW)
   set b : Space n := fun j => c j.succ
-  have hValueEqZero_20 : χ 0 = y := by simpa [spaceInProof] using congrFun matrixInProof_954 0
+  have argumentInProof_422 : χ 0 = y := by simpa [spaceInProof] using congrFun matrixInProof_954 0
   have hb : b = ∑ j, b j • tendstoGtAtTop_3 j := by
     ext i
     simp [tendstoGtAtTop_3, Pi.single_apply]
@@ -167,12 +167,12 @@ private lemma isAdmissibleEqRange (hC : ConeIsCompactCondition) {y W : Space N} 
     simpa using hcont.tendsto 0
   have hNeInProof : ∀ᶠ t in 𝓝 (0 : ℂ), 1 + t * c 0 ≠ 0 :=
     ContinuousAt.eventually_ne (by fun_prop) (by simp)
-  refine ⟨fun t => (1 + t * c 0) • χ (t • b), ?_, by simp [hValueEqZero_20], ?_, ?_⟩
+  refine ⟨fun t => (1 + t * c 0) • χ (t • b), ?_, by simp [argumentInProof_422], ?_, ?_⟩
   · exact (analyticAt_const.add (analyticAt_id.mul analyticAt_const)).smul
       (hEvalSubringEqZero.comp_of_eq (analyticAt_id.smul analyticAt_const) (by simp))
   · have h4 : HasDerivAt (fun t : ℂ => (1 + t * c 0) • χ (t • b)) _ 0 := h1.smul h3
     rw [h4.deriv, ← hc, Fin.sum_univ_succ]
-    simp [hValueEqZero_20, hderImpl, b, add_comm]
+    simp [argumentInProof_422, hderImpl, b, add_comm]
   · filter_upwards [ht.eventually hValue_4, hNeInProof] with t h1 h2
     exact (((hC N n C).2.2 _ h1.1).1 _ h2).1
 

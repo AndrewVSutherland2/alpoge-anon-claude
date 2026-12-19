@@ -1,5 +1,5 @@
 import P.ShafarevichVarieties.ReductionOfIdeals.FramesData
-import P.ShafarevichVarieties.ReductionOfIdeals.ScalarColumnImage
+import P.ShafarevichVarieties.ReductionOfIdeals.NeZeroOfDetNeZero
 
 noncomputable section
 
@@ -15,7 +15,7 @@ theorem framesInProof_7 : CramerGeneratesSolutionsGlobalData → BombieriLang.Fr
   obtain ⟨evalEqSuccAbove, d, δ, du, hd⟩ := algebraMapIdentity o.smoothHypersurfaces j t ind fun y => (hj _).2 ⟨y, rfl⟩
   obtain ⟨c, M₀, u, J, T, T₁, M1Impl, natDegreeEqQ, hJImpl, locInProof_64, hb⟩ := traceEqZero E ι s p m x ψ _ f top ind pairIdentity fr δ du
   choose u₀ hu using fun a i => (hj _).1 ((hJImpl a).2.2 i)
-  have u1 : ∀ a i, u a i ≠ 0 := fun a => scalarColumnImage (fun b => δ b) (u a) ((hJImpl a).1.symm.trans_ne (hJImpl a).2.1)
+  have u1 : ∀ a i, u a i ≠ 0 := fun a => ne_zero_of_det_ne_zero (fun b => δ b) (u a) ((hJImpl a).1.symm.trans_ne (hJImpl a).2.1)
   have on : ∀ a, j (ackMembership t a) = ackMembership (j ∘ t) a := Fin.cases (map_one j) fun _ => rfl
   have oneMemPow : ∀ a, ackMembership (j ∘ t) a ≠ 0 := Fin.cases one_ne_zero ind.ne_zero
   let P : AbcStatement.Pair :=

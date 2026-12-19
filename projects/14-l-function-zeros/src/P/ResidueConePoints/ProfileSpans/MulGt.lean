@@ -22,8 +22,8 @@ import P.Framework.SubmoduleSystems.FiniteMassSystems.ShiftIsCompl
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.IsSaturatedImpl.SumRangeIdMulTwoRevPermTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.IsSaturatedImpl
+namespace ArtinLSeries.ProfileConeEstimates.SumRangeIdMulTwoRevPermTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.ProfileConeEstimates
 
 variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} [W.IsDense] {D : PrimeDigitModel W} (S : PrimePowerFiltrationSystem D) {n : ℕ}
 
@@ -55,17 +55,17 @@ private theorem measurableCondition_2 {a : ℕ → ℝ → ℝ≥0} (ha : ZeroFr
   · simp [hz i hi]
 
 private theorem mulIdentity_1353 {q : ℕ} (c : Fin (q + 1) → ℕ) (t : ℝ≥0) (i : Fin (q + 1)) :
-    (t • artinLSeriesIsSaturated c f) i = (t * (c i : ℝ≥0)) • adjoinEqTop f := by
+    (t • scaledStepProfile c f) i = (t * (c i : ℝ≥0)) • adjoinEqTop f := by
   funext j μ
-  simp [artinLSeriesIsSaturated, nsmul_eq_mul, mul_assoc]
+  simp [scaledStepProfile, nsmul_eq_mul, mul_assoc]
 
 private theorem mulIdentityMeasurableCondition (hf : OfSupportFiniteCoeCondition p n ϖ f) {q : ℕ} (c : Fin (q + 1) → ℕ) (t : ℝ≥0) :
-    MeasurableConditionCondition n (t • artinLSeriesIsSaturated c f) := fun i => by
+    MeasurableConditionCondition n (t • scaledStepProfile c f) := fun i => by
   rw [mulIdentity_1353]
   exact measurableCondition_2 (measurableCondition_57 hf) _
 
 private theorem zModSqrt {q : ℕ} (c : Fin (q + 1) → ℕ) (K : ℕ) (hc : ∀ i, c i ≤ K) (t : ℝ≥0)
-    (i : Fin (q + 1)) (μ : ℝ) : (t • artinLSeriesIsSaturated c f) i 0 μ ≤ t * (K : ℝ≥0) := by
+    (i : Fin (q + 1)) (μ : ℝ) : (t • scaledStepProfile c f) i 0 μ ≤ t * (K : ℝ≥0) := by
   rw [mulIdentity_1353]
   simp only [Pi.smul_apply, smul_eq_mul, mul_assoc]
   refine mul_le_mul_of_nonneg_left ?_ zero_le
@@ -86,7 +86,7 @@ private theorem coneIdentity_29 (t : ℝ≥0) (a : ℕ → ℝ → ℝ≥0) :
   by_cases h : μ ∈ windowRange p <;> simp [h]
 
 private theorem coneIdentity_91 {q : ℕ} (c : Fin (q + 1) → ℕ) (t : ℝ≥0) :
-    coneInProof_9 p n (t • artinLSeriesIsSaturated c f) = t * (∑ i, (c i : ℝ)) * ZeroFreeHalfPlane.Cone.eNNRealLeMetric p n (adjoinEqTop f) := by
+    coneInProof_9 p n (t • scaledStepProfile c f) = t * (∑ i, (c i : ℝ)) * ZeroFreeHalfPlane.Cone.eNNRealLeMetric p n (adjoinEqTop f) := by
   unfold coneInProof_9
   simp only [mulIdentity_1353, coneIdentity_29, Finset.mul_sum, Finset.sum_mul]
   refine Finset.sum_congr rfl fun i _ => ?_
@@ -154,21 +154,21 @@ private theorem matrixIdentity_1306 {Γ : Type} [Fintype Γ] {Z : MixedSampleSpa
     (z : OnePoint (ZMod p) → W.M.F) (hz : ∀ v ∈ N, IsFixedByStabilizer Z (z v)) (s : OnePoint (ZMod p)) :
     conePairing (fibZMod p N z s) (entropyFiltration W Z) = ∑ v ∈ N, conePairing (z v) (entropyFiltration W Z) := by
   obtain ⟨B, hB⟩ := IndepIsDenseTheory.existsIndRangeIdentity hZImpl
-  have hopImpl : L2Filtration.IsOpposite (entropyFiltration W Z) (B.existsCharZeroIsAlgClosed W) := by
+  have hopImpl : L2Filtration.IsOpposite (entropyFiltration W Z) (B.smulNegCoordinateFiltration W) := by
     rw [← hB.top]
-    exact FamElimInrDepNilData.topInProof B
-  have edgeInProof_6 : ∀ v ∈ N, L2Filtration.PairingsCancelOnSteps (entropyFiltration W Z) (B.existsCharZeroIsAlgClosed W) (z v) := fun v hvImpl => by
+    exact RenamedBlock.topInProof B
+  have edgeInProof_6 : ∀ v ∈ N, L2Filtration.PairingsCancelOnSteps (entropyFiltration W Z) (B.smulNegCoordinateFiltration W) (z v) := fun v hvImpl => by
     rw [← hB.top]
-    exact FamElimInrDepNilData.topInProof_3 ((hz v hvImpl).on (le_of_eq hB.symm))
-  have hparImpl : ∀ v ∈ N, IdealIndRenameBindData (entropyFiltration W Z) (B.existsCharZeroIsAlgClosed W) (z v) := fun v hvImpl =>
+    exact RenamedBlock.topInProof_3 ((hz v hvImpl).on (le_of_eq hB.symm))
+  have hparImpl : ∀ v ∈ N, ConePairingsCancelAt (entropyFiltration W Z) (B.smulNegCoordinateFiltration W) (z v) := fun v hvImpl =>
     (L2Filtration.IsOpposite.iffStepAddComm hopImpl).1 (edgeInProof_6 v hvImpl)
-  have hSLeUniv : IdealIndRenameBindData (entropyFiltration W Z) (B.existsCharZeroIsAlgClosed W) (fibZMod p N z s) := OnePointIcoTheory.invFunCard N s hopImpl hparImpl
+  have hSLeUniv : ConePairingsCancelAt (entropyFiltration W Z) (B.smulNegCoordinateFiltration W) (fibZMod p N z s) := OnePointIcoTheory.invFunCard N s hopImpl hparImpl
   have e₀ := (L2Filtration.IsOpposite.sEqStep hopImpl _).1 ((L2Filtration.IsOpposite.iffStepAddComm hopImpl).2 hSLeUniv)
-  have e₁ : ∀ v ∈ N, conePairing (z v) (entropyFiltration W Z) + conePairing (z v) (B.existsCharZeroIsAlgClosed W) = 0 := fun v hvImpl =>
+  have e₁ : ∀ v ∈ N, conePairing (z v) (entropyFiltration W Z) + conePairing (z v) (B.smulNegCoordinateFiltration W) = 0 := fun v hvImpl =>
     (L2Filtration.IsOpposite.sEqStep hopImpl _).1 (edgeInProof_6 v hvImpl)
   have h₁ := OnePointIcoTheory.sumBound_10 N (z := z) s (entropyFiltration W Z)
-  have h₂ := OnePointIcoTheory.sumBound_10 N (z := z) s (B.existsCharZeroIsAlgClosed W)
-  have hs : ∑ v ∈ N, conePairing (z v) (B.existsCharZeroIsAlgClosed W) = -∑ v ∈ N, conePairing (z v) (entropyFiltration W Z) := by
+  have h₂ := OnePointIcoTheory.sumBound_10 N (z := z) s (B.smulNegCoordinateFiltration W)
+  have hs : ∑ v ∈ N, conePairing (z v) (B.smulNegCoordinateFiltration W) = -∑ v ∈ N, conePairing (z v) (entropyFiltration W Z) := by
     rw [← Finset.sum_neg_distrib]
     exact Finset.sum_congr rfl fun v hvImpl => by linarith [e₁ v hvImpl]
   linarith
@@ -179,12 +179,12 @@ private theorem sumIdentity_620 {Γ Δ : Type} [Fintype Δ] {T : MixedSampleSpac
     fibZMod p N (fun v => y v ⊞₂ a v • entropyFiltration W T) s = fibZMod p N y s ⊞₂ (∑ v ∈ N, a v) • entropyFiltration W T := by
   obtain ⟨B, hB, hoff⟩ := IsUniformLocal.rangeIdentity hT hi
   rw [← hB.top]
-  have hk : ∀ v ∈ N.map (onePointEmbedding (K := PrimeFieldClosure p) p), L2Filtration.PairingsCancelOnSteps (B.top W) (B.existsCharZeroIsAlgClosed W) (y (Function.invFun (onePointEmbedding (K := PrimeFieldClosure p) p) v)) := by
+  have hk : ∀ v ∈ N.map (onePointEmbedding (K := PrimeFieldClosure p) p), L2Filtration.PairingsCancelOnSteps (B.top W) (B.smulNegCoordinateFiltration W) (y (Function.invFun (onePointEmbedding (K := PrimeFieldClosure p) p) v)) := by
     intro v hvImpl
     obtain ⟨w, hw, rfl⟩ := Finset.mem_map.1 hvImpl
     rw [Function.leftInverse_invFun (onePointEmbedding (K := PrimeFieldClosure p) p).injective w]
-    exact FamElimInrDepNilData.lamInProof_4 ((hy w hw).existsMvPolynomialAeval hoff)
-  have h := sumIdentity_6 p (N.map (onePointEmbedding (K := PrimeFieldClosure p) p)) (fun v => y (Function.invFun (onePointEmbedding (K := PrimeFieldClosure p) p) v)) (onePointEmbedding (K := PrimeFieldClosure p) p s) (FamElimInrDepNilData.topInProof B) hk
+    exact RenamedBlock.lamInProof_4 ((hy w hw).existsMvPolynomialAeval hoff)
+  have h := sumIdentity_6 p (N.map (onePointEmbedding (K := PrimeFieldClosure p) p)) (fun v => y (Function.invFun (onePointEmbedding (K := PrimeFieldClosure p) p) v)) (onePointEmbedding (K := PrimeFieldClosure p) p s) (RenamedBlock.topInProof B) hk
     (fun v => a (Function.invFun (onePointEmbedding (K := PrimeFieldClosure p) p) v))
   have hsum : ∑ v ∈ N.map (onePointEmbedding (K := PrimeFieldClosure p) p), a (Function.invFun (onePointEmbedding (K := PrimeFieldClosure p) p) v) = ∑ v ∈ N, a v := by
     rw [Finset.sum_map]
@@ -261,9 +261,9 @@ theorem matrixEqCone_5 (hW : ZeroFreeHalfPlane.IooCondition) (hp : 7 ≤ p) (hn 
   have hT₃ := mulIdentityMeasurableCondition hf (fun i : Fin (r + 1) => 4 * (r - (i : ℕ) + 0)) ϖ
   unfold existsDetNatAbs
   rw [matrixIdentity_4, matrixIdentity_1306 hZImpl _ _ (fun v _ => submoduleMatrix_151 S hT₁ hT₁ hT₃ hZImpl v), sumEqIdealInclusion]
-  obtain ⟨e₁, e₂, e₃⟩ := idealInclusionEqConeRev S (ϖ • artinLSeriesIsSaturated (fun i : Fin (r + 1) => 3 * (r - (i : ℕ))) f)
-    (ϖ • artinLSeriesIsSaturated (fun i : Fin (r + 1) => 3 * (r - (i : ℕ))) f)
-    (ϖ • artinLSeriesIsSaturated (fun i : Fin (r + 1) => 4 * (r - (i : ℕ) + 0)) f) Z
+  obtain ⟨e₁, e₂, e₃⟩ := idealInclusionEqConeRev S (ϖ • scaledStepProfile (fun i : Fin (r + 1) => 3 * (r - (i : ℕ))) f)
+    (ϖ • scaledStepProfile (fun i : Fin (r + 1) => 3 * (r - (i : ℕ))) f)
+    (ϖ • scaledStepProfile (fun i : Fin (r + 1) => 4 * (r - (i : ℕ) + 0)) f) Z
   rw [e₁, e₂, e₃, matrixEqCone_15 S hT₁ hZImpl, matrixEqCone_15 S hT₁ hZImpl, matrixEqCone_15 S hT₃ hZImpl, coneIdentity_91, coneIdentity_91]
   have hs := sumEqAdd_19 r
   have hinv : (ϖ : ℝ)⁻¹ * (ϖ : ℝ) = 1 := inv_mul_cancel₀ (by exact_mod_cast hϖ.ne')
@@ -292,9 +292,9 @@ theorem mulGt_29 (hW : ZeroFreeHalfPlane.IooCondition) (hp : 7 ≤ p) (hn : 1 �
   intro E E' hE
   have hT₁ := mulIdentityMeasurableCondition hf (fun i : Fin (r + 1) => 3 * (r - (i : ℕ))) ϖ
   have hT₃ := mulIdentityMeasurableCondition hf (fun i : Fin (r + 1) => 4 * (r - (i : ℕ) + 0)) ϖ
-  have hb₁ : ∀ i, ∀ μ ∈ windowRange p, (ϖ • artinLSeriesIsSaturated (fun i : Fin (r + 1) => 3 * (r - (i : ℕ))) f) i 0 μ ≤
+  have hb₁ : ∀ i, ∀ μ ∈ windowRange p, (ϖ • scaledStepProfile (fun i : Fin (r + 1) => 3 * (r - (i : ℕ))) f) i 0 μ ≤
       ϖ * ((3 * r : ℕ) : ℝ≥0) := fun i μ _ => zModSqrt _ _ (fun i => by omega) ϖ i μ
-  have hMulIdentity_15 : ∀ i, ∀ μ ∈ windowRange p, (ϖ • artinLSeriesIsSaturated (fun i : Fin (r + 1) => 4 * (r - (i : ℕ) + 0)) f) i 0 μ ≤
+  have hMulIdentity_15 : ∀ i, ∀ μ ∈ windowRange p, (ϖ • scaledStepProfile (fun i : Fin (r + 1) => 4 * (r - (i : ℕ) + 0)) f) i 0 μ ≤
       ϖ * ((4 * r : ℕ) : ℝ≥0) := fun i μ _ => zModSqrt _ _ (fun i => by omega) ϖ i μ
   have hS : IsUniformLocal (pairVariables (fun ω => E ω + E' ω) E') := IndepIsDenseTheory.addGt_2 hE
   have hT : IsUniformLocal E' := ExportDependsOnTheory.submoduleHASubmodule hE
@@ -305,9 +305,9 @@ theorem mulGt_29 (hW : ZeroFreeHalfPlane.IooCondition) (hp : 7 ≤ p) (hn : 1 �
   obtain ⟨h₁₂, h₁₃, h₂₃⟩ := idealInclusionDistinct_3 (p := p)
   let c : OnePoint (ZMod p) → ℝ≥0 := fun v =>
     if v = SpecAlgebraicClosureCarrier.idealInclusion p none then ϖ * ((4 * r : ℕ) : ℝ≥0) else ϖ * ((3 * r : ℕ) : ℝ≥0)
-  let L := onePointZMod_8 S n (ϖ • artinLSeriesIsSaturated (fun i : Fin (r + 1) => 3 * (r - (i : ℕ))) f)
-    (ϖ • artinLSeriesIsSaturated (fun i : Fin (r + 1) => 3 * (r - (i : ℕ))) f)
-    (ϖ • artinLSeriesIsSaturated (fun i : Fin (r + 1) => 4 * (r - (i : ℕ) + 0)) f)
+  let L := onePointZMod_8 S n (ϖ • scaledStepProfile (fun i : Fin (r + 1) => 3 * (r - (i : ℕ))) f)
+    (ϖ • scaledStepProfile (fun i : Fin (r + 1) => 3 * (r - (i : ℕ))) f)
+    (ϖ • scaledStepProfile (fun i : Fin (r + 1) => 4 * (r - (i : ℕ) + 0)) f)
   have hlab : ∀ v, L (fun ω => E ω + E' ω) v ⊞₂ c v • entropyFiltration W E' = L E v ⊞₂ c v • entropyFiltration W E' := by
     intro v
     dsimp only [L, c]
@@ -338,4 +338,4 @@ theorem mulGt_29 (hW : ZeroFreeHalfPlane.IooCondition) (hp : 7 ≤ p) (hn : 1 �
       ((10 * r : ℕ) : ℝ≥0) • entropyFiltration W E') ≤ 0
   rw [hF, ← boxIdentity, ← boxIdentity, key, dist_self]
 
-end ArtinLSeries.IsSaturatedImpl.SumRangeIdMulTwoRevPermTheory
+end ArtinLSeries.ProfileConeEstimates.SumRangeIdMulTwoRevPermTheory

@@ -29,9 +29,9 @@ theorem matrixConditionGam (hU : IsOpen U) (hI : U ⊆ windowRange p) (ok : Subr
   ⟨(S.lamRangeImage ok (.inr (filterUpwardsEventuallyNeAtTop 1 l))).1, (lamSubmoduleSubfield p W D S U lam m ι l hU hI ok).2⟩
 
 omit [NeZero p] in
-theorem topHd {I I' : Finset MixedAlphabetIndex} (hd : Disjoint I I') (N : MatrixZModCondition W.M) (hu : RenamingDisjointCondition I N.up)
-    (hd' : RenamingDisjointCondition I N.totalDegreeIffEval) {z : W.M.F} (hz : IsPolarToInvariants z) (on : RenamingDisjointCondition I' z) : L2Filtration.PairingsCancelOnSteps N.up N.totalDegreeIffEval z := by
-  rw [N.topInProof.sEqStep, matrixEqZero_6 hd.symm hz on hu, matrixEqZero_6 hd.symm hz on hd', add_zero]
+theorem topHd {I I' : Finset MixedAlphabetIndex} (hd : Disjoint I I') (N : OppositeFiltrationPair W.M) (hu : RenamingDisjointCondition I N.up)
+    (hd' : RenamingDisjointCondition I N.down) {z : W.M.F} (hz : IsPolarToInvariants z) (on : RenamingDisjointCondition I' z) : L2Filtration.PairingsCancelOnSteps N.up N.down z := by
+  rw [N.isOpposite.sEqStep, matrixEqZero_6 hd.symm hz on hu, matrixEqZero_6 hd.symm hz on hd', add_zero]
 
 end LamGamCondition_3
 
@@ -50,11 +50,11 @@ theorem lamHu : LamGamCondition_3 := by
   rw [← hu', ← hd'] at *
   refine ⟨fun b => ?_, fun i j => ?_⟩
   · cases b
-    exacts [N'.topInProof, N.topInProof]
+    exacts [N'.isOpposite, N.isOpposite]
   · cases i <;> cases j <;> simp only [Bool.false_eq_true, ↓reduceIte]
-    · exact ⟨N'.topInProof.constSmul, N'.topInProof.constSmulConst⟩
+    · exact ⟨N'.isOpposite.constSmul, N'.isOpposite.constSmulConst⟩
     · exact ⟨topHd ne.symm N' hTransLeIdentity_3.2 sumGtNorm.2 bu.1 bu.2, topHd ne.symm N' hTransLeIdentity_3.2 sumGtNorm.2 valuationLePow.1 valuationLePow.2⟩
     · exact ⟨topHd ne N bu.2 valuationLePow.2 hTransLeIdentity_3.1 hTransLeIdentity_3.2, topHd ne N bu.2 valuationLePow.2 sumGtNorm.1 sumGtNorm.2⟩
-    · exact ⟨N.topInProof.constSmul, N.topInProof.constSmulConst⟩
+    · exact ⟨N.isOpposite.constSmul, N.isOpposite.constSmulConst⟩
 
 end Arithmetic.AllDegreesForm.ModFibreTransportBotData

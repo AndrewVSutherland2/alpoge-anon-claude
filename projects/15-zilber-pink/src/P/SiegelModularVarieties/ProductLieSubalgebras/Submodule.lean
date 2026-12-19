@@ -132,27 +132,27 @@ theorem injInjective_5 : LamSurjectiveCondition_2 := by
     fun a j => (H j).2 _ (a j)
   refine ⟨_, fun j => (Pi.evalMonoidHom _ j).comp ((Subgroup.subtype _).comp E.symm.toMonoidHom),
     ⟨(H false).1.ne, fun p ⟨v, a, c⟩ => ⟨((H false).1.mem _ (c false)).1, fun γ _ => ((j2Impl _).2.2.2 γ _ (a ▸ ((b v).2 (hvImpl c)).1)).1⟩,
-      ?_, fun finsuppStrictBound h0 => ?_, fun p ⟨v, a, c⟩ => ?_⟩, fun γ => congrArg (·.1.1) (E.apply_symm_apply γ).symm,
+      ?_, fun argumentInProof_399 h0 => ?_, fun p ⟨v, a, c⟩ => ?_⟩, fun γ => congrArg (·.1.1) (E.apply_symm_apply γ).symm,
     fun j γ => (E.symm γ).2 j trivial, fun δ a => ⟨E ⟨δ, fun j _ => a j⟩, fun j => congrArg (·.1 j) (E.symm_apply_apply _)⟩⟩
   · rintro _ ⟨δ, a, rfl⟩ p ⟨v, c, c'⟩
     exact ⟨_, (congrArg _ c).trans (((b v).2 (hvImpl c')).2.2.1 _ δ rfl), fun j => (H j).1.intermediateFieldAlgebraicNumbers _ (a j trivial) _ (c' j)⟩
-  · choose r tendstoGtAtTop B B1Impl B2Impl MatrixDetCondition using fun j => (H j).1.loc finsuppStrictBound h0
-    have addBound_2 : ∀ j, ∀ σ ∈ B j, ContinuousAt (fun w => (σ w).2) finsuppStrictBound := fun j σ a =>
-      ((B2Impl j σ a).1 finsuppStrictBound (mem_ball_self (tendstoGtAtTop j))).continuousAt.snd
-    have fromBlocksIdentity : ∀ᶠ w in 𝓝 finsuppStrictBound, ∀ j, w ∈ ball finsuppStrictBound (r j) := eventually_all.2 fun j => ball_mem_nhds _ (tendstoGtAtTop j)
+  · choose r tendstoGtAtTop B B1Impl B2Impl MatrixDetCondition using fun j => (H j).1.loc argumentInProof_399 h0
+    have addBound_2 : ∀ j, ∀ σ ∈ B j, ContinuousAt (fun w => (σ w).2) argumentInProof_399 := fun j σ a =>
+      ((B2Impl j σ a).1 argumentInProof_399 (mem_ball_self (tendstoGtAtTop j))).continuousAt.snd
+    have argumentInProof_473 : ∀ᶠ w in 𝓝 argumentInProof_399, ∀ j, w ∈ ball argumentInProof_399 (r j) := eventually_all.2 fun j => ball_mem_nhds _ (tendstoGtAtTop j)
     have fin := Set.Finite.pi' B1Impl
-    have ev : ∀ᶠ w in 𝓝 finsuppStrictBound, ∀ σ ∈ {σ : Bool → _ | ∀ j, σ j ∈ B j}, ∀ j,
-        ((σ j w).2 = (σ false w).2 ↔ (σ j finsuppStrictBound).2 = (σ false finsuppStrictBound).2) :=
+    have ev : ∀ᶠ w in 𝓝 argumentInProof_399, ∀ σ ∈ {σ : Bool → _ | ∀ j, σ j ∈ B j}, ∀ j,
+        ((σ j w).2 = (σ false w).2 ↔ (σ j argumentInProof_399).2 = (σ false argumentInProof_399).2) :=
       (eventually_all_finite fin).2 fun σ a => eventually_all.2 fun j => by
-        by_cases c : (σ j finsuppStrictBound).2 = (σ false finsuppStrictBound).2
-        · obtain ⟨W, w1Impl, w2Impl⟩ := U (finsuppStrictBound, (σ false finsuppStrictBound).2) h0
-          filter_upwards [fromBlocksIdentity, (continuousAt_id.prodMk (addBound_2 _ _ (a false))).preimage_mem_nhds w1Impl,
+        by_cases c : (σ j argumentInProof_399).2 = (σ false argumentInProof_399).2
+        · obtain ⟨W, w1Impl, w2Impl⟩ := U (argumentInProof_399, (σ false argumentInProof_399).2) h0
+          filter_upwards [argumentInProof_473, (continuousAt_id.prodMk (addBound_2 _ _ (a false))).preimage_mem_nhds w1Impl,
             (continuousAt_id.prodMk (addBound_2 _ _ (a j))).preimage_mem_nhds (c ▸ w1Impl)] with w x y z
           exact iff_of_true (Prod.ext_iff.1 (w2Impl ⟨z, j, _, (B2Impl j _ (a j)).2 w (x j)⟩
             ⟨y, false, _, (B2Impl _ _ (a false)).2 w (x false)⟩ rfl)).2 c
         · exact (((addBound_2 _ _ (a j)).ne_iff_eventually_ne (addBound_2 _ _ (a false))).1 c).mono fun w x => iff_of_false x c
-    obtain ⟨s, s0, hs⟩ := Metric.mem_nhds_iff.1 (fromBlocksIdentity.and ev)
-    refine ⟨s, s0, _, (fin.inter_of_left {σ | ∀ j, (σ j finsuppStrictBound).2 = (σ false finsuppStrictBound).2}).image
+    obtain ⟨s, s0, hs⟩ := Metric.mem_nhds_iff.1 (argumentInProof_473.and ev)
+    refine ⟨s, s0, _, (fin.inter_of_left {σ | ∀ j, (σ j argumentInProof_399).2 = (σ false argumentInProof_399).2}).image
       fun σ w => (ι fun j => (σ j w).1, (σ false w).2), ?_, fun p ⟨v, a, c⟩ x => ?_⟩
     · rintro _ ⟨σ, ⟨a, c⟩, rfl⟩
       have analyticAtGtPolynomial := fun j w x => (B2Impl j _ (a j)).1 w ((hs x).1 j)

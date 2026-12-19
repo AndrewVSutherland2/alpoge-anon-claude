@@ -13,7 +13,7 @@ theorem existsAdjoinInductionMem {n : ℕ} {F : Type} [Field F] {A B : FlipCondi
   | add x y _ _ h h' => exact h.elim fun a h => h'.elim fun b h' => ⟨a + b, fun z e => by rw [add_mulVec, h z e, h' z e, add_smul]⟩
   | mul x y _ _ h h' => exact h.elim fun a h => h'.elim fun b h' => ⟨b * a, fun z e => by
       rw [← mulVec_mulVec, h' z e, mulVec_smul, h z e, smul_smul]⟩
-theorem padicNormPLtOne (logLeNatAbs : SpecialClosureComplexity.EncArrCondition) : PrimeLieCondition := fun D l hl g h2 auImpl h => by
+theorem padicNormPLtOne (argumentInProof_481 : SpecialClosureComplexity.EncArrCondition) : PrimeLieCondition := fun D l hl g h2 auImpl h => by
   have r1 := Padic.norm_p_lt_one (p := l)
   have tendstoGtAtTop : 0 < ‖(l : ℚ_[l])‖ := norm_pos_iff.2 (Nat.cast_ne_zero.2 hl.out.ne_zero)
   have b : rulesImpl ‖(l : ℚ_[l])‖ (g - 1) := fun i j => (h i j).1
@@ -25,7 +25,7 @@ theorem padicNormPLtOne (logLeNatAbs : SpecialClosureComplexity.EncArrCondition)
     induction k with
     | zero => exact fun x => by simp
     | succ k ih => exact pow_succ g k ▸ ih.mul auImpl.2
-  obtain ⟨⟨a, m⟩, k⟩ := logLeNatAbs D.n D.L l (g ^ l) ⟨_, D.mem⟩ ⟨⟨auImpl.1.pow l, hm l⟩, finrankEqSubmodule (b.int r1.le) l,
+  obtain ⟨⟨a, m⟩, k⟩ := argumentInProof_481 D.n D.L l (g ^ l) ⟨_, D.mem⟩ ⟨⟨auImpl.1.pow l, hm l⟩, finrankEqSubmodule (b.int r1.le) l,
     inv_pow' g l ▸ finrankEqSubmodule (fun i j => (h i j).2) l⟩
   obtain ⟨a1, -, a2⟩ := k a m
   have t := (aMemIntermediateField b tendstoGtAtTop.le r1.le l).1.add (b.smul l)

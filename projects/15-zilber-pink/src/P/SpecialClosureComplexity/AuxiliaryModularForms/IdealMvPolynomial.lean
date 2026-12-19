@@ -339,10 +339,10 @@ theorem mvPolynomialNeIsHomogeneous_5 [Fintype σ] [IsDomain R] (hxi : Function.
     apply Polynomial.natDegree_sum_le_of_forall_le
     intro i _
     exact (Polynomial.natDegree_monomial_le _).trans (Nat.lt_succ_iff.1 i.2)
-  have constantHImpl : Polynomial.aeval F g = 0 := by
+  have argumentInProof_140 : Polynomial.aeval F g = 0 := by
     simp only [g, map_sum, Polynomial.aeval_monomial, halg]
     exact hMvPolynomialIdentity_21
-  have hdvd : μ ∣ g := fractionalIdeal_5 ▸ minpoly.isIntegrallyClosed_dvd hint' constantHImpl
+  have hdvd : μ ∣ g := fractionalIdeal_5 ▸ minpoly.isIntegrallyClosed_dvd hint' argumentInProof_140
   have hPolynomialIdentity_32 : n ≤ ν := hn ▸ (Polynomial.natDegree_le_of_dvd hdvd hg0).trans hNatDegreeMapOfLeadingCoeffNeZero
   let a : ℕ → MvPolynomial σ ℂ := fun j => μ.coeff j
   let b : ℕ → MvPolynomial σ ℂ := fun j => homogeneousComponent (k * (n - j)) (a j)
@@ -467,8 +467,8 @@ theorem isDomainDom : IsIntegralElemCondition := by
     have h1 := (matrixInProof_954 A ev O hJt b (k * n) (k - l.length - 1 + 1) (aeval x N) hNV).1 l hO
     rw [((hJt.ord b).2 _ _ h1).2, mul_zero]
   obtain ⟨r, hr⟩ : ∃ r, r = (e + 1) * n := ⟨_, rfl⟩
-  let pts : A × ℕ → Fin (e + 1) → ℂ := fun q i => ev q.1 ((q.2 : ℂ) + 1) (x i)
-  let S : Finset (Fin (e + 1) → ℂ) := (T ×ˢ Finset.range (r + 1)).image pts
+  let argumentInProof_498 : A × ℕ → Fin (e + 1) → ℂ := fun q i => ev q.1 ((q.2 : ℂ) + 1) (x i)
+  let S : Finset (Fin (e + 1) → ℂ) := (T ×ˢ Finset.range (r + 1)).image argumentInProof_498
   have hTotalDegreeLeD : N.totalDegree = k * n := hHDvdAlgebraMap.totalDegree inlInr
   obtain ⟨Ψ, hXIdentity_4, hHahnSeries_3, hEncardUnionLe_3⟩ := toFinsuppInProof_4 (Fin (e + 1)) S N k r inlInr
     (by

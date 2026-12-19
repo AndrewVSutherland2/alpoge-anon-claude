@@ -23,7 +23,7 @@ theorem logCons (fderivInProof_19 : DepLamAllDepData) {y : Space N} (hy : y ≠ 
   have hprodImpl : 0 < detIdentity y ^ (n + 1) * (S / n) ^ n := lt_of_lt_of_le hV hle
   have ha : detIdentity y ^ (n + 1) ≠ 0 := fun h => by rw [h, zero_mul] at hprodImpl; exact lt_irrefl _ hprodImpl
   have hb : (S / n) ^ n ≠ 0 := fun h => by rw [h, mul_zero] at hprodImpl; exact lt_irrefl _ hprodImpl
-  have differentiableOnEqExp : Real.log g ≤ (n + 1) * Real.log (detIdentity y) + n * Real.log (S / n) := by
+  have argumentInProof_397 : Real.log g ≤ (n + 1) * Real.log (detIdentity y) + n * Real.log (S / n) := by
     have := Real.log_le_log hV hle
     rw [Real.log_mul ha hb, Real.log_pow, Real.log_pow] at this
     push_cast at this
@@ -82,10 +82,10 @@ theorem circleAverageLeN (formHeightImpl : SpaceContinuousOnCondition) (C : Cone
   · exact (continuousOn_finsetSum _ fun j _ => hcont j).circleIntegrable zero_le_one
   · rw [abs_one] at hz
     have hz1Impl : ‖z‖ = 1 := by simpa using hz
-    have hValueEqZero_22 := hXC z (hSphereMembership_2 hz)
+    have argumentInProof_423 := hXC z (hSphereMembership_2 hz)
     calc ∑ j, C.natDegreeIdentity δ φ (X z) (z • b z j) = ∑ j, C.natDegreeIdentity δ φ (X z) (b z j) := by
           refine Finset.sum_congr rfl fun j _ => ?_
-          rw [(hH (X z) hValueEqZero_22).2, (hH (X z) hValueEqZero_22).2, distBoundIdentity, hz1Impl, one_pow, one_mul]
+          rw [(hH (X z) argumentInProof_423).2, (hH (X z) argumentInProof_423).2, distBoundIdentity, hz1Impl, one_pow, one_mul]
       _ ≤ n := hs z hz
 
 end Arithmetic.Hyperbolic.CircleAverageFunSumCircleAverageTheory

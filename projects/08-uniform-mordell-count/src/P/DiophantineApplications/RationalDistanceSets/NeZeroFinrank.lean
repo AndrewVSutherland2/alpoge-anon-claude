@@ -95,7 +95,7 @@ theorem neZeroFinrank_2 : NumberFieldInjectiveCondition_3 := by
               (Finset.prod_nonneg fun v _ ↦ pow_nonneg (Real.iSup_nonneg fun _ ↦
                 apply_nonneg _ _) _)) _)
       _ = _ := by ring
-  have differentiableOnEqExp : ∑ k, logHeight (encardInProof_4 e x k) + M * log P ≤
+  have argumentInProof_397 : ∑ k, logHeight (encardInProof_4 e x k) + M * log P ≤
       M * (d * log 2 + logHeight u) + 3 * log S := by
     have hprodImpl : 0 < ∏ k, mulHeight (encardInProof_4 e x k) :=
       Finset.prod_pos fun k _ ↦ mulHeight_pos _

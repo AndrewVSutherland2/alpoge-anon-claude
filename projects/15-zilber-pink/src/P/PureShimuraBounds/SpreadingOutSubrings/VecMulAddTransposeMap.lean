@@ -85,7 +85,7 @@ theorem computableGtTail (g : submoduleCompletion F) (r1 : SubringMatrixConditio
     have := impAevalIff (tt (w i) (b i)) (s.up (j := 30) (by have := (hw i).1; omega))
     simp only [(hw i).2, single_one_vecMul] at this
     exact fun k => this (j, k)
-  obtain ⟨Y, y1Impl, y2⟩ : ∃ Y : FlipCondition N T.F, (of fun i j => ((P.c i * P.c j).trace : T.F)) * Y = 1 ∧ 𝓔 * (isKillingDistinct D.L μ.M)⁻¹ * 𝓔ᵀ = Y.map ψ := by
+  obtain ⟨Y, y1Impl, y2⟩ : ∃ Y : FlipCondition N T.F, (of fun i j => ((P.c i * P.c j).trace : T.F)) * Y = 1 ∧ 𝓔 * (killingMatrix D.L μ.M)⁻¹ * 𝓔ᵀ = Y.map ψ := by
     have u := mul_nonsing_inv (of fun i j => ((P.c i * P.c j).trace : T.F)) (Ne.isUnit fun z => (isUnit_det_of_left_inverse k1Impl).ne_zero
       (((congrArg ψ z).symm.trans (ψ.map_det _)).symm.trans (map_zero ψ)))
     exact ⟨_, u, left_inv_eq_right_inv k1Impl ((map_mul ψ.mapMatrix _ _).symm.trans ((congrArg _ u).trans (map_one _)))⟩
@@ -105,21 +105,21 @@ theorem computableGtTail (g : submoduleCompletion F) (r1 : SubringMatrixConditio
     exact this.trans (funext fun k => (Finset.sum_apply _ _ _).trans (Finset.sum_congr rfl fun u _ => congrArg _ (congrFun (rowIdentity_3 re _ _) k).symm))
   have univPiFinset : f = (X * Y * Xᵀ) (p, e) (p', e') := ψ.injective (by
     rw [hf, cardEqT, ← hp e, ← hp' e', t3Impl (p, e), t3Impl (p', e'), dotProduct_mulVec]
-    refine congrFun₂ (show X.map ψ * 𝓔 * (isKillingDistinct D.L μ.M)⁻¹ * (X.map ψ * 𝓔)ᵀ = (X * Y * Xᵀ).map ψ from ?_) (p, e) (p', e')
+    refine congrFun₂ (show X.map ψ * 𝓔 * (killingMatrix D.L μ.M)⁻¹ * (X.map ψ * 𝓔)ᵀ = (X * Y * Xᵀ).map ψ from ?_) (p, e) (p', e')
     simp only [Matrix.map_mul, transpose_map, ← y2, transpose_mul, Matrix.mul_assoc])
-  have ltOfLeOfNeSubAddCancel : SubmoduleMatrixCondition ℂ (s.mvPolynomialInProof_3 34) (inlEqPow m ξ) (ε f) := by
+  have argumentInProof_482 : SubmoduleMatrixCondition ℂ (s.mvPolynomialInProof_3 34) (inlEqPow m ξ) (ε f) := by
     convert aevalIdentity_145 r1 (fun q : Matrix (submoduleInProof_6 n) (submoduleInProof_6 n) ℂ × Matrix (submoduleInProof_6 n) (Fin N) ℂ × FlipCondition N ℂ => (q.1 * q.2.1 * q.2.2 * (q.1 * q.2.1)ᵀ) (p, e) (p', e'))
       (recInProof_6 (u := (of κ).map ε) (impAevalIff t1 ((s.succImpl 10).ge.trans s.up)) (recInProof_6 (impAevalIff rj (matrixInProof_54 33)) algebraMapTrace)) using 1
     refine (congrArg ε univPiFinset).trans (congrFun₂ (show (X * Y * Xᵀ).map ε = _ from ?_) _ _)
     simp only [hX, Matrix.map_mul, transpose_map]; rfl
   have powBoundInProof_10 : SubmoduleMatrixCondition ℂ (s.mvPolynomialInProof_3 35) (inlEqPow m ξ) (T.ev ξ Φ) := by
     rw [← he, ← mulLePow, map_mul η, map_pow η, he, hε, map_mul (T.ev ξ)]
-    have := aevalIdentity_145 r1 (fun q : ℂ × ℂ × ℂ => q.1 * (q.2.1 * q.2.2) ^ d) (recInProof_6 ltOfLeOfNeSubAddCancel (recInProof_6 (exactsInProof_3 (z := inlEqPow m ξ) (a.I 0))
+    have := aevalIdentity_145 r1 (fun q : ℂ × ℂ × ℂ => q.1 * (q.2.1 * q.2.2) ^ d) (recInProof_6 argumentInProof_482 (recInProof_6 (exactsInProof_3 (z := inlEqPow m ξ) (a.I 0))
       (impAevalIff (algebraMapAlgebraicNumbers_5 ms.1 (ms.2 a.I) ξ) (a1.trans s.up))))
     exact this
   have := mulIdentity.mk (ms.1.2.2.2.1.trans (matrixInProof_54 0))
   have := mulIdentity.mk (ms.1.2.2.2.2.1.trans (matrixInProof_54 0))
-  exact ⟨d, d1.trans ((matrixInProof_54 50).trans_eq hMulLeMulOfNonnegRightIdentity), Φ, d2, (((en 36 Φ).2 (s.succImpl 35 ▸ (en 35 Φ).1 ξ gp.1 powBoundInProof_10)).2.2.1 _ (subgroupEquivEval s _ _) d3 d2).imp fun _ q =>
+  exact ⟨d, d1.trans ((matrixInProof_54 50).trans_eq hMulLeMulOfNonnegRightIdentity), Φ, d2, (((en 36 Φ).2 (s.succImpl 35 ▸ (en 35 Φ).1 ξ gp.1 powBoundInProof_10)).2.2.1 _ (le_seq_of_le s _ _) d3 d2).imp fun _ q =>
     ⟨matrixInProof_46 q.1 ((s.succImpl 36).ge.trans (s.up.trans_eq hMulLeMulOfNonnegRightIdentity)), q.2⟩, d3, mulLePow⟩
 
 end PureShimuraBounds.C.SupMonoMaxSizeTheory

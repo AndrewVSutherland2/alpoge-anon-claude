@@ -36,7 +36,7 @@ theorem int (O : ValuationSubring K) (a : 𝓞 K) : (a : K) ∈ O := by
   obtain ⟨y, e⟩ := IsIntegrallyClosed.isIntegral_iff.1 (a.isIntegral_coe.tower_top : IsIntegral O (a : K))
   exact Set.mem_of_eq_of_mem e.symm y.2
 
-theorem zilberPinkConjectureEqToL {μ : Type} [Fintype μ] [DecidableEq μ] (O : ValuationSubring K) (A : Matrix μ μ K) (h : ∀ i j, A i j ∈ O) : A.det ∈ O := by
+theorem det_mem {μ : Type} [Fintype μ] [DecidableEq μ] (O : ValuationSubring K) (A : Matrix μ μ K) (h : ∀ i j, A i j ∈ O) : A.det ∈ O := by
   rw [Matrix.det_apply']
   exact sum_mem fun σ _ => mul_mem (intCast_mem _ _) (prod_mem fun i _ => h _ _)
 

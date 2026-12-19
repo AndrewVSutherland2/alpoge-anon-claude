@@ -184,8 +184,8 @@ lemma submoduleLam_3 (h : ValuationConditionValuationCondition O π) : ∀ (p : 
 end localInProof_3
 
 theorem localInProof_3 : ArithmeticCondition := by
-  intro L K _ _ _ p O O' π ω h differentiableOnEqExp
-  obtain ⟨t, c, y, hc, rfl⟩ := differentiableOnEqExp
+  intro L K _ _ _ p O O' π ω h argumentInProof_397
+  obtain ⟨t, c, y, hc, rfl⟩ := argumentInProof_397
   have hsh : localInProof_3.submoduleInProof_7 L O O' π p
       ((natDegreeIdentity L (fun a => c a / ∏ i, y a i) y : ⋀[K]^(p + 1) Ω[K⁄L]) :
         ExteriorAlgebra K Ω[K⁄L]) := by

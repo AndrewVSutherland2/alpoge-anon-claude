@@ -41,7 +41,7 @@ theorem botLtIdentity (D : Dt) : DenEqvCondition D D 1 1 := by
   exact ⟨one_pos, h, 1, h, mul_one _, mul_one _, fun i j => by constructor <;> (rw [one_apply]; split_ifs <;> simp)⟩
 
 theorem inlLeExp (ofNatCond : logHeightDistinct) (nb : mulIdentityEqMatrix) (ta : SubringMvPolynomialCondition_4) (div : SubalgebraIsTranscendenceBasis) (tor : TorsionPointsIsOfFinAddOrder) (gp : IsHomogeneousAevalCondition) (den : IsAlgClosedMvPolynomialCondition_2) (colIdentityIntegrableGt : CoprimeSubalgebraConditionCondition_2) (adjoinIffDetMatrix : ElimMvPolynomialCondition)
-    (powDvdIdeal : HeckeFrobenius.MBImpl.ForAllDataIsLocalRingCondition) : DynamicalSettingImpl := by
+    (powDvdIdeal : HeckeFrobenius.MBImpl.ForAllDataIsLocalRingCondition) : HeckeOrbitDenseModP := by
   intro D 𝔱 ρ C M T o m on M0 M3Impl is
   obtain ⟨K, d, x, _, d0, pxImpl, tendstoGtAtTop, h⟩ := ofNatCond D 𝔱 ρ C M T o m on M0 M3Impl is
   have r' : m.RationalPointInProof AlgebraicNumbersImpl x := fun i => mem_algebraicClosure_iff.2 ((Algebra.IsAlgebraic.isAlgebraic (⟨_, tendstoGtAtTop i⟩ : K)).algHom K.val)
@@ -78,13 +78,13 @@ theorem inlLeExp (ofNatCond : logHeightDistinct) (nb : mulIdentityEqMatrix) (ta 
     exact div_mem (r' _) (totalDegreeEqAeval r' _)
   obtain ⟨Δ', le, 𝒦, 𝒥, g, l⟩ := gp δ Δ grImpl fun j => ⟨matrixMapApply (dvd_mul_right M d) (h' j),
     div T m m v.V p _ _ _ x (cr j) ⟨pt, (f.fix.2 j).1.symm ▸ pt⟩⟩
-  have totalDegreeIffEval := den T m m v.V p κ κ r₀ r₀ G G R R cp x s δ Φ φ Δ' 𝒦 𝒥 f r' (fun η a => by
+  have argumentInProof_518 := den T m m v.V p κ κ r₀ r₀ G G R R cp x s δ Φ φ Δ' 𝒦 𝒥 f r' (fun η a => by
     obtain ⟨j, k⟩ := ((grImpl η).1 (le a)).1
     refine mvPolynomialIff (fun _ α c k ⟨_, i⟩ => ?_) _ (coprimeInProof hp (al j)) (.inl (al j)) η k η (Subgroup.mem_zpowers η)
     obtain ⟨x', e⟩ : matrixInProof_3.algebraicIndependentEqZero α c ∈ Set.range o.pr := o.im.1.ge (k.2.1.2 c i.1)
     exact e ▸ (colIdentity x').2 (existsValuationSubringAlgebraMap cp x')) g ixImpl fun j => ⟨(l j).1, powDvdIdeal T m v.V p G _ (l j).1 (l j).2⟩
   obtain ⟨t, rfl⟩ := (o.im.2 x y).1 (pxImpl.trans pyImpl.symm)
-  refine fun a va => totalDegreeIffEval a fun η k u u1 => ?_
+  refine fun a va => argumentInProof_518 a fun η k u u1 => ?_
   have := va η (le k) (u * t⁻¹) (by simp [u1, valuationEqOne_20 pt pt'])
   rwa [T.mvPolynomialNeAeval, mul_smul, inv_smul_smul] at this
 

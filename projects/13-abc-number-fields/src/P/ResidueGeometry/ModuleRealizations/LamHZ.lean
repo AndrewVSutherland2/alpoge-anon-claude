@@ -267,11 +267,11 @@ private theorem matrixIdentity_546 (hρ : BaseSubmoduleZModBotData ζ ρ κ) {A 
     (hvImpl : OrthonormalCondition (Matrix.of fun _ : Unit => v)) (q : Unit × Fin n → ℝ≥0) :
     ρ Z (Matrix.of fun _ : Unit => v) q = ρ E (Matrix.of fun _ : Unit => Sum.elim v 0) q := by
   let L : Matrix A (A ⊕ B) ℤ := Matrix.of fun α β => if β = .inl α then 1 else 0
-  have evalEqZero_3 : ∀ α ω, ∑ β, (L α β : ZMod (p ^ n)) * E β ω = Z α ω := fun α ω => by
+  have argumentInProof_464 : ∀ α ω, ∑ β, (L α β : ZMod (p ^ n)) * E β ω = Z α ω := fun α ω => by
     simp [L, hEZ]
-  have hZ' : IsUniformLocal fun ω α => ∑ β, (L α β : ZMod (p ^ n)) * E β ω := by simpa only [evalEqZero_3] using hZImpl
+  have hZ' : IsUniformLocal fun ω α => ∑ β, (L α β : ZMod (p ^ n)) * E β ω := by simpa only [argumentInProof_464] using hZImpl
   have h := hρ.pull E L (Matrix.of fun _ : Unit => v) q hE hZ' hvImpl
-  simp only [evalEqZero_3] at h
+  simp only [argumentInProof_464] at h
   rw [h]
   congr 1
   funext u β
@@ -444,7 +444,7 @@ theorem lamHZ_3 : LamGamCondition_4 := by
     have m₁ := mulIdentity_2 hξ.2 _ hY hka ⟨o, ho⟩
     have m₂ := mulIdentity_2 hAevalIffEval.2 _ hY' hka (Fin.last o)
     beta_reduce at m₁ m₂
-    have statement_eq_proof_type : ξ (Sum.elim Z V) (matrixInProof_393 a k s) (arithmeticAllDegreesForm_59 ⟨o, ho⟩ (elimInProof_120 (N + 1))) =
+    have argumentInProof_159 : ξ (Sum.elim Z V) (matrixInProof_393 a k s) (arithmeticAllDegreesForm_59 ⟨o, ho⟩ (elimInProof_120 (N + 1))) =
         finiteIndexInProof (fun α ω => ResidueGeometry.lowDigits p (o + 1) (Sum.elim Z V α ω)) (matrixInProof_393 a k s)
           (arithmeticAllDegreesForm_59 (Fin.last o) (elimInProof_120 (N + 1))) := by
       rw [m₁, m₂]
@@ -505,7 +505,7 @@ theorem lamHZ_3 : LamGamCondition_4 := by
         exact (coreInProof_95 o ho ξ finiteIndexInProof hξ hAevalIffEval (Sum.elim Z V)
             (Matrix.of fun _ : Unit => matrixInProof_184 k s (i, j)) hY
           (matrixGt_28 _ (.inr (i, j)) (by simp [matrixInProof_184])) leaf).symm
-    rw [statement_eq_proof_type] at d₁
+    rw [argumentInProof_159] at d₁
     set x := ξ Z (Matrix.of fun _ : Unit => arithmeticAllDegreesForm_48 a k s) (Pi.single ((), ⟨o, ho⟩) 1)
     set x' := finiteIndexInProof (fun α ω => ResidueGeometry.lowDigits p (o + 1) (Z α ω))
         (Matrix.of fun _ : Unit => arithmeticAllDegreesForm_48 a k s)

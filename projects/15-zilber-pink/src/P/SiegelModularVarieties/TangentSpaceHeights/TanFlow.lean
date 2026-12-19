@@ -100,12 +100,12 @@ theorem SubmoduleParSubalgebraMatrixBindData.subalgebraSubring (L : SubmodulePar
     · have := (V.valuation_le_one_iff _).2 ((hV _).2 ((hb o).2 c'))
       rwa [L.elimCard_2, map_div₀, div_le_one₀ (zero_lt_iff.2 ((map_ne_zero _).2 (L.algebraMapDistinct_6.1 (hb o).1)))] at this
 
-theorem SubmoduleParSubalgebraMatrixBindData.fin (L : SubmoduleParSubalgebraMatrixBindData D T 𝒟) (hD : D.SubringLamCondition) [Nonempty (toLexInProof g M)] (h0 : submoduleField) (tanInProof : SubfieldDerivationCondition) (algebraicIndependentIdentity : SubfieldMatrixCondition_2) (flow : UltrafilterSubfieldCondition)
+theorem SubmoduleParSubalgebraMatrixBindData.fin (L : SubmoduleParSubalgebraMatrixBindData D T 𝒟) (hD : D.SubringLamCondition) [Nonempty (toLexInProof g M)] (h0 : submoduleField) (tanInProof : SubfieldDerivationCondition) (argumentInProof_448 : SubfieldMatrixCondition_2) (flow : UltrafilterSubfieldCondition)
     (tan : UltrafilterDerivationCondition_3 g M) (K : Subfield ℂ) (hK : ∀ a ∈ K, germFilter S.𝒰 (fun _ => a) ∈ D.k₀)
     (h : ∀ m (Δ : Pt (g + r)) (Z : Pt r), Δ.IsSymm → rankLeMinpoly Δ = 0 → Z.IsSymm → (∀ f : MvPolynomial (elimAddCases g r M ⊕ X) K,
       (∀ m, aeval (genIdentity D.c₀ D.e (T m)) f = 0) → ∀ᶠ s in 𝓝 (0 : ℂ), aeval (genIdentity D.c₀ D.e (constantCoeffEqAlgebraMap (T m) Δ Z s)) f = 0) →
       ∀ j, ∀ᶠ s in 𝓝 (0 : ℂ), genIdentity D.c₀ D.e (constantCoeffEqAlgebraMap (T m) Δ Z s) j = genIdentity D.c₀ D.e (T m) j) : False := by
-  obtain ⟨δ, ⟨j, hj⟩, h1, h2⟩ := hD.sMemEval h0 tanInProof algebraicIndependentIdentity
+  obtain ⟨δ, ⟨j, hj⟩, h1, h2⟩ := hD.sMemEval h0 tanInProof argumentInProof_448
   obtain ⟨Δ, G⟩ := L.degreeEqValuation tan δ
   obtain ⟨Z, hZImpl, tr, ev⟩ := L.aevalIff_8 G flow K hK h1 h2
   have := germFilterIdentity (d := 0) (tr j) (ev.mono fun m hm => (hasDerivAt_const _ _).congr_of_eventuallyEq

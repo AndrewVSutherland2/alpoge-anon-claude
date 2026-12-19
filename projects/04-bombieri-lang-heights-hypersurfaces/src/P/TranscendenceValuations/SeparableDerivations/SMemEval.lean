@@ -39,7 +39,7 @@ theorem optionEquivLeftEqZero {V : Submodule F K} {X : K} {l W : ℕ} (hW : 0 < 
 theorem sMemEval (Φ : ℕ → Submodule F K) {V G : Submodule F K} {I : Type} {X E L : I → K} {a : K} {p q m W r N : ℕ}
     (step : ∀ i ρ w c, (∀ v ∈ V ^ (c + p), ρ * v ∈ Φ w) → ∀ v ∈ V ^ c, ρ * E i * L i * X i ^ p * v ∈ Φ (w + q)) (hLNonneg : ∀ i, L i ≠ 0)
     (hg : ∀ i, ∀ f ∈ G, X i / L i ^ m * f ∈ V) (ha : ∀ i, ∃ u ∈ V ^ r, a * X i ^ r = E i ^ W * u)
-    (evalEqFderiv : V ^ (p * (m * W) + W + r * m + N) ≤ span F (range (X ^ (p * (m * W) + W + r * m))) * V ^ N) (h0 : V ^ (p * (m * W) + W + r * m + N) ≤ Φ 0) (J : ℕ) :
+    (argumentInProof_463 : V ^ (p * (m * W) + W + r * m + N) ≤ span F (range (X ^ (p * (m * W) + W + r * m))) * V ^ N) (h0 : V ^ (p * (m * W) + W + r * m + N) ≤ Φ 0) (J : ℕ) :
     ∀ f ∈ G ^ (W * J), ∀ v ∈ V ^ (p * (m * W) + W + r * m + N), a ^ (m * J) * f * v ∈ Φ (q * m * W * J) := by
   have it : ∀ i ρ w k c, (∀ v ∈ V ^ (c + p * k), ρ * v ∈ Φ w) → ∀ v ∈ V ^ c, ρ * (E i * L i * X i ^ p) ^ k * v ∈ Φ (w + q * k) := fun i ρ w k => by
     induction k with
@@ -60,7 +60,7 @@ theorem sMemEval (Φ : ℕ → Submodule F K) {V G : Submodule F K} {I : Type} {
     intro f hf v hvImpl
     rw [mul_add, mul_one, pow_add] at hf
     refine Submodule.mul_induction_on hf (fun f hf f' hf' => ?_) fun x y hx hy => by rw [mul_add _ x, add_mul]; exact add_mem hx hy
-    refine Submodule.mul_induction_on (evalEqFderiv hvImpl) (fun t ht n hn => ?_) fun x y hx hy => by rw [mul_add _ x]; exact add_mem hx hy
+    refine Submodule.mul_induction_on (argumentInProof_463 hvImpl) (fun t ht n hn => ?_) fun x y hx hy => by rw [mul_add _ x]; exact add_mem hx hy
     rw [mul_comm t, ← mul_assoc]
     refine (span_le (p := (Φ _).comap (LinearMap.mulLeft F _))).2 ?_ ht
     rintro _ ⟨i, rfl⟩

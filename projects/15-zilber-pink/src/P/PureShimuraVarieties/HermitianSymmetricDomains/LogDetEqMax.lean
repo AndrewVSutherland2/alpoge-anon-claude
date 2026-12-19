@@ -55,7 +55,7 @@ theorem mvPowerSeriesDvdDiagonal {κ : Type} [Fintype κ] {θ : MatrixMvPolynomi
     (q : Q.IsHomogeneous k) : eval (θ x) Q = θ x i ^ k * eval (totalDegreeEqAeval θ i x) Q :=
   (congrArg (eval · Q) (show θ x = θ x i • totalDegreeEqAeval θ i x from _root_.funext fun _ => (mul_div_cancel₀ _ n).symm)).trans (RelAevalAllRelData.mvPolynomialIdentity_2 q _ _)
 
-theorem mvPolynomialIdentity_87 (valueEqZero_48 : ContainsSpecialLinearCondition_2) (c : MatrixIsOpenConvexIsConnectedData D) (b : ContainsSpecialLinearImpl D) {w r Δ g e : ℕ} {z : MatrixMvPolynomialCondition D.n ℝ → Fin r → ℂ} (E : RankMatrixCondition D M w z Δ) (instMaxInProof_2 : ∀ y ∈ D.X, z y ≠ 0)
+theorem mvPolynomialIdentity_87 (valueEqZero_48 : ContainsSpecialLinearCondition_2) (c : MatrixIsOpenConvexIsConnectedData D) (b : HasNonscalarCommutant D) {w r Δ g e : ℕ} {z : MatrixMvPolynomialCondition D.n ℝ → Fin r → ℂ} (E : RankMatrixCondition D M w z Δ) (instMaxInProof_2 : ∀ y ∈ D.X, z y ≠ 0)
     {A : Set _} {B : ℝ} (starIdentity_2 : SubringLamCondition_2 D M (2 * w) A) (hA : ∀ y ∈ A, D.sd y = 0 ∧ CardCondition B (z y)) {κ ι : Type} [Fintype κ] {θ : MatrixMvPolynomialCondition D.n ℝ → κ → ℂ}
     (wt : mvPolynomialInProof_2.submoduleInProof_3 D M θ k) (al : ∀ x, D.FiniteDimensionalStarCondition x → ∃ i, θ x i ≠ 0 ∧ ∀ j, IsAlgebraicSubringCondition (totalDegreeEqAeval θ i x j)) {G : ι → MatrixMvPolynomialCondition D.n ℝ → ℂ} (g1 : ∀ J, D.subringInProof_4 M g (G J))
     (g2 : ∀ y ∈ D.X, ∃ J, G J y ≠ 0) (continuousLinearMapInProof : ∀ x, D.FiniteDimensionalStarCondition x → ∀ I J, IsAlgebraicSubringCondition (G I x / G J x)) (mvPolynomialAddBound : w + g = k * e) :
@@ -115,7 +115,7 @@ theorem mvPolynomialIdentity_87 (valueEqZero_48 : ContainsSpecialLinearCondition
 theorem logDetEqMax (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (mkHu : F.CardMvPolynomialCondition) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (wo : MonodromyFramework.SubringMatrixCondition) (disjointCen : AdelicGaloisAction.SubringPderivDivisibilityCondition) (pc : AdelicGaloisAction.submoduleInProof_14) (hk : AdelicGaloisAction.YPairCondition) (valueEqZero_48 : ContainsSpecialLinearCondition_2) (S : EvenAevalIdentityValuationData) : ContainsSpecialLinearSpanCondition S :=
   fun D M w r z Δ A B b E sp starIdentity_2 hA => by
   generalize S.C D = C
-  obtain ⟨-, p, d, finsuppStrictBound, -⟩ := E.pos
+  obtain ⟨-, p, d, argumentInProof_399, -⟩ := E.pos
   obtain ⟨c, -⟩ := addBound_2 D
   have addBound_3 := connectedComponentInSubsetReplace lieInProof_3 lieInProof_6 continuousContinuous comapIdentityConnectedComponentIn
   have wz := AdelicGaloisAction.Ab.injInd lieInProof_3 lieInProof_6 addBound_3
@@ -128,7 +128,7 @@ theorem logDetEqMax (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2)
     fun i n => ⟨n, HeckeWronskians.P.castPosDenPos a2 lieClosure mkHu pc hk p d h ((canonicalHeights D 1).2 1 (canonicalHeightsMulNonneg (D.subMembership 1).one_mem)) i⟩
   have isHomogeneousIdentity : ∀ i, D.subringInProof_4 M (k + 1) fun y => C.θ M y i := fun i =>
     mul_one (k + 1) ▸ (wt.2 1 _).2 ⟨X i, isHomogeneous_X ℂ i, fun y _ => (eval_X i).symm⟩
-  refine ⟨finsuppStrictBound, fun f => idealIffSubmodule sp, w * (1 + k * (c.N + 1)), mvPolynomialIdentity_87 valueEqZero_48 c b E (fun y hy n => ?_) starIdentity_2 hA wt al
+  refine ⟨argumentInProof_399, fun f => idealIffSubmodule sp, w * (1 + k * (c.N + 1)), mvPolynomialIdentity_87 valueEqZero_48 c b E (fun y hy n => ?_) starIdentity_2 hA wt al
     (G := fun (J : Fin (c.N + 1) → _) y => AdelicGaloisAction.pderivDivisibility c (fun i x => C.θ M x (J i)) y ^ (k * w))
     (fun J => subringGtPow (wo D c M _ (fun i x => C.θ M x (J i)) fun i => isHomogeneousIdentity _) _) (fun y hy => ?_) (fun x h I J => ?_) (by ring)⟩
   · obtain ⟨J, hJImpl⟩ := E.imm β hβ y hy

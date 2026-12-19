@@ -20,7 +20,7 @@ theorem closedInProof_8 {P κ : Type} {Y : Set P} {θ : P → κ → ℂ} {R : �
     funext fun p => ?_⟩
   rw [eval_map, eval₂_rename, aeval_def]
   exact congrArg (F.eval₂ _ ·) (funext (Sum.rec (·.elim0) fun _ => rfl))
-theorem modExistsDim (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieCanonicalHeightsAddBoundGraphData) (t : BaseVarSubMembershipCondition) (l1 : LieMinpolyIdentityCondition) (am : IsAlgClosedSubmoduleCondition) (fx : SiegelOptimalBounds.subgroupRingAut) (p1 : SiegelModularVarieties.IntegralClosureBounds.colIdentityMemValuationSubring) (finrankEqSubmodule : PureShimuraBounds.U.submoduleBinaryPolynomial) (mapDomainEqDegree : MatrixUnivCondition) (lm : BaseMatrixCondition) (pxImpl : MatrixSubmoduleCondition_12)
+theorem modExistsDim (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieCanonicalHeightsAddBoundGraphData) (t : BaseVarSubMembershipCondition) (l1 : LieMinpolyIdentityCondition) (am : IsAlgClosedSubmoduleCondition) (fx : SiegelOptimalBounds.subgroupRingAut) (p1 : SiegelModularVarieties.IntegralClosureBounds.colIdentityMemValuationSubring) (finrankEqSubmodule : PureShimuraBounds.U.submoduleBinaryPolynomial) (argumentInProof_483 : MatrixUnivCondition) (lm : BaseMatrixCondition) (pxImpl : MatrixSubmoduleCondition_12)
     (grpOverEqSpan : hImageDisjoint) (S : EvenAevalIdentityValuationData) (zp : BallCondition S) : MatrixMonotoneCondition S := fun g r M B h => by
   obtain ⟨𝒯, finsuppAntidiagIffDegree⟩ := h.mod
   obtain ⟨b₀, d⟩ := existsDim_4 fx finsuppAntidiagIffDegree (top a t l1 h)
@@ -39,21 +39,21 @@ theorem modExistsDim (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieCanonica
     obtain ⟨𝒟, ε, -, q⟩ := MixedSiegelBounds.BaseSubalgebraCondition.matrixGt_7 a.l.extInProof_3 (a.b.extInProof_2 _ _ _ c hMinpolyIdentityPar valuationLtOne) minpolyIdentity
     have u : isHomogeneousIdentity (intermediateFieldIdentity (B := B') 𝒟.θ ((S.C B'.D).θ (M * M₀))) = isHomogeneousIdentity (intermediateFieldIdentity (OptimalSubvarieties.co (M * M₀)) ((S.C B'.D).θ (M * M₀))) :=
       OptimalSubvarieties.matrixInProof_45.formsEqEvalIff (ε.prodCongr (.refl _)) (fun x i => congrArg (· * (S.C B'.D).θ (M * M₀) x.2 i.2) (q x.1 i.1)) _
-    replace z : SiegelModularVarieties.F.ClosedConditionCondition_2 (B'.X (r * j)) (isHomogeneousIdentity (intermediateFieldIdentity 𝒟.θ ((S.C B'.D).θ (M * M₀)))) (subMembershipSubalgebra (M * M₀) ⊥) := z (r * j) ⊥ 𝒟 maxLeMaxRightMap B'
+    replace z : SiegelModularVarieties.F.OptFinite (B'.X (r * j)) (isHomogeneousIdentity (intermediateFieldIdentity 𝒟.θ ((S.C B'.D).θ (M * M₀)))) (subMembershipSubalgebra (M * M₀) ⊥) := z (r * j) ⊥ 𝒟 maxLeMaxRightMap B'
     rw [u] at z
     obtain ⟨hModelMod, modelInProof_6⟩ := h'.mod
     obtain ⟨hPartialSups, measurableGtMvPolynomial⟩ := MvPolynomialSubgroupCondition_13.xLePow_6 finsuppAntidiagIffDegree j
     obtain ⟨x1, x2Impl⟩ := pxImpl g r j B B' e p M _ _ _ _ _ (dvd_mul_right M M₀) h h'
     refine ⟨_, _, x1, fun R => ?_⟩
     choose! ω o using fun 𝒢 (i : MatrixAttributeFromColsData R 𝒢) => existsExistsDimImage (subMembershipSubalgebra := SubmoduleSubmoduleRangeCondition e M) fx measurableGtMvPolynomial (((submoduleMatrixBiUnion fx modelInProof_6 z
-      ((mapDomainEqDegree g r j B B' e p M _ _ _ _ _ (dvd_mul_right M M₀) h h').1 _ (closedInProof_8 i))).image (totalDegreeIffEval e M)).subset fun W w =>
+      ((argumentInProof_483 g r j B B' e p M _ _ _ _ _ (dvd_mul_right M M₀) h h').1 _ (closedInProof_8 i))).image (totalDegreeIffEval e M)).subset fun W w =>
         (x2Impl _ W (closedInProof_8 i) w).imp fun _ v => ⟨v.1, v.2.symm⟩)
     obtain ⟨s, -, v⟩ := OptimalSubvarieties.matrixInProof_45.box (Fin 0 ⊕ (Fin j → OptimalSubvarieties.elimAddCases g r M × Fin ((S.C B.D).r M))) R
     obtain ⟨c, l⟩ := (s.finite_toSet.finite_subsets.image ω).bddAbove
     exact ⟨c, fun 𝒢 i => monoModel (o 𝒢 i) (l ⟨𝒢, fun F m => v F ⟨(p1 _ F R _ (i F m).1).1, fun μ => by
       exact_mod_cast (p1 _ F R _ (i F m).1).2 μ⟩, rfl⟩)⟩
   choose setInProof_3 hEqInProof_40 k c k' using k
-  obtain ⟨b, b1Impl, b2Impl, b3Impl, b4Impl⟩ : ∃ b, PureShimuraBounds.ContainsSpecialLinearImpl b ∧ Fintype.card (OptimalSubvarieties.elimAddCases g r M × Fin ((S.C B.D).r M)) ≤ b ∧ b₀ ≤ b ∧ (g + r) ^ 2 + B.E.n ≤ b :=
+  obtain ⟨b, b1Impl, b2Impl, b3Impl, b4Impl⟩ : ∃ b, PureShimuraBounds.IsLarge b ∧ Fintype.card (OptimalSubvarieties.elimAddCases g r M × Fin ((S.C B.D).r M)) ≤ b ∧ b₀ ≤ b ∧ (g + r) ^ 2 + B.E.n ≤ b :=
     (((Filter.eventually_ge_atTop 65536).and ((Filter.eventually_ge_atTop _).and ((Filter.eventually_ge_atTop _).and
       (Filter.eventually_ge_atTop _))))).exists
   obtain ⟨C, c1, c2⟩ : ∃ C : ℕ → ℕ, Monotone C ∧ ∀ R j, j ≤ R → c j R ≤ C R := ⟨_, (partialSups fun R => partialSups (c · R) R).monotone,

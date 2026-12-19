@@ -12,7 +12,7 @@ namespace Arithmetic.DivisorialModels
 open AbcStatement NumberField Height MvPolynomial Module Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives Arithmetic.V.EffectiveLogDerivatives.HeightTransferImpl
 open Arithmetic.V.SchemeSetting Arithmetic.CompleteVarieties Arithmetic.ExplicitHeights Real
 
-namespace LiftLangCondition_4
+namespace LiftFormHeightOfPlaceSum
 
 variable {F : Type} [Field F] [NumberField F]
 
@@ -98,23 +98,23 @@ theorem supportGt_4 (hC : PairForm.PairNumberFieldCondition) (P : Pair) (y : Fin
     exact ite_eq_right_of_eq_false _ _ (eq_false fun ⟨v, hvImpl, hm⟩ => hn ⟨v, hm, hvImpl.symm⟩)
 
 omit [NumberField F] in
-theorem aevalIdentity_40 {G : ℕ → ℕ} (hG : ValuationCondition G) (hS : SizeCalculus.ModelCondition G) {g : ℕ} {P : Pair}
+theorem aevalIdentity_40 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hS : SizeCalculus.ModelCondition G) {g : ℕ} {P : Pair}
     {T : Fin P.n → Fin (P.M + 1)} (hP : AlgebraicIndependentAlgOfSize g P T) {z : PointImpl P.K F}
     (hz : AlgOfSizeCondition (G (G g)) (P.x ∘ T) z) : ∃ j, aeval (z.val ∘ P.x) (P.g j) ≠ 0 := by
   obtain ⟨j, hj⟩ := P.proper
   refine ⟨j, ?_⟩
-  have hg : g ≤ G (G g) := (hG.valuationStrictBound_2 g).le.trans (hG.valuationStrictBound_2 (G g)).le
+  have hg : g ≤ G (G g) := (hG.lt_apply g).le.trans (hG.lt_apply (G g)).le
   have hx : ∀ b, P.x b ∈ z.A := fun b => hz _ (LiftCondition_4.algOfSize hg (hP.2.2.1 b))
   have hq : QuotOfSize g P.x (aeval P.x (P.g j)) :=
     ⟨P.g j, 1, hP.2.2.2 j, ⟨by simp, by simp [MvPolynomial.support_one, Nat.one_le_two_pow]⟩, by simp, by simp⟩
   have ha : AlgOfSize (G g) (P.x ∘ T) (aeval P.x (P.g j)) :=
     (hS.2.1 ⟨P.K, Fin P.n, P.x ∘ T, hP.2.1⟩ g (Fin (P.M + 1))).1 P.x _ hP.2.2.1 hq
   have := (LiftCondition_4.valuationNeZero hG hS hP.2.1 hz ha hj).2.2.2
-  rwa [(LiftLangCondition.mvPolynomialIdentity_16 z P.x hx (P.g j)).2] at this
+  rwa [(LiftFormValueInequality.mvPolynomialIdentity_16 z P.x hx (P.g j)).2] at this
 
-end LiftLangCondition_4
+end LiftFormHeightOfPlaceSum
 
-namespace LiftLangCondition_4
+namespace LiftFormHeightOfPlaceSum
 
 theorem subgroupIffMatrix {G G' : ℕ → ℕ} (hL : Lift G G') (g : ℕ) :
     g ≤ G^[3] g ∧ G (G^[3] g) ≤ G' g ∧ 2 * (g + 1) * G g ≤ G^[3] g ∧ 2 * (g + 1) * g ≤ G' g ∧
@@ -124,24 +124,24 @@ theorem subgroupIffMatrix {G G' : ℕ → ℕ} (hL : Lift G G') (g : ℕ) :
     have := hG.addBound_4 g
     simp only [Function.iterate_one]
     omega
-  have a2 : g + 1 ≤ G^[1] g := hG.addLeMax 1 g
-  have a3 : 2 * (g + 1) ≤ G^[2] g := hG.mulLeMax a1 a2
+  have a2 : g + 1 ≤ G^[1] g := hG.add_le_iterate 1 g
+  have a3 : 2 * (g + 1) ≤ G^[2] g := hG.mul_le_iterate_succ a1 a2
   have a4Impl : G g ≤ G^[2] g := hG.up (i := 1) (by simp) (by norm_num)
-  have ackBound_2 : g ≤ G^[2] g := hG.bLePow 2 g
+  have ackBound_2 : g ≤ G^[2] g := hG.le_iterate 2 g
   have b1Impl : G (G^[3] g) ≤ G^[4] g := (Function.iterate_succ_apply' G 3 g).ge
-  have b2Impl : (G (G^[3] g)).factorial ≤ G^[5] g := hG.factorialLeExp b1Impl
+  have b2Impl : (G (G^[3] g)).factorial ≤ G^[5] g := hG.factorial_le_iterate_succ b1Impl
   have b3Impl : 2 ≤ G^[5] g := hG.up a1 (by norm_num)
-  have b4Impl : 2 * (G (G^[3] g)).factorial ≤ G^[6] g := hG.mulLeMax b3Impl b2Impl
+  have b4Impl : 2 * (G (G^[3] g)).factorial ≤ G^[6] g := hG.mul_le_iterate_succ b3Impl b2Impl
   have pointSubmoduleLePow : 1 ≤ G^[6] g := hG.up (le_trans (by norm_num : 1 ≤ 2) a1) (by norm_num)
-  exact ⟨hG.bLePow 3 g, hL.le b1Impl (by norm_num), hG.mulLeMax a3 a4Impl, hL.le (hG.mulLeMax a3 ackBound_2) (by norm_num),
+  exact ⟨hG.le_iterate 3 g, hL.le b1Impl (by norm_num), hG.mul_le_iterate_succ a3 a4Impl, hL.le (hG.mul_le_iterate_succ a3 ackBound_2) (by norm_num),
     hL.le (i := 1) (by simp) (by norm_num), hL.le (i := 2) (Function.iterate_succ_apply' G 1 g).ge (by norm_num),
-    hL.le (hG.add_memInProof b4Impl pointSubmoduleLePow) (by norm_num)⟩
+    hL.le (hG.add_le_iterate_succ b4Impl pointSubmoduleLePow) (by norm_num)⟩
 
-end LiftLangCondition_4
+end LiftFormHeightOfPlaceSum
 
-open LiftLangCondition_4 in
-theorem errInProof_5 : LiftLangCondition_4 := by
-  intro hPL hC G G' hL hS errInProof_14 analyticAtInProof_74 e err flatAlgebraMap g P T m k N f distCone hD hf rEqZero F _ _ z hz
+open LiftFormHeightOfPlaceSum in
+theorem errInProof_5 : LiftFormHeightOfPlaceSum := by
+  intro hPL hC G G' hL hS errInProof_14 analyticAtInProof_74 e err flatAlgebraMap g P T m k N f distCone hD hf argumentInProof_438 F _ _ z hz
   have hG := hL.1
   obtain ⟨hg1, hLeAddLeftIdentity_3, hc1, hc2Impl, hFInProof, hHvalid, hfac⟩ := subgroupIffMatrix hL g
   generalize G^[3] g = g₁ at hg1 hLeAddLeftIdentity_3 hc1 hfac
@@ -149,7 +149,7 @@ theorem errInProof_5 : LiftLangCondition_4 := by
   have hzAImpl : ∀ {l : ℕ}, l ≤ G' g → AlgOfSizeCondition l (P.x ∘ T) z := fun hl =>
     LiftCondition_4.liftCondition_20 (hl.trans (Nat.le_add_left _ _)) hz
   have hIteEqRightOfEqFalse : QuotOfSizeMatrixDetCondition g₁ P T m k f :=
-    ⟨LiftLangCondition.boundedDegree_9 hg1 distCone.1, distCone.2.1.trans hg1, fun i => LiftLangCondition.quotOfSize hg1 (distCone.2.2 i)⟩
+    ⟨LiftFormValueInequality.boundedDegree_9 hg1 distCone.1, distCone.2.1.trans hg1, fun i => LiftFormValueInequality.quotOfSize hg1 (distCone.2.2 i)⟩
   have hd : (0 : ℝ) < finrank ℚ F := by exact_mod_cast finrank_pos
   set a1 : Place F → ℝ := fun w => Real.log (⨆ i, w.norm (z.val (f i)))
   set a2 : Place F → ℝ := fun w => Real.log (⨆ b, w.norm (z.val (P.x b)))
@@ -159,7 +159,7 @@ theorem errInProof_5 : LiftLangCondition_4 := by
   set B : Place F → ℝ := fun w => Real.log (w.bound (factorial (G g₁)))
   have hloc : ∀ w : Place F, ∃ u, OrthonormalCondition (G g₁) P T u ∧ a1 w - k * a2 w ≤
       m * (Real.log (w.norm (z.val (P.matrixDet u))) - normNormFinrank w (z.val ∘ u) + mt w) + B w +
-        c w / ((g₁ : ℝ) + 1) := fun w => analyticAtInProof_74 g₁ P T m k N f hIteEqRightOfEqFalse hD hf rEqZero F z w (hzAImpl hLeAddLeftIdentity_3)
+        c w / ((g₁ : ℝ) + 1) := fun w => analyticAtInProof_74 g₁ P T m k N f hIteEqRightOfEqFalse hD hf argumentInProof_438 F z w (hzAImpl hLeAddLeftIdentity_3)
   obtain ⟨-, hPowEqBy_16⟩ := errInProof_14 g P T m k N f distCone hD
   obtain ⟨hcf, hcs⟩ := hPowEqBy_16 F z (hzAImpl hFInProof)
   have hcs' : ∑ᶠ w, c w ≤ G g * (finrank ℚ F + logHeight (z.val ∘ P.x)) := hcs
@@ -171,7 +171,7 @@ theorem errInProof_5 : LiftLangCondition_4 := by
   have hX : 0 ≤ logHeight (z.val ∘ P.x) := by
     refine LiftCondition_4.logHeightNonneg hPL _ 0 ?_
     show z.val (P.x 0) = 1
-    rw [P.x_zero, LiftLangCondition.pointEq z (one_mem _)]
+    rw [P.x_zero, LiftFormValueInequality.pointEq z (one_mem _)]
     exact map_one z.φ
   set S := a1.support ∪ a2.support ∪ c.support ∪ mt.support ∪ B.support with hSd
   have hSfLeMul : S.Finite := (((ha1Impl.1.union ha2Impl.1).union hcf).union hSupportEqSupportGt).union hBf
@@ -201,7 +201,7 @@ theorem errInProof_5 : LiftLangCondition_4 := by
     nlinarith
   have ha0 : 0 ≤ (G g : ℝ) / (g₁ + 1) := by positivity
   have hgp : (1 : ℝ) ≤ G' g := by
-    have := (hG.valuationStrictBound_2 g).trans_le hFInProof
+    have := (hG.lt_apply g).trans_le hFInProof
     exact_mod_cast (Nat.one_le_iff_ne_zero.mpr (by omega))
   have hExpBound_9 : 1 / (2 * ((g : ℝ) + 1)) ≤ 1 := by
     rw [div_le_one (by positivity)]
@@ -232,7 +232,7 @@ theorem errInProof_5 : LiftLangCondition_4 := by
         rw [hm0, zero_mul, zero_add] at hw
         exact hw
     rw [Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.sum_div, e1, e2, e5] at hsum
-    have differentiableOnEqExp : Real.log ((G g₁).factorial : ℝ) ≤ (G g₁).factorial := by
+    have argumentInProof_397 : Real.log ((G g₁).factorial : ℝ) ≤ (G g₁).factorial := by
       have := Real.log_le_sub_one_of_pos (x := ((G g₁).factorial : ℝ)) (by positivity)
       linarith
     have hFactorialIdentity_16 : 2 * ((G g₁).factorial : ℝ) + 1 ≤ G' g := by exact_mod_cast hfac
@@ -253,7 +253,7 @@ theorem errInProof_5 : LiftLangCondition_4 := by
   ·
     have hM1 : (1 : ℝ) ≤ m := by exact_mod_cast hmpos
     have hM : (0 : ℝ) < m := by linarith
-    rcases flatAlgebraMap (G' g) P T (LiftLangCondition.boundedDegree_9 ((hG.valuationStrictBound_2 g).le.trans hFInProof) distCone.1) hD F z
+    rcases flatAlgebraMap (G' g) P T (LiftFormValueInequality.boundedDegree_9 ((hG.lt_apply g).le.trans hFInProof) distCone.1) hD F z
       (LiftCondition_4.liftCondition_20 (Nat.le_add_right _ _) hz) with hex | hfsImpl
     · exact Or.inl hex
     right

@@ -32,8 +32,8 @@ def AckCondition_16 : Prop :=
 
 theorem ackGt_25 (hA : AckCondition_16) {r : ℕ} {M₁ : ℕ → ℕ → ℕ}
     {C₁ : ℕ → ℕ → ℕ → ℕ → ℕ} {L₁ L₂ R : ℕ → ℕ} {N δ : ℕ → ℕ → ℕ} {b : ℕ → ℕ → ℝ}
-    (hθ : MatrixSiegelCondition_21 M₁ C₁) (hP : ArithmeticAbelianHeightsCondition_34 L₁ N) (hT : ArithmeticAbelianHeightsCondition_62 L₂ δ b)
-    (hR : ∀ g, 0 < R g) (hC : ∀ (g M : ℕ) (hM : 0 < M), R g ∣ M → MatrixSiegelCondition_10 g M hM)
+    (hθ : ThetaNullHeightBoundWith M₁ C₁) (hP : ArithmeticAbelianHeightsCondition_34 L₁ N) (hT : ArithmeticAbelianHeightsCondition_62 L₂ δ b)
+    (hR : ∀ g, 0 < R g) (hC : ∀ (g M : ℕ) (hM : 0 < M), R g ∣ M → ThetaFieldAeConstantInBase g M hM)
     (hD : FactorialCondition_4) (hb : IntermediateFieldAlgebraicClosure_9) (hgen : IntermediateFieldAlgebraicClosure_8)
     (hDense : AbelianVarietyToOverCondition) (hr : r ≤ 26) (hAckBound_5 : ∀ g n, M₁ g n ≤ ackInProof_2 r (g + n))
     (hAckBound_2 : ∀ g n M d, C₁ g n M d ≤ ackInProof_2 r (g + n + M + d))

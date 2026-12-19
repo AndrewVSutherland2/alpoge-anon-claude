@@ -90,11 +90,11 @@ theorem distLeCard_26 {a : σ → ℕ → ℝ → ℝ≥0} (J : ∀ α, w.AtTopM
         (if k.1 ∈ ch then ρ • entropyFiltration w.A.toGaussianGeometry (pairVariables (X₁ k) (E k)) else (0 : w.A.M.F))).firstMoment = 0 :=
     fun k => ⟨ShareDistSmulTheory.submoduleMatrixGt (hB k).1 (hC k).1, by rw [L2Filtration.addIdentity, (hB k).2, (hC k).2, add_zero]⟩
   have hcell := spanIdentity_107 (w := w) (ch := ch) X₁ E hPU ρ
-  have hArtinLSeriesIdentity_3 : w.spanUniv_7 N J (submoduleZMod_41 ch X₁ E X') =
+  have argumentInProof_266 : w.spanUniv_7 N J (submoduleZMod_41 ch X₁ E X') =
       boxSum Finset.univ fun k : σ × Fin N => (J k.1).Y (submoduleZMod_41 ch X₁ E X' k) := rfl
   have submoduleValuationSubring := (zMod_8 ratFunc_84 (fun k => ⟨(hA k).2, (hA k).1⟩) (fun k => ⟨(hC k).2, (hC k).1⟩)).1
   have arithmeticConstantTuple := (zMod_8 ratFunc_84 (fun k => ⟨(hB k).2, (hB k).1⟩) (fun k => ⟨(hC k).2, (hC k).1⟩)).1
-  rw [hcell, hArtinLSeriesIdentity_3, submoduleValuationSubring, arithmeticConstantTuple, distIdentity_25 w.A ratFunc_84 _ _ hAC hBC]
+  rw [hcell, argumentInProof_266, submoduleValuationSubring, arithmeticConstantTuple, distIdentity_25 w.A ratFunc_84 _ _ hAC hBC]
   calc ∑ k : σ × Fin N, dist ((J k.1).Y (submoduleZMod_41 ch X₁ E X' k) ⊞₂
           (if k.1 ∈ ch then ρ • entropyFiltration w.A.toGaussianGeometry (pairVariables (X₁ k) (E k)) else (0 : w.A.M.F)))
         ((if h : k.1 ∈ ch then (ζ' k.1 h).Y (X' k) else (J k.1).Y (X₁ k)) ⊞₂

@@ -56,16 +56,16 @@ theorem supIdentityIdentity_20 (x : S.X) (β : ℝ) {ϱ : ℝ} (hLamBound_3 : 0 
   exact le_of_mul_le_mul_left (by rw [matrixPowerSeries]; linarith [valuationPrimesMulVecLin z top e]) hLamBound_3
 
 private theorem matrixInProof_24.valueNonpos_14 (h : S.matrixInProof_24 T) (top : S.valuationLePow_3.Top (P₀ R) z) : S.matrixPowerSeries z T ≤ 0 := by
-  unfold matrixPowerSeries indepCondition; linarith [top (S.isAlgClosedIsLocalRing T), h.inlConditionTransEqLe]
+  unfold matrixPowerSeries indepCondition; linarith [top (S.representedPointOrZero T), h.inlConditionTransEqLe]
 
 private theorem matrixInProof_24.subBound_43 (h : S.matrixInProof_24 T) (z : S.X) : S.matrixPowerSeries z T - idealEqLog z ≤ S.ringHomEqSupport T := by
-  have hd : dist (S.isAlgClosedIsLocalRing T) 0 ≤ 1 := by
+  have hd : dist (S.representedPointOrZero T) 0 ≤ 1 := by
     refine (supIdentity_8.idealEqLog _).ge.trans (h.supIdentityEqIdealInclusion ▸ (L2Filtration.rBound_2 oneIdentity_61 _).trans ?_)
     exact (sq_le_one_iff₀ (valueNonneg _)).1
       ((L2Filtration.powIdentity_5 _).trans_le ((L2Filtration.leTopOrdNonnegLe _).trans_eq oneIdentity_61))
   have h0 : S.indepCondition 0 z = 0 := by
     simpa only [MetricSpaceZeroMulActionCombClass.zero_smul', NNReal.coe_zero, zero_mul] using mulIdentity_329 0 0 z
-  have h1 := (subLeDist_19 (S.isAlgClosedIsLocalRing T) 0 z).trans (mul_le_of_le_one_left dist_nonneg hd)
+  have h1 := (subLeDist_19 (S.representedPointOrZero T) 0 z).trans (mul_le_of_le_one_left dist_nonneg hd)
   rw [matrixPowerSeries]; linarith
 
 private theorem filterLePow_2 {T : ℕ → S.subalgebraInProof_3} (tm : ∀ n, S.matrixInProof_24 (T n)) {s : S.SubGtCarrier}
@@ -109,12 +109,12 @@ theorem finrankEqSpan (x : S.X) {β : ℝ} (hc : ContinuousAt (fun c => val ((S.
     have r := hc.tendsto.comp
       (by simpa only [mul_zero, add_zero] using (he.const_mul 2).const_add β)
     simpa only [sub_self, Function.comp_def] using l.sub r
-  have isOpenMemTarget : ∀ n, rankDistance (S.idealInclusion (T n)) ((S.supIdentity x).step β) ≤ ε n := fun n =>
+  have argumentInProof_479 : ∀ n, rankDistance (S.idealInclusion (T n)) ((S.supIdentity x).step β) ≤ ε n := fun n =>
     sub_le_sub (strictMonotoneLe (sup_le (high n) ((S.supIdentity x).anti (by linarith [pos n]))))
       (strictMonotoneLe (le_inf (low n) ((S.supIdentity x).anti (by linarith [pos n]))))
   have one : ∀ n, √(ε n) ≤ 1 := fun n => Real.sqrt_le_one.2
     ((sub_le_self _ (L2Filtration.padicValRatNonneg _)).trans ((L2Filtration.leTopOrdNonnegLe _).trans_eq oneIdentity_61))
-  obtain ⟨V, hMatrixEqBy_28, cls, deg⟩ := filterLePow_2 tm (squeeze_zero (fun _ => valueNonneg_8 _ _) isOpenMemTarget hε)
+  obtain ⟨V, hMatrixEqBy_28, cls, deg⟩ := filterLePow_2 tm (squeeze_zero (fun _ => valueNonneg_8 _ _) argumentInProof_479 hε)
     (C := 2 * idealEqLog z₀) fun n => by
       linarith [(tm n).subBound_43 z₀, bound n z₀ h₀ e₀,
         mul_le_of_le_one_right (dist_nonneg : 0 ≤ idealEqLog z₀) (one n)]
@@ -124,14 +124,14 @@ theorem finrankEqSpan (x : S.X) {β : ℝ} (hc : ContinuousAt (fun c => val ((S.
     tendsto_of_tendsto_of_tendsto_of_le_of_le
       (by simpa only [mul_zero, neg_zero] using (root.const_mul (idealEqLog z)).neg)
       tendsto_const_nhds (fun n => bound n z top e') fun n => (tm n).valueNonpos_14 top
-  have limUnderAtTop : Tendsto (fun n => S.indepCondition (S.isAlgClosedIsLocalRing (T n)) z) atTop (𝓝 (S.indepCondition (S.isAlgClosedIsLocalRing V) z)) := by
+  have limUnderAtTop : Tendsto (fun n => S.indepCondition (S.representedPointOrZero (T n)) z) atTop (𝓝 (S.indepCondition (S.representedPointOrZero V) z)) := by
     refine tendsto_iff_dist_tendsto_zero.2 (squeeze_zero (fun _ => dist_nonneg) (fun n => ?_)
       (by simpa only [zero_mul] using root.mul_const (idealEqLog z)))
-    have close : dist (S.isAlgClosedIsLocalRing (T n)) (S.isAlgClosedIsLocalRing V) ≤ √(ε n) :=
-      Real.le_sqrt_of_sq_le (((tm n).distLeIdealInclusion hMatrixEqBy_28).trans (cls ▸ isOpenMemTarget n))
+    have close : dist (S.representedPointOrZero (T n)) (S.representedPointOrZero V) ≤ √(ε n) :=
+      Real.le_sqrt_of_sq_le (((tm n).distLeIdealInclusion hMatrixEqBy_28).trans (cls ▸ argumentInProof_479 n))
     have := mul_le_mul_of_nonneg_right close (dist_nonneg : 0 ≤ idealEqLog z)
     exact abs_sub_le_iff.2 ⟨(subLeDist_19 _ _ z).trans this,
-      (subLeDist_19 _ _ z).trans (dist_comm (S.isAlgClosedIsLocalRing V) _ ▸ this)⟩
+      (subLeDist_19 _ _ z).trans (dist_comm (S.representedPointOrZero V) _ ▸ this)⟩
   rw [matrixPowerSeries, deg _ (by simpa only [matrixPowerSeries, add_sub_cancel_right] using psi.sub limUnderAtTop), zero_sub,
     neg_add_cancel]
 

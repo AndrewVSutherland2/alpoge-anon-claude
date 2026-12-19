@@ -7,9 +7,9 @@ namespace submoduleInProof_65.CeilDivOneCeilDivZeroTheory
 open IntermediateField ValuationHeightToolkit UniformBounds GT Set UniformBoundedness.ReductionModP.J
 open Fintype (card)
 
-theorem linearIndependentEqInl (submoduleInProof_693 : submoduleInProof_65.DerivationAckMembershipCondition_2) (submoduleInProof_192 : submoduleInProof_65.SubalgebraAckMembershipCondition) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (valuationIff : UniformBounds.RelativeInequalityAtValuation) (uniformBounds : UniformBounds.UpdateSubringCondition) : submoduleInProof_65.MatrixSubmoduleCondition_2 := by
-  intro Ω R _ _ _ _ ι _ J x hx logLeNatAbs _ _ _ q t n y D _ tb co _
-  refine ⟨fun I I' L L' _ _ _ _ _ e' e α O _ => ?_, ?_, submoduleInProof_693 Ω R ι J x hx logLeNatAbs n y D co, fun m m0 r g hg => ?_⟩
+theorem linearIndependentEqInl (submoduleInProof_693 : submoduleInProof_65.DerivationAckMembershipCondition_2) (submoduleInProof_192 : submoduleInProof_65.SubalgebraAckMembershipCondition) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (valuationIff : UniformBounds.BoundedByJacobianPowValuation) (uniformBounds : UniformBounds.UpdateSubringCondition) : submoduleInProof_65.MatrixSubmoduleCondition_2 := by
+  intro Ω R _ _ _ _ ι _ J x hx argumentInProof_481 _ _ _ q t n y D _ tb co _
+  refine ⟨fun I I' L L' _ _ _ _ _ e' e α O _ => ?_, ?_, submoduleInProof_693 Ω R ι J x hx argumentInProof_481 n y D co, fun m m0 r g hg => ?_⟩
   · refine congrArg (fun P : Prop => @ite ℕ P (Classical.propDecidable P) 1 0) (propext ⟨fun h i => ?_, fun h i => ?_⟩)
     · obtain ⟨i, rfl⟩ := e.surjective i
       exact (comapIffValuation_22 (α : L →+* L') O J (e' (e i) ∘ x)).2 (h i)
@@ -31,9 +31,9 @@ theorem linearIndependentEqInl (submoduleInProof_693 : submoduleInProof_65.Deriv
   have dg : (Matrix.of fun a b => D' (.inl a) (algebraMap Ω L (t b))) = 1 := by
     ext a b
     exact (isHomogeneousIdentity.dual (.inl a) (.inl b)).trans (by simp [Matrix.one_apply])
-  have fromBlocksIdentity := (UniformBounds.DetPermuteExistsMaxTheory.elimEqMatrix tb co.isHomogeneousIdentity e isHomogeneousIdentity.dual).2.2 t u
-  rw [dg, Matrix.det_one, one_mul] at fromBlocksIdentity
-  obtain ⟨a, a'⟩ := sMemEval vEqZero valuationIff uniformBounds isHomogeneousIdentity o p (m := m) (algebraMap Ω L ∘ t) (fun i b => e i (u i b)) (fun i => e i (evalInProof D (u i))) (fun i => e i (g (K i))) fromBlocksIdentity
+  have argumentInProof_473 := (UniformBounds.DetPermuteExistsMaxTheory.elimEqMatrix tb co.isHomogeneousIdentity e isHomogeneousIdentity.dual).2.2 t u
+  rw [dg, Matrix.det_one, one_mul] at argumentInProof_473
+  obtain ⟨a, a'⟩ := sMemEval vEqZero valuationIff uniformBounds isHomogeneousIdentity o p (m := m) (algebraMap Ω L ∘ t) (fun i b => e i (u i b)) (fun i => e i (evalInProof D (u i))) (fun i => e i (g (K i))) argumentInProof_473
     (fun a => ⟨(map_ne_zero _).2 (tb.1.ne_zero a), hc _ (.inl ⟨a, rfl⟩)⟩) fun i => by
       have r := algebraicIndependentEqZero (e i) O H1 (hT _) (hu i)
       rwa [valuationEqMatrix, map_div₀, map_prod] at r

@@ -10,9 +10,9 @@ import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.MatrixIdentity
 import P.Framework.PointHyperplaneModels.ModelAxioms.DistLeMeasure
 import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.BoxInner
 import P.GaloisReductionEstimates.EquivariantFamilies.MatrixDerivationCondition
-import P.GaloisReductionEstimates.EquivariantFamilies.ZilberPinkHeightsIdentity
+import P.GaloisReductionEstimates.EquivariantFamilies.EntropyDistBound
 import P.Framework.PrimePowerFiltrations.EquivariantRules.DisjointBound
-import P.Framework.GaussianModelRealization.PartitionPaths.ProductSubmodules
+import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 
 namespace ArithmeticProofFramework.ZerosVariant
 end ArithmeticProofFramework.ZerosVariant
@@ -21,7 +21,7 @@ open ArithmeticProofFramework.ZerosVariant
 @[expose] public section
 
 open scoped NNReal BigOperators
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (h : SubmoduleMaskElimMaskData L)
@@ -38,9 +38,9 @@ theorem distIdentity_18 {κ : Type} [Fintype κ] {Γ : κ → Type} {submoduleEx
       boxSum Finset.univ x ⊞₂ boxSum Finset.univ x' = boxSum Finset.univ fun k => x k ⊞₂ x' k := by
   haveI := h.isDense
   obtain ⟨-, hd, -, hb⟩ := matrixConditionEqDist (W := h.W) (Z' := fun _ : MixedSampleSpace => ()) hX
-    (AbsSubLeExpectEqSumDivCardTheory.indepGt (Loc.productSubmodules hX.1)) (fun k => submoduleMatrix_19 h (submoduleExpIdentity_31 k))
+    (AbsSubLeExpectEqSumDivCardTheory.indepGt (Loc.pi hX.1)) (fun k => submoduleMatrix_19 h (submoduleExpIdentity_31 k))
     (fun k y hy => ⟨hy.2, hy.1⟩) hx hx' (y := 0) (y' := 0) (MvPolynomialReflMoveIntegerCases.submoduleMatrix_12 _) (MvPolynomialReflMoveIntegerCases.submoduleMatrix_12 _)
   refine ⟨?_, hb⟩
   simpa using hd
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

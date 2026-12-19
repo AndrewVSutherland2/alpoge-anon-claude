@@ -30,10 +30,10 @@ variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 open IsGaloisBigOperatorsTheory
 
 open Classical in
-theorem existsGamPrimitiveElementConstant (hH : ZeroFreeHalfPlane.Field.QuantitativeImpl.NeZeroMeasurableConditionCondition L) (hR : AlgebraMapToExtCondition L) (hC : IicPrimeCardCondition (frobeniusWeight L)) :
+theorem existsGamPrimitiveElementConstant (hH : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) (hR : AlgebraMapToExtCondition L) (hC : IicPrimeCardCondition (frobeniusWeight L)) :
     ∃ K₀ Q cH : ℕ, ∀ (β₀ A a : ℝ), 0 < β₀ → β₀ ≤ 1 / 10 → 12 ≤ A → 0 ≤ a → ∀ gamPrimitiveElementConstant_8 : ℕ,
-    ∃ gam_2 primitiveElementConstantImpl c₁ : ℕ, ∀ c : ℕ, c₁ ≤ c → ∀ B : ℝ, ∃ x₀ : ℝ,
-    ∀ subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B, x₀ ≤ subalgebraInProof.x → 1 ≤ subalgebraInProof.I → Nonempty (SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl) := by
+    ∃ gam_2 argumentInProof_152 c₁ : ℕ, ∀ c : ℕ, c₁ ≤ c → ∀ B : ℝ, ∃ x₀ : ℝ,
+    ∀ subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B, x₀ ≤ subalgebraInProof.x → 1 ≤ subalgebraInProof.I → Nonempty (SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152) := by
   obtain ⟨Q, hQp, hPowEqOneLePow_5, hNatDegreeLeN_2⟩ := primeLeNumberField L
   obtain ⟨hExistsSc, hAlgebraMapIdentity_99⟩ := existsSc_2 L hH 20
   obtain ⟨realInProof_152, hOneBound_62, hPolynomialBound⟩ := existsAlgebraMapToExt hR
@@ -57,7 +57,7 @@ theorem existsGamPrimitiveElementConstant (hH : ZeroFreeHalfPlane.Field.Quantita
   refine ⟨max (max (max hLeOfMaxLeLeft_5 hNone_2) (max hScInProof_39 hScInProof_51)) (max X₀ 100), fun subalgebraInProof hx hI => ?_⟩
   simp only [max_le_iff] at hx
   obtain ⟨⟨⟨hPtsEqConnectedComponentInSubset, hxs'⟩, hxgImpl, hHxIdentity_2⟩, hZModIdentity_21, hLeTransIdentity_6⟩ := hx
-  have hS := subalgebraInProof.isDedekindDomainNeIsIntegral
+  have hS := subalgebraInProof.scales
   have hx1 : (1 : ℝ) ≤ subalgebraInProof.x := by linarith
   have hx0 : (0 : ℝ) < subalgebraInProof.x := by linarith
   have hcpos : 1 ≤ c := le_trans (le_max_right _ _) (le_trans (le_max_right _ _) hc)
@@ -74,20 +74,20 @@ theorem existsGamPrimitiveElementConstant (hH : ZeroFreeHalfPlane.Field.Quantita
       rw [hNeInProof, Finset.sum_empty] at this
       exact zero_ne_one this
     exact le_trans (subalgebraInProof.sc.existsComputableEffectiveCase P hP).1 (subalgebraInProof.sc.existsComputableEffectiveCase P hP).2
-  have submoduleMatrix_8 : (1 : ℝ) ≤ artinLSeries_40 a (max hExistsSc 1) := by
-    unfold artinLSeries_40
+  have submoduleMatrix_8 : (1 : ℝ) ≤ qExponent a (max hExistsSc 1) := by
+    unfold qExponent
     have : (0 : ℝ) ≤ ((max hExistsSc 1 : ℕ) : ℝ) := Nat.cast_nonneg _
     nlinarith
-  have hXLeMax : X₀ ≤ subalgebraInProof.x ^ artinLSeries_40 a (max hExistsSc 1) := by
+  have hXLeMax : X₀ ≤ subalgebraInProof.x ^ qExponent a (max hExistsSc 1) := by
     refine le_trans hZModIdentity_21 ?_
     calc subalgebraInProof.x = subalgebraInProof.x ^ (1 : ℝ) := (Real.rpow_one _).symm
-      _ ≤ subalgebraInProof.x ^ artinLSeries_40 a (max hExistsSc 1) := Real.rpow_le_rpow_of_exponent_le hx1 submoduleMatrix_8
+      _ ≤ subalgebraInProof.x ^ qExponent a (max hExistsSc 1) := Real.rpow_le_rpow_of_exponent_le hx1 submoduleMatrix_8
   obtain ⟨q₀, hExistsPrimeLtAndLeTwoMulExp, hBaseInProof_5, hOutIdentity_3, hShiftLastCoordEqBy⟩ := hValuationIdentity_3 _ hXLeMax
   obtain ⟨hZLePow, hZBound_4, hxZImpl, hAlgebraMapLeZ, hScInProof_46, algebraMapInProof_154, hMulEqLeTrans_8, hScInProof_50, hxq, hScInProof_62, hScInProof_40, hScInProof_52, hScInProof_48, hqqImpl⟩ :=
     hxs subalgebraInProof.x hxs' subalgebraInProof.sc.lo subalgebraInProof.sc.Y subalgebraInProof.w.algebraMapInProof subalgebraInProof.q q₀ hOneLeLo hLtOfMulLtMulLeft hS.hLogBound_5 hS.algebraMapLeS subalgebraInProof.hPowLeLog (Nat.cast_pos.2 (Nat.pos_of_ne_zero subalgebraInProof.neZeroInProof.out)) hOutIdentity_3 hShiftLastCoordEqBy
-  have hMaxEqBy_39 : 10 * realInProof_152 * max subalgebraInProof.w.algebraMapInProof 1 ≤ artinLSeries_46 (Fintype.card (L ≃ₐ[ℚ] L)) q₀ subalgebraInProof.x a := by
+  have hMaxEqBy_39 : 10 * realInProof_152 * max subalgebraInProof.w.algebraMapInProof 1 ≤ zParameter (Fintype.card (L ≃ₐ[ℚ] L)) q₀ subalgebraInProof.x a := by
     rwa [abs_of_pos (by linarith : (0 : ℝ) < realInProof_152)] at hMulEqLeTrans_8
-  set Z := artinLSeries_46 (Fintype.card (L ≃ₐ[ℚ] L)) q₀ subalgebraInProof.x a with spaceInProof_38
+  set Z := zParameter (Fintype.card (L ≃ₐ[ℚ] L)) q₀ subalgebraInProof.x a with spaceInProof_38
   obtain ⟨hScInProof_56, hPowEqLeTrans_4, hPowEqPowLePowRight_35, hpad, hinv2, hByIdentity_131, hScInProof_54, naturalInProof_40, hB1, hLeCeilIdentity_3, hMem_39, hSumIdentity_14, hScInProof_49, hIocEqBy, hγ, hβ₁⟩ :=
     hxp subalgebraInProof.x subalgebraInProof.sc.T subalgebraInProof.h subalgebraInProof.sc.lo subalgebraInProof.sc.Y subalgebraInProof.sc.ω.Λ subalgebraInProof.w.algebraMapInProof Z hPtsEqConnectedComponentInSubset hS.tEqLeSelfPowLe hS.hPowLeH hS.mulBoundInProof_2 hS.hPowBound hLtOfMulLtMulLeft
       hS.hLogBound_5 hxZImpl hZLePow hMaxEqBy_39
@@ -98,7 +98,7 @@ theorem existsGamPrimitiveElementConstant (hH : ZeroFreeHalfPlane.Field.Quantita
   have hn1 : 1 ≤ ⌈Z⌉₊ := Nat.one_le_iff_ne_zero.mpr (by positivity)
   obtain ⟨c'', sc', hcImpl, hScIdentity_4, hScIdentity_5, hY', hn', hT', heImpl, hτ', hG', ⟨ℛ⟩⟩ :=
     flagInProof subalgebraInProof.w subalgebraInProof.sc (Z ^ (gamPrimitiveElementConstant_8 + 2)) ⌈Z⌉₊ (subalgebraInProof.h * subalgebraInProof.x * Z ^ (gamPrimitiveElementConstant_8 + 2))
-      (ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.SubalgebraIdealCondition.mono (w := subalgebraInProof.w) hScInProof_54 hS.thinInProof) hS.powBoundInProof_17 hS.realInProof_7 hPowEqLeTrans_22 hSubalgebraEqLeTrans_11 hPowEqPowLePowRight_35 hn1 naturalInProof_40
+      (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.SubalgebraIdealCondition.mono (w := subalgebraInProof.w) hScInProof_54 hS.thinInProof) hS.powBoundInProof_17 hS.realInProof_7 hPowEqLeTrans_22 hSubalgebraEqLeTrans_11 hPowEqPowLePowRight_35 hn1 naturalInProof_40
       hB1 hLeCeilIdentity_3 hMem_39
   have hPowEqLtOfLtOfLe_3 : (0 : ℝ) < Z ^ (gamPrimitiveElementConstant_8 + 2) := lt_of_lt_of_le one_pos (le_trans hZ1 hLeTransIdentity_36)
   have hZ0 : (0 : ℝ) < Z := lt_of_lt_of_le one_pos hZ1
@@ -143,7 +143,7 @@ theorem existsGamPrimitiveElementConstant (hH : ZeroFreeHalfPlane.Field.Quantita
       g.β ≤ subalgebraInProof.h * subalgebraInProof.x → subalgebraInProof.w.RpowNonnegCondition (gamPrimitiveElementConstant_8 + 8) sc' g := by
     intro g hK hE hb1 hb2
     obtain ⟨hPowEqMulNonneg_12, hScInProof_55, hLoBound_3, hLatticeEqBy_2, -, -⟩ := hβ₁ g.β hb1 hb2
-    have consValFinOne := ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.SubalgebraIdealCondition.mono (w := subalgebraInProof.w) hByIdentity_131 hS.thinInProof
+    have consValFinOne := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.SubalgebraIdealCondition.mono (w := subalgebraInProof.w) hByIdentity_131 hS.thinInProof
     have hw : SubringOrderExponentTestData (gamPrimitiveElementConstant_8 + 8) sc' g sc'.T := by
       unfold ZeroFreeHalfPlane.SubringOrderExponentTestData
       rw [hT', hScIdentity_5, hY', hScIdentity_4]
@@ -245,11 +245,11 @@ theorem existsGamPrimitiveElementConstant (hH : ZeroFreeHalfPlane.Field.Quantita
     have h1 := aevalIdentityLeCard (fun p => Classical.choose (hSubalgebraMemSupp p)) supp hℓ (M := (q₀ : ℝ) ^ 2)
       (fun p hp => by exact_mod_cast hleq p hp) (fun p hp => ((Classical.choose_spec (hSubalgebraMemSupp p)) hp).1)
     refine le_trans h1 (le_trans ?_ hIocEqBy)
-    have hAlgebraMapNeZero : 0 ≤ Real.log ((q₀ : ℝ) ^ 2) * Real.exp ((sc'.T ^ 5) ^ realInProof_152 * realInProof_152) :=
+    have argumentInProof_405 : 0 ≤ Real.log ((q₀ : ℝ) ^ 2) * Real.exp ((sc'.T ^ 5) ^ realInProof_152 * realInProof_152) :=
       mul_nonneg (Real.log_nonneg (one_le_pow₀ hPowEqOneLePow_2)) hℓ
     calc (supp.card : ℝ) * (Real.log ((q₀ : ℝ) ^ 2) * Real.exp ((sc'.T ^ 5) ^ realInProof_152 * realInProof_152))
         ≤ Z * (Z * Real.exp ((sc'.T ^ 5) ^ realInProof_152 * realInProof_152)) :=
-          mul_le_mul hcard (mul_le_mul_of_nonneg_right hScInProof_48 hℓ) hAlgebraMapNeZero hZ0.le
+          mul_le_mul hcard (mul_le_mul_of_nonneg_right hScInProof_48 hℓ) argumentInProof_405 hZ0.le
       _ = Z ^ 2 * Real.exp (((Z ^ (gamPrimitiveElementConstant_8 + 2)) ^ 5) ^ realInProof_152 * realInProof_152) := by rw [hT']; ring
   refine ⟨{
     I_pos := hI
@@ -333,7 +333,7 @@ theorem existsGamPrimitiveElementConstant (hH : ZeroFreeHalfPlane.Field.Quantita
       hMulLeB := hScEqBy_15 _ hSubalgebraEqBy_35
       monotoneLe_2 := (subInProof_11 p hp).2.2.2.2.2.2.2.1
       expBound_4 := (subInProof_11 p hp).2.2.2.2.2.2.2.2.1
-      N₁ := artinLSeries_39 subalgebraInProof.x a
+      N₁ := blockLength subalgebraInProof.x a
       m₁ := logInProof_78 subalgebraInProof.x a (p.1.P : ℕ)
       intermediateFieldAlgebraicClosure := logInProof_84 subalgebraInProof.x a q₀ (p.1.P : ℕ)
       hLe_11 := (subInProof_11 p hp).2.2.1

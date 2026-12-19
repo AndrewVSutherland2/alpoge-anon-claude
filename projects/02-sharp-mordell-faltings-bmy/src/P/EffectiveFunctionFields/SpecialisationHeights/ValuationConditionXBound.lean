@@ -62,10 +62,10 @@ private def submoduleInProof_4.indepInProof_4 {n : ℕ} (X : submoduleInProof_4 
 section Growth
 variable {G G' : ℕ → ℕ}
 
-private lemma bStrictBound_3 (hG : ValuationCondition G) (b : ℕ) : b < G b :=
+private lemma bStrictBound_3 (hG : IsGrowthFunction G) (b : ℕ) : b < G b :=
   lt_of_lt_of_le ((by omega : b < b + 2).trans_le (Nat.le_self_pow (by omega) _)) (hG.2 b)
 
-private lemma powBoundInProof_173 (hG : ValuationCondition G) {i k b b' : ℕ} (hik : i ≤ k) (hb : b ≤ b') : G^[i] b ≤ G^[k] b' := by
+private lemma powBoundInProof_173 (hG : IsGrowthFunction G) {i k b b' : ℕ} (hik : i ≤ k) (hb : b ≤ b') : G^[i] b ≤ G^[k] b' := by
   obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hik
   rw [Function.iterate_add_apply]
   refine hG.1.iterate i (hb.trans ?_)
@@ -140,9 +140,9 @@ private lemma evalIffIdentity_15 {K E : Type} [Field K] [Field E] (Q : System) (
 theorem valuationConditionXBound : LiftValuationConditionCondition := by
   intro hML G G' liftInProof_39 hSLImpl _ integerInProof_17 s
   obtain ⟨hA, hR, -⟩ := hSLImpl
-  have hG : ValuationCondition G := liftInProof_39.1
+  have hG : IsGrowthFunction G := liftInProof_39.1
   refine ⟨G s, (bStrictBound_3 hG s).le, xBound_27 liftInProof_39 (i := 1) le_rfl (by norm_num), ?_⟩
-  intro s₂ n m j L Q X F E _ _ _ _ _ z x f p hQ uniformPointsHbasisApply midInProof_2 hs₂ rEqZero hfsImpl hgen idealSpan_48 hp
+  intro s₂ n m j L Q X F E _ _ _ _ _ z x f p hQ uniformPointsHbasisApply midInProof_2 hs₂ argumentInProof_438 hfsImpl hgen idealSpan_48 hp
   have hDimEqBy_4 := uniformPointsHbasisApply
   obtain ⟨hQs, hSp, toBlocksInProof_2, hSubalgebraEndMembership⟩ := hDimEqBy_4
   have hxs : ∀ q, AlgOfSize s X.τ (x q) := (hSubalgebraEndMembership _ (hQ.point X.K x toBlocksInProof_2.1).1).1.2
@@ -172,10 +172,10 @@ theorem valuationConditionXBound : LiftValuationConditionCondition := by
       (boundedDegreeMvPolynomial_74 _) (by simp) (y := Q.pow x p ^ L * a ^ j * f) (by simp [hpowImpl, pow_mul])
     exact algOfSize (xBound_27 liftInProof_39 (show G ((s₂ + 1) ^ 2) ≤ G^[2] s₂ from hG.1 hsq) (by norm_num)) hb
   have hb0Impl : ∀ a : X.K, a ≠ 0 → Q.pow x p ^ L * a ^ j * f ≠ 0 := fun a ha0 =>
-    mul_ne_zero (mul_ne_zero (pow_ne_zero _ hp) (pow_ne_zero _ ha0)) rEqZero
-  have differentiableOnEqExp : ∀ (avImpl : AbsoluteValue E ℝ) (w : Place E), (∀ y, avImpl y ≤ 1 → w.norm y ≤ 1) →
+    mul_ne_zero (mul_ne_zero (pow_ne_zero _ hp) (pow_ne_zero _ ha0)) argumentInProof_438
+  have argumentInProof_397 : ∀ (avImpl : AbsoluteValue E ℝ) (w : Place E), (∀ y, avImpl y ≤ 1 → w.norm y ≤ 1) →
       ∃ a, AlgOfSize s X.τ a ∧ Q.HermiteCondition (z.val ∘ x) avImpl (z.val a) ∧
-        X.RelativeInequalityAt X.ValuationSubringAlgebraMapCondition_2 z.val w (G' s₂) m (Q.pow x p ^ L * a ^ j * f) := by
+        X.HasIntegralWitnessAt X.ValuationSubringAlgebraMapCondition_2 z.val w (G' s₂) m (Q.pow x p ^ L * a ^ j * f) := by
     intro avImpl w hw
     obtain ⟨a, r, c, ha0, hasImpl, hcs, hHbelowHroots, hc, hbelow, zzImpl, hzzImpl, hroots⟩ :=
       integerInProof_17 s n Q X x ℝ (fun y => avImpl (z.val y)) hQ uniformPointsHbasisApply
@@ -263,7 +263,7 @@ theorem valuationConditionXBound : LiftValuationConditionCondition := by
       (powBoundInProof_173 hG hk le_rfl).trans (show G^[3] (s + 1) ≤ G^[4] s₂ from hG.1.iterate 3 h1)
     have hdim : (aeval (Q.evalIff a⁻¹ zzImpl.2) (Q.δ zzImpl.1 l))⁻¹ ∈ z.A := hmem (hlev 3 le_rfl) (by norm_num) hdi
     have subgroupInProof_13 : ∀ k ≤ 3, G^[k] (s + 1) ≤ G' s₂ := fun k hk => xBound_27 liftInProof_39 (hlev k hk) (by norm_num)
-    obtain ⟨Y, ι, x', z', b', hch, hEvalEqZero, hMapNeZeroIffDistinct, hInvZpow_7⟩ :=
+    obtain ⟨Y, ι, x', z', b', hch, argumentInProof_411, hMapNeZeroIffDistinct, hInvZpow_7⟩ :=
       (midInProof_2 p a ha0 hp (algOfSize (bStrictBound_3 hG s).le hasImpl)).2 zzImpl hzzImpl l hd0Impl
     obtain ⟨hInvZpow_6, -, -, hCoordIdentity_2, hAlgebraMapIdentity_43, -⟩ := hch
     have hmapImpl := ((hML n X).1 Y ι hInvZpow_6).2.2.1
@@ -279,7 +279,7 @@ theorem valuationConditionXBound : LiftValuationConditionCondition := by
       simp at this
       omega
     refine ⟨a, hasImpl, ⟨hAlgebraMapEqFinitePlace, (zzImpl.1, z.val ∘ zzImpl.2), by rw [idealSpan_48]; exact ⟨zzImpl, hzzImpl, rfl⟩, ?_⟩, Y, ι, Q.N + Q.N,
-      Fin.append x' z', b', hInvZpow_6, ⟨hMulBound_25, ?_⟩, hEvalEqZero, ?_, hMapNeZeroIffDistinct, ?_, hAlgOfSizeEqBy_17 hMapNeZeroIffDistinct (hAlgOfSizeEqBy_2 a hasImpl), Q.N + 1,
+      Fin.append x' z', b', hInvZpow_6, ⟨hMulBound_25, ?_⟩, argumentInProof_411, ?_, hMapNeZeroIffDistinct, ?_, hAlgOfSizeEqBy_17 hMapNeZeroIffDistinct (hAlgOfSizeEqBy_2 a hasImpl), Q.N + 1,
       Fin.cons (aeval z' (Q.δ zzImpl.1 l))⁻¹ z', ⟨by have := subgroupInProof_13 0 (by norm_num); simp at this; omega, ?_⟩, ?_, hInvZpow_7⟩
     · intro p' _
       have h := hint p'
@@ -314,7 +314,7 @@ theorem valuationConditionXBound : LiftValuationConditionCondition := by
       · change v (z.val (ι ((Fin.cons (aeval z' (Q.δ zzImpl.1 l))⁻¹ z' : Fin (Q.N + 1) → Y.K) i.succ))) ≤ 1
         rw [Fin.cons_succ, hEvalIffIdentity_7, (heightLeFinrank i).2]
         exact hint i
-  refine ⟨fun v => differentiableOnEqExp v.1 (.inl v) ?_, fun v => ⟨differentiableOnEqExp v.1 (.inr v) (fun y hy => hy), hreg v⟩⟩
+  refine ⟨fun v => argumentInProof_397 v.1 (.inl v) ?_, fun v => ⟨argumentInProof_397 v.1 (.inr v) (fun y hy => hy), hreg v⟩⟩
   intro y hy
   exact pow_le_one₀ (AbsoluteValue.nonneg _ _) hy
 

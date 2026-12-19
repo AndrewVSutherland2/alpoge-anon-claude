@@ -194,7 +194,7 @@ theorem valueEqZero_515 {D : Dt} {𝔱 : CoeffConstantZeroCondition D.n} {x : Ma
   have hx := hm.1
   have hle : D.subDep x ≤ 𝔱 := sInf_le ⟨hx.2.1, hx.2.2⟩
   have hrs : submoduleInProof_2 (D.subDep x) ≤ submoduleInProof_2 𝔱 := Submodule.span_mono (Set.image_mono hle)
-  have hpts : x ∈ pts D.L := connectedComponentIn_subset _ _ hx.1
+  have hpts : x ∈ periodPoints D.L := connectedComponentIn_subset _ _ hx.1
   have hbot : submoduleInProof_2 (D.subDep x) ⊓ D.pp x = ⊥ := by
     rw [eq_bot_iff]
     rintro z ⟨hz1Impl, hz2⟩
@@ -355,7 +355,7 @@ theorem comapIdentityIdentity_42 {D : Dt} {𝔱 : CoeffConstantZeroCondition D.n
     rw [map_mul, map_mul] at h2
     rw [comapIdentityIdentity_61, matrixCast_18]; exact h2
   have hA3 : ad D.L ℂ (comapIdentity x) ^ 3 = -ad D.L ℂ (comapIdentity x) := by
-    have hpts : x ∈ pts D.L := connectedComponentIn_subset _ _ hm.1.1
+    have hpts : x ∈ periodPoints D.L := connectedComponentIn_subset _ _ hm.1.1
     have h2 := congrArg Complex.ofRealHom.mapMatrix hpts.1
     rw [map_pow, map_neg] at h2
     rw [comapIdentityIdentity_61]; exact h2

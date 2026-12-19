@@ -111,28 +111,28 @@ variable {D₀ D : Dt} {ι : Matrix (Fin D.n) (Fin D₀.n) ℚ} {N X : ℕ} {ω 
 theorem existsSubalgebra_2 (s₀ : IsStarProjectionCondition D₀) (b : PrimeMatrixCondition D₀ D ι N X) (h : ∀ c, c ∈ TrdegOverCondition_2 D ↔ ∃ x, ω x = c) : ∃ ε G, subalgebraInProof_8 D₀ D ι ω ε G := by
   have c : ∀ f, ω f ∈ TrdegOverCondition_2 D := fun f => (h _).2 ⟨f, rfl⟩
   have u := (detNeZero (R := ℚ) D₀.mem).isUnit
-  obtain ⟨M, hM⟩ : ∃ M, isKillingDistinct D₀.L ℚ * M = ιᵀ * isKillingDistinct D.L ℚ := ⟨_, mul_nonsing_inv_cancel_left _ _ u⟩
+  obtain ⟨M, hM⟩ : ∃ M, killingMatrix D₀.L ℚ * M = ιᵀ * killingMatrix D.L ℚ := ⟨_, mul_nonsing_inv_cancel_left _ _ u⟩
   obtain ⟨H, hH⟩ : ∃ H : Matrix _ _ F, ∀ f : F, (f • H).map (AddSubmonoidTotalDegreeCondition_2 F) = M * ω f := ⟨of fun i j =>
     ((Algebra.traceForm ℚ F).toDual (traceForm_nondegenerate ℚ F)).symm ((entryAddMonoidHom ℚ i j).comp
       ((addMonoidHomMulLeft M).comp ω.toAddMonoidHom)).toRatLinearMap, fun f => Matrix.ext fun i j =>
       (congrArg (AddSubmonoidTotalDegreeCondition_2 F) (mul_comm _ _)).trans (LinearMap.BilinForm.apply_toDual_symm_apply (hB := traceForm_nondegenerate ℚ F) _ f)⟩
   have ho : ∀ f, H * mvPolynomialInProof_5 F (ω f) = f • H := fun f => aEqB_78 fun g => by
     rw [← Matrix.smul_mul, mvPolynomialEqMul_4, smul_smul, hH, hH, map_mul, Matrix.mul_assoc]
-  have mapDomainEqDegree : ∀ A₀ A A₀' A', ι * A₀' = A' * ι → A₀'ᵀ * isKillingDistinct D₀.L ℚ = isKillingDistinct D₀.L ℚ * A₀ → A'ᵀ * isKillingDistinct D.L ℚ = isKillingDistinct D.L ℚ * A →
+  have argumentInProof_483 : ∀ A₀ A A₀' A', ι * A₀' = A' * ι → A₀'ᵀ * killingMatrix D₀.L ℚ = killingMatrix D₀.L ℚ * A₀ → A'ᵀ * killingMatrix D.L ℚ = killingMatrix D.L ℚ * A →
       (∀ f, ω f * A = A * ω f) → H * mvPolynomialInProof_5 F A = mvPolynomialInProof_5 F A₀ * H := fun A₀ A A₀' A' e e₀ e₁ k => aEqB_78 fun f => by
     rw [← Matrix.smul_mul, ← Matrix.mul_smul, mvPolynomialEqMul_4, mvPolynomialEqMul_3, hH, Matrix.mul_assoc, k, ← Matrix.mul_assoc, ← Matrix.mul_assoc,
       ← nonsing_inv_mul_cancel_left _ (M * A) u, ← Matrix.mul_assoc _ M, hM, Matrix.mul_assoc ιᵀ, ← e₁, ← Matrix.mul_assoc ιᵀ, ← transpose_mul, ← e,
       transpose_mul, Matrix.mul_assoc A₀'ᵀ, ← hM, ← Matrix.mul_assoc A₀'ᵀ, e₀, Matrix.mul_assoc _ A₀, nonsing_inv_mul_cancel_left _ _ u]
-  have ha : ∀ x, H * mvPolynomialInProof_5 F (ad D.L ℚ (ι *ᵥ x)) = mvPolynomialInProof_5 F (ad D₀.L ℚ x) * H := fun x => mapDomainEqDegree _ _ (-_) (-_)
+  have ha : ∀ x, H * mvPolynomialInProof_5 F (ad D.L ℚ (ι *ᵥ x)) = mvPolynomialInProof_5 F (ad D₀.L ℚ x) * H := fun x => argumentInProof_483 _ _ (-_) (-_)
     (by rw [Matrix.mul_neg, Matrix.neg_mul, b.2.2.1 x]) (by rw [transpose_neg, neg_mul, mulIdentity_13, neg_neg])
     (by rw [transpose_neg, neg_mul, mulIdentity_13, neg_neg]) fun f => c f _
   have hi : ∀ x, H *ᵥ subIffIdeal F x = 0 → x = 0 := fun x e => eq_zero_of_mulVec_eq_zero (detNeZero D.mem) (dotProduct_eq_zero _ fun v =>
-    Bc.gen b (P := LinearMap.ker (dotProductBilin ℚ ℚ (isKillingDistinct D.L ℚ *ᵥ x))) (fun w m y => by
+    Bc.gen b (P := LinearMap.ker (dotProductBilin ℚ ℚ (killingMatrix D.L ℚ *ᵥ x))) (fun w m y => by
       obtain ⟨f, rfl⟩ := (h w).1 m
       have : (M * ω f) *ᵥ x = 0 := funext fun i => by
         simpa [← hH, mulVec, dotProduct, subIffIdeal, mul_sum, mul_comm _ ((x _ : ℚ) : F), mul_left_comm f, pm, mul_comm (x _)] using
           congrArg (fun v => AddSubmonoidTotalDegreeCondition_2 F (f * v i)) e
-      refine (dotProduct_comm (isKillingDistinct D.L ℚ *ᵥ x) _).trans ?_
+      refine (dotProduct_comm (killingMatrix D.L ℚ *ᵥ x) _).trans ?_
       rw [ mulVec_mulVec, ← vecMul_transpose, ← dotProduct_mulVec, mulVec_mulVec, transpose_mul, Matrix.mul_assoc,
         (Bc.ofRealIdentity_6 m).isKillingDistinct, ← Matrix.mul_assoc, ← hM, Matrix.mul_assoc, ← mulVec_mulVec, this, mulVec_zero, dotProduct_zero]) v)
   have i0 : H * mvPolynomialInProof_5 F ι ≠ 0 := fun e => (Bc.valuationIdentity_7 s₀).ne' (by
@@ -142,7 +142,7 @@ theorem existsSubalgebra_2 (s₀ : IsStarProjectionCondition D₀) (b : PrimeMat
   have : ∀ a ∈ prodGt D₀.L ℚ, ∃ f : F, mvPolynomialInProof_5 F a * H = f • H := fun a m => by
     obtain ⟨w, m', e⟩ := Bc.mulIdentity_102 s₀ b (mvPolynomialIff_2.1 m)
     obtain ⟨f, rfl⟩ := (h w).1 m'
-    exact ⟨f, (mapDomainEqDegree _ _ _ _ e (Bc.ofRealIdentity_6 (mvPolynomialIff_2.1 m)).isKillingDistinct (Bc.ofRealIdentity_6 m').isKillingDistinct fun g => by rw [← map_mul, mul_comm, map_mul]).symm.trans (ho f)⟩
+    exact ⟨f, (argumentInProof_483 _ _ _ _ e (Bc.ofRealIdentity_6 (mvPolynomialIff_2.1 m)).isKillingDistinct (Bc.ofRealIdentity_6 m').isKillingDistinct fun g => by rw [← map_mul, mul_comm, map_mul]).symm.trans (ho f)⟩
   choose! j hj using this
   obtain ⟨ε, e1, e2, e3Impl, e4, e5⟩ := E.TraceCompCommExtIffMulVecTheory.traceLeCard s₀ j (smul_left_injective F h0 ((hj 1 (one_mem _)).symm.trans (by simp [mvPolynomialEqOne])))
     fun a p a' q => ⟨smul_left_injective F h0 ((hj _ (add_mem p q)).symm.trans (by
@@ -186,12 +186,12 @@ variable {ε : FlipCondition D₀.n F} {G : Matrix (Fin D₀.n) (Fin D.n) F} (g 
 include g
 theorem subalgebraInProof_8.aevalEqU (x) : ε *ᵥ G *ᵥ x = G *ᵥ x := by rw [mulVec_mulVec, g.g.fix]
 theorem subalgebraInProof_8.subringIdentity (f) : (f • 1, ω f) ∈ subalgebraInProof_9 G := pderivGt.2 ((g.o f).trans (by simp))
-theorem subalgebraInProof_8.isKillingDistinct : isKillingDistinct D.L ℚ = isHomogeneousIdentity G (isKillingDistinct D₀.L ℚ) := Matrix.ext fun i j => by
+theorem subalgebraInProof_8.isKillingDistinct : killingMatrix D.L ℚ = isHomogeneousIdentity G (killingMatrix D₀.L ℚ) := Matrix.ext fun i j => by
   have k := fun i => (pderivGt (A := ad D₀.L F (G *ᵥ Pi.single i 1))).2 (by rw [← g.l, ← mvPolynomialIdentity_24, E.TraceCompCommExtIffMulVecTheory.singleIdentity_27])
   have := g.g.algebraicIndependentEqZero (forallFinTwoSignIdentityMap (k i) (k j))
   rw [← traceIdentity, mul_assoc, ← mvPolynomialIff_2.1 g.c, ← polynomialEqCastHom g.c, g.aevalEqU, ← traceIdentity, ← vecMul_transpose G (Pi.single i 1), ← dotProduct_mulVec, mulVec_mulVec,
     mulVec_mulVec] at this
-  rw [isHomogeneousIdentity, show mvPolynomialInProof_5 F (PureShimura.isKillingDistinct D₀.L ℚ) = PureShimura.isKillingDistinct D₀.L F from Matrix.ext fun _ _ => Rat.cast_intCast _]
+  rw [isHomogeneousIdentity, show mvPolynomialInProof_5 F (PureShimura.killingMatrix D₀.L ℚ) = PureShimura.killingMatrix D₀.L F from Matrix.ext fun _ _ => Rat.cast_intCast _]
   simpa using this
 variable (b : PrimeMatrixCondition D₀ D ι N X)
 include b

@@ -1,7 +1,7 @@
 import P.AbcPolynomialMethod.AllDegreesAbc.RangeEqOne
 
 noncomputable section
-namespace Arithmetic.E.ConstantHAbcStatementCondition
+namespace Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial
 
 variable {p : ℕ} [Fact p.Prime]
@@ -115,10 +115,10 @@ theorem wittVectorGtToRingHom_2 [CharP K p] {n : ℕ} (x : Pt p (ArithmeticCarri
 theorem wittVectorGtToRingHom [CharP K p] {n : ℕ} (k : ℕ) (τ : ι → ℝ) (x : Pt p (ArithmeticCarrier ι φ s) K)
     (hx : (x aevalIff_5).coeff 0 = 1) (l : ι) :
     ∃ b, WittVector.truncate n (WittVector.map (ev K (fun _ : ArithmeticCarrier ι φ s => n) x).toRingHom
-        (aevalIdentity p (fun _ : ArithmeticCarrier ι φ s => n) K (Sum.inl l) * wittVector_5 (ι := ι) (φ := φ) (s := s) p K n (zilberPinkHeightsIdentity n k τ l))) =
-      WittVector.truncate n (x (Sum.inl l)) * b ∧ WittVector.truncate n (x aevalIff_5) ^ zilberPinkHeightsIdentity n k τ l * b = 1 := by
+        (aevalIdentity p (fun _ : ArithmeticCarrier ι φ s => n) K (Sum.inl l) * wittVector_5 (ι := ι) (φ := φ) (s := s) p K n (varWeight n k τ l))) =
+      WittVector.truncate n (x (Sum.inl l)) * b ∧ WittVector.truncate n (x aevalIff_5) ^ varWeight n k τ l * b = 1 := by
   obtain ⟨h1, hmn⟩ := wittVectorGtToRingHom_2 (n := n) x hx
-  refine ⟨∑ i ∈ Finset.range n, (((-1 : ℤ) ^ i * ((zilberPinkHeightsIdentity n k τ l + i - 1).choose i : ℤ) : ℤ) :
+  refine ⟨∑ i ∈ Finset.range n, (((-1 : ℤ) ^ i * ((varWeight n k τ l + i - 1).choose i : ℤ) : ℤ) :
       TruncatedWittVector p n K) * WittVector.truncate n (WittVector.map (ev K (fun _ : ArithmeticCarrier ι φ s => n) x).toRingHom
         (wittVector_26 (ι := ι) (φ := φ) (s := s) p K n)) ^ i, ?_, ?_⟩
   · rw [map_mul, map_mul]
@@ -160,7 +160,7 @@ theorem powBoundInProof_502 {n : ℕ} (hn : 0 < n) (k : ℕ) (τ : ι → ℝ) (
 theorem hzeroZMOD : MvPolynomialPrimeCondition_12 := by
   intro ι φ _ _ n s k hn J z u τ q p _ _ E P hP z' hrep hzeroImpl
   have ht : (q : ℤ) ^ logMvPolynomial n k q J * z' aevalIff_5 ≡ 1 [ZMOD (p : ℤ) ^ n] := hrep aevalIff_5
-  have hl : ∀ l, (q : ℤ) ^ (logMvPolynomial n k q J * zilberPinkHeightsIdentity n k τ l) * z' (Sum.inl l) ≡ z l [ZMOD (p : ℤ) ^ n] :=
+  have hl : ∀ l, (q : ℤ) ^ (logMvPolynomial n k q J * varWeight n k τ l) * z' (Sum.inl l) ≡ z l [ZMOD (p : ℤ) ^ n] :=
     fun l => hrep (Sum.inl l)
   set c : ResidueGeometry.PrimeFieldClosure p := ((z' aevalIff_5 : ℤ) : ResidueGeometry.PrimeFieldClosure p) with hCEqAdd
   have hc : c ≠ 0 := by
@@ -192,29 +192,29 @@ theorem hzeroZMOD : MvPolynomialPrimeCondition_12 := by
   rw [show ev (ResidueGeometry.PrimeFieldClosure p) _ x' (aevalIdentityInl_3 (s := s) (φ := φ) p (ResidueGeometry.PrimeFieldClosure p) n k τ P) =
       ev (ResidueGeometry.PrimeFieldClosure p) (fun _ : ι => n) (Pt.map (ev (ResidueGeometry.PrimeFieldClosure p) _ x').toRingHom
         (fun l => aevalIdentity p (fun _ : ArithmeticCarrier ι φ s => n) (ResidueGeometry.PrimeFieldClosure p) (Sum.inl l) *
-          wittVector_5 (ι := ι) (φ := φ) (s := s) p (ResidueGeometry.PrimeFieldClosure p) n (zilberPinkHeightsIdentity n k τ l))) P from depIdentity_18 x' _ P] at hF0
+          wittVector_5 (ι := ι) (φ := φ) (s := s) p (ResidueGeometry.PrimeFieldClosure p) n (varWeight n k τ l))) P from depIdentity_18 x' _ P] at hF0
   rw [coeffTruncatedWittVectorGt (w := wittVector_2 p (ResidueGeometry.PrimeFieldClosure p) z) ?_ P] at hF0
   · exact hF0
   intro l
   obtain ⟨b, hb1, hb2⟩ := wittVectorGtToRingHom k τ x' hx' l
-  have hmodImpl : z' (Sum.inl l) ≡ z l * z' aevalIff_5 ^ zilberPinkHeightsIdentity n k τ l [ZMOD (p : ℤ) ^ n] := by
-    have h1 := (hl l).symm.mul_right (z' aevalIff_5 ^ zilberPinkHeightsIdentity n k τ l)
-    have h2 := (ht.pow (zilberPinkHeightsIdentity n k τ l)).mul_left (z' (Sum.inl l))
-    rw [show (q : ℤ) ^ (logMvPolynomial n k q J * zilberPinkHeightsIdentity n k τ l) * z' (Sum.inl l) * z' aevalIff_5 ^ zilberPinkHeightsIdentity n k τ l =
-      z' (Sum.inl l) * ((q : ℤ) ^ logMvPolynomial n k q J * z' aevalIff_5) ^ zilberPinkHeightsIdentity n k τ l by rw [pow_mul]; ring] at h1
+  have hmodImpl : z' (Sum.inl l) ≡ z l * z' aevalIff_5 ^ varWeight n k τ l [ZMOD (p : ℤ) ^ n] := by
+    have h1 := (hl l).symm.mul_right (z' aevalIff_5 ^ varWeight n k τ l)
+    have h2 := (ht.pow (varWeight n k τ l)).mul_left (z' (Sum.inl l))
+    rw [show (q : ℤ) ^ (logMvPolynomial n k q J * varWeight n k τ l) * z' (Sum.inl l) * z' aevalIff_5 ^ varWeight n k τ l =
+      z' (Sum.inl l) * ((q : ℤ) ^ logMvPolynomial n k q J * z' aevalIff_5) ^ varWeight n k τ l by rw [pow_mul]; ring] at h1
     rw [one_pow, mul_one] at h2
     exact h2.symm.trans h1.symm
   have hcong : WittVector.truncate n ((z' (Sum.inl l) : ℤ) : WittVector p (ResidueGeometry.PrimeFieldClosure p)) =
       WittVector.truncate n ((z l : ℤ) : WittVector p (ResidueGeometry.PrimeFieldClosure p)) *
-        WittVector.truncate n ((z' aevalIff_5 : ℤ) : WittVector p (ResidueGeometry.PrimeFieldClosure p)) ^ zilberPinkHeightsIdentity n k τ l := by
+        WittVector.truncate n ((z' aevalIff_5 : ℤ) : WittVector p (ResidueGeometry.PrimeFieldClosure p)) ^ varWeight n k τ l := by
     rw [wittVectorIdentity_37 n hmodImpl]
     push_cast
     rw [map_mul, map_pow]
   have hxl : WittVector.truncate n (x' (Sum.inl l)) = WittVector.truncate n ((z l : ℤ) : WittVector p (ResidueGeometry.PrimeFieldClosure p)) *
-      WittVector.truncate n (x' aevalIff_5) ^ zilberPinkHeightsIdentity n k τ l := by
-    have e1 : x' (Sum.inl l) = WittVector.teichmuller p c⁻¹ ^ zilberPinkHeightsIdentity n k τ l *
+      WittVector.truncate n (x' aevalIff_5) ^ varWeight n k τ l := by
+    have e1 : x' (Sum.inl l) = WittVector.teichmuller p c⁻¹ ^ varWeight n k τ l *
         ((z' (Sum.inl l) : ℤ) : WittVector p (ResidueGeometry.PrimeFieldClosure p)) := by
-      show WittVector.teichmuller p (c⁻¹ ^ zilberPinkHeightsIdentity n k τ l) * ((z' (Sum.inl l) : ℤ) : WittVector p (ResidueGeometry.PrimeFieldClosure p)) = _
+      show WittVector.teichmuller p (c⁻¹ ^ varWeight n k τ l) * ((z' (Sum.inl l) : ℤ) : WittVector p (ResidueGeometry.PrimeFieldClosure p)) = _
       rw [map_pow]
     have e2 : x' aevalIff_5 = WittVector.teichmuller p c⁻¹ * ((z' aevalIff_5 : ℤ) : WittVector p (ResidueGeometry.PrimeFieldClosure p)) := by
       show WittVector.teichmuller p (c⁻¹ ^ 1) * ((z' aevalIff_5 : ℤ) : WittVector p (ResidueGeometry.PrimeFieldClosure p)) = _
@@ -227,4 +227,4 @@ theorem hzeroZMOD : MvPolynomialPrimeCondition_12 := by
 
 end transfer
 
-end Arithmetic.E.ConstantHAbcStatementCondition
+end Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget

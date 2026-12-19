@@ -61,7 +61,7 @@ theorem targetCexp {γ : ℝ} {ψ : G → ℂ} (hψ : ∀ τ, ‖ψ τ‖ ≤ 1)
       rw [norm_mul, show (γ : ℂ) * x * I = ((γ * x : ℝ) : ℂ) * I by push_cast; ring,
         norm_exp_ofReal_mul_I, mul_one]
       exact hψ τ)
-  have hValueEqZero_27 : 0 < u0 := by linarith
+  have argumentInProof_426 : 0 < u0 := by linarith
   have hu : 0 ≤ u := ha.trans hau
   have hvImpl : 0 ≤ v := ha.trans hav
   rw [targetEqCexp γ ψ u0 T τ hu logNumberField_3, targetEqCexp γ ψ u0 T τ hvImpl hvT]
@@ -71,13 +71,13 @@ theorem targetCexp {γ : ℝ} {ψ : G → ℂ} (hψ : ∀ τ, ‖ψ τ‖ ≤ 1)
   set isUnitDet_2 := (ψ τ * cexp (γ * u * I)).re with hgu
   set inrLeValuation := (ψ τ * cexp (γ * v * I)).re with hgvImpl
   have hAbsLeIdentity_17 := abs_le.mp (hreImpl u)
-  have hSubNeMapZero : 0 ≤ boundedDegreePolynomial := div_nonneg hValueEqZero_27.le (by linarith)
-  have hDivNonnegIdentity_7 : 0 ≤ bv := div_nonneg hValueEqZero_27.le (by linarith)
+  have hSubNeMapZero : 0 ≤ boundedDegreePolynomial := div_nonneg argumentInProof_426.le (by linarith)
+  have hDivNonnegIdentity_7 : 0 ≤ bv := div_nonneg argumentInProof_426.le (by linarith)
   have hMulEqBy_237 : |bu - bv| ≤ boundedDegreePolynomial * |u - v| := by
     have hp : 0 < (u0 + u) * (u0 + v) := mul_pos (by linarith) (by linarith)
     have e : bu - bv = u0 * (v - u) / ((u0 + u) * (u0 + v)) := by
       rw [hbu, hbv]; field_simp; ring
-    rw [e, abs_div, abs_mul, abs_of_pos hValueEqZero_27, abs_of_pos hp, abs_sub_comm v u,
+    rw [e, abs_div, abs_mul, abs_of_pos argumentInProof_426, abs_of_pos hp, abs_sub_comm v u,
       div_le_iff₀ hp]
     have key : u0 ≤ boundedDegreePolynomial * ((u0 + u) * (u0 + v)) := by
       rw [hba, div_mul_eq_mul_div, le_div_iff₀ (by linarith)]
@@ -108,7 +108,7 @@ theorem targetCexp {γ : ℝ} {ψ : G → ℂ} (hψ : ∀ τ, ‖ψ τ‖ ≤ 1)
     calc ‖ψ τ‖ * ‖cexp (γ * u * I) - cexp (γ * v * I)‖ ≤ 1 * (|γ| * |u - v|) :=
           mul_le_mul (hψ τ) hexpImpl (norm_nonneg _) zero_le_one
       _ = |γ| * |u - v| := one_mul _
-  have hDivLeDivOfNonnegLeftIdentity_3 : bv ≤ boundedDegreePolynomial := div_le_div_of_nonneg_left hValueEqZero_27.le (by linarith) (by linarith)
+  have hDivLeDivOfNonnegLeftIdentity_3 : bv ≤ boundedDegreePolynomial := div_le_div_of_nonneg_left argumentInProof_426.le (by linarith) (by linarith)
   have h1 : |1 + isUnitDet_2| ≤ 2 := abs_le.mpr ⟨by linarith, by linarith⟩
   have e : bu * (1 + isUnitDet_2) - bv * (1 + inrLeValuation) = (bu - bv) * (1 + isUnitDet_2) + bv * (isUnitDet_2 - inrLeValuation) := by ring
   rw [e]
@@ -192,13 +192,13 @@ theorem targetDiv {γ : ℝ} {ψ : G → ℂ} (hψ : ∀ τ, ‖ψ τ‖ ≤ 1) 
     (hu1 : (r : ℝ) * Δ ≤ u) (hu2 : u ≤ ((r : ℝ) + 1) * Δ) :
     |(∫ v in (r : ℝ) * Δ..((r : ℝ) + 1) * Δ, target γ ψ u0 T τ v) / Δ - target γ ψ u0 T τ u| ≤
       (2 + |γ|) * Δ * (u0 / (u0 + r * Δ)) := by
-  have hValueEqZero_27 : 0 < u0 := by linarith
+  have argumentInProof_426 : 0 < u0 := by linarith
   have hr0 : 0 ≤ (r : ℝ) * Δ := by positivity
   have hle : (r : ℝ) * Δ ≤ ((r : ℝ) + 1) * Δ := by nlinarith
-  have hb0Impl : 0 ≤ u0 / (u0 + r * Δ) := div_nonneg hValueEqZero_27.le (by linarith)
+  have hb0Impl : 0 ≤ u0 / (u0 + r * Δ) := div_nonneg argumentInProof_426.le (by linarith)
   set C := (2 + |γ|) * (u0 / (u0 + r * Δ)) * Δ with hC
   set submonoidInProof_6 := ∫ v in (r : ℝ) * Δ..((r : ℝ) + 1) * Δ, target γ ψ u0 T τ v with polynomialInProof_118
-  have hI := intervalIntegrableTarget (γ := γ) hψ hValueEqZero_27 T τ ((r : ℝ) * Δ) (((r : ℝ) + 1) * Δ)
+  have hI := intervalIntegrableTarget (γ := γ) hψ argumentInProof_426 T τ ((r : ℝ) * Δ) (((r : ℝ) + 1) * Δ)
   have hbound : ∀ v ∈ Set.uIoc ((r : ℝ) * Δ) (((r : ℝ) + 1) * Δ),
       ‖target γ ψ u0 T τ v - target γ ψ u0 T τ u‖ ≤ C := by
     intro v hvImpl

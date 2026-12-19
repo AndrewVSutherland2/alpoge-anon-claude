@@ -35,13 +35,13 @@ private theorem boundedDegreeMvPolynomial_2 {σ : Type} (g : ℕ) : Bounded g (1
   rw [MvPolynomial.support_one]
   simpa using Nat.one_le_two_pow
 
-private theorem powBoundInProof_49 {G : ℕ → ℕ} (hG : ValuationCondition G) (m : ℕ) : (m + 2) ^ 2 ≤ G m :=
+private theorem powBoundInProof_49 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (m : ℕ) : (m + 2) ^ 2 ≤ G m :=
   (Nat.pow_le_pow_right (by omega) (by omega)).trans (hG.2 m)
 
-private theorem mulLePow_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (m : ℕ) : m ≤ G m :=
+private theorem mulLePow_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (m : ℕ) : m ≤ G m :=
   le_trans (by nlinarith) (powBoundInProof_49 hG m)
 
-private theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : ValuationCondition G) {m n : ℕ} (h : m ≤ n) (b : ℕ) :
+private theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {m n : ℕ} (h : m ≤ n) (b : ℕ) :
     G^[m] b ≤ G^[n] b := by
   induction n, h using Nat.le_induction with
   | base => exact le_rfl
@@ -74,7 +74,7 @@ theorem hGGBGt : LiftEffectiveFormCondition := by
   choose node perm hπ using hfr
   let E : FieldCharZeroCharZeroQuotData := FieldCharZeroCharZeroQuotData.mk X.K τ y hS.indep
   have hBGtIdentity_10 : SizeCalculus.AlgOfSizeNatAbsCondition G := bGt.1
-  have mvPolynomialDistinct : SizeCalculus.AlgOfSizeQuotOfSizeCondition G := bGt.2.1
+  have argumentInProof_488 : SizeCalculus.AlgOfSizeQuotOfSizeCondition G := bGt.2.1
   let A₁ : Finset X.K := Finset.univ.image c
   let A₂ : Finset X.K := Finset.univ.image X.T
   let A₃ : Finset X.K := {ϑ, (derivationInProof_2 c X.T 𝓜.dl)⁻¹}
@@ -88,7 +88,7 @@ theorem hGGBGt : LiftEffectiveFormCondition := by
   have hN2 := hN 2 (by norm_num)
   simp only [Function.iterate_zero, id, Function.iterate_one] at inlInr hN1
   have hinv : AlgOfSize (G (G g)) y (derivationInProof_2 c X.T 𝓜.dl)⁻¹ := by
-    refine (mvPolynomialDistinct E (G g) (γ ⊕ Fin X.s)).1 (Sum.elim c X.T) _ (fun l => ?_)
+    refine (argumentInProof_488 E (G g) (γ ⊕ Fin X.s)).1 (Sum.elim c X.T) _ (fun l => ?_)
       ⟨1, 𝓜.dl, boundedDegreeMvPolynomial_2 _, extInProof_2.2.1, by rw [aevalEqSupport_4]; exact hdl, ?_⟩
     · rcases l with j | i
       · exact algOfSize (hS.size.1 j) (mulLePow_3 hG g)

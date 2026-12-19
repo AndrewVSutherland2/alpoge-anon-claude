@@ -57,11 +57,11 @@ theorem charZeroRingHomMap : IsAlgClosedDerivationCondition := by
   have : Module.IsTorsionFree E K := FaithfulSMul.to_isTorsionFree _ _
   let pairIdentity : K →ₐ[E] Ω n := IsAlgClosed.lift
   let toOverBaseChange : K →+* Ω n := pairIdentity.toRingHom
-  have hConstantCoeffEqZero : ∀ e : E, toOverBaseChange (e : K) = ψ e := fun e => pairIdentity.commutes e
+  have argumentInProof_407 : ∀ e : E, toOverBaseChange (e : K) = ψ e := fun e => pairIdentity.commutes e
   have hL : ∀ a : L, toOverBaseChange (algebraMap L K a) = algebraMap ℂ (Ω n) (algebraMap L ℂ a) := by
     intro a
     have h1 : algebraMap L K a = ((algebraMap L E a : E) : K) := rfl
-    rw [h1, hConstantCoeffEqZero]
+    rw [h1, argumentInProof_407]
     show algebraMap (mvPolynomialInProof_96 n) (Ω n) (IsFractionRing.lift hgi (hτ.1.reprField (algebraMap L E a))) = _
     rw [AlgHom.commutes, IsScalarTower.algebraMap_apply L (MvPolynomial (Fin n) L)
       (FractionRing (MvPolynomial (Fin n) L)), IsFractionRing.lift_algebraMap]
@@ -72,7 +72,7 @@ theorem charZeroRingHomMap : IsAlgClosedDerivationCondition := by
     intro i
     have hmem : τ i ∈ E := IntermediateField.subset_adjoin L _ ⟨i, rfl⟩
     have h1 : τ i = ((⟨τ i, hmem⟩ : E) : K) := rfl
-    rw [h1, hConstantCoeffEqZero]
+    rw [h1, argumentInProof_407]
     have hr : hτ.1.reprField ⟨τ i, hmem⟩ =
         algebraMap (MvPolynomial (Fin n) L) (FractionRing (MvPolynomial (Fin n) L))
           (MvPolynomial.X i) := by

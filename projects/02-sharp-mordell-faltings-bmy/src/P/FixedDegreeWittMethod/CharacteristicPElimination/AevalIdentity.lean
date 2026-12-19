@@ -74,7 +74,7 @@ theorem oneLePowOut {w₀ : ℕ} {b : Fin s × Fin m →₀ ℕ} (hb : Finsupp.w
     have hd' : ((Finsupp.weight (mvPolynomialWittVector_3 p i) b : ℕ) : ℤ) ≤ w₀ := by exact_mod_cast hd
     have hw : (w₀ : ℤ) ≤ w₀ * (p : ℤ) ^ m := le_mul_of_one_le_right (by positivity) hT'
     have hd0Impl : (0 : ℤ) ≤ ((Finsupp.weight (mvPolynomialWittVector_3 p i) b : ℕ) : ℤ) := by positivity
-    have hAlgebraMapNeZero : (0 : ℤ) ≤ l * (p : ℤ) ^ m := by positivity
+    have argumentInProof_405 : (0 : ℤ) ≤ l * (p : ℤ) ^ m := by positivity
     rw [abs_le]
     push_cast
     constructor <;> nlinarith

@@ -92,13 +92,13 @@ theorem dualCondition_4 : DualCondition_6 := by
     exact hAlternatingMap t ht
   have hreg : m.Regular := fun s =>
     ⟨(hFormHeightFunctionField s).1, lt_of_le_of_lt (hExpBound_8 s) ENNReal.ofReal_lt_top⟩
-  have differentiableOnEqExp : ∀ O : ValuationSubring A.functionField,
+  have argumentInProof_397 : ∀ O : ValuationSubring A.functionField,
       InLogLattice O 1 (m.algebraMapCoeff K A.functionField) := by
     intro O
     simp only [TopFormModel.algebraMapCoeff, Algebra.algebraMap_self_apply, hmxImpl, hmcImpl]
     exact slopeSharp.inLogLatticeGtKaehlerDifferential O _ _ fun i =>
       hLog K A.functionField O t (x i) (y i) (hgen.1 i)
-  have hab := hRootHzero_2 K A.functionField A.dim m V hV hExpBound_8 differentiableOnEqExp
+  have hab := hRootHzero_2 K A.functionField A.dim m V hV hExpBound_8 argumentInProof_397
   obtain ⟨h, hh, hValuation⟩ := argumentInProof_20 K A m hreg
   rw [hh] at hab
   have hab' : d * (-Real.log V / 2) ≤ d * h := by rw [vecMulVecInProof_2]; exact_mod_cast hab

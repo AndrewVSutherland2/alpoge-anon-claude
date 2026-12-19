@@ -168,7 +168,7 @@ private theorem optionEquivLeftCoeff_2 {g : ℕ} {S : Set (MvPolynomial (Option 
 
 end MeasurableSpaceMeasureCondition_4
 
-private theorem lamIffSubmodule_2 {μ F : Type} [Field F] {G : ℕ → ℕ} (hG : ValuationCondition G)
+private theorem lamIffSubmodule_2 {μ F : Type} [Field F] {G : ℕ → ℕ} (hG : IsGrowthFunction G)
     (skelInProof_2 : InfiniteMvPolynomialCondition_2 G) {g : ℕ} {t : Option μ → F} {ν : Polynomial (MvPolynomial μ ℤ)}
     (hν : NatDegreeBoundedDegreeCondition (G g) ν) (hdegImpl : 0 < ν.natDegree) (hlc : aeval (t ∘ some) ν.leadingCoeff ≠ 0)
     {f : MvPolynomial (Option μ) ℤ} (hf : Bounded g f) (hft : aeval t f = 0) :

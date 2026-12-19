@@ -77,9 +77,9 @@ private theorem logInProof_143 {d : ℕ} (hd : 1 ≤ d) (t : ℕ) : IsRothExpone
     _ = ((2 + δ) ^ 2) ^ logInProof_29 d t := mul_one _
 
 private theorem addIdentity_703 (d t : ℕ) :
-    (d : ℝ) - (2 + 5 / (6 * ((t : ℝ) + 1))) - 2 * (1 / (((arithmeticRoth_9 t : ℕ) : ℝ) + 1)) =
+    (d : ℝ) - (2 + 5 / (6 * ((t : ℝ) + 1))) - 2 * (1 / (((twelveFoldIndex t : ℕ) : ℝ) + 1)) =
       (d : ℝ) - 2 - 2 * (1 / (2 * ((t : ℝ) + 1))) := by
-  unfold arithmeticRoth_9
+  unfold twelveFoldIndex
   push_cast
   have hT : (t : ℝ) + 1 ≠ 0 := by positivity
   have hT' : 12 * (t : ℝ) + 11 + 1 ≠ 0 := by positivity
@@ -91,13 +91,13 @@ theorem unfoldLog : SqrtConditionLogCondition := by
   refine ⟨fun d t hd F hF => ?_, fun d t hd F hF => ?_⟩
   · unfold IsCoprimeLogCondition_2
     intro x y hxy hNeInProof hC
-    have h := hT (logInProof_29 d t) d (arithmeticRoth_9 t) (by unfold logInProof_29; omega) hd _
+    have h := hT (logInProof_29 d t) d (twelveFoldIndex t) (by unfold logInProof_29; omega) hd _
       (Or.inl (logInProof_143 (by omega) t)) F hF x y hxy hNeInProof hC
     rw [← addIdentity_703 d t]
     exact h
   · unfold PrimeIsCoprimeCondition_2
     intro S hSp x y hxy hNeInProof hC
-    have h := hS (logInProof_29 d t) d (arithmeticRoth_9 t) (by unfold logInProof_29; omega) hd _
+    have h := hS (logInProof_29 d t) d (twelveFoldIndex t) (by unfold logInProof_29; omega) hd _
       (Or.inl (logInProof_143 (by omega) t)) F hF S hSp x y hxy hNeInProof hC
     rw [← addIdentity_703 d t]
     exact h

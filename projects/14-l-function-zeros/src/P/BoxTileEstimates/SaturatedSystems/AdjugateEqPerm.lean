@@ -1,13 +1,13 @@
 module
 public import P.BoxTileEstimates.SaturatedSystems.SysCore
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition2
+public import P.ResidueBoxFamilies.RampProfiles.ExistsCoefficientNetWithTransfer
 public import P.GaloisPrimeEstimates.ScaleParameters.LamCondition
 import P.BoxTileEstimates.SaturatedSystems.ExistsLogExp4
 import P.BoxTileEstimates.SaturatedSystems.ExistsLogExp2
 import P.BoxTileEstimates.SaturatedSystems.OnePointNatCastApply
 import P.BoxTileEstimates.SaturatedSystems.MulGeMatrix
 import P.ResidueBoxProfiles.RampProfileBounds.OnePointZMod
-import P.ResidueBoxFamilies.FamilyClosenessBounds.ProductSubmodules
+import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
 import P.ResidueBoxProfiles.RampProfileBounds.CoeffCondition
 import P.GaloisPrimeEstimates.ScaleParameters.LogBound
 
@@ -16,7 +16,7 @@ import P.GaloisPrimeEstimates.ScaleParameters.LogBound
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.FullImpl
+namespace ArtinLSeries.CoreApproximation
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter
 
 theorem powBoundInProof_1400 {Θ T m : ℝ} {c k : ℕ} (hΘ : 1 ≤ Θ) (hT : Θ ^ c ≤ T) (hm : 0 < m) (hk : (k : ℝ) * m ≤ c) :
@@ -38,7 +38,7 @@ theorem powBoundInProof_1307 {T : ℝ} (hT : 1 ≤ T) {j : ℕ} (hj : j ≤ 7) :
   rw [neg_le_neg_iff]
   linarith
 
-theorem submoduleMembership_2 (hTS : CoefficientNets.ArtinLSeriesCondition) (hdropHyp : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) : ∃ c₀ : ℕ, ∀ ce : ℕ, c₀ ≤ ce → ∀ A : ℕ, ∃ C c : ℕ,
+theorem submoduleMembership_2 (hTS : CoefficientNets.ExistsCoefficientNetWithTransfer) (hdropHyp : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) : ∃ c₀ : ℕ, ∀ ce : ℕ, c₀ ≤ ce → ∀ A : ℕ, ∃ C c : ℕ,
     ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition), ParWidthFactorialBoundTestData c₀ sc g →
     SubringOrderExponentTestData c sc g sc.T → (g.β * sc.T) ^ c ≤ sc.G → ResidueFamilyEstimates.TendstoNhdsCondition sc → sc.G ^ c ≤ sc.ω.Λ → sc.e = (sc.T ^ ce)⁻¹ →
     ∀ (Θ : ℝ) (r : ℕ), 1 ≤ r → r ≤ sc.n → (r : ℝ) ≤ Θ → 100 ≤ Θ → Θ ^ c ≤ sc.T →
@@ -52,7 +52,7 @@ theorem submoduleMembership_2 (hTS : CoefficientNets.ArtinLSeriesCondition) (hdr
       Real.log q + Real.log q' ≤ sc.T ^ (1 / 1000 : ℝ) → (C : ℝ) ^ r * sc.Y ^ sc.n * (g.β * sc.T) ^ c ≤ q' →
     ∀ (J : w.AtTopMeasureCondition sc q (rangeIndicator_2 g f)) (J' : ∀ l : Fin (r + 1), w.AtTopMeasureCondition sc q' (rangeIndicator_3 g f r l)),
       FamilyOperations.CondSuccCondition (famZMod_6 r 0 J q' ϖ R)
-        (FamImpl.smul (10 * r : ℝ≥0) (FamImpl.productSubmodules fun α : Unit × Fin (r + 1) => (J' α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl))
+        (FamImpl.smul (10 * r : ℝ≥0) (FamImpl.pi fun α : Unit × Fin (r + 1) => (J' α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl))
         (Θ ^ (-(A : ℝ))) := by
   obtain ⟨c₀, hc₀⟩ := MulLeMulOfNonnegLeftCeilMonoTheory.existsLogExp_6 hTS hdropHyp
   refine ⟨c₀, fun ce hce A => ?_⟩
@@ -156,10 +156,10 @@ theorem submoduleMembership_2 (hTS : CoefficientNets.ArtinLSeriesCondition) (hdr
   have hcard : (Fintype.card (Unit × Fin (r + 1)) : ℝ) ≤ s3Impl := by
     rw [Fintype.card_prod, Fintype.card_unit, Fintype.card_fin]; push_cast; linarith only [hT2Impl, hTBound_3, hΘ, realInProof_61]
   have realInProof_81 : ((3 : ℕ) : ℝ) ≤ s3Impl := by rw [Nat.cast_ofNat]; linarith only [hT2Impl, hTBound_3, hΘ]
-  have hc3 : ∀ i : Fin 3, (padicIntDistinct (artinLSeriesFilter_2 i) : ℝ) + r + (artinLSeriesFull 0 (artinLSeriesFilter_2 i) : ℝ) ≤ s3Impl := by
-    intro i; fin_cases i <;> simp [artinLSeriesFilter_2, padicIntDistinct, artinLSeriesFull] <;> linarith only [hT2Impl, hTBound_3, hΘ, realInProof_61]
-  have hvImpl : ∀ (i : Fin 3) (u : ℤ), artinLSeriesFilter_2 i = some u → |u| ≤ 2 := by
-    intro i u h; fin_cases i <;> simp [artinLSeriesFilter_2] at h <;> subst h <;> norm_num
+  have hc3 : ∀ i : Fin 3, (padicIntDistinct (threePoints i) : ℝ) + r + (infinityWeight 0 (threePoints i) : ℝ) ≤ s3Impl := by
+    intro i; fin_cases i <;> simp [threePoints, padicIntDistinct, infinityWeight] <;> linarith only [hT2Impl, hTBound_3, hΘ, realInProof_61]
+  have hvImpl : ∀ (i : Fin 3) (u : ℤ), threePoints i = some u → |u| ≤ 2 := by
+    intro i u h; fin_cases i <;> simp [threePoints] at h <;> subst h <;> norm_num
   have hptImpl : FamilyOperations.GcdCondition (![0, 1, 2] : Fin 3 → ℤ) (1, 0) := ⟨by simp, fun v => by simp⟩
   have heightLeFinrank : (∀ i, (|(![0, 1, 2] : Fin 3 → ℤ) i| : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ)) ∧
       (|((1, 0) : ℤ × ℤ).1| : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ) ∧ (|((1, 0) : ℤ × ℤ).2| : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ) := by
@@ -168,9 +168,9 @@ theorem submoduleMembership_2 (hTS : CoefficientNets.ArtinLSeriesCondition) (hdr
     · simp <;> linarith only [hT2Impl, hTBound_3, hΘ]
     · simp <;> linarith only [hT2Impl, hTBound_3, hΘ]
   have hPowEqLeTrans_57 : sc.G ^ 100 ≤ sc.ω.Λ := le_trans (pow_le_pow_right₀ hG1Impl (by omega)) hPowEqPowLePowRight
-  have hNormLeX := fun i : Fin 3 => ArtinLSeries.CutOutInWeightImpl.MeasureTheoryMonoTheory.coeffCondition_4
+  have hNormLeX := fun i : Fin 3 => ArtinLSeries.ProductFamilyEstimates.MeasureTheoryMonoTheory.coeffCondition_4
     (ShiftedCoefficientFamilies.coeffConditionFam (Q := fun _ : Unit × Fin (r + 1) => q) (Q' := fun _ : Unit × Fin (r + 1) => q')
-      (g := fun _ => rangeIndicator_2 g f) hByIdentity (artinLSeriesFilter_2 i) (hvImpl i) (artinLSeriesFull 0 (artinLSeriesFilter_2 i)) (padicIntDistinct (artinLSeriesFilter_2 i)) (hc3 i)
+      (g := fun _ => rangeIndicator_2 g f) hByIdentity (threePoints i) (hvImpl i) (infinityWeight 0 (threePoints i)) (padicIntDistinct (threePoints i)) (hc3 i)
       (fun _ => J) (fun _ => hPowEqBy_51) (fun _ => hlq) hcard) hTBound_8
   have hMulIdentity_496 : ((10 * r / 3 : ℝ≥0) : ℝ) ≤ s3Impl := by push_cast; linarith only [hT2Impl, hTBound_3, hΘ, realInProof_61]
   have hPrimrecSuccIdentity : ResidueFamilyEstimates.oneInProof sc 5 ≤ 1 / 100 := by linarith only [hErrBound 5 (by norm_num), hu', hx1]
@@ -178,7 +178,7 @@ theorem submoduleMembership_2 (hTS : CoefficientNets.ArtinLSeriesCondition) (hdr
     ((pow_le_pow_right₀ hBaseIdentity_4 hc1).trans hExpLeMul_5) hByIdentity ((pow_le_pow_right₀ hG1Impl hc1).trans hPowEqPowLePowRight) he Θ r hr1 hrn realInProof_61 hΘ
     ((pow_le_pow_right₀ hOneStrictBound_2 hc1).trans hPowBound_3) logInProof_151 hNeZeroIffExists_11 hη ϖ i₀ hi₀ hLeTransIdentity_34 hϖ f hfnImpl hf
   have valuationAlgebraMap_5 := ShiftedCoefficientFamilies.famGt_6 (Φ := Unit) (r := r) hByIdentity injectiveInProof_2 (by norm_num) realInProof_81 hptImpl heightLeFinrank ϖ hLe_57 realInProof_86 R
-    realInProof_110 hPowEqLeTrans_57 artinLSeriesFilter_2 hvImpl (fun i => padicIntDistinct (artinLSeriesFilter_2 i)) (fun i => artinLSeriesFull 0 (artinLSeriesFilter_2 i)) hc3
+    realInProof_110 hPowEqLeTrans_57 threePoints hvImpl (fun i => padicIntDistinct (threePoints i)) (fun i => infinityWeight 0 (threePoints i)) hc3
     (g := fun _ _ => rangeIndicator_2 g f) (fun _ _ => J.of_applyInProof) (fun _ _ => J.le_one) hcard (Q := fun _ _ => q)
     (fun _ _ => logInProof_150) (fun _ _ => J) q' (fun _ _ => hQ1Impl) hPowEqBy_51 hPrimrecSuccIdentity hNormLeX (10 * r / 3 : ℝ≥0) hMulIdentity_496
     (a' := fun α => rangeIndicator_3 g f r α.2) (fun α => (J' α.2).of_applyInProof) (fun α => (J' α.2).le_one) (fun α => J' α.2)
@@ -197,8 +197,8 @@ theorem submoduleMembership_2 (hTS : CoefficientNets.ArtinLSeriesCondition) (hdr
       exact hd.trans (le_of_eq (by ring)))
   intro X hX
   have h1 := FamilyOperations.CondSuccCondition.smul 3 valuationAlgebraMap_5 X hX
-  have e2 : ((FamImpl.smul (10 * r : ℝ≥0) (FamImpl.productSubmodules fun α : Unit × Fin (r + 1) => (J' α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y X) =
-      (FamImpl.smul 3 (FamImpl.smul (10 * r / 3 : ℝ≥0) (FamImpl.productSubmodules fun α : Unit × Fin (r + 1) => (J' α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl))).Y X := by
+  have e2 : ((FamImpl.smul (10 * r : ℝ≥0) (FamImpl.pi fun α : Unit × Fin (r + 1) => (J' α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y X) =
+      (FamImpl.smul 3 (FamImpl.smul (10 * r / 3 : ℝ≥0) (FamImpl.pi fun α : Unit × Fin (r + 1) => (J' α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl))).Y X := by
     show (10 * r : ℝ≥0) • _ = (3 : ℝ≥0) • ((10 * r / 3 : ℝ≥0) • _)
     rw [smul_smul]; congr 1; exact NNReal.eq (by push_cast; ring)
   rw [e2]
@@ -207,7 +207,7 @@ theorem submoduleMembership_2 (hTS : CoefficientNets.ArtinLSeriesCondition) (hdr
   rw [hxA, lamInProof_81]
   linarith only [hPowEqBy_385, hErrBound 7 le_rfl, hErrBound 5 (by norm_num), hu', hx0]
 
-theorem adjugateEqPerm (hTS : CoefficientNets.ArtinLSeriesCondition) (hdropHyp : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) : ∃ c₀ : ℕ, ∀ ce : ℕ, c₀ ≤ ce → ∀ A : ℕ, ∃ C c : ℕ,
+theorem adjugateEqPerm (hTS : CoefficientNets.ExistsCoefficientNetWithTransfer) (hdropHyp : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) : ∃ c₀ : ℕ, ∀ ce : ℕ, c₀ ≤ ce → ∀ A : ℕ, ∃ C c : ℕ,
     ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition), ParWidthFactorialBoundTestData c₀ sc g →
     SubringOrderExponentTestData c sc g sc.T → (g.β * sc.T) ^ c ≤ sc.G → ResidueFamilyEstimates.TendstoNhdsCondition sc → sc.G ^ c ≤ sc.ω.Λ → sc.e = (sc.T ^ ce)⁻¹ →
     ∀ (Θ : ℝ) (r : ℕ), 1 ≤ r → r ≤ sc.n → (r : ℝ) ≤ Θ → 100 ≤ Θ → Θ ^ c ≤ sc.T →
@@ -222,8 +222,8 @@ theorem adjugateEqPerm (hTS : CoefficientNets.ArtinLSeriesCondition) (hdropHyp :
     ∀ (J : w.AtTopMeasureCondition sc q (rangeIndicator_2 g fun i => if i ∈ U then n' else 0))
       (J' : ∀ l : Fin (r + 1), w.AtTopMeasureCondition sc q' (filterIndicator g U r l)),
       FamilyOperations.CondSuccCondition (FamilyOperations.univCard (5 * r : ℝ≥0) (famZMod_6 r 0 J q' ϖ R))
-        (FamImpl.smul (r : ℝ≥0) (FamImpl.productSubmodules fun α : Unit × Fin (r + 1) => (J' α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl))
+        (FamImpl.smul (r : ℝ≥0) (FamImpl.pi fun α : Unit × Fin (r + 1) => (J' α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl))
         (Θ ^ (-(A : ℝ))) :=
   MulLeMulOfNonnegLeftCeilMonoTheory.existsLogExp_7 hTS hdropHyp (submoduleMembership_2 hTS hdropHyp)
 
-end ArtinLSeries.FullImpl
+end ArtinLSeries.CoreApproximation

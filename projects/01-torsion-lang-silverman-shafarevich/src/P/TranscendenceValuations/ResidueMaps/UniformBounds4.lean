@@ -5,7 +5,7 @@ import P.TranscendenceValuations.DualDerivationBases.UniformBounds
 import P.TranscendenceValuations.ResidueMaps.UniformBounds5
 import P.TranscendenceValuations.PrimeReductionFilters.Val
 import P.TranscendenceValuations.ResidueMaps.UniformBounds7
-import P.TranscendenceValuations.ResidueMaps.DNeCoeff
+import P.TranscendenceValuations.ResidueMaps.BoundedByJacobianPowIff6
 import P.TranscendenceValuations.ResidueMaps.ContDiffAtGtFderiv
 import P.TranscendenceValuations.ResidueMaps.UniformBounds8
 import P.TranscendenceValuations.ResidueMaps.UniformBounds6

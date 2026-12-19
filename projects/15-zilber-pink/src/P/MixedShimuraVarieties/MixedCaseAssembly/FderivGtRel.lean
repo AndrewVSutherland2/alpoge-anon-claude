@@ -33,19 +33,19 @@ theorem countableSubmodule_2 {V : Type} [AddCommGroup V] [Module ℚ V] [Module.
   Function.Surjective.countable (f := fun s : Finset V => Submodule.span ℚ (s : Set V)) fun U => IsNoetherian.noetherian U
 
 theorem injectivePolynomialMid (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonicalHeightsAddBoundGraphData) (y : SubgroupZModSpanIdentityDerivation) (j : Jb) (sumMemMap : SubMembershipIsFormCondition) (atlas : OptimalSubvarieties.UniformizingMaps.SymCondition) (autExpIdentity : PureShimura.G.MatrixCondition_13) (traceMemSpan : BaseVarSubMembershipCondition) (l1 : LieMinpolyIdentityCondition) (l2Impl : MinpolyIdentityIsOpenCondition)
-    (expLeNorm : IsOpenIsConnectedCondition_2) (fderivGt : InfinitePlaceModelCondition) (al : MatrixOptCondition) (finsuppStrictBound : InfinitePlaceSubmoduleCondition) (rel : InfinitePlaceSubfieldCondition) (as : BaseMetricCondition) : ClosedConditionSubmoduleCondition_2 := fun g =>
-  PrimesPminLogPminData.mono (PrimesPminLogPminData.depGt (PrimesPminLogPminData.depGt (PrimesPminLogPminData.depGt (fderivGt g) (aevalEqZero_6 a sumMemMap fderivGt al g)) (PrimesPminLogPminData.depGt (finsuppStrictBound g) (mvPolynomialDistinct_3 a y rel g))) (PrimesPminLogPminData.depGt (PrimesPminLogPminData.depGt (as g) (atlas g))
-    (PrimesPminLogPminData.depGt (a.b.extInProof_13 g) (a.b.conjInProof_8 g)))) fun M m0 ⟨⟨⟨fderivGt, al⟩, finsuppStrictBound, rel⟩, ⟨as, atlas⟩, ⟨c, hMinpolyIdentityPar, valuationLtOne⟩, mu⟩ r _ _ h3 B κ _ θ 𝒯 b V hV => by
+    (expLeNorm : IsOpenIsConnectedCondition_2) (fderivGt : InfinitePlaceModelCondition) (al : MatrixOptCondition) (argumentInProof_399 : InfinitePlaceSubmoduleCondition) (rel : InfinitePlaceSubfieldCondition) (as : BaseMetricCondition) : ClosedConditionSubmoduleCondition_2 := fun g =>
+  PrimesPminLogPminData.mono (PrimesPminLogPminData.depGt (PrimesPminLogPminData.depGt (PrimesPminLogPminData.depGt (fderivGt g) (aevalEqZero_6 a sumMemMap fderivGt al g)) (PrimesPminLogPminData.depGt (argumentInProof_399 g) (mvPolynomialDistinct_3 a y rel g))) (PrimesPminLogPminData.depGt (PrimesPminLogPminData.depGt (as g) (atlas g))
+    (PrimesPminLogPminData.depGt (a.b.extInProof_13 g) (a.b.conjInProof_8 g)))) fun M m0 ⟨⟨⟨fderivGt, al⟩, argumentInProof_399, rel⟩, ⟨as, atlas⟩, ⟨c, hMinpolyIdentityPar, valuationLtOne⟩, mu⟩ r _ _ h3 B κ _ θ 𝒯 b V hV => by
   obtain ⟨𝒟⟩ := mu r ⊥ fun S u => by rw [show S = 0 from u]; exact isSymm_zero
   obtain ⟨⟨finiteSet, finsuppAntidiagIffDegree⟩, q, -⟩ := fderivGt r _ 𝒟 h3 B κ θ 𝒯 b
   have wbImpl : ∀ p ∈ B.X r, ∀ z ∈ submoduleSubmodule (OptimalSubvarieties.detNeAlgebraMap g ⊥, ⊥) p, z = p := fun p hp z v => by
     obtain ⟨v1, v2⟩ := (submoduleSubmoduleEqSubmodule a sumMemMap 𝒟.symm hp).1 v
     obtain ⟨S, s1, s2⟩ := (((a.l.extInProof_3 g r).2.2 _ hp.1).2.2.2.2.2 _ 𝒟.symm).2.2.2.le v1
-    exact Prod.ext (by rw [s2, show S = 0 by simpa [OptimalSubvarieties.submoduleMatrix_6] using s1]; simp [OptimalSubvarieties.distBound_6]) v2
+    exact Prod.ext (by rw [s2, show S = 0 by simpa [OptimalSubvarieties.submoduleMatrix_6] using s1]; simp [OptimalSubvarieties.lowerRightBlock]) v2
   have e : ClosedImpl (B.X r) (isHomogeneousIdentity (intermediateFieldIdentity 𝒟.θ θ)) = ClosedImpl (B.X r) (isHomogeneousIdentity (intermediateFieldIdentity (OptimalSubvarieties.co M) θ)) := funext fun W => propext
     (((q ⊤).1 W).trans (and_iff_left_of_imp fun c p u z v => (wbImpl p (OptimalSubvarieties.N.wSubsetX_2 c u) z v).symm ▸ u))
   have e1 : Subvariety (B.X r) (isHomogeneousIdentity (intermediateFieldIdentity 𝒟.θ θ)) = Subvariety (B.X r) (isHomogeneousIdentity (intermediateFieldIdentity (OptimalSubvarieties.co M) θ)) := by unfold SiegelModularVarieties.F.Subvariety; rw [e]
-  obtain ⟨w1Impl, w2Impl⟩ := finsuppStrictBound r _ 𝒟 h3 B κ θ 𝒯 b
+  obtain ⟨w1Impl, w2Impl⟩ := argumentInProof_399 r _ 𝒟 h3 B κ θ 𝒯 b
   rw [SiegelModularVarieties.F.ClosedConditionIsLeastCondition, e1] at w1Impl
   rw [e, e1] at w2Impl
   obtain ⟨G, -⟩ := subringMatrix_8 a x j g r M M B 1
@@ -63,7 +63,7 @@ theorem injectivePolynomialMid (a : SubmoduleFrameSubalgebraEmbGraphData) (x : L
     ⟨_, fun p hp => ⟨((l1 g r B).1 ⊥ 𝒟.symm p hp).2.1, ?_⟩⟩ (fun _ _ => xMembership) (fun l p => (Set.countable_range
       fun t : SiegelModularVarieties.submoduleAddSubmonoid (g + r) × memPts B.D.n => valuationStrictBound t.1 t.2 p).mono fun z u => ?_) G.op (fun _ => elimMemRange G)
     (fun i v u => (analyticAtGt_4 _ (((hH _).1 (co M i.1)).1 _ u.1)).mul (analyticAtGt_4 _ ((evalDistinct_7 x.idealIdentity m0 h3 b G.c MonodromyFramework.AlgImpl.memConnectedComponentInMemMem).elim
-      fun _ ⟨_, _, h⟩ => h.2.2.1 i.2 _ u.2))) (fun y₁ hy => ?_) (fun W W' c₀ l z hW hW' evalEqOne h0 n evalEqFderiv => ?_)
+      fun _ ⟨_, _, h⟩ => h.2.2.1 i.2 _ u.2))) (fun y₁ hy => ?_) (fun W W' c₀ l z hW hW' evalEqOne h0 n argumentInProof_463 => ?_)
     (fun c₀ β Q n hβ hQ rk cl ne => ?_) hV
   · rintro _ ⟨γ, c1, δ, c2, z, c3Impl, rfl⟩
     obtain rfl := wbImpl p hp z c3Impl
@@ -77,7 +77,7 @@ theorem injectivePolynomialMid (a : SubmoduleFrameSubalgebraEmbGraphData) (x : L
   · obtain ⟨⟨c₁, _⟩, n₁⟩ := Function.ne_iff.1 (finsuppAntidiagIffDegree.ne _ hy)
     replace n₁ := left_ne_zero_of_mul n₁
     obtain ⟨c₂, k, h, g1, g2, -, continuousLinearMapInProof, subgroupInProof_2⟩ := evalDistinct_7 x.idealIdentity m0 h3 b G.c hy.2
-    obtain ⟨L, -, -, 𝒞, f, evalEqFderiv⟩ := atlas r c₁
+    obtain ⟨L, -, -, 𝒞, f, argumentInProof_463⟩ := atlas r c₁
     have submoduleGt_4 : ∀ z : B.P r, eval (intermediateFieldIdentity (OptimalSubvarieties.co M) θ z) (.X (c₁, c₂) * rename (c₁, ·) h) =
         OptimalSubvarieties.co M z.1 c₁ * θ z.2 c₂ * (OptimalSubvarieties.co M z.1 c₁ ^ k * eval (θ z.2) h) := fun z => by
       rw [map_mul, eval_X, eval_rename, ← hom g1]; rfl
@@ -87,10 +87,10 @@ theorem injectivePolynomialMid (a : SubmoduleFrameSubalgebraEmbGraphData) (x : L
       Set.forall_mem_image.2 fun Y _ => ⟨fun v u => ⟨⟨Y.mu.mem _ u.1, u.2.1⟩, mul_ne_zero (Y.rat _ u.1).1
         (continuousLinearMapInProof _ (G.c.bij.1 _ u.2.1).1 u.2.2)⟩, ?_⟩⟩
     · rw [submoduleGt_4] at n
-      obtain ⟨Y, c1, c2⟩ := evalEqFderiv _ u.1 (left_ne_zero_of_mul (left_ne_zero_of_mul n))
+      obtain ⟨Y, c1, c2⟩ := argumentInProof_463 _ u.1 (left_ne_zero_of_mul (left_ne_zero_of_mul n))
       exact ⟨_, ⟨Y, c1, rfl⟩, c2, u.2, right_ne_zero_of_mul (right_ne_zero_of_mul n)⟩
     · exact (congrArg (HasDerivAtCondition _ · _ _ _) (funext fun v => funext fun k => div_mul_div_comm _ _ _ _)).mp ((symGt a j Y).inlMemInr subgroupInProof_2)
-  · obtain ⟨l', z', c1, c2, c3Impl, i, s, ofNatCond, ofNatCond_2, dvdRflAlg⟩ := rangeMembership_2 a x j traceMemSpan expLeNorm valuationLtOne G m0 h3 b rfl finsuppAntidiagIffDegree hW hW' evalEqOne h0 n evalEqFderiv
+  · obtain ⟨l', z', c1, c2, c3Impl, i, s, ofNatCond, ofNatCond_2, dvdRflAlg⟩ := rangeMembership_2 a x j traceMemSpan expLeNorm valuationLtOne G m0 h3 b rfl finsuppAntidiagIffDegree hW hW' evalEqOne h0 n argumentInProof_463
     rw [← hU l z n, ← c2]
     obtain ⟨q, η, R, d1, d2, d3⟩ := analyticAtEqFderivGt a x l2Impl G c1
     have dvdRflMk := dvdRflAlg.self_of_nhds.1
@@ -104,5 +104,5 @@ theorem injectivePolynomialMid (a : SubmoduleFrameSubalgebraEmbGraphData) (x : L
       fun i => differentiableAtGtTop (.inr i), fun t u => (m t u).2, ne⟩ fun t u => (cl t u).1.2
     exact ⟨l, c1, c2, fun b' h => hU l _ c1 ▸ c3Impl n b' (ballMemBallSelfGt a x (fun t u => (m t u).2) differentiableAtGtTop hQ (fun t u => (cl t u).2) rk) h⟩
 theorem fderivGtRel (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonicalHeightsAddBoundGraphData) (y : SubgroupZModSpanIdentityDerivation) (j : Jb) (sumMemMap : SubMembershipIsFormCondition) (atlas : OptimalSubvarieties.UniformizingMaps.SymCondition) : MatrixConditionCondition_15 :=
-  fun autExpIdentity traceMemSpan l1 l2Impl expLeNorm fderivGt al finsuppStrictBound rel _ as _ => injectivePolynomialMid a x y j sumMemMap atlas autExpIdentity traceMemSpan l1 l2Impl expLeNorm fderivGt al finsuppStrictBound rel as
+  fun autExpIdentity traceMemSpan l1 l2Impl expLeNorm fderivGt al argumentInProof_399 rel _ as _ => injectivePolynomialMid a x y j sumMemMap atlas autExpIdentity traceMemSpan l1 l2Impl expLeNorm fderivGt al argumentInProof_399 rel as
 end MixedShimura.G

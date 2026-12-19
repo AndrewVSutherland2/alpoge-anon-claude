@@ -12,20 +12,20 @@ section
 variable {G : ℕ}
 def i1Impl (G : ℕ) : Matrix (idealMvPowerSeries_2 G) (Fin G) ℂ := fromRows 1 0
 def j2Impl (G : ℕ) : Matrix (Fin G) (idealMvPowerSeries_2 G) ℂ := fromCols 0 1
-def nonnegativeInProof (Δ : Pt G) : matrixSymplecticGroup G ℂ := fromBlocks 0 Δ 0 0
+def upperRightBlock (Δ : Pt G) : matrixSymplecticGroup G ℂ := fromBlocks 0 Δ 0 0
 
 theorem matrixEqOne_60 (T : Pt G) : i1Impl G * matrixInProof_36 T + matrixInProof_37 T * j2Impl G = 1 := by
   rw [i1Impl, j2Impl, matrixInProof_36, matrixInProof_37, fromRows_mul_fromCols, fromRows_mul_fromCols, fromBlocks_add, ← fromBlocks_one]
   simp
 theorem matrixEqZero_69 (T : Pt G) : matrixInProof_36 T * matrixInProof_37 T = 0 := by simp [matrixInProof_36, matrixInProof_37, fromCols_mul_fromRows]
-theorem primrecSuccNonneg_9 (Δ : Pt G) : nonnegativeInProof Δ * nonnegativeInProof Δ = 0 := by simp [nonnegativeInProof, fromBlocks_multiply]
-theorem nonnegativeIdentity (Δ : Pt G) : nonnegativeInProof (-Δ) = -nonnegativeInProof Δ := by simp [nonnegativeInProof, fromBlocks_neg]
-theorem matrixIdentity_883 (T Δ : Pt G) : matrixInProof_36 (T + Δ) = matrixInProof_36 T * (1 - nonnegativeInProof Δ) := by
-  rw [Matrix.mul_sub, Matrix.mul_one, matrixInProof_36, matrixInProof_36, nonnegativeInProof, fromCols_mul_fromBlocks]
+theorem primrecSuccNonneg_9 (Δ : Pt G) : upperRightBlock Δ * upperRightBlock Δ = 0 := by simp [upperRightBlock, fromBlocks_multiply]
+theorem nonnegativeIdentity (Δ : Pt G) : upperRightBlock (-Δ) = -upperRightBlock Δ := by simp [upperRightBlock, fromBlocks_neg]
+theorem matrixIdentity_883 (T Δ : Pt G) : matrixInProof_36 (T + Δ) = matrixInProof_36 T * (1 - upperRightBlock Δ) := by
+  rw [Matrix.mul_sub, Matrix.mul_one, matrixInProof_36, matrixInProof_36, upperRightBlock, fromCols_mul_fromBlocks]
   ext i (j | j) <;> simp
   ring
-theorem matrixEqNonnegative (T Δ : Pt G) : matrixInProof_37 (T + Δ) = (1 + nonnegativeInProof Δ) * matrixInProof_37 T := by
-  rw [Matrix.add_mul, Matrix.one_mul, matrixInProof_37, matrixInProof_37, nonnegativeInProof, fromBlocks_mul_fromRows]
+theorem matrixEqNonnegative (T Δ : Pt G) : matrixInProof_37 (T + Δ) = (1 + upperRightBlock Δ) * matrixInProof_37 T := by
+  rw [Matrix.add_mul, Matrix.one_mul, matrixInProof_37, matrixInProof_37, upperRightBlock, fromBlocks_mul_fromRows]
   ext (i | i) j <;> simp
 
 def pairIdentity (T : Pt G) : matrixSymplecticGroup G ℂ →ₗ[ℂ] Pt G where
@@ -91,37 +91,37 @@ theorem linearMapIdentity_30 (T : Pt G) (J : matrixSymplecticGroup G ℂ) (h1 : 
     exact ⟨equivEqZero two_ne_zero (by linear_combination (norm := module) c + h),
       equivEqZero two_ne_zero (by linear_combination (norm := module) c - h)⟩
 
-theorem shift (U : Submodule ℂ (matrixSymplecticGroup G ℂ)) (hb : ∀ A ∈ U, ∀ B ∈ U, ad A B ∈ U) (T Δ : Pt G) (h : nonnegativeInProof Δ ∈ U) :
+theorem shift (U : Submodule ℂ (matrixSymplecticGroup G ℂ)) (hb : ∀ A ∈ U, ∀ B ∈ U, ad A B ∈ U) (T Δ : Pt G) (h : upperRightBlock Δ ∈ U) :
     bMemV U (T + Δ) ≤ bMemV U T ∧ rNeDistBound U (T + Δ) ≤ rNeDistBound U T := by
   have e := primrecSuccNonneg_9 Δ
-  have st : ∀ A ∈ U, (1 - nonnegativeInProof Δ) * A * (1 + nonnegativeInProof Δ) ∈ U := fun A a => by
+  have st : ∀ A ∈ U, (1 - upperRightBlock Δ) * A * (1 + upperRightBlock Δ) ∈ U := fun A a => by
     convert add_mem (sub_mem a (hb _ h _ a)) (U.smul_mem (2 : ℂ)⁻¹ (hb _ h _ (hb _ h _ a))) using 1
-    have : ad (nonnegativeInProof Δ) (ad (nonnegativeInProof Δ) A) = (2 : ℂ) • -(nonnegativeInProof Δ * A * nonnegativeInProof Δ) := by
+    have : ad (upperRightBlock Δ) (ad (upperRightBlock Δ) A) = (2 : ℂ) • -(upperRightBlock Δ * A * upperRightBlock Δ) := by
       rw [two_smul]
       simp only [cardIdentityIdentity_4]
       linear_combination (norm := noncomm_ring) e * A + A * e
     rw [this, smul_smul, inv_mul_cancel₀ two_ne_zero, one_smul, cardIdentityIdentity_4]
     noncomm_ring
-  have e1 : (1 + nonnegativeInProof Δ) * (1 - nonnegativeInProof Δ) = 1 := by linear_combination (norm := noncomm_ring) -e
+  have e1 : (1 + upperRightBlock Δ) * (1 - upperRightBlock Δ) = 1 := by linear_combination (norm := noncomm_ring) -e
   simp only [finrankIdentity_142, finrankIdentity_88]
   constructor
   · refine Submodule.finrank_mono ?_
     rintro _ ⟨A, a, rfl⟩
     refine ⟨_, st A a, ?_⟩
-    show matrixInProof_36 T * ((1 - nonnegativeInProof Δ) * A * (1 + nonnegativeInProof Δ)) * matrixInProof_37 T = matrixInProof_36 (T + Δ) * A * matrixInProof_37 (T + Δ)
+    show matrixInProof_36 T * ((1 - upperRightBlock Δ) * A * (1 + upperRightBlock Δ)) * matrixInProof_37 T = matrixInProof_36 (T + Δ) * A * matrixInProof_37 (T + Δ)
     simp only [matrixIdentity_883, matrixEqNonnegative, Matrix.mul_assoc]
   · let Ψ : Matrix (Fin G) (idealMvPowerSeries_2 G) ℂ × Matrix (idealMvPowerSeries_2 G) (Fin G) ℂ →ₗ[ℂ]
         Matrix (Fin G) (idealMvPowerSeries_2 G) ℂ × Matrix (idealMvPowerSeries_2 G) (Fin G) ℂ :=
-      { toFun := fun p => (p.1 * (1 - nonnegativeInProof Δ), (1 + nonnegativeInProof Δ) * p.2)
+      { toFun := fun p => (p.1 * (1 - upperRightBlock Δ), (1 + upperRightBlock Δ) * p.2)
         map_add' := fun p q => by simp only [Prod.fst_add, Prod.snd_add, Matrix.add_mul p.1,
           Matrix.mul_add _ p.2, Prod.mk_add_mk]
         map_smul' := fun t p => by simp }
     refine le_trans (Submodule.finrank_mono ?_) (Submodule.finrank_map_le Ψ _)
     rintro _ ⟨A, a, rfl⟩
     refine ⟨_, ⟨_, st A a, rfl⟩, Prod.ext ?_ ?_⟩
-    · show matrixInProof_36 T * ((1 - nonnegativeInProof Δ) * A * (1 + nonnegativeInProof Δ)) * (1 - nonnegativeInProof Δ) = matrixInProof_36 (T + Δ) * A
+    · show matrixInProof_36 T * ((1 - upperRightBlock Δ) * A * (1 + upperRightBlock Δ)) * (1 - upperRightBlock Δ) = matrixInProof_36 (T + Δ) * A
       simp only [matrixIdentity_883, Matrix.mul_assoc, e1, Matrix.mul_one]
-    · show (1 + nonnegativeInProof Δ) * ((1 - nonnegativeInProof Δ) * A * (1 + nonnegativeInProof Δ) * matrixInProof_37 T) = A * matrixInProof_37 (T + Δ)
+    · show (1 + upperRightBlock Δ) * ((1 - upperRightBlock Δ) * A * (1 + upperRightBlock Δ) * matrixInProof_37 T) = A * matrixInProof_37 (T + Δ)
       simp only [matrixEqNonnegative, ← Matrix.mul_assoc, e1, Matrix.one_mul]
 
 theorem toCIdentity (A B : matrixSymplecticGroup G ℚ) : OptimalSubvarieties.toC (A * B) = OptimalSubvarieties.toC A * OptimalSubvarieties.toC B := Matrix.map_mul (f := Rat.castHom ℂ)
@@ -230,7 +230,7 @@ def basicInProof (m1 : SubringSubalgebraCondition) (𝔥 : Lie (g + r)) (hp : �
 theorem matrixIdentity_25 {l m n : Type} [Fintype m] (A : Matrix l m ℝ) (B : Matrix m n ℝ) : matrixInProof_12 (A * B) = matrixInProof_12 A * matrixInProof_12 B :=
   Matrix.map_mul (f := ofRealHom)
 
-theorem matrixIdentity_332 (modelInProof : DetMatrixCondition) {T : Pt (g + r)} (h : T ∈ detEqUniv g r) :
+theorem matrixIdentity_332 (modelInProof : DetMatrixCondition) {T : Pt (g + r)} (h : T ∈ upperLeftSiegelDomain g r) :
     grImpl T * matrixInProof_37 T = I • matrixInProof_37 T ∧ matrixInProof_36 T * grImpl T = -I • matrixInProof_36 T ∧ grImpl T * grImpl T = -1 := by
   obtain ⟨d, k, -⟩ := modelInProof g r T h
   have u := mul_nonsing_inv _ d.isUnit
@@ -251,8 +251,8 @@ theorem matrixIdentity_332 (modelInProof : DetMatrixCondition) {T : Pt (g + r)} 
     generalize (fromBlocks (I • 1) 0 0 (-I • 1) : matrixSymplecticGroup (g + r) ℂ) = D at this
     linear_combination (norm := noncomm_ring) (vEqZero T * D) * u' * (D * (vEqZero T)⁻¹) + vEqZero T * this * (vEqZero T)⁻¹ - u
 
-theorem existsFiniteDimensionalFinrank (l1 : coefficientNormImpl) (m1 : SubringSubalgebraCondition) (modelInProof : DetMatrixCondition) (𝔥 : Lie (g + r)) (hp : ∀ A ∈ 𝔥, LowLieCondition A) {T : Pt (g + r)}
-    (h : T ∈ detEqUniv g r) : ∃ x y, (basicInProof m1 𝔥 hp).SubfieldIntermediateFieldCondition (grImpl T) (matrixInProof_12 (ofRealIdentity (rankLeMinpoly T))) x y := by
+theorem existsFiniteDimensionalFinrank (l1 : ComplexStructureFacts) (m1 : SubringSubalgebraCondition) (modelInProof : DetMatrixCondition) (𝔥 : Lie (g + r)) (hp : ∀ A ∈ 𝔥, LowLieCondition A) {T : Pt (g + r)}
+    (h : T ∈ upperLeftSiegelDomain g r) : ∃ x y, (basicInProof m1 𝔥 hp).SubfieldIntermediateFieldCondition (grImpl T) (matrixInProof_12 (ofRealIdentity (rankLeMinpoly T))) x y := by
   obtain ⟨k1Impl, k2Impl, -⟩ := (l1 g).1 (rankLeMinpoly T) h.2
   have sq : matrixInProof_12 (ofRealIdentity (rankLeMinpoly T)) * matrixInProof_12 (ofRealIdentity (rankLeMinpoly T)) = -1 := by
     rw [← matrixIdentity_25, k1Impl]
@@ -267,13 +267,13 @@ def toFunCoeffMembership (g r : ℕ) (R : Type) [Field R] : matrixSymplecticGrou
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
-theorem integralBoundIff_9 (l1 : coefficientNormImpl) (expLeNorm : SubmoduleFinrankCondition) (dimInProof_5 : LieSubmoduleSubmoduleCondition_3) (m1 : SubringSubalgebraCondition) (modelInProof : DetMatrixCondition) (modelInProof_5 : LieSubmoduleSubmoduleCondition_4) (𝔥 : Lie (g + r)) (T₀ : Pt (g + r))
-    (h₀ : OptimalSubvarieties.IntegralIdentityLogCondition 𝔥 T₀) (T : Pt (g + r)) (hT : T ∈ detEqUniv g r) :
+theorem integralBoundIff_9 (l1 : ComplexStructureFacts) (expLeNorm : SubmoduleFinrankCondition) (dimInProof_5 : LieSubmoduleSubmoduleCondition_3) (m1 : SubringSubalgebraCondition) (modelInProof : DetMatrixCondition) (modelInProof_5 : LieSubmoduleSubmoduleCondition_4) (𝔥 : Lie (g + r)) (T₀ : Pt (g + r))
+    (h₀ : OptimalSubvarieties.IntegralIdentityLogCondition 𝔥 T₀) (T : Pt (g + r)) (hT : T ∈ upperLeftSiegelDomain g r) :
     OptimalSubvarieties.IntegralIdentityLogCondition 𝔥 T ↔ bMemV (OptimalSubvarieties.integralBound 𝔥) T ≤ bMemV (OptimalSubvarieties.integralBound 𝔥) T₀ ∧ rNeDistBound (OptimalSubvarieties.integralBound 𝔥) T ≤ rNeDistBound (OptimalSubvarieties.integralBound 𝔥) T₀ := by
   obtain ⟨a1, hp, a3⟩ := h₀
   obtain ⟨x₀, y₀, P₀⟩ := existsFiniteDimensionalFinrank l1 m1 modelInProof 𝔥 hp a1
   obtain ⟨x, y, P⟩ := existsFiniteDimensionalFinrank l1 m1 modelInProof 𝔥 hp hT
-  have finrankIdentity_2 : ∀ T ∈ detEqUniv g r, bMemV (OptimalSubvarieties.integralBound 𝔥) T + finrank ℂ ((basicInProof m1 𝔥 hp).submoduleMatrix_5 (grImpl T)) = finrank ℂ (OptimalSubvarieties.integralBound 𝔥) ∧
+  have finrankIdentity_2 : ∀ T ∈ upperLeftSiegelDomain g r, bMemV (OptimalSubvarieties.integralBound 𝔥) T + finrank ℂ ((basicInProof m1 𝔥 hp).submoduleMatrix_5 (grImpl T)) = finrank ℂ (OptimalSubvarieties.integralBound 𝔥) ∧
       rNeDistBound (OptimalSubvarieties.integralBound 𝔥) T + finrank ℂ ((basicInProof m1 𝔥 hp).submoduleMatrix_9 (grImpl T)) = finrank ℂ (OptimalSubvarieties.integralBound 𝔥) := fun T h => by
     obtain ⟨b1Impl, b2Impl, b3Impl⟩ := matrixIdentity_332 modelInProof h
     obtain ⟨c1, c2⟩ := linearMapIdentity_30 T _ b1Impl b2Impl b3Impl

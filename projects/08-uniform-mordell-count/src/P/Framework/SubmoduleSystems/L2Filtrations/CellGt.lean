@@ -161,9 +161,9 @@ theorem iioConditionGtStep {φ : ℝ → ℝ} (mono : Monotone φ) (x : L2Filtra
     obtain ⟨c, hc, hcb⟩ := not_bddBelow_iff.1 bdd b
     exact le_iSup₂_of_le c hc (x.anti hcb.le)
 
-theorem cellGt {φ : ℝ → ℝ} (mono : Monotone φ) {C : ℝ} (rankLePow : ∀ a, |φ a| ≤ C * (1 + |a|)) (x : L2Filtration L) :
+theorem cellGt {φ : ℝ → ℝ} (mono : Monotone φ) {C : ℝ} (argumentInProof_502 : ∀ a, |φ a| ≤ C * (1 + |a|)) (x : L2Filtration L) :
     IsL2Filtration fun a => ⨆ b ∈ {b | a ≤ φ b}, x.step b := by
-  have hC : 0 ≤ C := by simpa using (abs_nonneg _).trans (rankLePow 0)
+  have hC : 0 ≤ C := by simpa using (abs_nonneg _).trans (argumentInProof_502 0)
   have hk : 0 < 2 * C + 1 := by linarith
   have small : ∀ᶠ a in atTop, |φ (a / (2 * C + 1))| < a ∧ |φ (-(a / (2 * C + 1)))| < a := by
     filter_upwards [eventually_gt_atTop (2 * C)] with a ha
@@ -171,7 +171,7 @@ theorem cellGt {φ : ℝ → ℝ} (mono : Monotone φ) {C : ℝ} (rankLePow : �
     have mulMemOfReal : C * (1 + a / (2 * C + 1)) < a := by
       have : (2 * C + 1) * (a / (2 * C + 1)) = a := mul_div_cancel₀ a hk.ne'
       linarith
-    refine ⟨(rankLePow _).trans_lt ?_, (rankLePow _).trans_lt ?_⟩
+    refine ⟨(argumentInProof_502 _).trans_lt ?_, (argumentInProof_502 _).trans_lt ?_⟩
     · rwa [abs_of_nonneg pos]
     · rwa [abs_neg, abs_of_nonneg pos]
   refine antiStepGt (fun a b h => biSup_mono fun c hc => h.trans hc) (iioConditionGtStep mono x) x x hk ?_ ?_

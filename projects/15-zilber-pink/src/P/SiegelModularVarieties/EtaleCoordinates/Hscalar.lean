@@ -24,8 +24,8 @@ def hscalarImpl : Prop := ∀ (g : ℕ) (m d : Type) [Fintype m] [Fintype d] (U 
   (Z : Set (m → ℂ)) (i : d → m), IsClosed Z → Z ⊆ U.x '' U.Ω →
     (∀ z ∈ Z, ∀ j, subInProof_4 (Q.P (.inl j)) (z ∘ i) (z j) = 0) →
     (∀ w, MvPolynomial.eval w Q.h ≠ 0 → ∃ z ∈ Z, z ∘ i = w) →
-    ∃ (finsuppStrictBound : d → ℂ) (σ : (d → ℂ) → ZModTailDistSigData g Empty), AnalyticAt ℂ σ finsuppStrictBound ∧
-      ∀ᶠ w in 𝓝 finsuppStrictBound, SubMatrixRelEqCases U Q w (σ w) ∧ U.x (σ w).1 ∈ Z ∧ U.x (σ w).1 ∘ i = w
+    ∃ (argumentInProof_399 : d → ℂ) (σ : (d → ℂ) → ZModTailDistSigData g Empty), AnalyticAt ℂ σ argumentInProof_399 ∧
+      ∀ᶠ w in 𝓝 argumentInProof_399, IsSolutionAt U Q w (σ w) ∧ U.x (σ w).1 ∈ Z ∧ U.x (σ w).1 ∘ i = w
 def HscalarIdealCondition : Prop := MvPolynomialIsConnectedCondition → MvPolynomialEvalCondition_16 → hscalarImpl
 def FrameCondition_2 : Prop := ∀ (g : ℕ) (m : Type) [Fintype m] (U : IooCarrierCondition g m) (n : ℕ) (P : Ideal (MvPolynomial m ℂ))
   (i : Fin n → m) (h : MvPolynomial (Fin n) ℂ) (S : Set (inrIdentitySubmodule g (Fin n) Empty)) (Γ : Subgroup (submoduleAddSubmonoid g)), P.IsPrime →

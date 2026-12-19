@@ -62,10 +62,10 @@ theorem univSup_17 (b : Valuation Ω ℝ≥0) {d : Finset (ExplicitConstantsForm
     refine Finset.sup_congr rfl fun j _ => ?_
     rw [map_mul, map_inv₀, mul_left_comm, mul_inv_cancel₀ ((Valuation.ne_zero_iff b).2 hi), mul_one]
 
-theorem univSupGt (aevalEqZero : BothOffVData L t) {d : Finset (ExplicitConstantsFormCarrier Ω F ρ)} (hc : ∃ i ∈ d, i.c ≠ 0) :
+theorem univSupGt (argumentInProof_447 : BothOffVData L t) {d : Finset (ExplicitConstantsFormCarrier Ω F ρ)} (hc : ∃ i ∈ d, i.c ≠ 0) :
     SubmoduleSpanCondition_2 (fun b : FieldPointAbsoluteValueStrictData L t => univSup (n := n) d b.1) ⊤ := by
   refine ⟨fun b => univSup_17 b.1 hc, ?_⟩
-  obtain ⟨N, -, hN, -⟩ := aevalEqZero.level GenElimCondition.numberFieldEqOne (d.image ExplicitConstantsFormCarrier.c)
+  obtain ⟨N, -, hN, -⟩ := argumentInProof_447.level GenElimCondition.numberFieldEqOne (d.image ExplicitConstantsFormCarrier.c)
   refine ⟨N, n, fun j => Pi.single j 1, ?_, ?_, ?_⟩
   · exact Submodule.eq_top_iff'.2 fun a => (Submodule.mem_span_range_iff_exists_fun Ω).2 ⟨a, finsuppIdentity_7 a⟩
   · intro γ b b' hm a
@@ -75,7 +75,7 @@ theorem univSupGt (aevalEqZero : BothOffVData L t) {d : Finset (ExplicitConstant
       rw [show b'.1 i.c = b.1 (γ i.c) from hm i.c,
         show γ i.c = i.c from γ.commutes ⟨i.c, hN _ (Finset.mem_image_of_mem _ hi)⟩]
     · exact Finset.sup_congr rfl fun j _ => hm (a j)
-  · refine hNNInProof (oneNeZeroMem aevalEqZero (d.image ExplicitConstantsFormCarrier.c)) fun b hb a => ?_
+  · refine hNNInProof (oneNeZeroMem argumentInProof_447 (d.image ExplicitConstantsFormCarrier.c)) fun b hb a => ?_
     obtain ⟨i, hi, -, hi0Impl⟩ := valuationDistinct_3 b.1 hc
     have h2 : b.1 i.c = 1 := (hb _ (Finset.mem_image_of_mem _ hi)).2 hi0Impl
     have h1 : (d.sup fun i => b.1 i.c) = 1 := le_antisymm
@@ -94,11 +94,11 @@ theorem unfoldMean : GroundConditionCondition_5 := by
   intro k
   unfold SubmoduleSpanCondition_30 NodalReduction.ArithmeticCondition_49
   intro L Ω _ _ _ t hb F ρ d hc hs
-  have aevalEqZero := k.meanInProof hb
+  have argumentInProof_447 := k.meanInProof hb
   set f := Fintype.linearCombination Ω (cardInProof_104 d) with hf
   have hr : (⊤ : Submodule Ω (Fin (mvPolynomialSubring d).card → Ω)).map f = ⊤ := by
     rw [Submodule.map_top, hf, Fintype.range_linearCombination, rangeCard_4, hs]
-  have hμ : SubmoduleSpanCondition_2 (fun b : FieldPointAbsoluteValueStrictData L t => univSup (n := (mvPolynomialSubring d).card) d b.1) ⊤ := univSupGt aevalEqZero hc
+  have hμ : SubmoduleSpanCondition_2 (fun b : FieldPointAbsoluteValueStrictData L t => univSup (n := (mvPolynomialSubring d).card) d b.1) ⊤ := univSupGt argumentInProof_447 hc
   have hq := ((k.spanRange_3.degree L Ω t hb (Fin (mvPolynomialSubring d).card → Ω) (Fin ρ → Ω) (Fin ρ → Ω)).parEqShift _ f ⊤ hμ).1
   rw [hr] at hq
   refine ⟨fun b => adjoinRootMaximalIdeal (univSup d b.1) f ⊤, hq, fun b v => ?_⟩

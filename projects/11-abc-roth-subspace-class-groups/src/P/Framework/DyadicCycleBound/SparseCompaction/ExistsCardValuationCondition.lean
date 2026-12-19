@@ -62,15 +62,15 @@ lemma powBoundInProof_700 {c d j W a t k T P q n : ℕ} (hq : q ≤ W) (hn : n �
 lemma existsCardValuationCondition : ∃ c, ∀ (T W a j k κ : ℕ) (Q J submoduleSubmonoidEnd Kv : Type) [Fintype Q] [Fintype J] [Fintype submoduleSubmonoidEnd] [Fintype Kv],
     card Q ≤ W → card J ≤ 2 ^ j * a → a ≤ 2 ^ k → 0 < a → κ ≤ j → 2 ^ (T / 2 + 1 + j) ≤ W → W ≤ 2 ^ T →
     T ≤ a * (card submoduleSubmonoidEnd + card Kv + 1) →
-    ∃ (Q₁ J₁ : Type) (_ : Fintype Q₁) (_ : Fintype J₁) (ValuationCondition : (zMod T × Q × J → F) → Prop)
+    ∃ (Q₁ J₁ : Type) (_ : Fintype Q₁) (_ : Fintype J₁) (argumentInProof_520 : (zMod T × Q × J → F) → Prop)
       (Z : (zMod T → Q × J × snocLast submoduleSubmonoidEnd Kv → F) → zMod T → Q₁ × J₁ × snocLast submoduleSubmonoidEnd Kv → F),
       2 ^ κ * card Q₁ ≤ c * (j + 1) ^ 3 * W ∧ card J₁ ≤ c * (j + 1) * 2 ^ κ * a ∧
-      (∀ S, wt S ≤ a * W * 2 ^ T → ValuationCondition S) ∧
-      (∀ x, ValuationCondition (fun p => x p.1 (p.2.1, p.2.2, arithmeticActionImpl)) → submoduleInProof_87 (Z x) =
-        ∏ g, ∏ q, if MvPolynomialSubringCondition a κ (wt fun i => x g (q, i, arithmeticActionImpl)) then PrImpl fun p => x g (q, p) else 1) ∧
+      (∀ S, wt S ≤ a * W * 2 ^ T → argumentInProof_520 S) ∧
+      (∀ x, argumentInProof_520 (fun p => x p.1 (p.2.1, p.2.2, flagIndex)) → submoduleInProof_87 (Z x) =
+        ∏ g, ∏ q, if MvPolynomialSubringCondition a κ (wt fun i => x g (q, i, flagIndex)) then PrImpl fun p => x g (q, p) else 1) ∧
       subalgebraInProof_7 (c * (j + 1) ^ 5 * 2 ^ j * W * a * (card submoduleSubmonoidEnd + card Kv + k + 1))
         fun x : zMod T → Q × J × snocLast submoduleSubmonoidEnd Kv ⊕ Q₁ × J₁ × snocLast submoduleSubmonoidEnd Kv → F =>
-          adjoinEqTop (ValuationCondition (fun p => x p.1 (.inl (p.2.1, p.2.2, arithmeticActionImpl))) ∧
+          adjoinEqTop (argumentInProof_520 (fun p => x p.1 (.inl (p.2.1, p.2.2, flagIndex))) ∧
             (fun g p => x g (.inr p)) = Z fun g p => x g (.inl p)) := by
   obtain ⟨c, H⟩ := submoduleIdentity_79
   obtain ⟨d, D⟩ := valuationConditionGt
@@ -78,7 +78,7 @@ lemma existsCardValuationCondition : ∃ c, ∀ (T W a j k κ : ℕ) (Q J submod
   obtain ⟨J₁, _, Y, y1Impl, y2, hRLeY⟩ := H a j k κ J submoduleSubmonoidEnd Kv hJImpl hk a0 hκ
   obtain ⟨Q₁, _, TwoFamGenSymData, ν, d1, d2, d3, mulLePow⟩ := D T W j κ Q (J₁ × snocLast submoduleSubmonoidEnd Kv) hQ hκ hW hW'
   let fl : (zMod T × Q × J → F) → zMod T × Q → F := fun S p => adjoinEqTop (MvPolynomialSubringCondition a κ (wt fun i => S (p.1, p.2, i)))
-  let fx : (zMod T → Q × J × snocLast submoduleSubmonoidEnd Kv → F) → zMod T × Q → F := fun x => fl fun p => x p.1 (p.2.1, p.2.2, arithmeticActionImpl)
+  let fx : (zMod T → Q × J × snocLast submoduleSubmonoidEnd Kv → F) → zMod T × Q → F := fun x => fl fun p => x p.1 (p.2.1, p.2.2, flagIndex)
   refine ⟨Q₁, J₁, inferInstance, inferInstance, fun S => TwoFamGenSymData (fl S),
     fun x g p => existsMatrixFull (fx x) (ν (fx x)) (fun r => Y (fun s => x r.1 (r.2, s)) p.2) (g, p.1),
     d1.trans (by gcongr; nlinarith), y1Impl.trans (by gcongr; nlinarith), fun S h => d2 _ ?_, fun x h => ?_, ?_⟩
@@ -87,7 +87,7 @@ lemma existsCardValuationCondition : ∃ c, ∀ (T W a j k κ : ℕ) (Q J submod
   · rw [submoduleInProof_87, ← Fintype.prod_prod_type', ← Fintype.prod_prod_type']
     refine (prodIdentity_26 (d3 _ h) (fun r => Y fun s => x r.1 (r.2, s)) PrImpl (oneIdentity_42 fun _ => zero_ne_one)).trans
       (prod_congr rfl fun r _ => ?_)
-    by_cases q : MvPolynomialSubringCondition a κ (wt fun i => x r.1 (r.2, i, arithmeticActionImpl))
+    by_cases q : MvPolynomialSubringCondition a κ (wt fun i => x r.1 (r.2, i, flagIndex))
     · rw [ite_eq_left q, ite_eq_left (oneIdentity_2 q), y2 _ q]
     · rw [ite_eq_right q, ite_eq_right fun o => q (pIff.1 o)]
   refine matrixInProof_12.mono (cardGt_7 (B := Q × (Unit ⊕ J₁ × snocLast submoduleSubmonoidEnd Kv)) (submoduleArg (matrixIdentity_25 (matrixInProof_12.loc (submoduleGt fun q : Q =>

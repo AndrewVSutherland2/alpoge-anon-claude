@@ -49,7 +49,7 @@ theorem SubalgebraValuationSubringCondition.both (hS : CMFieldPropertiesCentreSm
         (h.map' B.val.toLinearMap (LinearMap.ker_eq_bot.2 Subtype.val_injective))))
   have injectiveInProof_39 : Function.Injective ι := fun a b e => Subtype.ext ((algebraMap F AlgebraicClosureCarrier).injective (by rw [← hι, ← hι, e]))
   have : IsTorsionFree O Q := isTorsionFree_iff_algebraMap_injective.2 injectiveInProof_39
-  have mapDomainEqDegree : ∀ a : O, φ (algebraMap O B a) = c (ι a) := fun a => (IsScalarTower.algebraMap_apply F K₀ K a).symm.trans
+  have argumentInProof_483 : ∀ a : O, φ (algebraMap O B a) = c (ι a) := fun a => (IsScalarTower.algebraMap_apply F K₀ K a).symm.trans
     ((IsScalarTower.algebraMap_apply F AlgebraicClosureCarrier K a).trans (congrArg c (hι a).symm))
   have down : ∀ (ε : B ⊗[O] Q →+* ResidueField Q) (p : Ideal B), p.IsPrime → (∀ b ∈ p, ε (b ⊗ₜ 1) = 0) →
       ∃ (V : ValuationSubring K) (q : Ideal Q), q.IsPrime ∧ (∀ t, μ t ∈ V.nonunits → ε t = 0) ∧
@@ -67,7 +67,7 @@ theorem SubalgebraValuationSubringCondition.both (hS : CMFieldPropertiesCentreSm
       (IsScalarTower.toAlgHom O Q _)
     have hResidueIdentity_2 : ∀ b a, ε (b ⊗ₜ a) = e b * residue Q a := fun _ _ => rfl
     obtain ⟨V, q, q1Impl, v1, v2, v3⟩ := down ε.toRingHom p p1 fun b k => (hResidueIdentity_2 b 1).trans (mul_eq_zero_of_left (p2 k) _)
-    obtain rfl := (rank q q1Impl).resolve_right fun k => primrecGtPair ((v2 _).2.1 (mapDomainEqDegree ϖ ▸ (v3 _).2.2 (k.ge
+    obtain rfl := (rank q q1Impl).resolve_right fun k => primrecGtPair ((v2 _).2.1 (argumentInProof_483 ϖ ▸ (v3 _).2.2 (k.ge
       (Q.coe_mem_nonunits_iff.1 (hι ϖ ▸ (algebraMapIffNonunits hQ).2 (O.coe_mem_nonunits_iff.2 hϖ.not_isUnit))))))
     let P : PlaceImpl AlgebraicClosureCarrier K := ⟨V, fun a => (Q.mem_or_inv_mem a).elim (fun k => (v3 ⟨a, k⟩).1) fun k => by_contra fun n =>
       n (inv_eq_zero.1 (congrArg Subtype.val (Ideal.mem_bot.1 ((v3 ⟨_, k⟩).2.1 ((map_inv₀ c a).symm ▸
@@ -103,7 +103,7 @@ theorem SubalgebraValuationSubringCondition.both (hS : CMFieldPropertiesCentreSm
     (congrArg ε (Algebra.TensorProduct.algebraMap_apply' a)).trans (hResidueIdentity_3 _)
   obtain ⟨V, q, q1Impl, v1, v2, v3⟩ := down ε p p1 p2.le
   obtain rfl := (rank q q1Impl).resolve_left fun k => hϖ.ne_zero (injectiveInProof_39 ((Ideal.mem_bot.1 (k.le ((v3 _).2.1
-    (mapDomainEqDegree ϖ ▸ (v2 _).2.2 p3Impl)))).trans ι.map_zero.symm))
+    (argumentInProof_483 ϖ ▸ (v2 _).2.2 p3Impl)))).trans ι.map_zero.symm))
   obtain ⟨b, b1Impl, b2Impl⟩ := SetLike.exists_of_lt p2
   obtain ⟨τ, hτ⟩ := m' x.2
   refine ⟨V, fun a => ⟨fun k => by_contra fun n => ?_, fun k => (v3 ⟨a, k⟩).1⟩, fun b k => (v2 ⟨b, k⟩).1,

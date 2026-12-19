@@ -61,8 +61,8 @@ theorem resSubEqTop : h.resSub ι (⊤ : h.W.M.Sub Unit) = ⊤ := by
 theorem resSubBound_2 (t : Matrix κ' κ (𝓞 L)) (S : h.W.M.Sub κ) (S' : h.W.M.Sub κ') :
     h.resSub ι (S ⊓ S'.comap (toF t)) ≤ h.resSub ι S ⊓ (h.resSub ι S').comap (t.map ι) := by
   refine le_inf (h.resSubBound ι inf_le_left) ?_
-  rw [← SubmoduleSystem.Sub.comapSubmoduleIff]
-  exact le_trans (h.resSubBound_4 ι t _) (h.resSubBound ι (SubmoduleSystem.Sub.comapSubmoduleIff.2 inf_le_right))
+  rw [← SubmoduleSystem.Sub.comapIff]
+  exact le_trans (h.resSubBound_4 ι t _) (h.resSubBound ι (SubmoduleSystem.Sub.comapIff.2 inf_le_right))
 
 end Ext
 

@@ -21,9 +21,9 @@ private theorem powBoundInProof_1543 (n : ℕ) : 4 * n ^ 2 ≤ 2 ^ 2 ^ n := by
         _ ≤ (4 * n ^ 2) ^ 2 := by nlinarith
         _ ≤ (2 ^ 2 ^ n) ^ 2 := Nat.pow_le_pow_left ih 2
 
-private theorem dimBound_37 {a b k l : ℕ} (hab : a ≤ b) (existsDenCast : k ≤ l) : dimInProof a k ≤ dimInProof b l :=
+private theorem dimBound_37 {a b k l : ℕ} (hab : a ≤ b) (argumentInProof_398 : k ≤ l) : dimInProof a k ≤ dimInProof b l :=
   calc (1000 * (a + 1)) ^ k ≤ (1000 * (b + 1)) ^ k := Nat.pow_le_pow_left (by omega) k
-    _ ≤ (1000 * (b + 1)) ^ l := Nat.pow_le_pow_right (by omega) existsDenCast
+    _ ≤ (1000 * (b + 1)) ^ l := Nat.pow_le_pow_right (by omega) argumentInProof_398
 
 private theorem dimPos (a k : ℕ) : 0 < dimInProof a k := by
   unfold dimInProof
@@ -122,7 +122,7 @@ theorem arithmeticInProof_160 : SubmoduleConditionCondition_41 := by
       _ = 4 * Real.log 2 := by
         rw [show (16 : ℝ) = 2 ^ 4 by norm_num, Real.log_pow]; norm_num
   have hLogEqLogLeLog : Real.log 2 ≤ Real.log X := Real.log_le_log (by norm_num) (by exact_mod_cast hX)
-  have differentiableOnEqExp : (𝒢.s : ℝ) * Real.log 12 ≤ J / k := by
+  have argumentInProof_397 : (𝒢.s : ℝ) * Real.log 12 ≤ J / k := by
     rw [le_div_iff₀ hkInProof]
     calc (𝒢.s : ℝ) * Real.log 12 * k = ((𝒢.s * k : ℕ) : ℝ) * Real.log 12 := by push_cast; ring
       _ ≤ ((a * a : ℕ) : ℝ) * (4 * Real.log 2) :=
@@ -137,7 +137,7 @@ theorem arithmeticInProof_160 : SubmoduleConditionCondition_41 := by
   have hs0 : (0 : ℝ) ≤ s := Nat.cast_nonneg s
   have hΛ : ((s : ℝ) + 2) ^ 2 * J / k + 2 * J / k ≤ Λ := by
     rw [expInProof_162, mul_div_assoc, mul_div_assoc, mul_div_assoc]
-    exact logBound_6 hs0 ht0Impl differentiableOnEqExp
+    exact logBound_6 hs0 ht0Impl argumentInProof_397
   have hValueNonneg_23 : 0 ≤ Λ := by
     have h1 : 0 ≤ ((s : ℝ) + 2) ^ 2 * J / k := by rw [mul_div_assoc]; exact mul_nonneg (sq_nonneg _) ht0Impl
     have h2 : 0 ≤ 2 * J / k := by rw [mul_div_assoc]; exact mul_nonneg (by norm_num) ht0Impl

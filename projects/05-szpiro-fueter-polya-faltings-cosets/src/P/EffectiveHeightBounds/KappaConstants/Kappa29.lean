@@ -12,9 +12,9 @@ open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoo
 def kappa29 (B : ℕ → ℕ) (cF : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ) (N q d t u : ℕ) : ℕ :=
   (B (5 * kappa22 N q d t u ^ 2) + 1) * (cF N q d t u + 1)
 
-theorem matrixPushNeg {B : ℕ → ℕ} {cF : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ} (hO : CardCondition_16 B) (hW : ArithmeticRothCondition_11)
+theorem matrixPushNeg {B : ℕ → ℕ} {cF : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ} (hO : CardCondition_16 B) (hW : PrimeVanishingRescaling)
     (hP : CardCondition_23) (hD : NumberFieldMatrixCondition_10) (hF : NumberFieldFinrankCondition_46 cF) (hA : PrimeWittVectorCondition_12) : NumberFieldFinrankCondition_148 (kappa29 B cF) := by
-  intro N q d t u hN F _ _ hd matrixInProof_20 hB T infinitePlaceInProof_42 submoduleZMod_2 y hy c a J hc hclImpl mulLeAdd ha2Impl differentiableOnEqExp matrixSubmoduleZMod_4 heightLeFinrank hordImpl hvol hJImpl ξ hξ hMonoIdentity_5
+  intro N q d t u hN F _ _ hd matrixInProof_20 hB T infinitePlaceInProof_42 argumentInProof_439 y hy c a J hc hclImpl mulLeAdd ha2Impl argumentInProof_397 matrixSubmoduleZMod_4 heightLeFinrank hordImpl hvol hJImpl ξ hξ hMonoIdentity_5
   by_contra hcon
   push_neg at hcon
   have hd1Impl : 1 ≤ d := by rw [← hd]; exact Module.finrank_pos
@@ -45,14 +45,14 @@ theorem matrixPushNeg {B : ℕ → ℕ} {cF : ℕ → ℕ → ℕ → ℕ → �
   have hValuationEqValuationLeOneIff : (Q : ℝ) * (1 + Real.log |(discr F : ℝ)|) ≤ J := by linarith only [hsum, conjInProof_4, hMulEqMulNonneg_13, hONonneg_2, hh1Impl]
   have hAnalyticOrderAtIdentity : o ≤ J := by linarith only [hsum, hMulEqMulNonneg_13, hPolynomialEqMinpoly_2, hh1Impl]
   obtain ⟨z, finiteIndexInProof_15, M, M₀, jjImpl, j₁, j₂, c', h', fd⟩ :=
-    hF N q d t u hN F hd matrixInProof_20 hB T infinitePlaceInProof_42 submoduleZMod_2 y hy c a J hc hclImpl mulLeAdd ha2Impl differentiableOnEqExp matrixSubmoduleZMod_4 heightLeFinrank hordImpl hvol (ho ▸ hAnalyticOrderAtIdentity) ξ hξ hMonoIdentity_5 hcon
+    hF N q d t u hN F hd matrixInProof_20 hB T infinitePlaceInProof_42 argumentInProof_439 y hy c a J hc hclImpl mulLeAdd ha2Impl argumentInProof_397 matrixSubmoduleZMod_4 heightLeFinrank hordImpl hvol (ho ▸ hAnalyticOrderAtIdentity) ξ hξ hMonoIdentity_5 hcon
   rw [← ho] at fd
   have torsionPoints_3 := hO d (InrCarrierCarrier N q d (kappa5 N t)) (InrCarrierCarrier_2 N q d (kappa5 N t)) (kappa10 N q t + 1) (d + 1) (5 * kappa22 N q d t u ^ 2) (hAlgebraMapLeT.trans hKBound)
     (hcR.trans hKBound) ((Nat.le_succ d).trans (hdk.trans hKBound)) (Nat.succ_pos _) (hmkImpl.trans hKBound) (hdk.trans hKBound)
   rw [← hQ] at torsionPoints_3
   obtain ⟨p, hp, σ, hPDvdM, hkp, hσ, hkill⟩ := hW d (InrCarrierCarrier N q d (kappa5 N t)) (InrCarrierCarrier_2 N q d (kappa5 N t)) (kappa10 N q t + 1) (d + 1) (kappa22 N q d t u) Q Q
-    hk0Impl torsionPoints_3 F hd J z (mvPolynomialInProof_40 N q d t (𝓞 F) matrixInProof_20 finiteIndexInProof_15 M M₀ jjImpl j₁ j₂) comapIdentity_9 (arithmeticRoth_6 N q d t u)
-    (inlInr_10 N q d t c' h') (arithmeticRoth_5 N q d t u h') (normComapIdentity z matrixInProof_20 M M₀) isCoprimeIdeal_4 hValuationEqValuationLeOneIff (fun l => ⟨fd.size l, fd.weight l⟩)
+    hk0Impl torsionPoints_3 F hd J z (mvPolynomialInProof_40 N q d t (𝓞 F) matrixInProof_20 finiteIndexInProof_15 M M₀ jjImpl j₁ j₂) comapIdentity_9 (monomialExponents N q d t u)
+    (inlInr_10 N q d t c' h') (weightedDegreeBounds N q d t u h') (normComapIdentity z matrixInProof_20 M M₀) isCoprimeIdeal_4 hValuationEqValuationLeOneIff (fun l => ⟨fd.size l, fd.weight l⟩)
     (fun i => ⟨hdegImpl _ _ _ _ _ _ _ _ i,
       fun a => (mul_le_mul_of_nonneg_left (fd.coeff i a) hAevalGtElim).trans hIsOpenEqErase, fd.rel i⟩)
     (fun j hj => ⟨hgk j (by omega), (fd.mvPolynomialIffValuation j (by omega)).1, (fd.mvPolynomialIffValuation j (by omega)).2.1,
@@ -76,14 +76,14 @@ theorem matrixPushNeg {B : ℕ → ℕ} {cF : ℕ → ℕ → ℕ → ℕ → �
   exact Finset.prod_ne_zero_iff.2 (fun i _ => mul_ne_zero (mul_ne_zero (pow_ne_zero _ (pow_ne_zero _ (up i)))
     (pow_ne_zero _ (pow_ne_zero _ (inlInrSubmodule i)))) (pow_ne_zero _ (pow_ne_zero _ (submoduleInProof_54 i)))) hz
 
-theorem arithmeticRoth_82 {B : ℕ → ℕ} {cF : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ} (hO : CardCondition_16 B) (hW : ArithmeticRothCondition_11)
-    (hP : CardCondition_23) (hD : NumberFieldMatrixCondition_10) (hF : NumberFieldFinrankCondition_46 cF) (hA : PrimeWittVectorCondition_12) (hR : ArithmeticRothCondition_13) :
+theorem affineHeight_orthogonal_le_of_steps {B : ℕ → ℕ} {cF : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ} (hO : CardCondition_16 B) (hW : PrimeVanishingRescaling)
+    (hP : CardCondition_23) (hD : NumberFieldMatrixCondition_10) (hF : NumberFieldFinrankCondition_46 cF) (hA : PrimeWittVectorCondition_12) (hR : NormalHeightOfNormalized) :
     NumberFieldFinrankCondition_25 (kappa30 (kappa29 B cF)) :=
   hR _ (matrixPushNeg hO hW hP hD hF hA)
 
 theorem blockSizeInProof_3 {B blockSizeImpl : ℕ → ℕ} {cF : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ} (hB : CardCondition_5 B) (hO : BlockSizeCardCondition blockSizeImpl)
-    (torsionPoints_3 : BlockSizeCardConditionCondition) (hW : ArithmeticRothCondition_11) (hP : CardCondition_23) (hD : NumberFieldMatrixCondition_10) (hF : NumberFieldFinrankCondition_46 cF)
-    (hA : PrimeWittVectorCondition_12) (hR : ArithmeticRothCondition_13) : NumberFieldFinrankCondition_25 (kappa30 (kappa29 (kappa31 B blockSizeImpl) cF)) :=
-  arithmeticRoth_82 (torsionPoints_3 B blockSizeImpl hB hO) hW hP hD hF hA hR
+    (torsionPoints_3 : BlockSizeCardConditionCondition) (hW : PrimeVanishingRescaling) (hP : CardCondition_23) (hD : NumberFieldMatrixCondition_10) (hF : NumberFieldFinrankCondition_46 cF)
+    (hA : PrimeWittVectorCondition_12) (hR : NormalHeightOfNormalized) : NumberFieldFinrankCondition_25 (kappa30 (kappa29 (kappa31 B blockSizeImpl) cF)) :=
+  affineHeight_orthogonal_le_of_steps (torsionPoints_3 B blockSizeImpl hB hO) hW hP hD hF hA hR
 
 end Arithmetic.Roth.Subspace

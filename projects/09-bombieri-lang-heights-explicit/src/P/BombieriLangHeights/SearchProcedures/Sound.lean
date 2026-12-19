@@ -79,12 +79,12 @@ lemma isAdicCompleteIdeal_3 (hC : SearchProcedureMvPolynomialCondition) (hD : Pr
       intro h
       obtain ⟨τ, hτ⟩ := hiso ρ x' hg' hr (belowInProof_14 h h2)
       exact hb ⟨x', hx', hg', hr', belowInProof_19 τ hτ, belowInProof_14 h h2⟩
-    obtain ⟨f, rEqZero, hf1⟩ : ∃ f : MvPolynomial (Fin N) ℤ,
+    obtain ⟨f, argumentInProof_438, hf1⟩ : ∃ f : MvPolynomial (Fin N) ℤ,
         aeval (fun i : Fin N => ρ i) f = 0 ∧ ¬ aeval (fun i : Fin N => ρ' i) f = 0 := by
       by_contra hno
       exact hnb fun f hf => by_contra fun h1 => hno ⟨f, hf, h1⟩
     obtain ⟨U, hU⟩ := aevalIdentity_554 hC f
-    exact ⟨U, (hU ρ).trans rEqZero, fun h => hf1 ((hU ρ').symm.trans h)⟩
+    exact ⟨U, (hU ρ).trans argumentInProof_438, fun h => hf1 ((hU ρ').symm.trans h)⟩
   obtain ⟨SubmoduleMemPtsCondition, hPowEqBy_310, hPowEqPowNonneg_10⟩ := existsNilCons_4 matrixInProof_72 (fun ρ (L : List SearchProcedure) =>
       ((LamCountableCondition N T Q ρ ∧ ¬ good ρ) → ∀ U ∈ L, ev N U ρ = 0) ∧
         ∀ ρ' ∈ matrixInProof_72, good ρ' → ∃ U ∈ L, ¬ ev N U ρ' = 0) fun ρ _ => by
@@ -92,8 +92,8 @@ lemma isAdicCompleteIdeal_3 (hC : SearchProcedureMvPolynomialCondition) (hD : Pr
     · obtain ⟨L, hL1Impl, hL2⟩ := existsNilCons_4 matrixInProof_72 (fun ρ' (U : SearchProcedure) =>
           ev N U ρ = 0 ∧ (good ρ' → ¬ ev N U ρ' = 0)) fun ρ' _ => by
         by_cases h' : good ρ'
-        · obtain ⟨U, extInProof, hU2Impl⟩ := hsep ρ ρ' h.1 h.2 h'
-          exact ⟨U, extInProof, fun _ => hU2Impl⟩
+        · obtain ⟨U, extInProof, argumentInProof_197⟩ := hsep ρ ρ' h.1 h.2 h'
+          exact ⟨U, extInProof, fun _ => argumentInProof_197⟩
         · exact ⟨[], valueEqZero_943 N ρ, fun h'' => absurd h'' h'⟩
       refine ⟨L, fun _ U hU => ?_, fun ρ' hLamBound_4 hg => ?_⟩
       · obtain ⟨_, _, h1, _⟩ := hL1Impl U hU

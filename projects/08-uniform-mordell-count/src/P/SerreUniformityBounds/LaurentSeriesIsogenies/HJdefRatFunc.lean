@@ -15,7 +15,7 @@ theorem polynomialInProof_69 : CharZeroPolynomialCondition_2 := by
       Polynomial.C ((2 * A ^ 2 * α + 9 * B * β) / (4 * A ^ 3 + 27 * B ^ 2)) * Polynomial.X +
       Polynomial.C (3 * (3 * B * α - 2 * A * β) / (4 * A ^ 3 + 27 * B ^ 2)) *
         Polynomial.X ^ 2, ?_, ?_⟩
-  · have hValueNeZero_15 : A ^ 3 * 4 + B ^ 2 * 27 ≠ 0 := by
+  · have argumentInProof_429 : A ^ 3 * 4 + B ^ 2 * 27 ≠ 0 := by
       rwa [mul_comm (A ^ 3), mul_comm (B ^ 2)]
     apply Polynomial.funext
     intro x

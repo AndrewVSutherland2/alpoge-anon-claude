@@ -20,11 +20,11 @@ variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} {j : ℕ} {g g
     {u u' : W.M.F}
 
 theorem iffSubmoduleSizeRangeImage : RangeImageTopCondition d g β u ↔ SubmoduleDependsOnCondition_3 p j u ∧
-    RadialMetricAction.IdealIndRenameBindData (entropyFiltration W (submoduleSize (coordIndices (p ^ (j + 1)) evenEmbedding d))) (negCoordinateFiltration W (coordIndices (p ^ (j + 1)) evenEmbedding d)) u ∧
+    RadialMetricAction.ConePairingsCancelAt (entropyFiltration W (submoduleSize (coordIndices (p ^ (j + 1)) evenEmbedding d))) (negCoordinateFiltration W (coordIndices (p ^ (j + 1)) evenEmbedding d)) u ∧
     ∀ σ, RenamingBothCondition (p ^ (j + 1)) (Finset.range d) σ → σ • (u ⊞₂ AddSubmonoidIsFormCondition W submoduleSubfieldZMod_4 g β) = u ⊞₂ AddSubmonoidIsFormCondition
         W submoduleSubfieldZMod_4 g β := by
-  have hFE : (FamElimInrDepNilData.cardLeMul (coordIndices (p ^ (j + 1)) evenEmbedding d)).top W = entropyFiltration W (submoduleSize (coordIndices (p ^ (j + 1)) evenEmbedding d)) := by
-    rw [FamElimInrDepNilData.topEqSubmoduleSize]; exact one_smul _ _
+  have hFE : (RenamedBlock.ofFinset (coordIndices (p ^ (j + 1)) evenEmbedding d)).top W = entropyFiltration W (submoduleSize (coordIndices (p ^ (j + 1)) evenEmbedding d)) := by
+    rw [RenamedBlock.topEqSubmoduleSize]; exact one_smul _ _
   unfold RangeImageTopCondition
   rw [hFE, (submoduleSize_3 _).iffStepAddComm]
   simp only [rangeIff_7]
@@ -79,7 +79,7 @@ theorem uMembership_9 (h : SubmoduleDependsOnCondition_3 p j u) (g : stableGLMod
   exact zMembership_5 hI hO g
 
 theorem submoduleSize_14 {I J : Finset MixedAlphabetIndex} (h : RenamingDisjointCondition I u) (hd : Disjoint J I) :
-    RadialMetricAction.IdealIndRenameBindData (entropyFiltration W (submoduleSize J)) (negCoordinateFiltration W J) u := by
+    RadialMetricAction.ConePairingsCancelAt (entropyFiltration W (submoduleSize J)) (negCoordinateFiltration W J) u := by
   have comapBound : L2Filtration.PairingsCancelOnSteps (entropyFiltration W (submoduleSize J)) (negCoordinateFiltration W J) u := fun t => submoduleSize_5 (RenamingDisjointCondition.existsMvPolynomialAeval h hd t)
   exact (submoduleSize_3 J).iffStepAddComm.1 comapBound
 
@@ -99,8 +99,8 @@ theorem matrixLeSum {x : PrimePowerFiltrationRule W (j + 1)} {m : ℝ} (hx : Smo
   set T := AddSubmonoidIsFormCondition W submoduleSubfieldZMod_4 g β with hTdef
   set VojtaEffectiveImpl := RenamingSupportSingleSubsetTheory.V evenEmbedding x 1 (Finset.range d)
   set hAlgebraMapEqIsIntegral := RenamingSupportSingleSubsetTheory.V submoduleSubfieldZMod_4 x 1 (Finset.range d)
-  set GenDirectSumSubmodulesMatrixSubCases := entropyFiltration W (submoduleSize (coordIndices (p ^ (j + 1)) evenEmbedding d))
-  have ihInProof_2 : RadialMetricAction.box GenDirectSumSubmodulesMatrixSubCases (negCoordinateFiltration W (coordIndices (p ^ (j + 1)) evenEmbedding d)) = 0 := submoduleSize_3 _
+  set argumentInProof_178 := entropyFiltration W (submoduleSize (coordIndices (p ^ (j + 1)) evenEmbedding d))
+  have ihInProof_2 : RadialMetricAction.box argumentInProof_178 (negCoordinateFiltration W (coordIndices (p ^ (j + 1)) evenEmbedding d)) = 0 := submoduleSize_3 _
   have hdisj : Disjoint (coordIndices (p ^ (j + 1)) evenEmbedding d) (coordIndices (p ^ (j + 1)) submoduleSubfieldZMod_4 d) := disjointInProof_7 d d
   have h1 : stableGL.ActsBelow (1 : stableGLModPow p j) d := ⟨fun _ _ => rfl, fun l hl =>
     Finsupp.support_single_subset.trans (Finset.singleton_subset_iff.2 (Finset.mem_range.2 hl))⟩
@@ -113,21 +113,21 @@ theorem matrixLeSum {x : PrimePowerFiltrationRule W (j + 1)} {m : ℝ} (hx : Smo
     linarith [matrixEqZero_6 hdisj (matrixCondition_16 hx.eqvRefl) hzInProof hT]
   have s2 : RadialMetricAction.conePairing VojtaEffectiveImpl (RadialMetricAction.box u T) = RadialMetricAction.conePairing (σ • VojtaEffectiveImpl) (RadialMetricAction.box u T) := by
     rw [← matrixIdentity_11 σ VojtaEffectiveImpl (RadialMetricAction.box u T), hsh σ hσ]
-  have s3Impl : RadialMetricAction.conePairing (RadialMetricAction.box u T) (σ • VojtaEffectiveImpl) + RadialMetricAction.conePairing (RadialMetricAction.box u T) GenDirectSumSubmodulesMatrixSubCases ≤
-      RadialMetricAction.conePairing (RadialMetricAction.box u T) (RadialMetricAction.box hAlgebraMapEqIsIntegral GenDirectSumSubmodulesMatrixSubCases) := by
+  have s3Impl : RadialMetricAction.conePairing (RadialMetricAction.box u T) (σ • VojtaEffectiveImpl) + RadialMetricAction.conePairing (RadialMetricAction.box u T) argumentInProof_178 ≤
+      RadialMetricAction.conePairing (RadialMetricAction.box u T) (RadialMetricAction.box hAlgebraMapEqIsIntegral argumentInProof_178) := by
     rw [← rangeIdentity_37 hx hσ]; exact RadialMetricAction.matrixBound _ _ _
-  have s4Impl : RadialMetricAction.conePairing (RadialMetricAction.box u T) (RadialMetricAction.box hAlgebraMapEqIsIntegral GenDirectSumSubmodulesMatrixSubCases) =
-      RadialMetricAction.conePairing (RadialMetricAction.box u T) hAlgebraMapEqIsIntegral + RadialMetricAction.conePairing (RadialMetricAction.box u T) GenDirectSumSubmodulesMatrixSubCases :=
-    RadialMetricAction.IdealIndRenameBindData.matrixBound ihInProof_2 (submoduleSize_14 hVdisj hdisj) hBoxIdentity_8
+  have s4Impl : RadialMetricAction.conePairing (RadialMetricAction.box u T) (RadialMetricAction.box hAlgebraMapEqIsIntegral argumentInProof_178) =
+      RadialMetricAction.conePairing (RadialMetricAction.box u T) hAlgebraMapEqIsIntegral + RadialMetricAction.conePairing (RadialMetricAction.box u T) argumentInProof_178 :=
+    RadialMetricAction.ConePairingsCancelAt.matrixBound ihInProof_2 (submoduleSize_14 hVdisj hdisj) hBoxIdentity_8
   have hRangeIdentity_30 : hAlgebraMapEqIsIntegral = RenamingSupportSingleSubsetTheory.V submoduleSubfieldZMod_4 x g (Finset.range d) := rangeIdentity_22 hx hg
   have prodMulDistribHprod : RadialMetricAction.box T (AddSubmonoidIsFormCondition W submoduleSubfieldZMod_4 g (-β)) = 0 := by
     rw [hTdef, ← addIdentity_125, add_neg_cancel, valueEqZero_109]
-  have hBox : ∀ z ∈ RenamingSupportSingleSubsetTheory.finrankIdentityLowRange W submoduleSubfieldZMod_4 g, RadialMetricAction.IdealIndRenameBindData T (AddSubmonoidIsFormCondition W submoduleSubfieldZMod_4 g (-β)) z := fun z hz => by
-    unfold RadialMetricAction.IdealIndRenameBindData
+  have hBox : ∀ z ∈ RenamingSupportSingleSubsetTheory.finrankIdentityLowRange W submoduleSubfieldZMod_4 g, RadialMetricAction.ConePairingsCancelAt T (AddSubmonoidIsFormCondition W submoduleSubfieldZMod_4 g (-β)) z := fun z hz => by
+    unfold RadialMetricAction.ConePairingsCancelAt
     rw [(sumGt submoduleSubfieldZMod_4 g β).lowIdentity z hz, (sumGt submoduleSubfieldZMod_4 g (-β)).lowIdentity z hz]
     simp [Finsupp.sum, Finsupp.support_neg, Finset.sum_neg_distrib]
   have cardGt : RadialMetricAction.conePairing hAlgebraMapEqIsIntegral (RadialMetricAction.box u T) = RadialMetricAction.conePairing hAlgebraMapEqIsIntegral u + RadialMetricAction.conePairing hAlgebraMapEqIsIntegral T :=
-    RadialMetricAction.IdealIndRenameBindData.matrixBound prodMulDistribHprod (hBox u (zMembership_5 hSupportMonomialIdentity hMatrixGt_3 g)) (hBox hAlgebraMapEqIsIntegral (hRangeIdentity_30 ▸ spanMem hx.eqvRefl.eqv))
+    RadialMetricAction.ConePairingsCancelAt.matrixBound prodMulDistribHprod (hBox u (zMembership_5 hSupportMonomialIdentity hMatrixGt_3 g)) (hBox hAlgebraMapEqIsIntegral (hRangeIdentity_30 ▸ spanMem hx.eqvRefl.eqv))
   have synthInstanceCheckSynthOrder : RadialMetricAction.conePairing hAlgebraMapEqIsIntegral u = 0 := matrixEqZero_6 (disjointInProof hMatrixGt_3 d).symm (matrixCondition_16 hx.eqvRefl) hVdisj hSupportMonomialIdentity
   have valuationSubringMembership : RadialMetricAction.conePairing hAlgebraMapEqIsIntegral T = (β.sum fun _ b => b) * m := by rw [hRangeIdentity_30]; exact matrixEqSum_2 hx hβ
   rw [RadialMetricAction.matrixIdentity (RadialMetricAction.box u T) hAlgebraMapEqIsIntegral] at s4Impl
@@ -173,8 +173,8 @@ theorem grpOver_5 {z : ℕ → W.M.F} {N : ℕ} (off : ∀ i, SubmoduleDependsOn
     kMembership_3 _ _ _ h0 h1 (isClosedProjIdentity (submoduleSize_3 (W := W) _)) fun i hi =>
       (iffSubmoduleSizeRangeImage.1 (hz i (Nat.lt_succ_iff.1 (Finset.mem_range.1 hi)))).2.1, fun σ hσ => ?_⟩
   rw [(sumGt submoduleSubfieldZMod_4 g β).grpOverIdentity_13 (fun i => uMembership_9 (off i) g),
-    grpOverIdentity_6 (f := (σ • ·)) (K := {y | RadialMetricAction.IdealIndRenameBindData 0 0 y}) (isClosedProjIdentity (boxEqTop 0))
-      (fun x _ y _ => dist_smul σ x y) (fun _ => by simp [RadialMetricAction.IdealIndRenameBindData]) N]
+    grpOverIdentity_6 (f := (σ • ·)) (K := {y | RadialMetricAction.ConePairingsCancelAt 0 0 y}) (isClosedProjIdentity (boxEqTop 0))
+      (fun x _ y _ => dist_smul σ x y) (fun _ => by simp [RadialMetricAction.ConePairingsCancelAt]) N]
   exact addEqStarRingEnd fun i hi => (iffSubmoduleSizeRangeImage.1 (hz i hi)).2.2 σ hσ
 
 theorem sumGt_3 {τ : Type} (ι : ℕ ↪ ℕ) (g : stableGLModPow p j) (C : Finset τ) (β : τ → ℕ →₀ ℝ) :
@@ -187,12 +187,12 @@ theorem sumMembership_8 {C : Finset (OnePoint (ZMod p))} {β : OnePoint (ZMod p)
     {z : OnePoint (ZMod p) → W.M.F}
     (hz : ∀ v ∈ C, RangeImageTopCondition d g (β v) (z v)) (s) : RangeImageTopCondition d g (∑ v ∈ C, β v) (fibZMod p C z s) := by
   obtain ⟨I, hI, hO⟩ := powNotMemI fun v hvImpl => (hz v hvImpl).1
-  have subMembership := cardIdentity_18 (s := s) evalIffSmul_3 (fun v hvImpl => uMembership_9 (hz v hvImpl).1 g)
+  have argumentInProof_508 := cardIdentity_18 (s := s) evalIffSmul_3 (fun v hvImpl => uMembership_9 (hz v hvImpl).1 g)
     (fun v => sumGt submoduleSubfieldZMod_4 g (β v)) (sumGt_3 submoduleSubfieldZMod_4 g C β)
   refine iffSubmoduleSizeRangeImage.2 ⟨⟨I, fun σ I' hσ hd => ?_, hO⟩,
     (cardIdentity_13 (submoduleSize_3 _) fun v hvImpl => (iffSubmoduleSizeRangeImage.1 (hz v hvImpl)).2.1).1, fun σ hσ => ?_⟩
   · rw [actSubmoduleGt]; exact memMapInvFunEq fun v hvImpl => hI v hvImpl σ I' hσ hd
-  · rw [← subMembership, actSubmoduleGt]
+  · rw [← argumentInProof_508, actSubmoduleGt]
     exact memMapInvFunEq fun v hvImpl => (iffSubmoduleSizeRangeImage.1 (hz v hvImpl)).2.2 σ hσ
 
 theorem offSubmoduleSize (h : SubmoduleDependsOnCondition p j u) : RangeImageTopCondition d g 0 u := by
@@ -258,8 +258,8 @@ private theorem sumMemRange_6 {g : stableGLModPow p j} {d : ℕ} (hg : stableGL.
     RangeImageTopCondition d g (∑ l ∈ Finset.range d, Finsupp.single l (-1 : ℝ))
         (negCoordinateFiltration W (coordIndices (p ^ (j + 1)) evenEmbedding d)) := by
   have hl : RenamingDisjointCondition (coordIndices (p ^ (j + 1)) evenEmbedding d) (negCoordinateFiltration W (coordIndices (p ^ (j + 1)) evenEmbedding d)) := by
-    simpa [FamElimInrDepNilData.subringInProof_3, FamElimInrDepNilData.cardLeMul, FamElimInrDepNilData.existsCharZeroIsAlgClosed] using
-        (FamElimInrDepNilData.subringTop (W := W) (FamElimInrDepNilData.cardLeMul (coordIndices (p ^ (j + 1)) evenEmbedding d))).2
+    simpa [RenamedBlock.subringInProof_3, RenamedBlock.ofFinset, RenamedBlock.smulNegCoordinateFiltration] using
+        (RenamedBlock.subringTop (W := W) (RenamedBlock.ofFinset (coordIndices (p ^ (j + 1)) evenEmbedding d))).2
   refine comapBoundSubgroup hl fun σ hσ => ?_
   rw [(rangeEqSubmoduleSize hg).2, ← unionIdentity_2 (disjointInProof_7 d d)]
   exact (submoduleSizeIdentity_4 (W := W) (I := coordIndices (p ^ (j + 1)) evenEmbedding d ∪ coordIndices (p ^ (j + 1)) submoduleSubfieldZMod_4 d) hσ.1).2

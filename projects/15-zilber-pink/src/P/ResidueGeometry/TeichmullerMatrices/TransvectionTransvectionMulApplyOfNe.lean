@@ -84,7 +84,7 @@ theorem matrixIdentity_395 {ρ : Type} [Fintype ρ] [DecidableEq ρ] {x y : ρ} 
     · simp only [Matrix.transvection_mul_apply_of_ne _ _ _ _ hrx, Matrix.transvection_mul_apply_of_ne _ _ _ _ hryImpl,
         transvectionInProof_2, Matrix.diagonal_apply, Matrix.one_apply, hrx, hryImpl, ite_false]
 
-section PairingsCancelOnSteps
+section Auxiliary
 
 variable [NeZero p] {W : ResidueGeometry.ResidueGaussianGeometry p} {n : ℕ} (ζ : BotStepLinesCases W n) (ξ : SubmoduleZModCarrier W n)
   {ρ : Type} [Fintype ρ] [DecidableEq ρ] (b : ρ × Fin n → ℝ≥0)
@@ -164,7 +164,7 @@ theorem matrixGtProd_2 (h : BaseSubmoduleZModRuleData ζ ξ) (hR : MatrixSubmodu
     rw [← Matrix.diagonal_mul_diagonal]
     exact (hf k (Finset.mem_insert_self k s)).mul hR (ih fun k' hk' => hf k' (Finset.mem_insert_of_mem hk'))
 
-end PairingsCancelOnSteps
+end Auxiliary
 
 section Points
 

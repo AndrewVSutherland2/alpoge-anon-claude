@@ -13,18 +13,18 @@ theorem succIterateSuccApply_7 {R j s : ℕ} (h : Le j R s) (k : ℕ) : Le (j + 
   | zero => exact h
   | succ k ih =>
     rw [Function.iterate_succ_apply']
-    exact (ih.add Le.ackBound).pow Le.ackBound
+    exact (ih.add Le.of_le_65536).pow Le.of_le_65536
 
-theorem ackBoundLe {R N : ℕ} (hR : ContainsSpecialLinearImpl R) (hN : N ≤ R) : isPrincipalInProof N ≤ E 2 R := by
+theorem ackBoundLe {R N : ℕ} (hR : IsLarge R) (hN : N ≤ R) : isPrincipalInProof N ≤ E 2 R := by
   have a : ∀ j, Le j R N := fun _ => Le.subInProof_2 hN
   have s : Le 4 R ((N + 4) * (2 * N + 9) + 1) :=
-    ((((a 1).add Le.ackBound).mul ((Le.mul Le.ackBound (a 0)).add Le.ackBound)).add Le.ackBound)
+    ((((a 1).add Le.of_le_65536).mul ((Le.mul Le.of_le_65536 (a 0)).add Le.of_le_65536)).add Le.of_le_65536)
   obtain ⟨k, hk⟩ : ∃ k, k = 2 * ((N * N + (N * N + 3)) * (N * N) + 1 + 1) := ⟨_, rfl⟩
-  have k1Impl : Le 7 R k := hk ▸ Le.mul Le.ackBound ((((((a 1).mul (a 1)).add (((a 0).mul (a 0)).add Le.ackBound)).mul
-    ((a 2).mul (a 2))).add Le.ackBound).add Le.ackBound)
-  have K : Le (4 + 3 * k + 1) R (kkImpl N) := hk ▸ (succIterateSuccApply_7 s _).add Le.ackBound
-  have c : Le (4 + 3 * k + 1 + 4) R (isPrincipalInProof N) := ((Le.pow Le.ackBound K).add (a _)).add ((K.add Le.ackBound).pow Le.ackBound)
-  have k2Impl : Le 11 R (4 + 3 * k + 1 + 4) := ((Le.add Le.ackBound (Le.mul Le.ackBound k1Impl)).add Le.ackBound).add Le.ackBound
+  have k1Impl : Le 7 R k := hk ▸ Le.mul Le.of_le_65536 ((((((a 1).mul (a 1)).add (((a 0).mul (a 0)).add Le.of_le_65536)).mul
+    ((a 2).mul (a 2))).add Le.of_le_65536).add Le.of_le_65536)
+  have K : Le (4 + 3 * k + 1) R (kkImpl N) := hk ▸ (succIterateSuccApply_7 s _).add Le.of_le_65536
+  have c : Le (4 + 3 * k + 1 + 4) R (isPrincipalInProof N) := ((Le.pow Le.of_le_65536 K).add (a _)).add ((K.add Le.of_le_65536).pow Le.of_le_65536)
+  have k2Impl : Le 11 R (4 + 3 * k + 1 + 4) := ((Le.add Le.of_le_65536 (Le.mul Le.of_le_65536 k1Impl)).add Le.of_le_65536).add Le.of_le_65536
   exact ((c hR).trans (monotoneNatOfLeSuccAddBoundLe (integralBoundEqMin hR k2Impl.mono) R)).trans (succPowLePowRightLe _ (rBound 1 R))
 
 end GaussianRealDistCondition

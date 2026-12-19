@@ -154,7 +154,7 @@ theorem powIdentity_208 (S : Finset AlgebraicClosureCarrier) : ∃ (K : Subfield
       exact AddSubgroup.subset_closure rfl
     · rw [show (a.natAbs : ℤ) = -a by omega]
       exact neg_mem (AddSubgroup.subset_closure rfl)
-  obtain ⟨π, hSpanEqBy, hValueNeZero, hπ⟩ := hm₀
+  obtain ⟨π, hSpanEqBy, argumentInProof_428, hπ⟩ := hm₀
   have key : ∀ (x : AlgebraicClosureCarrier) (n : ℤ), s.v x ^ N = s.v s.p ^ (n * a.natAbs) → s.v x = s.v π ^ n :=
     fun x n h => by
       have e : (s.v π ^ n) ^ N = s.v s.p ^ (n * a.natAbs) := by
@@ -163,7 +163,7 @@ theorem powIdentity_208 (S : Finset AlgebraicClosureCarrier) : ∃ (K : Subfield
         congr 1
         ring
       exact (pow_left_inj₀ (by simp) (by simp) hN.ne').1 (h.trans e.symm)
-  refine ⟨L.toSubfield, π, fun x hx => IntermediateField.subset_adjoin ℚ _ hx, hSpanEqBy, hValueNeZero, ?_, ?_⟩
+  refine ⟨L.toSubfield, π, fun x hx => IntermediateField.subset_adjoin ℚ _ hx, hSpanEqBy, argumentInProof_428, ?_, ?_⟩
   · have h1 : s.v s.p ^ a.natAbs < 1 := pow_lt_one₀ (by simp) s.lt (Int.natAbs_ne_zero.2 ha0)
     refine lt_of_not_ge fun hgeImpl => ?_
     have := one_le_pow₀ (n := N) hgeImpl

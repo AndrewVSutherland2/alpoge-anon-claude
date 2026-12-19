@@ -68,15 +68,15 @@ theorem mvPolynomialAeval_6 : ModelAevalConditionCondition := by
   let φ' := RingHom.kerLift φ
   let ψ' := Ideal.Quotient.lift (RingHom.ker φ) ψ fun p hp => hsatImpl p hp
   let q := Ideal.Quotient.mk (RingHom.ker φ)
-  let countableAlgebraicNumbers : γ → _ := fun g => q (X (.inl (.inl g)))
+  let argumentInProof_456 : γ → _ := fun g => q (X (.inl (.inl g)))
   let logBound_19 : Fin s → _ := fun i => q (X (.inl (.inr i)))
   let inrInProof_43 := q (X (.inr none))
   let inrInProof_40 : Φ → _ := fun f => q (X (.inr (some f)))
   have hAevalIdentity_17 : ∀ p, φ' (q p) = φ p := fun p => RingHom.kerLift_mk φ p
   have hIdealIdentity_7 : ∀ p, ψ' (q p) = ψ p := fun p => Ideal.Quotient.lift_mk _ _ _
-  have hQ : EvalDerivationPolynomialCondition 𝓜 e countableAlgebraicNumbers logBound_19 inrInProof_43 inrInProof_40 := by
+  have hQ : EvalDerivationPolynomialCondition 𝓜 e argumentInProof_456 logBound_19 inrInProof_43 inrInProof_40 := by
     refine elimIdentityMapProd 𝓜 e φ' (RingHom.kerLift_injective φ) ?_
-    have hc : φ' ∘ countableAlgebraicNumbers = c := funext fun g => by
+    have hc : φ' ∘ argumentInProof_456 = c := funext fun g => by
       show φ' (q (X (.inl (.inl g)))) = c g
       rw [hAevalIdentity_17]
       exact aeval_X _ _
@@ -94,7 +94,7 @@ theorem mvPolynomialAeval_6 : ModelAevalConditionCondition := by
       exact aeval_X _ _
     rw [hc, hT, hΘ, hvImpl]
     exact hidImpl
-  have hc : ψ' ∘ countableAlgebraicNumbers = c' := funext fun g => by
+  have hc : ψ' ∘ argumentInProof_456 = c' := funext fun g => by
     show ψ' (q (X (.inl (.inl g)))) = c' g
     rw [hIdealIdentity_7]
     exact aeval_X _ _

@@ -3,7 +3,7 @@ import P.ArithmeticMiyaokaYau.BranchFrames.Box
 
 noncomputable section
 
-namespace Arithmetic.Parshin.DataImpl
+namespace Arithmetic.Parshin.BranchFrames
 
 open Module FunctionFieldCurves IntermediateField SpecialisationHeights UnivFilterCondition Filter DynamicalSetting Val
 open scoped Classical NNReal
@@ -88,4 +88,4 @@ theorem rangeIdentity_33 (sp : UnivFilterCondition.ModelCondition) (hl : subfiel
   rw [hi, ← h, ← Set.range_comp]
   rfl
 
-end Arithmetic.Parshin.DataImpl
+end Arithmetic.Parshin.BranchFrames

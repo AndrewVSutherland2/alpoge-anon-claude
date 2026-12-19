@@ -72,7 +72,7 @@ open Classical in
 theorem actInProof_5 {act : Γ → Δ → Γ} {act' : Γ' → Δ → Γ'} (hBijectiveGtAct : ∀ d, Function.Bijective fun b => act' b d)
     {j : submoduleInProof_3 × Γ' → Γ} (hj : SubmoduleCondition_3 j) (ρ : ℝ≥0) {ξ : FamImpl w Γ} {finiteIndexInProof : FamImpl w Γ'} {y : FamImpl w Δ}
     {δ e e' S Λ τ : ℝ}
-    (hn : CondSuccCondition (distDistBound ρ Prod.fst (comapSubmodule j hj ξ)) (distDistBound ρ Prod.fst (comapSubmodule Prod.snd toFunInvFunMap finiteIndexInProof)) e)
+    (hn : CondSuccCondition (distDistBound ρ Prod.fst (comap j hj ξ)) (distDistBound ρ Prod.fst (comap Prod.snd toFunInvFunMap finiteIndexInProof)) e)
     (hM : distLeAdd ξ S Λ e') (isSymmInProof_32 : 0 ≤ τ) (hτ₁ : τ ≤ 1)
     (hτ : ((Finset.univ.filter fun p : submoduleInProof_3 × Γ' × Δ =>
         act (j (p.1, p.2.1)) p.2.2 ≠ j (p.1, act' p.2.1 p.2.2)).card : ℝ) ≤

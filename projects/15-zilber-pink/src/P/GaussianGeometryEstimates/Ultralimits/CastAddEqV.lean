@@ -76,9 +76,9 @@ theorem onePointBound (hM : M.mass = 1) {z₀ z₁ existsEqNegOfNatSmul y : M.F}
   have aevalEqCoeff_2 : ∀ {s : ℚ × ℚ}, s ≠ 0 → supportMonomialData_3 hM (onePoint_2 ℚ) ![z₀, z₁, existsEqNegOfNatSmul] s = D.saturatedFiltration.fiber s := fun hs => by
     rw [← hz]
     exact supportMonomialDataEq hM D (onePoint_2 ℚ) (fun v => ⟨1, by rw [hg, one_smul]⟩) hs
-  have statement_eq_proof_type := dataIdentityHsEq hM injectiveOnePoint integrableGtSub_3 hp (s' := (0, 1)) (by simp)
-  rw [aevalEqCoeff_2 hp] at statement_eq_proof_type
-  rw [← BinaryForms.Data.stepIdentityUnusedVariablesEq _ (finCasesSupportMonomial ha hac _ ρ h), ← statement_eq_proof_type, ← drop]
+  have argumentInProof_159 := dataIdentityHsEq hM injectiveOnePoint integrableGtSub_3 hp (s' := (0, 1)) (by simp)
+  rw [aevalEqCoeff_2 hp] at argumentInProof_159
+  rw [← BinaryForms.Data.stepIdentityUnusedVariablesEq _ (finCasesSupportMonomial ha hac _ ρ h), ← argumentInProof_159, ← drop]
   linarith [dist_triangle (E.saturatedFiltration.fiber (1, -1)) (E₀.saturatedFiltration.fiber (1, -1)) 0,
     show RadialMetricAction.radius (E.saturatedFiltration.fiber (1, -1)) = dist (E.saturatedFiltration.fiber (1, -1)) 0 from rfl,
     show RadialMetricAction.radius (E₀.saturatedFiltration.fiber (1, -1)) = dist (E₀.saturatedFiltration.fiber (1, -1)) 0 from rfl]

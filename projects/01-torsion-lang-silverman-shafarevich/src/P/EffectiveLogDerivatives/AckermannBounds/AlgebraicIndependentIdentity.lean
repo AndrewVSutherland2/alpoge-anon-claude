@@ -16,17 +16,17 @@ theorem impPowLePowRight {e e' : ℕ → ℕ} (h : MvPolynomialCardCondition_7 e
     (fun ⟨H, h₀, hB, hH⟩ => ⟨H, h₀, ⟨hB.1.trans (le g), hB.2.trans (Nat.pow_le_pow_right two_pos (le g))⟩, hH⟩)
     fun k a b ha hb => (k a b ha hb).trans (add_le_add le_rfl (Nat.cast_le.2 (le g)))
 
-theorem towerLeAck_2 {K : ℕ → ℕ} (h : ValuationCondition K) (g : ℕ) : V.SharpForm.towerInProof_2 g ≤ K^[99 ^ 1] g :=
-  have a : 10 ^ 8 * (g + 1) ^ 3 ≤ K^[5] g := h.mulLeMax (h.up ((by norm_num : 10 ^ 8 ≤ 10 ^ 9).trans (h.powBoundInProof_54 g))
-    (by omega)) (h.derivIdealSheafIterate_pow_le (h.add_memInProof (h.bLePow 2 g) (xLePow_5 h (by omega) le_rfl))
+theorem towerLeAck_2 {K : ℕ → ℕ} (h : IsGrowthFunction K) (g : ℕ) : V.SharpForm.towerInProof_2 g ≤ K^[99 ^ 1] g :=
+  have a : 10 ^ 8 * (g + 1) ^ 3 ≤ K^[5] g := h.mul_le_iterate_succ (h.up ((by norm_num : 10 ^ 8 ≤ 10 ^ 9).trans (h.powBoundInProof_54 g))
+    (by omega)) (h.pow_le_iterate_succ (h.add_le_iterate_succ (h.le_iterate 2 g) (xLePow_5 h (by omega) le_rfl))
       (xLePow_5 h (by omega) (by omega)))
   h.up (h.powLeExp (h.powLeExp (h.powLeExp (h.powLeExp (h.powLeExp a))))) (by omega)
 
-theorem powGt_10 {K : ℕ → ℕ} (h : ValuationCondition K) : mvPolynomialMatrix.MvPolynomialCardCondition_24 K^[99 ^ 2] :=
+theorem powGt_10 {K : ℕ → ℕ} (h : IsGrowthFunction K) : mvPolynomialMatrix.MvPolynomialCardCondition_24 K^[99 ^ 2] :=
   mvPolynomialMatrix.hcardCard _ _ (h.liftInProof_6 1 fun _ => le_rfl) (finrankFinrankPos_3 _ _ (h.liftInProof_6 0 fun _ => le_rfl))
     (impPowLePowRight V.SharpForm.towerCondition.1 (towerLeAck_2 h))
 
-theorem algebraicIndependentIdentity {K : ℕ → ℕ} (h : ValuationCondition K) : ArithmeticCondition_69 (jump K) :=
+theorem algebraicIndependentIdentity {K : ℕ → ℕ} (h : IsGrowthFunction K) : ArithmeticCondition_69 (jump K) :=
   Variants.LogDerivativeLemmas.HGIterateSuccApplyTheory.blocksQuot Variants.LogDerivativeLemmas.HGIterateSuccApplyTheory.hcardInl V.valuationInProof.hzeroSingle _ _
     (h.liftInProof_6 2 fun b => h.powLeJump (by norm_num) b) (powGt_10 h)
     (HeightBounds.leadGcongr _ _ (h.liftInProof_6 1 fun _ => le_rfl))

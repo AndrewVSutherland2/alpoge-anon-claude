@@ -19,7 +19,7 @@ structure LowMidMonoBotData {A : ArithmeticGaussianGeometry} {d : ArakelovDegree
   mid : ∀ c y, K.SubmoduleCondition_8 c y → c ≤ K.Q ^ 10 → K.SubmoduleSubmoduleConditionCondition y
   submoduleCondition_6 : ∀ y, K.SubmoduleSubmoduleConditionCondition y → K.S.SubmoduleCondition y
   mono : ∀ c c' y, K.SubmoduleCondition_8 c y → c ≤ c' → K.SubmoduleCondition_8 c' y
-  mv : ∀ (g : subgroupEquiv) y, A.IsFiniteStepGenerated y → d.D (g • y) = d.D y ∧ radius (g • y).shiftByNegFirstMoment = radius y.shiftByNegFirstMoment ∧ (∀ c, K.SubmoduleCondition_8 c y → K.SubmoduleCondition_8 c (g • y)) ∧
+  mv : ∀ (g : mixedRenamingGroup) y, A.IsFiniteStepGenerated y → d.D (g • y) = d.D y ∧ radius (g • y).shiftByNegFirstMoment = radius y.shiftByNegFirstMoment ∧ (∀ c, K.SubmoduleCondition_8 c y → K.SubmoduleCondition_8 c (g • y)) ∧
     (K.SubmoduleSubmoduleConditionCondition_2 y → K.SubmoduleSubmoduleConditionCondition_2 (g • y)) ∧ (K.SubmoduleSubmoduleConditionCondition y → K.SubmoduleSubmoduleConditionCondition (g • y))
   box : ∀ c c' y y', K.SubmoduleCondition_8 c y → K.SubmoduleCondition_8 c' y' → c + c' ≤ K.Q ^ 60 → K.SubmoduleCondition_8 (c + c' + 1) (y ⊞₂ y')
   smul : ∀ (N : ℕ) c y, K.SubmoduleCondition_8 c y → K.SubmoduleCondition_8 (N * c) ((N : ℝ≥0) • y)
@@ -32,7 +32,7 @@ def ArithmeticCondition_8 : Prop := ∀ {A : ArithmeticGaussianGeometry} {d : Ar
 
 structure MonoSubgroupEquivLocBotData {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} (K : RealDepData d n) (σ : Type) [Fintype σ] [DecidableEq σ] : Prop where
   mono : ∀ (Z : σ → submoduleInProof_16) a y e e' i i' c c', K.subsemiringMvPolynomial Z a y e i c → e ≤ e' → i' ≤ i → c ≤ c' → K.subsemiringMvPolynomial Z a y e' i' c'
-  mv : ∀ (Z : σ → submoduleInProof_16) a y e i c (g : subgroupEquiv), (∀ α, Loc (Z α)) → K.subsemiringMvPolynomial Z a y e i c → K.subsemiringMvPolynomial (submoduleInProof_21 g Z) a (g • y) e i c
+  mv : ∀ (Z : σ → submoduleInProof_16) a y e i c (g : mixedRenamingGroup), (∀ α, Loc (Z α)) → K.subsemiringMvPolynomial Z a y e i c → K.subsemiringMvPolynomial (submoduleInProof_21 g Z) a (g • y) e i c
   off : ∀ (Z Z' : σ → submoduleInProof_16) a y e i c, subalgebraMvPolynomial Z Z' K.π → K.subsemiringMvPolynomial Z a y e (i + 1) c → K.subsemiringMvPolynomial Z' a y e i c
   box : ∀ (Z : σ → submoduleInProof_16) a b y y' e e' i c c', K.subsemiringMvPolynomial Z a y e i c → K.subsemiringMvPolynomial Z b y' e' i c' → c + c' ≤ K.Q ^ 60 →
     K.subsemiringMvPolynomial Z (a + b) (y ⊞₂ y') (e + e' + 1) i (c + c' + 1)
@@ -45,7 +45,7 @@ structure MonoSubgroupEquivLocBotData {A : ArithmeticGaussianGeometry} {d : Arak
   levelInProof : ∀ (Z : σ → submoduleInProof_16) a y e i c, K.subsemiringMvPolynomial Z a y e i c → UnivFilterCondition.NatDegreeBoundedDegreeCondition_2 K.S Z y e (i * K.π) (c * K.μ)
 def ArithmeticCondition_7 : Prop := ∀ {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} (K : RealDepData d n), K.LamLowDepData → ∀ (σ : Type) [Fintype σ] [DecidableEq σ], MonoSubgroupEquivLocBotData K σ
 
-def SubgroupEquivCardCondition_2 : Prop := ∀ {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} (K : RealDepData d n), K.LamLowDepData → ∀ {σ : Type} [Fintype σ] [DecidableEq σ] (Z Z' : σ → submoduleInProof_16) (z : σ → ℝ) (g : subgroupEquiv),
+def SubgroupEquivCardCondition_2 : Prop := ∀ {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} (K : RealDepData d n), K.LamLowDepData → ∀ {σ : Type} [Fintype σ] [DecidableEq σ] (Z Z' : σ → submoduleInProof_16) (z : σ → ℝ) (g : mixedRenamingGroup),
   LocMeasureCondition Z z 0 → (∀ α, K.realInProof_2 ≤ z α) → Fintype.card σ ≤ K.Q ^ 15 →
   FamImpl K.S Z K.π 0 ∧ FamImpl K.S Z (10 * K.π) 0 ∧ (subalgebraMvPolynomial (submoduleInProof_21 g Z) Z' K.π → FamImpl K.S Z' (10 * K.π) 0)
 def FamDistCondition : Prop := ∀ {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} (K : RealDepData d n), K.LamLowDepData → ∀ {σ : Type} [Fintype σ] [DecidableEq σ] (Z : σ → submoduleInProof_16) (a b : σ × Fin n → ℝ≥0) (y y' : A.M.F) (e e' : ℝ)
@@ -57,7 +57,7 @@ def FamDistCondition : Prop := ∀ {A : ArithmeticGaussianGeometry} {d : Arakelo
 def TopBotCondition_5 : Prop := ∀ {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} (K : RealDepData d n), K.LamLowDepData → ∀ {σ : Type} [Fintype σ] [DecidableEq σ] {B : Type} [Fintype B] (top bot : B → σ) (c : B → ℤ)
   (Z : σ → submoduleInProof_16) (z : σ → ℝ), SubmoduleLiftCondition top bot → Fintype.card B ≤ K.Q → LocMeasureCondition Z z 0 →
   (∀ β, |(c β : ℝ)| * Real.exp (z (bot β) + K.realInProof_2) ≤ Real.exp (z (top β))) →
-  ∃ g : subgroupEquiv, subalgebraMvPolynomial (submoduleInProof_21 g Z) (eNNRealIdentity (topBot top bot c) Z) (K.π / 4)
+  ∃ g : mixedRenamingGroup, subalgebraMvPolynomial (submoduleInProof_21 g Z) (eNNRealIdentity (topBot top bot c) Z) (K.π / 4)
 def TopBotCondition_6 : Prop := ∀ {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} (K : RealDepData d n) {σ : Type} [Fintype σ] [DecidableEq σ] {B : Type} [Fintype B] (top bot : B → σ)
   (c : B → ℤ) (Z : σ → submoduleInProof_16) (a : σ × Fin n → ℝ≥0) (y : A.M.F) (e : ℝ) (i m : ℕ), SubmoduleLiftCondition top bot →
   (∀ β, c β = 0 ∨ ∀ l, subMembership (fun j => a (top β, j)) l ≤ subMembership (fun j => a (bot β, j)) l) →
@@ -81,7 +81,7 @@ def PrimesSubCondition_2 : Prop := ∀ {A : ArithmeticGaussianGeometry} (d : Ara
   -logInProof_2 d q Λ (x ⊞₂ (k : ℝ≥0) • L2Filtration.ofLatticeElement T) ≤ X → logInProof_2 d q Λ x ≤ Y →
   k * polynomialInProof_2 d q p T ≤ X + Y + C * R * Real.log (2 * R) +
     J * (k * conePairing (L2Filtration.ofLatticeElement T).shiftByNegFirstMoment x.shiftByNegFirstMoment + (k : ℝ) ^ 2 / 2 + δ * (2 * radius x.shiftByNegFirstMoment + k))
-def PrimesSubgroupEquivCondition : Prop := ∀ {A : ArithmeticGaussianGeometry} (d : ArakelovDegree A) (J c toFunFinsupp eL eg : ℝ) (q : Nat.Primes) (Λ p : A.X q) (g : subgroupEquiv)
+def PrimesSubgroupEquivCondition : Prop := ∀ {A : ArithmeticGaussianGeometry} (d : ArakelovDegree A) (J c toFunFinsupp eL eg : ℝ) (q : Nat.Primes) (Λ p : A.X q) (g : mixedRenamingGroup)
   (x x' : A.M.F) (S K : A.M.Sub Unit), A.IsStepGenerated S → A.IsStepGenerated K → (A.pl q).integralIdentity p = 0 → 0 ≤ J →
   (S ⊔ K) ⊓ x.step c ≤ K → S ≤ x'.step 0 →
   (∀ T, T = S ⊔ K ∨ T = S ⊓ K → polynomialInProof_2 d q p T ≤ J * conePairing (L2Filtration.ofLatticeElement T).shiftByNegFirstMoment x.shiftByNegFirstMoment + toFunFinsupp) →

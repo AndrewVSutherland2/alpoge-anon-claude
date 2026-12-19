@@ -42,7 +42,7 @@ theorem finrankFinrankPos_14 : NumberFieldFinrankCondition_102 := by
     apply hvImpl
     simp only at h1 ⊢
     rw [h1, hf]
-  have differentiableOnEqExp := infinitePlaceEqZero_2 hy hs.toFinset hs.coe_toFinset.ge
+  have argumentInProof_397 := infinitePlaceEqZero_2 hy hs.toFinset hs.coe_toFinset.ge
   rw [e, NumberField.logHeight₁_eq,
     finsum_eq_sum_of_support_subset _ (hsub Real.posLog Real.posLog_one),
     finsum_eq_sum_of_support_subset _ (hsub (fun t => |Real.log t|) (by simp))]
@@ -62,6 +62,6 @@ theorem finrankFinrankPos_14 : NumberFieldFinrankCondition_102 := by
           ∑ v ∈ hs.toFinset, |Real.log (v y)|) := by
         simp only [mul_add, Finset.sum_add_distrib]
         ring
-    _ = _ := by rw [differentiableOnEqExp, zero_add]
+    _ = _ := by rw [argumentInProof_397, zero_add]
 
 end Arithmetic.Roth.Subspace

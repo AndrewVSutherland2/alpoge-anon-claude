@@ -98,13 +98,13 @@ theorem detNeZero_5 {M : Matrix (Fin n) (Fin n) K} (h : LinearIndependent K fun 
 theorem expLeInfMatrix (hclosedInProof_2 : AbsoluteValueMatrixCondition_4) {R : ℕ} {L : Fin R → Fin n → K} {h₁ : ℝ}
     (hL : IsIntegralHouseCondition L h₁) (hh₁ : 0 ≤ h₁) (T : Finset (FinitePlace K)) (infinitePlaceInProof_42 : InfinitePlace K → Fin n
         → Fin R)
-    (submoduleZMod_2 : FinitePlace K → Fin n → Fin R) (hLinearIndependentGt : ∀ w, LinearIndependent K fun i => L (infinitePlaceInProof_42 w i))
+    (argumentInProof_439 : FinitePlace K → Fin n → Fin R) (hLinearIndependentGt : ∀ w, LinearIndependent K fun i => L (infinitePlaceInProof_42 w i))
     (b : InfinitePlace K → Fin n → ℝ) (β : ℝ) (hb : ∀ w i, b w i ≤ β) (z : Fin n → K)
     (hz : ∀ j, IsIntegral ℤ (z j)) (hz0Impl : z ≠ 0) :
     Real.exp (-β) * (((n.factorial : ℝ) * Real.exp (n * h₁)) ^ (Module.finrank ℚ K + 1))⁻¹ ≤
-      infinitePlaceExp (EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 submoduleZMod_2) b z := by
+      infinitePlaceExp (EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 argumentInProof_439) b z := by
   classical
-  set A := EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 submoduleZMod_2
+  set A := EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 argumentInProof_439
   set m := infinitePlaceExp A b z
   set H : ℝ := (n.factorial : ℝ) * Real.exp (n * h₁)
   have hh1Impl : 1 ≤ Real.exp h₁ := Real.one_le_exp hh₁

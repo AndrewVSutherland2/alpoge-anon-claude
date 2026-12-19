@@ -9,27 +9,27 @@ open Arithmetic.V.EffectiveForm
 
 variable {G : ℕ → ℕ}
 
-private lemma powBoundInProof_522 (hG : ValuationCondition G) (a b : ℕ) : a ^ b ≤ G (a + b) :=
+private lemma powBoundInProof_522 (hG : IsGrowthFunction G) (a b : ℕ) : a ^ b ≤ G (a + b) :=
   calc a ^ b ≤ (a + b + 2) ^ b := Nat.pow_le_pow_left (by omega) b
     _ ≤ (a + b + 2) ^ (a + b + 2) := Nat.pow_le_pow_right (by omega) (by omega)
     _ ≤ G (a + b) := hG.2 _
 
-private lemma bBound_38 (hG : ValuationCondition G) (b : ℕ) : b ≤ G b :=
+private lemma bBound_38 (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b :=
   calc b ≤ b + 2 := by omega
     _ ≤ (b + 2) ^ (b + 2) := Nat.le_self_pow (by omega) _
     _ ≤ G b := hG.2 b
 
-private lemma powBoundInProof_1875 (hG : ValuationCondition G) {M : ℕ} (hM : 2 ≤ M) : M ^ 4 ≤ G M :=
+private lemma powBoundInProof_1875 (hG : IsGrowthFunction G) {M : ℕ} (hM : 2 ≤ M) : M ^ 4 ≤ G M :=
   calc M ^ 4 ≤ (M + 2) ^ 4 := Nat.pow_le_pow_left (by omega) 4
     _ ≤ (M + 2) ^ (M + 2) := Nat.pow_le_pow_right (by omega) (by omega)
     _ ≤ G M := hG.2 M
 
-private lemma monotoneGtPow_6 (hG : ValuationCondition G) (n : ℕ) : Monotone fun k => G^[k] n :=
+private lemma monotoneGtPow_6 (hG : IsGrowthFunction G) (n : ℕ) : Monotone fun k => G^[k] n :=
   monotone_nat_of_le_succ fun k => by
     simp only [Function.iterate_succ_apply']
     exact bBound_38 hG _
 
-private lemma powBoundInProof_1470 (hG : ValuationCondition G) (n : ℕ) : 1000 ≤ G^[2] n := by
+private lemma powBoundInProof_1470 (hG : IsGrowthFunction G) (n : ℕ) : 1000 ≤ G^[2] n := by
   have h4 : 4 ≤ G n :=
     calc 4 = 2 ^ 2 := by norm_num
       _ ≤ (n + 2) ^ 2 := Nat.pow_le_pow_left (by omega) 2
@@ -91,7 +91,7 @@ private lemma pairEqPow (n : ℕ) :
   rw [h₁, h₂, Real.rpow_natCast, h₃, Real.rpow_natCast]
   exact (Nat.cast_pow _ _).symm
 
-private lemma powBoundInProof_639 (hG : ValuationCondition G) (n T : ℕ)
+private lemma powBoundInProof_639 (hG : IsGrowthFunction G) (n T : ℕ)
     (hT : T ≤ 3 ^ (32 * (1 + G (320 * (n + 1) + 40 + 1)) * (n + 1)) +
         (6 * G (G (320 * (n + 1) + 40) + (320 * (n + 1) + 40)) + 6) ^ (16 * (n + 1))) :
     204 * (16 * (n + 1) + 1) ^ 2 ^ (8 * (n + 1)) * (2 * T + 1) ^ 3 ≤ G^[10] n := by

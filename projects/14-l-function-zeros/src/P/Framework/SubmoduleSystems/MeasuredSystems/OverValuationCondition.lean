@@ -3,7 +3,7 @@ module
 public import P.Framework.SubmoduleSystems.MeasuredSystems.MeasuredSubmoduleSystem
 public import P.Framework.SubmoduleSystems.MeasuredSystems.SizeBound
 public import P.Framework.SubmoduleSystems.MeasuredSystems.SurjectiveIff
-import P.Framework.SubmoduleSystems.MeasuredSystems.WittVector
+import P.Framework.SubmoduleSystems.MeasuredSystems.EnnrealUltralimit
 
 @[expose] public section
 
@@ -72,7 +72,7 @@ theorem relEqCard_2 (M : MeasuredSubmoduleSystem.{u} R) {ι κ : Type} [Fintype 
 theorem existsSubmoduleSystem_2 (M : MeasuredSubmoduleSystem.{u} R) :
     ∃ (N : CompleteMeasuredSubmoduleSystem.{u} R) (φ : M.toSubmoduleSystem.Hom N.toSubmoduleSystem), SubmoduleSystem.Hom.OverValuationCondition_2 (N := N.toMeasuredSubmoduleSystem) φ ∧
       ∀ ι [Fintype ι] (A B : M.toSubmoduleSystem.Sub ι), N.rel (φ.app ι A) (φ.app ι B) = M.rel A B := by
-  obtain ⟨N, φ, hd, hr⟩ := RelAddEdistTheory.algebraicIndependentLeCard M
+  obtain ⟨N, φ, hd, hr⟩ := RelAddEdistTheory.exists_dense_rel_preserving_completion M
   refine ⟨N, φ, fun ι _ B ε hε => ?_, hr⟩
   obtain ⟨A, hA⟩ := hd ι B ε hε
   exact ⟨A, by rwa [RelAddEdistTheory.edistEqRel] at hA⟩

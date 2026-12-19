@@ -81,8 +81,8 @@ theorem valueNeZero_150 {w : PrImpl L} {q : ℕ} (hq : Over w q) : valuationIden
   have hlt : w.valuation L (q : L) < 1 := by
     rw [← map_natCast (algebraMap (𝓞 L) L), HeightOneSpectrum.valuation_lt_one_iff_mem]
     exact hq.2
-  have differentiableOnEqExp := (WithZero.log_lt_log ((Valuation.ne_zero_iff _).2 hq0Impl) one_ne_zero).2 hlt
-  rw [WithZero.log_one] at differentiableOnEqExp
+  have argumentInProof_397 := (WithZero.log_lt_log ((Valuation.ne_zero_iff _).2 hq0Impl) one_ne_zero).2 hlt
+  rw [WithZero.log_one] at argumentInProof_397
   unfold valuationIdentity
   omega
 

@@ -4,7 +4,7 @@ public import P.LogMeasureWeights.LatticeResidueCounting.SqrtLeOne
 @[expose] public section
 
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.PowRpowInvNatCastRpowInvNatCastPowTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PowRpowInvNatCastRpowInvNatCastPowTheory
 
 theorem sqrtBound {S t u c r : ℝ} {k Y P d H : ℕ} (hS : 100 ≤ S) (hu : S⁻¹ = u) (hc : c ^ 10 ≤ S)
     (hc1 : 100 ≤ c) (hd1Impl : 1 ≤ d) (ht : S ^ (300 * d) ≤ t) (hk : S ^ (300 * d) ≤ (k : ℝ))
@@ -204,4 +204,4 @@ theorem powNonneg_7 {S u c τ η x₀ x₁ l : ℝ} {d : ℕ} (hS : 100 ≤ S) (
     linarith
   linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.PowRpowInvNatCastRpowInvNatCastPowTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PowRpowInvNatCastRpowInvNatCastPowTheory

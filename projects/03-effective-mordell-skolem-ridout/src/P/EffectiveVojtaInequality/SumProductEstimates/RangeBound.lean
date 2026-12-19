@@ -71,7 +71,7 @@ theorem rangeBound_60 (bGt : MatrixLogCondition) (ε : ℝ) (θ : ℝ)
     rw [this]
     unfold matrixInProof_18.arithmeticOrder
     simpa using hμ.2
-  have mapsToIdentity : ∀ l ∈ μ.supp.image c, ∑ j ∈ range R,
+  have argumentInProof_484 : ∀ l ∈ μ.supp.image c, ∑ j ∈ range R,
       ((μ.arithmeticOrder fun ω => c ω = l ∧ ((2 * R + j : ℕ) : ℝ) + 1 / 2 < (Z ω : ℝ) ∧
           ¬ ((2 * R + j : ℕ) : ℝ) + 1 / 2 < ((Z ω + V ω : ℤ) : ℝ)) * -Real.log (t l) +
         (μ.arithmeticOrder fun ω => c ω = l) * -Real.log (1 - t l) +
@@ -187,7 +187,7 @@ theorem rangeBound_60 (bGt : MatrixLogCondition) (ε : ℝ) (θ : ℝ)
     rw [e2]
     linarith
   calc _ ≤ ∑ l ∈ μ.supp.image c, (R : ℝ) * (μ.arithmeticOrder (fun ω => c ω = l) * (3 * ε / 256 * (logInProof_22
-        (μ.arithmeticOrder (fun ω => c ω = l ∧ (R : ℝ) < Z ω) / μ.arithmeticOrder (fun ω => c ω = l)) + w) + η)) := Finset.sum_le_sum mapsToIdentity
+        (μ.arithmeticOrder (fun ω => c ω = l ∧ (R : ℝ) < Z ω) / μ.arithmeticOrder (fun ω => c ω = l)) + w) + η)) := Finset.sum_le_sum argumentInProof_484
     _ = _ := by
       rw [← Finset.mul_sum]
       congr 1

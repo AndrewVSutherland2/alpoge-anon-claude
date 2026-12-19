@@ -10,7 +10,7 @@ variable {g M : ℕ} {w w' : submoduleInProof_9 g → ℝ} {f f' : submoduleInPr
 namespace AlgebraicNumbersCondition
 
 def PrimrecConstCondition (n a b : ℤ) (F : submoduleInProof_9 g → Pt g) : Prop :=
-  ∀ i j, matrixInProof_24 (fun v => (nonnegativeInProof g : ℝ) ^ n * ((matrixInProof_43 v i i ^ 2) ^ a * (matrixInProof_43 v j j ^ 2) ^ b)) fun v => F v i j
+  ∀ i j, matrixInProof_24 (fun v => (siegelSetConst g : ℝ) ^ n * ((matrixInProof_43 v i i ^ 2) ^ a * (matrixInProof_43 v j j ^ 2) ^ b)) fun v => F v i j
 
 theorem PrimrecConstCondition.T (h : PrimrecConstCondition n a b F) : PrimrecConstCondition n b a fun v => (F v)ᵀ := fun i j => by
   simpa only [transpose_apply, mul_comm (_ ^ a)] using h j i
@@ -35,7 +35,7 @@ theorem mprInProof {ι : Type} (s : Finset ι) {G : ι → submoduleInProof_9 g 
   | cons i s hi ih => exact congr tm (mono tm (add tm (h i) ih) fun v _ => by
       rw [Finset.card_cons]; push_cast; linarith) fun v _ => by rw [Finset.sum_cons]
 
-theorem PrimrecConstCondition.polynomialIdentity_2 {κ : ℝ} (hκ : κ ≤ nonnegativeInProof g) (h : ∀ i j, matrixInProof_24 (fun v => κ * ((nonnegativeInProof g : ℝ) ^ n * ((matrixInProof_43 v i i ^ 2) ^ a *
+theorem PrimrecConstCondition.polynomialIdentity_2 {κ : ℝ} (hκ : κ ≤ siegelSetConst g) (h : ∀ i j, matrixInProof_24 (fun v => κ * ((siegelSetConst g : ℝ) ^ n * ((matrixInProof_43 v i i ^ 2) ^ a *
     (matrixInProof_43 v j j ^ 2) ^ b))) fun v => F v i j) (l : n + 1 ≤ n' := by norm_num) : PrimrecConstCondition n' a b F := fun i j =>
   mono tm (h i j) fun v _ => by
     have := (nonnegativeBound_4 g).2
@@ -53,7 +53,7 @@ theorem PrimrecConstCondition.intermediateFieldGt (h : PrimrecConstCondition n a
 theorem PrimrecConstCondition.mul {b' m : ℤ} (h : PrimrecConstCondition n a b F) (h' : PrimrecConstCondition n' b' c F') (l : n + n' + 1 ≤ m := by norm_num)
     (e : b + b' = 0 := by norm_num) : PrimrecConstCondition m a c fun v => F v * F' v :=
   .polynomialIdentity_2 tm (nonnegativeBound_4 g).1 (fun i j => mono tm (mprInProof tm Finset.univ fun k => mono tm (AlgebraicNumbersCondition.mul tm (h i k) (h' k j))
-    (w' := fun v => 2 * ((nonnegativeInProof g : ℝ) ^ (n + n') * ((matrixInProof_43 v i i ^ 2) ^ a * (matrixInProof_43 v j j ^ 2) ^ c))) fun v hvImpl => by
+    (w' := fun v => 2 * ((siegelSetConst g : ℝ) ^ (n + n') * ((matrixInProof_43 v i i ^ 2) ^ a * (matrixInProof_43 v j j ^ 2) ^ c))) fun v hvImpl => by
       have := (nonnegativeBound_4 g).2
       rw [mul_mul_mul_comm, ← zpow_add₀ (by positivity), mul_assoc, ← mul_assoc (_ ^ b),
         ← zpow_add₀ (pow_pos (matrixPos_8 hvImpl k).1 2).ne', e, zpow_zero, one_mul]) fun v _ => by

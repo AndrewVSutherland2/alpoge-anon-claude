@@ -1,7 +1,7 @@
 import Mathlib
 import P.ClassFieldTheory.KummerIndexBounds.LocalIndex
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -114,4 +114,4 @@ end NormIndex
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

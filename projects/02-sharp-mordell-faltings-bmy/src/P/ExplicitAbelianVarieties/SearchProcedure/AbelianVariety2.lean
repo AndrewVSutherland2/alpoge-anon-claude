@@ -182,17 +182,17 @@ theorem grpForget (i : A.toGrp ≅ B.toGrp) {o : Fin m → _} {Z} (h : B.SmulBox
     A.SmulBoxSpanDisjointUnionRightData o Z := by
   let f : A.X ≅ B.X := (Grp.forget _).mapIso i
   obtain ⟨c, origin, points⟩ := abelianVarietyIff_3.1 h
-  refine abelianVarietyIff_3.2 ⟨MatrixLinearIndependentCondition.comapSubmodule c f, ?_, fun y => Iff.trans ⟨?_, ?_⟩ (points y)⟩
-  · rw [MatrixLinearIndependentCondition.comapSubmoduleIff_5 c]
+  refine abelianVarietyIff_3.2 ⟨MatrixLinearIndependentCondition.comap c f, ?_, fun y => Iff.trans ⟨?_, ?_⟩ (points y)⟩
+  · rw [MatrixLinearIndependentCondition.comapIff_5 c]
     have : (0 : AlgebraMapCarrier_2 A.grpProper_3).specInProof_2 ≫ f.hom.left =
       (0 : AlgebraMapCarrier_2 B.grpProper_3).specInProof_2 :=
       congrArg CommaMorphism.left (MonObj.one_comp (f := i.hom.hom.hom) :)
     rw [this]
     exact origin
   · rintro ⟨P, hP⟩
-    exact ⟨Additive.ofMul (P.overSpec_3 ≫ f.hom), (MatrixLinearIndependentCondition.comapSubmoduleIff_5 c f _ y).1 hP⟩
+    exact ⟨Additive.ofMul (P.overSpec_3 ≫ f.hom), (MatrixLinearIndependentCondition.comapIff_5 c f _ y).1 hP⟩
   · rintro ⟨P, hP⟩
-    refine ⟨Additive.ofMul (P.overSpec_3 ≫ f.inv), (MatrixLinearIndependentCondition.comapSubmoduleIff_5 c f _ y).2 ?_⟩
+    refine ⟨Additive.ofMul (P.overSpec_3 ≫ f.inv), (MatrixLinearIndependentCondition.comapIff_5 c f _ y).2 ?_⟩
     have : P.specInProof_2 = ((P.overSpec_3 ≫ f.inv) ≫ f.hom).left := by
       rw [Category.assoc, f.inv_hom_id, Category.comp_id]
       rfl
@@ -270,7 +270,7 @@ private theorem countInProof_8 {H : ℕ → ℕ → ℕ} (h : ∀ b n, ∀ g ≤
   rw [List.length_flatten, List.map_ofFn, List.sum_ofFn]
   exact (Finset.sum_le_card_nsmul _ _ _ fun g _ => hl g).trans_eq (by simp)
 
-private theorem encodableEncodeIffGrpProper {β : Basis (Fin n) ℚ K} {x : ExplicitConstantsFormImpl n} :
+private theorem encodableEncodeIffGrpProper {β : Basis (Fin n) ℚ K} {x : EncodedEquations n} :
     XIdentityGetCondition (encodableEncode β) x A ↔ ExplicitAbelianVarieties.XIdentityGetCondition (x.subInProof_8 β) A.grpProper_3 := by
   refine abelianVarietyIff_3.trans (Iff.trans ?_ ((and_iff_right fun a ha =>
     ?_).trans (and_iff_right fun Q hQ t ht => ?_)).symm)
@@ -286,9 +286,9 @@ private theorem tableOfBasis {Φ : matrixSearchProcedure} {Q : ∀ {X : Type}, (
     Prop} (h : ∀ (K : intermediateFieldInProof_5) [NumberField K] n
     (β : Basis (Fin n) ℚ K) T, AbelianVarietyCondition β T → ∀ δ b, δ ≠ 0 → IsIntegral ℤ (encodableEncode β δ) →
       (∀ x ∈ Φ T δ b, ∃ A : OverSpecGrpData K, ExplicitAbelianVarieties.AlgebraicNumbersFixedClassesPadic b (encodableEncode β δ) A ∧
-        ExplicitAbelianVarieties.XIdentityGetCondition (ExplicitConstantsFormImpl.subInProof_8 β x) A) ∧
+        ExplicitAbelianVarieties.XIdentityGetCondition (EncodedEquations.subInProof_8 β x) A) ∧
         ∀ A : OverSpecGrpData K, ExplicitAbelianVarieties.AlgebraicNumbersFixedClassesPadic b (encodableEncode β δ) A →
-          Q fun x => x ∈ Φ T δ b ∧ ExplicitAbelianVarieties.XIdentityGetCondition (ExplicitConstantsFormImpl.subInProof_8 β x) A) :
+          Q fun x => x ∈ Φ T δ b ∧ ExplicitAbelianVarieties.XIdentityGetCondition (EncodedEquations.subInProof_8 β x) A) :
     GroundBasisCondition Φ Q := fun K _ n β T δ b table δ₀ => by
   have e₁ : (fun v => (β.equivFun.symm v : Algebraic)) = encodableEncode β := funext fun v => by
     rw [encodableEncode, Basis.equivFun_symm_apply]

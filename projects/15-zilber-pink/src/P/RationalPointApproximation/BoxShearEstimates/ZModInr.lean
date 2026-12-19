@@ -58,8 +58,8 @@ theorem measureRealMonoSubmoduleLe {A A' : MixedSampleSpace → Prop} (h : ∀ �
 theorem subLeLog_3 {S : MixedSampleSpace → ℕ} (h : Loc S) {q : ℕ} (hS : ∀ ω, S ω < 2 * q) :
     H S - H (fun ω => S ω % q) ≤ Real.log 2 := by
   let C : MixedSampleSpace → Fin 2 := fun ω => ⟨S ω / q, Nat.div_lt_of_lt_mul (by rw [mul_comm]; exact hS ω)⟩
-  have hR : Loc fun ω => S ω % q := h.rootSharpMordellConjecture fun _ _ e => by simp only [e]
-  have hC : Loc C := h.rootSharpMordellConjecture fun _ _ e => by simp only [C, e]
+  have hR : Loc fun ω => S ω % q := h.of_isDeterminedBy fun _ _ e => by simp only [e]
+  have hC : Loc C := h.of_isDeterminedBy fun _ _ e => by simp only [C, e]
   have h₁ : H S ≤ H (pairVariables (fun ω => S ω % q) C) := logIdentityCardBoundLe (hR.evalEqZero hC) fun ω ω' e => by
     simp only [pairVariables, C, Prod.mk.injEq, Fin.mk.injEq] at e
     rw [← Nat.div_add_mod (S ω) q, e.1, e.2, Nat.div_add_mod]

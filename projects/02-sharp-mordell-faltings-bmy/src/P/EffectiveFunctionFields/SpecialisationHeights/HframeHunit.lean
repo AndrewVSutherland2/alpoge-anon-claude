@@ -314,8 +314,8 @@ theorem hframeHunit : LiftCondition_71 := by
   set W := optionEquivLeft ℤ (Fin n) H with hW
   have hsizeInProof_2 : NatDegreeBoundedDegreeCondition (G (s + 1)) W := optionEquivLeftInProof boundedDegree_138
   have hPolynomialGtAlgebraMap : W ≠ 0 := fun h => hH0 ((optionEquivLeft ℤ (Fin n)).injective (h.trans (map_zero _).symm))
-  set constantZeroImpl := G (s + 1) with hB0
-  set B1Impl := 2 ^ constantZeroImpl * constantZeroImpl * 2 with hB1
+  set argumentInProof_141 := G (s + 1) with hB0
+  set B1Impl := 2 ^ argumentInProof_141 * argumentInProof_141 * 2 with hB1
   set g := s + B1Impl + 1 with hg
   have hp2 : ∀ b, 2 ^ (b + 2) ≤ G b := fun b => (Nat.pow_le_pow_left (by omega) _).trans (hG.2 b)
   have hlt : ∀ b, b < G b := fun b => by have := hp2 b; have := Nat.lt_two_pow_self (n := b + 2); omega
@@ -323,16 +323,16 @@ theorem hframeHunit : LiftCondition_71 := by
     rw [Function.iterate_succ_apply']; exact (hlt _).le
   have hL' : ∀ {x : ℕ}, x ≤ G (G (G (G (G (G s))))) → x ≤ G' s := fun hx =>
     (hx.trans (hMvPolynomialEqK (show 6 ≤ 99 by norm_num))).trans (hL.2 s)
-  have e2 : constantZeroImpl ≤ G (G s) := hG.1 (hlt s)
+  have e2 : argumentInProof_141 ≤ G (G s) := hG.1 (hlt s)
   have e3Impl : B1Impl ≤ G (G (G s)) := by
-    refine le_trans ?_ ((hG.2 constantZeroImpl).trans (hG.1 e2))
-    calc 2 ^ constantZeroImpl * constantZeroImpl * 2 ≤ (constantZeroImpl + 2) ^ constantZeroImpl * (constantZeroImpl + 2) * (constantZeroImpl + 2) :=
-          Nat.mul_le_mul (Nat.mul_le_mul (Nat.pow_le_pow_left (by omega) constantZeroImpl) (by omega)) (by omega)
-      _ = (constantZeroImpl + 2) ^ (constantZeroImpl + 2) := by ring
+    refine le_trans ?_ ((hG.2 argumentInProof_141).trans (hG.1 e2))
+    calc 2 ^ argumentInProof_141 * argumentInProof_141 * 2 ≤ (argumentInProof_141 + 2) ^ argumentInProof_141 * (argumentInProof_141 + 2) * (argumentInProof_141 + 2) :=
+          Nat.mul_le_mul (Nat.mul_le_mul (Nat.pow_le_pow_left (by omega) argumentInProof_141) (by omega)) (by omega)
+      _ = (argumentInProof_141 + 2) ^ (argumentInProof_141 + 2) := by ring
   have e4 : G B1Impl ≤ G (G (G (G s))) := hG.1 e3Impl
   have hsB : s ≤ B1Impl := by
     have h1 := hlt (s + 1)
-    have h2 : constantZeroImpl ≤ B1Impl := by rw [hB1]; have := Nat.one_le_two_pow (n := constantZeroImpl); nlinarith
+    have h2 : argumentInProof_141 ≤ B1Impl := by rw [hB1]; have := Nat.one_le_two_pow (n := argumentInProof_141); nlinarith
     omega
   have eg : g ≤ G B1Impl := by
     have h1 := hp2 B1Impl
@@ -362,7 +362,7 @@ theorem hframeHunit : LiftCondition_71 := by
   have hlead := aevalLtOne_2 v W w hw1 (z.val x) hxv hrel
   have hM : ∀ m : ℤ, m ≠ 0 → m.natAbs ≤ 2 ^ B1Impl → v (m : E) = 1 :=
     fun m hm hle => oneIdentity_375 v hfac m hm (hle.trans hb1)
-  obtain ⟨r, i, depGt_2, hrltImpl, hdr⟩ := boundedDegreeEqOne v w hw1 B1Impl hM constantZeroImpl constantZeroImpl W.leadingCoeff (hsizeInProof_2.2 _).1
+  obtain ⟨r, i, depGt_2, hrltImpl, hdr⟩ := boundedDegreeEqOne v w hw1 B1Impl hM argumentInProof_141 argumentInProof_141 W.leadingCoeff (hsizeInProof_2.2 _).1
     (by rw [hB1]; omega) (hsizeInProof_2.2 _) (Polynomial.leadingCoeff_ne_zero.mpr hPolynomialGtAlgebraMap) hlead
   have hAevalIdentity_92 : z.val (aeval u (pderiv i r)) = aeval w (pderiv i r) := ((hvalImpl (Fin n) u hu').1 _).1
   have hq0Impl : aeval u (pderiv i r) ≠ 0 := by

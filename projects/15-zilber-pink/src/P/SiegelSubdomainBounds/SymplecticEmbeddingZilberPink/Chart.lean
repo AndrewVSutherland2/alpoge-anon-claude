@@ -4,7 +4,7 @@ set_option autoImplicit false
 noncomputable section
 namespace SymplecticEmbeddingZilberPink.MapContinuousIsBoundedSMulTheory
 open Metric Set Complex Filter Topology SubdomainZilberPink
-open SiegelModularVarieties (Pt Lie pNeEval ofRealIdentity existsSurjectiveMapRingHom IntegralIdentityLogCondition slice co grpOverComplexOrder metricStrictBound grpOver coefficientNormImpl GrpOverDetCondition LieSubmoduleSubmoduleCondition_5 LieSubmoduleSubmoduleCondition_3)
+open SiegelModularVarieties (Pt Lie pNeEval ofRealIdentity existsSurjectiveMapRingHom IntegralIdentityLogCondition slice co grpOverComplexOrder metricStrictBound grpOver ComplexStructureFacts GrpOverDetCondition LieSubmoduleSubmoduleCondition_5 LieSubmoduleSubmoduleCondition_3)
 open scoped Real
 
 lemma lam {K F : Type} [TopologicalSpace K] [CompactSpace K] [NormedAddCommGroup F] [NormedSpace ℂ F] {e : ℝ → K}
@@ -181,18 +181,18 @@ theorem chartImpl (addLePow_2 : GrpOverDetCondition) (argumentInProof_5 : LieSub
     · change grpOverComplexOrder τ₀ (E (F (co τ₀ (Matrix.of τ)))) = Matrix.of τ
       rw [e']; exact (c1 _ hτ.1).2
 
-theorem differentiableAtGtFderiv (l1 : coefficientNormImpl) (addLePow_2 : GrpOverDetCondition) (argumentInProof_5 : LieSubmoduleSubmoduleCondition_5) (dimInProof_5 : LieSubmoduleSubmoduleCondition_3) : IsOpenDifferentiableOnCondition_2 := by
+theorem differentiableAtGtFderiv (l1 : ComplexStructureFacts) (addLePow_2 : GrpOverDetCondition) (argumentInProof_5 : LieSubmoduleSubmoduleCondition_5) (dimInProof_5 : LieSubmoduleSubmoduleCondition_3) : IsOpenDifferentiableOnCondition_2 := by
   intro g 𝔥 τ₀ h
   obtain ⟨m, D, Φ, Ψ, o, p, q⟩ := chartImpl addLePow_2 argumentInProof_5 dimInProof_5 h
   have up : ∀ f, OpensDifferentiableAtToMulData (existsSurjectiveMapRingHom 𝔥) f → DifferentiableOn ℂ (fun w => f (Matrix.of (Φ w))) D := fun f hf =>
     DifferentiableOn.comp (g := fun τ : Fin g → Fin g → ℂ => f (Matrix.of τ)) (f := Φ) hf
       (fun w hw => (p w hw).1.differentiableAt.differentiableWithinAt) fun w hw => (p w hw).2
-  have totalDegreeIffEval : ∀ f : Pt g → ℂ, (∀ w ∈ D, AnalyticAt ℂ (fun w => f (Matrix.of (Φ w))) w) →
+  have argumentInProof_518 : ∀ f : Pt g → ℂ, (∀ w ∈ D, AnalyticAt ℂ (fun w => f (Matrix.of (Φ w))) w) →
       AnalyticOn ℂ (fun τ : Fin g → Fin g → ℂ => f (Matrix.of τ)) {τ | Matrix.of τ ∈ existsSurjectiveMapRingHom 𝔥} := fun f hf =>
     AnalyticOn.congr (fun τ hτ => ((hf _ (q τ hτ).2.1).comp (q τ hτ).1).analyticWithinAt) fun τ hτ =>
       congrArg (fun x => f (Matrix.of x)) (q τ hτ).2.2.symm
-  refine ⟨fun f hf => totalDegreeIffEval f fun w hw => analyticAtGtPolynomial (up f hf) (o.mem_nhds hw), fun ι f hf hu =>
-    (totalDegreeIffEval (fun τ => ∑' i, f i τ) fun w hw => ?_).differentiableOn⟩
+  refine ⟨fun f hf => argumentInProof_518 f fun w hw => analyticAtGtPolynomial (up f hf) (o.mem_nhds hw), fun ι f hf hu =>
+    (argumentInProof_518 (fun τ => ∑' i, f i τ) fun w hw => ?_).differentiableOn⟩
   obtain ⟨u, injectiveIdentity, b⟩ := hu (sumIffAeval (Matrix.of (Φ w)) + 1)
   have c1 : ContinuousOn (fun w => ofRealIdentity (Matrix.of (Φ w))) D :=
     (l1 g).2.2.1.comp (fun w hw => (p w hw).1.continuousAt.continuousWithinAt) fun w hw => (p w hw).2.1

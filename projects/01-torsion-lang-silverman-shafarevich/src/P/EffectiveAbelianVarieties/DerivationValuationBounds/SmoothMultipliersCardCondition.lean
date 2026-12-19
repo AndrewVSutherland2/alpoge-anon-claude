@@ -44,7 +44,7 @@ theorem derivationConditionTangent : DualDualConditionExpansionData → Algebrai
     exact h
   have hUnivEqCardUniv := fun i => hCardLeR L L' G δ n u₀ (l i) (Φ i) J' θ s w T u (y i) (hEqImpl i).1 hn hCardinalIdentity_2
     (hroots i)
-    (fun j => (hdiag.fueterPolyaConjectureStatement j).2.1) hT (fun i => rfl) (oneLeExpExp i)
+    (fun j => (hdiag.integral j).2.1) hT (fun i => rfl) (oneLeExpExp i)
   have hValuationDistinct_33 : s.v (n : AlgebraicClosureCarrier) ≠ 0 := (Valuation.ne_zero_iff _).2 hn0Impl
   have hlu : ∀ i, MvPolynomial.aeval u (l i) ≠ 0 := by
     intro i h
@@ -86,7 +86,7 @@ theorem derivationConditionTangent : DualDualConditionExpansionData → Algebrai
     split_ifs
     · rw [hwc, map_div₀, map_pow, hβ, div_eq_mul_inv, mul_inv]
       gcongr
-      have h1 : s.v ((m : AlgebraicClosureCarrier) * θ' a.2) ≤ 1 := hint _ (hdiag.fueterPolyaConjectureStatement a.2).2.2
+      have h1 : s.v ((m : AlgebraicClosureCarrier) * θ' a.2) ≤ 1 := hint _ (hdiag.integral a.2).2.2
       rw [map_mul] at h1
       exact (NNReal.le_inv_iff_mul_le hValuationDistinct_32).2 (by rwa [mul_comm])
     · simp
@@ -123,7 +123,7 @@ theorem derivationConditionTangent : DualDualConditionExpansionData → Algebrai
     simp only [u, Algebra.smul_def]
     congr 2
     refine Finset.sum_congr rfl fun j _ => ?_
-    rw [show algebraMap AlgebraicClosureCarrier ℂ (θ j) = algebraMapIdentity L' ⟨θ j, (hdiag.fueterPolyaConjectureStatement j).1⟩ from rfl, isIntegralIntermediateField_3]
+    rw [show algebraMap AlgebraicClosureCarrier ℂ (θ j) = algebraMapIdentity L' ⟨θ j, (hdiag.integral j).1⟩ from rfl, isIntegralIntermediateField_3]
   have hPL := hK.freeRingFilterCondition K ℂ A (algebraMapIdentity K)
   have hAlgebraMapIdentity_82 : χ.comp (algebraMap K A.functionField) = algebraMapIdentity K := (hPL.2.1 _ _ hχ).1
   have hHdiag : ∀ ρ ∈ I, ArithmeticAbelianHeightsCondition_2 ρ L' → (ρ : ℂ →+* ℂ).comp χ = χ := by
@@ -137,7 +137,7 @@ theorem derivationConditionTangent : DualDualConditionExpansionData → Algebrai
         rw [eq_div_iff (hlu i)]
         simp only [y]
         ring
-      rw [h1, map_div₀, hryImpl i, mvPolynomialIdentity_108 (hAlgebraMapIdentity_41 ρ isIntegralIntermediateField_3) (hWittVectorIdentity_13 ρ hρ isIntegralIntermediateField_3) (hEqImpl i).1.fueterPolyaConjectureStatement.1]
+      rw [h1, map_div₀, hryImpl i, mvPolynomialIdentity_108 (hAlgebraMapIdentity_41 ρ isIntegralIntermediateField_3) (hWittVectorIdentity_13 ρ hρ isIntegralIntermediateField_3) (hEqImpl i).1.integral.1]
     have hsend : ArithmeticAbelianHeightsCondition_4 𝒞.p ρ b b := by
       refine ⟨ρ (𝒞.p b (𝒞.f none)) / 𝒞.p b (𝒞.f none), funext fun i => ?_⟩
       have h2 : 𝒞.p b i = matrixIdentity_3 𝒞.p 𝒞.f b i * 𝒞.p b (𝒞.f none) := by
@@ -182,21 +182,21 @@ theorem derivationConditionTangent : DualDualConditionExpansionData → Algebrai
         (div_mem (Subfield.subset_closure (by simp)) (Subfield.subset_closure (by simp)))
       rintro z (rfl | rfl)
       exacts [hMatrixIdentityEqBy i, hMatrixIdentityEqBy j]
-  obtain ⟨R, _, τ, hτ1, hSiegelEqBy, hInjectiveIdentity_6, hHdiag_7⟩ := effectiveFaltingsIffRoot I L'
+  obtain ⟨R, _, τ, hτ1, argumentInProof_350, hInjectiveIdentity_6, hHdiag_7⟩ := exists_finite_cosetReps I L'
   set t : Option R → Fin G → ℂ := fun r i => ∑ j, τ r (algebraMap AlgebraicClosureCarrier ℂ (θ j)) * T (i, j) with ht
   have hAlgebraicIndependentIdentity_4 : AlgebraicIndependent AlgebraicClosureCarrier (Function.uncurry t) :=
-    hdiag.algebraicIndependentGtAlgebraMap τ hAlgebraicIndependentEqBy_3 (fun r r' => hIK _ (mul_mem (inv_mem (hSiegelEqBy r')) (hSiegelEqBy r))) hInjectiveIdentity_6
+    hdiag.algebraicIndependentGtAlgebraMap τ hAlgebraicIndependentEqBy_3 (fun r r' => hIK _ (mul_mem (inv_mem (argumentInProof_350 r')) (argumentInProof_350 r))) hInjectiveIdentity_6
   set subalgebraInc : Option R → A.functionField →+* ℂ := fun r => (τ r : ℂ →+* ℂ).comp χ with hAdjoinRootEqCoeff
   have hAlgebraMapIdentity_124 : ∀ r, (subalgebraInc r).comp (algebraMap K A.functionField) = algebraMapIdentity K := by
     intro r
     rw [hAdjoinRootEqCoeff, RingHom.comp_assoc, hAlgebraMapIdentity_82]
     ext c
-    exact hIK _ (hSiegelEqBy r) c
+    exact hIK _ (argumentInProof_350 r) c
   choose P hP using fun r => (hPL.1 (subalgebraInc r) (hAlgebraMapIdentity_124 r)).exists
   have hIsAlgebraicEqBy_3 : ∀ r z, MvPolynomialBoundedDegreeCondition_4 (t r) (subalgebraInc r z) := by
     intro r z
     refine adjoinRange_10 (fun i => ?_) (algebraMapInProof_27 (τ r) (hAlgebraMapIdentity_59 z))
-    rw [hSupportMonomialIdentity _ (hSiegelEqBy r) i]
+    rw [hSupportMonomialIdentity _ (argumentInProof_350 r) i]
     exact add_mem (_root_.intCast_mem _ _) (mul_mem (pow_mem (_root_.natCast_mem _ _) _)
       (subset_adjoin _ _ (Set.mem_range_self i)))
   obtain ⟨ζ, hζ, hvalImpl⟩ := hordBound K A g φ x R (Fin G) t P subalgebraInc hx hφ hAlgebraicIndependentIdentity_4 (fun r => ⟨hP r, hIsAlgebraicEqBy_3 r⟩)
@@ -206,7 +206,7 @@ theorem derivationConditionTangent : DualDualConditionExpansionData → Algebrai
     have hRingHomIdentity_4 : (σ : ℂ →+* ℂ).comp (algebraMapIdentity K) = algebraMapIdentity K := RingHom.ext (hIK σ hσ)
     have subringInProof_502 : ∀ r, A.pointsInProof (σ : ℂ →+* ℂ) hRingHomIdentity_4 (P r) = P (π r) := by
       intro r
-      have hMulEqMulMem : (τ (π r))⁻¹ * (σ * τ r) ∈ I := mul_mem (inv_mem (hSiegelEqBy _)) (mul_mem hσ (hSiegelEqBy r))
+      have hMulEqMulMem : (τ (π r))⁻¹ * (σ * τ r) ∈ I := mul_mem (inv_mem (argumentInProof_350 _)) (mul_mem hσ (argumentInProof_350 r))
       have hAlgebraMapEqValue := hHdiag _ hMulEqMulMem (hπ r)
       have h1 := (hPL.2.2.2 ℂ (σ : ℂ →+* ℂ) (algebraMapIdentity K) hRingHomIdentity_4).2 _ _ (hP r)
       have h2 : (σ : ℂ →+* ℂ).comp (subalgebraInc r) = subalgebraInc (π r) := by
@@ -246,7 +246,7 @@ theorem derivationConditionTangent : DualDualConditionExpansionData → Algebrai
             rw [Finset.sum_mul]
             refine Finset.sum_congr rfl fun j _ => ?_
             rw [div_eq_mul_inv, map_mul, mul_assoc]
-        _ = 0 := by rw [hdiag.zero _ (hIK _ (hSiegelEqBy _)) hnfImpl, zero_mul]
+        _ = 0 := by rw [hdiag.zero _ (hIK _ (argumentInProof_350 _)) hnfImpl, zero_mul]
     · simp [hik]
   have hPowIdentity_17 : ∀ z, ζ z ∈ M := fun z => (hMI _).2 fun σ hσ => hSubmoduleMatrixEqFix_4 σ hσ z
   have hSubfieldIdentity : ζ.comp (algebraMap K A.functionField) = algebraMapIdentity K := (hPL.2.1 _ _ hζ).1
@@ -314,12 +314,12 @@ theorem UniformlyEncardCondition.heightBelowDim (k : DualDualConditionExpansionD
       Real.log |(discr K : ℝ)| / finrank ℚ K) + (Fintype.card ι * δ + 6 : ℕ) * Real.log n)) := by
   have S := filterInProof_2
   have extend : ValuationCondition_22 := S.valuationCondition_16 k
-  have algebraicIndependentIdentity : AlgebraicIndependentAlgebraMap := S.valuationCondition_13 k extend
-  have basis : AlgebraMapComapCondition := S.hMap_139 k algebraicIndependentIdentity
+  have argumentInProof_448 : AlgebraicIndependentAlgebraMap := S.valuationCondition_13 k extend
+  have basis : AlgebraMapComapCondition := S.hMap_139 k argumentInProof_448
   have fields : SubfieldCountableCondition_6 := S.hMap_143 k S.uniformPoints_46
-  have hD : SmoothMultipliersCardCondition := derivationConditionTangent k algebraicIndependentIdentity S.expansionInProof (S.subgroupInProof_40 S.uniformPoints_46 (S.inertia S.decomposition))
-    (S.derivationCondition_7 k algebraicIndependentIdentity) (S.hMap_109 k algebraicIndependentIdentity basis (S.hMap_133 k algebraicIndependentIdentity basis)) S.dualInProof_4
-    (S.hMap_155 k S.expansionInProof S.exchange) (S.hMap_146 algebraicIndependentIdentity) fields
+  have hD : SmoothMultipliersCardCondition := derivationConditionTangent k argumentInProof_448 S.expansionInProof (S.subgroupInProof_40 S.uniformPoints_46 (S.inertia S.decomposition))
+    (S.derivationCondition_7 k argumentInProof_448) (S.hMap_109 k argumentInProof_448 basis (S.hMap_133 k argumentInProof_448 basis)) S.dualInProof_4
+    (S.hMap_155 k S.expansionInProof S.exchange) (S.hMap_146 argumentInProof_448) fields
     (S.tangent k S.expansionInProof S.exchange S.dualInProof_4 fields S.fieldsInProof (S.denInProof_2 k extend) S.fieldsInProof_2)
   have hx := ((k.dualInProof_8 K A.functionField A.dim).1 m).1
   have : IsLocalization (⊥ : Submonoid (𝓞 K)) (𝓞 K) := IsLocalization.self bot_le

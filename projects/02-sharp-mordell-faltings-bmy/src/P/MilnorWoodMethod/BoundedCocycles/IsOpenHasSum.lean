@@ -258,20 +258,20 @@ end Map
 
 theorem isOpenHasSum : ArithmeticOrderCondition_3 := by
   intro hF hIP ι O f hf hz
-  obtain ⟨differentiableOnEqExp, P, hP, hEvalGtElim⟩ := hF ι O f hf hz
+  obtain ⟨argumentInProof_397, P, hP, hEvalGtElim⟩ := hF ι O f hf hz
   have hO : IsOpen O := hf.1
   have hPp : ∀ s ∈ O, ∀ i, P s i = arithmeticOrder f s i := fun s hs => (hEvalGtElim s hs).1
   have hsum : ∀ s ∈ O, HasSum (arithmeticOrder f s) 1 := fun s hs => (hEvalGtElim s hs).2.1
   have hnn : ∀ s ∈ O, ∀ i, 0 ≤ arithmeticOrder f s i := fun s _ i =>
     div_nonneg (sq_nonneg _) (tsum_nonneg fun _ => sq_nonneg _)
   have h1 : ∀ i : ι, |(1 : ι → ℝ) i| ≤ 1 := fun i => by simp
-  refine ⟨differentiableOnEqExp, hsum, fun κ M hκ => ?_, fun o ho =>
+  refine ⟨argumentInProof_397, hsum, fun κ M hκ => ?_, fun o ho =>
     ⟨contDiffOnInProof_10 hO hP hPp ho, fun t ht => ⟨?_, fun κ M hκ => ?_, fun hanti hiso => ?_⟩⟩⟩
   · exact ((conjIdentity κ M hκ).contDiff.comp_contDiffOn hP).congr fun s hs => conjIdentityIdentity_18 hPp hκ hs
   · have fderivInProof_20 := (hEvalGtElim t ht).2.2
-    have hl : 0 ≤ relativeInequalityAtDet (fun t => Real.log (arithmeticOrder_5 f t)) t := by simpa using fderivInProof_20 ∅
+    have hl : 0 ≤ laplacian (fun t => Real.log (arithmeticOrder_5 f t)) t := by simpa using fderivInProof_20 ∅
     have hc := normLeC_30 hO hP hPp hsum hnn ho ht fun A => Real.le_sqrt_of_sq_le (fderivInProof_20 A)
-    calc ‖mulEqPosDef o (arithmeticOrder f) t‖ ^ 2 ≤ √(relativeInequalityAtDet (fun t => Real.log (arithmeticOrder_5 f t)) t) ^ 2 :=
+    calc ‖mulEqPosDef o (arithmeticOrder f) t‖ ^ 2 ≤ √(laplacian (fun t => Real.log (arithmeticOrder_5 f t)) t) ^ 2 :=
           pow_le_pow_left₀ (norm_nonneg _) hc 2
       _ = _ := Real.sq_sqrt hl
   · have ho' : ∀ i j, |o i j + κ j - κ i| ≤ 1 + 2 * M := fun i j => by

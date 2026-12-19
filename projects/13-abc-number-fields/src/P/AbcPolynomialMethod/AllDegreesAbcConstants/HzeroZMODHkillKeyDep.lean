@@ -12,7 +12,7 @@ noncomputable section
 namespace Arithmetic.AllDegreesForm.WeightedHomogenization
 
 theorem hzeroZMODHkillKeyDep : CardMvPolynomialCondition_4 :=
-  hPdimT_2 Arithmetic.E.ConstantHAbcStatementCondition.exa Arithmetic.E.ConstantHAbcStatementCondition.castPosOut Arithmetic.E.ConstantHAbcStatementCondition.leRflSupportIff Arithmetic.E.ConstantHAbcStatementCondition.hsuppWittVector_2
+  hPdimT_2 Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget.exa Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget.castPosOut Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget.leRflSupportIff Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget.hsuppWittVector_2
       wittVectorSubfield_5 keyRelativeLogHeight
     powPosCastPos leTransArithmetic oneLePowUnfold unfoldMulNonneg powNeZeroCastNeZero hsuppSupport_2 supportMonomial_20 subfieldAevalIdentity subInProof_92 hkillKey
 

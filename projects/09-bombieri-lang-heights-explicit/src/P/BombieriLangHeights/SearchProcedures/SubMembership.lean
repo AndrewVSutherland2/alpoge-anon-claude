@@ -6,7 +6,7 @@ namespace Arithmetic.SearchHeights
 
 open MvPolynomial NumberField V.SchemeSetting V.EffectiveForm Computable
 
-namespace RothConditionUniformCondition
+namespace HeightSearchOfExceptionalBound
 
 def polynomialIdentity_2 (G : ℕ → ℕ) (a t : ℕ) : ℕ := a * a + a + 1 + (G t + t)
 
@@ -87,10 +87,10 @@ lemma finrankEqWithTop {γ : Type} (S : List γ) (R : γ → ℕ → Prop) (h : 
     · exact h₁ s (le_of_max_le_left hs)
     · exact h₂ s (le_of_max_le_right hs) g hg
 
-end RothConditionUniformCondition
+end HeightSearchOfExceptionalBound
 
-open RothConditionUniformCondition in
-theorem hpieceFlatMap : RothConditionUniformCondition := by
+open HeightSearchOfExceptionalBound in
+theorem hpieceFlatMap : HeightSearchOfExceptionalBound := by
   rintro ⟨G, hCoeffMemSubring, monicInProof_33, hG⟩ hB hE ⟨l, hl, hsep⟩ hCoeffMemL ⟨PpImpl, hPp, hpiece⟩
   obtain ⟨valueEqZero_11, hFlatMap, hImageEqBy_2⟩ := hE.flatMapInProof (β := ℕ)
   have hsub : Computable₂ (· - · : ℕ → ℕ → ℕ) := Primrec.nat_sub.to_comp

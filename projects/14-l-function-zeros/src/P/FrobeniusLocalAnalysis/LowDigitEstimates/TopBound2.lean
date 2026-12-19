@@ -63,9 +63,9 @@ theorem topBound_2 : ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCon
   · have hle : (E.localResolutionData E.υ : ℝ) ≤ E.top := by
       rw [← htop]
       nlinarith
-    have differentiableOnEqExp : Real.log (E.localResolutionData E.υ) ≤ Real.log E.top := Real.log_le_log (by linarith) hle
+    have argumentInProof_397 : Real.log (E.localResolutionData E.υ) ≤ Real.log E.top := Real.log_le_log (by linarith) hle
     have hd0Impl : (0 : ℝ) ≤ Fintype.card E.w.D := Nat.cast_nonneg _
-    exact le_trans (mul_le_mul_of_nonneg_left differentiableOnEqExp hd0Impl) hadm.2
+    exact le_trans (mul_le_mul_of_nonneg_left argumentInProof_397 hd0Impl) hadm.2
 
 end ArtinLSeries.LocalResolutionData.IsGaloisTopTheory
 

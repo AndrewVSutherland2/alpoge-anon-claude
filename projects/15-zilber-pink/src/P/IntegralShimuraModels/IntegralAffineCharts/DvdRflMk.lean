@@ -10,13 +10,13 @@ variable {D : Dt} {C : D.BaseBaseIsAlgebraicYData} {s : DepTauCardDepData} {K : 
   {M M' d : ℕ} {R R' : Type} [CommRing R] [CommRing R'] {δ : W.CardSubMembershipCondition v M R} {δ' : W.CardSubMembershipCondition v M' R'} {a : EtaleCoordinates v C s M} {b : EtaleCoordinates v C s M'}
   {ι : R →+* a.R} {ι' : R' →+* b.R} {y : MatrixMvPolynomialCondition D.n ℝ} {α : FlipCondition D.n ℚ} {j : Fin W.n} {i : Fin (C.r 3)} {E : Matrix (Fin s.N) (Fin D.n) ℂ}
 
-theorem dvdRflMk (mvPolynomialEval_4 : IsNoetherianRingFiniteTypeCondition) (tendstoGtCompletion : AddSubmonoidProjCondition) (residueEqZero_2 : EtaleValuationSubringCondition) (evalEqFderiv : SubringCharZeroCondition) (algebraizeAlgebraMap : RangeEtaleCondition) : xMemCard := by
+theorem dvdRflMk (mvPolynomialEval_4 : IsNoetherianRingFiniteTypeCondition) (tendstoGtCompletion : AddSubmonoidProjCondition) (residueEqZero_2 : EtaleValuationSubringCondition) (argumentInProof_463 : SubringCharZeroCondition) (algebraizeAlgebraMap : RangeEtaleCondition) : xMemCard := by
   intro D C s K W l H N A p hp v P r m c 𝔱 den M cp a ⟨R, _, δ, ι, h⟩ U hU x y hy E n b g t u
   haveI := isAlgClosedResidueField v.V
   choose g₀ e₀ using fun l => h.cp.2.2.1 (g l)
   have submoduleInProof_2 : ∀ z : a.R →+* v.V, IsUnit (∑ l, b l * z (g l)) ↔ ∑ l, residue _ (b l) * residue _ (z (ι (g₀ l))) ≠ 0 := fun z => by
     simp only [← residue_ne_zero_iff_isUnit, map_sum, map_mul, fun l => residueIdentity_3 (uniformBounds z (e₀ l))]
-  have t := relativeInequalityAt h t
+  have t := isEvalAt_of_chartPoint h t
   have etaleLam := lamEtale A mvPolynomialEval_4 δ
   obtain ⟨Q, _, η, η', cm, -, e, -, un, -⟩ := algebraizeAlgebraMap δ.S (MvPolynomial (Fin n) δ.S) R MvPolynomial.C δ.lam
   have algebraMapEqSingle : ∀ (ζ : Q →+* ResidueField v.V) (z : a.R →+* v.V) (ε : δ.S →+* v.V), ζ.comp η = (residue _).comp (eval₂Hom ε b) →
@@ -26,7 +26,7 @@ theorem dvdRflMk (mvPolynomialEval_4 : IsNoetherianRingFiniteTypeCondition) (ten
     simp only [submoduleInProof_2, map_sum, map_mul, e, e', RingHom.comp_apply, eval₂Hom_X']
   obtain ⟨ζ, z1Impl, z2Impl⟩ := un _ ((residue _).comp (eval₂Hom ((x.comp ι).comp δ.lam) b)) ((residue _).comp (x.comp ι))
     (RingHom.ext fun q => congrArg (residue v.V) (eval₂Hom_C _ _ q))
-  obtain ⟨β, b1Impl, b2Impl⟩ := (evalEqFderiv _ Unit (fun _ => Q) (fun _ => η) fun _ => e etaleLam).1 () _ (RingHom.ker ζ) (RingHom.ker_isPrime ζ)
+  obtain ⟨β, b1Impl, b2Impl⟩ := (argumentInProof_463 _ Unit (fun _ => Q) (fun _ => η) fun _ => e etaleLam).1 () _ (RingHom.ker ζ) (RingHom.ker_isPrime ζ)
     ((algebraMapEqSingle ζ x _ z1Impl z2Impl).2 u)
   obtain ⟨lv, le, k, realInProof_67, mvPolynomialInProof, condInrFilterGt, op⟩ := δ.mulMemToSubmodule.idealMembership_2
   have powEqMul_2 : k ∈ W.B v.V.toSubring (3 * M) (W.i δ.j) :=

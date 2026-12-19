@@ -2,7 +2,7 @@ import Mathlib
 import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.LSeriesContinuation.AevalIdentity
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace LSeriesContinuation
 
@@ -53,4 +53,4 @@ noncomputable def embeddingOfIsRealExp (A : Finset {v : InfinitePlace K // v.IsR
 
 end LSeriesContinuation
 
-end DeductionImpl
+end ClassFieldTheory

@@ -1,6 +1,6 @@
 module
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.IndepCondition
-public import P.ResidueBoxFamilies.ResidueFamilyEstimates.UnfoldArtinLSeries
+public import P.ResidueBoxFamilies.ResidueFamilyEstimates.GoodCellAddClose
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.FamSmul
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.MatrixCondition
 public import P.GaussianGeometryEstimates.BoundedFiltrationIntegrals.IsRat
@@ -147,21 +147,21 @@ theorem distLeMul_50 (H : IndepCondition w sc grImpl q q' p g g' top lam)
   have hSupIdentity_4 := sup _ (measurableCondition_2 sg (1 - lam)) (smulApplySmulEqMul_2 tg (1 - lam)) hcg
   have hSupIdentity_10 := sup _ (measurableCondition_2 (measurableConditionGtAdd sg (measurableCondition_2 sg (1 - lam))) _)
     (smulApplySmulEqMul_2 (addApplyAddZero_2 tg (smulApplySmulEqMul_2 tg (1 - lam))) _) (addLeTop hgtop hcg)
-  have hA := ResidueFamilyEstimates.unfoldArtinLSeries hqQ hLogIdentity_16 H.subfieldIdentity_2 hSupIdentity_8.1.some hSupIdentity_2.1.some hSupIdentity_3.1.some hSupIdentity_7.1.some hSupIdentity_7.2.1.choose_spec
+  have hA := ResidueFamilyEstimates.goodCell_add_close hqQ hLogIdentity_16 H.subfieldIdentity_2 hSupIdentity_8.1.some hSupIdentity_2.1.some hSupIdentity_3.1.some hSupIdentity_7.1.some hSupIdentity_7.2.1.choose_spec
     hSupIdentity_6.1.some hSupIdentity_6.2.1.choose_spec S_2.1.some S_2.2.1.choose_spec rpowLeRpowOfExponentLe tmInProof_2 hζ₁ Y hPosIdentity_2
   change dist (finiteIndexInProof_22.Y Y ⊞₂ lamInProof_95.Y Y) (ζ₁.Y Y) ≤ ResidueFamilyEstimates.oneInProof sc 2 at hA
   have hS := ResidueFamilyEstimates.famSmul (1 - lam) realInProof_98 hLogIdentity_16 H.subfieldIdentity_2 hSupIdentity_11.1.some hSupIdentity_4.1.some hSupIdentity_10.1.some hSupIdentity_10.2.2.choose_spec hζ₂ tmInProof X' hX'
   change dist ((1 - lam) • ζ₂.Y X') (lamInProof_89.Y X') ≤ _ at hS
-  have measureInProof_2 : (finiteIndexInProof_22.Y Y).firstMoment = 0 := finiteIndexInProof_22.mean Y hPosIdentity_2
-  have submoduleInProof_8 : (lamInProof_95.Y Y).firstMoment = 0 := lamInProof_95.mean Y hPosIdentity_2
-  have wLeCen : (finiteIndexInProof_22.Y Y ⊞₂ lamInProof_95.Y Y).firstMoment = 0 := by rw [L2Filtration.addIdentity, measureInProof_2, submoduleInProof_8, add_zero]
+  have argumentInProof_487 : (finiteIndexInProof_22.Y Y).firstMoment = 0 := finiteIndexInProof_22.mean Y hPosIdentity_2
+  have argumentInProof_510 : (lamInProof_95.Y Y).firstMoment = 0 := lamInProof_95.mean Y hPosIdentity_2
+  have wLeCen : (finiteIndexInProof_22.Y Y ⊞₂ lamInProof_95.Y Y).firstMoment = 0 := by rw [L2Filtration.addIdentity, argumentInProof_487, argumentInProof_510, add_zero]
   have fa : IsFixedByStabilizer Y (finiteIndexInProof_22.Y Y) := finiteIndexInProof_22.fix Y hPosIdentity_2
   have fb : IsFixedByStabilizer Y (lamInProof_95.Y Y) := lamInProof_95.fix Y hPosIdentity_2
   have baseSuppIdentity : IsFixedByStabilizer X' (lamInProof_89.Y X') := lamInProof_89.fix X' hX'
   have mF : (lam • entropyFiltration W X').firstMoment = 0 := ArtinLSeries.FamImpl.valueEqZero_61 lam X' hX'
-  have submoduleZMod_2 : IsFixedByStabilizer X' (lam • entropyFiltration W X') := ShareDistSmulTheory.submoduleMatrix_7 (submoduleMatrix_3 hX'.1) lam
-  have e1 := (distIdentity_2 (W := W) hYX (matrixCondition_2 measureInProof_2) (matrixCondition_2 submoduleInProof_8) (matrixCondition_2 wLeCen) fa fb submoduleZMod_2 baseSuppIdentity).2.2
-  have e2 := (distIdentity_3 (W := W) hYX (matrixCondition_2 wLeCen) (ShareDistSmulTheory.submoduleMatrixGt fa fb) baseSuppIdentity submoduleZMod_2).2
+  have argumentInProof_439 : IsFixedByStabilizer X' (lam • entropyFiltration W X') := ShareDistSmulTheory.submoduleMatrix_7 (submoduleMatrix_3 hX'.1) lam
+  have e1 := (distIdentity_2 (W := W) hYX (matrixCondition_2 argumentInProof_487) (matrixCondition_2 argumentInProof_510) (matrixCondition_2 wLeCen) fa fb argumentInProof_439 baseSuppIdentity).2.2
+  have e2 := (distIdentity_3 (W := W) hYX (matrixCondition_2 wLeCen) (ShareDistSmulTheory.submoduleMatrixGt fa fb) baseSuppIdentity argumentInProof_439).2
   have key : (finiteIndexInProof_22.Y Y ⊞₂ lam • entropyFiltration W X') ⊞₂ (lamInProof_95.Y Y ⊞₂ lamInProof_89.Y X') =
       ((finiteIndexInProof_22.Y Y ⊞₂ lamInProof_95.Y Y) ⊞₂ lamInProof_89.Y X') ⊞₂ lam • entropyFiltration W X' := by
     rw [e1, boxMidIdentityEq (lam • entropyFiltration W X') (lamInProof_89.Y X'), e2]

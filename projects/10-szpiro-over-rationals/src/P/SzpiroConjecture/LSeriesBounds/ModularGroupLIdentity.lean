@@ -152,7 +152,7 @@ private lemma rangeEqPeriodic_3 {W : WeierstrassCurve ℤ} {M : ℕ} {f : CuspFo
   exact (h1.add h2).unique h3
 
 private lemma modularGroupIdentity_10 (g : SL(2, ℤ)) {j l : ℕ} (hj : g 0 1 = j) (hl : g 1 1 = l)
-    (hAlgebraMapNeZero : l ≠ 0) (z : ℍ) (hz : 0 < (((z : ℂ) + (g 1 0 : ℂ)) / l).im) :
+    (argumentInProof_405 : l ≠ 0) (z : ℍ) (hz : 0 < (((z : ℂ) + (g 1 0 : ℂ)) / l).im) :
     ((g • (ModularGroup.S • UpperHalfPlane.mk (((z : ℂ) + (g 1 0 : ℂ)) / l) hz) : ℍ) : ℂ) =
       (((ModularGroup.S • z : ℍ) : ℂ) + j) / l := by
   have hdetImpl : g 0 0 * g 1 1 - g 0 1 * g 1 0 = 1 := by
@@ -168,7 +168,7 @@ private lemma modularGroupIdentity_10 (g : SL(2, ℤ)) {j l : ℕ} (hj : g 0 1 =
     have h' := congrArg Complex.im h
     simp only [Complex.add_im, Complex.intCast_im, add_zero, Complex.zero_im] at h'
     exact z.im_pos.ne' h'
-  have hl' : (l : ℂ) ≠ 0 := by exact_mod_cast hAlgebraMapNeZero
+  have hl' : (l : ℂ) ≠ 0 := by exact_mod_cast argumentInProof_405
   rw [coe_specialLinearGroup_apply, modular_S_smul, modular_S_smul]
   simp only [algebraMap_int_eq, eq_intCast, hj, hl, Complex.ofReal_intCast,
     Int.cast_natCast]

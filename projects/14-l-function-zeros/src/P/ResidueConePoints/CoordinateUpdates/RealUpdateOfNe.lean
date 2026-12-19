@@ -75,7 +75,7 @@ theorem submoduleConditionSubmoduleZMod {σ : Type} [Fintype σ] [DecidableEq σ
 theorem PairMemDomUpperData.coreIdentity_2 (w : PairMemDomUpperData) (P : Nat.Primes) (h : 7 ≤ (P : ℕ)) (n : ℕ) {σ : Type} [Fintype σ]
     (a : σ → ℕ → ℝ → ℝ≥0) (E : σ → MixedSampleSpace → ZMod ((P : ℕ) ^ n)) :
     w.lNeCard P n a E = (w.core P).evalEqZero_2 (Cone.lNeCard (w.sys P h) n a fun ω α => E α ω) := by
-  simp only [PairMemDomUpperData.lNeCard, PairMemDomUpperData.coneImpl, dite_eq_left, h, Cone.lNeCard]
+  simp only [PairMemDomUpperData.lNeCard, PairMemDomUpperData.localDigitFiltration, dite_eq_left, h, Cone.lNeCard]
   rw [spanIdentity_10]
 
 end ZeroFreeHalfPlane

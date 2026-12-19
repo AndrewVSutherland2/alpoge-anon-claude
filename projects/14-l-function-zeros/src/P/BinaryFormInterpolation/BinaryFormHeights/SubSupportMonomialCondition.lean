@@ -45,7 +45,7 @@ theorem supportMonomialIdentity_23 {α β : Type} [Fintype α] [Fintype β] [Dec
 theorem supportMonomialIdentity_11 {α β : Type} [Fintype α] [Fintype β] (U : α → M.Sub Unit) (V : β → M.Sub Unit) :
     BinaryForms.piSubspace (Sum.elim U V) = (BinaryForms.piSubspace U).directSum (BinaryForms.piSubspace V) := by
   ext x
-  rw [BinaryForms.iffEquivIdentity, SubmoduleSystem.Sub.directSumSubmodulesIffInl, BinaryForms.iffEquivIdentity, BinaryForms.iffEquivIdentity]
+  rw [BinaryForms.iffEquivIdentity, SubmoduleSystem.Sub.directSumIffInl, BinaryForms.iffEquivIdentity, BinaryForms.iffEquivIdentity]
   constructor
   · intro h
     exact ⟨fun a => h (.inl a), fun b => h (.inr b)⟩

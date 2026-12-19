@@ -46,28 +46,28 @@ theorem totalDegreeEqAeval {m : ℕ} (S : Subfield ℂ) (ρ : MatrixMvPolynomial
     have t3Impl : (ρ y * P - μ • P).trace ∈ S.toAddSubgroup.comap (AddMonoidHom.mulLeft I) := by
       rw [trace_eq_sum_roots_charpoly]
       refine multiset_sum_mem _ fun ν k => by_contra fun n => ?_
-      obtain ⟨w, finsuppStrictBound, k⟩ := pNeNatDegree.1 k
+      obtain ⟨w, argumentInProof_399, k⟩ := pNeNatDegree.1 k
       have n0 : ν ≠ 0 := fun z => n (z ▸ zero_mem _)
       have f : P *ᵥ w = w := smul_right_injective _ n0 (show ν • _ = ν • _ by
         rw [← mulVec_smul, ← k, mulVec_mulVec, mul_sub, ← mul_assoc, st, mul_smul_comm, pp])
       rw [sub_mulVec, ← mulVec_mulVec, smul_mulVec, f, sub_eq_iff_eq_add, ← add_smul] at k
-      exact finsuppStrictBound (disjoint_def.1 ((Module.End.eigenspaces_iSupIndep (ρ y).mulVecLin).disjoint_biSup (x := ν + μ)
+      exact argumentInProof_399 (disjoint_def.1 ((Module.End.eigenspaces_iSupIndep (ρ y).mulVecLin).disjoint_biSup (x := ν + μ)
         (y := {ν | I * (ν - μ) ∈ S}) fun z => n (by simpa using z)) w (mem_eigenspace_iff.2 k) ((p1 w).1 f))
     rw [trace_sub, t0, trace_smul, t1] at t3Impl
     have := S.div_mem (neg_mem (show I * _ ∈ S from t3Impl)) (natCast_mem S (Module.finrank ℂ W))
     rwa [zero_sub, mul_neg, neg_neg, smul_eq_mul, ← mul_assoc, mul_div_cancel_right₀ _ t2] at this
   rw [trace_eq_sum_roots_charpoly]
   refine multiset_sum_mem _ fun ν k => ?_
-  obtain ⟨w, finsuppStrictBound, k⟩ := pNeNatDegree.1 k
+  obtain ⟨w, argumentInProof_399, k⟩ := pNeNatDegree.1 k
   obtain ⟨s, rfl⟩ := IsAlgClosed.exists_eq_mul_self ν
   have : I * s ∈ S := by
     by_cases z : ρ y *ᵥ w + s • w = 0
-    · simpa using ev (-s) w finsuppStrictBound (by rw [neg_smul]; exact eq_neg_of_add_eq_zero_left z)
+    · simpa using ev (-s) w argumentInProof_399 (by rw [neg_smul]; exact eq_neg_of_add_eq_zero_left z)
     · exact ev s _ z (by rw [mulVec_add, mulVec_mulVec, k, mulVec_smul, smul_add, smul_smul, add_comm])
   rw [show s * s = -(I * s * (I * s)) by linear_combination s * s * I_mul_I]
   exact neg_mem (mul_mem this this)
 theorem matrixEqQ (a : ∀ x, φ * ad H.L ℚ x = ad D.L ℚ (φ *ᵥ x) * φ) {y : MatrixMvPolynomialCondition H.n ℝ} (c : ad H.L ℝ y ^ 3 = -ad H.L ℝ y) :
-    ∃ q : ℚ, (matrixInProof_4 φ *ᵥ y) ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ matrixInProof_4 φ *ᵥ y = q := by
+    ∃ q : ℚ, (matrixInProof_4 φ *ᵥ y) ⬝ᵥ killingMatrix D.L ℝ *ᵥ matrixInProof_4 φ *ᵥ y = q := by
   have hc : ∀ Z, ad D.L ℂ ((matrixInProof_4 φ).map ofReal *ᵥ Z) * (matrixInProof_4 φ).map ofReal = (matrixInProof_4 φ).map ofReal * ad H.L ℂ Z := fun Z => by
     obtain ⟨u, v, rfl⟩ := oneLtLog Z
     have r : ∀ x, ad D.L ℂ (comapIdentity (matrixInProof_4 φ *ᵥ x)) * (matrixInProof_4 φ).map ofReal = (matrixInProof_4 φ).map ofReal * ad H.L ℂ (comapIdentity x) :=
@@ -83,7 +83,7 @@ theorem matrixEqQ (a : ∀ x, φ * ad H.L ℚ x = ad D.L ℚ (φ *ᵥ x) * φ) {
   simp [trace]
 theorem charZeroCharZeroOfInjectiveAlgebra_7 : TraceCondition := fun H D φ s a => by
   have u := (detNeZero (R := ℚ) H.mem).isUnit
-  obtain ⟨ω, e⟩ : ∃ ω, PureShimura.isKillingDistinct H.L ℚ * ω = φᵀ * PureShimura.isKillingDistinct D.L ℚ * φ := ⟨_, mul_nonsing_inv_cancel_left _ _ u⟩
+  obtain ⟨ω, e⟩ : ∃ ω, PureShimura.killingMatrix H.L ℚ * ω = φᵀ * PureShimura.killingMatrix D.L ℚ * φ := ⟨_, mul_nonsing_inv_cancel_left _ _ u⟩
   have w : ω ∈ PureShimura.W.TrdegOverCondition_2 H := fun z => ((isUnit_iff_isUnit_det _).2 u).mul_left_cancel (by
     rw [← mul_assoc, ← mul_assoc, e, ← neg_inj, ← neg_mul (_ * _) ω, ← mulIdentity_13, mul_assoc _ _ ω, e, Matrix.mul_assoc _ φ, a,
       ← Matrix.mul_assoc, ← Matrix.mul_assoc, ← Matrix.mul_assoc, ← transpose_mul, a, transpose_mul, Matrix.mul_assoc φᵀ,
@@ -101,7 +101,7 @@ theorem charZeroCharZeroOfInjectiveAlgebra_7 : TraceCondition := fun H D φ s a 
   obtain ⟨q, h⟩ := matrixEqQ a cbImpl
   obtain ⟨q', h'⟩ := matrixEqQ (φ := (1 : FlipCondition H.n ℚ)) (fun x => by simp) cbImpl
   rw [matrixEqOne, one_mulVec] at h'
-  replace h : y ⬝ᵥ ((matrixInProof_4 φ)ᵀ * PureShimura.isKillingDistinct D.L ℝ * matrixInProof_4 φ) *ᵥ y = q := by
+  replace h : y ⬝ᵥ ((matrixInProof_4 φ)ᵀ * PureShimura.killingMatrix D.L ℝ * matrixInProof_4 φ) *ᵥ y = q := by
     rw [← mulVec_mulVec, ← mulVec_mulVec, dotProduct_mulVec y, vecMul_transpose, h]
   rw [← FixedLocusForms.subInProof_13.matrixIdentity_296, show (matrixInProof_4 φ)ᵀ = matrixInProof_4 φᵀ from rfl, ← mulIdentity_4,
     ← mulIdentity_4, ← e, mulIdentity_4, FixedLocusForms.subInProof_13.matrixIdentity_296, ← mulVec_mulVec, hc, mulVec_smul, dotProduct_smul, h'] at h

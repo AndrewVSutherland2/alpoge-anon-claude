@@ -1,7 +1,7 @@
 module
 
 public import P.Framework.TensorValuations.DyadicCycleApproximation.OrderDualIntegral
-public import P.Framework.TensorValuations.LabelSpaceGeometry.ValuationIdentity
+public import P.Framework.TensorValuations.LabelSpaceGeometry.RestrictionsSpecializeTo
 
 @[expose] public section
 
@@ -73,7 +73,7 @@ theorem polynomialInProof_44 {D : P → Type} [∀ p, Fintype (D p)] {U : (∀ p
       funext fun z => isEmptyElim (z (Classical.arbitrary P)).1, F.zero]
     linarith [sum_nonneg fun j (_ : j ∈ univ) => hm j,
       mul_nonneg L.cast_nonneg (mul_nonneg h0.le this)]
-  have differentiableOnEqExp : Real.log ((N + 1 : ℕ) : ℝ) ≤ Real.log 2 + L * Real.log Λ - ∑ j, b j * (m j / G) := by
+  have argumentInProof_397 : Real.log ((N + 1 : ℕ) : ℝ) ≤ Real.log 2 + L * Real.log Λ - ∑ j, b j * (m j / G) := by
     refine (Real.log_le_log (by positivity) hle).trans_eq ?_
     rw [Real.log_mul two_ne_zero hq.ne', Real.log_div (by positivity) (by positivity), Real.log_pow,
       Real.log_prod fun j _ => by positivity]
@@ -81,7 +81,7 @@ theorem polynomialInProof_44 {D : P → Type} [∀ p, Fintype (D p)] {U : (∀ p
   have hMulNonneg := F.mulLeMax (equalityTensor (A := Fin (N + 1)) (univ : Finset P)) U id
   rw [F.mvPolynomialIdentity, Fintype.card_fin] at hMulNonneg
   have := mul_le_mul_of_nonneg_right hG (Real.log_nonneg (by simp : (1 : ℝ) ≤ ((N + 1 : ℕ) : ℝ)))
-  have := mul_le_mul_of_nonneg_left differentiableOnEqExp h0.le
+  have := mul_le_mul_of_nonneg_left argumentInProof_397 h0.le
   simp only [mul_sub, mul_add, mul_sum, mul_div_cancel₀ _ h0.ne', mul_left_comm G] at this
   simp only [add_mul, sum_add_distrib, one_mul] at hU
   linarith

@@ -20,7 +20,7 @@ variable {G : ℕ → ℕ} {hT : LogConditionLeafData} {s : BasisBranchData} {d 
   {pivot : Fin (branchInProof s.σ.g 4)} {A : ℕ} {c δ : ℝ} {Λ : Set (InfiniteGoodLinesPivotData s)} {o : Ω}
   {h : PivotHeightOneSpectrumInfiniteData V pivot A c δ o} {D : BaseClassesClassesData s Λ (V.X o).F}
 
-theorem PivotHeightOneSpectrumInfiniteData.DenMinpolyCondition.expBound_156 (hG : ValuationCondition G) (hs : s.SizePolyCentreClassesData b) (hc : c ≤ b) (hD : h.DenMinpolyCondition D)
+theorem PivotHeightOneSpectrumInfiniteData.DenMinpolyCondition.expBound_156 (hG : IsGrowthFunction G) (hs : s.SizePolyCentreClassesData b) (hc : c ≤ b) (hD : h.DenMinpolyCondition D)
     {v : InfinitePlace (V.X o).F} (hvImpl : h.infinitePlaceInProof_4 v ∈ Λ) :
     ∀ z ∈ D.cardLeN (InfiniteGoodLinesPivotData.cNePolynomial Λ A pivot) ⟨_, hvImpl⟩, v z ≤ Real.exp ((jump^[5] G b : ℕ) * (V.X o).size) := by
   set K := max s.rangeLagrangeLog 2

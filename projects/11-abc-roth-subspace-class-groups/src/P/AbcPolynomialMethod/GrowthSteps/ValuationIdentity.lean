@@ -30,7 +30,7 @@ def polynomialMvPolynomial_41 (𝓜 : SharpInequalityReduction.MvPolynomialPolyn
   (𝓜.el g).map mvPolynomialInProof_162
 
 def towerConstantsPolynomial (𝓜 : SharpInequalityReduction.MvPolynomialPolynomialRootClsData γ s Φ B) (a b : ℕ) (κ : icc_4 Φ B s) :
-    TowerConstantsImpl Φ s → Polynomial (MvPolynomial (γ ⊕ (Fin s ⊕ Bool)) ℤ)
+    FrameCoordIndex Φ s → Polynomial (MvPolynomial (γ ⊕ (Fin s ⊕ Bool)) ℤ)
   | .inl none => polynomialMvPolynomial_4 𝓜.dl a b 1 κ.side 0 (polynomialMvPolynomial_41 𝓜 (𝓜.inv κ.top))
   | .inl (some g) => polynomialMvPolynomial_4 𝓜.dl a b 2 κ.side 0 (polynomialMvPolynomial_41 𝓜 g * polynomialMvPolynomial_41 𝓜 (𝓜.inv κ.top))
   | .inr (.inl none) => polynomialMvPolynomial_4 𝓜.dl a b 0 κ.side 1 1
@@ -46,7 +46,7 @@ def succMaxLe {φ : Type} [Fintype φ] (κ : φ → icc_4 Φ B s) : ℕ :=
   ∑ f, (∑ i, ((κ f).e i).natAbs + (κ f).N)
 
 def valuationIdentity_6 (𝓜 : SharpInequalityReduction.MvPolynomialPolynomialRootClsData γ s Φ B) {φ : Type} [Fintype φ] (κ : φ → icc_4 Φ B s)
-    (l D : ℕ) : MvPolynomialPolynomialMonicRootData γ (Fin s ⊕ Bool) (TowerConstantsImpl Φ s) φ where
+    (l D : ℕ) : MvPolynomialPolynomialMonicRootData γ (Fin s ⊕ Bool) (FrameCoordIndex Φ s) φ where
   D := valuationEqSubring 𝓜.dl (l + D + 2) (succMaxLe κ)
   W := 𝓜.W.map mvPolynomialInProof_162
   z f := towerConstantsPolynomial 𝓜 (l + D + 2) (succMaxLe κ) (κ f)
@@ -125,18 +125,18 @@ private theorem mvPolynomialIdentity_450 (g : Φ) :
   rw [polynomialMvPolynomial_41, mvPolynomialEqInl, hvImpl]
 
 theorem derivationIdentity_17 (u : Bool → Sˣ) (hx : ∀ j, x (.inr j) = u j) {a b : ℕ}
-    (κ : icc_4 Φ B s) (ha : 2 ≤ a) (hb : ∀ i, (κ.e i).natAbs ≤ b) (i : TowerConstantsImpl Φ s) :
+    (κ : icc_4 Φ B s) (ha : 2 ≤ a) (hb : ∀ i, (κ.e i).natAbs ≤ b) (i : FrameCoordIndex Φ s) :
     evalMvPolynomial c x Θ (towerConstantsPolynomial 𝓜 a b κ i) =
-      mvPolynomialInProof_13 c x (valuationEqSubring 𝓜.dl a b) * κ.towerImpl 𝓜 v u i := by
+      mvPolynomialInProof_13 c x (valuationEqSubring 𝓜.dl a b) * κ.evalPoint 𝓜 v u i := by
   have hl := mvPolynomialIdentity_450 𝓜 hvImpl
   rcases i with (_ | g) | (_ | i) | i
   · exact (mvPolynomialIdentity_443 u hx _ _ _ (v (𝓜.inv κ.top)) (by omega) (by omega)
-      (by rw [hl, pow_one])).trans (by simp [icc_4.towerImpl])
+      (by rw [hl, pow_one])).trans (by simp [icc_4.evalPoint])
   · exact (mvPolynomialIdentity_443 u hx _ _ _ (v g * v (𝓜.inv κ.top)) (by omega) (by omega)
       (by rw [mulIdentity_1183, hl, hl]; ring)).trans
-      (by simp [icc_4.towerImpl])
+      (by simp [icc_4.evalPoint])
   · exact (mvPolynomialIdentity_443 u hx _ _ _ 1 (by omega) (by omega)
-      (by simp [evalMvPolynomial])).trans (by simp [icc_4.towerImpl])
+      (by simp [evalMvPolynomial])).trans (by simp [icc_4.evalPoint])
   · exact mvPolynomialIdentity_443 u hx _ _ _ (v (𝓜.fr κ.frame i)) (by omega)
       (by have := hb i; omega) (by rw [hl, pow_one])
   · exact mvPolynomialIdentity_443 u hx _ _ _ (v (𝓜.inv (𝓜.fr κ.frame i))) (by omega)
@@ -159,7 +159,7 @@ end ModelTowerConstantsCondition
 open ModelTowerConstantsCondition in
 theorem existsTowerConstantsPrime (γ Φ B : Type) (s : ℕ) (𝓜 : SharpInequalityReduction.MvPolynomialPolynomialRootClsData γ s Φ B) (φ : Type)
     [Finite φ] (κ : φ → icc_4 Φ B s) (l D : ℕ) :
-    ∃ 𝒜 : MvPolynomialPolynomialMonicRootData γ (Fin s ⊕ Bool) (TowerConstantsImpl Φ s) φ,
+    ∃ 𝒜 : MvPolynomialPolynomialMonicRootData γ (Fin s ⊕ Bool) (FrameCoordIndex Φ s) φ,
       (∀ I, AevalConditionIsUnitCondition_3 𝓜 I → 𝒜.IsIntegralAlgebraMapCondition I) ∧
       (∀ (p : ℕ) [Fact p.Prime] (n : ℕ) (c : γ → WittVector p (ResidueGeometry.PrimeFieldClosure p)) (f : φ) Q R,
         (κ f).SubfieldWittVectorCondition 𝓜 l D p n c Q R → 𝒜.NumberFieldFormConditionCondition p n c f Q R) ∧
@@ -169,7 +169,7 @@ theorem existsTowerConstantsPrime (γ Φ B : Type) (s : ℕ) (𝓜 : SharpInequa
         let x : Fin s ⊕ Bool → F := Sum.elim t fun j => u j
         mvPolynomialInProof_13 c x 𝒜.D ≠ 0 ∧ evalMvPolynomial c x ϑ 𝒜.W = 0 ∧
           (∀ f i, evalMvPolynomial c x ϑ (𝒜.z f i) / mvPolynomialInProof_13 c x 𝒜.D =
-            (κ f).towerImpl 𝓜 v u i) ∧
+            (κ f).evalPoint 𝓜 v u i) ∧
           ∀ f, evalMvPolynomial c x ϑ (𝒜.β f) / mvPolynomialInProof_13 c x 𝒜.D =
             (κ f).mvPolynomialInProof_4 𝓜 l D v u := by
   have := Fintype.ofFinite φ
@@ -200,7 +200,7 @@ theorem existsTowerConstantsPrime (γ Φ B : Type) (s : ℕ) (𝓜 : SharpInequa
         evalMvPolynomial c' (x ∘ Sum.inl) Θ (𝓜.el f) :=
       fun f => by rw [← hU]; exact U.mul_inv_cancel_left _
     have hx : ∀ j, x (.inr j) = u j := fun j => (hxu j).unit_spec.symm
-    have hZ' : Z = (κ f).towerImpl 𝓜 v u := funext fun i => hValuationEqOne.mul_left_cancel <| (hZImpl i).trans <|
+    have hZ' : Z = (κ f).evalPoint 𝓜 v u := funext fun i => hValuationEqOne.mul_left_cancel <| (hZImpl i).trans <|
       derivationIdentity_17 𝓜 hvImpl u hx (κ f) (by omega) (natAbsBound_6 κ f) i
     have hβ' : β = (κ f).mvPolynomialInProof_4 𝓜 l D v u := hValuationEqOne.mul_left_cancel <| hβ.trans <|
       derivationIdentity_15 𝓜 hvImpl u hx (κ f) (by omega) (leAddLeftSingleLeSumLe κ f)

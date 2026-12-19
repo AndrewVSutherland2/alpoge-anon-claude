@@ -9,7 +9,7 @@ import P.ShafarevichVarieties.ComputableSearch.IrredGenCondition
 import P.ShafarevichVarieties.ComputableSearch.ComputableConstMap
 import P.ShafarevichVarieties.ComputableHeightBounds.CoeffMapEvalIffMap
 import P.ShafarevichVarieties.JacobianCriterion.ToAlgebraIntegralClosureMap
-import P.ShafarevichVarieties.ComputableHeightBounds.ContainsSpecialLinear
+import P.ShafarevichVarieties.ComputableHeightBounds.EventuallyOverFiniteSet
 import P.ShafarevichVarieties.ComputableSearch.EvalGtMap
 import P.ShafarevichVarieties.ComputableHeightBounds.AddGtPowGtMap
 import P.ShafarevichVarieties.ComputableSearch.IncludeMor
@@ -88,7 +88,7 @@ theorem sizedHeightTransfer : ConductorLevelGenConditionSearchData where
   hMap_84 := submoduleMatrixImageEqRangeMap
   conductor := topInjMap
   level := conSatMap
-  shafarevichVarietiesIffRoot := ringHomGenMap
+  local_jacobian_gen_iff_truncated := ringHomGenMap
   hMap_113 := subringGenMap
   genCondition := genCondition_2
   irredGenCondition := irredGenCondition_2

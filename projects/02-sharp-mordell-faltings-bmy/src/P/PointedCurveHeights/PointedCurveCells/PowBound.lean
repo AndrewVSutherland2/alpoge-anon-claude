@@ -8,7 +8,7 @@ noncomputable section
 open MvPolynomial Arithmetic.V.EffectiveForm
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.PointedCurveCells.NthLtOfLtCountMapMulLeMulTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells.NthLtOfLtCountMapMulLeMulTheory
 open NormalForms
 open HahnSeries (single)
 
@@ -165,4 +165,4 @@ theorem powBoundInProof_805 (searchInProof_2 : SmoothHypersurfacesEffectiveForm)
 
 end Norms
 
-end Arithmetic.MilnorWood.GenusImpl.PointedCurveCells.NthLtOfLtCountMapMulLeMulTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells.NthLtOfLtCountMapMulLeMulTheory

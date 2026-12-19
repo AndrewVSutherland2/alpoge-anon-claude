@@ -75,7 +75,7 @@ theorem distBound_115 (X Y : PointHyperplaneModel a) (s) :
   rw [RadialMetricAction.distIdentity]; push_cast; linarith
 
 theorem finrankBoundEqSetoid (ι : ℕ ↪ ℕ) :
-    ∃ g : eventuallyFixingGL p, ∀ (X : PointHyperplaneModel a) s, (X.finrankBound ι).pointFiltration s = a.smul g (X.pointFiltration s) := by
+    ∃ g : eventuallyFixingGL p, ∀ (X : PointHyperplaneModel a) s, (X.reindex ι).pointFiltration s = a.smul g (X.pointFiltration s) := by
   obtain ⟨g, hg⟩ := eventuallyFixingGL.derivationIdentity ![e p (ι 0), e p (ι 1)] ![coordFunctional p (ι 0), coordFunctional p (ι 1)]
     (fun i => by fin_cases i <;> exact eventuallyGtAtTopMono _)
     fun i j => by fin_cases i <;> fin_cases j <;> simp

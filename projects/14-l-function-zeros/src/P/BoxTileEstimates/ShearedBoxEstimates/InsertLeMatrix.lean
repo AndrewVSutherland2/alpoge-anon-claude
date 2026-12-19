@@ -41,7 +41,7 @@ theorem insertLeMatrix (w : ZeroFreeHalfPlane.PairMemDomUpperData) (P : Nat.Prim
     rw [hr, zModOnePoint]
   have e1 : conePairing (fibZMod (P : ℕ) C zc (((s : ℤ) : ZMod (P : ℕ)) : OnePoint (ZMod (P : ℕ)))) pointSubmodule_2 =
       conePairing (frobeniusLimit (P : ℕ) submoduleInProof_18 z' ((s : AlgebraicClosureZMod P) : OnePoint (AlgebraicClosureZMod P))) ((w.core P).evalEqZero_2 pointSubmodule_2) := by
-    rw [SubmoduleSystemSubCondition.matrixIdentity_308 w P C zc _ pointSubmodule_2, hC, hs]
+    rw [IntegerPointFiber.matrixIdentity_308 w P C zc _ pointSubmodule_2, hC, hs]
   have hValueNonneg : 0 ≤ δ := dist_nonneg.trans hzi
   have hValueNonneg_5 : 0 ≤ δ' := dist_nonneg.trans hy
   have elimNode : ∀ t ∈ submoduleInProof_18, dist (z t) (z' t) ≤ δ := by

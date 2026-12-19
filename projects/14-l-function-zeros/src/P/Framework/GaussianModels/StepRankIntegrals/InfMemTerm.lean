@@ -1,6 +1,6 @@
 module
 public import P.Framework.GaussianModels.StepRankIntegrals.ClosedSubPurePureData
-public import P.Framework.GaussianModels.StepRankIntegrals.SMembership
+public import P.Framework.GaussianModels.StepRankIntegrals.ColumnImageConstEqMapSmulOne
 import P.Framework.GaussianModels.StepRankIntegrals.StepGt
 
 @[expose] public section
@@ -20,7 +20,7 @@ theorem L2Filtration.stepIdentityEq_4 {L : Type*} [CompleteRankLattice L] (y y' 
 namespace ClosedSubmoduleSystem
 variable {T : ClosedSubmoduleSystem} {ι : Type} [Fintype ι] {S S' : T.Sub ι}
 
-private theorem SubSubConditionCondition.isomorphicImpl {s : Set (T.Sub ι)} (h : T.SubSubConditionCondition s S) (h' : T.SubSubConditionCondition s S') : S = S' :=
+private theorem SubSubConditionCondition.unique {s : Set (T.Sub ι)} (h : T.SubSubConditionCondition s S) (h' : T.SubSubConditionCondition s S') : S = S' :=
   le_antisymm (h.2.2 _ h'.1 h'.2.1) (h'.2.2 _ h.1 h.2.1)
 
 private theorem addIdentity_78 (hS : S ∈ T.L ι) (hS' : S' ∈ T.L ι) :
@@ -88,10 +88,10 @@ theorem stepInProof_7 : b.RangeStepCondition_3 0 T.o := by
   rwa [ClosedSubmoduleSystem.sIdentity_17 ClosedSubmoduleSystem.submoduleSystemSubMem_2 hn this (by rw [hvImpl, L2Filtration.valueEqZero_6, ClosedSubmoduleSystem.integralIdentityEqZero])]
 
 theorem RangeStepCondition_3.zModIff (h : b.RangeStepCondition_3 y n) : n ∈ T.L Unit := by
-  obtain ⟨n', hn', h', -⟩ := existsMassSub b hm y; rwa [ClosedSubmoduleSystem.SubSubConditionCondition.isomorphicImpl h h']
+  obtain ⟨n', hn', h', -⟩ := existsMassSub b hm y; rwa [ClosedSubmoduleSystem.SubSubConditionCondition.unique h h']
 
 theorem RangeStepCondition_3.integralIdentity (h : b.RangeStepCondition_3 y n) : T.toLatticeSystem.logIndex n = y.firstMoment := by
-  obtain ⟨n', -, h', hvImpl⟩ := existsMassSub b hm y; rwa [ClosedSubmoduleSystem.SubSubConditionCondition.isomorphicImpl h h']
+  obtain ⟨n', -, h', hvImpl⟩ := existsMassSub b hm y; rwa [ClosedSubmoduleSystem.SubSubConditionCondition.unique h h']
 
 theorem RangeStepCondition_3.stepLeAntisymm (h : b.RangeStepCondition_3 y n) : b.RangeStepCondition_3 (y ⊔ 0) (n ⊔ T.o) := by
   have term : ∀ β, T.scale (-β) (b.grpOver ((y ⊔ 0).step β)) =

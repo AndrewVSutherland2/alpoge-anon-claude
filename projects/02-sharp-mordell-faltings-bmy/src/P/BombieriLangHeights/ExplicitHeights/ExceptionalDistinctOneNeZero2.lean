@@ -12,15 +12,15 @@ open AbcStatement NumberField Height MvPolynomial Module Arithmetic.V Arithmetic
 
 theorem pairCondition_5 (G : ℕ → ℕ) (h : ProConditionPairConditionCondition G) :
     PairCondition_4 := by
-  intro P m k N f differentiableOnEqExp ε hε
-  obtain ⟨g₁, T, hb₁, hLogHeight_34⟩ := existsElim P m k N f differentiableOnEqExp
+  intro P m k N f argumentInProof_397 ε hε
+  obtain ⟨g₁, T, hb₁, hLogHeight_34⟩ := existsElim P m k N f argumentInProof_397
   obtain ⟨g, q, p, hg, hb, -, hpb, hq, hp⟩ :=
     mvPolynomialNeAeval_5 P T m k f ⌈1 / ε⌉₊ g₁ hb₁ hLogHeight_34
   obtain ⟨U, hU⟩ := logHeightBound_20 P m k f T hb.1.2.1 q p hq hp (G g)
   refine ⟨U, fun d => ⟨(G (g + d) : ℝ), hU d ε (fun L => (G (g + d) : ℝ) * (1 + L)) ?_⟩⟩
   intro F _ _ y hd hy hex
   subst hd
-  rcases h g P T m k N f p (aeval P.x q) hb differentiableOnEqExp hpb hp F y hy with hE | hbdImpl
+  rcases h g P T m k N f p (aeval P.x q) hb argumentInProof_397 hpb hp F y hy with hE | hbdImpl
   · exact absurd hE hex
   · have hLeCeilIdentity : 1 / ε ≤ (g : ℝ) := (Nat.le_ceil _).trans (by exact_mod_cast hg)
     have hε' : (1 : ℝ) / (g + 1) ≤ ε := by
@@ -36,8 +36,8 @@ theorem pairCondition_5 (G : ℕ → ℕ) (h : ProConditionPairConditionConditio
 
 theorem pairCondition_7 (G : ℕ → ℕ) (h : ProCondition_3 G) :
     PairCondition_3 := by
-  intro P m k N f differentiableOnEqExp d ε hε
-  obtain ⟨g₁, T, hb, hfr⟩ := existsElim P m k N f differentiableOnEqExp
+  intro P m k N f argumentInProof_397 d ε hε
+  obtain ⟨g₁, T, hb, hfr⟩ := existsElim P m k N f argumentInProof_397
   obtain ⟨g, q, p, hg, hbg, -, hp, hq, hqp⟩ :=
     mvPolynomialNeAeval_5 P T m k f ⌈1 / ε⌉₊ g₁ hb hfr
   obtain ⟨U, hU⟩ := logHeightBound_20 P m k f T hbg.1.2.1 q p hq hqp (G (g + d))
@@ -47,7 +47,7 @@ theorem pairCondition_7 (G : ℕ → ℕ) (h : ProCondition_3 G) :
     rw [div_le_iff₀ (by positivity)]
     nlinarith
   refine ⟨U, (G (g + d) : ℝ), hU d ε _ fun F _ _ y finiteDimensionalInProof_43 hy hex => ?_⟩
-  rcases h g P T m k N f p (aeval P.x q) hbg differentiableOnEqExp hp hqp F y hy with hex' | hle
+  rcases h g P T m k N f p (aeval P.x q) hbg argumentInProof_397 hp hqp F y hy with hex' | hle
   · rw [finiteDimensionalInProof_43] at hex'
     exact absurd hex' hex
   · rw [finiteDimensionalInProof_43] at hle
@@ -58,13 +58,13 @@ theorem pairCondition_7 (G : ℕ → ℕ) (h : ProCondition_3 G) :
 
 theorem exceptionalDistinctOneNeZero (G : ℕ → ℕ) (h : PairCondition_7 G) :
     PairAlgebraicIndependentCondition_3 := by
-  intro P m f _ differentiableOnEqExp hind
-  obtain ⟨g, T, hb, -⟩ := existsElim P m 0 (P.n + 1) f differentiableOnEqExp
+  intro P m f _ argumentInProof_397 hind
+  obtain ⟨g, T, hb, -⟩ := existsElim P m 0 (P.n + 1) f argumentInProof_397
   obtain ⟨U, _, hU⟩ := exceptionalDistinct P f T hb.1.2.1 (G g) (q := 1) one_ne_zero
   refine ⟨U, (G g : ℝ), fun d => ⟨(G (g + d) : ℝ), ?_⟩⟩
   intro F _ _ hd φ
   subst hd
-  rcases h g P T m f hb differentiableOnEqExp hind F _ (specialisesInProof P U φ) with hex | hle
+  rcases h g P T m f hb argumentInProof_397 hind F _ (specialisesInProof P U φ) with hex | hle
   · exact absurd hex (hU F φ).2
   · exact hle
 

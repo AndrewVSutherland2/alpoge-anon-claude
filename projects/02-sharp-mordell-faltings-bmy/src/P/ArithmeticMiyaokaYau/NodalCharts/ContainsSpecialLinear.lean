@@ -84,12 +84,12 @@ structure ValuationCondition (m : ℤ) (B : EqnLocallyOpensToBaseData Ω F) (c :
 
 def FamIsSaturatedCondition (D : EqnLocallyOpensToBaseData Ω F) (a : ℝ) : Prop := ∀ m B c, ValuationCondition C m B c → ValuationCondition C (m + 1) (B + D) (c + a)
 
-def ContainsSpecialLinearImpl (D : EqnLocallyOpensToBaseData Ω F) (s : ℝ) : Prop :=
+def DegreeGrowthGe (D : EqnLocallyOpensToBaseData Ω F) (s : ℝ) : Prop :=
   ∃ c : ℝ, ∀ n : ℕ, s * n ^ 2 ≤ 2 * integralIdentity_2 (C.ν (3 + n)) (pImpl Ω ((3 : ℤ) • C.X.K + (n : ℤ) • D)) + c * (n + 1)
 
 variable {C}
 
-theorem ContainsSpecialLinearImpl.mono {D : EqnLocallyOpensToBaseData Ω F} {s s' : ℝ} (h : ContainsSpecialLinearImpl C D s) (hs : s' ≤ s) : ContainsSpecialLinearImpl C D s' :=
+theorem DegreeGrowthGe.mono {D : EqnLocallyOpensToBaseData Ω F} {s s' : ℝ} (h : DegreeGrowthGe C D s) (hs : s' ≤ s) : DegreeGrowthGe C D s' :=
   h.imp fun _ hc n => (mul_le_mul_of_nonneg_right hs (by positivity)).trans (hc n)
 
 theorem FamIsSaturatedCondition.isHomogeneousEqMatrix {D B : EqnLocallyOpensToBaseData Ω F} {a c : ℝ} {m : ℤ} (h : FamIsSaturatedCondition C D a) (hB : ValuationCondition C m B c) (n : ℕ) :
@@ -138,7 +138,7 @@ theorem RealDepData.uNeFinrank {B : EqnLocallyOpensToBaseData Ω F} (hB : 6 * (g
   have := h.two
   exact_mod_cast h.cl.ratFunc_10 Ω F B (by omega)
 
-theorem RealDepData.algebraMapIdentity {D : EqnLocallyOpensToBaseData Ω F} {a : ℝ} (hD : FamIsSaturatedCondition C D a) : ContainsSpecialLinearImpl C D (-(2 * D.asIdealEqP * a)) := by
+theorem RealDepData.algebraMapIdentity {D : EqnLocallyOpensToBaseData Ω F} {a : ℝ} (hD : FamIsSaturatedCondition C D a) : DegreeGrowthGe C D (-(2 * D.asIdealEqP * a)) := by
   obtain ⟨c, hc⟩ := h.aevalIdentity_8
   refine ⟨2 * (|c * D.asIdealEqP + a * (5 * genusImpl Ω F - 5)| + |c * (5 * genusImpl Ω F - 5)|), fun n => ?_⟩
   have g := hD.isHomogeneousEqMatrix hc n
@@ -151,7 +151,7 @@ theorem RealDepData.algebraMapIdentity {D : EqnLocallyOpensToBaseData Ω F} {a :
     mul_nonneg (abs_nonneg (c * (5 * genusImpl Ω F - 5))) n0]
 
 theorem RealDepData.polynomialIdentity_2 {D D' : EqnLocallyOpensToBaseData Ω F} {a a' s : ℝ} (hD : FamIsSaturatedCondition C D a) (hD' : FamIsSaturatedCondition C D' a') (le : D ≤ D')
-    (hs : ContainsSpecialLinearImpl C D s) : ContainsSpecialLinearImpl C D' (s - (D'.asIdealEqP - D.asIdealEqP) * (a + a')) := by
+    (hs : DegreeGrowthGe C D s) : DegreeGrowthGe C D' (s - (D'.asIdealEqP - D.asIdealEqP) * (a + a')) := by
   obtain ⟨c, hc⟩ := h.aevalIdentity_8
   obtain ⟨c', hs⟩ := hs
   have key : ∀ (j i n : ℕ), n = i + j → integralIdentity_2 (C.ν (3 + n)) (pImpl Ω ((3 : ℤ) • C.X.K + (n : ℤ) • D)) -
@@ -185,7 +185,7 @@ theorem RealDepData.polynomialIdentity_2 {D D' : EqnLocallyOpensToBaseData Ω F}
     abs_nonneg ((D'.asIdealEqP - D.asIdealEqP) * (2 * c - a + a'))]
 
 omit [IrreducibleSubmoduleCondition Ω F] in
-theorem RealDepData.top {s : ℝ} (hs : ContainsSpecialLinearImpl C C.X.K s) : s ≤ C.isNonarchimedeanFactorial := by
+theorem RealDepData.top {s : ℝ} (hs : DegreeGrowthGe C C.X.K s) : s ≤ C.isNonarchimedeanFactorial := by
   obtain ⟨c, hs⟩ := hs
   refine aLeC (c := c + |5 * C.isNonarchimedeanFactorial| + |2 * C.la + 6 * C.isNonarchimedeanFactorial|) fun n => ?_
   have k := hs n
@@ -197,7 +197,7 @@ theorem RealDepData.top {s : ℝ} (hs : ContainsSpecialLinearImpl C C.X.K s) : s
 
 theorem RealDepData.differentialEqAevalAeval (r : ℕ) : ∀ (V : Submodule Ω F) (D : EqnLocallyOpensToBaseData Ω F), finrank Ω V = r → V ≠ ⊥ → LeadInlCarrier V D → D ≤ C.X.K →
     ∀ η > (0 : ℝ), ∀ a₀, FinrankIntegralIdentityCondition (C.ν 1) V a₀ → ∃ a ≤ a₀ + η, FinrankIntegralIdentityCondition (C.ν 1) V a ∧ ∃ D₁ ≤ D, ∃ a₁ ≤ a, 0 ≤ D₁.asIdealEqP ∧
-      FamIsSaturatedCondition C D₁ a₁ ∧ ContainsSpecialLinearImpl C D (-(2 * D.asIdealEqP * a) + 4 * (integralIdentity_2 (C.ν 1) V + r * a) - 2 * (a - a₁) - η) := by
+      FamIsSaturatedCondition C D₁ a₁ ∧ DegreeGrowthGe C D (-(2 * D.asIdealEqP * a) + 4 * (integralIdentity_2 (C.ν 1) V + r * a) - 2 * (a - a₁) - η) := by
   induction r using Nat.strong_induction_on with
   | _ r ih =>
   intro V D hr hV hF hD η hη a₀ h₀

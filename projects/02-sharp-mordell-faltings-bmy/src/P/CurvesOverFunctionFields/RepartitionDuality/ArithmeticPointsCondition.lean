@@ -3,7 +3,7 @@ import P.CurvesOverFunctionFields.RepartitionDuality.FilterConditionLogBoundCond
 
 noncomputable section
 
-namespace Arithmetic.FunctionFieldCurves.PointsImpl
+namespace Arithmetic.FunctionFieldCurves.ModuliBounds
 
 open Module IntermediateField FieldOfModuli
 
@@ -65,4 +65,4 @@ def CombConditionCondition_2 : Prop := SchemeBranchSmoothCurveIntegralData → N
 def CombConditionCondition_3 : Prop := SchemeBranchSmoothCurveIntegralData → SubfieldWittVectorCondition → CombCondition → FilterConditionIntermediateField
 def ArithmeticPointsCondition : Prop := SchemeBranchSmoothCurveIntegralData → FilterConditionIsAlgClosedCondition → SubfieldWittVectorCondition → FilterConditionLogBoundCondition
 
-end Arithmetic.FunctionFieldCurves.PointsImpl
+end Arithmetic.FunctionFieldCurves.ModuliBounds

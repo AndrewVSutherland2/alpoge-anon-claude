@@ -1,6 +1,6 @@
 import P.CanonicalClassInequality.LatticeChernInequality.Closed
 import P.CanonicalClassInequality.LatticeChernInequality.HgoodHrank
-import P.CanonicalClassInequality.LatticeChernInequality.StatementEqProofType
+import P.CanonicalClassInequality.LatticeChernInequality.Congr
 
 noncomputable section
 
@@ -46,17 +46,17 @@ theorem hclHmult : FilterConditionCondition := by
   obtain ⟨ν', U', b1Impl, b2Impl, -⟩ := hT' m I (low o')
   obtain ⟨_, p, hp⟩ := (withTopInProof_4 L Ω K t x ht hx F W σ o G e M hc m I).1.submoduleIdentity
   obtain ⟨_, _, -, -, -, k⟩ := hTopInProof_4 L Ω K t x ht hx B hB F y hy _ I _ p _ ν' U' (hp _) b1Impl
-  have le := (k fun α => (subMembership_16 ihInProof_3 hL w1Impl hσ.some α.1).statement_eq_proof_type hB (readConditionGtImage hH S₀ ((hI α).mp α.2))).1
+  have le := (k fun α => (subMembership_16 ihInProof_3 hL w1Impl hσ.some α.1).congr hB (readConditionGtImage hH S₀ ((hI α).mp α.2))).1
   clear k hp p
   obtain ⟨_, p, hp⟩ := (withTopInProof_4 L Ω K t x ht hx F W σ o' G e M' hc' m I).1.submoduleIdentity
   obtain ⟨ν₁, U₁, -, e2, k1Impl, k⟩ := hTopInProof_4 L Ω K t x ht hx B hB F y hy _ I _ p _ ν U (hp _) a1
   have s' := fun α : I => readConditionGtImage hHImpl S₀ ((hI α).mp α.2)
-  obtain ⟨le', full⟩ := k fun α => (subMembership_16 ihInProof_3 hL w2Impl hσ.some α.1).statement_eq_proof_type hB (s' α)
+  obtain ⟨le', full⟩ := k fun α => (subMembership_16 ihInProof_3 hL w2Impl hσ.some α.1).congr hB (s' α)
   have k2Impl : integralIdentity_2 ν U ≤ ∑ α : I, (inlIdentity_2 Ω y B (mono M' α + (isAlgClosedIsLocalRing K S₀ + (m : ℚ) • E))
       (mono M' α + (isAlgClosedIsLocalRing K S₀ + (m : ℚ) • E)) / 2 + C₂ * (m + 1)) := by
     rw [e2]
     refine Finset.sum_le_sum fun α _ => ?_
-    have := hU α.1 _ _ ((k1Impl α).1.statement_eq_proof_type (s' α)) ((full (by linarith) α).trans ((s' α).natDegreeNeEval.rangeInclusion hB))
+    have := hU α.1 _ _ ((k1Impl α).1.congr (s' α)) ((full (by linarith) α).trans ((s' α).natDegreeNeEval.rangeInclusion hB))
     rw [(s' α).natDegreeNeEval.inlIdentity_2 hB (s' α).natDegreeNeEval, ← (hI α).mp α.2]
     push_cast
     exact this

@@ -127,7 +127,7 @@ theorem subringInProof_277 (mvPolynomialEval_4 : IsNoetherianRingFiniteTypeCondi
     obtain ⟨u', k2Impl, -, c'⟩ := existsExpSym_4 matrixEqExp k k1Impl e L r.idealMembership_2.1.1 c
     exact (A.pull d α k y' (C.wf _ _ _ _ k1Impl).2.1 a _).2 ((r'.distIdentity_6 σ).2 (f.imp_left fun f c n => f c (le_sup_right (a := S)
       ⟨_, n, (W.π α).commutes c⟩)) a m _ _ _ _ k2Impl c' ((A.pull d α k y ev.1 a z).1 ev))
-theorem subringLeToSubring_5 [Fact p.Prime] (matrixEqExp : PtsCardCarrierCondition) (reg : IsOfFinAddOrderLinearIndependent) (commuteIff : SubmoduleMatrixSubringCondition) (subMembership : SubringSubCondition) (k : DenEqvCondition D D d α) (c : M.Coprime p) (e : 3 * d ^ 2 ∣ M) :
+theorem subringLeToSubring_5 [Fact p.Prime] (matrixEqExp : PtsCardCarrierCondition) (reg : IsOfFinAddOrderLinearIndependent) (commuteIff : SubmoduleMatrixSubringCondition) (argumentInProof_508 : SubringSubCondition) (k : DenEqvCondition D D d α) (c : M.Coprime p) (e : 3 * d ^ 2 ∣ M) :
     ∃ S, W.subringInProof_54 v.V M j S ∧ CsImpl W j j' α S ∧ S ≤ W.toSubringIff (W.S j ⊔ W.pS α (W.S j') ⊔ coeffEqSupport W.F v.V.toSubring) := by
   classical
   have L : PrimesPminLogPminData M := ⟨Nat.pos_of_ne_zero fun z => P.pr.1.one_lt.ne' (by simpa [z] using c), (dvd_mul_right _ _).trans e⟩
@@ -151,7 +151,7 @@ theorem subringLeToSubring_5 [Fact p.Prime] (matrixEqExp : PtsCardCarrierConditi
   have CharZeroGeneralTypeCondition : W.S j ⊔ W.B v.V.toSubring M (W.i j) ≤ W.subringInProof M := sup_le (A.subringBound_2 L.2) inf_le_left
   have finsuppAntidiagIffDegree : W.S j ⊔ W.B v.V.toSubring (3 * d ^ 2) (W.i j) ≤ W.S j ⊔ W.B v.V.toSubring M (W.i j) :=
     sup_le_sup_left (inf_le_inf_right _ (subringBound_3 e)) _
-  obtain ⟨S, r, le, E⟩ := subMembership D C s K W l H N A p v P M j (Finset.univ.image (Sum.elim (fun l => W.ζ α l / W.ζ 1 (W.i j))
+  obtain ⟨S, r, le, E⟩ := argumentInProof_508 D C s K W l H N A p v P M j (Finset.univ.image (Sum.elim (fun l => W.ζ α l / W.ζ 1 (W.i j))
     fun t => W.h (W.i j) j' α ^ (n t + 1) * x t)) L c (by
       simp only [Finset.mem_image]
       rintro _ ⟨l | t, -, rfl⟩
@@ -166,7 +166,7 @@ theorem subringLeToSubring_5 [Fact p.Prime] (matrixEqExp : PtsCardCarrierConditi
     subringBound m q2Impl (le.trans (sup_le ((le_sup_left.trans le_sup_left).trans sBound_4)
       (inf_le_right.trans (sBoundIsIntegralLe (A.sBoundLeSupRightLe.trans (sup_le_sup_right le_sup_left _)))))) q3Impl.2⟩
 omit A P in
-theorem regSubMembership (mvPolynomialEval_4 : IsNoetherianRingFiniteTypeCondition) (aevalEqPolynomial : SubmoduleAnalyticOnNhdCondition) (glue : LocMeasureCondition_3) (matrixEqExp : PtsCardCarrierCondition) (reg : IsOfFinAddOrderLinearIndependent) (commuteIff : SubmoduleMatrixSubringCondition) (subMembership : SubringSubCondition) : SubringSubMembershipCondition :=
+theorem regSubMembership (mvPolynomialEval_4 : IsNoetherianRingFiniteTypeCondition) (aevalEqPolynomial : SubmoduleAnalyticOnNhdCondition) (glue : LocMeasureCondition_3) (matrixEqExp : PtsCardCarrierCondition) (reg : IsOfFinAddOrderLinearIndependent) (commuteIff : SubmoduleMatrixSubringCondition) (argumentInProof_508 : SubringSubCondition) : SubringSubMembershipCondition :=
   fun _ _ _ _ _ _ _ _ A _ _ _ P _ => ⟨subringInProof_155 A P, fun _ _ r => ⟨subringInProof_327 A P r, fun _ => subringInProof_298 A P r, fun _ _ _ _ _ => subringToRingHom A P r⟩,
-    fun _ _ _ _ k c => ⟨subringLeToSubring_5 A P matrixEqExp reg commuteIff subMembership k c, fun _ h r => ⟨inclusionEtale_2 A mvPolynomialEval_4 aevalEqPolynomial k h r, fun _ _ => subringInProof_277 A P mvPolynomialEval_4 aevalEqPolynomial glue matrixEqExp k h r⟩⟩⟩
+    fun _ _ _ _ k c => ⟨subringLeToSubring_5 A P matrixEqExp reg commuteIff argumentInProof_508 k c, fun _ h r => ⟨inclusionEtale_2 A mvPolynomialEval_4 aevalEqPolynomial k h r, fun _ _ => subringInProof_277 A P mvPolynomialEval_4 aevalEqPolynomial glue matrixEqExp k h r⟩⟩⟩
 end PureShimura.IntegralAffineCharts.submoduleZMod_5

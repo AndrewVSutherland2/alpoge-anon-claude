@@ -154,10 +154,10 @@ theorem idealCondition_9 : OptimalSubvarieties.ThetaGaloisOrbits.ModelSpecCondit
   have hanti : Antitone V := antitone_nat_of_succ_le (submoduleBound_74 r f L w)
   have hNeInProof : ∀ n, V n ≠ ⊥ := by
     intro n h
-    obtain ⟨ξ, hValueNeZero_17, hPowEqOne_5⟩ := hξ n
+    obtain ⟨ξ, argumentInProof_430, hPowEqOne_5⟩ := hξ n
     have hmem : ξ ∈ V n := hPowEqOne_5
     rw [h, Submodule.mem_bot] at hmem
-    exact hValueNeZero_17 hmem
+    exact argumentInProof_430 hmem
   obtain ⟨n₀, hn₀⟩ : ∃ n₀, ∀ n, Module.finrank ℂ (V n₀) ≤ Module.finrank ℂ (V n) := by
     obtain ⟨n₀, h⟩ := Nat.sInf_mem (Set.range_nonempty fun n => Module.finrank ℂ (V n))
     refine ⟨n₀, fun n => ?_⟩
@@ -169,7 +169,7 @@ theorem idealCondition_9 : OptimalSubvarieties.ThetaGaloisOrbits.ModelSpecCondit
     have hmax : V (max n n₀) = V n₀ :=
       Submodule.eq_of_le_of_finrank_le (hanti (le_max_right n n₀)) (hn₀ _)
     exact hmax ▸ hanti (le_max_left n n₀)
-  obtain ⟨ξ, hIsIrreducibleOfMemIntersection, hValueNeZero_17⟩ := Submodule.exists_mem_ne_zero_of_ne_bot (hNeInProof n₀)
+  obtain ⟨ξ, hIsIrreducibleOfMemIntersection, argumentInProof_430⟩ := Submodule.exists_mem_ne_zero_of_ne_bot (hNeInProof n₀)
   have hF : OpensDifferentiableAtToMulData E J fun p => ∑ i, ξ i * f i p := (ThetaFunctions.submoduleMatrix_30 ι E J).2.2 r ξ f hf
   have hz : ∀ n : ℕ, ∀ a ∈ L, (fun p => ∑ i, ξ i * f i p) ((1 / 2 ^ n : ℝ) • w + toSubmoduleInProof a) = 0 := by
     intro n a ha
@@ -178,6 +178,6 @@ theorem idealCondition_9 : OptimalSubvarieties.ThetaGaloisOrbits.ModelSpecCondit
     have := hallImpl n hIsIrreducibleOfMemIntersection 1 h1 a ha
     simpa using this
   obtain ⟨W', hW', hzeroImpl⟩ := valueEqZero_1051 L N w hN hL hF hz
-  exact ⟨ξ, hValueNeZero_17, fun x hx => hzeroImpl x (hW.2 hW' hx)⟩
+  exact ⟨ξ, argumentInProof_430, fun x hx => hzeroImpl x (hW.2 hW' hx)⟩
 
 end OptimalSubvarieties.mulIdentityEqMatrix

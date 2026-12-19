@@ -226,14 +226,14 @@ theorem evalEqZero_22 : SubmoduleFinrankCondition_3 := by
     obtain ⟨x, ⟨h, m, q⟩, x1⟩ := Real.lt_sInf_add_pos (s := {x | ∃ h ∈ G, ∀ δ ∈ Δ, Q (h⁻¹ * δ * h₀) ≤ x}) ⟨_, h₀, m₀, b₀⟩ one_pos
     have x2Impl := csInf_le valuationLePow ⟨h₀, m₀, b₀⟩
     refine ⟨h, m, fun δ hδ => ?_⟩
-    obtain ⟨a, measureInProof_2, t, mt, b, -, dg, e, a1, a2, b1Impl, b2Impl⟩ := aevalIff_3 _ (mul_mem (mul_mem (inv_mem m) (le hδ)) m)
+    obtain ⟨a, argumentInProof_487, t, mt, b, -, dg, e, a1, a2, b1Impl, b2Impl⟩ := aevalIff_3 _ (mul_mem (mul_mem (inv_mem m) (le hδ)) m)
     obtain ⟨τ, hτ⟩ : ∃ τ, t.1 = diagonal τ := ⟨_, dg.diagonal_diag.symm⟩
     have t0 : ∀ k, τ k ≠ 0 := fun k => prod_ne_zero_iff.1 (det_diagonal (d := τ) ▸ hτ ▸ t.det_ne_zero) k (mem_univ k)
     have tiImpl : t⁻¹.1 = diagonal fun k => (τ k)⁻¹ := Units.inv_eq_of_mul_eq_one_right (by
       rw [hτ, diagonal_mul_diagonal, ← diagonal_one]; exact congrArg _ (funext fun k => mul_inv_cancel₀ (t0 k)))
     obtain ⟨δ', m', q'⟩ : ∃ δ' ∈ Δ, x - 2 < Q ((h * a * t)⁻¹ * δ' * h₀) := by_contra fun c => by
       push Not at c
-      linarith [csInf_le valuationLePow ⟨_, mul_mem (mul_mem m measureInProof_2) mt, c⟩]
+      linarith [csInf_le valuationLePow ⟨_, mul_mem (mul_mem m argumentInProof_487) mt, c⟩]
     have one : ∀ (g s a : GL (Fin n) K) (σ : Fin n → K), ∀ ε ∈ Δ, s.1 = diagonal σ → (∀ k, σ k ≠ 0) → IsUltrametricDistFderivIdentity c₀ a →
         s * g = a * (h⁻¹ * ε * h₀) → ∑ k, (Real.log ‖d g k‖ + Real.log ‖σ (π g k)‖) ^ 2 ≤ x + L * (r + 1 + 1) :=
       fun g s a σ ε toSubmoduleInProof_2 e1 s0 ha e2 => by

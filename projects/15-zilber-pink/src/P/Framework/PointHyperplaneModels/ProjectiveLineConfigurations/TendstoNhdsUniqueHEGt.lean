@@ -50,7 +50,7 @@ theorem onePointLab {n n' : OneCoordFiltration M} (hn : L2Filtration.IsOpposite 
     L2Filtration.PairingsCancelOnSteps n n' (frobeniusLimit p N z s) := fun a =>
   stepMembership_4 p N (𝒟 := {S | L2Filtration.PairingsCancelAt n n' S}) hn.supClosedInclusion.2.1 hn.supClosedInclusion.1
     hn.supClosedInclusion.2.2.2.2 (fun D hD q hq b =>
-        wordSubmoduleSystem n n' hn D (fun v => hD v) q hq b) hk s a
+        pairingsCancelOnSteps_saturatedFiltration n n' hn D (fun v => hD v) q hq b) hk s a
 
 omit [Infinite K] in
 private theorem stepIdentity_93 {φ : ℝ → ℝ} (h : L2Filtration.PrimesPminLogPminData φ) (x : OneCoordFiltration M) {a c : ℝ}
@@ -101,17 +101,17 @@ private theorem labIdentity_22 {n n' : OneCoordFiltration M} (hn : L2Filtration.
     rw [labEqZIdentity, roundedTruncation, inlBoundIdentity, L2Filtration.stepIdentityLeMaxLeftEq _ l₂, L2Filtration.maxMinEq _ l₁]
   have o₁ := hn.comp _ l₁ (negLeNegMonoGt l₁)
   have o₂ := o₁.comp _ l₂ (negLeNegMonoGt l₂)
-  have topInProof := o₂.comp _ castLeFloorMonoGt (negLeNegMonoGt castLeFloorMonoGt)
-  rw [← e] at topInProof
-  let c : TopIntSmulSubData M := ⟨_, _, p ^ f * f, topInProof, labGe p f n⟩
+  have argumentInProof_516 := o₂.comp _ castLeFloorMonoGt (negLeNegMonoGt castLeFloorMonoGt)
+  rw [← e] at argumentInProof_516
+  let c : TopIntSmulSubData M := ⟨_, _, p ^ f * f, argumentInProof_516, labGe p f n⟩
   have sub : ∀ S, L2Filtration.PairingsCancelAt n n' S → L2Filtration.PairingsCancelAt c.z c.z' S := fun S hS => by
     show L2Filtration.PairingsCancelAt ((p : ℝ≥0) ^ f • lab p f n) _ S
     rw [e]
     exact o₂.shiftConst _ _ (negLeNegMonoGt castLeFloorMonoGt)
       (o₁.shiftConst _ _ (negLeNegMonoGt l₂) (hn.shiftConst _ _ (negLeNegMonoGt l₁) hS))
   have mulLeCast : ∀ v ∈ N, L2Filtration.PairingsCancelOnSteps c.z c.z' (lab p f (z v)) := fun v hvImpl a =>
-    labMembership p (𝒟 := {S | L2Filtration.PairingsCancelAt c.z c.z' S}) topInProof.supClosedInclusion.2.1
-        topInProof.supClosedInclusion.1
+    labMembership p (𝒟 := {S | L2Filtration.PairingsCancelAt c.z c.z' S}) argumentInProof_516.supClosedInclusion.2.1
+        argumentInProof_516.supClosedInclusion.1
       (fun b => sub _ (hk v hvImpl b)) f a
   have eyImpl : ∀ v, (p : ℝ≥0) ^ (f + f) • (lab p f (z v) ⊞₂ (m v / p ^ f : ℝ≥0) • lab p f n) =
       (p : ℝ≥0) ^ (f + f) • lab p f (z v) ⊞₂ (m v : ℝ≥0) • c.z := fun v => by

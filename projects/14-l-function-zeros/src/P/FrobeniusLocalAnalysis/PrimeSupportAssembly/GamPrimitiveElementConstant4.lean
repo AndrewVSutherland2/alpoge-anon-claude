@@ -8,7 +8,7 @@ public import P.FrobeniusLocalAnalysis.PrimeSupportAssembly.AevalIdentity
 public import P.FrobeniusLocalAnalysis.FrameWeightProfiles.HfH
 public import P.GaloisReductionEstimates.UniformModularVariables.ToNNRealBound
 public import P.FrobeniusLocalAnalysis.PrimeSupportAssembly.IndicatorOfNotMemIfNeg
-public import P.FrobeniusLocalAnalysis.PrimeSupportAssembly.SubmoduleEqvEqZero
+public import P.FrobeniusLocalAnalysis.PrimeSupportAssembly.IsUniformLocalLeft
 public import P.FrobeniusLocalAnalysis.PrimeSupportAssembly.SubalgebraBound5
 public import P.FrobeniusLocalAnalysis.PrimeSupportAssembly.SubmoduleMemSubring
 
@@ -24,9 +24,9 @@ open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ArithmeticProofFramework Arithmet
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem gamPrimitiveElementConstant_4 (hH : ZeroFreeHalfPlane.Field.QuantitativeImpl.NeZeroMeasurableConditionCondition L) :
-    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 primitiveElementConstantImpl c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
-    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl), x₀ ≤ subalgebraInProof.x →
+theorem gamPrimitiveElementConstant_4 (hH : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) :
+    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 argumentInProof_152 c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
+    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152), x₀ ≤ subalgebraInProof.x →
     ∀ p ∈ R.suppInProof_2, ∀ (X : R.cardCharZero → MixedSampleSpace → expIdentity subalgebraInProof.w.D subalgebraInProof.q) (Xb : Fin subalgebraInProof.I → MixedSampleSpace → expIdentity subalgebraInProof.w.D R.q'), R.HaveISubalgebraCondition X Xb → ∀ ν : Fin subalgebraInProof.N,
       haveI := subalgebraInProof.neZeroInProof
       ∑ τ, ∑ j ∈ Finset.range (R.L' p).intermediateFieldAlgebraicClosure, (R.L' p).localResolutionData_2 * (R.L' p).expInProof_12 j *
@@ -40,13 +40,13 @@ theorem gamPrimitiveElementConstant_4 (hH : ZeroFreeHalfPlane.Field.Quantitative
   obtain ⟨cBImpl, hB⟩ := MemSuppDivLeSelfTheory.fieldIdentity (L := L) β₀ A a K₀ Q cH
   obtain ⟨mvPolynomialBound, hC⟩ := MemSuppDivLeSelfTheory.aevalIdentity_4 hH 2 β₀ A a K₀ Q cH
   obtain ⟨cS, hS⟩ := Y'EqIPosTheory.submoduleMemSubring (L := L) β₀ A a K₀ Q cH
-  refine ⟨max (max (max cF cG) (max isAdicCompleteIdeal_2 cBImpl)) (max mvPolynomialBound cS), fun gamPrimitiveElementConstant_8 hc gam_2 primitiveElementConstantImpl c B => ?_⟩
+  refine ⟨max (max (max cF cG) (max isAdicCompleteIdeal_2 cBImpl)) (max mvPolynomialBound cS), fun gamPrimitiveElementConstant_8 hc gam_2 argumentInProof_152 c B => ?_⟩
   have hcF : cF ≤ gamPrimitiveElementConstant_8 := le_trans (by simp) hc
   have rangeConst : cG ≤ gamPrimitiveElementConstant_8 := le_trans (by simp) hc
-  obtain ⟨x₁, g₁⟩ := hA gamPrimitiveElementConstant_8 (le_trans (by simp) hc) gam_2 primitiveElementConstantImpl c B
-  obtain ⟨x₂, g₂⟩ := hB gamPrimitiveElementConstant_8 (le_trans (by simp) hc) gam_2 primitiveElementConstantImpl c B
-  obtain ⟨x₃, g₃⟩ := hC gamPrimitiveElementConstant_8 (le_trans (by simp) hc) gam_2 primitiveElementConstantImpl c B
-  obtain ⟨x₄, g₄⟩ := hS gamPrimitiveElementConstant_8 (le_trans (by simp) hc) gam_2 primitiveElementConstantImpl c B
+  obtain ⟨x₁, g₁⟩ := hA gamPrimitiveElementConstant_8 (le_trans (by simp) hc) gam_2 argumentInProof_152 c B
+  obtain ⟨x₂, g₂⟩ := hB gamPrimitiveElementConstant_8 (le_trans (by simp) hc) gam_2 argumentInProof_152 c B
+  obtain ⟨x₃, g₃⟩ := hC gamPrimitiveElementConstant_8 (le_trans (by simp) hc) gam_2 argumentInProof_152 c B
+  obtain ⟨x₄, g₄⟩ := hS gamPrimitiveElementConstant_8 (le_trans (by simp) hc) gam_2 argumentInProof_152 c B
   refine ⟨max (max x₁ x₂) (max x₃ x₄), fun subalgebraInProof R hx p hp X Xb hJU ν => ?_⟩
   haveI := subalgebraInProof.neZeroInProof
   obtain ⟨hFlatEqBy, -, -, -, -, -, elimInProof_182, hSubalgebraLeTrans, -, -, -, -⟩ := g₁ subalgebraInProof R (le_trans (by simp) hx)
@@ -76,7 +76,7 @@ theorem gamPrimitiveElementConstant_4 (hH : ZeroFreeHalfPlane.Field.Quantitative
   have hSubalgebraIdentity_50 : (R.L' p).MatrixPosCardBitsData subalgebraInProof.sc.n ((R.L' p).idealInclusion ((R.L' p).flat subalgebraInProof.a₀ (R.S (.inl ν)))) subalgebraInProof.q :=
     ⟨subalgebraInProof.sc.nBound, hnn, hZModDistinct, LocalResolutionData.IsGaloisNeZeroTheory_2.subringIdealInclusion (R.L' p) hfleImpl, hAdm⟩
   have hTopIdentity_3 : (subalgebraInProof.q : ℝ) * (R.L' p).Υ ≤ Real.exp ((R.L' p).Z ^ 2) := (elimInProof_182 p).2.2.2
-  have hX : IsUniformLocal (X (.inl ν)) := R.artinLSeries_28 hJU _
+  have hX : IsUniformLocal (X (.inl ν)) := R.isUniformLocal_left hJU _
   have hF := hAevalEqDerivation (R.L' p) hLocalResolutionDataIdentity_2 subalgebraInProof.sc.n R.r' subalgebraInProof.q ((R.L' p).flat subalgebraInProof.a₀ (R.S (.inl ν))) subalgebraInProof.spanInsert_2 (X (.inl ν))
     subalgebraInProof.sc.nBound hnr realInProof_42 hfleImpl topInProof_65 hlowImpl hSubalgebraIdentity_35 hSubalgebraIdentity_50 (hSubalgebraLeTrans p hp) hTopIdentity_3 hX
   have htA : subalgebraInProof.spanInsert_2 ≤ ((R.L' p).A : ℝ) := hSubalgebraIdentity_35.trans (Real.le_coe_toNNReal _)

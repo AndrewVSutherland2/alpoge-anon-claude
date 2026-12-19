@@ -165,7 +165,7 @@ theorem hfdefWittVector : PrimeMvPolynomialCondition_16 := by
   have hdegImpl : f.natDegree = q := natDegreeEqQ_2 hG hg0
   have hlead : f.leadingCoeff = rangeCoeff G 0 1 := by
     rw [leadingCoeff, hdegImpl, hfdefImpl, coeffEqRangeCoeff hG]
-  have rEqZero : f ≠ 0 := fun h => hg0 (by rw [← hlead, h, leadingCoeff_zero])
+  have argumentInProof_438 : f ≠ 0 := fun h => hg0 (by rw [← hlead, h, leadingCoeff_zero])
   set fb := f.map φ with hfb
   have hφg : φ (rangeCoeff G 0 1) ≠ 0 := (hg.map φ).ne_zero
   have hMapRingHomEqNatDegree_2 : fb.natDegree = q := by
@@ -205,7 +205,7 @@ theorem hfdefWittVector : PrimeMvPolynomialCondition_16 := by
   have hnd : (Finset.univ.val.map θ).Nodup := Multiset.Nodup.map hInjectiveIdentity_29 Finset.univ.nodup
   have hle : Finset.univ.val.map θ ≤ f.roots := (Multiset.le_iff_subset hnd).2 fun x hx => by
     obtain ⟨v, _, rfl⟩ := Multiset.mem_map.1 hx
-    exact (mem_roots rEqZero).2 (hToNNRealEqNNReal v)
+    exact (mem_roots argumentInProof_438).2 (hToNNRealEqNNReal v)
   have hUnivIdentity_19 : (Finset.univ.val.map θ).card = q := by simp
   have hroots : Finset.univ.val.map θ = f.roots :=
     Multiset.eq_of_le_of_card_le hle (by rw [hUnivIdentity_19, ← hdegImpl]; exact card_roots' f)

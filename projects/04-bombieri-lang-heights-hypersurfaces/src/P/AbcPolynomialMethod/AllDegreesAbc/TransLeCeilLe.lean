@@ -5,7 +5,7 @@ import P.AbcPolynomialMethod.DerivativeIdealElimination.GrpOver
 
 open scoped BigOperators
 noncomputable section
-namespace Arithmetic.E.ConstantHAbcStatementCondition
+namespace Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial
 
 private theorem finsuppIdentity_6 {σ τ : Type} (g : σ → τ) (w : τ → ℕ) (a : σ →₀ ℕ) :
@@ -74,7 +74,7 @@ private theorem renameInl (U : MvPolynomial ι ℤ) :
 
 private theorem depInProof_93 (k : ℕ) (τ : ι → ℝ) (a : ι →₀ ℕ) :
     depInProof_3 p n k τ (depInProof_78 (s := s) (φ := φ) p hn (Finsupp.mapDomain Sum.inl a)) =
-      p ^ (n - 1) * Finsupp.weight (zilberPinkHeightsIdentity n k τ) a := by
+      p ^ (n - 1) * Finsupp.weight (varWeight n k τ) a := by
   rw [depInProof_3, finsuppIdentity_9, finsuppIdentity_6, ← finsuppIdentity_19]
   refine congrArg (fun w => Finsupp.weight w a) (funext fun v => ?_)
   simp only [FinsuppWeightTheory.numberFieldEqOne, pow_zero, mul_one]
@@ -143,9 +143,9 @@ section hom
 variable {ι φ : Type} [Fintype ι] [Fintype φ] {n s k : ℕ} (hn : 0 < n) (τ : ι → ℝ) (p : ℕ) [Fact p.Prime]
 
 private theorem PrimeSubmoduleCondition.castRingHomIdentity_14 (hHL : PrimeSubmoduleCondition) (U : MvPolynomial ι ℤ) :
-    supportMonomial p (ResidueGeometry.PrimeFieldClosure p) n k hn τ (p ^ (n - 1) * supportSup (zilberPinkHeightsIdentity n k τ) U)
+    supportMonomial p (ResidueGeometry.PrimeFieldClosure p) n k hn τ (p ^ (n - 1) * supportSup (varWeight n k τ) U)
         (grpOver p _ (ResidueGeometry.PrimeFieldClosure p) (map (Int.castRingHom _) (rename (Sum.inl : ι → ArithmeticCarrier ι φ s) U))) =
-      grpOver p _ (ResidueGeometry.PrimeFieldClosure p) (map (Int.castRingHom _) (hom (s := s) (φ := φ) (zilberPinkHeightsIdentity n k τ) (supportSup (zilberPinkHeightsIdentity n k τ) U) U)) := by
+      grpOver p _ (ResidueGeometry.PrimeFieldClosure p) (map (Int.castRingHom _) (hom (s := s) (φ := φ) (varWeight n k τ) (supportSup (varWeight n k τ) U) U)) := by
   rw [renameInl, hom, castRingHomEqMonomial p hn, castRingHomEqMonomial p hn, hHL.sumIdentity_147 hn τ]
   refine Finset.sum_congr rfl fun a _ => ?_
   rw [monomialIdentity_3, depInProof_93, map_add, FinsuppWeightTheory.finsuppIdentity_26, ← mul_tsub]
@@ -154,12 +154,12 @@ private theorem PrimeSubmoduleCondition.castRingHomIdentity_14 (hHL : PrimeSubmo
 include hn in
 private theorem powMembership_27 (U : MvPolynomial ι ℤ) :
     grpOver p _ (ResidueGeometry.PrimeFieldClosure p) (map (Int.castRingHom _) (rename (Sum.inl : ι → ArithmeticCarrier ι φ s) U)) ∈
-      submoduleInProof_141 p (ResidueGeometry.PrimeFieldClosure p) n k τ (p ^ (n - 1) * supportSup (zilberPinkHeightsIdentity n k τ) U) := by
+      submoduleInProof_141 p (ResidueGeometry.PrimeFieldClosure p) n k τ (p ^ (n - 1) * supportSup (varWeight n k τ) U) := by
   rw [renameInl, castRingHomEqMonomial p hn]
   refine Submodule.sum_mem _ fun a ha => monomialMemRestrictSupport ?_ _
   show depInProof_3 p n k τ _ ≤ _
   rw [depInProof_93]
-  exact Nat.mul_le_mul_left _ (Finset.le_sup (f := fun a => Finsupp.weight (zilberPinkHeightsIdentity n k τ) a) ha)
+  exact Nat.mul_le_mul_left _ (Finset.le_sup (f := fun a => Finsupp.weight (varWeight n k τ) a) ha)
 
 include hn in
 private theorem castRingHomRename {d : ℕ} (U : MvPolynomial ι ℤ) (hU : U.totalDegree ≤ d) :
@@ -200,31 +200,31 @@ private theorem addBound_255 {n k G c0 supportSup : ℕ} (hk : 1 ≤ k) (hnk : n
   have e5 : G * k ≤ k ^ 2 := by rw [sq]; exact Nat.mul_le_mul_right _ hG
   constructor <;> omega
 
-theorem transLeCeilLe : LangCondition_2 := by
+theorem transLeCeilLe : WittSubstDegreeBound := by
   intro hHL hPL hBC ι κ φ _ _ _ n s k hn hnk τ ρ u g p _ hτ j hj f hdegImpl hg A hA
   classical
   have hk : 1 ≤ k := hn.trans_le hnk
   obtain ⟨c0, hc0⟩ : ∃ c0, c0 = (n + 1) * k ^ 2 := ⟨_, rfl⟩
-  have realInProof_51 : ∀ l, zilberPinkHeightsIdentity n k τ l ≤ c0 := fun l => by
-    rw [zilberPinkHeightsIdentity, Nat.ceil_le, hc0, mvPolynomialSupport]
+  have realInProof_51 : ∀ l, varWeight n k τ l ≤ c0 := fun l => by
+    rw [varWeight, Nat.ceil_le, hc0, mvPolynomialSupport]
     push_cast
     have h := mul_le_mul_of_nonneg_left (hτ l).2 (by positivity : (0 : ℝ) ≤ 4 * ((n : ℝ) + 1) * (k : ℝ) ^ 2)
     linarith
-  have hSupportSupLeMul : supportSup (zilberPinkHeightsIdentity n k τ) (u j f) ≤ c0 * k := by
+  have hSupportSupLeMul : supportSup (varWeight n k τ) (u j f) ≤ c0 * k := by
     unfold supportSup
     refine Finset.sup_le fun a ha => ?_
     have h1 : Finsupp.weight (fun _ : ι => (1 : ℕ)) a ≤ k := by
       rw [← DFunLike.congr_fun Finsupp.degree_eq_weight_one a]
       exact (le_totalDegree ha).trans hdegImpl
-    calc Finsupp.weight (zilberPinkHeightsIdentity n k τ) a ≤ Finsupp.weight (fun _ => c0 * 1) a :=
+    calc Finsupp.weight (varWeight n k τ) a ≤ Finsupp.weight (fun _ => c0 * 1) a :=
           finsuppBound_3 (fun l => by rw [mul_one]; exact realInProof_51 l) a
       _ = c0 * Finsupp.weight (fun _ : ι => (1 : ℕ)) a := finsuppIdentity_19 c0 (fun _ => 1) a
       _ ≤ c0 * k := Nat.mul_le_mul_left _ h1
   obtain ⟨hNumIdentity, hCardEqBy_25⟩ := addBound_255 hk hnk hg hc0 hSupportSupLeMul
-  have hGE : g j f * supportSup (zilberPinkHeightsIdentity n k τ) (u j f) ≤ arithmeticInProof_29 n k := by omega
+  have hGE : g j f * supportSup (varWeight n k τ) (u j f) ≤ arithmeticInProof_29 n k := by omega
   have hk0Impl : (0 : ℝ) ≤ k := Nat.cast_nonneg k
   obtain ⟨-, -, hdimLe, modularGroup⟩ := hPL ι φ n s k hn τ p (ResidueGeometry.PrimeFieldClosure p) A
-  have hSubmoduleDepEqBy : A ∈ submoduleDep p _ (ResidueGeometry.PrimeFieldClosure p) (fun l => (zilberPinkHeightsIdentity n k τ l : ℝ)) ((c0 : ℝ) * k) := by
+  have hSubmoduleDepEqBy : A ∈ submoduleDep p _ (ResidueGeometry.PrimeFieldClosure p) (fun l => (varWeight n k τ l : ℝ)) ((c0 : ℝ) * k) := by
     refine SupportMonomialSubsetWeightTheory.qMemDep_2 (ω' := fun _ => (c0 : ℝ)) (fun l => by exact_mod_cast realInProof_51 l) le_rfl ?_
     refine depIffSupport.2 fun a ha => ?_
     rw [SupportMonomialSubsetWeightTheory.mulIdentity_103]
@@ -243,7 +243,7 @@ theorem transLeCeilLe : LangCondition_2 := by
     push_cast at h
     linarith
   have hA2 : aevalIdentityInl_3 (s := s) (φ := φ) p (ResidueGeometry.PrimeFieldClosure p) n k τ A ∈
-      submoduleDep p _ (ResidueGeometry.PrimeFieldClosure p) (inlInr_3 n k τ) ((arithmeticInProof_29 n k - g j f * supportSup (zilberPinkHeightsIdentity n k τ) (u j f) : ℕ) : ℝ) := by
+      submoduleDep p _ (ResidueGeometry.PrimeFieldClosure p) (inlInr_3 n k τ) ((arithmeticInProof_29 n k - g j f * supportSup (varWeight n k τ) (u j f) : ℕ) : ℝ) := by
     refine SupportMonomialSubsetWeightTheory.qMemDep_2 (fun _ => le_rfl) ?_ hφA
     have h := (Nat.cast_le (α := ℝ)).2 hNumIdentity
     rw [Nat.cast_sub hGE]
@@ -251,7 +251,7 @@ theorem transLeCeilLe : LangCondition_2 := by
     linarith
   have hMem_22 := (hHL.submoduleDepIffSubmodule hn τ _ _).1 hA2
   have hPowMembership_2 : grpOver p _ (ResidueGeometry.PrimeFieldClosure p) (map (Int.castRingHom _) (rename (Sum.inl : ι → ArithmeticCarrier ι φ s) (u j f))) ^ g j f ∈
-      submoduleInProof_141 p (ResidueGeometry.PrimeFieldClosure p) n k τ (p ^ (n - 1) * (g j f * supportSup (zilberPinkHeightsIdentity n k τ) (u j f))) := by
+      submoduleInProof_141 p (ResidueGeometry.PrimeFieldClosure p) n k τ (p ^ (n - 1) * (g j f * supportSup (varWeight n k τ) (u j f))) := by
     have h := powMemDep hWeightSingle (g j f)
     rw [← Nat.cast_mul] at h
     exact (hHL.submoduleDepIffSubmodule hn τ _ _).1 h
@@ -262,9 +262,9 @@ theorem transLeCeilLe : LangCondition_2 := by
   have hp0 : ((p : ℝ) ^ (n - 1)) ≠ 0 := pow_ne_zero _ (Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero)
   have hdivImpl : ∀ m : ℕ, ((p ^ (n - 1) * m : ℕ) : ℝ) / (p : ℝ) ^ (n - 1) = m := fun m => by
     rw [Nat.cast_mul, Nat.cast_pow, mul_div_cancel_left₀ _ hp0]
-  have hH := hHL.supportMonomialMemSubmoduleDep (k := k) hn τ (p ^ (n - 1) * (arithmeticInProof_29 n k - g j f * supportSup (zilberPinkHeightsIdentity n k τ) (u j f))) hHdimLe
+  have hH := hHL.supportMonomialMemSubmoduleDep (k := k) hn τ (p ^ (n - 1) * (arithmeticInProof_29 n k - g j f * supportSup (varWeight n k τ) (u j f))) hHdimLe
   rw [hdivImpl] at hH
-  have hHahnSeriesIdentity := hHL.supportMonomialMemSubmoduleDep (k := k) hn τ (p ^ (n - 1) * supportSup (zilberPinkHeightsIdentity n k τ) (u j f))
+  have hHahnSeriesIdentity := hHL.supportMonomialMemSubmoduleDep (k := k) hn τ (p ^ (n - 1) * supportSup (varWeight n k τ) (u j f))
     (castRingHomRename (φ := φ) (s := s) hn p (u j f) hdegImpl)
   rw [hdivImpl, hHL.castRingHomIdentity_14 hn τ p] at hHahnSeriesIdentity
   have hX1 : ∀ l : ArithmeticCarrier ι φ s, grpOver p (fun _ : ArithmeticCarrier ι φ s => n) (ResidueGeometry.PrimeFieldClosure p) (X l) ∈
@@ -274,27 +274,27 @@ theorem transLeCeilLe : LangCondition_2 := by
     exact SupportMonomialSubsetWeightTheory.qMemSubmoduleDep h
   obtain ⟨hbc1, hbc2⟩ := hBC ι κ φ n s k hn hk τ ρ u p (Sum.inr ((⟨j, hj⟩, f), 0))
   have hInrIdentity_3 : mvPolynomialInProof_53 n k τ ρ u (Sum.inr ((⟨j, hj⟩, f), (0 : Fin 2))) =
-      hom (s := s) (φ := φ) (zilberPinkHeightsIdentity n k τ) (supportSup (zilberPinkHeightsIdentity n k τ) (u j f)) (u j f) - X (inrInProof ⟨j, hj⟩ f 0) * X (inrInProof ⟨j, hj⟩ f 1) := rfl
+      hom (s := s) (φ := φ) (varWeight n k τ) (supportSup (varWeight n k τ) (u j f)) (u j f) - X (inrInProof ⟨j, hj⟩ f 0) * X (inrInProof ⟨j, hj⟩ f 1) := rfl
   rw [hbc1, hInrIdentity_3] at hbc2
   simp only [map_sub, map_mul, map_X] at hbc2
   have hSubfieldEqGrpOver_2 : subfieldInProof_30 (s := s) p n g j f = grpOver p _ (ResidueGeometry.PrimeFieldClosure p) (X (inrInProof (φ := φ) (ι := ι) ⟨j, hj⟩ f 0)) ^ g j f := by
     simp only [subfieldInProof_30, inrAevalIff, dif_pos hj, map_X]
   rw [hSubfieldEqGrpOver_2]
   generalize grpOver p _ (ResidueGeometry.PrimeFieldClosure p) (map (Int.castRingHom _)
-    (hom (s := s) (φ := φ) (zilberPinkHeightsIdentity n k τ) (supportSup (zilberPinkHeightsIdentity n k τ) (u j f)) (u j f))) = Y at hHahnSeriesIdentity hbc2 ⊢
-  generalize supportMonomial p (ResidueGeometry.PrimeFieldClosure p) n k hn τ (p ^ (n - 1) * (arithmeticInProof_29 n k - g j f * supportSup (zilberPinkHeightsIdentity n k τ) (u j f)))
+    (hom (s := s) (φ := φ) (varWeight n k τ) (supportSup (varWeight n k τ) (u j f)) (u j f))) = Y at hHahnSeriesIdentity hbc2 ⊢
+  generalize supportMonomial p (ResidueGeometry.PrimeFieldClosure p) n k hn τ (p ^ (n - 1) * (arithmeticInProof_29 n k - g j f * supportSup (varWeight n k τ) (u j f)))
     (aevalIdentityInl_3 (s := s) (φ := φ) p (ResidueGeometry.PrimeFieldClosure p) n k τ A) = H at hH ⊢
   have hv1 := hX1 (inrInProof ⟨j, hj⟩ f 0)
   have he1 := hX1 (inrInProof ⟨j, hj⟩ f 1)
   generalize grpOver p _ (ResidueGeometry.PrimeFieldClosure p) (X (inrInProof (φ := φ) (ι := ι) ⟨j, hj⟩ f 0)) = bv at hv1 hbc2 ⊢
   generalize grpOver p _ (ResidueGeometry.PrimeFieldClosure p) (X (inrInProof (φ := φ) (ι := ι) ⟨j, hj⟩ f 1)) = powBoundCastInjective at he1 hbc2 ⊢
-  have hD0 : (0 : ℝ) ≤ k + supportSup (zilberPinkHeightsIdentity n k τ) (u j f) + 2 := by positivity
-  have hYEqMul := SupportMonomialSubsetWeightTheory.qMemDep_2 (fun _ => le_rfl) (by linarith) hHahnSeriesIdentity (γ' := k + supportSup (zilberPinkHeightsIdentity n k τ) (u j f) + 2)
+  have hD0 : (0 : ℝ) ≤ k + supportSup (varWeight n k τ) (u j f) + 2 := by positivity
+  have hYEqMul := SupportMonomialSubsetWeightTheory.qMemDep_2 (fun _ => le_rfl) (by linarith) hHahnSeriesIdentity (γ' := k + supportSup (varWeight n k τ) (u j f) + 2)
   have hxD := SupportMonomialSubsetWeightTheory.qMemDep_2 (fun _ => le_rfl)
-    (by linarith [Nat.cast_nonneg (α := ℝ) (supportSup (zilberPinkHeightsIdentity n k τ) (u j f))]) (mulMemDep hv1 he1)
-    (γ' := k + supportSup (zilberPinkHeightsIdentity n k τ) (u j f) + 2)
+    (by linarith [Nat.cast_nonneg (α := ℝ) (supportSup (varWeight n k τ) (u j f))]) (mulMemDep hv1 he1)
+    (γ' := k + supportSup (varWeight n k τ) (u j f) + 2)
   have hQ : (∑ i ∈ Finset.range (g j f), Y ^ i * (bv * powBoundCastInjective) ^ (g j f - 1 - i)) ∈
-      submoduleDep p _ (ResidueGeometry.PrimeFieldClosure p) 1 (g j f * (k + supportSup (zilberPinkHeightsIdentity n k τ) (u j f) + 2)) := by
+      submoduleDep p _ (ResidueGeometry.PrimeFieldClosure p) 1 (g j f * (k + supportSup (varWeight n k τ) (u j f) + 2)) := by
     refine Submodule.sum_mem _ fun i hi => ?_
     have hi' : i + (g j f - 1 - i) ≤ g j f := by have := Finset.mem_range.1 hi; omega
     refine SupportMonomialSubsetWeightTheory.qMemDep_2 (fun _ => le_rfl) ?_ (mulMemDep (powMemDep hYEqMul i) (powMemDep hxD _))
@@ -304,12 +304,12 @@ theorem transLeCeilLe : LangCondition_2 := by
   have heq : Y ^ g j f * H = bv ^ g j f * (powBoundCastInjective ^ g j f * H) +
       (Y - bv * powBoundCastInjective) * ((∑ i ∈ Finset.range (g j f), Y ^ i * (bv * powBoundCastInjective) ^ (g j f - 1 - i)) * H) := by
     linear_combination (-H) * hgeom
-  have hcs : ((arithmeticInProof_29 n k - g j f * supportSup (zilberPinkHeightsIdentity n k τ) (u j f) : ℕ) : ℝ) =
-      arithmeticInProof_29 n k - (g j f : ℝ) * supportSup (zilberPinkHeightsIdentity n k τ) (u j f) := by rw [Nat.cast_sub hGE, Nat.cast_mul]
+  have hcs : ((arithmeticInProof_29 n k - g j f * supportSup (varWeight n k τ) (u j f) : ℕ) : ℝ) =
+      arithmeticInProof_29 n k - (g j f : ℝ) * supportSup (varWeight n k τ) (u j f) := by rw [Nat.cast_sub hGE, Nat.cast_mul]
   have h2 := (Nat.cast_le (α := ℝ)).2 hCardEqBy_25
   push_cast at h2
   have hgk : (0 : ℝ) ≤ (g j f : ℝ) * k := by positivity
-  have hgEImpl : (0 : ℝ) ≤ (g j f : ℝ) * supportSup (zilberPinkHeightsIdentity n k τ) (u j f) := by positivity
+  have hgEImpl : (0 : ℝ) ≤ (g j f : ℝ) * supportSup (varWeight n k τ) (u j f) := by positivity
   rw [heq]
   refine add_mem (Submodule.mul_mem_mul (Submodule.mem_sup_left (Submodule.mem_span_singleton_self _)) ?_)
     (Submodule.mul_mem_mul (Submodule.mem_sup_right hbc2) ?_)
@@ -320,4 +320,4 @@ theorem transLeCeilLe : LangCondition_2 := by
     rw [hcs]
     linarith
 
-end Arithmetic.E.ConstantHAbcStatementCondition
+end Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget

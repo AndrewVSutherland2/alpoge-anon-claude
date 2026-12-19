@@ -39,7 +39,7 @@ theorem SizeLeSizeAdmissibleAdmissibleData.jumpIdentity (hT : LogConditionLeafDa
     ⟨_, _, (V.C o).rangeInProof _, (V.C o).rangeInProof _, (V.C o).covers⟩
   have hdisc : ∀ o, (1 : ℝ) ≤ ((discr (V.X o).F).natAbs : ℝ) := fun o => by
     exact_mod_cast Int.natAbs_pos.2 (discr_ne_zero (V.X o).F)
-  have differentiableOnEqExp : ∀ o, Real.log ((discr (V.X o).F).natAbs : ℝ) ≤ 1 * max 1 (V.J o) := fun o => by
+  have argumentInProof_397 : ∀ o, Real.log ((discr (V.X o).F).natAbs : ℝ) ≤ 1 * max 1 (V.J o) := fun o => by
     have h1 := (V.X o).arithmeticLeSize
     have h2 := V.size_le o
     simp only [Arithmetic.modularFormCard.logDiscr] at h1
@@ -71,7 +71,7 @@ theorem SizeLeSizeAdmissibleAdmissibleData.jumpIdentity (hT : LogConditionLeafDa
           exact Nat.le_mul_of_pos_left _ hF
     obtain ⟨f, lam, P, -, C, -, h⟩ := hc s.ArithmeticCarrierCarrier _ _ s.logInProof_14 k.1 Ω (fun o => (V.X o).F)
       (fun o => (V.X o).K) V.J (fun o => (V.C o).matrixCard hT) (fun o => (V.X o).bijectiveKer k.1) (fun o a => b a o) 1 hnDImpl
-      (fun o => (V.X o).finrank_eq) differentiableOnEqExp (fun o => (V.C o).matrixCardBijectiveKer hT k.1) (fun o => (hbo o).1)
+      (fun o => (V.X o).finrank_eq) argumentInProof_397 (fun o => (V.C o).matrixCardBijectiveKer hT k.1) (fun o => (hbo o).1)
       (fun o => (hbo o).2) fun c₀ γ _ i => V.matrixCardMemSubring hT c₀ hb γ i
     refine ⟨c, f, lam, C, fun a => ⟨fun o => ?_, ?_⟩, fun o => ⟨(h o).1, fun a => ?_⟩⟩
     · rw [← (h o).1.span_eq]

@@ -67,7 +67,7 @@ theorem algebraMapEqAdjoin {Ω F L R μ : Type} [Field Ω] [CharZero Ω] [Field 
     exact mul_mem ⟨y, rfl⟩ (t ▸ IntermediateField.algebraMap_mem _ _)
   choose c hc using fun q : μ × Fin s => tr _ (mul_mem (pow_mem (subset_adjoin _ _ (mem_insert _ _)) (q.2 : ℕ)) (hw q.1))
   have hc : ∀ q, j (c q) = ∑ a, α a (algebraMap F L ω ^ (q.2 : ℕ) * w q.1) := hc
-  have logLeNatAbs : ∀ b l, α b (w l) ∈ Submodule.span F (j '' range c) := fun b l => by
+  have argumentInProof_481 : ∀ b l, α b (w l) ∈ Submodule.span F (j '' range c) := fun b l => by
     have d : (Lagrange.basis Finset.univ ρ b).natDegree < s := by
       have := Fintype.card_pos_iff.2 ⟨b⟩
       rw [Lagrange.natDegree_basis inj.injOn (Finset.mem_univ b), Finset.card_univ]; omega
@@ -87,7 +87,7 @@ theorem algebraMapEqAdjoin {Ω F L R μ : Type} [Field Ω] [CharZero Ω] [Field 
         | mem x m =>
           obtain ⟨l, rfl⟩ := m
           exact (Submodule.span_le (p := Subalgebra.toSubmodule (adjoin F (j '' adjoin Ω (range c))).toSubalgebra)).2
-            ((image_mono (subset_adjoin _ _)).trans (subset_adjoin _ _)) (logLeNatAbs a l)
+            ((image_mono (subset_adjoin _ _)).trans (subset_adjoin _ _)) (argumentInProof_481 a l)
         | algebraMap r => exact (relIntermediateField a r).symm ▸ IntermediateField.algebraMap_mem (adjoin F (j '' adjoin Ω (range c))) _
         | add x y _ _ p q => rw [map_add]; exact add_mem p q
         | inv x _ p => rw [map_inv₀]; exact inv_mem p
@@ -102,7 +102,7 @@ theorem algebraMapEqAdjoin {Ω F L R μ : Type} [Field Ω] [CharZero Ω] [Field 
   · rintro _ ⟨l, rfl⟩
     have : IsIntegral F (α (val _) (w l)) := (Submodule.span_le (p := Subalgebra.toSubmodule (integralClosure F L))).2 (by
       rintro _ ⟨_, ⟨q, rfl⟩, rfl⟩
-      exact ((h q).isIntegral.map j).tower_top) (logLeNatAbs (val _) l)
+      exact ((h q).isIntegral.map j).tower_top) (argumentInProof_481 (val _) l)
     have := (isIntegral_algHom_iff _ (α (val _)).injective).1 (isIntegral_trans (R := Ω) _ this)
     exact mem_bot.2 (minpoly.mem_range_of_degree_eq_one F _ (IsAlgClosed.degree_eq_one_of_irreducible F (minpoly.irreducible this.tower_top)))
 end UniformPoints.UnionSingletonRestrictScalarsTopTheory.Y

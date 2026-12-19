@@ -45,7 +45,7 @@ theorem nodeLabEq {D : Data M k} {D' : Data M k'} {e : Fin k ↪ Fin k'} {q : Fi
 
 theorem matrixIdentity_813 {D D' : Data M k} (γ : GL (Fin 2) K) (hg : ∀ v, D'.g v = D.g v * γ) (hz : D'.z = D.z)
     (hR : D'.R = D.R) (n : ℕ) : D'.sections n = (D.sections n).map (symPowMatrix (γ : Matrix (Fin 2) (Fin 2) K) n) := by
-  simp only [Data.sections, hg, hz, hR, matrixIdentity_16, ← Sub.hIdentity, ValCastSuccValSuccTheory.matrixEqComapSubmodule_2 γ,
+  simp only [Data.sections, hg, hz, hR, matrixIdentity_16, ← Sub.hIdentity, ValCastSuccValSuccTheory.matrixEqComap_2 γ,
       FiniteMassSubmoduleSystem.comap_iInfImpl]
 
 theorem appIdentity_35 {φ : M.toSubmoduleSystem.Hom N.toSubmoduleSystem} (hφ : FiniteMassSubmoduleSystem.SubAppCondition φ) {D : Data M k} {D' : Data N k} (hg : D'.g = D.g)
@@ -79,7 +79,7 @@ theorem algebraMapIff_31 (γ : GL (Fin 2) K) {𝔟 limInProof_3 : SaturatedFamil
   rw [SaturatedFamily.iffIffConst, SaturatedFamily.iffIffConst]
   refine forall_congr' fun e => ?_
   change (𝔟.b e).map _ ≤ _ ↔ _ ≤ (limInProof_3.b e).map _
-  rw [comapSubmoduleIff, ValCastSuccValSuccTheory.matrixEqComapSubmodule_2 γ⁻¹, inv_inv]
+  rw [comapIff, ValCastSuccValSuccTheory.matrixEqComap_2 γ⁻¹, inv_inv]
 
 variable [Infinite K]
 

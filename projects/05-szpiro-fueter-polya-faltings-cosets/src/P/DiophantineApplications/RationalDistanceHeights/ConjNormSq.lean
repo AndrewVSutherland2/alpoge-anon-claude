@@ -5,7 +5,7 @@ public import P.DiophantineApplications.RationalDistanceHeights.LiftCondition
 
 namespace Corollaries.EffectiveNumberFieldBounds
 
-open Complex ComplexConjugate HeightOneSpectrumIsDedekindDomainTheory
+open Complex ComplexConjugate RationalDistanceHeights
 
 private theorem normSqEqSubsingleton {c p q e : ℝ} (h : c ≠ 0 ∨ p ≠ 0 ∨ q ≠ 0 ∨ e ≠ 0) :
     (∃ a' b' c' : ℝ, (a' ≠ 0 ∨ b' ≠ 0) ∧

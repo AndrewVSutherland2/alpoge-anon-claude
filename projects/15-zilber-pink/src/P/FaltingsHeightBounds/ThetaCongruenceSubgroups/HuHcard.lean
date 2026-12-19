@@ -136,7 +136,7 @@ private lemma rangeEqExp_2 (τ : Matrix (Fin g) (Fin g) ℂ) :
   simp only [Set.mem_range, Set.mem_singleton_iff, expIdentity_193]
   exact ⟨fun ⟨_, h⟩ => h.symm, fun h => ⟨0, h.symm⟩⟩
 
-theorem expIdentity_62 (hspanImpl : MatrixSiegelCondition_43) {τ : Matrix (Fin g) (Fin g) ℂ}
+theorem expIdentity_62 (hspanImpl : ThetaFunctionsSpannedByBasis) {τ : Matrix (Fin g) (Fin g) ℂ}
     (hτ : SiegelImpl τ) (α β : Fin g → ℂ) {f : (Fin g → ℂ) → ℂ} (hf : Differentiable ℂ f)
     (h₁ : ∀ (n : Fin g → ℤ) (z : Fin g → ℂ),
       f (z + eqnInProof n) = exp (2 * Real.pi * I * (α ⬝ᵥ eqnInProof n)) * f z)

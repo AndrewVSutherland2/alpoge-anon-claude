@@ -88,14 +88,14 @@ private theorem oggValuesInclusion (hMLeP : PrimeWeierstrassCurveCondition_20) (
     hPadicValInt_2 A' B' _ T hA hB (by omega) (by omega)
   have hd : (negCubicDiscr A B : ℤ_[p]) ≠ 0 := Int.cast_ne_zero.2 hD
   have hd' : (negCubicDiscr A' B' : ℤ_[p]) ≠ 0 := Int.cast_ne_zero.2 hD'
-  have hValueNeZero_15 : W'.Δ ≠ 0 := fun h0 => mul_ne_zero hΔ hd' (by rw [← hHW_13, h0, zero_mul])
+  have argumentInProof_429 : W'.Δ ≠ 0 := fun h0 => mul_ne_zero hΔ hd' (by rw [← hHW_13, h0, zero_mul])
   have hvalImpl : W'.Δ.valuation = W.Δ.valuation := by
     have h := congrArg PadicInt.valuation hHW_13
-    rw [PadicInt.valuation_mul hValueNeZero_15 hd, PadicInt.valuation_mul hΔ hd', valuationIdentity_40,
+    rw [PadicInt.valuation_mul argumentInProof_429 hd, PadicInt.valuation_mul hΔ hd', valuationIdentity_40,
       valuationIdentity_40] at h
     have hk' : padicValInt p (negCubicDiscr A' B') = padicValInt p (negCubicDiscr A B) := hk
     omega
-  exact ⟨W', κ, hW', hEqInProof_38 p W W' κ T hLe_56 hTn h₁ h₂ h₃ h₄ h₆ hValueNeZero_15 hvalImpl hΔ hκ, hvalImpl ▸ hf⟩
+  exact ⟨W', κ, hW', hEqInProof_38 p W W' κ T hLe_56 hTn h₁ h₂ h₃ h₄ h₆ argumentInProof_429 hvalImpl hΔ hκ, hvalImpl ▸ hf⟩
 
 theorem hprimePrime_3 : ZMODConditionCondition_2 := by
   intro hMLeP hEqInProof_38 hSB p hp A B A' B' hD hA hB

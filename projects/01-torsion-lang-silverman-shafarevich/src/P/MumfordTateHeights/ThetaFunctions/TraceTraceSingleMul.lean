@@ -110,7 +110,7 @@ theorem conjIdentity_2 (γ : submoduleAddSubmonoid g) {W : matrixSymplecticGroup
   linear_combination (norm := noncomm_ring) (matrixInProof_33 γ⁻¹.1)ᵀ * (h * matrixInProof_33 γ⁻¹.1 + Wᵀ * k γ) -
     k1Impl * (W * matrixInProof_33 γ⁻¹.1)
 
-theorem countableLeIntermediateField (h1 : coefficientNormImpl) {τ : Pt g} (h : τ ∈ pNeEval g) {W : matrixSymplecticGroup g ℝ} (hW : SubringIsHomogeneousOneData W) (Y : matrixSymplecticGroup g ℝ) :
+theorem countableLeIntermediateField (h1 : ComplexStructureFacts) {τ : Pt g} (h : τ ∈ pNeEval g) {W : matrixSymplecticGroup g ℝ} (hW : SubringIsHomogeneousOneData W) (Y : matrixSymplecticGroup g ℝ) :
     (Yᵀ * (matrixInProof_17 τ * W * (matrixInProof_17 τ)⁻¹ᵀ)).trace = (ofRealIdentity τ * W * ofRealIdentity τ * Y).trace := by
   obtain ⟨j1Impl, j2Impl, -⟩ := (h1 g).1 τ h
   have w := J_squared (Fin g) ℝ
@@ -124,7 +124,7 @@ theorem countableLeIntermediateField (h1 : coefficientNormImpl) {τ : Pt g} (h :
   simp only [transpose_mul, transpose_neg, J_transpose, k _ j2Impl, k _ hW, ← mul_assoc, mul_neg, neg_mul,
     neg_neg, w, w', one_mul]
 
-theorem hcCardGt (h1 : coefficientNormImpl) (h2 : TendstoFilterCondition) (traceInProof_7 : SubmoduleFinrankCondition) (h5 : LieSubmoduleCondition) (s1 : matrixInProof_59) (s3Impl : NumberFieldIndepConditionCondition) (s4Impl : mvPolynomialInProof_18) (cardGt : NumberFieldFinrankCondition_7)
+theorem hcCardGt (h1 : ComplexStructureFacts) (h2 : TendstoFilterCondition) (traceInProof_7 : SubmoduleFinrankCondition) (h5 : LieSubmoduleCondition) (s1 : matrixInProof_59) (s3Impl : NumberFieldIndepConditionCondition) (s4Impl : mvPolynomialInProof_18) (cardGt : NumberFieldFinrankCondition_7)
     (traceInProof_8 : LieToRCondition) : IntermediateFieldCountableCondition_2 := fun g c hc => by
   obtain ⟨c', hc', w⟩ := wt (g := g) s1 s3Impl s4Impl hc
   obtain ⟨C, H⟩ := evalEqZero (κ := idealMvPowerSeries_2 g × idealMvPowerSeries_2 g) s1 s3Impl cardGt hc'

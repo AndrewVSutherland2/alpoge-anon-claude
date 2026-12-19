@@ -176,7 +176,7 @@ theorem arithmeticCondition_158 : ArithmeticCondition_277 := by
     rw [hφ, hPowIdentity_184, ← map_div₀, A.valuation_le_one_iff]
     exact hA _ (algebraMapMemO_11 O mvPowerSeriesPderiv δ hδ ht r)
   have hf' : A.valuation (D (ι f) / ι f) ≤ 1 := (powerSeriesCoeff_13 False D hbound).1
-  rcases eq_or_ne f 0 with rfl | rEqZero
+  rcases eq_or_ne f 0 with rfl | argumentInProof_438
   · simp
   have hsplit : ι (δ f) = ι t⁻¹ * (D (ι f) / ι f) * ι f := by
     rw [hPowIdentity_184, ← map_div₀, ← map_mul, ← map_mul]

@@ -90,11 +90,11 @@ theorem inlDistinct (Z : MatrixLinearCoverActionData c u k) {φ : AlgebraicNumbe
     (mor : ∀ σ P, (φ σ P).xIdentity_2 = specMapImpl (σ.1 : ℂ →+* ℂ) ≫ P.xIdentity_2) {σ : RingAut ℂ} (hσ : ∀ z ∈ K, σ (e z) = e z)
     {a a' : V (Fin g)} (h : φ ⟨σ, subgroupInProof_3.J.MatrixFrameConeData.rangeIdentity_2 hσ⟩ (Z.cover a) = Z.cover a') :
     ∃ μ : ℂ, μ ≠ 0 ∧ ∀ p, σ (valuationLtOne_7 Z a (.inl p)) = μ * valuationLtOne_7 Z a' (.inl p) := by
-  have atTopAlgebraMap {x x'} (h : φ ⟨σ, subgroupInProof_3.J.MatrixFrameConeData.rangeIdentity_2 hσ⟩ (Z.cover x) = Z.cover x') : Z.MatrixAlgCondition σ x x' :=
+  have argumentInProof_451 {x x'} (h : φ ⟨σ, subgroupInProof_3.J.MatrixFrameConeData.rangeIdentity_2 hσ⟩ (Z.cover x) = Z.cover x') : Z.MatrixAlgCondition σ x x' :=
     (congrArg Pt.xIdentity_2 h).symm.trans (mor _ _)
   have hn : φ ⟨σ, subgroupInProof_3.J.MatrixFrameConeData.rangeIdentity_2 hσ⟩ (Z.cover (-a)) = Z.cover (-a') := by rw [map_neg, map_neg, h, map_neg]
-  obtain ⟨κ, infinitePlaceInProof, hκ⟩ := wNeForm Z (atTopAlgebraMap h)
-  obtain ⟨κ', hHy_4, hκ'⟩ := wNeForm Z (atTopAlgebraMap hn)
+  obtain ⟨κ, infinitePlaceInProof, hκ⟩ := wNeForm Z (argumentInProof_451 h)
+  obtain ⟨κ', hHy_4, hκ'⟩ := wNeForm Z (argumentInProof_451 hn)
   refine ⟨(κ * κ') ^ 128, pow_ne_zero _ (mul_ne_zero infinitePlaceInProof hHy_4), fun p => ?_⟩
   simp only [valuationLtOne_7, Sum.elim_inl, MatrixLinearCoverActionData.infinitePlaceEqZero, map_mul, map_pow, hκ, hκ']
   ring
@@ -190,12 +190,12 @@ theorem addEqSym (Z : MatrixLinearCoverActionData c u k)
     · obtain ⟨x, d, hx⟩ := (hToSubringIff _).1 hvImpl
       obtain ⟨x', hx'⟩ := ga.mem τ x
       obtain ⟨κ, infinitePlaceInProof, hκ⟩ := inlDistinct Z mor hσ hx'.symm
-      have statement_eq_proof_type : Z.cover a' = Z.cover x' := coverIdentity_6 Z (μ := σ d * κ) fun p => by
+      have argumentInProof_159 : Z.cover a' = Z.cover x' := coverIdentity_6 Z (μ := σ d * κ) fun p => by
         have := congrFun hx (.inl p)
         simp only [Sum.elim_inl, map_mul, hκ] at this
         rw [this]
         ring
-      obtain ⟨ν, -, hν⟩ := gen x a' (hx'.symm.trans statement_eq_proof_type.symm)
+      obtain ⟨ν, -, hν⟩ := gen x a' (hx'.symm.trans argumentInProof_159.symm)
       have one : σ d * ν = 1 := by
         obtain ⟨p, hp⟩ := inlNeZero_2 Z a'
         have := congrFun hx (.inl p)

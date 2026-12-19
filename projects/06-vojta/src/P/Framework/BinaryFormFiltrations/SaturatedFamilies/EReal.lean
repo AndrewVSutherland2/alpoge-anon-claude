@@ -38,19 +38,19 @@ theorem eRealSubmonoidEnd_2 : L2Filtration.DegERealBotData (eReal_5 : submonoidE
       rw [EReal.coe_ennreal_add, EReal.neg_add (by simp) (by simp), sub_eq_add_neg]
     rw [eReal_5, eReal_5, eReal_5, eReal_5, neg, neg, EReal.neg_le_neg_iff, EReal.coe_ennreal_le_coe_ennreal_iff]
     exact submonoidEnd_2.addBound_63 x y
-  existsIdealWellFoundedGt := by
+  upperSemicontinuous := by
     let := RealValuedLattice.metricSpaceInProof (L := submonoidEnd_2 Λ M)
     refine upperSemicontinuous_iff_isClosed_preimage.2 fun c => IsSeqClosed.isClosed fun x y hx lim => ?_
     exact eRealIffToENNReal.2 ⟨(eRealIffToENNReal.1 (hx 0)).1, submonoidEnd_2.cBound_2 x y _ (tendsto_iff_dist_tendsto_zero.1 lim)
       fun i => (eRealIffToENNReal.1 (hx i)).2⟩
 
-theorem eRealSubmonoidEnd : L2Filtration.DegMatrixCondition (eReal_5 : submonoidEnd_2 Λ M → EReal) 0 := by
+theorem eRealSubmonoidEnd : L2Filtration.IsSupportingFiltration (eReal_5 : submonoidEnd_2 Λ M → EReal) 0 := by
   refine ⟨fun S => by simp [eReal_5, EReal.coe_ennreal_nonneg], fun a => ?_⟩
   rw [L2Filtration.stepEqBot]
   split_ifs <;> simp [eReal_5, submonoidEndEqZero_2, botIdentity_7]
 
-theorem integrableEqStep_3 (ξ : submonoidEnd Λ M) : L2Filtration.polynomialMvPolynomial_2 eReal_5 0 ξ = ξ.matrixInProof_16 := by
-  simp [L2Filtration.polynomialMvPolynomial_2, submonoidEnd.matrixInProof_16, eReal_5, sub_eq_add_neg]
+theorem integrableEqStep_3 (ξ : submonoidEnd Λ M) : L2Filtration.integratedDegreeGap eReal_5 0 ξ = ξ.matrixInProof_16 := by
+  simp [L2Filtration.integratedDegreeGap, submonoidEnd.matrixInProof_16, eReal_5, sub_eq_add_neg]
 
 theorem lowerSemicontinuousMatrix : LowerSemicontinuous (submonoidEnd.matrixInProof_16 : submonoidEnd Λ M → ℝ≥0∞) :=
   funext (integrableEqStep_3 (Λ := Λ) (M := M)) ▸ eRealSubmonoidEnd.lowerSemicontinuousDeg eRealSubmonoidEnd_2
@@ -71,20 +71,20 @@ theorem matrixEqENNReal {ξ : submonoidEnd Λ M} (fin : (range ξ.step).Finite) 
 
 theorem rangeStrictBound_3 {ξ : submonoidEnd Λ M} (h : ξ.MatrixSubmonoidEndCondition) {ε : ℝ} (hε : 0 < ε) : ∃ y : submonoidEnd Λ M,
     (range y.step).Finite ∧ (∀ a, (y.step a).ringHomEqSupport ≠ ∞) ∧ dist ξ y < ε ∧ y.ringHomEqSupport ≤ ξ.ringHomEqSupport := by
-  obtain ⟨y, fin, -, isOpenMemTarget, le⟩ := eRealSubmonoidEnd.rangeLtDeg eRealSubmonoidEnd_2 ξ hε
+  obtain ⟨y, fin, -, argumentInProof_479, le⟩ := eRealSubmonoidEnd.rangeLtDeg eRealSubmonoidEnd_2 ξ hε
   rw [integrableEqStep_3, integrableEqStep_3] at le
-  exact ⟨y, fin, stepDistinct_3 fin (ne_top_of_le_ne_top h le), isOpenMemTarget, ENNReal.toReal_mono h le⟩
+  exact ⟨y, fin, stepDistinct_3 fin (ne_top_of_le_ne_top h le), argumentInProof_479, ENNReal.toReal_mono h le⟩
 
 theorem existsIsAlgebraicEval (ξ : submonoidEnd Λ M) {ε : ℝ} (hε : 0 < ε) : ∃ y : submonoidEnd Λ M,
     (range y.step).Finite ∧ (∀ a, (y.step a).ringHomEqSupport ≠ ∞) ∧ dist ξ y < ε := by
   have dense := L2Filtration.denseMembership (𝒟 := {x : submonoidEnd_2 Λ M | x.ringHomEqSupport ≠ ∞}) (by simp [submonoidEndEqZero_2]) (by simp [botIdentity_7])
     (fun x hx y hy => ne_top_of_le_ne_top (ENNReal.add_ne_top.2 ⟨hx, hy⟩) (le_self_add.trans (submonoidEnd_2.addBound_63 x y)))
     fun x δ hδ => by
-      obtain ⟨f, 𝔟, h, isOpenMemTarget⟩ := x.2 _ (half_pos hδ)
+      obtain ⟨f, 𝔟, h, argumentInProof_479⟩ := x.2 _ (half_pos hδ)
       exact ⟨submonoidEnd_2.gen Λ f 𝔟 h, ne_top_of_le_ne_top ENNReal.ofReal_ne_top (submonoidEnd_2.genLeENNReal f 𝔟 h),
-        ((submonoidEnd_2.iffSubBoundMonotone x (submonoidEnd_2.gen Λ f 𝔟 h) _).2 isOpenMemTarget).trans_lt (half_lt_self hδ)⟩
-  obtain ⟨y, hy, isOpenMemTarget⟩ := Metric.mem_closure_iff.1 (dense ξ) ε hε
-  exact ⟨y, hy.1, hy.2, isOpenMemTarget⟩
+        ((submonoidEnd_2.iffSubBoundMonotone x (submonoidEnd_2.gen Λ f 𝔟 h) _).2 argumentInProof_479).trans_lt (half_lt_self hδ)⟩
+  obtain ⟨y, hy, argumentInProof_479⟩ := Metric.mem_closure_iff.1 (dense ξ) ε hε
+  exact ⟨y, hy.1, hy.2, argumentInProof_479⟩
 
 end MonotoneOnToRealTheory
 end BinaryForms

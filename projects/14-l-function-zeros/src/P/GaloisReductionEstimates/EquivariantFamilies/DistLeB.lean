@@ -3,7 +3,7 @@ module
 public import P.GaloisReductionEstimates.EquivariantFamilies.DistLeMatrix
 public import P.GaloisReductionEstimates.EquivariantFamilies.XIdentity
 public import P.Framework.SubmoduleSystems.LatticeSystemsAndDegrees.MatrixDerivationCondition
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.ZilberPinkHeightsIdentity
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.EntropyDistBound
 public import P.Framework.PointHyperplaneModels.EmbeddingsAndLimits.Setoid
 
 @[expose] public section
@@ -26,7 +26,7 @@ theorem distLeB_3 {r : MixedSampleSpace → castAddSubmodule} {B'' : MixedSample
     (bInProof_4 : IsDeterminedBy B' (pairVariables r (pairVariables B'' c))) (bInProof_3 : IsDeterminedBy (pairVariables r (pairVariables B'' c)) (pairVariables B' c))
     (indepInProof_55 : Indep B' (pairVariables X' c)) (hFDivisibility : IsDeterminedBy X (pairVariables X' c)) (hVfImpl : IsDeterminedBy V (pairVariables B'' X'))
     (hWcImpl : Indep W c)
-    {f x y z : A.M.F} (rEqZero : f.firstMoment = 0) (hx0 : x.firstMoment = 0) (hy0 : y.firstMoment = 0) (hz0Impl : z.firstMoment = 0)
+    {f x y z : A.M.F} (argumentInProof_438 : f.firstMoment = 0) (hx0 : x.firstMoment = 0) (hy0 : y.firstMoment = 0) (hz0Impl : z.firstMoment = 0)
     (hff : IsFixedByStabilizer W f) (hxf : IsFixedByStabilizer V x) (hyf : IsFixedByStabilizer X y) (hzf : IsFixedByStabilizer X' z)
     {ε o δ ℓ Λ T : ℝ} (hε : 0 ≤ ε) (ho : 0 ≤ o) (hΛ : 1 ≤ Λ) (hHc : H c ≤ T) (hTBound_11 : H B' ≤ T)
     (h1 : dist (f ⊞₂ entropyFiltration A.toGaussianGeometry B') (y ⊞₂ entropyFiltration A.toGaussianGeometry B') ≤ ε)
@@ -109,7 +109,7 @@ theorem distLeB_3 {r : MixedSampleSpace → castAddSubmodule} {B'' : MixedSample
   have hSubmoduleMatrixEqMono_9 : IsFixedByStabilizer (pairVariables B'' X') z := hzf.mono (submoduleInjective_2 _ _)
   have hSubmoduleMatrixEqMono_8 : IsFixedByStabilizer (pairVariables X' c) y := hyf.mono hFDivisibility
   have hSubmoduleMatrixEqMono_19 : IsFixedByStabilizer (pairVariables X' c) z := hzf.mono (submoduleInjective _ _)
-  have existsNumberFieldFinrank : IsPolarToInvariants f := matrixCondition_2 rEqZero
+  have argumentInProof_468 : IsPolarToInvariants f := matrixCondition_2 argumentInProof_438
   have casesZero : IsPolarToInvariants x := matrixCondition_2 hx0
   have ny : IsPolarToInvariants y := matrixCondition_2 hy0
   have nz : IsPolarToInvariants z := matrixCondition_2 hz0Impl
@@ -162,7 +162,7 @@ theorem distLeB_3 {r : MixedSampleSpace → castAddSubmodule} {B'' : MixedSample
     have c1 := matrixIdentity f (entropyFiltration A.toGaussianGeometry (pairVariables r (pairVariables B'' c)))
     have c2 := matrixIdentity (entropyFiltration A.toGaussianGeometry (pairVariables r (pairVariables B'' c))) (entropyFiltration A.toGaussianGeometry r)
     linarith
-  have hAlgebraMapNeSubNeZero : conePairing f (entropyFiltration A.toGaussianGeometry c) = 0 := by
+  have argumentInProof_404 : conePairing f (entropyFiltration A.toGaussianGeometry c) = 0 := by
     have := IndepIsDenseTheory.matrixIdentity_51 hWcImpl.symm hMatrixConditionIdentity_40 hSubmoduleMatrixIdentity_97 (ResidueGeometry.MvPolynomialReflMoveIntegerCases.submoduleMatrix_12 W) hff
     rw [boxEqTop, matrixEqZero_2] at this
     rw [matrixIdentity]; exact this
@@ -172,8 +172,8 @@ theorem distLeB_3 {r : MixedSampleSpace → castAddSubmodule} {B'' : MixedSample
   have hByIdentity_709 : IsDeterminedBy (pairVariables (pairVariables X' c) c) (pairVariables X' c) := by
     intro ω ω' h; simp only [pairVariables, Prod.mk.injEq] at h ⊢; exact ⟨⟨h.1, h.2⟩, h.2⟩
   have cardGt := RationalPointInProof.matrixLeSqrt A (U := c) (V := B') (Z := pairVariables X' c) hLc hLocIdentity_39 hLocIdentity_61
-    (countInProof_3.symm) (OverCondition_2.mono hByIdentity_709 (submoduleInjectiveSubmodule _)) rEqZero hy0 hSubmoduleMatrixEqMono_8 hΛ heImpl hHc hTBound_11 h1 pairInProof_27
-    (by rw [hAlgebraMapNeSubNeZero]; linarith)
+    (countInProof_3.symm) (OverCondition_2.mono hByIdentity_709 (submoduleInjectiveSubmodule _)) argumentInProof_438 hy0 hSubmoduleMatrixEqMono_8 hΛ heImpl hHc hTBound_11 h1 pairInProof_27
+    (by rw [argumentInProof_404]; linarith)
   have hideal := distLeMatrix_14 A countInProof_3 f
   have hMatrixIdentity_226 : conePairing (y ⊞₂ entropyFiltration A.toGaussianGeometry B') (entropyFiltration A.toGaussianGeometry c) = conePairing y (entropyFiltration A.toGaussianGeometry c) := by
     rw [boxMidIdentityEq]; exact IndepIsDenseTheory.matrixIdentity_51 indepInProof_55 hMatrixConditionIdentity_31 hSubmoduleMatrixIdentity_93 hSubmoduleMatrixEqMono_8 hSubmoduleMatrixEqMono_18
@@ -186,9 +186,9 @@ theorem distLeB_3 {r : MixedSampleSpace → castAddSubmodule} {B'' : MixedSample
       2 * (2 * Λ * (o + ε * √(H (pairVariables r (pairVariables B'' c)))) + T / (2 * Λ) + ε * (1 + Λ) * √T + ε * √(H c)) := by
     have c1 := matrixIdentity (entropyFiltration A.toGaussianGeometry c) (f ⊞₂ entropyFiltration A.toGaussianGeometry B')
     have c2 := matrixIdentity (entropyFiltration A.toGaussianGeometry c) (y ⊞₂ entropyFiltration A.toGaussianGeometry B')
-    rw [hAlgebraMapNeSubNeZero] at hideal
+    rw [argumentInProof_404] at hideal
     linarith
-  have valueEqZero_18 := le_trans (le_abs_self _) (Real.abs_le_sqrt hDistBound_19)
+  have argumentInProof_441 := le_trans (le_abs_self _) (Real.abs_le_sqrt hDistBound_19)
   have hDistIdentityIdentity_11 := (distIdentity_2 (W := A.toGaussianGeometry) OverCondition_2 ny hMatrixConditionIdentity_40 hMatrixConditionIdentity_55 hSubmoduleMatrixEqMono_8 hSubmoduleMatrixEqMono_18 hSubmoduleMatrixIdentity_93 (ResidueGeometry.MvPolynomialReflMoveIntegerCases.submoduleMatrix_12 B')).2.2
   simp only [boxEqTop] at hDistIdentityIdentity_11
   have e6 : dist ((y ⊞₂ entropyFiltration A.toGaussianGeometry B') ⊞₂ entropyFiltration A.toGaussianGeometry c)
@@ -241,7 +241,7 @@ theorem distLeB_3 {r : MixedSampleSpace → castAddSubmodule} {B'' : MixedSample
     (ENNRealIsDenseTheory.submoduleMatrixGt hSubmoduleMatrixEqMono_8 hSubmoduleMatrixEqMono_18) (ENNRealIsDenseTheory.submoduleMatrixGt hSubmoduleMatrixEqMono_19 hSubmoduleMatrixEqMono_18) 1
   simp only [one_smul] at hPowEqOne_4
   rw [← hPowEqOne_4, ← hDistIdentityIdentity_11, ← hZBound_5]
-  rw [hbc] at valueEqZero_18
+  rw [hbc] at argumentInProof_441
   have t1 := dist_triangle ((y ⊞₂ entropyFiltration A.toGaussianGeometry B') ⊞₂ entropyFiltration A.toGaussianGeometry c)
     ((f ⊞₂ entropyFiltration A.toGaussianGeometry B') ⊞₂ entropyFiltration A.toGaussianGeometry c) (f ⊞₂ entropyFiltration A.toGaussianGeometry (pairVariables r (pairVariables B'' c)))
   have t2 := dist_triangle (f ⊞₂ entropyFiltration A.toGaussianGeometry (pairVariables r (pairVariables B'' c)))
@@ -251,7 +251,7 @@ theorem distLeB_3 {r : MixedSampleSpace → castAddSubmodule} {B'' : MixedSample
     (x ⊞₂ entropyFiltration A.toGaussianGeometry (pairVariables r (pairVariables B'' c))) (z ⊞₂ entropyFiltration A.toGaussianGeometry (pairVariables r (pairVariables B'' c)))
   have univPiFinset := dist_triangle ((y ⊞₂ entropyFiltration A.toGaussianGeometry B') ⊞₂ entropyFiltration A.toGaussianGeometry c)
     (f ⊞₂ entropyFiltration A.toGaussianGeometry (pairVariables r (pairVariables B'' c))) ((x ⊞₂ entropyFiltration A.toGaussianGeometry r) ⊞₂ entropyFiltration A.toGaussianGeometry (pairVariables B'' c))
-  have ltOfLeOfNeSubAddCancel := dist_triangle ((y ⊞₂ entropyFiltration A.toGaussianGeometry B') ⊞₂ entropyFiltration A.toGaussianGeometry c)
+  have argumentInProof_482 := dist_triangle ((y ⊞₂ entropyFiltration A.toGaussianGeometry B') ⊞₂ entropyFiltration A.toGaussianGeometry c)
     ((x ⊞₂ entropyFiltration A.toGaussianGeometry r) ⊞₂ entropyFiltration A.toGaussianGeometry (pairVariables B'' c)) (z ⊞₂ entropyFiltration A.toGaussianGeometry (pairVariables r (pairVariables B'' c)))
   rw [dist_comm] at hPrimrecGtZip
   linarith

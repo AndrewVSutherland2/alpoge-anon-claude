@@ -13,7 +13,7 @@ theorem lift (caImpl : SequenceOfBlowupsCondition.SubmoduleCharZeroCondition_2) 
       ∀ᶠ y in 𝓝 (U.x v₀), (∃ v ∈ U.Ω, U.x v = y) → ψ y ∈ U.Ω ∧ U.x (ψ y) = y := by
   let Q : MvPolynomialTotalDegreeCondition_2 μ (μ ⊕ Empty) := ⟨fun j => X - C (j.elim MvPolynomial.X Empty.elim), 1, one_ne_zero,
     fun j => by rw [leadingCoeff_X_sub_C], fun j => ⟨0, 1, by simp⟩⟩
-  have hQ : ∀ v ∈ U.Ω, SubMatrixRelEqCases U Q (U.x v) (v, Empty.elim) := fun v hvImpl =>
+  have hQ : ∀ v ∈ U.Ω, IsSolutionAt U Q (U.x v) (v, Empty.elim) := fun v hvImpl =>
     ⟨by simp [Q], hvImpl, by rintro (j | ⟨⟨⟩⟩); simp [subInProof_4, Q]⟩
   obtain ⟨σ, s1, -, s2⟩ := caImpl g μ μ Empty U Q _ _ (hQ v₀ h)
   have k : ∀ᶠ v in 𝓝 v₀, (σ (U.x v)).1 = v := by

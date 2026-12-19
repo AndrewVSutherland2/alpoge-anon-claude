@@ -77,7 +77,7 @@ theorem matrixEqBot_5 (a : 𝓞 L) (ha : a ≠ 0) (S : evalIdentity_4.W.M.Sub κ
   have hu : IsUnit (intMatrixCast ℚ (idealMemAdjoin ω (a • (1 : Matrix κ κ (𝓞 L))))).det :=
     isUnit_iff_ne_zero.mpr (TopAddEMapTheory.matrixNeZero_50 ω a ha)
   show evalIdentity_4.e κ S ⊓ SubmoduleSystem.Sub.comap _ ⊥ = ⊥
-  rw [← SubmoduleSystem.Sub.comapSubmoduleIdentity (Matrix.nonsing_inv_mul _ hu) (Matrix.mul_nonsing_inv _ hu), SubmoduleSystem.Sub.subEqBot_2,
+  rw [← SubmoduleSystem.Sub.comapIdentity (Matrix.nonsing_inv_mul _ hu) (Matrix.mul_nonsing_inv _ hu), SubmoduleSystem.Sub.subEqBot_2,
     inf_bot_eq]
 
 theorem evalIdentityIdentity_22 (hb : ∀ j, b j = (ω j : L)) (ℓ : Nat.Primes) (a a' : 𝓞 L) (ha : a ≠ 0)

@@ -78,7 +78,7 @@ theorem matrixIdentity_575 (q : h.W.M.F) (hq : IsRenamingInvariant q) (z n : h.W
     conePairing z (n ⊞₂ q) = conePairing z n + conePairing z q := by
   obtain ⟨q', -, ihInProof_2, hsum⟩ := h.xEqZero_7 q hq
   have uInProof_3 : q ⊞₂ q' = 0 := ihInProof_2
-  exact IdealIndRenameBindData.matrixBound uInProof_3 (hsum n) (hsum z)
+  exact ConePairingsCancelAt.matrixBound uInProof_3 (hsum n) (hsum z)
 
 theorem matrixIdentity_845 (n n' q q' : h.W.M.F) (hn : IsPolarToInvariants n) (hn' : IsPolarToInvariants n') (hq : IsRenamingInvariant q) (hq' : IsRenamingInvariant q') :
     conePairing (n ⊞₂ q) (n' ⊞₂ q') = conePairing n n' + conePairing q q' := by
@@ -117,12 +117,12 @@ theorem matrixConditionEqMatrix (x : h.W.M.F) : IsPolarToInvariants (h.matrixInP
     exact e.le
   have hx : x = h.matrixInProof_12 x ⊞₂ polynomialIff x := by
     have hopImpl : p' ⊞₂ polynomialIff x = 0 := by rw [boxMidIdentityEq]; exact ihInProof_2
-    have hparImpl : IdealIndRenameBindData p' (polynomialIff x) x := by
+    have hparImpl : ConePairingsCancelAt p' (polynomialIff x) x := by
       show conePairing x p' + conePairing x (polynomialIff x) = 0
       rw [add_comm]
       exact hsum x
     rw [hrc]
-    exact (IdealIndRenameBindData.equivEqZero hopImpl hparImpl).symm
+    exact (ConePairingsCancelAt.equivEqZero hopImpl hparImpl).symm
   refine ⟨hn, hx, ?_⟩
   have e := h.distIdentity_149 (h.matrixInProof_12 x) (polynomialIff x) hn (h.polynomialIff_4 x)
   rw [← hx] at e

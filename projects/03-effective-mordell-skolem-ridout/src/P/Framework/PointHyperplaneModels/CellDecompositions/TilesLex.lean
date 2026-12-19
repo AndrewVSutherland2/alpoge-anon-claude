@@ -22,25 +22,25 @@ theorem coordIff_5 {n : ℕ} (j : Fin n) {S : M.Sub (Fin n)} {y : M.W} :
   exact exists_congr fun s => and_congr_right fun _ => ⟨fun h => congrFun h (), fun h => funext fun _ => h⟩
 
 theorem submoduleSystemSub_11 (X : SaturatedFamily M) {u : M.toSubmoduleSystem.subalgebraEnd} (hu : u * u = u) (hX : ∀ e, (X.b e).DerivationIntermediateFieldCondition u.1)
-    (γ : Matrix (Fin 2) (Fin 2) K) (q : ℕ) : (X.supportMemIdeal γ q).DerivationIntermediateFieldCondition u.1 := by
+    (γ : Matrix (Fin 2) (Fin 2) K) (q : ℕ) : (X.truncComap γ q).DerivationIntermediateFieldCondition u.1 := by
   refine (SubmoduleSystem.Sub.subIff_35 hu _).1 (le_antisymm (iSup_le fun e => ?_) (sup_le inf_le_left inf_le_left))
   have st : (((X.b e).comap (symPowMatrix γ e)).map (trunc K q e)).DerivationIntermediateFieldCondition u.1 := by
     rintro _ ⟨s, hs, rfl⟩
     exact ⟨_, SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction.2 (SubmoduleSystem.arithmeticActionIdentity_32 u.1 _ s ▸ hX e _ hs), SubmoduleSystem.arithmeticActionIdentity_32 u.1 _ s⟩
-  have le : ((X.b e).comap (symPowMatrix γ e)).map (trunc K q e) ≤ X.supportMemIdeal γ q :=
+  have le : ((X.b e).comap (symPowMatrix γ e)).map (trunc K q e) ≤ X.truncComap γ q :=
     le_iSup (fun e => ((X.b e).comap (symPowMatrix γ e)).map (trunc K q e)) e
   exact ((SubmoduleSystem.Sub.subIff_35 hu _).2 st).le.trans (sup_le_sup (inf_le_inf_right _ le) (inf_le_inf_right _ le))
 
 theorem leDivIffMulLeMulCommMem (X : SaturatedFamily M) {γ : Matrix (Fin 2) (Fin 2) K} (hγ : γ.det ≠ 0) {r ρ n m : ℕ} (hρ : ρ < r)
-    (hm : r * m + ρ < n + r) {s : Fin n → M.W} (hs : s ∈ (GradedFamily.pull r (X.supportMemIdeal γ) n).1) (ixImpl : Fin m → Fin n)
-    (hix : ∀ b, (ixImpl b : ℕ) = r * b + ρ) : (fun b => s (ixImpl b)) ∈ (X.supportMemIdeal γ m).1 := by
+    (hm : r * m + ρ < n + r) {s : Fin n → M.W} (hs : s ∈ (GradedFamily.pull r (X.truncComap γ) n).1) (ixImpl : Fin m → Fin n)
+    (hix : ∀ b, (ixImpl b : ℕ) = r * b + ρ) : (fun b => s (ixImpl b)) ∈ (X.truncComap γ m).1 := by
   have hr : 0 < r := by omega
   have hL : m ≤ (n + r - 1 - ρ) / r := (Nat.le_div_iff_mul_le hr).2 (by rw [mul_comm]; omega)
   have lt : ∀ b : Fin ((n + r - 1 - ρ) / r), r * b + ρ < n := fun b => by
     have := (Nat.le_div_iff_mul_le hr).1 (Nat.succ_le_of_lt b.2)
     rw [Nat.succ_mul, mul_comm] at this
     omega
-  have h₁ := SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction.1 ((iInf_le (fun ρ : Fin r => (X.supportMemIdeal γ _).comap (comapEqValuation K r ρ n)) ⟨ρ, hρ⟩ :) hs)
+  have h₁ := SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction.1 ((iInf_le (fun ρ : Fin r => (X.truncComap γ _).comap (comapEqValuation K r ρ n)) ⟨ρ, hρ⟩ :) hs)
   rw [ArithmeticProofFramework.arithmeticActionIdentity_10 (fun b => (⟨_, lt b⟩ : Fin n)) (comapEqValuation K r ρ n) (fun _ => ite_eq_left rfl)
     fun _ _ h => ite_eq_right fun e => h (Fin.ext e)] at h₁
   rw [← X.truncIdentity hγ hL]
@@ -60,7 +60,7 @@ namespace SubalgebraEndIdemSupportIdentityData_3
 variable {F : SubalgebraEndIdemSupportIdentityData_3 M I} {x : I → ℤ}
 theorem InlCondition.stepIffAdd {c : BinaryForms.TopIntSmulSubData M} {f : I → ℤ} (hc : F.InlCondition c f) (X : SaturatedFamily M) (γ : Matrix (Fin 2) (Fin 2) K)
     (j : Fin (2 * c.R + 1)) {y : M.W} : y ∈ analyticAtIdentity (X.oneLeValuation γ c.z c.R j ⊓ c.z'.step (j - c.R)) ↔
-      ∃ s ∈ (X.supportMemIdeal γ (2 * c.R + 1)).1, (∀ i : Fin (2 * c.R + 1),
+      ∃ s ∈ (X.truncComap γ (2 * c.R + 1)).1, (∀ i : Fin (2 * c.R + 1),
         s i ∈ analyticAtIdentity (F.E {k | (c.R : ℤ) - (i : ℕ) + (if (i : ℕ) < j then 1 else 0) ≤ f k})) ∧
         F.p {k | f k = c.R - (j : ℕ)} (s j) = y := by
   have e₁ : ∀ i : Fin (2 * c.R + 1), c.z.step (c.R - i + if (i : ℕ) < j then 1 else 0) =
@@ -118,7 +118,7 @@ theorem hsSumIff {R : ℕ} {J : M.Sub (Fin (2 * R + 1))} {h : I → ℤ} (hJImpl
   simp only [map_sum, interIdentity, Set.inter_comm]
 
 theorem idealBoundTBoundLe {R : ℕ} (hx : ∀ k, |x k| ≤ R) (X : SaturatedFamily M) {γ : Matrix (Fin 2) (Fin 2) K} (hγ : γ.det ≠ 0) :
-    val (F.subInProof_91 x R (X.supportMemIdeal γ _)) ≤ X.rank := by
+    val (F.subInProof_91 x R (X.truncComap γ _)) ≤ X.rank := by
   obtain ⟨c, rfl, hc⟩ := F.idealBound_2 hx
   rw [← SaturatedFamily.swapIdentityEq hγ X c, ← F.subSubBoundEq (-x)]
   refine RealValuedLattice.strictMonotoneLe (tBound_4 fun n _ hz hz' => ?_)
@@ -143,7 +143,7 @@ theorem idealBoundTBoundLe {R : ℕ} (hx : ∀ k, |x k| ≤ R) (X : SaturatedFam
 
 theorem pullIdentity_4 {R : ℕ} (hx : ∀ k, |x k| ≤ R) (X : SaturatedFamily M) (Λ : Frobenius K) (s₀ : OnePoint K) {w : I → ℤ}
     (hw : ∀ k, 0 ≤ w k ∧ w k < Λ.q) {c : BinaryForms.TopIntSmulSubData M} (hc : F.InlCondition c fun k => Λ.q * x k + w k) :
-    (X.pull Λ).subInProof_12 (toZeroMatrix s₀) c = F.grImpl (-x) (F.grImpl w (F.subInProof_91 x R (X.supportMemIdeal (toZeroMatrix (Λ.up 1 s₀)) _))) := by
+    (X.pull Λ).subInProof_12 (toZeroMatrix s₀) c = F.grImpl (-x) (F.grImpl w (F.subInProof_91 x R (X.truncComap (toZeroMatrix (Λ.up 1 s₀)) _))) := by
   have det : ∀ s : OnePoint K, (toZeroMatrix s).det ≠ 0 := fun s => by rw [matrixEqOne_2]; exact one_ne_zero
   obtain ⟨r, hr⟩ : ∃ r, Λ.q = r + 1 := Nat.exists_eq_succ_of_ne_zero Λ.q_pos.ne'
   obtain ⟨d, hR, hd⟩ := F.idealBound_2 (f := fun k => Λ.q * x k + w k) (R := Λ.q * R + r) fun k => by
@@ -162,13 +162,13 @@ theorem pullIdentity_4 {R : ℕ} (hx : ∀ k, |x k| ≤ R) (X : SaturatedFamily 
   obtain ⟨b₀, ρ, hρ, hj⟩ : ∃ b₀ ρ : ℕ, ρ < Λ.q ∧ (j : ℕ) = Λ.q * b₀ + ρ :=
     ⟨j / Λ.q, j % Λ.q, Nat.mod_lt _ Λ.q_pos, (Nat.div_add_mod _ _).symm⟩
   obtain ⟨u, hu⟩ : ∃ u : ℤ, u = r - ρ := ⟨_, rfl⟩
-  have subMembership : ∀ b : ℕ, (d.R : ℤ) - (Λ.q * b + ρ : ℕ) = Λ.q * (R - b) + u := fun b => by rw [hR, hu]; push_cast; ring
+  have argumentInProof_508 : ∀ b : ℕ, (d.R : ℤ) - (Λ.q * b + ρ : ℕ) = Λ.q * (R - b) + u := fun b => by rw [hR, hu]; push_cast; ring
   have lex : ∀ (a v : ℤ) k, u ≤ v → v ≤ u + 1 → (Λ.q * a + v ≤ Λ.q * x k + w k ↔ a < x k ∨ a = x k ∧ v ≤ w k) :=
     fun a v k h h' => addIff_18 (by omega) (by omega) (hw k).1 (hw k).2
   have top : {k | Λ.q * x k + w k = d.R - (j : ℕ)} = {k | x k = R - b₀ ∧ w k = u} := Set.ext fun k => by
     have h₁ := lex (R - b₀) u k le_rfl (by omega)
     have h₂ := lex (R - b₀) (u + 1) k (by omega) le_rfl
-    simp only [Set.mem_ofPred_eq, hj, subMembership]
+    simp only [Set.mem_ofPred_eq, hj, argumentInProof_508]
     omega
   rw [top]
   by_cases hb : b₀ < 2 * R + 1
@@ -187,7 +187,7 @@ theorem pullIdentity_4 {R : ℕ} (hx : ∀ k, |x k| ≤ R) (X : SaturatedFamily 
     refine hALe (stepIffWIdentityLe fun k hk => (lex _ _ k (by split_ifs <;> omega) (by split_ifs <;> omega)).1 ?_) (hs' (ixImpl b))
     have e : (ixImpl b : ℕ) < j ↔ (b : ℕ) < b₀ := by
       rw [hj, add_lt_add_iff_right]; exact Nat.mul_lt_mul_left Λ.q_pos
-    simpa only [Set.mem_ofPred_eq, e, ixImpl, subMembership, add_assoc] using hk
+    simpa only [Set.mem_ofPred_eq, e, ixImpl, argumentInProof_508, add_assoc] using hk
   rw [SaturatedFamily.pullEqFam] at hs
   have hJImpl := leDivIffMulLeMulCommMem X (det _) hρ (m := 2 * R + 1) (by rw [hR]; nlinarith) hs ixImpl fun _ => rfl
   have h₁ := iffInjIsLocalHom (f := w) (n := u)

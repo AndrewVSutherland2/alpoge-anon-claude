@@ -93,12 +93,12 @@ theorem hintInProof_2 (w : PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRep
     (X : MixedSampleSpace → ZMod N) (T₀ : MixedSampleSpace → carrierInProof_13) (T₁ : MixedSampleSpace → carrierInProof_14)
     (cardInProof_129 : (Fintype.card carrierInProof_13 : ℝ) ≤ Real.exp sc.T) (cardInProof_131 : (Fintype.card carrierInProof_14 : ℝ) ≤ Real.exp sc.T)
     (hNormLeT : IsUniformLocal (fun ω => (X ω, T₀ ω, T₁ ω)))
-    {AlgebraicNumbersImpl : σ₀ ⊕ σ₁ → ℕ} [∀ β, NeZero (AlgebraicNumbersImpl β)] (U : ∀ β, MixedSampleSpace → ZMod (AlgebraicNumbersImpl β))
+    {argumentInProof_130 : σ₀ ⊕ σ₁ → ℕ} [∀ β, NeZero (argumentInProof_130 β)] (U : ∀ β, MixedSampleSpace → ZMod (argumentInProof_130 β))
     (hU : ∀ β, IsUniformLocal (U β)) (hU₀ : ∀ a, IsDeterminedBy (U (.inl a)) T₀) (hU₁ : ∀ b, IsDeterminedBy (U (.inr b)) T₁)
-    (hQb : ∀ β, sc.Y ^ sc.n * (g.β * sc.T) ^ (2000 * (algebraMapInProof + 100)) ≤ AlgebraicNumbersImpl β ∧ (AlgebraicNumbersImpl β : ℝ) ≤ Real.exp sc.T)
+    (hQb : ∀ β, sc.Y ^ sc.n * (g.β * sc.T) ^ (2000 * (algebraMapInProof + 100)) ≤ argumentInProof_130 β ∧ (argumentInProof_130 β : ℝ) ≤ Real.exp sc.T)
     (submoduleZMod_129 : ∀ P ∈ sc.ω.S, ∃ E : σ₀ ⊕ σ₁ → MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), IsUniformLocal (fun ω β => E β ω) ∧
       ∀ β, eventProbability (fun ω => E β ω ≠ submoduleInProof_2 _ (lieLeNorm (U β)) ω) ≤ sc.τ / 4)
-    (algebraicNumbersInr : (AlgebraicNumbersImpl (.inr j) : ℝ) * sc.T ^ (2000 * (algebraMapInProof + 100)) ≤ N) (hN : (N : ℝ) ≤ Real.exp sc.T)
+    (algebraicNumbersInr : (argumentInProof_130 (.inr j) : ℝ) * sc.T ^ (2000 * (algebraMapInProof + 100)) ≤ N) (hN : (N : ℝ) ≤ Real.exp sc.T)
     {k : ℕ} (hk : k = ⌈sc.T ^ 60⌉₊) (c : Fin k → ℤ) (hc : Function.Injective c)
     (hcrImpl : ∀ v, 1 ≤ c v ∧ c v ≤ k + 2) (ul : ZMod (q₀ : ℕ) → ℤ)
     (hul : ∀ v, ((ul v : ℤ) : ZMod (q₀ : ℕ)) = v ∧ (k : ℤ) + 2 < ul v ∧ ul v ≤ k + 2 + (q₀ : ℕ))
@@ -133,23 +133,23 @@ theorem hintInProof_2 (w : PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRep
   have hPosOfNeZeroIdentity_3 : (0 : ℝ) < ((q₀ : ℕ) : ℝ) := by exact_mod_cast q₀.2.pos
   have kInProof : 0 ≤ hi / lo := div_nonneg (by linarith) hLoNonneg_2.le
   have realInProof_71 : hi / lo ≤ sc.T := (qBound_9 hT0Impl hPosOfNeZeroIdentity_3.le infinitePlaceInProof_41).trans hq₀
-  have hAlgebraicNumbersEqPosOfNeZero : (0 : ℝ) < AlgebraicNumbersImpl (.inr j) := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne _)
-  have htWImpl := LeOfPowLePowLeftInvAntiTheory.algebraicNumbersLePow_2 (T := sc.T) (e := sc.e) (τ := sc.τ) (AlgebraicNumbersImpl := AlgebraicNumbersImpl (.inr j)) (submoduleInProof_35 := N) (k := k)
+  have hAlgebraicNumbersEqPosOfNeZero : (0 : ℝ) < argumentInProof_130 (.inr j) := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne _)
+  have htWImpl := LeOfPowLePowLeftInvAntiTheory.algebraicNumbersLePow_2 (T := sc.T) (e := sc.e) (τ := sc.τ) (argumentInProof_130 := argumentInProof_130 (.inr j)) (submoduleInProof_35 := N) (k := k)
     (q := ((q₀ : ℕ) : ℝ)) hT hAlgebraMapIdentity_125 sc.valuePos he sc.hPowBound_2 (by positivity) realInProof_83 hPosOfNeZeroIdentity_3.le hq₀ hAlgebraicNumbersEqPosOfNeZero algebraicNumbersInr
   have inlInr : (0 : ℝ) < N := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne N)
-  have hAlgebraicNumbersIdentity_4 : 0 ≤ ((k : ℝ) + 2 + ((q₀ : ℕ) : ℝ)) * AlgebraicNumbersImpl (.inr j) / N := by positivity
+  have hAlgebraicNumbersIdentity_4 : 0 ≤ ((k : ℝ) + 2 + ((q₀ : ℕ) : ℝ)) * argumentInProof_130 (.inr j) / N := by positivity
   have inlInProof_57 : 0 ≤ sc.τ / 4 := by have := sc.valuePos_2; positivity
   have hLe_10 : sc.τ / 4 ≤ (sc.T ^ 900)⁻¹ := by linarith only [htWImpl, hAlgebraicNumbersIdentity_4]
-  have hAlgebraicNumbersIdentity_5 : ((k : ℝ) + 2 + ((q₀ : ℕ) : ℝ)) * AlgebraicNumbersImpl (.inr j) / N ≤ (sc.T ^ 900)⁻¹ := by linarith only [htWImpl, inlInProof_57]
+  have hAlgebraicNumbersIdentity_5 : ((k : ℝ) + 2 + ((q₀ : ℕ) : ℝ)) * argumentInProof_130 (.inr j) / N ≤ (sc.T ^ 900)⁻¹ := by linarith only [htWImpl, inlInProof_57]
   obtain ⟨hErrLePow, hCardBound_5⟩ := LeOfPowLePowLeftInvAntiTheory.matrixCardLeCard (card := Fintype.card (Option (σ₀ ⊕ σ₁))) (k := k) hT hPowEqLeTrans_34 realInProof_83
     hcard (by positivity) le_rfl
   have hHint : ∀ P ∈ sc.ω.S, sc.lo ≤ (P : ℝ) := fun P hP => (sc.existsComputableEffectiveCase P hP).1
   have hn : ∀ P ∈ sc.ω.S, sc.n * Real.log P ≤ sc.T := by
     intro P hP
     have naturalInProof_35 : (7 : ℝ) ≤ (P : ℕ) := by exact_mod_cast sc.ω.naturalInProof P hP
-    have differentiableOnEqExp : Real.log P ≤ Real.log sc.Y := Real.log_le_log (by linarith only [naturalInProof_35]) (sc.existsComputableEffectiveCase P hP).2
+    have argumentInProof_397 : Real.log P ≤ Real.log sc.Y := Real.log_le_log (by linarith only [naturalInProof_35]) (sc.existsComputableEffectiveCase P hP).2
     have hn0Impl : (0 : ℝ) ≤ sc.n := Nat.cast_nonneg _
-    exact mulLeT_2 hn0Impl differentiableOnEqExp sc.hLogLeT
+    exact mulLeT_2 hn0Impl argumentInProof_397 sc.hLogLeT
   have hBaseIdentity_4 : 1 < g.β * sc.T := oneLtMul hAddBound_15 hT
   have hK' : g.β * Real.exp (g.K * g.η) < sc.lo := by
     have h1 : g.β * Real.exp (g.K * g.η) ≤ g.β * sc.T := mul_le_mul_of_nonneg_left hexpImpl filterInProof_54.le
@@ -178,7 +178,7 @@ theorem hintInProof_2 (w : PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRep
     intro α
     cases α with
     | none => exact Loc.comp hXLeExp.1 (fun z : ZMod N => ((z.val : ℕ) : ℤ))
-    | some β => exact Loc.comp (hU β).1 (fun z : ZMod (AlgebraicNumbersImpl β) => ((z.val : ℕ) : ℤ))
+    | some β => exact Loc.comp (hU β).1 (fun z : ZMod (argumentInProof_130 β) => ((z.val : ℕ) : ℤ))
   have locInl : ∀ a, IsDeterminedBy (V (some (.inl a))) T₀ := by
     intro a ω ω' h
     show (((U (.inl a) ω).val : ℕ) : ℤ) = (((U (.inl a) ω').val : ℕ) : ℤ)
@@ -196,11 +196,11 @@ theorem hintInProof_2 (w : PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRep
         show ul v * (((U (.inr j) ω).val : ℕ) : ℤ) = ul v * (((U (.inr j) ω').val : ℕ) : ℤ)
         rw [hU₁ j ω ω' h1])
     have hm : ∀ ω, |((ul v * V (some (.inr j)) ω : ℤ) : ℝ)| ≤
-        ((k : ℝ) + 2 + ((q₀ : ℕ) : ℝ)) * AlgebraicNumbersImpl (.inr j) := by
+        ((k : ℝ) + 2 + ((q₀ : ℕ) : ℝ)) * argumentInProof_130 (.inr j) := by
       intro ω
       have hu1 := (hul v).2.1
       have hu2 := (hul v).2.2
-      have hvalImpl : (((U (.inr j) ω).val : ℕ) : ℝ) ≤ AlgebraicNumbersImpl (.inr j) := by exact_mod_cast (ZMod.val_lt _).le
+      have hvalImpl : (((U (.inr j) ω).val : ℕ) : ℝ) ≤ argumentInProof_130 (.inr j) := by exact_mod_cast (ZMod.val_lt _).le
       have gMemMvPolynomial : (0 : ℝ) ≤ (ul v : ℝ) := by
         have : (0 : ℤ) ≤ ul v := by omega
         exact_mod_cast this
@@ -267,7 +267,7 @@ theorem hintInProof_2 (w : PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRep
     (hT := hT) (hn := hn) (hcard := hcard) (hb := hbSImpl) (hMatrixBound_4 := hMatrixBound_4) (hMatrixBound_2 := realInProof_117) (he₁ := he₁)
     (hMatrixLeR := hMatrixLeR) (hsupp := hFinitePlaceIdentity_7) (realInProof_4 := hHint) (hint := hint') (hk := hk3) (hMatrixBound := hMatrixBound_10)
     (hlo := hAddBound_15.trans hLoBound_3) (hlh := hLoLeHi_2) (hhi := hhi) (hV := locInProof_65) (submoduleZMod_7 := submoduleZMod_7) (hτ := inlInProof_57)
-    (hLe_10 := hLe_10) (hCardBound_5 := hCardBound_5) (hc := hc) (differentiableOnEqExp := logInProof_162) (hInjectiveGt := hInjectiveGt) (hg := hCastSuccIdentity) (hR := hR)
+    (hLe_10 := hLe_10) (hCardBound_5 := hCardBound_5) (hc := hc) (argumentInProof_397 := logInProof_162) (hInjectiveGt := hInjectiveGt) (hg := hCastSuccIdentity) (hR := hR)
     (hfin := hfin) (hD := hD) (hlab := hlab) (hε := hε) (hΛ := hENNRealGt.2.1) (X := X) (T₀ := T₀) (T₁ := T₁)
     (hNormLeT := hNormLeT) (hN := hN) (cardInProof_129 := cardInProof_129) (cardInProof_131 := cardInProof_131) (hEqInProof_39 := rfl) (locInl := locInl) (hV₁ := hV₁) (P := q₀)
     (ul := ul) (hul := fun v => (hul v).1) (logInProof_173 := logInProof_172) (hNeInProof_13 := hNeInProof_13) (hv' := hv') (hInrGt_2 := hInrGt_2)

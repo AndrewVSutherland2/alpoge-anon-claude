@@ -62,7 +62,7 @@ theorem unfoldExactsEq (P) {S : Subgroup mixedRenamingGroup} {N : ℕ} (θ : Fin
 
 private theorem powBoundInProof_183 {l R N : ℝ} {c : ℕ} (hl : 3 ≤ l) (h0 : 0 ≤ R) (hR : R ≤ l ^ c)
     (hN : l ^ (5 * c + 1) ≤ N) : 3 * (R ^ 2 / N) / l⁻¹ ^ c ≤ (l⁻¹ ^ c) ^ 2 := by
-  have hAlgebraMapNeZero : 0 < l := by linarith
+  have argumentInProof_405 : 0 < l := by linarith
   have inlInr : 0 < N := lt_of_lt_of_le (by positivity) hN
   calc 3 * (R ^ 2 / N) / l⁻¹ ^ c ≤ l * ((l ^ c) ^ 2 / l ^ (5 * c + 1)) / l⁻¹ ^ c := by gcongr
     _ = (l⁻¹ ^ c) ^ 2 := by
@@ -99,7 +99,7 @@ theorem bLeIsRat_2 (hA : NumberFieldAlgebraMapCondition d C) (h₀ : 10 ≤ C₀
   have rat : ∀ i < N, IsRat d (liftInProof_7 θ v i) R B := fun i hi => by
     rw [liftInProof_7, dite_eq_left hi]
     exact hvImpl.g hA _
-  obtain ⟨w, hw, isOpenMemTarget, hMeanRat⟩ := mean _ N R B hN rat up (hR.trans (pow_le_pow_right₀ h1 (by omega))) hB
+  obtain ⟨w, hw, argumentInProof_479, hMeanRat⟩ := mean _ N R B hN rat up (hR.trans (pow_le_pow_right₀ h1 (by omega))) hB
   refine ⟨w, hw, ?_, (hMeanRat.depGt hPMembership_2).mono (by linarith) fun p ⟨h₁, h₂⟩ => ?_⟩
   · have : dist (spanToList (liftInProof_7 θ v) N) (projInProof S v) ≤ s.tiImpl c :=
       (sq_le_sq₀ dist_nonneg (pos c).le).1 (hθ.trans ((le_div_self (by positivity) (pos c) hOneBound_28).trans small))

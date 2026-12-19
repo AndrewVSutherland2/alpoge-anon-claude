@@ -44,7 +44,7 @@ theorem lamIdentity_28 (w : ZeroFreeHalfPlane.PairMemDomUpperData) {Γ Γ' : Typ
     have hValueNonneg : (0 : ℝ) < (G ^ 4)⁻¹ := by positivity
     have hδ1 : (G ^ 4)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ (one_le_pow₀ (by nlinarith))
     obtain ⟨y, hy, hd, -⟩ := isRatLePrimes  w.bGt hL (σ := 2 * T) (δ := (G ^ 4)⁻¹) (by linarith) hValueNonneg hδ1 hHp
-    have differentiableOnEqExp : Real.log (2 * T /  (G ^ 4)⁻¹) ≤ 10 * s := by
+    have argumentInProof_397 : Real.log (2 * T /  (G ^ 4)⁻¹) ≤ 10 * s := by
       rw [div_inv_eq_mul]
       have h1 : Real.log (2 * T *     G ^ 4) ≤ Real.log (G ^ 5) :=
         Real.log_le_log (by positivity) (by rw [pow_succ' G 4]; exact mul_le_mul_of_nonneg_right hIndepGt (by positivity))
@@ -55,7 +55,7 @@ theorem lamIdentity_28 (w : ZeroFreeHalfPlane.PairMemDomUpperData) {Γ Γ' : Typ
     have hR : 20 * (2 * T) * (1 +     Real.log (2 * T / (G ^ 4)⁻¹)) ≤ G / 2 := by
       have coefficientNormInProof : 0 ≤ 40 * T := by linarith
       have h1 : 20 * (2 * T) * (1     + Real.log (2 * T / (G ^ 4)⁻¹)) ≤ 40 * T * (1 + 10 * s) := by
-        have := mul_le_mul_of_nonneg_left (add_le_add_left differentiableOnEqExp 1) coefficientNormInProof
+        have := mul_le_mul_of_nonneg_left (add_le_add_left argumentInProof_397 1) coefficientNormInProof
         linarith
       have hs1 : 1 ≤ s := by nlinarith
       have h2 : 40 * T * (1 + 10 *    s) ≤ s ^ 2 / 2 := by nlinarith

@@ -48,7 +48,7 @@ theorem matrixLeCard [DecidableEq ι] {X : A.M.Sub (ι ⊕ ι')} (hX : A.IsStepG
   FromColsCardSumTheory.matrixLeCard d hX
 variable {S₀ : A.M.Sub ι} {t : Matrix Unit ι ℚ} {U U' : A.M.Sub Unit}
 theorem botEqZero_2 (h₀ : A.IsStepGenerated S₀) : d.supportGtLog S₀ t ⊥ = 0 :=
-  d.valueEqZero_62 (FromColsCardSumTheory.comapSubmodule_10 h₀ subInProof_21) (eq_bot_iff.2 (SubmoduleSystem.Sub.comapSubmoduleIff.2
+  d.valueEqZero_62 (FromColsCardSumTheory.comapSubmodule_10 h₀ subInProof_21) (eq_bot_iff.2 (SubmoduleSystem.Sub.comapIff.2
     inf_le_right))
 theorem topIdentity_25 : d.supportGtLog S₀ t ⊤ = d.rationalMapDegreeDefect S₀ t := by
   simp [supportGtLog]

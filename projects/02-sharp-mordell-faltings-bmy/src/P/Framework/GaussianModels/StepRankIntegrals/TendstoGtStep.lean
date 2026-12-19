@@ -54,13 +54,13 @@ theorem tendstoGtStep_9 {b : ℝ} (cont : ContinuousAt (fun c => val (y.step c))
   rw [← add_zero 0]
   refine Tendsto.add (tendsto_order.2 ⟨fun ε hε => .of_forall fun _ => hε.trans_le (relNonneg _ _), fun ε hε => ?_⟩)
     (tendsto_order.2 ⟨fun ε hε => .of_forall fun _ => hε.trans_le (relNonneg _ _), fun ε hε => ?_⟩)
-  · obtain ⟨c, isOpenMemTarget, lt⟩ := (((cont.eventually (gt_mem_nhds (lt_add_of_pos_right _ hε))).filter_mono
+  · obtain ⟨c, argumentInProof_479, lt⟩ := (((cont.eventually (gt_mem_nhds (lt_add_of_pos_right _ hε))).filter_mono
       nhdsWithin_le_nhds).and (self_mem_nhdsWithin (s := Iio b))).exists
-    filter_upwards [(tendstoGtRel_4 hm h lt).1.eventually_lt_const (sub_pos.2 isOpenMemTarget)] with i hi
+    filter_upwards [(tendstoGtRel_4 hm h lt).1.eventually_lt_const (sub_pos.2 argumentInProof_479)] with i hi
     linarith [relBound_2 ((x i).step b) (y.step c) (y.step b), drop (le_of_lt lt)]
-  · obtain ⟨c, isOpenMemTarget, lt⟩ := (((cont.eventually (lt_mem_nhds (sub_lt_self _ hε))).filter_mono
+  · obtain ⟨c, argumentInProof_479, lt⟩ := (((cont.eventually (lt_mem_nhds (sub_lt_self _ hε))).filter_mono
       nhdsWithin_le_nhds).and (self_mem_nhdsWithin (s := Ioi b))).exists
-    filter_upwards [(tendstoGtRel_4 hm h lt).2.eventually_lt_const (sub_pos.2 isOpenMemTarget)] with i hi
+    filter_upwards [(tendstoGtRel_4 hm h lt).2.eventually_lt_const (sub_pos.2 argumentInProof_479)] with i hi
     linarith [relBound_2 (y.step b) (y.step c) ((x i).step b), drop (le_of_lt lt)]
 
 end L2Filtration

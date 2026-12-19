@@ -1,5 +1,5 @@
 import P.CanonicalClassInequality.LatticeChernInequality.Count
-import P.CanonicalClassInequality.LatticeChernInequality.StatementEqProofType
+import P.CanonicalClassInequality.LatticeChernInequality.Congr
 import P.CurvesOverFunctionFields.AutomorphismAge.EtaleCoordinatesRing
 
 noncomputable section

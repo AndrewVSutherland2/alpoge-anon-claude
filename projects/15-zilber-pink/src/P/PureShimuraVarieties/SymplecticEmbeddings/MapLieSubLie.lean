@@ -3,7 +3,7 @@ import P.PureShimuraVarieties.SymplecticEmbeddings.DerivedSeriesToEnd
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl.X
+namespace PureShimura.MatrixLieAlgebras.X
 open LieAlgebra LieModule Module
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {𝔤 𝔲 V : Type} [LieRing 𝔤] [LieAlgebra ℂ 𝔤] [LieRing 𝔲] [LieAlgebra ℂ 𝔲] [AddCommGroup V] [Module ℂ V]
@@ -183,7 +183,7 @@ theorem killingFormEqZero_2 (h : ∀ x ∈ 𝔥, ⁅f x, a⁆ = 0) (e : σ a = -
       (fun c x y x' y' a b => by simp [a, b]) k (fun y e => singleMembership (by simpa using e)) (fun x m => (t2 x m).symm) l))
   have z0 : ∀ y : 𝔤, y = -y → y = 0 := fun y e =>
     (smul_eq_zero.1 ((two_smul ℂ y).trans (eq_neg_iff_add_eq_zero.1 e))).resolve_left two_ne_zero
-  have ltOfLeOfNeSubAddCancel : ∀ y, τ y = -y → σ y = y → ∀ w, ⁅f w, y⁆ = 0 := fun y a b w => by
+  have argumentInProof_482 : ∀ y, τ y = -y → σ y = y → ∀ w, ⁅f w, y⁆ = 0 := fun y a b w => by
     obtain ⟨u, k⟩ := s2 y b
     have := congrArg τ (k w)
     rw [τ.map_lie, map_sub, univPiFinset, univPiFinset, a, map_zero, ← k w, sub_lie, sub_lie, sub_left_inj, neg_lie] at this
@@ -197,10 +197,10 @@ theorem killingFormEqZero_2 (h : ∀ x ∈ 𝔥, ⁅f x, a⁆ = 0) (e : σ a = -
     simp only [add_lie, sub_lie, lie_add, lie_sub, lie_zero, sub_zero, sub_eq_zero] at a1 a2
     exact z0 _ (eq_neg_of_add_eq_zero_left (by rwa [← a2] at a1))⟩ : LieIdeal ℂ 𝔤)
   · refine n ((map_eq_zero_iff f singleMembership).1 (b.le ((Submodule.mem_iInf _).2 fun y => (Submodule.mem_iInf _).2 fun l : τ y = -y => ?_)))
-    have a1 := ltOfLeOfNeSubAddCancel (y + σ y) (by simp [t3Impl, l, add_comm]) (by simp [s0, add_comm]) x
+    have a1 := argumentInProof_482 (y + σ y) (by simp [t3Impl, l, add_comm]) (by simp [s0, add_comm]) x
     have g : τ (y - σ y) = -(y - σ y) := by simp [t3Impl, l]; abel
     have a2 := t1 ⁅f x, y - σ y⁆ (by
-      rw [leibniz_lie, ← lie_skew a, h x m, ltOfLeOfNeSubAddCancel ⁅a, y - σ y⁆ (by rw [τ.map_lie, t1 a (lie_self a), g, lie_neg])
+      rw [leibniz_lie, ← lie_skew a, h x m, argumentInProof_482 ⁅a, y - σ y⁆ (by rw [τ.map_lie, t1 a (lie_self a), g, lie_neg])
         (by rw [σ.map_lie, e, map_sub, s0, neg_lie, ← lie_neg, neg_sub])]; simp)
     rw [τ.map_lie, univPiFinset, g, lie_neg] at a2
     have a3 := z0 _ a2.symm
@@ -233,4 +233,4 @@ theorem sym [IsKilling ℂ 𝔥] (h : ∀ x ∈ 𝔥, ⁅f x, a⁆ = 0) (w : �
     rwa [sub_lie, ← lie_skew a, h y k, neg_zero, zero_sub, neg_eq_zero, ← f.map_lie] at this), map_zero, sub_zero] at o
   rw [← lie_skew, o, neg_zero]
 
-end PureShimura.BinaryPolynomialImpl.X
+end PureShimura.MatrixLieAlgebras.X

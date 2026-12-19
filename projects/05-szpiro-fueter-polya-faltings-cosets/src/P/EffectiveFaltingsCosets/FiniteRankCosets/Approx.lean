@@ -356,9 +356,9 @@ theorem ValuationSubringEtaleCoordinatesMv.ptsLeEval {S : UltrafilterTendstoTend
   have hXs : ∀ i, R.MatrixDerivationCondition (X i) := fun i => (EtaleCoordinates.MatrixDerivationCondition.valuationLeSize _ hw _).1
   have hAddIdentity_137 : ∀ i, X (i + 1) = p • X i := fun i => by
     simp only [hAlgebraMapEqEval, pow_succ, smul_smul, mul_comm]
-  have hArithmeticCarrier : ∀ i, ∀ τ ∈ I, S.arithmeticActionImpl τ (X i) - X i ∈ R.S₀ := fun i τ hSiegelEqBy => by
+  have hArithmeticCarrier : ∀ i, ∀ τ ∈ I, S.arithmeticActionImpl τ (X i) - X i ∈ R.S₀ := fun i τ argumentInProof_350 => by
     simp only [hAlgebraMapEqEval, map_nsmul, ← nsmul_sub]
-    exact R.S₀.nsmul_mem (hτ τ hSiegelEqBy) _
+    exact R.S₀.nsmul_mem (hτ τ argumentInProof_350) _
   obtain ⟨t, ht⟩ : p ^ a ∣ R.n ^ (p ^ a).totient - 1 :=
     (Nat.modEq_iff_dvd' (Nat.one_le_iff_ne_zero.2 (pow_ne_zero _ R.n_ne_zero))).1
       (Nat.ModEq.pow_totient (Nat.Coprime.pow_right a

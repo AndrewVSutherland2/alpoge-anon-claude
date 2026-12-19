@@ -20,7 +20,7 @@ def inlInr_16 (k : ℕ) : Option (Fin k ⊕ Fin (L.n - k)) → ℕ
   | some (.inl a) => a
   | some (.inr b) => k + 1 + b
 
-def truncInlInr {g : TendstoFinsetSumCondition} {Lp : ℕ} (t : TowerConstantsImpl g Lp) (k : ℕ) : Option (Fin k ⊕ Fin (L.n - k)) → ℕ → ℝ → ℝ≥0 :=
+def truncInlInr {g : TendstoFinsetSumCondition} {Lp : ℕ} (t : AntitoneWindowProfile g Lp) (k : ℕ) : Option (Fin k ⊕ Fin (L.n - k)) → ℕ → ℝ → ℝ≥0 :=
   fun α => (t.trunc (L.n - L.inlInr_16 k α)).of_applyInProof
 
 def submoduleInProof_266 (k : ℕ) (v : MixedSampleSpace → ℤ) : Option (Fin k ⊕ Fin (L.n - k)) → MixedSampleSpace → ℤ :=
@@ -46,7 +46,7 @@ private theorem submoduleEqElim_7 {c : ℤ} (hc : c = 0 ∨ c = 1) (k : ℕ) (hk
   · exact (ZeroHomSizeLeTheory.submoduleIdentity_16 L hc k hk (.inl a)).symm
   · exact (ZeroHomSizeLeTheory.submoduleIdentity_16 L hc k hk (.inr b)).symm
 
-theorem submoduleIdentity_26 (hR : PrimesCardCondition) : ∃ c : ℕ, ∀ (w : PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition) (Lp : ℕ) (t : TowerConstantsImpl g Lp)
+theorem submoduleIdentity_26 (hR : PrimesCardCondition) : ∃ c : ℕ, ∀ (w : PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition) (Lp : ℕ) (t : AntitoneWindowProfile g Lp)
     (L : PrimesSubmoduleZModTopData) (G₀ e₀ ε₀ : ℝ), L.SignIdentityWittVectorCondition c sc g t G₀ e₀ ε₀ → ∀ k < L.n,
     (∀ x x' : w.A.M.F, w.SubmoduleZModCondition sc (L.truncInlInr t k) (L.submoduleInProof_266 k (lieLeNorm (L.X k))) x →
       w.SubmoduleZModCondition sc (L.truncInlInr t k) (L.submoduleInProof_266 k (L.factorialBound k)) x' →

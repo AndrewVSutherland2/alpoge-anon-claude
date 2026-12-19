@@ -144,12 +144,12 @@ private lemma qExpansionEqPowerSeries_3 {A : Subring ℂ} {k : ℕ}
       FunLike.coe_smul, ModularForm.qExpansion_smul one_pos one_mem_strictPeriods_SL]
     simp only [E, coe_mcast, ModularForm.qExpansion_pow one_pos one_mem_strictPeriods_SL]
   have hE0 : (qExpansion 1 E₄).coeff 0 = 1 := E_qExpansion_coeff_zero _ ⟨2, rfl⟩
-  have rEqZero : (qExpansion 1 f).coeff 0 = 0 := by
+  have argumentInProof_438 : (qExpansion 1 f).coeff 0 = 0 := by
     rw [hfq, map_sub, PowerSeries.coeff_smul, PowerSeries.coeff_zero_eq_constantCoeff, map_pow,
       ← PowerSeries.coeff_zero_eq_constantCoeff, hE0, one_pow, smul_eq_mul, mul_one, hc, sub_self]
-  set h := CuspForm.discriminantEquiv (toCuspForm f rEqZero)
+  set h := CuspForm.discriminantEquiv (toCuspForm f argumentInProof_438)
   have hQExpansionEqPowerSeries_2 : qExpansion 1 f = PowerSeries.X * (powerSeries_58 * qExpansion 1 h) := by
-    rw [qExpansion_eq_qExpansion_discriminant_mul f rEqZero, ← mul_assoc, powerSeriesEqQExpansion]
+    rw [qExpansion_eq_qExpansion_discriminant_mul f argumentInProof_438, ← mul_assoc, powerSeriesEqQExpansion]
   have hfA : qExpansion 1 f ∈ subringMvPolynomial_5 A := by
     refine coeffIff_23.2 fun i => ?_
     rw [hfq, map_sub, PowerSeries.coeff_smul, smul_eq_mul]
@@ -166,7 +166,7 @@ private lemma qExpansionEqPowerSeries_3 {A : Subring ℂ} {k : ℕ}
     rw [hh]
     exact mul_mem hAlgebraMapMemA hSA
   · have hτ : ModularForm.discriminant τ * h τ = f τ :=
-      discriminant_mul_discriminantEquiv_apply (toCuspForm f rEqZero) τ
+      discriminant_mul_discriminantEquiv_apply (toCuspForm f argumentInProof_438) τ
     have hfτ : f τ = g τ - c * E₄ τ ^ (3 * k) := by
       simp only [hf, E, sub_apply, _root_.smul_apply, coe_mcast, ModularForm.coe_pow,
         Pi.pow_apply, smul_eq_mul]

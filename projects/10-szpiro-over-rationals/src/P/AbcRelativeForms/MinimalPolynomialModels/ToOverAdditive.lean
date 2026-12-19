@@ -12,7 +12,7 @@ theorem toOverAdditive : FilterConditionCondition_5 := by
   have mon : ∀ y : integralClosureIntermediateField s, (minpoly (mvPolynomialFractionRing_2 s) y).Monic := fun y => minpoly.monic (integralClosure.isIntegral y)
   obtain ⟨L, fin, overSpec, card, root, emb⟩ := hS F ((minpoly (mvPolynomialFractionRing_2 s) 𝔽.Θ).map (aeval t).toRingHom)
     ((mon _).map _).ne_zero
-  have existsNumberFieldFinrank : NumberField L := { to_charZero := inferInstance, to_finiteDimensional := fin }
+  have argumentInProof_468 : NumberField L := { to_charZero := inferInstance, to_finiteDimensional := fin }
   obtain ⟨χ₀, hχ₀⟩ : ∃ χ₀ : mvPolynomialFractionRing_2 s →+* ℂ, χ₀ = 𝔽.χ.comp derivationInProof_4 := ⟨_, rfl⟩
   have eQImpl : (algebraMap ℚ ℂ).comp (aeval t).toRingHom = χ₀ :=
     MvPolynomial.ringHom_ext (fun a => by rw [eq_intCast, map_intCast, map_intCast]) fun i => by
@@ -30,8 +30,8 @@ theorem toOverAdditive : FilterConditionCondition_5 := by
     rw [Polynomial.aeval_def, Polynomial.hom_eval₂, hχ₀]
   have algebraMapEqZero_3 : ∀ z : ℂ, (minpoly (mvPolynomialFractionRing_2 s) 𝔽.Θ).eval₂ χ₀ z = 0 → ∃ y : L, algebraMap L ℂ y = z := fun z hz =>
     ⟨⟨z, root z (by rwa [Polynomial.aeval_def, Polynomial.eval₂_map, eQImpl])⟩, rfl⟩
-  have finsuppStrictBound : (minpoly (mvPolynomialFractionRing_2 s) 𝔽.Θ).eval₂ χ₀ (𝔽.χ 𝔽.Θ) = 0 := by rw [← hPolynomialEqEval_2, minpoly.aeval, map_zero]
-  obtain ⟨ϑ, hValuePos_4⟩ := algebraMapEqZero_3 _ finsuppStrictBound
+  have argumentInProof_399 : (minpoly (mvPolynomialFractionRing_2 s) 𝔽.Θ).eval₂ χ₀ (𝔽.χ 𝔽.Θ) = 0 := by rw [← hPolynomialEqEval_2, minpoly.aeval, map_zero]
+  obtain ⟨ϑ, hValuePos_4⟩ := algebraMapEqZero_3 _ argumentInProof_399
   have matrixLog_2 : aeval t R.dl ≠ 0 := ne_zero_of_dvd_ne_zero hδ (map_dvd _ R.ne.2)
   have ne : ∀ {P : mvPolynomialFractionRing_2 s}, aeval t P ≠ 0 → χ₀ P ≠ 0 := fun h => eQImpl ▸ (map_ne_zero (algebraMap ℚ ℂ)).2 h
   have hAlgebraMapEqDFunLike : algebraMap L ℂ (aeval (fun i => (t i : L)) R.dl) = χ₀ R.dl := DFunLike.congr_fun eL _
@@ -39,7 +39,7 @@ theorem toOverAdditive : FilterConditionCondition_5 := by
   have sep := R.sep 𝔽.χ (by have := ne hδ; rwa [hχ₀] at this)
   rw [← hχ₀] at sep
   have hMinpolyIdentity_7 : (minpoly (mvPolynomialFractionRing_2 s) 𝔽.Θ).eval₂ (aeval fun i => (t i : L)).toRingHom ϑ = 0 :=
-    inj (by rw [laurentPolynomial, hValuePos_4, finsuppStrictBound, map_zero])
+    inj (by rw [laurentPolynomial, hValuePos_4, argumentInProof_399, map_zero])
   have val : ∀ φ, aeval (fun i => (t i : L)) R.dl * 𝓜.val Empty.elim t ϑ φ =
       (R.el φ).eval₂ (aeval fun i => (t i : L)).toRingHom ϑ := fun φ => by
     rw [ModelInProof.val, hP.el, hP.dl, emptyEqEval, emptyEqAeval, mul_div_cancel₀ _ matrixIdentityToLieHom]
@@ -63,7 +63,7 @@ theorem toOverAdditive : FilterConditionCondition_5 := by
       invFun := fun τ => L.val.comp τ
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl }
-  refine ⟨L, inferInstance, existsNumberFieldFinrank, overSpec, σ.trans e, ϑ, Γ, ⟨hH, ?_, fun φ => ?_, ?_, ⟨?_, fun φ => ?_⟩, ?_⟩, hΓ, hvImpl,
+  refine ⟨L, inferInstance, argumentInProof_468, overSpec, σ.trans e, ϑ, Γ, ⟨hH, ?_, fun φ => ?_, ?_, ⟨?_, fun φ => ?_⟩, ?_⟩, hΓ, hvImpl,
     fun i => inj ?_, IsPrimitiveRoot.of_map_of_injective (f := algebraMap L ℂ) ?_ inj⟩
   · rwa [hP.dl, emptyEqAeval]
   · rw [hP.mp, Polynomial.map_map, emptyEqAeval_2, ← Polynomial.separable_map (algebraMap ℚ ℂ), Polynomial.map_map, eQImpl]

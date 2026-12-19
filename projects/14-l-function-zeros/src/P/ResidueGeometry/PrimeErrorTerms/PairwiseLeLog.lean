@@ -87,7 +87,7 @@ theorem pairwiseEqK {α : Type*} [DecidableEq α] (S : Finset α) {m k : ℕ} (h
     rw [card_image_of_injective _ fun j j' hjj' => (Prod.mk.inj (hg hjj')).2, card_univ, Fintype.card_fin]
 
 theorem pairwiseLeLog (S : Finset ℕ) (hS : ∀ P ∈ S, P.Prime) {T L : ℝ} (hT : 0 ≤ T) (hL : 0 ≤ L)
-    (differentiableOnEqExp : ∀ P ∈ S, Real.log P ≤ L) (m : ℕ) (hcard : m * (2 * T + 1) ≤ S.card) :
+    (argumentInProof_397 : ∀ P ∈ S, Real.log P ≤ L) (m : ℕ) (hcard : m * (2 * T + 1) ≤ S.card) :
     ∃ B : Fin m → Finset ℕ, (∀ b, B b ⊆ S) ∧ (Pairwise fun b b' => Disjoint (B b) (B b')) ∧
       ∀ b, T - L ≤ Real.log (∏ P ∈ B b, P : ℕ) ∧ Real.log (∏ P ∈ B b, P : ℕ) ≤ T := by
   set k := ⌈2 * T⌉₊
@@ -107,7 +107,7 @@ theorem pairwiseLeLog (S : Finset ℕ) (hS : ∀ P ∈ S, P.Prime) {T L : ℝ} (
     have := Nat.le_ceil (2 * T)
     linarith
   have hSumEqZero : ∀ b, ∃ B ⊆ Q b, T - L ≤ ∑ P ∈ B, Real.log P ∧ ∑ P ∈ B, Real.log P ≤ T := fun b =>
-    subLeRexp (fun P : ℕ => Real.log P) hT hL (Q b) (fun P hP => differentiableOnEqExp P (hAddLeS b hP)) (hENNRealGt b)
+    subLeRexp (fun P : ℕ => Real.log P) hT hL (Q b) (fun P hP => argumentInProof_397 P (hAddLeS b hP)) (hENNRealGt b)
   choose B hIsCoprimeEqOfMulLeftRight hB using hSumEqZero
   refine ⟨B, fun b => (hIsCoprimeEqOfMulLeftRight b).trans (hAddLeS b), fun b b' h => (hdisj h).mono (hIsCoprimeEqOfMulLeftRight b) (hIsCoprimeEqOfMulLeftRight b'), fun b => ?_⟩
   have hNeInProof : ∀ P ∈ B b, (P : ℝ) ≠ 0 := fun P hP => Nat.cast_ne_zero.2 (hS P (hAddLeS b (hIsCoprimeEqOfMulLeftRight b hP))).ne_zero

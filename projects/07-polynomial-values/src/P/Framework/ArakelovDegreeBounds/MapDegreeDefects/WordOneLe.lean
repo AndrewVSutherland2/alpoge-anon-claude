@@ -58,7 +58,7 @@ variable (p p' : MatrixDetNumberFieldCondition A)
 theorem evalDistinct_17 : A.IsStepGenerated (rationalImage p.g p.S) := subInProof_16 _ p.word
 def valuationSubringInProof_27 : subsemiringDep A := idealInclusion p.S p.word
 def subsemiringDep_23 : subsemiringDep A :=
-  idealInclusion (firstProjection (rationalImage p.g p.S)) (subInProof_16 _ p.evalDistinct_17) + idealInclusion (flat (rationalImage p.g p.S)) (comapSubmoduleSub _ p.evalDistinct_17)
+  idealInclusion (firstProjection (rationalImage p.g p.S)) (subInProof_16 _ p.evalDistinct_17) + idealInclusion (flat (rationalImage p.g p.S)) (comapSub _ p.evalDistinct_17)
 def val : ℝ := A.globalImageDefect p.g p.S + A.globalImageDefect (projLeftMatrix p.κ₁ p.κ₂) (rationalImage p.g p.S) - FiniteMassSubmoduleSystem.rank p.S * Real.log p.R - logRowSupportCost p.g
 
 def evalIff (q : ℕ) (hq : 1 ≤ q) : MatrixDetNumberFieldCondition A where
@@ -177,7 +177,7 @@ theorem submoduleInProof_28.evalDistinct {g : Matrix κ ι ℤ} (hg : Function.I
     linarith
 
 theorem submoduleInProof_28.aevalEqRange {S : A.M.Sub (ι ⊕ κ)} (h : A.IsStepGenerated S) :
-    submoduleInProof_28 (idealInclusion S h) (idealInclusion (flat S) (comapSubmoduleSub _ h) + idealInclusion (firstProjection S) (subInProof_16 _ h))
+    submoduleInProof_28 (idealInclusion S h) (idealInclusion (flat S) (comapSub _ h) + idealInclusion (firstProjection S) (subInProof_16 _ h))
       (A.globalImageDefect (projLeftMatrix ι κ) S - Fintype.card (ι ⊕ κ) * Real.log 2) := by
   classical
   refine ⟨⟨S, h, 1, injectiveMatrix_23, 1, le_rfl, fun k i => ?_⟩, rfl, ?_, ?_⟩

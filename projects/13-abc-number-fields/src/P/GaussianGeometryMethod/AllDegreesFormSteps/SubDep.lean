@@ -78,7 +78,7 @@ theorem mulLeLen {submoduleCompletionLen g σ J submoduleCompletion memOfValuati
   rw [eL, eRImpl]
   exact key
 
-section NumberFieldLogHeightCondition
+section Auxiliary
 variable {A : SubmoduleMaskElimMaskData} {n : ℕ} {K : RealDepData A n}
 
 theorem sigLePow (h : K.LamLowDepData) : K.erImpl 2 / K.sig ≤ 2 / (K.Q : ℝ) ^ 2 := by
@@ -157,9 +157,9 @@ theorem sigLeMul (h : K.LamLowDepData) : K.Q * K.sig * K.S.memOfValuationLeOne +
   rw [e, a2] at a1
   linarith
 
-end NumberFieldLogHeightCondition
+end Auxiliary
 
-section CMFieldPropertiesImpl
+section Auxiliary
 variable {A : SubmoduleMaskElimMaskData} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] {K : RealDepData A n} {dep : ι → ℕ}
   {τ : ι → ℝ≥0} {a : DepPrimesMatrixDepData K dep τ}
 
@@ -182,20 +182,20 @@ theorem relNonneg_2 (S S' : A.M.Sub Unit) : 0 ≤ RealValuedLattice.rel S S' ∧
   unfold RealValuedLattice.rel
   constructor <;> linarith
 
-end CMFieldPropertiesImpl
+end Auxiliary
 
 section FinDecDepRulesData
 variable {A : SubmoduleMaskElimMaskData} {T : FinDecDepRulesData} {K : RealDepData A T.n} {a : DepPrimesMatrixDepData K T.dep T.τ}
   (c : T.V → T.ι → K.C → ℤ)
 
-def depInProof_129 (x : E.AtomRulesTheory.RelativeInequalityAt T) : G.DepTightData T.dep (T.ι → K.C → ℤ) :=
+def depInProof_129 (x : E.AtomRulesTheory.Atom T) : G.DepTightData T.dep (T.ι → K.C → ℤ) :=
   G.DepTightData.map (fun v : E.AtomRulesTheory.Pt T => c v.1) x
 
 def elimInProof_102 (o : Option T.V) : T.ι → K.C → ℤ := o.elim 0 c
 
 variable {c}
 
-theorem evalGtDep (V : a.DepSubMembershipFinDepData) (x : submoduleInProof_6 (E.AtomRulesTheory.RelativeInequalityAt T)) :
+theorem evalGtDep (V : a.DepSubMembershipFinDepData) (x : submoduleInProof_6 (E.AtomRulesTheory.Atom T)) :
     A.SubGenBotBotMemCases (x.eval fun b => V.val (depInProof_129 c b)) :=
   evalLeLevel (fun _ => finInProof_14 V _) x
 
@@ -206,9 +206,9 @@ theorem depIdentity_99 (hz : c T.o = 0) (s t : FamElimInrDepNilData T.dep → �
 theorem depEqSubmatrixIdentity (hz : c T.o = 0) (s : PrimePowerModules.UltrafilterTendstoAtTopRepData) (ϖ : T.ι) (g θ : ℝ) :
     depInProof_129 c (G.UltrafilterTendstoAtTopRepData.isOpenMemTarget T.dep s (0 : E.AtomRulesTheory.Pt T) {ϖ} (g + θ)) =
       ⟨0, fun β => if G.FamElimInrDepNilData.submatrixIdentity β ∈ ({ϖ} : Finset T.ι) then 1 else 0, 0,
-        G.subgroupEquivEval T.dep {ϖ} * s.A - θ * s.N - g * s.N⟩ := by
+        G.coordIndexCountOver T.dep {ϖ} * s.A - θ * s.N - g * s.N⟩ := by
   change (⟨c T.o, fun β => if G.FamElimInrDepNilData.submatrixIdentity β ∈ ({ϖ} : Finset T.ι) then 1 else 0, 0,
-      G.subgroupEquivEval T.dep {ϖ} * s.A - (g + θ) * s.N⟩ : G.DepTightData T.dep (T.ι → K.C → ℤ)) = _
+      G.coordIndexCountOver T.dep {ϖ} * s.A - (g + θ) * s.N⟩ : G.DepTightData T.dep (T.ι → K.C → ℤ)) = _
   rw [hz]
   congr 1
   ring
@@ -220,22 +220,22 @@ theorem elimInProof_101 (hadm : ∀ v, a.IntegralIdentityLogCondition (c v)) : �
     positivity
   | some v => hadm v
 
-theorem depInProof_100 {m : ℕ} (hadm : ∀ v, a.IntegralIdentityLogCondition (c v)) {b : E.AtomRulesTheory.RelativeInequalityAt T}
-    (hb : E.AtomRulesTheory.RelativeInequalityAt.SubringLamCondition T m b) : a.SubringLamCondition (depInProof_129 c b) :=
+theorem depInProof_100 {m : ℕ} (hadm : ∀ v, a.IntegralIdentityLogCondition (c v)) {b : E.AtomRulesTheory.Atom T}
+    (hb : E.AtomRulesTheory.Atom.SubringLamCondition T m b) : a.SubringLamCondition (depInProof_129 c b) :=
   And.intro (hadm _) (And.intro hb.1 hb.2.1)
 
-theorem depForAllData_2 {m : ℕ} (hadm : ∀ v, a.IntegralIdentityLogCondition (c v)) {x : submoduleInProof_6 (E.AtomRulesTheory.RelativeInequalityAt T)}
-    (hx : x.ForAllDataInProof (E.AtomRulesTheory.RelativeInequalityAt.SubringLamCondition T m)) : (x.map (depInProof_129 c)).ForAllDataInProof a.SubringLamCondition :=
+theorem depForAllData_2 {m : ℕ} (hadm : ∀ v, a.IntegralIdentityLogCondition (c v)) {x : submoduleInProof_6 (E.AtomRulesTheory.Atom T)}
+    (hx : x.ForAllDataInProof (E.AtomRulesTheory.Atom.SubringLamCondition T m)) : (x.map (depInProof_129 c)).ForAllDataInProof a.SubringLamCondition :=
   submoduleInProof_6.ForAllDataInProof.accCard (q' := a.SubringLamCondition) (g := fun b => submoduleInProof_6.atom (depInProof_129 c b))
     (fun _ hb => depInProof_100 hadm hb) hx
 
-theorem relativeInequalityAtEqElim {m : ℕ} (hz : c T.o = 0) (finsuppSingle_53 : ∀ v ∈ T.small, ExpLogCondition_2 K a.q a.PrimrecConstCondition (c v)) :
-    ∀ (o : Option T.V) (b : E.AtomRulesTheory.RelativeInequalityAt T), E.AtomRulesTheory.RelativeInequalityAt.SubringLamCondition T m b → E.AtomRulesTheory.RelativeInequalityAt.relativeInequalityAt_2 T o b →
+theorem atom_y_eq_elim_or_zero_cases {m : ℕ} (hz : c T.o = 0) (finsuppSingle_53 : ∀ v ∈ T.small, ExpLogCondition_2 K a.q a.PrimrecConstCondition (c v)) :
+    ∀ (o : Option T.V) (b : E.AtomRulesTheory.Atom T), E.AtomRulesTheory.Atom.SubringLamCondition T m b → E.AtomRulesTheory.Atom.MatchesPoint T o b →
       (depInProof_129 c b).y = elimInProof_102 c o ∨ ((depInProof_129 c b).y = 0 ∧ (depInProof_129 c b).s ≤ (depInProof_129 c b).t) ∨
         (elimInProof_102 c o = 0 ∧ ExpLogCondition_2 K a.q a.PrimrecConstCondition (depInProof_129 c b).y)
   | none, _, hb, hf => Or.inr (Or.inr ⟨rfl, finsuppSingle_53 _ (hb.2.2.2 hf)⟩)
   | some v, b, _, hf => by
-    rcases (hf : b.y = (v, true) ∨ E.AtomRulesTheory.RelativeInequalityAt.DistCondition T b) with h | ⟨h0, hst⟩
+    rcases (hf : b.y = (v, true) ∨ E.AtomRulesTheory.Atom.DistCondition T b) with h | ⟨h0, hst⟩
     · left
       change c b.y.1 = c v
       rw [h]
@@ -246,13 +246,13 @@ theorem relativeInequalityAtEqElim {m : ℕ} (hz : c T.o = 0) (finsuppSingle_53 
       rw [h0]
       exact hz
 
-theorem depBound_20 {m : ℕ} (hQ : K.Q = 100 * m ^ 3) {x : submoduleInProof_6 (E.AtomRulesTheory.RelativeInequalityAt T)}
+theorem depBound_20 {m : ℕ} (hQ : K.Q = 100 * m ^ 3) {x : submoduleInProof_6 (E.AtomRulesTheory.Atom T)}
     (hw : subalgebraMvPolynomial_2 x ≤ 35 * m ^ 3) :
     subalgebraMvPolynomial_2 (x.map (depInProof_129 c)) ≤ K.Q := by
   rw [PrimePowerModules.WittCellGeometry.atomSupEq, hQ]
   exact hw.trans (Nat.mul_le_mul_right _ (by norm_num))
 
-theorem depBound_21 {m : ℕ} (hQ : K.Q = 100 * m ^ 3) {x x' : submoduleInProof_6 (E.AtomRulesTheory.RelativeInequalityAt T)}
+theorem depBound_21 {m : ℕ} (hQ : K.Q = 100 * m ^ 3) {x x' : submoduleInProof_6 (E.AtomRulesTheory.Atom T)}
     (hw : subalgebraMvPolynomial_2 x + subalgebraMvPolynomial_2 x' ≤ 35 * m ^ 3) :
     subalgebraMvPolynomial_2 (x.map (depInProof_129 c)) + subalgebraMvPolynomial_2 (x'.map (depInProof_129 c)) ≤ K.Q := by
   rw [PrimePowerModules.WittCellGeometry.atomSupEq, PrimePowerModules.WittCellGeometry.atomSupEq, hQ]
@@ -330,11 +330,11 @@ theorem sumLeSig (V : a.DepSubMembershipFinDepData) (s : PrimePowerModules.Ultra
     (hT : E.AtomRulesTheory.OrderReductionHypotheses T s m) (honeImpl : RulesCondition T) (hQ : K.Q = 100 * m ^ 3) (hM : M ≠ 0)
     (hsh : NormFinrankDepCondition K a.q M)
     (hvImpl : AdmLogSmallMachineData T Q' K.J a.q M y e) (hS : ∀ r ∈ T.rules, r.z ∈ equivFinInProof_2 ∧ a.IntegralIdentityLogCondition_2 r.ω)
-    (hc : DepAdmDepData a equivFinInProof_2 y e m₀ c) (sigInProof_8 : DepForAllDataCondition_3 V) (differentiableOnEqExp : ∀ x : A.idealMvPowerSeries, 0 ≤ normFinrank x)
+    (hc : DepAdmDepData a equivFinInProof_2 y e m₀ c) (sigInProof_8 : DepForAllDataCondition_3 V) (argumentInProof_397 : ∀ x : A.idealMvPowerSeries, 0 ≤ normFinrank x)
     (hOneBound_44 : ∀ r ∈ T.rules, (∀ l, r.ω l ≤ 1) ∧
       ∀ f ∈ r.pl, T.dep f.ϖ = 1 ∧ 0 ≤ f.g * s.N ∧ f.g * s.N ≤ K.Q)
-    {r : Arithmetic.SubmoduleAtomRulesData T.ι T.V} (hr : r ∈ T.rules) (x x' : submoduleInProof_6 (E.AtomRulesTheory.RelativeInequalityAt T))
-    (hx : x.ForAllDataInProof (E.AtomRulesTheory.RelativeInequalityAt.SubringLamCondition T m)) (hx' : x'.ForAllDataInProof (E.AtomRulesTheory.RelativeInequalityAt.SubringLamCondition T m))
+    {r : Arithmetic.SubmoduleAtomRulesData T.ι T.V} (hr : r ∈ T.rules) (x x' : submoduleInProof_6 (E.AtomRulesTheory.Atom T))
+    (hx : x.ForAllDataInProof (E.AtomRulesTheory.Atom.SubringLamCondition T m)) (hx' : x'.ForAllDataInProof (E.AtomRulesTheory.Atom.SubringLamCondition T m))
     (hw : subalgebraMvPolynomial_2 x + subalgebraMvPolynomial_2 x' ≤ 35 * m ^ 3)
     (hβ : ∀ β, (x.eval fun b => V.val (depInProof_129 c b)) ≤
       V.val (depInProof_129 c ⟨0, 0, Pi.single β 1, 0⟩))
@@ -387,7 +387,7 @@ theorem sumLeSig (V : a.DepSubMembershipFinDepData) (s : PrimePowerModules.Ultra
     have hPowLeJ_5 := sigLeMul hK
     obtain ⟨hClosedBallMembership, hX1⟩ := relNonneg_2 (x.eval fun b => V.val (depInProof_129 c b))
       (x'.eval fun b => V.val (depInProof_129 c b))
-    exact mulLeLen hK.sigPosInProof hK.valuePos_3 hClosedBallMembership hX1 (differentiableOnEqExp _) hG0Impl hValueNonneg_30 hG2Impl hEDistinct hix hL
+    exact mulLeLen hK.sigPosInProof hK.valuePos_3 hClosedBallMembership hX1 (argumentInProof_397 _) hG0Impl hValueNonneg_30 hG2Impl hEDistinct hix hL
       (e' := 2 * (K.erImpl 2 * K.J)) (by linarith) (by linarith)
   · rw [hplImpl] at hlen
     simp at hlen
@@ -397,10 +397,10 @@ def subDep_5 (V : a.DepSubMembershipFinDepData) (s : PrimePowerModules.Ultrafilt
     (hsh : NormFinrankDepCondition K a.q M)
     (hvImpl : AdmLogSmallMachineData T Q' K.J a.q M y e) (hS : ∀ r ∈ T.rules, r.z ∈ equivFinInProof_2 ∧ a.IntegralIdentityLogCondition_2 r.ω)
     (hc : DepAdmDepData a equivFinInProof_2 y e m₀ c) (htop : DepForAllDataCondition_4 V) (depCondition_7 : DepCondition_12 V) (hcon : DepSigCondition V)
-    (sigInProof_8 : DepForAllDataCondition_3 V) (differentiableOnEqExp : ∀ x : A.idealMvPowerSeries, 0 ≤ normFinrank x)
+    (sigInProof_8 : DepForAllDataCondition_3 V) (argumentInProof_397 : ∀ x : A.idealMvPowerSeries, 0 ≤ normFinrank x)
     (hOneBound_44 : ∀ r ∈ T.rules, (∀ l, r.ω l ≤ 1) ∧
       ∀ f ∈ r.pl, T.dep f.ϖ = 1 ∧ 0 ≤ f.g * s.N ∧ f.g * s.N ≤ K.Q) :
-    E.AtomRulesTheory.RelativeInequalityAtArithmeticData T s m (fun v l => normFinrank (y v l) / K.J) (35 * m ^ 3)
+    E.AtomRulesTheory.AtomArithmeticData T s m (fun v l => normFinrank (y v l) / K.J) (35 * m ^ 3)
       (1 / (1200 * (m : ℝ) ^ 6)) where
   𝔏 := A.M.Sub Unit
   val b := V.val (depInProof_129 c b)
@@ -416,7 +416,7 @@ def subDep_5 (V : a.DepSubMembershipFinDepData) (s : PrimePowerModules.Ultrafilt
     refine mulBoundInProof_381 hK.sigPosInProof hK.valuePos_3
       (hle.trans (mul_le_mul_of_nonneg_right ?_ (relNonneg_2 S S').1))
     rw [mul_comm]
-    exact mul_le_mul_of_nonneg_left (sigBound_2 s K f hx0).1 (differentiableOnEqExp _)
+    exact mul_le_mul_of_nonneg_left (sigBound_2 s K f hx0).1 (argumentInProof_397 _)
   addBound_25 r hr f hf S S' S'' := addBound_441 (mul_pos hK.sigPosInProof hK.valuePos_3)
       (K.S.bGt.len.triImpl a.q _ S S' S'' (sigNeZero hM hvImpl hr hf))
   valuationPrimesLeAdd_2 r hr f hf x x' S := addBound_320 (mul_pos hK.sigPosInProof hK.valuePos_3)
@@ -437,21 +437,21 @@ def subDep_5 (V : a.DepSubMembershipFinDepData) (s : PrimePowerModules.Ultrafilt
   valuationPrimesMulVecLin o b hb hf := leDivIffLe (mul_pos hK.sigPosInProof hK.valuePos_3)
       (mul_nonneg (hK.valuePos_4 2).le hK.valuePos_3.le)
       (depCondition_7 (elimInProof_102 c o) (depInProof_129 c b) (elimInProof_101 hc.adm o) (depInProof_100 hc.adm hb)
-        (relativeInequalityAtEqElim (valueEqZero_111 hvImpl hc) hc.small o b hb hf)) (mulLeSig hK hQ).1
+        (atom_y_eq_elim_or_zero_cases (valueEqZero_111 hvImpl hc) hc.small o b hb hf)) (mulLeSig hK hQ).1
   con r hr f hf := by
     obtain ⟨-, hplImpl⟩ := hOneBound_44 r hr
     obtain ⟨hDepPos_3, hg0, hgQImpl⟩ := hplImpl f hf
     have hx0 : 0 ≤ f.g * s.N * K.sig := mul_nonneg hg0 hK.sigPosInProof.le
     obtain ⟨hNeInProof, hdvd⟩ := mulNeZeroPowNeZeroNe hM hvImpl hc hr (hS r hr).1 hf
     have h := hcon (c r.z) f.ϖ (y r.z f.ϖ) (sigInProof_7 s K f) (f.g * s.N)
-      (G.subgroupEquivEval T.dep {f.ϖ} * s.A - r.θ * s.N)
+      (G.coordIndexCountOver T.dep {f.ϖ} * s.A - r.θ * s.N)
       (fun β => if G.FamElimInrDepNilData.submatrixIdentity β ∈ ({f.ϖ} : Finset T.ι) then 1 else 0)
       (hc.adm r.z) hDepPos_3 hNeInProof hdvd (hsh _ _ (mDivisibility_7 hvImpl hr hf)).1 hgQImpl (sigBound_2 s K f hx0).1
       (sigBound_2 s K f hx0).2 (fun β => by simp only [Finset.mem_singleton])
     rw [← depEqSubmatrixIdentity (valueEqZero_111 hvImpl hc) s f.ϖ f.g r.θ] at h
     exact divLeIffLe (mul_pos hK.sigPosInProof hK.valuePos_3) h (mulLeSig hK hQ).1
   bLeFinrank r hr x x' hx hx' _ _ hw hβ hCutEqMin :=
-    sumLeSig V s m hK hT honeImpl hQ hM hsh hvImpl hS hc sigInProof_8 differentiableOnEqExp hOneBound_44 hr x x' hx hx' hw hβ hCutEqMin
+    sumLeSig V s m hK hT honeImpl hQ hM hsh hvImpl hS hc sigInProof_8 argumentInProof_397 hOneBound_44 hr x x' hx hx' hw hβ hCutEqMin
 
 end Laws
 

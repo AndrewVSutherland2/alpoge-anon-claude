@@ -7,7 +7,7 @@ open ArithmeticProofFramework.ResidueGeometry (PrimeFieldClosure VectorModPow st
 
 namespace PrimeNeZeroCondition_27
 
-theorem xEqY_2 {L : Type} [CompleteRankLattice L] {x y : L2Filtration L} (h : CondSuccCondition x y 0) : x = y := by
+theorem xEqY_2 {L : Type} [CompleteRankLattice L] {x y : L2Filtration L} (h : ShiftClose x y 0) : x = y := by
   ext a
   have h₁ := h.1 a
   have h₂ := h.2 a
@@ -25,19 +25,19 @@ theorem lamComapBound : PrimeNeZeroCondition_27 := by
   have hEqvReflIdentity : ∀ j ≤ m + 1, ResidueGeometry.RenamingDisjointCondition {elimBind p m ι i} (S.G (gam U) (m + 1) j (isHomogeneousIdentity ι (basisVec i : VectorModPow p m))) := by
     intro j hj
     have := ((S.eqvReflSubmoduleMatrix ok.pf hj).eqv.aevalEqU (submoduleZModSubmoduleSubfield (ι := ι) (l := i))).on elimBindSubmoduleSubfield.ge
-    simpa [ResidueGeometry.FamElimInrDepNilData.subringInProof_3, ResidueGeometry.FamElimInrDepNilData.cardLeMul] using this
+    simpa [ResidueGeometry.RenamedBlock.subringInProof_3, ResidueGeometry.RenamedBlock.ofFinset] using this
   have top : S.wittVectorLow (gam U) lam ι (aevalIdentity_2 (basisVec i : VectorModPow p m)) = S.G (gam U) (m + 1) (m + 1) (isHomogeneousIdentity ι (basisVec i : VectorModPow p m)) :=
     (congrArg _ (addEqSpan _).symm).trans (line _ le_rfl)
   rw [top, line k hk] at h
-  let n₁ : MatrixZModCondition W.M := ⟨_, o₁, hValueEqZero_2⟩
-  let n₂ : MatrixZModCondition W.M := ⟨_, o₂, stepInProof_3⟩
+  let n₁ : OppositeFiltrationPair W.M := ⟨_, o₁, hValueEqZero_2⟩
+  let n₂ : OppositeFiltrationPair W.M := ⟨_, o₂, stepInProof_3⟩
   obtain ⟨x₁, y₁⟩ := comapBound n₁ (hEqvReflIdentity _ le_rfl) hBoxIdentity
   obtain ⟨x₂, y₂⟩ := comapBound n₂ (hEqvReflIdentity _ hk) hLamIdentity_9
-  have base : CondSuccCondition (x ⊞₂ S.G (gam U) (m + 1) k (isHomogeneousIdentity ι (basisVec i : VectorModPow p m)) ⊞₂ S.G (gam U) (m + 1) (m + 1) (isHomogeneousIdentity ι (basisVec i)))
+  have base : ShiftClose (x ⊞₂ S.G (gam U) (m + 1) k (isHomogeneousIdentity ι (basisVec i : VectorModPow p m)) ⊞₂ S.G (gam U) (m + 1) (m + 1) (isHomogeneousIdentity ι (basisVec i)))
       (y ⊞₂ S.G (gam U) (m + 1) k (isHomogeneousIdentity ι (basisVec i : VectorModPow p m)) ⊞₂ S.G (gam U) (m + 1) (m + 1) (isHomogeneousIdentity ι (basisVec i))) 0 := by
     rw [h]
-    exact CondSuccCondition.reflImpl _ le_rfl
-  have liftBound := CondSuccCondition.equivEqZero hValueEqZero_2 (hValueEqZero_2.stepInProof x₁ (hLeRefl k hk)) (hValueEqZero_2.stepInProof y₁ (hLeRefl k hk)) base
+    exact ShiftClose.reflImpl _ le_rfl
+  have liftBound := ShiftClose.equivEqZero hValueEqZero_2 (hValueEqZero_2.stepInProof x₁ (hLeRefl k hk)) (hValueEqZero_2.stepInProof y₁ (hLeRefl k hk)) base
   exact PrimeNeZeroCondition_27.xEqY_2 (liftBound.equivEqZero stepInProof_3 x₂ y₂)
 
 end Arithmetic.AllDegreesForm.ModFibreTransportBotData.IsAlgClosedCharZeroCondition

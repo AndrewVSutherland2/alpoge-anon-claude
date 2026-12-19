@@ -31,7 +31,7 @@ theorem up (a : ∀ i, R.A i ≠ 0 ↔ ∀ᶠ k in 𝒰, (S k).A i ≠ 0)
 end EventuallyExistsIffDvdIffTheory
 
 open EventuallyExistsIffDvdIffTheory in
-theorem boundedDegree_43 (h : ValuationSubringData_2) : LaurentExpansions.BoundedDegreeImpl := by
+theorem boundedDegree_43 (h : ValuationSubringData_2) : LaurentExpansions.UniformExpansionBound := by
   intro Φ g m hg
   unfold IsAlgClosedCharZeroCondition_9
   by_contra! H
@@ -52,7 +52,7 @@ theorem boundedDegree_43 (h : ValuationSubringData_2) : LaurentExpansions.Bounde
   have one : ∀ (v : M) v', v = ℓ v' → ∀ i j, (δ v ^ Φ.k * R.B j / R.A i : M) =
       ℓ fun k => d k (v' k) ^ Φ.k * (S k).B j / (S k).A i := fun v v' hvImpl i j => by
     simpa only [div_one, Pi.one_apply] using (hR i).2 j v 1 v' 1 hvImpl (map_one ℓ).symm
-  obtain ⟨T, good, evalEqFderiv⟩ := h.valuationSubringInProof_68 K M Φ δ R m (π x) (fun j => π fun k => y k j) (by
+  obtain ⟨T, good, argumentInProof_463⟩ := h.valuationSubringInProof_68 K M Φ δ R m (π x) (fun j => π fun k => y k j) (by
     refine ⟨?_, fun j j' c => ?_⟩
     · rintro ⟨j, c⟩
       obtain ⟨k, c⟩ := ((hπ.inj _ _).1 c).exists
@@ -67,7 +67,7 @@ theorem boundedDegree_43 (h : ValuationSubringData_2) : LaurentExpansions.Bounde
     · obtain ⟨v', c⟩ := hl.1 v
       exact transitionMapImpl (fun i => (hR i).1) (fun i j => (hR i).2 j v v v' v' c.symm c.symm)
         (fun z w a => (val (fun k => y k j) z w a).2) (.of_forall fun k => (low k).2 j (v' k)))
-  rw [intermediateFieldInProof_7] at good evalEqFderiv
+  rw [intermediateFieldInProof_7] at good argumentInProof_463
   choose Δ' d1 d2 d3 mulLePow using fun Δ : T => h.valuationSubringInProof_81 𝒰 E L K Ω e ℓ he hl hψ g gen M π x Δ hM hπ (good Δ Δ.2)
   choose β hβ supportLeLog using fun k => no k ((Finset.univ.image fun Δ => Δ' Δ k).filter
     fun Δ => Δ.ValuationCondition g (x k) ∧ Δ.n ≤ k.factorial) fun Δ c => (Finset.mem_filter.1 c).2
@@ -78,7 +78,7 @@ theorem boundedDegree_43 (h : ValuationSubringData_2) : LaurentExpansions.Bounde
     filter_upwards [hN, factorialBound N] with n a b
     obtain ⟨c, hc⟩ : N ∣ ⟨n.factorial, n.factorial_pos⟩ := PNat.dvd_iff.2 (Nat.dvd_factorial N.2 b)
     exact hc ▸ (hβ n).mono _ _ a
-  obtain ⟨Δ, hΔ, w1Impl, w2Impl⟩ := evalEqFderiv W fun q => by
+  obtain ⟨Δ, hΔ, w1Impl, w2Impl⟩ := argumentInProof_463 W fun q => by
     rw [Rat.cast_def, div_eq_mul_inv]
     exact mul_mem (intCast_mem W q.num) (hq q.den)
   have mulEqCard : ∀ᶠ k in 𝒰, SignIdentityWittVectorCondition (S k) (x k) (Δ' ⟨Δ, hΔ⟩ k).u (β k ⟨k.factorial, k.factorial_pos⟩) :=

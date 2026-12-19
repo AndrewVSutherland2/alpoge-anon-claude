@@ -1,7 +1,7 @@
 import P.PadicFrobeniusMethod.FrobeniusEigenvalues.LowerTriple
 import P.MixedShimuraVarieties.ThetaFormComparison.CommuteRefl
 import P.PureShimuraBounds.PolydiscPointCounting.ContainsSpecialLinear
-import P.PureShimuraBounds.PolydiscPointCounting.RowCoordinates2
+import P.PureShimuraBounds.PolydiscPointCounting.OfNatCast
 import P.PureShimuraBounds.ZariskiClosureBounds.IsIntegralLeadingCoeffSmulCoeNnnorm
 
 set_option autoImplicit false
@@ -129,7 +129,7 @@ theorem mulVecMulVecNegSmul (t : ad D.L K e ^ 3 = 0) (s : (ad D.L K e * ad D.L K
   refine ⟨t, uIdentity_24 (fun v => eq_sub_of_add_eq (padicIntDistinct w v).symm) rfl (by rw [valueEqZero_5, sub_self, zero_smul]), w, ?_⟩
   rw [mulEqW (mulVecAddMulVecSub (c3Impl t) (cbImpl rfl) (padicIntDistinct w) (by rw [mulVec_add, mulVec_smul, ← padicIntDistinct w, valueEqZero_5])) (by decide)]
   push_cast; module
-theorem submoduleLog (t : SpanBoundArithmeticActionCondition e h f) (o : ∀ l : ℤ, -1 ≤ l → ∀ w, ad D.L K h *ᵥ w = (l : K) • w → w ⬝ᵥ isKillingDistinct D.L K *ᵥ x = 0) :
+theorem submoduleLog (t : SpanBoundArithmeticActionCondition e h f) (o : ∀ l : ℤ, -1 ≤ l → ∀ w, ad D.L K h *ᵥ w = (l : K) • w → w ⬝ᵥ killingMatrix D.L K *ᵥ x = 0) :
     ad D.L K h *ᵥ x = (2 : K) • x := by
   refine sub_eq_zero.1 (ChevalleyGroups.Jm.mulEqZero (detNeZero D.mem) fun v => ?_)
   refine vMemW_6 (ad D.L K h) (W := LinearMap.ker ((dotProductBilin K K).flip _)) fun l b => ?_
@@ -169,7 +169,7 @@ theorem halImpl (h : matrixInProof_38 R q) : IsAlgebraicSubringCondition R q := 
   have := h.2
   rw [coeff_add, coeff_C_mul, coeff_X, coeff_C, Int.abs_eq_natAbs]
   split_ifs <;> omega
-theorem submoduleSubfield_2 (g : ContainsSpecialLinearImpl R) (l : k ≤ 9 * (R * R)) : E k R ≤ A 1 R := by
+theorem submoduleSubfield_2 (g : IsLarge R) (l : k ≤ 9 * (R * R)) : E k R ≤ A 1 R := by
   have t : ∀ x j, SiegelOptimalBounds.iteratedTower j x ≤ ack 4 (x + j) := fun x j => by
     induction j with
     | zero => exact (lt_ack_right 4 x).le
@@ -185,10 +185,10 @@ theorem submoduleSubfield_2 (g : ContainsSpecialLinearImpl R) (l : k ≤ 9 * (R 
       rw [SiegelOptimalBounds.addIdentity_47, show R + 2 * (k + 1) = R + 2 * k + 1 + 1 from rfl, ack_succ_succ 4, ack_succ_succ 4]
       exact (t _ _).trans (ack_mono_right 4 ((show _ ≤ ack 2 (ack 5 (R + 2 * k)) by rw [ack_two]; omega).trans
         (ack_mono_left _ (show 2 ≤ 4 by omega))))
-  obtain ⟨r, rfl⟩ : ∃ r, R = r + 1 := ⟨R - 1, by unfold ContainsSpecialLinearImpl at g; omega⟩
+  obtain ⟨r, rfl⟩ : ∃ r, R = r + 1 := ⟨R - 1, by unfold IsLarge at g; omega⟩
   refine (u k).trans (le_of_le_of_eq (ack_mono_right 5 (le_trans ?_ ((N.polynomialIdentity_2 r).trans (N.factorialBound r)))) (ack_succ_succ 5 r).symm)
   refine le_trans ?_ (Nat.pow_le_pow_right (by omega) (show 3 ≤ r + 3 by omega))
-  have : 20 * (r + 3) ^ 2 ≤ (r + 3) * (r + 3) ^ 2 := Nat.mul_le_mul_right _ (by unfold ContainsSpecialLinearImpl at g; omega)
+  have : 20 * (r + 3) ^ 2 ≤ (r + 3) * (r + 3) ^ 2 := Nat.mul_le_mul_right _ (by unfold IsLarge at g; omega)
   nlinarith
 theorem linearIndependentMemSubmodule {n : ℕ} {T : Set (MatrixMvPolynomialCondition n ℤ)} (h : ⊤ ≤ Submodule.span ℚ (zeroLocusGt '' T)) : ∃ P : FlipCondition n ℤ, P.det ≠ 0 ∧ ∀ i, Pᵀ i ∈ T := by
   obtain ⟨κ, f, -, s, l⟩ := exists_linearIndependent' ℚ fun w : T => zeroLocusGt w.1
@@ -202,13 +202,13 @@ theorem linearIndependentMemSubmodule {n : ℕ} {T : Set (MatrixMvPolynomialCond
 def submoduleInProof_32 (R j : ℕ) (v : MatrixMvPolynomialCondition D.n ℚ) : Prop := ∀ i, matrixInProof_38 (E j R) (v i)
 theorem submoduleInProof_32.mono (h : submoduleInProof_32 R j v) (l : j ≤ k) : submoduleInProof_32 R k v := fun i => logHeightBound_2 (h i) (SiegelOptimalBounds.monotoneNatOfLeSuccXBoundLe l R)
 theorem submoduleInProof_32.FinrankIdentityCondition_2 (h : submoduleInProof_32 R j v) (k i) : subgroupInProof_24 k (E j R) (v i) := .subInProof_2 (h i) le_rfl
-theorem aevalIdentity_26 {c : ℤ} (b : |c| ≤ 99) : subgroupInProof_24 j Q c := ⟨99, mulHeightLeFinrank b (by decide), .ackBound⟩
-theorem hvImpl (g : ContainsSpecialLinearImpl Q) (l : D.n ≤ Q) {M : FlipCondition D.n ℚ} (m : ProjectiveVarietiesCondition_4 j Q M) (b : ∀ i, subgroupInProof_24 j Q (v i)) (i) : subgroupInProof_24 (j + 4) Q ((M *ᵥ v) i) :=
+theorem aevalIdentity_26 {c : ℤ} (b : |c| ≤ 99) : subgroupInProof_24 j Q c := ⟨99, mulHeightLeFinrank b (by decide), .of_le_65536⟩
+theorem hvImpl (g : IsLarge Q) (l : D.n ≤ Q) {M : FlipCondition D.n ℚ} (m : ProjectiveVarietiesCondition_4 j Q M) (b : ∀ i, subgroupInProof_24 j Q (v i)) (i) : subgroupInProof_24 (j + 4) Q ((M *ᵥ v) i) :=
   subgroupInProof_24.mprInProof g (.subInProof_2 ((Fintype.card_fin _).trans_le l)) fun i' => (m i i').mul (b i')
-theorem prodMemF (g : ContainsSpecialLinearImpl Q) (l : D.n ≤ Q) {M : FlipCondition D.n ℚ} (m : ProjectiveVarietiesCondition_4 4 Q M) (b : ∀ i, subgroupInProof_24 0 Q (v i)) {c : ℤ} (d : |c| ≤ 99)
+theorem prodMemF (g : IsLarge Q) (l : D.n ≤ Q) {M : FlipCondition D.n ℚ} (m : ProjectiveVarietiesCondition_4 4 Q M) (b : ∀ i, subgroupInProof_24 0 Q (v i)) {c : ℤ} (d : |c| ≤ 99)
     (p : ∀ i, subgroupInProof_24 j Q (w i)) (i) : subgroupInProof_24 (j + 10) Q (mvPowerSeriesDvdDiagonal M c v w i) :=
   (hvImpl (j := j + 4) g l m.mono (fun i => (p i).mono) i).add ((aevalIdentity_26 d).mul (b i)).mono
-variable (g : ContainsSpecialLinearImpl R) (s : MatrixDerivationCondition D.L R)
+variable (g : IsLarge R) (s : Small D.L R)
 include g
 theorem dNeAdd (h : submoduleInProof_32 R j v) : ∃ (d : ℚ) (w : MatrixMvPolynomialCondition D.n ℤ), d ≠ 0 ∧ zeroLocusGt w = d • v ∧ ∀ i, |w i| ≤ E (j + 1) R := by
   have p := (E j R).factorial_pos
@@ -217,22 +217,22 @@ theorem dNeAdd (h : submoduleInProof_32 R j v) : ∃ (d : ℚ) (w : MatrixMvPoly
     refine Rat.coe_int_num_of_den_eq_one ?_
     rw [e, Nat.cast_mul, mul_right_comm, Rat.den_mul_eq_num, ← Int.cast_natCast, ← Int.cast_mul, Rat.den_intCast]
   · rw [Int.abs_eq_natAbs]
-    exact Int.ofNat_le.2 ((subgroupInProof_24.mul ⟨_, ⟨by simp, p⟩, (SiegelOptimalBounds.Le.subInProof_2 (j := 0) le_rfl).primrecGtFactorial⟩ (h.FinrankIdentityCondition_2 2 i)).polynomialIdentity_2 g).1
+    exact Int.ofNat_le.2 ((subgroupInProof_24.mul ⟨_, ⟨by simp, p⟩, (SiegelOptimalBounds.Le.subInProof_2 (j := 0) le_rfl).factorial⟩ (h.FinrankIdentityCondition_2 2 i)).polynomialIdentity_2 g).1
 include s
-theorem subringInProof_156 (h : submoduleInProof_32 R j x) : ProjectiveVarietiesCondition_4 4 (E j R) (ad D.L ℚ x) := cardFinTransLe s (SiegelOptimalBounds.ContainsSpecialLinearImpl.E g j) (SiegelOptimalBounds.rBound j R) (h.FinrankIdentityCondition_2 0)
+theorem subringInProof_156 (h : submoduleInProof_32 R j x) : ProjectiveVarietiesCondition_4 4 (E j R) (ad D.L ℚ x) := cardFinTransLe s (SiegelOptimalBounds.IsLarge.E g j) (SiegelOptimalBounds.rBound j R) (h.FinrankIdentityCondition_2 0)
 theorem submoduleInProof_258 (h : submoduleInProof_32 R j x) (b : submoduleInProof_32 R j v) : submoduleInProof_32 R (j + 1) (ad D.L ℚ x *ᵥ v) := fun i =>
-  (hvImpl (SiegelOptimalBounds.ContainsSpecialLinearImpl.E g j) (SiegelOptimalBounds.cardLeMinpoly j s.1) (subringInProof_156 g s h) (b.FinrankIdentityCondition_2 4) i).polynomialIdentity_2 g
+  (hvImpl (SiegelOptimalBounds.IsLarge.E g j) (SiegelOptimalBounds.cardLeMinpoly j s.1) (subringInProof_156 g s h) (b.FinrankIdentityCondition_2 4) i).polynomialIdentity_2 g
 theorem submoduleInProof_599 (h : submoduleInProof_32 R j x) (b : submoduleInProof_32 R j v) {l : ℤ} (c : |l| ≤ 2) : submoduleInProof_32 R (j + 1) (inlGtInr (ad D.L ℚ x) l v) := fun i => by
-  have t := fun j' w => @prodMemF D _ j' v w (SiegelOptimalBounds.ContainsSpecialLinearImpl.E g j) (SiegelOptimalBounds.cardLeMinpoly j s.1) _ (subringInProof_156 g s h) (b.FinrankIdentityCondition_2 0)
+  have t := fun j' w => @prodMemF D _ j' v w (SiegelOptimalBounds.IsLarge.E g j) (SiegelOptimalBounds.cardLeMinpoly j s.1) _ (subringInProof_156 g s h) (b.FinrankIdentityCondition_2 0)
   obtain ⟨c, d⟩ := abs_le.1 c
   refine (subgroupInProof_24.mul ((aevalIdentity_26 (c := 24) (by decide)).imp fun _ a => ⟨unfoldLogHeightEq a.1, a.2⟩)
     (t _ _ ?_ (t _ _ ?_ (t _ _ ?_ (t _ _ ?_ (b.FinrankIdentityCondition_2 0)))) i)).polynomialIdentity_2 g <;> interval_cases l <;> decide
 theorem submoduleIdentity_272 (h : submoduleInProof_32 R j e) (c : ad D.L ℚ e ^ 3 = 0) : ∃ z, submoduleInProof_32 R (j + 3) z ∧ (ad D.L ℚ e * ad D.L ℚ e) *ᵥ z = (-2 : ℚ) • e := by
   obtain ⟨z, hz'⟩ := ChevalleyGroups.Jm.mulEqE_2 (detNeZero D.mem) ⟨3, c⟩
   have n := fun j => (Fintype.card_fin _).trans_le (SiegelOptimalBounds.cardLeMinpoly j s.1)
-  obtain ⟨G, p, b⟩ := natDegreeNeEval _ _ _ _ (SiegelOptimalBounds.ContainsSpecialLinearImpl.E g (j + 1)) (n _) (n _) fun x y =>
-    (ProjectiveVarietiesCondition_4.mul (SiegelOptimalBounds.ContainsSpecialLinearImpl.E g j) (n j) (subringInProof_156 g s h) (subringInProof_156 g s h) x y).polynomialIdentity_2 g
-  refine ⟨G *ᵥ ((-2 : ℚ) • e), fun i => (hvImpl (j := 1) (SiegelOptimalBounds.ContainsSpecialLinearImpl.E g (j + 2)) (SiegelOptimalBounds.cardLeMinpoly _ s.1) (fun x y => .subInProof_2 (b x y) le_rfl)
+  obtain ⟨G, p, b⟩ := natDegreeNeEval _ _ _ _ (SiegelOptimalBounds.IsLarge.E g (j + 1)) (n _) (n _) fun x y =>
+    (ProjectiveVarietiesCondition_4.mul (SiegelOptimalBounds.IsLarge.E g j) (n j) (subringInProof_156 g s h) (subringInProof_156 g s h) x y).polynomialIdentity_2 g
+  refine ⟨G *ᵥ ((-2 : ℚ) • e), fun i => (hvImpl (j := 1) (SiegelOptimalBounds.IsLarge.E g (j + 2)) (SiegelOptimalBounds.cardLeMinpoly _ s.1) (fun x y => .subInProof_2 (b x y) le_rfl)
     (fun i => (aevalIdentity_26 (c := -2) (by decide)).mul ((h.mono (by omega)).FinrankIdentityCondition_2 0 i)) i).polynomialIdentity_2 g, ?_⟩
   generalize ad D.L ℚ e * ad D.L ℚ e = M at *
   rw [← hz', mulVec_smul, mulVec_smul, mulVec_mulVec, mulVec_mulVec, p]
@@ -299,7 +299,7 @@ theorem vanishingIdealIff (la : a ≤ R) {e : Fin a → MatrixMvPolynomialCondit
   choose H1 H2 H3Impl CharZeroIsAlgClosedCondition_2 PolynomialIsAlgebraicCondition using H
   have e1 := mulEqDiagonal_2 g s H1 (fun k => primrecGtNegMulVec (H3Impl k)) (fun k l => PolynomialIsAlgebraicCondition l k) univ
   simp only [mem_univ, forall_true_left, card_fin] at e1
-  have y : E (a * (a + 5) + 1 + 1 + a + 1) R ≤ A 1 R := submoduleSubfield_2 g (by unfold ContainsSpecialLinearImpl at g; nlinarith)
+  have y : E (a * (a + 5) + 1 + 1 + a + 1) R ≤ A 1 R := submoduleSubfield_2 g (by unfold IsLarge at g; nlinarith)
   obtain ⟨P, d, o⟩ := linearIndependentMemSubmodule (T := {w | (∀ i, |w i| ≤ A 1 R) ∧ ∀ k, ∃ l : ℤ, ad D.L ℚ (p k).1 *ᵥ zeroLocusGt w = (l : ℚ) • zeroLocusGt w})
     (e1.trans (Submodule.span_le.2 fun v ⟨v1, v2⟩ => by
       obtain ⟨d, w, d0, d1, d2⟩ := dNeAdd g v1

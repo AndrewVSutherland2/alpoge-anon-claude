@@ -55,7 +55,7 @@ theorem addGtEncodeBound_2 : IsUniformLocal fun ω (α : Fin (r + 1)) => encodeB
 
 theorem coneGam_5 (hU : IsOpen U) (hUI : U ⊆ windowRange p) (ok : SubringLamCondition p (gam U) lam)
     (hX : ∀ N, ModulesCondition N → FiniteMassSubmoduleSystem.mapFiltration φ (hφ Unit) (X.ζ N) = S.wittVectorLow (gam U) lam ι N) :
-    (powBoundFinsuppSingle hφ (X := X) r).up.firstMoment = 0 ∧ (powBoundFinsuppSingle hφ (X := X) r).totalDegreeIffEval.firstMoment = 0 := by
+    (powBoundFinsuppSingle hφ (X := X) r).up.firstMoment = 0 ∧ (powBoundFinsuppSingle hφ (X := X) r).down.firstMoment = 0 := by
   have hT : MeasurableConditionCondition (m + 1) (coneInProof_6 r (m + 1) (gam U)) := by
     intro i
     have hb : ZeroFreeHalfPlane.MeasurableCondition (m + 1) (ZeroFreeHalfPlane.Cone.coneInProof_2 (m + 1) (gam U)) :=
@@ -64,11 +64,11 @@ theorem coneGam_5 (hU : IsOpen U) (hUI : U ⊆ windowRange p) (ok : SubringLamCo
     show ZeroFreeHalfPlane.MeasurableCondition (m + 1) ((r - (i : ℕ)) • ZeroFreeHalfPlane.Cone.coneInProof_2 (m + 1) (gam U))
     rw [← Nat.cast_smul_eq_nsmul ℝ≥0]
     exact measurableCondition_35 hb _
-  have hd : (powBoundFinsuppSingle hφ (X := X) r).totalDegreeIffEval.firstMoment = 0 := by
+  have hd : (powBoundFinsuppSingle hφ (X := X) r).down.firstMoment = 0 := by
     rw [(coneGam_2 S ι hφ (X := X) (r := r) hU hUI ok hX).2]
     exact ((ZeroFreeHalfPlane.Cone.spanIdentityEqv S (fun i => hT (Fin.rev i))).isCentered _ (addGtEncodeBound_2 ι)).eNNRealLeBall
   refine ⟨?_, hd⟩
-  have h := (powBoundFinsuppSingle hφ (X := X) r).topInProof.addEqZero_3
+  have h := (powBoundFinsuppSingle hφ (X := X) r).isOpposite.addEqZero_3
   linarith
 
 theorem gamEqZero_7 (hU : IsOpen U) (hUI : U ⊆ windowRange p) (hc : AntitoneCondition (m + 1) c) :

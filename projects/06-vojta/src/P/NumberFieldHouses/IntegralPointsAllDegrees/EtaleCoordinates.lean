@@ -79,7 +79,7 @@ def PrimeCharPCondition : Prop := ∀ (δ e L : ℕ) (f : MvPolynomial (Fin 2) �
     (∃ A' : Fin 2 → ℚ[X], TranscendentalSubfieldCondition f (algebraMap ℚ AlgImpl) δ e ((δ + 2) ^ 20 * (L + 1)) A') ∨
     ∃ (E' : Type) (_ : Field E') (_ : NumberField E') (i' : E' →+* AlgImpl) (A' : Fin 2 → E'[X]),
       TranscendentalSubfieldCondition f i' δ e ((δ + 2) ^ 20 * (L + 1)) A' ∧ FinrankNatDegreeCondition e A'
-def AbcRelativeFixedDegreeCondition : Prop := MvPolynomialNumberFieldCondition_11 → PrimeCharPCondition
+def ParamDescentOfUniqueness : Prop := MvPolynomialNumberFieldCondition_11 → PrimeCharPCondition
 
 def MvPolynomialAlgebraMapCondition_3 : Prop := ∀ (δ L : ℕ) (f : MvPolynomial (Fin 2) ℤ) (A : Fin 2 → ℚ[X]) (z : Fin 2 → ℤ),
   TranscendentalSubfieldCondition f (algebraMap ℚ AlgImpl) δ 0 L A → AlgEvalCondition (algebraMap ℚ AlgImpl) 0 A z → MvPolynomialEvalCondition_37 f z ((δ + 2) ^ 30 * (L + 1))

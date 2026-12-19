@@ -16,7 +16,7 @@ theorem mulIdentity_45 (R : Type) [CommRing R] (s : Matrix μ κ ℤ) (t : Matri
 theorem linearMapIdentity_2 (A : SubmoduleMaskElimMaskData) (s : Matrix μ κ ℤ) (t : Matrix κ ι ℤ) (S : A.M.Sub ι) :
     (S ⊓ SubmoduleSystem.Sub.comap (intMatrixCast A.F (s * t)) (⊥ : A.M.Sub μ)).map (intMatrixCast A.F t) =
       S.map (intMatrixCast A.F t) ⊓ SubmoduleSystem.Sub.comap (intMatrixCast A.F s) ⊥ := by
-  rw [mulIdentity_45, ← SubmoduleSystem.Sub.comapEqV, SubmoduleSystem.Sub.comapSubmoduleIdentity_2]
+  rw [mulIdentity_45, ← SubmoduleSystem.Sub.comapEqV, SubmoduleSystem.Sub.comapIdentity_2]
 
 end PrimesMatrixCondition_11
 
@@ -26,7 +26,7 @@ theorem grpOverSubmoduleSystem (grpOver : PrimesMatrixCondition_3) : PrimesMatri
   have hXY := (grpOver A ℓ t S).2.2.2
   have hK : A.B.grpOver ℓ (S.map (intMatrixCast A.F t)) ⊓ SubmoduleSystem.Sub.comap s ⊥ ⊓ (A.B.grpOver ℓ S).map t =
       (A.B.grpOver ℓ S ⊓ SubmoduleSystem.Sub.comap (s * t) ⊥).map t := by
-    rw [← SubmoduleSystem.Sub.comapEqV, SubmoduleSystem.Sub.comapSubmoduleIdentity_2, inf_right_comm, inf_eq_right.2 hXY]
+    rw [← SubmoduleSystem.Sub.comapEqV, SubmoduleSystem.Sub.comapIdentity_2, inf_right_comm, inf_eq_right.2 hXY]
   have h₁ : A.B.relGrpOver ℓ (s * t) S = A.B.relGrpOver ℓ s (S.map (intMatrixCast A.F t)) +
       (A.B.pl ℓ).T.rel ((A.B.grpOver ℓ (S.map (intMatrixCast A.F t))).map s) (((A.B.grpOver ℓ S).map t).map s) := by
     rw [NumberFieldPrimesPlaceDegData.relGrpOver, mulIdentity_45, ← SubmoduleSystem.Sub.hIdentity, ← SubmoduleSystem.Sub.hIdentity]

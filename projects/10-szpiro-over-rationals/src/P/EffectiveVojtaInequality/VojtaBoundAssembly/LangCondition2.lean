@@ -4,7 +4,7 @@ public import P.EffectiveVojtaInequality.VojtaBoundAssembly.ArithmeticEffectiveF
 @[expose] public section
 
 noncomputable section
-namespace Arithmetic.V.EffectiveForm.LangImpl
+namespace Arithmetic.V.EffectiveForm.PairHeightBounds
 open AbcStatement NumberField Height MvPolynomial Module
 
 private theorem boundedDegree {σ : Type} {P : MvPolynomial σ ℤ} {a b : ℕ} (h : Bounded a P)
@@ -46,9 +46,9 @@ theorem langCondition_10 : LangCondition_11 := by
   have hV' := hV (2 * G g + g) P T m 0 (P.n + 1) f 𝒞 p q (boundedDegree_9 hP hgg)
     (boundedDegree_49 h𝒞 hgg) (fun i => boundedDegree (hp i).1 (by omega)) (fun i => (hp i).2)
     F y hy
-  have h2 : G g + G g ≤ G^[2] g := hG.add_memInProof (i := 1) le_rfl le_rfl
+  have h2 : G g + G g ≤ G^[2] g := hG.add_le_iterate_succ (i := 1) le_rfl le_rfl
   have h3 : 2 * G g + g ≤ G^[3] g := by
-    rw [two_mul]; exact hG.add_memInProof h2 (hG.bLePow 2 g)
+    rw [two_mul]; exact hG.add_le_iterate_succ h2 (hG.le_iterate 2 g)
   rcases hH F y hy with hE | hsecImpl
   · exact Or.inl (exceptionalInProof hE (hGG'.le (i := 1) le_rfl (by norm_num)))
   rcases hV' with hE | hHV_54
@@ -56,15 +56,15 @@ theorem langCondition_10 : LangCondition_11 := by
   right
   set d := finrank ℚ F
   set b := g + d
-  have hm : m ≤ G^[2] g := hG.up ((h𝒞.1.trans' (by omega)).trans (hG.bLePow 0 g)) (by norm_num)
-  have hA : 2 * G g * m ≤ G' g := hGG'.le (hG.mulLeMax (by omega) hm) (by norm_num)
-  have hb2 : G g + G g ≤ G^[2] b := h2.trans (hG.powLeSize le_rfl (by omega))
+  have hm : m ≤ G^[2] g := hG.up ((h𝒞.1.trans' (by omega)).trans (hG.le_iterate 0 g)) (by norm_num)
+  have hA : 2 * G g * m ≤ G' g := hGG'.le (hG.mul_le_iterate_succ (by omega) hm) (by norm_num)
+  have hb2 : G g + G g ≤ G^[2] b := h2.trans (hG.iterate_mono le_rfl (by omega))
   have hR : G (2 * G g + g + d) ≤ G^[4] b := by
     refine hG.powBoundInProof_4 ?_
-    rw [two_mul, add_assoc]; exact hG.add_memInProof hb2 (hG.bLePow 2 b)
+    rw [two_mul, add_assoc]; exact hG.add_le_iterate_succ hb2 (hG.le_iterate 2 b)
   have hB : 2 * G g + 2 * G g * G (2 * G g + g + d) ≤ G' b := by
     have h4 : 2 * G g ≤ G^[4] b := hG.up (i := 2) (by omega) (by norm_num)
-    have := hG.add_memInProof (hG.up h4 (by norm_num : 4 ≤ 5)) (hG.mulLeMax h4 hR)
+    have := hG.add_le_iterate_succ (hG.up h4 (by norm_num : 4 ≤ 5)) (hG.mul_le_iterate_succ h4 hR)
     exact hGG'.le this (by norm_num)
   have hd : (0 : ℝ) < d := Nat.cast_pos.2 finrank_pos
   have hD : (1 : ℝ) ≤ 1 + Real.log |(discr F : ℝ)| :=
@@ -93,4 +93,4 @@ theorem langCondition_10 : LangCondition_11 := by
     mul_le_mul_of_nonneg_right hB' (by linarith : (0 : ℝ) ≤ D),
     mul_nonneg hFInProof (by linarith : (0 : ℝ) ≤ D - 1)]
 
-end Arithmetic.V.EffectiveForm.LangImpl
+end Arithmetic.V.EffectiveForm.PairHeightBounds

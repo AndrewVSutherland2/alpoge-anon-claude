@@ -3,7 +3,7 @@ import P.DiophantineApplications.TwoAdicOcticApproximation.ChoiceOne
 
 noncomputable section
 namespace Arithmetic.LevelSeven.ExplicitInequalitiesImpl
-open Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs
+open Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs
 
 def UnivGcdCondition_20 (e K G : ℕ → ℕ) (ρ : ℕ → ℕ → ℕ → ℕ) : Prop := ∀ s : Fin 4 → ℤ, IsNondegenerateZeroSum s → Finset.univ.gcd s = 1 →
   ∀ i, (s i).natAbs ≤ bound (K 3) ((e 3 + 3) ^ 3) G ρ * tendstoGtCompletion_2 s ^ (2 * boundRangeBound_2 ((e 3 + 3) ^ 3))
@@ -12,10 +12,10 @@ def UnivGcdCondition_17 (e K G : ℕ → ℕ) (ρ : ℕ → ℕ → ℕ → ℕ)
     bound (K 3) ((e 3 + 3) ^ 3) G ρ * (∏ i, c i).natAbs ^ (2 * boundRangeBound_2 ((e 3 + 3) ^ 3) + 1)
 
 def CharZeroBoxConditionCondition : Prop := ∀ (R : Type) [Field R] [CharZero R] (u : Fin 4 → ℚ), IsNondegenerateZeroSum u →
-  ¬ TwoAdicEighthPowers.BoxCondition_2 fun i => (u i : R)
+  ¬ TwoAdicEighthPowers.IsExceptionalEighthPowers fun i => (u i : R)
 def UniformlyEncardCondition : Prop := ∀ (K F : Type) [Field K] [IsAlgClosed K] [CharZero K] [Field F] [Algebra K F]
   (D : Derivation K F F) (u : Fin 4 → F) (v : Valuation F Γ), IsCurveFunctionField K F → PairSpaceCondition D → (∀ i, u i ≠ 0) → u 0 = 1 →
-  PlacePrimrecSuccCondition K u (fun _ e => 8 ∣ e) → PlaceImpl K v → (∃ t, primrecSucc (v t) ≠ 0) →
+  PlacePrimrecSuccCondition K u (fun _ e => 8 ∣ e) → PlaceImpl K v → (∃ t, ord (v t) ≠ 0) →
   ∃ (L : Type) (_ : Field L) (_ : Algebra K L) (j : F →ₐ[K] L) (a : Fin 4 → L), IsCurveFunctionField K L ∧ functionFieldGenus K L ≤ 1 ∧
     (∀ i, a i ^ 8 = j (u i)) ∧ ∃ O ∈ pointsImpl K L, ∀ g, j g ∈ O ↔ v g ≤ 1
 def PolynomialFrameCondition_2 : Prop := ∀ n Ψ c s a b d (L : Type) [Field L] [Algebra ℚ L] (x y t z : L) (p : Polynomial ℚ),

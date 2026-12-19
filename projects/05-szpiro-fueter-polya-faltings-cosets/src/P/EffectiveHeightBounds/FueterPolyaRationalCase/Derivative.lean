@@ -230,7 +230,7 @@ open PlaceConditionCondition_2 in
 theorem frameInProof_18 : PlaceConditionCondition_2 := by
   intro hLog liftInProof_39 eReal_12 K _ _ P O hfin hdivImpl
   obtain ⟨hO, z, hz⟩ := hdivImpl
-  obtain ⟨π, hValueNeZero, primrecSuccPolynomial, hOMembership_9, halg⟩ := eReal_12 K P O z hfin hO hz
+  obtain ⟨π, argumentInProof_428, primrecSuccPolynomial, hOMembership_9, halg⟩ := eReal_12 K P O z hfin hO hz
   obtain ⟨P', O', hx, hy, hcomap, hD⟩ := liftInProof_39 K P O
   have hle : ∀ w, O'.valuation (algebraMap K _ w) ≤ 1 ↔ O.valuation w ≤ 1 := by
     intro w
@@ -246,7 +246,7 @@ theorem frameInProof_18 : PlaceConditionCondition_2 := by
     rw [aeval_algebraMap_apply, heq]
     exact hz p hp
   have hValuationIdentity_73 : O'.valuation (algebraMap K (AlgebraicClosure K) π) < 1 := (hlt π).2 primrecSuccPolynomial
-  have hAlgebraMapNeRoot_4 : algebraMap K (AlgebraicClosure K) π ≠ 0 := (_root_.map_ne_zero _).2 hValueNeZero
+  have hAlgebraMapNeRoot_4 : algebraMap K (AlgebraicClosure K) π ≠ 0 := (_root_.map_ne_zero _).2 argumentInProof_428
   have algebraMapSubscheme := isAlgebraicAlgebraMap_6 halg
   have hjacImpl : ∀ u v, P'.arithmeticEqMvPolynomial (algebraMap K _ u) (algebraMap K _ v) = algebraMap K _ (P.arithmeticEqMvPolynomial u v) := by
     intro u v

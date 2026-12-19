@@ -1,6 +1,6 @@
 module
 public import P.LogMeasureWeights.ConePointAverages.DistLeCard
-public import P.GaloisPrimeEstimates.ProjectiveLineWindows.TowerConstants
+public import P.GaloisPrimeEstimates.ProjectiveLineWindows.DigitLevelRules
 import P.LogMeasureWeights.WeightFamilyBounds.SubmoduleZMod
 import P.GaloisPrimeEstimates.ProjectiveLineWindows.Trans
 import P.Framework.PrimePowerFiltrations.EquivariantRules.SubmoduleMatrix

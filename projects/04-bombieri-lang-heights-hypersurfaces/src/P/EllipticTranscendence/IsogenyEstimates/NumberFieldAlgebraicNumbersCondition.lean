@@ -1,5 +1,5 @@
 import Mathlib
-import P.EllipticTranscendence.IsogenyEstimates.AffineHeight
+import P.EllipticTranscendence.IsogenyEstimates.AbsoluteLogHeight
 import P.EllipticTranscendence.IsogenyEstimates.RatFuncDenom
 import P.EllipticTranscendence.IsogenyEstimates.TaylorExpansion
 import P.EllipticTranscendence.IsogenyEstimates.RatFuncToAffine
@@ -78,7 +78,7 @@ def TendstoFilterCondition_3 : Prop :=
         ∃ α : ℕ, α ∣ N ∧ V.gam fr'.lam (fr'.addSubgroupLam N T α) ≠ 0 ∧ ∃ hγ : V.gam fr'.lam (fr'.addSubgroupLam N T α) ∈ intermediateFieldAlgebraicClosure W,
           Core.numberFieldHeightOneSpectrum v (⟨V.gam fr'.lam (fr'.addSubgroupLam N T α), hγ⟩ : intermediateFieldAlgebraicClosure W) ≤
               (Ideal.absNorm v.asIdeal : ℝ) ^ (-(Real.sqrt N / 2)) ∧
-            affineHeightImpl (V.gam fr'.lam (fr'.addSubgroupLam N T α)) ≤ 2 * affineHeightImpl fr'.lam + 20 * Real.log (2 * N)
+            absoluteLogHeight (V.gam fr'.lam (fr'.addSubgroupLam N T α)) ≤ 2 * absoluteLogHeight fr'.lam + 20 * Real.log (2 * N)
 
 def TendstoFilterCondition_4 : Prop :=
   TendstoFilterCondition_3 → G.NumberFieldFinitePlaceCondition_33 → G.DivisorsCardCondition_3 → G.NumberFieldLogFinrankCondition_3 → G.NumberFieldHeightOneSpectrum_41 → G.NumberFieldHeightOneSpectrum_38 → G.NumberFieldHeightOneSpectrum_35 → G.CharZeroAffineHeightCondition → NumberFieldWeierstrassCurveCondition_25
@@ -86,7 +86,7 @@ def TendstoFilterCondition_4 : Prop :=
 def NumberFieldWeierstrassCurveCondition_62 : Prop :=
   ∀ (K : Type) [Field K] [NumberField K] (W : WeierstrassCurve K) [W.IsElliptic] (N : ℕ) (T : Pt W),
     UltrafilterTendstoTendstoCharZero W N T → 5 ≤ N → ∀ (fr : Frame W) (subalgebraInProof_15 : ℕ), 1024 ≤ subalgebraInProof_15 →
-      affineHeightImpl fr.lam ≤ (Core.coreInProof_2 subalgebraInProof_15 : ℝ) ∨ (N : ℝ) ≤ 16 * (Core.coreInProof_2 subalgebraInProof_15 : ℝ) ^ 9 ∨
+      absoluteLogHeight fr.lam ≤ (Core.coreInProof_2 subalgebraInProof_15 : ℝ) ∨ (N : ℝ) ≤ 16 * (Core.coreInProof_2 subalgebraInProof_15 : ℝ) ^ 9 ∨
         ∀ Ps : Finset ℕ,
           (∀ p ∈ Ps, p.Prime ∧ Core.coreInProof_2 subalgebraInProof_15 < p ∧ ¬ p ∣ 6 * N ∧ (p : ℤ) ∣ discr (intermediateFieldInProof_16 fr.lamDivMem) ∧
             ∀ v : HeightOneSpectrum (𝓞 (intermediateFieldAlgebraicClosure W)), (p : 𝓞 (intermediateFieldAlgebraicClosure W)) ∈ v.asIdeal →

@@ -55,7 +55,7 @@ theorem realZMODConditionIff (hM : M ≠ 0) (h₄ : 4 ∣ M) (p : toLexInProof (
   exact Prod.ext (funext fun i => key _) (funext fun i => key _)
 
 theorem aevalEqZero_49 (hM : M ≠ 0) {G : MvPolynomial (CharZeroDerivationRankGermData g M) ℂ}
-    (h : ∀ q ∈ siegel_2 g M, eval q G = 0) : aeval (mvPowerSeries_10 M (ex (2 / M ^ 2))) G = 0 := by
+    (h : ∀ q ∈ thetaConstantCone g M, eval q G = 0) : aeval (mvPowerSeries_10 M (ex (2 / M ^ 2))) G = 0 := by
   have one : subringMvPolynomial (Complex.I • (1 : Matrix (Fin g) (Fin g) ℂ)) := ⟨isSymm_one.smul _, by
     convert PosDef.one (n := Fin g) (R := ℝ) using 1
     ext i j
@@ -80,8 +80,8 @@ private theorem isPrimitiveRoot_12 (hM : M ≠ 0) : IsPrimitiveRoot (ex (1 / M ^
   push_cast
   ring_nf
 
-private theorem siegelIff (hL : factorialInProof g ≤ M) (h₄ : 4 ∣ M) {D : ℕ} (c : (Fin D → toLexInProof (Fin g) M) → ℂ) :
-    (∀ q ∈ siegel_2 g M, eval q (∑ μ, C (c μ) * ∏ j, X (μ j)) = 0) ↔
+private theorem eval_eq_zero_on_thetaConstantCone_iff (hL : factorialInProof g ≤ M) (h₄ : 4 ∣ M) {D : ℕ} (c : (Fin D → toLexInProof (Fin g) M) → ℂ) :
+    (∀ q ∈ thetaConstantCone g M, eval q (∑ μ, C (c μ) * ∏ j, X (μ j)) = 0) ↔
       ∀ d, c ⬝ᵥ piFinsetIcc (t := factorialInProof_29 g M ^ 3 * D) (ex (1 / M ^ 2)) d = 0 := by
   have hM : M ≠ 0 := (lt_of_lt_of_le (by unfold factorialInProof; positivity) hL).ne'
   have sq : ex (1 / M ^ 2) ^ 2 = ex (2 / M ^ 2) := by rw [sq, ← SpanBoundArithmeticActionCondition.addEqMul, ← add_div, one_add_one_eq_two]
@@ -108,7 +108,7 @@ theorem iffLtOfLtOfLeUnfold (hL : factorialInProof g ≤ M) (h₄ : 4 ∣ M) {e 
   have prim := isPrimitiveRoot_12 hM
   have ne (b : toLexInProof (Fin g) M) : phaseInProof_2 b ≠ 0 := SpanBoundArithmeticActionCondition.valueNeZero _
   have cone : (∃ Ω, subringMvPolynomial Ω ∧ ∃ κ : ℂ, κ ≠ 0 ∧ intermediateFieldInProof_3 M Ω = κ • (e ∘ y)) ↔
-      (fun b => phaseInProof_2 b * e (y b)) ∈ siegel_2 g M := by
+      (fun b => phaseInProof_2 b * e (y b)) ∈ thetaConstantCone g M := by
     refine exists_congr fun Ω => and_congr_right fun h => ⟨fun ⟨κ, infinitePlaceInProof, k⟩ => ⟨κ⁻¹, inv_ne_zero infinitePlaceInProof, funext fun b => ?_⟩,
       fun ⟨κ, infinitePlaceInProof, k⟩ => ⟨κ⁻¹, inv_ne_zero infinitePlaceInProof, funext fun b => mul_left_cancel₀ (ne b) ?_⟩⟩
     · rw [Pi.smul_apply, mulIdentity_20 h.1, show intermediateFieldInProof Ω (mvPolynomialEqAeval b) = κ * e (y b) from congrFun k b,
@@ -120,9 +120,9 @@ theorem iffLtOfLtOfLeUnfold (hL : factorialInProof g ≤ M) (h₄ : 4 ∣ M) {e 
       prim.pow_ne_one_of_pos_of_lt (mem_Ioo.1 hj).1.ne' (mem_Ioo.1 hj).2⟩]
   refine and_congr (by simp [ne]) ⟨fun h G hG rel => ?_, fun h c hc => ?_⟩
   · obtain ⟨c, rfl⟩ := ModelTranscendentalCondition.finsuppMemSupport _ G hG
-    simpa [dotProduct, sumIdentity_88] using h c ((siegelIff hL h₄ c).1 rel)
+    simpa [dotProduct, sumIdentity_88] using h c ((eval_eq_zero_on_thetaConstantCone_iff hL h₄ c).1 rel)
   · simpa [dotProduct, sumIdentity_88] using h _ (IsHomogeneous.sum _ _ _ fun μ _ => IsHomogeneous.C_mul (by
       simpa using IsHomogeneous.prod univ _ (fun _ => 1) fun j _ => isHomogeneous_X ℂ (μ j)) _)
-      ((siegelIff hL h₄ c).2 hc)
+      ((eval_eq_zero_on_thetaConstantCone_iff hL h₄ c).2 hc)
 
 end ExplicitAbelianVarieties.AbelianVarietyEnumeration

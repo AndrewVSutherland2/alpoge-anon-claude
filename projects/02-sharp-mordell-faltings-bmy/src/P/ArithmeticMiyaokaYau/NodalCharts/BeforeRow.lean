@@ -12,7 +12,7 @@ theorem subalgebraInProof_35 : SchemeBranchSmoothCurveIntegralData :=
   have v := s.restrictInProof_11 b u
   ⟨SectionsConesFramesSeparatesData.schemeInProof, SectionsConesFramesSeparatesData.evalEqPow.aevalEqAlgebraMap, SectionsConesFramesSeparatesData.change, a.dimensionInProof_8, a.dimensionInProof_24, SmoothCurve.submoduleSubfield_12.branchInProof_4 a, b.openPartialHomeomorphEqTarget,
     SmoothCurve.submoduleSubfield_12.branchInProof_3 a, s.restrictInProof_30 b, s.restrictInProof_32 b, s.restrictInProof_16 b,
-    SmoothCurve.NodalFamilyLemmas.szpiroCount.integralInProof_5, u, v, s.restrictInProof_22 b, s.arithmeticCondition_24 b u v, s.restrictInProof_10 b u v,
+    SmoothCurve.NodalFamilyLemmas.nodal_family_facts.integralInProof_5, u, v, s.restrictInProof_22 b, s.arithmeticCondition_24 b u v, s.restrictInProof_10 b u v,
     s.restrictInProof_24 b⟩
 
 theorem modelIdentities : SectionIdentities ∧ DegreeIdentities ∧ NodeIdentities ∧ RankEq :=
@@ -22,7 +22,7 @@ theorem placeDistinct : SubmoduleFieldFieldCondition ∧ ValuationSubringIsDiscr
   ⟨arithmeticSchemeSetting_10 subalgebraInProof_35, hqAlgebraize_2 subalgebraInProof_35, fibreFlatIntegralCondition_2 subalgebraInProof_35, fibreFlatIntegralCondition subalgebraInProof_35, appIdentityFibreFlat_2 subalgebraInProof_35, arithmeticSchemeSetting_7 subalgebraInProof_35⟩
 
 theorem row : PosMatrixSubData ∧ NumberFieldSmoothCurveCondition_41 ∧ IntermediateFieldAlgebraicClosure :=
-  arithmeticSchemeSetting_17 subalgebraInProof_35 rootIffScheme Parshin.exact genusEqLog szpiroConjectureSharpOverFieldDone doneScheme_2 doneScheme schemeRootIff
+  arithmeticSchemeSetting_17 subalgebraInProof_35 rootIffScheme Parshin.exact genusEqLog node_count_le doneScheme_2 doneScheme schemeRootIff
 
 theorem globalModel : GlobalModel := squarefreeMonicIdentity subalgebraInProof_35 SectionsConesFramesSeparatesData.rootIff_2.1 SectionsConesFramesSeparatesData.rootIff_2.2.1
 

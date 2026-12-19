@@ -176,9 +176,9 @@ theorem idealLePow_2 (q₀ : Nat.Primes) (e n : ℕ) (π : ℕ → 𝓞 L) (prim
         have := Ideal.sub_mem _ hbe hrestImpl
         rwa [← Finset.add_sum_erase _ f (Finset.mem_range.2 hn), add_sub_cancel_right] at this
       apply prodMemSum_22 hp (Finset.range n) π o (fun j hj => hnot j (Finset.mem_range.1 hj))
-      have rEqZero : f 0 = ∏ j ∈ Finset.range n, π j := by
+      have argumentInProof_438 : f 0 = ∏ j ∈ Finset.range n, π j := by
         rw [hf]; simp only [pow_zero, one_mul]; rw [Finset.range_eq_Ico]
-      rwa [rEqZero] at h0
+      rwa [argumentInProof_438] at h0
     calc ∏ j ∈ Finset.range n, Q j ≤ 𝔯 ^ V := iocLePow _ _ _ _ fun j _ => hleInProof j
       _ ≤ 𝔯 ^ m := Ideal.pow_le_pow_right hSupportSubsetV
   have hdvd : Ideal.absNorm (Ideal.span {∑ k ∈ Finset.range n, f k, s ^ n}) ∣ (q₀ : ℕ) ^ n := by

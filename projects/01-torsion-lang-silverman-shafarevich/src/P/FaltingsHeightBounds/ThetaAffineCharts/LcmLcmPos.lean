@@ -1,5 +1,5 @@
 module
-public import P.FaltingsHeightBounds.ThetaMapInjectivity.ArithmeticAbelianHeightsCondition2
+public import P.FaltingsHeightBounds.ThetaMapInjectivity.ThetaFormsFinrankLe
 public import P.FaltingsHeightBounds.ThetaAffineCharts.EquivRefl
 public import P.FaltingsHeightBounds.ThetaAffineCharts.EvalNeEq
 public import P.FaltingsHeightBounds.ThetaAffineCharts.ArithmeticAbelianHeights
@@ -275,8 +275,8 @@ private lemma existsMvPolynomial_5 {g : ℕ} (L : Type) [Field L] (i : L →+* �
   rw [RingHom.mem_ker, AlgHom.comp_apply, IsScalarTower.coe_toAlgHom', Ideal.Quotient.mkₐ_eq_mk,
     IsFractionRing.to_map_eq_zero_iff, Ideal.Quotient.eq_zero_iff_mem]
 
-private lemma intermediateFieldNeSum {g M : ℕ} (hM : 0 < M) (cyclotomicField : MatrixSiegelCondition_123 g M hM)
-    (cyclotomicField_2 : MatrixSiegelCondition_46 g M) {τ : Matrix (Fin g) (Fin g) ℂ} (hτ : SiegelImpl τ)
+private lemma intermediateFieldNeSum {g M : ℕ} (hM : 0 < M) (cyclotomicField : LinearRelationDescendsToAlgebraic g M hM)
+    (cyclotomicField_2 : ThetaRelationIdealDefinedOverBase g M) {τ : Matrix (Fin g) (Fin g) ℂ} (hτ : SiegelImpl τ)
     {L : Type} [Field L] [NumberField L] {i : L →+* ℂ} {y : CharZeroDerivationRankGermData g M → L}
     (hy : ArithmeticAbelianHeightsCondition i (expInProof M τ) y) {F : Type} [Field F] [Algebra L F]
     {ρ : MvPolynomial (CharZeroDerivationRankGermData g M) L →ₐ[L] F} (hρ : RingHomKerCondition L i τ M F ρ)

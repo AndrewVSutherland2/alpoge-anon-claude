@@ -33,45 +33,45 @@ theorem boundedDegree_12 {γ ι ζ φ : Type} {𝒜 : UniformlyEncardCondition �
 
 variable {G : ℕ → ℕ}
 
-theorem addBound_105 (hG : ValuationCondition G) {g n D' φ : ℕ} (hn : n ≤ g) (hD : D' ≤ G (g + n)) (hφ : φ ≤ g) :
+theorem addBound_105 (hG : IsGrowthFunction G) {g n D' φ : ℕ} (hn : n ≤ g) (hD : D' ≤ G (g + n)) (hφ : φ ≤ g) :
     D' * φ * g + 1 ≤ G^[5] g := by
   have h0 : g ≤ G^[0] g := le_rfl
-  have h1 : g + n ≤ G^[1] g := hG.add_memInProof h0 (hn.trans h0)
+  have h1 : g + n ≤ G^[1] g := hG.add_le_iterate_succ h0 (hn.trans h0)
   have h2 : D' ≤ G^[2] g := hD.trans (hG.powBoundInProof_4 h1)
-  have h3 : D' * φ ≤ G^[3] g := hG.mulLeMax h2 (hG.up (hφ.trans h0) (by norm_num))
-  have h4 : D' * φ * g ≤ G^[4] g := hG.mulLeMax h3 (hG.up h0 (by norm_num))
-  exact hG.add_memInProof h4 (by have := hG.addLeMax 4 g; omega)
+  have h3 : D' * φ ≤ G^[3] g := hG.mul_le_iterate_succ h2 (hG.up (hφ.trans h0) (by norm_num))
+  have h4 : D' * φ * g ≤ G^[4] g := hG.mul_le_iterate_succ h3 (hG.up h0 (by norm_num))
+  exact hG.add_le_iterate_succ h4 (by have := hG.add_le_iterate 4 g; omega)
 
-theorem degreeLeTotalDegree (hG : ValuationCondition G) {g n k a e : ℕ} (hnk : n + k ≤ g) (ha : a ≤ G^[5] g) (he : e ≤ G (g + n + k + a)) :
+theorem degreeLeTotalDegree (hG : IsGrowthFunction G) {g n k a e : ℕ} (hnk : n + k ≤ g) (ha : a ≤ G^[5] g) (he : e ≤ G (g + n + k + a)) :
     e ≤ G^[7] g := by
   have h0 : g ≤ G^[0] g := le_rfl
-  have h1 : g + n ≤ G^[1] g := hG.add_memInProof h0 (by omega)
-  have h2 : g + n + k ≤ G^[2] g := hG.add_memInProof h1 (hG.up (show k ≤ G^[0] g by omega) (by norm_num))
-  have h6Impl : g + n + k + a ≤ G^[6] g := hG.add_memInProof (hG.up h2 (by norm_num)) ha
+  have h1 : g + n ≤ G^[1] g := hG.add_le_iterate_succ h0 (by omega)
+  have h2 : g + n + k ≤ G^[2] g := hG.add_le_iterate_succ h1 (hG.up (show k ≤ G^[0] g by omega) (by norm_num))
+  have h6Impl : g + n + k + a ≤ G^[6] g := hG.add_le_iterate_succ (hG.up h2 (by norm_num)) ha
   exact he.trans (hG.powBoundInProof_4 h6Impl)
 
-theorem addLePow_89 (hG : ValuationCondition G) {g' a D' : ℕ} (ha : a ≤ G^[5] g') (hD : D' ≤ G^[2] g') :
+theorem addLePow_89 (hG : IsGrowthFunction G) {g' a D' : ℕ} (ha : a ≤ G^[5] g') (hD : D' ≤ G^[2] g') :
     a * g' + D' + G g' ≤ G^[8] g' := by
-  have h6Impl : a * g' ≤ G^[6] g' := hG.mulLeMax ha (hG.bLePow 5 g')
-  have h7 : a * g' + D' ≤ G^[7] g' := hG.add_memInProof (hG.up h6Impl (by norm_num)) (hG.up hD (by norm_num))
-  exact hG.add_memInProof h7 (hG.up (hG.powBoundInProof_4 (show g' ≤ G^[0] g' from le_rfl)) (by norm_num))
+  have h6Impl : a * g' ≤ G^[6] g' := hG.mul_le_iterate_succ ha (hG.le_iterate 5 g')
+  have h7 : a * g' + D' ≤ G^[7] g' := hG.add_le_iterate_succ (hG.up h6Impl (by norm_num)) (hG.up hD (by norm_num))
+  exact hG.add_le_iterate_succ h7 (hG.up (hG.powBoundInProof_4 (show g' ≤ G^[0] g' from le_rfl)) (by norm_num))
 
-theorem addLePow_95 (hG : ValuationCondition G) {g' h e : ℕ} (hh : h ≤ G^[8] g') (he : e ≤ G^[7] g') :
+theorem addLePow_95 (hG : IsGrowthFunction G) {g' h e : ℕ} (hh : h ≤ G^[8] g') (he : e ≤ G^[7] g') :
     G h + 8 * (g' + e + G g' + 1) ≤ G^[12] g' := by
-  have h8Impl : g' + e ≤ G^[8] g' := hG.add_memInProof (hG.bLePow 7 g') he
+  have h8Impl : g' + e ≤ G^[8] g' := hG.add_le_iterate_succ (hG.le_iterate 7 g') he
   have h9Impl : g' + e + G g' ≤ G^[9] g' :=
-    hG.add_memInProof h8Impl (hG.up (hG.powBoundInProof_4 (show g' ≤ G^[0] g' from le_rfl)) (by norm_num))
-  have h10Impl : g' + e + G g' + 1 ≤ G^[10] g' := hG.add_memInProof h9Impl (by have := hG.addLeMax 9 g'; omega)
+    hG.add_le_iterate_succ h8Impl (hG.up (hG.powBoundInProof_4 (show g' ≤ G^[0] g' from le_rfl)) (by norm_num))
+  have h10Impl : g' + e + G g' + 1 ≤ G^[10] g' := hG.add_le_iterate_succ h9Impl (by have := hG.add_le_iterate 9 g'; omega)
   have h11Impl : 8 * (g' + e + G g' + 1) ≤ G^[11] g' :=
-    hG.mulLeMax (by have := hG.addLeMax 10 g'; omega) h10Impl
-  exact hG.add_memInProof (hG.up (hG.powBoundInProof_4 hh) (by norm_num)) h11Impl
+    hG.mul_le_iterate_succ (by have := hG.add_le_iterate 10 g'; omega) h10Impl
+  exact hG.add_le_iterate_succ (hG.up (hG.powBoundInProof_4 hh) (by norm_num)) h11Impl
 
 end LiftCondition_31
 
 open LiftCondition_31 in
 theorem liftCondition_27 : LiftCondition_31 := by
   intro G G' hL family cover count product γ Φ B _ _ _ s 𝓜 I n k g C elimPos hcomp extInProof_2 hn hnk hExpSymNonneg
-  have hG : ValuationCondition G := hL.1
+  have hG : IsGrowthFunction G := hL.1
   obtain ⟨D', hStalkIdealBound, hD'⟩ := family γ Φ B s 𝓜 I g elimPos hcomp extInProof_2 n hn
   set finrankEqSubmodule : ℕ := D' * Fintype.card Φ * g + 1 with cardMax_5
   have hPowEqAddBound_2 : finrankEqSubmodule ≤ G^[5] g := addBound_105 hG (by omega) hStalkIdealBound (by have := extInProof_2.1; omega)
@@ -91,8 +91,8 @@ theorem liftCondition_27 : LiftCondition_31 := by
   set g'' : ℕ := finrankEqSubmodule * g' + D' + G g' with gInProof_5
   have hGEqLeMulOfPosLeft : g' ≤ g'' := (Nat.le_mul_of_pos_left g' hGInProof_4).trans (by omega)
   have hGIdentity_3 : g'' ≤ G^[8] g' :=
-    addLePow_89 hG (hPowEqAddBound_2.trans (hG.powLeSize le_rfl hgg')) (hStalkIdealBound.trans ((hG.powBoundInProof_4
-      (hG.add_memInProof (show g ≤ G^[0] g from le_rfl) ((show n ≤ g by omega).trans le_rfl))).trans (hG.powLeSize le_rfl hgg')))
+    addLePow_89 hG (hPowEqAddBound_2.trans (hG.iterate_mono le_rfl hgg')) (hStalkIdealBound.trans ((hG.powBoundInProof_4
+      (hG.add_le_iterate_succ (show g ≤ G^[0] g from le_rfl) ((show n ≤ g by omega).trans le_rfl))).trans (hG.iterate_mono le_rfl hgg')))
   have hOneLeLogDiscr : finrankEqSubmodule * l + (finrankEqSubmodule * D + D') + Fintype.card 𝒞 ≤ g'' := by
     have : finrankEqSubmodule * l + finrankEqSubmodule * D ≤ finrankEqSubmodule * g' := by rw [← mul_add]; exact Nat.mul_le_mul_left _ (by omega)
     omega
@@ -117,10 +117,10 @@ theorem liftCondition_27 : LiftCondition_31 := by
     refine ⟨m, Q, A, R, h, hh, hdegImpl, hEqInProof_34, fun i => ⟨qMemDep (hA i).1 ?_, fun f => ⟨qMemDep (hEvalGt i f) ?_,
       formHeightImpl p n c f (Q i) (R i f) (hSubalgebraEndMembership i f)⟩⟩⟩ <;> exact Nat.cast_le.2 (le_max_left _ _)
   set constInProof_2 : ℕ := G g'' + 8 * (g' + e + G g' + 1) with constG
-  have hPowEqLeRfl_5 : constInProof_2 ≤ G^[12] g' := addLePow_95 hG hGIdentity_3 (heG.trans (hG.powLeSize le_rfl hgg'))
+  have hPowEqLeRfl_5 : constInProof_2 ≤ G^[12] g' := addLePow_95 hG hGIdentity_3 (heG.trans (hG.iterate_mono le_rfl hgg'))
   have hConstIdentity_5 : g' ≤ constInProof_2 := by omega
   have hsum : n + max e p₀ + e + d + Fintype.card γ + Fintype.card (Fin s) + Fintype.card Bool +
-      Fintype.card (TowerConstantsImpl Φ s) + Fintype.card 𝒞 ≤ constInProof_2 := by
+      Fintype.card (FrameCoordIndex Φ s) + Fintype.card 𝒞 ≤ constInProof_2 := by
     have hmax : max e p₀ ≤ e + p₀ := max_le (by omega) (by omega)
     simp only [Fintype.card_sum, Fintype.card_option, Fintype.card_fin, Fintype.card_bool]
     omega
@@ -133,7 +133,7 @@ theorem liftCondition_27 : LiftCondition_31 := by
     have h2 : (g' : ℝ) ≤ constInProof_2 := Nat.cast_le.2 hConstIdentity_5
     exact max_le (max_le (by linarith) (by linarith)) (Nat.cast_nonneg _)
   have asIdealInProof_4 : 1 ≤ (constInProof_2 : ℝ) * r := hr.trans (mul_le_mul_of_nonneg_right (Nat.cast_le.2 hConstIdentity_5) hr0.le)
-  obtain ⟨ρ, hGBound_2, hDenIdentity_3⟩ := product γ (Fin s) Bool (TowerConstantsImpl Φ s) 𝒞 𝒜 I n (max e p₀) e d constInProof_2 1 (max (max C C') 0) r
+  obtain ⟨ρ, hGBound_2, hDenIdentity_3⟩ := product γ (Fin s) Bool (FrameCoordIndex Φ s) 𝒞 𝒜 I n (max e p₀) e d constInProof_2 1 (max (max C C') 0) r
     trivial hn (hEt I elimPos) unitInProof_2 hsum (boundedDegree_12 hFormHeightCover (by omega)) (by rw [mul_one]; exact_mod_cast
       (show 1 ≤ constInProof_2 by omega)) scaleInProof_5 asIdealInProof_4
   have hρ : 0 < ρ := by

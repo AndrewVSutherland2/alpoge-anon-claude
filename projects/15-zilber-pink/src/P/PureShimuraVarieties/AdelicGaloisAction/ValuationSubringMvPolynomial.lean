@@ -3,8 +3,8 @@ import P.PureShimuraVarieties.AdelicGaloisAction.FractionRingAlgebraMap
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl.SubgroupTopCondition_3
-open Matrix Finset PureShimura.SpecialPointFrobenius PureShimura.L PureShimura.BinaryPolynomialImpl.A Complex
+namespace PureShimura.MatrixLieAlgebras.SubgroupTopCondition_3
+open Matrix Finset PureShimura.SpecialPointFrobenius PureShimura.L PureShimura.MatrixLieAlgebras.A Complex
 open AdelicGaloisAction (subalgebraInProof_9 fromBlocksIdentity degreeOfEqMinpoly)
 section
 variable {n m : ℕ} {R R' : Type} [Field R] [CharZero R] [Field R'] [CharZero R'] {L : LieLattice n} {L' : LieLattice m}
@@ -41,7 +41,7 @@ theorem factorialBoundCut (f3Impl : AdelicGaloisAction.hscalarImpl) (addBound_3 
     exact ⟨hx, z⟩
   exact ⟨submoduleIff_3.2 fun φ => (q φ).1, mEqN fun φ => (q φ).2.trans (castHomIdentity_2 φ α _).symm⟩
 def ValuationSubringMvPolynomial_6 (S : EvenAevalIdentityValuationData) : Prop := CharZeroCondition_3 S fun D x k _ _ P => D.FiniteDimensionalStarCondition x → HsInProof x (canonicalHeights_2 (S.C D) k x P)
-theorem subringCoefficientNormMap (logLeNatAbs : EncArrCondition) (t1 : CoreConditionSpanInsertCondition) (univPiFinset : AdelicGaloisAction.ArithmeticActionSpanBoundCondition) (fin : MvPolynomialEvalCondition_4) (valuationLtOne : SpecialPointFrobenius.SubMembershipValuationCondition) (oneLtLog : AdelicGaloisAction.MvPolynomialSubgroupCondition) (en : Top.MatrixSubmoduleCondition_3) (ln : SubsemiringDepSubmoduleCondition) {S : EvenAevalIdentityValuationData}
+theorem subringCoefficientNormMap (argumentInProof_481 : EncArrCondition) (t1 : CoreConditionSpanInsertCondition) (univPiFinset : AdelicGaloisAction.ArithmeticActionSpanBoundCondition) (fin : MvPolynomialEvalCondition_4) (valuationLtOne : SpecialPointFrobenius.SubMembershipValuationCondition) (oneLtLog : AdelicGaloisAction.MvPolynomialSubgroupCondition) (en : Top.MatrixSubmoduleCondition_3) (ln : SubsemiringDepSubmoduleCondition) {S : EvenAevalIdentityValuationData}
     (rc : TopCanonicalHeightsCondition S) : ValuationSubringMvPolynomial_6 S := by
   intro D x k l _ P h c
   classical
@@ -87,15 +87,15 @@ theorem subringCoefficientNormMap (logLeNatAbs : EncArrCondition) (t1 : CoreCond
   have kroneckerMapEqTrace : ∀ w, idealSpan_2 ℂ α *ᵥ w = 0 → w ∈ integralBound (D.cenImpl U) := fun w q => toCMemIntegralBound.2 fun φ => (isUnitComap _).2 (natDegreeEqQ.ker _ (by rw [← castHomIdentity_2, q, matrixPolynomial]))
   have r1 : ∀ {σ g Y g' Y'}, subgroupInProof_3 (S.C D) x σ g Y → subgroupInProof_3 (S.C D') x' σ g' Y' → ad D'.L ℂ (P.j ∘ Y') * idealSpan_2 ℂ α = idealSpan_2 ℂ α * ad D.L ℂ (P.j ∘ Y) ∧
       P.j ∘ Y ∈ integralBound (D.cenImpl (D.cenImpl U)) := fun {σ g Y g' Y'} r r' => by
-    have k1Impl : ∀ a ∈ D.cenImpl U, ad D.L _ Y *ᵥ polynomialMvPolynomial_3 _ a = 0 := fun a p => (ringHomEqSupport logLeNatAbs P r.2).aevalElim (r.1.aevalEqU t1 a (cm p))
+    have k1Impl : ∀ a ∈ D.cenImpl U, ad D.L _ Y *ᵥ polynomialMvPolynomial_3 _ a = 0 := fun a p => (ringHomEqSupport argumentInProof_481 P r.2).aevalElim (r.1.aevalEqU t1 a (cm p))
     refine ⟨isRelPrimeAlgebraMap P.j (mapSumFinsuppIdentityEq fun a => ?_), integralBoundMembership_8 _ (submoduleIff_3.2 fun φ => cenIff.2 fun a p => by
       rw [mulVecDotProductEq, ← idealSpanSubIffEq, k1Impl a p, matrixPolynomial, neg_zero])⟩
     obtain ⟨u, p, c, q, rfl⟩ := supportEqUpdate a
     rw [← mulVec_mulVec, ← mulVec_mulVec, addIdentity_550, mulVec_add, mulVec_add, mulVec_add, k1Impl c q, add_zero, idealSpanIdentity_12 α c,
-      (ringHomEqSupport logLeNatAbs P r'.2).aevalElim (r'.1.aevalEqU t1 _ ((((oneLtLog D').2 x' X').1 _).2 ((e1 c).trans (by rw [(isUnitComap c).1 q x X, mulVec_zero])))), add_zero]
-    exact ((ringHomEqSupport logLeNatAbs P r.2).int (ringHomEqSupport logLeNatAbs P r'.2) (ln D D' _ _ σ U α x x' l g g' ⟨(hU x X).1, X', fun a _ => ⟨fun b _ => lie a b, e1 a⟩⟩ r.1 r'.1)
+      (ringHomEqSupport argumentInProof_481 P r'.2).aevalElim (r'.1.aevalEqU t1 _ ((((oneLtLog D').2 x' X').1 _).2 ((e1 c).trans (by rw [(isUnitComap c).1 q x X, mulVec_zero])))), add_zero]
+    exact ((ringHomEqSupport argumentInProof_481 P r.2).int (ringHomEqSupport argumentInProof_481 P r'.2) (ln D D' _ _ σ U α x x' l g g' ⟨(hU x X).1, X', fun a _ => ⟨fun b _ => lie a b, e1 a⟩⟩ r.1 r'.1)
       (Submodule.subset_span ⟨u, p, rfl⟩)).2
-  have submonoidInProof : canonicalHeights_2 (S.C D) k x P ≤ integralBound (D.subDep x) := both logLeNatAbs P univPiFinset fin h h' fun σ g Y g' Y' r r' q => by
+  have submonoidInProof : canonicalHeights_2 (S.C D) k x P ≤ integralBound (D.subDep x) := both argumentInProof_481 P univPiFinset fin h h' fun σ g Y g' Y' r r' q => by
     obtain ⟨t, a, b⟩ := up _ (H1 q)
     obtain ⟨b', d⟩ := r1 r r'
     refine sub_eq_zero.1 (rankIdentity (v := P.j ∘ Y - t) fun φ => xEqZero_2 (L := D.L) D.mem (Matrix.ext_iff_mulVec.2 fun w => ?_)) ▸ a
@@ -127,8 +127,8 @@ theorem subringCoefficientNormMap (logLeNatAbs : EncArrCondition) (t1 : CoreCond
     refine ⟨n.1, fun t' q => ?_⟩
     obtain ⟨t, p, e⟩ := up t' q
     rw [hω i n.1 t' _ (v1 i n.2.symm t p t' e), v1 i n.2.symm t p t' e])
-    (both logLeNatAbs P univPiFinset fin h' h fun σ g' Y' g Y r' r q => (key _ (submonoidInProof q) _ (r1 r r').1).trans (b q))
+    (both argumentInProof_481 P univPiFinset fin h' h fun σ g' Y' g Y r' r q => (key _ (submonoidInProof q) _ (r1 r r').1).trans (b q))
   refine (spanIdentity_17 mt).trans_le (Submodule.span_le.2 (Set.forall_mem_range.2 fun σ => ?_))
   exact (key _ (spanIdentity_17 mt ▸ Submodule.subset_span ⟨σ, rfl⟩) _ (tendstoGtAtTop σ)).symm.trans (this (spanIdentity_17 mt' ▸ Submodule.subset_span ⟨σ, rfl⟩))
 
-end PureShimura.BinaryPolynomialImpl.SubgroupTopCondition_3
+end PureShimura.MatrixLieAlgebras.SubgroupTopCondition_3

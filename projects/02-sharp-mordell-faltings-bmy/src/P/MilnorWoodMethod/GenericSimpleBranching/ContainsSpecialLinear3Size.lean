@@ -5,9 +5,9 @@ noncomputable section
 namespace Arithmetic.MilnorWood.MarkedCurves.CardNatAbsCondition
 
 open Set Filter Topology Metric
-open GenusImpl (small IsAdmissibleNotInPrimeCondition)
+open PointedCurveNormalForms (small IsAdmissibleNotInPrimeCondition)
 open FormsL2Norm (adjugateEqPerm aIdentity PosDefOrderCondition)
-open GenusImpl (small IsAdmissibleNotInPrimeCondition)
+open PointedCurveNormalForms (small IsAdmissibleNotInPrimeCondition)
 open FormsL2Norm (adjugateEqPerm aIdentity PosDefOrderCondition)
 
 namespace containsSpecialLinear_3
@@ -111,8 +111,8 @@ theorem mulLeA (σ : ℂ → X) (c : ι → X → ℂ) (wt : ι → ℕ) (P : Fi
       obtain ⟨p, hp, hNeInProof⟩ := sinInProof_5
       exact Finset.sum_pos' (fun i _ => by positivity)
         ⟨p, hp, pow_pos (norm_pos_iff.mpr hNeInProof) _⟩
-    have differentiableOnEqExp := Real.log_le_log hpos hupImpl
-    rw [Real.log_mul hK0.ne' (Real.rpow_pos_of_pos hs0Impl _).ne', Real.log_rpow hs0Impl] at differentiableOnEqExp
+    have argumentInProof_397 := Real.log_le_log hpos hupImpl
+    rw [Real.log_mul hK0.ne' (Real.rpow_pos_of_pos hs0Impl _).ne', Real.log_rpow hs0Impl] at argumentInProof_397
     have hc := (abs_le.mp hscImpl).1
     simp only [size] at hc
     rw [Real.log_pow] at hc

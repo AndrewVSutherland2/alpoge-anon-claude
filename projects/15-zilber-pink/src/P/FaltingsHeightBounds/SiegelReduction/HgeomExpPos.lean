@@ -174,7 +174,7 @@ private lemma summableInProof_4 {g : ℕ} {r r₀ : ℝ} (hr0 : 0 ≤ r) (hr1 : 
       _ ≤ r₀ * (((1 + r) / (1 - r)) ^ g - 1) := mul_le_mul_of_nonneg_left (hfin s) hr₀.le
   nlinarith
 
-public theorem hgeomExpPos : MatrixSiegelCondition_110 := by
+public theorem hgeomExpPos : LatticeGaussSumTailLtMain := by
   intro g c hc
   obtain ⟨L₀, hnGe, hgeom⟩ := expPos_23 g
   refine ⟨((g : ℝ) + L₀) / c ^ 2, ?_⟩

@@ -130,8 +130,8 @@ theorem wittVectorSupport : FactorialConditionMonicCondition_4 := by
         by_contra h
         push Not at h
         exact hcP (g₁ n (d * M) p (hB₁ ▸ hB) K (θ / d) (c P) (div_pos hθ hd) hcle h)
-      have hValueNeZero_18 : ω = fun _ => ω 0 := funext fun i => by rw [Subsingleton.elim i 0]
-      rw [hValueNeZero_18, submoduleDep_4, Submodule.mem_comap, AlgHom.toLinearMap_apply, depIffSupport_5, ← htrImpl] at hnot
+      have argumentInProof_431 : ω = fun _ => ω 0 := funext fun i => by rw [Subsingleton.elim i 0]
+      rw [argumentInProof_431, submoduleDep_4, Submodule.mem_comap, AlgHom.toLinearMap_apply, depIffSupport_5, ← htrImpl] at hnot
       push Not at hnot
       obtain ⟨J, hJImpl, hMapDomain⟩ := hnot
       refine ⟨z + Pi.single l (ω 0), fun i => ?_, fun i hi => ?_, b + mapDomain (elimInr_7 l) J, ?_,
@@ -231,7 +231,7 @@ private theorem weightEqPow (p : ℕ) [Fact p.Prime] {r m : ℕ} (a : Projective
   ring
 
 theorem evalGtLow : FactorialConditionMonicCondition_5 := by
-  intro evalGt traceEqSum low p _ K _ _ _ r m N Q γ hN hp hQ hγ hExpLeN
+  intro argumentInProof_465 traceEqSum low p _ K _ _ _ r m N Q γ hN hp hQ hγ hExpLeN
   have hp0 : (0 : ℝ) < (p : ℝ) ^ m := pow_pos (Nat.cast_pos.2 (Fact.out : p.Prime).pos) m
   have hkeyImpl : (r * m).factorial * (N + 1) ^ (r * m) ≤ p := by
     refine le_of_lt (lt_of_le_of_lt ?_ hp)
@@ -244,7 +244,7 @@ theorem evalGtLow : FactorialConditionMonicCondition_5 := by
       _ = _ := by ring
   have hleInProof : Q ∈ submoduleDep p _ K 1 (N : ℕ) := depIffSupport.2 fun a ha => (depIffSupport_2.1 hγ a ha).le.trans hExpLeN
   obtain ⟨ρ, R, hρ, hR0Impl, hRs, hIdealEqSubmonoid, factorialInProof_189⟩ :=
-    evalGt p K r m Q N 1 (N + 1) hQ hleInProof Nat.one_pos hN (by rw [mul_one]) hkeyImpl
+    argumentInProof_465 p K r m Q N 1 (N + 1) hQ hleInProof Nat.one_pos hN (by rw [mul_one]) hkeyImpl
   set w : elimInr (depInProof r (m + 1)) → ℕ := fun v => p ^ v.1.2 with hw
   set c : ℕ := N * (r * m).factorial * (N + 1) ^ (r * m) * p ^ m with hc
   have hIsWeightedHomogeneousGtOne : ExpCardCondition w R (c * ρ) := by

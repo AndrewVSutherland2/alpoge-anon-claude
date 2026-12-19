@@ -294,7 +294,7 @@ private theorem matrixEqProd_2 (updateInProof_19 : MvPolynomialEvalDualCondition
     genFinsuppMembership M (matrixInProof_70 γ τ) f =
       h ^ arithmeticAbelianHeights_2 g * (∏ s, ζ (f s)) * genFinsuppMembership M τ (fun s => σ (f s)) := by
   have hQ : IsUnit (matrixInProof_79 γ τ).det := (toBlocksInProof_3 g γ hγ τ hτ).1
-  have hSiegelIdentity : SiegelImpl (matrixInProof_70 γ τ) := (toBlocksInProof_3 g γ hγ τ hτ).2.1
+  have argumentInProof_353 : SiegelImpl (matrixInProof_70 γ τ) := (toBlocksInProof_3 g γ hγ τ hτ).2.1
   have hApplySymmApplyIdentity : σ (σ.symm c₁) = c₁ := σ.apply_symm_apply c₁
   have hValueNonneg_2 : ∀ c, ζ c ≠ 0 := fun c h0 => by simpa [h0] using hζ c
   have hu0 : ζ (σ.symm c₁) * expInProof M τ (σ (σ.symm c₁)) ≠ 0 :=
@@ -362,7 +362,7 @@ private theorem matrixEqProd_2 (updateInProof_19 : MvPolynomialEvalDualCondition
       ring
     | some p =>
       simp only [Matrix.mul_apply, Fintype.sum_option, T, W, Matrix.of_apply,
-        Option.elim_none, Option.elim_some, fderivIdentity_10 updateInProof_19 ofSymmApply _ hSiegelIdentity,
+        Option.elim_none, Option.elim_some, fderivIdentity_10 updateInProof_19 ofSymmApply _ argumentInProof_353,
         fderivIdentity_10 updateInProof_19 ofSymmApply _ hτ, hcol]
       have hs : ∑ i, fderiv ℂ (matrixInProof_651 M (σ (f s))) (Matrix.of.symm τ)
             (Matrix.of.symm (matrixInProof_67 i)) / (2 * Real.pi * I) * (h * matrixInProof_439 Q i p) =

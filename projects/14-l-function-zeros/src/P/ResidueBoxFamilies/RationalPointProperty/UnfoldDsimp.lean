@@ -88,7 +88,7 @@ theorem powBoundInProof_876 {T Λ S s : ℝ} (hT : 1 ≤ T) (hx : 100 ≤ T ^ (1
   have univPiFinset : 2 / T * s ≤ 2 * (T ^ (-(1 / 27 : ℝ)) * T ^ (1 / 1000 : ℝ)) := by
     have := mul_le_mul hinv hs hs0 (mul_nonneg (by norm_num) hMap_3)
     nlinarith
-  have ltOfLeOfNeSubAddCancel : T ^ (-(1 / 27 : ℝ)) ≤ T ^ (-(1 / 27 : ℝ)) * T ^ (1 / 1000 : ℝ) := by
+  have argumentInProof_482 : T ^ (-(1 / 27 : ℝ)) ≤ T ^ (-(1 / 27 : ℝ)) * T ^ (1 / 1000 : ℝ) := by
     nlinarith
   linarith
 
@@ -116,7 +116,7 @@ theorem minIdentity_7 (s : ℝ≥0) : 5 * min s (1 / 5) = min 1 (5 * s) := by
         _ ≤ 5 * s := by gcongr
     rw [min_eq_right hs, h5, min_eq_left this]
 
-theorem unfoldDsimp (kl hMap m i : ℕ) : (matrixInProof_223 kl hMap m i).SubringLamCondition m (-(kl : ℤ)) hMap := by
+theorem unfoldDsimp (kl argumentInProof_413 m i : ℕ) : (matrixInProof_223 kl argumentInProof_413 m i).SubringLamCondition m (-(kl : ℤ)) argumentInProof_413 := by
   refine ⟨fun k j j' hjj => ?_, fun j k => ?_, fun j k hj => ?_, fun j k hNeInProof => ?_⟩
   · unfold matrixInProof_223
     dsimp only

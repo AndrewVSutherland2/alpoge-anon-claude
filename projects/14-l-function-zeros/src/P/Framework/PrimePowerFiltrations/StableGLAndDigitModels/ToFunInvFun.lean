@@ -32,7 +32,7 @@ theorem diteEqLeftEq_5 (B : WeightedProjectiveModel p M) {γ : ℝ → ℝ≥0} 
 
 theorem subgroupEquivEqApp (B : WeightedProjectiveModel p M) (ι : ℕ ↪ ℕ) : ∃ B' : WeightedProjectiveModel p M, ∀ γ, IsBoundedWeight p γ →
     (∀ d, B'.F γ d = B.F γ (zMod_14 ι d)) ∧ ∀ φ, B'.H γ φ = B.H γ (finsuppLcomapDomain ι φ) := by
-  refine ⟨⟨B.M₀, B.mass, _, B.X.finrankBound ι, B.B.finrankBound B.mass ι, B.φ, B.rank_app⟩,
+  refine ⟨⟨B.M₀, B.mass, _, B.X.reindex ι, B.B.reindex B.mass ι, B.φ, B.rank_app⟩,
     fun γ hγ => ⟨fun d => ?_, fun φ => ?_⟩⟩ <;>
   simp only [diteEqLeftEq_7 _ hγ, diteEqLeftEq_5 _ hγ, SpectralRepresentation.finrankBoundIdentity_3 B.B B.mass ι ⟨γ, hγ⟩] <;> rfl
 
@@ -92,7 +92,7 @@ theorem spanIdentity_40 (B : WeightedProjectiveModel p M) [Fintype L] [Nonempty 
     simp [hl, B.B.pairing_ofWeight_eq_integral]
   refine ⟨⟨B.M₀, B.mass, B.a.comp δ, Z (BoundedWeight.const 1), measureFin Z m' hsupp hZc hip
       (fun I γ hγ => hZU γ (fun i j hij => by simp [Y, disjointLeftBlockEq ht hδ (B.B.topBoxCondition _ _), hij])
-        fun i => (B.B.limIcc B.mass _ fun μ hμ => indicatorToNNReal_4 hc hγ hμ).finrankBound B.mass (t i)),
+        fun i => (B.B.limIcc B.mass _ fun μ hμ => indicatorToNNReal_4 hc hγ hμ).reindex B.mass (t i)),
       B.φ, B.rank_app⟩,
     fun γ hγ => ⟨fun d hd => ?_, fun φ hφ => ?_⟩⟩ <;>
   have matrixZMod_46 := aevalIdentity_72 hγ hc' <;>

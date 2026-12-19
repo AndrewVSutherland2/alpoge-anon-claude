@@ -10,7 +10,7 @@ public import P.Framework.PrimePowerFiltrations.EquivariantRules.TacticTraceDivi
 
 noncomputable section
 open scoped NNReal NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field
 
 namespace Hi'iSmulMulTheory
@@ -166,4 +166,4 @@ theorem derivationIdentity_28 (w : PairMemDomUpperData L) {P : Nat.Primes} (hP :
     simp only [← hκ γ hγ]
     exact hE.2 (some γ) τ''
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

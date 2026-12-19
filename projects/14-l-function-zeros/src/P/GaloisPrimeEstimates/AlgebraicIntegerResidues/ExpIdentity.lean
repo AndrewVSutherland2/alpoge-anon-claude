@@ -9,15 +9,15 @@ public import P.Framework.PrimePowerFiltrations.EquivariantRules.DisjointBound
 noncomputable section
 open MeasureTheory
 open scoped NNReal NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.IsGaloisNeZeroTheory_6
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.IsGaloisNeZeroTheory_6
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {c : ℕ}
   {σ₀ σ₁ : Type} [Fintype σ₀] [DecidableEq σ₀] [Fintype σ₁] [DecidableEq σ₁]
   {carrierInProof_13 carrierInProof_14 : Type} [Fintype carrierInProof_13] [DecidableEq carrierInProof_13] [Fintype carrierInProof_14] [DecidableEq carrierInProof_14]
-  {N : ℕ} [NeZero N] {AlgebraicNumbersImpl : σ₀ ⊕ σ₁ → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)] (divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c σ₀ σ₁ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl)
+  {N : ℕ} [NeZero N] {argumentInProof_130 : σ₀ ⊕ σ₁ → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)] (divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c σ₀ σ₁ carrierInProof_13 carrierInProof_14 N argumentInProof_130)
 
-def expIdentityAlgebraicNumbers (θ : carrierInProof_14) : expIdentity w.D (AlgebraicNumbersImpl (.inr divisorsImage.j)) :=
+def expIdentityAlgebraicNumbers (θ : carrierInProof_14) : expIdentity w.D (argumentInProof_130 (.inr divisorsImage.j)) :=
   open Classical in if h : ∃ o, divisorsImage.T₁ o = θ then divisorsImage.U (.inr divisorsImage.j) h.choose else 0
 
 theorem divisorsImageIdentity_7 (o : MixedSampleSpace) : expIdentityAlgebraicNumbers divisorsImage (divisorsImage.T₁ o) = divisorsImage.U (.inr divisorsImage.j) o := by
@@ -53,7 +53,7 @@ theorem univSupLeMul {D O : Type} [CommRing O] [Fintype D] (b : Module.Basis D �
 
 theorem submoduleLeCard (v : ℤ) {k : ℕ} (hvImpl : |v| ≤ (k : ℤ) + 2) :
     eventProbability (fun o => w.submoduleInProof_5 1 (submoduleZMod_4 divisorsImage v) o ≠ w.submoduleInProof_5 1 divisorsImage.X o + (v : 𝓞 L) * w.submoduleInProof_5 1 (divisorsImage.U (.inr divisorsImage.j)) o) ≤
-      Fintype.card w.D * ((((k + 2) * AlgebraicNumbersImpl (.inr divisorsImage.j) : ℕ)) : ℝ) / N := by
+      Fintype.card w.D * ((((k + 2) * argumentInProof_130 (.inr divisorsImage.j) : ℕ)) : ℝ) / N := by
   have h : IsUniformLocal (pairVariables divisorsImage.X fun o => (divisorsImage.T₀ o, divisorsImage.T₁ o)) := divisorsImage.valuationIdentity_2
   have hi : Indep divisorsImage.X fun o => (v : 𝓞 L) * w.submoduleInProof_5 1 (divisorsImage.U (.inr divisorsImage.j)) o := by
     refine AbsSubLeExpectEqSumDivCardTheory.indepInProof_2 h.pEqZero fun o o' hIsOpenIdentity => ?_
@@ -62,4 +62,4 @@ theorem submoduleLeCard (v : ℤ) {k : ℕ} (hvImpl : |v| ≤ (k : ℤ) + 2) :
     simp only [PairMemDomUpperData.submoduleInProof_5, h2]
   exact addLeCard_2 (w.linearIndependentMemSubmodule 1) h.computableGt hi fun o => univSupLeMul (w.linearIndependentMemSubmodule 1) v hvImpl _
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.IsGaloisNeZeroTheory_6
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.IsGaloisNeZeroTheory_6

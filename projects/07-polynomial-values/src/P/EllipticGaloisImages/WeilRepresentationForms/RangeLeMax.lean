@@ -30,7 +30,7 @@ private lemma logBound_556 {b : ℝ} (hb : 1 ≤ b) (m : ℕ) :
     congr 1
     field_simp
     ring
-  have differentiableOnEqExp : Real.log (2 * m) = Real.log (2 * b) + Real.log t := by
+  have argumentInProof_397 : Real.log (2 * m) = Real.log (2 * b) + Real.log t := by
     rw [← Real.log_mul (by positivity) ht0Impl.ne']
     congr 1
     rw [ht]
@@ -48,7 +48,7 @@ private lemma logBound_556 {b : ℝ} (hb : 1 ≤ b) (m : ℕ) :
   have h1 : (t - 1) * E ≤ 1 := by
     calc (t - 1) * E ≤ F * E := mul_le_mul_of_nonneg_right hq hE0
       _ = 1 := by rw [mul_comm, hEF]
-  rw [hEE, differentiableOnEqExp]
+  rw [hEE, argumentInProof_397]
   calc (Real.log (2 * b) + Real.log t) * (E * E)
       ≤ (Real.log (2 * b) + (t - 1)) * (E * E) :=
         mul_le_mul_of_nonneg_right (by linarith) (by positivity)
@@ -95,7 +95,7 @@ theorem ArithmeticFunction.rangeLeMax {b : ℝ} (hb : 0 < b)
   rcases Nat.eq_zero_or_pos m with rfl | hm
   · simp
   have hm1 : (1 : ℝ) ≤ m := Nat.one_le_cast.2 hm
-  have differentiableOnEqExp : 0 ≤ Real.log (2 * m) := Real.log_nonneg (by linarith)
+  have argumentInProof_397 : 0 ≤ Real.log (2 * m) := Real.log_nonneg (by linarith)
   have hexpImpl : Real.exp (-(m : ℝ) / b) ≤ Real.exp (-(m : ℝ) / max b 1) := by
     refine Real.exp_le_exp.2 ?_
     rw [neg_div, neg_div, neg_le_neg_iff]

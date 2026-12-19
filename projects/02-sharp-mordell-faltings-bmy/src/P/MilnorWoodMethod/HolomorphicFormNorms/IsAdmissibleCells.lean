@@ -5,8 +5,8 @@ noncomputable section
 
 namespace Arithmetic.MilnorWood.MarkedCurves.SubmoduleMvPolynomialCondition_3
 
-open GenusImpl.MetricBallCondition
-open GenusImpl.MetricBallCondition Set Cone GenusImpl
+open PointedCurveNormalForms.MetricBallCondition
+open PointedCurveNormalForms.MetricBallCondition Set Cone PointedCurveNormalForms
 open scoped LaurentSeries
 
 namespace isAdmissibleCells
@@ -26,12 +26,12 @@ theorem hahnSeriesIdentity_2 (ρ : R →+* R') (m : ℤ) :
   rw [coeffIdentity_119, HahnSeries.coeff_single, HahnSeries.coeff_single]
   split_ifs <;> simp
 
-theorem isAdmissibleInProof_2 (pl : MetricDistPData) (cells : GenusImpl.NormalForms.TopIntSmulSubData) {M : CellData R g n} (hM : M.IsAdmissibleImpl)
+theorem isAdmissibleInProof_2 (pl : MetricDistPData) (cells : PointedCurveNormalForms.NormalForms.TopIntSmulSubData) {M : CellData R g n} (hM : M.IsAdmissibleImpl)
     (ρ : R →+* R') : (M.map ρ).IsAdmissibleImpl :=
   ⟨((cells.rootIff.genusInProof R g M.toMvPolynomialPolynomialConstBallData hM.1).2.2.2.2.2.1 R' ρ).1,
     fun i => (((pl R g M.toMvPolynomialPolynomialConstBallData hM.1).2 _ (hM.2 i)).2.2.2.2.1 R' ρ).1⟩
 
-theorem cellsRootIff_2 (pl : MetricDistPData) (cells : GenusImpl.NormalForms.TopIntSmulSubData) {M D : CellData R g n}
+theorem cellsRootIff_2 (pl : MetricDistPData) (cells : PointedCurveNormalForms.NormalForms.TopIntSmulSubData) {M D : CellData R g n}
     (hM : M.IsAdmissibleImpl) {S : Finset ℕ} {b : Fin (2 * g) → R} (h : M.SmoothMatrixMembershipCondition S b D) (ρ : R →+* R') :
     (M.map ρ).SmoothMatrixMembershipCondition S (ρ ∘ b) (D.map ρ) := by
   obtain ⟨⟨⟨hb, -, hS, -⟩, hN, hJImpl⟩, hD, Φ, ⟨hI, hvImpl⟩, hΦ⟩ := h

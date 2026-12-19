@@ -11,7 +11,7 @@ theorem iffElim {L S : Type} [Field L] [Field S] {O : ValuationSubring L} {φ : 
   ⟨fun ⟨g, m, e⟩ => ⟨g.1, m, iffInjIsLocalHom.2 ⟨g.2, e⟩⟩, fun ⟨g, m, e⟩ => (iffInjIsLocalHom.1 e).elim fun h e => ⟨⟨g, h⟩, m, e⟩⟩
 
 theorem liftEqEval : UniformBounds.UniformBoundsCondition_3 := by
-  intro vEqZero uniformBounds _ subMembership factorialBound evalIff_7 model fin step Ω L S τ κ _ _ _ _ _ _ _ _ _ _ _ _ t y i O φ s fg tb natDegreeBound injectiveIdentity lo hc hs gt
+  intro vEqZero uniformBounds _ argumentInProof_508 factorialBound evalIff_7 model fin step Ω L S τ κ _ _ _ _ _ _ _ _ _ _ _ _ t y i O φ s fg tb natDegreeBound injectiveIdentity lo hc hs gt
   have := zeroLocusGt AlgebraicClosureCarrier Ω
   have := zeroLocusGt AlgebraicClosureCarrier (adjoin AlgebraicClosureCarrier (range s))
   have hc' := fun c => iffInjIsLocalHom.2 (hc c)
@@ -21,7 +21,7 @@ theorem liftEqEval : UniformBounds.UniformBoundsCondition_3 := by
   obtain ⟨Δ, f', -⟩ := (vEqZero _ S gt.1 κ y' b').1
   obtain ⟨M, x', θ, e, N, minpolyIdentity⟩ := model _ S gt.1 κ y' Δ f' gt
   choose x hx using fun m => injectiveIdentity (x' m)
-  refine algebraMapMemEval subMembership factorialBound evalIff_7 fin f (fun m => (x m).1) (N + e * (Fintype.card κ + 1)) ((Fintype.card κ + 1) * e) fun J =>
+  refine algebraMapMemEval argumentInProof_508 factorialBound evalIff_7 fin f (fun m => (x m).1) (N + e * (Fintype.card κ + 1)) ((Fintype.card κ + 1) * e) fun J =>
     ⟨(Fintype.card κ * J + 1) * e, Nat.mul_pos (Nat.succ_pos _) minpolyIdentity.pos, by nlinarith [Nat.zero_le (Fintype.card κ * e), Nat.zero_le (e * J)], ?_⟩
   obtain ⟨g, li, m⟩ := lNeCard (k := AlgebraicClosureCarrier) (F := fun w => submoduleInProof_153 D w fun O => ht (fun m => (x m).1) O ^ (N + e * (Fintype.card κ + 1))) (detIdentity_2 hc' hs')
     (fun _ _ h => vanishingIdealIff hc' tb natDegreeBound.2.1 hs' a h) b'.1 minpolyIdentity

@@ -7,7 +7,7 @@ import P.ClassFieldTheory.HerbrandQuotients.AddMonoidEnd
 import P.ClassFieldTheory.HerbrandQuotients.UnitsMemSubgroup
 import P.ClassFieldTheory.KummerIndexBounds.EmbeddingOfIsRealIff
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -262,4 +262,4 @@ end NormIndex
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

@@ -37,7 +37,7 @@ def SymplecticGroupToEmbeddingCondition_2 : Prop :=
 
 def ArithmeticAbelianHeightsCondition_310 : Prop :=
   SymplecticGroupToEmbeddingCondition_3 → MvPolynomialEvalDualCondition → MatrixExpCondition → MatrixSymplecticGroupCondition →
-    MatrixSiegelCondition_125 → SymplecticGroupToEmbeddingCondition_2
+    ExistsThetaConstNeZero → SymplecticGroupToEmbeddingCondition_2
 
 def MatrixSymplecticGroupCondition_21 : Prop :=
   ∀ (g : ℕ) (γ : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℤ), γ ∈ symplecticGroup (Fin g) ℤ →
@@ -86,7 +86,7 @@ def MvPolynomialIsHomogeneousCondition_105 : Prop :=
     (s.card : ℝ) ≤ K * (k : ℝ) ^ (g * (g + 1) / 2)
 
 def ArithmeticAbelianHeightsCondition_341 : Prop :=
-  MatrixSiegelCondition_94 → MatrixSiegelCondition_81 → MatrixSiegelCondition_93 → MatrixExpCondition_2 →
+  ThetaInversionFormula → ThetaTranslationFormula → ThetaUnimodularFormula → MatrixExpCondition_2 →
     SubgroupClosureCondition → MatrixSymplecticGroupCondition → SymplecticGroupToEmbeddingCondition_3
 
 def ArithmeticAbelianHeightsCondition_417 : Prop :=
@@ -146,7 +146,7 @@ def MvPolynomialFrameCondition_10 : Prop :=
     (G : MvPolynomial (CharZeroDerivationRankGermData g M ⊕ Frame g M) ℂ),
     ContinuousOn (fun τ => aeval (frameInProof_42 σ ζ τ) G) {τ | SiegelImpl τ}
 
-def MatrixSiegelCondition_130 : Prop :=
+def AttainsMaxOfInvariantDecay : Prop :=
   ∀ (g : ℕ) (c a : ℝ) (ι : Type) [Finite ι] [Nonempty ι]
     (F : ι → Matrix (Fin g) (Fin g) ℂ → ℂ), 0 < c → 0 ≤ a →
     (∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ →
@@ -161,7 +161,7 @@ def MatrixSiegelCondition_130 : Prop :=
       ∀ j (τ : Matrix (Fin g) (Fin g) ℂ), SiegelImpl τ →
         ‖F j τ‖ * (τ.map Complex.im).det ^ a ≤ ‖F i τ₀‖ * (τ₀.map Complex.im).det ^ a
 
-def MatrixSiegelCondition_126 : Prop :=
+def VanishesAtMaxOfFourierOrder : Prop :=
   ∀ (g L : ℕ) (c : ℝ), 0 < L → 0 < c → ∃ ρ₀ : ℝ, ∀ (k : ℕ) (F : Matrix (Fin g) (Fin g) ℂ → ℂ)
     (τ₀ : Matrix (Fin g) (Fin g) ℂ), 1 ≤ k → LeReflMatrixCondition g L (ρ₀ * k) F → SiegelImpl τ₀ →
     MinCondition c τ₀ →
@@ -189,7 +189,7 @@ def MvPolynomialFrameCondition_7 : Prop :=
 
 def ArithmeticAbelianHeightsCondition_274 : Prop :=
   SymplecticGroupMatrixCondition_5 → MvPolynomialFrameCondition_10 → MatrixSymplecticGroupCondition → MatrixSymplecticGroupCondition_21 → MatrixSiegelCondition_8 →
-    MatrixSiegelCondition_130 → MatrixSiegelCondition_126 → MvPolynomialFrameCondition_7 → MvPolynomialFrameCondition_5
+    AttainsMaxOfInvariantDecay → VanishesAtMaxOfFourierOrder → MvPolynomialFrameCondition_7 → MvPolynomialFrameCondition_5
 
 def ArithmeticAbelianHeightsCondition_391 : Prop := SymplecticGroupToEmbeddingCondition_2 → SymplecticGroupMatrixCondition_5
 
@@ -201,7 +201,7 @@ def ArithmeticAbelianHeightsCondition_351 : Prop :=
 theorem hTsubC_2 (hJImpl : SymplecticGroupToEmbeddingCondition_2) (hG : ExpContinuousOnCondition)
     (hP : MatrixContinuousOnCondition) (hA : MatrixSymplecticGroupCondition) (hI : MatrixSymplecticGroupCondition_21)
     (hR : MatrixSiegelCondition_8)
-    (hM : MatrixSiegelCondition_130) (hL : MatrixSiegelCondition_126) (hS : MvPolynomialMatrixCondition_4)
+    (hM : AttainsMaxOfInvariantDecay) (hL : VanishesAtMaxOfFourierOrder) (hS : MvPolynomialMatrixCondition_4)
     (hD : MatrixExpCondition) (symplecticGroupInProof_20 : MatrixMvPolynomialCondition_12) (symplecticGroupInProof_18 : ArithmeticAbelianHeightsCondition_391)
     (hTsubC : ArithmeticAbelianHeightsCondition_292) (hC : ArithmeticAbelianHeightsCondition_351) (h : ArithmeticAbelianHeightsCondition_274) :
     MvPolynomialFrameCondition_5 :=

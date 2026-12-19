@@ -25,10 +25,10 @@ theorem pointIdentity_13 {K F : Type} [Field K] [CharZero K] [Field F] [CharZero
   · exact absurd hy h
 
 theorem hcoverHbounds : PairConditionCondition_2 := by
-  intro hcover hbounds hSummableNormMulPowIdentity hcountImpl 𝒟 err frame P m k N f hf rEqZero ε hε
+  intro hcover hbounds hSummableNormMulPowIdentity hcountImpl 𝒟 err frame P m k N f hf argumentInProof_438 ε hε
   classical
-  obtain ⟨evalEqFderiv⟩ := hcover P m k N f hf
-  obtain ⟨n, R, u, G, hR, hu, hJImpl, hb⟩ := hbounds P m k N f rEqZero evalEqFderiv
+  obtain ⟨argumentInProof_463⟩ := hcover P m k N f hf
+  obtain ⟨n, R, u, G, hR, hu, hJImpl, hb⟩ := hbounds P m k N f argumentInProof_438 argumentInProof_463
   have hε' : 0 < ε / (m + 1) := by positivity
   obtain ⟨G', hG'⟩ := frame P (Fin n) u hu hJImpl (ε / (m + 1)) hε'
   let t : Finset P.K := Finset.univ.image P.x ∪ Finset.univ.image f ∪ G ∪ G'

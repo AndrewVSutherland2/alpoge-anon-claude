@@ -31,8 +31,8 @@ theorem iocLeLog_4 (N : ℕ) :
   · refine Finset.sum_le_sum fun p hp => ?_
     simp only [Finset.mem_filter, Finset.mem_Ioc] at hp
     obtain ⟨⟨_, coprimeCard⟩, hpp⟩ := hp
-    have differentiableOnEqExp : 0 ≤ log (p : ℝ) := Real.log_nonneg (by exact_mod_cast hpp.one_lt.le)
-    refine mul_le_mul_of_nonneg_right ?_ differentiableOnEqExp
+    have argumentInProof_397 : 0 ≤ log (p : ℝ) := Real.log_nonneg (by exact_mod_cast hpp.one_lt.le)
+    refine mul_le_mul_of_nonneg_right ?_ argumentInProof_397
     rw [Nat.factorization_factorial hpp (Nat.lt_succ_self (Nat.log p N))]
     have h1 : 1 ∈ Finset.Ico 1 (Nat.log p N + 1) := by
       simp only [Finset.mem_Ico, le_refl, true_and]
@@ -78,13 +78,13 @@ theorem iocLeLog_2 {Z : ℝ} (hZImpl : 1 ≤ Z) :
     refine Finset.sum_le_sum fun p hp => ?_
     simp only [Finset.mem_filter, Finset.mem_Ioc] at hp
     have hp0 : (0 : ℝ) < p := by exact_mod_cast hp.1.1
-    have differentiableOnEqExp : 0 ≤ log (p : ℝ) := Real.log_nonneg (by exact_mod_cast hp.2.one_lt.le)
+    have argumentInProof_397 : 0 ≤ log (p : ℝ) := Real.log_nonneg (by exact_mod_cast hp.2.one_lt.le)
     have hdivImpl : (N : ℝ) / p - 1 ≤ ((N / p : ℕ) : ℝ) := by
       have h' : (N : ℝ) < ((N / p : ℕ) : ℝ) * p + p := by exact_mod_cast Nat.lt_div_mul_add hp.1.1
       rw [div_sub_one hp0.ne', div_le_iff₀ hp0]
       linarith
     calc (N : ℝ) * (log p / p) - log p = ((N : ℝ) / p - 1) * log p := by field_simp
-      _ ≤ ((N / p : ℕ) : ℝ) * log p := mul_le_mul_of_nonneg_right hdivImpl differentiableOnEqExp
+      _ ≤ ((N / p : ℕ) : ℝ) * log p := mul_le_mul_of_nonneg_right hdivImpl argumentInProof_397
   rw [Finset.sum_sub_distrib, ← Finset.mul_sum] at hlowImpl
   have hS : ∑ p ∈ Finset.Ioc 0 N with p.Prime, log (p : ℝ) / p ≤ log N + log 4 := by
     refine le_of_mul_le_mul_left ?_ hNpos

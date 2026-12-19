@@ -27,7 +27,7 @@ theorem mvPolynomialIdentity_8 (epImpl : IsAlgebraicSubringCondition_2) (epsilon
   have := congrArg (algebraMap ℝ K).mapMatrix (b _ ((el D).2.1 g a).2.1)
   rwa [map_mul, map_mul, ← ExistsPowMemOfRelIndexNeZeroNeOrEqTheory.eIdentity_12 epsilonMulVecMulVec h i, show matrixInProof_4 g = mvPolynomialInProof_5 ℝ g from rfl, algebraMapEqMvPolynomial_3] at this
 
-theorem matrixEqMvPolynomial_4 (epImpl : IsAlgebraicSubringCondition_2) (epsilonMulVecMulVec : OfRealCondition) (el : IsAlgebraicSubDepCondition) (fx : CharZeroIsAlgClosedCondition) (mapDomainEqDegree : InjectiveSubringMonomialCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (he : SubmoduleSpanCondition_4 D e) {K : Type} [CommRing K] [Algebra ℝ K]
+theorem matrixEqMvPolynomial_4 (epImpl : IsAlgebraicSubringCondition_2) (epsilonMulVecMulVec : OfRealCondition) (el : IsAlgebraicSubDepCondition) (fx : CharZeroIsAlgClosedCondition) (argumentInProof_483 : InjectiveSubringMonomialCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (he : SubmoduleSpanCondition_4 D e) {K : Type} [CommRing K] [Algebra ℝ K]
     [Algebra ℚ K] {c U} (cm : D.FiniteDimensionalStarCondition c) (hU : U ∈ 𝓝[D.X] c) {p} (hp : p = e.map (algebraMap ℝ K)) (η : MatrixMvPolynomialCondition D.n ℝ → FlipCondition D.n K)
     (h1 : ∀ q ∈ U, N.IsUnitCondition D (η q) ∧ η q * p = p * η q) (h2 : ∀ g, SubsemiringDepSubringCondition D g → ∀ q ∈ U, matrixInProof_4 g *ᵥ q ∈ U → matrixInProof_4 g *ᵥ c ∈ U →
       η (matrixInProof_4 g *ᵥ q) * mvPolynomialInProof_5 K g * (η q)⁻¹ * p = η (matrixInProof_4 g *ᵥ c) * mvPolynomialInProof_5 K g * (η c)⁻¹ * p) :
@@ -41,7 +41,7 @@ theorem matrixEqMvPolynomial_4 (epImpl : IsAlgebraicSubringCondition_2) (epsilon
   have C : ∀ g, SubsemiringDepSubringCondition D g → ∀ q ∈ U, ∀ q' ∈ U, η q' * mvPolynomialInProof_5 K g * (η q)⁻¹ * p = p * (η q' * mvPolynomialInProof_5 K g * (η q)⁻¹) := fun g a q m q' m' => by
     rw [mul_assoc, mulIdentity_296 (h1 q m).1 (h1 q m).2, ← mul_assoc, mul_assoc (η q'), G g a, ← mul_assoc, (h1 q' m').2]
     simp only [mul_assoc]
-  refine isPrimitiveRootIdentity el mapDomainEqDegree fx t s matrixInProof_11 (coeffIffRange el he t s) cm hU hp G {1} (fun b hb k => ?_) (fun g => η (matrixInProof_4 g *ᵥ c) * mvPolynomialInProof_5 K g * (η c)⁻¹) fun g a m =>
+  refine isPrimitiveRootIdentity el argumentInProof_483 fx t s matrixInProof_11 (coeffIffRange el he t s) cm hU hp G {1} (fun b hb k => ?_) (fun g => η (matrixInProof_4 g *ᵥ c) * mvPolynomialInProof_5 K g * (η c)⁻¹) fun g a m =>
     ⟨endMulApply (endMulApply (h1 _ m).1 (mapMatrixInProof_5 (algebraMap ℚ K) (isUnitNeZero el a))) (isUnitNonsingInvDetIsUnit (h1 c cUImpl).1), C g a c cUImpl _ m, fun g' a' m' m'' => ?_,
       fun q hq f => ?_⟩
   · obtain ⟨e', i, -, -, n⟩ := epImpl D
@@ -103,7 +103,7 @@ theorem tendstoGt_10 {M : ι → FlipCondition n ℂ} (h : Tendsto M 𝓕 (𝓝 
   have := (continuousAt_matrix_inv (1 : FlipCondition n ℂ) (by rw [det_one]; exact NormedRing.inverse_continuousAt (1 : ℂˣ))).tendsto.comp h
   rwa [inv_one] at this
 
-theorem arg (epImpl : IsAlgebraicSubringCondition_2) (epsilonMulVecMulVec : OfRealCondition) (el : IsAlgebraicSubDepCondition) (fx : CharZeroIsAlgClosedCondition) (mapDomainEqDegree : InjectiveSubringMonomialCondition) (dimInProof_2 : F.LieValuationPrimesCondition) : FilterTendstoCondition := by
+theorem arg (epImpl : IsAlgebraicSubringCondition_2) (epsilonMulVecMulVec : OfRealCondition) (el : IsAlgebraicSubDepCondition) (fx : CharZeroIsAlgClosedCondition) (argumentInProof_483 : InjectiveSubringMonomialCondition) (dimInProof_2 : F.LieValuationPrimesCondition) : FilterTendstoCondition := by
   intro D e ι 𝓕 h c he cm U hU UX h1 h2
   rcases eq_or_neBot 𝓕 with rfl | nb
   · exact ⟨fun _ => 1, tendsto_bot, eventually_bot, fun _ _ _ => eventually_bot⟩
@@ -116,7 +116,7 @@ theorem arg (epImpl : IsAlgebraicSubringCondition_2) (epsilonMulVecMulVec : OfRe
   have i1Impl : ∀ q ∈ U, (mk 𝓕).mapMatrix (H q) * (mk 𝓕).mapMatrix (H' q) = 1 := fun q m => by
     rw [← map_mul, ← map_one (mk 𝓕).mapMatrix, comapAlgebraMap_2]
     exact (h1 q m).2.mono fun i k => by rw [map_mul, map_one, hH q m, hHImpl q m, mul_nonsing_inv _ k.1.1]
-  obtain ⟨u, u1, primrecGtUnpair, wittVector, u4⟩ := matrixEqMvPolynomial_4 epImpl epsilonMulVecMulVec el fx mapDomainEqDegree dimInProof_2 he cm hU e2 (fun q => (mk 𝓕).mapMatrix (H q))
+  obtain ⟨u, u1, primrecGtUnpair, wittVector, u4⟩ := matrixEqMvPolynomial_4 epImpl epsilonMulVecMulVec el fx argumentInProof_483 dimInProof_2 he cm hU e2 (fun q => (mk 𝓕).mapMatrix (H q))
     (fun q m => ⟨⟨isUnit_det_of_right_inverse (i1Impl q m), (aevalIff_30 _).2 ((h1 q m).2.mono fun i k => (hH q m i).symm ▸ k.1.2)⟩, by
       rw [← map_mul, ← map_mul, comapAlgebraMap_2]
       exact (h1 q m).2.mono fun i k => by rw [map_mul, map_mul, hH q m, e1, k.2]⟩) fun g a q m m' m'' => by
@@ -144,7 +144,7 @@ theorem arg (epImpl : IsAlgebraicSubringCondition_2) (epsilonMulVecMulVec : OfRe
   have a3 := tendsto_nhds_unique_of_eventuallyEq (ha.mul_const _) tendsto_const_nhds wittVector
   obtain ⟨V, t, s⟩ := isGaloisLeFinrank dimInProof_2 D
   have matrixInProof_11 := ofRealIdentity_6 epsilonMulVecMulVec he
-  have a4Impl : a * e.map ofReal = e.map ofReal := (mapDomainEqDegree D V ℝ ℂ e t s matrixInProof_11.id (fun x => ⟨matrixInProof_11.l x, matrixInProof_11.r x, coeffIffRange el he t s x⟩) c cm.1 _
+  have a4Impl : a * e.map ofReal = e.map ofReal := (argumentInProof_483 D V ℝ ℂ e t s matrixInProof_11.id (fun x => ⟨matrixInProof_11.l x, matrixInProof_11.r x, coeffIffRange el he t s x⟩) c cm.1 _
     self_mem_nhdsWithin _ (((continuous_id.matrix_mulVec continuous_const).tendsto' 1 c (one_mulVec c)).eventually
       (eventually_nhdsWithin_iff.1 (eventually_mem_nhdsWithin_iff.2 hU)))).1 a
     ⟨isUnit_det_of_right_inverse (tendsto_nhds_unique_of_eventuallyEq (ha.mul hb) tendsto_const_nhds v0), fun x =>

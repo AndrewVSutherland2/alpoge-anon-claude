@@ -147,12 +147,12 @@ theorem mprInProof {ι : Type} (s : Finset ι) (f : ι → ℚ[X][X]) {m : ℕ} 
 theorem mul {Q R : ℚ[X][X]} {a b : ℕ} (hQ : CoeffCondition_30 Q a) (hR : CoeffCondition_30 R b) : CoeffCondition_30 (Q * R) (a + b) := by
   intro i j h
   rw [coeff_mul, finsetSum_coeff] at h
-  obtain ⟨⟨k, l⟩, existsDenCast, h1⟩ := Finset.exists_ne_zero_of_sum_ne_zero h
+  obtain ⟨⟨k, l⟩, argumentInProof_398, h1⟩ := Finset.exists_ne_zero_of_sum_ne_zero h
   rw [coeff_mul] at h1
   obtain ⟨⟨k', l'⟩, hKlEqLog, h2⟩ := Finset.exists_ne_zero_of_sum_ne_zero h1
   have h3 := hQ k k' (left_ne_zero_of_mul h2)
   have h4 := hR l l' (right_ne_zero_of_mul h2)
-  have e1 := Finset.HasAntidiagonal.mem_antidiagonal.mp existsDenCast
+  have e1 := Finset.HasAntidiagonal.mem_antidiagonal.mp argumentInProof_398
   have e2 := Finset.HasAntidiagonal.mem_antidiagonal.mp hKlEqLog
   simp only at e1 e2 h3 h4
   omega
@@ -336,12 +336,12 @@ theorem logHeightLeTotalWeight_5 (a b : ℚ) (c n : ℕ) (hc : 1 ≤ c) (hcnImpl
 
 theorem addLePow_10 {G G' : ℕ → ℕ} (hG : Lift G G') (n : ℕ) : 3 * G (2 * n + 1) ≤ G' n := by
   have hg := hG.1
-  have h0 : n ≤ G^[1] n := hg.bLePow 1 n
-  have h1 : n + 1 ≤ G^[1] n := by rw [Function.iterate_one]; exact hg.valuationStrictBound_2 n
-  have h2 : 2 * n + 1 ≤ G^[2] n := by have := hg.add_memInProof h0 h1; rw [two_mul, add_assoc]; exact this
+  have h0 : n ≤ G^[1] n := hg.le_iterate 1 n
+  have h1 : n + 1 ≤ G^[1] n := by rw [Function.iterate_one]; exact hg.lt_apply n
+  have h2 : 2 * n + 1 ≤ G^[2] n := by have := hg.add_le_iterate_succ h0 h1; rw [two_mul, add_assoc]; exact this
   have h3 : G (2 * n + 1) ≤ G^[3] n := hg.powBoundInProof_4 h2
   have h4 : 3 ≤ G^[3] n := hg.up ((by norm_num : 3 ≤ 1000).trans (hg.powBoundInProof_7 n)) (by norm_num)
-  exact hG.le (hg.mulLeMax h4 h3) (by norm_num)
+  exact hG.le (hg.mul_le_iterate_succ h4 h3) (by norm_num)
 
 end CorollariesCondition_256
 

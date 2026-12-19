@@ -1,7 +1,7 @@
 module
 
 public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.PrimesIsCoprimeCondition
-public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.GeneralTypeAdjoin
+public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.SectionsGraphMatrix
 public import P.LocalDegreesAtPrimes.PadicLogBounds.LogLogNonneg
 
 @[expose] public section
@@ -59,7 +59,7 @@ theorem lowGam {C : ℝ} (hC : 920 ≤ C) : d.IsCoprimeLogCondition C := by
   · have hR1 : (1 : ℝ) ≤ E.sumR := by exact_mod_cast hR
     have hH : (1 : ℝ) ≤ E.H := by exact_mod_cast RedDisjointEmptyLeftTheory.oneBound_4 E hR
     have hl := logBound_65 hH hR1
-    have hAlgebraMapNeZero : 0 ≤ Real.log (2 * E.H  * E.sumR) := Real.log_nonneg (by nlinarith)
+    have argumentInProof_405 : 0 ≤ Real.log (2 * E.H  * E.sumR) := Real.log_nonneg (by nlinarith)
     have hsq : (1 : ℝ) ≤ (E.sumR : ℝ) ^ 2 := by nlinarith
     have h1 : 200 * (E.sumR : ℝ) ^ 2 * Real.log (2 * E.sumR) ≤ 200 * E.sumR ^ 2 * Real.log (2 * E.H * E.sumR) := by
       have := mul_le_mul_of_nonneg_left   hl (by positivity : (0 : ℝ) ≤ 200 * E.sumR ^ 2)

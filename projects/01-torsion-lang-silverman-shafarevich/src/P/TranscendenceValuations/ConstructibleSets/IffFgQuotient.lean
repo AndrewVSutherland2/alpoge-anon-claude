@@ -81,7 +81,7 @@ theorem mvPolynomialEqAeval {ι : Type} (p : Ideal (valuationSubringInProof ι))
   rw [e]
   exact (map_eq_zero_iff _ (IsFractionRing.injective (valuationSubringInProof ι ⧸ p) _)).trans Ideal.Quotient.eq_zero_iff_mem
 
-theorem pNotMem_2 (sub : IdealValuationSubringCondition_3) {ι κ : Type} [Finite κ] {p : Ideal (valuationSubringInProof ι)} (hp : p.IsPrime) {s : κ → valuationSubringInProof ι} (h : ContainsSpecialLinearImpl p s) : ∃ k, s k ∉ p := by
+theorem pNotMem_2 (sub : IdealValuationSubringCondition_3) {ι κ : Type} [Finite κ] {p : Ideal (valuationSubringInProof ι)} (hp : p.IsPrime) {s : κ → valuationSubringInProof ι} (h : IsBigSystem p s) : ∃ k, s k ∉ p := by
   by_contra! H
   obtain ⟨m, g, N, g0Impl, inlInr_2, -, l⟩ := h
   rw [((sub ι p hp ⊥ ⊥ ⊥).2.2.2.2.2.2.2 κ κ s s).2.1.2 H, pow_succ, Submodule.mul_bot, Submodule.bot_mul] at l

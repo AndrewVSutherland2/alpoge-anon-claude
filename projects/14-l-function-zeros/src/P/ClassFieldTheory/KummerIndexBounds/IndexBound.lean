@@ -7,7 +7,7 @@ import P.ClassFieldTheory.KummerIndexBounds.AlgebraMapGalCondition
 import P.ClassFieldTheory.KummerIndexBounds.TendstoIdentity
 import P.ClassFieldTheory.KummerIndexBounds.IndexIdentity
 
-namespace DeductionImpl.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition
+namespace ClassFieldTheory.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition
 
 open NumberField NumberField.InfinitePlace Complex
 
@@ -63,4 +63,4 @@ theorem indexBound_4 (n : ℕ) (S : Finset (Ideal (𝓞 K))) (hS : ∀ p ∈ S, 
 
 end
 
-end DeductionImpl.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition
+end ClassFieldTheory.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition

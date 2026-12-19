@@ -58,22 +58,22 @@ theorem congruenceLiouville : DepConditionLiouvilleCondition_7 := by
   obtain ⟨L, hL⟩ := liouvilleInProof_24 T a V s m Q' M m₀ equivFinInProof_2 y e c hN hT hOne hQ hM haM hy hslImpl hc
     (liouvilleInProof_23 a hN hsh V) (liouvilleInProof_27 a hN hsh V) (congruence a hN hsh V) (liouville a hN hsh V)
   refine ⟨L, ?_⟩
-  obtain ⟨hw, hsum, -⟩ := Arithmetic.E.RuleSystemTransfer.varArithmetic.uniformMordellCountSharpEqRoot T s m hT
-  let g : E.AtomRulesTheory.RelativeInequalityAt T → G.DepTightData T.dep (T.ι → K.C → ℤ) :=
+  obtain ⟨hw, hsum, -⟩ := Arithmetic.E.RuleSystemTransfer.varArithmetic.ruleTerms_spec T s m hT
+  let g : E.AtomRulesTheory.Atom T → G.DepTightData T.dep (T.ι → K.C → ℤ) :=
     G.DepTightData.map fun v : E.AtomRulesTheory.Pt T => c v.1
-  have hok : ∀ x ∈ (E.AtomRulesTheory.uniformMordellCountSharpEqRoot T s).map (fun x => x.map g), x.ForAllDataInProof a.SubringLamCondition := by
+  have hok : ∀ x ∈ (E.AtomRulesTheory.ruleTerms T s).map (fun x => x.map g), x.ForAllDataInProof a.SubringLamCondition := by
     intro x hx
     obtain ⟨x₀, hx₀, rfl⟩ := List.mem_map.1 hx
     exact submoduleInProof_6.ForAllDataInProof.accCard (q := fun i => a.SubringLamCondition (g i)) (fun i hi => (submoduleInProof_6.atomIff _ _).2 hi)
       ((hw x₀ hx₀).1.mono fun i hi => ⟨hc.adm i.y.1, ⟨hi.1, hi.2.1⟩⟩)
-  have heightLeFinrank : (((E.AtomRulesTheory.uniformMordellCountSharpEqRoot T s).map fun x => x.map g).map subalgebraMvPolynomial_2).sum ≤ K.Q := by
+  have heightLeFinrank : (((E.AtomRulesTheory.ruleTerms T s).map fun x => x.map g).map subalgebraMvPolynomial_2).sum ≤ K.Q := by
     rw [List.map_map]
-    have hf : (subalgebraMvPolynomial_2 ∘ fun x : submoduleInProof_6 (E.AtomRulesTheory.RelativeInequalityAt T) => x.map g) = subalgebraMvPolynomial_2 :=
+    have hf : (subalgebraMvPolynomial_2 ∘ fun x : submoduleInProof_6 (E.AtomRulesTheory.Atom T) => x.map g) = subalgebraMvPolynomial_2 :=
       funext fun x => atomSupEq g x
     rw [hf, hQ]
     exact hsum.trans (Nat.mul_le_mul_right _ (by norm_num))
   obtain ⟨P, hPW, realInProof_31, hPowBound_76, hSubringGtMvPolynomial, E', hEImpl, hred⟩ :=
-    reduction a hN hsh V ((E.AtomRulesTheory.uniformMordellCountSharpEqRoot T s).map fun x => x.map g) M hok heightLeFinrank hM logInProof_165 m₀ hc.ne.1
+    reduction a hN hsh V ((E.AtomRulesTheory.ruleTerms T s).map fun x => x.map g) M hok heightLeFinrank hM logInProof_165 m₀ hc.ne.1
       hc.ne.2
   have hLogBound_46 : IsUnit (((a.q : ℕ) : ℕ) : WittVectorSubfieldCarrier P.1) :=
     isUnitInProof_11 a.q.2 fun h => realInProof_31 (Subtype.ext h.symm)

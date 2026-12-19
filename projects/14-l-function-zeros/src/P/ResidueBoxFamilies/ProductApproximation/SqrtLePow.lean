@@ -6,7 +6,7 @@ public import P.ResidueBoxFamilies.ProductApproximation.IdealBound
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.PermCondition.RpowNonnegRpowAddTheory
+namespace ArtinLSeries.ProductFamilyEstimates.PermCondition.RpowNonnegRpowAddTheory
 
 theorem cardLeSqrt_3 {x realInProof_101 C' a' b : ℝ} {n κ N : ℕ} (hx : 2 ≤ x) (hn1 : 1 ≤ n) (hn : (n : ℝ) ≤ x) (hValueNonneg_48 : 0 ≤ realInProof_101)
     (hκ : (κ : ℝ) ≤ 2 * (n : ℝ) ^ (2 * realInProof_101)) (hN : (N : ℝ) ≤ x ^ a') (hC' : 0 < C') (hXBound_7 : C' ≤ x)
@@ -86,7 +86,7 @@ theorem logLeExp_3 {x realInProof_101 C C₁ b₀ : ℝ} {n P h₀ : ℕ} (hx : 
 theorem finrankLeNcard {x realInProof_101 a' b C₁ : ℝ} {n κ mulIdentity P h₀ N : ℕ} (hx : 2 ≤ x) (hn1 : 1 ≤ n) (hn : (n : ℝ) ≤ x)
     (hValueNonneg_48 : 0 ≤ realInProof_101) (hb : 0 ≤ b) (hκ : (κ : ℝ) ≤ 2 * (n : ℝ) ^ (2 * realInProof_101)) (hMulIdentityEqSqrt : (mulIdentity : ℝ) ≤ x ^ a')
     (hP : (P : ℝ) ≤ 2 * |C₁| + 4) (h2 : (2 : ℝ) ^ h₀ ≤ 2 * (n : ℝ) ^ P) (hN : (N : ℝ) ≤ (x ^ b) ^ 1000 + 1) :
-    (Fintype.card (Fin N × ArtinLSeriesCutOutInWeightCarrier (Fin κ × Fin mulIdentity) (1 / 20) n h₀) : ℝ) ≤
+    (Fintype.card (Fin N × StepLevelIndex (Fin κ × Fin mulIdentity) (1 / 20) n h₀) : ℝ) ≤
       x ^ (1000 * b + 2 * realInProof_101 + |a'| + 2 * |C₁| + 20) := by
   have hx0 : 0 < x := by linarith
   have hx1 : 1 ≤ x := by linarith
@@ -95,11 +95,11 @@ theorem finrankLeNcard {x realInProof_101 a' b C₁ : ℝ} {n κ mulIdentity P h
   have hn0Impl : (0 : ℝ) ≤ n := Nat.cast_nonneg n
   have h := cardBound_116 (Fin κ × Fin mulIdentity) (1 / 20) n h₀
   rw [mulIdentity_308] at h
-  have h' : (Fintype.card (ArtinLSeriesCutOutInWeightCarrier (Fin κ × Fin mulIdentity) (1 / 20) n h₀) : ℝ) ≤
+  have h' : (Fintype.card (StepLevelIndex (Fin κ × Fin mulIdentity) (1 / 20) n h₀) : ℝ) ≤
       (κ : ℝ) * mulIdentity * ((1200 * n + 1) * 2 ^ h₀) := by
     have := (Nat.cast_le (α := ℝ)).mpr h
     simpa [Fintype.card_prod, Fintype.card_fin] using this
-  have hR : (Fintype.card (Fin N × ArtinLSeriesCutOutInWeightCarrier (Fin κ × Fin mulIdentity) (1 / 20) n h₀) : ℝ) ≤
+  have hR : (Fintype.card (Fin N × StepLevelIndex (Fin κ × Fin mulIdentity) (1 / 20) n h₀) : ℝ) ≤
       (N : ℝ) * ((κ : ℝ) * mulIdentity * ((1200 * n + 1) * 2 ^ h₀)) := by
     rw [Fintype.card_prod, Fintype.card_fin]; push_cast
     exact mul_le_mul_of_nonneg_left h' (Nat.cast_nonneg N)
@@ -215,4 +215,4 @@ theorem sqrtLePow_3 {x K C₁ A Ab η : ℝ} {n P h₀ : ℕ} (hx : 1 ≤ x) (hK
     _ = x ^ (1 + ((P : ℝ) + -Ab)) := by rw [Real.rpow_add hx0 1, Real.rpow_one]
     _ ≤ x ^ (-|A|) := mono _ _ (by linarith [abs_nonneg C₁])
 
-end ArtinLSeries.CutOutInWeightImpl.PermCondition.RpowNonnegRpowAddTheory
+end ArtinLSeries.ProductFamilyEstimates.PermCondition.RpowNonnegRpowAddTheory

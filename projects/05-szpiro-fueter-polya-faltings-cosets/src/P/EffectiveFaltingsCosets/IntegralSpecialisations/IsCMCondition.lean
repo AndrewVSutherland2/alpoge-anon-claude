@@ -74,7 +74,7 @@ private theorem quotOfSizeFinsuppMembership {b : Fin (r + 1)} (hb : ξ b ≠ 0) 
     simp only [map_add, aeval_X, cond_true]
     field_simp
 
-private theorem finsuppLeCard (hG : ValuationCondition G) (g : ℕ) : (2 ^ (g + 1) + 1) ^ (g + 1) ^ (g + 1) * g * g ≤ G^[3] g := by
+private theorem finsuppLeCard (hG : IsGrowthFunction G) (g : ℕ) : (2 ^ (g + 1) + 1) ^ (g + 1) ^ (g + 1) * g * g ≤ G^[3] g := by
   set A := (g + 2) ^ (g + 2) with hAEqAdd
   have hA : A ≤ G g := hG.2 g
   have hA1 : 0 < A := Nat.pow_pos (by omega)
@@ -95,7 +95,7 @@ private theorem finsuppLeCard (hG : ValuationCondition G) (g : ℕ) : (2 ^ (g + 
     _ ≤ (A + 2) ^ (A + 2) := (Nat.pow_le_pow_left (by omega) _).trans (Nat.pow_le_pow_right (by omega) (by omega))
     _ ≤ G A := hG.2 A
     _ ≤ G (G g) := hG.1 hA
-    _ ≤ G^[3] g := hG.powLeSize (i := 2) (j := 3) (by norm_num) le_rfl
+    _ ≤ G^[3] g := hG.iterate_mono (i := 2) (j := 3) (by norm_num) le_rfl
 
 private def polynomialInProof_99 {σ : Type} (v : σ → K) (H : MvPolynomial (Option σ) ℤ) : Polynomial K :=
   (optionEquivLeft ℤ σ H).map (aeval v).toRingHom
@@ -135,7 +135,7 @@ private theorem polynomialLeE {σ : Type} (v : σ → K) {H : MvPolynomial (Opti
 abbrev IsCMCondition (g : ℕ) (Φ : ω.DerivDerivationVolumeMinorData o ξ) (c : γ → k) (U : Finset γ) (T : Finset (Fin (r + 1))) : Type :=
   {β : K × Fin Φ.n // AlgOfSize g (depInProof_14 c U ξ T) β.1 ∧ Φ.D β.2 β.1 ≠ 0}
 
-theorem isCMConditionLePow (hG : ValuationCondition G) (hΦ : Φ.GenCardCondition g c U T) :
+theorem isCMConditionLePow (hG : IsGrowthFunction G) (hΦ : Φ.GenCardCondition g c U T) :
     Finite (IsCMCondition g Φ c U T) ∧ Nat.card (IsCMCondition g Φ c U T) ≤ G^[3] g := by
   classical
   let S := (mvPolynomialInProof_368 (Option (U ⊕ T)) g).filter fun H => H ≠ 0 ∧ Bounded g H
@@ -189,18 +189,18 @@ theorem algOfSize_10 (hΦ : Φ.GenCardCondition g c U T) (l : Fin (r + 1)) :
     AlgOfSize g (depInProof_14 c U ξ T) (ξ l) :=
   (hΦ.2.2.2.2.2.2 l).1
 
-theorem algOfSizeSizeZMod (hL : SizeCalculus.ModelCondition G) (hG : ValuationCondition G) (hΦ : Φ.GenCardCondition g c U T) {b : Fin (r + 1)} (hb : ξ b ≠ 0)
+theorem algOfSizeSizeZMod (hL : SizeCalculus.ModelCondition G) (hG : IsGrowthFunction G) (hΦ : Φ.GenCardCondition g c U T) {b : Fin (r + 1)} (hb : ξ b ≠ 0)
     (β : Fin (r + 1) → Bool) (l : Fin (r + 1)) :
     AlgOfSize (G^[2] g) (depInProof_14 c U ξ T) (ξ l / ξ b) ∧
       AlgOfSize (G^[2] g) (depInProof_14 c U ξ T) (sizeZMod ξ b β l) := by
   obtain ⟨-, toSInProof, -⟩ := hL
   let E : FieldCharZeroCharZeroQuotData := { K := K, τ := U ⊕ T, y := depInProof_14 c U ξ T, indep := hΦ.2.2.2.2.1 }
-  have hw : ∀ l, AlgOfSize (G g) E.y (ξ l) := fun l => algOfSize (hG.bLePow 1 g) (hΦ.2.2.2.2.2.2 l).1
+  have hw : ∀ l, AlgOfSize (G g) E.y (ξ l) := fun l => algOfSize (hG.le_iterate 1 g) (hΦ.2.2.2.2.2.2 l).1
   have h2 : 2 ≤ G g := by have := hG.addBound_4 g; omega
   obtain ⟨hq1Impl, hq2Impl⟩ := quotOfSizeFinsuppMembership hb β l h2
   exact ⟨(toSInProof E (G g) (Fin (r + 1))).1 ξ _ hw hq1Impl, (toSInProof E (G g) (Fin (r + 1))).1 ξ _ hw hq2Impl⟩
 
-theorem algOfSizeDep_4 (hL : SizeCalculus.ModelCondition G) (hG : ValuationCondition G) (hΦ : Φ.GenCardCondition g c U T) {m : ℕ} (hm : g ≤ m)
+theorem algOfSizeDep_4 (hL : SizeCalculus.ModelCondition G) (hG : IsGrowthFunction G) (hΦ : Φ.GenCardCondition g c U T) {m : ℕ} (hm : g ≤ m)
     {u : K} (hu : AlgOfSize m (depInProof_14 c U ξ T) u) (i : Fin Φ.n) :
     AlgOfSize (G^[3] m) (depInProof_14 c U ξ T) u⁻¹ ∧ AlgOfSize (G^[3] m) (depInProof_14 c U ξ T) (Φ.D i u / u) := by
   haveI := ofAlgebraMapEq (k := k) (K := K)
@@ -213,10 +213,10 @@ theorem algOfSizeDep_4 (hL : SizeCalculus.ModelCondition G) (hG : ValuationCondi
   have hq : AlgOfSize (G (G m)) E.y (Φ.D i u / u) := by
     rw [div_eq_mul_inv]
     exact (phiInProof_4 E (G m) _ _ hD hinv).2.1
-  exact ⟨algOfSize (hG.powLeSize (i := 1) (j := 3) (by norm_num) le_rfl) hinv,
-    algOfSize (hG.powLeSize (i := 2) (j := 3) (by norm_num) le_rfl) hq⟩
+  exact ⟨algOfSize (hG.iterate_mono (i := 1) (j := 3) (by norm_num) le_rfl) hinv,
+    algOfSize (hG.iterate_mono (i := 2) (j := 3) (by norm_num) le_rfl) hq⟩
 
-theorem algOfSizeDep_3 (hL : SizeCalculus.ModelCondition G) (hG : ValuationCondition G) (hΦ : Φ.GenCardCondition g c U T) {m : ℕ} (hm : g ≤ m)
+theorem algOfSizeDep_3 (hL : SizeCalculus.ModelCondition G) (hG : IsGrowthFunction G) (hΦ : Φ.GenCardCondition g c U T) {m : ℕ} (hm : g ≤ m)
     (y : Fin Φ.n → K) (hy : ∀ i, AlgOfSize m (depInProof_14 c U ξ T) (y i)) :
     AlgOfSize (G^[5] m) (depInProof_14 c U ξ T) (matrixDet_9 Φ y) := by
   have hNormLeX : ∀ a t, AlgOfSize (G^[3] m) (depInProof_14 c U ξ T) (Φ.D t (y a) / y a) := fun a t =>
@@ -225,9 +225,9 @@ theorem algOfSizeDep_3 (hL : SizeCalculus.ModelCondition G) (hG : ValuationCondi
   let E : FieldCharZeroCharZeroQuotData := { K := K, τ := U ⊕ T, y := depInProof_14 c U ξ T, indep := hΦ.2.2.2.2.1 }
   have hn : Fintype.card (Fin Φ.n) ≤ G^[3] m := by
     rw [Fintype.card_fin]
-    exact ((addBound_6 hΦ).trans hm).trans (hG.bLePow 3 m)
+    exact ((addBound_6 hΦ).trans hm).trans (hG.le_iterate 3 m)
   have h := (toSInProof E (G^[3] m) (Fin Φ.n)).2 (Matrix.of fun a t => Φ.D t (y a) / y a) hn fun a t => hNormLeX a t
   rw [← Function.iterate_succ_apply' G 3 m] at h
-  exact algOfSize (hG.powLeSize (by norm_num) le_rfl) h
+  exact algOfSize (hG.iterate_mono (by norm_num) le_rfl) h
 
 end Corollaries.LogCotangent.GCondition_4

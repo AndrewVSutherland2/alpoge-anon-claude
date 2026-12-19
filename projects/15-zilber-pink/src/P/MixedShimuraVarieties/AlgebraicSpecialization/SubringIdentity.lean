@@ -25,7 +25,7 @@ theorem submatrixIdentity_32 (v : subringInProof_9 g r ℚ) (S : subalgebraInPro
     (fromBlocks (-(0 : ℚ) • 1) S 0 ((0 : ℚ) • 1))) ⟨3, by
       simp [pow_succ, fromBlocks_multiply, fromCols_mul_fromRows, fromCols_mul_fromBlocks, fromRows_mul_fromCols,
         fromBlocks_mul_fromRows]⟩ (reindexAlgEquiv ℚ ℚ (e3Impl g r))
-theorem minpolyIdentityEqZero_2 (l1 : coefficientNormImpl) {𝔩 : Lie g} {τ : Pt g} (hτ : τ ∈ pNeEval g) (h : ∀ A ∈ 𝔩, ofRealIdentity τ * toR A = toR A * ofRealIdentity τ) :
+theorem minpolyIdentityEqZero_2 (l1 : ComplexStructureFacts) {𝔩 : Lie g} {τ : Pt g} (hτ : τ ∈ pNeEval g) (h : ∀ A ∈ 𝔩, ofRealIdentity τ * toR A = toR A * ofRealIdentity τ) :
     SiegelModularVarieties.minpolyIdentity 𝔩 τ = 0 := by
   have : submoduleInProof_2 𝔩 ⊓ normLeSingle τ = ⊥ := eq_bot_iff.2 fun Y hY => by
     have h1 : ofRealIdentity τ * Y = Y * ofRealIdentity τ := nMembership (U := 𝔩.toSubmodule)
@@ -47,7 +47,7 @@ theorem subringIdentityIdentity_19 {R : Type} [Field R] {a : matrixSymplecticGro
   simp only [subringIdentity, LinearMap.mk₂_apply]
   rw [← Matrix.mul_assoc (J _ _), eq_neg_of_add_eq_zero_right h, transpose_mul]
   simp only [Matrix.neg_mul, Matrix.mul_neg, trace_neg, Matrix.mul_assoc]
-theorem isComplSubringIdentity (l1 : coefficientNormImpl) {B : Submodule ℚ (subringInProof_9 g r ℚ)} {τ : Pt g} (hτ : τ ∈ pNeEval g)
+theorem isComplSubringIdentity (l1 : ComplexStructureFacts) {B : Submodule ℚ (subringInProof_9 g r ℚ)} {τ : Pt g} (hτ : τ ∈ pNeEval g)
     (h : ∀ b ∈ B, ofRealIdentity τ * matrixInProof_4 b ∈ submoduleMatrix_6 ℝ B) : IsCompl B ((subringIdentity g r ℚ).orthogonal B) := by
   refine (LinearMap.BilinForm.isCompl_orthogonal_iff_disjoint fun x y h => by rw [subringIdentityIdentity_9, h, neg_zero]).2
     (Submodule.disjoint_def.2 fun x hx hx' => ?_)
@@ -69,12 +69,12 @@ theorem isComplSubringIdentity (l1 : coefficientNormImpl) {B : Submodule ℚ (su
     ((Finset.sum_eq_zero_iff_of_nonneg fun j _ => hp.posSemidef.dotProduct_mulVec_nonneg ((matrixInProof_4 x)ᵀ j)).1 h2 j
       (Finset.mem_univ j))
 
-theorem existsLogBoundLeNormalizer (l1 : coefficientNormImpl) (logLeMul : ModelSequenceOfBlowupsCondition) (t0 : powerSeries) (m1 : SubringSubalgebraCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (sizeInProof : LieIntegralBoundCondition) (lieInProof_5 : IsSymmSubDepCondition) (modelInProof_5 : LieSubmoduleSubmoduleCondition_4) {𝔮 𝔟 : Lie (g + r)}
+theorem existsLogBoundLeNormalizer (l1 : ComplexStructureFacts) (logLeMul : ModelSequenceOfBlowupsCondition) (t0 : powerSeries) (m1 : SubringSubalgebraCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (sizeInProof : LieIntegralBoundCondition) (lieInProof_5 : IsSymmSubDepCondition) (modelInProof_5 : LieSubmoduleSubmoduleCondition_4) {𝔮 𝔟 : Lie (g + r)}
     {𝔲 : Sub r} {T : Pt (g + r)} (hA : IntegralIdentityLogCondition 𝔮 T) (hw : submatrixIdentity_2 g r ∈ 𝔮) (h1 : 𝔟 ≤ 𝔮) (h2 : 𝔮 ≤ 𝔟.normalizer) (h3 : detNeAlgebraMap g 𝔲 ≤ 𝔟) :
     ∃ lieInProof_139 subInProof_23, 𝔲 ≤ subInProof_23 ∧ LieSubNormalizerClsData 𝔮 𝔟 lieInProof_139 subInProof_23 ∧ ((∀ x ∈ valuationEqOne_3 𝔮, ∀ y ∈ valuationEqOne_3 𝔮, bkImpl x y ∈ 𝔲) → subInProof_23 = 𝔲) := by
-  have natDegreeEqEval := hA.2.1
-  have pb : ∀ A ∈ 𝔟, LowLieCondition A := fun A h => natDegreeEqEval A (h1 h)
-  obtain ⟨logBound_4, -, eq, -⟩ := (lieInProof_5 g r T hA.1).2.2.1 𝔮 natDegreeEqEval (𝔮.le_normalizer hw)
+  have argumentInProof_493 := hA.2.1
+  have pb : ∀ A ∈ 𝔟, LowLieCondition A := fun A h => argumentInProof_493 A (h1 h)
+  obtain ⟨logBound_4, -, eq, -⟩ := (lieInProof_5 g r T hA.1).2.2.1 𝔮 argumentInProof_493 (𝔮.le_normalizer hw)
   replace eq := eq hw
   have nb : ∀ T, IntegralIdentityLogCondition 𝔮 T → SubSubmoduleCondition 𝔟 T := fun T h =>
     (((sizeInProof g r).2.2 T h.1).2.2.2.1 𝔟 pb).2 ((((sizeInProof g r).2.2 T h.1).2.1 𝔮 h.2.2).trans h2)
@@ -83,7 +83,7 @@ theorem existsLogBoundLeNormalizer (l1 : coefficientNormImpl) (logLeMul : ModelS
     have b := ((lieInProof_5 g r T h.1).2.1 _ _ _ a.1).2.1 (a.2.2.2 (nb T h)).1
     ⟨⟨b.1, fun x hx => (b.2.1 x hx).1⟩, (a.2.2.2 (nb T h)).2.1⟩
   have cp := isComplSubringIdentity l1 hA.1.2 (gb T hA).1.2
-  have aMemIntermediateField_2 : valuationBound_7 𝔟 ≤ valuationBound_7 𝔮 := fun _ h => (valuationBoundIff_2 m1 natDegreeEqEval).2 (h1 ((valuationBoundIff_2 m1 pb).1 h))
+  have aMemIntermediateField_2 : valuationBound_7 𝔟 ≤ valuationBound_7 𝔮 := fun _ h => (valuationBoundIff_2 m1 argumentInProof_493).2 (h1 ((valuationBoundIff_2 m1 pb).1 h))
   have le1Impl : valuationEqOne_3 𝔟 ≤ valuationEqOne_3 𝔮 := fun _ h => (iffSubmoduleSpanLe_2 m1).2 (h1 ((iffSubmoduleSpanLe_2 m1).1 h))
   have le2Impl : subInProof_7 𝔟 ≤ subInProof_7 𝔮 := fun _ h => (iffSubmoduleSpanLe m1).2 (h1 ((iffSubmoduleSpanLe m1).1 h))
   have hOrthogonal : 𝔲 ≤ subInProof_7 𝔟 := fun S h => (iffSubmoduleSpanLe m1).2 (h3 (((m1 g r).2.2.1 𝔲 _).2 ⟨S, h, rfl⟩))
@@ -100,7 +100,7 @@ theorem existsLogBoundLeNormalizer (l1 : coefficientNormImpl) (logLeMul : ModelS
   simp only [Set.forall_mem_singleton] at z1Impl z2Impl
   have tr : ConstVarSaturationData (valuationBound_7 𝔮 ⊓ 𝔷) (valuationEqOne_3 𝔮 ⊓ (subringIdentity g r ℚ).orthogonal (valuationEqOne_3 𝔟)) L := ⟨fun a h => logBound_4.1 a h.1, fun S h => logBound_4.2.1 S (L2 h),
     fun a ha v hvImpl => ⟨logBound_4.2.2.1 a ha.1 v hvImpl.1, fun x hx => by
-      have h4 := (𝔟.mem_normalizer_iff _).1 (h2 ((valuationBoundIff_2 m1 natDegreeEqEval).1 ha.1)) _ ((iffSubmoduleSpanLe_2 m1).1 hx)
+      have h4 := (𝔟.mem_normalizer_iff _).1 (h2 ((valuationBoundIff_2 m1 argumentInProof_493).1 ha.1)) _ ((iffSubmoduleSpanLe_2 m1).1 hx)
       rw [mulEqAdd_4 _ _ _ _ _ _ m1 (logBound_4.1 a ha.1) filterUpwardsEventuallyGeAtTopGt] at h4
       have h5 := (submoduleIdentity m1 pb (h2 hw) h4).2.1
       simp only [Matrix.mul_zero, smul_zero, sub_zero, add_zero, zero_smul] at h5
@@ -149,13 +149,13 @@ theorem existsLogBoundLeNormalizer (l1 : coefficientNormImpl) (logLeMul : ModelS
     exact b3Impl A ((valuationBoundIff_2 m1 pb).2 this.2) ((z1Impl A).1 (e0.le ((valuationBoundIff_2 m1 d1.2.1).2 this.1)).2)] at mulLePow
   exact ⟨_, d2, d1, by omega⟩
 
-theorem idealInProof (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (logLeMul : ModelSequenceOfBlowupsCondition) (t0 : powerSeries) (m1 : SubringSubalgebraCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (modelInProof : DetMatrixCondition) (sizeInProof : LieIntegralBoundCondition) (modelInProof_3 : SubDerivationCondition)
+theorem idealInProof (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (logLeMul : ModelSequenceOfBlowupsCondition) (t0 : powerSeries) (m1 : SubringSubalgebraCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (modelInProof : DetMatrixCondition) (sizeInProof : LieIntegralBoundCondition) (modelInProof_3 : SubDerivationCondition)
     (lieInProof_5 : IsSymmSubDepCondition) (modelInProof_5 : LieSubmoduleSubmoduleCondition_4) : SL := by
   intro g r 𝔮 𝔟 𝔲 T hA h1 h2 h3
   obtain ⟨⟨v₀, s₀, hs, hw⟩, -⟩ := lieInProof_5 g r T hA.1
-  have natDegreeEqEval := mulMembership_2 prodEqMul (one_mem _) v₀ hs
-  have hu := isUnitDet_6 natDegreeEqEval
-  obtain ⟨pq', isUnitComap, -, h6Impl⟩ := modelInProof_3 g r _ natDegreeEqEval
+  have argumentInProof_493 := mulMembership_2 prodEqMul (one_mem _) v₀ hs
+  have hu := isUnitDet_6 argumentInProof_493
+  obtain ⟨pq', isUnitComap, -, h6Impl⟩ := modelInProof_3 g r _ argumentInProof_493
   obtain ⟨subgroupSubmoduleSubmodule, isAdicCompleteIdeal⟩ := existsExistsDerivationIsUnitNonsing hu 𝔮
   obtain ⟨idealSheafData_10, cbImpl⟩ := existsExistsDerivationIsUnitNonsing hu 𝔟
   have A1 := ((h6Impl _ _ isAdicCompleteIdeal).2.2 T hA.1).2.1 hA

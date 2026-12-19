@@ -40,7 +40,7 @@ variable {ν : ProjectiveVarietiesCondition_2 R} {ρ : R →+* S} {Z W : Set S}
 theorem mono (h : ν.SymplecticGroupElimCondition ρ Z) (hW : W ⊆ Z) : ν.SymplecticGroupElimCondition ρ W :=
   fun z hz => h z (hW hz)
 
-variable {G : ℕ → ℕ} (hG : ValuationCondition G) {i b : ℕ}
+variable {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b : ℕ}
 include hG
 
 theorem submatrixIdentity_5 (h : ν.SymplecticGroupElimCondition ρ Z) {z : S} (hz : z ∈ Z) : ∃ r, ρ r = z ∧ ν.size r ≤ G^[i + 5] b := by
@@ -65,11 +65,11 @@ theorem iciBound {q : S[X][Y]} (h : ν.SymplecticGroupElimCondition ρ (rangeCoe
   obtain ⟨q₀, e, hs⟩ := sizeIdentity_17 ν.starRingEndEqPadicAlgCl (mapRingHom ρ) hc
   refine ⟨q₀, e, hs.trans ?_⟩
   have h₂ : q.natDegree ≤ G^[i] b := (sizeSizeZero S).starRingEndEqPadicAlgCl.minpolyBound hG hq
-  exact hG.up (hG.add_memInProof (hG.up h₂ (by omega)) le_rfl) (by omega)
+  exact hG.up (hG.add_le_iterate_succ (hG.up h₂ (by omega)) le_rfl) (by omega)
 
 end ProjectiveVarietiesCondition_2.SymplecticGroupElimCondition
 
-variable {G : ℕ → ℕ} (hG : ValuationCondition G) {i b : ℕ} {s : BasisBranchData}
+variable {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b : ℕ} {s : BasisBranchData}
 include hG
 
 theorem CoreBranchComputableGtBranchData.SizePolyCentreClassesData.encardEqPow {t : CoreBranchComputableGtBranchData s S} (ht : t.SizePolyCentreClassesData (sizeSizeZero S) (G^[i] b))
@@ -90,8 +90,8 @@ theorem CoreBranchComputableGtBranchData.SizePolyCentreClassesData.encardEqPow {
         (by omega)
       have hk := finsuppBound hG hg k
       have hd : k.1 * s.σ.irredInProof ^ 2 ≤ G^[i + 6] b :=
-        hG.mulLeMax (hG.up hk (by omega))
-          (hG.derivIdealSheafIterate_pow_le (hG.up hp (by omega)) (show 2 ≤ G^[i + 4] b from hG.subalgebraBound (by norm_num)))
+        hG.mul_le_iterate_succ (hG.up hk (by omega))
+          (hG.pow_le_iterate_succ (hG.up hp (by omega)) (show 2 ≤ G^[i + 4] b from hG.subalgebraBound (by norm_num)))
       exact hG.cardBound_20 (hG.cardLePow_4 (hG.up (powBoundInProof_100 hG (i := i + 5) (hG.up hg (by omega)) hk)
         (by omega))) (hG.up (hG.cardLePow_21 hd) (by omega))
     have hC := hG.rangeLeG hL fun p => t.left p.1 p.2.1 p.2.2

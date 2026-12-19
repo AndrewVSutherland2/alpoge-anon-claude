@@ -74,15 +74,15 @@ theorem isOpenMemTarget {v : Val K} {r : ℝ} (p : 0 ≤ r) (P : Submodule K (Ma
   ⟨x, m, b, fun i => by simpa using mul_nonneg p q⟩
 
 variable (L S) in
-def valuationSubringInProof_5 (f : FlipCondition n K) : Prop := f * f = f ∧ fᵀ * isKillingDistinct L K = isKillingDistinct L K * f ∧ (∀ x, f *ᵥ x ∈ S) ∧
+def valuationSubringInProof_5 (f : FlipCondition n K) : Prop := f * f = f ∧ fᵀ * killingMatrix L K = killingMatrix L K * f ∧ (∀ x, f *ᵥ x ∈ S) ∧
   ∀ a ∈ S, f * ad L K a * f = ad L K a * f
 variable (L S) in
 def IntermediateFieldBaseSubmoduleSum (f : FlipCondition n K) : Prop := valuationSubringInProof_5 L S f ∧ f ≠ 0 ∧ ∀ f', valuationSubringInProof_5 L S f' → f * f' = 0 ∨ f' * f = f
 theorem valuationSubringInProof_5.cjImpl (w : valuationSubringInProof_5 L S f) (i : g * g' = 1) (i' : g' * g = 1) (a : MvPolynomialIsHomogeneousCondition L g) (s : ∀ x ∈ S, g *ᵥ x ∈ S) (s' : ∀ x ∈ S, g' *ᵥ x ∈ S) :
     valuationSubringInProof_5 L S (g * f * g') := by
   have c : ∀ X : FlipCondition n K, g' * (g * X) = X := fun X => by rw [← mul_assoc, i', one_mul]
-  have k1Impl : gᵀ * isKillingDistinct L K = isKillingDistinct L K * g' := by conv_rhs => rw [← a.isKillingDistinct i, mul_assoc, i, mul_one]
-  have k2Impl : g'ᵀ * isKillingDistinct L K = isKillingDistinct L K * g := by conv_rhs => rw [← (a.fderivIdentity i).isKillingDistinct i', mul_assoc, i', mul_one]
+  have k1Impl : gᵀ * killingMatrix L K = killingMatrix L K * g' := by conv_rhs => rw [← a.isKillingDistinct i, mul_assoc, i, mul_one]
+  have k2Impl : g'ᵀ * killingMatrix L K = killingMatrix L K * g := by conv_rhs => rw [← (a.fderivIdentity i).isKillingDistinct i', mul_assoc, i', mul_one]
   refine ⟨?_, ?_, fun x => ?_, fun x m => ?_⟩
   · simp only [mul_assoc, c]
     rw [← mul_assoc f, w.1]
@@ -116,7 +116,7 @@ theorem mulIdentity_132 (A B : FlipCondition n K) : A.map σ * B.map σ = (A * B
 variable (s : ∀ τ : K ≃+* K, ∀ x ∈ S, τ ∘ x ∈ S)
 include s
 theorem valuationSubringInProof_5.map (w : valuationSubringInProof_5 L S f) : valuationSubringInProof_5 L S (f.map σ) := by
-  have k : (isKillingDistinct L K).map σ = isKillingDistinct L K := Matrix.ext fun _ _ => map_intCast σ _
+  have k : (killingMatrix L K).map σ = killingMatrix L K := Matrix.ext fun _ _ => map_intCast σ _
   refine ⟨by rw [mulIdentity_132, w.1], by rw [← k, ← transpose_map, mulIdentity_132, mulIdentity_132, w.2.1], fun x => ?_, fun x m => ?_⟩
   · rw [← unfoldIfNeg σ x, colIdentity_2]
     exact s _ _ (w.2.2.1 _)
@@ -147,9 +147,9 @@ theorem mulVecMulVecValuationSubring (m : subringInProof_5 L e) (w : valuationSu
       exact (Submodule.mem_iInf _).1 (o.ge ⟨y, rfl⟩).2 x
   · obtain ⟨b, q⟩ := (z.ge ⟨y, rfl⟩).2
     rw [← mulVec_mulVec, ← show f *ᵥ b = e *ᵥ y from q, mulVec_mulVec, w'.1]
-variable (d : (isKillingDistinct L K).det ≠ 0)
+variable (d : (killingMatrix L K).det ≠ 0)
 include d
-theorem swap (a : fᵀ * isKillingDistinct L K = isKillingDistinct L K * f) (a' : f'ᵀ * isKillingDistinct L K = isKillingDistinct L K * f') (e : f' * f = f) : f * f' = f :=
+theorem swap (a : fᵀ * killingMatrix L K = killingMatrix L K * f) (a' : f'ᵀ * killingMatrix L K = killingMatrix L K * f') (e : f' * f = f) : f * f' = f :=
   ((isUnit_iff_isUnit_det _).2 d.isUnit).mul_left_cancel (by
     rw [← mul_assoc, ← a, mul_assoc, ← a', ← mul_assoc, ← transpose_mul, e])
 theorem IntermediateFieldBaseSubmoduleSum.supportIdentity (m : IntermediateFieldBaseSubmoduleSum L S f) (m' : IntermediateFieldBaseSubmoduleSum L S f') (q : f ≠ f') : f * f' = 0 := (m.2.2 f' m'.1).resolve_right fun e =>

@@ -4,7 +4,7 @@ import P.ClassFieldTheory.KummerIndexBounds.NumberFieldCondition
 import P.ClassFieldTheory.ArtinReciprocity.IntNormMemM
 import P.ClassFieldTheory.ArtinReciprocity.EmbeddingOfIsRealPos4
 
-namespace DeductionImpl.InfinitePlaceIsMaximalTheory
+namespace ClassFieldTheory.InfinitePlaceIsMaximalTheory
 
 open NumberField NumberField.InfinitePlace Complex
 
@@ -33,7 +33,7 @@ theorem modulusIdentity {K K' : Type} [Field K] [NumberField K] [Field K'] [Numb
           have : x - 1 = -y := by rw [← hxy]; ring
           rw [this]
           exact Submodule.neg_mem _ hy
-        have h2 := DeductionImpl.ArtinReciprocity.intNormMemM c.modulus h1
+        have h2 := ClassFieldTheory.ArtinReciprocity.intNormMemM c.modulus h1
         have : 1 - Algebra.intNorm (𝓞 K) (𝓞 K') x = -(Algebra.intNorm (𝓞 K) (𝓞 K') x - 1) := by ring
         rw [this]
         exact Submodule.neg_mem _ h2
@@ -64,12 +64,12 @@ theorem modulusIdentity {K K' : Type} [Field K] [NumberField K] [Field K'] [Numb
       simp only [Finset.prod_empty]
       rw [Ideal.relNorm_singleton]
       have hb : Algebra.intNorm (𝓞 K) (𝓞 K') a ≠ 0 := Algebra.intNorm_ne_zero.mpr ha
-      rw [c.map_span _ hb (DeductionImpl.ArtinReciprocity.intNormMemM c.modulus ha1Impl)]
+      rw [c.map_span _ hb (ClassFieldTheory.ArtinReciprocity.intNormMemM c.modulus ha1Impl)]
       refine Finset.prod_eq_one fun v _ => ?_
       have hx : ((a : 𝓞 K') : K') ≠ 0 := by
         intro h0
         exact ha (RingOfIntegers.coe_eq_zero_iff.mp h0)
-      have hpos := DeductionImpl.ArtinReciprocity.embeddingOfIsRealPos (K := K) (E := K') hx
+      have hpos := ClassFieldTheory.ArtinReciprocity.embeddingOfIsRealPos (K := K) (E := K') hx
         (fun w hw => absurd hw (not_isReal_iff_isComplex.mpr (hK' w))) v.1 v.2
       have hN : ((Algebra.intNorm (𝓞 K) (𝓞 K') a : 𝓞 K) : K) = Algebra.norm K ((a : 𝓞 K') : K') :=
         Algebra.algebraMap_intNorm a
@@ -79,4 +79,4 @@ theorem modulusIdentity {K K' : Type} [Field K] [NumberField K] [Field K'] [Numb
 
 end
 
-end DeductionImpl.InfinitePlaceIsMaximalTheory
+end ClassFieldTheory.InfinitePlaceIsMaximalTheory

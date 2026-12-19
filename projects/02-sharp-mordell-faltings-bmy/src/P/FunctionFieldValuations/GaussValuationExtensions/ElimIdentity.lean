@@ -23,12 +23,12 @@ theorem valuationIdentityIdentity_128 {d : Derivation k F F} (hd : d ≠ 0) (P :
   obtain ⟨n, hn⟩ : ∃ n : ℕ, P.valuationIdentity y = n + 1 := ⟨(P.valuationIdentity y - 1).toNat, by omega⟩
   have un : P.u ^ (n + 1) ≠ 0 := pow_ne_zero _ u0
   have ou : P.valuationIdentity (P.u ^ (n + 1)) = n + 1 := by rw [orderIdentity_3, primrecGtUnpair]; push_cast; ring
-  have finsuppStrictBound : y / P.u ^ (n + 1) ≠ 0 := div_ne_zero y0Impl un
+  have argumentInProof_399 : y / P.u ^ (n + 1) ≠ 0 := div_ne_zero y0Impl un
   have equivPerm_11 : P.valuationIdentity (y / P.u ^ (n + 1)) = 0 := by
-    have := P.orderIdentity_2 finsuppStrictBound un
+    have := P.orderIdentity_2 argumentInProof_399 un
     rw [div_mul_cancel₀ y un, ou, hn] at this
     linarith
-  have w1Impl : P.1 (y / P.u ^ (n + 1)) = 1 := by rw [P.subtypeIdentity finsuppStrictBound, equivPerm_11]; simp
+  have w1Impl : P.1 (y / P.u ^ (n + 1)) = 1 := by rw [P.subtypeIdentity argumentInProof_399, equivPerm_11]; simp
   have h := powIdentity_201 hd P w1Impl (n := n)
   rw [div_mul_cancel₀ y un] at h
   have closedConditionEqDim : d P.u ≠ 0 := (isSeparableMapDivNe hd P primrecGtUnpair).1

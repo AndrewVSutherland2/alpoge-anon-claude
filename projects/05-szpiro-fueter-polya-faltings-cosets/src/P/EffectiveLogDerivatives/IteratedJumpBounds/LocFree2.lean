@@ -17,7 +17,7 @@ theorem locFree : JumpConditionCondition_2 := by
   have top : ∀ b, jump (jump^[3] A) b ≤ G' b := fun b => by
     rw [← Function.iterate_succ_apply' jump 3 A]
     exact hG' b
-  exact t.towerImpl s.mono _ _ (h₃.liftInProof_6 (0 + 1) fun b => (h₃.powLeJump (by norm_num) b).trans (top b)) la va cf
+  exact t.log_deriv_det_bound_of_lift s.mono _ _ (h₃.liftInProof_6 (0 + 1) fun b => (h₃.powLeJump (by norm_num) b).trans (top b)) la va cf
     le pole constantCoeffEqAdd
 
 end Arithmetic.Variants.LogDerivativeLemmas.HGIterateSuccApplyTheory

@@ -38,7 +38,7 @@ theorem finitePlacePosIffEq (w : FinitePlace L) {x x' : L} (hx : x ≠ 0) (hx' :
     subMemSubmodule w ![x⁻¹, 1] ![x'⁻¹, 1] = subMemSubmodule w ![x, 1] ![x', 1] := by
   have ha : 0 < w x := FinitePlace.pos_iff.mpr hx
   have hb : 0 < w x' := FinitePlace.pos_iff.mpr hx'
-  have charZeroSubEqZero : 0 < max 1 (w x) := lt_of_lt_of_le one_pos (le_max_left _ _)
+  have argumentInProof_395 : 0 < max 1 (w x) := lt_of_lt_of_le one_pos (le_max_left _ _)
   have hmb : 0 < max 1 (w x') := lt_of_lt_of_le one_pos (le_max_left _ _)
   have hsub : x⁻¹ - x'⁻¹ = (x' - x) / (x * x') := by field_simp
   rw [maxIdentity_13, maxIdentity_13, hsub, map_div₀, map_mul, ← neg_sub x x', map_neg_eq_map, map_inv₀, map_inv₀,

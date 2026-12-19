@@ -5,8 +5,8 @@ noncomputable section
 open scoped LaurentSeries
 open Classical Polynomial
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms.MetricBallTheory.SubalgebraOrderCondition.OrderMulOrderLeOfCoeffNeZeroTheory
-open Arithmetic.MilnorWood.GenusImpl
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.MetricBallTheory.SubalgebraOrderCondition.OrderMulOrderLeOfCoeffNeZeroTheory
+open Arithmetic.MilnorWood.PointedCurveNormalForms
 
 variable {K : Type} [Field K]
 
@@ -40,10 +40,10 @@ theorem fNeOrder {A : Subalgebra K K⸨X⸩} {k : ℕ}
 
 theorem addMemOrder {A : Subalgebra K K⸨X⸩} {i j : ℕ} (hi : i ∈ orderInProof_8 A)
     (hj : j ∈ orderInProof_8 A) : i + j ∈ orderInProof_8 A := by
-  obtain ⟨f, hf, rEqZero, hfo⟩ := fNeOrder hi
+  obtain ⟨f, hf, argumentInProof_438, hfo⟩ := fNeOrder hi
   obtain ⟨h, hh, listHeightLog, hAddNonneg_2⟩ := fNeOrder hj
   refine ⟨f * h, A.mul_mem hf hh, ?_⟩
-  rw [HahnSeries.order_mul rEqZero listHeightLog, hfo, hAddNonneg_2]
+  rw [HahnSeries.order_mul argumentInProof_438 listHeightLog, hfo, hAddNonneg_2]
   push_cast
   ring
 
@@ -266,4 +266,4 @@ theorem isAdmissibleEqRange {A : Subalgebra K K⸨X⸩} {g : ℕ} (hA : ∀ f �
     · exact (hE j h).2.1 _ (by omega)
     · simp
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms.MetricBallTheory.SubalgebraOrderCondition.OrderMulOrderLeOfCoeffNeZeroTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.MetricBallTheory.SubalgebraOrderCondition.OrderMulOrderLeOfCoeffNeZeroTheory

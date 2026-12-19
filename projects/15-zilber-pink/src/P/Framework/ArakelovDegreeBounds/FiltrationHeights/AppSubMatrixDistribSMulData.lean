@@ -59,7 +59,7 @@ private theorem subalgebraEndIdentity_4 {ι κ : Type} [Fintype ι] [Fintype κ]
     (A : (submoduleSystem_23 M h).Sub ι) :
     subInProof_135 M h (A.map t) = (subInProof_135 M h A).subInProof_34 (t.map (subalgebraEnd_11 M h)) :=
   Subtype.ext (restrict_mapImpl M h t A.1)
-private theorem comapSubmoduleEqSubalgebraEnd {ι κ : Type} [Fintype ι] [Fintype κ] (t : Matrix κ ι S)
+private theorem comapEqSubalgebraEnd {ι κ : Type} [Fintype ι] [Fintype κ] (t : Matrix κ ι S)
     (B : (submoduleSystem_23 M h).Sub κ) :
     subInProof_135 M h (B.comap t) = (subInProof_135 M h B).subInProof_53 (t.map (subalgebraEnd_11 M h)) :=
   Subtype.ext (comapEqRestrictScalars_3 M h t B.1)
@@ -69,7 +69,7 @@ theorem submoduleSystemGtRel_6 : SubmoduleSystemRelSubRelMapData_2 (submoduleSys
   hRelIdentity A B := M.rel_inf (subInProof_135 M h A) (subInProof_135 M h B)
   rel_add hCB hBA := M.rel_add hCB hBA
   rel_map t A B := by
-    rw [subtypeSubmoduleEq_4, subalgebraEndIdentity_4, comapSubmoduleEqSubalgebraEnd]
+    rw [subtypeSubmoduleEq_4, subalgebraEndIdentity_4, comapEqSubalgebraEnd]
     exact MeasuredSubmoduleSystem.relIdentity_26 M.toMeasuredSubmoduleSystem _ _ _
 
 private def submoduleSystemSub_18 {ι : Type} (B : M.Sub ι) (hB : ∀ s : S, ∀ x ∈ B.1, s • x ∈ B.1) :
@@ -141,7 +141,7 @@ private theorem distribSMulToLinearMap : M.toSubmoduleSystem.InrInlCondition_6 (
     Submodule.mem_bot, funext_iff]
   simp [arithmeticActionEqSum, neg_add_eq_zero]
   exact eq_comm
-private theorem kerSubmoduleSystemMem {ι : Type} [Fintype ι] (A : M.Sub ι) {x} (hx : x ∈ A.1) :
+private theorem smul_mem_of_unit_denominator {ι : Type} [Fintype ι] (A : M.Sub ι) {x} (hx : x ∈ A.1) :
     s • x ∈ A.1 := by
   classical
   have hinj : ∀ w : M.W, q • w = 0 → w = 0 := fun w hw =>
@@ -165,7 +165,7 @@ private theorem existsDistribSMulToLinearMap (M : FiniteMassSubmoduleSystem.{u} 
   have hd : ∀ s : S, M.toSubmoduleSystem.InrInlCondition_6 (DistribSMul.toLinearMap R M.W s) := fun s =>
     let ⟨_, _, hq, e⟩ := hf s; distribSMulToLinearMap M hq e
   have hs : ∀ {ι : Type} [Fintype ι] (A : M.Sub ι), ∀ s : S, ∀ x ∈ A.1, s • x ∈ A.1 :=
-    fun A s _ hx => let ⟨_, _, hq, e⟩ := hf s; kerSubmoduleSystemMem M hq e A hx
+    fun A s _ hx => let ⟨_, _, hq, e⟩ := hf s; smul_mem_of_unit_denominator M hq e A hx
   let e : ∀ (ι : Type) [Fintype ι], M.Sub ι ≃o (submoduleSystemRel M hd).Sub ι := fun ι _ =>
       { toFun := fun A => submoduleSystemSub_18 M hd A (hs A)
         invFun := subInProof_135 M hd

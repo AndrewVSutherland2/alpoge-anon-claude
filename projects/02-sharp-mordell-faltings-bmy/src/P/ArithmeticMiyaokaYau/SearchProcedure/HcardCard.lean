@@ -7,10 +7,10 @@ namespace Arithmetic.EffectiveFormImpl
 open V.SchemeSetting SearchHeights ArithmeticCondition_71
 
 theorem hcardCard_2 : ArithmeticCondition_71 := by
-  intro T hK artinLSeries_19 enumInProof α _ R hR
+  intro T hK argumentInProof_171 enumInProof α _ R hR
   obtain ⟨E, hE, hAlgebraMapMembership⟩ := hR
-  obtain ⟨f, hf, hfG⟩ := T.enum.rEPred (rEPredGtValuationCondition T hE) (existsValuationCondition_3 T hK artinLSeries_19 enumInProof E)
-  refine arithmeticEffectiveForm_15 (T.parInProof_3.any (R := fun (b : α × PostCarrier) x => subalgebraInProof b.2 x)
+  obtain ⟨f, hf, hfG⟩ := T.enum.rEPred (rEPredGtValuationCondition T hE) (existsValuationCondition_3 T hK argumentInProof_171 enumInProof E)
+  refine arithmeticEffectiveForm_15 (T.parInProof_3.any (R := fun (b : α × LocallyClosedCode) x => subalgebraInProof b.2 x)
     (T.parInProof_3.comp (searchProcedureGtSubalgebra T).1 Computable.snd Computable.snd) (Computable.snd.comp hf))
     fun a x => ?_
   obtain ⟨hI, hO, hC⟩ := hfG a

@@ -25,7 +25,7 @@ section isHomogeneousX_2
 variable {p : ℕ} {K : Type} [Field K] {r m : ℕ}
 
 private def mvPolynomialArithmetic_5 (K : Type) [Field K] (r : ℕ) : Fin 2 → MvPolynomial (Arithmetic.modularFormCard.LtImpl r) K :=
-  ![X Arithmetic.modularFormCard.LtImpl.coeffGt ^ r * X Arithmetic.modularFormCard.LtImpl.aevalEqCoeff, X Arithmetic.modularFormCard.LtImpl.equivPerm_2 ^ r * X
+  ![X Arithmetic.modularFormCard.LtImpl.aPowerBase ^ r * X Arithmetic.modularFormCard.LtImpl.aevalEqCoeff, X Arithmetic.modularFormCard.LtImpl.bPowerBase ^ r * X
       Arithmetic.modularFormCard.LtImpl.b0Impl]
 
 private theorem depIdentity_4 (y : Arithmetic.modularFormCard.LtImpl r) :
@@ -101,23 +101,23 @@ private theorem qMemSubmoduleDep_21 [Fact p.Prime] {Q : idealMvPowerSeries K (ar
     (τ : Arithmetic.modularFormCard.LtImpl r → ℝ) (hτ : ∀ x, 0 ≤ τ x) {A B : ℝ}
     (h₁ : Q ∈ submoduleDep p (arithmeticInProof_62 r m) K (valuationLtOne_2 {Arithmetic.modularFormCard.LtImpl.aevalEqCoeff}) A)
     (h₂ : Q ∈ submoduleDep p (arithmeticInProof_62 r m) K (valuationLtOne_2 {Arithmetic.modularFormCard.LtImpl.b0Impl}) A)
-    (h₃ : Q ∈ submoduleDep p (arithmeticInProof_62 r m) K (valuationLtOne_2 {Arithmetic.modularFormCard.LtImpl.coeffGt}) B)
-    (h₄ : Q ∈ submoduleDep p (arithmeticInProof_62 r m) K (valuationLtOne_2 {Arithmetic.modularFormCard.LtImpl.equivPerm_2}) B)
+    (h₃ : Q ∈ submoduleDep p (arithmeticInProof_62 r m) K (valuationLtOne_2 {Arithmetic.modularFormCard.LtImpl.aPowerBase}) B)
+    (h₄ : Q ∈ submoduleDep p (arithmeticInProof_62 r m) K (valuationLtOne_2 {Arithmetic.modularFormCard.LtImpl.bPowerBase}) B)
     (h₅ : Q ∈ submoduleDep p (arithmeticInProof_62 r m) K (valuationLtOne_2 ({Arithmetic.modularFormCard.LtImpl.aevalEqCoeff, Arithmetic.modularFormCard.LtImpl.b0Impl,
-        Arithmetic.modularFormCard.LtImpl.coeffGt, Arithmetic.modularFormCard.LtImpl.equivPerm_2}ᶜ)) 0) :
+        Arithmetic.modularFormCard.LtImpl.aPowerBase, Arithmetic.modularFormCard.LtImpl.bPowerBase}ᶜ)) 0) :
     Q ∈ submoduleDep p (arithmeticInProof_62 r m) K τ (τ Arithmetic.modularFormCard.LtImpl.aevalEqCoeff * A + τ Arithmetic.modularFormCard.LtImpl.b0Impl * A + τ
-        Arithmetic.modularFormCard.LtImpl.coeffGt * B + τ Arithmetic.modularFormCard.LtImpl.equivPerm_2 * B) := by
+        Arithmetic.modularFormCard.LtImpl.aPowerBase * B + τ Arithmetic.modularFormCard.LtImpl.bPowerBase * B) := by
   set S := ∑ y, τ y
   have hS : 0 ≤ S := Finset.sum_nonneg fun y _ => hτ y
   set w : Arithmetic.modularFormCard.LtImpl r → ℝ :=
       fun x => τ Arithmetic.modularFormCard.LtImpl.aevalEqCoeff * valuationLtOne_2 {Arithmetic.modularFormCard.LtImpl.aevalEqCoeff} x + τ Arithmetic.modularFormCard.LtImpl.b0Impl * valuationLtOne_2 {Arithmetic.modularFormCard.LtImpl.b0Impl} x +
-    τ Arithmetic.modularFormCard.LtImpl.coeffGt * valuationLtOne_2 {Arithmetic.modularFormCard.LtImpl.coeffGt} x + τ Arithmetic.modularFormCard.LtImpl.equivPerm_2 * valuationLtOne_2 {Arithmetic.modularFormCard.LtImpl.equivPerm_2}
-        x + S * valuationLtOne_2 {Arithmetic.modularFormCard.LtImpl.aevalEqCoeff, Arithmetic.modularFormCard.LtImpl.b0Impl, Arithmetic.modularFormCard.LtImpl.coeffGt, Arithmetic.modularFormCard.LtImpl.equivPerm_2}ᶜ x
+    τ Arithmetic.modularFormCard.LtImpl.aPowerBase * valuationLtOne_2 {Arithmetic.modularFormCard.LtImpl.aPowerBase} x + τ Arithmetic.modularFormCard.LtImpl.bPowerBase * valuationLtOne_2 {Arithmetic.modularFormCard.LtImpl.bPowerBase}
+        x + S * valuationLtOne_2 {Arithmetic.modularFormCard.LtImpl.aevalEqCoeff, Arithmetic.modularFormCard.LtImpl.b0Impl, Arithmetic.modularFormCard.LtImpl.aPowerBase, Arithmetic.modularFormCard.LtImpl.bPowerBase}ᶜ x
     with hw
   have hle : ∀ x, τ x ≤ w x := by
     intro x
-    by_cases h : x ∈ ({Arithmetic.modularFormCard.LtImpl.aevalEqCoeff, Arithmetic.modularFormCard.LtImpl.b0Impl, Arithmetic.modularFormCard.LtImpl.coeffGt,
-        Arithmetic.modularFormCard.LtImpl.equivPerm_2} : Finset (Arithmetic.modularFormCard.LtImpl r))
+    by_cases h : x ∈ ({Arithmetic.modularFormCard.LtImpl.aevalEqCoeff, Arithmetic.modularFormCard.LtImpl.b0Impl, Arithmetic.modularFormCard.LtImpl.aPowerBase,
+        Arithmetic.modularFormCard.LtImpl.bPowerBase} : Finset (Arithmetic.modularFormCard.LtImpl r))
     · simp only [Finset.mem_insert, Finset.mem_singleton] at h
       rcases h with rfl | rfl | rfl | rfl <;> simp [hw, valuationLtOne_2]
     · simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at h
@@ -127,17 +127,17 @@ private theorem qMemSubmoduleDep_21 [Fact p.Prime] {Q : idealMvPowerSeries K (ar
   refine depIffSupport.2 fun a ha => (supportIdentitySumLeSumLe hle a).trans ?_
   have e : asIdealEqP p w a = τ Arithmetic.modularFormCard.LtImpl.aevalEqCoeff * asIdealEqP p (valuationLtOne_2 {Arithmetic.modularFormCard.LtImpl.aevalEqCoeff}) a + τ
       Arithmetic.modularFormCard.LtImpl.b0Impl * asIdealEqP p (valuationLtOne_2 {Arithmetic.modularFormCard.LtImpl.b0Impl}) a +
-      τ Arithmetic.modularFormCard.LtImpl.coeffGt * asIdealEqP p (valuationLtOne_2 {Arithmetic.modularFormCard.LtImpl.coeffGt}) a + τ Arithmetic.modularFormCard.LtImpl.equivPerm_2 * asIdealEqP p (valuationLtOne_2
-          {Arithmetic.modularFormCard.LtImpl.equivPerm_2}) a +
-      S * asIdealEqP p (valuationLtOne_2 ({Arithmetic.modularFormCard.LtImpl.aevalEqCoeff, Arithmetic.modularFormCard.LtImpl.b0Impl, Arithmetic.modularFormCard.LtImpl.coeffGt,
-          Arithmetic.modularFormCard.LtImpl.equivPerm_2}ᶜ)) a := by
+      τ Arithmetic.modularFormCard.LtImpl.aPowerBase * asIdealEqP p (valuationLtOne_2 {Arithmetic.modularFormCard.LtImpl.aPowerBase}) a + τ Arithmetic.modularFormCard.LtImpl.bPowerBase * asIdealEqP p (valuationLtOne_2
+          {Arithmetic.modularFormCard.LtImpl.bPowerBase}) a +
+      S * asIdealEqP p (valuationLtOne_2 ({Arithmetic.modularFormCard.LtImpl.aevalEqCoeff, Arithmetic.modularFormCard.LtImpl.b0Impl, Arithmetic.modularFormCard.LtImpl.aPowerBase,
+          Arithmetic.modularFormCard.LtImpl.bPowerBase}ᶜ)) a := by
     simp only [hw, supportIdentity_5, Finset.mul_sum, ← Finset.sum_add_distrib]
     exact Finset.sum_congr rfl fun v _ => by ring
   rw [e]
   linarith [mul_le_mul_of_nonneg_left (depIffSupport.1 h₁ a ha) (hτ Arithmetic.modularFormCard.LtImpl.aevalEqCoeff),
     mul_le_mul_of_nonneg_left (depIffSupport.1 h₂ a ha) (hτ Arithmetic.modularFormCard.LtImpl.b0Impl),
-    mul_le_mul_of_nonneg_left (depIffSupport.1 h₃ a ha) (hτ Arithmetic.modularFormCard.LtImpl.coeffGt),
-    mul_le_mul_of_nonneg_left (depIffSupport.1 h₄ a ha) (hτ Arithmetic.modularFormCard.LtImpl.equivPerm_2),
+    mul_le_mul_of_nonneg_left (depIffSupport.1 h₃ a ha) (hτ Arithmetic.modularFormCard.LtImpl.aPowerBase),
+    mul_le_mul_of_nonneg_left (depIffSupport.1 h₄ a ha) (hτ Arithmetic.modularFormCard.LtImpl.bPowerBase),
     mul_le_mul_of_nonneg_left (depIffSupport.1 h₅ a ha) hS]
 
 private theorem depSubfield_7 [Fact p.Prime] (j : Fin 2) :
@@ -147,8 +147,8 @@ private theorem depSubfield_7 [Fact p.Prime] (j : Fin 2) :
       (aevalIdentity p (arithmeticInProof_62 r m) (PrimeFieldClosure p) y) :=
     (depMembership_3 Finset.univ y m).of_eqImpl (by simp)
   fin_cases j
-  · exact (((hu Arithmetic.modularFormCard.LtImpl.coeffGt).pow r).mul (hu Arithmetic.modularFormCard.LtImpl.aevalEqCoeff)).of_eqImpl (by push_cast; ring)
-  · exact (((hu Arithmetic.modularFormCard.LtImpl.equivPerm_2).pow r).mul (hu Arithmetic.modularFormCard.LtImpl.b0Impl)).of_eqImpl (by push_cast; ring)
+  · exact (((hu Arithmetic.modularFormCard.LtImpl.aPowerBase).pow r).mul (hu Arithmetic.modularFormCard.LtImpl.aevalEqCoeff)).of_eqImpl (by push_cast; ring)
+  · exact (((hu Arithmetic.modularFormCard.LtImpl.bPowerBase).pow r).mul (hu Arithmetic.modularFormCard.LtImpl.b0Impl)).of_eqImpl (by push_cast; ring)
 
 private theorem subfieldMemSubmodule_8 [Fact p.Prime] {s l k : ℕ} (hr : 2 ≤ r)
     (hl : 2 * s + 1 ≤ l) (hp : r ^ 2 < p) (hk : arithmeticSubmodule_2 r s l m ≤ k) (τ : Arithmetic.modularFormCard.LtImpl r → ℝ)

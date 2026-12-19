@@ -44,7 +44,7 @@ theorem matrixLogIdentity_4 (b : subringInProof_9 g r ℚ) (c : subalgebraInProo
 
 theorem toREqOne : toR (1 : matrixSymplecticGroup g ℚ) = 1 := Matrix.map_one _ Rat.cast_zero Rat.cast_one
 
-theorem mulMembershipIdentity_9 (h2 : TendstoFilterCondition) (h3 : MorGtIsSymmCondition) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) (y : idealMvPowerSeries_2 (g + r) → ℚ) (b : subringInProof_9 g r ℚ)
+theorem mulMembershipIdentity_9 (h2 : TendstoFilterCondition) (h3 : MorGtIsSymmCondition) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) (y : idealMvPowerSeries_2 (g + r) → ℚ) (b : subringInProof_9 g r ℚ)
     (c : subalgebraInProof_3 r ℚ) (hc : c.IsSymm) (hb : ∀ p q : subringInProof_9 g r ℝ, (bkImpl p q).IsSymm) :
     linearIndependentEqInl (castToBlocks (mulMembership 1 b c) T) (mulMembership 1 b c *ᵥ y) = linearIndependentEqInl T y := by
   obtain ⟨a1, a2, -⟩ := (h3 g r).1 T hT
@@ -100,12 +100,12 @@ theorem matrixLogEqInlIdentity {M : ℕ} (k : elimAddCases g r M) : submoduleMat
   · show ((elimAddCases_2 k (.inl (Fin.castAdd r i)) : ℚ) : ℝ) = _; simp [elimAddCases_2]
   · show ((elimAddCases_2 k (.inr (Fin.castAdd r i)) : ℚ) : ℝ) = _; simp [elimAddCases_2]
 
-theorem addIdentity_11 {M : ℕ} {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) (k : elimAddCases g r M) : co M T k =
+theorem addIdentity_11 {M : ℕ} {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) (k : elimAddCases g r M) : co M T k =
     ringHomBound M (rankLeMinpoly T) (morGt T *ᵥ submoduleMatrixProjectiveVarieties (inlIdentity k.1)) k.2 * ex (fderivEqZero (submoduleMatrixProjectiveVarieties (inlIdentity k.1)) ⬝ᵥ ssImpl T *ᵥ fderivEqZero (submoduleMatrixProjectiveVarieties (inlIdentity k.1)) / 2) := by
   rw [addCasesInlIdentityEq, matrixLogIdentity_2 hT, (matrixLogEqInlIdentity k).1, (matrixLogEqInlIdentity k).2.1, (matrixLogEqInlIdentity k).2.2, add_zero]; rfl
 
 theorem wittVectorIdentity_135 {M : ℕ} {T : Pt (g + r)} (hT : T.IsSymm) (k : elimAddCases g r M) : co M T k =
-    wittVector_6 (rankLeMinpoly T) (fun i => ((k.2 i : ℕ) : ℝ) / M) (zzImpl T *ᵥ fderivEqZero (submoduleMatrixProjectiveVarieties (inlIdentity k.1))) *
+    thetaSeriesWithCharacteristics (rankLeMinpoly T) (fun i => ((k.2 i : ℕ) : ℝ) / M) (zzImpl T *ᵥ fderivEqZero (submoduleMatrixProjectiveVarieties (inlIdentity k.1))) *
       ex (fderivEqZero (submoduleMatrixProjectiveVarieties (inlIdentity k.1)) ⬝ᵥ T.submatrix (Fin.natAdd g) (Fin.natAdd g) *ᵥ fderivEqZero (submoduleMatrixProjectiveVarieties (inlIdentity k.1)) / 2) := by
   rw [addCasesInlIdentityEq, inlInrIdentity_5, tsum_congr (inlInrEqMatrixLog hT _), tsum_mul_right, (matrixLogEqInlIdentity k).1, (matrixLogEqInlIdentity k).2.1,
     (matrixLogEqInlIdentity k).2.2, add_zero]; rfl
@@ -125,7 +125,7 @@ theorem spanBoundIdentity {M : ℕ} {T : Pt (g + r)} (hT : T.IsSymm) (c : toLexI
 section Prod
 variable {g₁ r₁ : ℕ}
 
-theorem inlIdentity_71 {s : Pt (g₁ + r₁)} {T : Pt (g + r)} (hs : s ∈ detEqUniv g₁ r₁) (hT : T ∈ detEqUniv g r)
+theorem inlIdentity_71 {s : Pt (g₁ + r₁)} {T : Pt (g + r)} (hs : s ∈ upperLeftSiegelDomain g₁ r₁) (hT : T ∈ upperLeftSiegelDomain g r)
     (y : idealMvPowerSeries_2 ((g₁ + g) + (r₁ + r)) → ℚ) : linearIndependentEqInl (boundedDegreeMembership s T) y =
       linearIndependentEqInl s (y ∘ Sum.map (elimBoxEq g₁ r₁ g r ∘ .inl) (elimBoxEq g₁ r₁ g r ∘ .inl)) *
         linearIndependentEqInl T (y ∘ Sum.map (elimBoxEq g₁ r₁ g r ∘ .inr) (elimBoxEq g₁ r₁ g r ∘ .inr)) := by

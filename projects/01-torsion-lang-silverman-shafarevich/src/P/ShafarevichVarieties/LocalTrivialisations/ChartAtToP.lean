@@ -19,12 +19,12 @@ theorem detLog (hP : EtaleCoordinatesSourceCondition_3) (h : EtaleCoordinatesSou
       AnalyticAtCondition_2 (toPDet_2 s c) (c x) := by
   classical
   have L := (hP n a Z Γ h).1
-  obtain ⟨r, tendstoGtAtTop, comapInProof_2, residueEqZero⟩ := (L c x hc hx).2.2.2 ((arithmeticEqMvPolynomial (toP c (c x))).det * ζ)
+  obtain ⟨r, tendstoGtAtTop, comapInProof_2, argumentInProof_503⟩ := (L c x hc hx).2.2.2 ((arithmeticEqMvPolynomial (toP c (c x))).det * ζ)
     (by rw [mul_pow, hζ, toPDet, c.left_inv hx])
   have rh' : ∀ᶠ z in 𝓝 (c x), DifferentiableAt ℂ r z := comapInProof_2
   have hsrc : ∀ᶠ x' in 𝓝 x, x' ∈ c.source := c.open_source.mem_nhds hx
   have logHeightLeFinrank : ∀ᶠ x' in 𝓝 x, x' ∈ c.source ∧ DifferentiableAt ℂ r (c x') ∧ r (c x') ^ a = toPDet a Γ c (c x') :=
-    hsrc.and ((c.continuousAt hx).eventually (rh'.and residueEqZero))
+    hsrc.and ((c.continuousAt hx).eventually (rh'.and argumentInProof_503))
   obtain ⟨V, hV, hVo, hVx⟩ := eventually_nhds_iff.1 logHeightLeFinrank
   choose ρ hρ using fun x' => IsAlgClosed.exists_pow_nat_eq (Γ x') h.1
   obtain ⟨s, hs1, hs2Impl⟩ : ∃ s : Z.M → ℂ, (∀ x' ∈ V, s x' = r (c x') / (arithmeticEqMvPolynomial (toP c (c x'))).det) ∧

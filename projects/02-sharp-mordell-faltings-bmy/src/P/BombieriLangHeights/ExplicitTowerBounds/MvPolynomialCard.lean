@@ -60,7 +60,7 @@ theorem exceptionalLeErr {k K : Type} [Field k] [NumberField k] [Field K] [CharZ
         err ((g + 2) ^ 2) (finrank ℚ F) (Real.log |(discr F : ℝ)|) := by
   set t : Fin n → K := fun l => w (T l)
   have hjtImpl : mvPolynomialInProof_210 aevalEqPolynomial t ≠ 0 := mvPolynomialNeZero_17 aevalEqPolynomial t htbImpl
-  set P := rootSharpMordellConjecture_2 w hgen aevalEqPolynomial
+  set P := pairOfGenerators w hgen aevalEqPolynomial
   set f' : Fin (P.n + 1) → P.K := fun i => f i * mvPolynomialInProof_210 aevalEqPolynomial t ^ m
   set s := (g + 2) ^ 2 with hs
   have hg3 : g + 3 ≤ s := by rw [hs]; nlinarith

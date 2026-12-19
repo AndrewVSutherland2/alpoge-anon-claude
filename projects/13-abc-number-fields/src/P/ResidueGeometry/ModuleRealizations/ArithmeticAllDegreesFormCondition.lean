@@ -13,7 +13,7 @@ def PrimeNeZeroCondition_69 : Prop := ∀ (p : ℕ) [Fact p.Prime] [NeZero p] (W
     (a : σ × Fin n → ℝ≥0) (β : B) (j : Fin n) (θ : ℝ≥0) (c : BinaryForms.submonoidEnd (BinaryForms.Frobenius.ofPerfectRing (ResidueGeometry.PrimeFieldClosure p) p) W.M),
     IsUniformLocal (fun ω α => Z α ω) → OrthonormalCondition w → Function.Injective (Sum.elim top bot) →
     (∀ β', SubMembershipCondition (fun i => a (top β', i)) fun i => a (bot β', i)) →
-    IsUnitRelativeInequalityAtCondition ξ κ Z w (top β) (bot β) (arithmeticAllDegreesForm_8 (top β) (bot β) j)
+    IsTransvectionFamily ξ κ Z w (top β) (bot β) (arithmeticAllDegreesForm_8 (top β) (bot β) j)
       (insert ((s.coeff 0 : ResidueGeometry.PrimeFieldClosure p)) (Finset.univ.image fun v => ((N v : WittVectorSubfieldCarrier p).coeff 0 : ResidueGeometry.PrimeFieldClosure p))) c →
     SubmoduleZModMatrixBotData ξ κ Z w top bot N s a (θ • arithmeticAllDegreesForm_8 (top β) (bot β) j) (θ • c)
 

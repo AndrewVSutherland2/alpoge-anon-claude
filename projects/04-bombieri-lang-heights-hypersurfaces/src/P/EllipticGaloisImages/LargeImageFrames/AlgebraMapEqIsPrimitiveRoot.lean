@@ -17,10 +17,10 @@ private lemma algebraMapIdentity_468 {F M : Type} [Field F] [Field M] [Algebra F
     (P : NumberFieldMvPolynomialCondition F M W p κ ζ) :
     modularFormDiscriminant P.τ = κ (algebraMap F M (jInv W)) := by
   obtain ⟨Λ, hΛ, hτ, -⟩ := P.lattice
-  have hValueNeZero_15 : (W.map (κ.comp (algebraMap F M))).Δ ≠ 0 := by
+  have argumentInProof_429 : (W.map (κ.comp (algebraMap F M))).Δ ≠ 0 := by
     rw [WeierstrassCurve.map_Δ]
     exact (map_ne_zero _).2 hΔ
-  rw [jInvIdentity cardCondition_2.2.2.2.1 _ hValueNeZero_15 Λ hΛ P.τ hτ]
+  rw [jInvIdentity cardCondition_2.2.2.2.1 _ argumentInProof_429 Λ hΛ P.τ hτ]
   simp [jInv, WeierstrassCurve.map_c₄, WeierstrassCurve.map_Δ]
 
 theorem algebraMapEqIsPrimitiveRoot {L : Type} [Field L] [NumberField L] (ι : L →+* ℂ) (p : ℕ)

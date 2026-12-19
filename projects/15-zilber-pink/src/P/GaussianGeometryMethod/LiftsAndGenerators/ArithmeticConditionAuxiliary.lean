@@ -10,13 +10,13 @@ namespace Arithmetic.E.RuleSystemTransfer
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricAction Arithmetic.E.InlCondition Arithmetic.E.ValuationSubringMvPolynomial
 open Arithmetic.G (FamElimInrDepNilData matrixInProof_2)
 
-theorem depFinrankBound (depCondition_8 : DepCondition_3) (ref : DepStdCondition_4) (good : DepStdCondition) (weierstrassPIdentity : DepPrimesCondition_4) (top : DepPrimesCondition_3)
-    (mvPolynomialInProof_4 : DepPrimesCondition_7) (small : DepPrimesCondition_9) (mvPolynomialEqLam : DepPrimesCondition_6) (mvPolynomialDvdAeval : DepPrimesCondition_8) (atTopAlgebraMap : DepPrimesCondition_10) :
+theorem depFinrankBound (depCondition_8 : DepCondition_3) (ref : DepStdCondition_4) (good : DepStdCondition) (argumentInProof_523 : DepPrimesCondition_4) (top : DepPrimesCondition_3)
+    (argumentInProof_490 : DepPrimesCondition_7) (small : DepPrimesCondition_9) (mvPolynomialEqLam : DepPrimesCondition_6) (argumentInProof_489 : DepPrimesCondition_8) (argumentInProof_451 : DepPrimesCondition_10) :
     DepStdCondition_3 := by
   intro A d n ι _ _ K dep τ hK sh finrankBound_7 M hc hM hM'
   obtain ⟨R⟩ := ref K dep τ hK sh
   obtain ⟨q, m, hq, oneDivisibility, clean⟩ := good K dep τ hK sh R finrankBound_7 M hc hM hM'
-  obtain ⟨valuationBound, mv, existsFull, off⟩ := atTopAlgebraMap K dep τ hK.num sh R q m hq
+  obtain ⟨valuationBound, mv, existsFull, off⟩ := argumentInProof_451 K dep τ hK.num sh R q m hq
   have r := depCondition_8 K dep τ hK.num sh
   have completionIdentity : ∀ β, (logHeightLeFinrank_2 K dep ∘ algebraMapIdentity K dep τ) (β, true) + K.realInProof_2 ≤ (logHeightLeFinrank_2 K dep ∘ algebraMapIdentity K dep τ) (β, false) := fun β => by
     have e := r.hDepEqAdd β _ (r.ringHomMembership_2 (G.FamElimInrDepNilData.submatrixIdentity β)).2.1
@@ -27,10 +27,10 @@ theorem depFinrankBound (depCondition_8 : DepCondition_3) (ref : DepStdCondition
     linarith [hK.num.logDetEqMax.2.2.2.1]
   refine ⟨⟨q, R.mvPolynomialEqAeval q m, R.F, logHeightLeFinrank_2 K dep ∘ algebraMapIdentity K dep τ, fun l => m * rangeInclusion K τ l, mv, hq.mem,
     ((A.pl q).integralIdentityIdentity _ 0).2.1, R.depFilter, fun α => r.size _, completionIdentity, valuationBound, existsFull, fun z hz => (off z hz).2,
-    (weierstrassPIdentity K dep τ hK.num sh R q m hq).2.2, top K dep τ hK.num sh R q m hq, mvPolynomialInProof_4 K dep τ hK.num sh R q m hq,
+    (argumentInProof_523 K dep τ hK.num sh R q m hq).2.2, top K dep τ hK.num sh R q m hq, argumentInProof_490 K dep τ hK.num sh R q m hq,
     small K dep τ hK.num sh R q m hq⟩, oneDivisibility, fun ω hω hτ => ⟨R.subInProof_19 q m ω, ((A.pl q).integralIdentityIdentity _ 0).2.1,
     mvPolynomialEqLam K dep τ hK.num sh R q m hq ω hτ (clean ω hω), fun z hz supp =>
-      mvPolynomialDvdAeval K dep τ hK.num sh R q m hq ω z _ supp (off z hz).1⟩⟩
+      argumentInProof_489 K dep τ hK.num sh R q m hq ω z _ supp (off z hz).1⟩⟩
 
 theorem varArithmetic_2 (varArithmetic : VarRepInlConditionLiouvilleData) (st : BirationalData) {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {T : FinDecDepRulesData} {S : PrimesPminLogPminData d T.n} {b C m Q' : ℕ}
     {J t : ℝ} {s : PrimePowerModules.UltrafilterTendstoAtTopRepData} (pre : submoduleInProof_22 S b C J t (100 * m ^ 3)) (hyp : AtomRulesTheory.OrderReductionHypotheses T s m)
@@ -110,10 +110,10 @@ theorem arithmeticConditionAuxiliary (model : HasBinaryGaussianModel) (varArithm
   have hyp : AtomRulesTheory.OrderReductionHypotheses T s m := ⟨wf, tau, hk, hA, he, hN, hmN⟩
   obtain ⟨nm, n0, hQ, hMulLeQ⟩ := powBoundInProof_74 hyp
   obtain ⟨t₁, t₂, t₃⟩ := st.auxiliaryConstantUnfold varArithmetic T.n m J nm hJImpl
-  obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, effectiveForm_2, subMembership, -⟩ := varArithmetic.leAddRightGood
+  obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, effectiveForm_2, argumentInProof_508, -⟩ := varArithmetic.leAddRightGood
   obtain ⟨W, rfl, -⟩ := effectiveForm_2 d 2000 2000 (DoubleFactorialPiLeFourTheory.degLog_2 d) (by norm_num) T.n J t₁
   obtain ⟨s₁, s₂⟩ := st.liouvilleInProof_18 varArithmetic T.n W.b W.C _ W.c₀ W.J W.t W.containsSpecialLinearLog hQ hMulLeQ t₂
-  obtain ⟨S, num, sizes, c₀, -⟩ := subMembership W _ s₁ s₂
+  obtain ⟨S, num, sizes, c₀, -⟩ := argumentInProof_508 W _ s₁ s₂
   exact varArithmetic_2 varArithmetic st ⟨num, c₀ ▸ W.containsSpecialLinearLog, hQ, n0, hMulLeQ, t₂, sizes⟩ hyp t₃
 
 end Arithmetic.E.RuleSystemTransfer

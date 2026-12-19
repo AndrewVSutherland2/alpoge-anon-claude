@@ -43,7 +43,7 @@ theorem mulGt_103 (hm : PullLamAtomProjData) {f : ∀ π, IsCompactContDiffCondi
   obtain ⟨m, g, t, hg, p, e⟩ := lamEqLog h
   have tA : lamInProof fun π => (n π : ℝ) * c π := hn.ofRealIdentity_3.lamGtMul hc
   refine valuePosDivPosIffOfPosRight (n := fun π => n π * (m π + 1) - 1) (hn.mul (t.add (.const 1))).intermediateFieldGt
-    (hm.mul (hm.pow hg tA.primeLogbPrime) (hm.pow (hm.inv hg) tA.existsCharZeroIsAlgClosed.primeLogbPrime))
+    (hm.mul (hm.pow hg tA.natCeil) (hm.pow (hm.inv hg) tA.existsCharZeroIsAlgClosed.natCeil))
     (fun π τ => mul_pos (pow_pos (p π τ) _) (pow_pos (inv_pos.2 (p π τ)) _)) fun π τ => ?_
   obtain ⟨hn0Impl, a, ha⟩ := hi π
   have hk : (⌈(n π : ℝ) * c π⌉₊ : ℝ) - (⌈-((n π : ℝ) * c π)⌉₊ : ℝ) = (n π : ℝ) * c π := by

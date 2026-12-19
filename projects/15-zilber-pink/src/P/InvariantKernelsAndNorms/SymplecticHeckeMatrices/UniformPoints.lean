@@ -12,5 +12,5 @@ set_option autoImplicit false
 noncomputable section
 namespace PureShimura.FixedLocusForms
 open Matrix CommuteTraceTheory
-theorem uniformPoints_95 (subIsSymm : InvariantKernel.MatrixSubringCondition_14) : MatrixSubringCondition_23 := fun m => .up (.langSilvermanConjectureArithmetic ⟨_, PureShimuraBounds.IsUnitDetJNotOddIffEvenTheory.mulGt_46 m⟩ fun R b s => PureShimuraBounds.IsUnitDetJNotOddIffEvenTheory.uniformPoints_10 m R b s)
+theorem uniformPoints_95 (subIsSymm : InvariantKernel.MatrixSubringCondition_14) : MatrixSubringCondition_23 := fun m => .up (.of_A_bound ⟨_, PureShimuraBounds.IsUnitDetJNotOddIffEvenTheory.mulGt_46 m⟩ fun R b s => PureShimuraBounds.IsUnitDetJNotOddIffEvenTheory.uniformPoints_10 m R b s)
 end PureShimura.FixedLocusForms

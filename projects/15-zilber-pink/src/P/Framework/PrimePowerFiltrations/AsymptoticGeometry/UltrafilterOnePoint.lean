@@ -50,7 +50,7 @@ theorem appGtInvFunGt {I : Type} {𝒰 : Ultrafilter I} {P : I → FiniteMassSub
     (U.valueNonnegPolynomialLe d).mapFiltration (fibZMod p C z s) = fibZMod p C (fun v => (U.valueNonnegPolynomialLe d).mapFiltration (z v)) s := by
   have hm (i) : (P i).mass ≤ M.mass := by
     unfold FiniteMassSubmoduleSystem.mass; rw [← (d i).app_top, (d i).rank_app]
-  rw [U.appGt, FiniteMassSubmoduleSystem.UltrafilterSubmoduleSystemProduct.mvPolynomialIffHyperfilter, (U.subInProof_35 Unit).limsupCongrMonoEq h]; simp only [fibZMod, U.appGt]
+  rw [U.appGt, FiniteMassSubmoduleSystem.UltrafilterSubmoduleSystemProduct.ultralimitFiltration, (U.subInProof_35 Unit).limsupCongrMonoEq h]; simp only [fibZMod, U.appGt]
   exact (ultraUltrafilterGt p _ _ U hm _ fun v _ => FiniteMassSubmoduleSystem.UltrafilterSubmoduleSystemProduct.ofForallGt d _).symm
 
 end ArithmeticProofFramework.ResidueGeometry.IntegralMonoUltrafilterTheory

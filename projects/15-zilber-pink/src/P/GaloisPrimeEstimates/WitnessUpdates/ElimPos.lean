@@ -17,7 +17,7 @@ noncomputable section
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.UpdateCompEqOfInjectiveExistsNeOfTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.UpdateCompEqOfInjectiveExistsNeOfTheory
 
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field
 
@@ -71,12 +71,12 @@ theorem injectiveElimPos {pos : κ → ν} (hpos : Function.Injective pos) {α�
     | exact absurd (hpos h) a.2
     | exact congrArg (fun z => some (some z)) (Subtype.ext (hpos h))
 
-theorem posGt_2 (AlgebraicNumbersImpl : ν → ℕ) [∀ γ, NeZero (AlgebraicNumbersImpl γ)] {pos : κ → ν} (hpos : Function.Injective pos) {α₀ : κ}
-    {y : ν} (hy : y ∉ Set.range pos) (X : ∀ γ, MixedSampleSpace → expIdentity D (AlgebraicNumbersImpl γ)) (h : IsUniformLocal (fun o γ => X γ o)) :
+theorem posGt_2 (argumentInProof_130 : ν → ℕ) [∀ γ, NeZero (argumentInProof_130 γ)] {pos : κ → ν} (hpos : Function.Injective pos) {α₀ : κ}
+    {y : ν} (hy : y ∉ Set.range pos) (X : ∀ γ, MixedSampleSpace → expIdentity D (argumentInProof_130 γ)) (h : IsUniformLocal (fun o γ => X γ o)) :
     IsUniformLocal (fun o => ((X (pos α₀) o, X y o), fun α : {α // α ≠ α₀} => X (pos α.1) o)) := by
-  have h1 := ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.ProdCongrCastCastTheory.posGt AlgebraicNumbersImpl (elimPos_4 pos α₀ y) (injectiveElimPos hpos hy) X h
-  let e : (∀ β, expIdentity D (AlgebraicNumbersImpl (elimPos_4 pos α₀ y β))) ≃
-      ((expIdentity D (AlgebraicNumbersImpl (pos α₀)) × expIdentity D (AlgebraicNumbersImpl y)) × ∀ α : {α // α ≠ α₀}, expIdentity D (AlgebraicNumbersImpl (pos α.1))) :=
+  have h1 := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.ProdCongrCastCastTheory.posGt argumentInProof_130 (elimPos_4 pos α₀ y) (injectiveElimPos hpos hy) X h
+  let e : (∀ β, expIdentity D (argumentInProof_130 (elimPos_4 pos α₀ y β))) ≃
+      ((expIdentity D (argumentInProof_130 (pos α₀)) × expIdentity D (argumentInProof_130 y)) × ∀ α : {α // α ≠ α₀}, expIdentity D (argumentInProof_130 (pos α.1))) :=
     { toFun := fun t => ((t (some none), t none), fun α => t (some (some α)))
       invFun := fun s β => match β with
         | none => s.1.2
@@ -86,11 +86,11 @@ theorem posGt_2 (AlgebraicNumbersImpl : ν → ℕ) [∀ γ, NeZero (AlgebraicNu
       right_inv := fun _ => rfl }
   exact ExportDependsOnTheory.submoduleIndep h1 e
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.UpdateCompEqOfInjectiveExistsNeOfTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.UpdateCompEqOfInjectiveExistsNeOfTheory
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
 
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -98,14 +98,14 @@ theorem ValuationSubringAlgebraicNumbersNe_2.existsValuationSubringAlgebraic (hH
     ∃ c₀ : ℕ, 1000 ≤ c₀ ∧ ∀ c : ℕ, c₀ ≤ c → ∀ cF : ℕ, c ≤ cF →
     ∀ (w : PairMemDomUpperData L) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition) (realInProof : ℝ) (σ : L ≃ₐ[ℚ] L) (p : valuationSubringInProof L) (κ : Type) [Fintype κ]
       [DecidableEq κ] (K : ValuationSubringLogBoundTEqTEqData w c cF sc g realInProof σ p κ),
-    ∀ (ν : Type) [Fintype ν] [DecidableEq ν] (AlgebraicNumbersImpl : ν → ℕ) [∀ γ, NeZero (AlgebraicNumbersImpl γ)]
-      (a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0) (bindInProof : ℝ) (Λ : w.FamImpl sc ν AlgebraicNumbersImpl a bindInProof) (X : ∀ γ, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ))
-      (x y : ν) (lo hi : ℝ) (pos : κ → ν) (α₀ : κ) (lo' hi' : ℝ) (I : ValuationSubringAlgebraicNumbersNe_3 K AlgebraicNumbersImpl a bindInProof Λ X x y lo hi pos α₀ lo' hi'),
+    ∀ (ν : Type) [Fintype ν] [DecidableEq ν] (argumentInProof_130 : ν → ℕ) [∀ γ, NeZero (argumentInProof_130 γ)]
+      (a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0) (bindInProof : ℝ) (Λ : w.FamImpl sc ν argumentInProof_130 a bindInProof) (X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ))
+      (x y : ν) (lo hi : ℝ) (pos : κ → ν) (α₀ : κ) (lo' hi' : ℝ) (I : ValuationSubringAlgebraicNumbersNe_3 K argumentInProof_130 a bindInProof Λ X x y lo hi pos α₀ lo' hi'),
     ∀ (hLEquiv : L ≃ₐ[ℚ] L) (Bd : ValuationSubringAlgebraicNumbersNe_2 I hLEquiv) (q : ℕ), 2 * matrixInProof_92 sc g ≤ q →
       (w.res p).ValuationLamCondition Bd.E.cur.D.saturatedFiltration OnePoint.infty q ≤ Bd.E.hyyHy (6 * Bd.E.curInProof * √sc.T) := by
   obtain ⟨c₂, hc₂⟩ := mulBoundInProof_109 hH
   refine ⟨max c₂ 1000, le_max_right _ _, ?_⟩
-  intro c hc cF _ w sc g realInProof σ p κ realAlgebraicNumbers hSumIdentity_6 K ν hasFDerivAtApply realAlgebraicNumbers_4 AlgebraicNumbersImpl logMvPolynomial a bindInProof Λ X x y lo hi pos α₀ lo' hi' I hLEquiv Bd q hq
+  intro c hc cF _ w sc g realInProof σ p κ realAlgebraicNumbers hSumIdentity_6 K ν hasFDerivAtApply realAlgebraicNumbers_4 argumentInProof_130 logMvPolynomial a bindInProof Λ X x y lo hi pos α₀ lo' hi' I hLEquiv Bd q hq
   have hx0 : pos α₀ = x := I.hPosEqX
   subst hx0
   have hTBound_2 : 100 ≤ sc.T := by
@@ -136,7 +136,7 @@ theorem ValuationSubringAlgebraicNumbersNe_2.existsValuationSubringAlgebraic (hH
   have hDX : Bd.D.divisorsImage.X = X (pos α₀) := Bd.hD.2.2.1
   have hPowEqLtTwoPowSelf_2 : Bd.D.divisorsImage.U (.inr ()) = X y := Bd.hD.2.2.2.2.2.1
   have hEX : Bd.E.divisorsImage.X = X (pos α₀) := Bd.hE.2.2.1
-  have hT := UpdateCompEqOfInjectiveExistsNeOfTheory.posGt_2 AlgebraicNumbersImpl I.aEqB_7 (α₀ := α₀) I.hYNotMemRange X I.valuationIdentity_2
+  have hT := UpdateCompEqOfInjectiveExistsNeOfTheory.posGt_2 argumentInProof_130 I.aEqB_7 (α₀ := α₀) I.hYNotMemRange X I.valuationIdentity_2
   have hNormLeExp : IsUniformLocal (fun o => ((fun α : {α // α ≠ α₀} => Function.update X (pos α₀) (Bd.D.submoduleZMod_4 w₀) (pos α.1) o),
       Bd.D.divisorsImage.X o, Bd.D.Y o)) := by
     have h := UpdateCompEqOfInjectiveExistsNeOfTheory.zModGt_17 hT
@@ -146,8 +146,8 @@ theorem ValuationSubringAlgebraicNumbersNe_2.existsValuationSubringAlgebraic (hH
     exact h
   have hUpdateEqBy_2 : IsUniformLocal (fun t α => Function.update X (pos α₀) (Bd.D.submoduleZMod_4 w₀) (pos α) t) := by
     have hb := UpdateCompEqOfInjectiveExistsNeOfTheory.shiftGt hT
-      (fun b => expIdentity_2 (w.linearIndependentMemSubmodule 1) (AlgebraicNumbersImpl (pos α₀)) (Bd.D.ul w₀ * lieLeNorm (w.linearIndependentMemSubmodule 1) b))
-    have hXv : Bd.D.submoduleZMod_4 w₀ = fun o => X (pos α₀) o + expIdentity_2 (w.linearIndependentMemSubmodule 1) (AlgebraicNumbersImpl (pos α₀)) (Bd.D.ul w₀ * lieLeNorm (w.linearIndependentMemSubmodule 1) (X y o)) := by
+      (fun b => expIdentity_2 (w.linearIndependentMemSubmodule 1) (argumentInProof_130 (pos α₀)) (Bd.D.ul w₀ * lieLeNorm (w.linearIndependentMemSubmodule 1) b))
+    have hXv : Bd.D.submoduleZMod_4 w₀ = fun o => X (pos α₀) o + expIdentity_2 (w.linearIndependentMemSubmodule 1) (argumentInProof_130 (pos α₀)) (Bd.D.ul w₀ * lieLeNorm (w.linearIndependentMemSubmodule 1) (X y o)) := by
       funext o
       simp only [NeZeroAlgebraicNumbersCurData.submoduleZMod_4, NeZeroAlgebraicNumbersCurData.Y, hDX, hPowEqLtTwoPowSelf_2]
       rfl
@@ -159,11 +159,11 @@ theorem ValuationSubringAlgebraicNumbersNe_2.existsValuationSubringAlgebraic (hH
         fun t α => Function.update (fun i => X (pos i)) α₀ (Bd.D.submoduleZMod_4 w₀) α t := by
       funext t α; exact congrFun (congrFun hfunImpl α) t
     rw [he]; exact h2
-  have hus : Bd.unitsEqMul_2 w₀ = K.U.rationalPointEqOne (fun α => AlgebraicNumbersImpl (pos α)) (K.inlInrLeSelfPow fun α => I.ok.2 (pos α))
+  have hus : Bd.unitsEqMul_2 w₀ = K.U.rationalPointEqOne (fun α => argumentInProof_130 (pos α)) (K.inlInrLeSelfPow fun α => I.ok.2 (pos α))
       (fun α => Function.update X (pos α₀) (Bd.D.submoduleZMod_4 w₀) (pos α)) := Bd.hExpIdentityGtPos _ hUpdateEqBy_2
-  have hfo := hc₂ c ((le_max_left _ _).trans hc) cF w sc g realInProof σ p κ K α₀ (fun α => AlgebraicNumbersImpl (pos α))
+  have hfo := hc₂ c ((le_max_left _ _).trans hc) cF w sc g realInProof σ p κ K α₀ (fun α => argumentInProof_130 (pos α))
     (K.inlInrLeSelfPow fun α => I.ok.2 (pos α)) I.algebraicNumbersPos_2 (fun α => Function.update X (pos α₀) (Bd.D.submoduleZMod_4 w₀) (pos α))
-    (AlgebraicNumbersImpl y) Bd.D.divisorsImage.X Bd.D.Y I.algebraicNumbers (by exact_mod_cast I.ratio) hNormLeExp (Bd.D.ul w₀) hu hh
+    (argumentInProof_130 y) Bd.D.divisorsImage.X Bd.D.Y I.algebraicNumbers (by exact_mod_cast I.ratio) hNormLeExp (Bd.D.ul w₀) hu hh
     (by show Function.update X (pos α₀) (Bd.D.submoduleZMod_4 w₀) (pos α₀) = _; rw [Function.update_self]; rfl)
   have hθ : conePairing (w.resInProof p (Bd.unitsEqMul_2 w₀)) (Bd.E.repEqZero Bd.E.divisorsImage.X) ≤ 6 * Bd.E.curInProof * √sc.T := by
     rw [hus, hEX, ← hDX]
@@ -177,4 +177,4 @@ theorem ValuationSubringAlgebraicNumbersNe_2.existsValuationSubringAlgebraic (hH
     rw [Bd.hEqInProof_2]; exact hpr
   exact Bd.E.resLeHyyHy w₀ V₀ locInl hpr' (Bd.unitsEqMul_2 w₀) hxn _ hθ₀ hθ q hq
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses

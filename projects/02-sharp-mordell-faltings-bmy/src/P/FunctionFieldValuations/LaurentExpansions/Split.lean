@@ -47,12 +47,12 @@ theorem split (h : FunctionFieldValuations.ValuationSubringIdealCondition_2) {F 
     finiteDimensional_adjoin fun x _ => (Algebra.IsAlgebraic.isAlgebraic x).isIntegral
   have insertInProof_7 : s ⊆ adjoin E₀ s := subset_adjoin _ _
   generalize adjoin E₀ s = E at fin insertInProof_7
-  have existsNumberFieldFinrank : NumberField E := .of_module_finite E₀ E
+  have argumentInProof_468 : NumberField E := .of_module_finite E₀ E
   let relIntermediateField : Algebra F E := ((algebraMap E₀ E).comp (algebraMap F E₀)).toAlgebra
   have : IsScalarTower F E₀ E := .of_algebraMap_eq fun _ => rfl
   obtain ⟨C, p, i, e, hp, -, hi, ht, he, hO⟩ := pointEqGenus (E' := E) τ.C
   obtain ⟨θ, h1, h2⟩ := mvPolynomialEqAeval_6 (functionFieldGenusAndPoints E₀ τ.C).1 hi ht hi'
-  refine ⟨E, inferInstance, existsNumberFieldFinrank, relIntermediateField, isPullbackPasteHoriz τ e hp he, ?_⟩
+  refine ⟨E, inferInstance, argumentInProof_468, relIntermediateField, isPullbackPasteHoriz τ e hp he, ?_⟩
   let _ : Algebra C.field C'.field := θ.toAlgebra
   have : IsScalarTower E C.field C'.field := .of_algebraMap_eq fun a => (h2 a).symm
   have r : Set.range i' ⊆ Set.range θ := by

@@ -94,7 +94,7 @@ theorem succImpl (sliceInProof_18 : ValuationSubringMvPolynomial_3) (fIdentity :
     refine ⟨hx, ?_⟩
     simp [a, hx0]
   have hSliceEqHmemS : x₀ ∈ (U.slice a).Ω := hmemS x₀ hx₀ rfl
-  obtain ⟨f, hf, hf1, rEqZero, hfm⟩ :=
+  obtain ⟨f, hf, hf1, argumentInProof_438, hfm⟩ :=
     hC₁ X (U.slice a) ι g c hS (fun i => reflInProof_11 _ (hg i)) hc x₀ hSliceEqHmemS hs
   obtain ⟨F, hF, hFf, monicInProof_34⟩ := hC₂ X U a ι g c (n + 1) hU hΔ hg hc (by omega) f hf
   refine ⟨F, hF, ?_, ?_, ?_⟩
@@ -103,7 +103,7 @@ theorem succImpl (sliceInProof_18 : ValuationSubringMvPolynomial_3) (fIdentity :
     have hxp : U.p x = U.p x₀ := hx.2
     have hxS : x ∈ (U.slice a).Ω := hmemS x hx.1 (by rw [hxp])
     rw [hFf hxS]
-    refine rEqZero x ⟨hxS, ?_⟩ hNeInProof
+    refine argumentInProof_438 x ⟨hxS, ?_⟩ hNeInProof
     show Fin.tail (U.p x) = Fin.tail (U.p x₀)
     rw [hxp]
   · have hna : detIdentity a = ‖U.p x₀ 0‖ ^ 2 := by

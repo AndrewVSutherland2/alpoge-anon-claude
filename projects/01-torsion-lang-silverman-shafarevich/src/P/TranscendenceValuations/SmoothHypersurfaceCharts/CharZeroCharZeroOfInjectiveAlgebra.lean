@@ -30,7 +30,7 @@ theorem charZeroCharZeroOfInjectiveAlgebra_10 : SmoothHypersurfacesProjectiveDat
   have le := fun p i => le_ciSup (f := fun i => X.A.v p (algebraMap E _ (SmoothHypersurfaces.ackMembership x i))) (Set.finite_range _).bddAbove i
   have h1 : ∀ p, 1 ≤ ⨆ i, X.A.v p (algebraMap E _ (SmoothHypersurfaces.ackMembership x i)) := fun p => by simpa [SmoothHypersurfaces.ackMembership] using le p 0
   have ex := fun p => exists_eq_ciSup_of_finite (f := fun i => X.A.v p (algebraMap E _ (SmoothHypersurfaces.ackMembership x i)))
-  have B := DivisorsCardCondition_3.finiteDimensionalAdjoin (fun p => ⨆ I, X.A.v p (arithmeticActionImpl (c p) (X.A.e p ∘ fun I : Fin m → Fin r => supportMemIdeal η a b (List.ofFn I)) I)) _ N
+  have B := DivisorsCardCondition_3.finiteDimensionalAdjoin (fun p => ⨆ I, X.A.v p (tensorPowerMulVec (c p) (X.A.e p ∘ fun I : Fin m → Fin r => supportMemIdeal η a b (List.ofFn I)) I)) _ N
     (fun p => Real.iSup_nonneg fun I => (X.A.v p).nonneg _) h1 (fun p => Real.iSup_le (fun I => by
       rw [X.emb]
       exact DivisorsCardCondition_3.fderivLeNonnegative (X.A.sumLeMul p) (X.F p) (X.ξ p) (X.germ p).sub (X.germ p).keep η (c p) (h.detCondition.1 p) (h.lattice p) (hk p) _ (h1 p) a b hab

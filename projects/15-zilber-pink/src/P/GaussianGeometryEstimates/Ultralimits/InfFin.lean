@@ -26,7 +26,7 @@ theorem bGt : ∀ {𝔭 : valuationSubringInProof}, 𝔭.SubringLamCondition R �
   | .inf u, h => ((S.existsValuationSubringInf u).choose_spec h).1
 def u₀ (R : UltrafilterFilterAtTopUniformOnData) (i : ℕ) : ℕ := ⌈Real.exp (R.J i)⌉₊
 def infLog (a c : ℕ → ℕ) (y z : S.X) : ℝ := (S.surjectiveIffValuation (.inf (u₀ R))).limUnderAtTop y
-  ((S.surjectiveIffValuation (.inf (u₀ R))).ν ((R.logHeightLeFinrank_2 fun i => Real.log (c i / a i)).toNNReal • z))
+  ((S.surjectiveIffValuation (.inf (u₀ R))).ν ((R.scaledUltralimit fun i => Real.log (c i / a i)).toNNReal • z))
 end IndepCondition
 
 end ArithmeticProofFramework.Ultralimits

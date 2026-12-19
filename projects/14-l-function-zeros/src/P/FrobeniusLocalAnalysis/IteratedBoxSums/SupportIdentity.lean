@@ -33,7 +33,7 @@ private theorem isLtREq {E : LocalResolutionData L} (F : E.LocalLogConditionRLeT
     have h7 : (7 : ℝ) ≤ (P : ℕ) := by exact_mod_cast E.sc.ω.naturalInProof P hP
     linarith [(E.sc.existsComputableEffectiveCase P hP).2]
   have hLogBound : F.S.N F.r ≤ F.S.N j := by
-    unfold LocalImpl.ZeroEmodSubEmodTheory.LogCondition_3.N
+    unfold ResidueTowers.ZeroEmodSubEmodTheory.LogCondition_3.N
     refine Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by rw [F.intermediateFieldIdentity_5]; exact hP0) ?_)
     have : F.S.r - F.r ≤ F.S.r - (j : ℕ) := by omega
     exact Nat.add_le_add_left (Nat.mul_le_mul_right _ this) _
@@ -59,7 +59,7 @@ private theorem isLtREq {E : LocalResolutionData L} (F : E.LocalLogConditionRLeT
         _ ≤ F.S.N j := hbig
     exact_mod_cast this
 
-theorem supportIdentity (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.LocalLogConditionRLeTopLeData,
+theorem supportIdentity (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.LocalLogConditionRLeTopLeData,
     E.NeZeroSubmoduleCondition F.m F.r (E.Z ^ k')⁻¹ (E.coneAckMembershipNe F.v) → conePairing (E.S.polynomialIdentity (u₀ F)) (E.S.polynomialIdentity (hasStrictFDerivAtInProof F)) ≤ (E.Z ^ k)⁻¹ := by
   intro k
   obtain ⟨κ, gam_2, hT⟩ := IsGaloisREqTheory.valuationPrimesLeSubmoduleMatrix (L := L)

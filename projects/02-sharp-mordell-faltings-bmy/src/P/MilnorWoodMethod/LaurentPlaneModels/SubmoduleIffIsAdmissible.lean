@@ -6,7 +6,7 @@ open Set Filter Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PointedCurveAlgebra
-open GenusImpl
+open PointedCurveNormalForms
 
 variable {g : ℕ} {R R' : Type} [CommRing R] [CommRing R'] {C : MvPolynomialPolynomialConstBallData R g}
 

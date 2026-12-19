@@ -3,7 +3,7 @@ import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.LSeriesContinuation.AevalIdentity
 import P.ClassFieldTheory.LSeriesContinuation.InfinitePlaceEqOne
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace LSeriesContinuation
 
@@ -92,4 +92,4 @@ theorem toFunEqMul (c : NumberFieldToFunIdealModulusData K) {a : 𝓞 K} (ha : a
 
 end LSeriesContinuation
 
-end DeductionImpl
+end ClassFieldTheory

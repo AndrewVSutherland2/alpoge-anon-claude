@@ -10,8 +10,8 @@ import P.ResidueBoxFamilies.OrderReduction.ElimBoundHRData
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.FullImpl
-namespace ContainsSpecialLinearImpl
+namespace ArtinLSeries.CoreApproximation
+namespace Rescaling
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter
 
 variable {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {σ : Type} [Fintype σ] [DecidableEq σ] {Q q : σ → ℕ} [∀ α, NeZero (Q α)]
@@ -151,7 +151,7 @@ theorem addGtSpan_2 (hT : ResidueFamilyEstimates.TendstoNhdsCondition sc) {ce : 
     (hq : ∀ α, 10 * sc.Y ^ sc.n ≤ τ' * q α) (hlq : ∀ α, Real.log (q α) ≤ Z)
     (hQ : ∀ α, (q α : ℝ) ≤ τ' * Q α) (logInProof_156 : ∀ α, Real.log (Q α) ≤ Z)
     {ξ : FamImpl w (∀ α, ZMod (Q α))} {y : FamImpl w (∀ α, ZMod (q α))} (θ : ℝ≥0) (hθ : (θ : ℝ) ≤ Z)
-    {δ ε : ℝ} (hle : Le zMod_2 ξ (FamImpl.famInProof_4 (FamImpl.productSubmodules fun _ : σ => FamImpl.filterLocal θ) y) δ)
+    {δ ε : ℝ} (hle : Le zMod_2 ξ (FamImpl.famInProof_4 (FamImpl.pi fun _ : σ => FamImpl.filterLocal θ) y) δ)
     {o : ℝ} (ho : o ≤ sc.T ^ (-(1 / 400 : ℝ))) (rationalPoint_11 : FamilyOperations.RationalPointInProof ξ (sc.G ^ 5) (sc.G ^ 31) o)
     (hyR : FamilyOperations.RationalPointInProof y (sc.G ^ 5) (sc.G ^ 31) o)
     {primesSubmodule_3 yp : ∀ P : Nat.Primes, (MixedSampleSpace → σ → ZMod ((P : ℕ) ^ sc.n)) → (w.core P).W'.M.F}
@@ -212,5 +212,5 @@ theorem polynomialIffLeAdd (hT : ResidueFamilyEstimates.TendstoNhdsCondition sc)
   refine TotalDegreeRegularCondition.EvalGtNcardCondition.mono sc.ω hN (by linarith) fun P _ hP E hE => ?_
   exact (hP E hE).trans (by linarith)
 
-end ContainsSpecialLinearImpl
-end ArtinLSeries.FullImpl
+end Rescaling
+end ArtinLSeries.CoreApproximation

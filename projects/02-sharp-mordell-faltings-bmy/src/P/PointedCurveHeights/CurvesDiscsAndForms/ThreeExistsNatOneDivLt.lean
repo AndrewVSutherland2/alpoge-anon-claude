@@ -4,7 +4,7 @@ import P.PointedCurveHeights.CurvesDiscsAndForms.PosExistsNatOneDivLt2
 open NumberField Height Module Arithmetic.V.EffectiveForm
 
 namespace Arithmetic.MilnorWood.PlaneCurves
-open GenusImpl
+open PointedCurveNormalForms
 
 theorem logHeightNonnegSupport {δ r r' : ℕ} {ε ε' B B' : ℝ} (h : NumberFieldFinrankCondition_68 δ r ε B) (hr : r' ≤ r) (hε : ε ≤ ε')
     (hB : B ≤ B') : NumberFieldFinrankCondition_68 δ r' ε' B' := by
@@ -16,7 +16,7 @@ theorem logHeightNonnegSupport {δ r r' : ℕ} {ε ε' B B' : ℝ} (h : NumberFi
     exact Real.log_intCast_nonneg _
   gcongr
 
-theorem jumpInProof_23 (finsuppEqAdd : GenusMaxCondition) {H : ℕ → ℕ} (hH : ValuationCondition H)
+theorem jumpInProof_23 (argumentInProof_472 : GenusMaxCondition) {H : ℕ → ℕ} (hH : IsGrowthFunction H)
     (h : ∀ s g, 0 < g → g ≤ s → PointHeightAt g s (1 / (s + 1)) (H s)) {s δ : ℕ} (three : 3 ≤ δ) (hδ : δ ≤ s) :
     NumberFieldFinrankCondition_68 δ s (1 / (s + 1)) (jump H s) := by
   obtain ⟨t, ht⟩ : ∃ t, t = 3 * s ^ 2 * (s + 1) := ⟨_, rfl⟩
@@ -25,7 +25,7 @@ theorem jumpInProof_23 (finsuppEqAdd : GenusMaxCondition) {H : ℕ → ℕ} (hH 
   have st : 3 * s ≤ t := by nlinarith [pow_pos (show 0 < s by omega) 2]
   have gt : genusImpl δ ≤ t := by nlinarith
   have t1 : (1 : ℝ) ≤ t + 1 := by simp
-  refine logHeightNonnegSupport (finsuppEqAdd δ t _ _ three (by positivity) ((div_le_one (by positivity)).2 t1) (h t _ pos gt))
+  refine logHeightNonnegSupport (argumentInProof_472 δ t _ _ three (by positivity) ((div_le_one (by positivity)).2 t1) (h t _ pos gt))
     (by omega) ?_ ?_
   · have a : (3 : ℝ) ≤ δ := by exact_mod_cast three
     have b : (δ : ℝ) ≤ s := by exact_mod_cast hδ
@@ -40,9 +40,9 @@ theorem jumpInProof_23 (finsuppEqAdd : GenusMaxCondition) {H : ℕ → ℕ} (hH 
         _ = (s + 2) ^ 5 := by ring
     have up : ∀ {x i : ℕ}, x ≤ H^[i] t → x ≤ H^[i + 1] s := fun {x i} hx => hx.trans (hH.powBoundInProof_32 i existsSubalgebraIsAlgebraic)
     have a : small (genusImpl δ) ≤ H^[7] s := up (addLeFactorial hH gt).2
-    have b : (3 * δ) ^ 7 ≤ H^[7] s := hH.up (hH.derivIdealSheafIterate_pow_le (i := 1) (by omega) (by omega)) (by norm_num)
-    have c := hH.add_memInProof (hH.add_memInProof b b) (hH.add_memInProof a a)
-    have d := hH.add_memInProof (hH.up (hH.powBoundInProof_4 existsSubalgebraIsAlgebraic) (by norm_num : 1 + 1 ≤ 10)) (hH.mulLeMax (hH.up existsSubalgebraIsAlgebraic (by norm_num)) c)
+    have b : (3 * δ) ^ 7 ≤ H^[7] s := hH.up (hH.pow_le_iterate_succ (i := 1) (by omega) (by omega)) (by norm_num)
+    have c := hH.add_le_iterate_succ (hH.add_le_iterate_succ b b) (hH.add_le_iterate_succ a a)
+    have d := hH.add_le_iterate_succ (hH.up (hH.powBoundInProof_4 existsSubalgebraIsAlgebraic) (by norm_num : 1 + 1 ≤ 10)) (hH.mul_le_iterate_succ (hH.up existsSubalgebraIsAlgebraic (by norm_num)) c)
     have e := (hH.up d (by norm_num : 10 + 1 ≤ 99 ^ 1)).trans (hH.powLeJump (by norm_num) s)
     rw [← two_mul, ← two_mul] at e
     rw [max_eq_left (by positivity)]

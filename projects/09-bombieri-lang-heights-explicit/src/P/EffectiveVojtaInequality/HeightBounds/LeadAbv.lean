@@ -45,7 +45,7 @@ theorem leadAbv : ArithmeticCondition_341 := by
   intro hex S Λ F _ x v h hΛ lead abv κ hOneStrictBound_3 hκ b hb hmax hxb
   classical
   set W : (S.σ → S.σ ⊕ S.ν) → ℝ := fun J => ∏ t, expBound S Λ abv x b (J t) with hW
-  set Q : (S.σ → S.σ ⊕ S.ν) → ℝ := fun J => abv (SumWeightXMulPderivDetPermuteTheory.adjugateEqPerm S v J) / W J with hQ
+  set Q : (S.σ → S.σ ⊕ S.ν) → ℝ := fun J => abv (SumWeightXMulPderivDetPermuteTheory.selectedColumnDet S v J) / W J with hQ
   have hWpos : ∀ J : S.σ → S.σ ⊕ S.ν, (∀ t, S.β (J t) = S.β (.inl t)) → 0 < W J :=
     fun J hJImpl => Finset.prod_pos fun t _ => logPos_5 hΛ hxb (hJImpl t)
   set good : Finset (S.σ → S.σ ⊕ S.ν) := univ.filter fun I => (∀ t, S.β (I t) = S.β (.inl t)) ∧
@@ -141,14 +141,14 @@ theorem leadAbv : ArithmeticCondition_341 := by
         simp only
         rw [div_le_iff₀ realInProof_94]
         apply le_of_mul_le_mul_right _ hwb
-        calc abv (SumWeightXMulPderivDetPermuteTheory.adjugateEqPerm S v J) * abv (x (b (S.β (.inl s))))
-            = abv (x (b (S.β (.inl s)))) * abv (SumWeightXMulPderivDetPermuteTheory.adjugateEqPerm S v J) := by ring
-          _ ≤ κ * abv (x (J t)) * abv (SumWeightXMulPderivDetPermuteTheory.adjugateEqPerm S v U) := hle
-          _ ≤ κ * expBound S Λ abv x b (J t) * abv (SumWeightXMulPderivDetPermuteTheory.adjugateEqPerm S v U) := by
+        calc abv (SumWeightXMulPderivDetPermuteTheory.selectedColumnDet S v J) * abv (x (b (S.β (.inl s))))
+            = abv (x (b (S.β (.inl s)))) * abv (SumWeightXMulPderivDetPermuteTheory.selectedColumnDet S v J) := by ring
+          _ ≤ κ * abv (x (J t)) * abv (SumWeightXMulPderivDetPermuteTheory.selectedColumnDet S v U) := hle
+          _ ≤ κ * expBound S Λ abv x b (J t) * abv (SumWeightXMulPderivDetPermuteTheory.selectedColumnDet S v U) := by
             gcongr
-          _ = κ * (abv (SumWeightXMulPderivDetPermuteTheory.adjugateEqPerm S v U) / W U) * (W U * expBound S Λ abv x b (J t)) := by
+          _ = κ * (abv (SumWeightXMulPderivDetPermuteTheory.selectedColumnDet S v U) / W U) * (W U * expBound S Λ abv x b (J t)) := by
             field_simp
-          _ = κ * (abv (SumWeightXMulPderivDetPermuteTheory.adjugateEqPerm S v U) / W U) * W J * abv (x (b (S.β (.inl s)))) := by
+          _ = κ * (abv (SumWeightXMulPderivDetPermuteTheory.selectedColumnDet S v U) / W U) * W J * abv (x (b (S.β (.inl s)))) := by
             have hEquivIdentity_3 : W J * abv (x (b (S.β (.inl s)))) = W U * expBound S Λ abv x b (J t) := hprodImpl
             rw [mul_assoc _ (W J), hEquivIdentity_3]
       calc Q J ≤ κ * Q U := hSubmoduleDependsOn
@@ -159,14 +159,14 @@ theorem leadAbv : ArithmeticCondition_341 := by
   have realInProof_73 := step _ J hJImpl (Finset.card_le_univ _)
   have realInProof_94 := hWpos J hJImpl
   have dependsOnInProof_14 := hWpos I hAbv.1
-  change abv (SumWeightXMulPderivDetPermuteTheory.adjugateEqPerm S v J) * W I ≤
-    κ ^ Fintype.card S.σ * abv (SumWeightXMulPderivDetPermuteTheory.adjugateEqPerm S v I) * W J
+  change abv (SumWeightXMulPderivDetPermuteTheory.selectedColumnDet S v J) * W I ≤
+    κ ^ Fintype.card S.σ * abv (SumWeightXMulPderivDetPermuteTheory.selectedColumnDet S v I) * W J
   simp only [hQ] at realInProof_73
   rw [div_le_iff₀ realInProof_94] at realInProof_73
-  calc abv (SumWeightXMulPderivDetPermuteTheory.adjugateEqPerm S v J) * W I
-      ≤ κ ^ Fintype.card S.σ * (abv (SumWeightXMulPderivDetPermuteTheory.adjugateEqPerm S v I) / W I) * W J * W I :=
+  calc abv (SumWeightXMulPderivDetPermuteTheory.selectedColumnDet S v J) * W I
+      ≤ κ ^ Fintype.card S.σ * (abv (SumWeightXMulPderivDetPermuteTheory.selectedColumnDet S v I) / W I) * W J * W I :=
         mul_le_mul_of_nonneg_right realInProof_73 dependsOnInProof_14.le
-    _ = κ ^ Fintype.card S.σ * abv (SumWeightXMulPderivDetPermuteTheory.adjugateEqPerm S v I) * W J := by
+    _ = κ ^ Fintype.card S.σ * abv (SumWeightXMulPderivDetPermuteTheory.selectedColumnDet S v I) * W J := by
       field_simp
 
 end Arithmetic.TangentFormHeights.ValuationConditionCondition

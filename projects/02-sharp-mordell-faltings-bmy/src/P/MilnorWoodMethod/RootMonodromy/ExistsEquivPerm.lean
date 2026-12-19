@@ -86,7 +86,7 @@ theorem continuousOnEqProd (commuteInProof_56 : MonicNatDegreeCondition) {d : �
   let p : (Fin d → ℂ) → Quotient (MulAction.orbitRel (Equiv.Perm (Fin d)) (Fin d → ℂ)) :=
     Quotient.mk _
   have hp : Continuous p := continuous_quotient_mk'
-  have evalEqFderiv := isCoveringMapOn_quotientMk_of_properlyDiscontinuousSMul (G := Equiv.Perm (Fin d))
+  have argumentInProof_463 := isCoveringMapOn_quotientMk_of_properlyDiscontinuousSMul (G := Equiv.Perm (Fin d))
     (E := Fin d → ℂ)
   have : ContractibleSpace Ω := mvPowerSeriesPderiv.contractibleSpace hNeInProof
   have : LocallyPathConnectedSpace Ω := isOpenInProof_37.locallyPathConnectedSpace
@@ -105,7 +105,7 @@ theorem continuousOnEqProd (commuteInProof_56 : MonicNatDegreeCondition) {d : �
     rw [Set.mem_preimage, hpy]
     exact hball (by rwa [Metric.mem_ball, dist_eq_norm])
   obtain ⟨w₀, hw₀⟩ := hNeInProof
-  obtain ⟨F, ⟨-, hF⟩, -⟩ := evalEqFderiv.existsUnique_continuousMap_lifts ⟨_, hγ⟩ (a₀ := ⟨w₀, hw₀⟩)
+  obtain ⟨F, ⟨-, hF⟩, -⟩ := argumentInProof_463.existsUnique_continuousMap_lifts ⟨_, hγ⟩ (a₀ := ⟨w₀, hw₀⟩)
     (e₀ := r w₀) rfl fun w =>
       ⟨r w, mulActionEqBot (injectiveInProof_222 (hSeparableIdentity_3 w w.2)), rfl⟩
   refine ⟨fun w => if h : w ∈ Ω then F ⟨w, h⟩ else 0, ?_, fun w hw => ?_⟩

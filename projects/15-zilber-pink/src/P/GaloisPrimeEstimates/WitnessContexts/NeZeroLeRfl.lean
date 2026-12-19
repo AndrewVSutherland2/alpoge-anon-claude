@@ -14,8 +14,8 @@ open ArithmeticProofFramework.ZerosVariant
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -96,9 +96,9 @@ theorem neZeroLeRfl_6 :
   have hx : 1 < quantitativeInProof_5 g sc.T := by
     show 1 < (g.β * sc.T) ^ 3
     exact one_lt_pow₀ (by linarith) (by norm_num)
-  obtain ⟨hEvalNeZero, hMvPowerSeriesIdentity, -⟩ := xLeFind hP2 hx
+  obtain ⟨argumentInProof_412, hMvPowerSeriesIdentity, -⟩ := xLeFind hP2 hx
   set G := findInProof (quantitativeInProof p) (quantitativeInProof_5 g sc.T) with hG
-  have hG1Impl : (1 : ℝ) ≤ G := hx.le.trans hEvalNeZero
+  have hG1Impl : (1 : ℝ) ≤ G := hx.le.trans argumentInProof_412
   have hG0Impl : (0 : ℝ) < G := by linarith
   have branchInProof_26 : (G : ℝ) ≤ B ^ 4 := by
     have h3 : ((quantitativeInProof p : ℕ) : ℝ) * quantitativeInProof_5 g sc.T ≤ B * B ^ 3 :=
@@ -228,4 +228,4 @@ theorem neZeroLeRfl :
         have : (0 : ℝ) ≤ sc.T ^ 6 := by positivity
         nlinarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses

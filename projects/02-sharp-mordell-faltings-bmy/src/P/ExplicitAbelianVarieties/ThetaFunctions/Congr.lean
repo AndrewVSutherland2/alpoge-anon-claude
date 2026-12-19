@@ -289,7 +289,7 @@ theorem MulActionAlgebraicClosureInjFromData.evalIdentity_349 {k : intermediateF
     exact IsIntegral.of_isIso (H.flip.isoPullback ≪≫ pullbackSpecIso k L _).inv
   have un : ∀ y : ι → algebraicClosureInProof, y ≠ 0 → ∃ j, IsUnit (y j) := fun y hy =>
     (Function.ne_iff.1 hy).imp fun _ => Ne.isUnit
-  have pts : ∀ (R : Type) [CommRing R] (e : k →+* R) (y : ι → R), (∃ j, IsUnit (y j)) →
+  have argumentInProof_498 : ∀ (R : Type) [CommRing R] (e : k →+* R) (y : ι → R), (∃ j, IsUnit (y j)) →
       ((∃ P : overSpec_4 e ⟶ overSpec_11 _, (overSpec_8 g hπ).PrimeValCondition P.left y) ↔
         ∀ (p : MvPolynomial ι k) d,
         p.IsHomogeneous d → (∀ a, eval₂ (algebraMap k algebraicClosureInProof) (x a) p = 0) → eval₂ e y p = 0) :=
@@ -298,7 +298,7 @@ theorem MulActionAlgebraicClosureInjFromData.evalIdentity_349 {k : intermediateF
       ((z p).trans (evalIff_60.trans ⟨fun H a => by simpa using H a 1, fun H a c => by
         rw [evalIdentity_60 hp, H, mul_zero]⟩)))
   choose P hP using fun a =>
-    (pts _ (algebraMap k algebraicClosureInProof) (x a) (un _ (h.ne a))).2 fun _ _ _ H => H a
+    (argumentInProof_498 _ (algebraMap k algebraicClosureInProof) (x a) (un _ (h.ne a))).2 fun _ _ _ H => H a
   have bij : Function.Bijective P := ⟨fun a b e => by
     obtain ⟨u, hu⟩ := (OverSpecOpensFromSpecData.PrimeValCondition.iffChartSmulApply _ (hP b)).1 (e ▸ hP a)
     exact h.inj a b u hu, fun Q => by
@@ -316,7 +316,7 @@ theorem MulActionAlgebraicClosureInjFromData.evalIdentity_349 {k : intermediateF
   obtain ⟨j, hj⟩ := un _ (h.ne a)
   refine ⟨_, isProperOverSpec_2 g hπ,
     geometricallyIntegralOverSpec_2 _ (isHomogeneousXMem_2 g j) fun e => hj.ne_zero ?_,
-    overSpec_8 g hπ, (Equiv.ofBijective P bij).symm, fun Q => ?_, pts⟩
+    overSpec_8 g hπ, (Equiv.ofBijective P bij).symm, fun Q => ?_, argumentInProof_498⟩
   · simpa using evalIff_60.1 ((z _).1 e) a 1
   · obtain ⟨a, rfl⟩ := bij.2 Q
     rw [Equiv.ofBijective_symm_apply_apply]
@@ -387,7 +387,7 @@ theorem MulActionAlgebraicClosureInjFromData.existsDim {k : intermediateFieldAlg
   have : IsIntegral X.left := GeometricallyIntegral.isIntegral_of_subsingleton X.hom
   obtain ⟨_, _⟩ := isIntegralLocallyOfFiniteType_2 X X
   obtain ⟨_, _⟩ := isIntegralLocallyOfFiniteType_2 (X ⊗ X) X
-  have aevalEqZero : ∀ (T : Over (Spec (.of k))) [LocallyOfFiniteType T.hom],
+  have argumentInProof_447 : ∀ (T : Over (Spec (.of k))) [LocallyOfFiniteType T.hom],
       IsClosedIsOpenCondition_2 ((·.left) '' (Set.univ : Set (overSpec_4 (algebraMap k algebraicClosureInProof) ⟶ T))) :=
         fun T _ => by
     rw [Set.image_univ]
@@ -397,15 +397,15 @@ theorem MulActionAlgebraicClosureInjFromData.existsDim {k : intermediateFieldAlg
     · simpa using smImpl g (g⁻¹ • a.1)
     · simpa using smImpl g (g⁻¹ • a.2), by
     simpa [← smul_sub] using h.smul g (g⁻¹ • (a.1 - a.2))⟩
-  obtain ⟨s, hs⟩ := existsSpecDefault c (aevalEqZero (X ⊗ X))
+  obtain ⟨s, hs⟩ := existsSpecDefault c (argumentInProof_447 (X ⊗ X))
     (fun P => θ.symm (θ (P.1 ≫ fst X X) - θ (P.1 ≫ snd X X))) fun P =>
       (topLeOverSpec h₁ ![fst X X, snd X X] ackMembershipLeCard P.1).imp fun _ a => a.imp fun _ b =>
         ⟨b.1, fun Q => b.2 Q.1⟩
   obtain ⟨z, hz⟩ := toUnitEqZero h₁ (h.ne 0) fun g => by simpa using smImpl g 0
   obtain ⟨grp, hg⟩ := liftEqAdd_2 θ s z (fun P Q => by
       rw [hs ⟨lift P Q, trivial⟩, Equiv.apply_symm_apply, lift_fst, lift_snd]) hz
-    (fun f g e => fEqG_6 (aevalEqZero X) fun P _ => e P) fun f g e =>
-      fEqG_6 (aevalEqZero _) fun P _ => e P
+    (fun f g e => fEqG_6 (argumentInProof_447 X) fun P _ => e P) fun f g e =>
+      fEqG_6 (argumentInProof_447 _) fun P _ => e P
   refine ⟨⟨X, grp, inferInstance, inferInstance⟩, c, ⟨θ, hg⟩, fun g P => key _ _ ?_, h₁, h₂⟩
   obtain ⟨u, u0, hu⟩ := smImpl g (θ P)
   refine ((h₁ P).map c (g.1 : algebraicClosureInProof →+* algebraicClosureInProof)).iffChartSmulApply.2 ⟨(Units.mk0 u u0)⁻¹, ?_⟩

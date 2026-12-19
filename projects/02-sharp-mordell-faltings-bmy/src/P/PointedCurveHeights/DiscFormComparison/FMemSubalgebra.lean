@@ -83,8 +83,8 @@ private lemma derivationLeC {y c : ℂ⸨X⸩} (hy : y ∈ subalgebraInProof_44)
 theorem fMemSubalgebra_2 {f : ℂ⸨X⸩} (hf : IsIntegral subalgebraInProof_44 f) {c : ℂ⸨X⸩}
     (hc : c ∈ subalgebraInProof_44) (hc0 : c ≠ 0) (hcf : c * f ∈ subalgebraInProof_44) : f ∈ subalgebraInProof_44 := by
   classical
-  by_cases rEqZero : f = 0
-  · rw [rEqZero]
+  by_cases argumentInProof_438 : f = 0
+  · rw [argumentInProof_438]
     exact Subalgebra.zero_mem _
   obtain ⟨p, hpmImpl, hp⟩ := hf
   set d := p.natDegree
@@ -95,8 +95,8 @@ theorem fMemSubalgebra_2 {f : ℂ⸨X⸩} (hf : IsIntegral subalgebraInProof_44 
     intro n hn
     apply HahnSeries.coeff_eq_zero_of_lt_order
     have h1 : y.order = N + (c.order + f.order) := by
-      rw [HahnSeries.order_mul (HahnSeries.single_ne_zero one_ne_zero) (mul_ne_zero hc0 rEqZero),
-        HahnSeries.order_single one_ne_zero, HahnSeries.order_mul hc0 rEqZero]
+      rw [HahnSeries.order_mul (HahnSeries.single_ne_zero one_ne_zero) (mul_ne_zero hc0 argumentInProof_438),
+        HahnSeries.order_single one_ne_zero, HahnSeries.order_mul hc0 argumentInProof_438]
     have h2 : (0 : ℤ) ≤ N + f.order := by
       have := Int.self_le_toNat (-f.order)
       omega

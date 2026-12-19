@@ -91,9 +91,9 @@ theorem submoduleSystemLeSum (hW : h.SubAntiAntitoneErrData E s W) (n : ℤ) {e 
       (BinaryForms.piSubspace fun p : (Σ v, Fin (s v)) => (E.z p.1).step (((n + 1 : ℤ) : ℝ) * s p.1 - p.2))) ≤
       subInProof_20 E s (n + 1) (e + ∑ v, s v) := by
   refine le_iInf fun w => ?_
-  rw [SubmoduleSystem.Sub.comapSubmoduleIff, SubmoduleSystem.Sub.iffIffConst]
+  rw [SubmoduleSystem.Sub.comapIff, SubmoduleSystem.Sub.iffIffConst]
   intro x hx
-  rw [SubmoduleSystem.Sub.directSumSubmodulesIffInl] at hx
+  rw [SubmoduleSystem.Sub.directSumIffInl] at hx
   rw [SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, arithmeticActionIdentity_29]
   refine Submodule.add_mem _ ?_ (Submodule.sum_mem _ fun p _ => ?_)
   · have h1 := hx.1

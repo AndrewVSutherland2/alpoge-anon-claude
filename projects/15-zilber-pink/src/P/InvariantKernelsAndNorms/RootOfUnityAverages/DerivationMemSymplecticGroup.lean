@@ -7,13 +7,13 @@ noncomputable section
 namespace PureShimuraBounds.submoduleInProof_47
 open Matrix Complex Metric Filter Topology PureShimura PureShimura.SupportMonomialCondition_2
 open W (subgroupInProof_4 subgroupRingAut)
-open InvariantKernel (instValuationSubringMax derivLogDeriv matrixZMod mvPolynomialInProof_22 FlipClosedCondition ModelClosedConditionCondition IsHomogeneousAevalCondition artinLSeriesFilter)
+open InvariantKernel (instValuationSubringMax derivLogDeriv matrixZMod mvPolynomialInProof_22 FlipClosedCondition ModelClosedConditionCondition IsHomogeneousAevalCondition TransverseInvolutions)
 open AutomorphicForms (cardEqT kroneckerMapEqTrace BasisAevalIdentityCondition)
 open AutomorphicForms.P (castGtMembership castGtEqOne)
 open FixedLocusForms.Std (subringMatrixIdentityEq)
 variable {D : Dt}
 
-theorem mulIdentityCard {t : Fin 2 → FlipCondition D.n ℝ} (h : artinLSeriesFilter D t) (w : MatrixMvPolynomialCondition D.n ℝ) (e : (1 + t 0 + (1 + t 1)) *ᵥ ad D.L ℝ D.y₀ *ᵥ w = 0) :
+theorem mulIdentityCard {t : Fin 2 → FlipCondition D.n ℝ} (h : TransverseInvolutions D t) (w : MatrixMvPolynomialCondition D.n ℝ) (e : (1 + t 0 + (1 + t 1)) *ᵥ ad D.L ℝ D.y₀ *ᵥ w = 0) :
     ad D.L ℝ D.y₀ *ᵥ w = 0 := h.2 _ ⟨w, rfl⟩ (by
   simp only [add_mulVec, one_mulVec] at e
   generalize ad D.L ℝ D.y₀ *ᵥ w = v at e
@@ -30,7 +30,7 @@ theorem mulIdentityCard {t : Fin 2 → FlipCondition D.n ℝ} (h : artinLSeriesF
     linarith
   exact Fin.forall_fin_two.2 ⟨by linear_combination (norm := module) (2⁻¹ : ℝ) • e1 + (2⁻¹ : ℝ) • e3Impl,
     by linear_combination (norm := module) (2⁻¹ : ℝ) • e1 - (2⁻¹ : ℝ) • e3Impl⟩)
-theorem addEqOfReal {t : Fin 2 → FlipCondition D.n ℝ} (h : artinLSeriesFilter D t) {R e : ℕ} (am : matrixInProof_19 R (1 + t 0 + (1 + t 1))) {β : (Fin e → ℂ) →L[ℂ] MatrixMvPolynomialCondition D.n ℂ}
+theorem addEqOfReal {t : Fin 2 → FlipCondition D.n ℝ} (h : TransverseInvolutions D t) {R e : ℕ} (am : matrixInProof_19 R (1 + t 0 + (1 + t 1))) {β : (Fin e → ℂ) →L[ℂ] MatrixMvPolynomialCondition D.n ℂ}
     {μ : MatrixMvPolynomialCondition D.n ℂ →L[ℂ] (Fin e → ℂ)} (μβ : ∀ a, μ (β a) = a) (p : ∀ a, D.pm D.y₀ *ᵥ β a = β a)
     (k : ∀ i a, R * ‖a‖ < 1 → ∃ a', β a' = (t i).map ofReal *ᵥ β a ∧ ‖a'‖ ≤ R * ‖a‖) (a : Fin e → ℂ) :
     ∃ z : Fin 2 → Fin e → ℂ, z 0 + z 1 = a ∧ ∀ i, (t i).map ofReal *ᵥ β (z i) = β (z i) ∧ R * ‖z i‖ ≤ (2 + 2 * R) ^ (R + 5) * ‖a‖ := by
@@ -68,7 +68,7 @@ theorem addEqOfReal {t : Fin 2 → FlipCondition D.n ℝ} (h : artinLSeriesFilte
     (mul_le_mul_of_nonneg_right (by linarith) (by positivity)) (by positivity) (by positivity)) (norm_nonneg _)) (by positivity)
       (by positivity)) (by positivity) (by positivity)
 
-theorem derivationMemSymplecticGroup (tr : FlipClosedCondition) (topEquivFin : ModelClosedConditionCondition) (gp : IsHomogeneousAevalCondition) (cn : BasisAevalIdentityCondition) (hn : SubmoduleFiniteDimensionalCondition) {t : Fin 2 → FlipCondition D.n ℝ} (h : artinLSeriesFilter D t) {R : ℕ} (notBallCountable : SubfieldExplicitInequalities R D.n)
+theorem derivationMemSymplecticGroup (tr : FlipClosedCondition) (topEquivFin : ModelClosedConditionCondition) (gp : IsHomogeneousAevalCondition) (cn : BasisAevalIdentityCondition) (hn : SubmoduleFiniteDimensionalCondition) {t : Fin 2 → FlipCondition D.n ℝ} (h : TransverseInvolutions D t) {R : ℕ} (notBallCountable : SubfieldExplicitInequalities R D.n)
     (am : matrixInProof_19 R (1 + t 0 + (1 + t 1))) {C : ℝ} (hC : (2 + 2 * R) ^ (R + 5) ≤ C) {ν : Seminorm ℝ (MatrixMvPolynomialCondition D.n ℝ)}
     (hν : ∀ v, ν v ^ 2 = instValuationSubringMax D D.y₀ v) :
     ∃ (e : ℕ) (d : Fin 2 → ℕ) (S : submoduleAddSubmonoid (submonoidInProof_9 gp D) D.X e d) (μ : MatrixMvPolynomialCondition D.n ℂ →L[ℂ] (Fin e → ℂ)), S.y = y0Impl D ∧ S.c = C ∧
@@ -86,7 +86,7 @@ theorem derivationMemSymplecticGroup (tr : FlipClosedCondition) (topEquivFin : M
   have C2Impl : R ≤ C := by nlinarith
   have C1 : 1 ≤ C := by linarith
   have up : ∀ {a x : ℝ}, a ≤ R * x → 0 ≤ x → a ≤ C * x := fun l z => l.trans (mul_le_mul_of_nonneg_right C2Impl z)
-  have totalDegreeIffEval : ∀ {x : ℝ}, C * √x < 1 → R * √x < 1 := (up le_rfl (Real.sqrt_nonneg _)).trans_lt
+  have argumentInProof_518 : ∀ {x : ℝ}, C * √x < 1 → R * √x < 1 := (up le_rfl (Real.sqrt_nonneg _)).trans_lt
   obtain ⟨k1Impl, k2Impl, k3, -⟩ := (gp D).2.2.2.2 _ (y0Impl D).2
   have cm : Continuous fun g : FlipCondition D.n ℝ => g *ᵥ D.y₀ := continuous_id.matrix_mulVec continuous_const
   obtain ⟨e, mvPolynomialInProof_20, -, β, χ₀, hχ⟩ := cl 1 D.y₀ ⟨aevalMemSubmodule (1 : submonoidInProof_9 gp D), mul_one _, one_mulVec _, (y0Impl D).2⟩
@@ -94,7 +94,7 @@ theorem derivationMemSymplecticGroup (tr : FlipClosedCondition) (topEquivFin : M
   obtain ⟨χ, x0, x1, x2Impl, powBoundInProof_2⟩ := chartImpl hχ (C := R) (by linarith) (Nat.cast_le.2 hMatrixIdentity_22)
   choose ψ p0 p1 p2 p3Impl using fun i => chartImpl (hψ i) (C := R) (by linarith) (Nat.cast_le.2 hMatrixIdentity_22)
   have b0Impl : ∀ {e}, (0 : Fin e → ℂ) ∈ ball 0 1 := mem_ball_self one_pos
-  have submoduleInProof_8 : ∀ {e} {a : Fin e → ℂ}, R * ‖a‖ < 1 → a ∈ ball 0 1 := fun l => mem_ball_zero_iff.2
+  have argumentInProof_510 : ∀ {e} {a : Fin e → ℂ}, R * ‖a‖ < 1 → a ∈ ball 0 1 := fun l => mem_ball_zero_iff.2
     ((le_mul_of_one_le_left (norm_nonneg _) (by linarith)).trans_lt l)
   have powBoundInProof_8 : ∀ a ∈ ball 0 1, ‖a‖ ≤ R * √(derivLogDeriv D D.y₀ (χ a)) ∧ √(derivLogDeriv D D.y₀ (χ a)) ≤ ‖a‖ := fun a m => by
     simpa only [x0, zero_sub, norm_neg, y0Impl] using (x1 0 b0Impl).2.2 a m
@@ -113,17 +113,17 @@ theorem derivationMemSymplecticGroup (tr : FlipClosedCondition) (topEquivFin : M
     simpa [derivLogDeriv, instValuationSubringMax, s0.ne'] using this)
   obtain ⟨μ, μβ⟩ : ∃ μ : _ →L[ℂ] _, ∀ a, μ (β a) = a := ⟨LinearMap.toContinuousLinearMap μ₀, LinearMap.congr_fun hμ⟩
   have powBoundInProof_14 : ∀ i b, R * ‖b‖ < 1 → ‖μ (B i b)‖ ≤ R * ‖b‖ ∧ ‖b‖ ≤ R * ‖μ (B i b)‖ := fun i b l => by
-    obtain ⟨a, a1, a2, a3⟩ := valuePos_6 _ _ (primrecGtPair i b (submoduleInProof_8 l)).2 l
-    rw [← (p1 i b (submoduleInProof_8 l)).2.1, ← a1, μβ]
-    exact ⟨a2, (primrecGtPair i b (submoduleInProof_8 l)).1.trans (mul_le_mul_of_nonneg_left a3 R.cast_nonneg)⟩
+    obtain ⟨a, a1, a2, a3⟩ := valuePos_6 _ _ (primrecGtPair i b (argumentInProof_510 l)).2 l
+    rw [← (p1 i b (argumentInProof_510 l)).2.1, ← a1, μβ]
+    exact ⟨a2, (primrecGtPair i b (argumentInProof_510 l)).1.trans (mul_le_mul_of_nonneg_left a3 R.cast_nonneg)⟩
   have pβ := fun a => ((hχ.mulMemLinearMap (β a)).1 ⟨a, rfl⟩).1
   have injectiveIdentity : ∀ a, ∃ b : ∀ i, Fin (d i) → ℂ, μ (B 0 (b 0)) + μ (B 1 (b 1)) = a ∧ ∀ i, ‖b i‖ ≤ C * ‖a‖ := fun a => by
     obtain ⟨z, z1Impl, z2Impl⟩ := addEqOfReal h am μβ pβ (fun i a l => by
       have k := (tr D D _ (relIndexNeZero (h.1 i).1)).2.2.1 D.y₀ (χ a)
       have k' := subringMatrixIdentityEq (h.1 i).1.1 D.y₀ (χ a - D.y₀)
-      rw [(h.1 i).2.2.1, (x1 a (submoduleInProof_8 l)).2.1] at k
+      rw [(h.1 i).2.2.1, (x1 a (argumentInProof_510 l)).2.1] at k
       rw [mulVec_sub, (h.1 i).2.2.1] at k'
-      exact (valuePos_6 ⟨_, (h.1 i).1.2 _ (χ a).2⟩ _ ((congrArg _ k').trans_le (powBoundInProof_8 a (submoduleInProof_8 l)).2) l).imp fun _ o => ⟨o.1.trans k, o.2.1⟩) a
+      exact (valuePos_6 ⟨_, (h.1 i).1.2 _ (χ a).2⟩ _ ((congrArg _ k').trans_le (powBoundInProof_8 a (argumentInProof_510 l)).2) l).imp fun _ o => ⟨o.1.trans k, o.2.1⟩) a
     choose b hb using fun i => ((hψ i).mulMemLinearMap (β (z i))).2 ⟨pβ _, (z2Impl i).1⟩
     refine ⟨b, by rw [hb, hb, μβ, μβ, z1Impl], fun i => (linearIndependentGtSubmodule (.id ℂ _) (μ.comp (B i)) (fun b l => (powBoundInProof_14 i b l).2) _).trans ?_⟩
     rw [ContinuousLinearMap.comp_apply, hb, μβ]
@@ -151,9 +151,9 @@ theorem derivationMemSymplecticGroup (tr : FlipClosedCondition) (topEquivFin : M
     tr := fun x => let ⟨v, _, e, _⟩ := k3 _ x.2; ⟨⟨_, (gp D).2.1 v⟩, Subtype.ext e.symm⟩
     nm := fun _ _ l u hu v => (hu v).trans (mul_le_mul_of_nonneg_right l (n0 v)), instValuationSubringMax := fun r tendstoGtAtTop u hu x l => ?_, hYIdentity := x0
     hBallIdentity := fun a ha => ⟨by rw [(x1 a ha).2.1, μβ], fun b hb => ((x1 a ha).2.2 b hb).imp_left (up · (Real.sqrt_nonneg _))⟩
-    hXMemBall_2 := fun x l => x2Impl x ⟨x.2, one_mulVec _⟩ (totalDegreeIffEval l), castAddEqEval := p0
+    hXMemBall_2 := fun x l => x2Impl x ⟨x.2, one_mulVec _⟩ (argumentInProof_518 l), castAddEqEval := p0
     hBallEqNorm := fun i a ha => ⟨(p1 i a ha).1, congrArg μ (p1 i a ha).2.1, (primrecGtPair i a ha).imp_left (up · (Real.sqrt_nonneg _))⟩
-    hXMemBall := fun i x m l => p2 i x m (totalDegreeIffEval l)
+    hXMemBall := fun i x m l => p2 i x m (argumentInProof_518 l)
     hA := fun g i => μ.differentiable.comp_differentiableOn (differentiableOn_pi.2 fun k => hl (fun y => D.co D.y₀ y k)
       ⟨fun ξ => ξ k, (differentiable_apply k).differentiableOn, fun _ _ => rfl⟩ g i)
     surjectiveMulVec := fun a => let ⟨b, e, _⟩ := injectiveIdentity a; ⟨b 0, b 1, e⟩ }, μ, rfl, rfl, fun _ _ => rfl, fun _ _ => Iff.rfl, fun _ _ => Iff.rfl,

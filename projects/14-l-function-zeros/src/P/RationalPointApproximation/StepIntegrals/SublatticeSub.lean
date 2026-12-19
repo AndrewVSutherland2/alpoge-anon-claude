@@ -36,7 +36,7 @@ theorem submoduleSystem_26 {𝒰 𝒰' : Set (w.A.M.Sub Unit)} (h : 𝒰 ⊆ �
   | map t _ ih => exact SubmoduleSystem.GeneratedBy.map t ih
   | comap t _ ih => exact SubmoduleSystem.GeneratedBy.comap t ih
 
-theorem artinLSeriesSubset {I I' : Finset MixedAlphabetIndex} (h : I ⊆ I') :
+theorem stepSubspacesOn_mono {I I' : Finset MixedAlphabetIndex} (h : I ⊆ I') :
     stepSubspacesOn PartitionPath.IsFinitelySupportedFiltration w.A.F I ⊆ stepSubspacesOn PartitionPath.IsFinitelySupportedFiltration w.A.F I' :=
   fun _ ⟨x, a, hq, hon, hU⟩ => ⟨x, a, hq, hon.elimConditionMonoFinite h, hU⟩
 
@@ -78,7 +78,7 @@ theorem nodupEqExp {N : ℕ} {J : Fin N → Finset MixedAlphabetIndex} (hJImpl :
     · simp only [List.map_nil, List.foldr_nil, L2Filtration.stepEqBot]
       split_ifs
       · have h0 : (SubmoduleSystem.Sub.comap (0 : Matrix Unit Unit ℚ) (⊥ : w.A.M.Sub Unit) : w.A.M.Sub Unit) = ⊤ :=
-          SubmoduleSystem.Sub.comapSubmoduleEqTop _
+          SubmoduleSystem.Sub.comapEqTop _
         exact h0 ▸ SubmoduleSystem.GeneratedBy.comap (0 : Matrix Unit Unit ℚ) (SubmoduleSystem.GeneratedBy.bot Unit)
       · exact SubmoduleSystem.GeneratedBy.bot Unit
     · simp only [List.map_nil, List.foldr_nil, List.prod_nil]
@@ -97,8 +97,8 @@ theorem nodupEqExp {N : ℕ} {J : Fin N → Finset MixedAlphabetIndex} (hJImpl :
     refine ⟨fun b => ?_, ArithmeticGaussianGeometry.IsFiniteStepGenerated.box (hu a) ih2, ?_⟩
     · exact (L2Filtration.ioiDegBound (fun _ => (0 : ℝ)) (sublatticeSub_12 w (J a ∪ l.toFinset.biUnion J)) rfl
         (fun _ _ _ _ => le_rfl) (hu a).1 ih2.1
-        (fun c => submoduleSystem_26 (artinLSeriesSubset Finset.subset_union_left) (hw a c))
-        (fun c => submoduleSystem_26 (artinLSeriesSubset Finset.subset_union_right) (ih1 c))).2 b
+        (fun c => submoduleSystem_26 (stepSubspacesOn_mono Finset.subset_union_left) (hw a c))
+        (fun c => submoduleSystem_26 (stepSubspacesOn_mono Finset.subset_union_right) (ih1 c))).2 b
     · rw [expIdentity_190 hd (hw a) ih1 s, ih3]
 
 end ArtinLSeries.PairwiseDisjointTheory.PairwiseNodupToListTheory.IntegralDiracIntegralProdMulTheory

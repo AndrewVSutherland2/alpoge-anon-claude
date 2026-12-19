@@ -40,7 +40,7 @@ private theorem aevalIdentity_653 {σ : Type} (ξ : σ → K) (hξ : ∀ i, ξ i
   simp only [aeval_def]
   rw [eval₂_comp_left, RingHom.ext_int (z.φ.comp (algebraMap ℤ z.A)) (algebraMap ℤ F), h3]
 
-theorem cMembership (hG : ValuationCondition G) (hz : AlgOfSizeCondition (G g₁) y z) {c : K} (hc : AlgOfSize g₁ y c) :
+theorem cMembership (hG : IsGrowthFunction G) (hz : AlgOfSizeCondition (G g₁) y z) {c : K} (hc : AlgOfSize g₁ y c) :
     c ∈ z.A := by
   have hg : g₁ ≤ G g₁ := by
     have h1 : g₁ < (g₁ + 2) ^ (g₁ + 2) :=
@@ -49,11 +49,11 @@ theorem cMembership (hG : ValuationCondition G) (hz : AlgOfSizeCondition (G g₁
   obtain ⟨H, hH, ⟨hd, hs⟩, hvImpl⟩ := hc
   exact hz c ⟨H, hH, ⟨hd.trans hg, hs.trans (Nat.pow_le_pow_right (by norm_num) hg)⟩, hvImpl⟩
 
-theorem mulIdentity_588 (hG : ValuationCondition G) (hz : AlgOfSizeCondition (G g₁) y z) {a c : K}
+theorem mulIdentity_588 (hG : IsGrowthFunction G) (hz : AlgOfSizeCondition (G g₁) y z) {a c : K}
     (ha : AlgOfSize g₁ y a) (hc : AlgOfSize g₁ y c) : z.val (a * c) = z.val a * z.val c :=
   mulIdentity_138 z (cMembership z hG hz ha) (cMembership z hG hz hc)
 
-theorem cMembershipNe (hG : ValuationCondition G) (hz : AlgOfSizeCondition (G g₁) y z) {c : K}
+theorem cMembershipNe (hG : IsGrowthFunction G) (hz : AlgOfSizeCondition (G g₁) y z) {c : K}
     (hc : AlgOfSize g₁ y c) (hci : AlgOfSize g₁ y c⁻¹) (h0 : c ≠ 0) :
     z.val c⁻¹ = (z.val c)⁻¹ ∧ z.val c ≠ 0 :=
   mulIdentityHaNe z (cMembership z hG hz hc) (cMembership z hG hz hci) h0
@@ -131,7 +131,7 @@ private theorem aevalIdentity_669 {σ L : Type} [CommRing L] {g : MvPolynomial �
   rw [aeval_monomial, aeval_monomial, Finsupp.prod, Finsupp.prod]
   simp only [mul_pow, Finset.prod_mul_distrib, Finset.prod_pow_eq_pow_sum, hd]
   ring
-theorem aevalDistinct_14 {G : ℕ → ℕ} (hG : ValuationCondition G) {P : Pair} {T : Fin P.n → Fin (P.M + 1)}
+theorem aevalDistinct_14 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {P : Pair} {T : Fin P.n → Fin (P.M + 1)}
     {g₁ m k t N : ℕ} {u : Fin t → P.K} {f : Fin N → P.K} (heightLeFinrank : SizedImpl P T g₁ m k u f) {F : Type}
     [Field F] [NumberField F] (z : PointImpl P.K F) (hz : AlgOfSizeCondition (G g₁) (P.x ∘ T) z)
     (w : FinitePlace F) (hD : ¬ PairForm.AevalDegCondition P (fun b => z.val (P.x b)) w) (b : Fin (P.M + 1))

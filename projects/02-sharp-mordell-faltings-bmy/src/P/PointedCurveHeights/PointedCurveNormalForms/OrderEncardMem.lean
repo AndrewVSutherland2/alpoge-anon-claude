@@ -5,9 +5,9 @@ noncomputable section
 open scoped LaurentSeries
 open IsLocalRing
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms.AddValLeIffDvdAddValTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.AddValLeIffDvdAddValTheory
 
-open Arithmetic.MilnorWood.GenusImpl Arithmetic.MilnorWood.GenusImpl.NormalForms.OrderTopAddLeMulSingleEqZeroTheory
+open Arithmetic.MilnorWood.PointedCurveNormalForms Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.OrderTopAddLeMulSingleEqZeroTheory
 
 theorem valueEqZero_308 {k : Type} [Field k] {ι : Type} [Fintype ι] (z : ι → k⸨X⸩)
     (hz : ∀ i, z i ≠ 0) (hinj : Function.Injective fun i => (z i).order) (c : ι → k)
@@ -148,14 +148,14 @@ theorem orderEncardMem (hS : NormedAddCommGroupInnerProduct_4) {g : ℕ} (C : Mv
     intro f hfA
     by_contra hp
     push Not at hp
-    have rEqZero : f ≠ 0 := by rintro rfl; simp at hp
+    have argumentInProof_438 : f ≠ 0 := by rintro rfl; simp at hp
     have hpowImpl : ∀ m : ℕ, f ^ (m + 1) ≠ 0 ∧ (f ^ (m + 1)).order = ((m + 1 : ℕ) : ℤ) * f.order := by
       intro m
       induction m with
-      | zero => simp [rEqZero]
+      | zero => simp [argumentInProof_438]
       | succ m ih =>
-        refine ⟨pow_ne_zero _ rEqZero, ?_⟩
-        rw [pow_succ, HahnSeries.order_mul ih.1 rEqZero, ih.2]
+        refine ⟨pow_ne_zero _ argumentInProof_438, ?_⟩
+        rw [pow_succ, HahnSeries.order_mul ih.1 argumentInProof_438, ih.2]
         push_cast
         ring
     have := hU (ι := Fin (g + 1)) (fun m => f ^ (m.1 + 1))
@@ -192,12 +192,12 @@ theorem orderEncardMem (hS : NormedAddCommGroupInnerProduct_4) {g : ℕ} (C : Mv
       obtain ⟨f, hfA, -, hfo⟩ := hmonic k hk
       exact h f hfA hfo
     · rintro ⟨-, h⟩ f hfA hfo
-      by_cases rEqZero : f = 0
-      · subst rEqZero
+      by_cases argumentInProof_438 : f = 0
+      · subst argumentInProof_438
         simp only [HahnSeries.order_zero, zero_eq_neg, Nat.cast_eq_zero] at hfo
         subst hfo
         exact h ⟨1, A.one_mem, one_ne_zero, by simp⟩
-      · exact h ⟨f, hfA, rEqZero, hfo⟩
+      · exact h ⟨f, hfA, argumentInProof_438, hfo⟩
   rw [hG, Set.encard_coe_eq_coe_finsetCard]
   norm_cast
   set subgroupInProof_63 := (Finset.range (2 * g)).filter (fun k : ℕ => ∃ f ∈ A, f ≠ 0 ∧ f.order = -(k : ℤ)) with hMulBound_25
@@ -206,8 +206,8 @@ theorem orderEncardMem (hS : NormedAddCommGroupInnerProduct_4) {g : ℕ} (C : Mv
   rw [Finset.card_range] at hsum
   have hle : subgroupInProof_63.card + g ≤ 2 * g := by
     have hch : ∀ k : subgroupInProof_63, ∃ f ∈ A, f ≠ 0 ∧ f.order = -(k : ℤ) := fun k => (Finset.mem_filter.mp k.2).2
-    choose valuationSubringValuation hzAImpl hz0Impl hzo using hch
-    have := hU valuationSubringValuation (fun k => ⟨hzAImpl k, hz0Impl k, valuationWithZero_4 _ (by
+    choose argumentInProof_521 hzAImpl hz0Impl hzo using hch
+    have := hU argumentInProof_521 (fun k => ⟨hzAImpl k, hz0Impl k, valuationWithZero_4 _ (by
         rw [hzo k]
         have := Finset.mem_range.mp (Finset.mem_filter.mp k.2).1
         omega)⟩)
@@ -237,4 +237,4 @@ theorem orderEncardMem (hS : NormedAddCommGroupInnerProduct_4) {g : ℕ} (C : Mv
   simp only [hMulBound_25, ne_eq] at hle hgeImpl hsum ⊢
   omega
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms.AddValLeIffDvdAddValTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.AddValLeIffDvdAddValTheory

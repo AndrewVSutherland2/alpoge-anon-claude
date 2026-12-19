@@ -158,11 +158,11 @@ theorem submoduleSubmonoidEnd.mvPolynomialSubmodule_4 (K : submoduleSubmonoidEnd
   obtain ⟨Z, u, z, u1, primrecGtUnpair, rfl⟩ := K.subalgebraEqDerivationSubmodule ok P s f
   obtain ⟨ν, g, ⟨v, v'⟩, h, rfl⟩ := h
   have E := K.valuationLtOne P
-  have zilberPinkConjectureEqToL : ∀ {B : Type} [CommRing B] (j : W →+* B), (sumSubDistribSubEqAddNegGt p H μ N ν W * g).map j = sumSubDistribSubEqAddNegGt p H μ N ν B * g.map j := fun j => by
+  have argumentInProof_167 : ∀ {B : Type} [CommRing B] (j : W →+* B), (sumSubDistribSubEqAddNegGt p H μ N ν W * g).map j = sumSubDistribSubEqAddNegGt p H μ N ν B * g.map j := fun j => by
     rw [Matrix.map_mul, sumSubDistribSubEqAddNegGt, diagonal_map (map_zero j)]; simp only [map_pow, map_natCast, sumSubDistribSubEqAddNegGt]
   have v := aevalIdentity_7 (K.grImpl P' v) j
   simp only [CommuteIsHomogeneousCondition]
-  rw [show (Matrix.map _ j).map φ = (Matrix.map _ σ).map j from congrArg (fun f : W →+* A => Matrix.map _ f) e, zilberPinkConjectureEqToL σ, v', zilberPinkConjectureEqToL j]
+  rw [show (Matrix.map _ j).map φ = (Matrix.map _ σ).map j from congrArg (fun f : W →+* A => Matrix.map _ f) e, argumentInProof_167 σ, v', argumentInProof_167 j]
   have U : mvPolynomialInProof_6 p H ⊤ (2 * N) _ := valuationIdentity_14 (mvPolynomialInProof_370 E.w h) (mvPolynomialInProof_100 (subMembership.1 v).1)
   have c : derivationSubmodule p H μ A * (sumSubDistribSubEqAddNegGt p H μ N ν A * g.map j) = sumSubDistribSubEqAddNegGt p H μ N ν A * g.map j * derivationSubmodule p H μ A := by
     rw [mul_assoc, derivationSubmoduleIdentity_5 v, ← mul_assoc, ← mul_assoc]; exact congrArg (· * _) (commute_diagonal _ _)

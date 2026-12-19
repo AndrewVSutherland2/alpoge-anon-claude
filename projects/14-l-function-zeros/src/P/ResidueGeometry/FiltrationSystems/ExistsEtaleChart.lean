@@ -54,18 +54,18 @@ theorem measureIdentity_16 {σ : Type} [Fintype σ] [DecidableEq σ] {q : σ →
       (Set.disjoint_singleton_left.2 fun ⟨ω, hω⟩ => hα (by
         rw [← hω]; exact ⟨Nat.cast_nonneg _, Int.ofNat_lt.2 (ZMod.val_lt _)⟩)),
       measureReal_empty]
-variable {κ σ ι : Type} [Fintype κ] [Fintype σ] [DecidableEq ι] (detEqFromCols : σ → ι) (c : κ → ι) {Q : κ →
+variable {κ σ ι : Type} [Fintype κ] [Fintype σ] [DecidableEq ι] (argumentInProof_458 : σ → ι) (c : κ → ι) {Q : κ →
     ℕ}
 
 theorem flatLeCard (hQ : ∀ b, 2 ≤ Q b) (hc : Pairwise fun b b' => Nat.Coprime (Q b) (Q b'))
     (idx : κ × σ ↪ ℕ) :
     ∃ F : MixedSampleSpace → σ → ℤ, Loc F ∧
-      (productUniformMeasure.map F = Measure.pi fun α => measureInProof_6 (∏ b with c b = detEqFromCols α, Q b : ℕ)) ∧
-      ∀ b α, detEqFromCols α = c b → ∀ ω ω' : MixedSampleSpace, ω (coordIndex (Q b) (idx (b, α))) = ω' (coordIndex (Q b) (idx (b, α))) →
+      (productUniformMeasure.map F = Measure.pi fun α => measureInProof_6 (∏ b with c b = argumentInProof_458 α, Q b : ℕ)) ∧
+      ∀ b α, argumentInProof_458 α = c b → ∀ ω ω' : MixedSampleSpace, ω (coordIndex (Q b) (idx (b, α))) = ω' (coordIndex (Q b) (idx (b, α))) →
         F ω α ≡ F ω' α [ZMOD Q b] := by
   classical
   haveI : ∀ b, NeZero (Q b) := fun b => ⟨by linarith [hQ b]⟩
-  let s α : Finset κ := Finset.univ.filter fun b => c b = detEqFromCols α
+  let s α : Finset κ := Finset.univ.filter fun b => c b = argumentInProof_458 α
   let e α : ZMod (∏ b ∈ s α, Q b) ≃+* ∀ i : s α, ZMod (Q i) :=
     (ZMod.ringEquivCongr (Finset.prod_coe_sort _ Q).symm).trans
       (ZMod.prodEquivPi (fun i : s α => Q i) fun i j hij => hc fun h => hij (Subtype.ext h))
@@ -76,7 +76,7 @@ theorem flatLeCard (hQ : ∀ b, 2 ≤ Q b) (hc : Pairwise fun b b' => Nat.Coprim
       map_zero' := funext fun α => (e α).symm.map_zero
       map_add' x y := funext fun α => (e α).symm.map_add _ _ }
   have hG := (coordGt_3 (fun p => Q p.1) (fun p => hQ p.1) idx).comp (ResidueGeometry.cardEqFintypeCardCardSubtype f
-    fun z => ⟨fun p => if hp : c p.1 = detEqFromCols p.2 then e p.2 (z p.2) ⟨p.1, by simp [s, hp]⟩ else 0,
+    fun z => ⟨fun p => if hp : c p.1 = argumentInProof_458 p.2 then e p.2 (z p.2) ⟨p.1, by simp [s, hp]⟩ else 0,
       funext fun α => (e α).symm_apply_eq.2 (funext fun i => by
         simp [(Finset.mem_filter.1 i.2).2])⟩)
   refine ⟨_, hG.1.comp fun y α => ((y α).val : ℤ), measureIdentity_16 hG, fun b α hb ω ω' hω => ?_⟩
@@ -91,20 +91,20 @@ theorem flatLeCard (hQ : ∀ b, 2 ≤ Q b) (hc : Pairwise fun b b' => Nat.Coprim
   exact (key ω).trans ((congrArg (fun v : Fin _ => ((v : ℕ) : ZMod (Q b))) hω).trans (key ω').symm)
 theorem exists_etaleChart {Z : σ → MixedSampleSpace → ℤ} (l : ∀ α, Loc (Z α)) (hQ : ∀ b, 2 ≤ Q b)
     (hc : Pairwise fun b b' => Nat.Coprime (Q b) (Q b')) (idx : κ × σ ↪ ℕ) :
-    ∃ g : subgroupEquiv, ∀ b α, detEqFromCols α = c b → ∀ h : subgroupEquiv,
-      (∀ ω, (g⁻¹ * h * g : subgroupEquiv).1 ω (coordIndex (Q b) (idx (b, α))) = ω (coordIndex (Q b) (idx (b, α)))) →
+    ∃ g : mixedRenamingGroup, ∀ b α, argumentInProof_458 α = c b → ∀ h : mixedRenamingGroup,
+      (∀ ω, (g⁻¹ * h * g : mixedRenamingGroup).1 ω (coordIndex (Q b) (idx (b, α))) = ω (coordIndex (Q b) (idx (b, α)))) →
       productUniformMeasure.real {ω | ¬ Z α ω ≡ moveVar h (Z α) ω [ZMOD Q b]} ≤
-        2 * fderivEqAdd (productUniformMeasure.map fun ω α => Z α ω % (∏ b with c b = detEqFromCols α, Q b : ℕ))
-          (Measure.pi fun α => measureInProof_6 (∏ b with c b = detEqFromCols α, Q b : ℕ)) := by
+        2 * tvDist (productUniformMeasure.map fun ω α => Z α ω % (∏ b with c b = argumentInProof_458 α, Q b : ℕ))
+          (Measure.pi fun α => measureInProof_6 (∏ b with c b = argumentInProof_458 α, Q b : ℕ)) := by
   classical
-  obtain ⟨F, lF, hF, hres⟩ := flatLeCard detEqFromCols c hQ hc idx
-  have liftInProof : Loc fun ω α => Z α ω % (∏ b with c b = detEqFromCols α, Q b : ℕ) :=
-    (ResidueGeometry.Loc.productSubmodules l).comp fun x α => x α % (∏ b with c b = detEqFromCols α, Q b : ℕ)
+  obtain ⟨F, lF, hF, hres⟩ := flatLeCard argumentInProof_458 c hQ hc idx
+  have liftInProof : Loc fun ω α => Z α ω % (∏ b with c b = argumentInProof_458 α, Q b : ℕ) :=
+    (ResidueGeometry.Loc.pi l).comp fun x α => x α % (∏ b with c b = argumentInProof_458 α, Q b : ℕ)
   obtain ⟨g, hg⟩ := realBound_2 lF liftInProof
   rw [hF, absSubCommMeasureEq] at hg
   refine ⟨g, fun b α hb h hh => ?_⟩
-  let A ω := moveVar g F ω ≠ fun α => Z α ω % (∏ b with c b = detEqFromCols α, Q b : ℕ)
-  have isOpenMemTarget ω (hω : ¬ A ω) : Z α ω ≡ F (g.1.symm ω) α [ZMOD Q b] := by
+  let A ω := moveVar g F ω ≠ fun α => Z α ω % (∏ b with c b = argumentInProof_458 α, Q b : ℕ)
+  have argumentInProof_479 ω (hω : ¬ A ω) : Z α ω ≡ F (g.1.symm ω) α [ZMOD Q b] := by
     rw [show F (g.1.symm ω) α = _ from congrFun (not_not.1 hω) α]
     exact (Int.mod_modEq _ _).symm.of_dvd (Int.natCast_dvd_natCast.2
       (Finset.dvd_prod_of_mem Q (Finset.mem_filter.2 ⟨Finset.mem_univ _, hb.symm⟩)))
@@ -113,7 +113,7 @@ theorem exists_etaleChart {Z : σ → MixedSampleSpace → ℤ} (l : ∀ α, Loc
   have e2 : eventProbability (moveVar h A) = eventProbability A := ResidueGeometry.locIdentity_2 h (((lF.locInProof g).evalEqZero liftInProof).comp fun p => p.1 ≠ p.2)
   calc productUniformMeasure.real {ω | ¬ Z α ω ≡ moveVar h (Z α) ω [ZMOD Q b]}
     _ ≤ productUniformMeasure.real ({ω | A ω} ∪ {ω | moveVar h A ω}) := measureReal_mono fun ω hω => by_contra fun hn =>
-        hω ((isOpenMemTarget ω (not_or.1 hn).1).trans ((inv ω).symm.trans (isOpenMemTarget _ (not_or.1 hn).2).symm))
+        hω ((argumentInProof_479 ω (not_or.1 hn).1).trans ((inv ω).symm.trans (argumentInProof_479 _ (not_or.1 hn).2).symm))
     _ ≤ eventProbability A + eventProbability (moveVar h A) := measureReal_union_le _ _
     _ ≤ _ := by rw [e2]; unfold eventProbability; linarith
 end ArithmeticProofFramework.Ultralimits.OfDiscreteFiniteIcoTheory

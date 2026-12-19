@@ -220,7 +220,7 @@ theorem spanRangeIdentity_21 (hW : IooCondition) {n : ℕ} {ρ' : Type} {A B : M
     simp [Function.comp, lowDigits]
   have hPa : spanRange S (n + 1) a A = spanRange S (n + 1) a₀ A ⊞₂ entropyFiltration W A := by
     rw [Cone.spanRangeIdentity_7 S hcongrImpl, Cone.addEqCastAdd S ha₀' measurableConditionCone_2 hA, logHeightInProof_10]
-  have charZeroSubEqZero : spanRange S (n + 1) a₀ A = spanRange S n a₀ ConstantCoeffRingHomCondition := by
+  have argumentInProof_395 : spanRange S (n + 1) a₀ A = spanRange S n a₀ ConstantCoeffRingHomCondition := by
     rw [(Cone.submoduleMatrixEqSpanRange S ha₀ (Nat.le_succ n) hA).2]
     congr 1
     funext o
@@ -246,7 +246,7 @@ theorem spanRangeIdentity_21 (hW : IooCondition) {n : ℕ} {ρ' : Type} {A B : M
   have hOfAddIdentity : ∀ x ∈ ℒ, IsFixedByStabilizer (pairVariables A B) x := fun x hx => (hfix x hx).2.mono periodPair
   have key := (distIdentity_3 (W := W) hI (matrixCondition hI.1) (submoduleMatrix_3 hI.1) (hOfAddIdentity _ hf)
     (hOfAddIdentity _ (coneInProof_45.box _ hu _ hw))).2
-  rw [hPa, ← charZeroSubEqZero, ← hmcImpl, hF]
+  rw [hPa, ← argumentInProof_395, ← hmcImpl, hF]
   set u := spanRange S (n + 1) a₀ A
   set w := spanRange S (n + 1) c B
   calc ((u ⊞₂ entropyFiltration W A) ⊞₂ w) ⊞₂ entropyFiltration W submoduleInProof_30 = (entropyFiltration W A ⊞₂ (u ⊞₂ w)) ⊞₂ entropyFiltration W submoduleInProof_30 := by

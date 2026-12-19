@@ -6,7 +6,7 @@ noncomputable section
 open scoped LaurentSeries TensorProduct
 
 namespace Arithmetic.MilnorWood.DiscFormComparison.LinearIndepOnIffMemSpanImageIffTheory
-open GenusImpl GenusImpl.BaseChange
+open PointedCurveNormalForms PointedCurveNormalForms.BaseChange
 
 variable {F : Type} [Field F]
 
@@ -207,9 +207,9 @@ theorem fMemSubmodule_18 (E : Type) [Field E] [Algebra F E] {A : Subalgebra F F�
   rwa [Set.image_image] at this
 
 theorem valuationEqExp (E : Type) [Field E] [Algebra F E] {A : Subalgebra F F⸨X⸩} (hA : ∀ f ∈ A, f.order ≤ 0)
-    {f : E⸨X⸩} (hf : f ∈ extend A E) (rEqZero : f ≠ 0) : ∃ a ∈ A, a ≠ 0 ∧ a.order = f.order := by
+    {f : E⸨X⸩} (hf : f ∈ extend A E) (argumentInProof_438 : f ≠ 0) : ∃ a ∈ A, a ≠ 0 ∧ a.order = f.order := by
   obtain ⟨l, hl, rfl⟩ := (Finsupp.mem_span_image_iff_linearCombination E).1 (fMemSubmodule_18 E hA hf)
-  have hNeInProof : l ≠ 0 := by rintro rfl; exact rEqZero (by simp)
+  have hNeInProof : l ≠ 0 := by rintro rfl; exact argumentInProof_438 (by simp)
   have hs : l.support.Nonempty := Finsupp.support_nonempty_iff.2 hNeInProof
   have hb : ∀ k ∈ l.support, (orderConditionLeadingCoeff A k).map (algebraMap F E) ≠ 0 ∧
       ((orderConditionLeadingCoeff A k).map (algebraMap F E)).order = -k := fun k hk =>
@@ -228,7 +228,7 @@ def toFunAlgebraMap_2 (L : Type) [Field L] [Algebra F L] : F⸨X⸩ →ₐ[F] L�
   { toFunAlgebraMap (algebraMap F L) with
     commutes' := fun c => by
       change (algebraMap F F⸨X⸩ c).map (algebraMap F L) = _
-      rw [algebraMapIdentity_297, algebraMapIdentity_297, submoduleSystemIdentity_3, Algebra.algebraMap_self,
+      rw [algebraMapIdentity_297, algebraMapIdentity_297, laurentSeries_map_smul, Algebra.algebraMap_self,
         RingHom.id_apply, ← arithmeticGenusEq, map_one] }
 
 theorem toSMulInProof (E L : Type) [Field E] [Field L] [Algebra F E] [Algebra F L] [Algebra E L]

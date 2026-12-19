@@ -75,13 +75,13 @@ theorem spanIdentity_169 (c : CardInjectiveSupportMonomialPrimes) (hce : Interme
     rw [SetLike.mem_coe, c.placeCondition k' F' E']
     rw [SetLike.mem_coe, c.placeCondition k F E] at hf
     intro P'
-    by_cases rEqZero : f = 0
-    · subst rEqZero
+    by_cases argumentInProof_438 : f = 0
+    · subst argumentInProof_438
       simp [PlaceImpl.oneLeFinrank]
-    have hValueEqZero_26 : algebraMap F F' f ≠ 0 := (map_ne_zero _).mpr rEqZero
+    have argumentInProof_425 : algebraMap F F' f ≠ 0 := (map_ne_zero _).mpr argumentInProof_438
     rcases hplImpl.1 P' with ⟨P0, -, hordImpl⟩ | hreg
-    · rw [h1 P0 P' hordImpl, PlaceImpl.valuationIdentityIff _ hValueEqZero_26, hordImpl]
-      exact (PlaceImpl.valuationIdentityIff _ rEqZero).mp (hf P0)
+    · rw [h1 P0 P' hordImpl, PlaceImpl.valuationIdentityIff _ argumentInProof_425, hordImpl]
+      exact (PlaceImpl.valuationIdentityIff _ argumentInProof_438).mp (hf P0)
     · rw [h2 P' hreg, neg_zero]
       exact hreg f
   let b := Module.finBasis k (pImpl k E)

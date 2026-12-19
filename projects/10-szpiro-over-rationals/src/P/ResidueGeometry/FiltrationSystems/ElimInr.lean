@@ -67,7 +67,7 @@ theorem dependsOnElimInr (h : N ≤ low p m d) (h' : N ≤ hyp 1 l) :
   · rintro rfl
     exact Finsupp.mem_support_iff.1 hk (valueEqZero_529 (h' a.2))
 
-theorem elimBindSubmoduleSubfield : (FamElimInrDepNilData.cardLeMul {elimBind p m ι l}).Is (isHomogeneousIdentity ι (basisVec l : VectorModPow p m)) := by
+theorem elimBindSubmoduleSubfield : (RenamedBlock.ofFinset {elimBind p m ι l}).Is (isHomogeneousIdentity ι (basisVec l : VectorModPow p m)) := by
   rw [isHomogeneousIdentity, basisVec, finsuppEqCoord]
   exact coordInProof (Nat.one_lt_pow m.succ_ne_zero (Fact.out : p.Prime).one_lt) _
 
@@ -87,15 +87,15 @@ theorem existsCommuteStab {n j : ℕ} (hj : j ≤ n) {E : MixedSampleSpace → Z
   obtain ⟨u₁, lamSubmodule, ind⟩ := indepIff.1 two
   have co := S.lamInProof_15 ok.pf lam j
   have hLamEqLamSubmodule : IsPolarToInvariants (lam • entropyFiltration W (logHeightLeFinrank_3 p n j ∘ E)) := (matrixCondition lamSubmodule.1).smul lam
-  have submoduleZMod_2 : IsFixedByStabilizer (logHeightLeFinrank_3 p n j ∘ E) (lam • entropyFiltration W (logHeightLeFinrank_3 p n j ∘ E)) := (submoduleMatrixIsClosed _).1.smul lam _ (submoduleMatrix_3 lamSubmodule.1)
+  have argumentInProof_439 : IsFixedByStabilizer (logHeightLeFinrank_3 p n j ∘ E) (lam • entropyFiltration W (logHeightLeFinrank_3 p n j ∘ E)) := (submoduleMatrixIsClosed _).1.smul lam _ (submoduleMatrix_3 lamSubmodule.1)
   have low : ∀ j' ≤ j, S.G γ n j' E = S.G γ j j' (lowDigits p j ∘ E) := fun j' h => by rw [← S.addIdentityFilterEq h hj]
   have eqvRefl := fun j' (h : j' ≤ j) => S.eqvReflSubmoduleMatrix ok.pf h
   refine ⟨S.co γ lam j (lowDigits p j ∘ E) ⊞₂ lam • entropyFiltration W (logHeightLeFinrank_3 p n j ∘ E),
-    (polynomialIffMatrixCondition ind (co.isCentered _ u₁) (co.eqv.aevalEqU u₁) submoduleZMod_2).2 hLamEqLamSubmodule,
-    (submoduleMatrixIsClosed E).1.box _ ((co.eqv.aevalEqU u₁).mono (ExportDependsOnTheory.dependsOnGt E _)) _ (submoduleZMod_2.mono (ExportDependsOnTheory.dependsOnGt E _)), ?_,
+    (polynomialIffMatrixCondition ind (co.isCentered _ u₁) (co.eqv.aevalEqU u₁) argumentInProof_439).2 hLamEqLamSubmodule,
+    (submoduleMatrixIsClosed E).1.box _ ((co.eqv.aevalEqU u₁).mono (ExportDependsOnTheory.dependsOnGt E _)) _ (argumentInProof_439.mono (ExportDependsOnTheory.dependsOnGt E _)), ?_,
     fun j' h => ?_⟩
   · rw [low j le_rfl, boxMidIdentityEq, boxMidIdentityEq (S.co _ _ _ _),
-      ← (distIdentity_3 ind.symm hLamEqLamSubmodule submoduleZMod_2 (co.eqv.aevalEqU u₁) ((eqvRefl j le_rfl).eqv.aevalEqU u₁)).2, boxMidIdentityEq (S.co _ _ _ _),
+      ← (distIdentity_3 ind.symm hLamEqLamSubmodule argumentInProof_439 (co.eqv.aevalEqU u₁) ((eqvRefl j le_rfl).eqv.aevalEqU u₁)).2, boxMidIdentityEq (S.co _ _ _ _),
       S.lamIdentity_10 ok.pf ok.le u₁, ← boxIdentity, boxMidIdentityEq, ← (entropyFiltration_pair_and_orthogonal_of_indep ind).1]
     exact congrArg _ (leAntisymmSetoidBoundEq (ExportDependsOnTheory.dependsOnGt E fun x => (lowDigits p j x, logHeightLeFinrank_3 p n j x))
       fun _ _ e => bij.1 e)
@@ -104,7 +104,7 @@ theorem existsCommuteStab {n j : ℕ} (hj : j ≤ n) {E : MixedSampleSpace → Z
     rw [min_eq_left h] at gram
     rw [matrixIdentity _ (entropyFiltration W E), S.matrixEqMul_2 ok.pf (h.trans hj) hE, gram]
     nth_rw 1 2 [low j' h] at lower
-    rw [S.matrixEqLam ok.pf ok.le h u₁, matrixEqZero_3 ind ((eqvRefl j' h).isCentered _ u₁) ((eqvRefl j' h).eqv.aevalEqU u₁) submoduleZMod_2] at lower
+    rw [S.matrixEqLam ok.pf ok.le h u₁, matrixEqZero_3 ind ((eqvRefl j' h).isCentered _ u₁) ((eqvRefl j' h).eqv.aevalEqU u₁) argumentInProof_439] at lower
     linarith
 
 theorem submoduleSubfieldBound (l : ℕ) {j : ℕ} (hj : j ≤ m + 1) : ∃ o,
@@ -113,8 +113,8 @@ theorem submoduleSubfieldBound (l : ℕ) {j : ℕ} (hj : j ≤ m + 1) : ∃ o,
   obtain ⟨y, hN, fix, sum, prod⟩ := S.existsCommuteStab ok hj (submoduleZModSubmoduleSubfield (ι := ι) (l := l))
   have on := fun j' (h : j' ≤ j) =>
     ((S.eqvReflSubmoduleMatrix ok.pf (h.trans hj)).eqv.aevalEqU (submoduleZModSubmoduleSubfield (ι := ι) (l := l))).on elimBindSubmoduleSubfield.ge
-  obtain ⟨topInProof, hN', hcovInProof, comapBound⟩ := pointSubmoduleMatrixCondition ⟨hN, fix.on elimBindSubmoduleSubfield.ge⟩ (on j le_rfl) (by rw [sum, elimBindSubmoduleSubfield.top])
-  refine ⟨_, topInProof, hN', by simpa [FamElimInrDepNilData.subringInProof_3, FamElimInrDepNilData.cardLeMul] using hcovInProof, fun j' h => comapBound _ (on j' h) ?_⟩
+  obtain ⟨argumentInProof_516, hN', hcovInProof, comapBound⟩ := pointSubmoduleMatrixCondition ⟨hN, fix.on elimBindSubmoduleSubfield.ge⟩ (on j le_rfl) (by rw [sum, elimBindSubmoduleSubfield.top])
+  refine ⟨_, argumentInProof_516, hN', by simpa [RenamedBlock.subringInProof_3, RenamedBlock.ofFinset] using hcovInProof, fun j' h => comapBound _ (on j' h) ?_⟩
   rw [elimBindSubmoduleSubfield.top]
   exact prod j' h
 

@@ -18,7 +18,7 @@ open ArithmeticProofFramework.ZerosVariant
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 namespace PairMemDomUpperData
@@ -73,19 +73,19 @@ theorem distLeMul_24 {sc : UltrafilterTendstoAtTopRepData} (hω : w.subalgebraIn
       linarith
     have d₁ := h₁ E' ⟨hInfinitePlaceIdentity, hByIdentity_25⟩
     have d₂ := h₂ E ⟨squarefreeInProof_10, fun α τ' => (hEV α τ').trans (by linarith)⟩
-    have hcone : (boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sc.n (a i) (E' i)) ⊞₂ entropyFiltration (w.A.res P) Z =
-        (boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sc.n (a i) (E i)) ⊞₂ entropyFiltration (w.A.res P) Z := by
+    have hcone : (boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sc.n (a i) (E' i)) ⊞₂ entropyFiltration (w.A.res P) Z =
+        (boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sc.n (a i) (E i)) ⊞₂ entropyFiltration (w.A.res P) Z := by
       have key := coneIdentity_24 (w.sys P h7) hs (fun i μ _ => ha i 0 μ) u κ' squarefreeInProof_10 hEZ
       have keyImpl := congrArg (w.core P).evalEqZero_2 key
       erw [(w.core P).coneIdentityMatrixEq, (w.core P).coneIdentityMatrixEq, (w.core P).rangeStepEq hZImpl] at keyImpl
       simp only [Cone.lNeCard, ZeroFreeHalfPlane.spanIdentity_10] at keyImpl
-      simp only [ZeroFreeHalfPlane.PairMemDomUpperData.coneImpl, dif_pos h7]
+      simp only [ZeroFreeHalfPlane.PairMemDomUpperData.localDigitFiltration, dif_pos h7]
       exact keyImpl
     rw [w.polynomialIdentityEqRes_2 hSp hZImpl]
     calc dist (w.polynomialIdentity P x' ⊞₂ entropyFiltration (w.A.res P) Z) (w.polynomialIdentity P x ⊞₂ entropyFiltration (w.A.res P) Z)
         ≤ dist (w.polynomialIdentity P x' ⊞₂ entropyFiltration (w.A.res P) Z)
-            ((boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sc.n (a i) (E' i)) ⊞₂ entropyFiltration (w.A.res P) Z) +
-          dist ((boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sc.n (a i) (E' i)) ⊞₂ entropyFiltration (w.A.res P) Z)
+            ((boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sc.n (a i) (E' i)) ⊞₂ entropyFiltration (w.A.res P) Z) +
+          dist ((boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sc.n (a i) (E' i)) ⊞₂ entropyFiltration (w.A.res P) Z)
             (w.polynomialIdentity P x ⊞₂ entropyFiltration (w.A.res P) Z) := dist_triangle _ _ _
       _ ≤ (sc.e + 0) + (sc.e + 0) := by
           refine add_le_add (le_trans (distBound _ _ _ _) ?_) ?_
@@ -112,4 +112,4 @@ theorem distLeMul_24 {sc : UltrafilterTendstoAtTopRepData} (hω : w.subalgebraIn
 
 end PairMemDomUpperData
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

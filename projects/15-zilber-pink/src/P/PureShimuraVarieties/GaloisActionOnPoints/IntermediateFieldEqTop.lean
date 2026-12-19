@@ -10,7 +10,7 @@ open Matrix Filter Topology PureShimura.L
 variable {D : Dt}
 
 theorem existsSubmoduleDual (s1 : SiegelModularVarieties.matrixInProof_59) (s3Impl : SiegelModularVarieties.NumberFieldIndepConditionCondition) (cardGt : SiegelModularVarieties.NumberFieldFinrankCondition_7) (P P' : memPts D.n) {c : ℝ} (c0 : 0 < c) :
-    {γ | ArithmeticActionCondition_2 D.L D.y₀ γ ∧ ∃ y, D.KillingFormToSubmoduleCondition P c y ∧ D.KillingFormToSubmoduleCondition P' c (arithmeticAction γ y)}.Finite := by
+    {γ | IsAut D.L D.y₀ γ ∧ ∃ y, D.KillingFormToSubmoduleCondition P c y ∧ D.KillingFormToSubmoduleCondition P' c (arithmeticAction γ y)}.Finite := by
   obtain ⟨C, hC⟩ := cardGt (Fin D.n ⊕ Fin D.n) c c0
   obtain ⟨c', -, pd⟩ := s1 (Fin D.n ⊕ Fin D.n) c c0
   refine ((TorCondition.piFiniteIccLe (C * (D.n + D.n + 1 : ℕ))).preimage (f := fun γ : memPts D.n => (P'⁻¹ * γ * P).1)
@@ -19,10 +19,10 @@ theorem existsSubmoduleDual (s1 : SiegelModularVarieties.matrixInProof_59) (s3Im
   have e : (idealIdentity ℝ (P'⁻¹ * γ * P))ᵀ * ((idealIdentity ℝ P')ᵀ * D.summableGtExp (arithmeticAction γ y) * idealIdentity ℝ P') * idealIdentity ℝ (P'⁻¹ * γ * P) =
       (idealIdentity ℝ P)ᵀ * D.summableGtExp y * idealIdentity ℝ P := by
     rw [← mul_assoc, ← mul_assoc, ← transpose_mul, mul_assoc, ← idealIdentityIdentity_2, mul_assoc P'⁻¹, mul_inv_cancel_left, idealIdentityIdentity_2, transpose_mul,
-      show D.summableGtExp (arithmeticAction γ y) = -(isKillingDistinct D.L ℝ * matrixInProof_21 D.L (idealIdentity ℝ γ *ᵥ y)) from rfl, MvPolynomialIsHomogeneousCondition.matrixInProof_21 (idealIdentityIdentity_3 a) (idealIdentityIdentity γ).1,
-      show D.summableGtExp y = -(isKillingDistinct D.L ℝ * matrixInProof_21 D.L y) from rfl]
+      show D.summableGtExp (arithmeticAction γ y) = -(killingMatrix D.L ℝ * matrixInProof_21 D.L (idealIdentity ℝ γ *ᵥ y)) from rfl, MvPolynomialIsHomogeneousCondition.matrixInProof_21 (idealIdentityIdentity_3 a) (idealIdentityIdentity γ).1,
+      show D.summableGtExp y = -(killingMatrix D.L ℝ * matrixInProof_21 D.L y) from rfl]
     linear_combination (norm := noncomm_ring) -((idealIdentity ℝ P)ᵀ * idealIdentityIdentity_4 (R := ℝ) a * matrixInProof_21 D.L y * idealIdentity ℝ P) -
-      (idealIdentity ℝ P)ᵀ * (idealIdentity ℝ γ)ᵀ * isKillingDistinct D.L ℝ * idealIdentity ℝ γ * matrixInProof_21 D.L y * (idealIdentityIdentity (R := ℝ) γ).2 * idealIdentity ℝ P
+      (idealIdentity ℝ P)ᵀ * (idealIdentity ℝ γ)ᵀ * killingMatrix D.L ℝ * idealIdentity ℝ γ * matrixInProof_21 D.L y * (idealIdentityIdentity (R := ℝ) γ).2 * idealIdentity ℝ P
   have W := ((s3Impl _ _ c _ _ c0 w).2 _ _ w').2
   have u := (pd _ _ W).1.det_pos.ne'.isUnit
   change |((P'⁻¹ * γ * P).1 i j : ℝ)| ≤ _
@@ -68,7 +68,7 @@ theorem continuousIdealIdentityMem {P : memPts D.n} {c : ℝ} (c0 : 0 < c) {y : 
 
 theorem intermediateFieldEqTop_2 (s1 : SiegelModularVarieties.matrixInProof_59) (s3Impl : SiegelModularVarieties.NumberFieldIndepConditionCondition) (cardGt : SiegelModularVarieties.NumberFieldFinrankCondition_7) (red : SubmoduleIsHomogeneousCondition) : IntermediateFieldAdjoinCondition := fun D M m0 => by
   obtain ⟨c, PP, c0, r⟩ := red D
-  have l1 : ∀ γ, γ ∈ D.subMembership 1 ↔ ArithmeticActionCondition_2 D.L D.y₀ γ := fun γ => ((canonicalHeights D 1).1 γ).trans (and_iff_left fun _ _ => one_dvd _)
+  have l1 : ∀ γ, γ ∈ D.subMembership 1 ↔ IsAut D.L D.y₀ γ := fun γ => ((canonicalHeights D 1).1 γ).trans (and_iff_left fun _ _ => one_dvd _)
   have singleMembership := PP.finite_toSet.biUnion fun P _ => PP.finite_toSet.biUnion fun P' _ => existsSubmoduleDual s1 s3Impl cardGt P P' (half_pos c0)
   have : Group.FG (D.subMembership 1) := (Group.fg_iff_subgroup_fg _).2 ((Subgroup.fg_iff _).2 ⟨_, le_antisymm ((Subgroup.closure_le _).2
       (Set.iUnion₂_subset fun _ _ => Set.iUnion₂_subset fun _ _ γ a => (l1 γ).2 a.1)) fun γ a => by_contra fun z => by

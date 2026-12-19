@@ -18,7 +18,7 @@ private lemma algOfSize_4 {τ K : Type} [CommRing K] {y : τ → K} {x : K} {g g
   obtain ⟨H, hH, hb, hz⟩ := hx
   exact ⟨H, hH, boundedDegree_8 h hb, hz⟩
 
-private lemma bLePow_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (b r : ℕ) : b ≤ G^[r] b := by
+private lemma bLePow_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b r : ℕ) : b ≤ G^[r] b := by
   induction r with
   | zero => exact le_rfl
   | succ r ih =>
@@ -27,7 +27,7 @@ private lemma bLePow_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (b r : ℕ)
     have h2 := hG.2 (G^[r] b)
     omega
 
-theorem algOfSizeFoldr {G : ℕ → ℕ} (hG : ValuationCondition G) (hL : SizeCalculus.ModelCondition G) {K : Type} [Field K]
+theorem algOfSizeFoldr {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hL : SizeCalculus.ModelCondition G) {K : Type} [Field K]
     [CharZero K] {n b : ℕ} {τ : Fin n → K} (hτ : AlgebraicIndependent ℚ τ) (hn : n ≤ b)
     (d : Fin n → Derivation ℚ K K)
     (hd : ∀ l j, AlgOfSize b τ (d l (τ j))) {h : K} (hh : AlgOfSize b τ h) (L : List (Fin n)) :

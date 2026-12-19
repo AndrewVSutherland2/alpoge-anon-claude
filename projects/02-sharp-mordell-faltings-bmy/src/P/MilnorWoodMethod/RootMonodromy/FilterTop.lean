@@ -70,7 +70,7 @@ theorem filterInProof_2 : BirationalData where
   curvesCondition_9 := analyticAtInProof_40
   filterTop_4 := factorialHgood
 
-theorem fieldEqCorollaries : CurvesImpl := by
+theorem fieldEqCorollaries : RootMonodromyInputs := by
   have orderFilter := TranspositionSystemsProof.orderFilter
   have nestedInProof_7 := Order.filterInProof_2.nestedInProof_7
   have normalFormInProof := Order.filterInProof_2.normalFormInProof

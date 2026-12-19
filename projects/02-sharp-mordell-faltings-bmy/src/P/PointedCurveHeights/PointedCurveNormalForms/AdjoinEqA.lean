@@ -6,9 +6,9 @@ noncomputable section
 open scoped LaurentSeries
 open Classical Polynomial
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms.MetricBallTheory.SubalgebraOrderCondition.SubModEqZeroOfModEqSingleZeroMulEqTheory
-open Arithmetic.MilnorWood.GenusImpl
-open Arithmetic.MilnorWood.GenusImpl.NormalForms.MetricBallTheory.SubalgebraOrderCondition.OrderMulOrderLeOfCoeffNeZeroTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.MetricBallTheory.SubalgebraOrderCondition.SubModEqZeroOfModEqSingleZeroMulEqTheory
+open Arithmetic.MilnorWood.PointedCurveNormalForms
+open Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.MetricBallTheory.SubalgebraOrderCondition.OrderMulOrderLeOfCoeffNeZeroTheory
 
 variable {K : Type} [Field K]
 
@@ -210,4 +210,4 @@ theorem adjoinEqA_2 {A : Subalgebra K K⸨X⸩} (hA : ∀ f ∈ A, f.order ≤ 0
   let basis := Module.Basis.mk hli hspImpl
   exact ⟨Module.Finite.of_basis basis, by rw [Module.finrank_eq_card_basis basis, Fintype.card_fin]⟩
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms.MetricBallTheory.SubalgebraOrderCondition.SubModEqZeroOfModEqSingleZeroMulEqTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.MetricBallTheory.SubalgebraOrderCondition.SubModEqZeroOfModEqSingleZeroMulEqTheory

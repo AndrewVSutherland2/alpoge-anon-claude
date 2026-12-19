@@ -4,7 +4,7 @@ noncomputable section
 
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms
 
 private theorem arithmeticGenusEq_2 {R R' R'' : Type} [CommRing R] [CommRing R'] [CommRing R''] {g : ℕ} (C : MvPolynomialPolynomialConstBallData R g)
     (ρ : R →+* R') (σ : R' →+* R'') : (C.map ρ).map σ = C.map (σ.comp ρ) := by
@@ -104,4 +104,4 @@ theorem isAdmissibleGenus : OrderOneCentersIsolatedCondition_3 := by
     exact ((hSLImpl L g (C.map (ρ.comp (algebraMap R R'))) hg (isUnitSmall_2 (ρ.comp (algebraMap R R')) finsuppSingle_53) (hvalImpl L _)).1 S (ρ ∘ z) _
       h1).2.1 D' hD'.1
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms

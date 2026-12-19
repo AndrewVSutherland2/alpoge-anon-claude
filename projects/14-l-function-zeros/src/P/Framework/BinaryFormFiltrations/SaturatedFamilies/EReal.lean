@@ -48,16 +48,16 @@ theorem eRealSubmonoidEnd_2 : L2Filtration.DegERealBotData (eReal_5 : submonoidE
     exact (continuous_neg.comp continuous_coe_ennreal_ereal).comp_lowerSemicontinuous_antitone rankBound_2
       fun a b h => EReal.neg_le_neg_iff.2 (EReal.coe_ennreal_le_coe_ennreal_iff.2 h)
 
-theorem eRealSubmonoidEnd : L2Filtration.DegMatrixCondition (eReal_5 : submonoidEnd_2 Λ M → EReal) 0 := by
+theorem eRealSubmonoidEnd : L2Filtration.IsSupportingFiltration (eReal_5 : submonoidEnd_2 Λ M → EReal) 0 := by
   refine ⟨fun S => by simp [eReal_5, EReal.coe_ennreal_nonneg], fun a => ?_⟩
   rw [L2Filtration.stepEqBot]
   split_ifs <;> simp [eReal_5, submonoidEndEqZero_2, botIdentity_7]
 
-theorem integrableEqStep_3 (ξ : submonoidEnd Λ M) : L2Filtration.polynomialMvPolynomial_2 eReal_5 0 ξ = ξ.matrixInProof_16 := by
-  simp [L2Filtration.polynomialMvPolynomial_2, submonoidEnd.matrixInProof_16, eReal_5]
+theorem integrableEqStep_3 (ξ : submonoidEnd Λ M) : L2Filtration.integratedDegreeGap eReal_5 0 ξ = ξ.matrixInProof_16 := by
+  simp [L2Filtration.integratedDegreeGap, submonoidEnd.matrixInProof_16, eReal_5]
 
 theorem lowerSemicontinuousMatrix : LowerSemicontinuous (submonoidEnd.matrixInProof_16 : submonoidEnd Λ M → ℝ≥0∞) := by
-  have e : L2Filtration.polynomialMvPolynomial_2 (eReal_5 (Λ := Λ) (M := M)) 0 = submonoidEnd.matrixInProof_16 := funext integrableEqStep_3
+  have e : L2Filtration.integratedDegreeGap (eReal_5 (Λ := Λ) (M := M)) 0 = submonoidEnd.matrixInProof_16 := funext integrableEqStep_3
   exact e ▸ eRealSubmonoidEnd.lowerSemicontinuousDeg eRealSubmonoidEnd_2
 
 theorem stepDistinct_3 {ξ : submonoidEnd Λ M} (fin : (range ξ.step).Finite) (h : ξ.MatrixSubmonoidEndCondition) (a : ℝ) : (ξ.step a).ringHomEqSupport ≠ ∞ := by
@@ -78,23 +78,23 @@ theorem matrixEqENNReal {ξ : submonoidEnd Λ M} (fin : (range ξ.step).Finite) 
 
 theorem rangeStrictBound_3 {ξ : submonoidEnd Λ M} (h : ξ.MatrixSubmonoidEndCondition) {ε : ℝ} (hε : 0 < ε) : ∃ y : submonoidEnd Λ M,
     (range y.step).Finite ∧ (∀ a, (y.step a).ringHomEqSupport ≠ ∞) ∧ dist ξ y < ε ∧ y.ringHomEqSupport ≤ ξ.ringHomEqSupport := by
-  obtain ⟨y, fin, -, isOpenMemTarget, le⟩ := eRealSubmonoidEnd.rangeLtDeg eRealSubmonoidEnd_2 ξ hε
+  obtain ⟨y, fin, -, argumentInProof_479, le⟩ := eRealSubmonoidEnd.rangeLtDeg eRealSubmonoidEnd_2 ξ hε
   rw [integrableEqStep_3, integrableEqStep_3] at le
-  exact ⟨y, fin, stepDistinct_3 fin (ne_top_of_le_ne_top h le), isOpenMemTarget, ENNReal.toReal_mono h le⟩
+  exact ⟨y, fin, stepDistinct_3 fin (ne_top_of_le_ne_top h le), argumentInProof_479, ENNReal.toReal_mono h le⟩
 
 theorem existsIsAlgebraicEval (ξ : submonoidEnd Λ M) {ε : ℝ} (hε : 0 < ε) : ∃ y : submonoidEnd Λ M,
     (range y.step).Finite ∧ (∀ a, (y.step a).ringHomEqSupport ≠ ∞) ∧ dist ξ y < ε := by
   have sup : ∀ a b : submonoidEnd_2 Λ M, a.ringHomEqSupport ≠ ∞ → b.ringHomEqSupport ≠ ∞ → (a ⊔ b).ringHomEqSupport ≠ ∞ := fun a b ha hb =>
     ne_top_of_le_ne_top (ENNReal.add_ne_top.2 ⟨ha, hb⟩) (le_self_add.trans (submonoidEnd_2.addBound_63 a b))
-  have isOpenMemTarget : ∀ x : submonoidEnd_2 Λ M, ∀ δ > 0, ∃ b : submonoidEnd_2 Λ M, b.ringHomEqSupport ≠ ∞ ∧ RealValuedLattice.rankDistance x b < δ := fun x δ hδ => by
-    obtain ⟨f, 𝔟, hb, isOpenMemTarget⟩ := x.2 (δ / 2) (half_pos hδ)
+  have argumentInProof_479 : ∀ x : submonoidEnd_2 Λ M, ∀ δ > 0, ∃ b : submonoidEnd_2 Λ M, b.ringHomEqSupport ≠ ∞ ∧ RealValuedLattice.rankDistance x b < δ := fun x δ hδ => by
+    obtain ⟨f, 𝔟, hb, argumentInProof_479⟩ := x.2 (δ / 2) (half_pos hδ)
     refine ⟨submonoidEnd_2.gen Λ f 𝔟 hb, ne_top_of_le_ne_top ENNReal.ofReal_ne_top (submonoidEnd_2.genLeENNReal f 𝔟 hb), ?_⟩
-    exact ((submonoidEnd_2.iffSubBoundMonotone x (submonoidEnd_2.gen Λ f 𝔟 hb) (δ / 2)).2 isOpenMemTarget).trans_lt (half_lt_self hδ)
+    exact ((submonoidEnd_2.iffSubBoundMonotone x (submonoidEnd_2.gen Λ f 𝔟 hb) (δ / 2)).2 argumentInProof_479).trans_lt (half_lt_self hδ)
   have top : (⊤ : submonoidEnd_2 Λ M).ringHomEqSupport ≠ ∞ := by simp [submonoidEndEqZero_2]
   have bot : (⊥ : submonoidEnd_2 Λ M).ringHomEqSupport ≠ ∞ := by simp [botIdentity_7]
   have dense := L2Filtration.denseMembership (𝒟 := {x : submonoidEnd_2 Λ M | x.ringHomEqSupport ≠ ∞}) top bot
     (fun a ha b hb => sup a b ha hb)
-    fun x δ hδ => isOpenMemTarget x δ hδ
+    fun x δ hδ => argumentInProof_479 x δ hδ
   obtain ⟨y, hy, fin, hd⟩ := Metric.dense_iff.1 dense ξ ε hε
   refine ⟨y, fin, hd, ?_⟩
   rw [dist_comm]

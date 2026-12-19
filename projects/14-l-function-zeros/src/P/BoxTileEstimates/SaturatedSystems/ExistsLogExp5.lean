@@ -1,6 +1,6 @@
 module
 public import P.BoxTileEstimates.SaturatedSystems.SysCore
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition2
+public import P.ResidueBoxFamilies.RampProfiles.ExistsCoefficientNetWithTransfer
 public import P.GaloisPrimeEstimates.ScaleParameters.LamCondition
 public import P.BoxTileEstimates.SaturatedSystems.ExistsLogExp6
 public import P.BoxTileEstimates.SaturatedSystems.Order
@@ -12,10 +12,10 @@ public import P.GaloisPrimeEstimates.ScaleParameters.ExistsNeZeroMeasurableCondi
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.FullImpl
+namespace ArtinLSeries.CoreApproximation
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter
 
-theorem existsLogExp_8 (hTS : CoefficientNets.ArtinLSeriesCondition) (hdropHyp : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) : ∃ c₀ : ℕ, ∀ ce : ℕ, c₀ ≤ ce → ∀ A : ℕ, ∃ C c : ℕ,
+theorem existsLogExp_8 (hTS : CoefficientNets.ExistsCoefficientNetWithTransfer) (hdropHyp : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) : ∃ c₀ : ℕ, ∀ ce : ℕ, c₀ ≤ ce → ∀ A : ℕ, ∃ C c : ℕ,
     ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition), ParWidthFactorialBoundTestData c₀ sc g →
     SubringOrderExponentTestData c sc g sc.T → (g.β * sc.T) ^ c ≤ sc.G → ResidueFamilyEstimates.TendstoNhdsCondition sc → sc.G ^ c ≤ sc.ω.Λ → sc.e = (sc.T ^ ce)⁻¹ →
     ∀ (Θ : ℝ) (r k : ℕ), 1 ≤ r → k ≤ r → r ≤ sc.n → (r : ℝ) ≤ Θ → 100 ≤ Θ → Θ ^ c ≤ sc.T →
@@ -26,7 +26,7 @@ theorem existsLogExp_8 (hTS : CoefficientNets.ArtinLSeriesCondition) (hdropHyp :
       (∀ i, f i ≠ 0 → i < g.K ∧ g.tendstoGtElimDistinct i ⊆ Set.Icc (3 * (ϖ : ℝ)) (4 * ϖ)) →
 
       sc.ω.EvalGtNcardCondition (Θ ^ (-(A : ℝ))) fun P =>
-        DistSubmoduleCondition (Θ ^ (-(A : ℝ))) (coreInProof_17 (w := w) sc.n (IsSaturatedImpl.centerInvariantNeNoneIffExists r k (IsSaturatedImpl.polynomialInProof_3 r (r - k) k (rangeInProof_7 g f))) P)
+        DistSubmoduleCondition (Θ ^ (-(A : ℝ))) (coreInProof_17 (w := w) sc.n (ProfileConeEstimates.centerInvariantNeNoneIffExists r k (ProfileConeEstimates.polynomialInProof_3 r (r - k) k (rangeInProof_7 g f))) P)
           (coreInProof sc.n ϖ r 0 g f P) := by
   obtain ⟨countablePolynomial, hP⟩ := RpowNegRpowPosOfPosTheory_2.existsLogExp_5 hTS hdropHyp
   obtain ⟨isAdicCompleteSpan, hO⟩ := HQQHchainTheory.order hTS hdropHyp
@@ -52,4 +52,4 @@ theorem existsLogExp_8 (hTS : CoefficientNets.ArtinLSeriesCondition) (hdropHyp :
   exact hO' w sc g (ParWidthFactorialBoundTestData.mono (le_max_right _ _) hR) (maxInProof_2 _ (le_max_right _ _)) (mG _ (le_max_right _ _)) hT
     (hSubsetAdjoinIdentity_3 _ (le_max_right _ _)) he Θ r k h1 hk hrn realInProof_61 hmarkedImpl (mΘ _ (le_max_right _ _)) logInProof_151 hβ hη ϖ i₀ hK hϖ f hf ht primeInProof_32
 
-end ArtinLSeries.FullImpl
+end ArtinLSeries.CoreApproximation

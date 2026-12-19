@@ -10,21 +10,21 @@ open ArithmeticProofFramework.ResidueGeometry (PrimeFieldClosure VectorModPow st
 
 namespace LamSubmoduleCondition_6
 
-theorem spanInProof_4 {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K} (N : MatrixZModCondition M) {σ : Type} (s : Finset σ)
+theorem spanInProof_4 {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K} (N : OppositeFiltrationPair M) {σ : Type} (s : Finset σ)
     (u : σ → M.F)
-    (hu : ∀ α ∈ s, N.DifferentiableOnIccCondition (u α)) : N.DifferentiableOnIccCondition (ResidueGeometry.boxSum s u) := by
-  have key : ∀ l : List σ, (∀ α ∈ l, N.DifferentiableOnIccCondition (u α)) → N.DifferentiableOnIccCondition ((l.map u).foldr (· ⊞₂ ·) 0) := by
+    (hu : ∀ α ∈ s, N.PairingsCancelOnSteps (u α)) : N.PairingsCancelOnSteps (ResidueGeometry.boxSum s u) := by
+  have key : ∀ l : List σ, (∀ α ∈ l, N.PairingsCancelOnSteps (u α)) → N.PairingsCancelOnSteps ((l.map u).foldr (· ⊞₂ ·) 0) := by
     intro l
     induction l with
-    | nil => exact fun _ => by simpa using N.topInProof.smulStep N.topInProof.constSmul 0
+    | nil => exact fun _ => by simpa using N.isOpposite.smulStep N.isOpposite.constSmul 0
     | cons a l ih =>
       intro hl
-      exact N.topInProof.stepInProof (hl a (List.mem_cons_self ..))
+      exact N.isOpposite.stepInProof (hl a (List.mem_cons_self ..))
           (ih fun b hb => hl b (List.mem_cons_of_mem _ hb))
   exact key _ fun α hα => hu α (Finset.mem_toList.1 hα)
 
 theorem finsuppSingle_23 {p m : ℕ} (a c : ℕ) (i : ℕ) :
-    ConstantHAbcStatementCondition (Finsupp.single a 1) (isHomogeneousMemAlgebraMap (basisVec c : VectorModPow p m) i) := by
+    IsHomogeneous (Finsupp.single a 1) (isHomogeneousMemAlgebraMap (basisVec c : VectorModPow p m) i) := by
   refine le_antisymm (le_trans (le_inf le_rfl ?_)
       (le_iSup (fun d => isHomogeneousMemAlgebraMap (basisVec c : VectorModPow p m) i ⊓ subringInProof_44 p m _ d)
     ((Finsupp.single a 1 : ℕ →₀ ℤ) c))) (iSup_le fun _ => inf_le_left)
@@ -48,7 +48,7 @@ open LamSubmoduleCondition_6 in
 theorem lamSpan : LamSubmoduleCondition_6 := by
   intro p _ _ W _ D S U lam m _ _ ok R A _ _ Z h g l _ _ _ hAevalIdentity_4 a
   refine spanInProof_4 _ _ _ fun k _ => spanInProof_4 _ _ _ fun j _ =>
-      (factorialMatrixMatrix R h g (matrixInProof_57 A l)).topInProof.smulStep ?_ _
+      (factorialMatrixMatrix R h g (matrixInProof_57 A l)).isOpposite.smulStep ?_ _
   have hj : (j : ℕ) + 1 ≤ m + 1 := Nat.succ_le_succ (Nat.lt_succ_iff.1 j.2)
   have e : S.G (gam U) (m + 1) ((j : ℕ) + 1) (Z k) = FiniteMassSubmoduleSystem.mapFiltration _ ((R.hφ.comp (W.rank_act h)) Unit)
       (R.X.act.linearMapIff g (R.X.ζ (isHomogeneousMemAlgebraMap (basisVec (matrixInProof_57 A k)) ((j : ℕ) + 1)))) := by
@@ -77,7 +77,7 @@ namespace LamSubmoduleCondition_5
 
 variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} {D : PrimeDigitModel W}
 
-theorem gamIdentity_24 {S : PrimePowerFiltrationSystem D} {U : Set ℝ} {lam : ℝ≥0} {m : ℕ} (R : LamSubfieldGamLamData S U lam m) (h : subgroupEquiv)
+theorem gamIdentity_24 {S : PrimePowerFiltrationSystem D} {U : Set ℝ} {lam : ℝ≥0} {m : ℕ} (R : LamSubfieldGamLamData S U lam m) (h : mixedRenamingGroup)
     (a : ℕ) :
     (factorialMatrixMatrix R h 1 a).up = h • S.wittVectorLow (gam U) lam (Function.Embedding.refl ℕ)
         (aevalIdentity_2 (basisVec a : VectorModPow p m)) := by
@@ -86,11 +86,11 @@ theorem gamIdentity_24 {S : PrimePowerFiltrationSystem D} {U : Set ℝ} {lam : �
   rw [← R.val _ (.inl (Submodule.fg_span_singleton _)), ← SubfieldActSubgroupZModModulesData.aevalIdentityIdentity_2, ← one]
   exact L2Filtration.ext (funext fun _ => rfl)
 
-theorem gamIdentity_20 {S : PrimePowerFiltrationSystem D} {U : Set ℝ} {lam : ℝ≥0} {m : ℕ} (R : LamSubfieldGamLamData S U lam m) (h : subgroupEquiv)
+theorem gamIdentity_20 {S : PrimePowerFiltrationSystem D} {U : Set ℝ} {lam : ℝ≥0} {m : ℕ} (R : LamSubfieldGamLamData S U lam m) (h : mixedRenamingGroup)
     (a : ℕ) :
-    (factorialMatrixMatrix R h 1 a).totalDegreeIffEval = h • S.wittVectorLow (gam U) lam (Function.Embedding.refl ℕ)
+    (factorialMatrixMatrix R h 1 a).down = h • S.wittVectorLow (gam U) lam (Function.Embedding.refl ℕ)
         (hyp (1 : stableGLModPow p m) a) := by
-  have one : isHomogeneousInProof (R.X.act.coneStep 1) (R.X.nlImpl a).totalDegreeIffEval = (R.X.nlImpl a).totalDegreeIffEval :=
+  have one : isHomogeneousInProof (R.X.act.coneStep 1) (R.X.nlImpl a).down = (R.X.nlImpl a).down :=
       L2Filtration.ext (funext fun _ => R.X.act.one Unit _)
   rw [← R.val _ (.inr (filterUpwardsEventuallyNeAtTop 1 a)), ← SubfieldActSubgroupZModModulesData.submoduleIdentityPowBoundEq, ← one]
   exact L2Filtration.ext (funext fun _ => rfl)
@@ -112,12 +112,12 @@ theorem subringInvSmulSmul {X : Type} [MulAction ResidueGeometry.mixedRenamingGr
     (hg : ∀ I : Finset MixedAlphabetIndex, SamplePartition.move g.1 (coordinatePartition I) = coordinatePartition (I.image σ) ∧
       SamplePartition.move g.1 (outsidePartition I) = outsidePartition (I.image σ)) :
     ResidueGeometry.RenamingDisjointCondition {σ n} (g • y) := by
-  have hB : (ResidueGeometry.FamElimInrDepNilData.mk g {n}).subringInProof_3 (g • y) := by
+  have hB : (ResidueGeometry.RenamedBlock.mk g {n}).subringInProof_3 (g • y) := by
     show ResidueGeometry.RenamingDisjointCondition {n} (g⁻¹ • g • y)
     rwa [inv_smul_smul]
-  have := (ResidueGeometry.FamElimInrDepNilData.subringIff_2 (B := ⟨g, {n}⟩) (B' := ResidueGeometry.FamElimInrDepNilData.cardLeMul {σ n}) ?_ ?_
+  have := (ResidueGeometry.RenamedBlock.subringIff_2 (B := ⟨g, {n}⟩) (B' := ResidueGeometry.RenamedBlock.ofFinset {σ n}) ?_ ?_
       (g • y)).1 hB
-  · simpa [ResidueGeometry.FamElimInrDepNilData.subringInProof_3, ResidueGeometry.FamElimInrDepNilData.cardLeMul] using this
+  · simpa [ResidueGeometry.RenamedBlock.subringInProof_3, ResidueGeometry.RenamedBlock.ofFinset] using this
   · show SamplePartition.move g.1 (coordinatePartition {n}) = SamplePartition.move (1 : ResidueGeometry.mixedRenamingGroup).1 (coordinatePartition {σ n})
     rw [(hg _).1, Finset.image_singleton]
     rfl
@@ -176,7 +176,7 @@ theorem zModIdeal : LamSubmoduleCondition_5 := by
     show (_, τ (c k)) = _
     rw [hτ]
     rfl
-  obtain ⟨g₀, hg₀, act, atTopAlgebraMap⟩ := renamingEqValuationBound σ
+  obtain ⟨g₀, hg₀, act, argumentInProof_451⟩ := renamingEqValuationBound σ
     (fun n => by show (σ n).1 + 2 = n.1 + 2; rw [keep]) S₀ fix
   let π : ResidueGeometry.mixedRenamingGroup := ⟨g₀, S₀, hg₀⟩
   have hπ : ∀ k, ResidueGeometry.moveVar π (E (c k)) = E (t k) := fun k => by
@@ -229,17 +229,17 @@ theorem zModIdeal : LamSubmoduleCondition_5 := by
       ResidueGeometry.RenamingDisjointCondition {ResidueGeometry.coordIndex (p ^ (m + 1)) (c (.inr b))} y → (g * π) • y = π • y := by
     intro J g hJImpl sub y hy
     rw [mul_smul]
-    refine subringInvSmulSmul hy σ π atTopAlgebraMap g J hJImpl
+    refine subringInvSmulSmul hy σ π argumentInProof_451 g J hJImpl
         (Finset.disjoint_singleton_left.2 fun h => signIdentity b (sub ?_))
     rw [hσ] at h
     exact h
   have up := elimBindLam S ok.pf lam ι m (c (.inr b))
-  have totalDegreeIffEval := (hz p W D S U lam m ι (c (.inr b)) hU hUI ok).2
-  refine MatrixZModCondition.ext ?_ ?_
+  have argumentInProof_518 := (hz p W D S U lam m ι (c (.inr b)) hU hUI ok).2
+  refine OppositeFiltrationPair.ext ?_ ?_
   · rw [gamIdentity_24, gamIdentity_24, move hI Finset.subset_union_left up,
         move hI' Finset.subset_union_right up]
-  · rw [gamIdentity_20, gamIdentity_20, move hI Finset.subset_union_left totalDegreeIffEval,
-        move hI' Finset.subset_union_right totalDegreeIffEval]
+  · rw [gamIdentity_20, gamIdentity_20, move hI Finset.subset_union_left argumentInProof_518,
+        move hI' Finset.subset_union_right argumentInProof_518]
 
 end Arithmetic.AllDegreesForm.ModFibreTransportBotData
 
@@ -400,16 +400,16 @@ theorem moveComapBound : LamZModCondition := by
           lamEqAdd S ok.pf lam _ (isUnitOneDFunLike hv'),
       lamEqAdd S ok.pf lam _ (isUnitOneDFunLike hvImpl),
           (S.eqvReflSubmoduleMatrix ok.pf le_rfl).eqv h _ (lowDependsOn (isUnitOneDFunLike hv')), hform]
-  · change h • isHomogeneousInProof R.hφ (R.X.a g • (R.X.nlImpl (matrixInProof_57 A l)).totalDegreeIffEval) = _
+  · change h • isHomogeneousInProof R.hφ (R.X.a g • (R.X.nlImpl (matrixInProof_57 A l)).down) = _
     have hneg : h • ResidueGeometry.negCoordinateFiltration W {elimBind p m (Function.Embedding.refl ℕ) (matrixInProof_57 A l)} =
         ResidueGeometry.negCoordinateFiltration W {elimBind p m ι (i l)} := by
-      have e := ResidueGeometry.FamElimInrDepNilData.subIdentityBackEq (W := W)
+      have e := ResidueGeometry.RenamedBlock.subIdentityBackEq (W := W)
           (B := ⟨h, {elimBind p m (Function.Embedding.refl ℕ) (matrixInProof_57 A l)}⟩)
-        (B' := ResidueGeometry.FamElimInrDepNilData.cardLeMul {elimBind p m ι (i l)}) (by
+        (B' := ResidueGeometry.RenamedBlock.ofFinset {elimBind p m ι (i l)}) (by
           show SamplePartition.move h₀ (outsidePartition _) = SamplePartition.move (1 : Equiv.Perm MixedSampleSpace) (outsidePartition _)
           rw [(homogeneousComponentMemMove _).2, Finset.image_singleton, SamplePartition.tagIdentity_3]
           exact congrArg (fun n => outsidePartition ({n} : Finset MixedAlphabetIndex)) (hMatrixEqPow l))
-      simpa [ResidueGeometry.FamElimInrDepNilData.existsCharZeroIsAlgClosed, ResidueGeometry.FamElimInrDepNilData.cardLeMul] using e
+      simpa [ResidueGeometry.RenamedBlock.smulNegCoordinateFiltration, ResidueGeometry.RenamedBlock.ofFinset] using e
     rw [SubfieldActSubgroupZModModulesData.submoduleIdentityPowBoundEq, R.X.zModSubfieldEq g (.inr (filterUpwardsEventuallyNeAtTop 1 _)), submoduleMemMapEq_2,
         R.val _ (.inr (filterUpwardsEventuallyNeAtTop 1 _)),
       (hz p W D S U lam m (Function.Embedding.refl ℕ) (matrixInProof_57 A l) hU hI ok).1,

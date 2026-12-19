@@ -31,7 +31,7 @@ theorem smulContLe {M' : FiniteMassSubmoduleSystem.{0} K} (d : FiniteMassSubmodu
 theorem onePointLab {n n' : OneCoordFiltration M} (hn : L2Filtration.IsOpposite n n') (hk : ∀ v ∈ N, L2Filtration.PairingsCancelOnSteps n n' (z v)) :
     L2Filtration.PairingsCancelOnSteps n n' (frobeniusLimit p N z s) :=
   have comapBoundZeroLeOneLe := hn.supClosedInclusion
-  stepMembership_4 p N (𝒟 := {S | L2Filtration.PairingsCancelAt n n' S}) comapBoundZeroLeOneLe.2.1 comapBoundZeroLeOneLe.1 comapBoundZeroLeOneLe.2.2.2.2 (wordSubmoduleSystem n n' hn) hk s
+  stepMembership_4 p N (𝒟 := {S | L2Filtration.PairingsCancelAt n n' S}) comapBoundZeroLeOneLe.2.1 comapBoundZeroLeOneLe.1 comapBoundZeroLeOneLe.2.2.2.2 (pairingsCancelOnSteps_saturatedFiltration n n' hn) hk s
 private theorem labIdentity_22 {n n' : OneCoordFiltration M} (hn : L2Filtration.IsOpposite n n') (hk : ∀ v ∈ N, L2Filtration.PairingsCancelOnSteps n n' (z v)) (f : ℕ)
     (m : OnePoint K → ℕ) :
     frobeniusLimit p N (fun v => lab p f (z v) ⊞₂ (m v / p ^ f : ℝ≥0) • lab p f n) s =
@@ -71,12 +71,12 @@ theorem tendstoNhdsUniqueHEGt {𝒰 𝒰' : Set (OneCoordSub M)} (h : Indep 𝒰
   obtain ⟨E', hEImpl⟩ := labGt p N f z'
   obtain ⟨E'', hE''⟩ := existsInjInjective p N f (y := fun v => lab p f (z v) ⊞₂ lab p f (z' v)) fun v _ =>
     ⟨_, by rw [boxIdentity]; exact (labGe p f _).box (labGe p f _)⟩
-  have uniformMordellCountSharpEqRoot : ∀ {𝒱 : Set (OneCoordSub M)} {y : OneCoordFiltration M}, (∀ a, SubmoduleSystem.GeneratedBy 𝒱 Unit (y.step a)) →
+  have argumentInProof_166 : ∀ {𝒱 : Set (OneCoordSub M)} {y : OneCoordFiltration M}, (∀ a, SubmoduleSystem.GeneratedBy 𝒱 Unit (y.step a)) →
       ∀ a, SubmoduleSystem.GeneratedBy 𝒱 Unit (((p : ℝ≥0) ^ f • lab p f y).step a) := fun hy a => by
     rw [L2Filtration.stepBoundInProof (algebraMapNeZero_3 p _)]
     exact labMembership p (𝒟 := {A | SubmoduleSystem.GeneratedBy _ Unit A}) (SubmoduleSystem.GeneratedBy.top _) (.bot _) hy f _
-  have level := BinaryForms.add h E E' E'' (fun v => hE.z v ▸ uniformMordellCountSharpEqRoot (hz _ (algebraMapMemI N v)))
-    (fun v => hEImpl.z v ▸ uniformMordellCountSharpEqRoot (hz' _ (algebraMapMemI N v))) ⟨hEImpl.g.trans hE.g.symm, hE''.g.trans hE.g.symm⟩
+  have level := BinaryForms.add h E E' E'' (fun v => hE.z v ▸ argumentInProof_166 (hz _ (algebraMapMemI N v)))
+    (fun v => hEImpl.z v ▸ argumentInProof_166 (hz' _ (algebraMapMemI N v))) ⟨hEImpl.g.trans hE.g.symm, hE''.g.trans hE.g.symm⟩
     (fun v => by rw [hE''.z, hE.z, hEImpl.z, boxIdentity]) _ (valueNeZero_4 (pNeNatDegree p f s))
   rw [hE.fib, hEImpl.fib, hE''.fib, ← boxIdentity] at level
   exact (xEqY_20 (algebraMapNeZero_3 p _) level).symm

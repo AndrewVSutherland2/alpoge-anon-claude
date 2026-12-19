@@ -33,7 +33,7 @@ theorem condExpMinDiscOrd : NumberFieldHeightOneSpectrum_90 := by
   · simp [condExp, minDiscOrdEqZero hint h]
   by_cases hm : minDiscOrd v W = 0
   · simp [condExp, hm]
-  obtain ⟨W', ⟨⟨C, rfl⟩, hint'⟩, hValueNeZero_15⟩ : minDiscOrd v W ∈
+  obtain ⟨W', ⟨⟨C, rfl⟩, hint'⟩, argumentInProof_429⟩ : minDiscOrd v W ∈
       {n : ℕ | ∃ W', IsModelAt v W W' ∧ ¬ DivAt v W'.Δ (n + 1)} :=
     Nat.sInf_mem (isModelAtDivAt_2 hΔ hint)
   have hc₄ : ¬ DivAt v (C • W).c₄ 1 := by
@@ -43,15 +43,15 @@ theorem condExpMinDiscOrd : NumberFieldHeightOneSpectrum_90 := by
     rw [DivAt, variableChange_c₄, map_mul, map_pow, h, mul_one,
       ← WithZero.log_le_iff_le_exp (pow_ne_zero _ hu), WithZero.log_pow] at hdivImpl
     rw [variableChange_Δ, divAtIffWithZero (mul_ne_zero (pow_ne_zero _ (Units.ne_zero _)) hΔ),
-      map_mul, map_pow, WithZero.log_mul (pow_ne_zero _ hu) hAevalIdentity_24, WithZero.log_pow] at hValueNeZero_15
+      map_mul, map_pow, WithZero.log_mul (pow_ne_zero _ hu) hAevalIdentity_24, WithZero.log_pow] at argumentInProof_429
     have hle : minDiscOrd v W ≤ minDiscOrd v W - 1 := Nat.sInf_le
       ⟨W, ⟨⟨1, (one_smul _ _).symm⟩, hint⟩, by
         rw [divAtIffWithZero hΔ]
-        simp only [nsmul_eq_mul] at hdivImpl hValueNeZero_15
+        simp only [nsmul_eq_mul] at hdivImpl argumentInProof_429
         omega⟩
     omega
   have hex : ∃ W', IsModelAt v W W' ∧ ¬ DivAt v W'.Δ (minDiscOrd v W + 1) ∧ ¬ DivAt v W'.c₄ 1 :=
-    ⟨C • W, ⟨⟨C, rfl⟩, hint'⟩, hValueNeZero_15, hc₄⟩
+    ⟨C • W, ⟨⟨C, rfl⟩, hint'⟩, argumentInProof_429, hc₄⟩
   simp [condExp, hm, hex]
 
 end Corollaries.WeierstrassCurveBaseChangeTheory

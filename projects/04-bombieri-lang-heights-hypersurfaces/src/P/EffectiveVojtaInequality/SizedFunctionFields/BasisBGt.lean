@@ -11,10 +11,10 @@ open Fintype (card)
 section Bounds
 variable {G : ℕ → ℕ}
 
-private theorem mulLePow_3 (hG : ValuationCondition G) (b : ℕ) : b ≤ G b :=
+private theorem mulLePow_3 (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b :=
   (Nat.le_add_right b 2).trans ((Nat.le_self_pow (by omega) _).trans (hG.2 b))
 
-private theorem powBoundInProof_6 (hG : ValuationCondition G) {i j b b' : ℕ} (hij : i ≤ j) (hb : b ≤ b') :
+private theorem powBoundInProof_6 (hG : IsGrowthFunction G) {i j b b' : ℕ} (hij : i ≤ j) (hb : b ≤ b') :
     G^[i] b ≤ G^[j] b' :=
   (hG.1.iterate i hb).trans (Function.monotone_iterate_of_id_le (mulLePow_3 hG) hij b')
 
@@ -22,16 +22,16 @@ private theorem powBoundInProof_95 {G' : ℕ → ℕ} (h : Lift G G') {k : ℕ} 
     G^[k] b ≤ G' b :=
   (powBoundInProof_6 h.1 hk le_rfl).trans (h.2 b)
 
-private theorem addLeMul_2 (hG : ValuationCondition G) {x y m : ℕ} (hx : x ≤ m) (hy : y ≤ m) :
+private theorem addLeMul_2 (hG : IsGrowthFunction G) {x y m : ℕ} (hx : x ≤ m) (hy : y ≤ m) :
     x + y ≤ G m := by
   have : x + y ≤ (m + 2) ^ 2 := by nlinarith
   exact this.trans ((Nat.pow_le_pow_right (by omega) (by omega)).trans (hG.2 m))
 
-private theorem addBound_639 (hG : ValuationCondition G) (g : ℕ) : g * g + g ≤ G g := by
+private theorem addBound_639 (hG : IsGrowthFunction G) (g : ℕ) : g * g + g ≤ G g := by
   have : g * g + g ≤ (g + 2) ^ 2 := by nlinarith
   exact this.trans ((Nat.pow_le_pow_right (by omega) (by omega)).trans (hG.2 g))
 
-private theorem powBoundInProof_1427 (hG : ValuationCondition G) {g a b : ℕ} (ha : a ≤ g) (hb : b ≤ g) :
+private theorem powBoundInProof_1427 (hG : IsGrowthFunction G) {g a b : ℕ} (ha : a ≤ g) (hb : b ≤ g) :
     a + b ^ a ≤ G g := by
   have h1 : b ^ a ≤ (g + 2) ^ g :=
     (Nat.pow_le_pow_left (by omega) a).trans (Nat.pow_le_pow_right (by omega) ha)
@@ -224,7 +224,7 @@ theorem basisBGt : EffectiveFormLiftCondition_4 := by
     c hvImpl hat hContradiction hdisc hc
   classical
   have hG := hL.1
-  obtain ⟨algOfSizeNatAbs, mvPolynomialDistinct, dependent, -, -, -, -, -, norm, -⟩ := bGt
+  obtain ⟨algOfSizeNatAbs, argumentInProof_488, dependent, -, -, -, -, -, norm, -⟩ := bGt
   obtain ⟨X, c', x', T, hT, heightLeFinrank, hspec, hzeroImpl⟩ := fib g σ ν F ρ S x v c hcard hρ hS hvImpl hat
   let E : FieldCharZeroCharZeroQuotData := { K := X.K, τ := S.U ⊕ S.T, y := S.vEqAlgebraicIndependent c' (x' ∘ .inl), indep := heightLeFinrank.indep }
   have hσ : card σ ≤ g := by
@@ -262,9 +262,9 @@ theorem basisBGt : EffectiveFormLiftCondition_4 := by
   have hAevalIdentity_33 : TangentImpl ρ x' v' := hCoordIdentity_2 ▸ tangentGt_3 ι htan
   obtain ⟨-, polynomialAeval_26, hjqImpl⟩ := quot g σ ν X.K ρ x' v' hcard hρ hAevalIdentity_33
   have hAlgOfSizeIdentity_56 : ∀ s l, AlgOfSize (G (G g)) E.y (v' s l) :=
-    fun s l => (mvPolynomialDistinct E (G g) (σ ⊕ ν)).1 x' _ hAlgOfSizeEqSize (polynomialAeval_26 s l)
+    fun s l => (argumentInProof_488 E (G g) (σ ⊕ ν)).1 x' _ hAlgOfSizeEqSize (polynomialAeval_26 s l)
   have hAlgOfSizeIdentity_28 : ∀ I, AlgOfSize (G (G g)) E.y (matrixDet_3 x' v' I) :=
-    fun I => (mvPolynomialDistinct E (G g) (σ ⊕ ν)).1 x' _ hAlgOfSizeEqSize (hjqImpl I)
+    fun I => (argumentInProof_488 E (G g) (σ ⊕ ν)).1 x' _ hAlgOfSizeEqSize (hjqImpl I)
   have hAlgOfSizeIdentity_8 : ∀ l, AlgOfSize (G (G g)) E.y (x' l)⁻¹ :=
     fun l => (algOfSizeNatAbs E (G g) _ _ (hAlgOfSizeEqSize l) (hAlgOfSizeEqSize l)).2.2.2.1
   let B := {I : σ → σ ⊕ ν // matrixDet_3 x' v' I ≠ 0}

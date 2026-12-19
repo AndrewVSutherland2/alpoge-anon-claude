@@ -7,7 +7,7 @@ import P.PadicFrobeniusMethod.SenTheory.Deep
 import P.PadicFrobeniusMethod.SenTheory.ComapAlgebraMap
 import P.PadicFrobeniusMethod.SenTheory.CompletionNormCoe
 import P.PadicFrobeniusMethod.SenTheory.VEqAlgebraicIndependent
-import P.PadicFrobeniusMethod.SenTheory.ProveClosedDistanceConstraints
+import P.PadicFrobeniusMethod.SenTheory.MemOfForallFinsetExistsEqOn
 import P.PadicFrobeniusMethod.SenTheory.AlgMemSingletonSelf
 import P.PadicFrobeniusMethod.SenTheory.Matrix
 import P.PadicFrobeniusMethod.SenTheory.Gen

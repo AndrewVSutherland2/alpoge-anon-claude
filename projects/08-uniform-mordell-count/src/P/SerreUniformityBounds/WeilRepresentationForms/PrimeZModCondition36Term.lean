@@ -86,12 +86,12 @@ lemma zModEqEvalCexp (p : ℕ) [Fact p.Prime] (c : ZMod 48) (τ : ℍ) (a b : ZM
     simp [iteratedPreimage, Ne.symm hx]
   · simp
 
-noncomputable def rootSharpMordellConjecture_2 (c : ZMod 48) (k : ℤ × ℤ) : ℤ × ℤ :=
+noncomputable def residuePairParam (c : ZMod 48) (k : ℤ × ℤ) : ℤ × ℤ :=
   ((c.val : ℤ) + 48 * k.2 + 48 * k.1, (c.val : ℤ) + 48 * k.2)
 
-lemma injectiveInProof_263 (c : ZMod 48) : Function.Injective (rootSharpMordellConjecture_2 c) := by
+lemma injectiveInProof_263 (c : ZMod 48) : Function.Injective (residuePairParam c) := by
   intro k l h
-  simp only [rootSharpMordellConjecture_2, Prod.ext_iff] at h
+  simp only [residuePairParam, Prod.ext_iff] at h
   ext <;> omega
 
 lemma mEqAdd_3 {m : ℤ} {c : ZMod 48} (h : (m : ZMod 48) = c) :
@@ -103,14 +103,14 @@ lemma mEqAdd_3 {m : ℤ} {c : ZMod 48} (h : (m : ZMod 48) = c) :
   exact ⟨s, by push_cast at hs; linarith⟩
 
 lemma supportSubsetRange_4 (p : ℕ) [Fact p.Prime] (c : ZMod 48) (τ : ℍ) (a b : ZMod p) :
-    Function.support (evalCexp_2 p c τ a b) ⊆ Set.range (rootSharpMordellConjecture_2 c) := by
+    Function.support (evalCexp_2 p c τ a b) ⊆ Set.range (residuePairParam c) := by
   intro z hz
   have h : (z.1 : ZMod 48) = c ∧ (z.2 : ZMod 48) = c ∧ (z.1 : ZMod p) - (z.2 : ZMod p) = a := by
     by_contra h
     exact hz (by simp only [evalCexp_2, h, ↓reduceIte])
   obtain ⟨s, hs⟩ := mEqAdd_3 h.1
   obtain ⟨t, ht⟩ := mEqAdd_3 h.2.1
-  exact ⟨(s - t, t), Prod.ext (by simp only [rootSharpMordellConjecture_2]; linarith) (by simp only [rootSharpMordellConjecture_2]; linarith)⟩
+  exact ⟨(s - t, t), Prod.ext (by simp only [residuePairParam]; linarith) (by simp only [residuePairParam]; linarith)⟩
 
 lemma evalGt_17 (p : ℕ) [Fact p.Prime] (c : ZMod 48) (τ : ℍ) (a b : ZMod p) :
     Summable (evalCexp_2 p c τ a b) := by
@@ -131,7 +131,7 @@ lemma zModEqExp_2 (p : ℕ) [Fact p.Prime] (u : ℤ) (b : ZMod p) :
     Complex.exp_int_mul]
 
 lemma evalCexpEqZMod (p : ℕ) [Fact p.Prime] (c : ZMod 48) (τ : ℍ) (a b : ZMod p) (d j : ℤ) :
-    evalCexp_2 p c τ a b (rootSharpMordellConjecture_2 c (d, j)) =
+    evalCexp_2 p c τ a b (residuePairParam c (d, j)) =
       if ((48 * d : ℤ) : ZMod p) = a then
         (exp (-(48 * π * τ.im * d ^ 2 / p)) *
           exp (-(π * τ.im * ((2 * c.val : ℝ) + 48 * d + 96 * j) ^ 2 / (48 * p))) : ℂ) *
@@ -147,7 +147,7 @@ lemma evalCexpEqZMod (p : ℕ) [Fact p.Prime] (c : ZMod 48) (τ : ℍ) (a b : ZM
       = ((48 * d : ℤ) : ZMod p) := by push_cast; ring
   have hu : -((((c.val : ℤ) + 48 * j + 48 * d : ℤ) : ZMod p) + (((c.val : ℤ) + 48 * j : ℤ) : ZMod p))
       = -(((2 * c.val + 48 * d + 96 * j : ℤ)) : ZMod p) := by push_cast; ring
-  simp only [evalCexp_2, rootSharpMordellConjecture_2, h1, h2, h3, true_and]
+  simp only [evalCexp_2, residuePairParam, h1, h2, h3, true_and]
   split_ifs
   · rw [hu, zModEqExp_2, term, term, ← Complex.exp_conj, ← Complex.exp_add,
       ← Complex.exp_add, Complex.ofReal_exp, Complex.ofReal_exp, ← Complex.exp_add,
@@ -173,7 +173,7 @@ theorem zModSummable : PrimeZModCondition_36 := by
   rw [starRingEndInProof_2, Finset.sum_congr rfl fun x _ => starRingEndEqIteratedPreimage p c τ a b x,
     ← Summable.tsum_finsetSum fun x _ => hs x, tsum_congr (zModEqEvalCexp p c τ a b),
     ← (injectiveInProof_263 c).tsum_eq (supportSubsetRange_4 p c τ a b),
-    Summable.tsum_prod (f := fun k => evalCexp_2 p c τ a b (rootSharpMordellConjecture_2 c k)) ((evalGt_17 p c τ a b).comp_injective (injectiveInProof_263 c))]
+    Summable.tsum_prod (f := fun k => evalCexp_2 p c τ a b (residuePairParam c k)) ((evalGt_17 p c τ a b).comp_injective (injectiveInProof_263 c))]
   exact tsum_congr fun d => tsum_congr fun j => evalCexpEqZMod p c τ a b d j
 
 end Arithmetic.Variants.ModularFormHeights

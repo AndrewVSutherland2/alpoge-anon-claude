@@ -133,22 +133,22 @@ private theorem powStrictBound_88 {L' K' Γ : Type} [Field L'] [Field K']
 
 theorem valuationUniformSpace : CharZeroIntermediateFieldCondition_43 := by
   classical
-  intro L' K' _ _ _ _ F O isDiscreteValuationRingComap_4 hfin D hDF differentiableOnEqExp
+  intro L' K' _ _ _ _ F O isDiscreteValuationRingComap_4 hfin D hDF argumentInProof_397
   let v := O.valuation
   let M := UniformSpace.Completion (WithVal v)
   let ι : K' →+* M := UniformSpace.Completion.coeRingHom.comp (WithVal.equiv v).symm.toRingHom
   let isAlgebraicInProof_8 : Algebra K' M := ι.toAlgebra
   let aevalAdjoinSimple : Algebra L' M := (ι.comp (algebraMap L' K')).toAlgebra
-  have towerImpl : @IsScalarTower L' K' M _ isAlgebraicInProof_8.toSMul aevalAdjoinSimple.toSMul :=
+  have argumentInProof_163 : @IsScalarTower L' K' M _ isAlgebraicInProof_8.toSMul aevalAdjoinSimple.toSMul :=
     @IsScalarTower.of_algebraMap_eq L' K' M _ _ _ _ isAlgebraicInProof_8 aevalAdjoinSimple fun _ => rfl
   let _ := aevalAdjoinSimple
   have hValuedIdentity : ∀ x : K', Valued.v (ι x) = v x := fun x => Valued.valuedCompletion_apply _
   obtain ⟨ϖ, hIntermediateFieldIdentity_9, hValueNeZero_16, hOneStrictBound_5, hValuationIdentity_33⟩ := valuationIdentity_241 F O isDiscreteValuationRingComap_4
   have hValued := powStrictBound_88 v F hValueNeZero_16 hOneStrictBound_5 hValuationIdentity_33
-  let A : IntermediateField L' M := F.map (@IsScalarTower.toAlgHom L' K' M _ _ _ _ isAlgebraicInProof_8 aevalAdjoinSimple towerImpl)
+  let A : IntermediateField L' M := F.map (@IsScalarTower.toAlgHom L' K' M _ _ _ _ isAlgebraicInProof_8 aevalAdjoinSimple argumentInProof_163)
   have hAevalEqBy : ∀ a, a ∈ A ↔ ∃ y ∈ F, ι y = a := fun a => IntermediateField.mem_map F
   have hAMembership_3 : ι ϖ ∈ A := (hAevalEqBy _).2 ⟨ϖ, hIntermediateFieldIdentity_9, rfl⟩
-  have hValueNeZero : ι ϖ ≠ 0 := (map_ne_zero ι).2 hValueNeZero_16
+  have argumentInProof_428 : ι ϖ ≠ 0 := (map_ne_zero ι).2 hValueNeZero_16
   have primrecSuccPolynomial : Valued.v (ι ϖ) < 1 := by rw [hValuedIdentity]; exact hOneStrictBound_5
   have hIsUniformInducingValIdentity : ∀ a ∈ A, a ≠ 0 → ∃ n : ℤ, Valued.v a = Valued.v (ι ϖ) ^ n := by
     intro a ha ha0
@@ -203,17 +203,17 @@ theorem valuationUniformSpace : CharZeroIntermediateFieldCondition_43 := by
     rw [hd y hy, hValuedIdentity, hValuedIdentity]
     by_cases hy0 : y = 0
     · rw [hy0, map_zero]
-    · have h1 : v (y⁻¹ * D y) ≤ 1 := (O.valuation_le_one_iff _).2 (differentiableOnEqExp y hy hy0)
+    · have h1 : v (y⁻¹ * D y) ≤ 1 := (O.valuation_le_one_iff _).2 (argumentInProof_397 y hy hy0)
       have h2 : D y = y * (y⁻¹ * D y) := by rw [← mul_assoc, mul_inv_cancel₀ hy0, one_mul]
       rw [h2, map_mul]
       exact mul_le_of_le_one_right' h1
   obtain ⟨derivationInProof_136, hValued_3, hValued_4⟩ :=
     intermediateFieldLeValued A d hdA haddImpl hmul hsmulImpl hbound
-  refine ⟨M, inferInstance, aevalAdjoinSimple, isAlgebraicInProof_8, towerImpl,
+  refine ⟨M, inferInstance, aevalAdjoinSimple, isAlgebraicInProof_8, argumentInProof_163,
     (Valued.v : Valuation M O.ValueGroup).valuationSubring,
     intermediateFieldInProof_71 A, derivationInProof_136, ?_, aLeIntermediateField A, ?_,
-    isDiscreteValuationRingValued A hAMembership_3 hValueNeZero primrecSuccPolynomial hIsUniformInducingValIdentity,
-    henselianLocalRingValued A hAMembership_3 hValueNeZero primrecSuccPolynomial hIsUniformInducingValIdentity hValuedStrictBound, ?_⟩
+    isDiscreteValuationRingValued A hAMembership_3 argumentInProof_428 primrecSuccPolynomial hIsUniformInducingValIdentity,
+    henselianLocalRingValued A hAMembership_3 argumentInProof_428 primrecSuccPolynomial hIsUniformInducingValIdentity hValuedStrictBound, ?_⟩
   · ext x
     rw [ValuationSubring.mem_comap, Valuation.mem_valuationSubring_iff]
     change Valued.v (ι x) ≤ 1 ↔ x ∈ O

@@ -80,8 +80,8 @@ theorem hcposInProof (hX : IsHomogeneousSquarefreeCondition 3 (X 0 * X 1 * (X 0 
   have hLogBound_75 : (C 2 3 (40 * t + 39) : ℝ) * (1 + Real.log (IsOpenIsConnectedCondition (X 0 * X 1 * (X 0 + X 1)))) ≤
       Real.log (maxInProof_14 (a : ℤ) (-(c : ℤ))) := by
     rw [hmax]
-    have h2 : ((arithmeticRoth_52 C t : ℕ) : ℝ) = 2 * (C 2 3 (40 * t + 39) : ℝ) + 8 * t + 10 := by
-      simp [arithmeticRoth_52]
+    have h2 : ((weakAbcConst C t : ℕ) : ℝ) = 2 * (C 2 3 (40 * t + 39) : ℝ) + 8 * t + 10 := by
+      simp [weakAbcConst]
     have ht0Impl : (0 : ℝ) ≤ t := Nat.cast_nonneg _
     nlinarith [mul_le_mul_of_nonneg_left (show 1 + Real.log (IsOpenIsConnectedCondition (X 0 * X 1 * (X 0 + X 1) :
       MvPolynomial (Fin 2) ℤ)) ≤ 2 by linarith) hC0Impl]

@@ -5,7 +5,7 @@ noncomputable section
 namespace Arithmetic.AllDegreesForm.WeightedHomogenization
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial NumberField
 open Arithmetic.modularFormCard (varLocalHeight)
-open Arithmetic.E.ConstantHAbcStatementCondition (ArithmeticCarrier ArithmeticCarrier_3 aevalIff_5 inrInProof mvPolynomialSupport zilberPinkHeightsIdentity traceEqMul mvPolynomialSupport_2)
+open Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget (ArithmeticCarrier ArithmeticCarrier_3 aevalIff_5 inrInProof mvPolynomialSupport varWeight traceEqMul mvPolynomialSupport_2)
 
 namespace SlowSmallTheory
 
@@ -35,8 +35,8 @@ end integersInProof
 section Weights
 variable {ι : Type}
 
-theorem powLePowRightLeTransLe (n k : ℕ) (τ : ι → ℝ) (hτ : ∀ l, 0 ≤ τ l ∧ τ l ≤ 1 / 4) (l : ι) : zilberPinkHeightsIdentity n k τ l ≤ (n + 1) * k ^ 2 := by
-  unfold zilberPinkHeightsIdentity mvPolynomialSupport
+theorem powLePowRightLeTransLe (n k : ℕ) (τ : ι → ℝ) (hτ : ∀ l, 0 ≤ τ l ∧ τ l ≤ 1 / 4) (l : ι) : varWeight n k τ l ≤ (n + 1) * k ^ 2 := by
+  unfold varWeight mvPolynomialSupport
   apply Nat.ceil_le.mpr
   push_cast
   have h1 := (hτ l).2
@@ -193,7 +193,7 @@ end SlowSmallTheory
 
 open SlowSmallTheory in
 theorem leTransUnfold : NumberFieldMvPolynomialCondition_73 := by
-  intro F _ _ ι κ n s k hn hnk AevalIdentitySubmoduleSystem Q' J ρ u τ hJImpl hQ hτ hρ i
+  intro F _ _ ι κ n s k hn hnk argumentInProof_169 Q' J ρ u τ hJImpl hQ hτ hρ i
   have hk : 1 ≤ k := le_trans hn hnk
   have hscImpl : (1 : ℝ) ≤ (mvPolynomialSupport_2 k : ℝ) := by
     unfold mvPolynomialSupport_2
@@ -204,7 +204,7 @@ theorem leTransUnfold : NumberFieldMvPolynomialCondition_73 := by
     have : 1 ≤ k ^ 8 := Nat.one_le_pow _ _ hk
     omega
   rcases i with i | ⟨⟨j, f⟩, a⟩
-  · show TotalDegreeCoeffCondition (traceEqMul k) Q' (mvPolynomialSupport_2 k * J) (mvPolynomialInProof_76 (s := s) (zilberPinkHeightsIdentity n k τ) (supportSup_2 n k τ ρ i) (ρ i))
+  · show TotalDegreeCoeffCondition (traceEqMul k) Q' (mvPolynomialSupport_2 k * J) (mvPolynomialInProof_76 (s := s) (varWeight n k τ) (supportSup_2 n k τ ρ i) (ρ i))
     have hE : supportSup_2 n k τ ρ i ≤ (n + 1) * k ^ 2 * k := by
       unfold supportSup_2
       refine Finset.sup_le fun b hb => ?_
@@ -212,12 +212,12 @@ theorem leTransUnfold : NumberFieldMvPolynomialCondition_73 := by
         (Nat.mul_le_mul_left _ ((le_totalDegree hb).trans (hρ i).1))
     refine ⟨(mvPolynomialInProof_497 _ _ k _ (hρ i).1).trans ?_, fun b => ?_⟩
     · exact (Nat.add_le_add_left hE k).trans (powBoundInProof_170 n k hk hnk)
-    · rcases mvPolynomialInProof_472 (s := s) (zilberPinkHeightsIdentity n k τ) (supportSup_2 n k τ ρ i) (ρ i) b with h | ⟨c, h⟩
+    · rcases mvPolynomialInProof_472 (s := s) (varWeight n k τ) (supportSup_2 n k τ ρ i) (ρ i) b with h | ⟨c, h⟩
       · rw [h, valueEqZero_458 (Or.inl rfl), mul_zero]
         exact hJ'
       · rw [h]
-        have hQc : (Q' : ℝ) ≤ AevalIdentitySubmoduleSystem := by exact_mod_cast (by omega : Q' ≤ AevalIdentitySubmoduleSystem)
-        calc (Q' : ℝ) * varLocalHeight ((ρ i).coeff c) ≤ AevalIdentitySubmoduleSystem * varLocalHeight ((ρ i).coeff c) :=
+        have hQc : (Q' : ℝ) ≤ argumentInProof_169 := by exact_mod_cast (by omega : Q' ≤ argumentInProof_169)
+        calc (Q' : ℝ) * varLocalHeight ((ρ i).coeff c) ≤ argumentInProof_169 * varLocalHeight ((ρ i).coeff c) :=
               mul_le_mul_of_nonneg_right hQc (valueNonneg_84 _)
           _ ≤ J := (hρ i).2 c
           _ ≤ mvPolynomialSupport_2 k * J := le_mul_of_one_le_left hJImpl.le hscImpl

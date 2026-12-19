@@ -1,7 +1,7 @@
 import P.ArithmeticVariants.GrowthSteps.MvPolynomialAlgebraicIndependent
 
 noncomputable section
-namespace Arithmetic.Variants.PointsImpl.HeightTransferCondition_2
+namespace Arithmetic.Variants.GrowthSteps.HeightTransferCondition_2
 open MvPolynomial Arithmetic.V Arithmetic.V.GrowthSteps
 open Arithmetic.V.EffectiveLogDerivatives.TopologicalSpaceENNRealCondition (subst)
 
@@ -43,4 +43,4 @@ theorem polynomialDegreeModByMonicLt : PrimeCharPCondition_27 := by
   rw [convRhsPolynomialEq _ _ _ W P hθ]
   exact valueEqZero_291 _ _ _ _ fun k => derivationEqZero_2 c hT t (hR k)
 
-end Arithmetic.Variants.PointsImpl.HeightTransferCondition_2
+end Arithmetic.Variants.GrowthSteps.HeightTransferCondition_2

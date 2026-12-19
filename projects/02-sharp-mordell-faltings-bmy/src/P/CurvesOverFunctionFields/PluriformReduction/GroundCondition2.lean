@@ -28,9 +28,9 @@ theorem groundCondition_18 : GroundCondition_33 := by
   have hValuePos_28 : C.ν n b 0 = 0 := by simpa using (hon 0).trans_le (Finset.sup_le fun _ _ => (map_zero b.1).le)
   have c0 : ∀ j, c j ≠ 0 := fun j h => by simpa [h, hValuePos_28] using (sumBound_8 hon).1 j
   obtain ⟨u0, ⟨w, hNMembership_2, hw⟩, metricStrictBound⟩ := (submoduleCompletion.spanRange_3.mean L Ω t ht).valuationIdentity_2 C.N b
-  have finsuppStrictBound : w ≠ 0 := fun h => by simp [← hw, h, logLeNatAbs] at u0
+  have argumentInProof_399 : w ≠ 0 := fun h => by simp [← hw, h, logLeNatAbs] at u0
   have ex : ∀ j, ∃ a ∈ C.N.1, a ≠ 0 ∧ b.1 a ≤ b.1 (c j) ∧ ∀ x ∈ C.N.1, b.1 x ≤ b.1 (c j) → b.1 x ≤ b.1 a := fun j => by
-    have a0 := zpow_ne_zero ⌈logLeNatAbs (b.1 (c j)) / b.mvPolynomialIdentity C.N⌉ finsuppStrictBound
+    have a0 := zpow_ne_zero ⌈logLeNatAbs (b.1 (c j)) / b.mvPolynomialIdentity C.N⌉ argumentInProof_399
     refine ⟨_, zpow_mem hNMembership_2 _, a0, ?_, fun x hx h => (eq_or_ne x 0).elim (fun h => by simp [h]) fun x0 => ?_⟩
     · rw [← iffUnfoldNegLeNegIff ((map_ne_zero _).2 (c0 j)) ((map_ne_zero _).2 a0), map_zpow₀, powEqMul_6, hw, ← div_le_iff₀ u0]
       exact Int.le_ceil _

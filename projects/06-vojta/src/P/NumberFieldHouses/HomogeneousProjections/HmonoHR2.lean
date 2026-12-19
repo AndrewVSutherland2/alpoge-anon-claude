@@ -134,7 +134,7 @@ theorem hmonoHR (h0 : MvPolynomialCondition_3) (h2 : IsAlgClosedPrimeCondition_3
     have := (Fact.out : p.Prime).one_lt
     omega
   have hp1 : ((p - 1 : ℕ) : ℤ) = p - 1 := by omega
-  have hValueNeZero_18 : (p : ℤ) ≤ subringIdentity p N := by exact_mod_cast Nat.le_add_right p _
+  have argumentInProof_431 : (p : ℤ) ≤ subringIdentity p N := by exact_mod_cast Nat.le_add_right p _
   have hk : ((k1Impl p N + 2 * a * N : ℕ) : ℤ) = (k1Impl p N : ℤ) + 2 * a * N := by push_cast; ring
   have hN1 : ((N - 1 : ℕ) : ℤ) = (N : ℤ) - 1 := by
     have := hA.N2

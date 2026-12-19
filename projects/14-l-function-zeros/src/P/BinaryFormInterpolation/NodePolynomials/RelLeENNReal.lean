@@ -18,7 +18,7 @@ open scoped ENNReal
 variable {A : ArithmeticGaussianGeometry} {k : ℕ} (F : NodeInjInjectiveNodeData A k)
 
 theorem valueNonneg_36 {𝔟 : SaturatedFamily A.M} (hConstBound : 𝔟.HasFiniteDegree) : 0 ≤ 𝔟.rank := by
-  have h := FiniteMassSubmoduleSystem.valueNonneg_5 (𝔟.supportMemIdeal (1 : Matrix (Fin 2) (Fin 2) ℚ) 1)
+  have h := FiniteMassSubmoduleSystem.valueNonneg_5 (𝔟.truncComap (1 : Matrix (Fin 2) (Fin 2) ℚ) 1)
   rw [SaturatedFamily.mulIdentity_17 𝔟 (by simp) 1] at h
   simpa using h
 
@@ -37,7 +37,7 @@ theorem relLeENNReal_10 (ℓ : Nat.Primes) {𝔟 : SaturatedFamily A.M} (hConstB
   have hg := OfRealSumOfNonnegNodeTheory.detNeZero_34 F m
   have hJpImpl : (A.pl ℓ).T.IsPure (subInProof_130 F ℓ 𝔟 b m) := (A.isPure_and_localRank_eq_rank ℓ _).1
   have hJC : subInProof_130 F ℓ 𝔟 b m ∈ (A.pl ℓ).T.C (Fin b) := hJpImpl.1
-  have hlg : FiniteMassSubmoduleSystem.rank (𝔟.supportMemIdeal (F.E.g m) b) = b * 𝔟.rank := SaturatedFamily.mulIdentity_17 𝔟 hg b
+  have hlg : FiniteMassSubmoduleSystem.rank (𝔟.truncComap (F.E.g m) b) = b * 𝔟.rank := SaturatedFamily.mulIdentity_17 𝔟 hg b
   have hMulIdentity_257 : (A.pl ℓ).T.localRank (subInProof_130 F ℓ 𝔟 b m) = b * 𝔟.rank := by
     rw [← hlg]
     exact (A.isPure_and_localRank_eq_rank ℓ _).2
@@ -52,8 +52,8 @@ theorem relLeENNReal_10 (ℓ : Nat.Primes) {𝔟 : SaturatedFamily A.M} (hConstB
       (subInProof_130 F ℓ 𝔟 b m).map (polyMulMatrix q b b) := by
     rw [← A.subgroupEquivProd ℓ _ hJC c hc, ← hmat, ← SubmoduleSystem.Sub.hIdentity]
     exact SubmoduleSystem.Sub.monoIdentity _ (hstab f')
-  have hX : ((𝔟.supportMemIdeal (F.E.g m) b).map (intMatrixCast ℚ (polyMulMatrix (Polynomial.X : ℤ[X]) b b)) :
-      A.M.Sub (Fin b)) ≤ 𝔟.supportMemIdeal (F.E.g m) b := by
+  have hX : ((𝔟.truncComap (F.E.g m) b).map (intMatrixCast ℚ (polyMulMatrix (Polynomial.X : ℤ[X]) b b)) :
+      A.M.Sub (Fin b)) ≤ 𝔟.truncComap (F.E.g m) b := by
     rw [OfRealSumOfNonnegNodeTheory.matrixIdentity_670]
     exact SaturatedFamily.chartMatrixLe 𝔟 hg _ b
   have h1 := MeasuredSubmoduleSystem.relBound_2 (A.pl ℓ).T.toMeasuredSubmoduleSystem (subInProof_130 F ℓ 𝔟 b m)

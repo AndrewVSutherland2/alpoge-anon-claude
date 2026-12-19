@@ -1,6 +1,6 @@
 module
 public import P.Framework.DyadicCycleBound.SumProductFormulas.NormFlags
-import P.Framework.DyadicCycleBound.SumProductFormulas.ProductSubmodules
+import P.Framework.DyadicCycleBound.SumProductFormulas.Pi
 
 @[expose] public section
 
@@ -35,7 +35,7 @@ private lemma sumIdentity_657 {K Q : Type} [CommRing K] [Fintype Q] {Y : Q → T
 private lemma mulBoundInProof_38 (P : Prop) (w : submoduleInProof_3) : idealEqLog D (adjoinEqTop P * w) = adjoinEqTop P * idealEqLog D w := by
   by_cases hP : P <;> simp [oneIdentity_2, valueEqZero_9, hP]
 
-private lemma subEqSubmoduleSystem (h : FilterExpCondition_2 D i p u m f f' n) (x : X) : SubmoduleCondition_53 D i p (Fin u) m (f x) (f' x) (n x) := by
+private lemma apply_fin (h : FilterExpCondition_2 D i p u m f f' n) (x : X) : SubmoduleCondition_53 D i p (Fin u) m (f x) (f' x) (n x) := by
   obtain ⟨Y, U, _, _, L, I, g, hU, h1, h2, h3, h4, h5⟩ := h x
   refine SubmoduleCondition_53.fin ⟨Y, inferInstance, L, I, g, h1, h2, h3, h4, fun G => ?_⟩ hU
   have hT : SubmoduleConditionCondition_28 (fun t : Y × (U → addMonoidAlgebra) => submoduleCondition_18 t.2) (fun t => L t.1 * ∏ v, g t.1 v (t.2 v)) (n x) (f' x) := by
@@ -85,17 +85,17 @@ lemma inlMemInr {f : J → X → submoduleInProof_3} {f' : J → X → A → sub
   have e : (fun x (a : J → A) (c : Bool) => ∑ j, n j x (a j) c) = fun x a => ∑ j, n j x (a j) := by
     funext x a c; simp [Finset.sum_apply]
   rw [e]
-  exact funextIff (U := J × Fin u) (by simp) fun x => SubmoduleCondition_53.inlMemInr fun j => subEqSubmoduleSystem (h j) x
+  exact funextIff (U := J × Fin u) (by simp) fun x => SubmoduleCondition_53.inlMemInr fun j => apply_fin (h j) x
 lemma comapAlgebraMap (h : FilterExpCondition_2 D i p u m f f' n) (M : X' → B → submoduleInProof_3) (r : X' → B → X) (he : ∀ x b, CoeffSupportCondition 0 i (M x b))
     (hn : ∀ x, ∑ b, idealEqLog D (M x b) ≤ 2 ^ m') : FilterExpCondition_2 D i p u (m' + m) (fun x => ∑ b, M x b * f (r x b))
       (fun x (a : B × A) => M x a.1 * f' (r x a.1) a.2) fun x a => n (r x a.1) a.2 :=
-  funextIff (U := Fin u) (by simp) fun x => SubmoduleCondition_53.comapAlgebraMap (fun b => subEqSubmoduleSystem h (r x b)) (M x) (he x) (hn x)
+  funextIff (U := Fin u) (by simp) fun x => SubmoduleCondition_53.comapAlgebraMap (fun b => apply_fin h (r x b)) (M x) (he x) (hn x)
 theorem rw {frameInProof : Frame} {Z T : Type} [Fintype Z] [Fintype T] {h h' c σ : ℕ} {f : Z × T × T → submoduleInProof_3}
     {f' : Z × T × T → A → submoduleInProof_3} {n} (H : FilterExpCondition_2 frameInProof.D i p u m f f' n) (hF : frameInProof.Flat i (i + 1) h')
     (hc : c + m + u * (p.m + 2) + frameInProof.s ≤ h') (hp : p.SignIdentityWittVectorCondition h' u σ) :
     SubmoduleSpanCondition_3 frameInProof h i 1 c (fun z a b => f (z, a, b))
       fun z a b => ∑ y, adjoinEqTop (∀ c, n (z, a, b) y c ≤ σ) * f' (z, a, b) y := by
-  have hN := fun q => subEqSubmoduleSystem H q
+  have hN := fun q => apply_fin H q
   unfold SubmoduleCondition_53 at hN
   choose Y iY L I g hL hn hg he hG using hN
   refine (SubmoduleSpanCondition_3.powerSeriesExpand (Y := Σ q, Y q) (U := Fin u) hF (fun z a b y => adjoinEqTop (y.1 = (z, a, b)) * L y.1 y.2)

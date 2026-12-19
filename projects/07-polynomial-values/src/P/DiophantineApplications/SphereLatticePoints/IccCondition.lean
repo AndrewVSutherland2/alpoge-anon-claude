@@ -34,7 +34,7 @@ theorem iccConditionGt {N : ℕ} {Q : Finset ℤ} {k : ℕ} (hQ : Q ⊆ Finset.I
     IccCondition_2 N Q ∨ IccCondition_2 N (Q.image fun n => -n) := by
   rcases Q.eq_empty_or_nonempty with h | ⟨x, hx⟩
   · exact Or.inl (Or.inl (by simp [h]))
-  have differentiableOnEqExp : ∀ n ∈ Q, Nat.log 2 n.natAbs ≤ Nat.log 2 N := fun n hn =>
+  have argumentInProof_397 : ∀ n ∈ Q, Nat.log 2 n.natAbs ≤ Nat.log 2 N := fun n hn =>
     Nat.log_mono_right (by have := Finset.mem_Icc.1 (hQ hn); omega)
   have hxNImpl := Finset.mem_Icc.1 (hQ hx)
   by_cases hx0 : x = 0
@@ -45,13 +45,13 @@ theorem iccConditionGt {N : ℕ} {Q : Finset ℤ} {k : ℕ} (hQ : Q ⊆ Finset.I
     split_ifs at h1 h2 <;> omega
   have hxb := logLeNatAbs_3 hx0
   have hAddLeN : 2 ^ Nat.log 2 x.natAbs ≤ N := by omega
-  have hl := differentiableOnEqExp x hx
+  have hl := argumentInProof_397 x hx
   rcases lt_or_gt_of_ne hx0 with hneg | hpos
   · refine Or.inr (Or.inr ⟨Nat.log 2 x.natAbs, hAddLeN, fun m hm => ?_⟩)
     obtain ⟨n, hn, rfl⟩ := Finset.mem_image.1 hm
     have h1 := hk n hn
     have h2 := hk x hx
-    have hl' := differentiableOnEqExp n hn
+    have hl' := argumentInProof_397 n hn
     have hn0Impl : n < 0 ∧ Nat.log 2 n.natAbs = Nat.log 2 x.natAbs := by
       unfold logNatAbs at h1 h2
       split_ifs at h1 h2 <;> omega
@@ -62,7 +62,7 @@ theorem iccConditionGt {N : ℕ} {Q : Finset ℤ} {k : ℕ} (hQ : Q ⊆ Finset.I
   · refine Or.inl (Or.inr ⟨Nat.log 2 x.natAbs, hAddLeN, fun n hn => ?_⟩)
     have h1 := hk n hn
     have h2 := hk x hx
-    have hl' := differentiableOnEqExp n hn
+    have hl' := argumentInProof_397 n hn
     have hn0Impl : 0 < n ∧ Nat.log 2 n.natAbs = Nat.log 2 x.natAbs := by
       unfold logNatAbs at h1 h2
       split_ifs at h1 h2 <;> omega
@@ -158,11 +158,11 @@ theorem halfPosMax (hE : MFourierCondition) (hS : NumberFieldFinrankCondition_10
   have cardBaseChange : ∑ k, arithmeticInProof_128 (P k) a ^ 4 ≤ arithmeticInProof_128 (Finset.Icc (-(N : ℤ)) N) a ^ 4 := by
     rw [← hENNRealGt]
     exact sumBound_154 _ _ fun k _ => Finset.sum_nonneg fun n _ => by positivity
-  have differentiableOnEqExp := hL (ε / 2) hε2 N hN
+  have argumentInProof_397 := hL (ε / 2) hε2 N hN
   have hconst : 14 / (ε / 2 * Real.log 2) = 28 / (ε * Real.log 2) := by
     rw [div_mul_eq_mul_div, div_div_eq_mul_div]
     ring
-  rw [hconst] at differentiableOnEqExp
+  rw [hconst] at argumentInProof_397
   have hNe : (N : ℝ) ^ ε = (N : ℝ) ^ (ε / 2) * (N : ℝ) ^ (ε / 2) := by
     rw [← Real.rpow_add (by exact_mod_cast hN : (0 : ℝ) < N), add_halves]
   calc ∫ t, ‖mFourierInProof (Finset.Icc (-(N : ℤ)) N) a t‖ ^ 8
@@ -175,7 +175,7 @@ theorem halfPosMax (hE : MFourierCondition) (hS : NumberFieldFinrankCondition_10
     _ ≤ ((2 * Nat.log 2 N + 3 : ℕ) : ℝ) ^ 7 * (R * arithmeticInProof_128 (Finset.Icc (-(N : ℤ)) N) a ^ 4) :=
         mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left cardBaseChange hR0Impl) (by positivity)
     _ ≤ (28 / (ε * Real.log 2) + 3) ^ 7 * (N : ℝ) ^ (ε / 2) * (R * arithmeticInProof_128 (Finset.Icc (-(N : ℤ)) N) a ^ 4) :=
-        mul_le_mul_of_nonneg_right differentiableOnEqExp (mul_nonneg hR0Impl (by positivity))
+        mul_le_mul_of_nonneg_right argumentInProof_397 (mul_nonneg hR0Impl (by positivity))
     _ = (28 / (ε * Real.log 2) + 3) ^ 7 * max (C (ε / 2)) 0 * (N : ℝ) ^ ε *
           arithmeticInProof_128 (Finset.Icc (-(N : ℤ)) N) a ^ 4 := by
         rw [hNe, hSubmoduleConditionEqMaxSubmodule]

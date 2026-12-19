@@ -225,7 +225,7 @@ theorem prodIdentity_143 (hP : MvPolynomialMvPolynomialCondition_4) {s m D : ℕ
     simp only [evalCexpMvPolynomial, permInProof_12]
   · rw [ite_eq_right hF, ite_eq_right hF, map_zero]
 
-theorem logHeightMatrix_2 (hL : MatrixSiegelCondition_127) (hS : MvPolynomialTotalDegreeCondition_38) (hP : MvPolynomialMvPolynomialCondition_4)
+theorem logHeightMatrix_2 (hL : ThetaSeriesEvalIsLinear) (hS : MvPolynomialTotalDegreeCondition_38) (hP : MvPolynomialMvPolynomialCondition_4)
     (hC : MatrixMvPolynomialCondition_16)
     {n' D m : ℕ} {τ : Matrix (Fin g) (Fin g) ℂ} (hτ : SiegelImpl τ) {L : Type} [Field L] [NumberField L]
     (i : L →+* ℂ) (H : EvenCarrier g M → Fin g → L) (Λ : Matrix (Fin g) (Fin g) ℂ)

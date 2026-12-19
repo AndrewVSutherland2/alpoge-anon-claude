@@ -114,7 +114,7 @@ theorem hmByC : MinConditionCondition := by
       nlinarith
   obtain ⟨logInProof_23, hLogInProof_9⟩ : ∃ logInProof_23 : ℝ, logInProof_23 = Real.log H := ⟨_, rfl⟩
   rw [← hLogInProof_9] at cardUnionLe_2 hcon
-  unfold arithmeticRoth_10 at cardUnionLe_2
+  unfold vanishingThreshold at cardUnionLe_2
   push_cast at cardUnionLe_2
   rw [← hLogInProof_19] at cardUnionLe_2
   obtain ⟨c, hcd⟩ : ∃ c : ℝ, c = ((k : ℝ) + 1) ^ 2 := ⟨_, rfl⟩
@@ -318,7 +318,7 @@ theorem hmByC : MinConditionCondition := by
       linarith
     have h4 : (2 : ℝ) * J ≤ k * J := mul_le_mul_of_nonneg_right (by exact_mod_cast hk2Impl) hJ0Impl.le
     linarith
-  have hRangeEqSumNonneg : ∑ f : ArithmeticRothCarrier_3 (r ^ 2 + 1), ((elimInProof_48 (r ^ 2 + 1) (n - 1) K (3 * h) t₀ 0 f : ℕ) : ℝ) *
+  have hRangeEqSumNonneg : ∑ f : RadicalSystemFactor (r ^ 2 + 1), ((elimInProof_48 (r ^ 2 + 1) (n - 1) K (3 * h) t₀ 0 f : ℕ) : ℝ) *
       (intLogHeight (eval (elimElimInr r F x y) (mvPolynomialInProof_185 (r ^ 2 + 1) 0 f)) / J) = (K * lieSubalgebraLieSpan + ((t₀ : ℝ) - 2) * G) / J := by
     rw [Fintype.sum_sum_type, Fin.sum_univ_two]
     have hinr : ∀ i : Fin (r ^ 2 + 1), ((elimInProof_48 (r ^ 2 + 1) (n - 1) K (3 * h) t₀ 0 (Sum.inr i) : ℕ) : ℝ) *
@@ -345,12 +345,12 @@ theorem hmByC : MinConditionCondition := by
     simp only [elimInProof_48, Sum.elim_inl, Matrix.cons_val_zero, Matrix.cons_val_one, Nat.cast_zero,
       zero_mul, add_zero]
     ring
-  have hInrMembership : ∑ f : ArithmeticRothCarrier_3 (r ^ 2 + 1), ((elimInProof_48 (r ^ 2 + 1) (n - 1) K (3 * h) t₀ 1 f : ℕ) : ℝ) *
+  have hInrMembership : ∑ f : RadicalSystemFactor (r ^ 2 + 1), ((elimInProof_48 (r ^ 2 + 1) (n - 1) K (3 * h) t₀ 1 f : ℕ) : ℝ) *
       (intLogHeight (eval (elimElimInr r F x y) (mvPolynomialInProof_185 (r ^ 2 + 1) 1 f)) / J) =
       ((3 * h : ℕ) : ℝ) * (intLogHeight x / J) + ((3 * h : ℕ) : ℝ) * (intLogHeight y / J) := by
     rw [Fintype.sum_sum_type, Fin.sum_univ_two]
     simp [elimInProof_48, mvPolynomialInProof_185, elimElimInr]
-  obtain ⟨τ, valuationInProof_91⟩ : ∃ τ : ArithmeticRothCarrier (r ^ 2 + 1) → ℝ, τ = fun l => intLogHeight (elimElimInr r F x y l) / J := ⟨_, rfl⟩
+  obtain ⟨τ, valuationInProof_91⟩ : ∃ τ : RadicalSystemVar (r ^ 2 + 1) → ℝ, τ = fun l => intLogHeight (elimElimInr r F x y l) / J := ⟨_, rfl⟩
   have hMulEqDivMulCancel : ∀ l, τ l * J = intLogHeight (elimElimInr r F x y l) := fun l => by rw [valuationInProof_91, div_mul_cancel₀ _ hJ0Impl.ne']
   have inlInProof_57 : ∀ l, 0 ≤ τ l := fun l => by
     rw [valuationInProof_91]
@@ -366,7 +366,7 @@ theorem hmByC : MinConditionCondition := by
       _ ≤ k := aevalCoeff_5
   obtain ⟨p, hp, hPDvdM, hkp, hvan⟩ := hC J (elimElimInr r F x y) (mvPolynomialInProof_121 F (r ^ 2 + 1)) (mvPolynomialInProof_185 (r ^ 2 + 1))
     (elimInProof_48 (r ^ 2 + 1) (n - 1) K (3 * h) t₀) τ
-    (arithmeticRoth_18 (lam * ((1 + s) * (K + e) - ((t₀ : ℝ) - 1) * ((1 + s) * d - lm / logInProof_23))) (lam * (4 * h * (1 + s))))
+    (gammaSeq (lam * ((1 + s) * (K + e) - ((t₀ : ℝ) - 1) * ((1 + s) * d - lm / logInProof_23))) (lam * (4 * h * (1 + s))))
     (x * y * m * D) (by linarith)
     (fun l => ⟨(hMulEqDivMulCancel l).ge, le_of_mul_le_mul_right (by rw [hMulEqDivMulCancel l]; linarith [hzJ l]) hJ0Impl⟩)
     (fun i => ⟨leTransMulNonneg_3 hF.1 hAddIdentity_47 hPowIdentity_400 hk2Impl hL1Impl (by rw [← hLogInProof_19]; linarith) i,

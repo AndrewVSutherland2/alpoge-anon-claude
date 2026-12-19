@@ -3,27 +3,27 @@ set_option autoImplicit false
 
 namespace ProjectiveVarieties.E.subgroupInProof_7
 variable {K : Type} [Field K] {m p q : ℕ} {π : (Fin m → Fin p) → K} {t : Fin q → Fin p → K} {v : Fin m → Fin p → K}
-  {logLeNatAbs : Fin m → Fin q → K} {w : AbsoluteValue K ℝ}
+  {argumentInProof_481 : Fin m → Fin q → K} {w : AbsoluteValue K ℝ}
 
-theorem ex (h : ∀ i a, v i a = ∑ l, t l a * logLeNatAbs i l) (x : K) :
-    x * singleIdentity_2 π v = ∑ L : Fin m → Fin q, x * singleIdentity_2 π (t ∘ L) * ∏ i, logLeNatAbs i (L i) := by
+theorem ex (h : ∀ i a, v i a = ∑ l, t l a * argumentInProof_481 i l) (x : K) :
+    x * singleIdentity_2 π v = ∑ L : Fin m → Fin q, x * singleIdentity_2 π (t ∘ L) * ∏ i, argumentInProof_481 i (L i) := by
   simp only [singleIdentity_2, h, Finset.prod_univ_sum, Fintype.piFinset_univ, Finset.mul_sum, Finset.sum_mul, Finset.prod_mul_distrib,
     mul_assoc, Function.comp_apply]
   exact Finset.sum_comm
 
-theorem degreeOfEqMinpoly {Λ : ℝ} {L : Fin m → Fin q} (h : ∀ i, w (logLeNatAbs i (L i)) ≤ Λ) : w (∏ i, logLeNatAbs i (L i)) ≤ Λ ^ m := by
+theorem degreeOfEqMinpoly {Λ : ℝ} {L : Fin m → Fin q} (h : ∀ i, w (argumentInProof_481 i (L i)) ≤ Λ) : w (∏ i, argumentInProof_481 i (L i)) ≤ Λ ^ m := by
   rw [map_prod]
   exact (Finset.prod_le_prod₀ (fun _ _ => w.nonneg _) fun i _ => h i).trans_eq (by simp)
 
-theorem valuationBound_14 (h : ∀ i a, v i a = ∑ l, t l a * logLeNatAbs i l) {x : K} {C Λ : ℝ} (b : ∀ L, w (x * singleIdentity_2 π (t ∘ L)) ≤ C)
-    (hl : ∀ i l, w (logLeNatAbs i l) ≤ Λ) : w (x * singleIdentity_2 π v) ≤ (q ^ m : ℕ) * C * Λ ^ m := by
+theorem valuationBound_14 (h : ∀ i a, v i a = ∑ l, t l a * argumentInProof_481 i l) {x : K} {C Λ : ℝ} (b : ∀ L, w (x * singleIdentity_2 π (t ∘ L)) ≤ C)
+    (hl : ∀ i l, w (argumentInProof_481 i l) ≤ Λ) : w (x * singleIdentity_2 π v) ≤ (q ^ m : ℕ) * C * Λ ^ m := by
   rw [ex h]
   refine (w.sum_le _ _).trans ((Finset.sum_le_sum (g := fun _ => C * Λ ^ m) fun L _ => ?_).trans_eq (by simp [mul_assoc]))
   rw [map_mul]
   exact mul_le_mul (b L) (degreeOfEqMinpoly fun i => hl _ _) (w.nonneg _) ((w.nonneg _).trans (b L))
 
-theorem evalEqZero_27 (hw : IsNonarchimedean w) (h : ∀ i a, v i a = ∑ l, t l a * logLeNatAbs i l) {x : K} {Λ : ℝ} (hValueNonneg_39 : 0 ≤ Λ)
-    (b : ∀ L, w (x * singleIdentity_2 π (t ∘ L)) ≤ 1) (hl : ∀ i l, t l = 0 ∨ w (logLeNatAbs i l) ≤ Λ) : w (x * singleIdentity_2 π v) ≤ Λ ^ m := by
+theorem evalEqZero_27 (hw : IsNonarchimedean w) (h : ∀ i a, v i a = ∑ l, t l a * argumentInProof_481 i l) {x : K} {Λ : ℝ} (hValueNonneg_39 : 0 ≤ Λ)
+    (b : ∀ L, w (x * singleIdentity_2 π (t ∘ L)) ≤ 1) (hl : ∀ i l, t l = 0 ∨ w (argumentInProof_481 i l) ≤ Λ) : w (x * singleIdentity_2 π v) ≤ Λ ^ m := by
   have z : w 0 ≤ Λ ^ m := by rw [map_zero]; positivity
   rw [ex h]
   refine Finset.sum_induction _ (fun y => w y ≤ Λ ^ m) (fun a b ha hb => (hw a b).trans (max_le ha hb)) z fun L _ => ?_

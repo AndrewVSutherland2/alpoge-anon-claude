@@ -42,7 +42,7 @@ theorem supIdentity [Algebra.FiniteType ℤ S₀] (hp : p.Prime) (m : (p : S₀)
   have := finite_of_finite_type_of_isJacobsonRing (ZMod p) (S₀ ⧸ 𝔪)
   exact ⟨(IsAlgClosed.lift (R := ZMod p) (S := S₀ ⧸ 𝔪) (M := k)).toRingHom.comp (Ideal.Quotient.mk 𝔪), by
     rw [RingHom.ker_comp_of_injective _ (RingHom.injective _), Ideal.mk_ker]⟩
-theorem zeroMulIsHomogeneousOne (mvPolynomialEval_4 : IsNoetherianRingFiniteTypeCondition) (cmp : IntermediateFieldGeneralType) (algebraizeAlgebraMap : RangeEtaleCondition) (residueEqZero_2 : EtaleValuationSubringCondition) (evalEqFderiv : SubringCharZeroCondition) {n : ℕ} {t : Fin n → S₀} (ez : SubmoduleSubalgebraMonoConditionData t) {ψ : S₀ →+* S₁}
+theorem zeroMulIsHomogeneousOne (mvPolynomialEval_4 : IsNoetherianRingFiniteTypeCondition) (cmp : IntermediateFieldGeneralType) (algebraizeAlgebraMap : RangeEtaleCondition) (residueEqZero_2 : EtaleValuationSubringCondition) (argumentInProof_463 : SubringCharZeroCondition) {n : ℕ} {t : Fin n → S₀} (ez : SubmoduleSubalgebraMonoConditionData t) {ψ : S₀ →+* S₁}
     (etaleLam : ψ.Etale) (hp : p.Prime) (v : valuationSubringInProof p) (PrImpl : ∀ (R : Type) [CommRing R], (S₀ →+* R) → Prop)
     (mp : ∀ (R R' : Type) [CommRing R] [CommRing R'] φ (η : R →+* R'), PrImpl R φ → PrImpl R' (η.comp φ))
     (h : ∀ (k : Type) [Field k] [IsAlgClosed k] (x : S₀ →+* k), ∃ (R : Type) (_ : CommRing R) (φ : S₀ →+* R) (y : R →+* k),
@@ -55,7 +55,7 @@ theorem zeroMulIsHomogeneousOne (mvPolynomialEval_4 : IsNoetherianRingFiniteType
     obtain ⟨R, _, φ, y, a, b, rfl⟩ := h k x
     exact ⟨R, _, φ, a, b, _, RingHom.ker_isPrime y, e⟩
   choose R _ φ piTensorProductInProof hInlIdentity_11 q using this
-  obtain ⟨E, hE⟩ := (evalEqFderiv _ _ R φ piTensorProductInProof).2 ⊥ fun 𝔪 m _ => ⟨⟨𝔪, m⟩, q _⟩
+  obtain ⟨E, hE⟩ := (argumentInProof_463 _ _ R φ piTensorProductInProof).2 ⊥ fun 𝔪 m _ => ⟨⟨𝔪, m⟩, q _⟩
   choose Q _ η η' e1 _ e3Impl _ e5 _ using fun b => algebraizeAlgebraMap S₀ (R b) S₁ (φ b) ψ
   choose F f1 f2 using fun b => cmp _ _ _ (((mvPolynomialEval_4 _ _ t ez).2.2.2.1 _ _).1.2 (etaleInProof_3 (piTensorProductInProof b) (e3Impl b etaleLam))) p (.inr hp)
   refine ⟨Σ b : E, F b, inferInstance, fun z => Localization.Away z.2.1, inferInstance, fun z => (algebraMap (Q z.1) _).comp (η' z.1),
@@ -73,7 +73,7 @@ end
 variable (A : W.FinFiniteDimensionalAlgebraicData H N)
 include A
 theorem existsMatrixTrace (mvPolynomialEval_4 : IsNoetherianRingFiniteTypeCondition) {R : Type} [CommRing R] (δ : W.CardSubMembershipCondition v M R) (e : j = δ.j) : ∃ φ : W.S j →+* R, φ.Etale ∧
-    (∀ b, φ b = δ.φ ⟨b.1, e ▸ b.2⟩) ∧ ∀ x y, δ.RelativeInequalityAt x y → W.Pt y (comapIffValuation_3 v (RingHom.comp x φ)) := by
+    (∀ b, φ b = δ.φ ⟨b.1, e ▸ b.2⟩) ∧ ∀ x y, δ.IsEvalAt x y → W.Pt y (comapIffValuation_3 v (RingHom.comp x φ)) := by
   subst e
   exact ⟨δ.φ, (etaleIff A mvPolynomialEval_4 _).1 δ.grImpl.1, fun _ => rfl, fun _ _ h => h.finrankBound δ.mulMemToSubmodule.le⟩
 variable (P : W.PrimeSubgroupEquivEtaleLamToData N v)

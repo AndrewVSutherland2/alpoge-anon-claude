@@ -55,7 +55,7 @@ theorem algebraMapXSubCNeZero : SubalgebraConditionCondition_19 := by
   obtain ⟨-, hordImpl, hMatrixBound⟩ := hA
   have hexact := cells.rootIff.extensionsInProof F g A
   obtain ⟨C, hC, -, hring⟩ := hexact.1 hordImpl hMatrixBound
-  have hmonImpl : GenusImpl.CoeffCondition_2 (2 * g + 1) (C.f (2 * g + 1)) :=
+  have hmonImpl : PointedCurveNormalForms.CoeffCondition_2 (2 * g + 1) (C.f (2 * g + 1)) :=
     (cells.rootIff.genusInProof F g C hC).2.1 _ (by omega)
   have hmem : C.f (2 * g + 1) ∈ A := hring ▸ Algebra.subset_adjoin ⟨_, rfl⟩
   obtain ⟨hfin, -⟩ := (hexact.2 C hC hring).2.2 (2 * g + 1) ⟨_, hmem⟩ hmonImpl (by omega)

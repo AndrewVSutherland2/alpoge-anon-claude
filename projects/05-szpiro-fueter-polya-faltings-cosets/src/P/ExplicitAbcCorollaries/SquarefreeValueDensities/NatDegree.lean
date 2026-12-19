@@ -76,17 +76,17 @@ private lemma rangeLeLog_17 (f : ℤ[X]) (z X : ℕ) :
     ∑ p ∈ Finset.range (X + 1) with
         ((p : ℕ).Prime ∧ f.eval ((p : ℕ) : ℤ) ≠ 0 ∧
           ∃ l : ℕ, l.Prime ∧ z < l ∧ (l : ℤ) ^ 2 ∣ f.eval ((p : ℕ) : ℤ)), Real.log p ≤
-      heightOneSpectrumValuation_4 f X * Real.log X +
+      largePrimeSquareCount f X * Real.log X +
         ∑ l ∈ Ioc z X with (l.Prime ∧ l ^ 2 ≤ X),
           ∑ x ∈ range (l ^ 2) with ((l ^ 2 : ℕ) : ℤ) ∣ f.eval ((x : ℕ) : ℤ),
             ∑ p ∈ range (X + 1) with
               ((p : ℕ).Prime ∧ ((p : ℕ) : ℤ) ≡ ((x : ℕ) : ℤ) [ZMOD ((l ^ 2 : ℕ) : ℤ)]), Real.log p := by
-  set B := {m ∈ Icc 1 X | EvalPrimeCondition f m} with hB
+  set B := {m ∈ Icc 1 X | HasLargePrimeSquareDivisor f m} with hB
   set L := {l ∈ Ioc z X | l.Prime ∧ l ^ 2 ≤ X} with hL
   set R : ℕ → Finset ℕ := fun l => {x ∈ range (l ^ 2) | ((l ^ 2 : ℕ) : ℤ) ∣ f.eval ((x : ℕ) : ℤ)} with hR
   set P : ℕ → ℕ → Finset ℕ := fun l x => {p ∈ range (X + 1) |
     (p : ℕ).Prime ∧ ((p : ℕ) : ℤ) ≡ ((x : ℕ) : ℤ) [ZMOD ((l ^ 2 : ℕ) : ℤ)]} with hP
-  have differentiableOnEqExp : ∀ p : ℕ, 0 ≤ Real.log p := fun p => Real.log_natCast_nonneg p
+  have argumentInProof_397 : ∀ p : ℕ, 0 ≤ Real.log p := fun p => Real.log_natCast_nonneg p
   have hsub : {p ∈ range (X + 1) | (p : ℕ).Prime ∧ f.eval ((p : ℕ) : ℤ) ≠ 0 ∧
       ∃ l : ℕ, l.Prime ∧ z < l ∧ (l : ℤ) ^ 2 ∣ f.eval ((p : ℕ) : ℤ)} ⊆
       B ∪ L.biUnion (fun l => (R l).biUnion (P l)) := by
@@ -115,10 +115,10 @@ private lemma rangeLeLog_17 (f : ℤ[X]) (z X : ℕ) :
       · simp only [hP, mem_filter, mem_range]
         exact ⟨by omega, hp, hmodImpl.symm⟩
   calc _ ≤ ∑ p ∈ B ∪ L.biUnion (fun l => (R l).biUnion (P l)), Real.log p :=
-        sum_le_sum_of_subset_of_nonneg hsub (fun p _ _ => differentiableOnEqExp p)
+        sum_le_sum_of_subset_of_nonneg hsub (fun p _ _ => argumentInProof_397 p)
     _ ≤ ∑ p ∈ B, Real.log p + ∑ p ∈ L.biUnion (fun l => (R l).biUnion (P l)), Real.log p :=
-        sumBound_69 _ _ _ differentiableOnEqExp
-    _ ≤ heightOneSpectrumValuation_4 f X * Real.log X + ∑ l ∈ L, ∑ x ∈ R l, ∑ p ∈ P l x, Real.log p := by
+        sumBound_69 _ _ _ argumentInProof_397
+    _ ≤ largePrimeSquareCount f X * Real.log X + ∑ l ∈ L, ∑ x ∈ R l, ∑ p ∈ P l x, Real.log p := by
         gcongr ?_ + ?_
         · have h := sum_le_card_nsmul B (fun p : ℕ => Real.log p) (Real.log X) (by
             intro p hp
@@ -126,8 +126,8 @@ private lemma rangeLeLog_17 (f : ℤ[X]) (z X : ℕ) :
             exact Real.log_le_log (by exact_mod_cast hp.1.1) (by exact_mod_cast hp.1.2))
           rw [nsmul_eq_mul] at h
           exact h
-        · exact (biUnionLeSum_2 _ _ _ differentiableOnEqExp).trans
-            (sum_le_sum fun l _ => biUnionLeSum_2 _ _ _ differentiableOnEqExp)
+        · exact (biUnionLeSum_2 _ _ _ argumentInProof_397).trans
+            (sum_le_sum fun l _ => biUnionLeSum_2 _ _ _ argumentInProof_397)
 
 private lemma rangeLeLog_13 (hU : RangePrimeCondition) (f : ℤ[X]) (A l X : ℕ) (hl : l.Prime) (hSumNeZero : l ^ 2 ≤ X)
     (hA : rootCountMod f (l ^ 2) ≤ A) :
@@ -135,16 +135,16 @@ private lemma rangeLeLog_13 (hU : RangePrimeCondition) (f : ℤ[X]) (A l X : ℕ
       ∑ p ∈ range (X + 1) with
         ((p : ℕ).Prime ∧ ((p : ℕ) : ℤ) ≡ ((x : ℕ) : ℤ) [ZMOD ((l ^ 2 : ℕ) : ℤ)]), Real.log p ≤
       (A : ℝ) * (2 * X) * ((4 * Real.log l + 3) / (l : ℝ) ^ 2) := by
-  have hAlgebraMapNeZero : (0 : ℝ) < (l : ℝ) ^ 2 := by have := hl.pos; positivity
+  have argumentInProof_405 : (0 : ℝ) < (l : ℝ) ^ 2 := by have := hl.pos; positivity
   have hPowIdentity_391 : (l : ℝ) ^ 2 ≤ X := by exact_mod_cast hSumNeZero
-  have differentiableOnEqExp : 0 ≤ Real.log l := Real.log_natCast_nonneg l
+  have argumentInProof_397 : 0 ≤ Real.log l := Real.log_natCast_nonneg l
   have e : 2 * Real.log ((l ^ 2 : ℕ) : ℝ) + 3 = 4 * Real.log l + 3 := by
     push_cast
     rw [Real.log_pow]
     push_cast
     ring
   have hq : ((l ^ 2 : ℕ) : ℝ) = (l : ℝ) ^ 2 := by push_cast; ring
-  have h1 : 1 ≤ (X : ℝ) / (l : ℝ) ^ 2 := by rw [le_div_iff₀ hAlgebraMapNeZero]; linarith
+  have h1 : 1 ≤ (X : ℝ) / (l : ℝ) ^ 2 := by rw [le_div_iff₀ argumentInProof_405]; linarith
   have hV0 : 0 ≤ ((X : ℝ) / ((l ^ 2 : ℕ) : ℝ) + 1) * (2 * Real.log ((l ^ 2 : ℕ) : ℝ) + 3) := by
     rw [e, hq]
     have : (0 : ℝ) ≤ 4 * Real.log l + 3 := by linarith
@@ -183,11 +183,11 @@ theorem natDegreeInProof_12 (hU : RangePrimeCondition) (hR : CastRingHomSeparabl
   have hX : (0 : ℝ) ≤ X := Nat.cast_nonneg X
   have hLogEqLogLeLog : 0 ≤ Real.log X := Real.log_natCast_nonneg X
   have hValueNonneg_21 : η ≠ 0 := hη.ne'
-  have hRangeIdentity_22 : (heightOneSpectrumValuation_4 f X : ℝ) * Real.log X ≤ 2 * Cb / η * (X : ℝ) ^ (1 - η / 2) := by
+  have hRangeIdentity_22 : (largePrimeSquareCount f X : ℝ) * Real.log X ≤ 2 * Cb / η * (X : ℝ) ^ (1 - η / 2) := by
     have h0 : 0 ≤ Cb * (X : ℝ) ^ (1 - η) := (Nat.cast_nonneg _).trans (sizesInProof_6 X)
     have h1 := Real.log_le_rpow_div hX (show 0 < η / 2 by linarith)
     have hNeInProof : 1 - η + η / 2 ≠ 0 := (by linarith : (0 : ℝ) < 1 - η + η / 2).ne'
-    calc (heightOneSpectrumValuation_4 f X : ℝ) * Real.log X ≤ Cb * (X : ℝ) ^ (1 - η) * ((X : ℝ) ^ (η / 2) / (η / 2)) :=
+    calc (largePrimeSquareCount f X : ℝ) * Real.log X ≤ Cb * (X : ℝ) ^ (1 - η) * ((X : ℝ) ^ (η / 2) / (η / 2)) :=
           mul_le_mul (sizesInProof_6 X) h1 hLogEqLogLeLog h0
       _ = 2 * Cb / η * ((X : ℝ) ^ (1 - η) * (X : ℝ) ^ (η / 2)) := by field_simp
       _ = 2 * Cb / η * (X : ℝ) ^ (1 - η / 2) := by

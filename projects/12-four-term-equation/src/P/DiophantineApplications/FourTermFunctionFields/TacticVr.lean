@@ -2,7 +2,7 @@ import P.DiophantineApplications.FourTermFunctionFields.EdgeEdge
 
 noncomputable section
 namespace Arithmetic.FourTermFunctionFields
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Arithmetic.LevelSeven
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Arithmetic.LevelSeven
 
 macro "vr" : tactic => `(tactic| (repeat' with_reducible first | assumption | exact one_mem _ | apply add_mem | apply sub_mem | apply neg_mem | apply mul_mem | apply pow_mem | exact ofNat_mem _ _ | exact natCast_mem _ _))
 
@@ -20,25 +20,25 @@ theorem subsemiringDepEqMul {x : F} (h : v x = 1) : x⁻¹ ∈ v.valuationSubrin
   rw [map_inv₀, h, inv_one]
 variable (hvImpl : PlaceImpl K v)
 include hvImpl
-theorem powBoundInProof_53 {g h : F} (g0Impl : g ≠ 0) (h0 : h ≠ 0) : v g ≤ v h ↔ primrecSucc (v h) ≤ primrecSucc (v g) := by
+theorem powBoundInProof_53 {g h : F} (g0Impl : g ≠ 0) (h0 : h ≠ 0) : v g ≤ v h ↔ ord (v h) ≤ ord (v g) := by
   rw [multiplicativeIff (by simpa) (by simpa), hvImpl.1, hvImpl.1]; simp
-theorem primrecSuccIff_2 {g : F} : v g ≤ 1 ↔ 0 ≤ primrecSucc (v g) := by
+theorem primrecSuccIff_2 {g : F} : v g ≤ 1 ↔ 0 ≤ ord (v g) := by
   rcases eq_or_ne g 0 with rfl | n
   · simp [primrecSuccEqZero]
   · simpa [normRightCongrRight] using powBoundInProof_53 hvImpl n one_ne_zero
-theorem oneIdentity_34 {g : F} (g0Impl : g ≠ 0) (h : primrecSucc (v g) = 0) : v g = 1 :=
+theorem oneIdentity_34 {g : F} (g0Impl : g ≠ 0) (h : ord (v g) = 0) : v g = 1 :=
   aEqB_8 (by simpa) one_ne_zero (by rw [hvImpl.1, valueEqZero_15]) (by rw [h, normRightCongrRight])
 theorem algebraMapMemValuationSubring (c : K) : algebraMap K F c ∈ v.valuationSubring := (primrecSuccIff_2 hvImpl).2 (hvImpl.2 c).ge
 theorem valuationSubringMembership_3 (n : ℕ) : (n : F)⁻¹ ∈ v.valuationSubring := by simpa using algebraMapMemValuationSubring hvImpl (n : K)⁻¹
-theorem valuationSubringMembership_4 (h : ∀ g, D g ≠ 0 → (0 ≤ primrecSucc (v g) → 0 ≤ primrecSucc (v (D g))) ∧ -1 ≤ primrecSucc (v (D g)) - primrecSucc (v g)) (c : K) (g : F)
+theorem valuationSubringMembership_4 (h : ∀ g, D g ≠ 0 → (0 ≤ ord (v g) → 0 ≤ ord (v (D g))) ∧ -1 ≤ ord (v (D g)) - ord (v g)) (c : K) (g : F)
     (hg : g ∈ v.valuationSubring) : (c • D) g ∈ v.valuationSubring := by
   rw [Derivation.smul_apply, Algebra.smul_def]
   refine mul_mem (algebraMapMemValuationSubring hvImpl c) ?_
   rcases eq_or_ne (D g) 0 with z | z
   · rw [z]; exact zero_mem _
   · exact (primrecSuccIff_2 hvImpl).2 ((h g z).1 ((primrecSuccIff_2 hvImpl).1 hg))
-variable [CharZero F] {t g : F} (ht : primrecSucc (v t) = 1) (hE : ∀ g ∈ v.valuationSubring, E g ∈ v.valuationSubring) (g0Impl : g ≠ 0)
-  {m : ℕ} (hm : primrecSucc (v g) = m)
+variable [CharZero F] {t g : F} (ht : ord (v t) = 1) (hE : ∀ g ∈ v.valuationSubring, E g ∈ v.valuationSubring) (g0Impl : g ≠ 0)
+  {m : ℕ} (hm : ord (v g) = m)
 include ht hE g0Impl hm
 omit [CharZero F] in
 theorem valuationEqOne_2 : v t < 1 ∧ v g = v t ^ m ∧ (m = 0 → subringIdentity E g ∈ v.valuationSubring) ∧ t * subringIdentity E g ∈ v.valuationSubring ∧

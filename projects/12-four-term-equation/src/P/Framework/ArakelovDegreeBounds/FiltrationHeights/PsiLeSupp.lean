@@ -60,7 +60,7 @@ theorem suppLogLeMul (ha : ∀ i, size ν c i ≤ a) (s : Finset (Fin B)) (hy : 
   have total : ∑ ℓ ∈ ν.supp, dist (ν.n ℓ) L2Point.o * Real.log ℓ ≤ B * a := by
     rw [← Finset.sum_fiberwise ν.supp c]
     exact (Finset.sum_le_card_nsmul .univ (size ν c) a fun i _ => ha i).trans_eq (by simp)
-  have algebraMapIff : ∑ ℓ ∈ ν.supp with c ℓ ∈ s, Real.log ℓ * (A.pl ℓ).b y (ν.n ℓ) ≤
+  have argumentInProof_450 : ∑ ℓ ∈ ν.supp with c ℓ ∈ s, Real.log ℓ * (A.pl ℓ).b y (ν.n ℓ) ≤
       (∑ ℓ ∈ ν.supp, dist (ν.n ℓ) L2Point.o * Real.log ℓ) * radius y.shiftByNegFirstMoment := by
     rw [Finset.sum_mul]
     refine le_trans (Finset.sum_le_sum fun ℓ _ => ?_) (Finset.sum_le_sum_of_subset_of_nonneg
@@ -116,13 +116,13 @@ theorem ptsLeEval [NeZero B] {I : Fin B → Finset MixedAlphabetIndex} (hI : Pai
       mid := fun y hy z hz => by
         obtain ⟨u, hu, le⟩ := distBound_152 d (zMemRange ν c s) hC hδ hΛ.le hr hy hz
         exact ⟨u, hu, by linarith⟩ }
-  obtain ⟨y, hy, max, q, hq, isOpenMemTarget⟩ := univLeCard_6 (X := A.M.F) ⟨0, A.toGaussianGeometry.existsFilter⟩ hI
+  obtain ⟨y, hy, max, q, hq, argumentInProof_479⟩ := univLeCard_6 (X := A.M.F) ⟨0, A.toGaussianGeometry.existsFilter⟩ hI
     ⟨z, hz⟩ (fun g y hy => ⟨hy.1.valuationStrictBound g, actApp_2 g hy.2⟩) psiLeEq hΛ hε a0 matrixInProof_170
     (fun s g hg y hy => memMemFilterEq d ν c fixed Λ s hg hy.1) fun i y _ z _ => univLeDist d ν c ha Λ i y z
   have small : radius y.shiftByNegFirstMoment ≤ dist y.shiftByNegFirstMoment q := by
     have := L2Filtration.distBound_2 (matrixIdentity_7 A) y.shiftByNegFirstMoment q
     rwa [L2Filtration.midEq (matrixIdentity_7 A), A.valueEqZero_97 q hq] at this
-  refine ⟨radius y.shiftByNegFirstMoment, (pow_le_pow_left₀ (valueNonneg _) small 2).trans (by simpa using isOpenMemTarget), ?_⟩
+  refine ⟨radius y.shiftByNegFirstMoment, (pow_le_pow_left₀ (valueNonneg _) small 2).trans (by simpa using argumentInProof_479), ?_⟩
   have := (max z hz).trans (add_le_add (psi_le _ y hy) le_rfl)
   rw [univEqFinrankIdentity, maxLeRange] at this
   linarith

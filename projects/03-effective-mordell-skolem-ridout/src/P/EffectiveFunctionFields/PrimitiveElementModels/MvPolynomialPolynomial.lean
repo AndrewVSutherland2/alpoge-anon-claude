@@ -119,25 +119,25 @@ theorem boundedDegreeFinsuppMembership {N s n : ℕ} (rel : ℕ → MvPolynomial
     calc card B * (2 * s + card B) ≤ s * (2 * s + s) := Nat.mul_le_mul hB' (by omega)
       _ = s * (3 * s) := by ring
 
-theorem cardLePow {G : ℕ → ℕ} (hG : ValuationCondition G) (s : ℕ) :
+theorem cardLePow {G : ℕ → ℕ} (hG : IsGrowthFunction G) (s : ℕ) :
     s + s + 1 + (s + 1 + 2 ^ s * (s + 1) ^ s) ≤ G^[6] s ∧ s * (3 * s) ≤ G^[6] s := by
   have h0 : s ≤ G^[0] s := le_rfl
-  have hs1 : s + 1 ≤ G^[1] s := hG.addLeMax 1 s
-  have hs : s ≤ G^[1] s := hG.bLePow 1 s
-  have hp : (s + 1) ^ s ≤ G^[2] s := hG.derivIdealSheafIterate_pow_le hs1 hs
+  have hs1 : s + 1 ≤ G^[1] s := hG.add_le_iterate 1 s
+  have hs : s ≤ G^[1] s := hG.le_iterate 1 s
+  have hp : (s + 1) ^ s ≤ G^[2] s := hG.pow_le_iterate_succ hs1 hs
   have h2 : 2 ^ s ≤ G^[2] s := hG.up (hG.powLeExp h0) (by norm_num)
-  have hm : 2 ^ s * (s + 1) ^ s ≤ G^[3] s := hG.mulLeMax h2 hp
+  have hm : 2 ^ s * (s + 1) ^ s ≤ G^[3] s := hG.mul_le_iterate_succ h2 hp
   have hEquivIdentity : s + 1 ≤ G^[3] s := hG.up hs1 (by norm_num)
-  have ha : s + 1 + 2 ^ s * (s + 1) ^ s ≤ G^[4] s := hG.add_memInProof hEquivIdentity hm
+  have ha : s + 1 + 2 ^ s * (s + 1) ^ s ≤ G^[4] s := hG.add_le_iterate_succ hEquivIdentity hm
   have hss : s + s + 1 ≤ s + 1 + 2 ^ s * (s + 1) ^ s := by
     have h3 := Nat.lt_two_pow_self (n := s)
     have h4 : 1 ≤ (s + 1) ^ s := Nat.one_le_pow _ _ (by omega)
     nlinarith
-  have hss' : s + s ≤ G^[1] s := hG.add_memInProof h0 h0
-  have h3s : s + s + s ≤ G^[2] s := hG.add_memInProof hss' hs
-  refine ⟨hG.up (hG.add_memInProof (hss.trans ha) ha) (by norm_num), hG.up ?_ (by norm_num : 3 ≤ 6)⟩
+  have hss' : s + s ≤ G^[1] s := hG.add_le_iterate_succ h0 h0
+  have h3s : s + s + s ≤ G^[2] s := hG.add_le_iterate_succ hss' hs
+  refine ⟨hG.up (hG.add_le_iterate_succ (hss.trans ha) ha) (by norm_num), hG.up ?_ (by norm_num : 3 ≤ 6)⟩
   calc s * (3 * s) = s * (s + s + s) := by ring
-    _ ≤ G^[3] s := hG.mulLeMax (hG.up hs (by norm_num)) h3s
+    _ ≤ G^[3] s := hG.mul_le_iterate_succ (hG.up hs (by norm_num)) h3s
 
 theorem sizeValue_2 (hE : CharZeroRelCondition_2) (hS : ValuationConditionMvPolynomial) : CardConditionCondition := by
   intro hminImpl G hG hGGIndepHspanHsize s ρ n ι α β γ K L _ _ _ _ _ _ w θ u v X M hΔ
@@ -166,18 +166,18 @@ theorem sizeValue_2 (hE : CharZeroRelCondition_2) (hS : ValuationConditionMvPoly
   refine ⟨{ res := res, rel := mvPolynomialPolynomial_4 hMulIdentity_186 M.rel, size := ?_, ne_zero := hResultantIdentity, evalEqZero_6 := ?_, smooth := ?_ }⟩
   · refine boundedDegree_103 ?_ valuationSubringInProof_121
     rw [← Function.iterate_add_apply]
-    exact hG.powLeSize (by norm_num) le_rfl
+    exact hG.iterate_mono (by norm_num) le_rfl
   · rintro (_ | i)
     · simp [mvPolynomialPolynomial_4, h0, aevalPolynomial]
     · exact aevalPolynomial M i
   · intro k _ z hz integerInProof_26 relInProof_23
     have hz0Impl : aeval z hMulIdentity_186 = 0 := hz 0
     rw [inrFinsuppMembership_3, map_sub, Fintype.sum_sum_type, Fintype.sum_unique, map_add, sub_add_eq_sub_sub] at hz0Impl
-    have hValueNeZero_15 : aeval z (c (.inr (.inl default)) * finsuppMembership (s := s) M.rel M.base M.Δ (.inr (.inl default))) = 0 := by
+    have argumentInProof_429 : aeval z (c (.inr (.inl default)) * finsuppMembership (s := s) M.rel M.base M.Δ (.inr (.inl default))) = 0 := by
       rw [map_mul]
       simp only [finsuppMembership, aeval_rename]
       rw [integerInProof_26, mul_zero]
-    rw [hValueNeZero_15, sub_zero, sub_eq_zero, aeval_rename] at hz0Impl
+    rw [argumentInProof_429, sub_zero, sub_eq_zero, aeval_rename] at hz0Impl
     rw [hz0Impl] at relInProof_23
     obtain ⟨p, -, hp⟩ := Finset.exists_ne_zero_of_sum_ne_zero (by simpa using relInProof_23)
     have hm := right_ne_zero_of_mul hp

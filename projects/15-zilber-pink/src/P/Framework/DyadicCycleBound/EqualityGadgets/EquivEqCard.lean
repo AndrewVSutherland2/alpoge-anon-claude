@@ -54,7 +54,7 @@ theorem equivEqCard {H G₁ G : Type} [Fintype H] [Fintype G₁] [Fintype G] (D 
     (hR : submoduleResidueField f₁ (card G) β (ld + 1) lam) (c : ℕ) :
     ∃ c', ∀ (𝒜 : SubmoduleFinAttributeCandData) (X X' : Type) [Fintype X] [Fintype X']
     (π : D → Equiv.Perm X) (π' : D → Equiv.Perm X') (ε : X' × H ≃ X) v nR N K (B : ℕ) (Ψ : ℝ),
-    Lift π π' ε v → 𝒜.SubringLamCondition → 𝒜.k < 𝒜.km → RelativeInequalityAtEquivCondition 𝒜.𝓕 𝒜.p (𝒜.P.i₀ + 𝒜.k) fl β ld →
+    Lift π π' ε v → 𝒜.SubringLamCondition → 𝒜.k < 𝒜.km → HasShiftGadgets 𝒜.𝓕 𝒜.p (𝒜.P.i₀ + 𝒜.k) fl β ld →
     GaussianRealDistCondition 𝒜 c nR N (valuationLtOne_3 π) K Ψ → c' * (K + 1) < 𝒜.z →
     card X * card D * Ψ ≤ B ^ 2 → nR ≤ 𝒜.nb → c' * (B + card X) * 𝒜.Γ.logHeightLeFinrank_2 c' ≤ 𝒜.nb →
     ∃ (pm : elimCard G₁ G → H → Equiv.Perm X') (elimCardEquiv : elimCard G₁ G → Equiv.Perm H) (toAffinePoint_50 : ℝ),
@@ -84,7 +84,7 @@ theorem equivEqCard {H G₁ G : Type} [Fintype H] [Fintype G₁] [Fintype G] (D 
   let al := fun o ω (p : (D × Bool) × H) => n p.1.1 (portInProof π' ε v o p) ω
   have hε : ∀ g : X → ℕ, ∑ o, ∑ f, g (ε (o, f)) = ∑ x, g x :=
     fun g => (Fintype.sum_prod_type' _).symm.trans (ε.sum_comp g)
-  have hMonoConditionIdentity_3 := fun k o => MonoCondition.productSubmodules fun f => h3 k (ε (o, f))
+  have hMonoConditionIdentity_3 := fun k o => MonoCondition.pi fun f => h3 k (ε (o, f))
   have hsum : ∀ {Y : Type} [Fintype Y] {g : Y → ℕ}, (∀ i, g i ≤ K) → ∑ i, g i ≤ card Y * K :=
     fun h => by simpa using sum_le_card_nsmul univ _ K fun i _ => h i
   have hHK : card H * K ≤ m * (K + 1) := Nat.mul_le_mul (by omega) (Nat.le_succ K)
@@ -100,7 +100,7 @@ theorem equivEqCard {H G₁ G : Type} [Fintype H] [Fintype G₁] [Fintype G] (D 
   obtain ⟨Λ₁, _, ce, ci, hP⟩ := portGt port hL hMonoConditionIdentity_3
     (fun k o ω => by linarith [hsum fun f => h4 k (ε (o, f)) ω, Nat.zero_le (subalgebraMatrixOfReal * (m * (K + 1)))])
     hB h2
-  have ho₂ := fun o => MonoCondition.productSubmodules fun (p : (D × Bool) × H) => h3 p.1.1 (portInProof π' ε v o p)
+  have ho₂ := fun o => MonoCondition.pi fun (p : (D × Bool) × H) => h3 p.1.1 (portInProof π' ε v o p)
   obtain ⟨Λ₂, _, μ, padicIntDistinct, isUnitComap, hClosureMembership⟩ := submoduleCompletionGt hplImpl ε (al := al) ho₂
     (fun o ω p => (h4 _ _ _).trans (((Nat.le_mul_of_pos_left _ Fintype.card_pos).trans hHK).trans
       (by omega))) (fun o ω => (hCK o ω).trans (by omega)) hO hP

@@ -10,7 +10,7 @@ open Hyperbolic (Space detIdentity)
 
 variable {X : Type} [TopologicalSpace X] {n : ℕ} {U V : SpaceMvPolynomialIsCoveringMapOnData X n} {J : X → ℂ}
 
-theorem spaceNeZero (sh : FderivMvPolynomialCondition) (measureInProof_2 : TopologicalSpaceT2SpaceCondition) (hU : U.MvPolynomialEvalCondition) (h : U.CoeffCondition_4 V J) :
+theorem spaceNeZero (sh : FderivMvPolynomialCondition) (argumentInProof_487 : TopologicalSpaceT2SpaceCondition) (hU : U.MvPolynomialEvalCondition) (h : U.CoeffCondition_4 V J) :
     ∃ N : ℕ → Set X, (∀ k, IsOpen (N k)) ∧ V.Ω ⊆ ⋃ k, N k ∧ ∀ k, ∃ O σ, U.IsOpenDifferentiableOnCondition O σ ∧ MapsTo σ O V.Ω ∧
       InjOn (V.p ∘ σ) O ∧ N k ∩ U.Ω ⊆ σ '' O := by
   have hs := sepSubsetSubset h
@@ -37,7 +37,7 @@ theorem spaceNeZero (sh : FderivMvPolynomialCondition) (measureInProof_2 : Topol
     have : σ ξ = σ ζ := by rw [← (hO hξ).1.2, ← (hO hζ).1.2]; exact congrArg τ hp
     rw [← (hValuationLeOneIffIdentity.2.2 ξ hξ).2, ← (hValuationLeOneIffIdentity.2.2 ζ hζ).2, this]
   choose N hN hxNImpl hO using key
-  have := (measureInProof_2 n X V h.1).1.2.1
+  have := (argumentInProof_487 n X V h.1).1.2.1
   obtain ⟨s, hscImpl, hcov⟩ := TopologicalSpace.countable_cover_nhds (f := fun x : V.Ω => Subtype.val ⁻¹' N x x.2)
     fun x => ((hN x x.2).preimage continuous_subtype_val).mem_nhds (hxNImpl x x.2)
   have hmem : ∀ x : V.Ω, ∃ y ∈ s, x.1 ∈ N y y.2 := fun x => by simpa using hcov.ge (mem_univ x)
@@ -48,9 +48,9 @@ theorem spaceNeZero (sh : FderivMvPolynomialCondition) (measureInProof_2 : Topol
   obtain ⟨k, rfl⟩ := hc.subset hy
   exact mem_iUnion.2 ⟨k, hxy⟩
 
-theorem sumIdentity_245 (measureInProof_2 : TopologicalSpaceT2SpaceCondition) [MeasurableSpace X] [BorelSpace X] (hU : U.MvPolynomialEvalCondition) {g : ℕ → X → ℝ≥0∞}
+theorem sumIdentity_245 (argumentInProof_487 : TopologicalSpaceT2SpaceCondition) [MeasurableSpace X] [BorelSpace X] (hU : U.MvPolynomialEvalCondition) {g : ℕ → X → ℝ≥0∞}
     (hg : ∀ k, Measurable (U.Ω.domRestrict (g k))) : U.eNNRealLeMetric (fun x => ∑' k, g k x) = ∑' k, U.eNNRealLeMetric (g k) := by
-  obtain ⟨μ, -, -, hμ⟩ := (measureInProof_2 n X U hU).1.2.2.2
+  obtain ⟨μ, -, -, hμ⟩ := (argumentInProof_487 n X U hU).1.2.2.2
   rw [(hμ (fun x => ∑' k, g k x) (Measurable.tsum hg)).2]
   simp only [fun k => (hμ _ (hg k)).2]
   exact lintegral_tsum fun k => (hg k).aemeasurable

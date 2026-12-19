@@ -158,14 +158,14 @@ theorem explicitBounds_15 : LiftCondition_222 := by
   obtain ⟨u, hvT, hv0Impl, hFInProof_2⟩ :=
     hT (2 * g + 2) (Fin 2) F ![a, 1 - a] (by simp only [Fintype.card_fin]; omega) (by omega) hx
   have hB1 : 2 * g + 2 ≤ G^[1 + 1] g := by
-    have h1 : g + 1 ≤ G^[1] g := hG.addLeMax 1 g
-    have := hG.add_memInProof h1 h1
+    have h1 : g + 1 ≤ G^[1] g := hG.add_le_iterate 1 g
+    have := hG.add_le_iterate_succ h1 h1
     omega
   have hFInProof : G (2 * g + 2) ≤ G^[1 + 1 + 1] g := hG.powBoundInProof_4 hB1
   have h2g : 2 * g ≤ G^[1 + 1 + 1] g := hG.up (by omega : 2 * g ≤ G^[1 + 1] g) (by norm_num)
-  have hg3 : g ≤ G^[1 + 1 + 1] g := hG.bLePow _ g
-  have hB : 2 * g + G (2 * g + 2) ≤ G' g := Lift.le hGG' (hG.add_memInProof h2g hFInProof) (by norm_num)
-  have hMatrixBound_2 : g * G (2 * g + 2) ≤ G' g := Lift.le hGG' (hG.mulLeMax hg3 hFInProof) (by norm_num)
+  have hg3 : g ≤ G^[1 + 1 + 1] g := hG.le_iterate _ g
+  have hB : 2 * g + G (2 * g + 2) ≤ G' g := Lift.le hGG' (hG.add_le_iterate_succ h2g hFInProof) (by norm_num)
+  have hMatrixBound_2 : g * G (2 * g + 2) ≤ G' g := Lift.le hGG' (hG.mul_le_iterate_succ hg3 hFInProof) (by norm_num)
   have hLogEqLogNatCastNonneg_4 : 0 ≤ ∑ᶠ (w : FinitePlace F) (_ : w a ≠ 1 ∨ w (1 - a) ≠ 1), PairForm.normFinrank w :=
     finsum_nonneg fun w => finsum_nonneg fun _ => Real.log_natCast_nonneg _
   have hD : 0 ≤ Real.log |(discr F : ℝ)| :=

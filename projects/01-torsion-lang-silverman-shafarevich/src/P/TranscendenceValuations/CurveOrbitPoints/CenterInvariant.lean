@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.CurveOrbitPoints.StatementEqProofType
+import P.TranscendenceValuations.CurveOrbitPoints.EqAndLinearReparamOfDvd
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
 
@@ -46,8 +46,8 @@ theorem aevalIdentity_5 [CharZero Ω] (aevalDistinct_2 : SpanAdjoinCondition) (h
     m = m₂ ∧ ∃ M : Matrix (Fin 2) (Fin 2) Ω, M.det ≠ 0 ∧ (∀ t : Fin 2 → Ω, mvPolynomialEqAeval ι₂ t = mvPolynomialEqAeval ι (M *ᵥ t)) ∧
       (∀ t : Fin 2 → Ω, eval t Φ₂.arithmeticEqMvPolynomial = 0 → eval (M *ᵥ t) Φ.arithmeticEqMvPolynomial = 0) ∧ ∃ (M' : Matrix (Fin 2) (Fin 2) Ω) (c : Ω),
         M'.det ≠ 0 ∧ (∀ t : Fin 2 → Ω, mvPolynomialEqAeval ι' t = mvPolynomialEqAeval ι₂' (M' *ᵥ t)) ∧ ∀ t : Fin 2 → Ω, M' *ᵥ Φ.eNNRealIdentity (M *ᵥ t) = c • Φ₂.eNNRealIdentity t := by
-  obtain ⟨rfl, M, hM, e⟩ := statement_eq_proof_type aevalDistinct_2 h₁.pr h₂.pr d
-  obtain ⟨rfl, M', hM', e'⟩ := statement_eq_proof_type aevalDistinct_2 h₂.pderivCMul h₁.pderivCMul (h₂.evalDistinct h₁.pderivCMul.hom.2 fun t => e t ▸ h₁.on _)
+  obtain ⟨rfl, M, hM, e⟩ := eq_and_linear_reparam_of_dvd aevalDistinct_2 h₁.pr h₂.pr d
+  obtain ⟨rfl, M', hM', e'⟩ := eq_and_linear_reparam_of_dvd aevalDistinct_2 h₂.pderivCMul h₁.pderivCMul (h₂.evalDistinct h₁.pderivCMul.hom.2 fun t => e t ▸ h₁.on _)
   obtain ⟨c₁, z₁, a₁⟩ := h₁.app
   obtain ⟨c₂, z₂, a₂⟩ := h₂.app
   obtain ⟨D, D0Impl, hD⟩ := inj h₂.pderivCMul

@@ -1,5 +1,5 @@
 module
-public import P.AbcPolynomialMethod.DerivativeIdealElimination.FactorialConditionCondition
+public import P.AbcPolynomialMethod.DerivativeIdealElimination.PairDep
 public import P.AbcPolynomialMethod.WittCoordinatePolynomials.MvPolynomialIffAeval
 public import P.AbcPolynomialMethod.DerivativeIdealElimination.GrpOver
 public import P.AbcPolynomialMethod.EffectiveSubspaceTheorem.ElimInrDep
@@ -33,52 +33,52 @@ private theorem mulBoundInProof_86 {ι : Type} {K : Type} [Field K] {dep : ι �
   Submodule.mul_le.2 fun m hm x hx => Submodule.mul_mem_mul (hM hm) (hN hx)
 
 private theorem grpOverIdentity_41 {p : ℕ} [Fact p.Prime] {n : ℕ} (K : ℕ) :
-    subfieldInProof_59 p n (grpOver p (arithmeticRoth_2 n) (ResidueGeometry.PrimeFieldClosure p) (X 1) ^ K) =
+    subfieldInProof_59 p n (grpOver p (pairDep n) (ResidueGeometry.PrimeFieldClosure p) (X 1) ^ K) =
       grpOver p (fun _ : Fin 3 => n) (ResidueGeometry.PrimeFieldClosure p) (X 1) ^ K := by
-  have hu : subfieldInProof_59 p n ((aevalIdentity p (arithmeticRoth_2 n) (ResidueGeometry.PrimeFieldClosure p) 1).coeff 0) =
+  have hu : subfieldInProof_59 p n ((aevalIdentity p (pairDep n) (ResidueGeometry.PrimeFieldClosure p) 1).coeff 0) =
       (aevalIdentity p (fun _ : Fin 3 => n) (ResidueGeometry.PrimeFieldClosure p) 1).coeff 0 := by
     have := congrArg (fun w => WittVector.coeff w 0)
       (SigDepTheory.wittVectorEqAevalIdentity (p := p) (K := ResidueGeometry.PrimeFieldClosure p) (φ := Fin.castSucc)
-        (dep := fun _ : Fin 3 => n) (naturalInProof_37 := arithmeticRoth_2 n) (fun _ => rfl) 1)
+        (dep := fun _ : Fin 3 => n) (naturalInProof_37 := pairDep n) (fun _ => rfl) 1)
     simp only [WittVector.map_coeff] at this
     exact this
   rw [map_pow, grpOver, grpOver, aeval_X, aeval_X, map_pow, hu]
 
 theorem grpOverMemSubmodule_5 (hS : PrimeMvPolynomialCondition_60) (h6Impl : PrimeWittVectorCondition_19) (h5 : PrimeWittVectorCondition_18) {p : ℕ} [Fact p.Prime]
     {n d k K g e t₀ ν : ℕ} {κ lam s γ₁ : ℝ} {F : MvPolynomial (Fin 2) ℤ}
-    {α β : Fin d → WittVector p (ResidueGeometry.PrimeFieldClosure p)} {Q : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n)} {τ : Fin 3 → ℝ}
+    {α β : Fin d → WittVector p (ResidueGeometry.PrimeFieldClosure p)} {Q : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n)} {τ : Fin 3 → ℝ}
     (hn : 1 ≤ n) (hd : 1 ≤ d) (hF : F.IsHomogeneous d)
     (depInProof_134 : ∀ j < n, (wittVectorSubfield_2 p n F).coeff j = (∏ i, wittVectorSubfield p n (α i) (β i)).coeff j)
     (hprim : ∀ i, (α i).coeff 0 ≠ 0 ∨ (β i).coeff 0 ≠ 0)
     (hind : ∀ i j, i ≠ j → (α i * β j - α j * β i).coeff 0 ≠ 0)
-    (hQ : Q ∈ submoduleDep_2 p (arithmeticRoth_2 n) (ResidueGeometry.PrimeFieldClosure p) 1 e)
-    (hQMemSubfield : ∀ i, Q ∈ idealDep_2 p (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n) n (wittVectorSubfield p n (α i) (β i)) ν)
+    (hQ : Q ∈ submoduleDep_2 p (pairDep n) (ResidueGeometry.PrimeFieldClosure p) 1 e)
+    (hQMemSubfield : ∀ i, Q ∈ idealDep_2 p (ResidueGeometry.PrimeFieldClosure p) (pairDep n) n (wittVectorSubfield p n (α i) (β i)) ν)
     (hK : (d - 1) * (n + 2) * (t₀ + 1) ≤ K) (hk : K + e ≤ k) (hκ : 0 ≤ κ) (hlam : 0 ≤ lam) (hs : 0 ≤ s)
     (inlInProof_57 : 0 ≤ τ 0) (hAddBound_31 : τ 0 ≤ (1 + s) * lam) (hτ1 : 0 ≤ τ 1) (hAddBound_30 : τ 1 ≤ (1 + s) * lam)
     (hτ2 : 0 ≤ τ 2) (hAddBound_34 : τ 2 ≤ (d * (1 + s) - κ) * lam)
-    (I : ProjectiveVarietiesCondition (arithmeticRoth_2 n)) (hI : (t₀ : ℝ) + asIdealEqP p 1 I ≤ ν) :
+    (I : ProjectiveVarietiesCondition (pairDep n)) (hI : (t₀ : ℝ) + asIdealEqP p 1 I ≤ ν) :
     ∃ P ∈ null p (ResidueGeometry.PrimeFieldClosure p) n k (subfieldInProof_73 p n F) τ
-        (arithmeticRoth_18 (lam * ((1 + s) * (K + e) - κ * ((t₀ : ℝ) - 1))) γ₁) (fun j f => grpOver p _ _ (MvPolynomial.map (Int.castRingHom _) (mvPolynomialInProof_170 j f)) ^ arithmeticRoth_34 K g j f) 1,
-      subfieldInProof_59 p n (grpOver p (arithmeticRoth_2 n) (ResidueGeometry.PrimeFieldClosure p) (X 1) ^ K * D p (ResidueGeometry.PrimeFieldClosure p) I Q) - P ∈
+        (gammaSeq (lam * ((1 + s) * (K + e) - κ * ((t₀ : ℝ) - 1))) γ₁) (fun j f => grpOver p _ _ (MvPolynomial.map (Int.castRingHom _) (mvPolynomialInProof_170 j f)) ^ factorExponents K g j f) 1,
+      subfieldInProof_59 p n (grpOver p (pairDep n) (ResidueGeometry.PrimeFieldClosure p) (X 1) ^ K * D p (ResidueGeometry.PrimeFieldClosure p) I Q) - P ∈
         submoduleInProof_15 p (ResidueGeometry.PrimeFieldClosure p) n (K + e) (subfieldInProof_73 p n F) * submoduleDep p (fun _ : Fin 3 => n) (ResidueGeometry.PrimeFieldClosure p) 1 (K + e) := by
-  have h0 : ∀ l, 1 ≤ arithmeticRoth_2 n l := fun _ => hn
+  have h0 : ∀ l, 1 ≤ pairDep n l := fun _ => hn
   have hDegreeOfIdentity : 0 ≤ asIdealEqP p 1 I := degreeNonneg (fun _ => zero_le_one) I
   have hk' : (K : ℝ) + e ≤ k := by exact_mod_cast hk
   have hK0 : (0 : ℝ) ≤ K := Nat.cast_nonneg K
   have hDl : ∀ i, D p (ResidueGeometry.PrimeFieldClosure p) I Q ∈
-      idealDep_2 p (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n) n (wittVectorSubfield p n (α i) (β i)) (t₀ : ℝ) := by
+      idealDep_2 p (ResidueGeometry.PrimeFieldClosure p) (pairDep n) n (wittVectorSubfield p n (α i) (β i)) (t₀ : ℝ) := by
     intro i
     have := h5 p n (α i) (β i) Q ν ((ν : ℝ) - t₀) I (hQMemSubfield i) (by linarith)
     rwa [sub_sub_cancel] at this
-  have hDe : D p (ResidueGeometry.PrimeFieldClosure p) I Q ∈ submoduleDep_2 p (arithmeticRoth_2 n) (ResidueGeometry.PrimeFieldClosure p) 1 ((e : ℝ) - asIdealEqP p 1 I) :=
+  have hDe : D p (ResidueGeometry.PrimeFieldClosure p) I Q ∈ submoduleDep_2 p (pairDep n) (ResidueGeometry.PrimeFieldClosure p) 1 ((e : ℝ) - asIdealEqP p 1 I) :=
     depMembership_10 I hQ
-  have hA : grpOver p (arithmeticRoth_2 n) (ResidueGeometry.PrimeFieldClosure p) (X 1) ^ K * D p (ResidueGeometry.PrimeFieldClosure p) I Q ∈
-      idealDep_2 p (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n) n (wittVectorSubfield_2 p n F) (t₀ : ℝ) := by
+  have hA : grpOver p (pairDep n) (ResidueGeometry.PrimeFieldClosure p) (X 1) ^ K * D p (ResidueGeometry.PrimeFieldClosure p) I Q ∈
+      idealDep_2 p (ResidueGeometry.PrimeFieldClosure p) (pairDep n) n (wittVectorSubfield_2 p n F) (t₀ : ℝ) := by
     rw [depIdentity_80 depInProof_134]
     have hMulLeOne_2 := h6Impl p n d t₀ α β (D p (ResidueGeometry.PrimeFieldClosure p) I Q) ((e : ℝ) - asIdealEqP p 1 I) hn hd hprim hind hDe hDl
     rw [← Nat.sub_add_cancel hK, pow_add, mul_assoc]
     exact Ideal.mul_mem_left _ _ hMulLeOne_2
-  have hIsIntegralIdentity : grpOver p (arithmeticRoth_2 n) (ResidueGeometry.PrimeFieldClosure p) (X 1) ^ K ∈ submoduleDep_2 p (arithmeticRoth_2 n) (ResidueGeometry.PrimeFieldClosure p) 1 (K : ℝ) := by
+  have hIsIntegralIdentity : grpOver p (pairDep n) (ResidueGeometry.PrimeFieldClosure p) (X 1) ^ K ∈ submoduleDep_2 p (pairDep n) (ResidueGeometry.PrimeFieldClosure p) 1 (K : ℝ) := by
     rw [← map_pow]
     exact grpOverMemSubmoduleDep h0 (isHomogeneous_X_pow _ _)
   have hMatrixNonneg := mulMemDep_3 hIsIntegralIdentity hDe
@@ -103,13 +103,13 @@ theorem grpOverMemSubmodule_5 (hS : PrimeMvPolynomialCondition_60) (h6Impl : Pri
         submoduleDep p (fun _ : Fin 3 => n) (ResidueGeometry.PrimeFieldClosure p) 1 (k : ℝ) := by
     intro M u hu
     rcases hu with rfl | rfl
-    · have h1 : subfieldInProof_59 p n (grpOver p (arithmeticRoth_2 n) (ResidueGeometry.PrimeFieldClosure p) (X 1) ^ K * D p (ResidueGeometry.PrimeFieldClosure p) I Q) ∈
+    · have h1 : subfieldInProof_59 p n (grpOver p (pairDep n) (ResidueGeometry.PrimeFieldClosure p) (X 1) ^ K * D p (ResidueGeometry.PrimeFieldClosure p) I Q) ∈
           (Submodule.span (ResidueGeometry.PrimeFieldClosure p) {grpOver p (fun _ : Fin 3 => n) (ResidueGeometry.PrimeFieldClosure p) (X 1) ^ K} ⊔
             submoduleInProof_15 p (ResidueGeometry.PrimeFieldClosure p) n k (subfieldInProof_73 p n F) ⊔ M) * submoduleDep p (fun _ : Fin 3 => n) (ResidueGeometry.PrimeFieldClosure p) 1 (k : ℝ) := by
         rw [map_mul, grpOverIdentity_41]
         exact mulBoundInProof_86 (le_sup_left.trans le_sup_left) le_rfl
           (Submodule.mul_mem_mul (Submodule.mem_span_singleton_self _) frameInProof_9)
-      have h2 : subfieldInProof_59 p n (grpOver p (arithmeticRoth_2 n) (ResidueGeometry.PrimeFieldClosure p) (X 1) ^ K * D p (ResidueGeometry.PrimeFieldClosure p) I Q) - P ∈
+      have h2 : subfieldInProof_59 p n (grpOver p (pairDep n) (ResidueGeometry.PrimeFieldClosure p) (X 1) ^ K * D p (ResidueGeometry.PrimeFieldClosure p) I Q) - P ∈
           (Submodule.span (ResidueGeometry.PrimeFieldClosure p) {grpOver p (fun _ : Fin 3 => n) (ResidueGeometry.PrimeFieldClosure p) (X 1) ^ K} ⊔
             submoduleInProof_15 p (ResidueGeometry.PrimeFieldClosure p) n k (subfieldInProof_73 p n F) ⊔ M) * submoduleDep p (fun _ : Fin 3 => n) (ResidueGeometry.PrimeFieldClosure p) 1 (k : ℝ) :=
         mulBoundInProof_86 ((submoduleBound_19 (subfieldInProof_73 p n F) hk).trans (le_sup_right.trans le_sup_left))
@@ -122,6 +122,6 @@ theorem grpOverMemSubmodule_5 (hS : PrimeMvPolynomialCondition_60) (h6Impl : Pri
   first | simp only [null] | skip
   refine Submodule.mem_sup_right (Submodule.mem_inf.2 ⟨Submodule.mem_inf.2 ⟨coneInProof_46, hPMemSubmoduleDep⟩, (Submodule.mem_iInf _).2 fun f => ?_⟩)
   refine hcases _ _ ?_
-  fin_cases f <;> simp [mvPolynomialInProof_170, arithmeticRoth_34]
+  fin_cases f <;> simp [mvPolynomialInProof_170, factorExponents]
 
 end Arithmetic.Roth

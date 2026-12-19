@@ -105,10 +105,10 @@ instance : Fintype Λ.ι := by classical exact inferInstanceAs (Fintype (Subtype
 instance : DecidableEq Λ.ι := Classical.decEq _
 def submoduleInProof_3.valuationInProof_2 (i : Λ.ι) : ℝ := Λ.wt i.1.1
 def submoduleInProof_3.aevalIdentity_18 (z : E N) (i : Λ.ι) : ℝ := (if i.1.2 then Complex.re else Complex.im) (∏ j, z j ^ (i.1.1 j : ℕ))
-def submoduleInProof_3.arithmeticActionImpl (g : matrixSymplecticGroup Λ.ι) (z : E N) (j : Fin N) : ℂ :=
+def submoduleInProof_3.polyMap (g : matrixSymplecticGroup Λ.ι) (z : E N) (j : Fin N) : ℂ :=
   ∑ i : Λ.ι, if i.1.1 = Pi.single j 1 then (if i.1.2 then 1 else Complex.I) * (g.mulVec (Λ.aevalIdentity_18 z) i : ℝ) else 0
-def submoduleInProof_3.subgroupEquiv (g : matrixSymplecticGroup Λ.ι) : Prop := IsUnit g ∧ (∀ i j, g i j ≠ 0 → Λ.valuationInProof_2 j ≤ Λ.valuationInProof_2 i) ∧ Differentiable ℂ (Λ.arithmeticActionImpl g) ∧ ∀ z, g.mulVec (Λ.aevalIdentity_18 z) = Λ.aevalIdentity_18 (Λ.arithmeticActionImpl g z)
-def submoduleInProof_3.SubmoduleIndepCondition (φ : E N → E N) : Prop := AnalyticAt ℂ φ 0 ∧ ∀ z, Tendsto (fun t => Λ.arithmeticActionImpl (linearEquivDilatransvection Λ.valuationInProof_2 t) (φ (Λ.arithmeticActionImpl (linearEquivDilatransvection Λ.valuationInProof_2 (-t)) z))) atTop (𝓝 z)
+def submoduleInProof_3.subgroupEquiv (g : matrixSymplecticGroup Λ.ι) : Prop := IsUnit g ∧ (∀ i j, g i j ≠ 0 → Λ.valuationInProof_2 j ≤ Λ.valuationInProof_2 i) ∧ Differentiable ℂ (Λ.polyMap g) ∧ ∀ z, g.mulVec (Λ.aevalIdentity_18 z) = Λ.aevalIdentity_18 (Λ.polyMap g z)
+def submoduleInProof_3.SubmoduleIndepCondition (φ : E N → E N) : Prop := AnalyticAt ℂ φ 0 ∧ ∀ z, Tendsto (fun t => Λ.polyMap (linearEquivDilatransvection Λ.valuationInProof_2 t) (φ (Λ.polyMap (linearEquivDilatransvection Λ.valuationInProof_2 (-t)) z))) atTop (𝓝 z)
 def submoduleInProof_3.ringHomBound (Λ : submoduleInProof_3 (R + s)) : submoduleInProof_3 R := ⟨fun i => Λ.lam (Fin.castAdd s i), Λ.b, Λ.top, fun _ => Λ.pos _⟩
 instance (X : Box N s κ) : MeasurableSpace X.I := ⊤
 def Box.p (X : Box N s κ) : Measure X.I := Measure.sum fun i => ((X.d ^ (N * X.n i))⁻¹ : NNReal) • Measure.dirac i
@@ -124,11 +124,11 @@ structure PosSubmoduleEquivTendstoLocallyData (X : Box (R + s) s κ) where
   castNonnegDivNonneg : CharZeroCondition (X.τ.prod X.μ) (fun y => (logGtRec (a y.2) y.1, F y.2)) Λ.valuationInProof_2 fun y => A y.2
   emb : ∀ᵐ y ∂X.τ.prod X.μ, RankMatrixCondition (B _) (z y) ∧ z y y.2 = 0 ∧
     (∃ ζ : E s → E s, AnalyticOnNhd ℂ ζ (X.q '' B _) ∧ ∀ u ∈ B _, ∀ j, z y u (Fin.natAdd R j) = ζ (X.q u) j) ∧
-    (∀ i, Λ.subgroupEquiv (A (X.β i y.2)) ∧ EqOn (z (logGtRec i y.1, y.2)) (Λ.arithmeticActionImpl (A (X.β i y.2)) ∘ z (y.1, X.β i y.2) ∘ X.β i) (B _)) ∧
-    (∀ᵐ x ∂X.μ, ∃ g, Λ.subgroupEquiv g ∧ EqOn (z (y.1, x)) (Λ.arithmeticActionImpl g ∘ z y) (B _)) ∧
+    (∀ i, Λ.subgroupEquiv (A (X.β i y.2)) ∧ EqOn (z (logGtRec i y.1, y.2)) (Λ.polyMap (A (X.β i y.2)) ∘ z (y.1, X.β i y.2) ∘ X.β i) (B _)) ∧
+    (∀ᵐ x ∂X.μ, ∃ g, Λ.subgroupEquiv g ∧ EqOn (z (y.1, x)) (Λ.polyMap g ∘ z y) (B _)) ∧
     ∀ᵐ α ∂X.τ, ∃ γ, Λ.SubmoduleIndepCondition γ ∧ z y =ᶠ[𝓝 y.2] γ ∘ z (α, y.2)
   two : ∃ G : Set ((ℕ → X.I) × E (R + s)), (∀ᵐ y ∂X.τ.prod X.μ, y ∈ G) ∧ ∀ y ∈ G, ∀ y' ∈ G,
-    (y.1 = y'.1 → ∃ g, Λ.subgroupEquiv g ∧ EqOn (z y') (Λ.arithmeticActionImpl g ∘ z y) (B _)) ∧ (y.2 = y'.2 → ∃ γ, Λ.SubmoduleIndepCondition γ ∧ z y =ᶠ[𝓝 y.2] γ ∘ z y')
+    (y.1 = y'.1 → ∃ g, Λ.subgroupEquiv g ∧ EqOn (z y') (Λ.polyMap g ∘ z y) (B _)) ∧ (y.2 = y'.2 → ∃ γ, Λ.SubmoduleIndepCondition γ ∧ z y =ᶠ[𝓝 y.2] γ ∘ z y')
 def modularFormCard : Prop := ∀ (R s κ : ℕ) (X : Box (R + s) s κ), Nonempty (PosSubmoduleEquivTendstoLocallyData X)
 
 def LeadInlCarrier {X : Box N s κ} {r : ℕ} {submoduleInProof_7} (S : PolynomialMvPolynomialCondition X r submoduleInProof_7) : Prop :=
@@ -139,13 +139,13 @@ def LeadInlCarrier {X : Box N s κ} {r : ℕ} {submoduleInProof_7} (S : Polynomi
     Function.Surjective (fderiv ℂ (fun u i => mNePolynomial (c i) (z u)) (S.x y)) ∧ AnalyticAt ℂ ψ 0 ∧ ψ 0 = S.x y ∧ Function.Injective (fderiv ℂ ψ 0) ∧
     (∀ᶠ t in 𝓝 0, ∀ i, mNePolynomial (c i) (z (ψ t)) = 0) ∧ ∀ b c', c' ∈ S.J b y ↔ AevalNormCondition b (mNePolynomial c' ∘ ψ) 0
 def ProdSubmoduleCondition {X : Box (R + s) s κ} (Z : PosSubmoduleEquivTendstoLocallyData X) : Prop := ∀ᵐ y ∂X.τ.prod X.μ, let Λ := Z.Λ.ringHomBound
-  ∃ (k g : Submodule ℝ (matrixSymplecticGroup Λ.ι)) (G₁ : Submonoid (matrixSymplecticGroup Λ.ι)), AlgImpl Λ.valuationInProof_2 k ∧ (∀ u ∈ mulMembership k, Λ.subgroupEquiv u) ∧ (∃ v ∈ k, Λ.arithmeticActionImpl v 0 ≠ 0) ∧
+  ∃ (k g : Submodule ℝ (matrixSymplecticGroup Λ.ι)) (G₁ : Submonoid (matrixSymplecticGroup Λ.ι)), AlgImpl Λ.valuationInProof_2 k ∧ (∀ u ∈ mulMembership k, Λ.subgroupEquiv u) ∧ (∃ v ∈ k, Λ.polyMap v 0 ≠ 0) ∧
     (∀ a ∈ G₁, Λ.subgroupEquiv a ∧ matrixInProof_16 Λ.valuationInProof_2 a ∧ a⁻¹ ∈ G₁ ∧ cjImpl a k = k ∧ cjImpl a g = g) ∧ Matrix.diagonal Λ.valuationInProof_2 ∉ g ∧
     (∀ v ∈ g, (∀ t : ℝ, NormedSpace.exp (t • v) ∈ G₁) ∧ ∀ v' ∈ g, v * v' - v' * v ∈ g) ∧
     (∀ (c : ℝ → matrixSymplecticGroup Λ.ι) v, HasDerivAt c v 0 → c 0 = 1 → (∀ᶠ t in 𝓝 0, c t ∈ G₁) → v ∈ g) ∧
     ∀ᵐ α ∂X.τ, ∃ γ, Λ.SubmoduleIndepCondition γ ∧
       (∀ᶠ u in 𝓝 y.2, X.q u = X.q y.2 → γ (fun i => Z.z (α, y.2) u (Fin.castAdd s i)) = fun i => Z.z y u (Fin.castAdd s i)) ∧
-      ∀ᶠ u in 𝓝[mulMembership k] 1, ∃ u' ∈ mulMembership k, ∃ a ∈ G₁, Λ.SubmoduleIndepCondition (Λ.arithmeticActionImpl (u' * a)⁻¹ ∘ γ ∘ Λ.arithmeticActionImpl u)
+      ∀ᶠ u in 𝓝[mulMembership k] 1, ∃ u' ∈ mulMembership k, ∃ a ∈ G₁, Λ.SubmoduleIndepCondition (Λ.polyMap (u' * a)⁻¹ ∘ γ ∘ Λ.polyMap u)
 def natDegreeEqEval (z : E (R + s)) : E s := fun j => z (Fin.natAdd R j)
 structure SrcSubMembershipConstSrcData {X : Box (R + s) s κ} {r : ℕ} {submoduleInProof_7} (S : PolynomialMvPolynomialCondition X r submoduleInProof_7) (Z : PosSubmoduleEquivTendstoLocallyData X) where
   L : IntermediateFieldSubmoduleMatrixData Z.Λ.valuationInProof_2
@@ -165,37 +165,37 @@ structure SrcSubMembershipConstSrcData {X : Box (R + s) s κ} {r : ℕ} {submodu
     IsProbabilityMeasure ρ ∧ MeasurePreserving Θ (X.τ.prod ρ) L.P
   measurableGtENNReal : Measurable (Function.uncurry c) ∧ Measurable b ∧ Measurable a ∧ ∀ φ, MeasurableSet {ξ | f ξ = φ}
   code : (∀ x, cod x ∈ closure X.V ∧ cod x = X.β (e (x 0)) (cod fun k => x (k + 1))) ∧ (∀ z, al (L.S z) = logGtRec (e z.2) (al z.1)) ∧
-    (∀ ξ t, grImpl ξ t = Z.Λ.arithmeticActionImpl (a ξ) (Function.extend (f ξ) t 0)) ∧ (∀ y, matrixInProof_16 Z.Λ.valuationInProof_2 (b y)) ∧ (∀ z, al (Θ z).1 = z.1 ∧ (Θ z).2 = z.2.1) ∧
+    (∀ ξ t, grImpl ξ t = Z.Λ.polyMap (a ξ) (Function.extend (f ξ) t 0)) ∧ (∀ y, matrixInProof_16 Z.Λ.valuationInProof_2 (b y)) ∧ (∀ z, al (Θ z).1 = z.1 ∧ (Θ z).2 = z.2.1) ∧
     ∀ ξ finiteIndexInProof x, al ξ = al finiteIndexInProof → L.s (ξ, x) = L.s (finiteIndexInProof, x) ∧ b (ξ, x) = b (finiteIndexInProof, x)
   fr : ∀ᵐ y ∂L.P, Z.Λ.subgroupEquiv (L.s y) ∧ Z.Λ.subgroupEquiv (b y) ∧ Z.Λ.subgroupEquiv (L.u (y.1, y.2 0)) ∧ Z.Λ.subgroupEquiv (a y.1) ∧ matrixInProof_16 Z.Λ.valuationInProof_2 (a y.1) ∧
-    EqOn (c (al y.1)) (Z.Λ.arithmeticActionImpl (L.s y * b y) ∘ Z.z (al y.1, cod y.2)) (B _) ∧ (∀ g ∈ [L.s y, b y, L.a y], ∀ z z', natDegreeEqEval z = natDegreeEqEval z' ↔ natDegreeEqEval (Z.Λ.arithmeticActionImpl g z) = natDegreeEqEval (Z.Λ.arithmeticActionImpl g z')) ∧
-    (b (L.T y))⁻¹ * L.a y * b y = Z.A (cod y.2) ∧ range (grImpl (L.T y).1) = Z.Λ.arithmeticActionImpl (L.a y) '' range (grImpl y.1)
+    EqOn (c (al y.1)) (Z.Λ.polyMap (L.s y * b y) ∘ Z.z (al y.1, cod y.2)) (B _) ∧ (∀ g ∈ [L.s y, b y, L.a y], ∀ z z', natDegreeEqEval z = natDegreeEqEval z' ↔ natDegreeEqEval (Z.Λ.polyMap g z) = natDegreeEqEval (Z.Λ.polyMap g z')) ∧
+    (b (L.T y))⁻¹ * L.a y * b y = Z.A (cod y.2) ∧ range (grImpl (L.T y).1) = Z.Λ.polyMap (L.a y) '' range (grImpl y.1)
   inj : ∃ G, (∀ᵐ ξ ∂L.τ, ξ ∈ G) ∧ InjOn (fun ξ => (al ξ, range (grImpl ξ))) G
   supportMemIdeal : ∀ᵐ y ∂S.P, pr (S.T y) = L.T (pr y) ∧ cod (pr y).2 = S.x y ∧ (∀ k, al (pr y).1 k = S.a (S.T.symm^[k + 1] y)) ∧
-    ∃ ψ : E r → E (R + s), AnalyticAt ℂ ψ 0 ∧ ψ 0 = S.x y ∧ c (al (pr y).1) ∘ ψ =ᶠ[𝓝 0] Z.Λ.arithmeticActionImpl (L.s (pr y)) ∘ grImpl (pr y).1 ∧
+    ∃ ψ : E r → E (R + s), AnalyticAt ℂ ψ 0 ∧ ψ 0 = S.x y ∧ c (al (pr y).1) ∘ ψ =ᶠ[𝓝 0] Z.Λ.polyMap (L.s (pr y)) ∘ grImpl (pr y).1 ∧
       ∀ k c', c' ∈ S.J k y ↔ AevalNormCondition k (mNePolynomial c' ∘ ψ) 0
   fn : ∀ v, L.ComplIsComplStepRevData v → ∃ v' : L.Ξ → Submodule ℝ (matrixSymplecticGroup Z.Λ.ι), MeasurableInfDistCondition v' ∧ ∀ᵐ y ∂L.P, v y = v' y.1
   all : ∀ v, L.ComplIsComplStepRevData v → ∀ᵐ z ∂(X.τ.prod X.τ).prod ρ, cjImpl (b (Θ (z.1.1, z.2)))⁻¹ (v (Θ (z.1.1, z.2))) = cjImpl (b (Θ (z.1.2, z.2)))⁻¹ (v (Θ (z.1.2, z.2))) ∧
-    Z.Λ.arithmeticActionImpl (b (Θ (z.1.1, z.2)))⁻¹ '' range (grImpl (Θ (z.1.1, z.2)).1) = Z.Λ.arithmeticActionImpl (b (Θ (z.1.2, z.2)))⁻¹ '' range (grImpl (Θ (z.1.2, z.2)).1)
+    Z.Λ.polyMap (b (Θ (z.1.1, z.2)))⁻¹ '' range (grImpl (Θ (z.1.1, z.2)).1) = Z.Λ.polyMap (b (Θ (z.1.2, z.2)))⁻¹ '' range (grImpl (Θ (z.1.2, z.2)).1)
   shift : ∃ F : (ℕ → L.I) × ℝ → (ℕ → L.I) × ℝ, MeasurePreserving (fun z => (logGtRec (e (z.2.1 0)) z.1, F z.2)) (X.τ.prod ρ) (X.τ.prod ρ) ∧
     ∀ᵐ z ∂X.τ.prod ρ, L.T (Θ z) = Θ (logGtRec (e (z.2.1 0)) z.1, F z.2)
 section
 variable {r' j : ℕ} {X : Box (R + s) s κ} {submoduleInProof_7 : (E (r' + j) → E (R + s)) → Prop} {S : PolynomialMvPolynomialCondition X (r' + j) submoduleInProof_7} {Z : PosSubmoduleEquivTendstoLocallyData X} (Y : SrcSubMembershipConstSrcData S Z)
-def SrcSubMembershipConstSrcData.mvPolynomialEqAdjoin (ξ : Y.L.Ξ) (g : matrixSymplecticGroup Z.Λ.ι) : Set (E (r' + j)) := (Z.Λ.arithmeticActionImpl g ∘ Y.grImpl ξ) ⁻¹' (Y.c (Y.al ξ) '' B _)
-def SrcSubMembershipConstSrcData.subMemSubmodule (ξ : Y.L.Ξ) (g : matrixSymplecticGroup Z.Λ.ι) : E (r' + j) → E (R + s) := Function.invFunOn (Y.c (Y.al ξ)) (B _) ∘ Z.Λ.arithmeticActionImpl g ∘ Y.grImpl ξ
+def SrcSubMembershipConstSrcData.mvPolynomialEqAdjoin (ξ : Y.L.Ξ) (g : matrixSymplecticGroup Z.Λ.ι) : Set (E (r' + j)) := (Z.Λ.polyMap g ∘ Y.grImpl ξ) ⁻¹' (Y.c (Y.al ξ) '' B _)
+def SrcSubMembershipConstSrcData.subMemSubmodule (ξ : Y.L.Ξ) (g : matrixSymplecticGroup Z.Λ.ι) : E (r' + j) → E (R + s) := Function.invFunOn (Y.c (Y.al ξ)) (B _) ∘ Z.Λ.polyMap g ∘ Y.grImpl ξ
 def SrcSubMembershipConstSrcData.MatrixMvPolynomialMatrixZeroLocus (P : submoduleInProof_22 Y.L) : Prop := (∀ i, P.e i = X.d ^ ((r' + j) * X.n (Y.e i))) ∧ (∀ ξ finiteIndexInProof, Y.al ξ = Y.al finiteIndexInProof → P.m ξ = P.m finiteIndexInProof) ∧ ∀ᵐ ξ ∂Y.L.τ,
-  (∀ g ∈ mulMembership (P.m ξ), Z.Λ.subgroupEquiv g ∧ (∀ z z', natDegreeEqEval z = natDegreeEqEval z' → natDegreeEqEval (Z.Λ.arithmeticActionImpl g z) = natDegreeEqEval (Z.Λ.arithmeticActionImpl g z')) ∧
-    (g ∈ mulMembership (P.n ξ) ↔ range (natDegreeEqEval ∘ Z.Λ.arithmeticActionImpl g ∘ Y.grImpl ξ) = range (natDegreeEqEval ∘ Y.grImpl ξ))) ∧
-  (∀ g ∈ mulMembership (P.l ξ), range (Z.Λ.arithmeticActionImpl g ∘ Y.grImpl ξ) = range (Y.grImpl ξ)) ∧ ∀ g, (ξ, g) ∈ P.PrimrecPrimrecRelCondition → Z.Λ.subgroupEquiv g ∧ submoduleInProof_25 X r' j (Y.mvPolynomialEqAdjoin ξ g ∩ Y.subMemSubmodule ξ g ⁻¹' X.V) (Y.subMemSubmodule ξ g) ∧
+  (∀ g ∈ mulMembership (P.m ξ), Z.Λ.subgroupEquiv g ∧ (∀ z z', natDegreeEqEval z = natDegreeEqEval z' → natDegreeEqEval (Z.Λ.polyMap g z) = natDegreeEqEval (Z.Λ.polyMap g z')) ∧
+    (g ∈ mulMembership (P.n ξ) ↔ range (natDegreeEqEval ∘ Z.Λ.polyMap g ∘ Y.grImpl ξ) = range (natDegreeEqEval ∘ Y.grImpl ξ))) ∧
+  (∀ g ∈ mulMembership (P.l ξ), range (Z.Λ.polyMap g ∘ Y.grImpl ξ) = range (Y.grImpl ξ)) ∧ ∀ g, (ξ, g) ∈ P.PrimrecPrimrecRelCondition → Z.Λ.subgroupEquiv g ∧ submoduleInProof_25 X r' j (Y.mvPolynomialEqAdjoin ξ g ∩ Y.subMemSubmodule ξ g ⁻¹' X.V) (Y.subMemSubmodule ξ g) ∧
     (P.t (ξ, g)).map Y.cod = ((X.X.T (Y.mvPolynomialEqAdjoin ξ g) (Y.subMemSubmodule ξ g)).map (Y.subMemSubmodule ξ g)).restrict X.V ∧
-    ∀ᵐ x ∂P.t (ξ, g), (∀ k, Y.cod (fun n => x (n + k)) ∈ X.V) ∧ Z.Λ.arithmeticActionImpl (Y.L.s (ξ, x)) 0 = Y.c (Y.al ξ) (Y.cod x)
+    ∀ᵐ x ∂P.t (ξ, g), (∀ k, Y.cod (fun n => x (n + k)) ∈ X.V) ∧ Z.Λ.polyMap (Y.L.s (ξ, x)) 0 = Y.c (Y.al ξ) (Y.cod x)
 def SrcSubMembershipConstSrcData.KeepKeepData {H : MetricSpaceCountablePolynomialDep Y.L} (W : valuationSubringTotalDegree H) : Prop := W.b = Y.b ∧ (∀ ξ finiteIndexInProof, W.pa ξ = W.pa finiteIndexInProof ↔ Y.al ξ = Y.al finiteIndexInProof) ∧
   W.Q = ((X.τ.prod X.τ).prod Y.ρ).map (fun z => (Y.Θ (z.1.1, z.2), Y.Θ (z.1.2, z.2))) ∧ ∀ᵐ z ∂W.Q, ∃ (γ : E (R + s) → E (R + s)) (d : matrixSymplecticGroup Z.Λ.ι → matrixSymplecticGroup Z.Λ.ι),
     Z.Λ.SubmoduleIndepCondition γ ∧ Z.z (Y.al z.1.1, Y.cod z.1.2) =ᶠ[𝓝 (Y.cod z.1.2)] γ ∘ Z.z (Y.al z.2.1, Y.cod z.1.2) ∧ AnalyticAt ℝ d 1 ∧
-    ∀ᶠ g in 𝓝[mulMembership (cjImpl (Y.b z.1)⁻¹ (H.m z.1.1))] 1, Z.Λ.subgroupEquiv (d g) ∧ matrixInProof_16 Z.Λ.valuationInProof_2 (d g) ∧ Z.Λ.SubmoduleIndepCondition (Z.Λ.arithmeticActionImpl (W.Γ z g * d g)⁻¹ ∘ γ ∘ Z.Λ.arithmeticActionImpl g)
+    ∀ᶠ g in 𝓝[mulMembership (cjImpl (Y.b z.1)⁻¹ (H.m z.1.1))] 1, Z.Λ.subgroupEquiv (d g) ∧ matrixInProof_16 Z.Λ.valuationInProof_2 (d g) ∧ Z.Λ.SubmoduleIndepCondition (Z.Λ.polyMap (W.Γ z g * d g)⁻¹ ∘ γ ∘ Z.Λ.polyMap g)
 def SrcSubMembershipConstSrcData.ZModTailDistSigData (H K : MetricSpaceCountablePolynomialDep Y.L) : Prop := ∀ᵐ ξ ∂Y.L.τ, ∃ k : Submodule ℝ (matrixSymplecticGroup Z.Λ.ι), AlgImpl Z.Λ.valuationInProof_2 k ∧
-  (∀ v, v ∈ k ↔ v ∈ K.l ξ ∧ natDegreeEqEval (Z.Λ.arithmeticActionImpl v 0) = 0) ∧ k ⊔ H.l ξ = K.l ξ ∧ (∀ v ∈ k, (∀ z, natDegreeEqEval z = 0 → Z.Λ.arithmeticActionImpl v z = 0) → v ∈ H.l ξ) ∧
-  (K.l ξ ≠ H.l ξ → ∃ v ∈ k, Z.Λ.arithmeticActionImpl v 0 ≠ 0)
+  (∀ v, v ∈ k ↔ v ∈ K.l ξ ∧ natDegreeEqEval (Z.Λ.polyMap v 0) = 0) ∧ k ⊔ H.l ξ = K.l ξ ∧ (∀ v ∈ k, (∀ z, natDegreeEqEval z = 0 → Z.Λ.polyMap v z = 0) → v ∈ H.l ξ) ∧
+  (K.l ξ ≠ H.l ξ → ∃ v ∈ k, Z.Λ.polyMap v 0 ≠ 0)
 def SrcSubMembershipConstSrcData.ChainLiftValidData (P : submoduleInProof_22 Y.L) (H : MetricSpaceCountablePolynomialDep Y.L) : Prop := H.l = P.l ∧ H.n = P.n ∧ H.m = P.m ∧ (∀ z, H.e z = P.e z.2) ∧
   ∀ᵐ y ∂Y.L.P, (∀ᵐ g ∂H.lam y.1, (y.1, g) ∈ P.PrimrecPrimrecRelCondition) ∧ ∀ g,
     (H.κ (y.1, g)).restrict (ball (Y.L.s y) (P.r y)) = ((P.t (y.1, g)).map fun x => Y.L.s (y.1, x)).restrict (ball (Y.L.s y) (P.r y))

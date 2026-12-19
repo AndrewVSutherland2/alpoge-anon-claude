@@ -297,7 +297,7 @@ theorem cardLePow (hL : toAffinePoint_2 ι κ φ n s k) (hφ : Fintype.card φ �
     exact Finset.sum_congr rfl fun i _ => by simp [i.isLt]
   have e2 := rangeIdentity_54 (κ := κ) (n := n) x s
   have h3 := cardBound_103 (κ := κ) (n := n) hφ x s
-  have hB := hL.uniformMordellCountSharpEqRoot
+  have hB := hL.total_size_le
   omega
 
 section valuationLtOne

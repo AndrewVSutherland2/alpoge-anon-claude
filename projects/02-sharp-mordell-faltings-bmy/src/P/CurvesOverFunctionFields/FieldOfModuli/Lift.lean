@@ -171,15 +171,15 @@ theorem finrankLeAdd (hL : CardInjectiveSupportMonomialPrimes) (hP : FrameDeriva
     intro p hp
     have hp' : hValueNonneg_93 p = 0 := congrArg Subtype.val hp
     rw [hXIdentity_4, Prod.mk_eq_zero] at hp'
-    obtain ⟨rEqZero, hay⟩ := hp'
+    obtain ⟨argumentInProof_438, hay⟩ := hp'
     set a := lift hP X ((p.1.1 : Derivation ℤ Ω Ω), p.1.2)
-    have hax : a x = 0 := (hx p).trans rEqZero
+    have hax : a x = 0 := (hx p).trans argumentInProof_438
     have hsum := algebraMapEqZero_16 (liftIdentity_16 hP X ((p.1.1 : Derivation ℤ Ω Ω), p.1.2)).1 hplImpl.eq hax hay
     have hc := valueEqZero_454 hL P hx0 hy0 hmn hxm hynImpl _ hsum
     have hd0Impl := derivWeierstrassPEqZero hD _ halg _ p.1.1.2 (by
       rintro _ ⟨q, hq, rfl⟩
       exact hc q hq)
-    exact Subtype.ext (Prod.ext (Subtype.ext hd0Impl) rEqZero)
+    exact Subtype.ext (Prod.ext (Subtype.ext hd0Impl) argumentInProof_438)
   have hFinrankEqSubmodule : Module.Finite Ω L1 := hL.ratFunc_5 Ω F _
   have hfin2 : Module.Finite Ω L2 := hL.ratFunc_5 Ω F _
   have hProdEqEquiv : Module.Finite Ω (L1.prod L2) := Module.Finite.equiv (Submodule.prodEquiv L1 L2).symm

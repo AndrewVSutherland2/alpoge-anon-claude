@@ -45,7 +45,7 @@ structure AlgebraMapCondition_12 (D : Dt) (a : MatrixMvPolynomialCondition D.n �
   aut : ∀ z : ℚ, Polynomial.aeval z q ≠ 0 → let α := (Polynomial.aeval z q)⁻¹ • G.map (Polynomial.aeval z)
     D.subsemiringDep D α ∧ α ∈ Algebra.adjoin ℚ {ad D.L ℚ (zeroLocusGt a)} ∧ ∀ b, ad D.L ℚ (zeroLocusGt a) *ᵥ b = 0 → α *ᵥ b = b
 def topInProof_5 : Prop := ∀ D : Dt, ∃ c : ℕ, ∀ x ∈ D.X, ∀ (a : MatrixMvPolynomialCondition D.n ℤ) (B : ℕ), AdelicGaloisAction.HdImpl D x (zeroLocusGt a) →
-  ((∀ i, |a i| ≤ B) → ∃ G q m, AlgebraMapCondition_12 D a ((B + 2) ^ c) G q m) ∧ (|a ⬝ᵥ isKillingDistinct D.L ℤ *ᵥ a| ≤ B → ∃ δ N, N ≤ (B + 2) ^ c ∧ D.Hom D δ ∧ MvPolynomialIsHomogeneousCondition_2 N δ ∧
+  ((∀ i, |a i| ≤ B) → ∃ G q m, AlgebraMapCondition_12 D a ((B + 2) ^ c) G q m) ∧ (|a ⬝ᵥ killingMatrix D.L ℤ *ᵥ a| ≤ B → ∃ δ N, N ≤ (B + 2) ^ c ∧ D.Hom D δ ∧ MvPolynomialIsHomogeneousCondition_2 N δ ∧
     δ ∈ Algebra.adjoin ℚ {ad D.L ℚ (zeroLocusGt a)} ∧ ∀ b, δ *ᵥ b = b ↔ ad D.L ℚ (zeroLocusGt a) *ᵥ b = 0)
 def ContainsSpecialLinearSubmodule_2 : Prop := ∀ D : Dt, ∃ c : ℕ, ∀ V y (B κ : ℕ) (P : MvPolynomial (Fin D.n) ℚ), D.SubSubmoduleCondition V y → SubmoduleSpanCondition V B → P.totalDegree ≤ κ →
   (∃ a ∈ V, eval a P ≠ 0) → ∃ t : MatrixMvPolynomialCondition D.n ℤ, ∃ x ∈ D.submoduleSubmodule V y, IntermediateFieldMatrixSubmoduleData D V t x ∧ eval (zeroLocusGt t) P ≠ 0 ∧ ∀ i, |t i| ≤ (B + κ + 2) ^ c
@@ -62,7 +62,7 @@ def SubsemiringDepFderivCondition : Prop := ∀ (D : Dt) (ch : MonodromyFramewor
   ∃ i₀, let F := fun v => SiegelModularVarieties.F.totalDegreeEqAeval ((S.C D).θ 3) i₀ (ch.pt v)
     Metric.ball (ch.cd y) ρ ⊆ ch.Ω ∧ DifferentiableOn ℂ F (Metric.ball (ch.cd y) ρ) ∧ (∀ v ∈ Metric.ball (ch.cd y) ρ,
       (S.C D).θ 3 (ch.pt v) i₀ ≠ 0 ∧ ρ * ‖F v‖ ≤ 1) ∧ ∀ v, ρ * ‖v‖ ≤ ‖fderiv ℂ F (ch.cd y) v‖
-def SubringRelativeInequalityAtCondition : Prop := ∀ (D : Dt) (ch : MonodromyFramework.MatrixIsOpenConvexIsConnectedData D), ∃ c : ℕ, ∀ V y (B : ℕ), D.SubSubmoduleCondition V y → SubmoduleSpanCondition V B → ‖y‖ ≤ B →
+def OrbitChartApproximation : Prop := ∀ (D : Dt) (ch : MonodromyFramework.MatrixIsOpenConvexIsConnectedData D), ∃ c : ℕ, ∀ V y (B : ℕ), D.SubSubmoduleCondition V y → SubmoduleSpanCondition V B → ‖y‖ ≤ B →
   let ρ := Real.exp (-(B + 2) ^ c)
   ∃ (T : Matrix (Fin ch.N) (Fin (D.minpolyIdentity V y)) ℂ), (∀ v, ρ * ‖v‖ ≤ ‖T *ᵥ v‖ ∧ ρ * ‖T *ᵥ v‖ ≤ ‖v‖) ∧
     ∀ (ν : Fin (D.minpolyIdentity V y) → ℤ) (Q : ℕ), ‖ν‖ < ρ * Q → ∃ α N, D.Hom D α ∧ MvPolynomialIsHomogeneousCondition_2 N α ∧ Real.log N ≤ (B + Real.log Q + 2) ^ c ∧
@@ -81,7 +81,7 @@ def CoprimeSubalgebraConditionCondition : Prop := BaseCondition fun D _ _ _ θ =
   (∀ a ∈ V, δ *ᵥ a = a → AdelicGaloisAction.HdImpl D x a) → θ x i₀ ≠ 0 → ∃ I : Fin (D.minpolyIdentity V x) → _, nhds 0 ≤ (nhdsWithin x (D.submoduleSubmodule V x)).map
     fun y i => SiegelModularVarieties.F.totalDegreeEqAeval θ i₀ y (I i) - SiegelModularVarieties.F.totalDegreeEqAeval θ i₀ (aevalIff_2 δ y) (I i)
 def SubringSubgroupCondition : Prop := ∀ D : Dt, ∃ c : ℕ, ∀ y k U t x (B : ℕ), (S.C D).subalgebraInProof k y → D.valuationPrimes U y → D.MatrixSubmoduleCondition U B → x ∈ D.submoduleSubmodule (D.cenImpl U) y →
-  IntermediateFieldMatrixSubmoduleData D (D.cenImpl U) t x → |t ⬝ᵥ isKillingDistinct D.L ℤ *ᵥ t| ≤ B → ∃ k', k ≤ k' ∧ Module.finrank ℚ k' ≤ (Module.finrank ℚ k + B + 2) ^ c ∧
+  IntermediateFieldMatrixSubmoduleData D (D.cenImpl U) t x → |t ⬝ᵥ killingMatrix D.L ℤ *ᵥ t| ≤ B → ∃ k', k ≤ k' ∧ Module.finrank ℚ k' ≤ (Module.finrank ℚ k + B + 2) ^ c ∧
     (S.C D).subalgebraInProof k' x ∧ ∀ σ u u', (∀ a ∈ k', σ a = a) → (S.C D).SrcTgtCoreConditionToRData σ y y u → (S.C D).SrcTgtCoreConditionToRData σ x x u' →
       ∀ N : ℕ, 0 < N → ∀ a, zeroLocusGt a ∈ U → ∀ i, (N : ℤ) ∣ ((u N - u' N) *ᵥ a) i
 def TopSubalgebraCondition_2 : Prop := InvariantKernel.EtaleCoordinatesCondition S → ContainsSpecialLinearSubmodule_2 → topInProof_5 → MatrixDepGtCondition → BaseVarSubMembershipCondition → ContainsSpecialLinearAlgCondition

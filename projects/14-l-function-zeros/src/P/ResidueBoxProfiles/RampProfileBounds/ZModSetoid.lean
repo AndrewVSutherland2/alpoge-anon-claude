@@ -2,7 +2,7 @@ module
 public import P.ResidueBoxProfiles.RampProfileBounds.EnvRLe
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.ZModEvalIdentity
 public import P.ResidueBoxFamilies.UniformVariables.ActGt
-public import P.ResidueBoxFamilies.RationalPointProperty.ZModGtRestrict
+public import P.ResidueBoxFamilies.RationalPointProperty.DistLeAddComap
 
 @[expose] public section
 
@@ -13,7 +13,7 @@ noncomputable section
 
 namespace ArtinLSeries.PowTwoNonnegLeSqrtTheory
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.CutOutInWeightImpl
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.ProductFamilyEstimates
 open ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory
 
 theorem coeffCondition_35 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Γ : Type} [Fintype Γ] {y : FamImpl w Γ} {R o o' : ℝ}
@@ -41,7 +41,7 @@ theorem addLePow_92 {sc : UltrafilterTendstoAtTopRepData} (hT : ResidueFamilyEst
   have hx0 : (0 : ℝ) ≤ sc.T ^ (1 / 2000 : ℝ) := Real.rpow_nonneg hT0Impl _
   have memComplSingletonIff_6 : (2 : ℝ) ≤ (sc.T ^ (1 / 2000 : ℝ)) ^ (19 : ℕ) :=
     le_trans hx2 (le_self_pow₀ (by linarith) (by norm_num))
-  have memComplSingletonIff : 2 * sc.T ^ (1 / 2000 : ℝ) ≤ (sc.T ^ (1 / 2000 : ℝ)) ^ (20 : ℕ) := by
+  have argumentInProof_436 : 2 * sc.T ^ (1 / 2000 : ℝ) ≤ (sc.T ^ (1 / 2000 : ℝ)) ^ (20 : ℕ) := by
     have := mul_le_mul_of_nonneg_right memComplSingletonIff_6 hx0
     calc 2 * sc.T ^ (1 / 2000 : ℝ) ≤ (sc.T ^ (1 / 2000 : ℝ)) ^ (19 : ℕ) * sc.T ^ (1 / 2000 : ℝ) := this
       _ = (sc.T ^ (1 / 2000 : ℝ)) ^ (20 : ℕ) := by ring
@@ -115,37 +115,37 @@ theorem fullConditionLeAdd {ε e Λ κ FullCondition E6 E8 t r₁ sq o realInPro
 
 theorem zModSetoid {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFamilyEstimates.TendstoNhdsCondition sc) {Φ : Type} [Fintype Φ]
     [DecidableEq Φ] {β : ℝ} {r : ℕ} (hr : 1 ≤ r) {q q' elimInProof_9 q₁' : ℕ} [NeZero q] [NeZero q'] [NeZero elimInProof_9]
-    [NeZero q₁'] (realInProof_71 : (artinLSeriesCutOutInWeight β r : ℝ) + 2 * r ≤ sc.T)
+    [NeZero q₁'] (realInProof_71 : (stepCount β r : ℝ) + 2 * r ≤ sc.T)
     (y : FamImpl w (BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => q)) (Y : FamImpl w (BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => q₁'))
     {ε S Λ e : ℝ} (h : Le zMod_2 y Y ε) (hy : distLeAdd y S Λ e)
     (hS : Real.log (∏ _x : SubringOrderExponentTestData Φ β r, (q : ℝ)) ≤ S)
     (hQ' : (elimInProof_9 : ℝ) * sc.T ^ 4 ≤ q')
-    (hq : 3 ^ artinLSeriesCutOutInWeight β r * ((artinLSeriesCutOutInWeight β r : ℝ) + 1) * (elimInProof_9 : ℝ) * sc.T ^ 4 ≤ q₁')
-    (differentiableOnEqExp : Real.log (∏ _x : SubringOrderExponentTestData Φ β r, (q' : ℝ)) + Real.log (∏ _x : SubringOrderExponentTestData Φ β r, (q : ℝ)) ≤
+    (hq : 3 ^ stepCount β r * ((stepCount β r : ℝ) + 1) * (elimInProof_9 : ℝ) * sc.T ^ 4 ≤ q₁')
+    (argumentInProof_397 : Real.log (∏ _x : SubringOrderExponentTestData Φ β r, (q' : ℝ)) + Real.log (∏ _x : SubringOrderExponentTestData Φ β r, (q : ℝ)) ≤
       sc.T ^ (1 / 100 : ℝ))
     (hnm : (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ)) (v : SpecAlgebraicClosureCarrier)
     (hvImpl : ∀ u : ℤ, v = some u → |u| ≤ 2) :
     Le zMod_2 (setoidInProof v q' y) (setoidInProof v elimInProof_9 Y) (ε + e + Λ * ZeroFreeHalfPlane.toFunToLex (sc.T ^ (-3 : ℝ)) S + ResidueFamilyEstimates.oneInProof sc 5) := by
-  have kInProof : (0 : ℝ) < (artinLSeriesCutOutInWeight_2 β r : ℝ) := by
-    have : 0 < artinLSeriesCutOutInWeight_2 β r := by unfold artinLSeriesCutOutInWeight_2; omega
+  have kInProof : (0 : ℝ) < (interpDenominator β r : ℝ) := by
+    have : 0 < interpDenominator β r := by unfold interpDenominator; omega
     exact_mod_cast this
-  have algebraMapInProof_148 : (1 : ℝ) ≤ (artinLSeriesCutOutInWeight_2 β r : ℝ) := by
-    have : 1 ≤ artinLSeriesCutOutInWeight_2 β r := by unfold artinLSeriesCutOutInWeight_2; omega
+  have algebraMapInProof_148 : (1 : ℝ) ≤ (interpDenominator β r : ℝ) := by
+    have : 1 ≤ interpDenominator β r := by unfold interpDenominator; omega
     exact_mod_cast this
-  have h1 := FamilyOperations.actSmul h (artinLSeriesCutOutInWeight_2 β r : ℝ≥0)
-  have h2 := FamilyOperations.smulInProof (artinLSeriesCutOutInWeight_2 β r : ℝ≥0) hy
-  have h3 := ShiftedCoefficientFamilies.zModEvalIdentity (Φ := Φ × Fin (r + 1)) (r := artinLSeriesCutOutInWeight β r) (Q := fun _ => q)
+  have h1 := FamilyOperations.actSmul h (interpDenominator β r : ℝ≥0)
+  have h2 := FamilyOperations.smulInProof (interpDenominator β r : ℝ≥0) hy
+  have h3 := ShiftedCoefficientFamilies.zModEvalIdentity (Φ := Φ × Fin (r + 1)) (r := stepCount β r) (Q := fun _ => q)
     (q := fun _ => q₁') (Q' := fun _ => q') (q' := fun _ => elimInProof_9) hscImpl v hvImpl (2 * r : ℝ≥0)
-    (by push_cast; linarith) _ _ h1 h2 hS (fun _ => hQ') (fun _ _ => hq) differentiableOnEqExp hnm
-  have h4 := FamilyOperations.actSmul h3 ((artinLSeriesCutOutInWeight_2 β r : ℝ≥0)⁻¹)
+    (by push_cast; linarith) _ _ h1 h2 hS (fun _ => hQ') (fun _ _ => hq) argumentInProof_397 hnm
+  have h4 := FamilyOperations.actSmul h3 ((interpDenominator β r : ℝ≥0)⁻¹)
   unfold setoidInProof
   refine FamilyOperations.actInProof h4 ?_
   have hExpIdentity_6 : 0 ≤ ResidueFamilyEstimates.oneInProof sc 5 := Real.rpow_nonneg (by linarith [hscImpl.1, (by positivity : (0:ℝ) < 10 ^ 5000)]) _
   push_cast
   rw [mul_add, mul_add, mul_add, ← mul_assoc, ← mul_assoc, ← mul_assoc, ← mul_assoc,
     inv_mul_cancel₀ kInProof.ne', one_mul, one_mul, one_mul]
-  have : ((artinLSeriesCutOutInWeight_2 β r : ℝ))⁻¹ * ResidueFamilyEstimates.oneInProof sc 5 ≤ ResidueFamilyEstimates.oneInProof sc 5 := by
-    calc ((artinLSeriesCutOutInWeight_2 β r : ℝ))⁻¹ * ResidueFamilyEstimates.oneInProof sc 5 ≤ 1 * ResidueFamilyEstimates.oneInProof sc 5 :=
+  have : ((interpDenominator β r : ℝ))⁻¹ * ResidueFamilyEstimates.oneInProof sc 5 ≤ ResidueFamilyEstimates.oneInProof sc 5 := by
+    calc ((interpDenominator β r : ℝ))⁻¹ * ResidueFamilyEstimates.oneInProof sc 5 ≤ 1 * ResidueFamilyEstimates.oneInProof sc 5 :=
           mul_le_mul_of_nonneg_right (inv_le_one_of_one_le₀ algebraMapInProof_148) hExpIdentity_6
       _ = ResidueFamilyEstimates.oneInProof sc 5 := one_mul _
   linarith

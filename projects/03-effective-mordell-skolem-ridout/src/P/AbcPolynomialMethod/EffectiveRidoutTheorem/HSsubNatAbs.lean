@@ -40,7 +40,7 @@ theorem hSsubNatAbs : MinConditionLogCondition := by
   intro stepsInProof n r a₀ y m hr hnr hn _hm
   have hSsubImpl : m.natAbs.primeFactors.filter (fun l => ¬ l ∣ elimInr_12 a₀ y m) ⊆ m.natAbs.primeFactors :=
     Finset.filter_subset _ _
-  have differentiableOnEqExp : ∀ l ∈ m.natAbs.primeFactors, 0 ≤ Real.log l := fun l hl =>
+  have argumentInProof_397 : ∀ l ∈ m.natAbs.primeFactors, 0 ≤ Real.log l := fun l hl =>
     Real.log_nonneg (by exact_mod_cast (Nat.prime_of_mem_primeFactors hl).one_lt.le)
   have hT : (natAbsPrimeFactors_4 a₀ y m).primeFactors = m.natAbs.primeFactors.filter (fun l => ¬ l ∣ elimInr_12 a₀ y m) := by
     ext l
@@ -79,7 +79,7 @@ theorem hSsubNatAbs : MinConditionLogCondition := by
     intro l hl
     have h3 := (stepsInProof n r _ hn hr hnr (oneLeFactorization (hSsubImpl hl))).2.2
     rw [Nat.cast_mul, min_comm] at h3
-    have h4 := mul_le_mul_of_nonneg_right h3 (differentiableOnEqExp l (hSsubImpl hl))
+    have h4 := mul_le_mul_of_nonneg_right h3 (argumentInProof_397 l (hSsubImpl hl))
     calc _ = ((m.natAbs.factorization l : ℝ) - (subInProof_40 r (m.natAbs.factorization l) : ℝ) *
           ((toFunPowerSeries r (m.natAbs.factorization l) - (n - 1) : ℕ) : ℝ)) * Real.log l := by ring
       _ ≤ _ := h4
@@ -98,8 +98,8 @@ theorem hSsubNatAbs : MinConditionLogCondition := by
   have h2 := Finset.sum_le_sum_of_subset_of_nonneg hSsubImpl (f := fun l =>
       ((min (n - 1) (m.natAbs.factorization l) : ℕ) : ℝ) * Real.log l +
         n / r * ((m.natAbs.factorization l : ℝ) * Real.log l))
-    (fun l hl _ => add_nonneg (mul_nonneg (Nat.cast_nonneg _) (differentiableOnEqExp l hl))
-      (mul_nonneg (by positivity) (mul_nonneg (Nat.cast_nonneg _) (differentiableOnEqExp l hl))))
+    (fun l hl _ => add_nonneg (mul_nonneg (Nat.cast_nonneg _) (argumentInProof_397 l hl))
+      (mul_nonneg (by positivity) (mul_nonneg (Nat.cast_nonneg _) (argumentInProof_397 l hl))))
   have e3Impl : ∑ l ∈ m.natAbs.primeFactors, (((min (n - 1) (m.natAbs.factorization l) : ℕ) : ℝ) * Real.log l +
         n / r * ((m.natAbs.factorization l : ℝ) * Real.log l)) =
       heightOneSpectrumValuation (n - 1) m + n / r * Real.log |(m : ℝ)| := by

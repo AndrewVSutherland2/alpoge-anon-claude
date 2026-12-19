@@ -68,7 +68,7 @@ theorem MatrixCondition_6.isUnitEqE (s : MatrixCondition_6 β n S) (k : ℕ) :
   choose R c m using fun g =>
     mulIdentity_262 (M₀ g) (h8Impl g) (level g) (3 ^ (Q (Y g) + Y g))
   choose S' c' m' using fun g => existsCardCode (R g ×ˢ Finset.univ)
-    fun x y t => MatrixIsUnitCondition_4.isomorphicImpl (g := g) (x := x) (y := y) (t := t) k₀
+    fun x y t => MatrixIsUnitCondition_4.exists_isUnit_intertwining (g := g) (x := x) (y := y) (t := t) k₀
   refine ⟨fun g => if g ≤ β then S' g else ∅, fun g => ?_, fun K _ A σ g F hb hg hK good E hE => ?_⟩
   · beta_reduce
     split_ifs with hg
@@ -77,12 +77,12 @@ theorem MatrixCondition_6.isUnitEqE (s : MatrixCondition_6 β n S) (k : ℕ) :
       exact Nat.mul_le_mul (c g) (by simp)
     · exact Nat.zero_le _
   obtain rfl := F.dim_eq
-  obtain ⟨Ω, N, X, s, d, mapsToIdentity, f⟩ := mulIdentity_43 F.periodComplex hE.alternating hE.positive
+  obtain ⟨Ω, N, X, s, d, argumentInProof_484, f⟩ := mulIdentity_43 F.periodComplex hE.alternating hE.positive
   obtain ⟨E', hEImpl⟩ := hE.exponent
   have i : E' * (Xᵀ * -J _ ℤ) * X = k.factorial • 1 := by rw [Matrix.mul_assoc, f, hEImpl]
   have cast (m : ComplexCarrier _ → ℤ) :
       (F.period *ᵥ fun i => (m i : ℂ)) = N *ᵥ matrixInProof_84 Ω *ᵥ fun i => ((X *ᵥ m) i : ℂ) := by
-    rw [← mapsToIdentity, ← mulVec_mulVec, ← mulVec_mulVec]
+    rw [← argumentInProof_484, ← mulVec_mulVec, ← mulVec_mulVec]
     congr 2
     ext i
     simp [mulVec, dotProduct]
@@ -102,7 +102,7 @@ theorem MatrixCondition_6.isUnitEqE (s : MatrixCondition_6 β n S) (k : ℕ) :
       (small.mono (y _ ▸ le_add_right le_add_self)) (leRfl_8 _)).trans (Nat.cast_le.2 le_self_add)))
   simp only [hg, ite_true]
   exact m' _ (F.complex, E) _ (Finset.mem_product.2 ⟨mem, Finset.mem_univ _⟩)
-    (zMod_103 d (mapsToIdentity ▸ F.periodComplex) f i t u)
+    (zMod_103 d (argumentInProof_484 ▸ F.periodComplex) f i t u)
 
 open GaloisIsCommMonObjOfIsProperOfTheory
 open private mvPolynomialEqAeval_3 oneIdentity_75 AlgebraicNumbersChartOpensComplex.lawEqOne ComplexCondition_2.mul ComplexCondition_2.fderivIdentity fIdentity_17

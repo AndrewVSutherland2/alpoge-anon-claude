@@ -27,7 +27,7 @@ variable {g r L M : ℕ} {B : SubmoduleFinAttributeCandData g} (G : AddSubmonoid
 theorem elimMemRange {v} (h : v ∈ G.aMemIntermediateField.X) : G.mvPolynomialEqAeval v ∈ B.X r := ⟨h.1, (G.c.bij.1 _ h.2).1⟩
 theorem zIdentity_67 {z} (h : z ∈ B.X r) : ∃ v ∈ G.aMemIntermediateField.X, G.mvPolynomialEqAeval v = z :=
   have e := SiegelModularVarieties.SequenceOfBlowupsCondition.symIdentity_2 h.1.1
-  ⟨Sum.elim (isTranscendenceBasisEqTrdeg z.1) (G.c.cd z.2), ⟨(congrArg (· ∈ OptimalSubvarieties.detEqUniv g r) e).mpr h.1, (G.c.bij.2 _ h.2).1⟩, Prod.ext e (G.c.bij.2 _ h.2).2.1⟩
+  ⟨Sum.elim (isTranscendenceBasisEqTrdeg z.1) (G.c.cd z.2), ⟨(congrArg (· ∈ OptimalSubvarieties.upperLeftSiegelDomain g r) e).mpr h.1, (G.c.bij.2 _ h.2).1⟩, Prod.ext e (G.c.bij.2 _ h.2).2.1⟩
 theorem analyticAtGt_34 {v} (h : v ∈ G.aMemIntermediateField.X) : AnalyticAt ℂ (fun v => contDiffAtEqFderiv (G.mvPolynomialEqAeval v)) v :=
   analyticAtGtElim (.pi fun p => SiegelModularVarieties.SequenceOfBlowupsCondition.analyticAtGtSym (analyticAtInProof_9 _ v) p.1 p.2) (analyticAtGt_4 (f := fun v => B.D.co B.D.y₀ (G.c.pt v)) _
     (((LinearMap.toContinuousLinearMap G.c.B.mulVecLin).analyticAt _).congr
@@ -38,7 +38,7 @@ instance {n : ℕ} : Countable (memPts n) := Units.val_injective.countable
 theorem rangeMembership_2 (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonicalHeightsAddBoundGraphData) (j : Jb) (traceMemSpan : BaseVarSubMembershipCondition) (expLeNorm : IsOpenIsConnectedCondition_2) {c hMinpolyIdentityPar} (valuationLtOne : OptimalSubvarieties.ValuationCondition g M c hMinpolyIdentityPar) (G : AddSubmonoidAevalCondition B r M M) {κ : Type} [Fintype κ]
     {θ : MatrixMvPolynomialCondition B.D.n ℝ → κ → ℂ} {𝒯 finiteSet} (hM : 0 < M) (h3 : 3 ∣ M) (hB : B.D.Base M θ 𝒯) {Θ} (hEqInProof_53 : Θ = intermediateFieldIdentity (OptimalSubvarieties.co M) θ) (finsuppAntidiagIffDegree : SiegelModularVarieties.F.ModelInProof (B.X r) Θ finiteSet)
     {W W' c₀ l y} (hW : SiegelModularVarieties.F.Subvariety (B.X r) (isHomogeneousIdentity Θ) W) (hW' : SiegelModularVarieties.F.ClosedImpl (B.X r) (isHomogeneousIdentity Θ) W') (evalEqOne : ¬ W ⊆ W')
-    (h0 : ∀ x ∈ B.X r, x ∉ W' → Θ x c₀ ≠ 0) (inlEqMvPolynomial : SubSubmoduleCondition l y) (evalEqFderiv : W ⊆ fixedFieldMemIcc M (submoduleSubmodule l y)) : ∃ l' y', SubSubmoduleCondition l' y' ∧ minpolyIdentity l' y' = minpolyIdentity l y ∧
+    (h0 : ∀ x ∈ B.X r, x ∉ W' → Θ x c₀ ≠ 0) (inlEqMvPolynomial : SubSubmoduleCondition l y) (argumentInProof_463 : W ⊆ fixedFieldMemIcc M (submoduleSubmodule l y)) : ∃ l' y', SubSubmoduleCondition l' y' ∧ minpolyIdentity l' y' = minpolyIdentity l y ∧
       submoduleSubmodule l' y' ⊆ fixedFieldMemIcc M (submoduleSubmodule l y) ∧ ∃ (i : Fin (SiegelModularVarieties.F.dim (B.X r) (isHomogeneousIdentity Θ) W) → _) (s : (Fin (SiegelModularVarieties.F.dim (B.X r) (isHomogeneousIdentity Θ) W) → ℂ) → MonodromyFramework.submoduleInProof_9 G.aMemIntermediateField),
       AnalyticAt ℂ s 0 ∧ G.mvPolynomialEqAeval (s 0) ∉ W' ∧ ∀ᶠ τ in 𝓝 0, (s τ ∈ G.aMemIntermediateField.X ∧ G.mvPolynomialEqAeval (s τ) ∈ W ∩ submoduleSubmodule l' y') ∧
         ∀ k, totalDegreeEqAeval Θ c₀ (G.mvPolynomialEqAeval (s τ)) (i k) = totalDegreeEqAeval Θ c₀ (G.mvPolynomialEqAeval (s 0)) (i k) + τ k := by
@@ -52,7 +52,7 @@ theorem rangeMembership_2 (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCan
     OptimalSubvarieties.UniformizingMaps.elimMvPolynomial_2 a.valuationBound g r M c _ valuationLtOne).2 _ s0 _ ((s1 _).2 n0.1)
   obtain ⟨a₂, ρ₂, TotalDegreeValuationSubringCondition, matrixInProof_24, integrableGt, h₁, h₂⟩ := matrixEqMul_6 G.c M
   obtain ⟨U₂, smulRe, hMatrixIntegrableGt, hx₂, -, cn, z₂, -⟩ := x.ub B.D G.c M a₂ ρ₂ TotalDegreeValuationSubringCondition matrixInProof_24 h₁ h₂ integrableGt κ θ 𝒯 hM hB T hT finiteSet_7 s2 _ s3Impl
-  have oneMemPow : ∀ z, z ∈ elimCard_4 (B.X r) Θ (finiteSet_8 ×ˢ finiteSet_7) ↔ z.1 ∈ elimCard_4 (OptimalSubvarieties.detEqUniv g r) (OptimalSubvarieties.co M) finiteSet_8 ∧ z.2 ∈ elimCard_4 B.D.X θ finiteSet_7 := fun z => by
+  have oneMemPow : ∀ z, z ∈ elimCard_4 (B.X r) Θ (finiteSet_8 ×ˢ finiteSet_7) ↔ z.1 ∈ elimCard_4 (OptimalSubvarieties.upperLeftSiegelDomain g r) (OptimalSubvarieties.co M) finiteSet_8 ∧ z.2 ∈ elimCard_4 B.D.X θ finiteSet_7 := fun z => by
     simp only [elimCard_4, Set.mem_setOf_eq, Finset.prod_ne_zero_iff, hEqInProof_53, intermediateFieldIdentity, Finset.mem_product, mul_ne_zero_iff]
     exact ⟨fun h => ⟨⟨h.1.1, fun k u => (h.2 (k, _) ⟨u, s3Impl⟩).1⟩, h.1.2, fun k u => (h.2 (_, k) ⟨(s1 _).2 n0.1, u⟩).2⟩,
       fun h => ⟨⟨h.1.1, h.2.1⟩, fun k u => ⟨h.1.2 _ u.1, h.2.2 _ u.2⟩⟩⟩
@@ -100,7 +100,7 @@ theorem rangeMembership_2 (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCan
       mul_div_mul_right _ _ (right_ne_zero_of_mul (nz v m))) (fun v m => ((oneMemPow _).1 ((powBoundInProof v).1 m.1).2).1.2) o,
       elimCard_12 (θ := fun v => θ (G.mvPolynomialEqAeval v).2) s3Impl (fun k => t (c₀.1, k) _ fun v m => mul_div_mul_left _ _ (left_ne_zero_of_mul (nz v m)))
         (fun v m => ((oneMemPow _).1 ((powBoundInProof v).1 m.1).2).2.2) o, t k _ fun _ _ => rfl]
-  obtain ⟨finsuppStrictBound, σ, b⟩ := MonodromyFramework.submoduleEqW_2 MonodromyFramework.fderivGtInlInr MonodromyFramework.hcoordEach_7 MonodromyFramework.hscalarInProof_2 V' hZImpl (.inr ∘ i) (fun R h => t1 R fun z u => by
+  obtain ⟨argumentInProof_399, σ, b⟩ := MonodromyFramework.submoduleEqW_2 MonodromyFramework.fderivGtInlInr MonodromyFramework.hcoordEach_7 MonodromyFramework.hscalarInProof_2 V' hZImpl (.inr ∘ i) (fun R h => t1 R fun z u => by
     obtain ⟨v, m, rfl⟩ := zIdentity_67 G u.2.1
     exact h (V'.x v) fun p q => q _ ⟨v, ⟨(powBoundInProof v).2 ⟨m, u.2⟩, u.1⟩, rfl⟩) fun o => (t3Impl o).imp fun _ h => ⟨h.1, fun z u => by
       obtain ⟨v, m, rfl⟩ := hZImpl u
@@ -110,13 +110,13 @@ theorem rangeMembership_2 (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCan
   have b2Impl := fun w u => hW2Impl _ (b w u).2.1 (b w u).2.2.1
   have tr := fun p : OptimalSubvarieties.subgroupInProof_5 g r M × B.D.subMembership M => ((traceMemSpan g r B).1 p.1 (OptimalSubvarieties.baseVarInProof_2 a.l p.1.2) p.2 (subMembershipLePow x.lv _ h3 p.2.2)).elim
     fun _ h => (h.2.2.2 l).imp fun _ h => h.2.2.2 y inlEqMvPolynomial
-  obtain ⟨_, ⟨p, rfl⟩, c⟩ := expLeNorm g r B _ (ball finsuppStrictBound ρ) (fun w => G.mvPolynomialEqAeval (σ w)) (Set.range fun p : OptimalSubvarieties.subgroupInProof_5 g r M × B.D.subMembership M =>
+  obtain ⟨_, ⟨p, rfl⟩, c⟩ := expLeNorm g r B _ (ball argumentInProof_399 ρ) (fun w => G.mvPolynomialEqAeval (σ w)) (Set.range fun p : OptimalSubvarieties.subgroupInProof_5 g r M × B.D.subMembership M =>
     valuationStrictBound p.1.1 p.2.1 '' submoduleSubmodule l y) isOpen_ball ((convex_ball _ _).isConnected ⟨_, mem_ball_self ackBound_4⟩)
     (fun w u => (analyticAtGt_34 G (b1Impl w u).1).comp (b w u).1) (Set.image_subset_iff.2 fun w u => (b1Impl w u).2.1) (Set.countable_range _)
-    (Set.forall_mem_range.2 fun p => (tr p).imp fun _ h => ⟨_, h.1, h.2.2.1⟩) ⟨finsuppStrictBound, mem_ball_self ackBound_4, mem_of_superset (ball_mem_nhds _ ackBound_4)
-      fun w u => (evalEqFderiv (b2Impl w u)).elim fun γ ⟨c1, δ, c2, z, c3Impl, ofNatCond⟩ => ⟨_, ⟨(⟨γ, c1⟩, ⟨δ, c2⟩), rfl⟩, z, c3Impl, ofNatCond.symm⟩⟩
+    (Set.forall_mem_range.2 fun p => (tr p).imp fun _ h => ⟨_, h.1, h.2.2.1⟩) ⟨argumentInProof_399, mem_ball_self ackBound_4, mem_of_superset (ball_mem_nhds _ ackBound_4)
+      fun w u => (argumentInProof_463 (b2Impl w u)).elim fun γ ⟨c1, δ, c2, z, c3Impl, ofNatCond⟩ => ⟨_, ⟨(⟨γ, c1⟩, ⟨δ, c2⟩), rfl⟩, z, c3Impl, ofNatCond.symm⟩⟩
   obtain ⟨l', c1, -, c2, c3Impl, -⟩ := tr p
-  obtain ⟨w, w1Impl, w2Impl⟩ := _root_.mem_closure_iff.1 (PureShimura.AutomorphicForms.IntermediateFieldAdjoinCondition.mvPolynomialDistinct_7 intermediateFieldFrame finsuppStrictBound) _ isOpen_ball (mem_ball_self ackBound_4)
+  obtain ⟨w, w1Impl, w2Impl⟩ := _root_.mem_closure_iff.1 (PureShimura.AutomorphicForms.IntermediateFieldAdjoinCondition.mvPolynomialDistinct_7 intermediateFieldFrame argumentInProof_399) _ isOpen_ball (mem_ball_self ackBound_4)
   refine ⟨l', _, c1, c3Impl, c2.ge.trans (Set.image_subset_iff.2 fun z u => ⟨_, p.1.2, _, p.2.2, z, u, rfl⟩), i, fun τ => σ (w + τ),
     AnalyticAt.comp_of_eq (f := (w + ·)) (b w w1Impl).1 (analyticAt_const.add analyticAt_id) (add_zero w), ?_⟩
   simp only [add_zero]

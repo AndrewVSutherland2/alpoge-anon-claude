@@ -8,7 +8,7 @@ open Filter hiding map
 
 namespace SmoothHypersurfaces.EffectiveFormImpl
 
-section CMFieldPropertiesImpl
+section Auxiliary
 variable {ι κ L : Type} [Fintype ι] [Field L] {p c : ℕ}
 
 def residueIdentity {b : ℕ} (a : (Fin b → Option ι) → ℤ) : MvPolynomial ι ℤ := ∑ w, C (a w) * ∏ j, (w j).elim 1 X
@@ -46,7 +46,7 @@ def MatrixAlgCondition_2 {n : ℕ} (E b : ℕ) (F : MvPolynomial (Fin n) L) (y :
   ValConditionCondition E b y τ ∧ ∃ g g' : Matrix (Fin n) (Fin n) L, g * g' = 1 ∧ (∀ i j, AlgImpl b y (g i j)) ∧
     ∀ α, AlgImpl b τ ((subst g F).coeff α)
 
-end CMFieldPropertiesImpl
+end Auxiliary
 
 abbrev toLexInProof (n d N : ℕ) : Type := (Fin d → Fin n) ⊕ (Fin n × Fin n) × (Fin N → Option (Fin n))
 
@@ -78,7 +78,7 @@ def SizedImpl : Prop := ∀ (ι L : Type) [Fintype ι] [Field L] [CharZero L] (y
     ∀ [DecidableEq ι] (D : ι → Derivation ℚ L L), (∀ a i, D a (y i) = if a = i then 1 else 0) →
       ∀ᶠ b in atTop, SubmonoidMatrixSubmoduleIdealData b y t fun a => D a t)
 
-def HeightTransferImpl : Prop := ∀ (ι K L : Type) [Fintype ι] [Field K] [Field L] (φ : K →+* L) (E b p : ℕ) (y : ι → K),
+def InvariantUnderEmbedding : Prop := ∀ (ι K L : Type) [Fintype ι] [Field K] [Field L] (φ : K →+* L) (E b p : ℕ) (y : ι → K),
   (∀ t, AlgImpl b (φ ∘ y) (φ t) ↔ AlgImpl b y t) ∧ ∀ τ' : Fin p → L, ValConditionCondition E b (φ ∘ y) τ' ↔ ∃ τ, τ' = φ ∘ τ ∧ ValConditionCondition E b y τ
 
 def CharZeroAbsoluteValueCondition_3 : Prop := ∀ (ι κ L : Type) [Fintype ι] [Field L] [CharZero L] (b c : ℕ) (y : ι → L) (h h' : Fin c → κ → L)
@@ -194,19 +194,19 @@ structure ConductorLevelGenConditionSearchData : Prop where
   C0 : PrimrecFactorialCondition
   C1 : MvPolynomialTotalDegreeCondition_9
   C2Impl : MvPolynomialTotalDegreeCondition_9 → SizedImpl
-  fEqFinrank : HeightTransferImpl
+  fEqFinrank : InvariantUnderEmbedding
   logHeightDistinct : MvPolynomialTotalDegreeCondition_9 → CharZeroAbsoluteValueCondition_3
   matrixLeSubmodule : MvPolynomialTotalDegreeCondition_9 → CharZeroValuationSubringCondition_20
   evalNeEvalEval : SizedImpl → CharZeroValuationSubringCondition_20 → TopIntSmulSubData → CharZeroIntermediateFieldCondition_17
   xMemCard : IsHomogeneousIsSmoothFormCondition_3
-  derivativeEqSubmodule : MvPolynomialIsHomogeneousCondition_3 → MvPolynomialIsHomogeneousCondition_6 → SizedImpl → HeightTransferImpl → CharZeroIntermediateFieldCondition_17 → IsHomogeneousIsSmoothFormCondition_3 → SubMonotoneRelRelMapData
+  derivativeEqSubmodule : MvPolynomialIsHomogeneousCondition_3 → MvPolynomialIsHomogeneousCondition_6 → SizedImpl → InvariantUnderEmbedding → CharZeroIntermediateFieldCondition_17 → IsHomogeneousIsSmoothFormCondition_3 → SubMonotoneRelRelMapData
   CardMvPolynomialCondition : MvPolynomialTotalDegreeCondition_9 → NumberFieldPolynomialCondition
   D0Impl : SmoothHypersurfacesEffectiveForm
   D1 : MvPolynomialIsHomogeneousCondition_41
   D2 : PrimrecFactorialCondition → MvPolynomialIsHomogeneousCondition_41 → IsHomogeneousAddSubmonoidCondition
   MatrixIntermediateFieldCondition_2 : MvPolynomialIsHomogeneousCondition_3 → ValuationSubringMvPolynomial_4 → IsHomogeneousIsSmoothFormCondition_3 → CoeffFinrankCondition
   submonoidCondition : PrimrecFactorialCondition → SmoothHypersurfacesEffectiveForm → MvPolynomialTotalDegreeCondition_9 → NumberFieldAlgCondition
-  MatrixSubringIdentityCondition : PrimrecFactorialCondition → SmoothHypersurfacesEffectiveForm → MvPolynomialIsHomogeneousCondition_3 → NumberFieldExpCondition → HeightTransferImpl → IsHomogeneousIsSmoothFormCondition_3 → ComputableConditionCondition → PrimrecNumberFieldCondition → IsHomogeneousAddSubmonoidCondition → CoeffFinrankCondition → NumberFieldAlgCondition → FinrankDiscrCondition_2
+  MatrixSubringIdentityCondition : PrimrecFactorialCondition → SmoothHypersurfacesEffectiveForm → MvPolynomialIsHomogeneousCondition_3 → NumberFieldExpCondition → InvariantUnderEmbedding → IsHomogeneousIsSmoothFormCondition_3 → ComputableConditionCondition → PrimrecNumberFieldCondition → IsHomogeneousAddSubmonoidCondition → CoeffFinrankCondition → NumberFieldAlgCondition → FinrankDiscrCondition_2
   submonoidInProof_8 : PrimrecFactorialCondition → SmoothHypersurfacesEffectiveForm → IsHomogeneousAddSubmonoidCondition → MvPolynomialIsHomogeneousCondition_3 → CharZeroValuationSubringCondition → NumberFieldMvPolynomialCondition_83
   hMap_41 : PrimrecFactorialCondition → MvPolynomialIsHomogeneousCondition_3 → AddSubmonoidIsHomogeneousCondition_6
   primrecInProof_3 : FreeNormedAddCommGroupCondition

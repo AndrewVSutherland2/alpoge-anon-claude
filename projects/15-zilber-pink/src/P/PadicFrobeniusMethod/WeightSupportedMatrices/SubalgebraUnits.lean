@@ -65,9 +65,9 @@ def subalgebraUnits (ν : Fin l → ℤ) (u : Rˣ) : (FlipCondition n R)ˣ :=
   ⟨H.finrankEqSubmodule ν u, H.finrankEqSubmodule (-ν) u, by rw [ChevalleyGroups.singleEqMul]; simp [SingleSubmoduleSpanCoprimeData.finrankEqSubmodule], by rw [ChevalleyGroups.singleEqMul]; simp [SingleSubmoduleSpanCoprimeData.finrankEqSubmodule]⟩
 theorem subalgebraUnitsIdentity_2 (ν μ) (u : Rˣ) : subalgebraUnits H (ν + μ) u = subalgebraUnits H ν u * subalgebraUnits H μ u := Units.ext (ChevalleyGroups.singleEqMul ν μ u).symm
 theorem subalgebraUnitsIdentity (φ : R →+* R') (ν) (u : Rˣ) : mulNotMemNonunits φ (subalgebraUnits H ν u) = subalgebraUnits H ν (Units.map φ u) := Units.ext (ChevalleyGroups.mapMatrixEqUnits φ ν u)
-theorem polynomialConditionArithmetic {φ : R →+* R'} (hφ : Function.Injective φ) (k : IsUnit (isKillingDistinct H.L R).det) {η : (FlipCondition n R')ˣ} (a : DerivationSubmoduleDiagonalCondition H Λ η.1) {γ' : FlipCondition n R}
+theorem polynomialConditionArithmetic {φ : R →+* R'} (hφ : Function.Injective φ) (k : IsUnit (killingMatrix H.L R).det) {η : (FlipCondition n R')ˣ} (a : DerivationSubmoduleDiagonalCondition H Λ η.1) {γ' : FlipCondition n R}
     (e' : γ'.map φ = (p : R') ^ N • η.1) : ∃ γ : FlipCondition n R, γ.map φ = (p : R') ^ N • η⁻¹.1 ∧ mvPolynomialInProof_6 p H Λ N γ := by
-  obtain ⟨γ, e⟩ : ∃ γ : FlipCondition n R, γ.map φ = (p : R') ^ N • η⁻¹.1 := ⟨(isKillingDistinct H.L R)⁻¹ * (γ'ᵀ * isKillingDistinct H.L R), by
+  obtain ⟨γ, e⟩ : ∃ γ : FlipCondition n R, γ.map φ = (p : R') ^ N • η⁻¹.1 := ⟨(killingMatrix H.L R)⁻¹ * (γ'ᵀ * killingMatrix H.L R), by
     rw [Matrix.map_mul, Matrix.map_mul, transpose_map, e', mapMatrixIdentity_6, transpose_smul, smul_mul_assoc, mulIdentity_338 a, mul_smul_comm, ← mul_assoc,
       ← mapMatrixIdentity_6 φ, ← Matrix.map_mul, nonsing_inv_mul _ k, Matrix.map_one _ (map_zero φ) (map_one φ), one_mul, coe_units_inv]⟩
   have b := isAlgebraicValuation a

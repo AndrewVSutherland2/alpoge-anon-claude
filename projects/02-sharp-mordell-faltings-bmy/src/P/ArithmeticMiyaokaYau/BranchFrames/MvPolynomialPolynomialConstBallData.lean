@@ -3,7 +3,7 @@ import P.ArithmeticMiyaokaYau.BranchFrames.Box
 
 noncomputable section
 
-namespace Arithmetic.Parshin.DataImpl
+namespace Arithmetic.Parshin.BranchFrames
 
 open Module FunctionFieldCurves IntermediateField SpecialisationHeights UnivFilterCondition Filter DynamicalSetting Val
 open scoped Classical NNReal
@@ -29,7 +29,7 @@ theorem factorialEqOne_11 {v : AbsoluteValue AlgebraicClosureCarrier ℝ} (hvImp
   nlinarith [le L.factorial, le c, v.nonneg (L.factorial : AlgebraicClosureCarrier), v.nonneg (c : AlgebraicClosureCarrier)]
 
 theorem genusZeroLe : InterCondition := by
-  intro hp tendstoGtCoeff sp singleMembership totalDegreeIffEval aevalMemSubmodule cl g n n₀ n₁ hg h₀ h₁
+  intro hp tendstoGtCoeff sp singleMembership argumentInProof_518 aevalMemSubmodule cl g n n₀ n₁ hg h₀ h₁
   suffices h : ∃ N : ℕ, ∀ c : MvPolynomialPolynomialConstBallData g n, ∃ (L : ℕ) (X : Frame AlgebraicClosureCarrier c.K) (s : ℕ) (b : Fin s → AlgebraicClosureCarrier)
       (e : ∀ w, Fin (dim g w) → c.K), DistCondition g n₀ n₁ N L c.C.z X b e ∧ MatrixDerivationCondition c.C g n₀ n₁ N X b e N by
     obtain ⟨N, h⟩ := h
@@ -52,7 +52,7 @@ theorem genusZeroLe : InterCondition := by
   obtain ⟨C₁, hC₁⟩ := cl ℕ _ k₀ φ _ a₀ hl.const halg _ F₀ _ Φ X₀ X g n₀ n₁ N L z₀ s b e rfl hl hX hf
   obtain ⟨C₂, hC₂⟩ := tendstoGtCoeff.isAlgebraicHaveI ℕ _ k₀ φ _ a₀ hl.const halg _ b
   obtain ⟨i, h1, h2, h3, h4, h5, h6Impl, h7, h8Impl⟩ := (hz.and <| hC₁.and <| hC₂.and <|
-    (totalDegreeIffEval ℕ _ k₀ F₀ AlgebraicClosureCarrier _ φ Φ hl X₀ X σ hX hσ g n₀ n₁ N L z₀ s b e hf).and <|
+    (argumentInProof_518 ℕ _ k₀ F₀ AlgebraicClosureCarrier _ φ Φ hl X₀ X σ hX hσ g n₀ n₁ N L z₀ s b e hf).and <|
     ((sp.leadingInProof_3 ℕ _ k₀ F₀ AlgebraicClosureCarrier _ φ Φ hl X₀ X σ hX hσ s b).2 hex).and <|
     (cLeI C₁).and <| (cLeI C₂).and (cLeI N)).exists
   rw [funext h1.1] at h4
@@ -68,4 +68,4 @@ theorem genusZeroLe : InterCondition := by
     prodEqMul.trans (mul_le_mul_of_nonneg_left (le _ h6Impl) (by positivity)),
     fun v hvImpl h => maxLeMaxRightMap v hvImpl (factorialEqOne_11 hvImpl h4Impl.valuationBound_2.2 h)⟩
 
-end Arithmetic.Parshin.DataImpl
+end Arithmetic.Parshin.BranchFrames

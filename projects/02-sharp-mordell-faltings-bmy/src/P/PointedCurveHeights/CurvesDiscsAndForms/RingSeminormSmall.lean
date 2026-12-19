@@ -5,7 +5,7 @@ noncomputable section
 open MvPolynomial Arithmetic.V.EffectiveForm
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms
 open HahnSeries (single)
 
 variable {R : Type} [CommRing R] {g : ℕ}
@@ -79,7 +79,7 @@ def TendstoIioCondition : Prop := ∀ (L ι : Type) [Field L] [Fintype ι] (m : 
   (A : Matrix ι ι L⸨X⸩), (∃ i, m i ≠ 0) → (∀ i, h * m i = ∑ j, A i j * m j) →
   (∀ i j n, (A i j).coeff n ≠ 0 → (w j : ℤ) - w i - e ≤ n ∧ n ≤ 0) → h.order ≤ Fintype.card ι * e
 
-def LamIdentityAbcStatementCondition : Prop := ∀ (L : Type) [Field L] (g : ℕ) (C : MvPolynomialPolynomialConstBallData L g), 0 < g → C.AnalyticAtSubringCondition →
+def MulRemainderOrderLe : Prop := ∀ (L : Type) [Field L] (g : ℕ) (C : MvPolynomialPolynomialConstBallData L g), 0 < g → C.AnalyticAtSubringCondition →
   ∀ i ≤ 4 * g + 1, ∀ j ≤ 4 * g + 1, (C.sumMemSubmodule_2 i j).order ≤ ex (ex (4 * g))
 
 def CoeffIsAdmissibleCondition : Prop := ∀ (R : Type) [CommRing R] (g : ℕ) (C : MvPolynomialPolynomialConstBallData R g), 0 < g → CardCondition_8 g C.cardLeDistBound → C.AnalyticAtSubringCondition →
@@ -114,7 +114,7 @@ def InjectiveRangeCondition_7 (P : ∀ (g : ℕ) {N : ℕ}, Finset ℕ → (Fin 
 
 def MvPolynomialBoundedDegreeCondition_18 : Prop := InjectiveRangeCondition_7 fun g {N} S co => ∃ E : Fin (powLeAck_2 g) → MvPolynomial (Fin N) ℤ,
   (∀ i, Bounded (powLeAck_2 g) (E i)) ∧ ∀ (L : Type) [Field L] [CharZero L] (x : Fin N → L),
-    (∀ i, aeval x (E i) = 0) ↔ ∃ C : MvPolynomialPolynomialConstBallData L g, C.IsFormImpl S ∧ C.imLmEqReLm co = x
+    (∀ i, aeval x (E i) = 0) ↔ ∃ C : MvPolynomialPolynomialConstBallData L g, C.IsNormalForm S ∧ C.imLmEqReLm co = x
 
 def MvPolynomialBoundedDegreeCondition_19 : Prop := InjectiveRangeCondition_7 fun g {N} S co => ∃ δ : Fin (powLeAck_2 g) → MvPolynomial (Fin N) ℤ,
   (∀ l, Bounded (powLeAck_2 g) (δ l)) ∧ ∀ (R : Type) [CommRing R] (D : MvPolynomialPolynomialConstBallData R g), IsUnit (small g : R) → D.IsAdmissibleImpl → D.SubMatrixLowRelEqCases →
@@ -122,10 +122,10 @@ def MvPolynomialBoundedDegreeCondition_19 : Prop := InjectiveRangeCondition_7 fu
 
 def MvPolynomialBoundedDegreeCondition_21 : Prop := InjectiveRangeCondition_7 fun g {N} S₀ co => ∀ S, CardCondition_8 g S →
   ∃ P : Fin (powLeAck_2 g) → MvPolynomial (Fin N ⊕ Fin N ⊕ Fin (2 * g + 3)) ℤ, (∀ i, Bounded (powLeAck_2 g) (P i)) ∧
-    ∀ (L R : Type) [Field L] [CharZero L] [CommRing R] (ρ : L →+* R) (C : MvPolynomialPolynomialConstBallData L g), C.IsFormImpl S₀ →
+    ∀ (L R : Type) [Field L] [CharZero L] [CommRing R] (ρ : L →+* R) (C : MvPolynomialPolynomialConstBallData L g), C.IsNormalForm S₀ →
       ∀ (z : Fin N → R) (b : Fin (2 * g) → R),
         ((∃ D, (C.map ρ).SmoothMatrixMembershipCondition S b D ∧ D.imLmEqReLm co = z) ↔
           ∃ u : Fin 3 → R, ∀ i, aeval (Sum.elim (ρ ∘ C.imLmEqReLm co) (Sum.elim z (Fin.append b u))) (P i) = 0) ∧
         {u : Fin 3 → R | ∀ i, aeval (Sum.elim (ρ ∘ C.imLmEqReLm co) (Sum.elim z (Fin.append b u))) (P i) = 0}.Subsingleton
 
-end Arithmetic.MilnorWood.GenusImpl
+end Arithmetic.MilnorWood.PointedCurveNormalForms

@@ -7,16 +7,16 @@ public import P.EffectiveVojtaInequality.ModelProximityRelations.IsIntegralAdjoi
 namespace Arithmetic.V.EffectiveForm.HeightBounds
 open MvPolynomial MvPolynomialCardCondition_12
 
-private theorem bStrictBound {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b < G b :=
+private theorem bStrictBound {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b < G b :=
   calc b < (b + 2) ^ 1 := by rw [pow_one]; omega
     _ ≤ (b + 2) ^ (b + 2) := Nat.pow_le_pow_right (by omega) (by omega)
     _ ≤ G b := hG.2 b
 
-private theorem powBoundInProof_189 {G : ℕ → ℕ} (hG : ValuationCondition G) {c x y : ℕ} (hx : x ≤ c + 2)
+private theorem powBoundInProof_189 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {c x y : ℕ} (hx : x ≤ c + 2)
     (hy : y ≤ c + 2) : x ^ y ≤ G c :=
   (Nat.pow_le_pow_left hx _).trans ((Nat.pow_le_pow_right (by omega) hy).trans (hG.2 c))
 
-private theorem powBoundInProof_1393 {G : ℕ → ℕ} (hG : ValuationCondition G) (b i k : ℕ) :
+private theorem powBoundInProof_1393 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b i k : ℕ) :
     G^[i] b ≤ G^[i + k] b := by
   induction k with
   | zero => rfl

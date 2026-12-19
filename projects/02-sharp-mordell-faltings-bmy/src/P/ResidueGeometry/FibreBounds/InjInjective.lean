@@ -20,7 +20,7 @@ theorem matrixInProof_297 {A : Type} (t : WittVectorSubfieldCarrier p) {w : Matr
       (w α l).coeff 0 + if α = false then t.coeff 0 * (w true l).coeff 0 else 0 := by
     intro α l
     cases α <;> simp [matrixInProof_190, matrixInProof_83, WittVector.add_coeff_zero, WittVector.mul_coeff_zero]
-  have bindEqAdd := hw (fun α => if α then g true + g false * t.coeff 0 else g false) (by
+  have argumentInProof_452 := hw (fun α => if α then g true + g false * t.coeff 0 else g false) (by
     rw [Fintype.sum_bool] at hg ⊢
     funext l
     have hl := congrFun hg l
@@ -28,8 +28,8 @@ theorem matrixInProof_297 {A : Type} (t : WittVectorSubfieldCarrier p) {w : Matr
     simp only [Bool.true_eq_false, Bool.false_eq_true, ↓reduceIte, add_zero] at hl ⊢
     linear_combination hl)
   intro α
-  have h0 := bindEqAdd false
-  have h1 := bindEqAdd true
+  have h0 := argumentInProof_452 false
+  have h1 := argumentInProof_452 true
   cases α
   · simpa using h0
   · simp only [↓reduceIte] at h1
@@ -98,7 +98,7 @@ theorem gramHwEq {W : ResidueGeometry.ResidueGaussianGeometry p} {n : ℕ} {ζ :
 
 theorem distEqMul_4 {X : Type*} [MetricSpace X] [RadialMetricAction X] {c : ℝ≥0} (hc : c ≤ 1) (x : X) :
     dist (c • x) x = (1 - c) * radius x := by
-  have h := RadialMetricAction.dist_smul_smul_eq_abs_sub c 1 x
+  have h := RadialMetricAction.dist_smul_smul_eq_abs_sub_mul c 1 x
   rw [one_smul] at h
   rw [h, RadialMetricAction.radius, NNReal.coe_one, abs_of_nonpos (by simpa using hc)]
   ring

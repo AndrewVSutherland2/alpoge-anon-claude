@@ -16,10 +16,10 @@ variable {p m : ℕ} [Fact p.Prime] {Ω : FiniteMassSubmoduleSystem.{0} (PrimeFi
 
 abbrev toAffinePoint_9 (p m : ℕ) [Fact p.Prime] (ι : Type) := (ι → PrimeFieldClosure p) →₀ VectorModPow p m
 def finiteDimensionalAdjoin (𝔴 : submoduleSubfieldSubfield_2 p m ι) : toAffinePoint_9 p m ι := (𝔴.map fun l => Finsupp.single l.2 l.1).sum
-def derivMemW (x : toAffinePoint_9 p m ι) : submoduleSubfieldSubfield_2 p m ι := x.support.toList.map fun t => (x t, t)
+def supportPairs (x : toAffinePoint_9 p m ι) : submoduleSubfieldSubfield_2 p m ι := x.support.toList.map fun t => (x t, t)
 def smImpl (χ : monoidAlgebraColIdentity (ι → PrimeFieldClosure p)) (w : VectorModPow p m) : toAffinePoint_9 p m ι := χ.coeff.mapRange (· • w) (zero_smul _ _)
-theorem xIdentity_44 (x : toAffinePoint_9 p m ι) : finiteDimensionalAdjoin (derivMemW x) = x := by
-  simp only [finiteDimensionalAdjoin, derivMemW, List.map_map, Function.comp_def, Finset.sum_map_toList]
+theorem xIdentity_44 (x : toAffinePoint_9 p m ι) : finiteDimensionalAdjoin (supportPairs x) = x := by
+  simp only [finiteDimensionalAdjoin, supportPairs, List.map_map, Function.comp_def, Finset.sum_map_toList]
   exact Finsupp.sum_single x
 theorem addIdentity_112 (𝔴 mulIdentity_1576 : submoduleSubfieldSubfield_2 p m ι) : finiteDimensionalAdjoin (𝔴 ++ mulIdentity_1576) = finiteDimensionalAdjoin 𝔴 + finiteDimensionalAdjoin mulIdentity_1576 := by simp [finiteDimensionalAdjoin]
 theorem addIdentity_37 (χ χ' : monoidAlgebraColIdentity (ι → PrimeFieldClosure p)) (w : VectorModPow p m) : smImpl (χ + χ') w = smImpl χ w + smImpl χ' w := by
@@ -40,7 +40,7 @@ theorem colIdentityEqMapDomain (s : ι → PrimeFieldClosure p) (χ : monoidAlge
   | zero => simp [smImpl]
   | add f g hf hg => rw [mul_add, addIdentity_37, addIdentity_37, hf, hg, Finsupp.mapDomain_add]
   | single c z => simp [smImpl, colIdentity, MonoidAlgebra.single_mul_single, Finsupp.mapDomain_single]
-theorem memMapSubfieldEq {x : toAffinePoint_9 p m ι} {l : VectorModPow p m × (ι → PrimeFieldClosure p)} (h : l ∈ derivMemW x) : l.1 = x l.2 := by
+theorem memMapSubfieldEq {x : toAffinePoint_9 p m ι} {l : VectorModPow p m × (ι → PrimeFieldClosure p)} (h : l ∈ supportPairs x) : l.1 = x l.2 := by
   obtain ⟨t, -, rfl⟩ := List.mem_map.1 h
   rfl
 theorem submoduleSubfieldEqZero_2 {a b : ℕ} (hab : a ≠ b) (χ : monoidAlgebraColIdentity (ι → PrimeFieldClosure p)) {y : toAffinePoint_9 p m ι}
@@ -70,24 +70,24 @@ private theorem flatMapEqAevalIff (a b : ℕ) (s : ι → PrimeFieldClosure p) (
 
 namespace SubfieldActSubgroupZModModulesData
 private theorem valuationBoundErase (x : toAffinePoint_9 p m ι) (t : ι → PrimeFieldClosure p) :
-    AtTopCondition p (X.valuationBound_13 (derivMemW x)) (X.valuationBound_13 ((x t, t) :: derivMemW (x.erase t))) := by
+    AtTopCondition p (X.valuationBound_13 (supportPairs x)) (X.valuationBound_13 ((x t, t) :: supportPairs (x.erase t))) := by
   classical
   by_cases ht : x t = 0
   · exact AtTopCondition.of_eqImpl fun D i => by
       rw [valuationBoundEqGam, ht, gamEqOne_2, one_smul, Finsupp.erase_of_notMem_support (by simp [ht])]
-  have e : derivMemW (x.erase t) = (x.support.erase t).toList.map fun u => (x u, u) := by
-    rw [derivMemW, Finsupp.support_erase]
+  have e : supportPairs (x.erase t) = (x.support.erase t).toList.map fun u => (x u, u) := by
+    rw [supportPairs, Finsupp.support_erase]
     exact List.map_congr_left fun u hu =>
       by rw [Finsupp.erase_ne (Finset.ne_of_mem_erase (Finset.mem_toList.1 hu))]
   refine X.valuationBound_47 ?_
-  rw [e, derivMemW]
+  rw [e, supportPairs]
   conv_lhs => rw [← Finset.insert_erase (Finsupp.mem_support_iff.2 ht)]
   exact (Finset.toList_insert (Finset.notMem_erase t _)).map _
-def mvPolynomialInProof_10 (x : toAffinePoint_9 p m ι) : ℕ → ι → subgroupInProof_17 (Ω.Sub Unit) := X.subInProof_11 (derivMemW x)
-def pxImpl (x : toAffinePoint_9 p m ι) : ℕ → ι → Ω.F := X.valuationBound_13 (derivMemW x)
+def mvPolynomialInProof_10 (x : toAffinePoint_9 p m ι) : ℕ → ι → subgroupInProof_17 (Ω.Sub Unit) := X.subInProof_11 (supportPairs x)
+def pxImpl (x : toAffinePoint_9 p m ι) : ℕ → ι → Ω.F := X.valuationBound_13 (supportPairs x)
 theorem valuationBound_35 (𝔴 : submoduleSubfieldSubfield_2 p m ι) : AtTopCondition p (X.valuationBound_13 𝔴) (X.pxImpl (finiteDimensionalAdjoin 𝔴)) := by
   induction 𝔴 with
-  | nil => exact AtTopCondition.of_eqImpl fun D i => by simp [pxImpl, finiteDimensionalAdjoin, derivMemW]
+  | nil => exact AtTopCondition.of_eqImpl fun D i => by simp [pxImpl, finiteDimensionalAdjoin, supportPairs]
   | cons l 𝔴 ih =>
     obtain ⟨w, t⟩ := l
     simp only [finsuppIdentity_17]
@@ -97,20 +97,20 @@ theorem valuationBound_35 (𝔴 : submoduleSubfieldSubfield_2 p m ι) : AtTopCon
       (AtTopCondition.of_eqImpl fun D i => ?_).trans (X.valuationBoundErase _ t).symm
     simp [valuationBoundEqGam, ← mul_smul, ← gamIdentity_7, Finsupp.erase_add]
 theorem aevalIdentityIdentity_18 (D : ℕ) (i : ι) : X.pxImpl (0 : toAffinePoint_9 p m ι) D i = X.ζ (aevalIdentity_2 (basisVec 0)) := by
-  simp [pxImpl, derivMemW, valuationBoundEqAevalIdentity]
+  simp [pxImpl, supportPairs, valuationBoundEqAevalIdentity]
 theorem addGt_32 (𝔴 : submoduleSubfieldSubfield_2 p m ι) (x : toAffinePoint_9 p m ι) :
     AtTopCondition p (fun D i => X.subInProof_11 𝔴 D i • X.pxImpl x D i) (X.pxImpl (finiteDimensionalAdjoin 𝔴 + x)) := by
-  have h := X.valuationBound_35 (𝔴 ++ derivMemW x)
+  have h := X.valuationBound_35 (𝔴 ++ supportPairs x)
   rw [addIdentity_112, xIdentity_44] at h
-  exact (AtTopCondition.of_eqImpl fun D i => (X.valuationBoundIdentity_23 𝔴 (derivMemW x) D i).symm).trans h
+  exact (AtTopCondition.of_eqImpl fun D i => (X.valuationBoundIdentity_23 𝔴 (supportPairs x) D i).symm).trans h
 theorem mvPolynomialGt_5 (x y : toAffinePoint_9 p m ι) : AtTopCondition p (fun D i => X.mvPolynomialInProof_10 x D i • X.pxImpl y D i) (X.pxImpl (x + y)) := by
-  have h := X.addGt_32 (derivMemW x) y
+  have h := X.addGt_32 (supportPairs x) y
   rw [xIdentity_44] at h
   exact h
 theorem mvPolynomialIdentity_116 (x : toAffinePoint_9 p m ι) (D : ℕ) (i : ι) {N : subringInProof_5 p m} (h : ModulesCondition N) (hN : N ≤ hyp 1 0) :
     X.mvPolynomialInProof_10 x D i • X.ζ N = X.ζ N := by
   simp only [mvPolynomialInProof_10, subInProof_11, subInProof_6]
-  generalize (derivMemW x).at i = w
+  generalize (supportPairs x).at i = w
   induction w with
   | nil => exact one_smul _ _
   | cons l w ih => rw [List.map_cons, List.prod_cons, mul_smul, ih, X.gamIdentity_10 0 _ D _ h hN]
@@ -123,7 +123,7 @@ theorem subfieldGtMvPolynomial (w : VectorModPow p m) :
 theorem overInProof_11 {𝒩 : Set (subringInProof_5 p m)} {W : subringInProof_5 p m} (hW : ∀ u ∈ W, aevalIdentity_2 (basisVec 0 + u.erase 0) ∈ 𝒩)
     (hH : hyp 1 0 ∈ 𝒩)
        {x : toAffinePoint_9 p m ι} (h : ∀ t, x t ∈ W) (D : ℕ) (i : ι) : X.Over 𝒩 (X.pxImpl x D i) := by
-  show X.Over 𝒩 (X.finrankEqSubmodule D ((derivMemW x).at i))
+  show X.Over 𝒩 (X.finrankEqSubmodule D ((supportPairs x).at i))
   refine X.overInProof_9 hW hH D fun l hl => ?_
   obtain ⟨l', hl', rfl⟩ := List.mem_map.1 hl
   rw [memMapSubfieldEq hl']
@@ -145,14 +145,14 @@ theorem torGt (r : ι → (PrimeFieldClosure p)ˣ) :
     X.powBoundInProof_290 fun z hz l hl h => by
       rw [memMapSubfieldEq hz] at h
       rw [Finsupp.single_eq_of_ne fun (e : l = a) => h (e ▸ hy _), Finsupp.single_eq_of_ne ha.symm]
-  have hPrimrecSuccEqZero_9 : AtTopOfForallCondition (X.nlImpl 0) p (X.pxImpl y) := X.valuationBound_38 _
+  have argumentInProof_419 : AtTopOfForallCondition (X.nlImpl 0) p (X.pxImpl y) := X.valuationBound_38 _
   have hay : AtTopOfForallCondition (X.powBoundInProof_16 (Finsupp.single a 1)) p (X.pxImpl y) :=
     (AtTopOfForallCondition.zeroDivStab (y := fun _ _ => X.ζ (aevalIdentity_2 (basisVec 0))) fun _ _ =>
       X.powBoundInProof_24 (aevalIdentity_59 _) (aevalIdentitySubmoduleSubfield_2 _ 0)).monoMatrixGt c₂
   have h0q : AtTopOfForallCondition (X.nlImpl 0) p fun D i => X.mvPolynomialInProof_10 (smImpl χ (basisVec a)) D i • X.pxImpl y D i :=
-    funext₂ (X.valuationBoundIdentity_23 (derivMemW (smImpl χ (basisVec a))) (derivMemW y)) ▸ X.valuationBound_38 _
+    funext₂ (X.valuationBoundIdentity_23 (supportPairs (smImpl χ (basisVec a))) (supportPairs y)) ▸ X.valuationBound_38 _
   have haq : AtTopOfForallCondition (X.powBoundInProof_16 (Finsupp.single a 1)) p fun D i => X.mvPolynomialInProof_10 (smImpl χ (basisVec a)) D i • X.pxImpl y D i := by
-    have := X.powBoundInProof_167 ((X.powBoundInProof_167 hPrimrecSuccEqZero_9 hay).monoMatrixGt c₁) (X.powBoundInProof_180 h0q)
+    have := X.powBoundInProof_167 ((X.powBoundInProof_167 argumentInProof_419 hay).monoMatrixGt c₁) (X.powBoundInProof_180 h0q)
     rwa [add_neg_cancel_comm] at this
   have hfix : ∀ D i, subgroupSub ((X.powBoundInProof_16 (Finsupp.single a 1)).tor p D (r i)) • X.pxImpl y D i = X.pxImpl y D i :=
     fun D i => by
@@ -165,11 +165,11 @@ theorem torGt (r : ι → (PrimeFieldClosure p)ˣ) :
       (subgroupSub ((X.powBoundInProof_16 (Finsupp.single 0 1)).tor p D (r i)))⁻¹).symm.trans ?_)
   · simp [mul_smul, nlImpl]
   refine (AtTopCondition.of_eqImpl fun D i => ?_).trans
-    (((X.powBoundGt hPrimrecSuccEqZero_9 hay r).smul fun D i =>
+    (((X.powBoundGt argumentInProof_419 hay r).smul fun D i =>
       (subgroupSub ((X.powBoundInProof_16 (Finsupp.single 0 1)).tor p D (r i)))⁻¹ * X.mvPolynomialInProof_10 (smImpl χ (basisVec a)) D i).trans ?_)
   · rw [← mul_smul (subgroupSub _) (X.mvPolynomialInProof_10 _ D i), ← (c₁ D i).torIdentity_2]
     simp only [mul_smul]
-  refine (AtTopCondition.of_eqImpl fun D i => ?_).trans ((X.addGt_32 ((derivMemW (smImpl χ (basisVec a))).map fun l =>
+  refine (AtTopCondition.of_eqImpl fun D i => ?_).trans ((X.addGt_32 ((supportPairs (smImpl χ (basisVec a))).map fun l =>
     (l.1, (fun i => (r i : PrimeFieldClosure p)) * l.2)) y).trans (AtTopCondition.of_eqImpl fun D i => ?_))
   · simp only [map_mul, mul_smul, hfix]
     rw [← X.torEqSubfield_2, map_inv, mul_smul, mul_smul]

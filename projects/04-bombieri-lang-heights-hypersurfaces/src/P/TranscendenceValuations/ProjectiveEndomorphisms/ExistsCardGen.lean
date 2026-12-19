@@ -3,8 +3,8 @@ import P.TranscendenceValuations.ProjectiveEndomorphisms.LengthSingletonLengthAp
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
 
-namespace DynamicalSmallPoints.ContainsSpecialLinearImpl.CardToMultisetToFinsuppTheory
-open ProjectiveDynamics MvPolynomial Module ValuationHeightToolkit DynamicalSmallPoints.ContainsSpecialLinearImpl
+namespace DynamicalSmallPoints.PreimageHeightDrop.CardToMultisetToFinsuppTheory
+open ProjectiveDynamics MvPolynomial Module ValuationHeightToolkit DynamicalSmallPoints.PreimageHeightDrop
 noncomputable section
 variable {κ K : Type} [Field κ] [CharZero κ] [Field K] [Algebra κ K] {ν : ℕ} {y : Fin ν → K} {D : Fin ν → Derivation κ K K}
 
@@ -372,4 +372,4 @@ theorem existsCardGen (hy : IsTranscendenceBasis κ y) (hD : ∀ a b, D a (y b) 
     _ = 1 := by rw [hvImpl, mul_one, inv_pow, ← pow_mul, inv_mul_cancel₀ (pow_ne_zero _ hr0)]
 
 end
-end DynamicalSmallPoints.ContainsSpecialLinearImpl.CardToMultisetToFinsuppTheory
+end DynamicalSmallPoints.PreimageHeightDrop.CardToMultisetToFinsuppTheory

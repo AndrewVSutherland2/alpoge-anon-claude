@@ -18,17 +18,17 @@ theorem existsComputableFactorial : ∃ H : (ℕ × ℕ) × ℕ → ℕ, Computa
       ((flatMapComputableGt ((H * H) ^ H * 2 ^ H * H ^ H) (H + 1)).map List.length).sum :=
     ⟨_, AlgebraicNumberSetting.affineHeightIdeal.computableGtSum (AlgebraicNumberSetting.affineHeightIdeal.map computableGtPow_2 (AlgebraicNumberSetting.affineHeightIdeal.computableGt_3 .snd)), fun _ => rfl⟩
   obtain ⟨Y, hY, y⟩ : ∃ Y : (ℕ × ℕ) × ℕ → ℕ, Computable Y ∧ ∀ n b D, Y ((n, b), D) =
-      towerConstImpl D * (towerConstFactorial_2 b n * (towerConstFactorial_2 b n).factorial + towerConstFactorial_2 b n + 1) := by
+      discrBoundConst D * (towerConstFactorial_2 b n * (towerConstFactorial_2 b n).factorial + towerConstFactorial_2 b n + 1) := by
     have addBound_2 := computableTowerConst
     have cp : Computable factorialInProof_21 := by
       unfold factorialInProof_21
       fun_prop
     obtain ⟨P, countablePolynomial, p⟩ : ∃ P : ℕ × ℕ → ℕ, Computable P ∧ ∀ n b, towerConstFactorial_2 b n = P (n, b) := by
       unfold towerConstFactorial_2
-      generalize towerConstImpl = τ, factorialInProof_21 = d at addBound_2 cp ⊢
+      generalize discrBoundConst = τ, factorialInProof_21 = d at addBound_2 cp ⊢
       exact ⟨fun x => d x.2 + x.1 + 3 ^ (τ (d x.2) * (x.1 * x.1.factorial + x.1 + 1)), by fun_prop, fun _ _ => rfl⟩
     simp only [p]
-    generalize towerConstImpl = τ at addBound_2 ⊢
+    generalize discrBoundConst = τ at addBound_2 ⊢
     exact ⟨fun x => τ x.2 * (P x.1 * (P x.1).factorial + P x.1 + 1), by fun_prop, fun _ _ _ => rfl⟩
   refine ⟨fun x => S ((W (3 ^ (x.1.1 * (1 + Y x) + x.2)) + 1) ^ x.1.1 + 16 * x.1.2) + 3 ^ (x.1.1 * (1 + Y x) + x.2),
     by fun_prop, fun M C h level b m D n hD hm hc he K _ A σ U t u hb hA hK good x => ?_⟩
@@ -38,8 +38,8 @@ theorem existsComputableFactorial : ∃ H : (ℕ × ℕ) × ℕ → ℕ, Computa
   have g₁ : 8 * GaloisIsCommMonObjOfIsProperOfTheory.dim A ≤ 32 * b := by omega
   have g₄ : 8 * GaloisIsCommMonObjOfIsProperOfTheory.dim A * 4 ≤ 32 * b := by omega
   obtain ⟨Ω, factor, own, k⟩ := matrixNumberField b n K A σ U t u hb hA hK good x
-  obtain ⟨j, mapsToIdentity, pr⟩ := existsMatrixOfReal factor.1
-  refine ⟨Ω, j, factor, ?_, mapsToIdentity, ?_⟩
+  obtain ⟨j, argumentInProof_484, pr⟩ := existsMatrixOfReal factor.1
+  refine ⟨Ω, j, factor, ?_, argumentInProof_484, ?_⟩
   · obtain ⟨M₀, h8Impl, θ⟩ := h (8 * GaloisIsCommMonObjOfIsProperOfTheory.dim A)
     obtain ⟨L, _, z, rfl, deg, metricStrictBound⟩ := own _ (factorialInProof_21 b + m) M₀ h8Impl
       (le_add_right (le_add_left (by omega))) (le_add_left (hm _ g₁))
@@ -50,13 +50,13 @@ theorem existsComputableFactorial : ∃ H : (ℕ × ℕ) × ℕ → ℕ, Computa
   obtain ⟨M₀, h8Impl, θ⟩ := h (8 * GaloisIsCommMonObjOfIsProperOfTheory.dim A * 4)
   obtain ⟨Λ, p, T, hT⟩ := k _ (finrankIdentity_13 (b := factorialInProof_21 b + m) M₀ h8Impl le_self_add
     (le_add_left (hm _ g₄)))
-  refine (s _ j _ _ (le_add_left (by rw [Fintype.card_sum, Fintype.card_fin]; omega)) pr (mapsToIdentity.existsSubalgebraAlgebraicIndependent.formDet
-    (H := 3 ^ (n * (1 + Y) + D)) M₀ h8Impl (level _) (le_add_right ?_) fun V ⟨hV, N, hN, weierstrassPIdentity⟩ => ?_)).mono le_self_add
+  refine (s _ j _ _ (le_add_left (by rw [Fintype.card_sum, Fintype.card_fin]; omega)) pr (argumentInProof_484.existsSubalgebraAlgebraicIndependent.formDet
+    (H := 3 ^ (n * (1 + Y) + D)) M₀ h8Impl (level _) (le_add_right ?_) fun V ⟨hV, N, hN, argumentInProof_523⟩ => ?_)).mono le_self_add
   · rw [sumInProof_5, ← w]
     exact (Nat.pow_le_pow_left (Nat.le_succ _) _).trans (Nat.pow_le_pow_right (Nat.succ_pos _) (he _ g₄))
   obtain ⟨L, _, z, rfl, deg, metricStrictBound⟩ := p V ((N.toLinearEquiv' (N.invertibleOfIsUnitDet hN.isUnit)).trans T.symm)
     hV fun z => by
-      rw [weierstrassPIdentity, ← iffAddSubgroupMatrix, ← hT, LinearEquiv.trans_apply, T.apply_symm_apply]
+      rw [argumentInProof_523, ← iffAddSubgroupMatrix, ← hT, LinearEquiv.trans_apply, T.apply_symm_apply]
       rfl
   rw [hD] at deg metricStrictBound
   rw [← y] at metricStrictBound
@@ -90,12 +90,12 @@ theorem fieldLarge_2 : PrimcodableAlgebraicNumbersCondition_5 := by
   have := hH.comp (n.pair (affineHeightIdeal.add (affineHeightIdeal.add n (affineHeightIdeal.computableGt .fst)) (affineHeightIdeal.snd .fst)))
   refine ⟨_, ComputableConditionCondition.computableGtFlatMap_2 (affineHeightIdeal.computableGtRange (affineHeightIdeal.add (affineHeightIdeal.computableGt .fst) (.const 1)))
     (hR.comp ((affineHeightIdeal.snd .fst).pair (Computable.snd.pair (this.comp .fst)))), fun b E α n _ h₂ =>
-      ⟨fun x hx => ?_, fun e C algebraicIndependentIdentity p deg metricStrictBound A good => ?_⟩⟩
+      ⟨fun x hx => ?_, fun e C argumentInProof_448 p deg metricStrictBound A good => ?_⟩⟩
   · obtain ⟨g, hg, hx⟩ := List.mem_flatMap.1 hx
     obtain ⟨k, m, c, valid, coneInProof_13⟩ := (search α n g _).1 x hx
     obtain ⟨A, good, hValidSmall⟩ := infinitePlaceTable lowInfinitePlace g k m c _ n h₂ valid
     exact ⟨A, ⟨good.1.trans (Nat.lt_succ_iff.1 (List.mem_range.1 hg)), good.2⟩, coneInProof_13 A hValidSmall⟩
-  · have l := largeImpl _ _ (mulNeZeroTwoNeZeroGt algebraicIndependentIdentity) (factorialDivisibility_2 e) b (n + b + E) (by omega)
+  · have l := largeImpl _ _ (mulNeZeroTwoNeZeroGt argumentInProof_448) (factorialDivisibility_2 e) b (n + b + E) (by omega)
       (le_add_left p)
     obtain ⟨k, m, c, valid, small, hValidSmall⟩ := complete _ n (n + b + E) A h₂ (by omega)
       (deg.trans (min_le_min_right _ l)) metricStrictBound ⟨good.1.trans l, good.2⟩

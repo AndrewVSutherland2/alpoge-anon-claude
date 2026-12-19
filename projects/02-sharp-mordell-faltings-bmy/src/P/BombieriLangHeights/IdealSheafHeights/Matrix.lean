@@ -56,7 +56,7 @@ theorem derivationEqSum_2 (dual : DerivationCharZeroTheory.CharZeroIntermediateF
     ∃ F : ι → Derivation ℚ M M, (∀ j k, F j (ξ k) = if j = k then ξ k else 0) ∧
       ∀ (D : Derivation ℚ M M) (z : M), D z = ∑ j, D (ξ j) / ξ j * F j z := by
   obtain ⟨Dd, -, hDd⟩ := dual M ⊥ ι ξ ((DerivationCharZeroTheory.ArithmeticAbelianHeightsCondition_15.isTranscendenceBasisIff ξ).2 hξ)
-  have hValueNeZero_17 : ∀ j, ξ j ≠ 0 := fun j => hξ.1.ne_zero j
+  have argumentInProof_430 : ∀ j, ξ j ≠ 0 := fun j => hξ.1.ne_zero j
   let F : ι → Derivation ℚ M M := fun j => ξ j • Dd j
   have hDerivation_2 : ∀ j k, F j (ξ k) = if j = k then ξ k else 0 := by
     intro j k
@@ -78,7 +78,7 @@ theorem derivationEqSum_2 (dual : DerivationCharZeroTheory.CharZeroIntermediateF
       simp_rw [hDerivation_2]
       rw [Finset.sum_eq_single k (fun j _ hjk => by rw [ite_eq_right_iff.2 (fun h => absurd h hjk), mul_zero])
         (fun hk => absurd (Finset.mem_univ k) hk), ite_eq_left_iff.2 (fun h => absurd rfl h),
-        div_mul_cancel₀ _ (hValueNeZero_17 k)]
+        div_mul_cancel₀ _ (argumentInProof_430 k)]
   conv_lhs => rw [hsum]
   rw [DerivationCharZeroTheory.ArithmeticAbelianHeightsCondition_15.sumIdentity_9]
 

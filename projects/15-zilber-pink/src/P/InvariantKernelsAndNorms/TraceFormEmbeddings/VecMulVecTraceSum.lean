@@ -2,7 +2,7 @@ import P.InvariantKernelsAndNorms.TraceFormEmbeddings.ToBilinApplyToLinAlgEquiv
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.FixedLocusForms.SubmoduleSystem
+namespace PureShimura.FixedLocusForms.TraceFormEmbeddings
 open Matrix Finset Pointwise
 variable {m a b : ℕ} {T : ℝ} {x y : M m ℝ}
 def Bd (T : ℝ) (k : ℕ) (x : M m ℝ) : Prop := ∀ i j, |x i j| ≤ T ^ k
@@ -32,7 +32,7 @@ structure submoduleInProof_6 (𝒜 : Set (M m ℝ)) (Λ : Submodule ℤ (M m ℝ
   le : N ≤ c ∧ Δ ≠ 0 ∧ |(Δ : ℝ)| ≤ T ^ c
   mem : ∀ i, w i ∈ Λ ∧ w' i ∈ Λ ∧ Bd T c (π (w i)) ∧ Bd T c (π (w' i)) ∧ (w i * w' i).trace = Δ
   eq : ∀ x ∈ 𝒜, Δ • x = ∑ i, (x * w' i).trace • w i ∧ Δ • x = ∑ i, (x * w i).trace • w' i
-theorem uniformMordellCountSharpEqRoot (m : ℕ) : ∃ c, ∀ (s : Set (M m ℝ)) (π : M m ℝ →ₐ[ℝ] M m ℝ) (T : ℝ), 2 ≤ T → 1 ∈ s → (∀ x, (π x).trace = x.trace) →
+theorem exists_bounded_trace_dual_bases (m : ℕ) : ∃ c, ∀ (s : Set (M m ℝ)) (π : M m ℝ →ₐ[ℝ] M m ℝ) (T : ℝ), 2 ≤ T → 1 ∈ s → (∀ x, (π x).trace = x.trace) →
     (∀ x ∈ s, x ∈ matrixInProof_65.range ∧ Bd T 1 (π x)) → (∀ x ∈ Algebra.adjoin ℝ s, (∀ y ∈ Algebra.adjoin ℝ s, (x * y).trace = 0) → x = 0) →
     ∃ N w w' Δ, submoduleInProof_6 (N := N) (Algebra.adjoin ℝ s) (Submodule.span ℤ s ^ (m * m + 1)) π T c w w' Δ := by
   obtain ⟨k, hk⟩ : ∃ k, k = (1 + m) * (m * m + 1) := ⟨_, rfl⟩
@@ -209,4 +209,4 @@ theorem xMemSpan {α P P' G G' : M m ℝ} {Λ : Submodule ℤ (M m ℝ)} {c N : 
   rwa [mul_assoc, Units.inv_mul_cancel_left, mul_assoc, ← mul_assoc G, j, one_mul, polynomialEqMvPolynomial, mul_vecMulVec, trace_vecMulVec,
     dotProduct_comm, zsmul_eq_mul, ← mul_zero (Δ : ℝ)] at this
 
-end PureShimura.FixedLocusForms.SubmoduleSystem
+end PureShimura.FixedLocusForms.TraceFormEmbeddings

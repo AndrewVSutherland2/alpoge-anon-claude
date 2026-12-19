@@ -39,9 +39,9 @@ theorem nLtMax {K : ℕ → ℕ → ℕ → ℕ} (hK : CastRingHomSeparableCondi
     exact List.dvd_prod (List.mem_map.2 ⟨b, hbl, rfl⟩)
   rcases lt_or_ge m 100 with hMStrictBound_3 | hMStrictBound_3
   · exact liaDescFactorial hK n m b h1 hm hMStrictBound_3 hmn hp hdvd
-  rcases le_or_gt (m : ℝ) (10 * Real.logb 2 n) with differentiableOnEqExp | differentiableOnEqExp
-  · exact factorialLeTrans hK n m b h2 hMStrictBound_3 hmn differentiableOnEqExp hp hdvd
-  · exact hprodInProof_2 n m b l' h3 hmn hbmImpl differentiableOnEqExp hl' hbl hEquivIdentity_3
+  rcases le_or_gt (m : ℝ) (10 * Real.logb 2 n) with argumentInProof_397 | argumentInProof_397
+  · exact factorialLeTrans hK n m b h2 hMStrictBound_3 hmn argumentInProof_397 hp hdvd
+  · exact hprodInProof_2 n m b l' h3 hmn hbmImpl argumentInProof_397 hl' hbl hEquivIdentity_3
 
 theorem subsetRange {K : ℕ → ℕ → ℕ → ℕ} (hK : CastRingHomSeparableCondition_5 K) :
     FactorialProdCondition := by

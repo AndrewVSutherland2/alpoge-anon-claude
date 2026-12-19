@@ -5,7 +5,7 @@ import P.TranscendenceValuations.SmoothHypersurfaceCharts.IsLUBRange
 import P.TranscendenceValuations.SmoothHypersurfaceCharts.SingleIdentityFderiv
 import P.TranscendenceValuations.SmoothHypersurfaceCharts.DotProductCommLine
 import P.TranscendenceValuations.SmoothHypersurfaceCharts.MatrixDetMap
-import P.TranscendenceValuations.SmoothHypersurfaceCharts.ScalarColumnImage
+import P.TranscendenceValuations.SmoothHypersurfaceCharts.OneUpdateColMulApply
 import P.TranscendenceValuations.SmoothHypersurfaceCharts.SubtypeCodRestrictMap
 import P.TranscendenceValuations.SmoothHypersurfaceCharts.MulProdEraseEraseSingle
 import P.TranscendenceValuations.SmoothHypersurfaceCharts.Gen
@@ -33,7 +33,7 @@ import P.TranscendenceValuations.SmoothHypersurfaceCharts.ProjectiveVarieties
 import P.TranscendenceValuations.SmoothHypersurfaceCharts.TopIdentityUniformBoundsMap
 import P.TranscendenceValuations.SmoothHypersurfaceCharts.CharZeroCharZeroOfInjectiveAlgebra3
 import P.TranscendenceValuations.SmoothHypersurfaceCharts.TransitionMap2
-import P.TranscendenceValuations.SmoothHypersurfaceCharts.TransitionMap3
+import P.TranscendenceValuations.SmoothHypersurfaceCharts.ComapValuationIsEquiv
 import P.TranscendenceValuations.SmoothHypersurfaceCharts.RangeCoeffMap
 import P.TranscendenceValuations.SmoothHypersurfaceCharts.TranscendentalAdjoinIffInvIff
 import P.TranscendenceValuations.SmoothHypersurfaceCharts.Mono
@@ -105,8 +105,8 @@ theorem fieldsArithmetic : CharZeroAdjoinCondition_2 := (hyperbolicGtAck locLoca
 theorem idealIdentity_51 : D.IdealIdentitySummandData :=
   have o := B.resolveProjectiveVarieties
   have b := B.domProjectiveVarieties
-  have existsCastSubmatrix := b.effectiveInProof o
-  ⟨o, b.effectiveInProof_6 o, b.summandInProof_3 o, existsCastSubmatrix, b.effectiveInProof_2 o, b.summandInProof_4 o existsCastSubmatrix (b.hMap_154 o existsCastSubmatrix (b.effectiveInProof_2 o)), b.idealIdentity_8 o,
+  have argumentInProof_466 := b.effectiveInProof o
+  ⟨o, b.effectiveInProof_6 o, b.summandInProof_3 o, argumentInProof_466, b.effectiveInProof_2 o, b.summandInProof_4 o argumentInProof_466 (b.hMap_154 o argumentInProof_466 (b.effectiveInProof_2 o)), b.idealIdentity_8 o,
     b.summandInProof o, b.summandInProof_2 o⟩
 
 end ProjectiveVarieties.K

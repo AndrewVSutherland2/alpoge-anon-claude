@@ -20,9 +20,9 @@ theorem subfieldInProof_3.topInProof_2 (hΦ : subfieldInProof_3 O η' l' u Φ) :
   have a := exactsConst (η := η) (l := l) (j := j) (ϱ := hiEndNNReal η' l') (unfoldFunProp (p := p) η' l')
   have b := exactsConst (η := η) (l := l) (j := j) (ϱ := hiEndNNReal η' l') (IsBoundedWeight.const (p := p) 0)
   have two := generalPositionSubmoduleZMod (p := p) (j := j) zero_ne_one
-  have isOpenMemTarget : IsAsymptotic Ξ Φ _ := (R.two 0 two_pos 1 one_lt_two zero_ne_one _ _ hΦ.on
+  have argumentInProof_479 : IsAsymptotic Ξ Φ _ := (R.two 0 two_pos 1 one_lt_two zero_ne_one _ _ hΦ.on
     (two.renamingZIdentity (submoduleMatrix_18 (spanRange_5 a).eqv (spanRange_5 b).eqv two.valuationIdentity_2))).trans hΦ.isOpenMemTarget
-  simpa using isOpenMemTarget.topInProof_2 R.topInProof ((evalIffSmul R.topInProof).box _ (R.submoduleZMod_35 D a two_pos) _
+  simpa using argumentInProof_479.topInProof_2 R.topInProof ((evalIffSmul R.topInProof).box _ (R.submoduleZMod_35 D a two_pos) _
     (R.submoduleZMod_35 D b one_lt_two)) (matrixCondition_12 (spanRange_5 a) (spanRange_5 b) two.valuationIdentity_2) R.inv 0
 private theorem finrankIdentityEqSubmoduleSubfield_4 (i : ℕ) : column (subgroupZMod_7 p j i * subgroupZMod_13 p j i) 0 = basisVec 0 + basisVec (2 * i + 2) ∧
     column (subgroupZMod_7 p j i * subgroupZMod_13 p j i) 1 = basisVec 1 + basisVec (2 * i + 3) := by
@@ -33,7 +33,7 @@ theorem subfieldInProof_3.move (hΦ : subfieldInProof_3 O η' l' u Φ) (g : stab
     stableGLToRenaming _ evenEmbedding g • Φ ∈ prodMapInProof G g {0, 1} (hiEndNNReal η' l') ∧
     O.embed (stableGLToRenaming _ evenEmbedding g • Φ) = zModSubmoduleZMod O η' l' (column g 0) (column g 1) ∧
       (matrixZModSubgroupZMod_2 g 0 1).subringInProof_3 (stableGLToRenaming _ evenEmbedding g • Φ) := by
-  refine ⟨by simpa using prodMapInProof.move h hG hΦ.isUnitComap g, ?_, by simpa [FamElimInrDepNilData.subringInProof_3, matrixZModSubgroupZMod_2] using hΦ.on⟩
+  refine ⟨by simpa using prodMapInProof.move h hG hΦ.isUnitComap g, ?_, by simpa [RenamedBlock.subringInProof_3, matrixZModSubgroupZMod_2] using hΦ.on⟩
   rw [LiftingModel.embed, ← subgroupZModEqMatrixZMod, ← O.T.stepEq, ← LiftingModel.embed, hΦ.grImpl, zModSubmoduleZMod, zModSubmoduleZMod,
     ← eqvSubfieldEq h hG g (zModNeZero_2 0), ← eqvSubfieldEq h hG g (zModNeZero_2 1),
     ← O.actEqMove h hG (unfoldFunProp η' l') g (zModNeZero_2 0)]
@@ -49,13 +49,13 @@ theorem addIdentity_83 (i : ℕ) :
   obtain ⟨b₀, b₁, b₂⟩ := finrankIdentityEqSubmoduleSubfield_3 (p := p) (j := j) i
   have base : LinearIndependent (ZMod p)
       ![reduceModP (basisVec 0 : VectorModPow p j), reduceModP (basisVec (2 * i + 2) : VectorModPow p j)] := linearIndependentZMod 1 (by omega)
-  have mvPolynomialDvdAeval := linearIndependentZMod (subgroupZMod_12 p j i) (a := 0) (b := 2 * i + 2) (by omega)
+  have argumentInProof_489 := linearIndependentZMod (subgroupZMod_12 p j i) (a := 0) (b := 2 * i + 2) (by omega)
   have sh := finrankIdentityEqSubmoduleZMod (O := O) h hG (subgroupZMod_12 p j i) 0 1 (2 * i + 2) (2 * i + 3)
-  rw [b₀, b₂ _ (by omega) (by omega)] at mvPolynomialDvdAeval
+  rw [b₀, b₂ _ (by omega) (by omega)] at argumentInProof_489
   rw [b₀, b₁, b₂ _ (by omega) (by omega), b₂ _ (by omega) (by omega), evenForm, evenForm, formEqSym,
     formEqSym] at sh
   rw [zModSubmoduleZMod, zModSubmoduleZMod, zModSubmoduleZMod, indNeZeroEq hψ (comapBoundZeroLeOneLe (b₀ ▸ zModNeZero _ 0) (b₁ ▸ zModNeZero _ 1))
-      (comapBoundZeroLeOneLe (zModNeZero_2 _) (zModNeZero_2 _)) mvPolynomialDvdAeval (i := 0) (by simp [zModIdentity_4, zModEqFinsupp])
+      (comapBoundZeroLeOneLe (zModNeZero_2 _) (zModNeZero_2 _)) argumentInProof_489 (i := 0) (by simp [zModIdentity_4, zModEqFinsupp])
       (by simp [zModEqFinsupp]),
     indNeZeroEq hψ (comapBoundZeroLeOneLe (zModNeZero_2 _) (zModNeZero_2 _)) (comapBoundZeroLeOneLe (zModNeZero_2 _) (zModNeZero_2 _))
       base (i := 0) (by simp [zModEqFinsupp]) (by simp [zModEqFinsupp]), zModIdentity_4, O.Z.addIdentity_9 hψ base,
@@ -120,7 +120,7 @@ theorem subfieldInProof_3.aevalEqU (hΦ : subfieldInProof_3 O η' l' u Φ) : IsF
   have hSubgroupZModIdentity_4 := submoduleZModFinrankIdentity_5 (subgroupZMod_13 p j i) zero_ne_one
   rw [c₀, c₁] at hSubgroupZModIdentity_4
   have hLtSuccSelfIdentity : RenamingDisjointCondition (flatInProof p j (2 * i + 2) (2 * i + 3)) (stableGLToRenaming _ evenEmbedding (subgroupZMod_13 p j i) • Φ) :=
-    subringIff.1 ((FamElimInrDepNilData.subringIff_2 (hSubgroupZModIdentity_4.symm.trans subalgebraEqTop.is) (subgroupPowBoundEq (by omega) c₂ c₃ c₄) _).1
+    subringIff.1 ((RenamedBlock.subringIff_2 (hSubgroupZModIdentity_4.symm.trans subalgebraEqTop.is) (subgroupPowBoundEq (by omega) c₂ c₃ c₄) _).1
       (hΦ.move h hG _).2.2)
   have hSubgroupZModIdentity_2 := submoduleZModFinrankIdentity_5 (subgroupZMod_7 p j i * subgroupZMod_13 p j i) zero_ne_one
   rw [f₀, f₁, evenForm, evenForm, formEqSym, formEqSym] at hSubgroupZModIdentity_2

@@ -130,7 +130,7 @@ theorem hGStep_2 : PrimeNeZeroCondition_31 := by
     have a := filterLeB hG'.isCenteredEquivariant (by simpa using hG'.le)
         (indepIff.1 (shiftZMod hA (toNNRealSubmodule v))).1 hj ht hN.existsNeZeroInjective.1
     have b := filterLeB up.1 up.2.2.1 hIndepIffIdentity_3 hj ht hN.existsNeZeroInjective.1
-    refine (spanLeCard _ _).trans ?_
+    refine (radius_box_le_add _ _).trans ?_
     rw [valuationIdentity_3, valuationIdentity_3]
     nlinarith [l.2]
   have hMulEqBy_9 : radius U ≤ 6 * l * t := by

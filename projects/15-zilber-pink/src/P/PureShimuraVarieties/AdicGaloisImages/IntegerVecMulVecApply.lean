@@ -154,23 +154,23 @@ variable {Γ : Type} [LinearOrderedCommGroupWithZero Γ] (v : Valuation F Γ)
 theorem submatrixLeTrace (k : κ * ad L F h = ad L F h * κ) (z : i ≠ 0) (a : subalgebraInProof v.integer κ) : v (E i * κ).trace ≤ 1 := not_lt.1 fun l => by
   rw [mulLtOne v (fun a' b => lt_of_le_of_lt (a a' b) l) (H.submoduleMemSubring k z), zero_mul, trace_zero, map_zero] at l
   exact not_lt_zero' l
-theorem int (d : v ((isKillingDistinct L ℤ).det : ℤ) = 1) (a : subalgebraInProof v.integer (E 0)) (b) : h b ∈ v.integer := by
-  have k : ∀ b, (isKillingDistinct L F *ᵥ h) b ∈ v.integer := fun b => by
-    have o : ∀ i ≠ 0, (E i *ᵥ Pi.single b 1) ⬝ᵥ isKillingDistinct L F *ᵥ h = 0 := fun i z => (smul_eq_zero.1 (by
+theorem int (d : v ((killingMatrix L ℤ).det : ℤ) = 1) (a : subalgebraInProof v.integer (E 0)) (b) : h b ∈ v.integer := by
+  have k : ∀ b, (killingMatrix L F *ᵥ h) b ∈ v.integer := fun b => by
+    have o : ∀ i ≠ 0, (E i *ᵥ Pi.single b 1) ⬝ᵥ killingMatrix L F *ᵥ h = 0 := fun i z => (smul_eq_zero.1 (by
       rw [← smul_dotProduct, ← smul_mulVec, ← H.le, ← mulVec_mulVec, traceIdentity, mulIdentity_3, sub_mul, trace_sub, trace_mul_cycle,
         trace_mul_cycle, sub_self])).resolve_left (Int.cast_ne_zero.2 z : (i : F) ≠ 0)
-    rw [← single_one_dotProduct b (isKillingDistinct L F *ᵥ h), ← one_mulVec (Pi.single b 1), ← H.sum, sum_mulVec, sum_dotProduct,
+    rw [← single_one_dotProduct b (killingMatrix L F *ᵥ h), ← one_mulVec (Pi.single b 1), ← H.sum, sum_mulVec, sum_dotProduct,
       sum_eq_single_of_mem 0 zeroMembership_2 fun j _ z => o j z, traceIdentity, trace_mul_comm, ← one_mul (ad L F h), ← H.sum, sum_mul, sum_mul, trace_sum]
     refine sum_mem fun i _ => ?_
     rw [H.relIndexNeZero, smul_mul_assoc, trace_smul]
     rcases eq_or_ne i 0 with rfl | z
     · rw [Int.cast_zero, zero_smul]; exact zero_mem _
     exact mul_mem (intCast_mem _ _) (H.submatrixLeTrace v (H.cenImpl _) z (subalgebraInProof_219 fun a' => by rw [mulVec_single_one]; exact a a' b))
-  have e := congrArg (fun M => ((Int.castRingHom F).mapMatrix M *ᵥ h) b) (adjugate_mul (isKillingDistinct L ℤ))
+  have e := congrArg (fun M => ((Int.castRingHom F).mapMatrix M *ᵥ h) b) (adjugate_mul (killingMatrix L ℤ))
   simp only [map_mul, map_zsmul, map_one, smul_mulVec, one_mulVec, ← mulVec_mulVec, Pi.smul_apply] at e
-  have : ((isKillingDistinct L ℤ).det • h b) ∈ v.integer := by
+  have : ((killingMatrix L ℤ).det • h b) ∈ v.integer := by
     rw [← e, mulVec, dotProduct]
-    exact sum_mem fun j _ => mul_mem (intCast_mem v.integer (adjugate (isKillingDistinct L ℤ) b j)) (k j)
+    exact sum_mem fun j _ => mul_mem (intCast_mem v.integer (adjugate (killingMatrix L ℤ) b j)) (k j)
   rwa [Valuation.mem_integer_iff, zsmul_eq_mul, map_mul, d, one_mul] at this
 theorem distIdentity_6 (H' : CastCharZeroIntegerData L c h' E') (e : E' 0 = E 0) (u : ∀ k : ℤ, k ∣ ((2 * c).factorial : ℕ) → v k = 1)
     (l : ∀ a, v (h' a - h a) < 1) : ad L F h' = ad L F h := H.ext fun i m => by

@@ -27,7 +27,7 @@ structure ProjectiveLineEndomorphism (K : Type) [Field K] (de : ℕ) where
 
 variable {K : Type} [Field K] {de : ℕ}
 
-noncomputable def ProjectiveLineEndomorphism.arithmeticActionImpl (f : ProjectiveLineEndomorphism K de) (v : Fin 2 → K) : Fin 2 → K :=
+noncomputable def ProjectiveLineEndomorphism.evalVec (f : ProjectiveLineEndomorphism K de) (v : Fin 2 → K) : Fin 2 → K :=
   ![MvPolynomial.eval v f.F, MvPolynomial.eval v f.G]
 
 def homogeneousCoords : Option K → Fin 2 → K
@@ -59,7 +59,7 @@ noncomputable def formsHeight (de : ℕ) (P : Fin 2 → MvPolynomial (Fin 2) K) 
 
 noncomputable def canonicalHeight (f : ProjectiveLineEndomorphism K de) (x : Option K) : ℝ :=
   Filter.limUnder Filter.atTop
-    (fun n : ℕ => Height.logHeight (f.arithmeticActionImpl^[n] (homogeneousCoords x)) / (de : ℝ) ^ n)
+    (fun n : ℕ => Height.logHeight (f.evalVec^[n] (homogeneousCoords x)) / (de : ℝ) ^ n)
 
 noncomputable def size (f : ProjectiveLineEndomorphism K de) : ℝ :=
   (Module.finrank ℚ K : ℝ) + ⨅ u : GL (Fin 2) K, formsHeight de (conjugateForms u f.F f.G)
@@ -70,7 +70,7 @@ end
 
 def IsPreperiodicPt {K : Type} [Field K] {de : ℕ} (f : ProjectiveLineEndomorphism K de) (x : Option K) : Prop :=
   ∃ m n : ℕ, m < n ∧ ∃ c : K, c ≠ 0 ∧
-    f.arithmeticActionImpl^[n] (homogeneousCoords x) = c • f.arithmeticActionImpl^[m] (homogeneousCoords x)
+    f.evalVec^[n] (homogeneousCoords x) = c • f.evalVec^[m] (homogeneousCoords x)
 
 def const (de : ℕ) : ℕ := 2 ^ 2 ^ 2 ^ 2 ^ (16 * de) ^ 300
 

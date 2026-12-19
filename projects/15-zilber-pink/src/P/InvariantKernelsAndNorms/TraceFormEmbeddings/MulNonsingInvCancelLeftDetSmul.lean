@@ -58,12 +58,12 @@ theorem mvPolynomialMvPolynomial_2 (addBound_3 : F.LieSubmoduleCondition) (sp : 
   obtain ⟨x, m, polynomialMvPolynomial⟩ := h W D l _ o Λ.i dl (MulNeZeroMapMulCondition.zModIff Λ memConnectedComponentInMemMem)
   obtain ⟨P, B⟩ := w D _ x (o.mono (Nat.le_self_pow c3Impl.succ_ne_zero W)) polynomialMvPolynomial
   obtain ⟨y, m', rfl⟩ := MulNeZeroMapMulCondition.surjectiveMulVec Λ m.1 m.2
-  obtain ⟨k, mvPolynomialInProof, totalDegreeIffEval⟩ := MulNeZeroMapMulCondition.totalDegreeIffEval Λ dp w2Impl m'
+  obtain ⟨k, mvPolynomialInProof, argumentInProof_518⟩ := MulNeZeroMapMulCondition.totalDegreeIffEval Λ dp w2Impl m'
   have w1Impl := Nat.le_self_pow (by omega : 3 + (c3Impl + 1) * (ofNatCond + 1) ≠ 0) W
   have hn : H.n ≤ n := (Λ.S.hom.2.1.ge.trans (rank_le_height _)).trans o.1
   have supportEqUpdate := (metricStrictBound hn (o.2.2.2.trans w1Impl) m' fun u _ => by
     rw [Nat.cast_pow, pow_add, pow_mul, ← Nat.cast_pow W (c3Impl + 1), ← smul_mem_iff _ mvPolynomialInProof, ← MulNeZeroMapMulCondition.residueIffSub Λ u]
-    exact span_mono (Set.image_subset_iff.2 fun v a => by exact totalDegreeIffEval _ v a) (apply_mem_span_image_of_mem_span (k • (matrixInProof_4 ψ).mulVecLin)
+    exact span_mono (Set.image_subset_iff.2 fun v a => by exact argumentInProof_518 _ v a) (apply_mem_span_image_of_mem_span (k • (matrixInProof_4 ψ).mulVecLin)
       (topLeSpan B (mem_top (x := matrixInProof_4 φ *ᵥ u))))).trans
     (Nat.cast_le.2 (powBoundInProof_305 (o.2.2.2.trans w1Impl) (Nat.le_succ _)))
   replace w1Impl := w1Impl.trans (Nat.le_self_pow (n * n + n).succ_ne_zero _)
@@ -82,7 +82,7 @@ theorem denDvdMul {D₀ D : Dt} {ι α} {N X B W : ℕ} (b : PrimeMatrixConditio
     exact mem_comap.2 (subset_span ⟨ω, x, w, by simp only [mulVecLin_apply, mulVec_mulVec, ← Matrix.mul_assoc, c ω w]⟩)⟩
 theorem mulNonsingInvCancelLeftDetSmul (addBound_3 : F.LieSubmoduleCondition) (sp : AdelicGaloisAction.MvPolynomialSubgroupCondition) (w : MemPtsSubMembershipCondition) (z : ContainsSpecialLinearCardCondition_4) (cn : BinaryPolynomialTopCondition) (h : SubsemiringDepMatrixCondition) : SubsemiringDepMatrixCondition_5 := fun D₀ t₀ H₀ φ₀ c₀ s₀ i₀ tt S n => by
   obtain ⟨q, q0, k⟩ := S.isKillingDistinct
-  have Y : MulNeZeroMapMulCondition D₀ H₀ t₀ φ₀ ((q • isKillingDistinct H₀.L ℚ)⁻¹ * (φ₀ᵀ * isKillingDistinct D₀.L ℚ)) c₀ q := ⟨S, i₀, q0, k, mul_nonsing_inv_cancel_left _ _ (by
+  have Y : MulNeZeroMapMulCondition D₀ H₀ t₀ φ₀ ((q • killingMatrix H₀.L ℚ)⁻¹ * (φ₀ᵀ * killingMatrix D₀.L ℚ)) c₀ q := ⟨S, i₀, q0, k, mul_nonsing_inv_cancel_left _ _ (by
     rw [det_smul]; exact (mul_ne_zero (pow_ne_zero _ q0.ne') (detNeZero H₀.mem)).isUnit)⟩
   obtain ⟨⟨c1, a⟩, ⟨c2, b⟩, c3Impl, c⟩ := mvPolynomialMvPolynomial_2 addBound_3 sp w h Y tt s₀ n, comapDistinct w h cn n, mvPolynomialEqAeval_2 w z n
   refine ⟨(2 * c1 + 1) * (c2 + c3Impl + 1), q, fun D ι X t B α l s o e x i f => ?_⟩

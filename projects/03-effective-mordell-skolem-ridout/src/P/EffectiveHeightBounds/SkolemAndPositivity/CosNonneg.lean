@@ -1,4 +1,4 @@
-import P.EffectiveHeightBounds.SkolemAndPositivity.ArithmeticRoth3
+import P.EffectiveHeightBounds.SkolemAndPositivity.UnitCirclePowerNegativity
 
 namespace Arithmetic.Roth.Positivity
 

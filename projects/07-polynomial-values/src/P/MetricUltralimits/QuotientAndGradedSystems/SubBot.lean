@@ -52,9 +52,9 @@ theorem homExtLiftIdentityGt (t : Matrix κ ι R) (S : ∀ j, (evalIdentity_12 C
     subInProof_163 C (fun j => (S j).map t) = (subInProof_163 C S).map t :=
   hom_extImpl (by simp only [liftIdentity_20, liftIdentity_30, subIdentity_7, leAntisymmSupLeGt, subGt_5])
 
-theorem comapSubmoduleIdentity_57 (t : Matrix κ ι R) (S : ∀ j, (evalIdentity_12 C j).Sub κ) :
+theorem comapIdentity_57 (t : Matrix κ ι R) (S : ∀ j, (evalIdentity_12 C j).Sub κ) :
     subInProof_163 C (fun j => (S j).comap t) = (subInProof_163 C S).comap t :=
-  hom_extImpl (by simp only [liftIdentity_26, liftIdentity_30, comapIdentity_8, subGt_2, comapSubmoduleIdentity_29])
+  hom_extImpl (by simp only [liftIdentity_26, liftIdentity_30, comapIdentity_8, subGt_2, comapIdentity_29])
 
 theorem sumIdentity_256 (S : ∀ j, (evalIdentity_12 C j).Sub ι) : rank (subInProof_163 C S) = ∑ j, rank (S j) := by
   simp only [sumIdentity_169 C (liftIdentity_30 C S), subIdentity_47]
@@ -82,7 +82,7 @@ theorem appIdentity_52 {J : Type} {P : J → SubmoduleSystem.{u} R} {N : Submodu
   · change ψ _ (subInProof_52 (A.map t)) = (ψ _ (subInProof_52 A)).map t
     rw [← map, ← aIdentity_11 A, ← subTheoreGt]; simp only [sIdentity_10]
   · change ψ _ (subInProof_52 (A.comap t)) = (ψ _ (subInProof_52 A)).comap t
-    rw [← comap, ← aIdentity_11 A, ← comapSubmoduleIdentity_9]; simp only [sIdentity_10]
+    rw [← comap, ← aIdentity_11 A, ← comapIdentity_9]; simp only [sIdentity_10]
 
 theorem sumIdentity_284 {J : Type} [Fintype J] {P : J → FiniteMassSubmoduleSystem.{u} R} (A : (FiniteMassSubmoduleSystem.productSubmodules P).Sub ι) :
     rank A = ∑ j, rank (M := P j) (subInProof_52 A j) := by
@@ -95,7 +95,7 @@ theorem subIdentity_49 : ∃ φ : (FiniteMassSubmoduleSystem.productSubmodules f
     ∀ ι [Fintype ι] (S : M.Sub ι), φ.app ι (productSubmodulesSub fun j => subInProof_31 (coeffLeCard C j) ι S) = C.subInProof_32 ι S := by
   obtain ⟨φ, hφ⟩ := appIdentity_52 (P := fun j => (evalIdentity_12 C j).toSubmoduleSystem) (N := C.grImpl.toSubmoduleSystem) (fun ι _ => subInProof_163 C)
     (fun _ _ => homExtLiftIdentityEq C) (fun _ _ => homExtLiftIdentityEq_2 C) (fun _ _ => evalIdentityEqTop C) (fun _ _ => evalIdentityEqBot C)
-    (fun _ _ _ _ => homExtLiftIdentityGt C) fun _ _ _ _ => comapSubmoduleIdentity_57 C
+    (fun _ _ _ _ => homExtLiftIdentityGt C) fun _ _ _ _ => comapIdentity_57 C
   refine ⟨φ, fun ι _ A => ?_, fun ι _ S => (hφ ι _).trans (homExtLiftIdentityGt_2 C S)⟩
   have e : φ.app ι A = subInProof_163 C (subInProof_52 A) := (congrArg _ (aIdentity_11 A).symm).trans (hφ ι _)
   exact (congrArg rank e).trans ((sumIdentity_256 C _).trans (sumIdentity_284 A).symm)

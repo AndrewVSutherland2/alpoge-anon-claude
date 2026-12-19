@@ -113,7 +113,7 @@ private theorem inlConditionMemPow {β : Type*} {m : ℕ} (s : Finset β) {u : �
     refine (mulIdentity_280 (hu a (Finset.mem_insert_self a s)) (ih fun c hc => hu c (Finset.mem_insert_of_mem hc))).mono ?_
     exact Nat.le_of_eq (by ring)
 
-variable {G : ℕ → ℕ} (hG : ValuationCondition G) {i b : ℕ} {α : Type*}
+variable {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b : ℕ} {α : Type*}
 include hG
 
 private theorem aLeC {m : ℕ} (hm : m ≤ (G^[i] b + 2) ^ 2) : m ≤ G^[i + 1] b :=
@@ -121,7 +121,7 @@ private theorem aLeC {m : ℕ} (hm : m ≤ (G^[i] b + 2) ^ 2) : m ≤ G^[i + 1] 
 
 theorem up {j : ℕ} (h : SizeMaxSizeCondition F J x y (G^[i] b) w) (hij : i ≤ j) :
     SizeMaxSizeCondition F J x y (G^[j] b) w :=
-  h.mono (hG.powLeSize hij le_rfl)
+  h.mono (hG.iterate_mono hij le_rfl)
 
 theorem left : SizeMaxSizeCondition F J x y (G^[i + 1] b) x := by
   refine ⟨C X, 1, ?_, by simp, by simp, by rw [map_one, mul_one, aevalAeval_X]⟩
@@ -142,7 +142,7 @@ theorem intermediateFieldGt (h : SizeMaxSizeCondition F J x y (G^[i] b) w) (h' :
 
 theorem mul (h : SizeMaxSizeCondition F J x y (G^[i] b) w) (h' : SizeMaxSizeCondition F J x y (G^[i] b) w') :
     SizeMaxSizeCondition F J x y (G^[i + 1] b) (w * w') :=
-  (mulIdentity_280 h h').mono (hG.add_memInProof le_rfl le_rfl)
+  (mulIdentity_280 h h').mono (hG.add_le_iterate_succ le_rfl le_rfl)
 
 theorem evalLePow (h : SizeMaxSizeCondition F J x y (G^[i] b) w) (h' : SizeMaxSizeCondition F J x y (G^[i] b) w') :
     SizeMaxSizeCondition F J x y (G^[i + 1] b) (w / w') := by
@@ -156,7 +156,7 @@ theorem smul {c : F} (h : SizeMaxSizeCondition F J x y (G^[i] b) w) (hc : (sizeM
 
 theorem pow {k : ℕ} (h : SizeMaxSizeCondition F J x y (G^[i] b) w) (hk : k ≤ G^[i] b) :
     SizeMaxSizeCondition F J x y (G^[i + 1] b) (w ^ k) :=
-  (zeroMulPowZero h k).mono (hG.mulLeMax hk le_rfl)
+  (zeroMulPowZero h k).mono (hG.mul_le_iterate_succ hk le_rfl)
 
 theorem mprInProof {s : Finset α} {u : α → K} (hs : s.card ≤ G^[i] b)
     (hu : ∀ a ∈ s, SizeMaxSizeCondition F J x y (G^[i] b) (u a)) :
@@ -166,7 +166,7 @@ theorem mprInProof {s : Finset α} {u : α → K} (hs : s.card ≤ G^[i] b)
 theorem inlMemInr {s : Finset α} {u : α → K} (hs : s.card ≤ G^[i] b)
     (hu : ∀ a ∈ s, SizeMaxSizeCondition F J x y (G^[i] b) (u a)) :
     SizeMaxSizeCondition F J x y (G^[i + 1] b) (∏ a ∈ s, u a) :=
-  (inlConditionMemPow s hu).mono (hG.mulLeMax hs le_rfl)
+  (inlConditionMemPow s hu).mono (hG.mul_le_iterate_succ hs le_rfl)
 
 theorem cardIdentity_34 [Fintype α] {c : α → F} {u : α → K} (hα : Nat.card α ≤ G^[i] b)
     (hc : ∀ a, (sizeMax F J).size (c a) ≤ G^[i] b) (hu : ∀ a, SizeMaxSizeCondition F J x y (G^[i] b) (u a)) :

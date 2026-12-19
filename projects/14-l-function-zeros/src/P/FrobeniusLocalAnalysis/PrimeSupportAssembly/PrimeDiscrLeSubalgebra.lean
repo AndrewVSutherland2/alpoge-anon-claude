@@ -26,24 +26,24 @@ variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 namespace RpowPosOfPosNEqTheory
 
-theorem sumEqRange {ι κ : Type} [Fintype ι] (s : Finset κ) (submoduleSubmodule_2 SubfieldAlgebraicIndependent submoduleFrame_5 submoduleSubmoduleSubmoduleFrame SmoothHypersurfacesImpl : ι → ℝ) (wt iooCarrier : κ → ℝ)
+theorem sumEqRange {ι κ : Type} [Fintype ι] (s : Finset κ) (submoduleSubmodule_2 SubfieldAlgebraicIndependent submoduleFrame_5 submoduleSubmoduleSubmoduleFrame argumentInProof_158 : ι → ℝ) (wt iooCarrier : κ → ℝ)
     (idx toLexInProof : κ → ι → ℝ) (I a₀ G n MulNeZeroMapMulCondition f hPowerSeriesGt eCImpl D continuousLinearMapProj_2 lq idxToLex hLogBound_58 l2Impl MatrixPosDefCondition_4 NE t : ℝ)
     (hI : (Fintype.card ι : ℝ) = I) (hI0 : 0 ≤ I) (ha₀ : 0 < a₀) (hG : 0 < G) (ht : 0 < t)
     (logInProof_156 : 0 ≤ hLogBound_58) (intermediateFieldInProof_132 : 0 ≤ NE) (coreInProof_94 : ∀ b, 0 ≤ SubfieldAlgebraicIndependent b) (hwt : ∀ p ∈ s, 0 ≤ wt p)
-    (hcountImpl : ∀ b, submoduleSubmodule_2 b + SubfieldAlgebraicIndependent b * submoduleSubmoduleSubmoduleFrame b / G - eCImpl ≤ SmoothHypersurfacesImpl b)
+    (hcountImpl : ∀ b, submoduleSubmodule_2 b + SubfieldAlgebraicIndependent b * submoduleSubmoduleSubmoduleFrame b / G - eCImpl ≤ argumentInProof_158 b)
     (hENNRealGt : ∀ b, G * n * MulNeZeroMapMulCondition - submoduleFrame_5 b - G * n * f * hPowerSeriesGt ≤ submoduleSubmoduleSubmoduleFrame b)
-    (hSmoothHypersurfacesEqIdx : ∀ b, SmoothHypersurfacesImpl b = ∑ p ∈ s, wt p * idx p b)
+    (hSmoothHypersurfacesEqIdx : ∀ b, argumentInProof_158 b = ∑ p ∈ s, wt p * idx p b)
     (hflatImpl : ∀ p ∈ s, ∀ b, a₀ * idx p b - iooCarrier p ≤ toLexInProof p b)
     (aevalInProof_80 : ∑ p ∈ s, wt p * ∑ b, toLexInProof p b ≤
       D - continuousLinearMapProj_2 * a₀ * ∑ b, SubfieldAlgebraicIndependent b + hLogBound_58 / 2 * a₀ * MatrixPosDefCondition_4 + I * a₀ / (3 * t))
-    (hr : lq - n * MulNeZeroMapMulCondition - idxToLex - hLogBound_58 ≤ continuousLinearMapProj_2) (differentiableOnEqExp : idxToLex + hLogBound_58 + n * f * hPowerSeriesGt ≤ l2Impl)
+    (hr : lq - n * MulNeZeroMapMulCondition - idxToLex - hLogBound_58 ≤ continuousLinearMapProj_2) (argumentInProof_397 : idxToLex + hLogBound_58 + n * f * hPowerSeriesGt ≤ l2Impl)
     (hce : eCImpl ≤ 1 / (3 * t)) (hfe : ∑ p ∈ s, wt p * iooCarrier p ≤ a₀ / (3 * t)) (hsq : MatrixPosDefCondition_4 ≤ G * NE) :
     ∑ b, submoduleSubmodule_2 b ≤ D / a₀ - lq * ∑ b, SubfieldAlgebraicIndependent b + ∑ b, (SubfieldAlgebraicIndependent b * submoduleFrame_5 b / G + l2Impl * SubfieldAlgebraicIndependent b) + G * hLogBound_58 * NE + I / t := by
   have hSumEqSumNonneg_8 : 0 ≤ ∑ b, SubfieldAlgebraicIndependent b := Finset.sum_nonneg fun b _ => coreInProof_94 b
   have e3Impl : ∑ b, ∑ p ∈ s, wt p * toLexInProof p b = ∑ p ∈ s, wt p * ∑ b, toLexInProof p b := by
     rw [Finset.sum_comm]; simp only [Finset.mul_sum]
-  have hS1 : a₀ * ∑ b, SmoothHypersurfacesImpl b ≤ ∑ p ∈ s, wt p * ∑ b, toLexInProof p b + I * ∑ p ∈ s, wt p * iooCarrier p := by
-    have e1 : a₀ * ∑ b, SmoothHypersurfacesImpl b = ∑ b, ∑ p ∈ s, wt p * (a₀ * idx p b) := by
+  have hS1 : a₀ * ∑ b, argumentInProof_158 b ≤ ∑ p ∈ s, wt p * ∑ b, toLexInProof p b + I * ∑ p ∈ s, wt p * iooCarrier p := by
+    have e1 : a₀ * ∑ b, argumentInProof_158 b = ∑ b, ∑ p ∈ s, wt p * (a₀ * idx p b) := by
       rw [Finset.mul_sum]
       refine Finset.sum_congr rfl fun b _ => ?_
       rw [hSmoothHypersurfacesEqIdx b, Finset.mul_sum]
@@ -54,18 +54,18 @@ theorem sumEqRange {ι κ : Type} [Fintype ι] (s : Finset κ) (submoduleSubmodu
     rw [e1, ← e2]
     exact Finset.sum_le_sum fun b _ => Finset.sum_le_sum fun p hp =>
       mul_le_mul_of_nonneg_left (by linarith [hflatImpl p hp b]) (hwt p hp)
-  have hS2 : a₀ * ∑ b, SmoothHypersurfacesImpl b ≤ D - continuousLinearMapProj_2 * a₀ * ∑ b, SubfieldAlgebraicIndependent b + hLogBound_58 / 2 * a₀ * MatrixPosDefCondition_4 + 2 * (I * a₀ / (3 * t)) := by
+  have hS2 : a₀ * ∑ b, argumentInProof_158 b ≤ D - continuousLinearMapProj_2 * a₀ * ∑ b, SubfieldAlgebraicIndependent b + hLogBound_58 / 2 * a₀ * MatrixPosDefCondition_4 + 2 * (I * a₀ / (3 * t)) := by
     have h1 := mul_le_mul_of_nonneg_left hfe hI0
     have e : I * (a₀ / (3 * t)) = I * a₀ / (3 * t) := by ring
     linarith
-  have frameInProof_2 : ∑ b, SmoothHypersurfacesImpl b ≤ D / a₀ - continuousLinearMapProj_2 * ∑ b, SubfieldAlgebraicIndependent b + hLogBound_58 / 2 * MatrixPosDefCondition_4 + 2 * (I / (3 * t)) := by
+  have frameInProof_2 : ∑ b, argumentInProof_158 b ≤ D / a₀ - continuousLinearMapProj_2 * ∑ b, SubfieldAlgebraicIndependent b + hLogBound_58 / 2 * MatrixPosDefCondition_4 + 2 * (I / (3 * t)) := by
     refine le_of_mul_le_mul_left ?_ ha₀
     have e : a₀ * (D / a₀ - continuousLinearMapProj_2 * ∑ b, SubfieldAlgebraicIndependent b + hLogBound_58 / 2 * MatrixPosDefCondition_4 + 2 * (I / (3 * t))) =
         D - continuousLinearMapProj_2 * a₀ * ∑ b, SubfieldAlgebraicIndependent b + hLogBound_58 / 2 * a₀ * MatrixPosDefCondition_4 + 2 * (I * a₀ / (3 * t)) := by
       field_simp
     rw [e]
     exact hS2
-  have hAddBound_18 : ∀ b, submoduleSubmodule_2 b ≤ SmoothHypersurfacesImpl b - n * MulNeZeroMapMulCondition * SubfieldAlgebraicIndependent b + SubfieldAlgebraicIndependent b * submoduleFrame_5 b / G + n * f * hPowerSeriesGt * SubfieldAlgebraicIndependent b + eCImpl := by
+  have hAddBound_18 : ∀ b, submoduleSubmodule_2 b ≤ argumentInProof_158 b - n * MulNeZeroMapMulCondition * SubfieldAlgebraicIndependent b + SubfieldAlgebraicIndependent b * submoduleFrame_5 b / G + n * f * hPowerSeriesGt * SubfieldAlgebraicIndependent b + eCImpl := by
     intro b
     have h2 : SubfieldAlgebraicIndependent b * (G * n * MulNeZeroMapMulCondition - submoduleFrame_5 b - G * n * f * hPowerSeriesGt) ≤ SubfieldAlgebraicIndependent b * submoduleSubmoduleSubmoduleFrame b :=
       mul_le_mul_of_nonneg_left (hENNRealGt b) (coreInProof_94 b)
@@ -75,7 +75,7 @@ theorem sumEqRange {ι κ : Type} [Fintype ι] (s : Finset κ) (submoduleSubmodu
         n * MulNeZeroMapMulCondition * SubfieldAlgebraicIndependent b - SubfieldAlgebraicIndependent b * submoduleFrame_5 b / G - n * f * hPowerSeriesGt * SubfieldAlgebraicIndependent b := by
       field_simp
     linarith [hcountImpl b]
-  have hsum : ∑ b, submoduleSubmodule_2 b ≤ ∑ b, SmoothHypersurfacesImpl b - n * MulNeZeroMapMulCondition * ∑ b, SubfieldAlgebraicIndependent b + ∑ b, SubfieldAlgebraicIndependent b * submoduleFrame_5 b / G +
+  have hsum : ∑ b, submoduleSubmodule_2 b ≤ ∑ b, argumentInProof_158 b - n * MulNeZeroMapMulCondition * ∑ b, SubfieldAlgebraicIndependent b + ∑ b, SubfieldAlgebraicIndependent b * submoduleFrame_5 b / G +
       n * f * hPowerSeriesGt * ∑ b, SubfieldAlgebraicIndependent b + I * eCImpl := by
     have h := Finset.sum_le_sum fun b (_ : b ∈ Finset.univ) => hAddBound_18 b
     simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum, Finset.sum_const,
@@ -83,7 +83,7 @@ theorem sumEqRange {ι κ : Type} [Fintype ι] (s : Finset κ) (submoduleSubmodu
     linarith
   have hr' : (lq - idxToLex - hLogBound_58) * ∑ b, SubfieldAlgebraicIndependent b ≤ (continuousLinearMapProj_2 + n * MulNeZeroMapMulCondition) * ∑ b, SubfieldAlgebraicIndependent b :=
     mul_le_mul_of_nonneg_right (by linarith) hSumEqSumNonneg_8
-  have hl' : (idxToLex + hLogBound_58 + n * f * hPowerSeriesGt) * ∑ b, SubfieldAlgebraicIndependent b ≤ l2Impl * ∑ b, SubfieldAlgebraicIndependent b := mul_le_mul_of_nonneg_right differentiableOnEqExp hSumEqSumNonneg_8
+  have hl' : (idxToLex + hLogBound_58 + n * f * hPowerSeriesGt) * ∑ b, SubfieldAlgebraicIndependent b ≤ l2Impl * ∑ b, SubfieldAlgebraicIndependent b := mul_le_mul_of_nonneg_right argumentInProof_397 hSumEqSumNonneg_8
   have hPowIdentity_106 : I * eCImpl ≤ I * (1 / (3 * t)) := mul_le_mul_of_nonneg_left hce hI0
   have hSqrtEqSqrtNonneg : hLogBound_58 / 2 * MatrixPosDefCondition_4 ≤ G * hLogBound_58 * NE := by
     have h1 : hLogBound_58 / 2 * MatrixPosDefCondition_4 ≤ hLogBound_58 / 2 * (G * NE) := mul_le_mul_of_nonneg_left hsq (by linarith)
@@ -98,8 +98,8 @@ theorem sumEqRange {ι κ : Type} [Fintype ι] (s : Finset κ) (submoduleSubmodu
   linarith
 
 open Classical in
-theorem ncardCardEqFilter {β₀ A a : ℝ} {c : ℕ} {B : ℝ} {subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B} {K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl : ℕ}
-    (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl) (U : ℝ) (f : (L ≃ₐ[ℚ] L) → ℝ → ℝ) :
+theorem ncardCardEqFilter {β₀ A a : ℝ} {c : ℕ} {B : ℝ} {subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B} {K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152 : ℕ}
+    (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152) (U : ℝ) (f : (L ≃ₐ[ℚ] L) → ℝ → ℝ) :
     iicPrime_2 (frobeniusWeight L) K₀ ((R.q₀ : ℝ) ^ 2) U f f =
       ∑ p ∈ R.logLeFinrank, subalgebraInProof.w.logCard p.1 * iccLog_3 (p.1.1.P : ℕ) (R.L' p).frameInProof ((R.q₀ : ℝ) ^ 2) U f := by
   rw [iicIdentity_3, R.subalgebraEqIic (fun P c => iccLog_3 P c ((R.q₀ : ℝ) ^ 2) U f)]
@@ -110,9 +110,9 @@ theorem ncardCardEqFilter {β₀ A a : ℝ} {c : ℕ} {B : ℝ} {subalgebraInPro
 end RpowPosOfPosNEqTheory
 
 open Classical in
-theorem SubalgebraGamPrimitiveElementData.rangeEqIdeal (hH : ZeroFreeHalfPlane.Field.QuantitativeImpl.NeZeroMeasurableConditionCondition L) (hR : AlgebraMapToExtCondition L) (hC : IicPrimeCardCondition (frobeniusWeight L)) :
-    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 primitiveElementConstantImpl c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
-    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl), x₀ ≤ subalgebraInProof.x →
+theorem SubalgebraGamPrimitiveElementData.rangeEqIdeal (hH : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) (hR : AlgebraMapToExtCondition L) (hC : IicPrimeCardCondition (frobeniusWeight L)) :
+    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 argumentInProof_152 c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
+    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152), x₀ ≤ subalgebraInProof.x →
       ∑ b, iicRexp (frobeniusWeight L) K₀ (Real.log subalgebraInProof.x) (univFilter_10 L subalgebraInProof.η subalgebraInProof.detEqFromCols subalgebraInProof.start subalgebraInProof.ψ b) ≤
         subalgebraInProof.D / (subalgebraInProof.h * subalgebraInProof.x) - Real.log subalgebraInProof.q * ∑ b, rexpInProof (Real.log subalgebraInProof.x) (univFilter_10 L subalgebraInProof.η subalgebraInProof.detEqFromCols subalgebraInProof.start subalgebraInProof.ψ b) +
           ∑ b, (rexpInProof (Real.log subalgebraInProof.x) (univFilter_10 L subalgebraInProof.η subalgebraInProof.detEqFromCols subalgebraInProof.start subalgebraInProof.ψ b) *
@@ -124,12 +124,12 @@ theorem SubalgebraGamPrimitiveElementData.rangeEqIdeal (hH : ZeroFreeHalfPlane.F
   obtain ⟨c₁, hc₁⟩ := SubalgebraGamPrimitiveElementData.fderivEqMul hH hR β₀ A a K₀ Q cH
   obtain ⟨c₂, hc₂⟩ := SubalgebraGamPrimitiveElementData.algebraMapMapRingHom (L := L) β₀ A a K₀ Q cH
   obtain ⟨C, hCK⟩ := hC K₀
-  refine ⟨max c₁ c₂, fun gamPrimitiveElementConstant_8 hOneBound_41 gam_2 primitiveElementConstantImpl c B => ?_⟩
-  obtain ⟨x₁, hx₁⟩ := hc₁ gamPrimitiveElementConstant_8 (le_of_max_le_left hOneBound_41) gam_2 primitiveElementConstantImpl c B
-  obtain ⟨x₂, hx₂⟩ := hc₂ gamPrimitiveElementConstant_8 (le_of_max_le_right hOneBound_41) gam_2 primitiveElementConstantImpl c B
-  obtain ⟨x₃, hx₃⟩ := RpowPosOfPosNEqTheory.logIdentity_6 (L := L) β₀ A a K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl c B
-  obtain ⟨x₄, hSubalgebraEqLeTrans_4⟩ := RpowPosOfPosNEqTheory.subalgebraBound_17 (L := L) β₀ A a K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl c B C
-  obtain ⟨x₅, hSubalgebraEqLeTrans_8⟩ := RpowPosOfPosNEqTheory.subalgebraBound_19 (L := L) β₀ A a K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl c B
+  refine ⟨max c₁ c₂, fun gamPrimitiveElementConstant_8 hOneBound_41 gam_2 argumentInProof_152 c B => ?_⟩
+  obtain ⟨x₁, hx₁⟩ := hc₁ gamPrimitiveElementConstant_8 (le_of_max_le_left hOneBound_41) gam_2 argumentInProof_152 c B
+  obtain ⟨x₂, hx₂⟩ := hc₂ gamPrimitiveElementConstant_8 (le_of_max_le_right hOneBound_41) gam_2 argumentInProof_152 c B
+  obtain ⟨x₃, hx₃⟩ := RpowPosOfPosNEqTheory.logIdentity_6 (L := L) β₀ A a K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152 c B
+  obtain ⟨x₄, hSubalgebraEqLeTrans_4⟩ := RpowPosOfPosNEqTheory.subalgebraBound_17 (L := L) β₀ A a K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152 c B C
+  obtain ⟨x₅, hSubalgebraEqLeTrans_8⟩ := RpowPosOfPosNEqTheory.subalgebraBound_19 (L := L) β₀ A a K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152 c B
   refine ⟨max (max x₁ x₂) (max (max x₃ x₄) (max x₅ 2)), fun subalgebraInProof R hx => ?_⟩
   have hxa : max x₁ x₂ ≤ subalgebraInProof.x := le_trans (le_max_left _ _) hx
   have hxb : max (max x₃ x₄) (max x₅ 2) ≤ subalgebraInProof.x := le_trans (le_max_right _ _) hx
@@ -141,19 +141,19 @@ theorem SubalgebraGamPrimitiveElementData.rangeEqIdeal (hH : ZeroFreeHalfPlane.F
   have hSubalgebraEqLeTrans_15 : (2 : ℝ) ≤ subalgebraInProof.x := le_trans (le_trans (le_max_right _ _) (le_max_right _ _)) hxb
   have hclImpl := hx₁ subalgebraInProof R hx1
   obtain ⟨hflatImpl, -⟩ := hx₂ subalgebraInProof R hx2
-  have differentiableOnEqExp := hx₃ subalgebraInProof R hx3
+  have argumentInProof_397 := hx₃ subalgebraInProof R hx3
   have hce := hSubalgebraEqLeTrans_4 subalgebraInProof R hPowLeX_3
   have hfe := hSubalgebraEqLeTrans_8 subalgebraInProof R hSubalgebraEqLeTrans_2
   have hSubalgebraIdentity_72 : (1 : ℝ) ≤ subalgebraInProof.x := by linarith
   have hxpos : 0 < subalgebraInProof.x := by linarith
   have hT : (1 : ℝ) ≤ subalgebraInProof.sc.T := by linarith [subalgebraInProof.sc.tEqLeSelfPowLe]
   have isPreconnectedInProof_12 : (1 : ℝ) ≤ subalgebraInProof.sc.T ^ c := one_le_pow₀ hT
-  have hh : (1 : ℝ) ≤ subalgebraInProof.h := le_trans isPreconnectedInProof_12 subalgebraInProof.isDedekindDomainNeIsIntegral.hPowLeH
+  have hh : (1 : ℝ) ≤ subalgebraInProof.h := le_trans isPreconnectedInProof_12 subalgebraInProof.scales.hPowLeH
   have ha₀ : 0 < subalgebraInProof.a₀ := by
     show 0 < subalgebraInProof.h * subalgebraInProof.x
     exact mul_pos (by linarith) hxpos
   have hlo : 1 ≤ subalgebraInProof.sc.lo :=
-    le_trans (one_le_pow₀ (by nlinarith)) subalgebraInProof.isDedekindDomainNeIsIntegral.mulBoundInProof_2
+    le_trans (one_le_pow₀ (by nlinarith)) subalgebraInProof.scales.mulBoundInProof_2
   have hη : 0 < subalgebraInProof.η := lt_of_lt_of_le (Real.rpow_pos_of_pos hxpos _) subalgebraInProof.hPowBound_8
   have sinInProof_4 : 0 < R.valuationBound_2 := div_pos hη (by exact_mod_cast R.hValuePos_9)
   have hE : (1 : ℝ) < (a + 12) * cH + 10 * (a + 8) := by
@@ -229,7 +229,7 @@ theorem SubalgebraGamPrimitiveElementData.rangeEqIdeal (hH : ZeroFreeHalfPlane.F
           (fun k => (R.L' p).flat subalgebraInProof.a₀ (R.S k) τ j)).symm
       rw [hsum, hfb] at h
       exact h)
-    hclImpl (R.logBound_253 hlo) differentiableOnEqExp hce hfe hsq
+    hclImpl (R.logBound_253 hlo) argumentInProof_397 hce hfe hsq
   exact key
 
 open Classical in
@@ -249,10 +249,10 @@ theorem QuantitativeNeZeroStartScData.primeDiscrLeSubalgebra {β₀ A a : ℝ} {
   haveI : IsEmpty (Fin subalgebraInProof.N) := by rw [hN]; infer_instance
   have hD := RpowPosOfPosNEqTheory.valueNonneg_4 hN
   have hT : (1 : ℝ) ≤ subalgebraInProof.sc.T := by linarith [subalgebraInProof.sc.tEqLeSelfPowLe]
-  have hh : (1 : ℝ) ≤ subalgebraInProof.h := le_trans (one_le_pow₀ hT) subalgebraInProof.isDedekindDomainNeIsIntegral.hPowLeH
+  have hh : (1 : ℝ) ≤ subalgebraInProof.h := le_trans (one_le_pow₀ hT) subalgebraInProof.scales.hPowLeH
   have hx : 0 < subalgebraInProof.x := by
     have h1 := subalgebraInProof.sc.nBound
-    rw [subalgebraInProof.isDedekindDomainNeIsIntegral.n_eq] at h1
+    rw [subalgebraInProof.scales.n_eq] at h1
     exact Nat.ceil_pos.mp h1
   simp only [Finset.univ_eq_empty, Finset.sum_empty, hI, Nat.cast_zero, zero_div, mul_zero, sub_zero,
     add_zero]

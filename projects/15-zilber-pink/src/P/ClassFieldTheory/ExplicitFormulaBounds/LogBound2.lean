@@ -3,7 +3,7 @@ import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.ExplicitFormulaBounds.IsGreatestIsSquare
 import P.ClassFieldTheory.ExplicitFormulaBounds.ArithmeticEffectiveForm
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace VonMangoldtArithmeticFunctionTheory
 
 open Complex
@@ -57,14 +57,14 @@ private lemma powLeAdd_45 (l n s L t u K A B : ℝ) (hl : 0 ≤ l) (hn : 1 ≤ n
       (A / 50 + 16 / 5 * B + 20 * k) := ⟨_, rfl⟩
   obtain ⟨C0, hC0Impl⟩ : ∃ c : ℝ, c = (s * 6 + (L ^ 2 / 50 + 16 / 5 * L + 20)) * m +
       6 * (8 * s * m ^ 2 + 2 * t * k ^ 2) + (A / 50 + 16 / 5 * B + 20 * k) + 3 := ⟨_, rfl⟩
-  have fromBlocksIdentity : submoduleResidueField ≤ 3 / 2 * s := by
+  have argumentInProof_473 : submoduleResidueField ≤ 3 / 2 * s := by
     rw [hClosureMembership]; linarith
   have normIff : addSubgroupLam + C0 ≤ 3 / 2 * s * L := by
     rw [shortInProof_3, hC0Impl]; linarith
   have b0Impl : 0 ≤ C0 := by
     rw [hC0Impl]; linarith
   have hn0Impl : 0 ≤ n := by linarith
-  have q1Impl := mul_le_mul_of_nonneg_left fromBlocksIdentity hl
+  have q1Impl := mul_le_mul_of_nonneg_left argumentInProof_473 hl
   have q2Impl := mul_le_mul_of_nonneg_left normIff hn0Impl
   have q3Impl := mul_le_mul_of_nonneg_right hn b0Impl
   calc _ = l * submoduleResidueField + n * addSubgroupLam + C0 := by rw [hClosureMembership, shortInProof_3, hC0Impl, hm, hk]; ring
@@ -122,4 +122,4 @@ theorem logBound_351 (l n x : ℝ) (hl : 0 ≤ l) (hn : 1 ≤ n) (hx : 3000 ≤ 
     ht0Impl ht hu hKEqPeriodPair hA0Impl hA hB0 hB
 
 end VonMangoldtArithmeticFunctionTheory
-end DeductionImpl
+end ClassFieldTheory

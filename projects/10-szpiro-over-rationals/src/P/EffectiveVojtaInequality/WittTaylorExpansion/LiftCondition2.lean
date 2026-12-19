@@ -297,7 +297,7 @@ private theorem natDegreeZeroLe (𝒜 : UniformlyEncardCondition γ (σ ⊕ ν) 
 
 end Cover
 
-private theorem bLePow {G : ℕ → ℕ} (hG : ValuationCondition G) (g : ℕ) : 40 * (g + 1) ^ 3 ≤ G^[99] g := by
+private theorem bLePow {G : ℕ → ℕ} (hG : IsGrowthFunction G) (g : ℕ) : 40 * (g + 1) ^ 3 ≤ G^[99] g := by
   have hidImpl : id ≤ G := fun b =>
     (Nat.le_add_right b 2).trans ((Nat.le_self_pow (by omega) _).trans (hG.2 b))
   have h2 : G (G g) ≤ G^[99] g := by

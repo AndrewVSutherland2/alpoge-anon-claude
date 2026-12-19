@@ -73,7 +73,7 @@ theorem MvPolynomialHasSumCondition.centerInvariant (constantCoeffEqAdd : MvPoly
   rw [((constantCoeffEqAdd n (S.integer K) F).2.2.2.2.2.1 K _).1, ← e, (constantCoeffEqAdd n K _).2.1, toFunInvFun _ g' g₀ u hu]
 
 theorem depCondition_2 : MvPolynomialIsHomogeneousCondition_3 → CharZeroValuationSubringCondition → ValuationSubringMvPolynomial_5 → NumberFieldHeightOneSpectrum_3 → NumberFieldFinrankCondition_6 → DomIntegralIdentityFinFaceData := by
-  intro constantCoeffEqAdd ilImpl normedFieldEqNorm la measureInProof_2 n d hd K _ _ S hS D D0Impl
+  intro constantCoeffEqAdd ilImpl normedFieldEqNorm la argumentInProof_487 n d hd K _ _ S hS D D0Impl
   obtain ⟨M, E, hM, hE⟩ : ∃ (M : ℕ) (E : S.integer K), 0 < M ∧ (M : S.integer K) = E * D := by
     obtain ⟨y, y0Impl, hy⟩ := ((IsFractionRing.isAlgebraic_iff ℤ ℚ K).2 (Algebra.IsAlgebraic.isAlgebraic (D : K)⁻¹)).exists_integral_multiple
     have hSubtypeDistinct_4 : (D : K) ≠ 0 := fun z => D0Impl (Subtype.ext z)
@@ -93,7 +93,7 @@ theorem depCondition_2 : MvPolynomialIsHomogeneousCondition_3 → CharZeroValuat
     · exact ValuationSubring.mem_top _
     · exact S.integer_valuation_le_one K x fun hvImpl => (ilImpl.2 K).2 hS.toFinset v (hS.mem_toFinset.2 hvImpl) hO
   generalize (∏ w ∈ hS.toFinset, Ideal.absNorm w.asIdeal) = N at hN sub
-  obtain ⟨c, hc⟩ := measureInProof_2 n d (Module.finrank ℚ K) hd
+  obtain ⟨c, hc⟩ := argumentInProof_487 n d (Module.finrank ℚ K) hd
   have hc := hc K rfl (N * M)
   generalize (c * (((N * M : ℕ) : ℝ) * |(discr K : ℝ)|) ^ c : ℝ) = H at hc
   choose U hU hU' using MvPolynomialHasSumCondition.centerInvariant constantCoeffEqAdd normedFieldEqNorm la (n := n) hd hM S

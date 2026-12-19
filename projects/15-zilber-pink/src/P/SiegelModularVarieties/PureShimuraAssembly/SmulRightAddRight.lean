@@ -22,9 +22,9 @@ theorem comapIdentityMemIntegralBound {z : MatrixMvPolynomialCondition D.n ℝ} 
 
 theorem proj (h : D.SubSubmoduleCondition U x₀) : ∃ Q : FlipCondition D.n ℝ, (∀ z, Q *ᵥ z = 0 ↔ z ∈ submoduleInProof_2 U) ∧
     ∀ s, (∀ z ∈ submoduleInProof_2 U, ad D.L ℝ s *ᵥ z ∈ submoduleInProof_2 U) → Q * ad D.L ℝ s = ad D.L ℝ s * Q := by
-  obtain ⟨W, hW, hc⟩ : ∃ W : Submodule ℝ (MatrixMvPolynomialCondition D.n ℝ), (∀ w, w ∈ W ↔ ∀ z ∈ submoduleInProof_2 U, z ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ w = 0) ∧
+  obtain ⟨W, hW, hc⟩ : ∃ W : Submodule ℝ (MatrixMvPolynomialCondition D.n ℝ), (∀ w, w ∈ W ↔ ∀ z ∈ submoduleInProof_2 U, z ⬝ᵥ killingMatrix D.L ℝ *ᵥ w = 0) ∧
       (Disjoint (submoduleInProof_2 U) W → IsCompl (submoduleInProof_2 U) W) :=
-    ⟨(toBilin' (isKillingDistinct D.L ℝ)).orthogonal (submoduleInProof_2 U), fun w => forall₂_congr fun z _ => by
+    ⟨(toBilin' (killingMatrix D.L ℝ)).orthogonal (submoduleInProof_2 U), fun w => forall₂_congr fun z _ => by
       rw [← toBilin'_apply'], (LinearMap.BilinForm.isCompl_orthogonal_iff_disjoint fun a b e => by
         rwa [toBilin'_apply', traceIdentityTraceMulCommEq, ← toBilin'_apply'] at e).2⟩
   have d : ∀ w ∈ submoduleInProof_2 U, w ∈ W → w = 0 := fun w a b => by_contra fun n => by

@@ -115,7 +115,7 @@ theorem iicPrimeLeSqrt (sh : G → ℕ → ℝ) (h0 : ∀ c p, 0 ≤ sh c p) (h1
     split_ifs with hc
     · have hp1 : (1 : ℝ) ≤ p := by exact_mod_cast hp.one_lt.le
       have hpX : (p : ℝ) ≤ 2 * X := le_trans (le_self_pow₀ hp1 (by omega)) hc.2
-      have differentiableOnEqExp : Real.log p ≤ Real.log (2 * X) := Real.log_le_log (by linarith) hpX
+      have argumentInProof_397 : Real.log p ≤ Real.log (2 * X) := Real.log_le_log (by linarith) hpX
       have hsum : ∑ c ∈ Finset.univ.filter (fun c : G => c ^ j = 1), sh c p ≤ Fintype.card G := by
         calc ∑ c ∈ Finset.univ.filter (fun c : G => c ^ j = 1), sh c p
             ≤ ∑ c ∈ Finset.univ.filter (fun c : G => c ^ j = 1), (1 : ℝ) :=
@@ -125,9 +125,9 @@ theorem iicPrimeLeSqrt (sh : G → ℕ → ℝ) (h0 : ∀ c p, 0 ≤ sh c p) (h1
               exact_mod_cast (Finset.card_filter_le _ _).trans (le_of_eq Finset.card_univ)
       have hs0 : 0 ≤ ∑ c ∈ Finset.univ.filter (fun c : G => c ^ j = 1), sh c p :=
         Finset.sum_nonneg (fun c _ => h0 c p)
-      have hAlgebraMapNeZero : 0 ≤ Real.log p := Real.log_nonneg hp1
+      have argumentInProof_405 : 0 ≤ Real.log p := Real.log_nonneg hp1
       calc Real.log p * ∑ c ∈ Finset.univ.filter (fun c : G => c ^ j = 1), sh c p
-          ≤ Real.log (2 * X) * Fintype.card G := mul_le_mul differentiableOnEqExp hsum hs0 (by linarith)
+          ≤ Real.log (2 * X) * Fintype.card G := mul_le_mul argumentInProof_397 hsum hs0 (by linarith)
         _ = B := rfl
     · exact hB0
   set P' := ((Finset.Iic N).filter (fun p : ℕ => p.Prime)).filter (fun p : ℕ => (p : ℝ) ^ 2 ≤ 2 * X)

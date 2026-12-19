@@ -31,15 +31,15 @@ theorem matrixGt_57 (mulNonsingInvCancelLeftDetSmul : SubsemiringDepMatrixCondit
   obtain ⟨p, p', p0, p1, expMemC_2⟩ := expMemC_2 n q'
   refine ⟨q', p, p', p0, p1, fun g q c => ?_⟩
   obtain ⟨c₃, addBoundMvPolynomial⟩ := addBoundMvPolynomial q' n g q
-  have : PureShimuraBounds.SizeBounds.Bd ((PureShimuraBounds.SizeBounds.subringInProof_5 D₀).depGt ((PureShimuraBounds.SizeBounds.subringInProof_5 t₀).depGt ((PureShimuraBounds.SizeBounds.subringInProof_5 H₀).depGt ((PureShimuraBounds.SizeBounds.subringInProof_5 φ₀).depGt ((PureShimuraBounds.SizeBounds.subringInProof_5 n).depGt ((PureShimuraBounds.SizeBounds.subringInProof_5 g).depGt ((PureShimuraBounds.SizeBounds.subringInProof_5 q).depGt (PureShimuraBounds.SizeBounds.subringInProof_5 c)))))))) (PureShimuraBounds.SizeBounds.subringInProof_5 c₁) (PureShimuraBounds.SizeBounds.mvPolynomialInProof_3 65) := ⟨PureShimuraBounds.SizeBounds.RelativeInequalityAt.le⟩
-  have : PureShimuraBounds.SizeBounds.Bd ((PureShimuraBounds.SizeBounds.subringInProof_5 D₀).depGt ((PureShimuraBounds.SizeBounds.subringInProof_5 t₀).depGt ((PureShimuraBounds.SizeBounds.subringInProof_5 H₀).depGt ((PureShimuraBounds.SizeBounds.subringInProof_5 φ₀).depGt ((PureShimuraBounds.SizeBounds.subringInProof_5 n).depGt ((PureShimuraBounds.SizeBounds.subringInProof_5 g).depGt ((PureShimuraBounds.SizeBounds.subringInProof_5 q).depGt (PureShimuraBounds.SizeBounds.subringInProof_5 c)))))))) (PureShimuraBounds.SizeBounds.subringInProof_5 c₃) (PureShimuraBounds.SizeBounds.mvPolynomialInProof_3 65) := ⟨PureShimuraBounds.SizeBounds.RelativeInequalityAt.le⟩
+  have : PureShimuraBounds.SizeBounds.Bd ((PureShimuraBounds.SizeBounds.subringInProof_5 D₀).depGt ((PureShimuraBounds.SizeBounds.subringInProof_5 t₀).depGt ((PureShimuraBounds.SizeBounds.subringInProof_5 H₀).depGt ((PureShimuraBounds.SizeBounds.subringInProof_5 φ₀).depGt ((PureShimuraBounds.SizeBounds.subringInProof_5 n).depGt ((PureShimuraBounds.SizeBounds.subringInProof_5 g).depGt ((PureShimuraBounds.SizeBounds.subringInProof_5 q).depGt (PureShimuraBounds.SizeBounds.subringInProof_5 c)))))))) (PureShimuraBounds.SizeBounds.subringInProof_5 c₁) (PureShimuraBounds.SizeBounds.mvPolynomialInProof_3 65) := ⟨PureShimuraBounds.SizeBounds.SizeBoundAt.le⟩
+  have : PureShimuraBounds.SizeBounds.Bd ((PureShimuraBounds.SizeBounds.subringInProof_5 D₀).depGt ((PureShimuraBounds.SizeBounds.subringInProof_5 t₀).depGt ((PureShimuraBounds.SizeBounds.subringInProof_5 H₀).depGt ((PureShimuraBounds.SizeBounds.subringInProof_5 φ₀).depGt ((PureShimuraBounds.SizeBounds.subringInProof_5 n).depGt ((PureShimuraBounds.SizeBounds.subringInProof_5 g).depGt ((PureShimuraBounds.SizeBounds.subringInProof_5 q).depGt (PureShimuraBounds.SizeBounds.subringInProof_5 c)))))))) (PureShimuraBounds.SizeBounds.subringInProof_5 c₃) (PureShimuraBounds.SizeBounds.mvPolynomialInProof_3 65) := ⟨PureShimuraBounds.SizeBounds.SizeBoundAt.le⟩
   obtain ⟨e, he⟩ := PureShimuraBounds.SizeBounds.matrixSubring_4 (P := fun e => ∀ X : ℕ, X + (X * 3 + 2) ^ c₁ + (X + (X * 3 + 2) ^ c₁ + 2) ^ c₃ + (X + (X * 3 + 2) ^ c₁ + 2) ^ c ≤ (X + 2) ^ e) (by
     simpa only [Polynomial.eval_add, Polynomial.eval_pow, Polynomial.eval_mul, Polynomial.eval_X, Polynomial.eval_ofNat, Polynomial.eval_one] using traceLePow (.X + (.X * 3 + 2) ^ c₁ + (.X + (.X * 3 + 2) ^ c₁ + 2) ^ c₃ + (.X + (.X * 3 + 2) ^ c₁ + 2) ^ c))
   simp only [mul_comm _ 3] at he
-  refine ⟨e, fun M N b a D ι X t α l l₀ r τ 𝒥 Γ s totalDegreeIffEval toAffinePoint ex ia la instNoIndexOfNat o => ?_⟩
-  obtain ⟨H, φ, ι', u, d1, e1, hToBlocks, kl, ilImpl, l2Impl, dl, lv, sp⟩ := mulNonsingInvCancelLeftDetSmul D ι X t X α l s totalDegreeIffEval toAffinePoint ex ia la
+  refine ⟨e, fun M N b a D ι X t α l l₀ r τ 𝒥 Γ s argumentInProof_518 toAffinePoint ex ia la instNoIndexOfNat o => ?_⟩
+  obtain ⟨H, φ, ι', u, d1, e1, hToBlocks, kl, ilImpl, l2Impl, dl, lv, sp⟩ := mulNonsingInvCancelLeftDetSmul D ι X t X α l s argumentInProof_518 toAffinePoint ex ia la
   obtain ⟨Γ', natAbsInProof_2, g1, g2⟩ := lv Γ X o.lv
-  obtain ⟨hl, j, matrixMvPolynomial, hForallMemImage, hj⟩ := expMemC_2 D H l φ _ totalDegreeIffEval s ilImpl l2Impl u kl
+  obtain ⟨hl, j, matrixMvPolynomial, hForallMemImage, hj⟩ := expMemC_2 D H l φ _ argumentInProof_518 s ilImpl l2Impl u kl
   generalize aevalIff_2 (α * ι) c₀ = z at *
   obtain ⟨ψ, lieLeNorm⟩ := mulEqOne_8 u
   have fx : ∀ y ∈ H.X, aevalIff_2 φ y + z ∈ subgroupRingAut D (matrixInProof_6 l) := fun y m => u.evalDistinct.le ⟨y, m, rfl⟩
@@ -61,8 +61,8 @@ theorem matrixGt_57 (mulNonsingInvCancelLeftDetSmul : SubsemiringDepMatrixCondit
         H.castGt (adjoinEqA H γ') y ^ (N * (p' * a) * k) * j y ^ (a * N * k) := fun γ m γ' a b y v k => by
     rw [mul_comm N, mul_comm N, mul_assoc p, mul_assoc p, mul_assoc p', mul_assoc p', pow_mul _ p, pow_mul _ p', ← mul_pow, ← mul_pow,
       (hj y v).2 γ (o.lv.1 m) γ' a b]
-  refine ⟨H, φ, ι', _, fun y => 𝒥 (aevalIff_2 φ y + z) * j y ^ a, Γ', u, d1, e1, u.hom.2.1.ge.trans ((rank_le_height φ).trans totalDegreeIffEval), by omega,
-    impOfNatLe_3 hToBlocks (by omega), ⟨ilImpl, l2Impl⟩, ⟨submonoidEnd_6 (addBoundMvPolynomial D l₀ r τ (X + (3 * X + 2) ^ c₁) totalDegreeIffEval s (impOfNatLe_3 toAffinePoint (by omega)).2.2.2.2.1
+  refine ⟨H, φ, ι', _, fun y => 𝒥 (aevalIff_2 φ y + z) * j y ^ a, Γ', u, d1, e1, u.hom.2.1.ge.trans ((rank_le_height φ).trans argumentInProof_518), by omega,
+    impOfNatLe_3 hToBlocks (by omega), ⟨ilImpl, l2Impl⟩, ⟨submonoidEnd_6 (addBoundMvPolynomial D l₀ r τ (X + (3 * X + 2) ^ c₁) argumentInProof_518 s (impOfNatLe_3 toAffinePoint (by omega)).2.2.2.2.1
       (submonoidEnd_6 o.comapIffValuation (by omega)) l H φ z pairIdentity ilImpl l2Impl (impDenIdentity dl (by omega)) u d1 kl) (by omega),
       ⟨hfMulApply ((hl _).2 ⟨𝒥, o.finrankEqProd.1, fun _ _ => rfl⟩) matrixMvPolynomial.1 a, o.finrankEqProd.2.imp fun C k => ⟨k.1, fun y m => ?_⟩⟩,
       ⟨natAbsInProof_2.1, natAbsInProof_2.2.1, natAbsInProof_2.2.2.trans ((Nat.pow_le_pow_left (by omega) _).trans (show (3 * X + 2) ^ c₁ ≤ _ by omega))⟩,

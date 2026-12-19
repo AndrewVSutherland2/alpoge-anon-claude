@@ -254,7 +254,7 @@ theorem detIdentity_6 {n k : ℕ} {s s' r r' A B t z z' : ℂ} (s0 : s ≠ 0) (s
   linear_combination h2 - s ^ (n * k) * A ^ k * b + s' ^ (n * k) * B ^ k * a
 
 omit C c in
-theorem subInProof_6 (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (hc : Lie.PtsBijOnCondition) (ce : Lie.TailGtPolynomialCondition) (cn : BasisAevalIdentityCondition) (lv : PureShimura.F.CanonicalHeightsImpl) (addBound_3 : PureShimura.F.LieSubmoduleCondition) (wo : MonodromyFramework.SubringMatrixCondition) (wz : MinpolyIdentityPderivDivisibility) (disjointCen : SubringPderivDivisibilityCondition)
+theorem subInProof_6 (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (hc : Lie.PtsBijOnCondition) (ce : Lie.TailGtPolynomialCondition) (cn : BasisAevalIdentityCondition) (lv : PureShimura.F.MemCongruenceSubgroupIff) (addBound_3 : PureShimura.F.LieSubmoduleCondition) (wo : MonodromyFramework.SubringMatrixCondition) (wz : MinpolyIdentityPderivDivisibility) (disjointCen : SubringPderivDivisibilityCondition)
     (sl : SL) : MeasurableConditionSubsemiringDep := fun D C c k w => by
   obtain ⟨ζ, z, i1Impl, i2Impl, z0, H⟩ := mvPolynomialNeZero_3 C c a2 addBound_3 wo wz disjointCen three_pos dvd_rfl w
   refine ⟨ζ, z, ⟨i1Impl, i2Impl⟩, z0, fun σ u α β M e a b p U => ?_⟩
@@ -365,7 +365,7 @@ theorem idealEqLog (hc : Lie.PtsBijOnCondition) (ce : Lie.TailGtPolynomialCondit
         mvPolynomialEqSum).trans (det_eq_zero_of_column_eq_zero p.succ fun l => by simp)))⟩
     obtain ⟨G, -, e⟩ := finrankIdentity c hc ce mvPolynomialEqSum
     have e1 : D.pm D.y₀ = 0 := e.symm.trans (Matrix.ext fun i j => by simp [mul_apply])
-    have e2 : (D.natDegreeNeEval_2 D.y₀)ᵀ * isKillingDistinct D.L ℂ * 1 = 0 := mvPolynomialIdentity_4 fun u v => by
+    have e2 : (D.natDegreeNeEval_2 D.y₀)ᵀ * killingMatrix D.L ℂ * 1 = 0 := mvPolynomialIdentity_4 fun u v => by
       rw [← MonodromyFramework.ExistsGtDetOneAddMulCommTheory.mulIdentity_136, ← MonodromyFramework.ExistsGtDetOneAddMulCommTheory.mapSmulMapSubEq, e1]; simp
     rw [mul_one, ((isUnit_iff_isUnit_det _).2 (isUnitDet_3 (D := D))).mul_left_eq_zero, transpose_eq_zero] at e2
     simp [Dt.castGt, e2]

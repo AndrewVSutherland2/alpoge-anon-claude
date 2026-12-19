@@ -44,11 +44,11 @@ theorem cardFactorialAlgebraMap : ArithmeticCondition_241 := by
   refine ⟨S', ⟨V.v, V.red, V.z⟩, ⟨hV.ext, hV.inj, hV.polynomialIdentityIdentity_2, hV.polynomialIdentityIdentity, hV.polynomialIdentityEqAlgebraMap, hV.polynomialIdentityEqZero, hV.hRedEqY,
     hV.frame⟩, ⟨hT.full, fun β hβ => glue β ((nodes β).1 hβ), ?_⟩, rfl, fun β hβ => (more β ((nodes β).1 hβ)).2⟩
   change 2 * (genusImpl Ω F + S.n) ≤ 2 * ∑ i, genusImpl L (S.K i) + fin.toFinset.card + 2
-  have h1 : ∑ β ∈ R, ((V.subgroupEquivEval Ω f β : ℤ) - 1) ≤ (R.filter fun β => o β ≠ β).card := by
+  have h1 : ∑ β ∈ R, ((V.agreeingCount Ω f β : ℤ) - 1) ≤ (R.filter fun β => o β ≠ β).card := by
     rw [Finset.card_filter]
     push_cast
     refine Finset.sum_le_sum fun β _ => ?_
-    have : V.subgroupEquivEval Ω f β ≤ ({β, o β} : Finset S.endInProof).card := by
+    have : V.agreeingCount Ω f β ≤ ({β, o β} : Finset S.endInProof).card := by
       rw [← Set.ncard_coe_finset]
       refine Set.ncard_le_ncard (fun γ hγ => ?_) (Finset.finite_toSet _)
       by_cases h : γ = β

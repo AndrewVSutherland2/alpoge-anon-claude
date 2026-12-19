@@ -298,7 +298,7 @@ open Module Submodule
 
 variable {k K : Type} [Field k] [Field K] [Algebra k K]
 
-theorem countImpl {t : K} (ht0Impl : t ≠ 0) (n : ℕ)
+theorem finrank_add_finrank_H_eq {t : K} (ht0Impl : t ≠ 0) (n : ℕ)
     (hn : Module.rank k (Quot (existsCharZeroIsAlgClosed_2 k t⁻¹).toSubmodule
       ((existsCharZeroIsAlgClosed_2 k t⁻¹).toSubmodule.map (LinearMap.mulLeft k t⁻¹))) = n)
     (hL0Impl : Module.rank k ↥((existsCharZeroIsAlgClosed_2 k t).toSubmodule ⊓ (existsCharZeroIsAlgClosed_2 k t⁻¹).toSubmodule) = 1)
@@ -311,25 +311,25 @@ theorem countImpl {t : K} (ht0Impl : t ≠ 0) (n : ℕ)
   have hPle := toSubmoduleBound (k := k) (t := t) m
   rw [factorialIdentity ht0Impl m]
   unfold H
-  set constantZeroImpl := (existsCharZeroIsAlgClosed_2 k t).toSubmodule with hB0
+  set argumentInProof_141 := (existsCharZeroIsAlgClosed_2 k t).toSubmodule with hB0
   set B1Impl := (existsCharZeroIsAlgClosed_2 k t⁻¹).toSubmodule with hB1
   set P := B1Impl.map (LinearMap.mulLeft k (t ^ m)) with hP
-  have hB0' : constantZeroImpl ≤ (existsCharZeroIsAlgClosed_2 k t ⊔ existsCharZeroIsAlgClosed_2 k t⁻¹).toSubmodule := fun x hx => Algebra.mem_sup_left hx
+  have hB0' : argumentInProof_141 ≤ (existsCharZeroIsAlgClosed_2 k t ⊔ existsCharZeroIsAlgClosed_2 k t⁻¹).toSubmodule := fun x hx => Algebra.mem_sup_left hx
   have hB1' : B1Impl ≤ (existsCharZeroIsAlgClosed_2 k t ⊔ existsCharZeroIsAlgClosed_2 k t⁻¹).toSubmodule :=
     fun x hx => Algebra.mem_sup_right hx
-  have hsup : P ⊔ (constantZeroImpl ⊔ B1Impl) = (existsCharZeroIsAlgClosed_2 k t ⊔ existsCharZeroIsAlgClosed_2 k t⁻¹).toSubmodule :=
+  have hsup : P ⊔ (argumentInProof_141 ⊔ B1Impl) = (existsCharZeroIsAlgClosed_2 k t ⊔ existsCharZeroIsAlgClosed_2 k t⁻¹).toSubmodule :=
     le_antisymm (sup_le hPle (sup_le hB0' hB1'))
       (hm.trans (sup_le (le_sup_left.trans le_sup_right) le_sup_left))
-  have hmodImpl : P ⊓ constantZeroImpl ⊔ B1Impl = P ⊓ (constantZeroImpl ⊔ B1Impl) := inf_sup_assoc_of_le constantZeroImpl hSubmoduleOf
-  have h1 := rankIdentity_7 (le_sup_right : B1Impl ≤ P ⊓ constantZeroImpl ⊔ B1Impl) (sup_le inf_le_left hSubmoduleOf)
-  have h2 := rankIdentity_15 P (constantZeroImpl ⊔ B1Impl)
+  have hmodImpl : P ⊓ argumentInProof_141 ⊔ B1Impl = P ⊓ (argumentInProof_141 ⊔ B1Impl) := inf_sup_assoc_of_le argumentInProof_141 hSubmoduleOf
+  have h1 := rankIdentity_7 (le_sup_right : B1Impl ≤ P ⊓ argumentInProof_141 ⊔ B1Impl) (sup_le inf_le_left hSubmoduleOf)
+  have h2 := rankIdentity_15 P (argumentInProof_141 ⊔ B1Impl)
   rw [hsup] at h2
-  have h3 := (rankIdentity_15 (P ⊓ constantZeroImpl) B1Impl).symm
-  have hinf : P ⊓ constantZeroImpl ⊓ B1Impl = constantZeroImpl ⊓ B1Impl := by
+  have h3 := (rankIdentity_15 (P ⊓ argumentInProof_141) B1Impl).symm
+  have hinf : P ⊓ argumentInProof_141 ⊓ B1Impl = argumentInProof_141 ⊓ B1Impl := by
     rw [inf_assoc]
     exact inf_eq_right.mpr (inf_le_right.trans hSubmoduleOf)
   rw [hinf] at h3
-  have h4 := rankIdentity_10 (le_inf (inf_le_right.trans hSubmoduleOf) inf_le_left : constantZeroImpl ⊓ B1Impl ≤ P ⊓ constantZeroImpl)
+  have h4 := rankIdentity_10 (le_inf (inf_le_right.trans hSubmoduleOf) inf_le_left : argumentInProof_141 ⊓ B1Impl ≤ P ⊓ argumentInProof_141)
   rw [hmodImpl] at h1
   rw [hmodImpl] at h3
   rw [h5, h2, h3] at h1
@@ -337,7 +337,7 @@ theorem countImpl {t : K} (ht0Impl : t ≠ 0) (n : ℕ)
   have hlt := Cardinal.add_lt_aleph0_iff.mp (by rw [← h1]; exact Cardinal.natCast_lt_aleph0)
   have hRankLtAleph0IffIdentity := Module.rank_lt_aleph0_iff.mp hlt.1
   have hQf := Module.rank_lt_aleph0_iff.mp hlt.2
-  have frInProof_2 : FiniteDimensional k ↥(P ⊓ constantZeroImpl) := by
+  have frInProof_2 : FiniteDimensional k ↥(P ⊓ argumentInProof_141) := by
     apply Module.rank_lt_aleph0_iff.mp
     rw [h4]
     exact Cardinal.add_lt_aleph0 hlt.2 Cardinal.one_lt_aleph0
@@ -378,8 +378,8 @@ theorem algEquivOfInjectiveField : ArithmeticConditionCondition_13 := by
     rw [algEquivOfInjectiveField.toSubmoduleIdentity_11 h2 h2' hP2 logHeightInProof_9.2, ← Module.finrank_eq_rank,
       finrank_span_singleton one_ne_zero, Nat.cast_one]
   obtain ⟨m0, hm0⟩ := algEquivOfInjectiveField.toSubmoduleBound_3 ht0Impl h3 h3Impl
-  refine ⟨(algEquivOfInjectiveField.countImpl ht0Impl _ hn hL0Impl m0 (hm0 m0 le_rfl)).1, ?_⟩
+  refine ⟨(algEquivOfInjectiveField.finrank_add_finrank_H_eq ht0Impl _ hn hL0Impl m0 (hm0 m0 le_rfl)).1, ?_⟩
   rw [Filter.eventually_atTop]
-  exact ⟨m0, fun m hm => (algEquivOfInjectiveField.countImpl ht0Impl _ hn hL0Impl m (hm0 m hm)).2⟩
+  exact ⟨m0, fun m hm => (algEquivOfInjectiveField.finrank_add_finrank_H_eq ht0Impl _ hn hL0Impl m (hm0 m hm)).2⟩
 
 end Arithmetic.SmoothCurve

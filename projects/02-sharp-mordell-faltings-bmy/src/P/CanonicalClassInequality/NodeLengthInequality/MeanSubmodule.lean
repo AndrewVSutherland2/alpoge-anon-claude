@@ -24,13 +24,13 @@ theorem maxIdentity_21 {x y : ℝ≥0} (hx : 0 < x) (hy : 0 < y) : logLeNatAbs (
 theorem factorizationStrictBound (b : Valuation Ω ℝ≥0) {a : Ω} (ha : a ≠ 0) : 0 < b a :=
   pos_iff_ne_zero.2 ((Valuation.ne_zero_iff _).2 ha)
 
-theorem univGt_10 (aevalEqZero : BothOffVData L t) (A : Finset Ω) (hA : ∀ a ∈ A, a ≠ 0) :
+theorem univGt_10 (argumentInProof_447 : BothOffVData L t) (A : Finset Ω) (hA : ∀ a ∈ A, a ≠ 0) :
     SubmoduleColIdentityCondition fun b : FieldPointAbsoluteValueStrictData L t => logLeNatAbs (A.sup b.1) := by
   rcases A.eq_empty_or_nonempty with rfl | hNeInProof
-  · have := (aevalEqZero.product 1 one_ne_zero).1
+  · have := (argumentInProof_447.product 1 one_ne_zero).1
     simpa [logLeNatAbs] using this
   induction hNeInProof using Finset.Nonempty.cons_induction with
-  | singleton a => simpa using (aevalEqZero.product a (hA a (by simp))).1
+  | singleton a => simpa using (argumentInProof_447.product a (hA a (by simp))).1
   | cons a s ha hs ih =>
     have ih' := ih (fun x hx => hA x (by simp [hx]))
     have ha0 : a ≠ 0 := hA a (by simp)
@@ -42,7 +42,7 @@ theorem univGt_10 (aevalEqZero : BothOffVData L t) (A : Finset Ω) (hA : ∀ a �
       exact maxIdentity_21 (factorizationStrictBound b.1 ha0)
         (lt_of_lt_of_le (factorizationStrictBound b.1 (hA x (by simp [hx]))) (Finset.le_sup (f := b.1) hx))
     rw [e]
-    exact aevalEqZero.map₂ min _ _ (by simp) (aevalEqZero.product a ha0).1 ih'
+    exact argumentInProof_447.map₂ min _ _ (by simp) (argumentInProof_447.product a ha0).1 ih'
 
 theorem detLogEqUniv_2 {ι : Type} [Fintype ι] (s : ι → F) (P : PlaceImpl Ω F) (b : Valuation Ω ℝ≥0) :
     detLog s P b = ((Finset.univ.image fun i => P.val (s i / P.aevalIff_4 ^ low s P)).filter (· ≠ 0)).sup b := by
@@ -57,13 +57,13 @@ theorem detLogEqUniv_2 {ι : Type} [Fintype ι] (s : ι → F) (P : PlaceImpl Ω
     obtain ⟨i, -, rfl⟩ := Finset.mem_image.1 hx
     exact Finset.le_sup (f := fun i => b (P.val (s i / P.aevalIff_4 ^ low s P))) (Finset.mem_univ i)
 
-theorem detLogGt_2 (aevalEqZero : BothOffVData L t) {ι : Type} [Fintype ι] (s : ι → F) (P : PlaceImpl Ω F) :
+theorem detLogGt_2 (argumentInProof_447 : BothOffVData L t) {ι : Type} [Fintype ι] (s : ι → F) (P : PlaceImpl Ω F) :
     SubmoduleColIdentityCondition fun b : FieldPointAbsoluteValueStrictData L t => logLeNatAbs (detLog s P b.1) := by
   have e : (fun b : FieldPointAbsoluteValueStrictData L t => logLeNatAbs (detLog s P b.1)) = fun b : FieldPointAbsoluteValueStrictData L t =>
       logLeNatAbs (((Finset.univ.image fun i => P.val (s i / P.aevalIff_4 ^ low s P)).filter (· ≠ 0)).sup b.1) :=
     funext fun b => by rw [detLogEqUniv_2]
   rw [e]
-  exact univGt_10 aevalEqZero _ fun a ha => (Finset.mem_filter.1 ha).2
+  exact univGt_10 argumentInProof_447 _ fun a ha => (Finset.mem_filter.1 ha).2
 
 
 section Local
@@ -215,33 +215,33 @@ open FilterExpCondition_3 in
 theorem meanSubmodule : ArithmeticCondition_226 := by
   intro k prodEqZero aMemB L Ω F _ _ _ _ _ _ t h hg ρ r E η ξ hE n d hd y
   have hC := k.aevalEqAlgebraMap
-  have aevalEqZero := k.meanInProof h
-  obtain ⟨⟨hAlgebraMapNeZero, -⟩, submoduleInProof_281⟩ := aMemB L Ω F t h hg ρ r E η ξ hE
+  have argumentInProof_447 := k.meanInProof h
+  obtain ⟨⟨argumentInProof_405, -⟩, submoduleInProof_281⟩ := aMemB L Ω F t h hg ρ r E η ξ hE
   obtain ⟨⟨hs0, -⟩, ⟨hg0, -⟩, -⟩ := submoduleInProof_281 n d hd
   obtain ⟨coefficientNormInProof, hT2Impl, -⟩ := prodEqZero.redInProof_3 L Ω t h
   let φs : FieldPointAbsoluteValueStrictData L t → ℝ := fun b => logLeNatAbs (detLog (fun i : d => i.1.s) y b.1)
   let detLog_5 : FieldPointAbsoluteValueStrictData L t → ℝ := fun b => logLeNatAbs (detLog (fun i : d => i.1.g.2) y b.1)
   let detLog_6 : FieldPointAbsoluteValueStrictData L t → ℝ := fun b => logLeNatAbs (detLog (fun q : E.l => q.1) y b.1)
   let maxInProof_114 : FieldPointAbsoluteValueStrictData L t → ℝ := fun b => logLeNatAbs (max 1 (b.1 t))
-  have hs : SubmoduleColIdentityCondition φs := detLogGt_2 aevalEqZero _ y
-  have hgs : SubmoduleColIdentityCondition detLog_5 := detLogGt_2 aevalEqZero _ y
-  have hls : SubmoduleColIdentityCondition detLog_6 := detLogGt_2 aevalEqZero _ y
+  have hs : SubmoduleColIdentityCondition φs := detLogGt_2 argumentInProof_447 _ y
+  have hgs : SubmoduleColIdentityCondition detLog_5 := detLogGt_2 argumentInProof_447 _ y
+  have hls : SubmoduleColIdentityCondition detLog_6 := detLogGt_2 argumentInProof_447 _ y
   have hTs : SubmoduleColIdentityCondition maxInProof_114 := coefficientNormInProof
   have hTm : eNNRealLeBall maxInProof_114 = -1 := hT2Impl
   have hAddIdentity_291 : ∀ {φ ψ : FieldPointAbsoluteValueStrictData L t → ℝ}, SubmoduleColIdentityCondition φ → SubmoduleColIdentityCondition ψ → SubmoduleColIdentityCondition (φ + ψ) :=
-    fun hφ hψ => aevalEqZero.map₂ (· + ·) _ _ (by simp) hφ hψ
+    fun hφ hψ => argumentInProof_447.map₂ (· + ·) _ _ (by simp) hφ hψ
   have hLocs : ∀ (a : ℝ) {φ : FieldPointAbsoluteValueStrictData L t → ℝ}, SubmoduleColIdentityCondition φ → SubmoduleColIdentityCondition (a • φ) :=
-    fun a φ hφ => aevalEqZero.map₂ (fun x _ => a * x) φ φ (by simp) hφ hφ
+    fun a φ hφ => argumentInProof_447.map₂ (fun x _ => a * x) φ φ (by simp) hφ hφ
   have h1 := hLocs (-1) hs
   have h2 := hLocs (-(1 / 3)) hls
   have h3 := hLocs ((E.k : ℝ) / 3) hTs
   have h12 := hAddIdentity_291 hgs h1
   have hAddNeNegZero := hAddIdentity_291 h12 h2
   refine ⟨detLog_5 + (-1 : ℝ) • φs + (-(1 / 3) : ℝ) • detLog_6 + ((E.k : ℝ) / 3) • maxInProof_114, hAddIdentity_291 hAddNeNegZero h3, ?_, ?_⟩
-  · have I := aevalEqZero.vInProof
-    have mvPolynomialSubring : affineHeightImpl L (fun i : d => i.1.s) t y = -eNNRealLeBall φs := rfl
-    have eg : affineHeightImpl L (fun i : d => i.1.g.2) t y = -eNNRealLeBall detLog_5 := rfl
-    have el : affineHeightImpl L (fun q : E.l => q.1) t y = -eNNRealLeBall detLog_6 := rfl
+  · have I := argumentInProof_447.vInProof
+    have mvPolynomialSubring : heightAt L (fun i : d => i.1.s) t y = -eNNRealLeBall φs := rfl
+    have eg : heightAt L (fun i : d => i.1.g.2) t y = -eNNRealLeBall detLog_5 := rfl
+    have el : heightAt L (fun q : E.l => q.1) t y = -eNNRealLeBall detLog_6 := rfl
     rw [I.add _ _ hAddNeNegZero h3, I.add _ _ h12 h2, I.add _ _ hgs h1, I.smul _ _ hs, I.smul _ _ hls, I.smul _ _ hTs, hTm,
       mvPolynomialSubring, eg, el]
     ring
@@ -251,7 +251,7 @@ theorem meanSubmodule : ArithmeticCondition_226 := by
     obtain ⟨c, hc, hPowIdentity_49, hcle⟩ := hμ y (valuationSubringInProof_38 y b.1) hVc
     obtain ⟨i₀, hi₀⟩ := Function.ne_iff.1 hs0
     obtain ⟨j₀, hMulLeAdd⟩ := Function.ne_iff.1 hg0
-    obtain ⟨q₀, hq₀⟩ := Function.ne_iff.1 hAlgebraMapNeZero
+    obtain ⟨q₀, hq₀⟩ := Function.ne_iff.1 argumentInProof_405
     obtain ⟨i₁, hi₁, h₁, hsuImpl, hd₁⟩ := coeffDistinct (valuationSubringInProof_38 y b.1) d (fun i => i.s) ⟨i₀.1, i₀.2, hi₀⟩
     obtain ⟨i₃, hi₃, h₃, hsg, hd₃⟩ := coeffDistinct (valuationSubringInProof_38 y b.1) d (fun i => i.g.2) ⟨j₀.1, j₀.2, hMulLeAdd⟩
     obtain ⟨a₂, ha₂, h₂, hslImpl, hd₂⟩ := coeffDistinct (valuationSubringInProof_38 y b.1) E.l (fun q => q) ⟨q₀.1, q₀.2, hq₀⟩

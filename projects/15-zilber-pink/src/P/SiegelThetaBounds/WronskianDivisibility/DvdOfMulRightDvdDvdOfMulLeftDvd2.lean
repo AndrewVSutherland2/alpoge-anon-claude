@@ -17,7 +17,7 @@ theorem addSubgroupInProof_6.add (h : addSubgroupInProof_6 c f) (h' : addSubgrou
   have v := (h' X l).trans (Nat.pow_le_pow_right (by omega) (Nat.le_add_left c' c))
   rw [pow_succ]; nlinarith
 theorem addSubgroupInProof_6.pow (h : addSubgroupInProof_6 c f) (n : ℕ) : addSubgroupInProof_6 (c * n) fun X => f X ^ n := fun X l => pow_mul X c n ▸ Nat.pow_le_pow_left (h X l) n
-variable {R a n r N e : ℕ} (factorialBoundIdentity : ContainsSpecialLinearImpl R)
+variable {R a n r N e : ℕ} (factorialBoundIdentity : IsLarge R)
 include factorialBoundIdentity
 theorem ackBound (ha : a ≤ A 9 R) (hn : n ≤ R) (hr : r ≤ R) (hN : N ≤ R) (he : e ≤ A 9 R) : ∃ c ≤ A 40 R, addSubgroupInProof_6 c fun M =>
     (a * (n + 2).factorial + M) * (((M + 2 + 1) * n + 1) * (4 * r + 1) * (M + 1) ^ N + 1) * (((M + 2 + 1) * n + e + 9) * (2 * M) + 1) := by

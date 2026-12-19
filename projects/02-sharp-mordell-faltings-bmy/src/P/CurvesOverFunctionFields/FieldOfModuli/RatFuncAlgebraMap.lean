@@ -40,7 +40,7 @@ theorem valuationEqIdeal (h : CardInjectiveSupportMonomialPrimes) (ha : 0 < a) (
       Q.valuationIdentity x = (Q.hasDerivAtEqEta (RatFunc k) : ℤ) * (Q.finitePlaceEqFinrank (RatFunc k)).valuationIdentity RatFunc.X :=
     fun Q => h.ratFunc_28 k _ F Q _ RatFunc.X_ne_zero
   have hpos : 0 < finrank (RatFunc k) F := Module.finrank_pos
-  obtain ⟨P, errInProof_14, isDedekindDomainHeightOneSpectrum_8⟩ : ∃ P ∈ S, 0 < P.hasDerivAtEqEta (RatFunc k) := by
+  obtain ⟨P, errInProof_14, argumentInProof_385⟩ : ∃ P ∈ S, 0 < P.hasDerivAtEqEta (RatFunc k) := by
     by_contra hno
     have : ∑ Q ∈ S, Q.hasDerivAtEqEta (RatFunc k) = 0 :=
       Finset.sum_eq_zero fun Q hQ => Nat.eq_zero_of_not_pos fun hp => hno ⟨Q, hQ, hp⟩
@@ -57,7 +57,7 @@ theorem valuationEqIdeal (h : CardInjectiveSupportMonomialPrimes) (ha : 0 < a) (
   have hFinrankIdentity_53 : e ≤ finrank (RatFunc k) F :=
     hsum ▸ Finset.single_le_sum (f := fun Q : PlaceImpl k F => Q.hasDerivAtEqEta (RatFunc k))
       (fun _ _ => Nat.zero_le _) errInProof_14
-  have he : e = a := le_antisymm (hFinrankIdentity_53.trans hle) (Nat.le_of_dvd isDedekindDomainHeightOneSpectrum_8 hdvd)
+  have he : e = a := le_antisymm (hFinrankIdentity_53.trans hle) (Nat.le_of_dvd argumentInProof_385 hdvd)
   refine ⟨P, by rw [hPx, he], ?_, fun Q hQ => ?_⟩
   · rw [he] at hrel
     have ha' : (0 : ℤ) < a := by exact_mod_cast ha

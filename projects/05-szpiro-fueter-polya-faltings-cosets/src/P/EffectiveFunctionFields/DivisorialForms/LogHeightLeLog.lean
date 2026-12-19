@@ -74,7 +74,7 @@ private theorem logBound_15 {Y Φ x₀ A t a₁ S₁ S₂ d Hc VsImpl L : ℝ} (
   linarith
 
 
-private theorem constantsImpl {G : ℕ → ℕ} (hG : ValuationCondition G) (g d t : ℕ) (ht : t ≤ g) :
+private theorem constantsImpl {G : ℕ → ℕ} (hG : IsGrowthFunction G) (g d t : ℕ) (ht : t ≤ g) :
     2 * G (G^[40] g) + 2 * G (G^[40] g) * t * (g + 3) ^ 3 ≤ G^[60] g ∧
       2 * G (G^[40] g) * d + 2 * G (G^[40] g) * t * G (G^[3] (G^[40] g) + d) +
         2 * G (G^[40] g) * t * (g + 3) ^ 3 * d ≤ G^[60] (g + d) := by
@@ -82,7 +82,7 @@ private theorem constantsImpl {G : ℕ → ℕ} (hG : ValuationCondition G) (g d
   have haddImpl := fun i b x y (hx : x ≤ G^[i] b) (hy : y ≤ G^[i] b) => (hHmonoArithmetic i b x y hx hy).1
   have hmul := fun i b x y (hx : x ≤ G^[i] b) (hy : y ≤ G^[i] b) => (hHmonoArithmetic i b x y hx hy).2.1
   have hpowImpl := fun i b x y (hx : x ≤ G^[i] b) (hy : y ≤ G^[i] b) => (hHmonoArithmetic i b x y hx hy).2.2.1
-  have hEvalNeZero := fun i b x y (hx : x ≤ G^[i] b) (hy : y ≤ G^[i] b) => (hHmonoArithmetic i b x y hx hy).2.2.2.2.2
+  have argumentInProof_412 := fun i b x y (hx : x ≤ G^[i] b) (hy : y ≤ G^[i] b) => (hHmonoArithmetic i b x y hx hy).2.2.2.2.2
   have up : ∀ {x b : ℕ} (i j : ℕ), i ≤ j → x ≤ G^[i] b → x ≤ G^[j] b := fun i j hij hx =>
     hx.trans (hmono i j _ _ hij le_rfl)
   have hA : G (G^[40] g) = G^[41] g := (Function.iterate_succ_apply' G 40 g).symm
@@ -111,7 +111,7 @@ private theorem constantsImpl {G : ℕ → ℕ} (hG : ValuationCondition G) (g d
     have hMulEqMulNonneg_58 : 2 * G^[41] g * t ≤ G^[43] b := hmul 42 b _ _ hExpIdentity_9 (up 41 42 (by norm_num) ((ht.trans hgb).trans hb))
     have idealInProof_69 : G^[43] g + d ≤ G^[44] b :=
       haddImpl 43 b _ _ (hmono 43 43 g b le_rfl hgb) (up 41 43 (by norm_num) (hdb.trans hb))
-    have hPowEqPowLePowRight_60 : G (G^[43] g + d) ≤ G^[45] b := hEvalNeZero 44 b _ _ idealInProof_69 idealInProof_69
+    have hPowEqPowLePowRight_60 : G (G^[43] g + d) ≤ G^[45] b := argumentInProof_412 44 b _ _ idealInProof_69 idealInProof_69
     have hT2Impl : 2 * G^[41] g * t * G (G^[43] g + d) ≤ G^[46] b := hmul 45 b _ _ (up 43 45 (by norm_num) hMulEqMulNonneg_58) hPowEqPowLePowRight_60
     have hg3 : g + 3 ≤ G^[42] b := haddImpl 41 b _ _ (hgb.trans hb) (small b 3 le_rfl)
     have hPowEqSmall : (g + 3) ^ 3 ≤ G^[43] b := hpowImpl 42 b _ _ hg3 (up 41 42 (by norm_num) (small b 3 le_rfl))
@@ -124,7 +124,7 @@ private theorem constantsImpl {G : ℕ → ℕ} (hG : ValuationCondition G) (g d
         G^[48] b := haddImpl 47 b _ _ hPowEqOneLePow_17 (up 45 47 (by norm_num) coefficientNormMvPolynomial)
     exact up 48 60 (by norm_num) hS
 
-private theorem powBoundInProof_1517 {G : ℕ → ℕ} (hG : ValuationCondition G) (g n c : ℕ) (hn : n ≤ g) (hc : c ≤ g) :
+private theorem powBoundInProof_1517 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (g n c : ℕ) (hn : n ≤ g) (hc : c ≤ g) :
     G (G^[2] (G (G^[3] (G^[40] g)))) + G^[3] (G (G^[3] (G^[40] g)) + n) + c * 1 ≤ G^[60] g := by
   obtain ⟨-, -, -, hmono, hHmonoArithmetic, -⟩ := Arithmetic.V.EffectiveForm.iterateSuccPos G hG
   have idealInProof_69 : G^[3] (G^[40] g) = G^[43] g := (Function.iterate_add_apply G 3 40 g).symm
@@ -142,7 +142,7 @@ private theorem powBoundInProof_1517 {G : ℕ → ℕ} (hG : ValuationCondition 
   exact ((hHmonoArithmetic 49 g _ _ hScEqLeTrans_2 coefficientNormMvPolynomial).1).trans (hmono 50 60 g g (by norm_num) le_rfl)
 
 set_option maxHeartbeats 800000 in
-theorem logHeightLeLog_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : BallEtaleSizedIteratesData G) (hX : X.OrderReductionHypotheses g) :
+theorem logHeightLeLog_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hT : BallEtaleSizedIteratesData G) (hX : X.OrderReductionHypotheses g) :
     ∃ h : MvPolynomial (γ ⊕ Fin (r + 1)) ℤ, Bounded (G^[60] g) h ∧ aeval X.W h ≠ 0 ∧
       ∀ (F : Type) [Field F] [NumberField F] (c : γ → F) (x : Fin (r + 1) → F), Specialises X.W (Sum.elim c x) →
         aeval (Sum.elim c x) h ≠ 0 → ∀ V : Finset (FinitePlace F), (∀ u ∉ V, GCondition_3 X.Λ u x) →

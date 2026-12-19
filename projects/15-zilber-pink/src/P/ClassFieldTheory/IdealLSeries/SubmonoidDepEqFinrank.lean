@@ -15,7 +15,7 @@ import P.ClassFieldTheory.IdealLSeries.MulIdentity
 import P.ClassFieldTheory.IdealLSeries.CoreGtMvPolynomial
 import P.ClassFieldTheory.IdealLSeries.SubmonoidDepEqMvPolynomial
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace IicPrimeCardCondition
 
 open NumberField IsDedekindDomain NumberField.InfinitePlace
@@ -39,11 +39,11 @@ theorem submonoidDepEqFinrank (hFE : NumberFieldDifferentiableCondition_2) (hope
       ∀ s : ℂ, 1 < s.re → F s = (galInProof hr ψ).gammaNrRealPlaces s * (galInProof hr ψ).lSeriesCoeff s :=
     fun ψ hψ => mulIdentity_798 hhk hordImpl _ (notSubgroupGal hr hab hψ)
   let hcoordEach : ℂ → ℂ := fun s =>
-    InfinitePlaceIsDedekindDomainTheory.mvPolynomialInProof_38 hFE K s * (((|(discr L : ℝ)| / |(discr K : ℝ)| : ℝ)) : ℂ) ^ (s / 2)
+    DedekindZetaLogDeriv.mvPolynomialInProof_38 hFE K s * (((|(discr L : ℝ)| / |(discr K : ℝ)| : ℝ)) : ℂ) ^ (s / 2)
   let G : (Gal(L/K) →* ℂˣ) → ℂ → ℂ := fun ψ => if h : ψ = 1 then hcoordEach else (hex ψ h).choose
   have hG1Impl : G 1 = hcoordEach := by simp [G]
   have hDetEqMatrix_2 : ∀ ψ (h : ψ ≠ 1), G ψ = (hex ψ h).choose := fun ψ h => by simp [G, h]
-  have hprodImpl : ∀ s, ∏ ψ ∈ submonoidDep K L, G ψ s = InfinitePlaceIsDedekindDomainTheory.mvPolynomialInProof_38 hFE L s :=
+  have hprodImpl : ∀ s, ∏ ψ ∈ submonoidDep K L, G ψ s = DedekindZetaLogDeriv.mvPolynomialInProof_38 hFE L s :=
     submonoidDepEqMvPolynomial hFE hr hab G hG1Impl (fun ψ h => by
       rw [hDetEqMatrix_2 ψ h]; exact ⟨(hex ψ h).choose_spec.1, (hex ψ h).choose_spec.2.2⟩)
   have hrank : nrRealPlaces K + 2 * nrComplexPlaces K = Module.finrank ℚ K :=
@@ -60,7 +60,7 @@ theorem submonoidDepEqFinrank (hFE : NumberFieldDifferentiableCondition_2) (hope
       simp only [ite_true]
       rw [hG1Impl]
       have hc : (galInProof hr (1 : Gal(L/K) →* ℂˣ)).heightOneSpectrumIcc =
-          fun n => (InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumIcc_2 K n : ℂ) := funext (unfoldOfRealHom hr)
+          fun n => (DedekindZetaLogDeriv.heightOneSpectrumIcc_2 K n : ℂ) := funext (unfoldOfRealHom hr)
       rw [hc]
       exact coreGtMvPolynomial hopenInProof hFE hordImpl K L
     · simp only [h, ite_false]
@@ -68,13 +68,13 @@ theorem submonoidDepEqFinrank (hFE : NumberFieldDifferentiableCondition_2) (hope
       obtain ⟨hd, hValuationIdentityIdentity, heq⟩ := (hex ψ h).choose_spec
       refine ⟨hd, hValuationIdentityIdentity, ?_, le_refl 1, ?_, ?_⟩
       · intro s hs
-        have h0 : InfinitePlaceIsDedekindDomainTheory.mvPolynomialInProof_38 hFE L s = 0 := by
+        have h0 : DedekindZetaLogDeriv.mvPolynomialInProof_38 hFE L s = 0 := by
           rw [← hprodImpl s]
           exact Finset.prod_eq_zero hψ (by rw [hDetEqMatrix_2 ψ h]; exact hs)
-        exact InfinitePlaceIsDedekindDomainTheory.discrCastNeZeroEq hopenInProof hFE L h0
+        exact DedekindZetaLogDeriv.discrCastNeZeroEq hopenInProof hFE L h0
       · intro n
         have h1 := NumberFieldToFunIdealModulusData.normBoundInProof_48 (galInProof hr ψ) n
-        have h2 := InfinitePlaceIsDedekindDomainTheory.finrankBound_17 (K := K) n
+        have h2 := DedekindZetaLogDeriv.finrankBound_17 (K := K) n
         have hsum : nrRealPlaces K - (galInProof hr ψ).infinitePlaceIsReal.card + nrComplexPlaces K +
             ((galInProof hr ψ).infinitePlaceIsReal.card + nrComplexPlaces K) = Module.finrank ℚ K := by
           have := hcard (galInProof hr ψ); omega
@@ -97,9 +97,9 @@ theorem submonoidDepEqFinrank (hFE : NumberFieldDifferentiableCondition_2) (hope
       have := hcard (galInProof hr ψ); omega
   · intro s
     simp only [hprodImpl]
-    exact InfinitePlaceIsDedekindDomainTheory.coreMvPolynomial_2 hFE L s
+    exact DedekindZetaLogDeriv.coreMvPolynomial_2 hFE L s
 
 end
 
 end IicPrimeCardCondition
-end DeductionImpl
+end ClassFieldTheory

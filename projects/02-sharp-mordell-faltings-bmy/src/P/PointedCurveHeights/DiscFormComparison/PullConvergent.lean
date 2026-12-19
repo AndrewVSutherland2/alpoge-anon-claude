@@ -1,4 +1,4 @@
-import P.PointedCurveHeights.DiscFormComparison.AvoidsCenters2
+import P.PointedCurveHeights.DiscFormComparison.PolarFormBoundSteps
 
 noncomputable section
 
@@ -6,7 +6,7 @@ open NumberField MeasureTheory Metric
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.MarkedCurves.ValuationSubringSubfieldDerivation
-open GenusImpl (CoeffCondition_2 LowStepFtopData)
+open PointedCurveNormalForms (CoeffCondition_2 LowStepFtopData)
 open DiscFormComparison (OrderEncardCondition ExpAlgebraMapCondition SubalgebraAbsoluteValueCondition SubalgebraIsIntegralCondition CoeffConditionBallCondition ArithmeticLocCondition)
 
 variable {E : Type} [Field E]
@@ -208,9 +208,9 @@ private lemma normLePow_14 {c : ℂ} {m : ℕ} (hm : 0 < m)
   linarith
 
 theorem pullConvergent_2 : AvoidsCentersCondition_7 := by
-  intro pull convergent baseChangeInProof meanInProof clear F E _ _ _ g n m A pts σ ι μ η hg hm hOrderDistinct hdisc fMembership hENNRealGt
+  intro pull convergent baseChangeInProof meanInProof clear F E _ _ _ g n m A argumentInProof_498 σ ι μ η hg hm hOrderDistinct hdisc fMembership hENNRealGt
   have hvImpl : ∀ x, (InfinitePlace.mk σ).1 x = ‖σ x‖ := fun x => InfinitePlace.apply σ x
-  obtain ⟨hModularFormIdentity, y, c, N, hHclearHdisc, hyWImpl, hc, hclear⟩ := clear F E g n m A pts (InfinitePlace.mk σ).1 ι μ η hdisc fMembership
+  obtain ⟨hModularFormIdentity, y, c, N, hHclearHdisc, hyWImpl, hc, hclear⟩ := clear F E g n m A argumentInProof_498 (InfinitePlace.mk σ).1 ι μ η hdisc fMembership
   obtain ⟨Ψ, J, y₀, z₀, hΨ, hchain, hvalImpl, pairInProof_27⟩ := pull F E g A (InfinitePlace.mk σ).1 ι μ hg hOrderDistinct hModularFormIdentity
   obtain ⟨B, ev, hNormLeOne, hMulDistinct_3, hB⟩ := convergent
   obtain ⟨φ, a, b, hb, hrel, hENNRealGt⟩ := hENNRealGt
@@ -286,7 +286,7 @@ theorem pullConvergent_2 : AvoidsCentersCondition_7 := by
   let Xb : B := ⟨elimInProof_4, hX⟩
   let Yb : B := ⟨mvPolynomialInProof_91 σ y, hy⟩
   set K := 2 * g * n * N with hK
-  let AlgebraicNumbersImpl : B := Xb ^ K * (∏ i, (Yb - algebraMap ℂ B (σ (c i)))) ^ N
+  let argumentInProof_130 : B := Xb ^ K * (∏ i, (Yb - algebraMap ℂ B (σ (c i)))) ^ N
   let S : Fin n → ℂ⸨X⸩ := fun i => elimInProof_4 ^ (2 * g) * (mvPolynomialInProof_91 σ y - algebraMap ℂ ℂ⸨X⸩ (σ (c i)))
   have hg0 : ((2 * g : ℕ) : ℤ) ≠ 0 := by omega
   have hImageEqBy_3 : ∀ i, ∀ k < 0, (S i).coeff k = 0 := by
@@ -305,20 +305,20 @@ theorem pullConvergent_2 : AvoidsCentersCondition_7 := by
     rw [← hahnSeriesEqPowerSeries_2, hp, hS0]
   let powerSeriesCoeff_14 : PowerSeries ℂ := PowerSeries.mk fun k => Hc.coeff k
   have hPLeSqrt : HahnSeries.ofPowerSeries ℤ ℂ powerSeriesCoeff_14 = Hc := hahnSeriesEqX_2 _ hCoeffIdentity_66
-  have hQ : (AlgebraicNumbersImpl : ℂ⸨X⸩) = HahnSeries.ofPowerSeries ℤ ℂ ((∏ i, p i) ^ N) := by
+  have hQ : (argumentInProof_130 : ℂ⸨X⸩) = HahnSeries.ofPowerSeries ℤ ℂ ((∏ i, p i) ^ N) := by
     rw [map_pow, map_prod]
-    simp only [hp, S, AlgebraicNumbersImpl, Xb, Yb]
+    simp only [hp, S, argumentInProof_130, Xb, Yb]
     push_cast
     rw [Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ, Fintype.card_fin, mul_pow, ← pow_mul,
       ← pow_mul, hK, mul_assoc (2 * g) n N]
-  have hAevalGtElim : (AlgebraicNumbersImpl : ℂ⸨X⸩).coeff 0 = 1 := by
+  have hAevalGtElim : (argumentInProof_130 : ℂ⸨X⸩).coeff 0 = 1 := by
     rw [hQ, hahnSeriesEqPowerSeries_2, map_pow, map_prod]
     simp [hp0]
   have hMvPolynomialIdentity_101 : mvPolynomialInProof_91 σ ((∏ i, (y - algebraMap E E⸨X⸩ (c i))) ^ N * Ψ η * J ^ m) ∈ B :=
     mvPolynomialMemB σ B hderiv ι hR Ψ J hΨ hchain m (hclear Ψ hΨ)
   let complexInProof_32 : B := Xb ^ K * ⟨_, hMvPolynomialIdentity_101⟩
-  have diteEqLeftOfEqTrue : (complexInProof_32 : ℂ⸨X⸩) = (AlgebraicNumbersImpl : ℂ⸨X⸩) * Hc := by
-    simp only [complexInProof_32, AlgebraicNumbersImpl, Xb, Yb, hHc]
+  have diteEqLeftOfEqTrue : (complexInProof_32 : ℂ⸨X⸩) = (argumentInProof_130 : ℂ⸨X⸩) * Hc := by
+    simp only [complexInProof_32, argumentInProof_130, Xb, Yb, hHc]
     push_cast
     simp only [map_mul, map_pow, map_prod, map_sub, mvPolynomialEqAlgebraMap_12]
     ring
@@ -345,9 +345,9 @@ theorem pullConvergent_2 : AvoidsCentersCondition_7 := by
     rw [not_lt] at ht
     have := mul_le_mul_of_nonneg_left ht (pow_nonneg (norm_nonneg s) (2 * g))
     linarith
-  have hAlgebraicNumbersDistinct : ∀ s ∈ U, ev s AlgebraicNumbersImpl ≠ 0 := by
+  have hAlgebraicNumbersDistinct : ∀ s ∈ U, ev s argumentInProof_130 ≠ 0 := by
     intro s hs
-    simp only [AlgebraicNumbersImpl, map_mul, map_pow, map_prod, map_sub, AlgHom.commutes, hPowerSeriesIdentity_6 s hs]
+    simp only [argumentInProof_130, map_mul, map_pow, map_prod, map_sub, AlgHom.commutes, hPowerSeriesIdentity_6 s hs]
     refine mul_ne_zero (pow_ne_zero _ hs.2) (pow_ne_zero _ (Finset.prod_ne_zero_iff.mpr fun i _ => ?_))
     refine sub_ne_zero.mpr fun h => ?_
     have h1 := hMatrixIdentity_110 s hs
@@ -356,9 +356,9 @@ theorem pullConvergent_2 : AvoidsCentersCondition_7 := by
     simp only [Algebra.algebraMap_self, RingHom.id_apply] at h1
     linarith
   have hf₁ := (hB complexInProof_32).2.2.2 (fun k hk => by rw [hHahnSeriesIdentity_10]; exact hahnSeriesEqZero_3 _ hk)
-  have hf₂ := (hB AlgebraicNumbersImpl).2.2.2 (fun k hk => by rw [hQ]; exact hahnSeriesEqZero_3 _ hk)
+  have hf₂ := (hB argumentInProof_130).2.2.2 (fun k hk => by rw [hQ]; exact hahnSeriesEqZero_3 _ hk)
   let f₁ : ℂ → ℂ := Function.update (ev · complexInProof_32) 0 ((complexInProof_32 : ℂ⸨X⸩).coeff 0)
-  let f₂ : ℂ → ℂ := Function.update (ev · AlgebraicNumbersImpl) 0 ((AlgebraicNumbersImpl : ℂ⸨X⸩).coeff 0)
+  let f₂ : ℂ → ℂ := Function.update (ev · argumentInProof_130) 0 ((argumentInProof_130 : ℂ⸨X⸩).coeff 0)
   have hMetricBall : ∀ s ∈ ball (0 : ℂ) (1 / 50), f₂ s ≠ 0 := by
     intro s hs
     by_cases h0 : s = 0
@@ -378,9 +378,9 @@ theorem pullConvergent_2 : AvoidsCentersCondition_7 := by
     have h3 : μ ^ (b : F⸨X⸩).order = 0 ∨ b = 0 := by simpa using h2.symm
     exact hb (h3.resolve_left (zpow_ne_zero _ hModularFormIdentity.1))
   have hZImpl := (hB ⟨mvPolynomialInProof_91 σ (ι b), hι b⟩).2.2.1 hStepEqLeISup
-  have hMvPolynomialIdentity_48 : (⟨mvPolynomialInProof_91 σ (ι b), hι b⟩ : B) * complexInProof_32 = ⟨mvPolynomialInProof_91 σ (ι a), hι a⟩ * AlgebraicNumbersImpl * φ' ^ m := by
+  have hMvPolynomialIdentity_48 : (⟨mvPolynomialInProof_91 σ (ι b), hι b⟩ : B) * complexInProof_32 = ⟨mvPolynomialInProof_91 σ (ι a), hι a⟩ * argumentInProof_130 * φ' ^ m := by
     apply Subtype.ext
-    change mvPolynomialInProof_91 σ (ι b) * (complexInProof_32 : ℂ⸨X⸩) = mvPolynomialInProof_91 σ (ι a) * (AlgebraicNumbersImpl : ℂ⸨X⸩) * (φ' : ℂ⸨X⸩) ^ m
+    change mvPolynomialInProof_91 σ (ι b) * (complexInProof_32 : ℂ⸨X⸩) = mvPolynomialInProof_91 σ (ι a) * (argumentInProof_130 : ℂ⸨X⸩) * (φ' : ℂ⸨X⸩) ^ m
     rw [diteEqLeftOfEqTrue, mul_left_comm, hBDvdH]
     ring
   let G : ℂ → ENNReal := fun s => ‖χ s a / χ s b‖ₑ ^ (2 / m : ℝ)

@@ -28,7 +28,7 @@ theorem coneInProof_10 (ι : Type) [Fintype ι] : ⊤ ∈ M.D ι := by
   have h := M.comap_mem (ι := ι) (κ := ι) 0 (M.bot_mem ι)
   convert h using 1
   ext x; simp [arithmeticAction, funext_iff]
-theorem directSumSubmodulesMembership_2 {ι κ : Type} [Fintype ι] [Fintype κ] {A B} (hA : A ∈ M.D ι) (hB : B ∈ M.D κ) :
+theorem directSumMembership_2 {ι κ : Type} [Fintype ι] [Fintype κ] {A B} (hA : A ∈ M.D ι) (hB : B ∈ M.D κ) :
     directSum A B ∈ M.D (ι ⊕ κ) := by
   simpa [directSum] using M.inf_mem (M.comap_mem (selImpl R Sum.inl) hA) (M.comap_mem (selImpl R Sum.inr) hB)
 theorem limInfMem {ι J : Type} [Fintype ι] [Finite J] {A : J → Submodule R (ι → M.W)} (h : ∀ j, A j ∈ M.D ι) :
@@ -46,7 +46,7 @@ instance : BoundedOrder (M.Sub ι) where
   bot_le _ := (bot_le : (⊥ : Submodule R (ι → M.W)) ≤ _)
 def Sub.map (t : Matrix κ ι R) (A : M.Sub ι) : M.Sub κ := ⟨A.1.map (arithmeticAction M.W t), M.map_mem t A.2⟩
 def Sub.comap (t : Matrix κ ι R) (B : M.Sub κ) : M.Sub ι := ⟨B.1.comap (arithmeticAction M.W t), M.comap_mem t B.2⟩
-def Sub.directSum (A : M.Sub ι) (B : M.Sub κ) : M.Sub (ι ⊕ κ) := ⟨ArithmeticProofFramework.directSum A.1 B.1, M.directSumSubmodulesMembership_2 A.2 B.2⟩
+def Sub.directSum (A : M.Sub ι) (B : M.Sub κ) : M.Sub (ι ⊕ κ) := ⟨ArithmeticProofFramework.directSum A.1 B.1, M.directSumMembership_2 A.2 B.2⟩
 theorem comapMembership {J : Type} [Fintype J] (A : J → M.Sub ι) :
     (⨅ j, (A j).1.comap (LinearMap.funLeft R M.W fun i => (i, j))) ∈ M.D (ι × J) :=
   M.limInfMem fun j => by simpa using M.comap_mem (selImpl R fun i => (i, j)) (A j).2

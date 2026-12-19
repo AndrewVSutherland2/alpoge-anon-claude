@@ -7,9 +7,9 @@ namespace Arithmetic.MilnorWood.FormsL2Norm
 
 open MeasureTheory Set Filter Topology Metric Polynomial
 open scoped LaurentSeries ENNReal ComplexOrder
-open GenusImpl PointedCurveAlgebra
+open PointedCurveNormalForms PointedCurveAlgebra
 open Hyperbolic (Space detIdentity)
-open GenusImpl PointedCurveAlgebra
+open PointedCurveNormalForms PointedCurveAlgebra
 open Hyperbolic (Space detIdentity)
 
 namespace indCoeffIdentityMap
@@ -413,7 +413,7 @@ theorem normPos_5 (l : ModelCondition) {δ : ℝ} (hδ : 0 < δ) {G : ℂ → �
 theorem countInProof_13 (l : ModelCondition) {δ : ℝ} (hδ : 0 < δ) {F : ℂ → ℂ} (N : ℤ)
     (hF : DifferentiableOn ℂ F (isPullbackSpec δ))
     (hL : ∫⁻ s in isPullbackSpec δ, ENNReal.ofReal (‖F s‖ ^ 2 * ‖s‖ ^ ((-2 * N : ℤ) : ℝ)) < ⊤) :
-    CountImpl.ArithmeticCountCondition F N := by
+    L2RiemannRoch.ArithmeticCountCondition F N := by
   have hG : DifferentiableOn ℂ (fun s => F s * s ^ (-N)) (isPullbackSpec δ) :=
     hF.mul (differentiableOn_zpow (-N) _ (Or.inl fun h => (normIff_5.1 h).1 rfl))
   have logMax_19 : ∫⁻ s in isPullbackSpec δ, ‖F s * s ^ (-N)‖ₑ ^ 2 < ⊤ := by
@@ -496,7 +496,7 @@ theorem countGtAdd (l : ModelCondition) {X : Type} [TopologicalSpace X] {C : Spa
     (h : C.MvPolynomialEvalCondition_7 β e σ r) (i : Fin k) {ξ : X → ℂ} (hξ : C.OpensDifferentiableAtToMulData ξ) {G : X → ℝ} {a c : ℝ}
     (hc : 0 < c) (hG : ∀ᶠ s in 𝓝[≠] (0 : ℂ), c * ‖s‖ ^ (2 * a) ≤ G (σ i s)) (L : ℕ)
     (hm : C.eNNRealLeMetric (fun x => ENNReal.ofReal (‖ξ x‖ ^ 2 * G x ^ L / (1 + detIdentity (C.p x)) ^ 2)) < ⊤) :
-    CountImpl.ArithmeticCountCondition (fun s => ξ (σ i s)) (⌊-(L * a)⌋ - e i + 1) := by
+    L2RiemannRoch.ArithmeticCountCondition (fun s => ξ (σ i s)) (⌊-(L * a)⌋ - e i + 1) := by
   have he := (h.2.2.1 i).1
   have he1 : 1 ≤ e i := he
   have hd : DifferentiableOn ℂ (fun s => ξ (σ i s)) (arithmeticInProof_5 (e i) r) :=
@@ -827,10 +827,10 @@ theorem indCoeffIdentityMap : ModelConditionCondition_41 := by
     by_contra h
     push Not at h
     exact Set.infinite_univ (α := ℂ) (hfin.subset fun z _ => h z)
-  obtain ⟨ξ, hξ, hValueEqZero_25, hm⟩ := hsecImpl L (fun _ => t0)
+  obtain ⟨ξ, hξ, argumentInProof_424, hm⟩ := hsecImpl L (fun _ => t0)
   choose c hc hCoeffMemSubring using hG
   set N : Fin k → ℤ := fun i => ⌊-(L * a i)⌋ - e i + 1 with hXIdentity_2
-  have hN : ∀ i, CountImpl.ArithmeticCountCondition (fun s => ξ (σ i s)) (N i) := fun i =>
+  have hN : ∀ i, L2RiemannRoch.ArithmeticCountCondition (fun s => ξ (σ i s)) (N i) := fun i =>
     indCoeffIdentityMap.countGtAdd l hC hE i hξ (hc i) (hCoeffMemSubring i) L hm
   choose cc hcc using hN
   obtain ⟨δ0, hValueNonneg, hMetricEventuallyNhdsIff⟩ := Metric.eventually_nhds_iff.1
@@ -885,7 +885,7 @@ theorem indCoeffIdentityMap : ModelConditionCondition_41 := by
     have := valuationAlgebraMap_5 none (fun c h => absurd h (by simp)) T⁻¹ (inv_ne_zero hT0Impl) h1 h2
     rwa [hT', norm_inv, inv_zpow'] at this
   · show ∏ᶠ x ∈ C.detLogIff (fun _ => t0), ξ x ≠ 0
-    rw [finprod_mem_of_eqOn_one fun x hx => hValueEqZero_25 x hx]
+    rw [finprod_mem_of_eqOn_one fun x hx => argumentInProof_424 x hx]
     exact one_ne_zero
   have hsum : ∑ c ∈ Z, M c + Mi = ∑ i, N i := by
     have hmaps : ∀ i ∈ (Finset.univ : Finset (Fin k)), β i ∈ insert none (Z.image some) := by

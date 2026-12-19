@@ -45,14 +45,14 @@ theorem valuationCondition_18 (E : ackIterateSuccApply e) (cjImpl : ∀ P P' Q' 
       exact div_mem (hx _).2 (hx _).2
   rintro ⟨y, a, MulIdentityMvPolynomialCondition⟩ b γ rfl ⟨rfl, ⟨h, -, -, -, mk⟩, inlInrSubmodule_2, gcdInProof_2, c1, -⟩
   obtain ⟨c, G, z, toSubmoduleInProof_3⟩ := E.toSubmoduleInProof_3 mk
-  obtain ⟨a, measureInProof_2, j, x', xj, -, den, on⟩ := e.matrixInProof_50.ballContinuousAt g m nodeInProof y F o
+  obtain ⟨a, argumentInProof_487, j, x', xj, -, den, on⟩ := e.matrixInProof_50.ballContinuousAt g m nodeInProof y F o
   have o' := (on x' y F).2 (xj ▸ o)
   obtain ⟨κ, rfl⟩ : ∃ κ : FlipCondition e.s.N ℂ, MulIdentityMvPolynomialCondition = κ * F := by
     obtain ⟨y₀, a₀, F₀, ⟨d, cd, α, u, rfl, t2, t3Impl⟩, mvPolynomialInProof, finiteIndexInProof_14⟩ := mulMemExistsSingle_2 toSubmoduleInProof_3.2.1
     obtain ⟨δ, g, rfl⟩ := ratLog u cd three_pos (c3Impl E.submoduleSubgroup) (mul_one (matrixInProof_10 p α) ▸ (show a₀ = _ from t2) ▸ mvPolynomialInProof)
-    obtain ⟨κ, -, w⟩ := e.matrixInProof_50.withLpEqStar 3 3 a measureInProof_2 c toSubmoduleInProof_3.2.1.1 _ _ _ _ _ _ o' (subringInProof_75 g (arithmeticActionMulIdentity δ y ▸ finiteIndexInProof_14))
+    obtain ⟨κ, -, w⟩ := e.matrixInProof_50.withLpEqStar 3 3 a argumentInProof_487 c toSubmoduleInProof_3.2.1.1 _ _ _ _ _ _ o' (subringInProof_75 g (arithmeticActionMulIdentity δ y ▸ finiteIndexInProof_14))
     exact ⟨matrixInProof_23 e h * κ, by rw [Matrix.mul_assoc, ← w]; exact t3Impl.symm.trans (Matrix.mul_assoc _ _ _)⟩
-  have depInProof_5 : ∀ κ, ∀ b ∈ existsSingle D p 3, RelativeInequalityAt (⟨y, b, κ * F⟩ : Pt e) a x' κ := fun _ _ k => relativeInequalityAt measureInProof_2 coprimeOneLeftAdjoinIff k o'
+  have depInProof_5 : ∀ κ, ∀ b ∈ existsSingle D p 3, PresentedInChart (⟨y, b, κ * F⟩ : Pt e) a x' κ := fun _ _ k => presentedInChart_of_eq argumentInProof_487 coprimeOneLeftAdjoinIff k o'
   have fx : ∀ r, (x' r : ℂ) = e.v.σ (x' r) := fun r => (sub_eq_zero.1 (e.v.ν.nonpos_iff.1 (ge_of_tendsto'
     (tendsto_pow_atTop_nhds_zero_of_lt_one (by positivity) (valuationEqOne_3 (e := e.toLoc))) fun n => by
       induction n generalizing r with
@@ -67,12 +67,12 @@ theorem valuationCondition_18 (E : ackIterateSuccApply e) (cjImpl : ∀ P P' Q' 
   have hKeyIdentity_3 : κ = κ.map e.v.σ := by
     obtain ⟨-, -, -, -, -, -, -, y', u, u', F', mk, li, w⟩ := id c1
     obtain ⟨F'', w'⟩ := existsCoprimeOneLeftAdjoinIff (P := (⟨y, 1 * γ, κ.map e.v.σ * F⟩ : Pt e)) (coprimeMatrix w :)
-    exact (E.relativeInequalityAtIff (relativeInequalityAtIff (depInProof_5 κ _ k1Impl) ((cjImpl _ _ _ c1).1 ⟨a, x', x', κ, depInProof_5 κ 1 oneMemExistsSingle, depInProof_5 _ _ k1Impl, fx, y', u, u', F'', mk, li, w'⟩))
+    exact (E.presentedInChartIff (presentedInChartIff (depInProof_5 κ _ k1Impl) ((cjImpl _ _ _ c1).1 ⟨a, x', x', κ, depInProof_5 κ 1 oneMemExistsSingle, depInProof_5 _ _ k1Impl, fx, y', u, u', F'', mk, li, w'⟩))
       (depInProof_5 _ _ k1Impl) rangeIoiDivisorsImage_2.reflImpl).2
   obtain ⟨w, i, G', rfl, -, hHwHu⟩ := E.uEqSubalgebra toSubmoduleInProof_3 oneMembership_2 (by rw [hk1Impl]; exact depInProof_5 κ 1 oneMemExistsSingle)
   rw [hk1Impl] at hHwHu
   generalize h * padicIntDistinct e i = h' at hHwHu
-  obtain rfl := (E.relativeInequalityAtIff (depInProof_5 κ 1 oneMemExistsSingle) hHwHu.2.1 rangeIoiDivisorsImage_2.reflImpl).2
+  obtain rfl := (E.presentedInChartIff (depInProof_5 κ 1 oneMemExistsSingle) hHwHu.2.1 rangeIoiDivisorsImage_2.reflImpl).2
   have hσ : starIdentity_4 e h' = h' := injectiveMatrix_2 ((Matrix.ext fun i j => e.hK.1 _).trans hKeyIdentity_3.symm)
   obtain ⟨_, matrixValuationSubring, isUnitMemMaximalIdeal⟩ := E.G
   obtain ⟨t, ht⟩ := (matrixValuationSubring.two (map_natCast e.ι _ ▸ isUnitMemMaximalIdeal.map e.ι)).exists_right_inv
@@ -126,17 +126,17 @@ theorem subgroupCondition (ty : PointsUniformCondition) (nat : MatrixConditionMa
   obtain ⟨dvdRflAlg, -, h6Impl⟩ := selGrp D _ g selImpl
   obtain ⟨c2, h2⟩ := hgt D g selImpl (valuationInProof_5 D selImpl hcAnd)
   obtain ⟨c3Impl, m, h3⟩ := valuationIdentity_10 g.tosubmoduleInProof_7
-  have existsCastSubmatrix := g.addGtCard.2.2.2
-  have := existsCastSubmatrix.fin.2.1
+  have argumentInProof_466 := g.addGtCard.2.2.2
+  have := argumentInProof_466.fin.2.1
   choose n c r genIdentity h0 using fun a : matrixInProof_3.DomIsDomainIsUnitSubringData (S.C D) g.s g.K₁ g.N₀ => gen fib a z
   choose ofNatCond h4 using valuationBound_5
-  obtain ⟨c₀, hc⟩ := (existsCastSubmatrix.fin.1.image fun a => ((c a + c2 + 2) * (c3Impl + 1) + 1) * ofNatCond (Fintype.card (Option (Fin (n a)) ⊕ Fin m)) +
+  obtain ⟨c₀, hc⟩ := (argumentInProof_466.fin.1.image fun a => ((c a + c2 + 2) * (c3Impl + 1) + 1) * ofNatCond (Fintype.card (Option (Fin (n a)) ⊕ Fin m)) +
     ((c1 + ofNatCond_2 + dvdRflAlg).factorial + 0) + 1 + c3Impl * c a).bddAbove
   refine ⟨c₀, fun y k η U t B i ho ge de prodEvalIdentity => ?_⟩
-  obtain ⟨a, measureInProof_2, x, F, o⟩ := existsCastSubmatrix.gen y i.1
-  replace hc := hc ⟨a, measureInProof_2, rfl⟩
+  obtain ⟨a, argumentInProof_487, x, F, o⟩ := argumentInProof_466.gen y i.1
+  replace hc := hc ⟨a, argumentInProof_487, rfl⟩
   obtain ⟨k', b1Impl, b2Impl, b3Impl, b4Impl⟩ := h0 a x y F k η o i ho
-  obtain ⟨L, l1, l2Impl⟩ := h2 a measureInProof_2 x y F k η U t B o i ho ge de prodEvalIdentity
+  obtain ⟨L, l1, l2Impl⟩ := h2 a argumentInProof_487 x y F k η U t B o i ho ge de prodEvalIdentity
   obtain ⟨q, q1Impl, q2Impl, Λ, -, q0, q3Impl⟩ := subringSubmoduleMatrix D g.tosubmoduleInProof_7 F y (matrixMvPolynomial_5.2 ⟨i.1, (a.fr _ _ _ o).2.1⟩) U t ge
   obtain ⟨_, -, existsIsUnitFactorial⟩ := g.hH.1.existsIsUnitFactorial
   have γ := (existsIsUnitFactorial _ le_rfl ℂ (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _)).isUnit).1
@@ -149,7 +149,7 @@ theorem subgroupCondition (ty : PointsUniformCondition) (nat : MatrixConditionMa
   have univPiFinset := t1.trans_eq (pow_one T).symm
   have e1 : (Module.finrank ℚ k' : ℝ) ≤ T ^ (c a + 1) := (by exact_mod_cast b3Impl : _ ≤ (c a : ℝ) * _).trans (mulLePow_65 t1 (d0 _) t2)
   obtain ⟨k₂, b, hCardEqGcongr, hAddEqBy, hDistEqBy, hValuationEqOne_5, q', q4Impl, q5, q6⟩ := h3 k' (T ^ (c a + c2 + 1)) L Λ q q1Impl b2Impl (xLePow_6 t1 univPiFinset (by omega))
-    (fun l i j => TrdegGeneralTypeCondition.le (l1 l i j) (xLePow_6 t1 le_rfl (by omega))) (fun σ u z v => (l2Impl _).1 (selInProof_2 D g selImpl a measureInProof_2 x y F U t σ o ge
+    (fun l i j => TrdegGeneralTypeCondition.le (l1 l i j) (xLePow_6 t1 le_rfl (by omega))) (fun σ u z v => (l2Impl _).1 (selInProof_2 D g selImpl a argumentInProof_487 x y F U t σ o ge
       (genIdentity a ((σ.toRingHom.comp x).eqLocus x) fun i => u _ (b4Impl (some i)).1) z ((l2Impl z).2 v))) q2Impl fun z => by
       rw [← l2Impl, ← q3Impl]
       exact exists_congr fun w => and_congr_right fun _ => by
@@ -159,11 +159,11 @@ theorem subgroupCondition (ty : PointsUniformCondition) (nat : MatrixConditionMa
   have hb : ∀ i, b₀ i ∈ k₂ ∧ TrdegGeneralTypeCondition (T ^ ((c a + c2 + 2) * (c3Impl + 1))) (b₀ i) := Sum.forall.2
     ⟨fun i => ⟨hCardEqGcongr (b4Impl i).1, TrdegGeneralTypeCondition.le (b4Impl i).2 (xLePow_6 t1 (mulLePow_65 t1 (by linarith) t3Impl) (by nlinarith))⟩, fun i => ⟨(hValuationEqOne_5 i).1, TrdegGeneralTypeCondition.le (hValuationEqOne_5 i).2
       (xLePow_6 t1 (powMemS (by positivity) (mvPolynomialIdentity_6 t1 (xLePow_6 t1 e1 (by omega)) le_rfl)) (Nat.mul_le_mul_left _ c3Impl.le_succ))⟩⟩
-  obtain ⟨r₀, existsNumberFieldFinrank, tendstoGtAtTop, r1, r2, addBound⟩ := h4 _ k₂ _ (b₀ ∘ (Fintype.equivFin _).symm) hAddEqBy (xLePow_6 t1 univPiFinset (Nat.succ_le_of_lt (by positivity)))
+  obtain ⟨r₀, argumentInProof_468, tendstoGtAtTop, r1, r2, addBound⟩ := h4 _ k₂ _ (b₀ ∘ (Fintype.equivFin _).symm) hAddEqBy (xLePow_6 t1 univPiFinset (Nat.succ_le_of_lt (by positivity)))
     fun i => hb _
   have mem := fun i => IntermediateField.subset_adjoin ℚ _ (((Fintype.equivFin _).symm.surjective.range_comp b₀).ge ⟨i, rfl⟩)
   have pairIdentity := (c1 + ofNatCond_2 + dvdRflAlg).factorial_pos
-  refine ⟨r₀ * _, _, existsNumberFieldFinrank, mul_pos tendstoGtAtTop pairIdentity, mem (.inl none), ?_, ((IntermediateField.finrank_le_of_le_right (sup_le (b1Impl.trans hCardEqGcongr)
+  refine ⟨r₀ * _, _, argumentInProof_468, mul_pos tendstoGtAtTop pairIdentity, mem (.inl none), ?_, ((IntermediateField.finrank_le_of_le_right (sup_le (b1Impl.trans hCardEqGcongr)
     (IntermediateField.adjoin_le_iff.2 (Set.range_subset_iff.2 fun i => (hb _).1)))).trans hDistEqBy).trans ((Nat.mul_le_mul_left _ b3Impl).trans
       (mul_assoc c3Impl _ _ ▸ Nat.mul_le_mul_right _ (le_add_self.trans hc))), fun l u v => (r2 l u v).mul_right _, ?_⟩
   · rw [Nat.cast_mul, Real.log_mul (by positivity) (by positivity)]
@@ -176,11 +176,11 @@ theorem subgroupCondition (ty : PointsUniformCondition) (nat : MatrixConditionMa
   have cjImpl := h6Impl p e rfl (by omega) 1
   simp only [pow_one] at cjImpl
   let A := e.w.V.toSubring ⊓ (IntermediateField.adjoin ℚ (Set.range (b₀ ∘ (Fintype.equivFin _).symm))).toSubring
-  have submoduleInProof_8 : ∀ i, b₀ i ∈ A := fun i =>
+  have argumentInProof_510 : ∀ i, b₀ i ∈ A := fun i =>
     ⟨(e.valuationLePow_2 _).2 (by simpa using v1 (Fintype.equivFin _ i)), mem i⟩
   refine (valuationCondition_18 (h1 p e rfl (by omega)) (fun P P' Q' u => ⟨fun v => (((cjImpl P).2 P' u).1 P Q' v).1 coprimeOneLeftAdjoinIff, ((cjImpl P).2 P' u).2.2.1⟩)
-    (fun P h b u => ((h5 p e rfl (by omega)).2 P h b u).2.2.2.1) measureInProof_2 o _ (fun z u => ⟨fx z u, v2 (fun i => fx _ (mem _)) z u⟩)
-    (genIdentity a (A.comap x) fun i => submoduleInProof_8 (.inl (some i))) (monoPowLePowLeft (Subring.closure_le.2 (Set.range_subset_iff.2 fun i => submoduleInProof_8 (.inr i))) q4Impl)
+    (fun P h b u => ((h5 p e rfl (by omega)).2 P h b u).2.2.2.1) argumentInProof_487 o _ (fun z u => ⟨fx z u, v2 (fun i => fx _ (mem _)) z u⟩)
+    (genIdentity a (A.comap x) fun i => argumentInProof_510 (.inl (some i))) (monoPowLePowLeft (Subring.closure_le.2 (Set.range_subset_iff.2 fun i => argumentInProof_510 (.inr i))) q4Impl)
     q5).imp_right fun u P b γ' s bs => (u P b γ' s bs).elim fun b' w => ⟨_, b', Λ, w, Set.ext fun w => ?_⟩
   obtain ⟨w, rfl⟩ := mulVec_surjective_iff_isUnit.2 (γ.lieInProof_4 (adjoinEqTop_4 q4Impl)).1 w
   refine Iff.trans (exists_congr fun u => and_congr_right fun _ => ?_) ((l2Impl w).trans (q6 w).symm)

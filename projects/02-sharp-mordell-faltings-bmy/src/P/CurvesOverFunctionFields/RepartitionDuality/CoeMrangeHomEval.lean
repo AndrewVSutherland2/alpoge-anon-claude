@@ -2,7 +2,7 @@ import P.CurvesOverFunctionFields.RepartitionDuality.ArithmeticPointsCondition
 
 noncomputable section
 
-namespace Arithmetic.FunctionFieldCurves.PointsImpl.CoeMrangeFiniteDimensionalToTheory
+namespace Arithmetic.FunctionFieldCurves.ModuliBounds.CoeMrangeFiniteDimensionalToTheory
 
 open Module IntermediateField Polynomial Arithmetic.FunctionFieldCurves
 
@@ -231,4 +231,4 @@ theorem finrankBound_9 (hU : ∀ μ : logBound_13 Ω F, algebraMap Ω F μ ∈ e
   rw [Module.finrank_eq_card_basis B]
   exact hA b hbSImpl hElimIdentity_4
 
-end Arithmetic.FunctionFieldCurves.PointsImpl.CoeMrangeFiniteDimensionalToTheory
+end Arithmetic.FunctionFieldCurves.ModuliBounds.CoeMrangeFiniteDimensionalToTheory

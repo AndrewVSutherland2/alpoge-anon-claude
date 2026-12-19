@@ -101,7 +101,7 @@ def FamCardCondition_2 : Prop := ∀ (E : FieldCharZeroCharZeroQuotData) (s ρ :
 
 def LiftCondition_128 : Prop := PrimeMvPolynomialCondition_8 → PrimeCharPCondition_152
 def LiftCondition_14 : Prop := PrimeCharPCondition_152 → IsDomainUniqueFactorizationMonoid → CharZeroCondition_14
-def LiftCondition_3 : Prop := CharZeroRelCondition → ∀ G G', ClosedConditionDimCondition 1 G G' → BallEtaleSizedIteratesData G → FamCardCondition_2 G'
+def LiftCondition_3 : Prop := CharZeroRelCondition → ∀ G G', JumpLift 1 G G' → BallEtaleSizedIteratesData G → FamCardCondition_2 G'
 def LiftCondition_20 : Prop := CharZeroCondition_14 → ∀ G G', Lift G G' → BallEtaleSizedIteratesData G → ConeConditionCondition_4 G → FamCardCondition_2 G →
   PrimeCharPCondition_18 G'
 

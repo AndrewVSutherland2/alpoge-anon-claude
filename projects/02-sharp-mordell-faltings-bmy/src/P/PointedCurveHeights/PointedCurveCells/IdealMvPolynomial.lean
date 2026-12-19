@@ -6,7 +6,7 @@ noncomputable section
 open MvPolynomial Arithmetic.V.EffectiveForm
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.PointedCurveCells
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells
 open NormalForms IterateZeroApplyMonotoneNatOfLeTheory
 
 private def rangeIccImage (g : ℕ) (S : Finset ℕ) (B : ℕ) : Finset (ℕ × ℕ × ℕ × ℤ) :=
@@ -83,12 +83,12 @@ private theorem coeffLePow_10 (hAlgebraMapIdentity_8 : SmoothHypersurfacesEffect
     (∀ i ≤ 4 * g + 1, ∀ j ≤ 4 * g + 1, ∀ n < -(arithmeticGenus g : ℤ), (C.sumMemSubmodule_2 i j).coeff n = 0) ∧
     ∀ ω ∈ rangeIccImage g S (arithmeticGenus g), ν (coeffTop C x ω) ≤ 2 ^ (ex (arithmeticGenus g) + 1) := by
   obtain ⟨-, hy, hsum, -, -⟩ := hAlgebraMapIdentity_8 R ν hν
-  have rEqZero : ∀ j ≤ 8 * g + 2, Bd ν (ex^[20 * (9 * g + 3)] g) (C.f j) := fun j hj =>
+  have argumentInProof_438 : ∀ j ≤ 8 * g + 2, Bd ν (ex^[20 * (9 * g + 3)] g) (C.f j) := fun j hj =>
     (hy _ _ (hf j)).1 _ (monotoneGtPow_4 g (by omega))
   have hsq : (4 * g + 2) ^ 2 ≤ ex^[20 * (9 * g + 3)] g := powBoundInProof_333 g
   have hB : arithmeticGenus g = 8 * ex (ex (ex^[20 * (9 * g + 3)] g)) := rfl
   rw [hB]
-  generalize ex^[20 * (9 * g + 3)] g = s0 at rEqZero hsq ⊢
+  generalize ex^[20 * (9 * g + 3)] g = s0 at argumentInProof_438 hsq ⊢
   have hSubNeSubNeZero : 2 * s0 + 1 ≤ ex s0 := addBound_78 s0
   have hUnionIdentity : 2 * ex s0 + 1 ≤ ex (ex s0) := addBound_78 _
   have hLogIdentity_48 : ex s0 ≤ ex (8 * ex (ex s0)) := monotoneInProof_8 (by omega)
@@ -96,7 +96,7 @@ private theorem coeffLePow_10 (hAlgebraMapIdentity_8 : SmoothHypersurfacesEffect
   generalize algebraMapInProof_155 : ex (8 * ex (ex s0)) = eB at hLogIdentity_48 h1B ⊢
   generalize memUnionLeft_4 : ex (ex s0) = s2 at hUnionIdentity algebraMapInProof_155 ⊢
   have hprodImpl : ∀ i ≤ 4 * g + 1, ∀ j ≤ 4 * g + 1, Bd ν (ex s0) (C.f i * C.f j) := fun i hi j hj =>
-    (hy _ _ ((hy _ _ (rEqZero i (by omega))).2.2.2.2.1 _ (rEqZero j (by omega)))).1 _ hSubNeSubNeZero
+    (hy _ _ ((hy _ _ (argumentInProof_438 i (by omega))).2.2.2.2.1 _ (argumentInProof_438 j (by omega)))).1 _ hSubNeSubNeZero
   have hpc : ∀ i ≤ 4 * g + 1, ∀ j ≤ 4 * g + 1, ∀ l : ℕ, ν ((C.f i * C.f j).coeff (-(l : ℤ))) ≤ 2 ^ s2 :=
     fun i hi j hj l => memUnionLeft_4 ▸ (hy _ _ (hprodImpl i hi j hj)).2.2.2.2.2 _ (by omega)
   have hcard : 8 * g + 3 ≤ 2 ^ (2 * s2) := by
@@ -107,7 +107,7 @@ private theorem coeffLePow_10 (hAlgebraMapIdentity_8 : SmoothHypersurfacesEffect
     intro i hi j hj
     have htermImpl : ∀ l ∈ Finset.range (8 * g + 3),
         Bd ν (2 * s2) ((C.f i * C.f j).coeff (-(l : ℤ)) • C.f l) := fun l hl =>
-      (hy _ _ ((hy _ _ (rEqZero l (by simp at hl; omega))).1 s2 (by omega))).2.2.2.1 _ (hpc i hi j hj l)
+      (hy _ _ ((hy _ _ (argumentInProof_438 l (by simp at hl; omega))).1 s2 (by omega))).2.2.2.1 _ (hpc i hi j hj l)
     have hS2 := hsum ℕ (Finset.range (8 * g + 3)) _ (2 * s2) (by simpa using hcard) htermImpl
     have hP : Bd ν (4 * s2) (C.f i * C.f j) := (hy _ _ (hprodImpl i hi j hj)).1 _ (by omega)
     have hN : Bd ν (4 * s2) (-∑ l ∈ Finset.range (8 * g + 3), (C.f i * C.f j).coeff (-(l : ℤ)) • C.f l) := by
@@ -129,7 +129,7 @@ private theorem coeffLePow_10 (hAlgebraMapIdentity_8 : SmoothHypersurfacesEffect
     calc (2 : ℝ) = 2 ^ 1 := by norm_num
       _ ≤ 2 ^ eB := pow_le_pow_right₀ (by norm_num) h1B
   have hcoImpl : ∀ j ≤ 4 * g + 1, ∀ n : ℤ, n ≤ s0 → ν ((C.f j).coeff n) ≤ 2 ^ eB :=
-    fun j hj n hn => ((hy _ _ (rEqZero j (by omega))).2.2.2.2.2 n hn).trans
+    fun j hj n hn => ((hy _ _ (argumentInProof_438 j (by omega))).2.2.2.2.2 n hn).trans
       (pow_le_pow_right₀ (by norm_num) hLogIdentity_48)
   have hpowImpl : (2 : ℝ) ^ (eB + 1) = 2 ^ eB + 2 ^ eB := by
     ring
@@ -226,14 +226,14 @@ private theorem valueEqZero_900 (memUnionLeft_3 : NormedAddCommGroupInnerProduct
   show (C.f i * C.f j).coeff (-(l : ℤ)) • C.f l = 0
   rw [hprodImpl _ (by omega), zero_smul]
 
-private theorem coeffTopIffIsForm (memUnionLeft_3 : NormedAddCommGroupInnerProduct_4) (hTB : LamIdentityAbcStatementCondition) (hTr : CoeffIsAdmissibleCondition) {L : Type} [Field L]
+private theorem coeffTopIffIsForm (memUnionLeft_3 : NormedAddCommGroupInnerProduct_4) (hTB : MulRemainderOrderLe) (hTr : CoeffIsAdmissibleCondition) {L : Type} [Field L]
     (hg : 0 < g) {S : Finset ℕ} (hS : CardCondition_8 g S) (C : MvPolynomialPolynomialConstBallData R g) (hCS : C.cardLeDistBound = S) (x : ℕ × ℤ → R) (ρ : R →+* L)
     (hT : (C.map ρ).AnalyticAtSubringCondition)
     (hu : ∀ C' : MvPolynomialPolynomialConstBallData L g, C'.IsAdmissibleImpl → C'.SubMatrixLowRelEqCases → C'.cardLeDistBound = S → (∀ p ∈ rangeIccInProof g, C'.c p.1 p.2 = ρ (x p)) →
       C.map ρ = C')
     (hlowImpl : ∀ i ≤ 4 * g + 1, ∀ j ≤ 4 * g + 1, ∀ n < -(arithmeticGenus g : ℤ), (C.sumMemSubmodule_2 i j).coeff n = 0) :
     (∀ ω ∈ rangeIccImage g S (arithmeticGenus g), ρ (coeffTop C x ω) = 0) ↔
-      ∃ C' : MvPolynomialPolynomialConstBallData L g, C'.IsFormImpl S ∧ ∀ p ∈ rangeIccInProof g, C'.c p.1 p.2 = ρ (x p) := by
+      ∃ C' : MvPolynomialPolynomialConstBallData L g, C'.IsNormalForm S ∧ ∀ p ∈ rangeIccInProof g, C'.c p.1 p.2 = ρ (x p) := by
   classical
   have hDf : ∀ j n, ((C.map ρ).f j).coeff n = ρ ((C.f j).coeff n) := fun j n => by simp [MvPolynomialPolynomialConstBallData.map]
   have hc : ∀ j w, (C.map ρ).c j w = ρ (C.c j w) := fun j w => hDf j _
@@ -464,4 +464,4 @@ theorem idealMvPolynomial_31 : ArithmeticGenusCondition_11 := by
     rw [aevalInProof_83, ← hc]
     rfl
 
-end Arithmetic.MilnorWood.GenusImpl.PointedCurveCells
+end Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells

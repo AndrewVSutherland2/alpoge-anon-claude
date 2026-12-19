@@ -2,7 +2,7 @@ import P.ArithmeticMiyaokaYau.BranchFrames.Mul
 
 noncomputable section
 
-namespace Arithmetic.Parshin.DataImpl
+namespace Arithmetic.Parshin.BranchFrames
 
 open Module FunctionFieldCurves IntermediateField SpecialisationHeights UnivFilterCondition Filter DynamicalSetting Val
 open scoped Classical NNReal
@@ -52,4 +52,4 @@ theorem matrixIdentityStarIdentity : FinrankConditionMvPolynomial := by
       exact funext fun j => (lin _ (hJImpl j) f hf a).symm.trans ((h j).trans (lin _ (hJImpl j) f hf a')))
     rw [sub_eq_zero.mp this]
 
-end Arithmetic.Parshin.DataImpl
+end Arithmetic.Parshin.BranchFrames

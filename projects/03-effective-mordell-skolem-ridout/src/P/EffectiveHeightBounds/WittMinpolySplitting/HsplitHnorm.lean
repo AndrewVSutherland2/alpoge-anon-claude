@@ -449,8 +449,8 @@ private theorem aevalNeLogHeight (hL : EvalEqnCondition) (hS : MvPolynomialIdeal
       have hLogNonneg : 0 ≤ Real.log (1 + ∑ n ∈ (V' s).Δ.support, |(((V' s).Δ.coeff n : ℤ) : ℝ)|) :=
         Real.log_nonneg (by linarith)
       have hDegreeOfIdentity : (0 : ℝ) ≤ (V' s).Δ.totalDegree := Nat.cast_nonneg _
-      have hBLeSubmoduleSystem : FrameElimCondition * (J + 1) ≤ J' := by rw [hJ']; linarith
-      have e1 := mul_le_mul_of_nonneg_left hBLeSubmoduleSystem hDegreeOfIdentity
+      have argumentInProof_276 : FrameElimCondition * (J + 1) ≤ J' := by rw [hJ']; linarith
+      have e1 := mul_le_mul_of_nonneg_left argumentInProof_276 hDegreeOfIdentity
       have e2 : Real.log (1 + ∑ n ∈ (V' s).Δ.support, |(((V' s).Δ.coeff n : ℤ) : ℝ)|) ≤
           Real.log (1 + ∑ n ∈ (V' s).Δ.support, |(((V' s).Δ.coeff n : ℤ) : ℝ)|) * J' :=
         le_mul_of_one_le_right hLogNonneg (by linarith)

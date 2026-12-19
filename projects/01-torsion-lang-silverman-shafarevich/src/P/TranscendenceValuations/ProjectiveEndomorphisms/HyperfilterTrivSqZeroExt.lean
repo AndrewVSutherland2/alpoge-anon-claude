@@ -6,7 +6,7 @@ import P.TranscendenceValuations.ProjectiveEndomorphisms.ArithmeticAction
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
 
-namespace DynamicalSmallPoints.ContainsSpecialLinearImpl
+namespace DynamicalSmallPoints.PreimageHeightDrop
 open ProjectiveDynamics MvPolynomial Module IntermediateField Filter ValuationHeightToolkit FunctionFieldHeights ENNReal
 noncomputable section
 variable {ν : ℕ}
@@ -265,7 +265,7 @@ theorem snocLast.existsSubalgebraAlgebraicIndependent {ν : ℕ} (hV : Derivatio
     exacts [hSubfieldIdentity_21 l, add_mem κ.one_mem (hSubfieldIdentity_21 l), add_mem κ.one_mem (inv_mem (hSubfieldIdentity_21 l))]
   have wd : ∀ q k l, 𝒟 q (w k l) = d k l * 𝒟 q l := fun q k l => by
     fin_cases k <;> simp [w, d, Derivation.leibniz_inv]
-  have finsuppStrictBound : ∀ k l, d k l / w k l ≠ 0 := fun k l => by
+  have argumentInProof_399 : ∀ k l, d k l / w k l ≠ 0 := fun k l => by
     fin_cases k
     exacts [div_ne_zero one_ne_zero (t0 l), div_ne_zero one_ne_zero (t1 l),
       div_ne_zero (neg_ne_zero.2 (pow_ne_zero _ (inv_ne_zero (t0 l)))) fun e => t1 l (by
@@ -277,13 +277,13 @@ theorem snocLast.existsSubalgebraAlgebraicIndependent {ν : ℕ} (hV : Derivatio
     (fun β => Sum.elim (fun q => ((β.1 q.1).1 q.2).1) fun l => w (β.2 l) l)
     (fun β => (∏ i, (aevalInProof_3 (D i) (β.1 i).1).1) * ∏ l, d (β.2 l) l / w (β.2 l) l) (fun β => ?_)
     (fun β => mul_ne_zero (Finset.prod_ne_zero_iff.2 fun i _ e => hU i _ (β.1 i).2 (Subtype.ext e))
-      (Finset.prod_ne_zero_iff.2 fun l _ => finsuppStrictBound _ l)) ?_ ?_ ?_
+      (Finset.prod_ne_zero_iff.2 fun l _ => argumentInProof_399 _ l)) ?_ ?_ ?_
   rotate_left
-  · have fromBlocksIdentity : ∀ A : Matrix (Fin n × Fin ν ⊕ t) (Fin n × Fin ν ⊕ t) F.σ.Q, (∀ q l, A (.inl q) (.inr l) = 0) →
+  · have argumentInProof_473 : ∀ A : Matrix (Fin n × Fin ν ⊕ t) (Fin n × Fin ν ⊕ t) F.σ.Q, (∀ q l, A (.inl q) (.inr l) = 0) →
         A.det = A.toBlocks₁₁.det * A.toBlocks₂₂.det := fun A h => by
       conv_lhs => rw [← Matrix.fromBlocks_toBlocks A, show A.toBlocks₁₂ = 0 from Matrix.ext h]
       exact Matrix.det_fromBlocks_zero₁₂ _ _ _
-    rw [fromBlocksIdentity _ fun q l => _root_.div_eq_zero_iff.2 (.inl (k1Impl q _ (hHyperfilter_4 (β.2 l) l))), ← Matrix.det_diagonal (n := t)]
+    rw [argumentInProof_473 _ fun q l => _root_.div_eq_zero_iff.2 (.inl (k1Impl q _ (hHyperfilter_4 (β.2 l) l))), ← Matrix.det_diagonal (n := t)]
     congr 1
     · have e : ∀ i, (aevalInProof_3 (D i) (β.1 i).1).1 =
           (Matrix.of fun b b' => (D i b ((β.1 i).1 b')).1 / ((β.1 i).1 b').1).det := fun i =>
@@ -372,7 +372,7 @@ theorem sumDistinct_17 {K : Type} [Field K] [NumberField K] {s : ℕ} (Φ : EncP
   obtain ⟨c, r, tendstoGtAtTop, e, b⟩ := rel Φ (aevalEqZero K ν s) isHomogeneousInProof_5 (fun i => sumEqG_2 (Φ.hom i)) g (J := (1 + s) * U) (by positivity)
     fun x hx => by
       have := (evalLeMul (m := s) x (hX x hx).1).trans (mul_le_mul_of_nonneg_left (hX x hx).2 s.cast_nonneg)
-      linarith [SubmoduleCondition.arithmeticActionImpl h hY x hx]
+      linarith [SubmoduleCondition.ht_evalVec_le h hY x hx]
   obtain ⟨q₀, h0⟩ : ∃ q, c q ≠ 0 := by
     by_contra hc
     push Not at hc
@@ -540,10 +540,10 @@ theorem notNonemptyIffNumberField (h : ∀ η : ℝ, 0 < η → ∃ s₀, ∀ s 
       (ne_zero_iff.2 ⟨α, by rwa [coeff_map]⟩))
   · simp only [ev]
     refine (zMod_4 (fun a => eval z (P a)) 1 0 zero_le_one ((hx 0).mono fun i h => ?_)).trans_eq ofReal_one
-    rw [show (fun a => eval z (P a) i) = (r i * (x i i 0)⁻¹ ^ s) • (Φ i).arithmeticActionImpl (x i i) from _root_.funext fun a => by
+    rw [show (fun a => eval z (P a) i) = (r i * (x i i 0)⁻¹ ^ s) • (Φ i).evalVec (x i i) from _root_.funext fun a => by
       rw [z2Impl, p1, map_mul, eval_C, mvPolynomialIdentity_13 ((Φ i).hom a), ← mul_assoc]; rfl,
       logHeightSmulEqLogHeightLogHeightEq _ (mul_ne_zero (c0 i) (pow_ne_zero _ (inv_ne_zero h.1.2.1))), one_mul, add_zero]
-    exact SubmoduleCondition.arithmeticActionImpl (a2 i) (a4Impl i) _ h.1.1
+    exact SubmoduleCondition.ht_evalVec_le (a2 i) (a4Impl i) _ h.1.1
   · have := σ.eNNRealBound_3 (f := σ.J) (g := fun i => varLocalHeight fun a => v.mulVec z a i) (C := 0) hη.le zero_le_one
       ((hx 0).mono fun i h => by
         rw [show (fun a => v.mulVec z a i) = (x i i 0)⁻¹ • ((Pi.evalRingHom K i).mapMatrix v).mulVec (x i i) from by
@@ -558,4 +558,4 @@ theorem notNonemptyIffNumberField (h : ∀ η : ℝ, 0 < η → ∃ s₀, ∀ s 
 
 
 end
-end DynamicalSmallPoints.ContainsSpecialLinearImpl
+end DynamicalSmallPoints.PreimageHeightDrop

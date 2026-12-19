@@ -140,13 +140,13 @@ namespace ArakelovDegree
 variable {A : ArithmeticGaussianGeometry} (d : ArakelovDegree A) {y z : A.M.F} {δ R : ℝ}
 include d
 
-theorem stepBoundInProof_10 (hδ : 0 < δ) (hR : δ ≤ R) (xEqZero : A.IsFiniteStepGenerated y) (subringInProof_8 : A.IsFiniteStepGenerated z) (hy : StepLogCondition y δ R)
+theorem stepBoundInProof_10 (hδ : 0 < δ) (hR : δ ≤ R) (argumentInProof_444 : A.IsFiniteStepGenerated y) (subringInProof_8 : A.IsFiniteStepGenerated z) (hy : StepLogCondition y δ R)
     (hz : StepLogCondition z δ R) (χ : A.M.Sub Unit → ℝ) (h₀ : χ ⊥ = 0) (h₁ : χ ⊤ = 0) (w : Nat.Primes → ℝ) (c : ℝ)
     (hw : ∀ ℓ, |w ℓ| ≤ c * Real.log ℓ) (e : ℝ) (he : 0 ≤ e) (hχ : ∀ S S', A.IsStepGenerated S → A.IsStepGenerated S' →
       χ S + χ S' + ∑' ℓ, w ℓ * A.localJoinDefect ℓ S S' - e ≤ χ (S ⊔ S') + χ (S ⊓ S')) :
-    (∫ a, χ (y.step a)) + (∫ a, χ (z.step a)) + ∑' ℓ, w ℓ * A.scalarColumnImage ℓ y z - 24 * R * Real.log (2 * R / δ) * e ≤
+    (∫ a, χ (y.step a)) + (∫ a, χ (z.step a)) + ∑' ℓ, w ℓ * A.localBoxSumDefect ℓ y z - 24 * R * Real.log (2 * R / δ) * e ≤
       ∫ a, χ ((y ⊞₂ z).step a) := by
-  have h := d.toRingHomEqFinrank hδ hR xEqZero subringInProof_8 hy hz χ h₀ w c hw e he hχ
+  have h := d.toRingHomEqFinrank hδ hR argumentInProof_444 subringInProof_8 hy hz χ h₀ w c hw e he hχ
   have hy' := hy.leOrGtNegDiv hδ
   have hz' := hz.leOrGtNegDiv hδ
   rw [hy'.stepEqIoc hδ χ h₀ h₁ le_rfl, hz'.stepEqIoc hδ χ h₀ h₁ le_rfl,

@@ -9,7 +9,7 @@ open Arithmetic.V.EffectiveForm Arithmetic.V.GrowthSteps
 
 def ArithmeticVariantsCondition_15 : Prop := IntermediateFieldSubmoduleMatrixData NumberFieldQuotOfSizeCondition
 
-def LangCondition_8 : Prop := IntermediateFieldSubmoduleMatrixData LangImpl.NumberFieldPolynomialCondition
+def RootHeightLeParamHeight : Prop := IntermediateFieldSubmoduleMatrixData PairHeightBounds.NumberFieldPolynomialCondition
 
 def ArithmeticVariantsCondition_6 : Prop := IntermediateFieldSubmoduleMatrixData MvPolynomialCardCondition_10
 

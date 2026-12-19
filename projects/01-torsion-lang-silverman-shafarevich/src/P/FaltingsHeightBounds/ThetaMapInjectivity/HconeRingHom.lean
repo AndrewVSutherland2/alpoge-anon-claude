@@ -1,5 +1,5 @@
 module
-public import P.FaltingsHeightBounds.ThetaMapInjectivity.ArithmeticAbelianHeightsCondition2
+public import P.FaltingsHeightBounds.ThetaMapInjectivity.ThetaFormsFinrankLe
 
 @[expose] public section
 
@@ -97,7 +97,7 @@ private lemma ringHomIffEval {L : Type} [Field L] (s : L →+* ℂ)
   rw [idealMvPolynomial_7, RingHom.mem_ker, funext_iff]
   simp only [mvPolynomialIdentity_197, mvPolynomialEval_3, Pi.zero_apply]
 
-private lemma analyticOnNhdUniv_4 (hA : MatrixSiegelCondition) {L : Type} [Field L]
+private lemma analyticOnNhdUniv_4 (hA : ThetaEntireInZ) {L : Type} [Field L]
     (s : L →+* ℂ) {τ' : Matrix (Fin g) (Fin g) ℂ} (hτ' : SiegelImpl τ')
     (σ : CharZeroDerivationRankGermData g M ≃ CharZeroDerivationRankGermData g M) (ε : CharZeroDerivationRankGermData g M → ℂ)
     (p : MvPolynomial (CharZeroDerivationRankGermData g M) L) :
@@ -236,8 +236,8 @@ private lemma mvPolynomialMemP_2 {K E ι : Type} [Field K] [Field E] [Algebra K 
       exact hx _
   simpa using key 1
 
-private lemma idealEqRingHom_5 (ihxInProof : MatrixSiegelCondition_19)
-    (ihxInProof_5 : MatrixSiegelCondition_24) (ihxInProof_3 : NumberFieldIdealCondition_13) (hEqImpl : IdealMvPolynomialCondition_29)
+private lemma idealEqRingHom_5 (ihxInProof : TwistedThetaRelationIdealPrime)
+    (ihxInProof_5 : TwistedThetaRelationTrdeg) (ihxInProof_3 : NumberFieldIdealCondition_13) (hEqImpl : IdealMvPolynomialCondition_29)
     {g M : ℕ} (hg : 1 ≤ g) (hM2 : 2 ≤ M) (hMDivisibility_3 : 2 ∣ M) {τ : Matrix (Fin g) (Fin g) ℂ}
     (hτ : SiegelImpl τ) {L : Type} [Field L] [NumberField L] (i : L →+* ℂ)
     (ihxInProof_2 : IdealMvPolynomialCondition_10 L i τ M) (s : L →+* ℂ) {τ' : Matrix (Fin g) (Fin g) ℂ}

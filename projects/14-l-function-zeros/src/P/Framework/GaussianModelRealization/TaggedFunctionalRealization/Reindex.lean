@@ -32,7 +32,7 @@ end PreorderMatrixColTagData
 
 theorem PreorderMatrixColTagData.LocSubmoduleCondition_2.matrixGeneralLinearGroup {C R : Type} {r : CardMonoCondition C R} (h : r.LocSubmoduleCondition_2) : r.matrixGeneralLinearGroup.LocSubmoduleCondition_2 := by
   have n {D E : Type} (c : ℝ) (f : D → Tag E) :
-      Tag.existsCharZeroIsAlgClosed ∘ (Tag.up c ∘ f) = Tag.up (-c) ∘ (Tag.existsCharZeroIsAlgClosed ∘ f) :=
+      Tag.neg ∘ (Tag.up c ∘ f) = Tag.up (-c) ∘ (Tag.neg ∘ f) :=
     funext fun i => Tag.ext rfl (show -((f i).h + c) = -(f i).h + -c by ring)
   constructor <;> intros <;> simp only [PreorderMatrixColTagData.tagIdentity, n]
   · rw [h.row, neg_neg]

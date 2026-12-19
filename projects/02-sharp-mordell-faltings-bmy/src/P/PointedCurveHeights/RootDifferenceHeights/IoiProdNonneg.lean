@@ -61,7 +61,7 @@ theorem ioiProdNonneg : MaxIoiCondition_2 := by
   refine ⟨∏ i : Fin d, ∏ _j ∈ Finset.Ioi i, (2 : ℝ),
     Finset.prod_nonneg fun _ _ => Finset.prod_nonneg fun _ _ => by norm_num, ?_⟩
   intro α x y hl
-  have hAlgebraMapNeZero : ∀ i, 0 < ‖x - α i * y‖ := fun i => norm_pos_iff.2 (hl i)
+  have argumentInProof_405 : ∀ i, 0 < ‖x - α i * y‖ := fun i => norm_pos_iff.2 (hl i)
   have hM1 : ∀ i, 1 ≤ max 1 ‖α i‖ := fun i => le_max_left _ _
   have hM0Impl : ∀ i, 0 < max 1 ‖α i‖ := fun i => lt_of_lt_of_le one_pos (hM1 i)
   obtain ⟨a, -, ha⟩ := Finset.exists_min_image Finset.univ
@@ -76,7 +76,7 @@ theorem ioiProdNonneg : MaxIoiCondition_2 := by
   set H := max ‖x‖ ‖y‖ with hPInProof_3
   set M : Fin d → ℝ := fun i => max 1 ‖α i‖ with hMdefImpl
   set l : Fin d → ℝ := fun i => ‖x - α i * y‖ with starInProof_9
-  have isOpenMemTarget : ∀ j, ‖α a - α j‖ ≤ 2 * (M a / H * l j) := by
+  have argumentInProof_479 : ∀ j, ‖α a - α j‖ ≤ 2 * (M a / H * l j) := by
     intro j
     have hp := ioiProdNonneg.evalEqZero x y (α a) (α j)
     have hm : l a * M j ≤ l j * M a := by
@@ -98,7 +98,7 @@ theorem ioiProdNonneg : MaxIoiCondition_2 := by
         simp only [ψ, ↓reduceIte, if_neg hj, mul_one]
         linarith [norm_nonneg (α i - α j)]
       · simp only [ψ, ↓reduceIte, if_neg hjb, if_neg hj]
-        exact isOpenMemTarget j
+        exact argumentInProof_479 j
     · by_cases hj : j = a
       · subst hj
         by_cases hib : i = b
@@ -108,7 +108,7 @@ theorem ioiProdNonneg : MaxIoiCondition_2 := by
           linarith [norm_nonneg (α j - α i)]
         · simp only [ψ, ↓reduceIte, if_neg hi, if_neg hib]
           rw [norm_sub_rev, mul_comm (l i)]
-          exact isOpenMemTarget i
+          exact argumentInProof_479 i
       · simp only [ψ, if_neg hi, if_neg hj]
         have h1 := norm_sub_le (α i) (α j)
         have h2 : ‖α i‖ ≤ M i := le_max_right _ _
@@ -148,8 +148,8 @@ theorem ioiProdNonneg : MaxIoiCondition_2 := by
       ← Finset.mul_prod_erase _ l hbmImpl]
   rw [norm_div, norm_mul, mulBoundInProof_3, eL, show ‖x - α a * y‖ = l a from rfl,
     show ‖x - α b * y‖ = l b from rfl]
-  have hla : 0 < l a := hAlgebraMapNeZero a
-  have hlb : 0 < l b := hAlgebraMapNeZero b
+  have hla : 0 < l a := argumentInProof_405 a
+  have hlb : 0 < l b := argumentInProof_405 b
   have key : H ^ (d - 2) * (C * (‖α a - α b‖ * (M a / H) ^ (d - 2) * (Q * R))) =
       C * (M a ^ (d - 2) * R) * (l a * (l b * Q)) * (‖α a - α b‖ / (l a * l b)) := by
     have hHn : H ^ (d - 2) ≠ 0 := pow_ne_zero _ hH.ne'

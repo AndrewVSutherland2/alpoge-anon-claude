@@ -8,7 +8,7 @@ open ArithmeticProofFramework.PrimePowerModules (submoduleInProof_6)
 open ArithmeticProofFramework.PrimePowerModules.WittCellGeometry (subalgebraMvPolynomial_2)
 open ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials (elimInr)
 
-section HeightOneSpectrumIsDedekindDomainTheory
+section RationalDistanceHeights
 variable {L : Type} [CompleteRankLattice L]
 
 private theorem addBound_200 (a a' b b' : L) :
@@ -26,10 +26,10 @@ private theorem addBound_156 (a a' b b' : L) :
 private theorem relIdentity_102 {a b : L} (h : b ≤ a) : RealValuedLattice.rankDistance a b = RealValuedLattice.rel a b := by
   rw [RealValuedLattice.relIdentity_2, RealValuedLattice.relEqZero h, add_zero]
 
-end HeightOneSpectrumIsDedekindDomainTheory
+end RationalDistanceHeights
 
 theorem lenSignIdentity : LiftConditionCondition_29 := by
-  intro _ len signIdentity isOpenMemTarget p _ ι _ _ dep n a e σ S K hK
+  intro _ len signIdentity argumentInProof_479 p _ ι _ _ dep n a e σ S K hK
   obtain ⟨hK0, fixInProof_3, -⟩ := signIdentity p ι dep n a e σ S
   have hb : (1 : ℝ) ≤ Fintype.card (elimInr dep) := by exact_mod_cast S.sizes.blocks
   have hσ : 0 < σ := by
@@ -65,7 +65,7 @@ theorem lenSignIdentity : LiftConditionCondition_29 := by
       refine ⟨hl, ?_⟩
       cases l with
       | t z T θ =>
-        obtain ⟨hle, hrel⟩ := isOpenMemTarget p ι dep n a e σ S z T θ hx
+        obtain ⟨hle, hrel⟩ := argumentInProof_479 p ι dep n a e σ S z T θ hx
         refine ⟨hle, ?_⟩
         simp only [submoduleInProof_6.eval, subalgebraMvPolynomial_2, Nat.cast_one, mul_one]
         rw [relIdentity_102 hle]

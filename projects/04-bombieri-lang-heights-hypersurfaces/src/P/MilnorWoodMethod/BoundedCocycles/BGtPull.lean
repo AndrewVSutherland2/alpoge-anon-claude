@@ -51,8 +51,8 @@ private theorem pullInProof_14 {X Z G : Type} [TopologicalSpace X] [TopologicalS
   obtain ⟨O, τ, hτ, hO, hSubgroupIdentity⟩ := hfr.2.2.1 (σ ξ) mvPowerSeriesPderiv
   have hloc := (hfr.2.1 O τ hτ).2.2 _ hO
   rw [hSubgroupIdentity] at hloc
-  have hValueNeZero_17 : U.p (π (σ ξ)) (Fin.last n) = ξ 0 := congrFun hp 0
-  have hA : L.1 + ξ 0 • L.2 = U.p (π (σ ξ)) := by rw [← hValueNeZero_17]; exact hLogBound_36.symm
+  have argumentInProof_430 : U.p (π (σ ξ)) (Fin.last n) = ξ 0 := congrFun hp 0
+  have hA : L.1 + ξ 0 • L.2 = U.p (π (σ ξ)) := by rw [← argumentInProof_430]; exact hLogBound_36.symm
   have gam_3 : Differentiable ℂ fun ζ : Space 1 => L.1 + ζ 0 • L.2 := by fun_prop
   have ht : Tendsto σ (𝓝 ξ) (𝓝[π ⁻¹' U.Ω] (σ ξ)) :=
     tendsto_nhdsWithin_iff.2 ⟨cardInProof_127.continuousAt (hO'.mem_nhds hξ),
@@ -69,7 +69,7 @@ private theorem pullInProof_14 {X Z G : Type} [TopologicalSpace X] [TopologicalS
   exact (hd.congr_of_eventuallyEq heq).differentiableWithinAt
 
 theorem bGtPull : SourceConditionFilterCondition := by
-  intro bGt pull frame bijectiveKer specIdentity aevalEqAlgebraMap d A n X _ U y L c hU elimInProof_171 hL hc evalIdentity_510
+  intro bGt pull frame bijectiveKer specIdentity argumentInProof_446 d A n X _ U y L c hU elimInProof_171 hL hc evalIdentity_510
   have hinj : ∀ x, Function.Injective (y x) := fun x => (elimInProof_171.2.1 x).1
   obtain ⟨Z, _, _, π, ι, hP⟩ := (pull (d + 2) X y elimInProof_171.1 hinj).2 A
   have hπ : MatrixSquareAlternatingBlockData A.G π U.Ω := coveringMemUniv hP.1
@@ -82,7 +82,7 @@ theorem bGtPull : SourceConditionFilterCondition := by
     refine ⟨pullInProof_14 frame U π l hU.1 hπ hf.1, ?_⟩
     obtain ⟨C, hC⟩ := hf.2
     exact ⟨C, fun x hx => hC x hx.1⟩
-  refine aevalEqAlgebraMap d A X Z (U.aevalNeIdeal l) y π ι f L hspImpl ⟨elimInProof_171.1, elimInProof_171.2.1, fun i => hmodImpl _ (elimInProof_171.2.2 i)⟩ hP
+  refine argumentInProof_446 d A X Z (U.aevalNeIdeal l) y π ι f L hspImpl ⟨elimInProof_171.1, elimInProof_171.2.1, fun i => hmodImpl _ (elimInProof_171.2.2 i)⟩ hP
     (primeFactorsInProof_6 L (hBSubmodule hL)) hsum ⟨s, ?_, fun x hx => (hO _ hs).2 x (xMemAdd_2 hx)⟩
   show MvPolynomial.eval (mvPolynomialEqAeval s) (U.aevalNeIdeal l).Δ ≠ 0
   rw [mvPolynomialIdentity_269]

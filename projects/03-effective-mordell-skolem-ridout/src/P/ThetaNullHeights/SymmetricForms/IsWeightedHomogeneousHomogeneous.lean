@@ -158,7 +158,7 @@ def CharZeroConeCondition : Prop := ∀ (ι α β γ K : Type) [Fintype α] [Fin
       fun _ => p₀ + b * m + π.F.natDegree * π.wt
 
 def OffMvPolynomialCondition : Prop := ∀ (G : ℕ → ℕ) (E : FieldCharZeroCharZeroQuotData) (s s' : ℕ) (ι : Type) [Fintype ι] (w : ι → E.K)
-  (T : E.τ → ι) (off : MvPolynomial ι ℤ) (F : Type) [Field F] (x : ι → F), ValuationCondition G → EffectiveAlgebra.PairFilterLogUpdateCommData G →
+  (T : E.τ → ι) (off : MvPolynomial ι ℤ) (F : Type) [Field F] (x : ι → F), IsGrowthFunction G → EffectiveAlgebra.PairFilterLogUpdateCommData G →
   E.FamImpl s w → w ∘ T = E.y → Bounded s' off → aeval w off ≠ 0 → Specialises w x → aeval x off = 0 →
     Exceptional (G^[3] (s + s')) (x ∘ T)
 

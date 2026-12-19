@@ -87,7 +87,7 @@ theorem bound (m N : ℕ) : (2 * ((4 * m + 1) * N ^ 2)) ^ m ≤ (N + 2) ^ ((8 * 
 end MapTraceTraceTheory
 
 open MapTraceTraceTheory in
-theorem cardSIdentity (h1 : coefficientNormImpl) (h3 : SubmoduleFinrankCondition) (h5 : LieSubmoduleCondition) : ContainsSpecialLinearCardCondition := by
+theorem cardSIdentity (h1 : ComplexStructureFacts) (h3 : SubmoduleFinrankCondition) (h5 : LieSubmoduleCondition) : ContainsSpecialLinearCardCondition := by
   intro g
   refine ⟨(8 * Fintype.card (idealMvPowerSeries_2 g × idealMvPowerSeries_2 g) + 4) * Fintype.card (idealMvPowerSeries_2 g × idealMvPowerSeries_2 g), ?_⟩
   intro 𝔥 𝔫 τ N hLowIff hRingHomIdentity_2 hle hidImpl perfectFieldIsLocalRing hN

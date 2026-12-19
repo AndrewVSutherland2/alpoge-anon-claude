@@ -23,7 +23,7 @@ structure CardSubMembershipCondition : Prop where
   sec : FrobeniusLifts.ValuationConditionSubCondition
   etaleLamExistsMatrix : IsUnitDetCondition
   sIdentity_11 : IdealSpanCondition_7
-  fixedFieldMemIcc : ∀ a ∈ e.𝒜 3, ∀ x d α k, Nat.Coprime d p → DenEqvCondition D D d α → SubringSubmoduleCondition_7 a x α k → ∃ α' β, DenEqvCondition D D d α' ∧ β * α = α' * e.δ ∧ artinLSeriesFilter D β ∧
+  fixedFieldMemIcc : ∀ a ∈ e.𝒜 3, ∀ x d α k, Nat.Coprime d p → DenEqvCondition D D d α → SubringSubmoduleCondition_7 a x α k → ∃ α' β, DenEqvCondition D D d α' ∧ β * α = α' * e.δ ∧ FixesCentralizer D β ∧
     addSubgroupLam a β x k (algebraicIndependentEqZero α e.c)
   weierstrassPIdentity : IsRegular e.G₀.det ∧ ∃ g, e.G₀ = derivationSubmodule p e.H e.μ _ * g
   one : ∀ a ∈ e.𝒜 3, ∀ i f, OverSpecOpensData a i f → ∃ r, ¬ (p : a.R) ∣ r ∧ ∀ x y E, a.subringInProof_3 x y E → IsUnit (x r) → U1Impl e y
@@ -141,8 +141,8 @@ theorem algIdentity (t : CardSubMembershipCondition e) (m : a ∈ e.𝒜 3) (co 
   obtain ⟨b, m', η, lc⟩ := e.F.loc 3 a m _ oneLeMulOfOneLeOfOneLe_3
   have un := lc.2.1
   rw [map_mul, map_mul, IsUnit.mul_iff, IsUnit.mul_iff] at un
-  have totalDegreeIffEval : ∀ x k, submoduleInProof_28 b x k → submoduleInProof_28 a (x.comp η) k := fun x k ⟨d, α, c, u, E, o, q⟩ => ⟨d, α, c, u, E, statement_eq_proof_type m' lc.1.2 o, q⟩
-  obtain ⟨s, F, s1, s2, s3Impl, s4Impl⟩ := sc _ η primrecEqAdd un.1 fun z n => (den m' z n).imp fun x u => ⟨⟨u.1.imp (totalDegreeIffEval x), un.2.2.map x⟩, u.2⟩
+  have argumentInProof_518 : ∀ x k, submoduleInProof_28 b x k → submoduleInProof_28 a (x.comp η) k := fun x k ⟨d, α, c, u, E, o, q⟩ => ⟨d, α, c, u, E, point_comp_of_over_one m' lc.1.2 o, q⟩
+  obtain ⟨s, F, s1, s2, s3Impl, s4Impl⟩ := sc _ η primrecEqAdd un.1 fun z n => (den m' z n).imp fun x u => ⟨⟨u.1.imp (argumentInProof_518 x), un.2.2.map x⟩, u.2⟩
   have := b.tendstoGtCompletion
   have idealValuationSubring := Ideal.mem_span_singleton_self (p : b.R)
   obtain ⟨etaleLam, submoduleEqM⟩ := t.etaleLamExistsMatrix p _ _ _ _ hp (coeffIffRange m') b.dt (fun j => η (f (J j))) (by
@@ -157,8 +157,8 @@ theorem algIdentity (t : CardSubMembershipCondition e) (m : a ∈ e.𝒜 3) (co 
   have l : Lift p φ := fun z => sub_add_sub_cancel (φ z) (φ₁ z) _ ▸ add_mem (f1 z) (l₁ z)
   have pt : ∀ x k, submoduleInProof_28 b x k → (x.comp φ = e.σ'.comp x ∧ ∀ l, x (F l) = e.σ' (x (η (f l)))) ∧ x (s (g i)) ≠ 0 ∧
       ∃ y β, addSubgroupLam a β (x.comp η) k y ∧ subringInProof_3 (x.comp s) y β := fun x k o => by
-    obtain ⟨y, β, c, -, q⟩ := key _ k (totalDegreeIffEval x k o) (un.2.2.map x)
-    have w := (q (x.comp s) (congrArg x.comp s1)).1 (s3Impl x ⟨⟨k, totalDegreeIffEval x k o⟩, un.2.2.map x⟩)
+    obtain ⟨y, β, c, -, q⟩ := key _ k (argumentInProof_518 x k o) (un.2.2.map x)
+    have w := (q (x.comp s) (congrArg x.comp s1)).1 (s3Impl x ⟨⟨k, argumentInProof_518 x k o⟩, un.2.2.map x⟩)
     obtain ⟨n, z⟩ := totalDegreeEqAeval co arithmeticActionIdentity_3 w c.2.choose_spec.choose_spec.2.1
     have z' : ∀ l, x (F l) = e.σ' (x (η (f l))) := fun l => mul_left_cancel₀ n
       (((congrArg x (s2 l).1).trans (map_mul x _ _)).symm.trans (z l))
@@ -188,18 +188,18 @@ theorem algIdentity (t : CardSubMembershipCondition e) (m : a ∈ e.𝒜 3) (co 
   have v2 : (p : b.R) • c = (p : b.R) ^ ε' • (derivationSubmodule p e.H e.μ _ * of z) := Matrix.ext fun i j => (hz i j).trans (by
     rw [Matrix.smul_apply, derivationSubmodule, diagonal_mul, smul_eq_mul, pow_add, mul_assoc]; rfl)
   set G := derivationSubmodule p e.H e.μ _ * of z with hG
-  have residueEqZero := b.aevalMemSubmodule_2.pow ε'
+  have argumentInProof_503 := b.aevalMemSubmodule_2.pow ε'
   have v3 : ∀ x k, submoduleInProof_28 b x k → G.map x * k = k.map e.σ' * e.G₀ := fun x k o => by
     rw [gIdentity_2 (e.pad.1.pow ε') (Eq.trans (Matrix.ext fun i j => by simp : _ • G.map x = _) (v2 ▸ v1 x k o)),
       nonsing_inv_mul_cancel_right _ _ (analyticAtGtDet (o.subgroupEquiv_2 m').1)]
-  have mvPolynomialInProof_15 : L.MvPolynomialIsHomogeneousCondition e.H.L (of z) := mulAssocMulVecMulVec (submoduleInProof_18.eNNRealLeMul e.tosubmoduleInProof_7) b.aevalMemSubmodule_2 fun y => gIdentity_2 residueEqZero (gIdentity_2 residueEqZero (by
+  have mvPolynomialInProof_15 : L.MvPolynomialIsHomogeneousCondition e.H.L (of z) := mulAssocMulVecMulVec (submoduleInProof_18.eNNRealLeMul e.tosubmoduleInProof_7) b.aevalMemSubmodule_2 fun y => gIdentity_2 argumentInProof_503 (gIdentity_2 argumentInProof_503 (by
     have : (p : b.R) ^ ε' • (p : b.R) • ((p : b.R) • c * ad e.H.L _ y) = ad e.H.L _ (((p : b.R) • c) *ᵥ y) * (p : b.R) • c := by
       rw [smul_mulVec, L.matrixMapSmulEq, smul_mul_assoc, smul_mul_assoc, mul_smul_comm, e.hH.2.1, ← ofNatCond y, smul_comm,
         smul_comm _ (p : b.R) (c * _)]
     rwa [v2, smul_mulVec, L.matrixMapSmulEq, smul_mul_assoc, smul_mul_assoc, mul_smul_comm, smul_comm (p : b.R)] at this))
   have morSubalgebraEndGt : ∀ (d : KillKillData b.R) (j : ℕ) (M : FlipCondition e.s.N b.R), ((p : b.R) ^ j • M).map d = (p : b.R) ^ j • M.map d := fun d j M =>
     Matrix.ext fun _ _ => by simp
-  obtain ⟨-, zilberPinkConjectureEqToL, -, -, -, hInlIdentity_10⟩ := e.idealEqLog p _ _ _ hp (coeffIffRange m)
+  obtain ⟨-, argumentInProof_167, -, -, -, hInlIdentity_10⟩ := e.idealEqLog p _ _ _ hp (coeffIffRange m)
   have ijImpl := (hInlIdentity_10 _ η _ ⟨primrecEqAdd, lc.2.1, lc.2.2.2.1, fun z => let ⟨r, k, q⟩ := lc.2.2.1 z; ⟨k, r, q⟩⟩).2.1
   have autInProof := (e.idealEqLog p _ _ _ hp (coeffIffRange m')).2.1
   obtain ⟨x₁, ⟨k₁, o₁⟩, -⟩ := den m' 1 (adjoinMembership_2 m').not_dvd_one
@@ -213,9 +213,9 @@ theorem algIdentity (t : CardSubMembershipCondition e) (m : a ∈ e.𝒜 3) (co 
         ((s2 j).1 ▸ a1 (g j))
     · exact coeffEqSupport m primrecEqAdd (idealSpan_17 (x := η) l₀ l) u ▸ isAlgebraic_algebraMap _)
   refine ⟨b, m', _, η, φ, G, oneLeMulOfOneLeOfOneLe_3, lc, ⟨s, ε', n, u, w, s1, fun l => (s2 l).1, s4Impl, v2, c1⟩, logInProof_31 m' l ⟨of z, ⟨⟨(isUnit_iff_isUnit_det _).2
-    (.of_mul_eq_one (of z).det ((den m').eq e.pad.1 valuationIdentity_7 primrecEqAdd fun x ⟨k, o⟩ => ?_)), mvPolynomialInProof_15⟩, fun _ _ _ => trivial⟩, rfl⟩ fun j => gIdentity_2 residueEqZero ?_,
-    fun i j q => residueEqZero.left ((congrFun₂ v2 i j).symm.trans (by simp [zMembership.1 c3Impl i j q])), fun x k o => ⟨(pt x k o).1.1, v3 x k o⟩,
-    fun j => (lc.1.1 j).1 ▸ a2 _ (al.2 j), fun i j => IsAlgebraic.of_mul (mem_nonZeroDivisors_of_ne_zero residueEqZero.ne_zero)
+    (.of_mul_eq_one (of z).det ((den m').eq e.pad.1 valuationIdentity_7 primrecEqAdd fun x ⟨k, o⟩ => ?_)), mvPolynomialInProof_15⟩, fun _ _ _ => trivial⟩, rfl⟩ fun j => gIdentity_2 argumentInProof_503 ?_,
+    fun i j q => argumentInProof_503.left ((congrFun₂ v2 i j).symm.trans (by simp [zMembership.1 c3Impl i j q])), fun x k o => ⟨(pt x k o).1.1, v3 x k o⟩,
+    fun j => (lc.1.1 j).1 ▸ a2 _ (al.2 j), fun i j => IsAlgebraic.of_mul (mem_nonZeroDivisors_of_ne_zero argumentInProof_503.ne_zero)
       ((isAlgebraic_nat p).pow ε') ?_⟩
   · rw [map_mul, map_one, RingHom.map_det]
     refine matrixEqOne_11 (fun v => by simpa using mulIdentity_161 x (c := 1) (fun x => (one_smul _ _).trans (mvPolynomialInProof_15 x)) v) fun q => ?_

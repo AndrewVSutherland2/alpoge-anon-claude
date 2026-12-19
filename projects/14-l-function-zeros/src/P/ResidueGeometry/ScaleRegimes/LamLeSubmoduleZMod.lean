@@ -32,8 +32,8 @@ theorem distLeAdd_16 [Fintype Γ] [AddCommGroup Γ] {x : (MixedSampleSpace → �
   rw [← Real.sqrt_sq dist_nonneg]
   exact Real.sqrt_le_sqrt (by nlinarith [mul_le_mul_of_nonneg_left hQ (by linarith : (0 : ℝ) ≤ γ)])
 
-section OnePointZModCondition
-variable {lam η τ κ ℓ δ π : ℝ} {T : TowerConstantsImpl W n lam η} (ok : SubringLamCondition (p ^ n) lam η τ κ ℓ) (hp : 7 ≤ p)
+section Auxiliary
+variable {lam η τ κ ℓ δ π : ℝ} {T : DigitLevelRules W n lam η} (ok : SubringLamCondition (p ^ n) lam η τ κ ℓ) (hp : 7 ≤ p)
   {j : ℕ} (hj : j < n) {yh : (MixedSampleSpace → ZMod (p ^ n)) → W.M.F} (mid : SubmoduleSubmoduleConditionCondition T j δ yh)
   {E₁ E₂ : MixedSampleSpace → ZMod (p ^ n)} (hE : IsUniformLocal (pairVariables E₁ E₂)) {spanUniv_3 : W.M.F}
   (hysImpl : spanUniv_3 = isDenseSubmodule (toNNRealSubmodule_3 η lam) fun v => yh (isHomogeneousMemAlgebraMap E₁ E₂ (toNNRealSubmodule v)) ⊞₂ lam.toNNReal • T.G j E₂)
@@ -104,9 +104,9 @@ theorem lamLoc :
     rw [intermediateFieldEquivOfEq] at e₂
     exact Prod.ext e₁ (add_right_cancel (e₂.trans (by rw [e₁])))
 
-end OnePointZModCondition
+end Auxiliary
 
-variable {s : Sc} {T : TowerConstantsImpl W n s.lam s.subringMembership} {κ ℓ δ : ℝ}
+variable {s : Sc} {T : DigitLevelRules W n s.lam s.subringMembership} {κ ℓ δ : ℝ}
   (ok : SubringLamCondition (p ^ n) s.lam s.subringMembership (2 * s.J⁻¹ ^ 4) κ ℓ) (hp : 7 ≤ p) {j : ℕ} (hj : j < n) {q q' : ℕ}
   [NeZero q] [NeZero q'] (B : Box q q') (sz : PairFilterLogUpdateCommData s (p ^ n) q q')
   {yh : (MixedSampleSpace → ZMod (p ^ n)) → W.M.F} (mid : SubmoduleSubmoduleConditionCondition T j δ yh)
@@ -130,7 +130,7 @@ theorem distLeLam_5 {E₁ E₂ : MixedSampleSpace → ZMod (p ^ n)} (h₁ : Filt
   have loc : Loc (pairVariables B.X B.Y) := (B.valuationIdentity_2 sz.two sz.vIdentity_2).1
   set u := yh E₁ ⊞₂ s.lamIdentity • T.G j E₂
   refine ⟨projFixedByStabilizer (pairVariables B.X B.Y) u, submoduleMatrix_11 _ _, fun E₁' E₂' h₁' h₂' => ?_⟩
-  have isOpenMemTarget : dist u (projFixedByStabilizer (pairVariables B.X B.Y) u) ≤ 2 * δ + 2 * (s.lam * κ) :=
+  have argumentInProof_479 : dist u (projFixedByStabilizer (pairVariables B.X B.Y) u) ≤ 2 * δ + 2 * (s.lam * κ) :=
     distBound_30 _ u fun g hg => by
       rw [isometrySmulLipschitzWithEq, smul_comm g, mid.eqv g _ h₁.1, (T.eqvReflSubmoduleMatrix j hj.le).eqv g _ h₂.1]
       exact distLeLam_8 ok hj mid (locInProof_7 h₁ loc (by traceDivisibilityY) hg) (locInProof_7 h₂ loc (by traceDivisibilityY) hg)
@@ -142,11 +142,11 @@ include hp sz
 theorem lamLeSubmoduleZMod : ∃ z : W.M.F, IsFixedByStabilizer (pairVariables B.X B.Y) z ∧
     (∀ E₁ E₂, FilterPrimesPrimesCondition s E₁ (lieLeNorm B.X) → FilterPrimesPrimesCondition s E₂ (lieLeNorm B.Y) →
       dist z (yh E₁ ⊞₂ s.lamIdentity • T.G j E₂) ≤ 4 * δ + 4 * (s.lam * κ)) ∧
-    ∀ π e γ Q, 4 * δ + 4 * (s.lam * κ) ≤ e → radius (polynomialIff (countableAlgebraicNumbers (toNNRealSubmodule_3 s.subringMembership s.lam) B z)) ≤ π →
-      radius (polynomialIff (projFixedByStabilizer B.submoduleZMod_5 (countableAlgebraicNumbers (toNNRealSubmodule_3 s.subringMembership s.lam) B z))) ≤ π →
+    ∀ π e γ Q, 4 * δ + 4 * (s.lam * κ) ≤ e → radius (polynomialIff (boxTranslateCombination (toNNRealSubmodule_3 s.subringMembership s.lam) B z)) ≤ π →
+      radius (polynomialIff (projFixedByStabilizer B.submoduleZMod_5 (boxTranslateCombination (toNNRealSubmodule_3 s.subringMembership s.lam) B z))) ≤ π →
       π + 3 * e + (3 * δ + 2 * √(20 * s.lam * ℓ * (π + 3 * e)) + 2 * s.lam * κ) ≤ γ →
       2 * s.lam * √(n + 1) ≤ Q → ∀ E, FilterPrimesPrimesCondition s E (lieLeNorm B.submoduleZMod_5) →
-        dist (projFixedByStabilizer B.submoduleZMod_5 (countableAlgebraicNumbers (toNNRealSubmodule_3 s.subringMembership s.lam) B z)) (T.q j E) ≤
+        dist (projFixedByStabilizer B.submoduleZMod_5 (boxTranslateCombination (toNNRealSubmodule_3 s.subringMembership s.lam) B z)) (T.q j E) ≤
           3 * e + √(γ * (4 * Q + γ)) + 2 * s.lam * κ := by
   have uXY := B.valuationIdentity_2 sz.two sz.vIdentity_2
   obtain ⟨hSupportEqSumLeCardNsmul, setoidInProof_20, hIndepIffSubmoduleZMod_2⟩ := indepIff.1 (sz.submoduleZMod_18 B 6)
@@ -170,15 +170,15 @@ theorem lamLeSubmoduleZMod : ∃ z : W.M.F, IsFixedByStabilizer (pairVariables B
   have hLamSubmoduleIdentity : FilterPrimesPrimesCondition s E₂ (lieLeNorm B.Y) := ⟨hIndepIffIdentity_4, by linarith⟩
   have hSubmoduleZModIdentity_18 : ∀ v : Fin 3, FilterPrimesPrimesCondition s (isHomogeneousMemAlgebraMap E₁ E₂ (toNNRealSubmodule v)) (lieLeNorm (submoduleZMod_4 B (toNNRealSubmodule v))) := fun v =>
     ⟨(indepIff.1 (shiftZMod hE _)).1, by linarith [sz.submoduleLePow_3 B p₁ hSubmodule_23 (revertNeZeroLe v)]⟩
-  obtain ⟨z, subringInProof_8, isOpenMemTarget⟩ := distLeLam_5 ok hj B sz mid hByIdentity_36 hLamSubmoduleIdentity
-  refine ⟨z, subringInProof_8, isOpenMemTarget, fun π e γ Q he hπ subringInProof_521 hγ hQ E hat => ?_⟩
-  set u := countableAlgebraicNumbers (toNNRealSubmodule_3 s.subringMembership s.lam) B z
+  obtain ⟨z, subringInProof_8, argumentInProof_479⟩ := distLeLam_5 ok hj B sz mid hByIdentity_36 hLamSubmoduleIdentity
+  refine ⟨z, subringInProof_8, argumentInProof_479, fun π e γ Q he hπ subringInProof_521 hγ hQ E hat => ?_⟩
+  set u := boxTranslateCombination (toNNRealSubmodule_3 s.subringMembership s.lam) B z
   set spanUniv_3 := isDenseSubmodule (toNNRealSubmodule_3 s.subringMembership s.lam) fun v => yh (isHomogeneousMemAlgebraMap E₁ E₂ (toNNRealSubmodule v)) ⊞₂ s.lamIdentity • T.G j E₂ with hysImpl
   have fl : ∀ v : Fin 3, IsFixedByStabilizer (pairVariables E₁ E₂) (yh (isHomogeneousMemAlgebraMap E₁ E₂ (toNNRealSubmodule v)) ⊞₂ s.lamIdentity • T.G j E₂) := fun v =>
     submoduleMatrixGt (submoduleMatrix_92 mid hE _) (submoduleMatrix_7 (((T.eqvReflSubmoduleMatrix j hj.le).eqv.aevalEqU hIndepIffIdentity_4).mono (submoduleInjective_2 _ _)) _)
   have powNeZero : ∀ v : Fin 3, dist (yh (isHomogeneousMemAlgebraMap E₁ E₂ (toNNRealSubmodule v)) ⊞₂ s.lamIdentity • T.G j E₂) (B.g (toNNRealSubmodule v) • z) ≤ e :=
     fun v => by
-      have d := (isOpenMemTarget _ _ (sz.submoduleZModLoc B (hSubmoduleZModIdentity_18 v)) (sz.locBox B hLamSubmoduleIdentity (toNNRealSubmodule v))).trans he
+      have d := (argumentInProof_479 _ _ (sz.submoduleZModLoc B (hSubmoduleZModIdentity_18 v)) (sz.locBox B hLamSubmoduleIdentity (toNNRealSubmodule v))).trans he
       rw [← _root_.dist_smul (B.g (toNNRealSubmodule v)), isometrySmulLipschitzWithEq, smul_comm (B.g _), mid.eqv _ _ ((hSubmoduleZModIdentity_18 v).1.locInProof _),
         (T.eqvReflSubmoduleMatrix j hj.le).eqv _ _ (hIndepIffIdentity_4.locInProof _), zIdentity_7, zIdentity_7, dist_comm] at d
       exact d

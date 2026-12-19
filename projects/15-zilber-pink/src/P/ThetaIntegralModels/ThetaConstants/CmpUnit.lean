@@ -1,4 +1,4 @@
-import P.MumfordTateHeights.EffectiveLieBounds.WittVector
+import P.MumfordTateHeights.EffectiveLieBounds.ThetaSeriesWithCharacteristics
 import P.SiegelModularVarieties.ThetaCharacteristicMaps.BijOn
 import P.ThetaIntegralModels.ThetaConstants.SumIdentity
 import P.ThetaIntegralModels.ThetaConstants.MultisetPiGtThree
@@ -10,28 +10,28 @@ set_option autoImplicit false
 noncomputable section
 namespace OptimalSubvarieties.B
 open Arithmetic.AbelianHeights Matrix Complex MvPolynomial SiegelModularVarieties
-open SiegelModularVarieties.SchemeSettingImpl (subMemSubmodule subringIdentity toHasDerivAtCondition)
+open SiegelModularVarieties.ThetaCharacteristicMaps (subMemSubmodule subringIdentity toHasDerivAtCondition)
 
 variable {g M : ℕ}
 
 theorem wittVectorEqCoeffIdentity (τ : Pt g) (x : idealMvPowerSeries_2 g → ℝ) (z : Fin g → ℂ) :
-    wittVector_6 τ x z = ex (coeffIdentity_3 x ⬝ᵥ coeffEqConstantCoeff x / 2) * prodCexp_2 0 τ (fun j => -x (.inr j)) (coeffEqConstantCoeff x + z) := by
-  rw [wittVector_6, prodCexp_2, ← tsum_mul_left]
+    thetaSeriesWithCharacteristics τ x z = ex (coeffIdentity_3 x ⬝ᵥ coeffEqConstantCoeff x / 2) * prodCexp_2 0 τ (fun j => -x (.inr j)) (coeffEqConstantCoeff x + z) := by
+  rw [thetaSeriesWithCharacteristics, prodCexp_2, ← tsum_mul_left]
   refine tsum_congr fun n => ?_
   have hu : (fun j => (((n j : ℝ) + -x (.inr j) : ℝ) : ℂ)) = ofRealEqOne n - coeffIdentity_3 x := by
     funext j; simp [ofRealEqOne, coeffIdentity_3, sub_eq_add_neg]
-  rw [prodInProof, Multiset.map_zero, Multiset.prod_zero, one_mul, cexpInProof, hu, coeffIdentityWittVector, ex, ex, ← exp_add]
+  rw [prodInProof, Multiset.map_zero, Multiset.prod_zero, one_mul, cexpInProof, hu, thetaSummandWithCharacteristics, ex, ex, ← exp_add]
   congr 1; ring
 
 theorem wittVectorEqSubringIdentity [NeZero M] (τ : Pt g) (c : toLexInProof g M) (z : Fin g → ℂ) :
-    wittVector_6 τ (fun i => ((c i : ℕ) : ℝ) / M) z = subringIdentity c * expInProof_2 M τ z (subMemSubmodule c) := by
+    thetaSeriesWithCharacteristics τ (fun i => ((c i : ℕ) : ℝ) / M) z = subringIdentity c * expInProof_2 M τ z (subMemSubmodule c) := by
   have hM : (M : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (NeZero.ne M)
   have hM' : (M : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (NeZero.ne M)
   have e : (fun i => -(((c (.inr i) : ℕ) : ℝ) / M)) = fun i => (((subMemSubmodule c).1 i : ℕ) : ℝ) / M +
       ((fun i => if (c (.inr i) : ℕ) = 0 then (0 : ℤ) else -1) i : ℤ) := by
     funext i
     show _ = (((-c (.inr i) : Fin M) : ℕ) : ℝ) / M + _
-    rcases SchemeSettingImpl.addEqM (c (.inr i)) with ⟨h1, h2⟩ | h
+    rcases ThetaCharacteristicMaps.addEqM (c (.inr i)) with ⟨h1, h2⟩ | h
     · simp [h1, h2]
     · have h0 : (c (.inr i) : ℕ) ≠ 0 := fun h0 => by have := (-c (.inr i)).2; omega
       have h' : (((-c (.inr i) : Fin M) : ℕ) : ℝ) + (c (.inr i) : ℕ) = M := by exact_mod_cast h
@@ -58,8 +58,8 @@ theorem coeffIdentityIdentity_4 [NeZero M] {τ : Pt g} (hτ : τ.IsSymm) (y : id
     toHasDerivAtCondition (ringHomBound M τ y) = ex (-(coeffIdentity_3 y ⬝ᵥ finSumFinEquivInProof τ y) / 2) • expInProof_9 M τ (finSumFinEquivInProof τ y) := by
   ext c
   obtain ⟨i, rfl⟩ := subMemSubmodule.surjective c
-  refine mul_left_cancel₀ (SchemeSettingImpl.subringIdentityNeZero i) ?_
-  rw [SchemeSettingImpl.subringIdentityIdentity_25, ringHomBound, iioIdentity hτ, wittVectorEqSubringIdentity, mul_left_comm]; rfl
+  refine mul_left_cancel₀ (ThetaCharacteristicMaps.subringIdentityNeZero i) ?_
+  rw [ThetaCharacteristicMaps.subringIdentityIdentity_25, ringHomBound, iioIdentity hτ, wittVectorEqSubringIdentity, mul_left_comm]; rfl
 
 theorem sIdentity_64 (hM : 0 < M) (h2 : 2 ∣ M) {τ : Pt g} (hτ : SiegelImpl τ) : ContDiff ℂ 1 (expInProof_9 M τ) ∧
     ∀ (z : Fin g → ℂ) (s : ℂ) (v : Fin g → ℂ),
@@ -93,7 +93,7 @@ theorem existsSIdentitySchemeSetting (hF : IdealMvPolynomialCondition_4) (hM : 0
     ∃ (s : ℂ) (z : Fin g → ℂ), x = s • expInProof_9 M τ z := by
   classical
   obtain ⟨hs, zeroLocusInProof⟩ := sIdentity_64 hM h2 hτ
-  obtain ⟨k, hrel⟩ := SchemeSettingImpl.monicEqZero g M hM
+  obtain ⟨k, hrel⟩ := ThetaCharacteristicMaps.monicEqZero g M hM
   replace hrel := hrel τ hτ
   have hNeInProof := fun z => HomBindEvenIffTwoDvdTheory.zIdentityNeIff g M τ z hM h2 hτ
   have hper : ∀ z, ∃ y ∈ Set.Icc (0 : idealMvPowerSeries_2 g → ℝ) fun _ => 2 * M, ∃ κ : ℂ,
@@ -112,7 +112,7 @@ theorem existsSIdentitySchemeSetting (hF : IdealMvPolynomialCondition_4) (hM : 0
         funext j; simp [coeffIdentity_3, eqnInProof]; ring
       rw [finSumFinEquivInProof, finSumFinEquivInProof, e1, e2, mulVec_sub, mulVec_smul]; abel
     exact ⟨_, funext fun c => by
-      rw [e, expInProof_9, SchemeSettingImpl.addEqExp_8 hM hτ.1, SchemeSettingImpl.addIdentity_319 hM hτ.1]; rfl⟩
+      rw [e, expInProof_9, ThetaCharacteristicMaps.addEqExp_8 hM hτ.1, ThetaCharacteristicMaps.addIdentity_319 hM hτ.1]; rfl⟩
   have hzcImpl : Continuous (finSumFinEquivInProof τ) := by unfold finSumFinEquivInProof coeffEqConstantCoeff coeffIdentity_3; fun_prop
   generalize expInProof_9 M τ = φ at *
   have hd : Differentiable ℂ φ := hs.differentiable one_ne_zero
@@ -206,7 +206,7 @@ theorem existsSIdentitySchemeSetting (hF : IdealMvPolynomialCondition_4) (hM : 0
       show eval x p = 0
       rw [← sum_homogeneousComponent p, map_sum]
       exact Finset.sum_eq_zero fun k _ => h k _ (homogeneousComponent_isHomogeneous k p) fun z =>
-        SchemeSettingImpl.evalEqAlgebraMap_2 p _ (fun s => by simpa only [ValuationSubringIntComputablePred.coneImpl] using (hmem p).1 hp (s, z)) k)
+        ThetaCharacteristicMaps.evalEqAlgebraMap_2 p _ (fun s => by simpa only [ValuationSubringIntComputablePred.coneImpl] using (hmem p).1 hp (s, z)) k)
     (by simpa using hc₀)
   exact ⟨q.1, q.2, e.symm⟩
 
@@ -242,15 +242,15 @@ theorem cmpUnit (hF : IdealMvPolynomialCondition_4) : IdealMvPolynomialCondition
     obtain ⟨i, rfl⟩ := subMemSubmodule.surjective c
     have mulLePow := ((d3.mul (hasDerivAt_pi.1 d1 (subMemSubmodule i))).const_mul (subringIdentity i)).comp_ofReal (z := 0)
     have e1 : ∀ w, ringHomBound M τ w i = subringIdentity i * (ex (-(coeffIdentity_3 w ⬝ᵥ finSumFinEquivInProof τ w) / 2) * expInProof_9 M τ (finSumFinEquivInProof τ w) (subMemSubmodule i)) :=
-      fun w => by rw [← SchemeSettingImpl.subringIdentityIdentity_25 (ringHomBound M τ w), e]; rfl
+      fun w => by rw [← ThetaCharacteristicMaps.subringIdentityIdentity_25 (ringHomBound M τ w), e]; rfl
     have valuationIdentity_8 := hd i
     simp only [e1, coeffIdentityIdentity_2, coeffIdentityIdentity, addIdentity_343, mulVecSmulSmulSubEq] at valuationIdentity_8
-    have valueEqZero_18 := valuationIdentity_8.unique mulLePow
-    simp only [Function.comp_apply, zero_smul, add_zero] at valueEqZero_18
-    refine mul_left_cancel₀ (SchemeSettingImpl.subringIdentityNeZero i) ?_
+    have argumentInProof_441 := valuationIdentity_8.unique mulLePow
+    simp only [Function.comp_apply, zero_smul, add_zero] at argumentInProof_441
+    refine mul_left_cancel₀ (ThetaCharacteristicMaps.subringIdentityNeZero i) ?_
     simp only [map_smul, Pi.add_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply]
-    linear_combination -valueEqZero_18
-  · obtain ⟨s, z, h1⟩ := existsSIdentitySchemeSetting hF hM h2 hτ (toHasDerivAtCondition x) (fun h0 => hx (SchemeSettingImpl.injectiveInProof_60 (by rw [h0, map_zero])))
+    linear_combination -argumentInProof_441
+  · obtain ⟨s, z, h1⟩ := existsSIdentitySchemeSetting hF hM h2 hτ (toHasDerivAtCondition x) (fun h0 => hx (ThetaCharacteristicMaps.injectiveInProof_60 (by rw [h0, map_zero])))
       fun k P hP hvImpl => by
         obtain ⟨Q, hQ, eQImpl⟩ := ValuationSubringIntComputablePred.isFormGtEval hP (toHasDerivAtCondition (g := g) (M := M))
         refine (eQImpl x).trans (h k Q hQ fun y => (eQImpl _).symm.trans ?_)
@@ -258,7 +258,7 @@ theorem cmpUnit (hF : IdealMvPolynomialCondition_4) : IdealMvPolynomialCondition
         rw [e, ValuationSubringIntComputablePred.evalIdentity_86 hP, hvImpl, mul_zero]
     obtain ⟨y, rfl⟩ := zIdentity_36 hτ z
     have h3 : x = (s / ex (-(coeffIdentity_3 y ⬝ᵥ finSumFinEquivInProof τ y) / 2)) • ringHomBound M τ y :=
-      SchemeSettingImpl.injectiveInProof_60 (by rw [map_smul, e, smul_smul, div_mul_cancel₀ _ (valueNeZero _), h1])
+      ThetaCharacteristicMaps.injectiveInProof_60 (by rw [map_smul, e, smul_smul, div_mul_cancel₀ _ (valueNeZero _), h1])
     exact ⟨y, _, fun h0 => hx (by rw [h3, h0, zero_smul]), h3⟩
 
 end OptimalSubvarieties.B

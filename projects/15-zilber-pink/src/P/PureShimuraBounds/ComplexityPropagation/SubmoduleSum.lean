@@ -10,7 +10,7 @@ noncomputable section
 namespace PureShimura.MinusculeWeights
 open Matrix Complex Finset Lie
 open W (aevalIff_2 matrixInProof_6 IsStarProjectionCondition)
-open InvariantKernel (matrixInProof_8 matrixZModIdentity CommuteIsHomogeneousCondition MatrixRankEvalDistinctSpanData ContainsSpecialLinearImpl MatrixLieCondition_3)
+open InvariantKernel (matrixInProof_8 matrixZModIdentity CommuteIsHomogeneousCondition MatrixRankEvalDistinctSpanData HasNonscalarCommutant MatrixLieCondition_3)
 open LT.A (valuationSubringArithmeticAction finsuppIdentity_13 endIdentityTorsionPointsEq)
 variable {Φ Ψ : ℕ → ℕ} {submoduleInProof_30 : ℕ}
 theorem rangeEqD (g : PureShimuraBounds.submoduleCompletion Φ) (R j k : ℕ) (h : j < k := by omega) : Φ (Φ^[j] R) ≤ Φ^[k] R :=
@@ -31,7 +31,7 @@ theorem submoduleSubring_3 (g : PureShimuraBounds.submoduleCompletion Φ) {ι : 
     ⟨⟨u, b.mono (PureShimuraBounds.ComplexityBounds.up g submoduleInProof_30 0 2)⟩, ⟨u.1, u.2.1, u.2.2.1, u.2.2.2.1, fun x => PureShimuraBounds.ComplexityBounds.mulMemNonunits g (PureShimuraBounds.ComplexityBounds.factorialBoundIdentity g h.1.1) (h.2.2.2.1.trans (l _)) (k'.mono (l _))
       (PureShimuraBounds.ComplexityBounds.mulMemNonunits g h.1.1 h.2.2.2.1 (h.2.2.2.2 x) k)⟩, (PureShimuraBounds.ComplexityBounds.mulMemNonunits g h.1.1 h.2.2.2.1 k' b).mono (l _)⟩ i
 theorem denLeNum (g : PureShimuraBounds.submoduleCompletion Φ) {D : Dt} (a : IsStarProjectionCondition D) {J m} (x : J ∈ D.X) {ϱ : Fin D.n → FlipCondition m ℚ} {q : ℚ} (s : PureShimuraBounds.mvPowerSeries_3 D submoduleInProof_30) (j : PureShimuraBounds.ComplexityBounds.submoduleInProof_32 submoduleInProof_30 J)
-    (l : m ≤ submoduleInProof_30) (r : ∀ k, PureShimuraBounds.subalgebraInProof_3 submoduleInProof_30 (ϱ k)) (h : ((∑ k, J k • matrixInProof_6 (ϱ k)) ^ 2).trace = q * (J ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ J)) {N N' : ℕ} (u : N ≤ submoduleInProof_30)
+    (l : m ≤ submoduleInProof_30) (r : ∀ k, PureShimuraBounds.subalgebraInProof_3 submoduleInProof_30 (ϱ k)) (h : ((∑ k, J k • matrixInProof_6 (ϱ k)) ^ 2).trace = q * (J ⬝ᵥ killingMatrix D.L ℝ *ᵥ J)) {N N' : ℕ} (u : N ≤ submoduleInProof_30)
     (v : N' ≤ submoduleInProof_30) : PureShimuraBounds.IsAlgebraicSubringCondition (Φ^[8] submoduleInProof_30) (q * N / N') := by
   have b := PureShimuraBounds.ComplexityBounds.containsSpecialLinear_2 g s.1
   have w := fun j => PureShimuraBounds.ComplexityBounds.up g submoduleInProof_30 0 j
@@ -50,19 +50,19 @@ theorem denLeNum (g : PureShimuraBounds.submoduleCompletion Φ) {D : Dt} (a : Is
   rw [show Rat.castHom ℝ q = _ from (eq_mul_inv_iff_mul_eq₀ z.ne).2 h.symm, sq]
   exact t
 theorem matrixLeSubmodule_2 (g : PureShimuraBounds.submoduleCompletion Φ) (pj : PureShimuraBounds.ComplexityBounds.MvPolynomialMulIdentityCondition Φ) (mv : PureShimuraBounds.ComplexityBounds.IsAlgClosedCharZeroCondition_3 Φ) (tb : MatrixSubmoduleZModCondition) {D : Dt} (a : IsStarProjectionCondition D) (b : PureShimuraBounds.ComplexityBounds.MatrixLieCondition_3 submoduleInProof_30 D) : ∃ J ∈ D.X,
-    ∃ (E : dualNumber) (r : ℕ) (A : Matrix (Fin r) (Fin r) ℤ) (P : IntermediateFieldMatrixSubmoduleData D.L J E A ⊤), FiniteDimensionalStarCondition E ∧ P.FullImpl ∧ PureShimuraBounds.ComplexityBounds.submoduleAddSubmonoid (Φ^[2] submoduleInProof_30) P ∧ r ≤ submoduleInProof_30 ∧
+    ∃ (E : dualNumber) (r : ℕ) (A : Matrix (Fin r) (Fin r) ℤ) (P : IntermediateFieldMatrixSubmoduleData D.L J E A ⊤), FiniteDimensionalStarCondition E ∧ P.ConjugatesCommute ∧ PureShimuraBounds.ComplexityBounds.submoduleAddSubmonoid (Φ^[2] submoduleInProof_30) P ∧ r ≤ submoduleInProof_30 ∧
       MatrixInProof A (Set.range P.μ) := by
   classical
   obtain ⟨sd, J, x, E, r, A, P, cm, F, subIsSymm, r2, sp⟩ := b
   obtain ⟨finrankIdentity_2, -, -, sj⟩ := pj D submoduleInProof_30 J E r A ⊤ P ⟨sd.1, sd.2.1⟩ x cm sp
   replace sp := sp.mono (PureShimuraBounds.ComplexityBounds.le1Impl g submoduleInProof_30)
   have x' := connectedComponentIn_subset _ _ x
-  have rangeMeasure : D.X = hermitianDomain D.L J := connectedComponentIn_eq x
+  have argumentInProof_501 : D.X = hermitianDomain D.L J := connectedComponentIn_eq x
   obtain ⟨p, hp⟩ := mulMemOfReal cm
   have valuationSubringInProof_2 : ∀ σ, ¬ p σ → -P.μ σ ∈ P.μ '' {σ | p σ} := fun σ h =>
     ⟨σ.trans LT.A.cjImpl, ((hp σ _).2 fun _ _ => rfl).2 h, endIdentityTorsionPointsEq P fun _ _ => rfl⟩
   obtain ⟨σ, z⟩ := Top.U.valueNeZero_34 P x' fun z => a.1 (by
-    obtain ⟨Y, -, -, e⟩ := (L.lieInProof_3 _ _ J x').2.2.2.2.2.1 _ (rangeMeasure.le (mem_connectedComponentIn D.mem))
+    obtain ⟨Y, -, -, e⟩ := (L.lieInProof_3 _ _ J x').2.2.2.2.2.1 _ (argumentInProof_501.le (mem_connectedComponentIn D.mem))
     rw [e, z, mulVec_zero])
   obtain ⟨e, f, h, t⟩ := tb r A (P.μ '' {σ | p σ}) P.aevalIff_3.1 subIsSymm r2 (Set.forall_mem_image.2 fun σ _ => pderivGtComapIdentity P x' cm σ)
     ((em (p σ)).elim (fun k => ⟨_, ⟨σ, k, rfl⟩, z⟩) fun k => ⟨_, valuationSubringInProof_2 σ k, neg_ne_zero.2 z⟩)
@@ -72,12 +72,12 @@ theorem matrixLeSubmodule_2 (g : PureShimuraBounds.submoduleCompletion Φ) (pj :
       split_ifs with k
       exacts [h _ ⟨σ, k, rfl⟩, (congrArg (TwoNegCondition _ · _) (neg_neg _)).mp (Top.U.negMemMemOfEqOfMemGt (h _ (valuationSubringInProof_2 σ k)))]) fun σ τ k => by
       by_cases q : p σ <;> simp [(hp σ τ).2 k, q, endIdentityTorsionPointsEq P k]
-  refine ⟨J', rangeMeasure.ge y, E, r, _, P', cm, F', hEqInProof_40, finrankIdentity_2.trans sd.2.1.1, m ▸ t.pm ?_ (Set.forall_mem_range.2 fun σ => ?_)⟩
+  refine ⟨J', argumentInProof_501.ge y, E, r, _, P', cm, F', hEqInProof_40, finrankIdentity_2.trans sd.2.1.1, m ▸ t.pm ?_ (Set.forall_mem_range.2 fun σ => ?_)⟩
   · rintro _ ⟨_, ⟨σ, k, rfl⟩, rfl⟩
     exact ⟨σ, if_pos k⟩
   · split_ifs with k
     exacts [.inl ⟨_, ⟨σ, k, rfl⟩, rfl⟩, .inr ⟨_, valuationSubringInProof_2 σ k, (neg_neg _).symm⟩]
-theorem submoduleSum (ge : PureShimuraBounds.ComplexityBounds.WithTopCondition Φ Ψ) (tb : MatrixSubmoduleZModCondition) (lv : CanonicalHeightsImpl) (cut : SubringContainsSpecialLinear) (subfieldMem : MatrixZModSubDepCondition) (submoduleCanonicalHeights : SubringSubsemiringDepCondition) (gen : SubfieldSubringCondition) (psiInProof_2 : PureShimuraBounds.ComplexityBounds.MvPolynomialMulIdentityCondition Φ) (mv : PureShimuraBounds.ComplexityBounds.IsAlgClosedCharZeroCondition_3 Φ)
+theorem submoduleSum (ge : PureShimuraBounds.ComplexityBounds.WithTopCondition Φ Ψ) (tb : MatrixSubmoduleZModCondition) (lv : MinusculeLieAlgebraSimple) (cut : SubringContainsSpecialLinear) (subfieldMem : MatrixZModSubDepCondition) (submoduleCanonicalHeights : SubringSubsemiringDepCondition) (gen : SubfieldSubringCondition) (psiInProof_2 : PureShimuraBounds.ComplexityBounds.MvPolynomialMulIdentityCondition Φ) (mv : PureShimuraBounds.ComplexityBounds.IsAlgClosedCharZeroCondition_3 Φ)
     (colOfRealNeZero : PureShimuraBounds.ComplexityBounds.SubringContainsSpecialLinear_5 Φ) (aevalIdentity_12 : PureShimuraBounds.ComplexityBounds.ContainsSpecialLinearSubmodule_7 Φ) (psi : PureShimuraBounds.ComplexityBounds.RangeAlgebraMapCondition Φ) (matrixContainsSpecialLinear : PureShimuraBounds.ComplexityBounds.LieColCondition Φ) (psiInProof : PureShimuraBounds.ComplexityBounds.SubmoduleMatrixCondition_4 Φ) (sub : PureShimuraBounds.ComplexityBounds.MatrixEncardCondition Φ) (aevalIdentity : PureShimuraBounds.ComplexityBounds.MatrixAnalyticOnNhdCondition Φ) : PureShimuraBounds.ComplexityBounds.PtsFullCondition Ψ := by
   intro D submoduleInProof_30 sD derivOfComplex pS
   classical
@@ -145,7 +145,7 @@ theorem submoduleSum (ge : PureShimuraBounds.ComplexityBounds.WithTopCondition �
     (matrixEqMul_51 hq J) ((ho 0).2.ge.trans ((card_filter_le _ _).trans (sc 6 (by decide)))) ((card_filter_le s fun m => wt A ϖ m o = 1).trans (sc 6 (by decide)))
   generalize #{m ∈ s | wt A ϖ m o = 1} = N' at p1 submoduleMatrix sq
   have pr : 0 < q * N₀ / N' ∧ ∀ i, ∀ y ∈ D.X, aevalIff_2 (τ i) y = y → ∀ v ∈ D.pp y, aevalIff_2 (τ i) v = v →
-      ((∑ k, v k • matrixInProof_6 (ϱ k)) ^ 2 * matrixInProof_6 (e i)).trace = (q * N₀ / N' : ℚ) * (v ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ v) := ⟨by positivity, fun i y u1 primrecGtUnpair v wittVector u4 => by
+      ((∑ k, v k • matrixInProof_6 (ϱ k)) ^ 2 * matrixInProof_6 (e i)).trace = (q * N₀ / N' : ℚ) * (v ⬝ᵥ killingMatrix D.L ℝ *ᵥ v) := ⟨by positivity, fun i y u1 primrecGtUnpair v wittVector u4 => by
     rw [eq_div_of_mul_eq (by positivity) (((p1 i).2.2 y u1 primrecGtUnpair).2 v wittVector u4), matrixEqMul_51 hq]
     push_cast
     ring⟩

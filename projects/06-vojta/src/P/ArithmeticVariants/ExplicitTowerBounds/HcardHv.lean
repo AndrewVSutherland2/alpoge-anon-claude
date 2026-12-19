@@ -1,10 +1,10 @@
 import P.ArithmeticVariants.ExplicitTowerBounds.LogHeightBound
 
 noncomputable section
-namespace Arithmetic.PointsImpl
+namespace Arithmetic.ExplicitTowerBounds
 open AbcStatement NumberField Height MvPolynomial Module Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.AllDegreesForm
   Arithmetic.AllDegreesForm.UniformVojtaSteps
-open Arithmetic.PointsImpl.MvPolynomialCardCondition_8
+open Arithmetic.ExplicitTowerBounds.MvPolynomialCardCondition_8
 open Fintype (card)
 
 private theorem powLeAdd_27 {S U d : ℝ} {g : ℕ} (hS : 0 ≤ S) (hd : 0 ≤ d)
@@ -91,4 +91,4 @@ theorem hcardHv : MonotoneCondition_5 := by
   push_cast at key intermediateFieldAdjoin_53 ⊢
   linarith
 
-end Arithmetic.PointsImpl
+end Arithmetic.ExplicitTowerBounds

@@ -63,11 +63,11 @@ private lemma OpensCondition.mul {W : SpaceMvPolynomialIsCoveringMapOnData X n} 
     _ = C * C' * (1 + detIdentity (W.p x)) ^ (b + b') := by ring
 
 private lemma OpensCondition.pow {W : SpaceMvPolynomialIsCoveringMapOnData X n} {φ : X → ℝ} (hφ : OpensCondition W φ)
-    (hConstantCoeffEqZero : ∀ x ∈ W.Ω, 0 ≤ φ x) (k : ℕ) : OpensCondition W fun x => φ x ^ k := by
+    (argumentInProof_407 : ∀ x ∈ W.Ω, 0 ≤ φ x) (k : ℕ) : OpensCondition W fun x => φ x ^ k := by
   induction k with
   | zero => exact OpensCondition.mono (OpensCondition.const W zero_le_one) fun x _ => by simp
   | succ k ih =>
-    exact OpensCondition.mono (OpensCondition.mul ih hφ hConstantCoeffEqZero) fun x _ => le_of_eq (pow_succ _ _)
+    exact OpensCondition.mono (OpensCondition.mul ih hφ argumentInProof_407) fun x _ => le_of_eq (pow_succ _ _)
 
 private lemma OpensCondition.add {W : SpaceMvPolynomialIsCoveringMapOnData X n} {φ ψ : X → ℝ} (hφ : OpensCondition W φ)
     (hψ : OpensCondition W ψ) : OpensCondition W fun x => φ x + ψ x := by
@@ -158,7 +158,7 @@ theorem bGtFderivIdentity (bGt : ModelCondition) {Y : Type} [TopologicalSpace Y]
     (hmaps : MapsTo ι V.Ω U.Ω) (hcoord : ∀ i, V.MvPolynomialEvalCondition_3 fun y => U.p (ι y) i) {f : X → ℂ}
     (hf : U.MvPolynomialEvalCondition_3 f) : V.MvPolynomialEvalCondition_3 (f ∘ ι) := by
   have LieFullCondition := bGt.fderivIdentity_2 n X U hU
-  have CanonicalHeightsImpl := bGt.detIdentityZeroLeOne k Y V hV
+  have argumentInProof_138 := bGt.detIdentityZeroLeOne k Y V hV
   have t2SpaceInProof_4 : V.OpensDifferentiableAtToMulData (f ∘ ι) := by
     intro O τ hτ ξ hξ
     have hMemNhdsIdentity_4 : O ∈ 𝓝 ξ := hτ.1.mem_nhds hξ
@@ -181,7 +181,7 @@ theorem bGtFderivIdentity (bGt : ModelCondition) {Y : Type} [TopologicalSpace Y]
   have hD : V.MvPolynomialEvalCondition_3 fun y => MvPolynomial.eval (U.p (ι y)) U.Δ :=
     mvPolynomialGt_3 bGt hV (fun i y => U.p (ι y) i) hcoord U.Δ
   have hHahnSeriesIdentity_2 : V.MvPolynomialEvalCondition_3 (fun y => MvPolynomial.eval (U.p (ι y)) U.Δ)⁻¹ :=
-    CanonicalHeightsImpl.2.2.2.2.1 _ hD fun y hy => hU.2.1 _ (hmaps hy)
+    argumentInProof_138.2.2.2.2.1 _ hD fun y hy => hU.2.1 _ (hmaps hy)
   obtain ⟨b, C, hC⟩ := hf.2
   have hContDiffEqContDiffId : OpensCondition V fun y => 1 + detIdentity (U.p (ι y)) :=
     (OpensCondition.const V zero_le_one).add (OpensCondition.mprInProof Finset.univ _ fun i _ =>

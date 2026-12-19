@@ -76,7 +76,7 @@ private theorem sumEqOne_11 {A θ : Type} [CommRing A] [Fintype θ] (t : θ → 
 theorem iteratedPreimageEqSum {R K Λ ι κ : Type} [CommRing R] [Field K] [CharZero K] [Algebra R K] [Fintype Λ] [Fintype ι] [Fintype κ]
     (hinj : Function.Injective (algebraMap R K)) (w : Λ → R)
     (hw : Function.Surjective (aeval w : MvPolynomial Λ ℤ →ₐ[ℤ] R)) (y : ι → K) (hy : ∀ a, y a ≠ 0)
-    {G : ℕ → ℕ} (hG : ValuationCondition G) (hA : ArithmeticAbelianHeightsCondition_8 G) {s : ℕ}
+    {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hA : ArithmeticAbelianHeightsCondition_8 G) {s : ℕ}
     (heightLeFinrank : AlgebraicIndependentFamCondition s (Sum.elim (fun l => algebraMap R K (w l)) y)) (hκ : Fintype.card κ ≤ s)
     (H : κ → MvPolynomial Λ ℤ) (hH : ∀ i, Bounded s (H i)) (hH0 : ∀ i, aeval w (H i) ≠ 0)
     {N : ℕ} (inlInr : 0 < N) (hN : (G^[25] s)! ∣ N) (D : κ → R) (hD : ∀ i, D i = (N : R) * aeval w (H i))
@@ -105,7 +105,7 @@ theorem iteratedPreimageEqSum {R K Λ ι κ : Type} [CommRing R] [Field K] [Char
   have hAddBound_27 : Fintype.card ι ≤ s := by rw [Fintype.card_sum] at hcard; omega
   have it : ∀ n, G (G^[n] s) = G^[n + 1] s := fun n => (Function.iterate_succ_apply' G n s).symm
   have up : ∀ {i j : ℕ} {z : ℕ}, z ≤ G^[i] s → i ≤ j → z ≤ G^[j] s := fun hz hij => hG.up hz hij
-  have hs : ∀ n, s ≤ G^[n] s := fun n => hG.bLePow n s
+  have hs : ∀ n, s ≤ G^[n] s := fun n => hG.le_iterate n s
   have hmono : ∀ γ : Fin m → ι, AlgOfSize (G^[22] s) y₀ (depInProof_12 y γ) := by
     intro γ
     rw [← it 21]
@@ -114,7 +114,7 @@ theorem iteratedPreimageEqSum {R K Λ ι κ : Type} [CommRing R] [Field K] [Char
         by simp [depInProof_12, map_prod]⟩
   have hPowBound_83 : Fintype.card (Fin m → ι) ≤ G^[22] s := by
     rw [Fintype.card_fun, Fintype.card_fin]
-    exact hG.derivIdealSheafIterate_pow_le (hAddBound_27.trans (hs 21)) hm
+    exact hG.pow_le_iterate_succ (hAddBound_27.trans (hs 21)) hm
   have hfx : ∀ n, E.FamImpl (G^[n] s) x := fun n =>
     ⟨hHasSumEqBy.trans (hs n), hLatticeIff.trans (hs n), fun l => algOfSize (hs n) (hxs l)⟩
   let v₁ : (Fin m → ι) × Unit → K := fun p => depInProof_12 y p.1
@@ -126,7 +126,7 @@ theorem iteratedPreimageEqSum {R K Λ ι κ : Type} [CommRing R] [Field K] [Char
   have hFamEqBy_2 : E.FamImpl (G^[24] s) v₂ := by
     refine ⟨hHasSumEqBy.trans (hs 24), ?_, fun p => ?_⟩
     · rw [Fintype.card_prod, Fintype.card_fin, it 22]
-      exact hG.mulLeMax (up hPowBound_83 (by norm_num)) le_rfl
+      exact hG.mul_le_iterate_succ (up hPowBound_83 (by norm_num)) le_rfl
     · rw [← it 23]
       exact algOfSizeAeval toSInProof E x (fun l => algOfSize (hs 23) (hxs l)) (hBoundedDegreeIdentity_20 _ _)
   obtain ⟨c, hCBound_2, mvPolynomialOptionEquivPolynomialAdjoinInProof, hGenEqBy_3⟩ :=
@@ -247,17 +247,17 @@ theorem iteratedPreimageEqSum {R K Λ ι κ : Type} [CommRing R] [Field K] [Char
     haveI := hp i
     exact iteratedPreimageEqSum_2 hinj (hD0 i) (fun j γ => aeval w (V j γ)) hAlgebraMapEqBy_77 (hgen i)
   have hPowEqBy_290 : D₀ ≤ G^[27] s := by
-    have h1 : s * G^[25] s ≤ G^[26] s := hG.mulLeMax (hs 25) le_rfl
-    have h2 : 1 ≤ G^[26] s := by have := hG.addLeMax 26 s; omega
-    exact hG.add_memInProof h1 h2
+    have h1 : s * G^[25] s ≤ G^[26] s := hG.mul_le_iterate_succ (hs 25) le_rfl
+    have h2 : 1 ≤ G^[26] s := by have := hG.add_le_iterate 26 s; omega
+    exact hG.add_le_iterate_succ h1 h2
   have hcardTImpl : Fintype.card T ≤ G^[29] s := by
     have hθ : Fintype.card (Set.range t) ≤ s :=
       (Fintype.card_le_of_injective Subtype.val Subtype.val_injective).trans hLatticeIff
     show Fintype.card (Fin (G (G^[24] s)) × Fin D₀ × Set.range t) ≤ _
     simp only [Fintype.card_prod, Fintype.card_fin]
     rw [it 24]
-    have h3 : D₀ * Fintype.card (Set.range t) ≤ G^[28] s := hG.mulLeMax hPowEqBy_290 (hθ.trans (hs 27))
-    exact hG.mulLeMax (hG.powLeSize (by norm_num) le_rfl) h3
+    have h3 : D₀ * Fintype.card (Set.range t) ≤ G^[28] s := hG.mul_le_iterate_succ hPowEqBy_290 (hθ.trans (hs 27))
+    exact hG.mul_le_iterate_succ (hG.iterate_mono (by norm_num) le_rfl) h3
   refine ⟨Fintype.card T, D₀, V, l, up hcardTImpl (by norm_num), up hPowEqBy_290 (by norm_num), fun j γ => ⟨?_, ?_⟩, hl,
     hsplit⟩
   · have hBoundedDegreeIdentity := (boundedDegree_2 Λ Λ 1 1 (X ((eT.symm j).2.2 : Λ)) 0).2.2.2.2.2.2.2.1
@@ -268,7 +268,7 @@ theorem iteratedPreimageEqSum {R K Λ ι κ : Type} [CommRing R] [Field K] [Char
       (boundedDegreeWeightedHomogeneous_3 (wt := wt) (hUnivEqBy_2 (eT.symm j).1 γ) (eT.symm j).2.1)
     refine boundedDegree_15 ?_ hmul
     have h4 : (D₀ - (eT.symm j).2.1) * 1 ≤ G^[27] s := by rw [mul_one]; exact (Nat.sub_le _ _).trans hPowEqBy_290
-    exact up (hG.add_memInProof h4 (hG.powLeSize (by norm_num) le_rfl)) (by norm_num)
+    exact up (hG.add_le_iterate_succ h4 (hG.iterate_mono (by norm_num) le_rfl)) (by norm_num)
   · obtain ⟨a₀, ha₀⟩ := (eT.symm j).2.2.2
     have hX := ((isWeightedHomogeneous_X (R := ℤ) wt ((eT.symm j).2.2 : Λ)).pow (D₀ - (eT.symm j).2.1)).mul
       (weightedHomogeneousComponent_isWeightedHomogeneous ((eT.symm j).2.1 : ℕ) (c (eT.symm j).1 γ))

@@ -4,7 +4,7 @@ import P.PointedCurveHeights.PointedCurveNormalForms.ExtensionsNormalForm
 
 namespace Arithmetic.MilnorWood.FormsL2Norm
 
-theorem latticeLeading (s : PointedCurveAlgebra.BirationalData) (l : ModelCondition) (e : PointedCurveAlgebra.DegreeMvPolynomialCondition) (b : TopologicalSpaceContinuousOn) (c : GenusImpl.NormalForms.TopIntSmulSubData)
+theorem latticeLeading (s : PointedCurveAlgebra.BirationalData) (l : ModelCondition) (e : PointedCurveAlgebra.DegreeMvPolynomialCondition) (b : TopologicalSpaceContinuousOn) (c : PointedCurveNormalForms.NormalForms.TopIntSmulSubData)
     (v : Core.DegreeMvPolynomialCondition) (a : TopologicalSpaceMeromorphicAt) : DegreeMvPolynomialCondition := by
   have completionIdentity := s.arithmeticCondition_3 s.leadingInProof
   have discr := s.arithmeticCondition_6 completionIdentity s.leadingInProof_2

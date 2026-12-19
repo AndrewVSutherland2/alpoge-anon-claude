@@ -7,7 +7,7 @@ import P.AbcPolynomialMethod.AtomRules.AtomMemMap
 import P.AbcPolynomialMethod.AtomRules.LeTransPushNeg
 import P.AbcPolynomialMethod.AtomRules.HxSubmodule
 import P.AbcPolynomialMethod.AtomRules.UnivDep
-import P.AbcPolynomialMethod.AtomRules.HokRelativeInequalityAt
+import P.AbcPolynomialMethod.AtomRules.TranslatedAtomBounds
 import P.AbcPolynomialMethod.AtomRules.RuleUnfold
 import P.AbcPolynomialMethod.AtomRules.RulesForAllData
 import P.AbcPolynomialMethod.AtomRules.UnfoldAtom
@@ -23,7 +23,7 @@ theorem arithmeticInProof_191 : Arithmetic.E.ConstantMConditionConstantMConditio
   arithmeticInProof_243 filterInProof.ruleForAllData tauArithmeticNonneg primeCondition filterInProof.sumCondition_2 sumCondition eqZeroOrPos eqZeroOrPosLeSelfPow eqZeroOrPos_2
 
 theorem cardDepRuleUnfold : ArithmeticConditionArithmetic :=
-  arithmeticInProof_231 cardDep ruleUnfold depInProof_43 relativeInequalityAtDistCondition hokRelativeInequalityAt filterInProof.submoduleEvalIdentity filterInProof.univDep filterInProof.atomMemMap
+  arithmeticInProof_231 cardDep ruleUnfold depInProof_43 atomDistCondition hokAtom filterInProof.submoduleEvalIdentity filterInProof.univDep filterInProof.atomMemMap
     filterInProof.atomSup filterInProof.hxSubmodule eqZeroOrPosAbsurd_2 unfoldAtom leRflValuePos zModUnfold zModEqZero_2 filterInProof.rulesForAllData relAbsSub
     filterInProof.sumCondition_4 sumCondition_3 leTransPushNeg filterInProof.ruleForAllData tauArithmeticNonneg primeCondition sumCondition
 

@@ -146,9 +146,9 @@ theorem depMatrix_2 : DepConditionCondition_16 := by
     have hxt : K.subsemiringMvPolynomial a.F (K.mvPolynomialIffEval (matrixInProof_2 dep)) (G.wt dep 0 t) (V.x 0 t) (K.erImpl 60) 100 1 :=
       (V.rep 0 t fun β => ⟨by simp, ht β⟩).2.1
     have isIntegralInProof_183 := hR.smul _ _ _ _ _ N hxt
-    have evalEqZero_3 : K.S.FamImpl a.F ((10 : ℕ) * K.π) :=
+    have argumentInProof_464 : K.S.FamImpl a.F ((10 : ℕ) * K.π) :=
       ((liouvilleInProof_5 K hN).2 a.F a.wittVector_4 a.hElimGt hMatrixBound_9).1 (fun α => (a.size α).2) 10 (by norm_num)
-    have hd := (liouvilleInProof_3 K hN a.F _ _ _ _ _ _ _ _ _ _ _ evalEqZero_3 isIntegralInProof_183 hy (by norm_num) (by norm_num)
+    have hd := (liouvilleInProof_3 K hN a.F _ _ _ _ _ _ _ _ _ _ _ argumentInProof_464 isIntegralInProof_183 hy (by norm_num) (by norm_num)
       (by rw [Finset.card_univ]; nlinarith)).1
     have hdist := (abs_sub_le_iff.1 hd).1
     have hgd := (finishInProof_9 K.S ((N : ℝ≥0) • G.wt dep 0 t)
@@ -232,7 +232,7 @@ theorem depMatrix_2 : DepConditionCondition_16 := by
         (V.x 0 (Pi.single b 1)).step (V.subMembership 0 (Pi.single b 1) 0) := by
       change A.cardPos_2 (a.mv 0) _ = _
       rw [a.existsFilter]
-      exact A.arithmeticActionImpl.one Unit _
+      exact A.act.one Unit _
     rw [hvalImpl] at h
     have hl : (0 : ℝ) ≤ (V.subMembership 0 (Pi.single b 1) 0 : ℝ) := by
       have := (V.subInProof 0 (Pi.single b 1) 0).1

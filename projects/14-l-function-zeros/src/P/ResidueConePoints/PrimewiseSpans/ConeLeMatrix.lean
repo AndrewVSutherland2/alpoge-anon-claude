@@ -21,9 +21,9 @@ variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} [W.IsDense] {D
 
 theorem measureMatrix_2 {a b : FinSignTypeAttributeData r} (ha : MeasurableConditionCondition n a) (hb : MeasurableConditionCondition n b) : MeasurableConditionCondition n (a + b) := by
   intro i
-  obtain ⟨measureInProof_2, ⟨A, hA⟩, uniformPointsSucc, matrixInProof_62⟩ := ha i
-  obtain ⟨submoduleInProof_8, ⟨B, hB⟩, dbImpl, subringInProof_19⟩ := hb i
-  refine ⟨fun m => (measureInProof_2 m).add (submoduleInProof_8 m), ⟨A + B, fun m μ => add_le_add (hA m μ) (hB m μ)⟩,
+  obtain ⟨argumentInProof_487, ⟨A, hA⟩, uniformPointsSucc, matrixInProof_62⟩ := ha i
+  obtain ⟨argumentInProof_510, ⟨B, hB⟩, dbImpl, subringInProof_19⟩ := hb i
+  refine ⟨fun m => (argumentInProof_487 m).add (argumentInProof_510 m), ⟨A + B, fun m μ => add_le_add (hA m μ) (hB m μ)⟩,
     fun m μ => add_le_add (uniformPointsSucc m μ) (dbImpl m μ), fun m hm => ?_⟩
   funext μ
   simp [Pi.add_apply, matrixInProof_62 m hm, subringInProof_19 m hm]

@@ -8,7 +8,7 @@ open Filter hiding curry
 open Topology Polynomial Function
 open SiegelModularVarieties.SequenceOfBlowupsCondition (MvPolynomialTotalDegreeCondition_2 subInProof_4)
 open SiegelModularVarieties.GaloisOrbitLemmas.I (MvPolynomialMemEvalIsPrimeData mvPolynomialLeFinrank)
-open PureShimura.MonodromyFramework (MatrixMvPolynomialMatrixZeroLocus inrIdentitySubmodule ZModTailDistSigData MvPolynomialSubgroupMemZeroLocusData inrIdentity submoduleInProof_13 submoduleAddSubmonoid submoduleInProof_9 IooCarrierCondition SubMatrixRelEqCases exactsSubmoduleIdentity submoduleIdentity_12)
+open PureShimura.MonodromyFramework (MatrixMvPolynomialMatrixZeroLocus inrIdentitySubmodule ZModTailDistSigData MvPolynomialSubgroupMemZeroLocusData inrIdentity submoduleInProof_13 submoduleAddSubmonoid submoduleInProof_9 IooCarrierCondition IsSolutionAt exactsSubmoduleIdentity submoduleIdentity_12)
 variable {g : MatrixMvPolynomialMatrixZeroLocus} {μ d e E : Type} [Fintype μ] [Fintype d] [Fintype e] [NormedAddCommGroup E] [NormedSpace ℂ E]
   {h : MvPolynomial d ℂ} {S : Set (inrIdentitySubmodule g d e)} {Q : MvPolynomialTotalDegreeCondition_2 d e} {𝒞 : Set ((d → ℂ) × (e → ℂ))} {a : ℕ}
 
@@ -18,7 +18,7 @@ def KInProof (Ω : Set (submoduleInProof_9 g)) (x : submoduleInProof_9 g → E) 
 theorem lift (caImpl : MonodromyFramework.SubmoduleCharZeroCondition_2) (U : IooCarrierCondition g μ) (hs : MonodromyFramework.SubmoduleLiftCondition U) {v₀} (h : v₀ ∈ U.Ω) : KInProof U.Ω U.x v₀ := by
   let Q : MvPolynomialTotalDegreeCondition_2 μ (μ ⊕ Empty) := ⟨fun j => X - C (j.elim MvPolynomial.X Empty.elim), 1, one_ne_zero,
     fun j => by rw [leadingCoeff_X_sub_C], fun j => ⟨0, 1, by simp⟩⟩
-  have hQ : ∀ v ∈ U.Ω, SubMatrixRelEqCases U Q (U.x v) (v, Empty.elim) := fun v hvImpl =>
+  have hQ : ∀ v ∈ U.Ω, IsSolutionAt U Q (U.x v) (v, Empty.elim) := fun v hvImpl =>
     ⟨by simp [Q], hvImpl, by rintro (j | ⟨⟨⟩⟩); simp [subInProof_4, Q]⟩
   obtain ⟨σ, s1, -, s2⟩ := caImpl g μ μ Empty U Q _ _ (hQ v₀ h)
   have k : ∀ᶠ v in 𝓝 v₀, (σ (U.x v)).1 = v := by
@@ -43,14 +43,14 @@ theorem lift (caImpl : MonodromyFramework.SubmoduleCharZeroCondition_2) (U : Ioo
   obtain ⟨γ, hγ, h⟩ := subgroupInProof_7 v hvImpl y1Impl
   exact y2 _ h (U.intermediateFieldAlgebraicNumbers γ hγ v hvImpl).2
 
-theorem valuationIdentity_6 (b : MvPolynomialMemEvalIsPrimeData Q 𝒞) (c0 : SiegelModularVarieties.SequenceOfBlowupsCondition.addSubgroupToAffine) {Ω : Set (submoduleInProof_9 g)} {x : submoduleInProof_9 g → E} (totalDegreeIffEval : Ω ⊆ g.X)
+theorem valuationIdentity_6 (b : MvPolynomialMemEvalIsPrimeData Q 𝒞) (c0 : SiegelModularVarieties.SequenceOfBlowupsCondition.addSubgroupToAffine) {Ω : Set (submoduleInProof_9 g)} {x : submoduleInProof_9 g → E} (argumentInProof_518 : Ω ⊆ g.X)
     (st : ∀ γ, ∀ v ∈ Ω, submoduleInProof_13 γ v ∈ Ω ∧ x (submoduleInProof_13 γ v) = x v) (hs : ∀ v ∈ Ω, ∀ v' ∈ Ω, x v = x v' → ∃ γ, v' = submoduleInProof_13 γ v)
     (natDegreeEqQ : ∀ v ∈ Ω, KInProof Ω x v) (hh : Q.h = h ^ (a + 1)) (xs : (e → ℂ) → E)
     (hx : ∀ p ∈ 𝒞, MvPolynomial.eval p.1 h ≠ 0 → AnalyticAt ℂ xs p.2 ∧ ∃ v ∈ Ω, x v = xs p.2) :
     MvPolynomialSubgroupMemZeroLocusData h {p : inrIdentitySubmodule g d e | MvPolynomial.eval p.1 h ≠ 0 ∧ (p.1, p.2.2) ∈ 𝒞 ∧ p.2.1 ∈ Ω ∧ x p.2.1 = xs p.2.2} ⊤ := by
   have h1 : ∀ {w}, MvPolynomial.eval w h ≠ 0 → MvPolynomial.eval w Q.h ≠ 0 := fun h0 => by
     rw [hh, map_pow]; exact pow_ne_zero _ h0
-  refine ⟨fun h0 => Q.ne (by simp [hh, h0]), fun p hp => ⟨hp.1, fun γ _ => totalDegreeIffEval hp.2.2.1⟩,
+  refine ⟨fun h0 => Q.ne (by simp [hh, h0]), fun p hp => ⟨hp.1, fun γ _ => argumentInProof_518 hp.2.2.1⟩,
     fun γ _ p hp => ⟨hp.1, hp.2.1, (st γ _ hp.2.2.1).imp_right (·.trans hp.2.2.2)⟩,
     fun w₀ h0 => ?_, fun p hp => ?_⟩
   · obtain ⟨F, -, hF⟩ := mvPolynomialLeFinrank Q (fun k => Finset.le_sup (f := fun k => (Q.P k).natDegree)
@@ -185,13 +185,13 @@ theorem kerIdentity (c0 : SiegelModularVarieties.SequenceOfBlowupsCondition.addS
     (p3Impl : ∀ j, curry p.2.1 j ∈ U.Ω ∧ U.x (curry p.2.1 j) = xs p.2.2 j) : ∃ S, ∃ Γ ≤ φ.ker, p ∈ S ∧ MvPolynomialSubgroupMemZeroLocusData h S Γ ∧ IsConnected S ∧
       CardInrIdentityCondition (Y ^ Fintype.card e * Fintype.card H : ℕ) S Γ ∧
       ∀ q ∈ S, (q.1, q.2.2) ∈ 𝒞 ∧ ∀ j, curry q.2.1 j ∈ U.Ω ∧ U.x (curry q.2.1 j) = xs q.2.2 j := by
-  have totalDegreeIffEval : {v | ∀ j, curry v j ∈ U.Ω} ⊆ (sNeMass g).X := fun v a j => U.arrGt_2 1 (one_mem _) _ (a j)
+  have argumentInProof_518 : {v | ∀ j, curry v j ∈ U.Ω} ⊆ (sNeMass g).X := fun v a j => U.arrGt_2 1 (one_mem _) _ (a j)
   have sp : ∀ v ∈ {v | ∀ j, curry v j ∈ U.Ω}, ∀ v' ∈ {v | ∀ j, curry v j ∈ U.Ω}, (fun j => U.x (curry v j)) =
       (fun j => U.x (curry v' j)) → ∃ γ : submoduleAddSubmonoid (sNeMass g), v' = submoduleInProof_13 γ v := fun v a v' a' e => by
     choose γ _ k using fun j => hs _ (a j) _ (a' j) (congrFun e j)
-    exact ⟨γ, funext fun p => congrFun ((k p.1).trans (curryEqSubmodule γ (totalDegreeIffEval a) p.1).symm) p.2⟩
-  have c := valuationIdentity_6 b c0 (x := fun v j => U.x (curry v j)) totalDegreeIffEval (fun γ v a =>
-    have k := fun j => curryEqSubmodule γ (totalDegreeIffEval a) j ▸ U.intermediateFieldAlgebraicNumbers (γ j) (t.ge trivial) _ (a j)
+    exact ⟨γ, funext fun p => congrFun ((k p.1).trans (curryEqSubmodule γ (argumentInProof_518 a) p.1).symm) p.2⟩
+  have c := valuationIdentity_6 b c0 (x := fun v j => U.x (curry v j)) argumentInProof_518 (fun γ v a =>
+    have k := fun j => curryEqSubmodule γ (argumentInProof_518 a) j ▸ U.intermediateFieldAlgebraicNumbers (γ j) (t.ge trivial) _ (a j)
     ⟨fun j => (k j).1, funext fun j => (k j).2⟩) sp (fun v a => by
       choose ψ k1Impl k2Impl k3 using fun j => lift caImpl U hs (a j)
       exact ⟨fun y p => ψ p.1 (y p.1) p.2, analyticAt_pi_iff.2 fun p => analyticAt_pi_iff.1 ((k1Impl p.1).comp_of_eq

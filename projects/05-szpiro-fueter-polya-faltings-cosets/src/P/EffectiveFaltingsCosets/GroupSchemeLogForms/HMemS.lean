@@ -109,7 +109,7 @@ private theorem natDegreeTotalDegree (H : MvPolynomial (Option T) ℤ) :
   exact Polynomial.natDegree_map_le.trans
     ((natDegree_optionEquivLeft (p := H)).trans_le (degreeOf_le_totalDegree H none))
 
-private theorem finsuppLeCard {Γ : ℕ → ℕ} (hΓ : ValuationCondition Γ) (g : ℕ) :
+private theorem finsuppLeCard {Γ : ℕ → ℕ} (hΓ : IsGrowthFunction Γ) (g : ℕ) :
     2 ^ g * (((2 * 2 ^ g + 1) ^ (g + 1) ^ (g + 1)) ^ g * g ^ g) ≤ Γ^[6] g := by
   have h0 : g ≤ Γ^[0] g := le_rfl
   have hc : 2 * 2 ^ g + 1 ≤ Γ^[1] g := by
@@ -123,19 +123,19 @@ private theorem finsuppLeCard {Γ : ℕ → ℕ} (hΓ : ValuationCondition Γ) (
     have := hΓ.addBound_4 g
     show _ ≤ Γ g
     omega
-  have he : (g + 1) ^ (g + 1) ≤ Γ^[2] g := hΓ.derivIdealSheafIterate_pow_le hg1 hg1
-  have hN : (2 * 2 ^ g + 1) ^ (g + 1) ^ (g + 1) ≤ Γ^[3] g := hΓ.derivIdealSheafIterate_pow_le (hΓ.up hc (by norm_num)) he
-  have hUnivGtGood_2 : ((2 * 2 ^ g + 1) ^ (g + 1) ^ (g + 1)) ^ g ≤ Γ^[4] g := hΓ.derivIdealSheafIterate_pow_le hN (hΓ.up h0 (by norm_num))
-  have hgg : g ^ g ≤ Γ^[1] g := hΓ.derivIdealSheafIterate_pow_le h0 h0
+  have he : (g + 1) ^ (g + 1) ≤ Γ^[2] g := hΓ.pow_le_iterate_succ hg1 hg1
+  have hN : (2 * 2 ^ g + 1) ^ (g + 1) ^ (g + 1) ≤ Γ^[3] g := hΓ.pow_le_iterate_succ (hΓ.up hc (by norm_num)) he
+  have hUnivGtGood_2 : ((2 * 2 ^ g + 1) ^ (g + 1) ^ (g + 1)) ^ g ≤ Γ^[4] g := hΓ.pow_le_iterate_succ hN (hΓ.up h0 (by norm_num))
+  have hgg : g ^ g ≤ Γ^[1] g := hΓ.pow_le_iterate_succ h0 h0
   have hprodImpl : ((2 * 2 ^ g + 1) ^ (g + 1) ^ (g + 1)) ^ g * g ^ g ≤ Γ^[5] g :=
-    hΓ.mulLeMax hUnivGtGood_2 (hΓ.up hgg (by norm_num))
+    hΓ.mul_le_iterate_succ hUnivGtGood_2 (hΓ.up hgg (by norm_num))
   have h2 : 2 ^ g ≤ Γ^[1] g := hΓ.powLeExp h0
-  exact hΓ.mulLeMax (hΓ.up h2 (by norm_num)) hprodImpl
+  exact hΓ.mul_le_iterate_succ (hΓ.up h2 (by norm_num)) hprodImpl
 
 end SetsIsFieldOfIsIntegralOfIsFieldTheory
 
 open CharZeroMvPolynomialCondition_28 SetsIsFieldOfIsIntegralOfIsFieldTheory in
-theorem hMemS_2 {Γ : ℕ → ℕ} (hΓ : ValuationCondition Γ) {k : Type} [Field k] [CharZero k] {r : ℕ} {ι : Type}
+theorem hMemS_2 {Γ : ℕ → ℕ} (hΓ : IsGrowthFunction Γ) {k : Type} [Field k] [CharZero k] {r : ℕ} {ι : Type}
     {ρ : ι → MvPolynomial (Fin (r + 1)) k} {ω : LogForms ρ} (G : ω.GroupLaw) {g : ℕ} (hr : r + 1 ≤ g)
     (E : Type) [Field E] [Algebra k E] :
     ∃ S : Finset (AddSubgroup (G.Point E)), S.card ≤ Γ^[9] g ∧ ∀ H, G.PointAlgebraicIndependentCondition g H → H ∈ S := by
@@ -195,7 +195,7 @@ theorem hMemS_2 {Γ : ℕ → ℕ} (hΓ : ValuationCondition Γ) {k : Type} [Fie
           rw [Finset.sum_const, smul_eq_mul, Finset.card_univ, Fintype.card_finset, Fintype.card_fin]
       _ ≤ 2 ^ g * (N ^ g * g ^ g) := Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by norm_num) hr)
       _ ≤ Γ^[6] g := finsuppLeCard hΓ g
-      _ ≤ Γ^[9] g := hΓ.powLeSize (by norm_num) le_rfl
+      _ ≤ Γ^[9] g := hΓ.iterate_mono (by norm_num) le_rfl
   refine ⟨Sets.preimage (fun H : AddSubgroup (G.Point E) => (H : Set (G.Point E)))
     (SetLike.coe_injective.injOn), ?_, fun H hH => ?_⟩
   · refine le_trans (Finset.card_le_card_of_injOn (fun H : AddSubgroup (G.Point E) => (H : Set (G.Point E)))

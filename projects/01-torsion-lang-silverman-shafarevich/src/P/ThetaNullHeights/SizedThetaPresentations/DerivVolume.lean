@@ -151,7 +151,7 @@ private theorem sumIdentity_470 {X L A B R : Type} [Fintype X] [Fintype L] [Deci
   · simp [hc]
 
 open scoped Classical in
-theorem derivVolume {G : ℕ → ℕ} (hG : ValuationCondition G) (hA : ArithmeticAbelianHeightsCondition_8 G) {s : ℕ} {T : ConeConeFrameData g M}
+theorem derivVolume {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hA : ArithmeticAbelianHeightsCondition_8 G) {s : ℕ} {T : ConeConeFrameData g M}
     (hL : ArithmeticAbelianHeightsCondition_13 g M) (hs : LevelCardFrameConeData T s) {N : ℕ} (k : Fin T.r)
     (P : DerivDerivationVolumeMinorData (T.ConeCarrier N k) (CharZeroDerivationRankGermData g M) g (algebraMapSubalgebraOpens (g := g) M))
     (hNatDegreeLeN : ∀ j f, P.deriv j f = derivationInProof_9 j f) (hPc : P.carrierInProof_2 = subalgebraOpens_13 M)
@@ -205,21 +205,21 @@ theorem derivVolume {G : ℕ → ℕ} (hG : ValuationCondition G) (hA : Arithmet
   · have hMs : M ≤ s := by have := hs.level; omega
     have hgs : g ≤ s := by have := hs.level; omega
     have hcc := hs.cardLeS_2
-    have h5 : ∀ i, i ≤ 5 → G^[i] s ≤ G^[5] s := fun i hi => ValuationCondition.powLeSize hG hi le_rfl
-    have hPowEqLeTrans_2 : 1000 ≤ G^[2] s := ValuationCondition.powBoundInProof_7 hG s
-    have hmapSpan : (G^[2] s)! ≤ G^[3] s := ValuationCondition.factorialLeExp hG le_rfl
+    have h5 : ∀ i, i ≤ 5 → G^[i] s ≤ G^[5] s := fun i hi => IsGrowthFunction.iterate_mono hG hi le_rfl
+    have hPowEqLeTrans_2 : 1000 ≤ G^[2] s := IsGrowthFunction.powBoundInProof_7 hG s
+    have hmapSpan : (G^[2] s)! ≤ G^[3] s := IsGrowthFunction.factorial_le_iterate_succ hG le_rfl
     have hK : K₁ * K₂ ≤ G^[5] s := by
       have hk1Impl : K₁ ≤ (G^[2] s)! := hK₁ ▸ Nat.le_mul_of_pos_left K₁ hN₁
       have hk2Impl : K₂ ≤ (G^[2] s)! := hK₂ ▸ Nat.le_mul_of_pos_left K₂ hN₂
-      exact (Nat.mul_le_mul hk1Impl hk2Impl).trans ((ValuationCondition.mulLeMax hG hmapSpan hmapSpan).trans (h5 4 (by norm_num)))
+      exact (Nat.mul_le_mul hk1Impl hk2Impl).trans ((IsGrowthFunction.mul_le_iterate_succ hG hmapSpan hmapSpan).trans (h5 4 (by norm_num)))
     have h8Impl : 8 * s * s * s ≤ G^[5] s := by
-      have a1 : 8 * s ≤ G^[3] s := ValuationCondition.mulLeMax hG (by omega) (ValuationCondition.bLePow hG 2 s)
-      have a2 : 8 * s * s ≤ G^[4] s := ValuationCondition.mulLeMax hG a1 (ValuationCondition.bLePow hG 3 s)
-      exact ValuationCondition.mulLeMax hG a2 (ValuationCondition.bLePow hG 4 s)
-    have absDiv : s ≤ G^[5] s := ValuationCondition.bLePow hG 5 s
+      have a1 : 8 * s ≤ G^[3] s := IsGrowthFunction.mul_le_iterate_succ hG (by omega) (IsGrowthFunction.le_iterate hG 2 s)
+      have a2 : 8 * s * s ≤ G^[4] s := IsGrowthFunction.mul_le_iterate_succ hG a1 (IsGrowthFunction.le_iterate hG 3 s)
+      exact IsGrowthFunction.mul_le_iterate_succ hG a2 (IsGrowthFunction.le_iterate hG 4 s)
+    have absDiv : s ≤ G^[5] s := IsGrowthFunction.le_iterate hG 5 s
     have hV : 6 * G^[5] s ≤ G^[6] s := by
       have h6Impl : 6 ≤ G^[5] s := by have := h5 2 (by norm_num); omega
-      exact (Nat.mul_le_mul_right _ h6Impl).trans (ValuationCondition.mulLeMax hG le_rfl le_rfl)
+      exact (Nat.mul_le_mul_right _ h6Impl).trans (IsGrowthFunction.mul_le_iterate_succ hG le_rfl le_rfl)
     have hBoundedDegreeEqBy_11 : ∀ x, Bounded (G^[6] s) (term x) := by
       intro x
       have he : 8 * M * (n x.1 x.2.1 x.2.2 % M) * s ≤ G^[5] s := by
@@ -236,15 +236,15 @@ theorem derivVolume {G : ℕ → ℕ} (hG : ValuationCondition G) (hA : Arithmet
     have hcard : Fintype.card (CharZeroDerivationRankGermData g M × CharZeroDerivationRankGermData g M × ArithmeticAbelianHeightsCarrier_4 g) ≤ G^[6] s := by
       have algebraMapInProof_149 : card (ArithmeticAbelianHeightsCarrier_4 g) = 2 * (2 ^ g * 2 ^ g) := by simp [ArithmeticAbelianHeightsCarrier_4]
       rw [Fintype.card_prod (CharZeroDerivationRankGermData g M), Fintype.card_prod (CharZeroDerivationRankGermData g M) (ArithmeticAbelianHeightsCarrier_4 g), algebraMapInProof_149]
-      have b1Impl : 2 ^ g ≤ G^[1] s := (pow_le_pow_right₀ (by norm_num) hgs).trans (ValuationCondition.powLeExp hG le_rfl)
-      have b2Impl : 2 ^ g * 2 ^ g ≤ G^[2] s := ValuationCondition.mulLeMax hG b1Impl b1Impl
-      have b3Impl : 2 * (2 ^ g * 2 ^ g) ≤ G^[3] s := ValuationCondition.mulLeMax hG (by omega) b2Impl
+      have b1Impl : 2 ^ g ≤ G^[1] s := (pow_le_pow_right₀ (by norm_num) hgs).trans (IsGrowthFunction.powLeExp hG le_rfl)
+      have b2Impl : 2 ^ g * 2 ^ g ≤ G^[2] s := IsGrowthFunction.mul_le_iterate_succ hG b1Impl b1Impl
+      have b3Impl : 2 * (2 ^ g * 2 ^ g) ≤ G^[3] s := IsGrowthFunction.mul_le_iterate_succ hG (by omega) b2Impl
       have b4Impl : card (CharZeroDerivationRankGermData g M) * (2 * (2 ^ g * 2 ^ g)) ≤ G^[4] s :=
-        ValuationCondition.mulLeMax hG (hcc.trans (ValuationCondition.bLePow hG 3 s)) b3Impl
+        IsGrowthFunction.mul_le_iterate_succ hG (hcc.trans (IsGrowthFunction.le_iterate hG 3 s)) b3Impl
       have pointSubmoduleLePow : card (CharZeroDerivationRankGermData g M) * (card (CharZeroDerivationRankGermData g M) * (2 * (2 ^ g * 2 ^ g))) ≤ G^[5] s :=
-        ValuationCondition.mulLeMax hG (hcc.trans (ValuationCondition.bLePow hG 4 s)) b4Impl
-      exact pointSubmoduleLePow.trans (ValuationCondition.powLeSize hG (show 5 ≤ 6 by norm_num) le_rfl)
-    exact boundedDegree_15 (ValuationCondition.add_memInProof hG le_rfl hcard) (boundedDegreeMembership_7 _ fun x => boundedDegree_94 _ (hBoundedDegreeEqBy_11 x))
+        IsGrowthFunction.mul_le_iterate_succ hG (hcc.trans (IsGrowthFunction.le_iterate hG 4 s)) b4Impl
+      exact pointSubmoduleLePow.trans (IsGrowthFunction.iterate_mono hG (show 5 ≤ 6 by norm_num) le_rfl)
+    exact boundedDegree_15 (IsGrowthFunction.add_le_iterate_succ hG le_rfl hcard) (boundedDegreeMembership_7 _ fun x => boundedDegree_94 _ (hBoundedDegreeEqBy_11 x))
   · have hF : ((2 ^ g * ((G^[2] s)!) ^ 2 : ℕ) : SubalgebraOpensCarrier g) = ((K₁ * K₂ : ℕ) : SubalgebraOpensCarrier g) * N₁ * N₂ * 2 ^ g := by
       have h : ((G^[2] s)!) ^ 2 = N₁ * K₁ * (N₂ * K₂) := by rw [sq, ← hK₁, ← hK₂]
       rw [h]

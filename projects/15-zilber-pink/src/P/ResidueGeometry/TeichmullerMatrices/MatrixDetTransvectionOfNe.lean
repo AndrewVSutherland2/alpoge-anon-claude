@@ -43,6 +43,6 @@ theorem matrixDetTransvectionOfNe : MatrixTransvectionCondition := by
   have hp := hξ.pull Z _ (L i) (x i) hZImpl hE (hL i)
   rw [matrixIdentity_504] at hp
   rw [hidImpl]
-  convert PrimePowerModules.CondSuccCondition.reflImpl (ξ Z (L i * Matrix.transvection a b (c : WittVectorSubfieldCarrier p)) (x i)) hε.le using 2
+  convert PrimePowerModules.ShiftClose.reflImpl (ξ Z (L i * Matrix.transvection a b (c : WittVectorSubfieldCarrier p)) (x i)) hε.le using 2
 
 end Arithmetic.AllDegreesForm.ModFibreTransportBotData.FramesImpl

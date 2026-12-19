@@ -3,8 +3,8 @@ import P.ShafarevichVarieties.RegularPluriforms.TangentTangentSmoothHypersurface
 namespace ProjectiveVarieties.B
 
 theorem valuationValuationMap : RingsProductRootAdaptData → ValuationSubringIsDiscreteCondition_4 := by
-  intro _ R _ V π γ e natDegreeBound ⟨hAlgebraMapNeZero_2, isUnitInProof_122, un⟩ fx valuationLtOne_6 he ev
-  have p0 : 0 < V.valuation π := (Valuation.pos_iff _).2 hAlgebraMapNeZero_2
+  intro _ R _ V π γ e natDegreeBound ⟨argumentInProof_406, isUnitInProof_122, un⟩ fx valuationLtOne_6 he ev
+  have p0 : 0 < V.valuation π := (Valuation.pos_iff _).2 argumentInProof_406
   have mem : ∀ x ∈ V, γ x ∈ V := fun x h => by
     simpa using V.add_mem _ _ ((V.valuation_le_one_iff _).1 (valuationLtOne_6 x h).le) h
   have finrankEqSubmodule : ∀ (i : ℕ), ∀ x ∈ V, (γ ^ i) x ∈ V ∧ V.valuation ((γ ^ i) x - x) < 1 := fun i => by
@@ -36,7 +36,7 @@ theorem valuationValuationMap : RingsProductRootAdaptData → ValuationSubringIs
       refine Ideal.mem_iInf.2 fun n => ?_
       have := Ideal.mul_mem_left _ (⟨_, key x h n⟩ : V) (Ideal.pow_mem_pow ((V.valuation_lt_one_iff ϖ).2 isUnitInProof_122) n)
       convert this using 1
-      exact Subtype.ext (div_mul_cancel₀ _ (pow_ne_zero n hAlgebraMapNeZero_2)).symm
+      exact Subtype.ext (div_mul_cancel₀ _ (pow_ne_zero n argumentInProof_406)).symm
     rw [Ideal.iInf_pow_eq_bot_of_isLocalRing _ (IsLocalRing.maximalIdeal.isMaximal V).ne_top] at this
     exact sub_eq_zero.1 (congrArg Subtype.val this)
   refine RingEquiv.ext fun x => (V.mem_or_inv_mem x).elim (fix x) fun h => inv_injective ?_

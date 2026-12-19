@@ -42,9 +42,9 @@ theorem zeroLocusMembership {σ κ : Type} {T : σ → L} (j : L →+* ℂ) (Y :
 theorem valuationBound_36 (extInProof_30 : IdealMvPolynomialCondition_4) (hP1 : F.colIdentityMemValuationSubring) {N : ℕ} {𝒦 : Type} {T : Fin N → L} (x : 𝒦 → L) (hx : ∀ k, x k ∈ subringInProof_12 T)
     (j : L →+* ℂ) (h : MvPolynomial (Fin N) ℂ) (A : Set ((Fin N → ℂ) × (𝒦 → ℂ))) (hNeInProof : A.Nonempty)
     (hh : ∀ a ∈ A, eval a.1 h ≠ 0)
-    (hloc : ∀ finsuppStrictBound, eval finsuppStrictBound h ≠ 0 → ∃ r > 0, ∃ 𝓕 : Set ((Fin N → ℂ) → 𝒦 → ℂ), 𝓕.Finite ∧
-      (∀ G ∈ 𝓕, (∀ k, DifferentiableOn ℂ (fun w => G w k) (ball finsuppStrictBound r)) ∧ ∀ w ∈ ball finsuppStrictBound r, (w, G w) ∈ A) ∧
-      ∀ a ∈ A, a.1 ∈ ball finsuppStrictBound r → ∃ G ∈ 𝓕, a.2 = G a.1)
+    (hloc : ∀ argumentInProof_399, eval argumentInProof_399 h ≠ 0 → ∃ r > 0, ∃ 𝓕 : Set ((Fin N → ℂ) → 𝒦 → ℂ), 𝓕.Finite ∧
+      (∀ G ∈ 𝓕, (∀ k, DifferentiableOn ℂ (fun w => G w k) (ball argumentInProof_399 r)) ∧ ∀ w ∈ ball argumentInProof_399 r, (w, G w) ∈ A) ∧
+      ∀ a ∈ A, a.1 ∈ ball argumentInProof_399 r → ∃ G ∈ 𝓕, a.2 = G a.1)
     (hspImpl : ∀ a ∈ A, ∃ φ : subringInProof_12 T →+* ℂ, (∀ b, IsAlgebraic ℚ b → val φ b = j b) ∧
       a = (fun i => val φ (T i), fun k => val φ (x k)))
     (φ' : subringInProof_12 T →+* ℂ) (hφ' : ∀ b, IsAlgebraic ℚ b → val φ' b = j b) (h0 : eval (fun i => val φ' (T i)) h ≠ 0) :

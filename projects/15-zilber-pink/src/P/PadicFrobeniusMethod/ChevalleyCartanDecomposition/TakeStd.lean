@@ -1,4 +1,4 @@
-import P.PadicFrobeniusMethod.FrobeniusLiftConnections.ComapSubmodule
+import P.PadicFrobeniusMethod.FrobeniusLiftConnections.NormalizedMonomialMatrix
 import P.PadicFrobeniusMethod.ChevalleyCartanDecomposition.ToSubringDotProductNeg
 import P.PadicFrobeniusMethod.ChevalleyCartanDecomposition.AbsApplyAbsEqNatAbs
 
@@ -65,7 +65,7 @@ end
 section
 variable (σ : Std H) (s : Sc R H.L) (h : 99 ≤ R)
 include σ s h
-theorem valuationBound_19 : (isKillingDistinct H.L ℤ).det.natAbs + 3 ≤ subgroupInProof R 3 := by
+theorem valuationBound_19 : (killingMatrix H.L ℤ).det.natAbs + 3 ≤ subgroupInProof R 3 := by
   have := (matrixDet_8 h s.1 s.isKillingDistinct).mapDomainEqDegree (k := 2) h (by nlinarith)
   have : 99 * subgroupInProof R 2 ≤ subgroupInProof R 3 := addEqMul_8 h
   have := xBound (k := 2) h
@@ -145,7 +145,7 @@ theorem mvPolynomialEqEval (σ : Std H) (s : Sc R H.L) (s₀ : Sc R H₀.L) (h :
   · by_cases j0Impl : H₀.wt j = 0
     swap
     · exact z fun K _ Q q => q.evalGt a j a0 j0Impl
-    refine ⟨cramer (isKillingDistinct H.L ℤ) (fun b => ∑ i, H.L.c b i i * if H.wt i = 0 then 0 else H₀.L.c j (r i) (r i)) a, (isKillingDistinct H.L ℤ).det,
+    refine ⟨cramer (killingMatrix H.L ℤ) (fun b => ∑ i, H.L.c b i i * if H.wt i = 0 then 0 else H₀.L.c j (r i) (r i)) a, (killingMatrix H.L ℤ).det,
       (matrixDet_8 (d := 4) h s.1 fun b c => ?_).le h, (matrixDet_8 h s.1 s.isKillingDistinct).le h, fun K _ Q q => ⟨detIdentity_10 (H := H) (R := K) ▸ q.valuationLtOne.isKillingDistinct.ne_zero, ?_⟩⟩
     · rw [updateCol_apply]
       split_ifs
@@ -158,10 +158,10 @@ theorem mvPolynomialEqEval (σ : Std H) (s : Sc R H.L) (s₀ : Sc R H₀.L) (h :
       · have := q.existsNeZeroInjective (q.hm (Pi.single j 1)) f f
         rw [derivativeEqCoeff, e, mul_comm] at this
         exact mul_right_cancel₀ (q.rtImpl i f).2.1 this
-    have e3Impl := congrArg ((Int.castRingHom K) ∘ ·) (mulVec_cramer (isKillingDistinct H.L ℤ) fun b => ∑ i, H.L.c b i i * if H.wt i = 0 then 0 else H₀.L.c j (r i) (r i))
-    have := mulVec_injective_of_isUnit ((isUnit_iff_isUnit_det _).2 q.valuationLtOne.isKillingDistinct) (a₁ := ((isKillingDistinct H.L ℤ).det : K) • Q *ᵥ Pi.single j 1)
-      (a₂ := (Int.castRingHom K) ∘ cramer (isKillingDistinct H.L ℤ) fun b => ∑ i, H.L.c b i i * if H.wt i = 0 then 0 else H₀.L.c j (r i) (r i)) (funext fun b => by
-        rw [mulVec_smul, Pi.smul_apply, ← single_one_dotProduct b (isKillingDistinct H.L K *ᵥ Q *ᵥ _), traceIdentity, e, derivativeEqCoeff]
+    have e3Impl := congrArg ((Int.castRingHom K) ∘ ·) (mulVec_cramer (killingMatrix H.L ℤ) fun b => ∑ i, H.L.c b i i * if H.wt i = 0 then 0 else H₀.L.c j (r i) (r i))
+    have := mulVec_injective_of_isUnit ((isUnit_iff_isUnit_det _).2 q.valuationLtOne.isKillingDistinct) (a₁ := ((killingMatrix H.L ℤ).det : K) • Q *ᵥ Pi.single j 1)
+      (a₂ := (Int.castRingHom K) ∘ cramer (killingMatrix H.L ℤ) fun b => ∑ i, H.L.c b i i * if H.wt i = 0 then 0 else H₀.L.c j (r i) (r i)) (funext fun b => by
+        rw [mulVec_smul, Pi.smul_apply, ← single_one_dotProduct b (killingMatrix H.L K *ᵥ Q *ᵥ _), traceIdentity, e, derivativeEqCoeff]
         refine Eq.trans ?_ ((congrFun e3Impl b).symm.trans ((Int.castRingHom K).map_mulVec _ _ b))
         simp only [Function.comp_apply, Pi.smul_apply, smul_eq_mul, map_mul, map_sum, eq_intCast, e2]
         simp [ringHomEqSupport, trace])
@@ -194,24 +194,24 @@ theorem den (σ : Std H) (s : Sc R H.L) (s₀ : Sc R H₀.L) (h : 99 ≤ R) (r :
   rw [map_apply, of_apply, ← Finset.mul_prod_erase _ _ (Finset.mem_univ (a, j)), Int.cast_mul, Int.cast_mul, ← (f3Impl (a, j) K Q q).2]
   exact mul_right_comm _ _ _
 section
-variable {K : Type} [Field K] {w : diagonalFMembershipDiagonal l} {g g' : FlipCondition N K} (σ : Std H) (ht : ∀ v, w v ⬝ᵥ 1 = v ⬝ᵥ 1) (s : SubMatrixRelEqCases H w g g')
+variable {K : Type} [Field K] {w : diagonalFMembershipDiagonal l} {g g' : FlipCondition N K} (σ : Std H) (ht : ∀ v, w v ⬝ᵥ 1 = v ⬝ᵥ 1) (s : NormalizedMonomialMatrix H w g g')
 include σ ht s
-theorem mulEqOneCommFderivIdentity : SubMatrixRelEqCases H w.symm g' g := ⟨mul_eq_one_comm.1 s.inv, s.hm.fderivIdentity s.inv, s.mon.fderivIdentity s.inv, fun a b k p q => by
+theorem mulEqOneCommFderivIdentity : NormalizedMonomialMatrix H w.symm g' g := ⟨mul_eq_one_comm.1 s.inv, s.hm.fderivIdentity s.inv, s.mon.fderivIdentity s.inv, fun a b k p q => by
   have e : H.wt b = w (H.wt a) := by rw [q, w.apply_symm_apply]
   obtain ⟨k', f⟩ := singleIdentity_7 σ (i := a) (by rw [← ht, ← e, p]; simp)
   have := congrFun₂ (show g' * g = 1 from mul_eq_one_comm.1 s.inv) a a
-  rwa [mul_apply, Finset.sum_eq_single_of_mem b (Finset.mem_univ _) fun c _ u => by rw [s.mon.scalarColumnImage (by simp [f]) e c u, mul_zero],
+  rwa [mul_apply, Finset.sum_eq_single_of_mem b (Finset.mem_univ _) fun c _ u => by rw [s.mon.apply_eq_zero_of_ne (by simp [f]) e c u, mul_zero],
     s.idealEqLog b a k' f e, mul_one, one_apply_eq] at this⟩
 theorem matrixInProof_661 (δ : StdIsUnitSepKaData H K) {r} (e : ∀ a, H.wt a = w (H.wt (r a))) : matrixInProof_2 H H r g := ⟨δ, s.hm, fun i a =>
     have z : H.wt (r i) ≠ 0 := fun z => a (by rw [e, z, map_zero])
-    ⟨z, let ⟨b, f⟩ := Decompositions.valueNeZero_27 s.inv (r i); not_not.1 (mt (s.mon.scalarColumnImage z (e i) b) f) ▸ f, s.mon.scalarColumnImage z (e i), fun j f => s.mon i j fun u =>
+    ⟨z, let ⟨b, f⟩ := Decompositions.valueNeZero_27 s.inv (r i); not_not.1 (mt (s.mon.apply_eq_zero_of_ne z (e i) b) f) ▸ f, s.mon.apply_eq_zero_of_ne z (e i), fun j f => s.mon i j fun u =>
       f (H.one _ _ (w.injective ((e i).symm.trans u)) z).symm⟩,
   fun a j p q => s.mon a j fun u => q (w.map_eq_zero_iff.1 (u.symm.trans p)), fun i k p =>
     let ⟨k', f⟩ := singleIdentity_7 σ (i := r i) (by rw [← ht, ← e, p]; simp); s.idealEqLog i _ k' f (e i)⟩
 end
 theorem existsIsUnitFactorial_6 (σ : Std H) (s : Sc R H.L) (h : 99 ≤ R) {w : diagonalFMembershipDiagonal l} (d : SubmoduleCenCondition H w) (c : ℕ) (e : subgroupInProof R 6 ≤ c) : ∃ δ δ' : FlipCondition N ℤ,
-    (∃ (k : Type) (_ : Field k), IsUnit (c.factorial : k) ∧ ∃ g g' : FlipCondition N k, SubMatrixRelEqCases H w g g') →
-      ∀ (A : Type) [CommRing A] (r : A), c.factorial * r = 1 → SubMatrixRelEqCases H w (aevalEqPolynomial_2 r δ) (aevalEqPolynomial_2 r δ') := by
+    (∃ (k : Type) (_ : Field k), IsUnit (c.factorial : k) ∧ ∃ g g' : FlipCondition N k, NormalizedMonomialMatrix H w g g') →
+      ∀ (A : Type) [CommRing A] (r : A), c.factorial * r = 1 → NormalizedMonomialMatrix H w (aevalEqPolynomial_2 r δ) (aevalEqPolynomial_2 r δ') := by
   choose r hr using d.2.1
   choose r' hr' using d.1
   obtain ⟨D, δ, a1, a2, a3⟩ := den σ s s h r
@@ -299,7 +299,7 @@ theorem submoduleMemPow (σ : Std H) (Λ : LtImpl l) (A : Type) [CommRing A] (B 
       have r' : LatticeSubmoduleCondition H B {i | H.wt i ∈ Λ} j b := ⟨c.valueNeZero_32, topMemRangeBound_2 c.topInProof h, p⟩
       exact ⟨_, _, q.mul b1Impl, fun v => by rw [AddEquiv.trans_apply, b2Impl]; rfl, (submoduleInProof_6.mul matrixEqZero_15 (N := 3)
         ⟨[(i, 1), (j, b), (i, 1)], le_rfl, by simp [r, r'], 1, one_mem _, by simp [mul_assoc]⟩ b3Impl).mono (by simp; omega) fun _ _ => id⟩
-  obtain ⟨g0Impl, finsuppStrictBound, p, q, r⟩ := k L l2Impl
+  obtain ⟨g0Impl, argumentInProof_399, p, q, r⟩ := k L l2Impl
   obtain ⟨t, t1, rfl⟩ := (γ.map B.subtype).adjoinRootMaximalIdeal γ.two a r.G (fun s t z => b s t (by rwa [d, ← q])) p
   exact (r.mul matrixEqZero_15 (.tor t1)).mono (by simpa using l1) fun _ _ => id
 

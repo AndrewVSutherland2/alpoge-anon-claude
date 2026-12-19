@@ -96,7 +96,7 @@ theorem zMemClosure {τ : Type} [Fintype τ] {Z : Set (Option τ →
     rw [(IsAlgClosed.splits F).eval_eq_prod_roots, roots, Polynomial.leadingCoeff,
       Polynomial.natDegree_eq_of_le_of_coeff_ne_zero deg ne, top]
     rfl
-  obtain ⟨v, hvImpl, isOpenMemTarget⟩ : ∃ v ∈ s, ‖z none - v‖ < ε := by
+  obtain ⟨v, hvImpl, argumentInProof_479⟩ : ∃ v ∈ s, ‖z none - v‖ < ε := by
     by_contra! signIdentity
     rw [Set.mem_ofPred_eq, ← value, prod, norm_mul, norm_prod] at h₂
     refine h₂.not_ge (mul_le_mul_of_nonneg_left ?_ (norm_nonneg _))
@@ -104,7 +104,7 @@ theorem zMemClosure {τ : Type} [Fintype τ] {Z : Set (Option τ →
     exact Finset.prod_le_prod₀ (fun _ _ => hε.le) signIdentity
   refine ⟨_, hs v hvImpl, (dist_pi_lt_iff hε).2 ?_⟩
   rintro (_ | i)
-  · exact (dist_eq_norm _ _).trans_lt isOpenMemTarget
+  · exact (dist_eq_norm _ _).trans_lt argumentInProof_479
   · exact (dist_pi_lt_iff hε).1 h₁ i
 
 theorem evalIdentity_63 {τ : Type} [Fintype τ] {G : MvPolynomial (Option τ) ℂ} {n : ℕ}
@@ -280,9 +280,9 @@ private theorem differentiableAtEqImage (root : ∀ z ∈ Z, P.eval₂ (eval z.1
     · filter_upwards [isClosed_closure.isOpen_compl.mem_nhds fun c =>
         hy (closed _ c h)] with z h1 h2
       exact absurd (subset_closure h2) h1
-  have isOpenMemTarget : ∀ᶠ w in 𝓝 u, C * ‖w‖ < C * ‖u‖ + 1 :=
+  have argumentInProof_479 : ∀ᶠ w in 𝓝 u, C * ‖w‖ < C * ‖u‖ + 1 :=
     ContinuousAt.eventually_lt (by fun_prop) continuousAt_const (lt_add_one _)
-  filter_upwards [inj, surj, isOpenMemTarget, (eventually_all_finset _).2 b3Impl,
+  filter_upwards [inj, surj, argumentInProof_479, (eventually_all_finset _).2 b3Impl,
     (MvPolynomial.continuous_eval D).continuousAt.eventually_ne h] with w h1 h2 h3 h4 h5
   refine ⟨Finset.ext fun y => ?_, fun v hvImpl v' hv' => h1 v hvImpl v' hv'⟩
   rw [hV w h5, Finset.mem_image]

@@ -1,6 +1,6 @@
 module
 
-public import P.ResidueBoxFamilies.OrderReduction.ArtinLSeries2
+public import P.ResidueBoxFamilies.OrderReduction.BinaryFormNodeApproximation
 public import P.ResidueBoxFamilies.OrderReduction.SqrtLePow
 public import P.ResidueBoxFamilies.OrderReduction.LogBound2
 
@@ -40,8 +40,8 @@ theorem existsLogSqrt (C : ℝ) (mvPolynomialBound cN : ℕ) : ∃ c₀ : ℕ, �
         (sD + Real.log a * endInProof +
                  12 * R₀ * k ^ 2 * Real.log (2 * ⌈Hn⌉₊) *
                    (2 * ((t : ℝ) * (o + 3 * realInProof_39) + 4 + t * (ε + 9 * ϖ + 20 / T) * Real.sqrt M +
-                     Real.sqrt (artinLSeries_47 mvPolynomialBound Θ M ⌊T ^ (1 / 100 : ℝ)⌋₊ h ϖ t T) / ⌊T ^ (1 / 100 : ℝ)⌋₊) + b) +
-                 4 * R₀ * k ^ 2 * Real.log (2 * ⌈Hn⌉₊) * artinLSeries_47 mvPolynomialBound Θ M ⌊T ^ (1 / 100 : ℝ)⌋₊ h ϖ t T /
+                     Real.sqrt (errorTerm mvPolynomialBound Θ M ⌊T ^ (1 / 100 : ℝ)⌋₊ h ϖ t T) / ⌊T ^ (1 / 100 : ℝ)⌋₊) + b) +
+                 4 * R₀ * k ^ 2 * Real.log (2 * ⌈Hn⌉₊) * errorTerm mvPolynomialBound Θ M ⌊T ^ (1 / 100 : ℝ)⌋₊ h ϖ t T /
                    ((⌊T ^ (1 / 100 : ℝ)⌋₊ : ℝ) * b) +
                  C * k * (2 * R₀ : ℕ) ^ 2 * Real.log (Real.exp 1 * k) +
                  C * k ^ 2 * (2 * R₀ : ℕ) * Real.log (2 * a * ⌈Hn⌉₊ * k * (2 * R₀ : ℕ))) / (k * t) ≤
@@ -128,9 +128,9 @@ theorem existsLogSqrt (C : ℝ) (mvPolynomialBound cN : ℕ) : ∃ c₀ : ℕ, �
   have h32 : (t : ℝ) ^ ((3 : ℝ) / 2) = s ^ 3 := by
     rw [hs_defImpl, Real.sqrt_eq_rpow, ← Real.rpow_natCast, ← Real.rpow_mul (NNReal.coe_nonneg t)]
     norm_num
-  set err := artinLSeries_47 mvPolynomialBound Θ M mvPolynomialIff h ϖ t T with errArtinLSeries
+  set err := errorTerm mvPolynomialBound Θ M mvPolynomialIff h ϖ t T with argumentInProof_205
   have hErrBound : err = Θ ^ mvPolynomialBound * M * (mvPolynomialIff * h * t * ϖ + h ^ 2 + M * mvPolynomialIff ^ 2 * s ^ 3 + mvPolynomialIff ^ 2 * t ^ 2 / T) := by
-    rw [errArtinLSeries, artinLSeries_47, h32]
+    rw [argumentInProof_205, errorTerm, h32]
   have hUnfoldIdentity_2 : 0 ≤ err := by
     rw [hErrBound]
     apply mul_nonneg (mul_nonneg (pow_nonneg hFrameIdentity_4.le _) (Nat.cast_nonneg _))
@@ -258,7 +258,7 @@ theorem existsLogSqrt (C : ℝ) (mvPolynomialBound cN : ℕ) : ∃ c₀ : ℕ, �
       linarith
     have hY0Impl : 0 ≤ (t : ℝ) * (o + 3 * realInProof_39) + 4 + t * (ε + 9 * ϖ + 20 / T) * Real.sqrt M := by
       have := mul_nonneg ht0Impl.le (by linarith : 0 ≤ o + 3 * realInProof_39)
-      have memComplSingletonIff : 0 ≤ 20 / T := div_nonneg (by norm_num) hT0Impl.le
+      have argumentInProof_436 : 0 ≤ 20 / T := div_nonneg (by norm_num) hT0Impl.le
       have := mul_nonneg (mul_nonneg ht0Impl.le (by linarith : 0 ≤ ε + 9 * ϖ + 20 / T)) hSqrtEqSqrtNonneg_2
       linarith
     have he₁ : Real.sqrt err / mvPolynomialIff ≤ w := by
@@ -333,8 +333,8 @@ theorem existsLogSqrt (C : ℝ) (mvPolynomialBound cN : ℕ) : ∃ c₀ : ℕ, �
     obtain ⟨hL3, frameInProof_5⟩ := logBound_445 (c := c) (C := C) (a := (a : ℝ)) (H := (⌈Hn⌉₊ : ℝ)) hSqrt_3 ht0Impl htsImpl hs1 mulIdentity_8
       hLe_50 realInProof_76 hCLeSetoidSmul (hbig (setoidSmul + 3) (by omega)) (hbig (setoidSmul + 5) (by omega)) (le_trans hku hPowEqPowLePowRight_166) hΘ hρ
       (le_trans hF1Impl hSubMemIdeal) hOneBound_43 hIdealEqHa_2 (by linarith) hL sqrtInProof_22
-    have hAddNeZero_3 : ((2 * R₀ : ℕ) : ℝ) = 2 * R₀ := by rw [Nat.cast_mul, Nat.cast_ofNat]
-    rw [hAddNeZero_3]
+    have argumentInProof_401 : ((2 * R₀ : ℕ) : ℝ) = 2 * R₀ := by rw [Nat.cast_mul, Nat.cast_ofNat]
+    rw [argumentInProof_401]
     have hLogSqrt : (D + sqrtInProof_73 + A * h * sqrtInProof_30 * Real.log a + M * Θ ^ c * (k * t * (ε + Real.sqrt ϖ +
         η ^ (1 / 4 : ℝ) + Real.sqrt oneMemPow) + t + Real.sqrt (k * (k * t) * h * ϖ) +
         (k * t + h) * T ^ (-(1 / 300 : ℝ)))) * (k * t) =

@@ -32,7 +32,7 @@ theorem submoduleHA {Γ₁ Γ₂ pullInProof_22 hGt_16 : Type} [Fintype Γ₁] [
 end ZeroFreeHalfPlane.Field.BasisPrimesNeZeroData.LeUSizeLeTheory
 
 namespace ZeroFreeHalfPlane.Field.BasisPrimesNeZeroData
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field.QuantitativeImpl
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] {D : Type} [Fintype D] [DecidableEq D]
   {b : Module.Basis D ℤ (𝓞 L)} {c : ℝ} (G : BasisPrimesNeZeroData b c)
@@ -72,11 +72,11 @@ theorem leU {k : ℕ} (hk : k < G.n) : IsUniformLocal (G.X k) :=
 end ZeroFreeHalfPlane.Field.BasisPrimesNeZeroData
 
 namespace ZeroFreeHalfPlane.Field.BasisPrimesNeZeroData
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field.QuantitativeImpl
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem SignIdentityWittVectorCondition.lawOneBound {w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L} {G : BasisPrimesNeZeroData (w.linearIndependentMemSubmodule 1) w.algebraMapInProof} {c : ℕ} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition}
+theorem SignIdentityWittVectorCondition.lawOneBound {w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L} {G : BasisPrimesNeZeroData (w.linearIndependentMemSubmodule 1) w.algebraMapInProof} {c : ℕ} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition}
     {p₀ : valuationSubringInProof L} {τ₀ τ₁ : L ≃ₐ[ℚ] L} {G₀ e₀ ε₀ : ℝ} (h : G.SignIdentityWittVectorCondition w c sc g p₀ τ₀ τ₁ G₀ e₀ ε₀) (j : ℕ) (hj : j < G.N) :
     (G.lawOneBound j hj).SignIdentityWittVectorCondition w c sc g p₀ τ₀ τ₁ G₀ e₀ ε₀ :=
   ⟨h.logBound, h.naturalInProof_6, h.hLabEqZero, h.hSubalgebraBound, h.addBound_6, h.card_le, h.hCardBound_2, h.hCardBound_4, h.expIdentityBound, h.hPowBound_12, h.size_le, h.hValuePos_8,

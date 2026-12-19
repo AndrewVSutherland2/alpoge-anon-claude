@@ -1,5 +1,5 @@
 import P.PadicFrobeniusMethod.FrobeniusLiftConnections.ValuationEqMinpoly
-import P.PadicFrobeniusMethod.WeightSupportedMatrices.SubmoduleSystem
+import P.PadicFrobeniusMethod.WeightSupportedMatrices.WeightProjectionMulSelf
 
 set_option autoImplicit false
 noncomputable section

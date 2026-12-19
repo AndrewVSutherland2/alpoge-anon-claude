@@ -31,7 +31,7 @@ theorem fromBlocksMatrixGt (c : ℚ) {a : ℕ → matrixSymplecticGroup g ℚ} {
 theorem mulEqAdd_128 {R : Type} [Ring R] {P E A G E' d : R} (h : G * E' = A * G) :
     P * E - A * P = (P - G * d) * E - A * (P - G * d) + G * (d * E - E' * d) := by
   rw [mul_sub G, ← mul_assoc G E', h]; noncomm_ring
-theorem mulMemOfReal (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (logLeMul : ModelSequenceOfBlowupsCondition) (dimInProof_2 : LieValuationPrimesCondition) (impLieMem : MumfordTateBounds.MinpolyIdentitySubDepCondition) (cjImpl : LieValuationPrimesCondition_2) (m1 : SubringSubalgebraCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (hF : IdealMvPolynomialCondition_3)
+theorem mulMemOfReal (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (logLeMul : ModelSequenceOfBlowupsCondition) (dimInProof_2 : LieValuationPrimesCondition) (impLieMem : MumfordTateBounds.MinpolyIdentitySubDepCondition) (cjImpl : LieValuationPrimesCondition_2) (m1 : SubringSubalgebraCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (hF : IdealMvPolynomialCondition_3)
     (b1Impl : B1Impl) (m : SrcTgtPureClsData σ T T' u) (s : submoduleInProof_7 𝔲 T B L₀) : ∃ β B', mapMatrixIdentity_2 β ∧ rankLeMinpoly (castToBlocks β T') = rankLeMinpoly T' ∧ submoduleInProof_7 𝔲 (castToBlocks β T') B' L₀ ∧
       Module.finrank ℚ B' = Module.finrank ℚ B ∧ subalgebraInProof_7 (fun K => idealEqFinrank β * matrixInProof_8 (u K)) (sMemEval (mk true (SiegelModularVarieties.subDep (rankLeMinpoly T)) B L₀))
         (sMemEval (mk true (SiegelModularVarieties.subDep (rankLeMinpoly T')) B' L₀)) := by
@@ -83,14 +83,14 @@ theorem mulMemOfReal (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition
   have := congrArg idealEqFinrank (c1 K)
   rw [castEqMatrix, castEqMatrix] at this
   exact mulEqAdd_128 this
-theorem subIsSymm_2 (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (logLeMul : ModelSequenceOfBlowupsCondition) (dimInProof_2 : LieValuationPrimesCondition) (mulVecLinArithmeticAction : SymplecticGroupSubDepCondition) (g1 : FromBlocksUCondition) (impLieMem : MumfordTateBounds.MinpolyIdentitySubDepCondition) (cjImpl : LieValuationPrimesCondition_2) (m1 : SubringSubalgebraCondition)
+theorem subIsSymm_2 (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (logLeMul : ModelSequenceOfBlowupsCondition) (dimInProof_2 : LieValuationPrimesCondition) (mulVecLinArithmeticAction : SymplecticGroupSubDepCondition) (g1 : FromBlocksUCondition) (impLieMem : MumfordTateBounds.MinpolyIdentitySubDepCondition) (cjImpl : LieValuationPrimesCondition_2) (m1 : SubringSubalgebraCondition)
     (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (modelInProof : DetMatrixCondition) (sizeInProof : LieIntegralBoundCondition) (modelInProof_3 : SubDerivationCondition) (lieInProof_5 : IsSymmSubDepCondition) (hF : IdealMvPolynomialCondition_3) (b1Impl : B1Impl) (ga : CoeffMembershipSingleCondition) (g2 : TUCondition)
     (continuousLinearMapInProof : CoreConditionTCondition) : SubIsSymmCondition := by
   intro g r
   have main : ∀ σ (T T' : Pt (g + r)) u (𝔲 : Sub r), SrcTgtPureClsData σ T T' u → (∀ S ∈ 𝔲, S.IsSymm) →
       minpolyIdentity (lieInProof_2 𝔲 T') T' ≤ minpolyIdentity (lieInProof_2 𝔲 T) T ∧ (minpolyIdentity (lieInProof_2 𝔲 T) T ≤ minpolyIdentity (lieInProof_2 𝔲 T') T' →
         subalgebraInProof_7 (fun K => matrixInProof_8 (u K)) (sMemEval (lieInProof_2 𝔲 T)) (sMemEval (lieInProof_2 𝔲 T'))) := fun σ T T' u 𝔲 m hu => by
-    have mv : ∀ {α X}, mapMatrixIdentity_2 α → X ∈ detEqUniv g r → castToBlocks α X ∈ detEqUniv g r ∧ minpolyIdentity (lieInProof_2 𝔲 (castToBlocks α X)) (castToBlocks α X) = minpolyIdentity (lieInProof_2 𝔲 X) X ∧
+    have mv : ∀ {α X}, mapMatrixIdentity_2 α → X ∈ upperLeftSiegelDomain g r → castToBlocks α X ∈ upperLeftSiegelDomain g r ∧ minpolyIdentity (lieInProof_2 𝔲 (castToBlocks α X)) (castToBlocks α X) = minpolyIdentity (lieInProof_2 𝔲 X) X ∧
         (∀ A ∈ sMemEval (lieInProof_2 𝔲 X), α * A * α⁻¹ ∈ sMemEval (lieInProof_2 𝔲 (castToBlocks α X))) ∧
         ∀ A ∈ sMemEval (lieInProof_2 𝔲 (castToBlocks α X)), α⁻¹ * A * α ∈ sMemEval (lieInProof_2 𝔲 X) := fun {α X} p q => by
       obtain ⟨c0, -, c1, c2⟩ := modelInProof_3 g r α p

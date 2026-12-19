@@ -12,7 +12,7 @@ theorem stop {k Ω R τ : Type} [Field k] [Field Ω] [Field R] [Algebra Ω R] [A
     (ch : ∀ i < ρ, ∀ v ∈ F, ∀ η ∈ K i, v * η ∈ K (i + 1) ∧ ∀ a, δ a v * η ∈ K (i + 1) ∧ v * δ a η ∈ K (i + 1)) (cl : ∀ i ≤ ρ, ∀ g ∈ F ^ (J - i) * K i, C g ∈ V) :
     ∃ n ≤ ρ, submoduleInProof_12 p C Y (submoduleInProof_146 h1 (F ^ (J - n) * K n)) ≤ F ^ (J - n) * K n ⊔ submoduleInProof_18 Ω C := by
   obtain ⟨fVImpl, mvPolynomialInProof_44⟩ := fin (p := p) (C := C) (Y := Y) f
-  have lt : ∀ {U U' : Submodule Ω R}, submoduleInProof_18 Ω C ≤ U → U < U' → U' ≤ submoduleInProof_12 p C Y V → zilberPinkConjectureEqToL C U < zilberPinkConjectureEqToL C U' := fun n l q => iffFgFinrankLtFinrankOfLtLt (fVImpl.of_le (map_mono q)) n l
+  have lt : ∀ {U U' : Submodule Ω R}, submoduleInProof_18 Ω C ≤ U → U < U' → U' ≤ submoduleInProof_12 p C Y V → rankModKer C U < rankModKer C U' := fun n l q => iffFgFinrankLtFinrankOfLtLt (fVImpl.of_le (map_mono q)) n l
   have valuationLePow : ∀ j ≤ ρ, F ^ (J - j) * K j ⊔ submoduleInProof_18 Ω C ≤ submoduleInProof_12 p C Y V := fun j l => sup_le (fun g m => h4 g _ fun c => cl j l _ (smul_mem _ c m)) le_sup_right
   have argInProof : ∀ j < ρ, J - j = J - (j + 1) + 1 := fun j l => by omega
   have finsuppAntidiagIffDegree : ∀ j < ρ, F ^ (J - j) * K j ⊔ submoduleInProof_18 Ω C ≤ F ^ (J - (j + 1)) * K (j + 1) ⊔ submoduleInProof_18 Ω C := fun j l => sup_le_sup_right (by
@@ -20,7 +20,7 @@ theorem stop {k Ω R τ : Type} [Field k] [Field Ω] [Field R] [Algebra Ω R] [A
     exact mul_le_mul' le_rfl (mul_le.2 fun v m η q => (ch j l v m η q).1)) _
   obtain ⟨n, b1Impl, b4Impl⟩ : ∃ n, n < ρ ∧ F ^ (J - n) * K n ⊔ submoduleInProof_18 Ω C = F ^ (J - (n + 1)) * K (n + 1) ⊔ submoduleInProof_18 Ω C := by
     by_contra! H
-    have : ∀ n ≤ ρ, n ≤ zilberPinkConjectureEqToL C (F ^ (J - n) * K n ⊔ submoduleInProof_18 Ω C) := fun n => by
+    have : ∀ n ≤ ρ, n ≤ rankModKer C (F ^ (J - n) * K n ⊔ submoduleInProof_18 Ω C) := fun n => by
       induction n with
       | zero => exact fun _ => Nat.zero_le _
       | succ n ih => exact fun l => (ih (by omega)).trans_lt (lt le_sup_right ((finsuppAntidiagIffDegree _ l).lt_of_ne (H n l)) (valuationLePow _ l))

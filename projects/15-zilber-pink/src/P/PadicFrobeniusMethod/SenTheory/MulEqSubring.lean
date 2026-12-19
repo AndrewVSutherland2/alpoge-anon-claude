@@ -16,7 +16,7 @@ theorem mulEqSubring : MatrixLieCondition := by
     Nat.rec (0, 0) (fun _ w => (w.1 - (Res w).map g, w.2 + (Res w).map f)) n
   have w1Impl : ∀ n, (w (n + 1)).1 = (w n).1 - (Res (w n)).map g := fun _ => rfl
   have w2Impl : ∀ n, (w (n + 1)).2 = (w n).2 + (Res (w n)).map f := fun _ => rfl
-  have existsNumberFieldFinrank : ∀ {δ : ℝ} {R : Matrix κ κ A}, matrixInProof_2 δ R → matrixInProof_2 (c * δ) (R.map f) ∧ matrixInProof_2 (c * δ) (R.map g) := fun h =>
+  have argumentInProof_468 : ∀ {δ : ℝ} {R : Matrix κ κ A}, matrixInProof_2 δ R → matrixInProof_2 (c * δ) (R.map f) ∧ matrixInProof_2 (c * δ) (R.map g) := fun h =>
     ⟨fun i j => (hfnImpl _).trans (mul_le_mul_of_nonneg_left (h i j) c0), fun i j => (hgn _).trans (mul_le_mul_of_nonneg_left (h i j) c0)⟩
   have key : ∀ n, matrixInProof_2 (r * q ^ n) (Res (w n)) ∧ matrixInProof_2 (r * c) (w n).1 ∧ matrixInProof_2 (r * c) (w n).2 ∧ (w n).2.map γ = (w n).2 := by
     intro n
@@ -33,7 +33,7 @@ theorem mulEqSubring : MatrixLieCondition := by
       set δ := r * q ^ n with hδ
       have δ0 : 0 ≤ δ := by positivity
       have realInProof_39 : δ ≤ r := by rw [hδ]; exact mul_le_of_le_one_right hr (pow_le_one₀ q0 q1Impl.le)
-      obtain ⟨x, y⟩ := existsNumberFieldFinrank a
+      obtain ⟨x, y⟩ := argumentInProof_468 a
       have coreCondition_55 : c * δ ≤ r * c := by nlinarith
       have hR : Res (w n) = (Res (w n)).map f + (((Res (w n)).map g).map γ - (Res (w n)).map g) := by
         ext i j; exact hfg _
@@ -65,9 +65,9 @@ theorem mulEqSubring : MatrixLieCondition := by
         simp only [Matrix.map_apply, Matrix.add_apply, map_add] at this ⊢
         rw [this, hf]
   obtain ⟨V, hV⟩ := mvPolynomialIffHyperfilter (fun n => (w n).1) (C := c * r) q1Impl fun n => by
-    rw [w1Impl, mul_assoc]; simpa using existsCharZeroIsAlgClosed (existsNumberFieldFinrank (key n).1).2
+    rw [w1Impl, mul_assoc]; simpa using existsCharZeroIsAlgClosed (argumentInProof_468 (key n).1).2
   obtain ⟨X, hX⟩ := mvPolynomialIffHyperfilter (fun n => (w n).2) (C := c * r) q1Impl fun n => by
-    rw [w2Impl, mul_assoc]; simpa using (existsNumberFieldFinrank (key n).1).1
+    rw [w2Impl, mul_assoc]; simpa using (argumentInProof_468 (key n).1).1
   have fx : X.map γ = X := tendsto_nhds_unique (tendstoGtAtTop_26 γ hγ hX) (by simpa only [(key _).2.2.2] using hX)
   have m1 : ∀ Y : Matrix κ κ A, (1 + Y).map γ = 1 + Y.map γ := fun Y => by
     rw [Matrix.map_add _ (map_add γ), Matrix.map_one _ (map_zero γ) (map_one γ)]

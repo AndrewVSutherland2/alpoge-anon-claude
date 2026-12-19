@@ -116,7 +116,7 @@ public theorem logHeightNonnegIsEmptyOrNonempty : NumberFieldMvPolynomialConditi
   rw [hfunImpl] at he
   have hl2Impl : Real.log 2 ≤ 1 := by linarith [Real.log_le_sub_one_of_pos (zero_lt_two' ℝ)]
   have hw : (totalWeight K : ℝ) = finrank ℚ K := by exact_mod_cast totalWeight_eq_finrank K
-  have differentiableOnEqExp : Real.log (max (mulHeightBound p) 1) ≤ s * finrank ℚ K := by
+  have argumentInProof_397 : Real.log (max (mulHeightBound p) 1) ≤ s * finrank ℚ K := by
     have h2 : Real.log ((2 ^ s : ℝ) ^ totalWeight K) = totalWeight K * (s * Real.log 2) := by
       rw [Real.log_pow, Real.log_pow]
     calc _ ≤ Real.log ((2 ^ s : ℝ) ^ totalWeight K) :=

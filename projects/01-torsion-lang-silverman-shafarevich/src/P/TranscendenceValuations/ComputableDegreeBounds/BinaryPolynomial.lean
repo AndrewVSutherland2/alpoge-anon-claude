@@ -7,19 +7,19 @@ namespace UniformPoints.NatPairUnusedSectionVarsTheory
 open MvPolynomial EffectiveDefinability.subalgebraInProof_5 SmoothHypersurfaces.EffectiveFormImpl.BddSigmaTheory
 open SmoothHypersurfaces.EffectiveFormImpl (ValCondition AlgImpl LeadInlCarrier SubmonoidMatrixSubmoduleIdealData MvPolynomialSubmoduleSubgroupData arithmeticEqMvPolynomial factorialBound)
 
-section uniformMordellCountSharpEqRoot
+section Auxiliary
 variable {ι : Type} [Fintype ι] {s r : ℕ} (n : ℕ) (y : ι → ℂ) (η : Fin s ⊕ Fin r → ℂ) (m : ℕ) (f : ℂ) (a : Fin n → ℂ) (η' q : Option (Fin r) → ℂ)
 def subIff (A B : MvPolynomial (Option (Fin r)) ℂ) (i : Fin r) (v : Fin r → Fin r → ℂ) : Prop := q (some i) = 0 ∧
   (∀ j, ∃ v', SubmonoidMatrixSubmoduleIdealData n (Sum.elim a (η' ∘ some)) (η (.inr j)) (Sum.elim v' (v · j))) ∧ eval η' B = η' (some i) * eval η' A * f * (Matrix.of v).det ^ m
-def BinaryPolynomialImpl : Prop := (∀ l, AlgImpl n y (a l)) ∧ (∀ o, AlgImpl n y (q o)) ∧ (∀ o, ValCondition n (Sum.elim a η) (η' o)) ∧ (∀ o, ValCondition n (Sum.elim a η') (η o)) ∧
+def PoleWitness : Prop := (∀ l, AlgImpl n y (a l)) ∧ (∀ o, AlgImpl n y (q o)) ∧ (∀ o, ValCondition n (Sum.elim a η) (η' o)) ∧ (∀ o, ValCondition n (Sum.elim a η') (η o)) ∧
   (∃ χ, subringMvPolynomial_2 n y χ ∧ Irreducible χ ∧ eval η' χ = 0 ∧ eval q χ = 0 ∧ eval q (pderiv none χ) ≠ 0) ∧
   ∃ A, subringMvPolynomial_2 n y A ∧ ∃ B, subringMvPolynomial_2 n y B ∧ eval q B ≠ 0 ∧ ∃ i v, subIff n η m f a η' q A B i v
-theorem binaryPolynomialIff : (∃ a η' q, BinaryPolynomialImpl n y η m f a η' q) ↔ PbImpl n y η m f :=
+theorem binaryPolynomialIff : (∃ a η' q, PoleWitness n y η m f a η' q) ↔ PbImpl n y η m f :=
   exists_congr fun _ => exists_congr fun _ => exists_congr fun _ =>
     ⟨fun ⟨h1, h2, h3, h4, ⟨χ, c1, c2, c3Impl, ofNatCond, ofNatCond_2⟩, A, isAdicCompleteIdeal_2, B, cBImpl, h5, i, v, h6Impl⟩ => ⟨χ, A, B, i, v, h1, fun o => ⟨h2 o, h3 o⟩, h4, c1, isAdicCompleteIdeal_2, cBImpl, c2, c3Impl, ofNatCond, ofNatCond_2, h5, h6Impl⟩,
       fun ⟨χ, A, B, i, v, h1, h2, h4, c1, isAdicCompleteIdeal_2, cBImpl, c2, c3Impl, ofNatCond, ofNatCond_2, h5, h6Impl⟩ =>
         ⟨h1, fun o => (h2 o).1, fun o => (h2 o).2, h4, ⟨χ, c1, c2, c3Impl, ofNatCond, ofNatCond_2⟩, A, isAdicCompleteIdeal_2, B, cBImpl, h5, i, v, h6Impl⟩⟩
-end uniformMordellCountSharpEqRoot
+end Auxiliary
 
 structure polynomialInProof_4 (Γ : EncArrTopEncData) (n m s r : Γ.α → ℕ) (η : ∀ a, Fin (s a) ⊕ Fin (r a) → ℂ) (f : Γ.α → ℂ) (c : ∀ a, Fin (n a) → ℂ) (η' q : ∀ a, Option (Fin (r a)) → ℂ) : Prop where
   hn : PrimrecPredEncCondition Γ n
@@ -99,7 +99,7 @@ theorem subIffGt_2 {A B : ∀ a, MvPolynomial (Option (Fin (r a))) ℂ} (hA : To
   have i' := morMatrixGt_2 K μ' hi
   have a := subIffGt_3 K D' A' B' i' hvImpl
   exact a
-theorem binaryPolynomialGt_2 (t : PrimrecPrimrecRelCondition Γ ι) (hy : MatrixMvPolynomialCondition Γ y) : MatrixPderivGtNotAndCases Γ fun a => BinaryPolynomialImpl (n a) (y a) (η a) (m a) (f a) (c a) (η' a) (q a) := by
+theorem binaryPolynomialGt_2 (t : PrimrecPrimrecRelCondition Γ ι) (hy : MatrixMvPolynomialCondition Γ y) : MatrixPderivGtNotAndCases Γ fun a => PoleWitness (n a) (y a) (η a) (m a) (f a) (c a) (η' a) (q a) := by
   have yr := smoothHypersurfacesEffectiveFormGt K D.hr
   have dimForAllData := smoothHypersurfacesEffectiveFormGt K D.hn
   have yo := smoothHypersurfacesEffectiveFormGt_2 K yr
@@ -115,7 +115,7 @@ theorem binaryPolynomialGt_2 (t : PrimrecPrimrecRelCondition Γ ι) (hy : Matrix
     have b2Impl := tendstoGtAtTop_2 K (mvPolynomialInProof_124 K o hχ D'.existsCongr)
     have b3Impl := tendstoGtAtTop_2 K (mvPolynomialInProof_124 K o hχ D'.hq)
     have d := pderivGt_4 K o hχ (matrixGt_29 K (Γ := Δ) (ι := fun z => Fin (r (σ z))))
-    have b4Impl := nonnegativeInProof K (tendstoGtAtTop_2 K (mvPolynomialInProof_124 K o d D'.hq))
+    have b4Impl := definable_not K (tendstoGtAtTop_2 K (mvPolynomialInProof_124 K o d D'.hq))
     have a := analyticAtGtPolynomial K b1Impl (analyticAtGtPolynomial K b2Impl (analyticAtGtPolynomial K b3Impl b4Impl))
     exact a
   have ackBound_3 := algMvPolynomialGt K t yo D.hn hy (Φ := fun a A => ∃ B, subringMvPolynomial_2 (n a) (y a) B ∧ eval (q a) B ≠ 0 ∧ ∃ i v, subIff (n a) (η a) (m a) (f a) (c a) (η' a) (q a) A B i v) fun Δ σ μ A hA => by
@@ -129,7 +129,7 @@ theorem binaryPolynomialGt_2 (t : PrimrecPrimrecRelCondition Γ ι) (hy : Matrix
       have D' := polynomialGt_4 K D M
       have o := idealSpan_4 K M yo
       have A' := pyImpl K μ' hA
-      have b1Impl := nonnegativeInProof K (tendstoGtAtTop_2 K (mvPolynomialInProof_124 K o hB D'.hq))
+      have b1Impl := definable_not K (tendstoGtAtTop_2 K (mvPolynomialInProof_124 K o hB D'.hq))
       have b2Impl := subIffGt_2 K D' A' hB
       have a := analyticAtGtPolynomial K b1Impl b2Impl
       exact a

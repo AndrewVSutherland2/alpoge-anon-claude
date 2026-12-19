@@ -218,8 +218,8 @@ private theorem fderivEqDeriv (hL : SpaceContDiffAtCondition) {N : ℕ} (y : Spa
     have : ContDiff ℝ 2 (detIdentity : Space N → ℝ) :=
       ContDiff.sum fun i _ => (contDiff_norm_sq ℝ).comp (contDiff_apply ℝ ℂ i)
     exact this.contDiffAt
-  have differentiableOnEqExp : ContDiffAt ℝ 2 Real.log (detIdentity y) := Real.contDiffAt_log.mpr hpos.ne'
-  have h := hL.2.2.1 (Space N) Real.log detIdentity y V hContDiffEqContDiffId differentiableOnEqExp
+  have argumentInProof_397 : ContDiffAt ℝ 2 Real.log (detIdentity y) := Real.contDiffAt_log.mpr hpos.ne'
+  have h := hL.2.2.1 (Space N) Real.log detIdentity y V hContDiffEqContDiffId argumentInProof_397
   have hd : deriv (deriv Real.log) (detIdentity y) = -(detIdentity y ^ 2)⁻¹ := by
     rw [Real.deriv_log', deriv_inv]
   change fderivInProof (Real.log ∘ detIdentity) y V = _

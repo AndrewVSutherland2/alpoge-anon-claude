@@ -10,7 +10,7 @@ theorem encodableEncodeBoundedDegree {n : ℕ} {K : snocLast} [NumberField K] {�
     {T : Fin n → Matrix (Fin n) (Fin n) ℤ} (table : ∀ i j, β i * β j = ∑ k, T i k j • β k) {δ : Fin n → ℚ} (δ₀ : δ ≠ 0)
     (int : IsIntegral ℤ (encodableEncode β δ)) (E b : ℕ) :
     (∀ x ∈ explicitConstantsForm_9 T E δ b, ∃ A : OverSpecGrpGaloisData K, AlgebraicNumbersFixedClassesPadic b (encodableEncode β δ) A ∧ XIdentityGetCondition (x.subInProof_8 β) A) ∧
-      (BoundedDegreeImpl (b + n) (factorialNatAbs T δ b) (towerConstFactorial (b + n) (factorialNatAbs T δ b) E) →
+      (AbelianSearchBounds (b + n) (factorialNatAbs T δ b) (towerConstFactorial (b + n) (factorialNatAbs T δ b) E) →
         ∀ A : OverSpecGrpGaloisData K, AlgebraicNumbersFixedClassesPadic b (encodableEncode β δ) A → ∃ x ∈ explicitConstantsForm_9 T E δ b, XIdentityGetCondition (x.subInProof_8 β) A) := by
   unfold explicitConstantsForm_9
   generalize towerConstFactorial (b + n) (factorialNatAbs T δ b) E = S

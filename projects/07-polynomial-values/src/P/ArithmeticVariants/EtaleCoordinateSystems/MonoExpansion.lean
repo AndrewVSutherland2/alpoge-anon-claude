@@ -43,15 +43,15 @@ private theorem verticalDual_3 (expansion : UltrafilterLogDerivatives.Continuous
 private theorem ordNonneg (E : Finset Nat.Primes) : 0 ≤ eNNRealLeMetric E :=
   Finset.sum_nonneg fun q _ => Real.log_nonneg (by exact_mod_cast q.2.one_lt.le)
 
-private theorem factorialBound_2 {G : ℕ → ℕ} (hG : ValuationCondition G) (g : ℕ) : 8 * (g + 1) ≤ G^[3] g :=
-  hG.mulLeMax (i := 2) (by have := hG.powBoundInProof_7 g; omega) (by have := hG.addLeMax 2 g; omega)
+private theorem factorialBound_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (g : ℕ) : 8 * (g + 1) ≤ G^[3] g :=
+  hG.mul_le_iterate_succ (i := 2) (by have := hG.powBoundInProof_7 g; omega) (by have := hG.add_le_iterate 2 g; omega)
 
-private theorem clogLeExp {G H G' : ℕ → ℕ} (hG : ValuationCondition G) (hH : ValuationCondition H) (hGH : ∀ b, G^[99] b ≤ H b)
+private theorem clogLeExp {G H G' : ℕ → ℕ} (hG : IsGrowthFunction G) (hH : IsGrowthFunction H) (hGH : ∀ b, G^[99] b ≤ H b)
     (hPowBound_114 : ∀ b, H^[99] b ≤ G' b) (g : ℕ) : 2 * (g + 1) * G (8 * (g + 1)) ≤ G' g := by
   have h3 := factorialBound_2 hG g
   have h4 : G (8 * (g + 1)) ≤ G^[4] g := hG.powBoundInProof_4 h3
   have h4Impl : 2 * (g + 1) ≤ G^[4] g := hG.up (i := 3) (by omega) (by norm_num)
-  have h5 := hG.mulLeMax h4Impl h4
+  have h5 := hG.mul_le_iterate_succ h4Impl h4
   calc 2 * (g + 1) * G (8 * (g + 1)) ≤ G^[99] g := hG.up h5 (by norm_num)
     _ ≤ H g := hGH g
     _ ≤ H^[99] g := hH.up (i := 1) le_rfl (by norm_num)
@@ -60,15 +60,15 @@ private theorem clogLeExp {G H G' : ℕ → ℕ} (hG : ValuationCondition G) (hH
 theorem monoExpansion : LiftConditionSubmoduleCondition := by
   intro mono expansion n G G₁ H G' hA values dichotomy step below X E Φ g J hs algebraMapInProof_156 hΦ
   have hs : X.s ≤ n := hs
-  have hG : ValuationCondition G := hA.1.1
-  have hH : ValuationCondition H := hA.2.2.1
+  have hG : IsGrowthFunction G := hA.1.1
+  have hH : IsGrowthFunction H := hA.2.2.1
   have hGH : ∀ b, G^[99] b ≤ H b := fun b => (hA.1.2 b).trans (hA.2.1 b)
   have hPowBound_114 : ∀ b, H^[99] b ≤ G' b := hA.2.2.2
   obtain ⟨-, -, g', hg', toNatInProof_17, -⟩ := id algebraMapInProof_156
   have hg₂ : g ≤ 8 * (g + 1) := by omega
   have pNat_3 : X.IntermediateFieldValMaskMaskData (8 * (g + 1)) (G (8 * (g + 1))) J :=
     valuationConditionHk X mono values hG hg₂ (factorialBound_2 hG g)
-      (fun b _ => (hG.powLeSize (by norm_num) le_rfl).trans
+      (fun b _ => (hG.iterate_mono (by norm_num) le_rfl).trans
         ((hGH b).trans ((hH.up (i := 1) le_rfl (by norm_num)).trans (hPowBound_114 b)))) algebraMapInProof_156
   have hΦ₂ := unfoldInProof_2 X hΦ hg₂
   have hD := verticalDual_3 expansion X (g := 8 * (g + 1)) (by omega)
@@ -86,7 +86,7 @@ theorem monoExpansion : LiftConditionSubmoduleCondition := by
   · exfalso
     have hPowIdentity_192 : X.DisjointSubgroupEquivCondition H (8 * (g + 1)) J :=
       mono H G' X g (8 * (g + 1)) 3 J hH hg₂ (factorialBound_2 hH g)
-        (fun b _ => (hH.powLeSize (by norm_num) le_rfl).trans (hPowBound_114 b)) algebraMapInProof_156
+        (fun b _ => (hH.iterate_mono (by norm_num) le_rfl).trans (hPowBound_114 b)) algebraMapInProof_156
     obtain ⟨X', Φ', r', g₁, v', hr', hg₁, maxNonnegative_10, latticeInProof_18, hv', hex⟩ :=
       step X E Φ X.s (8 * (g + 1)) X.D (eNNRealLeMetric E + J / (2 * (g + 1))) J hPowIdentity_192 hΦ₂ hD
         (by have : 0 ≤ J / (2 * (g + 1)) := by positivity

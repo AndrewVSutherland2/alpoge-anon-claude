@@ -9,7 +9,7 @@ open scoped TensorProduct
 open integralCondition_2 in
 theorem integralCondition_6 : IntegralCondition_4 := by
   intro evalEqPow hI hP hC hS hL hF E _ _ C 𝒳 f i m hM hm
-  have hf : IsFunctionFieldImpl E C.field := (evalEqPow.uniformMordellCountSharpEqRoot E C).1
+  have hf : IsFunctionFieldImpl E C.field := (evalEqPow.functionFieldGenusAndPoints E C).1
   obtain ⟨t, ht, -⟩ := hf.1
   obtain ⟨d, h1, hD, hreg, -⟩ := Scheme.mvPolynomialField evalEqPow.toCMFieldPropertiesCentreSmoothCurve E C t ht
   obtain ⟨hA, hH⟩ := hF E C 𝒳 f i m hM hm d t ht h1 hD

@@ -94,7 +94,7 @@ theorem neBotOfGtLog {a b : WithZero (Multiplicative ℤ)} (hb : b ≤ 1)
     (h : ∀ n : ℕ, a ≤ WithZero.exp (-(n : ℤ)) ↔ b ≤ WithZero.exp (-(n : ℤ))) (hab : a < b) :
         False := by
   have hb0Impl : b ≠ 0 := ne_bot_of_gt hab
-  have differentiableOnEqExp : b.log ≤ 0 := by
+  have argumentInProof_397 : b.log ≤ 0 := by
     rw [← WithZero.exp_log hb0Impl, ← WithZero.exp_zero, WithZero.exp_le_exp] at hb
     exact hb
   have ha : a ≤ WithZero.exp (b.log - 1) := by

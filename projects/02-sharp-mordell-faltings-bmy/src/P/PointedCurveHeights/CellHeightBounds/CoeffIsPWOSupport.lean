@@ -5,7 +5,7 @@ noncomputable section
 open scoped LaurentSeries
 open IsLocalRing
 
-namespace Arithmetic.MilnorWood.GenusImpl.CellHeightBounds.SupportCompEqIsPWOSupportTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds.SupportCompEqIsPWOSupportTheory
 open NormalForms
 
 def tagInProof {R S : Type} [CommRing R] [CommRing S] (ρ : R →+* S) : R⸨X⸩ →+* S⸨X⸩ where
@@ -67,10 +67,10 @@ theorem sumIdentity_441 {M N : Type} [AddCommMonoid M] [AddCommMonoid N] (φ : M
 
 theorem cellsRootIffMem (cells : TopIntSmulSubData) {g : ℕ} (D : MvPolynomialPolynomialConstBallData O g) (hD : D.IsAdmissibleImpl) {y : L⸨X⸩}
     (hy : y ∈ (D.map O.subtype).ring) (hyO : ∀ n, y.coeff n ∈ O) : coeffIsPWOSupport O y ∈ D.ring := by
-  have fromBlocksIdentity := cells.rootIff.genusInProof
-  have hDL : (D.map O.subtype).IsAdmissibleImpl := ((fromBlocksIdentity O g D hD).2.2.2.2.2.1 L O.subtype).1
-  have h2 := ((fromBlocksIdentity L g (D.map O.subtype) hDL).1 y).mp hy
-  refine ((fromBlocksIdentity O g D hD).1 (coeffIsPWOSupport O y)).mpr (injectiveTag O ?_)
+  have argumentInProof_473 := cells.rootIff.genusInProof
+  have hDL : (D.map O.subtype).IsAdmissibleImpl := ((argumentInProof_473 O g D hD).2.2.2.2.2.1 L O.subtype).1
+  have h2 := ((argumentInProof_473 L g (D.map O.subtype) hDL).1 y).mp hy
+  refine ((argumentInProof_473 O g D hD).1 (coeffIsPWOSupport O y)).mpr (injectiveTag O ?_)
   rw [tagEqY O hyO]
   rw [show (tagInProof O.subtype) (∑ᶠ l : ℕ, (coeffIsPWOSupport O y).coeff (-(l : ℤ)) • D.f l) =
       ∑ᶠ l : ℕ, tagInProof O.subtype ((coeffIsPWOSupport O y).coeff (-(l : ℤ)) • D.f l) from
@@ -141,9 +141,9 @@ theorem rangeIdentity_32 (cells : TopIntSmulSubData) {g : ℕ} (D : MvPolynomial
     ∃ Z : ℕ → (ResidueField O)⸨X⸩,
       (∀ j ∈ Set.Icc (2 * g) (4 * g + 1), Z j ∈ (D.map (residue O)).ring ∧ CoeffCondition_2 j (Z j)) ∧
       ∀ j ∈ Set.Icc (2 * g) (4 * g), Z (j + 1) ^ j = Z j ^ (j + 1) := by
-  have fromBlocksIdentity := cells.rootIff.genusInProof
+  have argumentInProof_473 := cells.rootIff.genusInProof
   refine ⟨fun j => tagInProof (residue O) (coeffIsPWOSupport O (Y j)), fun j hj => ⟨?_, ?_⟩, fun j hj => ?_⟩
-  · exact ((fromBlocksIdentity O g D hD).2.2.2.2.2.1 _ (residue O)).2.2.2.1 _ (cellsRootIffMem O cells D hD (hY j hj).1 (hIccMembership_3 j hj))
+  · exact ((argumentInProof_473 O g D hD).2.2.2.2.2.1 _ (residue O)).2.2.2.1 _ (cellsRootIffMem O cells D hD (hY j hj).1 (hIccMembership_3 j hj))
   · obtain ⟨h1, h0⟩ := (hY j hj).2
     refine ⟨?_, fun n hn => ?_⟩
     · rw [tagEqCoeff_2, coeffIdentity_280 O (hIccMembership_3 j hj _)]
@@ -166,4 +166,4 @@ theorem rangeIdentity_32 (cells : TopIntSmulSubData) {g : ℕ} (D : MvPolynomial
     rw [← he, tagEqCoeff_2] at this
     exact this
 
-end Arithmetic.MilnorWood.GenusImpl.CellHeightBounds.SupportCompEqIsPWOSupportTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds.SupportCompEqIsPWOSupportTheory

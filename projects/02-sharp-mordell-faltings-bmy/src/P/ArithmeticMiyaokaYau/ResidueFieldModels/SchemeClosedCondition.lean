@@ -21,7 +21,7 @@ theorem sMemEval {F K T : Type} [Field F] [Field K] [Algebra F K] {O : Valuation
     (hπ : Irreducible π) (hr : (Ideal.span {algebraMap O T π}).IsRadical) {d : Derivation F K K} {θ : K} (valueNeZero_6 : θ ≠ 0)
     (hs : ∀ a, ∃ b, θ⁻¹ * d (f a) = f b) (hK : ∀ K' : Subfield K, (∀ a, f a ∈ K') → ∀ z, z ∈ K') {m : ℕ} {φ : K}
     (h2 : LogImpl d O m (φ * θ ^ m)) (n : ℕ) (h3 : algebraMap O K π ^ n * φ ∈ f.range) : φ ∈ f.range := by
-  have hAlgebraMapNeZero_2 : algebraMap O K π ≠ 0 := fun h => hπ.ne_zero (Subtype.ext ((_root_.map_eq_zero (algebraMap F K)).1 h))
+  have argumentInProof_406 : algebraMap O K π ≠ 0 := fun h => hπ.ne_zero (Subtype.ext ((_root_.map_eq_zero (algebraMap F K)).1 h))
   induction n with
   | zero => simpa using h3
   | succ n ih =>
@@ -29,18 +29,18 @@ theorem sMemEval {F K T : Type} [Field F] [Field K] [Algebra F K] {O : Valuation
   obtain ⟨x, hx⟩ := h3
   replace hx : f x = _ := hx
   obtain ⟨K', W, k, -, w1Impl, w2Impl, submoduleExpSym, submoduleInProof_20⟩ := Scheme.IsUltrametricDistOfForallNormNatTheory.ring Scheme.closedCondition_7 (f : T →+* K) hf
-    (ϖ := algebraMap O T π) (h := x) (fun h => hAlgebraMapNeZero_2 (by rw [← f.commutes, h, map_zero])) hr
+    (ϖ := algebraMap O T π) (h := x) (fun h => argumentInProof_406 (by rw [← f.commutes, h, map_zero])) hr
     (fun h4 => by
       obtain ⟨b, rfl⟩ := Ideal.mem_span_singleton.1 h4
       rw [map_mul, f.commutes, pow_succ', mul_assoc] at hx
-      exact h ⟨b, mul_left_cancel₀ hAlgebraMapNeZero_2 hx⟩)
+      exact h ⟨b, mul_left_cancel₀ argumentInProof_406 hx⟩)
     (θ⁻¹ • d) hs (by rw [RingHom.coe_coe, f.commutes]; exact mul_eq_zero_of_right _ (d.map_algebraMap π))
   have top := hK K' k
   obtain ⟨V, hV⟩ : ∃ V : ValuationSubring K, ∀ z, z ∈ V ↔ ⟨z, top z⟩ ∈ W :=
     ⟨W.comap ((RingHom.id K).codRestrict K' top), fun _ => .rfl⟩
   have v1 : ∀ a : O, algebraMap O K a ∈ V := fun a => f.commutes a ▸ (hV _).2 (w1Impl (algebraMap O T a))
   have v2 : algebraMap O K π ∈ V.nonunits := V.mem_nonunits_iff_or.2 (.inr fun h =>
-    (W.mem_nonunits_iff_or.1 w2Impl).resolve_left (fun h => hAlgebraMapNeZero_2 ((f.commutes π).symm.trans (congrArg Subtype.val h)))
+    (W.mem_nonunits_iff_or.1 w2Impl).resolve_left (fun h => argumentInProof_406 ((f.commutes π).symm.trans (congrArg Subtype.val h)))
       ((hV _).1 (by rw [← f.commutes] at h; exact h)))
   obtain ⟨c, c1, u, hu⟩ := h2 V fun a => ⟨fun ha => by_contra fun h => by
     obtain ⟨b, hb⟩ := Ideal.mem_span_singleton'.1 (hπ.maximalIdeal_eq.le ((O.coe_mem_nonunits_iff
@@ -57,13 +57,13 @@ theorem sMemEval {F K T : Type} [Field F] [Field K] [Algebra F K] {O : Valuation
   have h5 := mulMemNonunits (mul_mem (pow_mem (v1 π) n) h4) v2
   rw [mul_right_comm, ← pow_succ] at h5
   refine (V.mem_nonunits_iff_or.1 h5).elim (fun e => h ?_) fun e => e (hx ▸ (hV _).2 submoduleExpSym)
-  rw [(mul_eq_zero.1 e).resolve_left (pow_ne_zero _ hAlgebraMapNeZero_2), mul_zero]
+  rw [(mul_eq_zero.1 e).resolve_left (pow_ne_zero _ argumentInProof_406), mul_zero]
   exact zero_mem _
 
 end schemeClosedCondition
 
 theorem schemeClosedCondition : BoundedDegreeCondition_6 := by
-  intro k E K _ _ _ _ hK d t m _ _ _ _ L K' _ _ _ _ _ _ _ _ _ d' hadj hd _ B θ P O hO φ hφ differentiableOnEqExp
+  intro k E K _ _ _ _ hK d t m _ _ _ _ L K' _ _ _ _ _ _ _ _ _ d' hadj hd _ B θ P O hO φ hφ argumentInProof_397
   have := (Scheme.closedCondition L O hO).1
   have := (k.fieldInProof E K L K' hK inferInstance hadj).1.symm
   let _ : Algebra (𝓞 E) O := ((Scheme.closedCondition.toidealMvPowerSeries O).comp (algebraMap (𝓞 E) (𝓞 L))).toAlgebra
@@ -100,7 +100,7 @@ theorem schemeClosedCondition : BoundedDegreeCondition_6 := by
   obtain ⟨c, hc⟩ := multiple_mem_span_of_mem_localization_span (nonZeroDivisors O) L _ φ hφ
   obtain ⟨n, w, hw⟩ := IsDiscreteValuationRing.associated_pow_irreducible (nonZeroDivisors.ne_zero c.2) hπ
   refine (ran φ).1 (schemeClosedCondition.sMemEval f inj hπ (Scheme.IsUltrametricDistOfForallNormNatTheory.isLocalRingMaximalIdeal hπ.maximalIdeal_eq B) ((_root_.map_ne_zero _).2 P.ne)
-    (fun x => ?_) (fun M hM z => ?_) differentiableOnEqExp n ((ran _).2 ?_))
+    (fun x => ?_) (fun M hM z => ?_) argumentInProof_397 n ((ran _).2 ?_))
   · induction x with
     | tmul x b =>
       refine ⟨x ⊗ₜ ⟨_, P.intermediateFieldAlgebraicNumbers b b.2⟩, ?_⟩

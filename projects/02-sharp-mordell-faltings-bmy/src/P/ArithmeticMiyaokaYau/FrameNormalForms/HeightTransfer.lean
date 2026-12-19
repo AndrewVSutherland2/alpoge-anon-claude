@@ -114,7 +114,7 @@ def DepMatrixCondition : Prop := ∀ (K : Type) [Field K] [CharZero K] [IsAlgClo
   ∃ M L : ℕ, M ≠ 0 ∧ L ≠ 0 ∧ ∀ᶠ τ : IsCompactContDiffCondition K in gen K, τ.v M * τ.submoduleEqTop S ≤ L * τ.submoduleEqTop T ∧
     (IsNonarchimedean τ.v → τ.v M * τ.submoduleEqTop S ≤ τ.submoduleEqTop T)
 
-def AlgebraicImpl : Prop := ∀ (K : Type) [Field K] [CharZero K] (H S : Finset K), 1 ∈ H →
+def BoundedByGeneratorPowers : Prop := ∀ (K : Type) [Field K] [CharZero K] (H S : Finset K), 1 ∈ H →
   Algebra.IsAlgebraic (adjoin ℚ (H : Set K)) K → ∃ (f : K) (n : ℕ), f ≠ 0 ∧ SubmoduleMvPolynomialCondition ({f} * S) (H ^ n)
 
 def mvPowerSeriesDvdDiagonal {K : Type} (φ : K → AlgebraicClosureCarrier) (S : Finset K) : ℝ := heightImpl fun a : S => φ a
@@ -180,9 +180,9 @@ def IntegralCoreConditionCondition : Prop := IsDomainUniqueFactorizationMonoid_2
 def LiftSpanCondition : Prop := ValuationAlgebraMapCondition_5 → IsDomainUniqueFactorizationMonoid_2 → Integral
 def CoreCondition_2 : Prop := NumberFieldFinrankCondition_5
 def FilterConditionCondition : Prop := MaxGenCondition → Integral → NumberFieldFinrankCondition_5 → DepMatrixCondition
-def AlgebraicDualCondition_2 : Prop := AlgebraicImpl
+def AlgebraicDualCondition_2 : Prop := BoundedByGeneratorPowers
 def AlgebraicDualCondition_3 : Prop := PluricanonicalDegree.NumberFieldPlaceCondition → MaxGenCondition → DepMatrixCondition → HyperbolicUniformPointsCondition
-def AlgebraicDualCondition : Prop := PluricanonicalDegree.NumberFieldPlaceCondition → AlgebraicImpl → HyperbolicUniformPointsCondition → ArithmeticCondition_177
+def AlgebraicDualCondition : Prop := PluricanonicalDegree.NumberFieldPlaceCondition → BoundedByGeneratorPowers → HyperbolicUniformPointsCondition → ArithmeticCondition_177
 def DualHeightTransferCondition : Prop := NormValuationMeanVData → MaxGenCondition → ArithmeticLocCondition
 def LiftConeConditionCondition_2 : Prop := NormValuationMeanVData → ModuliHeights.Dual → MaxGenCondition → ArithmeticLocCondition → PrimeSubfieldCondition_3
 def HeightTransferAvoidsCentersCondition : Prop := PluricanonicalDegree.NumberFieldPlaceCondition → GenLogCondition

@@ -13,8 +13,8 @@ import P.LocalDegreesAtPrimes.LipschitzStepBounds.SubmoduleHN
 
 namespace Arithmetic.E.ValuationSubringMvPolynomial
 
-theorem bGt : PostCarrier :=
-  postCarrier_2 wordFin matrixDet_16 hsSub_2 boundConditionLogRel
+theorem bGt : LocalPlaceFacts :=
+  localPlaceFacts_of_inputs wordFin matrixDet_16 hsSub_2 boundConditionLogRel
       unfoldAct
     hnLog logLogNatCastNonneg_2 valueNonnegDegBound subBoundSub hUUnfold unfoldBoundCondition
         submonoidInProof_19

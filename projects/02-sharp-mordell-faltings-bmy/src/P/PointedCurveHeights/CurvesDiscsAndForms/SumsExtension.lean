@@ -25,7 +25,7 @@ private theorem oneBound_251 {F L : Type} [Field F] [Field L] [NumberField L] [A
     simpa using mul_le_mul ((hO' a).1 a.2) hx (by positivity) zero_le_one
 
 theorem sumsExtension : SubalgebraConditionCondition_6 := by
-  intro sumsImpl mvPolynomialNorm extension aevalEqAlgebraMap model finrankEqA splitting matrixInProof_15 formallyUnramifiedLocalization metricStrictBound g n r ε B hg hε0 hSubMemPow hB hM F _ _ hF A I S hA hI hradImpl hn hred
+  intro argumentInProof_160 mvPolynomialNorm extension argumentInProof_446 model finrankEqA splitting matrixInProof_15 formallyUnramifiedLocalization metricStrictBound g n r ε B hg hε0 hSubMemPow hB hM F _ _ hF A I S hA hI hradImpl hn hred
   subst hn
   have := finrankEqA F g A I hA hI
   obtain ⟨L, _, _, _, χ, hMem_20, hdegImpl, hinj, hvan, hσ⟩ := splitting F A I hradImpl inferInstance
@@ -35,10 +35,10 @@ theorem sumsExtension : SubalgebraConditionCondition_6 := by
   have hχ' : ∀ i, ∃ φ : A' →ₐ[L] L, ∀ f, φ (j f) = χ i f := fun i =>
     hlift (χ i : A →+* L) fun c => by simp
   choose χ' hχ' using hχ'
-  have hA' : IsPointedCurve g A' := aevalEqAlgebraMap F L g A A' j hj hA
+  have hA' : IsPointedCurve g A' := argumentInProof_446 F L g A A' j hj hA
   have hinjImpl : Function.Injective χ' := fun a b hab =>
     hinj (AlgHom.ext fun f => by rw [← hχ' a f, ← hχ' b f, hab])
-  obtain ⟨isAbovePlace_4, hfin, hOverBound⟩ := sumsImpl.2.2.1 F L
+  obtain ⟨isAbovePlace_4, hfin, hOverBound⟩ := argumentInProof_160.2.2.1 F L
   set S' := (hfin (S : Set (FinitePlace F)) S.finite_toSet).toFinset with hS'
   have hFinitePlaceIdentity_22 : (S' : Set (FinitePlace L)) = aevalEqZero_3 L (S : Set (FinitePlace F)) := by simp [S']
   have hbelow : ∀ v : FinitePlace L, ∃ w : FinitePlace F, v ∈ aevalEqZero_3 L {w} := by
@@ -114,12 +114,12 @@ theorem sumsExtension : SubalgebraConditionCondition_6 := by
     set m := (finrank F (A ⧸ I)).factorial
     have hdR : (1 : ℝ) ≤ d := by exact_mod_cast hAbsPosIdentity
     have hdm : (d : ℝ) ≤ m := by exact_mod_cast hdegImpl
-    have differentiableOnEqExp : Real.log d ≤ m := (Real.log_le_sub_one_of_pos (by linarith)).trans (by linarith)
+    have argumentInProof_397 : Real.log d ≤ m := (Real.log_le_sub_one_of_pos (by linarith)).trans (by linarith)
     have hLogNonneg : 0 ≤ Real.log d := Real.log_nonneg hdR
     have hLogLeJ : (finrank ℚ L : ℝ) ≤ r * d := by
       rw [← htower]; push_cast; exact mul_le_mul_of_nonneg_right (by exact_mod_cast hF) (Nat.cast_nonneg _)
     have h1 : (finrank ℚ L : ℝ) * Real.log d ≤ r * d * m :=
-      (mul_le_mul hLogLeJ differentiableOnEqExp hLogNonneg (by positivity)).trans (by rw [mul_assoc])
+      (mul_le_mul hLogLeJ argumentInProof_397 hLogNonneg (by positivity)).trans (by rw [mul_assoc])
     have h2 := mul_le_mul_of_nonneg_left himageInProof (by linarith : (0 : ℝ) ≤ 1 + ε)
     have h3 : (1 + ε) * ((finrank ℚ L : ℝ) * Real.log d) ≤ 2 * (r * d * m) :=
       mul_le_mul (by linarith) h1 (by positivity) (by norm_num)

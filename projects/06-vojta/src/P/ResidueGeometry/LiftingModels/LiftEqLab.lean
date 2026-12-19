@@ -17,9 +17,9 @@ theorem liftEqLab_3 (O : LiftingModel D η l G) (h : ResidueGeometry.IsAdmissibl
         lab q (fun E => hiEndNNReal η' l' • G.up (j + 1) E) E₁ E₂ (6 : ZMod p) := by
   obtain ⟨primeInProof_36, primeInProof_37, hb⟩ := ResidueGeometry.LevelLift.existsIndicator h'
   obtain ⟨g, hg⟩ := ResidueGeometry.LevelLift.existsRangeAlgebraicIndependent (j := j) h
-  let K : CutOutInWeightImpl.MeasurableSetIndicatorIndicatorClass := ⟨S, hS⟩
+  let K : WindowTentLift.MeasurableSetIndicatorIndicatorClass := ⟨S, hS⟩
   have hu := PrimePowerModules.EqvConeTheory.aevalEqAlgebraMap h hG hb hS hx hg
-  obtain ⟨Φ, hΦ⟩ := CutOutInWeightImpl.existsLimSig (K := K) h hG h' hb hu
+  obtain ⟨Φ, hΦ⟩ := WindowTentLift.existsLimSig (K := K) h hG h' hb hu
   have hq := hΦ.lift h hG h' hu
   refine ⟨_, hq, fun E₁ E₂ hE => ?_⟩
   have distInProof_12 := ResidueGeometry.LevelLift.submoduleZModFinrankIdentity g zero_ne_one

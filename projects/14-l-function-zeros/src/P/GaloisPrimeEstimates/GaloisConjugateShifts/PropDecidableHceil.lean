@@ -1,6 +1,6 @@
 module
 
-public import P.GaloisPrimeEstimates.GaloisConjugateShifts.ArtinLSeries
+public import P.GaloisPrimeEstimates.GaloisConjugateShifts.ShiftedStepProfile
 public import P.ResidueConePoints.PrimewiseSpans.MeasurableConditionCardCondition
 public import P.GaloisPrimeEstimates.ProfileRealization.Restrict
 public import P.GaloisPrimeEstimates.ProfileRealization.FamilyConditionDrop
@@ -18,7 +18,7 @@ noncomputable section
 
 namespace ArtinLSeries.GaloisConjugateShifts
 
-open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
+open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -128,7 +128,7 @@ theorem powBoundInProof_1926 {w : PairMemDomUpperData L} {ω : TotalDegreeRegula
   have hf := (hq γ).2 P hP
   have hP0 : (0 : ℝ) < (P : ℝ) := Nat.cast_pos.2 P.2.pos
   have hSumMemRange := pow_pos hP0 n
-  have memComplSingletonIff : (1 : ℝ) ≤ S ^ 20 := one_le_pow₀ hS
+  have argumentInProof_436 : (1 : ℝ) ≤ S ^ 20 := one_le_pow₀ hS
   have h4 : ((P : ℕ) : ℝ) ^ n ≤ 4 * ((P : ℕ) : ℝ) ^ n * S ^ 20 := by nlinarith
   have h5 : (((P : ℕ) ^ n : ℕ) : ℝ) ≤ ((q γ : ℕ) : ℝ) := by push_cast; exact h4.trans hf
   exact_mod_cast h5

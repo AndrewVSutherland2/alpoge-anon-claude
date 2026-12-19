@@ -77,7 +77,7 @@ private lemma logNonneg_86 (hL : MatrixLogCondition) (μ : matrixInProof_18 Ω) 
   have hMulMemAdjoin := InjEqLeAntisymmTheory.unfoldMatrixGt μ X Z Y
   have hn := (hL μ Z (fun ω => (Y ω, X ω)) X hμ).1
   have hZImpl := (hL μ Z Y Y hμ).2.1
-  have differentiableOnEqExp := (hL μ Z Y Y hμ).2.2.1
+  have argumentInProof_397 := (hL μ Z Y Y hμ).2.2.1
   have key : ∀ s : Finset Bool, Real.log (#s : ℝ) ≤ Real.log 2 := by
     intro s
     have hc : (#s : ℝ) ≤ 2 := by
@@ -87,7 +87,7 @@ private lemma logNonneg_86 (hL : MatrixLogCondition) (μ : matrixInProof_18 Ω) 
     rcases (Nat.cast_nonneg (α := ℝ) #s).lt_or_eq with h | h
     · exact Real.log_le_log h hc
     · rw [← h, Real.log_zero]; exact Real.log_nonneg (by norm_num)
-  have hLogIdentity_3 := differentiableOnEqExp.trans (key _)
+  have hLogIdentity_3 := argumentInProof_397.trans (key _)
   have e : μ.suppInProof X Y - μ.suppInProof X (fun ω => (Y ω, Z ω)) =
       μ.suppInProof Z Y - μ.suppInProof Z (fun ω => (Y ω, X ω)) := by linarith
   rw [e]
@@ -171,7 +171,7 @@ theorem liftLeLog_2 (hE : MatrixLogCondition) {ε κ κ₂ : ℝ} (hε : 0 < ε)
     field_simp
   have hμ : (matrixInProof_18.iocLeB s).SuppCondition := MkAddFilterTrueOfMemTheory.matrixInProof_213 (hA'.product (hB.product hC))
   have hμt : (matrixInProof_18.iocLeB t).SuppCondition := MkAddFilterTrueOfMemTheory.matrixInProof_213 (hAbsOfPos.product (hB.product hC))
-  have addEqRange : ∀ {α β : Type} (X : K × K × K → α) (Y : K × K × K → β),
+  have argumentInProof_445 : ∀ {α β : Type} (X : K × K × K → α) (Y : K × K × K → β),
       (#A₁ / #σ.A' : ℝ) * (matrixInProof_18.iocLeB t).suppInProof X Y +
         (#(σ.A' \ A₁) / #σ.A' : ℝ) * (matrixInProof_18.iocLeB ((σ.A' \ A₁) ×ˢ B ×ˢ C)).suppInProof X Y =
       (matrixInProof_18.iocLeB s).suppInProof X (fun ω => (Y ω, corollariesSumProduct_2 t ω)) := by
@@ -212,7 +212,7 @@ theorem liftLeLog_2 (hE : MatrixLogCondition) {ε κ κ₂ : ℝ} (hε : 0 < ε)
       ((matrixInProof_18.iocLeB s).suppInProof (fun ω => ω.2.2) (fun ω => (ω.1 * ω.2.2, Quotient.mk σ.lam ω.1, Quotient.mk σ.mu ω.2.2)) -
         (matrixInProof_18.iocLeB s).suppInProof (fun ω => ω.2.2)
           (fun ω => ((ω.1 * ω.2.2, Quotient.mk σ.lam ω.1, Quotient.mk σ.mu ω.2.2), corollariesSumProduct_2 t ω))) := by
-    rw [← addEqRange, ← addEqRange]
+    rw [← argumentInProof_445, ← argumentInProof_445]
     simp only [MvPolynomialSmallAevalIsLeftData.eNNRealLeBall, MvPolynomialSmallAevalIsLeftData.logInProof, MvPolynomialSmallAevalIsLeftData.castGtNeSec]
     rw [hdetImpl (fun ω => ω.1 + ω.2.1)]
     ring
@@ -236,7 +236,7 @@ theorem liftLeLog_2 (hE : MatrixLogCondition) {ε κ κ₂ : ℝ} (hε : 0 < ε)
         (matrixInProof_18.iocLeB s).suppInProof (fun ω => ω.2.2) (fun ω => (Quotient.mk σ.mu ω.2.2, corollariesSumProduct_2 t ω))) +
       ((matrixInProof_18.iocLeB s).suppInProof (fun ω => ω.1 * ω.2.2) (fun ω => Quotient.mk σ.F (ω.1, ω.2.2)) -
         (matrixInProof_18.iocLeB s).suppInProof (fun ω => ω.1 * ω.2.2) (fun ω => (Quotient.mk σ.F (ω.1, ω.2.2), corollariesSumProduct_2 t ω))) := by
-    rw [← addEqRange, ← addEqRange, ← addEqRange, ← addEqRange]
+    rw [← argumentInProof_445, ← argumentInProof_445, ← argumentInProof_445, ← argumentInProof_445]
     simp only [MvPolynomialSmallAevalIsLeftData.eNNRealLeBall, MvPolynomialSmallAevalIsLeftData.contDiffAtIdentity, MvPolynomialSmallAevalIsLeftData.castGtNeSec]
     rw [hdet']
     ring

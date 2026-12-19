@@ -153,7 +153,7 @@ private lemma primeEqN {K : ℝ} (hK : CorollariesCondition_45 (1 / 24) K)
     have hpos : 0 < (a : ℝ) ^ ((n : ℝ) * (5 / 6)) * (a : ℝ) ^ (2 * (1 / 24) * (n : ℝ)) := by
       positivity
     nlinarith
-  have differentiableOnEqExp : (n : ℝ) / 24 ≤ (a : ℝ) ^ ((n : ℝ) / 12) := by
+  have argumentInProof_397 : (n : ℝ) / 24 ≤ (a : ℝ) ^ ((n : ℝ) / 12) := by
     rw [Real.rpow_def_of_pos ha0]
     have hl2Impl : (1 : ℝ) / 2 ≤ Real.log a :=
       (by linarith [Real.log_two_gt_d9] : (1 : ℝ) / 2 ≤ Real.log 2).trans

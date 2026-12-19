@@ -282,15 +282,15 @@ private theorem existsInductionOnEmpty_4 {𝔩 : Lie g} {τ₀ : Pt g} (h : SubS
         have hle : ¬ submoduleInProof_2 𝔩 ⊓ normLeSingle τ₁ ≤ submoduleInProof_2 lieInProof_138 := fun hle => hns (by
           rw [← e1, ← e2]
           exact hantiHsSubset hN1 hLogEqDivLeSelf hle)
-        obtain ⟨τ₂, ⟨hU2Impl, hW2Impl⟩, hn2⟩ := existsNotLeIffExistsSubmodule hN1 hLogEqDivLeSelf hle hU hHsl_5
+        obtain ⟨τ₂, ⟨argumentInProof_197, hW2Impl⟩, hn2⟩ := existsNotLeIffExistsSubmodule hN1 hLogEqDivLeSelf hle hU hHsl_5
         rw [e1] at hW2Impl
         rw [e2] at hn2
-        exact ⟨τ₂, ⟨hU2Impl, hW2Impl⟩, hn2⟩
+        exact ⟨τ₂, ⟨argumentInProof_197, hW2Impl⟩, hn2⟩
       · exact ⟨τ₁, ⟨hHsl_5, hHsl_3⟩, hinImpl⟩
-    obtain ⟨τ₂, ⟨hU2Impl, hW2Impl⟩, hn2⟩ := hfind
+    obtain ⟨τ₂, ⟨argumentInProof_197, hW2Impl⟩, hn2⟩ := hfind
     have hclImpl : τ₂ ∉ closure (submoduleSubmodule lieInProof_138 τ') := fun hc => hn2 (hcontContinuousWithinAtMem lieInProof_138 τ' hW2Impl.1 hc)
     obtain ⟨τ, ⟨integerInProof_30, hLe_10⟩, hPowNeLeftNeZeroOfMul⟩ := ih (fun Y hY => hSubmoduleSubmoduleIdentity Y (Finset.mem_insert_of_mem hY))
-      (hU.inter isClosed_closure.isOpen_compl) ⟨τ₂, ⟨hU2Impl, hclImpl⟩, hW2Impl⟩
+      (hU.inter isClosed_closure.isOpen_compl) ⟨τ₂, ⟨argumentInProof_197, hclImpl⟩, hW2Impl⟩
     refine ⟨τ, ⟨integerInProof_30.1, hLe_10⟩, ?_⟩
     rw [Finset.coe_insert, sUnion_insert]
     rintro (h1 | h1)

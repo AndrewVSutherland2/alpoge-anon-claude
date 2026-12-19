@@ -30,7 +30,7 @@ import P.PointedCurveHeights.PointedCurveNormalForms.SmoothHypersurfacesEffectiv
 import P.PointedCurveHeights.PointedCurveNormalForms.IsAdmissibleGenus
 import P.PointedCurveHeights.PointedCurveNormalForms.IsUnitHC
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms
 
 theorem filterInProof_2 : BirationalData where
   extensionsInProof_5 := bijectiveToRingHom
@@ -67,4 +67,4 @@ theorem filterInProof_2 : BirationalData where
 
 theorem framePre : TopIntSmulSubData := filterInProof_2.top
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms

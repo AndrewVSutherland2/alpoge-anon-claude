@@ -77,18 +77,18 @@ theorem UltrafilterActAppClsData.subEqLim {O : I → FamIsClosedIInterData K G} 
         J.hom.app ι S = U.cls ι T) ∧
       ∀ (x : Q.M.F) (y : ∀ i, (O i).M.F), (∀ i (hi : i ∈ s), y i = (j i hi).linearMapIff x) →
         valuationPrimes 𝒰 y ∧ J.linearMapIff x = U.lim y := by
-  obtain ⟨Φ, logLeNatAbs, app, linearMapIff⟩ := appSub_4 U.toLieFinrankCondition (fun i => (O i).one) hs (fun i hi => (j i hi).hom)
+  obtain ⟨Φ, argumentInProof_481, app, linearMapIff⟩ := appSub_4 U.toLieFinrankCondition (fun i => (O i).one) hs (fun i hi => (j i hi).hom)
     fun i hi => (j i hi).logLeNatAbs
-  exact ⟨⟨Φ, logLeNatAbs, fun g ι _ => U.appIdentity_43 (fun i hi => (j i hi).hom.app ι) (Φ.app ι) (app ι) g
+  exact ⟨⟨Φ, argumentInProof_481, fun g ι _ => U.appIdentity_43 (fun i hi => (j i hi).hom.app ι) (Φ.app ι) (app ι) g
     fun i hi => (j i hi).zMod_5 g ι⟩, app, linearMapIff⟩
 
 theorem isCoprimeIdentity {O P : FamIsClosedIInterData K G} (U : UltrafilterActAppClsData 𝒰 (fun _ => O) P) (c : I → G) (ρ : G →* G)
     (hc : ∀ g, ∀ᶠ n in (𝒰 : Filter I), c n * g * (c n)⁻¹ = ρ g) :
     ∃ j : SubAppZModLeComapData O.a (P.a.comp ρ), ∀ x, valuationPrimes 𝒰 (N := fun _ => O.M) (fun n => O.a.smul (c n) x) ∧
       j.linearMapIff x = U.lim fun n => O.a.smul (c n) x := by
-  obtain ⟨Φ, logLeNatAbs, app, linearMapIff⟩ := appSub_4 U.toLieFinrankCondition (fun _ => O.one) univ_mem (fun n _ => O.a.hom (c n))
+  obtain ⟨Φ, argumentInProof_481, app, linearMapIff⟩ := appSub_4 U.toLieFinrankCondition (fun _ => O.one) univ_mem (fun n _ => O.a.hom (c n))
     fun n _ => O.a.rank_hom_app (c n)
-  refine ⟨⟨Φ, logLeNatAbs, fun g ι _ A => ?_⟩, fun x => linearMapIff x _ fun _ _ => rfl⟩
+  refine ⟨⟨Φ, argumentInProof_481, fun g ι _ A => ?_⟩, fun x => linearMapIff x _ fun _ _ => rfl⟩
   rw [app ι _ _ fun _ _ => rfl, app ι A _ fun _ _ => rfl]
   refine (U.clsIdentity ?_).trans (U.act (ρ g) ι _).symm
   filter_upwards [hc g] with n hn

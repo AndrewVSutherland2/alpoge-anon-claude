@@ -1,6 +1,6 @@
-import P.IntegralShimuraModels.IntegralAffineCharts.RelativeInequalityAt
+import P.IntegralShimuraModels.IntegralAffineCharts.IsEvalAt
 import P.IntegralShimuraModels.IntegralLieConnections.AlgebraMapFactoria
-import P.PadicFrobeniusMethod.WeightSupportedMatrices.ScalarColumnImage2
+import P.PadicFrobeniusMethod.WeightSupportedMatrices.MulVecSingleEqSmulSingle
 
 set_option autoImplicit false
 noncomputable section
@@ -193,7 +193,7 @@ theorem emptyMembership {H : SubgroupZModCondition.SingleSubmoduleSpanCoprimeDat
 variable {A B B' : Type} [CommRing A] [CommRing B] [CommRing B'] {s : DepTauCardDepData}
 theorem subfieldInProof_18 (h : IntegralLieConnections.subfieldInProof_2 s B) (ψ : B →+* B') : IntegralLieConnections.subfieldInProof_2 s B' := ⟨map_ofNat ψ 2 ▸ h.1.map ψ, by
   have := h.2.map ψ
-  rwa [RingHom.map_det, show ψ.mapMatrix (isKillingDistinct s.L B) = isKillingDistinct s.L B' from Matrix.ext fun _ _ => map_intCast ψ _] at this⟩
+  rwa [RingHom.map_det, show ψ.mapMatrix (killingMatrix s.L B) = killingMatrix s.L B' from Matrix.ext fun _ _ => map_intCast ψ _] at this⟩
 theorem sumGt_5 {P : IntegralLieConnections.RangeIsAlgClosedCondition A s.N n} {φ : A →+* B} {g d a} (h : IntegralLieConnections.addSubgroupLam P φ g d a) (ψ : B →+* B') {d' : Derivation ℤ B' B'}
     (e : ∀ r, d' (ψ r) = ψ (d r)) : IntegralLieConnections.addSubgroupLam P (ψ.comp φ) (g.map ψ) d' (ψ ∘ a) := ⟨fun x => by
   rw [RingHom.comp_apply, e, h.1 x, map_sum]; simp only [map_mul, RingHom.comp_apply, e], by

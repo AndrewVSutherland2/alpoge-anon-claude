@@ -1,4 +1,4 @@
-import P.NumberFieldAbc.DenominatorBounds.CutOutInWeight
+import P.NumberFieldAbc.DenominatorBounds.JacobianExchange
 import P.NumberFieldAbc.DenominatorBounds.Sized
 import P.NumberFieldAbc.DenominatorBounds.System
 import P.NumberFieldAbc.DenominatorBounds.NumberFieldLogCondition

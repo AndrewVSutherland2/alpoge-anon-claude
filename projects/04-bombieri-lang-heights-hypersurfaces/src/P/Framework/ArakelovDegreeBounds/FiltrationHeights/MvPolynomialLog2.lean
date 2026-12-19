@@ -86,16 +86,16 @@ theorem mvPolynomialLog_2 {v' u : ℤ} (hvImpl : v' ≠ 0) (hu : u ≠ 0) (r : �
     rw [logPadicValInt, logPadicValInt, val]
     generalize padicValInt ℓ v' = α
     generalize padicValInt ℓ u = β
-    have isOpenMemTarget : dist (((α + β * r : ℕ) : ℝ≥0) • z) ((β : ℝ≥0) • w) ≤ α * radius z + β * dist w ((r : ℝ≥0) • z) := by
+    have argumentInProof_479 : dist (((α + β * r : ℕ) : ℝ≥0) • z) ((β : ℝ≥0) • w) ≤ α * radius z + β * dist w ((r : ℝ≥0) • z) := by
       refine (dist_triangle _ ((β : ℝ≥0) • (r : ℝ≥0) • z) _).trans (le_of_eq ?_)
-      rw [RadialMetricAction.distIdentity, ← mul_smul, dist_smul_smul_eq_abs_sub, dist_comm _ w, radius]
+      rw [RadialMetricAction.distIdentity, ← mul_smul, dist_smul_smul_eq_abs_sub_mul, dist_comm _ w, radius]
       push_cast
       rw [add_sub_cancel_right, Nat.abs_cast]
     have h₁ := (A.pl ℓ).subLeDist_20 y y (((α + β * r : ℕ) : ℝ≥0) • z) ((β : ℝ≥0) • w)
     have h₂ := (A.pl ℓ).subLeDist_20 y y ((β : ℝ≥0) • w) (((α + β * r : ℕ) : ℝ≥0) • z)
     rw [dist_self, zero_mul, zero_add] at h₁ h₂
     rw [dist_comm] at h₂
-    have h₃ := mul_le_mul_of_nonneg_left isOpenMemTarget (valueNonneg y)
+    have h₃ := mul_le_mul_of_nonneg_left argumentInProof_479 (valueNonneg y)
     rw [← mul_sub, abs_mul, abs_of_nonneg (Real.log_natCast_nonneg _), mul_assoc, mul_assoc, ← mul_add]
     exact mul_le_mul_of_nonneg_left (abs_le.2 ⟨by linarith, by linarith⟩) (Real.log_natCast_nonneg _)
   have diff := (hasSumGtMvPolynomial (v' * u ^ r) y z).sub (hasSumGtMvPolynomial u y w)

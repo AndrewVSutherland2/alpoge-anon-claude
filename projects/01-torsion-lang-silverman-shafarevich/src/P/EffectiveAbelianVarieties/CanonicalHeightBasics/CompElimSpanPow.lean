@@ -117,8 +117,8 @@ theorem elim [Fintype τ] [IsAlgClosed k] {A : Type} {u : A → σ → k} {v : A
   rw [smul_eq_C_mul, map_mul, map_mul, map_C, eval_C, map_pow, map_pow, map_X, eval_X, Units.val_one, one_smul] at t
   exact (mul_eq_zero.1 t).resolve_right (pow_ne_zero _ hj)
 
-theorem evalIffAeval {u w : τ → k} (u0 : u ≠ 0) (finsuppStrictBound : w ≠ 0) (h : ∀ i j, u i * w j = u j * w i) : ∃ c : k, c ≠ 0 ∧ u = c • w := by
-  obtain ⟨j, hj⟩ := Function.ne_iff.1 finsuppStrictBound
+theorem evalIffAeval {u w : τ → k} (u0 : u ≠ 0) (argumentInProof_399 : w ≠ 0) (h : ∀ i j, u i * w j = u j * w i) : ∃ c : k, c ≠ 0 ∧ u = c • w := by
+  obtain ⟨j, hj⟩ := Function.ne_iff.1 argumentInProof_399
   have e : u = (u j / w j) • w := funext fun i => by
     rw [Pi.smul_apply, smul_eq_mul, div_mul_eq_mul_div, eq_div_iff hj, h]
   exact ⟨_, fun o => u0 (by rw [e, o, zero_smul]), e⟩

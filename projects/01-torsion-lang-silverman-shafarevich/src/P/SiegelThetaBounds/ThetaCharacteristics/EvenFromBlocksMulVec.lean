@@ -121,7 +121,7 @@ lemma inj (L : ℕ) (hL : Odd L) (S : EvenAevalIdentityValuationData (2 * L) ζ 
     field_simp
     linear_combination this
   choose μ hμ using this
-  have valueNeZero_2 : μ 0 ≠ 0 := (hμ 0).evalIffFilter S H
+  have argumentInProof_443 : μ 0 ≠ 0 := (hμ 0).evalIffFilter S H
   have q : ∀ y z, μ (y + z) * μ (y - z) = μ y ^ 2 := fun y z => by
     obtain ⟨a, ha⟩ := valueNeZero_645 S H (y + z)
     obtain ⟨b, hb⟩ := valueNeZero_645 S H (y - z)
@@ -133,7 +133,7 @@ lemma inj (L : ℕ) (hL : Odd L) (S : EvenAevalIdentityValuationData (2 * L) ζ 
     linear_combination this
   obtain ⟨χ, hχ⟩ : ∃ χ : LtImpl g → F, ∀ a, μ a ^ 2 = μ 0 ^ 2 * χ a :=
     ⟨fun a => μ a ^ 2 / μ 0 ^ 2, fun a => by field_simp⟩
-  have prodEqMul := pow_ne_zero 2 valueNeZero_2
+  have prodEqMul := pow_ne_zero 2 argumentInProof_443
   have hAddEqMul_8 : ∀ a b, χ (a + b) = χ a * χ b := fun a b => by
     have q1Impl := q a a
     have q2Impl := q b b

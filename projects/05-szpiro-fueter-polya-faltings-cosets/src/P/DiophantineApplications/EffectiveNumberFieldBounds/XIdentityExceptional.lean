@@ -5,7 +5,7 @@ public import P.DiophantineApplications.EffectiveNumberFieldBounds.CorollariesCo
 
 namespace Corollaries.EffectiveNumberFieldBounds
 
-open Arithmetic.V.EffectiveForm HeightOneSpectrumIsDedekindDomainTheory
+open Arithmetic.V.EffectiveForm RationalDistanceHeights
 
 private theorem xIdentity_185 {x y : ℝ} {a b c d e f : ℚ} (hdetImpl : a * d - b * c ≠ 0)
     (h₁ : (a : ℝ) * x + b * y = e) (h₂ : (c : ℝ) * x + d * y = f) :

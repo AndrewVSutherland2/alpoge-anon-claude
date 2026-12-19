@@ -4,7 +4,7 @@ import P.TranscendenceValuations.ResidueMaps.IndFinBasis
 import P.TranscendenceValuations.PrimeReductionFilters.ValRevRev
 import P.TranscendenceValuations.DerivativeValuationBounds.UniformBounds2
 import P.TranscendenceValuations.DerivativeValuationBounds.LeMulOfOneLeRightVars
-import P.TranscendenceValuations.PrimeReductionFilters.ProveClosedDistanceConstraints
+import P.TranscendenceValuations.PrimeReductionFilters.EventuallyMemClosureImage
 import P.TranscendenceValuations.DerivativeValuationBounds.VsIsIntegralCoeffOfDvd2
 
 set_option autoImplicit false
@@ -55,7 +55,7 @@ theorem isLocalRingIffValuation [CharZero k] [Algebra.IsAlgebraic ℚ k] (vEqZer
   obtain ⟨n₂, g₂, a₂, e₂, rfl, i₂⟩ := gen φ hc frameIsForm (u i) fun g m => logInProof_21 g (mem_sup_left m)
   obtain ⟨n₃, g₃, a₃, e₃, rfl, i₃⟩ := gen φ hc ptsImage (u i) fun g m => logInProof_21 g (mem_sup_right m)
   simp only [one_mul, image_id'] at i₁
-  have aevalEqZero := rangeEqIdeal φ hc (submoduleGt_4 R L) (submoduleGt_4 R S) (fun j => ⟨u j, zModIff d j⟩) (range (algebraMap (adjoin k (range u)) L))
+  have argumentInProof_447 := rangeEqIdeal φ hc (submoduleGt_4 R L) (submoduleGt_4 R S) (fun j => ⟨u j, zModIff d j⟩) (range (algebraMap (adjoin k (range u)) L))
     (fun l : Fin (minpoly (adjoin k (range u)) θ).natDegree => ⟨_, t1 l⟩) ⟨θ, t0⟩ (fun l => ⟨_, rfl⟩) (by
       rintro _ ⟨a, rfl⟩ o
       obtain ⟨P, Q, -, e, q⟩ := qDivisibility d.1.1 a.2
@@ -69,14 +69,14 @@ theorem isLocalRingIffValuation [CharZero k] [Algebra.IsAlgebraic ℚ k] (vEqZer
   rw [← i₁, ← i₂, ← i₃, span_eq, span_eq]
   have realInProof_67 := evalEqPow W R k L
   have codRestrictDual := evalEqPow W R k S
-  filter_upwards [valuationLtOne, aevalEqZero, realInProof_67.1, (evalEqPow W R (adjoin k (range u)) L).1, R.ind (adjoin k (range u)) L _ _ (linearIndependent_pow θ),
+  filter_upwards [valuationLtOne, argumentInProof_447, realInProof_67.1, (evalEqPow W R (adjoin k (range u)) L).1, R.ind (adjoin k (range u)) L _ _ (linearIndependent_pow θ),
     (indFinBasis W R L L).2 σ u D fr, realInProof_67.2.2.1 _ (finite_range g₁), realInProof_67.2.2.1 _ (finite_range g₂), realInProof_67.2.2.1 _ (finite_range g₃),
     codRestrictDual.2.2.1 _ (finite_range (φ ∘ a₁)), codRestrictDual.2.2.1 _ (finite_range (φ ∘ a₂)), codRestrictDual.2.2.1 _ (finite_range (φ ∘ a₃)),
     (mem_inf_of_right (mem_principal_self _) : {p : ℕ | p.Prime} ∈ filterInProof), R.mem L θ, eventually_all.2 fun l => (submoduleGt_4 R L).mul (u i) (g₂ l),
-    eventually_all.2 fun l => (submoduleGt_4 R L).mul (u i) (g₃ l)] with p valuationLtOne aevalEqZero ⟨⟨o⟩, ch, pf⟩ ⟨⟨o'⟩, _⟩ li k2Impl b₁ b₂ b₃ c₁ c₂ c₃ hp hMvPolynomialIsHomogeneous m₂ m₃ finiteIndexInProof_20 C' hC' j r' hr' e y hy
+    eventually_all.2 fun l => (submoduleGt_4 R L).mul (u i) (g₃ l)] with p valuationLtOne argumentInProof_447 ⟨⟨o⟩, ch, pf⟩ ⟨⟨o'⟩, _⟩ li k2Impl b₁ b₂ b₃ c₁ c₂ c₃ hp hMvPolynomialIsHomogeneous m₂ m₃ finiteIndexInProof_20 C' hC' j r' hr' e y hy
   obtain ⟨D', fr', -⟩ := k2Impl
   obtain ⟨C, hC⟩ := UniformBoundedness.ReductionModP.charPOfInjectiveAlgebraMapAlgebra p (ValuationSubringOverCondition (W k p)) _ σ _ D' hp fr'
-  obtain ⟨B, grImpl, cs, measureInProof_2, mu, ge⟩ := aevalEqZero (ValuationSubringOverCondition (W k p)) hp (fun c => ⟨submoduleInProof_2 _ c, submoduleEqAlgebraMap c, submoduleEqAlgebraMap c⟩) fr'.ind
+  obtain ⟨B, grImpl, cs, argumentInProof_487, mu, ge⟩ := argumentInProof_447 (ValuationSubringOverCondition (W k p)) hp (fun c => ⟨submoduleInProof_2 _ c, submoduleEqAlgebraMap c, submoduleEqAlgebraMap c⟩) fr'.ind
     (algebraMap (ValuationSubringOverCondition (W (adjoin k (range u)) p)) (ValuationSubringOverCondition (W L p))).fieldRange (fun c => by
       obtain ⟨c, -, rfl⟩ := surjectiveSubmodule c
       exact ⟨submoduleInProof_2 _ (algebraMap k _ c), (submoduleEqAlgebraMap _).symm.trans (submoduleEqAlgebraMap c)⟩)
@@ -90,14 +90,14 @@ theorem isLocalRingIffValuation [CharZero k] [Algebra.IsAlgebraic ℚ k] (vEqZer
   rw [c₁.1, c₂.1, ← range_comp, ← range_comp] at hy
   have la := algebraMapMemEval (F := ValuationSubringOverCondition (W k p)) grImpl cs t caImpl (a := submoduleInProof_2 (W L p) ∘ g₁) (b := submoduleInProof_2 (W L p) ∘ g₂) (d := submoduleInProof_2 (W L p) ∘ g₃) (d' := submoduleInProof_2 (W S p) ∘ φ ∘ a₃)
     (fun l => by
-      have q := measureInProof_2 (.inl l)
+      have q := argumentInProof_487 (.inl l)
       rw [Sum.elim_inl, e₁, one_mul] at q
       rw [one_mul]
       exact q) (fun l => by
-      have q := measureInProof_2 (.inr (.inl l))
+      have q := argumentInProof_487 (.inr (.inl l))
       rw [Sum.elim_inr, Sum.elim_inl, e₂, m₂] at q
       exact q) (fun l => by
-      have q := measureInProof_2 (.inr (.inr l))
+      have q := argumentInProof_487 (.inr (.inr l))
       rw [Sum.elim_inr, Sum.elim_inr, e₃, m₃] at q
       exact q) j (fun x m => by
       rw [range_comp, range_comp, ← b₁.1, ← b₂.1] at m

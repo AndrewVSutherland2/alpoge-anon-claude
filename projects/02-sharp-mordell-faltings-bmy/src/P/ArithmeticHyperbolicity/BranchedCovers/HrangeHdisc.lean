@@ -1,4 +1,4 @@
-import P.ArithmeticHyperbolicity.BranchedCovers.Algebraic
+import P.ArithmeticHyperbolicity.BranchedCovers.BranchedCoverInputs
 import P.ArithmeticHyperbolicity.PlurisubharmonicWeights.DifferentiableAtGtEval
 import P.ArithmeticHyperbolicity.PlurisubharmonicWeights.SeminormedAddCommGroupNormLeInsert
 
@@ -281,9 +281,9 @@ theorem hrangeHdisc : SubalgebraConditionCondition_15 := by
       filter_upwards [hO.mem_nhds hζ] with ζ' hζ'
       have h := arithmeticCondition_167 (σ ζ')
       rw [periodPair ζ' hζ'] at h
-      have hValueNeZero_15 : MvPolynomial.eval ζ' Z.metricStrictBound ≠ 0 := by simpa [periodPair ζ' hζ'] using (hpts (σ ζ')).2
+      have argumentInProof_429 : MvPolynomial.eval ζ' Z.metricStrictBound ≠ 0 := by simpa [periodPair ζ' hζ'] using (hpts (σ ζ')).2
       simp only [Function.comp_apply]
-      rw [← div_eq_mul_inv, eq_div_iff (pow_ne_zero m hValueNeZero_15), mul_comm, h]
+      rw [← div_eq_mul_inv, eq_div_iff (pow_ne_zero m argumentInProof_429), mul_comm, h]
     · obtain ⟨a, C, hC⟩ := ptsEqDerivation Z (polynomialMvPolynomial_8 S) m
       refine ⟨a, C, fun φ _ => ?_⟩
       have := hC _ (hpts φ) (φ.val s) (arithmeticCondition_167 φ)

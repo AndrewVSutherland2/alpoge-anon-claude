@@ -5,7 +5,7 @@ import P.AbcPolynomialMethod.AbcNullCertificates.PolynomialAlgebraLemmas
 namespace Arithmetic.E
 open modularFormCard AbcStatement
 
-namespace LamIdentityAbcStatementCondition
+namespace ConstantTowerBounds
 
 theorem towerBoundInProof_2 (h y c : ℕ) : tower h y + c ≤ tower h (y + c) := by
   induction h with
@@ -72,7 +72,7 @@ theorem monicConditionLePow (S N : ℕ) : MonicCondition.inlInProof_14 S N + 1 �
     rw [MonicCondition.inlInProof_2, MonicCondition.inlInProof_14]
     nlinarith
 
-end LamIdentityAbcStatementCondition
-open LamIdentityAbcStatementCondition
+end ConstantTowerBounds
+open ConstantTowerBounds
 
 end Arithmetic.E

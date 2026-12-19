@@ -35,7 +35,7 @@ def codRestrictDual (j) : 𝓞 K →+* W.S j := W.κ.codRestrict _ A.setoidBound
 def dualInProof_2 (j : Fin W.n) (l : Fin (C.r 3)) : W.S j := ⟨W.f (W.i j) l, A.setoidBoundLeRflMem_2 l⟩
 def evalIdentity_7 (j j' : Fin W.n) : W.S j := ⟨_, A.evalBoundValuationSubringMem j'⟩
 def kV (V : ValuationSubring ℂ) : 𝓞 K →+* V := ((algebraMap K ℂ).comp (algebraMap _ K)).codRestrict V fun a => by
-  obtain ⟨c, x, -, z⟩ := A.zilberPinkHeightsIdentity a
+  obtain ⟨c, x, -, z⟩ := A.exists_integral_algebraicNumber a
   obtain ⟨c', m, e⟩ := topIffAlgebraicNumbers.1 (A.toSubringMembership_4 V a)
   rw [(algebraMap AlgebraicNumbersImpl W.F).injective (e.trans z), x] at m
   exact m

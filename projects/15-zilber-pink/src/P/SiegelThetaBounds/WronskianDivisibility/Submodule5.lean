@@ -5,20 +5,20 @@ set_option autoImplicit false
 noncomputable section
 namespace PureShimura.H.FactorizationProdApplyDivXEqZeroTheory
 open Polynomial PureShimuraBounds.submoduleInProof_11.matrixInProof_59
-open PureShimuraBounds.K (mulIdentity subgroupEquivEval sAImpl)
+open PureShimuraBounds.K (mulIdentity le_seq_of_le sAImpl)
 theorem leTransMulIdentity : PureShimuraBounds.submoduleInProof_11.MvPolynomialCardCondition_6 := fun r f b dg cf hf hd => by
   classical
   have : mulIdentity (sAImpl b) f.natDegree 0 := ⟨dg⟩
   have : mulIdentity (sAImpl b) (f.coeff 0).natAbs 0 := ⟨Int.ofNat_le.1 ((Int.natCast_natAbs _).trans_le (cf 0))⟩
   obtain ⟨n, hn⟩ : ∃ n, Fintype.card (Bool → Fin f.natDegree) = n := ⟨_, rfl⟩
-  have : mulIdentity (sAImpl b) n 1 := ⟨hn ▸ subgroupEquivEval _ _ _⟩
+  have : mulIdentity (sAImpl b) n 1 := ⟨hn ▸ le_seq_of_le _ _ _⟩
   obtain ⟨R, R1Impl, R2Impl, SubmoduleEvalCondition⟩ := natAbsLeMul_3 hf hd cf hn
   obtain ⟨c, _, hc₀⟩ : MulIdentityMvPolynomialCondition (sAImpl b) 9 fun U => n.factorial * (U + 2 * r) ^ n := MvPolynomialMulIdentityCondition.ex (by
     repeat' with_reducible first
-      | exact MvPolynomialMulIdentityCondition.const (subgroupEquivEval _ _ _) | exact MvPolynomialMulIdentityCondition.idImpl | apply MvPolynomialMulIdentityCondition.add | apply MvPolynomialMulIdentityCondition.mul | refine MvPolynomialMulIdentityCondition.pow ?_ (subgroupEquivEval _ _ _))
+      | exact MvPolynomialMulIdentityCondition.const (le_seq_of_le _ _ _) | exact MvPolynomialMulIdentityCondition.idImpl | apply MvPolynomialMulIdentityCondition.add | apply MvPolynomialMulIdentityCondition.mul | refine MvPolynomialMulIdentityCondition.pow ?_ (le_seq_of_le _ _ _))
   have hc := fun U h u e => (R2Impl U h e).trans (hc₀ U u)
   obtain ⟨T, _, hT⟩ : ∃ T : ℕ, mulIdentity (sAImpl b) T 9 ∧ ∀ h : ℤ, T ≤ h.natAbs → R.eval h ≠ 0 ∧ f.divX.eval h ≠ 0 :=
-    ⟨n * (2 * r) + r + 2, ⟨subgroupEquivEval _ _ _⟩, fun h e => ⟨fun z => by have := SubmoduleEvalCondition h z; omega, fun z => by
+    ⟨n * (2 * r) + r + 2, ⟨le_seq_of_le _ _ _⟩, fun h e => ⟨fun z => by have := SubmoduleEvalCondition h z; omega, fun z => by
       have := (PureShimuraBounds.K.ForAllDataInProof.denIsIntegral r _ (PureShimuraBounds.K.P.algebraMapIff_2 (Int.castRingHom ℂ) (z := h) ⟨f.divX, fun e => hd.ne' (by
         rw [divX_eq_zero_iff.1 e, natDegree_C]), natDegree_divX_le.trans dg, fun i => coeff_divX (p := f) ▸ cf _,
           (congrFun (coe_aeval_eq_eval h) _).trans z⟩)).1
@@ -27,7 +27,7 @@ theorem leTransMulIdentity : PureShimuraBounds.submoduleInProof_11.MvPolynomialC
       omega⟩⟩
   obtain ⟨c', lc, hc'⟩ : MulIdentityMvPolynomialCondition (sAImpl b) 30 fun Z => (T * (4 * Z) + 2) ^ (c * 4) + ((f.coeff 0).natAbs + T + 1) + T * (4 * Z) := MvPolynomialMulIdentityCondition.ex (by
     repeat' with_reducible first
-      | exact MvPolynomialMulIdentityCondition.const (subgroupEquivEval _ _ _) | exact MvPolynomialMulIdentityCondition.idImpl | apply MvPolynomialMulIdentityCondition.add | apply MvPolynomialMulIdentityCondition.mul | refine MvPolynomialMulIdentityCondition.pow ?_ (subgroupEquivEval _ _ _))
+      | exact MvPolynomialMulIdentityCondition.const (le_seq_of_le _ _ _) | exact MvPolynomialMulIdentityCondition.idImpl | apply MvPolynomialMulIdentityCondition.add | apply MvPolynomialMulIdentityCondition.mul | refine MvPolynomialMulIdentityCondition.pow ?_ (le_seq_of_le _ _ _))
   refine ⟨c', lc.le, fun Z N hZImpl inlInr_2 hN => by_contra fun H => ?_⟩
   specialize hc (T * (4 * Z) + 2)
   specialize hc' Z hZImpl
@@ -105,7 +105,7 @@ end PureShimura.H.FactorizationProdApplyDivXEqZeroTheory
 namespace PureShimura.HeckeWronskians.DvdOfMulRightDvdExistsConsOfLengthTheory
 open Matrix PureShimura.N PureShimura.N.LeOrderSmulMonomialOneEqTheory SiegelModularVarieties.IntegralClosureBounds PureShimuraBounds.submoduleInProof_11.matrixInProof_59
 open Finsupp (degree single)
-open PureShimuraBounds.K (mulIdentity subgroupEquivEval sAImpl)
+open PureShimuraBounds.K (mulIdentity le_seq_of_le sAImpl)
 theorem submoduleInProof_474 : PureShimuraBounds.submoduleInProof_11.ElimCardSubCondition := fun r k N j b l => by
   have : mulIdentity (sAImpl b) N 0 := ⟨le_of_add_le_left l⟩
   have : mulIdentity (sAImpl b) j 0 := ⟨le_of_add_le_right l⟩
@@ -113,7 +113,7 @@ theorem submoduleInProof_474 : PureShimuraBounds.submoduleInProof_11.ElimCardSub
     (2 * X + X + (N + 1).factorial) * (1 + (((((1 + 1) * N + 1) * j + (1 + 2 * X) + 1) * (N + 1) + 1) +
     ((1 + 1) * (N + 1) + 1 + 1) * (j - 1) + 1)) := MvPolynomialMulIdentityCondition.ex (by
     repeat' with_reducible first
-      | exact MvPolynomialMulIdentityCondition.const (subgroupEquivEval _ _ _) | exact MvPolynomialMulIdentityCondition.idImpl | apply MvPolynomialMulIdentityCondition.add | apply MvPolynomialMulIdentityCondition.mul | refine MvPolynomialMulIdentityCondition.pow ?_ (nb _ _ _))
+      | exact MvPolynomialMulIdentityCondition.const (le_seq_of_le _ _ _) | exact MvPolynomialMulIdentityCondition.idImpl | apply MvPolynomialMulIdentityCondition.add | apply MvPolynomialMulIdentityCondition.mul | refine MvPolynomialMulIdentityCondition.pow ?_ (nb _ _ _))
   refine ⟨c, lc.le, fun A _ _ R κ ι φ ψ T z M H h1 h2 => ?_⟩
   have m1 : M + 1 ≤ M + H + 2 ∧ H ≤ M + H + 2 ∧ 2 ≤ M + H + 2 := by omega
   generalize M + H + 2 = X at m1

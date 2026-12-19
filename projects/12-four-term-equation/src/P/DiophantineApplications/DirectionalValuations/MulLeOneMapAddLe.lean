@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.FourTermEighthPowers
 
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs IntermediateField
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs IntermediateField
 
 namespace mulLeOne_8
 
@@ -18,7 +18,7 @@ theorem algebraMapEqOne_2 {u : Valuation F Γ} (hu : PlaceImpl K u) {c : K} (hc 
   have ho := hu.2 c
   obtain ⟨g, hg⟩ := WithZero.ne_zero_iff_exists.mp h0
   rw [← hg] at hl ho ⊢
-  simp only [logLeNatAbs, primrecSucc, WithZero.coe_ne_zero, dite_false, WithZero.unzero_coe] at hl ho
+  simp only [logSize, ord, WithZero.coe_ne_zero, dite_false, WithZero.unzero_coe] at hl ho
   rw [← WithZero.coe_one, WithZero.coe_inj]
   have h2 : ofLex (Multiplicative.toAdd g) = 0 := Prod.ext hl (by simpa using ho)
   have h3 : Multiplicative.toAdd g = 0 := by simpa using congrArg toLex h2
@@ -119,17 +119,17 @@ theorem powBoundInProof_1172 {u : Valuation F Γ} (hu : PlaceImpl K u) (hreg : �
   obtain ⟨y', rfl⟩ : ∃ y', y = z * y' := ⟨y / z, by field_simp⟩
   have hx1 : u x' ≤ 1 := aLeOne_2 hDistLeO (by rw [← map_mul]; exact hxz)
   have hy1 : u y' ≤ 1 := aLeOne_2 hDistLeO (by rw [← map_mul]; exact hyz)
-  have maxWronskianRatio : existsMatrixTrace D γ (z * x') (z * y') z = existsMatrixTrace D γ x' y' 1 / z ^ 5 := by
+  have epImpl : existsMatrixTrace D γ (z * x') (z * y') z = existsMatrixTrace D γ x' y' 1 / z ^ 5 := by
     rw [← mulEqPow_84 D γ hz, mul_one]
   have hp := lamBound_34 D hu hreg hγ hx1 hy1
   have e5 : ∀ a c : F, a / z ^ 5 * (z * c) ^ 5 = a * c ^ 5 := by
     intro a c; rw [mul_pow]; field_simp
   refine ⟨?_, ?_, ?_⟩
-  · rw [maxWronskianRatio, e5, map_mul, map_pow]
+  · rw [epImpl, e5, map_mul, map_pow]
     exact mul_le_one' hp (pow_le_one' hx1 _)
-  · rw [maxWronskianRatio, e5, map_mul, map_pow]
+  · rw [epImpl, e5, map_mul, map_pow]
     exact mul_le_one' hp (pow_le_one' hy1 _)
-  · rw [maxWronskianRatio, div_mul_cancel₀ _ (pow_ne_zero _ hz)]
+  · rw [epImpl, div_mul_cancel₀ _ (pow_ne_zero _ hz)]
     exact hp
 
 theorem powBoundInProof_1249 [CharZero K] {u : Valuation F Γ} (hu : PlaceImpl K u)
@@ -288,15 +288,15 @@ theorem powIdentity_628 (x y z : F) : instValuationSubringMax D x y z =
       y ^ 2 * (pairEqBase D z * pairEqInt D x) + z ^ 2 * (pairEqBase D x * pairEqInt D y) + -(z ^ 2 * (pairEqBase D y * pairEqInt D x)) := by
   unfold instValuationSubringMax; ring
 
-theorem addLeM (u : Valuation F Γ) {M : Γ} (t1 t2 t3Impl univPiFinset ltOfLeOfNeSubAddCancel powBoundInProof_10 : F) (h1 : u t1 ≤ M)
-    (h2 : u t2 ≤ M) (h3 : u t3Impl ≤ M) (h4 : u univPiFinset ≤ M) (h5 : u ltOfLeOfNeSubAddCancel ≤ M) (h6Impl : u powBoundInProof_10 ≤ M) :
-    u (t1 + -t2 + -t3Impl + univPiFinset + ltOfLeOfNeSubAddCancel + -powBoundInProof_10) ≤ M := by
+theorem addLeM (u : Valuation F Γ) {M : Γ} (t1 t2 t3Impl univPiFinset argumentInProof_482 powBoundInProof_10 : F) (h1 : u t1 ≤ M)
+    (h2 : u t2 ≤ M) (h3 : u t3Impl ≤ M) (h4 : u univPiFinset ≤ M) (h5 : u argumentInProof_482 ≤ M) (h6Impl : u powBoundInProof_10 ≤ M) :
+    u (t1 + -t2 + -t3Impl + univPiFinset + argumentInProof_482 + -powBoundInProof_10) ≤ M := by
   rw [← Valuation.map_neg u t2, ← Valuation.map_neg u t3Impl, ← Valuation.map_neg u powBoundInProof_10] at *
   exact u.map_add_le (u.map_add_le (u.map_add_le (u.map_add_le (u.map_add_le h1 h2) h3) h4) h5) h6Impl
 
-theorem addLtM_3 (u : Valuation F Γ) {M : Γ} (t1 t2 t3Impl univPiFinset ltOfLeOfNeSubAddCancel powBoundInProof_10 : F) (h1 : u t1 < M)
-    (h2 : u t2 < M) (h3 : u t3Impl < M) (h4 : u univPiFinset < M) (h5 : u ltOfLeOfNeSubAddCancel < M) (h6Impl : u powBoundInProof_10 < M) :
-    u (t1 + -t2 + -t3Impl + univPiFinset + ltOfLeOfNeSubAddCancel + -powBoundInProof_10) < M := by
+theorem addLtM_3 (u : Valuation F Γ) {M : Γ} (t1 t2 t3Impl univPiFinset argumentInProof_482 powBoundInProof_10 : F) (h1 : u t1 < M)
+    (h2 : u t2 < M) (h3 : u t3Impl < M) (h4 : u univPiFinset < M) (h5 : u argumentInProof_482 < M) (h6Impl : u powBoundInProof_10 < M) :
+    u (t1 + -t2 + -t3Impl + univPiFinset + argumentInProof_482 + -powBoundInProof_10) < M := by
   rw [← Valuation.map_neg u t2, ← Valuation.map_neg u t3Impl, ← Valuation.map_neg u powBoundInProof_10] at *
   exact u.map_add_lt (u.map_add_lt (u.map_add_lt (u.map_add_lt (u.map_add_lt h1 h2) h3) h4) h5) h6Impl
 

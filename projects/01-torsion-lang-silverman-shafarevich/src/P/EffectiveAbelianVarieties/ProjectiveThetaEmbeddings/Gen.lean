@@ -2,7 +2,7 @@ import P.EffectiveAbelianVarieties.ProjectiveThetaEmbeddings.ToOverIsMonHom
 import P.EffectiveAbelianVarieties.ProjectiveThetaEmbeddings.IntegrableGtNorm
 set_option autoImplicit false
 
-open CategoryTheory CanonicalHeights.P.GeneralPositionImpl
+open CategoryTheory CanonicalHeights.P.LatticeTorsion
 
 theorem CanonicalHeights.P.gen (isTranscendenceBasisEqTrdeg : CanonicalHeights.ElimInrInjectiveCondition) (hul : CanonicalHeights.AddSubgroupSubmoduleCondition_2) (constantCoeffEqAdd : CanonicalHeights.GeneralTypeIsAlgebraicCondition) (mvPolynomialInProof_127 : CanonicalHeights.ToOverIsMonHomCondition) : CanonicalHeights.SubfieldSubringCondition := by
   intro K _ A m c s S ⟨n₀, n0, den⟩ p n pp existsIsUnitFactorial_2 P hP

@@ -59,9 +59,9 @@ theorem cIdentity_77 (b : FieldPointAbsoluteValueStrictData L t) {c c' : L} (h :
     exact lt_of_le_of_lt (b.1.map_sub _ _) (max_lt h h')
   exact absurd e this.ne
 
-theorem existsCardAlgebraMap (hB : ElimInrCondition L t) (aevalEqZero : BothOffVData L t) {p : FieldPointAbsoluteValueStrictData L t → Prop} (hp : CharZeroIsHomogeneousCondition p) (J : ℕ) :
+theorem existsCardAlgebraMap (hB : ElimInrCondition L t) (argumentInProof_447 : BothOffVData L t) {p : FieldPointAbsoluteValueStrictData L t → Prop} (hp : CharZeroIsHomogeneousCondition p) (J : ℕ) :
     ∃ T : Finset L, T.card = J ∧ ∀ c ∈ T, ∀ b : FieldPointAbsoluteValueStrictData L t, b.1 (t - algebraMap L Ω c) < 1 → p b := by
-  obtain ⟨s, hs⟩ := aevalEqZero.finite GenElimCondition.numberFieldEqOne p hp
+  obtain ⟨s, hs⟩ := argumentInProof_447.finite GenElimCondition.numberFieldEqOne p hp
   have hfin : {c : L | ∃ b' ∈ s, b'.1 (t - algebraMap L Ω c) < 1}.Finite := by
     have h1 : (⋃ b' ∈ (s : Set (FieldPointAbsoluteValueStrictData L t)), {c : L | b'.1 (t - algebraMap L Ω c) < 1}).Finite :=
       s.finite_toSet.biUnion fun b' _ => Set.Subsingleton.finite fun c hc c' hc' => cIdentity_77 b' hc hc'
@@ -175,11 +175,11 @@ theorem normLeRange {b : Valuation Ω ℝ≥0} {π u : Ω} {q : ℚ} (hq0Impl : 
     rw [← valueEqZero_15]
     exact (iffUnfoldNegLeNegIff_2 one_pos hZeroLtIffIdentity_2).2 h.le
   have hResDistinct : (q : ℝ) ≤ 1 := by exact_mod_cast hq1Impl
-  have hConstantCoeffEqZero_2 : (0 : ℝ) ≤ q := by exact_mod_cast hq0Impl
+  have argumentInProof_408 : (0 : ℝ) ≤ q := by exact_mod_cast hq0Impl
   constructor
   · refine (iffUnfoldNegLeNegIff_2 one_pos pu).1 ?_
     rw [valueEqZero_15, e]
-    exact mul_nonneg hConstantCoeffEqZero_2 analyticAtInProof
+    exact mul_nonneg argumentInProof_408 analyticAtInProof
   · refine (iffUnfoldNegLeNegIff_2 pu hZeroLtIffIdentity_2).1 ?_
     rw [e]
     exact mul_le_of_le_one_left analyticAtInProof hResDistinct
@@ -220,9 +220,9 @@ open RangeBoundTopCondition_4
 
 theorem groundCondition_6 : GroundCondition := by
   intro k prodEqZero hTypeInProof_8 L Ω _ _ _ t hB r ν hν κ ε hκ hε
-  have aevalEqZero := k.meanInProof hB
-  have hI := aevalEqZero.vInProof
-  have hA := aevalEqZero.both
+  have argumentInProof_447 := k.meanInProof hB
+  have hI := argumentInProof_447.vInProof
+  have hA := argumentInProof_447.both
   obtain ⟨s, hs⟩ : ∃ s : Fin r → ℝ, ∀ i, s i = polynomialIdentity_2 (Ω := Ω) ν (1 : Matrix (Fin r) (Fin r) Ω) i :=
     ⟨_, fun _ => rfl⟩
   have hValueNonneg : 0 < ε / (r + 1) := by positivity
@@ -233,10 +233,10 @@ theorem groundCondition_6 : GroundCondition := by
     push_cast
     linarith [Nat.le_ceil (∑ j, |s j|)]
   choose q hq0Impl hq1Impl hMulEqLeCeil_2 hExistsLeastOfBdd using fun i => maxNonneg_9 (s i) (ε / (r + 1)) J hValueNonneg (hJImpl i)
-  obtain ⟨T, hIdealIdentity, hT⟩ := existsCardAlgebraMap hB aevalEqZero (matrixGt_79 k hB hν κ) J
-  have hValueNeZero : idealMvPolynomial_11 t T ≠ 0 := valueNeZero_530 hB T
+  obtain ⟨T, hIdealIdentity, hT⟩ := existsCardAlgebraMap hB argumentInProof_447 (matrixGt_79 k hB hν κ) J
+  have argumentInProof_428 : idealMvPolynomial_11 t T ≠ 0 := valueNeZero_530 hB T
   choose u hu using fun i => sIdentity_4 hB (idealMvPolynomial_11 t T) (q i)
-  have hu0 : ∀ i, u i ≠ 0 := fun i => uNeZero_5 hValueNeZero (hu i)
+  have hu0 : ∀ i, u i ≠ 0 := fun i => uNeZero_5 argumentInProof_428 (hu i)
   have hmodImpl : ∀ b : FieldPointAbsoluteValueStrictData L t, b.1 (idealMvPolynomial_11 t T) < 1 →
       (UnivSupCondition b.1 (ν b) (1 : Matrix (Fin r) (Fin r) Ω) ∧ ∀ i, b.1 (κ i) ≤ 1) ∧
         ∃ c ∈ T, b.1 (t - algebraMap L Ω c) < 1 ∧ b.1 (idealMvPolynomial_11 t T) = b.1 (t - algebraMap L Ω c) := by
@@ -251,11 +251,11 @@ theorem groundCondition_6 : GroundCondition := by
       rw [univSupEqUniv h, appendInProof_8]
       refine Finset.sup_mono_fun fun i _ => ?_
       rw [map_mul]
-      exact mul_le_of_le_one_left (by positivity) (normLeRange (hq0Impl i) (hq1Impl i) hValueNeZero (hu i) h).1
+      exact mul_le_of_le_one_left (by positivity) (normLeRange (hq0Impl i) (hq1Impl i) argumentInProof_428 (hu i) h).1
     · rw [univSupIdentity_10 h]
   have gam_3 : SubmoduleSpanCondition_2 (univSup_9 ν (idealMvPolynomial_11 t T) u) (⊤ : Submodule Ω (Fin r → Ω)) := by
     obtain ⟨hl, N, r', e, constantZeroNumberField, hreImpl, hae⟩ := hν
-    obtain ⟨N', hNN, hA', -⟩ := aevalEqZero.level N
+    obtain ⟨N', hNN, hA', -⟩ := argumentInProof_447.level N
       (insert (idealMvPolynomial_11 t T) ((Finset.univ.image fun p : Fin r' × Fin r => e p.1 p.2) ∪ Finset.univ.image u))
     have fix : ∀ (γ : Ω ≃ₐ[N'.1] Ω) (x : Ω), x ∈ N'.1 → γ x = x := fun γ x hx => γ.commutes ⟨x, hx⟩
     refine ⟨fun b => ?_, N', r', e, constantZeroNumberField, ?_, ?_⟩
@@ -278,11 +278,11 @@ theorem groundCondition_6 : GroundCondition := by
         rw [algebraMapInProof_147, map_mul, primeInProof, key]
       · rw [univSupIdentity_10 h, univSupIdentity_10 (by rwa [hb])]
         exact hreImpl (finitePlaceLeInfinitePlace hNN γ) b b' algebraMapInProof_147 a
-    · obtain ⟨a, ha, hp⟩ := hA _ _ hae (⟨idealMvPolynomial_11 t T, hValueNeZero, fun b hb => hb⟩ : CharZeroIsHomogeneousCondition fun b : FieldPointAbsoluteValueStrictData L t => b.1 (idealMvPolynomial_11 t T) = 1)
+    · obtain ⟨a, ha, hp⟩ := hA _ _ hae (⟨idealMvPolynomial_11 t T, argumentInProof_428, fun b hb => hb⟩ : CharZeroIsHomogeneousCondition fun b : FieldPointAbsoluteValueStrictData L t => b.1 (idealMvPolynomial_11 t T) = 1)
       refine ⟨a, ha, fun b hb => (hp b hb).1.congr fun v _ => (univSupIdentity_10 ?_ v).symm⟩
       rw [(hp b hb).2]
       exact lt_irrefl 1
-  have differentiableOnEqExp : AlgebraMapCondition_13 (univSup_9 ν (idealMvPolynomial_11 t T) u) κ := by
+  have argumentInProof_397 : AlgebraMapCondition_13 (univSup_9 ν (idealMvPolynomial_11 t T) u) κ := by
     obtain ⟨Z, hZImpl⟩ := hκ
     refine ⟨Z ∪ T, fun b => ?_⟩
     by_cases h : b.1 (idealMvPolynomial_11 t T) < 1
@@ -291,7 +291,7 @@ theorem groundCondition_6 : GroundCondition := by
       rw [univSupEqUniv h, Finset.sup_le_iff] at hvImpl
       rw [dotProduct, Finset.sum_mul]
       refine Valuation.map_sum_le _ fun i _ => ?_
-      have h2 := (normLeRange (hq0Impl i) (hq1Impl i) hValueNeZero (hu i) h).2
+      have h2 := (normLeRange (hq0Impl i) (hq1Impl i) argumentInProof_428 (hu i) h).2
       have hviImpl := hvImpl i (Finset.mem_univ i)
       rw [map_mul] at hviImpl
       rw [map_mul, map_mul, ← he]
@@ -321,17 +321,17 @@ theorem groundCondition_6 : GroundCondition := by
         (univGt_17 b.1 hu0).congr fun v _ => (univSupEqUniv h v).symm⟩
     · simp only [m₁, h, ite_false]
       exact ⟨(hm b).1, (hm b).2.congr fun v _ => (univSupIdentity_10 h v).symm⟩
-  have existsCastSubmatrix := prodEqZero.redInProof_3 L Ω t hB
-  have hP := aevalEqZero.product (idealMvPolynomial_11 t T) hValueNeZero
+  have argumentInProof_466 := prodEqZero.redInProof_3 L Ω t hB
+  have hP := argumentInProof_447.product (idealMvPolynomial_11 t T) argumentInProof_428
   let φ : FieldPointAbsoluteValueStrictData L t → ℝ := fun b => logLeNatAbs (b.1 (idealMvPolynomial_11 t T)) - T.card * logLeNatAbs (max 1 (b.1 t))
-  have hasCompactSupportInProof_6 : SubmoduleColIdentityCondition φ := SubmoduleColIdentityCondition.map₂ hA (fun x y => x - T.card * y) (by simp) hP.1 existsCastSubmatrix.1
+  have hasCompactSupportInProof_6 : SubmoduleColIdentityCondition φ := SubmoduleColIdentityCondition.map₂ hA (fun x y => x - T.card * y) (by simp) hP.1 argumentInProof_466.1
   have measurableInProof_43 : eNNRealLeBall φ = J := by
     have hs2Impl : SubmoduleColIdentityCondition ((T.card : ℝ) • fun b : FieldPointAbsoluteValueStrictData L t => logLeNatAbs (max 1 (b.1 t))) :=
-      SubmoduleColIdentityCondition.map₂ hA (fun x _ => T.card * x) (by simp) existsCastSubmatrix.1 existsCastSubmatrix.1
+      SubmoduleColIdentityCondition.map₂ hA (fun x _ => T.card * x) (by simp) argumentInProof_466.1 argumentInProof_466.1
     have e1 : φ = (fun b => logLeNatAbs (b.1 (idealMvPolynomial_11 t T))) - (T.card : ℝ) • (fun b : FieldPointAbsoluteValueStrictData L t => logLeNatAbs (max 1 (b.1 t))) := by
       funext b
       simp [φ]
-    rw [e1, hI.intermediateFieldGt hA hP.1 hs2Impl, hI.smul _ _ existsCastSubmatrix.1, hP.2, existsCastSubmatrix.2.1, hIdealIdentity]
+    rw [e1, hI.intermediateFieldGt hA hP.1 hs2Impl, hI.smul _ _ argumentInProof_466.1, hP.2, argumentInProof_466.2.1, hIdealIdentity]
     ring
   have hstepImpl : ∀ i, polynomialIdentity_2 (Ω := Ω) (univSup_9 ν (idealMvPolynomial_11 t T) u) (1 : Matrix (Fin r) (Fin r) Ω) i = s i + q i * J := by
     intro i
@@ -349,7 +349,7 @@ theorem groundCondition_6 : GroundCondition := by
       · simp only [h, ite_false]
         ring
     rw [← hm1, hptImpl, hI.add _ _ hs0 hqs, hI.smul _ _ hasCompactSupportInProof_6, hm0, measurableInProof_43, hs]
-  refine ⟨univSup_9 ν (idealMvPolynomial_11 t T) u, gam_3, hle, differentiableOnEqExp, fun i => ?_, ?_⟩
+  refine ⟨univSup_9 ν (idealMvPolynomial_11 t T) u, gam_3, hle, argumentInProof_397, fun i => ?_, ?_⟩
   · rw [hstepImpl i]
     exact hMulEqLeCeil_2 i
   · rw [← hsum']

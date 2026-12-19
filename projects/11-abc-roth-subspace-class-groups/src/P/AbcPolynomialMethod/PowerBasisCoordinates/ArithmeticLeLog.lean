@@ -112,12 +112,12 @@ theorem arithmeticLeLog_2 (F : Type) [Field F] [NumberField F] (d : ℕ) (θ : �
   have hP : 0 < (d : ℝ) ^ d * (H ^ d) ^ d := by
     have : 0 < H := by linarith
     positivity
-  have differentiableOnEqExp : Real.log (d * ((d : ℝ) ^ d * (H ^ d) ^ d) * (C * X)) =
+  have argumentInProof_397 : Real.log (d * ((d : ℝ) ^ d * (H ^ d) ^ d) * (C * X)) =
       Real.log d + (d * Real.log d + d * (d * Real.log H)) + (Real.log C + Real.log X) := by
     rw [Real.log_mul (by positivity) (by nlinarith), Real.log_mul hd0Impl.ne' hP.ne',
       Real.log_mul (by positivity) (by positivity), Real.log_mul (by linarith) (by linarith),
       Real.log_pow, Real.log_pow, Real.log_pow]
-  have hLogEqLogNatCastNonneg := (Real.log_le_log (by positivity) hbound).trans_eq differentiableOnEqExp
+  have hLogEqLogNatCastNonneg := (Real.log_le_log (by positivity) hbound).trans_eq argumentInProof_397
   have hLogEqBy : Real.log d ≤ d := (Real.log_le_sub_one_of_pos hd0Impl).trans (by linarith)
   have t1 : (d : ℝ) * Real.log d ≤ d * d := mul_le_mul_of_nonneg_left hLogEqBy hd0Impl.le
   have t2 : (d : ℝ) * (d * Real.log H) ≤ d * (d * (2 * (d + 1) * Arithmetic.modularFormCard.logDiscr F)) := by gcongr

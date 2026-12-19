@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.TowerConstants
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.DigitLevelRules
 import P.Framework.PointHyperplaneModels.ProjectiveLineConfigurations.TendstoNhdsUniqueHEGt
 
 @[expose] public section
@@ -104,7 +104,7 @@ theorem mulIdentity_104 [Fintype Γ] {k : ℕ} {c : Fin k → ℤ}
     (hE : IsUniformLocal E) (hi : Indep E Z) {y : Fin k → W.M.F} (hy : ∀ v, IsFixedByStabilizer Z (y v)) (α : ℝ≥0) (s : ℤ) :
     hZImpl p c (fun v => α • entropyFiltration W E ⊞₂ y v) s = ((k : ℝ≥0) * α) • entropyFiltration W E ⊞₂ hZImpl p c y s := by
   obtain ⟨B, hB, hBZ⟩ := IsUniformLocal.rangeIdentity hE hi
-  have hk : ∀ v, L2Filtration.PairingsCancelOnSteps (B.top W) (B.existsCharZeroIsAlgClosed W) (y v) := fun v => FamElimInrDepNilData.lamInProof_4 ((hy v).existsMvPolynomialAeval hBZ)
+  have hk : ∀ v, L2Filtration.PairingsCancelOnSteps (B.top W) (B.smulNegCoordinateFiltration W) (y v) := fun v => RenamedBlock.lamInProof_4 ((hy v).existsMvPolynomialAeval hBZ)
   have hswap : (fun v => α • entropyFiltration W E ⊞₂ y v) = fun v => y v ⊞₂ α • B.top W :=
     funext fun v => by rw [hB.top, boxMidIdentityEq]
   rw [hswap, boxMidIdentityEq _ (hZImpl p c y s), ← hB.top]; exact mulIdentity_245 p hc B.topInProof hk α s

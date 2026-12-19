@@ -76,8 +76,8 @@ theorem reducePos_2 (cmp : Comparable) (split : SplittingProperties) : PsiOfOne 
   have e : P.degree = n - 1 := by
     obtain ⟨E, _, _, _, σ, -⟩ := hvImpl
     exact ((split F P E).1 _ σ).symm
-  obtain ⟨w, hw, isOpenMemTarget⟩ := all F P gen e
-  have := abs_le.1 isOpenMemTarget
+  obtain ⟨w, hw, argumentInProof_479⟩ := all F P gen e
+  have := abs_le.1 argumentInProof_479
   exact abs_le.2 ⟨by linarith [h₂ F P v w gen hvImpl hw, le_max_right c₁ c₂],
     by linarith [h₁ F P w v gen hw hvImpl, le_max_left c₁ c₂]⟩
 

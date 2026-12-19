@@ -8,7 +8,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits ArithmeticPro
 theorem hzCastNonneg : ErrPrimesCondition := by
   intro A d n W j z hz hz'
   have hB := W.containsSpecialLinearLog
-  have memComplSingletonIff : (20 : ℝ) ≤ W.t := by
+  have argumentInProof_436 : (20 : ℝ) ≤ W.t := by
     have := hB.hLe_6.2.1
     have : (0 : ℝ) ≤ n := Nat.cast_nonneg n
     linarith
@@ -32,7 +32,7 @@ theorem powLeJ_2 {t J : ℝ} {b : ℕ} (ht : 20 ≤ t) (hpb : t ^ (10 * (b + 30)
 
 theorem powNonneg_6 {t : ℝ} {b : ℕ} {Λ : Finset ℝ} (ht : 0 ≤ t) (hη : 0 < subringMembership t ∧ subringMembership t < 1 / 4)
     (hmem : ∀ l ∈ Λ, 0 < l ∧ ResidueGeometry.hiEnd (subringMembership t) l ≤ t ^ b) (hcard : (Λ.card : ℝ) ≤ 2 * t ^ 2) :
-    0 ≤ zilberPinkHeightsIdentity t Λ ∧ zilberPinkHeightsIdentity t Λ ≤ 2 * t ^ 2 * t ^ (2 * b) := by
+    0 ≤ windowSecondMoment t Λ ∧ windowSecondMoment t Λ ≤ 2 * t ^ 2 * t ^ (2 * b) := by
   obtain ⟨hValueNonneg_21, hOneBound_22⟩ := hη
   have hlo : ∀ l ∈ Λ, 0 ≤ ResidueGeometry.lo (subringMembership t) l ∧ ResidueGeometry.lo (subringMembership t) l ≤ t ^ b := by
     intro l hl
@@ -52,7 +52,7 @@ theorem powNonneg_6 {t : ℝ} {b : ℕ} {Λ : Finset ℝ} (ht : 0 ≤ t) (hη : 
     have := Real.log_le_sub_one_of_pos (by linarith : (0 : ℝ) < (1 + subringMembership t / 2) / (1 - subringMembership t / 4))
     linarith
   refine ⟨Finset.sum_nonneg fun l _ => mul_nonneg (sq_nonneg _) hWLeD.1, ?_⟩
-  calc zilberPinkHeightsIdentity t Λ ≤ Λ.card • (t ^ b) ^ 2 := Finset.sum_le_card_nsmul _ _ _ fun l hl =>
+  calc windowSecondMoment t Λ ≤ Λ.card • (t ^ b) ^ 2 := Finset.sum_le_card_nsmul _ _ _ fun l hl =>
         (mul_le_of_le_one_right (sq_nonneg _) hWLeD.2).trans (pow_le_pow_left₀ (hlo l hl).1 (hlo l hl).2 2)
     _ = (Λ.card : ℝ) * (t ^ b) ^ 2 := nsmul_eq_mul _ _
     _ ≤ 2 * t ^ 2 * (t ^ b) ^ 2 := mul_le_mul_of_nonneg_right hcard (by positivity)
@@ -108,7 +108,7 @@ theorem cLePow {c J : ℝ} (hJImpl : 0 < J) (h : c * (J⁻¹ ^ 2 * (1 / 2)) ≤ 
   calc _ ≤ J ^ 2 * (2 * J ^ 2) := mul_le_mul_of_nonneg_right h (by positivity)
     _ = 2 * J ^ 4 := by ring
 
-theorem expLePow_7 {J t z : ℝ} {n p : ℕ} (hJImpl : 20 ≤ J) (differentiableOnEqExp : Real.log J ≤ t) (ht : 11 * (n : ℝ) + 20 ≤ t)
+theorem expLePow_7 {J t z : ℝ} {n p : ℕ} (hJImpl : 20 ≤ J) (argumentInProof_397 : Real.log J ≤ t) (ht : 11 * (n : ℝ) + 20 ≤ t)
     (hz : t ^ 2 ≤ z) (hp : (p : ℝ) ≤ 2 * J ^ 10) :
     2 * (((p ^ n : ℕ)) : ℝ) / Real.exp z ≤ J⁻¹ ^ 4 := by
   have hJ0Impl : 0 < J := by linarith
@@ -132,7 +132,7 @@ theorem expLePow_7 {J t z : ℝ} {n p : ℕ} (hJImpl : 20 ≤ J) (differentiable
           rw [Real.exp_le_exp]
           push_cast
           have : (11 * (n : ℝ) + 5) * Real.log J ≤ t * t :=
-            mul_le_mul (by linarith) differentiableOnEqExp (Real.log_nonneg (by linarith)) (by linarith)
+            mul_le_mul (by linarith) argumentInProof_397 (Real.log_nonneg (by linarith)) (by linarith)
           nlinarith
   rw [div_le_iff₀ (Real.exp_pos z)]
   calc 2 * (((p ^ n : ℕ)) : ℝ) = J⁻¹ ^ 4 * (2 * (((p ^ n : ℕ)) : ℝ) * J ^ 4) := by
@@ -170,7 +170,7 @@ theorem hzErr : ErrCondition := by
   have hLogIdentity_12 : (20 : ℝ) ≤ W.t := by linarith [hB.hLe_6.2.1]
   have hJ0Impl : 0 < W.J := by linarith [hB.powBoundInProof_9]
   have hz0Impl : 0 ≤ z := by nlinarith
-  have hκ : 0 ≤ zilberPinkHeightsIdentity W.t W.Λ ∧ zilberPinkHeightsIdentity W.t W.Λ ≤ 2 * W.t ^ 2 * W.t ^ (2 * W.b) :=
+  have hκ : 0 ≤ windowSecondMoment W.t W.Λ ∧ windowSecondMoment W.t W.Λ ≤ 2 * W.t ^ 2 * W.t ^ (2 * W.b) :=
     powNonneg_6 (by linarith) (valueNonneg_19 W.logInProof_11.largeImpl) W.logInProof_11.mem W.logInProof_11.card
   have hj : ((j : ℕ) : ℝ) + 1 ≤ W.t := by
     have : ((j : ℕ) : ℝ) + 1 ≤ n := by exact_mod_cast Nat.succ_le_of_lt j.isLt

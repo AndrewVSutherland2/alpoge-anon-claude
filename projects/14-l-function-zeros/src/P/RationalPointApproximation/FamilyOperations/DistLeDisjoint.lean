@@ -1,6 +1,6 @@
 module
 
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.ProductSubmodules
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
 public import P.Framework.PointHyperplaneModels.EmbeddingsAndLimits.MoveAct
 import P.Framework.GaussianModelRealization.PartitionPaths.EquivPerm
 

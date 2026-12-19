@@ -70,7 +70,7 @@ theorem totalDegreeEqAeval_2 {W Ω : Type} [CommRing W] [Field Ω] [IsAlgClosed 
       refine ⟨(hs f).1.2, ∑ j ∈ Finset.range p, t 1 ^ j * e (g j), sum_mem fun j _ => mul_mem (pow_mem
         (Subring.subset_closure (.inr ⟨1, rfl⟩)) j) (Subring.subset_closure (.inl ⟨_, rfl⟩)), ?_⟩
       have a := (hs _).2.2 hg
-      have c := (rangeLeNorm_3 hp (a := fun j => t 1 ^ j * e (g j)) (fun j => mulLeMax (derivIdealSheafIterate_pow_le (matrixInProof_26 1) j) (hs _).1.2) p).trans_lt nonnegativeLtOne
+      have c := (rangeLeNorm_3 hp (a := fun j => t 1 ^ j * e (g j)) (fun j => mulLeMax (norm_pow_le_one (matrixInProof_26 1) j) (hs _).1.2) p).trans_lt nonnegativeLtOne
       simp only [mul_pow, pow_right_comm (t 1) _ p, t1 0, t0] at c
       rw [evalEqOne] at a
       simp only [map_sub, map_sum, map_mul, map_pow] at a

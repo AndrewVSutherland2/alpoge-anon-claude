@@ -85,7 +85,7 @@ def AnalyticOnMatrixCondition (TrdegOverCondition : Set (Fin n → ℝ)) (d : �
     f (Matrix.of B * g) * g.det ^ k = f B) ∧
   (∀ γ ∈ Γ, ∀ J B, OfRealMatrixCondition L TrdegOverCondition d J B → f (γ.1.map (Int.cast : ℤ → ℂ) * Matrix.of B) = f B) ∧
   ∃ C : ℝ, ∀ J B, OfRealMatrixCondition L TrdegOverCondition d J B →
-    ‖f B‖ ^ 2 * ‖((Matrix.of B)ᴴ * isKillingDistinct L ℂ * Matrix.of B).det‖ ^ k ≤ C
+    ‖f B‖ ^ 2 * ‖((Matrix.of B)ᴴ * killingMatrix L ℂ * Matrix.of B).det‖ ^ k ≤ C
 
 theorem isFormIff {J₀ : Fin n → ℝ} {Γ : Subgroup (GL (Fin n) ℤ)} {k : ℕ} {f : FrameMatrix L J₀ → ℂ} :
     IsForm L J₀ Γ k f ↔ AnalyticOnMatrixCondition L (hermitianDomain L J₀) (complexDimension L J₀) Γ k f :=
@@ -124,9 +124,9 @@ theorem dimIdentity_27 : PureShimura.dim L J' = PureShimura.dim L J := by
   rw [monotoneIdentity_8 h1 h2]
 
 omit h2 in
-theorem unfoldEqInProof_20 : existsSurjectiveMapRingHom L J' = existsSurjectiveMapRingHom L J := by
+theorem unfoldEqInProof_20 : domain L J' = domain L J := by
   funext U
-  unfold existsSurjectiveMapRingHom
+  unfold domain
   rw [h1]
 
 omit h2 in
@@ -146,9 +146,9 @@ theorem unfoldEqInProof_4 : Optimal L J' = Optimal L J := by
   rw [closedConditionIdentity_5 h1 h2, unfoldDimIdentityEq h1 h2]
 
 omit h2 in
-theorem unfoldEqInProof_7 : ArithmeticActionCondition_2 L J' = ArithmeticActionCondition_2 L J := by
+theorem unfoldEqInProof_7 : IsAut L J' = IsAut L J := by
   funext γ
-  unfold ArithmeticActionCondition_2
+  unfold IsAut
   rw [h1]
 
 end
@@ -170,8 +170,8 @@ def MvPolynomialIsHomogeneousCondition_20 (TrdegOverCondition : Set (Fin n → �
         ∀ J B, OfRealMatrixCondition L TrdegOverCondition d J B → f B * eval (θ · B) Q = eval (θ · B) P) ∧
   0 ∉ rankInProof_3 L TrdegOverCondition d θ TrdegOverCondition ∧
   (∀ J ∈ TrdegOverCondition, ∀ J' ∈ TrdegOverCondition, rankInProof_3 L TrdegOverCondition d θ {J} = rankInProof_3 L TrdegOverCondition d θ {J'} → ∃ γ ∈ lv M, J' = arithmeticAction γ J) ∧
-  (∃ P : MvPolynomial Unit ℤ, P ≠ 0 ∧ PureShimuraBounds.TotalDegreeCondition R P ∧ aeval (fun _ => ζ) P = 0) ∧
-  ∃ 𝓔 𝓧 : Set (MvPolynomial (Option (Fin r)) ℤ), (∀ P ∈ 𝓔 ∪ 𝓧, PureShimuraBounds.TotalDegreeCondition R P) ∧ rankInProof_3 L TrdegOverCondition d θ TrdegOverCondition =
+  (∃ P : MvPolynomial Unit ℤ, P ≠ 0 ∧ PureShimuraBounds.SizeAtMost R P ∧ aeval (fun _ => ζ) P = 0) ∧
+  ∃ 𝓔 𝓧 : Set (MvPolynomial (Option (Fin r)) ℤ), (∀ P ∈ 𝓔 ∪ 𝓧, PureShimuraBounds.SizeAtMost R P) ∧ rankInProof_3 L TrdegOverCondition d θ TrdegOverCondition =
     {x | (∀ P ∈ 𝓔, aeval (fun o => o.elim ζ x) P = 0) ∧ ∃ P ∈ 𝓧, aeval (fun o => o.elim ζ x) P ≠ 0}
 
 theorem modelIffSubMembership_2 {J₀ : Fin n → ℝ} {r : ℕ} {θ : Fin r → FrameMatrix L J₀ → ℂ} {M R : ℕ} {ζ : ℂ} :
@@ -204,7 +204,7 @@ def SubgroupIntermediateFieldCondition (TrdegOverCondition : Set (Fin n → ℝ)
       NcardIsLeastCondition L TrdegOverCondition d (NcardUnivCondition Γ) (SubringMapsCondition Γ) (subMembershipSubalgebra Γ) (ContainsSpecialLinearIntermediate_2 Γ) θ K (C δ e * (D : ℝ) ^ (1 / (e : ℝ))) ((C δ 1 * D : ℝ) ^ κ) V
 
 theorem subMembershipIff_5 {J₀ : Fin n → ℝ} {r : ℕ} {θ : Fin r → FrameMatrix L J₀ → ℂ} {M : ℕ} {ζ : ℂ} {C : ℕ → ℕ → ℕ} {κ : ℕ} :
-    PureShimuraBounds.NumberFieldFinrankCondition_5 L J₀ θ M ζ C κ ↔ SubgroupIntermediateFieldCondition L (hermitianDomain L J₀) (complexDimension L J₀) (PureShimuraBounds.congruenceSubgroup L J₀) (Closed L J₀) (Optimal L J₀)
+    PureShimuraBounds.OptimalBoundsOverFGFields L J₀ θ M ζ C κ ↔ SubgroupIntermediateFieldCondition L (hermitianDomain L J₀) (complexDimension L J₀) (PureShimuraBounds.congruenceSubgroup L J₀) (Closed L J₀) (Optimal L J₀)
       (PureShimuraBounds.Comp L J₀) (Special L J₀) (PureShimuraBounds.ComplexityAtMost L J₀) θ M ζ C κ := Iff.rfl
 
 theorem existsRank {TrdegOverCondition existsRankNatAbs : Set (Fin n → ℝ)} {d d' : ℕ} {lv natAbsInProof_2 : ℕ → Subgroup (GL (Fin n) ℤ)}

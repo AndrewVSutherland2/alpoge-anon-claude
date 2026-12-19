@@ -93,7 +93,7 @@ structure BirationalData : Prop where
   arithmeticCondition_88 : ArithmeticCondition_358
   baseFieldInProof_3 : EtaleCoordinatesOrderCondition
   implicitInProof : ModelPrimeSpectrumCondition
-  langInProof : CharZeroMvPolynomialCondition_7
+  logPluriForm_isRegularOn : CharZeroMvPolynomialCondition_7
   arithmeticCondition_57 : ArithmeticCondition_541
   baseFieldInProof_7 : IntermediateFieldModelCondition_2
   baseField : ArithmeticCondition_387
@@ -112,7 +112,7 @@ structure BirationalData : Prop where
   opensInProof : ModelIntermediateFieldCondition_2
   baseFieldInProof_8 : NumberFieldFinitePlaceCondition_23
   baseFieldInProof : ModelIntermediateFieldCondition
-  transfer : HeightTransferImpl
+  transfer : DensityTransfer
   arithmeticCondition_118 : ArithmeticCondition_343
   integralExistsLift : ArithmeticCondition_86
   integralExistsLift_9 : ArithmeticCondition_569
@@ -156,8 +156,8 @@ theorem integralInProof_4 (i : SectionsConesFramesSeparatesData) (s : Birational
   have baseFieldInProof_3 : CharZeroModelCondition_15 := s.baseFieldInProof_3 discrete qMemAlgebraMap valueIdentity expand arithmeticCondition_97 order
     arithmeticCondition_88
   have implicitInProof : ModelPrimeSpectrumCondition := s.implicitInProof
-  have langInProof : CharZeroMvPolynomialCondition_7 := s.langInProof
-  have arithmeticCondition_57 : CharZeroModelCondition_10 := s.arithmeticCondition_57 i.baseFieldInProof_10 discrete chain langInProof
+  have argumentInProof_198 : CharZeroMvPolynomialCondition_7 := s.logPluriForm_isRegularOn
+  have arithmeticCondition_57 : CharZeroModelCondition_10 := s.arithmeticCondition_57 i.baseFieldInProof_10 discrete chain argumentInProof_198
   have baseFieldInProof_7 : IntermediateFieldModelCondition_2 := s.baseFieldInProof_7
   have baseField : FractionRingSubalgebraOpensCarrier := s.baseField i.baseFieldInProof_10 baseFieldInProof_7
   have arithmeticCondition_101 : CharZeroModelCondition_23 := s.arithmeticCondition_101 i.baseFieldInProof_4 centre refine
@@ -177,7 +177,7 @@ theorem integralInProof_4 (i : SectionsConesFramesSeparatesData) (s : Birational
   have opensInProof : ModelIntermediateFieldCondition_2 := s.opensInProof
   have baseFieldInProof_8 : NumberFieldFinitePlaceCondition_23 := s.baseFieldInProof_8
   have baseFieldInProof : ModelIntermediateFieldCondition := s.baseFieldInProof
-  have transfer : HeightTransferImpl := s.transfer
+  have transfer : DensityTransfer := s.transfer
   have arithmeticCondition_118 : CharZeroModelCondition_17 := s.arithmeticCondition_118 arithmeticCondition_71 constants opensInProof
   have integralExistsLift : NumberFieldFinrankCondition_40 := s.integralExistsLift integralExistsLift_3 integralExistsLift_2 arithmeticCondition_71 constants opensInProof baseFieldInProof_8
   have integralExistsLift_9 : ModelLevelCondition := s.integralExistsLift_9 integralExistsLift_3 integralExistsLift_2

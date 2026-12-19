@@ -103,7 +103,7 @@ theorem unfoldMatrixNonpos (h : IsOpposite x x') {S T : L} (hS : PairingsCancelA
 
 theorem supClosedInclusion (h : IsOpposite x x') : PairingsCancelAt x x' ⊥ ∧ PairingsCancelAt x x' ⊤ ∧
     SupClosed {S | PairingsCancelAt x x' S} ∧ InfClosed {S | PairingsCancelAt x x' S} ∧
-    RealValuedLattice.isAlgClosedIsLocalRing {S | PairingsCancelAt x x' S} ⊆ {S | PairingsCancelAt x x' S} := by
+    RealValuedLattice.rankClosure {S | PairingsCancelAt x x' S} ⊆ {S | PairingsCancelAt x x' S} := by
   refine ⟨(sEqStep_2 h ⊥).2 fun a _ => by simp,
     (sEqStep_2 h ⊤).2 fun a ha => by rw [top_inf_eq, top_inf_eq, (isComplStep_2 h ha).sup_eq_top],
     fun S hS T hT => (unfoldMatrixNonpos h hS hT).1, fun S hS T hT => (unfoldMatrixNonpos h hS hT).2,

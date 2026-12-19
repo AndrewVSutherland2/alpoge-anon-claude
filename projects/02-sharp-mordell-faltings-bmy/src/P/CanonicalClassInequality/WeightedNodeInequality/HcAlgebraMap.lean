@@ -180,9 +180,9 @@ theorem unfoldSmulDefEq_2 [IrreducibleSubmoduleCondition Ω F] (hM : PlaceValuat
   rw [sumInProof_4, sumInProof_4, this]
 
 theorem countImage [IrreducibleSubmoduleCondition Ω F] (hM : PlaceValuationIdentityCondition_2) (hO : PlaceValuationIdentityCondition_3) (hc : c ≠ 0) {μ : PlaceImpl Ω F → ℝ}
-    {𝒱 : Finset (ValuationSubring F)} {z : ℝ} (h : CountImpl t E n b d μ 𝒱 z) :
-    CountImpl t E n b (d.image (ExplicitConstantsFormCarrier.smImpl c)) μ 𝒱 z where
-  theoremProved := h.theoremProved
+    {𝒱 : Finset (ValuationSubring F)} {z : ℝ} (h : PlaceWeightBounds t E n b d μ 𝒱 z) :
+    PlaceWeightBounds t E n b (d.image (ExplicitConstantsFormCarrier.smImpl c)) μ 𝒱 z where
+  algebraMap_integer_mem := h.algebraMap_integer_mem
   depth := imageInProof_18 h.depth
   top q hq hq0Impl hvImpl := by
     have hq' : c⁻¹ • q ≠ 0 := by

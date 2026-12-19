@@ -56,7 +56,7 @@ noncomputable def mvPolynomialEqLam (p : P) (t : ℝ) : Germ G z :=
   ⟨fun n => G.aMemIntermediateField z p (projIccZeroLeOne (t / n)), mulLeB G z p t⟩
 
 def dataAt (n : ℕ) : TensorValuation (Germ G z) :=
-  (G.comapSubmodule fun p : Germ G z => p.1 n).evalIff n (Nat.cast_nonneg n)
+  (G.comap fun p : Germ G z => p.1 n).evalIff n (Nat.cast_nonneg n)
 
 theorem dataAtEqMul (n : ℕ) (p q : Germ G z) : (dataAt G z n).d p q = n * G.d (p.1 n) (q.1 n) := by
   simp [dataAt]
@@ -88,7 +88,7 @@ theorem blowupImpl : ∃ (Q : Type) (G₁ : IccMaxData Q) (mvPolynomialEqLam : P
   refine ⟨Germ G z, ⟨F, germInProof_5 G z, fun p q r hr => ⟨tendsto_nhds_unique (hd _ _)
       (((hd p q).const_mul r).congr fun n => ?_), tendsto_nhds_unique (hd _ _)
       (((hd p q).const_mul (1 - r)).congr fun n => ?_)⟩⟩, mvPolynomialEqLam G z,
-    fun O hO => hmodImpl O (.of_forall fun n => TensorValuation.distLeAdd.evalIff (hO.comapSubmodule _) _ _), fun x => ?_,
+    fun O hO => hmodImpl O (.of_forall fun n => TensorValuation.distLeAdd.evalIff (hO.comap _) _ _), fun x => ?_,
     fun p p' s t hs ht => (hd _ _).congr' ?_⟩
   · simp only [dataAtEqMul, germInProof_5, rIdentity_13 hr, (G.hIccEqMul _ _ r hr).1]; ring
   · simp only [dataAtEqMul, germInProof_5, rIdentity_13 hr, (G.hIccEqMul _ _ r hr).2]; ring

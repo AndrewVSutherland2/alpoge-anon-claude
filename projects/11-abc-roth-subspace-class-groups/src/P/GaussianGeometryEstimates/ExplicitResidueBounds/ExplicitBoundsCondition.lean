@@ -1,5 +1,5 @@
 import P.GaussianGeometryEstimates.ExplicitResidueBounds.SubmoduleRootAckCondition
-import P.GaussianGeometryEstimates.ExplicitResidueBounds.ScalarColumnImageDistCondition
+import P.GaussianGeometryEstimates.ExplicitResidueBounds.LocalBoxSumDefectDistCondition
 import P.GaussianGeometryEstimates.ExplicitResidueBounds.ExplicitBoundsCondition2
 import P.GaussianGeometryEstimates.ExplicitResidueBounds.MCondition
 import P.GaussianGeometryEstimates.ExplicitResidueBounds.SubmoduleExpCondition
@@ -16,7 +16,7 @@ namespace ExplicitBounds.SubalgebraDifferentiableOnCondition
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricAction
 
 def DistConditionMConditionCondition : Prop :=
-  SubmoduleExpCondition_6 ∧ SubmoduleExpCondition_9 ∧ SubmoduleMatrixCondition_23 ∧ ScalarColumnImageDistCondition ∧ SubmodulePrimesCondition_7 ∧
+  SubmoduleExpCondition_6 ∧ SubmoduleExpCondition_9 ∧ SubmoduleMatrixCondition_23 ∧ LocalBoxSumDefectDistCondition ∧ SubmodulePrimesCondition_7 ∧
       PrimesSubmoduleCondition_2 ∧ ExtIffCondition ∧ SubmoduleSizesCondition_4 ∧ SubmoduleSizesCondition_3 ∧
       ExplicitBoundsCondition_10 ∧
   SubmodulePrimesSubmoduleCondition_2 ∧ SubmodulePrimesSubmoduleCondition_3 ∧ LocSubgroupEquivCondition_2 ∧ SubgroupEquivLocCondition_3 ∧ SubmodulePrimesSubmoduleCondition ∧ DistCondition_7 ∧

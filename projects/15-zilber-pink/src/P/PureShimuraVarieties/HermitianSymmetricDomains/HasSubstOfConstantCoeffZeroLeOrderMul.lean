@@ -209,13 +209,13 @@ theorem natDegreeNeEval : CardCondition_2 := by
     fun i ν h => (a3 _ ⟨i, ν, h, rfl⟩).up ⟨_, mul_assoc _ _ _⟩ (by positivity),
     fun i => (b3Impl _ ⟨i, rfl⟩).up ((Dvd.intro_left _ rfl).mul_right _) (by positivity)⟩
   have valuationIdentity_8 : 2 ≤ D₃ := (m1.2.2.trans M.le_succ).trans ((Nat.le_self_pow n.succ_ne_zero _).trans d1)
-  have valueEqZero_18 : ∀ i, mvPowerSeries_3 k D₃ (Λ i) := fun i => by
+  have argumentInProof_441 : ∀ i, mvPowerSeries_3 k D₃ (Λ i) := fun i => by
     have := lead h2 f1 (le_refl (degree (single i 1)))
     simp only [optionEquivLeftEqZero, pow_zero, Finsupp.prod_single_index, pow_one, if_true] at this
     exact this ▸ d3 i _ (by simp; omega)
   have hPrimrecGtZip : ∀ p ∈ Finset.univ ×ˢ powBoundCastInjective n M, mvPowerSeries_3 k (D₃ ^ (M + 1)) (Λ p.1 + -optionEquivLeftEqZero Λ p.2) := fun p hp =>
-    ((valueEqZero_18 _).up (dvd_pow_self _ (by omega)) (by positivity)).add
-      ((degreeInProof_2 valueEqZero_18 _).existsCharZeroIsAlgClosed.le (by omega) (degreeIff.1 (Finset.mem_product.1 hp).2)) valuationIdentity_8
+    ((argumentInProof_441 _).up (dvd_pow_self _ (by omega)) (by positivity)).add
+      ((degreeInProof_2 argumentInProof_441 _).existsCharZeroIsAlgClosed.le (by omega) (degreeIff.1 (Finset.mem_product.1 hp).2)) valuationIdentity_8
   obtain ⟨D, e1, e2, e3Impl, e4⟩ := finrankStrictBound_7 (m := n * (M + 1) ^ n) _ (by omega) hPrimrecGtZip
     ((Finset.card_product _ _).trans_le (Nat.mul_le_mul (by simp) cardEqNcard))
   have e5 : (M + 1) ^ n ≤ D ∧ 2 ≤ D := ⟨(Nat.pow_le_pow_right M.succ_pos n.le_succ).trans (d1.trans (Nat.le_of_dvd e2 e1)),

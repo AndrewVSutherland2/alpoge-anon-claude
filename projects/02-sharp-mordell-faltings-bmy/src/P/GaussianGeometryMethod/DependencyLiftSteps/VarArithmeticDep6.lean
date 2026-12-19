@@ -12,8 +12,8 @@ private theorem polynomialBound_10 {A : SubmoduleMaskElimMaskData} {c : ℝ} (hL
     (hp : (A.natDegreeNeEval_2 q).integralIdentity p = 0) {T T' : A.M.Sub Unit} (hdegImpl : A.asIdealEqP T' = A.asIdealEqP T) :
     A.polynomialInProof_2 q p T - Real.log (q : ℕ) * (√(RealValuedLattice.rankDistance T T') * dist p L2Point.o) ≤ A.polynomialInProof_2 q p T' := by
   have h := (hL.twist.evalBoundInProof q p p hp hp).2.2 T T'
-  have differentiableOnEqExp : 0 ≤ Real.log (q : ℕ) := Real.log_nonneg (Nat.one_le_cast.mpr q.2.one_lt.le)
-  have hb := mul_le_mul_of_nonneg_left (abs_le.1 h).2 differentiableOnEqExp
+  have argumentInProof_397 : 0 ≤ Real.log (q : ℕ) := Real.log_nonneg (Nat.one_le_cast.mpr q.2.one_lt.le)
+  have hb := mul_le_mul_of_nonneg_left (abs_le.1 h).2 argumentInProof_397
   rw [mul_sub] at hb
   simp only [SubmoduleMaskElimMaskData.polynomialInProof_2, hdegImpl]
   linarith
@@ -26,18 +26,18 @@ private theorem logLeMul_7 {A : SubmoduleMaskElimMaskData} {n : ℕ} {K : RealDe
     refine Real.sqrt_le_iff.2 ⟨by have := hN.powStrictBound_2 15; positivity, ?_⟩
     rw [div_pow, one_pow, ← pow_mul]
     exact hδ
-  have differentiableOnEqExp : 0 ≤ Real.log (q : ℕ) := Real.log_nonneg (Nat.one_le_cast.mpr q.2.one_lt.le)
+  have argumentInProof_397 : 0 ≤ Real.log (q : ℕ) := Real.log_nonneg (Nat.one_le_cast.mpr q.2.one_lt.le)
   have h8Impl : (K.Q : ℝ) ^ 15 = (K.Q : ℝ) ^ 8 * (K.Q : ℝ) ^ 7 := by rw [← pow_add]
   have hPowEqOnePow := (hN.powStrictBound_2 8).ne'
   have hMulLeMulOfNonnegLeftIdentity := (hN.powStrictBound_2 7).ne'
   calc Real.log (q : ℕ) * (√δ * r) = √δ * (Real.log (q : ℕ) * r) := by ring
     _ ≤ 1 / (K.Q : ℝ) ^ 15 * ((K.Q : ℝ) ^ 8 * K.lam * K.J) :=
-        mul_le_mul hs hr (mul_nonneg differentiableOnEqExp hr0) (by have := hN.powStrictBound_2 15; positivity)
+        mul_le_mul hs hr (mul_nonneg argumentInProof_397 hr0) (by have := hN.powStrictBound_2 15; positivity)
     _ = K.erImpl 7 * K.J := by
         rw [RealDepData.erImpl, RealDepData.lam, h8Impl]
         field_simp
 
-private theorem powBoundInProof_258 (mapDomainEqDegree : DepSubCondition) {A : SubmoduleMaskElimMaskData} {n : ℕ} {ι : Type} [Fintype ι]
+private theorem powBoundInProof_258 (argumentInProof_483 : DepSubCondition) {A : SubmoduleMaskElimMaskData} {n : ℕ} {ι : Type} [Fintype ι]
     [DecidableEq ι] {K : RealDepData A n} {dep : ι → ℕ} {τ : ι → ℝ≥0} (a : DepPrimesMatrixDepData K dep τ) (hN : K.LamLowDepData)
     (hS : DepTauCardDepData K dep τ) {T T' : A.M.Sub Unit} {U : matrixDep_5 K dep}
     (h : a.submoduleInProof_47 T U (1 / (K.Q : ℝ) ^ 32) 3) (h' : a.submoduleInProof_47 T' U (1 / (K.Q : ℝ) ^ 32) 3) :
@@ -46,7 +46,7 @@ private theorem powBoundInProof_258 (mapDomainEqDegree : DepSubCondition) {A : S
     have := hN.powBoundInProof_13 (i := 0) (j := 9) (by norm_num)
     rw [pow_zero, mul_one] at this
     omega
-  have hd := (mapDomainEqDegree a hN hS).2 T T' U _ _ 3 3 h h' hc
+  have hd := (argumentInProof_483 a hN hS).2 T T' U _ _ 3 3 h h' hc
   have relIndexInProof_2 : 1 / (K.Q : ℝ) ^ 60 ≤ 1 / (K.Q : ℝ) ^ 32 :=
     div_le_div_of_nonneg_left zero_le_one (hN.powStrictBound_2 32) (hN.relLe (by norm_num))
   have h31 : 100 * (1 / (K.Q : ℝ) ^ 32) ≤ 1 / (K.Q : ℝ) ^ 31 :=
@@ -68,7 +68,7 @@ private theorem addLeMul_7 {A : SubmoduleMaskElimMaskData} {n : ℕ} {K : RealDe
   exact h
 
 theorem varArithmeticDep_5 : DepConditionLiouvilleCondition_3 := by
-  intro _ mapDomainEqDegree fderivEqAdd A n ι _ _ K dep τ a hN hS V z x hz hx hcaseImpl
+  intro _ argumentInProof_483 argumentInProof_470 A n ι _ _ K dep τ a hN hS V z x hz hx hcaseImpl
   obtain ⟨hxa, hW⟩ := hx
   have hb : ∀ β, x.s β ≤ 1 ∧ x.t β ≤ 1 := hW.1
   have hL := K.S.bGt
@@ -80,17 +80,17 @@ theorem varArithmeticDep_5 : DepConditionLiouvilleCondition_3 := by
   have hadm0 : a.IntegralIdentityLogCondition 0 := fun i I => by
     rw [Pi.zero_apply, Pi.zero_apply, Int.cast_zero, abs_zero]
     positivity
-  obtain ⟨hv1, -⟩ := fderivEqAdd a hN hS V
+  obtain ⟨hv1, -⟩ := argumentInProof_470 a hN hS V
   have honeImpl : ∀ T, A.cardPos_2 (a.mv 0) T = T := fun T => by
     rw [a.existsFilter]
-    exact A.arithmeticActionImpl.one Unit T
+    exact A.act.one Unit T
   have injectiveWord : A.SubGenBotBotMemCases T₀ := by
     have := (hv1 (a.mv 0) 0 x.s x.t l hW (a.submoduleMatrixDep 0 (hadm 0 hadm0))).1.1
     rwa [honeImpl] at this
-  have hinv : ∀ g : subgroupEquiv, A.polynomialInProof_2 a.q (g • a.Λ) (A.cardPos_2 g T₀) = A.polynomialInProof_2 a.q a.Λ T₀ :=
+  have hinv : ∀ g : mixedRenamingGroup, A.polynomialInProof_2 a.q (g • a.Λ) (A.cardPos_2 g T₀) = A.polynomialInProof_2 a.q a.Λ T₀ :=
     fun g => (hL.twist.inv a.q g a.Λ).1 T₀ injectiveWord
-  have hdegImpl : ∀ g : subgroupEquiv, A.asIdealEqP (A.cardPos_2 g T₀) = A.asIdealEqP T₀ := fun g => A.cardPosIdentity g injectiveWord
-  have hvol : ∀ g : subgroupEquiv, (A.natDegreeNeEval_2 a.q).integralIdentity (g • a.Λ) = 0 :=
+  have hdegImpl : ∀ g : mixedRenamingGroup, A.asIdealEqP (A.cardPos_2 g T₀) = A.asIdealEqP T₀ := fun g => A.cardPosIdentity g injectiveWord
+  have hvol : ∀ g : mixedRenamingGroup, (A.natDegreeNeEval_2 a.q).integralIdentity (g • a.Λ) = 0 :=
     fun g => (A.integralIdentityIdentity_3 a.q g a.Λ).1.trans a.integralIdentity
   have hsum := addLeMul_7 hN
   have hJImpl := hN.valuePos_3
@@ -106,7 +106,7 @@ theorem varArithmeticDep_5 : DepConditionLiouvilleCondition_3 := by
     have hT0Impl := (hv1 (a.mv 0) 0 x.s x.t l hW (a.submoduleMatrixDep 0 (hadm 0 hadm0))).2 hst
     rw [honeImpl] at hT0Impl
     have hd : RealValuedLattice.rankDistance (A.cardPos_2 (a.mv z) T₀) T₀ ≤ 1 / (K.Q : ℝ) ^ 30 :=
-      powBoundInProof_258 mapDomainEqDegree a hN hS coefficientNormInProof hT0Impl
+      powBoundInProof_258 argumentInProof_483 a hN hS coefficientNormInProof hT0Impl
     have hc := polynomialBound_10 hL (hvol (a.mv z)) (T := A.cardPos_2 (a.mv z) T₀) (T' := T₀)
       (hdegImpl (a.mv z)).symm
     rw [hinv] at hc
@@ -127,7 +127,7 @@ theorem varArithmeticDep_5 : DepConditionLiouvilleCondition_3 := by
     have intermediateFieldInProof_131 := (hv1 h x.y x.s x.t l hW hoff).1
     have hExpIdentity_3 := (hv1 (a.mv x.y) x.y x.s x.t l hW (a.submoduleMatrixDep x.y (hadm _ hxa))).1
     have hd : RealValuedLattice.rankDistance (A.cardPos_2 h T₀) (A.cardPos_2 (a.mv x.y) T₀) ≤ 1 / (K.Q : ℝ) ^ 30 :=
-      powBoundInProof_258 mapDomainEqDegree a hN hS intermediateFieldInProof_131 hExpIdentity_3
+      powBoundInProof_258 argumentInProof_483 a hN hS intermediateFieldInProof_131 hExpIdentity_3
     have hc := polynomialBound_10 hL a.integralIdentity (T := A.cardPos_2 h T₀) (T' := A.cardPos_2 (a.mv x.y) T₀)
       ((hdegImpl (a.mv x.y)).trans (hdegImpl h).symm)
     have hm := logLeMul_7 hN hd dist_nonneg a.evalBoundInProof

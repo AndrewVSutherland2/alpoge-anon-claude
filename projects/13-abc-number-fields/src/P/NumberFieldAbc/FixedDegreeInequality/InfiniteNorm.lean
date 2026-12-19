@@ -24,7 +24,7 @@ def listHeight {R : ℕ} (L : Fin R → Fin n → K) : ℝ := ⨆ r : Fin R, for
 def idealAbsNorm (T : Finset (FinitePlace K)) : ℝ :=
   ∏ v ∈ T, (Ideal.absNorm v.maximalIdeal.asIdeal : ℝ)
 
-def prodMemF {R : ℕ} (L : Fin R → Fin n → K) (T : Finset (FinitePlace K)) : ℝ :=
+def subspaceDataSize {R : ℕ} (L : Fin R → Fin n → K) (T : Finset (FinitePlace K)) : ℝ :=
   1 + listHeight L + Real.log |(discr K : ℝ)| + Real.log (idealAbsNorm T)
 
 end Arithmetic.Roth.Subspace

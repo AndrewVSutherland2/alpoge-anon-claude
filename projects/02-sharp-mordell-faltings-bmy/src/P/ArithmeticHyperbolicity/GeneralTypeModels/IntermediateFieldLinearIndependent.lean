@@ -73,7 +73,7 @@ theorem mvPolynomialEqTensorProduct_2 {mvPolynomialInProof k L : Type} [Field mv
   set μ := Algebra.TensorProduct.productMap (IsScalarTower.toAlgHom mvPolynomialInProof k L) (IsScalarTower.toAlgHom mvPolynomialInProof K0 L)
   let x0 : σ → K0 := fun i => ⟨x i, IntermediateField.subset_adjoin _ _ ⟨i, rfl⟩⟩
   let toOverBaseChange : MvPolynomial σ mvPolynomialInProof →ₐ[mvPolynomialInProof] K0 := aeval x0
-  have hConstantCoeffEqZero : ∀ p, (toOverBaseChange p : L) = aeval x p := fun p => by
+  have argumentInProof_407 : ∀ p, (toOverBaseChange p : L) = aeval x p := fun p => by
     show algebraMap K0 L (aeval x0 p) = aeval x p
     rw [← MvPolynomial.aeval_algebraMap_apply]
     rfl
@@ -100,7 +100,7 @@ theorem mvPolynomialEqTensorProduct_2 {mvPolynomialInProof k L : Type} [Field mv
         rw [AlgEquiv.symm_apply_eq, algebraTensorAlgEquiv_tmul, one_smul]
       have h2 : toOverBaseChange g = 0 := by
         apply Subtype.ext
-        rw [hConstantCoeffEqZero, ZeroMemClass.coe_zero, ← MvPolynomial.aeval_map_algebraMap k]
+        rw [argumentInProof_407, ZeroMemClass.coe_zero, ← MvPolynomial.aeval_map_algebraMap k]
         exact (RingHom.mem_ker).mp (hG ▸ Ideal.subset_span ⟨g, hg, rfl⟩)
       change Φ (e.symm _) = 0
       rw [h1]
@@ -116,14 +116,14 @@ theorem mvPolynomialEqTensorProduct_2 {mvPolynomialInProof k L : Type} [Field mv
       by_cases hs : toOverBaseChange s = 0
       · have hz : z = 0 := by
           apply Subtype.ext
-          rw [hrs, ← hConstantCoeffEqZero s, hs]
+          rw [hrs, ← argumentInProof_407 s, hs]
           simp
         exact ⟨0, 1, by simp, by simp [hz]⟩
       · refine ⟨κ ⊗ₜ r, s, hs, ?_⟩
         have hz : toOverBaseChange s * z = toOverBaseChange r := by
           apply Subtype.ext
-          rw [MulMemClass.coe_mul, hrs, hConstantCoeffEqZero, hConstantCoeffEqZero, mul_div_cancel₀]
-          rwa [← hConstantCoeffEqZero, ne_eq, ZeroMemClass.coe_eq_zero]
+          rw [MulMemClass.coe_mul, hrs, argumentInProof_407, argumentInProof_407, mul_div_cancel₀]
+          rwa [← argumentInProof_407, ne_eq, ZeroMemClass.coe_eq_zero]
         simp [Φ, hz]
     | add w w' h h' =>
       obtain ⟨u, q, hq, hu⟩ := h
@@ -212,20 +212,20 @@ theorem algebraMapIdentity_621 {mvPolynomialInProof k K0 L : Type} [Field mvPoly
     [IsScalarTower mvPolynomialInProof k L] [IsScalarTower mvPolynomialInProof K0 L]
     (hμ : Function.Injective (Algebra.TensorProduct.productMap (IsScalarTower.toAlgHom mvPolynomialInProof k L)
       (IsScalarTower.toAlgHom mvPolynomialInProof K0 L)))
-    (valueEqZero_27 : ValuationSubring K0) (hV0 : ∀ a : mvPolynomialInProof, algebraMap mvPolynomialInProof K0 a ∈ valueEqZero_27) :
-    ∃ V : ValuationSubring L, (∀ a : k, algebraMap k L a ∈ V) ∧ V.comap (algebraMap K0 L) = valueEqZero_27 := by
+    (argumentInProof_442 : ValuationSubring K0) (hV0 : ∀ a : mvPolynomialInProof, algebraMap mvPolynomialInProof K0 a ∈ argumentInProof_442) :
+    ∃ V : ValuationSubring L, (∀ a : k, algebraMap k L a ∈ V) ∧ V.comap (algebraMap K0 L) = argumentInProof_442 := by
   classical
   set μ := Algebra.TensorProduct.productMap (IsScalarTower.toAlgHom mvPolynomialInProof k L) (IsScalarTower.toAlgHom mvPolynomialInProof K0 L)
-  let A0Impl : Subalgebra mvPolynomialInProof K0 := { valueEqZero_27.toSubring with algebraMap_mem' := hV0 }
+  let A0Impl : Subalgebra mvPolynomialInProof K0 := { argumentInProof_442.toSubring with algebraMap_mem' := hV0 }
   let ι := Algebra.TensorProduct.map (AlgHom.id mvPolynomialInProof k) A0Impl.val
   let A : Subring L := (μ.comp ι).range.toSubring
-  have hmem : ∀ z ∈ valueEqZero_27, algebraMap K0 L z ∈ A := fun z hz => ⟨1 ⊗ₜ ⟨z, hz⟩, by simp [μ, ι]⟩
+  have hmem : ∀ z ∈ argumentInProof_442, algebraMap K0 L z ∈ A := fun z hz => ⟨1 ⊗ₜ ⟨z, hz⟩, by simp [μ, ι]⟩
   have hk : ∀ a : k, algebraMap k L a ∈ A := fun a => ⟨a ⊗ₜ 1, by simp [μ, ι]⟩
-  let I : Ideal A := Ideal.span {a | ∃ m ∈ valueEqZero_27.nonunits, (a : L) = algebraMap K0 L m}
+  let I : Ideal A := Ideal.span {a | ∃ m ∈ argumentInProof_442.nonunits, (a : L) = algebraMap K0 L m}
   obtain ⟨φ, hφ⟩ := Module.Projective.exists_dual_ne_zero mvPolynomialInProof (one_ne_zero : (1 : k) ≠ 0)
   let R : k ⊗[mvPolynomialInProof] K0 →ₗ[mvPolynomialInProof] K0 := TensorProduct.lift ((LinearMap.lsmul mvPolynomialInProof K0).comp ((φ 1)⁻¹ • φ))
   have hR1 : R 1 = 1 := by simp [R, Algebra.TensorProduct.one_def, hφ]
-  have isLtInProof_6 : ∀ t m, m ∈ valueEqZero_27.nonunits → valueEqZero_27.valuation (R (ι t * 1 ⊗ₜ m)) < 1 := by
+  have isLtInProof_6 : ∀ t m, m ∈ argumentInProof_442.nonunits → argumentInProof_442.valuation (R (ι t * 1 ⊗ₜ m)) < 1 := by
     intro t m hm
     rw [ValuationSubring.mem_nonunits_iff] at hm
     induction t using TensorProduct.induction_on with
@@ -234,9 +234,9 @@ theorem algebraMapIdentity_621 {mvPolynomialInProof k K0 L : Type} [Field mvPoly
       simp only [ι, R, Algebra.TensorProduct.map_tmul, Algebra.TensorProduct.tmul_mul_tmul, lift.tmul,
         LinearMap.comp_apply, LinearMap.lsmul_apply, mul_one, AlgHom.coe_id, id_eq, Subalgebra.coe_val]
       rw [Algebra.smul_def, map_mul, map_mul]
-      have h1 : valueEqZero_27.valuation (algebraMap mvPolynomialInProof K0 (((φ 1)⁻¹ • φ) κ)) ≤ 1 := (valueEqZero_27.valuation_le_one_iff _).mpr (hV0 _)
-      have h2 : valueEqZero_27.valuation (w : K0) ≤ 1 := (valueEqZero_27.valuation_le_one_iff _).mpr w.2
-      calc _ ≤ valueEqZero_27.valuation m := by
+      have h1 : argumentInProof_442.valuation (algebraMap mvPolynomialInProof K0 (((φ 1)⁻¹ • φ) κ)) ≤ 1 := (argumentInProof_442.valuation_le_one_iff _).mpr (hV0 _)
+      have h2 : argumentInProof_442.valuation (w : K0) ≤ 1 := (argumentInProof_442.valuation_le_one_iff _).mpr w.2
+      calc _ ≤ argumentInProof_442.valuation m := by
             rw [← mul_assoc]
             exact mul_le_of_le_one_left' (mul_le_one' h1 h2)
         _ < 1 := hm
@@ -262,21 +262,21 @@ theorem algebraMapIdentity_621 {mvPolynomialInProof k K0 L : Type} [Field mvPoly
         simp [μ]
     have := congrArg R (hμ e)
     rw [hR1, map_sum] at this
-    have := valuationLtOne_118 valueEqZero_27 Finset.univ _ fun i _ => isLtInProof_6 (t i) (m i) (hm i)
+    have := valuationLtOne_118 argumentInProof_442 Finset.univ _ fun i _ => isLtInProof_6 (t i) (m i) (hm i)
     simp_all
   obtain ⟨V, hstrictImpl, hIV⟩ := Ideal.image_subset_nonunits_valuationSubring I hI
   refine ⟨V, fun a => hstrictImpl (hk a), ?_⟩
   ext z
   refine ⟨fun hz => ?_, fun hz => hstrictImpl (hmem z hz)⟩
   by_contra hz0Impl
-  have hvImpl : 1 < valueEqZero_27.valuation z := by
+  have hvImpl : 1 < argumentInProof_442.valuation z := by
     rw [← not_le, ValuationSubring.valuation_le_one_iff]
     exact hz0Impl
-  have hinv : z⁻¹ ∈ valueEqZero_27.nonunits := by
+  have hinv : z⁻¹ ∈ argumentInProof_442.nonunits := by
     rw [ValuationSubring.mem_nonunits_iff, map_inv₀]
     exact inv_lt_one_of_one_lt₀ hvImpl
   have hz1Impl : z ≠ 0 := by rintro rfl; simp at hvImpl
-  have hmemI : (⟨algebraMap K0 L z⁻¹, hmem _ (valueEqZero_27.nonunits_subset hinv)⟩ : A) ∈ I :=
+  have hmemI : (⟨algebraMap K0 L z⁻¹, hmem _ (argumentInProof_442.nonunits_subset hinv)⟩ : A) ∈ I :=
     Ideal.subset_span ⟨z⁻¹, hinv, rfl⟩
   have := hIV ⟨_, hmemI, rfl⟩
   change algebraMap K0 L z⁻¹ ∈ V.nonunits at this
@@ -446,13 +446,13 @@ theorem valuationSubringAlgebraMap_6 (h : IntermediateFieldLinearIndependent) : 
       exact ⟨⟨w, hw⟩, (hl' w hw).symm⟩
     · rintro ⟨⟨w, hw⟩, rfl⟩
       exact ⟨evalIdentity_39 w, ⟨w, hw, rfl⟩, hl' w hw⟩
-  have H0 : ∀ valueEqZero_27 : ValuationSubring K0, (∀ a, algebraMap mvPolynomialInProof K0 a ∈ valueEqZero_27) → ∃ c0 : Λ → K0,
-      (∀ i, c0 i ≠ 0 ∧ (c0 i)⁻¹ • mvPowerSeriesConstantCoeff_5 i ∈ submoduleInProof_23 mvPolynomialInProof valueEqZero_27) ∧ evalIdentity_39 s * ∏ i, c0 i ^ m ∈ valueEqZero_27 ∧
-        ∀ j, (evalIdentity_39 s * ∏ i, c0 i ^ m) * evalIdentity_39 (y j) ∈ valueEqZero_27 := by
-    intro valueEqZero_27 hV0
-    obtain ⟨V, hVLeK, hVc⟩ := algebraMapIdentity_621 hμ valueEqZero_27 hV0
+  have H0 : ∀ argumentInProof_442 : ValuationSubring K0, (∀ a, algebraMap mvPolynomialInProof K0 a ∈ argumentInProof_442) → ∃ c0 : Λ → K0,
+      (∀ i, c0 i ≠ 0 ∧ (c0 i)⁻¹ • mvPowerSeriesConstantCoeff_5 i ∈ submoduleInProof_23 mvPolynomialInProof argumentInProof_442) ∧ evalIdentity_39 s * ∏ i, c0 i ^ m ∈ argumentInProof_442 ∧
+        ∀ j, (evalIdentity_39 s * ∏ i, c0 i ^ m) * evalIdentity_39 (y j) ∈ argumentInProof_442 := by
+    intro argumentInProof_442 hV0
+    obtain ⟨V, hVLeK, hVc⟩ := algebraMapIdentity_621 hμ argumentInProof_442 hV0
     obtain ⟨W, hW, hWT⟩ := hProductMap V hVLeK
-    have hAlgebraMap : ∀ z : K0, algebraMap K0 L z ∈ V → z ∈ valueEqZero_27 := fun z hz =>
+    have hAlgebraMap : ∀ z : K0, algebraMap K0 L z ∈ V → z ∈ argumentInProof_442 := fun z hz =>
       hVc ▸ (ValuationSubring.mem_comap.mpr hz)
     obtain ⟨hc, -, -, -⟩ := hd W (iteratedDerivInProof_2 W hW)
     have hSubringGtMvPolynomial : algebraMap K0 L (evalIdentity_39 s * ∏ i, evalIdentity_39 (c W i) ^ m) = s * ∏ i, c W i ^ m := by
@@ -468,11 +468,11 @@ theorem valuationSubringAlgebraMap_6 (h : IntermediateFieldLinearIndependent) : 
         rw [map_smul, hsmImpl, hKaehlerDifferentialIdentity_8, hform W hW, map_inv₀, hl' _ (hXc W hW i)]
       rw [this]
       refine Submodule.sum_mem _ fun a ha => ?_
-      have hbV : evalIdentity_39 (b W i a) ∈ valueEqZero_27 := hAlgebraMap _ (by
+      have hbV : evalIdentity_39 (b W i a) ∈ argumentInProof_442 := hAlgebraMap _ (by
         rw [hl' _ (eqnsInProof_3 W hW i a ha)]
         exact hWT _ (Finset.mem_union_left _ (Finset.mem_union_left _
           (Finset.mem_image.mpr ⟨(i, a), Finset.mem_product.mpr ⟨Finset.mem_univ _, ha⟩, rfl⟩))))
-      exact Submodule.smul_mem _ (⟨_, hbV⟩ : valueEqZero_27) (Submodule.subset_span ⟨evalIdentity_39 a, rfl⟩)
+      exact Submodule.smul_mem _ (⟨_, hbV⟩ : argumentInProof_442) (Submodule.subset_span ⟨evalIdentity_39 a, rfl⟩)
     · rw [hSubringGtMvPolynomial]
       exact hWT _ (Finset.mem_union_left _ (Finset.mem_union_right _ (Finset.mem_singleton_self _)))
     · rw [map_mul, hSubringGtMvPolynomial, hl' _ (isCoprimeInProof_29 j)]

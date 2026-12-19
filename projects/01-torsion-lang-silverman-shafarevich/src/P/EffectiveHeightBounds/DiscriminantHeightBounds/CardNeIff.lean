@@ -148,10 +148,10 @@ public theorem cardNeIff : NumberFieldFinrankCondition_175 := by
   have hu0 : u a₀ = 1 := by rw [hua, mul_inv_cancel₀ ha₀]
   have hUNeDivNeZero : u ≠ 0 := fun h => by simpa [hu0] using congrFun h a₀
   set h := logHeight t with hh
-  have differentiableOnEqExp : logHeight u = h := logHeight_smul_eq_logHeight t (inv_ne_zero ha₀)
+  have argumentInProof_397 : logHeight u = h := logHeight_smul_eq_logHeight t (inv_ne_zero ha₀)
   have listHeightLog : 0 ≤ h := Real.log_nonneg (one_le_mulHeight t)
   have hValuePos_36 : mulHeight u = Real.exp h := by
-    rw [← differentiableOnEqExp, logHeight_eq_log_mulHeight, Real.exp_log (mulHeight_pos u)]
+    rw [← argumentInProof_397, logHeight_eq_log_mulHeight, Real.exp_log (mulHeight_pos u)]
   have hden : ∀ a, ∃ k : ℕ, k ≠ 0 ∧ (k : ℝ) ≤ mulHeight u ∧ IsIntegral ℤ ((k : L) * u a) := by
     intro a
     obtain ⟨k, hk, hkle, hki⟩ := NumberField.exists_nat_le_mulHeight₁ (u a)

@@ -44,15 +44,15 @@ theorem hOClsMap : MvPolynomialEvalCondition_2 → ContinuousSurjectiveCondition
         fun t y hq => L.eq ⟨t.1, h t.2⟩ y hq.1,
         ⟨γ, hγ.mono Set.inter_subset_left, fun t y hq => hγ' ⟨t.1, h t.2⟩ y hq.1⟩,
         fun t y v hq => L.elimGt ⟨t.1, h t.2⟩ y v hq.1, fun _ mvPowerSeriesPderiv => absurd mvPowerSeriesPderiv (Set.notMem_empty _)⟩, hx, hD, hs⟩
-  intro a Γ₀ Y₀ π₀ Ω₀ Γ Y π Ω Ψ targetInProof evalEqFderiv hΨ
+  intro a Γ₀ Y₀ π₀ Ω₀ Γ Y π Ω Ψ targetInProof argumentInProof_463 hΨ
   refine ⟨hm.isOpen, fun y₀ s hs => ?_,
-    fun t => (submoduleInProof_20 n a (Z t) (Γ t) (Y t) (π t) (Ω t) (evalEqFderiv t t.2) Z₀ Γ₀ Y₀ π₀ Ω₀ (Φ t) (Ψ t) targetInProof (hΨ t)).2.1 (hm.cls t),
+    fun t => (submoduleInProof_20 n a (Z t) (Γ t) (Y t) (π t) (Ω t) (argumentInProof_463 t t.2) Z₀ Γ₀ Y₀ π₀ Ω₀ (Φ t) (Ψ t) targetInProof (hΨ t)).2.1 (hm.cls t),
     fun _ mvPowerSeriesPderiv => absurd mvPowerSeriesPderiv (Set.notMem_empty _)⟩
   obtain ⟨D, c₀, c, φ, L, hx, hD⟩ := hm.loc (π₀ y₀) s hs
   obtain ⟨γ, hγ, hγ'⟩ := L.metric
   have l₀ := w2Impl n a Z₀ Γ₀ Y₀ π₀ Ω₀ targetInProof
   obtain ⟨tagInProof_10, hy₀, u₀⟩ := l₀.2.2.1 c₀ y₀ hx
-  have l := fun t : O => (w2Impl n a (Z t) (Γ t) (Y t) (π t) (Ω t) (evalEqFderiv t t.2)).2.2.2.1 _ _ (hMap_51.addIdentity_22 (c t) u₀ (hΨ t))
+  have l := fun t : O => (w2Impl n a (Z t) (Γ t) (Y t) (π t) (Ω t) (argumentInProof_463 t t.2)).2.2.2.1 _ _ (hMap_51.addIdentity_22 (c t) u₀ (hΨ t))
   have eq : ∀ (t : O) y, (y, t.1) ∈ D ∩ Prod.fst ⁻¹' tagInProof_10.target →
       Ψ t (tagInProof_10.symm y) ∈ (hMap_51.up (Φ t) (Ψ t) tagInProof_10 c₀ (c t)).source ∧
         hMap_51.up (Φ t) (Ψ t) tagInProof_10 c₀ (c t) (Ψ t (tagInProof_10.symm y)) = φ (y, t) := by
@@ -70,7 +70,7 @@ theorem hOClsMap : MvPolynomialEvalCondition_2 → ContinuousSurjectiveCondition
   · obtain ⟨-, h1, h2, -⟩ := tg t y hq
     rw [← hγ' t y hq.1]
     unfold pullToP
-    rw [h2, (evalEqFderiv t t.2).g, h1]
+    rw [h2, (argumentInProof_463 t t.2).g, h1]
   · obtain ⟨-, h1, h2, h3⟩ := tg t y hq
     obtain ⟨X, hX, hX'⟩ := L.elimGt t y v hq.1
     refine ⟨X, ?_, hX'⟩

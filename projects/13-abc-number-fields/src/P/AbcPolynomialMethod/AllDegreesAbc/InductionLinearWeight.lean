@@ -5,7 +5,7 @@ section
 
 open scoped BigOperators
 noncomputable section
-namespace Arithmetic.E.ConstantHAbcStatementCondition
+namespace Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial
 
 section
@@ -112,18 +112,18 @@ theorem aevalIdentityInl_8 (u : elimInr (fun _ : ArithmeticCarrier ι φ s => n)
 
 theorem aevalElimInr_2 (k : ℕ) (τ : ι → ℝ) :
     aevalIdentityInl_3 (s := s) (φ := φ) p K n k τ = aeval fun v : elimInr (fun _ : ι => n) =>
-      (aevalIdentity p (fun _ : ArithmeticCarrier ι φ s => n) K (Sum.inl v.1.1) * wittVector_5 p K n (zilberPinkHeightsIdentity n k τ v.1.1)).coeff
+      (aevalIdentity p (fun _ : ArithmeticCarrier ι φ s => n) K (Sum.inl v.1.1) * wittVector_5 p K n (varWeight n k τ v.1.1)).coeff
           v.1.2 := rfl
 
 theorem elimInrAevalIdentity (k : ℕ) (τ : ι → ℝ) (l : ι) (j : ℕ) (hj : j < n) :
     aevalIdentityInl_3 (s := s) (φ := φ) p K n k τ (X (⟨(l, j), hj⟩ : elimInr (fun _ : ι => n))) =
-      (aevalIdentity p (fun _ : ArithmeticCarrier ι φ s => n) K (Sum.inl l) * wittVector_5 p K n (zilberPinkHeightsIdentity n k τ l)).coeff j :=
+      (aevalIdentity p (fun _ : ArithmeticCarrier ι φ s => n) K (Sum.inl l) * wittVector_5 p K n (varWeight n k τ l)).coeff j :=
   aeval_X _ _
 
 theorem monomialFinsupp (k : ℕ) (τ : ι → ℝ) (u : elimInr (fun _ : ArithmeticCarrier ι φ s => n) → ℤ)
     (G : elimInr (fun _ : ι => n) → ℤ)
     (hG : ∀ v : elimInr (fun _ : ι => n), (aevalIdentity p (fun _ : ArithmeticCarrier ι φ s => n) K (Sum.inl v.1.1) *
-      wittVector_5 p K n (zilberPinkHeightsIdentity n k τ v.1.1)).coeff v.1.2 ∈ (WittVectorDegrees.mvPolynomialInProof_14 K u).F (G v))
+      wittVector_5 p K n (varWeight n k τ v.1.1)).coeff v.1.2 ∈ (WittVectorDegrees.mvPolynomialInProof_14 K u).F (G v))
     (a : ProjectiveVarietiesCondition (fun _ : ι => n)) (c : K) :
     aevalIdentityInl_3 (s := s) (φ := φ) p K n k τ (monomial a c) ∈ (WittVectorDegrees.mvPolynomialInProof_14 K u).F (Finsupp.weight G a) := by
   rw [aevalElimInr_2]
@@ -141,7 +141,7 @@ theorem asSumMapSum_2 (k : ℕ) (τ : ι → ℝ) (u : elimInr (fun _ : Arithmet
   rw [P.as_sum, map_sum]
   refine sum_mem fun a _ => ?_
   have hG : ∀ v : elimInr (fun _ : ι => n), (aevalIdentity p (fun _ : ArithmeticCarrier ι φ s => n) K (Sum.inl v.1.1) *
-      wittVector_5 p K n (zilberPinkHeightsIdentity n k τ v.1.1)).coeff v.1.2 ∈ (WittVectorDegrees.mvPolynomialInProof_14 K u).F ((fun _ => 0) v) := fun v =>
+      wittVector_5 p K n (varWeight n k τ v.1.1)).coeff v.1.2 ∈ (WittVectorDegrees.mvPolynomialInProof_14 K u).F ((fun _ => 0) v) := fun v =>
     WittVectorDegrees.monotoneMvPolynomial u (le_of_eq (by simp))
       (aevalIdentityInl_8 u 0 le_rfl v.1.1 _ v.1.2
         (aevalIdentityGtInl u 0 v.1.1 (fun j hj => (hx _ j hj).trans (by simp)) _)
@@ -156,7 +156,7 @@ theorem monomialSubmoduleDep (k : ℕ) (τ : ι → ℝ) (padicIntDistinct : Ari
   have hp : (0 : ℝ) < p := Nat.cast_pos.2 (Fact.out : p.Prime).pos
   set u : elimInr (fun _ : ArithmeticCarrier ι φ s => n) → ℤ := fun v => ((padicIntDistinct v.1.1 * p ^ v.1.2 : ℕ) : ℤ) with hu
   have hG : ∀ v : elimInr (fun _ : ι => n), (aevalIdentity p (fun _ : ArithmeticCarrier ι φ s => n) K (Sum.inl v.1.1) *
-      wittVector_5 p K n (zilberPinkHeightsIdentity n k τ v.1.1)).coeff v.1.2 ∈ (WittVectorDegrees.mvPolynomialInProof_14 K u).F
+      wittVector_5 p K n (varWeight n k τ v.1.1)).coeff v.1.2 ∈ (WittVectorDegrees.mvPolynomialInProof_14 K u).F
         ((fun v : elimInr (fun _ : ι => n) => ((c v.1.1 * p ^ v.1.2 : ℕ) : ℤ) +
           ((n : ℤ) - 1) * ((g * p ^ v.1.2 : ℕ) : ℤ)) v) := fun v =>
     WittVectorDegrees.monotoneMvPolynomial u (le_of_eq (by push_cast; ring))
@@ -243,9 +243,9 @@ theorem castPosOut : PrimeRestrictSupportCondition := by
     refine sum_mem fun a ha => ?_
     have h : aevalIdentityInl_3 (s := s) (φ := φ) p K n k τ (monomial a (P.coeff a)) ∈ submoduleDep p _ K
         (fun l => (inlInr_14 n k τ l : ℝ))
-        (asIdealEqP p (fun l => (zilberPinkHeightsIdentity n k τ l : ℝ)) a + ((n : ℝ) - 1) * asIdealEqP p 1 a) := by
+        (asIdealEqP p (fun l => (varWeight n k τ l : ℝ)) a + ((n : ℝ) - 1) * asIdealEqP p 1 a) := by
       have := monomialSubmoduleDep (s := s) (φ := φ) (p := p) (K := K) k τ (inlInr_14 n k τ)
-          (zilberPinkHeightsIdentity n k τ) 1
+          (varWeight n k τ) 1
         (fun l => le_rfl) (by simp [inlInr_14, aevalIff_5]) a (P.coeff a)
       rw [Nat.cast_one] at this
       exact this
@@ -268,7 +268,7 @@ theorem castPosOut : PrimeRestrictSupportCondition := by
     rw [map_rename]
     exact AlgHom.congr_fun (grpOverRename_2 hn k τ) _
 
-end Arithmetic.E.ConstantHAbcStatementCondition
+end Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 
 end
 
@@ -278,7 +278,7 @@ section
 
 open scoped BigOperators
 noncomputable section
-namespace Arithmetic.E.ConstantHAbcStatementCondition
+namespace Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial
 
 namespace IsWeightedHomogeneousOneWeightedTheory
@@ -329,14 +329,14 @@ theorem depAevalIdentity (l : ArithmeticCarrier ι φ s) (m : ℕ) :
     simp [inlInr_46]
   · exact zero_mem _
 
-theorem finsuppWeight_9 (E : ℕ) (a : ι →₀ ℕ) (h : Finsupp.weight (zilberPinkHeightsIdentity n k τ) a ≤ E) :
+theorem finsuppWeight_9 (E : ℕ) (a : ι →₀ ℕ) (h : Finsupp.weight (varWeight n k τ) a ≤ E) :
     Finsupp.weight (inlInr_14 (φ := φ) (s := s) n k τ)
       (Finsupp.mapDomain Sum.inl a + Finsupp.single (aevalIff_5 : ArithmeticCarrier ι φ s)
-          (E - Finsupp.weight (zilberPinkHeightsIdentity n k τ) a)) = E := by
+          (E - Finsupp.weight (varWeight n k τ) a)) = E := by
   rw [map_add, Finsupp.weight_apply, Finsupp.weight_apply,
     Finsupp.sum_mapDomain_index (by simp) (by intros; simp [add_mul]),
         Finsupp.sum_single_index (by simp)]
-  change (a.sum fun l c => c • zilberPinkHeightsIdentity n k τ l) + (E - Finsupp.weight (zilberPinkHeightsIdentity n k τ) a) • 1 = E
+  change (a.sum fun l c => c • varWeight n k τ l) + (E - Finsupp.weight (varWeight n k τ) a) • 1 = E
   rw [← Finsupp.weight_apply, smul_eq_mul, mul_one]
   omega
 
@@ -364,7 +364,7 @@ end
 
 end IsWeightedHomogeneousOneWeightedTheory
 
-end Arithmetic.E.ConstantHAbcStatementCondition
+end Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 
 end
 

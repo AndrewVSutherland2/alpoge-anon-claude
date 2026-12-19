@@ -22,14 +22,14 @@ theorem zModLeMul {Pl rInProof_4 σ : Type} [Fintype σ] [DecidableEq σ] (e : I
     (ht : 0 ≤ t) (hN : ∀ α, (N α : ℝ) ≤ t * Q α) (hQ : ∀ α, (Q α : ℝ) ≤ t * Q₂ α)
     (hMatrixBound : ∀ π, |(u : ℝ)| * Q (e.lo π) ≤ t * Q (e.up π))
     {B' : MixedSampleSpace → Box Q} {Z : MixedSampleSpace → Box N} {D : MixedSampleSpace → Box Q₂} (hU : IsUniformLocal fun o => (B' o, Z o, D o)) (α : σ) :
-    eventProbability (fun o => lieLeNorm (mvPolynomialPolynomial_2 (fun o => e.mvPolynomialDvdAeval u (D o) α) (lieLeNorm fun o => e.mvPolynomialDvdAeval u (zMod_2 (B' o) (Z o)) α)) o ≠
-      lieLeNorm (fun o => e.mvPolynomialDvdAeval u (zMod_2 (D o + fun β => ((B' o β).val : ZMod (Q₂ β))) (Z o)) α) o) ≤ 4 * t := by
+    eventProbability (fun o => lieLeNorm (mvPolynomialPolynomial_2 (fun o => e.boxShearEquiv u (D o) α) (lieLeNorm fun o => e.boxShearEquiv u (zMod_2 (B' o) (Z o)) α)) o ≠
+      lieLeNorm (fun o => e.boxShearEquiv u (zMod_2 (D o + fun β => ((B' o β).val : ZMod (Q₂ β))) (Z o)) α) o) ≤ 4 * t := by
   classical
-  have hByIdentity_480 : ∀ π, ¬ e.LimitsPullbackCondition (e.lo π) := by
+  have hByIdentity_480 : ∀ π, ¬ e.IsUpperCoordinate (e.lo π) := by
     rintro π ⟨π', h⟩
     have := e.injective h
     simp at this
-  by_cases hα : e.LimitsPullbackCondition α
+  by_cases hα : e.IsUpperCoordinate α
   · obtain ⟨π, rfl⟩ := hα
     have hab : e.up π ≠ e.lo π := by
       intro h
@@ -110,13 +110,13 @@ theorem zModLeMul {Pl rInProof_4 σ : Type} [Fintype σ] [DecidableEq σ] (e : I
       simp only [not_or, not_not] at hcon
       obtain ⟨⟨singleIdentity, evalIdentity⟩, polynomialEqMvPolynomial⟩ := hcon
       apply hNeInProof
-      have hX1 : e.mvPolynomialDvdAeval u (zMod_2 (B' o) (Z o)) (e.up π) =
+      have hX1 : e.boxShearEquiv u (zMod_2 (B' o) (Z o)) (e.up π) =
           B' o (e.up π) + ((V o : ℤ) : ZMod (Q (e.up π))) := by
         rw [InjectiveElimCondition.zModIdentity_23]
         simp only [zMod_2, hV, hPowEqBy_8]
         push_cast
         ring
-      have hZModEqAdd : (((e.mvPolynomialDvdAeval u (zMod_2 (B' o) (Z o)) (e.up π)).val : ℤ)) = ((B' o (e.up π)).val : ℤ) + V o := by
+      have hZModEqAdd : (((e.boxShearEquiv u (zMod_2 (B' o) (Z o)) (e.up π)).val : ℤ)) = ((B' o (e.up π)).val : ℤ) + V o := by
         rw [hX1]; exact polynomialEqMvPolynomial
       have hAddIdentity_342 : ((submoduleZMod_152 o).val : ℤ) = ((B' o (e.lo π)).val : ℤ) + ((Z o (e.lo π)).val : ℤ) := by
         have := evalIdentity
@@ -128,8 +128,8 @@ theorem zModLeMul {Pl rInProof_4 σ : Type} [Fintype σ] [DecidableEq σ] (e : I
         rw [hAddIdentity_342]
         push_cast
         ring
-      have hR : e.mvPolynomialDvdAeval u (zMod_2 (D o + fun β => ((B' o β).val : ZMod (Q₂ β))) (Z o)) (e.up π) =
-          e.mvPolynomialDvdAeval u (D o) (e.up π) + ((((B' o (e.up π)).val : ℤ) + V o : ℤ) : ZMod (Q₂ (e.up π))) := by
+      have hR : e.boxShearEquiv u (zMod_2 (D o + fun β => ((B' o β).val : ZMod (Q₂ β))) (Z o)) (e.up π) =
+          e.boxShearEquiv u (D o) (e.up π) + ((((B' o (e.up π)).val : ℤ) + V o : ℤ) : ZMod (Q₂ (e.up π))) := by
         rw [InjectiveElimCondition.zModIdentity_23, InjectiveElimCondition.zModIdentity_23, hLogEqBy_2, singleIdentity]
         simp only [zMod_2, Pi.add_apply, hV]
         push_cast
@@ -139,13 +139,13 @@ theorem zModLeMul {Pl rInProof_4 σ : Type} [Fintype σ] [DecidableEq σ] (e : I
     · refine (ZeroFreeHalfPlane.DivModUniqueSetOfOrTheory.addBound_10 _ _).trans ?_
       refine (add_le_add (ZeroFreeHalfPlane.DivModUniqueSetOfOrTheory.addBound_10 _ _) pc).trans ?_
       linarith
-  · have hX1 : ∀ o, e.mvPolynomialDvdAeval u (zMod_2 (B' o) (Z o)) α =
+  · have hX1 : ∀ o, e.boxShearEquiv u (zMod_2 (B' o) (Z o)) α =
         B' o α + ((((Z o α).val : ℤ)) : ZMod (Q α)) := by
       intro o
       rw [e.boxSurjectiveEq u _ α hα]
       simp [zMod_2]
-    have hDs : ∀ o, e.mvPolynomialDvdAeval u (D o) α = D o α := fun o => e.boxSurjectiveEq u _ α hα
-    have hX2 : ∀ o, e.mvPolynomialDvdAeval u (zMod_2 (D o + fun β => ((B' o β).val : ZMod (Q₂ β))) (Z o)) α =
+    have hDs : ∀ o, e.boxShearEquiv u (D o) α = D o α := fun o => e.boxSurjectiveEq u _ α hα
+    have hX2 : ∀ o, e.boxShearEquiv u (zMod_2 (D o + fun β => ((B' o β).val : ZMod (Q₂ β))) (Z o)) α =
         D o α + ((B' o α).val : ZMod (Q₂ α)) + ((Z o α).val : ZMod (Q₂ α)) := by
       intro o
       rw [e.boxSurjectiveEq u _ α hα]

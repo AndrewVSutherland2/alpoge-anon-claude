@@ -15,12 +15,12 @@ variable {n l m m' p N k : ℕ} {H : SingleSubmoduleSpanCoprimeData n l} {μ : F
 open MvPowerSeries
 
 variable (p m A) in
-abbrev idealInProof_10 : Ideal (SubmoduleSystemMatrixCondition m A) := span (insert (p : SubmoduleSystemMatrixCondition m A) (Set.range X))
-theorem idealMembership_11 : (p : SubmoduleSystemMatrixCondition m A) ∈ idealInProof_10 m p A := Ideal.subset_span (.inl rfl)
+abbrev idealInProof_10 : Ideal (FinMvPowerSeries m A) := span (insert (p : FinMvPowerSeries m A) (Set.range X))
+theorem idealMembership_11 : (p : FinMvPowerSeries m A) ∈ idealInProof_10 m p A := Ideal.subset_span (.inl rfl)
 theorem idealMembership_15 (i) : X i ∈ idealInProof_10 m p A := Ideal.subset_span (.inr ⟨i, rfl⟩)
-theorem iMembership_2 (f : SubmoduleSystemMatrixCondition m A →+* B) {I : Ideal B} (h : (p : B) ∈ I) (h' : ∀ i, f (X i) ∈ I) {u} (e : u ∈ idealInProof_10 m p A) : f u ∈ I :=
+theorem iMembership_2 (f : FinMvPowerSeries m A →+* B) {I : Ideal B} (h : (p : B) ∈ I) (h' : ∀ i, f (X i) ∈ I) {u} (e : u ∈ idealInProof_10 m p A) : f u ∈ I :=
   (Ideal.span_le.2 (Set.insert_subset (show f p ∈ I by rwa [map_natCast]) (Set.range_subset_iff.2 h')) : _ ≤ I.comap f) e
-theorem powerSeriesExpand (ok : a.SubringLamCondition p H μ Λ) (P : IsRegularIsAdicCompleteCondition p A) (c : IsAdicComplete (idealInProof_10 m p A) (SubmoduleSystemMatrixCondition m A)) (x : R →+* A) : ∃ θ : R →+* SubmoduleSystemMatrixCondition m A,
+theorem powerSeriesExpand (ok : a.SubringLamCondition p H μ Λ) (P : IsRegularIsAdicCompleteCondition p A) (c : IsAdicComplete (idealInProof_10 m p A) (FinMvPowerSeries m A)) (x : R →+* A) : ∃ θ : R →+* FinMvPowerSeries m A,
     distLeAdd (idealInProof_10 m p A) (C.comp x) θ ∧ constantCoeff.comp θ = x ∧ ∀ i, θ (a.t i) = C (x (a.t i)) + X i := by
   have := P.2
   obtain ⟨θ, ⟨h, t⟩, -⟩ := ok.etaleLam _ _ c idealMembership_11 (C.comp x) (fun i => C (x (a.t i)) + X i) fun i => by simpa using idealMembership_15 i
@@ -42,11 +42,11 @@ theorem expMemC_2 (elimBound : SubringCountableCondition) (psImpl : PrimeLiftCon
   obtain ⟨isoInProof_2, valuesInProof_5, valuationBound, sat⟩ := r.ringHomDFunLike
   obtain ⟨-, l1, submoduleInProof_10, -⟩ := psImpl p 1 _ _ hp submoduleBinaryPolynomial hCardIdentity_7
   obtain ⟨⟨Φ, hMatrixEqBy_12, -⟩, hFderiv_3, PB, -, un, -, cBImpl, -⟩ := psImpl p m _ _ hp submoduleInProof_10 (l1 _ r.finrankEqSubmodule.1)
-  obtain ⟨⟨Ψ, hConstantCoeffMap, -⟩, hConstantCoeffMap_2, PQ, -, -, -, countableAlgebraicNumbers, -⟩ := psImpl p m _ _ hp isoInProof_2 valuesInProof_5
+  obtain ⟨⟨Ψ, hConstantCoeffMap, -⟩, hConstantCoeffMap_2, PQ, -, -, -, argumentInProof_456, -⟩ := psImpl p m _ _ hp isoInProof_2 valuesInProof_5
   obtain ⟨θ, hEMembership_2, hStarIdentity, valuationSubringInProof_117⟩ := powerSeriesExpand I.ok.1 submoduleInProof_10 cBImpl f
-  obtain ⟨F', hcoordEach, NumberFieldLamCondition, hscalarImpl⟩ := powerSeriesExpand I'.ok.1 isoInProof_2 countableAlgebraicNumbers F
-  obtain ⟨β, hβ⟩ : ∃ β : SubmoduleSystemMatrixCondition m _ →+* SubmoduleSystemMatrixCondition m r.O, β = map r.ι := ⟨_, rfl⟩
-  have eβ : Ψ.comp β = β.comp Φ := (un _ _ countableAlgebraicNumbers (C.comp (r.φ.comp r.ι)) (X · ^ p) fun i => Ideal.pow_mem_of_mem _ (idealMembership_15 i) _ hp.pos).unique
+  obtain ⟨F', hcoordEach, NumberFieldLamCondition, hscalarImpl⟩ := powerSeriesExpand I'.ok.1 isoInProof_2 argumentInProof_456 F
+  obtain ⟨β, hβ⟩ : ∃ β : FinMvPowerSeries m _ →+* FinMvPowerSeries m r.O, β = map r.ι := ⟨_, rfl⟩
+  have eβ : Ψ.comp β = β.comp Φ := (un _ _ argumentInProof_456 (C.comp (r.φ.comp r.ι)) (X · ^ p) fun i => Ideal.pow_mem_of_mem _ (idealMembership_15 i) _ hp.pos).unique
     ⟨RingHom.ext fun c => by simp [hβ, hConstantCoeffMap.2.2.2], fun i => by simp [hβ, hConstantCoeffMap.2.2.1]⟩
     ⟨RingHom.ext fun c => by simp [hβ, hMatrixEqBy_12.2.2.2, r.finrankEqSubmodule.2.1], fun i => by simp [hβ, hMatrixEqBy_12.2.2.1]⟩
   have cβ : ∀ u, constantCoeff (β u) = r.ι (constantCoeff u) := fun u => hβ ▸ constantCoeff_map _ _

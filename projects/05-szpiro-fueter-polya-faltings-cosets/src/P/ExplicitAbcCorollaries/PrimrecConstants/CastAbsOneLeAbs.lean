@@ -66,10 +66,10 @@ theorem castAbsOneLeAbs_2 : FactorialConditionCondition_9 := by
   have hfactImpl := factorialBound_25 hR hK hb hn1
   rw [← hA, ← hP] at hfactImpl
   have hpos : (0 : ℝ) < Nat.factorial n := by exact_mod_cast Nat.factorial_pos n
-  have differentiableOnEqExp := Real.log_le_log hpos hfactImpl
-  rw [Real.log_mul (by positivity) (by positivity), Real.log_pow] at differentiableOnEqExp
+  have argumentInProof_397 := Real.log_le_log hpos hfactImpl
+  rw [Real.log_mul (by positivity) (by positivity), Real.log_pow] at argumentInProof_397
   have canonicalHeights_8 := hLog n
-  push_cast at differentiableOnEqExp
+  push_cast at argumentInProof_397
   have h1 : (n : ℝ) * (1 + 2 * Real.log 4 + Real.log A) ≤ (n : ℝ) * Real.log n / 2 := by
     have := mul_le_mul_of_nonneg_left hy (by linarith : (0 : ℝ) ≤ n)
     rw [hT] at this

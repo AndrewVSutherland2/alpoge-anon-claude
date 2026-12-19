@@ -104,7 +104,7 @@ theorem rangeEqIdeal (sl : AddSubmonoidCoeffCondition) (arrGt : AddSubmonoidIsFo
   have a0 := norm_nonneg a
   have nm : ∀ x : ℝ, 0 ≤ x → ‖(x : ℂ) * a‖ = x * ‖a‖ := fun x h => by rw [norm_mul, Complex.norm_of_nonneg h]
   have le : ∀ x : ℝ, x ≤ 1 → x * ‖a‖ ≤ ‖a‖ := fun x h => mul_le_of_le_one_left a0 h
-  have fromBlocksIdentity : ∀ x : ℝ, 0 ≤ x → x ≤ 1 → (x : ℂ) * a ∈ Metric.ball (0 : ℂ) 1 := fun x h k =>
+  have argumentInProof_473 : ∀ x : ℝ, 0 ≤ x → x ≤ 1 → (x : ℂ) * a ∈ Metric.ball (0 : ℂ) 1 := fun x h k =>
     mem_ball_zero_iff.2 ((nm x h).trans_lt ((le x k).trans_lt a1))
   have smImpl : ∀ x : ℝ, 0 ≤ x → x ≤ 1 → ρ + C * L (x * ‖a‖) ≤ ρ + C * L ‖a‖ := fun x h k =>
     add_le_add le_rfl (mul_le_mul_of_nonneg_left (monotoneInProof_35 (mul_nonneg h a0) (le x k) a1) (by linarith))
@@ -115,7 +115,7 @@ theorem rangeEqIdeal (sl : AddSubmonoidCoeffCondition) (arrGt : AddSubmonoidIsFo
     · have my : y ∈ Set.Icc (0 : ℝ) 1 := isClosed_Icc.mem_of_tendsto hy (.of_forall fun k => (hx k).2)
       refine ⟨?_, my⟩
       choose γ hγ using fun k => (hx k).1
-      have hh := fun k => hs (γ k) (h2 _ (fromBlocksIdentity _ (hx k).2.1 (hx k).2.2)).1
+      have hh := fun k => hs (γ k) (h2 _ (argumentInProof_473 _ (hx k).2.1 (hx k).2.2)).1
       obtain ⟨G, φ, m, analyticAtId⟩ := strictMonoGt_3 sl (fun k => subst (γ k).val (Φ (x k * a))) hh (ρ + C * L ‖a‖ + size F) fun k => by
         have := ((sl n d).1 (subst (γ k).val (Φ (x k * a)) - F) F 0 0).2.1
         rw [sub_add_cancel] at this
@@ -128,13 +128,13 @@ theorem rangeEqIdeal (sl : AddSubmonoidCoeffCondition) (arrGt : AddSubmonoidIsFo
         rwa [zero_add] at this
       have subgroupInProof_16 := (op (G - F) (analyticAtId.1.sub hF.1) ((monoMvPolynomial.trans (smImpl y my.1 my.2)).trans_lt (lt.trans_le (min_le_right _ _)))).1
       rw [add_sub_cancel] at subgroupInProof_16
-      have hIdealIdentityIdentity := ((sl n d).2.2.2 Φ _ (idealIdentity_6 h1 h2 (fromBlocksIdentity y my.1 my.2))).1
+      have hIdealIdentityIdentity := ((sl n d).2.2.2 Φ _ (idealIdentity_6 h1 h2 (argumentInProof_473 y my.1 my.2))).1
       have ty := (addBound_2.tendsto y).comp hy'
-      obtain ⟨g₀, e⟩ := pr (fun k => Φ (x (φ k) * a)) (fun k => γ (φ k)) _ G (h2 _ (fromBlocksIdentity y my.1 my.2)).2 subgroupInProof_16.2
+      obtain ⟨g₀, e⟩ := pr (fun k => Φ (x (φ k) * a)) (fun k => γ (φ k)) _ G (h2 _ (argumentInProof_473 y my.1 my.2)).2 subgroupInProof_16.2
         ⟨hIdealIdentityIdentity.1, ty.eventually hIdealIdentityIdentity.2.1, fun α => (hIdealIdentityIdentity.2.2 α).comp ty⟩ analyticAtId
       exact ⟨g₀, e ▸ monoMvPolynomial⟩
     · rintro x ⟨⟨γ, hγ⟩, x0, x1⟩
-      have b := fromBlocksIdentity x x0 x1.le
+      have b := argumentInProof_473 x x0 x1.le
       have hContainsSpecialLinearEqMono := idealIdentity_6 h1 h2 b
       obtain ⟨-, ⟨η', -, v⟩, hη⟩ := (sl n d).2.2.2 Φ _ hContainsSpecialLinearEqMono
       have v := v.self_of_nhds
@@ -145,11 +145,11 @@ theorem rangeEqIdeal (sl : AddSubmonoidCoeffCondition) (arrGt : AddSubmonoidIsFo
         rw [norm_eq_sqrt_re_inner (𝕜 := ℂ), hm.invariant _ η η γ (h2 _ b) h3 h3, ← norm_eq_sqrt_re_inner]
       have u0 : 0 ≤ x * ‖a‖ := mul_nonneg x0 a0
       have u1 : x * ‖a‖ < 1 := (le x x1.le).trans_lt a1
-      have finsuppStrictBound : 0 < 1 - (x * ‖a‖) ^ 2 := by nlinarith
+      have argumentInProof_399 : 0 < 1 - (x * ‖a‖) ^ 2 := by nlinarith
       have sc : ‖θ (Φ (x * a)) η‖ ≤ √(2 / c) / (1 - (x * ‖a‖) ^ 2) := by
         have := hm.normLePow_2 Φ η 0 _ 1 h1 h2 b v
-        rw [sub_zero, nm x x0, one_pow, mul_one, le_div_iff₀ (pow_pos finsuppStrictBound 2)] at this
-        rw [le_div_iff₀ finsuppStrictBound]
+        rw [sub_zero, nm x x0, one_pow, mul_one, le_div_iff₀ (pow_pos argumentInProof_399 2)] at this
+        rw [le_div_iff₀ argumentInProof_399]
         refine Real.le_sqrt_of_sq_le ?_
         rw [le_div_iff₀ hm.pos, mul_pow]
         linarith
@@ -160,7 +160,7 @@ theorem rangeEqIdeal (sl : AddSubmonoidCoeffCondition) (arrGt : AddSubmonoidIsFo
       have matrixInProof_113 : x * ‖a‖ ≤ y * ‖a‖ := mul_le_mul_of_nonneg_right idealQuotient.le a0
       have q1Impl := mul_le_mul_of_nonneg_left (powBoundInProof_1311 u0 matrixInProof_113 ((le y y1Impl).trans_lt a1)) (by linarith : 0 ≤ C)
       rw [lieLeNorm] at hY
-      have q2Impl : (1 : ℝ) ≤ 1 / (1 - (x * ‖a‖) ^ 2) := by rw [le_div_iff₀ finsuppStrictBound]; nlinarith
+      have q2Impl : (1 : ℝ) ≤ 1 / (1 - (x * ‖a‖) ^ 2) := by rw [le_div_iff₀ argumentInProof_399]; nlinarith
       have q3Impl := mul_le_mul_of_nonneg_left (add_le_add (hY.trans (mul_le_mul_of_nonneg_left sc C0)) q2Impl) (sub_nonneg.2 matrixInProof_113)
       have q4Impl : (y * ‖a‖ - x * ‖a‖) * (C₁ * (√(2 / c) / (1 - (x * ‖a‖) ^ 2)) + 1 / (1 - (x * ‖a‖) ^ 2)) =
           C * ((y * ‖a‖ - x * ‖a‖) / (1 - (x * ‖a‖) ^ 2)) := by rw [hC]; ring

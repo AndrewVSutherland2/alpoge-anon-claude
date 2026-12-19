@@ -16,7 +16,7 @@ class MatrixPderivGtNotAndCases {K : Type} [Field K] (T : intermediateFieldInPro
 theorem mulIdentity.submatrixIdentity (c : contDiffAtEqFderiv K (α × β) ≤ s.mvPolynomialInProof_3 i) : mulIdentity s (contDiffAtEqFderiv K α) i := ⟨le_of_add_le_left (Fintype.card_sum.ge.trans c)⟩
 theorem mulIdentity.r (c : contDiffAtEqFderiv K (α × β) ≤ s.mvPolynomialInProof_3 i) : mulIdentity s (contDiffAtEqFderiv K β) i := ⟨le_of_add_le_right (Fintype.card_sum.ge.trans c)⟩
 instance IsAlgebraicCoeffCondition.subringLinearMap {f : α → β} [h : submoduleInProof_4 T s f i] : IsAlgebraicCoeffCondition T s f i := ⟨h⟩
-instance (priority := 20) IsAlgebraicCoeffCondition.productSubmodules [Fintype σ] {f : α → σ → β} [mulIdentity s (contDiffAtEqFderiv K (α × (σ → β))) i] [h : ∀ x, IsAlgebraicCoeffCondition T s (fun a => f a x) j] :
+instance (priority := 20) IsAlgebraicCoeffCondition.pi [Fintype σ] {f : α → σ → β} [mulIdentity s (contDiffAtEqFderiv K (α × (σ → β))) i] [h : ∀ x, IsAlgebraicCoeffCondition T s (fun a => f a x) j] :
     IsAlgebraicCoeffCondition T s f (max i j + 1) :=
   ⟨⟨(logDet.hIntervalIntegrableGt (h := fun x => (h x).p.g.comp₂ (S := fun _ a b => b = f a x) _ Prod.fst (fun p : α × (σ → β) => p.2 x) _ _)).up.continuousAtGt fun _ _ => funext_iff⟩⟩
 namespace submoduleInProof_4

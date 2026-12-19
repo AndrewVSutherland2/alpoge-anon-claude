@@ -432,7 +432,7 @@ theorem existsToNatToNatOfNonneg (V : Submodule ℂ (MatrixMvPolynomialCondition
 
 end
 
-theorem vMembership_40 : ∀ n (L : LieLattice n) T (R : AdicIndexBounds.MemLineSpanInclData L T) (V : Submodule ℂ (MatrixMvPolynomialCondition n ℂ)), (pts L).Nonempty →
+theorem vMembership_40 : ∀ n (L : LieLattice n) T (R : AdicIndexBounds.MemLineSpanInclData L T) (V : Submodule ℂ (MatrixMvPolynomialCondition n ℂ)), (periodPoints L).Nonempty →
     Lie.Sub L V → (∀ j, R.z j ∈ V → R.z (R.valuationSubringInProof_2 j) ∈ V) → ∀ i,
       (R.A · i) ∈ Submodule.span ℤ ((fun j => (R.A · j)) '' {j | R.z j ∈ V}) → R.z i ∈ V := by
   intro n L T R V _ hV hng i hi

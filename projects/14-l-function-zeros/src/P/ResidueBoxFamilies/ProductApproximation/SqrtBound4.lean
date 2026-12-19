@@ -7,7 +7,7 @@ public import P.ResidueBoxFamilies.OrderReduction.ExistsMatrixNeZero2
 public import P.ResidueBoxFamilies.ProductApproximation.MatrixLeMul
 public import P.ResidueBoxFamilies.OrderReduction.RLeCard2
 public import P.ResidueBoxFamilies.ProductApproximation.DBound
-public import P.ResidueBoxFamilies.ProductApproximation.HUSqrtNonneg
+public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
 
 @[expose] public section
 
@@ -16,7 +16,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.LieSubNormalizerClsData
+namespace ArtinLSeries.ProductFamilyEstimates.LieSubNormalizerClsData
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates
 
@@ -45,10 +45,10 @@ private theorem logIdentity_180 (k : ℕ) : Real.log ((2 ^ k : ℕ) : ℝ) = k *
   push_cast
   rw [Real.log_pow]
 
-private theorem logBound_575 {k l : ℕ} (existsDenCast : k ≤ l) :
+private theorem logBound_575 {k l : ℕ} (argumentInProof_398 : k ≤ l) :
     Real.log ((2 ^ k : ℕ) : ℝ) ≤ Real.log ((2 ^ l : ℕ) : ℝ) := by
   rw [logIdentity_180, logIdentity_180]
-  exact mul_le_mul_of_nonneg_right (by exact_mod_cast existsDenCast) (Real.log_nonneg (by norm_num))
+  exact mul_le_mul_of_nonneg_right (by exact_mod_cast argumentInProof_398) (Real.log_nonneg (by norm_num))
 
 private theorem powBoundInProof_1146 {T : ℝ} {a b j : ℕ} (hT : 1 ≤ T) (hTj : T ^ 10 ≤ (2 : ℝ) ^ j)
     (hab : a + j ≤ b) : ((2 ^ a : ℕ) : ℝ) * T ^ 4 ≤ ((2 ^ b : ℕ) : ℝ) := by
@@ -181,6 +181,6 @@ theorem sqrtBound_48 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperDa
   refine ⟨s₄, ?_, fun δ hδ => ?_⟩
   · rw [lamInProof_117, hOneStrictBound_7, hy₂, hy₁]
   · rw [lamInProof_117]
-    exact artinLSeriesAct (by linarith) (by push_cast; linarith) (hPowEqBy_243 _ (hab₂ _ (hab₁ δ hδ)))
+    exact productApprox_mono (by linarith) (by push_cast; linarith) (hPowEqBy_243 _ (hab₂ _ (hab₁ δ hδ)))
 
-end ArtinLSeries.CutOutInWeightImpl.LieSubNormalizerClsData
+end ArtinLSeries.ProductFamilyEstimates.LieSubNormalizerClsData

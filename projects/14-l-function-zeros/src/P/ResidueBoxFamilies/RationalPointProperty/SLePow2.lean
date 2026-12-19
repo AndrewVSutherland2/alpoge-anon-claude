@@ -4,7 +4,7 @@ public import P.ResidueBoxFamilies.RationalPointProperty.Matrix2
 public import P.ResidueBoxFamilies.RationalPointProperty.Matrix
 public import P.ResidueBoxFamilies.RationalPointProperty.SubringIdentityIdentity
 public import P.ResidueBoxFamilies.OrderReduction.ElimBoundHRData
-public import P.ResidueBoxFamilies.RationalPointProperty.ZModGtRestrict
+public import P.ResidueBoxFamilies.RationalPointProperty.DistLeAddComap
 public import P.ResidueBoxFamilies.RationalPointProperty.FamZMod
 public import P.ResidueBoxFamilies.RationalPointProperty.MinGt
 public import P.ResidueBoxFamilies.RationalPointProperty.NeZeroLeLog
@@ -22,8 +22,8 @@ namespace ArtinLSeries.Base.BaseBoxTheory
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ResidueFamilyEstimates ArtinLSeries.RampProfiles ArtinLSeries.Filter ArtinLSeries.Base
 
 theorem sLePow_5 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) : ∃ naturalInProof_34 : ℕ, ∀ ce : ℕ, naturalInProof_34 ≤ ce → ∃ C₀ c₀ : ℕ, ∀ C c : ℕ, C₀ ≤ C → c₀ ≤ c →
-    ∀ (B x : ℝ) (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (h η ε Θ : ℝ) (m κ kl hMap N R : ℕ) [NeZero N],
-    InjectiveMulVecCondition ce C c B x sc h η ε Θ m κ kl hMap N R →
+    ∀ (B x : ℝ) (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (h η ε Θ : ℝ) (m κ kl argumentInProof_413 N R : ℕ) [NeZero N],
+    InjectiveMulVecCondition ce C c B x sc h η ε Θ m κ kl argumentInProof_413 N R →
     ∀ (W : ℕ) [NeZero W], (W : ℝ) * sc.T ^ 10 ≤ N → (16 / ε) ^ m * sc.T ^ c ≤ W →
     ∀ (y : FamImpl w (BoxShearEstimates.Box fun _ : matrixInProof_2 κ m => N)) (R' D o U δ e₁ S Λ e : ℝ),
       1 ≤ R' → R' ≤ sc.T ^ (1 / 2 : ℝ) → 0 ≤ D → D ≤ h * sc.T → 0 ≤ o → 0 ≤ δ → 0 ≤ e₁ → 0 ≤ e →
@@ -31,13 +31,13 @@ theorem sLePow_5 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) : �
       sc.T ^ (1 / 1000 : ℝ) / 20 ≤ U → U ≤ 9 / 20 * sc.T ^ (1 / 1000 : ℝ) →
       RationalPointInProof y R' D o → distLeAdd y S Λ e →
       AlgebraMapCondition_2 sc (fun α : matrixInProof_2 κ m => (matrixInProof_230 η m α.2).of_applyInProof h η) y (3 * sc.n * Real.log sc.Y) U δ →
-      (∀ ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc W ((matrixInProof_223 kl hMap m α.2).of_applyInProof h η), (∀ α, NeZeroSubmoduleZModData (ζ α)) →
-        Le zMod_2 y (FamImpl.productSubmodules fun α => (ζ α).toFamImpl) e₁) →
+      (∀ ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc W ((matrixInProof_223 kl argumentInProof_413 m α.2).of_applyInProof h η), (∀ α, NeZeroSubmoduleZModData (ζ α)) →
+        Le zMod_2 y (FamImpl.pi fun α => (ζ α).toFamImpl) e₁) →
       RationalPointInProof (FamImpl.smul 5 (famZMod_2 (1 / 5) (fun _ : matrixInProof_2 κ m => W) y)) (5 * R' + Θ ^ C) (5 * D + sc.T ^ c) (5 * o + sc.T ^ (-(49 / 50 : ℝ))) := by
   refine ⟨0, fun ce _ => ⟨5, 300, fun C c hC hc => ?_⟩⟩
-  intro B x w sc h η ε Θ m κ kl hMap N R _ hSt W _ hWDvdN hWcImpl y R' D o U δ e₁ S Λ e hPowEqLeCeil hbalanced_3 hD0 hbalanced hONonneg_2 hValueNonneg he₁ he0
+  intro B x w sc h η ε Θ m κ kl argumentInProof_413 N R _ hSt W _ hWDvdN hWcImpl y R' D o U δ e₁ S Λ e hPowEqLeCeil hbalanced_3 hD0 hbalanced hONonneg_2 hValueNonneg he₁ he0
     hValueNonneg_23 hPowBound_91 hST extInProof hU2Impl hy hMod hMatrixGtOfApply hLe
-  have hs := hSt.isDedekindDomainNeIsIntegral
+  have hs := hSt.scales
   have hTBound_2 : (100 : ℝ) ≤ sc.T := sc.tEqLeSelfPowLe
   have hLtOfLtOfLeIdentity : 0 < sc.T := by linarith
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := by linarith
@@ -145,7 +145,7 @@ theorem sLePow_5 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) : �
     have t2 : 100 * Θ ^ 2 ≤ Θ ^ 3 := by
       have := mul_le_mul_of_nonneg_right hΘ (sq_nonneg Θ); linarith
     linarith
-  have ltOfLeOfNeSubAddCancel : 3306 * Θ ^ 3 ≤ Θ ^ 5 := by
+  have argumentInProof_482 : 3306 * Θ ^ 3 ≤ Θ ^ 5 := by
     have := mul_le_mul_of_nonneg_right hTBound_3 (pow_nonneg hFrameIdentity_4 3)
     have := pow_nonneg hFrameIdentity_4 3
     linarith

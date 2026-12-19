@@ -1,5 +1,5 @@
 import P.EffectiveAbelianVarieties.AlgebraicTorsionValues.SubmoduleMatrixFrameData
-import P.EffectiveAbelianVarieties.LatticePeriodicFunctions.ForallBoolIsOpenUniv
+import P.EffectiveAbelianVarieties.LatticePeriodicFunctions.ExistsEquationsCuttingOutImage
 import P.EffectiveAbelianVarieties.ProjectiveThetaEmbeddings.CanonicalHeights5
 import P.EffectiveAbelianVarieties.CanonicalHeightBasics.FactorialBoundIdentity
 import P.EffectiveAbelianVarieties.ProjectiveThetaEmbeddings.SupportLeLog
@@ -9,7 +9,7 @@ import P.EffectiveAbelianVarieties.LatticePeriodicFunctions.CanonicalHeights3
 import P.EffectiveAbelianVarieties.CanonicalHeightBasics.OverEqLift
 import P.EffectiveAbelianVarieties.CanonicalHeightBasics.CanonicalHeights
 import P.EffectiveAbelianVarieties.CanonicalHeightBasics.ChartAtEqFderiv
-import P.EffectiveAbelianVarieties.InterpolationDeterminants.ProveClosedDistanceConstraints
+import P.EffectiveAbelianVarieties.InterpolationDeterminants.ZariskiClosureSubgroupAndRational
 import P.EffectiveAbelianVarieties.LatticePeriodicFunctions.AevalIdentity
 import P.EffectiveAbelianVarieties.AlgebraicTorsionValues.Move
 import P.EffectiveAbelianVarieties.CanonicalHeightBasics.LogLeFinrank
@@ -146,7 +146,7 @@ theorem canonicalHeightsCanonicalHeights_12 : ValuationSubringIsHomogeneous_3 :=
 theorem canonicalHeightsCanonicalHeights_6 : SubmoduleFiniteDimensionalCondition := CanonicalHeights.P.chartAtEqFderiv
 theorem canonicalHeightsCanonicalHeights_32 : SubmoduleCardCondition_9 := CanonicalHeights.P.canonicalHeights_14 canonicalHeightsCanonicalHeights_6
 theorem canonicalHeightsCanonicalHeights_5 : FiniteDimensionalNumberField := CanonicalHeights.P.canonicalHeights_11
-theorem canonicalHeightsProveClosed : ValuationSubringCondition_2 := CanonicalHeights.P.proveClosedDistanceConstraints
+theorem canonicalHeightsProveClosed : ValuationSubringCondition_2 := CanonicalHeights.P.zariskiClosure_subgroup_and_rational
 theorem canonicalHeightsSupportMonomial_2 : MatrixFiniteDimensionalCondition := CanonicalHeights.P.logHeightBound_8 supportMonomial_27 yPairCondition
 theorem canonicalHeightsCardCondition_5 : FinrankSubmoduleCondition := CanonicalHeights.P.valueEqZero_11
 theorem cardCondition_42 : CardCondition_24 := CanonicalHeights.P.canonicalHeightsCardCondition

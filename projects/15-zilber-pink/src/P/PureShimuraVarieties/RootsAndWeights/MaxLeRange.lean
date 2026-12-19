@@ -17,7 +17,7 @@ theorem subringMvPolynomial_19 {r : ℕ} {A : ElimZeroCondition r} {ϖ v : submo
 omit [Fintype ι] in
 theorem intermediateFieldBound : subringInProof_5 (S.mvPolynomialInProof_3 j) (1 : PrimrecConstCondition ι) := fun p q => by rw [one_apply]; split_ifs; exacts [oneMemPow, starIdentitySubEqAddNeg]
 theorem mvPolynomialGt_32 {σ : Type} [Fintype σ] (a : Fintype.card σ ≤ S.mvPolynomialInProof_3 1) (b : Fintype.card ι ≤ S.mvPolynomialInProof_3 1) (f : ι → ι → σ) {R : ℕ} (l : S.mvPolynomialInProof_3 4 ≤ R) :
-    TotalDegreeCondition R (of fun p q => MvPolynomial.X (f p q) : Matrix ι ι (MvPolynomial σ ℤ)).det := by
+    SizeAtMost R (of fun p q => MvPolynomial.X (f p q) : Matrix ι ι (MvPolynomial σ ℤ)).det := by
   have : PureShimuraBounds.matrixInProof_9 R (of fun p q => MvPolynomial.X (f p q) : Matrix ι ι (MvPolynomial σ ℤ)).det := by
     rw [det_apply']
     refine matrixInProof_46 (matrixMonomial (R := S.mvPolynomialInProof_3 3) ?_ fun e _ => matrixInProof_46 (matrixInProof_99 (R := S.mvPolynomialInProof_3 2) (a.trans S.up) ?_ (matrixInProof_46 (submoduleMemCard a b
@@ -32,7 +32,7 @@ include c
 omit [DecidableEq ι] in
 theorem subringMvPolynomial_10 (a : subringInProof_5 (S.mvPolynomialInProof_3 j) M) (b : subringInProof_5 (S.mvPolynomialInProof_3 j) N) : subringInProof_5 (S.mvPolynomialInProof_3 (j + 2)) (M * N) := fun p q => smImpl (c _) fun k _ => evalGtIdentity (a p k) (b k q)
 theorem subringMvPolynomial_18 {d : ℝ} {u : ℚ} (a : IsAlgebraicSubringCondition (S.mvPolynomialInProof_3 6) (d : ℂ)) (b : IsAlgebraicSubringCondition (S.mvPolynomialInProof_3 6) (u : ℂ)) (y : subringInProof_5 (S.mvPolynomialInProof_3 6) M) : subringInProof_5 (S.mvPolynomialInProof_3 12) (kkImpl d u M) := fun p q =>
-  natDegreeNeEval_2 (j := 11) (intermediateFieldBound p q) (evalGtIdentity (j := 10) (evalGtIdentity (j := 9) (up (evalGtIdentity (nonnegativeInProof (c := 2) (starIdentity (S.factorialBoundIdentity _))) b)) (subringFderivIdentity (natDegreeNeEval_2 (j := 8) oneMemPow (evalGtIdentity (j := 7) (up a)
+  natDegreeNeEval_2 (j := 11) (intermediateFieldBound p q) (evalGtIdentity (j := 10) (evalGtIdentity (j := 9) (up (evalGtIdentity (natCast_of_le (c := 2) (starIdentity (S.factorialBoundIdentity _))) b)) (subringFderivIdentity (natDegreeNeEval_2 (j := 8) oneMemPow (evalGtIdentity (j := 7) (up a)
     (mvPolynomialEqX b (starIdentity (S.factorialBoundIdentity _))))))) (natDegreeNeEval_2 (j := 9) (up (y p q)) (evalGtIdentity (j := 8) (up b) (subringMvPolynomial_10 c y y p q))))
 end
 variable {F G : Sc}
@@ -43,7 +43,7 @@ theorem colOfRealNeZero (hG : WithTopCondition F G) : SubringContainsSpecialLine
     Fintype.mem_piFinset.2 fun i => mem_Icc.2 (abs_le.1 (w.valuationLePow m a i))) fun m _ m' _ e => sub_eq_zero.1 (by_contra fun d => by
       have := w.pos _ d
       rw [mulVec_sub, ← w.zModMatrix, ← w.zModMatrix, sub_right_injective e, sub_self, dotProduct_zero] at this
-      exact this.false)).trans (le_trans (by simp) ((derivIdealSheafIterate_pow_le (a := 3) ((starIdentity b).trans (Nat.le_add_right _ _))
+      exact this.false)).trans (le_trans (by simp) ((pow_le_of_le_add_two (a := 3) ((starIdentity b).trans (Nat.le_add_right _ _))
         (l.trans (Nat.le_add_right _ _))).trans (((monoMvPolynomial hG.1 b).mulEqDiagonal 0 1).trans (fin hG b 1))))
   refine ⟨c, fun p a i => ?_, fun I I' β t i => ?_⟩
   · obtain ⟨u, v⟩ := w.adjoinEqTop (P := fun m => (∀ i, 0 ≤ m i) ∧ ∑ i, m i ≤ #{m' ∈ s | ∑ i, m' i < ∑ i, m i}) (by simp) (fun m a i _ k =>
@@ -132,12 +132,12 @@ theorem aevalIdentity_12 (hG : WithTopCondition F G) : ContainsSpecialLinearSubm
   let S := starIdentity_4 0 hAckBound
   have cs : ∀ j, #(univ : Finset s) ≤ S.mvPolynomialInProof_3 j := fun j => (card_univ.trans (Fintype.card_coe s)).trans_le (matrixInProof_54.trans (S.up j.zero_le))
   have : Nonempty s := ⟨⟨0, w.z.1⟩⟩
-  choose! pp qq natDegreeEqEval using fun b (m : b ∈ β) => w.valuationStrictBound (t.aevalIdentity_12 b m).1
+  choose! pp qq argumentInProof_493 using fun b (m : b ∈ β) => w.valuationStrictBound (t.aevalIdentity_12 b m).1
   have hPowLeG : S.mvPolynomialInProof_3 (12 + 2 * #β) ≤ G R := by
     have a : #β ≤ #((univ : Finset s) ×ˢ (univ : Finset s)) := card_le_card_of_injOn (fun b => (pp b, qq b)) (fun _ _ => by simp)
       fun b m b' m' e => by
         obtain ⟨e1, e2⟩ := Prod.mk.inj e
-        exact add_left_cancel ((natDegreeEqEval b m).symm.trans (by rw [e1, e2, natDegreeEqEval b' m']))
+        exact add_left_cancel ((argumentInProof_493 b m).symm.trans (by rw [e1, e2, argumentInProof_493 b' m']))
     rw [card_product] at a
     have a' := a.trans (mulLeMax (x := R) (cs 0) (cs 0))
     have b1Impl : 65536 ≤ finrankEqSubmodule R := hAckBound.trans (bLePow_2 R)
@@ -147,14 +147,14 @@ theorem aevalIdentity_12 (hG : WithTopCondition F G) : ContainsSpecialLinearSubm
   have sY : ∀ b ∈ β, ∀ u : ℚ, (∃ k ≤ 80 * (Fintype.card s * Fintype.card s), (u : ℂ) = k) →
       subringInProof_5 (S.mvPolynomialInProof_3 12) (kkImpl (c b) u (Y b)) ∧ subringInProof_5 (S.mvPolynomialInProof_3 12) (kkImpl (c b) u (-Y b)) := fun b m u ⟨k, k1Impl, k2Impl⟩ => by
     have e : (c b : ℂ) = (∏ i, (η i : ℂ) ^ (pp b).1 i) * (∏ i, (η i : ℂ) ^ (qq b).1 i)⁻¹ := by
-      simp only [c, natDegreeEqEval b m, Pi.add_apply, zpow_add₀ (hValuePos_3 _), prod_mul_distrib, mul_inv,
+      simp only [c, argumentInProof_493 b m, Pi.add_apply, zpow_add₀ (hValuePos_3 _), prod_mul_distrib, mul_inv,
         mul_inv_cancel_left₀ (prod_ne_zero_iff.2 fun i _ => zpow_ne_zero ((pp b).1 i) (hValuePos_3 i))]
       push_cast; rfl
     have c1 : IsAlgebraicSubringCondition (S.mvPolynomialInProof_3 1) (c b : ℂ) := by rw [e]; exact evalGtIdentity (j := 0) (hR (pp b)) (subringFderivIdentity (hR (qq b)))
-    have u1 : IsAlgebraicSubringCondition (S.mvPolynomialInProof_3 1) (u : ℂ) := k2Impl ▸ nonnegativeInProof (k1Impl.trans ((mulLeMax ((starIdentity hAckBound).trans (bLePow_2 R)) (mulLeMax (cs 0) (cs 0))).trans (S.mulEqDiagonal 0 2)))
+    have u1 : IsAlgebraicSubringCondition (S.mvPolynomialInProof_3 1) (u : ℂ) := k2Impl ▸ natCast_of_le (k1Impl.trans ((mulLeMax ((starIdentity hAckBound).trans (bLePow_2 R)) (mulLeMax (cs 0) (cs 0))).trans (S.mulEqDiagonal 0 2)))
     have y1Impl : subringInProof_5 (S.mvPolynomialInProof_3 4) (Y b) := fun p q => constantCoeffEqAdd (subringMvPolynomial_19 p q) (evalGtIdentity c1 (subringMvPolynomial_19 q p))
     exact ⟨subringMvPolynomial_18 cs (up c1) (up u1) fun p q => up (y1Impl p q), subringMvPolynomial_18 cs (up c1) (up u1) fun p q => (congrArg _ (zero_sub _)).mp (constantCoeffEqAdd starIdentitySubEqAddNeg (y1Impl p q))⟩
-  clear natDegreeEqEval
+  clear argumentInProof_493
   obtain ⟨K, K', flipCondition, ⟨mvPolynomialInProof, k1Impl⟩, k2Impl, k3, k4, k5⟩ : ∃ K K' : PrimrecConstCondition s, (subringInProof_5 (S.mvPolynomialInProof_3 (12 + 2 * #β)) K ∧ subringInProof_5 (S.mvPolynomialInProof_3 (12 + 2 * #β)) K') ∧ (K * K' = 1 ∧ DiagonalMvPolynomialCondition E K ∧ DiagonalMvPolynomialCondition E K' ∧ Kᴴ * diagonal (fun p : s =>
       ∏ i, (η i : ℂ) ^ p.1 i) * K = diagonal fun p : s => ∏ i, (η i : ℂ) ^ p.1 i) ∧
       (∀ I₁, I ⊆ I₁ → MinusculeWeights.matrixInProof_2 (ofRealIdentity_4 A ϖ s col I₁) K K' ∧ MinusculeWeights.matrixInProof_2 (ofRealIdentity_4 A ϖ s col I₁) K' K) ∧
@@ -303,7 +303,7 @@ theorem maxLeRange (hG : WithTopCondition F G) : RangeAlgebraMapCondition G := b
     have := (addIff_12 w c p.2 ne).1 (e ▸ q.2)
     simp only [mU, e, o, addEqInsert w c p.2 ne (e ▸ q.2), card_insert_of_notMem (mt mem_of_mem_erase this.2), card_erase_add_one this.1]).symm
   let u : Fin (n + 1) → s := fun k => ⟨_, (powIdentity_2 w c h₀ c₀ k).1⟩
-  have fromBlocksIdentity : ∀ x : PrimrecConstCondition s, x.submatrix u u = (matrixInProof_20 s g m₀)ᵀ * x * matrixInProof_20 s g m₀ := fun x => Matrix.ext fun a b =>
+  have argumentInProof_473 : ∀ x : PrimrecConstCondition s, x.submatrix u u = (matrixInProof_20 s g m₀)ᵀ * x * matrixInProof_20 s g m₀ := fun x => Matrix.ext fun a b =>
     ((mBImpl w c h₀ c₀ _ a b).trans ((congrFun₂ (transpose_mul xᵀ _) a _).symm.trans (mBImpl w c h₀ c₀ _ _ a))).symm
   refine ⟨U', (and_iff_right_of_imp fun k₀ => ⟨⟨fun p a => mvPolynomialIffEven.2 ((mU p).1 a).1, cUImpl, fun C k => diagonalIdentity_2 fun p q z => ?_, fun X m z => ?_⟩, fun σ C k =>
     diagonalIdentity_2 fun p q z => ?_, k₀.imp fun _ => And.right⟩).2 ⟨MinusculeWeights.matrixInProof_9 A ϖ s g (of fun a b => .X (u a, u b)), fun p q => ?_, ?_⟩⟩
@@ -339,7 +339,7 @@ theorem maxLeRange (hG : WithTopCondition F G) : RangeAlgebraMapCondition G := b
       simp
     · exact map_zero _
   simp only [hDLeG]
-  refine ⟨by rw [fromBlocksIdentity, Matrix.mul_one, intermediateFieldPowerSeries w c h₀ c₀, matrixEqOne_53 w c], fun x x1 x2Impl powBoundInProof_2 powBoundInProof_8 => ?_⟩
+  refine ⟨by rw [argumentInProof_473, Matrix.mul_one, intermediateFieldPowerSeries w c h₀ c₀, matrixEqOne_53 w c], fun x x1 x2Impl powBoundInProof_2 powBoundInProof_8 => ?_⟩
   have aevalSubalgebraCoe : ∀ m ∈ s, Even (primrecSucc I' m + π) → subMemSubmodule A ϖ g m = {0} → x * matrixInProof_20 s g m = matrixInProof_20 s g m * x.submatrix u u := fun m a b e => by
     have t := congrArg transpose (pB _ h₀ e₀ c₀)
     rw [transpose_mul, inlGtInr, diagonal_transpose] at t
@@ -347,7 +347,7 @@ theorem maxLeRange (hG : WithTopCondition F G) : RangeAlgebraMapCondition G := b
       rw [← Matrix.mul_assoc, mulIdentityEqMatrix w c a e ne, Matrix.mul_assoc, ← mulIdentityIdentity, ← transpose_mul, mulIdentityEqMatrix w c h₀ c₀ ne.symm, transpose_mul,
         transpose_single, Matrix.mul_assoc]))
     rw [← Matrix.mul_assoc (inlGtInr U'), pB m a b e, Matrix.mul_assoc (matrixInProof_20 s g m), inlGtInr, t] at this
-    simpa only [fromBlocksIdentity, Matrix.mul_assoc, intermediateFieldPowerSeries w c h₀ c₀, Matrix.mul_one] using this.symm
+    simpa only [argumentInProof_473, Matrix.mul_assoc, intermediateFieldPowerSeries w c h₀ c₀, Matrix.mul_one] using this.symm
   have d1 : (x.submatrix u u).det = 1 := by
     refine powBoundInProof_8 _ (Set.mem_of_eq_of_mem (det_eq_prod_roots_charpoly _) (multiset_prod_mem (S := Submonoid.closure _) _
       fun t a => Submonoid.subset_closure ?_)) ?_
@@ -389,7 +389,7 @@ theorem maxLeRange (hG : WithTopCondition F G) : RangeAlgebraMapCondition G := b
       matrixInProof_20 s g m₀ := Matrix.ext fun p k => by
     simp only [mul_diagonal, diagonal_mul, matrixInProof_20, of_apply]
     split_ifs with a <;> simp [*]
-  rw [transpose_submatrix, fromBlocksIdentity yᵀ, Matrix.mul_assoc _ (matrixInProof_20 s g m₀), hB, Matrix.mul_assoc, Matrix.mul_assoc _ (matrixInProof_20 s g m₀),
+  rw [transpose_submatrix, argumentInProof_473 yᵀ, Matrix.mul_assoc _ (matrixInProof_20 s g m₀), hB, Matrix.mul_assoc, Matrix.mul_assoc _ (matrixInProof_20 s g m₀),
     ← aevalSubalgebraCoe _ h₀ e₀ c₀, Matrix.mul_assoc, ← Matrix.mul_assoc yᵀ, ← Matrix.mul_assoc (yᵀ * _), e, ← hB, ← Matrix.mul_assoc,
     intermediateFieldPowerSeries w c h₀ c₀, Matrix.one_mul]
 end PureShimuraBounds.ComplexityBounds.ContainsSpecialLinearCardCondition_8

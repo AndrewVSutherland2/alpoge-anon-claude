@@ -185,9 +185,9 @@ theorem padicValRatEqValuation (hFI : NumberFieldIsGaloisCondition_11) (hOB : Nu
       constructor <;> omega
     obtain ⟨f, hf1, hValueEqZero_42, hfe⟩ : ∃ f : icc_4 B s A, f.2.1 = 1 ∧ f.1 = β₀ ∧ ∀ i, f.addSubmonoidIffCoeff i = e i :=
       ⟨(β₀, 1, fun i => ⟨e i, germInProof_15 i⟩), rfl, rfl, fun _ => rfl⟩
-    have rEqZero : f.2.1 ≠ 0 := by rw [hf1]; decide
-    have hIccIdentity_7 : f.inlEqOne = 1 := by rw [icc_4.inlEqOne, ite_eq_right rEqZero]
-    refine ⟨f, k, fun _ => ⟨hValueEqZero_42, hk2Impl, by rw [hf1]; decide, fun h => absurd h rEqZero, fun _ => ?_, ?_⟩⟩
+    have argumentInProof_438 : f.2.1 ≠ 0 := by rw [hf1]; decide
+    have hIccIdentity_7 : f.inlEqOne = 1 := by rw [icc_4.inlEqOne, ite_eq_right argumentInProof_438]
+    refine ⟨f, k, fun _ => ⟨hValueEqZero_42, hk2Impl, by rw [hf1]; decide, fun h => absurd h argumentInProof_438, fun _ => ?_, ?_⟩⟩
     · by_contra hc
       push Not at hc
       exact sinInProof_4 ⟨hc.1, hc.2.1, hc.2.2⟩
@@ -210,8 +210,8 @@ theorem padicValRatEqValuation (hFI : NumberFieldIsGaloisCondition_11) (hOB : Nu
         h2 _ _ (hx0 _) (zpow_ne_zero _ hU0Impl), powEqMul_90 padicValIntInProof_4 hw hU0Impl, hUo]
       push_cast
       linarith [he2Impl i]
-    · have hupImpl : f.minNatAbsInProof l c W = W := by rw [icc_4.minNatAbsInProof, ite_eq_right rEqZero]
-      rw [ite_eq_right rEqZero, ite_eq_right    rEqZero, hb u _ hu, hupImpl, hku]
+    · have hupImpl : f.minNatAbsInProof l c W = W := by rw [icc_4.minNatAbsInProof, ite_eq_right argumentInProof_438]
+      rw [ite_eq_right argumentInProof_438, ite_eq_right    argumentInProof_438, hb u _ hu, hupImpl, hku]
       push_cast
       linarith
 

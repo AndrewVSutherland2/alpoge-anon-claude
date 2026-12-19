@@ -9,15 +9,15 @@ import P.WittLinearExtension.TeichmullerFibres.MatrixZMod
 import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.MatrixIdentity
 import P.Framework.SubmoduleSystems.LatticeSystemsAndDegrees.MatrixDerivationCondition
 import P.Framework.SubmoduleSystems.CAT0Geometry.TendstoLimUnderEqGe2
-import P.ResidueConePoints.ProfileSpans.ArtinLSeries
+import P.ResidueConePoints.ProfileSpans.ProfileInnerProductIntegrals
 
 @[expose] public section
 
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.IsSaturatedImpl.ValRevEqOneOfDvdOneTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.IsSaturatedImpl ArtinLSeries.MatrixCommuteCondition
+namespace ArtinLSeries.ProfileConeEstimates.ValRevEqOneOfDvdOneTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.ProfileConeEstimates ArtinLSeries.MatrixCommuteCondition
 
 variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} [W.IsDense] {D : PrimeDigitModel W} (S : PrimePowerFiltrationSystem D) {n : ℕ}
 
@@ -32,10 +32,10 @@ private def elimInr_47 (m k : ℕ) (ϖ : ℝ≥0) (f : ℝ → ℕ) : FinSignTyp
 private def cardInProof_68 (m : ℕ) (ϖ : ℝ≥0) (f : ℝ → ℕ) : FinSignTypeAttributeData m :=
   fun i j μ => if j < f μ then ϖ * ((3 * (m - (i : ℕ)) : ℕ) : ℝ≥0) else 0
 
-private theorem addEqCard_4 : (ϖ • artinLSeriesIsSaturated (fun i : Fin (m + 1) => 3 * (m - (i : ℕ))) f) = cardInProof_68 m ϖ f := by
+private theorem addEqCard_4 : (ϖ • scaledStepProfile (fun i : Fin (m + 1) => 3 * (m - (i : ℕ))) f) = cardInProof_68 m ϖ f := by
   funext i j μ
-  simp only [cardInProof_68, artinLSeriesIsSaturated, Pi.smul_apply, smul_eq_mul, nsmul_eq_mul]
-  unfold ArtinLSeries.IsSaturatedImpl.adjoinEqTop
+  simp only [cardInProof_68, scaledStepProfile, Pi.smul_apply, smul_eq_mul, nsmul_eq_mul]
+  unfold ArtinLSeries.ProfileConeEstimates.adjoinEqTop
   by_cases h : j < f μ <;> simp [h]
 
 private theorem toNNRealInProof_21 (hf : OfSupportFiniteCoeCondition p n ϖ f) : MeasurableConditionCondition n (toNNRealInProof_25 m k f) :=
@@ -135,10 +135,10 @@ private theorem coneIdentity_36 {Z : MixedSampleSpace → Fin (m + 1) → ZMod (
   rw [h0, ZeroFreeHalfPlane.Cone.coreIdentityConeEq S (fun _ => measurableConstLeRfl _) 0 (ArtinLSeries.ProjectiveLineCones.PrimeCharPCondition_5.aevalIdentityGt hZImpl _), RadialMetricAction.valueEqZero_3]
 
 private theorem addEqToNNReal (hf : OfSupportFiniteCoeCondition p n ϖ f) :
-    (ϖ • artinLSeriesIsSaturated (fun i : Fin (m + 1) => 4 * (m - (i : ℕ) + k)) f) = toNNRealInProof_25 m k f + elimInr_47 m k ϖ f := by
+    (ϖ • scaledStepProfile (fun i : Fin (m + 1) => 4 * (m - (i : ℕ) + k)) f) = toNNRealInProof_25 m k f + elimInr_47 m k ϖ f := by
   funext i j μ
-  simp only [artinLSeriesIsSaturated, Pi.smul_apply, Pi.add_apply, toNNRealInProof_25, elimInr_47]
-  simp only [ArtinLSeries.IsSaturatedImpl.adjoinEqTop, smul_eq_mul, nsmul_eq_mul]
+  simp only [scaledStepProfile, Pi.smul_apply, Pi.add_apply, toNNRealInProof_25, elimInr_47]
+  simp only [ArtinLSeries.ProfileConeEstimates.adjoinEqTop, smul_eq_mul, nsmul_eq_mul]
   by_cases h : j < f μ
   · simp only [h, if_true, mul_one]
     have hμ := iccMembership_10 hf (by omega : 0 < f μ)
@@ -154,9 +154,9 @@ private theorem zModDistinct_15 : (-2 : ZMod p) ≠ -1 := fun h =>
 
 private theorem coneRevEqAdd (hf : OfSupportFiniteCoeCondition p n ϖ f) {Z : MixedSampleSpace → Fin (m + 1) → ZMod (p ^ n)} (hZImpl : IsUniformLocal Z) :
     ∀ v ∈ onePointZMod_3 p, (coneRev S n (aevalLam m k ϖ f v) Z (lift p v) ⊞₂ coneRev S n (onePointInfty_10 m k ϖ f v) Z (lift p v) ⊞₂
-      (0 : W.M.F)) = onePointZMod_8 S n (ϖ • artinLSeriesIsSaturated (fun i : Fin (m + 1) => 3 * (m - (i : ℕ))) f)
-        (ϖ • artinLSeriesIsSaturated (fun i : Fin (m + 1) => 3 * (m - (i : ℕ))) f)
-        (ϖ • artinLSeriesIsSaturated (fun i : Fin (m + 1) => 4 * (m - (i : ℕ) + k)) f) Z v := by
+      (0 : W.M.F)) = onePointZMod_8 S n (ϖ • scaledStepProfile (fun i : Fin (m + 1) => 3 * (m - (i : ℕ))) f)
+        (ϖ • scaledStepProfile (fun i : Fin (m + 1) => 3 * (m - (i : ℕ))) f)
+        (ϖ • scaledStepProfile (fun i : Fin (m + 1) => 4 * (m - (i : ℕ) + k)) f) Z v := by
   intro v hvImpl
   rw [addEqCard_4]
   simp only [onePointZMod_3, Finset.mem_insert, Finset.mem_singleton] at hvImpl
@@ -235,9 +235,9 @@ private theorem sMemEval (hW : ZeroFreeHalfPlane.IooCondition) (hf : OfSupportFi
   have hP : MeasurableConditionCondition n (polynomialInProof_3 r m k f) := polynomialInProof_13 hf
   have hInrEqElim : MeasurableConditionCondition n (elimInr_47 m k ϖ f ∘ Fin.rev) := fun i => elimInr_74 hf _
   rw [coneRevEqCone, coneEqRange_3 (cardInProof_108 hf) hP, coneEqRange_3 (toNNRealInProof_21 hf) hP, coneEqRange_3 hInrEqElim hP,
-    artinLSeriesIdentity hW hP, coneEqRange_3 hP hP]
+    matrixZModRange_eq_integral hW hP, coneEqRange_3 hP hP]
   exact measureIdentity_36 (integrableGtRange (cardInProof_108 hf) hP) (integrableGtRange (toNNRealInProof_21 hf) hP) (integrableGtRange hInrEqElim hP)
-    (integrableGtArtinLSeries hW hP) (integrableGtRange hP hP) _ (evalLeRoots hf hmkImpl)
+    (integrable_matrixZModRange_integrand hW hP) (integrableGtRange hP hP) _ (evalLeRoots hf hmkImpl)
 
 theorem coneLeMatrix_6 (hW : ZeroFreeHalfPlane.IooCondition) (hp : 7 ≤ p) (hn : 1 ≤ n) (hϖ : 0 < ϖ) (hf : OfSupportFiniteCoeCondition p n ϖ f)
     (hmkImpl : m + k = r) {Z : MixedSampleSpace → Fin (m + 1) → ZMod (p ^ n)} (hZImpl : IsUniformLocal Z) :
@@ -303,4 +303,4 @@ theorem coneLeMatrix_6 (hW : ZeroFreeHalfPlane.IooCondition) (hp : 7 ≤ p) (hn 
   calc coneInProof_3 p n (polynomialInProof_3 r m k f) (polynomialInProof_3 r m k f) * ϖ = ϖ * coneInProof_3 p n (polynomialInProof_3 r m k f) (polynomialInProof_3 r m k f) := mul_comm _ _
     _ ≤ _ := key
 
-end ArtinLSeries.IsSaturatedImpl.ValRevEqOneOfDvdOneTheory
+end ArtinLSeries.ProfileConeEstimates.ValRevEqOneOfDvdOneTheory

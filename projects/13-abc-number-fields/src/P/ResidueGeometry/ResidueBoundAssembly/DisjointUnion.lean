@@ -45,7 +45,7 @@ def SumIdentityDistCondition (V : ResidueGaussianGeometry p) (t η l ν : ℝ) (
   ∀ g, g = hZImpl p (fun v : Fin ⌈l⌉₊ => ((v : ℕ) : ℤ) + 1) (fun v => q (((v : ℕ) : ℤ) + 1)) σ →
     (⌈l⌉₊ * ν) ^ 2 - 2 * ⌈l⌉₊ * sumIdentity_22 η l ≤ radius g ^ 2 ∧ dist g ((⌈l⌉₊ : ℝ≥0) • q σ) ≤ 3 * l / t
 
-def aevalNeIdeal {W : ResidueGaussianGeometry p} {n : ℕ} {l η : ℝ} (T : TowerConstantsImpl W n l η) (j : ℕ) (E₁ E₂ : MixedSampleSpace → ZMod (p ^ n))
+def aevalNeIdeal {W : ResidueGaussianGeometry p} {n : ℕ} {l η : ℝ} (T : DigitLevelRules W n l η) (j : ℕ) (E₁ E₂ : MixedSampleSpace → ZMod (p ^ n))
     (σ : ℤ) : W.M.F :=
   lab T j 1 (isHomogeneousMemAlgebraMap E₁ E₂ σ) E₂
 end Prime
@@ -209,11 +209,11 @@ theorem sizesLeast (num : DenseGeometryEstimates.SubringSubmoduleCondition) (zer
     (lines : PrimeNeZeroCondition)
     (cons : PrimeNeZeroCondition_48) (testInProof : SumIdentityCondition) (logBound : SubringSubmoduleCondition_6) (onePointInfinite : SubringArithmeticCondition_7)
     (red : SubringSupportMonomialCondition)
-    (polynomialMvPolynomial_2 : ArithmeticCondition_90) (zMod_47 : ArithmeticCondition_77) (placeForm : ArithmeticCondition_101) (aevalEqAlgebraMap : ArithmeticCondition_98)
+    (argumentInProof_496 : ArithmeticCondition_90) (zMod_47 : ArithmeticCondition_77) (placeForm : ArithmeticCondition_101) (argumentInProof_446 : ArithmeticCondition_98)
     (fibre : ArithmeticCondition_97)
     (symDistinct : ArithmeticCondition_89) (least : ArithmeticCondition_91) (sizes : ArithmeticCondition_76) : SubringArithmeticCondition_9 :=
   sizes (least num zero succ small) (symDistinct
-      (fibre logBound (aevalEqAlgebraMap logBound onePointInfinite red lines (polynomialMvPolynomial_2 test mulMemOfReal) testInProof)
+      (fibre logBound (argumentInProof_446 logBound onePointInfinite red lines (argumentInProof_496 test mulMemOfReal) testInProof)
     (placeForm test mulMemOfReal two lines (zMod_47 cons))))
 
 end Arithmetic.E.WidthExponentTheory

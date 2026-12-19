@@ -9,13 +9,13 @@ open ArithmeticProofFramework Arithmetic.E
 
 theorem arithmeticCastNonneg (hECImpl : PrimeNeZeroCondition_61) :
     MaxLogCondition_3 := by
-  intro A d n J t 𝔖 hn hT hK differentiableOnEqExp h𝔖 hliftsInProof
+  intro A d n J t 𝔖 hn hT hK argumentInProof_397 h𝔖 hliftsInProof
   have hc := Arithmetic.E.DoubleFactorialPiLeFourTheory.degLog_2 d
-  have hB := AbcPolynomialMethod.containsSpecialLinearMax hT hK (AbcPolynomialMethod.logLeT_2 hn hT hK differentiableOnEqExp)
+  have hB := AbcPolynomialMethod.containsSpecialLinearMax hT hK (AbcPolynomialMethod.logLeT_2 hn hT hK argumentInProof_397)
   have ht : (20 : ℝ) ≤ t := by linarith [hB.hLe_6.2.1, Nat.cast_nonneg (α := ℝ) n]
   have hpowImpl : ∀ k ≤ WidthExponentTheory.maxInProof_5 n * 530, t ^ k ≤ J := fun k hk => (pow_le_pow_right₀ (by linarith) hk).trans hK
   have hlifts := WidthExponentTheory.resPrimes @WidthExponentTheory.dependsOnHbaseOrder d hc n J t (Q := fun p _ _ _ 𝒥 => LamCondition_5 (p := p) 𝒥)
-    (fun p η Λ => hECImpl p (A.res p) n η Λ hn) hn hT hK differentiableOnEqExp
+    (fun p η Λ => hECImpl p (A.res p) n η Λ hn) hn hT hK argumentInProof_397
   have hη : 3 * LeFloorIffPrimesTheory.subringMembership t < 1 - 1 / 2 := by
     have : LeFloorIffPrimesTheory.subringMembership t ≤ (20 : ℝ)⁻¹ ^ 2 :=
       pow_le_pow_left₀ (by positivity) (inv_anti₀ (by norm_num) ht) 2

@@ -105,7 +105,7 @@ theorem submoduleSystemIdentity_55 {r : ℕ} (B : Matrix (Fin r) (Fin r) L) (hB 
       rw [IsGaloisSubTheory.ClogOfOneLtClogOneRightTheory.iffUnfoldEvalDistinct hi] at hc
       obtain ⟨g, hg, h0, hgcImpl⟩ := hc
       have hg' : g ∈ ((SubmoduleSystem.Sub.comap B G).map B).1 := by
-        rw [ArithmeticProofFramework.BinaryForms.ComapEqTruncTheory.comapSubmoduleEqA_2 (detNeZero_45 hB hd)]
+        rw [ArithmeticProofFramework.BinaryForms.ComapEqTruncTheory.comapEqA_2 (detNeZero_45 hB hd)]
         exact hg
       obtain ⟨y, hy, hyg⟩ := SubmoduleSystem.Sub.specIffTop.mp hg'
       have hy0 : ∀ n, ∀ j : Fin r, (j : ℕ) = n → n < i → y j = 0 := by
@@ -295,7 +295,7 @@ theorem submoduleSystemIdentity_33 {k : ℕ} (E : h.SupportMonomialDataMatrixExt
   have hdetImpl := IsLowerTriangularCoeffZeroProdTheory.toFNeZero_3 E h₀ b
   replace hQ : (toF (bbImpl E b) * toF Q : Matrix (Fin (evalIdentity k b)) (Fin k × Fin (2 * b)) L) = c • toF (isPullbackSpec E b) := hQ
   unfold subEvalIdentity
-  rw [gamEqSubmoduleSystem, ArithmeticProofFramework.BinaryForms.ComapEqTruncTheory.comapSubmoduleIdentity_24 hdetImpl, SubmoduleSystem.Sub.hIdentity]
+  rw [gamEqSubmoduleSystem, ArithmeticProofFramework.BinaryForms.ComapEqTruncTheory.comapIdentity_24 hdetImpl, SubmoduleSystem.Sub.hIdentity]
   have hPb : (toF (isPullbackSpec E b) : Matrix (Fin (evalIdentity k b)) (Fin k × Fin (2 * b)) L) =
       c⁻¹ • (toF (bbImpl E b) * toF Q : Matrix (Fin (evalIdentity k b)) (Fin k × Fin (2 * b)) L) := by
     have := congrArg (fun M => c⁻¹ • M) hQ

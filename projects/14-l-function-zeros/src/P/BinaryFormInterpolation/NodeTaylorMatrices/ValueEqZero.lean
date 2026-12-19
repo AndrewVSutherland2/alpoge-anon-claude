@@ -1,7 +1,7 @@
 module
 
 public import P.BinaryFormInterpolation.NodeTaylorMatrices.AevalIdentity
-public import P.Framework.SubmoduleSystems.MeasuredSystems.ComapSubmodule2
+public import P.Framework.SubmoduleSystems.MeasuredSystems.ActionCompHom
 
 @[expose] public section
 

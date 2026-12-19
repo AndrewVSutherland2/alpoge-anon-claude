@@ -11,7 +11,7 @@ namespace ProjectiveVarieties.Hodge
 theorem constantZeroElimMonoGt : AnalyticAtData → ∀ N n d : ℕ, ∃ u u' : ℕ,
     DataCondition fun σ J _ _ _ D => σ.N = N → σ.n = n → σ.d = d → submoduleResidueField.integralIdentityIdentity_2 J u u' D.ϑ := by
   intro o N n d
-  obtain ⟨B, e, constantZeroImpl, hB⟩ := o.hMap_43 n N d
+  obtain ⟨B, e, argumentInProof_141, hB⟩ := o.hMap_43 n N d
   refine ⟨e, 2, ?_⟩
   rintro σ J J' _ _ D hD rfl rfl rfl
   obtain ⟨C, C0, hC⟩ := o.hMap_69 σ.n σ.r D.m D.𝒢

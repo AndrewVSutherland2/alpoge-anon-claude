@@ -3,7 +3,7 @@ import P.DiophantineApplications.TwoAdicOcticApproximation.TermT
 
 noncomputable section
 namespace Arithmetic.TwoAdicEighthPowers
-open Arithmetic.FourTermSeventhPowers
+open Arithmetic.ValuationComplexes
 
 theorem powIdentity_686 {B : Type} [CommRing B] (m s t : B) (h : 2 = m ^ 4 * 1 ^ 8) :
     ∃ W, (t + m * s) ^ 8 - t ^ 8 = m ^ 8 * ((s ^ 2 + s * t) ^ 4 + m ^ 2 * s ^ 2 * t ^ 6 + m ^ 4 * W) :=
@@ -58,17 +58,17 @@ theorem submoduleCompletion.hEqPow {κ : Type} [Field κ] {G : submoduleCompleti
 
 variable {K : Type} {F : Type} [NormedField K] [IsAlgClosed K] [Field F] [Algebra K F] {t : F} [ValuationTacticClass K t]
 local notation "T" => sumIffAeval K t
-theorem matrixInProof_2.aevalIdentity_8 {C : RealDepData K t} {m s r : subringInProof_32 K t} (N : matrixInProof_2 C m 1 s (r - s)) (grImpl : subgroupEquiv 1 r) : pairedWronskianRatio (r ^ 2 + r * T) < 1 := by
+theorem matrixInProof_2.aevalIdentity_8 {C : RealDepData K t} {m s r : subringInProof_32 K t} (N : matrixInProof_2 C m 1 s (r - s)) (grImpl : subgroupEquiv 1 r) : subringNorm (r ^ 2 + r * T) < 1 := by
   by_contra signIdentity
   have valuationLtIsAlgebraic := N.ga; have cm := N.twoInProof; have := C.mvPolynomialInProof_10; have := C.existsIsUnitFactorial; have := C.gp; have := C.subgroupEquiv_12; have := C.subgroupEquiv_8
   have m0 := N.valueNeZero_2
   have hx : C.x = T + m * r := by linear_combination N.hx
-  have hm : pairedWronskianRatio m < 1 := lt_of_pow_lt_pow_left₀ 4 zero_le_one (by
+  have hm : subringNorm m < 1 := lt_of_pow_lt_pow_left₀ 4 zero_le_one (by
     rw [← primrecSuccNonneg_2, show m ^ 4 = 2 by linear_combination -N.two, C.n2Impl]; norm_num)
   have submatrixInProof : ∀ (R : KillingFormToSubmoduleCondition K t) v, R.ρ v C.x = R.T v := fun R v => by rw [hx, map_add, map_mul, R.z hm, zero_mul, add_zero]
   have algebraMapEqSingle : ∀ (R : KillingFormToSubmoduleCondition K t) v, R.ρ v C.z = 1 := fun R v => by
     rw [N.hz, map_add, map_mul, R.z hm, zero_mul, add_zero, map_one]
-  have residueEqZero : ∀ (R : KillingFormToSubmoduleCondition K t) v, R.ρ v C.p = R.T v := fun R v => by
+  have argumentInProof_503 : ∀ (R : KillingFormToSubmoduleCondition K t) v, R.ρ v C.p = R.T v := fun R v => by
     have := R.z C.speed v
     rwa [map_sub, map_mul, submatrixInProof, algebraMapEqSingle, mul_one, sub_eq_zero] at this
   obtain ⟨W, hW⟩ := powIdentity_686 m s 1 N.two
@@ -93,9 +93,9 @@ theorem matrixInProof_2.aevalIdentity_8 {C : RealDepData K t} {m s r : subringIn
     rw [R.z hm] at this
     exact (R.G v).xEqY_15 (by linear_combination -this)
   have powMemAddSubmonoid : subgroupEquiv 3 (0 : subringInProof_32 K t) := (subgroupEquiv.distBound_5 addSubgroupLam.aevalIff).mono (by decide)
-  obtain ⟨k, matrixInProof_23, hk⟩ : ∃ k, addSubgroupLam k ∧ pairedWronskianRatio (s ^ 2 + s - k ^ 2 * (1 + T) ^ 2) < 1 := by
+  obtain ⟨k, matrixInProof_23, hk⟩ : ∃ k, addSubgroupLam k ∧ subringNorm (s ^ 2 + s - k ^ 2 * (1 + T) ^ 2) < 1 := by
     obtain ⟨u, u', isUnitDet_2, hLogMax, e2⟩ := C.logMax_2 (s := (s ^ 2 + s) ^ 4 * C.p) (cm.pow 8) powMemAddSubmonoid powMemAddSubmonoid
-      ((congrArg pairedWronskianRatio (by rw [hW]; ring)).trans_lt ((cm.pow 8).valuationStrictBound_2 (pow_ne_zero 8 m0)
+      ((congrArg subringNorm (by rw [hW]; ring)).trans_lt ((cm.pow 8).valuationStrictBound_2 (pow_ne_zero 8 m0)
         ((nonnegativeBound m (m * (s ^ 2 + m ^ 2 * W) * C.p)).trans_lt hm)))
     obtain ⟨R, ⟨o, addBoundMinpolyIdentity, hs, hr, hu, hu'⟩, y, y', hy, hy', e1⟩ := N.affineHeightGt [(1, s), (1, r), (3, u), (3, u')]
       (s := (s * (1 + T) + 1 * (r - s) * (T + m * s)) ^ 4 * C.p) ⟨valuationLtIsAlgebraic, grImpl, isUnitDet_2, hLogMax⟩ addSubgroupLam.ackMembership
@@ -107,11 +107,11 @@ theorem matrixInProof_2.aevalIdentity_8 {C : RealDepData K t} {m s r : subringIn
       (hs.1 v) (hr.1 v) (hy.1 v) (hy'.1 v) (hu.1 v) (hu'.1 v) (hDLeG R v) (by
         have := e1 v
         simp only [map_add, map_sub, map_mul, map_pow, map_neg, map_one, map_zero, map_ofNat] at this
-        rw [R.z hm, residueEqZero] at this
+        rw [R.z hm, argumentInProof_503] at this
         linear_combination this) (by
         have := e2 R v
         simp only [map_add, map_sub, map_mul, map_pow, map_neg, map_one, map_zero, map_ofNat] at this
-        rwa [residueEqZero] at this)
+        rwa [argumentInProof_503] at this)
     obtain ⟨d, cd, hd⟩ := KillingFormToSubmoduleCondition.existsLtOrGeValuation (j := 3) (k := 8) (y := fun v => R.T v ^ 2) o addBoundMinpolyIdentity hc 1 1 (by valuationLtOne o)
       (fun v d b => submoduleCompletion.powEqOne_8 d b) (hu.congr fun v => (e3Impl v).symm) (KillingFormToSubmoduleCondition.ValuationCondition.congr (by valuationLtOne o) fun v => (e4 v).symm)
     obtain ⟨k, matrixInProof_23, rfl⟩ := cd.pNeNatDegree four_pos
@@ -125,20 +125,20 @@ theorem matrixInProof_2.aevalIdentity_8 {C : RealDepData K t} {m s r : subringIn
     simp only [map_add, map_sub, map_mul, map_pow, map_neg, map_one, map_zero, map_ofNat] at this ⊢
     exact sub_eq_zero.1 this
   obtain ⟨R₀, -⟩ := C.red [] trivial
-  have hk' : pairedWronskianRatio (r ^ 2 + r * T - k ^ 2 * (1 + T) ^ 2) < 1 := (R₀.ker _).2 fun v => by
+  have hk' : subringNorm (r ^ 2 + r * T - k ^ 2 * (1 + T) ^ 2) < 1 := (R₀.ker _).2 fun v => by
     have := mvPolynomialSubring R₀ v
     simp only [map_add, map_sub, map_mul, map_pow, map_neg, map_one, map_zero, map_ofNat] at this ⊢
     linear_combination this - hDLeG R₀ v
-  have mulIdentity_16 : pairedWronskianRatio k = 1 := le_antisymm (succGt _) (le_of_not_gt fun b => signIdentity ((congrArg pairedWronskianRatio (by ring)).trans_lt
+  have mulIdentity_16 : subringNorm k = 1 := le_antisymm (succGt _) (le_of_not_gt fun b => signIdentity ((congrArg subringNorm (by ring)).trans_lt
     (nonnegativeLtR hk' ((nonnegativeBound k (k * (1 + T) ^ 2)).trans_lt b))))
-  obtain ⟨j, cjImpl, hj⟩ : ∃ j, addSubgroupLam j ∧ pairedWronskianRatio (C.p - j * C.x * C.z) ≤ pairedWronskianRatio (m ^ 2) := by
-    have b0Impl : pairedWronskianRatio (m * k) = pairedWronskianRatio m := by rw [cm.primrecSuccNonneg_3, mulIdentity_16, mul_one]
+  obtain ⟨j, cjImpl, hj⟩ : ∃ j, addSubgroupLam j ∧ subringNorm (C.p - j * C.x * C.z) ≤ subringNorm (m ^ 2) := by
+    have b0Impl : subringNorm (m * k) = subringNorm m := by rw [cm.primrecSuccNonneg_3, mulIdentity_16, mul_one]
     have b1Impl := (C.matrixInProof_104 (y := -(C.z * (T * C.x' - C.x * C.t'))) (y' := C.x * C.z') (by gg) (by gg)).trans
-      ((congrArg pairedWronskianRatio (by rw [← C.eighthPowerDifference, hW]; ring)).trans_le
+      ((congrArg subringNorm (by rw [← C.z_pow_eight_sub_one_mul_p, hW]; ring)).trans_le
         (nonnegativeBound (m * m ^ 2) (m ^ 5 * ((s ^ 2 + s) ^ 4 + m ^ 2 * s ^ 2 + m ^ 4 * W) * C.p)))
     rw [nonnegativeIdentity, C.mvPolynomialIffMatrix fun R v => by rw [algebraMapEqSingle]; exact one_ne_zero,
       C.mvPolynomialIffMatrix fun R v => by rw [submatrixInProof]; exact submoduleCompletion.detLogNeZero (R.submoduleMembership_4 v), max_le_iff] at b1Impl
-    have b2Impl : ∀ {x y : subringInProof_32 K t}, x = m ^ 2 * y → pairedWronskianRatio y < 1 → pairedWronskianRatio x < pairedWronskianRatio (m * k) ^ 2 := fun e h => by
+    have b2Impl : ∀ {x y : subringInProof_32 K t}, x = m ^ 2 * y → subringNorm y < 1 → subringNorm x < subringNorm (m * k) ^ 2 := fun e h => by
       rw [b0Impl, ← primrecSuccNonneg_2, e]; exact (cm.pow 2).valuationStrictBound_2 (pow_ne_zero 2 m0) h
     obtain ⟨j, cjImpl, hj⟩ := C.nonnegativeBound_7 (cm.mul matrixInProof_23) cm addSubgroupLam.aevalIff addSubgroupLam.aevalIff (nonnegativeNeZero ((nonnegativePos m0).trans_eq b0Impl.symm)) b0Impl.ge (isOfFinOrderLeSpan _)
       (b2Impl (by rw [N.hz]; ring) hk) (b2Impl (by rw [hx]; ring) hk') (by simpa using b1Impl.1) (by simpa using b1Impl.2)
@@ -159,7 +159,7 @@ theorem matrixInProof_2.aevalIdentity_8 {C : RealDepData K t} {m s r : subringIn
   have b3Impl := (le_max_right _ _).trans eL.ge
   have p0 := (nonnegativePos m0).trans_le b3Impl
   have y0Impl := nonnegativeNeZero p0
-  have m1 : pairedWronskianRatio (m ^ 2) < pairedWronskianRatio (y ^ 2) := ((congrArg pairedWronskianRatio (pow_two m)).trans_lt (cm.valuationStrictBound_2 m0 hm)).trans_le b3Impl
+  have m1 : subringNorm (m ^ 2) < subringNorm (y ^ 2) := ((congrArg subringNorm (pow_two m)).trans_lt (cm.valuationStrictBound_2 m0 hm)).trans_le b3Impl
   obtain ⟨G, rfl, -, hMulIdentityNonnegativeBound⟩ := subIffAsIdeal.mulIdentity_10 (nonnegativeBound_2 two_ne_zero (((le_max_left _ _).trans (le_max_left _ _)).trans eL.ge))
   replace subgroupNormSq := hMulIdentityNonnegativeBound 2 subgroupNormSq
   obtain ⟨i, hi, ci, -⟩ := algebraMapInProof.mulIdentity_10 (((le_max_right _ _).trans (le_max_left _ _)).trans eL.ge)
@@ -169,12 +169,12 @@ theorem matrixInProof_2.aevalIdentity_8 {C : RealDepData K t} {m s r : subringIn
   have hg' : s ^ 2 + s = k1Impl * T ^ 2 + k2Impl + y * G := by linear_combination hg
   obtain ⟨u, u', isUnitDet_2, hLogMax, e2⟩ := C.logMax_2 (π := m ^ 8 * (y ^ 2) ^ 2) (s := G ^ 4 * C.p) (y := m ^ 8 * (k1Impl ^ 4 * T * C.p))
     (y' := m ^ 8 * (k2Impl ^ 4 * C.p + m ^ 2 * s ^ 2 * T)) (by cn) (by gg) (by gg)
-    ((congrArg pairedWronskianRatio (by rw [hW]; ring)).trans_lt (N.up 8 (f := ((s ^ 2 + s) ^ 4 + m ^ 2 * s ^ 2 + m ^ 4 * W) * C.p -
+    ((congrArg subringNorm (by rw [hW]; ring)).trans_lt (N.up 8 (f := ((s ^ 2 + s) ^ 4 + m ^ 2 * s ^ 2 + m ^ 4 * W) * C.p -
       (y ^ 2) ^ 2 * (G ^ 4 * C.p) - T ^ 7 * (k1Impl ^ 4 * T * C.p) - (k2Impl ^ 4 * C.p + m ^ 2 * s ^ 2 * T)) (by
       obtain ⟨B, _, ψ, hψ⟩ := tailGt (K := K) (t := t) (nonnegativePos (pow_ne_zero 2 y0Impl))
       have g1 := (hψ _).2 (nonnegativeStrictBound m1 m1.le)
       have g2 := (hψ _).2 (nonnegativeStrictBound ((cm.valuationStrictBound_2 (g := C.p - T) m0 ((R₀.ker _).2 fun v => by
-        rw [map_sub, residueEqZero, sub_self])).trans_le b3Impl) b3Impl)
+        rw [map_sub, argumentInProof_503, sub_self])).trans_le b3Impl) b3Impl)
       have a0 := congrArg ψ N.two
       rw [← hψ, hg']
       simp only [map_add, map_sub, map_mul, map_pow, map_neg, map_one, map_zero, map_ofNat] at g1 g2 a0 ⊢
@@ -211,11 +211,11 @@ theorem matrixInProof_2.aevalIdentity_8 {C : RealDepData K t} {m s r : subringIn
       have a1 := R.z ((hj.trans_lt m1).trans_le (succGt _)) v
       have a2 := e1 v
       simp only [map_add, map_sub, map_mul, map_pow, map_neg, map_one, map_zero, map_ofNat] at a1 a2
-      rw [residueEqZero, submatrixInProof, algebraMapEqSingle] at a1
+      rw [argumentInProof_503, submatrixInProof, algebraMapEqSingle] at a1
       rwa [mul_right_cancel₀ (submoduleCompletion.detLogNeZero (R.submoduleMembership_4 v)) (show R.ρ v j * R.T v = 1 * R.T v by linear_combination -a1),
         one_mul] at a2) (by
       have := e2 R v
-      rwa [map_mul, map_pow, residueEqZero] at this)
+      rwa [map_mul, map_pow, argumentInProof_503] at this)
   obtain ⟨d', cd, hd'⟩ := KillingFormToSubmoduleCondition.existsLtOrGeValuation (j := 3) (k := 4) (y := fun v => R.T v ^ 2) o addBoundMinpolyIdentity hd 1 0 (by valuationLtOne o)
     (fun v d b => submoduleCompletion.powEqOne_8 d b) (hu.congr fun v => (e5 v).symm)
     (KillingFormToSubmoduleCondition.ValuationCondition.congr (y := fun v => R.ρ v G ^ 2 + R.ρ v i) (by valuationLtOne o) fun v => by c2 (R.G v).two, e4 v)
@@ -233,8 +233,8 @@ theorem matrixInProof_2.aevalIdentity_8 {C : RealDepData K t} {m s r : subringIn
   obtain ⟨z1Impl, z2Impl⟩ := sep 3 R _ _ (hd _) _ (add_mem (hd _) (KillingFormToSubmoduleCondition.comapIdentity ci _)) a4Impl.symm
   rw [z1Impl, zero_add] at z2Impl
   refine (max_lt (max_lt ?_ ?_) ?_).ne eL.symm
-  · rw [mul_pow]; exact algebraMapInProof.valuationStrictBound_2 y0Impl ((congrArg pairedWronskianRatio (pow_two G)).trans_lt ((nonnegativeBound _ _).trans_lt realInProof_41))
+  · rw [mul_pow]; exact algebraMapInProof.valuationStrictBound_2 y0Impl ((congrArg subringNorm (pow_two G)).trans_lt ((nonnegativeBound _ _).trans_lt realInProof_41))
   · rw [hi]; exact algebraMapInProof.valuationStrictBound_2 y0Impl (R.hOneStrictBound _ ci _ z2Impl)
-  · exact (congrArg pairedWronskianRatio hh').trans_lt (algebraMapInProof.valuationStrictBound_2 y0Impl (R.hOneStrictBound _ ch _ (e3Impl R.root)))
+  · exact (congrArg subringNorm hh').trans_lt (algebraMapInProof.valuationStrictBound_2 y0Impl (R.hOneStrictBound _ ch _ (e3Impl R.root)))
 
 end Arithmetic.TwoAdicEighthPowers

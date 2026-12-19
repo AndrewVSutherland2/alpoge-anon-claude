@@ -2,7 +2,7 @@ module
 
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.CoefficientNormLeTrans
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.MatrixLePow
-public import P.ResidueBoxFamilies.ResidueFamilyEstimates.UnfoldArtinLSeries
+public import P.ResidueBoxFamilies.ResidueFamilyEstimates.GoodCellAddClose
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.FamSmul
 public import P.ResidueBoxFamilies.BoxPlaceSplittings.DistBound2
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.DistBound8

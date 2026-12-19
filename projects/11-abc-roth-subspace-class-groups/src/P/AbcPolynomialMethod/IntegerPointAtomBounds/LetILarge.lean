@@ -243,7 +243,7 @@ theorem letITransLe_2 (hS : WittCoordinateVanishing.PrimeIsAlgClosedCondition Wi
   show Fintype.card (BGtPrimePrimeSetoidData ι κ φ s) ≤ _
   exact cardLeAdd_5 hι hκ hφ ha
 
-theorem letILarge : AbcStatementRelativeInequalityAt := fun hS _ hF ι κ φ _ _ _ _ _ _ _ hι hκ hφ ha hak hn hnk hs =>
+theorem letILarge : CoprimeCriterionBudgetOfRuleBudget := fun hS _ hF ι κ φ _ _ _ _ _ _ _ hι hκ hφ ha hak hn hnk hs =>
   letITransLe_2 hS ι κ φ hι hκ hφ ha hak hn hnk hs
     ((Nat.le_succ _).trans (Nat.le_mul_of_pos_right _ (pow_pos (Nat.succ_pos _) _))) le_rfl
     fun T maxIdentity hTn ncardInProof_5 wf hτ hc hE sp => by simpa only [hTn, ncardInProof_5] using hF T maxIdentity _ _ wf hτ hc hE sp

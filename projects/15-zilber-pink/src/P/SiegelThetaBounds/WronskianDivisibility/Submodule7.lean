@@ -104,19 +104,19 @@ theorem submoduleInProof_492 : PureShimuraBounds.submoduleInProof_11.MatrixCondi
     exact hz ▸ flatInProof_2 (fun w hw => hy w (hw.trans (Nat.le_of_lt_succ (Finset.mem_range.1 hi)))) z
   have al : ∀ a, ∃ p : Polynomial (MvPolynomial (Fin (N + 1)) ℂ), p ≠ 0 ∧ p.natDegree ≤ submoduleInProof_30 ∧ H.FactorizationProdApplyDivXEqZeroTheory.matrixInProof_16 submoduleInProof_30 p ∧
       Polynomial.aeval (Polynomial.C (φ a) * Polynomial.X) p = 0 := fun a => by
-    obtain ⟨e, l, P, P0, colIdentityMemValuationSubring, BinaryPolynomialImpl⟩ := h3 a
+    obtain ⟨e, l, P, P0, colIdentityMemValuationSubring, argumentInProof_136⟩ := h3 a
     replace l := colIdentityMemValuationSubring.totalDegree_le.trans l
     refine ⟨optionEquivLeft ℂ _ P, (map_ne_zero_iff _ (optionEquivLeft ℂ _).injective).2 P0, (natDegree_optionEquivLeft _ _).trans_le
       ((degreeOf_le_totalDegree _ _).trans l), fun i => (totalDegree_coeff_optionEquivLeft_le _ _ _ _).trans l, ?_⟩
     have := hom (fun o : Option _ => φ (o.elim a I)) colIdentityMemValuationSubring
-    rw [BinaryPolynomialImpl, map_zero, zero_mul] at this
+    rw [argumentInProof_136, map_zero, zero_mul] at this
     exact (DFunLike.congr_fun (ringHom_ext (f := (Polynomial.eval₂RingHom j.toRingHom _).comp (optionEquivLeft ℂ _).toRingEquiv.toRingHom)
       (g := (aeval _).toRingHom) (fun c => by simp [j]) fun o => by cases o <;> simp [j]) P).trans this
   have hc := H.FactorizationProdApplyDivXEqZeroTheory.rNeTotalDegree j.commutes (fun r e => key r 0 (fun w _ => (matrixIdentity_159 R w).map_zero) (Dvd.intro 0 ((mul_zero _).trans e.symm))) al
   generalize (submoduleInProof_30 + 1) ^ Fintype.card κ * (Fintype.card κ * submoduleInProof_30 + submoduleInProof_30) = c at hc sz
-  refine ⟨c, sz, fun e P colIdentityMemValuationSubring BinaryPolynomialImpl => by_contra fun y0Impl => ?_⟩
+  refine ⟨c, sz, fun e P colIdentityMemValuationSubring argumentInProof_136 => by_contra fun y0Impl => ?_⟩
   have := hc P
   rw [hom φ colIdentityMemValuationSubring] at this
   obtain ⟨r, tendstoGtAtTop, r1, r2⟩ := this (mul_ne_zero (Polynomial.C_ne_zero.2 y0Impl) (pow_ne_zero _ Polynomial.X_ne_zero))
-  exact tendstoGtAtTop (key r _ (fun w hw => BinaryPolynomialImpl w (hw.trans (r1.trans (Nat.mul_le_mul_left c colIdentityMemValuationSubring.totalDegree_le)))) (dvd_of_mul_right_dvd r2))
+  exact tendstoGtAtTop (key r _ (fun w hw => argumentInProof_136 w (hw.trans (r1.trans (Nat.mul_le_mul_left c colIdentityMemValuationSubring.totalDegree_le)))) (dvd_of_mul_right_dvd r2))
 end PureShimura.HeckeWronskians.DvdOfMulRightDvdExistsConsOfLengthTheory

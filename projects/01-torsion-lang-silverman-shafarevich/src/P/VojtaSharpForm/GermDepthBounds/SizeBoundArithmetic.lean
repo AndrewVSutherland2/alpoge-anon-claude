@@ -62,7 +62,7 @@ theorem arithmeticInProof_324 {σ : Type} {X e b S m : ℕ} {J : ℝ} (hX : 1 �
     (hJImpl : (((m + 2) ^ S : ℕ) : ℝ) * Real.log X ≤ J) (hb : b ≤ S) (hm : m * (b * e) ≤ (m + 2) ^ S)
     {H : MvPolynomial σ ℤ} (hH : MatrixDerivationCondition (X ^ e) b H) : Arithmetic.CharZeroCondition S m J H := by
   refine ⟨hH.1.trans hb, fun d => ?_⟩
-  have differentiableOnEqExp : 0 ≤ Real.log X := Real.log_nonneg (by exact_mod_cast hX)
+  have argumentInProof_397 : 0 ≤ Real.log X := Real.log_nonneg (by exact_mod_cast hX)
   have h1 := coeffLeLog (Nat.one_le_pow _ _ hX) hH.2 d
   have h2 : ((m * (b * e) : ℕ) : ℝ) ≤ (((m + 2) ^ S : ℕ) : ℝ) := by exact_mod_cast hm
   calc (m : ℝ) * Arithmetic.intLogHeight (H.coeff d) ≤ m * (b * Real.log ((X ^ e : ℕ) : ℝ)) :=
@@ -71,7 +71,7 @@ theorem arithmeticInProof_324 {σ : Type} {X e b S m : ℕ} {J : ℝ} (hX : 1 �
         push_cast
         rw [Real.log_pow]
         ring
-    _ ≤ (((m + 2) ^ S : ℕ) : ℝ) * Real.log X := mul_le_mul_of_nonneg_right h2 differentiableOnEqExp
+    _ ≤ (((m + 2) ^ S : ℕ) : ℝ) * Real.log X := mul_le_mul_of_nonneg_right h2 argumentInProof_397
     _ ≤ J := hJImpl
 
 end GermDimCondition

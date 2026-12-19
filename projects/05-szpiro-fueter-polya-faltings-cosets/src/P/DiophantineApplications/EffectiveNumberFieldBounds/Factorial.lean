@@ -5,7 +5,7 @@ public import P.DiophantineApplications.EffectiveNumberFieldBounds.CorollariesCo
 
 namespace Corollaries.EffectiveNumberFieldBounds
 
-open Arithmetic.V.EffectiveForm HeightOneSpectrumIsDedekindDomainTheory MvPolynomial
+open Arithmetic.V.EffectiveForm RationalDistanceHeights MvPolynomial
 
 private theorem mEqFinsupp_5 (m : Fin 2 →₀ ℕ) :
     m = Finsupp.single 0 (m 0) + Finsupp.single 1 (m 1) := by

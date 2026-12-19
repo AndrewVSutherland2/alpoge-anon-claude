@@ -23,7 +23,7 @@ theorem closedNIdentityMem_2 : T.o ∈ T.C Unit := by
   have h := T.L_le_C Unit (T.pow_mem Unit)
   rwa [ArithmeticProofFramework.ClosedSubmoduleSystem.nIdentity] at h
 
-theorem addBound_727 {Λ : T.Sub Unit} (hΛ : Λ ∈ T.C Unit) {E : ℝ} (hb : T.BoundedDegreeImpl Λ E) (a : ℝ) :
+theorem addBound_727 {Λ : T.Sub Unit} (hΛ : Λ ∈ T.C Unit) {E : ℝ} (hb : T.NearUnitLattice Λ E) (a : ℝ) :
     T.scale (a + E) (T.o.pow ι) ≤ T.scale a (Λ.pow ι) := by
   have hZeroNeTop : T.o.pow ι ∈ T.C ι := T.L_le_C ι (T.pow_mem ι)
   have hClosedIdentity_2 : Λ.pow ι ∈ T.C ι := ArithmeticProofFramework.ClosedSubmoduleSystem.comapLinearMap hΛ
@@ -32,7 +32,7 @@ theorem addBound_727 {Λ : T.Sub Unit} (hΛ : Λ ∈ T.C Unit) {E : ℝ} (hb : T
   rw [ArithmeticProofFramework.ClosedSubmoduleSystem.univIdentitySupIdentityEq E closedNIdentityMem_2]
   exact ArithmeticProofFramework.SubmoduleSystem.Sub.spanBound_2 hb.1
 
-theorem addBound_544 {Λ : T.Sub Unit} (hΛ : Λ ∈ T.C Unit) {E : ℝ} (hb : T.BoundedDegreeImpl Λ E) (a : ℝ) :
+theorem addBound_544 {Λ : T.Sub Unit} (hΛ : Λ ∈ T.C Unit) {E : ℝ} (hb : T.NearUnitLattice Λ E) (a : ℝ) :
     T.scale a (Λ.pow ι) ≤ T.scale (a + -E) (T.o.pow ι) := by
   have hZeroNeTop : T.o.pow ι ∈ T.C ι := T.L_le_C ι (T.pow_mem ι)
   have hClosedIdentity_2 : Λ.pow ι ∈ T.C ι := ArithmeticProofFramework.ClosedSubmoduleSystem.comapLinearMap hΛ
@@ -66,7 +66,7 @@ open HpureHABTheory
 
 variable {Λ : T.Sub Unit}
 
-theorem closedEq (h : ElimInrCondition T Λ) {E : ℝ} (hE : 0 ≤ E) (hb : T.BoundedDegreeImpl Λ E) {S : T.Sub ι}
+theorem closedEq (h : ElimInrCondition T Λ) {E : ℝ} (hE : 0 ≤ E) (hb : T.NearUnitLattice Λ E) {S : T.Sub ι}
     (hS : T.IsPure S) :
     (T.isTranscendenceBasisInProof Λ h).IsPure (Λ.pow ι ⊓ T.scale (-E) S) ∧ (T.isTranscendenceBasisInProof Λ h).localRank (Λ.pow ι ⊓ T.scale (-E) S) = T.localRank S := by
   obtain ⟨hSC, hSo, hSt⟩ := hS

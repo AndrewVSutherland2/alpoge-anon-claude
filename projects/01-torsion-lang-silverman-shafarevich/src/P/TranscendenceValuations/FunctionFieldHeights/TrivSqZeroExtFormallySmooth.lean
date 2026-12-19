@@ -117,7 +117,7 @@ theorem lEqRatFunc [CharZero E] {κ : Type} [Field κ] [Algebra κ E] {H : Set E
   | add y z _ _ hy hz => rw [map_add, hy, hz, add_zero]
   | mul y z _ _ hy hz => rw [δ.algebraMapInProof_6 hy, hz, mul_zero]
 
-theorem subEqSubmoduleSystem_2 {L : Type} [Field L] (j : L →+* E) (x : E) (hx : x ≠ 0) :
+theorem exists_dual_eq_one_of_ne_zero {L : Type} [Field L] (j : L →+* E) (x : E) (hx : x ≠ 0) :
     ∃ π : E →+ L, (∀ r c, π (r * j c) = π r * c) ∧ π x = 1 := by
   letI : Algebra L E := j.toAlgebra
   obtain ⟨π, h⟩ := Module.Projective.exists_dual_eq_one L hx

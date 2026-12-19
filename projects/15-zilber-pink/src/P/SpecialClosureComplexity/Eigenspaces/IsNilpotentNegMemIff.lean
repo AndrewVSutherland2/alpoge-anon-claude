@@ -41,9 +41,9 @@ theorem ackMembershipMembership {y : MatrixMvPolynomialCondition n R} (h : y ∈
   | smul c y _ hy => exact fun φ => hy (φ ∘ₗ LinearMap.mulLeft K c)
 end
 
-variable [CharZero K] {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ pts L)
+variable [CharZero K] {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ periodPoints L)
 include hJImpl
-theorem isNilpotentInProof_3 (h : ∀ x ∈ N, ad L K z *ᵥ x ∈ N) (h' : ∀ w, (∀ x ∈ N, ad L K w *ᵥ x ∈ N) → w ⬝ᵥ isKillingDistinct L K *ᵥ z = 0) :
+theorem isNilpotentInProof_3 (h : ∀ x ∈ N, ad L K z *ᵥ x ∈ N) (h' : ∀ w, (∀ x ∈ N, ad L K w *ᵥ x ∈ N) → w ⬝ᵥ killingMatrix L K *ᵥ z = 0) :
     IsNilpotent (ad L K z) := by
   obtain ⟨R, _, _, _, _⟩ : ∃ (R : Type) (_ : Field R) (_ : Algebra K R), IsAlgClosed R ∧ CharZero R :=
     ⟨AlgebraicClosure K, _, inferInstance, inferInstance, inferInstance⟩
@@ -60,7 +60,7 @@ theorem isNilpotentInProof_3 (h : ∀ x ∈ N, ad L K z *ᵥ x ∈ N) (h' : ∀ 
   obtain ⟨w, w1Impl, w2Impl⟩ := traceIdentity_54 hJImpl y
   rw [← w1Impl]
   refine (forall_dual_apply_eq_zero_iff K _).1 fun φ => Eq.trans ?_ ((traceIdentityTraceMulCommEq _ _).trans (h' (φ ∘ w) fun x a => ?_))
-  · rw [← algebraMapIdentity_49, show isKillingDistinct L R = (isKillingDistinct L K).map (algebraMap K R) from Matrix.ext fun i j => by simp [isKillingDistinct]]
+  · rw [← algebraMapIdentity_49, show killingMatrix L R = (killingMatrix L K).map (algebraMap K R) from Matrix.ext fun i j => by simp [killingMatrix]]
     simp [dotProduct, ← Algebra.smul_def]
   · obtain ⟨v, v1, v2⟩ := k _ ⟨_, Submodule.subset_span ⟨x, a, rfl⟩, rfl⟩
     rw [mulVecDotProductEq, neg_mem_iff, ← algebraMapIdentity_49, ← algebraMapIdentity_123, mulVecDotProductEq, mulVec_injective_iff_isUnit.2 ((isUnit_iff_isUnit_det _).2
@@ -69,8 +69,8 @@ theorem isNilpotentInProof_3 (h : ∀ x ∈ N, ad L K z *ᵥ x ∈ N) (h' : ∀ 
           (dotProduct_comm _ _)))))]
     exact ackMembershipMembership (neg_mem v1) φ
 
-theorem endIdentity_2 {m : ℕ} (e : (submoduleInProof_235 L N)^[m] N = ⊥) (h : ∀ x ∈ N, ∀ z ∈ N, x ⬝ᵥ isKillingDistinct L K *ᵥ z = 0)
-    (h' : ∀ z, (∀ x ∈ N, x ⬝ᵥ isKillingDistinct L K *ᵥ z = 0) → ∀ x ∈ N, ad L K z *ᵥ x ∈ N) : ∃ h : MatrixMvPolynomialCondition n K,
+theorem endIdentity_2 {m : ℕ} (e : (submoduleInProof_235 L N)^[m] N = ⊥) (h : ∀ x ∈ N, ∀ z ∈ N, x ⬝ᵥ killingMatrix L K *ᵥ z = 0)
+    (h' : ∀ z, (∀ x ∈ N, x ⬝ᵥ killingMatrix L K *ᵥ z = 0) → ∀ x ∈ N, ad L K z *ᵥ x ∈ N) : ∃ h : MatrixMvPolynomialCondition n K,
     ⨆ k : ℤ, End.eigenspace (ad L K h).mulVecLin k = ⊤ ∧ N = ⨆ k > (0 : ℤ), End.eigenspace (ad L K h).mulVecLin k := by
   obtain ⟨o, oneMemPow, powBoundInProof⟩ := submoduleEqV (K := K) hJImpl
   obtain ⟨G, g1, g2⟩ : ∃ G : ℤ → Submodule K (MatrixMvPolynomialCondition n K), (∀ k : ℕ, G (k + 1) = (submoduleInProof_235 L N)^[k] N) ∧

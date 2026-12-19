@@ -1,5 +1,5 @@
 import P.NumberFieldAbc.FixedDegreeInequality.SupportFilter
-import P.NumberFieldAbc.FixedDegreeInequality.MulLeMax
+import P.NumberFieldAbc.FixedDegreeInequality.MulLeIterateSucc
 import P.NumberFieldAbc.FixedDegreeInequality.Chart
 import P.NumberFieldAbc.FixedDegreeInequality.FactorialConditionCondition
 

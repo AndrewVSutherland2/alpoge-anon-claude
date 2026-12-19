@@ -16,7 +16,7 @@ def integralIdentityCoeffIdentity (E : A.B.SupportMonomialDataMatrixDegData k) (
   else 0
 
 def nNeValuation (E : A.B.SupportMonomialDataMatrixDegData k) (P : Nat.Primes) (j : ℕ) : ℝ :=
-  (A.B.relGrpOver P (RedDisjointEmptyLeftTheory.evalDistinctElim (RedDisjointEmptyLeftTheory.co E.existsIsUnitFactorial E.R (j + 1)))
+  (A.B.relGrpOver P (RedDisjointEmptyLeftTheory.graphMatrix (RedDisjointEmptyLeftTheory.co E.existsIsUnitFactorial E.R (j + 1)))
     ((⊤ : A.M.Sub (Fin (j + 1))).directSum (RedDisjointEmptyLeftTheory.lam E.z E.R))).toReal
 
 def imageSubsetLhs (E : A.B.SupportMonomialDataMatrixDegData k) (P : Nat.Primes) : ℝ := ∑ j ∈ Finset.range (2 * E.sumR), nNeValuation E P j

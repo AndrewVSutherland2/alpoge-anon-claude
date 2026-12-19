@@ -16,7 +16,7 @@ noncomputable section
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 namespace ArtinLSeries.ResidueInvariance
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 theorem hPolynomialIdentitySubring.mulLeSubmonoidEnd_4 {K : Type} [Field K] [Infinite K] {M : FiniteMassSubmoduleSystem.{0} K} {Λ : Frobenius K} {ζ ζ' : submonoidEnd Λ M} (n : ℕ) (hn : 0 < n)

@@ -19,7 +19,7 @@ theorem _root_.ModSpecTheory.aevalEqZero_6 {infinitePlaceInProof : ℕ} (lb : Mo
         obtain ⟨v1, v2⟩ := (submoduleSubmoduleEqSubmodule a sumMemMap 𝒟.symm hp).1 v
         obtain ⟨S, s1, s2⟩ := (((a.l.extInProof_3 g r).2.2 _ hp.1).2.2.2.2.2 _ 𝒟.symm).2.2.2.le v1
         have : S = 0 := by simpa [OptimalSubvarieties.submoduleMatrix_6] using s1
-        rwa [show z = p from Prod.ext (by rw [s2, this]; simp [OptimalSubvarieties.distBound_6]) v2]))
+        rwa [show z = p from Prod.ext (by rw [s2, this]; simp [OptimalSubvarieties.lowerRightBlock]) v2]))
     have e1 : Subvariety (B.X r) (isHomogeneousIdentity (intermediateFieldIdentity 𝒟.θ θ)) = Subvariety (B.X r) (isHomogeneousIdentity (intermediateFieldIdentity (OptimalSubvarieties.co M) θ)) := by unfold SiegelModularVarieties.F.Subvariety; rw [e]
     have e2 : dim (B.X r) (isHomogeneousIdentity (intermediateFieldIdentity 𝒟.θ θ)) = dim (B.X r) (isHomogeneousIdentity (intermediateFieldIdentity (OptimalSubvarieties.co M) θ)) := by unfold SiegelModularVarieties.F.dim SiegelModularVarieties.F.chains; rw [e1]
     simpa only [e1, e2, finrank_bot, add_zero] using al r _ 𝒟 h3 B κ θ 𝒯 b l x n (botBound a _)
@@ -64,7 +64,7 @@ theorem _root_.ModSpecTheory.monoDepGt_7 {infinitePlaceInProof : ℕ} (lb : ModS
       ((submoduleExpSym _ z1Impl.1 fun t h => xMembership ((submoduleSubmoduleIff_5 hp).2 ⟨a2 t h, rfl⟩)).ssubset_of_ne ne)
     dsimp only at ackBound_2
     omega
-  have hComapSubmoduleIdentity := eW.ge.trans (submoduleExpSym V (((fderivGt ⊤).1 V).1 hV).1 fun t h => (r1 t h).2)
+  have argumentInProof_280 := eW.ge.trans (submoduleExpSym V (((fderivGt ⊤).1 V).1 hV).1 fun t h => (r1 t h).2)
   obtain ⟨s1, s2⟩ := submoduleSubmoduleMembership_4 a 𝒟.symm a1
   have n' : SubSubmoduleCondition (B := B) (OptimalSubvarieties.detNeAlgebraMap g 𝔲 ⊔ 𝔩, bkImpl (B.e ∘ .inr) ⊥) (T₁ 0, y) := ⟨s1, instIsUltrametricDistMatrix⟩
   obtain ⟨q1Impl, q2Impl⟩ := al _ _ n' le_sup_left
@@ -77,7 +77,7 @@ theorem _root_.ModSpecTheory.monoDepGt_7 {infinitePlaceInProof : ℕ} (lb : ModS
     obtain ⟨v1, v2⟩ := (submoduleSubmoduleIff_5 hp).1 v
     obtain ⟨Z, v3, gLePow⟩ := s2 _ v1
     have hZImpl : (Z, y) ∈ B.X r := ⟨v3.1, hp.2⟩
-    exact OptimalSubvarieties.N.ackMembershipMembership hV (hComapSubmoduleIdentity (xMembership ((submoduleSubmoduleIff_5 (z := (Z, y)) hp).2 ⟨v3, rfl⟩))) realInProof_2
+    exact OptimalSubvarieties.N.ackMembershipMembership hV (argumentInProof_280 (xMembership ((submoduleSubmoduleIff_5 (z := (Z, y)) hp).2 ⟨v3, rfl⟩))) realInProof_2
       ((sep _ hZImpl z realInProof_2).2 ⟨γ, i, δ, d, z₁, (submoduleSubmoduleEqSubmodule a sumMemMap 𝒟.symm hZImpl).2 ⟨gLePow, v2⟩, e⟩)
   · refine ((k4 _ primrecGtUnpair).2.2.2.2 ?_ ((submoduleSubmoduleIff_5 (z := (T t, y)) hp).2 ⟨OptimalSubvarieties.submoduleSubmoduleInclusion le_sup_right _ (a2 t h), rfl⟩)).1
     rw [inf_eq_right.2 (show ((OptimalSubvarieties.detNeAlgebraMap g 𝔲, ⊥) : B.L r) ≤ _ from ⟨le_sup_left, bot_le⟩), wittVector]

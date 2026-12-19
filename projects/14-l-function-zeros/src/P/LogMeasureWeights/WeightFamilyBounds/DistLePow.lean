@@ -43,7 +43,7 @@ theorem distLeLam_7 (F : SubmoduleZModLamOnePointData_2 IsSymmSubCondition n sub
   let L : OnePoint (ZMod p) → MixedSampleSpace → ZMod (p ^ n) :=
     fun u o => submoduleZMod_135 o + ((CoprimeCardCondition.existsIdealMvPolynomial Y H' (x (jx u)).1 : ℤ) : ZMod (p ^ n)) * submoduleZMod_136 o
   let y : OnePoint (ZMod p) → W.M.F := fun u => (distLeMul_16 F (x (jx u))).choose
-  let B : OnePoint (ZMod p) → FamElimInrDepNilData := fun u => ⟨((x (jx u)).2 : mixedRenamingGroup), I₀⟩
+  let B : OnePoint (ZMod p) → RenamedBlock := fun u => ⟨((x (jx u)).2 : mixedRenamingGroup), I₀⟩
   have hSLeUniv : ∀ s, (submoduleUniv p (onePointSubfield_3 p Y H' G) (toNNRealInProof_8 IsSymmSubCondition n om submoduleZMod_135 submoduleZMod_136 t e Y N' H' I₀ G) x).ringHomBound s =
       (subfieldInvFun N z).ringHomBound s := by
     intro s
@@ -84,7 +84,7 @@ theorem distLeLam_7 (F : SubmoduleZModLamOnePointData_2 IsSymmSubCondition n sub
     rwa [show (((CoprimeCardCondition.existsIdealMvPolynomial Y H' (x (jx u)).1 : ℤ) : ZMod p) : OnePoint (ZMod p)) = u from hKPos u hu] at this
   have hy : ∀ u ∈ N, SubmoduleMatrixSubmoduleSize (y u) := fun u _ => (distLeMul_16 F (x (jx u))).choose_spec.1
   have hz : ∀ u ∈ N, dist (z u) (t.toNNReal • (((spanRange IsSymmSubCondition n (towerConstants om n) (L u) ⊞₂
-      spanRange IsSymmSubCondition n om ((fun _ => submoduleZMod_136) u)) ⊞₂ y u) ⊞₂ (SpaceIsCompactCondition.polynomialMvPolynomial e).toNNReal • (B u).existsCharZeroIsAlgClosed W)) ≤ t * η :=
+      spanRange IsSymmSubCondition n om ((fun _ => submoduleZMod_136) u)) ⊞₂ y u) ⊞₂ (SpaceIsCompactCondition.polynomialMvPolynomial e).toNNReal • (B u).smulNegCoordinateFiltration W)) ≤ t * η :=
     fun u _ => (distLeMul_16 F (x (jx u))).choose_spec.2
   have hOneBound_22 : η ≤ 1 := by linarith [F.hAddLePow, F.hδ1, F.hη, F.hValueNonneg_4, F.hValueNonneg_5, F.hLe_2]
   have hε₀ : 0 ≤ ε₁ := F.hValueNonneg_5.trans F.hLe_2
@@ -98,10 +98,10 @@ theorem distLeLam_7 (F : SubmoduleZModLamOnePointData_2 IsSymmSubCondition n sub
     have := F.hyps.valuePos_5
     have : (1 : ℝ) ≤ k := by exact_mod_cast F.hyps.k_pos
     positivity
-  have hAlgebraMapNeZero : lam.toNNReal ≠ 0 := (Real.toNNReal_pos.mpr hlam).ne'
+  have argumentInProof_405 : lam.toNNReal ≠ 0 := (Real.toNNReal_pos.mpr hlam).ne'
   have hP : spanRange IsSymmSubCondition n (toNNRealLam t lam e om) submoduleZMod_135 ⊞₂ spanRange IsSymmSubCondition n (toNNRealInProof_7 e om) submoduleZMod_136 =
       lam.toNNReal⁻¹ • (lam.toNNReal • (spanRange IsSymmSubCondition n (toNNRealLam t lam e om) submoduleZMod_135 ⊞₂ spanRange IsSymmSubCondition n (toNNRealInProof_7 e om) submoduleZMod_136)) := by
-    rw [smul_smul, inv_mul_cancel₀ hAlgebraMapNeZero, one_smul]
+    rw [smul_smul, inv_mul_cancel₀ argumentInProof_405, one_smul]
   rw [hP, RadialMetricAction.distIdentity, NNReal.coe_inv, Real.coe_toNNReal _ hlam.le]
   have hl2Impl : lam⁻¹ ^ 2 * lam ^ 2 = 1 := by field_simp
   calc (lam⁻¹ * dist _ _) ^ 2 = lam⁻¹ ^ 2 * dist ((submoduleUniv p (onePointSubfield_3 p Y H' G)

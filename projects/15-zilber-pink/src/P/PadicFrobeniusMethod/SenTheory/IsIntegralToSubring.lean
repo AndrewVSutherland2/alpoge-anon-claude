@@ -21,7 +21,7 @@ theorem isIntegralToSubring : CanonicalHeightsBaseCondition := by
   obtain ⟨C, hC⟩ := HE p S ζ A c T M hM
   have m0 : 0 < max C 1 := one_pos.trans_le (le_max_right _ _)
   obtain ⟨d, d0, d1⟩ := NormedField.exists_norm_lt ℚ_[p] (r := min 1 (ε / max C 1)) (by positivity)
-  have totalDegreeIffEval : d ≠ 0 := norm_pos_iff.1 d0
+  have argumentInProof_518 : d ≠ 0 := norm_pos_iff.1 d0
   have d2 : ‖d‖ ≤ 1 := d1.le.trans (min_le_left _ _)
   refine ⟨‖d‖ * (p : ℝ)⁻¹ ^ 20, by positivity, fun ρ' carrierInProof hc' hm' hS' h => ?_⟩
   have key : ∀ (g : S.G) (r : ℝ), 0 ≤ r → matrixInProof_2 r (ρ g - 1) → matrixInProof_2 (‖d‖ * r) (ρ' g - ρ g) →
@@ -42,7 +42,7 @@ theorem isIntegralToSubring : CanonicalHeightsBaseCondition := by
   have x := supportMonomial p S ζ A c T κ ρ (κ ⊕ κ) _ (fromRows 1 0) Θ hOneNeZero hS s2 ⟨M, hM, fun g _ => by
     simp [fromBlocks_mul_fromRows, fromRows_mul]⟩
   have y := supportMonomial p S ζ A c T κ ρ' (κ ⊕ κ) _ (fromRows 1 (d • 1)) carrierInProof hOneNeZero hS' s2 ⟨M, hM, fun g _ => by
-    simp [fromBlocks_mul_fromRows, fromRows_mul, smul_smul, totalDegreeIffEval]⟩
+    simp [fromBlocks_mul_fromRows, fromRows_mul, smul_smul, argumentInProof_518]⟩
   intro i j
   have x' := congrFun (congrFun x (.inl i)) j
   have y' := congrFun (congrFun y (.inl i)) j

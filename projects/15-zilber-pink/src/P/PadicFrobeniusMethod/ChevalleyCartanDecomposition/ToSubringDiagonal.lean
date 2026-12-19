@@ -145,9 +145,9 @@ theorem powDvdEval_4 {P : E.W[X]} {j : ℕ} (h : (X - C E.v.1) ^ j ∣ P.map (su
   replace this := eval_dvd (x := 0) this
   rw [eval_pow, eval_sub, eval_pow, eval_X, eval_C, zero_pow E.isDiscreteValuationRingNeTop.2.2.2.2.2.ne', zero_sub] at this
   exact (pow_dvd_pow_of_dvd (dvd_neg.2 dvd_rfl) j).trans this
-def sumIffAeval (m : ℕ → Fin l → ℤ) (s : Fin l) : Fˣ := ∏ i ∈ Finset.range ε, (-zzImpl E i) ^ m i s
-theorem rangeIdentity_81 (m : ℕ → Fin l → ℤ) (v) : subMemSubmodule (sumIffAeval E m) v = ∏ i ∈ Finset.range ε, (-zzImpl E i) ^ (v ⬝ᵥ m i) := by
-  simp only [← powIdentity_27, subMemSubmodule, sumIffAeval, ← Finset.prod_zpow]
+def rootPowProd (m : ℕ → Fin l → ℤ) (s : Fin l) : Fˣ := ∏ i ∈ Finset.range ε, (-zzImpl E i) ^ m i s
+theorem rangeIdentity_81 (m : ℕ → Fin l → ℤ) (v) : subMemSubmodule (rootPowProd E m) v = ∏ i ∈ Finset.range ε, (-zzImpl E i) ^ (v ⬝ᵥ m i) := by
+  simp only [← powIdentity_27, subMemSubmodule, rootPowProd, ← Finset.prod_zpow]
   exact Finset.prod_comm
 variable {k ϱ realInProof_38 : FlipCondition n F} {w : diagonalFMembershipDiagonal l} {m : ℕ → Fin l → ℤ} (e : ϱ * realInProof_38 = 1) (hw : ProjectiveVarietiesCondition H w (realInProof_38 * ϱ.map E.τ))
 include hw

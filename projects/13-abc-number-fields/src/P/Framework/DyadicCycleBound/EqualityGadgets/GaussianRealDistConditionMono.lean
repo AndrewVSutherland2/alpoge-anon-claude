@@ -67,7 +67,7 @@ private lemma powBoundInProof_609 {δ : ℝ} (hδ : 0 < δ) {t r : ℕ} (ht : 1 
       mul_inv_cancel_left₀ hδ.ne' δ⁻¹]
   nlinarith [mul_le_mul_of_nonneg_left (h2.trans h4) h0.le]
 
-private lemma dsimpInProof_2 {𝓦 : ZeroRelativeInequalityAtSubmodule} {z : ℕ} (β : Bd z Λ) :
+private lemma dsimpInProof_2 {𝓦 : TensorClass} {z : ℕ} (β : Bd z Λ) :
     subsemiringMvPolynomial (𝓦 := 𝓦) (3 * β.1) (fun _ : Unit => id) (fun _ => β.valuationInProof_2) fun x =>
       adjoinEqTop (∀ j : Fin z, j < β.1 → x β.2.1.1 (β.2.2 false j) = x β.2.1.2 (β.2.2 true j)) := by
   dsimp only [Bd.valuationInProof_2]
@@ -80,20 +80,20 @@ private lemma dsimpInProof_2 {𝓦 : ZeroRelativeInequalityAtSubmodule} {z : ℕ
 
 theorem norm (Q B : Type) [Fintype Q] [Fintype B] (r : Q → ℕ) (hr : ∀ q, 0 < r q) (c : ℕ) {δ : ℝ} (hδ : 0 < δ) :
     ∃ c', ∀ (𝒜 : SubmoduleFinAttributeCandData) (X valuationSubringInProof_14 R Λ : Type) [Fintype X] [Fintype valuationSubringInProof_14] [Fintype R] [Fintype Λ]
-    (wittVector_6 : Q → Bool → valuationSubringInProof_14 → X) (ν : Q → B → valuationSubringInProof_14 → (R → F) → Bd 𝒜.z Λ) (K N submoduleInProof_38 : ℕ) (Ψ : ℝ)
+    (argumentInProof_524 : Q → Bool → valuationSubringInProof_14 → X) (ν : Q → B → valuationSubringInProof_14 → (R → F) → Bd 𝒜.z Λ) (K N submoduleInProof_38 : ℕ) (Ψ : ℝ)
     (lab : R → Option (ℕ × Bool)) (V : (R → F) → (𝒜.submoduleInProof_23 → 𝒜.W) → submoduleInProof_3), DepSubmoduleSubgroupEquivDepData 𝒜.P 𝒜.k 𝒜.f lab V →
-    (∀ q v, (wittVector_6 q v).Injective) → (∀ q b o, MonoCondition 𝒜.Γ c (ν q b o)) →
+    (∀ q v, (argumentInProof_524 q v).Injective) → (∀ q b o, MonoCondition 𝒜.Γ c (ν q b o)) →
     mvPolynomialInProof_2 𝒜 c N (ValuationCondition 𝒜.σ₁ lab) V (fun ω (a : X → Λ → 𝒜.W) => adjoinEqTop (∀ q o b (j : Fin 𝒜.z), j < (ν q b o ω).1 →
-      a (wittVector_6 q (ν q b o ω).2.1.1 o) ((ν q b o ω).2.2 false j) =
-        a (wittVector_6 q (ν q b o ω).2.1.2 o) ((ν q b o ω).2.2 true j))) →
+      a (argumentInProof_524 q (ν q b o ω).2.1.1 o) ((ν q b o ω).2.2 false j) =
+        a (argumentInProof_524 q (ν q b o ω).2.1.2 o) ((ν q b o ω).2.2 true j))) →
     (∀ q b o ω, (ν q b o ω).1 ≤ K) → c' * (K + 1) < 𝒜.z →
     (∀ ω, ValuationCondition 𝒜.σ₁ lab ω → ∑ q, ∑ o, ∑ b, (ν q b o ω).1 ≤ submoduleInProof_38) →
     (∀ ω, ValuationCondition 𝒜.σ₁ lab ω → ∑ q, ∑ o, (∑ b, ((ν q b o ω).valuationInProof_2 : ℝ)) ^ 2 / r q ≤ Ψ) →
-    GaussianRealDistCondition 𝒜 c' (card R) (N + 6 * submoduleInProof_38) (fun k : Σ q, Fin (r q) => wittVector_6 k.1) (c' * (K + 1))
+    GaussianRealDistCondition 𝒜 c' (card R) (N + 6 * submoduleInProof_38) (fun k : Σ q, Fin (r q) => argumentInProof_524 k.1) (c' * (K + 1))
       ((1 + δ) * Ψ + c' * card valuationSubringInProof_14) := by
   obtain ⟨t, ht'⟩ := exists_nat_ge (1 + δ⁻¹)
   refine ⟨3 * card B + 1 + (c + card (Q × Bool) + (card B * (c + 2) + c) + card (Fin (∑ q, r q)) + 5) +
-    t * ∑ q, r q, fun 𝒜 X valuationSubringInProof_14 R Λ _ _ _ _ wittVector_6 ν K N submoduleInProof_38 Ψ lab V hV hvImpl hν h hK hz hW hΨ => ?_⟩
+    t * ∑ q, r q, fun 𝒜 X valuationSubringInProof_14 R Λ _ _ _ _ argumentInProof_524 ν K N submoduleInProof_38 Ψ lab V hV hvImpl hν h hK hz hW hΨ => ?_⟩
   have hz' := addBound_81 (K := K) (a := 3 * card B) (Nat.lt_add_right (t * ∑ q, r q) (Nat.lt_add_right (c + card (Q × Bool) +
     (card B * (c + 2) + c) + card (Fin (∑ q, r q)) + 5) (Nat.lt_add_one _)))
   rw [mul_assoc] at hz'
@@ -101,8 +101,8 @@ theorem norm (Q B : Type) [Fintype Q] [Fintype B] (r : Q → ℕ) (hr : ∀ q, 0
   have ht : ∀ q o ω, (∑ b, (ν q b o ω).valuationInProof_2) / r q + 1 ≤ card B * K + 1 := fun q o ω =>
     Nat.succ_le_succ ((Nat.div_le_self ..).trans (sum_le_card_nsmul _ _ _ fun b _ => by
       have := hK q b o ω; unfold Bd.valuationInProof_2; split_ifs <;> omega))
-  have := mvPolynomialInProof_2.rw (SubmoduleParSubalgebraMatrixBindData := fun _ _ => 1) (en := fun _ : Fin (∑ q, r q) => id) (N' := 3 * submoduleInProof_38) wittVector_6 hvImpl
-    (fun q o => MonoCondition.productSubmodules (ν := (ν q · o)) (hν q · o))
+  have := mvPolynomialInProof_2.rw (SubmoduleParSubalgebraMatrixBindData := fun _ _ => 1) (en := fun _ : Fin (∑ q, r q) => id) (N' := 3 * submoduleInProof_38) argumentInProof_524 hvImpl
+    (fun q o => MonoCondition.pi (ν := (ν q · o)) (hν q · o))
     (fun q n x => ∏ b, adjoinEqTop (∀ j : Fin 𝒜.z, j < (n b).1 → x (n b).2.1.1 ((n b).2.2 false j) =
       x (n b).2.1.2 ((n b).2.2 true j))) (fun q n p => if p < r q then (∑ b, (n b).valuationInProof_2) / r q + 1 else 0)
     (fun q n => ∑ b, 3 * (n b).1) (fun q o ω => ⟨fun p => ?_, ?_, subsemiringMvPolynomial.split (subsemiringMvPolynomial.inlMemInr
@@ -111,7 +111,7 @@ theorem norm (Q B : Type) [Fintype Q] [Fintype B] (r : Q → ℕ) (hr : ∀ q, 0
       (h.congr fun ω a => by simp [prodIdentity])
   · refine ⟨R, _, _, _, fun k b j => .inr ((k.1, b), .inl (k.2.castLE (hle _), j)),
       fun k o ω => (∑ b, (ν k.1 b o ω).valuationInProof_2) / r k.1 + 1, lab, V, le_rfl, hV,
-      (this.mono (by omega) (by simp; omega)).congr fun ω a => ?_, fun k o => ((MonoCondition.productSubmodules (hν k.1 · o)).map
+      (this.mono (by omega) (by simp; omega)).congr fun ω a => ?_, fun k o => ((MonoCondition.pi (hν k.1 · o)).map
       fun n => (∑ b, (n b).valuationInProof_2) / r k.1 + 1).mono (by omega), fun k o ω => (ht k.1 o ω).trans (by omega),
       fun ω hω => ?_⟩
     ·

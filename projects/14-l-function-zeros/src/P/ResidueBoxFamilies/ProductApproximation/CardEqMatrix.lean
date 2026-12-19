@@ -2,9 +2,9 @@ module
 
 public import P.ResidueBoxFamilies.ProductApproximation.Matrix2
 public import P.ResidueBoxFamilies.ProductApproximation.FinProdFinEquivMin
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition
+public import P.ResidueBoxFamilies.RampProfiles.ExistsApproximant
 public import P.ResidueBoxFamilies.ProductApproximation.OneBound
-public import P.ResidueBoxFamilies.ProductApproximation.HUSqrtNonneg
+public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
 
 @[expose] public section
 
@@ -13,9 +13,9 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.SExpBoundDivOneSubOfIntervalTheory
+namespace ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.SExpBoundDivOneSubOfIntervalTheory
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates ArtinLSeries.CutOutInWeightImpl.LieSubNormalizerClsData ArtinLSeries.CutOutInWeightImpl.PermCondition
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates ArtinLSeries.ProductFamilyEstimates.LieSubNormalizerClsData ArtinLSeries.ProductFamilyEstimates.PermCondition
 
 variable {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {h η β : ℝ} {r : ℕ} {Φ : Type} [Fintype Φ] [DecidableEq Φ] {k₀ : ℤ}
 
@@ -26,7 +26,7 @@ theorem mvPolynomialGt_20 {h₀ N₂ N₃ N₄ : ℕ} (F : ℕ → ℕ) {D R o �
       (fun p => 2 ^ F (p.2.1.2 : ℕ)) D R o ε) :
     Nonempty (mvPolynomialInProof_2 w sc h η
       (FilterExpCondition.matrixInProof_106 r fun t : Fin (PostCarrier.topEqMatrix_2 β r h₀) × Fin (Fintype.card Φ * N₂ * N₃ * N₄) => PostCarrier.rangeFilter_10 η β r h₀ t.1)
-      (FilterExpCondition.artinLSeries_13 r F) D R o ε) := by
+      (FilterExpCondition.dyadicModulus r F) D R o ε) := by
   classical
   obtain ⟨eK⟩ : Nonempty (((Φ × Fin N₂) × Fin N₃) × Fin N₄ ≃ Fin (Fintype.card Φ * N₂ * N₃ * N₄)) :=
     ⟨((((((Fintype.equivFin Φ).prodCongr (Equiv.refl (Fin N₂))).trans finProdFinEquiv).prodCongr
@@ -62,4 +62,4 @@ theorem cardEqMatrix_3 {h₀ N₂ N₃ N₄ : ℕ} (F : ℕ → ℕ) :
   push_cast
   ring
 
-end ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.SExpBoundDivOneSubOfIntervalTheory
+end ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.SExpBoundDivOneSubOfIntervalTheory

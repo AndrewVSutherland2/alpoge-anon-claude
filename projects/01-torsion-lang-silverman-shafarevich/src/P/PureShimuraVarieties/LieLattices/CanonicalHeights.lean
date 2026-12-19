@@ -17,10 +17,10 @@ def cenImpl (U : CoeffConstantZeroCondition D.n) : CoeffConstantZeroCondition D.
 def aevalEqPolynomial (U : CoeffConstantZeroCondition D.n) : CoeffConstantZeroCondition D.n := Submodule.span ℚ {z | ∃ x ∈ U, ∃ x' ∈ U, z = ad D.L ℚ x *ᵥ x'}
 def slice (U : CoeffConstantZeroCondition D.n) (y : MatrixMvPolynomialCondition D.n ℝ) : Submodule ℂ (MatrixMvPolynomialCondition D.n ℂ) := integralBound U ⊓ LinearMap.range (D.pm y).mulVecLin
 def AddSubmonoidFormIsHomogeneousData (U : CoeffConstantZeroCondition D.n) (N : ℕ) (v : FlipCondition D.n ℤ) : Prop := 0 < N ∧ ∀ a, zeroLocusGt (v *ᵥ a) ∈ U ∧
-  ∀ x ∈ U, ((N : ℚ) • zeroLocusGt a - zeroLocusGt (v *ᵥ a)) ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ x = 0
+  ∀ x ∈ U, ((N : ℚ) • zeroLocusGt a - zeroLocusGt (v *ᵥ a)) ⬝ᵥ killingMatrix D.L ℚ *ᵥ x = 0
 def FiniteDimensionalStarCondition (y : MatrixMvPolynomialCondition D.n ℝ) : Prop := y ∈ D.X ∧ D.aevalEqPolynomial (D.subDep y) = ⊥
 def relBound_6 (S K : Set (MatrixMvPolynomialCondition D.n ℝ)) : Set (Set (MatrixMvPolynomialCondition D.n ℝ)) :=
-  {Y | (∃ γ, ArithmeticActionCondition_2 D.L D.y₀ γ ∧ Y = arithmeticAction γ '' S) ∧ (Y ∩ K).Nonempty}
+  {Y | (∃ γ, IsAut D.L D.y₀ γ ∧ Y = arithmeticAction γ '' S) ∧ (Y ∩ K).Nonempty}
 def GeneralPositionImpl (S : Set (MatrixMvPolynomialCondition D.n ℝ)) (x : MatrixMvPolynomialCondition D.n ℝ) : Prop := x ∈ S ∧ ∀ γ ∈ D.subMembership 3, arithmeticAction γ x ∈ S → arithmeticAction γ '' S = S
 def MvPolynomialEvalCondition_6 (B : Set (MatrixMvPolynomialCondition D.n ℝ)) : Prop :=
   ∀ f f', D.OpensDifferentiableAtToMulData f → D.OpensDifferentiableAtToMulData f' → (∀ y ∈ B, f y * f' y = 0) → (∀ y ∈ B, f y = 0) ∨ ∀ y ∈ B, f' y = 0
@@ -32,8 +32,8 @@ def BaseBaseIsAlgebraicYData.GeneralPositionArithmeticAction (σ : ℂ ≃+* ℂ
   ∀ N, 0 < N → ∀ x ∈ B, ∃ x' ∈ S, C.CoreConditionGeneralPosition σ u N x x'
 end Dt
 namespace F
-def CanonicalHeightsImpl : Prop := ∀ (D : Dt) (M : ℕ), (∀ γ, γ ∈ D.subMembership M ↔ ArithmeticActionCondition_2 D.L D.y₀ γ ∧ expSym M γ.1 1) ∧
-  ∀ γ, ArithmeticActionCondition_2 D.L D.y₀ γ → D.subsemiringDep D (algebraMapIffMul γ)
+def MemCongruenceSubgroupIff : Prop := ∀ (D : Dt) (M : ℕ), (∀ γ, γ ∈ D.subMembership M ↔ IsAut D.L D.y₀ γ ∧ expSym M γ.1 1) ∧
+  ∀ γ, IsAut D.L D.y₀ γ → D.subsemiringDep D (algebraMapIffMul γ)
 def LieSubmoduleCondition : Prop := ∀ (D : Dt) U y, D.SubSubmoduleCondition U y → (∃ N, D.MatrixSubmoduleCondition U N) ∧ (∀ N, D.MatrixSubmoduleCondition U N ↔ ∃ v, D.AddSubmonoidFormIsHomogeneousData U N v) ∧
   (∃ a ∈ submoduleInProof_2 U, y - a ∈ submoduleInProof_2 (D.cenImpl U)) ∧ D.SubSubmoduleCondition (D.cenImpl U) y ∧ D.IntegralIdentityLogCondition (D.subDep y) y ∧
   (∀ x ∈ D.X, x ∈ D.submoduleSubmodule U y ↔ D.co y x ∈ D.slice U y) ∧ Module.finrank ℂ (D.slice U y) = D.minpolyIdentity U y ∧ D.MvPolynomialEvalCondition_6 (D.submoduleSubmodule U y) ∧

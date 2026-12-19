@@ -83,13 +83,13 @@ theorem sqrtBound_24 {n : ℕ} (hn : 4 ≤ n) :
   have h3 : (4 : ℝ) ^ (n - 2 * n / 3) ≤ (2 * n) ^ (r + k + 1) := by exact_mod_cast h2
   have h4 := Real.log_le_log (by positivity) h3
   rw [Real.log_pow, Real.log_pow] at h4
-  have differentiableOnEqExp : (1 : ℝ) ≤ Real.log 4 := by
+  have argumentInProof_397 : (1 : ℝ) ≤ Real.log 4 := by
     rw [Real.le_log_iff_exp_le (by norm_num)]
     exact Real.exp_one_lt_d9.le.trans (by norm_num)
   have h5 : (n : ℝ) ≤ 3 * ((n - 2 * n / 3 : ℕ) : ℝ) := by exact_mod_cast (by omega : n ≤ 3 * (n - 2 * n / 3))
   push_cast at h4
   have h6Impl : ((n - 2 * n / 3 : ℕ) : ℝ) ≤ ((n - 2 * n / 3 : ℕ) : ℝ) * Real.log 4 :=
-    le_mul_of_one_le_right (Nat.cast_nonneg _) differentiableOnEqExp
+    le_mul_of_one_le_right (Nat.cast_nonneg _) argumentInProof_397
   linarith
 
 theorem powLeIocFilter {n : ℕ} {y : ℝ} (hy : 361 ^ 2 ≤ y) (hn : y ^ 10 ≤ 2 * n) :
@@ -108,7 +108,7 @@ theorem powLeIocFilter {n : ℕ} {y : ℝ} (hy : 361 ^ 2 ≤ y) (hn : y ^ 10 ≤
     have h1 : (Nat.sqrt (2 * n) : ℝ) ^ 2 ≤ (u ^ 10) ^ 2 := by
       rw [← pow_mul, hu]; exact_mod_cast Nat.sqrt_le' (2 * n)
     exact (le_of_pow_le_pow_left₀ (by norm_num) (by positivity) h1).trans (pow_le_pow_right₀ honeImpl (by norm_num))
-  have differentiableOnEqExp : Real.log (2 * n) ≤ 20 * u := by
+  have argumentInProof_397 : Real.log (2 * n) ≤ 20 * u := by
     rw [← hu, Real.log_pow]
     have := Real.log_le_sub_one_of_pos (by linarith : 0 < u)
     push_cast
@@ -119,7 +119,7 @@ theorem powLeIocFilter {n : ℕ} {y : ℝ} (hy : 361 ^ 2 ≤ y) (hn : y ^ 10 ≤
     (not_le.1 hlt).le.trans ((pow_le_pow_left₀ hy0 hyuImpl 9).trans_eq (by ring))
   have memComplSingletonIff_4 : 1 ≤ u ^ 18 := one_le_pow₀ honeImpl
   have hmainImpl : (n : ℝ) / 3 ≤ 3 * u ^ 18 * (20 * u) :=
-    (sqrtBound_24 hLeTransIdentity).trans (mul_le_mul (by linarith) differentiableOnEqExp hLogNonneg (by positivity))
+    (sqrtBound_24 hLeTransIdentity).trans (mul_le_mul (by linarith) argumentInProof_397 hLogNonneg (by positivity))
   have memComplSingletonIff_6 : 0 < u ^ 19 := by positivity
   have : u ^ 19 * u ≤ u ^ 19 * 360 := by nlinarith
   have := le_of_mul_le_mul_left this memComplSingletonIff_6

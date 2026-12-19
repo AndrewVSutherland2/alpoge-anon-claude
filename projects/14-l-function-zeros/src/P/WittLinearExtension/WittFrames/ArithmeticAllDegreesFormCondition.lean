@@ -13,7 +13,7 @@ open scoped NNReal BigOperators
 noncomputable section
 namespace ArtinLSeries.WittLinearExtension.ModuleRealization.FramesImpl
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricAction ArtinLSeries.WittLinearExtension
-open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases CondSuccCondition isHomogeneousInProof)
+open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases ShiftClose isHomogeneousInProof)
 
 def ArithmeticAllDegreesFormCondition_11 : Prop := PrimeSubfieldCondition_2 → PrimeNeZeroCondition_5 fun _ ξ _ => SubmoduleZModCondition_4 ξ → SubmoduleZModCondition_11 ξ ∧ SubmoduleZModCondition_12 ξ
 

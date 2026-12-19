@@ -45,11 +45,11 @@ theorem volumeRestrictEq {g h : ℝ → ℝ} (hg : IntegrableOn g (Ioi 0)) (hh :
     (ae_restrict_of_ae_restrict_of_subset (Ioo_subset_Ioi_self.trans (Ioi_subset_Ioi hValuePos_4)) ae).and
       (ae_restrict_mem measurableSet_Ioo)
   obtain ⟨t, ht, mem⟩ := hSubEqIoo.exists
-  have isOpenMemTarget := hb t (by rw [Real.dist_eq, abs_lt]; constructor <;> linarith [mem.1, mem.2])
-  rw [Real.dist_eq, abs_lt] at isOpenMemTarget
+  have argumentInProof_479 := hb t (by rw [Real.dist_eq, abs_lt]; constructor <;> linarith [mem.1, mem.2])
+  rw [Real.dist_eq, abs_lt] at argumentInProof_479
   have := anti mem.1.le
   simp only [Pi.sub_apply] at ht
-  linarith [isOpenMemTarget.1]
+  linarith [argumentInProof_479.1]
 
 theorem integralLeIoi {E G : ℝ → ℝ} (hE : Continuous E) (hG : IntegrableOn G (Ioi 0)) (pos : ∀ t, 0 ≤ G t)
     {n ξ : ℝ} (hn : 0 < n) (hξ : 0 ≤ ξ) (h : ∀ t, n * E t - 2 ≤ G (n * t)) :

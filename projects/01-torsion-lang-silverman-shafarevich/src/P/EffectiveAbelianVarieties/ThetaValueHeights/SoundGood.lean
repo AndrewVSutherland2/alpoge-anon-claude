@@ -29,7 +29,7 @@ import P.EffectiveAbelianVarieties.ThetaValueHeights.ToFunAdditive
 import P.EffectiveAbelianVarieties.ThetaValueHeights.SubmoduleMatrixMem
 import P.EffectiveAbelianVarieties.ThetaValueHeights.InfinitePlaceHy
 import P.EffectiveAbelianVarieties.ThetaValueHeights.ParEven
-import P.EffectiveAbelianVarieties.ThetaValueHeights.UniformMordellCountSharpEqRoot
+import P.EffectiveAbelianVarieties.ThetaValueHeights.ChartHeightFactsAndExample
 import P.EffectiveAbelianVarieties.ThetaValueHeights.LocalResolutionDataNeZero
 import P.EffectiveAbelianVarieties.ThetaValueHeights.SqrtBound
 import P.EffectiveAbelianVarieties.ThetaValueHeights.MonotoneLam
@@ -43,7 +43,7 @@ theorem evalEqUniv_2 : ClsPrimesCondition :=
     natDenominatorInProof, uniqueFieldMap, computableCondition_13, topInt, cardBound,
     cutLinearMap, neZeroKer, periodLatticeIff, twoNeZeroEvenTwoMap, pointFractionRing,
     liftLawMap, lawMatrix, submoduleMatrixMem, infinitePlaceHy, parEven,
-    uniformMordellCountSharpEqRoot, localResolutionDataNeZero, sqrtBound, monotoneLam⟩
+    chart_height_facts_and_example, localResolutionDataNeZero, sqrtBound, monotoneLam⟩
 
 theorem soundGood : CMFieldPropertiesRangeSumCondition :=
   evalEqUniv_2.soundGood

@@ -2,7 +2,7 @@ import P.ArithmeticVariants.ExplicitTowerBounds.SubmoduleMatrixCoreCondition
 import P.ArithmeticVariants.ExplicitTowerBounds.SubmoduleIdentity
 
 noncomputable section
-namespace Arithmetic.Variants.PointsImpl.HeightTransferCondition_3
+namespace Arithmetic.Variants.GrowthSteps.HeightTransferCondition_3
 open MvPolynomial NumberField Module Arithmetic.V Arithmetic.V.GrowthSteps
 open Fintype (card)
 
@@ -68,4 +68,4 @@ theorem traceAlgebraMap : LiftCondition_11 := by
   rw [← hτ, InfinitePlace.apply] at this
   exact this
 
-end Arithmetic.Variants.PointsImpl.HeightTransferCondition_3
+end Arithmetic.Variants.GrowthSteps.HeightTransferCondition_3

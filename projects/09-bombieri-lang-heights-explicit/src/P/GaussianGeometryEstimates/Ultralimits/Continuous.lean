@@ -20,7 +20,7 @@ theorem topLeIffAnti (h : BinaryForms.IsIntegerStepWithin y ρ) (hρ : ρ ≤ ρ
   refine ⟨h.1, top_le_iff.1 (h.2.1 ▸ y.anti (neg_le_neg hLamBound_4)), le_bot_iff.1 (h.2.2 ▸ y.anti ?_)⟩
   linarith
 
-theorem mapTopMapBot {A : GaussianGeometry K} {y : A.M.F} (h : BinaryForms.IsIntegerStepWithin y ρ) (g : subgroupEquiv) : BinaryForms.IsIntegerStepWithin (A.actFiltration g y) ρ := by
+theorem mapTopMapBot {A : GaussianGeometry K} {y : A.M.F} (h : BinaryForms.IsIntegerStepWithin y ρ) (g : mixedRenamingGroup) : BinaryForms.IsIntegerStepWithin (A.actFiltration g y) ρ := by
   refine ⟨fun a => ?_, ?_, ?_⟩
   · rw [A.stepEqAct, A.stepEqAct, ← h.1 a]
   · rw [A.stepEqAct, h.2.1]; exact map_top _
@@ -29,7 +29,7 @@ theorem mapTopMapBot {A : GaussianGeometry K} {y : A.M.F} (h : BinaryForms.IsInt
 theorem lamInProof_33 {A : ArithmeticGaussianGeometry} {lam : ℕ → ℕ} {c c' : ℕ} {y : ℕ → A.M.F} (h : A.SubmoduleSubmoduleConditionCondition_2 lam c y) (hc : c ≤ c') :
     A.SubmoduleSubmoduleConditionCondition_2 lam c' y := fun i => ⟨(h i).1, topLeIffAnti (h i).2 (Nat.mul_le_mul_right _ hc)⟩
 
-theorem lamGt_11 {A : ArithmeticGaussianGeometry} {lam : ℕ → ℕ} {c : ℕ} {y : ℕ → A.M.F} (h : A.SubmoduleSubmoduleConditionCondition_2 lam c y) (g : ProjectiveVarietiesImpl) :
+theorem lamGt_11 {A : ArithmeticGaussianGeometry} {lam : ℕ → ℕ} {c : ℕ} {y : ℕ → A.M.F} (h : A.SubmoduleSubmoduleConditionCondition_2 lam c y) (g : RenamingSeq) :
     A.SubmoduleSubmoduleConditionCondition_2 lam c fun i => A.toGaussianGeometry.actFiltration (g i) (y i) := fun i => ⟨(h i).1.valuationStrictBound _, mapTopMapBot (h i).2 _⟩
 end T2SpaceCeilNatCastTheory
 
@@ -68,14 +68,14 @@ theorem InlCondition.lamIdentity_17 {x : S.filterInProof_6} {y : ℕ → S.A.M.F
   filter_upwards [e] with i hi
   rw [hi, dist_self, zero_div]
 
-theorem lamIdentity_37 {a : ℝ≥0} {x : S.X} (hx : x ∈ S.isBoundedAtImInftyGtModularForm a) :
+theorem lamIdentity_37 {a : ℝ≥0} {x : S.X} (hx : x ∈ S.integerStepWithin a) :
     ∃ y, S.InlCondition y x.1 ∧ S.ht y = S.D x ∧ S.A.SubmoduleSubmoduleConditionCondition_2 S.lam ⌈(a : ℝ)⌉₊ y := by
   obtain ⟨y, h, hD, lab⟩ := S.inlConditionEqSupportMonomial hx
   refine ⟨y, h, hD, fun i => ⟨h.1.fin i, T2SpaceCeilNatCastTheory.topLeIffAnti (lab i) (Nat.ceil_le.2 ?_)⟩⟩
   push_cast
   exact mul_le_mul_of_nonneg_right (Nat.le_ceil _) (Nat.cast_nonneg _)
 
-theorem lamIdentity_18 {x z : S.X} (hx : x ∈ ⋃ a, S.isBoundedAtImInftyGtModularForm a) (hz : z ∈ ⋃ a, S.isBoundedAtImInftyGtModularForm a) :
+theorem lamIdentity_18 {x z : S.X} (hx : x ∈ ⋃ a, S.integerStepWithin a) (hz : z ∈ ⋃ a, S.integerStepWithin a) :
     ∃ c y y', 1 ≤ c ∧ S.InlCondition y x.1 ∧ S.InlCondition y' z.1 ∧ S.ht y = S.D x ∧ S.ht y' = S.D z ∧
       S.A.SubmoduleSubmoduleConditionCondition_2 S.lam c y ∧ S.A.SubmoduleSubmoduleConditionCondition_2 S.lam c y' := by
   obtain ⟨a, hx⟩ := Set.mem_iUnion.1 hx
@@ -86,7 +86,7 @@ theorem lamIdentity_18 {x z : S.X} (hx : x ∈ ⋃ a, S.isBoundedAtImInftyGtModu
     T2SpaceCeilNatCastTheory.lamInProof_33 sl' (by omega)⟩
 
 theorem xMembership_15 {x : S.X} {y : ℕ → S.A.M.F} {c : ℕ} (h : S.InlCondition y x.1) (sl : S.A.SubmoduleSubmoduleConditionCondition_2 S.lam c y) :
-    x ∈ ⋃ a, S.isBoundedAtImInftyGtModularForm a := by
+    x ∈ ⋃ a, S.integerStepWithin a := by
   refine Set.mem_iUnion.2 ⟨c, y, h, .of_forall fun i => ?_⟩
   have := (sl i).2
   rwa [NNReal.coe_natCast, ← Nat.cast_mul, Nat.ceil_natCast]
@@ -105,7 +105,7 @@ theorem continuousExtOnEq_2 {Y : Type*} [TopologicalSpace Y] [T2Space Y] {f g : 
   obtain ⟨c, y, y', -, hy, hy', -, -, sl, sl'⟩ := lamIdentity_18 hp.1 hp.2
   exact h p.1 p.2 c y y' hy hy' sl sl'
 
-theorem isometryGt (g : ProjectiveVarietiesImpl) : Isometry fun x : S.X => g • x := Isometry.of_dist_eq fun x z => by
+theorem isometryGt (g : RenamingSeq) : Isometry fun x : S.X => g • x := Isometry.of_dist_eq fun x z => by
   have e : ∀ x z : S.X, MetricSpaceZeroMulActionCombClass.matrixInProof (g • x) (g • z) = MetricSpaceZeroMulActionCombClass.matrixInProof x z := fun x z => S.matrixIdentity_389 g x.1 z.1
   rw [← sq_eq_sq₀ dist_nonneg dist_nonneg, MetricSpaceZeroMulActionCombClass.distEqSubmodule, MetricSpaceZeroMulActionCombClass.distEqSubmodule, e, e, e]
 

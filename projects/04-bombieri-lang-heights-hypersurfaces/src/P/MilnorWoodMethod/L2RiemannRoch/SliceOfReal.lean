@@ -2,7 +2,7 @@ import P.MilnorWoodMethod.L2RiemannRoch.SaturationPointCount
 
 noncomputable section
 
-namespace Arithmetic.MilnorWood.CountImpl
+namespace Arithmetic.MilnorWood.L2RiemannRoch
 
 open MeasureTheory Metric Set Filter Topology
 open scoped ENNReal NNReal
@@ -383,7 +383,7 @@ theorem satDiv : ModelConditionCondition_62 := by
     ring
   have idealInProof_2 : ∀ k : ℕ, U.ContinuousOnClosedBallCondition (B + ((m + k : ℕ) : ℝ) • U.α) := fun k =>
     satDiv.submoduleAddMem l U hU hBf _
-  obtain ⟨P, e, hP0, houseInProof_7, hMvPolynomialEqZero_2⟩ := sat (X → ℂ) (Option (Fin (n + 1))) (satDiv.TwoNegCondition U)
+  obtain ⟨P, e, hP0, houseInProof_7, argumentInProof_415⟩ := sat (X → ℂ) (Option (Fin (n + 1))) (satDiv.TwoNegCondition U)
     (satDiv.submoduleInProof_517 U) (Submodule.span ℂ (U.isBoundedAtImInftyGtModularForm χ))
     (fun k => Submodule.span ℂ (U.countableLeIntermediateField (B + ((m + k : ℕ) : ℝ) • U.α)))
     (fun i g hg => ⟨satDiv.hfMulApply U (satDiv.cGt_7 l U hU i) hg.1,
@@ -498,19 +498,19 @@ theorem satDiv : ModelConditionCondition_62 := by
         have := congrFun hF x
         rwa [show r' F = (U.slice a).Ω.indicator (F : X → ℂ) from rfl,
           Set.indicator_of_mem hx] at this
-      obtain ⟨g, hg, constantHImpl⟩ := (div n X U a F hU monicInProof_34.1).2.1 hF0
+      obtain ⟨g, hg, argumentInProof_140⟩ := (div n X U a F hU monicInProof_34.1).2.1 hF0
       have hg' : U.OpensDifferentiableAtToMulData (U.Ω.indicator g) :=
         satDiv.arithmeticOrder_3 U (fun x hx => (Set.indicator_of_mem hx g).symm) hg
       have hFeqImpl : U.natDegreeIdentity a * U.Ω.indicator g = (F : X → ℂ) := by
         funext x
         by_cases hx : x ∈ U.Ω
         · rw [Pi.mul_apply, Set.indicator_of_mem hx]
-          exact (constantHImpl x hx).symm
+          exact (argumentInProof_140 x hx).symm
         · rw [Pi.mul_apply, Set.indicator_of_notMem hx, mul_zero]
           exact (monicInProof_34.2.1 x hx).symm
       have hIndicatorIdentity : U.Ω.indicator g ∈ U.isBoundedAtImInftyGtModularForm χ :=
         hQuotOfSizeGtAlgebraMap a _ hg' (fun x hx => Set.indicator_of_notMem hx g) (by rw [hFeqImpl]; exact monicInProof_34)
-      have hg0 := hMvPolynomialEqZero_2 (satDiv.wt a) hPa _ (Submodule.subset_span hIndicatorIdentity)
+      have hg0 := argumentInProof_415 (satDiv.wt a) hPa _ (Submodule.subset_span hIndicatorIdentity)
         (by rw [satDiv.matrixEqRange_3, hFeqImpl]; exact F.2)
       refine ⟨⟨U.Ω.indicator g, hg0⟩, ?_⟩
       apply Subtype.ext
@@ -521,4 +521,4 @@ theorem satDiv : ModelConditionCondition_62 := by
   omega
 
 
-end Arithmetic.MilnorWood.CountImpl
+end Arithmetic.MilnorWood.L2RiemannRoch

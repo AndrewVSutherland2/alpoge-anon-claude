@@ -81,7 +81,7 @@ private theorem aevalEqZero_149 {E Ω n : Type} [Field E] [Field Ω] [Algebra E 
   rw [← h3, h1, map_zero]
 
 set_option maxHeartbeats 1000000 in
-theorem gBound_10 {G G' G'' : ℕ → ℕ} (hJImpl : ClosedConditionDimCondition 1 G G') (hJ' : ClosedConditionDimCondition 1 G' G'') (hT : BallEtaleSizedIteratesData G)
+theorem gBound_10 {G G' G'' : ℕ → ℕ} (hJImpl : JumpLift 1 G G') (hJ' : JumpLift 1 G' G'') (hT : BallEtaleSizedIteratesData G)
     (logMax_19 : CharZeroCardCondition_2 G G') (hBallMembership_3 : PointCondition_2 G) (mDifferentiableAt : CharZeroIsAlgClosedCondition_31 G) (hFPImpl : CharZeroIsAlgClosedCondition_30 G)
     (hTSubsetIcc : PointSupportMatrixCondition G) (hSW : NumberFieldFinrankCondition_48 G) (hTsubH : CharZeroLamCondition G) (S : UltrafilterTendstoTendstoCharZero) {g : ℕ} {θ : S.k}
     (hS : S.GenCardCondition g θ) (K : Type) [Field K] [Algebra S.k K] (o₁ : Fin (S.r + 1)) (ζ : Fin (S.r + 1) → K)
@@ -94,7 +94,7 @@ theorem gBound_10 {G G' G'' : ℕ → ℕ} (hJImpl : ClosedConditionDimCondition
         (∀ b ∈ H, (Q + b).subringInProof_3 σ) ∧ finrank F F' ≤ G'' g ∧
         logHeight y ≤ G'' g * S.ω.heightOneSpectrumValuation_2 z + atSum G'' g (finrank ℚ F) * (1 + Real.log |(discr F : ℝ)|) := by
   classical
-  have hG : ValuationCondition G := hJImpl.1
+  have hG : IsGrowthFunction G := hJImpl.1
   obtain ⟨hlt, -, -, hiterImpl, hsum, -⟩ := iterateSuccPos G hG
   obtain ⟨o, hΛ, ho⟩ := hP.interiorInProof
   have hzo : z o ≠ 0 := fun h => ho (by simp [h])
@@ -355,7 +355,7 @@ theorem gBound_10 {G G' G'' : ℕ → ℕ} (hJImpl : ClosedConditionDimCondition
   have hExpIdentity_16 : G (G (G^[4] m)) ≤ G^[6] m := by
     rw [← Function.iterate_succ_apply' G 4 m, ← Function.iterate_succ_apply' G 5 m]
   have root := hT.2.2.2.2.2.2.1
-  have hAbcStatementBound : ∀ i, AbcStatement.ht (arithmeticSearchHeights (Sum.inr (Sum.inl i))) ≤
+  have argumentInProof_213 : ∀ i, AbcStatement.ht (arithmeticSearchHeights (Sum.inr (Sum.inl i))) ≤
       G (G (G (G^[4] m))) * (1 + ∑ q, AbcStatement.ht (arithmeticSearchHeights (mvPolynomialInProof_12 q))) := by
     intro i
     refine root _ F _ (fun q => arithmeticSearchHeights (mvPolynomialInProof_12 q)) _ (carrierInProof_21 i) (hDens i) ?_ ?_
@@ -407,12 +407,12 @@ theorem gBound_10 {G G' G'' : ℕ → ℕ} (hJImpl : ClosedConditionDimCondition
         aeval_algebraMap_apply, hq, map_zero]
     have h := aevalEqZero_149 A φ (fun l => algebraMap C Ω (η l)) algebraMapInProof_165 _ hAevalIdentity_12
     rwa [aeval_map_algebraMap] at h
-  have hMulEqZero_10 : e o = 1 := by
+  have argumentInProof_414 : e o = 1 := by
     have h := hAevalIdentity_86 (X o - 1) (by simp [hη.2.1])
     simpa [sub_eq_zero] using h
   obtain ⟨Q, hQ⟩ : ∃ Q : S.G.Point S.E, Q.SrcCompatAevalIffTgtData e :=
     LogForms.Point.existsPoint (ω := S.ω) S.homogeneous (fun i => hAevalIdentity_86 _ (hη.2.2 i))
-      ⟨o, hη.1, by rw [hMulEqZero_10]; exact one_ne_zero⟩
+      ⟨o, hη.1, by rw [argumentInProof_414]; exact one_ne_zero⟩
   have hAevalIdentity_13 : P.SrcCompatAevalIffTgtData fun l => φ ⟨ξ l, hAMembership (some l)⟩ := by
     have e2 : (fun l => φ ⟨ξ l, hAMembership (some l)⟩) = x := funext fun l => hEqInProof_52 (some l)
     rw [e2]
@@ -428,7 +428,7 @@ theorem gBound_10 {G G' G'' : ℕ → ℕ} (hJImpl : ClosedConditionDimCondition
   have h10Impl : ∀ i, i ≤ 10 → G^[i] m ≤ G^[10] m := fun i hi => hiterImpl i 10 m m hi le_rfl
   haveI := hF'
   let inlInr_6 : Fin Γ.a → F := fun i => arithmeticSearchHeights (Sum.inr (Sum.inl i))
-  have hAbcStatementEqBy_5 : ∀ l, AbcStatement.ht (yQ l) ≤ G (G (G m)) * (1 + ∑ i, AbcStatement.ht (inlInr_6 i)) := by
+  have argumentInProof_218 : ∀ l, AbcStatement.ht (yQ l) ≤ G (G (G m)) * (1 + ∑ i, AbcStatement.ht (inlInr_6 i)) := by
     intro l
     have h := root (G (G m)) F' (Fin Γ.a) (fun i => algebraMap F F' (inlInr_6 i)) (yQ l) (leadingCoeffInProof_4 l) (leadingCoeffInProof_2 l) ?_ ?_
     · simpa only [algebraMapIdentity_10] using h
@@ -508,12 +508,12 @@ theorem gBound_10 {G G' G'' : ℕ → ℕ} (hJImpl : ClosedConditionDimCondition
   have hU : ∑ i, AbcStatement.ht (inlInr_6 i) ≤ (Γ.a : ℝ) * (G^[10] m : ℝ) * (1 + ∑ q, AbcStatement.ht (arithmeticSearchHeights (mvPolynomialInProof_12 q))) := by
     have h7 : (G (G (G (G^[4] m))) : ℝ) ≤ G^[10] m := by exact_mod_cast (h10Impl 7 (by norm_num))
     calc ∑ i, AbcStatement.ht (inlInr_6 i) ≤ ∑ _i : Fin Γ.a, (G^[10] m : ℝ) * (1 + ∑ q, AbcStatement.ht (arithmeticSearchHeights (mvPolynomialInProof_12 q))) :=
-          Finset.sum_le_sum fun i _ => (hAbcStatementBound i).trans (mul_le_mul_of_nonneg_right h7 (by linarith))
+          Finset.sum_le_sum fun i _ => (argumentInProof_213 i).trans (mul_le_mul_of_nonneg_right h7 (by linarith))
       _ = _ := by rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]; ring
   have hV : ∑ l, AbcStatement.ht (yQ l) ≤ ((S.r + 1 : ℕ) : ℝ) * (G^[10] m : ℝ) * (1 + ∑ i, AbcStatement.ht (inlInr_6 i)) := by
     have h3 : (G (G (G m)) : ℝ) ≤ G^[10] m := by exact_mod_cast (h10Impl 3 (by norm_num))
     calc ∑ l, AbcStatement.ht (yQ l) ≤ ∑ _l : Fin (S.r + 1), (G^[10] m : ℝ) * (1 + ∑ i, AbcStatement.ht (inlInr_6 i)) :=
-          Finset.sum_le_sum fun l _ => (hAbcStatementEqBy_5 l).trans (mul_le_mul_of_nonneg_right h3 (by linarith))
+          Finset.sum_le_sum fun l _ => (argumentInProof_218 l).trans (mul_le_mul_of_nonneg_right h3 (by linarith))
       _ = _ := by rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]; ring
   have hL : logHeight yQ ≤ (finrank F F' : ℝ) * d * ∑ l, AbcStatement.ht (yQ l) := by
     calc logHeight yQ ≤ (finrank ℚ F' : ℝ) * ∑ l, AbcStatement.ht (yQ l) := heightLeFinrank_8 yQ

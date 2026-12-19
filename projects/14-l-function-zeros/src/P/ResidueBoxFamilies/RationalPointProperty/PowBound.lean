@@ -12,15 +12,15 @@ namespace ArtinLSeries.Base.BoxNeZeroTheory.HceilPowRpowInvNatCastTheory
 
 open ZeroFreeHalfPlane
 
-theorem powBoundInProof_635 {ce C c : ℕ} {B x : ℝ} {sc : UltrafilterTendstoAtTopRepData} {h η ε Θ : ℝ} {m κ kl hMap N R : ℕ}
-    (hS : InjectiveMulVecCondition ce C c B x sc h η ε Θ m κ kl hMap N R) (hc : 3000 ≤ c) (e : ℕ)
+theorem powBoundInProof_635 {ce C c : ℕ} {B x : ℝ} {sc : UltrafilterTendstoAtTopRepData} {h η ε Θ : ℝ} {m κ kl argumentInProof_413 N R : ℕ}
+    (hS : InjectiveMulVecCondition ce C c B x sc h η ε Θ m κ kl argumentInProof_413 N R) (hc : 3000 ≤ c) (e : ℕ)
     (he : 3 * sc.n * Real.log sc.Y ≤ e * Real.log 2) :
     1 ≤ κ ∧ (m : ℝ) + 4 ≤ sc.T ^ (1 / 1000 : ℝ) ∧ (κ : ℝ) * (m + 1) ≤ sc.T ^ (1 / 1000 : ℝ) ∧
       10 * sc.Y ^ sc.n * sc.T ≤ sc.τ * 2 ^ e ∧ sc.T ≤ (toNNRealInProof_12 h : ℝ) ∧ (toNNRealInProof_12 h : ℝ) ≤ sc.G ∧
       (κ : ℝ) * ⌈(toNNRealInProof_12 h : ℝ) * sc.G ^ 2⌉₊ ≤ sc.G ^ 4 ∧
       ∀ (subringMvPolynomial_2 cf : ℕ) (β : ℝ), subringMvPolynomial_2 ≤ C → cf ≤ c → 0 < β → β ≤ h →
         (subringMvPolynomial_2 : ℝ) ^ m * sc.Y ^ sc.n * (β * sc.T) ^ cf ≤ 2 ^ e := by
-  have hs := hS.isDedekindDomainNeIsIntegral
+  have hs := hS.scales
   have hc1 : 1 ≤ c := le_trans (by norm_num) hc
   have hTBound_2 : (100 : ℝ) ≤ sc.T := sc.tEqLeSelfPowLe
   have hT0Impl : 0 < sc.T := lt_of_lt_of_le (by norm_num) hTBound_2

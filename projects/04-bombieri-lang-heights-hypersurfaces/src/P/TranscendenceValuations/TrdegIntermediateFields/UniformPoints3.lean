@@ -11,7 +11,7 @@ theorem uniformPoints_9 (uniformBounds_4 : UniformBounds.SubmoduleSubalgebraCond
   have mem : ∀ μ m g, g ∈ submoduleInProof_30 D μ m ↔ subalgebraInProof_8 D μ m (fun _ => 1) g := fun μ m g => by
     obtain ⟨U, hU⟩ := (uniformBounds_4 k K hUniformBoundsEqFgTopIff σ z D isHomogeneousIdentity μ m fun _ => 1).1
     exact ⟨fun h => (hU g).1 (Submodule.span_le.2 (fun a p => (hU a).2 p) h), fun h => Submodule.subset_span h⟩
-  refine ⟨fun μ m => ⟨mem μ m, fun ⟨T, hT⟩ => ?_, fun p g h O o π u => ?_, fun p n a => ⟨p, totalDegreeEqAeval isHomogeneousIdentity.tb n a⟩⟩, fun ι _ b w finsuppStrictBound => ⟨?_, fun h i => (mem _ _ _).2 fun O o => ?_⟩,
+  refine ⟨fun μ m => ⟨mem μ m, fun ⟨T, hT⟩ => ?_, fun p g h O o π u => ?_, fun p n a => ⟨p, totalDegreeEqAeval isHomogeneousIdentity.tb n a⟩⟩, fun ι _ b w argumentInProof_399 => ⟨?_, fun h i => (mem _ _ _).2 fun O o => ?_⟩,
     fun F τ _ _ _ _ _ _ y D' f => ?_⟩
   · obtain ⟨δ, δ0, c, n, ν, h⟩ := fin k K hUniformBoundsEqFgTopIff σ z D isHomogeneousIdentity _ fun i => (T.equivFin.symm i : K)
     refine intermediateFieldEqTop_2 (((Submodule.fg_span ((finite_range z).insert 1)).pow _).mul (Submodule.fg_span (finite_range ν))) (pow_ne_zero _ δ0) fun g p => h m m g fun O o => ?_
@@ -24,7 +24,7 @@ theorem uniformPoints_9 (uniformBounds_4 : UniformBounds.SubmoduleSubalgebraCond
     rw [ceilDiv_one, Nat.sub_self, pow_zero, mul_one, evalInProof, show (Matrix.of fun a c => D a (z c)) = 1 from Matrix.ext fun a c => (isHomogeneousIdentity.dual a c).trans Matrix.one_apply.symm,
       Matrix.det_one, map_one, one_pow, mul_one]
     exact (O.valuation_le_one_iff _).2 (h _ (by simp))
-  · have q := Nat.sInf_mem (s := {r | 0 < r ∧ ∀ i, UniformPoints.P.matrixInProof_19 D (fun _ => r) O w (b i) 1}) ⟨w, finsuppStrictBound, fun i => h i O o⟩
+  · have q := Nat.sInf_mem (s := {r | 0 < r ∧ ∀ i, UniformPoints.P.matrixInProof_19 D (fun _ => r) O w (b i) 1}) ⟨w, argumentInProof_399, fun i => h i O o⟩
     rw [submoduleInProof_8, max_eq_right q.1]
     exact q.2 i
   · obtain ⟨z', e, tb, rfl, h⟩ := ext isHomogeneousIdentity.tb f.tb

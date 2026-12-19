@@ -70,12 +70,12 @@ theorem CardBoundEvalEvalPowData.soundGood (h : CardBoundEvalEvalPowData) (hLogB
     fun f hf hsq => hB ℚ (Module.finrank_self ℚ) f hf hsq
   exact ⟨⟨_, key⟩, ⟨_, h.projectiveVarieties_2 _ key⟩⟩
 
-theorem addLePow_88 {G : ℕ → ℕ} (h : ValuationCondition G) : corollariesInProof_132 G + 7 ≤ G^[90] 0 := by
+theorem addLePow_88 {G : ℕ → ℕ} (h : IsGrowthFunction G) : corollariesInProof_132 G + 7 ≤ G^[90] 0 := by
   have num : ∀ {i n : ℕ}, n ≤ 10 ^ 9 → 3 ≤ i → n ≤ G^[i] 0 := fun hn hi =>
     h.up (hn.trans (h.powBoundInProof_54 0)) hi
-  have hB : G 7 + 2 ≤ G^[5] 0 := h.add_memInProof (h.powBoundInProof_4 (num (by norm_num) le_rfl))
+  have hB : G 7 + 2 ≤ G^[5] 0 := h.add_le_iterate_succ (h.powBoundInProof_4 (num (by norm_num) le_rfl))
     (num (by norm_num) (by norm_num))
-  have hm : corollariesInProof_228 (G 7 + 2) ≤ G^[6] 0 := h.add_memInProof hB (num (by norm_num) (by norm_num))
+  have hm : corollariesInProof_228 (G 7 + 2) ≤ G^[6] 0 := h.add_le_iterate_succ hB (num (by norm_num) (by norm_num))
   unfold corollariesInProof_132 corollariesInProof_175 corollariesInProof_186 corollariesInProof_103 corollariesInProof_107 corollariesInProof_97
     corollariesLogCotangent corollariesInProof_235
   beta_reduce
@@ -84,7 +84,7 @@ theorem addLePow_88 {G : ℕ → ℕ} (h : ValuationCondition G) : corollariesIn
   repeat' first
     | (with_reducible apply h.up hm; omega) | (with_reducible apply h.up hB; omega)
     | (apply num <;> omega)
-    | with_reducible first | apply h.add_memInProof | apply h.mulLeMax | apply h.derivIdealSheafIterate_pow_le | apply h.powBoundInProof_4
+    | with_reducible first | apply h.add_le_iterate_succ | apply h.mul_le_iterate_succ | apply h.pow_le_iterate_succ | apply h.powBoundInProof_4
 
 theorem CardBoundEvalEvalPowData.keyProjectiveVarieties (h : CardBoundEvalEvalPowData) (naturalInProof_79 : CorollariesCondition_147)
     (naturalInProof_99 : ∀ G : ℕ → ℕ, NumberFieldGenusCondition G → NatDegreeSquarefreeCondition (G 7)) {G : ℕ → ℕ}
@@ -110,7 +110,7 @@ theorem CardBoundEvalEvalPowData.integralInProof_6 (h : CardBoundEvalEvalPowData
     (naturalInProof_99 : ∀ G : ℕ → ℕ, NumberFieldGenusCondition G → NatDegreeSquarefreeCondition (G 7)) :
     IsSquareCosphericalTheory.CorollariesIntegralCondition := fun _ _ hJImpl hF hD hP =>
   h.monoInProof_18 naturalInProof_79 naturalInProof_99
-    ⟨hJImpl.1, fun b => (hJImpl.1.powLeJump_2 (hJImpl.1.addLeMax 99 b |>.trans' (by omega))).trans
+    ⟨hJImpl.1, fun b => (hJImpl.1.powLeJump_2 (hJImpl.1.add_le_iterate 99 b |>.trans' (by omega))).trans
       (hJImpl.2 b)⟩ hF hD hP
 
 end Corollaries.RationalDistanceSets

@@ -2,28 +2,28 @@ import P.PureShimuraVarieties.AdelicGaloisAction.ValuationSubringMvPolynomial
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl.SubgroupTopCondition_3
-open Matrix Finset PureShimura.SpecialPointFrobenius PureShimura.L PureShimura.BinaryPolynomialImpl.A Filter Topology
+namespace PureShimura.MatrixLieAlgebras.SubgroupTopCondition_3
+open Matrix Finset PureShimura.SpecialPointFrobenius PureShimura.L PureShimura.MatrixLieAlgebras.A Filter Topology
 variable {D : Dt} {U V : CoeffConstantZeroCondition D.n} {x y : MatrixMvPolynomialCondition D.n ℝ}
 theorem cenBound_4 (h : U ≤ V) : D.cenImpl V ≤ D.cenImpl U := mulIdentity_123 (h.trans (mulIdentity_123 le_rfl))
 theorem mulEqZero (addBound_3 : F.LieSubmoduleCondition) (h : D.SubSubmoduleCondition U y) {e} (n : ∀ u ∈ U, ad D.L ℚ u *ᵥ e ∈ U) : ∃ a ∈ U, e - a ∈ D.cenImpl U := by
-  obtain ⟨N, inlInr_2, totalDegreeIffEval⟩ := (addBound_3 D U y h).1
+  obtain ⟨N, inlInr_2, argumentInProof_518⟩ := (addBound_3 D U y h).1
   obtain ⟨d, A, -, d0, q, -⟩ := AdelicGaloisAction.existsElimInl e e
-  obtain ⟨b, m, o⟩ := totalDegreeIffEval A
+  obtain ⟨b, m, o⟩ := argumentInProof_518 A
   have k := U.smul_mem (N * d : ℚ)⁻¹ m
   refine ⟨_, k, cenIff.2 fun u p => TorCondition.wEqZero h (mulVec_sub _ e _ ▸ sub_mem (n u p) (h.2.1 u p _ k)) fun u' p' => ?_⟩
   rw [vecMulTransposeDotProductMulVecEq, ← inv_smul_smul₀ (a := (N * d : ℚ)) (by positivity) e, ← smul_sub, mul_smul, ← q, smul_dotProduct, o _ (h.2.1 u p u' p'),
     smul_zero, neg_zero]
 theorem sumIdentity_13 (addBound_3 : F.LieSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (lieClosure : F.LieClosureCondition) (oneLtLog : AdelicGaloisAction.MvPolynomialSubgroupCondition) (Y : y ∈ D.X) : ∃ U x, D.valuationPrimes U y ∧ x ∈ D.submoduleSubmodule U y ∧ D.FiniteDimensionalStarCondition x ∧
     D.subDep x ≤ D.subDep y ∧ U ≤ D.subDep y ∧ D.subDep y ≤ U ⊔ D.subDep x ∧ D.subDep y ≤ zzImpl y ⊔ U ∧ ∀ e, (∀ u ∈ U, ad D.L ℚ u *ᵥ e ∈ U) →
-      e ∈ D.cenImpl (D.cenImpl (D.subDep y)) → (∀ s ∈ D.cenImpl (D.subDep y) ⊓ D.cenImpl (D.cenImpl (D.subDep y)), e ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ s = 0) → e ∈ U := by
+      e ∈ D.cenImpl (D.cenImpl (D.subDep y)) → (∀ s ∈ D.cenImpl (D.subDep y) ⊓ D.cenImpl (D.cenImpl (D.subDep y)), e ⬝ᵥ killingMatrix D.L ℚ *ᵥ s = 0) → e ∈ U := by
   have A := subDep_2 Y
   obtain ⟨U, le, t, w⟩ := (dimInProof_2 D _ y).1 (submoduleSpanInduction A)
   obtain ⟨x, m, c⟩ := Set.Nonempty.of_closure ⟨y, (lieClosure D).2.2 _ y A⟩
   have lx : D.subDep x ≤ D.subDep y := sInf_le ⟨A.2.1, sub_add_cancel x y ▸ add_mem m.2 A.2.2⟩
   rw [← w] at m
   obtain ⟨s1, s2, s3Impl⟩ := (oneLtLog D).2 y Y
-  have o : ∀ a ∈ U, ∀ c ∈ D.cenImpl U, a ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ c = 0 := fun a p c q => Rat.cast_eq_zero.1
+  have o : ∀ a ∈ U, ∀ c ∈ D.cenImpl U, a ⬝ᵥ killingMatrix D.L ℚ *ᵥ c = 0 := fun a p c q => Rat.cast_eq_zero.1
     ((TorCondition.mulVecDotProductEq_3 a c).symm.trans (s3Impl U ((dimInProof_2 D U y).2 t).2.1 _ (submoduleMembership p) _ (submoduleMembership q)))
   have finrankEqProd : ∀ a ∈ D.subDep y, ∀ u ∈ U, ad D.L ℚ u *ᵥ a ∈ U := fun a p => by
     have k : ∀ {a}, a ∈ ⨅ u ∈ U, U.comap (ad D.L ℚ u).mulVecLin ↔ ∀ u ∈ U, ad D.L ℚ u *ᵥ a ∈ U := by simp
@@ -50,16 +50,16 @@ theorem sumIdentity_13 (addBound_3 : F.LieSubmoduleCondition) (dimInProof_2 : F.
   have k2Impl : e - u ∈ D.cenImpl (D.subDep y) := mulIdentity_123 (l2Impl.trans (sup_le (inf_le_right.trans (mulIdentity_123 inf_le_left)) (mulIdentity_123 inf_le_right))) ⟨k1Impl, r⟩
   have := s2 _ ((s1 _).1 k2Impl) ((TorCondition.mulVecDotProductEq_3 _ _).trans (by rw [sub_dotProduct, z _ ⟨k2Impl, k1Impl⟩, o u q _ r]; simp)).ge
   exact sub_eq_zero.1 (_root_.funext fun i => Rat.cast_eq_zero.1 (congrFun this i) : e - u = 0) ▸ q
-variable {l : ℕ} [Fact l.Prime] (logLeNatAbs : EncArrCondition) (P : valuationSubringInProof l) (t1 : CoreConditionSpanInsertCondition) (submoduleInProof_36 : AdelicGaloisAction.ValuationPrimesExpSymCondition) {S : EvenAevalIdentityValuationData} {σ : valuationSubringArithmeticAction} {g g' : FlipCondition D.n ℚ_[l]} {X X' : MatrixMvPolynomialCondition D.n ℚ_[l]}
-include logLeNatAbs t1 submoduleInProof_36
+variable {l : ℕ} [Fact l.Prime] (argumentInProof_481 : EncArrCondition) (P : valuationSubringInProof l) (t1 : CoreConditionSpanInsertCondition) (submoduleInProof_36 : AdelicGaloisAction.ValuationPrimesExpSymCondition) {S : EvenAevalIdentityValuationData} {σ : valuationSubringArithmeticAction} {g g' : FlipCondition D.n ℚ_[l]} {X X' : MatrixMvPolynomialCondition D.n ℚ_[l]}
+include argumentInProof_481 t1 submoduleInProof_36
 theorem genIdentity (r : subgroupInProof_3 (S.C D) y σ g X) (t : D.valuationPrimes U y) (φ : ℂ →ₗ[ℚ] ℚ) : (∀ u ∈ U, ad D.L ℚ u *ᵥ (φ ∘ P.j ∘ X) ∈ U) ∧
     φ ∘ P.j ∘ X ∈ D.cenImpl (D.cenImpl (D.subDep y)) := by
-  have d := ringHomEqSupport logLeNatAbs P r.2
+  have d := ringHomEqSupport argumentInProof_481 P r.2
   have e : ∀ u, ad D.L ℚ u *ᵥ (φ ∘ P.j ∘ X) = _ := fun u => (mulVecDotProductEq _ _).trans (congrArg _ (idealSpanSubIffEq (φ ∘ₗ P.j.toRatAlgHom.toLinearMap) X u).symm)
   obtain ⟨u, m, s⟩ := r.1
   exact ⟨fun a p => e a ▸ neg_mem (submoduleIff_3.1 (d.int d (B := 1) (fun a p => ⟨s.aevalIff_3 (submoduleInProof_36 D _ σ y u U m t) a p, by simp⟩)
     (Submodule.subset_span ⟨a, p, rfl⟩)).1 _), cenIff.2 fun a p => by rw [e, d.aevalElim (r.1.aevalEqU t1 a p), matrixPolynomial, neg_zero]⟩
-theorem totalDegreeEqTrace (pl : ValuationSubringComapCondition) (cjImpl : LieValuationPrimesCondition_2) (lv : F.CanonicalHeightsImpl) (c2 : F.C2Impl) (c3Impl : F.fEqFinrank) (m0 : AdelicGaloisAction.modelInProof_2) (r : subgroupInProof_3 (S.C D) y σ g X) (r' : subgroupInProof_3 (S.C D) x σ g' X')
+theorem totalDegreeEqTrace (pl : ValuationSubringComapCondition) (cjImpl : LieValuationPrimesCondition_2) (lv : F.MemCongruenceSubgroupIff) (c2 : F.C2Impl) (c3Impl : F.fEqFinrank) (m0 : AdelicGaloisAction.modelInProof_2) (r : subgroupInProof_3 (S.C D) y σ g X) (r' : subgroupInProof_3 (S.C D) x σ g' X')
     (t : D.valuationPrimes U y) (m : x ∈ D.submoduleSubmodule U y) {s} (s1 : s ∈ D.cenImpl U) (s2 : s ∈ D.cenImpl (D.subDep y)) (s3Impl : s ∈ D.cenImpl (D.subDep x)) {π} (p : diagonalFMembership π)
     (c : ∀ Z, Commute Z (ad D.L ℂ (polynomialMvPolynomial_3 ℂ s)) → Commute π Z) : (ad D.L ℂ (P.j ∘ X) * π).trace = (ad D.L ℂ (P.j ∘ X') * π).trace := by
   obtain ⟨v, hvImpl⟩ := (pl l).2 P (.refl ℂ)
@@ -111,49 +111,49 @@ theorem totalDegreeEqTrace (pl : ValuationSubringComapCondition) (cjImpl : LieVa
   rw [Matrix.map_mul, mulIdentity_730 i a, det_mul, show (aevalEqRange (π.map e) ((isHomogeneousDvdCastRingHom l β.1 * g' * h).map (e.comp P.j))).det = 1 from detIsHomogeneous,
     Matrix.map_mul, mulIdentity_730 i a', det_mul, d1 β phiInProof (by
     rw [← f', mulVec_mulVec, ← q, ← mulVec_mulVec, f, f']; exact baseSuppIdentity), one_mul, one_mul] at this
-  have L := detTrace n1 ((ringHomEqSupport logLeNatAbs P r.2).map subringInProof_20) i a
+  have L := detTrace n1 ((ringHomEqSupport argumentInProof_481 P r.2).map subringInProof_20) i a
   rw [this] at L
   refine e.injective ?_
   rw [AddMonoidHom.map_trace, AddMonoidHom.map_trace, ← subIff_2, ← subIff_2, Matrix.map_mul, Matrix.map_mul]
-  exact tendsto_nhds_unique L (detTrace n1 ((ringHomEqSupport logLeNatAbs P r'.2).map subringInProof_20) i a')
-theorem aevalDistinct (pl : ValuationSubringComapCondition) (cjImpl : LieValuationPrimesCondition_2) (lv : F.CanonicalHeightsImpl) (dimInProof_2 : F.LieValuationPrimesCondition) (c2 : F.C2Impl) (c3Impl : F.fEqFinrank) (m0 : AdelicGaloisAction.modelInProof_2) (sep : PolynomialNatDegreeCondition) (auImpl : DetMatrixCondition_2)
+  exact tendsto_nhds_unique L (detTrace n1 ((ringHomEqSupport argumentInProof_481 P r'.2).map subringInProof_20) i a')
+theorem aevalDistinct (pl : ValuationSubringComapCondition) (cjImpl : LieValuationPrimesCondition_2) (lv : F.MemCongruenceSubgroupIff) (dimInProof_2 : F.LieValuationPrimesCondition) (c2 : F.C2Impl) (c3Impl : F.fEqFinrank) (m0 : AdelicGaloisAction.modelInProof_2) (sep : PolynomialNatDegreeCondition) (auImpl : DetMatrixCondition_2)
     (a : subgroupInProof_3 (S.C D) y σ g X) (a' : subgroupInProof_3 (S.C D) x σ g' X') (t : D.valuationPrimes U y) (m : x ∈ D.submoduleSubmodule U y) (lx : D.subDep x ≤ D.subDep y) (le : U ≤ D.subDep y)
     (valuationBound : PadicFrobenius.DetTopCondition_2 D V x) (lt : D.cenImpl (D.subDep y) ⊓ D.cenImpl (D.cenImpl (D.subDep y)) ≤ V) (supportEqUpdate : ∀ e, (∀ u ∈ U, ad D.L ℚ u *ᵥ e ∈ U) →
-      e ∈ D.cenImpl (D.cenImpl (D.subDep y)) → (∀ s ∈ D.cenImpl (D.subDep y) ⊓ D.cenImpl (D.cenImpl (D.subDep y)), e ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ s = 0) → e ∈ U) :
+      e ∈ D.cenImpl (D.cenImpl (D.subDep y)) → (∀ s ∈ D.cenImpl (D.subDep y) ⊓ D.cenImpl (D.cenImpl (D.subDep y)), e ⬝ᵥ killingMatrix D.L ℚ *ᵥ s = 0) → e ∈ U) :
     P.j ∘ X - P.j ∘ X' ∈ integralBound U := toCMemIntegralBound.2 fun φ => by
   obtain ⟨R, f, ω, r, f1, f2, f3Impl⟩ := fieldIdentity sep auImpl valuationBound
-  obtain ⟨b1Impl, b2Impl⟩ := genIdentity logLeNatAbs P t1 submoduleInProof_36 a t φ
-  obtain ⟨b3Impl, b4Impl⟩ := genIdentity logLeNatAbs P t1 submoduleInProof_36 a' (((dimInProof_2 D U y).2 t).1 x m) φ
+  obtain ⟨b1Impl, b2Impl⟩ := genIdentity argumentInProof_481 P t1 submoduleInProof_36 a t φ
+  obtain ⟨b3Impl, b4Impl⟩ := genIdentity argumentInProof_481 P t1 submoduleInProof_36 a' (((dimInProof_2 D U y).2 t).1 x m) φ
   have e : φ ∘ (P.j ∘ X - P.j ∘ X') = φ ∘ P.j ∘ X - φ ∘ P.j ∘ X' := _root_.funext fun _ => map_sub φ _ _
   refine supportEqUpdate _ (fun u p => by rw [e, mulVec_sub]; exact sub_mem (b1Impl u p) (b3Impl u p)) (e ▸ sub_mem b2Impl (cenBound_4 (cenBound_4 lx) b4Impl)) fun s p => ?_
   have q := integralBoundMembership_12 (lt p)
-  have z : (P.j ∘ X - P.j ∘ X') ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ polynomialMvPolynomial_3 ℂ s = 0 := by
+  have z : (P.j ∘ X - P.j ∘ X') ⬝ᵥ killingMatrix D.L ℂ *ᵥ polynomialMvPolynomial_3 ℂ s = 0 := by
     rw [traceIdentity, ← mul_one (ad D.L ℂ (polynomialMvPolynomial_3 ℂ s)), ← f1, ← sum_fiberwise_of_maps_to (g := (ω · (polynomialMvPolynomial_3 ℂ s))) fun b => mem_image_of_mem _,
       mul_sum, mul_sum, trace_sum]
     refine sum_eq_zero fun v _ => ?_
     obtain ⟨i1Impl, i2Impl⟩ := f3Impl _ (filter_subset (ω · (polynomialMvPolynomial_3 ℂ s) = v) R)
     rw [mul_sum, sum_congr rfl fun b n => ((f2 b (mem_filter.1 n).1).2.2.2 _ q).1.trans (congrArg (· • f b) (mem_filter.1 n).2), ← smul_sum,
-      mul_smul_comm, trace_smul, subIdentity, sub_mul, trace_sub, totalDegreeEqTrace logLeNatAbs P t1 submoduleInProof_36 pl cjImpl lv c2 c3Impl m0 a a' t m (cenBound_4 le p.1) p.1
+      mul_smul_comm, trace_smul, subIdentity, sub_mul, trace_sub, totalDegreeEqTrace argumentInProof_481 P t1 submoduleInProof_36 pl cjImpl lv c2 c3Impl m0 a a' t m (cenBound_4 le p.1) p.1
         (cenBound_4 lx p.1) i1Impl fun Z n => i2Impl Z fun b u c w o => ⟨_, q, fun e => o (mem_filter.2 ⟨w, e ▸ (mem_filter.1 u).2⟩), n⟩,
       sub_self, smul_zero]
-  rw [show isKillingDistinct D.L ℂ = idealSpan_2 ℂ (isKillingDistinct D.L ℚ) from Matrix.ext fun _ _ => (Rat.cast_intCast _).symm, idealSpanIdentity_12, dotProduct_comm] at z
+  rw [show killingMatrix D.L ℂ = idealSpan_2 ℂ (killingMatrix D.L ℚ) from Matrix.ext fun _ _ => (Rat.cast_intCast _).symm, idealSpanIdentity_12, dotProduct_comm] at z
   rw [← map_zero φ, ← z, dotProduct_comm]
   simp [dotProduct, ← Rat.smul_def]
-omit t1 submoduleInProof_36 logLeNatAbs
-theorem submoduleSumIdentity (pl : ValuationSubringComapCondition) (lv : F.CanonicalHeightsImpl) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (lieClosure : F.LieClosureCondition) (c2 : F.C2Impl) (c3Impl : F.fEqFinrank) (m0 : AdelicGaloisAction.modelInProof_2) (univPiFinset : AdelicGaloisAction.ArithmeticActionSpanBoundCondition)
+omit t1 submoduleInProof_36 argumentInProof_481
+theorem submoduleSumIdentity (pl : ValuationSubringComapCondition) (lv : F.MemCongruenceSubgroupIff) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (lieClosure : F.LieClosureCondition) (c2 : F.C2Impl) (c3Impl : F.fEqFinrank) (m0 : AdelicGaloisAction.modelInProof_2) (univPiFinset : AdelicGaloisAction.ArithmeticActionSpanBoundCondition)
     (oneLtLog : AdelicGaloisAction.MvPolynomialSubgroupCondition) (sep : PolynomialNatDegreeCondition) (auImpl : DetMatrixCondition_2) (fin : MvPolynomialEvalCondition_4) (valuationLtOne : SpecialPointFrobenius.SubMembershipValuationCondition) (ln : SubsemiringDepSubmoduleCondition) (S : EvenAevalIdentityValuationData) : YUConditionSubgroupZModCondition S := by
-  intro logLeNatAbs cjImpl _ t1 submoduleInProof_36 en rc D y k l _ P h
+  intro argumentInProof_481 cjImpl _ t1 submoduleInProof_36 en rc D y k l _ P h
   classical
-  refine ⟨?_, lieSub_12 logLeNatAbs P, fun k' a _ => canonicalHeightsIdentity_8 logLeNatAbs P a⟩
+  refine ⟨?_, lieSub_12 argumentInProof_481 P, fun k' a _ => canonicalHeightsIdentity_8 argumentInProof_481 P a⟩
   obtain ⟨U, x, t, m, c, lx, le, l1, l2Impl, supportEqUpdate⟩ := sumIdentity_13 addBound_3 dimInProof_2 lieClosure oneLtLog h.1
   obtain ⟨k', h', -⟩ := (valuationLtOne D (S.C D)).2 x c
-  obtain ⟨H1, H2⟩ := subringCoefficientNormMap logLeNatAbs t1 univPiFinset fin valuationLtOne oneLtLog en ln rc D x k' l P h' c
+  obtain ⟨H1, H2⟩ := subringCoefficientNormMap argumentInProof_481 t1 univPiFinset fin valuationLtOne oneLtLog en ln rc D x k' l P h' c
   obtain ⟨𝔱, valuationBound, lt⟩ := existsSetHasMaximalIffNoetherianCen c.1 (U := D.subDep x ⊔ D.cenImpl (D.subDep y) ⊓ D.cenImpl (D.cenImpl (D.subDep y))) (submoduleIff_2.2 le_sup_left (subDep_2 c.1).2.2)
     (cenBound_2 (rangeIdentity_27 c.2) (inf_le_right.trans (cenBound_4 inf_le_left)) (lx.trans (mulIdentity_123 inf_le_left)))
   obtain ⟨R, f, ω, r, f1, f2, f3Impl⟩ := fieldIdentity sep auImpl valuationBound
   have differentiableOnGtEval : ∀ {σ g X g' X'}, subgroupInProof_3 (S.C D) y σ g X → subgroupInProof_3 (S.C D) x σ g' X' → P.j ∘ X - P.j ∘ X' ∈ integralBound U := fun a a' =>
-    aevalDistinct logLeNatAbs P t1 submoduleInProof_36 pl cjImpl lv dimInProof_2 c2 c3Impl m0 sep auImpl a a' t m lx le valuationBound (le_sup_right.trans lt) supportEqUpdate
-  have submonoidInProof : canonicalHeights_2 (S.C D) k y P ≤ integralBound (D.subDep y) := both logLeNatAbs P univPiFinset fin h h' fun σ g X g' X' a a' q =>
+    aevalDistinct argumentInProof_481 P t1 submoduleInProof_36 pl cjImpl lv dimInProof_2 c2 c3Impl m0 sep auImpl a a' t m lx le valuationBound (le_sup_right.trans lt) supportEqUpdate
+  have submonoidInProof : canonicalHeights_2 (S.C D) k y P ≤ integralBound (D.subDep y) := both argumentInProof_481 P univPiFinset fin h h' fun σ g X g' X' a a' q =>
     sub_add_cancel (P.j ∘ X) (P.j ∘ X') ▸ add_mem (integralBoundBound_2 le (differentiableOnGtEval a a')) (integralBoundBound_2 lx (H1 q))
   refine ⟨submonoidInProof, fun s n w η hw hz => ?_⟩
   have mvPolynomialInProof_7 : integralBound (zzImpl y) ≤ integralBound 𝔱 := integralBoundBound_2 ((le_inf inf_le_right (inf_le_left.trans (mulIdentity_123 le_rfl))).trans (le_sup_right.trans lt))
@@ -190,13 +190,13 @@ theorem submoduleSumIdentity (pl : ValuationSubringComapCondition) (lv : F.Canon
   have := H2 (Σ i, T i) _ (fun j => f j.2 *ᵥ v ⟨j.2, (addMembership.1 j.2.2).1⟩) (fun j => ω j.2) (fun j _ => ⟨fun z =>
       hvImpl ⟨j.2, _⟩ (z.trans (zero_mulVec _).symm), fun z p => by
       rw [mulVec_mulVec, ((f2 _ (addMembership.1 j.2.2).1).2.2.2 z (matrixInProof_30 p)).1, smul_mulVec]⟩)
-    (fun a p => (e4 a (H1 p)).trans (both logLeNatAbs P univPiFinset fin h' h (W := LinearMap.ker Λ) (fun σ g' X' g X a' a q => by
+    (fun a p => (e4 a (H1 p)).trans (both argumentInProof_481 P univPiFinset fin h' h (W := LinearMap.ker Λ) (fun σ g' X' g X a' a q => by
       obtain ⟨z, p1, u, p2, e⟩ := Submodule.mem_sup.1 (integralBoundIdentity_2 (integralBoundBound_2 l2Impl (submonoidInProof q)))
       refine sub_sub_cancel (P.j ∘ X) (P.j ∘ X') ▸ sub_mem (e ▸ add_mem ((e2 z p1).trans (hz z ⟨p1, ?_⟩)) (e3Impl p2)) (e3Impl (differentiableOnGtEval a a'))
       exact eq_sub_of_add_eq e ▸ sub_mem (Submodule.mem_sup_left q) (Submodule.mem_sup_right (integralBoundBound_2 isUnitDet p2))) p))
   exact fun z p => (e2 z p).symm.trans (sup_le e3Impl (fun t q => (e4 t q).symm.trans (this q)) (integralBoundIdentity_2 (integralBoundBound_2 (inf_le_left.trans l1) p)))
-theorem addBoundLieClosure_2 (pl : ValuationSubringComapCondition) (lv : F.CanonicalHeightsImpl) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (lieClosure : F.LieClosureCondition) (c2 : F.C2Impl) (c3Impl : F.fEqFinrank) (f3Impl : AdelicGaloisAction.hscalarImpl) (m0 : AdelicGaloisAction.modelInProof_2) (k : AdelicGaloisAction.K)
+theorem addBoundLieClosure_2 (pl : ValuationSubringComapCondition) (lv : F.MemCongruenceSubgroupIff) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (lieClosure : F.LieClosureCondition) (c2 : F.C2Impl) (c3Impl : F.fEqFinrank) (f3Impl : AdelicGaloisAction.hscalarImpl) (m0 : AdelicGaloisAction.modelInProof_2) (k : AdelicGaloisAction.K)
     (addBound_2 : AdelicGaloisAction.TorsionValuationSubringCondition) (canonicalHeights_4 : AdelicGaloisAction.TypCondition) (pc : AdelicGaloisAction.submoduleInProof_14) (univPiFinset : AdelicGaloisAction.ArithmeticActionSpanBoundCondition) (oneLtLog : AdelicGaloisAction.MvPolynomialSubgroupCondition) (sep : PolynomialNatDegreeCondition) (auImpl : DetMatrixCondition_2) (fin : MvPolynomialEvalCondition_4) (valuationLtOne : SpecialPointFrobenius.SubMembershipValuationCondition) (S : EvenAevalIdentityValuationData) :
     YUConditionSubgroupZModCondition S := submoduleSumIdentity pl lv addBound_3 dimInProof_2 lieClosure c2 c3Impl m0 univPiFinset oneLtLog sep auImpl fin valuationLtOne (factorialBoundCut f3Impl addBound_3 m0 k addBound_2 canonicalHeights_4 pc) S
 
-end PureShimura.BinaryPolynomialImpl.SubgroupTopCondition_3
+end PureShimura.MatrixLieAlgebras.SubgroupTopCondition_3

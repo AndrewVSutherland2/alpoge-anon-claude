@@ -58,7 +58,7 @@ end CoprimeCoeffConditionCondition
 
 open GPointConditionCondition_2.SomeNeNoneXInjectiveTheory
 
-theorem aevalEqZero_73 {G : ℕ → ℕ} (hG : SizeCalculus.ModelCondition G) (filterInProof_55 : ValuationCondition G) {E C : Type} [Field E] [CharZero E]
+theorem aevalEqZero_73 {G : ℕ → ℕ} (hG : SizeCalculus.ModelCondition G) (filterInProof_55 : IsGrowthFunction G) {E C : Type} [Field E] [CharZero E]
     [Field C] [CharZero C] [Algebra E C] [Algebra.IsAlgebraic ℚ E] {a : ℕ} (u : Fin a → C)
     (hu : AlgebraicIndependent ℚ u) {κ : Type} [Fintype κ] (y : κ → C) {g : ℕ}
     (hcard : a + Fintype.card κ + 1 ≤ g) (hy : ∀ l, AlgOfSize g u (y l)) (c : C) (hc : AlgOfSize g u c)

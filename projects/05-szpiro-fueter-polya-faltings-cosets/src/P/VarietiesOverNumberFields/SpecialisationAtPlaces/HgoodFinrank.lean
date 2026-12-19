@@ -22,7 +22,7 @@ private theorem addBound_269 {S A B C Y E₀ D PadEtaleLamMvPolynomialMvPowerDat
   linarith
 
 theorem hgoodFinrank (hPL : NumberFieldPlaceCondition) (hbal : NumberFieldDimCondition) (hMulDistinct_2 : RankDimCondition)
-    (hFE : NumberFieldCharZeroCondition) (hCF : NumberFieldAffineOpensCondition_2) {G : ℕ → ℕ} (hG : ValuationCondition G) (hS : SizeCalculus.ModelCondition G)
+    (hFE : NumberFieldCharZeroCondition) (hCF : NumberFieldAffineOpensCondition_2) {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hS : SizeCalculus.ModelCondition G)
     (errInProof_16 : PrimeWittVectorCondition G) (hBC : NumberFieldPointCondition G) (hCr : NumberFieldBasisCondition_9 G) (analyticAtInProof_74 : NumberFieldGermCondition_4 G)
     (independentInProof_3 : PairAlgOfSizeCondition G) (independentInProof_2 : NumberFieldGermCondition_2 G) {e : ℕ → ℕ → ℕ} {err : ℕ → ℕ → ℝ → ℝ} (flatAlgebraMap : PairNumberFieldCondition_3 e err)
     {E : ℕ → ℕ → ℕ} {NormedFieldValuationMaxPadicAlgCl : ℕ → ℕ → ℝ → ℝ} (hE : ∀ g d, G (arithmeticLiftCondition_4 G e g d) ≤ E g d)
@@ -92,10 +92,10 @@ theorem hgoodFinrank (hPL : NumberFieldPlaceCondition) (hbal : NumberFieldDimCon
   have hzG : AlgOfSizeCondition (G g) 𝒜.τ z := hMulIdentity_13 _ (by omega)
   have hValueNonneg_22 : ∀ i, z.val (κ i) ≠ 0 := fun i =>
     (valuationNeZero hG hS 𝒜.independent hzG (hκ i).2 (fNeZero (hU i) (hκ i).1)).2.2.2
-  have hConstantCoeffEqZero : φ ≠ 0 := by
+  have argumentInProof_407 : φ ≠ 0 := by
     rintro rfl
     exact hK.1 (zero_smul _ _)
-  have expInProof_152 : z.val φ ≠ 0 := (valuationNeZero hG hS 𝒜.independent hzG hφ hConstantCoeffEqZero).2.2.2
+  have expInProof_152 : z.val φ ≠ 0 := (valuationNeZero hG hS 𝒜.independent hzG hφ argumentInProof_407).2.2.2
   have listHeightLog : ∀ w : T, z.val (h w) ≠ 0 := fun w =>
     (valuationNeZero hG hS 𝒜.independent hzG (hD w).2.2
       (fNeZero (hU _) (hD w).2.1)).2.2.2

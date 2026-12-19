@@ -9,7 +9,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules RadialM
 
 private def towerImpl {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p} [W.IsDense] {D : PrimeDigitModel W}
     {n : ℕ} {η l : ℝ}
-    (T : SubReadSurjReadData D n η l) (h : ResidueGeometry.IsAdmissibleWindow p η l) : TowerConstantsImpl W n l η where
+    (T : SubReadSurjReadData D n η l) (h : ResidueGeometry.IsAdmissibleWindow p η l) : DigitLevelRules W n l η where
   G := T.G
   q := T.q
   f := T.f

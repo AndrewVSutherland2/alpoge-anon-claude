@@ -72,7 +72,7 @@ theorem submoduleSystemSubLe_6 {O : Type} [CommRing O] {D : Type} [Fintype D] (T
 
 theorem submoduleSystemSubEq_4 {O : Type} [CommRing O] {D : Type} [Fintype D] (T : ClosedSubmoduleSystem) (ω : Module.Basis D ℤ O)
     {κ : Type} [Fintype κ] [DecidableEq κ] (a : O) (S S' : T.Sub (κ × D)) :
-    subInProof_36 T ω a (S ⊔ S') = subInProof_36 T ω a S ⊔ subInProof_36 T ω a S' := SubmoduleSystem.Sub.subDirectSumSubmodules _ _ _
+    subInProof_36 T ω a (S ⊔ S') = subInProof_36 T ω a S ⊔ subInProof_36 T ω a S' := SubmoduleSystem.Sub.map_sup _ _ _
 
 theorem closedEq_3 {O : Type} [CommRing O] {D : Type} [Fintype D] (T : ClosedSubmoduleSystem) (ω : Module.Basis D ℤ O)
     {κ : Type} [Fintype κ] [DecidableEq κ] (a : O) (r : ℝ) {S : T.Sub (κ × D)} (hS : S ∈ T.C (κ × D)) :

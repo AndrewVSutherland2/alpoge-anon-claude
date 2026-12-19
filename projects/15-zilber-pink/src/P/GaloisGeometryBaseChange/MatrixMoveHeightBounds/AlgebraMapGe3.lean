@@ -74,11 +74,11 @@ theorem algebraMapGe_7 : ∃ c : ℝ, ∀ algebraMapInProof ≥ c, h.HeightAlgeb
     have key := base (OneLeIsGaloisTheory.move h E γ hγ H' hLtCeilIdentity hb) (OneLeIsGaloisTheory.imageIdentity_2 E γ hγ H' hLtCeilIdentity hb hoff')
     rw [OneLeIsGaloisTheory.moveIdentity_16 E γ hγ H' hLtCeilIdentity hb hoff', hcol, OneLeIsGaloisTheory.moveIdentity_15, OneLeIsGaloisTheory.moveIdentity_17,
       OneLeIsGaloisTheory.moveIdentity_9] at key
-    have differentiableOnEqExp := OneLeIsGaloisTheory.logBound_182 (H' := (H' : ℝ)) (b := (E.sumR : ℝ) + 1) hH hs0
+    have argumentInProof_397 := OneLeIsGaloisTheory.logBound_182 (H' := (H' : ℝ)) (b := (E.sumR : ℝ) + 1) hH hs0
       (by linarith) (by have := Nat.ceil_lt_add_one (a := 2 * (E.H : ℝ) * (1 + hs')) (by positivity); linarith)
       (by exact_mod_cast hLtCeilIdentity)
     have hl : 0 ≤ Real.log (2 * ((E.H : ℝ) + hs') * ((E.sumR : ℝ) + 1)) := Real.log_nonneg (by nlinarith)
-    have t1 := mul_le_mul_of_nonneg_left differentiableOnEqExp (mul_nonneg hc0 hsq)
+    have t1 := mul_le_mul_of_nonneg_left argumentInProof_397 (mul_nonneg hc0 hsq)
     have t2 : 3 * max c₀ 0 * (E.sumR : ℝ) ^ 2 * Real.log (2 * ((E.H : ℝ) + hs') * ((E.sumR : ℝ) + 1)) ≤
         algebraMapInProof * (E.sumR : ℝ) ^ 2 * Real.log (2 * ((E.H : ℝ) + hs') * ((E.sumR : ℝ) + 1)) :=
       mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hAlgebraMapLeT hsq) hl
@@ -132,13 +132,13 @@ theorem algebraMapGe_7 : ∃ c : ℝ, ∀ algebraMapInProof ≥ c, h.HeightAlgeb
     rw [OneLeIsGaloisTheory.moveIdentity_16 E γ hγ H' hLtCeilIdentity hb hoff', hcol, OneLeIsGaloisTheory.moveIdentity_15, OneLeIsGaloisTheory.moveIdentity_17,
       OneLeIsGaloisTheory.moveIdentity_9] at key
     have realInProof_76 : (1 : ℝ) ≤ M := by exact_mod_cast hM1
-    have differentiableOnEqExp := OneLeIsGaloisTheory.logBound_151 (b := (E.sumR : ℝ) + 1) hH realInProof_76 (by linarith)
+    have argumentInProof_397 := OneLeIsGaloisTheory.logBound_151 (b := (E.sumR : ℝ) + 1) hH realInProof_76 (by linarith)
     have hFinrankIdentity : ArithmeticProofFramework.ht p = Real.log M := by simp [ArithmeticProofFramework.ht, M]
     have hcast : ((H' : ℕ) : ℝ) = 2 * (E.H : ℝ) * ((M : ℝ) + 1) := by simp [H']
     rw [hcast] at key
     have hl : 0 ≤ Real.log (2 * (E.H : ℝ) * ((E.sumR : ℝ) + 1)) + Real.log M :=
       add_nonneg (Real.log_nonneg (by nlinarith)) (Real.log_nonneg realInProof_76)
-    have t1 := mul_le_mul_of_nonneg_left differentiableOnEqExp (mul_nonneg hc0 hsq)
+    have t1 := mul_le_mul_of_nonneg_left argumentInProof_397 (mul_nonneg hc0 hsq)
     have t2 := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hAlgebraMapLeT hsq) hl
     rw [hFinrankIdentity]
     nlinarith

@@ -67,13 +67,13 @@ private lemma powBoundInProof_547 (hv2Impl : v 2 = 1) {y y' : K} {k : ℕ} (h₁
 private lemma nLtWithZero (v : Valuation K ℤᵐ⁰) {z₀ : K} (hz₀ : z₀ ≠ 0) (hvImpl : v z₀ < 1) :
     ∃ n : ℤ, n < 0 ∧ ValuationNeZeroLtOneToAffineData v (WithZero.exp n) := by
   have hNeInProof : v z₀ ≠ 0 := (Valuation.ne_zero_iff v).mpr hz₀
-  have differentiableOnEqExp : WithZero.log (v z₀) < 0 := by
+  have argumentInProof_397 : WithZero.log (v z₀) < 0 := by
     rw [← WithZero.exp_lt_exp, WithZero.exp_log hNeInProof, WithZero.exp_zero]
     exact hvImpl
-  obtain ⟨n, ⟨π, hValueNeZero, hπ, hn⟩, hmax⟩ := Int.exists_greatest_of_bdd
+  obtain ⟨n, ⟨π, argumentInProof_428, hπ, hn⟩, hmax⟩ := Int.exists_greatest_of_bdd
     (P := fun n : ℤ => ∃ z : K, z ≠ 0 ∧ v z = WithZero.exp n ∧ n < 0)
     ⟨0, fun _ ⟨_, _, _, h⟩ => h.le⟩
-    ⟨WithZero.log (v z₀), z₀, hz₀, (WithZero.exp_log hNeInProof).symm, differentiableOnEqExp⟩
+    ⟨WithZero.log (v z₀), z₀, hz₀, (WithZero.exp_log hNeInProof).symm, argumentInProof_397⟩
   refine ⟨n, hn, WithZero.exp_ne_zero, ?_, ?_⟩
   · rw [← WithZero.exp_zero]
     exact WithZero.exp_lt_exp.mpr hn
@@ -81,11 +81,11 @@ private lemma nLtWithZero (v : Valuation K ℤᵐ⁰) {z₀ : K} (hz₀ : z₀ �
   by_cases hz0Impl : z = 0
   · simp [hz0Impl]
   set w := z / π ^ k with hw
-  have hw0 : w ≠ 0 := div_ne_zero hz0Impl (pow_ne_zero _ hValueNeZero)
+  have hw0 : w ≠ 0 := div_ne_zero hz0Impl (pow_ne_zero _ argumentInProof_428)
   have hvw : v w = WithZero.exp (WithZero.log (v w)) :=
     (WithZero.exp_log ((Valuation.ne_zero_iff v).mpr hw0)).symm
   have hValuationEqOne_3 : v z = WithZero.exp (WithZero.log (v w) + k • n) := by
-    rw [show z = w * π ^ k by rw [hw, div_mul_cancel₀ _ (pow_ne_zero _ hValueNeZero)], map_mul, map_pow,
+    rw [show z = w * π ^ k by rw [hw, div_mul_cancel₀ _ (pow_ne_zero _ argumentInProof_428)], map_mul, map_pow,
       hvw, hπ]
     simp
   rw [hValuationEqOne_3, ← WithZero.exp_nsmul] at hz

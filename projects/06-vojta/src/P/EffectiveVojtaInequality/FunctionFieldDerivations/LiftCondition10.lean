@@ -7,13 +7,13 @@ noncomputable section
 namespace Arithmetic.V.EffectiveForm.Field
 open AbcStatement NumberField Height MvPolynomial Module Arithmetic.V.MvPolynomialPolynomialRootClsData
 
-private theorem powBoundInProof_49 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : (b + 2) ^ 2 ≤ G b :=
+private theorem powBoundInProof_49 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : (b + 2) ^ 2 ≤ G b :=
   (Nat.pow_le_pow_right (by omega) (by omega)).trans (hG.2 b)
 
-private theorem mulLePow_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b + 2 ≤ G b := by
+private theorem mulLePow_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b + 2 ≤ G b := by
   have := powBoundInProof_49 hG b; nlinarith
 
-private theorem powBoundInProof_132 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) {i j : ℕ} (hij : i ≤ j) :
+private theorem powBoundInProof_132 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) {i j : ℕ} (hij : i ≤ j) :
     G^[i] b ≤ G^[j] b := by
   induction j, hij using Nat.le_induction with
   | base => exact le_rfl

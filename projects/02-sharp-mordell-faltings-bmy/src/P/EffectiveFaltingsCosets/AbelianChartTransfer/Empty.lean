@@ -87,7 +87,7 @@ theorem finrankBound_9 {g : ℕ} {θ : k} (hθ : IntermediateField.adjoin ℚ {�
   rw [h1]
   exact (Polynomial.natDegree_le_of_dvd hdvd hq0Impl).trans (Polynomial.natDegree_map_le.trans hdegImpl)
 
-theorem algOfSizeEmptyElim_2 {G : ℕ → ℕ} (hG : ValuationCondition G) (hA : SizeCalculus.AlgOfSizeNatAbsCondition G) {g : ℕ} {θ : k}
+theorem algOfSizeEmptyElim_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hA : SizeCalculus.AlgOfSizeNatAbsCondition G) {g : ℕ} {θ : k}
     (hex : Exceptional g fun _ : Unit => θ) : ∀ i, AlgOfSize (G^[i + 1] g) (emptyElim_9 k).y (θ ^ i) := by
   have hθ : AlgOfSize g (emptyElim_9 k).y θ := algOfSizeEmptyElim hex
   intro i
@@ -98,7 +98,7 @@ theorem algOfSizeEmptyElim_2 {G : ℕ → ℕ} (hG : ValuationCondition G) (hA :
     rw [pow_zero, zero_add, Function.iterate_one]
     exact h
   | succ i ih =>
-    have h := (hA (emptyElim_9 k) (G^[i + 1] g) (θ ^ i) θ ih (algOfSize (hG.bLePow _ _) hθ)).2.1
+    have h := (hA (emptyElim_9 k) (G^[i + 1] g) (θ ^ i) θ ih (algOfSize (hG.le_iterate _ _) hθ)).2.1
     rw [pow_succ, Function.iterate_succ_apply' G (i + 1) g]
     exact h
 
@@ -124,7 +124,7 @@ theorem sumIdentity_434 {θ : k} (hθ : IntermediateField.adjoin ℚ {θ} = ⊤)
 
 def emptyInProof_5 (G : ℕ → ℕ) (g : ℕ) : ℕ := G^[g + 6] g
 
-theorem factorialEqNatAbs_2 {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : BallEtaleSizedIteratesData G) {g : ℕ} {θ : k}
+theorem factorialEqNatAbs_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hT : BallEtaleSizedIteratesData G) {g : ℕ} {θ : k}
     (hθ : IntermediateField.adjoin ℚ {θ} = ⊤) (hex : Exceptional g fun _ : Unit => θ) {x : k}
     (hx : logHeight₁ x ≤ g) : ∃ m : Fin (finrank ℚ k) → ℤ,
       ((2 ^ emptyInProof_5 G g).factorial : k) * x = ∑ j, (m j : k) * θ ^ (j : ℕ) ∧
@@ -137,18 +137,18 @@ theorem factorialEqNatAbs_2 {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : 
   have hS : emptyInProof_5 G g = G g₂ := Function.iterate_succ_apply' G (g + 5) g
   rw [hS]
   have hpowImpl : ∀ j : Fin n, AlgOfSize g₂ E.y (θ ^ (j : ℕ)) := fun j =>
-    algOfSize (hG.powLeSize (by have := j.isLt; omega) le_rfl) (algOfSizeEmptyElim_2 hG hT.1.1 hex j)
+    algOfSize (hG.iterate_mono (by have := j.isLt; omega) le_rfl) (algOfSizeEmptyElim_2 hG hT.1.1 hex j)
   have h7 : 7 * (g + 1) * (n + 1) ≤ g₂ := by
-    have h2 : g + 1 ≤ G^[2] g := by have := hG.addLeMax 2 g; omega
-    have h3 : 7 * (g + 1) ≤ G^[2 + 1] g := hG.mulLeMax (by have := hG.powBoundInProof_7 g; omega) h2
-    have h4 : 7 * (g + 1) * (n + 1) ≤ G^[2 + 1 + 1] g := hG.mulLeMax h3 (hG.up (i := 2) (by omega) (by omega))
+    have h2 : g + 1 ≤ G^[2] g := by have := hG.add_le_iterate 2 g; omega
+    have h3 : 7 * (g + 1) ≤ G^[2 + 1] g := hG.mul_le_iterate_succ (by have := hG.powBoundInProof_7 g; omega) h2
+    have h4 : 7 * (g + 1) * (n + 1) ≤ G^[2 + 1 + 1] g := hG.mul_le_iterate_succ h3 (hG.up (i := 2) (by omega) (by omega))
     exact hG.up h4 (by omega)
   have hxs : AlgOfSize g₂ E.y x :=
     algOfSize h7 (algOfSizeEmptyElim (exceptionalGtX_2 hx))
   have hFamEmpty : E.FamImpl g₂ (Empty.elim : Empty → k) :=
     ⟨by simp [E, emptyElim_9], by simp, fun l => l.elim⟩
   have hFamEqCard : E.FamImpl g₂ (fun j : Fin n => θ ^ (j : ℕ)) :=
-    ⟨by simp [E, emptyElim_9], by simpa using hn.trans (hG.bLePow _ _), hpowImpl⟩
+    ⟨by simp [E, emptyElim_9], by simpa using hn.trans (hG.le_iterate _ _), hpowImpl⟩
   obtain ⟨a, ha⟩ := sumIdentity_434 hθ x
   have hspanImpl : x ∈ Submodule.span (gen (Empty.elim : Empty → k)) (Set.range fun j : Fin n => θ ^ (j : ℕ)) := by
     rw [ha]
@@ -225,28 +225,28 @@ open CorollariesLogCotangentCondition_23 in
 theorem valuationConditionFactorial : CorollariesLogCotangentCondition_23 := by
   intro G G' hJImpl hT g k _ _ θ r hθ hex hr
   classical
-  have hG : ValuationCondition G := hJImpl.1
+  have hG : IsGrowthFunction G := hJImpl.1
   set s := emptyInProof_5 G g
   set N := (2 ^ s).factorial
   set M := N * 2 ^ (s + 1)
   set n := finrank ℚ k
   have hn : n ≤ g := finrankBound_9 hθ hex
   have h1 : 2 ^ s ≤ G^[g + 7] g := hG.powLeExp (i := g + 6) le_rfl
-  have hNle : N ≤ G^[g + 8] g := hG.factorialLeExp h1
+  have hNle : N ≤ G^[g + 8] g := hG.factorial_le_iterate_succ h1
   have hlt : s < G^[g + 7] g := by
     rw [show g + 7 = (g + 6) + 1 from rfl, Function.iterate_succ_apply']
-    exact hG.valuationStrictBound_2 _
+    exact hG.lt_apply _
   have h2 : 2 ^ (s + 1) ≤ G^[g + 8] g := hG.powLeExp (i := g + 7) (by omega)
-  have hMle : M ≤ G^[g + 9] g := hG.mulLeMax hNle h2
-  have hPowEqAdd_2 : g + (g + 9) ≤ G^[g + 9] g := hG.addLeMax (g + 9) g
-  have hGLeM : g * M ≤ G^[g + 10] g := hG.mulLeMax (i := g + 9) (by omega) hMle
-  have hAevalEqPow : (g + 1) ^ (r + 1) ≤ G^[g + 10] g := hG.derivIdealSheafIterate_pow_le (i := g + 9) (by omega) (by omega)
-  have hFactorialBoundDistinct : (g + 1) ^ (r + 1) * (g * M) ≤ G^[g + 11] g := hG.mulLeMax hAevalEqPow hGLeM
-  have hPowEqLeTrans_5 : g + 99 ≤ G^[99] g := hG.addLeMax 99 g
+  have hMle : M ≤ G^[g + 9] g := hG.mul_le_iterate_succ hNle h2
+  have hPowEqAdd_2 : g + (g + 9) ≤ G^[g + 9] g := hG.add_le_iterate (g + 9) g
+  have hGLeM : g * M ≤ G^[g + 10] g := hG.mul_le_iterate_succ (i := g + 9) (by omega) hMle
+  have hAevalEqPow : (g + 1) ^ (r + 1) ≤ G^[g + 10] g := hG.pow_le_iterate_succ (i := g + 9) (by omega) (by omega)
+  have hFactorialBoundDistinct : (g + 1) ^ (r + 1) * (g * M) ≤ G^[g + 11] g := hG.mul_le_iterate_succ hAevalEqPow hGLeM
+  have hPowEqLeTrans_5 : g + 99 ≤ G^[99] g := hG.add_le_iterate 99 g
   have lamTop : G^[g + 11] g ≤ G' g := by
     refine (hG.powLeJump_2 (n := g + 11) (by omega)).trans ?_
     simpa using hJImpl.2 g
-  have hPowEqLeTrans_74 : g + (g + 11) ≤ G^[g + 11] g := hG.addLeMax (g + 11) g
+  have hPowEqLeTrans_74 : g + (g + 11) ≤ G^[g + 11] g := hG.add_le_iterate (g + 11) g
   have hNatDegreeEqComputeDegree : g + g ≤ G' g := by omega
   refine ⟨N, Nat.factorial_ne_zero _, fun p hpd hph => ?_⟩
   have hcoefImpl : ∀ α, logHeight₁ (p.coeff α) ≤ g := by

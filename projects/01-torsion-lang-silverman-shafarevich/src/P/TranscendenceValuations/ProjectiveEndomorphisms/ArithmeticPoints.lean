@@ -100,7 +100,7 @@ theorem mvPolynomialIdentity {F : Type} [Field F] (z : Arithmetic.V.PointImpl Ω
 theorem mvPolynomialIdentity_26 {A B τ : Type} [CommRing A] [CommRing B] (f : A →+* B) (ξ : τ → A) (P : MvPolynomial τ ℤ) :
     f (aeval ξ P) = aeval (fun l => f (ξ l)) P := DFunLike.congr_fun (comp_aeval ξ f.toIntAlgHom) P
 
-theorem algCharZeroOfInjectiveAlgebraMap {E : ℕ → ℕ} (h : Arithmetic.PointsImpl.MvPolynomialCardCondition_8 E) : DerivationIsAlgebraicCondition := by
+theorem algCharZeroOfInjectiveAlgebraMap {E : ℕ → ℕ} (h : Arithmetic.ExplicitTowerBounds.MvPolynomialCardCondition_8 E) : DerivationIsAlgebraicCondition := by
   intro Ω B _ _ _ n D y u hy hu alg ε hε
   classical
   have := charZero_of_injective_algebraMap (algebraMap AlgebraicClosureCarrier Ω).injective
@@ -254,6 +254,6 @@ theorem algCharZeroOfInjectiveAlgebraMap {E : ℕ → ℕ} (h : Arithmetic.Point
   nlinarith
 
 theorem arithmeticPoints_5 : DerivationIsAlgebraicCondition :=
-  algCharZeroOfInjectiveAlgebraMap (Arithmetic.PointsImpl.hcardHv Arithmetic.AllDegreesForm.UniformVojtaSteps.valueNonnegUnfold _ Arithmetic.PointsImpl.towerCondition)
+  algCharZeroOfInjectiveAlgebraMap (Arithmetic.ExplicitTowerBounds.hcardHv Arithmetic.AllDegreesForm.UniformVojtaSteps.valueNonnegUnfold _ Arithmetic.ExplicitTowerBounds.towerCondition)
 
 end ProjectiveDynamics.ArithmeticUnivCondition

@@ -93,14 +93,14 @@ theorem mulVecDotProductEq_10 (R : Type) [Ring R] (X : Matrix α β ℤ) (x : β
 end altInProof_2
 
 theorem BijectiveCondition.altPos {P : Matrix (Fin g) κ ℂ} {Λ : AddSubgroup (Fin g → ℂ)} (p : BijectiveCondition P j)
-    (alt : Eᵀ = -E) (pos : (jᵀ * E.map ((↑) : ℤ → ℝ)).PosDef) (weierstrassPIdentity : ∀ z, z ∈ Λ ↔ ∃ m : κ → ℤ, P *ᵥ ((↑) ∘ m) = z)
+    (alt : Eᵀ = -E) (pos : (jᵀ * E.map ((↑) : ℤ → ℝ)).PosDef) (argumentInProof_523 : ∀ z, z ∈ Λ ↔ ∃ m : κ → ℤ, P *ᵥ ((↑) ∘ m) = z)
     (ker : ∀ (x : κ → ℝ) (y : κ → ℤ), E.map (↑) *ᵥ x = (↑) ∘ y → ∃ z : κ → ℤ, k • x = (↑) ∘ z) :
     MatrixDetCondition_5 Λ k := by
   obtain ⟨Ω, M, C, mvPowerSeriesPderiv, hM, hP, hE⟩ := mulIdentity_43 p alt pos
   have inj : Function.Injective M.mulVec := mulVec_injective_iff_isUnit.2
     ((isUnit_iff_isUnit_det M).2 (isUnit_iff_ne_zero.2 hM))
   refine ⟨Ω, M, mvPowerSeriesPderiv, hM, fun z hz => ?_, fun z hz => ?_⟩
-  · obtain ⟨m, hm⟩ := (weierstrassPIdentity _).1 hz
+  · obtain ⟨m, hm⟩ := (argumentInProof_523 _).1 hz
     rw [← hP, ← mulVec_mulVec, ← mulVec_mulVec, mulVecDotProductEq_10] at hm
     exact ⟨C *ᵥ m, inj hm⟩
   · obtain ⟨m, rfl⟩ := latticeIff.1 hz
@@ -113,7 +113,7 @@ theorem BijectiveCondition.altPos {P : Matrix (Fin g) κ ℂ} {Λ : AddSubgroup 
       simpa using inj hx'
     obtain ⟨w, hw⟩ := ker x ((Cᵀ * -J (Fin g) ℤ) *ᵥ m) (by
       rw [← hE, castIdentity_2, ← mulVec_mulVec x, hC, mulVecDotProductEq_10])
-    refine (weierstrassPIdentity _).2 ⟨w, ?_⟩
+    refine (argumentInProof_523 _).2 ⟨w, ?_⟩
     rw [← hx', ← mulVec_smul]
     congr 1
     funext i
@@ -187,7 +187,7 @@ theorem mulIdentityMulVecMulVec {h : ℕ} {Λ : AddSubgroup (Fin g → ℂ)} {Ω
     obtain ⟨z, hz⟩ := ker _ y hy
     refine ⟨A *ᵥ z, ?_⟩
     rw [← mulVecDotProductEq_10, ← hz, hAlt_4, mulVec_smul, hAlt]
-  have mapsToIdentity : BijectiveCondition (Q * P * B.map ((↑) : ℤ → ℂ)) (A.map ((↑) : ℤ → ℝ) * j * B.map ((↑) : ℤ → ℝ)) := by
+  have argumentInProof_484 : BijectiveCondition (Q * P * B.map ((↑) : ℤ → ℂ)) (A.map ((↑) : ℤ → ℝ) * j * B.map ((↑) : ℤ → ℝ)) := by
     refine ⟨?_, fun x y hxy => ?_, fun z => ?_⟩
     · rw [ofRealIdentity_12, ofRealIdentity_12, altEq, altEq, ← Matrix.mul_assoc,
         ← Matrix.mul_assoc, Matrix.mul_assoc (Q * P), ← castIdentity_2, fMemTop, hMulIdentity_41, Matrix.mul_assoc Q, p.1,
@@ -210,7 +210,7 @@ theorem mulIdentityMulVecMulVec {h : ℕ} {Λ : AddSubgroup (Fin g → ℂ)} {Ω
   have hAlt_2 : ∀ (x : Fin r → ℝ) (y : Fin r → ℤ), (Bᵀ * G * B).map (↑) *ᵥ x = ((↑) : ℤ → ℝ) ∘ y →
       ∃ z : Fin r → ℤ, k • x = (↑) ∘ z := fun x y hy => hAlt_3 x (Aᵀ *ᵥ y) (by
     rw [mulVec_mulVec, ← castIdentity_2, ← AE, castIdentity_2, ← mulVec_mulVec x, hy, mulVecDotProductEq_10])
-  refine mapsToIdentity.altPos (E := Bᵀ * G * B) ?_ (posDefInProof_9 mapsToIdentity.mulEqDet_2 k₀ ?_ hAlt_2) (fun z => ?_) hAlt_2
+  refine argumentInProof_484.altPos (E := Bᵀ * G * B) ?_ (posDefInProof_9 argumentInProof_484.mulEqDet_2 k₀ ?_ hAlt_2) (fun z => ?_) hAlt_2
   · rw [transpose_mul, transpose_mul, transpose_transpose, alt, Matrix.neg_mul, Matrix.mul_neg, Matrix.mul_assoc]
   · have := pullPosSemidef.conjTranspose_mul_mul_same (B.map ((↑) : ℤ → ℝ))
     rw [conjTranspose_eq_transpose_of_trivial] at this

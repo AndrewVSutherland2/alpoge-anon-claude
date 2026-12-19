@@ -1,4 +1,4 @@
-import P.CanonicalClassInequality.LatticeChernInequality.StatementEqProofType
+import P.CanonicalClassInequality.LatticeChernInequality.Congr
 import P.CanonicalClassInequality.LatticeChernInequality.FixedDegree
 
 noncomputable section

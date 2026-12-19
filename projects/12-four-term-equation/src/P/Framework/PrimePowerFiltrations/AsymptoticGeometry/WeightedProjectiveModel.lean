@@ -61,8 +61,8 @@ theorem matrixBound_58 (hM : M.mass = 1) (u : M.F) : ConeClosedIsClosedConeData 
     exact hz w hw
 set_option linter.unusedVariables false in
 theorem coneSmul (hM : M.mass = 1) {n n' : M.F} (h : L2Filtration.IsOpposite n n') : ConeClosedIsClosedConeData {x | L2Filtration.PairingsCancelOnSteps n n' x} where
-  cone := ⟨(h.sEqStep _).2 (evalIff_2 n n'), fun c x hx => (h.sEqStep _).2 (IdealIndRenameBindData.smul ((h.sEqStep x).1 hx) c),
-    fun x hx y hy => (h.sEqStep _).2 (IdealIndRenameBindData.box h ((h.sEqStep x).1 hx) ((h.sEqStep y).1 hy))⟩
+  cone := ⟨(h.sEqStep _).2 (evalIff_2 n n'), fun c x hx => (h.sEqStep _).2 (ConePairingsCancelAt.smul ((h.sEqStep x).1 hx) c),
+    fun x hx y hy => (h.sEqStep _).2 (ConePairingsCancelAt.box h ((h.sEqStep x).1 hx) ((h.sEqStep y).1 hy))⟩
   closed := (smulStepCondition_2 h).closed
   fib N z s hz := onePointLab p _ _ _ h fun v hvImpl => by
     obtain ⟨w, hw, rfl⟩ := Finset.mem_map.1 hvImpl
@@ -175,7 +175,7 @@ theorem monoIcoEq (h : γ =ᵐ[B.m] γ') {d} (hd : d ≠ 0) : B.F γ d = B.F γ'
   rw [B.diteEqLeftConstEq_2 hγ, B.diteEqLeftConstEq_2 hγ', (B.B.eqvInProof_24 (γ := hγ.coneInProof_30) (γ' := hγ'.coneInProof_30) h).F hd]
 omit hγ hγ'
 theorem flatIdentity {σ : Type} [Fintype σ] [DecidableEq σ] (d : σ → FpSpace p) (φ : σ → FpDual p)
-    (hφ : ∀ α, IsNonzeroFinitelySupported p (φ α)) (h : ∀ α β, φ α (d β) = if α = β then 1 else 0) : ∃ 𝒦 : Set M.F, SmulBoxMatrixInfixlData 𝒦 ∧
+    (hφ : ∀ α, IsNonzeroFinitelySupported p (φ α)) (h : ∀ α β, φ α (d β) = if α = β then 1 else 0) : ∃ 𝒦 : Set M.F, IsPairingAdditiveCone 𝒦 ∧
       (∀ γ α, IsBoundedWeight p γ → B.F γ (d α) ∈ 𝒦 ∧ B.H γ (φ α) ∈ 𝒦) ∧
       ∀ γ α, IsBoundedWeight p γ → ∀ x ∈ 𝒦, L2Filtration.PairingsCancelOnSteps (B.F γ (d α)) (B.H γ (φ α)) x := by
   have hd : ∀ α, φ α (d α) ≠ 0 := fun α => by simp [h]
@@ -194,7 +194,7 @@ theorem flatIdentity {σ : Type} [Fintype σ] [DecidableEq σ] (d : σ → FpSpa
 private def pull (B' : WeightedProjectiveModel p M') (𝒦 : Set (M.F × M'.F)) (g : eventuallyFixingGL p) : Set (B.M₀.F × B'.M₀.F) :=
   {x | (FiniteMassSubmoduleSystem.mapFiltration B.φ (B.rank_app Unit) (B.a.smul 1 x.1), FiniteMassSubmoduleSystem.mapFiltration B'.φ (B'.rank_app Unit) (B'.a.smul g x.2)) ∈ 𝒦}
 private theorem pullInProof_21 (B' : WeightedProjectiveModel p M') {𝒦 : Set (M.F × M'.F)} (spanInProof_19 : SmulBoxClosedConeData 𝒦) (g : eventuallyFixingGL p) :
-    ClosedIsClosedSmulMemSpanPairData p (B.pull B' 𝒦 g) := (spanInProof_19.closedSmul_2.comapSubmodule B.φ (B.rank_app Unit) B'.φ (B'.rank_app Unit)).arithmeticActionImpl 1 g
+    ClosedIsClosedSmulMemSpanPairData p (B.pull B' 𝒦 g) := (spanInProof_19.closedSmul_2.preimage B.φ (B.rank_app Unit) B'.φ (B'.rank_app Unit)).preimage_smul 1 g
 private theorem pullIff_6 (B' : WeightedProjectiveModel p M') {𝒦 : Set (M.F × M'.F)} (g : eventuallyFixingGL p) {γ} (hγ : IsBoundedWeight p γ) {d}
     (hd : d ≠ 0) : ((B.B.ofWeight hγ.coneInProof_30).F d, (B'.B.ofWeight hγ.coneInProof_30).F d) ∈ B.pull B' 𝒦 g ↔
       (B.F γ d, B'.F γ (g.1 d)) ∈ 𝒦 := by
@@ -254,7 +254,7 @@ private theorem SuccCondition.ackMembership {B : WeightedProjectiveModel p M} {y
     ((B.topInProof (IsBoundedWeight.const 1) hφ hd).sEqStep y).1 (h d φ hφ hd)
   have diag : ∀ n, conePairing y (B.F 1 (e p n)) + conePairing y (B.H 1 (coordFunctional p n)) = 0 := fun n =>
     sum _ _ (eventuallyGtAtTopMono n) (by simp)
-  have statement_eq_proof_type : ∀ n, conePairing y (B.F 1 (e p n)) = conePairing y (B.F 1 (e p 0)) := fun n => by
+  have argumentInProof_159 : ∀ n, conePairing y (B.F 1 (e p n)) = conePairing y (B.F 1 (e p 0)) := fun n => by
     rcases eq_or_ne n 0 with rfl | hn
     · rfl
     have h₀ : (coordFunctional p 0 + coordFunctional p n) (e p 0) ≠ 0 := by simp [hn]
@@ -265,19 +265,19 @@ private theorem SuccCondition.ackMembership {B : WeightedProjectiveModel p M} {y
   have normEqPow_5 := B.X.powIdentity_44 (Function.Embedding.refl ℕ)
   have le : conePairing y (B.F 1 (e p 0)) ≤ 0 := by
     refine tNonpos (x := fun i => B.F 1 (e p i)) (ξ := y) (C := radius (B.X.f 0) ^ 2) (fun n => ?_)
-      fun i => by rw [matrixIdentity _ y, statement_eq_proof_type i]
+      fun i => by rw [matrixIdentity _ y, argumentInProof_159 i]
     simp only [B.allIdentity (valueNeZero_3 _), B.succSuccConditionGt, coneIdentity_4]
     exact (normEqPow_5 n).1.le
   have ge : -conePairing y (B.F 1 (e p 0)) ≤ 0 := by
     refine tNonpos (x := fun i => B.H 1 (coordFunctional p i)) (ξ := y) (C := radius (B.X.f 0) ^ 2) (fun n => ?_)
-      fun i => by rw [matrixIdentity _ y]; linarith [statement_eq_proof_type i, diag i]
+      fun i => by rw [matrixIdentity _ y]; linarith [argumentInProof_159 i, diag i]
     simp only [B.rangeIdentity_17 (eventuallyGtAtTopMono _), B.succSuccConditionGt, coneIdentity_4]
     exact (normEqPow_5 n).2.le
   refine ⟨fun d hd => ?_, fun φ hφ => ?_⟩
   · obtain ⟨l, hl⟩ := Finsupp.support_nonempty_iff.2 hd
-    linarith [sum d _ (eventuallyGtAtTopMono l) (Finsupp.mem_support_iff.1 hl), diag l, statement_eq_proof_type l]
+    linarith [sum d _ (eventuallyGtAtTopMono l) (Finsupp.mem_support_iff.1 hl), diag l, argumentInProof_159 l]
   · obtain ⟨l, hl⟩ := hφ.univLeAdd
-    linarith [sum _ φ hφ hl, statement_eq_proof_type l]
+    linarith [sum _ φ hφ hl, argumentInProof_159 l]
 theorem SuccCondition.coneAckMembershipNe {B : WeightedProjectiveModel p M} {y : M.F} (h : B.SuccCondition y) {γ} (hγ : IsBoundedWeight p γ) :
     (∀ d, d ≠ 0 → conePairing y (B.F γ d) = 0) ∧ (∀ φ, IsNonzeroFinitelySupported p φ → conePairing y (B.H γ φ) = 0) ∧
       ∀ d φ, IsNonzeroFinitelySupported p φ → φ d ≠ 0 → L2Filtration.PairingsCancelOnSteps (B.F γ d) (B.H γ φ) y := by
@@ -295,8 +295,8 @@ theorem SuccCondition.coneAckMembershipNe {B : WeightedProjectiveModel p M} {y :
   · rw [(zero d φ hφ hd).1, (zero d φ hφ hd).2, add_zero]
 theorem succCondition_4 {y : M.F} (hF : ∀ d, d ≠ 0 → 0 ≤ conePairing y (B.F 1 d)) (hH : ∀ φ, IsNonzeroFinitelySupported p φ → 0 ≤ conePairing y (B.H 1 φ)) :
     B.SuccCondition y := fun d φ hφ hd => by
-  have topInProof := B.topInProof (IsBoundedWeight.const 1) hφ hd
-  exact (topInProof.sEqStep y).2 (le_antisymm (topInProof.matrixNonpos y)
+  have argumentInProof_516 := B.topInProof (IsBoundedWeight.const 1) hφ hd
+  exact (argumentInProof_516.sEqStep y).2 (le_antisymm (argumentInProof_516.matrixNonpos y)
     (add_nonneg (hF d fun h0 => hd (by rw [h0, map_zero])) (hH φ hφ)))
 theorem succCondition : ConeClosedIsClosedConeData {y | B.SuccCondition y} := by
   have h : ∀ d φ, IsNonzeroFinitelySupported p φ → φ d ≠ 0 → ConeClosedIsClosedConeData {y | L2Filtration.PairingsCancelOnSteps (B.F 1 d) (B.H 1 φ) y} := fun d φ hφ hd =>

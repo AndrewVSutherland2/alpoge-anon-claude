@@ -10,18 +10,18 @@ namespace ProjectiveVarieties.Hodge
 
 open IsCompactRangeMemNhdsProdIffTheory in
 theorem keyIsOpenMap : SubmoduleZModSourceData → IsOpenHomeomorphCondition := by
-  intro o n N k d a b J _ U G Z ε evalEqZero_3 pj s hs
+  intro o n N k d a b J _ U G Z ε argumentInProof_464 pj s hs
   have fl := o.xNeZeroIsHomogeneousXNotMem
   have ge := o.logLeSubmodule
   have gc := o.finitePlaceLeHeight
-  have logLeNatAbs := o.sourceInProof_5
+  have argumentInProof_481 := o.sourceInProof_5
   have nb := o.sourceInProof
   classical
-  have key := existsMvPolynomialIdeal fl ge gc logLeNatAbs evalEqZero_3 pj hs
-  have instIsUltrametricDistMatrix := evalEqZero_3.isOpen.mem_nhds hs
+  have key := existsMvPolynomialIdeal fl ge gc argumentInProof_481 argumentInProof_464 pj hs
+  have instIsUltrametricDistMatrix := argumentInProof_464.isOpen.mem_nhds hs
   obtain ⟨δ, δ0, ev⟩ := nb (Fin N → Fin N → ℂ) (E k) (fun t => range (ε t)) (ValuationSubmonoidCondition (G s)) s
     (isCompact_range (pj s hs).lines.1.continuous) (fun A smulVecMul h => by
-      filter_upwards [instIsUltrametricDistMatrix, existsIdealWellFoundedGt evalEqZero_3 hs A smulVecMul fun x m => h ((pj s hs).lines.2.ge ⟨x, m, rfl⟩)] with t nInProof_4 ht z m
+      filter_upwards [instIsUltrametricDistMatrix, existsIdealWellFoundedGt argumentInProof_464 hs A smulVecMul fun x m => h ((pj s hs).lines.2.ge ⟨x, m, rfl⟩)] with t nInProof_4 ht z m
       obtain ⟨x, m', rfl⟩ := (pj t nInProof_4).lines.2.le m
       exact ht x m') (by rintro _ ⟨x, rfl⟩; exact (key x).1)
   choose D O c₀ c φ P h1 h2 h3 h4 h5 h6Impl h7 using fun x => (key x).2 δ δ0
@@ -33,7 +33,7 @@ theorem keyIsOpenMap : SubmoduleZModSourceData → IsOpenHomeomorphCondition := 
   obtain ⟨W, hW, hMulEqMono_2, toSubringMembership⟩ := mem_nhds_iff.1 (ev.and (((isCompact_univ (X := (Z s).M)).eventually_forall_of_forall_eventually
     (P := fun t x => ∃ x₀, x ∈ (c₀ x₀).source ∧ (c₀ x₀ x, t) ∈ D x₀)
       fun x _ => (finrankEqProd x x s (h2 x) (h3 x)).mono fun _ m => ⟨x, m⟩).and instIsUltrametricDistMatrix))
-  choose e he using fun t : W => IsCompactRangeMemNhdsProdIffTheory.isomorphicImpl_2 _ (IsCompactRangeMemNhdsProdIffTheory.pull (pj t (hW t.2).2.2).lines.1.injective (hW t.2).1.1)
+  choose e he using fun t : W => IsCompactRangeMemNhdsProdIffTheory.exists_equiv_of_existsUnique _ (IsCompactRangeMemNhdsProdIffTheory.pull (pj t (hW t.2).2.2).lines.1.injective (hW t.2).1.1)
     (IsCompactRangeMemNhdsProdIffTheory.pull (ρ := fun z x => dist (α := Fin N → Fin N → ℂ) x z < δ ∧ ValuationSubmonoidCondition (G s) x z) (pj s hs).lines.1.injective (hW t.2).1.2)
   have addBound_2 : ∀ t, Continuous (e t) := fun t => continuous_iff_continuousAt.2 fun x => by
     obtain ⟨x₀, m, m'⟩ := (hW t.2).2.1 x trivial

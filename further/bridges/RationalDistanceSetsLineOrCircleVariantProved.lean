@@ -1,5 +1,5 @@
 import Statements.RationalDistanceSetsLineOrCircleVariant
-import P.DiophantineApplications.CurveDerivativeSizes.DegreeBound
+import P.DiophantineApplications.CurveDerivativeSizes.UniformPointAndDistanceBounds
 
 namespace RationalDistanceSetsLineOrCircleVariantProof
 

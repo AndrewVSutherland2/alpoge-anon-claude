@@ -3,7 +3,7 @@ import P.MilnorWoodMethod.HolomorphicFormNorms.BirationalData
 
 noncomputable section
 
-namespace Arithmetic.MilnorWood.GenusImpl.MetricBallCondition
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.MetricBallCondition
 
 open NormalForms (TopIntSmulSubData)
 open RootMonodromy (MonicNatDegreeCondition AnalyticAtSeparableCondition)
@@ -169,4 +169,4 @@ theorem finiteTypeIffQuotientMvPolynomial : SubalgebraDifferentiableOnCondition 
   rw [G.value ⟨_, h⟩ g hAnalyticAtIdentity_5 hga]
   exact finiteTypeIffQuotientMvPolynomial.differentiableOnUpdate_2 hdiff hAnalyticAtIdentity_5 (Germ.coe_eq.1 (hg.symm.trans hga))
 
-end Arithmetic.MilnorWood.GenusImpl.MetricBallCondition
+end Arithmetic.MilnorWood.PointedCurveNormalForms.MetricBallCondition

@@ -44,12 +44,12 @@ private lemma prodIdentity_51 {a j n : ℕ} (h : n ≤ 2 ^ j * a) {J submoduleSu
 theorem existsCardValuationCondition_2 : ∃ c, ∀ (T W a j k : ℕ) (Q J submoduleSubmonoidEnd Kv : Type) [Fintype Q] [Fintype J] [Fintype submoduleSubmonoidEnd] [Fintype Kv],
     card Q ≤ W → card J ≤ 2 ^ j * a → a ≤ 2 ^ k → 2 ^ (T / 2 + 1 + j) ≤ W → W ≤ 2 ^ T → 2 * j ≤ T →
     T ≤ a * (card submoduleSubmonoidEnd + card Kv + 1) →
-    ∃ (Q' J' : Type) (_ : Fintype Q') (_ : Fintype J') (ValuationCondition : (zMod T × Q × J → F) → Prop),
+    ∃ (Q' J' : Type) (_ : Fintype Q') (_ : Fintype J') (argumentInProof_520 : (zMod T × Q × J → F) → Prop),
       card J' ≤ c * (j + 1) * 2 ^ j * a ∧ 2 ^ j * card Q' ≤ c * (j + 1) ^ 4 * W ∧
-      (∀ S, wt S ≤ a * W * 2 ^ T → ValuationCondition S) ∧
+      (∀ S, wt S ≤ a * W * 2 ^ T → argumentInProof_520 S) ∧
       SubmoduleCardCondition_4 (c * 8 ^ j * W * a * (card submoduleSubmonoidEnd + card Kv + k + 1)) 0 (c * 8 ^ j * W * a * (card submoduleSubmonoidEnd + card Kv + 1))
         (fun x : zMod T → Q × J × ((Bool ⊕ submoduleSubmonoidEnd) ⊕ Kv) → F =>
-          adjoinEqTop (ValuationCondition fun p => x p.1 (p.2.1, p.2.2, .inl (.inl true))) * submoduleInProof_87 x)
+          adjoinEqTop (argumentInProof_520 fun p => x p.1 (p.2.1, p.2.2, .inl (.inl true))) * submoduleInProof_87 x)
         (submoduleInProof_87 (Q := Q') (J := J') (submoduleSubmonoidEnd := Fin j ⊕ submoduleSubmonoidEnd) (Kv := Kv)) := by
   obtain ⟨cbImpl, hb⟩ := IntermediateFieldSubmoduleRangeData.existsCardValuationCondition
   refine ⟨128 * (cbImpl + 1) ^ 2, ?_⟩
@@ -83,7 +83,7 @@ theorem existsCardValuationCondition_2 : ∃ c, ∀ (T W a j k : ℕ) (Q J submo
       _ = cbImpl * (j + 1) * 2 ^ j * a := by rw [e]
   choose m ρ hm hρ using fun κ : Fin (j + 1) =>
     IntermediateFieldSubmoduleRangeData.elimEqProd_3 (Q := Q₁ κ) (J := J₁ κ) (submoduleSubmonoidEnd := submoduleSubmonoidEnd) (Kv := Kv) (hj κ) (hN κ)
-  haveI : Nonempty (Q × J × IntermediateFieldSubmoduleRangeData.snocLast submoduleSubmonoidEnd Kv) := ⟨(hNeInProof.some.1, hNeInProof.some.2, IntermediateFieldSubmoduleRangeData.arithmeticActionImpl)⟩
+  haveI : Nonempty (Q × J × IntermediateFieldSubmoduleRangeData.snocLast submoduleSubmonoidEnd Kv) := ⟨(hNeInProof.some.1, hNeInProof.some.2, IntermediateFieldSubmoduleRangeData.flagIndex)⟩
   refine ⟨Σ κ : Fin (j + 1), Fin (m κ), Fin (cbImpl * (j + 1) * 2 ^ j * a), inferInstance, inferInstance,
     fun S => ∀ κ, G κ S, ?_, ?_, fun S hS κ => hG κ S hS, ?_⟩
   · rw [Fintype.card_fin]
@@ -114,7 +114,7 @@ theorem existsCardValuationCondition_2 : ∃ c, ∀ (T W a j k : ℕ) (Q J submo
         (Σ κ : Fin (j + 1), Fin (m κ)) × Fin (cbImpl * (j + 1) * 2 ^ j * a) × IntermediateFieldSubmoduleRangeData.snocLast (Fin j ⊕ submoduleSubmonoidEnd) Kv → F :=
       fun y q => (ρ q.1.1 (q.1.2, q.2.1, q.2.2)).elim id fun p => y (.inr ⟨q.1.1, p⟩)
     refine IntermediateFieldSubmoduleRangeData.mulGt_15 (A := Σ κ : Fin (j + 1), Q₁ κ × J₁ κ × IntermediateFieldSubmoduleRangeData.snocLast submoduleSubmonoidEnd Kv)
-      (P := fun x => ∀ κ, G κ fun p => x p.1 (p.2.1, p.2.2, IntermediateFieldSubmoduleRangeData.arithmeticActionImpl))
+      (P := fun x => ∀ κ, G κ fun p => x p.1 (p.2.1, p.2.2, IntermediateFieldSubmoduleRangeData.flagIndex))
       (fun x g p => Z p.1 x g p.2) ?_ ?_ r ?_ ?_
     · rw [Fintype.card_sigma]
       calc ∑ κ, card (Q₁ κ × J₁ κ × IntermediateFieldSubmoduleRangeData.snocLast submoduleSubmonoidEnd Kv)
@@ -158,10 +158,10 @@ theorem existsCardValuationCondition_2 : ∃ c, ∀ (T W a j k : ℕ) (Q J submo
         _ = ∏ g, ∏ κ, ∏ q, PrImpl (fun p => Z κ x g (q, p)) := by simp only [hρ]
         _ = ∏ κ, submoduleInProof_87 (Z κ x) := by unfold submoduleInProof_87; rw [Finset.prod_comm]
         _ = ∏ κ : Fin (j + 1), ∏ g, ∏ q,
-              (if IntermediateFieldSubmoduleRangeData.MvPolynomialSubringCondition a κ (wt fun i => x g (q, i, IntermediateFieldSubmoduleRangeData.arithmeticActionImpl)) then PrImpl (fun p => x g (q, p)) else 1) :=
+              (if IntermediateFieldSubmoduleRangeData.MvPolynomialSubringCondition a κ (wt fun i => x g (q, i, IntermediateFieldSubmoduleRangeData.flagIndex)) then PrImpl (fun p => x g (q, p)) else 1) :=
             Finset.prod_congr rfl fun κ _ => hZImpl κ x (hx κ)
         _ = ∏ g, ∏ q, ∏ κ : Fin (j + 1),
-              (if IntermediateFieldSubmoduleRangeData.MvPolynomialSubringCondition a κ (wt fun i => x g (q, i, IntermediateFieldSubmoduleRangeData.arithmeticActionImpl)) then PrImpl (fun p => x g (q, p)) else 1) := by
+              (if IntermediateFieldSubmoduleRangeData.MvPolynomialSubringCondition a κ (wt fun i => x g (q, i, IntermediateFieldSubmoduleRangeData.flagIndex)) then PrImpl (fun p => x g (q, p)) else 1) := by
             rw [Finset.prod_comm]
             exact Finset.prod_congr rfl fun g _ => Finset.prod_comm
         _ = submoduleInProof_87 x := by

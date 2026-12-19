@@ -22,7 +22,7 @@ private theorem discrNatAbs_5 {d c : ℕ} (hc : 1 ≤ c) : NumberFieldFinrankCon
       fun a => a.elim0⟩, le_rfl, ?_, h1⟩
   simpa using h1
 
-private theorem logBoundSuccLe {G : ℕ → ℕ} (hG : ValuationCondition G) {b d : ℕ} (hd : d ≤ b) :
+private theorem logBoundSuccLe {G : ℕ → ℕ} (hG : IsGrowthFunction G) {b d : ℕ} (hd : d ≤ b) :
     ∀ m, m ≤ b → NumberFieldFinrankCondition_281 m d (G^[18 * m + 1] b) := by
   intro m
   induction m with
@@ -38,7 +38,7 @@ private theorem powBoundInProof_439 {D : ℝ} (hD : 1 ≤ D) {a c : ℕ} (h : a 
     (a : ℝ) * D ^ a ≤ (c : ℝ) * D ^ c :=
   mul_le_mul (by exact_mod_cast h) (pow_le_pow_right₀ hD h) (by positivity) (by positivity)
 
-private theorem powLeJump_8 {G : ℕ → ℕ} (hG : ValuationCondition G) {b m : ℕ} (hm : m ≤ b) :
+private theorem powLeJump_8 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {b m : ℕ} (hm : m ≤ b) :
     (G^[18 * m + 1] b) ^ 2 + 2 * G^[18 * m + 1] b ≤ jump G b := by
   set c₀ := G^[18 * m + 1] b
   have h1 : (c₀ + 1) ^ 2 ≤ G^[0 + 1] c₀ :=
@@ -48,11 +48,11 @@ private theorem powLeJump_8 {G : ℕ → ℕ} (hG : ValuationCondition G) {b m :
     rwa [show 1 + (18 * m + 1) = 18 * m + 2 by ring] at this
   have memComplSingletonIff_4 : 18 ≤ G^[2] b := hG.subalgebraBound (i := 0) (by norm_num)
   have hm2Impl : m ≤ G^[2] b := hG.lamInProof_2 2 hm
-  have h3 : 18 * m ≤ G^[3] b := hG.mulLeMax memComplSingletonIff_4 hm2Impl
-  have h4 : 18 * m + 2 ≤ G^[4] b := hG.add_memInProof (hG.up h3 (by omega)) (hG.subalgebraBound (i := 1) (by norm_num))
+  have h3 : 18 * m ≤ G^[3] b := hG.mul_le_iterate_succ memComplSingletonIff_4 hm2Impl
+  have h4 : 18 * m + 2 ≤ G^[4] b := hG.add_le_iterate_succ (hG.up h3 (by omega)) (hG.subalgebraBound (i := 1) (by norm_num))
   have h5 : G^[18 * m + 2] b ≤ jump G b := hG.powLeJump_2 (hG.up h4 (by omega))
   nlinarith
-theorem isIntegralStrictBound {G : ℕ → ℕ} (hG : ValuationCondition G) {b : ℕ} {K : Type} [Field K] [NumberField K] {E : Type}
+theorem isIntegralStrictBound {G : ℕ → ℕ} (hG : IsGrowthFunction G) {b : ℕ} {K : Type} [Field K] [NumberField K] {E : Type}
     [AddCommGroup E] [Module K E] [FiniteDimensional K E] [Module (𝓞 K) E] [IsScalarTower (𝓞 K) K E]
     (hd : finrank ℚ K ≤ b) (hm : finrank K E ≤ b) (N : NumberFieldToFunInfinitePlaceData K E) {M : Submodule (𝓞 K) E} (hM : M.FG)
     (hspanImpl : Submodule.span K (M : Set E) = ⊤) :

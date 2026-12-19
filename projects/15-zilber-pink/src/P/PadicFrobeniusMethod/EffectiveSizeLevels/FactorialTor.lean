@@ -19,7 +19,7 @@ theorem sumEqZero_37 (σ : Std H) : PureShimuraBounds.Y.matrixInProof_7 ((PureSh
     ⟨of fun k k' => ∑ a, H.wt a k * H.wt a k', PureShimuraBounds.EffectiveWitnesses.natAbsLeMul_2 σ, fun x => funext fun k => by
       simp only [mulVec, dotProduct, of_apply, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Finset.sum_mul]
       exact Finset.sum_comm.trans (Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by ring)⟩
-  have := PureShimuraBounds.EffectiveWitnesses.relativeInequalityAtSubring_2 bM
+  have := PureShimuraBounds.EffectiveWitnesses.sizeBoundAtSubring_2 bM
   refine ⟨M.det.natAbs, Int.natAbs_pos.2 fun z => ?_, fun r => ?_⟩
   · obtain ⟨x, x0, e⟩ := exists_mulVec_eq_zero_iff.2 z
     exact x0 (qEqZero_8 σ (by simpa only [hM, sum_dotProduct, sq, smul_dotProduct, smul_eq_mul, zero_dotProduct] using congrArg (· ⬝ᵥ x) e))
@@ -136,19 +136,19 @@ theorem factorialTor : PadicFrobenius.SubmoduleMatrixCondition_19 := fun s => by
   have lp : Real.log p = ε * -Real.log (e.v.ν (F.subtype E.v.1)) := by
     rw [mul_neg, ← Real.log_pow, ← map_pow, ← map_pow, E.isDiscreteValuationRingNeTop.2.2.2.1, map_natCast, e.v.hp.2, Real.log_inv, neg_neg]
   have y0Impl : ∀ w, 0 < e.v.ν (subMemSubmodule y w).1 := fun w => e.v.ν.pos (Units.ne_zero _)
-  obtain ⟨logLeNatAbs, hl⟩ : ∃ logLeNatAbs : (Fin e.l → ℤ) →+ ℝ, ∀ w, logLeNatAbs w = Real.log (e.v.ν (subMemSubmodule y w).1) := ⟨.mk' (fun w => Real.log (e.v.ν (subMemSubmodule y w).1)) fun a b => by
+  obtain ⟨argumentInProof_481, hl⟩ : ∃ argumentInProof_481 : (Fin e.l → ℤ) →+ ℝ, ∀ w, argumentInProof_481 w = Real.log (e.v.ν (subMemSubmodule y w).1) := ⟨.mk' (fun w => Real.log (e.v.ν (subMemSubmodule y w).1)) fun a b => by
     beta_reduce
     rw [addEqMul_4, Units.val_mul, map_mul, Real.log_mul (y0Impl a).ne' (y0Impl b).ne'], fun _ => rfl⟩
   have mvPolynomialInProof := (pos_iff_pos_of_mul_pos (lp ▸ Real.log_pos p1)).1 (Nat.cast_pos.2 E.isDiscreteValuationRingNeTop.2.2.2.2.2)
   have lo : ∀ j, e.H.wt j ≠ 0 → -(B * ε * -Real.log (e.v.ν (F.subtype E.v.1))) ≤
-      b j * -Real.log (e.v.ν (F.subtype E.v.1)) + logLeNatAbs (e.H.wt j) := fun j z => by
+      b j * -Real.log (e.v.ν (F.subtype E.v.1)) + argumentInProof_481 (e.H.wt j) := fun j z => by
     obtain ⟨i, x, m, q⟩ := (b2Impl j z).2
     have := Real.log_le_log (zpow_pos v0 _) (show _ ≤ p ^ B * e.v.ν (subMemSubmodule y (e.H.wt j)).1 by
       rw [← evalIff_4 (b j), ← q, map_mul, map_mul, f, map_mul]
       exact (mul_le_of_le_one_right (by positivity) ((submoduleInProof_20 _).1 m)).trans (mul_le_mul_of_nonneg_right (valuationLePow i j) (y0Impl _).le))
     rw [Real.log_zpow, Real.log_mul (by positivity) (y0Impl _).ne', Real.log_pow, lp, ← hl] at this
     linarith
-  have := distIdentity_47 (β := B * ε) mvPolynomialInProof (by positivity) logLeNatAbs b1Impl (fun i => (em (e.H.wt i = 0)).elim (fun z => by
+  have := distIdentity_47 (β := B * ε) mvPolynomialInProof (by positivity) argumentInProof_481 b1Impl (fun i => (em (e.H.wt i = 0)).elim (fun z => by
     rw [b0Impl i z, z, map_zero, Int.cast_zero, zero_mul, add_zero, abs_zero]; positivity) fun z => abs_le.2 ⟨lo i z, by
       obtain ⟨i', q⟩ := topInProof σ i
       have a1 := lo i' (valueNeZero_30 q z)

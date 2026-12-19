@@ -60,7 +60,7 @@ structure BoundMaxOfFnData (c : MatrixMvPolynomialCondition D.n ℝ) (δ : FlipC
   nat : ∀ M M', ∀ a ∈ 𝒜 M, ∀ b ∈ 𝒜 M', ∀ η c α d, d.Coprime p → DenEqvCondition D D d α → Over a b η c α → ∀ φ, Lift b φ → ∃ φ', Lift a φ' ∧
     φ'.comp η = η.comp φ ∧ (Φ b φ).map η * c.1 = c.1.map φ' * Φ a φ'
   ord : ∀ a ∈ 𝒜 3, ∀ φ, Lift a φ → AddSubgroupMonoEqZeroOfNegEqZeroOf (Φ a φ) → ∀ x y E, a.subringInProof_3 x y E →
-    ∃ γ ∈ D.subMembership 3, frameInProof v C (δ * isAlgebraicIff γ.1) y ∧ RelativeInequalityAt a a p φ (Φ a φ) (δ * isAlgebraicIff γ.1) x y
+    ∃ γ ∈ D.subMembership 3, frameInProof v C (δ * isAlgebraicIff γ.1) y ∧ FrameTransitionAt a a p φ (Φ a φ) (δ * isAlgebraicIff γ.1) x y
   can : ∀ M, ∀ a ∈ 𝒜 M, ∀ φ x y E, Lift a φ → a.subringInProof_3 x y E →
     IsUnit (x (Matrix.of fun c c' : {c // s.w c = 2} => Φ a φ c.1 c'.1).det) →
     ∃ b ∈ 𝒜 M, ∃ η c x' φ', Over b a η c 1 ∧ (∃ E', b.subringInProof_3 x' y E') ∧ RingHom.comp x' η = x ∧ Lift b φ' ∧ AddSubgroupMonoEqZeroOfNegEqZeroOf (Φ b φ')
@@ -71,7 +71,7 @@ structure BoundMaxOfFnData (c : MatrixMvPolynomialCondition D.n ℝ) (δ : FlipC
   hs : ∀ M, ∀ a ∈ 𝒜 M, ∀ φ d α x E, Lift a φ → Nat.Coprime d p → DenEqvCondition D D d α → a.subringInProof_3 x (algebraicIndependentEqZero α c) E →
     IsUnit (x (Matrix.of fun i j : {i // s.w i = 2} => Φ a φ i.1 j.1).det)
   mvPolynomialDistinct_4 : ∀ a ∈ 𝒜 3, ∀ φ d β x E, Lift a φ → AddSubgroupMonoEqZeroOfNegEqZeroOf (Φ a φ) → Nat.Coprime d p → DenEqvCondition D D d β → a.subringInProof_3 x (algebraicIndependentEqZero β c) E →
-    ∃ γ ∈ D.subMembership 3, ∃ β', DenEqvCondition D D d β' ∧ δ * isAlgebraicIff γ.1 * β = β' * δ ∧ RelativeInequalityAt a a p φ (Φ a φ) (δ * isAlgebraicIff γ.1) x (algebraicIndependentEqZero β c)
+    ∃ γ ∈ D.subMembership 3, ∃ β', DenEqvCondition D D d β' ∧ δ * isAlgebraicIff γ.1 * β = β' * δ ∧ FrameTransitionAt a a p φ (Φ a φ) (δ * isAlgebraicIff γ.1) x (algebraicIndependentEqZero β c)
   inr : NonunitsCondition v C s H 𝒜 Φ
 structure IntermediateFieldPhiIsDomainXData {K : IntermediateField ℚ ℂ} {N : ℕ} (𝒢 : Set (DomIsDomainIsUnitSubringData C s K N)) (r m : ℕ) (c : MatrixMvPolynomialCondition D.n ℝ) (𝔱 : CoeffConstantZeroCondition D.n) (δ : FlipCondition D.n ℚ) :
     Prop extends IntermediateFieldAllSubringXData v C s H 𝒜 𝒢 r m c 𝔱, BoundMaxOfFnData v C s H 𝒜 Φ c δ where
@@ -83,7 +83,7 @@ structure IntermediateFieldPhiIsDomainXData {K : IntermediateField ℚ ℂ} {N :
   stabInProof_20 : ∃ k : ℕ, ∀ M j 𝓗, Stab v C j 𝓗 → ∀ a ∈ 𝒜 M, ∀ i f, OverSpecOpensData a i f → ∃ (B : Type) (_ : CommRing B) (ι : a.R →+* B),
     ∃ subringInProof_3 e g, EvalDistinctExpSymCondition a ι subringInProof_3 g k e i 𝓗 ∧ ∀ b ∈ 𝒜 3, ∀ i' f', OverSpecOpensData b i' f' → ForAllDataStdCondition a b ι subringInProof_3 g i' f'
 def PosLinMonLinData {p : ℕ} (v : valuationSubringInProof p) : Prop := IsAdicComplete (Ideal.span {(p : v.V)}) v.V ∧ ContainsSpecialLinearIntermediate_2 v
-def ContainsSpecialLinearIntermediate (S : EvenAevalIdentityValuationData) : Prop := ∀ D c 𝔱, ContainsSpecialLinearImpl D c 𝔱 → ∀ m : ℕ, 0 < m → ∃ (s : DepTauCardDepData) (l : ℕ) (H : SubgroupZModCondition.SingleSubmoduleSpanCoprimeData s.N l) (μ : Fin l → ℤ)
+def ContainsSpecialLinearIntermediate (S : EvenAevalIdentityValuationData) : Prop := ∀ D c 𝔱, IsAdaptedMaximalAbelian D c 𝔱 → ∀ m : ℕ, 0 < m → ∃ (s : DepTauCardDepData) (l : ℕ) (H : SubgroupZModCondition.SingleSubmoduleSpanCoprimeData s.N l) (μ : Fin l → ℤ)
   (r N₀ : ℕ) (K : IntermediateField ℚ ℂ) (𝒢 : Set (DomIsDomainIsUnitSubringData (S.C D) s K N₀)), s.L = H.L ∧ ChevalleyGroups.Std H ∧
   (∀ i, H.wt i ⬝ᵥ μ + 1 = (s.w i : ℕ)) ∧ r.Prime ∧ ¬ r ∣ 3 * m ∧ 0 < N₀ ∧ 3 * m * r ∣ N₀ ∧ placeMax (S.C D) s 𝒢 ∧
   ∃ N₁ : ℕ, 0 < N₁ ∧ ∀ (p : ℕ) [Fact p.Prime], ¬ p ∣ N₁ → ∀ v : valuationSubringInProof p, (∀ M ∈ ActValidCondition D.n p, ValuationSubringIdealCondition v (S.C D) M 0) ∧

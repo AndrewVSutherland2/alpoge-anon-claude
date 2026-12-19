@@ -28,7 +28,7 @@ theorem zetaEqMul {ζ : BotStepLinesCases W n} {κ κ₁ : ℝ} {l : ℝ≥0} (h
   split_ifs <;> ring
 
 theorem addGt_67 {ζ ζ' : BotStepLinesCases W n} {κ κ' e δ r : ℝ} {α γ : σ} (hNeInProof : α ≠ γ) {a : σ × Fin n → ℝ≥0} {k : ℕ}
-    (isOpenMemTarget : ∀ E : σ → MixedSampleSpace → ZMod (p ^ n), (IsUniformLocal fun ω α => E α ω) → dist (ζ' E a) (ζ E a) ≤ δ)
+    (argumentInProof_479 : ∀ E : σ → MixedSampleSpace → ZMod (p ^ n), (IsUniformLocal fun ω α => E α ω) → dist (ζ' E a) (ζ E a) ≤ δ)
     (size : ∀ E : σ → MixedSampleSpace → ZMod (p ^ n), (IsUniformLocal fun ω α => E α ω) → radius (ζ E a) ≤ r)
     (h : ArithmeticCondition_5 ζ κ α γ a k e) :
     ArithmeticCondition_5 ζ' κ' α γ a k (e + (Ultralimits.eNNRealLeMetric n 1 (fun j => a (α, j)) - Ultralimits.eNNRealLeMetric n 1 fun j => a (γ, j)) * (κ - κ') +
@@ -45,29 +45,29 @@ theorem addGt_67 {ζ ζ' : BotStepLinesCases W n} {κ κ' e δ r : ℝ} {α γ :
   set z' := fun v => ζ' (Function.update E α fun ω => E α ω + N v * E γ ω) a
   set y := ζ (Function.update E α fun ω => β * E α ω + χ * E γ ω) a
   set y' := ζ' (Function.update E α fun ω => β * E α ω + χ * E γ ω) a
-  have hδ : 0 ≤ δ := dist_nonneg.trans (isOpenMemTarget E hE)
+  have hδ : 0 ≤ δ := dist_nonneg.trans (argumentInProof_479 E hE)
   have filterLeB : ∀ {x x' : W.M.F}, dist x' x ≤ δ → RadialMetricAction.radius x ≤ r → RadialMetricAction.radius x' ≤ r + δ := fun {x x'} hd hx =>
     show dist x' 0 ≤ r + δ from ((dist_triangle x' x 0).trans (add_le_add hd hx)).trans_eq (add_comm _ _)
   obtain ⟨hd, -⟩ := distBound_22 W.mass p hinj z z' (onePointAlgebraicClosure s)
   obtain ⟨-, hn⟩ := distBound_22 W.mass p hinj z' z (onePointAlgebraicClosure s)
   have hd' : dist (evalIdentity_7 p (fun v => onePointAlgebraicClosure (zMod_32 (N v))) z (onePointAlgebraicClosure s)) (evalIdentity_7 p (fun v => onePointAlgebraicClosure (zMod_32 (N v))) z' (onePointAlgebraicClosure s)) ≤ k * δ :=
-    hd.trans ((Finset.sum_le_sum fun v _ => (dist_comm (z v) (z' v)).le.trans (isOpenMemTarget _ (hVolumeBound v))).trans_eq (by simp))
+    hd.trans ((Finset.sum_le_sum fun v _ => (dist_comm (z v) (z' v)).le.trans (argumentInProof_479 _ (hVolumeBound v))).trans_eq (by simp))
   have hn' : RadialMetricAction.radius (evalIdentity_7 p (fun v => onePointAlgebraicClosure (zMod_32 (N v))) z' (onePointAlgebraicClosure s)) ≤ k * (r + δ) :=
-    hn.trans ((Finset.sum_le_sum fun v _ => filterLeB (isOpenMemTarget _ (hVolumeBound v)) (size _ (hVolumeBound v))).trans_eq (by simp [mul_add]))
+    hn.trans ((Finset.sum_le_sum fun v _ => filterLeB (argumentInProof_479 _ (hVolumeBound v)) (size _ (hVolumeBound v))).trans_eq (by simp [mul_add]))
   have q₁ := RadialMetricAction.matrixLeDist_3 (evalIdentity_7 p (fun v => onePointAlgebraicClosure (zMod_32 (N v))) z (onePointAlgebraicClosure s)) (evalIdentity_7 p (fun v => onePointAlgebraicClosure (zMod_32 (N v))) z' (onePointAlgebraicClosure s)) y 0
   have q₂ := RadialMetricAction.matrixLeDist_3 (evalIdentity_7 p (fun v => onePointAlgebraicClosure (zMod_32 (N v))) z' (onePointAlgebraicClosure s)) 0 y y'
   simp only [RadialMetricAction.matrixEqZero, RadialMetricAction.matrixEqZero_2, sub_zero, add_zero] at q₁ q₂
   change _ ≤ _ * RadialMetricAction.radius y at q₁
   change _ ≤ RadialMetricAction.radius _ * _ at q₂
   have hy : RadialMetricAction.radius y ≤ r := size _ submoduleSpanInProof_53
-  have hyyImpl : dist y y' ≤ δ := (dist_comm y y').le.trans (isOpenMemTarget _ submoduleSpanInProof_53)
+  have hyyImpl : dist y y' ≤ δ := (dist_comm y y').le.trans (argumentInProof_479 _ submoduleSpanInProof_53)
   have hk : (0 : ℝ) ≤ k := k.cast_nonneg
   have hr : 0 ≤ r := (RadialMetricAction.valueNonneg _).trans hy
   have m₁ := mul_le_mul hd' hy (RadialMetricAction.valueNonneg _) (mul_nonneg hk hδ)
   have m₂ := mul_le_mul hn' hyyImpl dist_nonneg (mul_nonneg hk (by linarith))
   have u := size E hE
-  have u' := filterLeB (isOpenMemTarget E hE) u
-  have mvPolynomialEqDet : |RadialMetricAction.radius (ζ' E a) - RadialMetricAction.radius (ζ E a)| ≤ δ := (abs_dist_sub_le _ _ 0).trans (isOpenMemTarget E hE)
+  have u' := filterLeB (argumentInProof_479 E hE) u
+  have mvPolynomialEqDet : |RadialMetricAction.radius (ζ' E a) - RadialMetricAction.radius (ζ E a)| ≤ δ := (abs_dist_sub_le _ _ 0).trans (argumentInProof_479 E hE)
   rw [abs_le] at mvPolynomialEqDet
   have sq : RadialMetricAction.radius (ζ' E a) ^ 2 - RadialMetricAction.radius (ζ E a) ^ 2 ≤ δ * (2 * r + δ) := by
     nlinarith [RadialMetricAction.valueNonneg (ζ E a), RadialMetricAction.valueNonneg (ζ' E a)]
@@ -110,7 +110,7 @@ theorem lamBound_41 {σ : Type} [Fintype σ] [DecidableEq σ] (a : σ × Fin R.n
 variable {S}
 
 theorem filterPrimesLam {mvPolynomialIff : ℕ → ℝ} (lim : Tendsto (fun i => mvPolynomialIff i / (S.lam i : ℝ) ^ 2) (R.U : Filter ℕ) (𝓝 S.κ))
-    (isOpenMemTarget : resFilterPrimes S ζ) {σ : Type} [Fintype σ] [DecidableEq σ] {α γ : σ} {a : σ × Fin R.n → ℝ≥0} (k : ℕ) {ε : ℝ}
+    (argumentInProof_479 : resFilterPrimes S ζ) {σ : Type} [Fintype σ] [DecidableEq σ] {α γ : σ} {a : σ × Fin R.n → ℝ≥0} (k : ℕ) {ε : ℝ}
     (hNeInProof : α ≠ γ) (ha : SubMembershipCondition (fun j => a (α, j)) fun j => a (γ, j)) (hε : 0 < ε) :
     ∀ᶠ p in R.filterPrimes, ArithmeticCondition_5 (ζ p) (mvPolynomialIff p.1) α γ a k (ε * (S.lam p.1 : ℝ) ^ 2) := by
   obtain ⟨c, hc⟩ := lamBound_41 S a
@@ -129,7 +129,7 @@ theorem filterPrimesLam {mvPolynomialIff : ℕ → ℝ} (lim : Tendsto (fun i =>
     linarith
   have hdiff := (((S.hTendstoGtLam.sub lim).const_mul D).comp R.tendstoFilterPrimes).eventually
     (gt_mem_nhds (show D * (S.κ - S.κ) < ε / 4 by rw [sub_self, mul_zero]; positivity))
-  filter_upwards [S.rangeInProof_3 α γ a k (ε / 2) hNeInProof ha (by positivity), isOpenMemTarget η hValuePos_3, hc, IsBigOReflAsymptoticsTheory.lamStrictBound (S := S),
+  filter_upwards [S.rangeInProof_3 α γ a k (ε / 2) hNeInProof ha (by positivity), argumentInProof_479 η hValuePos_3, hc, IsBigOReflAsymptoticsTheory.lamStrictBound (S := S),
     hdiff] with p hcb valuationAlgebraMap_5 hcp hl hs
   have size : ∀ E : σ → MixedSampleSpace → ZMod ((p.2 : ℕ) ^ R.n), (IsUniformLocal fun ω α => E α ω) →
       RadialMetricAction.radius (S.ζ p E a) ≤ |c| * S.lam p.1 :=
@@ -151,23 +151,23 @@ theorem filterPrimesLam {mvPolynomialIff : ℕ → ℝ} (lim : Tendsto (fun i =>
       _ ≤ ε / 4 * l ^ 2 := by gcongr
   linarith
 
-theorem distEqFilterPrimes_2 (isOpenMemTarget : resFilterPrimes S ζ) {E : ∀ p : ℕ × Nat.Primes, Unit → MixedSampleSpace → ZMod ((p.2 : ℕ) ^ R.n)}
+theorem distEqFilterPrimes_2 (argumentInProof_479 : resFilterPrimes S ζ) {E : ∀ p : ℕ × Nat.Primes, Unit → MixedSampleSpace → ZMod ((p.2 : ℕ) ^ R.n)}
     (hE : ∀ᶠ p in R.filterPrimes, IsUniformLocal fun ω α => E p α ω) (j : Fin R.n) :
     (fun p => dist (ζ p (E p) (Pi.single ((), j) 1)) (S.ζ p (E p) (Pi.single ((), j) 1))) =o[R.filterPrimes]
       fun p => (S.lam p.1 : ℝ) := by
   refine IsLittleO.of_bound fun ⦃c⦄ hc => ?_
-  filter_upwards [isOpenMemTarget c hc, hE] with p hp hMaxEqBy
+  filter_upwards [argumentInProof_479 c hc, hE] with p hp hMaxEqBy
   have h := hp (E p) (Pi.single ((), j) 1) hMaxEqBy
   have one : ∑ q, ((Pi.single (M := fun _ => ℝ≥0) ((), j) 1 q : ℝ≥0) : ℝ) = 1 := by
     simp [Pi.single_apply, apply_ite (fun x : ℝ≥0 => (x : ℝ))]
   rw [one, mul_one] at h
   rwa [Real.norm_of_nonneg dist_nonneg, Real.norm_of_nonneg (Nat.cast_nonneg _)]
 
-theorem distEqFilterPrimes (isOpenMemTarget : resFilterPrimes S ζ) {E : ∀ p : ℕ × Nat.Primes, Unit → MixedSampleSpace → ZMod ((p.2 : ℕ) ^ R.n)}
+theorem distEqFilterPrimes (argumentInProof_479 : resFilterPrimes S ζ) {E : ∀ p : ℕ × Nat.Primes, Unit → MixedSampleSpace → ZMod ((p.2 : ℕ) ^ R.n)}
     (hE : ∀ᶠ p in R.filterPrimes, IsUniformLocal fun ω α => E p α ω) {j : Fin R.n} {w : ∀ p : ℕ × Nat.Primes, (S.A.res p.2).M.F}
     (red : (fun p => dist (w p) (S.ζ p (E p) (Pi.single ((), j) 1))) =o[R.filterPrimes] fun p => (S.lam p.1 : ℝ)) :
     (fun p => dist (w p) (ζ p (E p) (Pi.single ((), j) 1))) =o[R.filterPrimes] fun p => (S.lam p.1 : ℝ) := by
-  refine (IsBigO.of_bound 1 (Eventually.of_forall fun p => ?_)).trans_isLittleO (red.add (distEqFilterPrimes_2 isOpenMemTarget hE j))
+  refine (IsBigO.of_bound 1 (Eventually.of_forall fun p => ?_)).trans_isLittleO (red.add (distEqFilterPrimes_2 argumentInProof_479 hE j))
   rw [one_mul, Real.norm_of_nonneg dist_nonneg, Real.norm_of_nonneg (add_nonneg dist_nonneg dist_nonneg)]
   exact dist_triangle_right _ _ _
 

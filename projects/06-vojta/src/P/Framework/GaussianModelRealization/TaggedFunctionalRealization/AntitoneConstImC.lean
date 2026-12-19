@@ -47,26 +47,26 @@ def elimFromRows (t : Matrix κ ι ℤ) : AntiAntitoneAntitoneConstData N ι :=
 
 variable (r : InlCondition N.toMeasuredSubmoduleSystem (algebraMapIdentity N))
 
-def mvPolynomialIffHyperfilter : r.N.toSubmoduleSystem.Sub ι := r.lim fun q => (A.a q).1
+def lim : r.N.toSubmoduleSystem.Sub ι := r.lim fun q => (A.a q).1
 
-theorem limIdentity_13 (a : ℕ → N.L ι) (h : Antitone a) : (antiSupLeSup a h).mvPolynomialIffHyperfilter r = r.lim fun q => (a q).1 := by
+theorem limIdentity_13 (a : ℕ → N.L ι) (h : Antitone a) : (antiSupLeSup a h).lim r = r.lim fun q => (a q).1 := by
   rw [← r.limIdentity_3 antitoneInProof_5 (A := fun q => (a q).1) h]
   simp only [depConditionEq]
   rfl
 
-theorem botIdentity_35 : (numberFieldEqOne : AntiAntitoneAntitoneConstData N ι).mvPolynomialIffHyperfilter r = ⊥ := by
+theorem botIdentity_35 : (numberFieldEqOne : AntiAntitoneAntitoneConstData N ι).lim r = ⊥ := by
   rw [← r.bot, ← r.limIdentity_3 antitoneInProof_5 antitone_const]
   simp only [depConditionEq, bot_sup_eq]
   rfl
 
-theorem supIdentityIdentity_16 (D : N.L ι) : (A.supLeSupRightAnti D).mvPolynomialIffHyperfilter r = A.mvPolynomialIffHyperfilter r ⊔ supIdentity r D.1 := r.sup A.antiTransLeGt.anti antitone_const
+theorem supIdentityIdentity_16 (D : N.L ι) : (A.supLeSupRightAnti D).lim r = A.lim r ⊔ supIdentity r D.1 := r.sup A.antiTransLeGt.anti antitone_const
 
-theorem antiSupEq (t : Matrix κ ι ℤ) : (A.memAntiMatrix C t).mvPolynomialIffHyperfilter r = (A.mvPolynomialIffHyperfilter r).map t ⊔ C.mvPolynomialIffHyperfilter r := by
-  rw [mvPolynomialIffHyperfilter, mvPolynomialIffHyperfilter, mvPolynomialIffHyperfilter, ← r.map t A.antiTransLeGt.anti]
+theorem antiSupEq (t : Matrix κ ι ℤ) : (A.memAntiMatrix C t).lim r = (A.lim r).map t ⊔ C.lim r := by
+  rw [lim, lim, lim, ← r.map t A.antiTransLeGt.anti]
   exact r.sup (fun _ _ hq => monoIdentity t (A.antiTransLeGt.anti hq)) C.antiTransLeGt.anti
 
-theorem comapSubmoduleIdentity_82 (t : Matrix κ ι ℤ) : (A.elimFromRows C t).mvPolynomialIffHyperfilter r = A.mvPolynomialIffHyperfilter r ⊓ (C.mvPolynomialIffHyperfilter r).comap t := by
-  rw [mvPolynomialIffHyperfilter, mvPolynomialIffHyperfilter, mvPolynomialIffHyperfilter, ← r.comap t C.antiTransLeGt]
+theorem comapSubmoduleIdentity_82 (t : Matrix κ ι ℤ) : (A.elimFromRows C t).lim r = A.lim r ⊓ (C.lim r).comap t := by
+  rw [lim, lim, lim, ← r.comap t C.antiTransLeGt]
   exact r.inf A.antiTransLeGt (C.antiTransLeGt.comapSubmodule t)
 
 theorem antitoneGtShift (s : ℝ) : Antitone fun q => N.shift s ι (A.a q) := fun _ _ hq => (N.shift s ι).monotone (A.anti hq)
@@ -74,13 +74,13 @@ theorem antitoneGtShift (s : ℝ) : Antitone fun q => N.shift s ι (A.a q) := fu
 def subInProof_167 (s : ℝ) : r.N.toSubmoduleSystem.Sub ι := r.lim fun q => (N.shift s ι (A.a q)).1
 
 variable {A B} in
-theorem limBoundAntiLe (s : ℝ) (h : A.mvPolynomialIffHyperfilter r ≤ B.mvPolynomialIffHyperfilter r) : A.subInProof_167 r s ≤ B.subInProof_167 r s := by
+theorem limBoundAntiLe (s : ℝ) (h : A.lim r ≤ B.lim r) : A.subInProof_167 r s ≤ B.subInProof_167 r s := by
   refine r.limBound (A.antitoneGtShift s) (B.antitoneGtShift s) fun q => ?_
   refine MeasuredSubmoduleSystem.CondSuccCondition.tendstoOfTendstoOfTendstoOfLeOfLe (r.tendstoGtRel_5 A.antiTransLeGt.anti B.antiTransLeGt.anti h q) (.of_forall fun q' => ?_)
   rw [B.antiTransLeGt.limIdentity_3, ← N.rel_shift_shift s]
   exact N.relBound _ le_sup_left
 
-theorem primeLeIcc (D : N.L ι) : ∃ b ∈ N.L ι, supIdentity r b = A.mvPolynomialIffHyperfilter r ⊔ supIdentity r D.1 := by
+theorem primeLeIcc (D : N.L ι) : ∃ b ∈ N.L ι, supIdentity r b = A.lim r ⊔ supIdentity r D.1 := by
   obtain ⟨b, hb, le, lim⟩ := valuationSubringEqS (fun q => ((A.supLeSupRightAnti D).a q).2) (A.supLeSupRightAnti D).antiTransLeGt.anti D fun _ => le_sup_right
   refine ⟨b, hb, ?_⟩
   rw [← supIdentityIdentity_16]
@@ -88,9 +88,9 @@ theorem primeLeIcc (D : N.L ι) : ∃ b ∈ N.L ι, supIdentity r b = A.mvPolyno
     (r.limBound (A.supLeSupRightAnti D).antiTransLeGt.anti antitone_const fun q =>
       MeasuredSubmoduleSystem.CondSuccCondition.tendstoOfTendstoOfTendstoOfLeOfLe lim (.of_forall fun _ => N.relBound _ le_sup_left))
 
-theorem relIdentity_79 : r.N.rel (A.mvPolynomialIffHyperfilter r) (B.mvPolynomialIffHyperfilter r) = ⨆ φ : ℕ, r.N.rel (A.mvPolynomialIffHyperfilter r) (B.mvPolynomialIffHyperfilter r ⊔ supIdentity r (N.subInProof_45 φ ι)) := by
+theorem relIdentity_79 : r.N.rel (A.lim r) (B.lim r) = ⨆ φ : ℕ, r.N.rel (A.lim r) (B.lim r ⊔ supIdentity r (N.subInProof_45 φ ι)) := by
   refine le_antisymm ?_ (iSup_le fun φ => r.N.relBound _ le_sup_left)
-  rw [mvPolynomialIffHyperfilter, mvPolynomialIffHyperfilter, r.rel A.antiTransLeGt.anti B.antiTransLeGt.anti]
+  rw [lim, lim, r.rel A.antiTransLeGt.anti B.antiTransLeGt.anti]
   refine iSup_mono fun q => ?_
   rw [supIdentity, ← r.sup B.antiTransLeGt.anti antitone_const,
     r.rel A.antiTransLeGt.anti fun _ _ h => sup_le_sup_right (B.antiTransLeGt.anti h) _]
@@ -100,18 +100,18 @@ end AntiAntitoneAntitoneConstData
 
 variable (r : InlCondition N.toMeasuredSubmoduleSystem (algebraMapIdentity N))
 
-theorem supClosedGt : SupClosed (Set.range fun A : AntiAntitoneAntitoneConstData N ι => A.mvPolynomialIffHyperfilter r) := by
+theorem supClosedGt : SupClosed (Set.range fun A : AntiAntitoneAntitoneConstData N ι => A.lim r) := by
   classical
   rintro _ ⟨A, rfl⟩ _ ⟨B, rfl⟩
   exact ⟨A.memAntiMatrix B 1, by simp only [AntiAntitoneAntitoneConstData.antiSupEq, Sub.matrixEqS]⟩
 
-theorem infClosedGt : InfClosed (Set.range fun A : AntiAntitoneAntitoneConstData N ι => A.mvPolynomialIffHyperfilter r) := by
+theorem infClosedGt : InfClosed (Set.range fun A : AntiAntitoneAntitoneConstData N ι => A.lim r) := by
   classical
   rintro _ ⟨A, rfl⟩ _ ⟨B, rfl⟩
   exact ⟨A.elimFromRows B 1, by simp only [AntiAntitoneAntitoneConstData.comapSubmoduleIdentity_82, comapIffValuation_4]⟩
 
 def imC (ι : Type) [Fintype ι] : Sublattice (r.N.toSubmoduleSystem.Sub ι) :=
-  ⟨Set.range fun A : AntiAntitoneAntitoneConstData N ι => A.mvPolynomialIffHyperfilter r, supClosedGt r, infClosedGt r⟩
+  ⟨Set.range fun A : AntiAntitoneAntitoneConstData N ι => A.lim r, supClosedGt r, infClosedGt r⟩
 
 theorem imCMembership (t : Matrix κ ι ℤ) {S : r.N.toSubmoduleSystem.Sub ι} (hS : S ∈ imC r ι) : S.map t ∈ imC r κ := by
   obtain ⟨A, rfl⟩ := hS
@@ -119,16 +119,16 @@ theorem imCMembership (t : Matrix κ ι ℤ) {S : r.N.toSubmoduleSystem.Sub ι} 
 
 open Classical in
 def finrankEqSubmodule (t : ℝ) (S : r.N.toSubmoduleSystem.Sub ι) : r.N.toSubmoduleSystem.Sub ι :=
-  if h : ∃ A : AntiAntitoneAntitoneConstData N ι, A.mvPolynomialIffHyperfilter r = S then h.choose.subInProof_167 r (-t) else S
+  if h : ∃ A : AntiAntitoneAntitoneConstData N ι, A.lim r = S then h.choose.subInProof_167 r (-t) else S
 
-theorem diteEqLeftLeAntisymmEq (t : ℝ) (A : AntiAntitoneAntitoneConstData N ι) : finrankEqSubmodule r t (A.mvPolynomialIffHyperfilter r) = A.subInProof_167 r (-t) := by
-  have h : ∃ B : AntiAntitoneAntitoneConstData N ι, B.mvPolynomialIffHyperfilter r = A.mvPolynomialIffHyperfilter r := ⟨A, rfl⟩
+theorem diteEqLeftLeAntisymmEq (t : ℝ) (A : AntiAntitoneAntitoneConstData N ι) : finrankEqSubmodule r t (A.lim r) = A.subInProof_167 r (-t) := by
+  have h : ∃ B : AntiAntitoneAntitoneConstData N ι, B.lim r = A.lim r := ⟨A, rfl⟩
   rw [finrankEqSubmodule, dite_eq_left h]
   exact le_antisymm (AntiAntitoneAntitoneConstData.limBoundAntiLe r _ h.choose_spec.le) (AntiAntitoneAntitoneConstData.limBoundAntiLe r _ h.choose_spec.ge)
 
 theorem supIdentityIdentity_19 (t : ℝ) (A : N.L ι) : finrankEqSubmodule r t (supIdentity r A.1) = supIdentity r (N.shift (-t) ι A).1 := by
   let B : AntiAntitoneAntitoneConstData N ι := .antiSupLeSup (fun _ => A) antitone_const
-  rw [show supIdentity r A.1 = B.mvPolynomialIffHyperfilter r from (AntiAntitoneAntitoneConstData.limIdentity_13 r _ _).symm, diteEqLeftLeAntisymmEq]
+  rw [show supIdentity r A.1 = B.lim r from (AntiAntitoneAntitoneConstData.limIdentity_13 r _ _).symm, diteEqLeftLeAntisymmEq]
   have e : ∀ q : ℕ, (N.shift (-t) ι (B.a q)).1 = (N.shift (-t) ι A).1 ⊔ N.subInProof_45 (q - -t) ι :=
     fun q => shiftIdentity_10 _ _ A
   refine le_antisymm (r.limBound_2 (B.antitoneGtShift _) antitone_const fun q => ⟨q + ⌈-t⌉₊, ?_⟩)
@@ -143,7 +143,7 @@ theorem appIdentity_8 (φ : ℝ) : finrankEqSubmodule r φ ((supIdentity r N.o).
   exact supIdentityIdentity_19 r φ ⟨_, N.pow_mem ι⟩
 
 theorem supIdentityIdentity (t φ : ℝ) (A : AntiAntitoneAntitoneConstData N ι) :
-    finrankEqSubmodule r t (A.mvPolynomialIffHyperfilter r) ⊔ supIdentity r (N.subInProof_45 φ ι) = finrankEqSubmodule r t (A.mvPolynomialIffHyperfilter r ⊔ supIdentity r (N.subInProof_45 (φ - t) ι)) := by
+    finrankEqSubmodule r t (A.lim r) ⊔ supIdentity r (N.subInProof_45 φ ι) = finrankEqSubmodule r t (A.lim r ⊔ supIdentity r (N.subInProof_45 (φ - t) ι)) := by
   rw [← shiftIdentity_11 (φ - t), ← AntiAntitoneAntitoneConstData.supIdentityIdentity_16, diteEqLeftLeAntisymmEq, diteEqLeftLeAntisymmEq, AntiAntitoneAntitoneConstData.subInProof_167, AntiAntitoneAntitoneConstData.subInProof_167, supIdentity,
     ← r.sup (A := fun q => (N.shift (-t) ι (A.a q)).1) (A.antitoneGtShift _) antitone_const]
   refine congrArg _ (funext fun q => ?_)
@@ -185,7 +185,7 @@ def nontrivialTensorProduct : ClosedSubmoduleSystem where
     exact ⟨A.elimFromRows B t, A.comapSubmoduleIdentity_82 B r t⟩
   directSum_mem_C S hS T hT := by
     classical
-    rw [directSumSubmodulesEqMatrix]
+    rw [directSumEqMatrix]
     exact (imC r _).supClosed (imCMembership r _ hS) (imCMembership r _ hT)
   scale t _ _ := finrankEqSubmodule r t
   scale_mem_C t ι _ := by

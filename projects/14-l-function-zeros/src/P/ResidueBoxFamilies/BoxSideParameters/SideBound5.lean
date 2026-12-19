@@ -87,7 +87,7 @@ theorem sideBound_11 : ∀ (C cp ϑ A₁ a : ℝ) (c : ℕ), ∃ sideBound_14 : 
     have : 0 ≤ (10 + 2 * (c : ℝ)) * |B| + 2 * |C| * (2 * |A₁| + 2) := by positivity
     linarith
   have hl1Impl : 1 ≤ Real.log x := by linarith
-  have hAlgebraMapNeZero : 0 < Real.log x := by linarith
+  have argumentInProof_405 : 0 < Real.log x := by linarith
   have hLogIdentity_3 : (0.6931471803 : ℝ) < Real.log 2 := Real.log_two_gt_d9
   have hLogEqLogNonneg_9 : Real.log 2 < 0.6931471808 := Real.log_two_lt_d9
   have hLogEqLogPos_9 : 0 < Real.log 2 := by linarith
@@ -114,7 +114,7 @@ theorem sideBound_11 : ∀ (C cp ϑ A₁ a : ℝ) (c : ℕ), ∃ sideBound_14 : 
   have hLogEqLogNonneg_12 : 0 ≤ Real.log Y := Real.log_nonneg hHahnSeriesIdentity
   have hLogBound_41 : Real.log Y ≤ B * Real.log x := hW.hLogBound_5
   have hbasisInl : 0 ≤ B * Real.log x := hLogEqLogNonneg_12.trans hLogBound_41
-  have hB : 0 ≤ B := (mul_nonneg_iff_of_pos_right hAlgebraMapNeZero).mp hbasisInl
+  have hB : 0 ≤ B := (mul_nonneg_iff_of_pos_right argumentInProof_405).mp hbasisInl
   have hLogEqLogNonneg_78 : 0 ≤ Real.log (h * T) := Real.log_nonneg hMulEqOneLeMulOfOneLeOfOneLe
   have hDepIdentity_12 : (1 : ℝ) ≤ padicIntDistinct := by exact_mod_cast algebraMapInProof_149
   have hLogIdentity_118 : Real.log (h * T) ≤ B * Real.log x := by
@@ -135,7 +135,7 @@ theorem sideBound_11 : ∀ (C cp ϑ A₁ a : ℝ) (c : ℕ), ∃ sideBound_14 : 
     ring
   have hLogEqMulNonneg_22 : 0 ≤ (c : ℝ) * (B * Real.log x) := mul_nonneg (Nat.cast_nonneg _) hbasisInl
   have hLogIdentity_275 : 0 ≤ 2 * C * (2 * A₁ + 2) * Real.log x :=
-    mul_nonneg (mul_nonneg (by linarith) (by linarith)) hAlgebraMapNeZero.le
+    mul_nonneg (mul_nonneg (by linarith) (by linarith)) argumentInProof_405.le
   have hSideEqBy_6 : (ofNatCond C : ℝ) * n + 7 * n ≤ side := by
     have := hc4Impl
     rw [add_mul] at this
@@ -162,8 +162,8 @@ theorem sideBound_11 : ∀ (C cp ϑ A₁ a : ℝ) (c : ℕ), ∃ sideBound_14 : 
     have e1 : Real.log C ≤ |Real.log C| * Real.log x := by
       rw [abs_of_nonneg (Real.log_nonneg hcomapImpl)]
       exact le_mul_of_one_le_right (Real.log_nonneg hcomapImpl) hl1Impl
-    have e2 : A₁ * Real.log x ≤ |A₁| * Real.log x := mul_le_mul_of_nonneg_right (le_abs_self _) hAlgebraMapNeZero.le
-    have e3Impl : B * Real.log x ≤ |B| * Real.log x := mul_le_mul_of_nonneg_right (le_abs_self _) hAlgebraMapNeZero.le
+    have e2 : A₁ * Real.log x ≤ |A₁| * Real.log x := mul_le_mul_of_nonneg_right (le_abs_self _) argumentInProof_405.le
+    have e3Impl : B * Real.log x ≤ |B| * Real.log x := mul_le_mul_of_nonneg_right (le_abs_self _) argumentInProof_405.le
     have e4 : (3 + (c : ℝ)) * (B * Real.log x) ≤ (3 + c) * (|B| * Real.log x) :=
       mul_le_mul_of_nonneg_left e3Impl (by positivity)
     have e5 : D * Real.log x = |Real.log C| * Real.log x + |A₁| * Real.log x + (3 + c) * (|B| * Real.log x) := by
@@ -181,7 +181,7 @@ theorem sideBound_11 : ∀ (C cp ϑ A₁ a : ℝ) (c : ℕ), ∃ sideBound_14 : 
     linarith
   have hLogEqBy_119 : D * Real.log x ≤ Real.log x ^ 3 * (Real.log 2 / 2) := by
     calc D * Real.log x ≤ Real.log x ^ 2 * (Real.log 2 / 2) * Real.log x :=
-          mul_le_mul_of_nonneg_right hLogEqBy_161 hAlgebraMapNeZero.le
+          mul_le_mul_of_nonneg_right hLogEqBy_161 argumentInProof_405.le
       _ = Real.log x ^ 3 * (Real.log 2 / 2) := by ring
   have hM : n * (Real.log C + A₁ * Real.log x) + (3 * n + c) * (B * Real.log x) ≤ e₁ * Real.log 2 := by
     have hCBound_2 : (c : ℝ) * (B * Real.log x) * 1 ≤ c * (B * Real.log x) * n :=
@@ -197,7 +197,7 @@ theorem sideBound_11 : ∀ (C cp ϑ A₁ a : ℝ) (c : ℕ), ∃ sideBound_14 : 
     linarith
   have hLogIdentity_296 : 0 ≤ (n : ℝ) * (Real.log C + A₁ * Real.log x) :=
     mul_nonneg (Nat.cast_nonneg _)
-      (add_nonneg (Real.log_nonneg hcomapImpl) (mul_nonneg (by linarith) hAlgebraMapNeZero.le))
+      (add_nonneg (Real.log_nonneg hcomapImpl) (mul_nonneg (by linarith) argumentInProof_405.le))
   have hLogEqMulNonneg_37 : 0 ≤ 3 * (n : ℝ) * (B * Real.log x) := mul_nonneg (by positivity) hbasisInl
   have hYBound : Y ^ (3 * n) * (h * T) ^ c ≤ 2 ^ e₁ := by
     rw [powEqExp_2]
@@ -257,7 +257,7 @@ theorem sideBound_11 : ∀ (C cp ϑ A₁ a : ℝ) (c : ℕ), ∃ sideBound_14 : 
       _ ≤ (2 ^ ⌈Real.logb 2 C⌉₊) ^ n := pow_le_pow_left₀ (by linarith) hExpSymNonneg n
       _ = 2 ^ (⌈Real.logb 2 C⌉₊ * n) := (pow_mul _ _ _).symm
   have hκ : (κ : ℝ) ≤ 2 * x ^ (2 * A₁) := by
-    rw [W.hPowIdentity, zilberPinkHeightsIdentity]
+    rw [W.hPowIdentity, kappa]
     have hz : (x ^ (-A₁))⁻¹ ^ 2 = x ^ (2 * A₁) := by
       rw [Real.rpow_neg hx0.le, inv_inv, ← Real.rpow_natCast, ← Real.rpow_mul hx0.le]
       congr 1

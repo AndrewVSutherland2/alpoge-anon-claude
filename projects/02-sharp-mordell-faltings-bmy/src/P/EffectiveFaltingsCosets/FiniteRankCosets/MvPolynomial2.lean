@@ -1,6 +1,6 @@
 module
 public import P.EffectiveFaltingsCosets.FiniteRankCosets.MvPolynomialHomogeneousCondition
-public import P.EffectiveFaltingsCosets.FiniteRankCosets.RelativeInequalityAtMemO
+public import P.EffectiveFaltingsCosets.FiniteRankCosets.TorusExtensionIntegralChartCoords
 public import P.EffectiveFaltingsCosets.FiniteRankCosets.ExistsValuationSubringAlgebraMap
 
 @[expose] public section
@@ -21,17 +21,17 @@ theorem aMemO_3 {L : Type} [Field L] (O : ValuationSubring L) {a : L} {n : ℕ} 
 theorem hMembership_5 {T : MvPolynomialGroupMapIdDualNumberData ρ} (hΛ : ∀ b, ω.Λ b = ∅ ↔ T.CommGroupTopologicalSpaceOpenData b) {L : Type} [Field L] [Algebra k L]
     {O : ValuationSubring L} {G : ω.GroupLaw} (e : T.Pt L ≃+ G.Point L) (he : ∀ P x, (e P).SrcCompatAevalIffTgtData x ↔ T.SrcCompatAevalIffTgtData P x)
     {H : AddSubgroup (G.Point L)} (hH : ∀ P x, P.SrcCompatAevalIffTgtData x → (P ∈ H ↔ IntegralAtImpl ω.Λ O x)) {Q : T.Pt L}
-    {j : Fin (r + 1)} {z : Fin (r + 1) → L} (hj : T.CommGroupTopologicalSpaceOpenData j) (hz : T.RelativeInequalityAt Q j z) (hO : ∀ l, z l ∈ O) :
+    {j : Fin (r + 1)} {z : Fin (r + 1) → L} (hj : T.CommGroupTopologicalSpaceOpenData j) (hz : T.HasChartCoords Q j z) (hO : ∀ l, z l ∈ O) :
     e Q ∈ H := by
-  have h1 : z j = 1 := (T.relativeInequalityAtIff hz).1
+  have h1 : z j = 1 := (T.eq_one_and_aeval_eq_zero hz).1
   have hOneNeZeroIdentity : (e Q).SrcCompatAevalIffTgtData z := (he Q z).2 ⟨j, by rw [h1]; exact one_ne_zero, by rwa [h1, inv_one, one_smul]⟩
   exact (hH _ _ hOneNeZeroIdentity).2 ⟨j, (hΛ j).2 hj, by rw [h1]; exact one_ne_zero, fun l => by rw [h1, div_one]; exact hO l⟩
 
-theorem relativeInequalityAtMemO_3 {T : MvPolynomialGroupMapIdDualNumberData ρ} (hΛ : ∀ b, ω.Λ b = ∅ ↔ T.CommGroupTopologicalSpaceOpenData b) {L : Type} [Field L]
+theorem exists_hasChartCoords_mem_of_mem {T : MvPolynomialGroupMapIdDualNumberData ρ} (hΛ : ∀ b, ω.Λ b = ∅ ↔ T.CommGroupTopologicalSpaceOpenData b) {L : Type} [Field L]
     [Algebra k L] {O : ValuationSubring L} {G : ω.GroupLaw} (e : T.Pt L ≃+ G.Point L)
     (he : ∀ P x, (e P).SrcCompatAevalIffTgtData x ↔ T.SrcCompatAevalIffTgtData P x) {H : AddSubgroup (G.Point L)}
     (hH : ∀ P x, P.SrcCompatAevalIffTgtData x → (P ∈ H ↔ IntegralAtImpl ω.Λ O x)) {Q : T.Pt L} (hQ : e Q ∈ H) :
-    ∃ o y, T.RelativeInequalityAt Q o y ∧ ∀ l, y l ∈ O := by
+    ∃ o y, T.HasChartCoords Q o y ∧ ∀ l, y l ∈ O := by
   obtain ⟨w, hw⟩ : ∃ w, (e Q).SrcCompatAevalIffTgtData w := ⟨(e Q).1.rep, (e Q).1.rep_nonzero, (e Q).1.mk_rep⟩
   obtain ⟨o, ho, hwo, hwO⟩ := (hH _ _ hw).1 hQ
   obtain ⟨j, hwjImpl, hat⟩ := (he Q w).1 hw
@@ -50,7 +50,7 @@ theorem mvPolynomialInProof_503 : MvPolynomialHomogeneousCondition_2 := by
   classical
   obtain ⟨T₁, h₁⟩ := mvPolynomialInProof_306 k r' ι' ρ' hLamBound_4 ω G
   obtain ⟨T₂, h₂⟩ := ofMulIdentity hT X T' φ hφ
-  obtain ⟨T₃, h₃⟩ := relativeInequalityAtMemO_2 X T' φ hφ
+  obtain ⟨T₃, h₃⟩ := exists_finset_hasChartCoords_mem_of_units X T' φ hφ
   obtain ⟨filterEmb, h₄⟩ := existsValuationSubringAlgebraMap_5 X T' φ hφ
   refine ⟨T₁ ∪ T₂ ∪ T₃ ∪ filterEmb, fun L _ _ O hO n P x y hn hx hy hny => ?_⟩
   obtain ⟨H, hH⟩ := h₁ L O fun c hc => hO c (by simp [hc])
@@ -65,7 +65,7 @@ theorem mvPolynomialInProof_503 : MvPolynomialHomogeneousCondition_2 := by
       rw [hsum, add_sub_cancel_left]
     rw [ofMul_pow, map_nsmul, map_nsmul, map_nsmul, ht, nsmul_sub]
     exact H.sub_mem ((hH _ _ hy).2 hny) (H.nsmul_mem hQ n)
-  obtain ⟨o, y', hy', hByIdentity_24⟩ := relativeInequalityAtMemO_3 hΛ e he hH hnuImpl
+  obtain ⟨o, y', hy', hByIdentity_24⟩ := exists_hasChartCoords_mem_of_mem hΛ e he hH hnuImpl
   have hunit : ∀ i, (u i : L) ∈ O ∧ (u i : L)⁻¹ ∈ O := fun i => by
     obtain ⟨h1, h2⟩ := h₄ L O (fun c hc => hO c (by simp [hc])) (u ^ n) o y' hy' hByIdentity_24 i
     simp only [Pi.pow_apply, Units.val_pow_eq_pow_val, ← inv_pow] at h1 h2

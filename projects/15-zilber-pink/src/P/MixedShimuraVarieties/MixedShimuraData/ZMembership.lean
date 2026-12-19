@@ -46,9 +46,9 @@ theorem zMembership_4 (subInProof_11 : AddSubgroupMatrixCondition_2) {g r M k : 
       fun o => o.elim (u (Φ v) / Θ (Φ v) c₀ ^ k) (U.x v) := fun v m s s0 => funext fun o => by
     rcases o with _ | _ | c <;> simp [ψ, powBoundInProof, elimCard_2, SiegelModularVarieties.F.totalDegreeEqAeval, mul_pow, Finset.prod_mul_distrib, mul_div_mul_left, s0]
   have p2 : ∀ v ∈ U.Ω, ∀ w : _ → ℂ, w c₀ ≠ 0 → (∀ c, U.x v (some c) = w c / w c₀) → w = (w c₀ / Θ (Φ v) c₀) • Θ (Φ v) :=
-    fun v m w finsuppStrictBound e => funext fun c => by
+    fun v m w argumentInProof_399 e => funext fun c => by
       have := e c
-      simp only [powBoundInProof, elimCard_2, Option.elim, SiegelModularVarieties.F.totalDegreeEqAeval, eq_div_iff finsuppStrictBound] at this
+      simp only [powBoundInProof, elimCard_2, Option.elim, SiegelModularVarieties.F.totalDegreeEqAeval, eq_div_iff argumentInProof_399] at this
       rw [← this, Pi.smul_apply, smul_eq_mul]
       ring
   obtain ⟨P, zc⟩ := oneBound (let ⟨v, i, e⟩ := idealIdentity.im.1.ge m; ⟨v, oneMemPow.ge ⟨i, e.symm.subst (motive := (· ∈ _)) evalIdentity_4⟩⟩)

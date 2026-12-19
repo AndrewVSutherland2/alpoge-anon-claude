@@ -151,7 +151,7 @@ private lemma coeffLeNatDegree (c : γ → F) {g : ℕ} {q : MvPolynomial (γ �
   have hS2 : (S : ℝ) ≤ 2 ^ g := by exact_mod_cast hq.2
   have hmul := mulHeightLeTotalWeight ((subst c q).coeff α) (fun k => c k ^ g) S
     (fun v => maxLeSupport v c hq hq0Impl α) (fun v hvImpl => maxBound_24 v hvImpl c hq.1 α)
-  have differentiableOnEqExp : logHeight₁ ((subst c q).coeff α) ≤
+  have argumentInProof_397 : logHeight₁ ((subst c q).coeff α) ≤
       totalWeight F * Real.log S + g * ∑ k, logHeight₁ (c k) := by
     rw [logHeight₁_eq_log_mulHeight₁]
     refine (Real.log_le_log (mulHeight₁_pos _) hmul).trans_eq ?_
@@ -170,7 +170,7 @@ private lemma coeffLeNatDegree (c : γ → F) {g : ℕ} {q : MvPolynomial (γ �
       _ = g * Real.log 2 := Real.log_pow _ _
       _ ≤ g * 1 := mul_le_mul_of_nonneg_left h2 (Nat.cast_nonneg _)
       _ = g := mul_one _
-  rw [totalWeight_eq_finrank] at differentiableOnEqExp
+  rw [totalWeight_eq_finrank] at argumentInProof_397
   have hd : (0 : ℝ) < Module.finrank ℚ F := by exact_mod_cast Module.finrank_pos
   have hL : 0 ≤ ∑ k, logHeight₁ (c k) := Finset.sum_nonneg fun k _ => zero_le_logHeight₁ _
   have hsum : ∑ k, ht (c k) = (∑ k, logHeight₁ (c k)) / Module.finrank ℚ F := by

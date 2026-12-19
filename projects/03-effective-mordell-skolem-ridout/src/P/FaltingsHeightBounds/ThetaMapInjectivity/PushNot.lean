@@ -47,7 +47,7 @@ private lemma mvPolynomialEqAeval_35 {g M : ℕ}
       (p.1.2 • fun c => expInProof_2 M p.2.1.1 p.2.2 c)) P :=
   rfl
 
-private def matrixSiegel_10 (g j l : ℕ) :
+private def weightedExtension (g j l : ℕ) :
     ({τ : Matrix (Fin g) (Fin g) ℂ // SiegelImpl τ} × (Fin g → ℂ) → ℂ) →ₗ[ℂ] (MatrixSiegelCarrier g → ℂ) where
   toFun f p := p.1.1 ^ j * p.1.2 ^ l * f p.2
   map_add' f f' := by funext p; simp [mul_add]
@@ -71,19 +71,19 @@ private lemma rankLeCardinal_2 (hB : MvPolynomialIsWeightedHomogeneous) (g M : �
     have h2 := congrArg (mvPolynomialInProof_899 g M) hab
     rw [hP, hP] at h2
     exact Subtype.ext (Subtype.ext h2)
-  have evalEqNatDegree : ∀ i : s, matrixSiegel_10 g j l
+  have evalEqNatDegree : ∀ i : s, weightedExtension g j l
       (fun p => aeval (elimInProof_35 M p.1.1 p.2) (P i)) =
         ((i : mvPolynomialInProof_166 g M (j, l)) : _) := by
     intro i
     rw [← hP i]
     funext p
-    simp only [matrixSiegel_10, LinearMap.coe_mk, AddHom.coe_mk, mvPolynomialEqAeval_35, elimInProof_35]
+    simp only [weightedExtension, LinearMap.coe_mk, AddHom.coe_mk, mvPolynomialEqAeval_35, elimInProof_35]
     rw [aevalIdentity_485
       ((mem_weightedHomogeneousSubmodule _ _ _ _).mp (hMvPolynomialIdentity_4 i))]
   have hLinearIndependent_3 : LinearIndependent ℂ
       (fun i : s => fun p : {τ : Matrix (Fin g) (Fin g) ℂ // SiegelImpl τ} × (Fin g → ℂ) =>
         aeval (elimInProof_35 M p.1.1 p.2) (P i)) := by
-    apply LinearIndependent.of_comp (matrixSiegel_10 g j l)
+    apply LinearIndependent.of_comp (weightedExtension g j l)
     have := hs.map' (mvPolynomialInProof_166 g M (j, l)).subtype (Submodule.ker_subtype _)
     convert this using 1
     funext i

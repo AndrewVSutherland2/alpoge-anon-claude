@@ -21,7 +21,7 @@ structure FlatVleftIntegralUltrafilterData (F : Flat) (I : Finset BinaryIndex) (
   aevalIdentityIdentity_6 : ∀ p S, (Φ p).g S = F.g fun v : S => inlInr_8 E p.2 p.1 v
   le : ∀ p {X : MoveCarrier E → Type} [∀ v, Fintype (X v)] (T : (∀ v, X v) → ℚ), Integral T → T ≠ 0 →
     (Φ p).val T ≤ F.val (labelledTensor T (inlInr_8 E p.2 p.1))
-  bdd : ∀ {ρ κ : Type} [Fintype ρ] [DecidableEq ρ] [Fintype κ] (s : FilteredColumnSystem BinaryIndex ρ κ), s.IsAdmissible (LocalImpl I E) →
+  bdd : ∀ {ρ κ : Type} [Fintype ρ] [DecidableEq ρ] [Fintype κ] (s : FilteredColumnSystem BinaryIndex ρ κ), s.IsAdmissible (IsStepFiltration I E) →
     ∃ K : ℝ, ∀ᶠ p in filterInProof_2, |cardSSup (Φ p) s I p.2 p.1| ≤ K
 
 open Classical in
@@ -33,7 +33,7 @@ def FlatVleftIntegralUltrafilterData.q {F : Flat} {I : Finset BinaryIndex} {E : 
   else 0
 
 theorem FlatVleftIntegralUltrafilterData.tendstoGtUltrafilter {F : Flat} {I : Finset BinaryIndex} {E : Finset ℝ} (Φ : FlatVleftIntegralUltrafilterData F I E) {ρ κ : Type} [Fintype ρ]
-    [DecidableEq ρ] [Fintype κ] {s : FilteredColumnSystem BinaryIndex ρ κ} (hs : s.IsAdmissible (LocalImpl I E)) :
+    [DecidableEq ρ] [Fintype κ] {s : FilteredColumnSystem BinaryIndex ρ κ} (hs : s.IsAdmissible (IsStepFiltration I E)) :
     Tendsto (fun p => cardSSup (Φ.Φ p) s I p.2 p.1) ultrafilterInProof (𝓝 (Φ.q s)) := by
   obtain ⟨K, hK⟩ := Φ.bdd s hs
   have hmem : ∀ᶠ p in (ultrafilterInProof : Filter (ℕ × ℕ)), cardSSup (Φ.Φ p) s I p.2 p.1 ∈ Set.Icc (-K) K :=
@@ -49,48 +49,48 @@ variable (I : Finset BinaryIndex) (E : Finset ℝ) (f : ColumnFunctional BinaryI
 
 def MatrixIsAdmissibleCondition : Prop := ∀ {ρ κ ρ' κ' : Type} [Fintype ρ] [DecidableEq ρ] [Fintype κ] [Fintype ρ'] [DecidableEq ρ']
   [Fintype κ'] (s : FilteredColumnSystem BinaryIndex ρ κ) (s' : FilteredColumnSystem BinaryIndex ρ' κ') (p : Matrix ρ' ρ ℤ) (p' : Matrix ρ ρ' ℤ)
-  (q : Matrix κ κ' ℤ), s.IsAdmissible (LocalImpl I E) → s'.IsAdmissible (LocalImpl I E) → p * p' = 1 → p' * p = 1 → s'.v = p * s.v * q →
+  (q : Matrix κ κ' ℤ), s.IsAdmissible (IsStepFiltration I E) → s'.IsAdmissible (IsStepFiltration I E) → p * p' = 1 → p' * p = 1 → s'.v = p * s.v * q →
   (∀ i i', q i i' ≠ 0 → s.x i = s'.x i' ∧ s'.β i' ≤ s.β i) → f s' ≤ f s
 
 def MatrixIsAdmissibleCondition_2 : Prop := ∀ {ρ κ ρ' κ' : Type} [Fintype ρ] [DecidableEq ρ] [Fintype κ] [Fintype ρ'] [DecidableEq ρ']
-  [Fintype κ'] (s : FilteredColumnSystem BinaryIndex ρ κ) (u : Matrix ρ κ' ℤ) (s' : FilteredColumnSystem BinaryIndex ρ' κ'), s.IsAdmissible (LocalImpl I E) →
-  s'.IsAdmissible (LocalImpl I E) → (s.blockUpperTriangular u s').IsAdmissible (LocalImpl I E) → f (s.directSum s') ≤ f (s.blockUpperTriangular u s')
+  [Fintype κ'] (s : FilteredColumnSystem BinaryIndex ρ κ) (u : Matrix ρ κ' ℤ) (s' : FilteredColumnSystem BinaryIndex ρ' κ'), s.IsAdmissible (IsStepFiltration I E) →
+  s'.IsAdmissible (IsStepFiltration I E) → (s.blockUpperTriangular u s').IsAdmissible (IsStepFiltration I E) → f (s.directSum s') ≤ f (s.blockUpperTriangular u s')
 
 def IsAdmissibleLocalCondition_5 (ℓ : ℕ) : Prop := ∀ {ρ κ : Type} [Fintype ρ] [DecidableEq ρ] [Fintype κ] [DecidableEq κ]
-  (s : FilteredColumnSystem BinaryIndex ρ κ) (i : κ), s.IsAdmissible (LocalImpl I E) → (s.scaleAndShiftColumn i ℓ 1).IsAdmissible (LocalImpl I E) → f (s.scaleAndShiftColumn i ℓ 1) = f s
+  (s : FilteredColumnSystem BinaryIndex ρ κ) (i : κ), s.IsAdmissible (IsStepFiltration I E) → (s.scaleAndShiftColumn i ℓ 1).IsAdmissible (IsStepFiltration I E) → f (s.scaleAndShiftColumn i ℓ 1) = f s
 
 def EquivPermCondition_6 : Prop := ∀ {ρ κ ρ' κ' : Type} [Fintype ρ] [DecidableEq ρ] [Fintype κ] [Fintype ρ'] [DecidableEq ρ']
-  [Fintype κ'] (s : FilteredColumnSystem BinaryIndex ρ κ) (s' : FilteredColumnSystem BinaryIndex ρ' κ') (g : Equiv.Perm (SampleSpace BinaryIndex)), s.IsAdmissible (LocalImpl I E) →
-  s'.IsAdmissible (LocalImpl I E) → Renaming g I → f ((s.mapLabels (PartitionPath.move g)).directSum s') = f (s.directSum s')
+  [Fintype κ'] (s : FilteredColumnSystem BinaryIndex ρ κ) (s' : FilteredColumnSystem BinaryIndex ρ' κ') (g : Equiv.Perm (SampleSpace BinaryIndex)), s.IsAdmissible (IsStepFiltration I E) →
+  s'.IsAdmissible (IsStepFiltration I E) → Renaming g I → f ((s.mapLabels (PartitionPath.move g)).directSum s') = f (s.directSum s')
 
 def IsAdmissibleLocalCondition_8 : Prop := ∀ {ρ κ ρ' κ' : Type} [Fintype ρ] [DecidableEq ρ] [Fintype κ] [Fintype ρ'] [DecidableEq ρ']
   [Fintype κ'] (s : FilteredColumnSystem BinaryIndex ρ κ) (s' : FilteredColumnSystem BinaryIndex ρ' κ') (I₁ I₂ : Finset BinaryIndex) (x' : PartitionPath BinaryIndex),
-  s.IsAdmissible (LocalImpl I E) → s'.IsAdmissible (LocalImpl I E) → s.IsSupportedOn I₁ → LocalImpl I E x' → x'.IsFiltrationOn I₂ → Disjoint I₁ I₂ →
+  s.IsAdmissible (IsStepFiltration I E) → s'.IsAdmissible (IsStepFiltration I E) → s.IsSupportedOn I₁ → IsStepFiltration I E x' → x'.IsFiltrationOn I₂ → Disjoint I₁ I₂ →
   I₁ ⊆ I → I₂ ⊆ I → f ((s.mapLabels fun x => x.add x').directSum s') = f (s.directSum s')
 
 def IsAdmissibleLocalCondition_7 : Prop := ∀ {ρ κ ρ' κ' : Type} [Fintype ρ] [DecidableEq ρ] [Fintype κ] [Fintype ρ'] [DecidableEq ρ']
-  [Fintype κ'] (s : FilteredColumnSystem BinaryIndex ρ κ) (s' : FilteredColumnSystem BinaryIndex ρ' κ') (c : ℝ), s.IsAdmissible (LocalImpl I E) → s'.IsAdmissible (LocalImpl I E) →
+  [Fintype κ'] (s : FilteredColumnSystem BinaryIndex ρ κ) (s' : FilteredColumnSystem BinaryIndex ρ' κ') (c : ℝ), s.IsAdmissible (IsStepFiltration I E) → s'.IsAdmissible (IsStepFiltration I E) →
   f ((s.withShifts fun i => s.β i + c).directSum s') = f (s.directSum s') + Fintype.card ρ * c
 
 def IsAdmissibleLocalCondition_3 : Prop := ∀ {ρ κ ρ' κ' : Type} [Fintype ρ] [DecidableEq ρ] [Fintype κ] [Fintype ρ'] [DecidableEq ρ']
-  [Fintype κ'] (s : FilteredColumnSystem BinaryIndex ρ κ) (s' : FilteredColumnSystem BinaryIndex ρ' κ'), s.IsAdmissible (LocalImpl I E) → s'.IsAdmissible (LocalImpl I E) →
+  [Fintype κ'] (s : FilteredColumnSystem BinaryIndex ρ κ) (s' : FilteredColumnSystem BinaryIndex ρ' κ'), s.IsAdmissible (IsStepFiltration I E) → s'.IsAdmissible (IsStepFiltration I E) →
   f (s.directSum s') ≤ f s + f s'
 
 def IsAdmissibleLocalCondition_4 : Prop := ∀ {ρ κ : Type} [Fintype ρ] [DecidableEq ρ] [Fintype κ] (s : FilteredColumnSystem BinaryIndex ρ κ),
-  s.IsAdmissible (LocalImpl I E) → f (s.directSum s) = 2 * f s
+  s.IsAdmissible (IsStepFiltration I E) → f (s.directSum s) = 2 * f s
 
 def IsAdmissibleLocalCondition : Prop := ∀ {ρ κ ρ' κ' : Type} [Fintype ρ] [DecidableEq ρ] [Fintype κ] [Fintype ρ'] [DecidableEq ρ']
-  [Fintype κ'] (s : FilteredColumnSystem BinaryIndex ρ κ) (s' : FilteredColumnSystem BinaryIndex ρ' κ'), s.IsAdmissible (LocalImpl I E) → s'.IsAdmissible (LocalImpl I E) →
+  [Fintype κ'] (s : FilteredColumnSystem BinaryIndex ρ κ) (s' : FilteredColumnSystem BinaryIndex ρ' κ'), s.IsAdmissible (IsStepFiltration I E) → s'.IsAdmissible (IsStepFiltration I E) →
   f (s.directSum s') = f s + f s'
 
 def LocalWittVectorCondition : Prop := ∀ {ρ : Type} [Fintype ρ] [DecidableEq ρ] (x : ρ → PartitionPath BinaryIndex) (β : ρ → ℝ),
-  (∀ j, LocalImpl I E (x j)) → f (FilteredColumnSystem.identitySystem x β) = ∑ j, β j
+  (∀ j, IsStepFiltration I E (x j)) → f (FilteredColumnSystem.identitySystem x β) = ∑ j, β j
 
 def IsAdmissibleLocalCondition_6 (J : ColumnFunctional BinaryIndex) : Prop := ∀ {ρ κ : Type} [Fintype ρ] [DecidableEq ρ] [Fintype κ] (s : FilteredColumnSystem BinaryIndex ρ κ),
-  s.IsAdmissible (LocalImpl I E) → f s ≤ J s
+  s.IsAdmissible (IsStepFiltration I E) → f s ≤ J s
 
 def IsAdmissibleLocalCondition_2 (J : ColumnFunctional BinaryIndex) (P : Finset ℕ) (Δ : ℕ → ColumnFunctional BinaryIndex) : Prop :=
-  ∀ {ρ κ : Type} [Fintype ρ] [DecidableEq ρ] [Fintype κ] (s : FilteredColumnSystem BinaryIndex ρ κ), s.IsAdmissible (LocalImpl I E) →
+  ∀ {ρ κ : Type} [Fintype ρ] [DecidableEq ρ] [Fintype κ] (s : FilteredColumnSystem BinaryIndex ρ κ), s.IsAdmissible (IsStepFiltration I E) →
     ∀ ε > 0, ∃ sh w, IsShiftSubgradient J s sh ∧ IsRowAllocation s.v sh w ∧
       ∑ ℓ ∈ P, Real.log ℓ * (J s - Δ ℓ s) ≤ logWeightPlusEntropy s.v w + ε
 

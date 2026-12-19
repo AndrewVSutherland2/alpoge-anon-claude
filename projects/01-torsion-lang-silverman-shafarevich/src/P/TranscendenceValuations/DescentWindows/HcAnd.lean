@@ -21,7 +21,7 @@ theorem hcAnd : CharZeroExceptionalCondition := fun F τ _ _ t a k n ⟨H, h0, b
   have e : φ H = (optionEquivLeft ℤ τ H).map (aeval t).toRingHom := RingHom.congr_fun (f := φ.toRingHom)
     (g := (Polynomial.mapRingHom (aeval t).toRingHom).comp (optionEquivLeft ℤ τ).toAlgHom.toRingHom)
       (ringHom_ext' (Subsingleton.elim _ _) fun i => by cases i <;> simp [φ]) H
-  obtain ⟨q1Impl, q2Impl⟩ := (fromBlocksIdentity τ τ k k 0 0).2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 H b
+  obtain ⟨q1Impl, q2Impl⟩ := (boundedPolynomialClosure τ τ k k 0 0).2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 H b
   have q0 : φ H ≠ 0 := fun o => n ⟨_, Polynomial.leadingCoeff_ne_zero.2 ((map_ne_zero_iff _ (optionEquivLeft ℤ τ).injective).2 h0), q2Impl _,
     (Polynomial.coeff_map (aeval t).toRingHom _).symm.trans (by rw [← e, o, Polynomial.coeff_zero])⟩
   have it : ∀ j, φ ((pderiv none)^[j] H) = Polynomial.derivative^[j] (φ H) ∧ Bounded (2 ^ j * k) ((pderiv none)^[j] H) := fun j => by
@@ -29,7 +29,7 @@ theorem hcAnd : CharZeroExceptionalCondition := fun F τ _ _ t a k n ⟨H, h0, b
     | zero => exact ⟨rfl, by simpa using b⟩
     | succ j p =>
       rw [Function.iterate_succ_apply', Function.iterate_succ_apply', d, p.1, pow_succ', mul_assoc]
-      exact ⟨rfl, (fromBlocksIdentity _ τ _ k _ 0).2.2.2.2.2.2.2.2.1 p.2 _⟩
+      exact ⟨rfl, (boundedPolynomialClosure _ τ _ k _ 0).2.2.2.2.2.2.2.2.1 p.2 _⟩
   have x : ∃ j ≤ k, aeval (fun o : Option τ => o.elim a t) ((pderiv none)^[j] H) ≠ 0 := by_contra fun o => by
     have := (Polynomial.lt_rootMultiplicity_iff_isRoot_iterate_derivative (n := k) (t := a) q0).2 fun j l =>
       (it j).1 ▸ (v _).trans (by_contra fun r => o ⟨j, l, r⟩)
@@ -39,7 +39,7 @@ theorem hcAnd : CharZeroExceptionalCondition := fun F τ _ _ t a k n ⟨H, h0, b
   obtain ⟨j, r⟩ := Nat.exists_eq_succ_of_ne_zero (n := Nat.find x) fun o => (o ▸ Nat.find_spec x).2 z
   obtain ⟨s1, s2⟩ := r ▸ Nat.find_spec x
   rw [Function.iterate_succ_apply'] at s2
-  exact ⟨_, (fromBlocksIdentity _ τ _ _ _ 0).1 (Nat.mul_le_mul_right k (Nat.pow_le_pow_right two_pos (j.le_succ.trans s1))) (it j).2,
+  exact ⟨_, (boundedPolynomialClosure _ τ _ _ _ 0).1 (Nat.mul_le_mul_right k (Nat.pow_le_pow_right two_pos (j.le_succ.trans s1))) (it j).2,
     by_contra fun o => Nat.find_min x (r ▸ j.lt_succ_self) ⟨j.le_succ.trans s1, o⟩, s2⟩
 
 end EffectiveElimination.B.LtRootMultiplicityIffIsRootIterateTheory

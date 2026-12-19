@@ -104,14 +104,14 @@ theorem neron (hG : NumberFieldHeightOneSpectrum_53) (hS : ValuationSubringPolyn
     obtain ⟨d', -, -, hv'⟩ := hEqInProof_36 Q hQ
     exact ⟨P.coeff d / Q.coeff d', by rw [map_div₀, map_div₀, map_div₀, hvImpl, hv']⟩
   obtain ⟨π, hπ⟩ := w.valuation_exists_uniformizer L
-  have hValueNeZero : π ≠ 0 := by
+  have argumentInProof_428 : π ≠ 0 := by
     rintro rfl
     exact WithZero.exp_ne_zero (hπ.symm.trans (map_zero _))
   have hDvdNegIdentity : w.valuation L π < 1 := by
     rw [hπ, ← WithZero.exp_zero, WithZero.exp_lt_exp]; norm_num
   set endRatFunc : F := algebraMap L F π with hIdealIdentity_10
   have hAlgebraMapIdentity_219 : algebraMap F K endRatFunc = algebraMap L K π := (IsScalarTower.algebraMap_apply L F K π).symm
-  have hMapNeZeroDistinct_10 : endRatFunc ≠ 0 := (map_ne_zero _).2 hValueNeZero
+  have hMapNeZeroDistinct_10 : endRatFunc ≠ 0 := (map_ne_zero _).2 argumentInProof_428
   have hValuationEqZeroLtIff_4 : O.valuation (algebraMap F K endRatFunc) < 1 := by rw [hAlgebraMapIdentity_219]; exact (hlt π).2 hDvdNegIdentity
   have hValuationDistinct_11 : O.valuation (algebraMap F K endRatFunc) ≠ 0 := by
     rw [Valuation.ne_zero_iff]; exact (map_ne_zero _).2 hMapNeZeroDistinct_10
@@ -128,7 +128,7 @@ theorem neron (hG : NumberFieldHeightOneSpectrum_53) (hS : ValuationSubringPolyn
     exact xLeWithZero ((Valuation.ne_zero_iff _).2 hc0) hw
   have hrk : ∀ x : K, x ≠ 0 → ∃ m : ℕ, O.valuation (algebraMap F K endRatFunc) ^ m ≤ O.valuation x := by
     intro x hx
-    obtain ⟨k, hk⟩ := (hrank π hValueNeZero hDvdNegIdentity).1 x⁻¹
+    obtain ⟨k, hk⟩ := (hrank π argumentInProof_428 hDvdNegIdentity).1 x⁻¹
     refine ⟨k, ?_⟩
     have h := (O.valuation_le_one_iff _).2 hk
     have hx0 : 0 < O.valuation x := by rw [zero_lt_iff, Valuation.ne_zero_iff]; exact hx

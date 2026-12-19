@@ -11,7 +11,7 @@ open PureShimura PureShimura.PadicFrobenius PureShimura.PowerSeriesExpansions Pu
 open Module (finrank)
 
 open NumberField Height IntermediateField in
-theorem constantZeroNumberField_2 (r : ℕ) : valuationLePow (fun h : SpecialClosureComplexity.IntermediateFieldFiniteDimensional_8 => h r) (r + 2) := fun k x B f constantZeroImpl h => by
+theorem constantZeroNumberField_2 (r : ℕ) : valuationLePow (fun h : SpecialClosureComplexity.IntermediateFieldFiniteDimensional_8 => h r) (r + 2) := fun k x B f argumentInProof_141 h => by
   have : NumberField k := { to_finiteDimensional := f }
   have a : ∀ i, mulHeight₁ (⟨x i, (h i).1⟩ : k) ≤ Real.exp (finrank ℚ k * B) := fun i => by
     obtain ⟨d, d0, c⟩ := (h i).2
@@ -24,7 +24,7 @@ theorem constantZeroNumberField_2 (r : ℕ) : valuationLePow (fun h : SpecialClo
   have b : ∀ t : ℕ, t ≤ 2 ^ r → t * (finrank ℚ k * B) ≤ (finrank ℚ k + B + 2) ^ (r + 2) := fun t c => by
     rw [pow_add]
     exact mul_le_mul ((show (t : ℝ) ≤ 2 ^ r by exact_mod_cast c).trans (pow_le_pow_left₀ zero_le_two (by linarith) r))
-      (by nlinarith [mul_nonneg D0Impl constantZeroImpl]) (by positivity) (by positivity)
+      (by nlinarith [mul_nonneg D0Impl argumentInProof_141]) (by positivity) (by positivity)
   refine ⟨∏ i, s i, prod_pos fun i _ => Nat.pos_of_ne_zero (s0 i), ?_, fun i => ⟨?_, fun σ => ?_⟩⟩
   · rw [Nat.cast_prod, Real.log_prod fun i _ => Nat.cast_ne_zero.2 (s0 i)]
     refine (sum_le_card_nsmul _ _ _ fun i _ => (Real.log_le_iff_le_exp (Nat.cast_pos.2 (Nat.pos_of_ne_zero (s0 i)))).2
@@ -42,8 +42,8 @@ theorem addGt_90 (n : ℕ) : valuationLePow (fun h : FiniteDimensionalNumberFiel
   obtain ⟨s, s0, s1, s2⟩ := constantZeroNumberField_2 n k b X fd (by linarith) fun i => ⟨(hb i).1, (hb i).2.imp fun d e => ⟨e.1, by
     rintro _ (rfl | rfl)
     exacts [e.2.1, e.2.2]⟩⟩
-  obtain ⟨r, existsNumberFieldFinrank, tendstoGtAtTop, r1, r2, addBound⟩ := LieSubtypeCondition.subStrictBound (fun L _ _ => existsCountableFinBasis) k b s fd hX (fun i => (hb i).1) s0 s1 s2
-  exact ⟨r, existsNumberFieldFinrank, tendstoGtAtTop, r1, r2, fun p v => addBound p v.ν v.σ v.sumLeMul v.hp.1 (v.hp.2.trans_lt (inv_lt_one_of_one_lt₀ (Nat.one_lt_cast.2 v.hp.1.one_lt)))
+  obtain ⟨r, argumentInProof_468, tendstoGtAtTop, r1, r2, addBound⟩ := LieSubtypeCondition.subStrictBound (fun L _ _ => existsCountableFinBasis) k b s fd hX (fun i => (hb i).1) s0 s1 s2
+  exact ⟨r, argumentInProof_468, tendstoGtAtTop, r1, r2, fun p v => addBound p v.ν v.σ v.sumLeMul v.hp.1 (v.hp.2.trans_lt (inv_lt_one_of_one_lt₀ (Nat.one_lt_cast.2 v.hp.1.one_lt)))
     fun a => (v.fr a).2⟩
 
 theorem powGt_59 (d J : ℕ) : valuationLePow (fun h : MatrixConditionSubringCondition => h d J) ((2 * d + 2 * (J + 1) ^ d + 6) * ((J + 1) ^ d + 1)) := fun X τ φ P a b e g i j => by
@@ -72,7 +72,7 @@ theorem powGt_59 (d J : ℕ) : valuationLePow (fun h : MatrixConditionSubringCon
   exact fun ν l => u (Nat.mul_le_mul_left _ (Nat.succ_le_succ (c ν l))) (all ν l)
 
 section
-variable {σ : Type} [Fintype σ] {R n a : ℕ} {P Q : MvPolynomial σ ℚ} (b : ContainsSpecialLinearImpl R) (c : Fintype.card σ ≤ R)
+variable {σ : Type} [Fintype σ] {R n a : ℕ} {P Q : MvPolynomial σ ℚ} (b : IsLarge R) (c : Fintype.card σ ≤ R)
 include b
 omit [Fintype σ] in
 theorem linearMapAddApply (h : matrixInProof_9 (finrankEqSubmodule^[a] R) P) (k : matrixInProof_9 (finrankEqSubmodule^[a] R) Q) : matrixInProof_9 (finrankEqSubmodule^[4 + a] R) (P + Q) := by
@@ -84,7 +84,7 @@ theorem forallFinTwoSignIdentityMap (h : matrixInProof_9 (finrankEqSubmodule^[a]
 theorem matrixInProof_857 {ι : Type} [Fintype ι] (l : Fintype.card ι ≤ R) {f g : ι → MvPolynomial σ ℚ} (h : ∀ i, matrixInProof_9 (finrankEqSubmodule^[a] R) (f i))
     (k : ∀ i, matrixInProof_9 (finrankEqSubmodule^[a] R) (g i)) : matrixInProof_9 (finrankEqSubmodule^[4 + (8 + a)] R) (∑ i, f i * g i) := by
   rw [Function.iterate_add_apply]; exact matrixMonomial (l.trans (xLePow_2 _ R)) fun i _ => forallFinTwoSignIdentityMap b c (h i) (k i)
-theorem matrixGtMvPolynomial_4 {l r : ℕ} (H : SubgroupZModCondition.SingleSubmoduleSpanCoprimeData n l) (s : MatrixDerivationCondition H.L R) (z : Fin r → σ) (w : List (Fin n × Fin r)) (i j : Fin n) :
+theorem matrixGtMvPolynomial_4 {l r : ℕ} (H : SubgroupZModCondition.SingleSubmoduleSpanCoprimeData n l) (s : Small H.L R) (z : Fin r → σ) (w : List (Fin n × Fin r)) (i j : Fin n) :
     matrixInProof_9 (finrankEqSubmodule^[12 * w.length + 28] R) (derivMemW H w (fun r => MvPolynomial.X (R := ℚ) (z r)) i j) := by
   have o := K.P.starIdentity b (k := 1)
   have n1 := (Fintype.card_fin n).trans_le s.1
@@ -110,7 +110,7 @@ theorem matrixGtMvPolynomial_4 {l r : ℕ} (H : SubgroupZModCondition.SingleSubm
 end
 
 open MvPolynomial in
-theorem isRegularIff (sl : NumberFieldCardCondition_11) (ι n : Type) [Fintype ι] [Fintype n] {R : ℕ} (b : ContainsSpecialLinearImpl R) (c : Fintype.card ((ι × n × n) ⊕ n) ≤ R)
+theorem isRegularIff (sl : NumberFieldCardCondition_11) (ι n : Type) [Fintype ι] [Fintype n] {R : ℕ} (b : IsLarge R) (c : Fintype.card ((ι × n × n) ⊕ n) ≤ R)
     (k : IntermediateField ℚ ℂ) (E : ℝ) (L : ι → Matrix n n ℂ) [FiniteDimensional ℚ k] (e : 2 ≤ E) (h : ∀ l i j, addSubgroupInProof_12 E.exp (L l i j))
     (g : ∀ σ : ℂ ≃+* ℂ, (∀ a ∈ k, σ a = a) → ∀ z, (∀ l, L l *ᵥ z = 0) → ∀ l, L l *ᵥ (σ ∘ z) = 0) :
     ∃ M : Matrix n n ℂ, (∀ i j, M i j ∈ k ∧ addSubgroupInProof_12 (E ^ A 3 (A 1 R)).exp (M i j)) ∧ (∀ l, L l * M = 0) ∧ ∀ z, (∀ l, L l *ᵥ z = 0) → M *ᵥ z = z := by
@@ -149,7 +149,7 @@ theorem isRegularIff (sl : NumberFieldCardCondition_11) (ι n : Type) [Fintype �
       u _ _ (fun l => by rw [mulVec_mulVec, m, zero_mulVec]) a fun i m => by simp [mulVec, dotProduct, v3 _ i m]⟩
   simp [v3 j i m, apply_ite σ]
 
-theorem evalGtBound (sl : NumberFieldCardCondition_11) (s : submoduleInProof_7) {R₀ : ℕ} (b₀ : ContainsSpecialLinearImpl R₀) (smImpl : MatrixDerivationCondition s.H.L R₀) : ∃ c ≤ A 15 R₀, ∃ r ≤ A 9 R₀, evalGt_3 (fun h : NumberFieldValuationSubringCondition => h s) c r := by
+theorem evalGtBound (sl : NumberFieldCardCondition_11) (s : submoduleInProof_7) {R₀ : ℕ} (b₀ : IsLarge R₀) (smImpl : Small s.H.L R₀) : ∃ c ≤ A 15 R₀, ∃ r ≤ A 9 R₀, evalGt_3 (fun h : NumberFieldValuationSubringCondition => h s) c r := by
   classical
   obtain ⟨c₀, c0, -, submoduleInProof_59⟩ := (subalgebraInProof_2.localResolutionDataNeZero ⟨(ack_mono_right 6).iterate 9, fun _ => le_rfl⟩).subgroupInProof_55 _ _ s.H s.hH.1 R₀ b₀ smImpl
   obtain ⟨c₁, -, pderivGt⟩ := PureShimura.ChevalleyGroups.genSubmodule _ _ s.H s.hH.1
@@ -159,7 +159,7 @@ theorem evalGtBound (sl : NumberFieldCardCondition_11) (s : submoduleInProof_7) 
   have traceEnd := containsSpecialLinear_6 reindexFromBlocks 1
   have hDepthEqBy := smImpl.1.trans (rBound_3 9 R₀)
   have tb : A 9 R₀ * A 9 R₀ * (A 9 R₀ * A 9 R₀) ≤ A 1 (A 9 R₀) := (mulLeMax (mulLeMax le_rfl le_rfl) (mulLeMax le_rfl le_rfl)).trans (powBoundUnfold (k := 2) reindexFromBlocks)
-  have subgroupZMod_6 : MatrixDerivationCondition s.H.L (A 1 (A 9 R₀)) := ⟨hDepthEqBy.trans (rBound_3 _ _), fun i j k => (smImpl.2 i j k).trans (Nat.cast_le.2 ((rBound_3 9 _).trans (rBound_3 1 _)))⟩
+  have subgroupZMod_6 : Small s.H.L (A 1 (A 9 R₀)) := ⟨hDepthEqBy.trans (rBound_3 _ _), fun i j k => (smImpl.2 i j k).trans (Nat.cast_le.2 ((rBound_3 9 _).trans (rBound_3 1 _)))⟩
   have a1 : A 3 (A 1 (A 1 (A 9 R₀))) * A 3 (A 1 (A 1 (A 9 R₀))) ≤ A 15 R₀ :=
     ((mulLeMax le_rfl le_rfl).trans (powBoundUnfold (k := 1) (containsSpecialLinear_6 (containsSpecialLinear_6 traceEnd 1) 3))).trans_eq (by simp only [addIdentity_4])
   refine ⟨_, a1, c₀, c0, fun k X L Λ q m fd hX hL g f e => ?_⟩
@@ -167,7 +167,7 @@ theorem evalGtBound (sl : NumberFieldCardCondition_11) (s : submoduleInProof_7) 
   change c₀ ≤ A 9 R₀ at c0
   generalize A 9 R₀ = S at *
   have t1 : 4 * (S * S) ≤ A 1 S ∧ 99 * S ≤ S * S ∧ s.s.N * s.s.N ≤ S * S ∧ 99 ≤ S := by
-    unfold ContainsSpecialLinearImpl at reindexFromBlocks
+    unfold IsLarge at reindexFromBlocks
     exact ⟨le_trans (Nat.mul_le_mul_right _ (by nlinarith)) tb, Nat.mul_le_mul_right _ (by omega), Nat.mul_le_mul hDepthEqBy hDepthEqBy, by omega⟩
   clear tb
   generalize A 1 S = T' at *
@@ -185,22 +185,22 @@ theorem evalGtBound (sl : NumberFieldCardCondition_11) (s : submoduleInProof_7) 
   obtain ⟨w, z, rfl⟩ := comapDistinct u' (v1.trans_le u1)
   rw [v3, List.map_map] at u4
   rw [List.length_map] at v1
-  have finsuppStrictBound : ∀ p ∈ w, s.H.wt p.1 ≠ 0 := fun p k => v2 _ (List.mem_map_of_mem k)
-  have existsCastSubmatrix : ∀ a, a ∈ continuousLinearMapProj_3 s Λ ↔ a ∈ Submodule.pi {i | s.H.wt i ∉ Λ} fun _ => (⊥ : Submodule ℂ ℂ) := fun a =>
+  have argumentInProof_399 : ∀ p ∈ w, s.H.wt p.1 ≠ 0 := fun p k => v2 _ (List.mem_map_of_mem k)
+  have argumentInProof_466 : ∀ a, a ∈ continuousLinearMapProj_3 s Λ ↔ a ∈ Submodule.pi {i | s.H.wt i ∉ Λ} fun _ => (⊥ : Submodule ℂ ℂ) := fun a =>
     forall_congr' fun i => not_imp_comm
   obtain ⟨b, k', k1Impl, k2Impl, k3, k4, k5⟩ := hc w {i | s.H.wt i ∉ Λ} (v1.trans_le u1) (fun q => M q.1 q.2) k _ fd
     (hX.trans (le_self_pow₀ (by linarith) a0.ne')) (fun q => m1 _ _) ⟨z, (subalgebraIffMul _ _ _ _ _ _).2
       ⟨fun i j h => (mul_eq_zero.1 ((diagonal_mul d _ i j).symm.trans ((congrFun₂ u4 i j).symm.trans (f i j h)))).resolve_left (d0 i),
         fun i h j => (mul_eq_zero.1 ((diagonal_mul d _ i j).symm.trans (by
           rw [← mul_assoc, show diagonal d * derivMemW s.H w z = q from u4.symm]
-          exact (existsCastSubmatrix _).1 ((e fun r => M r j).2 fun l => funext fun r => congrFun₂ (prodEqMul l) r j) i h))).resolve_left (d0 i)⟩⟩
+          exact (argumentInProof_466 _).1 ((e fun r => M r j).2 fun l => funext fun r => congrFun₂ (prodEqMul l) r j) i h))).resolve_left (d0 i)⟩⟩
   rw [subalgebraIffMul] at k5
-  have bkImpl : ∀ v, (∀ l, L l *ᵥ v = 0) → derivMemW s.H w b *ᵥ v ∈ continuousLinearMapProj_3 s Λ := fun v h => (existsCastSubmatrix _).2 fun i a => by
+  have bkImpl : ∀ v, (∀ l, L l *ᵥ v = 0) → derivMemW s.H w b *ᵥ v ∈ continuousLinearMapProj_3 s Λ := fun v h => (argumentInProof_466 _).2 fun i a => by
     rw [← maxLeMaxRightMap v h, mulVec_mulVec]
     exact (Submodule.mem_bot ℂ).2 (Finset.sum_eq_zero (s := .univ) fun j _ => mul_eq_zero_of_left (k5.2 i a j) (v j))
   refine ⟨k', b, k1Impl, k2Impl, k3.trans (Nat.mul_le_mul_right _ (Nat.le_mul_self _)),
     fun i => ⟨(k4 i).1, addSubgroupInProof_12.mono (k4 i).2 (Real.exp_le_exp.2 (by
       rw [← pow_mul]; exact pow_le_pow_left₀ (by linarith) (le_add_of_nonneg_left (Nat.cast_nonneg _)) _))⟩,
-    _, prodMemSubmodule _ w finsuppStrictBound _ b fun i => Subring.subset_closure ⟨i, rfl⟩, k5.1, fun v => ⟨fun h => (e v).1 ((existsCastSubmatrix _).2 (wMembership_12 (R.1 q m).1.1
-      (R.1 _ (prodMemSubmodule _ w finsuppStrictBound ⊤ b fun _ => trivial)).1.1 _ (fun v a => (existsCastSubmatrix _).1 (bkImpl v ((e v).1 ((existsCastSubmatrix _).2 a)))) v ((existsCastSubmatrix _).1 h))), bkImpl v⟩⟩
+    _, prodMemSubmodule _ w argumentInProof_399 _ b fun i => Subring.subset_closure ⟨i, rfl⟩, k5.1, fun v => ⟨fun h => (e v).1 ((argumentInProof_466 _).2 (wMembership_12 (R.1 q m).1.1
+      (R.1 _ (prodMemSubmodule _ w argumentInProof_399 ⊤ b fun _ => trivial)).1.1 _ (fun v a => (argumentInProof_466 _).1 (bkImpl v ((e v).1 ((argumentInProof_466 _).2 a)))) v ((argumentInProof_466 _).1 h))), bkImpl v⟩⟩
 end PureShimuraBounds.EffectiveWitnesses.EvalMonomialProdPUnitTheory

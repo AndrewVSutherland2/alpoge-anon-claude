@@ -34,7 +34,7 @@ theorem rangeIffComap (h : AckGtProjectiveData) (hW : ∀ q : ℚ, (q : K) ∈ W
     by_contra n
     rw [map_inv₀, inv_le_one₀ ((Valuation.pos_iff _).2 g.ne)] at b
     exact (g.off j n).elim a.not_gt b.not_gt
-  have isOpenMemTarget : ∀ j y, (Q j).1 y ≤ 1 → (bijectiveKer W (Q j)).valuation (y - algebraMap K L ((Q j).ev y)) < 1 := fun j y l => by
+  have argumentInProof_479 : ∀ j y, (Q j).1 y ≤ 1 → (bijectiveKer W (Q j)).valuation (y - algebraMap K L ((Q j).ev y)) < 1 := fun j y l => by
     have := (Q j).specMapIdentity l
     exact ((hs (Q j)).2 _).2.2.2 ⟨this.le, by simp [((Q j).valuationIff_7 this.le).2 this]⟩
   constructor
@@ -55,7 +55,7 @@ theorem rangeIffComap (h : AckGtProjectiveData) (hW : ∀ q : ℚ, (q : K) ∈ W
       have : U.valuation (y - algebraMap K L ((Q j).ev y)) < 1 := by
         rw [← evalIdentity, map_mul, singleIdentity]
         exact (mul_le_of_le_one_left' ((U.valuation_le_one_iff _).2 (cUImpl b.2))).trans_lt l
-      rw [valuationIff_15 U (cUImpl m), valuationIff_15 _ (hToSubringEqGenBound m), valuationIff_98 U this, valuationIff_98 _ (isOpenMemTarget j y l'), valuationIff_19 differentiableOnIdentity,
+      rw [valuationIff_15 U (cUImpl m), valuationIff_15 _ (hToSubringEqGenBound m), valuationIff_98 U this, valuationIff_98 _ (argumentInProof_479 j y l'), valuationIff_19 differentiableOnIdentity,
         valuationIff_19 mulEqZero_6]
     refine ⟨j, Subring.ext fun x => ?_⟩
     rw [(lw U differentiableOnIdentity).1 _ hφ hUMembership_5, (lw _ mulEqZero_6).1 _ hφ (hToSubringEqGenBound genMembershipMem.1)]
@@ -69,7 +69,7 @@ theorem rangeIffComap (h : AckGtProjectiveData) (hW : ∀ q : ℚ, (q : K) ∈ W
     have φQ := le _ (lo _ subtypeCodRestrict_2)
     have em := on j φQ.1 (le _ ((lw U differentiableOnIdentity).2.2.2.1 _ (lo _ hB) hh)).1
     rw [show c.existsMvPolynomialAeval_2 Q = c.φ - algebraMap K L ((Q j).ev c.φ) by simp [EtaleCoordinates.existsMvPolynomialAeval_2, em]]
-    exact (((lw _ mulEqZero_6).2.2.2.2.2.2.2.1 U differentiableOnIdentity).1 e.symm _ (e ▸ lo _ (sub_mem subtypeCodRestrict_2 (cBImpl _ φQ.2)))).2 (isOpenMemTarget j _ φQ.1)
+    exact (((lw _ mulEqZero_6).2.2.2.2.2.2.2.1 U differentiableOnIdentity).1 e.symm _ (e ▸ lo _ (sub_mem subtypeCodRestrict_2 (cBImpl _ φQ.2)))).2 (argumentInProof_479 j _ φQ.1)
 
 theorem inj (h : AckGtProjectiveData) (hW : ∀ q : ℚ, (q : K) ∈ W) {φ : L} {V : OrderEmbOfFinCondition L W} (hV : isReducedCompleteOrthogonal W φ = {V})
     {s : Set L} (hs : gen W.toSubring s = subringInProof_23 W.toSubring φ) [Algebra R W.toSubring] {E : Type} [Field E]
@@ -97,15 +97,15 @@ theorem inj (h : AckGtProjectiveData) (hW : ∀ q : ℚ, (q : K) ∈ W) {φ : L}
     rw [e.map_eq_zero_iff.1 this, map_zero]
   have hRootIdentity := (map_ne_zero (algebraMap K L)).2 a0
   have lt := (valuationIff_19 V.above a).1 (ha ▸ ht)
-  have artinLSeriesCutOutInWeight_3 := (W.valuation_le_one_iff a).1 lt.le
+  have argumentInProof_172 := (W.valuation_le_one_iff a).1 lt.le
   have : algebraMap K L a⁻¹ * e t ∈ gen W.toSubring s := hs.ge <| (cl _).2
     ⟨mul_mem (genLeSubring (algebraMapMemGen trivial)) ((cl _).1 (hs.le (e t).2)).1, fun V' m => by
       rw [show V' = V by simpa [hV] using m]
       exact (V.V.valuation_le_one_iff _).1 (by rw [map_mul, ha, ← map_mul, map_inv₀, inv_mul_cancel₀ hRootIdentity, map_one])⟩
   obtain ⟨t', ht'⟩ := e.surjective ⟨_, this⟩
-  have : t = (⟨a, artinLSeriesCutOutInWeight_3⟩ : W.toSubring) ⊗ₜ 1 * t' := e.injective (Subtype.ext (by
+  have : t = (⟨a, argumentInProof_172⟩ : W.toSubring) ⊗ₜ 1 * t' := e.injective (Subtype.ext (by
     rw [map_mul, Subring.coe_mul, he, ht']; simp [hRootIdentity]))
-  have tendstoGtAtTop : r ⟨a, artinLSeriesCutOutInWeight_3⟩ = 0 := i.injective (by rw [hi, map_zero, V.aevalAevalEqZero ((V.above a).2 artinLSeriesCutOutInWeight_3), ← ha]; exact ht)
+  have tendstoGtAtTop : r ⟨a, argumentInProof_172⟩ = 0 := i.injective (by rw [hi, map_zero, V.aevalAevalEqZero ((V.above a).2 argumentInProof_172), ← ha]; exact ht)
   rw [this, map_mul, Algebra.TensorProduct.map_tmul, tendstoGtAtTop, zero_tmul, zero_mul]
 
 end BivariateMapAddLtTheory
@@ -154,7 +154,7 @@ theorem finCardBound (h : AckGtProjectiveData) : CharZeroAlgebraicClosureConditi
       rw [residueSubtypeEqPolynomialIdentity]
       exact (((hb' ⟨V, P⟩).2 _).2.1.1 (hUBound b P l (linearIndependentInProof_56 b y.2))).2
     · obtain ⟨β, hβ, e⟩ := g'.cover b
-      obtain ⟨y, m, rfl⟩ := subEqSubmoduleSystem V h hW (rangeIff_2 b) _ (ch b) β (fun c => can b ▸ hβ c) e m₀
+      obtain ⟨y, m, rfl⟩ := exists_integralClosure_lift V h hW (rangeIff_2 b) _ (ch b) β (fun c => can b ▸ hβ c) e m₀
       have : Δ.ring W.toSubring b ≤ ((gen (⊤ : Subring (ResidueField W)) (Set.range (residueSubtype V (le b)))).comap
           (residue V.V)).map V.V.subtype := genBound.2 ⟨fun a m => ⟨V.mvPolynomialIdentity_12 ⟨a, m⟩,
             algebraMapMemGen (a := residue W ⟨a, m⟩) trivial, rfl⟩, fun y m =>

@@ -4,9 +4,9 @@ noncomputable section
 
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms
 
-open Arithmetic.MilnorWood Arithmetic.MilnorWood.GenusImpl
+open Arithmetic.MilnorWood Arithmetic.MilnorWood.PointedCurveNormalForms
 
 private theorem orderIdentity_17 {R : Type} [CommRing R] {μ : Rˣ} {Φ : R⸨X⸩ ≃ₐ[R] R⸨X⸩} (hΦ : CoeffCondition_4 μ Φ)
     {y : R⸨X⸩} (hy : y ≠ 0) :
@@ -258,4 +258,4 @@ theorem rootIffNormalForm : ModelCondition_10 := by
       have hLtInProof_12 : κ ⟨Φ a.1, hxa⟩ = a := Subtype.ext (by simp [κ])
       rw [AlgEquiv.coe_toAlgHom, ← hGenusHcoverAdm ⟨_, hxa⟩, AlgHom.comp_apply, hLtInProof_12]
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms

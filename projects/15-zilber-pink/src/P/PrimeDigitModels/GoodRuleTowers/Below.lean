@@ -50,8 +50,8 @@ theorem matrixEqMin_2 (hp : 7 ≤ p) (hE : IsUniformLocal E) {γ γ' : ℝ → �
 theorem lamEqFinrankIdentity (D : PrimeDigitModel W) (hE : IsUniformLocal E) :
     ∃ hyInProof_2, L2Filtration.IsOpposite (truncEntropySum W n E) hyInProof_2 ∧ ∀ y ∈ IsDenseHjTheory.spanRange_7 D E, L2Filtration.PairingsCancelOnSteps (truncEntropySum W n E) hyInProof_2 y := by
   obtain ⟨B, hB⟩ := hE.existsIndRangeIdentity
-  obtain ⟨topInProof, -, -, comapBound, -⟩ := matrixSpanRange (D := D) hE hB
-  exact ⟨_, topInProof, fun _ ⟨γ, hγ, e⟩ => e ▸ comapBound γ hγ⟩
+  obtain ⟨argumentInProof_516, -, -, comapBound, -⟩ := matrixSpanRange (D := D) hE hB
+  exact ⟨_, argumentInProof_516, fun _ ⟨γ, hγ, e⟩ => e ▸ comapBound γ hγ⟩
 
 omit [W.IsDense] in
 theorem lowMembership {γ : ℝ → ℝ≥0} (h : IsBoundedWeight p γ) (j : ℕ) : low D n γ j E ∈ IsDenseHjTheory.spanRange_7 D E :=
@@ -96,9 +96,9 @@ variable (h : ResidueGeometry.IsAdmissibleWindow p η l) (h' : ResidueGeometry.I
 include h h'
 theorem matrixLeMin (hj : j ≤ n) (hj' : j' ≤ n) (hE : IsUniformLocal E) :
     conePairing ((L.G j).up n E) ((L'.G j').up n E) ≤ (min j j' : ℕ) * weightInner p (windowIndicator η l) (windowIndicator η' l') := by
-  obtain ⟨hyInProof_2, topInProof, comapBound⟩ := lamEqFinrankIdentity D hE
+  obtain ⟨hyInProof_2, argumentInProof_516, comapBound⟩ := lamEqFinrankIdentity D hE
   rw [← matrixEqMin_2 (D := D) h.seven_le hE (indicatorBase_2 η l) (indicatorBase_2 η' l') hj]
-  exact (matrixInProof_107 topInProof (comapBound _ (lowMembership (indicatorBase_2 η l) j))
+  exact (matrixInProof_107 argumentInProof_516 (comapBound _ (lowMembership (indicatorBase_2 η l) j))
     (comapBound _ (lowMembership (indicatorBase_2 η' l') j')) (matrixLow_2 h L hj hE) (matrixLow_2 h' L' hj' hE)).1
 
 theorem mulLeMatrix_9 (sub : window η' l' ⊆ window η l) (hj : j ≤ j') (hj' : j' ≤ n) (hE : IsUniformLocal E) :

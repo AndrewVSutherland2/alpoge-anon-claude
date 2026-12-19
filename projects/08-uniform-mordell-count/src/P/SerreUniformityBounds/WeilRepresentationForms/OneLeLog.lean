@@ -168,10 +168,10 @@ private theorem expIdentity_218 (hp : corollariesInProof_4 ≤ p) :
       (10 : ℝ) ^ 9 ≤ Real.exp (Real.log p / 20) := by
   obtain ⟨hpe, hL⟩ := expIdentity_183 hp
   clear hp
-  have memComplSingletonIff : Real.exp (Real.log p / 20) ^ 20 = p := by
+  have argumentInProof_436 : Real.exp (Real.log p / 20) ^ 20 = p := by
     rw [← Real.exp_nat_mul, show ((20 : ℕ) : ℝ) * (Real.log p / 20) = Real.log p by push_cast; ring]
     exact hpe.symm
-  refine ⟨memComplSingletonIff, ?_, ?_⟩
+  refine ⟨argumentInProof_436, ?_, ?_⟩
   · rw [← Real.exp_nat_mul, show ((10 : ℕ) : ℝ) * (Real.log p / 20) = Real.log p / 2 by push_cast; ring,
       Real.exp_half, ← hpe]
   · have := Real.add_one_le_exp (Real.log p / 20)
@@ -241,7 +241,7 @@ private theorem powBoundInProof_1434 {P y L : ℝ} (hP0 : 0 < P) (hy0 : 0 < y) (
     _ = (9600 / L ^ 10) ^ 2 := by field_simp
 
 private theorem logLePow_92 {P A B L : ℝ} (hP1 : 1 ≤ P) (hL1Impl : 1 ≤ L) (hA0Impl : 0 ≤ A) (hB0 : 0 ≤ B)
-    (hAB : A * B ≤ 100 * L ^ 2 * P) (hLogNonneg : 0 ≤ Real.log A) (differentiableOnEqExp : Real.log A ≤ 3 / 2 * L - 1) :
+    (hAB : A * B ≤ 100 * L ^ 2 * P) (hLogNonneg : 0 ≤ Real.log A) (argumentInProof_397 : Real.log A ≤ 3 / 2 * L - 1) :
     (4 * P * (2 * P ^ 2 / P ^ 9) + (4 * P + 4 * (10 ^ 5 * (1 + A * B / P) * (A * B) * (1 + Real.log A) ^ 2))) / P
       ≤ 17 * 10 ^ 9 * L ^ 6 := by
   have hP0 : 0 < P := by linarith

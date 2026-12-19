@@ -25,7 +25,7 @@ theorem matrixIdentity_736 (K : Type) [Field K] (ι : Type) [Fintype ι] [Decida
 theorem resRed_5 (A : ArithmeticGaussianGeometry) (P : Nat.Primes) {ι : Type} [Fintype ι] [DecidableEq ι] (S S' : A.M.Sub ι) :
     FiniteMassSubmoduleSystem.rank (M := (A.res P).M) (A.red P S ⊔ A.red P S') = (A.pl P).T.localRank (A.realize P S ⊔ A.realize P S') := by
   have h := resRed P (Matrix.fromCols (1 : Matrix ι ι ℤ) (1 : Matrix ι ι ℤ)) (S.directSum S')
-  rw [A.red_directSum, A.realize_directSum, matrixIdentity_736, SubmoduleSystem.Sub.directSumSubmodulesIdentity, SubmoduleSystem.Sub.directSumSubmodulesIdentity,
+  rw [A.red_directSum, A.realize_directSum, matrixIdentity_736, SubmoduleSystem.Sub.directSumIdentity, SubmoduleSystem.Sub.directSumIdentity,
     SubmoduleSystem.Sub.matrixEqS, SubmoduleSystem.Sub.matrixEqS, SubmoduleSystem.Sub.matrixEqS, SubmoduleSystem.Sub.matrixEqS] at h
   exact h
 

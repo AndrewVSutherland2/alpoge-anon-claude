@@ -7,7 +7,7 @@ import P.ClassFieldTheory.IdealLSeries.IdealAbsNorm
 import P.ClassFieldTheory.IdealLSeries.SubmonoidDepEqAsIdeal
 import P.ClassFieldTheory.ArtinReciprocity.NumberFieldIsGaloisCondition
 
-namespace DeductionImpl.InfinitePlaceIsMaximalTheory
+namespace ClassFieldTheory.InfinitePlaceIsMaximalTheory
 
 open NumberField NumberField.InfinitePlace Complex
 
@@ -116,8 +116,8 @@ theorem submonoidDepIdentity (hr : NumberFieldIsGaloisCondition) (hab : ∀ a b 
     (n : ℕ) (hn : ∀ ℓ ∈ T, ¬ ℓ ∣ n) :
     c'.heightOneSpectrumIcc n = ∑ χ ∈ IicPrimeCardCondition.submonoidDep K K', (d χ).heightOneSpectrumIcc n := by
   classical
-  have hK := InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumBound (K := K) n
-  have hL := InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumBound (K := K') n
+  have hK := DedekindZetaLogDeriv.heightOneSpectrumBound (K := K) n
+  have hL := DedekindZetaLogDeriv.heightOneSpectrumBound (K := K') n
   have hR : ∀ χ : Gal(K'/K) →* ℂˣ, (d χ).heightOneSpectrumIcc n = ∑ v ∈ hK.toFinset,
       ∑ k ∈ Finset.Icc 1 n, if Ideal.absNorm v.asIdeal ^ k = n then
         (d χ).toFun v.asIdeal ^ k * (Real.log (Ideal.absNorm v.asIdeal) : ℂ) else 0 := by
@@ -239,4 +239,4 @@ theorem submonoidDepIdentity (hr : NumberFieldIsGaloisCondition) (hab : ∀ a b 
 
 end
 
-end DeductionImpl.InfinitePlaceIsMaximalTheory
+end ClassFieldTheory.InfinitePlaceIsMaximalTheory

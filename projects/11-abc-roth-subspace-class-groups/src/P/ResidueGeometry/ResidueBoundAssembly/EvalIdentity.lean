@@ -23,7 +23,7 @@ private theorem distBound_160 {X : Type} [MetricSpace X] [RadialMetricAction X] 
     _ = α * dist y x := by rw [dist_self, zero_add, RadialMetricAction.distIdentity, Real.coe_toNNReal _ hα.1]
 
 section Tower
-variable {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p} [W.IsDense] {n j : ℕ} {t l η : ℝ} (T : TowerConstantsImpl W n l η) (hj : j < n)
+variable {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p} [W.IsDense] {n j : ℕ} {t l η : ℝ} (T : DigitLevelRules W n l η) (hj : j < n)
   {E₁ E₂ : MixedSampleSpace → ZMod (p ^ n)} (hE : IsUniformLocal (pairVariables E₁ E₂))
 include hj hE
 
@@ -61,7 +61,7 @@ private theorem finsuppMembership (logBound : ParWidthFactorialBoundTestData p n
     rw [div_le_one mvPolynomialInProof]
     have : (3 : ℝ) ≤ ⌈l⌉₊ := by exact_mod_cast k3
     linarith [hw.expBound_4, hw.small]
-  obtain ⟨norm, isOpenMemTarget⟩ := T.toNNRealDist j hj ⌈l⌉₊ (fun v => ((v : ℕ) : ℤ) + 1) σ 1 E₁ E₂ k3
+  obtain ⟨norm, argumentInProof_479⟩ := T.toNNRealDist j hj ⌈l⌉₊ (fun v => ((v : ℕ) : ℤ) + 1) σ 1 E₁ E₂ k3
     (injectiveGtAdd (ZMod p) mvPolynomialIff) hα le_rfl hE
   have h₁ : ∀ v : Fin ⌈l⌉₊, (⌈l⌉₊ * radius (aevalNeIdeal T j E₁ E₂ (((v : ℕ) : ℤ) + 1))) ^ 2 - radius g ^ 2 ≤
       2 * ⌈l⌉₊ * lo η l * (hiEnd η l - lo η l) := by
@@ -70,7 +70,7 @@ private theorem finsuppMembership (logBound : ParWidthFactorialBoundTestData p n
   have h₂ : dist (((⌈l⌉₊ : ℝ≥0) * toNNRealSubmodule_2 η l)⁻¹ • g)
       (T.ValuationMvPolynomialCondition j (1 - 1 / ⌈l⌉₊) (isHomogeneousMemAlgebraMap E₁ E₂ σ) ⊞₂ T.ValuationMvPolynomialCondition j (1 / ⌈l⌉₊) E₂) ≤ η * √(2 * windowMass η) / ⌈l⌉₊ := by
     subst hg
-    exact isOpenMemTarget
+    exact argumentInProof_479
   refine ⟨?_, ?_⟩
   · have := h₁ ⟨0, by omega⟩
     rw [(shiftZModEqvEq T hj hE existsToAlgebraIsIntegral.le _).1] at this
@@ -85,7 +85,7 @@ private theorem finsuppMembership (logBound : ParWidthFactorialBoundTestData p n
     rw [TranscendentalAevalCondition.addIdentity_35, TranscendentalAevalCondition.distEqMul T hj hIccEqDetIdentity hL, sub_sub_cancel]
   have step : dist (T.G (j + 1) E₂) (T.G j E₂) = √(windowMass η) := by
     have := TranscendentalAevalCondition.distEqMul T hj (α := 0) ⟨le_rfl, zero_le_one⟩ monicInProof_35
-    rwa [show T.ValuationMvPolynomialCondition j 0 E₂ = T.G j E₂ by simp [TowerConstantsImpl.ValuationMvPolynomialCondition, toNNRealInProof_10], sub_zero, one_mul, dist_comm] at this
+    rwa [show T.ValuationMvPolynomialCondition j 0 E₂ = T.G j E₂ by simp [DigitLevelRules.ValuationMvPolynomialCondition, toNNRealInProof_10], sub_zero, one_mul, dist_comm] at this
   have d₂ : dist (T.ValuationMvPolynomialCondition j (1 / ⌈l⌉₊) E₂) (T.G j E₂) ≤ 1 / ⌈l⌉₊ * √(windowMass η) :=
     (distBound_160 detIdentity_3 _ _).trans_eq (by rw [step])
   set c : ℝ≥0 := (⌈l⌉₊ : ℝ≥0) * toNNRealSubmodule_2 η l with hc
@@ -129,13 +129,13 @@ end Tower
 
 theorem evalIdentity_9 : PrimeNeZeroCondition := by
   intro p _ _ submoduleInProof_29 n j t η l S E₁ E₂ logBound hj hE
-  have evalEqZero_3 := finsuppMembership S.T hj hE logBound
-  refine ⟨evalEqZero_3, fun σ => ?_⟩
-  obtain ⟨hPar_10, hPar_9, aevalEqAlgebraMap⟩ := evalEqZero_3 σ
+  have argumentInProof_464 := finsuppMembership S.T hj hE logBound
+  refine ⟨argumentInProof_464, fun σ => ?_⟩
+  obtain ⟨hPar_10, hPar_9, argumentInProof_446⟩ := argumentInProof_464 σ
   refine ⟨by rw [(S.coneIdentityMatrixIdentityEq _).2, hPar_10], by rw [(S.coneIdentityMatrixIdentityEq _).1, hPar_9], fun g hg => ?_⟩
   have mvPolynomialIff : ⌈l⌉₊ ≤ p := Nat.ceil_le.2 (by linarith [logBound.par.lp, logBound.par.two_le_l])
-  obtain ⟨factorialBound, isOpenMemTarget⟩ := aevalEqAlgebraMap _ rfl
+  obtain ⟨factorialBound, argumentInProof_479⟩ := argumentInProof_446 _ rfl
   rw [hg, ← S.appIncGt (injectiveGtAdd _ mvPolynomialIff), (S.coneIdentityMatrixIdentityEq _).2, ← S.isometryDistEqEq, S.distIdentity_8]
-  exact ⟨factorialBound, isOpenMemTarget⟩
+  exact ⟨factorialBound, argumentInProof_479⟩
 
 end Arithmetic.E.WidthExponentTheory

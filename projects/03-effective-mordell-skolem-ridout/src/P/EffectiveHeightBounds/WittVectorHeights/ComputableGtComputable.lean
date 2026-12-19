@@ -112,7 +112,7 @@ private lemma logLeLogHeight_10 {c₀ submoduleFrame FP MvPolynomialSubringCondi
       (t : 𝒞.θ → L) (y : 𝒞.η → L') (D : PadicValNatData 𝒞 L L') (n : ℤ) (S : Finset ℕ),
       𝒞.FinrankIntermediateFieldCondition d K a₀ α t y → D.IntermediateFieldAdjoinCondition_7 g t y → D.ExpValuationIdentityCondition C₀ t y →
       (∀ v, logHeight ![(1 : L'), D.valuationIdentity_4 t y v] / finrank ℚ L' ≤ C₀ * (logHeightFinrank t + 1)) →
-      (∀ q ∈ S, q.Prime) → D.PrimeIsDedekindDomainCondition S n t y →
+      (∀ q ∈ S, q.Prime) → D.UnitsIntegralOutside S n t y →
       ∑ q ∈ S, Real.log q ≤ C₀ * (logHeightFinrank t + 1) →
       ∃ subringMvPowerSeries : PadicValNatData 𝒞 L L', subringMvPowerSeries.IntermediateFieldAdjoinCondition_7 g t y ∧ subringMvPowerSeries.PadicValNatAdjoinCondition S (c₀ N) t y ∧
         logHeight ![(1 : L'), subringMvPowerSeries.padicValNatInProof] / finrank ℚ L' ≤ C * (logHeightFinrank t + 1) ∧
@@ -208,7 +208,7 @@ private lemma logLeLogHeight_10 {c₀ submoduleFrame FP MvPolynomialSubringCondi
   obtain ⟨θ', hLogHeight_15, -, hHlocMon_2, hHlocMon_3⟩ := hlocMon L' hdegImpl S'
   rw [hLogIdentity_53] at logHeightInProof_14 hHlocMon_3
   have hu : (fun a => D.s * t a) ≠ 0 := fun h => (mul_ne_zero hDs ht0Impl) (congr_fun h a₀)
-  obtain ⟨l, hAlgebraMapNeZero, hENNRealIdentity_4, hComputable_22, hlh⟩ := evalAeval_8 L hAlgebraMapEqBy_2 (fun a => D.s * t a) hu S'
+  obtain ⟨l, argumentInProof_405, hENNRealIdentity_4, hComputable_22, hlh⟩ := evalAeval_8 L hAlgebraMapEqBy_2 (fun a => D.s * t a) hu S'
   rw [hLogIdentity_53] at hlh
   have hsS : ∀ a, IsIntegral ℤ (l * D.s * t a) := fun a => by
     simpa only [mul_assoc] using hENNRealIdentity_4 a
@@ -219,7 +219,7 @@ private lemma logLeLogHeight_10 {c₀ submoduleFrame FP MvPolynomialSubringCondi
     have := congr_fun h f₀
     simp only [hx, aevalEqAlgebraMap_4, Pi.zero_apply] at this
     exact (mul_eq_zero.mp this).resolve_left
-      (pow_ne_zero _ ((map_ne_zero _).mpr (mul_ne_zero hAlgebraMapNeZero hDs)))
+      (pow_ne_zero _ ((map_ne_zero _).mpr (mul_ne_zero argumentInProof_405 hDs)))
   obtain ⟨σ, algebraMapInProof_146, hIsIntegralIdentity_16, hComputable_20, hEqInvOfMulEqOneLeftIdentity⟩ := hCoeffEqSubtype L' hdegImpl _ hWx S'
   rw [hLogIdentity_53] at hEqInvOfMulEqOneLeftIdentity
   have hω : (fun f => σ * aeval x (𝒞.W f)) ≠ 0 := by
@@ -310,7 +310,7 @@ private lemma logLeLogHeight_10 {c₀ submoduleFrame FP MvPolynomialSubringCondi
     exact h
   have hle : ∀ {c : ℝ}, c ≤ hCommuteIdentity_3 + submoduleResidueField + affineHeightIdeal + CsImpl + CA → c * Λ ≤ C * Λ :=
     fun hc => mul_le_mul_of_nonneg_right (hc.trans hC) hValueNonneg_23
-  refine ⟨⟨θ', θ, l * D.s, σ⁻¹, A⟩, ⟨hLogHeight_15, hSubfieldEqTop, mul_ne_zero hAlgebraMapNeZero hDs, inv_ne_zero algebraMapInProof_146, ?_⟩,
+  refine ⟨⟨θ', θ, l * D.s, σ⁻¹, A⟩, ⟨hLogHeight_15, hSubfieldEqTop, mul_ne_zero argumentInProof_405 hDs, inv_ne_zero algebraMapInProof_146, ?_⟩,
     ⟨⟨θ, rfl, fun q hq => hHlocMon _ (hPrimesIdentity q hq)⟩, ⟨θ', rfl, fun q hq => hHlocMon_2 _ (hPrimesIdentity q hq)⟩,
       fun q hq => ⟨?_, ?_, ?_, ?_⟩⟩, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · change ∑ f, A f * aeval x (𝒞.W f) ^ g = σ⁻¹ ^ g

@@ -7,10 +7,10 @@ open Matrix hiding vec
 open SmoothHypersurfaces SmoothHypersurfaces.Hodge
 namespace ProjectiveVarieties.Hodge
 theorem overSpecMap : CompletionMatrixCondition → SubmonoidModelCondition → AddSubmonoidProjectiveVarieties_2 → AddSubmonoidIsHomogeneousCondition → ElimGtCondition → ProjectiveVarietiesMatrixCondition := by
-  rintro of cardFactorial_24 valuationLtOne_3 polynomialMvPolynomial_3 finsuppAntidiagIffDegree n N d J _ θ ⟨m, Γ, Z, ε, K, hθ⟩ k a b U G evalEqZero_3 s hs
-  have h := fun t ht => hθ (G t) (valuationLtOne_3 n N k d a b J U G evalEqZero_3 t ht)
+  rintro of cardFactorial_24 valuationLtOne_3 polynomialMvPolynomial_3 finsuppAntidiagIffDegree n N d J _ θ ⟨m, Γ, Z, ε, K, hθ⟩ k a b U G argumentInProof_464 s hs
+  have h := fun t ht => hθ (G t) (valuationLtOne_3 n N k d a b J U G argumentInProof_464 t ht)
   have pj : ∀ t ∈ U, AddSubmonoidFormIsHomogeneousData d (G t) (Z (G t)) (ε (G t)) := fun t ht => (h t ht).1
-  obtain ⟨O, overSpec_2, hEvalIdentity_4, Φ, μ', mt, arithmeticOrder_2⟩ := finsuppAntidiagIffDegree n N k d a b J U G (fun t => Z (G t)) (fun t => ε (G t)) evalEqZero_3 pj s hs
+  obtain ⟨O, overSpec_2, hEvalIdentity_4, Φ, μ', mt, arithmeticOrder_2⟩ := finsuppAntidiagIffDegree n N k d a b J U G (fun t => Z (G t)) (fun t => ε (G t)) argumentInProof_464 pj s hs
   obtain ⟨rk, hig⟩ := cardFactorial_24 n (Fin m → ℂ) Γ (Z (G s)) (K (G s)) (E k) O (fun t => Z (G t)) (fun t => K (G t)) Φ μ' ∅ mt
   generalize (K (G s)).finrankLeMinpoly = r at rk
   have ex : ∀ t, ∃ β : Fin r → Completion (K (G t)).S, t ∈ O → ∃ ι : EuclideanSpace ℂ (Fin r × Fin r) →ₗᵢ[ℂ] ProjectiveVarietiesCarrier, (K (G t)).P.OrthonormalCondition β ∧
@@ -24,7 +24,7 @@ theorem overSpecMap : CompletionMatrixCondition → SubmonoidModelCondition → 
   refine ⟨r, O, θ', _, overSpec_2, hi, fun t ht v w => ?_⟩
   obtain ⟨ι, fr, hι⟩ := hβ t ht
   have key : ∀ v, polynomialMvPolynomial d θ G t v = ((√(r : ℝ) : ℝ) : ℂ)⁻¹ • ι (inlIdentity (θ' t v)) := fun v => by
-    obtain ⟨μ, hμ⟩ := (polynomialMvPolynomial_3.2 n N k d a b J U G (fun t => Z (G t)) (fun t => ε (G t)) evalEqZero_3 pj t (hEvalIdentity_4 ht) v).1
+    obtain ⟨μ, hμ⟩ := (polynomialMvPolynomial_3.2 n N k d a b J U G (fun t => Z (G t)) (fun t => ε (G t)) argumentInProof_464 pj t (hEvalIdentity_4 ht) v).1
     have c := (of n _ Γ _ (K (G t)) r (β t) fr _ μ ((rk t ht).2 v) ((polynomialMvPolynomial_3.1 n N d J _ _ _ _ (pj t (hEvalIdentity_4 ht))).2.2 μ hμ).1).2.1 (arithmeticOrder_2 t ht v μ hμ)
     rw [(e t ht v).trans c]
     exact hι _ μ hμ

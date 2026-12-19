@@ -9,7 +9,7 @@ noncomputable section
 namespace PureShimuraBounds.EffectiveWitnesses.idealMvPowerSeries
 open PureShimuraBounds PureShimuraBounds.AckLeAckLtAckRightTheory PureShimura PureShimura.PadicFrobenius PureShimura.PadicFrobenius.B Polynomial IsLocalRing
 
-theorem existsPrimeLoc_2 (R : ℕ) (a : ℂ) (b : ContainsSpecialLinearImpl R) (h : IsAlgebraicSubringCondition R a) : ∃ c ≤ A 9 R, ∀ (p : ℕ) [Fact p.Prime] (e : Loc p)
+theorem existsPrimeLoc_2 (R : ℕ) (a : ℂ) (b : IsLarge R) (h : IsAlgebraicSubringCondition R a) : ∃ c ≤ A 9 R, ∀ (p : ℕ) [Fact p.Prime] (e : Loc p)
     (ι : ℚ_[p] →+* ℂ), c < p → (∀ x, e.v.ν (ι x) = ‖x‖) → e.v.σ a = a → ∃ x, ι x = a ∧ a ∈ e.w.V := by
   have t : 2 ≤ R := le_trans (by norm_num) b
   have r' : ∀ j, 2 ≤ finrankEqSubmodule^[j] R := fun j => t.trans (xLePow_2 j R)

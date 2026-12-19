@@ -5,33 +5,33 @@ set_option autoImplicit false
 namespace SmoothHypersurfaces.EffectiveFormImpl
 open MvPolynomial NumberField IsDedekindDomain
 
-theorem szpiro_3.ackBound (fromBlocksIdentity : SmoothHypersurfacesEffectiveForm) (c : ℕ) {c₁ r b b' P : ℕ} {D : ℝ} (r1 : 1 ≤ r) (D1 : 1 ≤ D) (b0Impl : 0 < b) (hValuePos_42 : 0 < b') (P0 : 0 < P)
+theorem HeightParameterBound.ackBound (argumentInProof_473 : SmoothHypersurfacesEffectiveForm) (c : ℕ) {c₁ r b b' P : ℕ} {D : ℝ} (r1 : 1 ≤ r) (D1 : 1 ≤ D) (b0Impl : 0 < b) (hValuePos_42 : 0 < b') (P0 : 0 < P)
     (h : (b : ℝ) ≤ valuationLePow c₁ r D) (h' : (b' : ℝ) ≤ valuationLePow c₁ r D) : ∃ H : ℝ, 1 ≤ H ∧ valuationLePow c r ((b * b' * P : ℕ) * D) ≤ H ∧
       r * Real.log H ≤ (2 * r) ^ (c + c + (c₁ + c₁) + 4) * (1 + Real.log P + Real.log D) := by
   have colIdentityMemValuationSubring : (1 : ℝ) ≤ P := Nat.one_le_cast.2 P0
   have injectiveNeSubmatrix : 1 ≤ P * D := one_le_mul_of_one_le_of_one_le colIdentityMemValuationSubring D1
-  have ge : ∀ k, P * D ≤ valuationLePow k r (P * D) := fun k => (fromBlocksIdentity k 0 r r 0 _ 0 r1 injectiveNeSubmatrix).1
-  have mu : ∀ k k', valuationLePow k r (P * D) * valuationLePow k' r (P * D) ≤ valuationLePow (k + k' + 1) r (P * D) := fun k k' => (fromBlocksIdentity k k' r r 0 _ 0 r1 injectiveNeSubmatrix).2.2.2.1
-  have m : valuationLePow c₁ r D ≤ valuationLePow c₁ r (P * D) := (fromBlocksIdentity c₁ c₁ r r 0 D _ r1 D1).2.2.1 le_rfl le_rfl (le_mul_of_one_le_left (by linarith) colIdentityMemValuationSubring)
+  have ge : ∀ k, P * D ≤ valuationLePow k r (P * D) := fun k => (argumentInProof_473 k 0 r r 0 _ 0 r1 injectiveNeSubmatrix).1
+  have mu : ∀ k k', valuationLePow k r (P * D) * valuationLePow k' r (P * D) ≤ valuationLePow (k + k' + 1) r (P * D) := fun k k' => (argumentInProof_473 k k' r r 0 _ 0 r1 injectiveNeSubmatrix).2.2.2.1
+  have m : valuationLePow c₁ r D ≤ valuationLePow c₁ r (P * D) := (argumentInProof_473 c₁ c₁ r r 0 D _ r1 D1).2.2.1 le_rfl le_rfl (le_mul_of_one_le_left (by linarith) colIdentityMemValuationSubring)
   have a1 : (b : ℝ) * b' ≤ valuationLePow (c₁ + c₁ + 1) r (P * D) :=
     (mul_le_mul (h.trans m) (h'.trans m) b'.cast_nonneg (b.cast_nonneg.trans (h.trans m))).trans (mu _ _)
   have a2 : ((b * b' * P : ℕ) : ℝ) * D ≤ valuationLePow (c₁ + c₁ + 1 + 0 + 1) r (P * D) := by
     rw [Nat.cast_mul, Nat.cast_mul, mul_assoc]
     exact (mul_le_mul a1 (ge 0) (by linarith) (by linarith [ge (c₁ + c₁ + 1)])).trans (mu _ _)
   have submoduleMatrix : 1 ≤ ((b * b' * P : ℕ) : ℝ) * D := one_le_mul_of_one_le_of_one_le (Nat.one_le_cast.2 (Nat.mul_pos (Nat.mul_pos b0Impl hValuePos_42) P0)) D1
-  refine ⟨valuationLePow (c * (1 + 1) + (c₁ + c₁ + 1 + 0 + 1) + 1) r (P * D), injectiveNeSubmatrix.trans (ge _), ((fromBlocksIdentity c c r r 0 _ _ r1 submoduleMatrix).2.2.1 le_rfl le_rfl a2).trans
-    ((fromBlocksIdentity c _ r r 1 _ 0 r1 injectiveNeSubmatrix).2.2.2.2.2.2.1 (one_mul r).ge).1, (fromBlocksIdentity _ 0 r r 0 _ 0 r1 injectiveNeSubmatrix).2.2.2.2.2.2.2.2.trans_eq ?_⟩
+  refine ⟨valuationLePow (c * (1 + 1) + (c₁ + c₁ + 1 + 0 + 1) + 1) r (P * D), injectiveNeSubmatrix.trans (ge _), ((argumentInProof_473 c c r r 0 _ _ r1 submoduleMatrix).2.2.1 le_rfl le_rfl a2).trans
+    ((argumentInProof_473 c _ r r 1 _ 0 r1 injectiveNeSubmatrix).2.2.2.2.2.2.1 (one_mul r).ge).1, (argumentInProof_473 _ 0 r r 0 _ 0 r1 injectiveNeSubmatrix).2.2.2.2.2.2.2.2.trans_eq ?_⟩
   rw [Real.log_mul (by linarith) (by linarith), ← add_assoc (1 : ℝ), show c * (1 + 1) + (c₁ + c₁ + 1 + 0 + 1) + 1 + 1 = c + c + (c₁ + c₁) + 4 by ring]
 
 theorem szpiro_4 : PrimrecFactorialCondition → SmoothHypersurfacesEffectiveForm → SmoothHypersurfacesCondition → MvPolynomialIsHomogeneousCondition_3 → ValuationSubringMvPolynomial_4 → CharZeroValuationSubringCondition → NumberFieldExpCondition → NumberFieldHeightOneSpectrum_24 → FinrankDiscrCondition → SzpiroImpl := by
   classical
-  intro matrixInProof_23 matrixMeasure el constantCoeffEqAdd gi ilImpl sh ⟨cg, neBotIffMemIff, existsCastSubmatrix⟩ ⟨cm, km, measureInProof_2⟩
+  intro matrixInProof_23 matrixMeasure el constantCoeffEqAdd gi ilImpl sh ⟨cg, neBotIffMemIff, argumentInProof_466⟩ ⟨cm, km, argumentInProof_487⟩
   have ad := fun {f g : ℕ → ℕ} (h : Computable f) (h' : Computable g) => ((matrixInProof_23 f g).2 h h').1
   refine ⟨fun σ => cm σ + cm σ + (cg σ + cg σ) + 4, ad (ad (ad km km) (ad neBotIffMemIff neBotIffMemIff)) (.const 4), fun n d d3 K _ _ S F hF grImpl => ?_⟩
   obtain ⟨e⟩ := el n d
-  have g1 := existsCastSubmatrix (n + d) n (Nat.le_add_right n d)
-  have g2 := existsCastSubmatrix (n + d) 1 (by omega)
-  have hc := measureInProof_2 (n + d) n (Nat.le_add_right n d) d (Nat.le_add_left d n) d3
+  have g1 := argumentInProof_466 (n + d) n (Nat.le_add_right n d)
+  have g2 := argumentInProof_466 (n + d) 1 (by omega)
+  have hc := argumentInProof_487 (n + d) n (Nat.le_add_right n d) d (Nat.le_add_left d n) d3
   obtain ⟨P0, D1, memOfValuationLeOne⟩ := SubgroupEqDivIffTheory.idealEqLog S
   obtain ⟨i1Impl, i2Impl⟩ := ilImpl.2 K
   have d0 : (d : K) ≠ 0 := Nat.cast_ne_zero.2 (by omega)
@@ -63,7 +63,7 @@ theorem szpiro_4 : PrimrecFactorialCondition → SmoothHypersurfacesEffectiveFor
         fun h => (notMem_support_iff.1 h).symm ▸ k.2.2.2.1, l, SubgroupEqDivIffTheory.mvPolynomialIdentity _ nlImpl k.1 k.2.1⟩
   choose a g oneMemPow powBoundInProof using ch
   obtain ⟨s, hs⟩ := SubgroupEqDivIffTheory.submoduleMemSubring K
-  obtain ⟨γ, b, b0Impl, fromBlocksIdentity, hb⟩ := g1 K S₀ g fun v m => (oneMemPow v m).2
+  obtain ⟨γ, b, b0Impl, argumentInProof_473, hb⟩ := g1 K S₀ g fun v m => (oneMemPow v m).2
   obtain ⟨γ', b', hValuePos_42, bl', hb'⟩ := g2 K S₀ (fun v => s (a v)) fun v m => (congrArg s (oneMemPow v m).1).trans (map_one s)
   obtain ⟨α, hα⟩ := hs γ'
   have hG : (C (α : K) * subst γ.val F).IsHomogeneous d := ((constantCoeffEqAdd n K F).2.2.1 _ d hF).C_mul _
@@ -81,7 +81,7 @@ theorem szpiro_4 : PrimrecFactorialCondition → SmoothHypersurfacesEffectiveFor
     refine SubgroupEqDivIffTheory.move constantCoeffEqAdd _ (SubgroupEqDivIffTheory.mvPolynomialIdentity _ (Units.ne_zero _) (mm _ w.1) (SubgroupEqDivIffTheory.addIdentity_21 _ primrecGtUnpair (mm _ w.2))) (fun i j => ⟨mm _ (hb v i j).1, ?_⟩) (powBoundInProof v fun m => i2Impl S v m wittVector)
     rw [mul_inv_rev, inv_inv]
     exact SubgroupEqDivIffTheory.addIdentity_21 _ u1 (mm _ (hb v i j).2)
-  obtain ⟨H, H1, H2, H3Impl⟩ := szpiro_3.ackBound matrixMeasure (cm (n + d)) Module.finrank_pos D1 b0Impl hValuePos_42 P0 fromBlocksIdentity bl'
+  obtain ⟨H, H1, H2, H3Impl⟩ := HeightParameterBound.ackBound matrixMeasure (cm (n + d)) Module.finrank_pos D1 b0Impl hValuePos_42 P0 argumentInProof_473 bl'
   refine ⟨α, γ * h, fun β => ?_⟩
   have y := (sh K _).2.1 H H1 ⟨(hh β).1, fun ι => ((hh β).2 ι).trans H2⟩
   rw [SubgroupEqDivIffTheory.mulIdentity_596, (constantCoeffEqAdd n K F).2.1] at y

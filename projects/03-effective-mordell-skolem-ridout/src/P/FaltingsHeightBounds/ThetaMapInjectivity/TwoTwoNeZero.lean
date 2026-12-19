@@ -1,7 +1,7 @@
 import P.EffectiveAbelianVarieties.ComputableUniformBounds.CoverIdentity
 import P.EffectiveAbelianVarieties.ComputableUniformBounds.FieldIdentity
 import P.FaltingsHeightBounds.ThetaMapInjectivity.LtOfLeOfLtMulLeMulLeft
-import P.FaltingsHeightBounds.ThetaMapInjectivity.ArithmeticAbelianHeightsCondition5
+import P.FaltingsHeightBounds.ThetaMapInjectivity.ExistsCongruentThetaNullNeZeroTwo
 
 noncomputable section
 
@@ -48,7 +48,7 @@ private theorem iffSmulApplySmulEqMul_3 {Ω Ω' : Matrix (Fin g) (Fin g) ℂ} (m
   · exact mul_left_cancel₀ (valueNeZero_415 c) (by rw [e']; ring)
   · rw [e']; ring
 
-theorem twoTwoNeZero : MatrixSiegelCondition_13 := by
+theorem twoTwoNeZero : ThetaMatchAffineTwo := by
   intro g τ τ' hτ hτ' hMvPolynomialEqK
   have h : subringMvPolynomial τ := hτ
   have h' : subringMvPolynomial τ' := hτ'

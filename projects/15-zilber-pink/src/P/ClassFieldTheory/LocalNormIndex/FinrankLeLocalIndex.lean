@@ -3,7 +3,7 @@ import P.ClassFieldTheory.KummerIndexBounds.LocalIndex
 import P.ClassFieldTheory.ArtinReciprocity.InertiaIffRamificationIdx
 import P.ClassFieldTheory.LocalNormIndex.IndexNeZero
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -80,13 +80,13 @@ private theorem surjectiveMultiplicativeZMod (v : IsDedekindDomain.HeightOneSpec
   intro z
   obtain ⟨m, hm⟩ := ZMod.intCast_surjective (Multiplicative.toAdd z)
   obtain ⟨π, hπ⟩ := v.valuation_exists_uniformizer K
-  have hValueNeZero : π ≠ 0 := by
+  have argumentInProof_428 : π ≠ 0 := by
     intro h
     rw [h, map_zero] at hπ
     exact WithZero.zero_ne_coe hπ
-  refine ⟨(Units.mk0 π hValueNeZero) ^ (-m), ?_⟩
+  refine ⟨(Units.mk0 π argumentInProof_428) ^ (-m), ?_⟩
   rw [map_zpow]
-  have h1 : multiplicativeZMod v f (Units.mk0 π hValueNeZero) = Multiplicative.ofAdd ((-1 : ℤ) : ZMod f) := by
+  have h1 : multiplicativeZMod v f (Units.mk0 π argumentInProof_428) = Multiplicative.ofAdd ((-1 : ℤ) : ZMod f) := by
     simp [multiplicativeZMod, hπ, WithZero.log_exp]
   rw [h1, ← ofAdd_zsmul]
   apply Multiplicative.toAdd.injective
@@ -136,7 +136,7 @@ theorem finrankLeLocalIndex (p : Ideal (𝓞 K)) (hp : p.IsMaximal)
     have := Q.2.2
     have : Q.1.IsMaximal := Ideal.IsMaximal.of_liesOver_isMaximal Q.1 p
     rw [Ideal.ramificationIdxIn_eq_ramificationIdx p Q.1 Gal(M/K)]
-    apply (DeductionImpl.IicPrimeCardCondition.inertiaIffRamificationIdx (K := K)).mp
+    apply (ClassFieldTheory.IicPrimeCardCondition.inertiaIffRamificationIdx (K := K)).mp
     by_contra h
     exact hunr ⟨Q.1, inferInstance, Q.2.2.over.symm, h⟩
   have hIdealIdentity_16 := Ideal.ncard_primesOver_mul_ramificationIdxIn_mul_inertiaDegIn p (𝓞 M) Gal(M/K)
@@ -189,13 +189,13 @@ theorem finrankLeLocalIndex (p : Ideal (𝓞 K)) (hp : p.IsMaximal)
         intro h
         rw [h, zero_mul] at hN
         exact sumLeMul hN.symm
-      have differentiableOnEqExp := congrArg WithZero.log hN
-      rw [WithZero.log_mul hny nb] at differentiableOnEqExp
+      have argumentInProof_397 := congrArg WithZero.log hN
+      rw [WithZero.log_mul hny nb] at argumentInProof_397
       have hd : (f : ℤ) ∣ (v.valuation K (Algebra.norm K (y : M))).log := by
         have : (v.valuation K (Algebra.norm K (y : M))).log =
             (v.valuation K (Algebra.norm K (algebraMap (𝓞 M) M a))).log -
             (v.valuation K (Algebra.norm K (algebraMap (𝓞 M) M b))).log := by
-          rw [← differentiableOnEqExp]
+          rw [← argumentInProof_397]
           ring
         rw [this]
         exact dvd_sub uniformPointsSucc dbImpl
@@ -213,4 +213,4 @@ end NormIndex
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

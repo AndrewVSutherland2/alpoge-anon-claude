@@ -3,7 +3,7 @@ import P.CurvesOverFunctionFields.RepartitionDuality.ValuationIdentityDistinct
 
 noncomputable section
 
-namespace Arithmetic.Parshin.DataImpl
+namespace Arithmetic.Parshin.BranchFrames
 
 open Module FunctionFieldCurves IntermediateField SpecialisationHeights UnivFilterCondition Filter DynamicalSetting Val
 open scoped Classical NNReal
@@ -96,4 +96,4 @@ theorem valuationIdentityExistsLe (X : Frame k K) (h : y.oneLeFinrank 0 a) : y.o
   have h4 := y.algebraMapInProof_3 cl.unfoldVAdd ((y.valuationIdentityIff h1).mpr le_rfl) ((cl.placeCondition_2 k K y _).mp h3)
   simpa [h1, h2] using h4
 
-end Arithmetic.Parshin.DataImpl
+end Arithmetic.Parshin.BranchFrames

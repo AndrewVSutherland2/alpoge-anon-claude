@@ -37,7 +37,7 @@ theorem sMemSubmodule_2 {k σ S : Type} [Field k] [CharZero k] [Fintype σ] [Non
   have := Module.Free.of_basis pb.basis
   have := pb.finite
   have := IsNoetherianRing.of_finite (MvPolynomial σ k) S
-  have zilberPinkConjectureEqToL : pb.dim ≤ R := by rwa [← pb.natDegree_minpoly, hq]
+  have argumentInProof_167 : pb.dim ≤ R := by rwa [← pb.natDegree_minpoly, hq]
   obtain ⟨π, hπ⟩ : ∃ π : MvPolynomial (Option σ) k →+* S, ∀ p, π p = (optionEquivLeft k σ p).aeval pb.gen :=
     ⟨(Polynomial.aeval pb.gen).toRingHom.comp (optionEquivLeft k σ).toRingHom, fun _ => rfl⟩
   have valuationLtOne_3 : ∀ p, π ((optionEquivLeft k σ).symm p) = p.aeval pb.gen := fun p => by rw [hπ, AlgEquiv.apply_symm_apply]
@@ -49,7 +49,7 @@ theorem sMemSubmodule_2 {k σ S : Type} [Field k] [CharZero k] [Fintype σ] [Non
   have hBasisIdentity_5 : ∀ g p, p.totalDegree ≤ g → ∀ (j : Fin pb.dim) i, (pb.basis.repr (π p * pb.basis j) i).totalDegree ≤ g + R + (g + R) * R :=
     fun g p l j i => by
       rw [pb.basis_eq_pow, ← pxImpl, ← map_pow, ← map_mul, hπ]
-      exact polynomialIdentity pb (by rwa [hq]) ((totalDegree_mul _ _).trans (add_le_add l ((totalDegree_X_pow _ _).le.trans (j.2.le.trans zilberPinkConjectureEqToL)))) i
+      exact polynomialIdentity pb (by rwa [hq]) ((totalDegree_mul _ _).trans (add_le_add l ((totalDegree_X_pow _ _).le.trans (j.2.le.trans argumentInProof_167)))) i
   have e1 := up (p := q.derivative) ((Polynomial.natDegree_derivative_le q).trans ((Nat.sub_le _ _).trans addBound)) fun i => by
     rw [Polynomial.coeff_derivative, ← Nat.cast_succ, ← map_natCast C]
     exact (totalDegree_mul _ _).trans (by simpa only [totalDegree_C, add_zero] using zMod_4 _)
@@ -61,7 +61,7 @@ theorem sMemSubmodule_2 {k σ S : Type} [Field k] [CharZero k] [Fintype σ] [Non
   obtain ⟨D0Impl, D2⟩ := idealEqLog pb.basis n0
   have D1 := (detLeCard_29 (M := Algebra.leftMulMatrix pb.basis (π e)) (g := 3 * R + 3 * R * R) fun i j => by
     rw [Algebra.leftMulMatrix_eq_repr_mul]
-    exact (hBasisIdentity_5 _ e e1 j i).trans (le_of_eq (by ring))).trans (Nat.mul_le_mul_right _ ((Fintype.card_fin _).le.trans zilberPinkConjectureEqToL))
+    exact (hBasisIdentity_5 _ e e1 j i).trans (le_of_eq (by ring))).trans (Nat.mul_le_mul_right _ ((Fintype.card_fin _).le.trans argumentInProof_167))
   generalize (Algebra.leftMulMatrix pb.basis (π e)).det = D at D0Impl D1 D2
   obtain ⟨τ, ψ, c, finsuppAntidiagIffDegree, hμ⟩ := monicLeTotalDegree D0Impl
   have MatrixIntermediateFieldCondition_2 : C c * D ≠ 0 := fun z => finsuppAntidiagIffDegree.ne_zero (by rw [z, map_zero])
@@ -73,7 +73,7 @@ theorem sMemSubmodule_2 {k σ S : Type} [Field k] [CharZero k] [Fintype σ] [Non
   have G := (subgroupIntegralClosure π (g₀ := R * (3 * R + 3 * R * R) + 2 * R + 1) H injectiveIdentity (q := (optionEquivLeft k σ).symm q) (fun p => by
       rw [← map_dvd_iff (optionEquivLeft k σ), AlgEquiv.apply_symm_apply, hπ, natDegreeBound]) r (by have := up addBound zMod_4; omega) (by omega) (by omega)
     (by rw [Fintype.card_option]; omega)).mono (Function.monotone_iterate_of_id_le (f := mulEqDiagonal h) (fun g => Nat.le_add_left _ _)
-      (Nat.mul_le_mul_left 2 (Nat.mul_le_mul_right _ zilberPinkConjectureEqToL)) _)
+      (Nat.mul_le_mul_left 2 (Nat.mul_le_mul_right _ argumentInProof_167)) _)
   have zeroLeInr : ∀ p, p ∈ comapIffValuation_2 π e (integralClosure S (FractionRing S)).toSubmodule ↔ P (π p) := fun p => by
     rw [hP, div_eq_mul_inv, ← Algebra.smul_def]; rfl
   obtain ⟨p, rfl⟩ := injectiveIdentity s

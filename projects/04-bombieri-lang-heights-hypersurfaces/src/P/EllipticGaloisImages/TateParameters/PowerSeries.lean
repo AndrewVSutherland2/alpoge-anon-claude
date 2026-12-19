@@ -235,12 +235,12 @@ theorem withTopLeCoeff {Ω : Type} [Field Ω] (ν : AddValuation Ω (WithTop ℝ
     exact hMatrixBound)
   set d := E.card - m none with hd
   set h := H.coeff m with hh
-  let finsuppStrictBound : intermediateFieldFrame := ∑ i ∈ Finset.range (h.natDegree + 1),
+  let argumentInProof_399 : intermediateFieldFrame := ∑ i ∈ Finset.range (h.natDegree + 1),
     padicAlgCl_21 (h.coeff i) * x0 ^ (p * (d - i)) * u0 ^ i
-  have hw0 : (finsuppStrictBound : Ω) = (mvPolynomialInProof_178 E fun a => x ^ p * y a).coeff m := by
+  have hw0 : (argumentInProof_399 : Ω) = (mvPolynomialInProof_178 E fun a => x ^ p * y a).coeff m := by
     rw [coeffEqCard_2, hy, MvPolynomial.coeff_map, Polynomial.coe_eval₂RingHom,
       ← hh, ← hd, Polynomial.eval₂_eq_sum_range, Finset.mul_sum]
-    simp only [finsuppStrictBound]
+    simp only [argumentInProof_399]
     push_cast
     refine Finset.sum_congr rfl fun i hi => ?_
     have hidImpl : i ≤ d := le_trans (Nat.lt_succ_iff.1 (Finset.mem_range.1 hi)) (hform m).1
@@ -259,16 +259,16 @@ theorem withTopLeCoeff {Ω : Type} [Field Ω] (ν : AddValuation Ω (WithTop ℝ
       from rfl, h1]
     exact congrArg (fun P : MvPolynomial (Option ι) Ω => P.coeff m)
       (congrArg (mvPolynomialInProof_178 E) (funext fun a => logHeightLeFinrank (S a)))
-  have hmkImpl : Ideal.Quotient.mk I finsuppStrictBound = Ideal.Quotient.mk I ((mvPolynomialInProof_178 E mulKroneckerMul).coeff m) := by
+  have hmkImpl : Ideal.Quotient.mk I argumentInProof_399 = Ideal.Quotient.mk I ((mvPolynomialInProof_178 E mulKroneckerMul).coeff m) := by
     have h1 : Ideal.Quotient.mk I ((mvPolynomialInProof_178 E mulKroneckerMul).coeff m) =
         Φ ((mvPolynomialInProof_178 E S).coeff m) := by
       rw [← MvPolynomial.coeff_map (Ideal.Quotient.mk I), ← MvPolynomial.coeff_map Φ,
         mvPolynomialIdentity_682, mvPolynomialIdentity_682]
       rfl
     rw [h1, (hform m).2]
-    simp only [finsuppStrictBound, map_sum, map_mul, map_pow, hC, hX, hPowerSeriesEqIdeal, hut, ← hh, ← hd]
+    simp only [argumentInProof_399, map_sum, map_mul, map_pow, hC, hX, hPowerSeriesEqIdeal, hut, ← hh, ← hd]
   have hmem := Ideal.Quotient.eq.1 hmkImpl
-  have hfin : ((Λ : ℝ) : WithTop ℝ) ≤ ν (((finsuppStrictBound - (mvPolynomialInProof_178 E mulKroneckerMul).coeff m : intermediateFieldFrame)) : Ω) := hmem
+  have hfin : ((Λ : ℝ) : WithTop ℝ) ≤ ν (((argumentInProof_399 - (mvPolynomialInProof_178 E mulKroneckerMul).coeff m : intermediateFieldFrame)) : Ω) := hmem
   push_cast at hfin
   rw [hw0, hz] at hfin
   exact hfin

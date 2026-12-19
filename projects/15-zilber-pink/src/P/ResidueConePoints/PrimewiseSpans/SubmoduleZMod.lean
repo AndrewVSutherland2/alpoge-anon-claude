@@ -263,14 +263,14 @@ theorem addBound_66 {Γ : Type} (A B C : MixedSampleSpace → Γ) :
 theorem zModLePow_4 {Z : MixedSampleSpace → (α : σ) → ZMod (q α)} (hZImpl : IsUniformLocal Z) {S : ℝ} (hS : 0 ≤ S)
     (hq : ∀ α, Real.log (q α) ≤ S) (hσ : (Fintype.card σ : ℝ) ≤ S) :
     H Z ≤ S ^ 2 ∧ Real.log (Fintype.card ((α : σ) → ZMod (q α))) ≤ S ^ 2 := by
-  have differentiableOnEqExp : Real.log (Fintype.card ((α : σ) → ZMod (q α))) ≤ S ^ 2 := by
+  have argumentInProof_397 : Real.log (Fintype.card ((α : σ) → ZMod (q α))) ≤ S ^ 2 := by
     rw [Fintype.card_pi, Nat.cast_prod, Real.log_prod fun α _ => by simp [ZMod.card, NeZero.ne]]
     calc ∑ α, Real.log ((Fintype.card (ZMod (q α)) : ℕ) : ℝ) ≤ ∑ _α : σ, S :=
           Finset.sum_le_sum fun α _ => by rw [ZMod.card]; exact hq α
       _ = Fintype.card σ * S := by simp [Finset.sum_const, nsmul_eq_mul]
       _ ≤ S * S := mul_le_mul_of_nonneg_right hσ hS
       _ = S ^ 2 := (sq S).symm
-  exact ⟨hZImpl.H ▸ differentiableOnEqExp, differentiableOnEqExp⟩
+  exact ⟨hZImpl.H ▸ argumentInProof_397, argumentInProof_397⟩
 
 end ArithmeticCondition
 end ZeroFreeHalfPlane

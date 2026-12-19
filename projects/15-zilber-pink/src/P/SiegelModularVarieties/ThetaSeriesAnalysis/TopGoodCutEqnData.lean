@@ -10,7 +10,7 @@ open SiegelModularVarieties SiegelZilberPink
 
 theorem schemeSetting : P.ExpSymExpCondition := P.M.nonnegativeUnfold (expSummableAllData ⟨⟩)
 theorem iffSchemeSetting (g M : ℕ) (hM : 0 < M) (T : Finset (toLexInProof g M)) : T ∈ univFilter_2 g M ↔ GaloisOrbitLemmas.CardSubalgebraCondition T :=
-  univFilterIff.trans (SchemeSettingImpl.iffToNatMulIff hM T)
+  univFilterIff.trans (ThetaCharacteristicMaps.iffToNatMulIff hM T)
 theorem subIff_4 : SubringValuationConditionCondition := coefficientNormHselfUnfold_15 cardFactorialCoefficientNorm.2.2.2.2.2.1 MumfordTateBounds.cardMembershipHcomap
 
 structure TopGoodCutEqnData : Prop where

@@ -34,7 +34,7 @@ theorem aevalEqMul {ι F : Type} [Fintype ι] [DecidableEq ι] [Field F] (x v : 
     ∑ l, v l * (aeval x (pderiv l (X k : MvPolynomial ι ℤ)) * c) = v k * c := by
   rw [Finset.sum_eq_single k (fun l _ h => by rw [pderiv_X_of_ne h.symm]; simp) (by simp), pderiv_X_self]; simp
 
-theorem intermediateFieldInProof_86 {E : ℕ → ℕ} (h : Arithmetic.PointsImpl.MvPolynomialCardCondition_8 E) : intermediateFieldInProof_16 := by
+theorem intermediateFieldInProof_86 {E : ℕ → ℕ} (h : Arithmetic.ExplicitTowerBounds.MvPolynomialCardCondition_8 E) : intermediateFieldInProof_16 := by
   intro σ ν _ _ _ _ ρ ε ε0
   classical
   obtain ⟨g, ⟨g1, g2⟩, ⟨continuousLinearMapInProof, subgroupInProof_2⟩, decayLog, liftExistsNatGe⟩ := (((eventually_all.2 fun i => atTopBoundedDegree_2 (ρ i)).and
@@ -85,6 +85,6 @@ theorem intermediateFieldInProof_86 {E : ℕ → ℕ} (h : Arithmetic.PointsImpl
     nlinarith
 
 theorem intermediateFieldInProof_40 : intermediateFieldInProof_16 :=
-  intermediateFieldInProof_86 (Arithmetic.PointsImpl.hcardHv Arithmetic.AllDegreesForm.UniformVojtaSteps.valueNonnegUnfold _ Arithmetic.PointsImpl.towerCondition)
+  intermediateFieldInProof_86 (Arithmetic.ExplicitTowerBounds.hcardHv Arithmetic.AllDegreesForm.UniformVojtaSteps.valueNonnegUnfold _ Arithmetic.ExplicitTowerBounds.towerCondition)
 
 end OptimalSubvarieties.ThetaGaloisOrbits.K

@@ -206,7 +206,7 @@ theorem distEqOne
   set A : Subring ℂ := (v'.integer).map K.subtype with hA
   have isAlgebraicInProof_2 : ∀ {x : ℂ} (hx : x ∈ K), v' ⟨x, hx⟩ ≤ 1 → x ∈ A := fun hx h =>
     Subring.mem_map.2 ⟨⟨_, hx⟩, h, rfl⟩
-  have langSilvermanConjectureArithmetic : ∀ {x : ℂ}, x ∈ A → ∃ h : x ∈ K, v' ⟨x, h⟩ ≤ 1 := by
+  have argumentInProof_151 : ∀ {x : ℂ}, x ∈ A → ∃ h : x ∈ K, v' ⟨x, h⟩ ≤ 1 := by
     intro x hx
     obtain ⟨y, hy, rfl⟩ := Subring.mem_map.1 hx
     exact ⟨y.2, hy⟩
@@ -344,7 +344,7 @@ theorem distEqOne
       obtain ⟨-, h₂, hle, -⟩ := hm differentiableOnIdentity.2 hb
       exact (subGt_8 withTopInProof_5 _ A hcyc hCoeffEqMulPos (zModNeZero_11 γ⁻¹ ha)
         (isAlgebraicInProof_2 h₂ hle)).pow μ₀
-    exact ⟨B, φ, hfunImpl ▸ hexpImpl, fun n => langSilvermanConjectureArithmetic (hφ n)⟩
+    exact ⟨B, φ, hfunImpl ▸ hexpImpl, fun n => argumentInProof_151 (hφ n)⟩
   · intro γ hγ
     obtain ⟨a, ha, hmem⟩ : ∃ a : Fin 2 → ZMod p, a ≠ 0 ∧
         (a, (γ⁻¹.1.map ((↑) : ℤ → ZMod p)).mulVec a) ∈ P := by

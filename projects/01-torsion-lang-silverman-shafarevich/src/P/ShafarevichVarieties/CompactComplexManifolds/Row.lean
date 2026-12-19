@@ -36,19 +36,19 @@ theorem linearIndependentIdentity [FiniteDimensional ℂ V] [FiniteDimensional �
     DifferentiableAt ℂ σ s := by
   choose D c R hD smImpl xs subfieldInProof_10 R1Impl R2Impl SubmoduleEvalCondition using loc
   have cd : ∀ x, ∀ q ∈ D x, ContDiffAt ℝ ∞ (R x) q := fun x q h => (R1Impl x).contDiffAt ((hD x).mem_nhds h)
-  have isOpenMemTarget : ∀ x y, (y, s) ∈ D x → ∀ᶠ t in 𝓝 s, (y, t) ∈ D x := fun x y h =>
+  have argumentInProof_479 : ∀ x y, (y, s) ∈ D x → ∀ᶠ t in 𝓝 s, (y, t) ∈ D x := fun x y h =>
     ((by fun_prop : Continuous fun t : B => (y, t)).tendsto s).eventually ((hD x).eventually_mem h)
   have valuationIff_2 : ∀ x, ∀ᶠ y in 𝓝 (c x x), (y, s) ∈ D x := fun x =>
     ((by fun_prop : Continuous fun y : E n => (y, s)).tendsto _).eventually ((hD x).eventually_mem (subfieldInProof_10 x))
   have aevalDistinct : ∀ x, DifferentiableAt ℂ (fun t => K.ι (σ t) x) s := fun x =>
     ((G.Γ (chartAtInProof (c x) (c x x))).differentiableAt.comp s (R2Impl x _ (subfieldInProof_10 x))).congr_of_eventuallyEq
-      ((isOpenMemTarget x _ (subfieldInProof_10 x)).mono fun t h =>
+      ((argumentInProof_479 x _ (subfieldInProof_10 x)).mono fun t h =>
         (((d2 n V G Z).1 (K.ι (σ t)) x).2 _ (smImpl x) (xs x)).1.trans (congrArg _ (SubmoduleEvalCondition x _ h)))
   have powIdentity_6 : ∀ x v y, (y, s) ∈ D x →
       G.rep (fun z => fderiv ℂ (fun t => K.ι (σ t) z) s v) (c x) y = fderiv ℝ (R x) (y, s) (0, v) := fun x v y h => by
     have h2 : HasFDerivAt (fun t => R x (y, t)) _ s :=
       ((G.Γ (toP (c x) y)).hasFDerivAt.comp s (aevalDistinct ((c x).symm y)).hasFDerivAt).congr_of_eventuallyEq
-        ((isOpenMemTarget x y h).mono fun t m => (SubmoduleEvalCondition x _ m).symm)
+        ((argumentInProof_479 x y h).mono fun t m => (SubmoduleEvalCondition x _ m).symm)
     rw [← zMemRange (cd x _ h) (R2Impl x _ h), h2.fderiv]
     rfl
   choose L hL using fun v => (K.range fun z => fderiv ℂ (fun t => K.ι (σ t) z) s v).2 ((d2 n V G Z).2.1 _ fun x =>

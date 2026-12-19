@@ -127,8 +127,8 @@ theorem mulBoundInProof_257 (g h : ℂ → ℂ) (r ρ : ℝ) (n : ℕ) (w₀ : �
   choose s hs hhs using hptImpl
   have h2 : (2 * Real.pi * I : ℂ) ≠ 0 := by simp [Real.pi_ne_zero, I_ne_zero]
   have hinj : Function.Injective s := by
-    intro k l existsDenCast
-    have e := congrArg h existsDenCast
+    intro k l argumentInProof_398
+    have e := congrArg h argumentInProof_398
     rw [hhs, hhs] at e
     have e' : ((k : ℕ) : ℂ) = ((l : ℕ) : ℂ) := mul_left_cancel₀ h2 (add_left_cancel e)
     exact Fin.ext (by exact_mod_cast e')

@@ -1,5 +1,5 @@
 module
-public import P.FaltingsHeightBounds.ThetaAffineCharts.CoordBlowupChartRing
+public import P.FaltingsHeightBounds.ThetaAffineCharts.ThetaNotIdenticallyZero
 
 @[expose] public section
 
@@ -97,7 +97,7 @@ private lemma iocIdentity_27 (k : ℤ) :
     rw [h1, exp_int_mul_two_pi_mul_I]
     simp
 
-theorem lamBoundAlgebraMap : MatrixSiegelCondition_11 := by
+theorem lamBoundAlgebraMap : ThetaNotIdenticallyZero := by
   intro g M τ hτ c
   by_contra! h
   obtain ⟨a, b⟩ := c

@@ -20,22 +20,22 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMet
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 theorem matrixBound_101 : ∀ infinitePlaceInProof : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
-    ∀ {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] (detEqFromCols : κ → ι) (m q q' : ℕ)
+    ∀ {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] (argumentInProof_458 : κ → ι) (m q q' : ℕ)
       [NeZero q] [NeZero q'] (X : κ → MixedSampleSpace → expIdentity E.w.D q) (Xb : ι → MixedSampleSpace → expIdentity E.w.D q'),
-      E.CardInfinitePlaceCondition infinitePlaceInProof detEqFromCols m q q' X Xb →
+      E.CardInfinitePlaceCondition infinitePlaceInProof argumentInProof_458 m q q' X Xb →
     ∀ (Θ : ι → MeasurableBddAboveCarrier L) (s : ℝ), (∀ b, MeasurableBddAboveCarrier.subringInProof_3 E.g m (Θ b)) → s ≤ E.A → E.g.β ≤ s →
     ∀ (a : MeasurableBddAboveCarrier L) (k₁ : κ), E.MatrixPosCardBitsData m a q →
-      -(E.sc.e * E.sc.T ^ 2) ≤ conePairing (E.ℛ.fractionRingAlgebraMap a q (X k₁)) (boxSum (Finset.univ.filter fun b => b ≠ detEqFromCols k₁) (fun b => E.ℛ.fractionRingAlgebraMap (Θ b) q' (Xb b)) ⊞₂
-          (s / E.A).toNNReal • E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb) := by
+      -(E.sc.e * E.sc.T ^ 2) ≤ conePairing (E.ℛ.fractionRingAlgebraMap a q (X k₁)) (boxSum (Finset.univ.filter fun b => b ≠ argumentInProof_458 k₁) (fun b => E.ℛ.fractionRingAlgebraMap (Θ b) q' (Xb b)) ⊞₂
+          (s / E.A).toNNReal • E.shiftedEntropyFiltration argumentInProof_458 X Xb) := by
   intro infinitePlaceInProof
   refine ⟨infinitePlaceInProof + 1, ?_⟩
-  intro E hE ι κ _ _ _ _ detEqFromCols m q q' _ _ X Xb hF Θ s hdiscInProof_2 hsA _ a k₁ elimSym_2
+  intro E hE ι κ _ _ _ _ argumentInProof_458 m q q' _ _ X Xb hF Θ s hdiscInProof_2 hsA _ a k₁ elimSym_2
   classical
   haveI := E.w.isDense
-  obtain ⟨hU, hfunImpl⟩ := liftInProof_4 E detEqFromCols m q q' X Xb infinitePlaceInProof hF
+  obtain ⟨hU, hfunImpl⟩ := liftInProof_4 E argumentInProof_458 m q q' X Xb infinitePlaceInProof hF
   obtain ⟨_, _, hPullEqCover, _, _, hPowerSeries_11, _, hALeAdd, hHcardHstalk, _, _, _⟩ := hF
-  set k := detEqFromCols k₁ with hk
-  let Ab : MixedSampleSpace → (κ → expIdentity E.w.D q) := fun o j => E.submoduleExpIdentity_10 detEqFromCols X Xb j o
+  set k := argumentInProof_458 k₁ with hk
+  let Ab : MixedSampleSpace → (κ → expIdentity E.w.D q) := fun o j => E.submoduleExpIdentity_10 argumentInProof_458 X Xb j o
   let T : MixedSampleSpace → expIdentity E.w.D q' × (κ → expIdentity E.w.D q) := fun o => (Xb k o, Ab o)
   let T' : MixedSampleSpace → ({b // b ≠ k} → expIdentity E.w.D q') := fun o b => Xb b.1 o
   let e₁ : (ι → expIdentity E.w.D q') × (κ → expIdentity E.w.D q) ≃
@@ -60,7 +60,7 @@ theorem matrixBound_101 : ∀ infinitePlaceInProof : ℕ, ∃ c : ℕ, ∀ E : L
     ⟨elimSym_2.1, elimSym_2.2.1, E.g, E.logBound, E.hMulLeB, hdiscInProof_2 b⟩
   set x := E.ℛ.fractionRingAlgebraMap a q (X k₁) with hx
   set t : ℝ≥0 := (s / E.A).toNNReal with ht
-  set x' := t • E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb with hx'
+  set x' := t • E.shiftedEntropyFiltration argumentInProof_458 X Xb with hx'
   set u' := boxSum (Finset.univ.filter fun b => b ≠ k) (fun b => E.ℛ.fractionRingAlgebraMap (Θ b) q' (Xb b)) with hu'
   have hNormLeT : IsDeterminedBy (X k₁) T := by
     intro ω ω' h
@@ -71,21 +71,21 @@ theorem matrixBound_101 : ∀ infinitePlaceInProof : ℕ, ∃ c : ℕ, ∀ E : L
   have hMulNonneg_2 : IsDeterminedBy Ab T := fun ω ω' h => congrArg Prod.snd h
   have hxF : IsFixedByStabilizer T x := (E.ℛ.fix (X k₁) hEqInProof_37 hALeAdd hUkImpl).mono hNormLeT
   have hxNImpl : IsPolarToInvariants x := E.ℛ.topInProof_2 (X k₁) hEqInProof_37 hALeAdd hUkImpl
-  have analyticAtInProof_74 : E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb = entropyFiltration E.w.W Ab := rfl
+  have analyticAtInProof_74 : E.shiftedEntropyFiltration argumentInProof_458 X Xb = entropyFiltration E.w.W Ab := rfl
   have hValueIdentity_2 : IsFixedByStabilizer T x' := by
-    have h0 : IsFixedByStabilizer T (E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb) := by rw [analyticAtInProof_74]; exact (submoduleMatrix_3 hLocIdentity_28).mono hMulNonneg_2
+    have h0 : IsFixedByStabilizer T (E.shiftedEntropyFiltration argumentInProof_458 X Xb) := by rw [analyticAtInProof_74]; exact (submoduleMatrix_3 hLocIdentity_28).mono hMulNonneg_2
     intro g hg
     rw [hx', smul_comm, h0 g hg]
   have matrixCondition_100 : IsPolarToInvariants x' := by rw [hx', analyticAtInProof_74]; exact (matrixCondition hLocIdentity_28).smul t
   have hSubmoduleMatrixEqBy_6 : IsFixedByStabilizer T' u' := by
-    refine ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.TEqIndepTheory.submoduleMatrixGtSpan E.w _ fun b hb => ?_
+    refine ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.TEqIndepTheory.submoduleMatrixGtSpan E.w _ fun b hb => ?_
     refine (E.ℛ.fix (Xb b) (hExpBound_12 b) hHcardHstalk (hUbImpl b)).mono ?_
     intro ω ω' h
     exact congrFun h ⟨b, (Finset.mem_filter.1 hb).2⟩
   have matrixCondition_95 : IsPolarToInvariants u' :=
-    ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.TEqIndepTheory.matrixConditionSpan E.w _ fun b _ => E.ℛ.topInProof_2 (Xb b) (hExpBound_12 b) hHcardHstalk (hUbImpl b)
+    ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.TEqIndepTheory.matrixConditionSpan E.w _ fun b _ => E.ℛ.topInProof_2 (Xb b) (hExpBound_12 b) hHcardHstalk (hUbImpl b)
   have h0F : IsFixedByStabilizer T' (0 : E.w.W.M.F) := by
-    have h := ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.TEqIndepTheory.submoduleMatrixGtSpan (Z := T') E.w (∅ : Finset ι)
+    have h := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.TEqIndepTheory.submoduleMatrixGtSpan (Z := T') E.w (∅ : Finset ι)
       (u := fun b => E.ℛ.fractionRingAlgebraMap (Θ b) q' (Xb b)) (fun b hb => absurd hb (Finset.notMem_empty b))
     simpa [boxSum] using h
   have hLtOfLeOfLtIdentity_2 : IsPolarToInvariants (0 : E.w.W.M.F) := ArithmeticProofFramework.ResidueGeometry.IndepIsDenseTheory.matrixCondition_3

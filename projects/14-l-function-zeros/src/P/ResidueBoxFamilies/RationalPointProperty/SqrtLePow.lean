@@ -130,13 +130,13 @@ theorem logLeN_10 : sqrtInProof_19 C₀ C ϑ B * Real.log n ≤ n := by
   have h4 : 0 ≤ sqrtInProof_19 C₀ C ϑ B := by
     unfold sqrtInProof_19 sqrtInProof_16; exact mul_nonneg (mul_nonneg (by norm_num) (by linarith)) (by linarith)
   have hn0Impl : (0 : ℝ) ≤ n := H.nStrictBound.le
-  have differentiableOnEqExp : Real.log n ≤ 2 * Real.sqrt n := by
+  have argumentInProof_397 : Real.log n ≤ 2 * Real.sqrt n := by
     have := Real.log_le_rpow_div hn0Impl (by norm_num : (0 : ℝ) < 1 / 2)
     rw [Real.sqrt_eq_rpow]; linarith
   have hs : 2 * sqrtInProof_19 C₀ C ϑ B ≤ Real.sqrt n := by
     refine (le_abs_self _).trans (Real.abs_le_sqrt ?_)
     have := H.hltImpl; nlinarith
-  calc sqrtInProof_19 C₀ C ϑ B * Real.log n ≤ sqrtInProof_19 C₀ C ϑ B * (2 * Real.sqrt n) := mul_le_mul_of_nonneg_left differentiableOnEqExp h4
+  calc sqrtInProof_19 C₀ C ϑ B * Real.log n ≤ sqrtInProof_19 C₀ C ϑ B * (2 * Real.sqrt n) := mul_le_mul_of_nonneg_left argumentInProof_397 h4
     _ = (2 * sqrtInProof_19 C₀ C ϑ B) * Real.sqrt n := by ring
     _ ≤ Real.sqrt n * Real.sqrt n := mul_le_mul_of_nonneg_right hs (Real.sqrt_nonneg _)
     _ = n := Real.mul_self_sqrt hn0Impl
@@ -185,7 +185,7 @@ theorem sqrtBound_4 : 10 * Real.sqrt N * (Real.sqrt ((κ : ℝ) * (n + 1) * n * 
   have hValueNonneg_49 : 0 ≤ Real.log sc.T := Real.log_nonneg H.oneBound_69
   have hK : 10 * (sqrtInProof_16 C₀ C + C + 1) * Real.log sc.T ≤ n := by
     have hp : 0 ≤ 10 * (sqrtInProof_16 C₀ C + C + 1) := by linarith
-    have hAlgebraMapNeZero : 0 ≤ Real.log n := by linarith [H.oneLeLog_28]
+    have argumentInProof_405 : 0 ≤ Real.log n := by linarith [H.oneLeLog_28]
     calc 10 * (sqrtInProof_16 C₀ C + C + 1) * Real.log sc.T ≤ 10 * (sqrtInProof_16 C₀ C + C + 1) * (|B| / ϑ * Real.log n) :=
           mul_le_mul_of_nonneg_left H.logBound_34 hp
       _ ≤ 10 * (sqrtInProof_16 C₀ C + C + 1) * ((|B| / ϑ + 1) * Real.log n) :=
@@ -234,8 +234,8 @@ theorem filterLeDist_2 : Real.sqrt N * (Real.sqrt ((κ : ℝ) * (n + 1) * n * (R
   refine H.sqrtBound_5.trans ?_
   have hC := H.hC
   have h2 : 0 ≤ sqrtInProof_16 C₀ C := by unfold sqrtInProof_16; have := Real.sqrt_nonneg (2 * C₀ + 10); linarith
-  have hAlgebraMapNeZero : 0 ≤ Real.log n := by linarith [H.oneLeLog_28]
-  have hClosedBallMembership : 0 ≤ (κ : ℝ) * N * (n + 1) * n * Real.log n := mul_nonneg (by positivity) hAlgebraMapNeZero
+  have argumentInProof_405 : 0 ≤ Real.log n := by linarith [H.oneLeLog_28]
+  have hClosedBallMembership : 0 ≤ (κ : ℝ) * N * (n + 1) * n * Real.log n := mul_nonneg (by positivity) argumentInProof_405
   have h3 : 0 < rpowLeOneOfOneLeOfNonpos C₀ addSubgroupLam := by unfold rpowLeOneOfOneLeOfNonpos; have := abs_nonneg addSubgroupLam; linarith [H.hC₀]
   have hc : sqrtInProof_16 C₀ C ^ 2 ≤ sqrtInProof_13 C₀ C addSubgroupLam := by
     unfold sqrtInProof_13; have := mul_pos hC h3; linarith

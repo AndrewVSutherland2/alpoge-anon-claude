@@ -116,7 +116,7 @@ theorem idealBound_2 : Nonempty (InlCondition M P) := by
   · intro ι κ _ _ t B hB
     rw [← φ.app_comap]
     refine congrArg _ (Subtype.ext ?_)
-    rw [comapSubmoduleEqComap, isLocalizationEqAeval hP hB.anti, isLocalizationEqAeval hP (hB.comapSubmodule t).anti, submoduleIdentity_56 t hB]
+    rw [comapEqComap, isLocalizationEqAeval hP hB.anti, isLocalizationEqAeval hP (hB.comapSubmodule t).anti, submoduleIdentity_56 t hB]
 
 namespace InlCondition
 variable (r : InlCondition M P)

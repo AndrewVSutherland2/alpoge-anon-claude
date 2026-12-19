@@ -31,7 +31,7 @@ theorem logBound_349 (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ) :
       (st : σ → ℕ → ℝ → ℝ≥0) (m l L q₀ : ℕ) (N Q : σ → ℕ) [∀ α, NeZero (N α)] [∀ α, NeZero (Q α)] (H : ℝ),
       PrimePrimeLogPosTilesData c sc g e st m l L q₀ N Q H →
     ∀ (lo hi : ℝ), (∀ α j μ, st α j μ ≠ 0 → lo ≤ μ ∧ μ ≤ hi) → hi ≤ 19 / 10 * lo → lo ≤ hi →
-    ∀ (CoprimeSupportSupMatrixToEData : ℝ), 2 ≤ CoprimeSupportSupMatrixToEData → ArtinLSeriesCondition_2 e N 1 CoprimeSupportSupMatrixToEData → ∀ Θ : ℝ, (m : ℝ) ≤ Θ → (∀ α, Real.log (Q α) ≤ Θ) →
+    ∀ (CoprimeSupportSupMatrixToEData : ℝ), 2 ≤ CoprimeSupportSupMatrixToEData → SideRatioBound e N 1 CoprimeSupportSupMatrixToEData → ∀ Θ : ℝ, (m : ℝ) ≤ Θ → (∀ α, Real.log (Q α) ≤ Θ) →
     ∀ (J : ∀ α, w.AtTopMeasureCondition sc (Q α) (st α)) {k : ℕ} (ν : Fin k → ℤ), Function.Injective ν → 3 ≤ k → (k : ℝ) ≤ sc.T ^ ((1 : ℝ) / 100) →
       (∀ u, (|ν u| : ℝ) ≤ H) → ∀ (σ' : ℝ≥0), 1 ≤ σ' → (σ' : ℝ) ≤ lo → 4 * hi ≤ k * σ' → ((σ' : ℝ) * sc.G * sc.T) ^ c ≤ sc.ω.Λ →
     ∀ R : ℕ, ((σ' : ℝ) + hi) * sc.G + 2 ≤ R → (σ' : ℝ) * sc.G ^ 5 + 2 ≤ R → (R : ℝ) ≤ sc.G ^ 7 →
@@ -193,27 +193,27 @@ theorem logBound_349 (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ) :
       Real.log_le_log (by positivity) (by linarith)
     linarith
   have hLogBound_73 : ∀ v, Real.log (1 + |(ν v : ℝ)|) ≤ sc.T ^ 2 := fun v => logInProof_157 _ (realInProof_57 v)
-  set dEqAdd : ℝ := (D'.sumR : ℝ) with hSumIdentity_11
-  set S : ℝ := dEqAdd + radius lastCasesInProof_4 + sc.G ^ 4 + 2 with hSdef
-  set K : ℝ := o ^ 2 / (8 * S + 4 * dEqAdd + 1) with hLogIdentity_4
-  have dirInProof_9 : 0 ≤ dEqAdd := Nat.cast_nonneg _
+  set argumentInProof_457 : ℝ := (D'.sumR : ℝ) with hSumIdentity_11
+  set S : ℝ := argumentInProof_457 + radius lastCasesInProof_4 + sc.G ^ 4 + 2 with hSdef
+  set K : ℝ := o ^ 2 / (8 * S + 4 * argumentInProof_457 + 1) with hLogIdentity_4
+  have dirInProof_9 : 0 ≤ argumentInProof_457 := Nat.cast_nonneg _
   have subgroupInProof_13 : 0 ≤ sc.G ^ 4 := by positivity
   have hS2 : 2 ≤ S := by have := valueNonneg lastCasesInProof_4; linarith
-  have hden : 0 < 8 * S + 4 * dEqAdd + 1 := by linarith
+  have hden : 0 < 8 * S + 4 * argumentInProof_457 + 1 := by linarith
   have hK : 0 < K := div_pos (by positivity) hden
-  have hPowEqAdd_3 : o ^ 2 = 8 * (S * K) + 4 * (dEqAdd * K) + K := by
-    have : K * (8 * S + 4 * dEqAdd + 1) = o ^ 2 := div_mul_cancel₀ _ hden.ne'
+  have hPowEqAdd_3 : o ^ 2 = 8 * (S * K) + 4 * (argumentInProof_457 * K) + K := by
+    have : K * (8 * S + 4 * argumentInProof_457 + 1) = o ^ 2 := div_mul_cancel₀ _ hden.ne'
     rw [← this]; ring
-  have hS : dEqAdd + |lastCasesInProof_4.firstMoment| + 2 * o ≤ S := by
+  have hS : argumentInProof_457 + |lastCasesInProof_4.firstMoment| + 2 * o ≤ S := by
     have := L2Filtration.sqEqSqValueNonnegLe (subEqOne w.A) lastCasesInProof_4
     linarith
   have hS' : sc.G ^ 4 + 2 * o ≤ S := by linarith [valueNonneg lastCasesInProof_4]
-  have hCardLeR : dEqAdd ≤ sc.T * sc.G ^ 7 := by
+  have hCardLeR : argumentInProof_457 ≤ sc.T * sc.G ^ 7 := by
     have h1 : D'.sumR ≤ k * R := by
       unfold BinaryForms.Data.sumR
       calc ∑ v, D'.R v ≤ ∑ _v : Fin k, R := Finset.sum_le_sum fun v _ => by rw [hLastCases_5]; exact (hRMembership v).le
         _ = k * R := by simp
-    have h2 : dEqAdd ≤ (k : ℝ) * R := by rw [hSumIdentity_11]; exact_mod_cast h1
+    have h2 : argumentInProof_457 ≤ (k : ℝ) * R := by rw [hSumIdentity_11]; exact_mod_cast h1
     exact h2.trans (mul_le_mul hLastCases_3 hR2Impl (Nat.cast_nonneg _) (by linarith))
   have hValueNonneg_125 : 0 ≤ ∑ v, w.d.D (D'.z v) := Finset.sum_nonneg fun v _ => ArakelovDegree.valueNonneg_4 w.d (hfin v)
   have hSLeMul_2 : ∑ v, w.d.D (D'.z v) ≤ k * (σ' * sc.G ^ 20) := by
@@ -228,21 +228,21 @@ theorem logBound_349 (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ) :
       mul_le_mul h1 hLogEqBy_169 hLogEqLogNonneg_72 (by positivity)
     have h3 := div_le_div_of_nonneg_right h2 hValueNonneg_23.le
     linarith
-  have hε := DivDivEqMulDivInvEqOneDivTheory.powLtOne_3 (o := o) (T := sc.T) (G := sc.G) (σ' := σ') (k := k) (dEqAdd := dEqAdd) (NF := radius lastCasesInProof_4)
-    (S := S) (K := K) (Λ := sc.ω.Λ) (hSumEqBy := ∑ v, w.d.D (D'.z v)) (existsLinearMapMkContinuous := SubmoduleSystemSubCondition.existsLinearMapMkContinuous w D' sc.T)
-    (frameIsForm := SubmoduleSystemSubCondition.logInProof_47 w D' sc.T) c₁ c hT hIndepGt hLastCases (Nat.cast_nonneg _) hLastCases_3 inlLogInr dirInProof_9 hCardLeR (valueNonneg _) hIdealInclusionIdentity_3
+  have hε := DivDivEqMulDivInvEqOneDivTheory.powLtOne_3 (o := o) (T := sc.T) (G := sc.G) (σ' := σ') (k := k) (argumentInProof_457 := argumentInProof_457) (NF := radius lastCasesInProof_4)
+    (S := S) (K := K) (Λ := sc.ω.Λ) (hSumEqBy := ∑ v, w.d.D (D'.z v)) (existsLinearMapMkContinuous := IntegerPointFiber.existsLinearMapMkContinuous w D' sc.T)
+    (frameIsForm := IntegerPointFiber.logInProof_47 w D' sc.T) c₁ c hT hIndepGt hLastCases (Nat.cast_nonneg _) hLastCases_3 inlLogInr dirInProof_9 hCardLeR (valueNonneg _) hIdealInclusionIdentity_3
     rfl rfl hValueNonneg_125 hSLeMul_2 rfl rfl (by omega) hΛ hsh
   have hfin' := OnePointCoreTheory.powLeMatrix_16 w sc.ω D' ν hg' hfin hLogBound_73 s zMod_271 (logInProof_157 _ realInProof_43) hymImpl hyA hONonneg_2 hS hS' hK hDepGtIdentity hε
-  clear_value K S dEqAdd
+  clear_value K S argumentInProof_457
   rw [← hSumIdentity_11, ← hCountSizeIdentity] at hfin'
-  have hr : √(4 * dEqAdd * K) ≤ o := by
+  have hr : √(4 * argumentInProof_457 * K) ≤ o := by
     apply sqrtLeT _ _ hONonneg_2.le
     have : 0 ≤ S * K := by positivity
     linarith [hK.le]
   have he₀ : 2 * (o + 4 * o) + √(8 * S * K) ≤ 11 * o := by
     have : √(8 * S * K) ≤ o := by
       apply sqrtLeT _ _ hONonneg_2.le
-      have : 0 ≤ dEqAdd * K := by positivity
+      have : 0 ≤ argumentInProof_457 * K := by positivity
       linarith [hK.le]
     linarith only [this]
   have hdist : dist (D.saturatedFiltration.fiber ((s : ℚ), 1)) lastCasesInProof_4 ≤ k * (3 * (σ' * o) + 10) := by

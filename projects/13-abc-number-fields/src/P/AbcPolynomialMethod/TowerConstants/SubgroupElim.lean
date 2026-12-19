@@ -34,7 +34,7 @@ structure toAffinePoint_2 : Prop where
   normLePow : resultantIffRoots ι n s k < CardNatAbsCondition.sz k
   log : (k + 1 : ℝ) * Real.log ((gBImpl (Fintype.card ι) n k s + 2) * (k + 1)) + 2 ≤
       eCImpl k / k * CardNatAbsCondition.sz k
-  uniformMordellCountSharpEqRoot : (k + 2) ^ s * ((1 + (resultantIffRoots ι n s k + 1) ^ Fintype.card ι) + 4) ≤ CardNatAbsCondition.sz k
+  total_size_le : (k + 2) ^ s * ((1 + (resultantIffRoots ι n s k + 1) ^ Fintype.card ι) + 4) ≤ CardNatAbsCondition.sz k
 
 variable {ι κ φ s k}
 def maxSubgroup (x : CardZModCondition ι φ s k) (l : ι) : ℝ≥0 := ((max 2 (x.1 l : ℕ) : ℕ) : ℝ≥0) / (CardNatAbsCondition.sz k : ℝ≥0)

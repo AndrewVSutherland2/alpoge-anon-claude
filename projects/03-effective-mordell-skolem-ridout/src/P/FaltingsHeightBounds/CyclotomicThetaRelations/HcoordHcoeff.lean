@@ -38,12 +38,12 @@ private lemma evalIdentity_496 {L : Type} [Field L] (s : L →+* ℂ)
   · ext a; simp [MvPolynomial.algebraMap_eq]
   · ext (c | c) <;> simp
 
-private lemma differentiableAtGtMul_4 (hAn : MatrixSiegelCondition)
+private lemma differentiableAtGtMul_4 (hAn : ThetaEntireInZ)
     {τ : Matrix (Fin g) (Fin g) ℂ} (hτ : SiegelImpl τ) (a : ℂ) (c : CharZeroDerivationRankGermData g M)
     (z : Fin g → ℂ) : DifferentiableAt ℂ (fun w => a * expInProof_2 M τ w c) z :=
   ((hAn g M τ hτ c z (Set.mem_univ _)).differentiableAt).const_mul a
 
-private lemma matrixEqProd_5 (hAn : MatrixSiegelCondition) {τ : Matrix (Fin g) (Fin g) ℂ}
+private lemma matrixEqProd_5 (hAn : ThetaEntireInZ) {τ : Matrix (Fin g) (Fin g) ℂ}
     (hτ : SiegelImpl τ) (σ : CharZeroDerivationRankGermData g M ≃ CharZeroDerivationRankGermData g M) (ε : CharZeroDerivationRankGermData g M → ℂ)
     (I : Option (Fin g) → CharZeroDerivationRankGermData g M) (z : Fin g → ℂ) :
     (Matrix.of fun s t : Option (Fin g) =>

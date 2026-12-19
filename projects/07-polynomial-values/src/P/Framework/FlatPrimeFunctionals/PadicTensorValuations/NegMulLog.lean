@@ -90,12 +90,12 @@ theorem tendstoGt_16 (u : Ultrafilter α) {π : α → ρ → κ → ℝ} {L : �
       Tendsto (fun p => Fintype.card ρ * (logWeightPlusEntropy v (π p) - negMulLogInProof (π p))) u (𝓝 (logWeightPlusEntropy v w)) := by
   obtain ⟨π₀, h₀, hπ⟩ := existsTendsto u (h.mono fun p hp => hp.1)
   have hH : Tendsto (fun p => negMulLogInProof (π p)) u (𝓝 (negMulLogInProof π₀)) := (continuousInProof_61.tendsto π₀).comp hπ
-  have differentiableOnEqExp : Real.log (Fintype.card ρ) ≤ negMulLogInProof π₀ := by
+  have argumentInProof_397 : Real.log (Fintype.card ρ) ≤ negMulLogInProof π₀ := by
     have hK : Tendsto (fun p => K / L p) u (𝓝 0) := tendsto_const_nhds.div_atTop hL
     refine sub_nonpos.1 (le_of_tendsto_of_tendsto (tendsto_const_nhds.sub hH) hK ?_)
     filter_upwards [h, hL.eventually_gt_atTop 0] with p hp hp0
     exact (le_div_iff₀' hp0).2 hp.2
-  have hu := cardEqOne_3 h₀.sumNonneg_4 h₀.total differentiableOnEqExp
+  have hu := cardEqOne_3 h₀.sumNonneg_4 h₀.total argumentInProof_397
   have memSpanPair : negMulLogInProof π₀ = Real.log (Fintype.card ρ) := by
     have (r : ρ) : Real.negMulLog (∑ i, π₀ r i) = (∑ i, π₀ r i) * Real.log (Fintype.card ρ) := by
       rw [Real.negMulLog, eq_inv_of_mul_eq_one_right (hu r), Real.log_inv]

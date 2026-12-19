@@ -25,7 +25,7 @@ def NumberFieldSmoothCurveCondition_21 [NumberField F] (h : ℝ) : Prop := ∀ (
 
 def NumberFieldSmoothCurveCondition_22 (p : ℕ → ∀ (F : Type) [Field F] [NumberField F], SmoothCurve F → ℝ → ℝ → Prop) : Prop :=
   ∀ (g d : ℕ) (ε : ℝ), 2 ≤ g → 0 < ε → ∃ A : ℝ, ∀ (F : Type) [Field F] [NumberField F] (C : SmoothCurve F)
-    (S : Finset (HeightOneSpectrum (𝓞 F))) (N : ℝ), finrank ℚ F ≤ d → C.genus = g → C.PrimeIsDedekindDomainCondition S →
+    (S : Finset (HeightOneSpectrum (𝓞 F))) (N : ℝ), finrank ℚ F ≤ d → C.genus = g → C.IsGoodOutside S →
     N = ∑ l ∈ S, Real.log (Ideal.absNorm l.asIdeal) + Real.log |(discr F : ℝ)| → p g F C N (ε * N + A)
 
 def NumberFieldAddSubmonoidCondition : Prop := NumberFieldSmoothCurveCondition_22 fun g _ _ _ C _ e =>

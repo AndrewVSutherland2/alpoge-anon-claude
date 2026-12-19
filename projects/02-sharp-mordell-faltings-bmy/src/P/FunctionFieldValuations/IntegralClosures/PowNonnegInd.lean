@@ -14,7 +14,7 @@ theorem powNonnegInd (h : GenerateGenerateContractData) : DepStdCondition := by
   have H' : ∀ b : Bool, SmoothSmoothBijContDiffOnData W Q d C (if b then f⁻¹ else f) (if b then η * f ^ 2 else η) := by
     rintro (_ | _)
     exacts [H, H.fderivIdentity h hW hd hC]
-  choose s hs evalEqFderiv using fun b => (H' b).valuationIdentity_6 h hW hd hC
+  choose s hs argumentInProof_463 using fun b => (H' b).valuationIdentity_6 h hW hd hC
   let Δ : BaseRedAlgebraMapOnFunData K L m := ⟨_, fun i => η * e i, f, η, s⟩
   have h0 : ∀ y, OfEquivEquivCondition W.toSubring Δ.e y ↔ y ∈ pImpl (16 • (C + ∑ j, mvPolynomialEqAeval (Q j))) ∧ ∀ V ∈ isReducedCompleteOrthogonal W f, y / η ∈ V.V := by
     intro y
@@ -36,7 +36,7 @@ theorem powNonnegInd (h : GenerateGenerateContractData) : DepStdCondition := by
   have eeImpl : ∀ i, Δ.e i / Δ.η = e i := fun i => mul_div_cancel_left₀ _ H.ne
   refine ⟨Δ, H.algebraicIndependentEqZero, ind.map' (LinearMap.mulLeft K η) (LinearMap.ker_eq_bot.2 (mul_right_injective₀ H.ne)),
     fun C' hC' => ?_, fun b => ⟨(h1 b _).2 ⟨?_, fun V _ => ?_⟩, (ring b).ge (genLeSubring _ _ (genMembership rfl))⟩, int,
-    fun b => subEqSubmoduleSystem h hW (H' b).algebraicIndependentEqZero (ring b), fun b c hc => ?_, fun b => ?_, fun b => ?_, ?_⟩
+    fun b => integralClosure_top_le_gen h hW (H' b).algebraicIndependentEqZero (ring b), fun b c hc => ?_, fun b => ?_, fun b => ?_, ?_⟩
   · obtain rfl : C' = C := Finsupp.ext fun P => (hC' P).trans (hC P).symm
     change Submodule.span K (Set.range (LinearMap.mulLeft K η ∘ e)) = _
     rw [Set.range_comp, Submodule.span_image, sp]
@@ -50,7 +50,7 @@ theorem powNonnegInd (h : GenerateGenerateContractData) : DepStdCondition := by
   · obtain ⟨c₁, c₂, c₃, c₄⟩ := hs b c hc
     have c₀ : c.φ = Δ.φ b := c₁
     exact ⟨c₀, c₃, (ring b).ge (c₀ ▸ c₂.1), fun i => c₂.2.1 (c₀ ▸ int b i), c₄⟩
-  · rw [ring]; exact evalEqFderiv b
+  · rw [ring]; exact argumentInProof_463 b
   · obtain ⟨β, p, i, a, a', a'', -⟩ := (h.frame K L W hW (Δ.φ b) (H' b).algebraicIndependentEqZero).2.2
     exact ⟨β, p, i, fun j => (ring b).ge (a j), a', a''⟩
   · simp only [ring, eeImpl]

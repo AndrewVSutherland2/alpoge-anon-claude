@@ -1,7 +1,7 @@
 import P.AbcPolynomialMethod.TowerConstants.DegreeBelow
 
 namespace Arithmetic.Variants.ExplicitInequalities.LtTwoPowSelfSubLeTheory.SubfieldWittVectorCondition
-open Arithmetic.BinaryForms Arithmetic.E.LamIdentityAbcStatementCondition
+open Arithmetic.BinaryForms Arithmetic.E.ConstantTowerBounds
 
 namespace MonicConditionBelowCondition
 

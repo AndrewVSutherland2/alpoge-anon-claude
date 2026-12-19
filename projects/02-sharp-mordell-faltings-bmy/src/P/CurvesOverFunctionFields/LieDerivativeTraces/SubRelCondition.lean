@@ -1,6 +1,6 @@
 import P.CurvesOverFunctionFields.LieDerivativeTraces.RangeIdentity
 
-namespace Arithmetic.FunctionFieldCurves.VariantsImpl
+namespace Arithmetic.FunctionFieldCurves.DifferentialDegreeFormula
 
 open Module LieDerivativeTraces
 open scoped Classical
@@ -50,14 +50,14 @@ theorem SubRelCondition.finsuppMembership {π : ι → B} {D : Finset ι} {e : �
   rintro ⟨β, _ | j⟩
   exacts [hη β, by simp [hMulLeftCancelIdentity]]
 
-theorem existsFinsuppMembershipIndicator (fl : EndCondition_3) (fromBlocksIdentity : EndCondition_2) {π : ι → B} {D : Finset ι} {e : ι → ℕ → A} {q : Fin r → A}
+theorem existsFinsuppMembershipIndicator (fl : EndCondition_3) (argumentInProof_473 : EndCondition_2) {π : ι → B} {D : Finset ι} {e : ι → ℕ → A} {q : Fin r → A}
     (g : SubRelCondition Y π D e q) {T : End k A} {α : B → ℤ → k} {N : ℕ} {τ : k} (h : Y.PermEquivPermData 1 T α)
     (hα : ∀ β i, i < (if β ∈ D.image π then 1 - (N : ℤ) else 0) → α β i = 0)
     (hτ : MatrixRangeCondition_2 (fun x i => Y.c (π x) i) T 1 (fun x => α (π x) 1) D N e q τ) : ∃ s, OfSupportFiniteCoeCondition_2 Y.mNePolynomial s ∧ Y.rankLeMinpoly s T = τ := by
   obtain ⟨ε, hMulLeftCancelIdentity, hLeMulOfOneLeRightIdentity, hfInProof_11⟩ := g.finsuppMembership
   obtain ⟨D', N', hb⟩ := h.indicatorIdentity
   obtain ⟨m, hm, rfl⟩ := hτ
-  obtain ⟨low, -, indicatorIdentity⟩ := fromBlocksIdentity k A B Y
+  obtain ⟨low, -, indicatorIdentity⟩ := argumentInProof_473 k A B Y
   have res : ∀ β f, Y.mNePolynomial (T f) (β, 0) = 0 := fun β f => by
     obtain ⟨i, hi⟩ := low β f
     rw [EvenAevalIdentityValuationData.valuationSubringIdentity, hb.powerSeriesExpand hi (lt_add_one _)]
@@ -164,4 +164,4 @@ theorem mulEqAdd_26 (fl : EndCondition_3) (hb : EndCondition_2) (hc : EtaleCoord
   rw [show ofSupportFiniteCoe 1 = 1 from rfl, Int.cast_one] at e3Impl e4
   linear_combination 6 * e2 + e3Impl + e4
 
-end Arithmetic.FunctionFieldCurves.VariantsImpl
+end Arithmetic.FunctionFieldCurves.DifferentialDegreeFormula

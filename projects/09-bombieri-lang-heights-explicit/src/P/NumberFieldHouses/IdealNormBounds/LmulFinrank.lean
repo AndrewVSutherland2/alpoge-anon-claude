@@ -199,7 +199,7 @@ theorem lmulFinrank : FinrankCondition_11 := by
   have sBImpl := hB.constantCoeffEqAdd.2.2
   have intermediateFieldSubmatrix := hB.sc.2.2
   rw [e2] at sAImpl sBImpl intermediateFieldSubmatrix
-  have idealMembership := hB.idealMembership
+  have argumentInProof_477 := hB.idealMembership
   have notBallCountable := hB.notBallCountable
   have hNormLeD := mul_le_mul_of_nonneg_left hδ hD.le
   obtain ⟨NormedFieldValuationMaxPadicAlgCl, realInProof_64⟩ : ∃ NormedFieldValuationMaxPadicAlgCl : ℝ, NormedFieldValuationMaxPadicAlgCl = 2 * K + 2 * r * logDiscr F + 10 * finrank ℚ F + 6 +

@@ -15,15 +15,15 @@ namespace BaseRedAlgebraMapOnFunData
 variable {g d c : ℕ} {X : BaseRedAlgebraMapOnFunData g d} {J : ℝ} {e : Fin (corollariesLogCotangent g d) → X.K}
   {la : Fin 3 → Fin (corollariesLogCotangent g d) → Fin (c + 1)} {E : X.F[X][Y]} {G : ℕ → ℕ} {i b : ℕ}
 
-private theorem powBoundInProof_1542 (hG : ValuationCondition G) (hgb : g ≤ G^[i] b) (hd : d ≤ G^[i] b) :
+private theorem powBoundInProof_1542 (hG : IsGrowthFunction G) (hgb : g ≤ G^[i] b) (hd : d ≤ G^[i] b) :
     corollariesLogCotangent g d ≤ G^[i + 4] b := by
   have h₁ : d + 1 ≤ G^[i + 3] b := hG.up (hG.succLeCastSucc hd) (by omega)
   have h₇ : 7 * (g - 1) ≤ G^[i + 3] b :=
-    hG.mulLeMax (hG.subalgebraBound (i := i) (by norm_num)) (hG.coordLeWithZero (hG.up hgb (by omega)))
+    hG.mul_le_iterate_succ (hG.subalgebraBound (i := i) (by norm_num)) (hG.coordLeWithZero (hG.up hgb (by omega)))
   show (d + 1) * (7 * (g - 1)) ≤ G^[i + 4] b
-  exact hG.mulLeMax h₁ h₇
+  exact hG.mul_le_iterate_succ h₁ h₇
 
-variable (hG : ValuationCondition G) (hg : 2 ≤ g) (hgb : g ≤ G^[i] b) (hd : d ≤ G^[i] b) (hc : c ≤ G^[i] b) (he : X.SpanEqSubmoduleSpanReductionData J e)
+variable (hG : IsGrowthFunction G) (hg : 2 ≤ g) (hgb : g ≤ G^[i] b) (hd : d ≤ G^[i] b) (hc : c ≤ G^[i] b) (he : X.SpanEqSubmoduleSpanReductionData J e)
   (hE : X.AlgebraMapMapRingHomCondition e la E)
 include hG hg hgb hd hc he hE
 
@@ -35,7 +35,7 @@ theorem AlgebraMapMapRingHomCondition.bijectiveKerSpanEq (a : Fin (corollariesLo
   obtain ⟨A, gam_3, isIntegralInProof_181, hA⟩ := hE.evalEqDerivative hg hBijectiveKerEqSpanEq
   have coeffInProof_52 : CoeffCondition_5 (8 * g - 8) E := hE.coeffCondition_5 hg
   have hn0Impl : 8 * g - 8 ≠ 0 := by omega
-  have h8Impl : 8 * g ≤ G^[i + 3] b := hG.mulLeMax (hG.subalgebraBound (by norm_num)) (hG.up hgb (by omega))
+  have h8Impl : 8 * g ≤ G^[i + 3] b := hG.mul_le_iterate_succ (hG.subalgebraBound (by norm_num)) (hG.up hgb (by omega))
   have hn : 8 * g - 8 ≤ G^[i + 3] b := hG.coordLeWithZero h8Impl
   have hSizeMaxEqBoxGt : (sizeMax X.F J).finsuppEqAdd.size E ≤ G^[i + 30] b := AlgebraMapMapRingHomCondition.boxGt hG hg hgb hd hc he hE
   have hD : (sizeMax X.F J).finsuppEqAdd.size (derivative E) ≤ G^[i + 30 + 4] b :=

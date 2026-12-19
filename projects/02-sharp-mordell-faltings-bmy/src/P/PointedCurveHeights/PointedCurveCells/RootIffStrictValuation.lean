@@ -5,7 +5,7 @@ noncomputable section
 
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.PointedCurveCells
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells
 
 open NormalForms CoeffNsmulSingleZeroMulEqSmulTheory MvPolynomialTotalDegreeCondition_14 HSRCoeffSingleOfNeTheory
 
@@ -70,7 +70,7 @@ private theorem icoIdentity_3 (C : MvPolynomialPolynomialConstBallData L g) {a :
   congr 1
   rw [AddSubmonoidClass.coe_finsetSum]
   refine Finset.sum_congr rfl fun j _ => ?_
-  rw [GenusImpl.algebraMapIdentity_7]
+  rw [PointedCurveNormalForms.algebraMapIdentity_7]
   exact (Algebra.smul_def _ _).symm
 
 private theorem hahnSeriesCoeffZero {R : Type} [CommRing R] {a b : ℕ} {y z : R⸨X⸩}
@@ -230,7 +230,7 @@ theorem rootIffStrictValuation : ArithmeticGenusCondition_22 := by
       have : (⟨y, hyCImpl⟩ : C.ring) = algebraMap L C.ring t * ⟨_, hP1⟩ :=
         Subtype.ext (by
           change y = ((algebraMap L C.ring t * ⟨_, hP1⟩ : C.ring) : L⸨X⸩)
-          rw [hy, GenusImpl.algebraMapIdentity_7]
+          rw [hy, PointedCurveNormalForms.algebraMapIdentity_7]
           rfl)
       rw [this, map_mul, AlgHom.commutes, h0, mul_zero]
   · intro hfinComp
@@ -350,4 +350,4 @@ theorem rootIffStrictValuation : ArithmeticGenusCondition_22 := by
     exact ((hSR L g _ _ C relationInProof_7 relationInProof_6 F₂ hC (by omega) (by omega) hcop2 hCoeffConditionIdentity_10 hCoeffConditionIdentity_12 hR₂).2 χ).2
       ⟨hsep χ hCastRingHomIdentity_7, hgen χ hCastRingHomIdentity_7⟩ hRelation_4
 
-end Arithmetic.MilnorWood.GenusImpl.PointedCurveCells
+end Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells

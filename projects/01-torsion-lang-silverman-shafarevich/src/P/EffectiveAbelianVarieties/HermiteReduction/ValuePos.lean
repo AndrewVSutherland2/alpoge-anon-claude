@@ -9,11 +9,11 @@ open ThetaCharacteristics.K Matrix Complex Arithmetic.AbelianHeights MvPolynomia
 variable {g M : ℕ}
 
 theorem factorialInProof_150 (hL : factorialInProof g ≤ M) (h₂ : Even M) :
-    MatrixSiegelCondition_60 g M (1 / 16 * (1 / (2 * (g + 1).factorial)) ^ g) :=
+    ThetaNullDetImLowerBound g M (1 / 16 * (1 / (2 * (g + 1).factorial)) ^ g) :=
   fun _ h => factorialLeDet hL h₂ h
 
 theorem existsLK (hM : 0 < M) (hL : factorialInProof g ≤ M) (h₄ : 4 ∣ M) :
-    ∃ δ, MatrixSiegelCondition_56 g M hM δ := by
+    ∃ δ, ThetaFieldProjectionDegreeLe g M hM δ := by
   obtain ⟨δ, h⟩ := kEqAlgebraMap hM hL h₄
   refine ⟨δ, fun τ hτ L _ _ i y hy F _ _ ρ hρ L'' _ _ K'' _ _ _ _ _ _ a => ?_⟩
   exact h τ hτ L i y hy F ρ hρ L'' K'' a (fun j => algebraMapIntermediateField hM ρ (a j)) fun _ => rfl
@@ -54,7 +54,7 @@ private theorem mulIdentity_1478 (h : SiegelImpl τ) (ker : RingHom.ker ρ = ide
 
 end
 
-theorem kerNormNeZeroIff (hM : 0 < M) (h₂ : Even M) : MatrixSiegelCondition_33 g M hM := by
+theorem kerNormNeZeroIff (hM : 0 < M) (h₂ : Even M) : ThetaRatioMapAeInjective g M hM := by
   intro _ _ L _ _ _ _ _ F _ _ ρ _ s τ σ ε hτ hε ker
   have ε₀ (c) : ε c ≠ 0 := norm_ne_zero_iff.1 ((hε c).trans_ne one_ne_zero)
   obtain ⟨Z, hZImpl, ne, sep⟩ := existsVolumeIco hτ hM.ne' h₂ (σ (arithmeticAbelianHeights_5 hM))
@@ -72,7 +72,7 @@ theorem kerNormNeZeroIff (hM : 0 < M) (h₂ : Even M) : MatrixSiegelCondition_33
   exact mul_left_cancel₀ (div_ne_zero (ε₀ _) (ε₀ _)) f
 
 theorem valuePos_156 (g : ℕ) : ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ M : ℕ, ∀ hM : 0 < M, M₀ ∣ M → ∃ (δ : ℕ) (b₀ : ℝ), 0 < b₀ ∧
-    MatrixSiegelCondition_60 g M b₀ ∧ MatrixSiegelCondition_56 g M hM δ ∧ MatrixSiegelCondition_33 g M hM := by
+    ThetaNullDetImLowerBound g M b₀ ∧ ThetaFieldProjectionDegreeLe g M hM δ ∧ ThetaRatioMapAeInjective g M hM := by
   refine ⟨4 * factorialInProof g, by unfold factorialInProof; positivity, fun M hM hd => ?_⟩
   have hL : factorialInProof g ≤ M := Nat.le_of_dvd hM ((dvd_mul_left _ _).trans hd)
   have h₄ : 4 ∣ M := (dvd_mul_right _ _).trans hd

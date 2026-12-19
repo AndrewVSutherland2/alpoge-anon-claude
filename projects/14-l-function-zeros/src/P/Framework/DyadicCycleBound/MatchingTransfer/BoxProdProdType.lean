@@ -35,7 +35,7 @@ lemma sumLeCard_25 {ValuationSubringValuationCondition : Type} [Fintype Valuatio
   have hLogIdentity_126 : ∑ t, (fl t : ℝ) ≤ 4 * σ := by exact_mod_cast hfl
   have hσ' : (8 * (x + 2) * σ : ℝ) ≤ PrimrecPredEncCondition := by exact_mod_cast hσ
   have hCardIdentity_112 : (card ValuationSubringValuationCondition * N : ℝ) ≤ PrimrecPredEncCondition := by exact_mod_cast hCardBound_14
-  have hValueNeZero_15 : (Δ : ℝ) ≤ PrimrecPredEncCondition * w := by exact_mod_cast hΔ
+  have argumentInProof_429 : (Δ : ℝ) ≤ PrimrecPredEncCondition * w := by exact_mod_cast hΔ
   have hν' : (ν : ℝ) ≤ PrimrecPredEncCondition * w := by exact_mod_cast hν
   have hw : (0 : ℝ) ≤ w := by positivity
   have e : ∑ t, (2 * S + 9 * N * w - act t * w / 4 + 2 * (x + 2) * w * fl t : ℝ) =
@@ -103,14 +103,14 @@ theorem existsCardValuationCondition [Val] {frameInProof : Frame} {h i x w s C E
     (hσ : 8 * (x + 2) * σ ≤ 2 ^ T * W * N) (hΔ : frameInProof.Δ ≤ 2 ^ T * W * N * w)
     (hm : W * (E * N * w + E * N * (s + w) + E * N * (p.m + 2)) ≤ m)
     (inrInProof_2 : ∀ (J' : Type) [Fintype J'], card J' ≤ 100 * (x + 2) ^ 2 * N →
-      ∃ ValuationCondition : (zMod T × Q × J' → F) → Prop, (∀ S, wt S ≤ 64 * N * W * 2 ^ T → ValuationCondition S) ∧
+      ∃ argumentInProof_520 : (zMod T × Q × J' → F) → Prop, (∀ S, wt S ≤ 64 * N * W * 2 ^ T → argumentInProof_520 S) ∧
         Box frameInProof h (i + 3) p' fun y : zMod T → Q × J' × ((Bool ⊕ Fin (τ + C)) ⊕ Fin w) → F =>
-          adjoinEqTop (ValuationCondition fun r => y r.1 (r.2.1, r.2.2, .inl (.inl true))) * submoduleInProof_87 y) :
+          adjoinEqTop (argumentInProof_520 fun r => y r.1 (r.2.1, r.2.2, .inl (.inl true))) * submoduleInProof_87 y) :
     Box frameInProof h i (⟨3, m + W * (E * N * w), 4 * (10 ^ 5 * (W * (E * N) + (T + 1) ^ 2)) + W * (E * N * (s + w)) +
       W * (E * N * w), 0, W * (N * (x * w))⟩ + p') (submoduleInProof_87 (T := T) (Q := Q) (J := J) (submoduleSubmonoidEnd := submoduleSubmonoidEnd) (Kv := addSubgroupInProof x w)) := by
   obtain ⟨A₁, A₂, J', dualNumber, matrixInProof_2, _, _, _, _, _, F₁, IsOpenIsConnectedCondition, r, f₁, f₂, nm, hA, hJ', depInProof_134, hMatrixBound_9, hPCImpl, hLc, hr, E1Impl, E2, hnm, hCutEqMin⟩ :=
     HI J submoduleSubmonoidEnd N k τ hJImpl hN hK hk (le_trans (Nat.mul_le_mul_right _ hC) hw)
-  obtain ⟨ValuationCondition, filterInProof_55, hB⟩ := inrInProof_2 J' hJ'
+  obtain ⟨argumentInProof_520, filterInProof_55, hB⟩ := inrInProof_2 J' hJ'
   choose bbImpl hbbImpl hbb' using hCutEqMin
   have hCStrictBound_2 : card (zMod T) = 2 ^ T := by simp
   have isAdicCompleteIdeal_2 : card Q * (card A₁ + card A₂) ≤ W * (E * N * w) :=
@@ -133,7 +133,7 @@ theorem existsCardValuationCondition [Val] {frameInProof : Frame} {h i x w s C E
     refine boxLePow H rfl ?_ ?_ le_rfl ?_ <;> dsimp only [HAdd.hAdd, Add.add] <;>
       simp only [Nat.add_eq, Fintype.card_prod, Fintype.card_sum, Fintype.card_fin] <;> omega
   · intro y
-    refine ⟨HeightTransferImpl.mulBoundInProof_38.trans ((HeightTransferImpl.prodLeCard_2 fun t => (hLc _).2).trans
+    refine ⟨MatchingTransfer.mulBoundInProof_38.trans ((MatchingTransfer.prodLeCard_2 fun t => (hLc _).2).trans
       (pow_le_pow_right₀ (by norm_num) ?_)), (submoduleInProof_649 _).mul (CoeffSupportCondition.inlMemInr fun t _ => (hLc _).1.mono (Nat.zero_le _) (by omega))⟩
     rw [Fintype.card_prod, hCStrictBound_2, mul_assoc, mul_comm m]
     exact Nat.mul_le_mul_left _ (algebraMapInProof.trans hm')
@@ -163,7 +163,7 @@ theorem existsCardValuationCondition [Val] {frameInProof : Frame} {h i x w s C E
       rw [← Fintype.sum_prod_type']
       exact Fintype.sum_equiv (Equiv.sumArrowEquivProdArrow _ _ _) _ _ fun a => congrArg φ (funext fun j => by cases j <;> rfl)
     let TwoFamGenSymData : (zMod T × Q → submoduleInProof_16 J submoduleSubmonoidEnd x w → F) → (zMod T × Q → A₁ ⊕ A₂ → F) → Prop := fun z y =>
-      ValuationCondition fun rr => r (submoduleMembership_2 (z (rr.1, rr.2.1)) (y (rr.1, rr.2.1))) (rr.2.2, .inl (.inl true))
+      argumentInProof_520 fun rr => r (submoduleMembership_2 (z (rr.1, rr.2.1)) (y (rr.1, rr.2.1))) (rr.2.2, .inl (.inl true))
     have hP : ∀ (z : zMod T × Q → submoduleInProof_16 J submoduleSubmonoidEnd x w → F) (a : zMod T × Q → A₁ ⊕ A₂ → F) z' a',
         (∀ t, nm (submoduleMembership_2 (z t) (a t)) = nm (submoduleMembership_2 (z' t) (a' t))) → (Bd fl σ a → Bd fl σ a') ∧ (TwoFamGenSymData z' a' → TwoFamGenSymData z a) := by
       intro z a z' a' hn
@@ -175,14 +175,14 @@ theorem existsCardValuationCondition [Val] {frameInProof : Frame} {h i x w s C E
       have e : (fun rr : zMod T × Q × J' => r (submoduleMembership_2 (z (rr.1, rr.2.1)) (a (rr.1, rr.2.1))) (rr.2.2, .inl (.inl true))) =
           fun rr => r (submoduleMembership_2 (z' (rr.1, rr.2.1)) (a' (rr.1, rr.2.1))) (rr.2.2, .inl (.inl true)) :=
         funext fun rr => (hnm _ _ (hn _)).1 _
-      show ValuationCondition _
+      show argumentInProof_520 _
       rw [e]
       exact hg
     refine SubmoduleSpanCondition_3.trans (k := 2) (k' := 1) (SubmoduleSpanCondition_3.congr R2Impl (fun z a b => ?_) (fun z a b => ?_))
       (SubmoduleSpanCondition_3.congr (frameGtSum (T := T) (Q := Q) (i := i + 2) (m := C * N * (s + w)) (m' := C * N * w)
         (hF.intermediateFieldGt (by omega) (by omega) le_rfl) (fun z a => IsOpenIsConnectedCondition (submoduleMembership_2 z a) * PrImpl (r (submoduleMembership_2 z a))) (fun z a => nm (submoduleMembership_2 z a)) bbImpl
         (fun z a => ⟨((hLc _).1.mono (Nat.zero_le _) le_rfl).mul (submoduleInProof_649 _),
-          by rw [mul_comm]; exact HeightTransferImpl.mulBoundInProof_38.trans (hLc _).2⟩)
+          by rw [mul_comm]; exact MatchingTransfer.mulBoundInProof_38.trans (hLc _).2⟩)
         (by simpa using pow_le_pow_right₀ (by norm_num : 1 ≤ 2) hA) hc3 (fun ν c => by simp only [key]; exact hbbImpl ν c) (fun _ y => Bd fl σ y) TwoFamGenSymData hP ?_)
         (fun z a b => rfl) (fun z a b => ?_))
     · exact mulEqInl z a b

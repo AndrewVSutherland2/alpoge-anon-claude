@@ -2,14 +2,14 @@ import P.BombieriLangHeights.DivisorialModels.AbcStatementPair
 import P.BombieriLangHeights.IdealSheafHeights.DualPole2
 
 namespace Arithmetic.MilnorWood.Cone
-open Arithmetic.V Arithmetic.V.EffectiveForm TupleHeightInequality Arithmetic.ExplicitHeights.LiftLangCondition
+open Arithmetic.V Arithmetic.V.EffectiveForm TupleHeightInequality Arithmetic.ExplicitHeights.LiftFormValueInequality
 open Arithmetic.CompleteVarieties.IdealSheafHeights.LiftLiftConditionCondition (algOfSize_7 algOfSizeAeval_2)
 
 theorem presentDual : LiftHeightTransferCondition_9 := by
-  intro present dual ext pole G G' hL bGt hcardToFinset alg model s n m N r X e t hs he ht hm f hfe differentiableOnEqExp O hO
+  intro present dual ext pole G G' hL bGt hcardToFinset alg model s n m N r X e t hs he ht hm f hfe argumentInProof_397 O hO
   have hG := hL.1
   obtain ⟨k, x, T, h₀, hx, top, hT, hfam⟩ := present.existsIsIntegralFunctionField X hs
-  have h₁ : s ≤ G (G s) := hG.bLePow 2 s
+  have h₁ : s ≤ G (G s) := hG.le_iterate 2 s
   have h₂ : 2 * s + 2 ≤ G (G s) := addBound_129 hG s
   obtain ⟨hP, hD⟩ := submoduleInProof_4.topInProof_27 h₀ hx top hT (s := G (G s)) ⟨hfam.1.trans h₂, fun b => algOfSize h₂ (hfam.2 b)⟩
   have hn : n ≤ G' s := hL.le (i := 0) hs.2.1 (by norm_num)
@@ -25,7 +25,7 @@ theorem presentDual : LiftHeightTransferCondition_9 := by
     simp [h₁] at hi₀
   let E : FieldCharZeroCharZeroQuotData := ⟨X.K, Fin n, X.τ, X.basis.1⟩
   obtain ⟨u, hu, hle⟩ := algOfSizeLeValuation dual ext pole hG bGt hcardToFinset alg model hP hD (hm.trans h₁) (b := (e i)⁻¹)
-    (hT ▸ algOfSize (hG.valuationStrictBound_2 _).le (algOfSize_7 bGt E (he.2 i))) (inv_ne_zero heiImpl) O hO.1
+    (hT ▸ algOfSize (hG.lt_apply _).le (algOfSize_7 bGt E (he.2 i))) (inv_ne_zero heiImpl) O hO.1
     (f := ∑ j, c j • e j) (by
       rw [Finset.sum_mul]
       refine Submodule.sum_mem _ fun j _ => ?_
@@ -35,7 +35,7 @@ theorem presentDual : LiftHeightTransferCondition_9 := by
       exact div_le_one_of_le₀ (hi j) zero_le) hf
     fun O₁ h h' => by
       simpa only [submoduleInProof_4.topEqENNReal, submoduleInProof_4.Le] using
-        differentiableOnEqExp O₁ h ⟨h.1, fun j => h' _ (hO.2 j) (hT ▸ algOfSize h₁ (ht.2 j))⟩
+        argumentInProof_397 O₁ h ⟨h.1, fun j => h' _ (hO.2 j) (hT ▸ algOfSize h₁ (ht.2 j))⟩
   exact ⟨u, ⟨hn, fun l => algOfSize (hL.le (i := 8) le_rfl (by norm_num)) (hT ▸ hu l)⟩,
     by simpa only [submoduleInProof_4.topEqENNReal, submoduleInProof_4.Le] using hle⟩
 

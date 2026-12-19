@@ -85,7 +85,7 @@ theorem locEqFderivBound (w : PairMemDomUpperData) {sc : UltrafilterTendstoAtTop
     w.rootInProof_3 P (w.spanUniv_7 N J fun k => moveVar g (X k)) (w.fderivBound N t Ω P A fun k => moveVar g (X k)) =
       w.rootInProof_3 P (w.spanUniv_7 N J X) (w.fderivBound N t Ω P A X) := by
   have hU : ∀ k, IsUniformLocal (X k) := ((iffCardSubmoduleIndep (E := X)).mp hX).1
-  have hArtinLSeriesIdentity_3 : w.spanUniv_7 N J (fun k => moveVar g (X k)) = g • w.spanUniv_7 N J X := by
+  have argumentInProof_266 : w.spanUniv_7 N J (fun k => moveVar g (X k)) = g • w.spanUniv_7 N J X := by
     unfold PairMemDomUpperData.spanUniv_7 PairMemDomUpperData.spanUniv_2
     rw [spanIdentity_2]
     refine congrArg (boxSum Finset.univ) (funext fun k => ?_)
@@ -100,7 +100,7 @@ theorem locEqFderivBound (w : PairMemDomUpperData) {sc : UltrafilterTendstoAtTop
     rfl
   have e1 := w.A.placeEq P g (w.fderivBound N t Ω P A X) (w.spanUniv_7 N J X) ((w.A.pl P).isUnitIffEval (w.fderivBound N t Ω P A X))
   unfold PairMemDomUpperData.rootInProof_3
-  rw [hArtinLSeriesIdentity_3, hAevalNeZero_3, GaussianGeometry.arithmeticActionLeftMulMatrix, GaussianGeometry.arithmeticActionLeftMulMatrix, e1.1, e1.2]
+  rw [argumentInProof_266, hAevalNeZero_3, GaussianGeometry.arithmeticActionLeftMulMatrix, GaussianGeometry.arithmeticActionLeftMulMatrix, e1.1, e1.2]
 
 end SdiffEqFilterSumBijTheory
 

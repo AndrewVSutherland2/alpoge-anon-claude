@@ -116,10 +116,10 @@ theorem monicEqAlgebraMap {L : Type} [Field L] [IsAlgClosed L] [Algebra k A] [Is
   have le : Ideal.span (Set.range fun α => (e P).coeff α) ≤ (Ideal.span {q}).comap (Polynomial.evalRingHom (algebraMap k A c)) :=
     Ideal.span_le.2 (Set.range_subset_iff.2 fun α => Ideal.mem_span_singleton.2 ((hq α).trans (dvd_of_eq (ringHomEqCoeff_2 _ _ _))))
   have fderivGt : q ∣ d := (Ideal.mem_span_singleton.1 (le hd)).trans (dvd_of_eq Polynomial.eval_C)
-  obtain ⟨p, ir, natDegreeEqEval⟩ := WfDvdMonoid.exists_irreducible_factor n (ne_zero_of_dvd_ne_zero d0 fderivGt)
-  obtain ⟨p', m, as⟩ := exists_mem_factors_of_dvd d0 ir (natDegreeEqEval.trans fderivGt)
+  obtain ⟨p, ir, argumentInProof_493⟩ := WfDvdMonoid.exists_irreducible_factor n (ne_zero_of_dvd_ne_zero d0 fderivGt)
+  obtain ⟨p', m, as⟩ := exists_mem_factors_of_dvd d0 ir (argumentInProof_493.trans fderivGt)
   obtain ⟨α, z⟩ := a p' m
-  exact z (as.symm.dvd.trans (natDegreeEqEval.trans (hq α)))
+  exact z (as.symm.dvd.trans (argumentInProof_493.trans (hq α)))
 
 theorem ringHomEqSupport {ι : Type} {P : MvPolynomial (Option τ) (MvPolynomial ι k)} (h : P ≠ 0) : ∀ᶠ c in cofinite,
     ((ev (RingHom.id _) (algebraMap k _ c) P).support.sup fun α => ((ev (RingHom.id _) (algebraMap k _ c) P).coeff α).totalDegree) =

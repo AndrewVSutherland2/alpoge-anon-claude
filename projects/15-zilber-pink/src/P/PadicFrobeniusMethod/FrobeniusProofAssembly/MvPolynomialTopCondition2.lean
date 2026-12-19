@@ -93,7 +93,7 @@ theorem kMemSubmonoid_4 (h : k ∈ existsSingle D p 3) : k ∈ submonoidInProof_
   obtain ⟨_, α, k, -, rfl, h2⟩ := h.1
   exact mul_mem (submoduleIff_12.2 (submoduleIff_12.1 (aMemSubmonoid_3 (kMemSubmonoid_3 h3 matrixMvPolynomial arithmeticActionIdentity_3 h2) this))) (kMemSubmonoid_3 h3 matrixMvPolynomial arithmeticActionIdentity_3 h2)
 theorem subgroupZModIff_5 (topEquivFin : SubalgebraStdCondition) (notBallCountable : E.SubfieldExplicitInequalities D) {C : D.BaseBaseIsAlgebraicYData} (e : padicAlgCl D C p) (q : primesSubringMonomial p) : a ∈ e.subfieldOneMem ↔ a ∈ subgroupZMod D p ∧ a ∈ submonoidInProof_10 D q := by
-  have hk : (isKillingDistinct e.s.L ℚ).det ≠ 0 := e.hH.2.1 ▸ e.hH.1.isKillingDistinct
+  have hk : (killingMatrix e.s.L ℚ).det ≠ 0 := e.hH.2.1 ▸ e.hH.1.isKillingDistinct
   have g1 : ChevalleyGroups.G e.H ⊤ ⊤ ≤ U e.s.L ℂ := e.hH.2.1 ▸ subalgebraBound_13 arithmeticActionIdentity_3 e.hH.1
   constructor
   · rintro ⟨d, α, k, k1Impl, a1, rfl, h⟩

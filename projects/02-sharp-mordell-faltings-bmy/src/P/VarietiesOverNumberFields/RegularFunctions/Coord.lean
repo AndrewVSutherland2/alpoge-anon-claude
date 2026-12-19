@@ -95,15 +95,15 @@ theorem coordInProof_14 : PointConditionCondition_7 := by
     push_cast
     ring
   choose ZsImpl ModelElimCondition hZs hMs using hClosedsNeTop
-  obtain ⟨extInProof, hU2Impl, hNormLeExp⟩ := boundInProof_9 k (toBaseDim_2 V)
+  obtain ⟨extInProof, argumentInProof_197, hNormLeExp⟩ := boundInProof_9 k (toBaseDim_2 V)
   obtain ⟨subringDepGt, hZu, hu⟩ := extInProof ((Set.range fun i : {i // f i ≠ 0} => f i) ∪
       Set.range fun i => V.coord i / V.coord 0) ((Set.finite_range _).union (Set.finite_range _))
     (by
       rintro (⟨i, hi⟩ | ⟨i, hi⟩)
       · exact i.2 hi
       · exact div_ne_zero (V.coordNeZero i) (V.coordNeZero 0) hi)
-  obtain ⟨hCoord_19, boundedDegree_145, hKs⟩ := hU2Impl K
-  obtain ⟨monoidAlgebraColIdentity, hZord, hAs⟩ := hU2Impl A
+  obtain ⟨hCoord_19, boundedDegree_145, hKs⟩ := argumentInProof_197 K
+  obtain ⟨monoidAlgebraColIdentity, hZord, hAs⟩ := argumentInProof_197 A
   obtain ⟨MvPolynomialAevalCondition_44, mulIdentityEqMatrix, disjointSupport, hB⟩ := integerInProof_17 k V D D' logDiscr hD hCoord_9 hOneLeLogDiscr
   have hAx : ∀ x : V.X, ∃ b, x ∈ (V.chartImpl b).1 ∧
       IsUnitAt (V := toBaseDim_2 V) x ((V.coord 0 / V.coord b) / A.eqn x) := fun x =>
@@ -116,7 +116,7 @@ theorem coordInProof_14 : PointConditionCondition_7 := by
     have := V.coordNeZero b
     have := A.eqnNeZero x
     field_simp
-  obtain ⟨EvalDetLogCondition, AlgSpanBoundCondition, EqvSymCondition, hZH, hH⟩ := hHG k (toBaseDim_2 V) A submoduleSubfield_3 (V.M + 1)
+  obtain ⟨EvalDetLogCondition, AlgSpanBoundCondition, argumentInProof_462, hZH, hH⟩ := hHG k (toBaseDim_2 V) A submoduleSubfield_3 (V.M + 1)
     (fun i => V.coord i / V.coord 0) hlAImpl
     (fun i x => by
       obtain ⟨b, hb, hu⟩ := hAx x
@@ -134,7 +134,7 @@ theorem coordInProof_14 : PointConditionCondition_7 := by
     (by intro i; fin_cases i; exacts [hZV, hCoord_11, hZu, boundedDegree_145, hZord, disjointSupport, hZH])
   obtain ⟨C₁, hC₁⟩ := hCoord_17 hXIdentity_3 submoduleSubfield_3 (fun _ => logDiscr) hValueNonneg_38 hlAImpl (fun _ => hOneLeLogDiscr)
   refine ⟨Z, C₁ + 2 * finrank ℚ k * (Real.log ((∏ i, ModelElimCondition i : ℕ+) : ℕ) + Real.log (mulIdentityEqMatrix : ℕ)) +
-    (a + ε) * EqvSymCondition, hZImpl, ?_⟩
+    (a + ε) * argumentInProof_462, hZImpl, ?_⟩
   intro F _ _ _ hr P hAddLeZ hdInProof y z hy hz
   have hnot : ∀ i, P.pt ∉ ![SubringMatrixCondition_6, hCoord_8, subringDepGt, hCoord_19, monoidAlgebraColIdentity, MvPolynomialAevalCondition_44, EvalDetLogCondition] i := fun i h => hAddLeZ (hZLePow i h)
   obtain ⟨P', hHP_21, hP'⟩ := logHeightInProof_11 k V F P
@@ -258,7 +258,7 @@ theorem coordInProof_14 : PointConditionCondition_7 := by
       finrank k F ≤ logDiscr_9 k F + ε * ((∑ᶠ w, submoduleSubfield_3 F P' w) / finrank k F) + C₁ := by
     rw [← Finset.sum_sub_distrib, ← Finset.sum_coe_sort T]
     exact hC₁ F hr P' hIntermediateFieldIdentity T fun _ => 0
-  have e5 : (∑ᶠ w, submoduleSubfield_3 F P' w) / finrank k F ≤ Height.logHeight y / finrank k F + EqvSymCondition := by
+  have e5 : (∑ᶠ w, submoduleSubfield_3 F P' w) / finrank k F ≤ Height.logHeight y / finrank k F + argumentInProof_462 := by
     have h := (abs_le.1 (hH F P' coeffInProof_61).2).2
     unfold LocalHeight.height at h
     rw [hyc, Height.logHeight_smul_eq_logHeight _ hc]
@@ -274,7 +274,7 @@ theorem coordInProof_14 : PointConditionCondition_7 := by
     rw [hMvPolynomialIdentity_8] at e2 e3Impl
     nlinarith
   have e6 : (a + ε) * ((∑ᶠ w, submoduleSubfield_3 F P' w) / finrank k F) ≤
-      (a + ε) * (Height.logHeight y / finrank k F) + (a + ε) * EqvSymCondition := by
+      (a + ε) * (Height.logHeight y / finrank k F) + (a + ε) * argumentInProof_462 := by
     rw [← mul_add]
     exact mul_le_mul_of_nonneg_left e5 (by positivity)
   rw [sub_div] at e4

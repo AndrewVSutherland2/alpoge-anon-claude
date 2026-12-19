@@ -90,8 +90,8 @@ theorem mvPolynomialEqFamBox (b : Module.Basis D ℤ (𝓞 L)) {π : 𝓞 L} (h�
         expIdentity_2 b q (distBound_6 b 𝔫 rep Ω (toNatInProof_4 (famBox_2 b π 𝔫 Ω x y)) +
           π * lieLeNorm b (expIdentity_2 b MvPolynomialIsHomogeneousCondition_2 (repInProof_4 π (lieLeNorm b x - distBound_6 b 𝔫 rep Ω (toNatInProof_4 (famBox_2 b π 𝔫 Ω x y)))))) = x) := by
   set X := x - expIdentity_2 b q (π * lieLeNorm b y)
-  have hValueEqZero_22 : lieLeNorm b X = reprInProof_4 b π x y := hw
-  have hReprEqReprIdentity : ∀ j, b.repr (reprInProof_4 b π x y) j = ((X j).val : ℤ) := fun j => by rw [← hValueEqZero_22, reprIdentity]
+  have argumentInProof_423 : lieLeNorm b X = reprInProof_4 b π x y := hw
+  have hReprEqReprIdentity : ∀ j, b.repr (reprInProof_4 b π x y) j = ((X j).val : ℤ) := fun j => by rw [← argumentInProof_423, reprIdentity]
   have h1 : repInProof_5 (mvPolynomialInProof_295 b 𝔫 Ω X) = famBox_2 b π 𝔫 Ω x y := by
     refine Prod.ext ?_ ?_
     · funext j
@@ -99,7 +99,7 @@ theorem mvPolynomialEqFamBox (b : Module.Basis D ℤ (𝓞 L)) {π : 𝓞 L} (h�
       rw [hReprEqReprIdentity j]
       norm_cast
     · show Ideal.Quotient.mk 𝔫 (lieLeNorm b X) = Ideal.Quotient.mk 𝔫 (reprInProof_4 b π x y)
-      rw [hValueEqZero_22]
+      rw [argumentInProof_423]
   have h2 : toNatInProof_4 (famBox_2 b π 𝔫 Ω x y) = mvPolynomialInProof_295 b 𝔫 Ω X := by
     rw [← h1]
     exact Prod.ext rfl (funext fun j => Int.toNat_natCast _)
@@ -113,7 +113,7 @@ theorem mvPolynomialEqFamBox (b : Module.Basis D ℤ (𝓞 L)) {π : 𝓞 L} (h�
     show repInProof_4 π (lieLeNorm b X - distBound_6 b 𝔫 rep Ω (mvPolynomialInProof_295 b 𝔫 Ω X)) = w
     rw [hw', EquivFunApplyExtElemTheory_2.mulEqW_4 hπ]
   have hx : lieLeNorm b x - distBound_6 b 𝔫 rep Ω (mvPolynomialInProof_295 b 𝔫 Ω X) = π * (w + lieLeNorm b y) := by
-    rw [mul_add, ← hw', hValueEqZero_22]
+    rw [mul_add, ← hw', argumentInProof_423]
     simp only [reprInProof_4]
     ring
   have hx' : distBound_6 b 𝔫 rep Ω (mvPolynomialInProof_295 b 𝔫 Ω X) + π * (w + lieLeNorm b y) = lieLeNorm b x := by

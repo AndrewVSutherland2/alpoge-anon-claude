@@ -73,7 +73,7 @@ theorem maxEqAdd (h : OrderReductionHypotheses e al primrecGtUnpair_2 ω n i₀)
   ring
 
 theorem minEqLeftLe (h : OrderReductionHypotheses e al primrecGtUnpair_2 ω n i₀) (i : ℕ) (hi : i < n) (ht : 0 < rankLeMinpoly e al primrecGtUnpair_2 ω i) :
-    zilberPinkHeightsIdentity e al primrecGtUnpair_2 ω i = primrecGtUnpair_2 ∧ d e al primrecGtUnpair_2 ω n i ≤ al :=
+    cappedT e al primrecGtUnpair_2 ω i = primrecGtUnpair_2 ∧ d e al primrecGtUnpair_2 ω n i ≤ al :=
   (AddOneNeZeroMinEqRightTheory.zModLeSqrt h i (kaehlerDifferentialMembership h i hi).2).2 ht
 
 end ZeroFreeHalfPlane.SpaceIsCompactCondition

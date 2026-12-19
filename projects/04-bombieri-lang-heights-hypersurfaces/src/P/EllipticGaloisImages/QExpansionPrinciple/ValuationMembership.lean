@@ -308,12 +308,12 @@ theorem valuationMembership_2 {L : Type} [Field L] [NumberField L] (ι : L →+*
   have hy : W.valuation E (algebraMap L E x) ≠ 0 := by simp [hx]
   change WithZeroMulInt.toNNReal hc0 (W.valuation E (algebraMap L E x)) = _
   rw [WithZeroMulInt.toNNReal_neg_apply hc0 hy]
-  have differentiableOnEqExp : (WithZero.unzero hy).toAdd = WithZero.log (W.valuation E (algebraMap L E x)) := by
+  have argumentInProof_397 : (WithZero.unzero hy).toAdd = WithZero.log (W.valuation E (algebraMap L E x)) := by
     conv_rhs => rw [← WithZero.coe_unzero hy]
     rfl
   have hordImpl : WithZero.log (W.valuation E (algebraMap L E x)) = -vAdd W (algebraMap L E x) := by
     simp [vAdd]
-  rw [differentiableOnEqExp, hordImpl, vAddIdentity coeEvalRingHom x, hc, ← NNReal.rpow_intCast, ← NNReal.rpow_mul,
+  rw [argumentInProof_397, hordImpl, vAddIdentity coeEvalRingHom x, hc, ← NNReal.rpow_intCast, ← NNReal.rpow_mul,
     ← NNReal.rpow_intCast]
   congr 1
   have he0 : (e : ℝ) ≠ 0 := by exact_mod_cast he.ne'

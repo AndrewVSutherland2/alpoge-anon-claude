@@ -9,38 +9,38 @@ open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoo
 
 variable {G : ℕ → ℕ}
 
-private theorem mulLePow_3 (hG : ValuationCondition G) (b : ℕ) : b ≤ G b :=
+private theorem mulLePow_3 (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b :=
   calc b ≤ b + 2 := by omega
     _ ≤ (b + 2) ^ (b + 2) := Nat.le_self_pow (by omega) _
     _ ≤ G b := hG.2 b
 
-private theorem powBoundInProof_6 (hG : ValuationCondition G) {i j b b' : ℕ} (hij : i ≤ j) (hb : b ≤ b') :
+private theorem powBoundInProof_6 (hG : IsGrowthFunction G) {i j b b' : ℕ} (hij : i ≤ j) (hb : b ≤ b') :
     G^[i] b ≤ G^[j] b' :=
   (Function.monotone_iterate_of_id_le (fun b => mulLePow_3 hG b) hij b).trans (hG.1.iterate j hb)
 
-private theorem xLePow_4 (hG : ValuationCondition G) {i j b b' x : ℕ} (hx : x ≤ G^[i] b) (hij : i ≤ j)
+private theorem xLePow_4 (hG : IsGrowthFunction G) {i j b b' x : ℕ} (hx : x ≤ G^[i] b) (hij : i ≤ j)
     (hb : b ≤ b') : x ≤ G^[j] b' :=
   hx.trans (powBoundInProof_6 hG hij hb)
 
-private theorem powBoundInProof_765 (hG : ValuationCondition G) (i b : ℕ) : (G^[i] b + 2) ^ 2 ≤ G^[i + 1] b := by
+private theorem powBoundInProof_765 (hG : IsGrowthFunction G) (i b : ℕ) : (G^[i] b + 2) ^ 2 ≤ G^[i + 1] b := by
   rw [Function.iterate_succ_apply']
   exact (Nat.pow_le_pow_right (by omega) (by omega)).trans (hG.2 _)
 
-private theorem addLeMax (hG : ValuationCondition G) {i j b x y : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[j] b) :
+private theorem addLeMax (hG : IsGrowthFunction G) {i j b x y : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[j] b) :
     x + y ≤ G^[max i j + 1] b := by
   have hx' := xLePow_4 hG hx (le_max_left i j) le_rfl
   have hy' := xLePow_4 hG hy (le_max_right i j) le_rfl
   have := powBoundInProof_765 hG (max i j) b
   nlinarith
 
-private theorem mulLeMax_2 (hG : ValuationCondition G) {i j b x y : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[j] b) :
+private theorem mulLeMax_2 (hG : IsGrowthFunction G) {i j b x y : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[j] b) :
     x * y ≤ G^[max i j + 1] b := by
   have hx' := xLePow_4 hG hx (le_max_left i j) le_rfl
   have hy' := xLePow_4 hG hy (le_max_right i j) le_rfl
   have := powBoundInProof_765 hG (max i j) b
   nlinarith [Nat.mul_le_mul hx' hy']
 
-private theorem powLeMax_4 (hG : ValuationCondition G) {i j b x y : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[j] b) :
+private theorem powLeMax_4 (hG : IsGrowthFunction G) {i j b x y : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[j] b) :
     x ^ y ≤ G^[max i j + 1] b := by
   have hx' := xLePow_4 hG hx (le_max_left i j) le_rfl
   have hy' := xLePow_4 hG hy (le_max_right i j) le_rfl
@@ -49,12 +49,12 @@ private theorem powLeMax_4 (hG : ValuationCondition G) {i j b x y : ℕ} (hx : x
     _ ≤ (G^[max i j] b + 2) ^ (G^[max i j] b + 2) := Nat.pow_le_pow_right (by omega) (by omega)
     _ ≤ _ := hG.2 _
 
-private theorem maxBound_197 (hG : ValuationCondition G) {i j b x y : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[j] b) :
+private theorem maxBound_197 (hG : IsGrowthFunction G) {i j b x y : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[j] b) :
     max x y ≤ G^[max i j] b :=
   max_le (xLePow_4 hG hx (le_max_left i j) le_rfl)
     (xLePow_4 hG hy (le_max_right i j) le_rfl)
 
-private theorem oneLePow_9 (hG : ValuationCondition G) {k : ℕ} (hk : k ≤ 6 ^ 6) (b : ℕ) : k ≤ G^[2] b := by
+private theorem oneLePow_9 (hG : IsGrowthFunction G) {k : ℕ} (hk : k ≤ 6 ^ 6) (b : ℕ) : k ≤ G^[2] b := by
   have h4 : 4 ≤ G b :=
     calc 4 = 2 ^ 2 := by norm_num
       _ ≤ (b + 2) ^ 2 := Nat.pow_le_pow_left (by omega) 2

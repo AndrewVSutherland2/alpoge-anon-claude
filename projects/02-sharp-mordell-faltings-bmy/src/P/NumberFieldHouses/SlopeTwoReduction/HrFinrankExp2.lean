@@ -78,12 +78,12 @@ private theorem logBound {θ : ℝ} (hθ : logFinrank_4 2 F ≤ θ) :
       Real.log_exp]
     push_cast; ring
   have h6Impl : Real.log 6 ≤ 5 := by linarith [Real.log_le_sub_one_of_pos (show (0 : ℝ) < 6 by norm_num)]
-  have differentiableOnEqExp : Real.log |(discr F : ℝ)| = finrank ℚ F * cfInProof F := by
+  have argumentInProof_397 : Real.log |(discr F : ℝ)| = finrank ℚ F * cfInProof F := by
     unfold cfInProof; field_simp
   unfold logFinrank_4 at hθ
   push_cast at hθ
   have key : 3 * cfInProof F + Real.log 6 + 2 * Real.log (finrank ℚ F) ≤ θ / 2 := by nlinarith
-  rw [hc, differentiableOnEqExp]
+  rw [hc, argumentInProof_397]
   nlinarith [mul_le_mul_of_nonneg_left key hd.le]
 
 private theorem cardBound_30 (hB : NumberFieldFractionalIdealCondition) (T : InfinitePlace F → ℝ) (hT : ∀ v, 0 < T v)
@@ -217,7 +217,7 @@ private theorem logNonneg_14 {l : 𝓞 F} (hl : l ≠ 0) :
 
 theorem hrFinrankExp : FactorialOrderCondition_3 := by
   intro hR hT hL hB F _ _ x θ a b r j hr hToNNRealEqNNReal hb
-  obtain ⟨hAlgebraMapNeZero, hValueNeZero_41, hll, hll', hlm, hLDistinct, hminImpl⟩ := addNeHeightOneSpectrum hb j
+  obtain ⟨argumentInProof_405, hValueNeZero_41, hll, hll', hlm, hLDistinct, hminImpl⟩ := addNeHeightOneSpectrum hb j
   have stdAddCharInProof_13 : logFinrank_4 2 F ≤ θ := hb.le.2.2.2
   have hform := fun t => (aevalEqPow (F := F) a b r j t).1
   have hrel := fun t => (aevalEqPow (F := F) a b r j t).2
@@ -230,7 +230,7 @@ theorem hrFinrankExp : FactorialOrderCondition_3 := by
   have hmult : (∑ w : InfinitePlace F, (w.mult : ℝ)) = finrank ℚ F := by
     exact_mod_cast InfinitePlace.sum_mult_eq
   have hA : ∀ v : InfinitePlace F, Real.log (v (l : F)) ≤ θ := fun v =>
-    (Real.log_le_iff_le_exp (valuePos_54 hAlgebraMapNeZero v)).2 (expBound_98 hll v)
+    (Real.log_le_iff_le_exp (valuePos_54 argumentInProof_405 v)).2 (expBound_98 hll v)
   have hA' : ∀ v : InfinitePlace F, Real.log (v (l' : F)) ≤ θ := fun v =>
     (Real.log_le_iff_le_exp (valuePos_54 hValueNeZero_41 v)).2 (expBound_98 hll' v)
   have hDivLeDivOfNonnegLeftIdentity_4 : θ / r ≤ θ / 2 := div_le_div_of_nonneg_left hValuePos_26 (by norm_num) hr2Impl
@@ -245,7 +245,7 @@ theorem hrFinrankExp : FactorialOrderCondition_3 := by
       ring
     rw [e]
     have h2 : 0 ≤ (∑ v : InfinitePlace F, (v.mult : ℝ) * Real.log (v (l : F))) / r :=
-      div_nonneg (logNonneg_14 hAlgebraMapNeZero) hr0.le
+      div_nonneg (logNonneg_14 argumentInProof_405) hr0.le
     have h3 := mul_le_mul_of_nonneg_left (show θ / 2 ≤ θ - θ / r by linarith) hd.le
     linarith
   have hInfinitePlaceBound_2 : finrank ℚ F * (θ / 2) ≤
@@ -268,11 +268,11 @@ theorem hrFinrankExp : FactorialOrderCondition_3 := by
     div_nonneg (by linarith [hA v]) hr0.le
   have hqr : ∀ v : InfinitePlace F, (r : ℝ) * ((θ - Real.log (v (l : F))) / r) = θ - Real.log (v (l : F)) :=
     fun v => mul_div_cancel₀ _ hr0.ne'
-  have hE0 : μ * l ≠ 0 := mul_ne_zero hAevalDistinct_8 hAlgebraMapNeZero
+  have hE0 : μ * l ≠ 0 := mul_ne_zero hAevalDistinct_8 argumentInProof_405
   have hn0Impl : μ * t0 ^ r * l' ≠ 0 := mul_ne_zero (mul_ne_zero hAevalDistinct_8 (pow_ne_zero _ hT0Distinct)) hValueNeZero_41
   have hLogIdentity_20 : ∀ v : InfinitePlace F,
       Real.log (v ((μ * l : 𝓞 F) : F)) = Real.log (v (μ : F)) + Real.log (v (l : F)) := fun v =>
-    logIdentity_125 v hAevalDistinct_8 hAlgebraMapNeZero
+    logIdentity_125 v hAevalDistinct_8 argumentInProof_405
   have hLogLeAdd_2 : ∀ v : InfinitePlace F, Real.log (v ((μ * t0 ^ r * l' : 𝓞 F) : F)) =
       Real.log (v (μ : F)) + r * Real.log (v (t0 : F)) + Real.log (v (l' : F)) := fun v => by
     rw [logIdentity_125 v (mul_ne_zero hAevalDistinct_8 (pow_ne_zero _ hT0Distinct)) hValueNeZero_41, logIdentity_125 v hAevalDistinct_8 (pow_ne_zero _ hT0Distinct),
@@ -317,11 +317,11 @@ theorem hrFinrankExp : FactorialOrderCondition_3 := by
     rw [hform, inlEqAdd]
     fin_cases s
     · show l ≠ 0 ∧ varLocalHeight l ≤ ((1 : ℕ) : ℝ) * θ
-      exact ⟨hAlgebraMapNeZero, by rw [Nat.cast_one, one_mul]; exact hll⟩
+      exact ⟨argumentInProof_405, by rw [Nat.cast_one, one_mul]; exact hll⟩
     · show l' ≠ 0 ∧ varLocalHeight l' ≤ ((1 : ℕ) : ℝ) * θ
       exact ⟨hValueNeZero_41, by rw [Nat.cast_one, one_mul]; exact hll'⟩
     · show l ≠ 0 ∧ varLocalHeight l ≤ ((1 : ℕ) : ℝ) * θ
-      exact ⟨hAlgebraMapNeZero, by rw [Nat.cast_one, one_mul]; exact hll⟩
+      exact ⟨argumentInProof_405, by rw [Nat.cast_one, one_mul]; exact hll⟩
     · show t0 ≠ 0 ∧ varLocalHeight t0 ≤ ((1 : ℕ) : ℝ) * θ
       exact ⟨hT0Distinct, by rw [Nat.cast_one, one_mul]; exact hlt0⟩
     · show μ * l ≠ 0 ∧ varLocalHeight (μ * l) ≤ ((2 : ℕ) : ℝ) * θ
@@ -330,7 +330,7 @@ theorem hrFinrankExp : FactorialOrderCondition_3 := by
       exact ⟨hn0Impl, by push_cast; exact hln⟩
   · intro v hvImpl o
     obtain ⟨hDifferentIdeal_2, hPowEqAlgebraMap⟩ := hminImpl v hvImpl
-    have hAB : Real.log (v (l : F)) ≤ Real.log (v (l' : F)) := Real.log_le_log (valuePos_54 hAlgebraMapNeZero v) hDifferentIdeal_2
+    have hAB : Real.log (v (l : F)) ≤ Real.log (v (l' : F)) := Real.log_le_log (valuePos_54 argumentInProof_405 v) hDifferentIdeal_2
     have frameInProof_8 : θ - 4 ≤ Real.log (v (l' : F)) := (Real.le_log_iff_exp_le (valuePos_54 hValueNeZero_41 v)).2 hPowEqAlgebraMap
     have hLogIdentity_5 : Real.log 3 ≤ 2 := by linarith [Real.log_le_sub_one_of_pos (show (0 : ℝ) < 3 by norm_num)]
     have hLogEqLogNonneg_84 : 0 ≤ Real.log 3 := Real.log_nonneg (by norm_num)

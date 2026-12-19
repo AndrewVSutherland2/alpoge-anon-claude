@@ -1,4 +1,4 @@
-import P.PadicFrobeniusMethod.TorusFrobeniusComparison.LangCommuteDiagonal
+import P.PadicFrobeniusMethod.TorusFrobeniusComparison.ExistsFrobeniusDiagonalFrame
 import P.PadicFrobeniusMethod.EffectiveSizeLevels.AnalyticAtFderivCondition
 import P.PadicFrobeniusMethod.TorusFrobeniusComparison.MvPolynomialTop
 set_option synthInstance.maxSize 9999

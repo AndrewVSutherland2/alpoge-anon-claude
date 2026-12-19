@@ -33,12 +33,12 @@ theorem locIdentity_5 (l₀ : Fin d) (c : Fin d → ZMod (p ^ (m + 1))) (h₀ : 
   have signIdentity : ∀ l : ℕ, d ≤ l → ψ (basisVec l) = 0 := fun l hl => by
     simp only [ψ, LinearMap.neg_apply, neg_eq_zero, LinearMap.sum_apply]
     exact Finset.sum_eq_zero fun (k : Fin d) _ => by simp [(k.2.trans_le hl).ne']
-  have isOpenMemTarget : ∀ l : Fin d, ψ (basisVec l) = -c l := fun l => by
+  have argumentInProof_479 : ∀ l : Fin d, ψ (basisVec l) = -c l := fun l => by
     simp [ψ, Finsupp.single_apply, Fin.val_inj]
-  refine ⟨SupportSingleSubsetIsDenseTheory.linearEquivDilatransvection ψ (basisVec l₀) (by rw [isOpenMemTarget, h₀, neg_zero, add_zero]; exact isUnit_one)
+  refine ⟨SupportSingleSubsetIsDenseTheory.linearEquivDilatransvection ψ (basisVec l₀) (by rw [argumentInProof_479, h₀, neg_zero, add_zero]; exact isUnit_one)
     (eventually_atTop.2 ⟨d, signIdentity⟩), SupportSingleSubsetIsDenseTheory.subalgebraInProof_42 _ _ signIdentity
     (SupportSingleSubsetIsDenseTheory.singleMemAevalIdentity (Finset.mem_range.2 l₀.2)), fun l => ?_⟩
-  rw [column, SupportSingleSubsetIsDenseTheory.addIdentity_81, isOpenMemTarget, neg_smul, ← sub_eq_add_neg]
+  rw [column, SupportSingleSubsetIsDenseTheory.addIdentity_81, argumentInProof_479, neg_smul, ← sub_eq_add_neg]
 theorem subgroupEqGen (g : stableGLModPow p m) {j : Fin d → ℕ} (hj : ∀ l, j l ≤ m + 1) (l₀ : Fin d)
     (χ : Fin d → ZMod (p ^ (m + 1))) (h₀ : χ l₀ = 0) (hχ : ∀ l, χ l = 0 ∨ j l₀ ≤ j l) :
     ∃ h : stableGLModPow p m, stableGL.ActsBelow h d ∧ ∀ l, gen (g * h) j l = gen g j l - χ l • gen g j l₀ := by
@@ -68,18 +68,18 @@ section Cover
 variable {N₁ N : subringInProof_5 p m} {v : VectorModPow p m}
 omit [Fact p.Prime]
 
-theorem existsNatDegreeDiscr (evalEqFderiv : N₁ ⋖ N) (hvImpl : v ∈ N) (hv₁ : v ∉ N₁) {x : VectorModPow p m} (hx : x ∈ N) :
+theorem existsNatDegreeDiscr (argumentInProof_463 : N₁ ⋖ N) (hvImpl : v ∈ N) (hv₁ : v ∉ N₁) {x : VectorModPow p m} (hx : x ∈ N) :
     ∃ c : ZMod (p ^ (m + 1)), x - c • v ∈ N₁ := by
   have top : N₁ ⊔ Submodule.span _ {v} = N :=
-    (evalEqFderiv.wcovBy.eq_or_eq le_sup_left
-      (sup_le evalEqFderiv.le ((Submodule.span_singleton_le_iff_mem _ _).2 hvImpl))).resolve_left
+    (argumentInProof_463.wcovBy.eq_or_eq le_sup_left
+      (sup_le argumentInProof_463.le ((Submodule.span_singleton_le_iff_mem _ _).2 hvImpl))).resolve_left
       fun e => hv₁ (e.le (Submodule.mem_sup_right (Submodule.mem_span_singleton_self v)))
   obtain ⟨y, hy, z, hz, rfl⟩ := Submodule.mem_sup.1 (top.ge hx)
   obtain ⟨c, rfl⟩ := Submodule.mem_span_singleton.1 hz
   exact ⟨c, by rwa [add_sub_cancel_right]⟩
-theorem zModMembership_6 (evalEqFderiv : N₁ ⋖ N) (hvImpl : v ∈ N) : (p : ZMod (p ^ (m + 1))) • v ∈ N₁ := by
+theorem zModMembership_6 (argumentInProof_463 : N₁ ⋖ N) (hvImpl : v ∈ N) : (p : ZMod (p ^ (m + 1))) • v ∈ N₁ := by
   by_contra h
-  obtain ⟨c, hc⟩ := existsNatDegreeDiscr evalEqFderiv (N.smul_mem _ hvImpl) h hvImpl
+  obtain ⟨c, hc⟩ := existsNatDegreeDiscr argumentInProof_463 (N.smul_mem _ hvImpl) h hvImpl
   have hu : IsUnit (1 - c * p) :=
     IsNilpotent.isUnit_one_sub ⟨m + 1, by rw [mul_pow, zModEqZero_14, mul_zero]⟩
   rw [smul_smul, ← one_smul (ZMod (p ^ (m + 1))) v, smul_smul, mul_one, ← sub_smul] at hc
@@ -87,7 +87,7 @@ theorem zModMembership_6 (evalEqFderiv : N₁ ⋖ N) (hvImpl : v ∈ N) : (p : Z
 
 end Cover
 theorem wittVectorIdentity_138 {g : stableGLModPow p m} {j : Fin d → ℕ} (hj : ∀ l, j l ≤ m + 1) {N₁ : subringInProof_5 p m}
-    (evalEqFderiv : N₁ ⋖ wittVector_3 g j) {l₀ : Fin d} (h₀ : gen g j l₀ ∉ N₁) (h : ∀ l, l ≠ l₀ → gen g j l ∈ N₁) :
+    (argumentInProof_463 : N₁ ⋖ wittVector_3 g j) {l₀ : Fin d} (h₀ : gen g j l₀ ∉ N₁) (h : ∀ l, l ≠ l₀ → gen g j l ∈ N₁) :
     0 < j l₀ ∧ N₁ = wittVector_3 g (Function.update j l₀ (j l₀ - 1)) := by
   classical
   have pos : 0 < j l₀ := Nat.pos_of_ne_zero fun e => h₀ (by
@@ -102,7 +102,7 @@ theorem wittVectorIdentity_138 {g : stableGLModPow p m} {j : Fin d → ℕ} (hj 
   have low : wittVector_3 g (Function.update j l₀ (j l₀ - 1)) ≤ N₁ := mulLeTrace.2 fun l => by
     rw [hg]
     split_ifs with hl
-    exacts [zModMembership_6 evalEqFderiv (evalNeZero_2 g j l₀), h l hl]
+    exacts [zModMembership_6 argumentInProof_463 (evalNeZero_2 g j l₀), h l hl]
   refine ⟨pos, le_antisymm (fun x hx => ?_) low⟩
   have up : wittVector_3 g j ≤ wittVector_3 g (Function.update j l₀ (j l₀ - 1)) ⊔ Submodule.span _ {gen g j l₀} :=
     mulLeTrace.2 fun l => by
@@ -110,7 +110,7 @@ theorem wittVectorIdentity_138 {g : stableGLModPow p m} {j : Fin d → ℕ} (hj 
       · exact hl ▸ Submodule.mem_sup_right (Submodule.mem_span_singleton_self _)
       · exact Submodule.mem_sup_left
           (by simpa [hg, hl] using evalNeZero_2 g (Function.update j l₀ (j l₀ - 1)) l)
-  obtain ⟨y, hy, z, hz, rfl⟩ := Submodule.mem_sup.1 (up (evalEqFderiv.le hx))
+  obtain ⟨y, hy, z, hz, rfl⟩ := Submodule.mem_sup.1 (up (argumentInProof_463.le hx))
   obtain ⟨c, rfl⟩ := Submodule.mem_span_singleton.1 hz
   refine add_mem hy ?_
   rcases isUnitDvdC c with hc | ⟨k, rfl⟩
@@ -119,17 +119,17 @@ theorem wittVectorIdentity_138 {g : stableGLModPow p m} {j : Fin d → ℕ} (hj 
     exact Submodule.smul_mem _ k
       (by simpa [hg] using evalNeZero_2 g (Function.update j l₀ (j l₀ - 1)) l₀)
 theorem subgroupEqWittVector {g : stableGLModPow p m} {j : Fin d → ℕ} (hj : ∀ l, j l ≤ m + 1) {N₁ : subringInProof_5 p m}
-    (evalEqFderiv : N₁ ⋖ wittVector_3 g j) :
+    (argumentInProof_463 : N₁ ⋖ wittVector_3 g j) :
     ∃ (h : stableGLModPow p m) (l₀ : Fin d), stableGL.ActsBelow h d ∧ 0 < j l₀ ∧ wittVector_3 g j = wittVector_3 (g * h) j ∧
       N₁ = wittVector_3 (g * h) (Function.update j l₀ (j l₀ - 1)) := by
   classical
   have hS : ∃ l, gen g j l ∉ N₁ := by
     by_contra hc
-    exact lt_irrefl _ (evalEqFderiv.lt.trans_le (mulLeTrace.2 fun l => not_not.1 fun h => hc ⟨l, h⟩))
+    exact lt_irrefl _ (argumentInProof_463.lt.trans_le (mulLeTrace.2 fun l => not_not.1 fun h => hc ⟨l, h⟩))
   obtain ⟨l₀, hl₀, hminImpl⟩ := (Finset.univ.filter fun l => gen g j l ∉ N₁).exists_min_image j
     (let ⟨l, hl⟩ := hS; ⟨l, by simpa using hl⟩)
   simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hl₀ hminImpl
-  choose c hc using fun l => existsNatDegreeDiscr evalEqFderiv (evalNeZero_2 g j l₀) hl₀ (evalNeZero_2 g j l)
+  choose c hc using fun l => existsNatDegreeDiscr argumentInProof_463 (evalNeZero_2 g j l₀) hl₀ (evalNeZero_2 g j l)
   obtain ⟨h, hinImpl, hh⟩ := subgroupEqGen g hj l₀
     (fun l => if l = l₀ ∨ gen g j l ∈ N₁ then 0 else c l) (by simp) fun l => by
       split_ifs with hl
@@ -142,7 +142,7 @@ theorem subgroupEqWittVector {g : stableGLModPow p m} {j : Fin d → ℕ} (hj : 
       exact add_mem (evalNeZero_2 _ _ _) (Submodule.smul_mem _ _ (evalNeZero_2 _ _ _))
     · rw [hh]
       exact sub_mem (evalNeZero_2 _ _ _) (Submodule.smul_mem _ _ (evalNeZero_2 _ _ _))
-  obtain ⟨pos, hN⟩ := wittVectorIdentity_138 hj (heq ▸ evalEqFderiv) (by rwa [e0]) fun l hl => by
+  obtain ⟨pos, hN⟩ := wittVectorIdentity_138 hj (heq ▸ argumentInProof_463) (by rwa [e0]) fun l hl => by
     rw [hh]
     split_ifs with h'
     exacts [by simpa using h'.resolve_left hl, hc l]

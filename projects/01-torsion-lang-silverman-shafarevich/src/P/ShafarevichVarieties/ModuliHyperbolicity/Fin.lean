@@ -16,7 +16,7 @@ theorem NumberFieldFullCondition.mprInProof {n : ℕ} {E : Type} [SeminormedAddC
   refine (norm_sum_le _ _).trans ((Finset.sum_le_sum fun i _ => h i).trans_eq ?_)
   simp
 
-theorem keyContinuousMap : ModelCondition → AddSubmonoidCoeffCondition → UniformImpl := by
+theorem keyContinuousMap : ModelCondition → AddSubmonoidCoeffCondition → DegreeFormsRelativelyBounded := by
   intro hL hS n S _ _ M d F d2 hB
   have L : M.AddStarRingEndMulCommuteData := hL n S M
   obtain ⟨-, ⟨s, hs, he⟩, -⟩ := hS n d

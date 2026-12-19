@@ -15,16 +15,16 @@ variable {D : Dt} {κ : Type} {M w r Z Δ d₀ : ℕ} {β : Fin (existsFderivCon
 open MaxSizeSynthInstanceTheory (subringEqOne ixImpl oneNeZeroZeroLe hb matrixIdentity_152)
 open InvariantKernel.J (subMembership_6 maxIdentity)
 structure filterInProof_5 : Prop where
-  (lv : PureShimura.F.CanonicalHeightsImpl) (addBound_3 : PureShimura.F.LieSubmoduleCondition) (mulVecLinArithmeticAction : PureShimura.F.SymplecticGroupSubDepCondition) (lieClosure : PureShimura.F.LieClosureCondition) (boundedDegreePolynomial : SubringBaseCondition) (it : mvPolynomialInProof_2.MvPolynomialTopCondition) (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition) (colIdentity : AlgebraicCoordinates.ElimMvPolynomialCondition) (ja : AlgebraicCoordinates.CharZeroMvPolynomialCondition_3)
+  (lv : PureShimura.F.MemCongruenceSubgroupIff) (addBound_3 : PureShimura.F.LieSubmoduleCondition) (mulVecLinArithmeticAction : PureShimura.F.SymplecticGroupSubDepCondition) (lieClosure : PureShimura.F.LieClosureCondition) (boundedDegreePolynomial : SubringBaseCondition) (it : mvPolynomialInProof_2.MvPolynomialTopCondition) (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition) (colIdentity : AlgebraicCoordinates.ElimMvPolynomialCondition) (ja : AlgebraicCoordinates.CharZeroMvPolynomialCondition_3)
   (pr : InvariantKernel.ClosureRangeCondition) (id : GaloisActionOnPoints.DifferentiableAnalyticOnNhdCondition) (dg : IsHomogeneousCondition_3) (li : SubringAevalIffCondition)
 variable {F : ℕ → ℕ}
 theorem impNorm (M3Impl : 3 ∣ M) (h : mvPolynomialInProof_2.submoduleInProof_3 D M η w) : TrdegOverCondition D w η := ⟨h.1, fun j f a =>
   let ⟨_, p1, p2⟩ := (h.2 j f).1 (subringInProof_38 a M3Impl); (hb p1).imp fun _ c y m => (congrArg norm (p2 y m)).trans_le (c _)⟩
-theorem subMemSubmodule (g : submoduleCompletion F) {R : ℕ} (z : ContainsSpecialLinearImpl R) : ∃ L : ℕ → ℕ, Monotone L ∧ L 0 = R ∧ (∀ i, L (i + 1) = F (L i)) ∧ (∀ i, ContainsSpecialLinearImpl (L i)) ∧
+theorem subMemSubmodule (g : submoduleCompletion F) {R : ℕ} (z : IsLarge R) : ∃ L : ℕ → ℕ, Monotone L ∧ L 0 = R ∧ (∀ i, L (i + 1) = F (L i)) ∧ (∀ i, IsLarge (L i)) ∧
     (∀ i k, k ≤ 9 → A k (L i) ≤ L (i + 1)) ∧ ∀ i, L i = F^[i] R :=
   ⟨fun i => F^[i] R, fun _ _ h => matrixEqTrace g h R, rfl, fun i => Function.iterate_succ_apply' F i R, fun i => le_trans z (matrixEqTrace g i.zero_le R),
     fun i _ h => ((monotoneIterateOfIdLeLtAckRightLe_2 h _).trans (g.le _)).trans_eq (Function.iterate_succ_apply' F i R).symm, fun _ => rfl⟩
-theorem logHeightLeFinrank_2 {e N K : ℕ} (z : ContainsSpecialLinearImpl Z) (a : e ≤ Z) (b : w ≤ Z) (c : r ≤ Z) (d : N ≤ Z) (k : K ≤ Z) : w * (N.factorial ^ 2 * K) ≤ A 1 Z ∧
+theorem logHeightLeFinrank_2 {e N K : ℕ} (z : IsLarge Z) (a : e ≤ Z) (b : w ≤ Z) (c : r ≤ Z) (d : N ≤ Z) (k : K ≤ Z) : w * (N.factorial ^ 2 * K) ≤ A 1 Z ∧
     e + 1 + 1 ≤ A 1 Z ∧ (e + 1) * (N * (w * (e + 1) + 1) ^ e + 1) ≤ A 1 Z ∧ w * (e + 1) + 1 ≤ A 1 Z ∧ r ^ (e + 1) ≤ A 1 Z ∧
       (r + r) * (w * N) + (w * K + w * K) ≤ A 1 Z ∧ w * K + (N + r ^ K) ≤ A 1 Z :=
   have : mulIdentity (cardGt z) e 0 := ⟨a⟩
@@ -93,7 +93,7 @@ theorem toSubmoduleColIdentity (boundedDegreePolynomial : SubringBaseCondition) 
     valuationBound_31 (pr D M w r η β I lv.1 lv.2.1 (subringGt_2 u.2) hβ).2.1 (s * t⁻¹) fun y p => by
       rw [show W.pderivDivisibility D β _ y ^ w = _ from (e I).2.2 y p, mul_assoc, inv_mul_cancel_left₀ t0]⟩) fun y p =>
     (imm c boundedDegreePolynomial lv.1 lv.2.1 u.2 p).imp fun I x => right_ne_zero_of_mul (((e I).2.2 y p).symm.trans_ne (pow_ne_zero w x))
-  have z : ContainsSpecialLinearImpl (F B) := le_trans (le_trans q.sd.1 b) bindEqAlgebraMap
+  have z : IsLarge (F B) := le_trans (le_trans q.sd.1 b) bindEqAlgebraMap
   have e1 : existsFderivContDiff D ≤ F B := ((Nat.div_le_self _ _).trans (rank_le_width _)).trans (ofNatLeSubsemiringDep q.sd (b.trans bindEqAlgebraMap)).2.1.1
   obtain ⟨-, -, -, s3Impl, s4Impl, -⟩ := logHeightLeFinrank_2 z e1 (le_of_add_le_left l) (le_of_add_le_right l) le_rfl le_rfl
   have a1 := CanonicalModels.rBound_3 1 (F B)

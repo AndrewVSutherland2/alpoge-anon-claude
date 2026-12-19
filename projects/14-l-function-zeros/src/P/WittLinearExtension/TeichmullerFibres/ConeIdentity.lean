@@ -5,9 +5,9 @@ public import P.WittLinearExtension.TeichmullerFibres.LamGamCondition
 public import P.WittLinearExtension.TeichmullerFibres.Matrix
 public import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.BoxInner
 public import P.Framework.PrimePowerFiltrations.LiftingModels.OnePointZMod
-public import P.Framework.SubmoduleSystems.FiniteMassSystems.ComapSubmodule2
+public import P.Framework.SubmoduleSystems.FiniteMassSystems.CompHom
 public import P.Framework.SubmoduleSystems.CAT0Geometry.TendstoLimUnderEqGe2
-public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.LowLam
+public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.SpanGenerator2
 public import P.ResidueGeometry.FiltrationSystems.WittVector
 public import P.ResidueGeometry.FiltrationSystems.MatrixConditionGtFinsuppSingle
 public import P.ResidueGeometry.FiltrationSystems.ElimInr

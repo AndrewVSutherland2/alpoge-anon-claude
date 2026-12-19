@@ -3,16 +3,16 @@ public import P.ResidueBoxFamilies.RampProfiles.NeZeroMatrixSubringBoxData
 public import P.ResidueBoxFamilies.RampProfiles.ThinNEq
 public import P.ResidueBoxFamilies.RampProfiles.AddBoundThinThinData
 public import P.ResidueBoxFamilies.RampProfiles.Quantitative
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition
+public import P.ResidueBoxFamilies.RampProfiles.ExistsApproximant
 public import P.ResidueBoxFamilies.RampProfiles.PowBound4
 public import P.ResidueBoxFamilies.RampProfiles.ExistsNeZeroMatrix7
 public import P.ResidueBoxFamilies.BoxSideParameters.MulBound
 public import P.ResidueBoxFamilies.BoxSideParameters.MatrixIdentity2
 public import P.ResidueBoxFamilies.BoxSideParameters.ExceptionalLeLogHeight
 public import P.ResidueBoxFamilies.BoxSideParameters.LeTransMaxBound
-public import P.ResidueBoxFamilies.ProductApproximation.HUSqrtNonneg
+public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
 public import P.ResidueBoxFamilies.OrderReduction.ElimBoundHRData
-public import P.ResidueBoxFamilies.RationalPointProperty.ZModGtRestrict
+public import P.ResidueBoxFamilies.RationalPointProperty.DistLeAddComap
 public import P.ResidueBoxFamilies.UniformVariables.ActGt
 
 @[expose] public section
@@ -40,7 +40,7 @@ theorem existsSubringEm {w : PairMemDomUpperData} {sc : UltrafilterTendstoAtTopR
            rat := ArtinLSeries.FamilyOperations.rationalPoint S.rat hR hD ho
            filterLeB := S.filterLeB.trans hν
            isOpenMemTarget := ⟨ζ, hG, fun X hX => (hN X hX).trans (mul_le_mul_of_nonneg_right he (Real.sqrt_nonneg _))⟩
-           abv := ArtinLSeries.BoxShearEstimates.artinLSeriesAct hU hδ S.abv
+           abv := ArtinLSeries.BoxShearEstimates.productApprox_mono hU hδ S.abv
            upper := fun ζ₁ hζ₁ => ArtinLSeries.FamilyOperations.actInProof (S.upper ζ₁ hζ₁)
              (mul_le_mul_of_nonneg_right hδ₁ (Real.sqrt_nonneg _))
            mod := ArtinLSeries.FamilyOperations.hXValueNonneg S.mod hΛ hem }⟩
@@ -121,7 +121,7 @@ theorem matrixLeMul_13 {a : MatrixInProof} {η : ℝ} {m : ℕ} (ha : a.SubringL
       have h2 := mul_le_mul_of_nonneg_right hc.le hη.le
       rw [add_mul, div_mul_cancel₀ _ hη.ne', one_mul] at h2
       unfold logInProof_3; exact h2
-    have differentiableOnEqExp : η ≤ Real.log (10 / 9) := by
+    have argumentInProof_397 : η ≤ Real.log (10 / 9) := by
       have h3 := Real.one_sub_inv_le_log_of_pos (show (0 : ℝ) < 10 / 9 by norm_num)
       norm_num at h3
       linarith
@@ -249,7 +249,7 @@ theorem existsCardLog_2 (hH : NeZeroMeasurableConditionCondition) : ∃ naturalI
       hSt.subringMembershipIdentity, hSt.arithmeticPos, hSt.hNBound⟩
   obtain ⟨NumberFieldFinrankCondition_7⟩ := hLeOfMaxLeLeft_4 Θ B x w sc h η (σ₀ × Fin (r + 1)) (2 ^ eq) (2 ^ e₁) (2 ^ e₁') (2 ^ eq₂) (2 ^ e₃)
     (fun α => matrixInProof_103 r (g α.1) α.2) (fun α => matrixInProof_139 r η k₀ α.2) m r k₀ D R o ν e U δ δ₁
-    (sc.T ^ (1 / 1000 : ℝ)) neZeroSubring em (ArtinLSeries.CutOutInWeightImpl.PostCarrier.leTransMaxBound hx complexInProof_9 hS) hCardIdentity_179 hmn hrn hLogIdentity_299 hLogIdentity_266 hk₀ hexpImpl
+    (sc.T ^ (1 / 1000 : ℝ)) neZeroSubring em (ArtinLSeries.ProductFamilyEstimates.PostCarrier.leTransMaxBound hx complexInProof_9 hS) hCardIdentity_179 hmn hrn hLogIdentity_299 hLogIdentity_266 hk₀ hexpImpl
     (by exact_mod_cast hq1Impl) (by exact_mod_cast hq2Impl) (by exact_mod_cast hq3) (by exact_mod_cast hq4)
     (by exact_mod_cast hPowEqLeSelfPow_4) (by exact_mod_cast hPowEqLeTrans_19) (by push_cast; rw [Real.log_pow]; exact heInProof) hR1 hRBound_2
     inferInstance hD0 hMulEqBy_117 rfl hONonneg_2 (by linarith only [ho, hPowEqTEq]) hValueNonneg (by linarith only [extInProof, hPowEqRpowNonneg_12]) hU2Impl hValueNonneg_65 hEmNeZero
@@ -267,7 +267,7 @@ theorem existsCardLog_2 (hH : NeZeroMeasurableConditionCondition) : ∃ naturalI
     (fun α => matrixInProof_103 r (g α.1) α.2) (fun α => matrixInProof_139 r η k₀ α.2) (D + sc.T ^ diagonalInProof_6) (R + Θ ^ C₅)
     (o + sc.T ^ (-(9 / 10 : ℝ))) (C₅ * Real.sqrt ((m + 1) * Fintype.card (σ₀ × Fin (r + 1))))
     (e + ResidueFamilyEstimates.oneInProof sc 9) (U - diagonalInProof_6 * Real.log sc.T) (δ + ResidueFamilyEstimates.oneInProof sc 9) (C₅ * δ₁ + C₅ * em + ResidueFamilyEstimates.oneInProof sc 9)
-    (sc.T ^ (1 / 1000 : ℝ)) (neZeroSubring + 20) em (ArtinLSeries.CutOutInWeightImpl.PostCarrier.leTransMaxBound hx hc6Impl hS) rfl hCardIdentity_160 hPowIdentity_504 hPowIdentity_54 hPowIdentity_947 hmn
+    (sc.T ^ (1 / 1000 : ℝ)) (neZeroSubring + 20) em (ArtinLSeries.ProductFamilyEstimates.PostCarrier.leTransMaxBound hx hc6Impl hS) rfl hCardIdentity_160 hPowIdentity_504 hPowIdentity_54 hPowIdentity_947 hmn
     hValuePos_37 hLe_71 hLogIdentity_299 hLogIdentity_266 hk₀ hLogEqBy_58 (hLocGt.trans (h31.trans hPowEqLeTrans_94)) hη (hexpImpl.trans hPowBound_170) hq2Impl
     (by exact_mod_cast hPowEqLeSelfPow_4.trans hPowEqLeTrans_94) (by exact_mod_cast hLocGt) (heInProof.trans hPowBound_170)
     (by linarith only [hR1, Real.rpow_nonneg hFrameIdentity_4.le C₅]) (ofComplexInProof_7 R hRBound_2) hNeInProof hrn rfl hPowEqAddNonneg_2 hPowEqBy_644

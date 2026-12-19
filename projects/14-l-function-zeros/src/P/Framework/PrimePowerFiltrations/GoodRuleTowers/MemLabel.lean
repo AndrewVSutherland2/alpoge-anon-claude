@@ -153,9 +153,9 @@ theorem split (C : Finset (OnePoint (ZMod p))) {y : OnePoint (ZMod p) → W.M.F}
     rw [O.huMatrixEq_2 h hG (valuationBound v hvImpl).zModIff (my v hvImpl).zModIff, (finsuppSingleEqMatrixIdentity_2 h hG hq 1 v).2,
       boxMidIdentityEq _ (O.embed (y v)), ← T.elimInProof (grpOverEqSpan v hvImpl) (instFintypeInProof v), boxMidIdentityEq (O.embed (y v))]
   have fx := AtTopMatrixCondition.ringHomBound h hG C valuationBound s
-  have xEqZero := AtTopMatrixCondition.ringHomBound h hG C my s
-  refine O.uIdentity_3 h hG (AtTopMatrixCondition.ringHomBound h hG C hValuationBoundIdentity_3 s).zModIff (AtTopMatrixCondition.box h hG fx xEqZero).zModIff ?_
-  rw [O.huMatrixEq_2 h hG fx.zModIff xEqZero.zModIff, (addEqAevalIdentity h hG hq 1 C s).2]
+  have argumentInProof_444 := AtTopMatrixCondition.ringHomBound h hG C my s
+  refine O.uIdentity_3 h hG (AtTopMatrixCondition.ringHomBound h hG C hValuationBoundIdentity_3 s).zModIff (AtTopMatrixCondition.box h hG fx argumentInProof_444).zModIff ?_
+  rw [O.huMatrixEq_2 h hG fx.zModIff argumentInProof_444.zModIff, (addEqAevalIdentity h hG hq 1 C s).2]
   change O.T.embed.mapFiltration _ = _ ⊞₂ O.T.embed.mapFiltration _
   rw [labEqCard h hG O.T C hValuationBoundIdentity_3 s, labEqCard h hG O.T C my s, memMapInvFunEq C s e]
   show _ = _ ⊞₂ fibZMod p C (fun v => O.embed (y v)) s

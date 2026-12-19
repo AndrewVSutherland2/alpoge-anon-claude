@@ -14,14 +14,14 @@ open SubmoduleSystem SubmoduleSystem.Sub
 namespace FiniteMassSubmoduleSystem
 variable {R : Type} [CommRing R] {M : FiniteMassSubmoduleSystem.{u} R} {ι κ : Type} [Fintype ι] [Fintype κ]
 
-theorem comapSubmoduleSel (e : κ ≃ ι) (X : M.Sub κ) : rank (M := M) (X.comap (selImpl R e)) = rank X := by
+theorem comapSel (e : κ ≃ ι) (X : M.Sub κ) : rank (M := M) (X.comap (selImpl R e)) = rank X := by
   rw [rank_eq_rank_map_add_rank_inf_ker (selImpl R e)]
   have h₁ : (X.comap (selImpl R e)).map (selImpl R e) = X := aEqB fun y => by
-    simp only [selIff, comapSubmoduleIff_2]
+    simp only [selIff, comapIff_2]
     exact ⟨fun ⟨x, hx, h⟩ => h ▸ hx, fun hy => ⟨y ∘ e.symm, by simpa [Function.comp_assoc] using hy,
       by simp [Function.comp_assoc]⟩⟩
   have h₂ : X.comap (selImpl R e) ⊓ SubmoduleSystem.Sub.comap (selImpl R e) ⊥ = ⊥ := bot_unique fun x hx => subIff_3.2 <| by
-    have : x ∘ e = 0 := subIff_3.1 (comapSubmoduleIff_2.1 hx.2)
+    have : x ∘ e = 0 := subIff_3.1 (comapIff_2.1 hx.2)
     funext i
     simpa using congrFun this (e.symm i)
   rw [h₁, h₂, rank_bot, add_zero]

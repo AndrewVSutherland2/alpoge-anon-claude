@@ -23,7 +23,7 @@ import P.ShafarevichVarieties.ModuliHyperbolicity.SmulEqCMulPderiv
 import P.ShafarevichVarieties.ModuliHyperbolicity.IsOpenMap
 import P.ShafarevichVarieties.ModuliHyperbolicity.Bound
 import P.ShafarevichVarieties.ModuliHyperbolicity.CommSubRight
-import P.ShafarevichVarieties.ModuliHyperbolicity.StatementEqProofType
+import P.ShafarevichVarieties.ModuliHyperbolicity.AnticommutatorSumEqZero
 import P.ShafarevichVarieties.ModuliHyperbolicity.Add
 import P.ShafarevichVarieties.ModuliHyperbolicity.CommuteAddLeft
 import P.ShafarevichVarieties.ModuliHyperbolicity.SingleCondition
@@ -35,10 +35,10 @@ import P.ShafarevichVarieties.ModuliHyperbolicity.Fin
 import P.ShafarevichVarieties.ModuliHyperbolicity.ValuationLePow
 import P.ShafarevichVarieties.ModuliHyperbolicity.ArithmeticAction
 import P.ShafarevichVarieties.ModuliHyperbolicity.Closed
-import P.ShafarevichVarieties.ModuliHyperbolicity.ProveClosedDistanceConstraints
+import P.ShafarevichVarieties.ModuliHyperbolicity.DApplyEqZeroOfCommute
 import P.ShafarevichVarieties.ModuliHyperbolicity.OrthonormalOrthonormalIffIte
 import P.ShafarevichVarieties.ModuliHyperbolicity.CoeffGt
-import P.ShafarevichVarieties.ModuliHyperbolicity.ScalarColumnImage
+import P.ShafarevichVarieties.ModuliHyperbolicity.NormMulSqEqSumColumns
 import P.ShafarevichVarieties.ModuliHyperbolicity.ValueNonnegFieldIdentity
 import P.ShafarevichVarieties.ModuliHyperbolicity.SmoothHypersurfaces
 import P.ShafarevichVarieties.ModuliHyperbolicity.SmoothHypersurfaces3
@@ -73,7 +73,7 @@ theorem Hodge.mvPolynomialIffEval : Hodge.TruncCarrier where
   submonoidInProof := Hodge.smoothHypersurfaces_27
   G2 := Hodge.smoothHypersurfaces_21
   colIdentityMemValuationSubring := Hodge.rootIff
-  BinaryPolynomialImpl := Hodge.starIdentityFinMap
+  exists_harmonic_series_limit := Hodge.starIdentityFinMap
   subIff := Hodge.smallConstantZeroMap
   ModelSpecCondition := Hodge.hwHs
   A0Impl := Hodge.contDiffOnInfty

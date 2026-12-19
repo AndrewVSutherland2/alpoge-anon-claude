@@ -66,7 +66,7 @@ private theorem univSig (v : Fin 3) (e : ℕ) (l : Fin 2) :
 
 private theorem univGt_7 (r : ℕ) (v : Fin 3) :
     WittVectorDegrees.AnalyticAtCondition (depInProof_4 p (fun _ : EncodingVar r => m + 1) K (m + 1) Finset.univ) ((r ^ 2 + 1 : ℕ) : ℤ) m
-      (placeCarrier p K r m v) :=
+      (factorizationRelationPoint p K r m v) :=
   (ArithmeticAllDegreesFormCondition.totalDegreeAeval (SigDepTheory.monotoneDep) zero_le_one (univGt p K m)
       (totalDegreeLePow r v)).of_eqImpl
     (by push_cast; ring)

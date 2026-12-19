@@ -23,7 +23,7 @@ end ProjectiveVarieties.E.NiceSpanSubsetSpanTheory
 namespace ProjectiveVarieties.E
 open NiceSpanSubsetSpanTheory
 theorem irredGenCondition_2 : CramerGeneratesSolutionsGlobalData → SizedSizedTransferSearchData → IrredImpl → GenElimCondition → ProjectiveVarietiesCondition_6 → GenIsHomogeneousCondition → GenCondition → IsHomogeneousCondition_2 := by
-  intro o _ vanishingIdealEqIdeal subMembership subringCarrier_2 subMembership_55 subMembership_54 s N n d a b G hG
+  intro o _ vanishingIdealEqIdeal argumentInProof_508 subringCarrier_2 subMembership_55 subMembership_54 s N n d a b G hG
   obtain ⟨p1, p2, p3Impl, primrecGtPair, -⟩ := o.inrGt_2 s N d ℂ G hG
   have le : Submodule.span ℂ (Set.range (valueEqZero_11 d (inrGt_2 G))) ≤ Submodule.span ℂ (Set.range G) := Submodule.span_le.2 (Set.range_subset_iff.2 p3Impl)
   have eq : inrGt_2 G ≠ 0 → Submodule.span ℂ (Set.range (valueEqZero_11 d (inrGt_2 G))) = Submodule.span ℂ (Set.range G) := fun h => by
@@ -44,7 +44,7 @@ theorem irredGenCondition_2 : CramerGeneratesSolutionsGlobalData → SizedSizedT
     obtain ⟨w, -, li, -⟩ := cn.2 ℂ _ x hx.1 hx.2
     have nN : n + 1 ≤ N := by simpa using li.fintype_card_le_finrank
     refine ⟨⟨aMemIntermediateField.pos, nN⟩, hG, fun Y z => ?_, (subringCarrier_2 N d ℂ _ G hG _).1 smImpl e, (subMembership_55 N d ℂ _ G hG _ smImpl).2 nm e,
-      fun h => (subMembership_54 N d ℂ _ G hG n a b e nN smImpl).2 (subMembership N n d a b ℂ _ G hG minpolyIdentity e fun l => ?_)⟩
+      fun h => (subMembership_54 N d ℂ _ G hG n a b e nN smImpl).2 (argumentInProof_508 N n d a b ℂ _ G hG minpolyIdentity e fun l => ?_)⟩
     · obtain ⟨I, hI⟩ := aMemIntermediateField.trans
       have := Matrix.eq_zero_of_mulVec_eq_zero hI (v := fun r => Y r.1 r.2) (funext fun q => (matrixInProof_8 Y I q).symm.trans (by rw [z]; rfl))
       exact Matrix.ext fun i j => congrFun this (i, j)

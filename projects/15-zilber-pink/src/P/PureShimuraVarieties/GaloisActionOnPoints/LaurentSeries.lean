@@ -12,11 +12,11 @@ theorem mapMatrixEqLaurentSeries (f : R →+* S) (Θ) : f.mapMatrix (laurentSeri
   refine Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun l _ => congrArg _ ((AddMonoidHom.map_trace f _).trans ?_)
   rw [← singleIdentity_18 f, ← algebraMapIdentity_2]
   exact congrArg trace (map_mul f.mapMatrix _ _)
-theorem laurentSeriesEqV [Algebra ℚ R] {c : ∀ i, Fin (n i) → ℚ} {N T : ℕ} (inlInr_2 : 0 < N) (hC : ∀ i j, isAlgebraicIff ℚ (C i j) = (N * c i j) • (isKillingDistinct D.L ℚ)⁻¹)
+theorem laurentSeriesEqV [Algebra ℚ R] {c : ∀ i, Fin (n i) → ℚ} {N T : ℕ} (inlInr_2 : 0 < N) (hC : ∀ i j, isAlgebraicIff ℚ (C i j) = (N * c i j) • (killingMatrix D.L ℚ)⁻¹)
     {Θ : ∀ i, Fin (n i) → FlipCondition D.n R} {v : FlipCondition D.n R} (h : ∀ i, ∑ j, c i j • (N * T) • Θ i j = ad D.L R (v *ᵥ Pi.single i 1)) :
     T • laurentSeries C Θ = v := by
-  have k : mvPolynomialInProof_5 R (isKillingDistinct D.L ℚ)⁻¹ * isKillingDistinct D.L R = 1 := by
-    rw [show isKillingDistinct D.L R = mvPolynomialInProof_5 R (isKillingDistinct D.L ℚ) from Matrix.ext fun _ _ => (map_intCast (algebraMap ℚ R) _).symm, ← map_mul,
+  have k : mvPolynomialInProof_5 R (killingMatrix D.L ℚ)⁻¹ * killingMatrix D.L R = 1 := by
+    rw [show killingMatrix D.L R = mvPolynomialInProof_5 R (killingMatrix D.L ℚ) from Matrix.ext fun _ _ => (map_intCast (algebraMap ℚ R) _).symm, ← map_mul,
       nonsing_inv_mul _ (detNeZero D.mem).isUnit, map_one]
   rw [← one_mul v, ← k, mul_assoc]
   ext a i
@@ -24,27 +24,27 @@ theorem laurentSeriesEqV [Algebra ℚ R] {c : ∀ i, Fin (n i) → ℚ} {N T : �
   refine Finset.sum_congr rfl fun l _ => ?_
   have := traceIdentity (L := D.L) (Pi.single l 1) (v *ᵥ Pi.single i 1)
   rw [single_one_dotProduct, mulVec_mulVec, mulVec_single_one, ← h] at this
-  rw [show (isKillingDistinct D.L R * v) l i = _ from this, Finset.mul_sum, trace_sum, Finset.mul_sum, Finset.smul_sum]
+  rw [show (killingMatrix D.L R * v) l i = _ from this, Finset.mul_sum, trace_sum, Finset.mul_sum, Finset.smul_sum]
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [← map_intCast (algebraMap ℚ R), show ((C i j a l : ℤ) : ℚ) = _ from congrFun₂ (hC i j) a l, mul_smul_comm, mul_smul_comm,
     trace_smul, trace_smul, Matrix.smul_apply, smul_eq_mul, map_mul, map_mul, map_natCast, Algebra.smul_def (c i j), nsmul_eq_mul,
-    nsmul_eq_mul, show mvPolynomialInProof_5 R (isKillingDistinct D.L ℚ)⁻¹ a l = algebraMap ℚ R ((isKillingDistinct D.L ℚ)⁻¹ a l) from rfl]
+    nsmul_eq_mul, show mvPolynomialInProof_5 R (killingMatrix D.L ℚ)⁻¹ a l = algebraMap ℚ R ((killingMatrix D.L ℚ)⁻¹ a l) from rfl]
   push_cast; ring
 theorem castRingHomIdentity_10 (f : R →+* S) (a : MatrixMvPolynomialCondition D.n ℤ) : f ∘ Int.castRingHom R ∘ a = Int.castRingHom S ∘ a := funext fun _ => map_intCast f _
 
-theorem lieInProof_69 (addBound_3 : F.LieSubmoduleCondition) (valuationLePow : ExistsPowMemOfRelIndexNeZeroNeOrEqTheory.AnalyticOnNhdMetricCondition) (epImpl : IsAlgebraicSubringCondition_2) (epsilonMulVecMulVec : OfRealCondition) (el : IsAlgebraicSubDepCondition) (fx : CharZeroIsAlgClosedCondition) (mapDomainEqDegree : InjectiveSubringMonomialCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (lieClosure : F.LieClosureCondition) : lieInProof := by
+theorem lieInProof_69 (addBound_3 : F.LieSubmoduleCondition) (valuationLePow : ExistsPowMemOfRelIndexNeZeroNeOrEqTheory.AnalyticOnNhdMetricCondition) (epImpl : IsAlgebraicSubringCondition_2) (epsilonMulVecMulVec : OfRealCondition) (el : IsAlgebraicSubDepCondition) (fx : CharZeroIsAlgClosedCondition) (argumentInProof_483 : InjectiveSubringMonomialCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (lieClosure : F.LieClosureCondition) : lieInProof := by
   intro D e he
   obtain ⟨V, t, s, sp⟩ := valuationLePow D 3 three_pos dvd_rfl
   obtain ⟨π, h, coeffIffRange⟩ := inlGtInr addBound_3 epImpl epsilonMulVecMulVec he t s
   choose n c g hg using fun i => Submodule.mem_span_set'.1 (sp _ (coeffIffRange (Pi.single i 1)))
   choose γ gcdInProof_2 gcdInProof_3 using fun i j => (g i j).2
   obtain ⟨⟨b, b0Impl⟩, hb⟩ := IsLocalization.exist_integer_multiples_of_finite (nonZeroDivisors ℤ)
-    fun p : (Σ i, Fin (n i)) × Fin D.n × Fin D.n => c p.1.1 p.1.2 * (isKillingDistinct D.L ℚ)⁻¹ p.2.1 p.2.2
+    fun p : (Σ i, Fin (n i)) × Fin D.n × Fin D.n => c p.1.1 p.1.2 * (killingMatrix D.L ℚ)⁻¹ p.2.1 p.2.2
   choose z hz using hb
   have inlInr_2 : 0 < b.natAbs * b.natAbs := mul_self_pos.2 (Int.natAbs_ne_zero.2 (nonZeroDivisors.ne_zero b0Impl))
-  obtain ⟨C, hC⟩ : ∃ C : ∀ i, Fin (n i) → FlipCondition D.n ℤ, ∀ i j, isAlgebraicIff ℚ (C i j) = ((b.natAbs * b.natAbs : ℕ) * c i j) • (isKillingDistinct D.L ℚ)⁻¹ :=
+  obtain ⟨C, hC⟩ : ∃ C : ∀ i, Fin (n i) → FlipCondition D.n ℤ, ∀ i j, isAlgebraicIff ℚ (C i j) = ((b.natAbs * b.natAbs : ℕ) * c i j) • (killingMatrix D.L ℚ)⁻¹ :=
     ⟨fun i j => of fun k l => b * z (⟨i, j⟩, k, l), fun i j => Matrix.ext fun k l => by
-      have : ((z (⟨i, j⟩, k, l) : ℤ) : ℚ) = b • (c i j * (isKillingDistinct D.L ℚ)⁻¹ k l) := hz _
+      have : ((z (⟨i, j⟩, k, l) : ℤ) : ℚ) = b • (c i j * (killingMatrix D.L ℚ)⁻¹ k l) := hz _
       show ((b * z _ : ℤ) : ℚ) = _ * _
       rw [Int.cast_mul, this, ← Int.cast_natCast, Int.natAbs_mul_self, zsmul_eq_mul]; push_cast; ring⟩
   generalize b.natAbs * b.natAbs = N₀ at inlInr_2 hC
@@ -78,7 +78,7 @@ theorem lieInProof_69 (addBound_3 : F.LieSubmoduleCondition) (valuationLePow : E
       nsmul_eq_mul, Nat.cast_mul _ N] at this
     exact Int.dvd_of_mul_dvd_mul_left (Nat.cast_ne_zero.2 powerSeries.ne') this
   have pairIdentity : ∀ N, 0 < N → ∀ᶠ m : ℕ in atTop, N ∣ m.factorial := fun N a => (eventually_ge_atTop N).mono fun m => Nat.dvd_factorial a
-  obtain ⟨w, w1Impl, w2Impl, submoduleExpSym⟩ := cjImpl epImpl epsilonMulVecMulVec el fx mapDomainEqDegree dimInProof_2 lieClosure h t s coeffIffRange T (fun m => N₀ * M * m.factorial)
+  obtain ⟨w, w1Impl, w2Impl, submoduleExpSym⟩ := cjImpl epImpl epsilonMulVecMulVec el fx argumentInProof_483 dimInProof_2 lieClosure h t s coeffIffRange T (fun m => N₀ * M * m.factorial)
     (fun m => ⟨mul_pos powerSeries m.factorial_pos, SpanBoundArithmeticActionCondition.mul_right _⟩) fun N a => (pairIdentity N a).mono fun m d => d.mul_left _
   have submoduleInProof_20 : ∀ γ ∈ D.subMembership 3, padicAlgCl_2.mapMatrix (subalgebraMapMatrix fun m => (B (N₀ * M * m.factorial) γ).1) * w = w * isAlgebraicIff continuousOnFinsetSum γ.1 := fun γ m =>
     (submoduleExpSym _ ((el D).2.2.1 γ m) (isIntegralInProof.mapMatrix (subalgebraMapMatrix _)) fun k => (hB _ (mul_pos powerSeries k.factorial_pos) (SpanBoundArithmeticActionCondition.mul_right _) γ m).symm).trans
@@ -124,7 +124,7 @@ theorem lieInProof_69 (addBound_3 : F.LieSubmoduleCondition) (valuationLePow : E
     exact (ZMod.intCast_eq_intCast_iff_dvd_sub _ _ N).1 ((a3.trans a2).trans (map_intCast _ _)).symm
   · have := congrArg det (MvPolynomialIsHomogeneousCondition.isKillingDistinct w1Impl.2 (mul_nonsing_inv _ w1Impl.1))
     rw [det_mul, det_mul, det_transpose, mul_right_comm, ← padicAlgCl_2.map_det, ← map_mul,
-      show isKillingDistinct D.L continuousOnFinsetSum = (algebraMap ℚ continuousOnFinsetSum).mapMatrix (isKillingDistinct D.L ℚ) from Matrix.ext fun _ _ => (map_intCast (algebraMap ℚ continuousOnFinsetSum) _).symm,
+      show killingMatrix D.L continuousOnFinsetSum = (algebraMap ℚ continuousOnFinsetSum).mapMatrix (killingMatrix D.L ℚ) from Matrix.ext fun _ _ => (map_intCast (algebraMap ℚ continuousOnFinsetSum) _).symm,
       ← RingHom.map_det] at this
     obtain ⟨m, a1, a2⟩ := (f1.and (j0Impl (y := 1) ((((detNeZero D.mem).isUnit.map (algebraMap ℚ continuousOnFinsetSum)).mul_right_cancel
       (this.trans (one_mul _).symm)).trans (map_one padicAlgCl_2).symm) a)).exists

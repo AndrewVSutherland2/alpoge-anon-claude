@@ -24,7 +24,7 @@ theorem expSym.distBound_4 (h : expSym Ω σ Λ K G) : ∃ (H : Matrix (Fin g) (
   let Γ : AddSubgroup (V (Fin g) × V (Fin g)) :=
     G.comap ((P'.comp (AddMonoidHom.snd _ _)).prod (AddMonoidHom.fst _ _))
   let L := Λ.comap P'
-  have aevalEqZero : ∀ {a a'}, (P a', a) ∈ G ↔ (a, a') ∈ Γ := Iff.rfl
+  have argumentInProof_447 : ∀ {a a'}, (P a', a) ∈ G ↔ (a, a') ∈ Γ := Iff.rfl
   have oneMemPow : ∀ a, ∃ a', (a, a') ∈ Γ := fun a => by
     obtain ⟨z, hz⟩ := h.right a
     obtain ⟨a', rfl⟩ := P.surjective z
@@ -52,7 +52,7 @@ theorem expSym.distBound_4 (h : expSym Ω σ Λ K G) : ∃ (H : Matrix (Fin g) (
     · obtain ⟨q, hq⟩ := h.differentiableAtGtTop x
       obtain ⟨W, w1Impl, w2Impl, submoduleExpSym⟩ := eventually_nhds_iff.1 hq
       exact ⟨W, q, submoduleExpSym, w2Impl, fun z hz => (w1Impl z hz).1.differentiableWithinAt, fun γ hz =>
-        (w1Impl _ hz).2 _ (aevalEqZero.2 γ.2)⟩
+        (w1Impl _ hz).2 _ (argumentInProof_447.2 γ.2)⟩
     · have : ∀ z ∈ W ∩ W', ∃ c : ℂ, q' z = c • q z := fun z hz => by
         obtain ⟨a, rfl⟩ := P.surjective z
         obtain ⟨γ, rfl⟩ := powBoundInProof a
@@ -230,7 +230,7 @@ theorem expSym.distBound_4 (h : expSym Ω σ Λ K G) : ∃ (H : Matrix (Fin g) (
   · obtain ⟨l, rfl⟩ := P.surjective l
     exact (pe' l hl).1
   · obtain ⟨a', rfl⟩ := P.surjective z
-    exact ⟨_, (hc ⟨_, aevalEqZero.1 k⟩).trans (smul_smul _ _ _)⟩
+    exact ⟨_, (hc ⟨_, argumentInProof_447.1 k⟩).trans (smul_smul _ _ _)⟩
   · obtain ⟨U, hU⟩ := existsAddSubgroup_4 oneMemPow (K := n * (4 * n)) (by positivity)
     have powBoundInProof_3 : ((4 * n : ℕ) : ℝ) ≠ 0 := by positivity
     have natDegreeBound : ∀ a, n • a ∈ K → ∃ γ : Γ, ((n * (4 * n)) • γ).1.2 ∈ L ∧
@@ -257,7 +257,7 @@ theorem expSym.distBound_4 (h : expSym Ω σ Λ K G) : ∃ (H : Matrix (Fin g) (
         rw [div_mul_eq_mul_div, ← this, mul_div_cancel_right₀ _ (SpanBoundArithmeticActionCondition.valueNeZero _)]
     refine ⟨P.toLinearEquiv.toLinearMap ∘ₗ U, c 0, fun a ha => ?_⟩
     obtain ⟨γ, g1, g2⟩ := natDegreeBound a ha
-    refine ⟨aevalEqZero.2 (g2 ▸ ((4 * n) • γ).2), ?_, fun b hb => ?_⟩
+    refine ⟨argumentInProof_447.2 (g2 ▸ ((4 * n) • γ).2), ?_, fun b hb => ?_⟩
     · have e := hc ((4 * n) • γ)
       rw [(co g1 g1).1, g2] at e
       exact e.trans (smul_smul _ _ _)

@@ -28,7 +28,7 @@ def polynomialMvPolynomial_4 (dl : MvPolynomial (γ ⊕ Fin s) ℤ) (a b k : ℕ
 def polynomialMvPolynomial_41 (𝓜 : ModelInProof γ s Φ B) (g : Φ) : Polynomial (MvPolynomial (γ ⊕ (Fin s ⊕ Bool)) ℤ) := (𝓜.el g).map mvPolynomialInProof_162
 
 def towerConstantsPolynomial (𝓜 : ModelInProof γ s Φ B) (a b : ℕ) (κ : FrameTopSideSideData Φ B s) :
-    TowerConstantsImpl Φ s → Polynomial (MvPolynomial (γ ⊕ (Fin s ⊕ Bool)) ℤ)
+    FrameCoordIndex Φ s → Polynomial (MvPolynomial (γ ⊕ (Fin s ⊕ Bool)) ℤ)
   | .inl none => polynomialMvPolynomial_4 𝓜.dl a b 1 κ.side 0 (polynomialMvPolynomial_41 𝓜 (𝓜.inv κ.top))
   | .inl (some g) => polynomialMvPolynomial_4 𝓜.dl a b 2 κ.side 0 (polynomialMvPolynomial_41 𝓜 g * polynomialMvPolynomial_41 𝓜 (𝓜.inv κ.top))
   | .inr (.inl none) => polynomialMvPolynomial_4 𝓜.dl a b 0 κ.side 1 1
@@ -41,7 +41,7 @@ def polynomialMvPolynomial_45 (𝓜 : ModelInProof γ s Φ B) (l D a b : ℕ) (�
 def succMaxLe {φ : Type} [Fintype φ] (κ : φ → FrameTopSideSideData Φ B s) : ℕ := ∑ f, (∑ i, ((κ f).e i).natAbs + (κ f).N)
 
 def valuationIdentity_6 (𝓜 : ModelInProof γ s Φ B) {φ : Type} [Fintype φ] (κ : φ → FrameTopSideSideData Φ B s) (l D : ℕ) :
-    UniformlyEncardCondition γ (Fin s ⊕ Bool) (TowerConstantsImpl Φ s) φ where
+    UniformlyEncardCondition γ (Fin s ⊕ Bool) (FrameCoordIndex Φ s) φ where
   D := valuationEqSubring 𝓜.dl (l + D + 2) (succMaxLe κ)
   W := 𝓜.W.map mvPolynomialInProof_162
   z f := towerConstantsPolynomial 𝓜 (l + D + 2) (succMaxLe κ) (κ f)
@@ -112,18 +112,18 @@ theorem derivationIdentity_122 (g : Φ) : evalDerivation c x Θ (polynomialMvPol
   rw [polynomialMvPolynomial_41, mvPolynomialEqInl, hvImpl]
 
 theorem derivationIdentity_17 (u : Bool → Sˣ) (hx : ∀ j, x (.inr j) = u j) {a b : ℕ} (κ : FrameTopSideSideData Φ B s)
-    (ha : 2 ≤ a) (hb : ∀ i, (κ.e i).natAbs ≤ b) (i : TowerConstantsImpl Φ s) :
-    evalDerivation c x Θ (towerConstantsPolynomial 𝓜 a b κ i) = derivationInProof_2 c x (valuationEqSubring 𝓜.dl a b) * κ.towerImpl 𝓜 v u i := by
+    (ha : 2 ≤ a) (hb : ∀ i, (κ.e i).natAbs ≤ b) (i : FrameCoordIndex Φ s) :
+    evalDerivation c x Θ (towerConstantsPolynomial 𝓜 a b κ i) = derivationInProof_2 c x (valuationEqSubring 𝓜.dl a b) * κ.evalPoint 𝓜 v u i := by
   rcases i with (_ | g) | (_ | i) | i
   · refine (derivationIdentity_18 u hx 𝓜.dl κ.side _ (v (𝓜.inv κ.top)) (by omega) (by omega)
       (by rw [derivationIdentity_122 𝓜 hvImpl, pow_one])).trans ?_
-    simp [FrameTopSideSideData.towerImpl]
+    simp [FrameTopSideSideData.evalPoint]
   · refine (derivationIdentity_18 u hx 𝓜.dl κ.side _ (v g * v (𝓜.inv κ.top)) (by omega) (by omega)
       (by rw [mulIdentity_228, derivationIdentity_122 𝓜 hvImpl, derivationIdentity_122 𝓜 hvImpl]; ring)).trans ?_
-    simp [FrameTopSideSideData.towerImpl]
+    simp [FrameTopSideSideData.evalPoint]
   · refine (derivationIdentity_18 u hx 𝓜.dl κ.side _ 1 (by omega) (by omega)
       (by simp [evalDerivation])).trans ?_
-    simp [FrameTopSideSideData.towerImpl]
+    simp [FrameTopSideSideData.evalPoint]
   · have := hb i
     refine (derivationIdentity_18 u hx 𝓜.dl κ.side _ (v (𝓜.fr κ.frame i)) (by omega) (by omega)
       (by rw [derivationIdentity_122 𝓜 hvImpl, pow_one])).trans ?_
@@ -171,7 +171,7 @@ theorem valuationIdentityDerivation : ModelTowerConstantsCondition := by
     have hvImpl : ∀ f, derivationInProof_2 c' (x ∘ Sum.inl) 𝓜.dl * v f = evalDerivation c' (x ∘ Sum.inl) Θ (𝓜.el f) := fun f => by
       rw [← hU]; exact U.mul_inv_cancel_left _
     have hW' : evalDerivation c' (x ∘ Sum.inl) Θ 𝓜.W = 0 := by rw [← mvPolynomialEqInl]; exact hW
-    have hZ' : Z = (κ f).towerImpl 𝓜 v u := funext fun i => hValuationEqOne.mul_left_cancel ((hZImpl i).trans
+    have hZ' : Z = (κ f).evalPoint 𝓜 v u := funext fun i => hValuationEqOne.mul_left_cancel ((hZImpl i).trans
       (derivationIdentity_17 𝓜 hvImpl u hx (κ f) (by omega) (natAbsBound_6 κ f) i))
     have hβ' : β = (κ f).mvPolynomialInProof_4 𝓜 l D v u := hValuationEqOne.mul_left_cancel (hβ.trans
       (derivationIdentity_15 𝓜 hvImpl u hx (κ f) (by omega) (leAddLeftSingleLeSumLe κ f)))

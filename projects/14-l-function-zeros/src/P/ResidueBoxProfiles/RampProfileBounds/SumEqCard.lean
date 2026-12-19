@@ -10,7 +10,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.RpowNegOneStopTheory
+namespace ArtinLSeries.ProductFamilyEstimates.RpowNegOneStopTheory
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArtinLSeries.FamilyOperations
 
@@ -99,4 +99,4 @@ theorem sumEqCard {s δ e1 e5 e6 e7Impl κ u v submatrixInProof_10 submatrixInPr
   have hGBound : 0 ≤ e7Impl * s := mul_nonneg hValueNonneg_56 hs0
   nlinarith only [f1, f2, f3Impl, f4, f5, pairIdentity_2, valueEqZero_24, subgroupRelFderivIdentity, g1, g2, continuousLinearMapInProof, subgroupInProof_2, decayLog, liftExistsNatGe, impLieMem, subDep_3, finrankPosTransLe, hGBound, hLe_119, hLe_109, hκ, hu, hδ]
 
-end ArtinLSeries.CutOutInWeightImpl.RpowNegOneStopTheory
+end ArtinLSeries.ProductFamilyEstimates.RpowNegOneStopTheory

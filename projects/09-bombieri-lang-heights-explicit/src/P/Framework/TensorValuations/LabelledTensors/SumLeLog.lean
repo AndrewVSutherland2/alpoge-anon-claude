@@ -35,7 +35,7 @@ private theorem subadditiveGt (h0 : S ≠ 0) : Subadditive fun n => sInfLog F �
   linarith [((hm.kroneckerMapEqTrace hG0Impl hn).finrankBound_19 hG0Impl (singleEqMul S m n).1).rBound_13 hG0Impl (valueNeZero_8 h0 _)]
 
 private theorem tendstoGtAtTop_65 (h0 : S ≠ 0) :
-    Tendsto (fun n : ℕ => sInfLog F ℓ G (tensorPower n S) y / n) atTop (𝓝 (isAlgClosedIsLocalRing F ℓ G S y)) := by
+    Tendsto (fun n : ℕ => sInfLog F ℓ G (tensorPower n S) y / n) atTop (𝓝 (asymptoticSInfLog F ℓ G S y)) := by
   obtain ⟨x, hx⟩ := Function.ne_iff.1 h0
   have hb : BddBelow (Set.range fun n : ℕ => sInfLog F ℓ G (tensorPower n S) y / n) := by
     refine ⟨min 0 (-(padicValRat ℓ (S x) : ℝ)), ?_⟩
@@ -44,20 +44,20 @@ private theorem tendstoGtAtTop_65 (h0 : S ≠ 0) :
     · simp
     · exact (min_le_right _ _).trans (padicValRatBound_4 hG0Impl hx hn)
   convert (subadditiveGt hG0Impl h0).tendsto_lim hb
-  rw [isAlgClosedIsLocalRing, Subadditive.lim]
+  rw [asymptoticSInfLog, Subadditive.lim]
   congr 1
   ext r
   exact ⟨fun ⟨n, hn, hr⟩ => ⟨n, hn, hr.symm⟩, fun ⟨n, hn, hr⟩ => ⟨n, hn, hr.symm⟩⟩
 
-theorem atTopInProof_18 (h0 : S ≠ 0) (h : isAlgClosedIsLocalRing F ℓ G S y < a) :
+theorem atTopInProof_18 (h0 : S ≠ 0) (h : asymptoticSInfLog F ℓ G S y < a) :
     ∀ᶠ n : ℕ in atTop, ExpPolynomialCondition F ℓ G y (tensorPower n S) (n * a) := by
   filter_upwards [(tendstoGtAtTop_65 hG0Impl h0).eventually_lt_const h, eventually_gt_atTop 0] with n hn hn0Impl
   exact existsLtOfCsInfLtLogExp hG0Impl (valueNeZero_8 h0 n) ((div_lt_iff₀' (by exact_mod_cast hn0Impl)).1 hn)
 
-theorem mulPos (h0 : S ≠ 0) (h : isAlgClosedIsLocalRing F ℓ G S y < a) : ∃ n : ℕ, 0 < n ∧ ExpPolynomialCondition F ℓ G y (tensorPower n S) (n * a) :=
+theorem mulPos (h0 : S ≠ 0) (h : asymptoticSInfLog F ℓ G S y < a) : ∃ n : ℕ, 0 < n ∧ ExpPolynomialCondition F ℓ G y (tensorPower n S) (n * a) :=
   ((eventually_gt_atTop 0).and (atTopInProof_18 hG0Impl h0 h)).exists
 
-theorem ExpPolynomialCondition.mulLeR {n : ℕ} (h : ExpPolynomialCondition F ℓ G y (tensorPower n S) r) (h0 : S ≠ 0) : n * isAlgClosedIsLocalRing F ℓ G S y ≤ r := by
+theorem ExpPolynomialCondition.mulLeR {n : ℕ} (h : ExpPolynomialCondition F ℓ G y (tensorPower n S) r) (h0 : S ≠ 0) : n * asymptoticSInfLog F ℓ G S y ≤ r := by
   obtain ⟨x, hx⟩ := Function.ne_iff.1 h0
   rcases n.eq_zero_or_pos with rfl | hn
   · simpa [tensorPower] using h.padicValRatLeR hG0Impl (x := fun _ => Fin.elim0) (by simp [tensorPower])
@@ -68,7 +68,7 @@ theorem ExpPolynomialCondition.mulLeR {n : ℕ} (h : ExpPolynomialCondition F �
   · exact div_le_div_of_nonneg_right (h.rBound_13 hG0Impl (valueNeZero_8 h0 n)) n.cast_nonneg
 
 theorem ExpPolynomialCondition.mBound_2 {n : ℕ} (h : ExpPolynomialCondition F ℓ G y (tensorPower n S) (n * a)) (h0 : S ≠ 0) (hn : 0 < n) :
-    isAlgClosedIsLocalRing F ℓ G S y ≤ a :=
+    asymptoticSInfLog F ℓ G S y ≤ a :=
   le_of_mul_le_mul_left (h.mulLeR hG0Impl h0) (by exact_mod_cast hn)
 
 private theorem valuationIdentity_23 (h : ∀ᶠ n : ℕ in atTop, ExpPolynomialCondition F ℓ G y (tensorPower n S) (n * a)) :
@@ -95,8 +95,8 @@ private theorem integralGtSum {ι : Type} [Fintype ι] [DecidableEq ι] {T : ι 
   rw [tensorPower, ← (e i).symm.prod_comp]
   exact prod_congr rfl fun j _ => by rw [((e i).symm j).2]
 
-theorem sumLeLog_2 {ι : Type} [Fintype ι] (T : ι → (∀ v, X v) → ℚ) (h : ∀ i, T i ≠ 0 → isAlgClosedIsLocalRing F ℓ G (T i) y ≤ s)
-    (h0 : ∑ i, T i ≠ 0) : isAlgClosedIsLocalRing F ℓ G (∑ i, T i) y ≤ s + G * Real.log (Fintype.card ι) := by
+theorem sumLeLog_2 {ι : Type} [Fintype ι] (T : ι → (∀ v, X v) → ℚ) (h : ∀ i, T i ≠ 0 → asymptoticSInfLog F ℓ G (T i) y ≤ s)
+    (h0 : ∑ i, T i ≠ 0) : asymptoticSInfLog F ℓ G (∑ i, T i) y ≤ s + G * Real.log (Fintype.card ι) := by
   classical
   obtain ⟨i₀, -, -⟩ := exists_ne_zero_of_sum_ne_zero h0
   have hc : (0 : ℝ) < Fintype.card ι := by exact_mod_cast Fintype.card_pos_iff.2 ⟨i₀⟩

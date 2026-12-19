@@ -9,7 +9,7 @@ noncomputable section
 namespace ArithmeticProofFramework.FlatRealization.PropDecidableFlatTheory
 open Flat (Vleft)
 
-variable {S M Q : Type} [Fintype S] [Fintype M] [Fintype Q] [DecidableEq Q] {μ : S → ℚ} {a : kroneckerMapTraceEnd}
+variable {S M Q : Type} [Fintype S] [Fintype M] [Fintype Q] [DecidableEq Q] {μ : S → ℚ} {a : WeightedLabelledTensor}
   {φ : S → ∀ v, a.X v} (F : Flat) {G : ℝ}
 
 theorem HaveIPropDecidableCondition.labLeExp [Nonempty M] (ha : HaveIPropDecidableCondition a μ φ) (lab : S → M) {U : Type} [Fintype U]
@@ -34,7 +34,7 @@ theorem HaveIPropDecidableCondition.labLeExp [Nonempty M] (ha : HaveIPropDecidab
     ext p; constructor
     · rintro ⟨⟨v, hvImpl⟩, rfl⟩; obtain ⟨u, -, rfl⟩ := mem_map.1 hvImpl; exact ⟨u, rfl⟩
     · rintro ⟨u, rfl⟩; exact ⟨⟨.inr u, mem_map_of_mem _ (mem_univ u)⟩, rfl⟩
-  have h2 := kroneckerMapTraceEnd.expBound_16 F _ _ c hc (v₀ := .inr u₀) (mem_map_of_mem _ (mem_univ u₀)) q hG
+  have h2 := WeightedLabelledTensor.expBound_16 F _ _ c hc (v₀ := .inr u₀) (mem_map_of_mem _ (mem_univ u₀)) q hG
   rw [vleftIdentity_2 _ _ hr, vleftIdentity_2 _ (Sum.elim y₀ q)
     (by rw [Set.Sum.elim_range, Set.Sum.elim_range, hr])] at h2
   have h3 := (lab_4 (μ := μ) (φ := φ) lab q).evalDistinct (hp.recGt (.inr u₀) (c (.inr u₀)) q)
@@ -90,7 +90,7 @@ theorem HaveIPropDecidableCondition.expBound_61 [MulAction.IsPretransitive Γ M]
       lab_6 a (fun s => μ s.1) φ Prod.snd (fun _ : Unit => a.y v₀) (s.1, g • s.2) := by
     funext v; rcases v with w | _; exacts [hρ w g s, rfl]
   let c : (ext a (fun s => μ s.1) φ Prod.snd fun _ : Unit => a.y v₀).X (Sum.inr ()) → M := id
-  have h2 := kroneckerMapTraceEnd.expBound_64 (Γ := Γ) (M := M) F
+  have h2 := WeightedLabelledTensor.expBound_64 (Γ := Γ) (M := M) F
     (ext a (fun s => μ s.1) φ Prod.snd fun _ : Unit => a.y v₀) ρ₁ (fun g x => by
       have hq := hp; unfold HaveIPropDecidableCondition at hq; rw [hq, hq]; symm
       refine Fintype.sum_equiv ((Equiv.refl I).prodCongr (MulAction.toPerm g : Equiv.Perm M)) _ _

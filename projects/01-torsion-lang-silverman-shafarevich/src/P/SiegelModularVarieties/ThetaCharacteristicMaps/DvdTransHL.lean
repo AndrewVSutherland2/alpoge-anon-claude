@@ -3,7 +3,7 @@ import P.SiegelModularVarieties.ThetaCharacteristicMaps.BijOn
 set_option autoImplicit false
 
 noncomputable section
-namespace SiegelModularVarieties.SchemeSettingImpl
+namespace SiegelModularVarieties.ThetaCharacteristicMaps
 open Arithmetic.AbelianHeights Matrix Complex MvPolynomial
 
 theorem hdescHtwist (g M : ℕ) (hM : 0 < M) : CoprimeMatrixCondition g M hM := by
@@ -123,4 +123,4 @@ theorem dvdTransHL : FromBlocksCondition := by
     generalize (k' * (b j : ℕ) / L : ℕ) = v
     push_cast; field_simp; ring
 
-end SiegelModularVarieties.SchemeSettingImpl
+end SiegelModularVarieties.ThetaCharacteristicMaps

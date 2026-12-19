@@ -81,7 +81,7 @@ def NumberFieldFinrankCondition_21 : Prop := ∀ (d : ℕ) (J : ℝ), ∃ B : �
   {t : F | logHeight₁ t ≤ J}.encard ≤ B
 def MaxCandidateOrderCondition : Prop := MvPolynomialNumberFieldCondition_2 → NumberFieldLogHeightCondition_12 → NumberFieldFinrankCondition → NumberFieldLogHeightCondition_15 → NumberFieldFinrankCondition_15 → NumberFieldLiftConditionCondition → UnivFilterCondition → FilterCondition →
   NumberFieldFinrankCondition_21 → NumberFieldFinrankCondition_3
-def FilterConditionAbcStatementCondition : Prop := MvPolynomialNumberFieldCondition_5 → NumberFieldLogHeightCondition_12 → NumberFieldLiftConditionCondition_2 → NumberFieldLogHeightCondition_15 → NumberFieldLiftConditionCondition → UnivFilterCondition → FilterCondition →
+def PreperiodicCountOfSteps : Prop := MvPolynomialNumberFieldCondition_5 → NumberFieldLogHeightCondition_12 → NumberFieldLiftConditionCondition_2 → NumberFieldLogHeightCondition_15 → NumberFieldLiftConditionCondition → UnivFilterCondition → FilterCondition →
   NumberFieldFinrankCondition_21 → NumberFieldWeierstrassCurveCondition_5
 def AbcStatementNumberFieldCondition : Prop := (AbcStatement.PairCondition_3 → MvPolynomialNumberFieldCondition_2) ∧ (AbcStatement.PairCondition_2 → MvPolynomialNumberFieldCondition_5)
 def NumberFieldWeierstrassCurveCondition_134 : Prop := ∀ (F : Type) [Field F] [NumberField F] [DecidableEq F] (B : ℕ),

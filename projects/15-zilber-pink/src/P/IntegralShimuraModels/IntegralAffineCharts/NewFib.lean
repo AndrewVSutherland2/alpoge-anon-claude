@@ -18,7 +18,7 @@ theorem existsDetNatAbs (A : W.FinFiniteDimensionalAlgebraicData H N) (P : W.Pri
   obtain ⟨n1, n2Impl, -⟩ := new _ _ _ _ W _ H _ A p v P
   obtain ⟨j, ε₀, t₀⟩ := n1 y integrableGt
   obtain ⟨S, mulMemToSubmodule, cs, le⟩ := ((regSubMembership _ _ _ _ W _ H _ A p v P j).2.2 δ'.j d α M hα cp).1 ((mul_dvd_mul_right δ'.mulMemToSubmodule.idealMembership_2.1.2 _).trans ddImpl)
-  have t' := relativeInequalityAt h' t
+  have t' := isEvalAt_of_chartPoint h' t
   have pl : ∀ a : W.S δ'.j, W.subringInProof_10 y (W.π α a) (x' (ι' (δ'.φ a))) := fun a => (A.pull d α hα y m _ _).2 (t'.finrankBound δ'.mulMemToSubmodule.le a)
   obtain ⟨ε, gamSubring⟩ := existsOneMemInclusion v fun s u => (subringIff_4 m).1 (sLeT_3 mulMemToSubmodule.idealMembership_2 (toSubringLeSubring A (A.subMemSubmodule t₀)) (le.trans (sBoundIsIntegralLe (sup_le (sup_le (sLeSubring_2 t₀)
     fun _ ⟨a, u, e⟩ => (subringIff_4 m).2 ⟨_, (x' _).2, e ▸ pl ⟨a, u⟩⟩) (subringBound_13 A m)))) u)
@@ -49,17 +49,17 @@ theorem c3Impl (mvPolynomialEval_4 : IsNoetherianRingFiniteTypeCondition) (logGt
   · rintro M d α y b ⟨R, _, δ, ι, h⟩ x' E c c' hα m t
     exact existsDetNatAbs A P mvPolynomialEval_4 logGt_4 tendstoGtCompletion residueEqZero_2 regSubMembership fib new isAdicCompleteInProof elimBound_3 ok h hα dvd_rfl ((isRelPrimeBind P c).2.mul_left (c'.pow_left 2)) m t
   · rintro L M u c b ⟨R, _, δ, ι, h⟩ x' y E t
-    exact existsDetNatAbs A P mvPolynomialEval_4 logGt_4 tendstoGtCompletion residueEqZero_2 regSubMembership fib new isAdicCompleteInProof elimBound_3 ok h botLtIdentity (by simpa using u) (isRelPrimeBind P c).2 (relativeInequalityAt h t).zModIff ((adjoinIff y).symm ▸ t)
+    exact existsDetNatAbs A P mvPolynomialEval_4 logGt_4 tendstoGtCompletion residueEqZero_2 regSubMembership fib new isAdicCompleteInProof elimBound_3 ok h botLtIdentity (by simpa using u) (isRelPrimeBind P c).2 (isEvalAt_of_chartPoint h t).zModIff ((adjoinIff y).symm ▸ t)
   · rintro M a ⟨R, _, δ, ι, h⟩ b ⟨R', _, δ', ι', h'⟩ x x' y E E' t t'
     have F := fib _ _ _ _ W _ H _ A p v P M
-    have t := relativeInequalityAt h t
-    have t' := relativeInequalityAt h' t'
+    have t := isEvalAt_of_chartPoint h t
+    have t' := isEvalAt_of_chartPoint h' t'
     obtain ⟨Q, _, δ₁, η, η', ζ, finsuppAntidiagIffDegree, argInProof, eSImpl, cm, e, e'⟩ := (F R δ M R' δ').1 v.V (maximalIdeal v.V) (x.comp ι) (x'.comp ι') inferInstance
       (zModMembership v) isUnitInProof_50 P.pr.2.2.1.toIsHausdorff fun l l' a b a' b' h1 h2 h3 h4 => Subtype.ext <|
         (congrArg₂ (· * ·) (toPIdentitySubringEq A (t.finrankBound δ.mulMemToSubmodule.le) h1) (toPIdentitySubringEq A (t'.finrankBound δ'.mulMemToSubmodule.le) h4)).trans
           (Eq.trans (by ring) (congrArg₂ (· * ·) (toPIdentitySubringEq A (t.finrankBound δ.mulMemToSubmodule.le) h2) (toPIdentitySubringEq A (t'.finrankBound δ'.mulMemToSubmodule.le) h3)).symm)
     have l2Impl : W.S δ'.j ≤ δ₁.S := eSImpl ▸ le_sup_right
-    have t₁ : δ₁.RelativeInequalityAt ζ y := Pt.finrankBound (ε := ((comapIffValuation_3 v ζ).comp δ₁.lam).comp (inclusion eSImpl.ge)) (Pt.submoduleEqTop (fun r => by
+    have t₁ : δ₁.IsEvalAt ζ y := Pt.finrankBound (ε := ((comapIffValuation_3 v ζ).comp δ₁.lam).comp (inclusion eSImpl.ge)) (Pt.submoduleEqTop (fun r => by
       obtain ⟨u, w⟩ := finsuppAntidiagIffDegree.2.1 r
       have := t r
       rw [← e] at this

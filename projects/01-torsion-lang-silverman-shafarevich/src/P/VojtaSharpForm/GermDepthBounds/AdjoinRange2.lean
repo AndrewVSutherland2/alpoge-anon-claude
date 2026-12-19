@@ -53,7 +53,7 @@ private theorem yMembership_37 {K F : Type} [Field K] [CharZero K] [Field F]
     (z : PointImpl K F) (hz : SubmonoidEtaleCoordinatesIsOpenData z) (R : Subalgebra ℚ K) [Algebra.IsAlgebraic R K]
     (E : IntermediateField ℚ K) (hRE : R ≤ E.toSubalgebra)
     (hE : ∀ y ∈ E, IsIntegral R y → y ∈ z.A) {x : K} (hx : x ∈ z.A) {M : R[X]} (hM : M.Monic)
-    (hAevalEqZero : aeval x M = 0) (hM' : z.val (aeval x (derivative M)) ≠ 0) :
+    (argumentInProof_403 : aeval x M = 0) (hM' : z.val (aeval x (derivative M)) ≠ 0) :
     ∀ y ∈ (IntermediateField.adjoin E {x}).restrictScalars ℚ, IsIntegral R y → y ∈ z.A := by
   intro y hy hIsIntegralIdentity_2
   let : Algebra R E := RingHom.toAlgebra
@@ -73,7 +73,7 @@ private theorem yMembership_37 {K F : Type} [Field K] [CharZero K] [Field F]
     exact this
   have : IsIntegrallyClosed A := (isIntegrallyClosed_iff E).mpr fun {w} hw ↦
     ⟨⟨w, isIntegral_trans w hw⟩, rfl⟩
-  have hxR : IsIntegral R x := ⟨M, hM, hAevalEqZero⟩
+  have hxR : IsIntegral R x := ⟨M, hM, argumentInProof_403⟩
   have hxE : IsIntegral E x := hxR.tower_top
   set L := IntermediateField.adjoin E {x}
   have : FiniteDimensional E L := IntermediateField.adjoin.finiteDimensional hxE
@@ -92,7 +92,7 @@ private theorem yMembership_37 {K F : Type} [Field K] [CharZero K] [Field F]
     rw [map_zero, Polynomial.hom_eval₂, Polynomial.eval₂_map, hcoe]
     simpa [aeval_def] using hqw
   have hyL : y ∈ L := hy
-  have hFactorialBound : IsIntegral A g := hint g M hM hAevalEqZero
+  have hFactorialBound : IsIntegral A g := hint g M hM argumentInProof_403
   obtain ⟨q, hq, hqyImpl⟩ := hIsIntegralIdentity_2
   have hAy : IsIntegral A (⟨y, hyL⟩ : L) := hint _ q hq hqyImpl
   have key := mvPolynomialMemAdjoin_2 hgen hFactorialBound hAy
@@ -113,7 +113,7 @@ private theorem yMembership_37 {K F : Type} [Field K] [CharZero K] [Field F]
   have hCoeffEqMulPos : aeval g (M.map (algebraMap R A)) = 0 := by
     apply (algebraMap L K).injective
     rw [map_zero, aeval_def, Polynomial.hom_eval₂, Polynomial.eval₂_map, hcoe]
-    exact hAevalEqZero
+    exact argumentInProof_403
   have : Module.IsTorsionFree A L := by
     rw [Module.isTorsionFree_iff_algebraMap_injective]
     intro a b hab
@@ -358,7 +358,7 @@ private theorem yMembership_23 {K F ι : Type} [Field K] [CharZero K] [Field F]
     (h₀ : ∀ y ∈ E₀, IsIntegral R y → y ∈ z.A) (t : ι → K)
     (htop : IntermediateField.adjoin ℚ (Set.range t) = ⊤) (c : ι → R) (hc : ∀ l, (c l : K) ≠ 0)
     (hx : ∀ l, (c l : K) * t l ∈ z.A) (M : ι → R[X]) (hM : ∀ l, (M l).Monic)
-    (hAevalEqZero : ∀ l, aeval ((c l : K) * t l) (M l) = 0)
+    (argumentInProof_403 : ∀ l, aeval ((c l : K) * t l) (M l) = 0)
     (hM' : ∀ l, z.val (aeval ((c l : K) * t l) (derivative (M l))) ≠ 0) :
     ∀ y : K, IsIntegral R y → y ∈ z.A := by
   classical
@@ -380,7 +380,7 @@ private theorem yMembership_23 {K F ι : Type} [Field K] [CharZero K] [Field F]
       intro y hy hint
       have hRS : R ≤ (IntermediateField.adjoin ℚ ((E₀ : Set K) ∪ t '' S)).toSubalgebra :=
         hRE.trans (distInProof_12 _)
-      refine yMembership_37 z hz R _ hRS ih (hx l) (hM l) (hAevalEqZero l) (hM' l) y ?_ hint
+      refine yMembership_37 z hz R _ hRS ih (hx l) (hM l) (argumentInProof_403 l) (hM' l) y ?_ hint
       have hsetImpl : (E₀ : Set K) ∪ t '' ↑(insert l S) = ((E₀ : Set K) ∪ t '' S) ∪ {t l} := by
         rw [Finset.coe_insert, Set.image_insert_eq]
         ext v
@@ -399,7 +399,7 @@ private theorem yMembership_23 {K F ι : Type} [Field K] [CharZero K] [Field F]
   rw [htop] at hle
   exact hle trivial
 
-theorem adjoinRange_3 : LangConditionCondition_3 := by
+theorem adjoinRange_3 : MemRingOfSized := by
   intro updateInProof_19 integralNormalizationInProof F ι _ _ _ 𝒢 a X L t hr ht htop f hf
   refine ⟨?_, hf⟩
   set R := Algebra.adjoin ℚ (Set.range 𝒢.T) with hSubmoduleConditionEqMaxSubmodule

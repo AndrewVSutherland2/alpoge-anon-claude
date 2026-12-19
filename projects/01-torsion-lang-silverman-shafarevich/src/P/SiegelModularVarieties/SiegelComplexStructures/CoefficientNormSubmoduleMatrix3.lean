@@ -41,7 +41,7 @@ private theorem evalEqZero_29 {σ : Type} [Fintype σ] {P : MvPolynomial σ ℂ}
 
 end SiegelModularVarieties.QuotientGroupMkOutEqMulTheory
 
-theorem SiegelModularVarieties.QuotientGroupMkOutEqMulTheory.coefficientNormSubmoduleMatrix_3 : SiegelModularVarieties.coefficientNormImpl → SiegelModularVarieties.LieSubmoduleSubmoduleCondition_3 → SiegelModularVarieties.submoduleMatrix_4 → SiegelModularVarieties.BasisAevalIdentityCondition → SiegelModularVarieties.ClosedSubgroupCondition := by
+theorem SiegelModularVarieties.QuotientGroupMkOutEqMulTheory.coefficientNormSubmoduleMatrix_3 : SiegelModularVarieties.ComplexStructureFacts → SiegelModularVarieties.LieSubmoduleSubmoduleCondition_3 → SiegelModularVarieties.submoduleMatrix_4 → SiegelModularVarieties.BasisAevalIdentityCondition → SiegelModularVarieties.ClosedSubgroupCondition := by
   intro _ frameInProof_16 _ tailInProof_8 g M 𝒯 hstabInProof b u hu
   have baseInProof_25 : ∃ c', Base g M c' 𝒯 := by
     obtain ⟨-, -, -, c', -, -, -, -, -, -, hB⟩ := hstabInProof

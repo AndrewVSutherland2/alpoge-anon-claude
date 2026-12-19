@@ -66,7 +66,7 @@ theorem meanInProof_2 : FamIndepCondition_3 := by
       have : (finrank Ω (pImpl Ω (n • aMemB Ω s)) : ℤ) ≤ (n + 1) * (aMemB Ω s).asIdealEqP := by linarith
       exact_mod_cast this
     have ackBound_2 := mul_le_mul_of_nonneg_right a4Impl hvImpl
-    rw [ackBound, Finsupp.sum, Finset.sum_congr rfl (g := fun y => affineHeightImpl L s t y) fun y hy => by simp [hz y hy]]
+    rw [ackBound, Finsupp.sum, Finset.sum_congr rfl (g := fun y => heightAt L s t y) fun y hy => by simp [hz y hy]]
     push_cast at a1
     linarith
   generalize ackBound L t s s σ = r at step

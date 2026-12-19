@@ -57,7 +57,7 @@ theorem distBound_139 (P : Nat.Primes) {y f f' : Fin 3 → A.M.F} {u : A.M.F} {w
   have red : ∀ a b, dist (A.reduceFiltration P a) (A.reduceFiltration P b) ≤ dist a b := fun a b => by
     simpa using (A.distBound_3 P).dist_le_mul a b
   have evalBoundInProof := fun z z' => (distBound_22 (A.res P).mass P injectiveOnePoint z z' (0 : AlgebraicClosure (ZMod P))).1
-  have isOpenMemTarget : ∀ v, dist (w v ⊞₂ A.reduceFiltration P (f' v)) (A.reduceFiltration P (y v ⊞₂ f v)) ≤
+  have argumentInProof_479 : ∀ v, dist (w v ⊞₂ A.reduceFiltration P (f' v)) (A.reduceFiltration P (y v ⊞₂ f v)) ≤
       dist (A.reduceFiltration P (y v)) (w v) + δ + 1 := fun v => by
     have b := ArithmeticProofFramework.RadialMetricAction.distBound (w v) (A.reduceFiltration P (f' v)) (A.reduceFiltration P (y v)) (A.reduceFiltration P (f v))
     have := (red (f' v) (f v)).trans (dist_comm (f' v) (f v) ▸ hδ v)
@@ -78,6 +78,6 @@ theorem distBound_139 (P : Nat.Primes) {y f f' : Fin 3 → A.M.F} {u : A.M.F} {w
   rw [add] at t₃ h₂
   rw [dist_comm] at h₂
   simp only [Fin.sum_univ_three] at s₁ s₂ ⊢
-  linarith [isOpenMemTarget 0, isOpenMemTarget 1, isOpenMemTarget 2, red (massOnePoint A f) u]
+  linarith [argumentInProof_479 0, argumentInProof_479 1, argumentInProof_479 2, red (massOnePoint A f) u]
 
 end ArithmeticProofFramework.Ultralimits

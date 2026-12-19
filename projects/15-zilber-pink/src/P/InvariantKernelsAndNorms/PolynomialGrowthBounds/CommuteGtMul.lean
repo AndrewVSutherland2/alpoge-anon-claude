@@ -7,7 +7,7 @@ open Matrix Finset PureShimura.L
 open W (aevalIff_2 matrixInProof_6 TrdegOverCondition_2 IsStarProjectionCondition subgroupInProof_4 Pair DenMatrixCondition PrimeMatrixCondition matrixInProof_7)
 open InvariantKernel (isAlgebraicIff submonoidInProof_4 CardSubMembershipCondition MatrixRankEvalDistinctSpanData matrixInProof_8 matrixZModIdentity CommuteIsHomogeneousCondition submonoidInProof_5)
 open InvariantKernel.A FixedLocusForms FixedLocusForms.Bc
-open FixedLocusForms.SubmoduleSystem hiding M
+open FixedLocusForms.TraceFormEmbeddings hiding M
 variable {D H H' : Dt} {m : ℕ} {ρ : Fin D.n → FlipCondition m ℚ} {ψ a f : FlipCondition m ℚ} {z : FlipCondition m ℝ} {t : Fin 2 → FlipCondition D.n ℚ} {e : Fin 2 → FlipCondition m ℚ}
   {φ : Matrix (Fin D.n) (Fin H.n) ℚ} {φ' : Matrix (Fin H.n) (Fin H'.n) ℚ} {c y₀ : MatrixMvPolynomialCondition D.n ℝ} {y : MatrixMvPolynomialCondition H.n ℝ} {l α : FlipCondition D.n ℚ}
 theorem powIdentityIdentity (i : Fin D.n) : powIdentity_18 ρ (Pi.single i 1) = ρ i := by simp [powIdentity_18]
@@ -101,13 +101,13 @@ theorem homogeneousComponentIdentity_3 {g g' L : FlipCondition D.n ℝ} (h : MvP
   have w := congrArg transpose (show L * (g' * (1 + L)) = g' * (1 + L) from mulVec_injective (funext fun v => by
     simpa only [mulVec_mulVec] using (s (g' *ᵥ (1 + L) *ᵥ v)).1 (by rw [valuationStrictBound (A' := 1) (B' := 1) (i.trans (one_mul 1).symm), one_mulVec,
       one_mulVec, o])))
-  have k1Impl : Lᵀ * isKillingDistinct D.L ℝ = isKillingDistinct D.L ℝ * L := by rw [← congrArg (· * L) (k.isKillingDistinct j), mul_assoc, j, mul_one]
-  have k2Impl : g'ᵀ * isKillingDistinct D.L ℝ = isKillingDistinct D.L ℝ * g := by
+  have k1Impl : Lᵀ * killingMatrix D.L ℝ = killingMatrix D.L ℝ * L := by rw [← congrArg (· * L) (k.isKillingDistinct j), mul_assoc, j, mul_one]
+  have k2Impl : g'ᵀ * killingMatrix D.L ℝ = killingMatrix D.L ℝ * g := by
     rw [← congrArg (· * g) ((h.fderivIdentity i).isKillingDistinct (mul_eq_one_comm.1 i)), mul_assoc, mul_eq_one_comm.1 i, mul_one]
   simp only [transpose_mul, transpose_add, transpose_one] at w
   refine xEqY_4 two_pos (((isUnit_iff_isUnit_det _).2 (detNeZero (R := ℝ) D.mem).isUnit).mul_left_cancel ?_)
   simp only [two_smul]
-  linear_combination (norm := noncomm_ring) w * isKillingDistinct D.L ℝ - isKillingDistinct D.L ℝ * u - (1 + Lᵀ) * g'ᵀ * k1Impl - (1 + Lᵀ) * k2Impl * (L - 1) - k1Impl * g * (L - 1)
+  linear_combination (norm := noncomm_ring) w * killingMatrix D.L ℝ - killingMatrix D.L ℝ * u - (1 + Lᵀ) * g'ᵀ * k1Impl - (1 + Lᵀ) * k2Impl * (L - 1) - k1Impl * g * (L - 1)
 theorem MatrixMulApplyCondition.finrankBound (u : MatrixMulApplyCondition H D φ c) {g : FlipCondition D.n ℝ} (h : MvPolynomialIsHomogeneousCondition D.L g) (i : Function.Injective g.mulVec) (k : ∀ v, ∃ w, matrixInProof_4 φ *ᵥ w = g *ᵥ matrixInProof_4 φ *ᵥ v)
     (gc : g *ᵥ c = c) {x x' : MatrixMvPolynomialCondition H.n ℝ} (p : x ∈ H.X) (p' : x' ∈ H.X) (e : g *ᵥ (matrixInProof_4 φ *ᵥ x + c) = matrixInProof_4 φ *ᵥ x' + c) :
     (g *ᵥ ·) '' ((matrixInProof_4 φ *ᵥ · + c) '' H.X) = (matrixInProof_4 φ *ᵥ · + c) '' H.X := by

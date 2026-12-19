@@ -93,7 +93,7 @@ theorem MatrixZModCondition.stepLeReal [Infinite K] {Λ : Frobenius K} (h : Matr
   have hT' : Φ.subringInProof_10 Bᶜᶜ T := hT.congr (compl_compl B).symm
   have off : ∀ {t : ℝ} {u v : Ω → ℝ} {U V}, Φ.subringInProof_10 {ω | t ≤ u ω} U → Φ.subringInProof_10 {ω | t ≤ v ω} V →
       (∀ ω ∉ B, u ω = v ω) → U ⊓ S = V ⊓ S := fun hU hV huv =>
-    (hU.degreeOfLeN hS).isomorphicImpl ((hV.degreeOfLeN hS).congr (by ext ω; simp +contextual [huv ω]))
+    (hU.degreeOfLeN hS).unique ((hV.degreeOfLeN hS).congr (by ext ω; simp +contextual [huv ω]))
   refine (ξ.stepLeMul j s c c' (hS.isComplLinearMap hT') (fun a => ?_) (fun a => ?_) a).trans_eq ?_
   · exact ⟨hS.split hT' (h.z a), hS.split hT' (h.z' a), hS.split hT' (h'.z a),
       hS.split hT' (h'.z' a)⟩

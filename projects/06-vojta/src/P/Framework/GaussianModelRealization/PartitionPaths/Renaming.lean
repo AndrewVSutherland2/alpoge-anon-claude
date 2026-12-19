@@ -159,7 +159,7 @@ end ExportDependsOnTheory
 theorem MutuallyIndependent.pairwiseGtDisjoint {σ : Type} [Fintype σ] {Γ : σ → Type} {Z : ∀ α, MixedSampleSpace → Γ α} (h : MutuallyIndependent Z) :
     ∃ (g : mixedRenamingGroup) (I : σ → Finset MixedAlphabetIndex), Pairwise (fun α β => Disjoint (I α) (I β)) ∧
       ∀ α, DependsOn (moveVar g (Z α)) (I α : Set MixedAlphabetIndex) := by
-  obtain ⟨I, hI⟩ := Loc.productSubmodules h.1
+  obtain ⟨I, hI⟩ := Loc.pi h.1
   let c : σ → ℕ := fun α => Fintype.equivFin σ α
   have inj : Function.Injective c := Fin.val_injective.comp (Fintype.equivFin σ).injective
   choose k valuationBound_2 _ _ using fun α => moveIdentity_5 (c α) I
@@ -172,7 +172,7 @@ theorem MutuallyIndependent.pairwiseGtDisjoint {σ : Type} [Fintype σ] {Γ : σ
     rw [dependsOnIffElimInr, SamplePartition.IsSupportedOn, ← valuationBound_2 α, setoidEqElimInr, SamplePartition.moveIff]
     exact dependsOnIffElimInr.1 fun _ _ e => congrFun (hI e) α
   have ind := ExportDependsOnTheory.keyInductionOn dep disjointSpan
-  obtain ⟨g, hg⟩ := conj' (Loc.productSubmodules h.1) (Loc.productSubmodules ind.1) fun a => by
+  obtain ⟨g, hg⟩ := conj' (Loc.pi h.1) (Loc.pi ind.1) fun a => by
     simp only [funext_iff]
     rw [h.2, ind.2]
     exact Finset.prod_congr rfl fun α _ => (ExportDependsOnTheory.locInProof_6 (h.1 α) (k α) (a α)).symm

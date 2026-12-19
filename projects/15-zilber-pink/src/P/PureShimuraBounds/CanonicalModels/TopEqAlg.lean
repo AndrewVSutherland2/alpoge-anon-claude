@@ -12,7 +12,7 @@ theorem natDegreeNeEval : CardCondition_2 := fun _ _ _ _ _ _ p0 p1 v analyticAtG
     fun h => (mulIdentity_41 p0 p1 v analyticAtGtPolynomial e 1 (by rw [h, pow_one])).mono fun _ u => by simpa using u⟩
 set_option synthInstance.maxSize 9999 in
 set_option synthInstance.maxHeartbeats 200000 in
-theorem mulIdentityCardGt_6 {σ : Type} [Fintype σ] {R : ℕ} {S : (σ → ℂ) → Prop} {x} (b : ContainsSpecialLinearImpl R) (l : Fintype.card σ ≤ R) (h : ElimCardValuationSubringCondition R S) (s : S x)
+theorem mulIdentityCardGt_6 {σ : Type} [Fintype σ] {R : ℕ} {S : (σ → ℂ) → Prop} {x} (b : IsLarge R) (l : Fintype.card σ ≤ R) (h : ElimCardValuationSubringCondition R S) (s : S x)
     (i : ∀ᶠ y in 𝓝[≠] x, ¬ S y) : MvPolynomialMatrixCondition ℂ (A 5 R) x := fun j => by
   have : mulIdentity (cardGt b) (Fintype.card σ) 0 := ⟨l⟩
   have := (logDet.subringLinearMap (s := cardGt b) h).fderivEqZero.comp

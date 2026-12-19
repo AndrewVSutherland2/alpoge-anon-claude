@@ -8,7 +8,7 @@ public import P.GaloisPrimeEstimates.ResidueMeasureConditions.AttachDifNeg
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : PairMemDomUpperData L} {c c₁ k : ℕ} {κ : Type} [Fintype κ]
@@ -248,7 +248,7 @@ theorem zModEqComb (hH : NeZeroMeasurableConditionCondition L) (a : ℕ) :
     intro α
     refine hF w D.σ s D.g hWs hMvPolynomialEqZero uniformPoints tendstoAtTop_25 hIlo_3 _ (adjoinMembership α) (by rw [hn, hIloSubIdentity_5]; exact (D.JB α).of_applyInProof) ?_
       (D.JB α).le_one (by rw [hY, iY, hn, hIloSubIdentity_5, hT]; exact (hAdjoinMembershipIdentity_3 α).1) (by rw [hT]; exact (hAdjoinMembershipIdentity_3 α).2.2)
-    rw [← ZeroFreeHalfPlane.TowerConstantsImpl.ofApplyIdentity (D.finiteTypeEqSpec α) (hILeK α)]
+    rw [← ZeroFreeHalfPlane.AntitoneWindowProfile.ofApplyIdentity (D.finiteTypeEqSpec α) (hILeK α)]
     exact ZeroFreeHalfPlane.DepTauCardDepData.ofApply_2 _
   have hAnalyticOrderAtIdentity : ∀ α τ', Nonempty (w.AtTopMeasureCondition s τ' (D.M α)
       ((leRfl_2 D.σ (D.g.leRfl (D.iA α) (D.tA α)) ((D.finiteTypeEqSpec α).cardBoundLeRfl (D.iA α)) τ').of_applyInProof)) := by
@@ -260,7 +260,7 @@ theorem zModEqComb (hH : NeZeroMeasurableConditionCondition L) (a : ℕ) :
       intro i
       rw [hn, hIloSubIdentity_5]
       have := complexInProof_14 i
-      simp only [leRfl_2, TendstoFinsetSumCondition.leRfl, TowerConstantsImpl.cardBoundLeRfl]
+      simp only [leRfl_2, TendstoFinsetSumCondition.leRfl, AntitoneWindowProfile.cardBoundLeRfl]
       split_ifs <;> omega
     refine hF w τ' s D.g hWs hMvPolynomialEqZero uniformPoints tendstoAtTop_25 hIlo_3 _ (D.M α) (ZeroFreeHalfPlane.DepTauCardDepData.measurableConditionOfApply _ hf)
       (ZeroFreeHalfPlane.DepTauCardDepData.ofApply_2 _) (ZeroFreeHalfPlane.DepTauCardDepData.ofApplyLeOne _)
@@ -268,4 +268,4 @@ theorem zModEqComb (hH : NeZeroMeasurableConditionCondition L) (a : ℕ) :
   exact ⟨adjoinMembership_3, JB, fun α => (hAdjoinMembershipEqBy_2 α).some, fun α τ' => (hAnalyticOrderAtIdentity α τ').some, hJA, hJB⟩
 
 end TilesIsGaloisTheory
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

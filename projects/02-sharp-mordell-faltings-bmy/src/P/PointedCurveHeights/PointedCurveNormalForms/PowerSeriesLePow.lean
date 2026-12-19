@@ -4,7 +4,7 @@ noncomputable section
 
 open PowerSeries Finset
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms.SumIcoIcoCommCoeffZeroXMulTheory_3
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.SumIcoIcoCommCoeffZeroXMulTheory_3
 
 section
 
@@ -227,27 +227,27 @@ private theorem sumLeOne_17 {E : Type} [Field E] (v : AbsoluteValue E ℝ) {ι :
     supportHouseBound_42 hY0Impl hB hCoeffEqPosOfNeZero (a * b) fun k _ => hY k
   have hZN : supportHouse_2 v ρ (a * b) (Z - 1) ≤ 2 / c0 :=
     supportHouseBound_42 hZ0 hB hCoeffEqPosOfNeZero (a * b) hZImpl
-  have hValueNeZero : 0 ≤ 2 / c0 := by positivity
+  have argumentInProof_428 : 0 ≤ 2 / c0 := by positivity
   have primrecSuccPolynomial : 2 / c0 ≤ 1 := by rw [div_le_one (by linarith)]; exact hCoeffEqPosOfNeZero
   have hxu : 2 / c0 * u = 1 / (4 * t) := by rw [hc0]; field_simp; ring
   have hxt : 2 / c0 * t = 1 / (4 * u) := by rw [hc0]; field_simp; ring
   have hMulEqDivLeDivIff : 1 / (4 * t) ≤ 1 / 8 := by rw [div_le_div_iff₀ (by positivity) (by norm_num)]; linarith
   have hPowEqLeTrans_29 : 1 / (4 * u) ≤ 1 / 4 := by rw [div_le_div_iff₀ (by positivity) (by norm_num)]; linarith
   have hYbEqLam : supportHouse_2 v ρ (a * b) (Y ^ b - 1) ≤ 2 / c0 * u :=
-    supportHouseLePow_3 kInProof (a * b) hValueNeZero primrecSuccPolynomial hTraceIdentity b
+    supportHouseLePow_3 kInProof (a * b) argumentInProof_428 primrecSuccPolynomial hTraceIdentity b
   have hAlgebraMapEqBy : supportHouse_2 v ρ (a * b) (Z ^ a - 1) ≤ 2 / c0 * t :=
-    supportHouseLePow_3 kInProof (a * b) hValueNeZero primrecSuccPolynomial hZN a
+    supportHouseLePow_3 kInProof (a * b) argumentInProof_428 primrecSuccPolynomial hZN a
   have hP : ∀ i ∈ L, supportHouse_2 v ρ (a * b) (Y ^ e i * Z ^ f i - 1) ≤ 1 / 2 := by
     intro i hi
-    have h1 := supportHouseLePow_3 kInProof (a * b) hValueNeZero primrecSuccPolynomial hTraceIdentity (e i)
-    have h2 := supportHouseLePow_3 kInProof (a * b) hValueNeZero primrecSuccPolynomial hZN (f i)
+    have h1 := supportHouseLePow_3 kInProof (a * b) argumentInProof_428 primrecSuccPolynomial hTraceIdentity (e i)
+    have h2 := supportHouseLePow_3 kInProof (a * b) argumentInProof_428 primrecSuccPolynomial hZN (f i)
     have heImpl : (2 : ℝ) ^ e i ≤ u := pow_le_pow_right₀ (by norm_num) (he i hi)
     have hf' : (2 : ℝ) ^ f i ≤ t := pow_le_pow_right₀ (by norm_num) (hf i hi)
     have hx1 : 2 / c0 * 2 ^ e i ≤ 1 / 8 := by
-      calc 2 / c0 * 2 ^ e i ≤ 2 / c0 * u := mul_le_mul_of_nonneg_left heImpl hValueNeZero
+      calc 2 / c0 * 2 ^ e i ≤ 2 / c0 * u := mul_le_mul_of_nonneg_left heImpl argumentInProof_428
         _ ≤ 1 / 8 := by rw [hxu]; exact hMulEqDivLeDivIff
     have hx2 : 2 / c0 * 2 ^ f i ≤ 1 / 4 := by
-      calc 2 / c0 * 2 ^ f i ≤ 2 / c0 * t := mul_le_mul_of_nonneg_left hf' hValueNeZero
+      calc 2 / c0 * 2 ^ f i ≤ 2 / c0 * t := mul_le_mul_of_nonneg_left hf' argumentInProof_428
         _ ≤ 1 / 4 := by rw [hxt]; exact hPowEqLeTrans_29
     have hx1Impl : 0 ≤ 2 / c0 * 2 ^ e i := by positivity
     have hx2Impl : 0 ≤ 2 / c0 * 2 ^ f i := by positivity
@@ -360,7 +360,7 @@ theorem powerSeriesLePow_2 {E : Type} [Field E] (v : AbsoluteValue E ℝ) {ι : 
       _ = (∑ i ∈ L, v (h i) * ρ ^ w i) * (c0 / c1) := by rw [sum_mul]
       _ ≤ 1 * (c0 / c1) := mul_le_mul_of_nonneg_right hS hq0Impl
       _ = c0 / c1 := one_mul _
-  have hValueNeZero : 0 ≤ 2 / c1 := by positivity
+  have argumentInProof_428 : 0 ≤ 2 / c1 := by positivity
   have primrecSuccPolynomial : 2 / c1 ≤ 1 := by rw [div_le_one (by linarith)]; exact hByIdentity_804
   have hElimEqBy : ∀ W, supportHouse_2 v r W (Y - 1) ≤ 2 / c1 := fun W =>
     supportHouseBound_42 hY0Impl hB hByIdentity_804 W fun k _ => hY k
@@ -403,7 +403,7 @@ theorem powerSeriesLePow_2 {E : Type} [Field E] (v : AbsoluteValue E ℝ) {ι : 
         (supportHouseBound_20 hr0 W hValueNonneg hT0Impl).trans
           (mul_le_mul ih hTSubsetIcc (supportHouseNonneg_3 hr0 W T) hValueNonneg_21)
       have hYbEqLam : supportHouse_2 v r (W + 1) (Y ^ b - 1) ≤ 2 / c1 * u :=
-        supportHouseLePow_3 hr0 (W + 1) hValueNeZero primrecSuccPolynomial (hElimEqBy (W + 1)) b
+        supportHouseLePow_3 hr0 (W + 1) argumentInProof_428 primrecSuccPolynomial (hElimEqBy (W + 1)) b
       have hYW : supportHouse_2 v r W Y ≤ 2 := by
         have := supportHouseBound_14 (v := v) hr0 W (Y - 1) 1
         rw [sub_add_cancel, supportHouseEqOne] at this
@@ -469,4 +469,4 @@ theorem powerSeriesLePow_2 {E : Type} [Field E] (v : AbsoluteValue E ℝ) {ι : 
     rw [hr, one_div_pow, mul_one_div, div_le_one (by positivity)] at h1
     exact h1
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms.SumIcoIcoCommCoeffZeroXMulTheory_3
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.SumIcoIcoCommCoeffZeroXMulTheory_3

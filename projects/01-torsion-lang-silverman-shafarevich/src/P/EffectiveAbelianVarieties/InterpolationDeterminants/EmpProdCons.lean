@@ -5,21 +5,21 @@ namespace CanonicalHeights.P.SubDivExistsPairOfOneLtCardTheory
 open Set Module Matrix
 
 theorem metricStrictBound {T : Type} (W : Set T) (hW : W.Finite) (φ : T → ℂ) (N : Set T → Prop) (mono : ∀ A B, A ⊆ B → N B → N A) (emp : N ∅)
-    (pt : ∀ c ∈ W, N {w ∈ W | φ w = φ c}) (evalEqFderiv : ∀ s : Option (Fin 8 × Fin 8) → Set T, (∀ i, N (s i)) → ¬ W ⊆ ⋃ i, s i) :
+    (pt : ∀ c ∈ W, N {w ∈ W | φ w = φ c}) (argumentInProof_463 : ∀ s : Option (Fin 8 × Fin 8) → Set T, (∀ i, N (s i)) → ¬ W ⊆ ⋃ i, s i) :
     ∃ c ∈ W, ∃ ρ > (0 : ℝ), ¬ N {w ∈ W | 2 * ρ ≤ ‖φ w - φ c‖} ∧ ¬ N {w ∈ W | ‖φ w - φ c‖ ≤ ρ} := by
   let P : Set (T × T) := {p ∈ W ×ˢ W | ¬ N {w ∈ W | ‖φ w - φ p.1‖ ≤ ‖φ p.2 - φ p.1‖}}
   have signIdentity : ∀ Y ⊆ W, ¬ N Y → ∃ c ∈ Y, ∃ w ∈ Y, (c, w) ∈ P := fun Y hY h => by
     obtain ⟨c, hc⟩ : Y.Nonempty := nonempty_iff_ne_empty.2 fun e => h (e ▸ emp)
     obtain ⟨w, hw, valuationBound⟩ := exists_max_image Y (fun w => ‖φ w - φ c‖) (hW.subset hY) ⟨c, hc⟩
     exact ⟨c, hc, w, hw, ⟨hY hc, hY hw⟩, fun h' => h (mono _ _ (fun y hy => by exact ⟨hY hy, valuationBound y hy⟩) h')⟩
-  obtain ⟨c0, -, finsuppStrictBound, -, h0⟩ := signIdentity W subset_rfl fun h => evalEqFderiv (fun _ => W) (fun _ => h) (subset_iUnion (fun _ => W) none)
-  obtain ⟨⟨c, w⟩, ⟨⟨hc, -⟩, hp⟩, aevalEqZero⟩ := exists_min_image P (fun p => ‖φ p.2 - φ p.1‖) ((hW.prod hW).subset fun p hp => hp.1) ⟨_, h0⟩
-  dsimp only at hc hp aevalEqZero
-  generalize ‖φ w - φ c‖ = ρ at hp aevalEqZero
+  obtain ⟨c0, -, argumentInProof_399, -, h0⟩ := signIdentity W subset_rfl fun h => argumentInProof_463 (fun _ => W) (fun _ => h) (subset_iUnion (fun _ => W) none)
+  obtain ⟨⟨c, w⟩, ⟨⟨hc, -⟩, hp⟩, argumentInProof_447⟩ := exists_min_image P (fun p => ‖φ p.2 - φ p.1‖) ((hW.prod hW).subset fun p hp => hp.1) ⟨_, h0⟩
+  dsimp only at hc hp argumentInProof_447
+  generalize ‖φ w - φ c‖ = ρ at hp argumentInProof_447
   have ackBound_4 : 0 < ρ := by
     by_contra h
     exact hp (mono _ _ (fun y hy => by exact ⟨hy.1, sub_eq_zero.1 (norm_le_zero_iff.1 (hy.2.trans (not_lt.1 h)))⟩) (pt c hc))
-  refine ⟨c, hc, ρ, ackBound_4, fun h => evalEqFderiv (fun o => o.elim {w ∈ W | 2 * ρ ≤ ‖φ w - φ c‖} fun i =>
+  refine ⟨c, hc, ρ, ackBound_4, fun h => argumentInProof_463 (fun o => o.elim {w ∈ W | 2 * ρ ≤ ‖φ w - φ c‖} fun i =>
     {w ∈ W | ⌊2 * (φ w - φ c).re / ρ⌋ + 4 = (i.1 : ℕ) ∧ ⌊2 * (φ w - φ c).im / ρ⌋ + 4 = (i.2 : ℕ)}) ?_ fun y hy => ?_, hp⟩
   · rintro (_ | i)
     · exact h
@@ -33,7 +33,7 @@ theorem metricStrictBound {T : Type} (W : Set T) (hW : W.Finite) (φ : T → ℂ
     have k2Impl := key _ _ (b.2.2.trans a.2.2.symm)
     rw [← Complex.sub_re, sub_sub_sub_cancel_right] at k1Impl
     rw [← Complex.sub_im, sub_sub_sub_cancel_right] at k2Impl
-    linarith [aevalEqZero _ m, Complex.norm_le_abs_re_add_abs_im (φ w' - φ c')]
+    linarith [argumentInProof_447 _ m, Complex.norm_le_abs_re_add_abs_im (φ w' - φ c')]
   · by_cases h2 : 2 * ρ ≤ ‖φ y - φ c‖
     · exact mem_iUnion.2 ⟨none, hy, h2⟩
     have key : ∀ u : ℝ, |u| < 2 * ρ → ∃ i : Fin 8, ⌊2 * u / ρ⌋ + 4 = (i : ℕ) := fun u hu => by
@@ -101,7 +101,7 @@ theorem ackBound (R C Z : ℕ) (hR : 1 ≤ R) (hC : R + 65536 ≤ C) (hZImpl : 2
 
 theorem fin {r r' A s C Z J : ℕ} {ρ D D' H w : ℝ} (ackBound_4 : 0 < ρ) (tendstoGtAtTop : 0 < r') (r1 : r ≤ 2 * r') (r2 : r < 2 ^ J) (hJImpl : J * A ≤ s) (s0 : 0 < s) (hZImpl : 2 ≤ Z)
     (hA : 48 * Z ^ 2 * (C + 2) < A) (hH : H ≤ (s + C * s) * (2 * Z)) (hD : D ≤ Z * (r * H + r * Real.log r)) (hD' : D' ≤ Z * (r * H + r * Real.log r))
-    (finsuppStrictBound : w = 1 ∨ w = (r ^ (2 * r) : ℕ)) (h : Real.log (((2 * ρ) ^ (A * s)) ^ r') - Real.log ((ρ ^ (A * s)) ^ r') ≤ D + D' + 2 * Real.log w) : False := by
+    (argumentInProof_399 : w = 1 ∨ w = (r ^ (2 * r) : ℕ)) (h : Real.log (((2 * ρ) ^ (A * s)) ^ r') - Real.log ((ρ ^ (A * s)) ^ r') ≤ D + D' + 2 * Real.log w) : False := by
   have l2Impl := Real.log_two_gt_d9
   have expLeNorm := Real.log_two_lt_d9
   have analyticAtInProof := Real.log_natCast_nonneg r
@@ -113,7 +113,7 @@ theorem fin {r r' A s C Z J : ℕ} {ρ D D' H w : ℝ} (ackBound_4 : 0 < ρ) (te
     rw [Real.log_pow] at this
     nlinarith [Nat.cast_nonneg (α := ℝ) J]
   have lw : Real.log w ≤ 2 * r * Real.log r := by
-    rcases finsuppStrictBound with rfl | rfl
+    rcases argumentInProof_399 with rfl | rfl
     · rw [Real.log_one]
       positivity
     · rw [Nat.cast_pow, Real.log_pow]
@@ -128,7 +128,7 @@ theorem fin {r r' A s C Z J : ℕ} {ρ D D' H w : ℝ} (ackBound_4 : 0 < ρ) (te
   have t2 : r * H ≤ 2 * r' * ((s + C * s) * (2 * Z)) := (mul_le_mul_of_nonneg_left hH (by positivity)).trans (mul_le_mul_of_nonneg_right b (by positivity))
   have t3Impl := mul_le_mul_of_nonneg_left (add_le_add t2 t1) (show (0 : ℝ) ≤ Z by positivity)
   have univPiFinset := mul_lt_mul_of_pos_right a p
-  have ltOfLeOfNeSubAddCancel : (0 : ℝ) ≤ A * (r' * s) * (Real.log 2 - 1 / 2) := mul_nonneg (by positivity) (by linarith)
+  have argumentInProof_482 : (0 : ℝ) ≤ A * (r' * s) * (Real.log 2 - 1 / 2) := mul_nonneg (by positivity) (by linarith)
   have powBoundInProof_10 : (0 : ℝ) ≤ Z ^ 2 * C * (r' * s) := by positivity
   have submoduleIffSubalgebra : (0 : ℝ) ≤ (Z - 1) * Z * (r' * s) := mul_nonneg (mul_nonneg (by linarith) (by linarith)) p.le
   have t8 : (0 : ℝ) ≤ (Z - 1) * (r' * s) := mul_nonneg (by linarith) p.le

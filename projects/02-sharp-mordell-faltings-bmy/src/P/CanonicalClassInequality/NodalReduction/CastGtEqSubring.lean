@@ -154,7 +154,7 @@ theorem lieSubalgebraLeCard (k : SchemeBranchSmoothCurveIntegralData) (hB : Elim
     have := hC.ratFunc_8 L (S.K i)
     infer_instance
   have hOrderEqCastGt : ∀ β x, M.Over x β → x.valuationIdentity (cardEqAlgebraMap M β x) = 1 := fun β x hx => ((hcoImpl β).1 x hx).2
-  have rEqZero : ∀ β x, M.Over x β → cardEqAlgebraMap M β x ≠ 0 := fun β x hx h => by
+  have argumentInProof_438 : ∀ β x, M.Over x β → cardEqAlgebraMap M β x ≠ 0 := fun β x hx h => by
     have := hOrderEqCastGt β x hx
     rw [h, PlaceImpl.valuationEqWithZero] at this
     exact zero_ne_one this
@@ -183,13 +183,13 @@ theorem lieSubalgebraLeCard (k : SchemeBranchSmoothCurveIntegralData) (hB : Elim
       ring
     have hc : algebraMap Ω F (y.val (M.par β) - x.val (M.par β)) ≠ 0 := (map_ne_zero _).mpr hAevalIffEval
     have hc0 := hC.ratFunc Ω F y _ hAevalIffEval
-    rw [e, y.valuationIdentityEqMin hC (rEqZero β y hy) hc (by rw [hOrderEqCastGt β y hy, hc0]; norm_num),
+    rw [e, y.valuationIdentityEqMin hC (argumentInProof_438 β y hy) hc (by rw [hOrderEqCastGt β y hy, hc0]; norm_num),
       hOrderEqCastGt β y hy, hc0]
     rfl
   have hmem : ∀ β x, x ∈ E.support.filter (fun x => M.sp x = β) → M.Over x β :=
     fun β x hx => Or.inl (Finset.mem_filter.mp hx).2
   have hb0Impl : ∀ β, castGtEqSubring M E β ≠ 0 := fun β =>
-    Finset.prod_ne_zero_iff.mpr fun x hx => zpow_ne_zero _ (rEqZero β x (hmem β x hx))
+    Finset.prod_ne_zero_iff.mpr fun x hx => zpow_ne_zero _ (argumentInProof_438 β x (hmem β x hx))
   have hbv : ∀ β : S.endInProof, M.v β.1 (castGtEqSubring M E β) = 1 := fun β => by
     unfold castGtEqSubring
     rw [map_prod]
@@ -206,7 +206,7 @@ theorem lieSubalgebraLeCard (k : SchemeBranchSmoothCurveIntegralData) (hB : Elim
   have hAddEqBy_10 : ∀ y : PlaceImpl Ω F, y.valuationIdentity (castGtEqSubring M E (M.sp y)) = -E y := fun y => by
     unfold castGtEqSubring
     rw [prodEqSum_24 y.valuationIdentity (fun a a' ha ha' => hC.unfoldVAdd Ω F y a a' ha ha') (y.valuationIdentityIffExp hC.unfoldVAdd)
-      _ _ _ fun x hx => rEqZero _ x (hmem _ x hx)]
+      _ _ _ fun x hx => argumentInProof_438 _ x (hmem _ x hx)]
     rw [Finset.sum_eq_single y]
     · rw [hOrderEqCastGt _ y (M.overInProof y), mul_one]
     · intro x hx hxy
@@ -220,7 +220,7 @@ theorem lieSubalgebraLeCard (k : SchemeBranchSmoothCurveIntegralData) (hB : Elim
       -∑ x ∈ E.support.filter (fun x => M.sp x = β), E x := fun β => by
     have h1 : M.idealInProof Ω β 1 = 0 := by simpa using hK.submoduleInProof_136 β 1 one_ne_zero
     unfold castGtEqSubring
-    rw [prodEqSum_24 (M.idealInProof Ω β) (hK.mulEqAdd_3 β) h1 _ _ _ fun x hx => rEqZero _ x (hmem _ x hx),
+    rw [prodEqSum_24 (M.idealInProof Ω β) (hK.mulEqAdd_3 β) h1 _ _ _ fun x hx => argumentInProof_438 _ x (hmem _ x hx),
       ← Finset.sum_neg_distrib]
     exact Finset.sum_congr rfl fun x hx => by rw [hIdealIdentity_77 β x (hmem β x hx), mul_one]
   refine ⟨castGtEqSubring M E, ⟨hb0Impl, fun β => ?_, fun i P P' => (hbv ⟨i, P⟩).trans (hbv ⟨i, P'⟩).symm, ?_⟩,

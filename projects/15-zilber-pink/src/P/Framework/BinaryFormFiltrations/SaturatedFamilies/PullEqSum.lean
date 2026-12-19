@@ -64,17 +64,17 @@ private theorem mulBoundInProof_168 (𝔟 : SaturatedFamily M) {g : Matrix (Fin 
   have hugImpl : (u * g).det ≠ 0 := by simp [hd, hg]
   set D : M.Sub (Fin q) := piSubspace fun i : Fin q => X i
   set A : ℕ → M.Sub (Fin q) := fun e => ((𝔟.b e).comap (symPowMatrix (u * g) e)).map (trunc K q e)
-  have hA : Monotone A := 𝔟.monotoneGtComapSubmodule hugImpl q
+  have hA : Monotone A := 𝔟.monotoneGtComap hugImpl q
   set F : ℕ → M.Sub (Fin q) := fun e => D ⊓ A e
   have hF : Monotone F := fun a b h => inf_le_inf_left D (hA h)
   have hbdImpl : ∀ e, FiniteMassSubmoduleSystem.rank (F e) ≤ 𝔟.truncInProof g q X := fun e => by
     refine (FiniteMassSubmoduleSystem.strictMono_rank.monotone (hF (Nat.le_add_right e q))).trans ?_
-    rw [← FiniteMassSubmoduleSystem.subInfBotEq (SubmoduleSystem.Sub.comapSubmoduleEqBot (Matrix.nonsing_inv_mul _ (distBoundNeZero hu hd q (e + q)).isUnit))]
+    rw [← FiniteMassSubmoduleSystem.subInfBotEq (SubmoduleSystem.Sub.comapEqBot (Matrix.nonsing_inv_mul _ (distBoundNeZero hu hd q (e + q)).isUnit))]
     refine FiniteMassSubmoduleSystem.strictMono_rank.monotone ((SubmoduleSystem.Sub.leInfInfLeLeftLe _ _ _).trans ?_)
     refine le_inf (inf_le_right.trans ?_) (inf_le_left.trans (distBoundBound_6 hu q _ hX))
     simp only [A, SubmoduleSystem.Sub.hIdentity, matrixIdentity_16, ← SubmoduleSystem.Sub.comapEqV]
     rw [← truncEqDistBound hu (Nat.le_add_left q e), ← SubmoduleSystem.Sub.hIdentity]
-    exact (SubmoduleSystem.Sub.monoIdentity _ (SubmoduleSystem.Sub.comapSubmoduleLeB _ _)).trans (le_iSup_of_le (e + q) le_rfl)
+    exact (SubmoduleSystem.Sub.monoIdentity _ (SubmoduleSystem.Sub.comapLeB _ _)).trans (le_iSup_of_le (e + q) le_rfl)
   obtain ⟨b, hb, hlim⟩ := FiniteMassSubmoduleSystem.tendstoBound_6 F hF ⟨_, Set.forall_mem_range.2 hbdImpl⟩
   rw [SaturatedFamily.truncInProof, inf_comm]
   erw [CompleteRankLattice.infLeInfLeftRelBoundEq hA.directed_le D]
@@ -138,14 +138,14 @@ theorem SaturatedFamily.pullEqSum (𝔟 : SaturatedFamily M) (Λ : Frobenius K) 
     (𝔟.pull Λ).truncInProof (toZeroMatrix s) (Λ.q * m) X =
       ∑ r : Fin Λ.q, 𝔟.truncInProof (toZeroMatrix (Λ.up 1 s)) m fun j => X (Λ.q * j + r) := by
   set q := Λ.q
-  set J := 𝔟.supportMemIdeal (toZeroMatrix (Λ.up 1 s))
+  set J := 𝔟.truncComap (toZeroMatrix (Λ.up 1 s))
   let e : Fin m × Fin q ≃ Fin (q * m) := finProdFinEquiv.trans (finCongr (Nat.mul_comm m q))
   have he : ∀ y : Fin m × Fin q, ((e y : Fin (q * m)) : ℕ) = q * y.1 + y.2 := fun y => by
     simp [e, finProdFinEquiv_apply_val, add_comm]
   have hS : SubmoduleSystem.Sub.comap (selImpl K e.symm) (GradedFamily.pull q J (q * m) ⊓ piSubspace fun i : Fin (q * m) => X i) =
       SubmoduleSystem.Sub.pi fun r : Fin q => J m ⊓ piSubspace fun j : Fin m => X (q * j + r) := by
     ext y
-    simp only [SubmoduleSystem.Sub.comapSubmoduleIff_2, SubmoduleSystem.Sub.subMatrixEq, Submodule.mem_inf, SubmoduleSystem.Sub.submoduleSystemIff, frameIff, iffEquivIdentity,
+    simp only [SubmoduleSystem.Sub.comapIff_2, SubmoduleSystem.Sub.subMatrixEq, Submodule.mem_inf, SubmoduleSystem.Sub.submoduleSystemIff, frameIff, iffEquivIdentity,
       Function.comp_apply]
     have hy : ∀ (j : Fin m) (r : Fin q) (h), y (e.symm ⟨q * j + r, h⟩) = y (j, r) := fun j r h => by
       congr 1; rw [Equiv.symm_apply_eq]; exact Fin.ext (by rw [he])
@@ -153,7 +153,7 @@ theorem SaturatedFamily.pullEqSum (𝔟 : SaturatedFamily M) (Λ : Frobenius K) 
     rw [forall_and, ← e.forall_congr_right]
     simp [he, forall_comm (α := Fin m)]
   simp only [SaturatedFamily.truncInProof, SaturatedFamily.pullEqFam]
-  rw [← FiniteMassSubmoduleSystem.comapSubmoduleSel e.symm, hS, FiniteMassSubmoduleSystem.submoduleSystemEqSum]
+  rw [← FiniteMassSubmoduleSystem.comapSel e.symm, hS, FiniteMassSubmoduleSystem.submoduleSystemEqSum]
 
 end BinaryForms
 end ArithmeticProofFramework

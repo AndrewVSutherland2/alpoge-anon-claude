@@ -26,14 +26,14 @@ private lemma isIntegralGtAlgebraMap (t : K) (p : k[X]) :
 
 theorem hsmoothHdisc : CorollariesCondition_402 := by
   classical
-  intro hsmooth idealSpan_48 hdisc redInProof_16 k K _ _ _ _ t A hK ht hA isDedekindDomainHeightOneSpectrum_8
+  intro hsmooth idealSpan_48 hdisc redInProof_16 k K _ _ _ _ t A hK ht hA argumentInProof_385
   obtain ⟨𝓑, rfl, memUnivPi⟩ := hsmooth k K hK t ht
   obtain ⟨hω, Δ, hΔ, hdegImpl, hc⟩ := hdisc k K 𝓑
   have hsmoothInProof := (idealSpan_48 k K 𝓑).2.2.2.1 memUnivPi
   have hfin : FiniteDimensional k⟮𝓑.t⟯ K := 𝓑.ω.finiteDimensional_of_finite
   have oneLeExpExp : ∀ c ∈ A, Δ.eval c = 0 := by
     intro c hc'
-    obtain ⟨O, y, hO, hy, intermediateFieldAdjoin_54⟩ := isDedekindDomainHeightOneSpectrum_8 c hc'
+    obtain ⟨O, y, hO, hy, intermediateFieldAdjoin_54⟩ := argumentInProof_385 c hc'
     refine redInProof_16 k K 𝓑.t Δ ht hfin (fun s hs => ?_) c O y hO hy intermediateFieldAdjoin_54
     obtain ⟨c, hsum⟩ := hc s fun l => hs _ (hω l)
     rw [hsum]

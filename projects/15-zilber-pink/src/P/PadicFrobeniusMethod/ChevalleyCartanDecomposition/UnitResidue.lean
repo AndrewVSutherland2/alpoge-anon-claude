@@ -13,16 +13,16 @@ theorem _root_.PureShimuraBounds.subalgebraInProof_2.idealMemAdjoin : argInProof
   have hT := subgroupBound hR sz
   obtain ⟨c₀, _, hc₀⟩ := existsSubgroupIsUnit_2 σ sz hT.1
   choose op hopImpl hValueEqZero_15 using σ.topInProof
-  have hRingHomIdentity_3 : ∀ i, PureShimura.isKillingDistinct H.L ℤ i (op i) ≠ 0 := fun i h => hValueEqZero_15 i (by
-    have : PureShimura.isKillingDistinct H.L ℝ i (op i) = ((PureShimura.isKillingDistinct H.L ℤ i (op i) : ℤ) : ℝ) := by simp [PureShimura.isKillingDistinct]
+  have hRingHomIdentity_3 : ∀ i, PureShimura.killingMatrix H.L ℤ i (op i) ≠ 0 := fun i h => hValueEqZero_15 i (by
+    have : PureShimura.killingMatrix H.L ℝ i (op i) = ((PureShimura.killingMatrix H.L ℤ i (op i) : ℤ) : ℝ) := by simp [PureShimura.killingMatrix]
     rw [this, h, Int.cast_zero])
-  obtain ⟨c1, _, hc1⟩ : ∃ c1 ≤ subgroupInProof R₀ 3, ∀ i : Fin n, (PureShimura.isKillingDistinct H.L ℤ i (op i)).natAbs ≤ c1 :=
+  obtain ⟨c1, _, hc1⟩ : ∃ c1 ≤ subgroupInProof R₀ 3, ∀ i : Fin n, (PureShimura.killingMatrix H.L ℤ i (op i)).natAbs ≤ c1 :=
     ⟨_, le_rfl, fun i => (sz.isKillingDistinct _ _).mapDomainEqDegree hT.1 ((by omega : 4 ≤ R₀).trans (Nat.le_self_pow (by omega) R₀))⟩
   refine ⟨c₀ + c1 + 2, by beta_reduce; omega, by omega, fun Λ O _ I _ _ ok => ?_⟩
   have hu : IsUnit (((c₀ + c1 + 2).factorial : ℕ) : O) := ok.unit'
   have γ : StdIsUnitSepKaData H O := let δ := hc₀ _ (by omega) O hu; ⟨δ.1, δ.2, δ.3, δ.4, δ.5⟩
-  have hκ : ∀ i, H.wt i ≠ 0 → IsUnit (PureShimura.isKillingDistinct H.L O i (op i)) := fun i _ => by
-    have : PureShimura.isKillingDistinct H.L O i (op i) = ((PureShimura.isKillingDistinct H.L ℤ i (op i) : ℤ) : O) := by simp [PureShimura.isKillingDistinct]
+  have hκ : ∀ i, H.wt i ≠ 0 → IsUnit (PureShimura.killingMatrix H.L O i (op i)) := fun i _ => by
+    have : PureShimura.killingMatrix H.L O i (op i) = ((PureShimura.killingMatrix H.L ℤ i (op i) : ℤ) : O) := by simp [PureShimura.killingMatrix]
     rw [this]
     exact isUnitIdentity hu (hRingHomIdentity_3 i) ((hc1 i).trans (by omega))
   refine ⟨fun t₀ ht₀ hreg g hg hcg => subringEqMul_7 γ hopImpl hκ t₀ ht₀ hreg g hg hcg, fun y₀ y hy0 hu' hy => ?_⟩
@@ -34,7 +34,7 @@ open PureShimuraBounds.subalgebraInProof_2 (argInProof_2 subgroupInProof Sc subg
 open SubgroupZModCondition (SingleSubmoduleSpanCoprimeData)
 open Decompositions (ProjectiveVarietiesCondition diagonalFMembershipDiagonal StdIsUnitSepKaData subringPadicAlgCl)
 open IsLocalRing PowerSeries
-theorem _root_.PureShimuraBounds.subalgebraInProof_2.existsSubgroupIsUnit_4 {n l : ℕ} {H : SingleSubmoduleSpanCoprimeData n l} (σ : Std H) {R₀ : ℕ} (hR : PureShimuraBounds.ContainsSpecialLinearImpl R₀) (sz : Sc R₀ H.L) : ∃ c ≤ subgroupInProof R₀ 3 + subgroupInProof R₀ 4, 0 < c ∧ ∀ c', c ≤ c' → ∀ (k : Type) [Field k], IsUnit (c'.factorial : k) →
+theorem _root_.PureShimuraBounds.subalgebraInProof_2.existsSubgroupIsUnit_4 {n l : ℕ} {H : SingleSubmoduleSpanCoprimeData n l} (σ : Std H) {R₀ : ℕ} (hR : PureShimuraBounds.IsLarge R₀) (sz : Sc R₀ H.L) : ∃ c ≤ subgroupInProof R₀ 3 + subgroupInProof R₀ 4, 0 < c ∧ ∀ c', c ≤ c' → ∀ (k : Type) [Field k], IsUnit (c'.factorial : k) →
     StdIsUnitSepData H k ∧ StdIsUnitSepKaData H k ∧ ∀ Λ, SubringIsUnitCondition_3 H k Λ :=
   let ⟨c, p, a, b⟩ := existsSubgroupIsUnit σ sz (PureShimuraBounds.subalgebraInProof_2.rBound_8 hR); let ⟨d, q, _, e⟩ := PureShimuraBounds.subalgebraInProof_2.idealMemAdjoin n l H σ R₀ hR sz
   ⟨c + d, add_le_add p q, by omega, fun c' f k _ u => ⟨(b c' (by omega) k u).1, (b c' (by omega) k u).2, fun Λ =>
@@ -175,8 +175,8 @@ theorem _root_.PureShimuraBounds.subalgebraInProof_2.powDvdIdeal : argInProof_2 
         rw [mul_pow, ← map_pow, ← Units.val_pow_eq_pow_val, ← Units.val_pow_eq_pow_val, inv_pow, z1Impl]; simp)))))
   obtain ⟨d, d1, d2, d3, mulLePow⟩ : ∃ d, d = H.finrankEqSubmodule (fun j => ν j) ζ ∧ d ∈ G H Λ ⊤ ∧ τ.mapMatrix d = d ∧ d ^ e = 1 :=
     ⟨_, rfl, gMembership (Decompositions.subringMembership_5 _ _), by rw [mapMatrixEqUnits, z2Impl], by rw [univIdentitySupIdentityEq, z1Impl, singleIdentity_10]⟩
-  obtain ⟨d', valuationIdentity_8, valueEqZero_18, -⟩ := γ.mulEqOne d2
-  obtain ⟨k, k1Impl, -, k2Impl⟩ := γ.mulEqMapMatrix δ (maximalIdeal O) τ (fun a b => by simpa using add_mem (t2 a) b) (γ.submoduleBound_2 d2).1 valueEqZero_18
+  obtain ⟨d', valuationIdentity_8, argumentInProof_441, -⟩ := γ.mulEqOne d2
+  obtain ⟨k, k1Impl, -, k2Impl⟩ := γ.mulEqMapMatrix δ (maximalIdeal O) τ (fun a b => by simpa using add_mem (t2 a) b) (γ.submoduleBound_2 d2).1 argumentInProof_441
     (fun _ a => submoduleMembership_10 (γ.submoduleBound_2 d2).2 a (Decompositions.addMemMvPolynomialMem Λ)) (mul_mem hg valuationIdentity_8) (fun A _ _ J ρ sj r1 _ addBound zMod_4 y y1Impl p p' p1 p2 => by
       have hAlgebraMapIdentity_133 := γ.map (algebraMap O A)
       have s2 := mapMatrixMemTop (algebraMap O A) γ.two d2
@@ -221,14 +221,14 @@ theorem _root_.PureShimuraBounds.subalgebraInProof_2.valuationLtOne_14 : argInPr
   obtain ⟨c2, _, h2⟩ := existsSubgroupIsUnit_3 σ sz hT.1
   refine ⟨c1 + c2, by beta_reduce; omega, by omega, ?_⟩
   clear hT
-  refine And.right (a := True) ⟨trivial, fun Λ O _ _ _ _ _ τ q θ hq ok t1 aut fromBlocksIdentity g hg => ?_⟩
+  refine And.right (a := True) ⟨trivial, fun Λ O _ _ _ _ _ τ q θ hq ok t1 aut argumentInProof_473 g hg => ?_⟩
   obtain ⟨γ, δ⟩ := h1 _ le_self_add O ok.unit'
   have μ := h2 _ le_add_self _ (map_natCast (residue O) _ ▸ ok.unit'.map (residue O))
   have γ' := γ.map (residue O)
   obtain ⟨θ', e⟩ := aut.1.exists_right_inv
   have mvPolynomialIff : ∀ {A : Type} [CommRing A] (φ : O →+* A), φ.mapMatrix θ ∈ intermediateFieldAlgebraicClosure H A Λ ∧ φ.mapMatrix θ ∈ intermediateFieldAlgebraicClosure H A (Λ : Set _)ᶜ := fun φ =>
-    ⟨mulIff_4.2 fun a b p q => (congrArg φ (by_contra fun z => p ((fromBlocksIdentity a b z).2 q))).trans (map_zero φ),
-      mulIff_4.2 fun a b p q => (congrArg φ (by_contra fun z => q ((fromBlocksIdentity a b z).1 (not_not.1 p)))).trans (map_zero φ)⟩
+    ⟨mulIff_4.2 fun a b p q => (congrArg φ (by_contra fun z => p ((argumentInProof_473 a b z).2 q))).trans (map_zero φ),
+      mulIff_4.2 fun a b p q => (congrArg φ (by_contra fun z => q ((argumentInProof_473 a b z).1 (not_not.1 p)))).trans (map_zero φ)⟩
   have fr : ∀ h : FlipCondition n O, ((residue O).mapMatrix h).map (· ^ q) = (residue O).mapMatrix (τ.mapMatrix h) := fun h =>
     Matrix.ext fun a b => (map_pow _ _ _).symm.trans (Ideal.Quotient.eq.2 (t1 _)).symm
   have e1 : (residue O).mapMatrix θ * (residue O).mapMatrix θ' = 1 := by rw [← map_mul, e, map_one]

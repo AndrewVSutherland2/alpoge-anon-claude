@@ -10,7 +10,7 @@ theorem neZeroMulPosMap : CramerGeneratesSolutionsGlobalData → ArithmeticAbeli
   intro _ co A J J' _ _ _ _ σ p j ρ u u' θ ϑ ν τ δ G G' P W f g S L inlInrSubmodule hτ
   have g0Impl : ∀ φ : A →ₐ[ℂ] ℂ, φ g ≠ 0 := fun φ => (inlInrSubmodule.map φ).ne_zero
   refine ⟨fun φ => mul_pos (L.gram φ (g0Impl φ)).1 (by positivity), fun U Φ V o analyticAtGtPolynomial hV => ?_⟩
-  have evalEqFderiv := (co p ℂ A J J' U Φ o analyticAtGtPolynomial).2 σ G G' P S.base S.top S.patch
+  have argumentInProof_463 := (co p ℂ A J J' U Φ o analyticAtGtPolynomial).2 σ G G' P S.base S.top S.patch
   have fd : ∀ y ∈ U, ∀ v x, fderiv ℂ (fun w => Φ w x) y v = ∑ i, (v ᵥ* V y) i * Φ y (δ i x) := fun y hy v x => by
     conv_lhs => rw [pi_eq_sum_univ' v]
     simp only [map_sum, map_smul, (hV y hy).2, smul_eq_mul, vecMul, dotProduct, Finset.mul_sum, Finset.sum_mul, mul_assoc]
@@ -22,8 +22,8 @@ theorem neZeroMulPosMap : CramerGeneratesSolutionsGlobalData → ArithmeticAbeli
   have t2 : ∀ y ∈ U, ∀ v i, fderiv ℂ (fun w => Φ w (τ i)) y v = (v ᵥ* V y) i := fun y hy v i => by
     rw [fd y hy]
     simp [hτ, apply_ite (Φ y)]
-  have differentiableAtGtTop := S.iter.differentiableAtGtTop p U _ _ _ evalEqFderiv
-  have last := S.iter.last p U _ _ _ evalEqFderiv
+  have differentiableAtGtTop := S.iter.differentiableAtGtTop p U _ _ _ argumentInProof_463
+  have last := S.iter.last p U _ _ _ argumentInProof_463
   generalize (fun w => toAffinePoint (Φ w : A →+* ℂ) G') = H at t1 differentiableAtGtTop last
   generalize (fun w => P.toAffinePoint (Φ w : A →+* ℂ)) = R at t1 differentiableAtGtTop last
   obtain ⟨ackBound_4, -, I, hI⟩ := L.pos

@@ -14,7 +14,7 @@ import P.CanonicalClassInequality.NodalReduction.TwoIdeal
 import P.CanonicalClassInequality.NodalReduction.CastGtEqSubring
 import P.CanonicalClassInequality.NodalReduction.ValuationIdentityPlace
 import P.CanonicalClassInequality.NodalReduction.SubmoduleMembership
-import P.CanonicalClassInequality.NodalReduction.SupportLeUniv
+import P.CanonicalClassInequality.NodalReduction.LinearMapKer3Laplacian
 import P.CanonicalClassInequality.NodalReduction.UnfoldVAddScale
 import P.CanonicalClassInequality.NodalReduction.SubmonoidMatrixConnect
 import P.CanonicalClassInequality.NodalReduction.RegularCondition

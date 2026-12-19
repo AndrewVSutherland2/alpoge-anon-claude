@@ -1,5 +1,5 @@
 import Mathlib
-import P.IntegralShimuraModels.IntegralLieConnections.RelativeInequalityAt
+import P.IntegralShimuraModels.IntegralLieConnections.IsEvalAt
 
 set_option autoImplicit false
 noncomputable section
@@ -185,10 +185,10 @@ theorem valInProof_17 : Val A x (1 : T.F) 1 :=
 theorem valInProof_14 {a : T.F} {c : ℂ} (h : Val A x a c) (hc0 : c ≠ 0) : Val A x a⁻¹ c⁻¹ := by
   obtain ⟨j, f, hf, g, hg, hdfImpl, torsionPoints, hx, ha, hc⟩ := h
   have hfx : T.ev x f ≠ 0 := by rw [← hc]; exact mul_ne_zero hc0 hx
-  have rEqZero : T.ι f ≠ 0 := by
+  have argumentInProof_438 : T.ι f ≠ 0 := by
     intro h0; apply hfx
     rw [(IsFractionRing.injective T.R T.Ω (h0.trans (map_zero _).symm)), map_zero]
-  have hφ : T.φ a ≠ 0 := by intro h0; apply rEqZero; rw [← ha, h0, zero_mul]
+  have hφ : T.φ a ≠ 0 := by intro h0; apply argumentInProof_438; rw [← ha, h0, zero_mul]
   refine ⟨j, g, hg, f, hf, torsionPoints, hdfImpl, hfx, ?_, ?_⟩
   · rw [map_inv₀, ← ha]; field_simp
   · rw [← hc]; field_simp
@@ -474,7 +474,7 @@ theorem subringMembership_105 (m : T.AlgebraicNumbersMatrixIntermediate) (I : Fi
   have hMapZeroIdentity_2 : T.matrixInProof_16 (T.k * (T.n + 1) + 1) (m.J I) := by
     apply matrixInProof_936 hg10 hg1
     rw [hMulIdentity_10, show T.k * (T.n + 1) + 1 + j1Impl = 1 * (T.k * (T.n + 1)) + (1 + j1Impl) by ring]
-    exact matrixInProof_589 (matrixInProof_543 (m.z1Impl (I 0)) _) (matrixInProof_589 T.hNeInProof_2.2 hf1)
+    exact matrixInProof_589 (matrixInProof_543 (m.z1Impl (I 0)) _) (matrixInProof_589 T.nu_ne_zero_and_weight_one.2 hf1)
   have hMatrixEqBy_13 : T.matrixInProof_16 (T.k * (T.n + 1) + 1) tendstoGtAtTop := by
     obtain ⟨j2Impl, f2, g2, hf2, hg2, he2Impl⟩ := (T.rangeIff _).1 (RingHom.mem_range_self T.φ (d i u))
     by_cases hPowIdentity_37 : g2 = 0

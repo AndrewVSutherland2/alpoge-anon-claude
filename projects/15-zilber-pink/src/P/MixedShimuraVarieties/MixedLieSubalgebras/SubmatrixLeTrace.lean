@@ -10,7 +10,7 @@ open MvPolynomial
 
 namespace N
 theorem lieBound_3 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) {M : ℕ} {𝔲 : Sub r} (D : distLeAdd g r M 𝔲) {𝔨 : Lie (g + r)} {p p' : Pt (g + r)}
-    (h : SubSubmoduleCondition 𝔨 p) (hp' : p' ∈ detEqUniv g r) (h1 : submoduleSubmodule 𝔨 p ⊆ D.aevalIdentity_2 p') (h2 : minpolyIdentity (lieInProof_2 𝔲 p') p' = minpolyIdentity (lieInProof_2 𝔲 p) p) :
+    (h : SubSubmoduleCondition 𝔨 p) (hp' : p' ∈ upperLeftSiegelDomain g r) (h1 : submoduleSubmodule 𝔨 p ⊆ D.aevalIdentity_2 p') (h2 : minpolyIdentity (lieInProof_2 𝔲 p') p' = minpolyIdentity (lieInProof_2 𝔲 p) p) :
     evalEqCoeff 𝔨 p ≤ evalEqCoeff (lieInProof_2 𝔲 p) p := by
   have : Countable (matrixSymplecticGroup (g + r) ℤ) := inferInstanceAs (Countable (_ → _ → ℤ))
   have m := fun T hT => (((l.extInProof_3 g r).2.2 T hT).2.2.2.2.2 𝔲 D.symm).1

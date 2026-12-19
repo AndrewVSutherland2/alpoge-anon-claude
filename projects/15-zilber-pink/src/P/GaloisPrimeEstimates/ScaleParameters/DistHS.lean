@@ -25,13 +25,13 @@ theorem cardPos_3 {x x' : w.A.M.F} {R R' B B' e e' δ S : ℝ} (hx : w.IsHomogen
           dist y z ^ 2 ≤ dist (w.A.reduceFiltration P y) (w.A.reduceFiltration P z) ^ 2 + 8 * S * K := by
   obtain ⟨y₀, hy₀, hdy⟩ := hx
   obtain ⟨z₀, hz₀, hDistStrictBound⟩ := hx'
-  obtain ⟨y, z, f, h1, h2, h3, h4, h5, rEqZero, hfsImpl, hred⟩ := ArithmeticProofFramework.ResidueGeometry.distBound_31 w.bGt hy₀ hz₀ hδ hS hS'
+  obtain ⟨y, z, f, h1, h2, h3, h4, h5, argumentInProof_438, hfsImpl, hred⟩ := ArithmeticProofFramework.ResidueGeometry.distBound_31 w.bGt hy₀ hz₀ hδ hS hS'
   have hR0Impl : 0 ≤ R := ArithmeticProofFramework.ResidueGeometry.StepCondition.valueNonneg_3 hy₀.range (ArithmeticProofFramework.ResidueGeometry.subEqOne _)
   have hS0 : 0 ≤ S := by linarith
   refine ⟨y, z, (dist_triangle y y₀ x).trans (by linarith), (dist_triangle z z₀ x').trans (by linarith), h3, h4,
     h5, ?_⟩
   intro ω K hK
-  refine TotalDegreeRegularCondition.EvalGtNcardCondition.mono ω (TotalDegreeRegularCondition.mulGt ω f rEqZero hK (hfsImpl ω.S)) le_rfl ?_
+  refine TotalDegreeRegularCondition.EvalGtNcardCondition.mono ω (TotalDegreeRegularCondition.mulGt ω f argumentInProof_438 hK (hfsImpl ω.S)) le_rfl ?_
   intro P _ hP
   have hSK : 8 * S * f P ≤ 8 * S * K := mul_le_mul_of_nonneg_left hP.le (by positivity)
   exact ⟨(hred P).1.trans hSK, (hred P).2.trans (by linarith)⟩
@@ -43,10 +43,10 @@ theorem distLeSqrt {x x' : w.A.M.F} {R R' B B' e e' δ S K η ε : ℝ} (hx : w.
     dist x x' ≤ η + 2 * (e + e' + 4 * δ) + Real.sqrt (8 * S * K) := by
   obtain ⟨y₀, hy₀, hdy⟩ := hx
   obtain ⟨z₀, hz₀, hDistStrictBound⟩ := hx'
-  obtain ⟨y, z, f, h1, h2, -, -, -, rEqZero, hfsImpl, hred⟩ := ArithmeticProofFramework.ResidueGeometry.distBound_31 w.bGt hy₀ hz₀ hδ hS hS'
+  obtain ⟨y, z, f, h1, h2, -, -, -, argumentInProof_438, hfsImpl, hred⟩ := ArithmeticProofFramework.ResidueGeometry.distBound_31 w.bGt hy₀ hz₀ hδ hS hS'
   have hR0Impl : 0 ≤ R := ArithmeticProofFramework.ResidueGeometry.StepCondition.valueNonneg_3 hy₀.range (ArithmeticProofFramework.ResidueGeometry.subEqOne _)
   have hS0 : 0 ≤ S := by linarith
-  have hm := TotalDegreeRegularCondition.mulGt ω f rEqZero hK (hfsImpl ω.S)
+  have hm := TotalDegreeRegularCondition.mulGt ω f argumentInProof_438 hK (hfsImpl ω.S)
   obtain ⟨P, -, hP1, hP2⟩ := TotalDegreeRegularCondition.EvalGtNcardCondition.exists ω (TotalDegreeRegularCondition.EvalGtNcardCondition.depGt ω h hm) hε
   have hyx : dist y x ≤ e + 2 * δ := (dist_triangle y y₀ x).trans (by linarith)
   have hzx : dist z x' ≤ e' + 2 * δ := (dist_triangle z z₀ x').trans (by linarith)

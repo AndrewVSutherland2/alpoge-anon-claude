@@ -88,10 +88,10 @@ def MatrixConditionSubringCondition_3 : Prop := MatrixCondition_15 fun c D => �
 def MatrixConditionCondition_29 : Prop := ModelClosedConditionCondition → PrimrecPrimrecRelCondition_2 → matrixCondition_8 → MatrixConditionSubringCondition_3
 def InfDistCondition_9 : Prop := SubringBaseCondition → IsOpenConvexCondition_4 → ForAllDataMatrixCondition_2 → MatrixConditionSubringCondition_3 → MvPolynomialSpanBoundCondition
 
-def ContainsSpecialLinearSubMembership_2 : Prop := ∀ (D : Dt) (a : D.IsCompactIndLinearIndependentYData) (j : Fin a.m), IsStarProjectionCondition D → ContainsSpecialLinearImpl D → ∀ φ : FlipCondition D.n ℚ →ₗ[ℚ] ℚ, φ 1 < 0 → ∀ m : ℚ,
+def ContainsSpecialLinearSubMembership_2 : Prop := ∀ (D : Dt) (a : D.IsCompactIndLinearIndependentYData) (j : Fin a.m), IsStarProjectionCondition D → HasNonscalarCommutant D → ∀ φ : FlipCondition D.n ℚ →ₗ[ℚ] ℚ, φ 1 < 0 → ∀ m : ℚ,
   ∃ γ ∈ D.subMembership 3, ∃ ε ∈ TrdegOverCondition_2 D, φ ε < m ∧ ∀ ω ∈ TrdegOverCondition_2 D, isAlgebraicIff γ *ᵥ ω *ᵥ zeroLocusGt (a.N j) = (ε * ω) *ᵥ zeroLocusGt (a.N j)
 def SubalgebraContainsSpecialLinear_2 : Prop := ChevalleyGroups.MorGtSubringCondition → IsFieldAdjoinCondition → ContainsSpecialLinearSubMembership_2
-def ContainsSpecialLinearMvPolynomial_8 : Prop := ∀ (D : Dt) (a : D.IsCompactIndLinearIndependentYData) (j : Fin a.m) k φ (m : ℕ), IsStarProjectionCondition D → ContainsSpecialLinearImpl D → D.OpensDifferentiableAtToMulData φ → mvPolynomialInProof_2.matrixInProof_18 D (D.subMembership 3) k φ →
+def ContainsSpecialLinearMvPolynomial_8 : Prop := ∀ (D : Dt) (a : D.IsCompactIndLinearIndependentYData) (j : Fin a.m) k φ (m : ℕ), IsStarProjectionCondition D → HasNonscalarCommutant D → D.OpensDifferentiableAtToMulData φ → mvPolynomialInProof_2.matrixInProof_18 D (D.subMembership 3) k φ →
   let c := fun (r : ℤ) x => ∫ t in (0 : ℝ)..1, SiegelModularVarieties.ex (-(r * t)) * φ (NormedSpace.exp (ad D.L ℝ ((6 * t) • cardIdentity_2 (a.N j))) *ᵥ x) /
     mvPolynomialInProof_22 D (NormedSpace.exp (ad D.L ℝ ((6 * t) • cardIdentity_2 (a.N j)))) x ^ k
   (∀ r < -(m : ℤ), ∀ x ∈ D.X, c r x = 0) → ∀ r < 0, ∀ x ∈ D.X, c r x = 0

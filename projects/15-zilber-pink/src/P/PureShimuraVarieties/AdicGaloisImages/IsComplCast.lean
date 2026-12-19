@@ -1,4 +1,4 @@
-import P.PureShimuraVarieties.AdicGaloisImages.ArithmeticActionToGrpCondition
+import P.PureShimuraVarieties.AdicGaloisImages.AdicInvariantsAndSemisimplicity
 import P.PureShimuraVarieties.GeneralPosition.YU
 
 set_option autoImplicit false
@@ -53,12 +53,12 @@ def MvPolynomialExpCondition : Prop := ∀ (ℓ : ℕ) [Fact ℓ.Prime] (j : ℚ
   (∀ k a b, ∃ q : Polynomial ℚ_[ℓ], q.eval₂ j θ = P k a b) → ∃ P₁ : ℤ → FlipCondition D₁.n ℚ_[ℓ], SubalgebraEndIdemSupportIdentityData D₁.L T P₁ ∧
     (∀ U, ElimInrCondition_2 P₁ (U.map (ι.map (Int.cast : ℤ → ℚ)).mulVecLin) → ElimInrCondition_2 P U) ∧ ∀ (g : FlipCondition D.n ℚ_[ℓ]) (g₁ : FlipCondition D₁.n ℚ_[ℓ]),
       g₁ * ι.map Int.cast = ι.map Int.cast * g → g₁ * Ω.map Int.cast = Ω.map Int.cast * g₁ → filterPadicAlgCl P (g.map j) → filterPadicAlgCl P₁ g₁
-def SubmoduleCardCondition_2 : Prop := ∀ (ℓ : ℕ) [Fact ℓ.Prime] (D : Dt) (g : FlipCondition D.n ℚ_[ℓ]), valuationSubringArithmeticAction D.L g → ∃ (L' : LieLattice D.n) (J : MatrixMvPolynomialCondition D.n ℝ) (h : J ∈ pts L')
-  (e : ℕ) (A A' : FlipCondition D.n ℤ) (α : FlipCondition D.n ℚ), D.subsemiringDep ⟨_, L', J, h⟩ α ∧ (isKillingDistinct L' ℤ).det = (isKillingDistinct D.L ℤ).det ∧
+def SubmoduleCardCondition_2 : Prop := ∀ (ℓ : ℕ) [Fact ℓ.Prime] (D : Dt) (g : FlipCondition D.n ℚ_[ℓ]), valuationSubringArithmeticAction D.L g → ∃ (L' : LieLattice D.n) (J : MatrixMvPolynomialCondition D.n ℝ) (h : J ∈ periodPoints L')
+  (e : ℕ) (A A' : FlipCondition D.n ℤ) (α : FlipCondition D.n ℚ), D.subsemiringDep ⟨_, L', J, h⟩ α ∧ (killingMatrix L' ℤ).det = (killingMatrix D.L ℤ).det ∧
     A.map (Int.cast : ℤ → ℚ) = (ℓ ^ e : ℚ) • α ∧ A'.map (Int.cast : ℤ → ℚ) = (ℓ ^ e : ℚ) • α⁻¹ ∧
     Dv ℓ 0 (α.map Rat.cast * g⁻¹) ∧ Dv ℓ 0 (g * α⁻¹.map Rat.cast)
-def SubringNumberFieldCondition : Prop := ∀ (n : ℕ) (Δ : ℤ), ∃ 𝒟 : Set (LieLattice n × MatrixMvPolynomialCondition n ℝ), 𝒟.Finite ∧ ∀ (L : LieLattice n) J (h : J ∈ pts L), (isKillingDistinct L ℤ).det = Δ →
-  ∃ p ∈ 𝒟, ∃ (h' : p.2 ∈ pts p.1) (κ : memPts n), Dt.subsemiringDep ⟨n, L, J, h⟩ ⟨n, p.1, p.2, h'⟩ (algebraMapIffMul κ)
+def SubringNumberFieldCondition : Prop := ∀ (n : ℕ) (Δ : ℤ), ∃ 𝒟 : Set (LieLattice n × MatrixMvPolynomialCondition n ℝ), 𝒟.Finite ∧ ∀ (L : LieLattice n) J (h : J ∈ periodPoints L), (killingMatrix L ℤ).det = Δ →
+  ∃ p ∈ 𝒟, ∃ (h' : p.2 ∈ periodPoints p.1) (κ : memPts n), Dt.subsemiringDep ⟨n, L, J, h⟩ ⟨n, p.1, p.2, h'⟩ (algebraMapIffMul κ)
 
 def CastMatrixCondition_2 : Prop := ∀ D : Dt, (∀ g : FlipCondition D.n ℤ, valuationSubringArithmeticAction D.L (g.map (Int.cast : ℤ → ℚ)) → ∀ y ∈ D.X, matrixInProof_4 (g.map Int.cast) *ᵥ y ∈ D.X →
   ∃ γ ∈ D.subMembership 1, γ.1 = g) ∧ ∀ γ ∈ D.subMembership 3, ∀ y ∈ D.X, arithmeticAction γ y = y → γ = 1
@@ -69,7 +69,7 @@ def AddSubgroupMatrixCondition (S : EvenAevalIdentityValuationData) : Prop := Un
     ∀ b, AdelicGaloisAction.HdImpl D y b → (g *ᵥ fun i => (b i : ℚ_[ℓ])) = fun i => (b i : ℚ_[ℓ])
 def MatrixCastCondition_6 : Prop := ∀ (D D₁ : Dt) (C : D.BaseBaseIsAlgebraicYData) (C₁ : D₁.BaseBaseIsAlgebraicYData) f ι Ω σ y u v, Bc D D₁ f ι Ω → C.SrcTgtCoreConditionToRData σ y y u →
   C₁.SrcTgtCoreConditionToRData σ (matrixInProof_4 (ι.map Int.cast) *ᵥ y) (matrixInProof_4 (ι.map Int.cast) *ᵥ y) v → ∀ N, 0 < N → expSym N (v N * ι) (ι * u N) ∧ expSym N (v N * Ω) (Ω * v N)
-def SubmoduleCondition_11 (S : EvenAevalIdentityValuationData) : Prop := ∀ D : Dt, ∀ y ∈ D.X, ∀ (s : Finset ℂ) (L' : LieLattice D.n) J (h : J ∈ pts L'), ∃ N : ℕ, 0 < N ∧
+def SubmoduleCondition_11 (S : EvenAevalIdentityValuationData) : Prop := ∀ D : Dt, ∀ y ∈ D.X, ∀ (s : Finset ℂ) (L' : LieLattice D.n) J (h : J ∈ periodPoints L'), ∃ N : ℕ, 0 < N ∧
   ∀ (d : ℕ) (A A' : FlipCondition D.n ℤ) (α : FlipCondition D.n ℚ), 0 < d → D.subsemiringDep ⟨_, L', J, h⟩ α → A.map (Int.cast : ℤ → ℚ) = (d : ℚ) • α →
     A'.map (Int.cast : ℤ → ℚ) = (d : ℚ) • α⁻¹ →
     (∀ σ : ℂ ≃+* ℂ, (∀ z ∈ s, σ z = z) → ∃ u, (S.C D).SrcTgtCoreConditionToRData σ y y u ∧ expSym (d ^ 2) (A * u (d ^ 2) * A') 0) →
@@ -83,6 +83,6 @@ def MatrixZModSubDepCondition_2 : Prop := ∀ S, IsAlgClosedMvPolynomialConditio
 def InrGtCondition (S : EvenAevalIdentityValuationData) : Prop := UniformBoundsCondition (S := S) fun D C ℓ _ y => ∀ j, RankMatrixCondition ℓ j → ∀ s T (P : ℤ → FlipCondition D.n ℂ), SubalgebraEndIdemSupportIdentityData D.L T P →
   (∀ g ∈ C.matrixZMod ℓ s y, Dv ℓ 2 (g - 1) → filterPadicAlgCl P (g.map j)) → ElimInrCondition_2 P (D.subDep y)
 def ExtSubalgebraCondition_2 : Prop := PolynomialIsIntegralCondition → IsAlgClosedCondition_2 → MvPolynomialExpCondition → MatrixCastCondition_6 → ∀ S, AddSubgroupMatrixCondition S → MatrixZModSubDepCondition S → InrGtCondition S
-def HImageDisjointAckConditionCondition : Prop := IsAlgClosedAlgCondition → PrimeAddSubmonoidCondition → AddSubgroupSubmoduleCondition_2 → IntegralBoundCenCondition → LamSurjectiveCondition → Nonempty EvenAevalIdentityValuationData → (∀ S, AddSubgroupMatrixCondition S ∧ InrGtCondition S) → ArithmeticActionToGrpCondition_2
+def HImageDisjointAckConditionCondition : Prop := IsAlgClosedAlgCondition → PrimeAddSubmonoidCondition → AddSubgroupSubmoduleCondition_2 → IntegralBoundCenCondition → LamSurjectiveCondition → Nonempty EvenAevalIdentityValuationData → (∀ S, AddSubgroupMatrixCondition S ∧ InrGtCondition S) → AdicInvariantsAndSemisimplicity
 
 end PureShimura.AdicGaloisImages

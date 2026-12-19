@@ -30,7 +30,7 @@ theorem FiniteCoverBallsOfCompactNormImageTheory.ackMembership (c₀ : MvPolynom
     simp only [NormedAddCommGroupNormedSpaceCond.rep, map_add, map_smul, Pi.add_apply, Pi.smul_apply, smul_add, smul_comm (χ z) a])
     fun u => ((h₂ A _ (aevalMemSubmodule_2 u)).2 y).1.trans (natDegreeEqQ u)
   refine ⟨T, _, C₁ * Real.sqrt (M ^ 2 * volume.real A), mul_nonneg (abs_nonneg C₂) (Real.sqrt_nonneg (M ^ 2 * C₁)),
-    mul_nonneg p₁ (Real.sqrt_nonneg _), fun u y y' => ?_, fun u B constantZeroImpl hB => ?_⟩
+    mul_nonneg p₁ (Real.sqrt_nonneg _), fun u y y' => ?_, fun u B argumentInProof_141 hB => ?_⟩
   · rw [hT, hT]
     exact FiniteCoverBallsOfCompactNormImageTheory.evalBoundInProof (h₃ ε ε0 A _ (aevalMemSubmodule_2 u)).1.2.1 (fun z => ((h₂ A _ (aevalMemSubmodule_2 u)).2 z).2.trans (natDegreeEqQ u)) y y'
   · have tg : IsCompactContDiffCondition A fun y => χ y • normedAddCommGroupNormedSpace κ ε (fun y => χ y • G.rep (K.ι u) c y) y :=
@@ -39,15 +39,15 @@ theorem FiniteCoverBallsOfCompactNormImageTheory.ackMembership (c₀ : MvPolynom
     refine ⟨s, hs, ((h₁ s).2 _ tg hs).trans ?_⟩
     rw [mul_assoc]
     exact mul_le_mul_of_nonneg_left (FiniteCoverBallsOfCompactNormImageTheory.aevalEqRange t.1 t.2.2 hM continuousOn_const (fun y hy => (congrArg norm (hT y u)).ge.trans (hB y hy))
-      measureReal_nonneg constantZeroImpl (FiniteCoverBallsOfCompactNormImageTheory.coeffEqSupport A B)) p₁
+      measureReal_nonneg argumentInProof_141 (FiniteCoverBallsOfCompactNormImageTheory.coeffEqSupport A B)) p₁
 
 theorem evalBoundAckMembershipMap : MvPolynomialEvalCondition_2 → ProjectiveVarietiesCondition_52 := by
   intro c₀ n V _ _ _ G Z K m c A χ κ J hp hκ hJImpl k δ δ0
   choose T C D C0 D0Impl evalBoundInProof h using fun l => FiniteCoverBallsOfCompactNormImageTheory.ackMembership c₀ K ((c₀.D1 n Z).1 _ (hp.differentiableAtGtTop l)).1 (hp.sub l) (hp.test l) hκ
     (Nat.one_div_pos_of_nat (n := k))
   refine FiniteCoverBallsOfCompactNormImageTheory.inlGt (fun l => (hp.test l).1) T C0 evalBoundInProof (p := fun u => ‖J k u‖) (Finset.sum_nonneg fun l (_ : l ∈ Finset.univ) => D0Impl l)
-    (fun u B constantZeroImpl hB => ?_) δ0
-  choose s hs b using fun l => h l u B constantZeroImpl (hB l)
+    (fun u B argumentInProof_141 hB => ?_) δ0
+  choose s hs b using fun l => h l u B argumentInProof_141 (hB l)
   have e : J k u = ∑ l, s l := K.inj (by rw [hJImpl, map_sum]; exact Finset.sum_congr rfl fun l _ => (hs l).symm)
   rw [e, Finset.sum_mul]
   exact norm_sum_le_of_le _ fun l _ => b l

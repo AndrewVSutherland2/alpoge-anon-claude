@@ -12,7 +12,7 @@ open scoped Polynomial.Bivariate
 namespace SizeMaxSizeCondition
 
 variable {F : Type} [Field F] [NumberField F] {K : Type} [Field K] [Algebra F K] {J : ℝ} {x y : K}
-  {G : ℕ → ℕ} (hG : ValuationCondition G) {i b : ℕ} {u v w : K}
+  {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b : ℕ} {u v w : K}
 include hG
 
 private theorem sumMemRange_25 {d : ℕ} {a : ℕ → K} (hd : d ≤ G^[i] b)
@@ -20,7 +20,7 @@ private theorem sumMemRange_25 {d : ℕ} {a : ℕ → K} (hd : d ≤ G^[i] b)
     SizeMaxSizeCondition F J x y (G^[i + 3] b) (∑ j ∈ Finset.range (d + 1), a j * v ^ j) := by
   have hcard : (Finset.range (d + 1)).card ≤ G^[i + 2] b := by
     rw [Finset.card_range]
-    have h₁ := hG.addLeMax 1 (G^[i] b)
+    have h₁ := hG.add_le_iterate 1 (G^[i] b)
     rw [← Function.iterate_add_apply] at h₁
     exact hG.up (i := 1 + i) (by omega) (by omega)
   refine SizeMaxSizeCondition.mprInProof hG (i := i + 2) hcard fun j hj => ?_

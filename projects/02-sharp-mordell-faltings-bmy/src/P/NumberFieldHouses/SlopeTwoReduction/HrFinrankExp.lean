@@ -73,7 +73,7 @@ private theorem infinitePlaceDistinct_3 (hB : NumberFieldFractionalIdealConditio
     (hT : ∀ v, 0 < T v)
     (hsum : finrank ℚ F * (Real.log (3 * finrankExp F) + normFinrank c) ≤ ∑ v, (v.mult : ℝ) * Real.log (T v)) :
     ∃ u : 𝓞 F, c ∣ u ∧ u ≠ 0 ∧ ∀ v : InfinitePlace F, T v / 3 ≤ v (u : F) ∧ v (u : F) ≤ T v := by
-  have hμ : 0 < finrankExp F := by linarith [(Arithmetic.AllDegreesForm.BinaryForms.DataImpl.finrankBoundValueNonneg F).2.1]
+  have hμ : 0 < finrankExp F := by linarith [(Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates.finrankBoundValueNonneg F).2.1]
   have h3μ : (0 : ℝ) < 3 * finrankExp F := by positivity
   set N : InfinitePlace F → ℝ := fun v => T v / (3 * finrankExp F) with hXIdentity_2
   have hN : ∀ v, 0 < N v := fun v => div_pos (hT v) h3μ
@@ -84,7 +84,7 @@ private theorem infinitePlaceDistinct_3 (hB : NumberFieldFractionalIdealConditio
     have hpos : (0 : ℝ) < |((Algebra.norm ℤ c : ℤ) : ℝ)| :=
       abs_pos.2 (by exact_mod_cast Algebra.norm_ne_zero_iff.mpr hc)
     rw [Ideal.absNorm_span_singleton, Nat.cast_natAbs, Int.cast_abs,
-      ← Arithmetic.AllDegreesForm.BinaryForms.DataImpl.NumberFieldNormFinrankCondition.logEqFinrank c hc, Real.exp_log hpos]
+      ← Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates.NumberFieldNormFinrankCondition.logEqFinrank c hc, Real.exp_log hpos]
   have hprodImpl : ((Ideal.absNorm (Ideal.span {c}) : ℕ) : ℝ) ≤ ∏ w, N w ^ w.mult := by
     have h1 : ∏ w, N w ^ w.mult = Real.exp (∑ w, (w.mult : ℝ) * Real.log (N w)) := by
       rw [Real.exp_sum]; refine Finset.prod_congr rfl fun w _ => ?_
@@ -122,10 +122,10 @@ end NumberFieldInfinitePlaceCondition_18
 open NumberFieldInfinitePlaceCondition_18 in
 theorem hrFinrankExp : FactorialOrderCondition_3 := by
   intro hB F _ _ x Δ θ a b r j hr hθ hb
-  obtain ⟨⟨-, hAlgebraMapNeZero⟩, ⟨-, -, hΔ, hInfinitePlace_28⟩, ⟨-, hll⟩, -⟩ := hb
-  have hl : aevalNeIdeal j a b ≠ 0 := hAlgebraMapNeZero j
+  obtain ⟨⟨-, argumentInProof_405⟩, ⟨-, -, hΔ, hInfinitePlace_28⟩, ⟨-, hll⟩, -⟩ := hb
+  have hl : aevalNeIdeal j a b ≠ 0 := argumentInProof_405 j
   have hr' : (2 : ℝ) ≤ r := by exact_mod_cast hr
-  have hμ : 2 ≤ finrankExp F := (Arithmetic.AllDegreesForm.BinaryForms.DataImpl.finrankBoundValueNonneg F).2.1
+  have hμ : 2 ≤ finrankExp F := (Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates.finrankBoundValueNonneg F).2.1
   have hLogEqLogNonneg_77 : 0 ≤ Real.log (3 * finrankExp F) := Real.log_nonneg (by linarith)
   have hLogNonnegIdentity_2 : 0 ≤ varLocalHeight Δ := Real.log_nonneg (le_max_left _ _)
   have hValuePos_26 : 0 ≤ θ := by linarith
@@ -135,7 +135,7 @@ theorem hrFinrankExp : FactorialOrderCondition_3 := by
   have hmult : (∑ w : InfinitePlace F, (w.mult : ℝ)) = finrank ℚ F := by
     exact_mod_cast InfinitePlace.sum_mult_eq
   have hd : (0 : ℝ) < finrank ℚ F := by exact_mod_cast Module.finrank_pos
-  have hArithmeticIdentity_2 := Arithmetic.AllDegreesForm.BinaryForms.DataImpl.finrankFinrankPos_5 F Δ Δ hΔ hΔ
+  have hArithmeticIdentity_2 := Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates.finrankFinrankPos_5 F Δ Δ hΔ hΔ
   have realInProof_36 : Real.log 3 ≤ 4 / 3 := logBound_468
   have hLamDistinct : 0 ≤ Real.log 3 := Real.log_nonneg (by norm_num)
   set s : InfinitePlace F → ℝ := fun v => (((r : ℝ) - 1) * θ + Real.log (v ((aevalNeIdeal j a b : 𝓞 F) : F))) / r
@@ -160,8 +160,8 @@ theorem hrFinrankExp : FactorialOrderCondition_3 := by
     fun v => logBound_396 (valuePos_54 hY0Impl v) (hYbEqLam v)
   have hCBoundIdentity : varLocalHeight Y ≤ θ := cBound_14 hY0Impl hValuePos_26 fun v => (hLogIdentity_207 v).2.trans (hMinLeIffIdentity v)
   have hc0 : Δ * Y ^ r ≠ 0 := mul_ne_zero hΔ (pow_ne_zero _ hY0Impl)
-  have hNLePow_3 := Arithmetic.AllDegreesForm.BinaryForms.DataImpl.finrankFinrankPos_5 F Δ (Y ^ r) hΔ (pow_ne_zero _ hY0Impl)
-  have hArithmeticIdentity_8 := Arithmetic.AllDegreesForm.BinaryForms.DataImpl.finrankFinrankPos_5 F Y Y hY0Impl hY0Impl
+  have hNLePow_3 := Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates.finrankFinrankPos_5 F Δ (Y ^ r) hΔ (pow_ne_zero _ hY0Impl)
+  have hArithmeticIdentity_8 := Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates.finrankFinrankPos_5 F Y Y hY0Impl hY0Impl
   obtain ⟨n, hcnImpl, hn0Impl, hnb⟩ := infinitePlaceDistinct_3 hB hc0
     (fun _ => Real.exp (((r : ℝ) + 1) * θ - r * Real.log 3)) (fun _ => Real.exp_pos _) (by
       simp only [Real.log_exp, ← Finset.sum_mul, hmult]

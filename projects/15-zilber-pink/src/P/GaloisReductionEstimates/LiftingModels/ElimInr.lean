@@ -5,7 +5,7 @@ public import P.GaloisPrimeEstimates.ResidueCoordinates.BasisRepr
 
 noncomputable section
 open scoped BigOperators
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.TEqSumEmptyTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.TEqSumEmptyTheory
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field
 
 variable {κ : Type} [Fintype κ] [DecidableEq κ] {D : Type} [Fintype D] [DecidableEq D]
@@ -120,4 +120,4 @@ theorem updateGt_2 {N : κ → ℕ} [∀ α, NeZero (N α)] (Ls : ∀ α, MixedS
     simp [Equiv.piSplitAt]
   · simp [Equiv.piSplitAt, hα, elimInr_4, Function.update_of_ne hα]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.TEqSumEmptyTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.TEqSumEmptyTheory

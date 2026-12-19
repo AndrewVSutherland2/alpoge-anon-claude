@@ -26,8 +26,8 @@ theorem SaturatedFiltration.stepHpEq {p p' : K × K} (hp : p ≠ 0) (hp' : p' �
   L2Filtration.measureExtOfIciEq _ fun a => (L2Filtration.rankMeasure_Ici_eq_val_step _ a).trans (((c.step a).tendstoNhdsUniqueEq hp').trans ((c.step a).tendstoNhdsUniqueEq hp).symm)
 theorem SaturatedFiltration.valueNonneg_33 : 0 ≤ c.ringHomEqSupport := integral_nonneg fun a => (c.step a).valueNonneg_33
 include hg
-theorem SaturatedFamily.tendstoGtMatrix_2 (z : M.F) : Tendsto (fun q : ℕ => (conePairing (subInProof_25 z q) (L2Filtration.ofLatticeElement (𝔟.supportMemIdeal g q)) -
-    conePairing (subInProof_25 (0 : M.F) q) (L2Filtration.ofLatticeElement (𝔟.supportMemIdeal g q))) / q) atTop (𝓝 (𝔟.isIntegralToSubring g z)) := 𝔟.tendstoGtMatrix_3 hg z
+theorem SaturatedFamily.tendstoGtMatrix_2 (z : M.F) : Tendsto (fun q : ℕ => (conePairing (subInProof_25 z q) (L2Filtration.ofLatticeElement (𝔟.truncComap g q)) -
+    conePairing (subInProof_25 (0 : M.F) q) (L2Filtration.ofLatticeElement (𝔟.truncComap g q))) / q) atTop (𝓝 (𝔟.isIntegralToSubring g z)) := 𝔟.tendstoGtMatrix_3 hg z
 theorem SaturatedFiltration.tendstoGtMatrix_2 (z : M.F) : Tendsto (fun q : ℕ => (conePairing (subInProof_25 z q) (c.supportMemIdeal g hg q) -
     conePairing (subInProof_25 (0 : M.F) q) (c.supportMemIdeal g hg q)) / q) atTop (𝓝 (c.isIntegralToSubring g z)) := by
   simpa only [(c.integrableEqStep_2 hg z _).2, integral_div] using c.tendstoGtStep_8 hg z
@@ -56,9 +56,9 @@ theorem SaturatedFamily.addIdentityHgEq {g' : Matrix (Fin 2) (Fin 2) K} (hg' : g
     𝔟.isIntegralToSubring g' z = 𝔟.isIntegralToSubring g z := by
   simpa using 𝔟.addIdentity_260 hg hg' (m := 0) fun q => by rw [𝔟.matrixIdentity_298 hg hg' h, zero_mul, add_zero]
 theorem SaturatedFamily.matrixIdentity_154 {z : M.F} {a : ℝ} (h₀ : z.step a = ⊤) (h₁ : ∀ b > a + 1, z.step b = ⊥) :
-    𝔟.isIntegralToSubring g z = conePairing (L2Filtration.ofLatticeElement (𝔟.fiber (onePointMatrix g))) z := by
-  have rk : FiniteMassSubmoduleSystem.rank (𝔟.fiber (onePointMatrix g)) = 𝔟.rank := 𝔟.tendstoNhdsUniqueEq fun h => hg (by
-    rw [onePointMatrix, Prod.mk_eq_zero, neg_eq_zero] at h
+    𝔟.isIntegralToSubring g z = conePairing (L2Filtration.ofLatticeElement (𝔟.fiber (firstRowKernelVector g))) z := by
+  have rk : FiniteMassSubmoduleSystem.rank (𝔟.fiber (firstRowKernelVector g)) = 𝔟.rank := 𝔟.tendstoNhdsUniqueEq fun h => hg (by
+    rw [firstRowKernelVector, Prod.mk_eq_zero, neg_eq_zero] at h
     rw [Matrix.det_fin_two, h.1, h.2, zero_mul, zero_mul, sub_zero])
   have mvPolynomialPolynomial_4 := 𝔟.matrixIdentity_317 hg (z := z.shift (-a))
     (fun b hb => top_le_iff.1 (h₀ ▸ z.anti (by linarith))) fun b hb => h₁ _ (by linarith)

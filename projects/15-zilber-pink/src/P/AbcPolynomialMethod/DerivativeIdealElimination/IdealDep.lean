@@ -29,10 +29,10 @@ theorem depDistinct [CharP K p] [Infinite K] {y : elimInr dep} (hy : y.1.2 + 1 =
     rw [← fIdentity_8 g, conjEqPow, hxp, pderivEqPolynomial_4]
   have hitImpl (i : ℕ) : T^[i] (θ K y Q) = θ K y ((D p K (Finsupp.single x 1) ^ i) Q) :=
     conjEqPow _ i Q
-  have rEqZero : θ K y Q ≠ 0 := fun h => hQ (by simpa [h] using (qIdentity_3 (y := y) Q).symm)
+  have argumentInProof_438 : θ K y Q ≠ 0 := fun h => hQ (by simpa [h] using (qIdentity_3 (y := y) Q).symm)
   have hdegImpl : ((θ K y Q).natDegree : ℝ) ≤ γ := by
     obtain ⟨a, ha⟩ := support_nonempty.2 fun h =>
-      rEqZero (Polynomial.leadingCoeff_eq_zero.1 (ZeroMemClass.coe_eq_zero.1 h))
+      argumentInProof_438 (Polynomial.leadingCoeff_eq_zero.1 (ZeroMemClass.coe_eq_zero.1 h))
     have h1 := depIffSupport_2.1 (coeffMemSubmoduleDep_3 hγ (θ K y Q).natDegree) a ha
     have h2 := degreeNonneg (p := p) (ω := 1) (fun _ => zero_le_one) a
     simp only [h1, Pi.one_apply, oneIdentity_80 hy, one_mul, mul_one] at h2
@@ -41,7 +41,7 @@ theorem depDistinct [CharP K p] [Infinite K] {y : elimInr dep} (hy : y.1.2 + 1 =
   haveI : CharP (subalgebraMvPolynomial K y) p := charP_of_injective_algebraMap' K p
   refine ⟨((Matrix.of fun i k : Fin ((θ K y Q).natDegree + 1) => (T^[i] (θ K y Q)).coeff k).det :
     idealMvPowerSeries K dep), ∑ i : Fin ((θ K y Q).natDegree + 1), (γ - i * natDegreeBound p x - i), fun h =>
-    hT.matrixNeZero_4 hPowEqPolynomial rEqZero hlt (ZeroMemClass.coe_eq_zero.1 h), ?_, ?_, ?_, Subtype.property _⟩
+    hT.matrixNeZero_4 hPowEqPolynomial argumentInProof_438 hlt (ZeroMemClass.coe_eq_zero.1 h), ?_, ?_, ?_, Subtype.property _⟩
   · rw [← Subalgebra.coe_val, AlgHom.map_det]
     refine detMemSubmoduleDep (c := fun k => (k : ℝ)) fun i k => ?_
     simp only [AlgHom.mapMatrix_apply, Matrix.map_apply, Matrix.of_apply, Subalgebra.coe_val, hitImpl]

@@ -43,8 +43,8 @@ theorem existsDerivation_15 (hlocNoeth : CharZeroHasTrdegCondition) (Y : Model k
     ∃ (ξ : Fin n → K) (D : Fin n → Derivation k K K) (l : _) (ζ : K),
       IsTranscendenceBasisConjIdentity Y.x ω ε ξ D l ζ := by
   classical
-  obtain ⟨hOneIdentity_16, hValueNeZero_17⟩ := hK
-  obtain ⟨D0Impl, hD0⟩ := exists_commuting_dual_derivations hValueNeZero_17
+  obtain ⟨hOneIdentity_16, argumentInProof_430⟩ := hK
+  obtain ⟨D0Impl, hD0⟩ := exists_commuting_dual_derivations argumentInProof_430
   obtain ⟨α0, hα0⟩ := hminImpl D0Impl (linearIndependentInProof_2 hD0)
   let z : Fin (Y.M + 1) × (Fin (n + 1) → Fin P) → K := fun p =>
     Y.x p.1 * adjugateEqPerm (consInProof_3 ω ε D0Impl) p.2
@@ -54,7 +54,7 @@ theorem existsDerivation_15 (hlocNoeth : CharZeroHasTrdegCondition) (Y : Model k
     apply IntermediateField.adjoin.mono
     rintro _ ⟨b, rfl⟩
     exact ⟨(b, α0), by simp [z, Y.x_zero, hα0]⟩
-  obtain ⟨ζ, hspanImpl, hValueNonneg_2, hbasis, hdom⟩ := hlocNoeth k K _ n z (0, α0) ⟨hOneIdentity_16, hValueNeZero_17⟩ hz0Impl hadj
+  obtain ⟨ζ, hspanImpl, hValueNonneg_2, hbasis, hdom⟩ := hlocNoeth k K _ n z (0, α0) ⟨hOneIdentity_16, argumentInProof_430⟩ hz0Impl hadj
   obtain ⟨D, hD⟩ := exists_commuting_dual_derivations hbasis
   let T : Matrix (Fin n) (Fin n) K := Matrix.of fun j m => D0Impl j (ζ m.succ / ζ 0)
   have hT : ∀ j w, D0Impl j w = ∑ m, T j m * D m w := fun j w => algebraMapIdentity_63 hbasis hD (D0Impl j) w

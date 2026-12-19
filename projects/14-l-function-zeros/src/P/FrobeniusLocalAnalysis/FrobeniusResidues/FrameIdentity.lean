@@ -1,7 +1,7 @@
 module
 
 public import P.FrobeniusLocalAnalysis.IntegralBasisDigits.DisjointUnion
-public import P.GaloisPrimeEstimates.WitnessUpdates.SubEqSubmoduleSystem
+public import P.GaloisPrimeEstimates.WitnessUpdates.PrimeIdealSmallWitnesses
 
 @[expose] public section
 
@@ -16,7 +16,7 @@ theorem idealIdentity_134 (p : valuationSubringInProof L) (a : 𝓞 L) :
     p.1.ι a ^ Ideal.absNorm p.1.isPrimeIffEval = p.1.ι a := by
   classical
   haveI : Fact (p.1.P : ℕ).Prime := ⟨p.1.P.2⟩
-  obtain ⟨hN, -, -⟩ := ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.idealEqLogIdeal p
+  obtain ⟨hN, -, -⟩ := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.idealEqLogIdeal p
   haveI hmax : (RingHom.ker p.1.ι).IsMaximal := (ringHomKer_2 (L := L) (p.1.P : ℕ) p.1.ι).1
   letI : Field (𝓞 L ⧸ RingHom.ker p.1.ι) := Ideal.Quotient.field _
   have hcard : Nat.card (𝓞 L ⧸ RingHom.ker p.1.ι) = Ideal.absNorm p.1.isPrimeIffEval := by
@@ -50,7 +50,7 @@ theorem oneIdentity_306 (E : LocalResolutionData L) (ρ : L ≃ₐ[ℚ] L) (h : 
 
 theorem frameEqCard_2 (E : LocalResolutionData L) (f : ℕ) (hf : Ideal.absNorm E.p.1.isPrimeIffEval = E.P ^ f) :
     E.frameInProof ^ f = 1 ∧ f ≤ Fintype.card E.w.D := by
-  obtain ⟨hN, -, hle⟩ := ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.idealEqLogIdeal E.p
+  obtain ⟨hN, -, hle⟩ := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.idealEqLogIdeal E.p
   have hfd : logIdeal_5 L E.p.1.P E.p.1.isPrimeIffEval = f :=
     Nat.pow_right_injective E.p.1.P.2.two_le (hN.symm.trans hf)
   refine ⟨E.oneIdentity_306 _ fun a => ?_, ?_⟩

@@ -1,4 +1,4 @@
-import P.NumberFieldAbc.RelativeForm.Height
+import P.NumberFieldAbc.RelativeForm.EtalePointTangentFrames
 
 noncomputable section
 namespace Arithmetic.FixedDegree
@@ -31,13 +31,13 @@ def CardNatAbsCondition (g : ℕ) : Prop :=
   Bounded g 𝒜.D ∧ (∀ j f i, Bounded g (𝒜.z j f i)) ∧ (∀ j f, Bounded g (𝒜.β j f)) ∧ ∀ i, Bounded g (𝒜.ρ i)
 def valuationIdentity_6 (j : μ) : UniformlyEncardCondition γ ι ζ φ :=
   ⟨𝒜.D, Polynomial.X, fun f i => Polynomial.C (𝒜.z j f i), fun f => Polynomial.C (𝒜.β j f), Polynomial.monic_X⟩
-def SubfieldWittVectorCondition_2 (p : ℕ) [Fact p.Prime] (n k len : ℕ) (evalEqZero_3 : ℕ → μ) (c : γ → WittVectorSubfieldCarrier p) : Prop :=
+def SubfieldWittVectorCondition_2 (p : ℕ) [Fact p.Prime] (n k len : ℕ) (argumentInProof_464 : ℕ → μ) (c : γ → WittVectorSubfieldCarrier p) : Prop :=
   ∀ (S : Type) [Field S] [Algebra (PrimeFieldClosure p) S] (x : Pt p ι S) (E : WittVector p S),
     let val := derivationInProof_2 (fun g => WittVector.map (algebraMap (PrimeFieldClosure p) S) (c g)) x
     val 𝒜.D * E = 1 → SubmoduleLenCondition (submoduleInProof_17 p (PrimeFieldClosure p) n (fun o : Option ι => o.elim E x) k)
       (submoduleInProof_57 p (PrimeFieldClosure p) n k fun i => val (𝒜.ρ i))
-      (fun a f => Submodule.span (PrimeFieldClosure p) {(E * val (𝒜.β (evalEqZero_3 a) f)).coeff 0 ^ p ^ (n - 1)} *
-        submoduleInProof_17 p (PrimeFieldClosure p) n (fun i => E * val (𝒜.z (evalEqZero_3 a) f i)) k) len
+      (fun a f => Submodule.span (PrimeFieldClosure p) {(E * val (𝒜.β (argumentInProof_464 a) f)).coeff 0 ^ p ^ (n - 1)} *
+        submoduleInProof_17 p (PrimeFieldClosure p) n (fun i => E * val (𝒜.z (argumentInProof_464 a) f i)) k) len
 end MvPolynomialLenData
 
 section System
@@ -94,7 +94,7 @@ def algebraMapIdentity_9 {γ ι φ μ : Type} (j : μ) : Option γ ⊕ LeadInlCa
   Sum.map id (Sum.map id fun w => (j, w))
 
 def LenDenCondition : Prop := ∀ (γ ι ζ φ μ κ : Type) [Fintype ι] [Fintype ζ] [Fintype φ] [Fintype μ] [DecidableEq μ]
-  [Nonempty μ] (𝒜 : MvPolynomialLenData γ ι ζ φ μ κ) (n k len g : ℕ) (evalEqZero_3 : ℕ → μ) (den cof : μ → _) (num : μ → _)
+  [Nonempty μ] (𝒜 : MvPolynomialLenData γ ι ζ φ μ κ) (n k len g : ℕ) (argumentInProof_464 : ℕ → μ) (den cof : μ → _) (num : μ → _)
   (ρ' : κ → MvPolynomial (Option γ ⊕ Option ι ⊕ μ × (φ × Fin 4 ⊕ Fin 2)) ℤ), 0 < n →
   (∀ j, XIdentityGetCondition (𝒜.valuationIdentity_6 j) (n * k) 0 (den j) (cof j) (num j)) → n + k + card φ + card μ ≤ g → 𝒜.CardNatAbsCondition g →
   (∀ j, Bounded g (den j) ∧ Bounded g (cof j) ∧ ∀ l, Bounded g (num j l)) →
@@ -102,25 +102,25 @@ def LenDenCondition : Prop := ∀ (γ ι ζ φ μ κ : Type) [Fintype ι] [Finty
     (∀ l, x (.inl (some l)) = x (.inl none) * t l) →
     ∀ i, derivationInProof_2 c' x (ρ' i) = (c' none * x (.inl none)) ^ g * derivationInProof_2 c t (𝒜.ρ i)) →
   ∀ (p : ℕ) [Fact p.Prime] (c' : Option γ → WittVectorSubfieldCarrier p) (c : γ → WittVectorSubfieldCarrier p), (∀ a, c' (some a) = c' none * c a) →
-    𝒜.SubfieldWittVectorCondition_2 p n k len evalEqZero_3 c → ∀ (τ : _ ⊕ μ × InrInlCarrier ζ φ → ℝ) (s s' : μ → ℝ), (∀ j, 0 ≤ s j ∧ ∀ f,
+    𝒜.SubfieldWittVectorCondition_2 p n k len argumentInProof_464 c → ∀ (τ : _ ⊕ μ × InrInlCarrier ζ φ → ℝ) (s s' : μ → ℝ), (∀ j, 0 ≤ s j ∧ ∀ f,
       τ (.inl (.inr (j, .inl (f, 1)))) ≤ s j ∧ τ (.inl (.inr (j, .inl (f, 2)))) ≤ s' j ∧
         ∀ i, τ (.inr (j, some (f, true, i))) ≤ s j) → ∀ k' ≥ G g,
     DepLamCondition p n (specialize c' (∏ j, rename (algebraMapIdentity_9 j) (den j)))
       (fun l => specialize c' (rename (algebraMapIdentity_9 l.1) (num l.1 l.2) * ∏ j ∈ Finset.univ.erase l.1, rename (algebraMapIdentity_9 j) (den j)))
-      (fun i => specialize c' (ρ' i)) (fun a => .inr (evalEqZero_3 a, .inr 0)) τ
-      (fun a => τ (.inl (.inr (evalEqZero_3 a, .inr 1))) + s' (evalEqZero_3 a) + (n * k : ℕ) * s (evalEqZero_3 a)) k' len
+      (fun i => specialize c' (ρ' i)) (fun a => .inr (argumentInProof_464 a, .inr 0)) τ
+      (fun a => τ (.inl (.inr (argumentInProof_464 a, .inr 1))) + s' (argumentInProof_464 a) + (n * k : ℕ) * s (argumentInProof_464 a)) k' len
 
 def LenCardCondition : Prop := ∀ (γ ι ζ φ μ κ : Type) [Fintype γ] [Fintype ι] [Fintype ζ] [Fintype φ] [Fintype μ] [Fintype κ]
-  [Nonempty μ] (𝒜 : MvPolynomialLenData γ ι ζ φ μ κ) (n len y g : ℕ) (evalEqZero_3 : ℕ → μ), 0 < n →
+  [Nonempty μ] (𝒜 : MvPolynomialLenData γ ι ζ φ μ κ) (n len y g : ℕ) (argumentInProof_464 : ℕ → μ), 0 < n →
   n + len + card ι + card κ + card μ * (card φ + 1) * (card ζ + 1) ≤ y → y ≤ g → card γ ≤ g → 𝒜.CardNatAbsCondition g →
-  (∀ (p : ℕ) [Fact p.Prime], g < p → ∀ c, 𝒜.SubfieldWittVectorCondition_2 p n g len evalEqZero_3 c) →
+  (∀ (p : ℕ) [Fact p.Prime], g < p → ∀ c, 𝒜.SubfieldWittVectorCondition_2 p n g len argumentInProof_464 c) →
   ∀ (F : Type) [Field F] [NumberField F] (J : ℝ) (c : γ → F) (t : ι → F) (a : μ → InfinitePlace F → φ)
     (b : μ → FinitePlace F → φ), (g + 2) ^ G y * (RelativeForm.heightImpl c + logFinrank (G y) F) ≤ J → (∀ l, ht (t l) ≤ g * J) →
     derivationInProof_2 c t 𝒜.D ≠ 0 → (∀ j f, derivationInProof_2 c t (𝒜.β j f) ≠ 0) → (∀ i, derivationInProof_2 c t (𝒜.ρ i) = 0) →
     (∀ j (w : InfinitePlace F) i, w (derivationInProof_2 c t (𝒜.z j (a j w) i) / derivationInProof_2 c t 𝒜.D) ≤ 1) →
     (∀ j (w : FinitePlace F) i, w (derivationInProof_2 c t (𝒜.z j (b j w) i) / derivationInProof_2 c t 𝒜.D) ≤ 1) →
     ¬ ∀ i < len, finrank ℚ F * J ≤
-      infinitePlaceMult_2 (fun f => derivationInProof_2 c t (𝒜.β (evalEqZero_3 i) f) / derivationInProof_2 c t 𝒜.D) (a (evalEqZero_3 i)) (b (evalEqZero_3 i))
+      infinitePlaceMult_2 (fun f => derivationInProof_2 c t (𝒜.β (argumentInProof_464 i) f) / derivationInProof_2 c t 𝒜.D) (a (argumentInProof_464 i)) (b (argumentInProof_464 i))
 
 def RelativeFormEffectiveFormCondition_2 : Prop := UniformlyEncardCondition.PrimeCharPCondition_2 → PrimeCharPCondition_27
 def RelativeFormEffectiveFormCondition : Prop := BallEtaleSizedIteratesData → UniformlyEncardCondition.PrimeCharPCondition_2 → PrimeCharPCondition_27 → LenPrimeCondition

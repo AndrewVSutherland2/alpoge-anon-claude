@@ -18,9 +18,9 @@ theorem coordIff_5 {n : ℕ} (j : Fin n) {S : M.Sub (Fin n)} {y : M.W} :
   funext u
   simpa [arithmeticActionEqSum, coordImpl, Fin.val_inj] using h
 theorem submoduleSystemSub_11 (X : SaturatedFamily M) {u : M.toSubmoduleSystem.subalgebraEnd} (hu : u * u = u) (hX : ∀ e, (X.b e).DerivationIntermediateFieldCondition u.1)
-    (γ : Matrix (Fin 2) (Fin 2) K) (q : ℕ) : (X.supportMemIdeal γ q).DerivationIntermediateFieldCondition u.1 := by
+    (γ : Matrix (Fin 2) (Fin 2) K) (q : ℕ) : (X.truncComap γ q).DerivationIntermediateFieldCondition u.1 := by
   have := hu
-  have h : X.supportMemIdeal γ q ≤ SubmoduleSystem.Sub.subInProof_18 u (X.supportMemIdeal γ q) := by
+  have h : X.truncComap γ q ≤ SubmoduleSystem.Sub.subInProof_18 u (X.truncComap γ q) := by
     refine iSup_le fun e => (SubmoduleSystem.Sub.galoisConnectionSub u).le_iff_le.1 ?_
     rw [SubmoduleSystem.Sub.subtypeSubmoduleEq]
     refine le_trans (SubmoduleSystem.Sub.iffIffConst.2 fun y hy => ?_)
@@ -34,12 +34,12 @@ theorem submoduleSystemSub_11 (X : SaturatedFamily M) {u : M.toSubmoduleSystem.s
   exact fun x hx => h hx
 theorem leDivIffMulLeMulCommMem (X : SaturatedFamily M) {γ : Matrix (Fin 2) (Fin 2) K} (hγ : γ.det ≠ 0) {r ρ n m : ℕ} (hρ : ρ
     < r)
-    (hm : r * m + ρ < n + r) {s : Fin n → M.W} (hs : s ∈ (GradedFamily.pull r (X.supportMemIdeal γ) n).1) (ixImpl : Fin m →
+    (hm : r * m + ρ < n + r) {s : Fin n → M.W} (hs : s ∈ (GradedFamily.pull r (X.truncComap γ) n).1) (ixImpl : Fin m →
         Fin n)
-    (hix : ∀ b, (ixImpl b : ℕ) = r * b + ρ) : (fun b => s (ixImpl b)) ∈ (X.supportMemIdeal γ m).1 := by
+    (hix : ∀ b, (ixImpl b : ℕ) = r * b + ρ) : (fun b => s (ixImpl b)) ∈ (X.truncComap γ m).1 := by
   have hm' : m ≤ (n + r - 1 - ρ) / r := (Nat.le_div_iff_mul_le (by omega)).2
     (by rw [mul_comm]; omega)
-  have hs' := (iInf_le (fun ρ' : Fin r => (X.supportMemIdeal γ _).comap (comapEqValuation K r ρ' n)) ⟨ρ, hρ⟩) hs
+  have hs' := (iInf_le (fun ρ' : Fin r => (X.truncComap γ _).comap (comapEqValuation K r ρ' n)) ⟨ρ, hρ⟩) hs
   rw [← X.truncIdentity hγ hm']
   refine ⟨_, hs', funext fun b => ?_⟩
   have hb : (b : ℕ) < (n + r - 1 - ρ) / r := lt_of_lt_of_le b.2 hm'
@@ -68,7 +68,7 @@ variable {F : SubalgebraEndIdemSupportIdentityData_3 M I} {x : I → ℤ}
 theorem InlCondition.stepIffAdd {c : BinaryForms.TopIntSmulSubData M} {f : I → ℤ} (hc : F.InlCondition c f) (X : SaturatedFamily M) (γ : Matrix (Fin 2)
     (Fin 2) K)
     (j : Fin (2 * c.R + 1)) {y : M.W} : y ∈ analyticAtIdentity (X.oneLeValuation γ c.z c.R j ⊓ c.z'.step (j - c.R)) ↔
-      ∃ s ∈ (X.supportMemIdeal γ (2 * c.R + 1)).1, (∀ i : Fin (2 * c.R + 1),
+      ∃ s ∈ (X.truncComap γ (2 * c.R + 1)).1, (∀ i : Fin (2 * c.R + 1),
         s i ∈ analyticAtIdentity (F.E {k | (c.R : ℤ) - (i : ℕ) + (if (i : ℕ) < j then 1 else 0) ≤ f k})) ∧
         F.p {k | f k = c.R - (j : ℕ)} (s j) = y := by
   have hA : ∀ i : Fin (2 * c.R + 1), c.z.step ((c.R : ℝ) - (i : ℕ) + if (i : ℕ) < (j : ℕ) then 1
@@ -151,7 +151,7 @@ theorem hsSumIff {R : ℕ} {J : M.Sub (Fin (2 * R + 1))} {h : I → ℤ} (hJImpl
   simp only [map_sum, F.interIdentity, Set.inter_comm]
 theorem idealBoundTBoundLe {R : ℕ} (hx : ∀ k, |x k| ≤ R) (X : SaturatedFamily M) {γ : Matrix (Fin 2) (Fin 2) K} (hγ :
     γ.det ≠ 0) :
-    val (F.subInProof_91 x R (X.supportMemIdeal γ _)) ≤ X.rank := by
+    val (F.subInProof_91 x R (X.truncComap γ _)) ≤ X.rank := by
   obtain ⟨c, hR, hc⟩ := F.idealBound_2 hx
   subst hR
   rw [← F.subSubBoundEq (-x)]
@@ -188,7 +188,7 @@ theorem pullIdentity_4 {R : ℕ} (hx : ∀ k, |x k| ≤ R) (X : SaturatedFamily 
     {w : I → ℤ} (hw : ∀ k, 0 ≤ w k ∧ w k < Λ.q) {c : BinaryForms.TopIntSmulSubData M}
     (hc : F.InlCondition c fun k => Λ.q * x k + w k) :
     (X.pull Λ).subInProof_12 (toZeroMatrix s₀) c =
-      F.grImpl (-x) (F.grImpl w (F.subInProof_91 x R (X.supportMemIdeal (toZeroMatrix (Λ.up 1 s₀)) _))) := by
+      F.grImpl (-x) (F.grImpl w (F.subInProof_91 x R (X.truncComap (toZeroMatrix (Λ.up 1 s₀)) _))) := by
   have hq := Λ.q_pos
   have hdetImpl : ∀ t : OnePoint K, (toZeroMatrix t).det ≠ 0 := fun t => by
     rw [matrixEqOne_2]; exact one_ne_zero
@@ -265,7 +265,7 @@ theorem pullIdentity_4 {R : ℕ} (hx : ∀ k, |x k| ≤ R) (X : SaturatedFamily 
         (x := x k) (w := w k) (by omega) (by omega) hwk.1 hwk.2).1 hk
       omega
   set u := ∑ b : Fin (2 * R + 1), F.p {k | x k = R - (b : ℕ)} (s (ixImpl b)) with starProjectionInProof
-  have hu : u ∈ analyticAtIdentity (F.subInProof_91 x R (X.supportMemIdeal (toZeroMatrix (Λ.up 1 s₀)) (2 * R + 1))) :=
+  have hu : u ∈ analyticAtIdentity (F.subInProof_91 x R (X.truncComap (toZeroMatrix (Λ.up 1 s₀)) (2 * R + 1))) :=
     sumIff_5.2 ⟨fun b => s (ixImpl b), ht, fun b => hALe (F.stepIffWIdentityLe fun k hk => (tendstoGtElimDistinct b k hk).1)
       (hs (ixImpl b)), rfl⟩
   have hu1 : u ∈ analyticAtIdentity (F.E {k | (Λ.q - 1 - ρ' : ℤ) ≤ w k}) :=

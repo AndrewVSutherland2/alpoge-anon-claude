@@ -37,12 +37,12 @@ theorem logHeightLeAdd_5 (p : F[X]) {n : ℕ} {c b J : ℝ} (hp : p.natDegree �
     (hc : ∀ j, logHeight₁ (p.coeff j) ≤ c) {x : F} (hx : logHeight₁ x ≤ b) (he : (finrank ℚ F : ℝ) ≤ n)
     (hJImpl : 1 ≤ J) : logHeight₁ (p.eval x) ≤ (n + 1) * ((n + 1) * J + c + n * b) := by
   have h := logHeightLeFinrank_42 p hp hc x
-  have differentiableOnEqExp : log ((n : ℝ) + 1) ≤ n := by
+  have argumentInProof_397 : log ((n : ℝ) + 1) ≤ n := by
     have := Real.log_le_sub_one_of_pos (show (0 : ℝ) < n + 1 by positivity)
     linarith
   have hn : (0 : ℝ) ≤ n := n.cast_nonneg
   have h1 : (finrank ℚ F : ℝ) * log (n + 1) ≤ (n + 1) * ((n + 1) * J) := by
-    have := mul_le_mul he differentiableOnEqExp (Real.log_nonneg (by linarith)) hn
+    have := mul_le_mul he argumentInProof_397 (Real.log_nonneg (by linarith)) hn
     nlinarith
   have h2 : ((n : ℝ) + 1) * (c + n * logHeight₁ x) ≤ (n + 1) * (c + n * b) := by gcongr
   nlinarith
@@ -157,13 +157,13 @@ theorem filterLePow_3 (common : CharZeroMonicCondition) (hP : P.Monic) (hirr : I
 theorem cardLePow {G G' : ℕ → ℕ} (hG : Lift G G') (n : ℕ) :
     16 * n ^ 3 * n + 16 * n ^ 3 * 3 + 16 * n ^ 3 * G (20 * (n + 1) ^ 5) ≤ G' n := by
   have g := hG.1
-  have h1 : n + 1 ≤ G^[2] n := g.up (i := 1) (g.valuationStrictBound_2 n) (by norm_num)
+  have h1 : n + 1 ≤ G^[2] n := g.up (i := 1) (g.lt_apply n) (by norm_num)
   have h5 : 5 ≤ G^[2] n := le_trans (by norm_num) (g.powBoundInProof_7 n)
-  have h3 : (n + 1) ^ 5 ≤ G^[3] n := g.derivIdealSheafIterate_pow_le h1 h5
-  have memComplSingletonIff : 20 ≤ G^[3] n := g.up (le_trans (by norm_num) (g.powBoundInProof_7 n)) (by norm_num)
-  have h4 : 20 * (n + 1) ^ 5 ≤ G^[4] n := g.mulLeMax memComplSingletonIff h3
+  have h3 : (n + 1) ^ 5 ≤ G^[3] n := g.pow_le_iterate_succ h1 h5
+  have argumentInProof_436 : 20 ≤ G^[3] n := g.up (le_trans (by norm_num) (g.powBoundInProof_7 n)) (by norm_num)
+  have h4 : 20 * (n + 1) ^ 5 ≤ G^[4] n := g.mul_le_iterate_succ argumentInProof_436 h3
   have mvPolynomialInProof_45 : G (20 * (n + 1) ^ 5) ≤ G^[5] n := g.powBoundInProof_4 h4
-  have hn : n ≤ G^[5] n := g.bLePow 5 n
+  have hn : n ≤ G^[5] n := g.le_iterate 5 n
   have h80 : 80 ≤ G^[5] n := g.up (le_trans (by norm_num) (g.powBoundInProof_7 n)) (by norm_num)
   refine hG.le (i := 6) ?_ (by norm_num)
   calc _ ≤ 16 * (G^[5] n) ^ 3 * G^[5] n + 16 * (G^[5] n) ^ 3 * G^[5] n + 16 * (G^[5] n) ^ 3 * G^[5] n := by
@@ -171,7 +171,7 @@ theorem cardLePow {G G' : ℕ → ℕ} (hG : Lift G G') (n : ℕ) :
     _ = 48 * (G^[5] n) ^ 4 := by ring
     _ ≤ G^[5] n * (G^[5] n) ^ 4 := by gcongr; omega
     _ = (G^[5] n) ^ 5 := by ring
-    _ ≤ G^[6] n := g.derivIdealSheafIterate_pow_le le_rfl (by omega)
+    _ ≤ G^[6] n := g.pow_le_iterate_succ le_rfl (by omega)
 
 end SdiffSubsetSdiffRightEvalEvalSubTheory
 

@@ -16,7 +16,7 @@ namespace Arithmetic.CurveReduction
 
 variable {G : ℕ → ℕ} {i b g d : ℕ} {X : BaseRedAlgebraMapOnFunData g d}
 
-theorem BaseRedAlgebraMapOnFunData.GeneratesIntermediateFieldCondition.existsSize (hG : ValuationCondition G) (hg : g ≤ G^[i] b) (hd : d ≤ G^[i] b) {B : ℝ}
+theorem BaseRedAlgebraMapOnFunData.GeneratesIntermediateFieldCondition.existsSize (hG : IsGrowthFunction G) (hg : g ≤ G^[i] b) (hd : d ≤ G^[i] b) {B : ℝ}
     (hB : 0 ≤ B) (h : X.GeneratesIntermediateFieldCondition B) : ∃ e, X.SubmoduleReductionData ((G^[i + 20] b : ℕ) * (B + X.size)) e := by
   obtain ⟨Λ, Λ', N, N', n', f, lam, f', mvPolynomialInProof_1020, hf, hf', hloc, hΛ, hN, hmul, hlam, expInProof_154⟩ := h
   have finiteIndexInProof_17 := hfIndex hB hf hf' hΛ hN hmul hlam expInProof_154
@@ -26,17 +26,17 @@ theorem BaseRedAlgebraMapOnFunData.GeneratesIntermediateFieldCondition.existsSiz
   set T : ℕ := G^[i + 15] b with hT
   have hm : 8 * g - 8 ≤ L := hG.up (mulLePow_19 hG hg) (by omega)
   have hn : 7 * (g - 1) ≤ L :=
-    hG.up (hG.mulLeMax (hG.subalgebraBound (i := i) (by norm_num)) (hG.up (hG.coordLeWithZero hg) (by omega))) (by omega)
+    hG.up (hG.mul_le_iterate_succ (hG.subalgebraBound (i := i) (by norm_num)) (hG.up (hG.coordLeWithZero hg) (by omega))) (by omega)
   have h9Impl : 9 ≤ L := hG.up (hG.subalgebraBound (i := i) (by norm_num)) (by omega)
   have hC : T * (8 * L) ≤ G^[i + 20] b :=
-    hG.up (hG.mulLeMax (le_refl T) (hG.up (hG.mulLeMax (hG.subalgebraBound (i := i + 8) (by norm_num)) (le_refl L))
+    hG.up (hG.mul_le_iterate_succ (le_refl T) (hG.up (hG.mul_le_iterate_succ (hG.subalgebraBound (i := i + 8) (by norm_num)) (le_refl L))
       (by omega))) (by omega)
   have hCr : (T : ℝ) * (8 * L) ≤ (G^[i + 20] b : ℕ) := by exact_mod_cast hC
   have hMLeR_2 : ((8 * g - 8 : ℕ) : ℝ) ≤ L := by exact_mod_cast hm
   have hSize_5 : (9 : ℝ) ≤ L := by exact_mod_cast h9Impl
   have hsize : 1 ≤ X.size := oneBound_74 _
   have hD : 1 + Real.log |(discr X.F : ℝ)| ≤ X.size := logBound_100 _
-  have differentiableOnEqExp : Real.log N₀ ≤ B := by
+  have argumentInProof_397 : Real.log N₀ ≤ B := by
     rw [Real.log_le_iff_le_exp (by exact_mod_cast hN₀)]
     exact hIndex_3
   set m : ℝ := ((8 * g - 8 : ℕ) : ℝ)
@@ -60,17 +60,17 @@ theorem BaseRedAlgebraMapOnFunData.GeneratesIntermediateFieldCondition.existsSiz
   · obtain ⟨hle, hLogGt⟩ := hloc l hl
     exact submoduleEqA hspanImpl hle (fun c hc h hh => (X.place l hl).smulMemMem hc hh) hLogGt
 
-theorem SizeCondition_3.existsSize (hG : ValuationCondition G) (h : SizeCondition_3 G) (hg₂ : 2 ≤ g) (hg : g ≤ G^[i] b)
+theorem SizeCondition_3.existsSize (hG : IsGrowthFunction G) (h : SizeCondition_3 G) (hg₂ : 2 ≤ g) (hg : g ≤ G^[i] b)
     (hd : d ≤ G^[i] b) (hX : X.AsIdealCondition_2 (laInProof g)) (he : ∃ J e, X.SubmoduleReductionData J e) :
     ∃ e, X.SubmoduleReductionData ((G^[i + 30] b : ℕ) * X.size) e := by
   obtain ⟨J, e, hMvPolynomialEqCoeff⟩ := he
   set C₀ : ℕ := G^[i + 20] b with hC₀
   set b' : ℕ := G^[i + 23] b with hb'
   have hLogBoundIdentity_6 : 1 ≤ C₀ := hG.up (hG.logBound_2 (i := i)) (by omega)
-  have hm : 4 * C₀ ≤ b' := hG.up (hG.mulLeMax (hG.subalgebraBound (i := i + 19) (by norm_num)) (hG.up le_rfl (by omega)))
+  have hm : 4 * C₀ ≤ b' := hG.up (hG.mul_le_iterate_succ (hG.subalgebraBound (i := i + 19) (by norm_num)) (hG.up le_rfl (by omega)))
     (by omega)
   have intermediateFieldAdjoin_53 : G b' = G^[i + 24] b := (Function.iterate_succ_apply' G (i + 23) b).symm
-  have hPowEqLeRfl_4 : 4 * C₀ ≤ G^[i + 24] b := hm.trans (hG.powLeSize (by omega) le_rfl)
+  have hPowEqLeRfl_4 : 4 * C₀ ≤ G^[i + 24] b := hm.trans (hG.iterate_mono (by omega) le_rfl)
   have hgb : g ≤ b' := hG.up hg (by omega)
   have hdb : d ≤ b' := hG.up hd (by omega)
   have hsize : 1 ≤ X.size := oneBound_74 _
@@ -95,6 +95,6 @@ theorem SizeCondition_3.existsSize (hG : ValuationCondition G) (h : SizeConditio
           = J / 4 + C₀ * X.size := by rw [← hC₀, mul_add, hq]
         _ ≤ J / 2 := by linarith
   refine ⟨e', heImpl.mono (hJ'.trans (mul_le_mul_of_nonneg_right ?_ (by linarith)))⟩
-  exact_mod_cast hG.powLeSize (by omega) le_rfl
+  exact_mod_cast hG.iterate_mono (by omega) le_rfl
 
 end Arithmetic.CurveReduction

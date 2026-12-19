@@ -5,7 +5,7 @@ public import P.FrobeniusLocalAnalysis.FrobeniusResidues.FoundationsLemmas
 public import P.FrobeniusLocalAnalysis.FrobeniusResidues.LocalResolutionDataStar
 public import P.FrobeniusLocalAnalysis.FrobeniusResidues.FrameIdentity
 public import P.FrobeniusLocalAnalysis.FrobeniusResidues.ZMODLtPow
-public import P.FrobeniusLocalAnalysis.FrobeniusResidues.ArtinLSeriesLocalResolutionData
+public import P.FrobeniusLocalAnalysis.FrobeniusResidues.OtherIndices
 public import P.GaloisPrimeEstimates.ResidueMeasureConditions.AlgebraMapLogCondition
 public import P.FrobeniusLocalAnalysis.FrobeniusResidues.ResidualByPow
 public import P.GaloisReductionEstimates.ResidueInvariance.PolynomialIdentityLeSubmonoidEnd
@@ -23,7 +23,7 @@ variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 set_option maxHeartbeats 800000 in
 open Classical in
-theorem isOpenMemTarget (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem isOpenMemTarget (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ {ι : Type} [Fintype ι] [DecidableEq ι] (m r₁ r₂ : ℕ) (F F' : ℕ → MvPolynomialSubringCondition L) (t : ι → ℕ × ℕ) (x y : ι)
       (i j Q : ℕ) (q : ι → ℕ) [∀ z, NeZero (q z)] (X : ∀ z, MixedSampleSpace → expIdentity E.w.D (q z))
       (τ τ' : L ≃ₐ[ℚ] L) (j₁ j₂ : ℕ),
@@ -77,7 +77,7 @@ theorem isOpenMemTarget (hH : QuantitativeImpl.NeZeroMeasurableConditionConditio
       realInProof_34 hmn hxy hj₂ subfieldInProof_128 (hCastRingHomIdentity_2 (j + 1) hj) (by simp only [htx]) (by simp only [intermediateFieldAdjoin_54]) hQ evalDerivative_2 hqz hByIdentity_284
       (fun z => elimSym_2 _ z (hCastRingHomIdentity_2 _ (hle z).2)) (by simp only [intermediateFieldAdjoin_54]; exact elimSym_2 _ x (hCastRingHomIdentity_2 j (by omega)))
       (by simp only [htx]; exact elimSym_2 _ y (hCastRingHomIdentity_2 (j + 1) hj)) hJImpl (by simp) hHinj_4 hHinj_2 hSumEqDen hinjImpl hFderivEqBy hHinj_3
-  have differentiableOnEqExp : ∀ u : 𝓞 L, NumberField.house (u : L) ≤ E.sc.T ^ 62 →
+  have argumentInProof_397 : ∀ u : 𝓞 L, NumberField.house (u : L) ≤ E.sc.T ^ 62 →
       Real.log (1 + NumberField.house (u : L)) ≤ (UltrafilterTendstoAtTopRepData.depth E.sc m).T ^ 2 := by
     intro u hu
     change Real.log (1 + NumberField.house (u : L)) ≤ E.sc.T ^ 2
@@ -112,11 +112,11 @@ theorem isOpenMemTarget (hH : QuantitativeImpl.NeZeroMeasurableConditionConditio
     rw [← h, hDF, hKaehlerDifferentialIdentity]
     exact Finset.mem_singleton_self _
   obtain ⟨V₁, hV₁, hElimBound, hx₁⟩ := hUpdateApply_3 v hDegIdentity_2
-  have h1 := ResidueInvariance.NeZeroAlgebraicNumbersCurData.distBound_32 (D := D) v hDivisorsImageNeCur_3 (differentiableOnEqExp v hDegIdentity_2) c₀
+  have h1 := ResidueInvariance.NeZeroAlgebraicNumbersCurData.distBound_32 (D := D) v hDivisorsImageNeCur_3 (argumentInProof_397 v hDegIdentity_2) c₀
     (by rw [hKaehlerDifferentialIdentity, hLogBoundAlgebraicNumbers, gMemMvPolynomial, _root_.smul_zero, map_zero]; exact hv0Impl) V₁ hV₁ hElimBound _ hx₁
   obtain ⟨V₂, hV₂, hMonoIdentity_19, hx₂⟩ := hUpdateApply_3 (ul c₀) (logMax_18 c₀)
   have h2 := ResidueInvariance.NeZeroAlgebraicNumbersCurData.distBound_32 (D := D) (ul c₀) (by rw [← hLogBoundAlgebraicNumbers]; exact D.off c₀)
-    (differentiableOnEqExp _ (logMax_18 c₀)) c₀ (by rw [hLogBoundAlgebraicNumbers]) V₂ hV₂ hMonoIdentity_19 _ hx₂
+    (argumentInProof_397 _ (logMax_18 c₀)) c₀ (by rw [hLogBoundAlgebraicNumbers]) V₂ hV₂ hMonoIdentity_19 _ hx₂
   rw [gMemMvPolynomial, (show (E.w.submoduleSubfieldZMod 1 (X x) fun o => (0 : 𝓞 L) * E.w.submoduleInProof_5 1 (X y) o) = X x by
     funext o j; simp [expIdentity_3, expIdentity_2]), Function.update_eq_self] at h2
   have hDivisorsImageNeCur_2 : ∀ v', G.divisorsImage.τ • v ≠ (G.cur.cN v' : 𝓞 L) := by
@@ -125,11 +125,11 @@ theorem isOpenMemTarget (hH : QuantitativeImpl.NeZeroMeasurableConditionConditio
     rw [← h, errInProof_15, hEvalEqZero_4]
     exact Finset.mem_singleton_self _
   obtain ⟨V₃, hV₃, hCur_7, hx₃⟩ := hUpdateApply_2 v hDegIdentity_2
-  have h3 := ResidueInvariance.NeZeroAlgebraicNumbersCurData.distBound_32 (D := G) v hDivisorsImageNeCur_2 (differentiableOnEqExp v hDegIdentity_2) v₁'
+  have h3 := ResidueInvariance.NeZeroAlgebraicNumbersCurData.distBound_32 (D := G) v hDivisorsImageNeCur_2 (argumentInProof_397 v hDegIdentity_2) v₁'
     (by rw [hEvalEqZero_4, hUpdateApply, hHinj, MulSemiringAction.smul_one, map_one]; exact hv1) V₃ hV₃ hCur_7 _ hx₃
   obtain ⟨V₄, hCur_5, hCur_6, hSubalgebraEqLeTrans_4⟩ := hUpdateApply_2 (updateInProof_21 v₁') (hHinj_3 v₁')
   have h4 := ResidueInvariance.NeZeroAlgebraicNumbersCurData.distBound_32 (D := G) (updateInProof_21 v₁') (by rw [← hUpdateApply]; exact G.off v₁')
-    (differentiableOnEqExp _ (hHinj_3 v₁')) v₁' (by rw [hUpdateApply]) V₄ hCur_5 hCur_6 _ hSubalgebraEqLeTrans_4
+    (argumentInProof_397 _ (hHinj_3 v₁')) v₁' (by rw [hUpdateApply]) V₄ hCur_5 hCur_6 _ hSubalgebraEqLeTrans_4
   rw [hHinj] at h4
   refine ⟨?_, ?_⟩
   · calc _ ≤ _ := dist_triangle _ (D.submonoidEndRes.ringHomBound (D.mvPolynomialEqAeval c₀)) _

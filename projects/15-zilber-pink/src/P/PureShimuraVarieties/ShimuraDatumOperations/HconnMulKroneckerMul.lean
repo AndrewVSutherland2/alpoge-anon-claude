@@ -8,13 +8,13 @@ open Matrix Complex Filter Topology Metric SiegelModularVarieties.SequenceOfBlow
 open SiegelModularVarieties.SequenceOfBlowupsCondition (analyticAtGt_3 fderivEqMatrix vMemL matrixIdentity_78 matrixIdentity_84)
 
 namespace intermediateFieldInProof_13
-theorem powBoundInProof_265 {u : ℂ} (h : u ∈ HsInProof) : 1 ≤ zilberPinkHeightsIdentity u := by
+theorem powBoundInProof_265 {u : ℂ} (h : u ∈ HsInProof) : 1 ≤ halfPlaneWeight u := by
   have h0 : 0 < u.im := h
-  rw [zilberPinkHeightsIdentity, le_div_iff₀ h0, Complex.sq_norm, normSq_apply]
+  rw [halfPlaneWeight, le_div_iff₀ h0, Complex.sq_norm, normSq_apply]
   simp only [add_re, add_im, I_re, I_im]
   nlinarith [mul_self_nonneg (u.re + 0), mul_self_nonneg u.im]
 
-theorem expConditionGtLog {F : ℂ → ℝ} {C : ℝ} {c : ℕ} (h : ∀ u ∈ HsInProof, 0 < F u ∧ F u ≤ C * zilberPinkHeightsIdentity u ^ c) :
+theorem expConditionGtLog {F : ℂ → ℝ} {C : ℝ} {c : ℕ} (h : ∀ u ∈ HsInProof, 0 < F u ∧ F u ≤ C * halfPlaneWeight u ^ c) :
     ExpCondition_15 fun u => Real.log (F u) := fun ε hε => by
   obtain ⟨Y, hY⟩ := eventually_atTop.1 ((((Asymptotics.isLittleO_const_id_atTop (Real.log (C * 5 ^ c))).add
     (Real.isLittleO_log_id_atTop.const_mul_left c)).bound hε).and (eventually_ge_atTop 1))
@@ -24,8 +24,8 @@ theorem expConditionGtLog {F : ℂ → ℝ} {C : ℝ} {c : ℕ} (h : ∀ u ∈ H
   obtain ⟨h5, h6Impl⟩ := h u h0
   have mvPolynomialInProof := zero_lt_one.trans_le (powBoundInProof_265 (u := u) h0)
   have h7 : 0 < C := (mul_pos_iff_of_pos_right (pow_pos mvPolynomialInProof c)).1 (h5.trans_le h6Impl)
-  have h8Impl : zilberPinkHeightsIdentity u ≤ 5 * u.im := by
-    rw [zilberPinkHeightsIdentity, div_le_iff₀ h0, Complex.sq_norm, normSq_apply]
+  have h8Impl : halfPlaneWeight u ≤ 5 * u.im := by
+    rw [halfPlaneWeight, div_le_iff₀ h0, Complex.sq_norm, normSq_apply]
     simp only [add_re, add_im, I_re, I_im, add_zero]
     nlinarith [abs_le.1 h1, mul_self_nonneg (u.im - 1)]
   refine (Real.log_le_log h5 (h6Impl.trans (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ mvPolynomialInProof.le h8Impl c) h7.le))).trans ?_
@@ -171,7 +171,7 @@ theorem centerInvariant : HImageDisjointSubfieldCondition := by
     ((R.pos v hvImpl).1.conjTranspose_mul_mul_same hinj).det_pos
   have analyticAtGtPolynomial := ((u1 ℝ _ g.X).2.2 _ _ ((u1 ℝ _ g.X).1 _ _ _ _ (fun _ => A) ((u1 ℝ _ g.X).1 _ _ _ (fun _ => Aᵀ) _
     (fun _ _ => analyticOnNhd_const) R.analyticAtGtPolynomial.2).1 fun _ _ => analyticOnNhd_const).1).1
-  have coeffEqSupport := memValuationBound g d e h S Γ hcov hconn.2 (fun x => logDet_2 (R.H x.2.1) A) (fun x hx =>
+  have argumentInProof_455 := memValuationBound g d e h S Γ hcov hconn.2 (fun x => logDet_2 (R.H x.2.1) A) (fun x hx =>
     pr (f := fun v => logDet_2 (R.H v) A) x ((analyticAt_log (pos _ (hX x hx))).comp
       (f := fun v => (Aᵀ * R.H v * A).det) (analyticAtGtPolynomial _ (hX x hx)))) (fun γ hγ x hx => inv γ hγ _ (hX x hx)) (fun β u h1 h2 => by
       obtain ⟨a1, a2, a3⟩ := constantCoeffEqAlgebraMap R (pc h1) (h2.mono fun t => hX _)
@@ -180,7 +180,7 @@ theorem centerInvariant : HImageDisjointSubfieldCondition := by
     obtain ⟨a, ha⟩ := Finite.exists_le fun x : Fin r × Fin r => ∑ l, ∑ k, |A k x.1| * |A l x.2|
     refine expConditionGtLog (C := (Fintype.card (Fin r)).factorial * (a * |C|) ^ Fintype.card (Fin r))
       (c := n * Fintype.card (Fin r)) fun u hu => ⟨pos _ (hX _ (hβ.mem u hu)), (le_abs_self _).trans
-        ((det_le (abv := AbsoluteValue.abs) (x := a * (|C| * zilberPinkHeightsIdentity u ^ n)) fun i j => ?_).trans_eq (by
+        ((det_le (abv := AbsoluteValue.abs) (x := a * (|C| * halfPlaneWeight u ^ n)) fun i j => ?_).trans_eq (by
           rw [nsmul_eq_mul, pow_mul, mul_assoc _ (_ ^ _), ← mul_pow, mul_assoc a]))⟩
     have mvPolynomialInProof := pow_nonneg (zero_le_one.trans (powBoundInProof_265 hu)) n
     refine le_trans ?_ (mul_le_mul_of_nonneg_right (ha (i, j)) (mul_nonneg (abs_nonneg C) mvPolynomialInProof))
@@ -200,11 +200,11 @@ theorem centerInvariant : HImageDisjointSubfieldCondition := by
     pr (f := fun v => l' (R.K v)) x (analyticAtGt_3 l' fun i j => R.analyticAtGtPolynomial.1 i j _ (hX x hx))) (fun β h1 h2 => ?_) q hq q' hq'
   obtain ⟨a1, a2, a3⟩ := constantCoeffEqAlgebraMap R (pc h1) (h2.mono fun t => hX _)
   obtain ⟨C, hC⟩ := (k1Impl p _ _ _ A 0 a1 a2 a3 hinj).2 (by
-    have a4Impl : (fun t => logDet_2 (R.H (β t).2.1) A) =ᶠ[𝓝 0] fun _ => logDet_2 (R.H q.2.1) A := h2.mono fun t ht => coeffEqSupport _ ht q hq
+    have a4Impl : (fun t => logDet_2 (R.H (β t).2.1) A) =ᶠ[𝓝 0] fun _ => logDet_2 (R.H q.2.1) A := h2.mono fun t ht => argumentInProof_455 _ ht q hq
     have ackBound_2 : ∀ w, fderiv ℝ (fun z => fderiv ℝ (fun t => logDet_2 (R.H (β t).2.1) A) z w) 0 w = 0 := fun w => by
       rw [Filter.EventuallyEq.fderiv_eq (f := fun _ => (0 : ℝ)) ((a4Impl.fderiv (𝕜 := ℝ)).mono fun t ht => by simp [ht])]
       simp
-    rw [relativeInequalityAtDet, ackBound_2, ackBound_2, add_zero])
+    rw [laplacian, ackBound_2, ackBound_2, add_zero])
   rw [fderivEqMatrix l' fun i j => (a2 i j 0 rfl).differentiableAt, hl', mulVec_mulVec, hC, ← mulVec_mulVec]
   exact hl _ (boundedDegreeRename_2 _)
 

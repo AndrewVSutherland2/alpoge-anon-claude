@@ -84,7 +84,7 @@ theorem computableFactorial_26 : ComputableMatrixCondition_8 := by
     unfold factorialInProof_21
     fun_prop
   have ht := computableTowerConst
-  refine ⟨fun n => factorialInProof_21 n + 3 ^ (towerConstImpl (factorialInProof_21 n) * (n * n.factorial + n + 1)), by fun_prop,
+  refine ⟨fun n => factorialInProof_21 n + 3 ^ (discrBoundConst (factorialInProof_21 n) * (n * n.factorial + n + 1)), by fun_prop,
     fun n K _ A σ U t u hK hA good x => ?_⟩
   beta_reduce
   obtain ⟨e, rfl⟩ : ∃ e : AlgebraicNumbers →+* ℂ, e.comp (algebraMap K AlgebraicNumbers) = σ := by

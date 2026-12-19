@@ -1,5 +1,5 @@
 import Mathlib
-import P.EllipticTranscendence.IsogenyEstimates.AffineHeight
+import P.EllipticTranscendence.IsogenyEstimates.AbsoluteLogHeight
 import P.EllipticTranscendence.IsogenyEstimates.TaylorExpansion
 import P.EllipticTranscendence.IsogenyEstimates.Subfield
 import P.EllipticTranscendence.IsogenyEstimates.AbsNorm
@@ -172,13 +172,13 @@ theorem letIToAlgebra_6 : ValuationNumberFieldCondition := by
   letI : Algebra E F := φ.toAlgebra
   haveI := w.isPrime
   obtain ⟨y, hy, hy0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot w.ne_bot
-  let finsuppStrictBound : HeightOneSpectrum (𝓞 E) :=
+  let argumentInProof_399 : HeightOneSpectrum (𝓞 E) :=
     { asIdeal := w.asIdeal.under (𝓞 E)
       isPrime := Ideal.comap_isPrime _ _
       ne_bot := Ideal.comap_ne_bot_of_integral_mem hy0 hy (Algebra.IsIntegral.isIntegral y) }
-  haveI : w.asIdeal.LiesOver finsuppStrictBound.asIdeal := Ideal.over_under w.asIdeal
-  obtain ⟨hc, -, hx⟩ := OverUnderComapNeBotOfIntegralMemTheory.asIdealEqIdeal_5 finsuppStrictBound w
-  exact ⟨finsuppStrictBound, _, hc, hx⟩
+  haveI : w.asIdeal.LiesOver argumentInProof_399.asIdeal := Ideal.over_under w.asIdeal
+  obtain ⟨hc, -, hx⟩ := OverUnderComapNeBotOfIntegralMemTheory.asIdealEqIdeal_5 argumentInProof_399 w
+  exact ⟨argumentInProof_399, _, hc, hx⟩
 
 theorem letIToAlgebra_12 : SubalgebraValuationCondition_2 := by
   intro E F _ _ _ _ φ v
@@ -223,7 +223,7 @@ theorem mapNeZeroInjective : NumberFieldFinrankCondition_97 := by
   have hMapNeZeroDistinct_9 : φ t ≠ 0 := (map_ne_zero φ).mpr ht0Impl
   have hInjectiveDistinct_3 : φ t ≠ 1 := fun h => ht1Impl (φ.injective (h.trans (map_one φ).symm))
   obtain ⟨-, MatrixCondition_25, hSE, hE⟩ := absNormInProof E t ht0Impl ht1Impl
-  obtain ⟨-, SmoothHypersurfacesImpl, modMonomialInProof, hF⟩ := absNormInProof F (φ t) hMapNeZeroDistinct_9 hInjectiveDistinct_3
+  obtain ⟨-, argumentInProof_158, modMonomialInProof, hF⟩ := absNormInProof F (φ t) hMapNeZeroDistinct_9 hInjectiveDistinct_3
   have hSubmoduleIdentity_3 : (Module.finrank ℚ E : ℝ) ≠ 0 := by
     have := (Module.finrank_pos : 0 < Module.finrank ℚ E); positivity
   have hHcoordEachIdentity : (Module.finrank ℚ F : ℝ) ≠ 0 := by
@@ -261,7 +261,7 @@ theorem mapNeZeroInjective : NumberFieldFinrankCondition_97 := by
         exact Real.log_le_log (by linarith [hN1 v]) (le_self_pow₀ (hN1 v) hf)
     _ = ∑ w ∈ MatrixCondition_25.image up, Real.log (Ideal.absNorm w.asIdeal : ℝ) := by
         rw [Finset.sum_image (fun a _ b _ h => inj h)]
-    _ ≤ ∑ w ∈ SmoothHypersurfacesImpl, Real.log (Ideal.absNorm w.asIdeal : ℝ) := by
+    _ ≤ ∑ w ∈ argumentInProof_158, Real.log (Ideal.absNorm w.asIdeal : ℝ) := by
         apply Finset.sum_le_sum_of_subset_of_nonneg
         · intro w hw
           obtain ⟨v, hvImpl, rfl⟩ := Finset.mem_image.mp hw

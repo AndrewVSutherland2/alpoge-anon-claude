@@ -17,8 +17,8 @@ theorem addBoundLie [PureShimuraBounds.T.Sc] [PureShimuraBounds.T.SizedImpl Dt] 
   have addBound_3 := connectedComponentInSubsetReplace lieInProof_3 lieInProof_6 continuousContinuous comapIdentityConnectedComponentIn
   have dimInProof_2 := valuationPrimesSubmoduleSubmodule lieInProof_3 lieInProof_6 addBound_3 (antisymmPowBound lieInProof_3 lieInProof_6 continuousContinuous)
   obtain ⟨c₀, el⟩ := el D
-  obtain ⟨K, hK⟩ : ∃ K, K = ∑ i, ∑ j, (isKillingDistinct D.L ℤ i j).natAbs := ⟨_, rfl⟩
-  have hRelativeInequalityAtIdentity_11 := PureShimuraBounds.T.RelativeInequalityAt.differentiableOnGtEval hK.le
+  obtain ⟨K, hK⟩ : ∃ K, K = ∑ i, ∑ j, (killingMatrix D.L ℤ i j).natAbs := ⟨_, rfl⟩
+  have argumentInProof_316 := PureShimuraBounds.T.SizeBoundAt.differentiableOnGtEval hK.le
   refine ⟨(K + 2 + 1 + 1) * c₀ + 1, fun y U t B E q e x 𝔱 δ R F gp fa tr rtImpl => ?_⟩
   have nInProof_4 := gp.evalInProof_2.1.1
   have s := integralBoundAevalIdentity dimInProof_2 nInProof_4
@@ -43,7 +43,7 @@ theorem addBoundLie [PureShimuraBounds.T.Sc] [PureShimuraBounds.T.SizedImpl Dt] 
       neg_eq_zero]
     exact funext fun _ => map_zero φ⟩ (fun a m b k => nV a m b (Submodule.mem_sup_left k))
     ⟨tr.sub.1.1, submoduleIff_2.2 le_sup_left tr.sub.1.2⟩ tr.tor.1 tr.tor.2.1 tr.sub.2
-  obtain ⟨zMod_4, ε, σ, μ, ν, hMulLeftCancelIdentity, hLeMulOfOneLeRightIdentity, hfInProof_11, hZModKind, hμ, sl, hNeInProof_2, hLeAddLeftIdentity, hPowIdentity_77, zilberPinkConjectureEqToL, kind⟩ := logBound_4 e fa
+  obtain ⟨zMod_4, ε, σ, μ, ν, hMulLeftCancelIdentity, hLeMulOfOneLeRightIdentity, hfInProof_11, hZModKind, hμ, sl, argumentInProof_195, hLeAddLeftIdentity, hPowIdentity_77, argumentInProof_167, kind⟩ := logBound_4 e fa
   have hSubringIdentity_8 : ∀ a ∈ integralBound 𝔱, ∀ b ∈ integralBound (aevalIdentity_2 D U), colIdentity D.L a b ∈ integralBound (aevalIdentity_2 D U) :=
     integralBoundMembership fun a m b k => nV a (tr.sub.2 m) b (Submodule.mem_sup_left k)
   have subringExt : ∀ a ∈ integralBound (algebraMapIdentity_3 D U t), ∀ b ∈ integralBound (aevalIdentity_2 D U), colIdentity D.L a b = 0 := fun a m b k =>
@@ -90,7 +90,7 @@ theorem addBoundLie [PureShimuraBounds.T.Sc] [PureShimuraBounds.T.SizedImpl Dt] 
   · obtain ⟨r, k⟩ := primrecGtEncode R (R.valuationSubringInProof_2 i) (starRingAut ∘ R.z i)
     rw [← (rtImpl.pr i).2.2.2.2.1, show (R.π i).map star *ᵥ _ = _ from (colIdentity_2 starRingAut _ _).symm, (R.continuousLinearMapProj i).2.1] at k
     rw [← k, mulVec_smul, (ez _).resolve_right fun o => (R.continuousLinearMapProj i).1 ?_]
-    have := h.arithmeticActionImpl s (hSubringIdentity_8 _ (R.co i).1) hi
+    have := h.ad_apply_eq_ad_proj_apply s (hSubringIdentity_8 _ (R.co i).1) hi
     rw [show e *ᵥ ad D.L ℂ _ *ᵥ _ = _ from h.specIdentity_2 s (s.sub _ (hi ▸ h.le _)) _, o, colIdentity, colIdentity, colIdentity, mulVec_zero, valueEqZero, zero_mulVec,
       ((R.mulEqDiagonal_2 _ (R.co i).1).2 i).1, arrIdentity] at this
     exact (smul_eq_zero.1 this).resolve_left two_ne_zero
@@ -110,8 +110,8 @@ theorem addBoundLie [PureShimuraBounds.T.Sc] [PureShimuraBounds.T.SizedImpl Dt] 
         neg_pow, I_pow_three]
       norm_num
     · obtain ⟨v, ⟨⟨v, rfl⟩, v2⟩, v0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot
-        (mt Submodule.finrank_eq_zero.2 ((Nat.zero_le _).trans_lt zilberPinkConjectureEqToL).ne')
-      have := (h.arithmeticActionImpl s (hSubringIdentity_8 μ hIntegralBoundEqSubmodule) (h.eeImpl v)).symm.trans (Module.End.mem_eigenspace_iff.1 v2)
+        (mt Submodule.finrank_eq_zero.2 ((Nat.zero_le _).trans_lt argumentInProof_167).ne')
+      have := (h.ad_apply_eq_ad_proj_apply s (hSubringIdentity_8 μ hIntegralBoundEqSubmodule) (h.eeImpl v)).symm.trans (Module.End.mem_eigenspace_iff.1 v2)
       rw [z, colIdentity, valueEqZero, zero_mulVec, one_smul] at this
       exact v0 this.symm
     · change w⁻¹.1 *ᵥ a = a
@@ -122,8 +122,8 @@ theorem addBoundLie [PureShimuraBounds.T.Sc] [PureShimuraBounds.T.SizedImpl Dt] 
         rw [mulVec_mulVec, iffSubmoduleMemBot.1 g.2 _ hCenEqLinearMap, ← mulVec_mulVec, mulVec_mulVec x, hLeMulOfOneLeRightIdentity])
     rw [← mulVec_mulVec, ← mulVec_mulVec, ← mvPolynomialIff k g p, h.mulBoundInProof, h.mulBoundInProof, topEqAlg g, topEqAlg g, h.mulBoundInProof, mvPolynomialIff _ (inv_mem g) (inv_mem p)]
   rcases kind with ⟨⟨μ, rfl⟩, ev⟩ | ⟨ev, baseInProof_2⟩
-  · obtain ⟨c', hMemEigenspaceIff_2⟩ := aevalEqZero_16 R hNeInProof_2 hPowIdentity_77
-    obtain ⟨g, hg⟩ := tor pl rtImpl dvd_rfl rtImpl.pt.2.1 hNeInProof_2 hMemEigenspaceIff_2
+  · obtain ⟨c', hMemEigenspaceIff_2⟩ := aevalEqZero_16 R argumentInProof_195 hPowIdentity_77
+    obtain ⟨g, hg⟩ := tor pl rtImpl dvd_rfl rtImpl.pt.2.1 argumentInProof_195 hMemEigenspaceIff_2
     obtain ⟨co, f1, ⟨w, g1, e1, e1'⟩, ⟨⟨k, hk⟩, -⟩, -⟩ := hg (-1) (by norm_num)
     rw [inv_neg_one, ← e1] at e1'
     rw [← e1] at co f1 hk
@@ -226,16 +226,16 @@ theorem addBoundLie [PureShimuraBounds.T.Sc] [PureShimuraBounds.T.SizedImpl Dt] 
     have := vMemSubmodule_5 (B := α - 1) (fun b o => by rw [sub_mulVec, (singleMembership b).2 o, one_mulVec, sub_self]) 
       ((congrArg (· *ᵥ b) (algebraMapIdentity_14 (zeroLocusGt t))).symm.trans p)
     rwa [m1, sub_mulVec, one_mulVec, sub_eq_zero] at this
-  refine ⟨⟨_, _, lieLeNorm, mul_eq_one_comm.1 lieLeNorm⟩, N, hN.trans ((DivisorsPrimePowOneMemDivisorsTheory.derivIdealSheafIterate_pow_le (DivisorsPrimePowOneMemDivisorsTheory.addLePow_3 (a := K + 2) (b := 1) (by omega) (pow_add (B + q + 2) K 2 ▸
+  refine ⟨⟨_, _, lieLeNorm, mul_eq_one_comm.1 lieLeNorm⟩, N, hN.trans ((DivisorsPrimePowOneMemDivisorsTheory.pow_le_pow_mul_of_le (DivisorsPrimePowOneMemDivisorsTheory.addLePow_3 (a := K + 2) (b := 1) (by omega) (pow_add (B + q + 2) K 2 ▸
     Nat.mul_le_mul (DivisorsPrimePowOneMemDivisorsTheory.addBound_15 (by omega) K) (Nat.pow_le_pow_left (by omega) 2)) (by rw [pow_one]; omega)) _).trans
       (Nat.pow_le_pow_right (by omega) (Nat.le_succ _))), vIdentity_4 _ (sub_mem hIntegralBoundEqSubmodule (yMemT R fun a m => by
         rw [← h.specIdentity_2 s (hSubringIdentity_8 a m), colIdentity, (R.mulEqDiagonal_2 a m).1 μ hIntegralBoundEqSubmodule, mulVec_zero])) (by rw [mulVec_sub, hRangeRestrictIdentity, mulVec_mulVec, hLeMulOfOneLeRightIdentity]) fun b p => by
-      rw [colIdentity, subIdentity, sub_mulVec]; exact sub_eq_zero.2 (h.arithmeticActionImpl s (hSubringIdentity_8 μ hIntegralBoundEqSubmodule) p), ⟨⟨hh, hh.fderivIdentity lieLeNorm⟩, iffSubmoduleMemBot.2 fun k p => cα k (p _)⟩,
+      rw [colIdentity, subIdentity, sub_mulVec]; exact sub_eq_zero.2 (h.ad_apply_eq_ad_proj_apply s (hSubringIdentity_8 μ hIntegralBoundEqSubmodule) p), ⟨⟨hh, hh.fderivIdentity lieLeNorm⟩, iffSubmoduleMemBot.2 fun k p => cα k (p _)⟩,
     fun b p => f1 b (subringExt _ (qParamIff tt) b (p ▸ h.le b)), fun a m => f1 a ((R.mulEqDiagonal_2 _ (qParamIff (hTorIdentity tt))).1 a m), inlInr_2, matrixInProof_693 hA, matrixInProof_693 hA',
     fun σ _ => matrixIdentity_94 σ α, fun k g _ p => (cα _ (by
       have : k.1 *ᵥ _ = _ := (p _ (qParamIff tt)).1
       rw [show MvPolynomialIsHomogeneousCondition D.L k.1 from g.1.1, this])).symm, fun v p p' b k => ?_⟩
-  have hVIdentityIdentity := vIdentity_4 ν hNeInProof_2 hLeAddLeftIdentity fun b o => by
+  have hVIdentityIdentity := vIdentity_4 ν argumentInProof_195 hLeAddLeftIdentity fun b o => by
     obtain ⟨v, m, r⟩ := ev.ge (Submodule.mem_sup_left ⟨b, o⟩)
     rw [← show ε *ᵥ v = b from r, comapAlgebraMap_12, show colIdentity D.L ν v = _ from Module.End.mem_eigenspace_iff.1 m, zero_smul, mulVec_zero]
   obtain ⟨_, ⟨u, rfl⟩, _, ⟨a, m, rfl⟩, r⟩ := Submodule.mem_sup.1 (ev.le ⟨v, Module.End.mem_eigenspace_iff.2

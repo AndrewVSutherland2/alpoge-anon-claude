@@ -87,7 +87,7 @@ theorem bGtSmall : LiftConeCondition := by
       by simp [a, mul_div_cancel₀, hb]⟩)
   have st' : ∀ b, X.x b ≠ 0 → ∀ l i, AlgOfSize (G^[4] g) X.indepInProof_4.y (t' b l i) := fun b hb l => by
     have h := algOfSize (step 2) ((bGt.2.1 X.indepInProof_4 _ _).1 (t b) (aeval (t b) (B l)) (st b hb)
-      ⟨B l, 1, boundedDegree (hG.bLePow 2 g) (hd.2.1 l).2, boundedDegreeMvPolynomial_2, by simp, by simp⟩)
+      ⟨B l, 1, boundedDegree (hG.le_iterate 2 g) (hd.2.1 l).2, boundedDegreeMvPolynomial_2, by simp, by simp⟩)
     exact Fin.cases (algOfSize (step 3) (bGt.1 X.indepInProof_4 _ _ _ h h).2.2.2.1)
       fun i => algOfSize (hG.up le_rfl (by norm_num)) (st b hb i)
   have genInProof : IndexMatrixCondition (G^[4] g) (X.x ∘ X.T) := ⟨X.basis.1, by omega, M + 1, by omega, X.x, hX.mono (by omega), X.top⟩

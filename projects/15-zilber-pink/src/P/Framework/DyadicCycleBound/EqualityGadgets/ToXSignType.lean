@@ -83,7 +83,7 @@ lemma signTypeLeD {D : ℕ} (h : ∀ j, |B.h j| ≤ D) (v u) : |(signType_7 B nm
 
 def valInProof_6 (j : ℕ) : MatrixSubmoduleGoodFailData H G matrixInProof_2 L Y where
   TotalDegreeValuationSubringCondition_2 u := mono j (signType_5 lo hi B I toX nm u)
-  artinLSeriesFilter v u := mono j (signType_7 B nm v₀ A v u)
+  factorAt v u := mono j (signType_7 B nm v₀ A v u)
   good c y h := by simp [signType_5, h, monoEqSubmodule_3]
 
 variable (fl : G → Equiv.Perm H) (hA : ∀ j y, B.t j (toX y) =

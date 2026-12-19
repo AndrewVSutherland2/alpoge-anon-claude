@@ -230,7 +230,7 @@ theorem MutuallyIndependent.pairwiseGtDisjoint {σ : Type} [Fintype σ] {Γ : σ
   have hValuationIff : SameLaw (fun ω α => Z α ω) (fun ω α => moveVar (g' α) (Z α) ω) := fun c => by
     simp only [funext_iff, h.2 c, hindep.2 c,
       fun α => ExportDependsOnTheory.locInProof_6 (h.1 α) (g' α) (c α)]
-  obtain ⟨g, hg⟩ := conj' (Loc.productSubmodules h.1) (Loc.productSubmodules hindep.1) hValuationIff
+  obtain ⟨g, hg⟩ := conj' (Loc.pi h.1) (Loc.pi hindep.1) hValuationIff
   exact ⟨g, I, hdisj, fun α =>
     (funext fun ω => congrFun (congrFun hg ω) α : moveVar g (Z α) = moveVar (g' α) (Z α)) ▸ hDepPos_3 α⟩
 

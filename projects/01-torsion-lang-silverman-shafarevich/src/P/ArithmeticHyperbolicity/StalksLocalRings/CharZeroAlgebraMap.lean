@@ -36,12 +36,12 @@ namespace Arithmetic.Hyperbolic.Log
 open XNePrimeSpectrumTheory
 
 theorem charZeroAlgebraMap_4 : ArithmeticHyperbolicCondition_54 := by
-  intro extInProof_5 _ hPointSubmoduleBound flatAlgebraMap k K _ _ _ _ Y₀ Y n s d g hK hg differentiableOnEqExp
+  intro extInProof_5 _ hPointSubmoduleBound flatAlgebraMap k K _ _ _ _ Y₀ Y n s d g hK hg argumentInProof_397
   have : CharZero k := (algebraMap k ℂ).charZero
-  choose hsmImpl b₀ hb₀ hloc using fun b => SmoothChartCondition_3.local differentiableOnEqExp b
+  choose hsmImpl b₀ hb₀ hloc using fun b => SmoothChartCondition_3.local argumentInProof_397 b
   have hS : UltrafilterTendstoTendstoCharZero Y₀ Y g d n b₀ := ⟨hK, hg, hsmImpl, hb₀, hloc⟩
   obtain ⟨D⟩ := finitePlaceLeValue hS hPointSubmoduleBound flatAlgebraMap
-  obtain ⟨C₀, G, hG, hEvalNeZero, hC₀⟩ := mvPolynomialEqAlgebraMap_15 Y hK hsmImpl
+  obtain ⟨C₀, G, hG, argumentInProof_412, hC₀⟩ := mvPolynomialEqAlgebraMap_15 Y hK hsmImpl
   have hpts : ∀ y ∈ C₀.pts, y ≠ 0 ∧ ∀ (F : MvPolynomial (Fin (Y.M + 1)) k) (e : ℕ),
       F.IsHomogeneous e → aeval Y.x F = 0 → aeval y F = 0 := fun y hy => (hC₀ y).1 hy
   have hMvPolynomialMemPts : ∀ i l, ∃ A : Fin D.S → MvPolynomial (Fin (Y.M + 1)) ℂ, ∀ y ∈ C₀.pts,
@@ -83,7 +83,7 @@ theorem charZeroAlgebraMap_4 : ArithmeticHyperbolicCondition_54 := by
       degrees := ⟨fun i l => (D.isHomogeneousInProof_13 i l).map _, fun i a => (D.isHomogeneousInProof_23 i a).map _,
         fun a => (D.isHomogeneousInProof_19 a).map _⟩
       comapBound := hMvPolynomialMemPts
-      fibre := ptsSpace extInProof_5 hS D C₀ G hG hEvalNeZero hC₀ }
+      fibre := ptsSpace extInProof_5 hS D C₀ G hG argumentInProof_412 hC₀ }
   refine ⟨C, fun a => (D.ω a).comp (LinearMap.inl K _ _), fun a => D.ω a (0, 1),
     ⟨hC₀, D.σ, D.θ, D.u, fun i l => rfl, fun i a => rfl, fun a => ⟨rfl, (D.mulEqOne_37 a).symm⟩, ?_⟩,
     addGtLinearMap hS D, ?_⟩

@@ -44,7 +44,7 @@ theorem submatrixIdentity_27 {ι' κ' : Type} [Fintype ι'] [Fintype κ'] (r : �
     ext k' u
     simp [selImpl, Matrix.mul_apply]
   have hInrIdentity : selImpl K r.symm * selImpl K r = 1 := by rw [selIdentity, r.self_comp_symm, oneIdentity_6]
-  rw [hsum, FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (selImpl K r) (subInProof_89 t A), SubmoduleSystem.Sub.comapSubmoduleEqBot hInrIdentity, inf_bot_eq, FiniteMassSubmoduleSystem.rank_bot,
+  rw [hsum, FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (selImpl K r) (subInProof_89 t A), SubmoduleSystem.Sub.comapEqBot hInrIdentity, inf_bot_eq, FiniteMassSubmoduleSystem.rank_bot,
     add_zero]
 
 theorem appSub_5 (c : FiniteMassSubmoduleSystem.LaxHom M N) (φ : M.toSubmoduleSystem.Hom N.toSubmoduleSystem)

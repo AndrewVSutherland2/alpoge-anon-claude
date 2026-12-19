@@ -1,5 +1,5 @@
 module
-public import P.EffectiveHeightBounds.FormHeights.ArithmeticRoth8
+public import P.EffectiveHeightBounds.FormHeights.SimultaneousApproximationSetup
 public import P.EffectiveHeightBounds.LinearRecurrences.ConsInfinitePlace
 public import P.EffectiveHeightBounds.FormHeights.FinrankCastPos
 
@@ -66,28 +66,28 @@ theorem consLinearIndependentIff : NumberFieldLinearIndependent_4 := by
       exact Finset.sum_congr rfl fun i _ ↦ by ring
     rw [hs, mul_add, Finset.mul_sum, h1]
     linear_combination hyx'
-  have hyBImpl : ∀ j, |(y j : ℝ)| ≤ arithmeticRoth_4 y := fun j ↦ Finite.le_ciSup_of_le j le_rfl
-  have hS1 : 1 ≤ arithmeticRoth_4 y := by
+  have hyBImpl : ∀ j, |(y j : ℝ)| ≤ intSupNorm y := fun j ↦ Finite.le_ciSup_of_le j le_rfl
+  have hS1 : 1 ≤ intSupNorm y := by
     obtain ⟨j, hj⟩ := Function.ne_iff.mp hy
     have h1 : (1 : ℝ) ≤ |(y j : ℝ)| := by exact_mod_cast Int.one_le_abs hj
     exact h1.trans (hyBImpl j)
-  have hbound : |(q : ℝ)| * |σ γ| ≤ ((n : ℝ) + 1) * arithmeticRoth_4 y := by
+  have hbound : |(q : ℝ)| * |σ γ| ≤ ((n : ℝ) + 1) * intSupNorm y := by
     rw [← abs_mul, hMulLeMulIdentity_4]
     calc |∑ i : Fin n, (y i.succ : ℝ) * ((q : ℝ) * σ (α i) - round ((q : ℝ) * σ (α i)))|
         ≤ ∑ i : Fin n, |(y i.succ : ℝ) * ((q : ℝ) * σ (α i) - round ((q : ℝ) * σ (α i)))| :=
           Finset.abs_sum_le_sum_abs _ _
-      _ ≤ ∑ _i : Fin n, arithmeticRoth_4 y * 1 := Finset.sum_le_sum fun i _ ↦ by
+      _ ≤ ∑ _i : Fin n, intSupNorm y * 1 := Finset.sum_le_sum fun i _ ↦ by
           rw [abs_mul]
           exact mul_le_mul (hyBImpl _) ((abs_sub_round _).trans (by norm_num)) (abs_nonneg _)
             (by linarith)
-      _ = (n : ℝ) * arithmeticRoth_4 y := by
+      _ = (n : ℝ) * intSupNorm y := by
           rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one]
-      _ ≤ ((n : ℝ) + 1) * arithmeticRoth_4 y := mul_le_mul_of_nonneg_right (by linarith) (by linarith)
+      _ ≤ ((n : ℝ) + 1) * intSupNorm y := mul_le_mul_of_nonneg_right (by linarith) (by linarith)
   have hL := consInfinitePlace F (Complex.ofRealHom.comp σ) γ hValueNonneg_24
   have hnorm : ‖(Complex.ofRealHom.comp σ) γ‖ = |σ γ| := by
     rw [RingHom.comp_apply, Complex.ofRealHom_eq_coe, Complex.norm_real, Real.norm_eq_abs]
   rw [hnorm] at hL
-  have hH : formHeight ![γ] ≤ formHeight α + Real.log (((n : ℝ) + 1) * arithmeticRoth_4 y) := by
+  have hH : formHeight ![γ] ≤ formHeight α + Real.log (((n : ℝ) + 1) * intSupNorm y) := by
     have h1 := finrankCastPos_5 F (n + 1) u y hy
     have h2 := formHeightBound_10 α
     rw [← hγ] at h1
@@ -100,7 +100,7 @@ theorem consLinearIndependentIff : NumberFieldLinearIndependent_4 := by
   have hLogIdentity_11 : -((Module.finrank ℚ F : ℝ) * formHeight ![γ]) ≤ Real.log |σ γ| := by
     have h := Real.log_le_log (Real.exp_pos _) hL
     rwa [Real.log_exp] at h
-  have hLogBound_43 : Real.log |(q : ℝ)| + Real.log |σ γ| ≤ Real.log ((n : ℝ) + 1) + Real.log (arithmeticRoth_4 y) := by
+  have hLogBound_43 : Real.log |(q : ℝ)| + Real.log |σ γ| ≤ Real.log ((n : ℝ) + 1) + Real.log (intSupNorm y) := by
     rw [← Real.log_mul hq1Impl.ne' hLtOfLtOfLeIdentity_11.ne', ← Real.log_mul (by positivity) (by linarith)]
     exact Real.log_le_log (mul_pos hq1Impl hLtOfLtOfLeIdentity_11) hbound
   have h := mul_le_mul_of_nonneg_left hH hd

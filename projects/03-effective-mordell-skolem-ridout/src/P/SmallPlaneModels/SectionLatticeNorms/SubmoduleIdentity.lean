@@ -85,9 +85,9 @@ private lemma asIdealNeIntValuation (l : HeightOneSpectrum (𝓞 F)) {g : 𝓞 F
       simp only [hw, ↓reduceIte, k, sub_zero] at h1
       rw [w.intValuation_if_neg hg]
       exact (w.intValuation_le_pow_iff_mem _ _).2 h1
-    · have hEvalEqZero : g ∉ w.asIdeal := fun h => hws (Finset.mem_insert_of_mem
+    · have argumentInProof_411 : g ∉ w.asIdeal := fun h => hws (Finset.mem_insert_of_mem
         (hfin.mem_toFinset.2 (Ideal.dvd_span_singleton.2 h)))
-      rw [HeightOneSpectrum.intValuation_eq_one_iff.2 hEvalEqZero]
+      rw [HeightOneSpectrum.intValuation_eq_one_iff.2 argumentInProof_411]
       exact w.intValuation_le_one a
 
 theorem submoduleIdentity_189 {d n : ℕ} (hd : finrank ℚ F = d) (b : Fin n → K) (hb : LinearIndependent F b)
@@ -179,7 +179,7 @@ theorem submoduleIdentity_189 {d n : ℕ} (hd : finrank ℚ F = d) (b : Fin n �
     by_cases hw : w = l
     · subst hw
       exact Submodule.smul_mem _ _ hs
-    · have charZeroSubEqZero : algebraMap (𝓞 F) F m ≠ 0 := by simpa using hm0
+    · have argumentInProof_395 : algebraMap (𝓞 F) F m ≠ 0 := by simpa using hm0
       rw [algebraMapIdentity_539, Finset.smul_sum]
       have key : ∀ j, algebraMap (𝓞 F) F a • (x j • b j) =
           (algebraMap (𝓞 F) F a * x j / N) • ((N : F) • b j) := fun j => by

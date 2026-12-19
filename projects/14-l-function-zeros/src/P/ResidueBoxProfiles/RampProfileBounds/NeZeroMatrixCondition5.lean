@@ -17,7 +17,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl
+namespace ArtinLSeries.ProductFamilyEstimates
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones
 
@@ -27,18 +27,18 @@ def NeZeroMatrixCondition_4 : Prop :=
     {D R o ν lo U δ δ₁ S Λ e mvPolynomialIdeal_2 S₁ realInProof_39 z : ℝ} {R₀ : ℕ} {Θ envInProof US zc : ℝ} {q₂ : ℕ} [NeZero q₂],
     PowBoundAddBoundLamSqLeData h η β r k₀ → ResidueFamilyEstimates.TendstoNhdsCondition sc →
     ∀ s : RampProfiles.NeZeroMatrixToNNRealData w sc h η β r Φ q q₁ finiteIndexInProof_18 k₀ D R o ν lo U δ δ₁ S Λ e,
-    4 ^ artinLSeriesCutOutInWeight β r * (artinLSeriesCutOutInWeight β r + 1) * sc.T ^ 10 * q' ≤ q → sc.T ^ C ≤ q' →
+    4 ^ stepCount β r * (stepCount β r + 1) * sc.T ^ 10 * q' ≤ q → sc.T ^ C ≤ q' →
     FamilyOperations.ElimBoundHRData mvPolynomialIdeal_2 S₁ realInProof_39 → Real.log q ≤ z → 1 ≤ z →
-    artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r * (C * (R + 1 + Real.sqrt (Fintype.card (Φ × Fin (r + 1)) * z + 1) * Real.log S₁) * (artinLSeriesCutOutInWeight β r + 1) + C * Real.sqrt (artinLSeriesCutOutInWeight β r + 1) * (o + 1)) + 2 ≤ R₀ → (R₀ : ℝ) ≤ h * sc.T →
-    C * artinLSeriesCutOutInWeight_2 β r * (R + 1 + Real.sqrt (Fintype.card (Φ × Fin (r + 1)) * z + 1) * Real.log S₁) * (artinLSeriesCutOutInWeight β r + 1) ≤ S₁ → artinLSeriesCutOutInWeight_2 β r * (artinLSeriesCutOutInWeight β r + 1) ^ 2 * D ≤ mvPolynomialIdeal_2 / 10 ^ 10 →
+    centerScale h * interpDenominator β r * (C * (R + 1 + Real.sqrt (Fintype.card (Φ × Fin (r + 1)) * z + 1) * Real.log S₁) * (stepCount β r + 1) + C * Real.sqrt (stepCount β r + 1) * (o + 1)) + 2 ≤ R₀ → (R₀ : ℝ) ≤ h * sc.T →
+    C * interpDenominator β r * (R + 1 + Real.sqrt (Fintype.card (Φ × Fin (r + 1)) * z + 1) * Real.log S₁) * (stepCount β r + 1) ≤ S₁ → interpDenominator β r * (stepCount β r + 1) ^ 2 * D ≤ mvPolynomialIdeal_2 / 10 ^ 10 →
     ParWidthFactorialBoundTestData c Θ w sc h η β r Φ k₀ z lo U envInProof US zc δ δ₁ o e Λ →
-    zc ≤ Real.log q₂ → 4 ^ artinLSeriesCutOutInWeight β r * sc.T ^ c * q₂ ≤ q₁ → (q₂ : ℝ) * sc.T ^ 20 ≤ q' →
+    zc ≤ Real.log q₂ → 4 ^ stepCount β r * sc.T ^ c * q₂ ≤ q₁ → (q₂ : ℝ) * sc.T ^ 20 ≤ q' →
     Real.log (∏ _x : SubringOrderExponentTestData Φ β r, (q : ℝ)) ≤ S →
     Real.log (∏ _x : SubringOrderExponentTestData Φ β r, (q : ℝ)) ≤ sc.T ^ (1 / 2000 : ℝ) →
     ∀ ζ : ∀ x : SubringOrderExponentTestData Φ β r, NeZeroFamZModCellData w sc q₂ ((matrixInProof_145 (β := β) h η k₀ x).of_applyInProof h η), (∀ x, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ x)) →
-      Le zMod_2 (famBox_3 h q' R₀ (valuationSubringInProof_9 (β := β) s.y)) (FamImpl.productSubmodules fun x => (ζ x).toFamImpl)
-        ((8 * δ₁ + C * ResidueFamilyEstimates.oneInProof sc 8 + C * η * Real.sqrt (r * Θ) + C * Real.sqrt (artinLSeriesCutOutInWeight β r + 1) * o + C * realInProof_39 +
-          C * (artinLSeriesCutOutInWeight β r + 1) * (e + Λ * ZeroFreeHalfPlane.toFunToLex (sc.T ^ (-3 : ℝ)) S)) * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r)))
+      Le zMod_2 (famBox_3 h q' R₀ (valuationSubringInProof_9 (β := β) s.y)) (FamImpl.pi fun x => (ζ x).toFamImpl)
+        ((8 * δ₁ + C * ResidueFamilyEstimates.oneInProof sc 8 + C * η * Real.sqrt (r * Θ) + C * Real.sqrt (stepCount β r + 1) * o + C * realInProof_39 +
+          C * (stepCount β r + 1) * (e + Λ * ZeroFreeHalfPlane.toFunToLex (sc.T ^ (-3 : ℝ)) S)) * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r)))
 
 theorem maxAlgebraMap : NeZeroMatrixCondition_4 := by
   obtain ⟨cW, maxInProof_13, hW⟩ := EnvBoxTheory_3.envSubfieldIdentity_3
@@ -156,15 +156,15 @@ theorem maxAlgebraMap : NeZeroMatrixCondition_4 := by
         | simp) hMod
   refine FamilyOperations.actInProof hch ?_
   have intermediateFieldInProof_131 : sc.T ≤ h := le_trans (le_self_pow₀ coefficientNormInProof (by omega)) isLtInProof_6.env.maxBound
-  have algebraMapInProof_148 : (1 : ℝ) ≤ artinLSeriesCutOutInWeight_2 β r := by
-    have : 1 ≤ artinLSeriesCutOutInWeight_2 β r := by
-      unfold artinLSeriesCutOutInWeight_2
+  have algebraMapInProof_148 : (1 : ℝ) ≤ interpDenominator β r := by
+    have : 1 ≤ interpDenominator β r := by
+      unfold interpDenominator
       have := hN.hOneLeR
       omega
     exact_mod_cast this
-  have hEqInProof_37 : sc.T ≤ artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r := by
+  have hEqInProof_37 : sc.T ≤ centerScale h * interpDenominator β r := by
     have := mul_le_mul_of_nonneg_left algebraMapInProof_148 (le_trans hT0Impl.le intermediateFieldInProof_131)
-    unfold artinLSeriesCutOutInWeight_3
+    unfold centerScale
     linarith
   have finsuppSingle_53 := EnvBoxTheory_3.powLeMul_22 hT hM1 hMle hEqInProof_37
   set m := Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r)) with hm
@@ -174,16 +174,16 @@ theorem maxAlgebraMap : NeZeroMatrixCondition_4 := by
   set a := ResidueFamilyEstimates.oneInProof sc 8 with ha
   have ha0 : 0 ≤ a := Real.rpow_nonneg hT0Impl.le _
   have hb0Impl : 0 ≤ η * Real.sqrt (r * Θ) := mul_nonneg hN.hValuePos_2.le (Real.sqrt_nonneg _)
-  have hONonneg_2 : 0 ≤ Real.sqrt (artinLSeriesCutOutInWeight β r + 1) * o := mul_nonneg (Real.sqrt_nonneg _) isLtInProof_6.hONonneg
+  have hONonneg_2 : 0 ≤ Real.sqrt (stepCount β r + 1) * o := mul_nonneg (Real.sqrt_nonneg _) isLtInProof_6.hONonneg
   have hd0Impl : 0 ≤ realInProof_39 := le_trans (by have := hCardLeR.hPowBound_6; positivity) hCardLeR.hLe_9
-  have rEqZero : 0 ≤ ((artinLSeriesCutOutInWeight β r : ℝ) + 1) * (e + Λ * ZeroFreeHalfPlane.toFunToLex (sc.T ^ (-3 : ℝ)) S) :=
+  have argumentInProof_438 : 0 ≤ ((stepCount β r : ℝ) + 1) * (e + Λ * ZeroFreeHalfPlane.toFunToLex (sc.T ^ (-3 : ℝ)) S) :=
     mul_nonneg (by positivity) (add_nonneg isLtInProof_6.eNonneg (mul_nonneg isLtInProof_6.hValueNonneg_13 (Real.sqrt_nonneg _)))
   have hδ₁ : 0 ≤ δ₁ * m := mul_nonneg isLtInProof_6.hValueNonneg_10 (by linarith)
   have tA : 0 ≤ a * m := mul_nonneg ha0 (by linarith)
   have tB : 0 ≤ η * Real.sqrt (r * Θ) * m := mul_nonneg hb0Impl (by linarith)
-  have evalAtomInProof : 0 ≤ Real.sqrt (artinLSeriesCutOutInWeight β r + 1) * o * m := mul_nonneg hONonneg_2 (by linarith)
+  have evalAtomInProof : 0 ≤ Real.sqrt (stepCount β r + 1) * o * m := mul_nonneg hONonneg_2 (by linarith)
   have explicitBounds_8 : 0 ≤ realInProof_39 * m := mul_nonneg hd0Impl (by linarith)
-  have tFImpl : 0 ≤ ((artinLSeriesCutOutInWeight β r : ℝ) + 1) * (e + Λ * ZeroFreeHalfPlane.toFunToLex (sc.T ^ (-3 : ℝ)) S) * m := mul_nonneg rEqZero (by linarith)
+  have tFImpl : 0 ≤ ((stepCount β r : ℝ) + 1) * (e + Λ * ZeroFreeHalfPlane.toFunToLex (sc.T ^ (-3 : ℝ)) S) * m := mul_nonneg argumentInProof_438 (by linarith)
   have hMaxEqLeMaxRight_3 : 8 * K ≤ max IsDomainHenselianLocalRingCondition (8 * K) := le_max_right _ _
   have hX : ∀ X Y t : ℝ, X ≤ Y → 0 ≤ t → X * t ≤ Y * t := fun X Y t h ht => mul_le_mul_of_nonneg_right h ht
   have hsmImpl : a ≤ a * m := le_mul_of_one_le_right ha0 hm1
@@ -192,4 +192,4 @@ theorem maxAlgebraMap : NeZeroMatrixCondition_4 := by
     hX _ _ _ hMaxEqLeMaxRight_3 explicitBounds_8, hX _ _ _ hMaxEqLeMaxRight_3 tFImpl, hX _ _ _ hK1 tA, hX _ _ _ hK1 tB, hX _ _ _ hK1 evalAtomInProof, hX _ _ _ hK1 explicitBounds_8,
     hX _ _ _ hK1 tFImpl]
 
-end ArtinLSeries.CutOutInWeightImpl
+end ArtinLSeries.ProductFamilyEstimates

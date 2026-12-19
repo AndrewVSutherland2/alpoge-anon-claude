@@ -74,11 +74,11 @@ theorem affineHeightLeAdd [Fintype κ] [DecidableEq κ] {ρ : S.G → Matrix κ 
   have := (T.inlEqMvPolynomial M hM).2.1
   have := Fintype.ofFinite (S.χ.ker ⧸ M.subgroupOf S.χ.ker)
   rw [finsum_eq_sum_of_fintype] at tr
-  have residueEqZero : ∀ x : S.G ⧸ N, ∃ s : S.G, (∃ h ∈ S.χ.ker, (h : S.G ⧸ N) = x) → s ∈ S.χ.ker ∧ (s : S.G ⧸ N) = x := fun x => by
+  have argumentInProof_503 : ∀ x : S.G ⧸ N, ∃ s : S.G, (∃ h ∈ S.χ.ker, (h : S.G ⧸ N) = x) → s ∈ S.χ.ker ∧ (s : S.G ⧸ N) = x := fun x => by
     by_cases e : ∃ h ∈ S.χ.ker, (h : S.G ⧸ N) = x
     · obtain ⟨s, hs⟩ := e; exact ⟨s, fun _ => hs⟩
     · exact ⟨1, fun e' => (e e').elim⟩
-  choose rep hr using residueEqZero
+  choose rep hr using argumentInProof_503
   let n : S.G → S.G := fun h => h * (rep h)⁻¹
   have hn : ∀ h ∈ S.χ.ker, n h ∈ N ⊓ S.χ.ker := fun h hh => by
     obtain ⟨a, b⟩ := hr h ⟨h, hh, rfl⟩
@@ -120,7 +120,7 @@ theorem affineHeightLeAdd [Fintype κ] [DecidableEq κ] {ρ : S.G → Matrix κ 
     exact smul (w _) (smImpl _ (N.mul_mem hg.1 (hn _ c.out.2).1) _ (powBoundInProof_57.conj_mem _ realInProof_132 _))
 omit T in
 theorem affineHeightEqLogHeight : PolynomialMonicCondition := by
-  intro p _ S ζ A _ T κ _ _ ρ hc N hN r hm tendstoGtAtTop residueEqZero hr
+  intro p _ S ζ A _ T κ _ _ ρ hc N hN r hm tendstoGtAtTop argumentInProof_503 hr
   have p1 : (1 : ℝ) ≤ p := by exact_mod_cast (Fact.out : p.Prime).pos
   have r1 : r ≤ 1 := by nlinarith
   have b : ∀ g ∈ N ⊓ S.χ.ker, matrixInProof_2 r (S.up (ρ g) * (1 : Matrix κ κ S.Λ).map (S.a g) - 1) := fun g hg => by
@@ -130,7 +130,7 @@ theorem affineHeightEqLogHeight : PolynomialMonicCondition := by
   let P : ℕ → Matrix κ κ S.Λ → Prop := fun n B => matrixInProof_2 (r * p) (B - 1) ∧
     ∀ g ∈ N ⊓ S.χ.ker, matrixInProof_2 (r * (1 / 2) ^ n) (S.up (ρ g) * B.map (S.a g) - B)
   have st : ∀ n B, P n B → ∃ B', P (n + 1) B' ∧ matrixInProof_2 (p * r * (1 / 2) ^ n) (B' - B) := fun n B h => by
-    obtain ⟨B', a, c⟩ := affineHeightLeAdd T hc hN hm (fun g hg => isOpenMemTarget r1 (hr g hg)) B (isOpenMemTarget residueEqZero.le h.1) (ε := r * (1 / 2) ^ (n + 1) / p)
+    obtain ⟨B', a, c⟩ := affineHeightLeAdd T hc hN hm (fun g hg => isOpenMemTarget r1 (hr g hg)) B (isOpenMemTarget argumentInProof_503.le h.1) (ε := r * (1 / 2) ^ (n + 1) / p)
       (by positivity) (by positivity) h.2
     refine ⟨B', ⟨?_, fun g hg => mono (c g hg) (le_of_eq (by field_simp))⟩, by rwa [mul_assoc]⟩
     have := add (mono a (s := r * p) (by

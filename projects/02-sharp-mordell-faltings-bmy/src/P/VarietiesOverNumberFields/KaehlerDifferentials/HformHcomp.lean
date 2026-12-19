@@ -85,7 +85,7 @@ private theorem algebraMapIdentity_158 {k : Type} [Field k] [NumberField k]
   simp [isHomogeneousEqEval_2, isLtAlgebraMap, div_self (V.coordNeZero 0)]
 
 
-private theorem powBoundInProof_225 {G : ℕ → ℕ} (hG : ValuationCondition G) (g : ℕ) : 4 * (g + 1) ^ 2 ≤ G g := by
+private theorem powBoundInProof_225 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (g : ℕ) : 4 * (g + 1) ^ 2 ≤ G g := by
   refine le_trans ?_ (hG.2 g)
   rcases Nat.eq_zero_or_pos g with rfl | hg
   · norm_num
@@ -123,7 +123,7 @@ private theorem presheafEqMul {k : Type} [Field k] [NumberField k] {V : SchemeTo
 
 
 private theorem boundedDegreeEqExceptional (hform : NumberFieldCharZeroCondition) (hoff : NumberFieldIdealSheafDataCondition_4)
-    (differentiableOnEqExp : NumberFieldIdealSheafDataCondition_7) {G : ℕ → ℕ} (hG : ValuationCondition G) (hframesInProof : SizeCalculus.ModelCondition G)
+    (argumentInProof_397 : NumberFieldIdealSheafDataCondition_7) {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hframesInProof : SizeCalculus.ModelCondition G)
     (hgen : NumberFieldIntermediateField_3 G) (hcomp : NumberFieldIdealSheafDataCondition_6 G) (g : ℕ) {k : Type} [Field k]
     [NumberField k] {V : SchemeToBaseSpecToBaseData k} {D : V.X.IdealSheafData} (d : V.ModelMvPolynomialDualIsHomogeneous D)
     (T : Fin V.dim → Fin (V.M + 1)) {a N : ℕ} {ω : Fin (N + 1) → ⋀[V.K]^V.dim Ω[V.K⁄k]}
@@ -216,7 +216,7 @@ private theorem boundedDegreeEqExceptional (hform : NumberFieldCharZeroCondition
       rw [pow_one, fieldRangeInProof_3]
       exact key
   have hLinearIndependentGt : ∀ i, d.abcStatementPair.AevalConditionMatrixDetCondition 1 a (E (ω i)) := fun i =>
-    differentiableOnEqExp k V D hD d E hE a (ω i) (hω i)
+    argumentInProof_397 k V D hD d E hE a (ω i) (hω i)
   obtain ⟨c, hc, continuousInProof_99⟩ := presheafEqMul d.θ P hy hy0
   set ρ : V.X.presheaf.stalk P.pt →+* F := P.iso.toRingHom.comp (V.X.residue P.pt).hom with hρ
   set y' : Fin (2 * V.M + 1 + 1) → F := fun j => ρ (c j) with depInProof_148
@@ -255,7 +255,7 @@ private theorem boundedDegreeEqExceptional (hform : NumberFieldCharZeroCondition
     { K := V.K, τ := Fin V.dim, y := (fun l => x (arithmeticSchemeSetting_2 (T l))), indep := heightLeFinrank.1.2.1 }
   have hcaseImpl : Exceptional (G (G g)) (fun l => y (T l) / y 0) ∨
       Height.logHeight (fun i => aeval y' (p i)) = Height.logHeight z := by
-    by_cases hAlgebraMapNeZero : ρ s = 0
+    by_cases argumentInProof_405 : ρ s = 0
     · left
       have hp1 : aeval x (p i₁) ≠ 0 := by rw [← hq]; exact mul_ne_zero hq0Impl hMapZeroDistinct_8
       obtain ⟨H, hH0, boundedDegree_138, hHs⟩ := hframesInProof.2.2.2.2.2.2.2.2.1 subalgebraInProof_4 (G g) (Fin (2 * V.M + 1 + 1)) x
@@ -264,12 +264,12 @@ private theorem boundedDegreeEqExceptional (hform : NumberFieldCharZeroCondition
       refine ⟨H, hH0, boundedDegree_138, ?_⟩
       have h0 : aeval y' (p i₁) = 0 := by
         have := congrFun hpz i₁
-        rw [Pi.smul_apply, hAlgebraMapNeZero, zero_smul] at this
+        rw [Pi.smul_apply, argumentInProof_405, zero_smul] at this
         exact this
       rw [← hyT]
       exact hHs F y' hspec' h0
     · right
-      rw [hpz, Height.logHeight_smul_eq_logHeight _ hAlgebraMapNeZero]
+      rw [hpz, Height.logHeight_smul_eq_logHeight _ argumentInProof_405]
   have hMulIdentity_20 : Exceptional (G (g + 1)) (fun _ : Unit => algebraMap k V.K (d.θ : k)) := by
     refine hframesInProof.2.2.1 subalgebraInProof_4 (g + 1) Unit (fun _ => algebraMap k V.K (d.θ : k))
       ⟨by simp only [subalgebraInProof_4, Fintype.card_fin]; omega, by simp only [Fintype.card_unit]; omega,
@@ -374,7 +374,7 @@ private theorem logNonneg_2 (F : Type) [Field F] [NumberField F] :
   have h : (1 : ℤ) ≤ |discr F| := Int.one_le_abs (discr_ne_zero F)
   exact_mod_cast h
 
-private theorem addBound_113 {G : ℕ → ℕ} (hG : ValuationCondition G) (g : ℕ) :
+private theorem addBound_113 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (g : ℕ) :
     1 / (((G g : ℕ) : ℝ) + 1) ≤ 1 / ((g : ℝ) + 1) := by
   have h : g ≤ G g := (powBoundInProof_225 hG g).trans' (by nlinarith)
   have h' : (g : ℝ) ≤ G g := by exact_mod_cast h
@@ -385,11 +385,11 @@ private theorem cardLeOne_2 {G : ℕ → ℕ} (g : ℕ) : 1 / (((G g : ℕ) : �
   linarith [(Nat.cast_nonneg (G g) : (0 : ℝ) ≤ _)]
 
 theorem hformHcomp : LiftProConditionCondition := by
-  intro hform hoff differentiableOnEqExp G G' liftInProof_38 hframesInProof hgen hcomp
+  intro hform hoff argumentInProof_397 G G' liftInProof_38 hframesInProof hgen hcomp
   refine ⟨fun himageInProof => ?_, fun hspecHineq => ?_⟩
   · intro g k _ _ V D d T a N ω hD hω ha heightLeFinrank F _ _ _ P hP y z hy hz hy0
     obtain ⟨f, p, q, y', distCone, hLinearIndependentGt, hp, hq, hspec, hyT, hcaseImpl, htc, hHs, hc1, hc2Impl, hκ, hdisc⟩ :=
-      boundedDegreeEqExceptional hform hoff differentiableOnEqExp liftInProof_38.1 hframesInProof hgen hcomp g d T hD hω ha heightLeFinrank P hP hy hz hy0
+      boundedDegreeEqExceptional hform hoff argumentInProof_397 liftInProof_38.1 hframesInProof hgen hcomp g d T hD hω ha heightLeFinrank P hP hy hz hy0
     have hdegImpl : finrank ℚ k * finrank k F = finrank ℚ F := Module.finrank_mul_finrank ℚ k F
     have hr : 1 ≤ finrank k F := Module.finrank_pos
     have hLtOfLtOfLeIdentity_5 : 0 < finrank ℚ k := Module.finrank_pos
@@ -435,7 +435,7 @@ theorem hformHcomp : LiftProConditionCondition := by
     linarith
   · intro g k _ _ V D d T a N ω hD hω ha heightLeFinrank F _ _ _ P hP y z hy hz hy0
     obtain ⟨f, p, q, y', distCone, hLinearIndependentGt, hp, hq, hspec, hyT, hcaseImpl, htc, hHs, hc1, hc2Impl, hκ, -⟩ :=
-      boundedDegreeEqExceptional hform hoff differentiableOnEqExp liftInProof_38.1 hframesInProof hgen hcomp g d T hD hω ha heightLeFinrank P hP hy hz hy0
+      boundedDegreeEqExceptional hform hoff argumentInProof_397 liftInProof_38.1 hframesInProof hgen hcomp g d T hD hω ha heightLeFinrank P hP hy hz hy0
     have hdegImpl : finrank ℚ k * finrank k F = finrank ℚ F := Module.finrank_mul_finrank ℚ k F
     have hr : 1 ≤ finrank k F := Module.finrank_pos
     have hLtOfLtOfLeIdentity_5 : 0 < finrank ℚ k := Module.finrank_pos
@@ -472,7 +472,7 @@ theorem hformHcomp : LiftProConditionCondition := by
     set c : ℝ := ((G (G (g + 1)) : ℕ) : ℝ)
     set StdIsUnitSepData : ℝ := ((G (G g + finrank ℚ k * finrank k F) : ℕ) : ℝ)
     have hc0 : 0 ≤ c := Nat.cast_nonneg _
-    have hEvalNeZero : 0 ≤ StdIsUnitSepData := Nat.cast_nonneg _
+    have argumentInProof_412 : 0 ≤ StdIsUnitSepData := Nat.cast_nonneg _
     have ha0 : (0 : ℝ) ≤ a := Nat.cast_nonneg _
     have hsum : c + (a + 1) * c + (finrank ℚ k : ℝ) * StdIsUnitSepData ≤ G' (g + finrank k F) := by
       linarith

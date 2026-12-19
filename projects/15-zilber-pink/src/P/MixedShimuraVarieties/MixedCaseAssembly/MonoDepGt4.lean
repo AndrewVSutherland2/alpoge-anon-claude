@@ -66,7 +66,7 @@ end
 
 theorem supIdentityMemDetIdentity (a : SubmoduleFrameSubalgebraEmbGraphData) {g r M n k : ℕ} {c 𝒯} (hg : ValuationCondition g M c 𝒯) {𝔲 : OptimalSubvarieties.Sub r} {subInProof_188 : OptimalSubvarieties.Sub (r + n)} (D : OptimalSubvarieties.distLeAdd g r M 𝔲)
     (D' : OptimalSubvarieties.distLeAdd g (r + n) M subInProof_188) (hu : ∀ S', S' ∈ subInProof_188 ↔ ∃ S ∈ 𝔲, S' = (finrankStrictBound r n)ᵀ * S * finrankStrictBound r n) {κ w : Fin n → ℂ}
-    (hw : ∀ j, ex (w j / 2) = κ j + k) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) (hX : supIdentity T w ∈ detEqUniv g (r + n)) :
+    (hw : ∀ j, ex (w j / 2) = κ j + k) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) (hX : supIdentity T w ∈ upperLeftSiegelDomain g (r + n)) :
     (∀ j, κ j ∈ detIdentity_2 AlgebraicNumbersImpl (D'.θ (supIdentity T w))) ∧ ∀ E, (∀ i i', D.θ T i' / D.θ T i ∈ detIdentity_2 E (D'.θ (supIdentity T w))) ∧
       ((∀ j, κ j ∈ E) → ∀ i i', D'.θ (supIdentity T w) i' / D'.θ (supIdentity T w) i ∈ detIdentity_2 E (D.θ T)) := by
   choose ρ hρ using inlIdentityIdentity_2 (r := r) (n := n)

@@ -1,7 +1,7 @@
 import P.NumberFieldAbc.CharPElimination.Split
 import P.NumberFieldAbc.CharPElimination.LenPull
 import P.NumberFieldAbc.CharPElimination.SubmoduleDepToAddSubgroup
-import P.NumberFieldAbc.FixedDegreeInequality.MulLeMax
+import P.NumberFieldAbc.FixedDegreeInequality.MulLeIterateSucc
 
 noncomputable section
 namespace Arithmetic.FixedDegree.RelativeFormEffectiveFormCondition

@@ -7,7 +7,7 @@ open Set Filter Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PointedCurveAlgebra
-open GenusImpl
+open PointedCurveNormalForms
 
 theorem detIdentityHm : ArithmeticCondition_354 := fun hG hF A γ k φ f hA hk hφ hf =>
   ⟨existsMonic hF hA hk hφ hf,

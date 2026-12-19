@@ -1,7 +1,7 @@
 module
 
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.SaturatedHull
-import P.Framework.BinaryFormFiltrations.SaturatedFamilies.TendstoCofinite
+import P.Framework.BinaryFormFiltrations.SaturatedFamilies.ComapEqBot3
 public import P.Framework.BinaryFormFiltrations.LocalConditionsAtPoints.MaximalIdealMembership
 import P.Framework.ArakelovDegreeBounds.FiltrationHeights.SubInfBotEq
 
@@ -52,7 +52,7 @@ theorem isSaturatedHs (𝔟 : SaturatedFamily M) (e : ℕ) : FiniteMassSubmodule
   have hs' : D.subalgebraMvPolynomial (-s.1, -s.2) := ⟨fun h => hs.1 (neg_eq_zero.1 h), fun v h => hs.2 v (by
     simp only [Data.natDegreeNeEval] at h ⊢
     linear_combination -h)⟩
-  rw [ValCastSuccValSuccTheory.comapSubmoduleEq hs.1, SubmoduleSystem.Sub.comapSubmoduleIdentity_3, 𝔟.sat _ _ e (ValCastSuccValSuccTheory.valueNeZero_37 hs.1), D.comapSubmoduleIdentity_5 hs', add_comm,
+  rw [ValCastSuccValSuccTheory.comapEq hs.1, SubmoduleSystem.Sub.comapIdentity_3, 𝔟.sat _ _ e (ValCastSuccValSuccTheory.valueNeZero_37 hs.1), D.comapIdentity_5 hs', add_comm,
     ← SaturatedFamily.tendstoNhdsUniqueEq _ hs.1]
   refine add_le_add le_rfl (FiniteMassSubmoduleSystem.strictMono_rank.monotone
     (le_iSup_of_le (α := M.Sub Unit) (e + 1) (SubmoduleSystem.Sub.monoIdentity _ ?_)))
@@ -83,14 +83,14 @@ theorem stepLeIsSaturated (j : Fin k → ℕ) (p : K × K) :
 theorem stepBoundInProof_30 (a : Fin k → ℝ) (p : K × K) : ⨅ v, (D.z v).step (a v) ≤ (D.saturatedFiltration.fiber p).step (∑ v, a v) := by
   by_cases h : ∀ v, ⌈a v⌉ ≤ D.R v
   · choose j hj using fun v => Int.le.dest (h v)
-    have subMembership : ∀ v, (D.R v - j v : ℝ) = ⌈a v⌉ := fun v => by exact_mod_cast sub_eq_of_eq_add (hj v).symm
+    have argumentInProof_508 : ∀ v, (D.R v - j v : ℝ) = ⌈a v⌉ := fun v => by exact_mod_cast sub_eq_of_eq_add (hj v).symm
     have le : ∑ v, a v ≤ D.sumR - (∑ v, j v : ℕ) := by
       rw [Data.sumR, Nat.cast_sum, Nat.cast_sum, ← Finset.sum_sub_distrib]
-      exact Finset.sum_le_sum fun v _ => subMembership v ▸ Int.le_ceil _
+      exact Finset.sum_le_sum fun v _ => argumentInProof_508 v ▸ Int.le_ceil _
     refine le_trans ?_ ((D.saturatedFiltration.fiber p).anti le)
     change _ ≤ (D.saturatedHull (D.sectionCoeffCountAt _)).fiber p
     rw [comapDistinctEqAdd, add_comm]
-    exact (iInf_mono fun v => by rw [subMembership, ← (D.int v).1]).trans (stepLeIsSaturated D j p)
+    exact (iInf_mono fun v => by rw [argumentInProof_508, ← (D.int v).1]).trans (stepLeIsSaturated D j p)
   · obtain ⟨v, hvImpl⟩ := not_forall.1 h
     have le : (D.R v + 1 : ℝ) ≤ ⌈a v⌉ := by exact_mod_cast Int.add_one_le_iff.2 (not_le.1 hvImpl)
     refine (iInf_le _ v).trans (le_trans ?_ bot_le)

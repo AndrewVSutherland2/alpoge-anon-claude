@@ -27,14 +27,14 @@ theorem isHomogeneousEqEval {Ψ W : ℂ → ℝ} {h : ℂ → ℂ} {κ κ' : ℝ
 theorem aIdentity (gb : NormedAddCommGroupInnerProduct_6) (arrGt : IsOpenAnalyticOnNhdCondition_2) : MvPolynomialIsHomogeneousCondition_10 := by
   intro s N n d a b p c θ k A _ _ _ _ τ δ F m hF hτ li
   refine ⟨fun φ => (gb p _ _).2.1 (li φ), fun U Φ V o analyticAtGtPolynomial hV => ?_⟩
-  obtain ⟨evalEqZero_3, matrixInProof_91⟩ := arrGt s N n d a b p k A F U Φ hF o analyticAtGtPolynomial
+  obtain ⟨argumentInProof_464, matrixInProof_91⟩ := arrGt s N n d a b p k A F U Φ hF o analyticAtGtPolynomial
   have t1 : ∀ y ∈ U, ∀ v, polynomialMvPolynomial d θ (fun y => toAffinePoint (Φ y : A →+* ℂ) (valueEqZero_11 d F)) y v = ∑ i, (v ᵥ* V y) i • supportMonomial_17 d θ F (Φ y) (δ i) := fun y hy v => by
     rw [polynomialMvPolynomial, matrixInProof_91 p δ (v ᵥ* V y) y v fun x => ?_, map_sum]
     · exact Finset.sum_congr rfl fun i _ => map_smul _ _ _
     · conv_lhs => rw [pi_eq_sum_univ' v]
       simp only [map_sum, map_smul, (hV y hy).2, smul_eq_mul, vecMul, dotProduct, Finset.mul_sum, Finset.sum_mul, mul_assoc]
       exact Finset.sum_comm
-  generalize (fun y => toAffinePoint (Φ y : A →+* ℂ) (valueEqZero_11 d F)) = G at evalEqZero_3 t1
+  generalize (fun y => toAffinePoint (Φ y : A →+* ℂ) (valueEqZero_11 d F)) = G at argumentInProof_464 t1
   have t2 : ∀ y ∈ U, ∀ v, ∑ j, v j • polynomialMvPolynomial d θ G y (Pi.single j 1) = polynomialMvPolynomial d θ G y v := fun y hy v => by
     simp only [t1 y hy, single_one_vecMul, Finset.smul_sum, smul_smul]
     simp only [vecMul, dotProduct, Finset.sum_smul]
@@ -50,7 +50,7 @@ theorem aIdentity (gb : NormedAddCommGroupInnerProduct_6) (arrGt : IsOpenAnalyti
     rw [← he y hy, maxLeRange, ← (gb p _ _).2.2.1, integralIdentity]
     simp only [t1 y hy, single_one_vecMul]
     rfl
-  have addBound_2 := fun y hy i j => (m.cont p U G evalEqZero_3 (Pi.single i 1) (Pi.single j 1)).continuousAt (o.mem_nhds (x := y) hy)
+  have addBound_2 := fun y hy i j => (m.cont p U G argumentInProof_464 (Pi.single i 1) (Pi.single j 1)).continuousAt (o.mem_nhds (x := y) hy)
   refine ⟨ContinuousOn.congr (f := fun y => integralIdentity d θ G y / ‖h y‖ ^ 2) (fun y hy => ContinuousAt.continuousWithinAt (ContinuousAt.div (SubmoduleFinrankCondition.tendstoGtGram (addBound_2 y hy))
     ((ha y hy).continuousAt.norm.pow 2) (pow_ne_zero 2 (norm_ne_zero_iff.2 (h0 y hy))))) fun y hy => ?_, fun y hy => ?_⟩
   · simp only [existsAnalyticAtMulPos y hy, mul_div_cancel_left₀ _ (pow_ne_zero 2 (norm_ne_zero_iff.2 (h0 y hy)))]
@@ -60,7 +60,7 @@ theorem aIdentity (gb : NormedAddCommGroupInnerProduct_6) (arrGt : IsOpenAnalyti
   filter_upwards [hc, o.mem_nhds hy] with z h1 hz v
   have l : AnalyticAt ℂ (fun t : ℂ => z + t • v) 0 := by fun_prop
   have z0 : z + (0 : ℂ) • v ∈ U := by rwa [zero_smul, add_zero]
-  refine isHomogeneousEqEval (m.support p U G evalEqZero_3 z hz (by
+  refine isHomogeneousEqEval (m.support p U G argumentInProof_464 z hz (by
     rw [existsAnalyticAtMulPos z hz]; exact mul_pos (pow_pos (norm_pos_iff.2 (h0 z hz)) 2) ((gb p _ _).2.1 (li _))) v) (h := fun t => h (z + t • v))
     (AnalyticAt.comp (f := fun t : ℂ => z + t • v) (ha _ z0) l) (h0 _ z0) ((l.continuousAt.eventually (o.mem_nhds z0)).mono fun t ht => existsAnalyticAtMulPos _ ht) ?_
   rw [mul_assoc, ← t2 z hz]

@@ -53,7 +53,7 @@ theorem cardIdentity_24 [W.IsDense] {Γ Δ : Type} [Fintype Γ] {T : MixedSample
     fibZMod p N (fun v => y v ⊞₂ c • entropyFiltration W T) s = fibZMod p N y s ⊞₂ ((N.card : ℝ≥0) * c) • entropyFiltration W T := by
   obtain ⟨B, hB, hZImpl⟩ := hT.rangeIdentity h
   rw [← hB.top]
-  exact cardIdentity_18 N B.topInProof (fun v hvImpl => FamElimInrDepNilData.lamInProof_4 ((hy v hvImpl).existsMvPolynomialAeval hZImpl)) c s
+  exact cardIdentity_18 N B.topInProof (fun v hvImpl => RenamedBlock.lamInProof_4 ((hy v hvImpl).existsMvPolynomialAeval hZImpl)) c s
 
 theorem DupNamespaceIsDenseTheory.tendstoGtAtTop_15 (g : ℕ → mixedRenamingGroup) :
     SmulBoxClosedConeData {q : W.M.F × W.M.F | Tendsto (fun n => g n • q.1) atTop (𝓝 q.2)} where
@@ -65,7 +65,7 @@ theorem DupNamespaceIsDenseTheory.tendstoGtAtTop_15 (g : ℕ → mixedRenamingGr
     simpa only [Set.mem_ofPred_eq, isometrySmulLipschitzWithEq, Function.comp_def] using
       (continuousGt.tendsto (x', y')).comp (h.prodMk_nhds h')
   closed := isClosed_of_closure_subset fun q hq => Metric.tendsto_nhds.2 fun ε hε => by
-    obtain ⟨r, hr, isOpenMemTarget⟩ := Metric.mem_closure_iff.1 hq (ε / 3) (by positivity)
+    obtain ⟨r, hr, argumentInProof_479⟩ := Metric.mem_closure_iff.1 hq (ε / 3) (by positivity)
     filter_upwards [Metric.tendsto_nhds.1 hr (ε / 3) (by positivity)] with n hn
     have h₁ : dist q.1 r.1 ≤ dist q r := le_max_left _ _
     have h₂ : dist q.2 r.2 ≤ dist q r := le_max_right _ _

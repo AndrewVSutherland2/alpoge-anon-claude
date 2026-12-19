@@ -178,7 +178,7 @@ theorem wEqCast (s0 : 0 < s) (hValuePos_3 : 0 < η) (hOneBound_26 : η ≤ 1) (T
       (by linarith)).trans ?_)
     rw [Nat.sub_zero, pow_succ]
     nlinarith [mul_le_mul_of_nonneg_left algebraMapInProof (mul_pos (pow_pos (one_pos.trans_le submonoidInProof) n) u0).le, (by positivity : 0 ≤ G ^ n * G * castIdentity Q _)]
-  have totalDegreeIffEval : ∀ i ≤ j, G * χ i * G ^ (n - (j + 1)) ≤ L := fun i a => by
+  have argumentInProof_518 : ∀ i ≤ j, G * χ i * G ^ (n - (j + 1)) ≤ L := fun i a => by
     have := comapIffValuation j (by omega)
     rw [prod_range_succ, mul_comm L, mul_le_mul_iff_right₀ (v0 j), show n - j = n - (j + 1) + 1 by omega, pow_succ'] at this
     exact le_of_eq_of_le (by ring) ((mul_le_mul_of_nonneg_right (finsuppAntidiagIffDegree i j a (by omega)) (by positivity)).trans this)
@@ -187,7 +187,7 @@ theorem wEqCast (s0 : 0 < s) (hValuePos_3 : 0 < η) (hOneBound_26 : η ≤ 1) (T
     have := p i'
     refine le_of_mul_le_mul_left (((mul_assoc _ _ _).ge.trans (mul_le_mul_of_nonneg_right r (p i).le)).trans
       ((le_mul_of_one_le_right (by positivity) (up i' b b')).trans ?_)) (by positivity : 0 < L * L)
-    exact le_of_eq_of_le (by ring) ((mul_le_mul_of_nonneg_left (totalDegreeIffEval i (by omega)) (by positivity : 0 ≤ L * χ i')).trans_eq (by ring))
+    exact le_of_eq_of_le (by ring) ((mul_le_mul_of_nonneg_left (argumentInProof_518 i (by omega)) (by positivity : 0 ≤ L * χ i')).trans_eq (by ring))
   have eq := fun Q' a b b' => ((k' _ l).2.2 T Q' a b).2 b' fun i i' a b b' => completionIdentity i i' _ a b b' cG.1
   have logBound_4 : (T • Q - Q).PosSemidef := by simpa only [sub_smul, one_smul] using q.posSemidef.smul (sub_nonneg.2 T1)
   have g0Impl := fun (Q' : FlipCondition n ℝ) (a : Q'.PosDef) => ((mul_pos_iff_of_pos_right (hValueNonneg_39 _)).1 (valuePos_131 h a submonoidInProof l)).le
@@ -201,7 +201,7 @@ theorem wEqCast (s0 : 0 < s) (hValuePos_3 : 0 < η) (hOneBound_26 : η ≤ 1) (T
   have u : castIdentity Q ((P.1.submatrix id (Fin.castLE l))ᵀ i) ≤ c * χ i := (w (i.castLE l)).1
   have := p i
   refine ⟨u.trans_lt ?_, fun a b => ?_⟩
-  · have := (le_mul_of_one_le_right (by positivity) (one_le_pow₀ submonoidInProof)).trans (totalDegreeIffEval i (by omega))
+  · have := (le_mul_of_one_le_right (by positivity) (one_le_pow₀ submonoidInProof)).trans (argumentInProof_518 i (by omega))
     nlinarith [mul_le_mul_of_nonneg_right algebraMapInProof (p i).le, (by positivity : 0 < c * L * χ i)]
   obtain ⟨m, rfl⟩ := sj a
   refine ⟨m ∘ Fin.castLE l, funext fun r => (Fintype.sum_of_injective _ (Fin.castLE_injective l) _ _ (fun i' z => ?_) fun _ => rfl).symm⟩

@@ -40,17 +40,17 @@ theorem int [Finite ι] {l : ι} (n : x l ≠ 0) {s : ℕ} {σ : R} (h : ∀ (O 
     (V.valuation_le_one_iff _).1 (by rw [map_div₀, map_div₀]; exact (div_le_one₀ p).2 (m j))
   have := mul_mem q (pow_mem (show _ ∈ V from v (Algebra.subset_adjoin (mem_range_self a))) s)
   rwa [map_div₀, map_pow, mul_pow, ← mul_assoc, div_mul_cancel₀ _ (pow_ne_zero s ((map_ne_zero _).1 p.ne'))] at this
-theorem coneImpl (x : ι → R) : ∃ j : Polynomial R →ₐ[k] RatFunc R, Function.Injective j ∧ (∀ m a, j (Polynomial.monomial m a) = algebraMap R (RatFunc R) a * RatFunc.X ^ m) ∧
+theorem exists_ratFunc_embedding (x : ι → R) : ∃ j : Polynomial R →ₐ[k] RatFunc R, Function.Injective j ∧ (∀ m a, j (Polynomial.monomial m a) = algebraMap R (RatFunc R) a * RatFunc.X ^ m) ∧
     ∀ f : MvPolynomial ι k, aeval (fun i => algebraMap R (RatFunc R) (x i) * RatFunc.X) f = j (aeval (fun i => Polynomial.monomial 1 (x i)) f) := by
   have matrixMvPolynomial : ∀ m a, IsScalarTower.toAlgHom k _ (RatFunc R) (Polynomial.monomial m a) = algebraMap R (RatFunc R) a * RatFunc.X ^ m := fun m a => RatFunc.algebraMap_monomial m a
   exact ⟨_, IsFractionRing.injective _ _, matrixMvPolynomial, fun f => by simp only [comp_aeval_apply, matrixMvPolynomial, pow_one]⟩
 theorem aevalIff (f : MvPolynomial ι k) : aeval (fun i => algebraMap R (RatFunc R) (x i) * RatFunc.X) f = 0 ↔ ∀ m, aeval x (homogeneousComponent m f) = 0 := by
-  obtain ⟨j, i, -, ev⟩ := coneImpl (k := k) x
+  obtain ⟨j, i, -, ev⟩ := exists_ratFunc_embedding (k := k) x
   simp only [ev, map_eq_zero_iff _ i, Polynomial.ext_iff, co, Polynomial.coeff_zero]
 theorem transitionMapImpl {κ : Type} {H : κ → MvPolynomial ι k} {e s : ℕ} {σ : R} {l : ι} (he : X l ^ e ∈ Ideal.span (range H)) (h : ∀ a, aeval (fun i => algebraMap R (RatFunc R) (x i) * RatFunc.X) (H a) *
     (algebraMap R (RatFunc R) σ * RatFunc.X ^ s) ∈ Algebra.adjoin k (range fun i => algebraMap R (RatFunc R) (x i) * RatFunc.X)) :
     ∃ f : MvPolynomial ι k, f.IsHomogeneous (e + s) ∧ aeval x f = x l ^ e * σ := by
-  obtain ⟨j, i, matrixMvPolynomial, ev⟩ := coneImpl (k := k) x
+  obtain ⟨j, i, matrixMvPolynomial, ev⟩ := exists_ratFunc_embedding (k := k) x
   have u : ∀ f ∈ Ideal.span (range H), aeval (fun i => algebraMap R (RatFunc R) (x i) * RatFunc.X) f * (algebraMap R (RatFunc R) σ * RatFunc.X ^ s) ∈
       Algebra.adjoin k (range fun i => algebraMap R (RatFunc R) (x i) * RatFunc.X) := fun f m => by
     induction m using Submodule.span_induction with

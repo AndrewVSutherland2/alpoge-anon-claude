@@ -67,8 +67,8 @@ theorem lastBound_2 (D : Data M k) (D' : Data M (k + 1)) (hg : ∀ v : Fin k, D'
     simp [hXIdentity_2]
   have hSupportCard : ∀ v, D'.natDegreeNeEval v (homogeneousCoords (nd v)) = 0 := fun v => onePointEqZero_3 (D'.g v)
   have hEvalIdentity_20 : ∀ v, D0Impl.natDegreeNeEval v (homogeneousCoords (nd v)) = 0 := hSupportCard
-  have H0 := Data.eRealSubmonoidEnd D0Impl (Frobenius.ackMembership K) N z0 nd hN hEvalIdentity_20 hz0Impl
-  have H' := Data.eRealSubmonoidEnd D' (Frobenius.ackMembership K) N z' nd hN hSupportCard hz'
+  have H0 := Data.eRealSubmonoidEnd D0Impl (Frobenius.identity K) N z0 nd hN hEvalIdentity_20 hz0Impl
+  have H' := Data.eRealSubmonoidEnd D' (Frobenius.identity K) N z' nd hN hSupportCard hz'
   have hCardEqMono := (H0.powLeDist_2 H').2
   rw [hD0] at hCardEqMono
   have hNBound_6 : nd (Fin.last k) ∈ N := Finset.mem_image_of_mem _ (Finset.mem_univ _)
@@ -82,24 +82,24 @@ theorem lastBound_2 (D : Data M k) (D' : Data M (k + 1)) (hg : ∀ v : Fin k, D'
       rwa [xIdentity] at this
     · intro s _ hs
       rw [hoff s hs, dist_self]
-  have lKCondition : submonoidEnd.TotalDegreeTopCondition N z' (D.saturatedFiltration.submonoidEnd_3 (Frobenius.ackMembership K) 0) - submonoidEnd.TotalDegreeTopCondition N z0 (D.saturatedFiltration.submonoidEnd_3 (Frobenius.ackMembership K) 0) =
-      submonoidEnd.isIntegralToSubring (nd (Fin.last k)) (D'.z (Fin.last k)) (D.saturatedFiltration.submonoidEnd_3 (Frobenius.ackMembership K) 0) := by
+  have lKCondition : submonoidEnd.TotalDegreeTopCondition N z' (D.saturatedFiltration.submonoidEnd_3 (Frobenius.identity K) 0) - submonoidEnd.TotalDegreeTopCondition N z0 (D.saturatedFiltration.submonoidEnd_3 (Frobenius.identity K) 0) =
+      submonoidEnd.isIntegralToSubring (nd (Fin.last k)) (D'.z (Fin.last k)) (D.saturatedFiltration.submonoidEnd_3 (Frobenius.identity K) 0) := by
     unfold submonoidEnd.TotalDegreeTopCondition
     rw [sub_sub_sub_cancel_right, ← Finset.sum_sub_distrib,
       Finset.sum_eq_single_of_mem (nd (Fin.last k)) hNBound_6]
     · rw [hLastEqIfPos, hx, submonoidEnd.valueEqZero_29, sub_zero]
     · intro s _ hs
       rw [hoff s hs, sub_self]
-  have hcon : submonoidEnd.isIntegralToSubring (nd (Fin.last k)) (D'.z (Fin.last k)) (D.saturatedFiltration.submonoidEnd_3 (Frobenius.ackMembership K) 0) =
+  have hcon : submonoidEnd.isIntegralToSubring (nd (Fin.last k)) (D'.z (Fin.last k)) (D.saturatedFiltration.submonoidEnd_3 (Frobenius.identity K) 0) =
       D.saturatedFiltration.matrixLimUnder (D'.g (Fin.last k)) (D'.z (Fin.last k)) (D'.R (Fin.last k)) := by
-    have oneLeExpExp : (Frobenius.ackMembership K).down 0 (nd (Fin.last k)) = nd (Fin.last k) := sIdentity_9 _ _
+    have oneLeExpExp : (Frobenius.identity K).down 0 (nd (Fin.last k)) = nd (Fin.last k) := sIdentity_9 _ _
     rw [SaturatedFiltration.constSubmonoidEndEq, oneLeExpExp]
-    simp only [Frobenius.ackMembershipEqOne, one_smul, NNReal.coe_one, div_one]
+    simp only [Frobenius.identity_Q, one_smul, NNReal.coe_one, div_one]
     show D.saturatedFiltration.isIntegralToSubring (toZeroMatrix (onePoint_19 (D'.g (Fin.last k)))) (D'.z (Fin.last k)) = _
     rw [matrixIdentity_544 D.saturatedFiltration (D'.det _), SaturatedFiltration.natAbsInlBoundEq (D'.det _) D.saturatedFiltration (D'.int _)]
-  have hn1 : radius (D'.saturatedFiltration.submonoidEnd_3 (Frobenius.ackMembership K) 0) ^ 2 = radius (D'.saturatedFiltration.fiber p) ^ 2 := by
+  have hn1 : radius (D'.saturatedFiltration.submonoidEnd_3 (Frobenius.identity K) 0) ^ 2 = radius (D'.saturatedFiltration.fiber p) ^ 2 := by
     rw [← matrixEqPow, SaturatedFiltration.matrixIdentity_123, SaturatedFiltration.powIdentity_8 _ hp]
-  have hn2 : radius (D.saturatedFiltration.submonoidEnd_3 (Frobenius.ackMembership K) 0) ^ 2 = radius (D.saturatedFiltration.fiber p) ^ 2 := by
+  have hn2 : radius (D.saturatedFiltration.submonoidEnd_3 (Frobenius.identity K) 0) ^ 2 = radius (D.saturatedFiltration.fiber p) ^ 2 := by
     rw [← matrixEqPow, SaturatedFiltration.matrixIdentity_123, SaturatedFiltration.powIdentity_8 _ hp]
   rw [lKCondition, hdist, hcon, hn1, hn2] at hCardEqMono
   linarith

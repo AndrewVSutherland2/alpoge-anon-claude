@@ -16,13 +16,13 @@ def ArithmeticGeneratorsCondition_11 : Prop := DegreeMvPolynomialCondition → M
 
 def ArithmeticGeneratorsCondition_18 : Prop := DegreeMvPolynomialCondition → CharZeroIntermediateFieldCondition_2 → MvPolynomialBoundedDegreeCondition_25
 
-def HeightTransferCondition : Prop := DegreeMvPolynomialCondition → HeightTransferImpl
+def HeightTransferCondition : Prop := DegreeMvPolynomialCondition → UniversalCoeffPolynomials
 
 def ArithmeticGeneratorsCondition_29 : Prop := DegreeMvPolynomialCondition → MvPolynomialBoundedDegreeCondition_25 → MvPolynomialBoundedDegreeCondition_24
 
 def ArithmeticGeneratorsCondition_15 : Prop := DegreeMvPolynomialCondition → MetricDistPData → MvPolynomialBoundedDegreeCondition_23
 
-def HeightTransferCondition_58 : Prop := DegreeMvPolynomialCondition → MetricDistPData → CharZeroIntermediateFieldCondition_2 → IsAdmissibleSubsemiringDepCondition → HeightTransferImpl → CardConditionMvPolynomialCondition
+def HeightTransferCondition_58 : Prop := DegreeMvPolynomialCondition → MetricDistPData → CharZeroIntermediateFieldCondition_2 → IsAdmissibleSubsemiringDepCondition → UniversalCoeffPolynomials → CardConditionMvPolynomialCondition
 
 def ArithmeticFixedDegreeCondition_2 : Prop := DegreeMvPolynomialCondition → IsAdmissibleSubsemiringDepCondition → MvPolynomialBoundedDegreeCondition_24 → MvPolynomialBoundedDegreeCondition_23 → CardConditionMvPolynomialCondition → PrimeCharPCondition_20
 
@@ -72,7 +72,7 @@ theorem BirationalData.top (s : BirationalData)
   have tableInProof_2 : IsUnitSmallCondition_2 := s.tableInProof_2
     coreInProof_3 freeRingFilterCondition tableInProof_4 tableInProof tableInProof_5
   have tableInProof_15 : MvPolynomialBoundedDegreeCondition_25 := s.tableInProof_15 coreInProof_3 linear
-  have transfer : HeightTransferImpl := s.transfer coreInProof_3
+  have transfer : UniversalCoeffPolynomials := s.transfer coreInProof_3
   have tableInProof_8 : MvPolynomialBoundedDegreeCondition_24 := s.tableInProof_8 coreInProof_3 tableInProof_15
   have tableInProof_7 : MvPolynomialBoundedDegreeCondition_23 := s.tableInProof_7 coreInProof_3 freeRingFilterCondition
   have tableInProof_9 : CardConditionMvPolynomialCondition := s.tableInProof_9

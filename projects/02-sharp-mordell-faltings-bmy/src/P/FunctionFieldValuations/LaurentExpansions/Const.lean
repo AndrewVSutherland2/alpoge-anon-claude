@@ -28,13 +28,13 @@ theorem natDegreeLtDerivative {x : valuationSubringInProof K L} {t z u : L} (ht 
       ∃ c, ∀ P ≠ x, P.ev z = x.ev (t⁻¹ / u) * P.ev t + c := by
   have t0 : t ≠ 0 := fun h => by simp [h, valuationSubringInProof.valuationIdentity] at addBoundMinpolyIdentity
   have u0 : u ≠ 0 := fun h => by simp [h, valuationSubringInProof.valuationIdentity] at ou
-  have wittVector_6 := x.subtypeIdentity t0
+  have argumentInProof_524 := x.subtypeIdentity t0
   have valuationIff_5 := x.subtypeIdentity u0
-  rw [addBoundMinpolyIdentity, neg_neg] at wittVector_6
+  rw [addBoundMinpolyIdentity, neg_neg] at argumentInProof_524
   rw [ou] at valuationIff_5
   have evalIff_4 : x.1 z ≤ exp 1 := by simpa using withZeroIff.1 hz x
-  have submoduleInProof_36 : x.1 (t * u) = 1 := by rw [map_mul, wittVector_6, valuationIff_5, ← exp_add]; simp
-  have elimMvPolynomial : x.1 (z * u) ≤ 1 := le_of_le_of_eq (by rw [map_mul, map_mul, wittVector_6]; gcongr) submoduleInProof_36
+  have submoduleInProof_36 : x.1 (t * u) = 1 := by rw [map_mul, argumentInProof_524, valuationIff_5, ← exp_add]; simp
+  have elimMvPolynomial : x.1 (z * u) ≤ 1 := le_of_le_of_eq (by rw [map_mul, map_mul, argumentInProof_524]; gcongr) submoduleInProof_36
   have inv : t⁻¹ / u = (t * u)⁻¹ := by rw [mul_inv, div_eq_mul_inv]
   have one : x.ev (t⁻¹ / u) * x.ev (t * u) = 1 := by
     rw [← x.searchProcedureMvPolynomial (by rw [inv, map_inv₀, submoduleInProof_36, inv_one]) submoduleInProof_36.le, inv, inv_mul_cancel₀ (mul_ne_zero t0 u0),
@@ -92,7 +92,7 @@ theorem logInProof_88 (_h : ValuationSubringData_26) : LaurentExpansions.PrimeNe
     (by omega) (FiniteDimensionalRangeFiniteRangeTheory.valueNeZero_194 _ ha) one_ne_zero one_ne_zero (finiteDimensionalFieldRange (σ : E →+* K) T
       (fun Δ => (x.ev (t⁻¹ / Δ.u))⁻¹) fun v => (hμ' v).imp fun _ h => ⟨h.1, by rw [map_inv₀, h.2.1]⟩)
     (fun v => ?_) fun v => ?_
-  · simp only [FiniteDimensionalRangeFiniteRangeTheory.subEqSubmoduleSystem, Nat.cast_one, one_mul, logHeight_one, sub_zero, map_inv₀, Real.log_inv, mul_neg,
+  · simp only [FiniteDimensionalRangeFiniteRangeTheory.logHeight_comp_ringHom, Nat.cast_one, one_mul, logHeight_one, sub_zero, map_inv₀, Real.log_inv, mul_neg,
       Finset.sum_neg_distrib, finsum_neg_distrib, a, logHeight_comp_equiv] at this
     have p : (0 : ℝ) < finrank ℚ E := Nat.cast_pos.2 finrank_pos
     have p' : (0 : ℝ) < finrank ℚ F := Nat.cast_pos.2 finrank_pos

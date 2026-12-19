@@ -29,13 +29,13 @@ theorem aevalEqEval_22 {s n : ℕ} {A : Type} [CommRing A] (T : Fin n → Fin s)
 
 theorem towerEqPow (x : ℕ) : tower 2 x = 2 ^ 2 ^ x := rfl
 
-theorem logLePow_9 (g : ℕ) : rankLePow g g ≤ tower 2 (10 ^ 6 * (g + 1)) := by
+theorem logLePow_9 (g : ℕ) : explicitGrowth g g ≤ tower 2 (10 ^ 6 * (g + 1)) := by
   have h0 : g + 1 < 2 ^ (g + 1) := Nat.lt_two_pow_self
   have h2 : g + 1 + 10 ^ 5 * (g + 1) ≤ 10 ^ 6 * (g + 1) := by
     have h3 : g + 1 + 10 ^ 5 * (g + 1) = (10 ^ 5 + 1) * (g + 1) := by ring
     rw [h3]
     exact Nat.mul_le_mul_right _ (by norm_num)
-  rw [towerEqPow, rankLePow]
+  rw [towerEqPow, explicitGrowth]
   generalize 10 ^ 5 * (g + 1) = N at h2 ⊢
   generalize 10 ^ 6 * (g + 1) = M at h2 ⊢
   have h4 : (g + 1) * 2 ^ N ≤ 2 ^ M :=
@@ -65,10 +65,10 @@ theorem hspecInjective (hS : Arithmetic.DivisorialModels.PairFilterLogUpdateComm
     exact (hs.trans (Nat.le_add_right g 2)).trans (Nat.le_self_pow two_ne_zero _)
   obtain ⟨H, hH0, boundedDegree_138, hHe⟩ := hSubmoduleLeM.quot g (Fin s) x (aeval x p) hcard hx hq
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hopt, -⟩ :=
-    boundedDegree_2 (Fin n) (Fin n) (rankLePow g g) (rankLePow g g) 0 0
+    boundedDegree_2 (Fin n) (Fin n) (explicitGrowth g g) (explicitGrowth g g) 0 0
   have hValuePos_6 : optionEquivLeft ℤ (Fin n) H ≠ 0 := fun h =>
     hH0 ((optionEquivLeft ℤ (Fin n)).injective (h.trans (map_zero _).symm))
-  have hb0Impl : Bounded (rankLePow g g) (optionEquivLeft ℤ (Fin n) H).trailingCoeff := (hopt H boundedDegree_138).2 _
+  have hb0Impl : Bounded (explicitGrowth g g) (optionEquivLeft ℤ (Fin n) H).trailingCoeff := (hopt H boundedDegree_138).2 _
   have hc0 : (optionEquivLeft ℤ (Fin n) H).trailingCoeff ≠ 0 := mt Polynomial.trailingCoeff_eq_zero.mp hValuePos_6
   obtain ⟨Q, hQ⟩ : Polynomial.X ^ (optionEquivLeft ℤ (Fin n) H).natTrailingDegree ∣ optionEquivLeft ℤ (Fin n) H :=
     Polynomial.X_pow_dvd_iff.2 fun d hd => Polynomial.coeff_eq_zero_of_lt_natTrailingDegree hd
@@ -82,7 +82,7 @@ theorem hspecInjective (hS : Arithmetic.DivisorialModels.PairFilterLogUpdateComm
     exact (mul_eq_zero.1 h).resolve_left (pow_ne_zero _ hpx)
   have hMvPolynomialEqZero_3 := hspec _ ((aevalEqEval_22 T p Q x).trans hQx)
   rw [aevalEqEval_22, hpy, Polynomial.eval₂_at_zero] at hMvPolynomialEqZero_3
-  obtain ⟨hmono, -⟩ := boundedDegree_2 (Fin n) (Fin n) (rankLePow g g) (tower 2 (10 ^ 6 * (g + 1)))
+  obtain ⟨hmono, -⟩ := boundedDegree_2 (Fin n) (Fin n) (explicitGrowth g g) (tower 2 (10 ^ 6 * (g + 1)))
     (optionEquivLeft ℤ (Fin n) H).trailingCoeff 0
   refine ⟨_, hc0, hmono (logLePow_9 g) hb0Impl, ?_⟩
   rw [← hAevalGtElim]

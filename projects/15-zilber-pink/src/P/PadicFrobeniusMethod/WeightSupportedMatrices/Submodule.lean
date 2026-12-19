@@ -75,12 +75,12 @@ theorem valueEqZero_166 (R : Type) [CommRing R] (x z : Fin n → R) : ad L R x *
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
   rw [L.alt i j k]; push_cast; ring
 
-theorem subgroupEquivIdentity_11 (R : Type) [CommRing R] (a b : Fin n) : isKillingDistinct L R a b = (subgroupEquiv_3 L R a * subgroupEquiv_3 L R b).trace := by
-  simp only [isKillingDistinct, Matrix.of_apply, subgroupEquiv_3, Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.map_apply]
+theorem subgroupEquivIdentity_11 (R : Type) [CommRing R] (a b : Fin n) : killingMatrix L R a b = (subgroupEquiv_3 L R a * subgroupEquiv_3 L R b).trace := by
+  simp only [killingMatrix, Matrix.of_apply, subgroupEquiv_3, Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.map_apply]
   push_cast; rfl
 
 theorem vecMulTransposeDotProductMulVecEq (R : Type) [CommRing R] (x : Fin n → R) :
-    (ad L R x)ᵀ * isKillingDistinct L R = -(isKillingDistinct L R * ad L R x) := by
+    (ad L R x)ᵀ * killingMatrix L R = -(killingMatrix L R * ad L R x) := by
   ext a b
   simp only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.neg_apply, subgroupEquivIdentity_11, cardIdentityIdentity_4]
   have e1 : ∑ k, (∑ i, x i * (L.c i k a : R)) * (subgroupEquiv_3 L R k * subgroupEquiv_3 L R b).trace =
@@ -169,7 +169,7 @@ theorem squarefreeMinpoly (A : Matrix (Fin n) (Fin n) ℚ)
     (hkerImpl : ∀ (r : ℚ[X]) (v : Fin n → ℚ), aeval A r *ᵥ (aeval A r *ᵥ v) = 0 → aeval A r *ᵥ v = 0) :
     Squarefree (minpoly ℚ A) := by
   have hint : IsIntegral ℚ A := Algebra.IsIntegral.isIntegral A
-  have rEqZero : minpoly ℚ A ≠ 0 := minpoly.ne_zero hint
+  have argumentInProof_438 : minpoly ℚ A ≠ 0 := minpoly.ne_zero hint
   intro r hr
   obtain ⟨h, hh⟩ := hr
   have hM : aeval A (r * h) = 0 := by
@@ -182,12 +182,12 @@ theorem squarefreeMinpoly (A : Matrix (Fin n) (Fin n) ℚ)
     rw [Matrix.mulVec_mulVec, ← map_mul] at this
     simpa [Matrix.mulVec_single] using this
   have hd : minpoly ℚ A ∣ r * h := minpoly.dvd ℚ A hM
-  rw [hh] at hd rEqZero
+  rw [hh] at hd argumentInProof_438
   have hrh : r * h ≠ 0 := by
-    intro e; apply rEqZero; rw [mul_assoc, e, mul_zero]
+    intro e; apply argumentInProof_438; rw [mul_assoc, e, mul_zero]
   have := Polynomial.natDegree_le_of_dvd hd hrh
-  have hr0 : r ≠ 0 := by rintro rfl; simp at rEqZero
-  have listHeightLog : h ≠ 0 := by rintro rfl; simp at rEqZero
+  have hr0 : r ≠ 0 := by rintro rfl; simp at argumentInProof_438
+  have listHeightLog : h ≠ 0 := by rintro rfl; simp at argumentInProof_438
   rw [mul_assoc, Polynomial.natDegree_mul hr0 (mul_ne_zero hr0 listHeightLog), Polynomial.natDegree_mul hr0 listHeightLog] at this
   have hdegImpl : r.natDegree = 0 := by omega
   rw [Polynomial.natDegree_eq_zero] at hdegImpl
@@ -621,7 +621,7 @@ theorem integralClosureDistinct (hValuePos_44 : Finset K) (hint : ∀ ν ∈ hVa
 
 end NF
 
-section IsGoodRule
+section Auxiliary
 variable (p : ℕ) (s : K)
 def ValuationCondition (z : K) : Prop :=
   z ≠ 0 ∧ (∃ r ∈ subsemiringMvPolynomial (K := K) p, z = 1 + s * r) ∧ ∃ r ∈ subsemiringMvPolynomial (K := K) p, z⁻¹ = 1 + s * r
@@ -658,7 +658,7 @@ theorem valuationConditionProd (hp : p.Prime) (hs : s ∈ subsemiringMvPolynomia
   | insert i t hi ih =>
     rw [Finset.prod_insert hi]
     exact valuationCondition_4 hp hs (h i (Finset.mem_insert_self _ _)) (ih fun j hj => h j (Finset.mem_insert_of_mem hj))
-end IsGoodRule
+end Auxiliary
 end
 
 section Char
@@ -916,7 +916,7 @@ theorem minpolyEqZero_3 {K : Type} [Field K] [Algebra ℚ K] [DecidableEq K] (A 
   have hmonImpl : submoduleZMod_8.Monic := (minpoly.monic (Algebra.IsIntegral.isIntegral A)).map _
   have hnd : submoduleZMod_8.roots.Nodup := nodup_roots hsep.map
   have hprodImpl : submoduleZMod_8 = (submoduleZMod_8.roots.map fun a => X - C a).prod := splitsMinpoly.eq_prod_roots_of_monic hmonImpl
-  have rEqZero : aeval (A.map (algebraMap ℚ K)) submoduleZMod_8 = 0 := by
+  have argumentInProof_438 : aeval (A.map (algebraMap ℚ K)) submoduleZMod_8 = 0 := by
     rw [hfK, aevalIdentity_784, minpoly.aeval, Matrix.map_zero _ (map_zero _)]
   intro P hP
   by_cases hP0 : P = 0
@@ -928,7 +928,7 @@ theorem minpolyEqZero_3 {K : Type} [Field K] [Algebra ℚ K] [DecidableEq K] (A 
     intro ν hν
     exact (mem_roots hP0).mpr (hP ν (Multiset.mem_toFinset.mpr hν))
   obtain ⟨Q, hQ⟩ := hdvd
-  rw [hQ, map_mul, rEqZero, zero_mul]
+  rw [hQ, map_mul, argumentInProof_438, zero_mul]
 
 theorem algebraMapIff_38 {K : Type} [Field K] [Algebra ℚ K] (f : ℚ[X]) (hf : f ≠ 0) (σ : K ≃ₐ[ℚ] K) (ν : K) :
     ν ∈ (f.map (algebraMap ℚ K)).roots ↔ σ ν ∈ (f.map (algebraMap ℚ K)).roots := by
@@ -939,7 +939,7 @@ theorem integralClosureMembership_3 {K : Type} [Field K] [Algebra ℚ K] (B : Ma
     (hν : ν ∈ ((minpoly ℚ (B.map (Int.cast : ℤ → ℚ))).map (algebraMap ℚ K)).roots) :
     ν ∈ integralClosure ℤ K := by
   set A := B.map (Int.cast : ℤ → ℚ)
-  have rEqZero : minpoly ℚ A ≠ 0 := minpoly.ne_zero (Algebra.IsIntegral.isIntegral A)
+  have argumentInProof_438 : minpoly ℚ A ≠ 0 := minpoly.ne_zero (Algebra.IsIntegral.isIntegral A)
   have hch : aeval A (B.charpoly) = 0 := by
     have h1 := Polynomial.aeval_algHom_apply (Algebra.ofId ℤ ℚ).mapMatrix B B.charpoly
     rw [Matrix.aeval_self_charpoly, map_zero] at h1
@@ -947,7 +947,7 @@ theorem integralClosureMembership_3 {K : Type} [Field K] [Algebra ℚ K] (B : Ma
     rwa [h2] at h1
   have hdvd : minpoly ℚ A ∣ B.charpoly.map (algebraMap ℤ ℚ) := by
     apply minpoly.dvd; rw [aeval_map_algebraMap]; exact hch
-  rw [mem_roots_map rEqZero, ← aeval_def] at hν
+  rw [mem_roots_map argumentInProof_438, ← aeval_def] at hν
   obtain ⟨Q, hQ⟩ := hdvd
   have h3 : aeval ν (B.charpoly.map (algebraMap ℤ ℚ)) = 0 := by rw [hQ, map_mul, hν, zero_mul]
   rw [aeval_map_algebraMap] at h3
@@ -985,7 +985,7 @@ theorem sMemEval (p : ℕ) (hp : p.Prime) (t : Fin n → ℤ)
     | exact PerfectField.separable_iff_squarefree.mpr hsfImpl
     | exact separable_iff_squarefree.mpr hsfImpl
     | exact Polynomial.separable_iff_squarefree.mpr hsfImpl
-  have rEqZero : f ≠ 0 := minpoly.ne_zero (Algebra.IsIntegral.isIntegral A)
+  have argumentInProof_438 : f ≠ 0 := minpoly.ne_zero (Algebra.IsIntegral.isIntegral A)
   let K := f.SplittingField
   haveI : NumberField K := ⟨⟩
   haveI : IsGalois ℚ K := IsGalois.of_separable_splitting_field hsep
@@ -996,7 +996,7 @@ theorem sMemEval (p : ℕ) (hp : p.Prime) (t : Fin n → ℤ)
   have hstab : ∀ σ : K ≃ₐ[ℚ] K, ∀ ν, ν ∈ hValuePos_44 ↔ σ ν ∈ hValuePos_44 := by
     intro σ ν
     simp only [hValuePos_34, mvPowerSeriesPderiv, Finset.mem_insert, Multiset.mem_toFinset]
-    rw [← algebraMapIff_38 f rEqZero σ ν, map_eq_zero_iff σ σ.injective]
+    rw [← algebraMapIff_38 f argumentInProof_438 σ ν, map_eq_zero_iff σ σ.injective]
   have hint : ∀ ν ∈ hValuePos_44, ν ∈ integralClosure ℤ K := by
     intro ν hν
     rcases Finset.mem_insert.mp hν with h | h
@@ -1103,14 +1103,14 @@ theorem valueEqZero_1141 (R : Type) [CommRing R] : ad L R 0 = 0 := by simp [ad]
 theorem singleIdentity_64 (R : Type) [CommRing R] (l : Fin n) : ad L R (Pi.single l 1) = subgroupEquiv_3 L R l := by
   rw [subgroupEquivIdentity_10]; simp [Pi.single_apply]
 
-theorem traceIdentity_112 (a b : Fin n → ℝ) : a ⬝ᵥ (isKillingDistinct L ℝ *ᵥ b) = (ad L ℝ a * ad L ℝ b).trace := by
+theorem traceIdentity_112 (a b : Fin n → ℝ) : a ⬝ᵥ (killingMatrix L ℝ *ᵥ b) = (ad L ℝ a * ad L ℝ b).trace := by
   rw [subgroupEquivIdentity_10, subgroupEquivIdentity_10, Finset.sum_mul_sum, Matrix.trace_sum]
   simp only [dotProduct, Matrix.mulVec, subgroupEquivIdentity_11, Finset.mul_sum, Matrix.trace_sum, smul_mul_smul_comm,
     Matrix.trace_smul, smul_eq_mul]
   refine Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ => by ring
 
 theorem mulEqTrace_2 (M : Matrix (Fin n) (Fin n) ℝ) (i j : Fin n) :
-    (Mᵀ * isKillingDistinct L ℝ * M) i j = (ad L ℝ (fun k => M k i) * ad L ℝ (fun k => M k j)).trace := by
+    (Mᵀ * killingMatrix L ℝ * M) i j = (ad L ℝ (fun k => M k i) * ad L ℝ (fun k => M k j)).trace := by
   rw [← traceIdentity_112]
   simp only [Matrix.mul_apply, Matrix.transpose_apply, dotProduct, Matrix.mulVec, Finset.sum_mul, Finset.mul_sum]
   rw [Finset.sum_comm]
@@ -1150,8 +1150,8 @@ theorem powIdentity_209 (θ β X : Matrix (Fin n) (Fin n) ℝ) (h1 : θ * β = 1
       _ = θ * (X ^ k * X) * β := by rw [h2, Matrix.mul_one]; simp only [Matrix.mul_assoc]
 
 theorem ptsMembership_6 (θ β : Matrix (Fin n) (Fin n) ℚ) (hMulEqOne_10 : θ * β = 1) (hMulEqOne_8 : β * θ = 1)
-    (hMulIdentity_16 : ∀ x, θ * ad L ℚ x = ad L ℚ (θ *ᵥ x) * θ) (J : Fin n → ℝ) (hJImpl : J ∈ pts L) :
-    θ.map rR *ᵥ J ∈ pts L := by
+    (hMulIdentity_16 : ∀ x, θ * ad L ℚ x = ad L ℚ (θ *ᵥ x) * θ) (J : Fin n → ℝ) (hJImpl : J ∈ periodPoints L) :
+    θ.map rR *ᵥ J ∈ periodPoints L := by
   set torsionOrderInProof_2 := θ.map rR with hCardIdentity_57
   set commutesInProof_2 := β.map rR with hMulBound_33
   have h1 : torsionOrderInProof_2 * commutesInProof_2 = 1 := by rw [hCardIdentity_57, hMulBound_33, ← mulIdentity_1365, hMulEqOne_10, Matrix.map_one _ (map_zero _) (map_one _)]
@@ -1160,7 +1160,7 @@ theorem ptsMembership_6 (θ β : Matrix (Fin n) (Fin n) ℚ) (hMulEqOne_10 : θ 
     intro x
     calc ad L ℝ (torsionOrderInProof_2 *ᵥ x) = ad L ℝ (torsionOrderInProof_2 *ᵥ x) * (torsionOrderInProof_2 * commutesInProof_2) := by rw [h1, Matrix.mul_one]
       _ = torsionOrderInProof_2 * ad L ℝ x * commutesInProof_2 := by rw [← Matrix.mul_assoc, ← mulIdentity_1056      L θ hMulIdentity_16 x]
-  have hK : torsionOrderInProof_2ᵀ * isKillingDistinct L ℝ * torsionOrderInProof_2 = isKillingDistinct L ℝ := by
+  have hK : torsionOrderInProof_2ᵀ * killingMatrix L ℝ * torsionOrderInProof_2 = killingMatrix L ℝ := by
     ext i j
     rw [mulEqTrace_2, subgroupEquivIdentity_11]
     have e : ∀ l, (fun k => torsionOrderInProof_2 k l) = torsionOrderInProof_2 *ᵥ Pi.single l 1 := by
@@ -1171,16 +1171,16 @@ theorem ptsMembership_6 (θ β : Matrix (Fin n) (Fin n) ℚ) (hMulEqOne_10 : θ 
             simp only [Matrix.mul_assoc]
         _ = _ := by rw [h2, Matrix.mul_one]; simp only [Matrix.mul_assoc]
     rw [this, Matrix.trace_mul_comm, Matrix.mul_assoc, Matrix.mul_assoc, h2, Matrix.mul_one]
-  have hIsIntegralEqTowerTop : isKillingDistinct L ℝ * torsionOrderInProof_2 = commutesInProof_2ᵀ * isKillingDistinct L ℝ := by
-    calc isKillingDistinct L ℝ * torsionOrderInProof_2 = (torsionOrderInProof_2 * commutesInProof_2)ᵀ * (isKillingDistinct L ℝ * torsionOrderInProof_2) := by rw [h1, Matrix.transpose_one, Matrix.one_mul]
-      _ = commutesInProof_2ᵀ * (torsionOrderInProof_2ᵀ * isKillingDistinct L ℝ * torsionOrderInProof_2) := by rw [Matrix.transpose_mul]; simp only [Matrix.mul_assoc]
-      _ = commutesInProof_2ᵀ * isKillingDistinct L ℝ := by rw [hK]
+  have hIsIntegralEqTowerTop : killingMatrix L ℝ * torsionOrderInProof_2 = commutesInProof_2ᵀ * killingMatrix L ℝ := by
+    calc killingMatrix L ℝ * torsionOrderInProof_2 = (torsionOrderInProof_2 * commutesInProof_2)ᵀ * (killingMatrix L ℝ * torsionOrderInProof_2) := by rw [h1, Matrix.transpose_one, Matrix.one_mul]
+      _ = commutesInProof_2ᵀ * (torsionOrderInProof_2ᵀ * killingMatrix L ℝ * torsionOrderInProof_2) := by rw [Matrix.transpose_mul]; simp only [Matrix.mul_assoc]
+      _ = commutesInProof_2ᵀ * killingMatrix L ℝ := by rw [hK]
   obtain ⟨hc, hpd⟩ := hJImpl
   refine ⟨?_, ?_⟩
   · rw [hconj, powIdentity_209 _ _ _ h1 h2, hc, Matrix.mul_neg, Matrix.neg_mul]
   · rw [hconj, powIdentity_209 _ _ _ h1 h2]
-    have e : -(isKillingDistinct L ℝ * (1 + (2 : ℝ) • (torsionOrderInProof_2 * ad L ℝ J ^ 2 * commutesInProof_2))) =
-        commutesInProof_2ᴴ * (-(isKillingDistinct L ℝ * (1 + (2 : ℝ) • ad L ℝ J ^ 2))) * commutesInProof_2 := by
+    have e : -(killingMatrix L ℝ * (1 + (2 : ℝ) • (torsionOrderInProof_2 * ad L ℝ J ^ 2 * commutesInProof_2))) =
+        commutesInProof_2ᴴ * (-(killingMatrix L ℝ * (1 + (2 : ℝ) • ad L ℝ J ^ 2))) * commutesInProof_2 := by
       rw [Matrix.conjTranspose_eq_transpose_of_trivial]
       have : (1 : Matrix (Fin n) (Fin n) ℝ) + (2 : ℝ) • (torsionOrderInProof_2 * ad L ℝ J ^ 2 * commutesInProof_2) =
           torsionOrderInProof_2 * (1 + (2 : ℝ) • ad L ℝ J ^ 2) * commutesInProof_2 := by
@@ -1194,22 +1194,22 @@ theorem ptsMembership_6 (θ β : Matrix (Fin n) (Fin n) ℚ) (hMulEqOne_10 : θ 
     simpa [Matrix.mulVec_mulVec, h1] using this
 
 theorem hyConnectedComponentInMem (y₀ y : Fin n → ℝ) (hy : y ∈ hermitianDomain L y₀) (F : (Fin n → ℝ) → (Fin n → ℝ)) (hF : Continuous F)
-    (hpts : ∀ J ∈ pts L, F J ∈ pts L) (hfix : F y = y) : ∀ y' ∈ hermitianDomain L y₀, F y' ∈ hermitianDomain L y₀ := by
+    (hpts : ∀ J ∈ periodPoints L, F J ∈ periodPoints L) (hfix : F y = y) : ∀ y' ∈ hermitianDomain L y₀, F y' ∈ hermitianDomain L y₀ := by
   intro y' hy'
-  have hd : hermitianDomain L y₀ = connectedComponentIn (pts L) y := connectedComponentIn_eq hy
+  have hd : hermitianDomain L y₀ = connectedComponentIn (periodPoints L) y := connectedComponentIn_eq hy
   rw [hd] at hy' ⊢
-  have hyp : y ∈ pts L := connectedComponentIn_subset _ _ hy
-  have hpre : IsPreconnected (F '' connectedComponentIn (pts L) y) :=
+  have hyp : y ∈ periodPoints L := connectedComponentIn_subset _ _ hy
+  have hpre : IsPreconnected (F '' connectedComponentIn (periodPoints L) y) :=
     isPreconnected_connectedComponentIn.image F hF.continuousOn
-  have hsub : F '' connectedComponentIn (pts L) y ⊆ pts L := by
+  have hsub : F '' connectedComponentIn (periodPoints L) y ⊆ periodPoints L := by
     rintro _ ⟨z, hz, rfl⟩; exact hpts z (connectedComponentIn_subset _ _ hz)
-  have hmem : y ∈ F '' connectedComponentIn (pts L) y := ⟨y, mem_connectedComponentIn hyp, hfix⟩
+  have hmem : y ∈ F '' connectedComponentIn (periodPoints L) y := ⟨y, mem_connectedComponentIn hyp, hfix⟩
   exact hpre.subset_connectedComponentIn hmem hsub ⟨y', hy', rfl⟩
 
-theorem squarefreeGt (y : Fin n → ℝ) (hy : y ∈ pts L) (t : Fin n → ℤ)
+theorem squarefreeGt (y : Fin n → ℝ) (hy : y ∈ periodPoints L) (t : Fin n → ℤ)
     (ht : ad L ℝ y *ᵥ (fun i => (t i : ℝ)) = 0) : Squarefree (minpoly ℚ (ad L ℚ (fun i => (t i : ℚ)))) := by
   set A := ad L ℚ (fun i => (t i : ℚ))
-  set G := -(isKillingDistinct L ℝ * (1 + (2 : ℝ) • ad L ℝ y ^ 2))
+  set G := -(killingMatrix L ℝ * (1 + (2 : ℝ) • ad L ℝ y ^ 2))
   have hG : G.PosDef := hy.2
   set LamIsAlgebraicCondition := A.map rR with supportCoeff_37
   have hTryIdentity : LamIsAlgebraicCondition = ad L ℝ (fun i => (t i : ℝ)) := by rw [supportCoeff_37, algebraMapIdentity_2]; congr 1 <;> (try funext i) <;> (try simp)
@@ -1254,7 +1254,7 @@ theorem ptsConnectedComponentInSubset : PrimeSubgroupZModCondition_4 := by
   classical
   set A := ad D.L ℚ (zeroLocusGt t) with hA
   have isIntegralInProof_181 : A = ad D.L ℚ (fun i => (t i : ℚ)) := rfl
-  have hPtsEqConnectedComponentInSubset_2 : y ∈ pts D.L := connectedComponentIn_subset _ _ hy
+  have hPtsEqConnectedComponentInSubset_2 : y ∈ periodPoints D.L := connectedComponentIn_subset _ _ hy
   have normAddLe : (fun i => (algebraMap ℚ ℝ) (zeroLocusGt t i)) = fun i => (t i : ℝ) := by funext i; simp [zeroLocusGt]
   have ht : ad D.L ℝ y *ᵥ (fun i => (t i : ℝ)) = 0 := by
     have h := differentiableOnBall_4

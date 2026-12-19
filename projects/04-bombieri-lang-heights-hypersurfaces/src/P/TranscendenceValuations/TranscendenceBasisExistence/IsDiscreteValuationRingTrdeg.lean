@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.DerivativeValuationBounds.RelativeInequalityAt
+import P.TranscendenceValuations.DerivativeValuationBounds.BoundedByJacobianPow
 set_option autoImplicit false
 
 namespace UniformBounds.ValuationSurjectivePosIffTheory
@@ -172,7 +172,7 @@ theorem algebraicIndependentIdentity (O : ValuationSubring K) [IsDiscreteValuati
 end UniformBounds.ValuationSurjectivePosIffTheory
 open UniformBounds.ValuationSurjectivePosIffTheory MvPolynomial UniformBoundedness.ReductionModP.J
 
-theorem UniformBounds.ValuationSurjectivePosIffTheory.uniformBounds_46 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (uniformBounds : UniformBounds.UpdateSubringCondition) (valuationIff : UniformBounds.RelativeInequalityAtValuation) (aevalEqPolynomial : UniformBounds.SubmoduleAnalyticOnNhdCondition) (factorialBound : UniformBounds.NumberFieldFinrankCondition_2) : UniformBounds.AlgebraicIndependentAdjoinCondition_3 := by
+theorem UniformBounds.ValuationSurjectivePosIffTheory.uniformBounds_46 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (uniformBounds : UniformBounds.UpdateSubringCondition) (valuationIff : UniformBounds.BoundedByJacobianPowValuation) (aevalEqPolynomial : UniformBounds.SubmoduleAnalyticOnNhdCondition) (factorialBound : UniformBounds.NumberFieldFinrankCondition_2) : UniformBounds.AlgebraicIndependentAdjoinCondition_3 := by
   classical
   intro k F L _ _ _ _ _ _ _ _ K _ _ j n s algebraicIndependentElim hs fg ⟨hj, e⟩ gt
   have : CharZero F := charZero_of_injective_algebraMap (algebraMap k F).injective

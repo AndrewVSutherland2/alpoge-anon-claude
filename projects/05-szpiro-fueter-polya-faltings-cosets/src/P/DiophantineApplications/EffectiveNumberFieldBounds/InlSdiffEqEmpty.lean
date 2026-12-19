@@ -8,7 +8,7 @@ noncomputable section
 
 namespace Corollaries.EffectiveNumberFieldBounds
 
-open HeightOneSpectrumIsDedekindDomainTheory MvPolynomial
+open RationalDistanceHeights MvPolynomial
 
 variable {S : Set (EuclideanSpace ℝ (Fin 2))}
 

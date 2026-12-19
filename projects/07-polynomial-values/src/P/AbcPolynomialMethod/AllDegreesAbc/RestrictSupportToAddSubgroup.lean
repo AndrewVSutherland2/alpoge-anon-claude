@@ -1,7 +1,7 @@
 import P.AbcPolynomialMethod.AllDegreesAbc.ArithmeticCondition
 
 noncomputable section
-namespace Arithmetic.E.ConstantHAbcStatementCondition
+namespace Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial WittVectorDegrees
 
 section
@@ -117,4 +117,4 @@ theorem leRflSupportIff : PrimeWittVectorCondition_5 := by
     intro a ha
     exact (h a ha).2
 
-end Arithmetic.E.ConstantHAbcStatementCondition
+end Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget

@@ -38,10 +38,10 @@ private lemma algebraMapIdentity_451 (F L : Type) [Field F] [NumberField F] [Fie
   have periodPair : (algebraMap F L ∘ ![x, 1]) = ![algebraMap F L x, 1] := by
     funext i
     fin_cases i <;> simp
-  have differentiableOnEqExp : logHeight₁ (algebraMap F L x) = finrank F L * logHeight₁ x := by
+  have argumentInProof_397 : logHeight₁ (algebraMap F L x) = finrank F L * logHeight₁ x := by
     rw [logHeight₁_eq_logHeight, logHeight₁_eq_logHeight, ← periodPair, Arithmetic.MatrixConditionSubmonoidSingleData.heightEqFinrank]
   have hk : (0 : ℝ) < finrank F L := Nat.cast_pos.mpr Module.finrank_pos
-  rw [ht, ht, differentiableOnEqExp, ← Module.finrank_mul_finrank ℚ F L]
+  rw [ht, ht, argumentInProof_397, ← Module.finrank_mul_finrank ℚ F L]
   push_cast
   field_simp
 
@@ -100,8 +100,8 @@ private lemma vAddBound_11 {L : Type} [Field L] [NumberField L]
   have hvs : w.valuation L s ^ M ≠ 0 := by
     intro h0
     exact hValuationEqOne_3 (le_antisymm (h0 ▸ h) zero_le)
-  have differentiableOnEqExp := (WithZero.log_le_log hValuationEqOne_3 hvs).mpr h
-  rw [WithZero.log_pow, nsmul_eq_mul] at differentiableOnEqExp
+  have argumentInProof_397 := (WithZero.log_le_log hValuationEqOne_3 hvs).mpr h
+  rw [WithZero.log_pow, nsmul_eq_mul] at argumentInProof_397
   simp only [vAdd]
   linarith
 
@@ -136,14 +136,14 @@ private lemma vAddLeLogHeight {L : Type} [Field L] [NumberField L] (hadmissible 
 private lemma logLePow_91 (h l : ℝ) (hl : (10 : ℝ) ^ 45 ≤ l) (hh : 0 ≤ h) :
     (10 ^ 11 * l + 2 * Real.log (99999 + 1) + 99999 * (h + (h + 100 * l))) / 10 ^ 9 ≤
       h / 5000 + l ^ 3 := by
-  have differentiableOnEqExp : Real.log (99999 + 1) ≤ 99999 + 1 :=
+  have argumentInProof_397 : Real.log (99999 + 1) ≤ 99999 + 1 :=
     (Real.log_le_sub_one_of_pos (by norm_num)).trans (by norm_num)
   have hLeTransIdentity_93 : (102 : ℝ) ≤ l := le_trans (by norm_num) hl
   have hll : 102 * l ≤ l * l := by nlinarith
   have realInProof_36 : l * l ≤ l ^ 3 := by nlinarith
   have e1 : 10 ^ 11 * l + 2 * Real.log (99999 + 1) + 99999 * (h + (h + 100 * l)) ≤
       199998 * h + 100009999900 * l + 200000 := by
-    norm_num at differentiableOnEqExp ⊢
+    norm_num at argumentInProof_397 ⊢
     linarith
   have e2 : (h / 5000 + l ^ 3) * 10 ^ 9 = 200000 * h + 1000000000 * l ^ 3 := by ring
   rw [div_le_iff₀ (by norm_num), e2]
@@ -152,17 +152,17 @@ private lemma logLePow_91 (h l : ℝ) (hl : (10 : ℝ) ^ 45 ≤ l) (hh : 0 ≤ h
 private lemma logLePow_94 (h l : ℝ) (hl : (10 : ℝ) ^ 45 ≤ l) (hh : 0 ≤ h) :
     (10 ^ 33 * l + 2 * Real.log (2 * 10 ^ 8 + 1) + 2 * 10 ^ 8 * (h + (h + 100 * l))) /
       (3 * 10 ^ 15) ≤ h / 5000 + l ^ 3 := by
-  have differentiableOnEqExp : Real.log (2 * 10 ^ 8 + 1) ≤ 2 * 10 ^ 8 := by
+  have argumentInProof_397 : Real.log (2 * 10 ^ 8 + 1) ≤ 2 * 10 ^ 8 := by
     have := Real.log_le_sub_one_of_pos (show (0 : ℝ) < 2 * 10 ^ 8 + 1 by norm_num)
     linarith
-  have hAlgebraMapNeZero : 0 ≤ l := le_trans (by positivity) hl
+  have argumentInProof_405 : 0 ≤ l := le_trans (by positivity) hl
   have hl2Impl : (10 : ℝ) ^ 90 ≤ l ^ 2 := by
     calc (10 : ℝ) ^ 90 = ((10 : ℝ) ^ 45) ^ 2 := by norm_num
       _ ≤ l ^ 2 := pow_le_pow_left₀ (by positivity) hl 2
   have realInProof_36 : (10 : ℝ) ^ 90 * l ≤ l ^ 3 := by
     have e : l ^ 3 = l ^ 2 * l := by ring
     rw [e]
-    exact mul_le_mul_of_nonneg_right hl2Impl hAlgebraMapNeZero
+    exact mul_le_mul_of_nonneg_right hl2Impl argumentInProof_405
   rw [div_le_iff₀ (by positivity)]
   have e1 : (h / 5000 + l ^ 3) * (3 * 10 ^ 15) = 6 * 10 ^ 11 * h + 3 * 10 ^ 15 * l ^ 3 := by ring
   have e2 : (2 * 10 ^ 8 : ℝ) * (h + (h + 100 * l)) = 4 * 10 ^ 8 * h + 2 * 10 ^ 10 * l := by ring
@@ -172,14 +172,14 @@ private lemma logLePow_94 (h l : ℝ) (hl : (10 : ℝ) ^ 45 ≤ l) (hh : 0 ≤ h
 
 private lemma logLePow_109 (l : ℝ) (hl : (10 : ℝ) ^ 45 ≤ l) :
     (2 * (2 * 10 ^ 8) : ℝ) * (Real.log (4 * (2 * 10 ^ 8 + 1) ^ 2) + 10 ^ 33 * l) ≤ l ^ 3 := by
-  have hAlgebraMapNeZero : 0 ≤ l := le_trans (by positivity) hl
-  have differentiableOnEqExp : Real.log (4 * (2 * 10 ^ 8 + 1) ^ 2) ≤ 10 ^ 33 * l := by
+  have argumentInProof_405 : 0 ≤ l := le_trans (by positivity) hl
+  have argumentInProof_397 : Real.log (4 * (2 * 10 ^ 8 + 1) ^ 2) ≤ 10 ^ 33 * l := by
     have h1 := Real.log_le_sub_one_of_pos (x := 4 * (2 * 10 ^ 8 + 1) ^ 2) (by norm_num)
     have h2 : (4 * (2 * 10 ^ 8 + 1) ^ 2 - 1 : ℝ) ≤ 10 ^ 33 * 10 ^ 45 := by norm_num
     have h3 : (10 : ℝ) ^ 33 * 10 ^ 45 ≤ 10 ^ 33 * l := by gcongr
     linarith
   have hll : (10 : ℝ) ^ 90 ≤ l * l := by
-    have := mul_le_mul hl hl (by positivity) hAlgebraMapNeZero
+    have := mul_le_mul hl hl (by positivity) argumentInProof_405
     have e : (10 : ℝ) ^ 45 * 10 ^ 45 = 10 ^ 90 := by norm_num
     linarith
   calc (2 * (2 * 10 ^ 8) : ℝ) * (Real.log (4 * (2 * 10 ^ 8 + 1) ^ 2) + 10 ^ 33 * l)
@@ -291,23 +291,23 @@ theorem hNoetherianHadmissible : CorollariesCondition_442 := by
       have hDetIdentityBound : CoeffCondition_13 ((p : ℝ) ^ 10 ^ 33) B := fun m => by
         obtain ⟨z, hz, hzb⟩ := hBc m
         exact ⟨z, hz, hzb.trans (pow_le_pow_right₀ hp1 (by norm_num))⟩
-      obtain ⟨f, rEqZero, hfsImpl, hfz⟩ := hclosedInProof_4 A B (2 * 10 ^ 8) ((p : ℝ) ^ 10 ^ 33) hH2 hAB gam_3
+      obtain ⟨f, argumentInProof_438, hfsImpl, hfz⟩ := hclosedInProof_4 A B (2 * 10 ^ 8) ((p : ℝ) ^ 10 ^ 33) hH2 hAB gam_3
         (fun i => (hBd i).trans (by norm_num)) hasCompactSupportInProof_5 hDetIdentityBound
       have hFEqMvPolynomial := hfz L _ _ mvPolynomialCastRingHom_6 hunitInProof_5
       have hFMemIntermediateField : Polynomial.aeval (jInv W) f = 0 := by
         apply (algebraMap F L).injective
         rw [← Polynomial.aeval_algebraMap_apply, map_zero]
         exact hFEqMvPolynomial
-      have oneLeExpExp := nhdsInProof F f (jInv W) rEqZero hFMemIntermediateField
-      obtain ⟨i, hi⟩ := Polynomial.support_nonempty.mpr rEqZero
+      have oneLeExpExp := nhdsInProof F f (jInv W) argumentInProof_438 hFMemIntermediateField
+      obtain ⟨i, hi⟩ := Polynomial.support_nonempty.mpr argumentInProof_438
       have hSqrtPosIdentity : 0 < ∑ i ∈ f.support, |(f.coeff i : ℝ)| := by
         refine lt_of_lt_of_le ?_ (Finset.single_le_sum (fun k _ => abs_nonneg _) hi)
         exact abs_pos.mpr (by exact_mod_cast Polynomial.mem_support_iff.mp hi)
-      have differentiableOnEqExp := Real.log_le_log hSqrtPosIdentity hfsImpl
-      rw [Real.log_pow, Real.log_mul (by positivity) (by positivity), Real.log_pow] at differentiableOnEqExp
-      push_cast at differentiableOnEqExp
+      have argumentInProof_397 := Real.log_le_log hSqrtPosIdentity hfsImpl
+      rw [Real.log_pow, Real.log_mul (by positivity) (by positivity), Real.log_pow] at argumentInProof_397
+      push_cast at argumentInProof_397
       have := logLePow_109 (log p) hl
-      norm_num at this differentiableOnEqExp
+      norm_num at this argumentInProof_397
       linarith [not_le.mp finsuppSingle_53]
     · refine (hcaseImpl A (3 * 10 ^ 15) (2 * 10 ^ 8) _ (by norm_num) hH2 gam_3 hasCompactSupportInProof_5 hAv mvPolynomialCastRingHom_6).trans ?_
       rw [Real.log_pow]

@@ -62,15 +62,15 @@ theorem contDiffAtEqDeriv_2 (hL : SpaceContDiffAtCondition) (fderivInProof_19 : 
     ContDiffAt ℝ 2 (fun t => logDetIdentity δ φ (X t) (B t)) z ∧
       fderivInProof (fun t => logDetIdentity δ φ (X t) (B t)) z 1 = C.natDegreeIdentity δ φ (X z) (deriv X z) := by
   have hF0 := hF.self_of_nhds
-  have hValueEqZero_22 : X z ≠ 0 := hF0.1.1
+  have argumentInProof_423 : X z ≠ 0 := hF0.1.1
   have hXR : ContDiffAt ℝ 2 X z := (hX.contDiffAt (n := 2)).restrict_scalars ℝ
   have integerInProof_17 : ContDiffAt ℝ 2 B z := (hB.contDiffAt (n := 2)).restrict_scalars ℝ
   have transvectionInProof_6 : 0 < cardEqT (B z) := ((fderivInProof_19 N (n + 1)).1 (B z)).2.1.2 hF0.2.2
   have h1 : ContDiffAt ℝ 2 (fun t => Real.log (cardEqT (B t))) z := (contDiffAtGt_4 integerInProof_17).log transvectionInProof_6.ne'
-  have differentiableOnEqExp : ContDiffAt ℝ 2 (fun w => Real.log (detIdentity w)) (X z) := contDiffAtGtLog hValueEqZero_22
-  have h2 : ContDiffAt ℝ 2 (fun t => Real.log (detIdentity (X t))) z := differentiableOnEqExp.comp z hXR
+  have argumentInProof_397 : ContDiffAt ℝ 2 (fun w => Real.log (detIdentity w)) (X z) := contDiffAtGtLog argumentInProof_423
+  have h2 : ContDiffAt ℝ 2 (fun t => Real.log (detIdentity (X t))) z := argumentInProof_397.comp z hXR
   have hφ2 : ContDiffAt ℝ 2 φ (X z) :=
-    (hφ.1.contDiffAt (isOpen_compl_singleton.mem_nhds hValueEqZero_22)).of_le (by simp)
+    (hφ.1.contDiffAt (isOpen_compl_singleton.mem_nhds argumentInProof_423)).of_le (by simp)
   have h3 : ContDiffAt ℝ 2 (fun t => φ (X t)) z := hφ2.comp z hXR
   have hLamIdentity_8 : (fun t => logDetIdentity δ φ (X t) (B t)) = fun t =>
       (1 + δ) * Real.log (cardEqT (B t)) - ((n : ℝ) + 1 - δ) * Real.log (detIdentity (X t)) + φ (X t) := rfl
@@ -81,8 +81,8 @@ theorem contDiffAtEqDeriv_2 (hL : SpaceContDiffAtCondition) (fderivInProof_19 : 
     have e1 := C.fieldIdentityInl.2.2 X B z hX hB hF
     have e2 : fderivInProof (fun t => Real.log (detIdentity (X t))) z 1 = measurableEqCons (X z) (deriv X z) := by
       rw [show (fun t => Real.log (detIdentity (X t))) = (fun w => Real.log (detIdentity w)) ∘ X from rfl,
-        hL.2.1 ℂ (Space N) _ X z 1 differentiableOnEqExp hX]
-      exact (((fderivInProof_19 N 0).2 (X z) hValueEqZero_22).2 _).1
+        hL.2.1 ℂ (Space N) _ X z 1 argumentInProof_397 hX]
+      exact (((fderivInProof_19 N 0).2 (X z) argumentInProof_423).2 _).1
     have e3Impl : fderivInProof (fun t => φ (X t)) z 1 = fderivInProof φ (X z) (deriv X z) := by
       rw [show (fun t => φ (X t)) = φ ∘ X from rfl, hL.2.1 ℂ (Space N) _ X z 1 hφ2 hX]
       rfl

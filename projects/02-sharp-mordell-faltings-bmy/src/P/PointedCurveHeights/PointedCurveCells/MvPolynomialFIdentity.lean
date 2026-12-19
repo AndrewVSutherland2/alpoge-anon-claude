@@ -6,8 +6,8 @@ noncomputable section
 open MvPolynomial
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.PointedCurveCells
-open Arithmetic.MilnorWood.GenusImpl NormalForms.CoeffSingleMulAddNonemptyOfNeEmptyTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells
+open Arithmetic.MilnorWood.PointedCurveNormalForms NormalForms.CoeffSingleMulAddNonemptyOfNeEmptyTheory
 
 variable {R : Type} [CommRing R]
 
@@ -454,4 +454,4 @@ theorem mvPolynomialFIdentity : ArithmeticGenusCondition_33 := by
     fun t ht => coeffConditionAeval_2 hy hz hF.1 t ht, fun ν s hν hysImpl hzs hs m => ?_⟩
   exact mvPolynomialLePow_19 searchInProof_2 ha hb ν s hν hysImpl hzs hs m
 
-end Arithmetic.MilnorWood.GenusImpl.PointedCurveCells
+end Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells

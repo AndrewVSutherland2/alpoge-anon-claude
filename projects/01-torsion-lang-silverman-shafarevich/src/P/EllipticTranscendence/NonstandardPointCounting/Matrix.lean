@@ -30,7 +30,7 @@ theorem subringInProof_416 {N ℓ s : ℕ} {T : ℕ → ℝ} {S S' : SequenceOfB
     ⟨(h.2.2 j).1, (h.2.2 j).2.1, (h.2.2 j).2.2.1, subringInProof_58 (h.2.2 j).2.2.2 hs⟩⟩
 
 theorem xMembership_33 {N ℓ : ℕ} {T : ℕ → ℝ} (hT : Tendsto T filterInProof_5 atTop) {S : SequenceOfBlowups_2 N ℓ}
-    (h : ContainsSpecialLinearImpl T S) : ∃ m, ∃ x, x ∈ S m := by
+    (h : PolynomiallyLarge T S) : ∃ m, ∃ x, x ∈ S m := by
   obtain ⟨η, -, hb⟩ := h
   obtain ⟨m, hm, h1⟩ := (hb.and (hT.eventually_ge_atTop 1)).exists
   have h0 : (0 : ℝ) < T m ^ η := Real.rpow_pos_of_pos (by linarith) η
@@ -48,7 +48,7 @@ def evalIff_9 (ℓ : ℕ) : IdealIndRenameBindData ℓ where
   tendstoGtLam_3 := tendsto_const_nhds
 
 theorem towerConstants_15 {N ℓ : ℕ} (T : ℕ → ℝ) (hT : Tendsto T filterInProof_5 atTop) (S : SequenceOfBlowups_2 N ℓ) :
-    TowerConstantsImpl T S 0 := by
+    TriangularAnalyticEquations T S 0 := by
   refine ⟨evalIff_9 ℓ, LinearEquiv.refl ℂ _, fun j => j.elim0, Nat.zero_le _, ?_, fun j => j.elim0⟩
   intro C
   filter_upwards [hT.eventually_ge_atTop 1] with m hm x _
@@ -176,7 +176,7 @@ theorem analyticAtEqAdd_2 {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] 
       (ContinuousLinearMap.pi L).hasFDerivAt.comp y hy.hasFDerivAt
     rw [h1.fderiv]
     rfl
-  have hEvalNeZero : ∀ c, subalgebraInProof_8 L Ψ 0 c = L c x := fun c => by rw [← hXIdentity_4]; rfl
+  have argumentInProof_412 : ∀ c, subalgebraInProof_8 L Ψ 0 c = L c x := fun c => by rw [← hXIdentity_4]; rfl
   have hmat : ∀ (q : ℕ) (I : Fin q → Fin r) (J : Fin q → Fin M), ∀ᶠ y in 𝓝 (0 : Fin M → ℂ),
       (Matrix.of fun a b => D (I a) (J b) (Ψ y)).det =
         MatrixSuccCondition (Ψ y) ^ q *
@@ -219,7 +219,7 @@ theorem analyticAtEqAdd_2 {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] 
         filter_upwards [hγt.eventually hZImpl, hSubalgebraHrank] with u hu1 hu2
         refine ⟨hu1, fun c => ?_⟩
         have h3 := congrFun hu2 c
-        rw [hEvalNeZero c] at h3
+        rw [argumentInProof_412 c] at h3
         exact h3
     · left
       push Not at hminImpl
@@ -268,7 +268,7 @@ theorem analyticAtEqAdd_2 {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] 
     have hn : (⊤ : WithTop ℕ∞) ≠ 0 := ne_of_gt (WithTop.coe_lt_top (0 : ℕ∞))
     have hstrict : HasStrictFDerivAt (subalgebraInProof_8 L Ψ) (f' : (Fin M → ℂ) →L[ℂ] (Fin r → ℂ)) 0 :=
       hcd.hasStrictFDerivAt' hGf hn
-    obtain ⟨φ, hAnalyticAtIdentity_2, hConstantCoeffEqZero, hright⟩ : ∃ φ : (Fin r → ℂ) → (Fin M → ℂ),
+    obtain ⟨φ, hAnalyticAtIdentity_2, argumentInProof_407, hright⟩ : ∃ φ : (Fin r → ℂ) → (Fin M → ℂ),
         AnalyticAt ℂ φ (subalgebraInProof_8 L Ψ 0) ∧ φ (subalgebraInProof_8 L Ψ 0) = 0 ∧
           ∀ᶠ w in 𝓝 (subalgebraInProof_8 L Ψ 0), subalgebraInProof_8 L Ψ (φ w) = w :=
       ⟨hcd.localInverse hGf hn, (hcd.to_localInverse hGf hn).analyticAt,
@@ -279,19 +279,19 @@ theorem analyticAtEqAdd_2 {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] 
       have h2 : AnalyticAt ℂ φ (subalgebraInProof_8 L Ψ 0 + 0) := by rw [add_zero]; exact hAnalyticAtIdentity_2
       have h3 : AnalyticAt ℂ Ψ ((fun w => φ (subalgebraInProof_8 L Ψ 0 + w)) 0) := by
         show AnalyticAt ℂ Ψ (φ (subalgebraInProof_8 L Ψ 0 + 0))
-        rw [add_zero, hConstantCoeffEqZero]; exact hΨ
+        rw [add_zero, argumentInProof_407]; exact hΨ
       exact AnalyticAt.comp (f := fun w => φ (subalgebraInProof_8 L Ψ 0 + w)) h3 (h2.comp h1)
     · show Ψ (φ (subalgebraInProof_8 L Ψ 0 + 0)) = x
-      rw [add_zero, hConstantCoeffEqZero, hXIdentity_4]
+      rw [add_zero, argumentInProof_407, hXIdentity_4]
     · have ht1Impl : Tendsto (fun w : Fin r → ℂ => subalgebraInProof_8 L Ψ 0 + w) (𝓝 0) (𝓝 (subalgebraInProof_8 L Ψ 0)) := by
         simpa using (continuous_const_add (subalgebraInProof_8 L Ψ 0)).tendsto (0 : Fin r → ℂ)
       have ht2Impl : Tendsto φ (𝓝 (subalgebraInProof_8 L Ψ 0)) (𝓝 0) := by
         have := hAnalyticAtIdentity_2.continuousAt.tendsto
-        rwa [hConstantCoeffEqZero] at this
+        rwa [argumentInProof_407] at this
       filter_upwards [ht1Impl.eventually hright, (ht2Impl.comp ht1Impl).eventually hZImpl] with w hw1 hw2Impl
       refine ⟨hw2Impl, fun c => ?_⟩
       have h4 := congrFun hw1 c
-      rw [Pi.add_apply, hEvalNeZero c] at h4
+      rw [Pi.add_apply, argumentInProof_412 c] at h4
       exact h4
 
 
@@ -469,7 +469,7 @@ theorem cardLeMatrix_8 (subfieldInvFun : AnalyticAtMatrixCondition) {N ℓ s a e
       simpa [natAddIdentity_10, submonoidIdentity_7] using h1
 
 
-def PostCarrier {N ℓ a embInProof_3 k : ℕ} (T : ℕ → ℝ) (f : Fin a → ℕ → X N ℓ → ℂ)
+def PointCountingAlternatives {N ℓ a embInProof_3 k : ℕ} (T : ℕ → ℝ) (f : Fin a → ℕ → X N ℓ → ℂ)
     (h : ℕ → X N ℓ →ₗ[ℂ] (Fin embInProof_3 → ℂ)) (J : Fin k → Fin N) (S' : SequenceOfBlowups_2 N ℓ) : Prop :=
   FilterSubmoduleCondition T S' ∨
   (1 ≤ k ∧ ∃ D : ℕ, ∀ᶠ m in filterInProof_5, ∃ G : MvPolynomial (Fin k) ℂ, G ≠ 0 ∧ G.totalDegree ≤ D ∧
@@ -499,23 +499,23 @@ def matrixInProof_844 {N ℓ s a embInProof_3 k : ℕ} (π : IdealIndRenameBindD
           (fun i => (Θ v).1 (J i)) = fun i => x.1 (J i) + v i
 
 theorem sequenceOfBlowupsContainsSpecial_2 (hS : AnalyticAtCondition_10) (hPf : TendstoFilterCondition_5) (finSumFinEquivInProof_5 : TendstoFilterCondition_10) (carrierInProof_30 : TendstoFilterCondition_3) (finSumFinEquivInProof_11 : TendstoFilterCondition_4)
-    (finSumFinEquivInProof_10 : TendstoFilterCondition_6) (finSumFinEquivInProof_4 : TendstoFilterCondition_7) (finSumFinEquivInProof_7 : SequenceOfBlowupsCondition_2) (finSumFinEquivInProof_9 : TendstoFilterCondition_19) (hPolynomialEqZero_2 : TendstoFilterCondition_15) (hBaseMembership : TendstoFilterCondition_12)
+    (finSumFinEquivInProof_10 : TendstoFilterCondition_6) (finSumFinEquivInProof_4 : TendstoFilterCondition_7) (finSumFinEquivInProof_7 : SequenceOfBlowupsCondition_2) (finSumFinEquivInProof_9 : TendstoFilterCondition_19) (argumentInProof_417 : TendstoFilterCondition_15) (hBaseMembership : TendstoFilterCondition_12)
     (hL2 : TendstoFilterCondition) (finSumFinEquivInProof_8 : TendstoFilterCondition_8) (finSumFinEquivInProof_6 : TendstoFilterCondition_9) {N ℓ a embInProof_3 k : ℕ} (T : ℕ → ℝ)
     (hT : Tendsto T filterInProof_5 atTop) (f : Fin a → ℕ → X N ℓ → ℂ) (h : ℕ → X N ℓ →ₗ[ℂ] (Fin embInProof_3 → ℂ))
     (hℓ₁ : embInProof_3 ≤ ℓ) (J : Fin k → Fin N) (hJImpl : Function.Injective J) :
-    ∀ (d s : ℕ) (S1 : SequenceOfBlowups_2 N ℓ), N - s = d → ContainsSpecialLinearImpl T S1 → Base T S1 →
+    ∀ (d s : ℕ) (S1 : SequenceOfBlowups_2 N ℓ), N - s = d → PolynomiallyLarge T S1 → Base T S1 →
       (∀ i, ArgCondition_3 T S1 (f i)) → (∀ i, subringInProof_3 S1 (fun m x => f i m x = 0)) → subringInProof_3 S1 (AnalyticAtCondition_4 T J) →
-      TowerConstantsImpl T S1 s → ∃ S' : SequenceOfBlowups_2 N ℓ, ArgCondition_2 S' S1 ∧ ContainsSpecialLinearImpl T S' ∧ PostCarrier T f h J S' := by
+      TriangularAnalyticEquations T S1 s → ∃ S' : SequenceOfBlowups_2 N ℓ, ArgCondition_2 S' S1 ∧ PolynomiallyLarge T S' ∧ PointCountingAlternatives T f h J S' := by
   intro d
   induction d using Nat.strong_induction_on with
   | _ d ih =>
-  intro s S1 hd containsSpecialLinearLog baseInProof_25 hFMemIntermediateField rEqZero hInt argInProof_13
+  intro s S1 hd containsSpecialLinearLog baseInProof_25 hFMemIntermediateField argumentInProof_438 hInt argInProof_13
   classical
   obtain ⟨π, A, P, htow⟩ := argInProof_13
   have hsN : s ≤ N := htow.1
   have tendstoStrictBound : ∀ S2Impl : SequenceOfBlowups_2 N ℓ, ArgCondition_2 S2Impl S1 →
-      (∃ NumberFieldIndepConditionCondition : SequenceOfBlowups_2 N ℓ, ArgCondition_2 NumberFieldIndepConditionCondition S2Impl ∧ ContainsSpecialLinearImpl T NumberFieldIndepConditionCondition ∧ (FilterSubmoduleCondition T NumberFieldIndepConditionCondition ∨ TowerConstantsImpl T NumberFieldIndepConditionCondition (s + 1))) →
-      ∃ S' : SequenceOfBlowups_2 N ℓ, ArgCondition_2 S' S1 ∧ ContainsSpecialLinearImpl T S' ∧ PostCarrier T f h J S' := by
+      (∃ NumberFieldIndepConditionCondition : SequenceOfBlowups_2 N ℓ, ArgCondition_2 NumberFieldIndepConditionCondition S2Impl ∧ PolynomiallyLarge T NumberFieldIndepConditionCondition ∧ (FilterSubmoduleCondition T NumberFieldIndepConditionCondition ∨ TriangularAnalyticEquations T NumberFieldIndepConditionCondition (s + 1))) →
+      ∃ S' : SequenceOfBlowups_2 N ℓ, ArgCondition_2 S' S1 ∧ PolynomiallyLarge T S' ∧ PointCountingAlternatives T f h J S' := by
     rintro S2Impl h21 ⟨NumberFieldIndepConditionCondition, h32, frameInProof_3, hW | coefficientNormMvPolynomial⟩
     · exact ⟨NumberFieldIndepConditionCondition, argCondition h32 h21, frameInProof_3, Or.inl hW⟩
     · have hs1 : s + 1 ≤ N := by
@@ -524,7 +524,7 @@ theorem sequenceOfBlowupsContainsSpecial_2 (hS : AnalyticAtCondition_10) (hPf : 
       have h31 := argCondition h32 h21
       obtain ⟨mvPolynomialInProof_18, idealInProof_69, frameInProof_8, hO⟩ := ih (N - (s + 1)) (by omega) (s + 1) NumberFieldIndepConditionCondition rfl frameInProof_3
         (baseInProof_14 baseInProof_25 h31) (fun i => finSumFinEquivInProof_7 N ℓ T S1 NumberFieldIndepConditionCondition (f i) h31 (hFMemIntermediateField i))
-        (fun i => subringInProof_58 (rEqZero i) h31) (subringInProof_58 hInt h31) coefficientNormMvPolynomial
+        (fun i => subringInProof_58 (argumentInProof_438 i) h31) (subringInProof_58 hInt h31) coefficientNormMvPolynomial
       exact ⟨mvPolynomialInProof_18, argCondition idealInProof_69 h31, frameInProof_8, hO⟩
   by_cases hOneLeAdd : 1 ≤ k ∧ N - s + 1 ≤ k
   · obtain ⟨D, hD⟩ := hL2 hS N ℓ s k T hT S1 π A P baseInProof_25 htow hOneLeAdd.1 hOneLeAdd.2 J hJImpl hInt
@@ -536,11 +536,11 @@ theorem sequenceOfBlowupsContainsSpecial_2 (hS : AnalyticAtCondition_10) (hPf : 
     · exact (finSumFinEquivInProof_8 hS _ ℓ T hT S1 π A P hValueNonneg_25 containsSpecialLinearLog baseInProof_25 htow).elim
     · obtain ⟨S', hsub, hB', hclImpl⟩ := finSumFinEquivInProof_6 hS _ ℓ T hT S1 π A P containsSpecialLinearLog baseInProof_25 htow
       exact ⟨S', hsub, hB', Or.inr (Or.inr (Or.inl ⟨Nat.pos_of_ne_zero hValueNonneg_25, hℓ, hclImpl⟩))⟩
-  have encodeInProof_10 := hPolynomialEqZero_2 N ℓ s T hT S1 π A P baseInProof_25 htow
+  have encodeInProof_10 := argumentInProof_417 N ℓ s T hT S1 π A P baseInProof_25 htow
   have hF0 := finSumFinEquivInProof_5 N ℓ T hT S1 π (fun w => ∀ j, AnalyticAt ℂ (P j) w) baseInProof_25 htow.2.1
     (Filter.eventually_all.2 fun j => (htow.2.2 j).1.eventually_analyticAt)
   have hSubringIdentity_43 : subringInProof_3 S1 (fun m x => ∀ i, f i m x = 0) :=
-    (Filter.eventually_all.2 rEqZero).mono fun m hm x hx i => hm i x hx
+    (Filter.eventually_all.2 argumentInProof_438).mono fun m hm x hx i => hm i x hx
   have hcov : ∀ᶠ m in filterInProof_5, ∀ x ∈ S1 m,
       ∃ c : Fin a ⊕ (matrixInProof_322 (embInProof_3 + k) (N - s + ℓ) ⊕ (Unit ⊕ Unit)),
         x ∈ (S1 m).filter (fun x => matrixInProof_844 π A P f h J c m x) := by
@@ -577,8 +577,8 @@ theorem sequenceOfBlowupsContainsSpecial_2 (hS : AnalyticAtCondition_10) (hPf : 
 
 theorem sumNeClosedBall : MvPowerSeriesCondition := by
   intro hS hPf finSumFinEquivInProof_12 finSumFinEquivInProof_5 finSumFinEquivInProof_18 finSumFinEquivInProof_15 finSumFinEquivInProof_20 finSumFinEquivInProof_16 finSumFinEquivInProof_13 finSumFinEquivInProof_19 finSumFinEquivInProof_14 carrierInProof_30 finSumFinEquivInProof_11 finSumFinEquivInProof_10 finSumFinEquivInProof_17 finSumFinEquivInProof_4 finSumFinEquivInProof_7
-    finSumFinEquivInProof_9 hPolynomialEqZero_2 hBaseMembership hL2 finSumFinEquivInProof_8 finSumFinEquivInProof_6 N ℓ a embInProof_3 k T hT S containsSpecialLinearLog baseInProof_25 f hFMemIntermediateField rEqZero h hℓ₁ J hJImpl hInt
-  exact sequenceOfBlowupsContainsSpecial_2 hS hPf finSumFinEquivInProof_5 carrierInProof_30 finSumFinEquivInProof_11 finSumFinEquivInProof_10 finSumFinEquivInProof_4 finSumFinEquivInProof_7 finSumFinEquivInProof_9 hPolynomialEqZero_2 hBaseMembership hL2 finSumFinEquivInProof_8 finSumFinEquivInProof_6 T hT f h hℓ₁
+    finSumFinEquivInProof_9 argumentInProof_417 hBaseMembership hL2 finSumFinEquivInProof_8 finSumFinEquivInProof_6 N ℓ a embInProof_3 k T hT S containsSpecialLinearLog baseInProof_25 f hFMemIntermediateField rEqZero h hℓ₁ J hJImpl hInt
+  exact sequenceOfBlowupsContainsSpecial_2 hS hPf finSumFinEquivInProof_5 carrierInProof_30 finSumFinEquivInProof_11 finSumFinEquivInProof_10 finSumFinEquivInProof_4 finSumFinEquivInProof_7 finSumFinEquivInProof_9 argumentInProof_417 hBaseMembership hL2 finSumFinEquivInProof_8 finSumFinEquivInProof_6 T hT f h hℓ₁
     J hJImpl (N - 0) 0 S rfl containsSpecialLinearLog baseInProof_25 hFMemIntermediateField rEqZero hInt (towerConstants_15 T hT S)
 
 end

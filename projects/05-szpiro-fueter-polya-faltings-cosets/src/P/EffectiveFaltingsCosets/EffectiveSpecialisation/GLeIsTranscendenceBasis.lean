@@ -35,7 +35,7 @@ private theorem algOfSizeIff {τ τ' K : Type} [CommRing K] (e : τ ≃ τ') {y 
     funext o
     cases o <;> simp
 
-theorem gLeIsTranscendenceBasis {G G' : ℕ → ℕ} (hG : ValuationCondition G) (logMax_19 : CharZeroCardCondition_2 G G') {g : ℕ} {k : Type}
+theorem gLeIsTranscendenceBasis {G G' : ℕ → ℕ} (hG : IsGrowthFunction G) (logMax_19 : CharZeroCardCondition_2 G G') {g : ℕ} {k : Type}
     [Field k] [NumberField k] {θ : k} {r : ℕ} {ι : Type} [Fintype ι] {ρ : ι → MvPolynomial (Fin (r + 1)) k}
     (hρ : Homogeneous ρ) {ω : LogForms ρ} (hD : IntermediateFieldAdjoinCondition_2 g θ ρ ω) {K : Type} [Field K] [CharZero K] [Algebra k K]
     {o : Fin (r + 1)} {ξ : Fin (r + 1) → K} (hξ : ω.IntermediateFieldAdjoinCondition_4 o ξ) :

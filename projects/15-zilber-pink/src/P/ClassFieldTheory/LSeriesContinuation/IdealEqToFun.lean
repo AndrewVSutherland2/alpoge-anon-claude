@@ -3,7 +3,7 @@ import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.LSeriesContinuation.AevalIdentity
 import P.ClassFieldTheory.LSeriesContinuation.ToFun
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace LSeriesContinuation
 
@@ -98,4 +98,4 @@ theorem idealEqToFun_2 (c : NumberFieldToFunIdealModulusData K) (J : (Ideal (ùì
 
 end LSeriesContinuation
 
-end DeductionImpl
+end ClassFieldTheory

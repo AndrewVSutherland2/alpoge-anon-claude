@@ -401,7 +401,7 @@ private lemma mvPolynomialIdentity_326 (hL : SearchProcedureMvPolynomialConditio
 private lemma trueIdentity_2 (hL : SearchProcedureMvPolynomialCondition) (hP : CharZeroMvPolynomialCondition_55) (hA : NumberFieldEqnConditionCondition) (a n : ℕ)
     (w : List SearchProcedure) :
     ∃ c, searchProcedureFoldr (a, n, w) c = true := by
-  obtain ⟨W, hW, hSubmoduleSystemEqBy⟩ := monicEqMvPolynomial_3 hL (a + n) w
+  obtain ⟨W, hW, argumentInProof_370⟩ := monicEqMvPolynomial_3 hL (a + n) w
   obtain ⟨submoduleInProof_90, hprodImpl, hWs⟩ := submoduleIdentity_91 (a + n) W hW
   have hP : ∀ V ∈ submoduleInProof_90, ∃ P : SearchProcedureCarrier_2, mvPolynomialInProof_243 P.1 = aevalIdentity_20 (a + n) V ∧
       P.check a (a + n) = true := fun V hV => existsAlgebraMapMinor hP hA a n V (hWs V hV).1 (hWs V hV).2
@@ -422,7 +422,7 @@ private lemma trueIdentity_2 (hL : SearchProcedureMvPolynomialCondition) (hP : C
   simp only [searchProcedureFoldr, Bool.and_eq_true, List.all_eq_true]
   refine ⟨?_, hc2Impl⟩
   rw [mvPolynomialEqZero_7 hL, mvPolynomialIdentity_100 hL, sub_eq_zero, mvPolynomialIdentity_326 hL, hc1, ← map_list_prod,
-    hprodImpl, hSubmoduleSystemEqBy]
+    hprodImpl, argumentInProof_370]
 
 end MvPowerSeriesCondition
 

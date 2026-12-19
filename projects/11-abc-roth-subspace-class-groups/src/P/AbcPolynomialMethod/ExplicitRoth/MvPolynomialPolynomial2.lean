@@ -15,7 +15,7 @@ def mvPolynomialPolynomial_16 : MvPolynomial (Fin 2) ℚ ≃ₐ[ℚ] Polynomial 
 
 theorem c0InProof {d : ℕ} {β C0 C1 C0' c0InProof_2 : ℝ} (h0 : C0 ≤ C0') (h1 : C1 ≤ c0InProof_2)
     (hF : MvPolynomialIsHomogeneousCondition_43 d β C0 C1) : MvPolynomialIsHomogeneousCondition_43 d β C0' c0InProof_2 := by
-  intro F hF1Impl hMap_2 x y hxy differentiableOnEqExp
+  intro F hF1Impl hMap_2 x y hxy argumentInProof_397
   apply hF F hF1Impl hMap_2 x y hxy
   have hF0 : F ≠ 0 := by
     rintro rfl
@@ -132,7 +132,7 @@ theorem powEqPolynomial (a : ℚ) (i j : ℕ) :
 theorem squarefreeMvPolynomial {d : ℕ} {f : Polynomial ℤ} (hd : f.natDegree = d)
     (hirr : Irreducible (f.map (Int.castRingHom ℚ))) :
     Squarefree (MvPolynomial.map (Int.castRingHom ℚ) (mvPolynomialInProof_191 d f)) := by
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     rintro rfl
     exact hirr.ne_zero (Polynomial.map_zero _)
   obtain ⟨P, hPdef⟩ : ∃ P, P = mvPolynomialPolynomial_16
@@ -155,7 +155,7 @@ theorem squarefreeMvPolynomial {d : ℕ} {f : Polynomial ℤ} (hd : f.natDegree 
   have hfd : (f.coeff d : ℚ) ≠ 0 := by
     have : f.coeff d ≠ 0 := by
       rw [← hd]
-      exact Polynomial.leadingCoeff_ne_zero.mpr rEqZero
+      exact Polynomial.leadingCoeff_ne_zero.mpr argumentInProof_438
     exact_mod_cast this
   have hNatDegreeLeN : P.natDegree = d := by
     apply Polynomial.natDegree_eq_of_le_of_coeff_ne_zero
@@ -328,8 +328,8 @@ theorem neZeroPolynomial_5 {d : ℕ} {β C0 C1 A B : ℝ} (hd : 3 ≤ d) (hβ : 
     (hSqrtBound_3 : β ≤ d - Real.sqrt (2 * d)) (hC0Impl : 0 ≤ C0) (hcomapImpl : 0 ≤ C1)
     (hA : 4 * (d : ℝ) ≤ A * β) (hB : 4 * ((d : ℝ) + 1) ≤ B * β) (hF : MvPolynomialIsHomogeneousCondition_43 d β C0 C1) :
     PolynomialNatDegreeCondition_7 d β (C0 + A + 4) (C1 + B) := by
-  intro f hfd hirr α hα x y hy differentiableOnEqExp
-  have rEqZero : f ≠ 0 := by
+  intro f hfd hirr α hα x y hy argumentInProof_397
+  have argumentInProof_438 : f ≠ 0 := by
     rintro rfl
     exact hirr.ne_zero (Polynomial.map_zero _)
   have hY : (0 : ℝ) < y := by exact_mod_cast hy
@@ -363,7 +363,7 @@ theorem neZeroPolynomial_5 {d : ℕ} {β C0 C1 A B : ℝ} (hd : 3 ≤ d) (hβ : 
   have hCastRingHomIdentity_3 : (f.map (Int.castRingHom ℝ)).eval α = 0 := by
     rw [Polynomial.eval_map, ← algebraMap_int_eq, ← Polynomial.aeval_def]
     exact hα
-  have eNNRealOfReal_10 : |α| ≤ coefficientNorm f := coefficientNormBound hfd (by omega) rEqZero hL1Impl hCastRingHomIdentity_3
+  have eNNRealOfReal_10 : |α| ≤ coefficientNorm f := coefficientNormBound hfd (by omega) argumentInProof_438 hL1Impl hCastRingHomIdentity_3
   have hrR : |(x : ℝ) / y| ≤ coefficientNorm f + 1 := by
     have h := abs_add_le α ((x : ℝ) / y - α)
     rw [show α + ((x : ℝ) / y - α) = x / y by ring, abs_sub_comm] at h

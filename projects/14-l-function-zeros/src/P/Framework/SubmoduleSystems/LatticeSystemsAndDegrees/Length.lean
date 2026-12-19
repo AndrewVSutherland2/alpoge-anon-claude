@@ -83,14 +83,14 @@ theorem submoduleSystemIdentity_2 {R : Type} [CommRing R] {M : SubmoduleSystem.{
       ((Sub.pi U).map (Matrix.of fun k (p : Unit × ι) => t k p.2)).1 := by
   classical
   refine le_antisymm (iSup_le fun i x hx => ?_) fun y hy => ?_
-  · obtain ⟨w, hw, rfl⟩ := Sub.scalarColumnImageIff.1 hx
+  · obtain ⟨w, hw, rfl⟩ := Sub.columnImageIff.1 hx
     refine Sub.specIffTop.2 ⟨fun p => if p.2 = i then w else 0, Sub.submoduleSystemIff.2 fun j => ?_, ?_⟩
     · by_cases hj : j = i <;> simp_all [← Pi.zero_def]
     · ext k
       simp [arithmeticActionEqSum, Fintype.sum_prod_type]
   · obtain ⟨x, hx, rfl⟩ := Sub.specIffTop.1 hy
     convert Submodule.sum_mem _ (t := .univ) fun i _ =>
-      Submodule.mem_iSup_of_mem i (Sub.scalarColumnImageIff.2 ⟨x ((), i), Sub.submoduleSystemIff.1 hx i, rfl⟩) using 1
+      Submodule.mem_iSup_of_mem i (Sub.columnImageIff.2 ⟨x ((), i), Sub.submoduleSystemIff.1 hx i, rfl⟩) using 1
     ext k
     simp [arithmeticActionEqSum, Fintype.sum_prod_type]
 

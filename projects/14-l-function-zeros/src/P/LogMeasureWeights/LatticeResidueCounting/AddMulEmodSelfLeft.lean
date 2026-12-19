@@ -101,14 +101,14 @@ theorem distLeLog_8 {K : Type} [Field K] (W : GaussianGeometry K) {p n c H N' : 
   have finiteIndexInProof_14 : MixedSampleSpace := fun _ => 0
   haveI : Nonempty (ZMod (p ^ (n + 1)) × Fin c) := ⟨(E finiteIndexInProof_14, R finiteIndexInProof_14)⟩
   have hM : 4 ≤ H * N' := by nlinarith
-  have differentiableOnEqExp : ∀ k : ℕ, k ≤ 3 * (H * N') * (H * N') → Real.log k ≤ 2 * Real.log (H * N') + 2 := by
+  have argumentInProof_397 : ∀ k : ℕ, k ≤ 3 * (H * N') * (H * N') → Real.log k ≤ 2 * Real.log (H * N') + 2 := by
     intro k hk
     have := logBound_93 (by omega : 1 ≤ H * N') hk
     push_cast at this
     exact this
   refine distLeMul_11 W hZImpl hAlgebraMapMembership (addMulEmodSelfLeft p n c) (Function.invFun (addMulEmodSelfLeft p n c))
     (Finset.Icc (-(3 * (H * N' : ℕ) : ℤ)) (4 * (H * N' : ℕ))) Finset.univ hZs (fun _ => Finset.mem_univ _) isSymmInProof_32
-    hdec ?_ (differentiableOnEqExp _ (iccLeMul hM)) (differentiableOnEqExp _ ?_)
+    hdec ?_ (argumentInProof_397 _ (iccLeMul hM)) (argumentInProof_397 _ ?_)
   · refine (AbsSubLeExpectEqSumDivCardTheory.measureRealMonoSubmoduleLe fun o h1 h2 => h1 ?_).trans hdec
     rw [h2]
     exact (Function.leftInverse_invFun injectiveInProof_105 (E o, R o)).symm

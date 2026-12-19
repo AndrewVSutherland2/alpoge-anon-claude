@@ -40,7 +40,7 @@ private abbrev aevalIdentity_2 (l : SubMatrixWordWordData A σ) : submoduleAddSu
 private theorem aevalIdentityIff_2 {l' l : SubMatrixWordWordData A σ} : Le l' l ↔ MatrixFilterCondition 0 l'.aevalIdentity_2 l'.t l.aevalIdentity_2 l.t := by
   refine exists_congr fun g => and_congr (by simp [FilterExpCondition]) (eventually_congr (.of_forall
       fun J => ?_))
-  rw [SubmoduleSystem.Sub.comapSubmoduleIff_3]
+  rw [SubmoduleSystem.Sub.comapIff_3]
   exact ⟨fun h x hx => ⟨h.1 hx,
     sub_eq_zero.1 (by simpa [SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, SubmoduleSystem.Sub.subIff_3, arithmeticActionIdentity_8, arithmeticActionIdentity] using h.2 hx)⟩,
     fun h => ⟨fun x hx => (h x hx).1, fun x hx => by
@@ -116,7 +116,7 @@ variable (d : ArakelovDegree A)
 def r (φ : ℝ) (v : Matrix ρ κ ℤ) (l : κ → SubMatrixWordWordData A σ) : ℝ :=
   Fintype.card ρ * φ + ultralimit σ.𝒰 fun J => d.rationalMapDegreeDefect (subInProof_87 ρ l J) (matrixInProof_418 φ v l J) / σ.u J
 theorem wordInProof_4 (l : κ → SubMatrixWordWordData A σ) (J : ℕ) : A.IsStepGenerated (subInProof_87 ρ l J) :=
-  submoduleSystemDirectSumSubmodules (submoduleSystemSub fun i => comapSubmoduleSub _ ((l i).word J)) subInProof_24
+  submoduleSystemDirectSumSubmodules (submoduleSystemSub fun i => comapSub _ ((l i).word J)) subInProof_24
 private abbrev integralIdentityAevalIdentity (φ : ℝ) (v : Matrix ρ κ ℤ) (l : κ → SubMatrixWordWordData A σ) : ℕ → ℝ :=
   integralIdentity d (matrixGtTop ρ fun i => (l i).aevalIdentity_2) (subInProof φ v fun i => (l i).t)
 private theorem matrixIdentity_554 (φ : ℝ) (v : Matrix ρ κ ℤ) (l : κ → SubMatrixWordWordData A σ) (J : ℕ) :

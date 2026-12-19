@@ -38,7 +38,7 @@ theorem linLtOrGe : NumberFieldLogarithmicRadical_3 := fun t F _ _ x h₀ h₁ =
     | base => norm_num
     | succ y h ih => rw [pow_succ 2 y]; omega
   have C : AbcStatement.tower 2 (2 ^ 16 * (t + 2)) ≤ AbcStatement.tower 3 (2 ^ 13 * (t + 2)) :=
-    E.LamIdentityAbcStatementCondition.monotoneTower 2 (show _ ≤ 2 ^ (2 ^ 13 * (t + 2)) by have := lin (2 ^ 13); omega)
+    E.ConstantTowerBounds.monotoneTower 2 (show _ ≤ 2 ^ (2 ^ 13 * (t + 2)) by have := lin (2 ^ 13); omega)
   have e : 2 ^ (2 ^ 13 * (t + 2)) ≤ AbcStatement.tower 2 (2 ^ 11 * (t + 2)) :=
     Nat.pow_le_pow_right two_pos (show _ ≤ 2 ^ (2 ^ 11 * (t + 2)) by have := lin (2 ^ 11); omega)
   have := (KeepKeepData.towerInProof_6 subDep_5 t F x h₀ h₁).trans (add_le_add le_rfl

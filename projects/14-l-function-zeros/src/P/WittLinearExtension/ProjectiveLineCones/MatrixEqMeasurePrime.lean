@@ -3,7 +3,7 @@ public import P.WittLinearExtension.ProjectiveLineCones.MvPolynomialEqAeval
 public import P.WittLinearExtension.ProjectiveLineCones.ToNNRealGt
 public import P.WittLinearExtension.TeichmullerFibres.AddIdentity
 public import P.ResidueGeometry.FiltrationSystems.MeasurePrimeLeMatrix
-public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.LowLam
+public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.SpanGenerator2
 public import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.Matrix
 public import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.FixFlat
 public import P.LogMeasureWeights.ConePointAverages.YMemSubfield

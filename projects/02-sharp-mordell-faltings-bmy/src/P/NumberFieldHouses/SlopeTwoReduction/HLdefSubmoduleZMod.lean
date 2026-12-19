@@ -78,7 +78,7 @@ theorem hLdefSubmoduleZMod : FactorialOrderCondition_2 := by
   intro hR hT hL hP F _ _ x θ a b r f S m y hB hf hS
   obtain ⟨π, A, n, E, L, hπ, hn, hE, hL0Impl, hLdef, hA0Impl, hrel, hMulBound_43, toNNRealInProof, isUnitEqMul, sAImpl, linearMapFstAdd, submoduleZMod_11, submoduleZMod, fn, specInProof, hordImpl⟩ :=
     zModIdentity_25 hR hT hL hP hB hf hS
-  obtain ⟨hAlgebraMapNeZero, hValueNeZero_41, hPosLog_2, hFieldIdentity_13, hsum⟩ := addNeHeightOneSpectrum hB f.fieldIdentity
+  obtain ⟨argumentInProof_405, hValueNeZero_41, hPosLog_2, hFieldIdentity_13, hsum⟩ := addNeHeightOneSpectrum hB f.fieldIdentity
   have hθ := valueNonneg_50 hB
   have hw : f.expBound = ![7 * f.e, 14 * f.k + 20, 21 * f.k + 20, 7, 7] := by
     rcases f with f | f
@@ -119,7 +119,7 @@ theorem hLdefSubmoduleZMod : FactorialOrderCondition_2 := by
   · intro s
     rw [hform]
     fin_cases s
-    · exact ⟨hAlgebraMapNeZero, by simpa [FrameTopSideSideData.inlInProof_13] using hPosLog_2⟩
+    · exact ⟨argumentInProof_405, by simpa [FrameTopSideSideData.inlInProof_13] using hPosLog_2⟩
     · exact ⟨hValueNeZero_41, by simpa [FrameTopSideSideData.inlInProof_13] using hFieldIdentity_13⟩
     · exact ⟨hL0Impl, by simpa [FrameTopSideSideData.inlInProof_13] using linearMapFstAdd⟩
     · refine ⟨pow_ne_zero _ hπ, ?_⟩

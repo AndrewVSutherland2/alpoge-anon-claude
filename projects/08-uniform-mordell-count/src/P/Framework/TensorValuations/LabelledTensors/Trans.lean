@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.TensorValuations.LabelledTensors.ComapSubmodule
+public import P.Framework.TensorValuations.LabelledTensors.Comap
 public import P.Framework.TensorValuations.LabelledTensors.ProdCoeSortLoc
 
 @[expose] public section

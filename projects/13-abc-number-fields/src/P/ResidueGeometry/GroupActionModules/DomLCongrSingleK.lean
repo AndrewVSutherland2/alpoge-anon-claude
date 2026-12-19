@@ -27,7 +27,7 @@ theorem subgroupZMod.mulIdentity_106 (g g' : stableGLModPow p m) (v : VectorModP
 
 theorem SubringSubmoduleSubfieldCondition.mul {g' : stableGLModPow p m} {k'' : ℕ →₀ ℤ} (h : SubringSubmoduleSubfieldCondition g k' k'') (h' : SubringSubmoduleSubfieldCondition g' k k') : SubringSubmoduleSubfieldCondition (g * g') k k'' :=
   fun c => by rw [← h c, ← h' c, valuationStrictBound, valuationStrictBound, valuationStrictBound, ← Submodule.map_comp]; rfl
-theorem leAntisymmLeISupOfLe {N : subringInProof_5 p m} {c : ℤ} (h : N ≤ subringInProof_44 p m k c) : ConstantHAbcStatementCondition k N :=
+theorem leAntisymmLeISupOfLe {N : subringInProof_5 p m} {c : ℤ} (h : N ≤ subringInProof_44 p m k c) : IsHomogeneous k N :=
   le_antisymm (le_iSup_of_le c (le_inf le_rfl h)) (iSup_le fun _ => inf_le_left)
 
 theorem submoduleEqErase_2 (a : ℕ) (u : VectorModPow p m) : (submoduleInProof_42 a u).1 (basisVec a) = basisVec a + u.erase a := by

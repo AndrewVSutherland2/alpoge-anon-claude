@@ -1,5 +1,5 @@
 import P.TranscendenceValuations.SmoothHypersurfaceCharts.Local3
-import P.TranscendenceValuations.SmoothHypersurfaceCharts.StatementEqProofType
+import P.TranscendenceValuations.SmoothHypersurfaceCharts.EqOfSubmatrixEqOneOfSpanLe
 set_option autoImplicit false
 
 namespace ProjectiveVarieties.K
@@ -38,7 +38,7 @@ theorem singleIdentityFderiv : LocalImpl → SubmoduleBddAboveCondition → Fini
   refine ⟨b', fun T a H s S l z => ?_, fun m x _ => ?_⟩
   swap
   · rw [aevalLeTotalDegree_2, aevalLeTotalDegree_2, mul_neg, ← finiteDimensionalAdjoin]
-    exact congrArg _ (finsum_congr fun q => congrArg (fun y => Real.log (⨆ I, A.v q.1 (arithmeticActionImpl (g q.1) y I))) (funext fun I => h1 q (x I)))
+    exact congrArg _ (finsum_congr fun q => congrArg (fun y => Real.log (⨆ I, A.v q.1 (tensorPowerMulVec (g q.1) y I))) (funext fun I => h1 q (x I)))
   obtain ⟨δ, ⟨B, d1⟩, d2, d3⟩ := dl E' L ι A' _ b'
   let W : Submodule E' (ι → E') := Submodule.pi Tᶜ fun _ => ⊥
   have w : ∀ {s} (S : Matrix ι (Fin s) E'), span E' (range Sᵀ) ≤ W ↔ ∀ i ∉ T, S i = 0 := fun S =>
@@ -63,7 +63,7 @@ theorem singleIdentityFderiv : LocalImpl → SubmoduleBddAboveCondition → Fini
     exact ⟨this.1, fun q => m.ge.trans (map_mono (by_contra fun u => by linarith [this.2 u]))⟩
   have fx : ∀ i j, ∃ y, algebraMap E E' y = S' i j := fun i j => (IsGalois.mem_range_algebraMap_iff_fixed _).2 fun τ => by
     have o' : (S'.map τ).submatrix f id = 1 := by rw [submatrix_map, o, Matrix.map_one _ (map_zero τ) (map_one τ)]
-    refine congrFun (congrFun (statement_eq_proof_type o o' ((k _ (linearIndependentAdjoin o') fun i n => funext fun j => (congrArg τ (congrFun (z' i n) j)).trans (map_zero τ)).2 (congrArg (- · - _) ?_))) i) j
+    refine congrFun (congrFun (eq_of_submatrix_eq_one_of_span_le o o' ((k _ (linearIndependentAdjoin o') fun i n => funext fun j => (congrArg τ (congrFun (z' i n) j)).trans (map_zero τ)).2 (congrArg (- · - _) ?_))) i) j
     exact finsum_comp_equiv ((Equiv.refl A.P).prodCongr (Equiv.mulRight τ)) (f := fun q => Real.log (idealEqLog (A.v q.1) (g q.1 * S'.map (A'.e q))))
   choose S₀ e₀ using fx
   have i := (algebraMap E E').injective

@@ -259,7 +259,7 @@ theorem monicEqMvPolynomial_2 (hT : KroneckerSymmetricSeparationData) {K L : Typ
     obtain ⟨ha0, -, -⟩ := ha _ hgSImpl
     set g := red γ
     set f : ℍ → ℂ := fun z => Ξ (a g) z - ιM (hyInProof_2 i (b g))
-    have rEqZero : f (γ • τ₀ i) = 0 := by
+    have argumentInProof_438 : f (γ • τ₀ i) = 0 := by
       show Ξ (a g) (γ • τ₀ i) - ιM (hyInProof_2 i (b g)) = 0
       rw [hPowEqMatrix, sub_eq_zero, submoduleMatrix_218 i _ (hb0Impl g hgSImpl)]
     obtain ⟨C₁, δ₁, hδ₁, hC₁⟩ :=
@@ -273,7 +273,7 @@ theorem monicEqMvPolynomial_2 (hT : KroneckerSymmetricSeparationData) {K L : Typ
     have hz₁ : dist z (γ • τ₀ i) < δ₁ := lt_of_le_of_lt hz (hε.trans_le (min_le_left _ _))
     have hz₂ : dist z (γ • τ₀ i) < δ₂ := lt_of_le_of_lt hz (hε.trans_le (min_le_right _ _))
     have hfz : ‖f z‖ ≤ max C₁ 0 * ε :=
-      calc ‖f z‖ = ‖f z - f (γ • τ₀ i)‖ := by rw [rEqZero, sub_zero]
+      calc ‖f z‖ = ‖f z - f (γ • τ₀ i)‖ := by rw [argumentInProof_438, sub_zero]
         _ ≤ C₁ * dist z (γ • τ₀ i) := hC₁ z hz₁
         _ ≤ max C₁ 0 * dist z (γ • τ₀ i) := mul_le_mul_of_nonneg_right (le_max_left _ _) hd0Impl
         _ ≤ max C₁ 0 * ε := mul_le_mul_of_nonneg_left hz (le_max_right _ _)

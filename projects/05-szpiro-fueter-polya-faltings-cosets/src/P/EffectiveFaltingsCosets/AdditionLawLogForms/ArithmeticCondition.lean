@@ -66,7 +66,7 @@ theorem arithmeticCondition_127 : ArithmeticCondition_23 := by
   classical
   obtain ⟨OnePointCenterInvariantCondition, _, _, _, _, Y, hY, hRangeIffAeval⟩ := hCardIdentity_4.2.2.2
   have hHIdentityIdentity_2 : S.addSubgroupPoint Y = S₀ := hIdentity_9 S hRangeIffAeval
-  have ecInProof_3 : S.StepSubmoduleSystemCondition Y Y := AC S OnePointCenterInvariantCondition OnePointCenterInvariantCondition Y Y hY (by
+  have ecInProof_3 : S.SatisfiesLogFormRelations Y Y := AC S OnePointCenterInvariantCondition OnePointCenterInvariantCondition Y Y hY (by
     rw [hHIdentityIdentity_2, ← hRangeIffAeval]
     exact (S.supportMatrixIffSpecialises Y Y).2 fun q d _ h => h)
   obtain ⟨K₀, _, _, _, _, Z, hZImpl, hMkSubMk_7⟩ := hG₀.2.2.2
@@ -141,7 +141,7 @@ theorem arithmeticCondition_127 : ArithmeticCondition_23 := by
       S.const K₀ (n • g₀) - S.const K₀ hSAInProof := by
     rw [depInProof_147, map_sub, map_nsmul, hLocEqZ, map_nsmul (S.const K₀), smul_add]
     abel
-  have hAbsNormIdentity : S.StepSubmoduleSystemCondition Y (Φ - n • Z) := by
+  have hAbsNormIdentity : S.SatisfiesLogFormRelations Y (Φ - n • Z) := by
     rw [hSubEqHomogeneous, iffLam S]
     intro D
     have h1 := (iffLam S).1 (filterEqMvPolynomial S hTorsionPoints_2 σ) D

@@ -31,13 +31,13 @@ theorem subgroupInlInrMem (H : LstSubgroupCondition) {Γ : Subgroup (submoduleAd
 theorem inlInrSubgroup (H : LstSubgroupCondition) {Γ : Subgroup (submoduleAddSubmonoid g)} {N : ℕ} (inlInr_2 : 0 < N) (hN : ∀ γ : submoduleAddSubmonoid g, CoreCondition N γ.1 1 → γ ∈ Γ) :
     BaseVarCondition (hat H Γ r) :=
   ⟨fun _ h => h.1, N, inlInr_2, fun γ p h => subgroupInlInrMem H hN p fun i j => by rw [← coeffMembershipEqOne (r := r)]; exact h _ _⟩
-theorem subgroupLeAdd (H : LstSubgroupCondition) (submoduleInProof_8 : OffMonoBaseVarTData g (n + 1) M 𝒯) {Γ : Subgroup (submoduleAddSubmonoid g)} {N : ℕ}
+theorem subgroupLeAdd (H : LstSubgroupCondition) (argumentInProof_510 : OffMonoBaseVarTData g (n + 1) M 𝒯) {Γ : Subgroup (submoduleAddSubmonoid g)} {N : ℕ}
     (hN : ∀ γ : submoduleAddSubmonoid g, CoreCondition N γ.1 1 → γ ∈ Γ) (natDegreeBound : N ∣ M) : subgroupInProof_5 g (n + 1) M ≤ hat H Γ (n + 1) := fun δ h =>
-  subgroupInlInrMem H hN ((submoduleInProof_8.mem δ).1 h).1 (colIdentityMemValuationSubring.coreCondition (natDegreeBound.mul_left 2)
-    ((submoduleInProof_8.idealIdentity_2 δ h).1.resolve_right fun a => n.succ_ne_zero a.1))
+  subgroupInlInrMem H hN ((argumentInProof_510.mem δ).1 h).1 (colIdentityMemValuationSubring.coreCondition (natDegreeBound.mul_left 2)
+    ((argumentInProof_510.idealIdentity_2 δ h).1.resolve_right fun a => n.succ_ne_zero a.1))
 
 def evalEqZero_11 (T : Pt (g + (n + 1))) : Fin g → ℂ := fun i => T (Fin.castAdd _ i) (Fin.natAdd g 0)
-theorem reindexApplySubmatrixApplyGt (τ : Pt g) (V : subringInProof_9 g (n + 1) ℝ) (s : Pt (n + 1)) : evalEqZero_11 (mvPolynomialEqAeval τ V s) = mapsToIdentity τ fun i => V i 0 := by
+theorem reindexApplySubmatrixApplyGt (τ : Pt g) (V : subringInProof_9 g (n + 1) ℝ) (s : Pt (n + 1)) : evalEqZero_11 (mvPolynomialEqAeval τ V s) = fromRealCoords τ fun i => V i 0 := by
   funext i
   simp only [evalEqZero_11, mvPolynomialEqAeval, reindex_apply, submatrix_apply, finSumFinEquiv_symm_apply_castAdd,
     finSumFinEquiv_symm_apply_natAdd, fromBlocks_apply₁₂]
@@ -134,15 +134,15 @@ theorem oneIdentity_389 (S : Pt r) : charPIsLocalRing (evalGtIdentity none) S = 
   rw [show evalGtIdentity none = (0 : subalgebraInProof_3 r ℚ) by ext i j; simp [evalGtIdentity, inlIdentity], oneIdentity_173]
 theorem singleIsSymm_2 (t : ℂ) : (t • single 0 0 1 : Pt (n + 1)).IsSymm :=
   Matrix.IsSymm.smul (by rw [Matrix.IsSymm, transpose_single]) t
-theorem inrFIffIdentity_3 (generalPositionGt : SurjectiveDenSubgroupCondition) {p : aevalIdentityFromCols g n} (h : p ∈ aevalIdentity_23 g n) : ∃ v, p.2.1 = mapsToIdentity p.1 v ∧
+theorem inrFIffIdentity_3 (generalPositionGt : SurjectiveDenSubgroupCondition) {p : JacobiAmbient g n} (h : p ∈ jacobiDomain g n) : ∃ v, p.2.1 = fromRealCoords p.1 v ∧
     mvPolynomialPolynomial_3 p = mvPolynomialEqAeval p.1 (comapIffValuation n v) (logLeNatAbs p.2.2 + inrFIff p.1 v • single 0 0 1) ∧ (logLeNatAbs p.2.2 + inrFIff p.1 v • single 0 0 1).IsSymm := by
   obtain ⟨τ, z, y⟩ := p
   obtain ⟨v, rfl⟩ := ((generalPositionGt g).1 τ h.1).1 z
   exact ⟨v, rfl, inrFIffIdentity τ v y, (isSymm_diagonal _).add (singleIsSymm_2 _)⟩
-theorem singleInProof_15 (H : LstSubgroupCondition) (generalPositionGt : SurjectiveDenSubgroupCondition) {p : aevalIdentityFromCols g n} (h : p ∈ aevalIdentity_23 g n) : mvPolynomialPolynomial_3 p ∈ detEqUniv g (n + 1) ∧ rankLeMinpoly (mvPolynomialPolynomial_3 p) = p.1 := by
+theorem singleInProof_15 (H : LstSubgroupCondition) (generalPositionGt : SurjectiveDenSubgroupCondition) {p : JacobiAmbient g n} (h : p ∈ jacobiDomain g n) : mvPolynomialPolynomial_3 p ∈ upperLeftSiegelDomain g (n + 1) ∧ rankLeMinpoly (mvPolynomialPolynomial_3 p) = p.1 := by
   obtain ⟨v, -, e, s⟩ := inrFIffIdentity_3 generalPositionGt h
   rw [e]; exact ⟨H.zModIff h.1 _ s, H.subIsSymmEq h.1 _ s⟩
-theorem spanBoundIdentity_7 (H : LstSubgroupCondition) (b1Impl : B1Impl) (generalPositionGt : SurjectiveDenSubgroupCondition) {p : aevalIdentityFromCols g n} (h : p ∈ aevalIdentity_23 g n) (x : toLexInProof g M) (j : Fin n) :
+theorem spanBoundIdentity_7 (H : LstSubgroupCondition) (b1Impl : B1Impl) (generalPositionGt : SurjectiveDenSubgroupCondition) {p : JacobiAmbient g n} (h : p ∈ jacobiDomain g n) (x : toLexInProof g M) (j : Fin n) :
     co M (mvPolynomialPolynomial_3 p) (succLeRfl j, x) = spanBound M p.1 x * p.2.2 j := by
   obtain ⟨v, -, e, s⟩ := inrFIffIdentity_3 generalPositionGt h
   have t0 := H.zModIff h.1 (0 : subringInProof_9 g (n + 1) ℝ) isSymm_zero
@@ -157,7 +157,7 @@ theorem spanBoundIdentity_7 (H : LstSubgroupCondition) (b1Impl : B1Impl) (genera
   refine Eq.trans (congrArg exp ?_) (exp_log (h.2 j))
   have : (Real.pi : ℂ) ≠ 0 := ofReal_ne_zero.2 Real.pi_ne_zero
   field_simp
-theorem inrFIffSingleEq (H : LstSubgroupCondition) (generalPositionGt : SurjectiveDenSubgroupCondition) (f : Pt g → (Fin g → ℂ) → ℂ) {p : aevalIdentityFromCols g n} (h : p ∈ aevalIdentity_23 g n) :
+theorem inrFIffSingleEq (H : LstSubgroupCondition) (generalPositionGt : SurjectiveDenSubgroupCondition) (f : Pt g → (Fin g → ℂ) → ℂ) {p : JacobiAmbient g n} (h : p ∈ jacobiDomain g n) :
     finiteTypeEqSpec m f (mvPolynomialPolynomial_3 p) = f p.1 p.2.1 := by
   obtain ⟨v, a, e, s⟩ := inrFIffIdentity_3 generalPositionGt h
   have w : (logLeNatAbs p.2.2 + inrFIff p.1 v • single 0 0 1 : Pt (n + 1)) 0 0 = inrFIff p.1 v := by simp [logLeNatAbs]
@@ -174,9 +174,9 @@ theorem sEqSingle {S : Pt (n + 1)} (h : S ∈ submoduleMatrix_6 ℂ (subInProof_
   split_ifs <;> simp
 
 theorem closedIdentity_7 (H : LstSubgroupCondition) (st : SubgroupOverCondition) (sizeInProof : LieIntegralBoundCondition) (b1Impl : B1Impl) (subringInProof_18 : ValuationConditionDifferentiableOn) (fderivGt : SubringMonomialIsOfFinAdCondition) (generalPositionGt : SurjectiveDenSubgroupCondition) (G : ValuationCondition g M c 𝒯)
-    (submoduleInProof_8 : OffMonoBaseVarTData g (n + 1) M 𝒯) (D : distLeAdd g (n + 1) M (subInProof_14 n)) {Γ : Subgroup (submoduleAddSubmonoid g)} {N : ℕ} (inlInr_2 : 0 < N)
-    (hN : ∀ γ : submoduleAddSubmonoid g, CoreCondition N γ.1 1 → γ ∈ Γ) (natDegreeBound : N ∣ M) {Φ : aevalIdentityFromCols g n → ℂ} (h : Φ ∈ fromRowsInProof Γ n) :
-    F.ClosedImpl (aevalIdentity_23 g n) (F.isHomogeneousIdentity fun p => D.θ (mvPolynomialPolynomial_3 p)) {p ∈ aevalIdentity_23 g n | Φ p = 0} := by
+    (argumentInProof_510 : OffMonoBaseVarTData g (n + 1) M 𝒯) (D : distLeAdd g (n + 1) M (subInProof_14 n)) {Γ : Subgroup (submoduleAddSubmonoid g)} {N : ℕ} (inlInr_2 : 0 < N)
+    (hN : ∀ γ : submoduleAddSubmonoid g, CoreCondition N γ.1 1 → γ ∈ Γ) (natDegreeBound : N ∣ M) {Φ : JacobiAmbient g n → ℂ} (h : Φ ∈ fromRowsInProof Γ n) :
+    F.ClosedImpl (jacobiDomain g n) (F.isHomogeneousIdentity fun p => D.θ (mvPolynomialPolynomial_3 p)) {p ∈ jacobiDomain g n | Φ p = 0} := by
   obtain ⟨k, m, s, f, hf, rfl⟩ := h
   obtain ⟨A, hA⟩ : ∃ A, ∀ α ∈ s, ∀ j, α j ≤ A := ⟨∑ α ∈ s, ∑ j, α j, fun α a j =>
     (Finset.single_le_sum (fun _ _ => Nat.zero_le _) (Finset.mem_univ j)).trans
@@ -189,7 +189,7 @@ theorem closedIdentity_7 (H : LstSubgroupCondition) (st : SubgroupOverCondition)
     refine ⟨∑ α ∈ s, finiteTypeEqSpec m (f α) * ∏ j, (fun T => co M T (succLeRfl j, x)) ^ α j * (fun T => co M T (none, x)) ^ (A - α j),
       fun T => by simp, Submodule.sum_mem _ fun α a => ?_⟩
     have := (valuationSubringInProof_44 H G (inlInrSubgroup H inlInr_2 hN) (singleInProof_45 H generalPositionGt (hf α a))).mul (valuationSubringInProof_5.inlMemInr Finset.univ fun j =>
-      ((valuationSubringGt H b1Impl G submoduleInProof_8 (succLeRfl j, x)).pow (α j)).mul ((valuationSubringGt H b1Impl G submoduleInProof_8 (none, x)).pow (A - α j)))
+      ((valuationSubringGt H b1Impl G argumentInProof_510 (succLeRfl j, x)).pow (α j)).mul ((valuationSubringGt H b1Impl G argumentInProof_510 (none, x)).pow (A - α j)))
     rw [show ∑ j, (α j * 1 + (A - α j) * 1) = n * A by simp [hA α a]] at this
     exact this.submoduleSubmodule trivial
   have sc : ∀ (t : ℂ) (α : Fin n → ℕ), α ∈ s → ∀ (y : Fin n → ℂ) (u : ℂ),
@@ -197,30 +197,30 @@ theorem closedIdentity_7 (H : LstSubgroupCondition) (st : SubgroupOverCondition)
     rw [mul_comm n, pow_mul, ← Fin.prod_const, ← Finset.prod_mul_distrib]
     refine Finset.prod_congr rfl fun j _ => ?_
     rw [mul_pow, mul_pow, mul_mul_mul_comm, ← pow_add, Nat.add_sub_cancel' (hA α a j)]
-  have c1 := closedIdentity_2 b1Impl subringInProof_18 G submoduleInProof_8 (powMemSubmodule_4 univGt_2 (d := 0) w e) fun T t T' t' u hu => by
-    obtain ⟨y, hy⟩ := (submoduleInProof_8.off T' t').2 none
-    obtain ⟨δ, a, rfl⟩ := submoduleInProof_8.sep T t T' t' ⟨u, fun z => hy (by rw [hu, z, zero_smul]; rfl), hu⟩
+  have c1 := closedIdentity_2 b1Impl subringInProof_18 G argumentInProof_510 (powMemSubmodule_4 univGt_2 (d := 0) w e) fun T t T' t' u hu => by
+    obtain ⟨y, hy⟩ := (argumentInProof_510.off T' t').2 none
+    obtain ⟨δ, a, rfl⟩ := argumentInProof_510.sep T t T' t' ⟨u, fun z => hy (by rw [hu, z, zero_smul]; rfl), hu⟩
     have k1Impl : Ψ (arithmeticActionImpl δ.1 T) = (den δ.1 T).det ^ k * u ^ (n * A) * Ψ T := by
       rw [hMeanEqIdentity, hMeanEqIdentity, Finset.mul_sum]
       refine Finset.sum_congr rfl fun α b => ?_
       simp only [hu, Pi.smul_apply, smul_eq_mul]
-      rw [sc u α b, (singleInProof_45 H generalPositionGt (hf α b)).inv δ (subgroupLeAdd H submoduleInProof_8 hN natDegreeBound a) T t]; ring
+      rw [sc u α b, (singleInProof_45 H generalPositionGt (hf α b)).inv δ (subgroupLeAdd H argumentInProof_510 hN natDegreeBound a) T t]; ring
     rw [Pi.pow_apply, Pi.pow_apply, k1Impl, mul_pow, mul_pow, ← pow_mul, mul_comm k, pow_mul,
-      ← mvPolynomialAddBound δ ((submoduleInProof_8.mem δ).1 a).1 ((submoduleInProof_8.mem δ).1 a).2 T t u hu]
+      ← mvPolynomialAddBound δ ((argumentInProof_510.mem δ).1 a).1 ((argumentInProof_510.mem δ).1 a).2 T t u hu]
     ring
-  have q := ((fderivGt g _ M c 𝒯 G _ D).2.1 ⊤).2.1 {T ∈ detEqUniv g (n + 1) | (Ψ ^ e) T = 0}
+  have q := ((fderivGt g _ M c 𝒯 G _ D).2.1 ⊤).2.1 {T ∈ upperLeftSiegelDomain g (n + 1) | (Ψ ^ e) T = 0}
   rw [Subfield.coe_top] at q
   have c2 := transitionMapImpl (σ := mvPolynomialPolynomial_3) (fun p h => (singleInProof_15 H generalPositionGt h).1) (q.2 ⟨c1, fun T t => by
     rw [(((sizeInProof g _).2.2 T t.1).2.2.2.2.2 _ D.symm).2.2.2]
     rintro _ ⟨S, hS, rfl⟩
     obtain ⟨u, rfl⟩ := sEqSingle hS
-    have k1Impl : Ψ (T + distBound_6 g (u • single 0 0 1)) =
+    have k1Impl : Ψ (T + lowerRightBlock g (u • single 0 0 1)) =
         charPIsLocalRing (r := n + 1) ((m : ℚ) • single 0 0 1) (u • single 0 0 1) * Ψ T := by
-      have a : ∀ j, co M (T + distBound_6 g (u • single 0 0 1)) (succLeRfl j, x) = co M T (succLeRfl j, x) := fun j => by
-        rw [(valuationSubringGt H b1Impl G submoduleInProof_8 (succLeRfl j, x)).idx T t.1 _ (singleIsSymm_2 u), succIdentity_19]
+      have a : ∀ j, co M (T + lowerRightBlock g (u • single 0 0 1)) (succLeRfl j, x) = co M T (succLeRfl j, x) := fun j => by
+        rw [(valuationSubringGt H b1Impl G argumentInProof_510 (succLeRfl j, x)).idx T t.1 _ (singleIsSymm_2 u), succIdentity_19]
         simp [ex, (Fin.succ_ne_zero j).symm]
-      have b : co M (T + distBound_6 g (u • single 0 0 1)) (none, x) = co M T (none, x) := by
-        rw [(valuationSubringGt H b1Impl G submoduleInProof_8 (none, x)).idx T t.1 _ (singleIsSymm_2 u), oneIdentity_389, one_mul]
+      have b : co M (T + lowerRightBlock g (u • single 0 0 1)) (none, x) = co M T (none, x) := by
+        rw [(valuationSubringGt H b1Impl G argumentInProof_510 (none, x)).idx T t.1 _ (singleIsSymm_2 u), oneIdentity_389, one_mul]
       rw [hMeanEqIdentity, hMeanEqIdentity, Finset.mul_sum]
       refine Finset.sum_congr rfl fun α y => ?_
       simp only [a, b]
@@ -228,7 +228,7 @@ theorem closedIdentity_7 (H : LstSubgroupCondition) (st : SubgroupOverCondition)
     refine ⟨(H.arithmeticActionIdentity_3 t.1 (singleIsSymm_2 u)).1, ?_⟩
     rw [Pi.pow_apply, k1Impl, mul_pow]
     exact mul_eq_zero_of_right _ t.2⟩)
-  have ev : ∀ p ∈ aevalIdentity_23 g n, Ψ (mvPolynomialPolynomial_3 p) = spanBound M p.1 x ^ (n * A) * ∑ α ∈ s, f α p.1 p.2.1 * ∏ j, p.2.2 j ^ α j :=
+  have ev : ∀ p ∈ jacobiDomain g n, Ψ (mvPolynomialPolynomial_3 p) = spanBound M p.1 x ^ (n * A) * ∑ α ∈ s, f α p.1 p.2.1 * ∏ j, p.2.2 j ^ α j :=
     fun p h => by
       rw [hMeanEqIdentity, Finset.mul_sum]
       refine Finset.sum_congr rfl fun α a => ?_

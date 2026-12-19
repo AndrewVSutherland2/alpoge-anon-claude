@@ -1,4 +1,4 @@
-import P.FaltingsHeightBounds.SemiabelianReduction.AbcAndLogarithmicRadicalBound
+import P.FaltingsHeightBounds.SemiabelianReduction.IntegralClosureAdjoin
 
 noncomputable section
 
@@ -14,8 +14,8 @@ omit [Fact p.Prime] in
 theorem charPInProof_4 : CharP (ValuationSubringIdealCondition_2 k) p :=
   charP_of_injective_algebraMap (algebraMap k (ValuationSubringIdealCondition_2 k)).injective p
 
-theorem xMemAbcAndLogarithmicRadicalBound (u : ValuationSubringIdealCondition_2 k) {x : ValuationSubringIdealCondition_2 k} (hx : IsAlgebraic k x) :
-    x ∈ abc_and_logarithmicRadicalBound u :=
+theorem xMemIntegralClosureAdjoin (u : ValuationSubringIdealCondition_2 k) {x : ValuationSubringIdealCondition_2 k} (hx : IsAlgebraic k x) :
+    x ∈ integralClosureAdjoin u :=
   hx.isIntegral.tower_top
 
 theorem xIdentity_137 {s : Set (ValuationSubringIdealCondition_2 k)} (σ : subgroupInProof_28 s) {x : ValuationSubringIdealCondition_2 k}
@@ -25,11 +25,11 @@ theorem xIdentity_137 {s : Set (ValuationSubringIdealCondition_2 k)} (σ : subgr
   have := (mem_fixingSubgroup_iff _).mp h x (Or.inr hx)
   rwa [AlgEquiv.smul_def] at this
 
-theorem finrankLeNcard (coeffEqSupport : FlatIntermediateFieldCondition) (contDiffAtIdentity : CorollariesCondition_43) {s : Set (ValuationSubringIdealCondition_2 k)}
+theorem finrankLeNcard (argumentInProof_455 : FlatIntermediateFieldCondition) (contDiffAtIdentity : CorollariesCondition_43) {s : Set (ValuationSubringIdealCondition_2 k)}
     (v : Finset (ValuationSubringIdealCondition_2 k))
-    (hvImpl : ∀ y ∈ abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k), ∀ y' ∈ abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k)⁻¹,
-      (∀ σ ∈ subgroupInProof_28 s, σ (y - y') = y - y') → ∃ i : ℕ, ∃ a ∈ abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k),
-        ∃ a' ∈ abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k)⁻¹, (∀ σ ∈ subgroupInProof_28 s, σ a = a) ∧
+    (hvImpl : ∀ y ∈ integralClosureAdjoin (existsArithmeticAbelianHeights k), ∀ y' ∈ integralClosureAdjoin (existsArithmeticAbelianHeights k)⁻¹,
+      (∀ σ ∈ subgroupInProof_28 s, σ (y - y') = y - y') → ∃ i : ℕ, ∃ a ∈ integralClosureAdjoin (existsArithmeticAbelianHeights k),
+        ∃ a' ∈ integralClosureAdjoin (existsArithmeticAbelianHeights k)⁻¹, (∀ σ ∈ subgroupInProof_28 s, σ a = a) ∧
           (y - y') ^ p ^ i - a - a' ∈
             Submodule.span (algebraicClosure k (ValuationSubringIdealCondition_2 k)) (v : Set (ValuationSubringIdealCondition_2 k)))
     {ι : Type} [Fintype ι] [DecidableEq ι]
@@ -68,15 +68,15 @@ theorem finrankLeNcard (coeffEqSupport : FlatIntermediateFieldCondition) (contDi
     rw [sub_pow_char_pow]
     ring
   have hIsAlgebraicEqMemAlgebraicClosure : ∀ j, IsAlgebraic k (g j : ValuationSubringIdealCondition_2 k) := fun j => mem_algebraicClosure_iff.mp (g j).2
-  have hCNotMemAdjoin : c ∈ abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k) :=
-    Subalgebra.sum_mem _ fun j _ => Subalgebra.mul_mem _ (xMemAbcAndLogarithmicRadicalBound _ (hIsAlgebraicEqMemAlgebraicClosure j))
+  have hCNotMemAdjoin : c ∈ integralClosureAdjoin (existsArithmeticAbelianHeights k) :=
+    Subalgebra.sum_mem _ fun j _ => Subalgebra.mul_mem _ (xMemIntegralClosureAdjoin _ (hIsAlgebraicEqMemAlgebraicClosure j))
       (Subalgebra.sub_mem _ (Subalgebra.pow_mem _ (hy j) _) (ha j))
-  have hCBound_2 : c ∈ abc_and_logarithmicRadicalBound (existsArithmeticAbelianHeights k)⁻¹ := by
+  have hCBound_2 : c ∈ integralClosureAdjoin (existsArithmeticAbelianHeights k)⁻¹ := by
     rw [hc']
     exact Subalgebra.sum_mem _ fun j _ => Subalgebra.mul_mem _
-      (xMemAbcAndLogarithmicRadicalBound _ (hIsAlgebraicEqMemAlgebraicClosure j))
+      (xMemIntegralClosureAdjoin _ (hIsAlgebraicEqMemAlgebraicClosure j))
       (Subalgebra.add_mem _ (Subalgebra.pow_mem _ (hy' j) _) (ha' j))
-  have cardInProof_127 := xIdentity_137 (τ j0Impl) (coeffEqSupport k c hCNotMemAdjoin hCBound_2)
+  have cardInProof_127 := xIdentity_137 (τ j0Impl) (argumentInProof_455 k c hCNotMemAdjoin hCBound_2)
   have hstepImpl : ∀ j, (τ j0Impl).1 (y j) = y j + if j0Impl = j then 1 else 0 := by
     intro j
     have h := hAlgebraMapNeMapZero_2 j (τ j0Impl)
@@ -106,7 +106,7 @@ end cardRange
 
 open cardRange in
 theorem cardRange : ArithmeticAbelianHeightsCondition_198 := by
-  intro coeffEqSupport contDiffAtIdentity basInProof k _ p _ _ s hs
+  intro argumentInProof_455 contDiffAtIdentity basInProof k _ p _ _ s hs
   obtain ⟨v, hvImpl⟩ := basInProof k p s hs
   refine ⟨p ^ v.card, fun M _ χ hp hχ => ?_⟩
   classical
@@ -128,7 +128,7 @@ theorem cardRange : ArithmeticAbelianHeightsCondition_198 := by
       (AddMonoidHom.toMultiplicativeRight
         ((Module.Basis.extend ht').coord (e x)).toAddMonoidHom).comp χ.rangeRestrict
     choose τ hτ using fun x : t => χ.rangeRestrict_surjective (Additive.toMul x.1)
-    have key := finrankLeNcard coeffEqSupport contDiffAtIdentity v hvImpl ψ ?_ τ ?_
+    have key := finrankLeNcard argumentInProof_455 contDiffAtIdentity v hvImpl ψ ?_ τ ?_
     · simpa using key
     · intro x
       obtain ⟨⟨s', hs', h1⟩, h2⟩ := hχ

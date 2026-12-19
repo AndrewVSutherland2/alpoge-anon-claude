@@ -2,7 +2,7 @@ import P.DiophantineApplications.DirectionalValuations.PadicAlgClLogLtLog
 
 noncomputable section
 namespace Arithmetic.PadicValuationGraphs
-open Arithmetic.FourTermSeventhPowers Classical
+open Arithmetic.ValuationComplexes Classical
 namespace baseSubalgebra
 
 
@@ -17,7 +17,7 @@ theorem algebraMapNePrimrecSucc {p : ℕ} [Fact p.Prime] {F : Type} [Field F]
     [Algebra (PadicAlgCl p) F] {D : Derivation (PadicAlgCl p) F F} {z : F} {c : PadicAlgCl p}
     (H : submoduleInProof_22 D z c) {a : PadicAlgCl p} (ha : subalgebraInProof c a) (b : PadicAlgCl p) :
     H.u a (z - algebraMap (PadicAlgCl p) F b) ≠ 0 ∧
-      primrecSucc (H.u a (z - algebraMap (PadicAlgCl p) F b)) = if b = a then 1 else 0 := by
+      ord (H.u a (z - algebraMap (PadicAlgCl p) F b)) = if b = a then 1 else 0 := by
   obtain ⟨hplImpl, h1⟩ := H.place a ha
   have hNeInProof : H.u a (z - algebraMap (PadicAlgCl p) F a) ≠ 0 := by
     intro h0
@@ -58,8 +58,8 @@ theorem SubmoduleMvPolynomialCondition.subIff_2 {c σ : K} (h : SubmoduleMvPolyn
 
 theorem NumberFieldCloseLogHeightSetupData.subInProof_8 (hw : NumberFieldCloseLogHeightSetupData A j a ρ o w) (h0 : ρ ≠ 0) {g : F} (hg : g ≠ 0) {r x : ℝ} {n : ℤ} (tendstoGtAtTop : 0 < r)
     (hr : if o then ‖ρ‖ < r else r < ‖ρ‖)
-    (hvImpl : ∀ τ : K, min r ‖ρ‖ < ‖τ‖ → ‖τ‖ < max r ‖ρ‖ → IntegralIdentityLogCondition (A.c j) a τ ∧ logLeNatAbs ((A.H j).v a τ g) = x + n * Real.log ‖τ‖) :
-    logLeNatAbs (w g) = x + n * Real.log ‖ρ‖ ∧ primrecSucc (w g) = if o then -n else n := by
+    (hvImpl : ∀ τ : K, min r ‖ρ‖ < ‖τ‖ → ‖τ‖ < max r ‖ρ‖ → IntegralIdentityLogCondition (A.c j) a τ ∧ logSize ((A.H j).v a τ g) = x + n * Real.log ‖τ‖) :
+    logSize (w g) = x + n * Real.log ‖ρ‖ ∧ ord (w g) = if o then -n else n := by
   obtain ⟨ε, e, hs⟩ := hw g hg
   have p0 : 0 < ‖ρ‖ := norm_pos_iff.2 h0
   have e1 : 1 < Real.exp ε := Real.one_lt_exp_iff.2 e
@@ -68,7 +68,7 @@ theorem NumberFieldCloseLogHeightSetupData.subInProof_8 (hw : NumberFieldCloseLo
     rw [min_eq_left hr.le, max_eq_right hr.le] at hvImpl
     have q0 : 0 < ‖ρ‖ / Real.exp ε := by positivity
     have key : ∀ τ : K, max r (‖ρ‖ / Real.exp ε) < ‖τ‖ → ‖τ‖ < ‖ρ‖ →
-        x + n * Real.log ‖τ‖ = logLeNatAbs (w g) - primrecSucc (w g) * (Real.log ‖ρ‖ - Real.log ‖τ‖) := fun τ t1 t2 => by
+        x + n * Real.log ‖τ‖ = logSize (w g) - ord (w g) * (Real.log ‖ρ‖ - Real.log ‖τ‖) := fun τ t1 t2 => by
       rw [max_lt_iff] at t1
       have l1 := Real.log_lt_log (tendstoGtAtTop.trans t1.1) t2
       have l2Impl := Real.log_lt_log q0 t1.2
@@ -81,12 +81,12 @@ theorem NumberFieldCloseLogHeightSetupData.subInProof_8 (hw : NumberFieldCloseLo
     have k1Impl := key τ t1 t2
     have k2Impl := key τ' (t1.trans t3Impl) univPiFinset
     have expLeNorm := Real.log_lt_log t0 t3Impl
-    have : (primrecSucc (w g) : ℝ) = n := mul_right_cancel₀ (sub_pos.2 expLeNorm).ne' (by linarith)
+    have : (ord (w g) : ℝ) = n := mul_right_cancel₀ (sub_pos.2 expLeNorm).ne' (by linarith)
     exact ⟨by rw [this] at k1Impl; linarith, by simpa using this⟩
   · have hr : ‖ρ‖ < r := by simpa using hr
     rw [min_eq_right hr.le, max_eq_left hr.le] at hvImpl
     have key : ∀ τ : K, ‖ρ‖ < ‖τ‖ → ‖τ‖ < min r (‖ρ‖ * Real.exp ε) →
-        x + n * Real.log ‖τ‖ = logLeNatAbs (w g) - primrecSucc (w g) * (Real.log ‖τ‖ - Real.log ‖ρ‖) := fun τ t1 t2 => by
+        x + n * Real.log ‖τ‖ = logSize (w g) - ord (w g) * (Real.log ‖τ‖ - Real.log ‖ρ‖) := fun τ t1 t2 => by
       rw [lt_min_iff] at t2
       have l1 := Real.log_lt_log p0 t1
       have l2Impl := Real.log_lt_log (p0.trans t1) t2.2
@@ -98,7 +98,7 @@ theorem NumberFieldCloseLogHeightSetupData.subInProof_8 (hw : NumberFieldCloseLo
     have k1Impl := key τ t1 t2
     have k2Impl := key τ' t3Impl (univPiFinset.trans t2)
     have expLeNorm := Real.log_lt_log (p0.trans t3Impl) univPiFinset
-    have : (primrecSucc (w g) : ℝ) = -n := mul_right_cancel₀ (sub_pos.2 expLeNorm).ne' (by linarith)
+    have : (ord (w g) : ℝ) = -n := mul_right_cancel₀ (sub_pos.2 expLeNorm).ne' (by linarith)
     exact ⟨by rw [this] at k1Impl; linarith, by rw [if_pos rfl]; exact_mod_cast this⟩
 end LogCondition_3
 
@@ -149,8 +149,8 @@ theorem finitePlaceEqFinrank {R : Set K} (hR : R.Finite) {y0Impl : ℝ} (h : 0 <
 
 def submoduleInProof_12 {z : F} {c : K} (H : EtaleCoordinates l D z c) (a : K) (g : F) : Prop := ∃ (R : Set K) (S : Set (K × ℤ)), R.Finite ∧
   S.Finite ∧ ∀ x y : ℝ, (∀ r ∈ R, ¬ (x < ‖r‖ ∧ ‖r‖ < y)) → ∃ q ∈ S, q.1 ≠ 0 ∧
-    (x = 0 → subalgebraInProof c a → primrecSucc (H.u a g) = q.2) ∧ ∀ τ, IntegralIdentityLogCondition c a τ → x < ‖τ‖ → ‖τ‖ < y →
-      logLeNatAbs (H.v a τ g) = Real.log ‖q.1‖ + q.2 * Real.log ‖τ‖
+    (x = 0 → subalgebraInProof c a → ord (H.u a g) = q.2) ∧ ∀ τ, IntegralIdentityLogCondition c a τ → x < ‖τ‖ → ‖τ‖ < y →
+      logSize (H.v a τ g) = Real.log ‖q.1‖ + q.2 * Real.log ‖τ‖
 
 theorem finrankEqSubmodule {z : F} {c : K} (H : EtaleCoordinates l D z c) {a ρ : K} (h : IntegralIdentityLogCondition c a ρ) (g : F) (hg : g ≠ 0) : submoduleInProof_12 H a g := by
   have m1 : ∀ t : K, t ≠ 0 → submoduleInProof_12 H a (ι t) := fun t ht => ⟨∅, {(t, 0)}, Set.finite_empty, Set.finite_singleton _,
@@ -239,7 +239,7 @@ theorem existsSubalgebra_5 (A : GenIndexLocRedData l D) (j : A.I) (a : K) (T : S
     by_cases g0Impl : g = 0
     · simp [g0Impl, primrecSuccIdentity_9.1, primrecSuccIdentity_9.2]
     obtain ⟨q, a1, a2, -, a4Impl⟩ := hP g g0Impl ‖ρ‖ ‖σ‖ fun r h => hr r (Set.mem_biUnion (x := g) ⟨hg, g0Impl⟩ (Or.inl h))
-    have hvImpl : ∀ τ : K, ‖ρ‖ < ‖τ‖ → ‖τ‖ < ‖σ‖ → IntegralIdentityLogCondition (A.c j) a τ ∧ logLeNatAbs ((A.H j).v a τ g) =
+    have hvImpl : ∀ τ : K, ‖ρ‖ < ‖τ‖ → ‖τ‖ < ‖σ‖ → IntegralIdentityLogCondition (A.c j) a τ ∧ logSize ((A.H j).v a τ g) =
         Real.log ‖q.1‖ + q.2 * Real.log ‖τ‖ := fun τ t t' =>
       ⟨d'.subIff_2 t (t'.trans_le s1), a4Impl τ (d'.subIff_2 t (t'.trans_le s1)) t t'⟩
     obtain ⟨b1Impl, b2Impl⟩ := s'.subInProof_8 d'.2.1 g0Impl s0 hlt (by rwa [min_eq_right hlt.le, max_eq_left hlt.le])
@@ -259,7 +259,7 @@ theorem existsSubalgebra_5 (A : GenIndexLocRedData l D) (j : A.I) (a : K) (T : S
   have ad : ∀ τ : K, 0 < ‖τ‖ → ‖τ‖ < ‖σ‖ → IntegralIdentityLogCondition (A.c j) a τ := fun τ t t' => ⟨ha, norm_pos_iff.1 t, t'.trans_le s1,
     hi.2.elim (fun e => lt_max_of_lt_right (by simpa [e] using t)) lt_max_of_lt_left⟩
   have fractionRingAlgebraMap : ∀ (f : F) (x : ℝ) (n : ℤ), f ≠ 0 → (∀ τ, IntegralIdentityLogCondition (A.c j) a τ → 0 < ‖τ‖ → ‖τ‖ < ‖σ‖ →
-      logLeNatAbs ((A.H j).v a τ f) = x + n * Real.log ‖τ‖) → logLeNatAbs (w' f) = x + n * Real.log ‖σ‖ ∧ primrecSucc (w' f) = n :=
+      logSize ((A.H j).v a τ f) = x + n * Real.log ‖τ‖) → logSize (w' f) = x + n * Real.log ‖σ‖ ∧ ord (w' f) = n :=
     fun f x n pairIdentity hf => s.subInProof_8 d.2.1 pairIdentity (half_pos s0) (half_lt_self s0) fun τ t t' => by
       rw [max_eq_right (half_lt_self s0).le] at t'
       have t0 := (lt_min (half_pos s0) s0).trans t
@@ -292,14 +292,14 @@ theorem existsSubalgebra_5 (A : GenIndexLocRedData l D) (j : A.I) (a : K) (T : S
       hu.ne (xEqOne_3 (valueNeZero_175 _ pairIdentity) (pl.1 _) e.symm)
   obtain ⟨τ, t2, t3Impl⟩ := xLtNorm p _ _ (half_pos y0Impl) (half_lt_self y0Impl)
   have univPiFinset := (half_pos y0Impl).trans t2
-  have ltOfLeOfNeSubAddCancel := ad τ univPiFinset (t3Impl.trans_le y1Impl)
+  have argumentInProof_482 := ad τ univPiFinset (t3Impl.trans_le y1Impl)
   obtain ⟨e0, e⟩ := hrtImpl q' b2Impl n1.ne'
   have l1 := Real.log_lt_log univPiFinset (t3Impl.trans_le (y2 _ (Or.inr ⟨q', b1Impl, rfl⟩) e0))
   have n2Impl : (0 : ℝ) < q'.2 := by exact_mod_cast n1
   have v1 : (A.H j).v a τ (g / ι t) = 1 := oneIdentity_102 _ (by
-    rw [← map_one ((A.H j).v a τ), eqOrNeMapZeroLt _ pairIdentity one_ne_zero, map_one, primrecSuccIdentity_8.1, b4Impl τ ltOfLeOfNeSubAddCancel univPiFinset t3Impl]; nlinarith)
+    rw [← map_one ((A.H j).v a τ), eqOrNeMapZeroLt _ pairIdentity one_ne_zero, map_one, primrecSuccIdentity_8.1, b4Impl τ argumentInProof_482 univPiFinset t3Impl]; nlinarith)
   rw [map_div₀, div_eq_one_iff_eq (valueNeZero_175 _ t1)] at v1
-  have x1 := a4Impl τ ltOfLeOfNeSubAddCancel univPiFinset (t3Impl.trans_le y1Impl)
+  have x1 := a4Impl τ argumentInProof_482 univPiFinset (t3Impl.trans_le y1Impl)
   rw [v1, (A.H j).norm, n0] at x1
   obtain ⟨d1, d2⟩ := fractionRingAlgebraMap (ι t) (Real.log ‖t‖) 0 t1 fun τ _ _ _ => by simp [(A.H j).norm]
   rw [xEqMultiplicative _ (valueNeZero_175 w' g0Impl), xEqMultiplicative _ (valueNeZero_175 w' t1), c1, c2, d1, d2, n0, x1]

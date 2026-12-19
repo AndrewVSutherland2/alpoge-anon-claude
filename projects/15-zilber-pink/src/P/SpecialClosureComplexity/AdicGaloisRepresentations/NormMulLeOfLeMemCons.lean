@@ -55,7 +55,7 @@ theorem derivationInProof_15 (h : MvPolynomialIsHomogeneousCondition_2 q α.1) (
 theorem xIdentity_58 {X : FlipCondition n ℚ} (h : ∀ l : PrImpl, ‖(canonicalHeights_3 X : FlipCondition n ℚ_[l])‖ ≤ 1) : ∃ A, isAlgebraicIff A = X :=
   ⟨of fun i j => (X i j).num, Matrix.ext fun i j => Rat.coe_int_num_of_den_eq_one (Nat.eq_one_iff_not_exists_prime_dvd.2 fun p a =>
     haveI := Fact.mk a; a.coprime_iff_not_dvd.1 (AdicIndexBounds.NormNatCastEqOneIffPadicTheory.denCoprime ((normLeHouse zero_le_one).1 (h ⟨p, a⟩) i j)))⟩
-theorem matrixEqRowCoordinates {p : ℕ} {w : ℕ → memPts n} {W W' : FlipCondition n ℚ_[l]} (h : expAevalIdentity p w W) (h' : expAevalIdentity p w W') (pp : p.Prime) (p3Impl : 3 < p) (ne : l ≠ p) : W = W' :=
+theorem limit_unique {p : ℕ} {w : ℕ → memPts n} {W W' : FlipCondition n ℚ_[l]} (h : expAevalIdentity p w W) (h' : expAevalIdentity p w W') (pp : p.Prime) (p3Impl : 3 < p) (ne : l ≠ p) : W = W' :=
   eq_of_forall_dist_le fun ε e => by
     obtain ⟨j, hj⟩ := (evalEqZero_8 (l := l) 1 e).exists
     have lv := subgroupInProof_6.subringInProof_30 pp p3Impl fun d : p ∣ l ^ j => ne ((Nat.prime_dvd_prime_iff_eq pp Fact.out).1 (pp.dvd_of_dvd_pow d)).symm

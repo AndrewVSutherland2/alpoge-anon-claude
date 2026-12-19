@@ -84,7 +84,7 @@ theorem subgroupIntegralClosure (H : FinrankSubringCondition k b h) (injectiveId
   have n0 := r.algebraMapNeZero
   have zeroLeInr : ∀ (W : Submodule S L) p, p ∈ comapIffValuation_2 π e W ↔ algebraMap S L (π p) / algebraMap S L (π e) ∈ W := fun W p => by
     rw [div_eq_mul_inv, ← Algebra.smul_def]; rfl
-  have mapDomainEqDegree : ∀ e (I : Ideal _) w, w ∈ Ideal.span {e} * I ⊔ Ideal.span {q} ↔
+  have argumentInProof_483 : ∀ e (I : Ideal _) w, w ∈ Ideal.span {e} * I ⊔ Ideal.span {q} ↔
       ∃ p ∈ I, algebraMap S L (π e) * algebraMap S L (π p) = algebraMap S L (π w) := fun e I w => by
     simp only [← map_mul, r.inj.eq_iff, Submodule.mem_sup, Ideal.mem_span_singleton_mul, Ideal.mem_span_singleton, ← ke]
     exact ⟨by rintro ⟨_, ⟨p, m, rfl⟩, z, z0, rfl⟩; exact ⟨p, m, by rw [map_add, z0, add_zero]⟩, fun ⟨p, m, a⟩ =>
@@ -98,7 +98,7 @@ theorem subgroupIntegralClosure (H : FinrankSubringCondition k b h) (injectiveId
   induction i with
   | zero =>
     refine ⟨le_rfl, (congrArg (subgroupInProof_3 g₀) (Ideal.ext fun w => ?_)).mpr ((subgroupIdeal (g := 0)).mapDomainEqDegree (e := e) (by omega) g1)⟩
-    rw [zeroLeInr, mapDomainEqDegree]
+    rw [zeroLeInr, argumentInProof_483]
     refine Algebra.mem_bot.trans (injectiveIdentity.exists.trans (exists_congr fun p => ?_))
     rw [eq_div_iff n0, mul_comm]
     simp
@@ -113,7 +113,7 @@ theorem subgroupIntegralClosure (H : FinrankSubringCondition k b h) (injectiveId
       (subgroupIdeal.mapDomainEqDegree (e := d * e) (q := q) ((totalDegree_mul _ _).trans (by omega)) (by omega)) (fun y => by
         have k : ∀ w, (∃ s, π d • algebraMap S L s = π e • (algebraMap S L (π y) / algebraMap S L (π e) *
             (algebraMap S L (π w) / algebraMap S L (π e)))) ↔ y * w ∈ Ideal.span {d * e} * ⊤ ⊔ Ideal.span {q} := fun w => by
-          rw [mapDomainEqDegree]
+          rw [argumentInProof_483]
           refine injectiveIdentity.exists.trans (exists_congr fun p => ?_)
           simp only [Algebra.smul_def, map_mul, Submodule.mem_top, true_and]
           rw [← mul_assoc, mul_div_cancel₀ _ n0, mul_div_assoc', eq_div_iff n0, mul_right_comm]
@@ -121,7 +121,7 @@ theorem subgroupIntegralClosure (H : FinrankSubringCondition k b h) (injectiveId
         exact and_congr_right fun _ => ⟨fun a w m => a _ m, fun a x m => (rep x (l m)).elim fun w z => z ▸ a w (z.symm ▸ m)⟩)
       (by omega) (by omega)
     refine ⟨v.trans (u _), subgroupInProof_108 H subgroupIdeal h1 (h1.mapDomainEqDegree (e := e) (q := q) (by omega) (by omega)) (fun y => ?_) (by omega) (by omega)⟩
-    simp only [zeroLeInr, mapDomainEqDegree, map_mul, Submodule.mem_top, true_and]
+    simp only [zeroLeInr, argumentInProof_483, map_mul, Submodule.mem_top, true_and]
     refine ⟨fun a w m => ?_, fun a x m => ?_⟩
     · obtain ⟨p, z⟩ := rep _ (l (a _ m).1)
       refine ⟨p, by rw [z]; exact a _ m, ?_⟩
@@ -183,14 +183,14 @@ theorem fractionRingAlgebraMap [Algebra ℚ A] (pb : PowerBasis A S) {A' : Type}
     refine ⟨by rintro ⟨c, rfl⟩ i; rw [← Algebra.smul_def, map_smul]; exact dvd_mul_right _ _, fun a => ?_⟩
     rw [← pb.basis.sum_repr s]
     exact Finset.dvd_sum fun i _ => by rw [Algebra.smul_def]; exact (map_dvd _ (a i)).mul_right _
-  have residueEqZero : ∀ a s i, ψ (pb.basis.repr (((algebraMap A S).comp (ψ.symm.toRingHom.comp Polynomial.C)) a * s) i) =
+  have argumentInProof_503 : ∀ a s i, ψ (pb.basis.repr (((algebraMap A S).comp (ψ.symm.toRingHom.comp Polynomial.C)) a * s) i) =
       a • ψ (pb.basis.repr s i) := fun a s i => by
     rw [RingHom.comp_apply, ← Algebra.smul_def, map_smul, Polynomial.smul_eq_C_mul]
     simp
   have s0 : ∀ a ≠ 0, ∀ s e, e ∣ algebraMap A S D → e ∣ ((algebraMap A S).comp (ψ.symm.toRingHom.comp Polynomial.C)) a * s → e ∣ s := by
     rintro a a0 s e ⟨e', f⟩ k
     refine (mul_dvd_mul_iff_right (right_ne_zero_of_mul (f ▸ D0Impl))).1 (f ▸ (natDegreeBound _).2 fun i => (smul_eq_zero.1 ?_).resolve_left a0)
-    rw [← Polynomial.smul_modByMonic, ← residueEqZero]
+    rw [← Polynomial.smul_modByMonic, ← argumentInProof_503]
     exact (natDegreeBound _).1 (by rw [f, ← mul_assoc]; exact mul_dvd_mul_right k _) i
   refine ⟨ii, ⟨ne_zero_of_dvd_ne_zero D0Impl d3, (map_ne_zero_iff _ iA).2 d0⟩, fun x a => (du x).1 fun s =>
     IsIntegrallyClosed.isIntegral_iff.1 (Algebra.isIntegral_trace ((isIntegral_trans _ a).mul (it s))),
@@ -204,7 +204,7 @@ theorem fractionRingAlgebraMap [Algebra ℚ A] (pb : PowerBasis A S) {A' : Type}
     refine ⟨c, Function.ne_iff.2 c2, d3.trans ((natDegreeBound _).2 fun j => Polynomial.ext fun n => ?_)⟩
     by_cases l : n < μ
     · rw [map_sum, Finset.sum_apply', map_sum, ← Polynomial.modByMonicHom_apply, map_sum]
-      simp only [residueEqZero, map_smul]
+      simp only [argumentInProof_503, map_smul]
       simpa using congrFun c1 (j, ⟨n, l⟩)
     · exact Polynomial.coeff_eq_zero_of_degree_lt ((Polynomial.degree_modByMonic_lt _ finsuppAntidiagIffDegree).trans_le
         (Polynomial.degree_le_of_natDegree_le (by omega)))

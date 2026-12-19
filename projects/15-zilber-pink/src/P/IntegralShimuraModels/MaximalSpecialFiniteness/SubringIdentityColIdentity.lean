@@ -84,7 +84,7 @@ theorem secEqProd (J₁ n) {α β j} (h : submonoidInProof_6 D D' α β) (J : su
     (K.g.symm_apply_apply γ)).trans k.2)) _ _ (K.pt.symm x).1 (K.pt.symm x').1 ⟨v, a, b⟩
   rwa [Prod.mk.eta, Prod.mk.eta, K.pt.apply_symm_apply, K.pt.apply_symm_apply] at this
 
-theorem ptsSubfieldIff (Y : filterInProof_5) : DomCondition := fun mapDomainEqDegree relIndexNeZero aevalMemSubmodule_2 => by
+theorem ptsSubfieldIff (Y : filterInProof_5) : DomCondition := fun argumentInProof_483 relIndexNeZero aevalMemSubmodule_2 => by
   have tj : ∀ {D D' : Dt} {α β}, submonoidInProof_6 D D' α β → ∃ j, subringMvPowerSeries_5 α j ∧ (D = D' → α ≍ (1 : FlipCondition D.n ℚ) → j = 1) := fun h =>
     h.existsDetNatAbs.elim fun d k => let ⟨j, a, b, c, e, _, f, g⟩ := aevalMemSubmodule_2 _ _ d _ k; ⟨j, ⟨a, b, c, f, g⟩, e⟩
   have J₁ : ∀ D : Dt, subringMvPowerSeries_5 (D := D) (D' := D) 1 1 := fun D => (tj submonoidInProof_18).elim fun j k => k.2 rfl .rfl ▸ k.1
@@ -92,7 +92,7 @@ theorem ptsSubfieldIff (Y : filterInProof_5) : DomCondition := fun mapDomainEqDe
       ∃ (c : MatrixIsOpenConvexIsConnectedData D) (T : subgroupInProof), c.N = complexDimension D.L D.y₀ ∧ T.k = w * (e + 1) ∧ Nonempty ((existsMvPolynomialIdeal c Y relIndexNeZero).SubmoduleParSubalgebraMatrixBindData T) := fun {D D' α β j} h J C M w p d wt e => by
     obtain ⟨⟨c, -⟩, c', -⟩ := And.intro (Y.addBound_2 D) (Y.addBound_2 D')
     obtain ⟨_, θ, -, -, m⟩ := derivationEqTop c Y relIndexNeZero h J C p d wt
-    obtain ⟨T, k⟩ := mapDomainEqDegree (existsMvPolynomialIdeal c Y relIndexNeZero) _ ⟨⟨_, w, _, e, θ, m.toBsImpl, rfl⟩, rNeAlgebraMap c Y relIndexNeZero h J C⟩
+    obtain ⟨T, k⟩ := argumentInProof_483 (existsMvPolynomialIdeal c Y relIndexNeZero) _ ⟨⟨_, w, _, e, θ, m.toBsImpl, rfl⟩, rNeAlgebraMap c Y relIndexNeZero h J C⟩
     have := (Y.mulVecLinArithmeticAction D D' α ⊤ _ h.topEqAlg AutomorphicForms.IntermediateFieldAdjoinCondition.inlEqMvPolynomial).2.2.1
     rw [Submodule.map_top, LinearMap.range_eq_top.2 fun x => ⟨β *ᵥ x, (mulVec_mulVec _ _ _).trans (by rw [h.2.2.2, one_mulVec])⟩,
       show D.minpolyIdentity ⊤ D.y₀ = complexDimension D.L D.y₀ by rw [Dt.minpolyIdentity, show submoduleInProof_2 (⊤ : CoeffConstantZeroCondition D.n) = ⊤ from top_unique fun _ _ => L.yMemSubmodule, top_inf_eq]; rfl] at this

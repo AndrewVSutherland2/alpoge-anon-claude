@@ -28,7 +28,7 @@ theorem castNonnegPosOfDvdOfPos : CountableConditionCardCondition_2 := by
     fun i j hij ρ => mulEqCountable hE hY hM hf ha (hValueNonneg i) (hValueNonneg j)
       (fun h => hij (hinj i j h)) ρ
   have hN1 : (1 : ℝ) ≤ N := by exact_mod_cast hN
-  have differentiableOnEqExp : 0 ≤ Real.log (2 * N) := Real.log_nonneg (by linarith)
+  have argumentInProof_397 : 0 ≤ Real.log (2 * N) := Real.log_nonneg (by linarith)
   by_cases extInProof_19 : 5 ≤ N
   · obtain ⟨w, hIsIntegralIdentity_10, hByIdentity_81, hHbound_11⟩ := powLePowRight_3 N extInProof_19
     obtain ⟨s, hs, hHbound_10⟩ := dualInProof_78 N hN
@@ -41,7 +41,7 @@ theorem castNonnegPosOfDvdOfPos : CountableConditionCardCondition_2 := by
         linarith
       have key : (t : ℝ) * N ^ 2 ≤ (8 * (C : ℝ) * Real.log (2 * N)) * N ^ 2 := by linarith
       have ht := le_of_mul_le_mul_right key (by positivity)
-      have := mul_nonneg hC0Impl differentiableOnEqExp
+      have := mul_nonneg hC0Impl argumentInProof_397
       linarith
     · rintro ⟨i, σ⟩ ⟨j, σ'⟩ hNeInProof
       by_cases hσ : σ = σ'
@@ -62,7 +62,7 @@ theorem castNonnegPosOfDvdOfPos : CountableConditionCardCondition_2 := by
     have hbound := hC N _ _ hN hHbound_3 hHbound_3 hCastRingHomIdentity_5 hCastRingHomIdentity_5 (Fin t) δ ?_
     · rw [Fintype.card_fin] at hbound
       have hsq : (N : ℝ) ^ 2 ≤ 16     := by nlinarith
-      have := mul_le_mul_of_nonneg_right hsq (mul_nonneg hC0Impl differentiableOnEqExp)
+      have := mul_le_mul_of_nonneg_right hsq (mul_nonneg hC0Impl argumentInProof_397)
       linarith
     · intro i j hij
       exact (hHbound_2 i j hij 1).mono  fun τ hτ => by simpa using hτ.1

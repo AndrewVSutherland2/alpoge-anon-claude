@@ -50,17 +50,17 @@ theorem up {d D : ℕ} (hD : d ≤ D) (h : ∀ f, f ∈ I ↔ IsSaturated (Ideal
     obtain ⟨e', heImpl⟩ := (h _).1 (Ideal.span_le.2 (fun g hg => hg.1) he) l
     exact ⟨e' + e, by rwa [pow_add, mul_assoc]⟩
 
-theorem fEqZero_21 (hS : SmoothHypersurfaces.MvPolynomialIsHomogeneousCondition_3) (submoduleInProof_8 : IdealMoveCondition) (g : GL (Fin N) A) {k : Type} [Field k] (φ : A →+* k)
+theorem fEqZero_21 (hS : SmoothHypersurfaces.MvPolynomialIsHomogeneousCondition_3) (argumentInProof_510 : IdealMoveCondition) (g : GL (Fin N) A) {k : Type} [Field k] (φ : A →+* k)
     (h : ∃ P : Ideal (AddSubmonoidSubmoduleCarrier N k), P.IsPrime ∧ (∀ f, f ∈ P ↔ IsSaturated (I.map (map φ)) f) ∧ ∀ f ∈ P, f.IsHomogeneous 1 → f = 0) :
     ∃ P : Ideal (AddSubmonoidSubmoduleCarrier N k), P.IsPrime ∧ (∀ f, f ∈ P ↔ IsSaturated ((move g I).map (map φ)) f) ∧
       ∀ f ∈ P, f.IsHomogeneous 1 → f = 0 := by
   obtain ⟨P, h1, h2, h3⟩ := h
   obtain rfl : P = inrBound (I.map (map φ)) := Ideal.ext h2
-  rw [(submoduleInProof_8 N A I g).2.2.2.2.2.1 k φ]
+  rw [(argumentInProof_510 N A I g).2.2.2.2.2.1 k φ]
   generalize Matrix.GeneralLinearGroup.map φ g = g'
   generalize I.map (map φ) = M at *
   have hm : ∀ f, f ∈ inrBound (move g' M) ↔ SmoothHypersurfaces.subst (g'⁻¹).val f ∈ inrBound M := fun f => by
-    rw [(submoduleInProof_8 N k M g').2.2.2.1, ← (submoduleInProof_8 N k (inrBound M) g').2.1, (BallDifferentiableOnCondition.mulIdentity_305 hS g' f).1]
+    rw [(argumentInProof_510 N k M g').2.2.2.1, ← (argumentInProof_510 N k (inrBound M) g').2.1, (BallDifferentiableOnCondition.mulIdentity_305 hS g' f).1]
   refine ⟨inrBound (move g' M), ⟨fun e => h1.ne_top ?_, fun {f f'} hf => ?_⟩, fun _ => Iff.rfl, fun f hf hh => ?_⟩
   · rw [Ideal.eq_top_iff_one] at e ⊢
     simpa [SmoothHypersurfaces.subst] using (hm 1).1 e

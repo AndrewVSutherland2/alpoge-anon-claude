@@ -13,7 +13,7 @@ open scoped WithZero Polynomial.Bivariate
 
 namespace Arithmetic.CurveReduction
 
-variable {s : BasisBranchData} {φ A : Type} [CommRing A] {G : ℕ → ℕ} (hG : ValuationCondition G) {i b : ℕ}
+variable {s : BasisBranchData} {φ A : Type} [CommRing A] {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b : ℕ}
 include hG
 
 theorem PadicValNatData.LeadingDenominatorCondition.submoduleEqAeval_2 {u : CoreBranchComputableGtBranchData s A} {t : PadicValNatData s φ A} {c : LinesBranchData s φ}
@@ -32,7 +32,7 @@ theorem PadicValNatData.LeadingDenominatorCondition.submoduleEqAeval_2 {u : Core
   have hB₂ : ∀ f η γ, ((t.table f η).τ γ).natDegree ≤ B := fun f η γ =>
     hG.up ((sizeEqNatDegree _).symm.trans_le ((hdegImpl.table f η).trace γ)) (by omega)
   have hD : 1 + (B + B) ≤ G^[i + 5] b := by
-    have h₂ : B + B ≤ G^[i + 2] b := hG.add_memInProof (i := i + 1) le_rfl le_rfl
+    have h₂ : B + B ≤ G^[i + 2] b := hG.add_le_iterate_succ (i := i + 1) le_rfl le_rfl
     have h₃ : B + B + 1 ≤ G^[i + 3] b := hG.succLeCastSucc (i := i + 2) h₂
     exact hG.up (i := i + 3) (by omega) (by omega)
   refine ⟨1 + (B + B), hD, fun p _ f η hη β => ?_⟩

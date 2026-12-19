@@ -45,10 +45,10 @@ def NumberFieldFinrankCondition_5 (g M : ℕ) (C : ℕ → ℕ → ℕ) (κ : �
 def UniformImpl : Prop := ∀ g, PrimesPminLogPminData fun M => ∃ C κ, NumberFieldFinrankCondition_5 g M C κ
 
 def subMembership (g : ℕ) : ℕ := (ack 5 (g + 99)).factorial
-def zilberPinkHeightsIdentity (M : ℕ) : ℕ := ack 5 (M + 999)
-def submoduleInProof (g M δ e : ℕ) : ℕ := iteratedTower (16 * g ^ 4 + 40) (δ + e + zilberPinkHeightsIdentity M)
+def ackermannBound (M : ℕ) : ℕ := ack 5 (M + 999)
+def submoduleInProof (g M δ e : ℕ) : ℕ := iteratedTower (16 * g ^ 4 + 40) (δ + e + ackermannBound M)
 
-def ComputableNumberFieldCondition : Prop := ∀ g M, 0 < M → subMembership g ∣ M → NumberFieldFinrankCondition_5 g M (submoduleInProof g M) (zilberPinkHeightsIdentity M)
+def ComputableNumberFieldCondition : Prop := ∀ g M, 0 < M → subMembership g ∣ M → NumberFieldFinrankCondition_5 g M (submoduleInProof g M) (ackermannBound M)
 
 theorem ComputableNumberFieldCondition.iocLeB (h : ComputableNumberFieldCondition) : UniformImpl := fun g =>
   ⟨subMembership g, Nat.factorial_pos _, fun M h₀ h₁ => ⟨_, _, h g M h₀ h₁⟩⟩

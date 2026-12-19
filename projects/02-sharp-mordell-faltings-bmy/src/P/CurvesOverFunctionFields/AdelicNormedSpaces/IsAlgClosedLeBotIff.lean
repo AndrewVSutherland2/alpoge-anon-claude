@@ -44,13 +44,13 @@ theorem isAlgClosedLeBotIff : TowerConstantsCondition := by
   obtain ⟨c, -, hc⟩ := (Set.infinite_univ (α := k)).exists_notMem_finset
     ((E.support ∪ E₀.support ∪ Φ.K.support).image fun P => P.val f)
   obtain ⟨s, hs⟩ : ∃ s, s = s₀ - c • s' := ⟨_, rfl⟩
-  have hAlgebraMapNeSubNeZero : f - algebraMap k F c ≠ 0 := sub_ne_zero.mpr (hnc c)
+  have argumentInProof_404 : f - algebraMap k F c ≠ 0 := sub_ne_zero.mpr (hnc c)
   have hss : s = s' * (f - algebraMap k F c) := by
     rw [hs, hf, Algebra.smul_def]
     field_simp
   have hs0 : s ≠ 0 := by
     rw [hss]
-    exact mul_ne_zero hFinitePlaceIdentity_2 hAlgebraMapNeSubNeZero
+    exact mul_ne_zero hFinitePlaceIdentity_2 argumentInProof_404
   have hptImpl : ∀ P : PlaceImpl k F, P.valuationIdentity s + E P = 0 ∨
       (P.valuationIdentity s + E P = 1 ∧ E P = 0 ∧ E₀ P = 0 ∧ P.valuationIdentity s' = 0) := by
     intro P
@@ -64,7 +64,7 @@ theorem isAlgClosedLeBotIff : TowerConstantsCondition := by
         rw [hf, div_eq_mul_inv]
         simpa using h
       have hords : P.valuationIdentity s = -E P + P.valuationIdentity (f - algebraMap k F c) := by
-        rw [hss, hL.unfoldVAdd k F P _ _ hFinitePlaceIdentity_2 hAlgebraMapNeSubNeZero, hT]
+        rw [hss, hL.unfoldVAdd k F P _ _ hFinitePlaceIdentity_2 argumentInProof_404, hT]
       by_cases hcvImpl : P.val f = c
       · right
         have hnot : P ∉ E.support ∪ E₀.support ∪ Φ.K.support :=
@@ -74,11 +74,11 @@ theorem isAlgClosedLeBotIff : TowerConstantsCondition := by
         have h1 : 1 ≤ P.valuationIdentity (f - algebraMap k F c) := by
           rcases P.algebraMapInProof_8 hL.ratFunc_2 hfge with h | h
           · rw [hcvImpl] at h
-            exact absurd h hAlgebraMapNeSubNeZero
+            exact absurd h argumentInProof_404
           · rwa [hcvImpl] at h
         have hD1 : Φ.D (f - algebraMap k F c) = 1 := by
           rw [hΦ, map_sub, hD, Derivation.map_algebraMap, sub_zero]
-        have h2 := IccSelfExistsForallNotMemOfForallTheory.valuationIdentityEqOne_6 hL Φ P hAlgebraMapNeSubNeZero hD1 h1 hK
+        have h2 := IccSelfExistsForallNotMemOfForallTheory.valuationIdentityEqOne_6 hL Φ P argumentInProof_404 hD1 h1 hK
         exact ⟨by omega, hE, distInProof_12, by omega⟩
       · left
         have hsplit : f - algebraMap k F c =

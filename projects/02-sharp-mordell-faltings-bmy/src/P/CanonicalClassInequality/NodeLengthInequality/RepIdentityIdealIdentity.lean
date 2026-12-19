@@ -10,7 +10,7 @@ open scoped NNReal Classical Matrix
 
 theorem repIdentityIdealIdentity : ArithmeticAbelianHeightsCondition_28 := by
   intro k hA hC hP hY hH L Ω F _ _ _ _ _ _ t hb hg ρ r E η ξ hE y z n d hz hG hp
-  have aevalEqZero := k.meanInProof hb
+  have argumentInProof_447 := k.meanInProof hb
   have := hb.infiniteInProof
   obtain ⟨b₀⟩ := k.algebraMapIff_4 hb
   have hd := (hG b₀).1.adm
@@ -19,7 +19,7 @@ theorem repIdentityIdealIdentity : ArithmeticAbelianHeightsCondition_28 := by
   obtain ⟨⟨N₀, hN₀⟩, hz0Impl⟩ := hz
   obtain ⟨N, j, hN, hj⟩ := hA L Ω F t hb hg ρ r E η ξ hE N₀
   choose lv hlv using hj.cont
-  obtain ⟨N', h0, h1, h2, -⟩ := submoduleEqDep aevalEqZero (d.biUnion fun i => Finset.univ.image i.g.1 ∪ {i.g.2, i.s, i.φ}) lv N
+  obtain ⟨N', h0, h1, h2, -⟩ := submoduleEqDep argumentInProof_447 (d.biUnion fun i => Finset.univ.image i.g.1 ∪ {i.g.2, i.s, i.φ}) lv N
     (d.biUnion fun i => insert i.c (Finset.univ.image i.e))
   have fix : ∀ γ : Ω ≃ₐ[N'.1] Ω, ∀ i ∈ d, ExplicitConstantsFormCarrier.valuationStrictBound (j (finitePlaceLeInfinitePlace h0 γ)) i = i := fun γ i hi => by
     have e1 : ∀ f ∈ Finset.univ.image i.g.1 ∪ {i.g.2, i.s, i.φ}, (j (finitePlaceLeInfinitePlace h0 γ)).σ f = f := fun f hf => by
@@ -31,7 +31,7 @@ theorem repIdentityIdealIdentity : ArithmeticAbelianHeightsCondition_28 := by
     simp only [ExplicitConstantsFormCarrier.valuationStrictBound, ExplicitConstantsFormCarrier.mk.injEq, Prod.mk.injEq]
     exact ⟨⟨funext fun m => e1 _ (by simp), e1 _ (by simp)⟩, e1 _ (by simp), funext fun m => e2 _ (by simp),
       e2 _ (by simp), e1 _ (by simp)⟩
-  obtain ⟨s, hs⟩ := aevalEqZero.finite N' _ (aevalEqZero.both _ _ hz0Impl (hP L Ω F t hb hg ρ r E η ξ hE n d hd))
+  obtain ⟨s, hs⟩ := argumentInProof_447.finite N' _ (argumentInProof_447.both _ _ hz0Impl (hP L Ω F t hb hg ρ r E η ξ hE n d hd))
   choose z' μ 𝒱 hpr hc using fun b => (hG b).2
   have main : ∀ (ι : Type) [Fintype ι] (u : ι → F) (m : ℤ) (ζ : FieldPointAbsoluteValueStrictData L t → ℝ), u ≠ 0 → (∀ i, u i ∈ E.X.R m 0) →
       (∀ (γ : Ω ≃ₐ[N'.1] Ω) i, (j (finitePlaceLeInfinitePlace h0 γ)).σ (u i) = u i) → (∀ b, z b = 0 → ζ b = 0) →
@@ -41,12 +41,12 @@ theorem repIdentityIdealIdentity : ArithmeticAbelianHeightsCondition_28 := by
     intro ι _ u m ζ u0 hu hfix naturalInProof_46 hZeroGe_4 hw
     obtain ⟨Z, hZImpl, hl⟩ := (hY L Ω F ι u).2 u0 (s.biUnion 𝒱) fun V hV => by
       obtain ⟨b, -, hV⟩ := Finset.mem_biUnion.1 hV
-      exact overInProof_7 ((hc b).theoremProved V hV)
+      exact overInProof_7 ((hc b).algebraMap_integer_mem V hV)
     refine ⟨Z, hZImpl, fun l hl' b => ?_⟩
     obtain ⟨q0, hq⟩ := hl l hl'
     rcases hs b with ⟨e, -, -, -, h, -⟩ | ⟨b', hb', e⟩
     · exact ⟨0, h.depth, by simp [sumInProof_4, naturalInProof_46 b e]⟩
-    obtain ⟨γ, hm⟩ := aevalEqZero.conj N' b b' e
+    obtain ⟨γ, hm⟩ := argumentInProof_447.conj N' b b' e
     have hf := hj.fixed (finitePlaceLeInfinitePlace h0 γ)
     obtain ⟨μ', subInProof_60, p1, p2⟩ := hC L Ω F t hb hg ρ r E η ξ hE _ hf b b' n d _ _ _
       (fun a => by rw [hj.base, arithmeticEq, hm a]) (hc b')

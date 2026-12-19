@@ -5,7 +5,7 @@ import P.ClassFieldTheory.IdealLSeries.MvPolynomial
 import P.ClassFieldTheory.IdealLSeries.LSeriesLeFinrank
 import P.ClassFieldTheory.IdealLSeries.IdealAbsNorm
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace IicPrimeCardCondition
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
@@ -29,8 +29,8 @@ theorem toFunAsIdeal (hr : NumberFieldIsGaloisCondition) (v : HeightOneSpectrum 
   simp
 
 theorem unfoldOfRealHom (hr : NumberFieldIsGaloisCondition) (n : ℕ) :
-    (galInProof (K := K) (L := L) hr 1).heightOneSpectrumIcc n = (InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumIcc_2 K n : ℂ) := by
-  unfold NumberFieldToFunIdealModulusData.heightOneSpectrumIcc InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumIcc_2
+    (galInProof (K := K) (L := L) hr 1).heightOneSpectrumIcc n = (DedekindZetaLogDeriv.heightOneSpectrumIcc_2 K n : ℂ) := by
+  unfold NumberFieldToFunIdealModulusData.heightOneSpectrumIcc DedekindZetaLogDeriv.heightOneSpectrumIcc_2
   have hc := Complex.ofRealHom.toAddMonoidHom.map_finsum_of_injective Complex.ofReal_injective
     (fun v : HeightOneSpectrum (𝓞 K) => ∑ k ∈ Finset.Icc 1 n,
       if Ideal.absNorm v.asIdeal ^ k = n then Real.log (Ideal.absNorm v.asIdeal) else 0)
@@ -44,7 +44,7 @@ theorem unfoldOfRealHom (hr : NumberFieldIsGaloisCondition) (n : ℕ) :
 
 theorem dedekindZetaExpIdentity (hr : NumberFieldIsGaloisCondition) {s : ℂ} (hs : 1 < s.re) :
     (galInProof (K := K) (L := L) hr 1).lSeriesCoeff s = dedekindZeta K s := by
-  rw [NumberFieldToFunIdealModulusData.expIdentity_44 _ hs, InfinitePlaceIsDedekindDomainTheory.dedekindZetaEqExp hs]
+  rw [NumberFieldToFunIdealModulusData.expIdentity_44 _ hs, DedekindZetaLogDeriv.dedekindZetaEqExp hs]
   congr 2
   funext n
   rw [unfoldOfRealHom (L := L) hr n]
@@ -52,4 +52,4 @@ theorem dedekindZetaExpIdentity (hr : NumberFieldIsGaloisCondition) {s : ℂ} (h
 end
 
 end IicPrimeCardCondition
-end DeductionImpl
+end ClassFieldTheory

@@ -1,6 +1,6 @@
 module
-public import P.Framework.GaussianModels.StepRankIntegrals.SMembership
-public import P.Framework.GaussianModelRealization.TaggedFunctionalRealization.GenDirectSumSubmodules
+public import P.Framework.GaussianModels.StepRankIntegrals.ColumnImageConstEqMapSmulOne
+public import P.Framework.GaussianModelRealization.TaggedFunctionalRealization.GenDirectSumSubmodulesMatrixSubCasesRelabel
 
 @[expose] public section
 
@@ -23,7 +23,7 @@ theorem subEqSubmoduleSystem_4 {ρ κ : Type} [Fintype ρ] [Fintype κ] (v : Mat
     ⟨.map (Matrix.fromCols (Matrix.of fun j (_ : Unit) => v j i) 1) (matrixFromCols _)
         (.directSumSubmodules (e i) E),
       fun M U => by
-        rw [GenDirectSumSubmodulesMatrixSubCases.eval, GenDirectSumSubmodulesMatrixSubCases.eval, SubmoduleSystem.Sub.directSumSubmodulesIdentity, SubmoduleSystem.Sub.matrixEqS, hE, Finset.sup_insert,
+        rw [GenDirectSumSubmodulesMatrixSubCases.eval, GenDirectSumSubmodulesMatrixSubCases.eval, SubmoduleSystem.Sub.directSumIdentity, SubmoduleSystem.Sub.matrixEqS, hE, Finset.sup_insert,
           ← sup_assoc]
         rfl⟩
 end GenDirectSumSubmodulesMatrixSubCases
@@ -31,7 +31,7 @@ end GenDirectSumSubmodulesMatrixSubCases
 namespace ClosedSubmoduleSystem
 variable {T : ClosedSubmoduleSystem} {ι κ : Type} [Fintype ι] [Fintype κ] {S S' : T.Sub ι}
 
-theorem SubCondition_4.isomorphicImpl {s : Set (T.Sub ι)} (h : T.SubCondition_4 s S) (h' : T.SubCondition_4 s S') : S = S' :=
+theorem SubCondition_4.unique {s : Set (T.Sub ι)} (h : T.SubCondition_4 s S) (h' : T.SubCondition_4 s S') : S = S' :=
   le_antisymm (h'.2.2 S h.1 h.2.1) (h.2.2 S' h'.1 h'.2.1)
 
 theorem relDistinct_2 (hS : S ∈ T.C ι) (φ : ℝ) : T.rel S (T.scale φ (T.o.pow ι)) ≠ ∞ := by
@@ -56,10 +56,10 @@ theorem submoduleSystemGt_2 {α : Type} {l : Filter α} (v : Matrix ι κ ℤ) {
     (.of_forall fun _ => le_rfl) (.of_forall fun _ => ?_)
   show SubmoduleSystem.Sub.columnImage (fun j => v j i) (B i ⊔ T.scale φ (T.o.pow Unit)) ≤ SubmoduleSystem.Sub.isUnitGtElim v B ⊔ T.scale φ (T.o.pow ι)
   rw [nIdentity, univIdentitySupIdentityEq φ (by simpa only [nIdentity] using (hSSIdentityMem : T.o.pow Unit ∈ T.C Unit))]
-  refine (SubmoduleSystem.Sub.subDirectSumSubmodules _ _ _).le.trans (sup_le_sup
+  refine (SubmoduleSystem.Sub.map_sup _ _ _).le.trans (sup_le_sup
     (Finset.le_sup (f := fun i => SubmoduleSystem.Sub.columnImage (fun j => v j i) (B i)) (Finset.mem_univ i)) ?_)
   refine SubmoduleSystem.Sub.iffIffConst.2 fun x hx => ?_
-  obtain ⟨w, hw, rfl⟩ := SubmoduleSystem.Sub.scalarColumnImageIff.1 hx
+  obtain ⟨w, hw, rfl⟩ := SubmoduleSystem.Sub.columnImageIff.1 hx
   exact SubmoduleSystem.Sub.aevalMemSubmodule_3.2 fun k => (T.scale φ T.o).1.smul_mem (v k i) hw
 
 theorem relIdentity_49 (hS : S ∈ T.C ι) {φ : ℝ} (hφ : 0 ≤ φ) :

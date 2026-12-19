@@ -52,8 +52,8 @@ private theorem pullInProof_14 {X Z G : Type} [TopologicalSpace X] [TopologicalS
   obtain ⟨O, τ, hτ, hO, hSubgroupIdentity⟩ := hfr.2.2.1 (σ ξ) mvPowerSeriesPderiv
   have hloc := (hfr.2.1 O τ hτ).2.2 _ hO
   rw [hSubgroupIdentity] at hloc
-  have hValueNeZero_17 : U.p (π (σ ξ)) (Fin.last n) = ξ 0 := congrFun hp 0
-  have hA : L.1 + ξ 0 • L.2 = U.p (π (σ ξ)) := by rw [← hValueNeZero_17]; exact hLogBound_36.symm
+  have argumentInProof_430 : U.p (π (σ ξ)) (Fin.last n) = ξ 0 := congrFun hp 0
+  have hA : L.1 + ξ 0 • L.2 = U.p (π (σ ξ)) := by rw [← argumentInProof_430]; exact hLogBound_36.symm
   have gam_3 : Differentiable ℂ fun ζ : Space 1 => L.1 + ζ 0 • L.2 := by fun_prop
   have ht : Tendsto σ (𝓝 ξ) (𝓝[π ⁻¹' U.Ω] (σ ξ)) :=
     tendsto_nhdsWithin_iff.2 ⟨cardInProof_127.continuousAt (hO'.mem_nhds hξ),
@@ -69,7 +69,7 @@ private theorem pullInProof_14 {X Z G : Type} [TopologicalSpace X] [TopologicalS
     ((hf O τ hτ).differentiableAt (hτ.1.mem_nhds (hA ▸ hO))).comp ξ (gam_3 ξ)
   exact (hd.congr_of_eventuallyEq heq).differentiableWithinAt
 
-private theorem quotientMk {X : Type} [TopologicalSpace X] (A : TowerConstantsImpl X) (i : ℕ) (σ : ℂ → A.GenElimCondition i) (m : ℝ)
+private theorem quotientMk {X : Type} [TopologicalSpace X] (A : CoveringTower X) (i : ℕ) (σ : ℂ → A.GenElimCondition i) (m : ℝ)
     (h : A.MonoFamIsClosedIInterData (A.proj i ∘ σ) (A.TowerConstantsCondition_2 m)) :
     ContinuousOnIccCondition (A.N i) (Quotient.mk'' : A.Z → A.GenElimCondition i) σ (MatrixAlgCondition A.c m) := by
   filter_upwards [h] with r hr γ hγ hStarRingEndIdentity_6 g hg
@@ -82,7 +82,7 @@ private theorem quotientMk {X : Type} [TopologicalSpace X] (A : TowerConstantsIm
   exact hb t
 
 theorem bGtFrame_2 : FilterConditionCondition_19 := by
-  intro bGt frame specIdentity levels iooNeHasDerivAt aevalEqAlgebraMap bijectiveKer n X _ U A ψ hU hψ matrixZMod_46 i k V L c hV hmaps hmodImpl hL hc evalIdentity_510
+  intro bGt frame specIdentity levels iooNeHasDerivAt argumentInProof_446 bijectiveKer n X _ U A ψ hU hψ matrixZMod_46 i k V L c hV hmaps hmodImpl hL hc evalIdentity_510
   have : Nonempty A.T := ⟨A.t₀⟩
   have hlev := levels X A i
   have hcont : Continuous (A.proj i) := hlev.2.2.1.continuous
@@ -102,7 +102,7 @@ theorem bGtFrame_2 : FilterConditionCondition_19 := by
   have hProjIdentity_2 : ∀ σ, (V.aevalNeIdeal l).PowerSeriesCoeffCondition σ → U.PowerSeriesCoeffCondition (A.proj i ∘ σ) :=
     ((iooNeHasDerivAt n X U hU).2 1 (A.GenElimCondition i) (V.aevalNeIdeal l) (A.proj i) hspImpl hcont.continuousOn
       (fun x hx => hmaps hx.1) fun j => hRelIndexDistinct _ (hmodImpl j)).1
-  refine aevalEqAlgebraMap (A.GenElimCondition i) A.Z (A.N i) A.T (V.aevalNeIdeal l) Quotient.mk'' A.c f (ψ ∘ A.proj i) L hspImpl
+  refine argumentInProof_446 (A.GenElimCondition i) A.Z (A.N i) A.T (V.aevalNeIdeal l) Quotient.mk'' A.c f (ψ ∘ A.proj i) L hspImpl
     (coveringMemUniv hP) A.isDiag (fun g s t => A.matrixCastMulEq g s t) (primeFactorsInProof_6 _ hProjIdentity) (primeFactorsInProof_6 L (hBSubmodule hL))
     hsum ⟨s, ?_, fun x hx => (hO _ hs).2 x (xMemAdd_2 hx)⟩
     fun σ a hσ ha => quotientMk A i σ (-a) (matrixZMod_46 (A.proj i ∘ σ) a (hProjIdentity_2 σ hσ) ha)

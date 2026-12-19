@@ -8,9 +8,9 @@ set_option autoImplicit false
 
 noncomputable section
 namespace SiegelModularVarieties.N
-open SiegelModularVarieties.SchemeSettingImpl Arithmetic.AbelianHeights Matrix Complex MvPolynomial
+open SiegelModularVarieties.ThetaCharacteristicMaps Arithmetic.AbelianHeights Matrix Complex MvPolynomial
 
-theorem submoduleInProof_346 {ι : Type} {s : ℕ} {P : MvPolynomial ι ℤ} (h : SpecialLinearGroupData.BoundedDegreeImpl s P) : IntegralClosureBounds.submoduleInProof_10 P s (2 ^ s) := by
+theorem submoduleInProof_346 {ι : Type} {s : ℕ} {P : MvPolynomial ι ℤ} (h : SpecialLinearGroupData.Bounded s P) : IntegralClosureBounds.submoduleInProof_10 P s (2 ^ s) := by
   intro t ρ hρ ht
   have h2 : ((∑ a ∈ P.support, (P.coeff a).natAbs : ℕ) : ℝ) ≤ 2 ^ s := by exact_mod_cast h.2
   rw [aeval_def, eval₂_eq]
@@ -141,18 +141,18 @@ theorem dualRelRel : SubMembershipMatrixCondition_2 dualRel rel := by
     fun s τ c => by have := subringIdentityNeZero c; rw [spanBoundIdentity_2]; field_simp
   refine ⟨fun f => ?_, fun E f => ?_⟩
   · obtain ⟨P, p0, pb, idealSpan⟩ := h1 (subMemSubmodule (f none)) fun i => subMemSubmodule (f (some i))
-    obtain ⟨R, tendstoGtAtTop, normLeC, zMod_7⟩ := spaceNeMvPolynomial (n := 8 * M ^ 2) (by positivity) p0 (submoduleInProof_346 pb)
+    obtain ⟨R, tendstoGtAtTop, normLeC, argumentInProof_525⟩ := spaceNeMvPolynomial (n := 8 * M ^ 2) (by positivity) p0 (submoduleInProof_346 pb)
       (fun o => (subringIdentity (f o))⁻¹) fun o => by rw [inv_pow, subringIdentityEqOne, inv_one]
-    refine ⟨R, tendstoGtAtTop, normLeC, fun s τ hτ => zMod_7 _ ?_⟩
+    refine ⟨R, tendstoGtAtTop, normLeC, fun s τ hτ => argumentInProof_525 _ ?_⟩
     refine Eq.trans (congrArg (fun x => aeval x P) (funext fun o => ?_)) (idealSpan (s, τ) hτ)
     rw [hθ]
     cases o
     exacts [by simp only [Option.elim, pow_one], rfl]
   · obtain ⟨P, p0, pb, idealSpan⟩ := h3 (fun i => subMemSubmodule (E i)) fun i => subMemSubmodule (f i)
-    obtain ⟨R, tendstoGtAtTop, normLeC, zMod_7⟩ := spaceNeMvPolynomial (n := 8 * M ^ 2) (by positivity) p0 (submoduleInProof_346 pb)
+    obtain ⟨R, tendstoGtAtTop, normLeC, argumentInProof_525⟩ := spaceNeMvPolynomial (n := 8 * M ^ 2) (by positivity) p0 (submoduleInProof_346 pb)
       (fun o => o.elim (∏ i, subringIdentity (E i))⁻¹ fun i => (subringIdentity (f i))⁻¹) fun o => by
         cases o <;> simp only [Option.elim, inv_pow, ← Finset.prod_pow, subringIdentityEqOne, Finset.prod_const_one, inv_one]
-    refine ⟨R, tendstoGtAtTop, normLeC, fun s τ hτ => zMod_7 _ ?_⟩
+    refine ⟨R, tendstoGtAtTop, normLeC, fun s τ hτ => argumentInProof_525 _ ?_⟩
     refine Eq.trans (congrArg (fun x => aeval x P) (funext fun o => ?_)) (idealSpan (s, τ) hτ)
     cases o with
     | some i => exact hθ s τ (f i)

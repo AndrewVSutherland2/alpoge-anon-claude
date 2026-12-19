@@ -110,13 +110,13 @@ theorem wittVector_3 (c0 : 0 < c) (T : periodPair_4 c' D) (c1 : 0 < c') {Γ : Su
       Real.norm_of_nonneg (Real.sqrt_nonneg _), W.idealEqLog]
   refine ⟨fun x m => ?_, fun i => ?_⟩
   · obtain ⟨S, h, e⟩ := hs x m
-    exact e.trans_le (subgroupEquivEval h fun s => (prodEvalIdentity x m 0 s le_rfl fun _ _ => valueNonneg_259 m).trans_eq (by simp))
+    exact e.trans_le (norm_le_of_hasSum_of_sum_norm_le h fun s => (prodEvalIdentity x m 0 s le_rfl fun _ _ => valueNonneg_259 m).trans_eq (by simp))
   obtain ⟨S, h, e⟩ := hs _ (hP i)
   have r1 : ‖t (P i) (i, 1)‖ = ‖a i‖ := by
     have := (N _ (hP i) _ (hP i)).2.2.1
     rw [valueEqZero_433, add_zero, one_pow, mul_one] at this
     rw [oneLtValuation _ (hP i), OneMemClass.coe_one, inv_one, arithmeticActionEqEval, (N.finitePlaceLeOne (hP i) (hP i)).antisymm this, one_pow, Real.sqrt_one, mul_one]
-  have := subgroupEquivEval (B := ‖a‖ / 2) (hasSum_ite_sub_hasSum h (i, 1)) fun s => by
+  have := norm_le_of_hasSum_of_sum_norm_le (B := ‖a‖ / 2) (hasSum_ite_sub_hasSum h (i, 1)) fun s => by
     rw [← Finset.sum_erase (a := (i, 1)) _ (by simp), Finset.sum_congr rfl fun q m => congrArg norm (if_neg (Finset.ne_of_mem_erase m))]
     refine (prodEvalIdentity _ (hP i) δ _ d0.le fun q m => not_lt.1 fun l => ?_).trans ((mul_le_mul_of_nonneg_left ?_ (norm_nonneg _)).trans_eq
       (mul_one_div _ _))

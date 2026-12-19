@@ -22,9 +22,9 @@ theorem sqrtLePow_3 {t lam e CoeffConstantZeroCondition : ℝ} {k i₀ n : ℕ} 
     (T : SubmoduleZModLamLamData IsSymmSubCondition n submoduleZMod_135 submoduleZMod_136 t lam e k om N' ε₁ δ) {N : Finset (OnePoint (ZMod p))} (hN : N.card = k)
     (hNN : Disjoint N N') (L L' : OnePoint (ZMod p) → MixedSampleSpace → ZMod (p ^ n))
     (hF : ∀ v ∈ N, MatrixCondition_2 submoduleZMod_135 submoduleZMod_136 v (L v) (L' v)) (y : OnePoint (ZMod p) → W.M.F) (hy : ∀ v ∈ N, SubmoduleMatrixSubmoduleSize (y v))
-    (B : OnePoint (ZMod p) → FamElimInrDepNilData) (z : OnePoint (ZMod p) → W.M.F) {η : ℝ} (hη : 0 ≤ η) (hη₁ : η ≤ 1)
+    (B : OnePoint (ZMod p) → RenamedBlock) (z : OnePoint (ZMod p) → W.M.F) {η : ℝ} (hη : 0 ≤ η) (hη₁ : η ≤ 1)
     (hz : ∀ v ∈ N, dist (z v) (t.toNNReal • (((spanRange IsSymmSubCondition n (towerConstants om n) (L v) ⊞₂ spanRange IsSymmSubCondition n om (L' v)) ⊞₂ y v) ⊞₂
-      (SpaceIsCompactCondition.polynomialMvPolynomial e).toNNReal • (B v).existsCharZeroIsAlgClosed W)) ≤ t * η)
+      (SpaceIsCompactCondition.polynomialMvPolynomial e).toNNReal • (B v).smulNegCoordinateFiltration W)) ≤ t * η)
     {M : ℝ} (hM : 1 ≤ M) (hMb : cardEqT p n (toNNRealLam t lam e om) (toNNRealLam t lam e om) + cardEqT p n (toNNRealInProof_7 e om) (toNNRealInProof_7 e om) ≤ M)
     (hε₀ : 0 ≤ ε₁) (hε₁ : ε₁ ≤ 1) (hδ₀ : 0 ≤ δ) (hδ : δ ≤ ε₁) :
     dist ((subfieldInvFun N z).ringHomBound (onePointEmbedding (K := PrimeFieldClosure p) p ((0 : ZMod p) : OnePoint (ZMod p)))) (lam.toNNReal • labSpanRange IsSymmSubCondition n (toNNRealLam t lam e om) (toNNRealInProof_7 e om) submoduleZMod_135 submoduleZMod_136 ((0 : ZMod p) : OnePoint (ZMod p))) ^ 2 ≤
@@ -33,7 +33,7 @@ theorem sqrtLePow_3 {t lam e CoeffConstantZeroCondition : ℝ} {k i₀ n : ℕ} 
   classical
   set R := onePointEmbedding (K := PrimeFieldClosure p) p with hR
   set G := cardEqT p n (toNNRealLam t lam e om) (toNNRealLam t lam e om) + cardEqT p n (toNNRealInProof_7 e om) (toNNRealInProof_7 e om) with hG
-  set submoduleInProof_8 := eNNRealLeMetric p n (toNNRealLam t lam e om) + eNNRealLeMetric p n (toNNRealInProof_7 e om) with hmb
+  set argumentInProof_510 := eNNRealLeMetric p n (toNNRealLam t lam e om) + eNNRealLeMetric p n (toNNRealInProof_7 e om) with hmb
   set polynomialMvPolynomial := SpaceIsCompactCondition.polynomialMvPolynomial e with intermediateFieldAdjoin_53
   have ht : 0 < t := h.valuePos_5
   have hk : (1 : ℝ) ≤ k := by exact_mod_cast h.k_pos
@@ -62,9 +62,9 @@ theorem sqrtLePow_3 {t lam e CoeffConstantZeroCondition : ℝ} {k i₀ n : ℕ} 
   have hcard : (N.map R).card = k := by rw [Finset.card_map, hN]
   have elimNode : ∀ u ∈ N, ∀ v : OnePoint (PrimeFieldClosure p),
       submonoidEnd.isIntegralToSubring v (t.toNNReal • (spanRange IsSymmSubCondition n (towerConstants om n) (L u) ⊞₂ spanRange IsSymmSubCondition n om (L' u))) T.b.η -
-          t * polynomialMvPolynomial * (submoduleInProof_8 + δ) ≤
+          t * polynomialMvPolynomial * (argumentInProof_510 + δ) ≤
         submonoidEnd.isIntegralToSubring v (t.toNNReal • (((spanRange IsSymmSubCondition n (towerConstants om n) (L u) ⊞₂ spanRange IsSymmSubCondition n om (L' u)) ⊞₂ y u) ⊞₂
-          polynomialMvPolynomial.toNNReal • (B u).existsCharZeroIsAlgClosed W)) T.b.η := by
+          polynomialMvPolynomial.toNNReal • (B u).smulNegCoordinateFiltration W)) T.b.η := by
     intro u hu v
     have hpos := T.b.pos (y u) (hy u hu)
     have hneg := T.b.neg (B u)
@@ -72,22 +72,22 @@ theorem sqrtLePow_3 {t lam e CoeffConstantZeroCondition : ℝ} {k i₀ n : ℕ} 
       RadialMetricAction.boxIdentity t.toNNReal (spanRange IsSymmSubCondition n (towerConstants om n) (L u) ⊞₂ spanRange IsSymmSubCondition n om (L' u)) (y u)]
     have e1 := submonoidEnd.addBound_8 T.b.η v
       (t.toNNReal • (spanRange IsSymmSubCondition n (towerConstants om n) (L u) ⊞₂ spanRange IsSymmSubCondition n om (L' u)) ⊞₂ t.toNNReal • y u)
-      (t.toNNReal • polynomialMvPolynomial.toNNReal • (B u).existsCharZeroIsAlgClosed W)
+      (t.toNNReal • polynomialMvPolynomial.toNNReal • (B u).smulNegCoordinateFiltration W)
     have e2 := submonoidEnd.addBound_8 T.b.η v
       (t.toNNReal • (spanRange IsSymmSubCondition n (towerConstants om n) (L u) ⊞₂ spanRange IsSymmSubCondition n om (L' u))) (t.toNNReal • y u)
     rw [submonoidEnd.matrixLintegralCongrEq, RadialMetricAction.matrixIdentity_4, hT] at e2
     rw [submonoidEnd.matrixLintegralCongrEq, submonoidEnd.matrixLintegralCongrEq, RadialMetricAction.matrixIdentity_4, RadialMetricAction.matrixIdentity_4, hT, intermediateFieldInProof_131] at e1
     have h1 : 0 ≤ t * conePairing (submonoidEnd.coeffEqSupport _ (y u)) T.b.η := mul_nonneg ht.le hpos
     have h2 : t * polynomialMvPolynomial * (-eNNRealLeMetric p n (toNNRealLam t lam e om) - eNNRealLeMetric p n (toNNRealInProof_7 e om) - δ) ≤
-        t * polynomialMvPolynomial * conePairing (submonoidEnd.coeffEqSupport _ ((B u).existsCharZeroIsAlgClosed W)) T.b.η :=
+        t * polynomialMvPolynomial * conePairing (submonoidEnd.coeffEqSupport _ ((B u).smulNegCoordinateFiltration W)) T.b.η :=
       mul_le_mul_of_nonneg_left hneg (mul_nonneg ht.le hValueNonneg_62)
     rw [hmb]
     linarith
   set lab : OnePoint (ZMod p) → W.M.F := fun u => t.toNNReal • (((spanRange IsSymmSubCondition n (towerConstants om n) (L u) ⊞₂
-    spanRange IsSymmSubCondition n om (L' u)) ⊞₂ y u) ⊞₂ polynomialMvPolynomial.toNNReal • (B u).existsCharZeroIsAlgClosed W) with hlab
+    spanRange IsSymmSubCondition n om (L' u)) ⊞₂ y u) ⊞₂ polynomialMvPolynomial.toNNReal • (B u).smulNegCoordinateFiltration W) with hlab
   have elimPos := T.hCardIdentity_2 N hNN hN L L' hF
   have hsum : ∑ v ∈ N.map R, submonoidEnd.isIntegralToSubring v (t.toNNReal • (spanRange IsSymmSubCondition n (towerConstants om n) (L (Function.invFun R v)) ⊞₂
-        spanRange IsSymmSubCondition n om (L' (Function.invFun R v)))) T.b.η - ∑ _v ∈ N.map R, t * polynomialMvPolynomial * (submoduleInProof_8 + δ) ≤
+        spanRange IsSymmSubCondition n om (L' (Function.invFun R v)))) T.b.η - ∑ _v ∈ N.map R, t * polynomialMvPolynomial * (argumentInProof_510 + δ) ≤
       ∑ v ∈ N.map R, submonoidEnd.isIntegralToSubring v (lab (Function.invFun R v)) T.b.η := by
     rw [← Finset.sum_sub_distrib]
     refine Finset.sum_le_sum fun v hvImpl => ?_
@@ -95,7 +95,7 @@ theorem sqrtLePow_3 {t lam e CoeffConstantZeroCondition : ℝ} {k i₀ n : ℕ} 
     rw [hinv]
     exact elimNode u hu _
   rw [Finset.sum_const, hcard, nsmul_eq_mul] at hsum
-  have zeroLeCardDistinct : (k : ℝ) * (t * polynomialMvPolynomial * (submoduleInProof_8 + δ)) = lam * polynomialMvPolynomial * (submoduleInProof_8 + δ) := by rw [h.univIdentity]; ring
+  have zeroLeCardDistinct : (k : ℝ) * (t * polynomialMvPolynomial * (argumentInProof_510 + δ)) = lam * polynomialMvPolynomial * (argumentInProof_510 + δ) := by rw [h.univIdentity]; ring
   have hdegImpl : lam * (G - ε₁ - polynomialMvPolynomial * δ) ≤ submonoidEnd.TotalDegreeTopCondition (N.map R) (fun v => lab (Function.invFun R v)) T.b.η := by
     unfold submonoidEnd.TotalDegreeTopCondition at elimPos ⊢
     rw [← intermediateFieldAdjoin_53, ← hmb] at elimPos

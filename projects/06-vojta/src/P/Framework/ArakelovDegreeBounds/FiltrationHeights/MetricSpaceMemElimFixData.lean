@@ -24,7 +24,7 @@ variable {F X : Type} [MetricSpace X] {𝓕 : Set F} {π : F → X} {Λ ε a : �
 
 theorem MetricSpaceBddBddAboveFixData.existsExistsLtOfLtCsSupImage (h : MetricSpaceBddBddAboveFixData 𝓕 π Λ ε Ψ) (ne : 𝓕.Nonempty) (hε : 0 < ε) :
     ∃ y, MetricSpaceMemElimFixData 𝓕 π Λ ε Ψ y := by
-  obtain ⟨_, ⟨y, hy, rfl⟩, isOpenMemTarget⟩ := exists_lt_of_lt_csSup (ne.image Ψ) (sub_lt_self (sSup (Ψ '' 𝓕)) hε)
+  obtain ⟨_, ⟨y, hy, rfl⟩, argumentInProof_479⟩ := exists_lt_of_lt_csSup (ne.image Ψ) (sub_lt_self (sSup (Ψ '' 𝓕)) hε)
   have le : ∀ z ∈ 𝓕, Ψ z ≤ Ψ y + ε := fun z hz => by linarith [le_csSup h.bdd ⟨z, hz, rfl⟩]
   refine ⟨y, hy, le, fun z hz => ?_⟩
   obtain ⟨u, hu, mid⟩ := h.mid y hy z hz
@@ -67,9 +67,9 @@ theorem projMemAIdentity (Z : SamplePartition MixedAlphabetIndex) (p : X) : proj
 
 theorem distBound_220 (Z : SamplePartition MixedAlphabetIndex) (p q : X) :
     dist p (proj (aIdentity_16 X Z) p) ≤ dist p q + dist q (proj (aIdentity_16 X Z) q) := by
-  have isOpenMemTarget := ((tEqPolynomial _ p).choose_spec (aIdentity_37 fix Z)).2 _ (projMemAIdentity fix Z q)
+  have argumentInProof_479 := ((tEqPolynomial _ p).choose_spec (aIdentity_37 fix Z)).2 _ (projMemAIdentity fix Z q)
   refine le_trans ((sq_le_sq₀ dist_nonneg dist_nonneg).1 ?_) (dist_triangle p q _)
-  exact le_trans (le_add_of_nonneg_right (sq_nonneg _)) isOpenMemTarget
+  exact le_trans (le_add_of_nonneg_right (sq_nonneg _)) argumentInProof_479
 
 theorem distBound_254 {β : Type} (J : β → Finset MixedAlphabetIndex) (p : X) {s : Finset β} (hs : s.Nonempty) :
     dist p (proj (aIdentity_16 X (coordinatePartition (s.inf' hs J))) p) ^ 2 ≤ ∑ i ∈ s, dist p (proj (aIdentity_16 X (coordinatePartition (J i))) p) ^ 2 := by
@@ -109,7 +109,7 @@ theorem univLeCard_6 {β : Type} [Fintype β] [DecidableEq β] [Nonempty β] {I 
     aIdentityEqMulAction (X := X) ▸ projMemAIdentity fix _ _, ?_⟩
   rw [← univEqEmpty hI, ← Finset.card_univ, ← nsmul_eq_mul, ← Finset.sum_const]
   refine (distBound_254 fix _ _ _).trans (Finset.sum_le_sum fun i _ => pow_le_pow_left₀ dist_nonneg ?_ 2)
-  have isOpenMemTarget := (hy .univ).filterLeDist (hy (Finset.univ.erase i)) hΛ hε.le ha (evalBoundInProof i _ (hy _).mem _ (hy _).mem)
+  have argumentInProof_479 := (hy .univ).filterLeDist (hy (Finset.univ.erase i)) hΛ hε.le ha (evalBoundInProof i _ (hy _).mem _ (hy _).mem)
   linarith [distBound_220 fix (coordinatePartition ((Finset.univ.erase i).biUnion I)) (π (y .univ))
     (π (y (Finset.univ.erase i))), orbit (Finset.univ.erase i)]
 

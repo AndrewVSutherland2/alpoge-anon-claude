@@ -41,7 +41,7 @@ theorem existsNumberField_3 {Ω : Matrix (Fin g) (Fin g) ℂ} {j : V (Fin g) →
         change AllData.specMapImpl ((σ.1 : ℂ →+* ℂ).comp (τ.1 : ℂ →+* ℂ)) ≫ P.xIdentity_2 =
           AllData.specMapImpl (σ.1 : ℂ →+* ℂ) ≫ AllData.specMapImpl (τ.1 : ℂ →+* ℂ) ≫ P.xIdentity_2
         simp [AllData.specMapImpl]) }
-  have existsCastSubmatrix (σ : AlgebraicNumberSetting.submoduleMatrix_2 (e '' K)) (ν : DualCondition K) (q : ∀ z, σ.1 (e z) = e (ν.1 z)) (P) :
+  have argumentInProof_466 (σ : AlgebraicNumberSetting.submoduleMatrix_2 (e '' K)) (ν : DualCondition K) (q : ∀ z, σ.1 (e z) = e (ν.1 z)) (P) :
       φ σ (io P) = io (ν • P) := AllData.Pt.ext (by
     change AllData.specMapImpl (σ.1 : ℂ →+* ℂ) ≫ AllData.specMapImpl e ≫ _ =
       AllData.specMapImpl e ≫ AllData.specMapImpl (ν.1 : AlgebraicNumbers →+* AlgebraicNumbers) ≫ _
@@ -54,7 +54,7 @@ theorem existsNumberField_3 {Ω : Matrix (Fin g) (Fin g) ℂ} {j : V (Fin g) →
       obtain ⟨S, hS⟩ := AllData.expLtMatrix P
       refine ⟨S, fun σ k => ?_⟩
       obtain ⟨ν, hν⟩ := existsIsAlgClosureAlgebraicNumbers e (fx σ)
-      rw [existsCastSubmatrix σ ν hν, hS ν fun z w => e.injective ((hν z).symm.trans (k z w))],
+      rw [argumentInProof_466 σ ν hν, hS ν fun z w => e.injective ((hν z).symm.trans (k z w))],
     fun σ => t.FinrankIdentityCondition_2 (fx σ)⟩
   obtain rfl : E = ε := funext fun r => e.injective ((minpolyIdentity.ex r).trans (hε r).symm)
   have overSpec (γ : DualCondition M) (σ : DualCondition K) (q : σ.1 = γ.1) (a a' : ZmultiplesCarrier (Fin g)) (k : σ • π a = π a') :
@@ -63,7 +63,7 @@ theorem existsNumberField_3 {Ω : Matrix (Fin g) (Fin g) ℂ} {j : V (Fin g) →
     refine hΦ γ ⟨τ, ?_⟩ hτ a a' ?_
     · rintro _ ⟨z, w, rfl⟩
       rw [hτ, γ.2 z (le w)]
-    · rw [← hπ, ← hπ, existsCastSubmatrix _ σ (fun z => by rw [q]; exact hτ z), k]
+    · rw [← hπ, ← hπ, argumentInProof_466 _ σ (fun z => by rw [q]; exact hτ z), k]
   obtain ⟨m', hm⟩ := conclusionInProof_4 K A
   refine ⟨M, inferInstance, ⟨θ, Φ, Ω, c, J.injectiveRingHom_2 minpolyIdentity c0 lc ⟨max m' (max m 2), ?_⟩, minpolyIdentity⟩, π, ⟨le,
     ⟨fun a ha => ?_, m, m0, fun l hl => inj ?_⟩, fun y hy => ?_, overSpec, j, t, hπ⟩, rfl, hπ⟩

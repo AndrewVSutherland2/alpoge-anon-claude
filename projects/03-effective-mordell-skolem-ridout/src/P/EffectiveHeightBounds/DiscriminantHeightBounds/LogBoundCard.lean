@@ -318,7 +318,7 @@ private lemma logBound_343 {N d realInProof_69 castAddEqZero E : ℕ} {K : ℝ} 
   have hEImpl : (E : ℝ) ≤ N := by exact_mod_cast primesInProof_23
   have hd0Impl : (0 : ℝ) ≤ d := Nat.cast_nonneg _
   have hValuePos_26 : (0 : ℝ) ≤ realInProof_69 := Nat.cast_nonneg _
-  have differentiableOnEqExp : Real.log A ≤ A := (Real.log_le_sub_one_of_pos (by linarith)).trans (by linarith)
+  have argumentInProof_397 : Real.log A ≤ A := (Real.log_le_sub_one_of_pos (by linarith)).trans (by linarith)
   have setInProof_2 : A ≤ arithmeticAbelianHeights_58 N := by
     have hP : (arithmeticAbelianHeights_58 N : ℝ) =
         1 + (N : ℝ) * (N : ℝ) ^ 2 * arithmeticAbelianHeights_62 N := by

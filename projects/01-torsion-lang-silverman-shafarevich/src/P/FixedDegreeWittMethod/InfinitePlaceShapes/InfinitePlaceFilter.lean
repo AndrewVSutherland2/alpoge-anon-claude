@@ -51,10 +51,10 @@ theorem logBound_270 (w : FinitePlace F) {y u : F} (hy : y ≠ 0) (hu : u ≠ 0)
   have l₂ := Real.log_le_log (by positivity) h₂
   rw [Real.log_one, Real.log_mul hy'.ne' (zpow_pos hu' _).ne', Real.log_zpow] at l₁
   rw [Real.log_one, Real.log_div (zpow_pos hu' _).ne' hy'.ne', Real.log_zpow] at l₂
-  have differentiableOnEqExp : Real.log (w y) = e * Real.log (w u) := by push_cast at l₁; linarith
+  have argumentInProof_397 : Real.log (w y) = e * Real.log (w u) := by push_cast at l₁; linarith
   have hE : (1 : ℝ) ≤ |(e : ℝ)| := by
     rw [← Int.cast_abs]; exact_mod_cast Int.one_le_abs he
-  rw [differentiableOnEqExp, abs_mul]
+  rw [argumentInProof_397, abs_mul]
   calc -Real.log (w u) ≤ |Real.log (w u)| := neg_le_abs _
     _ = 1 * |Real.log (w u)| := (one_mul _).symm
     _ ≤ |(e : ℝ)| * |Real.log (w u)| := mul_le_mul_of_nonneg_right hE (abs_nonneg _)

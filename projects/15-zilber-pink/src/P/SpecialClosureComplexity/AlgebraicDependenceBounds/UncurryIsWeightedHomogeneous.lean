@@ -66,7 +66,7 @@ theorem subalgebraInProof_5.existsProj : ∃ A, AddSubgroupEncardCondition z A :
   have e : ∀ (N : Fin (existsFderivContDiff D + 1) → Fin r → ℤ) j, polynomialMvPolynomial_6 D.X 1 z (isHomogeneousMemAlgebraMap id fun i => N j i) = natDegreeEqQ N (fun i => polynomialMvPolynomial_6 D.X 1 z (X i)) j :=
     fun N j => by simp [isHomogeneousMemAlgebraMap, natDegreeEqQ]
   obtain ⟨N, -, h⟩ := proj (τ := Fin (existsFderivContDiff D + 1)) (fun i => polynomialMvPolynomial_6 D.X 1 z (X i)) _ (fun N i => by
-    obtain ⟨F, pairIdentity, f1, -, f2⟩ := countImpl (asIdealEqP E E.pos.2.1 E.pos.2.2.2.1 (mulOneSubring E).isHomogeneousIdentity le_rfl) 1
+    obtain ⟨F, pairIdentity, f1, -, f2⟩ := exists_weightedHomogeneous_relation (asIdealEqP E E.pos.2.1 E.pos.2.2.2.1 (mulOneSubring E).isHomogeneousIdentity le_rfl) 1
       (fun o => o.elim (X i) fun j => isHomogeneousMemAlgebraMap id fun i => N j i) fun o => by
         cases o
         exacts [(mulOneSubring E).x i, (mulOneSubring E).isHomogeneousMemAlgebraMap _]

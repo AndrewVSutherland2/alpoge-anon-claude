@@ -174,19 +174,19 @@ theorem elimIndicatorLeMatrix (hW : IooCondition) {N' : Finset (OnePoint (ZMod p
     (flatAlgebraMap : ∀ j, (∃ t : ℝ≥0, ∀ m, ∀ μ ∈ windowRange p, ρ j m μ ≤ t ∧ t ≤ powIdentity_7 j (n - 1) μ) ∨
       ∀ m, ∀ μ ∈ windowRange p, subringInProof_20 j m μ ≤ powIdentity_7 j m μ ∧ powIdentity_7 j (m + 1) μ ≤ subringInProof_20 j m μ) {δ : ℝ} (hδ : 0 < δ) :
     ∃ δ₀ : ℝ, 0 < δ₀ ∧ ∀ δ' : ℝ, 0 < δ' → δ' ≤ δ₀ → ∀ (ι : Type) [Fintype ι] (U : ι → Set ℝ), MeasurableSetPairwiseCondition p δ' (elimIndicator p n A C ρ) U →
-      ∀ B : FamElimInrDepNilData, -eNNRealLeMetric p n A - eNNRealLeMetric p n C - δ ≤ conePairing (submonoidEnd.coeffEqSupport _ (B.existsCharZeroIsAlgClosed W)) (spanRangeElim S n N' U A C E₁ E₂) := by
+      ∀ B : RenamedBlock, -eNNRealLeMetric p n A - eNNRealLeMetric p n C - δ ≤ conePairing (submonoidEnd.coeffEqSupport _ (B.smulNegCoordinateFiltration W)) (spanRangeElim S n N' U A C E₁ E₂) := by
   refine ⟨1, one_pos, fun δ' hLe_2 _ ι _ U hU B => ?_⟩
   obtain ⟨hpos, hUI, hγ⟩ := elimEqZero (A := A) (C := C) (n := n) hU
   have hφ := measurableConditionRangeFilter hC hU.1 hU.2.1 hpos hU.2.2.1 hAC
   have hlab : ∀ (a c : ℕ → ℝ → ℝ≥0), MeasurableCondition n a → MeasurableCondition n c → ∀ w : OnePoint (ZMod p),
-      -(eNNRealLeMetric p n a + eNNRealLeMetric p n c) ≤ conePairing (labSpanRange S n a c E₁ E₂ w) (B.existsCharZeroIsAlgClosed W) := by
+      -(eNNRealLeMetric p n a + eNNRealLeMetric p n c) ≤ conePairing (labSpanRange S n a c E₁ E₂ w) (B.smulNegCoordinateFiltration W) := by
     intro a c ha hc w
     rw [ZeroFreeHalfPlane.Cone.MvPolynomialPolynomialConstBallData.submoduleZModIdentity_12]
     have := sumLeMatrix S (ZeroFreeHalfPlane.Cone.MvPolynomialPolynomialConstBallData.measurableCondition_30 ha hc) (ZeroFreeHalfPlane.Cone.MvPolynomialPolynomialConstBallData.submoduleZMod_79 hE w) B
     simpa [Fin.sum_univ_two] using this
   have hpiece : ∀ V : Set ℝ, MeasurableSet V → ∀ b : ℝ≥0, (∀ μ, gam V μ ≤ b) → ∀ m, m < n →
       -(eNNRealLeMetric p n (coneInProof_2 (m + 1) (gam V)) + eNNRealLeMetric p n (coneInProof_2 m (gam V))) ≤
-        conePairing (submonoidEnd.coeffEqSupport _ (B.existsCharZeroIsAlgClosed W)) (cardGam S n N' V m E₁ E₂) := by
+        conePairing (submonoidEnd.coeffEqSupport _ (B.smulNegCoordinateFiltration W)) (cardGam S n N' V m E₁ E₂) := by
     intro V hV b hb m hm
     have hgm : Measurable (gam V) := Measurable.indicator measurable_real_toNNReal hV
     have ha : MeasurableCondition n (coneInProof_2 (m + 1) (gam V)) := CharZeroIrreducibleCondition.measurableConditionGt (by omega) hgm hb
@@ -194,7 +194,7 @@ theorem elimIndicatorLeMatrix (hW : IooCondition) {N' : Finset (OnePoint (ZMod p
     have hk : (0 : ℝ) < N'.card := by exact_mod_cast (by omega : 0 < N'.card)
     unfold cardGam
     rw [matrixIdentity_2]
-    have hg := matrixBound_18 N' (fun v => labSpanRange S n (coneInProof_2 (m + 1) (gam V)) (coneInProof_2 m (gam V)) E₁ E₂ v) (B.existsCharZeroIsAlgClosed W)
+    have hg := matrixBound_18 N' (fun v => labSpanRange S n (coneInProof_2 (m + 1) (gam V)) (coneInProof_2 m (gam V)) E₁ E₂ v) (B.smulNegCoordinateFiltration W)
     have hs := Finset.sum_le_sum fun w (_ : w ∈ N') => hlab _ _ ha hc w
     rw [Finset.sum_const, nsmul_eq_mul] at hs
     have hinv : (((N'.card : ℝ≥0)⁻¹ : ℝ≥0) : ℝ) = (N'.card : ℝ)⁻¹ := by push_cast; rfl
@@ -313,10 +313,10 @@ theorem elimIndicatorLeMatrix (hW : IooCondition) {N' : Finset (OnePoint (ZMod p
       exact Finset.sum_congr rfl fun m _ => by ring
     rw [NumberFieldLamCondition, hsplit, measurableInProof_43]
     linarith
-  have h1 := matrixBound (submonoidEnd.coeffEqSupport _ (B.existsCharZeroIsAlgClosed W))
+  have h1 := matrixBound (submonoidEnd.coeffEqSupport _ (B.smulNegCoordinateFiltration W))
     (boxSum (Finset.range n ×ˢ Finset.univ) fun q : ℕ × ι => γ q.1 q.2 • cardGam S n N' (U q.2) q.1 E₁ E₂)
     (submonoidEnd.coeffEqSupport _ (labSpanRange S n φ φ E₁ E₂ ((0 : ZMod p) : OnePoint (ZMod p))))
-  have h2 := matrixBound_2 (submonoidEnd.coeffEqSupport _ (B.existsCharZeroIsAlgClosed W)) (Finset.range n ×ˢ Finset.univ)
+  have h2 := matrixBound_2 (submonoidEnd.coeffEqSupport _ (B.smulNegCoordinateFiltration W)) (Finset.range n ×ˢ Finset.univ)
     fun q : ℕ × ι => γ q.1 q.2 • cardGam S n N' (U q.2) q.1 E₁ E₂
   simp only [matrixIdentity_2] at h2
   rw [submonoidEnd.matrixIdentity_67] at h1
@@ -325,7 +325,7 @@ theorem elimIndicatorLeMatrix (hW : IooCondition) {N' : Finset (OnePoint (ZMod p
   have h4 : ∑ q ∈ Finset.range n ×ˢ (Finset.univ : Finset ι), (γ q.1 q.2 : ℝ) *
       -(eNNRealLeMetric p n (coneInProof_2 (q.1 + 1) (gam (U q.2))) + eNNRealLeMetric p n (coneInProof_2 q.1 (gam (U q.2)))) ≤
       ∑ q ∈ Finset.range n ×ˢ (Finset.univ : Finset ι), (γ q.1 q.2 : ℝ) *
-        conePairing (submonoidEnd.coeffEqSupport _ (B.existsCharZeroIsAlgClosed W)) (cardGam S n N' (U q.2) q.1 E₁ E₂) :=
+        conePairing (submonoidEnd.coeffEqSupport _ (B.smulNegCoordinateFiltration W)) (cardGam S n N' (U q.2) q.1 E₁ E₂) :=
     Finset.sum_le_sum fun q hq => mul_le_mul_of_nonneg_left
       (hpiece (U q.2) (hU.1 q.2) _ (hgb q.2) q.1 (Finset.mem_range.1 (Finset.mem_product.1 hq).1)) (NNReal.coe_nonneg _)
   simp only [mul_neg, Finset.sum_neg_distrib] at h4

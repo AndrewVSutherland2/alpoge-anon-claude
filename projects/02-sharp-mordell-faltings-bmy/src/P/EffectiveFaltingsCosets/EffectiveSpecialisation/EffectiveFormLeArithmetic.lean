@@ -9,32 +9,32 @@ import P.EffectiveFunctionFields.DivisorialForms.IterateIterateSuccApply
 noncomputable section
 namespace Corollaries.GeneratedCotangent
 
-section CoeffCondition
+section Auxiliary
 variable {G : ℕ → ℕ}
 
 private theorem xLePow_58 {x b : ℕ} (h : x ≤ b) : x ≤ G^[0] b := h
 
-private theorem cLePow_12 (hG : Arithmetic.V.EffectiveForm.ValuationCondition G) {c : ℕ} (hc : c ≤ 10 ^ 9) (b : ℕ) :
+private theorem cLePow_12 (hG : Arithmetic.V.EffectiveForm.IsGrowthFunction G) {c : ℕ} (hc : c ≤ 10 ^ 9) (b : ℕ) :
     c ≤ G^[3] b :=
   hc.trans (hG.powBoundInProof_54 b)
 
-private theorem addLeMax_61 (hG : Arithmetic.V.EffectiveForm.ValuationCondition G) {x y b i j : ℕ} (hx : x ≤ G^[i] b)
+private theorem addLeMax_61 (hG : Arithmetic.V.EffectiveForm.IsGrowthFunction G) {x y b i j : ℕ} (hx : x ≤ G^[i] b)
     (hy : y ≤ G^[j] b) : x + y ≤ G^[max i j + 1] b :=
-  hG.add_memInProof (hG.up hx (le_max_left _ _)) (hG.up hy (le_max_right _ _))
+  hG.add_le_iterate_succ (hG.up hx (le_max_left _ _)) (hG.up hy (le_max_right _ _))
 
-private theorem mulLeMax_24 (hG : Arithmetic.V.EffectiveForm.ValuationCondition G) {x y b i j : ℕ} (hx : x ≤ G^[i] b)
+private theorem mulLeMax_24 (hG : Arithmetic.V.EffectiveForm.IsGrowthFunction G) {x y b i j : ℕ} (hx : x ≤ G^[i] b)
     (hy : y ≤ G^[j] b) : x * y ≤ G^[max i j + 1] b :=
-  hG.mulLeMax (hG.up hx (le_max_left _ _)) (hG.up hy (le_max_right _ _))
+  hG.mul_le_iterate_succ (hG.up hx (le_max_left _ _)) (hG.up hy (le_max_right _ _))
 
-private theorem powLeMax_38 (hG : Arithmetic.V.EffectiveForm.ValuationCondition G) {x y b i j : ℕ} (hx : x ≤ G^[i] b)
+private theorem powLeMax_38 (hG : Arithmetic.V.EffectiveForm.IsGrowthFunction G) {x y b i j : ℕ} (hx : x ≤ G^[i] b)
     (hy : y ≤ G^[j] b) : x ^ y ≤ G^[max i j + 1] b :=
-  hG.derivIdealSheafIterate_pow_le (hG.up hx (le_max_left _ _)) (hG.up hy (le_max_right _ _))
+  hG.pow_le_iterate_succ (hG.up hx (le_max_left _ _)) (hG.up hy (le_max_right _ _))
 
-private theorem maxBound_157 (hG : Arithmetic.V.EffectiveForm.ValuationCondition G) {x y b i j : ℕ} (hx : x ≤ G^[i] b)
+private theorem maxBound_157 (hG : Arithmetic.V.EffectiveForm.IsGrowthFunction G) {x y b i j : ℕ} (hx : x ≤ G^[i] b)
     (hy : y ≤ G^[j] b) : max x y ≤ G^[max i j] b :=
   max_le (hG.up hx (le_max_left _ _)) (hG.up hy (le_max_right _ _))
 
-variable (hG : Arithmetic.V.EffectiveForm.ValuationCondition G) {m S : ℕ} (hm : m ≤ S)
+variable (hG : Arithmetic.V.EffectiveForm.IsGrowthFunction G) {m S : ℕ} (hm : m ≤ S)
 include hG hm
 
 private theorem addBound_4 : m + 2 ≤ G^[4] S :=
@@ -95,14 +95,14 @@ private theorem addLePow_199 {g d : ℕ} (hg : g ≤ S) (hd : d ≤ S) :
     (xLePow_58 hg) (cLePow_12 hG (by norm_num) S))
     (hG.powBoundInProof_4 (xLePow_58 hm))) (xLePow_58 hd)) (by norm_num)
 
-end CoeffCondition
+end Auxiliary
 
-private theorem effectiveFormLePow {G : ℕ → ℕ} (hG : Arithmetic.V.EffectiveForm.ValuationCondition G) (m B : ℕ) :
+private theorem effectiveFormLePow {G : ℕ → ℕ} (hG : Arithmetic.V.EffectiveForm.IsGrowthFunction G) (m B : ℕ) :
     EffectiveFormImpl.maxInProof_17 (EffectiveFormImpl.maxInProof_38 G) m + B ≤ G^[99] (m + B) :=
   hG.up (addLeMax_61 hG (effectiveFormLePow_3 hG (Nat.le_add_right m B))
     (xLePow_58 (Nat.le_add_left B m))) (by norm_num)
 
-theorem effectiveFormLeArithmetic {G G' : ℕ → ℕ} (hJImpl : Arithmetic.V.EffectiveForm.ClosedConditionDimCondition 4 G G') (g d j : ℕ) (hj : j ≤ g + 1) :
+theorem effectiveFormLeArithmetic {G G' : ℕ → ℕ} (hJImpl : Arithmetic.V.EffectiveForm.JumpLift 4 G G') (g d j : ℕ) (hj : j ≤ g + 1) :
     EffectiveFormImpl.effectiveForm_8 G (Arithmetic.V.EffectiveForm.atSum G) ((EffectiveFormImpl.maxInProof_17 (EffectiveFormImpl.maxInProof_38 G))^[j] (EffectiveFormImpl.arithmeticAbelianHeights_6 g))
         d ≤ Arithmetic.V.EffectiveForm.atSum G' g d ∧
       (g + 2) * G ((EffectiveFormImpl.maxInProof_17 (EffectiveFormImpl.maxInProof_38 G))^[j] (EffectiveFormImpl.arithmeticAbelianHeights_6 g)) * d ≤
@@ -112,8 +112,8 @@ theorem effectiveFormLeArithmetic {G G' : ℕ → ℕ} (hJImpl : Arithmetic.V.Ef
   have key : G^[99] (m + (g + d)) ≤ Arithmetic.V.EffectiveForm.atSum G' g d := by
     refine (hG.powLeEffectiveForm (n := j)
       (x := fun i => (EffectiveFormImpl.maxInProof_17 (EffectiveFormImpl.maxInProof_38 G))^[i] (EffectiveFormImpl.arithmeticAbelianHeights_6 g) + (g + d)) ?_ ?_ ?_
-      ).trans ((hG.jumpLeRoot 1 3 (g + d)).trans (hJImpl.2 (g + d)))
-    · exact (by omega : j ≤ g + d + 97).trans (hG.addLeMax 97 (g + d))
+      ).trans ((hG.jump_iterate_le_add 1 3 (g + d)).trans (hJImpl.2 (g + d)))
+    · exact (by omega : j ≤ g + d + 97).trans (hG.add_le_iterate 97 (g + d))
     · change (g + 2) ^ 2 + (g + d) ≤ G^[99] (g + d)
       exact hG.up (addLeMax_61 hG (powLeMax_38 hG (addLeMax_61 hG
         (xLePow_58 (Nat.le_add_right g d)) (cLePow_12 hG (by norm_num) _))

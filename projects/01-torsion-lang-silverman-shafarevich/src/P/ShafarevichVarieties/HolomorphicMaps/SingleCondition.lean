@@ -141,13 +141,13 @@ theorem singleCondition_3 : ProjectiveVarietiesCondition_7 → DetPullCondition 
   obtain ⟨sl, c1, c2, -, linearMapCompLeft, hAaInProof_2, -, -⟩ := hL n V G g hg
   obtain ⟨-, -, A, A', submoduleSubfield_3, -, i1Impl, i2Impl, dA, eg⟩ := (hgateInProof n).2.1 g hg
   obtain ⟨gcdInProof_2, gcdInProof_3, -, -, hAaInProof, -⟩ := hΓ n V G
-  obtain ⟨-, -, -, totalDegreeIffEval, matrixInProof_52, -, -, hPowEqDvdPowSelf_2, -⟩ := hD n V G
+  obtain ⟨-, -, -, argumentInProof_518, matrixInProof_52, -, -, hPowEqDvdPowSelf_2, -⟩ := hD n V G
   obtain ⟨-, -, idealInProof_5, hIdealMatrix, hZDistinct⟩ := (hL n V G 1 Matrix.PosDef.one).2.2.2.2.2.2.2 A submoduleSubfield_3 dA.ne'
   rw [← eg] at idealInProof_5 hIdealMatrix hZDistinct
   have inv : G.Γ A * G.Γ A' = 1 := by rw [← gcdInProof_3, i2Impl, gcdInProof_2]
   have nN : G.Γ A * G.N = G.N * G.Γ A := by
     have : Jm n ∘L A = A ∘L Jm n := ContinuousLinearMap.ext fun y => (submoduleSubfield_3 y).symm
-    rw [matrixInProof_52, mul_smul_comm, smul_mul_assoc, (totalDegreeIffEval A _ _ this).1]
+    rw [matrixInProof_52, mul_smul_comm, smul_mul_assoc, (argumentInProof_518 A _ _ this).1]
   have tNotMem : G.T g * G.Γ A = G.Γ A * G.T 1 := by
     simp only [NormedAddCommGroupNormedSpaceCond.T, mul_add, add_mul, mul_smul_comm, smul_mul_assoc, mul_sub, sub_mul, nN, idealInProof_5, hIdealMatrix]
   have g1 : AevalLagrangeCondition n (G.T 1) := by

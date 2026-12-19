@@ -20,7 +20,7 @@ theorem differentiableGtEval_2 {ι E : Type} [NormedAddCommGroup E] [NormedSpace
   | add p q hp hq => simp only [map_add]; exact hp.add hq
   | mul_X p c hp => simp only [map_mul, eval_X]; exact hp.mul (hf c)
 
-theorem evalEqZero_186 (hLogBound_36 : MatrixSiegelCondition_22)
+theorem evalEqZero_186 (hLogBound_36 : ThetaDifferentiableOnLines)
     {τ : Matrix (Fin g) (Fin g) ℂ} (hτ : SiegelImpl τ) (P : MvPolynomial (CharZeroDerivationRankGermData g M) ℂ)
     {V : Set (Fin g → ℂ)} (hV : IsOpen V) (hNeInProof : V.Nonempty)
     (h0 : ∀ z ∈ V, eval (fun c => expInProof_2 M τ z c) P = 0) (z : Fin g → ℂ) :
@@ -56,7 +56,7 @@ theorem mvPolynomialIff_5 {L : Type} [Field L] (i : L →+* ℂ) (τ : Matrix (F
   rw [idealMvPolynomial_3, RingHom.mem_ker, funext_iff]
   simp only [evalIdentity_424, Pi.zero_apply]
 
-theorem pMembership_20 (hLogBound_36 : MatrixSiegelCondition_22) {L : Type} [Field L]
+theorem pMembership_20 (hLogBound_36 : ThetaDifferentiableOnLines) {L : Type} [Field L]
     (i : L →+* ℂ) {τ : Matrix (Fin g) (Fin g) ℂ} (hτ : SiegelImpl τ)
     (P : MvPolynomial (CharZeroDerivationRankGermData g M) L) {V : Set (Fin g → ℂ)} (hV : IsOpen V)
     (hNeInProof : V.Nonempty) (h0 : ∀ z ∈ V, eval (fun c => expInProof_2 M τ z c) (map i P) = 0) :
@@ -82,7 +82,7 @@ theorem mvPolynomialInProof_678 [(idealMvPolynomial_3 L i τ M).IsPrime] :
     IsScalarTower.coe_toAlgHom', Ideal.Quotient.mkₐ_eq_mk]
   rw [IsFractionRing.to_map_eq_zero_iff, Ideal.Quotient.eq_zero_iff_mem]
 
-theorem mvPolynomialIdentity_456 [(idealMvPolynomial_3 L i τ M).IsPrime] (hLogBound_36 : MatrixSiegelCondition_22)
+theorem mvPolynomialIdentity_456 [(idealMvPolynomial_3 L i τ M).IsPrime] (hLogBound_36 : ThetaDifferentiableOnLines)
     (hτ : SiegelImpl τ) (P Q : MvPolynomial (CharZeroDerivationRankGermData g M) L) {V : Set (Fin g → ℂ)}
     (hV : IsOpen V) (hNeInProof : V.Nonempty)
     (h : ∀ z ∈ V, eval (fun c => expInProof_2 M τ z c) (map i P) =
@@ -139,15 +139,15 @@ private lemma ToOverOpensCondition.sumEqRange {f f' : A.functionField} {h h' : (
     {V : Set (Fin n → ℂ)} (hf : A.ToOverOpensCondition ψ f h V) (hf' : A.ToOverOpensCondition ψ f' h' V)
     (op : ∀ W : A.toOver.left.Opens, Γ(A.toOver.left, W) → Γ(A.toOver.left, W) →
       Γ(A.toOver.left, W))
-    (submoduleSystem_5 : ℂ → ℂ → ℂ) (opf : A.functionField → A.functionField → A.functionField)
+    (argumentInProof_189 : ℂ → ℂ → ℂ) (opf : A.functionField → A.functionField → A.functionField)
     (hgerm : ∀ (W : A.toOver.left.Opens) [Nonempty W] (s s' : Γ(A.toOver.left, W)),
       (A.toOver.left.germToFunctionField W).hom (op W s s') =
         opf ((A.toOver.left.germToFunctionField W).hom s)
           ((A.toOver.left.germToFunctionField W).hom s'))
     (hvalImpl : ∀ (W : A.toOver.left.Opens) (P : Spec (.of ℂ) ⟶ A.toOver.left), ⊤ ≤ P ⁻¹ᵁ W →
       ∀ s s' : Γ(A.toOver.left, W),
-        sectionValue P W (op W s s') = submoduleSystem_5 (sectionValue P W s) (sectionValue P W s')) :
-    A.ToOverOpensCondition ψ (opf f f') (fun z => submoduleSystem_5 (h z) (h' z)) V := by
+        sectionValue P W (op W s s') = argumentInProof_189 (sectionValue P W s) (sectionValue P W s')) :
+    A.ToOverOpensCondition ψ (opf f f') (fun z => argumentInProof_189 (h z) (h' z)) V := by
   obtain ⟨U, hU, s, hs, hvImpl⟩ := hf
   obtain ⟨U', hU', s', hs', hv'⟩ := hf'
   obtain ⟨x⟩ := A.toOverOpens hU hU'
@@ -158,7 +158,7 @@ private lemma ToOverOpensCondition.sumEqRange {f f' : A.functionField} {h h' : (
   · have h3 : ⊤ ≤ (Additive.toMul (ψ z)).left ⁻¹ᵁ (U ⊓ U') :=
       fun x hx => ⟨(hvImpl z hz).1 hx, (hv' z hz).1 hx⟩
     refine ⟨h3, ?_⟩
-    show submoduleSystem_5 (h z) (h' z) = _
+    show argumentInProof_189 (h z) (h' z) = _
     rw [hvalImpl _ _ h3, sectionValueIdentity _ _ _ h3, sectionValueIdentity _ _ _ h3, (hvImpl z hz).2,
       (hv' z hz).2]
 
@@ -194,7 +194,7 @@ theorem algebraMapGt_5 (k : F) (V : Set (Fin n → ℂ)) :
   rw [← key _ (fun _ _ => trivial) hw]
   congr 1
 
-theorem ToOverOpensCondition.isomorphicImpl {f : A.functionField} {h h' : (Fin n → ℂ) → ℂ} {V : Set (Fin n → ℂ)}
+theorem ToOverOpensCondition.unique {f : A.functionField} {h h' : (Fin n → ℂ) → ℂ} {V : Set (Fin n → ℂ)}
     (hf : A.ToOverOpensCondition ψ f h V) (hf' : A.ToOverOpensCondition ψ f h' V) : ∀ z ∈ V, h z = h' z := by
   obtain ⟨U, hU, s, hs, hvImpl⟩ := hf
   obtain ⟨U', hU', s', hs', hv'⟩ := hf'
@@ -306,7 +306,7 @@ theorem MvPolynomialMvPolynomialCondition_10.congr (hx : MvPolynomialMvPolynomia
   obtain ⟨P, Q, hx, hvImpl⟩ := hx
   exact ⟨P, Q, hx, fun z hz => ⟨(hvImpl z hz).1, (h z hz).symm.trans (hvImpl z hz).2⟩⟩
 
-theorem MvPolynomialMvPolynomialCondition_10.eq (hLogBound_36 : MatrixSiegelCondition_22) (hτ : SiegelImpl τ) (hV : IsOpen V)
+theorem MvPolynomialMvPolynomialCondition_10.eq (hLogBound_36 : ThetaDifferentiableOnLines) (hτ : SiegelImpl τ) (hV : IsOpen V)
     (hNeInProof : V.Nonempty) (hx : MvPolynomialMvPolynomialCondition_10 M i τ x w V) (hx' : MvPolynomialMvPolynomialCondition_10 M i τ x' w V) :
     x = x' := by
   obtain ⟨P, Q, rfl, hPQ⟩ := hx

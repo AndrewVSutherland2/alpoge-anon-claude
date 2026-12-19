@@ -1,6 +1,6 @@
 module
 
-public import P.GaloisReductionEstimates.RationalBoxSums.ArtinLSeriesFilter
+public import P.GaloisReductionEstimates.RationalBoxSums.ConeSumProfileMonotonicity
 public import P.WittLinearExtension.TeichmullerFibres.SubfieldIdealInclusion
 
 @[expose] public section

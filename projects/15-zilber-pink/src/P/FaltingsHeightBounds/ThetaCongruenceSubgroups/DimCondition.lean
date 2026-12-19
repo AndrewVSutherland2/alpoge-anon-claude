@@ -436,7 +436,7 @@ theorem lEqZero_2 {c : ℝ} (hc : 0 < c) {M : ℕ} (hM : dimCondition g c ≤ M)
     rw [← ho] at h1
     nlinarith
   have hα0 : ∀ o, α o = 0 := fun o => norm_le_zero_iff.mp (mvPolynomialCastRingHom_6 ▸ hMulEqSubMem_2 o)
-  have hAlgebraMapNeZero : ∀ k, l (some k) = 0 := by
+  have argumentInProof_405 : ∀ k, l (some k) = 0 := by
     intro k
     have := hAddIdentity_19 k
     rw [hα0, hα0, zero_add, eq_comm] at this
@@ -445,7 +445,7 @@ theorem lEqZero_2 {c : ℝ} (hc : 0 < c) {M : ℕ} (hM : dimCondition g c ≤ M)
   cases o with
   | none =>
     have := hα0 none
-    simpa [hLogIdentity_17, arithmeticAbelianHeights_222, hAlgebraMapNeZero] using this
-  | some k => simpa using hAlgebraMapNeZero k
+    simpa [hLogIdentity_17, arithmeticAbelianHeights_222, argumentInProof_405] using this
+  | some k => simpa using argumentInProof_405 k
 
 end Arithmetic.AbelianHeights.MulOfNonnegConsEquivTheory

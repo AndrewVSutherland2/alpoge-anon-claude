@@ -1,11 +1,11 @@
 module
 
 public import P.ResidueBoxFamilies.OrderReduction.BoxValCastOfLt
-public import P.BoxTileEstimates.TiledBoxFamilies.SubmoduleZMod2
+public import P.BoxTileEstimates.TiledBoxFamilies.ProfilesInterlace
 public import P.BoxTileEstimates.TiledBoxFamilies.PrimePrimeLogPosTilesData
 public import P.GaloisPrimeEstimates.ScaleParameters.LamCondition
 public import P.BoxTileEstimates.ShearedBoxEstimates.BoxNeZero
-public import P.ResidueBoxFamilies.OrderReduction.ArtinLSeries3
+public import P.ResidueBoxFamilies.OrderReduction.ShearCarryBounds
 
 @[expose] public section
 
@@ -25,7 +25,7 @@ theorem existsNeZero (hS : NeZeroMeasurableConditionCondition) :
     ∀ (J : ∀ α, w.AtTopMeasureCondition sc (Q α) (st α)) (ζ : ∀ α, NeZeroFamZModCellData w sc (N α) (st α)), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
     ∀ {v : ℤ} {Hn J₀ ϖ : ℝ}, 0 ≤ v → (v : ℝ) ≤ Hn → Hn ≤ H → 4 ≤ J₀ →
       (∀ π, Hn * J₀ * N (e.lo π) ≤ N (e.up π)) → ϖ ^ 2 = 10 * Real.log J₀ / J₀ → 0 ≤ ϖ →
-      CondSuccCondition (e.famBox_2 v (FamImpl.productSubmodules fun α => (ζ α).toFamImpl)) (BoxTileEstimates.subInProof_30 e (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) v N)
+      CondSuccCondition (e.famBox_2 v (FamImpl.pi fun α => (ζ α).toFamImpl)) (BoxTileEstimates.subInProof_30 e (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) v N)
         (9 * ϖ * Real.sqrt (Fintype.card σ) + 20 * Real.sqrt (Fintype.card σ) / sc.T) := by
   obtain ⟨c₀, hc₀⟩ := BoxTileEstimates.neZeroLeMul hS
   refine ⟨c₀, ?_⟩
@@ -63,7 +63,7 @@ theorem existsNeZero (hS : NeZeroMeasurableConditionCondition) :
     exact primeInProof_33.trans (mul_le_mul_of_nonneg_right hcard (by rw [← hϖ]; positivity))
   have hLamEqAbsLeOfSqLeSq : radius (entropyFiltration w.A.toGaussianGeometry fun o => e.boxInProof_7 v (X o)) ≤ ϖ * √(Fintype.card σ) :=
     (pow_le_pow_iff_left₀ (valueNonneg _) (by positivity) two_ne_zero).1 sqrtLog_7
-  have hlab : dist ((e.famBox_2 v (FamImpl.productSubmodules fun α => (ζ α).toFamImpl)).Y X)
+  have hlab : dist ((e.famBox_2 v (FamImpl.pi fun α => (ζ α).toFamImpl)).Y X)
       ((BoxTileEstimates.famBox e (fun α => (ζ α).toFamImpl) v).Y X) ≤ ϖ * √(Fintype.card σ) := by
     change dist ((BoxTileEstimates.famBox e (fun α => (ζ α).toFamImpl) v).Y X ⊞₂
       (1 : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry fun o => e.boxInProof_7 v (X o)) _ ≤ _
@@ -72,9 +72,9 @@ theorem existsNeZero (hS : NeZeroMeasurableConditionCondition) :
   have hs : 0 ≤ √(Fintype.card σ : ℝ) := Real.sqrt_nonneg _
   have powLePowIffRightOfLtOne : 10 / sc.T ≤ 20 / sc.T := by
     apply div_le_div_of_nonneg_right (by norm_num) (by linarith)
-  calc dist ((e.famBox_2 v (FamImpl.productSubmodules fun α => (ζ α).toFamImpl)).Y X)
+  calc dist ((e.famBox_2 v (FamImpl.pi fun α => (ζ α).toFamImpl)).Y X)
         ((BoxTileEstimates.subInProof_30 e (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) v N).Y X)
-      ≤ dist ((e.famBox_2 v (FamImpl.productSubmodules fun α => (ζ α).toFamImpl)).Y X)
+      ≤ dist ((e.famBox_2 v (FamImpl.pi fun α => (ζ α).toFamImpl)).Y X)
           ((BoxTileEstimates.famBox e (fun α => (ζ α).toFamImpl) v).Y X) +
         dist ((BoxTileEstimates.famBox e (fun α => (ζ α).toFamImpl) v).Y X)
           ((BoxTileEstimates.subInProof_30 e (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) v N).Y X) := dist_triangle _ _ _

@@ -154,7 +154,7 @@ theorem valuationBound_13 (normedFieldEqNorm : cardOnePoint) (le : SubringSubCon
   obtain ⟨e', heImpl⟩ := detIdentity_2 R' ((residue w).comp ρ') fun a => (valuationEqOne_14 _).trans (valuationIff_17.symm.trans (u' a).2)
   have cg : ∀ {y : w} {a : T.Ω} (l : w.valuation (y - a) < 1), ∃ a' : w, a'.1 = a ∧ residue w a' = residue w y := fun {y a} l =>
     ⟨y - ⟨_, constantCoeffIff l⟩, by simp, by rw [map_sub, (valuationEqOne_14 ⟨_, constantCoeffIff l⟩).2 l, sub_zero]⟩
-  have totalDegreeIffEval : ∀ {m : T.AlgebraicNumbersMatrixIntermediate} {κ : Type} [Field κ] {r : m.A V ⊤ →+* κ} {ρ : m.A V ⊤ →+* w} {e : κ →+* ResidueField w}, mvPowerSeries r →
+  have argumentInProof_518 : ∀ {m : T.AlgebraicNumbersMatrixIntermediate} {κ : Type} [Field κ] {r : m.A V ⊤ →+* κ} {ρ : m.A V ⊤ →+* w} {e : κ →+* ResidueField w}, mvPowerSeries r →
       (∀ a, e (r a) = residue w (ρ a)) → (∀ y : w, (∃ a b, b ∉ m.aevalIdentity_2 V ⊤ ∧ y.1 * ρ b = ρ a) → ∃ b, e b = residue w y) ∧
       ∀ L : Subfield T.Ω, (∀ a, (ρ a).1 ∈ L) → ∀ b, ∃ y : w, y.1 ∈ L ∧ residue w y = e b := fun {m κ _ r ρ e} R he =>
     ⟨fun y ⟨a, b, n, q⟩ => ⟨r a / r b, by
@@ -169,11 +169,11 @@ theorem valuationBound_13 (normedFieldEqNorm : cardOnePoint) (le : SubringSubCon
   have hEvalAeval := topMembership_10 Φ (m := m') (V := V) (u := .range m.z ∪ zzImpl m' Φ) fun i => .inr ⟨i, rfl⟩
   have hTopMembershipIdentity := topMembership_10 .refl (V := V) (u := zzImpl m' Φ ∪ .range m.z) fun i => .inr ⟨i, rfl⟩
   choose φ₀ h₀ using fun b => show ∃ b₀, e b₀ = e' b by
-    obtain ⟨y, a, q⟩ := (totalDegreeIffEval R' heImpl).2 _ hEvalAeval b
+    obtain ⟨y, a, q⟩ := (argumentInProof_518 R' heImpl).2 _ hEvalAeval b
     obtain ⟨K, π, ⟨k, -, l⟩, adjoinRootRoot⟩ := le.1 T V p _ G.1 (inrLeValuation G) (submoduleGt_36 f1 (le.2 T m V p G _ m.op.1 ∅ (by simp) (by simp))) 1 _ _ fun _ => a
     obtain ⟨_, a1, a2⟩ := k y (adjoinRootRoot 0) y.2
     obtain ⟨a, rfl, a3⟩ := cg (a2.trans_lt (l w u).1.2.2.1)
-    exact q ▸ a3 ▸ (totalDegreeIffEval R he).1 a ((l w u).2 a a1 a.2)
+    exact q ▸ a3 ▸ (argumentInProof_518 R he).1 a ((l w u).2 a a1 a.2)
   let φ : κ' →+* κ := ⟨⟨⟨φ₀, e.injective (by simp [h₀])⟩, fun a b => e.injective (by simp [h₀])⟩, e.injective (by simp [h₀]),
     fun a b => e.injective (by simp [h₀])⟩
   replace h₀ : ∀ b, e (φ b) = e' b := h₀
@@ -186,7 +186,7 @@ theorem valuationBound_13 (normedFieldEqNorm : cardOnePoint) (le : SubringSubCon
   obtain ⟨i, hi⟩ : ∃ i, ∀ b, φ b ≠ r (onePointSubfield m V i) := by
     by_contra! H
     choose b hb using H
-    choose y y1Impl y2 using fun i => (totalDegreeIffEval R' heImpl).2 _ (topMembership_10 Φ (u := zzImpl m' Φ) fun i => ⟨i, rfl⟩) (b i)
+    choose y y1Impl y2 using fun i => (argumentInProof_518 R' heImpl).2 _ (topMembership_10 Φ (u := zzImpl m' Φ) fun i => ⟨i, rfl⟩) (b i)
     obtain ⟨K, π, ⟨-, -, i, k⟩, adjoinRootRoot⟩ := le.1 T V p _ G.1 (inrLeValuation G) aevalMemSubmodule _ _ _ fun i => y1Impl ((Fintype.equivFin _).symm i)
     refine (k (y i) (by simpa using adjoinRootRoot (Fintype.equivFin _ i))).not_gt ((valuationEqOne_14 (ρ (onePointSubfield m V i) - y i)).1 ?_)
     rw [map_sub, y2, ← h₀, hb, he]
@@ -202,16 +202,16 @@ theorem valuationBound_13 (normedFieldEqNorm : cardOnePoint) (le : SubringSubCon
     simp only [← map_pow, ← map_mul, ← map_sum]
     exact (congrArg _ (Subtype.ext ((map_sum w.subtype _ _).trans (.trans (sum_congr rfl fun _ _ => by
       simp only [map_mul, map_pow]; rfl) ((map_sum T.ι _ _).symm.trans ((congrArg T.ι d3).trans (map_zero _))))))).trans (map_zero _)
-  · obtain ⟨y, a, q⟩ := (totalDegreeIffEval R he).2 _ hTopMembershipIdentity b
+  · obtain ⟨y, a, q⟩ := (argumentInProof_518 R he).2 _ hTopMembershipIdentity b
     obtain ⟨K, π, ⟨⟨d, l⟩, -, k, -⟩, adjoinRootRoot⟩ := lv y a
     obtain ⟨n, rfl⟩ := Nat.exists_eq_succ_of_ne_zero G.1.ne_zero
     have lowOnePoint := subfieldSubsetClosureMem_2 (K := K) (u := zzImpl m' Φ ∪ .range m.z) (.inr ⟨i, rfl⟩)
     obtain ⟨a, a1, a2⟩ := k _ lowOnePoint (ρ (onePointSubfield m V i)).2
     obtain ⟨d, d1, d2⟩ := ((valuationBound_65 G.1 d (l w u').1 (mvPolynomialInProof_42 G u) ⟨lowOnePoint, (ρ (onePointSubfield m V i)).2⟩ a1 a2 fun a a1 => not_lt.1 fun n => by
       obtain ⟨a, rfl, a3⟩ := cg (y := ρ (onePointSubfield m V i)) n
-      obtain ⟨b, q⟩ := (totalDegreeIffEval R' heImpl).1 a ((l w u').2 a a1 a.2)
+      obtain ⟨b, q⟩ := (argumentInProof_518 R' heImpl).1 a ((l w u').2 a a1 a.2)
       exact hi b (e.injective (by rw [h₀, q, a3, he]; rfl))).2 y (adjoinRootRoot 0) y.2).2
-    choose t ht using fun k => (totalDegreeIffEval R' heImpl).1 ⟨_, (d1 k).2⟩ ((l w u').2 _ (d1 k).1 (d1 k).2)
+    choose t ht using fun k => (argumentInProof_518 R' heImpl).1 ⟨_, (d1 k).2⟩ ((l w u').2 _ (d1 k).1 (d1 k).2)
     obtain ⟨a, a3, a4Impl⟩ := cg d2
     refine (Submodule.mem_span_range_iff_exists_fun _).2 ⟨fun k => ⟨φ (t k), _, rfl⟩, e.injective ?_⟩
     simp only [Subfield.smul_def, smul_eq_mul, map_sum, map_mul, map_pow, h₀, ht, he, ← q, ← a4Impl, RingHom.comp_apply]
@@ -221,11 +221,11 @@ theorem valuationBound_13 (normedFieldEqNorm : cardOnePoint) (le : SubringSubCon
     exact ⟨_, ⟨c, k, rfl⟩, (cs c k.1).symm⟩
   · rintro _ ⟨⟨_, _⟩, ⟨c, k, rfl⟩, rfl⟩
     exact ⟨_, ⟨_, ⟨c, k, rfl⟩, rfl⟩, cs c k.1⟩
-  · obtain ⟨y, a, q⟩ := (totalDegreeIffEval R he).2 _ hTopMembershipIdentity b
+  · obtain ⟨y, a, q⟩ := (argumentInProof_518 R he).2 _ hTopMembershipIdentity b
     obtain ⟨K, π, ⟨⟨-, l⟩, -, k, -⟩, adjoinRootRoot⟩ := lv y a
     obtain ⟨_, a1, a2⟩ := k _ (adjoinRootRoot 0) y.2
     obtain ⟨a, rfl, a3⟩ := cg (y := y ^ p) a2
-    exact ((totalDegreeIffEval R' heImpl).1 a ((l w u').2 a a1 a.2)).imp fun b' q' => e.injective (by rw [h₀, q', a3, map_pow, map_pow, q])
+    exact ((argumentInProof_518 R' heImpl).1 a ((l w u').2 a a1 a.2)).imp fun b' q' => e.injective (by rw [h₀, q', a3, map_pow, map_pow, q])
   have fx : ∀ f : m.A V ⊤, T.ρ γ⁻¹ f = f := fun f => m.fMembership_3 f.2 _ (inv_mem a)
   have ev : ∀ f, T.ev (γ • x) f = T.ev x (T.ρ γ⁻¹ f) := fun f => by rw [smulInvSmulMulIdentityEq, inv_inv]
   have e1 : Ξ b' = T.ρ γ⁻¹ (Φ b') := fIdentity_2 fun x => by

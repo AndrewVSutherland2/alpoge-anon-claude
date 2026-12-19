@@ -113,7 +113,7 @@ theorem aevalEqZero_85 {p : ℚ[X]} {e H : ℕ} (hp1 : 1 ≤ p.natDegree) (hp : 
     (Multiset.prod_ne_zero fun h => by
       obtain ⟨a, -, ha⟩ := Multiset.mem_map.1 h
       exact X_sub_C_ne_zero a ha)
-  have hValueEqZero_20 : χ ≠ 0 := fun h => hMulNeZeroDistinct_9 (by rw [← hmapImpl, h, Polynomial.map_zero])
+  have argumentInProof_422 : χ ≠ 0 := fun h => hMulNeZeroDistinct_9 (by rw [← hmapImpl, h, Polynomial.map_zero])
   have hcard : Multiset.card s ≤ n - 1 := by
     rw [hs, Multiset.card_map]
     exact (card_roots' _).trans (by rw [hP', natDegree_map]; exact natDegree_derivative_le p)
@@ -156,7 +156,7 @@ theorem aevalEqZero_85 {p : ℚ[X]} {e H : ℕ} (hp1 : 1 ≤ p.natDegree) (hp : 
       _ = ((n + 1) * H) ^ Multiset.card s * P'.mahlerMeasure ^ n := by
           rw [mahlerMeasure_eq_leadingCoeff_mul_prod_roots, mul_pow, ← hm]; ring
       _ ≤ _ := mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (mahlerMeasure_nonneg _) hMLeP n) (by positivity)
-  refine ⟨χ, hValueEqZero_20, ⟨hdegImpl.trans (by omega), fun i => ⟨resultantDerivative_3.coeff i, ?_, by rw [← hCastRingHomIdentity_7, coeff_map, eq_intCast]⟩⟩, ?_, ?_⟩
+  refine ⟨χ, argumentInProof_422, ⟨hdegImpl.trans (by omega), fun i => ⟨resultantDerivative_3.coeff i, ?_, by rw [← hCastRingHomIdentity_7, coeff_map, eq_intCast]⟩⟩, ?_, ?_⟩
   ·
     have hc : |(resultantDerivative_3.coeff i : ℝ)| ≤ 2 ^ e * (((n + 1) * H) ^ Multiset.card s * (n * (n * H)) ^ n) := by
       rw [← Complex.norm_intCast, ← eq_intCast (Int.castRingHom ℂ), ← coeff_map, hCastRingHomIdentity_10]

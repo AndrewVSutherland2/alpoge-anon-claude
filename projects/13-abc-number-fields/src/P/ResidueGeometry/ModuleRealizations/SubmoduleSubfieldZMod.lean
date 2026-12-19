@@ -41,12 +41,12 @@ variable {Ω : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} {κ : ℝ}
 theorem subfieldIdentity_13 (X : SubfieldActSubgroupZModModulesData m Ω κ) {s : stableGLModPow p m} {i a : ℕ} (hs : EquivSwapCondition s i) (ha0 : a ≠ 0)
     (hai : a ≠ i) :
     X.subfieldInProof_8 s (X.nlImpl a) = X.nlImpl a := by
-  refine MatrixZModCondition.ext ?_ ?_
+  refine OppositeFiltrationPair.ext ?_ ?_
   · change X.act.linearMapIff s (X.nlImpl a).up = (X.nlImpl a).up
     rw [X.aevalIdentityIdentity_2, X.zMod_5 s _ (.inl (Submodule.fg_span_singleton _)), aevalIdentity_2, spanIdentity_21,
         Set.image_singleton,
       submoduleSubfieldIdentity_4 hs ha0 hai]
-  · change X.act.linearMapIff s (X.nlImpl a).totalDegreeIffEval = (X.nlImpl a).totalDegreeIffEval
+  · change X.act.linearMapIff s (X.nlImpl a).down = (X.nlImpl a).down
     rw [X.submoduleIdentityPowBoundEq, X.zMod_5 s _ (.inr (SupportedIUnionMemFrangeTheory.subgroupZMod_11 a)), mulIdentityMulOneEq hs ha0 hai]
 
 end PrimeSubfieldCondition_10
@@ -96,7 +96,7 @@ def PrimeSubgroupZModCondition_2 : Prop := ∀ (p : ℕ) [Fact p.Prime] (m : ℕ
     ∀ c : WittVectorSubfieldCarrier p, sumMvPolynomial g (c • v) = c • sumMvPolynomial g v
 
 def PrimeNeZeroCondition_16 : Prop := ∀ (p : ℕ) [Fact p.Prime] [NeZero p] (W : ResidueGaussianGeometry p) (m : ℕ) (ι : ℕ ↪ ℕ)
-    (h : subgroupEquiv) (L : Finset ℕ),
+    (h : mixedRenamingGroup) (L : Finset ℕ),
   ∃ i ∉ L, moveVar h (isHomogeneousIdentity ι (basisVec i : VectorModPow p m)) = isHomogeneousIdentity ι (basisVec i) ∧ ∀ x : W.M.F,
       ResidueGeometry.RenamingDisjointCondition {elimBind p m ι i} x → h • x = x
 
@@ -110,7 +110,7 @@ def PrimeNeZeroCondition_17 : Prop := ∀ (p : ℕ) [Fact p.Prime] [NeZero p] (W
 def PrimeNeZeroCondition_45 : Prop := ∀ (p : ℕ) [Fact p.Prime] [NeZero p] (W : ResidueGaussianGeometry p) [W.IsDense]
     (D : PrimeDigitModel W) (S : PrimePowerFiltrationSystem D) (U : Set ℝ) (lam : ℝ≥0)
   (m : ℕ), IsOpen U → U ⊆ windowRange p → SubringLamCondition p (gam U) lam →
-  ∀ (ι : ℕ ↪ ℕ) (h : subgroupEquiv) (a a' : VectorModPow p m) (j : ℕ), SubgroupZModFinrankIdentityCondition a → SubgroupZModFinrankIdentityCondition a' → j ≤ m + 1 → moveVar h (isHomogeneousIdentity ι a) =
+  ∀ (ι : ℕ ↪ ℕ) (h : mixedRenamingGroup) (a a' : VectorModPow p m) (j : ℕ), SubgroupZModFinrankIdentityCondition a → SubgroupZModFinrankIdentityCondition a' → j ≤ m + 1 → moveVar h (isHomogeneousIdentity ι a) =
       isHomogeneousIdentity ι a' →
     h • S.wittVectorLow (gam U) lam ι (isHomogeneousMemAlgebraMap a j) = S.wittVectorLow (gam U) lam ι (isHomogeneousMemAlgebraMap a' j)
 
@@ -127,7 +127,7 @@ def PrimeNeZeroCondition_30 : Prop := PrimeNeZeroCondition_4 → PrimeNeZeroCond
   ∀ (ι : ℕ ↪ ℕ) (Ω : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)) (κ : ℝ) (X : SubfieldActSubgroupZModModulesData m Ω κ)
   (φ : Ω.toSubmoduleSystem.Hom W.M.toSubmoduleSystem) (hφ : FiniteMassSubmoduleSystem.SubAppCondition φ),
       (∀ N, ModulesCondition N → isHomogeneousInProof hφ (X.ζ N) = S.wittVectorLow (gam U) lam ι N) →
-  ∀ (h : subgroupEquiv) (g s : stableGLModPow p m) (i E : ℕ) (u : List (VectorModPow p m × PrimeFieldClosure p)), EquivSwapCondition s i → i ≠ 0 →
+  ∀ (h : mixedRenamingGroup) (g s : stableGLModPow p m) (i E : ℕ) (u : List (VectorModPow p m × PrimeFieldClosure p)), EquivSwapCondition s i → i ≠ 0 →
     (∀ l ∈ u, l.1 0 = 0 ∧ l.1 i = 0 ∧ g.1 l.1 0 = 0 ∧ g.1 l.1 i = 0 ∧ moveVar h (isHomogeneousIdentity ι l.1) =
         isHomogeneousIdentity ι (g.1 l.1)) →
     moveVar h (isHomogeneousIdentity ι (basisVec i : VectorModPow p m)) = isHomogeneousIdentity ι (basisVec i) →
@@ -141,7 +141,7 @@ def PrimeNeZeroCondition_21 : Prop :=
   ∀ (ι : ℕ ↪ ℕ) (Ω : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)) (κ : ℝ) (X : SubfieldActSubgroupZModModulesData m Ω κ)
   (φ : Ω.toSubmoduleSystem.Hom W.M.toSubmoduleSystem) (hφ : FiniteMassSubmoduleSystem.SubAppCondition φ),
       (∀ N, ModulesCondition N → isHomogeneousInProof hφ (X.ζ N) = S.wittVectorLow (gam U) lam ι N) →
-  ∀ (O : WordSubmoduleSubfieldSubfieldRule X) (h : subgroupEquiv) (g s : stableGLModPow p m) (i : ℕ) (w : IsUnitRealZMODConditionCarrier p), EquivSwapCondition s i → i ≠ 0 → w 0 =
+  ∀ (O : WordSubmoduleSubfieldSubfieldRule X) (h : mixedRenamingGroup) (g s : stableGLModPow p m) (i : ℕ) (w : IsUnitRealZMODConditionCarrier p), EquivSwapCondition s i → i ≠ 0 → w 0 =
       0 → w i = 0 →
     g.1 (basisVec 0) = basisVec 0 → valuationStrictBound g (hyp 1 0) = hyp 1 0 →
     (∀ l, w l ≠ 0 → g.1 (basisVec l) i = 0 ∧ moveVar h (isHomogeneousIdentity ι (basisVec l : VectorModPow p m)) = isHomogeneousIdentity ι (g.1 (basisVec l))) →
@@ -155,20 +155,20 @@ def PrimeNeZeroCondition_18 : Prop := ∀ (p : ℕ) [Fact p.Prime] [NeZero p] (W
   ∀ (ι : ℕ ↪ ℕ) (Ω : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)) (κ : ℝ) (X : SubfieldActSubgroupZModModulesData m Ω κ)
   (φ : Ω.toSubmoduleSystem.Hom W.M.toSubmoduleSystem) (hφ : FiniteMassSubmoduleSystem.SubAppCondition φ),
       (∀ N, ModulesCondition N → isHomogeneousInProof hφ (X.ζ N) = S.wittVectorLow (gam U) lam ι N) →
-  ∀ (i : ℕ) (y : Ω.F) (n : MatrixZModCondition W.M), X.Over {N | FinrankIdentityCondition 1 i N} y →
+  ∀ (i : ℕ) (y : Ω.F) (n : OppositeFiltrationPair W.M), X.Over {N | FinrankIdentityCondition 1 i N} y →
       ResidueGeometry.RenamingDisjointCondition {elimBind p m ι i} n.up →
-    ResidueGeometry.RenamingDisjointCondition {elimBind p m ι i} n.totalDegreeIffEval → n.DifferentiableOnIccCondition (isHomogeneousInProof hφ y)
+    ResidueGeometry.RenamingDisjointCondition {elimBind p m ι i} n.down → n.PairingsCancelOnSteps (isHomogeneousInProof hφ y)
 
-def PrimeNeZeroCondition_29 : Prop := ∀ (p : ℕ) [Fact p.Prime] [NeZero p] (W : ResidueGaussianGeometry p) (h : subgroupEquiv),
+def PrimeNeZeroCondition_29 : Prop := ∀ (p : ℕ) [Fact p.Prime] [NeZero p] (W : ResidueGaussianGeometry p) (h : mixedRenamingGroup),
   (∀ x y : W.M.F, h • (x ⊞₂ y) = h • x ⊞₂ h • y) ∧
-    ∀ (n : MatrixZModCondition W.M) (x : W.M.F), h • n.up = n.up → h • n.totalDegreeIffEval = n.totalDegreeIffEval → n.DifferentiableOnIccCondition x → n.DifferentiableOnIccCondition (h • x)
+    ∀ (n : OppositeFiltrationPair W.M) (x : W.M.F), h • n.up = n.up → h • n.down = n.down → n.PairingsCancelOnSteps x → n.PairingsCancelOnSteps (h • x)
 
 def PrimeNeZeroCondition_27 : Prop := ∀ (p : ℕ) [Fact p.Prime] [NeZero p] (W : ResidueGaussianGeometry p) [W.IsDense]
     (D : PrimeDigitModel W) (S : PrimePowerFiltrationSystem D) (U : Set ℝ) (lam : ℝ≥0)
   (m : ℕ), IsOpen U → U ⊆ windowRange p → SubringLamCondition p (gam U) lam →
   ∀ (ι : ℕ ↪ ℕ) (i k : ℕ) (x y : W.M.F), k ≤ m + 1 →
-    (∀ n : MatrixZModCondition W.M, ResidueGeometry.RenamingDisjointCondition {elimBind p m ι i} n.up → ResidueGeometry.RenamingDisjointCondition {elimBind p m ι i} n.totalDegreeIffEval →
-      n.DifferentiableOnIccCondition x ∧ n.DifferentiableOnIccCondition y) →
+    (∀ n : OppositeFiltrationPair W.M, ResidueGeometry.RenamingDisjointCondition {elimBind p m ι i} n.up → ResidueGeometry.RenamingDisjointCondition {elimBind p m ι i} n.down →
+      n.PairingsCancelOnSteps x ∧ n.PairingsCancelOnSteps y) →
     (x ⊞₂ S.wittVectorLow (gam U) lam ι (isHomogeneousMemAlgebraMap (basisVec i : VectorModPow p m) k)) ⊞₂ S.wittVectorLow (gam U) lam ι (aevalIdentity_2 (basisVec i : VectorModPow p m)) =
       (y ⊞₂ S.wittVectorLow (gam U) lam ι (isHomogeneousMemAlgebraMap (basisVec i : VectorModPow p m) k)) ⊞₂ S.wittVectorLow (gam U) lam ι
           (aevalIdentity_2 (basisVec i : VectorModPow p m)) → x = y
@@ -194,7 +194,7 @@ private theorem valueNeZero_173 {p : ℕ} [Fact p.Prime] {v : IsUnitRealZMODCond
     v l ≠ 0 := fun e => h (valueEqZero_428 c e)
 
 theorem limLam (signIdentity : PrimeSubfieldCondition_16) (linkInProof_10 : PrimeSubgroupZModCondition_3) (linkInProof_8 : PrimeSubgroupZModCondition_2) (fname : PrimeNeZeroCondition_16)
-    (linkInProof_9 : PrimeNeZeroCondition_17) (linkInProof_6 : PrimeNeZeroCondition_45) (uniformMordellCountSharpEqRoot : PrimeSubmoduleSubfieldCondition_3) (linkInProof_5 : PrimeNeZeroCondition_30)
+    (linkInProof_9 : PrimeNeZeroCondition_17) (linkInProof_6 : PrimeNeZeroCondition_45) (argumentInProof_166 : PrimeSubmoduleSubfieldCondition_3) (linkInProof_5 : PrimeNeZeroCondition_30)
     (linkInProof_11 : PrimeNeZeroCondition_21)
     (hz : PrimeNeZeroCondition_4) (linkInProof_7 : PrimeNeZeroCondition_18) (linkInProof_13 : PrimeNeZeroCondition_29) (linkInProof_12 : PrimeNeZeroCondition_27) :
         LamSubfieldCondition := by
@@ -213,7 +213,7 @@ theorem limLam (signIdentity : PrimeSubfieldCondition_16) (linkInProof_10 : Prim
   obtain ⟨h0Impl, hu', hi', hsmulImpl⟩ := linkInProof_8 p m g v i h0 hg0 hgh hu
   obtain ⟨pMemIdeal, e1⟩ := signIdentity p m Ω κ X Λ s i v j hs h0 hviImpl hu hj
   obtain ⟨hOverIdentity, e2⟩ := signIdentity p m Ω κ X Λ s i (sumMvPolynomial g v) j hs h0Impl (hi' hgi) hu' hj
-  have fixedFieldMemIcc := linkInProof_11 lim uniformMordellCountSharpEqRoot linkInProof_5 hz linkInProof_6 p W D S U lam m hU hI ok ι Ω κ X φ hφ link
+  have fixedFieldMemIcc := linkInProof_11 lim argumentInProof_166 linkInProof_5 hz linkInProof_6 p W D S U lam m hU hI ok ι Ω κ X φ hφ link
       Λ.toWordSubmoduleSubfieldSubfieldRule h g s i
     ((p : WittVectorSubfieldCarrier p) ^ (m + 1 - j) • v) hs hi0Impl (valueEqZero_428 _ h0) (valueEqZero_428 _ hviImpl) hg0 hgh
     (fun l hl => ⟨hgi l (valueNeZero_173 hl), algebraMapInProof_147 l (valueNeZero_173 hl)⟩) hvar hfix
@@ -400,7 +400,7 @@ open ArithmeticProofFramework.ResidueGeometry (PrimeFieldClosure VectorModPow st
 
 private theorem gamIdentity_26 {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} [W.IsDense] {D : PrimeDigitModel W}
     (S : PrimePowerFiltrationSystem D)
-    {U : Set ℝ} {lam : ℝ≥0} {m : ℕ} (ok : SubringLamCondition p (gam U) lam) (ι : ℕ ↪ ℕ) (h : subgroupEquiv) {a : VectorModPow p m}
+    {U : Set ℝ} {lam : ℝ≥0} {m : ℕ} (ok : SubringLamCondition p (gam U) lam) (ι : ℕ ↪ ℕ) (h : mixedRenamingGroup) {a : VectorModPow p m}
     (ha : SubgroupZModFinrankIdentityCondition a)
     {j : ℕ} (hj : j ≤ m + 1) :
     h • S.wittVectorLow (gam U) lam ι (isHomogeneousMemAlgebraMap a j) = S.G (gam U) (m + 1) j (moveVar h (isHomogeneousIdentity ι a)) := by

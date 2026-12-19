@@ -121,13 +121,13 @@ theorem depIndicatorLeSqrt (L : PolynomialAPosMeasurableCondition p n) {B : Set 
   by_cases hU : μ ∈ depInProof_20 L.a B e ∧ j < L.polynomialInProof_4
   · obtain ⟨hUnitsIdentity_2, hj⟩ := hU
     have hPolynomialIdentity_2 : μ ∈ B := hUnitsIdentity_2.1.1
-    have hArtinLSeriesIdentity_5 : μ ∉ artinLSeries_5 L.a := hUnitsIdentity_2.1.2
+    have argumentInProof_268 : μ ∉ tailSet L.a := hUnitsIdentity_2.1.2
     have hUe : |(L.a : ℝ) - e * μ| < μ / 3 := hUnitsIdentity_2.2
     have hABound_4 : μ < 0.76 * L.a := by
-      have : ¬ (0.76 * (L.a : ℝ) ≤ μ) := hArtinLSeriesIdentity_5
+      have : ¬ (0.76 * (L.a : ℝ) ≤ μ) := argumentInProof_268
       linarith
     have hb : (L.b j μ : ℝ) = 1 := by
-      rw [hB.2 j μ hArtinLSeriesIdentity_5, if_pos ⟨hj, hPolynomialIdentity_2⟩]
+      rw [hB.2 j μ argumentInProof_268, if_pos ⟨hj, hPolynomialIdentity_2⟩]
       rfl
     set A : ℝ := 3 * L.a * ((L.c j μ : ℝ) + r / 2) with coeNonneg_2
     set g : ℝ := continuousLinearMapProj_3 L.a e μ with coeNonneg_4
@@ -138,7 +138,7 @@ theorem depIndicatorLeSqrt (L : PolynomialAPosMeasurableCondition p n) {B : Set 
       linarith
     have hc0 : (0 : ℝ) ≤ L.c j μ := NNReal.coe_nonneg _
     have hr0 : (0 : ℝ) ≤ r := Nat.cast_nonneg _
-    have existsDenCast : ∀ i : Fin (r + 1), (depIndicator r L.a L.c L.polynomialInProof_4 B e i j μ : ℝ) = A + g * matrixZMod r i := by
+    have argumentInProof_398 : ∀ i : Fin (r + 1), (depIndicator r L.a L.c L.polynomialInProof_4 B e i j μ : ℝ) = A + g * matrixZMod r i := by
       intro i
       simp only [depIndicator, Set.indicator_of_mem hUnitsIdentity_2, if_pos hj]
       rw [Real.coe_toNNReal]
@@ -180,7 +180,7 @@ theorem depIndicatorLeSqrt (L : PolynomialAPosMeasurableCondition p n) {B : Set 
       push_cast
       ring
     rw [iccIdentity_9]
-    simp only [hEquivPerm, existsDenCast]
+    simp only [hEquivPerm, argumentInProof_398]
     have hδ : (δ : ℝ) * ∑ i : Fin (r + 1), 2 * matrixZMod r i * ((A + g * matrixZMod r i) * μ) =
         (2 * δ * μ) * ∑ i : Fin (r + 1), matrixZMod r i * (A + g * matrixZMod r i) := by
       rw [Finset.mul_sum, Finset.mul_sum]
@@ -248,7 +248,7 @@ theorem coneEqRange_2 {r : ℕ} (a b : FinSignTypeAttributeData r) (ha : ∀ i j
   exact integrableGtMeasure_12 (ha i j) (hb i j) hOneIdentityIdentity_2 hAddEqBy_44
 
 theorem measurableSetDep {a : ℝ} {B : Set ℝ} (hB : MeasurableSet B) (e : ℕ) : MeasurableSet (depInProof_20 a B e) := by
-  unfold depInProof_20 artinLSeries_5
+  unfold depInProof_20 tailSet
   refine (hB.diff (measurableSet_le measurable_const measurable_id)).inter ?_
   exact measurableSet_lt (by fun_prop) (by fun_prop)
 

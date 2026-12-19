@@ -161,7 +161,7 @@ theorem valueNeZero_105 {M ε : Matrix (Fin r) (Fin r) Ω} (hM : ∀ i j, i < j 
     (appendInProof_8 : UnivSupCondition b ν (M * ε)) (i : Fin r) : M i i ≠ 0 := by
   have hu : IsUnit (M * ε) := Matrix.linearIndependent_rows_iff_isUnit.1 appendInProof_8.linearIndependentGtPow
   have hd := ((Matrix.isUnit_iff_isUnit_det _).1 hu).ne_zero
-  rw [Matrix.det_mul, Matrix.det_of_isLowerTriangular M fun k l existsDenCast => hM k l existsDenCast] at hd
+  rw [Matrix.det_mul, Matrix.det_of_isLowerTriangular M fun k l argumentInProof_398 => hM k l argumentInProof_398] at hd
   exact Finset.prod_ne_zero_iff.1 (left_ne_zero_of_mul hd) i (Finset.mem_univ i)
 
 theorem castLEEqSum {V : Type} [AddCommMonoid V] {n : ℕ} (h : n ≤ r) (g : Fin r → V)
@@ -179,7 +179,7 @@ theorem integralIdentityEqCastLE_2 (nlImpl : ContinuousEtaleCoordinatesCondition
       (∏ k : Fin n, b (M (Fin.castLE h k) (Fin.castLE h k)))⁻¹ := by
   set IntermediateFieldBaseSubmoduleSum : Matrix (Fin n) (Fin n) Ω := Matrix.of fun k l => M (Fin.castLE h k) (Fin.castLE h l)
   have hdetImpl : IntermediateFieldBaseSubmoduleSum.det = ∏ k, M (Fin.castLE h k) (Fin.castLE h k) :=
-    Matrix.det_of_isLowerTriangular IntermediateFieldBaseSubmoduleSum fun k l existsDenCast => hM _ _ ((Fin.castLE_lt_castLE_iff h).2 existsDenCast)
+    Matrix.det_of_isLowerTriangular IntermediateFieldBaseSubmoduleSum fun k l argumentInProof_398 => hM _ _ ((Fin.castLE_lt_castLE_iff h).2 argumentInProof_398)
   have hdet0 : IntermediateFieldBaseSubmoduleSum.det ≠ 0 := hdetImpl ▸ Finset.prod_ne_zero_iff.2 fun k _ => hd _
   have hF : UnivSupCondition b ν fun k : Fin n => ∑ j, M (Fin.castLE h k) j • ε j :=
     compApplySumIdentity appendInProof_8 (σ := Fin.castLE h) (Fin.castLE_injective h)
@@ -232,7 +232,7 @@ theorem spanRangeNorm : GroundConditionCondition := by
   have nlImpl : ∀ b : FieldPointAbsoluteValueStrictData L t, ContinuousEtaleCoordinatesCondition Ω (Fin r → Ω) (Fin r → Ω) b.1 := fun b =>
     k.spanRange_3.norm Ω (Fin r → Ω) (Fin r → Ω) b.1
   have dl := k.spanRange_3.degree L Ω t h (Fin r → Ω) (Fin r → Ω) (Fin r → Ω)
-  have aevalEqZero := k.meanInProof h
+  have argumentInProof_447 := k.meanInProof h
   have hli : LinearIndependent Ω ε := Matrix.linearIndependent_rows_of_det_ne_zero hε
   have hpre : ∀ n (hn : n ≤ r), LinearIndependent Ω fun k : Fin n => ε (Fin.castLE hn k) :=
     fun n hn =>
@@ -282,7 +282,7 @@ theorem spanRangeNorm : GroundConditionCondition := by
         funext b
         simp [integralIdentity, logLeNatAbs]
       rw [e]
-      exact aevalEqZero.vInProof.aevalIff
+      exact argumentInProof_447.vInProof.aevalIff
     rw [htop, hbot, sub_zero]
   · intro m hm i
     have appendInProof_8 : ∀ b : FieldPointAbsoluteValueStrictData L t, UnivSupCondition b.1 (ν b) fun i => ∑ j, m b i j • ε j := fun b =>
@@ -297,8 +297,8 @@ theorem spanRangeNorm : GroundConditionCondition := by
     have h0 := hdegImpl i i.2.le
     refine ⟨fun b => hd b i, ?_, ?_⟩
     · rw [hφ]
-      exact aevalEqZero.map₂ (fun x y => x - y) _ _ (by simp) h1.1 h0.1
+      exact argumentInProof_447.map₂ (fun x y => x - y) _ _ (by simp) h1.1 h0.1
     · rw [hφ, hstepImpl, h1.2, h0.2]
-      exact SmulPlaceReadConditionSInfData.intermediateFieldGt aevalEqZero.vInProof aevalEqZero.both h1.1 h0.1
+      exact SmulPlaceReadConditionSInfData.intermediateFieldGt argumentInProof_447.vInProof argumentInProof_447.both h1.1 h0.1
 
 end Arithmetic.Parshin.CanonicalClassInequality

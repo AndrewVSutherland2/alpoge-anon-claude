@@ -40,7 +40,7 @@ theorem evalIdentityEqTri (hM : M.mass = 1) (x y z : M.F) (s : OnePoint K) :
   rw [triEqEvalIdentity]
   exact evalIdentityIdentity_10 hM p injectiveOnePoint _ s _
 
-theorem triIdentity_2 (W : GaussianGeometry K) (g : subgroupEquiv) (x y z : W.M.F) : g • triImpl p x y z = triImpl p (g • x) (g • y) (g • z) := by
+theorem triIdentity_2 (W : GaussianGeometry K) (g : mixedRenamingGroup) (x y z : W.M.F) : g • triImpl p x y z = triImpl p (g • x) (g • y) (g • z) := by
   rw [triEqEvalIdentity, triEqEvalIdentity, evalIdentityIdentity_7 p W g injectiveOnePoint]
   congr 1
   funext i
@@ -79,7 +79,7 @@ theorem triIdentity_6 {x₁ x₂ x₃ y₁ y₂ y₃ : M.F} (o₁ : L2Filtration
     (keepInProof : L2Filtration.PairingsCancelOnSteps x₂ y₂ x₁) (keepInProof_2 : L2Filtration.PairingsCancelOnSteps x₃ y₃ x₁) (keepInProof_3 : L2Filtration.PairingsCancelOnSteps x₃ y₃ x₂) :
     triImpl p (x₁ ⊞₂ x₃) (x₂ ⊞₂ x₃) (x₁ ⊞₂ x₂) = (2 : ℝ≥0) • x₁ ⊞₂ (2 : ℝ≥0) • x₂ ⊞₂ (2 : ℝ≥0) • x₃ := by
   have k₃ : L2Filtration.PairingsCancelOnSteps x₃ y₃ (x₁ ⊞₂ x₂) :=
-    curInProof.iffStepAddComm.2 (IdealIndRenameBindData.box curInProof (curInProof.iffStepAddComm.1 keepInProof_2) (curInProof.iffStepAddComm.1 keepInProof_3))
+    curInProof.iffStepAddComm.2 (ConePairingsCancelAt.box curInProof (curInProof.iffStepAddComm.1 keepInProof_2) (curInProof.iffStepAddComm.1 keepInProof_3))
   have s₃ := triIdentity_4 p curInProof keepInProof_2 keepInProof_3 k₃ 1 1 0
   have s₂ := triIdentity_4 p o₂ keepInProof (topInProof_31 o₂) keepInProof 0 1 1
   have s₁ := triIdentity_4 p o₁ (topInProof_31 o₁) (topInProof_31 o₁) (topInProof_31 o₁) 1 0 1
@@ -93,7 +93,7 @@ theorem triEqPow {x₁ x₂ x₃ y₁ y₂ y₃ : M.F} (o₁ : L2Filtration.IsOp
       4 * (RadialMetricAction.radius x₁ ^ 2 + RadialMetricAction.radius x₂ ^ 2 + RadialMetricAction.radius x₃ ^ 2) := by
   rw [triIdentity_6 p o₁ o₂ curInProof keepInProof keepInProof_2 keepInProof_3]
   have e : RadialMetricAction.conePairing x₃ ((2 : ℝ≥0) • x₁ ⊞₂ (2 : ℝ≥0) • x₂) = 0 := by
-    rw [IdealIndRenameBindData.matrixIdentity_15 curInProof ((curInProof.iffStepAddComm.1 keepInProof_2).smul 2) ((curInProof.iffStepAddComm.1 keepInProof_3).smul 2),
+    rw [ConePairingsCancelAt.matrixIdentity_15 curInProof ((curInProof.iffStepAddComm.1 keepInProof_2).smul 2) ((curInProof.iffStepAddComm.1 keepInProof_3).smul 2),
       matrixIdentity_2, matrixIdentity_2, hMatrixEqZero_8, hMatrixEqZero_9]
     simp
   rw [powEqMatrix, powEqMatrix, matrixIdentity _ ((2 : ℝ≥0) • x₃), matrixIdentity_4 2 x₃, e, matrixIdentity_9, i₁₂,

@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 namespace MixedShimuraBounds.C.TotalDegreeCRawTheory
 open PureShimura MixedShimura MixedShimura.SubmoduleFinAttributeCandData MvPolynomial Metric PureShimura.AdelicGaloisAction.RangeIsAlgClosedCondition
-open PureShimuraBounds (A ContainsSpecialLinearImpl mvPowerSeries_3 mvPowerSeries submoduleCompletion casesZero)
+open PureShimuraBounds (A IsLarge mvPowerSeries_3 mvPowerSeries submoduleCompletion casesZero)
 open PureShimuraBounds.ValInvImpTheory (evalGtIdentity coeffEqSupport powIdentity_2 up)
 open MixedShimura.N (CardSubMembershipCondition subalgebraInProof_9 idealMatrix_2 subalgebraIffMul minpolyIdentityGt)
 open MixedShimura.J (jjImpl b2Impl tIdentity_15)
@@ -32,23 +32,23 @@ theorem castLeMatrix (h : mvPowerSeries_3 D R) (l : R ≤ R') : mvPowerSeries_3 
 theorem matrixInProof_221 (h : genSubgroupEquiv B R) (l : R ≤ R') : genSubgroupEquiv B R' :=
   ⟨castLeMatrix h.1 l, castLeMatrix h.2.1 l, castLeMatrix h.2.2.1 l, fun i j k =>
     let ⟨P, a, b, c, d⟩ := h.2.2.2 i j k; ⟨P, a, b.trans l, fun i => (c i).trans (Int.ofNat_le.2 l), d⟩⟩
-theorem castPosLtOfLtOfLe (a : SubmoduleFrameSubalgebraEmbGraphData) {y} (h : mvPowerSeries D R y) (b : ContainsSpecialLinearImpl R) (l : R ≤ R') : mvPowerSeries D R' y := by
+theorem castPosLtOfLtOfLe (a : SubmoduleFrameSubalgebraEmbGraphData) {y} (h : mvPowerSeries D R y) (b : IsLarge R) (l : R ≤ R') : mvPowerSeries D R' y := by
   obtain ⟨P, s, m, χ, w⟩ := h
   have p : (0 : ℝ) < R := Nat.cast_pos.2 (lt_of_lt_of_le (by norm_num) b)
   have q : (R : ℝ) ≤ R' := Nat.cast_le.2 l
   exact ⟨P, fun i j => ⟨(s i j).1.trans (Int.ofNat_le.2 l), (s i j).2.trans (Int.ofNat_le.2 l)⟩, m, χ,
     (a.G.f.conjInProof_19 _ Unit _ _ χ (one_div_pos.2 p) w).1 _ (one_div_pos.2 (p.trans_le q)) (one_div_le_one_div_of_le p q)⟩
-theorem polynomialIdentityUnfold (a : SubmoduleFrameSubalgebraEmbGraphData) (finrankIdentity_2 : SiegelModularVarieties.N.ArithmeticActionPolynomialIdentity) (grImpl : submoduleCompletion F) (b : ContainsSpecialLinearImpl R) (l : g + r ≤ R) {T : SiegelModularVarieties.Pt (g + r)} (h : MixedSiegelBounds.MorGtSubringCondition T) : OptimalSubvarieties.MorGtSubmoduleCondition (1 / F R) T := by
+theorem polynomialIdentityUnfold (a : SubmoduleFrameSubalgebraEmbGraphData) (finrankIdentity_2 : SiegelModularVarieties.N.ArithmeticActionPolynomialIdentity) (grImpl : submoduleCompletion F) (b : IsLarge R) (l : g + r ≤ R) {T : SiegelModularVarieties.Pt (g + r)} (h : MixedSiegelBounds.MorGtSubringCondition T) : OptimalSubvarieties.MorGtSubmoduleCondition (1 / F R) T := by
   have p : (0 : ℝ) < SiegelModularVarieties.N.polynomialIdentity g := by unfold SiegelModularVarieties.N.polynomialIdentity; positivity
   have q : (SiegelModularVarieties.N.polynomialIdentity g : ℝ) ≤ F R := Nat.cast_le.2 ((MixedSiegelBounds.S.mulBoundInProof_14 b (le_self_add.trans l)).trans (ackBoundPowBound (m := 0) grImpl b le_rfl))
   exact ⟨h.1, (a.G.f.submoduleCondition_5 _).2.1 _ _ _ (one_div_pos.2 (p.trans_le q)) (one_div_le_one_div_of_le p q) ((finrankIdentity_2 g).2 _ h.2.1), h.2.2⟩
-theorem topEqLam (grImpl : submoduleCompletion F) (b : ContainsSpecialLinearImpl k) (h1 : g + r ≤ k) (h2 : B.E.n ≤ k) : ∃ m, (∀ U (T : SiegelModularVarieties.Pt (g + r)), OptimalSubvarieties.bMemV U T < m ∧ OptimalSubvarieties.rNeDistBound U T < m) ∧
+theorem topEqLam (grImpl : submoduleCompletion F) (b : IsLarge k) (h1 : g + r ≤ k) (h2 : B.E.n ≤ k) : ∃ m, (∀ U (T : SiegelModularVarieties.Pt (g + r)), OptimalSubvarieties.bMemV U T < m ∧ OptimalSubvarieties.rNeDistBound U T < m) ∧
     (m + m + 2) * 3 ≤ F k ∧ Fintype.card (MixedShimura.N.toLexInProof B r) ≤ F k ∧ m * m * (F (F k) * k) ≤ F (F (F k)) := by
   have m1 : 4 * ((g + r) * (g + r)) + 1 ≤ A 3 k := PureShimuraBounds.ValInvImpTheory.ad b (evalGtIdentity b (coeffEqSupport b (by norm_num)) (evalGtIdentity b (j := 0) h1 h1)) (coeffEqSupport b (by norm_num))
   have prodEqMul := evalGtIdentity b (PureShimuraBounds.ValInvImpTheory.ad b (j := 0) h1 h1) (PureShimuraBounds.ValInvImpTheory.ad b (j := 0) h1 h1)
   have l1 := (rStrictBound grImpl k).le
   have l2Impl := (rStrictBound grImpl (F k)).le
-  have b2Impl : ContainsSpecialLinearImpl (F (F k)) := b.trans (l1.trans l2Impl)
+  have b2Impl : IsLarge (F (F k)) := b.trans (l1.trans l2Impl)
   have maxLeMaxRightMap := ((up m1).trans (grImpl.le k)).trans l2Impl
   refine ⟨4 * ((g + r) * (g + r)) + 1, fun U T => ?_, (up (evalGtIdentity b (PureShimuraBounds.ValInvImpTheory.ad b (PureShimuraBounds.ValInvImpTheory.ad b m1 m1) (coeffEqSupport b (a := 2) (by norm_num)))
     (coeffEqSupport b (a := 3) (by norm_num)))).trans (grImpl.le k), le_trans ?_
@@ -94,7 +94,7 @@ theorem submoduleInProof_593 {B₂ : SubmoduleFinAttributeCandData (g + g)} {e :
 
 variable (l1 : LieMinpolyIdentityCondition) (rel : MvPolynomialCardCondition) (grImpl : submoduleCompletion F) {κ β : Type} {θ : MatrixMvPolynomialCondition B.D.n ℝ → κ → ℂ} {𝔉 : MatrixMvPolynomialCondition B.D.n ℝ → Prop}
 include l1 rel grImpl
-theorem sMemEval (l2Impl : MinpolyIdentityIsOpenCondition) {j : B.P r → B'.P r'} (matrixMvPolynomial : submoduleInProof_31 j) (bkImpl : ContainsSpecialLinearImpl k) (raw : submoduleValuationSubring_2 r M B θ 𝔉 (F k) (F (F k))) (h1 : g' + r' ≤ k)
+theorem sMemEval (l2Impl : MinpolyIdentityIsOpenCondition) {j : B.P r → B'.P r'} (matrixMvPolynomial : submoduleInProof_31 j) (bkImpl : IsLarge k) (raw : submoduleValuationSubring_2 r M B θ 𝔉 (F k) (F (F k))) (h1 : g' + r' ≤ k)
     (h2 : B'.E.n ≤ k) {T : Finset (B.P r)} {l : B.P r → B'.L r'} {f : β → MvPolynomial (OptimalSubvarieties.elimAddCases g r M × κ) ℂ} (e0 : 0 < e) (e1 : e ≤ k)
     (n1 : 1 ≤ N) (hf : ∀ i, SiegelOptimalBounds.SubfieldWittVectorCondition Set.univ (F k) (f i)) (hT : ∀ p ∈ T, MixedSiegelBounds.MorGtSubringCondition p.1 ∧ 𝔉 p.2 ∧ p ∈ B.X r ∧ IntegralIdentityLogCondition (l p) (j p) ∧
       (∀ i, eval (intermediateFieldIdentity (OptimalSubvarieties.co M) θ p) (f i) = 0) ∧ ∃ v, CardSubMembershipCondition (l p) (k * N ^ k) v) (hc : F (F (F k)) * (N : ℝ) ^ (1 / (e : ℝ)) < T.card) :
@@ -121,8 +121,8 @@ theorem sMemEval (l2Impl : MinpolyIdentityIsOpenCondition) {j : B.P r → B'.P r
   obtain ⟨_, hp, p', hp', x, d, r1, r2, rfl, addBound, zMod_4, hboundaryEq⟩ := raw (k * e) _ L β (k * N ^ k) T' v f Q' (Nat.mul_pos mvPolynomialInProof e0)
     ((up (evalGtIdentity bkImpl (j := 0) le_rfl e1)).trans (grImpl.le k)) prodEqMul (one_le_mul_of_one_le_of_one_le k1Impl (one_le_pow₀ (Nat.one_le_cast.2 n1))) hf
     (fun i => (u1 i).trans ((q1Impl i).trans (le_trans (by have := μ.1.2; have := μ.2.2; dsimp only; omega) m1))) (fun p m =>
-      let ⟨t1, t2, t3Impl, univPiFinset, ltOfLeOfNeSubAddCancel, _⟩ := hT p (s1 m)
-      ⟨t1, t2, ltOfLeOfNeSubAddCancel, (wittVector _ p t3Impl).2 (s2 p m ▸ (subalgebraIffMul a b (hvImpl p (s1 m)) univPiFinset (matrixMvPolynomial.mem p t3Impl)).2 univPiFinset), (hvImpl p (s1 m)).valuationLePow⟩) (lt_of_le_of_lt (by
+      let ⟨t1, t2, t3Impl, univPiFinset, argumentInProof_482, _⟩ := hT p (s1 m)
+      ⟨t1, t2, argumentInProof_482, (wittVector _ p t3Impl).2 (s2 p m ▸ (subalgebraIffMul a b (hvImpl p (s1 m)) univPiFinset (matrixMvPolynomial.mem p t3Impl)).2 univPiFinset), (hvImpl p (s1 m)).valuationLePow⟩) (lt_of_le_of_lt (by
       rw [Real.mul_rpow (by positivity) (by positivity), ← Real.rpow_natCast N, ← Real.rpow_mul N.cast_nonneg,
         show (k : ℝ) * (1 / (k * e : ℕ)) = 1 / e by push_cast; field_simp, Nat.cast_mul (F _), mul_assoc]
       exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right ((Real.rpow_le_rpow_of_exponent_le k1Impl
@@ -146,8 +146,8 @@ theorem addGtImp_2 (l2Impl : MinpolyIdentityIsOpenCondition) : BinaryPolynomialT
   have h2 := finiteTypeEqSpec.2.2.2.1.2.1.1
   exact sMemEval a b l1 rel grImpl l2Impl linearMapEqAlgHom (factorialBoundIdentity.trans (by omega)) cardGt (by omega) (by omega) e0 (by omega) n1
     (fun k => ⟨(hf k).1.imp fun _ h => ⟨h.1.trans s3Impl, h.2⟩, (hf k).2⟩) (fun p m =>
-      let ⟨t1, t2, t3Impl, univPiFinset, ltOfLeOfNeSubAddCancel⟩ := hT p m
-      ⟨t1, castPosLtOfLtOfLe a t2 factorialBoundIdentity s3Impl, ⟨t1.1, t2.choose_spec.2.1⟩, t3Impl, ltOfLeOfNeSubAddCancel, dt g _ _ _ (by omega) (matrixInProof_221 finiteTypeEqSpec.2 (by omega)) N _ p n1 (polynomialIdentityUnfold a finrankIdentity_2 grImpl factorialBoundIdentity h1 t1)
+      let ⟨t1, t2, t3Impl, univPiFinset, argumentInProof_482⟩ := hT p m
+      ⟨t1, castPosLtOfLtOfLe a t2 factorialBoundIdentity s3Impl, ⟨t1.1, t2.choose_spec.2.1⟩, t3Impl, argumentInProof_482, dt g _ _ _ (by omega) (matrixInProof_221 finiteTypeEqSpec.2 (by omega)) N _ p n1 (polynomialIdentityUnfold a finrankIdentity_2 grImpl factorialBoundIdentity h1 t1)
         (castPosLtOfLtOfLe a t2 factorialBoundIdentity (by omega)) t3Impl univPiFinset⟩) ((mul_le_mul_of_nonneg_right s4Impl (by positivity)).trans_lt hc)
 theorem existsMulAutConj (l2Impl : MinpolyIdentityIsOpenCondition) (fractionRingAlgebraMap : C.SubgroupZModSubalgebraCondition F) : SubringSubgroupZModCondition (casesZero F) S := fun g M lv i _ R finiteTypeEqSpec B₂ e₂ s q mulBoundInProof j1Impl j2Impl e β N T l f e0 e1 n1 hf hT hc => by
   obtain ⟨s1, s2, s3Impl, s4Impl, cardGt⟩ := mulEqDiagonal grImpl rw lv finiteTypeEqSpec
@@ -156,8 +156,8 @@ theorem existsMulAutConj (l2Impl : MinpolyIdentityIsOpenCondition) (fractionRing
   have h2 := mulBoundInProof.2.2.1.2.1.1
   exact sMemEval a b l1 rel grImpl l2Impl (submoduleInProof_593 a b q ⟨j1Impl.1, j2Impl.choose_spec.2.1⟩) (factorialBoundIdentity.trans (by omega)) cardGt (by omega) (by omega) e0 (by omega) n1
     (fun k => ⟨(hf k).1.imp fun _ h => ⟨h.1.trans s3Impl, h.2⟩, (hf k).2⟩) (fun p m =>
-      let ⟨t1, t2, t3Impl, univPiFinset, ltOfLeOfNeSubAddCancel⟩ := hT p m
-      ⟨t1, castPosLtOfLtOfLe a t2 factorialBoundIdentity s3Impl, ⟨t1.1, t2.choose_spec.2.1⟩, t3Impl, ltOfLeOfNeSubAddCancel, dt _ _ _ _ (by omega) (matrixInProof_221 mulBoundInProof (by omega)) N _ (jjImpl e₂ s p) n1
+      let ⟨t1, t2, t3Impl, univPiFinset, argumentInProof_482⟩ := hT p m
+      ⟨t1, castPosLtOfLtOfLe a t2 factorialBoundIdentity s3Impl, ⟨t1.1, t2.choose_spec.2.1⟩, t3Impl, argumentInProof_482, dt _ _ _ _ (by omega) (matrixInProof_221 mulBoundInProof (by omega)) N _ (jjImpl e₂ s p) n1
         (((a.l.lieCondition g _ g _).1 _ _).2.1 _ (polynomialIdentityUnfold a finrankIdentity_2 grImpl factorialBoundIdentity h1 j1Impl) (polynomialIdentityUnfold a finrankIdentity_2 grImpl factorialBoundIdentity h1 t1)) (fractionRingAlgebraMap.1 _ _ _ e₂ R _ _ q finiteTypeEqSpec.2.1 finiteTypeEqSpec.2.1 j2Impl t2) t3Impl univPiFinset⟩)
     ((mul_le_mul_of_nonneg_right s4Impl (by positivity)).trans_lt hc)
 theorem uniformPoints_8 (fx : SubmoduleSubmoduleCondition_4) : AlgebraicIndependentIsIntegral (casesZero F) S := fun g M lv i _ R finiteTypeEqSpec l V T ⟨𝒢, hf, hV⟩ hT hc => by

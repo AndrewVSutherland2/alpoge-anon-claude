@@ -245,7 +245,7 @@ theorem CoeffAlgebraicIndependentExpIhzData.strictMonoMemSubalgebra_2 {M : ℕ} 
   obtain ⟨t₀, ht₀⟩ := siegelMatrix (g := g)
   obtain ⟨σ₀, hValuationGt, hPerm_4⟩ := valueNeZero_158 hM0Impl h4 ht₀
   obtain ⟨χ, hχ⟩ : ∃ χ : subalgebraOpens g, χ = ∏ s, expInProof_5 M (σ₀ s) := ⟨_, rfl⟩
-  have hValueEqZero_20 : χ ≠ 0 := by
+  have argumentInProof_422 : χ ≠ 0 := by
     obtain ⟨x₁, hx₁, hκ⟩ := matrixIdentity_48 ht₀ 1
     intro h0
     have h1 : χ.1 x₁ = expInProof_27 M (matrixInProof_117 t₀) σ₀ := by
@@ -257,7 +257,7 @@ theorem CoeffAlgebraicIndependentExpIhzData.strictMonoMemSubalgebra_2 {M : ℕ} 
   have hDerivationEqAlgebraMap : χ ∈ subalgebraInProof_40 g M :=
     hχ ▸ prod_mem fun s _ => Algebra.subset_adjoin (expMembership_3 M (σ₀ s))
   obtain ⟨q, hq0Impl, hq⟩ := (halg N χ hDerivationEqAlgebraMap).exists_nonzero_coeff_and_aeval_eq_zero
-    (mem_nonZeroDivisors_of_ne_zero hValueEqZero_20)
+    (mem_nonZeroDivisors_of_ne_zero argumentInProof_422)
   have hP : ∀ j, ∃ P : MvPolynomial (arithmeticAbelianHeights_4 g) ℂ, MvPolynomial.aeval N.natDegreeIdentity P = (q.coeff j : subalgebraOpens g) := by
     intro j
     exact (AlgHom.mem_range _).1 ((Algebra.adjoin_range_eq_range_aeval ℂ N.natDegreeIdentity).le (q.coeff j).2)
@@ -342,23 +342,23 @@ theorem CoeffAlgebraicIndependentExpIhzData.strictMonoMemSubalgebra_2 {M : ℕ} 
       by_contra hK0
       replace hK0 := not_lt.1 hK0
       nlinarith [Real.exp_pos (-c' * hermiteInProof (matrixInProof_68 ((imageUniv_3 n).map (x n).1)))]
-    have differentiableOnEqExp : Real.log (L / K) ≤ -c' * hermiteInProof (matrixInProof_68 ((imageUniv_3 n).map (x n).1)) := by
+    have argumentInProof_397 : Real.log (L / K) ≤ -c' * hermiteInProof (matrixInProof_68 ((imageUniv_3 n).map (x n).1)) := by
       rw [Real.log_le_iff_le_exp (div_pos hL hK0), div_le_iff₀ hK0, mul_comm]
       exact hLK
     rw [hT₀, le_div_iff₀ hc']
     calc hermiteInProof (matrixInProof_68 ((imageUniv_3 n).map (x n).1)) * c' =
           -(-c' * hermiteInProof (matrixInProof_68 ((imageUniv_3 n).map (x n).1))) := by ring
-      _ ≤ -Real.log (L / K) := neg_le_neg differentiableOnEqExp
+      _ ≤ -Real.log (L / K) := neg_le_neg argumentInProof_397
   obtain ⟨y, hy⟩ : ∃ y : ℕ → arithmeticAbelianHeights_4 g → ℂ, ∀ n, y n = elimInProof_165 M ((imageUniv_3 n).map (x n).1) :=
     ⟨_, fun _ => rfl⟩
   have hymemImpl : ∀ n, y n ∈ opensInProof g := fun n => by
     rw [hy n]
     exact elimMemOpens M ((imageUniv_3 n).mapsTo (x n).2)
-  obtain ⟨ToMultisetCondition, hunitInProof_6⟩ : ∃ ToMultisetCondition : ℝ, ToMultisetCondition = A / c₀ + (M : ℝ) ^ 2 + |T₀| / c := ⟨_, rfl⟩
+  obtain ⟨argumentInProof_515, hunitInProof_6⟩ : ∃ argumentInProof_515 : ℝ, argumentInProof_515 = A / c₀ + (M : ℝ) ^ 2 + |T₀| / c := ⟨_, rfl⟩
   have hasCompactSupportInProof_5 : 0 ≤ A / c₀ := div_nonneg hA0Impl hPowerSeriesDistinct_2.le
   have isPreconnectedInProof_12 : 0 ≤ |T₀| / c := div_nonneg (abs_nonneg _) hc.le
   have hyb : ∀ n, ‖fun a => (expInProof_5 M a).1 (x n)‖ ≤ A → L ≤ ‖χ.1 (x n)‖ →
-      y n ∈ Metric.closedBall 0 ToMultisetCondition := by
+      y n ∈ Metric.closedBall 0 argumentInProof_515 := by
     intro n hAn hOneLeLog_2
     obtain ⟨hκ, hT⟩ := hgood n hAn hOneLeLog_2
     rw [mem_closedBall_zero_iff, pi_norm_le_iff_of_nonneg (by rw [hunitInProof_6]; positivity)]
@@ -368,7 +368,7 @@ theorem CoeffAlgebraicIndependentExpIhzData.strictMonoMemSubalgebra_2 {M : ℕ} 
       rw [hy n]
       calc ‖elimInProof_165 M ((imageUniv_3 n).map (x n).1) none‖ = ‖(imageUniv_3 n).map (x n).1 none‖ := rfl
         _ ≤ A / c₀ := hκ
-        _ ≤ ToMultisetCondition := by
+        _ ≤ argumentInProof_515 := by
           rw [hunitInProof_6, add_assoc]
           exact le_add_of_nonneg_right (by positivity)
     | some p =>
@@ -381,7 +381,7 @@ theorem CoeffAlgebraicIndependentExpIhzData.strictMonoMemSubalgebra_2 {M : ℕ} 
           rw [elimIdentity_105]
           exact (matrixBound_274 hc (hSn n) p).trans
             (div_le_div_of_nonneg_right (hT.trans (le_abs_self _)) hc.le)
-        _ ≤ ToMultisetCondition := by
+        _ ≤ argumentInProof_515 := by
           rw [hunitInProof_6, add_assoc]
           exact le_add_of_nonneg_left hasCompactSupportInProof_5
   have : NeZero (8 * M ^ 2) := ⟨by positivity⟩
@@ -389,7 +389,7 @@ theorem CoeffAlgebraicIndependentExpIhzData.strictMonoMemSubalgebra_2 {M : ℕ} 
   have hinf : {n | (imageUniv_3 n).equivPerm_13 = key}.Infinite := Set.infinite_coe_iff.1 hkeyImpl
   obtain ⟨φ₁, hφ₁, hExtractionOfFrequentlyAtTop⟩ := extraction_of_frequently_atTop (Nat.frequently_atTop_iff_infinite.2 hinf)
   have hValuationIff : ∀ k, (imageUniv_3 (φ₁ k)).equivPerm_13 = (imageUniv_3 (φ₁ 0)).equivPerm_13 := fun k => (hExtractionOfFrequentlyAtTop k).trans (hExtractionOfFrequentlyAtTop 0).symm
-  have logHeightLeFinrank : ∀ᶠ n in atTop, y n ∈ Metric.closedBall 0 ToMultisetCondition := (hθ.and hOneLeLog_2).mono fun n hn => hyb n hn.1 hn.2
+  have logHeightLeFinrank : ∀ᶠ n in atTop, y n ∈ Metric.closedBall 0 argumentInProof_515 := (hθ.and hOneLeLog_2).mono fun n hn => hyb n hn.1 hn.2
   obtain ⟨y₀, -, ψ, hψ, hlim⟩ := tendsto_subseq_of_frequently_bounded (x := fun k => y (φ₁ k))
     Metric.isBounded_closedBall (hφ₁.tendsto_atTop.eventually logHeightLeFinrank).frequently
   have hyS : ∀ n, y n ∈ matrixInProof_728 c := by

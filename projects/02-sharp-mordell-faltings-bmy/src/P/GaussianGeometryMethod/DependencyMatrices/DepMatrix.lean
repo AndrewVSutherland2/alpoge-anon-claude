@@ -139,9 +139,9 @@ theorem depMatrix_2 : DepConditionCondition_16 := by
     have hxt : K.subsemiringMvPolynomial a.F (G.wt dep 0 t) (V.x 0 t) (K.erImpl 60) 100 1 :=
       (V.rep 0 t fun β => ⟨by simp, ht β⟩).2.1
     have isIntegralInProof_183 := hR.smul _ _ _ _ _ _ N hxt
-    have evalEqZero_3 : FamImpl K.S a.F (10 * K.π) 0 :=
+    have argumentInProof_464 : FamImpl K.S a.F (10 * K.π) 0 :=
       (liouvilleInProof_44 K hN a.F a.F a.wittVector_4 1 a.hElimGt (fun α => (a.size α).2) hMatrixBound_9).2.1
-    have hd := (liouvilleInProof_3 K hN a.F _ _ _ _ _ _ _ _ _ _ evalEqZero_3 isIntegralInProof_183 hy (by norm_num) (by norm_num)
+    have hd := (liouvilleInProof_3 K hN a.F _ _ _ _ _ _ _ _ _ _ argumentInProof_464 isIntegralInProof_183 hy (by norm_num) (by norm_num)
       (by rw [Finset.card_univ]; nlinarith)).1
     have hdist := (abs_sub_le_iff.1 hd).1
     have hgd := keyUnfold K.S ((N : ℝ≥0) • G.wt dep 0 t) (G.wt dep 0 fun b => if b ∈ Finset.univ then (r b : ℝ≥0) else 0)

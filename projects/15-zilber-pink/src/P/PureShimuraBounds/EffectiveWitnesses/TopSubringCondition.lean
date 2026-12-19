@@ -11,11 +11,11 @@ namespace PureShimuraBounds.EffectiveWitnesses
 open Matrix PureShimura PureShimura.PadicFrobenius IntermediateField AckLeAckLtAckRightTheory
 
 def TopSubringCondition (F : ℕ → ℕ) : Prop := ∀ (D : Dt) 𝔱 R, Top.CastAddCondition D → ComplexityBounds.MatrixContainsSpecialLinearCondition_2 R D D.y₀ 𝔱 → ∃ (l : ℕ) (H : SubgroupZModCondition.SingleSubmoduleSpanCoprimeData D.n l) (P : FlipCondition D.n ℂ),
-  MatrixDerivationCondition H.L (F R) ∧ ComplexityBounds.subringInProof_5 (F R) P ∧ ChevalleyGroups.Std H ∧ IsUnit P ∧ (∀ x, P * ad H.L ℂ x = ad D.L ℂ (P *ᵥ x) * P) ∧
+  Small H.L (F R) ∧ ComplexityBounds.subringInProof_5 (F R) P ∧ ChevalleyGroups.Std H ∧ IsUnit P ∧ (∀ x, P * ad H.L ℂ x = ad D.L ℂ (P *ᵥ x) * P) ∧
     ∀ x, ChevalleyGroups.AddSubgroupIsOpenDifferentiableOn H x → P *ᵥ x ∈ Submodule.span ℂ (comapIdentity '' (submoduleInProof_2 𝔱 : Set (MatrixMvPolynomialCondition D.n ℝ)))
 namespace TotalDegreeOneMemRangeSuccIffTheory
 variable {R R' n : ℕ} {F : ℕ → ℕ} {D : Dt}
-theorem sizeInProof_2 {L : LieLattice n} (h : MatrixDerivationCondition L R) (l : R ≤ R') : MatrixDerivationCondition L R' :=
+theorem sizeInProof_2 {L : LieLattice n} (h : Small L R) (l : R ≤ R') : Small L R' :=
   ⟨h.1.trans l, fun i j k => (h.2 i j k).trans (Int.ofNat_le.2 l)⟩
 theorem submoduleMono (h : mvPowerSeries_3 D R) (l : R ≤ R') : mvPowerSeries_3 D R' := ⟨h.1.trans l, sizeInProof_2 h.2.1 l, fun j => subringMono (h.2.2 j) l⟩
 theorem hALe {σ B : Type} [CommRing B] {ρ : σ → B} {a : B} (h : PureShimuraBounds.C.AnalyticOnNhdBallMapsToKroneckerData R ρ a) (l : R ≤ R') : PureShimuraBounds.C.AnalyticOnNhdBallMapsToKroneckerData R' ρ a :=
@@ -53,7 +53,7 @@ theorem aevalEqU {ζ : ℂ} {σ : ℂ ≃+* ℂ} (h : σ ζ = ζ) : ∀ a ∈ ad
     (Set.singleton_subset_iff.2 h) ha
 
 theorem selAddBound {S : EvenAevalIdentityValuationData} (g : submoduleCompletion F) (denIsIntegral : K.IsIntegralFactorialCondition) (detIdentity_2 : K.ContainsSpecialLinearNcardCondition) (elimBound : SubringCountableCondition) (nm : ∀ D R, mvPowerSeries_3 D R → (S.C D).r 3 ≤ F R)
-    (sl : ComplexityBounds.ValuationSubringTranscendental F) {G : ℕ → ℕ} (derivationEqTop : TopSubringCondition G) (existsCastSubmatrix : ∀ R, G R ≤ F^[4] R)
+    (sl : ComplexityBounds.ValuationSubringTranscendental F) {G : ℕ → ℕ} (derivationEqTop : TopSubringCondition G) (argumentInProof_466 : ∀ R, G R ≤ F^[4] R)
     (mod : M.CharZeroCardCondition F S fun R 𝒢 => ∀ a ∈ 𝒢, PureShimuraBounds.C.MatrixAttributeFromColsData R a) (all : M.PrimeValuationSubringCondition_2 F S) :
     TopSubgroupCondition (casesZero F) S := fun D R sd selImpl => by
   obtain ⟨𝔱, b⟩ := (sl D R sd selImpl).1
@@ -62,7 +62,7 @@ theorem selAddBound {S : EvenAevalIdentityValuationData} (g : submoduleCompletio
     mod D _ 𝔱 1 _ b2Impl one_pos (le_trans (by norm_num) b2Impl.1.1)
   obtain ⟨l₀, H₀, P₀, m1, prodEqMul, maxLeMaxRightMap, modelInProof, sizeInProof⟩ := derivationEqTop D 𝔱 _ selImpl b
   have minpolyIdentity := And.intro maxLeMaxRightMap (And.intro modelInProof (And.intro (fun i j => rangeIffIsAlgebraic (prodEqMul i j)) sizeInProof))
-  have u := existsCastSubmatrix (F R)
+  have u := argumentInProof_466 (F R)
   have u0 : F R ≤ F^[4] (F R) := Function.monotone_iterate_of_id_le (succHG g) (by omega : 0 ≤ 4) _
   have primrecGtUnpair : F (F (F R)) ≤ F^[4] (F R) := Function.monotone_iterate_of_id_le (succHG g) (by omega : 2 ≤ 4) _
   obtain ⟨-, -, ζ, z1Impl, -, finCasesExacts, -⟩ := detIdentity_2 _ {z | IsAlgebraicSubringCondition (F^[4] (F R)) z} (b.1.1.trans u0) fun _ => id

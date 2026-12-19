@@ -1,5 +1,5 @@
 module
-public import P.FaltingsHeightBounds.RelativeFaltingsHeight.MatrixSiegelCondition
+public import P.FaltingsHeightBounds.RelativeFaltingsHeight.ThetaTopFormModelRegularity
 import P.FaltingsHeightBounds.RelativeFaltingsHeight.ENNRealLeSum
 
 @[expose] public section

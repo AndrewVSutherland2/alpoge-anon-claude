@@ -58,8 +58,8 @@ variable {A σ κ : Type} [Fintype σ] [Fintype κ] {Y : Set A} {w : σ → ℕ}
   {h : MvPolynomial κ ℂ} {z : A → κ → ℂ} {a : A → ℂ} {y : A}
 
 omit [Fintype σ] [Fintype κ] in
-theorem coneIdentity_57 (hw : ∀ i, w (ι i) = 1) (P : MvPolynomial κ ℂ) : coneImpl Y w u (rename ι P) = coneImpl Y 1 (u · ∘ ι) P := by
-  rw [coneImpl, coneImpl, aeval_rename]
+theorem coneIdentity_57 (hw : ∀ i, w (ι i) = 1) (P : MvPolynomial κ ℂ) : evalAlongWeightedLine Y w u (rename ι P) = evalAlongWeightedLine Y 1 (u · ∘ ι) P := by
+  rw [evalAlongWeightedLine, evalAlongWeightedLine, aeval_rename]
   congr 2
   funext i y
   simp [hw]
@@ -69,7 +69,7 @@ theorem finrankLeMinpoly [IsDomain (subringPadicAlgCl Y w u)] (hw : ∀ i, w (ι
     (all : ∀ T, submoduleResidueField T → (∀ i, polynomialMvPolynomial_6 Y w u (X (ι i)) ∈ T) → ∀ x, x ∈ T) (q : Fin (e + 1 + 1) → MvPolynomial σ ℂ) :
     ∃ R : MvPolynomial (Fin (e + 1 + 1)) ℂ, R ≠ 0 ∧ polynomialMvPolynomial_6 Y w u (aeval q R) = 0 := by
   obtain ⟨M, -, m⟩ := proj (τ := Fin (e + 1)) (fun i => polynomialMvPolynomial_6 Y w u (X (ι i))) ((e + 1) * (Δ * (e + 1) ^ e)) (fun M i => by
-    obtain ⟨F, pairIdentity, f1, -, f2⟩ := countImpl hd 1 (fun o => o.elim (X i) (natDegreeEqQ M X)) fun o =>
+    obtain ⟨F, pairIdentity, f1, -, f2⟩ := exists_weightedHomogeneous_relation hd 1 (fun o => o.elim (X i) (natDegreeEqQ M X)) fun o =>
       o.rec (isHomogeneous_X ℂ i) (isWeightedHomogeneous_2 1 M X (isHomogeneous_X ℂ))
     rw [mul_one, show (fun o : Option (Fin (e + 1)) => o.elim 1 fun _ => 1) = 1 from funext fun o => by cases o <;> rfl] at f1
     have := aevalEqZero_14 ((polynomialMvPolynomial_6 Y w u).comp (rename ι)) (logHeightFinrank_5.2 ((coneIdentity_57 hw _).trans f2))

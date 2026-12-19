@@ -38,7 +38,7 @@ theorem arithmeticAbelianHeights_45 (h : ArithmeticAbelianHeightsCondition_208) 
     (h₂ : NumberFieldAlgebraMapCondition_3) (h₃ : NumberFieldIsCompositumCondition_4) : NumberFieldIsCompositumCondition_2 :=
   h h₁ h₂ h₃
 
-theorem hfieldDvdMulRight (hθ : MatrixSiegelCondition_54) (h₁ : IntermediateFieldAlgebraicClosure_3)
+theorem hfieldDvdMulRight (hθ : ThetaModelHeightLeLogDiscr) (h₁ : IntermediateFieldAlgebraicClosure_3)
     (h₂ : IntermediateFieldAlgebraicClosure_4) (h₃ : NumberFieldIsCompositumCondition_2)
     (h₄ : NumberFieldIsGaloisCondition_48) (h₅ : AbelianVarietyFunctionFieldCondition)
     (h₆ : IntermediateFieldAlgebraicClosure_5) : IntermediateFieldAlgebraicClosure_11 := by
@@ -90,12 +90,12 @@ theorem arithmeticAbelianHeights_145 (hD : AbelianVarietyToOverCondition)
   intro F _ A σ U t u N M hM hu hN
   exact ⟨hE hD F A σ U t u N M hM hu hN, hU F A σ U t u N M hM hu hN, hJImpl F A σ U t u N M hM hu hN⟩
 
-theorem arithmeticAbelianHeights_242 (hD : AbelianVarietyToOverCondition) (hL : MatrixSiegelCondition_22)
+theorem arithmeticAbelianHeights_242 (hD : AbelianVarietyToOverCondition) (hL : ThetaDifferentiableOnLines)
     (eReal_32 : DifferentiableCondition_4) (overInProof_24 : ArithmeticAbelianHeightsCondition_220)
-    (hEAImpl : MatrixSiegelCondition_176) (hqa : ArithmeticAbelianHeightsCondition_377)
-    (hqb : MatrixSiegelCondition_165) (hLP : MatrixSiegelCondition_169) (hL1Impl : MatrixSiegelCondition_157)
-    (locInProof_63 : MatrixSiegelCondition_162) (hBallMembership : MatrixSiegelCondition_151)
-    (eReal_16 : MatrixSiegelCondition_149) (hKC : MatrixSiegelCondition_150)
+    (hEAImpl : HolomorphicFactorLinearizable) (hqa : ArithmeticAbelianHeightsCondition_377)
+    (hqb : LinearFactorToThetaFactor) (hLP : PeriodicEntireIsConst) (hL1Impl : ThetaOfOrderOneSpan)
+    (locInProof_63 : ThetaOfOrderQuasiPeriodic) (hBallMembership : ThetaOfOrderBasisSpans)
+    (eReal_16 : ThetaProductFormula) (hKC : ThetaConstCombinationInjective)
     (eReal_11 : ArithmeticAbelianHeightsCondition_272)
     (eReal_22 : ArithmeticAbelianHeightsCondition_413) (eReal_19 : ArithmeticAbelianHeightsCondition_225)
     (hqc : ArithmeticAbelianHeightsCondition_218) (hq : ArithmeticAbelianHeightsCondition_304)
@@ -106,11 +106,11 @@ theorem arithmeticAbelianHeights_242 (hD : AbelianVarietyToOverCondition) (hL : 
   have hGt_9 := hr hD (eReal_35 hD (eReal_21 hD) eReal_30)
   hc hL hPQ hGt_9
 
-theorem hstrictHdropHyp (hθ : MatrixSiegelCondition_54) (h₁ : IntermediateFieldAlgebraicClosure_3)
+theorem hstrictHdropHyp (hθ : ThetaModelHeightLeLogDiscr) (h₁ : IntermediateFieldAlgebraicClosure_3)
     (hb : IntermediateFieldAlgebraicClosure_9) (hgen : IntermediateFieldAlgebraicClosure_8) (hD : AbelianVarietyToOverCondition)
     (hT : NumberFieldIsGaloisCondition_9)
-    (hL : MatrixSiegelCondition_22) (hP : MatrixSiegelCondition_62) (hN : MatrixSiegelCondition_34)
-    (hH : MatrixSiegelCondition_29)
+    (hL : ThetaDifferentiableOnLines) (hP : ThetaRelationIdealIsPrime) (hN : ThetaZeroNotMemRelationIdeal)
+    (hH : ThetaRelationIdealHomogeneous)
     (hE : ArithmeticAbelianHeightsCondition_203) (hU' : ArithmeticAbelianHeightsCondition_92)
     (hCD : AbelianVarietyToOverCondition_6) (hTr : AbelianVarietyTrdegCondition) (eReal_28 : AbelianVarietyCondition_3)
     (hdropHyp : IsOpenDifferentiableOnCondition_6) (numInProof_5 : AbelianVarietyToOverCondition_4)

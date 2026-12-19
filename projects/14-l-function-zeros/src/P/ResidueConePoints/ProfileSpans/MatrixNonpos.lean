@@ -17,7 +17,7 @@ noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
 namespace ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.EmptyInterDisjointIffInterEqEmptyTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.BijectiveIffHasInverseBijectiveTheory ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.SumIteMemSumUnionTheory
 
 section EvenAevalIdentityValuationData
@@ -50,7 +50,7 @@ theorem coneIdentity_11 [NeZero (p ^ n)] {κ T : Type} [Fintype κ] [DecidableEq
   have hLinearIndependentGt := fieldIdentityEqCone S k hX (A := fun α => mulEqDiagonal a {k} α.2) (fun α => measurableConditionLam_3 a ha _ _) fun _ _ _ _ _ => le_rfl
   have hU : IsUniformLocal (fieldIdentity k X) := hLinearIndependentGt.1
   set U := ZeroFreeHalfPlane.Cone.lNeCard S n (fun α => mulEqDiagonal a (insert α.1 B) α.2) X with hUdImpl
-  set IsAlgebraicSubringCondition := ZeroFreeHalfPlane.Cone.lNeCard S n (fun α => mulEqDiagonal a (if α.1 = k then ∅ else {k}) α.2) (fieldIdentity k X) with coneFieldIdentity
+  set argumentInProof_478 := ZeroFreeHalfPlane.Cone.lNeCard S n (fun α => mulEqDiagonal a (if α.1 = k then ∅ else {k}) α.2) (fieldIdentity k X) with coneFieldIdentity
   set ArithmeticActionDenCondition := ZeroFreeHalfPlane.Cone.lNeCard S n (fun α => mulEqDiagonal a (if α.1 = k then ∅ else {k}) α.2) X with coneInProof_56
   set x := ZeroFreeHalfPlane.Cone.lNeCard S n (fun α => mulEqDiagonal a (insert α.1 (insert k B)) α.2) X with hxd
   have hx : x = U ⊞₂ ArithmeticActionDenCondition := by
@@ -63,9 +63,9 @@ theorem coneIdentity_11 [NeZero (p ^ n)] {κ T : Type} [Fintype κ] [DecidableEq
     rw [hUdImpl, coneInProof_56, matrixEqCone_8 S a ha hYIdentity_2 hE hX]
     refine Finset.sum_eq_zero fun α _ => ?_
     rw [Finset.disjoint_iff_inter_eq_empty.1 (insertIdentity_8 hKLePow α.1).2, Finset.sum_empty]
-  have hQ : conePairing ArithmeticActionDenCondition ArithmeticActionDenCondition = conePairing IsAlgebraicSubringCondition IsAlgebraicSubringCondition := by
+  have hQ : conePairing ArithmeticActionDenCondition ArithmeticActionDenCondition = conePairing argumentInProof_478 argumentInProof_478 := by
     rw [coneInProof_56, coneFieldIdentity, matrixEqCone_8 S a ha hYIdentity_2 hE hX, matrixEqCone_8 S a ha hYIdentity_2 hE hU]
-  have hMatrixEqBy_50 : conePairing U IsAlgebraicSubringCondition ≤ 0 := by
+  have hMatrixEqBy_50 : conePairing U argumentInProof_478 ≤ 0 := by
     have hVs : ∀ i, insert i B ⊆ (if i = k then Finset.univ else Finset.univ.erase k) := by
       intro i
       by_cases h : i = k
@@ -90,7 +90,7 @@ theorem coneIdentity_11 [NeZero (p ^ n)] {κ T : Type} [Fintype κ] [DecidableEq
     have hCone_11 := (fieldIdentityEqCone S k hX
       (A := fun α => mulEqDiagonal a (if α.1 = k then Finset.univ else Finset.univ.erase k) α.2) (fun α => measurableConditionLam_3 a ha _ _)
       fun i τ m μ _ => sumIdentitySumLeSumOfSubsetLe a (by rw [if_pos rfl]; exact Finset.subset_univ _) τ m μ).2
-    have h0 : conePairing IsAlgebraicSubringCondition (ZeroFreeHalfPlane.Cone.lNeCard S n
+    have h0 : conePairing argumentInProof_478 (ZeroFreeHalfPlane.Cone.lNeCard S n
         (fun α => mulEqDiagonal a (if α.1 = k then Finset.univ else Finset.univ.erase k) α.2) (fieldIdentity k X)) = 0 := by
       rw [coneFieldIdentity, matrixEqCone_8 S a ha hYIdentity_2 hE hU]
       refine Finset.sum_eq_zero fun α _ => ?_
@@ -98,15 +98,15 @@ theorem coneIdentity_11 [NeZero (p ^ n)] {κ T : Type} [Fintype κ] [DecidableEq
       · rw [if_pos h, if_pos h, Finset.empty_inter, Finset.sum_empty]
       · rw [if_neg h, if_neg h, Finset.disjoint_iff_inter_eq_empty.1
           (Finset.disjoint_singleton_left.2 (Finset.notMem_erase k _)), Finset.sum_empty]
-    have hR : 0 ≤ conePairing IsAlgebraicSubringCondition (ZeroFreeHalfPlane.Cone.lNeCard S n
+    have hR : 0 ≤ conePairing argumentInProof_478 (ZeroFreeHalfPlane.Cone.lNeCard S n
         (fun α => mulEqDiagonal a ((if α.1 = k then Finset.univ else Finset.univ.erase k) \ insert α.1 B) α.2) X) :=
       matrixNonneg_29 S (fun α => measurableConditionLam_3 a ha _ _) (fun α => measurableConditionLam_3 a ha _ _) hU hX
-    have prodMulDistribHprod := RadialMetricAction.matrixBound IsAlgebraicSubringCondition U (ZeroFreeHalfPlane.Cone.lNeCard S n
+    have prodMulDistribHprod := RadialMetricAction.matrixBound argumentInProof_478 U (ZeroFreeHalfPlane.Cone.lNeCard S n
       (fun α => mulEqDiagonal a ((if α.1 = k then Finset.univ else Finset.univ.erase k) \ insert α.1 B) α.2) X)
     rw [← hVeqImpl, ← hCone_11, h0] at prodMulDistribHprod
     rw [matrixIdentity]
     linarith
-  have hMatrixEqBy_42 : conePairing IsAlgebraicSubringCondition IsAlgebraicSubringCondition ≤ conePairing x IsAlgebraicSubringCondition := by
+  have hMatrixEqBy_42 : conePairing argumentInProof_478 argumentInProof_478 ≤ conePairing x argumentInProof_478 := by
     have hsplit : x = ZeroFreeHalfPlane.Cone.lNeCard S n (fun α => mulEqDiagonal a {k} α.2) X ⊞₂
         ZeroFreeHalfPlane.Cone.lNeCard S n (fun α => mulEqDiagonal a ((insert α.1 (insert k B)).erase k) α.2) X := by
       rw [hxd, ← ZeroFreeHalfPlane.Cone.addIdentity_18 S (fun α => measurableConditionLam_3 a ha _ _) (fun α => measurableConditionLam_3 a ha _ _) hX]
@@ -115,25 +115,25 @@ theorem coneIdentity_11 [NeZero (p ^ n)] {κ T : Type} [Fintype κ] [DecidableEq
       simp only [Pi.add_apply]
       rw [← unionEqAdd_5 a (Finset.disjoint_singleton_left.2 (Finset.notMem_erase k _)), ← Finset.insert_eq,
         Finset.insert_erase (Finset.mem_insert_of_mem (Finset.mem_insert_self k B))]
-    have h1 : conePairing IsAlgebraicSubringCondition (ZeroFreeHalfPlane.Cone.lNeCard S n (fun α => mulEqDiagonal a {k} α.2) (fieldIdentity k X)) = conePairing IsAlgebraicSubringCondition IsAlgebraicSubringCondition := by
+    have h1 : conePairing argumentInProof_478 (ZeroFreeHalfPlane.Cone.lNeCard S n (fun α => mulEqDiagonal a {k} α.2) (fieldIdentity k X)) = conePairing argumentInProof_478 argumentInProof_478 := by
       rw [coneFieldIdentity, matrixEqCone_8 S a ha hYIdentity_2 hE hU, matrixEqCone_8 S a ha hYIdentity_2 hE hU]
       refine Finset.sum_congr rfl fun α _ => ?_
       by_cases h : α.1 = k <;> simp [h]
-    have hR : 0 ≤ conePairing IsAlgebraicSubringCondition (ZeroFreeHalfPlane.Cone.lNeCard S n (fun α => mulEqDiagonal a ((insert α.1 (insert k B)).erase k) α.2) X) :=
+    have hR : 0 ≤ conePairing argumentInProof_478 (ZeroFreeHalfPlane.Cone.lNeCard S n (fun α => mulEqDiagonal a ((insert α.1 (insert k B)).erase k) α.2) X) :=
       matrixNonneg_29 S (fun α => measurableConditionLam_3 a ha _ _) (fun α => measurableConditionLam_3 a ha _ _) hU hX
-    have prodMulDistribHprod := RadialMetricAction.matrixBound IsAlgebraicSubringCondition (ZeroFreeHalfPlane.Cone.lNeCard S n (fun α => mulEqDiagonal a {k} α.2) X)
+    have prodMulDistribHprod := RadialMetricAction.matrixBound argumentInProof_478 (ZeroFreeHalfPlane.Cone.lNeCard S n (fun α => mulEqDiagonal a {k} α.2) X)
       (ZeroFreeHalfPlane.Cone.lNeCard S n (fun α => mulEqDiagonal a ((insert α.1 (insert k B)).erase k) α.2) X)
     rw [← hsplit, ← hLinearIndependentGt.2, h1] at prodMulDistribHprod
-    rw [matrixIdentity x IsAlgebraicSubringCondition]
+    rw [matrixIdentity x argumentInProof_478]
     linarith
-  have hnx : radius x ^ 2 = radius U ^ 2 + conePairing IsAlgebraicSubringCondition IsAlgebraicSubringCondition := by
+  have hnx : radius x ^ 2 = radius U ^ 2 + conePairing argumentInProof_478 argumentInProof_478 := by
     rw [hx, RadialMetricAction.powEqMatrix, hMatrixIdentity_120, ← matrixEqPow ArithmeticActionDenCondition, hQ]
     ring
   have hxU : conePairing x U = radius U ^ 2 := by
     rw [hx, matrixIdentity, Top.powIdentity_79, hMatrixIdentity_120, add_zero]
-  have hy : radius (U ⊞₂ IsAlgebraicSubringCondition) ^ 2 = radius U ^ 2 + conePairing IsAlgebraicSubringCondition IsAlgebraicSubringCondition + 2 * conePairing U IsAlgebraicSubringCondition := by
-    rw [RadialMetricAction.powEqMatrix, ← matrixEqPow IsAlgebraicSubringCondition]
-  have hxy := RadialMetricAction.matrixBound x U IsAlgebraicSubringCondition
+  have hy : radius (U ⊞₂ argumentInProof_478) ^ 2 = radius U ^ 2 + conePairing argumentInProof_478 argumentInProof_478 + 2 * conePairing U argumentInProof_478 := by
+    rw [RadialMetricAction.powEqMatrix, ← matrixEqPow argumentInProof_478]
+  have hxy := RadialMetricAction.matrixBound x U argumentInProof_478
   apply Top.xEqY_35
   · linarith
   · linarith
@@ -291,14 +291,14 @@ theorem matrixNonpos_6 (w : PairMemDomUpperData L) {P : Nat.Primes} (hP : P ∈ 
     (hi : Indep (fun o i => E' i o) Z) (g : κ × (L ≃ₐ[ℚ] L) → Δ → ZMod ((P : ℕ) ^ n))
     (hJImpl : IsUniformLocal (fun o (i : κ × (L ≃ₐ[ℚ] L)) => E' ((), i.2) o + g i (Z o))) :
     conePairing (boxSum Finset.univ fun i : κ × (L ≃ₐ[ℚ] L) =>
-             w.derivationInProof.coneImpl P n (a i) (fun o => E' ((), i.2) o + g i (Z o))) (w.polynomialIdentity P (entropyFiltration w.W Z)) ≤ 0 := by
+             w.derivationInProof.localDigitFiltration P n (a i) (fun o => E' ((), i.2) o + g i (Z o))) (w.polynomialIdentity P (entropyFiltration w.W Z)) ≤ 0 := by
   by_cases h7 : 7 ≤ (P : ℕ)
   · rw [w.polynomialIdentityEqRes_2 hP hZImpl.1]
     erw [← (w.derivationInProof.core P).rangeStepEq hZImpl.1]
-    simp only [ZeroFreeHalfPlane.PairMemDomUpperData.coneImpl, dif_pos h7]
+    simp only [ZeroFreeHalfPlane.PairMemDomUpperData.localDigitFiltration, dif_pos h7]
     rw [← ZeroFreeHalfPlane.spanIdentity_10, ((w.derivationInProof.core P).isometryDistEqEq_2 _ _).1]
     exact matrixNonpos_15 (w.derivationInProof.sys P h7) a ha hYIdentity_2 hZImpl E' hEImpl hi g hJImpl
-  · simp only [ZeroFreeHalfPlane.PairMemDomUpperData.coneImpl, dif_neg h7, spanEqZero_9]
+  · simp only [ZeroFreeHalfPlane.PairMemDomUpperData.localDigitFiltration, dif_neg h7, spanEqZero_9]
     exact le_of_eq (matrixEqZero_2 _)
 
 end ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.EmptyInterDisjointIffInterEqEmptyTheory

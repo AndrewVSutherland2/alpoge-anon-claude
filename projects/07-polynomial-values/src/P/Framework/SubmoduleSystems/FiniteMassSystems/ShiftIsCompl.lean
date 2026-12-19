@@ -2,7 +2,7 @@ module
 
 public import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.MatrixIdentity
 public import P.Framework.SubmoduleSystems.CAT0Geometry.ProdMkLeftHn
-public import P.Framework.SubmoduleSystems.MeasuredSystems.UltrafilterSubmoduleSystemProduct
+public import P.Framework.SubmoduleSystems.MeasuredSystems.Ultraproduct
 import P.Framework.SubmoduleSystems.CAT0Geometry.FinrankBoundEqMatrix
 
 @[expose] public section
@@ -44,14 +44,14 @@ theorem IsOpposite.comp {x x' : L2Filtration L} (h : IsOpposite x x') (φ : ℝ 
 theorem IsOpposite.matrixNonpos {x x' : L2Filtration L} (h : IsOpposite x x') (z : L2Filtration L) : conePairing z x + conePairing z x' ≤ 0 := matrixNonpos_2 h z
 theorem IsOpposite.sEqStep {x x' : L2Filtration L} (h : IsOpposite x x') (z : L2Filtration L) : PairingsCancelOnSteps x x' z ↔ conePairing z x + conePairing z x' = 0 :=
   InfEqLeftStepTheory.sEqStep h z
-theorem IsOpposite.iffStepAddComm {x x' : L2Filtration L} (h : IsOpposite x x') {z : L2Filtration L} : PairingsCancelOnSteps x x' z ↔ IdealIndRenameBindData x x' z := h.sEqStep z
+theorem IsOpposite.iffStepAddComm {x x' : L2Filtration L} (h : IsOpposite x x') {z : L2Filtration L} : PairingsCancelOnSteps x x' z ↔ ConePairingsCancelAt x x' z := h.sEqStep z
 theorem IsOpposite.sEqStep_2 {x x' : L2Filtration L} (h : IsOpposite x x') (S : L) : PairingsCancelAt x x' S ↔
     ∀ a, x.rankMeasure {a} = 0 → S = (S ⊓ x.step a) ⊔ (S ⊓ x'.step (-a)) := InfEqLeftStepTheory.sEqStep_2 h S
 theorem PairingsCancelAt.symm {x x' : L2Filtration L} {S : L} (h : PairingsCancelAt x x' S) : PairingsCancelAt x' x S := (add_comm _ _).trans h
 theorem PairingsCancelOnSteps.symm {x x' z : L2Filtration L} (h : PairingsCancelOnSteps x x' z) : PairingsCancelOnSteps x' x z := fun a => (h a).symm
 theorem IsOpposite.supClosedInclusion {x x' : L2Filtration L} (h : IsOpposite x x') : PairingsCancelAt x x' ⊥ ∧ PairingsCancelAt x x' ⊤ ∧
     SupClosed {S | PairingsCancelAt x x' S} ∧ InfClosed {S | PairingsCancelAt x x' S} ∧
-    RealValuedLattice.isAlgClosedIsLocalRing {S | PairingsCancelAt x x' S} ⊆ {S | PairingsCancelAt x x' S} := InfEqLeftStepTheory.supClosedInclusion h
+    RealValuedLattice.rankClosure {S | PairingsCancelAt x x' S} ⊆ {S | PairingsCancelAt x x' S} := InfEqLeftStepTheory.supClosedInclusion h
 theorem IsOpposite.shiftConst {x x' : L2Filtration L} (h : IsOpposite x x') (φ : ℝ → ℝ) (hφ : PrimesPminLogPminData φ) (hφ' : PrimesPminLogPminData fun a => -φ (-a))
     {S : L} (hS : PairingsCancelAt x x' S) : PairingsCancelAt (L2Filtration.comp φ hφ x) (L2Filtration.comp _ hφ' x') S := InfEqLeftStepTheory.shiftConst h φ hφ hφ' hS
 section Shift
@@ -64,20 +64,20 @@ theorem IsOpposite.constInProof_4 (c : ℝ) : PairingsCancelOnSteps n n' (const 
 theorem IsOpposite.smulStep (hx : PairingsCancelOnSteps n n' x) (a : ℝ≥0) : PairingsCancelOnSteps n n' (a • x) :=
   h.iffStepAddComm.2 ((h.iffStepAddComm.1 hx).smul a)
 theorem IsOpposite.stepInProof (hx : PairingsCancelOnSteps n n' x) (hy : PairingsCancelOnSteps n n' y) : PairingsCancelOnSteps n n' (x ⊞₂ y) :=
-  h.iffStepAddComm.2 (IdealIndRenameBindData.box h (h.iffStepAddComm.1 hx) (h.iffStepAddComm.1 hy))
+  h.iffStepAddComm.2 (ConePairingsCancelAt.box h (h.iffStepAddComm.1 hx) (h.iffStepAddComm.1 hy))
 theorem IsOpposite.smulStepCondition_2 : IsCompleteCAT0.IsClosedConvexNonempty {z | PairingsCancelOnSteps n n' z} := by
   simpa only [h.iffStepAddComm] using isClosedProjIdentity h
 theorem IsOpposite.smulStepCondition (hx : PairingsCancelOnSteps n n' x) (a : ℝ≥0) : PairingsCancelOnSteps (a • n) (a • n') x :=
   (h.smul a).iffStepAddComm.2 ((h.iffStepAddComm.1 hx).stepCondition a)
-theorem IsOpposite.xIdentity_4 (hx : PairingsCancelOnSteps n n' x) : x ⊞₂ n ⊞₂ n' = x := IdealIndRenameBindData.equivEqZero h (h.iffStepAddComm.1 hx)
+theorem IsOpposite.xIdentity_4 (hx : PairingsCancelOnSteps n n' x) : x ⊞₂ n ⊞₂ n' = x := ConePairingsCancelAt.equivEqZero h (h.iffStepAddComm.1 hx)
 theorem IsOpposite.matrixIdentity_15 (hx : PairingsCancelOnSteps n n' x) (hy : PairingsCancelOnSteps n n' y) : conePairing n (x ⊞₂ y) = conePairing n x + conePairing n y :=
-  IdealIndRenameBindData.matrixIdentity_15 h (h.iffStepAddComm.1 hx) (h.iffStepAddComm.1 hy)
+  ConePairingsCancelAt.matrixIdentity_15 h (h.iffStepAddComm.1 hx) (h.iffStepAddComm.1 hy)
 theorem IsOpposite.matrixBound (hx : PairingsCancelOnSteps n n' x) (hz : PairingsCancelOnSteps n n' z) : conePairing z (x ⊞₂ n) = conePairing z x + conePairing z n :=
-  IdealIndRenameBindData.matrixBound h (h.iffStepAddComm.1 hx) (h.iffStepAddComm.1 hz)
+  ConePairingsCancelAt.matrixBound h (h.iffStepAddComm.1 hx) (h.iffStepAddComm.1 hz)
 theorem IsOpposite.distBound (hx : PairingsCancelOnSteps n n' x) (hy : PairingsCancelOnSteps n n' y) : dist (x ⊞₂ n) (y ⊞₂ n) = dist x y :=
-  IdealIndRenameBindData.distBound h (h.iffStepAddComm.1 hx) (h.iffStepAddComm.1 hy)
+  ConePairingsCancelAt.distBound h (h.iffStepAddComm.1 hx) (h.iffStepAddComm.1 hy)
 theorem IsOpposite.elimShiftEq (hx : PairingsCancelOnSteps n n' x) (hy : PairingsCancelOnSteps n n' y) : x ⊞₂ y ⊞₂ n = x ⊞₂ (y ⊞₂ n) :=
-  IdealIndRenameBindData.elimInProof h (h.iffStepAddComm.1 hx) (h.iffStepAddComm.1 hy)
+  ConePairingsCancelAt.elimInProof h (h.iffStepAddComm.1 hx) (h.iffStepAddComm.1 hy)
 end Shift
 theorem IsOpposite.equivEqZero {x x' z z' : L2Filtration L} (h : IsOpposite x x') (hz : PairingsCancelOnSteps x x' z) (hz' : PairingsCancelOnSteps x x' z')
     (e : z ⊞₂ x = z' ⊞₂ x) : z = z' := by rw [← h.xIdentity_4 hz, e, h.xIdentity_4 hz']

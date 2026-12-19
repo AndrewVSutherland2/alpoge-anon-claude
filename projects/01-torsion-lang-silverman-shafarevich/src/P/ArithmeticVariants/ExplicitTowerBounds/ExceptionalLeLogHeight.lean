@@ -2,7 +2,7 @@ import P.ArithmeticVariants.ExplicitTowerBounds.TowerConditionTowerCondition2
 import P.EffectiveVojtaInequality.HeightBounds.AddBoundInr
 
 noncomputable section
-namespace Arithmetic.PointsImpl.IterateZeroApplyLogHeightZeroTheory
+namespace Arithmetic.ExplicitTowerBounds.IterateZeroApplyLogHeightZeroTheory
 open AbcStatement NumberField Height MvPolynomial Module Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveForm.HeightBounds Arithmetic.V.GrowthSteps Arithmetic.AllDegreesForm
 open Arithmetic.V.PairForm (NumberFieldFinitePlaceCondition_3 PairNumberFieldCondition UniformlyEncardCondition)
 
@@ -18,9 +18,9 @@ private theorem sqrtBound_3 {m k g R : ℕ} {hp H S FS d E T : ℝ} (hd : 1 ≤ 
     apply mul_le_mul_of_nonneg_right _ hH
     rw [mul_one_div, div_le_div_iff₀ (by positivity) hg, one_mul]
     nlinarith
-  have differentiableOnEqExp : Real.log R ≤ R := (Real.log_le_sub_one_of_pos (by exact_mod_cast hR)).trans (by linarith)
+  have argumentInProof_397 : Real.log R ≤ R := (Real.log_le_sub_one_of_pos (by exact_mod_cast hR)).trans (by linarith)
   have h2 : (m + 2 : ℝ) * d * Real.log R ≤ (m + 2) * d * R :=
-    mul_le_mul_of_nonneg_left differentiableOnEqExp (by positivity)
+    mul_le_mul_of_nonneg_left argumentInProof_397 (by positivity)
   have h3 : ((m : ℝ) * E + (m + 2) * R) * d ≤ T * d := mul_le_mul_of_nonneg_right hT hd0Impl.le
   rw [div_le_iff₀ hd0Impl]
   have e1 : (m * (S / d) + (k + 1 / (g + 1) : ℝ) * (H / d) + T) * d =
@@ -93,4 +93,4 @@ theorem exceptionalLeLogHeight_4 (hsum : NumberFieldFinitePlaceCondition_3) (hco
   rw [isPreconnectedInProof_12.1]
   exact sqrtBound_3 hd hh hR hm (hpf.trans hclosedInProof) hfsImpl (hC R hR2Impl)
 
-end Arithmetic.PointsImpl.IterateZeroApplyLogHeightZeroTheory
+end Arithmetic.ExplicitTowerBounds.IterateZeroApplyLogHeightZeroTheory

@@ -173,7 +173,7 @@ theorem finrankLeNcard (L : CardInjectiveSupportMonomialPrimes) {X : Frame Algeb
     rw [sub_eq_zero] at h
     rw [h]
     exact isAlgebraic_algebraMap x0
-  have rEqZero : (X.x - algebraMap AlgebraicClosureCarrier K x0)⁻¹ ≠ 0 := inv_ne_zero hu0
+  have argumentInProof_438 : (X.x - algebraMap AlgebraicClosureCarrier K x0)⁻¹ ≠ 0 := inv_ne_zero hu0
   have hxe : X.x = ((X.x - algebraMap AlgebraicClosureCarrier K x0)⁻¹)⁻¹ + algebraMap AlgebraicClosureCarrier K x0 := by
     rw [inv_inv]; ring
   have hnc : ∀ c : AlgebraicClosureCarrier, (X.x - algebraMap AlgebraicClosureCarrier K x0)⁻¹ ≠ algebraMap AlgebraicClosureCarrier K c := by
@@ -191,7 +191,7 @@ theorem finrankLeNcard (L : CardInjectiveSupportMonomialPrimes) {X : Frame Algeb
       have h := add_mem (inv_mem (mem_adjoin_simple_self AlgebraicClosureCarrier ((X.x - algebraMap AlgebraicClosureCarrier K x0)⁻¹)))
         (IntermediateField.algebraMap_mem AlgebraicClosureCarrier⟮(X.x - algebraMap AlgebraicClosureCarrier K x0)⁻¹⟯ x0)
       rwa [← hxe] at h
-  have hfin := L.ratFunc_4 AlgebraicClosureCarrier K _ rEqZero
+  have hfin := L.ratFunc_4 AlgebraicClosureCarrier K _ argumentInProof_438
   have hdivImpl : ∀ P : PlaceImpl AlgebraicClosureCarrier K, (FunctionFieldCurves.evalLePow AlgebraicClosureCarrier (X.x - algebraMap AlgebraicClosureCarrier K x0)⁻¹) P =
       P.valuationIdentity (X.x - algebraMap AlgebraicClosureCarrier K x0)⁻¹ := by
     intro P
@@ -201,7 +201,7 @@ theorem finrankLeNcard (L : CardInjectiveSupportMonomialPrimes) {X : Frame Algeb
     rfl
   have hordImpl : ∀ y ∈ T, y.valuationIdentity (X.x - algebraMap AlgebraicClosureCarrier K x0)⁻¹ ≤ -1 := by
     intro y hy
-    have h1 := L.unfoldVAdd AlgebraicClosureCarrier K y _ _ rEqZero hu0
+    have h1 := L.unfoldVAdd AlgebraicClosureCarrier K y _ _ argumentInProof_438 hu0
     rw [inv_mul_cancel₀ hu0, valuationIdentityEqZero_7 L] at h1
     rcases hT y hy with h | h
     · exact absurd h hu0

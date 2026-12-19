@@ -170,10 +170,10 @@ theorem sumProdTypeRightMemOfPredEqMem (F : SubalgebraEndIdemSupportIdentityData
   · exact (Finset.sum_congr rfl fun k _ => if_pos hl).trans
       (by rw [← Finset.sum_mul, F.sum, one_mul])
   · exact Finset.sum_eq_zero fun k _ => if_neg hl
-private theorem submoduleSystemSubMem_3 (F : SubalgebraEndIdemSupportIdentityData_3 M I) (G : SubalgebraEndIdemSupportIdentityData_3 M J) (h) (A : Set I) :
+private theorem E_prod_preimage_fst (F : SubalgebraEndIdemSupportIdentityData_3 M I) (G : SubalgebraEndIdemSupportIdentityData_3 M J) (h) (A : Set I) :
     (F.inlMemInr G h).E {q | q.1 ∈ A} = F.E A :=
   congrArg (SubmoduleSystem.Sub.subInProof_3 · ⊤) (F.sumProdTypeMemOfPredEqMem G h A)
-private theorem submoduleSystemSubMem_4 (F : SubalgebraEndIdemSupportIdentityData_3 M I) (G : SubalgebraEndIdemSupportIdentityData_3 M J) (h) (B : Set J) :
+private theorem E_prod_preimage_snd (F : SubalgebraEndIdemSupportIdentityData_3 M I) (G : SubalgebraEndIdemSupportIdentityData_3 M J) (h) (B : Set J) :
     (F.inlMemInr G h).E {q | q.2 ∈ B} = G.E B :=
   congrArg (SubmoduleSystem.Sub.subInProof_3 · ⊤) (F.sumProdTypeRightMemOfPredEqMem G h B)
 def idemMulSub (Q : ℕ → M.toSubmoduleSystem.subalgebraEnd) (n : ℕ) (h₀ : Q 0 = 1) (hn : Q n = 0)
@@ -329,7 +329,7 @@ theorem exists_etaleChart (p : ℕ) [Fact p.Prime] {α α' : M.F} (h : L2Filtrat
     obtain ⟨r, r', hl | hl⟩ := hEvalIff l <;> rw [hl]
     exacts [subMemSumEqSingle (adjoinLeSubmodule x hx r s) (adjoinLeSubmodule x hx r' s), adjoinLeSubmodule x hx r s]
   have hle : ∀ s, (F.inlMemInr G hc).E {k | s ≤ t k.2} ≤ (α.truncate ϱ).step s := fun s =>
-    (SubalgebraEndIdemSupportIdentityData_3.submoduleSystemSubMem_4 F G hc {i | s ≤ t i}).trans_le (G.ackBound_10 fun i hi =>
+    (SubalgebraEndIdemSupportIdentityData_3.E_prod_preimage_snd F G hc {i | s ≤ t i}).trans_le (G.ackBound_10 fun i hi =>
       ((SubalgebraEndIdemSupportIdentityData_3.stepIffWIdentityLe (F := G) (B := {j | t i ≤ t j}) fun j hj => by
         rw [Set.mem_singleton_iff.1 hj]; exact le_refl (t i)).trans_eq
         ((congrArg (SubmoduleSystem.Sub.subInProof_3 · ⊤) (evalIff_6 i)).trans (hq _))).trans ((α.truncate ϱ).anti hi))
@@ -339,7 +339,7 @@ theorem exists_etaleChart (p : ℕ) [Fact p.Prime] {α α' : M.F} (h : L2Filtrat
     a := fun k => t k.2
     natAbsLeSubgroup := fun k => abs_le.2 (Finset.mem_Icc.1 k.1.2)
     invMulCancelMulInvCancMem := fun k => hEvalIff_3 k.2
-    iteratedPreimageEqStep := fun k => (SubalgebraEndIdemSupportIdentityData_3.submoduleSystemSubMem_3 F G hc {x | (x : ℤ) = k.1}).trans
+    iteratedPreimageEqStep := fun k => (SubalgebraEndIdemSupportIdentityData_3.E_prod_preimage_fst F G hc {x | (x : ℤ) = k.1}).trans
       ((congrArg F.E (Set.ext fun x => Subtype.ext_iff.symm)).trans (hF k.1))
     comapBound := fun n S hS =>
       (congrArg (S.subInProof_3 · ≤ S) (SubalgebraEndIdemSupportIdentityData_3.sumProdTypeMemOfPredEqMem F G hc {x | (x : ℤ) = n})).mpr
@@ -347,7 +347,7 @@ theorem exists_etaleChart (p : ℕ) [Fact p.Prime] {α α' : M.F} (h : L2Filtrat
     le := hle
     good := fun s hs => (hle s).antisymm (by
       show _ ≤ (F.inlMemInr G hc).E {q | q.2 ∈ {i | s ≤ t i}}
-      rw [SubalgebraEndIdemSupportIdentityData_3.submoduleSystemSubMem_4, L2Filtration.stepIdentity, NNReal.coe_natCast]
+      rw [SubalgebraEndIdemSupportIdentityData_3.E_prod_preimage_snd, L2Filtration.stepIdentity, NNReal.coe_natCast]
       split_ifs with h₃ h₄
       · exact (G.topIdentity_20 (A := {i | s ≤ t i}) fun i => h₃.trans (hEvalIff_3 i).1).ge
       · obtain ⟨i, rfl⟩ := hEvalIff_2 s ⟨hs, (not_le.1 h₃).le, h₄⟩

@@ -81,8 +81,8 @@ private lemma matrixGtOfFn (h : ExpConditionCondition_6) :
     exact mulGt_84 h (hF 0)
       (matrixGtOfFn h j _ fun l => hF l.succ) a b
 
-theorem unfoldMulGt : ArithmeticRothCondition_35 := by
-  unfold ArithmeticRothCondition_35 MatrixMvPolynomialCondition_33
+theorem unfoldMulGt : ExpPolyMatrixEntriesOfClosure := by
+  unfold ExpPolyMatrixEntriesOfClosure MatrixMvPolynomialCondition_33
   intro h K _ N k B A hA G
   have hW : ∀ a b, ExpCondition_18 fun n => matrixInProof_348 B A n a b := by
     intro a b

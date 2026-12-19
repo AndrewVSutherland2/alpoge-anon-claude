@@ -1,5 +1,5 @@
 module
-public import P.ResidueBoxFamilies.GaloisShiftParameters.ArtinLSeries2
+public import P.ResidueBoxFamilies.GaloisShiftParameters.ModulusExponentRaising
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.ExistsOneDivInvAnti
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.CoefficientNormLeTrans
 public import P.BoxTileEstimates.RationalApproximation.DistLeMul
@@ -31,7 +31,7 @@ theorem hcellDist : MatrixNeZeroCondition_2 := by
     have hY : (ζ α).Y (X α) = (J α).Y (X α) := congrArg (fun F : FamImpl w (ZMod q) => F.Y (X α)) (hζ α)
     rw [← hY]
     exact hn
-  have hpi : dist ((FamImpl.productSubmodules fun α => (st.ζ α).toFamImpl).Y fun o α => X α o) (w.spanUniv_2 J X) ≤
+  have hpi : dist ((FamImpl.pi fun α => (st.ζ α).toFamImpl).Y fun o α => X α o) (w.spanUniv_2 J X) ≤
       (Fintype.card σ : ℝ) * (2 / sc.T) := by
     show dist (boxSum Finset.univ fun α => (st.ζ α).Y (X α)) (boxSum Finset.univ fun α => (J α).Y (X α)) ≤ _
     refine (ArtinLSeries.LeDivSelfDistTriangleRightTheory.distBound_60 Finset.univ _ _).trans ?_

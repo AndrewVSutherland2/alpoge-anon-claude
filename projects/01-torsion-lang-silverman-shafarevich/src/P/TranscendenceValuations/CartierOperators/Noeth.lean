@@ -162,7 +162,7 @@ theorem isOpenMemTarget {ι : Type} [Fintype ι] [CharZero L] (O' : ι → Valua
   exact submatrixIdentity_9 _ (hRLeY ⟨i, n⟩) (prod_mem fun j _ => y1Impl j i)
 
 theorem sMemEval [CharZero L] (q : ∀ c : ℚ, (c : L) ∈ O) {π : K} (u : subfieldInProof_2 (O.comap (algebraMap K L)) π) {G : Submodule ℚ L}
-    {H : ℕ → Submodule ℚ L} (I : Finset ℕ) (fg : G.FG) (baseSuppIdentity : ∀ r, (H r).FG) {s : ℕ} (s0 : 0 < s) {J g w : L} (finsuppStrictBound : w ≠ 0)
+    {H : ℕ → Submodule ℚ L} (I : Finset ℕ) (fg : G.FG) (baseSuppIdentity : ∀ r, (H r).FG) {s : ℕ} (s0 : 0 < s) {J g w : L} (argumentInProof_399 : w ≠ 0)
     (hy : (∀ g ∈ G, O.valuation g < O.valuation w) ∨ ((∀ g ∈ G, O.valuation g ≤ O.valuation w) ∧ ∀ r ∈ I, ∀ η ∈ H r,
       O.valuation (η * J * algebraMap K L π) ^ s < O.valuation w ^ r)) (supportLeLog : O.valuation w ≤ O.valuation (g * J * algebraMap K L π) ^ s) :
     ∃ (h : L) (n : ℕ) (N : Submodule (O.comap (algebraMap K L)) L), N.FG ∧ Algebra.trace K L (h * g * J) ∉ O.comap (algebraMap K L) ∧
@@ -175,8 +175,8 @@ theorem sMemEval [CharZero L] (q : ∀ c : ℚ, (c : L) ∈ O) {π : K} (u : sub
     (c i).ge (show algebraMap K L a ∈ O from (map_ratCast (algebraMap K L) a).symm ▸ q a)
   obtain ⟨h₀, h1, h2⟩ := isOpenMemTarget O O' q' o fun i => totalDegreeEqAeval_2 O u (u' i)
   generalize he : g * J * algebraMap K L π = e at supportLeLog
-  have wp : 0 < O.valuation w := zero_lt_iff.2 ((map_ne_zero _).2 finsuppStrictBound)
-  have e0 : e ≠ 0 := fun z => by simp [z, s0.ne', finsuppStrictBound] at supportLeLog
+  have wp : 0 < O.valuation w := zero_lt_iff.2 ((map_ne_zero _).2 argumentInProof_399)
+  have e0 : e ≠ 0 := fun z => by simp [z, s0.ne', argumentInProof_399] at supportLeLog
   choose γ g1 g2 using fun i => valuationBound_51 (O' i) (q' i) fg
   choose η e1 e2 using fun i r => valuationBound_51 (O' i) (q' i) (baseSuppIdentity r)
   obtain ⟨k, mvPolynomialInProof, hk⟩ := ((eventually_gt_atTop 0).and (eventually_all.2 fun i : {i // O' i ≠ O} => valuationBound_14 _ (u' i)

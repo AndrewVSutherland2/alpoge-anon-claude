@@ -1,5 +1,5 @@
 import P.CanonicalClassInequality.LatticeChernInequality.Count
-import P.CanonicalClassInequality.LatticeChernInequality.StatementEqProofType
+import P.CanonicalClassInequality.LatticeChernInequality.Congr
 
 noncomputable section
 
@@ -95,7 +95,7 @@ theorem factorialClosed : MatrixContainsSpecialLinearCondition_5 := by
   obtain ⟨w, N, k1Impl, k2Impl⟩ := hFactorialEqBy_2 L Ω K t x ht hx W o G e M hc m _ φ h0 hφ
   have k3 : ProjectiveVarietiesCondition_3 L Ω (∑ i, c (K ∙ w i)) (∑ i, (N i - D)) := ProjectiveVarietiesCondition_3.mprInProof _ fun i _ => by
     simpa [hclImpl.bot.1] using (hclImpl.step _ _ _ (k1Impl i)).1
-  have k4 : EffectiveFormImpl L Ω (∑ i, c (K ∙ w i) - (m : ℚ) • ((1 / 2 : ℚ) • c ⊤ - X')) := by
+  have k4 : IsEffective L Ω (∑ i, c (K ∙ w i) - (m : ℚ) • ((1 / 2 : ℚ) • c ⊤ - X')) := by
     convert effectiveForm_10 (effectiveForm_10 k3.effectiveForm_13 k2Impl) (effectiveForm_7 (q := m / 2) (by positivity) s1.symm.effectiveForm_13) using 1
     rw [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin]
     module
@@ -129,7 +129,7 @@ theorem inertiaInProof : CharZeroValuationSubringCondition_6 := by
   have := Submodule.Quotient.nontrivial_iff.mpr hNeInProof
   obtain ⟨v, -, v0, hvImpl⟩ := hQ.small _ ⊤ ε q1Impl top_ne_bot hε
   obtain ⟨w, rfl⟩ := A.mkQ_surjective v
-  have finsuppStrictBound : w ∉ A := fun h => v0 ((Submodule.Quotient.mk_eq_zero A).mpr h)
+  have argumentInProof_399 : w ∉ A := fun h => v0 ((Submodule.Quotient.mk_eq_zero A).mpr h)
   obtain ⟨-, q3Impl⟩ := hD.parEqShift ν A.mkQ (A ⊔ K ∙ w) (degreeInProof hA hx a le_top)
   have e1 : (A ⊔ K ∙ w).map A.mkQ = K ∙ A.mkQ w := by simp [Submodule.map_sup, Submodule.map_span]
   rw [A.ker_mkQ, inf_eq_right.mpr le_sup_left, e1, integralIdentityIdentity_11 (ν' := fun b => adjoinRootMaximalIdeal (ν b) A.mkQ ⊤) fun b z hz => by
@@ -144,9 +144,9 @@ theorem inertiaInProof : CharZeroValuationSubringCondition_6 := by
   have tendstoGtAtTop : 0 < finrankLeMinpoly A ⊤ := by rw [← r1, finrank_top]; exact_mod_cast finrank_pos
   have r2 : finrank K ↥(A ⊔ K ∙ w) = finrank K A + 1 := by
     have := Submodule.finrank_sup_add_finrank_inf_eq A (K ∙ w)
-    rwa [(Submodule.disjoint_span_singleton_of_notMem finsuppStrictBound).eq_bot, finrank_bot, add_zero,
-      finrank_span_singleton (fun h => finsuppStrictBound (by simp [h]))] at this
-  refine ⟨w, finsuppStrictBound, ?_⟩
+    rwa [(Submodule.disjoint_span_singleton_of_notMem argumentInProof_399).eq_bot, finrank_bot, add_zero,
+      finrank_span_singleton (fun h => argumentInProof_399 (by simp [h]))] at this
+  refine ⟨w, argumentInProof_399, ?_⟩
   rw [r1, q2Impl, q3Impl, sub_le_iff_le_add, div_le_iff₀ tendstoGtAtTop, ← g, ← g, ← g, r2] at hvImpl
   rw [map_sub, map_sub]
   unfold finrankLeMinpoly at hvImpl ⊢

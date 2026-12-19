@@ -114,11 +114,11 @@ lemma submoduleSpanInProof_42 {ι : Type} (w : ι → Fin g → ℂ) :
   rcases eq_or_ne (Submodule.span ℂ (Set.range w)) ⊤ with h | h
   · exact Or.inl h
   · right
-    obtain ⟨f, rEqZero, hf⟩ := Submodule.exists_le_ker_of_lt_top _ (lt_top_iff_ne_top.2 h)
+    obtain ⟨f, argumentInProof_438, hf⟩ := Submodule.exists_le_ker_of_lt_top _ (lt_top_iff_ne_top.2 h)
     have hfx : ∀ x, f x = x ⬝ᵥ fun j => f fun k => if j = k then 1 else 0 := by
       intro x; rw [LinearMap.pi_apply_eq_sum_univ f x]; simp [dotProduct, smul_eq_mul]
     refine ⟨fun j => f fun k => if j = k then 1 else 0, ?_, fun i => ?_⟩
-    · intro h0; apply rEqZero
+    · intro h0; apply argumentInProof_438
       refine LinearMap.ext fun x => ?_
       rw [hfx, h0, dotProduct_zero]; rfl
     · rw [← hfx]; exact hf (Submodule.subset_span ⟨i, rfl⟩)

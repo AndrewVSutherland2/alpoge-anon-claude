@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.TowerConstants
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.DigitLevelRules
 import P.ResidueGeometry.PrimeErrorTerms.ExistsAlgebraicClosureZMod
 import P.ResidueGeometry.PrimeErrorTerms.DistLeMul
 
@@ -13,7 +13,7 @@ namespace ArithmeticProofFramework.ResidueGeometry
 open RadialMetricAction
 
 private def towerImpl {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p} [W.IsDense] {D : PrimeDigitModel W}
-    {n : ℕ} {η l : ℝ} (T : SubReadSurjReadData D n η l) (h : IsAdmissibleWindow p η l) : TowerConstantsImpl W n l η where
+    {n : ℕ} {η l : ℝ} (T : SubReadSurjReadData D n η l) (h : IsAdmissibleWindow p η l) : DigitLevelRules W n l η where
   G := T.G
   q := T.q
   f := T.f

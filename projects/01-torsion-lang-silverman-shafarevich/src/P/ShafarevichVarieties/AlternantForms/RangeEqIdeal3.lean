@@ -8,7 +8,7 @@ open MvPolynomial hiding funext
 theorem factorialBound (L : Type) [Field L] : ∃ (K : Type) (_ : Field K) (π : (ℕ → L) →+* K), ∀ a, π a = 0 → {n | a n = 0}.Infinite :=
   ⟨Filter.Germ (Filter.hyperfilter ℕ : Filter ℕ) L, inferInstance, Filter.Germ.coeRingHom _, fun _ h f => f.notMem_hyperfilter (Filter.Germ.coe_eq.1 h)⟩
 
-theorem rangeEqIdeal (submoduleInProof_8 : AevalCondition_4) (uniformPointsSucc : SmoothHypersurfaces.CharZeroIsAlgebraicCondition) {s N : ℕ} {L : Type} [Field L] [CharZero L] {F : LieSubmoduleSubmoduleCondition_2 s N L} {I : Fin N × Fin N → elimInr s N →₀ ℕ} (t : (matrixInProof_85 I F).det ≠ 0) :
+theorem rangeEqIdeal (argumentInProof_510 : AevalCondition_4) (uniformPointsSucc : SmoothHypersurfaces.CharZeroIsAlgebraicCondition) {s N : ℕ} {L : Type} [Field L] [CharZero L] {F : LieSubmoduleSubmoduleCondition_2 s N L} {I : Fin N × Fin N → elimInr s N →₀ ℕ} (t : (matrixInProof_85 I F).det ≠ 0) :
     {g : GL (Fin N) L | aevalInProof g.val F = F}.Finite := by
   suffices ∀ i j, ((fun g : GL (Fin N) L => g.val i j) '' {g | aevalInProof g.val F = F}).Finite from .of_finite_image (f := Units.val)
     ((Set.Finite.pi' fun i => Set.Finite.pi' (this i)).subset (Set.forall_mem_image.2 fun g m i j => ⟨g, m, rfl⟩)) Units.val_injective.injOn
@@ -21,19 +21,19 @@ theorem rangeEqIdeal (submoduleInProof_8 : AevalCondition_4) (uniformPointsSucc 
   let _ := (π.comp (algebraMap L (ℕ → L))).toAlgebra
   have := charZero_of_injective_algebraMap (algebraMap L K).injective
   have e1 : aevalInProof G (map (algebraMap L (ℕ → L)) F) = map (algebraMap L (ℕ → L)) F := MvPolynomial.ext _ _ fun α => funext fun n => by
-    have := ((submoduleInProof_8 s N _ (map (algebraMap L (ℕ → L)) F)).2.2.2.2.2.1 L (Pi.evalRingHom (fun _ => L) n)).1 G
+    have := ((argumentInProof_510 s N _ (map (algebraMap L (ℕ → L)) F)).2.2.2.2.2.1 L (Pi.evalRingHom (fun _ => L) n)).1 G
     rw [hG, map_map, show (Pi.evalRingHom (fun _ => L) n).comp (algebraMap L (ℕ → L)) = RingHom.id L from rfl, map_id, show aevalInProof (g n).val F = F from g1 n] at this
     rw [coeff_map]
     exact (coeff_map (Pi.evalRingHom (fun _ => L) n) _ α).symm.trans (congrArg (·.coeff α) this)
   obtain ⟨γ, hγ⟩ := (Matrix.isUnit_iff_isUnit_det (G.map π)).2 (Ne.isUnit fun z => (hπ _ ((π.map_det G).trans z)).nonempty.elim fun n q =>
     (g n).det_ne_zero (hG n ▸ ((Pi.evalRingHom (fun _ => L) n).map_det G).symm.trans q))
-  have e2 := ((submoduleInProof_8 s N _ (map (algebraMap L (ℕ → L)) F)).2.2.2.2.2.1 K π).1 G
+  have e2 := ((argumentInProof_510 s N _ (map (algebraMap L (ℕ → L)) F)).2.2.2.2.2.1 K π).1 G
   rw [e1, map_map, ← hγ] at e2
   have al := ((uniformPointsSucc L K).1 ∅ (γ.val i j)).2 fun D _ => by
     have z : supportMonomial_4 (D.restrictScalars ℚ) (map (π.comp (algebraMap L (ℕ → L))) F) = 0 := MvPolynomial.ext _ _ fun α =>
-      (((submoduleInProof_8 s N K _).2.2.2.2.2.2.2.2.2 ℚ _).1 α).trans ((congrArg _ (coeff_map _ _ _)).trans (D.map_algebraMap _))
-    exact congrFun (congrFun (ExistsDegreeEqOfMemLiftsNatDegreeTheory.aevalElim submoduleInProof_8 γ (I := I) (by
-      rw [((submoduleInProof_8 s N L F).2.2.2.2.2.1 K _).2.2.1]
+      (((argumentInProof_510 s N K _).2.2.2.2.2.2.2.2.2 ℚ _).1 α).trans ((congrArg _ (coeff_map _ _ _)).trans (D.map_algebraMap _))
+    exact congrFun (congrFun (ExistsDegreeEqOfMemLiftsNatDegreeTheory.aevalElim argumentInProof_510 γ (I := I) (by
+      rw [((argumentInProof_510 s N L F).2.2.2.2.2.1 K _).2.2.1]
       exact (RingHom.map_det _ _).symm.trans_ne ((map_ne_zero _).2 t)) _ z (e2 ▸ z)) i) j
   rw [IntermediateField.adjoin_empty, hγ] at al
   obtain ⟨P, p0, hP⟩ := al.restrictScalars L

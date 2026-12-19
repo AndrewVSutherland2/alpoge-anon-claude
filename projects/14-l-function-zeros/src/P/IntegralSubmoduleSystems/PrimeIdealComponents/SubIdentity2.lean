@@ -1,6 +1,6 @@
 module
 public import P.IntegralSubmoduleSystems.PrimeIdealComponents.ClosedEq
-import P.Framework.ArakelovDegreeBounds.FiltrationHeights.BoundedDegree
+import P.Framework.ArakelovDegreeBounds.FiltrationHeights.NearUnitLattice
 import P.Framework.ArakelovDegreeBounds.FiltrationHeights.RelLeENNReal2
 import P.Framework.GaussianModels.StepRankIntegrals.RangeGtRel
 import P.Framework.SubmoduleSystems.MeasuredSystems.RelIdentity
@@ -14,11 +14,11 @@ noncomputable section
 
 namespace ArtinLSeries.PlaceApproximation.InfMemInfLeInfLeftTheory
 
-open ArithmeticProofFramework ArtinLSeries.PlaceApproximation ArtinLSeries.PlaceApproximation.ClosedImpl
+open ArithmeticProofFramework ArtinLSeries.PlaceApproximation ArtinLSeries.PlaceApproximation.UnitLatticeChange
 
 variable {T : ClosedSubmoduleSystem} {Λ : T.Sub Unit} {ι : Type} [Fintype ι]
 
-theorem subIdentity_135 (h : ElimInrCondition T Λ) {E : ℝ} (hE : 0 ≤ E) (hb : T.BoundedDegreeImpl Λ E) {S : T.Sub ι}
+theorem subIdentity_135 (h : ElimInrCondition T Λ) {E : ℝ} (hE : 0 ≤ E) (hb : T.NearUnitLattice Λ E) {S : T.Sub ι}
     (hS : T.IsPure S) {n : T.Sub Unit} (hn : n ∈ T.L Unit) :
     (T.isTranscendenceBasisInProof Λ h).limUnderAtTop_2 (Λ.pow ι ⊓ T.scale (-E) S) n = T.limUnderAtTop_2 S n - T.limUnderAtTop_2 S Λ := by
   set X := Λ.pow ι ⊓ T.scale (-E) S

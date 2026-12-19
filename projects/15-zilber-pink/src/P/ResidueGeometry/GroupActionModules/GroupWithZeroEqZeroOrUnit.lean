@@ -37,7 +37,7 @@ theorem torEqGam (a : ℕ) (u : VectorModPow p m) (D : ℕ) (r : (PrimeFieldClos
   simp only [map_mul, mul_inv_rev, map_inv]
   group
 private theorem gamEqTor (a : ℕ) (u : VectorModPow p m) (D : ℕ) (t : (PrimeFieldClosure p)ˣ) {N : subringInProof_5 p m} (h : ModulesCondition N)
-    (hN : ConstantHAbcStatementCondition (Finsupp.single a 1) N) :
+    (hN : IsHomogeneous (Finsupp.single a 1) N) :
     X.gam a u D t • X.ζ N = subgroupSub ((X.nlImpl a).tor p D t)⁻¹ • X.ζ (valuationStrictBound (submoduleInProof_42 a u) N) := by
   rw [gamEqTor_2, mul_smul, mul_smul, DisjointEraseApplyTheory.torEqY (n := X.nlImpl a) (X.powBoundInProof_24 h hN),
     X.zModSubfieldEq _ h]

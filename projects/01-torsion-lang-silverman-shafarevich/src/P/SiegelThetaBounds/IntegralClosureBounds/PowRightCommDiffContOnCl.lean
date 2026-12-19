@@ -7,10 +7,10 @@ open MvPolynomial Complex Metric
 
 theorem supportIdentity {N : ℕ} {ω : ℂ} (h : IsPrimitiveRoot ω N) {a b : ℕ} (ha : a < N) (hb : b < N) :
     ∑ k : Fin N, (ω ^ a * (ω ^ b)⁻¹) ^ (k : ℕ) = if a = b then (N : ℂ) else 0 := by
-  have finsuppStrictBound : ω ^ b ≠ 0 := pow_ne_zero _ (h.ne_zero (by omega))
+  have argumentInProof_399 : ω ^ b ≠ 0 := pow_ne_zero _ (h.ne_zero (by omega))
   split_ifs with e
-  · rw [e, mul_inv_cancel₀ finsuppStrictBound]; simp
-  · have n1 : ω ^ a * (ω ^ b)⁻¹ ≠ 1 := fun e' => e (h.pow_inj ha hb ((mul_inv_eq_one₀ finsuppStrictBound).1 e'))
+  · rw [e, mul_inv_cancel₀ argumentInProof_399]; simp
+  · have n1 : ω ^ a * (ω ^ b)⁻¹ ≠ 1 := fun e' => e (h.pow_inj ha hb ((mul_inv_eq_one₀ argumentInProof_399).1 e'))
     have := mul_geom_sum (ω ^ a * (ω ^ b)⁻¹) N
     rw [mul_pow, inv_pow, pow_right_comm ω a, pow_right_comm ω b, h.pow_eq_one, one_pow, one_pow, inv_one, one_mul,
       sub_self] at this
@@ -55,7 +55,7 @@ theorem aevalIdentityLeMax {σ : Type} [Fintype σ] {f : MvPolynomial σ ℤ} {D
 
 theorem valuationEqOne_3 : colIdentityMemValuationSubring := by
   intro σ _ f D B h
-  have constantZeroImpl := h.valueNonneg_3
+  have argumentInProof_141 := h.valueNonneg_3
   refine ⟨Finset.sup_le fun μ hμ => not_lt.1 fun l => ?_, fun μ => ?_⟩
   · rw [Finsupp.sum_fintype _ _ fun _ => rfl] at l
     have a := aevalIdentityLeMax h hμ (ρ := B + 1) (by linarith)
@@ -67,12 +67,12 @@ theorem valuationEqOne_3 : colIdentityMemValuationSubring := by
     nlinarith
   · by_cases hμ : μ ∈ f.support
     · simpa using aevalIdentityLeMax h hμ le_rfl
-    · rw [notMem_support_iff.1 hμ]; simpa using constantZeroImpl
+    · rw [notMem_support_iff.1 hμ]; simpa using argumentInProof_141
 
-theorem subInProof_7 : BinaryPolynomialImpl := by
+theorem subInProof_7 : GrowthBoundOfCoeffBound := by
   intro σ _ f D B hD hB t ρ hρ ht
   classical
-  have constantZeroImpl : 0 ≤ B := (abs_nonneg _).trans (hB 0)
+  have argumentInProof_141 : 0 ≤ B := (abs_nonneg _).trans (hB 0)
   have c : f.support.card ≤ (D + 1) ^ Fintype.card σ := by
     have := Finset.card_le_card_of_injOn (s := f.support) (t := Fintype.piFinset fun _ : σ => Finset.range (D + 1))
       (fun ν => ⇑ν) (fun ν hν => Finset.mem_coe.2 (Fintype.mem_piFinset.2 fun i => Finset.mem_range.2 (Nat.lt_succ_of_le
@@ -81,7 +81,7 @@ theorem subInProof_7 : BinaryPolynomialImpl := by
   rw [aeval_def, eval₂_eq']
   refine (norm_sum_le_of_le _ (n := fun _ => B * ρ ^ D) fun ν hν => ?_).trans ?_
   · rw [norm_mul, eq_intCast, Complex.norm_intCast, norm_prod]
-    refine mul_le_mul (hB ν) ?_ (by positivity) constantZeroImpl
+    refine mul_le_mul (hB ν) ?_ (by positivity) argumentInProof_141
     have l := (le_totalDegree hν).trans hD
     rw [Finsupp.sum_fintype _ _ fun _ => rfl] at l
     refine le_trans ?_ (pow_le_pow_right₀ hρ l)

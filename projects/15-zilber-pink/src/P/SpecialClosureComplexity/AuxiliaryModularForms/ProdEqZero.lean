@@ -19,10 +19,10 @@ theorem ackBoundSubmoduleMem {X} (c : X ∈ prodGt D.L (intermediateFieldInProof
 theorem submoduleSpanLeLe (tendstoGtAtTop_2 : ExpSymSubgroupCondition) : prodEqZero l k y C ≤ inlEqMvPolynomial D.L (prodEqZero l k y C) := Submodule.span_le.2 fun _ ⟨a, u, e⟩ => E7.subDepIff.2 fun v w => by
   have := ackBoundMembership_3 (E7.subDepIff.1 (lieSubBound tendstoGtAtTop_2 u)) v w
   rwa [algebraMapIdentity_2, show ackBound_6 l ∘ a = _ from e] at this
-theorem evalNeBall (mulMemToSubmodule : PrimeIntermediateFieldCondition) (residueEqZero : PrimeIntermediateFieldCondition_3 S) (selImpl : Top.SubmoduleForAllDataCondition D U) (cr : InvariantKernel.PlaceValuationIdentityCondition D) (mt : D.subDep y = U) (aevalEqZero : IntermediateFieldBaseSubmoduleSum D y U) (ikImpl : (S.C D).subalgebraInProof k y)
+theorem evalNeBall (mulMemToSubmodule : PrimeIntermediateFieldCondition) (argumentInProof_503 : PrimeIntermediateFieldCondition_3 S) (selImpl : Top.SubmoduleForAllDataCondition D U) (cr : InvariantKernel.PlaceValuationIdentityCondition D) (mt : D.subDep y = U) (argumentInProof_447 : IntermediateFieldBaseSubmoduleSum D y U) (ikImpl : (S.C D).subalgebraInProof k y)
     (notBallCountable : ¬ ∃ g m, Nonempty (SymplecticEmbeddingZilberPink.UniformlyEncardCondition D.L D.y₀ g m)) (a) : a ∈ lieSub l (S.C D) k y :=
   xMemV (B := intermediateFieldInProof_12 l) ((vEqTop D.mem (V := prodEqZero l k y (S.C D)) fun ε c i d x => nBound_2 (fun _ u => ackBoundSubmoduleMem c _ (ackBoundMembership_2 u))
-    (((residueEqZero D U y k l ε selImpl cr mt aevalEqZero ikImpl ⟨i, mvPolynomialIff_2.1 c, d⟩).resolve_right fun ⟨minimalInProof_3, a, h, lieInProof_140, _, _, a0, ht, hl, valuationIdentity_7⟩ => valuationIdentity_7 (mulMemToSubmodule D l ε minimalInProof_3 a
+    (((argumentInProof_503 D U y k l ε selImpl cr mt argumentInProof_447 ikImpl ⟨i, mvPolynomialIff_2.1 c, d⟩).resolve_right fun ⟨minimalInProof_3, a, h, lieInProof_140, _, _, a0, ht, hl, valuationIdentity_7⟩ => valuationIdentity_7 (mulMemToSubmodule D l ε minimalInProof_3 a
       (nBound_2 (fun _ _ => LinearMap.mem_range_self ε.mulVecLin _) a0) h lieInProof_140 y ikImpl.1 (cutNBound cr) notBallCountable ⟨i, mvPolynomialIff_2.1 c, d⟩ hl ht)).ge
         ⟨x, rfl⟩)).ge trivial)
 omit [Fact l.Prime] in
@@ -31,8 +31,8 @@ theorem mulEqOne_8 {α : submoduleInProof_31 D₁ D} (h : ∀ a, α *ᵥ a = 0 �
   refine ⟨mvPolynomialInProof_5 K (LinearMap.toMatrix' f), (mvPolynomialIdentity_15 _ _).symm.trans ((congrArg _ (ext_iff_mulVec.2 fun a => ?_)).trans mvPolynomialEqOne)⟩
   rw [← mulVec_mulVec, LinearMap.toMatrix'_mulVec, one_mulVec]
   exact LinearMap.congr_fun e a
-theorem rNeDistBound (on : SymplecticEmbeddingZilberPink.ForAllDataFrameCondition_2) (primeInProof : YUCondition) (univPiFinset : ArithmeticActionSpanBoundCondition) (mulMemToSubmodule : PrimeIntermediateFieldCondition) (residueEqZero : PrimeIntermediateFieldCondition_3 S) (matrixIdentityDec : SpecialClosureComplexity.MatrixSubmoduleCondition_3) (hm : SubalgebraFinrankCondition_2 S) (logLeNatAbs : EncArrCondition) (smImpl : IsStarProjectionCondition D)
-    (t : D.valuationPrimes ⊤ y) (mt : D.subDep y = ⊤) (ikImpl : (S.C D).subalgebraInProof k y) (evalEqOne : ¬ SubmoduleSystemMatrixCondition D ⊤ y) (a) : a ∈ lieSub l (S.C D) k y := by
+theorem rNeDistBound (on : SymplecticEmbeddingZilberPink.ForAllDataFrameCondition_2) (primeInProof : YUCondition) (univPiFinset : ArithmeticActionSpanBoundCondition) (mulMemToSubmodule : PrimeIntermediateFieldCondition) (argumentInProof_503 : PrimeIntermediateFieldCondition_3 S) (matrixIdentityDec : SpecialClosureComplexity.MatrixSubmoduleCondition_3) (hm : SubalgebraFinrankCondition_2 S) (argumentInProof_481 : EncArrCondition) (smImpl : IsStarProjectionCondition D)
+    (t : D.valuationPrimes ⊤ y) (mt : D.subDep y = ⊤) (ikImpl : (S.C D).subalgebraInProof k y) (evalEqOne : ¬ HasSymplecticEmbedding D ⊤ y) (a) : a ∈ lieSub l (S.C D) k y := by
   obtain ⟨D₂, ι, X, selImpl, cr, toAffinePoint⟩ := matrixIdentityDec D smImpl fun ⟨_, _, ⟨c⟩⟩ => evalEqOne (topCoefficientNorm on c ikImpl.1)
   have hι : D.Hom D₂ ι := ⟨toAffinePoint.2.2.1, toAffinePoint.2.2.2.1⟩
   have varLocalHeight : Top.U.SubalgebraMatrixCondition_2 D.L D₂.L ι := hι.1
@@ -44,7 +44,7 @@ theorem rNeDistBound (on : SymplecticEmbeddingZilberPink.ForAllDataFrameConditio
   have i1Impl := E7.valuationLeOne_6 ikImpl k1Impl i2Impl.2.1
   have prodEqMul : D₂.subDep (aevalIff_2 ι y) = LinearMap.range ι.mulVecLin := le_antisymm (subDepLeU ⟨i2Impl.1, selImpl.1.1, by
     rw [← Submodule.map_top, submoduleIdentity_3]; exact ⟨y, yMemSubmodule, rfl⟩⟩) (by rw [← Submodule.map_top, ← mt]; exact subDepBound hι ikImpl.1)
-  have aevalEqZero : IntermediateFieldBaseSubmoduleSum D₂ (aevalIff_2 ι y) (LinearMap.range ι.mulVecLin) := by
+  have argumentInProof_447 : IntermediateFieldBaseSubmoduleSum D₂ (aevalIff_2 ι y) (LinearMap.range ι.mulVecLin) := by
     refine ⟨⟨Submodule.map_top ι.mulVecLin ▸ (matrixInProof_281 hι ikImpl.1).valuationPrimesMulVecLin t, fun z => smImpl.1 (funext fun i => absurd (congrFun
       (inj (Pi.single i 1) (z.le ⟨_, rfl⟩)) i) (by simp))⟩, fun V v le _ ⟨b, e⟩ => e ▸ ((smImpl.2 (V.comap ι.mulVecLin) fun x z u =>
         show ι *ᵥ _ ∈ V from ?_).resolve_left fun z => v.2 (eq_bot_iff.2 fun c u => ?_)).ge (Submodule.mem_top (x := b))⟩
@@ -54,12 +54,12 @@ theorem rNeDistBound (on : SymplecticEmbeddingZilberPink.ForAllDataFrameConditio
       rw [(Submodule.mem_bot ℚ).1 (z.le u), map_zero]
       exact zero_mem _
   obtain ⟨ψ, i⟩ := mulEqOne_8 inj ℚ_[l]
-  have e : evalFderiv ι ℚ_[l] *ᵥ ((isKillingDistinct D₂.L ℚ_[l])⁻¹ * ψᵀ * isKillingDistinct D.L ℚ_[l]) *ᵥ a = a := by
-    rw [mulVec_mulVec, evalFderiv, Matrix.mul_assoc _ ψᵀ, Matrix.mul_assoc, ← Matrix.mul_assoc (isKillingDistinct D₂.L _), mul_nonsing_inv _ (detNeZero D₂.mem).isUnit,
+  have e : evalFderiv ι ℚ_[l] *ᵥ ((killingMatrix D₂.L ℚ_[l])⁻¹ * ψᵀ * killingMatrix D.L ℚ_[l]) *ᵥ a = a := by
+    rw [mulVec_mulVec, evalFderiv, Matrix.mul_assoc _ ψᵀ, Matrix.mul_assoc, ← Matrix.mul_assoc (killingMatrix D₂.L _), mul_nonsing_inv _ (detNeZero D₂.mem).isUnit,
       Matrix.one_mul, Matrix.mul_assoc, ← Matrix.mul_assoc _ ψᵀ, ← transpose_mul, i, transpose_one, Matrix.one_mul,
       nonsing_inv_mul _ (detNeZero D.mem).isUnit, one_mulVec]
   rw [← e, ← mulVecLin_apply, ← Submodule.mem_comap]
-  refine lieSubLeV (fun ω w g' ⟨u', ⟨σ, f, q⟩, t'⟩ b s => ?_) (evalNeBall mulMemToSubmodule residueEqZero selImpl cr prodEqMul aevalEqZero i2Impl (fun ⟨_, _, ⟨c⟩⟩ => evalEqOne ((matrixInProof_281 hι ikImpl.1).sSupInsert
+  refine lieSubLeV (fun ω w g' ⟨u', ⟨σ, f, q⟩, t'⟩ b s => ?_) (evalNeBall mulMemToSubmodule argumentInProof_503 selImpl cr prodEqMul argumentInProof_447 i2Impl (fun ⟨_, _, ⟨c⟩⟩ => evalEqOne ((matrixInProof_281 hι ikImpl.1).sSupInsert
     (U' := ⊤) (fun a _ => inj a) (fun _ _ => trivial) (topCoefficientNorm on c i2Impl.1))) _)
   obtain ⟨u, p⟩ := (univPiFinset D _ k' y i1Impl).2.1 σ f
   obtain ⟨g, tg⟩ := existsSubfield (l := l) p
@@ -76,11 +76,11 @@ theorem rNeDistBound (on : SymplecticEmbeddingZilberPink.ForAllDataFrameConditio
   rw [Submodule.mem_comap, mulVecLin_apply, mulVec_mulVec, mulVec_mulVec]
   exact vMembership_11 (fun ω w => canonicalHeightsMemLieSub (mvPolynomialIff_2.1 w)) (evalFderivMemProdGt varLocalHeight (mvPolynomialMemProdGt (mvPolynomialIff_2.2 w))) _ (lie_mem' m s₁)
 set_option maxHeartbeats 800000 in
-theorem bMemV (on : SymplecticEmbeddingZilberPink.ForAllDataFrameCondition_2) (primeInProof : YUCondition) (univPiFinset : ArithmeticActionSpanBoundCondition) (mulMemToSubmodule : PrimeIntermediateFieldCondition) (residueEqZero : PrimeIntermediateFieldCondition_3 S) (X : SpecialClosureComplexity.Ext S) (logLeNatAbs : EncArrCondition) (ex : PushLamCondition D U y) (aevalEqZero : IntermediateFieldBaseSubmoduleSum D y U)
+theorem bMemV (on : SymplecticEmbeddingZilberPink.ForAllDataFrameCondition_2) (primeInProof : YUCondition) (univPiFinset : ArithmeticActionSpanBoundCondition) (mulMemToSubmodule : PrimeIntermediateFieldCondition) (argumentInProof_503 : PrimeIntermediateFieldCondition_3 S) (X : SpecialClosureComplexity.Ext S) (argumentInProof_481 : EncArrCondition) (ex : PushLamCondition D U y) (argumentInProof_447 : IntermediateFieldBaseSubmoduleSum D y U)
     (ikImpl : (S.C D).subalgebraInProof k y) : ∃ (D₁ : Dt) (φ : submoduleInProof_31 D₁ D), Top.U.SubalgebraMatrixCondition_2 D₁.L D.L φ ∧ LinearMap.range φ.mulVecLin = U ∧
       ∀ V : adjoinFiniteDimensional D₁.n ℚ_[l], (∀ ω ∈ prodGt D₁.L ℚ, ∀ g ∈ subfieldOneMem l (S.C D) k y, ∀ a a₁, submoduleInProof_23 D.L g a →
         ad D.L ℚ_[l] a * mvPolynomialInProof_5 ℚ_[l] φ = mvPolynomialInProof_5 ℚ_[l] φ * ad D₁.L ℚ_[l] a₁ → mvPolynomialInProof_5 _ ω *ᵥ a₁ ∈ V) → ∀ b, b ∈ V := by
-  obtain ⟨D₁, φ, smImpl, em, hx, hy, hk⟩ := X.selImpl.2.2.1 D U y aevalEqZero
+  obtain ⟨D₁, φ, smImpl, em, hx, hy, hk⟩ := X.selImpl.2.2.1 D U y argumentInProof_447
   obtain ⟨k', k1Impl, i1Impl, hk⟩ := hk k ikImpl
   have varLocalHeight : Top.U.SubalgebraMatrixCondition_2 D₁.L D.L (AdelicGaloisAction.isAlgebraicIff φ) := matrixSingle_3 (Int.castRingHom ℚ) em.2
   have coeffIffRange : LinearMap.range (AdelicGaloisAction.isAlgebraicIff φ).mulVecLin = U := by
@@ -94,7 +94,7 @@ theorem bMemV (on : SymplecticEmbeddingZilberPink.ForAllDataFrameCondition_2) (p
       obtain ⟨B, r⟩ := (hx A).1 (q ▸ U.smul_mem _ u)
       exact ⟨zeroLocusGt B, (castInProof φ B).symm.trans (r ▸ q)⟩
   have inj : ∀ a, AdelicGaloisAction.isAlgebraicIff φ *ᵥ a = 0 → a = 0 := LinearMap.ker_eq_bot'.1 ((smImpl.2 (LinearMap.ker (AdelicGaloisAction.isAlgebraicIff φ).mulVecLin) fun x z u =>
-    (varLocalHeight.colIdentity x z).trans ((congrArg _ u).trans (mulVec_zero _))).resolve_right fun z => aevalEqZero.1.2 (by
+    (varLocalHeight.colIdentity x z).trans ((congrArg _ u).trans (mulVec_zero _))).resolve_right fun z => argumentInProof_447.1.2 (by
       rw [← coeffIffRange, LinearMap.ker_eq_top.1 z, LinearMap.range_zero]))
   rw [show Lie.matrixInProof_65 φ = matrixInProof_4 (AdelicGaloisAction.isAlgebraicIff φ) from Matrix.ext fun _ _ => (Rat.cast_intCast _).symm] at hy
   have r1 : SubmoduleSpanCondition_3 D₁ D ⊤ (AdelicGaloisAction.isAlgebraicIff φ) D₁.y₀ y := ⟨ikImpl.1, fun x _ => ⟨fun x' _ => varLocalHeight.colIdentity x x', by
@@ -123,16 +123,16 @@ theorem bMemV (on : SymplecticEmbeddingZilberPink.ForAllDataFrameCondition_2) (p
         (zero_mulVec x).symm))]
   have evalEqSuccAbove : U.map β.mulVecLin = ⊤ := Submodule.eq_top_iff'.2 fun a => ⟨_, coeffIffRange.le ⟨a, rfl⟩, b1Impl a trivial⟩
   obtain ⟨ψ, i⟩ := mulEqOne_8 inj ℚ_[l]
-  refine ⟨D₁, _, varLocalHeight, coeffIffRange, fun V h b => lieSubLeV (fun ω w g₁ m a₁ s => ?_) (rNeDistBound on primeInProof univPiFinset mulMemToSubmodule residueEqZero X.selImpl.1 X.selImpl.2.1 logLeNatAbs smImpl (evalEqSuccAbove ▸ r2.valuationPrimesMulVecLin ex.1) mt i1Impl
-    (fun s => (pushIff.1 ex).2.2 U le_rfl aevalEqZero.1.2 ex.1 (r2.sSupInsert (U' := ⊤) (fun a u z => ?_) (fun _ _ => trivial) s)) b)⟩
+  refine ⟨D₁, _, varLocalHeight, coeffIffRange, fun V h b => lieSubLeV (fun ω w g₁ m a₁ s => ?_) (rNeDistBound on primeInProof univPiFinset mulMemToSubmodule argumentInProof_503 X.selImpl.1 X.selImpl.2.1 argumentInProof_481 smImpl (evalEqSuccAbove ▸ r2.valuationPrimesMulVecLin ex.1) mt i1Impl
+    (fun s => (pushIff.1 ex).2.2 U le_rfl argumentInProof_447.1.2 ex.1 (r2.sSupInsert (U' := ⊤) (fun a u z => ?_) (fun _ _ => trivial) s)) b)⟩
   · obtain ⟨u₁, ⟨σ, f, q⟩, t₁⟩ := id m
     obtain ⟨u, p⟩ := (univPiFinset D _ k y ikImpl).2.1 σ fun a v => f a (k1Impl v)
     obtain ⟨g, t⟩ := existsSubfield (l := l) p
     have m' : g ∈ subfieldOneMem l (S.C D) k y := ⟨u, ⟨σ, fun a v => f a (k1Impl v), p⟩, t⟩
-    obtain ⟨a, s'⟩ := (logLeNatAbs _ D.L l g ⟨_, D.mem⟩ (adjugateMatrix_3 m')).1
+    obtain ⟨a, s'⟩ := (argumentInProof_481 _ D.L l g ⟨_, D.mem⟩ (adjugateMatrix_3 m')).1
     obtain ⟨a', s₁, r⟩ := finrankBoundIdentity D₁.mem i (expConditionAdjugateMatrix m) (by
       rw [mvPolynomialCast]; exact (ExpCondition_3.mul t (.const φ)).eq ((ExpCondition_3.const φ).mul t₁) fun j => hk σ u u₁ f p q _ (mvPolynomialPolynomial j)) s'
-    obtain ⟨c, -, rfl⟩ := ((logLeNatAbs _ D₁.L l _ ⟨_, D₁.mem⟩ (adjugateMatrix_3 m)).2 a' s₁).2.1 a₁ s
+    obtain ⟨c, -, rfl⟩ := ((argumentInProof_481 _ D₁.L l _ ⟨_, D₁.mem⟩ (adjugateMatrix_3 m)).2 a' s₁).2.1 a₁ s
     rw [mulVec_smul]
     exact V.smul_mem _ (h ω (mvPolynomialIff_2.2 w) g m' a a' s' r)
   · obtain ⟨a, rfl⟩ := coeffIffRange.ge u

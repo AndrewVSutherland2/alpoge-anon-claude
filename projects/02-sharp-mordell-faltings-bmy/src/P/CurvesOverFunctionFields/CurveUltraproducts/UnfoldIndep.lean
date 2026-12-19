@@ -25,7 +25,7 @@ theorem frameInProof_64 (hL : CardInjectiveSupportMonomialPrimes) [IrreducibleSu
 
 theorem linearIndependentGtSucc (hL : CardInjectiveSupportMonomialPrimes) [IrreducibleSubmoduleCondition k K] (X : Frame k K) {n : ℕ} {f : Fin (n + 1) → K}
     (hf : LinearIndependent k f) : LinearIndependent k fun j : Fin n => X.D (f j.succ / f 0) := by
-  have rEqZero := hf.ne_zero 0
+  have argumentInProof_438 := hf.ne_zero 0
   rw [Fintype.linearIndependent_iff]
   intro c hc
   have hD : X.D (∑ j, c j • (f j.succ / f 0)) = 0 := by simpa [map_sum, map_smul] using hc
@@ -33,7 +33,7 @@ theorem linearIndependentGtSucc (hL : CardInjectiveSupportMonomialPrimes) [Irred
   have hsum : ∑ j, c j • f j.succ = algebraMap k K c0 * f 0 := by
     rw [← hc0, Finset.sum_mul]
     refine Finset.sum_congr rfl fun j _ => ?_
-    rw [smul_mul_assoc, div_mul_cancel₀ _ rEqZero]
+    rw [smul_mul_assoc, div_mul_cancel₀ _ argumentInProof_438]
   have hCombIdentity : ∑ j, (Fin.cons (-c0) c : Fin (n + 1) → k) j • f j = 0 := by
     rw [Fin.sum_univ_succ]
     simp only [Fin.cons_zero, Fin.cons_succ]
@@ -73,8 +73,8 @@ theorem unfoldIndep : FamQuantitativeCondition_2 := by
   | zero => intro f _; exact .of_forall fun i => linearIndependent_empty_type
   | succ n ih =>
     intro f hf
-    have rEqZero := hf.ne_zero 0
-    filter_upwards [ih _ (LinearIndependentEmptyTypeSmulDivTheory.linearIndependentGtSucc hL X₀ hf), hX, subfieldInProof_129.hom.lamNeZero rEqZero,
+    have argumentInProof_438 := hf.ne_zero 0
+    filter_upwards [ih _ (LinearIndependentEmptyTypeSmulDivTheory.linearIndependentGtSucc hL X₀ hf), hX, subfieldInProof_129.hom.lamNeZero argumentInProof_438,
       eventually_all.mpr fun j : Fin n => subfieldInProof_129.hom.evalLePow (f j.succ) (f 0),
       eventually_all.mpr fun j : Fin n =>
         ofSymmApply I U k₀ F₀ k F φ Φ subfieldInProof_129 X₀ (fun i => (X i).D) (f j.succ / f 0)] with i h1 h2 h3 h4 h5

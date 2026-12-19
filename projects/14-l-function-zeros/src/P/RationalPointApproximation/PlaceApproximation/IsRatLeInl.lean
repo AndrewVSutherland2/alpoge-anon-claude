@@ -7,7 +7,7 @@ noncomputable section
 
 namespace ArtinLSeries.PlaceApproximation.CharZeroIsAlgClosedCondition_9
 
-open ArithmeticProofFramework ArithmeticProofFramework.RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field ArtinLSeries.PlaceApproximation ArtinLSeries.PlaceApproximation.ClosedImpl
+open ArithmeticProofFramework ArithmeticProofFramework.RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field ArtinLSeries.PlaceApproximation ArtinLSeries.PlaceApproximation.UnitLatticeChange
 open scoped NNReal NumberField
 
 namespace LogSqrtHundredTheory
@@ -64,7 +64,7 @@ theorem sqrtBound_3 {C₀ algebraMapInProof R Bp Λ b : ℝ} (hC₀ : 0 < C₀) 
   have univPiFinset : algebraMapInProof ^ 2 * R * Λ ^ 2 ≤ q :=
     mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hValueNonneg_23 hAnalyticAtEqBy 2) (mul_nonneg (sq_nonneg _) hR0Impl)
   have powBoundInProof_10 : algebraMapInProof * R ≤ q := (le_mul_of_one_le_right (mul_nonneg hAlgebraMapNonneg hR0Impl) ha1Impl).trans hAlgebraMapEqBy_71
-  have ltOfLeOfNeSubAddCancel : R ≤ q := (le_mul_of_one_le_left hR0Impl hOneLeC_2).trans powBoundInProof_10
+  have argumentInProof_482 : R ≤ q := (le_mul_of_one_le_left hR0Impl hOneLeC_2).trans powBoundInProof_10
   have arithmeticActionLeSubalgebra := mul_le_mul_of_nonneg_left univPiFinset hC₀.le
   have hMulLeMulOfNonnegLeftIdentity_65 := mul_le_mul_of_nonneg_left powBoundInProof_10 hC₀.le
   have e : 2 * algebraMapInProof * (Bp + R * Λ + 1 + 2 * C₀ * algebraMapInProof * R * Λ ^ 2) + (R + 8 * C₀ * algebraMapInProof * R) =
@@ -73,7 +73,7 @@ theorem sqrtBound_3 {C₀ algebraMapInProof R Bp Λ b : ℝ} (hC₀ : 0 < C₀) 
   have e' : (12 * C₀ + 7) * algebraMapInProof ^ 2 * R * a ^ 2 = 12 * (C₀ * q) + 7 * q := by rw [hq]; ring
   rw [e']
   rw [e] at hb
-  linarith only [hb, t1, t2, t3Impl, arithmeticActionLeSubalgebra, ltOfLeOfNeSubAddCancel, hMulLeMulOfNonnegLeftIdentity_65]
+  linarith only [hb, t1, t2, t3Impl, arithmeticActionLeSubalgebra, argumentInProof_482, hMulLeMulOfNonnegLeftIdentity_65]
 
 end LogSqrtHundredTheory
 

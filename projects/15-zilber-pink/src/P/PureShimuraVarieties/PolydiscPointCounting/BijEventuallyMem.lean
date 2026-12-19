@@ -115,7 +115,7 @@ theorem evalIffAeval {u w : κ → ℂ} (hu : u ≠ 0) (hw : w ≠ 0) (h : ∀ i
   have e : w = (w j / u j) • u := funext fun i => by
     rw [Pi.smul_apply, smul_eq_mul, div_mul_eq_mul_div, eq_div_iff n]; linear_combination h j i
   exact ⟨_, fun z => hw (by rw [e, z, zero_smul]), e⟩
-theorem subgroupEquiv_2 {γ : memPts D.n} (h : γ ∈ D.subMembership M) : ArithmeticActionCondition_2 D.L D.y₀ γ := (((L.canonicalHeights D M).1 γ).1 h).1
+theorem subgroupEquiv_2 {γ : memPts D.n} (h : γ ∈ D.subMembership M) : IsAut D.L D.y₀ γ := (((L.canonicalHeights D M).1 γ).1 h).1
 theorem submoduleEqM (c2 : F.C2Impl) (h3 : 3 ∣ M) {γ δ : memPts D.n} (h : γ ∈ D.subMembership M) (h' : δ ∈ D.subMembership M) (hy : y ∈ D.X) (e : arithmeticAction γ y = arithmeticAction δ y) :
     γ = δ := inv_mul_eq_one.1 (GaloisActionOnPoints.IsPreconnectedConnectedComponentInTheory.vEqAlgebraicIndependent c2 (GaloisActionOnPoints.MapTraceIntCastEqIntCastIffDvdSubTheory.subMembershipLePow h3 (mul_mem (inv_mem h) h')) hy (by
       rw [arithmeticActionIdentity, ← e, ← arithmeticActionIdentity, inv_mul_cancel, arithmeticActionEqEval]))

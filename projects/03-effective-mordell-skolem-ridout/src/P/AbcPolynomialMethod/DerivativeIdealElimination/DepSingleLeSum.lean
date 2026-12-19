@@ -1,5 +1,5 @@
 module
-public import P.AbcPolynomialMethod.DerivativeIdealElimination.FactorialConditionCondition
+public import P.AbcPolynomialMethod.DerivativeIdealElimination.PairDep
 import P.AbcPolynomialMethod.DerivativeIdealElimination.GrpOver
 import P.AbcPolynomialMethod.DerivativeIdealElimination.NumberFieldEqOne
 

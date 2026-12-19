@@ -51,8 +51,8 @@ private lemma mulIdentity_1074 {c : T → T → ℝ} (hsmulImpl : ∀ (g : G) s 
   rw [smul_inv_smul] at h1 h2
   simp only [arithmeticOrder_12, arithmeticOrder_2, mul_smul, h1, h2, hsmulImpl]
 
-private lemma unfoldFderivEq_2 {f f' : ℂ → ℝ} {t : ℂ} (h : f =ᶠ[𝓝 t] f') : relativeInequalityAtDet f t = relativeInequalityAtDet f' t := by
-  simp only [relativeInequalityAtDet, h.fderiv.fderiv_eq]
+private lemma unfoldFderivEq_2 {f f' : ℂ → ℝ} {t : ℂ} (h : f =ᶠ[𝓝 t] f') : laplacian f t = laplacian f' t := by
+  simp only [laplacian, h.fderiv.fderiv_eq]
 
 private lemma unfoldFderivEqEq_3 {a a' : ℂ → ℂ →L[ℝ] ℝ} {t : ℂ} (h : a =ᶠ[𝓝 t] a') :
     fderivInProof_7 a t = fderivInProof_7 a' t := by
@@ -172,11 +172,11 @@ theorem logDisjointUnion : ArithmeticOrderCondition_11 := by
   let submoduleInProof_80 : X → (ℂ → Z) → Prop := fun x τ =>
     ∃ O, DerivationMatrixPosValuationData (C.pull π) O τ ∧ C.p x 0 ∈ O ∧ π (τ (C.p x 0)) = x
   let μ : X → ℝ := fun x =>
-    if h : ∃ τ, submoduleInProof_80 x τ then relativeInequalityAtDet (fun t => w (π (h.choose t))) (C.p x 0) else 0
+    if h : ∃ τ, submoduleInProof_80 x τ then laplacian (fun t => w (π (h.choose t))) (C.p x 0) else 0
   let a : X → ℂ →L[ℝ] ℝ := fun x =>
     if h : ∃ τ, submoduleInProof_80 x τ then fderivInProof_15 (G := G) c s t₀ u h.choose t₀ (C.p x 0) else 0
   have key : ∀ O τ, DerivationMatrixPosValuationData (C.pull π) O τ → ∀ t ∈ O,
-      μ (π (τ t)) = relativeInequalityAtDet (fun t => w (π (τ t))) t ∧ a (π (τ t)) = fderivInProof_15 (G := G) c s t₀ u τ t₀ t := by
+      μ (π (τ t)) = laplacian (fun t => w (π (τ t))) t ∧ a (π (τ t)) = fderivInProof_15 (G := G) c s t₀ u τ t₀ t := by
     intro O τ hτ t ht
     have hx := tIdentity_39 hτ ht
     have h : ∃ τ', submoduleInProof_80 (π (τ t)) τ' := ⟨τ, O, hτ, by rw [hx]; exact ht, by rw [hx]⟩
@@ -194,7 +194,7 @@ theorem logDisjointUnion : ArithmeticOrderCondition_11 := by
   refine ⟨μ, a, hU.inv, fun z b b' m hz hm => addIdentity_947 hL hC hD hU z b b' m hz hm,
     fun O τ hτ => ?_⟩
   obtain ⟨hF, hNeInProof, coeffInProof_52⟩ := disjointUnionIdentity_6 hL hD hτ
-  obtain ⟨differentiableOnEqExp, -, -, hconn⟩ := hC G O _ hF hNeInProof
+  obtain ⟨argumentInProof_397, -, -, hconn⟩ := hC G O _ hF hNeInProof
   set p := arithmeticOrder fun (g : G) t => s (g⁻¹ • τ t)
   have hw : EqOn (fun t => w (π (τ t))) (fun t => Real.log (arithmeticOrder_5 (fun (g : G) t => s (g⁻¹ • τ t)) t)) O :=
     fun t ht => by simp only [w, coeffInProof_52 t ht]
@@ -202,9 +202,9 @@ theorem logDisjointUnion : ArithmeticOrderCondition_11 := by
   have hc0 := hconn _ (boundInProof_7 hD.isDiag t₀ t₀)
   have hform : ContDiffOn ℝ 1 (fderivInProof_15 (G := G) c s t₀ u τ t₀) O :=
     hc0.1.sub ((hu t₀).fderiv_of_isOpen hτ.1 (by norm_num))
-  refine ⟨differentiableOnEqExp.congr hw, hform.congr fun t ht => (key O τ hτ t ht).2,
+  refine ⟨argumentInProof_397.congr hw, hform.congr fun t ht => (key O τ hτ t ht).2,
     fun b => (hu b).of_le (by norm_num), fun t ht => ⟨(key O τ hτ t ht).1, ?_, fun b => ?_⟩⟩
-  · have fderivInProof_20 : relativeInequalityAtDet (fun t => w (π (τ t))) t = relativeInequalityAtDet (fun t => Real.log (arithmeticOrder_5 (fun (g : G) t => s (g⁻¹ • τ t)) t)) t :=
+  · have fderivInProof_20 : laplacian (fun t => w (π (τ t))) t = laplacian (fun t => Real.log (arithmeticOrder_5 (fun (g : G) t => s (g⁻¹ • τ t)) t)) t :=
       unfoldFderivEq_2 (hw.eventuallyEq_of_mem (hτ.1.mem_nhds ht))
     have ha : fderivInProof_7 (fun t => a (π (τ t))) t = fderivInProof_7 (fderivInProof_15 (G := G) c s t₀ u τ t₀) t :=
       unfoldFderivEqEq_3 (Filter.eventuallyEq_of_mem (hτ.1.mem_nhds ht) fun v hvImpl => (key O τ hτ v hvImpl).2)

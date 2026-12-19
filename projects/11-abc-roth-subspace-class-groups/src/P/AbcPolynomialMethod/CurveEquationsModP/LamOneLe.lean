@@ -67,9 +67,9 @@ theorem lamOneLe (h : PrimeIsAlgClosedCondition_7) : PrimeMvPolynomialCondition_
     rw [← hW]; exact mvPolynomialEqZero_48 G m0 ζ (hrel 0) 0 (by norm_num)
   have hW1Impl := mvPolynomialEqZero_48 G m0 ζ (hrel 0) 1 (by norm_num)
   have hx' : ξ (0, 0) ≠ 0 := hx
-  have hValueNeZero_15 : MvPolynomial.eval ![ξ (0, 0), ξ (2, 0)] Δ ≠ 0 := hΔ
-  obtain ⟨hSubfieldCoeff, hEvalEqZero, isWeightedHomogeneous_39, isWeightedHomogeneous_36, hptImpl⟩ := depthIdentity_3 hL hw hA hMvPolynomialAlgebraMap ξ
-  obtain ⟨hat, hEvalDistinctEqDeg, hg⟩ := hptImpl hPolynomialGtAlgebraMap hx' hValueNeZero_15
+  have argumentInProof_429 : MvPolynomial.eval ![ξ (0, 0), ξ (2, 0)] Δ ≠ 0 := hΔ
+  obtain ⟨hSubfieldCoeff, argumentInProof_411, isWeightedHomogeneous_39, isWeightedHomogeneous_36, hptImpl⟩ := depthIdentity_3 hL hw hA hMvPolynomialAlgebraMap ξ
+  obtain ⟨hat, hEvalDistinctEqDeg, hg⟩ := hptImpl hPolynomialGtAlgebraMap hx' argumentInProof_429
   obtain ⟨q, qs, cardLeIntermediateField, R, R', hunitInProof_4, hValuationIdentity_2, hNeInProof⟩ := evalNeZero_37 hA h12 hat hEvalDistinctEqDeg
     (t1 := MvPolynomial.eval ξ (mvPolynomialInProof_363 p) / ξ (0, 0) ^ (2 * p))
   have hRangeEqSumNonneg_2 : ExplicitBoundsCurvesCondition p a N 0 R R' :=
@@ -77,11 +77,11 @@ theorem lamOneLe (h : PrimeIsAlgClosedCondition_7) : PrimeMvPolynomialCondition_
   obtain ⟨q', inlConditionSubmodule_2, inlConditionSubmodule, hHqSubfield_2, hq', hHqSubfield, hHqSubfield_3⟩ := existsMonicPrime hA h12 hunitInProof_4 hRangeEqSumNonneg_2
   obtain ⟨multinomialInProof_2, hQmem, hHQmemSubfield⟩ :=
     h p (PrimeFieldClosure p) a N G C0 b hL h12 hA q' inlConditionSubmodule_2 inlConditionSubmodule R R' hHqSubfield_2 hValuationIdentity_2 hq' hHqSubfield hHqSubfield_3
-  have hQne := hHQmemSubfield ξ hPolynomialGtAlgebraMap hW1Impl hx' hValueNeZero_15 hNeInProof
+  have hQne := hHQmemSubfield ξ hPolynomialGtAlgebraMap hW1Impl hx' argumentInProof_429 hNeInProof
   have hg0 : derivationMvPolynomial_3 p (PrimeFieldClosure p) (depthInProof_2 (PrimeFieldClosure p) (mvPolynomialInProof_161 submoduleCompletion)) ≠ 0 := by
     intro h0; apply hg; rw [h0, map_zero]
   obtain ⟨P, A, subalgebraInProof_4, E1Impl, houseInProof_7, hSubalgebraSubfield, hPeq, hMem_22, hSubalgebra_10, hSubalgebra_18⟩ :=
-    mvPolynomialIdentity_317 ha (by omega) hg0 hSubfieldCoeff hEvalEqZero isWeightedHomogeneous_39 isWeightedHomogeneous_36 multinomialInProof_2 hMvPolynomialAlgebraMap hQmem
+    mvPolynomialIdentity_317 ha (by omega) hg0 hSubfieldCoeff argumentInProof_411 isWeightedHomogeneous_39 isWeightedHomogeneous_36 multinomialInProof_2 hMvPolynomialAlgebraMap hQmem
   have hp0 : (0 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).pos
   have hCastRingHomEqTotalDegree := submoduleDepMembership_18 ha houseInProof_7
   rw [Nat.cast_mul, mul_div_cancel_left₀ _ hp0.ne'] at hCastRingHomEqTotalDegree

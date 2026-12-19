@@ -7,7 +7,7 @@ attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlg
 
 namespace SiegelModularVarieties.SequenceOfBlowupsCondition
 
-theorem constantZeroInProof_2 : constantZeroImpl := by
+theorem constantZeroInProof_2 : LinearODEUniqueness := by
   intro κ _ y A t0 hy hA hDerivEqMul h0
   have hY : AnalyticAt ℂ y t0 := AnalyticAt.pi (f := fun k t => y t k) hy
   by_contra hNeInProof

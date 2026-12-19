@@ -102,13 +102,13 @@ theorem grpProper_4 : NumberFieldDimCondition_14 := by
   let j : K →+* L := (inclusion (le_sup_left : K ≤ L)).toRingHom
   obtain ⟨u, hu⟩ : ∃ u : MatrixMvPolynomialMatrixZeroLocus A ≃+ MatrixMvPolynomialMatrixZeroLocus (subalgebraInProof_59 j A), _ := xIdentityIdentity_4 j A (algebraMap L AlgebraicNumbers)
   have zero {m : ℕ} {P} : m • u P = 0 ↔ m • P = 0 := by rw [← map_nsmul, u.map_eq_zero_iff]
-  have statement_eq_proof_type : dim (subalgebraInProof_59 j A) = dim A := by
+  have argumentInProof_159 : dim (subalgebraInProof_59 j A) = dim A := by
     have e := encardEqDim (subalgebraInProof_59 j A) two_ne_zero
     rw [← u.surjective.image_preimage {P | 2 • P = 0}, u.injective.encard_image,
       show u ⁻¹' {P | 2 • P = 0} = {P | 2 • P = 0} from Set.ext fun _ => zero, encardEqDim A two_ne_zero,
       Nat.cast_inj, Nat.pow_right_inj one_lt_two] at e
     omega
-  refine ⟨L, {}, subalgebraInProof_59 j A, statement_eq_proof_type, statement_eq_proof_type ▸ ringHomEqDim _ n₀ (u.surjective.forall.2 fun P hP s => ?_)⟩
+  refine ⟨L, {}, subalgebraInProof_59 j A, argumentInProof_159, argumentInProof_159 ▸ ringHomEqDim _ n₀ (u.surjective.forall.2 fun P hP s => ?_)⟩
   have fix : specMapImpl (s.1 : AlgebraicNumbers →+* AlgebraicNumbers) ≫ P.xIdentity_2 = P.xIdentity_2 := congrArg AllData.Pt.xIdentity_2
     (hZImpl ⟨s.1, fun z hz => s.2 z ((le_sup_left : K ≤ L) hz)⟩
       (fun z hz => s.2 z ((le_sup_right : _ ≤ L) (subset_adjoin _ _ hz))) P (zero.1 hP))

@@ -1,6 +1,6 @@
 module
-public import P.AbcPolynomialMethod.WittGroupRepresentations.AffineHeight
-public import P.AbcPolynomialMethod.ArtinHasseExponentials.ComapSubmodule
+public import P.AbcPolynomialMethod.WittGroupRepresentations.WittMonomialWeightsAndLifts
+public import P.AbcPolynomialMethod.ArtinHasseExponentials.Comap
 
 @[expose] public section
 
@@ -23,7 +23,7 @@ theorem addIdentity_292 (ω : ι → ℝ) (s s' : ProjectiveVarietiesCondition d
   (Finsupp.weight _).map_add s s'
 
 omit [Fact p.Prime] [Fintype ι] [DecidableEq ι] in
-theorem affineHeightIdentity_9 (s s' : ProjectiveVarietiesCondition dep) : affineHeightImpl p (s + s') = affineHeightImpl p s + affineHeightImpl p s' :=
+theorem affineHeightIdentity_9 (s s' : ProjectiveVarietiesCondition dep) : coordIndexWeight p (s + s') = coordIndexWeight p s + coordIndexWeight p s' :=
   (Finsupp.weight _).map_add s s'
 
 omit [Fact p.Prime] [Fintype ι] [DecidableEq ι] in
@@ -101,11 +101,11 @@ theorem depConditionSingle (β : elimInr dep) {k : ℕ} (hk : k ≤ β.1.2) :
 
 variable (p) in
 def subInProof_13 (a s : ProjectiveVarietiesCondition dep) : Prop :=
-  (∀ l, finsuppWeight p (valuationLtOne_2 {l}) s = finsuppWeight p (valuationLtOne_2 {l}) a) ∧ affineHeightImpl p a ≤ affineHeightImpl p s
+  (∀ l, finsuppWeight p (valuationLtOne_2 {l}) s = finsuppWeight p (valuationLtOne_2 {l}) a) ∧ coordIndexWeight p a ≤ coordIndexWeight p s
 
 variable (p) in
 def AffineHeightCondition (a s : ProjectiveVarietiesCondition dep) : Prop :=
-  (∀ l, finsuppWeight p (valuationLtOne_2 {l}) s = finsuppWeight p (valuationLtOne_2 {l}) a) ∧ affineHeightImpl p a < affineHeightImpl p s
+  (∀ l, finsuppWeight p (valuationLtOne_2 {l}) s = finsuppWeight p (valuationLtOne_2 {l}) a) ∧ coordIndexWeight p a < coordIndexWeight p s
 
 omit [Fact p.Prime] [Fintype ι] in
 theorem depInProof_63 : AddCommMonoidData (subInProof_13 p (dep := dep)) :=
@@ -154,9 +154,9 @@ theorem DepConditionDegreeCondition.finsuppSingle_18 {β : elimInr dep} {s : Pro
     rw [hβ] at hsum
     nlinarith
   refine ⟨hdegImpl, ?_⟩
-  have hlowImpl : affineHeightImpl p (Finsupp.single β 1) = β.1.2 * finsuppWeight p (valuationLtOne_2 {β.1.1}) s := by
-    rw [hβ, affineHeightImpl, Finsupp.weight_single, one_smul, mul_one_div]
-  rw [hlowImpl, finsuppWeight, affineHeightImpl, expBoundEqIci, expBoundEqIci, Finset.mul_sum]
+  have hlowImpl : coordIndexWeight p (Finsupp.single β 1) = β.1.2 * finsuppWeight p (valuationLtOne_2 {β.1.1}) s := by
+    rw [hβ, coordIndexWeight, Finsupp.weight_single, one_smul, mul_one_div]
+  rw [hlowImpl, finsuppWeight, coordIndexWeight, expBoundEqIci, expBoundEqIci, Finset.mul_sum]
   refine Finset.sum_lt_sum (fun γ _ => ?_) ⟨γ₀, Finset.mem_univ _, ?_⟩
   · rcases eq_or_ne (s γ) 0 with h0 | h0
     · simp [h0]

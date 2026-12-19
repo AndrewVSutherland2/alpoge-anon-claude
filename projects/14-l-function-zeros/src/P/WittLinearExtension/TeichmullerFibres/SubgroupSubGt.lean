@@ -22,7 +22,7 @@ theorem ofEqInProof {ι : Type} {x x' y y' : ℕ → ι → Ω.F} (h : AtTopCond
     (hy : ∀ D i, y D i = y' D i) : AtTopCondition p x' y' :=
   ((AtTopCondition.of_eqImpl fun D i => (hx D i).symm).trans h).trans (AtTopCondition.of_eqImpl hy)
 
-theorem yGt_2 {N : MatrixZModCondition Ω} {y : Ω.F} (h : AtTopOfForallCondition N p fun _ (_ : Unit) => y) (ι : Type) :
+theorem yGt_2 {N : OppositeFiltrationPair Ω} {y : Ω.F} (h : AtTopOfForallCondition N p fun _ (_ : Unit) => y) (ι : Type) :
     AtTopOfForallCondition N p fun _ (_ : ι) => y := by
   obtain ⟨c, hc⟩ := h
   exact ⟨c, hc.mono fun D hD _ => hD ()⟩
@@ -30,7 +30,7 @@ theorem yGt_2 {N : MatrixZModCondition Ω} {y : Ω.F} (h : AtTopOfForallConditio
 theorem commutePowBound_2 (X : SubfieldActSubgroupZModModulesData m Ω κ) (k k' : ℕ →₀ ℤ) (D : ℕ) (s t : (PrimeFieldClosure p)ˣ) :
     Commute ((X.powBoundInProof_16 k).tor p D s) ((X.powBoundInProof_16 k').tor p D t) := by
   apply Units.ext
-  rw [Units.val_mul, Units.val_mul, MatrixZModCondition.torEqPow, MatrixZModCondition.torEqPow]
+  rw [Units.val_mul, Units.val_mul, OppositeFiltrationPair.torEqPow, OppositeFiltrationPair.torEqPow]
   exact ((X.powBoundInProof_116 k' k _) _).symm.eq
 
 theorem subgroupSubGtY (X : SubfieldActSubgroupZModModulesData m Ω κ) {ι : Type} {y : Ω.F} (h : AtTopOfForallCondition (X.powBoundInProof_16 0) p fun _ (_ : ι) => y)

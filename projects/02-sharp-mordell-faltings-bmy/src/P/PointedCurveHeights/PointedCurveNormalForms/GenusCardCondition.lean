@@ -4,7 +4,7 @@ noncomputable section
 
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms
 open HahnSeries (single)
 
 variable {R R' R'' : Type} [CommRing R] [CommRing R'] [CommRing R''] {g : ℕ}
@@ -204,4 +204,4 @@ theorem genusCardCondition : ArithmeticGenusCondition_35 := by
       rw [← hDenEqNum ψ hψ] at hJImpl
       exact isUnit_of_mul_isUnit_left hJImpl
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms

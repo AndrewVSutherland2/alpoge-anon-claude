@@ -33,9 +33,9 @@ theorem powLeMul_17 {T : ℝ} (hT : 100 ≤ T) :
       have e : 2 * t ^ 40 * (2 * T) = 4 * t ^ 19 * t ^ 20 * (T * t) := by ring
       rw [e, tendstoFilter_6]
       have : 4 * t ^ 19 ≤ 1 := by linarith
-      have memComplSingletonIff : 0 ≤ t ^ 20 := by positivity
+      have argumentInProof_436 : 0 ≤ t ^ 20 := by positivity
       nlinarith
-  have rEqZero : 0 ≤ binEntropyBound (2 * (T ^ 40)⁻¹) (2 * T) := Real.sqrt_nonneg _
+  have argumentInProof_438 : 0 ≤ binEntropyBound (2 * (T ^ 40)⁻¹) (2 * T) := Real.sqrt_nonneg _
   have hc1 : T ^ 3 ≤ (⌈T ^ 3⌉₊ : ℝ) := Nat.le_ceil _
   have hc2Impl : (⌈T ^ 3⌉₊ : ℝ) < T ^ 3 + 1 := Nat.ceil_lt_add_one (by positivity)
   have coefficientNormMvPolynomial : 1 ≤ T ^ 3 := one_le_pow₀ (by linarith)
@@ -58,7 +58,7 @@ theorem powLeMul_17 {T : ℝ} (hT : 100 ≤ T) :
     rw [show t ^ 6 = t ^ 2 * t ^ 4 by ring]
     exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ ht0Impl.le ht1Impl 4) (by positivity)
   have expInProof_148 : t ^ 16 ≤ t ^ 6 := pow_le_pow_of_le_one ht0Impl.le hCoeffEqAlgebraMap (by norm_num)
-  have memComplSingletonIff : t ^ 20 ≤ t ^ 6 := pow_le_pow_of_le_one ht0Impl.le hCoeffEqAlgebraMap (by norm_num)
+  have argumentInProof_436 : t ^ 20 ≤ t ^ 6 := pow_le_pow_of_le_one ht0Impl.le hCoeffEqAlgebraMap (by norm_num)
   have h2 : t ^ 2 ≤ t * (1 / 100) := by rw [sq]; exact mul_le_mul_of_nonneg_left ht1Impl ht0Impl.le
   have hq : 1 / (4 * T) = t / 4 := by rw [ht]; field_simp
   rw [hq]

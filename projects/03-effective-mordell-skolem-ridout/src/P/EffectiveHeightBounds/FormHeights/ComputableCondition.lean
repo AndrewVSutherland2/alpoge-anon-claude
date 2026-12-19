@@ -10,7 +10,7 @@ open NumberField
 theorem computableCondition_5 {A : ℕ → ℕ → ℕ → ℕ} (hS : ComputableCondition_6 A) (hSP : NumberFieldUnivConditionCondition)
     (hT : NumberFieldUnivConditionCondition_2) (h0 : NumberFieldSuccCondition) (hunitInProof_7 : NumberFieldFinitePlaceCondition_8) : ManyTermAbcWith (kappa40 A) := by
   intro n d t hn K _ _ hd x hsum hValuationLeOne
-  obtain ⟨T, infinitePlaceInProof_42, submoduleZMod_2, hfr, hN1, hAddBound_28⟩ := hSP K n hn x hsum hValuationLeOne
+  obtain ⟨T, infinitePlaceInProof_42, argumentInProof_439, hfr, hN1, hAddBound_28⟩ := hSP K n hn x hsum hValuationLeOne
   obtain ⟨hTorsionPointsIdentity, hContDiffIdentity⟩ := hT K n (by omega) x hsum hValuationLeOne
   obtain ⟨_, hD0, hDiscr_5, _⟩ := hunitInProof_7 K n 0 (fun _ => 0) T
   have hDPos : (0 : ℝ) < Module.finrank ℚ K := by exact_mod_cast Module.finrank_pos
@@ -36,7 +36,7 @@ theorem computableCondition_5 {A : ℕ → ℕ → ℕ → ℕ} (hS : Computable
   have haHImpl : 0 ≤ (A n d t' : ℝ) * (1 + Real.log |(discr K : ℝ)|) := by positivity
   have hLogIdentity_179 : (0 : ℝ) ≤ n * Real.log n := by positivity
   by_cases hbig : (A n d t' : ℝ) * listHeightLog (succInProof (K := K) n) < affineHeight (fun j : Fin n => x j.succ)
-  · have key := hS n d t' hn K hd x hsum hValuationLeOne hbig T infinitePlaceInProof_42 submoduleZMod_2 hfr
+  · have key := hS n d t' hn K hd x hsum hValuationLeOne hbig T infinitePlaceInProof_42 argumentInProof_439 hfr
     have he'0 : (0 : ℝ) ≤ 1 / ((t' : ℝ) + 1) := by positivity
     have hmono : ((n : ℝ) + 1 / ((t' : ℝ) + 1)) * affineHeight (fun j : Fin n => x j.succ) ≤
         ((n : ℝ) + 1 / ((t' : ℝ) + 1)) * affineHeight x := mul_le_mul_of_nonneg_left hTorsionPointsIdentity (by positivity)

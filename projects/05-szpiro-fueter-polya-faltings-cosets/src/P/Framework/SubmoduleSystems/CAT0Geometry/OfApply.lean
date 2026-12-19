@@ -146,10 +146,10 @@ theorem tendstoGtLog_3 (τ : ℝ) :
     Tendsto (fun c => dist H (term F G τ (-c)) ^ 2 + τ * (contDiffAtIdentity F G H τ c - contDiffAtIdentity F G H τ (-c))) atTop
       (𝓝 ((1 - τ) * dist H F ^ 2 + τ * dist H G ^ 2 - τ * (1 - τ) * dist F G ^ 2)) := by
   have tail := fun F G : L2Point L => tendstoGtAtTop_34 (antitoneInProof_3 F G) (valueNonneg_34 F G) (integrableOnIoi F G)
-  have isOpenMemTarget := fun F G : L2Point L => (tendsto_const_nhds (x := H).dist (tendstoGtShift F G)).pow 2
+  have argumentInProof_479 := fun F G : L2Point L => (tendsto_const_nhds (x := H).dist (tendstoGtShift F G)).pow 2
   simp only [distIdentity_53]
   rw [distEqSubmodule F G, integral_add (integrableOnIoi F G) (integrableOnIoi G F)]
-  exact (((isOpenMemTarget G F).const_mul _).add ((isOpenMemTarget F G).const_mul _)).sub
+  exact (((argumentInProof_479 G F).const_mul _).add ((argumentInProof_479 F G).const_mul _)).sub
     ((((tail F G).add (tail G F)).const_mul 2).const_mul _)
 
 end ArithmeticProofFramework.LatticeIntegralIntervalSubLeftTheory

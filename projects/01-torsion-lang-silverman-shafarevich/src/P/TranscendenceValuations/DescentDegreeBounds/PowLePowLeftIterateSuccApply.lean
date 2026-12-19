@@ -39,11 +39,11 @@ theorem valueGroupEqValuation_2 [Field A] {ι : Type} [Fintype ι] [Nonempty ι]
 section
 variable {σ τ τ' : Type} [Fintype τ] [Fintype τ'] {j m : ℕ} {P Q : MvPolynomial σ ℤ}
 def BoundedDegreeCondition_3 (j m : ℕ) (P : MvPolynomial σ ℤ) : Prop := Bounded (T j m) P
-theorem addLePow_7 {a b : ℕ} (p : a ≤ T j m) (q : b ≤ T j m) : a + b ≤ T (j + 1) m := cMFieldProperties 1 j ((Le.subInProof_2 p).add (Le.subInProof_2 q))
-theorem transcendentalAlgebraMap {a b : ℕ} (p : a ≤ T j m) (q : b ≤ T j m) : a * b ≤ T (j + 1) m := cMFieldProperties 1 j ((Le.subInProof_2 p).mul (Le.subInProof_2 q))
-theorem powBoundInProof_80 {a b : ℕ} (p : a ≤ T j m) (q : b ≤ T j m) : a ^ b ≤ T (j + 2) m := cMFieldProperties 2 j ((Le.subInProof_2 p).pow (Le.subInProof_2 q))
+theorem addLePow_7 {a b : ℕ} (p : a ≤ T j m) (q : b ≤ T j m) : a + b ≤ T (j + 1) m := le_T_of_tower_bound 1 j ((Le.subInProof_2 p).add (Le.subInProof_2 q))
+theorem transcendentalAlgebraMap {a b : ℕ} (p : a ≤ T j m) (q : b ≤ T j m) : a * b ≤ T (j + 1) m := le_T_of_tower_bound 1 j ((Le.subInProof_2 p).mul (Le.subInProof_2 q))
+theorem powBoundInProof_80 {a b : ℕ} (p : a ≤ T j m) (q : b ≤ T j m) : a ^ b ≤ T (j + 2) m := le_T_of_tower_bound 2 j ((Le.subInProof_2 p).pow (Le.subInProof_2 q))
 theorem tendstoAtTop {a : ℕ} (h : a ≤ m + 65536 := by omega) : a ≤ T j m := h.trans (xBound j _)
-theorem BoundedDegreeCondition_3.up {i : ℕ} (p : BoundedDegreeCondition_3 j m P) (h : j ≤ i := by omega) : BoundedDegreeCondition_3 i m P := boundedDegree_14 (unfoldContainsSpecialLinearLe h le_rfl) p
+theorem BoundedDegreeCondition_3.up {i : ℕ} (p : BoundedDegreeCondition_3 j m P) (h : j ≤ i := by omega) : BoundedDegreeCondition_3 i m P := boundedDegree_14 (T_mono h le_rfl) p
 theorem boundedDegreeMvPolynomial_23 (i : σ) : BoundedDegreeCondition_3 j m (X i) := boundedDegree_14 tendstoAtTop (boundedDegreeMvPolynomial_9 i)
 theorem mvPolynomialInProof_199 : BoundedDegreeCondition_3 j m (1 : MvPolynomial σ ℤ) := boundedDegree_14 zero_le boundedDegreeMvPolynomial_10
 theorem BoundedDegreeCondition_3.mul (p : BoundedDegreeCondition_3 j m P) (q : BoundedDegreeCondition_3 j m Q) : BoundedDegreeCondition_3 (j + 1) m (P * Q) := boundedDegree_14 (addLePow_7 le_rfl le_rfl) (boundedDegree_19 p q)

@@ -175,13 +175,13 @@ theorem detIdentityBound_2 (hL : SpaceContDiffAtCondition) (hG : ClosedBallContD
     have h1 := (hqCImpl t ht').log (hCastPosIdentity t ht').ne'
     have h2 := (hnCImpl t ht').log (hContDiffEqContDiffId t ht').ne'
     rw [hu, addIdentity_29 h1 (contDiffAt_const.mul h2), mulIdentity_61 _ h2]
-    have differentiableOnEqExp : fderivInProof (fun s => Real.log (detIdentity (X s))) t 1 = measurableEqCons (X t) (deriv X t) := by
+    have argumentInProof_397 : fderivInProof (fun s => Real.log (detIdentity (X s))) t 1 = measurableEqCons (X t) (deriv X t) := by
       have hf : ContDiffAt ℝ 2 (fun y : Space N => Real.log (detIdentity y)) (X t) :=
         contDiffGt.contDiffAt.log (hContDiffEqContDiffId t ht').ne'
       have h3 := hL.2.1 ℂ (Space N) (fun y => Real.log (detIdentity y)) X t 1 hf (hAnalyticOnNhdIdentity_3 t ht')
       rw [show (fun s => Real.log (detIdentity (X s))) = (fun y : Space N => Real.log (detIdentity y)) ∘ X from rfl, h3]
       exact (((fderivInProof_19 N 0).2 (X t) (hXne t ht')).2 (deriv X t)).1
-    rw [differentiableOnEqExp]
+    rw [argumentInProof_397]
     have hValueNonneg_21 : η t ≠ 0 := by
       intro h0
       have h4 := hCastPosIdentity t ht'

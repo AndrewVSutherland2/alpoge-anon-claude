@@ -31,12 +31,12 @@ theorem isCoveringMapRestrictPreimageEq (hP : TopBotFinrankBoundBotData) (hk : 0
     (hg₁ : Continuous g₁) (hg₂ : Continuous g₂) (hreg : ∀ x, ((c x).1.F (c x).2).Separable)
     (hr₁ : ∀ x, ((c x).1.F (c x).2).IsRoot (g₁ x)) (hr₂ : ∀ x, ((c x).1.F (c x).2).IsRoot (g₂ x))
     {x₀ : A} (h₀ : g₁ x₀ = g₂ x₀) : g₁ = g₂ := by
-  have evalEqFderiv := ((hP k d hk).1).isCoveringMap_restrictPreimage
+  have argumentInProof_463 := ((hP k d hk).1).isCoveringMap_restrictPreimage
   let G₁ : A → (fun z : NumberFieldMvPolynomialCondition k d => z.1.1) ⁻¹' separableInProof_10 k d :=
     fun x => ⟨⟨(c x, g₁ x), hr₁ x⟩, hreg x⟩
   let G₂ : A → (fun z : NumberFieldMvPolynomialCondition k d => z.1.1) ⁻¹' separableInProof_10 k d :=
     fun x => ⟨⟨(c x, g₂ x), hr₂ x⟩, hreg x⟩
-  have hG : G₁ = G₂ := evalEqFderiv.eq_of_comp_eq (((hc.prodMk hg₁).subtype_mk _).subtype_mk _)
+  have hG : G₁ = G₂ := argumentInProof_463.eq_of_comp_eq (((hc.prodMk hg₁).subtype_mk _).subtype_mk _)
     (((hc.prodMk hg₂).subtype_mk _).subtype_mk _) (by funext x; rfl) x₀ (by apply Subtype.ext; apply Subtype.ext; simp [G₁, G₂, h₀])
   funext x
   simpa [G₁, G₂] using congrArg (fun z => z.1.1.2) (congrFun hG x)
@@ -59,23 +59,23 @@ theorem continuousIdentity_5 (hP : TopBotFinrankBoundBotData) (hk : 0 < k) {A : 
     (h₀ : ∀ x, ((H (0, x)).1.F (H (0, x)).2).IsRoot (f x)) :
     ∃ G : unitInterval × A → ℂ, Continuous G ∧ (∀ z, ((H z).1.F (H z).2).IsRoot (G z)) ∧
       ∀ x, G (0, x) = f x := by
-  have evalEqFderiv := ((hP k d hk).1).isCoveringMap_restrictPreimage
+  have argumentInProof_463 := ((hP k d hk).1).isCoveringMap_restrictPreimage
   let H' : C(unitInterval × A, separableInProof_10 k d) := ⟨fun z => ⟨H z, hreg z⟩, hH.subtype_mk _⟩
   let f' : C(A, (fun z : NumberFieldMvPolynomialCondition k d => z.1.1) ⁻¹' separableInProof_10 k d) :=
     ⟨fun x => ⟨⟨(H (0, x), f x), h₀ x⟩, hreg _⟩,
       (((hH.comp (continuous_const.prodMk continuous_id)).prodMk hf).subtype_mk _).subtype_mk _⟩
   have mvPolynomialIff_8 : ∀ x, H' (0, x) =
       (separableInProof_10 k d).restrictPreimage (fun z : NumberFieldMvPolynomialCondition k d => z.1.1) (f' x) := fun x => rfl
-  let L := evalEqFderiv.liftHomotopy H' f' mvPolynomialIff_8
+  let L := argumentInProof_463.liftHomotopy H' f' mvPolynomialIff_8
   refine ⟨fun z => (L z).1.1.2, ?_, fun z => ?_, fun x => ?_⟩
   · exact continuous_snd.comp (continuous_subtype_val.comp (continuous_subtype_val.comp L.continuous))
   · have e : (L z).1.1.1 = H z :=
-      congrArg Subtype.val (congrFun (evalEqFderiv.liftHomotopy_lifts H' f' mvPolynomialIff_8) z)
+      congrArg Subtype.val (congrFun (argumentInProof_463.liftHomotopy_lifts H' f' mvPolynomialIff_8) z)
     have hr := (L z).1.2
     rw [e] at hr
     exact hr
   · show (L (0, x)).1.1.2 = f x
-    rw [show L (0, x) = f' x from evalEqFderiv.liftHomotopy_zero H' f' mvPolynomialIff_8 x]
+    rw [show L (0, x) = f' x from argumentInProof_463.liftHomotopy_zero H' f' mvPolynomialIff_8 x]
     rfl
 
 def expInProof_100 (k : ℕ) (m : ℤ) (L : ℂ) : ℂ := exp ((L + 2 * π * I * m) / k)

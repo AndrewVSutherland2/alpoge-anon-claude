@@ -68,7 +68,7 @@ theorem finrankPos {K L : Type} [Field K] [Field L] [Algebra K L] (E : Intermedi
   rw [← IntermediateField.minpoly_eq]
   exact minpoly.natDegree_le x
 
-theorem sMemEval (modInProof : IntegralClosureBounds.CharZeroIsAlgClosedCondition_10) (hST : IntegralClosureBounds.CharZeroIsAlgClosedCondition_4) (hBoundaryEqCanonicalHeights : CanonicalHeightsImpl) (hH : CharZeroIsAlgClosedCondition_23) (hD : BinaryPolynomialIsAlgClosedCondition) (modInProof_13 : SubringCharZeroCondition_8) (modInProof_5 : SubalgebraIsTranscendenceBasis) (modInProof_4 : FiniteDimensionalFinrankCondition_2)
+theorem sMemEval (modInProof : IntegralClosureBounds.CharZeroIsAlgClosedCondition_10) (hST : IntegralClosureBounds.CharZeroIsAlgClosedCondition_4) (hBoundaryEqCanonicalHeights : SpecialOrFewDegenerateConjugates) (hH : CharZeroIsAlgClosedCondition_23) (hD : BinaryPolynomialIsAlgClosedCondition) (modInProof_13 : SubringCharZeroCondition_8) (modInProof_5 : SubalgebraIsTranscendenceBasis) (modInProof_4 : FiniteDimensionalFinrankCondition_2)
     (modInProof_14 : NumberFieldIsAlgebraicCondition) (hP : MvPolynomialCardCondition_6) (g M m n : ℕ) (lv : subringInProof g M) : ∃ c : ℕ, ∀ (L : Type) [Field L] [CharZero L] [IsAlgClosed L]
     (I : CardZModCondition g M m) (c₀ : toLexInProof g M) (t : PrimrecPrimrecRelCondition g M) (τ τ' : Pt g) (k : snocLast) [NumberField k] (y : Fin m → k) (X Z : ℕ)
     (T : Fin (n + 1) → L) (ξ : Fin m → L) (ev : subringInProof_12 T →+* ℂ) (N : ℕ) (𝔥 : Lie g) (N₀ : ℕ) (v : DerivationConstLinOrdCases g ℤ)
@@ -149,12 +149,12 @@ theorem sMemEval (modInProof : IntegralClosureBounds.CharZeroIsAlgClosedConditio
       exact hAlgebraMapIdentity_18 _ (hB σ h1 (modInProof_13 g M m n lv L I c₀ t τ τ' _ X Z T ξ evalEqZero_5 N l G v (v' l) O' (natDegreeNeEval_2 O σ) hd' lp odd ok hto
         hz' hValuationIdentity_68 wyImpl hM' (overInProof_2 pMemIdeal σ) ((comapIffValuation_6 _ O _).2 h1) h2 fun ht => hex ht σ h1)))
   have l2Impl : Real.log 2 ≤ 1 := by have := Real.log_two_lt_d9; linarith
-  have differentiableOnEqExp : Real.log (2 ^ E * 2 ^ (X * D)) ≤ (E + X * D : ℕ) := by
+  have argumentInProof_397 : Real.log (2 ^ E * 2 ^ (X * D)) ≤ (E + X * D : ℕ) := by
     rw [← pow_add, Real.log_pow]
     exact mul_le_of_le_one_right (Nat.cast_nonneg _) l2Impl
   have hb : (Module.finrank ℚ k : ℝ) * Real.log (2 ^ E * 2 ^ (X * D)) ≤ (X * (E + X * D) : ℕ) := by
     rw [Nat.cast_mul X]
-    exact (mul_le_mul_of_nonneg_left differentiableOnEqExp (Nat.cast_nonneg _)).trans
+    exact (mul_le_mul_of_nonneg_left argumentInProof_397 (Nat.cast_nonneg _)).trans
       (mul_le_mul_of_nonneg_right (Nat.cast_le.2 hk) (Nat.cast_nonneg _))
   have s1 := sLeAdd (a := (X * D : ℕ)) (X := X) (b := (X * (E + X * D) : ℕ))
     (Nat.one_le_cast.2 (Nat.mul_pos (by omega) D0Impl)) (Nat.one_le_cast.2 (by omega)) (Nat.cast_nonneg _)
@@ -176,10 +176,10 @@ theorem hcomapRange : CanonicalHeightsPowerSeriesCondition := by
   obtain ⟨C, hcomapImpl, hC⟩ : ∃ C, c1 ≤ C ∧ ∀ n < m, cn n ≤ C := ⟨c1 + ∑ n ∈ Finset.range m, cn n, Nat.le_add_right _ _,
     fun n hn => (Finset.single_le_sum (fun _ _ => Nat.zero_le _) (Finset.mem_range.2 hn)).trans (Nat.le_add_left _ _)⟩
   obtain ⟨C', h2⟩ := h2 m C
-  refine ⟨C' * (C + 1), fun I c₀ t τ τ' k _ y 𝔥 N P v v' 𝒬 hat his hz sumBound hpr BinaryPolynomialImpl hk hN hQ => ?_⟩
+  refine ⟨C' * (C + 1), fun I c₀ t τ τ' k _ y 𝔥 N P v v' 𝒬 hat his hz sumBound hpr argumentInProof_136 hk hN hQ => ?_⟩
   have h0 := Height.logHeight_nonneg fun o : Option (Fin m) => o.elim 1 y
   have P0 : (0 : ℝ) < P := Nat.cast_pos.2 (by omega)
-  rcases h2 ℂ (fun i => y i) I.z P (fun e => hz (Subtype.ext e)) BinaryPolynomialImpl with ⟨G, Q, EvalEvalCondition, hG, e⟩ |
+  rcases h2 ℂ (fun i => y i) I.z P (fun e => hz (Subtype.ext e)) argumentInProof_136 with ⟨G, Q, EvalEvalCondition, hG, e⟩ |
     ⟨n, X, L, _, _, _, T, ξ, ev, N', nm, argInProof_3, hMulEqZero_9, mod, hdivImpl⟩
   · right
     have e' : (G : k) = y I.z * MvPolynomial.aeval y Q := by
@@ -202,7 +202,7 @@ theorem hcomapRange : CanonicalHeightsPowerSeriesCondition := by
       exact_mod_cast Nat.pow_le_pow_right (by omega) (Nat.le_mul_of_pos_right _ (by omega))
     have := div_nonneg h0 P0.le
     linarith
-  have logLeSubmodule : 2 ≤ X := BinaryPolynomialImpl.trans argInProof_3
+  have logLeSubmodule : 2 ≤ X := argumentInProof_136.trans argInProof_3
   have up : ∀ a ≤ C, X ^ a ≤ X ^ C := fun a ha => Nat.pow_le_pow_right (by omega) ha
   have top : (X : ℝ) ^ cn n ≤ (P : ℝ) ^ (C' * (C + 1)) := by
     have : X ^ cn n ≤ P ^ (C' * (C + 1)) := by

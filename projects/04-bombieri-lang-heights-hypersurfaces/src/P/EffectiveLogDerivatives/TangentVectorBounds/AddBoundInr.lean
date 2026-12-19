@@ -26,7 +26,7 @@ theorem sqrtBound_3 {m k g g₁ R : ℕ} {hp hf H S FS d L E C : ℝ} (hd : 1 �
     apply mul_le_mul_of_nonneg_right _ hH
     rw [mul_one_div, div_le_div_iff₀ hg₁ hg, one_mul]
     exact hm'
-  have differentiableOnEqExp : Real.log R ≤ R := (Real.log_le_sub_one_of_pos (by exact_mod_cast hR)).trans (by linarith)
+  have argumentInProof_397 : Real.log R ≤ R := (Real.log_le_sub_one_of_pos (by exact_mod_cast hR)).trans (by linarith)
   have hm0 : (0 : ℝ) ≤ m := by positivity
   have hR0Impl : (0 : ℝ) ≤ R := by positivity
   have h2 : (m : ℝ) * E + (m + 2) * d * Real.log R ≤ C * d := by
@@ -35,7 +35,7 @@ theorem sqrtBound_3 {m k g g₁ R : ℕ} {hp hf H S FS d L E C : ℝ} (hd : 1 �
       nlinarith
     have hB : (m + 2 : ℝ) * d * Real.log R ≤ (m + 2) * R * d := by
       have : (m + 2 : ℝ) * d * Real.log R ≤ (m + 2) * d * R :=
-        mul_le_mul_of_nonneg_left differentiableOnEqExp (by positivity)
+        mul_le_mul_of_nonneg_left argumentInProof_397 (by positivity)
       linarith
     have hC' : ((m : ℝ) * E + (m + 2) * R) * d ≤ C * d := mul_le_mul_of_nonneg_right hC hd0Impl.le
     nlinarith

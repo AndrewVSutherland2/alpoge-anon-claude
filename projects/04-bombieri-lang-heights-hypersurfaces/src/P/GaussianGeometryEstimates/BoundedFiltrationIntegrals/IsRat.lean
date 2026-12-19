@@ -69,14 +69,14 @@ theorem inlBound (hA : NumberFieldAlgebraMapCondition d C) (h : IsRat d y R B) {
     ∃ w, A.IsFiniteStepGenerated w ∧ StepStepConditionCondition w δ R' ∧ d.D w ≤ B ∧ dist w y ≤ 2 * δ ∧ |w.firstMoment| ≤ 2 * δ := by
   obtain ⟨θ, ⟨realInProof_3, θ₁⟩, hD⟩ := d.mulIdentity_24 h.fin hδ
   have step : ∀ a, ((y.discretize δ θ hδ).shift (-θ)).step a = y.step (θ + δ * ⌈a / δ⌉) := fun a => by simp
-  have isOpenMemTarget : dist ((y.discretize δ θ hδ).shift (-θ)) y ≤ 2 * δ := by
+  have argumentInProof_479 : dist ((y.discretize δ θ hδ).shift (-θ)) y ≤ 2 * δ := by
     have shift := L2Filtration.distIdentity_14 (subEqOne A) (y.discretize δ θ hδ) (-θ)
     have round := L2Filtration.distLeMul (θ := θ) hδ y
     rw [subEqOne A, Real.sqrt_one, mul_one, dist_comm] at round
     rw [abs_neg, abs_of_nonneg realInProof_3] at shift
     linarith [dist_triangle ((y.discretize δ θ hδ).shift (-θ)) (y.discretize δ θ hδ) y]
-  refine ⟨_, (h.fin.inlBound θ hδ).natAbsInProof _, ⟨fun a => ?_, ?_, fun a ha => ?_⟩, ?_, isOpenMemTarget,
-    (distBound_2 (subEqOne A) _ h.mean).2.trans isOpenMemTarget⟩
+  refine ⟨_, (h.fin.inlBound θ hδ).natAbsInProof _, ⟨fun a => ?_, ?_, fun a ha => ?_⟩, ?_, argumentInProof_479,
+    (distBound_2 (subEqOne A) _ h.mean).2.trans argumentInProof_479⟩
   · rw [step, step, mul_div_cancel_left₀ _ hδ.ne', Int.ceil_intCast]
   · have := mul_lt_mul_of_pos_left (Int.ceil_lt_add_one (-R' / δ)) hδ
     rw [mul_add, mul_div_cancel₀ _ hδ.ne'] at this
@@ -108,26 +108,26 @@ theorem distBound_31 (hA : NumberFieldAlgebraMapCondition d C) {y z : A.M.F} {R 
       (∀ T : Finset Nat.Primes, ∑ P ∈ T, f P * Real.log (P : ℕ) ≤ B + B' + C * S * (2 * S / δ)) ∧
       ∀ P, dist (A.reduceFiltration P (y' ⊞₂ z')) (A.reduceFiltration P y' ⊞₂ A.reduceFiltration P z') ^ 2 ≤ 8 * S * f P ∧
         dist y' z' ^ 2 ≤ dist (A.reduceFiltration P y') (A.reduceFiltration P z') ^ 2 + 8 * S * f P := by
-  obtain ⟨y', xEqZero, my, algebraMapIdentity_8, ny, -⟩ := hy.inlBound hA hδ le_rfl
+  obtain ⟨y', argumentInProof_444, my, algebraMapIdentity_8, ny, -⟩ := hy.inlBound hA hδ le_rfl
   obtain ⟨z', subringInProof_8, idealMvPolynomial, SizedSubringUnivDescPochhammerClass, nz, -⟩ := hz.inlBound hA hδ le_rfl
   have hMeasurableIdentity : StepLogCondition y' δ S := ⟨my.1, my.2.mono hR⟩
   have algebraMapGt_11 : StepLogCondition z' δ S := ⟨idealMvPolynomial.1, idealMvPolynomial.2.mono hR'⟩
   have hS : δ ≤ S := by linarith [hy.range.sizeLePow (subEqOne A)]
   have hCardIdentity_4 : 0 ≤ S := hδ.le.trans hS
-  have box := hA.box y' z' δ S hδ hS xEqZero subringInProof_8 hMeasurableIdentity algebraMapGt_11
+  have box := hA.box y' z' δ S hδ hS argumentInProof_444 subringInProof_8 hMeasurableIdentity algebraMapGt_11
   have log : C * S * Real.log (2 * S / δ) ≤ C * S * (2 * S / δ) :=
     mul_le_mul_of_nonneg_left (Real.log_le_self (by positivity)) (mul_nonneg hA.nonneg hCardIdentity_4)
-  have part : ∀ T : Finset Nat.Primes, ∑ P ∈ T, A.scalarColumnImage P y' z' * Real.log (P : ℕ) + d.D (y' ⊞₂ z') ≤
+  have part : ∀ T : Finset Nat.Primes, ∑ P ∈ T, A.localBoxSumDefect P y' z' * Real.log (P : ℕ) + d.D (y' ⊞₂ z') ≤
       B + B' + C * S * (2 * S / δ) := fun T => by
-    have := (d.summableGtLog_2 hδ xEqZero subringInProof_8 hMeasurableIdentity algebraMapGt_11).sum_le_tsum T fun ℓ _ =>
-      mul_nonneg (Real.log_natCast_nonneg _) (ArithmeticGaussianGeometry.scalarColumnImageNonneg ℓ y' z')
+    have := (d.summableGtLog_2 hδ argumentInProof_444 subringInProof_8 hMeasurableIdentity algebraMapGt_11).sum_le_tsum T fun ℓ _ =>
+      mul_nonneg (Real.log_natCast_nonneg _) (ArithmeticGaussianGeometry.localBoxSumDefectNonneg ℓ y' z')
     simp only [ArakelovDegree.primesLog] at box
-    simp only [mul_comm (A.scalarColumnImage _ y' z')]
+    simp only [mul_comm (A.localBoxSumDefect _ y' z')]
     linarith
-  refine ⟨y', z', fun P => A.scalarColumnImage P y' z', ny, nz, xEqZero.box subringInProof_8, (my.2.box idealMvPolynomial.2).mono (by linarith),
-    by simpa using part ∅, fun P => ArithmeticGaussianGeometry.scalarColumnImageNonneg P y' z',
-    fun T => by linarith [part T, d.valueNonneg_4 (xEqZero.box subringInProof_8)], fun P => ?_⟩
-  obtain ⟨gp, prod⟩ := d.distLeScalarColumnImage hδ xEqZero subringInProof_8 hMeasurableIdentity algebraMapGt_11 P
+  refine ⟨y', z', fun P => A.localBoxSumDefect P y' z', ny, nz, argumentInProof_444.box subringInProof_8, (my.2.box idealMvPolynomial.2).mono (by linarith),
+    by simpa using part ∅, fun P => ArithmeticGaussianGeometry.localBoxSumDefectNonneg P y' z',
+    fun T => by linarith [part T, d.valueNonneg_4 (argumentInProof_444.box subringInProof_8)], fun P => ?_⟩
+  obtain ⟨gp, prod⟩ := d.distLeLocalBoxSumDefect hδ argumentInProof_444 subringInProof_8 hMeasurableIdentity algebraMapGt_11 P
   refine ⟨gp, ?_⟩
   rw [integrableOnEqIoi, integrableOnEqIoi, ArithmeticGaussianGeometry.resIdentity_3, ArithmeticGaussianGeometry.resIdentity_3]
   linarith

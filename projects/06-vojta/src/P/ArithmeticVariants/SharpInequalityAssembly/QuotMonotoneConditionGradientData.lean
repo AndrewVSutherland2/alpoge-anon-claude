@@ -35,15 +35,15 @@ import P.ArithmeticVariants.SharpInequalityAssembly.HstepHcalc
 import P.EffectiveVojtaInequality.UltrafilterFrames.VecMulVecVecMulVecApply
 import P.EffectiveVojtaInequality.UltrafilterFrames.FinitePlaceUniv
 
-namespace Arithmetic.PointsImpl
+namespace Arithmetic.ExplicitTowerBounds
 open Arithmetic.V Arithmetic.V.GrowthSteps Arithmetic.V.EffectiveForm Arithmetic.Variants Arithmetic.Variants.Toolkit Arithmetic.AllDegreesForm Arithmetic.AllDegreesForm.UniformVojtaSteps
 
 structure TracesFderivIdentityFieldsFramesData : Prop where
   traces : HeightTransferCondition_3
   fderivIdentity_2 : HeightTransferCondition_2
   fields : HeightTransferCondition_4
-  next : CutOutInWeightLangCondition
-  framesInProof_3 : LangRelativeFormCondition
+  next : EliminationStepOfExchange
+  framesInProof_3 : ZeroDimHeightBound
   initial : MvPolynomialBoundedDegreeCondition_10
   step : RelativeFormVariantsCondition
   liftCondition_34 : VariantsCondition
@@ -103,4 +103,4 @@ theorem towerCondition_3 (t : QuotMonotoneConditionGradientData) (frames : Tower
     t.hypersurfaceImpl valueNonnegUnfold arithmeticInProof_17 leadGcongr_2 t.quot t.gradient
       (hcardIsEmptyOrNonempty mvPolynomialEqD) frames, t.algebraMapIff valueNonnegUnfold t.quot frames⟩
 
-end Arithmetic.PointsImpl
+end Arithmetic.ExplicitTowerBounds

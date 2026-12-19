@@ -1,6 +1,6 @@
 module
 
-public import P.ArtinLFunctions.ExplicitFormula.CardCoef
+public import P.ArtinLFunctions.ExplicitFormula.RampWeightMellin
 public import P.ArtinLFunctions.ExplicitFormula.IntegrableEqOne
 public import P.ArtinLFunctions.ExplicitFormula.CoefLogDeriv
 
@@ -14,10 +14,10 @@ variable {G : Type*} [Group G] [Fintype G] [DecidableEq G] {sh : G → ℕ → �
 
 theorem MatrixInProof_3.cardCoefEqCard (D : MatrixInProof_3 sh) (σ : G) {ξ h : ℝ} (hξ : 0 < ξ) (hh : 0 < h) :
     1 / (2 * Real.pi) * ∫ t : ℝ, D.cardCoef σ ξ h (2 + t * I) =
-      artinLSeries_17 ξ h 1 / Fintype.card G +
+      rampWeightMellin ξ h 1 / Fintype.card G +
         1 / (2 * Real.pi) * ∫ t : ℝ, D.cardCoef σ ξ h (3 / 5 + t * I) := by
   have hG : (Fintype.card G : ℂ) ≠ 0 := by exact_mod_cast Fintype.card_ne_zero
-  set c : ℂ := artinLSeries_17 ξ h 1 / Fintype.card G with hc
+  set c : ℂ := rampWeightMellin ξ h 1 / Fintype.card G with hc
   have hptImpl : ∀ s : ℂ, s ≠ 1 → s + 1 ≠ 0 → D.cardCoef σ ξ h s =
       MonoNormSqAddMulITheory.coefLogDeriv D σ ξ h s + c * ((2 : ℂ) / ((s - 1) * (s + 1))) := by
     intro s hs1 hs2Impl

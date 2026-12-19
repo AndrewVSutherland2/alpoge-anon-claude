@@ -79,8 +79,8 @@ theorem aevalIdentity_432 {r : ℕ} {A : Type} [CommRing A] {f f' : LtImpl r →
     (h : ∀ y, y ≠ LtImpl.aevalEqCoeff → y ≠ LtImpl.b0Impl → f y = f' y) : aeval f (mvPolynomialInProof_269 r) = aeval f' (mvPolynomialInProof_269 r) ∧ aeval f (mvPolynomialInProof_246 r) = aeval f' (mvPolynomialInProof_246 r) := by
   have hu : ∀ v j, f (LtImpl.u v j) = f' (LtImpl.u v j) := fun v j => h _ (by simp) (by simp)
   have hq : ∀ i, f (LtImpl.q i) = f' (LtImpl.q i) := fun i => h _ (by simp) (by simp)
-  have halImpl : f LtImpl.coeffGt = f' LtImpl.coeffGt := h _ (by simp) (by simp)
-  have hbe : f LtImpl.eighthPowerDifference = f' LtImpl.eighthPowerDifference := h _ (by simp) (by simp)
+  have halImpl : f LtImpl.aPowerBase = f' LtImpl.aPowerBase := h _ (by simp) (by simp)
+  have hbe : f LtImpl.bPowerBase = f' LtImpl.bPowerBase := h _ (by simp) (by simp)
   constructor <;> simp [mvPolynomialInProof_269, mvPolynomialInProof_246, finrankEqSubmodule, map_prod, hu, hq, halImpl, hbe]
 
 end MainPredTheory
@@ -165,7 +165,7 @@ end Main
 end MainPredTheory
 
 namespace MainPredTheory
-section TotalDegreeTopCondition
+section Auxiliary
 variable {p : ℕ} [Fact p.Prime] {K : Type} [Field K] {r m : ℕ}
 
 theorem submoduleDepOut_2 {T : Finset (LtImpl r)} {g : LtImpl r → ℕ} {z : Pt p (LtImpl r) (idealMvPowerSeries K (arithmeticInProof_2 r m))}
@@ -301,7 +301,7 @@ theorem natDegreeLeTotalDegree_3 (hr : 2 ≤ r) (x y : ℝ) (Q : idealMvPowerSer
     have := submoduleDepOut_2 hz (hw ▸ hab)
     rw [mvPolynomialEq]; exact this
 
-end TotalDegreeTopCondition
+end Auxiliary
 end MainPredTheory
 
 theorem truncateInProof_3 : PrimeMvPolynomialCondition_57 := by

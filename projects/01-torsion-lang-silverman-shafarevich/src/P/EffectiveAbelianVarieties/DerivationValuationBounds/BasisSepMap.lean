@@ -7,14 +7,14 @@ noncomputable section
 namespace Arithmetic.AbelianHeights.RelativeForm
 
 public theorem basisSepMap : DualDualConditionExpansionData → AlgebraicIndependentAlgebraMap → AlgebraMapComapCondition → ComapAlgebraMapCondition_2 → SubalgebraIsSmoothPlaceCondition := by
-  intro k algebraicIndependentIdentity basis sep
+  intro k argumentInProof_448 basis sep
   unfold SubalgebraIsSmoothPlaceCondition AlgebraMapComapCondition_2 GroundNumberFieldCondition_27
   intro _ K _ J _ s w T E M hT hE coreInProof_94 hM F _ _ g x ζ hx hζ hPowIdentity_17
   obtain ⟨w₀, hw₀⟩ := (k.dualInProof_11 K (algebraMap K _)).2.1 s
   have hvc : ∀ c : K, w.comap ζ (algebraMap K F c) = s.v (algebraMap K _ c) := by
     intro c
     rw [Valuation.comap_apply, ← RingHom.comp_apply, hζ]
-    exact ((algebraicIndependentIdentity s J).2 w T hT).2.1 _
+    exact ((argumentInProof_448 s J).2 w T hT).2.1 _
   obtain ⟨T', hSep_6, hSep_7, hSep_8⟩ := sep K J s w T E M hT hE coreInProof_94 hM F g x ζ hx hζ hPowIdentity_17
   obtain ⟨hvalImpl, -⟩ := basis K J s w T E M hT hE coreInProof_94 hM F g x ζ hx hζ hPowIdentity_17
   have heq := (w.comap ζ).isEquiv_valuation_valuationSubring

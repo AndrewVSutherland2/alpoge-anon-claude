@@ -87,7 +87,7 @@ theorem sMembership_5 {Γ : Subgroup (memPts n)} (h : ∀ x, ad L ℚ x ∈ Subm
 
 variable {l : ℕ} [Fact l.Prime]
 
-theorem aevalEqPolynomial {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ pts L) (X : FlipCondition n ℚ_[l]) (t : ℕ → ℚ_[l]) (a : ℕ → FlipCondition n ℚ_[l])
+theorem aevalEqPolynomial {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ periodPoints L) (X : FlipCondition n ℚ_[l]) (t : ℕ → ℚ_[l]) (a : ℕ → FlipCondition n ℚ_[l])
     (h : ∀ i, t i ≠ 0 ∧ MvPolynomialIsHomogeneousCondition L (1 + t i • a i)) (ht : Tendsto t atTop (𝓝 0)) (ha : Tendsto a atTop (𝓝 X)) :
     ∃ y, X = ad L ℚ_[l] y := by
   refine existsIsUnitTraceLinearMap hJImpl fun x => ?_
@@ -120,7 +120,7 @@ theorem zeroLeOnePadic (Γ : Subgroup (memPts n)) : Bd (mvPolynomialIdentity_8 l
 
 theorem idealMembership_2 : StdSingleCondition := by
   intro D l _ Γ le sp
-  have auImpl : ∀ γ ∈ Γ, ArithmeticActionCondition_2 D.L D.y₀ γ ∧ expSym 3 γ.1 1 := fun γ m => ((canonicalHeights D 3).1 γ).1 (le m)
+  have auImpl : ∀ γ ∈ Γ, IsAut D.L D.y₀ γ ∧ expSym 3 γ.1 1 := fun γ m => ((canonicalHeights D 3).1 γ).1 (le m)
   have hm : ∀ g ∈ mvPolynomialIdentity_8 l Γ, MvPolynomialIsHomogeneousCondition D.L g := by
     rintro _ ⟨γ, m, rfl⟩
     exact idealIdentityIdentity_3 (auImpl γ m).1
@@ -133,20 +133,20 @@ theorem idealMembership_2 : StdSingleCondition := by
     rw [idealIdentityIdentity_5 (auImpl γ m).1]
     exact ((hW x).1 valuationBound).conj valuationLePow ⟨γ, m, rfl⟩ ⟨_, Γ.inv_mem m, rfl⟩ (idealIdentityIdentity γ).1
   obtain ⟨o, oneMemPow, powBoundInProof⟩ := submoduleEqV (K := ℚ_[l]) D.mem
-  have z : ∀ b ∈ o W, b = 0 := fun b submoduleInProof_8 => by
+  have z : ∀ b ∈ o W, b = 0 := fun b argumentInProof_510 => by
     have k1Impl : ∀ w ∈ W, ad D.L ℚ_[l] w *ᵥ b = 0 := fun w toSubmoduleInProof_3 =>
       eq_zero_of_mulVec_eq_zero (detNeZero (R := ℚ_[l]) D.mem) (funext fun i => by
         have e := vecMulTransposeDotProductMulVecEq (L := D.L) w (Pi.single i 1) b
-        rw [mulVecDotProductEq, neg_dotProduct, (oneMemPow W b).1 submoduleInProof_8 _ (id _ w toSubmoduleInProof_3), neg_inj] at e
+        rw [mulVecDotProductEq, neg_dotProduct, (oneMemPow W b).1 argumentInProof_510 _ (id _ w toSubmoduleInProof_3), neg_inj] at e
         simpa using e.symm)
     have k2Impl : ∀ y, ad D.L ℚ_[l] y ∈ submoduleInProof_31 {b} ⊥ := sMembership_5 sp _ fun γ m x valuationBound => by
       obtain rfl : x = b := valuationBound
       obtain ⟨j, j0Impl, disjointCen⟩ := finrankEqSubmodule valuationLePow ⟨γ, m, rfl⟩ (pow_pos (tendstoGtAtTop (l := l)) 2)
       obtain ⟨a, X, a1, a2, a3⟩ := logLeNatAbs (l := l) disjointCen.le
-      have measureInProof_2 : ∀ k, 1 + (l : ℚ_[l]) ^ k • a k ∈ mvPolynomialIdentity_8 l Γ := fun k => by
+      have argumentInProof_487 : ∀ k, 1 + (l : ℚ_[l]) ^ k • a k ∈ mvPolynomialIdentity_8 l Γ := fun k => by
         rw [a1]; exact pow_mem (pow_mem (show idealIdentity ℚ_[l] γ ∈ mvPolynomialIdentity_8 l Γ from ⟨γ, m, rfl⟩) j) _
-      obtain ⟨w, rfl⟩ := aevalEqPolynomial D.mem X _ a (fun k => ⟨pow_ne_zero k analyticAtInProof, hm _ (measureInProof_2 k)⟩) tendstoGtAtTop_10 a2
-      have e1 := a3 (of fun i _ => x i) (Matrix.ext fun i _ => congrFun (k1Impl w ((hW w).2 (Tn.filterUpwardsMetric measureInProof_2 a2))) i)
+      obtain ⟨w, rfl⟩ := aevalEqPolynomial D.mem X _ a (fun k => ⟨pow_ne_zero k analyticAtInProof, hm _ (argumentInProof_487 k)⟩) tendstoGtAtTop_10 a2
+      have e1 := a3 (of fun i _ => x i) (Matrix.ext fun i _ => congrFun (k1Impl w ((hW w).2 (Tn.filterUpwardsMetric argumentInProof_487 a2))) i)
       have e2 : (idealIdentity ℚ_[l] γ ^ j - 1) *ᵥ x = 0 := funext fun i => congrFun (congrFun e1 i) i
       choose A hA using (auImpl γ m).2
       have e3Impl : γ.1 - 1 = (3 : ℤ) • (of A : FlipCondition D.n ℤ) := Matrix.ext fun p q => hA p q

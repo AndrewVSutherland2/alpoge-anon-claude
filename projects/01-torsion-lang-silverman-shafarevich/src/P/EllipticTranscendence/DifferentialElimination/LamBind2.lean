@@ -71,7 +71,7 @@ lemma valuePos_7 {l : ℂ} (Λ : PeriodPairMatrixPrimData l) : 1 ≤ Λ.N := by
   have := (hind 1 0 (by simp [hw])).1
   exact one_ne_zero this
 
-lemma affineHeightNonneg {K1 : Type} [Field K1] [NumberField K1] (x : K1) : 0 ≤ IsogenyEstimates.affineHeightImpl x := by
+lemma affineHeightNonneg {K1 : Type} [Field K1] [NumberField K1] (x : K1) : 0 ≤ IsogenyEstimates.absoluteLogHeight x := by
   have h := IsogenyEstimates.G.heightEqFinrank_2 K1 x
   have h0 := Height.zero_le_logHeight₁ x
   have hd : (0 : ℝ) < Module.finrank ℚ K1 := by exact_mod_cast Module.finrank_pos
@@ -94,7 +94,7 @@ lemma addLtCard (L d h lamIdentity lL T : ℝ) (hd1Impl : 1 ≤ d) (hDenLeH : 10
   have e7Impl : d * (T * lamIdentity + 119 * T * lL) = T * (d * lamIdentity) + 119 * T * (d * lL) := by ring
   have e8 : T * (d * lamIdentity) ≤ T * (L / 26000) := by nlinarith
   have intermediateFieldIndepConditionMap : 119 * T * (d * lL) ≤ 119 * T * (L * L / 26000) := by nlinarith
-  have subNeZero : 3 * T * (L / 1000) + T * (L / 26000) + 119 * T * (L * L / 26000) < L ^ 2 * T / 4 := by
+  have argumentInProof_440 : 3 * T * (L / 1000) + T * (L / 26000) + 119 * T * (L * L / 26000) < L ^ 2 * T / 4 := by
     have hAddOrderOfEqN : 0 < T * L := by nlinarith
     nlinarith
   linarith
@@ -198,7 +198,7 @@ theorem lamBind_2 (h2g : NumberFieldOrderReductionCondition_3) : NumberFieldOrde
   have hLogEqLeTrans : (1 : ℝ) ≤ ℓ := by have := H.hLe_16; exact_mod_cast (show 1 ≤ ℓ by omega)
   have hLamIdentityNonneg : 0 ≤ Real.log Λ.N := Real.log_nonneg hN1
   have hLLNonneg : 0 ≤ Real.log ℓ := Real.log_nonneg hLogEqLeTrans
-  have differentiableOnEqExp : Real.log (l1InProof_2 G) ≤ periodPair_4 ℓ * Real.log Λ.N + 119 * periodPair_4 ℓ * Real.log ℓ := by
+  have argumentInProof_397 : Real.log (l1InProof_2 G) ≤ periodPair_4 ℓ * Real.log Λ.N + 119 * periodPair_4 ℓ * Real.log ℓ := by
     rcases Nat.eq_zero_or_pos (l1InProof_2 G) with h0 | h0
     · rw [h0, Nat.cast_zero, Real.log_zero]; positivity
     · have h1 : (l1InProof_2 G : ℝ) ≤ (Λ.N : ℝ) ^ periodPair_4 ℓ * (ℓ : ℝ) ^ (119 * periodPair_4 ℓ) := by
@@ -230,7 +230,7 @@ theorem lamBind_2 (h2g : NumberFieldOrderReductionCondition_3) : NumberFieldOrde
   have c1 : (G.totalDegree : ℝ) * Height.logHeight (periodPair l1 r) ≤ 3 * periodPair_4 ℓ * (d * canonicalHeights_2 l1 Λ.N) :=
     mul_le_mul hFinrankIdentity_12 hhv hHeightIdentity_8 (by positivity)
   have c2 : d * Real.log (l1InProof_2 G) ≤ d * (periodPair_4 ℓ * Real.log Λ.N + 119 * periodPair_4 ℓ * Real.log ℓ) :=
-    mul_le_mul_of_nonneg_left differentiableOnEqExp (by linarith)
+    mul_le_mul_of_nonneg_left argumentInProof_397 (by linarith)
   have e : matrixZMod ℓ * periodPair_4 ℓ / 4 = (ℓ : ℝ) ^ 2 * periodPair_4 ℓ / 4 := by simp [matrixZMod]
   linarith
 

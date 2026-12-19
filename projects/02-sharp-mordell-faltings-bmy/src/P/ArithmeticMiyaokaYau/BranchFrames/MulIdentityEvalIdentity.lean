@@ -3,7 +3,7 @@ import P.ArithmeticMiyaokaYau.BranchFrames.AuxNatCast
 
 noncomputable section
 
-namespace Arithmetic.Parshin.DataImpl
+namespace Arithmetic.Parshin.BranchFrames
 
 open Module FunctionFieldCurves IntermediateField SpecialisationHeights UnivFilterCondition Filter DynamicalSetting Val
 open scoped Classical NNReal
@@ -55,4 +55,4 @@ theorem mulIdentityEvalIdentity : DistConditionCondition_2 := by
   rw [map_smul, hξ _ (hm j)]
   exact mul_mem (hc ν 2 i j) (hT _ (.inl (.inr (.inr ⟨(a, j), rfl⟩))))
 
-end Arithmetic.Parshin.DataImpl
+end Arithmetic.Parshin.BranchFrames

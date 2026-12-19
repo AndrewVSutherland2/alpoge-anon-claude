@@ -108,9 +108,9 @@ theorem zMod_44 {σ Pl rInProof_4 : Type} [Fintype σ] [DecidableEq σ] [Fintype
 def famBox_6 {σ Pl rInProof_4 : Type} [Fintype σ] [DecidableEq σ] [Fintype Pl] [DecidableEq Pl] [Fintype rInProof_4] (e : InjectiveElimCondition Pl rInProof_4 σ) {Q : σ → ℕ} [∀ α, NeZero (Q α)] {a : ℕ}
     [∀ α, NeZero (e.matrixInProof_10 a Q α)] (ha : e.SignIdentityWittVectorCondition a Q) (J' : ∀ α, FamImpl w (ZMod (e.matrixInProof_10 a Q α)))
     (famZMod_32 : ∀ π, FamImpl w (ZMod (Q (e.lo π)))) : FamImpl w (Box (e.matrixInProof_10 a Q)) :=
-  add (sumLeMul_3 fun π => add (comapSubmodule (proj (e.up π)) (projInProof_2 _) (J' (e.up π)))
-      (comapSubmodule (zMod_48 e a π) (zMod_44 e ha π) (famZMod_32 π)))
-    (sumLeMul_3 fun i => comapSubmodule (proj (e (Sum.inr i))) (projInProof_2 _) (J' (e (Sum.inr i))))
+  add (sumLeMul_3 fun π => add (comap (proj (e.up π)) (projInProof_2 _) (J' (e.up π)))
+      (comap (zMod_48 e a π) (zMod_44 e ha π) (famZMod_32 π)))
+    (sumLeMul_3 fun i => comap (proj (e (Sum.inr i))) (projInProof_2 _) (J' (e (Sum.inr i))))
 
 open Classical in
 def SubmoduleZModCondition_29 (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) {k : ℕ} (ν : Fin k → ℤ) (a : ℕ) (wi : ℤ) (t : ℝ≥0)
@@ -121,12 +121,12 @@ def SubmoduleZModCondition_29 (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : 
       (∀ v, (((a : ℤ) * (wi - ν v) + 1 : ℤ) : AlgebraicClosureZMod P) ≠ 0) →
       ∀ z : OnePoint (AlgebraicClosureZMod P) → (w.A.res P).M.F,
         (∀ v, z (((ν v : ℤ) : AlgebraicClosureZMod P) : OnePoint (AlgebraicClosureZMod P)) =
-          t • (w.coneImpl P sc.n sU (fun ω => E₁ ω + ((ν v : ℤ) : ZMod ((P : ℕ) ^ sc.n)) * E₂ ω) ⊞₂
-            w.coneImpl P sc.n linearMapFstAdd E₂)) →
+          t • (w.localDigitFiltration P sc.n sU (fun ω => E₁ ω + ((ν v : ℤ) : ZMod ((P : ℕ) ^ sc.n)) * E₂ ω) ⊞₂
+            w.localDigitFiltration P sc.n linearMapFstAdd E₂)) →
         dist (((k : ℝ≥0) * t)⁻¹ • frobeniusLimit (P : ℕ)
             (Finset.univ.image fun v => (((ν v : ℤ) : AlgebraicClosureZMod P) : OnePoint (AlgebraicClosureZMod P))) z
             ((((wi : ℤ) : AlgebraicClosureZMod P) + ((a : ℕ) : AlgebraicClosureZMod P)⁻¹ : AlgebraicClosureZMod P) : OnePoint (AlgebraicClosureZMod P)))
-          (w.coneImpl P sc.n X (fun ω => ((a : ℕ) : ZMod ((P : ℕ) ^ sc.n)) *
-              (E₁ ω + ((wi : ℤ) : ZMod ((P : ℕ) ^ sc.n)) * E₂ ω) + E₂ ω) ⊞₂ w.coneImpl P sc.n Y E₂) ≤ δ₀)
+          (w.localDigitFiltration P sc.n X (fun ω => ((a : ℕ) : ZMod ((P : ℕ) ^ sc.n)) *
+              (E₁ ω + ((wi : ℤ) : ZMod ((P : ℕ) ^ sc.n)) * E₂ ω) + E₂ ω) ⊞₂ w.localDigitFiltration P sc.n Y E₂) ≤ δ₀)
 
 end ArtinLSeries.BoxShearEstimates.RangeEqTopOfSurjectiveEvalAddTheory

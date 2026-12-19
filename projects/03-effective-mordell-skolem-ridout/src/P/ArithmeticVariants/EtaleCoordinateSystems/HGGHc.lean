@@ -69,10 +69,10 @@ theorem algOfSize_2 {τ K : Type} [CommRing K] [Nontrivial K] (y : τ → K) {g 
   · simpa [support_X] using Nat.one_le_two_pow
   · simp
 
-theorem addBound_9 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b ≤ G b :=
+theorem addBound_9 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b :=
   ((Nat.le_self_pow (by omega) (b + 2)).trans' (by omega)).trans (hG.2 b)
 
-theorem leTransIterateAddApplyLe {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : G (G (G b)) ≤ G^[99] b := by
+theorem leTransIterateAddApplyLe {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : G (G (G b)) ≤ G^[99] b := by
   have hidImpl : id ≤ G := fun c => addBound_9 hG c
   have h := Function.id_le_iterate_of_id_le hidImpl 96 (G^[3] b)
   rw [show 99 = 96 + 3 from rfl, Function.iterate_add_apply]

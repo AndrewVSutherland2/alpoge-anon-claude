@@ -90,16 +90,16 @@ theorem continuousLinearMapProj (U : Submodule ℚ (M n ℚ)) : ∃ p : Fin n ×
   | zero => simp
   | add x y _ _ p q => simp only [Matrix.add_apply, add_smul, sum_add_distrib, p, q]
   | smul c x _ p => simp only [Matrix.smul_apply, smul_assoc, ← smul_sum, p]
-theorem vMemSubmodule_3 (w p r : ι → ℝ) (N : ℝ) (t : ℤ) (finsuppStrictBound : ∀ i, 0 < w i) (a : ∀ i, |r i| ≤ p i) (e : ∑ i, w i * (p i - r i) = N * t)
+theorem vMemSubmodule_3 (w p r : ι → ℝ) (N : ℝ) (t : ℤ) (argumentInProof_399 : ∀ i, 0 < w i) (a : ∀ i, |r i| ≤ p i) (e : ∑ i, w i * (p i - r i) = N * t)
     (l : 2 * ∑ i, w i * p i < N) (i : ι) : r i = p i := by
-  have u : ∀ i ∈ univ, 0 ≤ w i * (p i - r i) := fun i _ => mul_nonneg (finsuppStrictBound i).le (sub_nonneg.2 (abs_le.1 (a i)).2)
+  have u : ∀ i ∈ univ, 0 ≤ w i * (p i - r i) := fun i _ => mul_nonneg (argumentInProof_399 i).le (sub_nonneg.2 (abs_le.1 (a i)).2)
   have v : ∑ i, w i * (p i - r i) ≤ 2 * ∑ i, w i * p i := by
-    rw [mul_sum]; exact sum_le_sum fun i _ => by nlinarith [finsuppStrictBound i, (abs_le.1 (a i)).1]
+    rw [mul_sum]; exact sum_le_sum fun i _ => by nlinarith [argumentInProof_399 i, (abs_le.1 (a i)).1]
   have := sum_nonneg u
   have inlInr_2 : 0 < N := by linarith
   obtain rfl : t = 0 := le_antisymm (Int.lt_add_one_iff.1 (Int.cast_lt (R := ℝ).1 (by push_cast; nlinarith)))
     (Int.cast_le (R := ℝ).1 (by push_cast; nlinarith))
-  exact (sub_eq_zero.1 ((mul_eq_zero.1 ((sum_eq_zero_iff_of_nonneg u).1 (by simpa using e) i (mem_univ i))).resolve_left (finsuppStrictBound i).ne')).symm
+  exact (sub_eq_zero.1 ((mul_eq_zero.1 ((sum_eq_zero_iff_of_nonneg u).1 (by simpa using e) i (mem_univ i))).resolve_left (argumentInProof_399 i).ne')).symm
 theorem valuationEqAeval (f : ι → ℚ) : ∃ C : ℕ, 0 < C ∧ ∀ i, ∃ z : ℤ, C • f i = z := ⟨∏ i, (f i).den, prod_pos fun i _ => (f i).den_pos, fun i => by
   obtain ⟨k, e⟩ := dvd_prod_of_mem (fun i => (f i).den) (mem_univ i)
   exact ⟨k * (f i).num, by rw [e, nsmul_eq_mul]; push_cast; rw [← Rat.den_mul_eq_num]; ring⟩⟩

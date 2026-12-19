@@ -114,11 +114,11 @@ theorem valuationLeOne_17
       Polynomial.monic_X_pow_sub_C 1 hp0, by simp [hζ.pow_eq_one]⟩
     exact Subring.pow_mem _ (hValuationIdentity_12.mem_of_integral hTBound_6) i
   obtain ⟨Λ, hΛ, hτ, -⟩ := P.lattice
-  have hValueNeZero_15 : (W.map (ι.comp (algebraMap F L))).Δ ≠ 0 := by
+  have argumentInProof_429 : (W.map (ι.comp (algebraMap F L))).Δ ≠ 0 := by
     rw [WeierstrassCurve.map_Δ]
     exact (map_ne_zero _).2 hΔ
   have hGermIdentity : modularFormDiscriminant P.τ = ι (algebraMap F L (jInv W)) := by
-    rw [jInvIdentity hJImpl _ hValueNeZero_15 Λ hΛ P.τ hτ]
+    rw [jInvIdentity hJImpl _ argumentInProof_429 Λ hΛ P.τ hτ]
     simp [jInv, WeierstrassCurve.map_c₄, WeierstrassCurve.map_Δ]
   have hjR : modularFormDiscriminant P.τ ∈ R := hGermIdentity ▸ ⟨_, hw _ ((vAddIffValuation_2 _).1 hj), rfl⟩
   let _ := mulActionZMod p

@@ -6,7 +6,7 @@ open scoped LaurentSeries
 open Polynomial
 
 namespace Arithmetic.MilnorWood.PlaneCurves.StepProofs.IsDomainIsIntegrallyClosedCondition_2.EtaleChart
-open GenusImpl GenusImpl.NormalForms
+open PointedCurveNormalForms PointedCurveNormalForms.NormalForms
 
 variable {R : Type} [CommRing R]
 

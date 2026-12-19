@@ -10,7 +10,7 @@ import P.ResidueConePoints.PrimewiseSpans.InlIdentity
 
 noncomputable section
 open scoped NNReal NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -191,7 +191,7 @@ theorem labLePow (hI : MatrixLabSubmoduleSomeData w ω n T matrixInProof_20 isLo
       linarith only [this, hexc, h0]
   obtain ⟨P, errInProof_14, ⟨hinj, distPolynomialIdentity⟩, hCore_32⟩ :=
     TotalDegreeRegularCondition.EvalGtNcardCondition.exists ω (TotalDegreeRegularCondition.EvalGtNcardCondition.depGt ω (TotalDegreeRegularCondition.EvalGtNcardCondition.depGt ω hI.hInjectiveGt hUnivIdentity_9)
-      (ZeroFreeHalfPlane.Field.QuantitativeImpl.primesOnePoint w ω hI.hω E).2) hSmoothHypersurfacesEqIdx
+      (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.primesOnePoint w ω hI.hω E).2) hSmoothHypersurfacesEqIdx
   have hPrimesEqMemCoe : P ∈ w.submoduleAddSubmonoid := hI.hω (Finset.mem_coe.2 errInProof_14)
   have naturalInProof_35 : 7 ≤ (P : ℕ) := ω.naturalInProof P errInProof_14
   have : Fact (P : ℕ).Prime := ⟨P.2⟩
@@ -208,7 +208,7 @@ theorem labLePow (hI : MatrixLabSubmoduleSomeData w ω n T matrixInProof_20 isLo
   have hPosLog : ∀ α m μ, b α m μ ≠ 0 → 1 < μ ∧ μ < ((P : ℕ) : ℝ) :=
     fun α m μ h => ⟨(hI.hsupp α m μ h).1, lt_of_lt_of_le (hI.hsupp α m μ h).2 (hI.realInProof_4 P errInProof_14)⟩
   have supportCoeff_38 := zMODCard (w.sys P naturalInProof_35) b N' (i := ((none : Option (σ₀ ⊕ σ₁)), lab))
-    (j := ((some (.inr j) : Option (σ₀ ⊕ σ₁)), lab)) w.fueterPolyaConjectureStatement (by linarith only [hT]) (hI.hn P errInProof_14)
+    (j := ((some (.inr j) : Option (σ₀ ⊕ σ₁)), lab)) w.window_spec (by linarith only [hT]) (hI.hn P errInProof_14)
     (by simp) hCIdentity_3 hI.hb hI.hMatrixBound_2 hPosLog hI.hint (by simp [hAddIdentity_18]) (by rw [hCardIdentity_28]; exact hk)
     (by rw [hCardIdentity_28]; exact hI.hMatrixBound) (by linarith only [hI.hMatrixBound_4]) optionInProof_2 (by convert idealSpan_49.1)
   obtain ⟨hcong, hnorm, hPolynomialMembership, -⟩ := supportCoeff_38
@@ -295,8 +295,8 @@ theorem labLePow (hI : MatrixLabSubmoduleSomeData w ω n T matrixInProof_20 isLo
       appRangeCondition (P : ℕ) (N'.map ρ) zc s0 (w.core P).φ ((w.core P).logLeNatAbs Unit)
     rw [hhom, ((w.core P).isometryDistEqEq_2 _ 0).2]
     rfl
-  have hNS := (rangeIoiIdentity (p := (P : ℕ)) w.fueterPolyaConjectureStatement b hI.hb hPosLog).1
-  have hBallMembership_3 := rangeEqRangeIoi (p := (P : ℕ)) w.fueterPolyaConjectureStatement (b ((none : Option (σ₀ ⊕ σ₁)), lab))
+  have hNS := (rangeIoiIdentity (p := (P : ℕ)) w.window_spec b hI.hb hPosLog).1
+  have hBallMembership_3 := rangeEqRangeIoi (p := (P : ℕ)) w.window_spec (b ((none : Option (σ₀ ⊕ σ₁)), lab))
     (b ((some (.inr j) : Option (σ₀ ⊕ σ₁)), lab)) (hI.hb _) (hI.hb _) (hPosLog _) (hPosLog _)
   have hErrBound : 0 ≤ matrixCard_3 matrixInProof_20 T matrixInProof_981 (Fintype.card (Option (σ₀ ⊕ σ₁) × (L ≃ₐ[ℚ] L))) k := by
     unfold matrixCard_3 binEntropyBound
@@ -332,5 +332,5 @@ theorem labLePow (hI : MatrixLabSubmoduleSomeData w ω n T matrixInProof_20 isLo
   unfold matrixCard_2
   linarith only [hL, hsq, hMatrixIdentity_44, hTrdegIdentity, hErrBound, hpos, hExpIdentity_7]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 

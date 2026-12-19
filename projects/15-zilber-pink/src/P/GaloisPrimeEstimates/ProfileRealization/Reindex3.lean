@@ -15,7 +15,7 @@ open ArithmeticProofFramework.ZerosVariant
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -30,7 +30,7 @@ theorem PairMemDomUpperData.PrimesIsRatCondition.mono {w : PairMemDomUpperData L
 theorem PairMemDomUpperData.FamilyCondition.mono {w : PairMemDomUpperData L} {ω : TotalDegreeRegularCondition} {S : ℝ} {n : ℕ} {a : Nat.Primes → σ → ℕ → ℝ → ℝ≥0}
     {V : σ → MixedSampleSpace → 𝓞 L} {B B' e e' : ℝ} (h : w.FamilyCondition ω S n a V B e) (hB : B ≤ B') (he : e ≤ e') :
     w.FamilyCondition ω S n a V B' e' := by
-  exact ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.PrimesIsRatCondition.mono (w := w) h le_rfl hB he
+  exact ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.PrimesIsRatCondition.mono (w := w) h le_rfl hB he
 
 theorem PairMemDomUpperData.isRatExt (w : PairMemDomUpperData L) (ω : TotalDegreeRegularCondition) {S : ℝ} (hS : 0 ≤ S) (n : ℕ) (V : σ → MixedSampleSpace → 𝓞 L) :
     w.FamilyCondition ω S n 0 V 0 0 := by
@@ -137,4 +137,4 @@ theorem PairMemDomUpperData.FamilyCondition.evalIff {w : PairMemDomUpperData L} 
   refine ⟨y, f, hy.mono (pow_le_pow_left₀ hS0 hSBound_14 3) le_rfl, hf, hs, fun P hP E hE => ?_⟩
   exact hd P hP E ⟨hE.1, fun α => (hE.2 α).trans hτ⟩
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

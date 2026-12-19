@@ -4,7 +4,7 @@ public import P.ArtinLFunctions.ArtinLSeriesFactorization.PrimeDiscr
 
 @[expose] public section
 
-namespace ArtinLSeries.GalIsDedekindDomainTheory
+namespace ArtinLSeries.LogEulerProduct
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain
 
@@ -140,19 +140,19 @@ theorem nrRealPlacesEqCard {F : Type} [Field F] [NumberField F] [Algebra F M] (�
     (c : NumberFieldToFunIdealModulusData F) (hc : InfinitePlaceIsRealCondition ψ c) (φ : M →+* ℂ) (τ : Gal(M/ℚ))
     (hτ : ComplexEmbedding.IsConj φ τ) :
     ((nrRealPlaces F - c.infinitePlaceIsReal.card + nrComplexPlaces F : ℕ) : ℂ) =
-        (artinLSeries_3 (subgroupGal F M) (subgroupGal_3 ψ) 1 + artinLSeries_3 (subgroupGal F M) (subgroupGal_3 ψ) τ) / 2 ∧
+        (inducedLinearCharacter (subgroupGal F M) (subgroupGal_3 ψ) 1 + inducedLinearCharacter (subgroupGal F M) (subgroupGal_3 ψ) τ) / 2 ∧
       ((c.infinitePlaceIsReal.card + nrComplexPlaces F : ℕ) : ℂ) =
-        (artinLSeries_3 (subgroupGal F M) (subgroupGal_3 ψ) 1 - artinLSeries_3 (subgroupGal F M) (subgroupGal_3 ψ) τ) / 2 := by
+        (inducedLinearCharacter (subgroupGal F M) (subgroupGal_3 ψ) 1 - inducedLinearCharacter (subgroupGal F M) (subgroupGal_3 ψ) τ) / 2 := by
   classical
   have hH : (Nat.card (subgroupGal F M) : ℂ) ≠ 0 := Nat.cast_ne_zero.2 Nat.card_pos.ne'
-  have hMulIdentity_12 : artinLSeries_3 (subgroupGal F M) (subgroupGal_3 ψ) τ =
+  have hMulIdentity_12 : inducedLinearCharacter (subgroupGal F M) (subgroupGal_3 ψ) τ =
       (nrRealPlaces F : ℂ) - 2 * c.infinitePlaceIsReal.card := by
-    simp only [artinLSeries_3, subtypeToMonoidHom]
+    simp only [inducedLinearCharacter, subtypeToMonoidHom]
     rw [Finset.sum_congr rfl fun x _ => inlEqMonomial hc φ hτ x, galEqCard φ (dualNumber_7 c), dualNumberEqNrRealPlaces,
       ← mul_assoc, inv_mul_cancel₀ hH, one_mul]
-  have hAddEqOneMem : artinLSeries_3 (subgroupGal F M) (subgroupGal_3 ψ) 1 =
+  have hAddEqOneMem : inducedLinearCharacter (subgroupGal F M) (subgroupGal_3 ψ) 1 =
       (nrRealPlaces F : ℂ) + 2 * nrComplexPlaces F := by
-    simp only [artinLSeries_3, subtypeToMonoidHom]
+    simp only [inducedLinearCharacter, subtypeToMonoidHom]
     have htermImpl : ∀ x : Gal(M/ℚ),
         (if h : x⁻¹ * 1 * x ∈ subgroupGal F M then ((subgroupGal_3 ψ ⟨_, h⟩ : ℂˣ) : ℂ) else 0) =
           (fun _ => (1 : ℂ)) (algebraMapInProof_96 (F := F) φ x) := by
@@ -175,4 +175,4 @@ theorem nrRealPlacesEqCard {F : Type} [Field F] [NumberField F] [Algebra F M] (�
   · push_cast
     ring
 
-end ArtinLSeries.GalIsDedekindDomainTheory
+end ArtinLSeries.LogEulerProduct

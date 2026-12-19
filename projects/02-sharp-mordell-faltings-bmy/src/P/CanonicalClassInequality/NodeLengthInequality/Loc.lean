@@ -26,7 +26,7 @@ structure Loc (V : ValuationSubring F) (N : ℕ) (κ : Fin ρ → Ω) (E G G' : 
   sub : ∀ v ∈ G', v ∈ aevalIdentity_2 V u {p} ⊔ aevalIdentity_2 V (u * ξ) E
   gen : u • p ∈ Submodule.span V G' ⊔ aevalIdentity_2 V (u * ξ) E
 
-section IsGoodRule
+section Auxiliary
 
 variable (t : Ω) (E : Ext Ω F ρ r) (n N : ℕ) (b : Valuation Ω ℝ≥0) (d d' : Finset (ExplicitConstantsFormCarrier Ω F ρ))
 
@@ -49,11 +49,11 @@ structure SubfieldWittVectorCondition : Prop where
 
 variable (L) in
 def ValuationCondition (y : ℝ) : Prop :=
-  SubfieldWittVectorCondition L t E n N b d d' ∧ ∃ z μ 𝒱, MatrixTailGtCondition E b d z y ∧ CountImpl t E n b d μ 𝒱 (N ^ 2 * z)
+  SubfieldWittVectorCondition L t E n N b d d' ∧ ∃ z μ 𝒱, MatrixTailGtCondition E b d z y ∧ PlaceWeightBounds t E n b d μ 𝒱 (N ^ 2 * z)
 
 def ValuationSubringCondition_14 (i : ExplicitConstantsFormCarrier Ω F ρ) : Prop := ∀ V : ValuationSubring F, ValuationConditionConjCondition b V → i.g ∈ weierstrassPIdentity (valuationLtIsAlgebraic d) V
 
-end IsGoodRule
+end Auxiliary
 
 section Model
 
@@ -73,7 +73,7 @@ structure OrderTacticData (ω : Ω) (io : S.endInProof → Fin ρ) (la : Fin ρ 
   one : ∀ j, (∀ β ∈ P, io β ≠ j) → la j = 1
   size : ∀ j, 1 ≤ b (la j)
 
-def RelativeInequalityAt (β : S.endInProof) (V : ValuationSubring F) : Prop := (∀ a ∈ M.idealMvPowerSeries β, a ∈ V) ∧ matrixLog M P (S.topInProof β) / matrixLog M P β ∈ V
+def ContainsNodeRingAndRatio (β : S.endInProof) (V : ValuationSubring F) : Prop := (∀ a ∈ M.idealMvPowerSeries β, a ∈ V) ∧ matrixLog M P (S.topInProof β) / matrixLog M P β ∈ V
 
 def natDegreeNeEval_2 (io : S.endInProof → Fin ρ) (la : Fin ρ → Ω) (β : S.endInProof) : Fin ρ → Ω :=
   if β ∈ P ∨ S.topInProof β ∈ P then Pi.single (io β) (la (io β)) else 0
@@ -85,11 +85,11 @@ structure LamInsertRangeFillData (τ : Ω) (lam : S.endInProof → Fin ρ → F)
     (d d' : Finset (ExplicitConstantsFormCarrier Ω F ρ)) : Prop where
   hasFDerivAtIdentity : (∀ i ∈ d, i.c = 1) ∧ (mvPolynomialSubring d : Set (Fin ρ → Ω)) = insert 0 (.range fun j => Pi.single j (la j))
   toLexIdentity : ∃ d₀, LamInsertRangeParData X M P τ lam G d₀ ∧ (∀ V, injectiveIdentity d V = injectiveIdentity d₀ V) ∧ ∀ i ∈ d₀, ∃ i' ∈ d, i'.φ = i.φ
-  top : ∀ β V, RelativeInequalityAt M P β V → mvPolynomialPolynomial_3 d V = V.valuation (G β * matrixLog M P β ^ k β / M.gen X β)
-  sec : ∀ β V, RelativeInequalityAt M P β V → ∀ g ∈ valuationLtIsAlgebraic d, g - g.2 • (lam β, 1) ∈
+  top : ∀ β V, ContainsNodeRingAndRatio M P β V → mvPolynomialPolynomial_3 d V = V.valuation (G β * matrixLog M P β ^ k β / M.gen X β)
+  sec : ∀ β V, ContainsNodeRingAndRatio M P β V → ∀ g ∈ valuationLtIsAlgebraic d, g - g.2 • (lam β, 1) ∈
     aevalIdentity_2 V (G β * matrixLog M P β ^ k β) (insert ((matrixLog M P β ^ 2)⁻¹ • up F (natDegreeNeEval_2 P io (1 : Fin ρ → Ω) β)) (analyticAtIdentity F la))
-  fill : ∀ β V, RelativeInequalityAt M P β V → aevalIdentity_2 V (G β * matrixLog M P β ^ k β) (analyticAtIdentity F la) ≤ weierstrassPIdentity (valuationLtIsAlgebraic d) V ⊓ weierstrassPIdentity (valuationLtIsAlgebraic d') V
-  sub : ∀ β V, RelativeInequalityAt M P β V →
+  fill : ∀ β V, ContainsNodeRingAndRatio M P β V → aevalIdentity_2 V (G β * matrixLog M P β ^ k β) (analyticAtIdentity F la) ≤ weierstrassPIdentity (valuationLtIsAlgebraic d) V ⊓ weierstrassPIdentity (valuationLtIsAlgebraic d') V
+  sub : ∀ β V, ContainsNodeRingAndRatio M P β V →
     weierstrassPIdentity (valuationLtIsAlgebraic d') V = aevalIdentity_2 V (G β) {up F (natDegreeNeEval_2 P io la β)} ⊔ aevalIdentity_2 V (G β * matrixLog M P β ^ k β) (analyticAtIdentity F la)
 
 end Model
@@ -105,13 +105,13 @@ structure submoduleInProof_22 {t : Ω} (A A' : Derivation ℤ K K) (κ : Fin r �
   spanRange_3 : SubmoduleSpanCondition_2 ν (⊤ : Submodule Ω (Fin r → Ω))
   hTailGtLeOne : AlgebraMapCondition_13 ν κ
   pos : 0 < N
-  loc : ∀ b V, ValuationConditionConjCondition b.1 V → ∃ u θ x z m p l, GeneralPositionImpl D V u ∧ GeneralPositionImpl IsOpenIsConnectedCondition V θ ∧ GeneralPositionImpl (-MatrixPderivGtNotAndCases) V x ∧ ν b p ≤ 1 ∧
+  loc : ∀ b V, ValuationConditionConjCondition b.1 V → ∃ u θ x z m p l, IsLocalEquation D V u ∧ IsLocalEquation IsOpenIsConnectedCondition V θ ∧ IsLocalEquation (-MatrixPderivGtNotAndCases) V x ∧ ν b p ≤ 1 ∧
     (∃ c : Ω, ∃ p₀ ∈ P, p = c • p₀) ∧ (G.sup fun g => V.valuation g.2) = V.valuation (u * θ * x ^ N) ∧
       Loc V N κ (up K '' {v | ν b v ≤ 1}) G G' (matrixIdentity_10 A A' '' Ψ) (up K p) l u (x ^ N) z m
-  flat : CharZeroIsHomogeneousCondition fun b : FieldPointAbsoluteValueStrictData L t => ∀ V, ValuationConditionConjCondition b.1 V → GeneralPositionImpl MatrixPderivGtNotAndCases V 1
+  flat : CharZeroIsHomogeneousCondition fun b : FieldPointAbsoluteValueStrictData L t => ∀ V, ValuationConditionConjCondition b.1 V → IsLocalEquation MatrixPderivGtNotAndCases V 1
 
 variable (L Ω) in
-def Sub (G G' : Finset (submoduleAddSubmonoid K r)) (D D' : IsPrimeTrdegCondition K) : Prop := ∀ V, Over L Ω V → ∀ u u', GeneralPositionImpl D V u → GeneralPositionImpl D' V u' →
+def Sub (G G' : Finset (submoduleAddSubmonoid K r)) (D D' : IsPrimeTrdegCondition K) : Prop := ∀ V, Over L Ω V → ∀ u u', IsLocalEquation D V u → IsLocalEquation D' V u' →
   ∀ w : submoduleAddSubmonoid K r, u' • w ∈ weierstrassPIdentity G' V ↔ w.2 = 0 ∧ u • w ∈ weierstrassPIdentity G V
 
 end TopologicalSpaceIsAdmissible

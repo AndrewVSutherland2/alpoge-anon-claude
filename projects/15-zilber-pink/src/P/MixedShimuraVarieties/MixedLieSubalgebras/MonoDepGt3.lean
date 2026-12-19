@@ -8,8 +8,8 @@ attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlg
 variable {g r : ℕ}
 variable {M : ℕ} {𝔲 : Sub r}
 
-theorem mapFinsuppProdMapPow (D : distLeAdd g r M 𝔲) {σ : ℂ ≃+* ℂ} {p p' : Pt (g + r)} (h : F.ClosedConditionDimCondition_2 (detEqUniv g r) (co M) σ p p') :
-    F.ClosedConditionDimCondition_2 (detEqUniv g r) D.θ σ p p' := by
+theorem mapFinsuppProdMapPow (D : distLeAdd g r M 𝔲) {σ : ℂ ≃+* ℂ} {p p' : Pt (g + r)} (h : F.ClosedConditionDimCondition_2 (upperLeftSiegelDomain g r) (co M) σ p p') :
+    F.ClosedConditionDimCondition_2 (upperLeftSiegelDomain g r) D.θ σ p p' := by
   obtain ⟨N, hN⟩ := degreeEqN D
   refine ⟨h.1, h.2.1, ?_⟩
   rw [show (fun i => σ (D.θ p i)) = optionEquivLeftEqZero D.α fun i => σ (co M p i) from funext fun i => by
@@ -30,7 +30,7 @@ theorem existsSubmoduleSubmodule_3 (cl : IsDomainHenselianLocalRingCondition) {c
 
 variable (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame)
 include G l
-theorem equivMulRight {V W : Set (Pt (g + r))} (h : W ⊆ detEqUniv g r) (s : V ⊆ fixedFieldMemIcc (subgroupInProof_5 g r M) W) :
+theorem equivMulRight {V W : Set (Pt (g + r))} (h : W ⊆ upperLeftSiegelDomain g r) (s : V ⊆ fixedFieldMemIcc (subgroupInProof_5 g r M) W) :
     fixedFieldMemIcc (subgroupInProof_5 g r M) V ⊆ fixedFieldMemIcc (subgroupInProof_5 g r M) W := by
   rintro _ ⟨γ, a, x, b, rfl⟩
   obtain ⟨δ, c, y, d, rfl⟩ := s b
@@ -45,15 +45,15 @@ theorem existsSubmoduleSubmodule {𝔥 : Lie (g + r)} {T p : Pt (g + r)} (a : In
   rintro _ ⟨y, hy, rfl⟩
   exact ⟨γ, hγ, y, hy, rfl⟩
 
-theorem monoGood (b1Impl : B1Impl) (good : SubMembershipValuationCondition) (submoduleInProof_8 : MBImpl) (cjImpl : SubIsSymmCondition) (gc : MvPolynomialCondition) (commuteRefl : ValuationConditionLieCondition) (cl : IsDomainHenselianLocalRingCondition) (fderivGt : SubringMonomialIsOfFinAdCondition) : SubringSpecCondition := by
+theorem monoGood (b1Impl : B1Impl) (good : SubMembershipValuationCondition) (argumentInProof_510 : MBImpl) (cjImpl : SubIsSymmCondition) (gc : MvPolynomialCondition) (commuteRefl : ValuationConditionLieCondition) (cl : IsDomainHenselianLocalRingCondition) (fderivGt : SubringMonomialIsOfFinAdCondition) : SubringSpecCondition := by
   refine fun g => PrimesPminLogPminData.mono (good g) fun M _ ⟨c, 𝒯, hg⟩ r 𝔲 D => ?_
-  have b := submoduleInProof_8 g r M c 𝒯 hg
+  have b := argumentInProof_510 g r M c 𝒯 hg
   obtain ⟨d0, q, -⟩ := fderivGt g r M c 𝒯 hg 𝔲 D
   obtain ⟨q1Impl, q2Impl, q3Impl⟩ := q F.AlgebraicNumbersImpl
-  have key : ∀ 𝔥 T, IntegralIdentityLogCondition 𝔥 T → detNeAlgebraMap g 𝔲 ≤ 𝔥 → F.Subvariety (detEqUniv g r) D.isHomogeneousIdentity (fixedFieldMemIcc (subgroupInProof_5 g r M) (submoduleSubmodule 𝔥 T)) ∧
-      F.dim (detEqUniv g r) D.isHomogeneousIdentity (fixedFieldMemIcc (subgroupInProof_5 g r M) (submoduleSubmodule 𝔥 T)) + Module.finrank ℚ 𝔲 = minpolyIdentity 𝔥 T := fun 𝔥 T a u => by
+  have key : ∀ 𝔥 T, IntegralIdentityLogCondition 𝔥 T → detNeAlgebraMap g 𝔲 ≤ 𝔥 → F.Subvariety (upperLeftSiegelDomain g r) D.isHomogeneousIdentity (fixedFieldMemIcc (subgroupInProof_5 g r M) (submoduleSubmodule 𝔥 T)) ∧
+      F.dim (upperLeftSiegelDomain g r) D.isHomogeneousIdentity (fixedFieldMemIcc (subgroupInProof_5 g r M) (submoduleSubmodule 𝔥 T)) + Module.finrank ℚ 𝔲 = minpolyIdentity 𝔥 T := fun 𝔥 T a u => by
     obtain ⟨x, hx, e, s⟩ := (cl g r M c 𝒯 hg 𝔥 T a).2.1
-    have e1 : fixedFieldMemIcc (subgroupInProof_5 g r M) (submoduleSubmodule 𝔥 T) = F.detLog (detEqUniv g r) (co M) F.AlgebraicNumbersImpl x := by
+    have e1 : fixedFieldMemIcc (subgroupInProof_5 g r M) (submoduleSubmodule 𝔥 T) = F.detLog (upperLeftSiegelDomain g r) (co M) F.AlgebraicNumbersImpl x := by
       refine Set.Subset.antisymm ?_ fun y hy => ?_
       · rintro _ ⟨γ, hγ, y, hy, rfl⟩
         exact ⟨arithmeticActionMembership G l (baseVarInProof_2 l hγ) hy.1, fun f m z =>
@@ -103,10 +103,10 @@ theorem monoGood (b1Impl : B1Impl) (good : SubMembershipValuationCondition) (sub
       ⟨_, inv_mem m, _, ⟨y, hy, rfl⟩, (arithmeticActionIdentity_2 G l (baseVarInProof_2 l m) hy.1).symm⟩) <;> rintro _ ⟨y, hy, rfl⟩
     exacts [⟨_, m, y, hy, rfl⟩, arithmeticActionMembership G l (baseVarInProof_2 l m) hy.1]
 
-theorem monoDepGt_10 (b1Impl : B1Impl) (good : SubMembershipValuationCondition) (submoduleInProof_8 : MBImpl) (gc : MvPolynomialCondition) (cl : IsDomainHenselianLocalRingCondition) : MvPolynomialSubgroupCondition_8 := by
+theorem monoDepGt_10 (b1Impl : B1Impl) (good : SubMembershipValuationCondition) (argumentInProof_510 : MBImpl) (gc : MvPolynomialCondition) (cl : IsDomainHenselianLocalRingCondition) : MvPolynomialSubgroupCondition_8 := by
   refine fun g => PrimesPminLogPminData.mono (OptimalSubvarieties.PrimesPminLogPminData.depGt (good g) (good (g + g))) ?_
   rintro M - ⟨⟨c, 𝒯, hg⟩, c₂, hBaseInProof_4, hg₂⟩ r 𝔮 𝔟 lieInProof_139 subInProof_23 a a' sl ha hw ha'
-  have b := submoduleInProof_8 g r M c 𝒯 hg
+  have b := argumentInProof_510 g r M c 𝒯 hg
   obtain ⟨𝔥, hLowIff⟩ := (l.lieCondition g r g r).2.2.2 𝔮 𝔟 lieInProof_139 ha.2.1 sl.le.1 sl.le.2.1 sl.le.2.2.1
   have a₂ := (hLowIff _).2 ⟨a, a', rfl, ha, ha', hw⟩
   obtain ⟨π₁, π₂, hπ, injectiveIdentity⟩ := (b1Impl g r).2 g r M
@@ -118,10 +118,10 @@ theorem monoDepGt_10 (b1Impl : B1Impl) (good : SubMembershipValuationCondition) 
     rw [← mul_eq_zero_of_right ((s * t) ^ n) e, ← mvPolynomialIdentity_2 hP]
     congr 2
     exact funext fun k => mul_mul_mul_comm _ _ _ _
-  have key : ∀ p ∈ detEqUniv g r, ∀ p' ∈ detEqUniv g r, (∀ P ∈ 𝒜, eval (fun k => co M p k.1 * co M p' k.2) P = 0) →
+  have key : ∀ p ∈ upperLeftSiegelDomain g r, ∀ p' ∈ upperLeftSiegelDomain g r, (∀ P ∈ 𝒜, eval (fun k => co M p k.1 * co M p' k.2) P = 0) →
       ∃ γ ∈ subgroupInProof_5 g r M, ∃ γ' ∈ subgroupInProof_5 g r M, IntegralIdentityLogCondition 𝔮 (arithmeticActionImpl γ.1 p) ∧ IntegralIdentityLogCondition lieInProof_139 (arithmeticActionImpl γ'.1 p') ∧
         arithmeticActionImpl γ'.1 p' ∈ submoduleSubmodule 𝔟 (arithmeticActionImpl γ.1 p) := fun p hp p' hp' h => by
-    obtain ⟨z, hz, s, s0, e⟩ := existsSubmoduleSubmodule_3 cl hg₂ a₂ ((submoduleInProof_8 _ _ M c₂ hBaseInProof_4 hg₂).off _ (((l.lieCondition g r g r).1 p p').1.2 ⟨hp, hp'⟩))
+    obtain ⟨z, hz, s, s0, e⟩ := existsSubmoduleSubmodule_3 cl hg₂ a₂ ((argumentInProof_510 _ _ M c₂ hBaseInProof_4 hg₂).off _ (((l.lieCondition g r g r).1 p p').1.2 ⟨hp, hp'⟩))
       fun n P hP o z => by
         rw [funext (hπ p hp p' hp')]
         refine (eval_rename (fun k => (π₁ k, π₂ k)) (fun k => co M p k.1 * co M p' k.2) P).symm.trans

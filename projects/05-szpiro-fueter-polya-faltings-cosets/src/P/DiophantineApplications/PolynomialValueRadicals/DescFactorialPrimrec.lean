@@ -42,7 +42,7 @@ theorem primrecMax : Primrec maxInProof_58 := by
 
 theorem factorialLeTrans {K : ℕ → ℕ → ℕ → ℕ} (hK : CastRingHomSeparableCondition_5 K) (n m b : ℕ)
     (hn : maxInProof_58 (K 100 (Nat.factorial 100) 1) ≤ n) (hm : 100 ≤ m) (hmn : 2 * m < n)
-    (differentiableOnEqExp : (m : ℝ) ≤ 10 * Real.logb 2 n) (hp : ∀ p : ℕ, p.Prime → p ∣ n.descFactorial m → p ≤ b)
+    (argumentInProof_397 : (m : ℝ) ≤ 10 * Real.logb 2 n) (hp : ∀ p : ℕ, p.Prime → p ∣ n.descFactorial m → p ≤ b)
     (hdvd : b.factorial ∣ n.descFactorial m) : False := by
   set k := K 100 (Nat.factorial 100) 1
   have hLeTransIdentity_157 : 100 ≤ n := le_trans (le_max_left _ _) hn

@@ -21,7 +21,7 @@ theorem finrankInvariants [IsGalois K L] {V : Type} [AddCommGroup V] [Module ℂ
         (f s / (s - 1) ^ Module.finrank ℂ ρ.invariants)) :
     DifferentiableExpCondition_5 (isCyclotomicExtensionGalEquivZMod ρ) (Module.finrank ℂ ρ.invariants) f := by
   refine ⟨hf, fun s hs => ?_⟩
-  have h2 := (hprodImpl s hs).unique (GalIsDedekindDomainTheory.hasProdGtIdeal ρ P hP hs)
+  have h2 := (hprodImpl s hs).unique (LogEulerProduct.hasProdGtIdeal ρ P hP hs)
   have hNeInProof : (s - 1) ^ Module.finrank ℂ ρ.invariants ≠ 0 := by
     refine pow_ne_zero _ (sub_ne_zero.mpr fun h => ?_)
     rw [h] at hs

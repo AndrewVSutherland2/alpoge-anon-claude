@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.TensorValuations.LabelSpaceGeometry.CutAndInteriorCoordinates
+public import P.Framework.TensorValuations.LabelSpaceGeometry.CellIndicator
 public import P.Framework.TensorValuations.DyadicCycleApproximation.SubmoduleSpanCondition
 import P.Framework.TensorValuations.LabelSpaceGeometry.FramePre
 
@@ -12,23 +12,23 @@ namespace ArithmeticProofFramework
 
 namespace GridTensorNetworks
 
-def loadInProof_2 : Fin 4 → weierstrassCurveSubmodule := ![(0, false), (1, false), (0, true), (1, true)]
+def loadInProof_2 : Fin 4 → CellLeg := ![(0, false), (1, false), (0, true), (1, true)]
 
-def loadInProof (i : Fin 4) (b : Bool) : weierstrassCurveSubmodule := loadInProof_2 (DyadicCycleBound.resultantIffRoots i b)
+def loadInProof (i : Fin 4) (b : Bool) : CellLeg := loadInProof_2 (DyadicCycleBound.resultantIffRoots i b)
 
 open AddSelfDivTwoLeEdivOfMulLeTheory in
-private theorem finCasesInProof_6 {g : ℕ} (s : LamDenseIsDenseLamData g) (i : Fin 4) :
+private theorem finCasesInProof_6 {g : ℕ} (s : GridCell g) (i : Fin 4) :
     MatrixTranslateIsSymmPhaseCases (toFunInvFun (succCastSucc s (loadInProof i false))) (toFunInvFun (succCastSucc s (loadInProof i true))) ∨
       MatrixTranslateIsSymmPhaseCases (toFunInvFun (succCastSucc s (loadInProof i true))) (toFunInvFun (succCastSucc s (loadInProof i false))) := by
   fin_cases i <;> simp [loadInProof, loadInProof_2, DyadicCycleBound.resultantIffRoots, succCastSucc, toFunInvFun, MatrixTranslateIsSymmPhaseCases] <;> omega
 
 theorem loadBound (κ : ℕ) :
     ∃ (Λ : Type) (_ : Fintype Λ) (_ : DecidableEq Λ) (pos : Λ → EuclideanPlane)
-    (hm : mvPolynomialMatrix κ → Λ), Function.Injective pos ∧
+    (hm : BoundaryEdge κ → Λ), Function.Injective pos ∧
     (∀ i j, dist (pos (hm (i, true, j))) (pos (hm (i, false, j))) = κ) ∧
     (∀ p q, dist (pos p) (pos q) ≤ 4 * κ + 8) ∧
-    ∀ h : ℕ, 0 < h → ∀ load : LamDenseIsDenseLamData (κ * h) → Fin 4 → ℝ, (∀ s i, 0 ≤ load s i) →
-      ∃ π : MeasureProdCondition (κ * h) → Λ,
+    ∀ h : ℕ, 0 < h → ∀ load : GridCell (κ * h) → Fin 4 → ℝ, (∀ s i, 0 ≤ load s i) →
+      ∃ π : GridEdge (κ * h) → Λ,
       ∑ s, ∑ i, load s i *
           dist (pos (π (succCastSucc s (loadInProof i false)))) (pos (π (succCastSucc s (loadInProof i true)))) ≤
         √2 / (2 * h) * ∑ s, ∑ i, load s i ∧

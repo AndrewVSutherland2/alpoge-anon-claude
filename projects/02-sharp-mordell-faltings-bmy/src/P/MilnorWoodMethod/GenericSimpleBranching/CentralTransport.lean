@@ -8,7 +8,7 @@ open Set Filter Topology Metric Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.MarkedCurves.PointsLaurentSeriesTheory
-open GenusImpl (MvPolynomialPolynomialConstBallData CoeffCondition_2)
+open PointedCurveNormalForms (MvPolynomialPolynomialConstBallData CoeffCondition_2)
 open PointedCurveAlgebra (existsMvPolynomialAeval_2 OrderEncardCondition IsCompositumAlgebraMapCondition BijectiveOfRealCondition pts CoeffConditionCondition shift arithmeticInProof_45 AddSubmonoidIsOpenIsOpenAnalyticOn)
 
 def ShiftValueCondition {g n k d : ℕ} (M : CellData ℂ g n) (a : Fin k → ℂ) (a' : Fin (k + 1) → ℂ) (u : TopologicalSpaceCarrier k d n) : Prop :=
@@ -87,7 +87,7 @@ structure DegreeMvPolynomialCondition : Prop where
   avoid : PointedCurveAlgebra.MvPolynomialTotalDegreeCondition_8
   arithmeticCondition_25 : PointedCurveAlgebra.IsAdmissibleIsIntegrallyClosed_2
   differentiableOnIdentity_2 : PointedCurveAlgebra.IsCompactIndLinearIndependentYData
-  constantInProof : GenusImpl.IsAdmissibleNotInPrimeCondition
+  constantInProof : PointedCurveNormalForms.IsAdmissibleNotInPrimeCondition
   points : MetricDistPData
 
 def ArithmeticGeneratorsCondition_34 : Prop := DegreeMvPolynomialCondition → MvPolynomialAevalCondition_43 → SubalgebraIsAdmissibleCondition_2

@@ -30,12 +30,12 @@ theorem intermediateFieldInProof_30 (h : ∀ i, (fun y => θ y i) ∈ D.castGtDe
       (Finset.single_le_sum (f := fun i => |C i|) (fun _ _ => abs_nonneg _) (Finset.mem_univ i))).trans
         (le_add_of_nonneg_left zero_le_one)) (pow_le_pow_right₀ (AutomorphicForms.P.logBound_2 y) (Finset.single_le_sum
           (fun _ _ => Nat.zero_le _) (Finset.mem_univ i))) (by positivity) (by positivity))⟩
-theorem expLeS {s C B y : ℝ} {e : ℕ} (h : Real.exp (-(C * (1 + y))) ≤ B * (1 + y) ^ e * s) (s0 : 0 ≤ s) (constantZeroImpl : 0 ≤ B)
+theorem expLeS {s C B y : ℝ} {e : ℕ} (h : Real.exp (-(C * (1 + y))) ≤ B * (1 + y) ^ e * s) (s0 : 0 ≤ s) (argumentInProof_141 : 0 ≤ B)
     (y0Impl : 0 ≤ y) : Real.exp (-((C + e + B) * (1 + y))) ≤ s := by
-  refine fin (u := C * (1 + y) + e * y) ?_ s0 constantZeroImpl y0Impl (by nlinarith [(Nat.cast_nonneg e : (0 : ℝ) ≤ e)])
+  refine fin (u := C * (1 + y) + e * y) ?_ s0 argumentInProof_141 y0Impl (by nlinarith [(Nat.cast_nonneg e : (0 : ℝ) ≤ e)])
   rw [neg_add, Real.exp_add, Real.exp_neg (e * y), mul_inv_le_iff₀ (Real.exp_pos _), Real.exp_nat_mul, mul_right_comm]
   exact h.trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity)
-    ((add_comm _ _).trans_le (Real.add_one_le_exp y)) e) constantZeroImpl) s0)
+    ((add_comm _ _).trans_le (Real.add_one_le_exp y)) e) argumentInProof_141) s0)
 theorem valuationLtOne_3 {C : ℝ} (C0 : 0 < C) (n : ℕ) : ∃ P : ℝ, ∀ x : ℝ, 0 ≤ x → Real.exp (-(x / C)) * (1 + x) ^ n ≤ P := by
   refine ⟨Real.exp (1 / C) * n.factorial * C ^ n, fun x x0 => ?_⟩
   have := Real.pow_div_factorial_le_exp ((1 + x) / C) (by positivity) n
@@ -43,7 +43,7 @@ theorem valuationLtOne_3 {C : ℝ} (C0 : 0 < C) (n : ℕ) : ∃ P : ℝ, ∀ x :
   rw [Real.exp_neg, inv_mul_le_iff₀ (Real.exp_pos _)]
   exact this.trans_eq (by ring)
 theorem yMembership_9 {a : D.IsCompactIndLinearIndependentYData} {y : MatrixMvPolynomialCondition D.n ℝ} (h : y ∈ a.set) : y ∈ D.X := let ⟨_, _, _, _, t⟩ := h; t.1
-theorem subgroupEquiv_2 {M : ℕ} {γ : memPts D.n} (h : γ ∈ D.subMembership M) : ArithmeticActionCondition_2 D.L D.y₀ γ := (((L.canonicalHeights D M).1 γ).1 h).1
+theorem subgroupEquiv_2 {M : ℕ} {γ : memPts D.n} (h : γ ∈ D.subMembership M) : IsAut D.L D.y₀ γ := (((L.canonicalHeights D M).1 γ).1 h).1
 
 theorem existsMatrixFinrank (a : D.IsCompactIndLinearIndependentYData) {Θ : (Fin a.m → ℂ) × MatrixMvPolynomialCondition D.n ℂ → κ → ℂ} (h : a.Ext 3 θ 𝒯 Θ)
     (ne : ∀ p ∈ closedBall 0 1 ×ˢ (D.co D.y₀ '' a.K), Θ p ≠ 0) :
@@ -105,7 +105,7 @@ theorem sysFull : CanonicalHeightsSubMembership_4 := by
       simpa using IsHomogeneous.prod T.1 X (fun _ => 1) fun i _ => isHomogeneous_X ℂ i, fun y _ => by simp⟩)
     fun y hy => let ⟨T, a, n⟩ := b.model.aevalIdentity_3 y hy; ⟨⟨T, a⟩, n⟩
   obtain ⟨B, e, B1Impl, hB⟩ := intermediateFieldInProof_30 b.differentiableAtGtTop
-  obtain ⟨𝒞, singleMembership, evalEqFderiv, ext⟩ := b.low
+  obtain ⟨𝒞, singleMembership, argumentInProof_463, ext⟩ := b.low
   choose! C hC using fun a ha => (ext a ha).elim fun _ h => existsMatrixFinrank a h.1 h.2
   obtain ⟨C₂, h₂⟩ := (singleMembership.image C).bddAbove
   obtain ⟨C₃, h₃⟩ := sys D c
@@ -120,7 +120,7 @@ theorem sysFull : CanonicalHeightsSubMembership_4 := by
     rw [← mul_div_assoc, le_div_iff₀' (pow_pos (norm_pos_iff.2 (b.model.ne y (yMembership_9 hy))) _)]
     exact mul_le_mul_of_nonneg_right ((pow_le_pow_left₀ (norm_nonneg _) (hB y (yMembership_9 hy)) _).trans (pow_le_pow_right₀
       (one_le_mul_of_one_le_of_one_le B1Impl (one_le_pow₀ (AutomorphicForms.P.logBound_2 y))) T.card_le_univ)) (norm_nonneg _)
-  obtain ⟨γ, g, a, ha, m⟩ := evalEqFderiv y (yMembership_9 hy)
+  obtain ⟨γ, g, a, ha, m⟩ := argumentInProof_463 y (yMembership_9 hy)
   obtain ⟨s, s0, s1, s2⟩ := hC a ha _ m
   have l := (h₂ ⟨a, ha, rfl⟩).trans (le_abs_self C₂)
   have := h₃ _ (yMembership_9 m) γ⁻¹ (subgroupEquiv_2 (inv_mem g))
@@ -141,13 +141,13 @@ theorem arithmeticActionDistinct {M k : ℕ} (isHomogeneousIdentity : ∀ i, D.s
 theorem intermediateFieldSingleMembership (valuationEqMatrix : BaseExpCondition) (cn : BasisAevalIdentityCondition) : ballInProof_2 := by
   intro D κ _ θ 𝒯 k b isHomogeneousIdentity c
   obtain ⟨B, e, B1Impl, hB⟩ := intermediateFieldInProof_30 b.differentiableAtGtTop
-  obtain ⟨𝒞, singleMembership, evalEqFderiv, -⟩ := b.low
+  obtain ⟨𝒞, singleMembership, argumentInProof_463, -⟩ := b.low
   obtain ⟨_, _, grImpl, -⟩ := (cn D).2.2.2.2
   choose C C0 hC using valuationEqMatrix D κ θ 𝒯 b
   choose P hP using fun a => valuationLtOne_3 (C0 a) ((1 + e * 2) * c)
   obtain ⟨E, hE⟩ := (singleMembership.image fun a => C a * (2 * B ^ 2) ^ c * P a).bddAbove
   refine ⟨E, fun y hy => ?_⟩
-  obtain ⟨γ, g, a, ha, m⟩ := evalEqFderiv y hy
+  obtain ⟨γ, g, a, ha, m⟩ := argumentInProof_463 y hy
   refine ⟨γ, g, le_trans ?_ (hE ⟨a, ha, rfl⟩)⟩
   have x := yMembership_9 m
   have i1Impl : ‖θ y‖ ^ 2 * cardEqT D y ^ k = ‖θ (arithmeticAction γ y)‖ ^ 2 * cardEqT D (arithmeticAction γ y) ^ k := by

@@ -9,7 +9,7 @@ noncomputable section
 namespace Arithmetic.CharZeroIntermediateFieldCondition_4
 open AbcStatement NumberField Height MvPolynomial Module Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives Arithmetic.V.EffectiveLogDerivatives.HeightTransferImpl
 open Arithmetic.ExplicitHeights
-open Arithmetic.CharZeroIntermediateFieldCondition_4.AlgebraicImpl
+open Arithmetic.CharZeroIntermediateFieldCondition_4.LogDerivativeIntegrality
 
 theorem hliftBGt : ArithmeticCondition_78 := by
   intro valuationWithZero_4 G G' hlift bGt hcardToFinset coeToRingHomInProof E O g γ ι _ c ξ R hO hc hR
@@ -26,7 +26,7 @@ theorem hliftBGt : ArithmeticCondition_78 := by
     rcases O.mem_or_inv_mem a with h | h
     · exact Or.inl (hR.2.2.1 a ha (up (by omega) heightLeFinrank) h)
     · exact Or.inr (hR.2.2.1 a⁻¹ (inv_mem ha) (up (by omega) hinv) h)
-  have differentiableOnEqExp : ∀ D : Derivation ℚ E.K E.K, (∀ j, ∃ q : ℚ, D (ξ j) = q • ξ j) → ∀ x : E.K,
+  have argumentInProof_397 : ∀ D : Derivation ℚ E.K E.K, (∀ j, ∃ q : ℚ, D (ξ j) = q • ξ j) → ∀ x : E.K,
       IsAlgebraic (gen c) x → AlgOfSize g E.y x → IsIntegral R (D x / x) := by
     intro D hD x hxa heightLeFinrank
     by_cases hx : x = 0
@@ -51,8 +51,8 @@ theorem hliftBGt : ArithmeticCondition_78 := by
         nlinarith [hG.2 (G g)]
       have hw : ∀ l, AlgOfSize (G^[2] g) E.y ((fun o : Option ℕ => o.elim x p.coeff) l) := by
         rintro (_ | n)
-        · exact algOfSize (hG.bLePow 2 g) heightLeFinrank
-        · refine algOfSize (hG.powLeSize (i := 1) (by norm_num) le_rfl) ?_
+        · exact algOfSize (hG.le_iterate 2 g) heightLeFinrank
+        · refine algOfSize (hG.iterate_mono (i := 1) (by norm_num) le_rfl) ?_
           show AlgOfSize (G^[1] g) E.y (((minpoly (gen c) x).map (algebraMap (gen c) E.K)).coeff n)
           rw [Polynomial.coeff_map]
           exact hPc n
@@ -77,8 +77,8 @@ theorem hliftBGt : ArithmeticCondition_78 := by
         exact mul_mem (Algebra.subset_adjoin rfl) (Polynomial.aeval_mem_adjoin_singleton _ _)
       exact (IsIntegral.of_mem_of_fg _ hxi.fg_adjoin_singleton _ hmem).isAlgebraic
     obtain ⟨-, hQc⟩ := coeToRingHomInProof E (G^[3] g) γ c _
-      ⟨hc.1.trans (hG.bLePow 3 g), hc.2.1.trans (hG.bLePow 3 g),
-        fun l => algOfSize (hG.bLePow 3 g) (hc.2.2 l)⟩ hAlgOfSizeEqBy_36 hIsAlgebraicEqBy_15
+      ⟨hc.1.trans (hG.le_iterate 3 g), hc.2.1.trans (hG.le_iterate 3 g),
+        fun l => algOfSize (hG.le_iterate 3 g) (hc.2.2 l)⟩ hAlgOfSizeEqBy_36 hIsAlgebraicEqBy_15
     set q := (minpoly (gen c) (x * p.derivative.eval x)⁻¹).map (algebraMap (gen c) E.K) with circleMapInProof_6
     have evalDerivative_2 : q.eval (x * p.derivative.eval x)⁻¹ = 0 := by
       rw [circleMapInProof_6, Polynomial.eval_map, ← Polynomial.aeval_def, minpoly.aeval]
@@ -100,7 +100,7 @@ theorem hliftBGt : ArithmeticCondition_78 := by
     rw [Algebra.adjoin_union, Algebra.adjoin_eq]
   refine ⟨R ⊔ Algebra.adjoin ℚ (T : Set E.K), hR.1.sup (Subalgebra.fg_adjoin_finset T), fun r hr => ?_,
     fun s hs heightLeFinrank hSMemO => le_sup_right (a := R) (Algebra.subset_adjoin ((hT s).2 ⟨hs, heightLeFinrank, hSMemO⟩)),
-    fun D hD => ⟨fun r hr => ?_, fun s hs heightLeFinrank => isIntegralInProof_12 le_sup_left (differentiableOnEqExp D hD s hs heightLeFinrank)⟩⟩
+    fun D hD => ⟨fun r hr => ?_, fun s hs heightLeFinrank => isIntegralInProof_12 le_sup_left (argumentInProof_397 D hD s hs heightLeFinrank)⟩⟩
   · exact (sup_le (fun r hr => hR.2.1 r hr) (Algebra.adjoin_le fun t ht => ((hT t).1 ht).2.2) :
       R ⊔ Algebra.adjoin ℚ (T : Set E.K) ≤ O') hr
   · rw [hsup] at hr
@@ -114,7 +114,7 @@ theorem hliftBGt : ArithmeticCondition_78 := by
           exact isIntegral_zero
         rw [show D r = r * (D r / r) by field_simp]
         exact (isIntegralInProof_3 (le_sup_right (a := R) (Algebra.subset_adjoin hr))).mul
-          (isIntegralInProof_12 le_sup_left (differentiableOnEqExp D hD r hra hrs))
+          (isIntegralInProof_12 le_sup_left (argumentInProof_397 D hD r hra hrs))
     | algebraMap q =>
       rw [Derivation.map_algebraMap]
       exact isIntegral_zero

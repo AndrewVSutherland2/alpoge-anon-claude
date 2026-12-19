@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.GaussianModelRealization.PartitionPaths.UniformDyadicSamples
+public import P.Framework.GaussianModelRealization.PartitionPaths.SymbolAssignment
 import P.Framework.GaussianModelRealization.PartitionPaths.BlockCopies
 import P.Framework.GaussianModelRealization.PartitionPaths.ElimInr
 import P.Framework.GaussianModelRealization.PartitionPaths.LogLePow
@@ -25,7 +25,7 @@ theorem UniformDyadicSample.injectiveInProof_25 (h : I ⊆ J) (h' : I' ⊆ J) (h
 
 private theorem UniformDyadicSample.labIff {Y : SamplePartition BinaryIndex} {ω ω' : UniformDyadicSample I j} :
     ω.lab Y = ω'.lab Y ↔ ∀ i, Y (extendByZero I (ω.1 i)) (extendByZero I (ω'.1 i)) := by
-  simp only [funext_iff, UniformDyadicSample.lab, idealInclusion, Finset.ext_iff, mem_filter, mem_univ, true_and]
+  simp only [funext_iff, UniformDyadicSample.lab, partitionClass, Finset.ext_iff, mem_filter, mem_univ, true_and]
   exact forall_congr' fun i => ⟨fun e => (e _).2 (Y.refl' _),
     fun e _ => ⟨Y.trans' (Y.symm' e), Y.trans' e⟩⟩
 
@@ -39,9 +39,9 @@ theorem UniformDyadicSample.labIffFinrankBound (h : I ⊆ J) (h' : I' ⊆ J) {Y 
 
 private theorem univImage_17 (h : I ⊆ J) (h' : I' ⊆ J) {Y Y' : SamplePartition BinaryIndex} (hY : Y.IsSupportedOn I)
     (hY' : Y'.IsSupportedOn I') :
-    #(univ.image (UniformDyadicSample.lab (Y ⊓ Y') : UniformDyadicSample J j → OnePointZModCondition J j)) ≤
-      #(univ.image (UniformDyadicSample.lab Y : UniformDyadicSample I j → OnePointZModCondition I j)) *
-        #(univ.image (UniformDyadicSample.lab Y' : UniformDyadicSample I' j → OnePointZModCondition I' j)) := by
+    #(univ.image (UniformDyadicSample.lab (Y ⊓ Y') : UniformDyadicSample J j → SampleClassTuple J j)) ≤
+      #(univ.image (UniformDyadicSample.lab Y : UniformDyadicSample I j → SampleClassTuple I j)) *
+        #(univ.image (UniformDyadicSample.lab Y' : UniformDyadicSample I' j → SampleClassTuple I' j)) := by
   let P := fun ω : UniformDyadicSample J j => ((ω.restrict h).lab Y, (ω.restrict h').lab Y')
   have hP : Function.FactorsThrough (UniformDyadicSample.lab (Y ⊓ Y')) P :=
     fun ⦃_ _⦄ e => (UniformDyadicSample.labIffFinrankBound h h' hY hY' _ _).2 (Prod.ext_iff.1 e)
@@ -52,7 +52,7 @@ private theorem univImage_17 (h : I ⊆ J) (h' : I' ⊆ J) {Y Y' : SamplePartiti
   exact ⟨P ω, by simp [P], hP.extend_apply _ ω⟩
 
 private theorem univImage_18 (hj : #I ≤ j) (Y : SamplePartition BinaryIndex) :
-    (0 : ℝ) < #(univ.image (UniformDyadicSample.lab Y : UniformDyadicSample I j → OnePointZModCondition I j)) := by
+    (0 : ℝ) < #(univ.image (UniformDyadicSample.lab Y : UniformDyadicSample I j → SampleClassTuple I j)) := by
   obtain ⟨ω⟩ := UniformDyadicSample.nonempty_of_isPushforward hj
   exact_mod_cast card_pos.2 ⟨_, mem_image_of_mem _ (mem_univ ω)⟩
 
@@ -78,22 +78,22 @@ theorem subringLeLogUniv (I I' : Finset BinaryIndex) (hd : Disjoint I I') :
     rw [unionEqAdd_2 hd hY hY', mul_add] at a₃
     linarith
 
-private theorem logUnivIdentity_2 : logUniv_2 (coordinatePartition I) I j = submoduleRatFunc I j := by
-  have inj : Function.Injective (UniformDyadicSample.lab (coordinatePartition I) : UniformDyadicSample I j → OnePointZModCondition I j) := by
+private theorem logUnivIdentity_2 : logUniv_2 (coordinatePartition I) I j = logSampleCard I j := by
+  have inj : Function.Injective (UniformDyadicSample.lab (coordinatePartition I) : UniformDyadicSample I j → SampleClassTuple I j) := by
     refine fun ω ω' e => Subtype.ext (funext fun i => funext fun n => ?_)
     have e' : (fun n : I => extendByZero I (ω.1 i) n) = fun n : I => extendByZero I (ω'.1 i) n :=
       UniformDyadicSample.labIff.1 e i
     simpa [extendByZero] using congrFun e' n
-  rw [logUniv_2, submoduleRatFunc, card_image_of_injective _ inj, card_univ]
+  rw [logUniv_2, logSampleCard, card_image_of_injective _ inj, card_univ]
 
-private theorem logUnivBound (hj : #I ≤ j) (Y : SamplePartition BinaryIndex) : logUniv_2 Y I j ≤ submoduleRatFunc I j :=
+private theorem logUnivBound (hj : #I ≤ j) (Y : SamplePartition BinaryIndex) : logUniv_2 Y I j ≤ logSampleCard I j :=
   Real.log_le_log (univImage_18 hj Y) (by exact_mod_cast card_image_le.trans_eq card_univ)
 
 private theorem cardStrictBound_11 (hj : #I ≤ j) : (0 : ℝ) < Fintype.card (UniformDyadicSample I j) := by
   have := UniformDyadicSample.nonempty_of_isPushforward hj
   exact_mod_cast Fintype.card_pos
 
-private theorem cardBound_89 : Fintype.card (UniformDyadicSample I j) ≤ Fintype.card (MatrixAckData I) ^ 2 ^ j := by
+private theorem cardBound_89 : Fintype.card (UniformDyadicSample I j) ≤ Fintype.card (SymbolAssignment I) ^ 2 ^ j := by
   have := Fintype.card_le_of_injective (fun ω : UniformDyadicSample I j => ω.1) Subtype.val_injective
   rwa [Fintype.card_fun, Fintype.card_fin] at this
 
@@ -119,7 +119,7 @@ private theorem addLeCard_11 (hd : Disjoint I I') :
   rw [← Real.log_le_log_iff (mul_pos (cardStrictBound_11 hI) (cardStrictBound_11 hI')) (by positivity),
     Real.log_mul (cardStrictBound_11 hI).ne' (cardStrictBound_11 hI').ne',
     Real.log_mul (by positivity) hW.ne', Real.log_pow, Real.log_pow]
-  unfold submoduleRatFunc at key hle
+  unfold logSampleCard at key hle
   linarith
 
 open Classical in
@@ -136,7 +136,7 @@ theorem equivLtCard (h : I ⊆ J) (h' : I' ⊆ J) (hd : Disjoint I I') (hJImpl :
           Set.Icc lo hi := by
   obtain rfl : J = I ∪ I' := Subset.antisymm hJImpl (union_subset h h')
   obtain ⟨c, hc⟩ := addLeCard_11 hd
-  set D := Fintype.card (MatrixAckData I) * Fintype.card (MatrixAckData I')
+  set D := Fintype.card (SymbolAssignment I) * Fintype.card (SymbolAssignment I')
   refine ⟨c + D + 5, fun j hj => ?_⟩
   have hDisjointIdentity : #(I ∪ I') ≤ j := by omega
   have hI := (card_le_card subset_union_left).trans hDisjointIdentity

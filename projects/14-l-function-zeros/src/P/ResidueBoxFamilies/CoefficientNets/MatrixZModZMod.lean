@@ -160,14 +160,14 @@ theorem matrixZModZMod {w : ZeroFreeHalfPlane.PairMemDomUpperData} {κ m k N Q q
   have H1 : Le (fun (a : CoeffEvalCondition 𝓔 N) (p : (matrixInProof_2 κ m → ZMod Q) × (matrixInProof_2 κ k → ZMod q')) => zMod_15 (N₁ := Q) a p.1)
       ξ (famMatrix_4 y₁ y₂) δ₁ :=
     FamilyOperations.actInProof_6 (FamilyOperations.actGt h₁ (FamilyOperations.toFunInvFunMap_2 (Φ := matrixInProof_2 κ k → ZMod q')))
-      (FamilyOperations.comapSubmodule Prod.snd (FamilyOperations.toFunInvFunMap (Φ := matrixInProof_2 κ m → ZMod Q)) y₂)
+      (FamilyOperations.comap Prod.snd (FamilyOperations.toFunInvFunMap (Φ := matrixInProof_2 κ m → ZMod Q)) y₂)
   have H2 : Le (fun (a : CoeffEvalCondition 𝓔 N) (p : (matrixInProof_2 κ m → ZMod Q) × (matrixInProof_2 κ k → ZMod q')) =>
       matrixZMod_8 (k := k) 𝓔 N a p.2) ξ (famMatrix_4 y₁ y₂) δ₂ := by
     obtain ⟨hb, hd⟩ := FamilyOperations.actInProof_6 (FamilyOperations.actGt h₂ (FamilyOperations.toFunInvFunMap (Φ := matrixInProof_2 κ m → ZMod Q)))
-      (FamilyOperations.comapSubmodule Prod.fst (FamilyOperations.toFunInvFunMap_2 (Φ := matrixInProof_2 κ k → ZMod q')) y₁)
+      (FamilyOperations.comap Prod.fst (FamilyOperations.toFunInvFunMap_2 (Φ := matrixInProof_2 κ k → ZMod q')) y₁)
     refine ⟨hb, fun A X hX => ?_⟩
-    have hY : (famMatrix_4 y₁ y₂).Y X = (FamilyOperations.add (FamilyOperations.comapSubmodule Prod.snd (FamilyOperations.toFunInvFunMap (Φ := matrixInProof_2 κ m → ZMod Q)) y₂)
-        (FamilyOperations.comapSubmodule Prod.fst (FamilyOperations.toFunInvFunMap_2 (Φ := matrixInProof_2 κ k → ZMod q')) y₁)).Y X :=
+    have hY : (famMatrix_4 y₁ y₂).Y X = (FamilyOperations.add (FamilyOperations.comap Prod.snd (FamilyOperations.toFunInvFunMap (Φ := matrixInProof_2 κ m → ZMod Q)) y₂)
+        (FamilyOperations.comap Prod.fst (FamilyOperations.toFunInvFunMap_2 (Φ := matrixInProof_2 κ k → ZMod q')) y₁)).Y X :=
       RadialMetricAction.boxMidIdentityEq _ _
     rw [hY]
     exact hd A X hX

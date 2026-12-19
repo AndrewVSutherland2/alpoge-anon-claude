@@ -44,10 +44,10 @@ theorem transfer : ∀ κ k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionData L
   have hRLePow : r ≤ ⌈E.Z ^ 5⌉₊ := by
     have h3 : E.Z ^ 3 ≤ E.Z ^ 5 := pow_le_pow_right₀ (by linarith) (by norm_num)
     exact_mod_cast (le_trans hr h3).trans (Nat.le_ceil _)
-  obtain ⟨Dt, matrixInProof_38, hMatrixHagree, hagreeImpl⟩ := argumentInProof_20 E monicInProof_35 r q naturalInProof_52 X D H hcard hr (fun i => (hSqImpl i).2.1) hdivImpl hX realInProof_52
-  rw [fieldRangeInProof_4 E hMonoIdentity_4 m r G s c naturalInProof_52 D Dt H matrixInProof_38 hcardInProof_17 hcardInProof_20 hdetImpl hRLePow hdivImpl realInProof_52 hMatrixHagree]
+  obtain ⟨Dt, argumentInProof_485, hMatrixHagree, hagreeImpl⟩ := argumentInProof_20 E monicInProof_35 r q naturalInProof_52 X D H hcard hr (fun i => (hSqImpl i).2.1) hdivImpl hX realInProof_52
+  rw [fieldRangeInProof_4 E hMonoIdentity_4 m r G s c naturalInProof_52 D Dt H argumentInProof_485 hcardInProof_17 hcardInProof_20 hdetImpl hRLePow hdivImpl realInProof_52 hMatrixHagree]
   have hComputableGtIdentity_3 : E.LocalResolutionDataCondition Dt := ArithmeticProofFramework.ResidueGeometry.IsUniformLocal.computableGt hMatrixHagree
-  have hMulEqLeMulOfOneLeRight_2 : E.LocalResolutionDataCondition (submoduleExpIdentity_7 E G r Dt matrixInProof_38) := SurjectiveEvalRingHomSurjectiveTheory.neZeroPowNeZero_3 E G r Dt matrixInProof_38 hRLePow hdivImpl hdetImpl hMatrixHagree
+  have hMulEqLeMulOfOneLeRight_2 : E.LocalResolutionDataCondition (submoduleExpIdentity_7 E G r Dt argumentInProof_485) := SurjectiveEvalRingHomSurjectiveTheory.neZeroPowNeZero_3 E G r Dt argumentInProof_485 hRLePow hdivImpl hdetImpl hMatrixHagree
   have hOneStrictBound_3 : (1 : ℝ) ≤ E.Z ^ κ := one_le_pow₀ (by linarith)
   have h1 : dist (E.S.polynomialIdentity (E.spanUniv (fun _ => s) q X)) (E.S.polynomialIdentity (E.spanUniv (fun _ => s) naturalInProof_52 Dt)) ≤
       (E.Z ^ (k + κ + 2))⁻¹ := by
@@ -63,26 +63,26 @@ theorem transfer : ∀ κ k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionData L
         = eventProbability (fun ω => E.finrankBound r (Dt i) ω ≠ E.finrankBound r (X i) ω) := ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory.propextSubmoduleEq (fun ω => ne_comm)
       _ ≤ E.sc.τ / (32 * E.Z ^ κ) := hp
       _ ≤ E.sc.τ / 8 := div_le_div_of_nonneg_left hτ (by norm_num) (by nlinarith)
-  have h2 : dist (E.S.polynomialIdentity (E.spanUniv c q' W)) (E.S.polynomialIdentity (E.spanUniv c (fun _ => E.top) (submoduleExpIdentity_7 E G r Dt matrixInProof_38))) ≤
+  have h2 : dist (E.S.polynomialIdentity (E.spanUniv c q' W)) (E.S.polynomialIdentity (E.spanUniv c (fun _ => E.top) (submoduleExpIdentity_7 E G r Dt argumentInProof_485))) ≤
       (E.Z ^ (k + κ + 2))⁻¹ := by
-    refine primeCondition_23 E hCoeffMemExpBound m r c q' (fun _ => E.top) W (submoduleExpIdentity_7 E G r Dt matrixInProof_38) hcard hFc hcardInProof_20 houseCoeff hcardHf
+    refine primeCondition_23 E hCoeffMemExpBound m r c q' (fun _ => E.top) W (submoduleExpIdentity_7 E G r Dt argumentInProof_485) hcard hFc hcardInProof_20 houseCoeff hcardHf
       (fun i => SurjectiveEvalRingHomSurjectiveTheory.topInProof_18 E (hcardInProof_13 i)) hW hMulEqLeMulOfOneLeRight_2 ?_
     intro i
-    rw [SurjectiveEvalRingHomSurjectiveTheory.finrankBoundIdentity_26 E G r Dt matrixInProof_38 hRLePow hdivImpl i]
+    rw [SurjectiveEvalRingHomSurjectiveTheory.finrankBoundIdentity_26 E G r Dt argumentInProof_485 hRLePow hdivImpl i]
     exact SurjectiveEvalRingHomSurjectiveTheory.finrankBoundBound_5 E κ G r X W Dt hcard hres hagreeImpl i
   have hn1 : radius (E.S.polynomialIdentity (E.spanUniv (fun _ => s) q X)) ≤ E.Z ^ (κ + 1) := hN E hMonoIdentity m (fun _ => s) q X hcard hFs hX
-  have hn2 : radius (E.S.polynomialIdentity (E.spanUniv c (fun _ => E.top) (submoduleExpIdentity_7 E G r Dt matrixInProof_38))) ≤ E.Z ^ (κ + 1) :=
-    hN E hMonoIdentity m c (fun _ => E.top) (submoduleExpIdentity_7 E G r Dt matrixInProof_38) hcard hcardInProof_20 hMulEqLeMulOfOneLeRight_2
+  have hn2 : radius (E.S.polynomialIdentity (E.spanUniv c (fun _ => E.top) (submoduleExpIdentity_7 E G r Dt argumentInProof_485))) ≤ E.Z ^ (κ + 1) :=
+    hN E hMonoIdentity m c (fun _ => E.top) (submoduleExpIdentity_7 E G r Dt argumentInProof_485) hcard hcardInProof_20 hMulEqLeMulOfOneLeRight_2
   have algebraMapInProof_147 := SurjectiveEvalRingHomSurjectiveTheory.matrixBound_153 (E.S.polynomialIdentity (E.spanUniv (fun _ => s) naturalInProof_52 Dt))
-    (E.S.polynomialIdentity (E.spanUniv (fun _ => s) q X)) (E.S.polynomialIdentity (E.spanUniv c (fun _ => E.top) (submoduleExpIdentity_7 E G r Dt matrixInProof_38)))
+    (E.S.polynomialIdentity (E.spanUniv (fun _ => s) q X)) (E.S.polynomialIdentity (E.spanUniv c (fun _ => E.top) (submoduleExpIdentity_7 E G r Dt argumentInProof_485)))
     (E.S.polynomialIdentity (E.spanUniv c q' W))
   rw [dist_comm] at h1
   rw [dist_comm] at h2
   have hd1Impl := dist_nonneg (x := E.S.polynomialIdentity (E.spanUniv (fun _ => s) naturalInProof_52 Dt)) (y := E.S.polynomialIdentity (E.spanUniv (fun _ => s) q X))
-  have hd2Impl := dist_nonneg (x := E.S.polynomialIdentity (E.spanUniv c (fun _ => E.top) (submoduleExpIdentity_7 E G r Dt matrixInProof_38)))
+  have hd2Impl := dist_nonneg (x := E.S.polynomialIdentity (E.spanUniv c (fun _ => E.top) (submoduleExpIdentity_7 E G r Dt argumentInProof_485)))
     (y := E.S.polynomialIdentity (E.spanUniv c q' W))
   have hPolynomialIdentityEqDistNonneg : 0 ≤ radius (E.S.polynomialIdentity (E.spanUniv (fun _ => s) q X)) := dist_nonneg
-  have hNonnegativeEqPowLtPowLeft : 0 ≤ radius (E.S.polynomialIdentity (E.spanUniv c (fun _ => E.top) (submoduleExpIdentity_7 E G r Dt matrixInProof_38))) := dist_nonneg
+  have hNonnegativeEqPowLtPowLeft : 0 ≤ radius (E.S.polynomialIdentity (E.spanUniv c (fun _ => E.top) (submoduleExpIdentity_7 E G r Dt argumentInProof_485))) := dist_nonneg
   have hkeyImpl : (E.Z ^ (k + κ + 2))⁻¹ * E.Z ^ (κ + 1) * 2 ≤ (E.Z ^ k)⁻¹ := by
     have hpowImpl : E.Z ^ (k + κ + 2) = E.Z ^ k * E.Z ^ (κ + 1) * E.Z := by ring
     rw [hpowImpl]

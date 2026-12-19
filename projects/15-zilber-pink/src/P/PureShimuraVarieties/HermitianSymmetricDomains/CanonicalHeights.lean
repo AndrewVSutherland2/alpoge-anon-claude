@@ -16,7 +16,7 @@ theorem arithmeticActionIdentity {n : ℕ} (γ δ : memPts n) (S : Set (MatrixMv
 theorem arithmeticActionEqEval {n : ℕ} (S : Set (MatrixMvPolynomialCondition n ℝ)) : arithmeticAction 1 '' S = S :=
   (Set.image_congr fun x _ => (congrArg (· *ᵥ x) idealIdentityEqOne).trans (one_mulVec x)).trans S.image_id'
 
-theorem canonicalHeights : F.CanonicalHeightsImpl := by
+theorem canonicalHeights : F.MemCongruenceSubgroupIff := by
   refine fun D M => ⟨fun γ => ⟨fun h => ?_, fun h => Subgroup.subset_closure h⟩, fun γ h => ⟨(rank_of_isUnit _
     ⟨⟨_, _, (idealIdentityIdentity γ).1, (idealIdentityIdentity γ).2⟩, rfl⟩).trans (Fintype.card_fin _), rfl, idealIdentityIdentity_3 h, fun y a => h.2.le ⟨y, a, ?_⟩⟩⟩
   · induction h using Subgroup.closure_induction with

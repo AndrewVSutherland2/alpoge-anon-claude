@@ -19,16 +19,16 @@ def Optimal (V W : Set A) : Prop := Subvariety X 𝓕 W ∧ W ⊆ V ∧
 def Atypical (S V W : Set A) : Prop :=
   ∃ T, subMembershipSubalgebra T ∧ T ⊆ S ∧ Maximal (fun Y => Subvariety X 𝓕 Y ∧ Y ⊆ V ∩ T) W ∧
     dim X 𝓕 V + dim X 𝓕 T < dim X 𝓕 W + dim X 𝓕 S
-def ClosedConditionCondition_2 : Prop := ∀ V, Subvariety X 𝓕 V → {W | Optimal X 𝓕 subMembershipSubalgebra V W}.Finite
+def OptFinite : Prop := ∀ V, Subvariety X 𝓕 V → {W | Optimal X 𝓕 subMembershipSubalgebra V W}.Finite
 def AtypFinite : Prop :=
   ∀ S V, subMembershipSubalgebra S → Subvariety X 𝓕 V → V ⊆ S → ∃ 𝒬 : Set (Set A), 𝒬.Finite ∧
     (∀ Q ∈ 𝒬, Atypical X 𝓕 subMembershipSubalgebra S V Q) ∧ ∀ W, Atypical X 𝓕 subMembershipSubalgebra S V W → ∃ Q ∈ 𝒬, W ⊆ Q
-def isGaloisLeFinrank (R : A → A → Prop) (D : Set A) : Set A := {q | ∃ p ∈ D, R p q}
+def hull (R : A → A → Prop) (D : Set A) : Set A := {q | ∃ p ∈ D, R p q}
 def ZilberPinkHolds (R : A → A → Prop) (N : ℕ) : Prop :=
-  ((∀ p ∈ X, Subvariety X 𝓕 (isGaloisLeFinrank R {p})) ∧ (∀ W, Closed X 𝓕 W → isGaloisLeFinrank R W = W) ∧
+  ((∀ p ∈ X, Subvariety X 𝓕 (hull R {p})) ∧ (∀ W, Closed X 𝓕 W → hull R W = W) ∧
     (∀ S, subMembershipSubalgebra S → Subvariety X 𝓕 S) ∧ IsGreatest (chains X 𝓕 X) N ∧
     ∀ W, Subvariety X 𝓕 W → ∃ S, IsLeast {S | subMembershipSubalgebra S ∧ W ⊆ S} S) ∧
-  ClosedConditionCondition_2 X 𝓕 subMembershipSubalgebra ∧ AtypFinite X 𝓕 subMembershipSubalgebra
+  OptFinite X 𝓕 subMembershipSubalgebra ∧ AtypFinite X 𝓕 subMembershipSubalgebra
 end
 
 end SubdomainZilberPink.ColIdentityBallData

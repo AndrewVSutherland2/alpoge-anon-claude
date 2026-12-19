@@ -92,7 +92,7 @@ variable (𝔟 : SaturatedFamily M) (f : ℕ) (s : OnePoint K)
 
 theorem matrixIdentity_801 (z : M.F) : 𝔟.submonoidEndSupportMonomial Λ 0 s z = 𝔟.isIntegralToSubring (toZeroMatrix s) z := by simp [SaturatedFamily.submonoidEndSupportMonomial, Frobenius.Q]
 
-theorem ackMembershipIdentity_5 (z : M.F) : 𝔟.submonoidEndSupportMonomial (Frobenius.ackMembership K) f s z = 𝔟.isIntegralToSubring (toZeroMatrix s) z := by simp [SaturatedFamily.submonoidEndSupportMonomial]
+theorem ackMembershipIdentity_5 (z : M.F) : 𝔟.submonoidEndSupportMonomial (Frobenius.identity K) f s z = 𝔟.isIntegralToSubring (toZeroMatrix s) z := by simp [SaturatedFamily.submonoidEndSupportMonomial]
 
 theorem valueEqZero_560 : 𝔟.submonoidEndSupportMonomial Λ f s 0 = 0 := by
   rw [SaturatedFamily.submonoidEndSupportMonomial, RadialMetricAction.valueEqZero_10, SaturatedFamily.isConstructibleMemAsIdeal (matrixNeZero_4 _), zero_div]
@@ -111,13 +111,13 @@ theorem subBound_38 {limInProof_3 : SaturatedFamily M} (h : limInProof_3 ≤ �
   refine div_le_div_of_nonneg_right (SaturatedFamily.subBound_11 (matrixNeZero_4 _) 𝔟 limInProof_3 h fun a => ?_) (starPosLt Λ f).le
   simpa only [L2Filtration.stepBoundInProof (Λ.starPos f).ne'] using hz _
 
-theorem negOneSmulNegNeZeroEq : 𝔟.fiber (onePointMatrix (toZeroMatrix s)) = 𝔟.fiber (homogeneousCoords s) := by
+theorem negOneSmulNegNeZeroEq : 𝔟.fiber (firstRowKernelVector (toZeroMatrix s)) = 𝔟.fiber (homogeneousCoords s) := by
   induction s using OnePoint.rec with
-  | infty => simpa [onePointMatrix, toZeroMatrix, homogeneousCoords] using SaturatedFamily.matrixMatrixIdentityEq (𝔟 := 𝔟) (c := -1) (homogeneousCoords OnePoint.infty) (by simp)
-  | coe a => simp [onePointMatrix, toZeroMatrix, homogeneousCoords]
+  | infty => simpa [firstRowKernelVector, toZeroMatrix, homogeneousCoords] using SaturatedFamily.matrixMatrixIdentityEq (𝔟 := 𝔟) (c := -1) (homogeneousCoords OnePoint.infty) (by simp)
+  | coe a => simp [firstRowKernelVector, toZeroMatrix, homogeneousCoords]
 
 theorem ackMembershipEqMatrix {z : M.F} {a : ℝ} (h₀ : z.step a = ⊤) (h₁ : ∀ b > a + 1, z.step b = ⊥) :
-    𝔟.submonoidEndSupportMonomial (Frobenius.ackMembership K) f s z = conePairing (L2Filtration.ofLatticeElement (𝔟.at (Frobenius.ackMembership K) f s)) z := by
+    𝔟.submonoidEndSupportMonomial (Frobenius.identity K) f s z = conePairing (L2Filtration.ofLatticeElement (𝔟.at (Frobenius.identity K) f s)) z := by
   rw [ackMembershipIdentity_5, SaturatedFamily.matrixIdentity_154 (matrixNeZero_4 s) 𝔟 h₀ h₁, negOneSmulNegNeZeroEq, SaturatedFamily.at, Frobenius.ackMembershipEqS]
 end Level
 
@@ -148,16 +148,16 @@ theorem monotoneGtAdd (h : GenCondition_4 s z c) (h' : GenCondition_4 s z' c') {
   exact le_of_tendsto_of_tendsto' ((h.tendstoGtAtTop_5 la).sub (h.tendstoGtAtTop_5 lb)) ((h'.tendstoGtAtTop_5 la).sub (h'.tendstoGtAtTop_5 lb))
     fun n => subBound_38 (𝔞 n) (f n) s (hle n) hz
 
-theorem matrixIdentity_59 {c : submonoidEnd_2 (Frobenius.ackMembership K) M → ℝ} (h : GenCondition_4 s z c) {a : ℝ} (h₀ : z.step a = ⊤)
-    (h₁ : ∀ b > a + 1, z.step b = ⊥) (x : submonoidEnd_2 (Frobenius.ackMembership K) M) : c x = conePairing (L2Filtration.ofLatticeElement (x.1 s)) z := by
+theorem matrixIdentity_59 {c : submonoidEnd_2 (Frobenius.identity K) M → ℝ} (h : GenCondition_4 s z c) {a : ℝ} (h₀ : z.step a = ⊤)
+    (h₁ : ∀ b > a + 1, z.step b = ⊥) (x : submonoidEnd_2 (Frobenius.identity K) M) : c x = conePairing (L2Filtration.ofLatticeElement (x.1 s)) z := by
   obtain ⟨f, 𝔞, ha, lim⟩ := evalEqGerm x
-  have evalBoundInProof : ∀ u v : submonoidEnd_2 (Frobenius.ackMembership K) M,
+  have evalBoundInProof : ∀ u v : submonoidEnd_2 (Frobenius.identity K) M,
       conePairing (L2Filtration.ofLatticeElement (u.1 s)) z - conePairing (L2Filtration.ofLatticeElement (v.1 s)) z ≤ radius z * √(rankDistance u v) := fun u v => by
     rw [matrixIdentity _ z, matrixIdentity _ z]
     refine (le_abs_self _).trans ((matrixLeDist_2 _ _ _).trans (mul_le_mul_of_nonneg_left ?_ (valueNonneg z)))
     rw [← Real.sqrt_sq dist_nonneg, L2Filtration.distIdentity_19]
     exact Real.sqrt_le_sqrt ((submonoidEnd_2.iffSubBoundMonotone u v _).1 le_rfl s)
-  have t : Tendsto (fun n => conePairing (L2Filtration.ofLatticeElement ((gen (Frobenius.ackMembership K) (f n) (𝔞 n) (ha n)).1 s)) z) atTop (𝓝 (c x)) :=
+  have t : Tendsto (fun n => conePairing (L2Filtration.ofLatticeElement ((gen (Frobenius.identity K) (f n) (𝔞 n) (ha n)).1 s)) z) atTop (𝓝 (c x)) :=
     (h.tendstoGtAtTop_5 lim).congr fun n => ackMembershipEqMatrix (𝔞 n) (f n) s h₀ h₁
   exact tendsto_nhds_unique t (tendstoGtAtTop_79 evalBoundInProof lim)
 end GenCondition_4

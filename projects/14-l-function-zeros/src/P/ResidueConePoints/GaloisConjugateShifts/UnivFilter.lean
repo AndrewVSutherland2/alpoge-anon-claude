@@ -11,7 +11,7 @@ noncomputable section
 
 namespace ArtinLSeries.GaloisConjugateShifts
 
-open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
+open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -36,7 +36,7 @@ theorem unfoldMatrixEq_4 {N n M : ℕ} (f : Fin N → ℤ → ℕ) (h η : ℝ) 
   unfold matrixOfApply MatrixInProof.of_applyInProof MatrixInProof.matrixInProof_42
   split_ifs <;> simp
 
-theorem hLtExp {N n M : ℕ} {f : Fin N → ℤ → ℕ} {β₀ h η : ℝ} (hIcoInclusion : ∀ t, ArtinLSeriesCondition_3 β₀ η n (f t))
+theorem hLtExp {N n M : ℕ} {f : Fin N → ℤ → ℕ} {β₀ h η : ℝ} (hIcoInclusion : ∀ t, BoundedWindowProfile β₀ η n (f t))
     (hh : 0 < h) (hη : 0 < η) (β : Fin N × Fin n × Fin M) {j : ℕ} {μ : ℝ} (hNeInProof : matrixOfApply f h η β j μ ≠ 0) :
     h < μ ∧ μ ≤ h * Real.exp β₀ := by
   by_cases hμ : 0 < μ
@@ -48,11 +48,11 @@ theorem hLtExp {N n M : ℕ} {f : Fin N → ℤ → ℕ} {β₀ h η : ℝ} (hIc
   have hf : f β.1 (⌈Real.log (μ / h) / η⌉ - 1) ≠ 0 := by omega
   obtain ⟨hK0, logInProof_169⟩ := (hIcoInclusion β.1).2 _ hf
   have hx0 : 0 < Real.log (μ / h) / η := Int.ceil_pos.1 (by omega)
-  have differentiableOnEqExp : Real.log (μ / h) = Real.log (μ / h) / η * η := by field_simp
+  have argumentInProof_397 : Real.log (μ / h) = Real.log (μ / h) / η * η := by field_simp
   have hOneStrictBound_6 : Real.log (μ / h) ≤ β₀ := by
     have h1 : (((⌈Real.log (μ / h) / η⌉ - 1 : ℤ) : ℝ) + 1) = (⌈Real.log (μ / h) / η⌉ : ℝ) := by push_cast; ring
     rw [h1] at logInProof_169
-    rw [differentiableOnEqExp]
+    rw [argumentInProof_397]
     exact le_trans (mul_le_mul_of_nonneg_right (Int.le_ceil _) hη.le) logInProof_169
   constructor
   · by_contra hle
@@ -108,11 +108,11 @@ section SignTypeValCondition
 
 variable {N k M : ℕ} (f : Fin N → ℤ → ℕ) {β₀ h η : ℝ}
 
-theorem sliceInProof_6 (hIcoInclusion : ∀ t, ArtinLSeriesCondition_3 β₀ η k (f t)) (hβ₀ : β₀ ≤ 1 / 100) (hh : 0 < h) (hη : 0 < η)
+theorem sliceInProof_6 (hIcoInclusion : ∀ t, BoundedWindowProfile β₀ η k (f t)) (hβ₀ : β₀ ≤ 1 / 100) (hh : 0 < h) (hη : 0 < η)
     {r : ℕ} (hr : r = 50 * k) (β : Fin N × Fin k × Fin M) (i : Fin (r + 1)) (hi : 4 * (i : ℕ) ≤ r)
     {D : ℕ} {Θ : ℝ} (hΘ : 0 < Θ) (hD : 0 < D) (α : ℕ) (hα : 22 * (k : ℝ) ≤ α * Θ / D)
     (hα' : (α + 1) * Θ / D ≤ 29 * (k : ℝ)) :
-    slice D Θ (artinLSeries_7 (n := k) f h η r h β i) α = matrixOfApply f h η β := by
+    slice D Θ (tiltedStepProfile (n := k) f h η r h β i) α = matrixOfApply f h η β := by
   funext j μ
   have hr' : (r : ℝ) = 50 * k := by exact_mod_cast hr
   have hi' : 4 * ((i : ℕ) : ℝ) ≤ r := by exact_mod_cast hi
@@ -120,13 +120,13 @@ theorem sliceInProof_6 (hIcoInclusion : ∀ t, ArtinLSeriesCondition_3 β₀ η 
   rcases finrankIdentityLowRange.unfoldMatrixEq_4 f h η β j μ with hb | hb
   · rw [hb]
     refine finrankIdentityLowRange.sliceEqZero hΘ hD (x := 22 * k) ?_ hα
-    simp only [artinLSeries_7, matrixZModToNNReal, hb, mul_zero, add_zero]
+    simp only [tiltedStepProfile, matrixZModToNNReal, hb, mul_zero, add_zero]
     exact (finrankIdentityLowRange.unfoldSumApply f h η β.1 j μ).trans (by linarith)
   · rw [hb]
     refine finrankIdentityLowRange.sliceEqOne hΘ hD (x := 29 * k) ?_ hα'
     obtain ⟨hμ1, coeffFinsupp_4⟩ := finrankIdentityLowRange.hLtExp hIcoInclusion hh hη β (by rw [hb]; exact one_ne_zero)
     obtain ⟨hc1, -⟩ := finrankIdentityLowRange.lamNonneg_4 hβ₀ hh hμ1 coeffFinsupp_4
-    simp only [artinLSeries_7, matrixZModToNNReal, hb, mul_one, NNReal.coe_add]
+    simp only [tiltedStepProfile, matrixZModToNNReal, hb, mul_one, NNReal.coe_add]
     have hρ : 25 / 2 * (k : ℝ) ≤ ArtinLSeries.ProjectiveLineCones.matrixZMod r i := by
       unfold ArtinLSeries.ProjectiveLineCones.matrixZMod
       linarith
@@ -138,10 +138,10 @@ theorem sliceInProof_6 (hIcoInclusion : ∀ t, ArtinLSeriesCondition_3 β₀ η 
     have hc : (0 : ℝ) ≤ (matrixOfApply_2 (n := k) f h η β.1 j μ : ℝ) := NNReal.coe_nonneg _
     linarith
 
-theorem sliceInProof_8 (hIcoInclusion : ∀ t, ArtinLSeriesCondition_3 β₀ η k (f t)) (hβ₀ : β₀ ≤ 1 / 100) (hh : 0 < h) (hη : 0 < η)
+theorem sliceInProof_8 (hIcoInclusion : ∀ t, BoundedWindowProfile β₀ η k (f t)) (hβ₀ : β₀ ≤ 1 / 100) (hh : 0 < h) (hη : 0 < η)
     {r : ℕ} (hr : r = 50 * k) (β : Fin N × Fin k × Fin M) (i : Fin (r + 1)) (hi : 4 * (i : ℕ) ≤ r)
     {D : ℕ} {Θ : ℝ} (hΘ : 0 < Θ) (hD : 0 < D) (α : ℕ) (hα : 22 * (k : ℝ) ≤ α * Θ / D) :
-    slice D Θ (artinLSeries_7 (n := k) f h η r h β (Fin.rev i)) α = 0 := by
+    slice D Θ (tiltedStepProfile (n := k) f h η r h β (Fin.rev i)) α = 0 := by
   funext j μ
   simp only [Pi.zero_apply]
   have hr' : (r : ℝ) = 50 * k := by exact_mod_cast hr
@@ -150,11 +150,11 @@ theorem sliceInProof_8 (hIcoInclusion : ∀ t, ArtinLSeriesCondition_3 β₀ η 
   have hcc := finrankIdentityLowRange.unfoldSumApply (n := k) f h η β.1 j μ
   refine finrankIdentityLowRange.sliceEqZero hΘ hD (x := 22 * k) ?_ hα
   rcases finrankIdentityLowRange.unfoldMatrixEq_4 f h η β j μ with hb | hb
-  · simp only [artinLSeries_7, matrixZModToNNReal, hb, mul_zero, add_zero]
+  · simp only [tiltedStepProfile, matrixZModToNNReal, hb, mul_zero, add_zero]
     linarith
   · obtain ⟨hμ1, coeffFinsupp_4⟩ := finrankIdentityLowRange.hLtExp hIcoInclusion hh hη β (by rw [hb]; exact one_ne_zero)
     obtain ⟨hc1, -⟩ := finrankIdentityLowRange.lamNonneg_4 hβ₀ hh hμ1 coeffFinsupp_4
-    simp only [artinLSeries_7, matrixZModToNNReal, hb, mul_one, NNReal.coe_add]
+    simp only [tiltedStepProfile, matrixZModToNNReal, hb, mul_one, NNReal.coe_add]
     have hir : (i : ℕ) ≤ r := Nat.lt_succ_iff.mp i.2
     have hAevalIdentity_8 : (((Fin.rev i : Fin (r + 1)) : ℕ) : ℝ) = r - i := by
       rw [Fin.val_rev, show r + 1 - ((i : ℕ) + 1) = r - (i : ℕ) by omega, Nat.cast_sub hir]

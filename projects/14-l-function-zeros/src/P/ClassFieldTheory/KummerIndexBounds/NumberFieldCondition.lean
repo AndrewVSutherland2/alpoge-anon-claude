@@ -1,7 +1,7 @@
 import Mathlib
 import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 section Primes
 
@@ -41,4 +41,4 @@ end
 
 end Line
 
-end DeductionImpl
+end ClassFieldTheory

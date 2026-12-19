@@ -38,13 +38,13 @@ def FlipClosedCondition (D i : ℕ) (p : AddMonoidAlgebraData) (x x' w s q C : �
       ∀ b, wt (fun r : J × Bool => y ((r.1, .inl (r.2, b)), .inl (.inl true))) ≤ 2 * traceLePow_2 y b) ∧
     (∃ ρ : J × Bool × Bool → F, ∀ z y, IsOpenIsConnectedCondition (Sum.elim (Sum.elim c z) y) * PrImpl y ≠ 0 →
       ∀ r : J × Bool × Bool, y ((r.1, .inl r.2), .inl (.inl false)) = ρ r) ∧
-    ∀ α : J × inlInProof_16 x → F, CutOutInWeightImpl (fun r : J × addSubgroupInProof x' w => decide (c (r.1, .inl false) = 1))
+    ∀ α : J × inlInProof_16 x → F, SplitRankLeTwoPow (fun r : J × addSubgroupInProof x' w => decide (c (r.1, .inl false) = 1))
       (wt (fun j => c (j, .inl true)) * (x' * w / 2 + 2 * w) + N * w / q - wt α * w / 4 +
         (x + 1) * w * wt fun r : J × Bool × Bool => α (r.1, .inl r.2))
       fun z => ∑ y, adjoinEqTop (∀ j, y (j, .inl (.inl true)) = α j) *
         (IsOpenIsConnectedCondition (Sum.elim (Sum.elim c z) y) * PrImpl y)
 
-private def mapDomainInProof_4 (R : Type) : HeightTransferImpl.submoduleInProof_25 (Bool ⊕ R) ≃ (Bool × Bool) ⊕ HeightTransferImpl.submoduleInProof_25 R where
+private def mapDomainInProof_4 (R : Type) : MatchingTransfer.submoduleInProof_25 (Bool ⊕ R) ≃ (Bool × Bool) ⊕ MatchingTransfer.submoduleInProof_25 R where
   toFun
     | .inl b => .inr (.inl b)
     | .inr (s, none) => .inr (.inr (s, none))
@@ -59,7 +59,7 @@ private def mapDomainInProof_4 (R : Type) : HeightTransferImpl.submoduleInProof_
 
 private lemma heightTransfer_5 {submoduleSubmonoidEnd : Type} [Fintype submoduleSubmonoidEnd] {x k τ C w : ℕ} (h1 : card submoduleSubmonoidEnd ≤ τ)
     (h2 : 2 * k ≤ τ) (h3 : 100 * (x + 1) ≤ C) (h4 : C + 99 * τ ≤ w) :
-    Nonempty (HeightTransferImpl.MatrixSubmoduleSrcData submoduleSubmonoidEnd (Fin (2 * x + 1)) (Fin (4 * x + 6)) (Fin (τ + C)) k (τ + 1) (k + 1)
+    Nonempty (MatchingTransfer.MatrixSubmoduleSrcData submoduleSubmonoidEnd (Fin (2 * x + 1)) (Fin (4 * x + 6)) (Fin (τ + C)) k (τ + 1) (k + 1)
       w) := by
   have e {α β : Type} [Fintype α] [Fintype β] (h : card α ≤ card β) : α ↪ β :=
     (Function.Embedding.nonempty_of_card_le h).some
@@ -70,11 +70,11 @@ private lemma heightTransfer_5 {submoduleSubmonoidEnd : Type} [Fintype submodule
 private lemma cardBound_144 {L : Type} [Fintype L] {x k τ a C w s : ℕ} (hL : card L ≤ x * w)
     (h2 : 2 * k ≤ τ) (a1 : 1 ≤ a) (hC : C = 10 ^ 5 * (x + 1) * a) (w1Impl : C + 99 * τ ≤ w) :
     card (inlInProof_16 x × ((Bool ⊕ Fin (τ + C)) ⊕ Fin w)) +
-      50 * a * (k + 1 + card (HeightTransferImpl.submoduleInProof_23 (τ + 1 + 1) L) + 1) +
-      1000 * (s + card (HeightTransferImpl.submoduleInProof_25 (Bool ⊕ Fin (2 * x + 1)) ×
-        HeightTransferImpl.BtImpl (Bool ⊕ Fin (2 * x + 1)) (τ + 1 + 1) w) +
-        card (HeightTransferImpl.submoduleInProof_66 (Bool ⊕ Fin (2 * x + 1)) k w L) + 1) ≤ C * (s + w) ∧
-    card (HeightTransferImpl.submoduleInProof_66 (Bool ⊕ Fin (2 * x + 1)) k w L) + 4 * s ≤ C * (s + w) := by
+      50 * a * (k + 1 + card (MatchingTransfer.submoduleInProof_23 (τ + 1 + 1) L) + 1) +
+      1000 * (s + card (MatchingTransfer.submoduleInProof_25 (Bool ⊕ Fin (2 * x + 1)) ×
+        MatchingTransfer.BtImpl (Bool ⊕ Fin (2 * x + 1)) (τ + 1 + 1) w) +
+        card (MatchingTransfer.submoduleInProof_66 (Bool ⊕ Fin (2 * x + 1)) k w L) + 1) ≤ C * (s + w) ∧
+    card (MatchingTransfer.submoduleInProof_66 (Bool ⊕ Fin (2 * x + 1)) k w L) + 4 * s ≤ C * (s + w) := by
   have hValuationEqMax : 10 ^ 5 * (x + 1) ≤ C := by rw [hC]; exact Nat.le_mul_of_pos_right _ a1
   simp only [Fintype.card_prod, Fintype.card_sum, Fintype.card_bool, Fintype.card_fin,
     Fintype.card_option]
@@ -103,9 +103,9 @@ theorem transfer (x q : ℕ) (hq : 0 < q) :
     ∃ C, ∀ (V : Val) (D i : ℕ) (p : AddMonoidAlgebraData) (x' w s : ℕ), x' ≤ x →
     AddSubgroupSubmoduleCondition D i p x x' w s → FlipClosedCondition D i p x x' w s q C := by
   obtain ⟨C, hC⟩ : ∃ C,
-      C = 10 ^ 5 * (x + 1) * 2 ^ HeightTransferImpl.heightTransfer (2 * (q * (x + 3)) * (q * (x + 3))) := ⟨_, rfl⟩
+      C = 10 ^ 5 * (x + 1) * 2 ^ MatchingTransfer.heightTransfer (2 * (q * (x + 3)) * (q * (x + 3))) := ⟨_, rfl⟩
   refine ⟨C, fun V D i p x' w s hx ⟨A, hA1, hA2, hA3, frameInProof_4, hMap_10⟩ J submoduleSubmonoidEnd _ _ N k τ hJImpl hN hK hk hw => ?_⟩
-  have a1 : 1 ≤ 2 ^ HeightTransferImpl.heightTransfer (2 * (q * (x + 3)) * (q * (x + 3))) := Nat.one_le_two_pow
+  have a1 : 1 ≤ 2 ^ MatchingTransfer.heightTransfer (2 * (q * (x + 3)) * (q * (x + 3))) := Nat.one_le_two_pow
   have hcomapImpl : 100 * (x + 1) ≤ C := by rw [hC]; nlinarith
   have w1Impl : C + 99 * τ ≤ w := by nlinarith [Nat.mul_le_mul_right τ (show 99 ≤ C by omega)]
   obtain ⟨E⟩ := heightTransfer_5 (x := x) hK hk hcomapImpl w1Impl
@@ -120,19 +120,19 @@ theorem transfer (x q : ℕ) (hq : 0 < q) :
   have hn : card J < 2 ^ (k + 1) := hk'.trans_lt (Nat.pow_lt_pow_right one_lt_two k.lt_succ_self)
   have eL : (card (addSubgroupInProof x' w) : ℝ) = x' * w := by simp [addSubgroupInProof]
   have hL : card (addSubgroupInProof x' w) ≤ x * w := by simpa [addSubgroupInProof] using Nat.mul_le_mul_right w hx
-  have hH : HeightTransferImpl.SubmoduleMaskElimMaskData D i p ((x + 1) * w : ℝ) A := ⟨fun b a θ y h => (hA3 b a θ y h).1,
+  have hH : MatchingTransfer.SubmoduleMaskElimMaskData D i p ((x + 1) * w : ℝ) A := ⟨fun b a θ y h => (hA3 b a θ y h).1,
     fun b a θ y h => (hA3 b a θ y h).2, frameInProof_4, fun a => (hMap_10 a).mono (by rw [eL]; linarith)⟩
   obtain ⟨hs1, hs2Impl⟩ := cardBound_144 (s := s) hL hk a1 hC w1Impl
-  refine ⟨E.IsOpenIsConnectedCondition g' _ A, (HeightTransferImpl.submoduleCard_11 E g' _ hA1 hk' hn).mono
+  refine ⟨E.IsOpenIsConnectedCondition g' _ A, (MatchingTransfer.submoduleCard_11 E g' _ hA1 hk' hn).mono
     ((Nat.mul_le_mul hJImpl hs1).trans_eq (by ring)) fun _ => rfl, fun z => ?_, fun c hc => ?_⟩
-  · exact (HeightTransferImpl.addLeCard_8 E g' _ hA2 z).imp_right fun h =>
+  · exact (MatchingTransfer.addLeCard_8 E g' _ hA2 z).imp_right fun h =>
       h.trans (pow_le_pow_right₀ one_le_two ((Nat.mul_le_mul hJImpl hs2Impl).trans_eq (by ring)))
-  obtain ⟨μ, hμ⟩ := HeightTransferImpl.existsGrind hc
-  refine ⟨(HeightTransferImpl.elimIdentity_34 E g' _ hk' hn hH hμ).mono (by omega) (Nat.mul_le_mul hJImpl hL),
-    HeightTransferImpl.inlLeEncardBound E g' _ hk' hn hH hμ, HeightTransferImpl.elimNeInl E g' _ hk' hn hH hμ, fun α => ?_⟩
-  refine (HeightTransferImpl.cutOutInWeightGtInl_2 E g' _ hk' hn hH hμ (by positivity) α).mono ?_
+  obtain ⟨μ, hμ⟩ := MatchingTransfer.existsGrind hc
+  refine ⟨(MatchingTransfer.elimIdentity_34 E g' _ hk' hn hH hμ).mono (by omega) (Nat.mul_le_mul hJImpl hL),
+    MatchingTransfer.inlLeEncardBound E g' _ hk' hn hH hμ, MatchingTransfer.elimNeInl E g' _ hk' hn hH hμ, fun α => ?_⟩
+  refine (MatchingTransfer.cutOutInWeightGtInl_2 E g' _ hk' hn hH hμ (by positivity) α).mono ?_
   have := addBound_20 (w := w) hq hx
-    (hμ.comapIdentityLeInl E.e₄ E.e₅ (HeightTransferImpl.finrankIdentity_2 g' (2 * (q * (x + 3)) * (q * (x + 3))) c (k + 1)))
+    (hμ.comapIdentityLeInl E.e₄ E.e₅ (MatchingTransfer.finrankIdentity_2 g' (2 * (q * (x + 3)) * (q * (x + 3))) c (k + 1)))
     ((hμ.mvPolynomialLeFinrank (g := g') hg').trans hJImpl)
   rw [eL]; linarith
 

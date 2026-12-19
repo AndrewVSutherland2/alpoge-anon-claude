@@ -161,7 +161,7 @@ theorem logLeFinrank {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] [Fini
   choose p hp hp' using fun j => (h1 j).2
   have : CompleteSpace X := FiniteDimensional.complete ℝ X
   have : CompleteSpace V := FiniteDimensional.complete ℝ V
-  obtain ⟨U, extInProof, hU2Impl⟩ := Z.finite_toSet.t2_separation
+  obtain ⟨U, extInProof, argumentInProof_197⟩ := Z.finite_toSet.t2_separation
   have h2 : ∀ z ∈ Z, F '' U z ∈ 𝓝 (0 : V) := fun z hz => by
     have h3 := (hd.contDiffAt.hasStrictFDerivAt one_ne_zero (x := z)).map_nhds_eq_of_surj
       (LinearMap.range_eq_top.2 (hZImpl z hz).2.2.2)
@@ -180,7 +180,7 @@ theorem logLeFinrank {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] [Fini
     simp
   · by_contra hNeInProof
     have h6Impl : y z = y z' := e.injective h
-    exact Set.disjoint_left.1 (hU2Impl hz hz' hNeInProof) (hy z hz) (h6Impl ▸ hy z' hz')
+    exact Set.disjoint_left.1 (argumentInProof_197 hz hz' hNeInProof) (hy z hz) (h6Impl ▸ hy z' hz')
 
 end subgroupInProof_7
 

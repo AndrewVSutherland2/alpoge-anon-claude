@@ -152,9 +152,9 @@ theorem matrixFrameMem {κ : Type} [Fintype κ] {G m : ℕ} {D : Set (κ → ℂ
     exact ⟨by simpa using congrArg Matrix.toRows₁ e2, by simpa using congrArg Matrix.toRows₂ e2⟩
   obtain ⟨mvPolynomialInProof, -, hk0Impl⟩ := logHeightLeNum 0 h0
   have hMatrixIdentity_3 : Matrix.fromRows (Φ 0) 1 ⬝ₘ mvPolynomialInProof = frameInProof ⬝ₘ Matrix.fromRows 1 0 := by simpa using hk0Impl
-  obtain ⟨hMvPolynomialEqZero_2, hAevalEqZero_2⟩ := key w (Φ 0) mvPolynomialInProof 0 mvPowerSeriesConstantCoeff_4.symm hMatrixIdentity_3
+  obtain ⟨argumentInProof_415, hAevalEqZero_2⟩ := key w (Φ 0) mvPolynomialInProof 0 mvPowerSeriesConstantCoeff_4.symm hMatrixIdentity_3
   have hDetDistinct_17 : (P w).det ≠ 0 := by
-    have := congrArg Matrix.det hMvPolynomialEqZero_2
+    have := congrArg Matrix.det argumentInProof_415
     rw [Matrix.det_mul, Matrix.det_one] at this
     exact left_ne_zero_of_mul_eq_one this
   have hFa : ∀ i j, AnalyticOnNhd ℂ (fun u => F u i j) D := by
@@ -176,7 +176,7 @@ theorem matrixFrameMem {κ : Type} [Fintype κ] {G m : ℕ} {D : Set (κ → ℂ
   have hMulEqMatrix_3 : ∀ i j, AnalyticOnNhd ℂ (fun u => (P u)⁻¹ i j) B :=
     analyticOnNhdGt_10 P (fun i j => (hPa i j).mono hBD) hMatrixIdentity_12
   set subalgebraInProof_8 : (κ → ℂ) → Matrix (Fin G) (Fin G) ℂ := fun u => Q u * (P u)⁻¹ with monicInProof_33
-  have hPolynomialEqZero_2 : ∀ i j, AnalyticOnNhd ℂ (fun u => subalgebraInProof_8 u i j) B :=
+  have argumentInProof_417 : ∀ i j, AnalyticOnNhd ℂ (fun u => subalgebraInProof_8 u i j) B :=
     analyticOnNhdGtMul Q (fun u => (P u)⁻¹) (fun i j => (hQa i j).mono hBD) hMulEqMatrix_3
   set L : (Fin m → ℂ) →ₗ[ℂ] Matrix (Fin G) (Fin G) ℂ := Fintype.linearCombination ℂ Ξ with hDifferentiableOnStrictBound
   have hL : ∀ c, L c = ∑ i, c i • Ξ i := fun c => Fintype.linearCombination_apply ℂ Ξ c
@@ -207,7 +207,7 @@ theorem matrixFrameMem {κ : Type} [Fintype κ] {G m : ℕ} {D : Set (κ → ℂ
         map_add' := by intro x y; simp only [map_add, Matrix.sub_apply, Matrix.add_apply]; ring
         map_smul' := by intro c x; simp only [map_smul, Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul,
           RingHom.id_apply]; ring }
-    have han : AnalyticOnNhd ℂ (fun u => φ (subalgebraInProof_8 u)) B := analyticAtGt_3 subalgebraInProof_8 hPolynomialEqZero_2 φ
+    have han : AnalyticOnNhd ℂ (fun u => φ (subalgebraInProof_8 u)) B := analyticAtGt_3 subalgebraInProof_8 argumentInProof_417 φ
     have hzeroImpl : (fun u => φ (subalgebraInProof_8 u)) =ᶠ[𝓝 z0] 0 := by
       have h2 : ∀ᶠ u in 𝓝 z0, u ∈ B := Metric.isOpen_ball.mem_nhds hFromRows_2
       filter_upwards [hFromRows, h2] with u hu1 hu2
@@ -218,10 +218,10 @@ theorem matrixFrameMem {κ : Type} [Fintype κ] {G m : ℕ} {D : Set (κ → ℂ
   set cf : (κ → ℂ) → (Fin m → ℂ) := fun u => π (subalgebraInProof_8 u) with hcf
   have submoduleInProof_679 : subalgebraInProof_8 w = 0 := by
     simp only [monicInProof_33]
-    rw [Matrix.inv_eq_right_inv hMvPolynomialEqZero_2, hAevalEqZero_2]
+    rw [Matrix.inv_eq_right_inv argumentInProof_415, hAevalEqZero_2]
   have algebraMapInProof_149 : cf w = 0 := by simp only [hcf, submoduleInProof_679, map_zero]
   have hCoeffMemSubring : ContinuousAt subalgebraInProof_8 w :=
-    continuousAt_pi.2 fun i => continuousAt_pi.2 fun j => (hPolynomialEqZero_2 i j w (Metric.mem_ball_self hδ)).continuousAt
+    continuousAt_pi.2 fun i => continuousAt_pi.2 fun j => (argumentInProof_417 i j w (Metric.mem_ball_self hδ)).continuousAt
   have hcc : ContinuousAt cf w := (LinearMap.continuous_of_finiteDimensional π).continuousAt.comp hCoeffMemSubring
   have logHeightLeFinrank : ∀ᶠ u in 𝓝 w, cf u ∈ D' := hcc.preimage_mem_nhds (by rw [algebraMapInProof_149]; exact hD'.mem_nhds h0)
   filter_upwards [logHeightLeFinrank, Metric.isOpen_ball.mem_nhds (Metric.mem_ball_self hδ)] with u hu1 hu2

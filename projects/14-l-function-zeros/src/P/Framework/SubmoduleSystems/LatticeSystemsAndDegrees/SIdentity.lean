@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.SubmoduleSystems.MeasuredSystems.ComapSubmodule2
+public import P.Framework.SubmoduleSystems.MeasuredSystems.ActionCompHom
 
 @[expose] public section
 
@@ -42,9 +42,9 @@ theorem addIff_3 {A B : M.Sub ι} {x : ι → M.W} :
     x ∈ (A ⊔ B).1 ↔ ∃ y ∈ A.1, ∃ z ∈ B.1, y + z = x := by
   rw [Sub.subMatrixEq_2, Submodule.mem_sup]
 
-theorem comapSubmoduleIff_3 {t : Matrix κ ι R} {A : M.Sub ι} {B : M.Sub κ} :
+theorem comapIff_3 {t : Matrix κ ι R} {A : M.Sub ι} {B : M.Sub κ} :
     A.map t ≤ B ↔ A ≤ B.comap t :=
-  Sub.comapSubmoduleIff
+  Sub.comapIff
 
 theorem smulMemMapSmulEq {c : R} (hc : IsUnit c) (t : Matrix κ ι R) (A : M.Sub ι) :
     A.map (c • t) = A.map t := by
@@ -58,7 +58,7 @@ theorem smulMemMapSmulEq {c : R} (hc : IsUnit c) (t : Matrix κ ι R) (A : M.Sub
     refine ⟨((u⁻¹ : Rˣ) : R) • x, A.1.smul_mem _ hx, ?_⟩
     rw [actIdentity, map_smul, smul_smul, Units.mul_inv, one_smul]
 
-theorem comapSubmoduleIdentity_6 {c : R} (hc : IsUnit c) (t : Matrix κ ι R) (B : M.Sub κ) :
+theorem comapIdentity_6 {c : R} (hc : IsUnit c) (t : Matrix κ ι R) (B : M.Sub κ) :
     B.comap (c • t) = B.comap t := by
   obtain ⟨u, rfl⟩ := hc
   ext x

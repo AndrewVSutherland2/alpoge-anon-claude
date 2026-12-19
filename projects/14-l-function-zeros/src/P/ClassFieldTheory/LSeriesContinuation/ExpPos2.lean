@@ -7,7 +7,7 @@ import P.ClassFieldTheory.LSeriesContinuation.OneLeCexp
 import P.ClassFieldTheory.LSeriesContinuation.LogSpaceLeR
 import P.ClassFieldTheory.LSeriesContinuation.PolyIdentity
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace LSeriesContinuation
 
@@ -259,4 +259,4 @@ theorem expPos_7 (S : FractionalIdeal (𝓞 K)⁰ K) (hS : S ≠ 0) (w : K → �
 
 end LSeriesContinuation
 
-end DeductionImpl
+end ClassFieldTheory

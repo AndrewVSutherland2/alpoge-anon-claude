@@ -34,7 +34,7 @@ theorem chartImpl (evalEqPow : CMFieldPropertiesCentreSmoothCurve_2) {E A : Type
   let B := Γ(𝒳, U)
   let S := 𝒳.presheaf.stalk (unitGt : 𝒳)
   let subsemiringMvPolynomial := (Spec (.of A)).presheaf.stalk (specInProof_18 : Spec (.of A))
-  let RelativeInequalityAt := Γ(Spec (.of A), ⊤)
+  let argumentInProof_155 := Γ(Spec (.of A), ⊤)
   letI : Algebra R B := (f.appLE V U h).hom.toAlgebra
   letI : Algebra B S := (𝒳.presheaf.germ U y hy).hom.toAlgebra
   letI : Algebra R subsemiringMvPolynomial := ((Spec (.of A)).presheaf.germ V (f y) hfy).hom.toAlgebra
@@ -53,19 +53,19 @@ theorem chartImpl (evalEqPow : CMFieldPropertiesCentreSmoothCurve_2) {E A : Type
     IsLocalization.isLocalization_of_algEquiv (nonZeroDivisors S) (AlgEquiv.ofRingEquiv (f := e) (fun _ => rfl))
   letI : Algebra subsemiringMvPolynomial C.field := ((algebraMap S C.field).comp (algebraMap subsemiringMvPolynomial S)).toAlgebra
   have : IsScalarTower subsemiringMvPolynomial S C.field := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  letI : Algebra A RelativeInequalityAt := (Scheme.ΓSpecIso (.of A)).inv.hom.toAlgebra
-  letI : Algebra RelativeInequalityAt subsemiringMvPolynomial := ((Spec (.of A)).presheaf.germ ⊤ (f y) trivial).hom.toAlgebra
-  letI : Algebra A subsemiringMvPolynomial := ((algebraMap RelativeInequalityAt subsemiringMvPolynomial).comp (algebraMap A RelativeInequalityAt)).toAlgebra
-  have : IsScalarTower A RelativeInequalityAt subsemiringMvPolynomial := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  have : Algebra.FormallyUnramified A RelativeInequalityAt := Algebra.FormallyUnramified.of_surjective (Algebra.ofId A RelativeInequalityAt)
+  letI : Algebra A argumentInProof_155 := (Scheme.ΓSpecIso (.of A)).inv.hom.toAlgebra
+  letI : Algebra argumentInProof_155 subsemiringMvPolynomial := ((Spec (.of A)).presheaf.germ ⊤ (f y) trivial).hom.toAlgebra
+  letI : Algebra A subsemiringMvPolynomial := ((algebraMap argumentInProof_155 subsemiringMvPolynomial).comp (algebraMap A argumentInProof_155)).toAlgebra
+  have : IsScalarTower A argumentInProof_155 subsemiringMvPolynomial := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  have : Algebra.FormallyUnramified A argumentInProof_155 := Algebra.FormallyUnramified.of_surjective (Algebra.ofId A argumentInProof_155)
     (fun x => ⟨(Scheme.ΓSpecIso (.of A)).hom x, by
       change (Scheme.ΓSpecIso (.of A)).inv.hom ((Scheme.ΓSpecIso (.of A)).hom.hom x) = x
       simp⟩)
   have : IsLocalization.AtPrime subsemiringMvPolynomial ((isAffineOpen_top (Spec (.of A))).primeIdealOf ⟨f y, trivial⟩).asIdeal :=
     (isAffineOpen_top (Spec (.of A))).isLocalization_stalk ⟨f y, trivial⟩
-  have : Algebra.FormallyEtale RelativeInequalityAt subsemiringMvPolynomial := Algebra.FormallyEtale.of_isLocalization
+  have : Algebra.FormallyEtale argumentInProof_155 subsemiringMvPolynomial := Algebra.FormallyEtale.of_isLocalization
     ((isAffineOpen_top (Spec (.of A))).primeIdealOf ⟨f y, trivial⟩).asIdeal.primeCompl
-  have : Algebra.FormallyUnramified A subsemiringMvPolynomial := Algebra.FormallyUnramified.comp A RelativeInequalityAt subsemiringMvPolynomial
+  have : Algebra.FormallyUnramified A subsemiringMvPolynomial := Algebra.FormallyUnramified.comp A argumentInProof_155 subsemiringMvPolynomial
   have : IsScalarTower A subsemiringMvPolynomial C.field := IsScalarTower.of_algebraMap_eq (fun a => by
     rw [← he a]
     change e _ = e (algebraMap (𝒳.presheaf.stalk y) 𝒳.functionField ((f.stalkMap y).hom

@@ -17,7 +17,7 @@ variable {T : subgroupInProof} (m : T.AlgebraicNumbersMatrixIntermediate) (R : �
 def inlEqPow (x : T.X) : m.κ → ℂ := fun i => T.ev x (m.z i)
 def submoduleAddSubmonoid (f : T.R) : Prop := ∃ P : MvPolynomial m.κ AlgebraicNumbersImpl, matrixInProof_9 R P ∧ f = aeval m.z P
 def SubringMonoCondition (f : T.R) : Prop := ∃ Q : Polynomial T.R, Q.Monic ∧ Q.natDegree ≤ R ∧ (∀ i, submoduleAddSubmonoid m R (Q.coeff i)) ∧ Q.eval f = 0
-def modelInProof_2 : Prop := ContainsSpecialLinearImpl R ∧ Fintype.card m.κ ≤ R ∧ m.e ≤ R ∧ T.n ≤ R ∧ T.k ≤ R ∧ ElimCardValuationSubringCondition R (· ∈ Set.range (inlEqPow m))
+def modelInProof_2 : Prop := IsLarge R ∧ Fintype.card m.κ ≤ R ∧ m.e ≤ R ∧ T.n ≤ R ∧ T.k ≤ R ∧ ElimCardValuationSubringCondition R (· ∈ Set.range (inlEqPow m))
 def ModelElimCondition : Prop := modelInProof_2 m R ∧ ∀ I, submoduleAddSubmonoid m R (m.J I)
 def elimInProof_4 (x : T.X) : Prop := MvPolynomialMatrixCondition ℂ R (inlEqPow m x)
 def subgroupInProof_8 (m' : T.AlgebraicNumbersMatrixIntermediate) (g : T.G) : Prop := ∀ j, SubringMonoCondition m R (T.ρ g⁻¹ (m'.z j))
@@ -29,7 +29,7 @@ def CharZeroCondition_7 (P : ∀ T : subgroupInProof, T.AlgebraicNumbersMatrixIn
 def SubalgebraEndCondition_5 (P : ∀ T : subgroupInProof, T.AlgebraicNumbersMatrixIntermediate → ℕ → Prop) : Prop := ∀ T m R, ModelElimCondition m R → P T m R
 
 def SubringMatrixCondition_5 : Prop := K.subringInProof_3 ℂ fun α β _ _ R => ∀ (a : α) (b : β) (c : ℂ), SubmoduleMatrixCondition ℂ R a b → SubmoduleMatrixCondition ℂ R (a, b) c → SubmoduleMatrixCondition ℂ (F R) a c
-def CardConditionCardCondition : Prop := ∀ (σ μ ν : Type) [Fintype σ] [Fintype ν] R (A : Matrix μ ν (MvPolynomial σ AlgebraicNumbersImpl)), ContainsSpecialLinearImpl R → Fintype.card σ ≤ R →
+def CardConditionCardCondition : Prop := ∀ (σ μ ν : Type) [Fintype σ] [Fintype ν] R (A : Matrix μ ν (MvPolynomial σ AlgebraicNumbersImpl)), IsLarge R → Fintype.card σ ≤ R →
   Fintype.card ν ≤ R → (∀ i j, matrixInProof_9 R (A i j)) → Ab (F R) fun _ V => ∀ L, existsSingle_2 R ≤ L → ∀ x, (∀ i a, ((A *ᵥ x) i).coeff a ∈ V.comap (algebraMap AlgebraicNumbersImpl ℂ) ∧
     (((A *ᵥ x) i).coeff a).1 ∈ L) → ∃ y, A *ᵥ y = A *ᵥ x ∧ ∀ j a, ((y j).coeff a).1 ∈ V ∧ ((y j).coeff a).1 ∈ L
 def CardAlgebraicIndependentCondition : Prop := CharZeroCondition_7 fun T m R => (RingHom.ker (aeval m.z : MvPolynomial m.κ AlgebraicNumbersImpl →ₐ[AlgebraicNumbersImpl] T.R) = .span {P | matrixInProof_9 (F R) P ∧ aeval m.z P = 0}) ∧
@@ -86,7 +86,7 @@ def SubsemiringDepMatrixCondition_3 : Prop := ∀ R T D D' (o : SubgroupMatRange
   η * α = β * o.mat g → subgroupInProof_8 m (F R) m' g) ∧ ∀ y, D'.FiniteDimensionalStarCondition y → MvPolynomialMatrixCondition ℝ R y → ∃ x, algebraicIndependentEqZero α (o.pr x) = y ∧ elimInProof_4 m (F R) x
 def IsTranscendenceBasisSubringCondition (P : ∀ (D : Dt) (_ : ℕ) (T : subgroupInProof), SubgroupMatRangeMatData T D → T.AlgebraicNumbersMatrixIntermediate → ℕ → Prop) : Prop := ∀ D M T o m R, subalgebraInProof R o 1 (S.C D) M m → P D M T o m R
 def ValuationSubringOverCondition {D : Dt} {𝔱 : CoeffConstantZeroCondition D.n} (ρ : IntegralExpansions.SubmoduleMatrixCondition D 𝔱) (R : ℕ) : Prop := One D 𝔱 ∧ AdelicGaloisAction.SubmoduleSpanCondition 𝔱 R ∧ (∀ i, MvPolynomialMatrixCondition ℂ R (ρ.e i)) ∧ subalgebraInProof_3 R (isAlgebraicIff ρ.ω)
-def KerIsOfFinAddOrderRangeKerData (D : Dt) (c : MatrixMvPolynomialCondition D.n ℝ) (𝔱 : CoeffConstantZeroCondition D.n) (R : ℕ) : Prop := mvPowerSeries_3 D R ∧ matrixInProof_3.ContainsSpecialLinearImpl D c 𝔱 ∧ MvPolynomialMatrixCondition ℝ R c ∧ AdelicGaloisAction.SubmoduleSpanCondition 𝔱 R
+def KerIsOfFinAddOrderRangeKerData (D : Dt) (c : MatrixMvPolynomialCondition D.n ℝ) (𝔱 : CoeffConstantZeroCondition D.n) (R : ℕ) : Prop := mvPowerSeries_3 D R ∧ matrixInProof_3.IsAdaptedMaximalAbelian D c 𝔱 ∧ MvPolynomialMatrixCondition ℝ R c ∧ AdelicGaloisAction.SubmoduleSpanCondition 𝔱 R
 def SubalgebraTopCondition : Prop := IsTranscendenceBasisSubringCondition S fun D _ T o m R => ∀ D₁ M₁ T₁ (o₁ : SubgroupMatRangeMatData T₁ D₁) m₁ α (z : MatrixMvPolynomialCondition D.n ℝ), subalgebraInProof R o₁ 1 (S.C D₁) M₁ m₁ → subalgebraInProof_3 R α → MvPolynomialMatrixCondition ℝ R z →
   Top.KInProof D₁ D α z → submoduleInProof_31 D₁ D α z → ∃ (T' : subgroupInProof) (m' : T'.AlgebraicNumbersMatrixIntermediate) (e : Ext m₁ m') (L : matrixInProof_25 T T'), T'.EvalIsCompactCondition ∧ ModelElimCondition m' R ∧ Ls m' (F R) m L ∧
     (∀ y, o.pr (L.l y) = matrixInProof_4 α *ᵥ o₁.pr (e.x y) + z) ∧ ∀ j f, T'.matrixInProof_16 j f → D₁.OpensDifferentiableAtToMulData fun y => T'.ev (e.x.symm (o₁.sec y)) f
@@ -102,10 +102,10 @@ def ValuationSubringPrimeCondition_6 : Prop := ∀ D c 𝔱 R r (w : valuationSu
 def ValuationPrimesSubmoduleCondition : Prop := ∀ (D : Dt) M R, mvPowerSeries_3 D R → subringInProof M R → D.valuationPrimes ⊤ D.y₀ → ∀ i, ∃ (s : Finset (memPts D.n)) (c : memPts D.n → ℚ),
   (∀ γ ∈ s, γ ∈ D.subMembership M ∧ IsAlgebraicSubringCondition (F R) (c γ)) ∧ ad D.L ℚ (Pi.single i 1) = ∑ γ ∈ s, c γ • algebraMapIffMul γ
 open NumberField in
-def ContainsSpecialLinearElimCard_2 : Prop := ∀ R (L : dualNumber) [NumberField L] [IsTotallyComplex L] (m : ℕ), ContainsSpecialLinearImpl R → L ≤ existsSingle_2 R → 0 < m → m ≤ R → BsImpl (F R) fun p _ =>
+def ContainsSpecialLinearElimCard_2 : Prop := ∀ R (L : dualNumber) [NumberField L] [IsTotallyComplex L] (m : ℕ), IsLarge R → L ≤ existsSingle_2 R → 0 < m → m ≤ R → BsImpl (F R) fun p _ =>
   ∀ w : Ideal (𝓞 L), w.IsMaximal → (p : 𝓞 L) ∈ w → ∃ a, Ideal.span {a} = w ∧ (m : 𝓞 L) ∣ a - 1
 def TorsionPointsIsOfFinAddOrder : Prop := ∀ D c 𝔱 m R, KerIsOfFinAddOrderRangeKerData D c 𝔱 R → 0 < m → m ≤ R → BsImpl (F R) fun _ v => ∀ h, Cc 𝔱 h → ∃ δ, DimFinrankCondition v 𝔱 m h δ
-def ContainsSpecialLinearExistsSingle : Prop := ∀ R, ContainsSpecialLinearImpl R → (Bp (F R) fun p v => (∀ a ∈ existsSingle_2 R, v.V.valuation a < 1 → a / p ∈ v.V) ∧
+def ContainsSpecialLinearExistsSingle : Prop := ∀ R, IsLarge R → (Bp (F R) fun p v => (∀ a ∈ existsSingle_2 R, v.V.valuation a < 1 → a / p ∈ v.V) ∧
   ∀ σ, IsAlgebraicCoeffCondition v.V 1 σ ∨ (InjInjectivePadicValNatData (existsSingle_2 R) v.V p ∧ IsAlgebraicCoeffCondition v.V p σ) → ∀ a ∈ existsSingle_2 R, σ a = a) ∧ ∃ (r : ℕ) (w : valuationSubringInProof r), r.Prime ∧ R < r ∧ r ≤ F R ∧ InjInjectivePadicValNatData (existsSingle_2 R) w.V r
 def SubringExistsSingleCondition : Prop := ∀ (D : Dt) c M R, mvPowerSeries_3 D R → subringInProof M R → D.FiniteDimensionalStarCondition c → MvPolynomialMatrixCondition ℝ R c → ∀ σ : ℂ ≃+* ℂ, (∀ a ∈ existsSingle_2 (F R), σ a = a) →
   σ ((S.C D).ζ 3) = (S.C D).ζ 3 ∧ (∃ u, (S.C D).SrcTgtCoreConditionToRData σ c c u) ∧ ∀ u, (S.C D).SrcTgtCoreConditionToRData σ c c u → expSym M (u M) 1
@@ -118,7 +118,7 @@ def ValuationConditionLieCondition : Prop := ∀ D c 𝔱 m R, KerIsOfFinAddOrde
   BsImpl (F R) fun r _ => BsImpl (F (R + r)) fun _ v => ∃ δ, SubMembershipCoprimeRedUData v (S.C D) r (3 * m) c 𝔱 δ
 open matrixInProof_3 in
 def CharZeroCardCondition (Z : ∀ {D : Dt} {C : D.BaseBaseIsAlgebraicYData} {s : DepTauCardDepData} {K N}, ℕ → Set (DomIsDomainIsUnitSubringData C s K N) → Prop) : Prop := ∀ D c 𝔱 m R, KerIsOfFinAddOrderRangeKerData D c 𝔱 R → 0 < m → m ≤ R →
-  ∃ (s : DepTauCardDepData) (l : ℕ) (H : PureShimura.SubgroupZModCondition.SingleSubmoduleSpanCoprimeData s.N l) (μ : Fin l → ℤ) (r N₀ : ℕ) (K : dualNumber) (𝒢 : Set (DomIsDomainIsUnitSubringData (S.C D) s K N₀)), MulSemiringActionCarrier.SubalgebraStdCondition_2 s H μ ∧ MatrixDerivationCondition s.L (F R) ∧
+  ∃ (s : DepTauCardDepData) (l : ℕ) (H : PureShimura.SubgroupZModCondition.SingleSubmoduleSpanCoprimeData s.N l) (μ : Fin l → ℤ) (r N₀ : ℕ) (K : dualNumber) (𝒢 : Set (DomIsDomainIsUnitSubringData (S.C D) s K N₀)), MulSemiringActionCarrier.SubalgebraStdCondition_2 s H μ ∧ Small s.L (F R) ∧
     r.Prime ∧ ¬ r ∣ 3 * m ∧ 0 < N₀ ∧ 3 * m * r ∣ N₀ ∧ N₀ ≤ F R ∧ K ≤ existsSingle_2 (F R) ∧ Z (F R) 𝒢 ∧ placeMax (S.C D) s 𝒢 ∧
     ∀ (p : ℕ) [Fact p.Prime], F R < p → ∀ v : valuationSubringInProof p, (∀ M ∈ ActValidCondition D.n p, ValuationSubringIdealCondition v (S.C D) M 0) ∧ (InjInjectivePadicValNatData K v.V p →
       ∃ δ, SubMembershipCoprimeRedUData v (S.C D) r (3 * m) c 𝔱 δ ∧ (PosLinMonLinData v → ∃ 𝒜 Φ, IntermediateFieldPhiIsDomainXData v (S.C D) s H 𝒜 Φ 𝒢 r (3 * m) c 𝔱 δ))

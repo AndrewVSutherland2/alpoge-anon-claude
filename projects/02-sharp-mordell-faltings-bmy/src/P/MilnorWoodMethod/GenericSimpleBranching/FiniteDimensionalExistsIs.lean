@@ -7,7 +7,7 @@ open Set Filter Topology Metric Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PointedCurveAlgebra
-open GenusImpl
+open PointedCurveNormalForms
 
 private def subsetAdjoin {g : ℕ} (C : MvPolynomialPolynomialConstBallData ℂ g) (j : ℕ) : C.ring := ⟨C.f j, Algebra.subset_adjoin ⟨j, rfl⟩⟩
 
@@ -20,12 +20,12 @@ private theorem rankIdentity_8 {A : Type} [CommRing A] [Algebra ℂ A] {x x' : A
   rw [hkerImpl, (LinearMap.quotKerEquivOfSurjective _ (LinearMap.surjective hNeInProof)).rank_eq]
   simp
 
-private theorem xEqY_14 (cl : CardInjectiveSupportMonomialPrimes) (existsCastSubmatrix : IsAdmissibleSubalgebraCondition) {g k : ℕ} {C : MvPolynomialPolynomialConstBallData ℂ g} (hC : C.IsAdmissibleImpl)
+private theorem xEqY_14 (cl : CardInjectiveSupportMonomialPrimes) (argumentInProof_466 : IsAdmissibleSubalgebraCondition) {g k : ℕ} {C : MvPolynomialPolynomialConstBallData ℂ g} (hC : C.IsAdmissibleImpl)
     (hk : 2 * g + 2 ≤ k) {x x' : C.ring →ₐ[ℂ] ℂ} (h : ∀ j : Fin k, x (subsetAdjoin C j) = x' (subsetAdjoin C j)) :
     x = x' := by
   by_contra hNeInProof
   refine hNeInProof (AlgHom.ext fun y => ?_)
-  obtain ⟨y', hy', a, e⟩ := polynomialIdentity_28 cl existsCastSubmatrix hC _ (rankIdentity_8 hNeInProof) (k := k) (by omega)
+  obtain ⟨y', hy', a, e⟩ := polynomialIdentity_28 cl argumentInProof_466 hC _ (rankIdentity_8 hNeInProof) (k := k) (by omega)
     (by omega) y
   have e' : y = y' + ∑ j, a j • subsetAdjoin C j := Subtype.ext (by
     simpa only [Subalgebra.coe_add, AddSubmonoidClass.coe_finsetSum, smulDefSubalgebraEq, subsetAdjoin] using e)
@@ -40,9 +40,9 @@ private theorem mvPolynomialEqSubsetAdjoin {g k : ℕ} {C : MvPolynomialPolynomi
       ∑ j : Fin k, (x (subsetAdjoin C j) - x' (subsetAdjoin C j)) * a j := by
   simp only [mvPolynomialInProof_376, map_add, map_sum, map_mul, MvPolynomial.eval_C, MvPolynomial.eval_X]
 
-private theorem mvPolynomialNeZero_35 (cl : CardInjectiveSupportMonomialPrimes) (existsCastSubmatrix : IsAdmissibleSubalgebraCondition) {g k : ℕ} {C : MvPolynomialPolynomialConstBallData ℂ g} (hC : C.IsAdmissibleImpl)
+private theorem mvPolynomialNeZero_35 (cl : CardInjectiveSupportMonomialPrimes) (argumentInProof_466 : IsAdmissibleSubalgebraCondition) {g k : ℕ} {C : MvPolynomialPolynomialConstBallData ℂ g} (hC : C.IsAdmissibleImpl)
     (hk : 2 * g + 2 ≤ k) {x x' : C.ring →ₐ[ℂ] ℂ} (h : x ≠ x') : mvPolynomialInProof_376 C k x x' ≠ 0 := fun e =>
-  h (xEqY_14 cl existsCastSubmatrix hC hk fun j => by
+  h (xEqY_14 cl argumentInProof_466 hC hk fun j => by
     have h0 := mvPolynomialEqSubsetAdjoin x x' (0 : Fin k → ℂ)
     have h1 := mvPolynomialEqSubsetAdjoin x x' (Pi.single j 1 : Fin k → ℂ)
     rw [e, map_zero] at h0 h1
@@ -51,10 +51,10 @@ private theorem mvPolynomialNeZero_35 (cl : CardInjectiveSupportMonomialPrimes) 
 
 theorem finiteDimensionalExistsIs : ArithmeticCondition_109 := by
   classical
-  intro cl existsCastSubmatrix fl dl g k C B hC hB hk
-  have hfin := hBBGt existsCastSubmatrix fl dl (existsCastSubmatrix.1 g C hC) hB
+  intro cl argumentInProof_466 fl dl g k C B hC hB hk
+  have hfin := hBBGt argumentInProof_466 fl dl (argumentInProof_466.1 g C hC) hB
   refine ⟨∏ p ∈ hfin.toFinset.offDiag, mvPolynomialInProof_376 C k p.1 p.2, Finset.prod_ne_zero_iff.2 fun p hp =>
-    mvPolynomialNeZero_35 cl existsCastSubmatrix hC hk (Finset.mem_offDiag.1 hp).2.2, fun a φ hQ hφ x hx x' hx' e => ?_⟩
+    mvPolynomialNeZero_35 cl argumentInProof_466 hC hk (Finset.mem_offDiag.1 hp).2.2, fun a φ hQ hφ x hx x' hx' e => ?_⟩
   by_contra hNeInProof
   rw [map_prod] at hQ
   refine Finset.prod_ne_zero_iff.1 hQ (x, x')

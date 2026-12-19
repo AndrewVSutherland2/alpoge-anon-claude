@@ -74,14 +74,14 @@ theorem lamSubmodule_2 : idealMvPolynomial_2 (P.lamSubmodule k) (P.l + 1) := by
   unfold PowBoundAddBoundLamSqLeData.lamSubmodule PowBoundAddBoundLamSqLeData.cardSubmodule
   exact cardInProof_63.lamInProof_2 ((Nat.le_mul_of_pos_left _ (Nat.two_pow_pos _)).trans (Nat.le_add_left ..))
 theorem mvPolynomialLamSubmodule_2 : mvPolynomialInProof_6 (logLeNatAbs (P.lamSubmodule k)) (3 * g.ν) := h.mvPolynomialLamSubmodule.logLeNatAbs (h.small (by topSetoid h))
-theorem mvPolynomialInProof_454 : mvPolynomialInProof_6 (P.logHeightLeFinrank_2 k false) (P.T₂ + P.l₂ + g.A₁ + (P.l + 1) + g.ζ + 12 * g.ν) := by
+theorem mvPolynomialInProof_454 : mvPolynomialInProof_6 (P.stageTwoSideCost k false) (P.T₂ + P.l₂ + g.A₁ + (P.l + 1) + g.ζ + 12 * g.ν) := by
   have := h.mvPolynomialInProof_585; have := h.mvPolynomialInProof_640; have := h.mvPolynomialCard_4; have := h.mvPolynomialCardSubmodule
-  simp only [PowBoundAddBoundLamSqLeData.logHeightLeFinrank_2, PowBoundAddBoundLamSqLeData.linearIndependentInProof, Bool.cond_false]
+  simp only [PowBoundAddBoundLamSqLeData.stageTwoSideCost, PowBoundAddBoundLamSqLeData.linearIndependentInProof, Bool.cond_false]
   choiceInProof_2 h
   submoduleMembership_14 h
-theorem mvPolynomialInProof_553 : mvPolynomialInProof_6 (P.logHeightLeFinrank_2 k true) (P.T₂ + P.l₂ + g.A₁ + (P.l + 1) + g.A₂ + P.I₂ + g.ζ + 12 * g.ν) := by
+theorem mvPolynomialInProof_553 : mvPolynomialInProof_6 (P.stageTwoSideCost k true) (P.T₂ + P.l₂ + g.A₁ + (P.l + 1) + g.A₂ + P.I₂ + g.ζ + 12 * g.ν) := by
   have := h.mvPolynomialInProof_585; have := h.mvPolynomialInProof_640; have := h.mvPolynomialCard_4; have := h.mvPolynomialCardSubmodule
-  simp only [PowBoundAddBoundLamSqLeData.logHeightLeFinrank_2, PowBoundAddBoundLamSqLeData.linearIndependentInProof, Bool.cond_true]
+  simp only [PowBoundAddBoundLamSqLeData.stageTwoSideCost, PowBoundAddBoundLamSqLeData.linearIndependentInProof, Bool.cond_true]
   choiceInProof_2 h
   submoduleMembership_14 h
 theorem mvPolynomialInProof_301 : mvPolynomialInProof_6 P.submoduleMvPolynomial (g.w₀ + 2 * g.A₁ + 2 * (P.l + 1) + P.I₂ + 2 * g.ζ + 1) := by

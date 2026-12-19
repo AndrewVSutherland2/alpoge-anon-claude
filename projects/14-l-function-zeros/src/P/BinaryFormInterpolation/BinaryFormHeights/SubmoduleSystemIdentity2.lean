@@ -22,9 +22,9 @@ theorem submoduleSystemIdentity_10 (E : h.SupportMonomialDataMatrixExtData k) (h
   have inlInr : 0 < e + ∑ v, s v := by omega
   have hc := NatDegreeMulLeIsGaloisTheory.coeffNeZero_5 E h₀ (s := s)
   apply le_antisymm
-  · rw [← NatDegreeMulLeIsGaloisTheory.submoduleSystemEqSum_2 E h₀ hW n he, SubmoduleSystem.Sub.hIdentity, SubmoduleSystem.Sub.comapSubmoduleIff, SubmoduleSystem.Sub.iffIffConst]
+  · rw [← NatDegreeMulLeIsGaloisTheory.submoduleSystemEqSum_2 E h₀ hW n he, SubmoduleSystem.Sub.hIdentity, SubmoduleSystem.Sub.comapIff, SubmoduleSystem.Sub.iffIffConst]
     intro z hz
-    rw [SubmoduleSystem.Sub.directSumSubmodulesIffInl] at hz
+    rw [SubmoduleSystem.Sub.directSumIffInl] at hz
     rw [SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, arithmeticActionIdentity, NatDegreeMulLeIsGaloisTheory.arithmeticActionIdentity_29, map_add, map_sum]
     refine Submodule.add_mem _ ?_ (Submodule.sum_mem _ fun p _ => ?_)
     · rw [NatDegreeMulLeIsGaloisTheory.arithmeticActionIdentity_42 inlInr, NatDegreeMulLeIsGaloisTheory.arithmeticActionEqCoeff _ he0 inlInr]
@@ -40,7 +40,7 @@ theorem submoduleSystemIdentity_10 (E : h.SupportMonomialDataMatrixExtData k) (h
       convert hm using 1
       funext u
       simp [NatDegreeMulLeIsGaloisTheory.coeffInProof]
-  · rw [SubmoduleSystem.Sub.comapSubmoduleIff, SubmoduleSystem.Sub.iffIffConst]
+  · rw [SubmoduleSystem.Sub.comapIff, SubmoduleSystem.Sub.iffIffConst]
     intro x hx
     rw [SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction]
     have h1 := hx

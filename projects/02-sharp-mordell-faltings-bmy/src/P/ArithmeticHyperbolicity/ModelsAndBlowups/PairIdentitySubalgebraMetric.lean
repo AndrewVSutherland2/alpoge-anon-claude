@@ -23,7 +23,7 @@ theorem pairIdentitySubalgebraMetric (hD : IsDomainFiniteTypeCondition_3) {k K �
     (hB : ∀ p ∈ Z.pts, ‖∑ a, c a * derivationInProof_2 (polynomialMvPolynomial_8 (F a)) p‖ ^ 2 ≤
       B * detIdentity fun j => derivationInProof_2 (polynomialMvPolynomial_8 (G j)) p)
     (O : ValuationSubring K) (hO : ∀ a : k, algebraMap k K a ∈ O) (a0 : ι)
-    (rEqZero : subalgebraMetric ξ t (F a0) ≠ 0)
+    (argumentInProof_438 : subalgebraMetric ξ t (F a0) ≠ 0)
     (hu : ∀ a, subalgebraMetric ξ t (F a) / subalgebraMetric ξ t (F a0) ∈ O)
     (hw : ∀ j, O.valuation (subalgebraMetric ξ t (G j) / subalgebraMetric ξ t (F a0)) < 1) : False := by
   classical
@@ -40,9 +40,9 @@ theorem pairIdentitySubalgebraMetric (hD : IsDomainFiniteTypeCondition_3) {k K �
     simp only [hboundInProof_2]
     split_ifs with h
     exacts [h, (O.mem_or_inv_mem _).resolve_left h]
-  set rangeEqTop : Set K := Set.range u ∪ Set.range w ∪ Set.range finiteIndexInProof ∪ {t'} with submoduleSpanInProof_54
-  set A : Subalgebra k K := Algebra.adjoin k rangeEqTop with hAEqAdd
-  have hgf : rangeEqTop.Finite :=
+  set argumentInProof_499 : Set K := Set.range u ∪ Set.range w ∪ Set.range finiteIndexInProof ∪ {t'} with submoduleSpanInProof_54
+  set A : Subalgebra k K := Algebra.adjoin k argumentInProof_499 with hAEqAdd
+  have hgf : argumentInProof_499.Finite :=
     (((Set.finite_range u).union (Set.finite_range w)).union (Set.finite_range finiteIndexInProof)).union
       (Set.finite_singleton t')
   have : Algebra.FiniteType k A := by
@@ -78,7 +78,7 @@ theorem pairIdentitySubalgebraMetric (hD : IsDomainFiniteTypeCondition_3) {k K �
   let q : Ideal A := (IsLocalRing.maximalIdeal O).comap ρ
   have : q.IsPrime := Ideal.comap_isPrime _ _
   let φ : ι → A ⧸ q := fun a => Ideal.Quotient.mk q ⟨u a, hMem_23 a⟩
-  have hu0 : (⟨u a0, hMem_23 a0⟩ : A) = 1 := Subtype.ext (show pairIdentity / pairIdentity = 1 from div_self rEqZero)
+  have hu0 : (⟨u a0, hMem_23 a0⟩ : A) = 1 := Subtype.ext (show pairIdentity / pairIdentity = 1 from div_self argumentInProof_438)
   have hφ : φ ≠ 0 := by
     intro h0
     have := congrFun h0 a0
@@ -109,7 +109,7 @@ theorem pairIdentitySubalgebraMetric (hD : IsDomainFiniteTypeCondition_3) {k K �
   set submoduleInProof_24 := isLocalizationMk ⟨pairIdentity, hPairIdentityEqInr_2⟩ with submodulePairIdentity
   have hPolynomialGtAlgebraMap : submoduleInProof_24 ≠ 0 := by
     intro h0
-    have h1 : (⟨pairIdentity, hPairIdentityEqInr_2⟩ * ⟨pairIdentity⁻¹, hPairIdentityEqInr⟩ : R) = 1 := Subtype.ext (mul_inv_cancel₀ rEqZero)
+    have h1 : (⟨pairIdentity, hPairIdentityEqInr_2⟩ * ⟨pairIdentity⁻¹, hPairIdentityEqInr⟩ : R) = 1 := Subtype.ext (mul_inv_cancel₀ argumentInProof_438)
     have := congrArg isLocalizationMk h1
     rw [map_mul, ← submodulePairIdentity, h0, zero_mul, map_one] at this
     exact zero_ne_one this
@@ -122,9 +122,9 @@ theorem pairIdentitySubalgebraMetric (hD : IsDomainFiniteTypeCondition_3) {k K �
     apply Subtype.ext
     simp [toRingHomPolynomialEq, hS]
   have hFa : ∀ a, derivationInProof_2 (polynomialMvPolynomial_8 (F a)) p = z' ⟨u a, hMem_23 a⟩ * submoduleInProof_24 := fun a =>
-    hvalImpl _ _ _ (by simp [hudef, div_mul_cancel₀ _ rEqZero])
+    hvalImpl _ _ _ (by simp [hudef, div_mul_cancel₀ _ argumentInProof_438])
   have hGj : ∀ j, derivationInProof_2 (polynomialMvPolynomial_8 (G j)) p = z' ⟨w j, hwA j⟩ * submoduleInProof_24 := fun j =>
-    hvalImpl _ _ _ (by simp [starInProof_8, div_mul_cancel₀ _ rEqZero])
+    hvalImpl _ _ _ (by simp [starInProof_8, div_mul_cancel₀ _ argumentInProof_438])
   have hbound := hB p hp
   simp only [hFa, hGj] at hbound
   have hsum : ∑ a, c a * (z' ⟨u a, hMem_23 a⟩ * submoduleInProof_24) = (∑ a, c a * z' ⟨u a, hMem_23 a⟩) * submoduleInProof_24 := by

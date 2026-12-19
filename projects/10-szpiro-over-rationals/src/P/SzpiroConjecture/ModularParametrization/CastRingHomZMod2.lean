@@ -17,9 +17,9 @@ private lemma algebraMapEqY_9 {y : K} (hy : y ^ p = y) :
   by_contra hNeInProof
   simp only [not_exists] at hNeInProof
   have hp : 1 < p := (Fact.out : p.Prime).one_lt
-  have rEqZero : (X ^ p - X : K[X]) ≠ 0 := FiniteField.X_pow_card_sub_X_ne_zero K hp
+  have argumentInProof_438 : (X ^ p - X : K[X]) ≠ 0 := FiniteField.X_pow_card_sub_X_ne_zero K hp
   have oneLeExpExp : ∀ z : K, z ^ p = z → z ∈ (X ^ p - X : K[X]).roots.toFinset := fun z hz => by
-    rw [Multiset.mem_toFinset, mem_roots rEqZero]
+    rw [Multiset.mem_toFinset, mem_roots argumentInProof_438]
     simp [hz]
   have hsub : insert y (Finset.univ.image (algebraMap (ZMod p) K)) ⊆
       (X ^ p - X : K[X]).roots.toFinset := by

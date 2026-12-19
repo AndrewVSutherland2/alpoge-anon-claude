@@ -6,7 +6,7 @@ import P.ClassFieldTheory.IdealLSeries.MvPolynomial
 import P.ClassFieldTheory.IdealLSeries.CoeffEqOne
 import P.ClassFieldTheory.IdealLSeries.IffDeduction
 
-namespace DeductionImpl.InfinitePlaceIsMaximalTheory
+namespace ClassFieldTheory.InfinitePlaceIsMaximalTheory
 
 open NumberField NumberField.InfinitePlace Complex
 
@@ -82,4 +82,4 @@ theorem idealAlgebraMap (hr : NumberFieldIsGaloisCondition) (hhk : NumberFieldDi
 
 end
 
-end DeductionImpl.InfinitePlaceIsMaximalTheory
+end ClassFieldTheory.InfinitePlaceIsMaximalTheory

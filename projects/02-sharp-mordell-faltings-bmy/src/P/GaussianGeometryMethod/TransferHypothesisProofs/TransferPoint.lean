@@ -66,7 +66,7 @@ theorem topIff_6 {A : SubmoduleMaskElimMaskData} {𝒜 σ B : Type} [Finite σ] 
   refine ⟨fun h => ?_, topBot_4 P hsep c⟩
   simpa [topEqW hsep c w] using topBot_4 P hsep (-c) h
 
-theorem submoduleToEquiv {𝒜 : Type} {Z : 𝒜 → submoduleInProof_16} {φ ψ : (𝒜 → ℤ) → 𝒜 → ℤ} {g : subgroupEquiv} {π : ℝ}
+theorem submoduleToEquiv {𝒜 : Type} {Z : 𝒜 → submoduleInProof_16} {φ ψ : (𝒜 → ℤ) → 𝒜 → ℤ} {g : mixedRenamingGroup} {π : ℝ}
     (hoff : subalgebraMvPolynomial (submoduleInProof_21 g Z) (eNNRealIdentity φ Z) π) (hψ : ∀ v, ψ (φ v) = v) : subalgebraMvPolynomial (submoduleInProof_21 g⁻¹ Z) (eNNRealIdentity ψ Z) π := by
   let e : MixedSampleSpace ≃ᵐ MixedSampleSpace :=
     { toEquiv := g.1, measurable_toFun := measurableSubmodule g, measurable_invFun := measurableSubmodule g⁻¹ }
@@ -106,9 +106,9 @@ end ArithmeticCondition_7
 
 open ArithmeticCondition_7 in
 theorem transferPoint : HeightTransferDepConditionCondition_3 := by
-  intro algebraMapGt transfer point move levelInProof submoduleConditionFilter A n K hN 𝒜 σ _ _ _ _ Z w
+  intro argumentInProof_449 transfer point move levelInProof submoduleConditionFilter A n K hN 𝒜 σ _ _ _ _ Z w
   have hL := submoduleConditionFilter K hN
-  have hM := algebraMapGt K.S
+  have hM := argumentInProof_449 K.S
   have hπ : 0 < K.π := hN.arithmeticOrder.1
   have hByIdentity_2 : K.S.lamBinEntropy_2 ≤ K.μ := by
     have hQ : (1 : ℝ) ≤ (K.Q : ℝ) ^ 20 :=

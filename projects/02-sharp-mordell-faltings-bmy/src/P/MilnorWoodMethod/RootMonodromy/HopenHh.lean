@@ -23,14 +23,14 @@ private lemma isCoveringMapRestrictPreimageEq
     (hsep : ∀ x, ((β x).1.F (β x).2).Separable) (φ ψ : A → ℂ) (hφ : Continuous φ) (hψ : Continuous ψ)
     (subtypeMkInProof : ∀ x, ((β x).1.F (β x).2).IsRoot (φ x)) (subtypeMkInProof_2 : ∀ x, ((β x).1.F (β x).2).IsRoot (ψ x))
     (x₀ : A) (h₀ : φ x₀ = ψ x₀) : φ = ψ := by
-  have evalEqFderiv := hcov.isCoveringMap_restrictPreimage
+  have argumentInProof_463 := hcov.isCoveringMap_restrictPreimage
   let G₁ : A → (fun z : {z : (ComputableIrreducibleCondition k d × ℂ) × ℂ // (z.1.1.F z.1.2).IsRoot z.2} => z.1.1) ⁻¹'
       {w | (w.1.F w.2).Separable} := fun x => ⟨⟨(β x, φ x), subtypeMkInProof x⟩, hsep x⟩
   let G₂ : A → (fun z : {z : (ComputableIrreducibleCondition k d × ℂ) × ℂ // (z.1.1.F z.1.2).IsRoot z.2} => z.1.1) ⁻¹'
       {w | (w.1.F w.2).Separable} := fun x => ⟨⟨(β x, ψ x), subtypeMkInProof_2 x⟩, hsep x⟩
   have hG₁ : Continuous G₁ := ((hβ.prodMk hφ).subtype_mk _).subtype_mk _
   have hG₂ : Continuous G₂ := ((hβ.prodMk hψ).subtype_mk _).subtype_mk _
-  have hG : G₁ = G₂ := evalEqFderiv.eq_of_comp_eq hG₁ hG₂ (funext fun x => rfl) x₀ (by simp [G₁, G₂, h₀])
+  have hG : G₁ = G₂ := argumentInProof_463.eq_of_comp_eq hG₁ hG₂ (funext fun x => rfl) x₀ (by simp [G₁, G₂, h₀])
   funext x
   exact congrArg (fun z => z.1.1.2) (congrFun hG x)
 
@@ -41,22 +41,22 @@ private lemma continuousIdentity_13
     (hsep : ∀ x, ((β x).1.F (β x).2).Separable) (f : A → ℂ) (hf : Continuous f)
     (hr : ∀ a, ((β (0, a)).1.F (β (0, a)).2).IsRoot (f a)) :
     ∃ G : I × A → ℂ, Continuous G ∧ (∀ x, ((β x).1.F (β x).2).IsRoot (G x)) ∧ ∀ a, G (0, a) = f a := by
-  have evalEqFderiv := hcov.isCoveringMap_restrictPreimage
+  have argumentInProof_463 := hcov.isCoveringMap_restrictPreimage
   let H : C(I × A, {w : ComputableIrreducibleCondition k d × ℂ | (w.1.F w.2).Separable}) := ⟨fun x => ⟨β x, hsep x⟩, hβ.subtype_mk _⟩
   let F₀ : C(A, (fun z : {z : (ComputableIrreducibleCondition k d × ℂ) × ℂ // (z.1.1.F z.1.2).IsRoot z.2} => z.1.1) ⁻¹'
       {w | (w.1.F w.2).Separable}) :=
     ⟨fun a => ⟨⟨(β (0, a), f a), hr a⟩, hsep _⟩,
       (((hβ.comp (continuous_const.prodMk continuous_id)).prodMk hf).subtype_mk _).subtype_mk _⟩
-  let L := evalEqFderiv.liftHomotopy H F₀ (fun a => rfl)
+  let L := argumentInProof_463.liftHomotopy H F₀ (fun a => rfl)
   refine ⟨fun x => (L x).1.1.2, continuous_snd.comp (continuous_subtype_val.comp
     (continuous_subtype_val.comp L.continuous)), fun x => ?_, fun a => ?_⟩
   · have hx : (L x).1.1.1 = β x :=
-      congrArg Subtype.val (congrFun (evalEqFderiv.liftHomotopy_lifts H F₀ (fun a => rfl)) x)
+      congrArg Subtype.val (congrFun (argumentInProof_463.liftHomotopy_lifts H F₀ (fun a => rfl)) x)
     have r := (L x).1.2
     rw [hx] at r
     exact r
   · show (L (0, a)).1.1.2 = f a
-    rw [evalEqFderiv.liftHomotopy_zero H F₀ (fun a => rfl) a]
+    rw [argumentInProof_463.liftHomotopy_zero H F₀ (fun a => rfl) a]
     rfl
 
 private lemma crossIccEq

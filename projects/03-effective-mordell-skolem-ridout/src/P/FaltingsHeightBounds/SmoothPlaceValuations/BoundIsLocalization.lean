@@ -13,7 +13,7 @@ open NumberField Neron Module
 
 public theorem boundIsLocalization : ArithmeticAbelianHeightsCondition_19 := by
   intro K₀ hB hG hD hU K _ A m 𝒩 hm h H
-  obtain ⟨F, _, _, ψ, hψ, evalEqFderiv, bound⟩ := hB K A m hm
+  obtain ⟨F, _, _, ψ, hψ, argumentInProof_463, bound⟩ := hB K A m hm
   have : IsLocalization (⊥ : Submonoid (𝓞 K)) (𝓞 K) := IsLocalization.self bot_le
   have loc := neronSmoothSmooth K (𝓞 K) ⊥ A 𝒩
   obtain ⟨B, -⟩ := MatrixPrimesCondition.kaehlerDifferentialIdentity _ m.isTranscendenceBasis.1
@@ -24,8 +24,8 @@ public theorem boundIsLocalization : ArithmeticAbelianHeightsCondition_19 := by
       rw [e]
       exact placeSubalgebraHaveIFree K _ _ O _ (by rw [finrank_eq_card_basis B, Fintype.card_fin]) hO fun O' hO' le =>
         hc O' hO' fun r => le (hR r)
-  have ne := hG K _ F _ ψ hψ _ m evalEqFderiv
-  refine ⟨hU _ K _ m _ H (K₀.dualInProof_18 K _ F _ ψ hψ _ m evalEqFderiv) ne sub, fun st => ?_⟩
+  have ne := hG K _ F _ ψ hψ _ m argumentInProof_463
+  refine ⟨hU _ K _ m _ H (K₀.dualInProof_18 K _ F _ ψ hψ _ m argumentInProof_463) ne sub, fun st => ?_⟩
   let 𝔞 : Submodule (𝓞 K) K :=
     { carrier := 𝒩.multipliersInProof (m.algebraMapCoeff K A.functionField)
       zero_mem' := fun z => by rw [map_zero, zero_smul]; exact NumberFieldTopFormModelCondition_2.regularOn_3 _

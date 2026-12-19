@@ -23,7 +23,7 @@ def subringMembershipBMembership (s : Sc) : ℝ := subringMembership s + 2 / bMe
 def mvPolynomialInProof_4 (s : Sc) : ℝ := sumIffAeval s ^ (2 * a + 2)
 def inlEqOne (s : Sc) : ℝ := erImpl s ((4 * a + 4) * (n + 1) + 1)
 def rankLeMinpoly (s : Sc) : ℝ := inlEqOne n a s * s.lam / sumIffAeval s
-abbrev size (s : Sc) (i : ℕ) : ℕ := s.logHeightLeFinrank_2 n 10 (3 * n + 51 - i)
+abbrev size (s : Sc) (i : ℕ) : ℕ := s.powAddTwo n 10 (3 * n + 51 - i)
 structure NatAbsMinCondition (s : Sc) : Prop where
   order : 1 ≤ n
   accuracy : 1 ≤ a
@@ -48,7 +48,7 @@ def EqvMvPolynomialCondition (k j : ℕ) : Prop := ∃ y : ∀ p, PrimePowerFilt
     DistSubmoduleCondition (mvPolynomialInProof_4 a s ^ k * √(sumIffAeval s * inlEqOne n a s) * s.lam) (y p)
             (fun E => s.lamIdentity • logHeightLeFinrank_3 (T.high p) (j - k) j E) ∧
     ∀ E, IsUniformLocal E → radius (polynomialIff (y p E)) ≤ 2 * (mvPolynomialInProof_4 a s ^ k * inlEqOne n a s * s.lam)) ∧
-  ∀ V, MatrixPosCardBitsData s n 10 V → (∀ ω, |(V ω : ℝ)| ≤ s.logHeightLeFinrank_2 n 10 (2 * n + 50 - k)) →
+  ∀ V, MatrixPosCardBitsData s n 10 V → (∀ ω, |(V ω : ℝ)| ≤ s.powAddTwo n 10 (2 * n + 50 - k)) →
     ∃ u, IsRat d u (6 * mvPolynomialInProof_4 a s ^ k * s.lam * sumIffAeval s ^ 2) (3 * mvPolynomialInProof_4 a s ^ k * s.lam ^ 255) ∧
       Arithmetic.ScaleRegime.RedAlgebraMapMapAlgebraMapOnFunData 𝒮 (9 * mvPolynomialInProof_4 a s ^ k * inlEqOne n a s) (mvPolynomialInProof_4 a s ^ k * inlEqOne n a s * s.lam) u
           (fun p => (y p).up n) V
@@ -58,14 +58,14 @@ def SubringSubmoduleCondition : Prop := ∀ [subringInProof] {n a : ℕ} {s : Sc
     NatAbsMinCondition n a s →
   ∀ p : submoduleInProof_12 10 s.J, NumberFieldLogHeightCondition p.1 n s.lamIdentity (toNNRealSubmodule_3 (subringMembershipBMembership n a s) s.lamIdentity) (hiN (subringMembershipBMembership n a s) s.lamIdentity) (sumIffAeval s) s.J ∧
     ResidueGeometry.IsAdmissibleWindow p.1 (subringMembership s) s.lamIdentity ∧ ResidueGeometry.IsAdmissibleWindow p.1 (subringMembershipBMembership n a s) s.lamIdentity ∧ ((p.1 : ℕ) : ℝ) ^ n ≤
-        s.logHeightLeFinrank_2 n 10 1
+        s.powAddTwo n 10 1
 
 def SubringBMembershipCondition : Prop := ∀ [subringInProof] {n a : ℕ} {s : Sc} [ScaleRegime.Bd (n : ℝ)] [ScaleRegime.Bd ((10 : ℕ) : ℝ)],
     NatAbsMinCondition n a s →
   1 ≤ bMembership n a s ∧ 202 * (bMembership n a s : ℝ) ≤ mvPolynomialInProof_4 a s ∧ sumIffAeval s ^ 6 ≤ inlEqOne n a s ^ 3 * s.lam ∧
     mvPolynomialInProof_4 a s ^ (n + 1) * √(sumIffAeval s * inlEqOne n a s) = 1 ∧ n * (windowMass (subringMembershipBMembership n a s) - windowMass (subringMembership s)) ≤
         erImpl s a ^ 2 / 4 ∧
-    n * windowMass (subringMembershipBMembership n a s) ≤ 1 ∧ (∀ k, 2 * (s.logHeightLeFinrank_2 n 10 k : ℝ) * s.J ^ 45 ≤ s.logHeightLeFinrank_2 n 10 (k + 1)) ∧
+    n * windowMass (subringMembershipBMembership n a s) ≤ 1 ∧ (∀ k, 2 * (s.powAddTwo n 10 k : ℝ) * s.J ^ 45 ≤ s.powAddTwo n 10 (k + 1)) ∧
     400 * n * Real.log (size n s 0) ≤ sumIffAeval s ^ 2
 
 def SubringArithmeticCondition_5 : Prop := ∀ [subringInProof] {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {C : ℝ} {n a : ℕ} {s : Sc}
@@ -95,17 +95,17 @@ def SubringArithmeticCondition_4 : Prop := ∀ [subringInProof] {A : ArithmeticG
   {v : A.M.F} {R B ς e δ : ℝ} {b : ∀ p, (𝒮 p).W.M.F} {Y : ∀ p, PrimePowerFiltrationRule (𝒮 p).W j}, d.NumberFieldAlgebraMapCondition C →
       NatAbsMinCondition n a s →
   1 ≤ k → k ≤ 2 * n + 50 → j ≤ n → Q ≤ size n s 0 → IsRat d v R B → R ≤ s.lam ^ 2 → B ≤ s.J →
-  (∀ p, LocLocValuationIdentitySourceData Z x (b p) j (2 * s.logHeightLeFinrank_2 n 10 k) s.J) → (∀ p, EqvIndepCondition Z x (b p) s.lamIdentity (Y p)) →
+  (∀ p, LocLocValuationIdentitySourceData Z x (b p) j (2 * s.powAddTwo n 10 k) s.J) → (∀ p, EqvIndepCondition Z x (b p) s.lamIdentity (Y p)) →
   (EvalGtNcardCondition ς fun p => dist (A.reduceFiltration p.1 v) ((𝒮 p).evalEqZero_2 (b p)) ≤ e ∧
-      PderivGtCondition Z x (b p) j (2 * s.logHeightLeFinrank_2 n 10 k) s.J δ) →
+      PderivGtCondition Z x (b p) j (2 * s.powAddTwo n 10 k) s.J δ) →
   (EvalGtNcardCondition (ς + 3 * s.tiImpl 1) fun p => ∀ E, IsUniformLocal E → radius (polynomialIff (Y p E)) ≤ e + δ + 5) ∧
-  ∀ V, MatrixPosCardBitsData s n 10 V → (∀ ω, |(V ω : ℝ)| ≤ s.logHeightLeFinrank_2 n 10 k) →
+  ∀ V, MatrixPosCardBitsData s n 10 V → (∀ ω, |(V ω : ℝ)| ≤ s.powAddTwo n 10 k) →
     ∃ u, IsRat d u (R + s.lam * sumIffAeval s ^ 2 + 2) (B + s.lam ^ 138) ∧
       Arithmetic.ScaleRegime.RedAlgebraMapMapAlgebraMapOnFunData 𝒮 (ς + 2 * s.tiImpl 1) (e + δ + 4) u (fun p => (Y p).up n) V
 
 def SubringArithmeticCondition_8 : Prop := ∀ [subringInProof] {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {C : ℝ} {n a : ℕ} {s : Sc}
     [ScaleRegime.Bd (n : ℝ)] [ScaleRegime.Bd ((10 : ℕ) : ℝ)] [ScaleRegime.Bd C]
-  {𝒮 : Arithmetic.ScaleRegime.FamImpl A n 10 s} {k j : ℕ} (B : Box (s.logHeightLeFinrank_2 n 10 k) (s.logHeightLeFinrank_2 n 10 1)) {θ : ℝ≥0}
+  {𝒮 : Arithmetic.ScaleRegime.FamImpl A n 10 s} {k j : ℕ} (B : Box (s.powAddTwo n 10 k) (s.powAddTwo n 10 1)) {θ : ℝ≥0}
   {v v' : A.M.F} {R D ς e : ℝ} {y y₄ : ∀ p, PrimePowerFiltrationRule (𝒮 p).W (j + 1)} {y' : ∀ p, PrimePowerFiltrationRule (𝒮 p).W j},
       d.NumberFieldAlgebraMapCondition C →
   NatAbsMinCondition n a s → 2 ≤ k → k ≤ 2 * n + 50 → j < n → θ ≤ 2 * s.lam → IsRat d v R D →
@@ -136,7 +136,7 @@ def SubringArithmeticCondition_3 : Prop := ∀ [subringInProof] {A : ArithmeticG
 def SubringArithmeticCondition_2 : Prop := ∀ [subringInProof] {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {C : ℝ} {n a : ℕ} {s : Sc}
     [ScaleRegime.Bd (n : ℝ)] [ScaleRegime.Bd ((10 : ℕ) : ℝ)] [ScaleRegime.Bd C]
   {𝒮 : Arithmetic.ScaleRegime.FamImpl A n 10 s} (T : ArithmeticFamLowNameData a 𝒮), d.NumberFieldAlgebraMapCondition C → NatAbsMinCondition n a s →
-  ∀ j ≤ n, EqvMvPolynomialCondition d T j j → ∀ V : MixedSampleSpace → ℤ, MatrixPosCardBitsData s n 10 V → (∀ ω, |(V ω : ℝ)| ≤ s.logHeightLeFinrank_2 n 10 (ex n j)) →
+  ∀ j ≤ n, EqvMvPolynomialCondition d T j j → ∀ V : MixedSampleSpace → ℤ, MatrixPosCardBitsData s n 10 V → (∀ ω, |(V ω : ℝ)| ≤ s.powAddTwo n 10 (ex n j)) →
   ∃ y, IsRat d y (sumIffAeval s + 1) (s.lam ^ 256) ∧
       Arithmetic.ScaleRegime.RedAlgebraMapMapAlgebraMapOnFunData 𝒮 (erImpl s a) (erImpl s a) y (fun p => (𝒮 p).T.G j) V
 

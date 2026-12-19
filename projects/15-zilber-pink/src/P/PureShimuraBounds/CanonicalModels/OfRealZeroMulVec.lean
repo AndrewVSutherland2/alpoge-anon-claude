@@ -93,7 +93,7 @@ theorem vEqAlgebraicIndependent (cn : BasisAevalIdentityCondition) {t₀ t u v :
   rw [← e2, k, ← mul_one N, k, AutomorphicForms.P.castGtEqOne cn m₀, mul_one] at this
   exact this.symm
 
-theorem matrixNeg (hz : z ∈ D.X) {v : MatrixMvPolynomialCondition D.n ℝ} (e : ad D.L ℝ z *ᵥ v = 0) (n : v ≠ 0) : v ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ v < 0 := by
+theorem matrixNeg (hz : z ∈ D.X) {v : MatrixMvPolynomialCondition D.n ℝ} (e : ad D.L ℝ z *ᵥ v = 0) (n : v ≠ 0) : v ⬝ᵥ killingMatrix D.L ℝ *ᵥ v < 0 := by
   have := (AutomorphicForms.P.mvPolynomialEqAeval hz).2.dotProduct_mulVec_pos n
   rwa [star_trivial, neg_mulVec, ← mulVec_mulVec, add_mulVec, one_mulVec, smul_mulVec, pow_two, ← mulVec_mulVec, e, mulVec_zero,
     smul_zero, add_zero, dotProduct_neg, neg_pos] at this
@@ -118,7 +118,7 @@ theorem cardIdentity_35 (s : IsStarProjectionCondition H) (a : ∀ x, φ * ad H.
       (show φ *ᵥ v = 0 from t.ge Submodule.mem_top).trans (zero_mulVec v).symm))
   have := φ.mulVecLin.finrank_range_add_finrank_ker
   rwa [k, finrank_bot, add_zero, Module.finrank_fin_fun] at this
-theorem valueEqZero_59 (s : IsStarProjectionCondition H) {q : ℚ} (n : φ = 0) (k : φᵀ * isKillingDistinct D.L ℚ * φ = q • isKillingDistinct H.L ℚ) : q = 0 := by
+theorem valueEqZero_59 (s : IsStarProjectionCondition H) {q : ℚ} (n : φ = 0) (k : φᵀ * killingMatrix D.L ℚ * φ = q • killingMatrix H.L ℚ) : q = 0 := by
   have : NeZero H.n := ⟨(FixedLocusForms.Bc.valuationIdentity_7 s).ne'⟩
   rw [n, Matrix.mul_zero] at k
   exact (smul_eq_zero.1 k.symm).resolve_right fun e => detNeZero (R := ℚ) H.mem (by rw [e, det_zero])
@@ -149,7 +149,7 @@ theorem gam_2 (j y) : ad D'.L ℝ (fderivEqAdd π ι α z j y) * matrixInProof_4
   rw [fderivEqAdd, addIdentity_2, Matrix.add_mul, coeffEqConstantCoeff c h (by simpa using inlEqA c (j := j) 0 y), mulIdentity_4, ← Matrix.mul_assoc, h.zeroLocusGt, Matrix.zero_mul, add_zero]
 theorem addMembership (hy : y ∈ D.X) (x) (hx : x ∈ (E j).X) : matrixInProof_4 (α * ι j) *ᵥ x + fderivEqAdd π ι α z j y ∈ D'.X := by
   rw [← intermediateFieldBound]; exact h.mem _ ((c.auxData hy j).mem x hx)
-variable (l : ∀ x, α * ad D.L ℚ x = ad D'.L ℚ (α *ᵥ x) * α) (k : (α * ι j)ᵀ * isKillingDistinct D'.L ℚ * (α * ι j) = q • isKillingDistinct (E j).L ℚ)
+variable (l : ∀ x, α * ad D.L ℚ x = ad D'.L ℚ (α *ᵥ x) * α) (k : (α * ι j)ᵀ * killingMatrix D'.L ℚ * (α * ι j) = q • killingMatrix (E j).L ℚ)
 include l k
 theorem matrixInProof_660 (n : α * ι j ≠ 0) : matrixInProof_97 (E j) D' (matrixInProof_4 (α * ι j)) (fderivEqAdd π ι α z j D.y₀) q :=
   matrixInProof_592 (cardIdentity_35 (c.s j) (lieSub c l j) n) (lieSub c l j) (fun x => by rw [← matrixIdentity_8, mulVec_mulVec, gam_2 c h, zero_mulVec]) (addMembership c h mvPolynomialEqSum) k
@@ -158,7 +158,7 @@ theorem valueNonneg_12 : 0 ≤ q := by
   · exact (valueEqZero_59 (c.s j) n k).ge
   · exact_mod_cast (qPos_2 (matrixInProof_660 c h l k n) (c.s j).1).le
 theorem ackMembership (cn : BasisAevalIdentityCondition) (withLpEqStar : FixedLocusForms.SubsemiringDepCoprimeCondition) (bs : D'.y₀ = matrixInProof_4 α *ᵥ D.y₀ + z) {γ : memPts D'.n} {δ : memPts (E j).n} {a b n : ℕ} (differentiableOnIdentity : (b : ℝ) * q = a)
-    (totalDegreeIffEval : D'.n ≤ n) (g : γ ∈ D'.subMembership 3) (d : δ ∈ (E j).subMembership 3) (e : algebraMapIffMul γ * (α * ι j) = α * ι j * algebraMapIffMul δ)
+    (argumentInProof_518 : D'.n ≤ n) (g : γ ∈ D'.subMembership 3) (d : δ ∈ (E j).subMembership 3) (e : algebraMapIffMul γ * (α * ι j) = α * ι j * algebraMapIffMul δ)
     (f : ∀ t, ad D'.L ℚ t * (α * ι j) = 0 → algebraMapIffMul γ *ᵥ t = t) (hy : y ∈ D.X) :
     idealIdentity ℝ γ *ᵥ (matrixInProof_4 α *ᵥ y + z) = matrixInProof_4 α *ᵥ (matrixInProof_4 (ι j) *ᵥ arithmeticAction δ (matrixInProof_4 (π j) *ᵥ y) + (y - matrixInProof_4 (ι j) *ᵥ matrixInProof_4 (π j) *ᵥ y)) + z ∧
       mvPolynomialInProof_22 D' (idealIdentity ℝ γ) (matrixInProof_4 α *ᵥ y + z) ^ (b * n.factorial) = mvPolynomialInProof_22 (E j) (idealIdentity ℝ δ) (matrixInProof_4 (π j) *ᵥ y) ^ (a * n.factorial) := by
@@ -181,7 +181,7 @@ theorem ackMembership (cn : BasisAevalIdentityCondition) (withLpEqStar : FixedLo
     (coeffEqConstantCoeff c h (funext fun i => by simpa [comapIdentity] using congrArg re (congrFun o.symm i)))
     (coeffEqConstantCoeff c h (funext fun i => by simpa [comapIdentity] using congrArg im (congrFun o.symm i))) (idealIdentity_7 (la g)).1 (vMemSubmodule_3 f)]
   exact charPIsLocalRing (matrixInProof_660 c h l k n0) cn b' differentiableOnIdentity g (transitionMapImpl withLpEqStar (c.s j) (cardIdentity_35 (c.s j) (lieSub c l j) n0) (lieSub c l j) g e fun y t => arithmeticActionMembership (la d) t)
-    ⟨e', vMemSubmodule_3 f _ (gam_2 c h j _)⟩ totalDegreeIffEval hx
+    ⟨e', vMemSubmodule_3 f _ (gam_2 c h j _)⟩ argumentInProof_518 hx
 omit l k in
 theorem all (cn : BasisAevalIdentityCondition) {K : Subgroup (memPts D'.n)} (aevalMemSubmodule : ∀ β ∈ K, StarCastGtCondition D' (idealIdentity ℝ β)) {b : ℕ} {a : Fin m → ℕ} {γ : Fin m → memPts D'.n}
     {δ : ∀ j, memPts (E j).n} (g : ∀ j, γ j ∈ K) (d : ∀ j, δ j ∈ (E j).subMembership 3) (o : ∀ j, ∀ y ∈ D.X, idealIdentity ℝ (γ j) *ᵥ (matrixInProof_4 α *ᵥ y + z) =
@@ -204,8 +204,8 @@ theorem all (cn : BasisAevalIdentityCondition) {K : Subgroup (memPts D'.n)} (aev
       rfl
 omit k in
 theorem sMemEval (cn : BasisAevalIdentityCondition) (kroneckerMapEqTrace : ModelClosedConditionCondition) (withLpEqStar : FixedLocusForms.SubsemiringDepCoprimeCondition) {M b n T W : ℕ} (M3Impl : 3 ∣ M) {q : Fin m → ℚ} {a : Fin m → ℕ}
-    (matrixInProof_58 : ∀ j, (α * ι j)ᵀ * isKillingDistinct D'.L ℚ * (α * ι j) = q j • isKillingDistinct (E j).L ℚ) (differentiableOnIdentity : ∀ j, (b : ℝ) * q j = a j) (totalDegreeIffEval : D'.n ≤ n)
-    (tMembership : ∀ j, a j * n.factorial ≤ T) {Γ : Subgroup (memPts D.n)} (t : ∀ β ∈ Γ, ArithmeticActionCondition_2 D.L D.y₀ β ∧ ∀ j, ∃ δ ∈ (E j).subMembership 3,
+    (matrixInProof_58 : ∀ j, (α * ι j)ᵀ * killingMatrix D'.L ℚ * (α * ι j) = q j • killingMatrix (E j).L ℚ) (differentiableOnIdentity : ∀ j, (b : ℝ) * q j = a j) (argumentInProof_518 : D'.n ≤ n)
+    (tMembership : ∀ j, a j * n.factorial ≤ T) {Γ : Subgroup (memPts D.n)} (t : ∀ β ∈ Γ, IsAut D.L D.y₀ β ∧ ∀ j, ∃ δ ∈ (E j).subMembership 3,
       isAlgebraicIff δ * π j = π j * isAlgebraicIff β ∧ ∃ γ ∈ D'.subMembership M, algebraMapIffMul γ * (α * ι j) = α * ι j * algebraMapIffMul δ ∧ ∀ t, ad D'.L ℚ t * (α * ι j) = 0 → algebraMapIffMul γ *ᵥ t = t)
     {Ξ : Set (MatrixMvPolynomialCondition D.n ℝ)} (s : Ξ ⊆ D.X) (isHomogeneousIdentity : ∀ j, ∃ g ∈ submoduleInProof_158 (E j) ((E j).subMembership 3) W, ∀ y ∈ Ξ, g (matrixInProof_4 (π j) *ᵥ y) ≠ 0) :
     ∃ G, D.OpensDifferentiableAtToMulData G ∧ (∀ y ∈ Ξ, G y ≠ 0) ∧ ∀ w f, D'.subringInProof_4 M (b * n.factorial * W * w) f →
@@ -219,7 +219,7 @@ theorem sMemEval (cn : BasisAevalIdentityCondition) (kroneckerMapEqTrace : Model
     exact mul_ne_zero (pow_ne_zero _ (primrecGtUnpair _ (h.mem y (s m))).1) (Finset.prod_ne_zero_iff.2 fun j _ => pow_ne_zero _ (g2 j y m))
   choose δ d r γ i1Impl i2Impl i3Impl using (t β i).2
   obtain ⟨β', b1Impl, x, hx, e1, e2, e3Impl⟩ := all c h.memInProof_2 cn (K := D'.subMembership M) (fun β i => idealIdentity_7 (la (subringMembership_27 _ i))) i1Impl d (fun j y hy =>
-    ackMembership c h.memInProof_2 l (matrixInProof_58 j) cn withLpEqStar rfl (differentiableOnIdentity j) totalDegreeIffEval (subringMembership_27 _ (subMembershipLePow M3Impl (i1Impl j))) (d j) (i2Impl j) (i3Impl j) hy) hy Finset.univ
+    ackMembership c h.memInProof_2 l (matrixInProof_58 j) cn withLpEqStar rfl (differentiableOnIdentity j) argumentInProof_518 (subringMembership_27 _ (subMembershipLePow M3Impl (i1Impl j))) (d j) (i2Impl j) (i3Impl j) hy) hy Finset.univ
   simp only [Finset.mem_univ, if_true] at e1
   obtain rfl : x = arithmeticAction β y := (c.p x hx).symm.trans ((Finset.sum_congr rfl fun j _ => by rw [e1 j]).trans (c.arithmeticActionIdentity_52 (t β i).1 r hy).symm)
   replace e2 : idealIdentity ℝ β' *ᵥ (matrixInProof_4 α *ᵥ y + z) = matrixInProof_4 α *ᵥ arithmeticAction β y + z := e2

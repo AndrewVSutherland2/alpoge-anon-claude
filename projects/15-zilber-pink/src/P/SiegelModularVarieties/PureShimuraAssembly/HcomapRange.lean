@@ -36,7 +36,7 @@ theorem existsCharZeroIsAlgClosed_3 (r : SiegelModularVarieties.GaloisOrbitLemma
     simpa using K (SiegelModularVarieties.GaloisOrbitLemmas.I.submoduleMemCard Q (I.u false)) ((x I.z).mul (x (I.μ Q))) (by omega) (by omega) (by norm_num)
       (by simpa using e2 t Q q)
 
-theorem sMemEval (modInProof : CharZeroIsAlgClosedCondition_10) (hST : CharZeroIsAlgClosedCondition_4) (modInProof_5 : SiegelModularVarieties.GaloisOrbitLemmas.SubalgebraIsTranscendenceBasis) (modInProof_4 : SiegelModularVarieties.GaloisOrbitLemmas.FiniteDimensionalFinrankCondition_2) (modInProof_14 : SiegelModularVarieties.GaloisOrbitLemmas.NumberFieldIsAlgebraicCondition) (cjImpl : CharZeroIsAlgClosedCondition_17) (hH : SubgroupModelCondition) (hBoundaryEqCanonicalHeights : CanonicalHeightsImpl)
+theorem sMemEval (modInProof : CharZeroIsAlgClosedCondition_10) (hST : CharZeroIsAlgClosedCondition_4) (modInProof_5 : SiegelModularVarieties.GaloisOrbitLemmas.SubalgebraIsTranscendenceBasis) (modInProof_4 : SiegelModularVarieties.GaloisOrbitLemmas.FiniteDimensionalFinrankCondition_2) (modInProof_14 : SiegelModularVarieties.GaloisOrbitLemmas.NumberFieldIsAlgebraicCondition) (cjImpl : CharZeroIsAlgClosedCondition_17) (hH : SubgroupModelCondition) (hBoundaryEqCanonicalHeights : SpecialOrFewDegenerateConjugates)
     (z : IsIntegralSubgroupCondition C ζ) (m₀ m c₁ n : ℕ) (evalMemMul : SubalgebraSubIffCondition C) (smImpl : CanonicalHeightsCondition_2 C ζ m₀) : ∃ c : ℕ, ∀ (L : Type) [Field L] [CharZero L] [IsAlgClosed L]
     (I : CardZModCondition C m) x (k : snocLast) [NumberField k] (y : Fin m → k) (P X Z : ℕ) (T : Fin (n + 1) → L) (ξ : Fin m → L) (ev : subringInProof_12 T →+* ℂ)
     (N : ℕ) U (N₀ : ℕ) v (𝒬 : Finset ℕ) w, CardSubMembershipCondition I ζ x (fun i => y i) X Z T ξ ev N → X ^ c ≤ Z → y I.z ≠ 0 →
@@ -133,12 +133,12 @@ theorem sMemEval (modInProof : CharZeroIsAlgClosedCondition_10) (hST : CharZeroI
         fun σ h1 h2 => hAlgebraMapIdentity_18 _ (hB σ h1 (hE _ (fun i => ?_) h2 fun ht => hex ht σ h1))
       simpa [mvPolynomialInProof_8] using (overInProof_2 pMemIdeal σ (MvPolynomial.X i)).1)
   have l2Impl : Real.log 2 ≤ 1 := by have := Real.log_two_lt_d9; linarith
-  have differentiableOnEqExp : Real.log (2 ^ E * 2 ^ (X * D)) ≤ (E + X * D : ℕ) := by
+  have argumentInProof_397 : Real.log (2 ^ E * 2 ^ (X * D)) ≤ (E + X * D : ℕ) := by
     rw [← pow_add, Real.log_pow]
     exact mul_le_of_le_one_right (Nat.cast_nonneg _) l2Impl
   have hb : (Module.finrank ℚ k : ℝ) * Real.log (2 ^ E * 2 ^ (X * D)) ≤ (X * (E + X * D) : ℕ) := by
     rw [Nat.cast_mul X]
-    exact (mul_le_mul_of_nonneg_left differentiableOnEqExp (Nat.cast_nonneg _)).trans
+    exact (mul_le_mul_of_nonneg_left argumentInProof_397 (Nat.cast_nonneg _)).trans
       (mul_le_mul_of_nonneg_right (Nat.cast_le.2 hk) (Nat.cast_nonneg _))
   have s1 := sLeAdd (a := (X * D : ℕ)) (X := X) (b := (X * (E + X * D) : ℕ))
     (Nat.one_le_cast.2 (Nat.mul_pos (by omega) D0Impl)) (Nat.one_le_cast.2 (by omega)) (Nat.cast_nonneg _)
@@ -160,10 +160,10 @@ theorem hcomapRange : CanonicalHeightsPowerSeriesCondition := by
   obtain ⟨C, hcomapImpl, hC⟩ : ∃ C, c1 ≤ C ∧ ∀ n < m, cn n ≤ C := ⟨c1 + ∑ n ∈ Finset.range m, cn n, Nat.le_add_right _ _,
     fun n hn => (Finset.single_le_sum (fun _ _ => Nat.zero_le _) (Finset.mem_range.2 hn)).trans (Nat.le_add_left _ _)⟩
   obtain ⟨C', h2⟩ := h2 m C
-  refine ⟨C' * (C + 1), fun I x k _ y U N P v 𝒬 w hat his hz sumBound hpr BinaryPolynomialImpl hk hN hQ => ?_⟩
+  refine ⟨C' * (C + 1), fun I x k _ y U N P v 𝒬 w hat his hz sumBound hpr argumentInProof_136 hk hN hQ => ?_⟩
   have h0 := Height.logHeight_nonneg fun o : Option (Fin m) => o.elim 1 y
   have P0 : (0 : ℝ) < P := Nat.cast_pos.2 (by omega)
-  rcases h2 ℂ (fun i => y i) I.z P (fun e => hz (Subtype.ext e)) BinaryPolynomialImpl with ⟨G, Q, EvalEvalCondition, hG, e⟩ |
+  rcases h2 ℂ (fun i => y i) I.z P (fun e => hz (Subtype.ext e)) argumentInProof_136 with ⟨G, Q, EvalEvalCondition, hG, e⟩ |
     ⟨n, X, L, _, _, _, T, ξ, ev, N', nm, argInProof_3, hMulEqZero_9, mod, hdivImpl⟩
   · right
     have e' : (G : k) = y I.z * MvPolynomial.aeval y Q := by
@@ -187,7 +187,7 @@ theorem hcomapRange : CanonicalHeightsPowerSeriesCondition := by
       exact_mod_cast Nat.pow_le_pow_right (by omega) (Nat.le_mul_of_pos_right _ (by omega))
     have := div_nonneg h0 P0.le
     linarith
-  have logLeSubmodule : 2 ≤ X := BinaryPolynomialImpl.trans argInProof_3
+  have logLeSubmodule : 2 ≤ X := argumentInProof_136.trans argInProof_3
   have up : ∀ a ≤ C, X ^ a ≤ X ^ C := fun a ha => Nat.pow_le_pow_right (by omega) ha
   have top : (X : ℝ) ^ cn n ≤ (P : ℝ) ^ (C' * (C + 1)) := by
     have : X ^ cn n ≤ P ^ (C' * (C + 1)) := by

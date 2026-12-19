@@ -1,6 +1,6 @@
 import P.AbcPolynomialMethod.SubspaceTheoremEstimates.FinrankDim2
 import P.AbcPolynomialMethod.SubspaceTheoremEstimates.MatrixDetApply
-import P.AbcPolynomialMethod.SubspaceTheoremHeights.ArithmeticRoth
+import P.AbcPolynomialMethod.SubspaceTheoremHeights.SubspaceTheoremHyperplaneForm
 section
 
 noncomputable section
@@ -331,7 +331,7 @@ theorem finrankDim : NumberFieldSubmoduleCondition_2 := by
         fun P β _ hP => by rw [one_mul]; exact matrixDetApply_2 K w hLe_49 N P β hP
       simpa using h
   have hd' : (totalWeight K : ℝ) = Module.finrank ℚ K := by exact_mod_cast totalWeight_eq_finrank K
-  have differentiableOnEqExp : Real.log (mulHeight v) ≤ Module.finrank ℚ K *
+  have argumentInProof_397 : Real.log (mulHeight v) ≤ Module.finrank ℚ K *
       Real.log ((N.factorial : ℝ) * (k.factorial : ℝ) ^ N) + ∑ p, Real.log (mulHeight (y p)) := by
     calc Real.log (mulHeight v)
         ≤ Real.log (((N.factorial : ℝ) * (k.factorial : ℝ) ^ N) ^ totalWeight K * mulHeight X) :=
@@ -366,14 +366,14 @@ theorem finrankDim : NumberFieldSubmoduleCondition_2 := by
             Fintype.card_fin, nsmul_eq_mul]
           push_cast
           ring
-  simp only [nonnegativeGt] at differentiableOnEqExp
-  rw [← Finset.mul_sum, Real.log_mul (by positivity) (by positivity), Real.log_pow] at differentiableOnEqExp
+  simp only [nonnegativeGt] at argumentInProof_397
+  rw [← Finset.mul_sum, Real.log_mul (by positivity) (by positivity), Real.log_pow] at argumentInProof_397
   have hfin := logLePow_16 hk1Impl hknImpl hN1 hN2 hL0Impl
   rw [Real.log_mul (by positivity) (by positivity), Real.log_pow,
     Real.log_mul (by positivity) (by positivity), Real.log_pow, Real.log_exp] at hfin
   rw [affineHeightEqLog hv0Impl, div_le_iff₀ hd]
   have h1 := mul_le_mul_of_nonneg_left hsum hd.le
   have h2 := mul_le_mul_of_nonneg_left hfin hd.le
-  nlinarith [h1, h2, differentiableOnEqExp]
+  nlinarith [h1, h2, argumentInProof_397]
 
 end ExplicitBounds.SubspaceTheorem

@@ -49,9 +49,9 @@ theorem distLeSum_10 (w : ZeroFreeHalfPlane.PairMemDomUpperData) {sc : Ultrafilt
     {Γ : Type} [Fintype Γ] {B : MixedSampleSpace → ∀ α, ZMod (Q α)} {X : MixedSampleSpace → Γ} {D : MixedSampleSpace → ∀ α, ZMod (Q₂ α)}
     (hU : IsUniformLocal fun ω => (B ω, X ω, D ω)) (ν : Γ → σ → ℤ) {qInProof : ℝ} (hR : ∀ x α, |(ν x α : ℝ)| ≤ qInProof)
     (extInProof_16 : ∀ α, qInProof / Q α ≤ 1 / 8) :
-    dist ((FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun ω α => B ω α + ((ν (X ω) α : ℤ) : ZMod (Q α))) ⊞₂
+    dist ((FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun ω α => B ω α + ((ν (X ω) α : ℤ) : ZMod (Q α))) ⊞₂
         entropyFiltration w.A.toGaussianGeometry D)
-      ((FamImpl.productSubmodules fun α => (J₂ α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y
+      ((FamImpl.pi fun α => (J₂ α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y
           (fun ω α => D ω α + ((((B ω α).val : ℤ) + ν (X ω) α : ℤ) : ZMod (Q₂ α))) ⊞₂
         entropyFiltration w.A.toGaussianGeometry D) ≤
       ∑ α, (70 * sc.e + 20 * binEntropyBound (2 * (qInProof / Q α) + 2 * sc.τ) sc.T) := by
@@ -205,36 +205,36 @@ theorem matrixLeCard_5 (w : ZeroFreeHalfPlane.PairMemDomUpperData) {σ : Type} [
     (ν : Γ → σ → ℤ) {o : ℝ}
     (submoduleZMod_126 : ∀ α (B₀ : MixedSampleSpace → ZMod (Q α)) (X₀ : MixedSampleSpace → ZMod N), IsUniformLocal (pairVariables B₀ X₀) →
       conePairing ((F α).Y (mvPolynomialPolynomial_2 B₀ (lieLeNorm X₀))) (entropyFiltration w.A.toGaussianGeometry B₀) ≤ o) :
-    conePairing ((FamImpl.productSubmodules F).Y (fun ω α => B ω α + ((ν (E ω) α + ((Ξ ω α).val : ℤ) : ℤ) : ZMod (Q α))))
+    conePairing ((FamImpl.pi F).Y (fun ω α => B ω α + ((ν (E ω) α + ((Ξ ω α).val : ℤ) : ℤ) : ZMod (Q α))))
       (entropyFiltration w.A.toGaussianGeometry B) ≤ Fintype.card σ * o := by
   classical
-  set constantZeroImpl : MixedSampleSpace → ∀ α, ZMod (Q α) := fun ω α => B ω α + ((ν (E ω) α : ℤ) : ZMod (Q α)) with constantZeroInProof_9
-  have hConstantZeroIdentity_5 : IsUniformLocal (pairVariables constantZeroImpl (pairVariables E Ξ)) :=
+  set argumentInProof_141 : MixedSampleSpace → ∀ α, ZMod (Q α) := fun ω α => B ω α + ((ν (E ω) α : ℤ) : ZMod (Q α)) with constantZeroInProof_9
+  have hConstantZeroIdentity_5 : IsUniformLocal (pairVariables argumentInProof_141 (pairVariables E Ξ)) :=
     IsUniformLocal.addGt hU (fun p : Γ × (σ → ZMod N) => fun α => ((ν p.1 α : ℤ) : ZMod (Q α)))
   obtain ⟨hB0, hIndepIff_65, hIndepIff_76⟩ := (indepIff).1 hConstantZeroIdentity_5
   obtain ⟨hE, powerSeriesCoeff_13, hIndepIff_59⟩ := (indepIff).1 hIndepIff_65
   obtain ⟨hB, -, hBi⟩ := (indepIff).1 hU
   have hBEImpl : Indep B E := hBi.mono (fun _ _ h => h) (fun ω ω' h => by
     simp only [pairVariables, Prod.mk.injEq] at h; exact h.1)
-  have hIndepEqMono_32 : Indep constantZeroImpl E := hIndepIff_76.mono (fun _ _ h => h) (fun ω ω' h => by
+  have hIndepEqMono_32 : Indep argumentInProof_141 E := hIndepIff_76.mono (fun _ _ h => h) (fun ω ω' h => by
     simp only [pairVariables, Prod.mk.injEq] at h; exact h.1)
-  have hIndepIdentity_112 : Indep E (pairVariables constantZeroImpl Ξ) := (Indep.elimInProof hIndepIff_76 hIndepIff_59).2
-  have hConstantZeroEqIndepIff : IsUniformLocal (pairVariables constantZeroImpl Ξ) := (indepIff).2 ⟨hB0, powerSeriesCoeff_13, hIndepIff_76.mono (fun _ _ h => h) (fun ω ω' h => by
+  have hIndepIdentity_112 : Indep E (pairVariables argumentInProof_141 Ξ) := (Indep.elimInProof hIndepIff_76 hIndepIff_59).2
+  have hConstantZeroEqIndepIff : IsUniformLocal (pairVariables argumentInProof_141 Ξ) := (indepIff).2 ⟨hB0, powerSeriesCoeff_13, hIndepIff_76.mono (fun _ _ h => h) (fun ω ω' h => by
     simp only [pairVariables, Prod.mk.injEq] at h; exact h.2)⟩
   let e : (∀ α, ZMod (Q α)) × (σ → ZMod N) ≃ ∀ α, ZMod (Q α) × ZMod N :=
     { toFun := fun p α => (p.1 α, p.2 α)
       invFun := fun f => (fun α => (f α).1, fun α => (f α).2)
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl }
-  have hZU : IsUniformLocal (fun ω α => ((fun α ω => (constantZeroImpl ω α, Ξ ω α)) : ∀ α, MixedSampleSpace → ZMod (Q α) × ZMod N) α ω) :=
+  have hZU : IsUniformLocal (fun ω α => ((fun α ω => (argumentInProof_141 ω α, Ξ ω α)) : ∀ α, MixedSampleSpace → ZMod (Q α) × ZMod N) α ω) :=
     ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory.submoduleIndep hConstantZeroEqIndepIff e
   obtain ⟨hValLt, submoduleSize_26⟩ := iffCardSubmoduleIndep.1 hZU
-  obtain ⟨hConstantZeroSubmodule, hConstantZeroSubmodule_2⟩ := iffCardSubmoduleIndep.1 (show IsUniformLocal (fun ω α => ((fun α ω => constantZeroImpl ω α) : ∀ α, MixedSampleSpace → ZMod (Q α)) α ω)
+  obtain ⟨hConstantZeroSubmodule, hConstantZeroSubmodule_2⟩ := iffCardSubmoduleIndep.1 (show IsUniformLocal (fun ω α => ((fun α ω => argumentInProof_141 ω α) : ∀ α, MixedSampleSpace → ZMod (Q α)) α ω)
     from hB0)
   set V : MixedSampleSpace → ∀ α, ZMod (Q α) := fun ω α => B ω α + ((ν (E ω) α + ((Ξ ω α).val : ℤ) : ℤ) : ZMod (Q α)) with hVdef
-  set x : σ → w.A.M.F := fun α => (F α).Y (mvPolynomialPolynomial_2 (fun ω => constantZeroImpl ω α) (lieLeNorm (fun ω => Ξ ω α))) with hxdef
-  set f : σ → w.A.M.F := fun α => entropyFiltration w.A.toGaussianGeometry (fun ω => constantZeroImpl ω α) with hfdefImpl
-  have hVeqImpl : V = fun ω => constantZeroImpl ω + (fun α => (((Ξ ω α).val : ℤ) : ZMod (Q α))) := by
+  set x : σ → w.A.M.F := fun α => (F α).Y (mvPolynomialPolynomial_2 (fun ω => argumentInProof_141 ω α) (lieLeNorm (fun ω => Ξ ω α))) with hxdef
+  set f : σ → w.A.M.F := fun α => entropyFiltration w.A.toGaussianGeometry (fun ω => argumentInProof_141 ω α) with hfdefImpl
+  have hVeqImpl : V = fun ω => argumentInProof_141 ω + (fun α => (((Ξ ω α).val : ℤ) : ZMod (Q α))) := by
     funext ω α
     simp only [hVdef, constantZeroInProof_9, Pi.add_apply]
     push_cast
@@ -242,7 +242,7 @@ theorem matrixLeCard_5 (w : ZeroFreeHalfPlane.PairMemDomUpperData) {σ : Type} [
   have hVU : IsUniformLocal V := by
     rw [hVeqImpl]
     exact IsUniformLocal.computableGt (IsUniformLocal.addGt hConstantZeroEqIndepIff (fun ξ : σ → ZMod N => fun α => (((ξ α).val : ℤ) : ZMod (Q α))))
-  have hptImpl : (FamImpl.productSubmodules F).Y V = boxSum Finset.univ x := by
+  have hptImpl : (FamImpl.pi F).Y V = boxSum Finset.univ x := by
     show FamImpl.spanUniv_5 F V = _
     unfold FamImpl.spanUniv_5
     refine spanIdentity (fun α _ => ?_)
@@ -252,26 +252,26 @@ theorem matrixLeCard_5 (w : ZeroFreeHalfPlane.PairMemDomUpperData) {σ : Type} [
     simp only [hVdef, constantZeroInProof_9, mvPolynomialPolynomial_2, lieLeNorm]
     push_cast
     ring
-  have hsh : ∀ α, IsUniformLocal (mvPolynomialPolynomial_2 (fun ω => constantZeroImpl ω α) (lieLeNorm (fun ω => Ξ ω α))) := fun α =>
+  have hsh : ∀ α, IsUniformLocal (mvPolynomialPolynomial_2 (fun ω => argumentInProof_141 ω α) (lieLeNorm (fun ω => Ξ ω α))) := fun α =>
     IsUniformLocal.computableGt (IsUniformLocal.addGt (hValLt α) (fun ξ : ZMod N => ((ξ.val : ℤ) : ZMod (Q α))))
-  have hx : ∀ α, x α ∈ ZeroFreeHalfPlane.submoduleMatrix_14 w.A (fun ω => (constantZeroImpl ω α, Ξ ω α)) := fun α =>
+  have hx : ∀ α, x α ∈ ZeroFreeHalfPlane.submoduleMatrix_14 w.A (fun ω => (argumentInProof_141 ω α, Ξ ω α)) := fun α =>
     ⟨IsFixedByStabilizer.mono ((F α).fix _ (hsh α)) (fun ω ω' h => by
       simp only [Prod.mk.injEq] at h
       simp only [mvPolynomialPolynomial_2, lieLeNorm, h.1, h.2]), (F α).mean _ (hsh α)⟩
-  have hf : ∀ α, f α ∈ ZeroFreeHalfPlane.submoduleMatrix_14 w.A (fun ω => (constantZeroImpl ω α, Ξ ω α)) := fun α =>
+  have hf : ∀ α, f α ∈ ZeroFreeHalfPlane.submoduleMatrix_14 w.A (fun ω => (argumentInProof_141 ω α, Ξ ω α)) := fun α =>
     ⟨IsFixedByStabilizer.mono (submoduleMatrix_3 (hConstantZeroSubmodule α).1) (fun ω ω' h => by
       simp only [Prod.mk.injEq] at h
       exact h.1), ArtinLSeries.FamilyOperations.valueEqZero_63 _ (hConstantZeroSubmodule α).1⟩
-  have hMapZeroDistinct_7 : entropyFiltration w.A.toGaussianGeometry constantZeroImpl = boxSum Finset.univ f :=
+  have hMapZeroDistinct_7 : entropyFiltration w.A.toGaussianGeometry argumentInProof_141 = boxSum Finset.univ f :=
     (ZeroFreeHalfPlane.spanIdentity_11 w.A hConstantZeroSubmodule_2 (fun α => (hConstantZeroSubmodule α).1)).symm
-  have hSubmoduleMatrixIdentity_124 : IsFixedByStabilizer (pairVariables constantZeroImpl Ξ) ((FamImpl.productSubmodules F).Y V) := IsFixedByStabilizer.mono ((FamImpl.productSubmodules F).fix V hVU) (fun ω ω' h => by
+  have hSubmoduleMatrixIdentity_124 : IsFixedByStabilizer (pairVariables argumentInProof_141 Ξ) ((FamImpl.pi F).Y V) := IsFixedByStabilizer.mono ((FamImpl.pi F).fix V hVU) (fun ω ω' h => by
     simp only [pairVariables, Prod.mk.injEq] at h
     simp only [hVeqImpl, h.1, h.2])
-  have h1 : conePairing ((FamImpl.productSubmodules F).Y V) (entropyFiltration w.A.toGaussianGeometry B) + conePairing ((FamImpl.productSubmodules F).Y V) (entropyFiltration w.A.toGaussianGeometry E) ≤
-      conePairing ((FamImpl.productSubmodules F).Y V) (entropyFiltration w.A.toGaussianGeometry (pairVariables B E)) := by
+  have h1 : conePairing ((FamImpl.pi F).Y V) (entropyFiltration w.A.toGaussianGeometry B) + conePairing ((FamImpl.pi F).Y V) (entropyFiltration w.A.toGaussianGeometry E) ≤
+      conePairing ((FamImpl.pi F).Y V) (entropyFiltration w.A.toGaussianGeometry (pairVariables B E)) := by
     rw [(entropyFiltration_pair_and_orthogonal_of_indep hBEImpl).1]
     exact RadialMetricAction.matrixBound _ _ _
-  have h2 : entropyFiltration w.A.toGaussianGeometry (pairVariables B E) = entropyFiltration w.A.toGaussianGeometry (pairVariables constantZeroImpl E) := by
+  have h2 : entropyFiltration w.A.toGaussianGeometry (pairVariables B E) = entropyFiltration w.A.toGaussianGeometry (pairVariables argumentInProof_141 E) := by
     refine leAntisymmSetoidBoundEq (fun ω ω' h => ?_) (fun ω ω' h => ?_)
     · simp only [pairVariables, Prod.mk.injEq] at h ⊢
       refine ⟨?_, h.2⟩
@@ -283,21 +283,21 @@ theorem matrixLeCard_5 (w : ZeroFreeHalfPlane.PairMemDomUpperData) {σ : Type} [
       refine ⟨?_, h.2⟩
       funext α
       simp only [constantZeroInProof_9, h.1, h.2]
-  have h3 : conePairing ((FamImpl.productSubmodules F).Y V) (entropyFiltration w.A.toGaussianGeometry (pairVariables constantZeroImpl E)) =
-      conePairing ((FamImpl.productSubmodules F).Y V) (entropyFiltration w.A.toGaussianGeometry constantZeroImpl) := by
-    rw [(entropyFiltration_pair_and_orthogonal_of_indep hIndepEqMono_32).1, matrixIdentity, boxMidIdentityEq, matrixIdentity ((FamImpl.productSubmodules F).Y V)]
+  have h3 : conePairing ((FamImpl.pi F).Y V) (entropyFiltration w.A.toGaussianGeometry (pairVariables argumentInProof_141 E)) =
+      conePairing ((FamImpl.pi F).Y V) (entropyFiltration w.A.toGaussianGeometry argumentInProof_141) := by
+    rw [(entropyFiltration_pair_and_orthogonal_of_indep hIndepEqMono_32).1, matrixIdentity, boxMidIdentityEq, matrixIdentity ((FamImpl.pi F).Y V)]
     exact IndepIsDenseTheory.matrixIdentity_51 hIndepIdentity_112 (matrixCondition hE.1) (submoduleMatrix_3 hE.1)
       (IsFixedByStabilizer.mono (submoduleMatrix_3 hB0.1) (fun ω ω' h => by simp only [pairVariables, Prod.mk.injEq] at h; exact h.1)) hSubmoduleMatrixIdentity_124
-  have h4 : conePairing ((FamImpl.productSubmodules F).Y V) (entropyFiltration w.A.toGaussianGeometry E) = 0 := by
+  have h4 : conePairing ((FamImpl.pi F).Y V) (entropyFiltration w.A.toGaussianGeometry E) = 0 := by
     rw [matrixIdentity]
     exact matrixEqZero_157 hIndepIdentity_112 (matrixCondition hE.1) (submoduleMatrix_3 hE.1) hSubmoduleMatrixIdentity_124
-  have h5 : conePairing ((FamImpl.productSubmodules F).Y V) (entropyFiltration w.A.toGaussianGeometry constantZeroImpl) = ∑ α, conePairing (x α) (f α) := by
+  have h5 : conePairing ((FamImpl.pi F).Y V) (entropyFiltration w.A.toGaussianGeometry argumentInProof_141) = ∑ α, conePairing (x α) (f α) := by
     rw [hptImpl, hMapZeroDistinct_7]
     exact matrixIdentity_76 w.A submoduleSize_26 hx hf
   have h6Impl : ∑ α, conePairing (x α) (f α) ≤ ∑ _α : σ, o :=
-    Finset.sum_le_sum fun α _ => submoduleZMod_126 α (fun ω => constantZeroImpl ω α) (fun ω => Ξ ω α) (hValLt α)
+    Finset.sum_le_sum fun α _ => submoduleZMod_126 α (fun ω => argumentInProof_141 ω α) (fun ω => Ξ ω α) (hValLt α)
   rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul] at h6Impl
-  show conePairing ((FamImpl.productSubmodules F).Y V) (entropyFiltration w.A.toGaussianGeometry B) ≤ _
+  show conePairing ((FamImpl.pi F).Y V) (entropyFiltration w.A.toGaussianGeometry B) ≤ _
   rw [h2, h3, h4] at h1
   linarith
 

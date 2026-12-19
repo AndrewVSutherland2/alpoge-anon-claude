@@ -19,7 +19,7 @@ theorem etaleLamMatrix_2 (w : SubringCountableCondition) (el : IdealIsAdicComple
   mvPolynomialDepGt rtImpl <| mvPolynomialDepGt etaleLam <| mvPolynomialDepGt up <| mvPolynomialTop fun D 𝒞 p _ e _ h3 _ up _ etaleLam _ ⟨E₀, rtImpl⟩ M countableMvPolynomial a m O _ j φ ⟨o, _, _, k⟩ N a' m' c matrixInProof_8 η g κ x _ x' Γ pMemIdeal _ _ _ P i f h => by
   obtain ⟨U, x₀, t₀, u⟩ := submoduleMembership_2 toAffinePoint (valuationSubringInProof_3 w e.toLoc) ⟨a'.aevalMemSubmodule_2, a'.tendstoGtCompletion⟩ (valuationMembership a')
   obtain ⟨y₀, y1Impl, rfl⟩ := u O j (x'.comp η) o.2
-  obtain ⟨B, _, ι, ζ, h1, h2, h4, h5⟩ := toAffinePoint p _ _ U.S η mvPolynomialIsHomogeneous ⟨c.aevalMemSubmodule_2, c.tendstoGtCompletion⟩ (etaleLam M countableMvPolynomial c matrixInProof_8 M countableMvPolynomial a' m' η g 1 submoduleSystem_7 pMemIdeal) x₀ U.pad.1
+  obtain ⟨B, _, ι, ζ, h1, h2, h4, h5⟩ := toAffinePoint p _ _ U.S η mvPolynomialIsHomogeneous ⟨c.aevalMemSubmodule_2, c.tendstoGtCompletion⟩ (etaleLam M countableMvPolynomial c matrixInProof_8 M countableMvPolynomial a' m' η g 1 pIntegralAutomorphism_one pMemIdeal) x₀ U.pad.1
   obtain ⟨y, ⟨rfl, rfl⟩, -⟩ := h5 O y₀ x' o.2 y1Impl.symm
   have ev : ∀ (T : Type) [CommRing T] (z : B →+* T) (ξ : a.R →+* T) (Δ : FlipCondition e.s.N T), (f.eval₂ (C.comp (ι.comp U.j)) (Sum.elim (X ∘ Sum.inl)
       (Sum.elim (C.comp ζ) fun l => (g⁻¹.1.map (C.comp ζ) * of fun r s => X (Sum.inr (r, s)) :

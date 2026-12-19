@@ -36,7 +36,7 @@ def TranscendentalPolynomialCondition : Prop := ∀ (K L : Type) [Field K] [Fiel
       P.eval₂ (aeval fun j => X * algebraMap K L (a j)).toRingHom (X ^ wt * algebraMap K L b) = 0 ↔ F ∣ P) →
     ∀ i ≤ F.natDegree, (F.coeff i).IsHomogeneous ((F.natDegree - i) * wt)
 
-def ValuationConditionArithmetic_5 : Prop := ∀ G, ValuationCondition G → Arithmetic.AbelianHeights.ThetaNullHeight.BallEtaleSizedIteratesData G → ∀ (E : FieldCharZeroCharZeroQuotData) (g r : ℕ) (t : Fin r → E.K) (x : E.K),
+def ValuationConditionArithmetic_5 : Prop := ∀ G, IsGrowthFunction G → Arithmetic.AbelianHeights.ThetaNullHeight.BallEtaleSizedIteratesData G → ∀ (E : FieldCharZeroCharZeroQuotData) (g r : ℕ) (t : Fin r → E.K) (x : E.K),
   E.FamImpl g t → AlgebraicIndependent ℚ t → AlgOfSize g E.y x →
   IsIntegral (Algebra.adjoin (gen (Empty.elim : Empty → E.K)) (Set.range t)) x →
   ∀ M : Polynomial (MvPolynomial (Fin r) ℤ), M.Monic →

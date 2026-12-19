@@ -34,7 +34,7 @@ theorem subalgebraIff_9 {F : Type} [Field F] [NumberField F] {n m : ℕ}
   rw [this]
 
 theorem arithmeticSmoothCurve_15 {F : Type} [Field F] [NumberField F] {P : Pair F}
-    {S : Finset (HeightOneSpectrum (𝓞 F))} (hS : P.PrimeIsDedekindDomainCondition S) : P.C.PrimeIsDedekindDomainCondition S :=
+    {S : Finset (HeightOneSpectrum (𝓞 F))} (hS : P.IsGoodOutside S) : P.C.IsGoodOutside S :=
   fun l hl => by
     obtain ⟨𝒳, Z, t, i, z, hs, hp, hpb, -⟩ := hS l hl
     exact ⟨𝒳, t, i, hs, hp, hpb⟩
@@ -49,8 +49,8 @@ theorem valuationIffFinitePlace
 
 theorem pairInProof_17
     (G : DomIntegralIdentityFinFaceData) {F : Type} [Field F] [NumberField F] (C : SmoothCurve F) (x : C.Point)
-    {S : Finset (HeightOneSpectrum (𝓞 F))} (hS : C.PrimeIsDedekindDomainCondition S) :
-    (⟨C, x, ∅, by simp, by simp⟩ : Pair F).PrimeIsDedekindDomainCondition S := fun l hl => by
+    {S : Finset (HeightOneSpectrum (𝓞 F))} (hS : C.IsGoodOutside S) :
+    (⟨C, x, ∅, by simp, by simp⟩ : Pair F).IsGoodOutside S := fun l hl => by
   have := ((G.ratFunc_32 F C x (FinitePlace.mk l) _ (valuationIffFinitePlace l)).1).mp
     (hS l hl)
   simpa [Pair.SpaceDetIdentityCondition] using this

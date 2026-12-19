@@ -15,7 +15,7 @@ structure submoduleInProof_22 (D : Dt) (E : dualNumber) where
   P : ∀ j, Lie.IntermediateFieldMatrixSubmoduleData D.L D.y₀ E (A j) (U j)
   cm : Lie.FiniteDimensionalStarCondition E
   sum : ⨆ j, U j = ⊤ ∧ ∀ i j, i ≠ j → U i ≤ D.cenImpl (U j)
-  mulEqPow_2 : ∀ j, (P j).FullImpl ∧ (A j)ᵀ = A j ∧ 2 ≤ r j ∧ ∃ σ, (P j).μ σ ≠ 0
+  mulEqPow_2 : ∀ j, (P j).ConjugatesCommute ∧ (A j)ᵀ = A j ∧ 2 ≤ r j ∧ ∃ σ, (P j).μ σ ≠ 0
 def submoduleInProof_22.ForAllDataInProof {D : Dt} {E : dualNumber} (p : submoduleInProof_22 D E) : Prop :=
   ∀ j σ μ, Lie.TwoNegCondition (p.A j) ((p.P j).μ σ) μ → ∃ σ', (p.P j).μ σ' = μ
 def CastAddCondition (D : Dt) : Prop := ∃ E, ∃ p : submoduleInProof_22 D E, p.ForAllDataInProof
@@ -39,7 +39,7 @@ def SubmoduleCondition_11 : Prop := ∀ (𝔤 : Type) [LieRing 𝔤] [LieAlgebra
 def MatrixLieCondition : Prop := ∀ D : Dt, ∃ (m : ℕ) (F : Fin m → Dt) (π : ∀ j, Matrix (Fin (F j).n) (Fin D.n) ℚ),
   (∀ j, Lie.SubmoduleColIdentityCondition (F j).L ∧ (F j).y₀ ≠ 0 ∧ D.Hom (F j) (π j) ∧ (π j).rank = (F j).n) ∧
     ∀ x, (∀ j, π j *ᵥ x = 0) → ∀ y ∈ D.X, ad D.L ℝ y *ᵥ isAdicCompleteIdeal x = 0
-def LieFullCondition : Prop := ∀ (D : Dt) E r A (P : Lie.IntermediateFieldMatrixSubmoduleData D.L D.y₀ E (r := r) A ⊤), Lie.FiniteDimensionalStarCondition E → P.FullImpl → D.y₀ ≠ 0 →
+def LieFullCondition : Prop := ∀ (D : Dt) E r A (P : Lie.IntermediateFieldMatrixSubmoduleData D.L D.y₀ E (r := r) A ⊤), Lie.FiniteDimensionalStarCondition E → P.ConjugatesCommute → D.y₀ ≠ 0 →
   Lie.Ab A (Set.range P.μ) → ∃ D' α z, KInProof D D' α z ∧ Nonempty (submoduleInProof_22 D' E)
 def NumberFieldFinrankCondition_2 : Prop := ∀ (s : Finset dualNumber) (n : ℕ), (∀ E ∈ s, Lie.FiniteDimensionalStarCondition E) → ∃ (r : ℕ) (E : dualNumber), r.Prime ∧ 3 < r ∧ Lie.FiniteDimensionalStarCondition E ∧ InjInjectivePadicValNatData r n E ∧
   ∀ E' ∈ s, E' ≤ E ∧ n * Module.finrank ℚ E' ≤ Module.finrank ℚ E

@@ -2,7 +2,7 @@ import P.GaussianGeometryEstimates.ExplicitResidueBounds.MCondition
 import P.GaussianGeometryEstimates.ExplicitResidueBounds.ExplicitBoundsCondition2
 import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.LowStepFtopDataMono
 import P.Framework.SubmoduleSystems.LatticeSystemsAndDegrees.SubHI
-import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.ScalarColumnImage
+import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.LocalBoxSumDefect
 
 open scoped NNReal BigOperators
 

@@ -7,7 +7,7 @@ namespace PureShimura.GaloisRepresentations.MvPowerSeriesMonomialCondition
 open Matrix NumberField Module L AdicIndexBounds.NormNatCastEqOneIffPadicTheory B Filter Topology
 open SubgroupZModCondition (MatrixSubmoduleArithmeticAction isAlgebraicIff MvPolynomialIsHomogeneousCondition_2 subringInProof MatrixTranslateIsSymmPhaseCases)
 open E (snocLast PushLamCondition canonicalHeights_3 CoreConditionGeneralPosition SubalgebraNumberFieldCondition ModelSequenceOfBlowupsCondition_2)
-open SpecialClosureComplexity hiding valuationSubringInProof GeneralPositionImpl InjInjectivePadicValNatData
+open SpecialClosureComplexity hiding valuationSubringInProof BoundedStabilizers InjInjectivePadicValNatData
 open SpecialClosureComplexity.R (valuationLeOne_6 normLeHeight coeffLeCard integralBoundLeLinearMap integralBoundBound integralBoundMembership qParamIff matrixIdentity_62 colIdentity_2 matrixIdentity_94)
 open AdicIndexBounds (Val matrixInProof_25 valuationSubringInProof subIffIdeal)
 open PureShimura.LT (linearMapCompLeft algebraMapIdentity_14 algebraMapMapMulVecEq)
@@ -49,7 +49,7 @@ theorem idealMemAdjoin (inrEqPow : ValuationPrimesAevalIdentity) (commuteRefl : 
   rw [addIdentity_2, add_mulVec, z1Impl b q s hs, zero_add]
   exact integralBoundEqZero_6 g.fullEqSingle.2.2 c (integralBoundIdentity.ge ⟨s2 ▸ hc, bMemIntegralBound p'⟩) b (bMemIntegralBound q')
 theorem denDvdQ {U : CoeffConstantZeroCondition D.n} {N N' : ℕ} (o : 0 < N') (q : ℚ) (e : q * N = N') (h : ∀ a, ∃ b b', zeroLocusGt b' = q • zeroLocusGt b ∧ zeroLocusGt b ∈ U ∧
-    ∀ x ∈ U, ((N : ℚ) • zeroLocusGt a - zeroLocusGt b) ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ x = 0) : D.MatrixSubmoduleCondition U N' := ⟨o, fun a => by
+    ∀ x ∈ U, ((N : ℚ) • zeroLocusGt a - zeroLocusGt b) ⬝ᵥ killingMatrix D.L ℚ *ᵥ x = 0) : D.MatrixSubmoduleCondition U N' := ⟨o, fun a => by
   obtain ⟨b, b', f, u, k⟩ := h a
   exact ⟨b', f ▸ U.smul_mem q u, fun x v => by rw [f, ← e, mul_smul, ← smul_sub, smul_dotProduct, k x v, smul_zero]⟩⟩
 theorem factorialBoundCut (gen : SubfieldSubringCondition) (inrEqPow : ValuationPrimesAevalIdentity) (coeffIffRange : PrimeCanonicalHeightsCondition) (log : EncArrCondition) (fullCondition_65 : NumberFieldMatrixCondition) (commuteRefl : ValuationConditionLieCondition) (pxImpl : AdicIndexBounds.MatrixSubalgebraCondition) : CasesZeroCondition S := fun x ty D U₀ s cr => by
@@ -69,7 +69,7 @@ theorem factorialBoundCut (gen : SubfieldSubringCondition) (inrEqPow : Valuation
       exact_mod_cast (Nat.le_succ B).trans (Nat.le_mul_of_pos_right _ n0))
   have hValuePos_3 := o.1
   have d0 : (0 : ℝ) ≤ finrank ℚ k := Nat.cast_nonneg _
-  have constantZeroImpl : (0 : ℝ) ≤ B := B.cast_nonneg
+  have argumentInProof_141 : (0 : ℝ) ≤ B := B.cast_nonneg
   have x2Impl : ∀ p : ℝ, 0 ≤ p → 2 ≤ X + p := fun p q => by simp only [X]; linarith
   have hX : ∀ p : ℝ, 0 ≤ p → (finrank ℚ k + η + ((B + 1) * N : ℕ) + 2 + p) ^ c' ≤ (X + p) ^ ((1 + (1 * b + 1) + 1) * c') := fun p q =>
     powMulPowLePowLeft (le_of_eq_of_le (by push_cast; ring) (addLePow_6 (x2Impl p q) (valuationEqOne_3 (a := finrank ℚ k + η + 2 + p) (by simp only [X]; linarith)) (powAddMulLeMul (x2Impl p q)

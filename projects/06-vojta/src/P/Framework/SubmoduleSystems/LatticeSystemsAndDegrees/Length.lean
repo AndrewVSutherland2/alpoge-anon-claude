@@ -84,7 +84,7 @@ theorem submoduleSystemIdentity_2 {R : Type} [CommRing R] {M : SubmoduleSystem.{
       ((Sub.pi U).map (Matrix.of fun k (p : Unit × ι) => t k p.2)).1 := by
   classical
   refine le_antisymm (iSup_le fun i y hy => ?_) ?_
-  · obtain ⟨w, hw, rfl⟩ := scalarColumnImageIff.1 hy
+  · obtain ⟨w, hw, rfl⟩ := columnImageIff.1 hy
     refine ⟨fun p => if p.2 = i then w else 0, submoduleSystemIff.2 fun j => ?_, funext fun k => ?_⟩
     · by_cases h : j = i
       · simpa [h] using hw
@@ -95,7 +95,7 @@ theorem submoduleSystemIdentity_2 {R : Type} [CommRing R] {M : SubmoduleSystem.{
     have sum : arithmeticAction M.W (Matrix.of fun k (p : Unit × ι) => t k p.2) x = ∑ i, fun k => t k i • x ((), i) :=
       funext fun k => by simp [arithmeticActionEqSum, Fintype.sum_prod_type]
     rw [sum]
-    exact Submodule.sum_mem _ fun i _ => Submodule.mem_iSup_of_mem i (scalarColumnImageIff.2 ⟨_, submoduleSystemIff.1 hx i, rfl⟩)
+    exact Submodule.sum_mem _ fun i _ => Submodule.mem_iSup_of_mem i (columnImageIff.2 ⟨_, submoduleSystemIff.1 hx i, rfl⟩)
 
 section strictInProof_6
 variable {L L' : Type*} [CompleteRankLattice L] [CompleteRankLattice L'] (f : BoundedLatticeHom L L') (hvImpl : ∀ a, val (f a) = val a)

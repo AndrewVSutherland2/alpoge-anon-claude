@@ -11,7 +11,7 @@ open ArithmeticProofFramework.ZerosVariant
 
 noncomputable section
 open scoped NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {h : SubmoduleMaskElimMaskData L}
@@ -64,17 +64,17 @@ theorem xBound_6 (hI : ValuationSubringDistCondition h) (p : valuationSubringInP
   set a : σ → h.W.M.F := fun α => s α • entropyFiltration h.W (X'' α)
   set v : σ → h.W.M.F := fun α => s α • entropyFiltration h.W (MvPolynomialCardCondition_5 α)
   have ha : ∀ α, a α ∈ {z : h.W.M.F | IsPolarToInvariants z ∧ ResidueGeometry.IsFixedByStabilizer (T α) z} :=
-    fun α => ZeroFreeHalfPlane.Field.QuantitativeImpl.matrixConditionMembership_2 (hL α) (hXEqSubmoduleInjective α) (s α)
+    fun α => ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.matrixConditionMembership_2 (hL α) (hXEqSubmoduleInjective α) (s α)
   have hvImpl : ∀ α, v α ∈ {z : h.W.M.F | IsPolarToInvariants z ∧ ResidueGeometry.IsFixedByStabilizer (T α) z} :=
-    fun α => ZeroFreeHalfPlane.Field.QuantitativeImpl.matrixConditionMembership_2 (hL α) (hXMembershipIdentity α) (s α)
+    fun α => ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.matrixConditionMembership_2 (hL α) (hXMembershipIdentity α) (s α)
   have haVImpl : ∀ α, ResidueGeometry.IsFixedByStabilizer (X'' α) (a α) :=
-    fun α => (submoduleMatrixIsClosed _).1.smul _ _ (submoduleMatrix_3 ((hL α).rootSharpMordellConjecture (hXEqSubmoduleInjective α)))
+    fun α => (submoduleMatrixIsClosed _).1.smul _ _ (submoduleMatrix_3 ((hL α).of_isDeterminedBy (hXEqSubmoduleInjective α)))
   have hvX : ∀ α, ResidueGeometry.IsFixedByStabilizer (X α) (v α) :=
-    fun α => ((submoduleMatrixIsClosed _).1.smul _ _ (submoduleMatrix_3 ((hL α).rootSharpMordellConjecture (hXMembershipIdentity α)))).mono (hEV α)
+    fun α => ((submoduleMatrixIsClosed _).1.smul _ _ (submoduleMatrix_3 ((hL α).of_isDeterminedBy (hXMembershipIdentity α)))).mono (hEV α)
   have hValuationLtOne_3 : ∀ α, ResidueGeometry.IsFixedByStabilizer (pairVariables (X'' α) (Y₀ α)) (v α) :=
-    fun α => ((submoduleMatrixIsClosed _).1.smul _ _ (submoduleMatrix_3 ((hL α).rootSharpMordellConjecture (hXMembershipIdentity α)))).mono (hXIdentity_12 α)
+    fun α => ((submoduleMatrixIsClosed _).1.smul _ _ (submoduleMatrix_3 ((hL α).of_isDeterminedBy (hXMembershipIdentity α)))).mono (hXIdentity_12 α)
   set ψ : (σ → h.W.M.F) → ℝ := fun x => (h.surjectiveIffValuation p).b y ((h.surjectiveIffValuation p).isUnitIffEval (boxSum Finset.univ x ⊞₂ r)) with hψ
-  have s₁ := ZeroFreeHalfPlane.Field.QuantitativeImpl.spanBound_7 hI p eReal_10 hIndepGt hr hr0 hy0 ha haVImpl i₁ subalgebraMatrixGt s
+  have s₁ := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.spanBound_7 hI p eReal_10 hIndepGt hr hr0 hy0 ha haVImpl i₁ subalgebraMatrixGt s
   have cellsInProof_27 : -(Fintype.card σ * s₀ * o) ≤ ∑ α, (s α : ℝ) * conePairing y (entropyFiltration h.W (C α)) := by
     have h : ∀ α ∈ Finset.univ, -((s₀ : ℝ) * o) ≤ (s α : ℝ) * conePairing y (entropyFiltration h.W (C α)) := by
       intro α _
@@ -92,14 +92,14 @@ theorem xBound_6 (hI : ValuationSubringDistCondition h) (p : valuationSubringInP
   have he : ∀ α, e α = s α • entropyFiltration h.W (pairVariables (MvPolynomialCardCondition_5 α) (Y' α)) := fun α => by
     simp only [e, v]
     rw [(entropyFiltration_pair_and_orthogonal_of_indep ((hIndepEqIndepIff α).mono (hEV α) (ExportDependsOnTheory.submoduleInjectiveSubmodule _))).1, boxIdentity]
-  have hK : ∀ α, SmulBoxSpanDisjointUnionRightData {z : h.W.M.F | IsPolarToInvariants z ∧ ResidueGeometry.IsFixedByStabilizer (T α) z} := fun α => ZeroFreeHalfPlane.Field.QuantitativeImpl.matrixConditionSubmoduleMatrix_3 _
+  have hK : ∀ α, SmulBoxSpanDisjointUnionRightData {z : h.W.M.F | IsPolarToInvariants z ∧ ResidueGeometry.IsFixedByStabilizer (T α) z} := fun α => ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.matrixConditionSubmoduleMatrix_3 _
   have hInvZpow_2 : ∀ α, ac α ∈ {z : h.W.M.F | IsPolarToInvariants z ∧ ResidueGeometry.IsFixedByStabilizer (T α) z} :=
-    fun α => (hK α).box _ (ha α) _ (ZeroFreeHalfPlane.Field.QuantitativeImpl.matrixConditionMembership_2 (hL α) (subalgebraMatrixGt α) (s α))
+    fun α => (hK α).box _ (ha α) _ (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.matrixConditionMembership_2 (hL α) (subalgebraMatrixGt α) (s α))
   have hem : ∀ α, e α ∈ {z : h.W.M.F | IsPolarToInvariants z ∧ ResidueGeometry.IsFixedByStabilizer (T α) z} :=
-    fun α => (hK α).box _ (hvImpl α) _ (ZeroFreeHalfPlane.Field.QuantitativeImpl.matrixConditionMembership_2 (hL α) (hSubmoduleMatrixEqBox α) (s α))
+    fun α => (hK α).box _ (hvImpl α) _ (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.matrixConditionMembership_2 (hL α) (hSubmoduleMatrixEqBox α) (s α))
   have hSubmoduleMatrixMembership : ∀ x : σ → h.W.M.F, (∀ α, x α ∈ {z : h.W.M.F | IsPolarToInvariants z ∧ ResidueGeometry.IsFixedByStabilizer (T α) z}) →
       (boxSum Finset.univ x ⊞₂ r).firstMoment = 0 := fun x hx => by
-    rw [L2Filtration.addIdentity, ((ZeroFreeHalfPlane.Field.QuantitativeImpl.matrixConditionSubmoduleMatrix_3 (h := h) (fun ω α => T α ω)).spanInProof (fun β _ =>
+    rw [L2Filtration.addIdentity, ((ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.matrixConditionSubmoduleMatrix_3 (h := h) (fun ω α => T α ω)).spanInProof (fun β _ =>
       ⟨(hx β).1, (hx β).2.mono fun ω ω' hω => congrFun hω β⟩)).1.eNNRealLeBall, hr0.eNNRealLeBall, add_zero]
   have hdist : dist (boxSum Finset.univ ac ⊞₂ r) (boxSum Finset.univ e ⊞₂ r) ≤ Fintype.card σ * s₀ * φ := by
     refine (distBound _ _ _ _).trans ?_
@@ -119,12 +119,12 @@ theorem xBound_6 (hI : ValuationSubringDistCondition h) (p : valuationSubringInP
   have s₂' : ψ ac - radius y * (Fintype.card σ * s₀ * φ) ≤ ψ e := by
     have := (abs_le.1 s₂).2
     nlinarith [mul_le_mul_of_nonneg_left hdist hny]
-  have s₃ := ZeroFreeHalfPlane.Field.QuantitativeImpl.spanBound_8 hI p eReal_10 hIndepGt hr hr0 hy0 hvImpl hvX (fun α => ExportDependsOnTheory.submoduleHASubmodule (hXY α)) i₃ hSubmoduleMatrixEqBox
-    (fun α => ZeroFreeHalfPlane.Field.QuantitativeImpl.submoduleMatrixGt_2 hy xMembership_2 α (ExportDependsOnTheory.submoduleInjectiveSubmodule _)) s
-  have s₄ := ZeroFreeHalfPlane.Field.QuantitativeImpl.spanBound_7 hI p eReal_10 hIndepGt hr hr0 hy0 hvImpl hValuationLtOne_3 i₄ hSubmoduleInjectiveIdentity s
+  have s₃ := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.spanBound_8 hI p eReal_10 hIndepGt hr hr0 hy0 hvImpl hvX (fun α => ExportDependsOnTheory.submoduleHASubmodule (hXY α)) i₃ hSubmoduleMatrixEqBox
+    (fun α => ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.submoduleMatrixGt_2 hy xMembership_2 α (ExportDependsOnTheory.submoduleInjectiveSubmodule _)) s
+  have s₄ := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.spanBound_7 hI p eReal_10 hIndepGt hr hr0 hy0 hvImpl hValuationLtOne_3 i₄ hSubmoduleInjectiveIdentity s
   have hMatrixIdentity_53 : ∑ α, (s α : ℝ) * conePairing y (entropyFiltration h.W (Rx α)) = 0 := by
     refine Finset.sum_eq_zero fun α _ => ?_
-    have hfr := ZeroFreeHalfPlane.Field.QuantitativeImpl.submoduleMatrixGt_2 (h := h) (G := G) hy xMembership_2 α (hXIdentity_13 α)
+    have hfr := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.submoduleMatrixGt_2 (h := h) (G := G) hy xMembership_2 α (hXIdentity_13 α)
     have hip := matrixIdentity_19 (W := h.W) (i₄ α).symm hfr
     rw [hip.2, mul_zero]
   have hend : (fun α => v α ⊞₂ s α • entropyFiltration h.W (Rx α)) =
@@ -141,4 +141,4 @@ theorem xBound_6 (hI : ValuationSubringDistCondition h) (p : valuationSubringInP
   have hXInProof_11 : ψ e ≤ ψ v := s₃
   linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

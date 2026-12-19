@@ -122,24 +122,24 @@ theorem mulIdentity_1341 (σ : F →+* ℂ) {n : ℕ} (i : Fin n) (x : Fin n →
     rw [Pi.single_apply, if_neg hj, map_zero, zero_mul]
   · intro hn; exact absurd (Finset.mem_univ i) hn
 
-theorem unfoldLeCiSupLe_2 {n : ℕ} (x : Fin n → ℤ) (i : Fin n) : |(x i : ℝ)| ≤ arithmeticRoth_4 x := by
-  unfold arithmeticRoth_4
+theorem unfoldLeCiSupLe_2 {n : ℕ} (x : Fin n → ℤ) (i : Fin n) : |(x i : ℝ)| ≤ intSupNorm x := by
+  unfold intSupNorm
   exact le_ciSup (Set.finite_range fun k => |(x k : ℝ)|).bddAbove i
 
 theorem sumBound_213 {n : ℕ} (α : Fin n → F) (i₀ : Fin n) (σ : F →+* ℂ) (x : Fin n → ℤ) :
     ∏ i : Fin n, ‖∑ j : Fin n, σ (consSingle_2 α (succInProof_6 i₀ i) j) * (x j : ℂ)‖ ≤
-      ‖∑ j, σ (α j) * (x j : ℂ)‖ * arithmeticRoth_4 x ^ (n - 1) := by
+      ‖∑ j, σ (α j) * (x j : ℂ)‖ * intSupNorm x ^ (n - 1) := by
   classical
   rw [← Finset.mul_prod_erase Finset.univ _ (Finset.mem_univ i₀)]
   simp only [consSingleIdentity]
   refine mul_le_mul_of_nonneg_left ?_ (norm_nonneg _)
   calc ∏ i ∈ Finset.univ.erase i₀, ‖∑ j : Fin n, σ (consSingle_2 α (succInProof_6 i₀ i) j) * (x j : ℂ)‖
-      ≤ ∏ _i ∈ Finset.univ.erase i₀, arithmeticRoth_4 x := by
+      ≤ ∏ _i ∈ Finset.univ.erase i₀, intSupNorm x := by
         refine Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _) (fun i hi => ?_)
         rw [singleIdentity_145 α (Finset.ne_of_mem_erase hi), mulIdentity_1341,
           Complex.norm_intCast]
         exact unfoldLeCiSupLe_2 x i
-    _ = arithmeticRoth_4 x ^ (n - 1) := by
+    _ = intSupNorm x ^ (n - 1) := by
         rw [Finset.prod_const, Finset.card_erase_of_mem (Finset.mem_univ _), Finset.card_univ,
           Fintype.card_fin]
 

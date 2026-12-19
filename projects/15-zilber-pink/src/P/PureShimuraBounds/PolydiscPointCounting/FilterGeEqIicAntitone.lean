@@ -15,7 +15,7 @@ theorem euImpl (N : Fin a → MatrixMvPolynomialCondition D.n ℚ) (k) : isAdicC
 theorem isUnitIffEval (l : a ≤ X) (v : ∀ j, ‖N j‖ ≤ X) (k) : ‖U N (subMemSubmodule k)‖ ≤ (X : ℝ) ^ 2 :=
   (norm_sum_le _ _).trans ((sum_le_card_nsmul _ _ (X : ℝ) fun j _ => by rw [subMemSubmodule]; split_ifs <;> simp [v j]).trans
     (by rw [card_univ, Fintype.card_fin, nsmul_eq_mul, sq]; gcongr))
-theorem mulSumProdUnivTwo (b : ContainsSpecialLinearImpl X) (s : MatrixDerivationCondition D.L X) (v : Bd X 1 p) (u : ‖x‖ ≤ X) : Bd X 18 (q p x) :=
+theorem mulSumProdUnivTwo (b : IsLarge X) (s : Small D.L X) (v : Bd X 1 p) (u : ‖x‖ ≤ X) : Bd X 18 (q p x) :=
   have n := s.1
   have c := (supportLeLog s (toSubmoduleAlg u)).mul n (supportLeLog s (toSubmoduleAlg u))
   (v.algebraicIndependentEqZero.mul n (k' := 14) (M' := D.summableGtExp x) fun i j => (abs_neg _).trans_le ((matrixTrace s).mul n (Bd.add (k := 8) b (fun i j => by
@@ -23,8 +23,8 @@ theorem mulSumProdUnivTwo (b : ContainsSpecialLinearImpl X) (s : MatrixDerivatio
     rw [one_apply]; split_ifs
     exacts [by simpa using this, by simp]) (by rw [two_smul, sq]; exact c.add b c)) i j)).mul n v
 theorem vandermondeGtDet (Q : FlipCondition n ℤ) : (SiegelModularVarieties.matrixInProof_33 Q).det = Q.det := ((Int.castRingHom ℝ).map_det Q).symm
-theorem fderivIdentityMem (b : ContainsSpecialLinearImpl X) (s : MatrixDerivationCondition D.L X) : Bd X (D.n + 4 * D.n) (isKillingDistinct D.L ℝ)⁻¹ :=
-  Bd.fderivIdentity (P := isKillingDistinct D.L ℤ) b s.1 (fun e => detNeZero (R := ℝ) D.mem ((vandermondeGtDet (isKillingDistinct D.L ℤ)).trans (by rw [e, Int.cast_zero]))) (matrixTrace s)
+theorem fderivIdentityMem (b : IsLarge X) (s : Small D.L X) : Bd X (D.n + 4 * D.n) (killingMatrix D.L ℝ)⁻¹ :=
+  Bd.fderivIdentity (P := killingMatrix D.L ℤ) b s.1 (fun e => detNeZero (R := ℝ) D.mem ((vandermondeGtDet (killingMatrix D.L ℤ)).trans (by rw [e, Int.cast_zero]))) (matrixTrace s)
 theorem instValuationSubringMax {v : MatrixMvPolynomialCondition n ℚ} (s : ∀ i, IsAlgebraicSubringCondition X (v i)) : ‖isAdicCompleteIdeal v‖ ≤ X + 1 := (pi_norm_le_iff_of_nonneg (by positivity)).2 fun i => by
   show |(v i : ℝ)| ≤ _
   simpa using (K.OptMemAlgebraicClosureIffTheory.denIsIntegral X _ (K.OptMemAlgebraicClosureIffTheory.algebraMapIff_2 (Rat.castHom ℂ) (s i))).1

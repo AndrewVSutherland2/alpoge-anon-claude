@@ -12,18 +12,18 @@ open Ideal (span)
 open Ideal.Quotient (mk)
 variable {n l p c k : ℕ} {H : SingleSubmoduleSpanCoprimeData n l} {μ : Fin l → ℤ} {Λ : ChevalleyGroups.LtImpl l} {A B : Type} [CommRing A] [CommRing B] {g g' g'' : FlipCondition n A}
 
-theorem supportIdentity (γ : ChevalleyGroups.TwoFamGenSymData H A) {S} {y : MatrixMvPolynomialCondition n A} (h : ∀ a, -H.wt a ∉ S → (isKillingDistinct H.L A *ᵥ y) a = 0) : y ∈ ChevalleyGroups.submoduleInProof_108 H A S := by
+theorem supportIdentity (γ : ChevalleyGroups.TwoFamGenSymData H A) {S} {y : MatrixMvPolynomialCondition n A} (h : ∀ a, -H.wt a ∉ S → (killingMatrix H.L A *ᵥ y) a = 0) : y ∈ ChevalleyGroups.submoduleInProof_108 H A S := by
   obtain ⟨v, a, b, -⟩ := ChevalleyGroups.vMemSubmodule_4 (H := H) S y
-  have : isKillingDistinct H.L A *ᵥ (v - y) = 0 := funext fun i => by
+  have : killingMatrix H.L A *ᵥ (v - y) = 0 := funext fun i => by
     by_cases e : -H.wt i ∈ S
     · exact ChevalleyGroups.submatrixEqMul b (not_not.2 e)
     · rw [mulVec_sub, Pi.sub_apply, ChevalleyGroups.submatrixEqMul a e, h i e, sub_zero]; rfl
   have : v - y = 0 := by rw [← one_mulVec (v - y), ← nonsing_inv_mul _ γ.isKillingDistinct, ← mulVec_mulVec, this, mulVec_zero]
   exact sub_eq_zero.1 this ▸ a
-theorem isNilpotentMemSubmodule (u : IsUnit (isKillingDistinct H.L A).det) : ∑ i, ad H.L A ((isKillingDistinct H.L A)⁻¹ *ᵥ Pi.single i 1) * ad H.L A (Pi.single i 1) = 1 := by
-  have d : ∀ i x, ((isKillingDistinct H.L A)⁻¹ *ᵥ Pi.single i 1) ⬝ᵥ isKillingDistinct H.L A *ᵥ x = x i := fun i x => by
+theorem isNilpotentMemSubmodule (u : IsUnit (killingMatrix H.L A).det) : ∑ i, ad H.L A ((killingMatrix H.L A)⁻¹ *ᵥ Pi.single i 1) * ad H.L A (Pi.single i 1) = 1 := by
+  have d : ∀ i x, ((killingMatrix H.L A)⁻¹ *ᵥ Pi.single i 1) ⬝ᵥ killingMatrix H.L A *ᵥ x = x i := fun i x => by
     rw [L.traceIdentityTraceMulCommEq, mulVec_mulVec, mul_nonsing_inv _ u, one_mulVec, dotProduct_single, mul_one]
-  have : isKillingDistinct H.L A * ∑ i, ad H.L A ((isKillingDistinct H.L A)⁻¹ *ᵥ Pi.single i 1) * ad H.L A (Pi.single i 1) = isKillingDistinct H.L A := L.mvPolynomialIdentity_4 fun x y => by
+  have : killingMatrix H.L A * ∑ i, ad H.L A ((killingMatrix H.L A)⁻¹ *ᵥ Pi.single i 1) * ad H.L A (Pi.single i 1) = killingMatrix H.L A := L.mvPolynomialIdentity_4 fun x y => by
     rw [L.traceIdentity, ← mulVec_mulVec, sum_mulVec, mulVec_sum, dotProduct_sum]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [← mulVec_mulVec, ← neg_neg (x ⬝ᵥ _), ← L.vecMulTransposeDotProductMulVecEq, L.mulVecDotProductEq _ x, L.mulVecDotProductEq _ y, mulVec_neg, neg_dotProduct, dotProduct_neg,

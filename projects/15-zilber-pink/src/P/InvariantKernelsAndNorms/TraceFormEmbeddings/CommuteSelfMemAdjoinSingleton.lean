@@ -6,7 +6,7 @@ import P.PureShimuraVarieties.ShimuraDatumOperations.MulIdentityAndCongrRight
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.FixedLocusForms.sourceInProof
-open Matrix Finset SubmoduleSystem PureShimura.L PureShimura.Top.U
+open Matrix Finset TraceFormEmbeddings PureShimura.L PureShimura.Top.U
 open W (aevalIff_2 matrixInProof_6 TrdegOverCondition_2 IsStarProjectionCondition Pair)
 open InvariantKernel (instValuationSubringMax)
 open E.TraceCompCommExtIffMulVecTheory (prodGt mvPolynomialIff_2)
@@ -86,7 +86,7 @@ theorem completeSpaceCoeMemConnected {B : Fin b → FlipCondition m ℚ} (h : �
 end
 variable {D : Dt} {ρ : Fin D.n → FlipCondition m ℚ} {ψ a : FlipCondition m ℚ} {z : FlipCondition m ℝ} {t : Fin 2 → FlipCondition D.n ℚ} {e : Fin 2 → FlipCondition m ℚ} {y v : MatrixMvPolynomialCondition D.n ℝ}
 theorem traceIdentityMulVecNegMem (φ : R →ₗ[ℚ] ℚ) {X : FlipCondition D.n R} (h : X ∈ prodGt D.L R) : X.map φ ∈ TrdegOverCondition_2 D := fun x => arithmeticGeneratorsConditionEq φ (mvPolynomialIdentity_24 (R := R) x ▸ mvPolynomialIff_2.1 h _)
-theorem traceIdentityMulVecNegEq (h : PpImpl D.L y v) (u) : u ⬝ᵥ D.summableGtExp y *ᵥ v = u ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ v := by rw [TorCondition.traceIdentity_2, h, mulVec_neg, dotProduct_neg, neg_neg]
+theorem traceIdentityMulVecNegEq (h : PpImpl D.L y v) (u) : u ⬝ᵥ D.summableGtExp y *ᵥ v = u ⬝ᵥ killingMatrix D.L ℝ *ᵥ v := by rw [TorCondition.traceIdentity_2, h, mulVec_neg, dotProduct_neg, neg_neg]
 theorem iffMulVecNegNegEqIffEqNeg (h : y ∈ D.X) : v ∈ D.pp y ↔ PpImpl D.L y v := ⟨fun k => iffMatrixAddMulVec.2 (mulVecLinApplyMulVecMulVecEq h k), fun k => ⟨-_, (mulVec_neg _ _).trans (neg_eq_iff_eq_neg.2 (iffMatrixAddMulVec.1 k))⟩⟩
 theorem traceEqQ_2 {T : FlipCondition D.n ℝ} {r : MatrixMvPolynomialCondition D.n ℝ →ₗ[ℝ] FlipCondition m ℝ} (colIdentity : ∀ x y, r (ad D.L ℝ x *ᵥ y) = r x * r y - r y * r x) {E ζ : FlipCondition m ℝ} (l : ℝ)
     (eeImpl : E * E = E) (subalgebraMatrixOfReal : ∀ x, T *ᵥ x = x → Commute (r x) E) (commuteInProof_59 : ∀ x, Commute (r x) ζ) (commuteInProof_58 : Commute E ζ) {𝔭 : Set (MatrixMvPolynomialCondition D.n ℝ)}
@@ -143,29 +143,29 @@ theorem mvPolynomialIffCommute (i) (u : MatrixMvPolynomialCondition D.n R) : mvP
   fun h => valuationBound_5 (W := LinearMap.eqLocus (mvPolynomialInProof_5 R (t i)).mulVecLin .id) fun φ => (mvPolynomialIdentity_22 _ _).trans (congrArg (subIffIdeal R) ((k (φ ∘ u)).2
     (sumIdentity_226 ρ φ u ▸ arithmeticGeneratorsConditionEq φ h)))⟩
 theorem aevalIffEqElimCard (hy : y ∈ D.X) (f : ∀ i, aevalIff_2 (t i) y = y) : ∃ q : ℚ, 0 < q ∧ ∀ i, ∀ v ∈ D.pp y, aevalIff_2 (t i) v = v →
-    (elimCard_3 ρ v ^ 2 * matrixInProof_6 (e i)).trace = q * (v ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ v) := by
+    (elimCard_3 ρ v ^ 2 * matrixInProof_6 (e i)).trace = q * (v ⬝ᵥ killingMatrix D.L ℝ *ᵥ v) := by
   by_cases o : ∀ i, ∀ v ∈ D.pp y, aevalIff_2 (t i) v = v → v = 0
   · exact ⟨1, one_pos, fun i v a b => by simp [o i v a b, elimCard_3]⟩
   push Not at o
   obtain ⟨i, v₀, a0, b0Impl, c0⟩ := o
   obtain ⟨q, q0, h⟩ := p.prop
   suffices ∃ q' : ℚ, q = q' by obtain ⟨q, rfl⟩ := this; exact ⟨q, Rat.cast_pos.1 q0, fun i => h i y hy (f i)⟩
-  replace h : ∀ v ∈ D.pp y, matrixInProof_6 (t i) *ᵥ v = v → (matrixZModEqEval_2 ℝ ρ v ^ 2 * matrixInProof_6 (e i)).trace = q * (v ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ v) := h i y hy (f i)
+  replace h : ∀ v ∈ D.pp y, matrixInProof_6 (t i) *ᵥ v = v → (matrixZModEqEval_2 ℝ ρ v ^ 2 * matrixInProof_6 (e i)).trace = q * (v ⬝ᵥ killingMatrix D.L ℝ *ᵥ v) := h i y hy (f i)
   let 𝔭 := D.pp y ⊓ LinearMap.eqLocus (matrixInProof_6 (t i)).mulVecLin .id
   have hT : MvPolynomialIsHomogeneousCondition D.L (matrixInProof_6 (t i)) := matrixIdentity_14 (p.inv i).1.2.2
   have hθ := matrixInProof_71 (yMemPts hy).1
-  have xEqZero : matrixInProof_6 (t i) *ᵥ y = y := f i
+  have argumentInProof_444 : matrixInProof_6 (t i) *ᵥ y = y := f i
   have s : ∀ c, matrixInProof_21 D.L y *ᵥ c = c → matrixInProof_6 (t i) *ᵥ c = c → ∀ v ∈ 𝔭, ad D.L ℝ v *ᵥ c ∈ 𝔭 := fun c a b v m =>
     ⟨(iffMulVecNegNegEqIffEqNeg hy).2 ((hθ.colIdentity _ _).trans (by rw [a, (iffMulVecNegNegEqIffEqNeg hy).1 m.1, matrixMapNegEq, neg_mulVec])), (hT.colIdentity _ _).trans (by rw [b, show _ *ᵥ v = v from m.2]; rfl)⟩
   have subalgebraMatrixOfReal := fun x => (mvPolynomialIffCommute (R := ℝ) p i x).1
   have k : ∀ x ∈ Submodule.span ℝ (Set.image2 (ad D.L ℝ · *ᵥ ·) (𝔭 : Set _) 𝔭), matrixInProof_21 D.L y *ᵥ x = x ∧ matrixInProof_6 (t i) *ᵥ x = x ∧
-      (matrixZModEqEval_2 ℝ ρ x * matrixZModEqEval_2 ℝ ρ y * matrixInProof_6 (e i)).trace = q * (x ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ y) := fun x m => by
+      (matrixZModEqEval_2 ℝ ρ x * matrixZModEqEval_2 ℝ ρ y * matrixInProof_6 (e i)).trace = q * (x ⬝ᵥ killingMatrix D.L ℝ *ᵥ y) := fun x m => by
     induction m using Submodule.span_induction with
     | mem x m =>
       obtain ⟨v, a, w, b, rfl⟩ := m
       refine ⟨(hθ.colIdentity _ _).trans (by rw [(iffMulVecNegNegEqIffEqNeg hy).1 a.1, (iffMulVecNegNegEqIffEqNeg hy).1 b.1, matrixMapNegEq, neg_mulVec, mulVec_neg, neg_neg]),
         (hT.colIdentity _ _).trans (by rw [show _ *ᵥ v = v from a.2, show _ *ᵥ w = w from b.2]), ?_⟩
-      have c := s y matrixEqY xEqZero v a
+      have c := s y matrixEqY argumentInProof_444 v a
       have subIsSymm : ∀ X, (matrixZModEqEval_2 ℝ ρ v * X * matrixInProof_6 (e i)).trace = (X * matrixZModEqEval_2 ℝ ρ v * matrixInProof_6 (e i)).trace := fun X => by
         rw [mul_assoc, trace_mul_comm, mul_assoc, mul_assoc]; exact congrArg (fun Y => (X * Y).trace) (subalgebraMatrixOfReal v a.2).symm
       have s2 : (matrixZModEqEval_2 ℝ ρ (ad D.L ℝ v *ᵥ y) * matrixZModEqEval_2 ℝ ρ w * matrixInProof_6 (e i)).trace = (matrixZModEqEval_2 ℝ ρ w * matrixZModEqEval_2 ℝ ρ (ad D.L ℝ v *ᵥ y) * matrixInProof_6 (e i)).trace := by
@@ -183,21 +183,21 @@ theorem aevalIffEqElimCard (hy : y ∈ D.X) (f : ∀ i, aevalIff_2 (t i) y = y) 
     | add x y _ _ u v => simp only [map_add, add_mul, mul_add, trace_add, mulVec_add, add_dotProduct, u, v, and_self]
     | smul c x _ u => simp only [map_smul, smul_mul_assoc, trace_smul, mulVec_smul, smul_dotProduct, u, mul_smul_comm, and_self]
   obtain ⟨y', m, o⟩ := proj (TorCondition.posDefInProof hy) (Submodule.span ℝ (Set.image2 (ad D.L ℝ · *ᵥ ·) (𝔭 : Set _) 𝔭)) y
-  replace o : ∀ x ∈ _, (y - y') ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ x = 0 := fun x m => neg_eq_zero.1 ((k x m).1 ▸ TorCondition.traceIdentity_2 _ x ▸ o x m)
+  replace o : ∀ x ∈ _, (y - y') ⬝ᵥ killingMatrix D.L ℝ *ᵥ x = 0 := fun x m => neg_eq_zero.1 ((k x m).1 ▸ TorCondition.traceIdentity_2 _ x ▸ o x m)
   obtain ⟨k1Impl, k2Impl, k3⟩ := k y' m
   have c : ∀ v ∈ 𝔭, matrixInProof_6 (t i) *ᵥ v = v ∧ ad D.L ℝ v *ᵥ (y - y') = 0 := fun v a => ⟨a.2, by_contra fun n => by
-    have b := s (y - y') (by rw [mulVec_sub, matrixEqY, k1Impl]) (by rw [mulVec_sub, xEqZero, k2Impl]) v a
+    have b := s (y - y') (by rw [mulVec_sub, matrixEqY, k1Impl]) (by rw [mulVec_sub, argumentInProof_444, k2Impl]) v a
     have := (TorCondition.posDefInProof hy).dotProduct_mulVec_pos n
     rw [star_trivial, traceIdentityMulVecNegEq ((iffMulVecNegNegEqIffEqNeg hy).1 b.1), vecMulTransposeDotProductMulVecEq, o _ (Submodule.subset_span ⟨_, a, _, b, rfl⟩), neg_zero] at this
     exact this.false⟩
   have singleIdentity := Commute.map (p.inv i).2.2.2.2.2.1.symm matrixInProof_82
   have eeImpl : matrixInProof_6 (e i) * matrixInProof_6 (e i) = matrixInProof_6 (e i) := (map_mul matrixInProof_82 _ _).symm.trans (congrArg matrixInProof_82 (p.inv i).2.2.2.1)
   obtain ⟨q1Impl, e1⟩ := traceEqQ_2 (mulIdentity_849 p) 2 eeImpl subalgebraMatrixOfReal (fun x => mulIdentity_34 (commuteMvPolynomial p x) p.cm.2.2.2.2.2.1) (mulIdentity_34 singleIdentity p.cm.2.2.2.2.2.1) (by
-    have : Commute (Jy ρ z y) (matrixInProof_6 (e i)) := (commuteInProof_7 p singleIdentity (subalgebraMatrixOfReal y xEqZero).symm).symm
+    have : Commute (Jy ρ z y) (matrixInProof_6 (e i)) := (commuteInProof_7 p singleIdentity (subalgebraMatrixOfReal y argumentInProof_444).symm).symm
     exact (this.mul_pow 3).trans (by
-      rw [IsIdempotentElem.pow_succ_eq 2 eeImpl, pow_succ', mul_assoc, show Jy ρ z y ^ 2 * _ = _ from (p.two i y hy (f i)).1, mul_neg]; rfl)) m xEqZero k2Impl c
+      rw [IsIdempotentElem.pow_succ_eq 2 eeImpl, pow_succ', mul_assoc, show Jy ρ z y ^ 2 * _ = _ from (p.two i y hy (f i)).1, mul_neg]; rfl)) m argumentInProof_444 k2Impl c
   obtain ⟨q2Impl, e2⟩ := traceEqQ_2 (r := matrixInProof_14 D.L ℝ) mulIdentity_3 1 (mul_one 1) (fun _ _ => .one_right _) (fun _ => .zero_right _) (.zero_right _)
-    (by simpa [← matrixIdentity_13] using (yMemPts hy).1) m xEqZero k2Impl c
+    (by simpa [← matrixIdentity_13] using (yMemPts hy).1) m argumentInProof_444 k2Impl c
   rw [one_pow, one_mul, mul_one, ← matrixIdentity_13, ← matrixIdentity_13, ← traceIdentity] at e2
   refine ⟨q1Impl / 4 / q2Impl, ?_⟩
   push_cast

@@ -25,7 +25,7 @@ theorem logLeMul_17 {p l T : ℕ} (hp : p.Prime) (hl : l.Prime) (hplImpl : 2 * p
     ((Nat.Prime.coprime_iff_not_dvd hl).2 fun hd => absurd (Nat.le_of_dvd hValueNonneg_66 hd) (by omega)).symm
   have coeffInProof_52 : (c₁ * l).totient = c₁.totient * (l - 1) := by
     rw [Nat.totient_mul hFactorialIdentity_9, Nat.totient_prime hl]
-  have differentiableOnEqExp : Nat.log 2 c₁ ≤ Nat.log 2 p + 1 := by
+  have argumentInProof_397 : Nat.log 2 c₁ ≤ Nat.log 2 p + 1 := by
     have h1 : p < 2 ^ (Nat.log 2 p + 1) := Nat.lt_pow_succ_log_self (by norm_num) p
     have h2 : c₁ < 2 ^ (Nat.log 2 p + 2) := by
       rw [pow_succ]; omega

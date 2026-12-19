@@ -12,7 +12,7 @@ open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
 namespace ArtinLSeries.SomeEqIffExistsFinSuccTheory
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter ArtinLSeries.FullImpl
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter ArtinLSeries.CoreApproximation
 
 def consInProof_20 (g : TendstoFinsetSumCondition) (f : ℕ → ℕ) (r m k : ℕ) : Fin 3 → Unit × Fin (r + 1) → ℕ → ℝ → ℝ≥0 :=
   Fin.cons (fun α => rangeIndicator_6 g f r m α) fun _ => fun α => rangeIndicator_4 g f r k α
@@ -43,12 +43,12 @@ theorem measurableCondition_69 {n : ℕ} {a : ℕ → ℝ → ℝ≥0} (ha : Mea
 open Classical in
 theorem coreSubmoduleZMod {w : ZeroFreeHalfPlane.PairMemDomUpperData} {g : TendstoFinsetSumCondition} {f : ℕ → ℕ} {n r m k : ℕ} (hmkImpl : m + k = r) (hn : 1 ≤ n)
     {ϖ : ℝ≥0} (hϖ : ϖ ≠ 0) (P : Nat.Primes) (h7 : 7 ≤ (P : ℕ)) (asIdealInProof_4 : r < (P : ℕ))
-    (hAddBound_23 : IsSaturatedImpl.OfSupportFiniteCoeCondition (P : ℕ) n ϖ (rangeInProof_7 g f)) (hIsSaturatedIdentity : ∀ j μ, rangeIndicator_2 g f j μ = IsSaturatedImpl.adjoinEqTop (rangeInProof_7 g f) j μ)
+    (hAddBound_23 : ProfileConeEstimates.OfSupportFiniteCoeCondition (P : ℕ) n ϖ (rangeInProof_7 g f)) (hIsSaturatedIdentity : ∀ j μ, rangeIndicator_2 g f j μ = ProfileConeEstimates.adjoinEqTop (rangeInProof_7 g f) j μ)
     (hst : ∀ i α, MeasurableCondition n (consInProof_20 g f r m k i α))
     (E : MixedSampleSpace → Unit × Fin (r + 1) → ZMod ((P : ℕ) ^ n)) (hE : IsUniformLocal E) :
     coreInProof n ϖ m k g f P (submoduleZMod_63 k m E) = (3 : ℝ≥0) • ((((3 : ℕ) : ℝ≥0) * ϖ)⁻¹ •
             fibZMod (P : ℕ) (Finset.univ.image fun i => SpecAlgebraicClosureCarrier.idealInclusion (P : ℕ) (some ((![0, 1, 2] : Fin 3 → ℤ) i)))
-              (ShiftedCoefficientFamilies.onePointZMod_20 (w := w) P n ![0, 1, 2] artinLSeriesFilter_2 ϖ (fun i => padicIntDistinct (artinLSeriesFilter_2 i)) 0 (consInProof_20 g f r m k) E)
+              (ShiftedCoefficientFamilies.onePointZMod_20 (w := w) P n ![0, 1, 2] threePoints ϖ (fun i => padicIntDistinct (threePoints i)) 0 (consInProof_20 g f r m k) E)
               (ShiftedCoefficientFamilies.onePointZMod_21 (P : ℕ) (1, 0))) := by
   haveI : Fact (P : ℕ).Prime := ⟨P.2⟩
   set Z : MixedSampleSpace → Fin (r + 1) → ZMod ((P : ℕ) ^ n) := fun o l => E o ((), l) with spaceInProof_38
@@ -59,8 +59,8 @@ theorem coreSubmoduleZMod {w : ZeroFreeHalfPlane.PairMemDomUpperData} {g : Tends
   rw [smul_smul, hc]
   unfold coreInProof
   rw [dif_pos h7]
-  have hsub := IsSaturatedImpl.idealInclusionHrowsGt (w.sys P h7) w.fueterPolyaConjectureStatement asIdealInProof_4 hn hAddBound_23 hmkImpl hZImpl (ϖ := ϖ)
-  rw [show (fun o (i : Fin (m + 1)) => submoduleZMod_63 k m E o ((), i)) = fun ω => IsSaturatedImpl.intermediateFieldGt r k m (Z ω) from rfl, hsub]
+  have hsub := ProfileConeEstimates.idealInclusionHrowsGt (w.sys P h7) w.window_spec asIdealInProof_4 hn hAddBound_23 hmkImpl hZImpl (ϖ := ϖ)
+  rw [show (fun o (i : Fin (m + 1)) => submoduleZMod_63 k m E o ((), i)) = fun ω => ProfileConeEstimates.intermediateFieldGt r k m (Z ω) from rfl, hsub]
   have hP2 : (P : ℕ) ≠ 2 := by omega
   have himgImpl : (Finset.univ.image fun i => SpecAlgebraicClosureCarrier.idealInclusion (P : ℕ) (some ((![0, 1, 2] : Fin 3 → ℤ) i))) =
       {((0 : ZMod P) : OnePoint (ZMod P)), ((1 : ZMod P) : OnePoint (ZMod P)), ((2 : ZMod P) : OnePoint (ZMod P))} := by
@@ -68,9 +68,9 @@ theorem coreSubmoduleZMod {w : ZeroFreeHalfPlane.PairMemDomUpperData} {g : Tends
     simp [Fin.exists_fin_succ, SpecAlgebraicClosureCarrier.idealInclusion, eq_comm]
   have hptImpl : ShiftedCoefficientFamilies.onePointZMod_21 (P : ℕ) (1, 0) = OnePoint.infty := by
     simp [ShiftedCoefficientFamilies.onePointZMod_21]
-  have hn3 : IsSaturatedImpl.onePointZMod_3 (P : ℕ) = {((-1 : ZMod P) : OnePoint (ZMod P)), ((-2 : ZMod P) : OnePoint (ZMod P)),
+  have hn3 : ProfileConeEstimates.onePointZMod_3 (P : ℕ) = {((-1 : ZMod P) : OnePoint (ZMod P)), ((-2 : ZMod P) : OnePoint (ZMod P)),
       OnePoint.infty} := by
-    unfold IsSaturatedImpl.onePointZMod_3
+    unfold ProfileConeEstimates.onePointZMod_3
     simp [SpecAlgebraicClosureCarrier.idealInclusion]
   have h0 : SpecAlgebraicClosureCarrier.idealInclusion (P : ℕ) (some 0) = ((0 : ZMod P) : OnePoint (ZMod P)) := by
     simp [SpecAlgebraicClosureCarrier.idealInclusion]
@@ -84,9 +84,9 @@ theorem coreSubmoduleZMod {w : ZeroFreeHalfPlane.PairMemDomUpperData} {g : Tends
       intro v; fin_cases v <;> simp <;> omega
     have := aEqB_80 (hlt j) (hlt u) h'
     fin_cases j <;> fin_cases u <;> simp_all
-  have hlab : ∀ u : Fin 3, ShiftedCoefficientFamilies.onePointZMod_20 (w := w) P n ![0, 1, 2] artinLSeriesFilter_2 ϖ (fun i => padicIntDistinct (artinLSeriesFilter_2 i)) 0
+  have hlab : ∀ u : Fin 3, ShiftedCoefficientFamilies.onePointZMod_20 (w := w) P n ![0, 1, 2] threePoints ϖ (fun i => padicIntDistinct (threePoints i)) 0
       (consInProof_20 g f r m k) E (SpecAlgebraicClosureCarrier.idealInclusion (P : ℕ) (some ((![0, 1, 2] : Fin 3 → ℤ) u))) =
-      (ϖ * padicIntDistinct (artinLSeriesFilter_2 u)) • coneRev (w.sys P h7) n (ShiftedCoefficientFamilies.mulVecInProof 0 (consInProof_20 g f r m k u) ()) Z (artinLSeriesFilter_2 u) := by
+      (ϖ * padicIntDistinct (threePoints u)) • coneRev (w.sys P h7) n (ShiftedCoefficientFamilies.mulVecInProof 0 (consInProof_20 g f r m k u) ()) Z (threePoints u) := by
     intro u
     have hex : ∃ i, SpecAlgebraicClosureCarrier.idealInclusion (P : ℕ) (some ((![0, 1, 2] : Fin 3 → ℤ) i)) =
         SpecAlgebraicClosureCarrier.idealInclusion (P : ℕ) (some ((![0, 1, 2] : Fin 3 → ℤ) u)) := ⟨u, rfl⟩
@@ -97,8 +97,8 @@ theorem coreSubmoduleZMod {w : ZeroFreeHalfPlane.PairMemDomUpperData} {g : Tends
     simp only [Pi.zero_apply]
     unfold ShiftedCoefficientFamilies.coreInProof_5
     rw [dif_pos h7, Finset.univ_unique, spanIdentity_8]
-  have hMatrixIdentity_46 : ∀ u : Fin 3, u ≠ 0 → ((ϖ * padicIntDistinct (artinLSeriesFilter_2 u)) • ShiftedCoefficientFamilies.mulVecInProof (r := r) 0 (consInProof_20 g f r m k u) () :
-      FinSignTypeAttributeData r) = IsSaturatedImpl.centerInvariantNeNoneIffExists r k (ϖ • IsSaturatedImpl.artinLSeriesIsSaturated (m := m) (fun i => 3 * (m - i)) (rangeInProof_7 g f)) := by
+  have hMatrixIdentity_46 : ∀ u : Fin 3, u ≠ 0 → ((ϖ * padicIntDistinct (threePoints u)) • ShiftedCoefficientFamilies.mulVecInProof (r := r) 0 (consInProof_20 g f r m k u) () :
+      FinSignTypeAttributeData r) = ProfileConeEstimates.centerInvariantNeNoneIffExists r k (ϖ • ProfileConeEstimates.scaledStepProfile (m := m) (fun i => 3 * (m - i)) (rangeInProof_7 g f)) := by
     intro u hu
     funext i j μ
     have hi := i.isLt
@@ -107,7 +107,7 @@ theorem coreSubmoduleZMod {w : ZeroFreeHalfPlane.PairMemDomUpperData} {g : Tends
       · exact absurd rfl hu
       · rfl
       · rfl
-    have hcu : padicIntDistinct (artinLSeriesFilter_2 u) = 3 := by
+    have hcu : padicIntDistinct (threePoints u) = 3 := by
       fin_cases u
       · exact absurd rfl hu
       · rfl
@@ -115,28 +115,28 @@ theorem coreSubmoduleZMod {w : ZeroFreeHalfPlane.PairMemDomUpperData} {g : Tends
     rw [hu', hcu]
     · by_cases hik : (i : ℕ) < k
       · have h1 : ¬ (k ≤ (i : ℕ) ∧ (i : ℕ) - k ≤ m) := fun h => by omega
-        simp only [ShiftedCoefficientFamilies.mulVecInProof, Pi.smul_apply, smul_eq_mul, rangeIndicator_4, if_pos hik, IsSaturatedImpl.centerInvariantNeNoneIffExists, dif_neg h1,
+        simp only [ShiftedCoefficientFamilies.mulVecInProof, Pi.smul_apply, smul_eq_mul, rangeIndicator_4, if_pos hik, ProfileConeEstimates.centerInvariantNeNoneIffExists, dif_neg h1,
           Pi.zero_apply, mul_zero]
       · have h1 : k ≤ (i : ℕ) ∧ (i : ℕ) - k ≤ m := ⟨by omega, by omega⟩
-        simp only [ShiftedCoefficientFamilies.mulVecInProof, Pi.smul_apply, smul_eq_mul, rangeIndicator_4, if_neg hik, IsSaturatedImpl.centerInvariantNeNoneIffExists, dif_pos h1,
-          IsSaturatedImpl.artinLSeriesIsSaturated, nsmul_eq_mul, hIsSaturatedIdentity, add_zero]
+        simp only [ShiftedCoefficientFamilies.mulVecInProof, Pi.smul_apply, smul_eq_mul, rangeIndicator_4, if_neg hik, ProfileConeEstimates.centerInvariantNeNoneIffExists, dif_pos h1,
+          ProfileConeEstimates.scaledStepProfile, nsmul_eq_mul, hIsSaturatedIdentity, add_zero]
         rw [show m - ((i : ℕ) - k) = r - (i : ℕ) by omega]
         simp
         push_cast
         ring
-  have hRangeLagrangeBound : ((ϖ * padicIntDistinct (artinLSeriesFilter_2 0)) • ShiftedCoefficientFamilies.mulVecInProof (r := r) 0 (consInProof_20 g f r m k 0) () : FinSignTypeAttributeData r) =
-      ϖ • IsSaturatedImpl.artinLSeriesIsSaturated (m := r) (fun i => if (i : ℕ) ≤ m then 4 * (r - i) else 0) (rangeInProof_7 g f) := by
+  have hRangeLagrangeBound : ((ϖ * padicIntDistinct (threePoints 0)) • ShiftedCoefficientFamilies.mulVecInProof (r := r) 0 (consInProof_20 g f r m k 0) () : FinSignTypeAttributeData r) =
+      ϖ • ProfileConeEstimates.scaledStepProfile (m := r) (fun i => if (i : ℕ) ≤ m then 4 * (r - i) else 0) (rangeInProof_7 g f) := by
     funext i j μ
     simp only [consIdentity_5]
     by_cases himImpl : (i : ℕ) ≤ m
     · simp only [ShiftedCoefficientFamilies.mulVecInProof, Pi.smul_apply, smul_eq_mul, rangeIndicator_6, if_neg (not_lt.mpr himImpl), if_pos himImpl,
-        IsSaturatedImpl.artinLSeriesIsSaturated, nsmul_eq_mul, hIsSaturatedIdentity, add_zero, padicIntDistinct, artinLSeriesFilter_2]
+        ProfileConeEstimates.scaledStepProfile, nsmul_eq_mul, hIsSaturatedIdentity, add_zero, padicIntDistinct, threePoints]
       simp
       push_cast
       ring
     · have hmi : m < (i : ℕ) := by omega
       simp only [ShiftedCoefficientFamilies.mulVecInProof, Pi.smul_apply, smul_eq_mul, rangeIndicator_6, if_pos hmi, if_neg himImpl,
-        IsSaturatedImpl.artinLSeriesIsSaturated, Pi.zero_apply, mul_zero, zero_smul]
+        ProfileConeEstimates.scaledStepProfile, Pi.zero_apply, mul_zero, zero_smul]
   have hT : ∀ u : Fin 3, MeasurableConditionCondition n (ShiftedCoefficientFamilies.mulVecInProof (r := r) 0 (consInProof_20 g f r m k u) ()) :=
     fun u i => measurableCondition_69 (hst u ((), i)) _
   have hZModDistinct_2 : ((-1 : ZMod P) : OnePoint (ZMod P)) ≠ ((-2 : ZMod P) : OnePoint (ZMod P)) := by
@@ -147,17 +147,17 @@ theorem coreSubmoduleZMod {w : ZeroFreeHalfPlane.PairMemDomUpperData} {g : Tends
   rw [himgImpl, hptImpl, ShiftedCoefficientFamilies.zModIdentity_58 (P : ℕ) hP2 _ _ ?_ ?_ ?_, hn3, h0]
   · rw [show ((2 : ZMod P) : OnePoint (ZMod P)) = SpecAlgebraicClosureCarrier.idealInclusion (P : ℕ) (some ((![0, 1, 2] : Fin 3 → ℤ) 2)) by
       simp [SpecAlgebraicClosureCarrier.idealInclusion], hlab 2, ← coneRevEq (w.sys P h7) (hT 2) _ hZImpl, hMatrixIdentity_46 2 (by decide)]
-    unfold IsSaturatedImpl.onePointZMod_8
+    unfold ProfileConeEstimates.onePointZMod_8
     simp [SpecAlgebraicClosureCarrier.idealInclusion, hZModDistinct_2]
     rfl
   · rw [show ((1 : ZMod P) : OnePoint (ZMod P)) = SpecAlgebraicClosureCarrier.idealInclusion (P : ℕ) (some ((![0, 1, 2] : Fin 3 → ℤ) 1)) by
       simp [SpecAlgebraicClosureCarrier.idealInclusion], hlab 1, ← coneRevEq (w.sys P h7) (hT 1) _ hZImpl, hMatrixIdentity_46 1 (by decide)]
-    unfold IsSaturatedImpl.onePointZMod_8
+    unfold ProfileConeEstimates.onePointZMod_8
     simp [SpecAlgebraicClosureCarrier.idealInclusion]
     rfl
   · rw [show ((0 : ZMod P) : OnePoint (ZMod P)) = SpecAlgebraicClosureCarrier.idealInclusion (P : ℕ) (some ((![0, 1, 2] : Fin 3 → ℤ) 0)) by
       simp [SpecAlgebraicClosureCarrier.idealInclusion], hlab 0, ← coneRevEq (w.sys P h7) (hT 0) _ hZImpl, hRangeLagrangeBound]
-    unfold IsSaturatedImpl.onePointZMod_8
+    unfold ProfileConeEstimates.onePointZMod_8
     simp [SpecAlgebraicClosureCarrier.idealInclusion]
     rfl
 
@@ -221,11 +221,11 @@ theorem rangeEqZero_6 (g : TendstoFinsetSumCondition) (f : ℕ → ℕ) {μ : �
   exact Finset.sum_eq_zero fun i hi => by simp [h i (Finset.mem_range.mp hi)]
 
 theorem rangeIndicatorEqIsSaturated (g : TendstoFinsetSumCondition) (f : ℕ → ℕ) (j : ℕ) (μ : ℝ) :
-    rangeIndicator_2 g f j μ = IsSaturatedImpl.adjoinEqTop (rangeInProof_7 g f) j μ := by
+    rangeIndicator_2 g f j μ = ProfileConeEstimates.adjoinEqTop (rangeInProof_7 g f) j μ := by
   classical
   by_cases h : ∃ i₀ < g.K, μ ∈ g.tendstoGtElimDistinct i₀
   · obtain ⟨i₀, hi₀, hμ⟩ := h
-    rw [IsSaturatedImpl.adjoinEqTop, rangeIdentity_86 g f hi₀ hμ]
+    rw [ProfileConeEstimates.adjoinEqTop, rangeIdentity_86 g f hi₀ hμ]
     unfold rangeIndicator_2
     rw [Finset.sum_eq_single i₀ (fun i _ hNeInProof => by
         have hni : μ ∉ g.tendstoGtElimDistinct i := fun h => Set.disjoint_left.mp (disjointInProof_16 g hNeInProof) h hμ
@@ -233,7 +233,7 @@ theorem rangeIndicatorEqIsSaturated (g : TendstoFinsetSumCondition) (f : ℕ →
       (fun h => absurd (Finset.mem_range.mpr hi₀) h)]
     simp [hμ]
   · simp only [not_exists, not_and] at h
-    rw [IsSaturatedImpl.adjoinEqTop, rangeEqZero_6 g f h]
+    rw [ProfileConeEstimates.adjoinEqTop, rangeEqZero_6 g f h]
     unfold rangeIndicator_2
     simp only [Nat.not_lt_zero, ↓reduceIte]
     exact Finset.sum_eq_zero fun i hi => by simp [h i (Finset.mem_range.mp hi)]
@@ -259,14 +259,14 @@ theorem measurableConditionRangeIndicator (g : TendstoFinsetSumCondition) (f : �
     · simp only [hc, ↓reduceIte]
       exact measurable_const
   · rw [rangeIndicatorEqIsSaturated]
-    unfold IsSaturatedImpl.adjoinEqTop
+    unfold ProfileConeEstimates.adjoinEqTop
     split_ifs <;> simp
   · rw [rangeIndicatorEqIsSaturated, rangeIndicatorEqIsSaturated]
-    unfold IsSaturatedImpl.adjoinEqTop
+    unfold ProfileConeEstimates.adjoinEqTop
     split_ifs with h1 h2 <;> first | (exfalso; omega) | simp
   · funext μ
     rw [rangeIndicatorEqIsSaturated]
-    unfold IsSaturatedImpl.adjoinEqTop
+    unfold ProfileConeEstimates.adjoinEqTop
     have := rangeLeN g f hf μ
     simp [show ¬ j < rangeInProof_7 g f μ by omega]
 

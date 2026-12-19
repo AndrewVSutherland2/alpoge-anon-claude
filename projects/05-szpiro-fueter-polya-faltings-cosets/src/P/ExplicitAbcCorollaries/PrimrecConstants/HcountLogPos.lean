@@ -68,21 +68,21 @@ open NcardConditionFibCondition in
 theorem hcountLogPos : NcardConditionFibCondition := by
   intro N₀ hcountImpl hW hG X hX
   obtain ⟨hφ1, hφ2⟩ := oneLtSqrt
-  obtain ⟨differentiableOnEqExp, logInProof_152⟩ := logPos_43
+  obtain ⟨argumentInProof_397, logInProof_152⟩ := logPos_43
   have hAlgebraMapIdentity_10 : (2 : ℝ) ^ (N₀ + 2) ≤ X := by exact_mod_cast hX
   have hXPos : (0 : ℝ) < X := lt_of_lt_of_le (by positivity) hAlgebraMapIdentity_10
   have hX1 : (1 : ℝ) ≤ X := le_trans (one_le_pow₀ (by norm_num)) hAlgebraMapIdentity_10
   have hLogEqLogLeLog : 0 ≤ Real.log X := Real.log_nonneg hX1
   set L := Real.log X / Real.log ((1 + Real.sqrt 5) / 2) with hL
   have hLogEqLogLeLog_7 : ((N₀ + 2 : ℕ) : ℝ) ≤ L := by
-    rw [hL, le_div_iff₀ differentiableOnEqExp, ← Real.log_pow]
+    rw [hL, le_div_iff₀ argumentInProof_397, ← Real.log_pow]
     apply Real.log_le_log (by positivity)
     calc ((1 + Real.sqrt 5) / 2) ^ (N₀ + 2) ≤ 2 ^ (N₀ + 2) :=
           pow_le_pow_left₀ (by linarith) hφ2 _
       _ ≤ X := hAlgebraMapIdentity_10
   push_cast at hLogEqLogLeLog_7
   have hLogIdentity_11 : Real.log X ≤ L := by
-    rw [hL, le_div_iff₀ differentiableOnEqExp]
+    rw [hL, le_div_iff₀ argumentInProof_397]
     nlinarith
   have hNlt : (⌊L⌋₊ : ℝ) ≤ L := Nat.floor_le (by linarith)
   have hlocNoeth : L < ⌊L⌋₊ + 1 := Nat.lt_floor_add_one L
@@ -91,7 +91,7 @@ theorem hcountLogPos : NcardConditionFibCondition := by
     exact_mod_cast this.le
   have hSubfieldInl : ((1 + Real.sqrt 5) / 2) ^ ⌊L⌋₊ ≤ (X : ℝ) := by
     have h1 : (⌊L⌋₊ : ℝ) * Real.log ((1 + Real.sqrt 5) / 2) ≤ Real.log X :=
-      (le_div_iff₀ differentiableOnEqExp).mp hNlt
+      (le_div_iff₀ argumentInProof_397).mp hNlt
     rw [← Real.log_pow] at h1
     exact (Real.log_le_log_iff (by positivity) hXPos).mp h1
   have hle : ({n : ℕ | 1 ≤ n ∧ n ≤ ⌊L⌋₊ ∧ ∃ p : ℕ, p ≠ 2 ∧ p ≠ 5 ∧ PrimeFibCondition p n}.ncard : ℝ)

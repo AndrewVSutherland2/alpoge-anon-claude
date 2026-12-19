@@ -35,12 +35,12 @@ end
 
 def DerivationConditionCondition : Prop := ∀ G, InrInlCarrier G → AppSubMatrixDistribSMulData fun g => G (g + 1)
 
-def ValuationConditionQuotCondition : Prop := ValuationConditionJumpCondition → MvPolynomialBoundedDegreeCondition → ∀ G, ValuationCondition G → IntermediateFieldFamCondition G → Quot G → NumberFieldLogCondition_2 G^[4]
+def ValuationConditionQuotCondition : Prop := GrowthIterationLaws → MvPolynomialBoundedDegreeCondition → ∀ G, IsGrowthFunction G → IntermediateFieldFamCondition G → Quot G → NumberFieldLogCondition_2 G^[4]
 
-def ValuationConditionSpanCondition : Prop := ValuationConditionJumpCondition → MvPolynomialBoundedDegreeCondition → AlgOfSizeCardCondition → CharZeroMvPolynomialCondition_82 → ∀ G, ValuationCondition G →
+def ValuationConditionSpanCondition : Prop := GrowthIterationLaws → MvPolynomialBoundedDegreeCondition → AlgOfSizeCardCondition → CharZeroMvPolynomialCondition_82 → ∀ G, IsGrowthFunction G →
   AppSubMatrixDistribSMulData (fun g => G (g + 1)) → NumberFieldLogCondition_2 G^[4] → AlgOfSizeQuotOfSizeCondition G → MatrixMvPolynomialCondition_2 G → Span G^[10]
 
-def ArithmeticEffectiveFormCondition_57 : Prop := ValuationConditionJumpCondition → MvPolynomialBoundedDegreeCondition → AlgOfSizeCardCondition → CharZeroMvPolynomialCondition_82 → DerivationConditionCondition →
+def ArithmeticEffectiveFormCondition_57 : Prop := GrowthIterationLaws → MvPolynomialBoundedDegreeCondition → AlgOfSizeCardCondition → CharZeroMvPolynomialCondition_82 → DerivationConditionCondition →
   ValuationConditionQuotCondition → ValuationConditionSpanCondition → FactorialConditionMonicCondition
 
 end Arithmetic.V.EffectiveForm.SizeCalculus

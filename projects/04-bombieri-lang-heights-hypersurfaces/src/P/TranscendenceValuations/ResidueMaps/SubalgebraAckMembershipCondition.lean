@@ -6,16 +6,16 @@ namespace UniformBounds
 open IntermediateField GT ValuationHeightToolkit UniformBoundedness.ReductionModP.J Submodule Set
 open Fintype (card)
 open DynamicalSetting (AlgebraicClosureCarrier)
-section uniformMordellCountSharpEqRoot
+section Auxiliary
 variable {k K σ : Type} [Field k] [Field K] [Algebra k K] [Fintype σ] [DecidableEq σ]
 def subalgebraInProof_8 (D : σ → Derivation k K K) (μ : ValuationSubring K → ℕ) (m : ℕ) (w : ∀ O : ValuationSubring K, O.ValueGroup) (g : K) : Prop :=
-  ∀ O, KillKillData k O → ∀ π, IooCarrierCondition O π → RelativeInequalityAt D O m (g * π ^ (m - m ⌈/⌉ μ O)) (w O)
+  ∀ O, KillKillData k O → ∀ π, IooCarrierCondition O π → BoundedByJacobianPow D O m (g * π ^ (m - m ⌈/⌉ μ O)) (w O)
 def SubalgebraDerivationCondition (D : σ → Derivation k K K) (m : ℕ) (g : K) : Prop := subalgebraInProof_8 D (fun _ => m) m (fun _ => 1) g
 def KerIsOfFinAddOrderRangeKerData (D : σ → Derivation k K K) (μ : ValuationSubring K → ℕ) : Prop := ∀ n (x : Fin n → K), ∃ m > 0, ∃ g ≠ 0, ∀ a ∈ insert 1 (range x), subalgebraInProof_8 D μ m (fun _ => 1) (g * a) ∧ SubalgebraDerivationCondition D m (g * a)
 def InsertRangeCondition_2 (y : σ → K) (D : σ → K → K) {M n : ℕ} (x : Fin M → K) (m : ℕ) (s : Fin n → K) {b l : ℕ} (X : Fin b → K) (e : Fin b → Fin l → K) (h : Fin b → σ → K) (N : ℕ) : Prop :=
   insert 1 (range y) ⊆ range x ∧ (∀ i, X i ≠ 0 ∧ X i ∈ range x ∧ (∀ j, X i * e i j ∈ range x) ∧ ∃ o, s o ≠ 0 ∧ (∀ j, X i * s j / s o ∈ range x) ∧
     s o = (∏ j, e i j) * ((Matrix.of fun a c => D a (h i c)).det / ∏ c, h i c) ^ m) ∧ aevalIdentity_2 k x ^ (l + 2 + N) ≤ aevalIdentity_2 k (X ^ (l + 2)) * aevalIdentity_2 k x ^ N
-end uniformMordellCountSharpEqRoot
+end Auxiliary
 abbrev submoduleInProof_69 (Ω R : Type) [Field Ω] [Field R] [Algebra Ω R] := ∀ (I L : Type) [Field L] [Algebra Ω L], (I → R →ₐ[Ω] L) → ValuationSubring L → ℕ
 section
 variable (k : Type) {Ω R L κ τ I : Type} [Field k] [Field Ω] [Field R] [Field L] [Algebra Ω R] [Fintype κ] [DecidableEq κ] [Fintype τ] [DecidableEq τ] (μ : submoduleInProof_69 Ω R) (t : τ → Ω) (y : κ → R)

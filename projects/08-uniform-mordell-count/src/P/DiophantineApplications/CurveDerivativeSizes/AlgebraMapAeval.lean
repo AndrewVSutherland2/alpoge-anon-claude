@@ -55,7 +55,7 @@ private lemma injectiveNeZero {L ρ ι : Type*} [Field L] [Fintype ι]
     ∃ σ : ι → ρ, (M.submatrix σ id).det ≠ 0 := by
   have hspanImpl : Submodule.span L (Set.range fun r => M r) = ⊤ := by
     by_contra hNeInProof
-    obtain ⟨f, rEqZero, hle⟩ := Submodule.exists_le_ker_of_lt_top _ (lt_top_iff_ne_top.2 hNeInProof)
+    obtain ⟨f, argumentInProof_438, hle⟩ := Submodule.exists_le_ker_of_lt_top _ (lt_top_iff_ne_top.2 hNeInProof)
     set y : ι → L := fun j => f fun j' => if j = j' then 1 else 0 with hy
     have hMulVecEqZero : Matrix.mulVec M y = 0 := by
       funext r
@@ -63,7 +63,7 @@ private lemma injectiveNeZero {L ρ ι : Type*} [Field L] [Fintype ι]
       rw [LinearMap.pi_apply_eq_sum_univ] at hr
       simpa [Matrix.mulVec, dotProduct, hy, smul_eq_mul] using hr
     have hy0 := h y hMulVecEqZero
-    apply rEqZero
+    apply argumentInProof_438
     refine LinearMap.ext fun w => ?_
     rw [LinearMap.pi_apply_eq_sum_univ]
     have : ∀ j, f (fun j' => if j = j' then (1 : L) else 0) = 0 := fun j => congrFun hy0 j
@@ -96,10 +96,10 @@ private lemma heightLogHeightEq (x : F) : ht (-x) = ht x := by
 
 private lemma abcStatementLeLog_3 (x y : F) : ht (x + y) ≤ ht x + ht y + Real.log 2 := by
   have hF : (0 : ℝ) < finrank ℚ F := by exact_mod_cast finrank_pos
-  have mapDomainEqDegree : ((Height.totalWeight F : ℕ) : ℝ) = finrank ℚ F := by
+  have argumentInProof_483 : ((Height.totalWeight F : ℕ) : ℝ) = finrank ℚ F := by
     exact_mod_cast NumberField.totalWeight_eq_finrank F
   have h := Height.logHeight₁_add_le x y
-  rw [mapDomainEqDegree] at h
+  rw [argumentInProof_483] at h
   unfold ht
   rw [div_le_iff₀ hF, add_mul, add_mul, div_mul_cancel₀ _ hF.ne', div_mul_cancel₀ _ hF.ne']
   linarith
@@ -108,7 +108,7 @@ private lemma logLeOne : Real.log 2 ≤ 1 := by
   have := Real.log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 2)
   linarith
 
-private lemma abcStatementLeLog_6 {ι : Type*} (s : Finset ι) (f : ι → F) (c : ℝ)
+private lemma ht_sum_le_card_mul {ι : Type*} (s : Finset ι) (f : ι → F) (c : ℝ)
     (hf : ∀ x ∈ s, ht (f x) ≤ c) : ht (∑ x ∈ s, f x) ≤ s.card * (c + 1) := by
   classical
   induction s using Finset.induction_on with
@@ -131,7 +131,7 @@ private lemma derivativeLeAdd (p : F[X]) {e : ℕ} {H : ℝ} (hH : 0 ≤ H) (hp 
       push_cast
       ring
     rw [hsum]
-    refine (abcStatementLeLog_6 _ _ H fun _ _ => hph _).trans ?_
+    refine (ht_sum_le_card_mul _ _ H fun _ _ => hph _).trans ?_
     rw [Finset.card_range]
     have : ((k + 1 : ℕ) : ℝ) ≤ e := by exact_mod_cast hk
     nlinarith

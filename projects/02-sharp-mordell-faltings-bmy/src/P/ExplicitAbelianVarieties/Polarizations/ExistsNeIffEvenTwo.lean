@@ -248,7 +248,7 @@ theorem SubgroupRingAutCoverCoverData.LinearMatrixCoverCoverData.existsNeIffEven
     (integral : ∀ a, Y.cover.map a = 0 → ∃ l, W a = explicitBounds_2 l) {j : ℕ}
     (form : ∀ a b, explicitBounds (U a) (U b) + explicitBounds (W a) (W b) = 4 ^ j * explicitBounds
       a b) :
-    ∃ G, Y.ArithmeticAbelianHeightsCondition_4 Y' (4 ^ j) (Y.evalDistinctEqComapSubmodule Y' U) G := by
+    ∃ G, Y.ArithmeticAbelianHeightsCondition_4 Y' (4 ^ j) (Y.graph Y' U) G := by
   obtain ⟨β, hβ⟩ := Function.ne_iff.1 (valuationIdentityNeZero mvPowerSeriesPderiv even_two two_ne_zero 0)
   rw [valuationIdentityIdentity_8 mvPowerSeriesPderiv] at hβ
   replace hβ : expDifferentiable 1 (explicitBounds_4 β) (expInProof_6 Ω) 0 ≠ 0 := by simpa using hβ

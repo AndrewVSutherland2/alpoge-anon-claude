@@ -1,6 +1,6 @@
 import P.AbcPolynomialMethod.ExplicitFieldCounting.ExplicitBoundsExpCondition
 import P.AbcPolynomialMethod.ExplicitFieldCounting.ComputableIterate
-import P.AbcPolynomialMethod.NumberFieldPlaces.TowerConstants
+import P.AbcPolynomialMethod.NumberFieldPlaces.TranscendenceBasisDerivations
 
 section
 
@@ -88,7 +88,7 @@ def NumberFieldPolynomialCondition_28 : Prop := ∀ (g d m : ℕ) (F : Type) [Fi
     IsIntegral ℤ (((G g).factorial : F) * Polynomial.aeval (z a) R)
 
 def LiftExplicitBoundsCondition_4 : Prop := MvPolynomialBoundedDegreeCondition → MvPolynomialBoundedDegreeCondition_16
-def LiftExplicitBoundsCondition_3 : Prop := MvPolynomialBoundedDegreeCondition → MvPolynomialBoundedDegreeCondition_16 → ∀ G G', ClosedConditionDimCondition 1 G G' → MvPolynomialBoundedDegreeCondition_29 G'
+def LiftExplicitBoundsCondition_3 : Prop := MvPolynomialBoundedDegreeCondition → MvPolynomialBoundedDegreeCondition_16 → ∀ G G', JumpLift 1 G G' → MvPolynomialBoundedDegreeCondition_29 G'
 def LiftExplicitBoundsCondition_2 : Prop := MvPolynomialBoundedDegreeCondition → ∀ G G', Lift G G' → MvPolynomialBoundedDegreeCondition_29 G → MvPolynomialCardCondition_42 G'
 def LiftExplicitBoundsCondition : Prop := MvPolynomialBoundedDegreeCondition → MvPolynomialAevalCondition_31 → NumberFieldCardCondition_14 → TopologicalSpaceCondition_2 → AbsoluteValueLamCondition → ∀ G G', Lift G G' →
   MvPolynomialCardCondition_42 G → AbsoluteValueMvPolynomialCondition_9 G'

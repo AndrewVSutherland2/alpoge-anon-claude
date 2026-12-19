@@ -18,7 +18,7 @@ theorem isOfFinOrderEqValuationIdentity (b : DualDualConditionExpansionData) {C 
   have ne : ∀ j k, W (y j).valuationLtOne_4 = W (y k).valuationLtOne_4 → j = k := fun j k e => hy (w.centre _ _ (w.inj e))
   have val : ∀ k ≠ 2, ∃ a, (W (y k).valuationLtOne_4).valuation (u - algebraMap E _ a) < 1 := fun k hk => by
     have m : u ∈ W (y k).valuationLtOne_4 := by_contra fun n =>
-      hk (ne _ _ (isomorphicImpl (topIdentity_56 hu) (w.base _) (w.base _) (valuationLtOne_20 n) (valuationLtOne_20 pole)))
+      hk (ne _ _ (valuationSubring_eq_of_valuation_lt_one (topIdentity_56 hu) (w.base _) (w.base _) (valuationLtOne_20 n) (valuationLtOne_20 pole)))
     obtain ⟨a, ha⟩ := existsBasicOpen (p := (y k).1) ((w.mem _ _).2 m)
     have m' := (w.mem _ _).2 (sub_mem m (w.base _ a))
     exact ⟨a, (w.valuationStrictBound_2 m').2 fun h =>
@@ -27,7 +27,7 @@ theorem isOfFinOrderEqValuationIdentity (b : DualDualConditionExpansionData) {C 
   obtain ⟨β, hβ⟩ := val 1 (by decide)
   have n : β - α ≠ 0 := fun e => by
     obtain rfl := sub_eq_zero.1 e
-    exact absurd (ne _ _ (isomorphicImpl (algebraMapEqTop hu β) (w.base _) (w.base _) hα hβ)) (by decide)
+    exact absurd (ne _ _ (valuationSubring_eq_of_valuation_lt_one (algebraMapEqTop hu β) (w.base _) (w.base _) hα hβ)) (by decide)
   have n' : algebraMap E C.field (β - α) ≠ 0 := (map_ne_zero _).2 n
   obtain ⟨v, hvImpl⟩ : ∃ v, v = (u - algebraMap E _ α) / algebraMap E _ (β - α) := ⟨_, rfl⟩
   have e : u = algebraMap E _ (β - α) * v + algebraMap E _ α := by
@@ -46,13 +46,13 @@ theorem isOfFinOrderEqValuationIdentity (b : DualDualConditionExpansionData) {C 
       rwa [hvImpl, div_sub_one n', map_div₀, algebraMapEqC (w.base _) n, div_one, map_sub (algebraMap E _), sub_sub, add_sub_cancel]
     · exact valuationLtOne_20 hPoleIdentity
 
-theorem isomorphicImpl_2 {F K L : Type} [Field F] [Field K] [Field L] [Algebra F K] [Algebra F L] {u : K} {v : L}
-    (submoduleInProof_36 : Transcendental F u) (fderivEqAdd : Transcendental F v) (hu : F⟮u⟯ = ⊤) (hvImpl : F⟮v⟯ = ⊤) :
+theorem exists_algEquiv_apply_eq_of_transcendental {F K L : Type} [Field F] [Field K] [Field L] [Algebra F K] [Algebra F L] {u : K} {v : L}
+    (submoduleInProof_36 : Transcendental F u) (argumentInProof_470 : Transcendental F v) (hu : F⟮u⟯ = ⊤) (hvImpl : F⟮v⟯ = ⊤) :
     ∃ e : K ≃ₐ[F] L, e u = v := by
   let a := ((RatFunc.algEquivOfTranscendental u submoduleInProof_36).trans (equivOfEq hu)).trans topEquiv
-  let c := ((RatFunc.algEquivOfTranscendental v fderivEqAdd).trans (equivOfEq hvImpl)).trans topEquiv
+  let c := ((RatFunc.algEquivOfTranscendental v argumentInProof_470).trans (equivOfEq hvImpl)).trans topEquiv
   have ha : a RatFunc.X = u := RatFunc.algEquivOfTranscendental_X u submoduleInProof_36
-  have hc : c RatFunc.X = v := RatFunc.algEquivOfTranscendental_X v fderivEqAdd
+  have hc : c RatFunc.X = v := RatFunc.algEquivOfTranscendental_X v argumentInProof_470
   exact ⟨a.symm.trans c, by rw [← hc, AlgEquiv.trans_apply, (AlgEquiv.symm_apply_eq a).2 ha.symm]⟩
 
 theorem topEqAlg (b : DualDualConditionExpansionData) (c : SupportMonomialCondition) {C C' : SmoothCurve E} (g : C.genus = 0) (g' : C'.genus = 0)
@@ -62,12 +62,12 @@ theorem topEqAlg (b : DualDualConditionExpansionData) (c : SupportMonomialCondit
   obtain ⟨W', w'⟩ := ToLinearMapSmulEqZModAddRightData.valuationSubringFunctionField b.toPowersChainRestrictData C'
   obtain ⟨v, t, top, h⟩ := isOfFinOrderEqValuationIdentity b g w y hy
   obtain ⟨v', t', top', h'⟩ := isOfFinOrderEqValuationIdentity b g' w' y' hy'
-  obtain ⟨e, rfl⟩ := isomorphicImpl_2 t' t top' top
+  obtain ⟨e, rfl⟩ := exists_algEquiv_apply_eq_of_transcendental t' t top' top
   obtain ⟨f, h₁, h₂⟩ := c E C C' e
   refine ⟨f, h₁, fun k => h₂ _ _ fun a => ?_⟩
   have eq : e (aevalIdentity_8 v' k) = aevalIdentity_8 (e v') k := by fin_cases k <;> simp [aevalIdentity_8]
   have : (W (y k).valuationLtOne_4).comap (e : C'.field →+* C.field) = W' (y' k).valuationLtOne_4 := by
-    refine isomorphicImpl (aevalIdentityEqTop top' k) (fun a => ?_) (w'.base _) ?_ (h' k)
+    refine valuationSubring_eq_of_valuation_lt_one (aevalIdentityEqTop top' k) (fun a => ?_) (w'.base _) ?_ (h' k)
     · change e (algebraMap E _ a) ∈ W _
       rw [e.commutes]
       exact w.base _ _

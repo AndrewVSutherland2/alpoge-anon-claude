@@ -22,16 +22,16 @@ lemma transcendentalInProof_39 {D : Derivation F K K} {a : K} (hDa : D a ≠ 0) 
   rw [minpoly.aeval, map_zero, smul_eq_mul] at h2
   exact (mul_ne_zero h1 hDa) h2.symm
 
-lemma powBoundInProof_1954 (hG : ValuationCondition G) {i j : ℕ} (b : ℕ) (hij : i ≤ j) :
+lemma powBoundInProof_1954 (hG : IsGrowthFunction G) {i j : ℕ} (b : ℕ) (hij : i ≤ j) :
     G^[i] b ≤ G^[j] b :=
   (iterateSuccPos G hG).2.2.2.1 i j b b hij le_rfl
 
-lemma addLePow_242 (hG : ValuationCondition G) {i b x z : ℕ} (hx : x ≤ G^[i] b) (hz : z ≤ G^[i] b) :
+lemma addLePow_242 (hG : IsGrowthFunction G) {i b x z : ℕ} (hx : x ≤ G^[i] b) (hz : z ≤ G^[i] b) :
     x + z ≤ G^[i + 1] b ∧ x * z ≤ G^[i + 1] b ∧ x ^ z ≤ G^[i + 1] b := by
   obtain ⟨h1, h2, h3, -⟩ := (iterateSuccPos G hG).2.2.2.2.1 i b x z hx hz
   exact ⟨h1, h2, h3⟩
 
-lemma smallLePow (hG : ValuationCondition G) (b : ℕ) {x : ℕ} (hx : x ≤ 10 ^ 9) : x ≤ G^[3] b :=
+lemma smallLePow (hG : IsGrowthFunction G) (b : ℕ) {x : ℕ} (hx : x ≤ 10 ^ 9) : x ≤ G^[3] b :=
   hx.trans ((iterateSuccPos G hG).2.2.2.2.2.1 b)
 
 omit [NumberField F] in
@@ -44,7 +44,7 @@ lemma addBound_757 {c : F[X]} (hc : c ≠ 0) {x : F} (hx : c.eval x = 0) {D : �
     {M : ℝ} (hD : c.natDegree ≤ D) (hM : ∀ i, ht (c.coeff i) ≤ M) : ht x ≤ (D + 1) * (1 + M) := by
   have h1 := logBound_39 hc hx
   have hM0Impl : 0 ≤ M := (valueNonneg_18 _).trans (hM 0)
-  have differentiableOnEqExp : Real.log (c.natDegree + 1) ≤ c.natDegree := by
+  have argumentInProof_397 : Real.log (c.natDegree + 1) ≤ c.natDegree := by
     have := Real.log_le_sub_one_of_pos (x := (c.natDegree : ℝ) + 1) (by positivity); linarith
   have hsum : ∑ i ∈ Finset.range (c.natDegree + 1), ht (c.coeff i) ≤ (c.natDegree + 1) * M := by
     calc _ ≤ ∑ i ∈ Finset.range (c.natDegree + 1), M := Finset.sum_le_sum fun i _ => hM i
@@ -59,7 +59,7 @@ lemma evalLePow_10 {q : F[X]} {D : ℕ} {h : ℝ} (hq : q.natDegree ≤ D)
   have h1 := evalEvalLeLog hS x 0
   rw [evalEval_C, leAntisymmValueNonnegEq.1] at h1
   have hx := valueNonneg_18 x
-  have differentiableOnEqExp : Real.log ((D : ℝ) + 1) ≤ D := by
+  have argumentInProof_397 : Real.log ((D : ℝ) + 1) ≤ D := by
     have := Real.log_le_sub_one_of_pos (x := (D : ℝ) + 1) (by positivity); linarith
   have e1 : (1 : ℝ) ≤ D + 1 := by linarith [(Nat.cast_nonneg D : (0 : ℝ) ≤ D)]
   have e2 : ((D : ℝ) + 1) ^ 2 ≤ (D + 1) ^ 3 := pow_le_pow_right₀ e1 (by norm_num)
@@ -98,7 +98,7 @@ lemma valueEqZero_1428 {O : pointsImpl F K} {f : K} (hf : f ∉ O.1) : valueImpl
   simp [valueImpl, hf]
 
 
-lemma pointsLePow_2 (hV : DerivationValuationCondition) (hG : ValuationCondition G) {P : F[X][X]} {t y : K} {g : ℕ} {H : ℝ}
+lemma pointsLePow_2 (hV : DerivationValuationCondition) (hG : IsGrowthFunction G) {P : F[X][X]} {t y : K} {g : ℕ} {H : ℝ}
     (hM : IsModel P t y) (hP : DegreeLe P g) (coeffInProof_61 : height P ≤ H) {D : Derivation F K K}
     {a b : K} (ha : InlCondition F t y g H a) (hb : InlCondition F t y g H b) (hDa : D a ≠ 0) :
     {O : pointsImpl F K | G^[20] g * (1 + H + ht (valueImpl O a)) < ht (valueImpl O b)}.encard ≤ G^[20] g := by
@@ -270,8 +270,8 @@ lemma pointsLePow_2 (hV : DerivationValuationCondition) (hG : ValuationCondition
   have t3Impl := (addLePow_242 hG ((hLdNonneg.trans continuousLinearMapInProof).trans (mono (by norm_num))) t2).2.1
   have univPiFinset := (addLePow_242 hG (hRootsIdentity.trans (mono (i := 3) (j := 7) (by norm_num)))
     (le_refl (G^[7] g))).2.1
-  have ltOfLeOfNeSubAddCancel := (addLePow_242 hG t1 (t2.trans (mono (by norm_num)))).1
-  have powBoundInProof_10 := (addLePow_242 hG ltOfLeOfNeSubAddCancel (t3Impl.trans (mono (by norm_num)))).1
+  have argumentInProof_482 := (addLePow_242 hG t1 (t2.trans (mono (by norm_num)))).1
+  have powBoundInProof_10 := (addLePow_242 hG argumentInProof_482 (t3Impl.trans (mono (by norm_num)))).1
   have submoduleIffSubalgebra := (addLePow_242 hG powBoundInProof_10 (univPiFinset.trans (mono (by norm_num)))).1
   exact (Set.encard_le_encard hsub).trans (total.trans (by exact_mod_cast submoduleIffSubalgebra.trans (mono (by norm_num))))
 

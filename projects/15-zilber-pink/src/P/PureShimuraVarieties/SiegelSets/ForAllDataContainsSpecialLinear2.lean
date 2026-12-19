@@ -17,7 +17,7 @@ theorem forAllDataContainsSpecialLinear {F : ℕ → ℕ} (cn : AutomorphicForms
   have := SubringEqvCondition.sAImpl ForAllDataInProof.intermediateFieldSubalgebraGt h.1
   have : Dd (sAImpl h.1) D 0 := ⟨h⟩
   obtain ⟨-, -, -, -, C, c, hC, hg⟩ := cn D
-  have B : ContainsSpecialLinearImpl (A 200 R) := (sAImpl h.1).factorialBoundIdentity 200
+  have B : IsLarge (A 200 R) := (sAImpl h.1).factorialBoundIdentity 200
   have submoduleSubfield_3 : A 1 (A 200 R) ≤ b := (addIdentity_1249 200).trans_le ((powBoundInProof_22 g R (j := 201) (i := 0) (k := 99)).trans (powBoundInProof_31 g l))
   have d1 : elimCard (A 200 R) fun u : ℝ => (∀ y ∈ D.X, ‖y‖ * cardEqT D y ≤ u ∧ ‖D.co D.y₀ y‖ ≤ u) ∧
       ∀ g, StarCastGtCondition D g → ∀ i j, |g i j| ≤ u * (1 + ‖g *ᵥ D.y₀‖) ∧ |g⁻¹ i j| ≤ u * (1 + ‖g *ᵥ D.y₀‖) := mvPolynomialValuationSubring (sAImpl h.1) 200

@@ -17,9 +17,9 @@ theorem powBoundInProof_1692 (n : ℕ) : SubmoduleCondition_16 2000 n ≤ 2 ^ 11
       _ = A ^ 11 := by
         rw [hA, show (2048 : ℕ) = 2 ^ 11 by norm_num, ← pow_mul, ← pow_mul, Nat.mul_comm]
   have hGcdDvdRightIdentity : A ^ 1 ≤ A ^ 11 := hle 1 11 (by norm_num)
-  have artinLSeriesFilter_4 : A ^ 0 ≤ A ^ 11 := hle 0 11 (by norm_num)
+  have argumentInProof_173 : A ^ 0 ≤ A ^ 11 := hle 0 11 (by norm_num)
   rw [pow_one] at hGcdDvdRightIdentity
-  rw [pow_zero] at artinLSeriesFilter_4
+  rw [pow_zero] at argumentInProof_173
   have hb : rootsInProof_2 2000 n ≤ 2023 * A ^ 11 := by
     unfold rootsInProof_2
     omega

@@ -63,9 +63,9 @@ theorem depLeTrans : DepConditionCondition_8 := by
     · exact Or.inl (by simp [h, RealDepData.val])
     · have h' := not_or.1 (mt (hz _) h)
       exact Or.inr fun l => (congrArg (subMembership · l) (depIdentity_29 hR ω β (not_not.1 h'.1) (not_not.1 h'.2))).le
-  have evalEqZero_3 : K.S.FamImpl R.Z ((10 : ℕ) * K.π) :=
+  have argumentInProof_464 : K.S.FamImpl R.Z ((10 : ℕ) * K.π) :=
     ((liouvilleInProof_5 K hK).2 R.Z (logHeightLeFinrank_2 K dep τ) R.hElimGt hR.card.1).1 (fun α => (hR.size α).2) 10 (by norm_num)
-  have hd := liouvilleInProof_3 K hK R.Z _ _ _ _ _ _ _ 99 100 _ _ evalEqZero_3 algebraMapEqSingle subringInProof_507 (by norm_num) (by norm_num) h6Impl
+  have hd := liouvilleInProof_3 K hK R.Z _ _ _ _ _ _ _ 99 100 _ _ argumentInProof_464 algebraMapEqSingle subringInProof_507 (by norm_num) (by norm_num) h6Impl
   have one_le := hK.oneBound_7 (i := 60) (by norm_num)
   have hDistBound_9 : dist (g • (R.y₀ ⊞₂ R.Θ ω)) (R.y₀ ⊞₂ R.Θ ω) ≤ 7 * K.erImpl 60 := by
     have := (abs_le.1 hd.1).2
@@ -77,7 +77,7 @@ theorem depLeTrans : DepConditionCondition_8 := by
     refine ((A.natDegreeNeEval_2 q).distBound_26 _ _).trans ?_
     rw [GaussianGeometry.subgroupEquivNatAbsEq, ← GaussianGeometry.arithmeticActionLeftMulMatrix, RadialMetricAction.distIdentity, NNReal.coe_natCast]
     exact mul_le_mul_of_nonneg_left hDistBound_9 (Nat.cast_nonneg m)
-  have differentiableOnEqExp : 0 ≤ Real.log (q : ℕ) := Real.log_nonneg (by exact_mod_cast q.2.one_lt.le)
+  have argumentInProof_397 : 0 ≤ Real.log (q : ℕ) := Real.log_nonneg (by exact_mod_cast q.2.one_lt.le)
   have hLogLeL : m * Real.log (q : ℕ) ≤ K.L := hg.hi.trans (by linarith [hK.logDetEqMax.1])
   have hfin : K.L * (7 * K.erImpl 60) ≤ K.erImpl 10 * K.J := by
     have e₁ := hK.mulBoundInProof_6 (i := 10) (j := 73) (by norm_num)
@@ -88,7 +88,7 @@ theorem depLeTrans : DepConditionCondition_8 := by
       _ ≤ 100 * K.erImpl 73 * K.J := by nlinarith
       _ ≤ K.erImpl 10 * K.J := mul_le_mul_of_nonneg_right e₁ hJImpl.le
   calc Real.log (q : ℕ) * dist (g • R.subInProof_19 q m ω) (R.subInProof_19 q m ω)
-      ≤ Real.log (q : ℕ) * (m * (7 * K.erImpl 60)) := mul_le_mul_of_nonneg_left hν differentiableOnEqExp
+      ≤ Real.log (q : ℕ) * (m * (7 * K.erImpl 60)) := mul_le_mul_of_nonneg_left hν argumentInProof_397
     _ = (m * Real.log (q : ℕ)) * (7 * K.erImpl 60) := by ring
     _ ≤ K.L * (7 * K.erImpl 60) := mul_le_mul_of_nonneg_right hLogLeL (by linarith)
     _ ≤ K.erImpl 10 * K.J := hfin

@@ -73,8 +73,8 @@ theorem traceEqZero_2 {A : ρ.Sub Unit} (h : ∀ y ≥ (0 : ℝ), A ≤ ρ.U ⟨
 
 theorem relBound_31 {ε : ℝ≥0∞} (hε : 0 < ε) : ∃ Y : Finset ℝ, (∀ y ∈ Y, 0 ≤ y) ∧
     ρ.M.rel (Y.inf fun y => ρ.U ⟨γ y, c - y * b⟩ ⊔ ρ.K k₀) (ρ.aevalEqRange k₀ γ c b) ≤ ε := by
-  obtain ⟨G, hG, isOpenMemTarget⟩ := pderivEqAeval ρ k₀ γ c b
-  obtain ⟨t, ht, le⟩ := isOpenMemTarget ε hε
+  obtain ⟨G, hG, argumentInProof_479⟩ := pderivEqAeval ρ k₀ γ c b
+  obtain ⟨t, ht, le⟩ := argumentInProof_479 ε hε
   choose! y hy e using ht
   refine ⟨t.image y, fun _ h => ?_, ?_⟩
   · obtain ⟨A, hA, rfl⟩ := mem_image.1 h
@@ -135,13 +135,13 @@ private theorem tendstoGtRel_12 {ε : ℕ → ℝ≥0∞} (hε : Tendsto ε atTo
 
 theorem readGt : SubInfinitePlaceBasicTagCases ρ ρ' (fun _ : Unit => k₀) Unit (ρ.aevalEqRange k₀ γ c b) (ρ'.aevalEqRange k₀ γ c b) := by
   have pos : ∀ n : ℕ, (0 : ℝ≥0∞) < (n : ℝ≥0∞)⁻¹ := fun n => ENNReal.inv_pos.2 (ENNReal.natCast_ne_top n)
-  choose Y hY isOpenMemTarget using fun n => relBound_31 ρ k₀ γ c b (pos n)
+  choose Y hY argumentInProof_479 using fun n => relBound_31 ρ k₀ γ c b (pos n)
   choose Y' hY' valuationIff_2 using fun n => relBound_31 ρ' k₀ γ c b (pos n)
   have hZImpl : ∀ n, ∀ y ∈ insert 0 (Y n ∪ Y' n), (0 : ℝ) ≤ y := fun n y hy => by
     rcases mem_insert.1 hy with rfl | hy
     exacts [le_rfl, (mem_union.1 hy).elim (hY n y) (hY' n y)]
   exact .lim (fun n => infGt_2 ρ k₀ ρ' (insert_nonempty 0 (Y n ∪ Y' n)) fun y => ⟨γ y, c - y * b⟩)
-    (tendstoGtRel_12 ρ k₀ γ c b ENNReal.tendsto_inv_nat_nhds_zero isOpenMemTarget
+    (tendstoGtRel_12 ρ k₀ γ c b ENNReal.tendsto_inv_nat_nhds_zero argumentInProof_479
       (fun _ => subset_union_left.trans (subset_insert _ _)) hZImpl)
     (tendstoGtRel_12 ρ' k₀ γ c b ENNReal.tendsto_inv_nat_nhds_zero valuationIff_2
       (fun _ => subset_union_right.trans (subset_insert _ _)) hZImpl)

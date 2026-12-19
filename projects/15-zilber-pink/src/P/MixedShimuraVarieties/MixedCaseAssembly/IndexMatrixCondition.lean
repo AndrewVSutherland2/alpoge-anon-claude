@@ -96,7 +96,7 @@ theorem uniformBoundsMatrix (n : IndexMatrixCondition_2) : RangeAdjoinCondition 
 theorem matrixProjectiveVarieties (n : IndexMatrixCondition_2) : ClosedFormsCondition :=
   MixedShimura.SeparatingForms.centerInvariantCone (PureShimuraFromComplexityBound.subringInProof_46 ⟨⟩) (uniformBoundsMatrix n) (subgroupEquivUniformBounds n)
 theorem projectiveVarietiesMulMembership (n : IndexMatrixCondition_2) : AddSubgroupMatrixCondition :=
-  MixedShimura.ProjectiveVarietiesImpl.mulMembership submoduleFrameSubalgebra lieCanonicalHeights
+  MixedShimura.SymplecticEmbedding.mulMembership submoduleFrameSubalgebra lieCanonicalHeights
 theorem valFderivDen (n : IndexMatrixCondition_2) : AddSubgroupMatrixCondition_3 :=
   MixedShimura.ComapIdentityIsGaloisCondition.valFderiv (subgroupEquivUniformBounds n) submoduleFrameSubalgebra lieCanonicalHeights
 theorem denCoreCondition (n : IndexMatrixCondition_2) : IsAlgClosedMvPolynomialCondition_2 :=
@@ -203,7 +203,7 @@ theorem withReducibleCanonicalHeights_2 (n : IndexMatrixCondition_2) : SubgroupS
   MixedShimura.DvdNatAbsTraceTransposeTheory.adjugateSub (PureShimuraFromComplexityBound.lieLieTheor ⟨⟩)
 theorem withReducibleCanonicalHeights (n : IndexMatrixCondition_2) : R.IdealMvPolynomialCondition_8 :=
   (withReducibleInProof_4 n) (withReducibleCanonicalHeights_2 n)
-theorem canonicalHeights_58 (n : IndexMatrixCondition_2) : R.CanonicalHeightsImpl :=
+theorem canonicalHeights_58 (n : IndexMatrixCondition_2) : R.SpecialOrFewDegenerateConjugates :=
   (withReducibleInProof n) (withReducibleCanonicalHeights n)
 theorem hcomapRangeWithReducible (n : IndexMatrixCondition_2) : R.SubringNumberFieldCondition :=
   (hcomapRange_3 n) submoduleFrameSubalgebra.wt o.aevalIff_29 (withReducibleInProof_2 n) (canonicalHeights_58 n)

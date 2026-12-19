@@ -22,7 +22,7 @@ noncomputable section
 
 namespace ArtinLSeries.GaloisConjugateShifts
 
-open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
+open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -36,17 +36,17 @@ theorem aevalEqAlgebraMap (w₀ : PairMemDomUpperData L) {ϖ : 𝓞 L} (hgen : I
     ∀ {n N k M r : ℕ} (f : Fin N → ℤ → ℕ) (h η : ℝ) {c₀ : ℝ≥0}, 0 < c₀ → c₀ ≤ 1 →
     (Fintype.card (((Fin N × Fin k × Fin M) × Fin (r + 1)) × (L ≃ₐ[ℚ] L)) : ℝ) ≤ S →
     (∀ P ∈ ω.S, r < (P : ℕ)) → ∀ {β₀ : ℝ}, AddMonoidAlgebraCondition ω n k f β₀ h η → S ^ 12 ≤ h → h / c₀ ≤ G →
-    ∀ {q₂ : ℕ} [NeZero q₂], ContainsSpecialLinearImpl ω S n q₂ →
+    ∀ {q₂ : ℕ} [NeZero q₂], PrimePowersLe ω S n q₂ →
     w.MatrixPosCardBitsData ω S n (fun _ : (Fin N × Fin k × Fin M) × Fin (r + 1) => q₂) →
     ∀ {R B e δ ν : ℝ}, 1 ≤ R → R ≤ S ^ 5 → B ≤ G → 0 ≤ e → e ≤ 1 → 0 ≤ δ → δ ≤ S⁻¹ ^ 10 → 0 ≤ ν →
     (∀ P ∈ ω.S, ∀ (s : ZMod ((P : ℕ) ^ n))
       (E : ((Fin N × Fin k × Fin M) × Fin (r + 1)) × (L ≃ₐ[ℚ] L) → MixedSampleSpace → ZMod ((P : ℕ) ^ n)),
-      IsUniformLocal (fun o i => E i o) → radius (resInProof_7 w P n (fun β i => c₀ • artinLSeries (n := k) f h η r β i) (fun _ => s) E) ≤ ν) →
+      IsUniformLocal (fun o i => E i o) → radius (resInProof_7 w P n (fun β i => c₀ • shiftedStepProfile (n := k) f h η r β i) (fun _ => s) E) ≤ ν) →
     (∀ v : ℤ, 1 ≤ v → v ≤ 3 →
-      CondSuccCondition w ω S n (κ := Fin N × Fin k × Fin M) q₂ (fun β i => c₀ • artinLSeries (n := k) f h η r β i) (fun P _ => ((v : ℤ) : ZMod ((P : ℕ) ^ n)))
+      CondSuccCondition w ω S n (κ := Fin N × Fin k × Fin M) q₂ (fun β i => c₀ • shiftedStepProfile (n := k) f h η r β i) (fun P _ => ((v : ℤ) : ZMod ((P : ℕ) ^ n)))
         R B e δ) →
     ∀ τ : L ≃ₐ[ℚ] L,
-      CondSuccCondition w ω S n (κ := Fin N × Fin k × Fin M) q₂ (fun β i => c₀ • artinLSeries_7 (n := k) f h η r h β i) (fun P _ => w.fractionRingAlgebraMap P n (τ • ϖ))
+      CondSuccCondition w ω S n (κ := Fin N × Fin k × Fin M) q₂ (fun β i => c₀ • tiltedStepProfile (n := k) f h η r h β i) (fun P _ => w.fractionRingAlgebraMap P n (τ • ϖ))
         (3 * R + 20) (B + C * (h / c₀ * (ν + 3 * e + 2) ^ 2 + R * Real.log (2 * h * R / c₀))) (e + 1 / S)
         (3 * δ + S⁻¹ ^ 11) := by
   obtain ⟨C₁, hTransLeIdentity, hC₁⟩ := MeasureTheoryBigOperatorsTheory.existsPrimes elimNode
@@ -98,7 +98,7 @@ theorem aevalEqAlgebraMap (w₀ : PairMemDomUpperData L) {ϖ : 𝓞 L} (hgen : I
   have hIsRat_3 : ∀ v : Fin 3, ∃ y : w.W.M.F, w.IsRat y R B ∧
       ∀ E : (P : Nat.Primes) → ((Fin N × Fin k × Fin M) × Fin (r + 1)) × (L ≃ₐ[ℚ] L) → MixedSampleSpace → ZMod ((P : ℕ) ^ n),
         (∀ P ∈ ω.S, w.ScCondition P n (rankLeMinpoly S) (E P) fun ν => w.submoduleInProof_5 1 (Z ν)) →
-          PrimeAlgebraicNumbersPadicAlgClMul w ω y (fun P => resInProof_7 w P n (fun β i => c₀ • artinLSeries (n := k) f h η r β i)
+          PrimeAlgebraicNumbersPadicAlgClMul w ω y (fun P => resInProof_7 w P n (fun β i => c₀ • shiftedStepProfile (n := k) f h η r β i)
             (fun _ => ((((v.val + 1 : ℕ) : ℤ)) : ZMod ((P : ℕ) ^ n))) (E P)) e δ := fun v =>
     valuationAlgebraMap_5 ((v.val + 1 : ℕ) : ℤ) (by omega) (by have := v.isLt; omega) Z hZImpl
   choose y hyR hyCImpl using hIsRat_3
@@ -188,7 +188,7 @@ theorem aevalEqAlgebraMap (w₀ : PairMemDomUpperData L) {ϖ : 𝓞 L} (hgen : I
         simp only [Fin.sum_univ_three]; linarith [htermImpl 0, htermImpl 1, htermImpl 2]
       have hMulEqBy_95 : (2 : ℝ) ≤ t * R := by
         have := mul_le_mul ht2Impl hR1 (by norm_num) (by positivity : (0 : ℝ) ≤ t); linarith
-      have differentiableOnEqExp : Real.log (2 * ((t : ℝ) * R + 3)) ≤ 2 * Real.log (2 * t * R) := by
+      have argumentInProof_397 : Real.log (2 * ((t : ℝ) * R + 3)) ≤ 2 * Real.log (2 * t * R) := by
         have h1 := Real.log_pow (2 * (t : ℝ) * R) 2
         push_cast at h1
         rw [← h1]
@@ -197,7 +197,7 @@ theorem aevalEqAlgebraMap (w₀ : PairMemDomUpperData L) {ϖ : 𝓞 L} (hgen : I
         linarith
       have hLogNonneg : 0 ≤ Real.log (2 * ((t : ℝ) * R + 3)) := Real.log_nonneg (by linarith)
       have hlinImpl : ((t : ℝ) * R + 3) * Real.log (2 * ((t : ℝ) * R + 3)) ≤ (4 * t * R) * (2 * Real.log (2 * t * R)) :=
-        mul_le_mul (by linarith) differentiableOnEqExp hLogNonneg (by positivity)
+        mul_le_mul (by linarith) argumentInProof_397 hLogNonneg (by positivity)
       have hRangeEqInfinitePlace : ∑ _v : Fin 3, (t : ℝ) * B = 3 * (t * B) := by simp only [Fin.sum_univ_three]; ring
       rw [hRangeEqInfinitePlace]
       have hA := mul_le_mul_of_nonneg_left hsum2 hAddNonneg_3
@@ -277,25 +277,25 @@ theorem aevalEqAlgebraMap (w₀ : PairMemDomUpperData L) {ϖ : 𝓞 L} (hgen : I
         fun β => MeasureTheoryBigOperatorsTheory.measurableCondition_26 hIcoInclusion β.1
       have hbs : ∀ (β : Fin N × Fin k × Fin M) j μ, matrixOfApply f h η β j μ ≠ 0 →
           μ ∈ ArithmeticProofFramework.PrimePowerModules.windowRange (P : ℕ) ∧ (a : ℝ) ≤ μ ∧ μ ≤ 1.4 * (a : ℝ) :=
-        fun β j μ hNeInProof => MeasureTheoryBigOperatorsTheory.logPos_14 w.fueterPolyaConjectureStatement hIcoInclusion hP β j μ hNeInProof
+        fun β j μ hNeInProof => MeasureTheoryBigOperatorsTheory.logPos_14 w.window_spec hIcoInclusion hP β j μ hNeInProof
       have hMulIdentity_422 : ∀ (β : Fin N × Fin k × Fin M) j μ, matrixOfApply f h η β j μ ≠ 0 → 0 ≤ μ ∧ μ ≤ 2 * (a : ℝ) :=
         fun β j μ hNeInProof => by
           obtain ⟨-, h1, h2⟩ := hbs β j μ hNeInProof
           rw [completionEqZero] at h1 h2 ⊢
           exact ⟨by linarith, by linarith⟩
-      let T : Fin 3 → (w.A.res P).M.F := fun v => resInProof_7 w P n (fun β i => c₀ • artinLSeries (n := k) f h η r β i)
+      let T : Fin 3 → (w.A.res P).M.F := fun v => resInProof_7 w P n (fun β i => c₀ • shiftedStepProfile (n := k) f h η r β i)
         (fun _ => ((((v.val + 1 : ℕ) : ℤ)) : ZMod ((P : ℕ) ^ n))) (E P)
-      have hst : ∀ (β : Fin N × Fin k × Fin M) (i : Fin (r + 1)), MeasurableCondition n (c₀ • artinLSeries (n := k) f h η r β i) :=
+      have hst : ∀ (β : Fin N × Fin k × Fin M) (i : Fin (r + 1)), MeasurableCondition n (c₀ • shiftedStepProfile (n := k) f h η r β i) :=
         fun β i => MeasureTheoryBigOperatorsTheory.measurableCondition_11 (MeasureTheoryBigOperatorsTheory.measurableCondition_15 (hb β) (hc β) i) c₀
       have hPrimesEqBy : ∀ (β : Fin N × Fin k × Fin M) (i : Fin (r + 1)),
-          MeasurableCondition n ((a • artinLSeries_2 r (matrixOfApply f h η β) (matrixOfApply_2 (n := k) f h η β.1)) i) :=
+          MeasurableCondition n ((a • affineProfile r (matrixOfApply f h η β) (matrixOfApply_2 (n := k) f h η β.1)) i) :=
         fun β i => MeasureTheoryBigOperatorsTheory.measurableCondition_11 (MeasureTheoryBigOperatorsTheory.measurableCondition_15 (hb β) (hc β) i) a
-      have hT' : ∀ v : Fin 3, resInProof_7 w P n (fun β i => (a • artinLSeries_2 r (matrixOfApply f h η β) (matrixOfApply_2 (n := k) f h η β.1)) i)
+      have hT' : ∀ v : Fin 3, resInProof_7 w P n (fun β i => (a • affineProfile r (matrixOfApply f h η β) (matrixOfApply_2 (n := k) f h η β.1)) i)
           (fun _ => ((((v.val + 1 : ℕ) : ℤ)) : ZMod ((P : ℕ) ^ n))) (E P) = t • T v := by
         intro v
-        rw [show t • T v = resInProof_7 w P n (fun β i => t • (c₀ • artinLSeries (n := k) f h η r β i))
+        rw [show t • T v = resInProof_7 w P n (fun β i => t • (c₀ • shiftedStepProfile (n := k) f h η r β i))
             (fun _ => ((((v.val + 1 : ℕ) : ℤ)) : ZMod ((P : ℕ) ^ n))) (E P) from
-          (MeasureTheoryBigOperatorsTheory.derivationUnfoldGt w P naturalInProof_35 n (fun β i => c₀ • artinLSeries (n := k) f h η r β i) hst t _ (E P) (by convert hU)).symm]
+          (MeasureTheoryBigOperatorsTheory.derivationUnfoldGt w P naturalInProof_35 n (fun β i => c₀ • shiftedStepProfile (n := k) f h η r β i) hst t _ (E P) (by convert hU)).symm]
         congr 1
         funext β i
         rw [← hMulEqNNReal_4, mul_smul]
@@ -337,7 +337,7 @@ theorem aevalEqAlgebraMap (w₀ : PairMemDomUpperData L) {ϖ : 𝓞 L} (hgen : I
       have hCardEqBy_10 : ∀ (β : Fin N × Fin k × Fin M) (i : Fin (r + 1)),
           MeasurableCondition n (((3 * a) • matrixZModToNNReal r (a : ℝ) (matrixOfApply f h η β) (matrixOfApply_2 (n := k) f h η β.1)) i) :=
         fun β i => MeasureTheoryBigOperatorsTheory.measurableCondition_11 (MeasureTheoryBigOperatorsTheory.measurableCondition_36 hLtOfLtOfLeIdentity_3 (hb β) (hc β) (hMulIdentity_422 β) i) (3 * a)
-      have hTargetEqMapSource : resInProof_7 w P n (fun β i => c₀ • artinLSeries_7 (n := k) f h η r h β i) (fun _ => w.fractionRingAlgebraMap P n (τ • ϖ)) (E P) =
+      have hTargetEqMapSource : resInProof_7 w P n (fun β i => c₀ • tiltedStepProfile (n := k) f h η r h β i) (fun _ => w.fractionRingAlgebraMap P n (τ • ϖ)) (E P) =
           t' • resInProof_7 w P n (fun β i => ((3 * a) • matrixZModToNNReal r (a : ℝ) (matrixOfApply f h η β) (matrixOfApply_2 (n := k) f h η β.1)) i)
             (fun _ => w.fractionRingAlgebraMap P n (τ • ϖ)) (E P) := by
         rw [← MeasureTheoryBigOperatorsTheory.derivationUnfoldGt w P naturalInProof_35 n

@@ -21,7 +21,7 @@ theorem singleIdentity_18 (f : A →+* B) (i : Fin n) : (Pi.single i 1 : MatrixM
   simp [Pi.single_apply]
 def submoduleSubfield_2 (H : SingleSubmoduleSpanCoprimeData n l) (Λ : ChevalleyGroups.LtImpl l) (A : Type) [CommRing A] (g : FlipCondition n A) : Option (Option (Fin n)) → FlipCondition n A
   | none => existsMvPolynomialAeval H Λ g
-  | some none => gᵀ * isKillingDistinct H.L A * g - isKillingDistinct H.L A
+  | some none => gᵀ * killingMatrix H.L A * g - killingMatrix H.L A
   | some (some i) => g * ad H.L A (Pi.single i 1) - ad H.L A (g *ᵥ Pi.single i 1) * g
 theorem submoduleSubfieldIdentity_8 (f : A →+* B) (s) : submoduleSubfield_2 H Λ B (g.map f) s = (submoduleSubfield_2 H Λ A g s).map f := by
   rcases s with _ | _ | i
@@ -132,7 +132,7 @@ theorem existsAddSubgroupSubalgebra (ex : SubmonoidSubmoduleCondition) (el : Ide
       (mulNonsingInvCancelRightMatrix (analyticAtGtDet b.aut) (by rw [e, one_mul]; exact b.eq))
     exact ⟨B', _, _, _, _, b.comp el hp b' e⟩
 
-theorem uniformPoints_40 (h : ChevalleyGroups.SubfieldCountableCondition) (h' : ChevalleyGroups.ForAllDataIsLocalRingCondition_2) (ex : SubmonoidSubmoduleCondition) (el : IdealIsAdicCompleteCondition) : GeneralPositionLangCondition := fun _ _ _ σ => let ⟨c, c0, κ, natDegreeEqQ⟩ := derivationEqSubgroup h h' σ
+theorem uniformPoints_40 (h : ChevalleyGroups.SubfieldCountableCondition) (h' : ChevalleyGroups.ForAllDataIsLocalRingCondition_2) (ex : SubmonoidSubmoduleCondition) (el : IdealIsAdicCompleteCondition) : EtaleSolvableFrobeniusTwist := fun _ _ _ σ => let ⟨c, c0, κ, natDegreeEqQ⟩ := derivationEqSubgroup h h' σ
   ⟨c, c0, fun _ p _ hp hc _ A _ φ u k P l a o => by
     rcases k with _ | k
     · exact ⟨A, _, .id A, φ, 1, P, ringHomInProof, .id A, fun Q q _ => ⟨Q, q, Q.comap_id⟩, l, rfl, isUnitOneDiagonal, idealMemSpanSingleton,

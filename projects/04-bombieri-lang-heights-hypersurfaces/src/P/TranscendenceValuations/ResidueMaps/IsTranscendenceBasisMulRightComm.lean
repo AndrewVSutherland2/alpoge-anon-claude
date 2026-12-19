@@ -29,7 +29,7 @@ theorem subalgebraGtPow (h : subalgebraInProof_8 D μ m w g) (n : ℕ) : subalge
   | zero => simpa using g0Impl
   | succ n ih => simpa only [← pow_succ, ← Nat.mul_succ] using subalgebraGtMul_2 uniformBounds_4 f ih h
 
-theorem zMemSubmodule (vEqZero : MatrixIsHomogeneousCondition) (uniformBounds_2 : RelativeInequalityAtCardCondition) {y : σ → K} (tb : IsTranscendenceBasis k y) (n : g ≠ 0)
+theorem zMemSubmodule (vEqZero : MatrixIsHomogeneousCondition) (uniformBounds_2 : BoundedByJacobianPowCardCondition) {y : σ → K} (tb : IsTranscendenceBasis k y) (n : g ≠ 0)
     (h : subalgebraInProof_8 D μ m (fun O => (ht y O)⁻¹) g) : ∃ c ≠ 0, subalgebraInProof_8 D μ (m * (2 * Fintype.card σ) + 1) (fun _ => 1) c := by
   obtain ⟨⟨D', f', -⟩, r⟩ := vEqZero k K f.fg σ y tb
   have := subalgebraGtMul_2 uniformBounds_4 f (subalgebraGtPow uniformBounds_4 f h (2 * Fintype.card σ)) ((uniformBounds_4 k K f.fg σ z D f μ 1 fun O => ht y O ^ (2 * Fintype.card σ)).2.1
@@ -39,9 +39,9 @@ theorem zMemSubmodule (vEqZero : MatrixIsHomogeneousCondition) (uniformBounds_2 
   exact ⟨_, mul_ne_zero one_ne_zero (mul_ne_zero (pow_ne_zero _ n) (r z D f).1), subringElim_2 this fun O _ => by
     rw [map_one, one_mul, ← mul_pow, inv_mul_cancel₀ (valuePos_14 y O).ne', one_pow]⟩
 
-theorem den (subMembership : SubringSubCondition) {y : σ → K} (tb : IsTranscendenceBasis k y) (n : g ≠ 0) (h : subalgebraInProof_8 D μ m (fun O => (ht y O)⁻¹) g)
+theorem den (argumentInProof_508 : SubringSubCondition) {y : σ → K} (tb : IsTranscendenceBasis k y) (n : g ≠ 0) (h : subalgebraInProof_8 D μ m (fun O => (ht y O)⁻¹) g)
     (x : ι → K) : ∃ d ≠ 0, ∃ L, ∀ a ∈ insert 1 (range x), subalgebraInProof_8 D μ (m * L) (fun _ => 1) (d * a) := by
-  obtain ⟨d, d0, L, hL⟩ := subMembership k K σ ι y x fun i => tb.isAlgebraic_field.isAlgebraic _
+  obtain ⟨d, d0, L, hL⟩ := argumentInProof_508 k K σ ι y x fun i => tb.isAlgebraic_field.isAlgebraic _
   refine ⟨d * g ^ L, mul_ne_zero d0 (pow_ne_zero _ n), L, fun a m => mul_right_comm d a _ ▸ subringElim_2 (subalgebraGtPow uniformBounds_4 f h L) fun O o => ?_⟩
   rw [inv_pow, mul_inv_le_iff₀ (pow_pos (valuePos_14 y O) L), one_mul, map_mul]
   refine le_trans (mul_le_mul' le_rfl ?_) (hL O o.2)

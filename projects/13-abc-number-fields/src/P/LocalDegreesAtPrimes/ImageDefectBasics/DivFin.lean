@@ -44,7 +44,7 @@ theorem grpOverEqUniv (U : ι → A.M.Sub Unit) : A.B.grpOver ℓ (BinaryForms.p
   rw [show BinaryForms.piSubspace U = Finset.univ.inf fun j => (U j).comap (matrixInProof_76 A.F fun _ : Unit => j) from
     (Finset.inf_univ_eq_iInf _).symm, h]
   refine inf_eq_right.2 fun x hx => aevalMemSubmodule_3.2 fun j => ?_
-  have := (A.B.hGrpOverIdentity ℓ (U j)).1.2.1 (comapSubmoduleIff_4.1
+  have := (A.B.hGrpOverIdentity ℓ (U j)).1.2.1 (comapIff_4.1
       (infIff.1 hx j (Finset.mem_univ j)))
   rwa [nIdentity] at this
 
@@ -121,7 +121,7 @@ theorem relLeENNReal_3 {H : A.M.Sub (Fin n)} (hN : H.map (intMatrixCast A.F (shi
         (Nat.cast_nonneg _)
     (fun i => ?_) n
   · rwa [(A.B.hGrpOverIdentity ℓ _).2, (A.B.hGrpOverIdentity ℓ _).2, last, ← MeasuredSubmoduleSystem.relIdentity_6] at h
-  · refine ((A.B.grpOver ℓ).mono inf_le_right).trans (comapSubmoduleIff.1 ?_)
+  · refine ((A.B.grpOver ℓ).mono inf_le_right).trans (comapIff.1 ?_)
     rw [grpOverEqUniv]
     refine univLeZ _ _ fun j => ?_
     rw [depIdentity_2, A.B.normLeN ℓ _ (A.B.hGrpOverIdentity ℓ _).1.1 _ (pow_ne_zero _ hu), padicValIntIdentity_2]
@@ -129,7 +129,7 @@ theorem relLeENNReal_3 {H : A.M.Sub (Fin n)} (hN : H.map (intMatrixCast A.F (shi
   · have pure := (A.B.hGrpOverIdentity ℓ (F (i + 1))).1
     rw [← A.B.normLeN ℓ _ pure.1 u hu, ← add_sub_cancel (shift n) (u • 1)]
     refine (addBound_21 _ _ _).trans (sup_le_sup ((toLinearMapIdentity A ℓ _ _).trans ((A.B.grpOver ℓ).mono ?_))
-        (comapSubmoduleIff.1 ?_))
+        (comapIff.1 ?_))
     · refine (leInfInfLeLeftLe _ _ _).trans (inf_le_inf hN ?_)
       rw [shiftIdentity_3]
       exact addBound_108 U n i
@@ -167,7 +167,7 @@ variable {k : ℕ} (E : A.B.SupportMonomialDataMatrixDegData k)
 theorem finInProof (e : ℕ) : A.B.toGaussianGeometry.IsStepGenerated (E.sections e) :=
   (E.submoduleSystem_2 (fun v => (E.fin v).2) e e).2
 
-theorem truncBound_2 (e n : ℕ) : (E.sections e).map (intMatrixCast A.F (trunc ℤ n e)) ≤ (E.saturatedHull e).supportMemIdeal 1 n := by
+theorem truncBound_2 (e n : ℕ) : (E.sections e).map (intMatrixCast A.F (trunc ℤ n e)) ≤ (E.saturatedHull e).truncComap 1 n := by
   refine le_iSup_of_le e ?_
   rw [matrixEqOne_3, comapIffValuation_4, truncIdentity_2]
   exact monoIdentity _ (E.leRflMonotoneLe le_rfl)
@@ -197,7 +197,7 @@ theorem finDet : PrimesSupportMonomialCondition := by
   have pos : ∀ {n : ℕ} (S : A.M.Sub (Fin n)), 0 ≤ padicValInt ℓ u * FiniteMassSubmoduleSystem.rank S := fun S =>
     mul_nonneg (Nat.cast_nonneg _) (FiniteMassSubmoduleSystem.valueNonneg_5 S)
   have gramInProof_3 := ENNReal.add_ne_top.2 ⟨ENNReal.mul_ne_top (ENNReal.natCast_ne_top (2 * R)) hMatrixDistinctIdentity,
-    ENNReal.ofReal_ne_top (r := padicValInt ℓ u * FiniteMassSubmoduleSystem.rank ((E.saturatedHull e).supportMemIdeal 1 (2 * R)))⟩
+    ENNReal.ofReal_ne_top (r := padicValInt ℓ u * FiniteMassSubmoduleSystem.rank ((E.saturatedHull e).truncComap 1 (2 * R)))⟩
   have keyImpl := ENNReal.toReal_mono gramInProof_3 key
   rw [ENNReal.toReal_add (ne_top_of_le_ne_top gramInProof_3 (le_self_add.trans key)) ENNReal.ofReal_ne_top,
     ENNReal.toReal_add (ENNReal.add_ne_top.1 gramInProof_3).1 ENNReal.ofReal_ne_top,
@@ -250,8 +250,8 @@ theorem submoduleSystemIdentity_35 (A : SubmoduleMaskElimMaskData) {k : ℕ} (E 
     · have hvImpl := hp.2 v
       simp only [Data.natDegreeNeEval] at h hvImpl
       exact hvImpl (by linear_combination -h)
-  rw [matrixIdentity_797, submoduleSystemSub_2 hp.1, matrixIdentity_831, Int.cast_neg, ← E.comapSubmoduleIdentity_5 off j,
-    SubmoduleSystem.Sub.comapSubmoduleEqSub, inf_comm]
+  rw [matrixIdentity_797, submoduleSystemSub_2 hp.1, matrixIdentity_831, Int.cast_neg, ← E.comapIdentity_5 off j,
+    SubmoduleSystem.Sub.comapEqSub, inf_comm]
 
 theorem addEqStepInProof (A : SubmoduleMaskElimMaskData) {k : ℕ} (E : A.B.SupportMonomialDataMatrixDegData k) {p : ℤ × ℤ}
     (hp : E.subalgebraMvPolynomial ((p.1 : A.F), (p.2 : A.F)))

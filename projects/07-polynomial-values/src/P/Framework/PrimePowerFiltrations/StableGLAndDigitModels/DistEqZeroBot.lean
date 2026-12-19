@@ -17,15 +17,15 @@ theorem cardInProof_25 {M : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)}
     radius (fibZMod p C x s) ≤ radius (fibZMod p C y s) ∧
       (radius (fibZMod p C y s) ≤ radius (fibZMod p C x s) → 3 ≤ C.card → s ∉ C → IsAsymptotic Ξ (fibZMod p C x s) (fibZMod p C y s)) := by
   obtain ⟨N, d, V', grImpl, bot⟩ := existsSubfieldOnePoint Ξ
-  have statement_eq_proof_type : fibZMod p C (fun v => d.mapFiltration (x v)) s = d.mapFiltration (fibZMod p C y s) := by
+  have argumentInProof_159 : fibZMod p C (fun v => d.mapFiltration (x v)) s = d.mapFiltration (fibZMod p C y s) := by
     rw [bot C y s (matrixIdentity_174 powerSeriesCoeff_13 hy s).le]
     exact memMapInvFunEq (fun v hvImpl => dist_eq_zero.1 ((distIdentity_28 grImpl _ _).symm.trans (h v hvImpl))) s
   have matrixIdentityEq_2 : radius (fibZMod p C (fun v => d.mapFiltration (x v)) s) = radius (fibZMod p C y s) := by
-    rw [statement_eq_proof_type]
+    rw [argumentInProof_159]
     exact (L2Filtration.matrixIdentity_18 (d.app Unit) (d.rank_app Unit) (d.app_top Unit) (fibZMod p C y s) 0).2
   let x' : OnePoint (PrimeFieldClosure p) → M.F := fun v => x (Function.invFun (onePointEmbedding p) v)
   refine ⟨(smulContLe p (C.map (onePointEmbedding p)) x' (onePointEmbedding p s) d (onePointEmbedding p s)).trans matrixIdentityEq_2.le, fun le h3 hs => ?_⟩
-  rw [IsAsymptotic, distIdentity_28 grImpl, ← statement_eq_proof_type, dist_eq_zero]
+  rw [IsAsymptotic, distIdentity_28 grImpl, ← argumentInProof_159, dist_eq_zero]
   exact distCardLeAntisymmGt p (C.map (onePointEmbedding p)) x' d (s := onePointEmbedding p s) (by simpa using h3) (by simpa using hs) (matrixIdentityEq_2.trans_le le)
 
 end ArithmeticProofFramework.ResidueGeometry

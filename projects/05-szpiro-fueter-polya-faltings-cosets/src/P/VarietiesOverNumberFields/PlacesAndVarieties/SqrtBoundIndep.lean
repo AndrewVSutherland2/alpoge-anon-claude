@@ -8,7 +8,7 @@ public import P.EffectiveFunctionFields.DivisorialForms.IterateIterateSuccApply
 noncomputable section
 namespace Arithmetic.CompleteVarieties
 open AbcStatement NumberField Height Module Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives Arithmetic.V.EffectiveLogDerivatives.HeightTransferImpl Arithmetic.V.SchemeSetting Variety
-open LiftLangCondition_3
+open PlaceMinorLogJacobianBound
 
 
 section Value
@@ -80,11 +80,11 @@ private theorem matrixDetIdentity_9 (P : Pair) (u : Fin P.n → P.K) (hu : ∀ i
   simp only [Matrix.of_apply] at h'
   rw [arithmeticEqMvPolynomial, h, h', Pair.matrixDet, mul_comm]
 
-theorem sqrtBoundIndep : LiftLangCondition_3 := by
+theorem sqrtBoundIndep : PlaceMinorLogJacobianBound := by
   intro hL G G' hG hS hT g P T s t b hP hD hs ht hb hO F _ _ z w hz hbdImpl
   obtain ⟨hFtImpl, modelInProof_49, hsum, hbs, htsImpl, hsh⟩ := sqrtBound hG hS hP hD hs ht hb
   set g₁ := G^[3] g
-  have hLeTransIdentity_15 : g ≤ g₁ := hG.1.bLePow 3 g
+  have hLeTransIdentity_15 : g ≤ g₁ := hG.1.le_iterate 3 g
   have hPowEqIterateSuccApply : G g₁ ≤ G' g := by omega
   have hgen : AlgOfSizeCondition (G g₁) (indepInProof_4 P T hP.2.1).y z := fun f hf =>
     hz f ((show AlgOfSize (G g₁) (P.x ∘ T) f from hf).elim fun H hH =>

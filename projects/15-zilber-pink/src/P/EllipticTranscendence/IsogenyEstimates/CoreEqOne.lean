@@ -36,13 +36,13 @@ theorem valueNeZero_248 {E : Type} [Field E] (y : Fin 5 → E) : G.coreInProof_4
 theorem logLeFinrank_14 (coreInProof_100 : Core.Core) (coreInProof_104 : G.NumberFieldHeightCondition_10) (coreInProof_94 : G.NumberFieldValuationCondition_4)
     {E L : Type} [Field E] [NumberField E] [Field L] [NumberField L] (ι τ : E →+* L)
     (y0Impl : Fin 5 → E) (hgood : ValuationCondition y0Impl) (ht : τ (y0Impl 0) ≠ ι (y0Impl 0)) (subalgebraInProof_15 : ℕ) (hKBound_3 : 1024 ≤ subalgebraInProof_15)
-    (hh : ¬ affineHeightImpl (y0Impl 0) ≤ (Core.coreInProof_2 subalgebraInProof_15 : ℝ)) (coreInProof_95 : ¬ Core.IntermediateFieldSubmoduleMatrixData y0Impl (Core.coreInProof_2 subalgebraInProof_15)) (mvPolynomialInProof_1023 : ℝ)
+    (hh : ¬ absoluteLogHeight (y0Impl 0) ≤ (Core.coreInProof_2 subalgebraInProof_15 : ℝ)) (coreInProof_95 : ¬ Core.IntermediateFieldSubmoduleMatrixData y0Impl (Core.coreInProof_2 subalgebraInProof_15)) (mvPolynomialInProof_1023 : ℝ)
     (hB : Height.logHeight (G.coreInProof_40 y0Impl) / (Module.finrank ℚ E : ℝ) ≤ mvPolynomialInProof_1023)
-    (P : Finset ℕ) (finsuppStrictBound : ℕ → HeightOneSpectrum (𝓞 (LtImpl ι τ))) (hinj : Set.InjOn finsuppStrictBound P)
-    (differentiableOnEqExp : ∀ p ∈ P, Real.log p ≤
-      Real.log (Core.numberFieldHeightOneSpectrum (finsuppStrictBound p) (LtImpl.right ι τ (y0Impl 0) - LtImpl.left ι τ (y0Impl 0)))⁻¹)
+    (P : Finset ℕ) (argumentInProof_399 : ℕ → HeightOneSpectrum (𝓞 (LtImpl ι τ))) (hinj : Set.InjOn argumentInProof_399 P)
+    (argumentInProof_397 : ∀ p ∈ P, Real.log p ≤
+      Real.log (Core.numberFieldHeightOneSpectrum (argumentInProof_399 p) (LtImpl.right ι τ (y0Impl 0) - LtImpl.left ι τ (y0Impl 0)))⁻¹)
     (hT : ∀ p ∈ P, ∀ k ≤ Core.coreInProof_2 subalgebraInProof_15,
-      Core.TaylorExpansionImpl (finsuppStrictBound p) (fun i => LtImpl.left ι τ (y0Impl i)) (fun i => LtImpl.right ι τ (y0Impl i)) k) :
+      Core.TaylorExpansionImpl (argumentInProof_399 p) (fun i => LtImpl.left ι τ (y0Impl i)) (fun i => LtImpl.right ι τ (y0Impl i)) k) :
     ∑ p ∈ P, Real.log p ≤
       (Module.finrank ℚ (LtImpl ι τ) : ℝ) * (2 * mvPolynomialInProof_1023 / subalgebraInProof_15 + (Core.coreInProof_2 subalgebraInProof_15 : ℝ)) := by
   classical
@@ -62,7 +62,7 @@ theorem logLeFinrank_14 (coreInProof_100 : Core.Core) (coreInProof_104 : G.Numbe
   · exfalso; apply hh
     rwa [show fractionRingSubring 0 = LtImpl.left ι τ (y0Impl 0) from rfl, IsogenyEstimates.G.coreInProof_30] at h1
   · exfalso; exact coreInProof_95 ((coreInProof_94 E (LtImpl ι τ) (LtImpl.left ι τ) y0Impl _).2.mp h1)
-  · have hS := h1 (P.image finsuppStrictBound) (by
+  · have hS := h1 (P.image argumentInProof_399) (by
       intro w hw k hk
       obtain ⟨p, hp, rfl⟩ := Finset.mem_image.mp hw
       exact hT p hp k hk)
@@ -79,9 +79,9 @@ theorem logLeFinrank_14 (coreInProof_100 : Core.Core) (coreInProof_104 : G.Numbe
           Height.logHeight (G.coreInProof_40 y0Impl) / (Module.finrank ℚ E : ℝ) * Module.finrank ℚ (LtImpl ι τ) := by
         rw [← hq3, div_mul_cancel₀ _ hHcoordEachIdentity.ne']
       nlinarith
-    have hsum : ∑ p ∈ P, Real.log p ≤ ∑ w ∈ P.image finsuppStrictBound, Real.log (Core.numberFieldHeightOneSpectrum w (hQMemF 0 - fractionRingSubring 0))⁻¹ := by
+    have hsum : ∑ p ∈ P, Real.log p ≤ ∑ w ∈ P.image argumentInProof_399, Real.log (Core.numberFieldHeightOneSpectrum w (hQMemF 0 - fractionRingSubring 0))⁻¹ := by
       rw [Finset.sum_image hinj]
-      exact Finset.sum_le_sum differentiableOnEqExp
+      exact Finset.sum_le_sum argumentInProof_397
     rw [← Finset.sum_div] at hS
     rw [div_le_iff₀ hHcoordEachIdentity] at hS
     have : Height.logHeight (Core.coreInProof_22 fractionRingSubring hQMemF) / (Module.finrank ℚ (LtImpl ι τ) : ℝ) / (subalgebraInProof_15 : ℝ) ≤

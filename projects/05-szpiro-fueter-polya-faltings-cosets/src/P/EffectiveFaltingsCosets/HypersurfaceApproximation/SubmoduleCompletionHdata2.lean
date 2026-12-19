@@ -8,7 +8,7 @@ noncomputable section
 namespace Corollaries.LogCotangent.GCondition_6
 open NumberField Height Module MvPolynomial GeneratedCotangent Arithmetic.V.EffectiveForm
 
-theorem submoduleCompletionHdata {G G' : ℕ → ℕ} (hJImpl : ClosedConditionDimCondition 1 G G') (hT : BallEtaleSizedIteratesData G) (ihxInProof_2 : FamGenCondition_3 G)
+theorem submoduleCompletionHdata {G G' : ℕ → ℕ} (hJImpl : JumpLift 1 G G') (hT : BallEtaleSizedIteratesData G) (ihxInProof_2 : FamGenCondition_3 G)
     (errInProof_14 : NumberFieldMvPolynomialCondition_106 G) (hqhomInProof_2 : CharZeroMvPolynomialCondition_20 G) (hIM : CharZeroMvPolynomialCondition_52 G)
     (hqhomInProof_3 : NumberFieldMvPolynomialCondition_39 G (atSum G)) : NumberFieldMvPolynomialCondition_48 G' (atSum G') := by
   intro g k _ _ θ r ι _ ρ hρ ω submoduleCompletion hspImpl hclImpl hdata K _ _ o ξ hg hEqImpl s e hs hsS hred hno
@@ -22,7 +22,7 @@ theorem submoduleCompletionHdata {G G' : ℕ → ℕ} (hJImpl : ClosedConditionD
   rw [← hRoots_5] at hno
   classical
   haveI : CharZero K := charZero_of_injective_algebraMap (algebraMap k K).injective
-  have filterInProof_55 : ValuationCondition G := hJImpl.1
+  have filterInProof_55 : IsGrowthFunction G := hJImpl.1
   have hlt : ∀ b, b < G b := (iterateSuccPos G filterInProof_55).1
   obtain ⟨hb1, hb2, coeffInProof_53, -, hBernoulliEqBernoulli'EqZeroOfOdd, hVAddEqB, hPowEqPowLeOfLeOne_2, hPowIdentity_15, hPowEqBy_20, hCoeffEqCoeffIdentity, -, -⟩ := normLeEval hJImpl g 0
   have hrgImpl : r + 1 ≤ g := hdata.2.2.2.1

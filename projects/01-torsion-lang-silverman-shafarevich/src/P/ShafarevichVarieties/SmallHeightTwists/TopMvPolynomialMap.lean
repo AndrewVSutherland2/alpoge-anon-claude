@@ -13,18 +13,18 @@ theorem topMvPolynomialMap : SmoothHypersurfacesCondition → MvPolynomialIsHomo
     refine (gi n d e F O (submoduleSubfieldZMod_3 y) (hom y) h).trans (and_congr comapIffValuation_2 (exists_congr fun l => Eq.congr_left (congrArg _ ?_)))
     refine Eq.trans (congrArg (val · _) ?_) (((constantCoeffEqAdd n _ (submoduleSubfieldZMod_3 X)).2.2.2.2.2.1 F (aeval y : MvPolynomial _ ℚ →ₐ[ℚ] F).toRingHom).2.2.2.1 _)
     exact ((map_sum _ _ _).trans (Finset.sum_congr rfl fun α _ => (map_monomial _ _ _).trans (congrArg _ (aeval_X y α)))).symm⟩
-  have fderivEqAdd : ∀ {F : Type} [Field F] {a : F}, a ≠ 0 → (⊤ : ValuationSubring F).valuation a = 1 := fun h => valuationIff_5.2 ⟨h, trivial, trivial⟩
+  have argumentInProof_470 : ∀ {F : Type} [Field F] {a : F}, a ≠ 0 → (⊤ : ValuationSubring F).valuation a = 1 := fun h => valuationIff_5.2 ⟨h, trivial, trivial⟩
   have d0 : d ≠ 0 := by omega
   by_cases z : ∃ l, aeval x (ψ l) ≠ 0
   swap
   · refine ⟨1, by simp, fun r => ⟨0, fun F _ _ N y _ inlInr_2 go h _ => ?_⟩⟩
-    obtain ⟨l, u⟩ := ((valuationLtOne F ⊤ y (fderivEqAdd (Nat.cast_ne_zero.2 d0))).1 (go ⊤ (fderivEqAdd (Nat.cast_ne_zero.2 inlInr_2.ne')))).2
+    obtain ⟨l, u⟩ := ((valuationLtOne F ⊤ y (argumentInProof_470 (Nat.cast_ne_zero.2 d0))).1 (go ⊤ (argumentInProof_470 (Nat.cast_ne_zero.2 inlInr_2.ne')))).2
     exact (z ⟨l, mt (h _) (valuationIff_5.1 u).1⟩).elim
   have tt : ∀ O : ValuationSubring K, Over ℚ O → ((∃ T ∈ (fun l => insert (aeval x (ψ l))⁻¹ (Set.range x)) '' {l | aeval x (ψ l) ≠ 0}, T ⊆ O) ↔
       (∀ i, x i ∈ O) ∧ ∃ l, O.valuation (aeval x (ψ l)) = 1) := fun O o => by
     simp only [Set.exists_mem_image, Set.insert_subset_iff, Set.range_subset_iff, valuationIff_5]
     exact ⟨fun ⟨l, a, b, c⟩ => ⟨c, l, a, zModIff o c _, b⟩, fun ⟨c, l, a, _, b⟩ => ⟨l, a, b, c⟩⟩
-  obtain ⟨F₀, iooCarrier, smImpl⟩ := (valuationLtOne K ⊤ x (fderivEqAdd (Nat.cast_ne_zero.2 d0))).2 ⟨fun _ => trivial, z.imp fun _ => fderivEqAdd⟩
+  obtain ⟨F₀, iooCarrier, smImpl⟩ := (valuationLtOne K ⊤ x (argumentInProof_470 (Nat.cast_ne_zero.2 d0))).2 ⟨fun _ => trivial, z.imp fun _ => argumentInProof_470⟩
   replace smImpl := ((constantCoeffEqAdd n _ F₀).2.2.2.2.2.1 K (⊤ : ValuationSubring K).subtype).2.2.2.2 smImpl
   rw [iooCarrier] at smImpl
   obtain ⟨p, m, τ, f, g, ind, pairIdentity, al, fr⟩ := fb n d ℚ K (submoduleSubfieldZMod_3 x) _ d3 (hom x) smImpl ((Set.toFinite _).image _) fun T u O o v => ⟨submoduleSubfieldZMod_3 x, 1,

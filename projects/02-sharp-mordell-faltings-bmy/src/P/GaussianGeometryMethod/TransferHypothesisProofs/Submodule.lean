@@ -26,18 +26,18 @@ theorem submoduleEqAdd_6 [Fintype 𝒜] [DecidableEq 𝒜] (f : (𝒜 → ℤ) �
   simp [submoduleInProof_364, eNNRealIdentity]
 
 theorem submoduleIdentity_179 [DecidableEq 𝒜] {s : Set 𝒜} {f : (𝒜 → ℤ) → 𝒜 → ℤ}
-    (rEqZero : ∀ v, ∀ α ∉ s, f v α = 0)
+    (argumentInProof_438 : ∀ v, ∀ α ∉ s, f v α = 0)
     (Z : 𝒜 → submoduleInProof_16) (t : Finset 𝒜) (ω : MixedSampleSpace) {β : 𝒜} (hβ : β ∉ s) : submoduleInProof_364 f Z t β ω = Z β ω := by
-  simp [submoduleInProof_364, rEqZero _ β hβ]
+  simp [submoduleInProof_364, argumentInProof_438 _ β hβ]
 
 theorem submoduleEqUpdate [DecidableEq 𝒜] {s : Set 𝒜} {f : (𝒜 → ℤ) → 𝒜 → ℤ}
-    (hfsImpl : ∀ α, DependsOn (fun v => f v α) sᶜ) (rEqZero : ∀ v, ∀ α ∉ s, f v α = 0)
+    (hfsImpl : ∀ α, DependsOn (fun v => f v α) sᶜ) (argumentInProof_438 : ∀ v, ∀ α ∉ s, f v α = 0)
     (Z : 𝒜 → submoduleInProof_16) {a : 𝒜} {t : Finset 𝒜} (ha : a ∉ t) :
     submoduleInProof_364 f Z (insert a t) = Function.update (submoduleInProof_364 f Z t) a
       (fun ω => submoduleInProof_364 f Z t a ω + f (fun β => submoduleInProof_364 f Z t β ω) a) := by
   funext α ω
   have key : f (fun β => submoduleInProof_364 f Z t β ω) a = f (fun β => Z β ω) a :=
-    hfsImpl a fun β hβ => submoduleIdentity_179 rEqZero Z t ω hβ
+    hfsImpl a fun β hβ => submoduleIdentity_179 argumentInProof_438 Z t ω hβ
   by_cases h : α = a
   · subst h
     simp only [Function.update_self]
@@ -46,19 +46,19 @@ theorem submoduleEqUpdate [DecidableEq 𝒜] {s : Set 𝒜} {f : (𝒜 → ℤ) 
   · simp [submoduleInProof_364, h]
 
 theorem dependsOnGt_2 {s : Set 𝒜} {f : (𝒜 → ℤ) → 𝒜 → ℤ}
-    (hfsImpl : ∀ α, DependsOn (fun v => f v α) sᶜ) (rEqZero : ∀ v, ∀ α ∉ s, f v α = 0) (a : 𝒜) :
+    (hfsImpl : ∀ α, DependsOn (fun v => f v α) sᶜ) (argumentInProof_438 : ∀ v, ∀ α ∉ s, f v α = 0) (a : 𝒜) :
     DependsOn (fun v => f v a) ({a}ᶜ : Set 𝒜) := by
   by_cases ha : a ∈ s
   · refine (hfsImpl a).mono fun β hβ => ?_
     rintro rfl
     exact hβ ha
   · intro v w _
-    simp only [rEqZero v a ha, rEqZero w a ha]
+    simp only [argumentInProof_438 v a ha, argumentInProof_438 w a ha]
 
 theorem submoduleCard_13 [Fintype 𝒜] [DecidableEq 𝒜] (hAdd : SubmoduleDependsOnCondition_2) {Z : 𝒜 → submoduleInProof_16} {z : 𝒜 → ℝ} {x : ℝ}
     (hZImpl : LocMeasureCondition Z z 0)
     {s : Set 𝒜} {f : (𝒜 → ℤ) → 𝒜 → ℤ}
-    (hfsImpl : ∀ α, DependsOn (fun v => f v α) sᶜ) (rEqZero : ∀ v, ∀ α ∉ s, f v α = 0)
+    (hfsImpl : ∀ α, DependsOn (fun v => f v α) sᶜ) (argumentInProof_438 : ∀ v, ∀ α ∉ s, f v α = 0)
     (prodMulDistribHprod : ∀ v : 𝒜 → ℤ, (∀ β, |(v β : ℝ)| ≤ Real.exp (z β)) →
       ∀ α, |(f v α : ℝ)| ≤ Real.exp (z α - x))
     (t : Finset 𝒜) : LocMeasureCondition (submoduleInProof_364 f Z t) z (t.card * (2 * Real.exp (-x))) := by
@@ -66,8 +66,8 @@ theorem submoduleCard_13 [Fintype 𝒜] [DecidableEq 𝒜] (hAdd : SubmoduleDepe
   | empty => simpa [submoduleEqZ_5] using hZImpl
   | insert a t ha ih =>
     have h := hAdd (submoduleInProof_364 f Z t) z _ ih a (fun v => f v a)
-      (dependsOnGt_2 hfsImpl rEqZero a) (Real.exp (z a - x)) fun v hvImpl => prodMulDistribHprod v hvImpl a
-    rw [← submoduleEqUpdate hfsImpl rEqZero Z ha] at h
+      (dependsOnGt_2 hfsImpl argumentInProof_438 a) (Real.exp (z a - x)) fun v hvImpl => prodMulDistribHprod v hvImpl a
+    rw [← submoduleEqUpdate hfsImpl argumentInProof_438 Z ha] at h
     have e : 2 * Real.exp (z a - x) / Real.exp (z a) = 2 * Real.exp (-x) := by
       rw [mul_div_assoc, ← Real.exp_sub]
       congr 2
@@ -111,7 +111,7 @@ theorem arithmeticPos_3 : HeightTransferCondition_14 := by
   obtain ⟨-, -, -, -, -, -, hAdd, -, -, -, -, -, -, -, hclosedInProof_4, hHasDerivAtEqDifferentiableAt_2, -, -, -, -, -, -, -, -, -, -, -,
     -, -, arithmeticInProof_375⟩ := Arithmetic.E.arithmeticElimInr
   intro 𝒜 _ _ Z z x hZImpl
-  refine ⟨fun {A} {n} S hx => ?_, fun s f hfsImpl rEqZero prodMulDistribHprod => ?_⟩
+  refine ⟨fun {A} {n} S hx => ?_, fun s f hfsImpl argumentInProof_438 prodMulDistribHprod => ?_⟩
   · intro P hP
     have hp : 0 < (P.1 : ℕ) := P.1.2.pos
     have hR := hclosedInProof_4 Z z 0 hZImpl (fun _ => (P.1 : ℕ) ^ n) fun _ => Nat.one_le_pow _ _ hp
@@ -121,7 +121,7 @@ theorem arithmeticPos_3 : HeightTransferCondition_14 := by
       rw [zero_add]
       exact expLeCard_4 hx (powLeExp_2 hp (S.hP P hP).2 n)
     exact hHasDerivAtEqDifferentiableAt_2 _ Z _ hZImpl.1 hR'
-  · obtain ⟨g, hg⟩ := arithmeticInProof_375 Z _ z 0 _ hZImpl (submoduleCard_13 hAdd hZImpl hfsImpl rEqZero prodMulDistribHprod Finset.univ)
+  · obtain ⟨g, hg⟩ := arithmeticInProof_375 Z _ z 0 _ hZImpl (submoduleCard_13 hAdd hZImpl hfsImpl argumentInProof_438 prodMulDistribHprod Finset.univ)
     refine ⟨g, ?_⟩
     rw [submoduleEqAdd_6] at hg
     unfold subalgebraMvPolynomial at hg ⊢

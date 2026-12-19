@@ -33,7 +33,7 @@ private theorem fromColsIdentity_12 [DecidableEq ι] [DecidableEq ι'] (t : Matr
 
 private theorem wittVectorIdentity_161 [DecidableEq ι] [DecidableEq ι'] {x : ℚ} (hx : x ≠ 0) :
     (directSumSubspace S S').map (wittVector_3 ι ι' x) = directSumSubspace S S' := by
-  rw [SubmoduleSystem.Sub.directSumSubmodulesIdentity_6, smulMemMapSmulEq hx.isUnit, SubmoduleSystem.Sub.matrixEqS, SubmoduleSystem.Sub.matrixEqS]
+  rw [SubmoduleSystem.Sub.directSumIdentity_6, smulMemMapSmulEq hx.isUnit, SubmoduleSystem.Sub.matrixEqS, SubmoduleSystem.Sub.matrixEqS]
 
 theorem submoduleSystemIdentity_44 [DecidableEq ι] [DecidableEq ι'] {t : Matrix κ ι ℚ} {t' : Matrix κ ι' ℚ}
     {g : Matrix ι ι' ℚ} (h₁ : (S'.map g : A.M.Sub ι) ≤ S) (h₂ : S' ≤ SubmoduleSystem.Sub.comap (t' - t * g) ⊥) :
@@ -43,9 +43,9 @@ theorem submoduleSystemIdentity_44 [DecidableEq ι] [DecidableEq ι'] {t : Matri
   have ht : ∀ v ∈ S'.1, arithmeticAction A.M.W t' v = arithmeticAction A.M.W t (arithmeticAction A.M.W g v) := fun v hvImpl => by
     have := subIff_3.1 (submoduleSystemIffArithmeticAction.1 (h₂ hvImpl))
     rwa [arithmeticActionIdentity_8, arithmeticActionIdentity, sub_eq_zero] at this
-  rw [SubmoduleSystem.Sub.comapSubmoduleIdentity (by simpa using mulEqOne_121 (-g)) (mulEqOne_121 g)]
+  rw [SubmoduleSystem.Sub.comapIdentity (by simpa using mulEqOne_121 (-g)) (mulEqOne_121 g)]
   refine aEqB fun z => ?_
-  simp only [submoduleSystemIffArithmeticAction, iffIff, directSumSubmodulesIffInl, subIff_3, arithmeticActionEqElim_2, arithmeticActionIdentity_6, arithmeticActionEqEval,
+  simp only [submoduleSystemIffArithmeticAction, iffIff, directSumIffInl, subIff_3, arithmeticActionEqElim_2, arithmeticActionIdentity_6, arithmeticActionEqEval,
     arithmeticActionEqZero, zero_add, Sum.elim_inl, Sum.elim_inr]
   constructor
   · rintro ⟨⟨hu, hu0⟩, hvImpl⟩
@@ -76,7 +76,7 @@ theorem cardBound_68 (hS : A.IsStepGenerated S) (hS' : A.IsStepGenerated S') {t 
   rw [hp, submoduleSystemIdentity_44 h₁ h₂, fromColsEqZero d hK hS'] at hfix
   have himgImpl := cardBound_107 d derivationInProof_134 (mulEqOne_121 g)
     (fromBlocksInProof_3 matrixInProof_246 (fun k i => by simpa using hg k i) matrixInProof_303 matrixInProof_246)
-  have hMatrixNonneg_4 := d.matrixEqSubmoduleSystem hS hS' t t' h₃.le
+  have hMatrixNonneg_4 := d.rationalMapDegreeDefect_fromCols hS hS' t t' h₃.le
   have hNatDegreeDerivative := fromColsEqSubmoduleSystem d hS hS' t t' h₃.ge
   have hfst := matrixLeCard d (submoduleSystemSub_6 (submoduleSystemDirectSumSubmodules hS hS') (fromCols t t'))
   rw [Fintype.card_sum] at himgImpl
@@ -108,7 +108,7 @@ theorem triImpl (hS : A.IsStepGenerated S) (hS' : A.IsStepGenerated S') {t₁ : 
   have hSK := submoduleSystemDirectSumSubmodules hS hK₂
   have hkerImpl : directSumSubspace S S' ⊓ SubmoduleSystem.Sub.comap (fromCols (0 : Matrix κ' ι ℚ) t₂) ⊥ =
       directSumSubspace S (S' ⊓ SubmoduleSystem.Sub.comap t₂ ⊥) := aEqB fun x => by
-    simp only [iffIff, submoduleSystemIffArithmeticAction, directSumSubmodulesIffInl, arithmeticActionIdentity_6, arithmeticActionEqZero, zero_add, and_assoc]
+    simp only [iffIff, submoduleSystemIffArithmeticAction, directSumIffInl, arithmeticActionIdentity_6, arithmeticActionEqZero, zero_add, and_assoc]
   have isometryInProof_8 : (directSumSubspace S S').map (fromBlocks t₁ t₃ 0 t₂) = directSumSubspace (⊤ : A.M.Sub κ) (⊤ : A.M.Sub κ') := by
     refine aEqB fun y => ⟨fun _ => ⟨xMemSub _, xMemSub _⟩, fun _ => ?_⟩
     obtain ⟨b, hb, evalIdentity⟩ : (fun k => y (.inr k)) ∈ (S'.map t₂).1 := by rw [h₂]; exact xMemSub _
@@ -117,7 +117,7 @@ theorem triImpl (hS : A.IsStepGenerated S) (hS' : A.IsStepGenerated S') {t₁ : 
     refine ⟨Sum.elim a b, ⟨ha, hb⟩, ?_⟩
     funext k
     cases k <;> simp [arithmeticActionEqElim_2, arithmeticActionEqZero, singleIdentity, evalIdentity]
-  have hmul := d.submoduleSystemEqSub_2 (submoduleSystemDirectSumSubmodules hS hS') (fromCols (0 : Matrix κ' κ ℚ) (1 : Matrix κ' κ' ℚ))
+  have hmul := d.rationalMapDegreeDefect_mul (submoduleSystemDirectSumSubmodules hS hS') (fromCols (0 : Matrix κ' κ ℚ) (1 : Matrix κ' κ' ℚ))
     (fromBlocks t₁ t₃ 0 t₂)
   simp only [fromCols_mul_fromBlocks, Matrix.zero_mul, Matrix.one_mul, add_zero, zero_add] at hmul
   rw [fromColsIdentity d hS hS', hkerImpl, isometryInProof_8, fromColsEqZero d subInProof_24 subInProof_24] at hmul
@@ -126,11 +126,11 @@ theorem triImpl (hS : A.IsStepGenerated S) (hS' : A.IsStepGenerated S') {t₁ : 
     rw [d.huSubmoduleSystemEq hSK (t' := fromRows (fromCols t₁ t₃) (0 : Matrix κ' (ι ⊕ ι') ℚ)),
       fromRowsIdentity_3 d hSK]
     intro z hz
-    rw [directSumSubmodulesIffInl, iffIff, submoduleSystemIffArithmeticAction, subIff_3] at hz
+    rw [directSumIffInl, iffIff, submoduleSystemIffArithmeticAction, subIff_3] at hz
     rw [submoduleSystemIffArithmeticAction, subIff_3, arithmeticActionIdentity_8, arithmeticActionEqElim_2, arithmeticActionEqElim, arithmeticActionIdentity_6]
     funext k
     cases k <;> simp [arithmeticActionEqZero, hz.2.2]
-  have hMatrixNonneg_4 := d.matrixEqSubmoduleSystem hS hK₂ t₁ t₃ (by rw [h₁]; exact le_top)
+  have hMatrixNonneg_4 := d.rationalMapDegreeDefect_fromCols hS hK₂ t₁ t₃ (by rw [h₁]; exact le_top)
   have hsnd := fromColsLeCard d (submoduleSystemSub_6 hSK (fromCols t₁ t₃))
   linarith
 
@@ -138,13 +138,13 @@ theorem submoduleSystemIdentity_47 [DecidableEq ι] [DecidableEq ι'] (t : Matri
     {x : ℚ} (hx : x ≠ 0) :
     (directSumSubspace S S' ⊓ SubmoduleSystem.Sub.comap (fromCols t (x • t')) ⊥).map (wittVector_3 ι ι' x) =
       directSumSubspace S S' ⊓ SubmoduleSystem.Sub.comap (fromCols t t') ⊥ := by
-  rw [SubmoduleSystem.Sub.comapSubmoduleIdentity (wittVectorEqOne_4 hx) (by simpa using wittVectorEqOne_4 (inv_ne_zero hx))]
+  rw [SubmoduleSystem.Sub.comapIdentity (wittVectorEqOne_4 hx) (by simpa using wittVectorEqOne_4 (inv_ne_zero hx))]
   refine aEqB fun z => ?_
-  simp only [submoduleSystemIffArithmeticAction, iffIff, directSumSubmodulesIffInl, subIff_3, arithmeticActionEqElim_2, arithmeticActionIdentity_6, arithmeticActionEqEval,
+  simp only [submoduleSystemIffArithmeticAction, iffIff, directSumIffInl, subIff_3, arithmeticActionEqElim_2, arithmeticActionIdentity_6, arithmeticActionEqEval,
     arithmeticActionEqZero, actIdentity, zero_add, add_zero, Sum.elim_inl, Sum.elim_inr, map_smul, smul_smul,
     inv_mul_cancel₀ hx, one_smul, Submodule.smul_mem_iff _ (inv_ne_zero hx)]
 
-theorem aevalEqPolynomial_2 (hS : A.IsStepGenerated S) (hS' : A.IsStepGenerated S') {t : Matrix κ ι ℚ} {t' : Matrix κ ι' ℚ}
+theorem rationalMapDegreeDefect_fromCols_smul_le (hS : A.IsStepGenerated S) (hS' : A.IsStepGenerated S') {t : Matrix κ ι ℚ} {t' : Matrix κ ι' ℚ}
     (h : (S'.map t' : A.M.Sub κ) ≤ S.map t) {x : ℚ} (hx : 1 ≤ |x|) :
     d.rationalMapDegreeDefect (directSumSubspace S S') (fromCols t (x • t')) ≤ d.rationalMapDegreeDefect (directSumSubspace S S') (fromCols t t') +
       FiniteMassSubmoduleSystem.rank S' * Real.log |(x : ℝ)| + lamBinEntropy (Fintype.card ι + Fintype.card ι') := by
@@ -155,11 +155,11 @@ theorem aevalEqPolynomial_2 (hS : A.IsStepGenerated S) (hS' : A.IsStepGenerated 
     (fromColsInProof (matrixSmulApply matrixInProof_246 x⁻¹) (by
       rw [mul_one, Rat.cast_inv, abs_inv]; exact inv_le_one_of_one_le₀ (by exact_mod_cast hx)))
   have hK := submoduleSystemSub_6 hX (fromCols t (x • t'))
-  have e := d.submoduleSystemEqSub_2 hK (wittVector_3 ι ι' x⁻¹) (wittVector_3 ι ι' x)
+  have e := d.rationalMapDegreeDefect_mul hK (wittVector_3 ι ι' x⁻¹) (wittVector_3 ι ι' x)
   rw [(by simpa using wittVectorEqOne_4 (inv_ne_zero hx0) : wittVector_3 ι ι' x⁻¹ * wittVector_3 ι ι' x = 1),
     d.matrixEqZero_11 hK, SubmoduleSystem.Sub.comapIffValuation_4, inf_bot_eq, d.valueEqZero_62 subInProof_21 (SubmoduleSystem.Sub.subEqBot_2 _)] at e
   have hlowImpl := cardBound_107 d (subInProof_16 (wittVector_3 ι ι' x) hK) (wittVectorEqOne_4 hx0) hinv
-  have hmul := d.submoduleSystemEqSub_2 hX (fromCols t t') (wittVector_3 ι ι' x)
+  have hmul := d.rationalMapDegreeDefect_mul hX (fromCols t t') (wittVector_3 ι ι' x)
   rw [fromColsIdentity_12, wittVectorIdentity_161 hx0, wittVector_3, d.matrixEqAdd_5 hS hS', d.matrixEqZero_11 hS,
     d.addIdentity_31 hS' _ hx0, d.matrixEqZero_11 hS',
     SubmoduleSystem.Sub.matrixEqS, zero_add, zero_add] at hmul
@@ -184,20 +184,20 @@ theorem matrixIdentity_171 [DecidableEq ι] (hS : A.IsStepGenerated S) (hS' : A.
         FiniteMassSubmoduleSystem.rank (M := A.M) (S'.map t') * Real.log |(x : ℝ)| := by
   classical
   have hX := submoduleSystemDirectSumSubmodules hS hS'
-  have h1 := d.submoduleSystemEqSub_2 hX (fromCols t t') (wittVector_3 ι ι' x)
+  have h1 := d.rationalMapDegreeDefect_mul hX (fromCols t t') (wittVector_3 ι ι' x)
   rw [fromColsIdentity_12, wittVectorIdentity_161 hx, wittVectorEqLog d hS hS' hx] at h1
   have hkerImpl : directSumSubspace S S' ⊓ SubmoduleSystem.Sub.comap (fromCols t (x • t')) ⊥ ⊓
       SubmoduleSystem.Sub.comap (fromCols (1 : Matrix ι ι ℚ) (0 : Matrix ι ι' ℚ)) ⊥ =
         directSumSubspace (⊥ : A.M.Sub ι) (S' ⊓ SubmoduleSystem.Sub.comap t' ⊥) := by
     refine aEqB fun z => ?_
-    simp only [iffIff, submoduleSystemIffArithmeticAction, directSumSubmodulesIffInl, subIff_3, arithmeticActionIdentity_6, arithmeticActionEqEval, arithmeticActionEqZero, actIdentity,
+    simp only [iffIff, submoduleSystemIffArithmeticAction, directSumIffInl, subIff_3, arithmeticActionIdentity_6, arithmeticActionEqEval, arithmeticActionEqZero, actIdentity,
       add_zero]
     constructor
     · rintro ⟨⟨⟨-, hvImpl⟩, h0⟩, hu⟩
       simp_all
     · rintro ⟨hu, hvImpl, h0⟩
       simp_all
-  have h2 := d.submoduleSystemEqSub_2 (submoduleSystemSub_6 hX (fromCols t (x • t')))
+  have h2 := d.rationalMapDegreeDefect_mul (submoduleSystemSub_6 hX (fromCols t (x • t')))
     (fromCols (1 : Matrix ι ι ℚ) (0 : Matrix ι ι' ℚ)) (wittVector_3 ι ι' x)
   rw [fromColsIdentity_12, smul_zero, hkerImpl, submoduleSystemIdentity_47 t t' hx,
     wittVectorEqLog d subInProof_21 (submoduleSystemSub_6 hS' t') hx] at h2

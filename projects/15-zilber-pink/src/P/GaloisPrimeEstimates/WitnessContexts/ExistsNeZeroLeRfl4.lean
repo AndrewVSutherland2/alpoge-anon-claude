@@ -15,8 +15,8 @@ noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.CtxReduceCtorEqTheory
-open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.CtxReduceCtorEqTheory
+open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -50,10 +50,10 @@ theorem unfoldInl_4 {κ : Type} {Ps : Finset (valuationSubringInProof L)} {n : �
        rw [Nat.mod_eq_of_lt (by omega), Nat.mod_eq_of_lt (by omega)] at hm
        exact ⟨by omega, hα⟩)
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.CtxReduceCtorEqTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.CtxReduceCtorEqTheory
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -90,9 +90,9 @@ theorem existsNeZeroLeRfl_2 (hH : NeZeroMeasurableConditionCondition L) : ∃ ct
   have hc₃ : c₃ ≤ c := le_trans (le_trans (le_max_right _ _) (le_max_left _ _)) hc
   have hc₄ : c₄ ≤ c := le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) hc
   have hAddIdentity_14 : diagonalInProof_6 ≤ c := le_trans (le_trans (le_max_left _ _) (le_trans (le_max_right _ _) (le_max_right _ _))) hc
-  have hValueNeZero_19 : c₆ ≤ c := le_trans (le_trans (le_max_right _ _) (le_trans (le_max_right _ _) (le_max_right _ _))) hc
+  have argumentInProof_432 : c₆ ≤ c := le_trans (le_trans (le_max_right _ _) (le_trans (le_max_right _ _) (le_max_right _ _))) hc
   have hcard := h₅ c hAddIdentity_14 w sc g σ κ iA tA S q J Θ X V Ps s hyp U
-  have sqrtLog_7 := h₆ c hValueNeZero_19 w sc g σ κ iA tA S q J Θ X V Ps s hyp U
+  have sqrtLog_7 := h₆ c argumentInProof_432 w sc g σ κ iA tA S q J Θ X V Ps s hyp U
   have hOSubsetK := U.hCtxIdentity p hp
   have hLeTransIdentity_9 : (100 : ℝ) ≤ sc.T := (U.ctx p hp).hRealBound
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := by linarith
@@ -135,7 +135,7 @@ theorem existsNeZeroLeRfl_2 (hH : NeZeroMeasurableConditionCondition L) : ∃ ct
     have hsucc : (elimFind (Ps := Ps) g sc.T sc.n q (inlInr_18 pPImpl (j + 1) α₀) : ℝ) * (U.ctx p hp).Γ ≤
         elimFind (Ps := Ps) g sc.T sc.n q (inlInr_18 pPImpl j α₀) := by
       exact_mod_cast h₃ c hc₃ w sc g σ κ iA tA S q J Θ X V Ps s hyp U p hp α₀ j (by omega)
-    have differentiableOnEqExp := (hOSubsetK.2 (inlInr_18 pPImpl j α₀)).2.2
+    have argumentInProof_397 := (hOSubsetK.2 (inlInr_18 pPImpl j α₀)).2.2
     have hxy : inlInr_18 pPImpl j α₀ ≠ inlInr_18 pPImpl (j + 1) α₀ := fun h =>
       absurd (CtxReduceCtorEqTheory.unfoldInl_4 (n := sc.n) pPImpl (by omega) (by omega) h).1 (by omega)
     have hst : ∀ α, (st α : ℝ) ≤ (logLeFloor g sc.T).β * sc.T := fun α => by
@@ -145,7 +145,7 @@ theorem existsNeZeroLeRfl_2 (hH : NeZeroMeasurableConditionCondition L) : ∃ ct
       (elimFind (Ps := Ps) g sc.T sc.n q) (inlLeRfl g σ sc.n iA tA S) (U.sc₂.T ^ 5)⁻¹ U.lv.Λ le_rfl hOSubsetK
       hcard U.lv.hExpIdentityIdentity (IsUniformLocal.computableGt (E := fun o γ => U.lv.hExpIdentityIdentity γ o) (E' := fun o α => V α o) U.lv.hGt_3) sqrtLog_7
       (inlInr_18 pPImpl j α₀) (inlInr_18 pPImpl (j + 1) α₀) g.β hi (5 * expInProof_20 g (iA α₀) / (quantitativeInProof p : ℝ)) hxy hσ hPowEqLeTrans_42
-      hLeMaxLeftIdentity_9 le_rfl hhi hLamNonneg_2 hPosIdentity hsucc differentiableOnEqExp pos hinj α₀ hpos hy st hst
+      hLeMaxLeftIdentity_9 le_rfl hhi hLamNonneg_2 hPosIdentity hsucc argumentInProof_397 pos hinj α₀ hpos hy st hst
     have hz : sc.T ^ (-50 : ℤ) = (sc.T ^ 50)⁻¹ := by rw [zpow_neg]; norm_cast
     have hTrueIdentity : (logLeFloor g sc.T).β = g.β := rfl
     rw [hTrueIdentity, hz] at hd
@@ -207,4 +207,4 @@ theorem existsNeZeroLeRfl_2 (hH : NeZeroMeasurableConditionCondition L) : ∃ ct
   rw [← Finset.mul_sum]
   exact hfin
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses

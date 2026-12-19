@@ -45,7 +45,7 @@ def mvPolynomialInProof_38 {N : ℕ} (y : Fin (N - 1) → Fin N → ι) (j : Fin
 end Bin
 
 def kappa2 (m DsImpl : ℕ) : ℕ := (2 * DsImpl + 2) ^ 4 ^ m + (m + 1) * DsImpl
-def arithmeticRoth_69 (N m DsImpl : ℕ) : ℕ := 4 * N * (m + 1) * (kappa2 m DsImpl + DsImpl + 1)
+def eliminationWeightBound (N m DsImpl : ℕ) : ℕ := 4 * N * (m + 1) * (kappa2 m DsImpl + DsImpl + 1)
 
 def PrimeCharPCondition_95 : Prop :=
   ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [CharP K p] [Infinite K] (ι : Type) [Fintype ι] [DecidableEq ι]
@@ -58,6 +58,6 @@ def PrimeCharPCondition_95 : Prop :=
   ∀ j₁ j₂ : Fin N, j₁ ≠ j₂ →
     ∃ (h : MvPolynomial (Fin 2) K) (δ : ℕ), h ≠ 0 ∧ h.IsHomogeneous δ ∧ δ ≤ kappa2 m DsImpl ∧
       grpOver p (fun _ : ι => m + 1) K (aeval ![mvPolynomialInProof_38 K y j₁, mvPolynomialInProof_38 K y j₂] h) ∈
-        nonUnitalSubalgebra * submoduleDep p (fun _ : ι => m + 1) K 1 (arithmeticRoth_69 N m DsImpl)
+        nonUnitalSubalgebra * submoduleDep p (fun _ : ι => m + 1) K 1 (eliminationWeightBound N m DsImpl)
 
 end Arithmetic.Roth.Subspace

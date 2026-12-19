@@ -12,14 +12,14 @@ public import P.Framework.GaussianModelRealization.PartitionPaths.IsUniformLocal
 noncomputable section
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 variable {w : PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {c : ℕ} {σ₀ σ₁ : Type} [Fintype σ₀] [DecidableEq σ₀]
   [Fintype σ₁] [DecidableEq σ₁] {carrierInProof_13 carrierInProof_14 : Type} [Fintype carrierInProof_13] [DecidableEq carrierInProof_13] [Fintype carrierInProof_14] [DecidableEq carrierInProof_14]
-  {N : ℕ} [NeZero N] {AlgebraicNumbersImpl : σ₀ ⊕ σ₁ → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)]
-  {divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c σ₀ σ₁ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl} {F : Finset (𝓞 L)}
+  {N : ℕ} [NeZero N] {argumentInProof_130 : σ₀ ⊕ σ₁ → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)]
+  {divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c σ₀ σ₁ carrierInProof_13 carrierInProof_14 N argumentInProof_130} {F : Finset (𝓞 L)}
 
 private theorem logLePow_7 {T x : ℝ} (hT : 100 ≤ T) (hx0 : 0 ≤ x) (hx : x ≤ T ^ 62) :
     Real.log (1 + x) ≤ T ^ 2 := by
@@ -119,7 +119,7 @@ private theorem resIdentity_43 (MonotoneCharZeroCondition : NeZeroAlgebraicNumbe
         MonotoneCharZeroCondition.D.saturatedFiltration.matrixLimUnder (toF (matrixInProof_31 (divisorsImage.τ • ul v))) nodeInProof (matrixInProof_92 sc g) := by
     intro v
     have hZu : IsUniformLocal (submoduleZMod_13 v) := ((uniformPoints_4 (ul v)).1)
-    have differentiableOnEqExp : Real.log (1 + NumberField.house (ul v : L)) ≤ sc.T ^ 2 :=
+    have argumentInProof_397 : Real.log (1 + NumberField.house (ul v : L)) ≤ sc.T ^ 2 :=
       logLePow_7 hT (NumberField.house_nonneg _) (numberFieldHouse_4 v)
     have hκ₂ : eventProbability (fun o => (fun z : expIdentity w.D N × carrierInProof_13 => lieLeNorm (w.linearIndependentMemSubmodule 1) z.1) (submoduleZMod_13 v o) ≠
         divisorsImage.V none o + ul v * divisorsImage.V (some (.inr divisorsImage.j)) o) ≤ (sc.T ^ 901)⁻¹ := hInrGt_2 v
@@ -129,7 +129,7 @@ private theorem resIdentity_43 (MonotoneCharZeroCondition : NeZeroAlgebraicNumbe
       obtain ⟨a', -, rfl⟩ := hγ
       intro o o' h
       exact divisorsImage.inlInProof_10 a' o o' (congrArg Prod.snd h)
-    exact MonotoneCharZeroCondition.hLogLePow_2 (ul v) (fun v' => hDivisorsImageDistinct v v') differentiableOnEqExp lo hOneLeLo hLogEqBy_2 (expIdentity w.D N × carrierInProof_13) hcard (submoduleZMod_13 v) hZu
+    exact MonotoneCharZeroCondition.hLogLePow_2 (ul v) (fun v' => hDivisorsImageDistinct v v') argumentInProof_397 lo hOneLeLo hLogEqBy_2 (expIdentity w.D N × carrierInProof_13) hcard (submoduleZMod_13 v) hZu
       (fun z : expIdentity w.D N × carrierInProof_13 => lieLeNorm (w.linearIndependentMemSubmodule 1) z.1) hκ₂ A₂
       hInrIdentity_24 hDivisorsImageEqBy_2
   choose x hxI hxd hxc using hSphereMembership
@@ -150,7 +150,7 @@ private theorem resIdentity_43 (MonotoneCharZeroCondition : NeZeroAlgebraicNumbe
     have hpos : 0 < g.β * sc.T ^ 2 := by positivity
     rw [mul_div_assoc', div_le_iff₀ hpos]
     exact mul_le_mul_of_nonneg_right hhi hErrBound |>.trans_eq (by ring)
-  refine ⟨evalFinrankIdentity.top w.W, evalFinrankIdentity.existsCharZeroIsAlgClosed w.W, entropyFiltration w.W divisorsImage.T₁, fun v => entropyFiltration w.W (submoduleZMod_13 v), y, x,
+  refine ⟨evalFinrankIdentity.top w.W, evalFinrankIdentity.smulNegCoordinateFiltration w.W, entropyFiltration w.W divisorsImage.T₁, fun v => entropyFiltration w.W (submoduleZMod_13 v), y, x,
     MonotoneCharZeroCondition.k * divisorsImage.singleIdentityLeD hi A₁ - 2 * MonotoneCharZeroCondition.err - (MonotoneCharZeroCondition.k * divisorsImage.D₁ + MonotoneCharZeroCondition.err), MonotoneCharZeroCondition.k * divisorsImage.singleIdentityLeD lo A₂ - 2 * MonotoneCharZeroCondition.err,
     MonotoneCharZeroCondition.k * rangeIoi_3 sc.n divisorsImage.b + MonotoneCharZeroCondition.err / (g.β * sc.T ^ 2), hMulLeT_2, fun v => (uniformPoints_4 (ul v)).2, hyI, hxI, ?_, hxd,
     ?_, ?_, ?_, ?_⟩
@@ -208,4 +208,4 @@ theorem resLePow_4 (MonotoneCharZeroCondition : NeZeroAlgebraicNumbersDivisorsDa
       rw [hEncardEqLtOfLeOfLt]; exact mul_le_mul_of_nonneg_left hmax (by linarith)
     _ ≤ g.β ^ 2 * sc.T ^ 40 := ordBound hT MonotoneCharZeroCondition.valueNonneg_13 MonotoneCharZeroCondition.logLeMax
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

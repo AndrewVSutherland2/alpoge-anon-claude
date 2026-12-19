@@ -11,7 +11,7 @@ theorem arrIdentity : SiegelModularVarieties.F.SubfieldCountableCondition_2 := S
 include w
 theorem idealQuotientMap : ElimInrBindCondition := etaleLam w (GMemOfEqOfMemTheory.impIsPrime w) (GMemOfEqOfMemTheory.degreeEqPow arrIdentity (GMemOfEqOfMemTheory.impIsPrime w))
 theorem matrixIffAddMul : PtsTailGtCondition := GMemOfEqOfMemTheory.idealEqLog w mulNonsingInvIsUnitIffIsUnitDet (GMemOfEqOfMemTheory.comapIdentityCastHom arrIdentity) (GMemOfEqOfMemTheory.degreeEqPow arrIdentity (GMemOfEqOfMemTheory.impIsPrime w))
-theorem minpolyIdentitySubalgebra : SubmoduleSystemLogBoundCondition := GMemOfEqOfMemTheory.minpolyIdentitySubalgebra w mulNonsingInvIsUnitIffIsUnitDet (matrixIffAddMul w)
+theorem minpolyIdentitySubalgebra : RationalTorusDensity := GMemOfEqOfMemTheory.minpolyIdentitySubalgebra w mulNonsingInvIsUnitIffIsUnitDet (matrixIffAddMul w)
 theorem logBound_252 : logBound_19 := logBound_264 w (GMemOfEqOfMemTheory.impIsPrime w) (GMemOfEqOfMemTheory.degreeEqPow arrIdentity (GMemOfEqOfMemTheory.impIsPrime w)) (GMemOfEqOfMemTheory.comapIdentityCastHom arrIdentity) (matrixIffAddMul w) selImpl (PureShimura.PadicEtaleCharts.SplitTorusWeights.isUnitIffIsUnitDetMulVecMulVec arrIdentity)
 
 end PureShimura.PadicEtaleCharts.SplitTorusWeights

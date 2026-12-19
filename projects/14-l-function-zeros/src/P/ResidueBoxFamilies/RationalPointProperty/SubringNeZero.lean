@@ -1,7 +1,7 @@
 module
 public import P.ResidueBoxFamilies.RationalPointProperty.Matrix2
 public import P.ResidueBoxFamilies.RationalPointProperty.Split
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition2
+public import P.ResidueBoxFamilies.RampProfiles.ExistsCoefficientNetWithTransfer
 public import P.GaloisPrimeEstimates.ScaleParameters.LamCondition
 public import P.ResidueBoxFamilies.RationalPointProperty.Mono
 public import P.ResidueBoxFamilies.RationalPointProperty.SqrtLePow
@@ -35,10 +35,10 @@ theorem subringNeZero_2 : ∀ C₀ C addSubgroupLam : ℝ, 0 < C₀ → 0 < C �
         (sc.T ^ (1 / 1000 : ℝ)) 2 0 →
     Nonempty (NeZeroMatrixToNNRealData w sc h η β n (Fin κ × Fin N) q q₁
         (matrixInProof_355 η n) ⌊Real.log ε / η⌋
-        (C' * h * Fintype.card (ArtinLSeriesBaseCarrier κ N n) * n ^ 2 * Real.log n)
-        ((n : ℝ) ^ 2 * Real.sqrt (Fintype.card (ArtinLSeriesBaseCarrier κ N n)))
+        (C' * h * Fintype.card (GridLevelIndex κ N n) * n ^ 2 * Real.log n)
+        ((n : ℝ) ^ 2 * Real.sqrt (Fintype.card (GridLevelIndex κ N n)))
         (sc.T ^ (-(4 / 5 : ℝ)))
-        (Real.sqrt (C' * Fintype.card (ArtinLSeriesBaseCarrier κ N n) * n * Real.log n))
+        (Real.sqrt (C' * Fintype.card (GridLevelIndex κ N n) * n * Real.log n))
         (3 * sc.n * Real.log sc.Y) U (x ^ (-A)) ((n : ℝ) ^ (-C₀))
         (sc.T ^ (1 / 1000 : ℝ)) (sc.T ^ (1 / 100 : ℝ)) (sc.T ^ (-(1 / 2 : ℝ)))) := by
   intro C₀ C addSubgroupLam hC₀ hC
@@ -52,8 +52,8 @@ theorem subringNeZero_2 : ∀ C₀ C addSubgroupLam : ℝ, 0 < C₀ → 0 < C �
     ArtinLSeries.Base.BaseRpowLeRpowTheory.existsValuePos hC₀ hC hValuePos_4 hx hS hε hκ hxn hnx hXBound hPowBound_3 hLogBound hN1 hN2 hPowBound_4
   have hOneBound_23 : ((Fintype.card (Fin κ × Fin (n + 1)) : ℕ) : ℝ) = (κ : ℝ) * (n + 1) := by
     simp [Fintype.card_prod, Fintype.card_fin]
-  have hM : ((Fintype.card (ArtinLSeriesBaseCarrier κ N n) : ℕ) : ℝ) = (κ : ℝ) * N * (n + 1) := by
-    simp [ArtinLSeriesBaseCarrier, Fintype.card_prod, Fintype.card_fin]
+  have hM : ((Fintype.card (GridLevelIndex κ N n) : ℕ) : ℝ) = (κ : ℝ) * N * (n + 1) := by
+    simp [GridLevelIndex, Fintype.card_prod, Fintype.card_fin]
   rw [hOneBound_23] at I
   rw [hM]
   have hδ : 0 ≤ Θ ^ (-(max A 0)) := Real.rpow_nonneg (by linarith [H.oneBound_114]) _

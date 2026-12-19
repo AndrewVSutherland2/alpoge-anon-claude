@@ -162,7 +162,7 @@ theorem relEqENNReal_25 (ε : ℕ → 𝓞 L) (hε : IdealSpanCondition_2 p.1.P 
   have hmapImpl : subInProof_36 (h.A.pl p.1.P).T h.ω a B = (h.A.pl p.1.P).T.scale 1 (B ⊓ u κ) ⊔ (B ⊓ u' κ) := by
     have e : subInProof_36 (h.A.pl p.1.P).T h.ω a ((B ⊓ u κ) ⊔ (B ⊓ u' κ)) =
         subInProof_36 (h.A.pl p.1.P).T h.ω a (B ⊓ u κ) ⊔ subInProof_36 (h.A.pl p.1.P).T h.ω a (B ⊓ u' κ) :=
-      SubmoduleSystem.Sub.subDirectSumSubmodules _ _ _
+      SubmoduleSystem.Sub.map_sup _ _ _
     rw [← hsplit, hX, hY] at e
     exact e
   rw [hmapImpl] at hRelIdentity_7

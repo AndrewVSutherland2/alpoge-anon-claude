@@ -143,10 +143,10 @@ theorem mulLeTop_4 : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L,
   set β := boxSum Finset.univ y with hβ
   set F : ι → E.w.W.M.F := fun i => entropyFiltration E.w.W (D2 i) with hArgIdentity
   have hSubmoduleMatrixIdentity : ∀ i, IsFixedByStabilizer (D2 i) (F i) := fun i => submoduleMatrix_3 (hValLt_4 i).1
-  have linkInProof_3 : ∀ i, IsPolarToInvariants (F i) := fun i => (ZeroFreeHalfPlane.Field.QuantitativeImpl.setoidKer_2 (h := E.w.toSubmoduleMaskElimMaskData) (hValLt_4 i).1).topInProof_2
+  have linkInProof_3 : ∀ i, IsPolarToInvariants (F i) := fun i => (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.setoidKer_2 (h := E.w.toSubmoduleMaskElimMaskData) (hValLt_4 i).1).topInProof_2
   have logHeightInProof_10 : entropyFiltration E.w.W Z = boxSum Finset.univ F := by
     rw [ArithmeticProofFramework.ResidueGeometry.leAntisymmSetoidBoundEq hValLt_3 hValuationIdentity_49]
-    exact (ZeroFreeHalfPlane.Field.QuantitativeImpl.spanIdentity_11 E.w.toSubmoduleMaskElimMaskData hValLt_5 fun i => (hValLt_4 i).1).symm
+    exact (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.spanIdentity_11 E.w.toSubmoduleMaskElimMaskData hValLt_5 fun i => (hValLt_4 i).1).symm
   have hENNRealGt : conePairing β (entropyFiltration E.w.W Z) ≤
       ∑ i, rangeIoi_6 m (c i) + (Fintype.card ι : ℝ) * (E.sc.e * E.sc.T ^ 2) := by
     rw [logHeightInProof_10, ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.matrixIdentity_40 hByIdentity_564 y F minpolyInProof_4 linkInProof_3 hSubmoduleMatrixEqFix hSubmoduleMatrixIdentity]
@@ -176,7 +176,7 @@ theorem mulLeTop_4 : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L,
           mul_le_mul (hι.trans hPowIdentity_750) hdl (by positivity) hLtOfLtOfLeIdentity.le
       _ = E.sc.T ^ 2 := by ring
   have hlowImpl : -((Fintype.card ι : ℝ) * (E.sc.e * E.sc.T ^ 2)) ≤ conePairing (entropyFiltration E.w.W subgroupInProof_15) β := by
-    have h1 := ZeroFreeHalfPlane.Field.QuantitativeImpl.FoldrConsHconeTheory.IhSumMapToListTheory.matrixBound_117 E.w (entropyFiltration E.w.W subgroupInProof_15) Finset.univ y
+    have h1 := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FoldrConsHconeTheory.IhSumMapToListTheory.matrixBound_117 E.w (entropyFiltration E.w.W subgroupInProof_15) Finset.univ y
     have h2 : ∀ i, -(E.sc.e * E.sc.T ^ 2) ≤ conePairing (entropyFiltration E.w.W subgroupInProof_15) (y i) := fun i => by
       rw [RadialMetricAction.matrixIdentity]
       exact ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.IsGaloisDistTriangleTheory.mulLeMatrix E.ℛ (by have := hE.1; omega) (initInProof_2 (hft i))
@@ -186,10 +186,10 @@ theorem mulLeTop_4 : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L,
     linarith
   obtain ⟨u₁, hu₁, ho₁, hRingHomIdentity_3, -⟩ := ArtinLSeries.LamDenseIsDenseLamData.algebraMapMemCardIdentity (h := E.w.toSubmoduleMaskElimMaskData) setoidInProof_19 (1 : ℝ≥0)
   simp only [one_smul] at ho₁ hRingHomIdentity_3
-  have hSubmoduleMatrixEqQuantitative : IsFixedByStabilizer Z β := ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.TEqIndepTheory.submoduleMatrixGtSpan E.w _ fun i _ =>
+  have hSubmoduleMatrixEqQuantitative : IsFixedByStabilizer Z β := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.TEqIndepTheory.submoduleMatrixGtSpan E.w _ fun i _ =>
     (hSubmoduleMatrixEqFix i).mono (fun o o' h => congrFun (hValuationIdentity_49 o o' h) i)
   have logInProof_169 : L2Filtration.PairingsCancelOnSteps (entropyFiltration E.w.W Z) u₁ β := hRingHomIdentity_3 _ hSubmoduleMatrixEqQuantitative
-  have hQuantitativeIdentity : ZeroFreeHalfPlane.Field.QuantitativeImpl.QuantitativeCondition E.w.toSubmoduleMaskElimMaskData (entropyFiltration E.w.W Z) := ZeroFreeHalfPlane.Field.QuantitativeImpl.setoidKer_2 hZU.1
+  have hQuantitativeIdentity : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.QuantitativeCondition E.w.toSubmoduleMaskElimMaskData (entropyFiltration E.w.W Z) := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.setoidKer_2 hZU.1
   have R := ArtinLSeries.LamDenseIsDenseLamData.resEqMatrix E.S hQuantitativeIdentity hu₁ ho₁ logInProof_169
   have pairInProof_27 := (ArtinLSeries.LamDenseIsDenseLamData.matrixIdentity_247 E.S hZU).1
   have e1 : conePairing (E.S.polynomialIdentity β) (E.S.polynomialIdentity (entropyFiltration E.w.W Dt)) + conePairing (E.S.polynomialIdentity β) (E.S.polynomialIdentity (entropyFiltration E.w.W subgroupInProof_15)) ≤

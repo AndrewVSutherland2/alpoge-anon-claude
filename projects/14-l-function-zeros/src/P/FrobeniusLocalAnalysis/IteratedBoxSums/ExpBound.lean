@@ -19,7 +19,7 @@ variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 namespace DistLeIntegrableOneAddNormTheory
 
-theorem zMod_8 (w : QuantitativeImpl.PairMemDomUpperData L) {Γ Δ : Type} [Fintype Γ] [Fintype Δ] {T : MixedSampleSpace → Γ} {T' : MixedSampleSpace → Δ}
+theorem zMod_8 (w : GaloisPrimeEstimates.PairMemDomUpperData L) {Γ Δ : Type} [Fintype Γ] [Fintype Δ] {T : MixedSampleSpace → Γ} {T' : MixedSampleSpace → Δ}
     (hT : IsUniformLocal (pairVariables T T')) {x y z : w.W.M.F} (hx : IsFixedByStabilizer T x) (hy : IsFixedByStabilizer T y) (hz : IsFixedByStabilizer T' z)
     (hxNImpl : IsPolarToInvariants x) (minpolyInProof_4 : IsPolarToInvariants y) (integerInProof_16 : IsPolarToInvariants z) (h0 : IsPolarToInvariants (0 : w.W.M.F)) :
     (x ⊞₂ z) ⊞₂ y = x ⊞₂ (y ⊞₂ z) := by
@@ -51,7 +51,7 @@ theorem toFunInvFunGt_5 (h : SubmoduleMaskElimMaskData L) {ι : Type} [Fintype �
       right_inv := fun _ => rfl }
   have hP : IsUniformLocal fun ω j => pairVariables (Z j) (Z' j) ω := hZImpl.comp (uniqueApplySymmApply e)
   have hP' := iffCardSubmoduleIndep.1 hP
-  exact ZeroFreeHalfPlane.Field.QuantitativeImpl.haveIToExtGt Z Z' hP'.2 (fun j => IsUniformLocal.pEqZero (hP'.1 j)) t
+  exact ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.haveIToExtGt Z Z' hP'.2 (fun j => IsUniformLocal.pEqZero (hP'.1 j)) t
 
 end DistLeIntegrableOneAddNormTheory
 
@@ -62,7 +62,7 @@ theorem spanUnivIdentity_16 (E : LocalResolutionData L) (F : E.LocalLogCondition
   have hfr := F.X.matrixZModZModGt F.S.r le_rfl
   have evalInProof_31 : IsUniformLocal (pairVariables (fun ω (j : Fin F.S.r) => F.X.X' j ω) F.X.U) := toFunInvFun_29 hfr
   let κ : (Fin F.S.r → expIdentity E.w.D F.S.ForAllDataFrameCondition) → ∀ j : Fin F.S.r, expIdentity E.w.D (F.S.N j) :=
-    fun u j => -LocalImpl.ZeroEmodSubEmodTheory.expIdentity_12 (F.S.N j) (u j)
+    fun u j => -ResidueTowers.ZeroEmodSubEmodTheory.expIdentity_12 (F.S.N j) (u j)
   have hZU : IsUniformLocal (pairVariables (fun ω (j : Fin F.S.r) => Zd F j ω) F.X.U) := by
     have h := evalInProof_31.addGt κ
     have e : (fun ω (j : Fin F.S.r) => Zd F j ω) =
@@ -78,7 +78,7 @@ theorem spanUnivIdentity_16 (E : LocalResolutionData L) (F : E.LocalLogCondition
   have hX1 : ∀ j : Fin F.S.r, IsUniformLocal (F.X.X' j) := (iffCardSubmoduleIndep.1 evalInProof_31.computableGt).1
   have cardInProof_126 := Ext.isClosedMatrixCondition E.w.toExt
   have h0 : IsPolarToInvariants (0 : E.w.W.M.F) := by
-    have h := matrixCondition (W := E.w.W) (Loc.rootSharpMordellConjecture hUX.computableGt.1 (Z' := fun _ : MixedSampleSpace => ()) (fun _ _ _ => rfl))
+    have h := matrixCondition (W := E.w.W) (Loc.of_isDeterminedBy hUX.computableGt.1 (Z' := fun _ : MixedSampleSpace => ()) (fun _ _ _ => rfl))
     rwa [valueEqZero_20] at h
   have hMatrixConditionIdentity_3 : SmulBoxSpanDisjointUnionRightData {x : E.w.W.M.F | IsPolarToInvariants x} :=
     ⟨h0, fun c x hx => cardInProof_126.2.2 c x hx, fun x hx y hy => cardInProof_126.2.1 x y hx hy⟩
@@ -135,7 +135,7 @@ theorem spanUnivIdentity_16 (E : LocalResolutionData L) (F : E.LocalLogCondition
 
 end DistLeIntegrableOneAddNormTheory
 
-theorem expBound_42 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem expBound_42 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ F : E.LocalLogConditionRLeTopLeData, E.NeZeroSubmoduleCondition F.m F.r (E.Z ^ k')⁻¹ (E.coneAckMembershipNe F.v) →
       E.S.b F.B (E.S.isUnitIffEval ((REqIsGaloisTheory_2.spanUniv_9 F ⊞₂ REqIsGaloisTheory_2.spanUniv_12 F) ⊞₂ REqIsGaloisTheory_2.spanUniv_18 F)) - E.g.β * (E.Z ^ k)⁻¹ ≤ E.S.b F.B (E.S.isUnitIffEval ((REqIsGaloisTheory_2.spanUniv_9 F ⊞₂ F.spanUniv_14) ⊞₂ REqIsGaloisTheory_2.spanUniv_18 F)) := by
   intro k

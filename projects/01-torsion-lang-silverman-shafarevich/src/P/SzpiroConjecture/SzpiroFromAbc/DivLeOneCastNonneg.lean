@@ -18,7 +18,7 @@ private lemma addIdentity_938 {δ : ℝ} (hδ : 0 < δ) :
   field_simp
   ring
 
-private lemma szpiroConjectureEqRoot {δ : ℝ} (hδ : 0 < δ) :
+private lemma one_add_mul_inv_eq_two_add {δ : ℝ} (hδ : 0 < δ) :
     (1 + δ / (36 + 5 * δ)) * ((1 - 5 * (δ / (36 + 5 * δ))) / 6)⁻¹ = 6 + δ := by
   have hd : (36 + 5 * δ) ≠ 0 := by positivity
   have h2 : 1 + δ / (36 + 5 * δ) = (36 + 6 * δ) / (36 + 5 * δ) := by
@@ -65,13 +65,13 @@ theorem divLeOneCastNonneg_2 : CorollariesCondition_55 := by
   have hδ1 : δ ≤ 1 := by
     rw [hAddIdentity_8, div_le_one (by positivity)]
     linarith [(Nat.cast_nonneg m : (0 : ℝ) ≤ m)]
-  set K' : ℝ := ((max (K (szpiroIndex m)) 1 : ℕ) : ℝ) with maxSzpiroIndex_5
+  set K' : ℝ := ((max (K (szpiroIndex m)) 1 : ℕ) : ℝ) with argumentInProof_386
   have hFinrankIdentity_21 : 1 ≤ K' := by
-    rw [maxSzpiroIndex_5]
+    rw [argumentInProof_386]
     exact_mod_cast le_max_right _ _
   have hnatImpl : NaturalInequalityAt (δ / (36 + 5 * δ)) K' := by
     rw [← hε]
-    exact naturalInequalityAt (hK _) (by rw [maxSzpiroIndex_5]; exact_mod_cast le_max_left _ _)
+    exact naturalInequalityAt (hK _) (by rw [argumentInProof_386]; exact_mod_cast le_max_left _ _)
   have hε0 : 0 < δ / (36 + 5 * δ) := by positivity
   have hSubMemPow : δ / (36 + 5 * δ) < 1 / 5 := by
     rw [div_lt_iff₀ (by positivity)]
@@ -81,7 +81,7 @@ theorem divLeOneCastNonneg_2 : CorollariesCondition_55 := by
     Int.cast_pos.mpr ((abs_pos.mpr (sub_ne_zero.mpr hxy)).trans_le (le_max_right _ _))
   have ha : 0 < (1 - 5 * (δ / (36 + 5 * δ))) / 6 := by linarith
   have h := mLePow_3 hM (Nat.cast_nonneg _) ha hCoeffInProof_8
-  rw [szpiroConjectureEqRoot hδ] at h
+  rw [one_add_mul_inv_eq_two_add hδ] at h
   refine h.trans ?_
   have hpowImpl : K' ^ ((1 - 5 * (δ / (36 + 5 * δ))) / 6)⁻¹ ≤ K' ^ ((7 : ℕ) : ℝ) :=
     rpow_le_rpow_of_exponent_le hFinrankIdentity_21 (by exact_mod_cast addBound_516 hδ hδ1)

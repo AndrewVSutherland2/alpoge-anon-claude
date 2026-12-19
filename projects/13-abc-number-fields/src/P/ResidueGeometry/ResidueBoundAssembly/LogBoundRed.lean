@@ -81,7 +81,7 @@ end ArithmeticCondition_98
 
 open ArithmeticCondition_98 in
 theorem logBoundRed : ArithmeticCondition_98 := by
-  intro logBound onePointInfinite red lines polynomialMvPolynomial_2 testInProof K A d C n j Q s _ _ _ 𝒮 ε₁ ε₂ D₁ D₂ U hA hW hj hQ differentiableOnEqExp he₁
+  intro logBound onePointInfinite red lines argumentInProof_496 testInProof K A d C n j Q s _ _ _ 𝒮 ε₁ ε₂ D₁ D₂ U hA hW hj hQ argumentInProof_397 he₁
       he₂ hPowBound_73 hPowBound_75
   obtain ⟨hT, halImpl, hbe, -⟩ := hW.ok
   have ht : 10 ^ 6 ≤ sumIffAeval s := (Arithmetic.ScaleRegime.xLeSubring le_rfl).trans hT
@@ -101,11 +101,11 @@ theorem logBoundRed : ArithmeticCondition_98 := by
   have hlo : s.lam / 2 ≤ lo (subringMembership s) s.lam := hw.mulBoundInProof_2
   have hScIdentity_5 : lo (subringMembership s) s.lam ≤ s.lam := hw.lo_le
   have hDisjointUnionIdentity : 1 ≤ (disjointUnionImpl (sumIffAeval s) : ℝ) * lo (subringMembership s) s.lam := by rw [hT0Impl]; nlinarith
-  obtain ⟨y, z, R, r, hR, hvImpl, hDz, isOpenMemTarget⟩ := onePointInfinite U hA hW hj hPowBound_73 hPowBound_75
+  obtain ⟨y, z, R, r, hR, hvImpl, hDz, argumentInProof_479⟩ := onePointInfinite U hA hW hj hPowBound_73 hPowBound_75
   choose hf hz spanUniv_33 hy hzy hcyImpl using hvImpl
   have comapInProof_11 : ∑ v, d.D (z v) ≤ s.J ^ 4 := hDz.trans (powBoundInProof_677 (by rw [hT0Impl]; positivity)
     (by rw [hT0Impl]; linarith) (by linarith) hScIdentity_5 hPowBound_73 hPowBound_75 (by linarith) hPowLeJ_7)
-  have hred := red z R Q hf hz hA hW.ok hQ hk hR differentiableOnEqExp comapInProof_11
+  have hred := red z R Q hf hz hA hW.ok hQ hk hR argumentInProof_397 comapInProof_11
   obtain ⟨houseInProof_8, logHeightLeNum⟩ := TranscendentalAevalCondition.isRatOff hA hf hz hQ spanUniv_33
   obtain ⟨_, rfl, hFinrankIdentity⟩ := Arithmetic.ScaleRegime.logBound_40 hA 2
   have hk2Impl : ((sumIdentity_11 (sumIffAeval s) + 2 : ℕ) : ℝ) ≤ s.lam ^ 2 :=
@@ -125,14 +125,14 @@ theorem logBoundRed : ArithmeticCondition_98 := by
   have hti : s.tiImpl 1 ≤ 10⁻¹ := by
     rw [Sc.tiImpl, pow_one]
     exact inv_anti₀ (by norm_num) (by linarith)
-  obtain ⟨p, valuationAlgebraMap_5, hDepGt_3⟩ := (isOpenMemTarget.depGt hred).jLeFinrank (by linarith) hnPImpl
+  obtain ⟨p, valuationAlgebraMap_5, hDepGt_3⟩ := (argumentInProof_479.depGt hred).jLeFinrank (by linarith) hnPImpl
   have hAddLeFoldl := logBound hW p
   have hLtInProof_11 : ε₁ + ε₂ ≤ 2 * (sumIffAeval s)⁻¹ ^ 5 := by
     have e5 : erImpl s 5 = (sumIffAeval s)⁻¹ ^ 5 := rfl
     linarith
   obtain ⟨hν, hHprod, hprodImpl⟩ := testInProof hAddLeFoldl hj hε0 hLtInProof_11
   have hLogBound_36 := (lines (𝒮 p) hAddLeFoldl hj (U.valuationIdentity_2 p)).2
-  have hdefImpl := polynomialMvPolynomial_2 (r := r) (r₀ := 2) (fun v => A.reduceFiltration p.1 (y v))
+  have hdefImpl := argumentInProof_496 (r := r) (r₀ := 2) (fun v => A.reduceFiltration p.1 (y v))
       (fun v => A.reduceFiltration p.1 (z v).shiftByNegFirstMoment) (Q : ℤ)
     hAddLeFoldl hν hLogBound_36 hHprod fun v => ⟨(resIdentity_2 p.1 (y v)).2.trans (hy v),
         (valuationAlgebraMap_5 v).trans (by linarith),
@@ -209,7 +209,7 @@ theorem logBoundRed : ArithmeticCondition_98 := by
   · push_cast
     exact cardLeOne hk' hR (Nat.cast_nonneg _) (by linarith)
   · exact topBound_4 le_rfl hDz hLogLePow_12 hDisjointUnionIdentity (by linarith)
-  · refine (isOpenMemTarget.depGt hred).mono (by linarith) fun q ⟨h₁, h₂⟩ => ?_
+  · refine (argumentInProof_479.depGt hred).mono (by linarith) fun q ⟨h₁, h₂⟩ => ?_
     have hkp : sumIdentity_11 (sumIffAeval s) + 2 ≤ (q.1 : ℕ) := by
       have : s.J ≤ s.J ^ 10 := le_self_pow₀ (by linarith) (by norm_num)
       exact_mod_cast hk.trans ((hLamEqLeSelfPow_3.trans hPowLeJ_7).trans (this.trans q.2.1))
@@ -288,8 +288,8 @@ end ArithmeticCondition_97
 
 open ArithmeticCondition_97 in
 theorem logBoundPlaceForm : ArithmeticCondition_97 := by
-  intro logBound aevalEqAlgebraMap placeForm K A d C n j Q s _ _ _ 𝒮 ε₁ ε₂ D₁ D₂ U hA hW hSubmoduleLeM hj hQ differentiableOnEqExp he₁ he₂ hPowBound_73 hPowBound_75
-  obtain ⟨h, logHeightLeNum, good⟩ := aevalEqAlgebraMap U hA hW hj hQ differentiableOnEqExp he₁ he₂ hPowBound_73 hPowBound_75
+  intro logBound argumentInProof_446 placeForm K A d C n j Q s _ _ _ 𝒮 ε₁ ε₂ D₁ D₂ U hA hW hSubmoduleLeM hj hQ argumentInProof_397 he₁ he₂ hPowBound_73 hPowBound_75
+  obtain ⟨h, logHeightLeNum, good⟩ := argumentInProof_446 U hA hW hj hQ argumentInProof_397 he₁ he₂ hPowBound_73 hPowBound_75
   obtain ⟨hT, halImpl, -, -⟩ := hW.ok
   have ht : 10 ^ 6 ≤ sumIffAeval s := (Arithmetic.ScaleRegime.xLeSubring le_rfl).trans hT
   have hl : sumIffAeval s ^ 20 ≤ s.lam := (pow_le_pow_right₀ (by linarith) hW.exponent).trans halImpl
@@ -404,24 +404,24 @@ theorem fibreWide : ArithmeticCondition_89 := by
   have hExpIdentity_15 := ev (Arithmetic.ScaleRegime.evalEqDep 16 (Arithmetic.ScaleRegime.xLeSubring (by norm_num)))
   have h21 : s.lam ^ 21 ≤ s.J := ok.lamBound_13 (Arithmetic.ScaleRegime.mvPolynomialInProof_3 (by intro _ _; omega))
   have hJImpl : 16 ≤ s.J := hExpIdentity_15.trans (htlImpl.trans hLamEqDivEqMulInv)
-  obtain ⟨hQ, -, differentiableOnEqExp⟩ := oneLeLog (show 0 ≤ z by linarith)
+  obtain ⟨hQ, -, argumentInProof_397⟩ := oneLeLog (show 0 ≤ z by linarith)
   have m₁ : (1 : ℝ) ∈ Set.Icc (0 : ℝ) 1 := ⟨zero_le_one, le_rfl⟩
   have m₀ : (0 : ℝ) ∈ Set.Icc (0 : ℝ) 1 := ⟨le_rfl, zero_le_one⟩
   have one : (fun p => (𝒮 p).T.ValuationMvPolynomialCondition j 1) = fun p => (𝒮 p).T.G (j + 1) := funext fun p => addIdentity_35 _ j
-  have zero : ∀ p, (𝒮 p).T.ValuationMvPolynomialCondition j 0 = (𝒮 p).T.G j := fun p => by funext E; simp [TowerConstantsImpl.ValuationMvPolynomialCondition, toNNRealInProof_10]
+  have zero : ∀ p, (𝒮 p).T.ValuationMvPolynomialCondition j 0 = (𝒮 p).T.G j := fun p => by funext E; simp [DigitLevelRules.ValuationMvPolynomialCondition, toNNRealInProof_10]
   set k := sumIdentity_11 (sumIffAeval s) + 2 with hk
   have nonnegativeStarIdentity := submoduleInProof_83 (J := s.J) (z := z / 2 + s.logSubIff n 10) (by linarith) (by linarith) 0
   have sY := submoduleInProof_83 (J := s.J) (z := z - Real.log (expSubIff z)) (by linarith) (by linarith) 1
   obtain ⟨linearMapFstAdd, hg, hEImpl⟩ := hVarsSubsetUniv z 0 1 hz fun h => zero_ne_one (congrArg Prod.snd h)
-  have existsDenCast : (k : ℝ) ≤ s.lam := by
+  have argumentInProof_398 : (k : ℝ) ≤ s.lam := by
     have := Nat.ceil_lt_add_one (show 0 ≤ sumIffAeval s ^ 7 by positivity)
     have h7 : (1 : ℝ) ≤ sumIffAeval s ^ 7 := one_le_pow₀ (by linarith)
     simp only [hk, sumIdentity_11, Nat.cast_add, Nat.cast_ofNat]
     linarith
   choose g hg using fun v : Fin k => hg (existsIdealMvPolynomial k v) (by
-    simpa [existsIdealMvPolynomial] using (Nat.cast_le.2 v.2.le).trans existsDenCast)
+    simpa [existsIdealMvPolynomial] using (Nat.cast_le.2 v.2.le).trans argumentInProof_398)
   choose E' hEImpl using hEImpl
-  choose E₁ E₂ valuationIdentity_2 isOpenMemTarget hu using fun p => hloc p (𝒮 p).W ((𝒮 p).T.ValuationMvPolynomialCondition j 1) ((𝒮 p).T.G j) _ _
+  choose E₁ E₂ valuationIdentity_2 argumentInProof_479 hu using fun p => hloc p (𝒮 p).W ((𝒮 p).T.ValuationMvPolynomialCondition j 1) ((𝒮 p).T.G j) _ _
     (expSubIff z) (E' p) (icc_5 _ hj m₁) (zero p ▸ icc_5 _ hj m₀) (loLe _ hj m₁)
         (zero p ▸ loLe _ hj m₀) nonnegativeStarIdentity.detLog sY.detLog
     (mulEqCard z _ (by linarith) linearMapFstAdd) (hEImpl p).1 (hEImpl p).2.1 (hEImpl p).2.2
@@ -429,7 +429,7 @@ theorem fibreWide : ArithmeticCondition_89 := by
   obtain ⟨y₂, r₂, l₂⟩ := h₂ _ sY
   let U : Arithmetic.ScaleRegime.IndepCondition d 𝒮 j k 1 ε₁ ε₂ D₁ D₂ :=
       ⟨_, _, nonnegativeStarIdentity.detLog, sY.detLog, y₁, y₂, r₁, r₂, one ▸ l₁, l₂, g, E₁, E₂,
-    valuationIdentity_2, fun p v => locInProof_15 (by linarith) (valuationIdentity_2 p) (isOpenMemTarget p) (hg v)⟩
+    valuationIdentity_2, fun p v => locInProof_15 (by linarith) (valuationIdentity_2 p) (argumentInProof_479 p) (hg v)⟩
   obtain ⟨w, logHeightLeNum, hred⟩ := fibre (Q := expSubIff z) U hA wide hSubmoduleLeM hj hQ (by linarith) hε₁ hε₂ hPowBound_73 hPowBound_75
   have t1 : 1 ≤ sumIffAeval s := by linarith
   have hSupportEqSumLeCardNsmul := powBoundInProof_838 t1

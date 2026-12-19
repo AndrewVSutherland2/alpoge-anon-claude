@@ -27,7 +27,7 @@ theorem gamLeToNNReal_2 {U : Set ℝ} {lo hi : ℝ} (hUSubsetIcc : U ⊆ Set.Icc
     positivity
 
 theorem measurableConditionGtGam {U : Set ℝ} (hU : MeasurableSet U) {lo hi : ℝ} (hUSubsetIcc : U ⊆ Set.Icc lo hi)
-    {f : ℕ → ℝ≥0} (hf1 : ∀ i, f i ≤ 1) (hfaImpl : ∀ i, f (i + 1) ≤ f i) (rEqZero : ∀ i, n ≤ i → f i = 0) :
+    {f : ℕ → ℝ≥0} (hf1 : ∀ i, f i ≤ 1) (hfaImpl : ∀ i, f (i + 1) ≤ f i) (argumentInProof_438 : ∀ i, n ≤ i → f i = 0) :
     MeasurableCondition n fun i => f i • gam U := by
   refine ⟨fun i => (measurableGam_3 hU).const_smul _, ⟨hi.toNNReal, fun i μ => ?_⟩, fun i μ => ?_,
     fun i hi' => ?_⟩
@@ -37,7 +37,7 @@ theorem measurableConditionGtGam {U : Set ℝ} (hU : MeasurableSet U) {lo hi : �
   · simp only [Pi.smul_apply, smul_eq_mul]
     exact mul_le_mul_of_nonneg_right (hfaImpl i) (by positivity)
   · funext μ
-    simp [rEqZero i hi']
+    simp [argumentInProof_438 i hi']
 
 theorem rangeEqAdd_2 {m n : ℕ} (hm : m < n) (F : ℕ → ℝ) (A B : ℝ)
     (hF : ∀ i, F i = if i < m then A else if i = m then B else 0) :

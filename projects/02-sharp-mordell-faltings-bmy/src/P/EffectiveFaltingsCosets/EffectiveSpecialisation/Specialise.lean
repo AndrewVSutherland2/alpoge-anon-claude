@@ -42,15 +42,15 @@ def NumberFieldMvPolynomialCondition_22 (B : ℕ → ℕ → ℕ) : Prop :=
       logHeight z ≤ B g (finrank ℚ F) * (1 + Real.log |(discr F : ℝ)|)
 
 def ArithmeticEffectiveFormCondition_22 : Prop :=
-  ∀ G G' : ℕ → ℕ, Arithmetic.V.EffectiveForm.ClosedConditionDimCondition 4 G G' → Arithmetic.V.EffectiveForm.ChainLiftValidData G Arithmetic.V.EffectiveForm.SizeCalculus.ModelCondition →
+  ∀ G G' : ℕ → ℕ, Arithmetic.V.EffectiveForm.JumpLift 4 G G' → Arithmetic.V.EffectiveForm.HoldsAbove G Arithmetic.V.EffectiveForm.SizeCalculus.ModelCondition →
     Arithmetic.V.EffectiveForm.Field.CharZeroMvPolynomialCondition_5 → Arithmetic.V.EffectiveForm.Field.MvPolynomialSpecialisesCondition → Arithmetic.V.EffectiveForm.Field.ArithmeticRelativeFormCondition_2 →
-    Arithmetic.V.EffectiveForm.ChainLiftValidData G Arithmetic.V.EffectiveForm.Field.FamGenCondition →
-    Arithmetic.V.EffectiveForm.ChainLiftValidData G Arithmetic.V.EffectiveForm.Field.FamAlgOfSizeCondition →
+    Arithmetic.V.EffectiveForm.HoldsAbove G Arithmetic.V.EffectiveForm.Field.FamGenCondition →
+    Arithmetic.V.EffectiveForm.HoldsAbove G Arithmetic.V.EffectiveForm.Field.FamAlgOfSizeCondition →
     Arithmetic.V.EffectiveForm.MvPolynomialCardCondition_4 G (Arithmetic.V.EffectiveForm.atSum G) →
     NumberFieldMvPolynomialCondition_79 G' (Arithmetic.V.EffectiveForm.atSum G')
 
 def ArithmeticEffectiveFormCondition_10 : Prop :=
-  ∀ G G' : ℕ → ℕ, Arithmetic.V.EffectiveForm.ClosedConditionDimCondition 4 G G' → Arithmetic.V.EffectiveForm.ChainLiftValidData G Arithmetic.V.EffectiveForm.SizeCalculus.ModelCondition →
+  ∀ G G' : ℕ → ℕ, Arithmetic.V.EffectiveForm.JumpLift 4 G G' → Arithmetic.V.EffectiveForm.HoldsAbove G Arithmetic.V.EffectiveForm.SizeCalculus.ModelCondition →
     Arithmetic.V.EffectiveForm.Field.MvPolynomialSpecialisesCondition → Arithmetic.V.EffectiveForm.MvPolynomialCardCondition_4 G (Arithmetic.V.EffectiveForm.atSum G) →
     NumberFieldMvPolynomialCondition_22 (Arithmetic.V.EffectiveForm.atSum G')
 

@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.BoundedDegree
+public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.NearUnitLattice
 public import P.Framework.GaussianModels.StepRankIntegrals.ClosedSubmoduleSystemAction
 
 @[expose] public section
@@ -25,7 +25,7 @@ variable {T : ClosedSubmoduleSystem}
 
 structure DerivationIntermediateFieldCondition (T : ClosedSubmoduleSystem) (P : Set (T.Sub Unit)) : Prop where
   mem : ∀ n ∈ P, n ∈ T.L Unit
-  bdd : ∀ n ∈ P, ∃ φ, T.BoundedDegreeImpl n φ
+  bdd : ∀ n ∈ P, ∃ φ, T.NearUnitLattice n φ
   sup : ∀ n ∈ P, ∀ n' ∈ P, n ⊔ n' ∈ P
   inf : ∀ n ∈ P, ∀ n' ∈ P, n ⊓ n' ∈ P
   finrankEqSubmodule : ∀ n ∈ P, ∀ ϑ, T.scale ϑ n ∈ P
@@ -34,8 +34,8 @@ structure DerivationIntermediateFieldCondition (T : ClosedSubmoduleSystem) (P : 
 theorem nIdentityMem : T.o ∈ T.L Unit := nIdentity T.o ▸ T.pow_mem Unit
 theorem lubMem : T.o ∈ T.C Unit := T.L_le_C Unit nIdentityMem
 
-theorem BoundedDegreeImpl.mono {n : T.Sub Unit} {φ φ' : ℝ} (h : T.BoundedDegreeImpl n φ) (le : φ ≤ φ') :
-    T.BoundedDegreeImpl n φ' :=
+theorem NearUnitLattice.mono {n : T.Sub Unit} {φ φ' : ℝ} (h : T.NearUnitLattice n φ) (le : φ ≤ φ') :
+    T.NearUnitLattice n φ' :=
   ⟨(subAddCancelSubNonnegLe le lubMem).trans h.1, h.2.trans (subAddCancelSubNonnegLe (neg_le_neg le) lubMem)⟩
 
 theorem relEqIntegralIdentity {ι : Type} [Fintype ι] {S S' : T.Sub ι} (hS : S ∈ T.L ι)
@@ -78,7 +78,7 @@ theorem xMemAlgebraicIndependent {x : T.X} {φ : ℝ} (hφ : x.pt.1 ≤ T.scale 
   refine Metric.mem_closure_iff.2 fun ε hε => ?_
   have hR : 0 < |φ| + |ψ| + 1 := by positivity
   set R := |φ| + |ψ| + 1
-  have bdd : ∀ z : T.X, n₀ ≤ z.pt.1 → z.pt.1 ≤ x.pt.1 → T.BoundedDegreeImpl z.pt.1 R := fun z lo hi =>
+  have bdd : ∀ z : T.X, n₀ ≤ z.pt.1 → z.pt.1 ≤ x.pt.1 → T.NearUnitLattice z.pt.1 R := fun z lo hi =>
     ⟨(hψ.mono (by linarith [le_abs_self ψ, abs_nonneg φ])).1.trans lo,
       (hi.trans hφ).trans (subAddCancelSubNonnegLe (by linarith [le_abs_self φ, abs_nonneg ψ]) lubMem)⟩
   obtain ⟨m, hm, lt⟩ := RealValuedLattice.subStrictBound_5 dir ⟨⟨n₀, h.mem n₀ hn₀⟩, hn₀, hLe_70⟩ isLUB

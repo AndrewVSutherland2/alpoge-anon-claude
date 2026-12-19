@@ -34,9 +34,9 @@ theorem derivLeFderiv (hclosedInProof_3 : ConeIsCompactCondition) (hLog : SpaceC
     intro a y ha
     simp only [keyStarEq c ha y]
   obtain ⟨b, hb, hB⟩ := hLog N R (fun y => fun i j => matrixInProof_115 c y i j) K (contDiffOnGt c) evalEqNatDegree hK h0 hdInProof
-  refine ⟨b, hb, fun X η z hX hη hPowEqDivMulCancel hValueEqZero_22 => ?_⟩
+  refine ⟨b, hb, fun X η z hX hη hPowEqDivMulCancel argumentInProof_423 => ?_⟩
   have hpos : 0 < detIdentity (X z) := by
-    obtain ⟨i, hi⟩ := Function.ne_iff.mp hValueEqZero_22.1
+    obtain ⟨i, hi⟩ := Function.ne_iff.mp argumentInProof_423.1
     exact lt_of_lt_of_le (pow_pos (norm_pos_iff.mpr hi) 2)
       (Finset.single_le_sum (f := fun j => ‖X z j‖ ^ 2) (fun j _ => sq_nonneg _) (Finset.mem_univ i))
   set a : ℂ := (((Real.sqrt (detIdentity (X z)))⁻¹ : ℝ) : ℂ) with ha
@@ -44,7 +44,7 @@ theorem derivLeFderiv (hclosedInProof_3 : ConeIsCompactCondition) (hLog : SpaceC
     rw [ha]
     exact_mod_cast (inv_pos.mpr (Real.sqrt_pos.mpr hpos)).ne'
   have hmem : a • X z ∈ K := by
-    refine ⟨((hclosedInProof_3 N n C.toCone).2.2 (X z) hValueEqZero_22).1 a ha0 |>.1, ?_⟩
+    refine ⟨((hclosedInProof_3 N n C.toCone).2.2 (X z) argumentInProof_423).1 a ha0 |>.1, ?_⟩
     simp only [detIdentity, Pi.smul_apply, smul_eq_mul, norm_mul, mul_pow]
     rw [← Finset.mul_sum, ha, Complex.norm_real, Real.norm_eq_abs, sq_abs, inv_pow,
       Real.sq_sqrt hpos.le]

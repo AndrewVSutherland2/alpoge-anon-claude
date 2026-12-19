@@ -51,7 +51,7 @@ theorem chartImpl (hI : AlgebraMapIdealCondition) (hL : MvPolynomialElimConditio
   let := (f.appLE V U h).hom.toAlgebra
   let a1 : Algebra A Γ(𝒳, U) := (existsMatrixTrace f U).toAlgebra
   let a2 : Algebra A Γ(Spec (.of A), V) := (existsMatrixTrace (𝟙 _) V).toAlgebra
-  have mapDomainEqDegree : @IsScalarTower A Γ(Spec (.of A), V) Γ(𝒳, U) a2.toSMul _ a1.toSMul :=
+  have argumentInProof_483 : @IsScalarTower A Γ(Spec (.of A), V) Γ(𝒳, U) a2.toSMul _ a1.toSMul :=
     IsScalarTower.of_algebraMap_eq fun a => by
       have e1 : V ≤ (𝟙 (Spec (.of A)) : _ ⟶ _) ⁻¹ᵁ ⊤ := le_top
       have e2 : U ≤ f ⁻¹ᵁ ⊤ := le_top
@@ -126,11 +126,11 @@ theorem chartImpl (hI : AlgebraMapIdealCondition) (hL : MvPolynomialElimConditio
     have hq : q.asIdeal.comap (algebraMap A Γ(𝒳, U)) = (f y).asIdeal := Ideal.ext fun a => hmem y hy a
     have elimNode := fun b => hR A 𝒳 f U hU ⟨y, hy⟩ b (specEqFromSpec f U hU).symm
     have k1Impl := fun (π : A) (m : ℕ) (hπ : π ∉ (f y).asIdeal ^ 2) (hn : IsNode f y (π ^ m)) =>
-      @hI A Γ(Spec (.of A), V) Γ(𝒳, U) _ _ _ _ a2 a1 _ mapDomainEqDegree etaleLam d q.asIdeal q.isPrime hN (π ^ m)
+      @hI A Γ(Spec (.of A), V) Γ(𝒳, U) _ _ _ _ a2 a1 _ argumentInProof_483 etaleLam d q.asIdeal q.isPrime hN (π ^ m)
         (pow_ne_zero m fun e => hπ (e ▸ Ideal.zero_mem _)) ((elimNode _).mp hn)
     have k2Impl : (∀ a, d a ∈ q.asIdeal) → ∀ π ∈ (f y).asIdeal, π ∉ (f y).asIdeal ^ 2 → ∃ m, IsNode f y (π ^ m) := by
       intro hs π h1 h2
-      obtain ⟨m, hm⟩ := @hL A Γ(Spec (.of A), V) Γ(𝒳, U) _ _ _ _ a2 a1 _ mapDomainEqDegree etaleLam d q.asIdeal q.isPrime hN hD hs hc π
+      obtain ⟨m, hm⟩ := @hL A Γ(Spec (.of A), V) Γ(𝒳, U) _ _ _ _ a2 a1 _ argumentInProof_483 etaleLam d q.asIdeal q.isPrime hN hD hs hc π
         (hq ▸ h1) (hq ▸ h2)
       exact ⟨m, (elimNode _).mpr hm⟩
     have one : algebraMap A Γ(𝒳, U) 1 ∉ q.asIdeal := by

@@ -4,7 +4,7 @@ noncomputable section
 namespace Arithmetic.AllDegreesForm.UniformVojtaSteps.ExplicitInequalitiesImpl
 open NumberField Height MvPolynomial Module Arithmetic.V
 open AbcStatement (ht)
-open Arithmetic.V.EffectiveForm (ValuationCondition Lift Bounded Exceptional NumberFieldQuotOfSizeCondition MvPolynomialCardCondition_9 matrixDet_3)
+open Arithmetic.V.EffectiveForm (IsGrowthFunction Lift Bounded Exceptional NumberFieldQuotOfSizeCondition MvPolynomialCardCondition_9 matrixDet_3)
 open Fintype (card)
 
 private theorem boundedDegree {σ : Type} {e e' : ℕ} {H : MvPolynomial σ ℤ} (h : e ≤ e') (hH : Bounded e H) :
@@ -16,11 +16,11 @@ private theorem exceptionalInProof {σ F : Type} [CommRing F] {e e' : ℕ} {t : 
   let ⟨H, h0, hb, hz⟩ := ht
   ⟨H, h0, boundedDegree h hb, hz⟩
 
-private theorem bBound_8 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b ≤ G b := by
+private theorem bBound_8 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b := by
   have h1 : b + 2 ≤ (b + 2) ^ (b + 2) := Nat.le_self_pow (by omega) _
   exact le_trans (by omega) (h1.trans (hG.2 b))
 
-private theorem powLeSize {G : ℕ → ℕ} (hG : ValuationCondition G) {i j : ℕ} (hij : i ≤ j) (b : ℕ) : G^[i] b ≤ G^[j] b :=
+private theorem powLeSize {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j : ℕ} (hij : i ≤ j) (b : ℕ) : G^[i] b ≤ G^[j] b :=
   Function.monotone_iterate_of_id_le (bBound_8 hG) hij b
 
 private theorem logBound_5 {G G' : ℕ → ℕ} (hL : Lift G G') (g : ℕ) :

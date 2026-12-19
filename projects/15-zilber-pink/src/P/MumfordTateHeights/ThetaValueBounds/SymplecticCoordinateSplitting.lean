@@ -28,7 +28,7 @@ theorem subringIdentityIdentity_20 (x x' : idealMvPowerSeries_2 g → ℤ) (b n 
   simp [e3Impl, dotProduct, Fin.sum_univ_add]
   ring
 
-theorem subringIdentity_56 (b1Impl : B1Impl) (N : ℕ) (n : Fin r → ℤ) (T : Pt (g + r)) (hT : T ∈ detEqUniv g r) (j : ℤ) (x : idealMvPowerSeries_2 g → ℤ)
+theorem subringIdentity_56 (b1Impl : B1Impl) (N : ℕ) (n : Fin r → ℤ) (T : Pt (g + r)) (hT : T ∈ upperLeftSiegelDomain g r) (j : ℤ) (x : idealMvPowerSeries_2 g → ℤ)
     (b : Fin r → ℤ) : (linearIndependentEqInl T fun i => ((auxData x b (j • -n) i : ℤ) : ℚ) / N) =
       subringInProof_7 (-J (Fin g) ℤ) (finrankIdentity N x) (MumfordTateBounds.intermediateFieldInProof_9 (rankLeMinpoly T)) (((j : ℝ) / N) • morGt T *ᵥ toSubmoduleInProof n) * (ex ((fun l => (j * n l / N : ℂ)) ⬝ᵥ
         ssImpl T *ᵥ (fun l => (j * n l / N : ℂ)) / 2) * ex (1 / (2 * N ^ 2 : ℕ)) ^ (j * n ⬝ᵥ b)) := by

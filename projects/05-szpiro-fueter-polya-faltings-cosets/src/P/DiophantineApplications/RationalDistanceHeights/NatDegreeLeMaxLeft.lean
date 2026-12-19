@@ -3,7 +3,7 @@ public import P.DiophantineApplications.RationalDistanceHeights.CorollariesCondi
 
 @[expose] public section
 
-namespace Corollaries.HeightOneSpectrumIsDedekindDomainTheory
+namespace Corollaries.RationalDistanceHeights
 
 open Polynomial
 
@@ -35,4 +35,4 @@ theorem natDegreeLeMaxLeft : IsCoprimeMaxCondition := by
     have := natDegree_mul_le (p := u₀ % B) (q := A)
     omega
 
-end Corollaries.HeightOneSpectrumIsDedekindDomainTheory
+end Corollaries.RationalDistanceHeights

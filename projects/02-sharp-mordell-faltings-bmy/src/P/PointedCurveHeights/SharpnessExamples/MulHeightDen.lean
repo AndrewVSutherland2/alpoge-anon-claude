@@ -6,7 +6,7 @@ namespace Arithmetic.MilnorWood.SharpnessExamples
 
 open NumberField Module Polynomial MeasureTheory Height IntermediateField
 open scoped LaurentSeries ENNReal Real
-open Arithmetic.MilnorWood.Field Arithmetic.MilnorWood.GenusImpl
+open Arithmetic.MilnorWood.Field Arithmetic.MilnorWood.PointedCurveNormalForms
 
 namespace htInProof
 
@@ -85,10 +85,10 @@ theorem htInProof : AevalFinsuppMembershipCondition := by
         _ ≤ Real.exp 1 ^ 5 := pow_le_pow_left₀ (by norm_num) h2 5
     have hpos : (0 : ℝ) < mulHeight₁ a := mulHeight₁_pos a
     have hle : (t : ℝ) ^ 2 ≤ mulHeight₁ a * Real.exp 5 := by nlinarith
-    have differentiableOnEqExp := Real.log_le_log (by positivity) hle
-    rw [Real.log_mul hpos.ne' (Real.exp_pos 5).ne', Real.log_exp, Real.log_pow] at differentiableOnEqExp
+    have argumentInProof_397 := Real.log_le_log (by positivity) hle
+    rw [Real.log_mul hpos.ne' (Real.exp_pos 5).ne', Real.log_exp, Real.log_pow] at argumentInProof_397
     rw [logHeight₁_eq_log_mulHeight₁]
-    push_cast at differentiableOnEqExp
+    push_cast at argumentInProof_397
     linarith
 
 end Arithmetic.MilnorWood.SharpnessExamples

@@ -1,12 +1,12 @@
 import P.ArithmeticVariants.ExplicitTowerBounds.TowerConditionTowerCondition
 
 noncomputable section
-namespace Arithmetic.PointsImpl
+namespace Arithmetic.ExplicitTowerBounds
 open Arithmetic.V Arithmetic.V.GrowthSteps Arithmetic.AllDegreesForm Arithmetic.AllDegreesForm.UniformVojtaSteps
 open MvPolynomial AbcStatement Height Arithmetic.V.EffectiveForm Arithmetic.V.GrowthSteps
 open Arithmetic.V.EffectiveLogDerivatives.TopologicalSpaceENNRealCondition (subst)
 open Fintype (card)
-open Arithmetic.RelativeForm (RelativeInequalityAt DerivationPderivCondition heightImpl)
+open Arithmetic.RelativeForm (EtalePointTangentFrames DerivationPderivCondition heightImpl)
 variable {F : Type} [Field F]
 
 private theorem boundedDegree {ι : Type} {P : MvPolynomial ι ℤ} {g g' : ℕ} (h : Bounded g P) (hg : g ≤ g') :
@@ -92,4 +92,4 @@ theorem logPowBound_3 : RelativeFormVariantsCondition := by
     · exact le_rfl
     · exact le_max_right _ _
 
-end Arithmetic.PointsImpl
+end Arithmetic.ExplicitTowerBounds

@@ -1,5 +1,5 @@
 import P.DiophantineApplications.PlaneOcticHeights.ExpInjWithZero
-import P.DiophantineApplications.PlaneOcticHeights.ArithmeticCondition
+import P.DiophantineApplications.PlaneOcticHeights.NondegeneratePowerSumHeightBound
 
 noncomputable section
 
@@ -56,17 +56,17 @@ theorem distBound_4 {k L : Type} [Field k] [Field L] [Algebra k L] (y : Fin 4 �
     have H2 : (algebraMap k L z2Impl) ^ 8 = -1 := by rw [← map_pow, h2, map_neg, map_one]
     simp only [IsOnQuadricPair, Algebra.smul_def, map_mul, map_pow, map_neg]
     set a := algebraMap k L α
-    set finsuppStrictBound := algebraMap k L z0
+    set argumentInProof_399 := algebraMap k L z0
     set w1Impl := algebraMap k L z1Impl
     set w2Impl := algebraMap k L z2Impl
     set submoduleExpSym := algebraMap k L powMemAddSubmonoid
     constructor
-    · linear_combination (a ^ 2 * w2Impl ^ 4 * finsuppStrictBound ^ 4) * finsuppStrictBound ^ 6 * e1
-        + (-(a ^ 2 * w2Impl ^ 4 * finsuppStrictBound ^ 4 * y 0 ^ 2) - a ^ 2 * finsuppStrictBound ^ 2 * w1Impl ^ 2 * w2Impl ^ 4 * y 1 ^ 2) * H0
-        + (-(a ^ 2 * finsuppStrictBound ^ 2 * w1Impl ^ 2 * w2Impl ^ 4 * y 1 ^ 2)) * H2
-    · linear_combination (-(a ^ 2 * w2Impl ^ 4 * finsuppStrictBound ^ 4) * w2Impl ^ 6) * e2
-        + (a ^ 2 * w2Impl ^ 2 * submoduleExpSym ^ 2 * finsuppStrictBound ^ 4 * y 3 ^ 2) * H0
-        + (a ^ 2 * w2Impl ^ 4 * finsuppStrictBound ^ 4 * y 2 ^ 2 + a ^ 2 * w2Impl ^ 2 * submoduleExpSym ^ 2 * finsuppStrictBound ^ 4 * y 3 ^ 2) * H2
+    · linear_combination (a ^ 2 * w2Impl ^ 4 * argumentInProof_399 ^ 4) * argumentInProof_399 ^ 6 * e1
+        + (-(a ^ 2 * w2Impl ^ 4 * argumentInProof_399 ^ 4 * y 0 ^ 2) - a ^ 2 * argumentInProof_399 ^ 2 * w1Impl ^ 2 * w2Impl ^ 4 * y 1 ^ 2) * H0
+        + (-(a ^ 2 * argumentInProof_399 ^ 2 * w1Impl ^ 2 * w2Impl ^ 4 * y 1 ^ 2)) * H2
+    · linear_combination (-(a ^ 2 * w2Impl ^ 4 * argumentInProof_399 ^ 4) * w2Impl ^ 6) * e2
+        + (a ^ 2 * w2Impl ^ 2 * submoduleExpSym ^ 2 * argumentInProof_399 ^ 4 * y 3 ^ 2) * H0
+        + (a ^ 2 * w2Impl ^ 4 * argumentInProof_399 ^ 4 * y 2 ^ 2 + a ^ 2 * w2Impl ^ 2 * submoduleExpSym ^ 2 * argumentInProof_399 ^ 4 * y 3 ^ 2) * H2
 
 end aevalToRingHom_2
 

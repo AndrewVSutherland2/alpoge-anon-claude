@@ -13,10 +13,10 @@ theorem schemeSettingExpSym (G : DomIntegralIdentityFinFaceData) (l : submoduleF
     fun M _ ⟨⟨c, 𝒯, hg⟩, ha⟩ r 𝔲 D V hV p hp => by
   have hs := (ha r 𝔲 D).1
   have cl := fun p hp => (hs.sub _ (hs.least p hp).1.1).1.1
-  have s1 : ∀ p ∈ detEqUniv g r, ∀ p' ∈ detEqUniv g r, IdealIndRenameBindData (D.θ p) (D.θ p') → D.aevalIdentity_2 p' ⊆ D.aevalIdentity_2 p := fun p hp p' hp' e =>
+  have s1 : ∀ p ∈ upperLeftSiegelDomain g r, ∀ p' ∈ upperLeftSiegelDomain g r, IdealIndRenameBindData (D.θ p) (D.θ p') → D.aevalIdentity_2 p' ⊆ D.aevalIdentity_2 p := fun p hp p' hp' e =>
     (hs.least p' hp').2 ⟨(hs.least p hp).1.1, ackMembershipMembership (cl p hp) (hs.least p hp).1.2 hp' e⟩
   obtain ⟨_, nm⟩ := (b.extInProof_2 g r M c 𝒯 hg).fin
-  have sp : ∀ γ, baseVarInProof γ → ∀ p ∈ detEqUniv g r, D.aevalIdentity_2 (arithmeticActionImpl γ.1 p) = arithmeticActionImpl γ.1 '' D.aevalIdentity_2 p := fun γ hγ p hp => by
+  have sp : ∀ γ, baseVarInProof γ → ∀ p ∈ upperLeftSiegelDomain g r, D.aevalIdentity_2 (arithmeticActionImpl γ.1 p) = arithmeticActionImpl γ.1 '' D.aevalIdentity_2 p := fun γ hγ p hp => by
     rw [distLeAdd.aevalIdentity_2, ← ((traceDivisibility G l hγ (derivationLie G l hγ 𝔲 hp)).2.2 p hp).2.2.1]
     refine Set.ext fun _ => ⟨?_, ?_⟩
     · rintro ⟨δ, h1, _, ⟨T, h2, rfl⟩, rfl⟩

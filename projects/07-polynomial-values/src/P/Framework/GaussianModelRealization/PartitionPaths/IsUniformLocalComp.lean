@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.GaussianModelRealization.PartitionPaths.ProductSubmodules
+public import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 
 @[expose] public section
 
@@ -59,9 +59,9 @@ theorem submoduleInjective (Z : MixedSampleSpace → Γ) (Z' : MixedSampleSpace 
 theorem submoduleInjective_2 (Z : MixedSampleSpace → Γ) (Z' : MixedSampleSpace → Δ) : IsDeterminedBy Z' (pairVariables Z Z') := fun _ _ e => congrArg Prod.snd e
 
 theorem submoduleSubmoduleHA [Fintype Γ] [Fintype Δ] {E : MixedSampleSpace → Γ} {E' : MixedSampleSpace → Δ} (h : IsUniformLocal (pairVariables E E')) : IsUniformLocal E := by
-  refine ⟨h.1.rootSharpMordellConjecture (submoduleInjective E E'), fun c => ?_⟩
+  refine ⟨h.1.of_isDeterminedBy (submoduleInjective E E'), fun c => ?_⟩
   have hΔ : (Fintype.card Δ : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (Fintype.card_pos_iff.2 ⟨E' 0⟩).ne'
-  rw [← sumIdentity_27 (h.1.rootSharpMordellConjecture (submoduleInjective_2 E E')) (A := fun ω => E ω = c) (h.1.comp (·.1 = c)) (s := Finset.univ)
+  rw [← sumIdentity_27 (h.1.of_isDeterminedBy (submoduleInjective_2 E E')) (A := fun ω => E ω = c) (h.1.comp (·.1 = c)) (s := Finset.univ)
     fun _ _ => Finset.mem_univ _,
     Finset.sum_congr rfl fun z _ => (propextSubmoduleEq fun ω => and_comm.trans Prod.ext_iff.symm).trans (h.2 (c, z)),
     Finset.sum_const, Finset.card_univ, nsmul_eq_mul, Fintype.card_prod, Nat.cast_mul, mul_one_div,
@@ -97,7 +97,7 @@ theorem iffCardSubmoduleIndep {σ : Type} [Fintype σ] [DecidableEq σ] {Γ : σ
     rw [Finset.prod_congr rfl fun α _ => (h₁ α).2 (c α), ← card, ← h.2 c]
     exact ExportDependsOnTheory.propextSubmoduleEq fun ω => funext_iff.symm
   · rintro ⟨h₁, h⟩
-    refine ⟨Loc.productSubmodules h.1, fun c => ?_⟩
+    refine ⟨Loc.pi h.1, fun c => ?_⟩
     rw [card, ← Finset.prod_congr rfl fun α _ => (h₁ α).2 (c α), ← h.2]
     exact ExportDependsOnTheory.propextSubmoduleEq fun ω => funext_iff
 
@@ -113,7 +113,7 @@ theorem Indep.locInProof {Z : MixedSampleSpace → Γ} {Z' : MixedSampleSpace �
 
 theorem Indep.mono {Γ' Δ' : Type} {Z : MixedSampleSpace → Γ} {Z' : MixedSampleSpace → Δ} {Y : MixedSampleSpace → Γ'} {Y' : MixedSampleSpace → Δ'} (h : Indep Z Z')
     (hY : IsDeterminedBy Y Z) (hY' : IsDeterminedBy Y' Z') : Indep Y Y' := by
-  refine ⟨h.1.rootSharpMordellConjecture hY, h.2.1.rootSharpMordellConjecture hY', fun c z => ?_⟩
+  refine ⟨h.1.of_isDeterminedBy hY, h.2.1.of_isDeterminedBy hY', fun c z => ?_⟩
   obtain ⟨P, hP⟩ := ExportDependsOnTheory.existsPropext (Z := Z) (A := fun ω => Y ω = c) fun ω ω' e => congrArg (· = c) (hY ω ω' e)
   obtain ⟨Q, hQ⟩ := ExportDependsOnTheory.existsPropext (Z := Z') (A := fun ω => Y' ω = z) fun ω ω' e => congrArg (· = z) (hY' ω ω' e)
   rw [hP, hQ, ← ExportDependsOnTheory.mulIdentity_56 h]

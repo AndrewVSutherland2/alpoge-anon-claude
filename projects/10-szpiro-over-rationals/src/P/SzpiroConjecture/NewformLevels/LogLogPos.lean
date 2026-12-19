@@ -45,7 +45,7 @@ private lemma powLeChebyshev (n : ℕ) : (n : ℝ) / 4 - 2 ^ 22 ≤ Chebyshev.th
   rcases le_or_gt ((2 : ℝ) ^ 24) n with h | h
   · obtain ⟨h1, h2⟩ := logBound_527 h
     have ht := Chebyshev.theta_ge n
-    have differentiableOnEqExp := Real.log_two_gt_d9
+    have argumentInProof_397 := Real.log_two_gt_d9
     have hn : (0 : ℝ) ≤ n := n.cast_nonneg
     nlinarith
   · have := Chebyshev.theta_nonneg (n : ℝ)

@@ -129,10 +129,10 @@ private lemma CoeffNatDegreeCondition_5.supportCoeffIdentity_3 {d : ℕ} {p : R[
   · simpa using hp.existsCharZeroIsAlgClosed
 
 private lemma natDegreeInProof_10 {g : R[X][X]} {δ : ℕ}
-    (hEvalEqZero : ∀ i, (g.coeff i).natDegree ≤ δ * (g.natDegree - i)) : CoeffNatDegreeCondition_5 δ g (δ * g.natDegree) := by
+    (argumentInProof_411 : ∀ i, (g.coeff i).natDegree ≤ δ * (g.natDegree - i)) : CoeffNatDegreeCondition_5 δ g (δ * g.natDegree) := by
   intro i hi
   have hinImpl : i ≤ g.natDegree := le_natDegree_of_ne_zero hi
-  have h := hEvalEqZero i
+  have h := argumentInProof_411 i
   have : ((δ * (g.natDegree - i) : ℕ) : ℤ) = δ * g.natDegree - δ * i := by
     push_cast [Nat.cast_sub hinImpl]
     ring
@@ -226,10 +226,10 @@ private lemma charpolyCard {n : Type*} [Fintype n] [DecidableEq n] (M : Matrix n
   simp [Finset.card_univ, mul_comm]
 
 theorem coeffLeNatDegree_4 (g A : R[X][X]) (hg : g.Monic) (δ m : ℕ)
-    (hEvalEqZero : ∀ i, (g.coeff i).natDegree ≤ δ * (g.natDegree - i)) (hA : A.natDegree ≤ m)
+    (argumentInProof_411 : ∀ i, (g.coeff i).natDegree ≤ δ * (g.natDegree - i)) (hA : A.natDegree ≤ m)
     (hA' : ∀ i, (A.coeff i).natDegree ≤ m) (j : ℕ) :
     ((leftMulMatrixAdjoinRoot g A hg).coeff j).natDegree ≤ (m + δ * m) * (g.natDegree - j) := by
-  have hgW := natDegreeInProof_10 hEvalEqZero
+  have hgW := natDegreeInProof_10 argumentInProof_411
   have hProjectiveVarietiesBound : CoeffNatDegreeCondition_5 δ A (m + δ * m) := by
     intro i hi
     have h1 : i ≤ m := (le_natDegree_of_ne_zero hi).trans hA

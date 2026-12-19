@@ -31,9 +31,9 @@ theorem MatrixDetCondition_15.isNonarchimedeanIff {B X a b c d x y u v : ℝ} (h
     have e7Impl : y ≤ 2 * X := by nlinarith
     have e8 : v ≤ 2 * X := by nlinarith
     have intermediateFieldIndepConditionMap := mul_le_mul (by linarith : p * q ≤ X) e7Impl (by linarith) (by linarith)
-    have subNeZero := mul_le_mul (by linarith : p * q ≤ X) e8 (by linarith) (by linarith)
+    have argumentInProof_440 := mul_le_mul (by linarith : p * q ≤ X) e8 (by linarith) (by linarith)
     rw [mul_assoc, e1] at intermediateFieldIndepConditionMap
-    rw [mul_right_comm, mul_comm p, ← e1] at subNeZero
+    rw [mul_right_comm, mul_comm p, ← e1] at argumentInProof_440
     exact ⟨by nlinarith [mul_le_mul_of_nonneg_right e4 (mul_self_nonneg |c|)],
       abs_le_of_sq_le_sq (by nlinarith [sq_nonneg p]) (by linarith),
       abs_le_of_sq_le_sq (by nlinarith [sq_nonneg q]) (by linarith), by linarith⟩

@@ -7,9 +7,9 @@ set_option autoImplicit false
 namespace ProjectiveVarieties
 open SmoothHypersurfaces CoeffZeroNeZeroLiftNormalTheory SubmoduleSpanCondition_5
 theorem charZeroCharZeroOfInjectiveAlgebra_17 : CramerGeneratesSolutionsGlobalData → CharZeroAlgebraicClosureCondition_5 := by
-  intro o k K _ _ _ _ p m τ π hAlgebraMapNeZero_2
+  intro o k K _ _ _ _ p m τ π argumentInProof_406
   have : CharZero K := charZero_of_injective_algebraMap (algebraMap k K).injective
-  obtain ⟨I₀, h₀⟩ := Function.ne_iff.1 hAlgebraMapNeZero_2
+  obtain ⟨I₀, h₀⟩ := Function.ne_iff.1 argumentInProof_406
   obtain ⟨J, _, σ, r, hy, n0⟩ := conj (K := K) π h₀
   choose y hy using hy
   obtain ⟨j₀, -, -⟩ := Finset.exists_ne_zero_of_sum_ne_zero n0

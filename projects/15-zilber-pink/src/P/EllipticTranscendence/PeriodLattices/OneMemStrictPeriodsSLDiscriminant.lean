@@ -197,8 +197,8 @@ theorem computableGtTail : ∃ ContainsSpecialLinearPtsCondition C : ℝ, ∀ z 
             mul_le_mul_of_nonneg_left hD hEPos.le
         _ = C1 := by rw [mul_left_comm, hm, mul_one]
         _ ≤ ‖E₄ τ‖ ^ 3 * (8 * C1) := by nlinarith
-    have differentiableOnEqExp := Real.log_le_log (by positivity) hkeyImpl
-    rw [Real.log_div hEPos.ne' (by positivity), Real.log_exp] at differentiableOnEqExp
+    have argumentInProof_397 := Real.log_le_log (by positivity) hkeyImpl
+    rw [Real.log_div hEPos.ne' (by positivity), Real.log_exp] at argumentInProof_397
     linarith
 
 theorem j2Impl : JInvariantUnlikelyIntersections.P.NumberFieldIsCMCondition := by

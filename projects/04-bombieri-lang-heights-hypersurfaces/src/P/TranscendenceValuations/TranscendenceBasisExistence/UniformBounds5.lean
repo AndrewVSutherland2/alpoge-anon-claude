@@ -21,13 +21,13 @@ theorem existsMvPolynomialAeval_8 (natDegreeBound : UniformBounds.SubalgebraIsTr
   have := Fintype.ofFinite Y
   have := Fintype.ofFinite Z
   obtain ⟨s, s0, h⟩ := IntermediateFieldAllSubringXData.pre c top ξ e η hη (Subtype.val : Y → μ) hY.1
-  refine ⟨s, s0, fun c' L' _ _ finiteIndexInProof s1 spec pts gt => ?_⟩
-  obtain ⟨h0, h1, h2⟩ := h c' L' finiteIndexInProof s1 spec pts
+  refine ⟨s, s0, fun c' L' _ _ finiteIndexInProof s1 spec argumentInProof_498 gt => ?_⟩
+  obtain ⟨h0, h1, h2⟩ := h c' L' finiteIndexInProof s1 spec argumentInProof_498
   by_cases eq : ∀ i, c i = algebraMap k Ω (c' i)
   · obtain ⟨j, hj⟩ := IntermediateFieldAllSubringXData.lift (finiteIndexInProof ∘ e) η (h1 eq)
     exact sub k Ω R _ j gt (IntermediateFieldAllSubringXData.intermediateFieldEqTop_2 submoduleInProof_73) (IntermediateFieldAllSubringXData.vanishingIdealIff hY _ fun o => subset_adjoin _ _ (hj _))
-  obtain ⟨A, a, specInProof, measureInProof_2, a0, ia, hA⟩ := IntermediateFieldAllSubringXData.valuationLtOne_4 c c' h0 (not_forall.1 eq)
-  obtain ⟨valuationSubringRatFunc_4, t, i, d₀, submoduleSubfield_3, va⟩ := natDegreeBound k Ω (IntermediateFieldAllSubringXData.intermediateFieldEqTop_2 top) Z _ A a hZImpl specInProof measureInProof_2 a0 ia
+  obtain ⟨A, a, specInProof, argumentInProof_487, a0, ia, hA⟩ := IntermediateFieldAllSubringXData.valuationLtOne_4 c c' h0 (not_forall.1 eq)
+  obtain ⟨valuationSubringRatFunc_4, t, i, d₀, submoduleSubfield_3, va⟩ := natDegreeBound k Ω (IntermediateFieldAllSubringXData.intermediateFieldEqTop_2 top) Z _ A a hZImpl specInProof argumentInProof_487 a0 ia
   obtain ⟨O, lt, hO, N, U⟩ := h2 valuationSubringRatFunc_4 (fun x => submoduleSubfield_3 (A.algebraMap_mem x)) (hA valuationSubringRatFunc_4 submoduleSubfield_3 va)
   have d : IsTranscendenceBasisValuation k O (Sum.elim (algebraMap Ω R ∘ t) fun j : Y => η j) (.inl i) :=
     ⟨IntermediateFieldAllSubringXData.trdegEqCardinal d₀.1 hY, lt _ d₀.2.1, U Z t i d₀.2.2⟩
@@ -51,9 +51,9 @@ theorem uniformBounds_92 (natDegreeBound : UniformBounds.SubalgebraIsTranscenden
     (IntermediateFieldAllSubringXData.gen (k := adjoin k (range c)) (ξ ∘ e)) fun _ => rfl
   have mem : ∀ {σ M : Type} [Field M] [Algebra k M] (y : σ → M) (P : MvPolynomial σ k), P ∈ ValuationHeightToolkit.colLeSpan k y ↔ aeval y P = 0 :=
     fun _ _ => RingHom.mem_ker
-  refine ⟨s, fun z => s0 ?_, fun c' L' _ _ finiteIndexInProof s1 spec pts gt => h c' L' finiteIndexInProof (fun z => s1 ((mem _ _).2 z))
+  refine ⟨s, fun z => s0 ?_, fun c' L' _ _ finiteIndexInProof s1 spec argumentInProof_498 gt => h c' L' finiteIndexInProof (fun z => s1 ((mem _ _).2 z))
     (fun Q z => (mem _ Q).1 (spec ((mem _ Q).2 z)))
-    (fun x hx P z => (mem _ P).1 (pts x (fun Q m => (mem _ Q).2 (hx Q ((mem _ Q).1 m))) ((mem _ P).2 z))) gt⟩
+    (fun x hx P z => (mem _ P).1 (argumentInProof_498 x (fun Q m => (mem _ Q).2 (hx Q ((mem _ Q).1 m))) ((mem _ P).2 z))) gt⟩
   rw [← _root_.map_eq_zero (algebraMap (adjoin k (range c)) L), ← aeval_algebraMap_apply]
   exact (mem _ _).1 z
 

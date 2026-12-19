@@ -60,7 +60,7 @@ theorem wIdentity_21 {h : SubmoduleMaskElimMaskData L} {algebraMapInProof c : �
     (by rw [one_div, inv_inv]; linarith) (by linarith [le_max_right (2 : ℝ) algebraMapInProof])
   exact ⟨S⟩
 
-theorem lenLeExp_2 {w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {matrixInProof_11 : ℕ} {B' : ℝ} (ℛ : QuantitativeNeZeroSubmoduleDepthData w sc matrixInProof_11 B') {c : ℝ}
+theorem lenLeExp_2 {w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {matrixInProof_11 : ℕ} {B' : ℝ} (ℛ : QuantitativeNeZeroSubmoduleDepthData w sc matrixInProof_11 B') {c : ℝ}
     (hc : 1 ≤ c) {cp : ExtSpecSubgroupEquivToExtData w.toExt} (hs : ValuationSubringIsRatCondition w.toSubmoduleMaskElimMaskData w.algebraMapInProof c cp) (p : valuationSubringInProof L) (g : TendstoFinsetSumCondition) (Z : ℝ)
     (hcR : 4 ≤ matrixInProof_11) (matrixInProof_976 : (matrixInProof_11 : ℝ) ≤ sc.T) (he : sc.e = (sc.T ^ matrixInProof_11)⁻¹) (hY : sc.lo ≤ sc.Y)
     (hg : w.RpowNonnegCondition matrixInProof_11 sc g) (hB : g.β * sc.T ≤ B') (hA : 1 ≤ g.β * Z) (hMulLeExp_5 : g.β * Z ≤ Real.exp (sc.T ^ 5))

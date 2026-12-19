@@ -6,7 +6,7 @@ noncomputable section
 namespace OptimalSubvarieties.EffectiveLieBounds
 open Matrix Complex SiegelModularVarieties
 open OptimalSubvarieties.ThetaValueBounds (valuationLePow Ext)
-open OptimalSubvarieties.PolynomialBounds (IBImpl aevalIdentity_14 matrixInProof_208 cardFactorial ofRealEqOne MvPolynomialTotalDegreeCondition_2 SmoothHypersurfacesImpl)
+open OptimalSubvarieties.PolynomialBounds (IBImpl aevalIdentity_14 matrixInProof_208 cardFactorial ofRealEqOne MvPolynomialTotalDegreeCondition_2 IntCoeffBounded)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g r : ℕ}
 
@@ -138,7 +138,7 @@ theorem polyConst : ExtMatrixConditionCondition_4 := by
     (matrixSmulApply_2 maxInProof fun i j => ?_).mono (le _ (le_add_left (Nat.le_add_left _ _)))⟩⟩
   exact addBound_376 (h4 i j) (finValuation.mul h2 i j)
 
-theorem injectiveLeCard (modelInProof : DetMatrixCondition) {T T' : Pt (g + r)} (h : T ∈ detEqUniv g r) (h' : T' ∈ detEqUniv g r) (e : grImpl T = grImpl T') : T = T' := by
+theorem injectiveLeCard (modelInProof : DetMatrixCondition) {T T' : Pt (g + r)} (h : T ∈ upperLeftSiegelDomain g r) (h' : T' ∈ upperLeftSiegelDomain g r) (e : grImpl T = grImpl T') : T = T' := by
   have om : ∀ T T' : Pt (g + r), matrixInProof_36 T * matrixInProof_37 T' = T' - T := fun T T' => by
     rw [matrixInProof_36, matrixInProof_37, fromCols_mul_fromRows, Matrix.one_mul, Matrix.mul_one, sub_eq_add_neg]
   have e1 : matrixInProof_36 T * vEqZero T * (fromBlocks (I • 1) 0 0 (-I • 1) : matrixSymplecticGroup (g + r) ℂ) = -I • (matrixInProof_36 T * vEqZero T) := by
@@ -182,7 +182,7 @@ theorem polyConst_2 : ExtMatrixConditionCondition_6 := by
   have hPoly_3 := PolynomialBounds.isUnitDet_6 hμ
   have submoduleInProof_74 : ∀ {A : matrixSymplecticGroup (g + r) ℚ}, mapMatrixIdentity_2 A → OptimalSubvarieties.toC A * (OptimalSubvarieties.toC A)⁻¹ = 1 := fun {A} h =>
     mul_nonsing_inv _ ((Rat.castHom ℂ).map_det A ▸ (PolynomialBounds.isUnitDet_6 h).map (Rat.castHom ℂ))
-  have act : ∀ T ∈ detEqUniv g r, ∀ T' ∈ detEqUniv g r, castToBlocks (rootMultiplicityEqD α α') (boundedDegreeMembership T T') = boundedDegreeMembership (castToBlocks α T) (castToBlocks α' T') :=
+  have act : ∀ T ∈ upperLeftSiegelDomain g r, ∀ T' ∈ upperLeftSiegelDomain g r, castToBlocks (rootMultiplicityEqD α α') (boundedDegreeMembership T T') = boundedDegreeMembership (castToBlocks α T) (castToBlocks α' T') :=
     fun T a T' a' => by
       obtain ⟨b1Impl, b2Impl, -⟩ := (modelInProof g r T a).2.2.2 α h
       obtain ⟨b3Impl, b4Impl, -⟩ := (modelInProof g r T' a').2.2.2 α' h'
@@ -195,10 +195,10 @@ theorem polyConst_2 : ExtMatrixConditionCondition_6 := by
         inv_eq_right_inv (B := rootMultiplicityEqD (OptimalSubvarieties.toC α)⁻¹ (OptimalSubvarieties.toC α')⁻¹) (by rw [mulIdentity_378, submoduleInProof_74 h, submoduleInProof_74 h', addEqOne_11]), mulIdentity_378, mulIdentity_378]
   obtain ⟨hT, hT'⟩ := ((hCardBound_3 g r g r).1 _ _).1.1 n2Impl.1
   obtain ⟨lieInProof_139, cjImpl⟩ := PolynomialBounds.existsExistsDerivationIsUnitNonsing hPoly_3 𝔮
-  have totalDegreeIffEval : MvPolynomialIsHomogeneousCondition_2 D (rootMultiplicityEqD α α') := ⟨D0Impl, rootMultiplicityEqD Z Z', (matrixMapAddEq (Int.castRingHom ℚ) _ _).trans (by
+  have argumentInProof_518 : MvPolynomialIsHomogeneousCondition_2 D (rootMultiplicityEqD α α') := ⟨D0Impl, rootMultiplicityEqD Z Z', (matrixMapAddEq (Int.castRingHom ℚ) _ _).trans (by
     erw [hZImpl, hZ']; rw [fromBlocksIdentity_8, fromBlocksIdentity_8, algebraMapIdentity_30, algebraMapIdentity_30, smul_add])⟩
   have hν := mulMemMulVecMulVec_2 hμ ((prodEqMul _ _).2.2.1 _ (ThetaGaloisOrbits.G.baseVarInProof_3 hδ)).1
-  obtain ⟨γ, hγ, smImpl⟩ := hnfImpl _ D hν (by simpa only [oneIdentity_5, one_mul] using derivationInProof_15 totalDegreeIffEval 1 δ⁻¹.1)
+  obtain ⟨γ, hγ, smImpl⟩ := hnfImpl _ D hν (by simpa only [oneIdentity_5, one_mul] using derivationInProof_15 argumentInProof_518 1 δ⁻¹.1)
   obtain ⟨E, subalgebraInProof_4, -, ib⟩ := sMODIffPow.1 (smImpl.mono (Nat.pow_le_pow_left (show D + 2 ≤ D + N + 2 by omega) c))
   refine ⟨lieInProof_139, (D + N + 2) ^ e, by push_cast; gcongr, act T hT T' hT' ▸ (((modelInProof_3 _ _ _ hμ).2.2.2 _ _ cjImpl).2.2 _ n2Impl.1).2.1 n2Impl,
     ⟨γ, hγ, fun A hA => ?_⟩, fun T₀ h0 T₁ h1 ad => ?_⟩

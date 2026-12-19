@@ -15,9 +15,9 @@ theorem addBound_15 {R : ℕ} (s : (subringInProof_5 D.L).p R) (i j k) : |D.L.c 
 theorem matrixGtPrime (h : MatrixLieCondition_3 D) :
     SizeBounds.matrixInProof_7 (subringInProof_5 D.L) 76 subringInProof_5 fun r : ℕ => ∃ _ : Fact r.Prime, 16 ≤ r ∧ ∃ Z, SpanBoundArithmeticActionCondition D (K := ℚ_[r]) Z ∧ ∀ i j, ‖Z i j‖ ≤ 1 := by
   have p := fun R => PureShimuraBounds.W.existsPrime (D := D) (R := R) K.ForAllDataInProof.intermediateFieldInProof_11 K.ForAllDataInProof.intermediateFieldInProof_10 K.ForAllDataInProof.algebraicIndependentAlgebraic_2 K.ForAllDataInProof.detIdentity_2 K.ForAllDataInProof.denIsIntegral
-  refine matrixInProof_7.langSilvermanConjectureArithmetic (j := 74) ?_ fun R b s => p R b s.1 (addBound_15 s) h
+  refine matrixInProof_7.of_A_bound (j := 74) ?_ fun R b s => p R b s.1 (addBound_15 s) h
   obtain ⟨H, e⟩ := (Set.finite_range fun p : _ × _ × _ => (D.L.c p.1 p.2.1 p.2.2).natAbs).bddAbove
-  exact (p (65536 + D.n + H) (by unfold PureShimuraBounds.ContainsSpecialLinearImpl; omega) (by omega)
+  exact (p (65536 + D.n + H) (by unfold PureShimuraBounds.IsLarge; omega) (by omega)
     (addBound_15 ⟨show D.n ≤ _ by omega, fun i j k => le_add_left (e ⟨(i, j, k), rfl⟩)⟩) h).imp fun _ => And.right
 theorem factorialBound_44 {n r R : ℕ} (a : n ≤ R) (b : r ≤ R) : PureShimuraBounds.W.wbImpl n R + n * n + n.factorial * r ^ n ≤ ValuationSubringValuationCondition 99 R := by
   have x : ∀ {m}, m ≤ R → Bd (subringInProof_5 R) (subringInProof_5 m) 0 := fun l => ⟨fun _ e => l.trans e⟩

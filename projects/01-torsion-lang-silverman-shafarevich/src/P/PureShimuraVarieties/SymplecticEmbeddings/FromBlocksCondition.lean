@@ -45,7 +45,7 @@ theorem spanBoundIdentity_2 (M : ℕ) (τ : Pt g) (c : toLexInProof g M) : spanB
 theorem addSubgroupMembership {M : ℕ} (hM : 0 < M) (m : idealMvPowerSeries_2 g → ℤ) : (M : ℂ) • (M : ℂ)⁻¹ • zeroLocusGt m ∈ addSubgroupInProof_5 (idealMvPowerSeries_2 g) := by
   rw [smul_inv_smul₀ (by exact_mod_cast hM.ne')]; exact addSubgroupMembership_2 m
 
-theorem generalTypeLeAdjoin (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (hB : SubringBaseCondition) (hC : FromBlocksCondition_3) : FromBlocksUCondition := by
+theorem generalTypeLeAdjoin (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (hB : SubringBaseCondition) (hC : FromBlocksCondition_3) : FromBlocksUCondition := by
   intro g
   obtain ⟨M₁, p₁, hB⟩ := hB g 1 one_pos
   obtain ⟨M₂, p₂, hC⟩ := hC g
@@ -142,7 +142,7 @@ theorem generalTypeLeAdjoin (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCo
   · have := posOfMulPosRightHNEq (N := 2 * M ^ 2) (hL2 0) (Dvd.dvd.trans (by simp [Lv]) (hL1Impl 0)) (hk 0)
     exact_mod_cast this
 
-theorem existsCoreCondition (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (h1 : FromBlocksUCondition) (τ τ' : Pt g) (u : ℕ → matrixSymplecticGroup g ℤ) (h : SrcTgtCoreConditionToRData σ τ τ' u) (N : ℕ) (hN : 0 < N)
+theorem existsCoreCondition (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (h1 : FromBlocksUCondition) (τ τ' : Pt g) (u : ℕ → matrixSymplecticGroup g ℤ) (h : SrcTgtCoreConditionToRData σ τ τ' u) (N : ℕ) (hN : 0 < N)
     (τ₁ : Pt g) (hτ₁ : τ₁ ∈ pNeEval g) : ∃ τ₁' u₁, SrcTgtCoreConditionToRData σ τ₁ τ₁' u₁ ∧ CoreCondition N (u₁ N) (u N) := by
   obtain ⟨M₀, h0, h1⟩ := h1 g
   have hM : 0 < M₀ * N := by positivity

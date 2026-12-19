@@ -30,7 +30,7 @@ theorem cardIffValuationIdentity (hS : NeZeroMeasurableConditionCondition) :
       (st : σ → ℕ → ℝ → ℝ≥0) (m l L q₀ : ℕ) (N Q : σ → ℕ) [∀ α, NeZero (N α)] [∀ α, NeZero (Q α)] (H : ℝ),
       PrimePrimeLogPosTilesData c sc g e st m l L q₀ N Q H →
     ∀ (lo hi : ℝ), (∀ α j μ, st α j μ ≠ 0 → lo ≤ μ ∧ μ ≤ hi) → hi ≤ 19 / 10 * lo → lo ≤ hi →
-    ∀ (CoprimeSupportSupMatrixToEData : ℝ), 2 ≤ CoprimeSupportSupMatrixToEData → ArtinLSeriesCondition_2 e N 1 CoprimeSupportSupMatrixToEData → ∀ Θ : ℝ, (m : ℝ) ≤ Θ → (∀ α, Real.log (Q α) ≤ Θ) →
+    ∀ (CoprimeSupportSupMatrixToEData : ℝ), 2 ≤ CoprimeSupportSupMatrixToEData → SideRatioBound e N 1 CoprimeSupportSupMatrixToEData → ∀ Θ : ℝ, (m : ℝ) ≤ Θ → (∀ α, Real.log (Q α) ≤ Θ) →
       sc.n * Real.log sc.Y ≤ Θ → Real.log H ≤ Θ → Real.log (g.β * sc.T) ≤ Θ →
     ∀ (J : ∀ α, w.AtTopMeasureCondition sc (Q α) (st α)) {k : ℕ} (ν : Fin k → ℤ), Function.Injective ν → 3 ≤ k → (k : ℝ) ≤ sc.T ^ ((1 : ℝ) / 100) →
       (∀ u, (|ν u| : ℝ) ≤ H) → (∀ u, ν u ≠ 0 ∧ ν u ≠ 1) → ∀ (σ' : ℝ≥0), 1 ≤ σ' → (σ' : ℝ) ≤ lo → 4 * hi ≤ k * σ' → ((σ' : ℝ) * sc.G * sc.T) ^ c ≤ sc.ω.Λ →
@@ -122,12 +122,12 @@ theorem cardIffValuationIdentity (hS : NeZeroMeasurableConditionCondition) :
   have hTopEqBy_9 : radius (B₀.top w.A.toGaussianGeometry) ^ 2 ≤ Real.log (Fintype.card (BoxShearEstimates.Box N)) := by
     have h := powLeLog_24 w B₀ Z hB₀ hZImpl id
     rw [htop]; exact h
-  have hCardEqBy_156 : radius (B₀.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) ^ 2 ≤ Fintype.card σ * Θ := by
+  have hCardEqBy_156 : radius (B₀.smulNegCoordinateFiltration w.A.toGaussianGeometry) ^ 2 ≤ Fintype.card σ * Θ := by
     rw [topIdentity_32]; exact hTopEqBy_9.trans hlc
   have hSubmoduleZModIdentity_28 : radius (entropyFiltration w.A.toGaussianGeometry (submoduleZMod_34 e Z)) ^ 2 ≤ Fintype.card σ * Θ :=
     (powLeLog_24 w B₀ Z hB₀ hZImpl (fun b x => b (elimInr_18 e x))).trans hlc
   have hSubmoduleZModIdentity_26 : ∀ v : ℤ, radius (entropyFiltration w.A.toGaussianGeometry (submoduleZMod_36 e v Z)) ^ 2 ≤ Fintype.card σ * Θ := fun v =>
-    (powLeLog_24 w B₀ Z hB₀ hZImpl (fun b π => e.mvPolynomialDvdAeval v b (e.up π))).trans hlc
+    (powLeLog_24 w B₀ Z hB₀ hZImpl (fun b π => e.boxShearEquiv v b (e.up π))).trans hlc
   obtain ⟨R₁, hR₁⟩ := distBound_102 w (hi.toNNReal • entropyFiltration w.A.toGaussianGeometry (submoduleZMod_34 e Z))
   obtain ⟨R₂, hR₂⟩ := distBound_102 w (lo.toNNReal • entropyFiltration w.A.toGaussianGeometry (submoduleZMod_36 e ((0 : ℕ) : ℤ) Z))
   obtain ⟨R₃, hMonoIdentity_6⟩ := distBound_102 w (lo.toNNReal • entropyFiltration w.A.toGaussianGeometry (submoduleZMod_36 e ((1 : ℕ) : ℤ) Z))
@@ -219,7 +219,7 @@ theorem cardIffValuationIdentity (hS : NeZeroMeasurableConditionCondition) :
     have hnfImpl := CardPiLeLogIffExpLeTheory.matrixLePow_26 w (hSupportMonomialData_3.saturatedFiltration.fiber ((s : ℚ), 1))
       ((subInProof_30 e (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) s N).Y Z) (a := k * σ') (by positivity)
     have valuationInProof_86 := A2NegLeTheory.mvPolynomialLePow_8 hstdImpl countablePolynomial (Nat.cast_nonneg _) hKP (hErr_3 s realInProof_43) hnfImpl
-      (mvPolynomialInProof_4 := -rangeIoi_10 e sc.n st + lo * rangeIoi_13 e sc.n st) (by linarith)
+      (argumentInProof_490 := -rangeIoi_10 e sc.n st + lo * rangeIoi_13 e sc.n st) (by linarith)
     have hps : ((s : ℚ), (1 : ℚ)) ≠ 0 := fun h0 => one_ne_zero (congrArg Prod.snd h0)
     have hfeq : radius (hSupportMonomialData_3.saturatedFiltration.fiber ((s : ℚ), 1)) = radius (hSupportMonomialData_3.saturatedFiltration.fiber (0, 1)) := by
       rw [hSupportMonomialData_3.saturatedFiltration.oneMulSqrtSqEq hps, hSupportMonomialData_3.saturatedFiltration.oneMulSqrtSqEq hPowBound_94]
@@ -233,29 +233,29 @@ theorem cardIffValuationIdentity (hS : NeZeroMeasurableConditionCondition) :
     · exact hkeyImpl _ 0 (Or.inr rfl) (Or.inl rfl) (by decide) (Dv 1) (hgvImpl 1) (hzvImpl 1) (hgl 1)
         (by rw [hzlImpl 1]; exact hxd 1)
   have hRangeIoi : ∀ u : Fin k, -((σ' : ℝ) * ((∑ α, rangeIoi_2 sc.n (st α)) + sc.T⁻¹)) -
-      (2 + (σ' : ℝ) / sc.T ^ 2) * radius (B₀.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) ≤ conePairing (D.z u) (B₀.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) := by
+      (2 + (σ' : ℝ) / sc.T ^ 2) * radius (B₀.smulNegCoordinateFiltration w.A.toGaussianGeometry) ≤ conePairing (D.z u) (B₀.smulNegCoordinateFiltration w.A.toGaussianGeometry) := by
     intro u
     have hc3 := (hC mvPolynomialBound le_rfl w sc g (isLtInProof_6 mvPolynomialBound (by omega)) (hPowEqHc_3 mvPolynomialBound (by omega)) e st m l L q₀ N Q H
       (hHcIdentity mvPolynomialBound (by omega)) J (ν u) (realInProof_57 u)).2.2.1 Z hZImpl B₀ hB₀ (hTopEqBy_9.trans hLogEqBy_218)
     rw [pow_one] at hc3
-    have h1 := matrixLeDist_2 (B₀.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) (D.z u)
+    have h1 := matrixLeDist_2 (B₀.smulNegCoordinateFiltration w.A.toGaussianGeometry) (D.z u)
       (σ' • (subInProof_30 e (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (ν u) N).Y Z)
     have h2 := (abs_le.1 h1).1
-    have e1 : conePairing (B₀.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) (D.z u) = conePairing (D.z u) (B₀.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) := matrixIdentity _ _
-    have e2 : conePairing (B₀.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) (σ' • (subInProof_30 e (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (ν u) N).Y Z) =
-        (σ' : ℝ) * conePairing ((subInProof_30 e (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (ν u) N).Y Z) (B₀.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) := by
+    have e1 : conePairing (B₀.smulNegCoordinateFiltration w.A.toGaussianGeometry) (D.z u) = conePairing (D.z u) (B₀.smulNegCoordinateFiltration w.A.toGaussianGeometry) := matrixIdentity _ _
+    have e2 : conePairing (B₀.smulNegCoordinateFiltration w.A.toGaussianGeometry) (σ' • (subInProof_30 e (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (ν u) N).Y Z) =
+        (σ' : ℝ) * conePairing ((subInProof_30 e (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (ν u) N).Y Z) (B₀.smulNegCoordinateFiltration w.A.toGaussianGeometry) := by
       rw [matrixIdentity_2, matrixIdentity]
-    have h3 := mul_le_mul_of_nonneg_left (hDz u) (valueNonneg (B₀.existsCharZeroIsAlgClosed w.A.toGaussianGeometry))
+    have h3 := mul_le_mul_of_nonneg_left (hDz u) (valueNonneg (B₀.smulNegCoordinateFiltration w.A.toGaussianGeometry))
     have h4 := mul_le_mul_of_nonneg_left hc3 (by positivity : (0 : ℝ) ≤ σ')
     linarith
   have hsum : (k : ℝ) * (-((σ' : ℝ) * ((∑ α, rangeIoi_2 sc.n (st α)) + sc.T⁻¹)) -
-      (2 + (σ' : ℝ) / sc.T ^ 2) * radius (B₀.existsCharZeroIsAlgClosed w.A.toGaussianGeometry)) ≤ ∑ u, conePairing (D.z u) (B₀.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) := by
+      (2 + (σ' : ℝ) / sc.T ^ 2) * radius (B₀.smulNegCoordinateFiltration w.A.toGaussianGeometry)) ≤ ∑ u, conePairing (D.z u) (B₀.smulNegCoordinateFiltration w.A.toGaussianGeometry) := by
     calc (k : ℝ) * (-((σ' : ℝ) * ((∑ α, rangeIoi_2 sc.n (st α)) + sc.T⁻¹)) -
-          (2 + (σ' : ℝ) / sc.T ^ 2) * radius (B₀.existsCharZeroIsAlgClosed w.A.toGaussianGeometry)) =
+          (2 + (σ' : ℝ) / sc.T ^ 2) * radius (B₀.smulNegCoordinateFiltration w.A.toGaussianGeometry)) =
         ∑ _u : Fin k, (-((σ' : ℝ) * ((∑ α, rangeIoi_2 sc.n (st α)) + sc.T⁻¹)) -
-          (2 + (σ' : ℝ) / sc.T ^ 2) * radius (B₀.existsCharZeroIsAlgClosed w.A.toGaussianGeometry)) := by
+          (2 + (σ' : ℝ) / sc.T ^ 2) * radius (B₀.smulNegCoordinateFiltration w.A.toGaussianGeometry)) := by
           rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-      _ ≤ ∑ u, conePairing (D.z u) (B₀.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) := Finset.sum_le_sum fun u _ => hRangeIoi u
+      _ ≤ ∑ u, conePairing (D.z u) (B₀.smulNegCoordinateFiltration w.A.toGaussianGeometry) := Finset.sum_le_sum fun u _ => hRangeIoi u
   have hb := A2NegLeTheory.matrixLeMul_9 hstdImpl hLogBound_61 (by linarith) (valueNonneg _) hCardEqBy_156 hsum
   have hny : radius (BinaryForms.roundedTruncation R (hi.toNNReal • entropyFiltration w.A.toGaussianGeometry (submoduleZMod_34 e Z))) ≤
       hi * radius (entropyFiltration w.A.toGaussianGeometry (submoduleZMod_34 e Z)) + 2 := by

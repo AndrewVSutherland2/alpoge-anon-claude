@@ -50,7 +50,7 @@ theorem zMODLtPow (P m₁ f intermediateFieldAlgebraicClosure c j j' : ℕ) (Z :
   have hj2 : (j' : ℤ) < intermediateFieldAlgebraicClosure := by exact_mod_cast hj'
   have hj0 : (0 : ℤ) ≤ j := by positivity
   have hToNatEqToNatOfNonneg : (0 : ℤ) ≤ j' := by positivity
-  have rEqZero : (0 : ℤ) ≤ f := by positivity
+  have argumentInProof_438 : (0 : ℤ) ≤ f := by positivity
   have inlInr : (0 : ℤ) ≤ N := by positivity
   have hDl := neg_abs_le D
   have hValuationEqOne := le_abs_self D

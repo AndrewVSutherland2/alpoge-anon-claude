@@ -66,8 +66,8 @@ theorem divAddModNatAbs {u v : ℤ} {S : ℕ} (hS : 0 < S)
     |u - v| < S := by
   have ha := Nat.div_add_mod u.natAbs S
   have hb := Nat.div_add_mod v.natAbs S
-  have measureInProof_2 := Nat.mod_lt u.natAbs hS
-  have submoduleInProof_8 := Nat.mod_lt v.natAbs hS
+  have argumentInProof_487 := Nat.mod_lt u.natAbs hS
+  have argumentInProof_510 := Nat.mod_lt v.natAbs hS
   rw [hq] at ha
   generalize S * (v.natAbs / S) = t at ha hb
   have hsg : (0 ≤ u ↔ 0 ≤ v) := by simpa using hUBound_5
@@ -245,11 +245,11 @@ theorem rexpBound {ι : Type*} (s : Finset ι) (m m' : ι → ℤ) {S : ℕ} (hS
         gcongr
     _ ≤ _ := by have := rexpBound_3 hb; linarith
 
-theorem uLeMul {U A A' L lam : ℝ} (hL : 0 < L) (hAlgebraMapNeZero : 0 ≤ lam) (hA : lam ≤ A)
+theorem uLeMul {U A A' L lam : ℝ} (hL : 0 < L) (argumentInProof_405 : 0 ≤ lam) (hA : lam ≤ A)
     (hA' : lam ≤ A') (h : U * L ≤ lam) : U ≤ L⁻¹ * √A * √A' := by
   have h1 : √lam ≤ √A := Real.sqrt_le_sqrt hA
   have h2 : √lam ≤ √A' := Real.sqrt_le_sqrt hA'
-  have h3 : √lam * √lam = lam := Real.mul_self_sqrt hAlgebraMapNeZero
+  have h3 : √lam * √lam = lam := Real.mul_self_sqrt argumentInProof_405
   have h4 : U ≤ L⁻¹ * lam := by
     rw [inv_mul_eq_div, le_div_iff₀ hL]; exact h
   calc U ≤ L⁻¹ * lam := h4

@@ -14,7 +14,7 @@ variable {n : ℕ} {K : intermediateFieldInProof_5} [NumberField K] {β : Module
 omit [NumberField K] in
 private theorem originLengthOfFn {g k m : ℕ} {c : SpacePtsConditionCondition g k m} {A : OverSpecGrpData K}
     (h : c.DenMinpolyCondition A) {x : AlgebraicNumbersCarrier}
-    (origin : x.1 = List.ofFn c.origin) (mvPolynomialDistinct : (∀ a ∈ x.1, a ∈ K) ∧ ∀ Q ∈ x.2, ∀ t ∈ Q,
+    (origin : x.1 = List.ofFn c.origin) (argumentInProof_488 : (∀ a ∈ x.1, a ∈ K) ∧ ∀ Q ∈ x.2, ∀ t ∈ Q,
       t.1 ∈ K)
     (formsImpl : ∀ y : Fin m → AlgebraicClosureCarrier, (∀ Q ∈ c.formsImpl, ∑ μ, Q μ * ∏ j, y (μ j) = 0) ↔
       ∀ Q ∈ x.2, (Q.map fun t => t.1 * (t.2.map ((List.ofFn y).getD · 0)).prod).sum = 0) :
@@ -22,7 +22,7 @@ private theorem originLengthOfFn {g k m : ℕ} {c : SpacePtsConditionCondition g
   obtain rfl : x.1.length = m := by rw [origin, List.length_ofFn]
   obtain ⟨ch, p, q⟩ := h
   rw [← List.ofFn_injective ((List.ofFn_get _).trans origin)] at p
-  exact ⟨mvPolynomialDistinct.1, mvPolynomialDistinct.2, ch, p, fun y => (q y).trans (and_congr_right' (formsImpl y))⟩
+  exact ⟨argumentInProof_488.1, argumentInProof_488.2, ch, p, fun y => (q y).trans (and_congr_right' (formsImpl y))⟩
 
 omit [NumberField K] in
 theorem originMapOfFn {g k m j : ℕ} {c : SpacePtsConditionCondition g k m} {o : Fin m → Fin n → ℚ} {F : Fin j →
@@ -32,7 +32,7 @@ theorem originMapOfFn {g k m j : ℕ} {c : SpacePtsConditionCondition g k m} {o 
     (h : c.DenMinpolyCondition A) : XIdentityGetCondition ((explicitConstantsForm_6 o F).subInProof_8 β) A := by
   refine originLengthOfFn h (origin ▸ List.map_ofFn) ⟨List.forall_mem_map.2 fun _ _ => Subtype.mem _,
     List.forall_mem_map.2 fun _ _ => List.forall_mem_map.2 fun _ _ => Subtype.mem _⟩ fun y => ?_
-  simp only [formsImpl, ExplicitConstantsFormImpl.subInProof_8, explicitConstantsForm_6, List.map_ofFn, List.forall_mem_ofFn_iff,
+  simp only [formsImpl, EncodedEquations.subInProof_8, explicitConstantsForm_6, List.map_ofFn, List.forall_mem_ofFn_iff,
     Function.comp_apply, List.sum_ofFn,
     Prod.map_fst, Prod.map_snd, id, List.prod_ofFn]
   exact forall_congr' fun i => Eq.congr_left (Fintype.sum_equiv finFunctionFinEquiv _ _ fun μ => by
@@ -101,7 +101,7 @@ theorem isAdmissibleEncodableEncode_2 {k ν : ℕ} (k₀ : k ≠ 0) (nine : 9 �
     (small.2 _ (.inr (.inr ⟨_, c.formsImpl.get_mem i, μ, rfl⟩)))
   have formsImpl : c.formsImpl = List.ofFn fun i => encodableEncode β ∘ F i :=
     (List.ofFn_get _).symm.trans (congrArg _ (funext fun i => funext fun μ => (e₄ i μ).symm))
-  have statement_eq_proof_type : classesTable φ ζ y c.classes.toFinset v (fun a => ∑ i, o a i • κ i) (fun a μ => ∑ i,
+  have argumentInProof_159 : classesTable φ ζ y c.classes.toFinset v (fun a => ∑ i, o a i • κ i) (fun a μ => ∑ i,
     F a μ i • κ i) = c := by
     have lt {i : Fin 8} : 2 * k * i < 16 * k := by nlinarith [i.2, k₀.bot_lt]
     refine (SpacePtsConditionCondition.mk.injEq ..).mpr ⟨Set.coe_toFinset _, funext₂ fun l a =>
@@ -123,8 +123,8 @@ theorem isAdmissibleEncodableEncode_2 {k ν : ℕ} (k₀ : k ≠ 0) (nine : 9 �
     ⟨⟨finsuppAntidiagIffDegree, mF⟩, s, hs, f, hf, κ, hAlgebraMapIdentity_17, split, ζ, hMeanIdentity, y,
     Fintype.mem_piFinset.2 my, _, v, Fintype.mem_piFinset.2 fun i => Fintype.mem_piFinset.2 (mv i),
     aevalCondition real hκ (ne hκ) (num hκ δ ▸ int) ((iffMapPowMapEqOneIff real.injective).1 null)
-      (statement_eq_proof_type.symm ▸ valid) ?_ ?_⟩,
+      (argumentInProof_159.symm ▸ valid) ?_ ?_⟩,
     rfl⟩, originMapOfFn (funext e₃).symm formsImpl⟩
-  all_goals rwa [statement_eq_proof_type, num hκ]
+  all_goals rwa [argumentInProof_159, num hκ]
 
 end ExplicitAbelianVarieties.AbelianVarietyEnumeration

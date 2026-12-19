@@ -149,7 +149,7 @@ private lemma logHeightIdentity_20 (h2 : v 2 = 1) (h3 : v 3 = 1) (hA : v A = 1)
   have hy0 : y ≠ 0 := fun h => hw0.ne (by rw [← hyw, h, map_zero])
   refine ⟨hbw, hyw, ?_, ?_, hy0⟩
   · rw [map_div₀, map_mul, h2, one_mul, hbw, hyw, div_self hw0.ne']
-  · have memComplSingletonIff : (2 : K) ≠ 0 := fun h => by rw [h, map_zero] at h2; exact zero_ne_one h2
+  · have argumentInProof_436 : (2 : K) ≠ 0 := fun h => by rw [h, map_zero] at h2; exact zero_ne_one h2
     have e : ((3 * x ^ 2 + A) / (2 * y)) ^     2 - 3 * x =
         ((3 * x ^ 2 + A) ^ 2 - 4 * (3 * x)     * y ^ 2) / (2 * y) ^ 2 := by
       field_simp
@@ -175,7 +175,7 @@ private lemma subEqToAffine [DecidableEq K] {x₁ y₁ x₂ y₂ : K}
     have hy0 : y₁ ≠ 0 := fun h => hy (by rw [h, neg_zero])
     have hneg : (weierstrassCurve_6 A B).toAffine.negY x₁ y₁ = -y₁ := by
       simp [Affine.negY, weierstrassCurve_6]
-    have memComplSingletonIff : (2 : K) ≠ 0 := fun h => hy (by linear_combination y₁ * h)
+    have argumentInProof_436 : (2 : K) ≠ 0 := fun h => hy (by linear_combination y₁ * h)
     have hDecIdentity : ℓ = (3 * x₁ ^ 2 + A) / (2 * y₁) := by
       rw [hℓ, Affine.slope_of_Y_ne rfl (by rw [hneg]; exact hy), hneg]
       congr 1
@@ -253,7 +253,7 @@ private lemma depthPosOneIdentity (h2 : v 2 = 1) (h3 : v 3 = 1) (hA : v A = 1)
   · obtain ⟨hb1, hy1, -, -, hLeTransIdentity_50⟩ := logHeightIdentity_20 h2 h3 hA hD hs₁ hlt
     obtain ⟨-, hy2, -, -, polynomialIff_12⟩ := logHeightIdentity_20 h2 h3 hA hD hs₂ (hw ▸ hlt)
     rw [hw] at hy2
-    have memComplSingletonIff : (2 : K) ≠ 0 := fun h => by rw [h, map_zero] at h2; exact zero_ne_one h2
+    have argumentInProof_436 : (2 : K) ≠ 0 := fun h => by rw [h, map_zero] at h2; exact zero_ne_one h2
     have finsuppSingle_53 : ∀ {a b : K}, v a ≤ w → v b < 1 → v (a * b) < w := fun {a b} ha hb => by
       rw [map_mul]
       calc v a * v b ≤ w * v b := mul_le_mul_of_nonneg_right ha zero_le

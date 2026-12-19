@@ -128,7 +128,7 @@ theorem mk (g : GeneralPositionImpl ξ) {N b : ℕ} (b0Impl : 0 < b) (W : Fin N 
   have ez : ∀ a i, Λ a (m.z i) = T'.ev ξ (W a i) := fun a i => by rw [ev a 1 _ (m.z1Impl i), (h a i).2, pow_one]; rfl
   have id : ∀ a j f, T.matrixInProof_16 j f → ∀ u i, T'.ev ξ (L.lam u (m.z i) ^ j) * Λ a f = T'.ev ξ (W a i ^ j * L.lam u f) := fun a j f d u i => by
     rw [ev a j f d, map_mul, map_pow, map_pow, sigmaInProof, (h a i).2, (L.ev.2 u j f d).2]; ring
-  have finsuppStrictBound : ∀ y j, T'.ev y (L.lam (α y) (m.z (ι y)) ^ j) ≠ 0 := fun y j => by rw [map_pow, sigmaInProof]; exact pow_ne_zero _ (mul_ne_zero (a0 y) (n0 y))
+  have argumentInProof_399 : ∀ y j, T'.ev y (L.lam (α y) (m.z (ι y)) ^ j) ≠ 0 := fun y j => by rw [map_pow, sigmaInProof]; exact pow_ne_zero _ (mul_ne_zero (a0 y) (n0 y))
   let ψ := (AlgEquiv.ofInjective (T'.ev ξ) g).symm
   have hValueEqZero_31 : ∀ u, T'.ev ξ (ψ u) = u := fun u => congrArg Subtype.val (ψ.symm_apply_apply u)
   have r : ∀ a f, Λ a f ∈ (T'.ev ξ).range := fun a f => by
@@ -139,19 +139,19 @@ theorem mk (g : GeneralPositionImpl ξ) {N b : ℕ} (b0Impl : 0 < b) (W : Fin N 
     refine map_sum (Λ a) _ _ ▸ sum_mem fun j _ => ?_
     obtain ⟨P, p, q⟩ := (m.isIntegralInProof_2 (f j)).map_of_comp_eq (ψ.toAlgHom.toRingHom.comp
       (((Λ a).toRingHom.comp (m.A ⊤ ⊤).subtype).codRestrict (T'.ev ξ).range fun f => u f f.2)) (Λ a).toRingHom (RingHom.ext fun f => hValueEqZero_31 ⟨_, u f f.2⟩)
-    obtain ⟨v, z⟩ := KerIsOfFinAddOrderRangeKerData.algebraMapFractionRingDvd (.id _) p (fun z => finsuppStrictBound ξ j ((congrArg _ z).trans (map_zero _))) (g ((eval₂_at_apply (T'.ev ξ).toRingHom _).symm.trans
+    obtain ⟨v, z⟩ := KerIsOfFinAddOrderRangeKerData.algebraMapFractionRingDvd (.id _) p (fun z => argumentInProof_399 ξ j ((congrArg _ z).trans (map_zero _))) (g ((eval₂_at_apply (T'.ev ξ).toRingHom _).symm.trans
       ((eval₂_congr rfl (id a j _ (d j) _ _).symm rfl).trans ((scaleRoots_eval₂_mul _ _ _).trans ((mul_eq_zero_of_right _ q).trans (map_zero _).symm)))))
-    exact ⟨v, mul_left_cancel₀ (finsuppStrictBound ξ j) ((map_mul _ _ _).symm.trans ((congrArg _ z).symm.trans (id a j _ (d j) _ _).symm))⟩
+    exact ⟨v, mul_left_cancel₀ (argumentInProof_399 ξ j) ((map_mul _ _ _).symm.trans ((congrArg _ z).symm.trans (id a j _ (d j) _ _).symm))⟩
   obtain ⟨l, el⟩ : ∃ l : Fin N → T.R →ₐ[AlgebraicNumbersImpl] T'.R, ∀ a f, T'.ev ξ (l a f) = Λ a f :=
     ⟨fun a => ψ.toAlgHom.comp ((Λ a).codRestrict _ (r a)), fun a f => hValueEqZero_31 _⟩
   replace id := fun a j f d u i x => (map_mul _ _ _).symm.trans (congrArg (T'.ev x) (g ((map_mul _ _ _).trans ((congrArg _ (el a f)).trans (id a j f d u i)))))
   have eyImpl : ∀ a j f, T.matrixInProof_16 j f → ∀ y, T'.ev y (l a f) = (T'.ev y (W a (ι y)) / inlEqPow m (L.l y) (ι y)) ^ j * T.ev (L.l y) f := fun a j f d y =>
-    mul_left_cancel₀ (finsuppStrictBound y j) (by
+    mul_left_cancel₀ (argumentInProof_399 y j) (by
       rw [id a j f d, map_mul, map_pow, map_pow, sigmaInProof, (L.ev.2 _ j f d).2, ← mul_assoc, ← mul_assoc, ← mul_pow, ← mul_pow, mul_assoc (L.s _ _),
         mul_div_cancel₀ (b := inlEqPow m (L.l y) (ι y)) _ (n0 y), mul_comm (L.s _ _)])
   have mvPolynomialInProof_15 := fun a i => g ((el a _).trans (ez a i))
   refine ⟨⟨L.l, N, l, _, b, ⟨b0Impl, fun a j f d => ⟨matrixInProof_761 g fun t => mul_left_cancel₀ ((aevalEqDiagonal (diagonalIdentity (derivMemW m L _ _) j) t ξ).trans_ne
-    (mul_ne_zero (pow_ne_zero _ t.ne_zero) (finsuppStrictBound ξ j))) ?_, eyImpl a j f d⟩⟩, fun y => (c y).imp fun a ⟨i, n⟩ z => n ?_⟩, rfl, rfl, rfl, fun a i => ⟨a, (mvPolynomialInProof_15 a i).symm⟩⟩
+    (mul_ne_zero (pow_ne_zero _ t.ne_zero) (argumentInProof_399 ξ j))) ?_, eyImpl a j f d⟩⟩, fun y => (c y).imp fun a ⟨i, n⟩ z => n ?_⟩, rfl, rfl, rfl, fun a i => ⟨a, (mvPolynomialInProof_15 a i).symm⟩⟩
   · rw [id a j f d, aevalEqDiagonal (totalDegreeLeC (diagonalIdentity (h a _).1 j) (L.ev.2 _ j f d).1), aevalEqDiagonal (diagonalIdentity (derivMemW m L _ _) j), mul_mul_mul_comm, id a j f d, add_comm, pow_add]
   · rw [← mvPolynomialInProof_15, eyImpl a 1 _ (m.z1Impl i), z, pow_one, zero_mul]
 end PureShimuraBounds.M.AndMaxSizeTheory

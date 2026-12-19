@@ -89,9 +89,9 @@ theorem matrixEqOne_22 (n : ℕ) : matrixInProof_210 (1 : Matrix (Fin 3) (Fin 3)
   rw [matrixIdentity_376, matrixInProof_305, this, mvPolynomialIdentity_25, MvPolynomial.coeff_monomial, Matrix.one_apply]
   exact if_congr ((Equiv.injective _).eq_iff.trans (Subtype.ext_iff.symm.trans eq_comm)) rfl rfl
 
-theorem comapSubmoduleEqBot_10 {g : Matrix (Fin 3) (Fin 3) K} (hg : g.det ≠ 0) (n : ℕ) :
+theorem comapEqBot_10 {g : Matrix (Fin 3) (Fin 3) K} (hg : g.det ≠ 0) (n : ℕ) :
     comap (matrixInProof_210 g n) (⊥ : M.Sub (ProjectiveVarietiesCondition n)) = ⊥ :=
-  comapSubmoduleEqBot (s := matrixInProof_210 g⁻¹ n) (by rw [← mulIdentity_107, Matrix.mul_nonsing_inv g hg.isUnit, matrixEqOne_22])
+  comapEqBot (s := matrixInProof_210 g⁻¹ n) (by rw [← mulIdentity_107, Matrix.mul_nonsing_inv g hg.isUnit, matrixEqOne_22])
 
 theorem sumEqRange_4 (f : ℕ → ℝ) (n : ℕ) :
     ∑ m : ProjectiveVarietiesCondition n, f (m.1 0) = ∑ d ∈ Finset.range (n + 1), ∑ j ∈ Finset.range (d + 1), f j := by
@@ -130,7 +130,7 @@ theorem subEqAdd_2 {g : Matrix (Fin 3) (Fin 3) K} (hg : g.det ≠ 0) {z : M.F} {
     rank (⊤ : M.Sub (ProjectiveVarietiesCondition n)) - rank (subInProof_63 g z R n) = (n + 1) * onePoint_11 z R - onePoint_10 z R := by
   have h := rangeEqMul hz hn
   rw [← sumEqRange_4 fun j => M.mass - rank (z.step (R - j)), Finset.sum_sub_distrib] at h
-  rw [subInProof_63, ComapEqTruncTheory.subInfBotEq (comapSubmoduleEqBot_10 hg n), sumIdentity_7, rank_top_eq_card_mul_mass]
+  rw [subInProof_63, ComapEqTruncTheory.subInfBotEq (comapEqBot_10 hg n), sumIdentity_7, rank_top_eq_card_mul_mass]
   simpa using h
 
 end SubVecMulTheory

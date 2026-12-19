@@ -84,10 +84,10 @@ theorem addEqUnion (a : ∀ U, HermiteCondition W U → x ∈ U ∨ y ∈ U) : i
 theorem signIdentity (hf : Transcendental K f) (e : x + y = f) (a : ∀ U, HermiteCondition W U → x ∈ U ∨ y ∈ U) (hU : HermiteCondition W U)
     (hx : x ∈ U) (hy : y ∉ U) {U' : ValuationSubring L} (hU' : HermiteCondition W U') (c : detLog W f U = detLog W f U') : y ∉ U' := by
   have pairIdentity : f ≠ 0 := fun z => hf (z ▸ isAlgebraic_zero)
-  have existsNumberFieldFinrank : f ∉ U := fun m => hy (by simpa [← e] using sub_mem m hx)
-  have i : f⁻¹ ∈ detLog W f U := detLogMembership_4 ((U.mem_or_inv_mem f).resolve_left existsNumberFieldFinrank)
+  have argumentInProof_468 : f ∉ U := fun m => hy (by simpa [← e] using sub_mem m hx)
+  have i : f⁻¹ ∈ detLog W f U := detLogMembership_4 ((U.mem_or_inv_mem f).resolve_left argumentInProof_468)
   have dom := (h.contractInProof K L W hW f hf U hU).2.2.2.2.2.2.2.1
-  have l : U.valuation f⁻¹ < 1 := valuationIff_108.2 (.inr existsNumberFieldFinrank)
+  have l : U.valuation f⁻¹ < 1 := valuationIff_108.2 (.inr argumentInProof_468)
   have q : x * f⁻¹ = 1 - y * f⁻¹ := by rw [eq_sub_iff_add_eq, ← add_mul, e, mul_inv_cancel₀ pairIdentity]
   have m : x * f⁻¹ ∈ detLog W f U := cellLeExp h hW hf hU fun U' hU' c => by
     have := ((dom U' hU').1 c _ i).1

@@ -13,21 +13,21 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.CardEqZeroIffEnvTheory
+namespace ArtinLSeries.ProductFamilyEstimates.CardEqZeroIffEnvTheory
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.CutOutInWeightImpl
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.ProductFamilyEstimates
 
 def NeZeroCondition_6 : Prop :=
   ∃ c : ℕ, ∃ C : ℝ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {h η β : ℝ} {r : ℕ} {Φ : Type} [Fintype Φ] [DecidableEq Φ] {k₀ : ℤ}
     {Θ z lo U envInProof US zc : ℝ} {FixMemMvPolynomialSymplecticGroup Q Q₂ : ℕ} [NeZero FixMemMvPolynomialSymplecticGroup] [NeZero Q] [NeZero Q₂] {R₀ : ℕ},
     PowBoundAddBoundLamSqLeData h η β r k₀ → ParWidthFactorialBoundTestData c Θ w sc h η β r Φ k₀ z lo U envInProof US zc 0 0 0 0 0 →
-    4 ^ artinLSeriesCutOutInWeight β r * (artinLSeriesCutOutInWeight β r + 1) * sc.T ^ 10 * Q ≤ FixMemMvPolynomialSymplecticGroup → h * sc.T ^ 2 * Q₂ ≤ Q → envInProof ≤ Real.log FixMemMvPolynomialSymplecticGroup →
+    4 ^ stepCount β r * (stepCount β r + 1) * sc.T ^ 10 * Q ≤ FixMemMvPolynomialSymplecticGroup → h * sc.T ^ 2 * Q₂ ≤ Q → envInProof ≤ Real.log FixMemMvPolynomialSymplecticGroup →
     Real.log FixMemMvPolynomialSymplecticGroup ≤ US → 2 * Real.log FixMemMvPolynomialSymplecticGroup ≤ sc.T ^ (1 / 1000 : ℝ) → zc ≤ Real.log Q₂ → envInProof ≤ Real.log Q₂ → Real.log Q₂ ≤ US →
     10 * sc.Y ^ sc.n * sc.T ^ 2 ≤ sc.τ * Q₂ →
-    artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r * sc.G ^ 2 + 2 ≤ R₀ → (R₀ : ℝ) ≤ sc.G ^ 4 →
+    centerScale h * interpDenominator β r * sc.G ^ 2 + 2 ≤ R₀ → (R₀ : ℝ) ≤ sc.G ^ 4 →
     ∀ J : ∀ x : SubringOrderExponentTestData Φ β r, w.AtTopMeasureCondition sc FixMemMvPolynomialSymplecticGroup ((matrixInProof_93 (β := β) h η k₀ x).of_applyInProof h η),
     ∀ J₂ : ∀ x : SubringOrderExponentTestData Φ β r, w.AtTopMeasureCondition sc Q₂ ((matrixInProof_145 (β := β) h η k₀ x).of_applyInProof h η),
-      Le zMod_2 (famBox_3 h Q R₀ (FamImpl.productSubmodules fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl)) (FamImpl.productSubmodules fun x => (J₂ x).toNeZeroSubmoduleZModDigitsData.toFamImpl)
+      Le zMod_2 (famBox_3 h Q R₀ (FamImpl.pi fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl)) (FamImpl.pi fun x => (J₂ x).toNeZeroSubmoduleZModDigitsData.toFamImpl)
         ((C * ResidueFamilyEstimates.oneInProof sc 6 + C * η * Real.sqrt (r * Θ)) * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r)))
 
 theorem logBoundMax : NeZeroCondition_6 := by
@@ -62,47 +62,47 @@ theorem logBoundMax : NeZeroCondition_6 := by
   have hL := fun α => hAnalyticAtEqFunProp hN ofComplexInProof_7 hS hQ hzcImpl sqrtInProof_28 sqrtInProof_27 hY labOfApply J₂ α
   have hc := FamilyOperations.actGt_3 (FamilyOperations.actGt (FamilyOperations.actGt_2 hL)
     (FamilyOperations.uniqueApplySymmApply (matrixInProof_102.boxInProof_5 β r Φ Q₂))) (matrixInProof_102.boxInProof_5 β r Φ Q)
-  have hc' : Le zMod_2 (FamilyOperations.comapSubmodule (matrixInProof_102.boxInProof_5 β r Φ Q) (FamilyOperations.uniqueApplySymmApply (matrixInProof_102.boxInProof_5 β r Φ Q))
-      (FamImpl.productSubmodules fun α => matrixInProof_102.detEqFromCols h η β r k₀ Q labOfApply α))
-      (FamilyOperations.comapSubmodule (matrixInProof_102.boxInProof_5 β r Φ Q₂) (FamilyOperations.uniqueApplySymmApply (matrixInProof_102.boxInProof_5 β r Φ Q₂))
-        (FamImpl.productSubmodules fun α => FamImpl.productSubmodules fun b : Unit × Fin (artinLSeriesCutOutInWeight β r + 1) => (J₂ (α, b.2)).toNeZeroSubmoduleZModDigitsData.toFamImpl)) _ := hc
-  have hn1 : CondSuccCondition (FamilyOperations.comapSubmodule (matrixInProof_102.boxInProof_5 β r Φ Q) (FamilyOperations.uniqueApplySymmApply (matrixInProof_102.boxInProof_5 β r Φ Q))
-      (FamImpl.productSubmodules fun α => matrixInProof_102.detEqFromCols h η β r k₀ Q labOfApply α))
-      (famBox_3 h Q R₀ (FamImpl.productSubmodules fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl)) (ResidueFamilyEstimates.oneInProof sc 6) := fun X hX => by
+  have hc' : Le zMod_2 (FamilyOperations.comap (matrixInProof_102.boxInProof_5 β r Φ Q) (FamilyOperations.uniqueApplySymmApply (matrixInProof_102.boxInProof_5 β r Φ Q))
+      (FamImpl.pi fun α => matrixInProof_102.detEqFromCols h η β r k₀ Q labOfApply α))
+      (FamilyOperations.comap (matrixInProof_102.boxInProof_5 β r Φ Q₂) (FamilyOperations.uniqueApplySymmApply (matrixInProof_102.boxInProof_5 β r Φ Q₂))
+        (FamImpl.pi fun α => FamImpl.pi fun b : Unit × Fin (stepCount β r + 1) => (J₂ (α, b.2)).toNeZeroSubmoduleZModDigitsData.toFamImpl)) _ := hc
+  have hn1 : CondSuccCondition (FamilyOperations.comap (matrixInProof_102.boxInProof_5 β r Φ Q) (FamilyOperations.uniqueApplySymmApply (matrixInProof_102.boxInProof_5 β r Φ Q))
+      (FamImpl.pi fun α => matrixInProof_102.detEqFromCols h η β r k₀ Q labOfApply α))
+      (famBox_3 h Q R₀ (FamImpl.pi fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl)) (ResidueFamilyEstimates.oneInProof sc 6) := fun X hX => by
     rw [dist_comm]; exact hB X hX
-  have hn2 : CondSuccCondition (FamilyOperations.comapSubmodule (matrixInProof_102.boxInProof_5 β r Φ Q₂) (FamilyOperations.uniqueApplySymmApply (matrixInProof_102.boxInProof_5 β r Φ Q₂))
-      (FamImpl.productSubmodules fun α => FamImpl.productSubmodules fun b : Unit × Fin (artinLSeriesCutOutInWeight β r + 1) => (J₂ (α, b.2)).toNeZeroSubmoduleZModDigitsData.toFamImpl))
-      (FamImpl.productSubmodules fun x => (J₂ x).toNeZeroSubmoduleZModDigitsData.toFamImpl) 0 := fun X hX => by
+  have hn2 : CondSuccCondition (FamilyOperations.comap (matrixInProof_102.boxInProof_5 β r Φ Q₂) (FamilyOperations.uniqueApplySymmApply (matrixInProof_102.boxInProof_5 β r Φ Q₂))
+      (FamImpl.pi fun α => FamImpl.pi fun b : Unit × Fin (stepCount β r + 1) => (J₂ (α, b.2)).toNeZeroSubmoduleZModDigitsData.toFamImpl))
+      (FamImpl.pi fun x => (J₂ x).toNeZeroSubmoduleZModDigitsData.toFamImpl) 0 := fun X hX => by
     rw [dist_comm]
-    exact FullImpl.FoldrToListTheory.famGt_3 (q := fun _ : SubringOrderExponentTestData Φ β r => Q₂) (fun x => (J₂ x).toNeZeroSubmoduleZModDigitsData.toFamImpl) X hX
+    exact CoreApproximation.FoldrToListTheory.famGt_3 (q := fun _ : SubringOrderExponentTestData Φ β r => Q₂) (fun x => (J₂ x).toNeZeroSubmoduleZModDigitsData.toFamImpl) X hX
   have hfin := FamilyOperations.actInProof_2 (FamilyOperations.actInProof_3 hc' hn1) hn2
   refine FamilyOperations.actInProof hfin ?_
-  set sqrtInProof_74 : ℝ := C₅ * ResidueFamilyEstimates.oneInProof sc 6 + C₅ * η * Real.sqrt (r * Θ * (artinLSeriesCutOutInWeight β r + 1)) with sqrtInProof_50
+  set sqrtInProof_74 : ℝ := C₅ * ResidueFamilyEstimates.oneInProof sc 6 + C₅ * η * Real.sqrt (r * Θ * (stepCount β r + 1)) with sqrtInProof_50
   set N : ℕ := Fintype.card (Φ × Fin (r + 1)) with hN'
-  have hMN : (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) = (N : ℝ) * ((artinLSeriesCutOutInWeight β r : ℝ) + 1) := by
+  have hMN : (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) = (N : ℝ) * ((stepCount β r : ℝ) + 1) := by
     simp only [hN', Fintype.card_prod, Fintype.card_fin, Nat.cast_mul, Nat.cast_add, Nat.cast_one]
   have hsum : Real.sqrt (∑ _α : Φ × Fin (r + 1), sqrtInProof_74 ^ 2) = Real.sqrt N * |sqrtInProof_74| := by
     rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, Real.sqrt_mul (Nat.cast_nonneg _), Real.sqrt_sq_eq_abs]
   rw [hsum]
-  have hu1 : (1 : ℝ) ≤ Real.sqrt ((artinLSeriesCutOutInWeight β r : ℝ) + 1) :=
-    Real.sqrt_one.symm.le.trans (Real.sqrt_le_sqrt (by linarith [Nat.cast_nonneg (α := ℝ) (artinLSeriesCutOutInWeight β r)]))
-  have hsq : Real.sqrt (r * Θ * (artinLSeriesCutOutInWeight β r + 1)) = Real.sqrt (r * Θ) * Real.sqrt ((artinLSeriesCutOutInWeight β r : ℝ) + 1) :=
+  have hu1 : (1 : ℝ) ≤ Real.sqrt ((stepCount β r : ℝ) + 1) :=
+    Real.sqrt_one.symm.le.trans (Real.sqrt_le_sqrt (by linarith [Nat.cast_nonneg (α := ℝ) (stepCount β r)]))
+  have hsq : Real.sqrt (r * Θ * (stepCount β r + 1)) = Real.sqrt (r * Θ) * Real.sqrt ((stepCount β r : ℝ) + 1) :=
     Real.sqrt_mul realInProof_61 _
-  have hOneLeSM : Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r)) = Real.sqrt N * Real.sqrt ((artinLSeriesCutOutInWeight β r : ℝ) + 1) := by
+  have hOneLeSM : Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r)) = Real.sqrt N * Real.sqrt ((stepCount β r : ℝ) + 1) := by
     rw [hMN, Real.sqrt_mul (Nat.cast_nonneg _)]
   have hn0Impl : 0 ≤ Real.sqrt N := Real.sqrt_nonneg _
   have hNM : Real.sqrt N ≤ Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r)) := by
     rw [hOneLeSM]; exact le_mul_of_one_le_right hn0Impl hu1
   have ha0 : 0 ≤ Real.sqrt ((r : ℝ) * Θ) := Real.sqrt_nonneg _
-  have habs : |sqrtInProof_74| ≤ |C₅| * ResidueFamilyEstimates.oneInProof sc 6 + |C₅| * (η * (Real.sqrt (r * Θ) * Real.sqrt ((artinLSeriesCutOutInWeight β r : ℝ) + 1))) := by
-    have hpos : 0 ≤ ResidueFamilyEstimates.oneInProof sc 6 + η * (Real.sqrt (r * Θ) * Real.sqrt ((artinLSeriesCutOutInWeight β r : ℝ) + 1)) := by positivity
-    have : sqrtInProof_74 = C₅ * (ResidueFamilyEstimates.oneInProof sc 6 + η * (Real.sqrt (r * Θ) * Real.sqrt ((artinLSeriesCutOutInWeight β r : ℝ) + 1))) := by
+  have habs : |sqrtInProof_74| ≤ |C₅| * ResidueFamilyEstimates.oneInProof sc 6 + |C₅| * (η * (Real.sqrt (r * Θ) * Real.sqrt ((stepCount β r : ℝ) + 1))) := by
+    have hpos : 0 ≤ ResidueFamilyEstimates.oneInProof sc 6 + η * (Real.sqrt (r * Θ) * Real.sqrt ((stepCount β r : ℝ) + 1)) := by positivity
+    have : sqrtInProof_74 = C₅ * (ResidueFamilyEstimates.oneInProof sc 6 + η * (Real.sqrt (r * Θ) * Real.sqrt ((stepCount β r : ℝ) + 1))) := by
       rw [sqrtInProof_50, hsq]; ring
     rw [this, abs_mul, abs_of_nonneg hpos, mul_add]
   have f1 := mul_le_mul_of_nonneg_left habs hn0Impl
   have f2 : Real.sqrt N * (|C₅| * ResidueFamilyEstimates.oneInProof sc 6) ≤ Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r)) * (|C₅| * ResidueFamilyEstimates.oneInProof sc 6) :=
     mul_le_mul_of_nonneg_right hNM (mul_nonneg (abs_nonneg _) hValueNonneg_40)
-  have f3Impl : Real.sqrt N * (|C₅| * (η * (Real.sqrt (r * Θ) * Real.sqrt ((artinLSeriesCutOutInWeight β r : ℝ) + 1)))) =
+  have f3Impl : Real.sqrt N * (|C₅| * (η * (Real.sqrt (r * Θ) * Real.sqrt ((stepCount β r : ℝ) + 1)))) =
       |C₅| * η * Real.sqrt (r * Θ) * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r)) := by
     rw [hOneLeSM]; ring
   have f4 : ResidueFamilyEstimates.oneInProof sc 6 ≤ ResidueFamilyEstimates.oneInProof sc 6 * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r)) := le_mul_of_one_le_right hValueNonneg_40 hM1
@@ -110,4 +110,4 @@ theorem logBoundMax : NeZeroCondition_6 := by
   have pairIdentity_2 : 0 ≤ ResidueFamilyEstimates.oneInProof sc 6 * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r)) := by positivity
   nlinarith [f1, f2, f3Impl, f4, f5, pairIdentity_2, abs_nonneg C₅]
 
-end ArtinLSeries.CutOutInWeightImpl.CardEqZeroIffEnvTheory
+end ArtinLSeries.ProductFamilyEstimates.CardEqZeroIffEnvTheory

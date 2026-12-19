@@ -33,7 +33,7 @@ theorem existsNumberFieldFinrank_6 : ∃ Φ, MvPolynomialValuationCondition Φ �
   refine h.trans ?_
   exact_mod_cast Nat.mul_le_mul_left n d
 
-theorem TotalDegreeCondition.heightImpl {F : Type} [Field F] [NumberField F] {n : ℕ} {x : F} (h : TotalDegreeCondition n x) :
+theorem TotalDegreeCondition.mulHeight1_le {F : Type} [Field F] [NumberField F] {n : ℕ} {x : F} (h : TotalDegreeCondition n x) :
     mulHeight₁ x ≤ (n + 1) ^ (3 * finrank ℚ F) := by
   obtain ⟨P, a, -, c, d⟩ := h
   obtain ⟨m, h1, h2, h3, h4⟩ := FinprodEqOneOfForallEqOneSqrtLeIffTheory.dNeIsIntegral a c d
@@ -43,7 +43,7 @@ theorem TotalDegreeCondition.heightImpl {F : Type} [Field F] [NumberField F] {n 
 theorem TotalDegreeCondition.ht {F : Type} [Field F] [NumberField F] {n : ℕ} {x : F} (h : TotalDegreeCondition n x) :
     logHeight₁ x / finrank ℚ F ≤ 3 * n := by
   rw [div_le_iff₀ (by exact_mod_cast finrank_pos), logHeight₁_eq_log_mulHeight₁]
-  refine (Real.log_le_log (mulHeight₁_pos x) h.heightImpl).trans ?_
+  refine (Real.log_le_log (mulHeight₁_pos x) h.mulHeight1_le).trans ?_
   rw [Real.log_pow]
   have := Real.log_le_sub_one_of_pos (x := n + 1) (by positivity)
   have : (0 : ℝ) ≤ finrank ℚ F := by positivity
@@ -55,7 +55,7 @@ theorem mulHeightLeLogHeight : ∃ Φ, MvPolynomialValuationCondition Φ ∧ ∀
   obtain ⟨Φ, a, b⟩ := existsRecMonotone (Φ := fun n => (n + 1) ^ (3 * n)) (by fun_prop)
   refine ⟨Φ, a, fun F _ _ n x d h => ?_⟩
   have k : mulHeight₁ x ≤ Φ n := by
-    refine h.heightImpl.trans ?_
+    refine h.mulHeight1_le.trans ?_
     exact_mod_cast (Nat.pow_le_pow_right n.succ_pos (Nat.mul_le_mul_left 3 d)).trans (b n n le_rfl)
   refine ⟨k, le_trans ?_ k⟩
   rw [logHeight₁_eq_log_mulHeight₁]

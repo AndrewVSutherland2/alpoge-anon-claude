@@ -5,9 +5,9 @@ noncomputable section
 open scoped LaurentSeries
 open IsLocalRing Module
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms.AddValLeIffDvdHUcardTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.AddValLeIffDvdHUcardTheory
 
-open Arithmetic.MilnorWood.GenusImpl Arithmetic.MilnorWood.GenusImpl.NormalForms.OrderTopAddLeMulSingleEqZeroTheory
+open Arithmetic.MilnorWood.PointedCurveNormalForms Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.OrderTopAddLeMulSingleEqZeroTheory
 
 variable {O K : Type} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [Field K] [Algebra O K]
   [IsFractionRing O K]
@@ -224,4 +224,4 @@ theorem cardIdentity_125 {g : ℕ} (C : MvPolynomialPolynomialConstBallData K g)
     obtain ⟨j, -, rfl⟩ := Finset.mem_image.1 (Finset.mem_coe.1 hz')
     rw [hwo h]
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms.AddValLeIffDvdHUcardTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.AddValLeIffDvdHUcardTheory

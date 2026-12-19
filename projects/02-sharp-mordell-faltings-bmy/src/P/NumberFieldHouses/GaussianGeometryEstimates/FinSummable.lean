@@ -13,7 +13,7 @@ theorem matrixEqRel_3 (A : SubmoduleMaskElimMaskData) (ℓ : Nat.Primes) (S S' :
   have cast : intMatrixCast A.F (Matrix.fromCols (1 : Matrix Unit Unit ℤ) (1 : Matrix Unit Unit ℤ)) =
       Matrix.fromCols (1 : Matrix Unit Unit A.F) (1 : Matrix Unit Unit A.F) := by
     ext k (i | i) <;> simp
-  rw [NumberFieldPrimesPlaceDegData.relGrpOver, cast, A.B.subInProof_17, SubmoduleSystem.Sub.directSumSubmodulesIdentity, SubmoduleSystem.Sub.directSumSubmodulesIdentity, SubmoduleSystem.Sub.matrixEqS,
+  rw [NumberFieldPrimesPlaceDegData.relGrpOver, cast, A.B.subInProof_17, SubmoduleSystem.Sub.directSumIdentity, SubmoduleSystem.Sub.directSumIdentity, SubmoduleSystem.Sub.matrixEqS,
     SubmoduleSystem.Sub.matrixEqS, SubmoduleSystem.Sub.matrixEqS, SubmoduleSystem.Sub.matrixEqS]
 
 theorem logEqENNReal (A : SubmoduleMaskElimMaskData) (ℓ : Nat.Primes) (S S' : A.M.Sub Unit) :

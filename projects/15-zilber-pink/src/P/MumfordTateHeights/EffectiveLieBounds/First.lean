@@ -15,7 +15,7 @@ theorem mulMembershipIdentity_7 (prodEqMul : CharZeroSymplecticGroupCondition) (
     mulMembership 1 b s * submatrixIdentity_2 g r * (mulMembership 1 b s)⁻¹ = analyticAtIdentity 1 0 b ((2 : ℚ) • s) := by
   rw [submatrixIdentity_2, mulMembershipEqAdd_2 prodEqMul (one_mem _) b hs]
   simp only [Matrix.mul_zero, zero_add, one_smul, valueEqZero_73, mul_one]
-theorem injectivePolynomial (l2Impl : TendstoFilterCondition) (m1 : SubringSubalgebraCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) (b : subringInProof_9 g r ℚ) {s : subalgebraInProof_3 r ℚ}
+theorem injectivePolynomial (l2Impl : TendstoFilterCondition) (m1 : SubringSubalgebraCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) (b : subringInProof_9 g r ℚ) {s : subalgebraInProof_3 r ℚ}
     (hs : s.IsSymm) : rankLeMinpoly (castToBlocks (mulMembership 1 b s) T) = rankLeMinpoly T ∧ morGt (castToBlocks (mulMembership 1 b s) T) = morGt T + matrixInProof_4 b ∧
       ssImpl (castToBlocks (mulMembership 1 b s) T) = ssImpl T + matrixInProof_12 (matrixInProof_4 s + (2 : ℝ)⁻¹ • bkImpl (matrixInProof_4 b) (morGt T)) := by
   obtain ⟨a1, a2, -⟩ := (maxLeMaxRightMap g r).1 T hT
@@ -27,7 +27,7 @@ theorem injectivePolynomial (l2Impl : TendstoFilterCondition) (m1 : SubringSubal
   rw [a3]
   exact ⟨a4Impl.1, a4Impl.2.1, a4Impl.2.2.1⟩
 theorem mulMembership_29 (prodEqMul : CharZeroSymplecticGroupCondition) (modelInProof_3 : SubDerivationCondition) {𝔨 𝔩 : Lie (g + r)} {b : subringInProof_9 g r ℚ} {s : subalgebraInProof_3 r ℚ} (hs : s.IsSymm)
-    (c : numberFieldHeight (mulMembership 1 b s) 𝔨 𝔩) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) :
+    (c : numberFieldHeight (mulMembership 1 b s) 𝔨 𝔩) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) :
     (SubSubmoduleCondition 𝔩 T → SubSubmoduleCondition 𝔨 (castToBlocks (mulMembership 1 (-b) (-s)) T)) ∧ (IntegralIdentityLogCondition 𝔩 T → IntegralIdentityLogCondition 𝔨 (castToBlocks (mulMembership 1 (-b) (-s)) T)) :=
   have h := ((modelInProof_3 g r _ (mulMembership_2 prodEqMul (one_mem _) (-b) hs.neg)).2.2.2 𝔩 𝔨
     (mulMembershipIdentity_8 prodEqMul b s ▸ derivationInProof_5 (isUnitDet_6 (mulMembership_2 prodEqMul (one_mem _) b hs)) c)).2.2 T hT
@@ -96,7 +96,7 @@ theorem existsBaseVarDerivation {𝔩 : Lie (g + r)} {N : ℕ} (l2Impl : Tendsto
   rintro A ⟨a1, B, a2, a3⟩
   exact Submodule.subset_span ⟨(c _).1 a1, B, a2, a3.trans (congrArg _ (mulEqOne_9 γ).symm)⟩
 
-theorem mvPolynomialIdentity_20 (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (addBound_3 : LieSubmoduleCondition) (s1 : matrixInProof_59) (s3Impl : NumberFieldIndepConditionCondition) (s4Impl : mvPolynomialInProof_18) (cardGt : NumberFieldFinrankCondition_7) (m1 : SubringSubalgebraCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition)
+theorem mvPolynomialIdentity_20 (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (addBound_3 : LieSubmoduleCondition) (s1 : matrixInProof_59) (s3Impl : NumberFieldIndepConditionCondition) (s4Impl : mvPolynomialInProof_18) (cardGt : NumberFieldFinrankCondition_7) (m1 : SubringSubalgebraCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition)
     (modelInProof : DetMatrixCondition) (sizeInProof : LieIntegralBoundCondition) (modelInProof_3 : SubDerivationCondition) (lieInProof_5 : IsSymmSubDepCondition) : submoduleFrame_5 := by
   intro g r c hc
   obtain ⟨fpImpl, pp, hp⟩ := evalEqUniv_2 l1 l2Impl addBound_3 s1 s3Impl s4Impl cardGt m1 prodEqMul lieInProof_5 g r hc
@@ -106,9 +106,9 @@ theorem mvPolynomialIdentity_20 (l1 : coefficientNormImpl) (l2Impl : TendstoFilt
   obtain ⟨singleMembership, pi, hi⟩ := existsPoly 𝔭.toSubmodule
   have P0 := Poly.idImpl.add (pi.comp existsIsUnitFactorial_2)
   have colIdentityMemValuationSubring := (Poly.const (Fintype.card (idealMvPowerSeries_2 g × Fin r))).mul ((polyCardFactorial (idealMvPowerSeries_2 g × Fin r)).comp (pp.comp P0))
-  have BinaryPolynomialImpl := (Poly.const (Fintype.card (Fin r × Fin r))).mul ((polyCardFactorial (Fin r × Fin r)).comp (pp.comp P0))
+  have argumentInProof_136 := (Poly.const (Fintype.card (Fin r × Fin r))).mul ((polyCardFactorial (Fin r × Fin r)).comp (pp.comp P0))
   have n0 := Poly.const (Fintype.card (idealMvPowerSeries_2 g))
-  obtain ⟨e, he⟩ := (((Poly.const 2).mul ((pf1Impl.comp P0).pow 2)).mul ((((Poly.const 1).add colIdentityMemValuationSubring).add BinaryPolynomialImpl).add
+  obtain ⟨e, he⟩ := (((Poly.const 2).mul ((pf1Impl.comp P0).pow 2)).mul ((((Poly.const 1).add colIdentityMemValuationSubring).add argumentInProof_136).add
     (n0.mul (n0.mul (((Poly.const 1).add colIdentityMemValuationSubring).mul colIdentityMemValuationSubring))))).add pp
   refine ⟨e, fun 𝔩 T N hT hN hS => ?_⟩
   replace he := he N

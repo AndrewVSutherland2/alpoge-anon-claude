@@ -84,7 +84,7 @@ theorem matrixBound_34 [IsAlgClosed K] (hM : M.mass = 1) (hl : X.IsBalancedAt 0 
     linarith [matrixIdentity_197 Φ hl, (hImageMonoIdentity.sEqStep _).1 cardFactorial, (hImageMonoIdentity.sEqStep _).1 hl]
   have key : ∀ s, c.toLaxHom.mapFiltration (Φ.H (pointVector s) ⊞₂ t • X.h 0) =
       valuationSubringInProof Φ c b' (pointVector s) ⊞₂ (c.toLaxHom.mapFiltration Φ.b ⊞₂ t • c.toLaxHom.mapFiltration (X.h 0)) := fun s => by
-    rw [antisymmMatrixBoundEq, matrixEq, ← valuationSubringIdentity_31 Φ hc (pointVector s), IdealIndRenameBindData.elimInProof o' (par (primeWittVector_2 s).1) (par hKbCardFactorial.symm)]
+    rw [antisymmMatrixBoundEq, matrixEq, ← valuationSubringIdentity_31 Φ hc (pointVector s), ConePairingsCancelAt.elimInProof o' (par (primeWittVector_2 s).1) (par hKbCardFactorial.symm)]
     rw [matrixEq, matrixIdentity_2, matrixIdentity_2,
       (matrixIdentity_36 _ o (matrixEqEventually Φ hl (valueNeZero_5 s))).2.2]
   have hn : radius (c.toLaxHom.mapFiltration Φ.b ⊞₂ t • c.toLaxHom.mapFiltration (X.h 0)) ^ 2 =
@@ -96,7 +96,7 @@ theorem matrixBound_34 [IsAlgClosed K] (hM : M.mass = 1) (hl : X.IsBalancedAt 0 
     (fun s => (L2Filtration.IsOpposite.iffStepAddComm hIsOpenEqIsOpenLt).2 (filterIdentity _ (par (primeWittVector_2 s).1)
       (hc.topInProof.iffStepAddComm.1 (valuationSubringInProof_67 Φ hc _))))
     (Finset.sum_eq_zero fun s _ => by
-      rw [IdealIndRenameBindData.matrixBound o' (par hKbCardFactorial.symm) (par (primeWittVector_2 s).1), matrixEqZero_95 Φ hc (valueNeZero_5 s),
+      rw [ConePairingsCancelAt.matrixBound o' (par hKbCardFactorial.symm) (par (primeWittVector_2 s).1), matrixEqZero_95 Φ hc (valueNeZero_5 s),
         matrixIdentity_2, (primeWittVector_2 s).2, matrixIdentity_329 Φ (zModEq_2 X) (valueNeZero_5 s), tendstoInProof_16]
       ring)
   rw [hn, ← funext key] at e1

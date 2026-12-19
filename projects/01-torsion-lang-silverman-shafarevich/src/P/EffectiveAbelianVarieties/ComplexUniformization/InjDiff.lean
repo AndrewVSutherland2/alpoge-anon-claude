@@ -1,4 +1,4 @@
-import P.EffectiveAbelianVarieties.ComplexUniformization.RelativeInequalityAt
+import P.EffectiveAbelianVarieties.ComplexUniformization.HasHomogeneousCoords
 
 namespace ComplexTori.T
 

@@ -192,7 +192,7 @@ theorem algebraMapMemLam {ι : Type} {x : ι → K} (hV : ∀ u ∈ range x, u �
     | succ n ih =>
       rw [_root_.pow_succ, add_one_mul, add_one_mul]
       exact matrixIdentity_5 ih p
-  have zMod_7 : ∀ n : ℕ, ∀ v ∈ V ^ (n * (c + l + 1)), algebraMap K S (ρ ^ n * v) ∈ Ψ (n * w) (n * c₀) := fun n => by
+  have argumentInProof_525 : ∀ n : ℕ, ∀ v ∈ V ^ (n * (c + l + 1)), algebraMap K S (ρ ^ n * v) ∈ Ψ (n * w) (n * c₀) := fun n => by
     induction n with
     | zero =>
       intro v m
@@ -292,11 +292,11 @@ theorem algebraMapMemLam {ι : Type} {x : ι → K} (hV : ∀ u ∈ range x, u �
       rw [Finset.card_fin, smul_eq_mul, add_one_mul]
       omega))) (pow_mem_pow _ hvImpl W)
     rw [← pow_mul, ← pow_add, show (l + 1) * W + c * W = W * (c + l + 1) by ring] at m
-    convert smImpl ((∏ b, s b) ^ W) (matrixIdentity_5 (zMod_7 W _ m) SubalgebraAddBoundMatrixIdentityData) (w' := W * (w + lam)) (c' := W * c₀) (by ring) rfl using 1
+    convert smImpl ((∏ b, s b) ^ W) (matrixIdentity_5 (argumentInProof_525 W _ m) SubalgebraAddBoundMatrixIdentityData) (w' := W * (w + lam)) (c' := W * c₀) (by ring) rfl using 1
     rw [inrLeValuation, mul_pow, mul_pow, hY, ← map_pow, ← map_pow, mul_pow, mul_pow, mul_pow, hE, ← pow_mul]
     simp only [map_mul]
     ring
-  have hNeInProof_2 : ∀ j, ν j ≤ ε j * A := fun j => (Finset.single_le_sum (f := ν) (fun _ _ => Nat.zero_le _) (Finset.mem_univ j)).trans
+  have argumentInProof_195 : ∀ j, ν j ≤ ε j * A := fun j => (Finset.single_le_sum (f := ν) (fun _ _ => Nat.zero_le _) (Finset.mem_univ j)).trans
     (le_trans (by omega) (Nat.le_mul_of_pos_left _ (hMulLeftCancelIdentity j)))
   have m := mul_mem_mul (pow_mem_pow _ hvImpl (1 + W * A)) (mul_mem_mul hz (optionEquivLeftEqZero hX he (fun j => ε j * A - ν j) (n := l * (W * A) + t)
     ((Finset.sum_le_card_nsmul _ _ (W * A) fun j _ => (Nat.sub_le _ _).trans (Nat.mul_le_mul_right _ (hLeMulOfOneLeRightIdentity j))).trans (by
@@ -307,12 +307,12 @@ theorem algebraMapMemLam {ι : Type} {x : ι → K} (hV : ∀ u ∈ range x, u �
     linear_combination (c + l + 1 : ℤ) * hr - ht] at m
   have k1Impl : E ^ (1 + W * A) = E * (a ^ A * ((∏ j, e j ^ ν j) * ∏ j, e j ^ (ε j * A - ν j))) := by
     rw [pow_add, pow_one, pow_mul, hE, mul_pow, ← Finset.prod_pow, ← Finset.prod_mul_distrib]
-    exact congrArg _ (congrArg _ (Finset.prod_congr rfl fun j _ => by rw [← pow_mul, ← pow_add, Nat.add_sub_cancel' (hNeInProof_2 j)]))
+    exact congrArg _ (congrArg _ (Finset.prod_congr rfl fun j _ => by rw [← pow_mul, ← pow_add, Nat.add_sub_cancel' (argumentInProof_195 j)]))
   have k2Impl : (X ^ (l + 1)) ^ (1 + W * A) = X ^ (N * (lam + 1) * (c + l + 1)) * X ^ n * X ^ (l * (W * A) + t) := by
     rw [← pow_mul, ht, ← pow_add, ← pow_add, add_assoc _ _ t]
   have k3 : ρ ^ (1 + W * A) = ρ ^ (N * (lam + 1)) * ρ ^ r' := by rw [hr, pow_add]
   have k4 : (Ξ * ∏ i, ξ i) ^ (1 + W * A) = Ξ * (∏ i, ξ i) * Y ^ A := by rw [pow_add, pow_one, pow_mul, hY]
-  have fin := smImpl ((∏ b, s b) ^ (1 + W * A) / ∏ b, s b ^ (γ₀ (.inl b) + 1)) (matrixIdentity_5 (matrixIdentity_5 (matrixIdentity_5 η' (zMod_7 r' _ m)) (finrankEqSubmodule A' SubalgebraAddBoundMatrixIdentityData)) DerivationMvPowerSeriesCondition)
+  have fin := smImpl ((∏ b, s b) ^ (1 + W * A) / ∏ b, s b ^ (γ₀ (.inl b) + 1)) (matrixIdentity_5 (matrixIdentity_5 (matrixIdentity_5 η' (argumentInProof_525 r' _ m)) (finrankEqSubmodule A' SubalgebraAddBoundMatrixIdentityData)) DerivationMvPowerSeriesCondition)
     (w' := (1 + W * A) * (w + lam) + 1) (c' := (1 + W * A) * c₀) (by
       zify at hr hA ⊢
       linear_combination (-w : ℤ) * hr - (lam * W : ℤ) * hA) (by rw [hr]; ring)

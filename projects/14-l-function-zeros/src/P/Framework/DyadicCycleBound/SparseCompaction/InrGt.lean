@@ -30,7 +30,7 @@ theorem existsLogInjective_2 : ∃ c, ∀ (T B π q b R : ℕ), 0 < q → 0 < B 
           Θ x = adjoinEqTop (∀ g p v, x g (.inr (.inr p, v)) = existsMatrixFull (fun _ => 1) (ψ fun o t => x o.1 (.inl (o.2, t)))
             (fun o => x o.1 (.inr (.inl o.2, v))) (g, p)) := by
   obtain ⟨c₁, h⟩ := mulLeCard_7
-  exact PlaceImpl.existsLogInjective (c₁ := c₁) h
+  exact Routing.existsLogInjective (c₁ := c₁) h
 
 theorem inrGt_7 {T' l T : ℕ} (ε : zMod T' × zMod l ≃+ zMod T) (Q : Type) [Fintype Q] (S : zMod l → Prop) :
     ArgCondition (1000 * (l + 1) * 2 ^ l * card Q) T fun x : zMod T → zMod l × Q ⊕ Q × {j // S j} → F =>

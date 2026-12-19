@@ -58,23 +58,23 @@ section Log
 variable {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
 
 theorem subIdentity_204 (φ ψ : Gal(L/K) → ℂ) {s : ℂ} (hs : 1 < s.re) :
-    artinLSeries_6 (fun g => φ g - ψ g) s = artinLSeries_6 φ s - artinLSeries_6 ψ s := by
+    logArtinLSeries (fun g => φ g - ψ g) s = logArtinLSeries φ s - logArtinLSeries ψ s := by
   have e : (fun g => φ g - ψ g) =
       fun g => ∑ b ∈ (Finset.univ : Finset Bool), (if b then (1 : ℂ) else -1) *
         (if b then φ else ψ) g := by
     funext g
     simp [Fintype.sum_bool, sub_eq_add_neg]
-  rw [e, GalIsDedekindDomainTheory.sumIdentity_65 Finset.univ (fun b : Bool => if b then (1 : ℂ) else -1)
+  rw [e, LogEulerProduct.sumIdentity_65 Finset.univ (fun b : Bool => if b then (1 : ℂ) else -1)
     (fun b => if b then φ else ψ) hs]
   simp [Fintype.sum_bool, sub_eq_add_neg]
 
 theorem addIdentity_984 (φ ψ : Gal(L/K) → ℂ) {s : ℂ} (hs : 1 < s.re) :
-    artinLSeries_6 (fun g => φ g + ψ g) s = artinLSeries_6 φ s + artinLSeries_6 ψ s := by
+    logArtinLSeries (fun g => φ g + ψ g) s = logArtinLSeries φ s + logArtinLSeries ψ s := by
   have e : (fun g => φ g + ψ g) =
       fun g => ∑ b ∈ (Finset.univ : Finset Bool), (1 : ℂ) * (if b then φ else ψ) g := by
     funext g
     simp [Fintype.sum_bool]
-  rw [e, GalIsDedekindDomainTheory.sumIdentity_65 Finset.univ (fun _ : Bool => (1 : ℂ)) (fun b => if b then φ else ψ) hs]
+  rw [e, LogEulerProduct.sumIdentity_65 Finset.univ (fun _ : Bool => (1 : ℂ)) (fun b => if b then φ else ψ) hs]
   simp [Fintype.sum_bool]
 
 end Log
@@ -82,15 +82,15 @@ end Log
 theorem dedekindZetaEqExp_2 {K M : Type} [Field K] [NumberField K] [Field M] [NumberField M]
     [IsGalois ℚ M] [Algebra K M] [IsGalois K M] {s : ℂ} (hs : 1 < s.re) :
     dedekindZeta K s =
-      Complex.exp (artinLSeries_6 (K := ℚ) (L := M) (subtypeToMonoidHom (subgroupGal K M) (fun _ => 1)) s) := by
-  rw [← GalIsDedekindDomainTheory.expEqDedekindZeta (L := M) hs]
+      Complex.exp (logArtinLSeries (K := ℚ) (L := M) (subtypeToMonoidHom (subgroupGal K M) (fun _ => 1)) s) := by
+  rw [← LogEulerProduct.expEqDedekindZeta (L := M) hs]
   congr 1
-  exact (GalIsDedekindDomainTheory.keyHeightOneSpectrum (M := M) (fun _ : Gal(M/K) => (1 : ℂ)) hs).symm
+  exact (LogEulerProduct.keyHeightOneSpectrum (M := M) (fun _ : Gal(M/K) => (1 : ℂ)) hs).symm
 
 theorem dedekindZetaEqExp_3 {M₀ M : Type} [Field M₀] [NumberField M₀] [Field M] [NumberField M]
     [Algebra M₀ M] [IsGalois ℚ M] (K : IntermediateField ℚ M₀) {s : ℂ} (hs : 1 < s.re) :
     dedekindZeta K s =
-      Complex.exp (artinLSeries_6 (K := ℚ) (L := M) (subtypeToMonoidHom (subgroupGal_2 K M) (fun _ => 1)) s) := by
+      Complex.exp (logArtinLSeries (K := ℚ) (L := M) (subtypeToMonoidHom (subgroupGal_2 K M) (fun _ => 1)) s) := by
   haveI : IsGalois K M := IsGalois.tower_top_of_isGalois ℚ K M
   rw [dedekindZetaEqExp_2 (K := K) (M := M) hs, subgroupGalIdentity K]
 
@@ -98,14 +98,14 @@ theorem expIdentity_260 (h : RegularizedArtinHolomorphy) {M : Type} [Field M] [N
     [IsGalois ℚ M] {W : Type} [AddCommGroup W] [Module ℂ W] [FiniteDimensional ℂ W]
     (ρ : Representation ℂ Gal(M/ℚ) W) (h0 : Module.finrank ℂ ρ.invariants = 0) :
     ∃ f : ℂ → ℂ, Differentiable ℂ f ∧
-      ∀ s : ℂ, 1 < s.re → Complex.exp (artinLSeries_6 (isCyclotomicExtensionGalEquivZMod ρ) s) = f s := by
+      ∀ s : ℂ, 1 < s.re → Complex.exp (logArtinLSeries (isCyclotomicExtensionGalEquivZMod ρ) s) = f s := by
   obtain ⟨hex, hP⟩ := h ℚ M W ρ
   choose P hPv using hex
   obtain ⟨f, hf, hprodImpl⟩ := hP P hPv
   refine ⟨f, hf, fun s hs => ?_⟩
   have h1 := hprodImpl s hs
   rw [h0, pow_zero, div_one] at h1
-  exact (GalIsDedekindDomainTheory.hasProdGtIdeal ρ P hPv hs).unique h1
+  exact (LogEulerProduct.hasProdGtIdeal ρ P hPv hs).unique h1
 
 theorem haveIIsGalois (h : RegularizedArtinHolomorphy) : NumberFieldDifferentiableCondition_5 := by
   intro K L _ _ _ _ _

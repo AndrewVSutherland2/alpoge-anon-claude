@@ -74,7 +74,7 @@ private theorem cardBound_18 {t l ε n k : ℝ} (ht : 100 ≤ t) (hε : 0 < ε) 
   have hP : t ^ 6 ≤ ε ^ 2 * l := h6Impl.trans hε2
   have idealMembershipAddBound : t ^ 4 * t ^ 2 = t ^ 6 := by ring
   have hPowEqGcongr : 100 ^ 2 ≤ t ^ 2 := by gcongr
-  have existsDenCast : 50 * t ^ 2 * k ≤ l := by
+  have argumentInProof_398 : 50 * t ^ 2 * k ≤ l := by
     have : ε ^ 2 * (50 * t ^ 2 * k) ≤ ε ^ 2 * l := by nlinarith [pow_pos ht0Impl 2]
     exact le_of_mul_le_mul_left this (by positivity)
   have hKlEqLog : 2 * k + 2 ≤ l := by nlinarith
@@ -114,7 +114,7 @@ private theorem sizeBound {P : ℕ → Prop} {G : Prop} (M : ℕ) (h0 : P 0) (hb
 theorem arithmeticLeRfl_2 (resInProof_18 : SubringSubmoduleCondition) (resInProof_19 : SubringBMembershipCondition) (nameInProof_9 : PrimeNeZeroCondition_19)
     (nameInProof_7 : SubringArithmeticCondition_5) : SubringArithmeticCondition_6 := by
   intro K A d C n a s _ _ _ 𝒮 T hd hadm
-  obtain ⟨-, -, h6Impl, -, -, -, heightLeFinrank, differentiableOnEqExp⟩ := resInProof_19 hadm
+  obtain ⟨-, -, h6Impl, -, -, -, heightLeFinrank, argumentInProof_397⟩ := resInProof_19 hadm
   have hT : (10 : ℝ) ^ 6 ≤ sumIffAeval s := (Arithmetic.ScaleRegime.xLeSubring le_rfl).trans hadm.ok.1
   have ht0Impl : 0 < sumIffAeval s := by linarith
   have hl : sumIffAeval s ≤ s.lam := by simpa using hadm.ok.powLeLam (a := 1) (by have := K.hAddLeAl; omega)
@@ -132,7 +132,7 @@ theorem arithmeticLeRfl_2 (resInProof_18 : SubringSubmoduleCondition) (resInProo
   have : ∀ i, NeZero (size n s i) := fun i => ⟨by have := hq2Impl i; omega⟩
   have hstep2 : ∀ i < n, 2 * ((size n s (i + 1) : ℕ) : ℝ) * s.J ^ 45 ≤ size n s i := fun i hi => by
     have e : 3 * n + 51 - i = 3 * n + 51 - (i + 1) + 1 := by omega
-    show 2 * (s.logHeightLeFinrank_2 n 10 (3 * n + 51 - (i + 1)) : ℝ) * s.J ^ 45 ≤ s.logHeightLeFinrank_2 n 10 (3 * n + 51 - i)
+    show 2 * (s.powAddTwo n 10 (3 * n + 51 - (i + 1)) : ℝ) * s.J ^ 45 ≤ s.powAddTwo n 10 (3 * n + 51 - i)
     rw [e]
     exact heightLeFinrank _
   have hstepImpl : ∀ i < n, ((size n s (i + 1) : ℕ) : ℝ) * s.J ^ 45 ≤ size n s i := fun i hi => by
@@ -145,9 +145,9 @@ theorem arithmeticLeRfl_2 (resInProof_18 : SubringSubmoduleCondition) (resInProo
     have h2 : (2 : ℝ) ≤ size n s (i + 1) := by exact_mod_cast hq2Impl (i + 1)
     nlinarith
   have hmono : ∀ i, size n s i ≤ size n s 0 := by
-    have hm : Monotone (s.logHeightLeFinrank_2 n 10) := monotone_nat_of_le_succ fun k => by
+    have hm : Monotone (s.powAddTwo n 10) := monotone_nat_of_le_succ fun k => by
       have := heightLeFinrank k
-      have : (s.logHeightLeFinrank_2 n 10 k : ℝ) ≤ s.logHeightLeFinrank_2 n 10 (k + 1) := by nlinarith [(Nat.cast_nonneg (s.logHeightLeFinrank_2 n 10 k) : (0 : ℝ) ≤ _)]
+      have : (s.powAddTwo n 10 k : ℝ) ≤ s.powAddTwo n 10 (k + 1) := by nlinarith [(Nat.cast_nonneg (s.powAddTwo n 10 k) : (0 : ℝ) ≤ _)]
       exact_mod_cast this
     exact fun i => hm (by omega)
   obtain ⟨c₀, -, -⟩ := idxNotMemI hq2Impl hNeInProof (addIdentity_54 hq2Impl hNeInProof fun _ => 0) ∅
@@ -157,7 +157,7 @@ theorem arithmeticLeRfl_2 (resInProof_18 : SubringSubmoduleCondition) (resInProo
     simp only [MvPolynomialReflMoveIntegerCases.name, hc₁ i hi]
     exact Finset.mem_image.2 ⟨⟨i, hi⟩, Finset.mem_univ _, rfl⟩
   set Z := fun ω (i : Fin n) => c₁.X i ω
-  have hZImpl : Loc Z := (ExportDependsOnTheory.locSubmoduleSize I₁).rootSharpMordellConjecture (nameCoordGt mem₁)
+  have hZImpl : Loc Z := (ExportDependsOnTheory.locSubmoduleSize I₁).of_isDeterminedBy (nameCoordGt mem₁)
   have hH : H Z ≤ sumIffAeval s ^ 2 / 400 := by
     refine (Ultralimits.NatCastModDivLtOfLtMulTheory.logBound_28 hZImpl).trans ?_
     have hQ : (Fintype.card (∀ i : Fin n, ZMod (size n s i)) : ℝ) ≤ (size n s 0 : ℝ) ^ n := by

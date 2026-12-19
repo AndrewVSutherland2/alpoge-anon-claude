@@ -24,7 +24,7 @@ import P.CurvesOverFunctionFields.LocalNodalReduction.ParMulLtOneOfLtOfLe
 
 namespace Arithmetic.FunctionFieldCurves.LocalImpl
 
-theorem done : GroundImpl → ValuationSubringOverCondition_2 :=
+theorem done : ReductionFoundations → ValuationSubringOverCondition_2 :=
   valDual injInjective_7 inrInjectiveTop closedPolynomial subSelfMapZero matrixIdentityArrGt_2 degGenus zMod_87 inrGtThin subfieldMatrix spanRangeMean_2 eqOrNeEtaleCoordinates topInProof_32 specCoordBlowupChartRing
     splitInProof outHgood infiniteOver algebraMapInProof_53 arithmeticLocal overValuationIdentity placeInfinite arithmeticLocal_2 primrecSuccSmulDef
 

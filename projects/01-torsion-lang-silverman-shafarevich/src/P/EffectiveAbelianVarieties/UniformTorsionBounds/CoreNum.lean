@@ -118,7 +118,7 @@ theorem TorsionPoints.P.torsionPoints (red : TorsionPoints.SubmoduleIsHomogeneou
   have cardGt := (s4Impl τ core.1).1
   rw [← matrixEqFromBlocks m] at cardGt
   have submoduleZMod : (card ι + 1).factorial ≤ SiegelOptimalBounds.E 2 R :=
-    SiegelOptimalBounds.up (SiegelOptimalBounds.integralBoundEqMin factorialBound (SiegelOptimalBounds.Le.primrecGtFactorial (SiegelOptimalBounds.Le.add (SiegelOptimalBounds.Le.subInProof_2 (by omega)) SiegelOptimalBounds.Le.ackBound)))
+    SiegelOptimalBounds.up (SiegelOptimalBounds.integralBoundEqMin factorialBound (SiegelOptimalBounds.Le.factorial (SiegelOptimalBounds.Le.add (SiegelOptimalBounds.Le.subInProof_2 (by omega)) SiegelOptimalBounds.Le.of_le_65536)))
   have smImpl := cardDistinct Unit ι (SiegelModularVarieties.idealMvPowerSeries_2 h) (.stabInProof_5 j₁) (.stabInProof_5 (-SiegelModularVarieties.ofRealIdentity τ)) (SiegelOptimalBounds.E 2 R) N _ 1 E₁ _ w _ ⊥ (factorialBound.E 2) (SiegelOptimalBounds.cardLeMinpoly 2 (by omega)) m0 (by
       rcases min_choice (1 / ((card ι + 1).factorial : ℝ)) c' with e | e <;> rw [e]
       · rw [one_div, inv_inv]; exact Nat.cast_le.2 submoduleZMod

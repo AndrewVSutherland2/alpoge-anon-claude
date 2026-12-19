@@ -11,7 +11,7 @@ attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlg
 variable {g : ℕ}
 open SiegelModularVarieties.GaloisOrbitLemmas SiegelModularVarieties.hPowIdentity_8
 
-theorem inlInrAddBound (l1 : coefficientNormImpl) (logLeMul : ModelSequenceOfBlowupsCondition) (addBound_3 : LieSubmoduleCondition) (dimInProof_3 : LieSubmoduleSubmoduleCondition) (dimInProof_5 : LieSubmoduleSubmoduleCondition_3) (c0 : addSubgroupToAffine) (g2 : MumfordTateBounds.idealMvPowerSeries_3) (continuousLinearMapInProof : MumfordTateBounds.MvPolynomialIdealCondition)
+theorem inlInrAddBound (l1 : ComplexStructureFacts) (logLeMul : ModelSequenceOfBlowupsCondition) (addBound_3 : LieSubmoduleCondition) (dimInProof_3 : LieSubmoduleSubmoduleCondition) (dimInProof_5 : LieSubmoduleSubmoduleCondition_3) (c0 : addSubgroupToAffine) (g2 : MumfordTateBounds.idealMvPowerSeries_3) (continuousLinearMapInProof : MumfordTateBounds.MvPolynomialIdealCondition)
     (impLieMem : MumfordTateBounds.MinpolyIdentitySubDepCondition) : LieSubmonoidCondition :=
   fun _ _ _ _ _ _ _ mk h4 a p _ inlInr_2 _ _ h => xMemT l1 logLeMul addBound_3 dimInProof_3 dimInProof_5 c0 g2 continuousLinearMapInProof impLieMem mk h4 a p inlInr_2 h
 

@@ -3,7 +3,7 @@ set_option autoImplicit false
 noncomputable section
 namespace SiegelModularVarieties.GaloisOrbitLemmas
 open Matrix Complex Filter Topology Metric
-open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof zilberPinkHeightsIdentity SubMatrixLowRelEqCases)
+open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof halfPlaneWeight SubMatrixLowRelEqCases)
 open MvPolynomial (eval)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g : ℕ}
@@ -24,7 +24,7 @@ def DifferentiableCondition_3 : Prop := ∃ r₀ r₁ : ℂ, ∀ (A : Type) [Rin
 def DifferentiableCondition : Prop := ∀ g, ∃ c : ℕ, ∀ y : DerivationConstLinOrdCases g ℝ, ∃ F : submoduleInProof_9 g → DerivationConstLinOrdCases g ℂ, (∀ p q, Differentiable ℂ fun w => F w p q) ∧
   ∀ w ∈ submoduleInProof_11 g, (Dd (castAddNatAdd w) (castAddNatAdd w) y = 0 → F w = 0) ∧ ∀ B μ : ℝ, 2 ≤ B → Bd B (castAddNatAdd w) →
     (Bd μ y → Bd (B ^ c * μ) (F w)) ∧ (Bd μ (F w) → Bd (B ^ c * μ) ((Dd (castAddNatAdd w) (castAddNatAdd w) ^ 2) y))
-def CoefficientNormExpCondition_2 : Prop := coefficientNormImpl → AevalIdentityArithmeticAction → CoreConditionSpanInsertCondition → DifferentiableCondition_3 → DifferentiableCondition
+def CoefficientNormExpCondition_2 : Prop := ComplexStructureFacts → AevalIdentityArithmeticAction → CoreConditionSpanInsertCondition → DifferentiableCondition_3 → DifferentiableCondition
 def ExpCardCondition_5 : Prop := ∀ g c₀, ∃ c : ℕ, ∀ (G : Type) [Group G] (ρ : Bool → G →* submoduleAddSubmonoid g) 𝒯 A a τ₀ (Y Z : ℝ),
   TwoFamGenSymData c₀ ρ 𝒯 A a τ₀ Y → Bd (Real.exp Y) (ofRealIdentity (τ₀ false)) → Y ≤ Z → ∃ (v : DerivationConstLinOrdCases g ℤ) (P : Finset ℂ),
     Real.exp Z ≤ P.card ∧ Bd (Real.exp (Z ^ c)) v ∧ ∀ t ∈ P, t ∈ closedBall a.c (a.R / 18) ∧
@@ -35,7 +35,7 @@ def FamSubmonoidCondition : Prop := ∀ g, ∃ c : ℕ, ∀ (G : Type) [Group G]
   Dd (ofRealIdentity (τ false)) (ofRealIdentity (τ false)) (spanInsert v) = 0 → η * B ^ c ≤ 1 → (∀ γ, SubGenBotBotMemCases A c γ →
     Bd η ((Dd (ofRealIdentity (arithmeticActionImpl (ρ false γ).1 (τ false))) (ofRealIdentity (arithmeticActionImpl (ρ false γ).1 (τ false))) ^ 2) (spanInsert v))) →
   ∀ τ' ∈ 𝒯, Dd (ofRealIdentity (τ' false)) (ofRealIdentity (τ' false)) (spanInsert v) = 0
-def CoefficientNormExpCondition : Prop := coefficientNormImpl → TendstoFilterCondition → LinearIndependentCondition_3 → CoreConditionSpanInsertCondition → SubmonoidCondition → FamClosureCondition → FamSubmonoidCondition
+def CoefficientNormExpCondition : Prop := ComplexStructureFacts → TendstoFilterCondition → LinearIndependentCondition_3 → CoreConditionSpanInsertCondition → SubmonoidCondition → FamClosureCondition → FamSubmonoidCondition
 def ExpLieCondition : Prop := ∀ g c₀, ∃ c : ℕ, ∀ (G : Type) [Group G] (ρ : Bool → G →* submoduleAddSubmonoid g) 𝒯 A a τ₀ (Y : ℝ),
   TwoFamGenSymData c₀ ρ 𝒯 A a τ₀ Y → Bd (Real.exp Y) (ofRealIdentity (τ₀ false)) → ∃ τ ∈ 𝒯, ∃ (𝔥 : Lie g) (N : ℕ), LieValuationPrimesCondition_3 𝔥 (τ false) ∧
     MatrixSubmoduleCondition (𝔥 : Set (matrixSymplecticGroup g ℚ)) N ∧ (N : ℝ) ≤ Y ^ c ∧ ∀ τ' ∈ 𝒯, SubSubmoduleCondition 𝔥 (τ' false)
@@ -64,29 +64,29 @@ def UniqCondition_3 : Prop := TendstoFilterCondition → LieSubmoduleSubmoduleCo
 def UniqCondition : Prop := SequenceOfBlowupsCondition.NumberFieldIsCMCondition → MapsToCondition → MvPolynomialSubgroupCondition_36 → ExpArithmeticActionCondition_3 → ExpArithmeticActionCondition → IdealMvPolynomialCondition_8
 
 theorem movePush (j1Impl : SequenceOfBlowupsCondition.LamAlgebraicNumbersCondition) (j2Impl : SequenceOfBlowupsCondition.NumberFieldIsCMCondition) (hValuationSubringGtPowerSeries : SequenceOfBlowupsCondition.IdealCondition) (coreInProof_10 : SequenceOfBlowupsCondition.MvPolynomialIsConnectedCondition) (powBoundLeTrans : SequenceOfBlowupsCondition.MatrixIntermediateFieldCondition_3) (analyticOnNhdInProof_2 : SequenceOfBlowupsCondition.MvPolynomialSubgroupCondition_5) (analyticOnNhdInProof_3 : SequenceOfBlowupsCondition.MvPolynomialSubgroupCondition_4)
-    (uniqInProof_5 : MapsToCondition) (evalEqZero_3 : MvPolynomialSubgroupCondition_3) (specialisesElim : ComputableTrdegCondition) (ha2Impl : BallEqvCondition) (valuationEqOne_5 : AevalIdentityArithmeticAction) (ch : EqvSymCondition)
+    (uniqInProof_5 : MapsToCondition) (argumentInProof_464 : MvPolynomialSubgroupCondition_3) (specialisesElim : ComputableTrdegCondition) (ha2Impl : BallEqvCondition) (valuationEqOne_5 : AevalIdentityArithmeticAction) (ch : EqvSymCondition)
     (uniq : MvPolynomialSubgroupCondition_16) (lift : UniformBoundsCondition_3) (hl : subgroupInProof_24) (push : DimEvalCondition) (move : SubgroupMvPolynomialCondition_2) (metricStrictBound : SubsemiringDepCondition) (root : PolynomialDifferentiableCondition)
     (uniqInProof_4 : MvPolynomialIsPreconnectedCondition_3) (uniqInProof_3 : MvPolynomialIsPreconnectedCondition_2) (uniqInProof_2 : SubgroupMvPolynomialCondition_5) (isHomogeneousDvdCastRingHom : IdealConditionCondition_2) (intermediateFieldIdentity : StarRingEndNcardCondition) (two : MatrixConditionMulActionCondition) (smImpl : DetConditionSubIffCondition) (univEvalGt : IdealConditionMvPolynomialCondition_2)
-    (short : MatrixConditionCondition_12) (ha3Impl : EqvSymCondition_2) (aevalIdentity : MatrixAnalyticOnNhdCondition) (mapsToIdentity : AnalyticOnNhdMapsToCondition_5) (prodEqOne : MvPolynomialSubgroupCondition_24) (colIdentity : SubmoduleMvPolynomialCondition_4) (isOpenMemTarget : PolynomialNatDegreeCondition_6)
+    (short : MatrixConditionCondition_12) (ha3Impl : EqvSymCondition_2) (aevalIdentity : MatrixAnalyticOnNhdCondition) (argumentInProof_484 : AnalyticOnNhdMapsToCondition_5) (prodEqOne : MvPolynomialSubgroupCondition_24) (colIdentity : SubmoduleMvPolynomialCondition_4) (argumentInProof_479 : PolynomialNatDegreeCondition_6)
     (sep : PolynomialNatDegreeCondition) (res : MvPolynomialExpCondition) (mvPolynomialNeZero_14 : MvPolynomialBallCondition_2) (ind : BallAlgebraicIndependentCondition) (bp : SymCondition_4) (submoduleCondition_4 : SubmoduleCondition_49) : MvPolynomialSubgroupCondition_36 :=
   have _ := j1Impl
   have finsuppAntidiagIffDegree := move hl push
   submoduleCondition_4 j2Impl hValuationSubringGtPowerSeries powBoundLeTrans specialisesElim (isHomogeneousDvdCastRingHom hValuationSubringGtPowerSeries analyticOnNhdInProof_2 (uniqInProof_4 coreInProof_10 metricStrictBound root finsuppAntidiagIffDegree) uniqInProof_3 (uniqInProof_2 hl metricStrictBound))
     (short j2Impl analyticOnNhdInProof_2 specialisesElim finsuppAntidiagIffDegree (two specialisesElim intermediateFieldIdentity) (smImpl specialisesElim) (univEvalGt j2Impl hValuationSubringGtPowerSeries uniq (lift analyticOnNhdInProof_3))) valuationEqOne_5 ch
-    (prodEqOne j2Impl hValuationSubringGtPowerSeries valuationEqOne_5 (ha3Impl ha2Impl valuationEqOne_5) aevalIdentity (mapsToIdentity ha2Impl valuationEqOne_5)) (colIdentity j2Impl hValuationSubringGtPowerSeries analyticOnNhdInProof_3 uniq) (isOpenMemTarget j2Impl hValuationSubringGtPowerSeries ha2Impl valuationEqOne_5) ind
-    (bp metricStrictBound sep res mvPolynomialNeZero_14) uniqInProof_5 evalEqZero_3
+    (prodEqOne j2Impl hValuationSubringGtPowerSeries valuationEqOne_5 (ha3Impl ha2Impl valuationEqOne_5) aevalIdentity (argumentInProof_484 ha2Impl valuationEqOne_5)) (colIdentity j2Impl hValuationSubringGtPowerSeries analyticOnNhdInProof_3 uniq) (argumentInProof_479 j2Impl hValuationSubringGtPowerSeries ha2Impl valuationEqOne_5) ind
+    (bp metricStrictBound sep res mvPolynomialNeZero_14) uniqInProof_5 argumentInProof_464
 
-theorem addBoundPos (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (expLeNorm : SubmoduleFinrankCondition) (logLeMul : ModelSequenceOfBlowupsCondition) (addBound_3 : LieSubmoduleCondition) (dimInProof_3 : LieSubmoduleSubmoduleCondition) (dimInProof_2 : LieValuationPrimesCondition) (dimInProof_5 : LieSubmoduleSubmoduleCondition_3) (mulVecLinArithmeticAction : SymplecticGroupSubDepCondition) (colLeSpan : ContainsSpecialLinearCardCondition)
+theorem addBoundPos (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (expLeNorm : SubmoduleFinrankCondition) (logLeMul : ModelSequenceOfBlowupsCondition) (addBound_3 : LieSubmoduleCondition) (dimInProof_3 : LieSubmoduleSubmoduleCondition) (dimInProof_2 : LieValuationPrimesCondition) (dimInProof_5 : LieSubmoduleSubmoduleCondition_3) (mulVecLinArithmeticAction : SymplecticGroupSubDepCondition) (colLeSpan : ContainsSpecialLinearCardCondition)
     (j2Impl : SequenceOfBlowupsCondition.NumberFieldIsCMCondition) (hValuationSubringGtPowerSeries : SequenceOfBlowupsCondition.IdealCondition) (uniqInProof_5 : MapsToCondition) (submoduleCondition_4 : MvPolynomialSubgroupCondition_36) (specialisesElim : ComputableTrdegCondition) (ha2Impl : BallEqvCondition) (valuationEqOne_5 : AevalIdentityArithmeticAction) (ch : EqvSymCondition)
     (mvPolynomialAeval_4 : MvPolynomialSubmonoidCondition) (vanishingIdealEqIdeal : SubmonoidClosureCondition) (pos : LinearIndependentCondition_4) (gram : LinearIndependentCondition_3) (gp : CoreConditionSpanInsertCondition_2) (t1 : CoreConditionSpanInsertCondition) (aevalEqSpan : LinearMapBilinFormCondition) (idealIdentity_2 : LinearMapBilinFormCondition_2)
-    (t2 : CoefficientNormLieCondition_2) (t3Impl : CoefficientNormLieCondition) (idealIdentityCard : FamClosureCondition_2) (proveClosedDistanceConstraints_2 : CoefficientNormCoreCondition) (r1 : CoefficientNormFamCondition_2) (r2 : CoefficientNormFamCondition) (en : CoefficientNormCondition) (algebraMapIdentity_3 : DifferentiableOnBallCondition_2)
+    (t2 : CoefficientNormLieCondition_2) (t3Impl : CoefficientNormLieCondition) (idealIdentityCard : FamClosureCondition_2) (argumentInProof_182 : CoefficientNormCoreCondition) (r1 : CoefficientNormFamCondition_2) (r2 : CoefficientNormFamCondition) (en : CoefficientNormCondition) (algebraMapIdentity_3 : DifferentiableOnBallCondition_2)
     (prop : UniqCondition_2) (ops : DifferentiableCondition_3) (baseSuppIdentity : CoefficientNormExpCondition_2) (addBoundCard : FamSubmonoidCondition_2) (gramCard : CoefficientNormExpCondition) (genIdentity : ArithmeticActionCondition_4) (matrixEqArithmeticAction_2 : ExpArithmeticActionCondition_2)
     (wittVector_7 : ExpCondition_24) (valuationLtPow : UniqCondition_3) (aMemIntermediateField : UniqCondition) : IdealMvPolynomialCondition_8 :=
   have s := aevalEqSpan t1
   have hCLeMax := t2 l1 t1
   have hDLeMax := t3Impl l1 expLeNorm logLeMul addBound_3 t1 hCLeMax
   have cg := idealIdentityCard idealIdentity_2 hCLeMax hDLeMax
-  have traceEqZero := proveClosedDistanceConstraints_2 l1 l2Impl t1
+  have traceEqZero := argumentInProof_182 l1 l2Impl t1
   have maxLeTotalMem := gp (pos mvPolynomialAeval_4 vanishingIdealEqIdeal) gram
   have e := en l1 l2Impl expLeNorm logLeMul addBound_3 dimInProof_3 dimInProof_2 dimInProof_5 mulVecLinArithmeticAction colLeSpan
   have n := genIdentity j2Impl logLeMul dimInProof_5 valuationEqOne_5 ch hDLeMax (prop ha2Impl valuationEqOne_5 ch algebraMapIdentity_3) (baseSuppIdentity l1 valuationEqOne_5 t1 ops) (addBoundCard addBound_3 dimInProof_5 ha2Impl valuationEqOne_5 hDLeMax)

@@ -247,7 +247,7 @@ lemma logBound_39 {c : F[X]} (hc : c ≠ 0) {x : F} (hx : c.eval x = 0) :
   have hw : (Height.totalWeight F : ℝ) = finrank ℚ F := by
     exact_mod_cast NumberField.totalWeight_eq_finrank F
   have hd : (0 : ℝ) < finrank ℚ F := by exact_mod_cast Module.finrank_pos
-  have differentiableOnEqExp : Height.logHeight₁ x ≤ Height.totalWeight F * Real.log (c.natDegree + 1) +
+  have argumentInProof_397 : Height.logHeight₁ x ≤ Height.totalWeight F * Real.log (c.natDegree + 1) +
       ∑ i ∈ Finset.range (c.natDegree + 1), Height.logHeight₁ (c.coeff i) := by
     have hm := heightLeRange hc hx
     have hsum : ∑ i ∈ Finset.range (c.natDegree + 1),
@@ -271,7 +271,7 @@ lemma logBound_39 {c : F[X]} (hc : c ≠ 0) {x : F} (hx : c.eval x = 0) :
       Height.logHeight₁ (c.coeff i) / finrank ℚ F * finrank ℚ F = Height.logHeight₁ (c.coeff i) :=
     fun _ _ => div_mul_cancel₀ _ hd.ne'
   rw [Finset.sum_congr rfl this]
-  rw [hw] at differentiableOnEqExp
+  rw [hw] at argumentInProof_397
   linarith
 
 omit [NumberField F] in
@@ -291,10 +291,10 @@ lemma evalEvalLeLog {A : F[X][X]} {d : ℕ} {h : ℝ} (hA : SizePolyCentreClasse
   refine (abcStatementLeLog_2 _ _).trans ?_
   have hcard : ((Finset.range (d + 1) ×ˢ Finset.range (d + 1)).card : ℝ) = (d + 1) ^ 2 := by
     rw [Finset.card_product, Finset.card_range]; push_cast; ring
-  have differentiableOnEqExp : Real.log ((Finset.range (d + 1) ×ˢ Finset.range (d + 1)).card : ℝ) =
+  have argumentInProof_397 : Real.log ((Finset.range (d + 1) ×ˢ Finset.range (d + 1)).card : ℝ) =
       2 * Real.log (d + 1) := by
     rw [hcard, Real.log_pow]; push_cast; ring
-  refine add_le_add (le_of_eq differentiableOnEqExp) ?_
+  refine add_le_add (le_of_eq argumentInProof_397) ?_
   have hx := valueNonneg_18 x
   have hz := valueNonneg_18 z
   calc ∑ p ∈ Finset.range (d + 1) ×ˢ Finset.range (d + 1),
@@ -318,7 +318,7 @@ lemma evalEvalLeLog {A : F[X][X]} {d : ℕ} {h : ℝ} (hA : SizePolyCentreClasse
 lemma valueEqZero_768 : ht (0 : F) = 0 := by
   simp [AbcStatement.ht]
 
-lemma powBoundInProof_1385 {G : ℕ → ℕ} (hG : ValuationCondition G) (d : ℕ) :
+lemma powBoundInProof_1385 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (d : ℕ) :
     2 * (2 * d + 1) ^ 2 ≤ G d := by
   refine le_trans ?_ (hG.2 d)
   rcases Nat.eq_zero_or_pos d with rfl | hd
@@ -333,7 +333,7 @@ lemma sumLeLog_12 {ι κ : Type*} (s : Finset ι) (u : Finset κ) (x : ι → κ
     (hN1 : 1 ≤ N) (hs : (s.card : ℝ) ≤ N) (hu : (u.card : ℝ) ≤ N)
     (hx : ∀ a ∈ s, ∀ b ∈ u, ht (x a b) ≤ h) (h0 : 0 ≤ h) :
     ht (∑ a ∈ s, ∑ b ∈ u, x a b) ≤ Real.log N + N * (Real.log N + N * h) := by
-  have differentiableOnEqExp : ∀ m : ℕ, (m : ℝ) ≤ N → Real.log m ≤ Real.log N := fun m hm => by
+  have argumentInProof_397 : ∀ m : ℕ, (m : ℝ) ≤ N → Real.log m ≤ Real.log N := fun m hm => by
     rcases Nat.eq_zero_or_pos m with rfl | hm0
     · simpa using Real.log_nonneg hN1
     · exact Real.log_le_log (by exact_mod_cast hm0) hm
@@ -341,14 +341,14 @@ lemma sumLeLog_12 {ι κ : Type*} (s : Finset ι) (u : Finset κ) (x : ι → κ
     refine (abcStatementLeLog_2 u _).trans ?_
     have : ∑ b ∈ u, ht (x a b) ≤ u.card * h :=
       (Finset.sum_le_card_nsmul u _ h (fun b hb => hx a ha b hb)).trans_eq (by rw [nsmul_eq_mul])
-    nlinarith [differentiableOnEqExp _ hu, mul_le_mul_of_nonneg_right hu h0]
+    nlinarith [argumentInProof_397 _ hu, mul_le_mul_of_nonneg_right hu h0]
   refine (abcStatementLeLog_2 s _).trans ?_
   have hGLeLamIdentity : 0 ≤ Real.log N + N * h := by
     have := Real.log_nonneg hN1
     positivity
   have : ∑ a ∈ s, ht (∑ b ∈ u, x a b) ≤ s.card * (Real.log N + N * h) :=
     (Finset.sum_le_card_nsmul s _ _ hinImpl).trans_eq (by rw [nsmul_eq_mul])
-  nlinarith [differentiableOnEqExp _ hs, mul_le_mul_of_nonneg_right hs hGLeLamIdentity]
+  nlinarith [argumentInProof_397 _ hs, mul_le_mul_of_nonneg_right hs hGLeLamIdentity]
 
 omit [NumberField F] in
 lemma coeffEqHasAntidiagonal (A B : F[X][X]) (i j : ℕ) :
@@ -378,7 +378,7 @@ lemma natDegreeNegCoeffNeg {A : F[X][X]} {d : ℕ} {h : ℝ} (hA : SizePolyCentr
   ⟨⟨by rw [natDegree_neg]; exact hA.1.1, fun i => by rw [coeff_neg, natDegree_neg]; exact hA.1.2 i⟩,
     fun i j => by rw [coeff_neg, coeff_neg, abcStatementIdentity]; exact hA.2 i j⟩
 
-lemma powBoundNatDegreeAddLe {G : ℕ → ℕ} (hG : ValuationCondition G) {A B : F[X][X]} {d : ℕ} {h : ℝ} (hA : SizePolyCentreClassesData A d h)
+lemma powBoundNatDegreeAddLe {G : ℕ → ℕ} (hG : IsGrowthFunction G) {A B : F[X][X]} {d : ℕ} {h : ℝ} (hA : SizePolyCentreClassesData A d h)
     (hB : SizePolyCentreClassesData B d h) (h0 : 0 ≤ h) : SizePolyCentreClassesData (A + B) (G d) (G d * (1 + h)) := by
   have differentiableAtInProof_33 := powBoundInProof_1385 hG d
   have hDLeCard : d ≤ G d := by nlinarith
@@ -403,7 +403,7 @@ lemma degreeLe_2 {A B : F[X][X]} {d e : ℕ} (hA : DegreeLe A d) (hB : DegreeLe 
   exact natDegree_sum_le_of_forall_le _ _ fun x _ =>
     natDegree_mul_le.trans (add_le_add (hA.2 _) (hB.2 _))
 
-lemma powBoundDegreeLe {G : ℕ → ℕ} (hG : ValuationCondition G) {A B : F[X][X]} {d : ℕ} {h : ℝ} (hA : SizePolyCentreClassesData A d h)
+lemma powBoundDegreeLe {G : ℕ → ℕ} (hG : IsGrowthFunction G) {A B : F[X][X]} {d : ℕ} {h : ℝ} (hA : SizePolyCentreClassesData A d h)
     (hB : SizePolyCentreClassesData B d h) (h0 : 0 ≤ h) : SizePolyCentreClassesData (A * B) (G d) (G d * (1 + h)) := by
   have differentiableAtInProof_33 := powBoundInProof_1385 hG d
   have h2InProof_3 : d + d ≤ G d := by nlinarith

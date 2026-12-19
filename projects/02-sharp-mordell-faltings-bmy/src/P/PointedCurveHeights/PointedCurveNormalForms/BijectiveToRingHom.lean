@@ -5,7 +5,7 @@ noncomputable section
 open scoped LaurentSeries
 open HahnSeries (single)
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms
 
 variable {R : Type} [CommRing R]
 
@@ -255,4 +255,4 @@ theorem bijectiveToRingHom : CoeffCoeffConditionCondition := by
   refine AlgEquiv.ext fun y => ?_
   simpa using congrArg (fun F : R⸨X⸩ →ₐ[R] R⸨X⸩ => F y) this
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms

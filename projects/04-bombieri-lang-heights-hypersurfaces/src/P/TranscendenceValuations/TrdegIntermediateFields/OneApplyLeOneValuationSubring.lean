@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.TrdegIntermediateFields.ScalarColumnImage
+import P.TranscendenceValuations.TrdegIntermediateFields.ProdMulDetMem
 set_option autoImplicit false
 
 noncomputable section
@@ -168,7 +168,7 @@ theorem optionEquivLeftEqZero {c : M} (s : M) (a : ℕ) (h : δ y = s * y) : δ 
   rw [Derivation.leibniz, Derivation.leibniz_pow, h]
   cases a <;> simp <;> ring
 variable {σ : Type} [Fintype σ] [DecidableEq σ]
-def rootsInProof (E : σ → Derivation k M M) (Θ : M) (O : ValuationSubring M) : Prop := KillKillData k O ∧ ∀ g, RelativeInequalityAt E O 1 g 1 → O.valuation g ≤ O.valuation Θ
+def rootsInProof (E : σ → Derivation k M M) (Θ : M) (O : ValuationSubring M) : Prop := KillKillData k O ∧ ∀ g, BoundedByJacobianPow E O 1 g 1 → O.valuation g ≤ O.valuation Θ
 theorem valuationSubringInProof_2 {E : σ → Derivation k M M} {ϖ s : M} (h : W ϖ = exp (-1)) (o : ∀ c, W (algebraMap k M c) ≤ 1) (T : Matrix σ σ M)
     (mvPolynomialIff : ∀ r x, W x ≤ 1 → W (∑ a, T r a * E a x) ≤ 1) (s0 : s ≠ 0) (l : W s ≤ W T.det) : rootsInProof E s⁻¹ W.valuationSubring := by
   refine ⟨⟨isDiscreteValuationRingNeTop W h, o⟩, fun g ⟨u, m, b⟩ => (W.isEquiv_valuation_valuationSubring _ _).1 ?_⟩
@@ -236,7 +236,7 @@ theorem degreeOfLeN : ∃ W : Valuation M ℤᵐ⁰, rootsInProof E (y ^ 2)⁻¹
     · simp [n]
     · exact mul_le_mul_left (by rw [Valuation.one_apply_of_ne_zero n]; exact Valuation.one_apply_le_one _) _
 
-theorem coneImpl (vEqZero : MatrixIsHomogeneousCondition) (uniformBounds : UpdateSubringCondition) {P : ValuationSubring K} {u : σ → K} {i : σ} (natDegreeBound : IsTranscendenceBasisValuation k P u i) (un : IooCarrierCondition P (u i)) (μ : ℕ) :
+theorem exists_valuation_mul_pow_le_one_iff (vEqZero : MatrixIsHomogeneousCondition) (uniformBounds : UpdateSubringCondition) {P : ValuationSubring K} {u : σ → K} {i : σ} (natDegreeBound : IsTranscendenceBasisValuation k P u i) (un : IooCarrierCondition P (u i)) (μ : ℕ) :
     ∃ W : Valuation M ℤᵐ⁰, rootsInProof E (y ^ 2)⁻¹ W.valuationSubring ∧ subgroupInProof_8 K y W ∧ ∀ c (a : ℕ) π, IooCarrierCondition P π →
       (P.valuation (c * π ^ (a - a ⌈/⌉ μ)) ≤ P.valuation (evalInProof D u ^ a) ↔ W (algebraMap K M c * y ^ a) ≤ 1) := by
   classical
@@ -251,7 +251,7 @@ theorem coneImpl (vEqZero : MatrixIsHomogeneousCondition) (uniformBounds : Updat
   obtain ⟨v, q, ϖ, hOneApplyLeOne⟩ := isEquivEqExp P
   have valuationIff_5 : ∀ π, IooCarrierCondition P π → v π = exp (-1) := fun π a => (valuationLtOne_10 (q.lt_one_iff_lt_one.2 a.2.1)).antisymm
     (hOneApplyLeOne ▸ (q _ _).2 (a.2.2 ϖ (q.lt_one_iff_lt_one.1 (by rw [hOneApplyLeOne, ← exp_zero, exp_lt_exp]; omega))))
-  obtain ⟨ρ, realInProof_142, hOneApplyLeOne_2, logLeNatAbs⟩ : ∃ ρ : σ → K, ρ i = u i ∧ ∏ b, ρ b = u i ∧ ∀ b c, v (ρ b * D' b c) ≤ v c := by
+  obtain ⟨ρ, realInProof_142, hOneApplyLeOne_2, argumentInProof_481⟩ : ∃ ρ : σ → K, ρ i = u i ∧ ∏ b, ρ b = u i ∧ ∀ b c, v (ρ b * D' b c) ≤ v c := by
     refine ⟨Function.update 1 i (u i), Function.update_self .., by simp [Finset.prod_update_of_mem], fun b c => (q _ _).2 ?_⟩
     have := (mulLePow D' primeInProof (Function.update u b c)).1
     rw [ValuationLeOneIffPowLePowLeftTheory.valuationEqOne_6 primeInProof.dual, ← map_prod, Finset.prod_update_of_mem (Finset.mem_univ b), map_mul _ c, map_prod] at this
@@ -285,9 +285,9 @@ theorem coneImpl (vEqZero : MatrixIsHomogeneousCondition) (uniformBounds : Updat
   replace w : ∀ c (a : ℕ), W (algebraMap K M c * y ^ a) = v c ^ α * exp τ ^ a := w
   have w1Impl : ∀ c m (a : ℕ), v c = exp m → W (algebraMap K M c * y ^ a) = exp (α * m + a * τ) := fun c m a e => by
     rw [w, e, ← exp_nsmul, ← exp_nsmul, ← exp_add, nsmul_eq_mul, nsmul_eq_mul]
-  have finsuppStrictBound : ∀ c, W (algebraMap K M c) = v c ^ α := fun c => by simpa using w c 0
+  have argumentInProof_399 : ∀ c, W (algebraMap K M c) = v c ^ α := fun c => by simpa using w c 0
   have ok : ∀ c, W (algebraMap k M c) ≤ 1 := fun c => by
-    rw [IsScalarTower.algebraMap_apply k K M, finsuppStrictBound]
+    rw [IsScalarTower.algebraMap_apply k K M, argumentInProof_399]
     exact pow_le_one' (q.le_one_iff_le_one.2 ((P.valuation_le_one_iff _).2 (d2 c))) α
   have isIntegralInProof : ∀ z : ℤ, W (z : M) ≤ 1 := fun z => intCast_mem W.valuationSubring z
   obtain ⟨Y, hY⟩ : ∃ Y, Y = algebraMap K M (evalInProof D u / u i) * y ^ 1 := ⟨_, rfl⟩
@@ -309,7 +309,7 @@ theorem coneImpl (vEqZero : MatrixIsHomogeneousCondition) (uniformBounds : Updat
     exact mul_le_of_le_one_left' (natCast_mem W.valuationSubring a)
   have k1Impl := fun b => tendstoGtCompletion_2 (δ b) g G fun c a => by
     rw [optionEquivLeftEqZero _ 0 a (by simp [hSubmoduleZModIdentity_7]), hAlgebraMapIdentity_37, mul_zero, zero_mul, add_zero, w, w]
-    exact mul_le_mul_left (pow_le_pow_left' (logLeNatAbs b c) α) _
+    exact mul_le_mul_left (pow_le_pow_left' (argumentInProof_481 b c) α) _
   have k2Impl := strict ((α : M) • δ i - (τ : M) • y • E none) g G fun c a m e n => by
     have c0 : c ≠ 0 := fun h => n (by simp [e, h])
     have c1 := (map_ne_zero (algebraMap K M)).2 c0
@@ -317,9 +317,9 @@ theorem coneImpl (vEqZero : MatrixIsHomogeneousCondition) (uniformBounds : Updat
     rw [e, w1Impl c _ a (exp_log ((v.ne_zero_iff).2 c0)).symm, log_exp, optionEquivLeftEqZero _ (-τ : M) a (by simp [e0, hSubmoduleZModIdentity_7]), show _ + _ = α * algebraMap K M (u i * D' i c / c + (log (v c) : ℤ)) by
       simp [hAlgebraMapIdentity_37, algebraMapIdentity_6 subringInProof_8 submoduleZMod, realInProof_142]
       field_simp
-      ring, map_mul, finsuppStrictBound]
+      ring, map_mul, argumentInProof_399]
     exact (mul_le_of_le_one_left' (natCast_mem W.valuationSubring α)).trans_lt (pow_lt_one' (st c c0) α0)
-  obtain ⟨ω, hExpElim⟩ : ∃ ω, W ω = exp (-1) := differentiableOnIdentity.elim (fun h => ⟨algebraMap K M (u i), by rw [finsuppStrictBound, valuationIff_5 _ un, h.2.1, pow_one]⟩) fun h => ⟨Y⁻¹, by rw [map_inv₀, intermediateFieldSubsetAdjoin_3, h.2, exp_neg]; rfl⟩
+  obtain ⟨ω, hExpElim⟩ : ∃ ω, W ω = exp (-1) := differentiableOnIdentity.elim (fun h => ⟨algebraMap K M (u i), by rw [argumentInProof_399, valuationIff_5 _ un, h.2.1, pow_one]⟩) fun h => ⟨Y⁻¹, by rw [map_inv₀, intermediateFieldSubsetAdjoin_3, h.2, exp_neg]; rfl⟩
   refine ⟨W, valuationSubringInProof_2 hExpElim ok (Matrix.of fun r s => r.elim (s.elim y 0) fun b => s.elim (if b = i then -(Y * τ * y) else 0) fun a =>
     (if b = i then Y * α else 1) * algebraMap K M (ρ b * D' b (z a))) (fun r x l => ?_) (pow_ne_zero 2 (y0Impl subringInProof_8 submoduleZMod)) ?_, G, fun c a π p => ?_⟩
   · rw [Fintype.sum_option]

@@ -98,11 +98,11 @@ theorem meanSpanBound : SubringSubalgebraCondition_10 := by
       rw [Matrix.mul_add, trace_add] at this
       rw [eq_neg_of_add_eq_zero_left this, map_neg]
       rfl))
-  obtain ⟨analyticAtInProof, hAlgebraMapNeZero⟩ : ∃ l : ℝ →ₗ[ℚ] ℚ, l 1 = 1 := Module.Projective.exists_dual_eq_one ℚ (one_ne_zero (α := ℝ))
+  obtain ⟨analyticAtInProof, argumentInProof_405⟩ : ∃ l : ℝ →ₗ[ℚ] ℚ, l 1 = 1 := Module.Projective.exists_dual_eq_one ℚ (one_ne_zero (α := ℝ))
   have hq0Impl : ∀ A : subalgebraInProof_3 r ℚ, (matrixInProof_4 A).map analyticAtInProof = A := fun A => by
     ext i j
     have := mulIdentity_632 analyticAtInProof (A i j) 1
-    rwa [mul_one, hAlgebraMapNeZero, mul_one] at this
+    rwa [mul_one, argumentInProof_405, mul_one] at this
   have hmem : ∀ A ∈ N, A.map analyticAtInProof ∈ L := fun A hA => ((aevalIff_2 _ _).1 L A).1 (hL ▸ hA) analyticAtInProof
   have hspImpl : ∀ γ : submoduleAddSubmonoid g, matrixInProof_4 (castMatrix ℚ γ) = castMatrix ℝ γ := fun γ => by
     ext i j

@@ -1,6 +1,6 @@
 module
 public import P.FrobeniusLocalAnalysis.LowDigitEstimates.ToExtNeZero
-public import P.FrobeniusLocalAnalysis.LowDigitEstimates.LocalResolutionDataSubring
+public import P.FrobeniusLocalAnalysis.LowDigitEstimates.TopSubmoduleConditionMono
 public import P.FrobeniusLocalAnalysis.LowDigitEstimates.SubringIdealInclusion
 public import P.FrobeniusLocalAnalysis.LowDigitEstimates.LocalResolutionDataIdealInclusion
 public import P.GaloisPrimeEstimates.ResidueMeasureConditions.AlgebraMapLogCondition
@@ -15,7 +15,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMet
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem localResolutionDataIdealInclusion (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem localResolutionDataIdealInclusion (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ (m r : ℕ) (f : MvPolynomialSubringCondition L), 1 ≤ m → (m : ℝ) ≤ E.Z → m ≤ E.sc.n → (r : ℝ) ≤ E.Z ^ 3 → E.MvPolynomialReflMoveIntegerCases m r f →
       E.NeZeroSubmoduleCondition m r (E.Z ^ k)⁻¹ (E.idealInclusion f) := by
   intro k

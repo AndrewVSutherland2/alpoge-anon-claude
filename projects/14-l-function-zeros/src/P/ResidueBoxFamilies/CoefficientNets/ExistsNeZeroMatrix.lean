@@ -28,13 +28,13 @@ theorem actInProof_23 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Γ Δ : Type}
   simpa using this
 
 theorem existsNeZeroMatrix_12 : ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤ c → ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition), padicAlgCl c sc g →
-    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl hMap : ℕ) (C : ℕ),
-      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl hMap →
+    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl argumentInProof_413 : ℕ) (C : ℕ),
+      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl argumentInProof_413 →
     ∀ 𝓔 : Finset (matrixInProof_2 κ m → ℤ), Function.Injective (matrixInProof_47 𝓔 N) →
     ∀ qInProof : ℝ, (∀ x α, |(matrixInProof_47 𝓔 N x α : ℝ)| ≤ qInProof) → Real.log qInProof ≤ Θ ^ 2 →
     ∀ (N₁ : ℕ) [NeZero N₁], (N₁ : ℝ) * sc.T ^ 10 ≤ N → ∀ v : SpecAlgebraicClosureCarrier,
       Le (zMod_15 (𝓔 := 𝓔) (N₁ := N₁)) (famInProof (w := w) m v (matrixInProof_47 𝓔 N)) (FamImpl.filterLocal (m : ℝ≥0)) (ResidueFamilyEstimates.oneInProof sc 5) := by
-  refine ⟨3000, fun c hc w sc g hE ε Θ r κ m N _ ϖ i₀ kl hMap C hS 𝓔 _ qInProof _ _ N₁ _ hN₁ v => ?_⟩
+  refine ⟨3000, fun c hc w sc g hE ε Θ r κ m N _ ϖ i₀ kl argumentInProof_413 C hS 𝓔 _ qInProof _ _ N₁ _ hN₁ v => ?_⟩
   have hT := hE.subfieldIdentity_2
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := le_trans (one_le_pow₀ (by norm_num : (1 : ℝ) ≤ 10)) hT.1
   have inlInr : (0 : ℝ) < N := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne N)
@@ -74,15 +74,15 @@ theorem existsNeZeroMatrix_12 : ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤ c → ∀ 
     push_cast
     exact le_of_eq (by ring)
   have htermImpl : ∀ i : ℕ, Le (zMod_15 (𝓔 := 𝓔) (N₁ := N₁))
-      (famInProof_11 (w := w) 1 fun a => artinLSeriesFilter_3 v i (matrixInProof_47 𝓔 N a))
+      (famInProof_11 (w := w) 1 fun a => truncatedShift v i (matrixInProof_47 𝓔 N a))
       (famInProof_11 1 (id : (matrixInProof_2 κ m → ZMod N₁) → matrixInProof_2 κ m → ZMod N₁))
       (2 * toFunToLex ((κ : ℝ) * (m + 1) * N₁ / N) ((κ : ℝ) * (m + 1) * Real.log 3)) := by
     intro i
     refine ⟨hact, fun A X modInProof => ?_⟩
     simp only [famInProof_13, one_smul]
-    refine ArtinLSeries.CoefficientNets.NatCastCardFilterExpectEqSumDivTheory.distLeMul_37 hact (fun a => artinLSeriesFilter_3 v i (matrixInProof_47 𝓔 N a)) id
+    refine ArtinLSeries.CoefficientNets.NatCastCardFilterExpectEqSumDivTheory.distLeMul_37 hact (fun a => truncatedShift v i (matrixInProof_47 𝓔 N a)) id
       (PiSplitAtSymmApplyToNatAddToNatNegTheory.matrixInProof_386 𝓔 N)
-      (fun e u x => x + artinLSeriesFilter_3 v i (fun α => ((e α).val : ℤ)) - artinLSeriesFilter_3 v i ((N : ℤ) • u))
+      (fun e u x => x + truncatedShift v i (fun α => ((e α).val : ℤ)) - truncatedShift v i ((N : ℤ) • u))
       (fun e u x y hxy => by simpa using hxy) (fun a d => ?_) 0 _
       (fun a d => PiSplitAtSymmApplyToNatAddToNatNegTheory.matrixGt_46 hNatAbs a d) isSymmInProof_32 hτ hh A X modInProof
     simp only [PiSplitAtSymmApplyToNatAddToNatNegTheory.matrixIdentity_738, ArtinLSeries.CoefficientNets.ValRevRangeMonoTheory.subIdentity_96, ArtinLSeries.CoefficientNets.ValRevRangeMonoTheory.addIdentity_275, id]
@@ -95,7 +95,7 @@ theorem existsNeZeroMatrix_12 : ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤ c → ∀ 
     convert h using 2
     simp [FamImpl.filterLocal, distDistBound, famInProof, spanRange_16]
   refine actInProof (actInProof_23 (actMemRange hact m
-    (t := fun i => famInProof_11 (w := w) 1 fun a => artinLSeriesFilter_3 v i (matrixInProof_47 𝓔 N a))
+    (t := fun i => famInProof_11 (w := w) 1 fun a => truncatedShift v i (matrixInProof_47 𝓔 N a))
     (y := fun _ => famInProof_11 (w := w) 1 (id : (matrixInProof_2 κ m → ZMod N₁) → matrixInProof_2 κ m → ZMod N₁))
     (δ := fun _ => 2 * toFunToLex ((κ : ℝ) * (m + 1) * N₁ / N) ((κ : ℝ) * (m + 1) * Real.log 3))
     (fun i _ => htermImpl i)) (famInProof_16 m v _) hright) hsum

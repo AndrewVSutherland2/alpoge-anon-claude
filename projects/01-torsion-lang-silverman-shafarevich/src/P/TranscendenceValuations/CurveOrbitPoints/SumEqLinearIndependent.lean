@@ -35,11 +35,11 @@ theorem sumEqLinearIndependent {ι V : Type} [Fintype ι] [AddCommGroup V] [Modu
   have ex : ∃ r, ∃ e : Fin r ↪ ι, ¬ LinearIndependent κ (v ∘ e) :=
     ⟨_, (Fintype.equivFin ι).symm.toEmbedding, mt (linearIndependent_equiv _).1 h⟩
   obtain ⟨e, he⟩ := Nat.find_spec ex
-  have aevalEqZero := fun r (l : r < Nat.find ex) => not_exists.1 (Nat.find_min ex l)
-  generalize Nat.find ex = r at e he aevalEqZero
+  have argumentInProof_447 := fun r (l : r < Nat.find ex) => not_exists.1 (Nat.find_min ex l)
+  generalize Nat.find ex = r at e he argumentInProof_447
   rcases r with _ | r
   · exact absurd linearIndependent_empty_type he
-  have k := fun i : Fin (r + 1) => not_not.1 (aevalEqZero r r.lt_succ_self (i.succAboveEmb.trans e))
+  have k := fun i : Fin (r + 1) => not_not.1 (argumentInProof_447 r r.lt_succ_self (i.succAboveEmb.trans e))
   obtain ⟨c, c1, j, c2⟩ := Fintype.not_linearIndependent_iff.1 he
   have c0 : ∀ i, c i ≠ 0 := fun i z => by
     rw [Fin.sum_univ_succAbove _ i, z, zero_smul, zero_add] at c1

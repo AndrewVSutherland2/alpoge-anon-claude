@@ -106,7 +106,7 @@ theorem isAlgebraicToAlgebra (hP : ((P : ℕ) : O) ∈ 𝔓) [𝔓.IsMaximal] (�
 theorem appIdentity_64 {R₁ R₂ : Type} [CommRing R₁] [CommRing R₂] [Algebra R₁ R₂] {N₁ : FiniteMassSubmoduleSystem.{0} R₁}
     {N₂ : FiniteMassSubmoduleSystem.{0} R₂} (e : FiniteMassSubmoduleSystem.AppSubMatrixDistribSMulData N₁ N₂) {κ κ' : Type} [Fintype κ] [Fintype κ'] (X : N₁.Sub κ)
     (Y : N₁.Sub κ') : e.app _ (X.directSum Y) = (e.app κ X).directSum (e.app κ' Y) := by
-  rw [SubmoduleSystem.Sub.directSumSubmodulesEqComap, SubmoduleSystem.Sub.directSumSubmodulesEqComap, OrderIso.map_inf, e.hAppIdentity, e.hAppIdentity]
+  rw [SubmoduleSystem.Sub.directSumEqComap, SubmoduleSystem.Sub.directSumEqComap, OrderIso.map_inf, e.hAppIdentity, e.hAppIdentity]
   congr 2 <;> ext i j <;> simp [selImpl]
 
 end IsoMapMapSupTheory
@@ -140,7 +140,7 @@ theorem bNeMvPolynomial (B : PairCondition 𝔽 O M P 𝔓) (ι : O →+* Algebr
       B.optionEquivLeftEqAeval_3 t (A ⊔ C) = B.optionEquivLeftEqAeval_3 t A ⊔ B.optionEquivLeftEqAeval_3 t C := by
     intro κ κ' _ _ t A C
     unfold PairCondition.optionEquivLeftEqAeval_3
-    rw [OrderIso.map_sup, SubmoduleSystem.Sub.subDirectSumSubmodules, OrderIso.map_sup]
+    rw [OrderIso.map_sup, SubmoduleSystem.Sub.map_sup, OrderIso.map_sup]
   have hMatrix_18 : ∀ {κ κ' : Type} [Fintype κ] [Fintype κ'] (t : Matrix κ' κ O),
       B.optionEquivLeftEqAeval_3 t (ToOrderEmbeddingOfMapLEIffTheory.low B.T κ) ≤ ToOrderEmbeddingOfMapLEIffTheory.low B.T κ' := by
     intro κ κ' _ _ t
@@ -203,7 +203,7 @@ theorem bNeMvPolynomial (B : PairCondition 𝔽 O M P 𝔓) (ι : O →+* Algebr
     have hw : B.T.subInProof 1 ((B.grpOver S).directSum (B.grpOver S')) =
         (B.T.subInProof 1 (B.grpOver S)).directSum (B.T.subInProof 1 (B.grpOver S')) := by
       show _ ⊔ ToOrderEmbeddingOfMapLEIffTheory.low B.T (κ ⊕ κ') = (_ ⊔ ToOrderEmbeddingOfMapLEIffTheory.low B.T κ).directSum (_ ⊔ ToOrderEmbeddingOfMapLEIffTheory.low B.T κ')
-      rw [ToOrderEmbeddingOfMapLEIffTheory.lowIdentity_3, SubmoduleSystem.Sub.directSumSubmodulesIdentity_5]
+      rw [ToOrderEmbeddingOfMapLEIffTheory.lowIdentity_3, SubmoduleSystem.Sub.directSumIdentity_5]
     rw [ho, IsoMapMapSupTheory.aboveEqGrpOver_2, IsoMapMapSupTheory.aboveEqGrpOver_2,
       ← hw, B.subInProof_17]
   · intro κ κ' _ _ t S

@@ -28,12 +28,12 @@ theorem matrixIdentityIdentity_22 {k : ℕ} (E : h.SupportMonomialDataMatrixExtD
     matrixIdentity_10 h E u (2 * b) = matrixIdentity_10 h E u b := by
   obtain ⟨hBot, hV⟩ := LeBotIffAntiTheory.mulEqSub_10 h u b hu
   obtain ⟨equivPerm_18, hG⟩ := LeBotIffAntiTheory.mulEqSub_8 h E h₀ u b hu
-  have hComapSubmoduleIdentity := supportMonomialToExt_2 h u hf b
+  have argumentInProof_280 := supportMonomialToExt_2 h u hf b
   have mvPolynomialEval_5 := submoduleSystemComap h E u hf b
   unfold matrixIdentity_10
-  rw [hV, hG, h.matrixIdentity_135 hBot _ (SubmoduleSystem.GeneratedBy.directSumSubmodules (SubmoduleSystem.GeneratedBy.bot _) (SubmoduleSystem.GeneratedBy.directSumSubmodules hComapSubmoduleIdentity (SubmoduleSystem.GeneratedBy.top _))),
+  rw [hV, hG, h.matrixIdentity_135 hBot _ (SubmoduleSystem.GeneratedBy.directSumSubmodules (SubmoduleSystem.GeneratedBy.bot _) (SubmoduleSystem.GeneratedBy.directSumSubmodules argumentInProof_280 (SubmoduleSystem.GeneratedBy.top _))),
     h.matrixIdentity_135 equivPerm_18 _ (SubmoduleSystem.GeneratedBy.directSumSubmodules (SubmoduleSystem.GeneratedBy.top _) (SubmoduleSystem.GeneratedBy.directSumSubmodules mvPolynomialEval_5 (SubmoduleSystem.GeneratedBy.bot _))),
-    h.directSumSubmodulesEqAdd_2 _ _ (SubmoduleSystem.GeneratedBy.bot _) (SubmoduleSystem.GeneratedBy.directSumSubmodules hComapSubmoduleIdentity (SubmoduleSystem.GeneratedBy.top _)), h.directSumSubmodulesEqAdd_2 _ _ hComapSubmoduleIdentity (SubmoduleSystem.GeneratedBy.top _),
+    h.directSumSubmodulesEqAdd_2 _ _ (SubmoduleSystem.GeneratedBy.bot _) (SubmoduleSystem.GeneratedBy.directSumSubmodules argumentInProof_280 (SubmoduleSystem.GeneratedBy.top _)), h.directSumSubmodulesEqAdd_2 _ _ argumentInProof_280 (SubmoduleSystem.GeneratedBy.top _),
     h.directSumSubmodulesEqAdd_2 _ _ (SubmoduleSystem.GeneratedBy.top _) (SubmoduleSystem.GeneratedBy.directSumSubmodules mvPolynomialEval_5 (SubmoduleSystem.GeneratedBy.bot _)), h.directSumSubmodulesEqAdd_2 _ _ mvPolynomialEval_5 (SubmoduleSystem.GeneratedBy.bot _)]
   simp only [h.subEqZero_7, h.subEqZero_8]
   ring

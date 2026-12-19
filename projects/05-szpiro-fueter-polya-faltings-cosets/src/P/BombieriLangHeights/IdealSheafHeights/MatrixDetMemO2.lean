@@ -51,7 +51,7 @@ theorem quotOfSizeAeval (P : Pair) {g : ℕ} (b : Fin (P.M + 1)) {j : Fin P.r}
   · rw [aevalIdentity_269, map_pow, aeval_X, inv_pow, ← mul_assoc,
       mul_inv_cancel₀ (pow_ne_zero _ (P.x_ne b)), one_mul]
 
-theorem matrixDetMemO_2 {G : ℕ → ℕ} (hG : ValuationCondition G) (bGt : SizeCalculus.ModelCondition G)
+theorem matrixDetMemO_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (bGt : SizeCalculus.ModelCondition G)
     (alg : IsAlgClosedValuationSubringCondition G) (unit : IsAlgClosedValuationSubringCondition_3 G) {g : ℕ} {P : Pair}
     {T : Fin P.n → Fin (P.M + 1)} (hP : AlgebraicIndependentAlgOfSize g P T) (O : ValuationSubring P.K)
     (b : Fin (P.M + 1)) (hQ : ∀ q : ℚ, (q : P.K) ∈ O) (hx : ∀ i, P.x i / P.x b ∈ O)
@@ -76,7 +76,7 @@ theorem matrixDetMemO_2 {G : ℕ → ℕ} (hG : ValuationCondition G) (bGt : Siz
     have := Fintype.card_le_of_injective T hinj
     simp only [Fintype.card_fin] at this
     omega
-  have hg₁ : g ≤ G g := (hG.valuationStrictBound_2 g).le
+  have hg₁ : g ≤ G g := (hG.lt_apply g).le
   have hg₂ : G g ≤ G (G g) := hG.1 hg₁
   have hQ' : ∀ q : ℚ, (q : E.K) ∈ O' := fun q => by
     rw [show (q : E.K) = algebraMap P.K _ q from (map_ratCast _ q).symm, hO']

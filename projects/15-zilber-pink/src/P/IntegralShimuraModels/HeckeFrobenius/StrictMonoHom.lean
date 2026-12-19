@@ -166,7 +166,7 @@ theorem algebraMapAlgebraicNumbers_4 (hp : p.Prime) (lt : V.valuation p < 1) {n 
     · obtain ⟨k, h⟩ := Finite.exists_max fun k : Fin n × {J : Fin n →₀ ℕ | J.degree = 1} => v (coeff k.2.1 (a' k.1))
       exact ⟨_, (hvImpl _).2.2 ((a1 _).2 _ k.2.2), h⟩
   have p0 : 0 < v (p ^ N) := v.pos (pow_ne_zero _ (Nat.cast_ne_zero.2 hp.ne_zero))
-  obtain ⟨P, colIdentityMemValuationSubring, BinaryPolynomialImpl⟩ := t
+  obtain ⟨P, colIdentityMemValuationSubring, argumentInProof_136⟩ := t
   obtain ⟨Q, LatticeSubmoduleCondition, -, IsNoetherianRingIsAlgebraicCondition⟩ := Polynomial.lifts_and_natDegree_eq_and_monic ((Polynomial.lifts_iff_coeff_lifts (f := q) (P.map s)).2
     fun k => by rw [Polynomial.coeff_map]; exact l _ (genMembership_2.1 (s1 _)).2) (colIdentityMemValuationSubring.map s)
   refine fun J => (hvImpl _).1.1 (coeffLeOne_3 sumLeMul (fun ρ h0 h1 => (tLeLog sumLeMul h0 h1 z hMulLeftCancelIdentity (fun s J => ⟨(hvImpl _).1.2 ((genMembership_2.1 (a1 s).1).1 J),
@@ -175,6 +175,6 @@ theorem algebraMapAlgebraicNumbers_4 (hp : p.Prime) (lt : V.valuation p < 1) {n 
         simp only [map_sum, map_mul, q, castHomIdentity_4 _ z]))).imp fun _ h => h i) IsNoetherianRingIsAlgebraicCondition (fun k J => (hvImpl _).1.2 ?_) (submoduleMatrix_20 ?_) J)
   · have := (genMembership_2.1 (s1 (P.coeff k))).1 J
     rwa [← Polynomial.coeff_map, ← LatticeSubmoduleCondition, Polynomial.coeff_map] at this
-  · rw [← Polynomial.eval₂_at_apply, ← Polynomial.eval_map, LatticeSubmoduleCondition, Polynomial.eval_map, BinaryPolynomialImpl, map_zero]
+  · rw [← Polynomial.eval₂_at_apply, ← Polynomial.eval_map, LatticeSubmoduleCondition, Polynomial.eval_map, argumentInProof_136, map_zero]
 
 end PureShimura.HeckeFrobenius.P

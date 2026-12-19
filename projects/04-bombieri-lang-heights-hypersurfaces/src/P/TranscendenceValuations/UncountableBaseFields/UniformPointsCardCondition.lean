@@ -76,7 +76,7 @@ theorem uniformPointsCardCondition (uniformPoints_23 : UniformPoints.W.RangeInse
   replace d1 : TrdegOverCondition ℂ z c₁ ξ := ((uniformPoints_23 ℂ K _ _ z ξ _ c₁).2.1 d1).1 (e1 ▸ Nat.mul_le_mul_right _ (by omega))
   have evalEqSuccAbove : ∀ {T : Set K}, range z ⊆ T → adjoin ℂ T = ⊤ := fun h => top_le_iff.1 (top.ge.trans (adjoin.mono _ _ _ h))
   obtain ⟨u₁, v₁⟩ := existsAnalyticAtMulPos v d1 c0 (Nat.le.intro e2)
-  obtain ⟨M, submoduleSystemCoprime, x, memFieldRange_4, d2, tm⟩ := hW s₂ ℂ K isHomogeneousIdentity.fg _ _ D isHomogeneousIdentity ι ξ (evalEqSuccAbove hUniformPoints) (by omega) oneMemPow
+  obtain ⟨M, argumentInProof_190, x, memFieldRange_4, d2, tm⟩ := hW s₂ ℂ K isHomogeneousIdentity.fg _ _ D isHomogeneousIdentity ι ξ (evalEqSuccAbove hUniformPoints) (by omega) oneMemPow
     (PowLePowRightPowLePowLeftTheory.rel (hR s₁ ℂ K isHomogeneousIdentity.fg _ _ D isHomogeneousIdentity ι ξ (evalEqSuccAbove hUniformPoints) (by omega) _ _ v₁) (by omega) subset_rfl le_rfl) fun O o => by
       obtain ⟨A, β, h, p, q, r⟩ := comapIffValuation O o
       rw [Finset.coe_empty] at r
@@ -86,7 +86,7 @@ theorem uniformPointsCardCondition (uniformPoints_23 : UniformPoints.W.RangeInse
   generalize c₁ * (W s₂ + 1) = c₃ at d3 c3Impl e4
   obtain ⟨u₃, v₃⟩ := existsAnalyticAtMulPos v d3 c3Impl (Nat.le.intro e4)
   obtain ⟨u₄, hExistsCongr⟩ := existsAnalyticAtMulPos (s' := s₄) v d3 c3Impl (by omega)
-  refine (Nat.le_mul_of_pos_right l c3Impl).trans (le_trans (hB s₄ ℂ K isHomogeneousIdentity.fg _ _ D isHomogeneousIdentity inferInstance rowCoordinates ⟨⟨0, n0⟩⟩ M (by omega) x _ u₄ (memFieldRange_4 oneMemPow) (evalEqSuccAbove (hUniformPoints.trans memFieldRange_4)) tm
+  refine (Nat.le_mul_of_pos_right l c3Impl).trans (le_trans (hB s₄ ℂ K isHomogeneousIdentity.fg _ _ D isHomogeneousIdentity inferInstance uncountable_complex ⟨⟨0, n0⟩⟩ M (by omega) x _ u₄ (memFieldRange_4 oneMemPow) (evalEqSuccAbove (hUniformPoints.trans memFieldRange_4)) tm
     (PowLePowRightPowLePowLeftTheory.rel (hR s₃ ℂ K isHomogeneousIdentity.fg _ _ D isHomogeneousIdentity _ x (evalEqSuccAbove (hUniformPoints.trans memFieldRange_4)) (by omega) _ _ v₃) (by omega) subset_rfl le_rfl) hExistsCongr fun m m0 => ?_) fin)
   obtain ⟨g, g0Impl, hg⟩ := normedFieldEqNorm trivial m m0
   exact ⟨g, g0Impl, fun O o => (hg O o).mono ((pow_le_pow_left' (logHeightBound_2 (hUniformPoints.trans memFieldRange_4)) _).trans (pow_le_pow_right' (oneBound_2 x O) (by omega)))⟩

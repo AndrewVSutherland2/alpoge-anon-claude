@@ -292,13 +292,13 @@ theorem algRegMap : CharZeroFamCondition → IsOfFinAddOrderLinearIndependent �
     (pow_le_pow_right₀ t1 ofNatCond_2) (by positivity) (by positivity)
 
 theorem inrSummableExpSummable : CharZeroFamCondition → NormedAddCommGroupNormedSpace_4 → SubmoduleSubsemiringDepCondition → BinaryPolynomialTopCondition := by
-  intro alg hMap h ι _ _ S L g Λ T P
+  intro alg argumentInProof_413 h ι _ _ S L g Λ T P
   refine h 3 ⟨CardCondition_63, by omega, fun {ι} _ _ {S} {L} hL => ?_⟩ ι S L g Λ T P
   obtain ⟨a1, a2, a3⟩ := hL
   obtain ⟨b1Impl, b2Impl, -, b3Impl⟩ := (alg.1 ι L S 0).2.2.2.2.2.2.1 a3
   refine ⟨a1, by omega, b1Impl, fun S' h => ⟨by omega, by omega, b2Impl _ h⟩, ⟨by omega, ?_,
     ((alg.1 _ _ S 0).2.2.2.2.2.2.1 (((alg.1 _ _ S 0).2.2.2.2.2.2.1 (b3Impl _ _)).2.2.1 _
-      (b3Impl _ _))).2.1 _ (by omega)⟩, fun H P => hMap ι S L H P ⟨a1, a2, a3⟩⟩
+      (b3Impl _ _))).2.1 _ (by omega)⟩, fun H P => argumentInProof_413 ι S L H P ⟨a1, a2, a3⟩⟩
   simp only [Fintype.card_option, Fintype.card_sum, List.length_append, List.length_map]
   omega
 

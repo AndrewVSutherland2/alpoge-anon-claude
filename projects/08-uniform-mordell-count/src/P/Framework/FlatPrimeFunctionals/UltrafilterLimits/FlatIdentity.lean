@@ -22,7 +22,7 @@ theorem PosTopCardEventuallyCurryIffData.sumBound_96 [Nonempty ρ] {φ : GNonneg
     nlinarith [h.top, le_abs_self K, abs_nonneg K]
   linarith [le_of_mul_le_mul_left h3 (by linarith)]
 
-theorem logBound_254 (hs : s.IsAdmissible (LocalImpl I E)) : ∃ K : ℝ, ∀ (F : Flat) (j n : ℕ) (L : ℝ) τ (π : ρ → κ → ℕ),
+theorem logBound_254 (hs : s.IsAdmissible (IsStepFiltration I E)) : ∃ K : ℝ, ∀ (F : Flat) (j n : ℕ) (L : ℝ) τ (π : ρ → κ → ℕ),
     #I ≤ j → 1 ≤ L → 0 < n → moveCarrier s I E j n τ ≠ 0 → MatrixSuppRowEventuallyCurryIffData s.v τ π →
     logCard_8 (polynomialGNonneg F.toTensorValuation (inlInr_8 E j L)) s I j L n τ ≤
       K - L * (Real.log (Fintype.card ρ) - negMulLogInProof (algebraMapIdentity_17 π n)) := by
@@ -33,7 +33,7 @@ theorem logBound_254 (hs : s.IsAdmissible (LocalImpl I E)) : ∃ K : ℝ, ∀ (F
   rw [logCard_8, hπ.negMulLogIdentity, sub_le_iff_le_add, div_le_iff₀' hn', polynomialGNonnegEqPolynomial]
   linarith [hK F j n L τ hj hL hn h0]
 
-theorem primesLePadicValInt [Nonempty ρ] (F : Flat) (hs : s.IsAdmissible (LocalImpl I E)) (Φ : ℕ × ℕ → GNonnegMonoGNonnegData (MoveCarrier E))
+theorem primesLePadicValInt [Nonempty ρ] (F : Flat) (hs : s.IsAdmissible (IsStepFiltration I E)) (Φ : ℕ × ℕ → GNonnegMonoGNonnegData (MoveCarrier E))
     (hΦ : ∀ p {X : MoveCarrier E → Type} [∀ v, Fintype (X v)] (T : (∀ v, X v) → ℚ), Integral T → T ≠ 0 →
       (Φ p).val T ≤ F.val (labelledTensor T (inlInr_8 E p.2 p.1)))
     (J : ColumnFunctional BinaryIndex)
@@ -70,7 +70,7 @@ theorem primesLePadicValInt [Nonempty ρ] (F : Flat) (hs : s.IsAdmissible (Local
   simp only [hπ.sumIdentity_165, mul_assoc, ← mul_sum, mul_sub, sum_sub_distrib]
   linarith
 
-theorem flatIdentity_5 [Nonempty ρ] (C : LiouvilleFlatCertificate) (hs : s.IsAdmissible (LocalImpl I E)) (K₀ : ℝ) :
+theorem flatIdentity_5 [Nonempty ρ] (C : LiouvilleFlatCertificate) (hs : s.IsAdmissible (IsStepFiltration I E)) (K₀ : ℝ) :
     ∃ K : ℝ, ∀ (j : ℕ) (L : ℝ), #I ≤ j → 2 ≤ L → -K₀ ≤ cardSSup (polynomialGNonneg C.F.toTensorValuation (inlInr_8 E j L)) s I j L →
       ∃ n τ π, PosTopCardEventuallyCurryIffData (polynomialGNonneg C.F.toTensorValuation (inlInr_8 E j L)) s I j L n τ ∧ MatrixSuppRowEventuallyCurryIffData s.v τ π ∧
         ∀ (P : Finset ℕ) (ψ : ℕ → GNonnegMonoGNonnegData (MoveCarrier E)), (∀ ℓ ∈ P, ℓ.Prime) →
@@ -85,7 +85,7 @@ theorem flatIdentity_5 [Nonempty ρ] (C : LiouvilleFlatCertificate) (hs : s.IsAd
   have hD0 : 0 ≤ D := by positivity
   refine ⟨1 + K * (D + 1), fun j L hj hL hlowImpl => ?_⟩
   have hL0Impl : 0 < L := by linarith
-  obtain ⟨n, τ, ht, differentiableOnEqExp⟩ := logBound_82 (polynomialGNonneg C.F.toTensorValuation (inlInr_8 E j L)) hs hj hL0Impl K
+  obtain ⟨n, τ, ht, argumentInProof_397⟩ := logBound_82 (polynomialGNonneg C.F.toTensorValuation (inlInr_8 E j L)) hs hj hL0Impl K
   have hn : (0 : ℝ) < n := by exact_mod_cast ht.pos
   have nonnegativeLeMax := ht.sumBound_96 (by linarith) hlowImpl
   rw [logCard_8, le_sub_iff_add_le, le_div_iff₀' hn, polynomialGNonnegEqPolynomial] at nonnegativeLeMax
@@ -101,7 +101,7 @@ theorem flatIdentity_5 [Nonempty ρ] (C : LiouvilleFlatCertificate) (hs : s.IsAd
     have a2 : _ ≤ cardSSup (ψ ℓ) s I j L := cardBound_85 (ψ ℓ) s L ht.pos ht.ne s.β
     simp only [logCard_8, polynomialGNonnegEqPolynomial, hψ ℓ hℓ, sub_div] at a1 a2 ⊢
     linarith
-  have hsum := (div_le_iff₀' hn).2 ((hdefImpl P hP).trans (le_of_le_of_eq (add_le_add_left (add_le_add_right differentiableOnEqExp _) _)
+  have hsum := (div_le_iff₀' hn).2 ((hdefImpl P hP).trans (le_of_le_of_eq (add_le_add_left (add_le_add_right argumentInProof_397 _) _)
     (c := n * (logWeightPlusEntropy s.v (algebraMapIdentity_17 π n) - negMulLogInProof (algebraMapIdentity_17 π n) + (1 + K * (D + 1)) / L)) (by
       rw [hπ.negMulLogIdentity]
       simp only [logWeightPlusEntropy, algebraMapIdentity_17]

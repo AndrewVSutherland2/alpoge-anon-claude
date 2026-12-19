@@ -14,16 +14,16 @@ open FrobeniusMatrices (aevalIdentity_7 isAlgebraicValuation analyticAtGtDet add
 open submoduleInProof_18 hiding adjoinEqTop_5
 open matrixInProof_3 (DenEqvCondition algebraicIndependentEqZero idealEqFinrank EtaleCoordinates)
 variable {D : Dt} {𝒞 : D.BaseBaseIsAlgebraicYData} {p N M L : ℕ} [Fact p.Prime] {e : padicAlgCl D 𝒞 p} {P Q U U' : Pt e} {h : FlipCondition e.s.N e.K} {r : subringPadicAlgCl e.toLoc}
-  {G k k' : FlipCondition e.s.N (SubmoduleSystemMatrixCondition 1 e.W)} {c c' : EtaleCoordinates e.w 𝒞 e.s 3} {y : MatrixMvPolynomialCondition D.n ℝ} {α β : FlipCondition D.n ℚ} {F F' : subringInProof_4 e}
+  {G k k' : FlipCondition e.s.N (FinMvPowerSeries 1 e.W)} {c c' : EtaleCoordinates e.w 𝒞 e.s 3} {y : MatrixMvPolynomialCondition D.n ℝ} {α β : FlipCondition D.n ℚ} {F F' : subringInProof_4 e}
 variable (E : ackIterateSuccApply e) (psImpl : PrimeLiftCondition) {bothIdealIdentity : MvPolynomialTopCondition_14} (sumLeIsNonarchimedean : PrimeSubalgebraCondition bothIdealIdentity e.toLoc) {monoInProof_6 : MvPolynomialTopCondition_45} (fd : SubalgebraLocCondition_2 monoInProof_6 e)
 include E psImpl sumLeIsNonarchimedean fd
-theorem mulIdentity_1372 {a : EtaleCoordinates e.w 𝒞 e.s (3 * M)} (measureInProof_2 : a ∈ e.𝒜 _) (m : c ∈ e.𝒜 3) {η g f f'} (o : matrixInProof_3.Over a c η g 1) (u : IsUnit h.det)
+theorem mulIdentity_1372 {a : EtaleCoordinates e.w 𝒞 e.s (3 * M)} (argumentInProof_487 : a ∈ e.𝒜 _) (m : c ∈ e.𝒜 3) {η g f f'} (o : matrixInProof_3.Over a c η g 1) (u : IsUnit h.det)
     (wn : submoduleInProof_38 p e.H e.μ ⊤ G) (t : PrimeOverCondition c r P h G f k) (t' : PrimeOverCondition a r P h G f' k')
     (q : (e.ι.comp (constantCoeff.comp f')).comp η = e.ι.comp (constantCoeff.comp f)) : f'.comp η = f ∧ k' = k * g.1.map f' := by
   have z := psImpl p 1 _ _ mvPolynomialIsHomogeneous E.valuationInProof_2 (liftInProof E)
   have l := z.2.1 _ r.finrankEqSubmodule.1
   obtain ⟨k₁, rfl⟩ : ∃ k₁, k' = k₁ * g.1.map f' := ⟨_, (nonsing_inv_mul_cancel_right _ _ (analyticAtGtDet (aevalIdentity_7 (isUnitLtDef o).1 f'))).symm⟩
-  obtain ⟨φ', l', b1Impl, b2Impl, G₂, b3Impl, b4Impl⟩ := ((fd _ _ a measureInProof_2 c m η g 1 1 (Nat.coprime_one_left p) botLtIdentity o _ f').1 _ G k₁ z.2.2.1 l).1 t'.1
+  obtain ⟨φ', l', b1Impl, b2Impl, G₂, b3Impl, b4Impl⟩ := ((fd _ _ a argumentInProof_487 c m η g 1 1 (Nat.coprime_one_left p) botLtIdentity o _ f').1 _ G k₁ z.2.2.1 l).1 t'.1
   obtain ⟨⟨φ, l₀, a1, a2, G₁, a3, a4Impl⟩, F, s, w⟩ := t
   obtain ⟨F', s', w'⟩ := t'.2
   have s₁ := subringSubtype_3 E.submoduleSubgroup (Dvd.intro M rfl) o s'
@@ -45,7 +45,7 @@ theorem powEqMatrix_11 {xIdentity_22 : MvPolynomialTopCondition_52} (rc : Subalg
     (q : M.Coprime p) (st : 𝔟.mvPolynomialInProof_2 P Q) (primeWittVector_2 : P.a ∈ existsSingle D p 3) (hExistsSingleMembership : Q.a ∈ existsSingle D p 3) (m : c ∈ e.𝒜 3) (m' : c' ∈ e.𝒜 3) {f f'}
     (pr : Pair p e.H e.μ ⊤ r.φ₁ (2 * N) 𝔟.G (𝔟.G'.map (r.φ₁ ^ N : _ →+* _)) (constInProof r.φ₁ 𝔟.G 𝔟.Γ N))
     (t : PrimeOverCondition c r P 𝔟.h 𝔟.G f k) (t' : PrimeOverCondition c' r Q (e.matrixMvPolynomial_3 𝔟.b N 𝔟.h') (𝔟.G'.map (r.φ₁ ^ N : _ →+* _)) f' k') {j d : ℕ}
-    (evalIdentity_4 : r.ArithmeticCardConditionCarrier ⊤ j (constInProof r.φ₁ 𝔟.G 𝔟.Γ N)) (le : 2 * j ≤ d) {i : SubmoduleSystemMatrixCondition 1 e.W →+* r.A d} {u π : r.A d} (hi : (r.A d).subtype.comp i = r.ι)
+    (evalIdentity_4 : r.ArithmeticCardConditionCarrier ⊤ j (constInProof r.φ₁ 𝔟.G 𝔟.Γ N)) (le : 2 * j ≤ d) {i : FinMvPowerSeries 1 e.W →+* r.A d} {u π : r.A d} (hi : (r.A d).subtype.comp i = r.ι)
     (hu : u.1 = p * r.τ⁻¹.1 ^ d) (hπ : π.1 = p * r.τ⁻¹.1 ^ j) (pd : RangeIsAlgClosedCondition p (Ideal.span {u}) π) {x Y}
     (minpolyIdentity : distLeAdd (Ideal.span {π}) (i.comp f') x) (ty : SubringSubtypeCondition_2 c' (Ideal.span {u}) (i.comp f') x Y)
     (fl : AddSubgroupMonoEqZeroOfNegEqZeroOf e.H e.μ (Y * (k'⁻¹ * constInProof r.φ₁ 𝔟.G 𝔟.Γ N * k).map i)) {s ev} (v : r.subringInProof_10 d s ev)
@@ -56,19 +56,19 @@ theorem powEqMatrix_11 {xIdentity_22 : MvPolynomialTopCondition_52} (rc : Subalg
   have h3 := E.submoduleSubgroup
   have q2Impl := q.pow_left 2
   have un : ∀ {P : Pt e} {h b}, frameInProof P h b → IsUnit h.det := fun {_ h _} ⟨k, _, _, w⟩ => isUnit_of_mul_isUnit_left (det_mul h k ▸ isUnitDet_2 w.1)
-  obtain ⟨a, measureInProof_2, _, η, g, ⟨_, s1⟩, s2, pMemIdeal⟩ := t.2.elim fun _ w => lift m q w.1
+  obtain ⟨a, argumentInProof_487, _, η, g, ⟨_, s1⟩, s2, pMemIdeal⟩ := t.2.elim fun _ w => lift m q w.1
   obtain ⟨a', ma', _, η', g', ⟨_, s1'⟩, s2', hOverIdentity⟩ := t'.2.elim fun _ w => lift m' q w.1
-  obtain ⟨_, _, rfl, rfl, -, -, -, -, f₁, _, f₂, _, rfl, rfl, t₁, t₂, prodEqZero⟩ := rc r ψ N 𝔟 M P Q q st.1 (st.2.2 M q) primeWittVector_2 hExistsSingleMembership a measureInProof_2 a' ma' _ _ _ _ s1 s1'
-  obtain ⟨rfl, rfl⟩ := mulIdentity_1372 E psImpl sumLeIsNonarchimedean fd measureInProof_2 m pMemIdeal (un st.1) pr.wn.1 t t₁ s2
+  obtain ⟨_, _, rfl, rfl, -, -, -, -, f₁, _, f₂, _, rfl, rfl, t₁, t₂, prodEqZero⟩ := rc r ψ N 𝔟 M P Q q st.1 (st.2.2 M q) primeWittVector_2 hExistsSingleMembership a argumentInProof_487 a' ma' _ _ _ _ s1 s1'
+  obtain ⟨rfl, rfl⟩ := mulIdentity_1372 E psImpl sumLeIsNonarchimedean fd argumentInProof_487 m pMemIdeal (un st.1) pr.wn.1 t t₁ s2
   obtain ⟨rfl, rfl⟩ := mulIdentity_1372 E psImpl sumLeIsNonarchimedean fd ma' m' hOverIdentity (un st.2.1) pr.wn.2 t' t₂ s2'
   obtain ⟨⟨_, -, a1, -⟩, -⟩ := t
   obtain ⟨⟨φ, l, a2, -⟩, -⟩ := t'
-  obtain ⟨x', Y', md', ty', atTopMemSubMembership_2, triImpl⟩ := relIndexNeZero r ψ _ q2Impl a measureInProof_2 a' ma' N _ _ _ _ _ _ j d prodEqZero pr.up (by
+  obtain ⟨x', Y', md', ty', atTopMemSubMembership_2, triImpl⟩ := relIndexNeZero r ψ _ q2Impl a argumentInProof_487 a' ma' N _ _ _ _ _ _ j d prodEqZero pr.up (by
     rintro _ (rfl | rfl)
     exacts [t₁.1.elim fun _ w => ⟨w.2.1, w.2.2.1⟩, t₂.1.elim fun _ w => ⟨w.2.1, w.2.2.1⟩]) evalIdentity_4 le i u π hi hu hπ
   have elimMono := fun {A : Type} [CommRing A] (x : a.R →+* A) => aevalIdentity_7 (isUnitLtDef pMemIdeal).1 x
   have hStarRingAutEqStar := fun {A : Type} [CommRing A] (x : a'.R →+* A) => aevalIdentity_7 (isUnitLtDef hOverIdentity).1 x
-  have f1 := (((mulIdentity_5 _ N a measureInProof_2 a' ma' _ _ _ _ _ _).2 atTopMemSubMembership_2).2.1 r.ringHomDFunLike.1).2
+  have f1 := (((mulIdentity_5 _ N a argumentInProof_487 a' ma' _ _ _ _ _ _).2 atTopMemSubMembership_2).2.1 r.ringHomDFunLike.1).2
   have coeffIffRange := isRegularDet pd.1 (mvPolynomialInProof_73 pr.up i)
   generalize constInProof r.φ₁ 𝔟.G 𝔟.Γ N = Γ at *
   generalize hΘ : Y' * ((k' * g'.1.map f₂)⁻¹ * Γ * (k * g.1.map f₁)).map i = Θ at f1 triImpl

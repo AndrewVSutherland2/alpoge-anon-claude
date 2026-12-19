@@ -39,7 +39,7 @@ private lemma addLePow_153 (n : ℕ) :
   simp only [Nat.card_eq_fintype_card, Fintype.card_fun, Fintype.card_prod, Fintype.card_fin]
   push_cast
   rw [Real.log_pow, Real.log_mul (by positivity) (by positivity)]
-  have differentiableOnEqExp : Real.log ((n : ℝ) + 1) ≤ n := by
+  have argumentInProof_397 : Real.log ((n : ℝ) + 1) ≤ n := by
     have := Real.log_le_sub_one_of_pos (x := (n : ℝ) + 1) (by positivity)
     linarith
   have hn : (0 : ℝ) ≤ n := by positivity
@@ -119,9 +119,9 @@ theorem eqZeroOrPosCard_3 : NumberFieldMatrixCondition_57 := by
   have hlinImpl := logHeight_linearMap_apply_le A P
   rw [totalWeight_eq_finrank, logHeightEqZero_8 A hLtInProof_10, hP] at hlinImpl
   rw [hadj]
-  have differentiableOnEqExp := addLePow_153 n
+  have argumentInProof_397 := addLePow_153 n
   have h1 : (finrank ℚ F : ℝ) * Real.log (Nat.card (Fin n → Fin (n + 1) × Fin (n + 1))) ≤
-      finrank ℚ F * (2 * ((n : ℝ) + 1) ^ 2) := mul_le_mul_of_nonneg_left differentiableOnEqExp (by positivity)
+      finrank ℚ F * (2 * ((n : ℝ) + 1) ^ 2) := mul_le_mul_of_nonneg_left argumentInProof_397 (by positivity)
   have h2 : (n : ℝ) * logHeight N' ≤ n * logHeight c := mul_le_mul_of_nonneg_left hCoeffEqBind (by positivity)
   linarith
 
